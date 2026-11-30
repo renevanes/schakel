@@ -1,5 +1,14 @@
 [
   {
+    "version": "0.9",
+    "date": "2026-11-30",
+    "changes": [
+      "Bestellen begint nu met startdozen: per hoofdstuk één doos met wat je nieuw nodig hebt. Tik op een doos en je bestellijst staat klaar.",
+      "Bij sommige onderdelen zie je nu ook de prijs bij een tweede winkel.",
+      "Elke maandag controleert Schakel vanzelf of alle winkellinks nog werken en of de prijzen nog kloppen."
+    ]
+  },
+  {
     "version": "0.8",
     "date": "2026-11-30",
     "changes": [
