@@ -1,5 +1,13 @@
 [
   {
+    "version": "0.4",
+    "date": "2026-11-30",
+    "changes": [
+      "Echte onderdelen herkennen: bij Je spullen, in de bestellijst en bij Leg dit klaar staat nu een tekening van hoe elk onderdeel er in het echt uitziet, met waar je op moet letten.",
+      "Stevigere bouwsels: in de lessen met een blokje zet je nu ook de pootjes vast die je niet gebruikt. Dat voorkomt dat een lampje flikkert of een blokje warm wordt."
+    ]
+  },
+  {
     "version": "0.3",
     "date": "2026-11-30",
     "changes": [
