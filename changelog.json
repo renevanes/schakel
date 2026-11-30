@@ -1,5 +1,12 @@
 [
   {
+    "version": "0.18",
+    "date": "2026-12-01",
+    "changes": [
+      "Test je eigen bord met zestien werktafelproeven, vergelijk de lampjes met het lesmodel en ontdek waarom de uitkomst klopt."
+    ]
+  },
+  {
     "version": "0.17",
     "date": "2026-12-01",
     "changes": [
