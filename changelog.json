@@ -1,5 +1,13 @@
 [
   {
+    "version": "0.16",
+    "date": "2026-12-01",
+    "changes": [
+      "Kies uit vier bouwprojecten met een eigen lesroute, tijdsinschatting, onderdelenlijst en ontdekopdracht.",
+      "Ontdek op de nieuwe startpagina hoe je zelf een computer bouwt en bedien de seinlamp in de bouwtekening."
+    ]
+  },
+  {
     "version": "0.15",
     "date": "2026-11-30",
     "changes": [
