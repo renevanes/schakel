@@ -1,3 +1,4 @@
+import { conceptFigure, enableConceptZoom } from './concepts';
 import { BoardPlan } from './board-plan';
 import { scoped } from './profiles';
 import { rewardPanel } from './rewards';
@@ -20,12 +21,13 @@ export function renderHome(): void {
   const next = nextLesson(), started = doneCount() > 0;
   const lamp = C.lessons.find(l => l.slug === 'de-seinlamp')!;
   view.innerHTML = '<section class="landing-hero"><div class="stack"><p class="landing-kicker">' + t('Schakel · Leerwerkplaats') + '</p><h1>' + t('Bouw je eigen computer, lampje voor lampje') + '</h1><p>' + t('Steek draadjes en onderdelen in een prikbord. Eerst maak je een lamp die reageert op jouw knop. Later laat je een zelfgebouwd bord rekenen, onthouden en opdrachten uitvoeren. Je bouwt zonder te solderen.') + '</p><div class="row"><a class="btn primary" href="#les-' + next.id + '">' + (started ? t('Ga verder: ') + next.title : t('Start de eerste les')) + '</a><a href="#projecten">' + t('Kies je bouwproject') + ' →</a></div></div>' +
-    '<figure class="landing-bench"><div id="lamp-preview"></div><figcaption><b>' + lamp.title + '</b><button type="button" class="btn" id="lamp-switch" aria-pressed="false">' + t('Bedien de knop') + '</button><span id="lamp-result" aria-live="polite"></span></figcaption></figure></section>' +
+    conceptFigure('computer') + '</section><section class="stack"><h2>' + t('Probeer de seinlamp') + '</h2><figure class="landing-bench"><div id="lamp-preview"></div><figcaption><b>' + lamp.title + '</b><button type="button" class="btn" id="lamp-switch" aria-pressed="false">' + t('Bedien de knop') + '</button><span id="lamp-result" aria-live="polite"></span></figcaption></figure></section>' +
     '<section class="stack"><h2>' + t('Waar wil je beginnen?') + '</h2><ul class="tiles">' +
     [[t('Kies je bouwproject'),t('Van seinlamp tot computer. Bekijk per project de route en de spullen.'),'#projecten','lamp'],[t('Bekijk het leerpad'),t('Volg alle lessen op volgorde en zie je volgende stap.'),'#leren','computer'],[t('Stel je bestellijst samen'),t('Bekijk onderdelen, herken ze aan hun vorm en vind de winkel.'),'#bestellen','box']].map(([name,sub,url,img]) => '<li><a href="' + url + '">' + icon(img) + '<span><b>' + name + '</b><small>' + sub + '</small></span></a></li>').join('') + '</ul></section>' +
     '<details class="card"><summary>' + t('Voor wie is Schakel?') + '</summary><p>' + t('Voor nieuwsgierige bouwers vanaf 8 jaar, ouders en leerkrachten. Je kunt als gast beginnen. Elke les start in gewone woorden en biedt extra uitleg als je wilt weten hoe iets vanbinnen werkt.') + '</p></details>' +
     '<details class="card"><summary>' + t('Wat heb ik nodig om te beginnen?') + '</summary><p>' + t('De eerste twee lessen en al het proberen op het scherm kun je doen zonder iets te kopen.') + '</p><p>' + t('Gebruik alleen batterijen of een USB-voeding van 5 volt. Nooit het stopcontact. Ben je jonger dan 12? Bouw dan samen met een volwassene. Sluit de voeding altijd als laatste aan.') + '</p></details>' +
     '<p class="note foot">' + t('Schakel bèta ') + VERSION + ' · <a href="#nieuw">' + t('Wat is er nieuw') + '</a> · <a href="#over">' + t('Over Schakel') + '</a></p>';
+  enableConceptZoom(view);
   const plan = new BoardPlan($('#lamp-preview'), {...lamp, rows: 11});
   const toggle = $('#lamp-switch');
   function show(pressed: boolean) {

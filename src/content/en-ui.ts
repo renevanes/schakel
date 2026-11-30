@@ -1,5 +1,18 @@
 /** Engelse schermteksten. De sleutel is de Nederlandse brontekst uit de code; zie src/i18n.ts. */
 export const ui: Record<string, string> = {
+  "Probeer de seinlamp": "Try the signal light",
+  "Vergroot ontwerp": "Enlarged design",
+  "Ontwerpidee voor een behuizing. In de les bouw je de schakeling.": "An idea for an enclosure. In the lesson you build the circuit.",
+  "Zo zou het eruit kunnen zien": "What it could look like",
+  "Vergroot het ontwerp": "Enlarge the design",
+  "Stel je eigen tafelcomputer voor. Met de grote toets ga je één opdracht verder. De lampjes maken zichtbaar wat er binnenin verandert.": "Imagine your own desktop computer. Press the large key to step through a program. The lights show what changes inside.",
+  "Een kleine tafelcomputer met vier lichte schakelaars, gele lampjes en een grote staptoets": "Small desktop computer with four pale switches, amber lights and a large step key",
+  "Met schakelaars voer je twee getallen in. De rij lichtjes bovenaan laat zien wat de opteller binnenin heeft uitgerekend.": "Enter two numbers with the switches. The row of lights shows the result from the adder inside.",
+  "Tafelrekenmachine met tuimelschakelaars en vier ronde lichtvensters": "Desktop calculator with rocker switches and four round light windows",
+  "Stel je voor dat je schakeling in een doosje past. Aan het lampje zie je of de twee knoppen samen de juiste stand hebben.": "Imagine fitting your circuit inside a box. The indicator tells you whether the buttons are in the right combination.",
+  "Crèmekleurig doosje met twee drukknoppen en een controlelampje": "Cream box with two pushbuttons and an indicator light",
+  "Met je duim geef je korte en lange lichtseinen. Onder de kap kan het lampje zitten dat je zelf op het prikbord aansluit.": "Tap out short and long flashes with your thumb. The light you connect on your board could sit under the dome.",
+  "Seinlamp met een amberkleurige lichtkap en een groene drukknop": "Signal light with an amber dome and green pushbutton",
   "Knop los. Het lampje is uit.": "Button released. The light is off.",
   "Knop ingedrukt. Het lampje brandt.": "Button pressed. The light is on.",
   "Wat heb ik nodig om te beginnen?": "What do I need to start?",
