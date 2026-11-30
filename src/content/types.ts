@@ -4,10 +4,14 @@ import type { Circuit, Part, State } from '../core';
 export interface PartInfo { name: string; what: string; spec: string; price: number | null; shop: string | null; url: string | null; note?: string }
 
 /** Een begrip in lagen: kid is het gewone woord, t de echte naam, s de uitleg, x de verdieping. */
-export interface Term { t: string; kid?: string; s: string; x: string }
+export interface Term { t: string; kid?: string; s: string; x: string; inline?: string }
+
+/** Het begin van een les: wat je maakt en waarvoor, wat er gaat gebeuren, het bouwplan en wat je leert. */
+export interface Intro { what: string; happens: string; plan: string[]; learn: string }
 
 export interface Input { id: string; label: string; kind: 'press' | 'bit' | 'clock'; on?: string; off?: string }
-export interface Step { text: string; add: Part[] }
+/** why: waarom je deze stap doet. without: wat er gebeurt als je hem weglaat. */
+export interface Step { text: string; add: Part[]; why: string; without: string }
 
 export interface Lesson extends Circuit {
   id: number;
@@ -17,6 +21,7 @@ export interface Lesson extends Circuit {
   /** De technische naam, pas zichtbaar in de tweede laag. */
   tech: string;
   goal: string;
+  intro: Intro;
   tryText: string;
   /** set: de stand die de simulatie daarna laat zien; een lijst wordt in volgorde afgespeeld. */
   predict: { q: string; opts: string[]; a: number; why: string; set?: State | State[] };

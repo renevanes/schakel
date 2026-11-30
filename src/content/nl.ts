@@ -6,7 +6,8 @@
  * van het gewone woord een knop die de echte naam en uitleg laat zien.
  */
 import { BTN, CAP, CHIP, LDR, LED, NPN, PWR, R, TG, W, num, type State } from '../core';
-import type { Content, Lesson, PartInfo, Term } from './types';
+import { uitleg } from './nl-uitleg';
+import type { Content, Lesson, PartInfo, Step, Term } from './types';
 
 const TT = 'https://www.tinytronics.nl/';
 const bit = (v: boolean | undefined) => (v ? 1 : 0);
@@ -33,28 +34,28 @@ const glossary: Record<string, Term> = {
   stroom: { t: 'Stroom', s: 'Elektriciteit die beweegt, zoals water dat door een slang loopt.', x: 'Het aantal ladingsdragers per seconde. Eenheid: ampère (A). Een LED gebruikt ongeveer 0,01 A, dat is 10 milliampère.' },
   spanning: { t: 'Spanning', s: 'Hoe hard de elektriciteit geduwd wordt, zoals de druk in een waterslang.', x: 'Het verschil in elektrische potentiaal tussen twee punten. Eenheid: volt (V). Schakel werkt met 4,5 tot 5 V.' },
   kring: { t: 'Stroomkring', kid: 'rondje', s: 'Stroom loopt alleen als er een rondje is: van plus, door je onderdelen, terug naar min.', x: 'Een gesloten stroomkring. Is de kring ergens open, dan loopt er geen stroom. Een schakelaar opent en sluit de kring.' },
-  weerstand: { t: 'Weerstand', kid: 'stroomrem', s: 'Knijpt de stroom af, zoals een dunne plek in een slang.', x: 'Wet van Ohm: stroom = spanning ÷ weerstand. Eenheid: ohm (Ω). De gekleurde ringen geven de waarde aan.' },
-  r220: { t: 'Weerstand van 220 ohm', kid: 'stroomrem van 220', s: 'Op het strookje staat 220. Met vier ringen: rood, rood, bruin, goud. Met vijf ringen: rood, rood, zwart, zwart, bruin.', x: 'Bij 5 V en een rode LED loopt er (5 − 2) ÷ 220 = 14 milliampère. Dat is veilig voor de LED.' },
-  r1k: { t: 'Weerstand van 1 kilo-ohm', kid: 'stroomrem van 1k', s: 'Op het strookje staat 1k. Met vier ringen: bruin, zwart, rood, goud. Met vijf ringen: bruin, zwart, zwart, bruin, bruin.', x: '1 kΩ is 1000 ohm. Achter een chip houdt deze waarde de stroom op ongeveer 3 milliampère, ruim binnen wat een 74HC-uitgang kan leveren.' },
-  r10k: { t: 'Weerstand van 10 kilo-ohm', kid: 'stroomrem van 10k', s: 'Op het strookje staat 10k. Met vier ringen: bruin, zwart, oranje, goud. Met vijf ringen: bruin, zwart, zwart, rood, bruin.', x: '10 kΩ laat bij 5 V maar een halve milliampère door: genoeg om een signaal te geven, te weinig om iets te laten branden.' },
-  r100k: { t: 'Weerstand van 100 kilo-ohm', kid: 'stroomrem van 100k', s: 'Op het strookje staat 100k. Met vier ringen: bruin, zwart, geel, goud. Met vijf ringen: bruin, zwart, zwart, oranje, bruin.', x: '100 kΩ laat bij 5 V maar 50 microampère door. Genoeg als stuurstroom voor een transistor, te weinig voor iets anders.' },
-  ldr: { t: 'LDR', kid: 'lichtsensor', s: 'Een stroomrem die verandert met het licht. Veel licht: weinig remmen. Donker: hard remmen.', x: 'Light Dependent Resistor. Een GL5528 is in daglicht een paar kilo-ohm en in het donker meer dan een mega-ohm.' },
-  condensator: { t: 'Condensator', kid: 'emmertje', s: 'Een emmertje voor stroom. Het loopt vol, en loopt later weer leeg.', x: 'Eenheid: farad (F), hier microfarad (µF). Een elco heeft een plus- en een min-poot; verkeerd om aansluiten kan hem beschadigen.' },
+  weerstand: {inline: 'weerstand',  t: 'Weerstand', kid: 'stroomrem', s: 'Knijpt de stroom af, zoals een dunne plek in een slang.', x: 'Wet van Ohm: stroom = spanning ÷ weerstand. Eenheid: ohm (Ω). De gekleurde ringen geven de waarde aan.' },
+  r220: {inline: 'weerstand',  t: 'Weerstand van 220 ohm', kid: 'stroomrem van 220', s: 'Op het strookje staat 220. Met vier ringen: rood, rood, bruin, goud. Met vijf ringen: rood, rood, zwart, zwart, bruin.', x: 'Bij 5 V en een rode LED loopt er (5 − 2) ÷ 220 = 14 milliampère. Dat is veilig voor de LED.' },
+  r1k: {inline: 'weerstand',  t: 'Weerstand van 1 kilo-ohm', kid: 'stroomrem van 1k', s: 'Op het strookje staat 1k. Met vier ringen: bruin, zwart, rood, goud. Met vijf ringen: bruin, zwart, zwart, bruin, bruin.', x: '1 kΩ is 1000 ohm. Achter een chip houdt deze waarde de stroom op ongeveer 3 milliampère, ruim binnen wat een 74HC-uitgang kan leveren.' },
+  r10k: {inline: 'weerstand',  t: 'Weerstand van 10 kilo-ohm', kid: 'stroomrem van 10k', s: 'Op het strookje staat 10k. Met vier ringen: bruin, zwart, oranje, goud. Met vijf ringen: bruin, zwart, zwart, rood, bruin.', x: '10 kΩ laat bij 5 V maar een halve milliampère door: genoeg om een signaal te geven, te weinig om iets te laten branden.' },
+  r100k: {inline: 'weerstand',  t: 'Weerstand van 100 kilo-ohm', kid: 'stroomrem van 100k', s: 'Op het strookje staat 100k. Met vier ringen: bruin, zwart, geel, goud. Met vijf ringen: bruin, zwart, zwart, oranje, bruin.', x: '100 kΩ laat bij 5 V maar 50 microampère door. Genoeg als stuurstroom voor een transistor, te weinig voor iets anders.' },
+  ldr: {inline: 'LDR',  t: 'LDR', kid: 'lichtsensor', s: 'Een stroomrem die verandert met het licht. Veel licht: weinig remmen. Donker: hard remmen.', x: 'Light Dependent Resistor. Een GL5528 is in daglicht een paar kilo-ohm en in het donker meer dan een mega-ohm.' },
+  condensator: {inline: 'condensator',  t: 'Condensator', kid: 'emmertje', s: 'Een emmertje voor stroom. Het loopt vol, en loopt later weer leeg.', x: 'Eenheid: farad (F), hier microfarad (µF). Een elco heeft een plus- en een min-poot; verkeerd om aansluiten kan hem beschadigen.' },
   latch: { t: 'Latch', kid: 'lampje dat onthoudt', s: 'Twee poortwachters die elkaar vasthouden en zo één bit onthouden.', x: 'Een SR-latch heeft een ingang om te zetten (set) en een om te wissen (reset). Van NAND-poorten gebouwd reageert hij op een 0.' },
   flipflop: { t: 'Flip-flop', kid: 'geheugenvakje', s: 'Een vakje dat één bit bewaart, en alleen kijkt op het moment dat jij het zegt.', x: 'Een D-flipflop neemt de ingang D over op de stijgende flank van de klok. Een rij flip-flops heet een register.' },
   klok: { t: 'Klok', kid: 'tikker', s: 'Een signaal dat steeds aan en uit gaat en zo de maat aangeeft.', x: 'De kloksnelheid van een computer is het aantal tikken per seconde, in hertz. Jouw tikker doet er minder dan één; een telefoon miljarden.' },
-  led: { t: 'LED', kid: 'lampje', s: 'Een lampje dat bijna geen stroom gebruikt. De lange poot moet naar de plus.', x: 'Light Emitting Diode. Laat stroom in één richting door. Over een rode LED staat ongeveer 2 V; de rest vangt de weerstand op.' },
+  led: {inline: 'LED',  t: 'LED', kid: 'lampje', s: 'Een lampje dat bijna geen stroom gebruikt. De lange poot moet naar de plus.', x: 'Light Emitting Diode. Laat stroom in één richting door. Over een rode LED staat ongeveer 2 V; de rest vangt de weerstand op.' },
   breadboard: { t: 'Breadboard', kid: 'prikbord', s: 'Een plaat met gaatjes. De vijf gaatjes in één rij zitten onder de plaat aan elkaar vast.', x: 'In elke rij zijn a tot en met e verbonden en f tot en met j. De middengleuf scheidt links en rechts. De lange rijen aan de rand lopen over de hele lengte door.' },
   rail: { t: 'Voedingsrail', kid: 'plus-rij en min-rij', s: 'De twee lange rijen aan de rand. Rood is plus, blauw is min. Daar haalt alles zijn stroom vandaan.', x: 'Plus heet in schema\'s VCC, min heet GND (ground of massa).' },
-  schakelaar: { t: 'Schakelaar', kid: 'knop', s: 'Een brug die je open of dicht zet. Dicht: stroom loopt. Open: stroom stopt.', x: 'Een drukknop maakt alleen contact zolang je drukt. Bij dit type zijn de pootjes tegenover elkaar altijd verbonden.' },
-  transistor: { t: 'Transistor', kid: 'stroomdeurtje', s: 'Een schakelaar zonder knop. Een klein stroompje op de middelste poot zet de grote stroom open.', x: 'Een BC547 is een NPN-transistor met drie pootjes: collector, basis en emitter. Een kleine basisstroom laat een stroom van collector naar emitter lopen die meer dan 100 keer groter kan zijn.' },
+  schakelaar: {inline: 'schakelaar',  t: 'Schakelaar', kid: 'knop', s: 'Een brug die je open of dicht zet. Dicht: stroom loopt. Open: stroom stopt.', x: 'Een drukknop maakt alleen contact zolang je drukt. Bij dit type zijn de pootjes tegenover elkaar altijd verbonden.' },
+  transistor: {inline: 'transistor',  t: 'Transistor', kid: 'stroomdeurtje', s: 'Een schakelaar zonder knop. Een klein stroompje op de middelste poot zet de grote stroom open.', x: 'Een BC547 is een NPN-transistor met drie pootjes: collector, basis en emitter. Een kleine basisstroom laat een stroom van collector naar emitter lopen die meer dan 100 keer groter kan zijn.' },
   basis: { t: 'Basis', kid: 'stuurpoot', s: 'De middelste poot van het stroomdeurtje. Hier komt het kleine stroompje binnen.', x: 'De basis heeft altijd een weerstand nodig. Zonder loopt er te veel stroom en gaat de transistor stuk.' },
   poort: { t: 'Logische poort', kid: 'poortwachter', s: 'Een schakeling die een ja-of-nee-vraag beantwoordt.', x: 'Een poort heeft ingangen en een uitgang die 0 of 1 zijn. Alle rekenwerk in een computer is opgebouwd uit poorten.' },
   nand: { t: 'NAND-poort', s: 'Zegt ja, behalve als beide ingangen ja zeggen.', x: 'NOT-AND. De uitgang is 0 alleen als alle ingangen 1 zijn. Met alleen NAND-poorten kun je elke andere poort maken.' },
   and: { t: 'AND-poort', kid: 'EN-poort', s: 'Zegt alleen ja als beide ingangen ja zeggen.', x: 'De uitgang is 1 alleen als alle ingangen 1 zijn. In een chip is het een NAND met een omkeerder erachter.' },
   xor: { t: 'XOR-poort', s: 'Zegt ja als precies één van de twee ingangen ja zegt.', x: 'Exclusive OR. De uitgang is 1 als de ingangen verschillen. Bij optellen geeft XOR het cijfer van de som.' },
-  chip: { t: 'Chip', kid: 'zwart blokje', s: 'Een blokje met pootjes. Erin zitten heel veel piepkleine stroomdeurtjes.', x: 'Officieel: geïntegreerde schakeling (IC). De 74HC-serie bevat kant-en-klare poorten en werkt op 2 tot 6 V.' },
-  pin: { t: 'Pin', kid: 'pootje', s: 'Elk pootje van een blokje heeft een nummer en een taak.', x: 'Tel vanaf de inkeping: pin 1 zit linksboven, daarna tegen de klok in. De hoogste pin zit dus rechtsboven, tegenover pin 1.' },
+  chip: {inline: 'chip',  t: 'Chip', kid: 'zwart blokje', s: 'Een blokje met pootjes. Erin zitten heel veel piepkleine stroomdeurtjes.', x: 'Officieel: geïntegreerde schakeling (IC). De 74HC-serie bevat kant-en-klare poorten en werkt op 2 tot 6 V.' },
+  pin: {inline: 'pin',  t: 'Pin', kid: 'pootje', s: 'Elk pootje van een blokje heeft een nummer en een taak.', x: 'Tel vanaf de inkeping: pin 1 zit linksboven, daarna tegen de klok in. De hoogste pin zit dus rechtsboven, tegenover pin 1.' },
   pulldown: { t: 'Pull-down weerstand', s: 'Een stroomrem die een ingang rustig op nee houdt zolang je de knop niet indrukt.', x: 'Een CMOS-ingang die nergens aan vastzit zweeft en pikt storing op. Een weerstand van 10 kΩ naar min geeft een duidelijke 0.' },
   bit: { t: 'Bit', s: 'Eén lampje: aan of uit, 1 of 0.', x: 'De kleinste eenheid van informatie. Acht bits vormen een byte en kunnen 256 verschillende waarden aannemen.' },
   binair: { t: 'Binair', s: 'Tellen met alleen 0 en 1. Elk lampje is twee keer zoveel waard als het lampje ernaast.', x: 'Het tweetallig stelsel. De plaatsen zijn 1, 2, 4, 8, 16 waard in plaats van 1, 10, 100.' },
@@ -66,7 +67,10 @@ const glossary: Record<string, Term> = {
 const knopHulp = { q: 'Zit de knop over de middengleuf, met twee pootjes links en twee rechts?', fix: 'Trek de knop los, draai hem een kwartslag en druk hem opnieuw vast. Hij past maar op één manier goed.' };
 const voedingHulp = { q: 'Zit rood van de voeding in de plus-rij en zwart in de min-rij, en staat de voeding aan?', fix: 'Wissel rood en zwart om als ze verkeerd zitten, en zet de voeding aan.' };
 
-const raw: Omit<Lesson, 'id'>[] = [
+/** Een les zoals hij hier staat; nummer, inleiding en uitleg per stap komen er onderaan bij. */
+type RawLesson = Omit<Lesson, 'id' | 'intro' | 'steps'> & { steps: Omit<Step, 'why' | 'without'>[] };
+
+const raw: RawLesson[] = [
   {
     chapter: 1, title: 'Je eerste lampje', tech: 'De stroomkring',
     goal: 'Laat een lampje branden op je eigen prikbord.',
@@ -199,12 +203,12 @@ const raw: Omit<Lesson, 'id'>[] = [
     tryText: 'Elke knop is een contact. Ingedrukt betekent dicht. Houd deur en raam allebei dicht, en laat er dan één los.',
     predict: { q: 'De deur is dicht, maar het raam staat open. Wat doet het alarm?', opts: ['Het lampje brandt: alarm', 'Het lampje is uit: alles veilig'], a: 0, why: 'Het alarm is pas stil als deur en raam allebei dicht zijn.', set: { A: true, B: false } },
     steps: [
-      { text: 'Steek twee [[stroomdeurtjes|transistor]] in kolom g: het eerste in <b>g4, g5, g6</b>, het tweede in <b>g8, g9, g10</b>. Platte kant naar links.', add: [NPN('g', 4), NPN('g', 8)] },
+      { text: 'Steek twee [[stroomdeurtjes|transistor|transistors]] in kolom g: het eerste in <b>g4, g5, g6</b>, het tweede in <b>g8, g9, g10</b>. Platte kant naar links.', add: [NPN('g', 4), NPN('g', 8)] },
       { text: 'Verbind ze: draadje van <b>f6</b> naar <b>f8</b>. En een draadje van <b>j10</b> naar de <b>min-rij</b>.', add: [W('f6', 'f8', 'yellow'), W('j10', 'R-')] },
       { text: 'Steek de [[stroomrem van 1k|r1k]] van de <b>plus-rij</b> naar <b>j4</b>.', add: [R('R+:8', 'j4', 1000)] },
       { text: 'Steek het [[lampje|led]] met de <b>lange poot in i4</b> en de korte poot in <b>i3</b>. Draadje van <b>j3</b> naar de <b>min-rij</b>.', add: [LED('i4', 'i3', 'yellow', 'D1'), W('j3', 'R-')] },
       { text: 'Zet de knop voor de deur in <b>e12, f12, e14, f14</b> en die voor het raam in <b>e16, f16, e18, f18</b>. Draadjes van de <b>plus-rij</b> naar <b>j12</b> en <b>j16</b>.', add: [BTN(12, 'A'), BTN(16, 'B'), W('R+', 'j12'), W('R+', 'j16')] },
-      { text: 'Twee [[stroomremmen van 10k|r10k]]: van <b>i14</b> naar <b>i5</b> en van <b>h18</b> naar <b>h9</b>.', add: [R('i14', 'i5', 10000), R('h18', 'h9', 10000)] },
+      { text: 'Twee [[stroomremmen van 10k|r10k|weerstanden]]: van <b>i14</b> naar <b>i5</b> en van <b>h18</b> naar <b>h9</b>.', add: [R('i14', 'i5', 10000), R('h18', 'h9', 10000)] },
       { text: 'Sluit de voeding aan op de rijen rechts: rood op plus, zwart op min.', add: [PWR('R')] },
     ],
     inputs: [{ id: 'A', label: 'Deur', kind: 'press', on: 'dicht', off: 'open' }, { id: 'B', label: 'Raam', kind: 'press', on: 'dicht', off: 'open' }],
@@ -240,7 +244,7 @@ const raw: Omit<Lesson, 'id'>[] = [
       { text: 'Druk het [[zwarte blokje|chip]] waar <b>74HC08</b> op staat over de middengleuf. De inkeping wijst naar rij 1. [[Pootje|pin]] 1 komt in <b>e10</b>.', add: [CHIP('74HC08', 10, 'U1')] },
       { text: 'Geef het blokje stroom. Verbind onderaan de linker en rechter <b>plus-rij</b>. Draadje van rechts plus naar <b>j10</b>, en van <b>a16</b> naar de <b>min-rij</b>.', add: [W('L+:30', 'R+:30'), W('R+', 'j10'), W('a16', 'L-')] },
       { text: 'Zet knop A in <b>e2, f2, e4, f4</b> en knop B in <b>e6, f6, e8, f8</b>. Draadjes van rechts <b>plus</b> naar <b>j2</b> en <b>j6</b>.', add: [BTN(2, 'A'), BTN(6, 'B'), W('R+', 'j2'), W('R+', 'j6')] },
-      { text: 'Twee [[stroomremmen van 10k|r10k]] houden de knoppen rustig: van <b>a4</b> naar de <b>min-rij</b> en van <b>a8</b> naar de <b>min-rij</b>.', add: [R('a4', 'L-:8', 10000), R('a8', 'L-:12', 10000)] },
+      { text: 'Twee [[stroomremmen van 10k|r10k|weerstanden]] houden de knoppen rustig: van <b>a4</b> naar de <b>min-rij</b> en van <b>a8</b> naar de <b>min-rij</b>.', add: [R('a4', 'L-:8', 10000), R('a8', 'L-:12', 10000)] },
       { text: 'Breng de knoppen naar het blokje: draadje van <b>c4</b> naar <b>c10</b> en van <b>d8</b> naar <b>d11</b>.', add: [W('c4', 'c10', 'yellow'), W('d8', 'd11', 'green')] },
       { text: 'Het antwoord komt uit pootje 3. [[Stroomrem van 1k|r1k]] van <b>b12</b> naar <b>b19</b>. Lampje met de <b>lange poot in a19</b>, korte poot in de <b>min-rij</b>.', add: [R('b12', 'b19', 1000), LED('a19', 'L-', 'green', 'D1')] },
       { text: 'Sluit de voeding aan: rood op plus, zwart op min.', add: [PWR('L')] },
@@ -399,7 +403,7 @@ const raw: Omit<Lesson, 'id'>[] = [
       { text: 'Druk het [[blokje|chip]] <b>74HC00</b> over de middengleuf met pootje 1 in <b>e10</b>. Inkeping naar rij 1.', add: [CHIP('74HC00', 10, 'U1')] },
       { text: 'Geef het blokje stroom. Verbind onderaan de twee <b>plus-rijen</b>. Draadje van rechts plus naar <b>j10</b> en van <b>a16</b> naar de <b>min-rij</b>.', add: [W('L+:30', 'R+:30'), W('R+', 'j10'), W('a16', 'L-')] },
       { text: 'Zet de knop AAN in <b>e2, f2, e4, f4</b> en de knop UIT in <b>e6, f6, e8, f8</b>. Draadjes van <b>a2</b> en <b>a6</b> naar de <b>min-rij</b>.', add: [BTN(2, 'A'), BTN(6, 'B'), W('a2', 'L-'), W('a6', 'L-')] },
-      { text: 'Twee [[stroomremmen van 10k|r10k]]: van de <b>plus-rij</b> naar <b>a4</b> en van de <b>plus-rij</b> naar <b>a8</b>.', add: [R('L+:6', 'a4', 10000), R('L+:10', 'a8', 10000)] },
+      { text: 'Twee [[stroomremmen van 10k|r10k|weerstanden]]: van de <b>plus-rij</b> naar <b>a4</b> en van de <b>plus-rij</b> naar <b>a8</b>.', add: [R('L+:6', 'a4', 10000), R('L+:10', 'a8', 10000)] },
       { text: 'Breng de knoppen naar het blokje: draadje van <b>b4</b> naar <b>b10</b> en van <b>d8</b> naar <b>d14</b>.', add: [W('b4', 'b10', 'yellow'), W('d8', 'd14', 'green')] },
       { text: 'Nu het geheim: de twee poortwachters luisteren naar elkaar. Draadje van <b>a12</b> naar <b>a13</b> en van <b>c15</b> naar <b>c11</b>.', add: [W('a12', 'a13', 'orange'), W('c15', 'c11', 'purple')] },
       { text: '[[Stroomrem van 1k|r1k]] van <b>b12</b> naar <b>b19</b>. Lampje met de lange poot in <b>a19</b> en de korte in de <b>min-rij</b>.', add: [R('b12', 'b19', 1000), LED('a19', 'L-', 'red', 'D1')] },
@@ -508,7 +512,11 @@ const raw: Omit<Lesson, 'id'>[] = [
 ];
 
 /** De lessen zijn genummerd in de volgorde waarin ze hier staan. */
-const lessons: Lesson[] = raw.map((l, i) => ({ ...l, id: i + 1 }));
+const lessons: Lesson[] = raw.map((l, i) => {
+  const u = uitleg[l.title];
+  if (!u || u.steps.length !== l.steps.length) throw new Error('Uitleg ontbreekt of klopt niet voor: ' + l.title);
+  return { ...l, id: i + 1, intro: u.intro, steps: l.steps.map((st, k) => ({ ...st, why: u.steps[k][0], without: u.steps[k][1] })) };
+});
 
 export const nl: Content = {
   checked: '30 november 2026',

@@ -1,0 +1,226 @@
+/**
+ * De uitleg rond elke les: wat je maakt, wat er gaat gebeuren, het bouwplan en wat je leert.
+ * En per bouwstap: waarom je die stap doet, en wat er gebeurt als je hem weglaat.
+ * De sleutel is de titel van de les; de stappen staan in dezelfde volgorde als in nl.ts.
+ */
+import type { Intro } from './types';
+
+type Uitleg = { intro: Intro; steps: [why: string, without: string][] };
+
+const VOEDING: [string, string] = [
+  'De voeding duwt de stroom rond. Hij gaat er als laatste op, zodat je nooit bouwt aan een schakeling die al aan staat.',
+  'Zonder voeding gebeurt er niets. Sluit je hem te vroeg aan, dan kan een verkeerd gestoken onderdeel meteen stukgaan.',
+];
+const BLOKJE_STROOM: [string, string] = [
+  'Een blokje werkt alleen met eigen stroom: plus op het pootje rechtsboven, min op het pootje linksonder. Het draadje onderaan brengt plus ook naar de rechterkant van het bord.',
+  'Zonder stroom geeft het blokje geen antwoord en blijft het lampje uit.',
+];
+
+export const uitleg: Record<string, Uitleg> = {
+  'Je eerste lampje': {
+    intro: {
+      what: 'Je maakt het simpelste dat er bestaat: een lampje dat brandt. Het lijkt klein, maar elke computer begint hiermee: stroom die een rondje loopt.',
+      happens: 'Zodra je de voeding aansluit, gaat het rode lampje aan en blijft het branden.',
+      plan: ['Eerst de stroomrem, die het lampje beschermt.', 'Dan het lampje zelf.', 'Dan het draadje terug naar min.', 'Als laatste de voeding.'],
+      learn: 'Stroom loopt alleen als er een rondje is, van plus terug naar min.',
+    },
+    steps: [
+      ['De stroomrem (weerstand) knijpt de stroom af, zodat het lampje precies genoeg krijgt.', 'Zonder stroomrem krijgt het lampje veel te veel stroom. Het brandt heel fel en gaat snel stuk.'],
+      ['Het lampje (LED) laat stroom maar in één richting door: van de lange poot naar de korte. Daarom zit de lange poot aan de kant van plus.', 'Zit het lampje andersom, dan gaat er geen stroom doorheen en blijft het uit. Stuk gaat het daar niet van.'],
+      ['Dit draadje brengt de stroom terug naar min. Pas dan is het rondje compleet.', 'Zonder dit draadje loopt de weg dood bij het lampje. Er loopt geen stroom en het lampje blijft uit.'],
+      VOEDING,
+    ],
+  },
+  'De seinlamp': {
+    intro: {
+      what: 'Je maakt een lamp met een knop, zoals een zaklamp of een deurbel. Met kort en lang drukken kun je berichten seinen in morse. Voor een computer is dit het begin van alles: iets dat aan of uit kan.',
+      happens: 'Druk je op de knop, dan brandt het groene lampje. Laat je los, dan gaat het meteen uit.',
+      plan: ['Stroom naar de knop brengen.', 'De knop plaatsen.', 'De stroomrem en het lampje erachter.', 'De voeding als laatste.'],
+      learn: 'Een schakelaar opent en sluit het rondje. Dicht is 1, open is 0.',
+    },
+    steps: [
+      ['Dit draadje brengt stroom van de plus-rij naar de knop.', 'Zonder dit draadje komt er nooit stroom bij de knop, hoe hard je ook drukt.'],
+      ['De knop (schakelaar) is een bruggetje dat alleen dicht is zolang je drukt. Hij zit over de middengleuf, omdat links en rechts daar niet aan elkaar vastzitten.', 'Zonder knop is het rondje altijd open. Steek je er een draadje voor in de plaats, dan brandt het lampje altijd en kun je niet seinen.'],
+      ['De stroomrem (weerstand) beschermt het lampje, net als in de vorige les.', 'Zonder stroomrem gaat het lampje stuk bij de eerste druk op de knop.'],
+      ['Het lampje (LED) laat zien of er stroom loopt. De korte poot gaat rechtstreeks de min-rij in; dat scheelt een draadje.', 'Zonder lampje zie je niet of het rondje dicht is. Zit het andersom, dan blijft het uit.'],
+      VOEDING,
+    ],
+  },
+  'De onzichtbare vinger': {
+    intro: {
+      what: 'Je maakt een schakelaar die niet op je vinger reageert, maar op stroom. In een computer zitten er miljarden van. Alleen zo kan de ene schakeling de andere bedienen, zonder dat er een mens tussen zit.',
+      happens: 'Je drukt op de knop en het lampje gaat aan. Het bijzondere zie je aan de lichtjes: door de knop loopt maar een heel klein stroompje. De stroom voor het lampje neemt een andere weg.',
+      plan: ['Eerst het stroomdeurtje en zijn weg naar min.', 'Dan het lampje met zijn stroomrem.', 'Dan het stuurgedeelte: de knop en een grote stroomrem.', 'De voeding als laatste.'],
+      learn: 'Een klein stroompje kan een grote stroom aan- en uitzetten.',
+    },
+    steps: [
+      ['Het stroomdeurtje (transistor) is een schakelaar die je met stroom bedient in plaats van met je vinger. De platte kant bepaalt welke poot waar zit.', 'Zit het deurtje andersom, dan zijn de buitenste pootjes verwisseld. Het lampje gaat dan niet of maar heel zwak aan.'],
+      ['De onderste poot van het deurtje is de uitgang naar min. Hierlangs loopt straks de stroom van het lampje weg.', 'Zonder dit draadje kan de stroom van het lampje nergens heen, ook niet als het deurtje openstaat.'],
+      ['Deze stroomrem (weerstand) beschermt het lampje. Hij haalt zijn stroom rechtstreeks van plus, niet via de knop.', 'Zonder deze stroomrem krijgen het lampje en het deurtje te veel stroom en kunnen ze allebei stukgaan.'],
+      ['Het lampje (LED) zit tussen de stroomrem en de bovenste poot van het deurtje. De stroom moet dus door het deurtje om bij min te komen.', 'Zonder lampje zie je niet of het deurtje open of dicht is.'],
+      ['Dit is het stuurgedeelte. De knop laat straks een heel klein stroompje door naar het deurtje.', 'Zonder knop krijgt het deurtje nooit een stuurstroompje en blijft het altijd dicht.'],
+      ['Deze grote stroomrem (weerstand) maakt van de stroom uit de knop een piepklein stuurstroompje voor de middelste poot.', 'Zonder deze stroomrem loopt er veel te veel stroom de middelste poot in en gaat het deurtje stuk.'],
+      VOEDING,
+    ],
+  },
+  'Het nachtlampje': {
+    intro: {
+      what: 'Je maakt een lampje dat zelf merkt dat het donker wordt, zoals een straatlantaarn. Het is je eerste schakeling die iets doet zonder dat jij een knop indrukt: ze meet iets en beslist zelf.',
+      happens: 'In het licht blijft het lampje uit. Houd je je hand boven de sensor, dan gaat het aan.',
+      plan: ['Het stroomdeurtje en zijn weg naar min.', 'Het lampje met zijn stroomrem.', 'De lichtsensor, die de plaats van de knop inneemt.', 'Een heel grote stroomrem voor het stuurstroompje, en dan de voeding.'],
+      learn: 'Een sensor kan de plaats van je vinger innemen.',
+    },
+    steps: [
+      ['Het stroomdeurtje (transistor) zet straks het lampje aan en uit. Het draadje verbindt zijn onderste poot met min.', 'Zonder deurtje kan de sensor het lampje niet bedienen: de sensor laat zelf veel te weinig stroom door.'],
+      ['Het lampje (LED) met zijn stroomrem (weerstand), precies zoals in de vorige les.', 'Zonder stroomrem gaat het lampje stuk zodra het deurtje opengaat.'],
+      ['De lichtsensor (LDR) is een stroomrem die minder remt als er licht op valt. In het licht laat hij het stuurstroompje wegstromen naar min, zodat het deurtje dicht blijft.', 'Zonder sensor gaat al het stuurstroompje naar het deurtje. Het lampje brandt dan altijd, ook overdag.'],
+      ['Deze heel grote stroomrem (weerstand) levert het stuurstroompje. Dat stroompje kiest: door de sensor naar min, of het deurtje in.', 'Zonder deze stroomrem is er geen stuurstroompje en blijft het lampje altijd uit, hoe donker het ook is.'],
+      VOEDING,
+    ],
+  },
+  'Het alarm': {
+    intro: {
+      what: 'Je maakt een inbraakalarm met twee contacten: één op de deur en één op het raam. Het is je eerste schakeling die een vraag beantwoordt: is alles dicht? Zo\'n schakeling heet een poort, en een computer rekent ermee.',
+      happens: 'Houd je beide knoppen ingedrukt, dan is alles dicht en blijft het lampje uit. Laat je er één los, dan gaat het lampje aan: alarm.',
+      plan: ['Twee stroomdeurtjes achter elkaar.', 'Het lampje ernaast, met zijn stroomrem.', 'Twee knoppen die elk één deurtje bedienen.', 'De voeding als laatste, op de rijen rechts.'],
+      learn: 'Met twee stroomdeurtjes maak je een schakeling die een vraag met ja of nee beantwoordt.',
+    },
+    steps: [
+      ['Twee stroomdeurtjes (transistors) achter elkaar. De stroom komt er alleen langs als ze allebei openstaan.', 'Met maar één deurtje let het alarm op één contact. De deur of het raam doet dan niet meer mee.'],
+      ['Het gele draadje zet de twee deurtjes achter elkaar. Het andere draadje verbindt het onderste deurtje met min.', 'Zonder deze draadjes is er geen weg langs de deurtjes naar min. Het lampje blijft dan altijd aan.'],
+      ['Deze stroomrem (weerstand) levert de stroom voor het lampje en beschermt het ook.', 'Zonder deze stroomrem krijgt het lampje geen stroom. Zet je er een draadje voor in de plaats, dan maak je kortsluiting zodra beide deurtjes openstaan.'],
+      ['Het lampje (LED) zit naast de deurtjes, niet erachter. Staan de deurtjes dicht, dan moet de stroom door het lampje. Staan ze open, dan neemt de stroom die makkelijke weg en slaat hij het lampje over.', 'Zonder lampje heb je geen alarm dat je kunt zien.'],
+      ['Elke knop (schakelaar) is een contact: ingedrukt betekent dicht. De draadjes brengen stroom naar de knoppen.', 'Zonder knoppen krijgen de deurtjes nooit een stuurstroompje. Het alarm gaat dan altijd af.'],
+      ['Elke knop stuurt via een grote stroomrem (weerstand) één deurtje aan: de deur het bovenste, het raam het onderste.', 'Zonder deze stroomremmen krijgen de deurtjes te veel stuurstroom en gaan ze stuk.'],
+      ['De voeding gaat er als laatste op, dit keer op de rijen rechts, omdat de hele schakeling aan die kant zit.', VOEDING[1]],
+    ],
+  },
+  'Het geheime slot': {
+    intro: {
+      what: 'Je maakt een slot met twee knoppen, zoals een kluis waar twee mensen tegelijk hun sleutel moeten omdraaien. Dit keer bouw je de poort niet zelf: hij zit kant-en-klaar in een zwart blokje.',
+      happens: 'Met één knop gebeurt er niets. Pas als beide knoppen tegelijk zijn ingedrukt, gaat het groene lampje aan: het slot is open.',
+      plan: ['Het blokje plaatsen en stroom geven.', 'Twee knoppen, elk met een stroomrem die ze in rust op nee houdt.', 'De knoppen verbinden met het blokje.', 'Het lampje op de uitgang, en de voeding als laatste.'],
+      learn: 'Een chip is een blokje vol poortwachters. Deze zegt alleen ja als beide ingangen ja zeggen.',
+    },
+    steps: [
+      ['In dit blokje (chip) zitten vier poortwachters, kant-en-klaar. De inkeping laat zien waar pootje 1 zit.', 'Zet je het blokje andersom, dan komen plus en min op de verkeerde pootjes. Het wordt heet en kan stukgaan.'],
+      BLOKJE_STROOM,
+      ['De twee knoppen (schakelaars) zijn de twee sleutels. Ingedrukt geven ze plus door: dat betekent ja.', 'Zonder knoppen kan niemand het slot bedienen.'],
+      ['Deze stroomremmen (weerstanden) houden een knop die los is rustig op min: een duidelijk nee.', 'Zonder deze stroomremmen hangt een losse knop nergens aan vast. Het blokje ziet dan soms ja en soms nee, en het lampje doet vreemd.'],
+      ['Deze draadjes brengen het antwoord van elke knop naar een ingang van de eerste poortwachter: pootje 1 en pootje 2.', 'Zonder deze draadjes hoort de poortwachter niets van de knoppen.'],
+      ['Op pootje 3 geeft de poortwachter zijn antwoord. Het lampje (LED) laat dat zien. De stroomrem (weerstand) beschermt het lampje en het blokje.', 'Zonder stroomrem vraagt het lampje meer stroom dan het blokje mag leveren.'],
+      VOEDING,
+    ],
+  },
+  'De traplamp': {
+    intro: {
+      what: 'Je maakt de schakeling van een traplicht: één lamp die je op twee plekken kunt bedienen. Het idee erachter gebruikt een computer bij optellen, dus je komt het snel weer tegen.',
+      happens: 'Zet je één schakelaar om, dan verandert de lamp altijd: aan wordt uit, uit wordt aan. Het maakt niet uit welke van de twee je pakt.',
+      plan: ['Het blokje plaatsen en stroom geven.', 'Twee draadjes die elk een schakelaar zijn.', 'De lamp op de uitgang.', 'De voeding als laatste.'],
+      learn: 'Deze poortwachter zegt ja als de twee ingangen verschillend zijn.',
+    },
+    steps: [
+      ['In dit blokje (chip) zitten vier poortwachters die kijken of twee ingangen van elkaar verschillen.', 'Met het blokje uit de vorige les brandt de lamp alleen als beide schakelaars aan staan. Dan kun je hem boven niet meer uitzetten.'],
+      BLOKJE_STROOM,
+      ['Elk draadje is een schakelaar met twee standen: in de min-rij is uit, in de plus-rij is aan.', 'Een draadje dat loshangt geeft geen duidelijk ja of nee. De lamp gaat dan willekeurig aan en uit.'],
+      ['De lamp (LED) op de uitgang, met een stroomrem (weerstand) die lamp en blokje beschermt.', 'Zonder stroomrem vraagt de lamp meer stroom dan het blokje mag leveren.'],
+      VOEDING,
+    ],
+  },
+  'Geheimtaal van lampjes': {
+    intro: {
+      what: 'Je leert de geheimtaal waarin een computer getallen opschrijft. Je hebt er alleen lampjes voor nodig die aan of uit kunnen, en die heb je al gebouwd.',
+      happens: 'Je zet lampjes aan en uit op het scherm en ziet welk getal ze samen maken.',
+      plan: ['Ontdek wat elk lampje waard is.', 'Maak de getallen uit de opdrachten.', 'Lees daarna zelf een getal af.'],
+      learn: 'Met genoeg lampjes kun je elk getal maken.',
+    },
+    steps: [],
+  },
+  'Optellen met lampjes': {
+    intro: {
+      what: 'Je maakt een schakeling die kan rekenen. Hij telt twee bits bij elkaar op en laat de uitkomst zien in lampjes. Dit is het kleinste stukje van elke rekenmachine en elke computer.',
+      happens: 'Je zet A en B op 0 of 1. Bij 1 + 0 brandt het lampje van 1. Bij 1 + 1 gaat dat uit en brandt het lampje van 2.',
+      plan: ['Twee blokjes plaatsen en stroom geven.', 'Twee draadjes voor A en B.', 'A en B doorgeven aan het tweede blokje.', 'Twee lampjes voor de uitkomst, en dan de voeding.'],
+      learn: 'Optellen is niets anders dan twee poortwachters die samenwerken.',
+    },
+    steps: [
+      ['Je hebt twee soorten poortwachters nodig. Het bovenste blokje (chip 74HC86) kijkt of A en B verschillen, het onderste (74HC08) of ze allebei 1 zijn.', 'Met maar één blokje heb je alleen het lampje van 1, of alleen het lampje van 2. Optellen lukt dan niet.'],
+      ['Allebei de blokjes krijgen hun eigen plus en min.', 'Een blokje zonder stroom geeft geen antwoord, en zijn lampje blijft uit.'],
+      ['De twee draadjes zijn de getallen die je optelt: elk 0 of 1.', 'Een draadje dat loshangt geeft een willekeurige uitkomst.'],
+      ['Beide blokjes moeten dezelfde A en B zien. Deze draadjes geven ze door aan het onderste blokje.', 'Zonder deze draadjes weet het onderste blokje niet wat A en B zijn, en klopt het lampje van 2 niet.'],
+      ['Dit lampje (LED) laat het antwoord van het bovenste blokje zien. Het is één waard.', 'Zonder dit lampje zie je de uitkomst 1 niet.'],
+      ['Dit lampje laat het antwoord van het onderste blokje zien. Het is twee waard, en brandt als de som niet meer in het eerste lampje past.', 'Zonder dit lampje lijkt 1 + 1 nul te zijn.'],
+      VOEDING,
+    ],
+  },
+  'De rekenmachine': {
+    intro: {
+      what: 'Je maakt een echte rekenmachine: twee getallen erin, de som eruit. Alles wat je tot nu toe leerde komt samen: lampjes, blokjes en tellen met 0 en 1.',
+      happens: 'Je stelt twee getallen in, elk tot 15. De lampjes laten de uitkomst zien: tel de waarden van de brandende lampjes bij elkaar op.',
+      plan: ['Het blokje plaatsen en stroom geven.', 'Acht draadjes voor de twee getallen.', 'Vijf lampjes voor de uitkomst.', 'De voeding als laatste.'],
+      learn: 'Een rekenmachine is een rij optellers die elkaar doorgeven wat ze onthouden.',
+    },
+    steps: [
+      ['In dit blokje (chip) zitten vier optellers naast elkaar. Wat je in de vorige les met twee blokjes bouwde, zit hier vier keer in.', 'Zonder dit blokje zou je acht losse blokjes en tientallen draadjes nodig hebben.'],
+      ['Het blokje krijgt stroom, en plus en min gaan naar beide kanten van het bord. Het draadje op a14 vertelt het blokje dat er vooraf niets te onthouden is.', 'Zonder het draadje op a14 telt de rekenmachine er soms zomaar 1 bij op.'],
+      ['Vier draadjes vormen samen getal A. Elk draadje heeft een eigen waarde: 1, 2, 4 en 8.', 'Een draadje dat loshangt maakt van A een willekeurig getal.'],
+      ['Vier draadjes vormen samen getal B, met dezelfde waarden.', 'Een draadje dat loshangt maakt van B een willekeurig getal.'],
+      ['De lampjes (LED\'s) van 1 en 2 laten de laagste twee plaatsen van de uitkomst zien. Elke uitgang krijgt een eigen stroomrem (weerstand).', 'Zonder deze lampjes mis je de 1 en de 2 in de uitkomst.'],
+      ['De lampjes van 4, 8 en 16. Het rode lampje van 16 gaat aan als de uitkomst niet meer in vier lampjes past.', 'Zonder het lampje van 16 lijkt 8 + 8 nul te zijn.'],
+      VOEDING,
+    ],
+  },
+  'Het lampje dat onthoudt': {
+    intro: {
+      what: 'Je maakt het kleinste geheugen dat er bestaat. Tot nu toe vergat elke schakeling alles zodra je losliet. Een computer moet getallen kunnen bewaren, en dat begint hier.',
+      happens: 'Je drukt kort op AAN: het lampje gaat aan en blijft aan, ook als je loslaat. Pas na een druk op UIT gaat het uit.',
+      plan: ['Het blokje plaatsen en stroom geven.', 'Twee knoppen die in rust op plus staan.', 'De knoppen verbinden met het blokje.', 'Twee kruisdraadjes: daar zit het geheugen. Dan het lampje en de voeding.'],
+      learn: 'Geheugen ontstaat als twee poortwachters naar elkaars antwoord luisteren.',
+    },
+    steps: [
+      ['In dit blokje (chip) zitten vier poortwachters. Twee ervan laat je straks naar elkaar luisteren.', 'Zonder blokje zou je het geheugen van losse stroomdeurtjes moeten bouwen. Dat kan, maar het zijn er vier.'],
+      BLOKJE_STROOM,
+      ['De knoppen (schakelaars) AAN en UIT. Bij deze schakeling trekt een ingedrukte knop zijn ingang naar min.', 'Zonder knoppen kun je het geheugen niet zetten of wissen.'],
+      ['Deze stroomremmen (weerstanden) houden de ingangen op plus zolang je niet drukt. Dat is hier de ruststand.', 'Zonder deze stroomremmen hangen de ingangen nergens aan vast en verandert het lampje vanzelf.'],
+      ['Deze draadjes brengen AAN naar de eerste poortwachter en UIT naar de tweede.', 'Zonder deze draadjes hoort het blokje niets van de knoppen.'],
+      ['Dit is het geheim van geheugen. Het antwoord van de ene poortwachter gaat naar de ingang van de andere, en andersom. Zo houden ze elkaar vast.', 'Zonder deze kruisdraadjes luisteren de poortwachters niet naar elkaar. Het lampje onthoudt dan niets en doet onvoorspelbaar.'],
+      ['Het lampje (LED) laat zien wat het geheugen onthoudt. De stroomrem (weerstand) beschermt lampje en blokje.', 'Zonder lampje onthoudt het geheugen nog steeds, maar zie je het niet.'],
+      VOEDING,
+    ],
+  },
+  'De tikker': {
+    intro: {
+      what: 'Je maakt een tikker: een schakeling die zelf de maat slaat. Een computer doet alles stap voor stap, en de tikker zegt wanneer de volgende stap begint.',
+      happens: 'Zodra de voeding erop zit, gaat het lampje vanzelf aan en uit, ongeveer elke anderhalve seconde. Je hoeft niets aan te raken.',
+      plan: ['Het blokje plaatsen en stroom geven.', 'Twee stroomremmen die het tempo bepalen.', 'Het emmertje dat vol- en leegloopt.', 'Het lampje op de uitgang, en de voeding als laatste.'],
+      learn: 'Tijd maak je met een emmertje dat volloopt en weer leegloopt.',
+    },
+    steps: [
+      ['Dit blokje (chip) is een kant-en-klare tikker. Het bewaakt hoe vol het emmertje is en zet zijn uitgang aan en uit.', 'Zonder dit blokje zou je de tikker van losse stroomdeurtjes moeten bouwen.'],
+      ['Plus op pootje 8, min op pootje 1. Het draadje op a13 zet de pauzeknop van het blokje uit.', 'Zonder het draadje op a13 kan het blokje zomaar stilvallen.'],
+      ['Langs deze stroomrem (weerstand) loopt het emmertje vol.', 'Zonder deze stroomrem komt er geen stroom bij het emmertje. Het tikken begint dan nooit en het lampje blijft branden.'],
+      ['Deze grotere stroomrem (weerstand) bepaalt het tempo: hoe groter, hoe langzamer het emmertje vol- en leegloopt.', 'Zonder deze stroomrem zit het emmertje nergens aan vast. Het loopt nooit vol en het lampje blijft gewoon branden.'],
+      ['Via dit draadje voelt het blokje hoe vol het emmertje is.', 'Zonder dit draadje zit het emmertje los van de rest. Het lampje blijft dan gewoon branden.'],
+      ['Het emmertje (condensator) slaat stroom op. Vollopen en leeglopen kost tijd, en die tijd is de tik.', 'Zonder emmertje is er niets dat tijd kost. Het lampje knippert dan zo snel dat het lijkt alsof het zwak blijft branden.'],
+      ['Het lampje (LED) op de uitgang laat elke tik zien. De stroomrem (weerstand) beschermt lampje en blokje.', 'Zonder lampje tikt het blokje gewoon door, maar zie je het niet.'],
+      ['De voeding gaat er als laatste op. Deze tikker werkt het best op 5 volt; drie batterijen zitten precies op de ondergrens.', VOEDING[1]],
+    ],
+  },
+  'Het geheugenvakje': {
+    intro: {
+      what: 'Je maakt een vakje dat één bit bewaart, en dat alleen kijkt als jij het zegt. Zo werkt het geheugen van elke computer: rijen vakjes die op het juiste moment iets vastleggen.',
+      happens: 'Je kiest 0 of 1 en drukt op BEWAAR: het lampje neemt je keuze over. Verander je daarna je keuze, dan blijft het lampje staan tot je weer op BEWAAR drukt.',
+      plan: ['Het blokje plaatsen en stroom geven.', 'Twee pootjes vastzetten die je nu niet gebruikt.', 'Een draadje voor je keuze en een knop voor BEWAAR.', 'Het lampje op de uitgang, en de voeding als laatste.'],
+      learn: 'Een geheugenvakje legt vast wat het ziet op het moment van het seintje.',
+    },
+    steps: [
+      ['In dit blokje (chip) zitten twee geheugenvakjes. Je gebruikt er één.', 'Zonder dit blokje zou je het vakje uit zes poortwachters moeten bouwen.'],
+      BLOKJE_STROOM,
+      ['Het vakje heeft een pootje om te wissen en een om te zetten. Die gebruik je nu niet, dus zet je ze vast op plus: de ruststand.', 'Zonder deze draadjes wordt het vakje steeds gewist of gezet, wat je ook kiest.'],
+      ['Dit draadje is je keuze: wat je wilt bewaren.', 'Een draadje dat loshangt geeft een willekeurige keuze.'],
+      ['De knop (schakelaar) BEWAAR geeft het vakje het seintje om te kijken. De stroomrem (weerstand) houdt de knop in rust op min.', 'Zonder de stroomrem krijgt het vakje ook seintjes als je niet drukt, en bewaart het op willekeurige momenten.'],
+      ['Het lampje (LED) laat zien wat er in het vakje zit. De stroomrem (weerstand) beschermt lampje en blokje.', 'Zonder lampje bewaart het vakje nog steeds, maar zie je het niet.'],
+      VOEDING,
+    ],
+  },
+};

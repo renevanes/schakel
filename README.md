@@ -7,6 +7,7 @@ Leer zelf een computer bouwen: van één lampje tot een rekenmachine, en later e
 ## Wat erin zit
 
 - **Dertien lessen in vier hoofdstukken**: Licht, Slimme schakelingen, Rekenmachine en Geheugen. Je maakt onder meer een seinlamp, een nachtlampje, een alarm, een geheim slot, een rekenmachine die optelt tot 30, een tikker en een geheugenvakje.
+- **Uitleg bij alles**: elke les begint met wat je maakt, wat er gaat gebeuren, het bouwplan en wat je leert. Elke bouwstap zegt waarom hij nodig is en wat er gebeurt als je hem weglaat.
 - **Elke les in zeven korte fasen**: doel, proberen op het scherm, voorspellen, bouwen, testen, snappen, verder. Het vakwoord komt pas na het snappen.
 - **Een draaibaar prikbord in 3D.** Per bouwstap licht het nieuwe onderdeel op, de gaatjes zijn gemarkeerd en de rest van het bord is vervaagd. Bewegende lichtjes laten zien hoe de stroom loopt.
 - **Hulp als het niet werkt**: vragen die elk één oorzaak uitsluiten.
@@ -31,6 +32,7 @@ npm run build    # typecheck en productiebuild in dist/
 | --- | --- |
 | `src/core.ts` | Het prikbord, de onderdelen, de simulatie, het stroompad en de controles. Geen DOM, geen 3D. |
 | `src/content/nl.ts` | Alle Nederlandse inhoud: lessen, begrippen, onderdelen, hoofdstukken. |
+| `src/content/nl-uitleg.ts` | De inleiding per les en het waarom per bouwstap. |
 | `src/content/types.ts` | De vorm van de inhoud. Een vertaling is een tweede bestand met dezelfde vorm. |
 | `src/stage.ts` | De 3D-weergave (three.js). Wordt pas geladen als je een les opent. |
 | `src/main.ts` | De schermen en de lesfasen. |

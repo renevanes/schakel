@@ -12,10 +12,16 @@ describe('elke les', () => {
     });
     it(`les ${lesson.id} verwijst alleen naar bestaande begrippen en onderdelen`, () => {
       const text = [lesson.tryText, lesson.snap, ...lesson.steps.map((s) => s.text)].join(' ');
-      const used = [...text.matchAll(/\[\[[^|\]]+\|([^\]]+)\]\]/g)].map((m) => m[1]);
+      const used = [...text.matchAll(/\[\[[^|\]]+\|([^|\]]+)(?:\|[^\]]+)?\]\]/g)].map((m) => m[1]);
       for (const id of [...used, ...lesson.names]) expect(nl.glossary[id], 'begrip ' + id).toBeDefined();
       for (const [id] of lesson.parts) expect(nl.parts[id], 'onderdeel ' + id).toBeDefined();
       expect(lesson.predict.opts[lesson.predict.a]).toBeDefined();
+    });
+    it(`les ${lesson.id} legt uit wat je maakt en waarom elke stap nodig is`, () => {
+      const { what, happens, plan, learn } = lesson.intro;
+      for (const t of [what, happens, learn, ...plan]) expect(t.length).toBeGreaterThan(15);
+      expect(plan.length).toBeGreaterThanOrEqual(3);
+      for (const s of lesson.steps) { expect(s.why.length).toBeGreaterThan(20); expect(s.without.length).toBeGreaterThan(20); }
     });
   }
 });

@@ -24,7 +24,10 @@ const lessonById = (id: number) => C.lessons.find((l) => l.id === id);
 const LED_CSS: Record<string, string> = { red: '#e23b3b', green: '#2fb457', yellow: '#e0b000' };
 
 /** [[gewoon woord|begrip]] wordt een knop die de echte naam laat zien. */
-const rich = (text: string) => text.replace(/\[\[([^|\]]+)\|([^\]]+)\]\]/g, '<button class="word" type="button" data-term="$2">$1</button>');
+const rich = (text: string) => text.replace(/\[\[([^|\]]+)\|([^|\]]+)(?:\|([^\]]+))?\]\]/g, (_, label: string, id: string, plural?: string) => {
+  const real = plural ?? C.glossary[id]?.inline;
+  return '<button class="word" type="button" data-term="' + id + '">' + label + (real && real.toLowerCase() !== label.toLowerCase() ? ' (' + real + ')' : '') + '</button>';
+});
 
 const ICONS: Record<string, string> = {
   lamp: '<path d="M14 26h12M16 31h8M20 5a9 9 0 0 0-6 15.7c1.3 1.2 2 2.4 2 4.3h8c0-1.9.7-3.1 2-4.3A9 9 0 0 0 20 5z"/>',
@@ -109,7 +112,9 @@ function renderLesson(id: number): void {
       case 'doel':
         return '<div class="row pills"><span class="pill">Les ' + L.id + '</span>' + (L.own ? '<span class="pill own">Je bouwt hier zelf wat er in een chip zit</span>' : '') + (store.done[L.id] ? '<span class="pill ok">Klaar</span>' : '') + '</div>' +
           '<h1>' + L.title + '</h1><p class="lead">' + L.goal + '</p>' +
-          '<p class="note">' + (built ? 'Eerst proberen op het scherm, daarna bouwen in ' + L.steps.length + ' stappen.' : 'Deze les doe je op het scherm. Je hebt geen onderdelen nodig.') + '</p>' + nav('Laat zien', false);
+          '<div class="card intro"><h3>Wat je maakt</h3><p>' + L.intro.what + '</p><h3>Wat er gaat gebeuren</h3><p>' + L.intro.happens + '</p>' +
+          '<h3>' + (built ? 'Zo bouwen we het' : 'Zo doen we het') + '</h3><ol class="plain">' + L.intro.plan.map((x) => '<li>' + x + '</li>').join('') + '</ol><h3>Dit leer je</h3><p>' + L.intro.learn + '</p></div>' +
+          '<p class="note">' + (built ? 'Je probeert het eerst op het scherm. Daarna bouw je het in ' + L.steps.length + ' stappen.' : 'Deze les doe je op het scherm. Je hebt geen onderdelen nodig.') + '</p>' + nav('Laat zien', false);
       case 'probeer':
         return '<h2>Probeer het eerst</h2><p>' + rich(L.tryText) + '</p>' + (L.play === 'bits' ? '<div class="card stack" id="bits"></div>' : '<div class="card stack">' + controls(L, st, out) + '</div>') + nav('Verder');
       case 'voorspel': {
@@ -118,8 +123,10 @@ function renderLesson(id: number): void {
           (answered ? '<div class="card stack"><p class="say">' + (predicted === p.a ? 'Goed gezien!' : 'Net anders dan je dacht.') + '</p><p>' + p.why + '</p>' + (built && p.set ? controls(L, st, out) : '') + '</div>' + nav(built ? 'Nu zelf bouwen' : 'Verder') : nav('Sla over'));
       }
       case 'bouw':
-        return '<div class="card step"><div class="count"><span>Stap ' + (step + 1) + ' van ' + L.steps.length + '</span><span class="dots">' + L.steps.map((_, i) => '<i class="' + (i <= step ? 'on' : '') + '"></i>').join('') + '</span></div>' +
-          '<p>' + rich(L.steps[step].text) + '</p><div class="row" style="margin-top:12px"><button class="btn" type="button" data-step="-1">' + (step === 0 ? 'Terug' : 'Vorige') + '</button><button class="btn primary" type="button" data-step="1">' + (step === last ? 'Klaar met bouwen' : 'Volgende stap') + '</button></div></div>' +
+        return (step === 0 ? '<details class="card plan"><summary>Het bouwplan</summary><ol class="plain">' + L.intro.plan.map((x) => '<li>' + x + '</li>').join('') + '</ol></details>' : '') +
+          '<div class="card step"><div class="count"><span>Stap ' + (step + 1) + ' van ' + L.steps.length + '</span><span class="dots">' + L.steps.map((_, i) => '<i class="' + (i <= step ? 'on' : '') + '"></i>').join('') + '</span></div>' +
+          '<p>' + rich(L.steps[step].text) + '</p><p class="why"><b>Waarom?</b> ' + L.steps[step].why + '</p>' +
+          '<details class="more"><summary>En als je dit weglaat?</summary><p>' + L.steps[step].without + '</p></details><div class="row" style="margin-top:12px"><button class="btn" type="button" data-step="-1">' + (step === 0 ? 'Terug' : 'Vorige') + '</button><button class="btn primary" type="button" data-step="1">' + (step === last ? 'Klaar met bouwen' : 'Volgende stap') + '</button></div></div>' +
           '<p class="note">Nog geen onderdelen? Kijk gerust mee. Wat je nodig hebt staat bij <a href="#onderdelen">Onderdelen</a>.</p>';
       case 'test':
         if (helpAt < 0) return '<h2>Werkt het bij jou?</h2><p>Probeer het op je eigen bord. Hier zie je wat er hoort te gebeuren.</p><div class="card stack">' + controls(L, st, out) + '</div>' +

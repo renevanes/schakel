@@ -279,7 +279,8 @@ export class Stage {
     let power = false;
     for (const b of this.parts) {
       b.group.visible = b.step <= i; b.hl = b.step === i;
-      if (b.group.visible && b.part.t !== 'power') holes.push(...terminals(b.part, this.state).filter((h) => !h.rail));
+      /* Een gaatje in de plus- of min-rij telt mee als het onderdeel ook in het middenveld zit. */
+      if (b.group.visible && b.part.t !== 'power') { const t = terminals(b.part, this.state); if (t.some((h) => !h.rail)) holes.push(...t); }
       if (!b.hl) { b.mats.forEach((m) => { m.emissiveIntensity = 0; }); continue; }
       b.mats.forEach((m) => m.emissive.setHex(AMBER));
       power = power || b.part.t === 'power';
