@@ -1,0 +1,2 @@
+Over Schakel en Wat is er nieuw: elke versie heeft een nummer en een lijst met wijzigingen.
+Het label Prototype is nu Bèta.

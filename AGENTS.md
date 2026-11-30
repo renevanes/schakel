@@ -1,0 +1,29 @@
+# Werkafspraken voor Schakel
+
+Schakel is een leerplatform waarmee je zelf een computer leert bouwen, voor iedereen vanaf 8 jaar.
+Deze afspraken gelden voor iedereen die aan de code werkt, ook voor agents.
+
+## Taal
+
+- Alles wat een gebruiker leest is Nederlands, in gewone woorden. Het vakwoord staat erbij tussen haakjes: stroomrem (weerstand).
+- Berichten aan Rene, commitberichten en wijzigingsregels zijn Nederlands.
+
+## Versies en wijzigingen
+
+- Elke wijziging die een gebruiker merkt krijgt een eigen bestand in `wijzigingen/`: één regel per wijziging, eindigend op een punt. Zie `wijzigingen/LEESMIJ.md`.
+- Pas `changelog.json` en het versienummer in `package.json` nooit met de hand aan. De workflow Publiceren doet dat bij een push naar `main`: hij verhoogt het versienummer, zet de tag `versie-<nummer>`, maakt een release met de wijzigingen en zet de site live.
+- Zolang niet elke les met echte onderdelen is nagebouwd blijft de versie 0.x en heet Schakel bèta. Versie 1.0 komt daarna, via Run workflow met Hoofdversie omhoog.
+- Controleer na een push of de run Publiceren geslaagd is en meld het nieuwe versienummer.
+
+## Kwaliteit
+
+- Draai voor elke push `npm test` en `npm run build`. Beide moeten slagen.
+- Elke schakeling wordt nagerekend door `checkCircuit` in `src/core.ts`. Een nieuwe les is pas klaar als hij daar zonder fouten doorheen komt en uitleg heeft bij het lesbegin en bij elke stap.
+- Gebruik altijd de nieuwste versies van bibliotheken, tools en Actions.
+- De site moet volledig werken op een telefoon, ook zonder internet. Haal niets op bij andere bedrijven: geen lettertypes, scripts of statistieken van buiten.
+
+## Inhoud
+
+- Een nieuw onderdeel wordt eerst voorgesteld in de les Je spullen, voordat een les het gebruikt.
+- Winkellinks en prijzen zijn nagekeken. Zet de datum in `checked` in `src/content/nl.ts`.
+- Schrijf nergens dat een les echt gebouwd is als dat niet zo is.

@@ -1,0 +1,24 @@
+# Test en bouwt elke pull request en elke branch behalve main. Op main doet Publiceren dit.
+name: Bouwen en testen
+
+on:
+  pull_request:
+  push:
+    branches-ignore: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  testen:
+    name: Testen en bouwen
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: lts/*
+          cache: npm
+      - run: npm ci
+      - run: npm test
+      - run: npm run build

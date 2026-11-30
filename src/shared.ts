@@ -1,0 +1,76 @@
+/** Wat alle schermen delen: de inhoud, de opgeslagen voortgang en kleine hulpjes voor opmaak. */
+import changelog from '../changelog.json';
+import { nl } from './content/nl';
+import type { Lesson } from './content/types';
+import { decode, encode } from './transfer';
+
+export const C = nl;
+export const LOG: { version: string; date: string; changes: string[] }[] = changelog;
+export const VERSION = LOG[0].version;
+
+export interface TestLog { steps: boolean[]; result?: 'ok' | 'nok'; note?: string }
+/** done en order gebruiken de vaste naam (slug) van een les, zodat voortgang blijft kloppen als de volgorde verandert. */
+export interface Store { done: Record<string, boolean>; have: Record<string, boolean>; test: Record<string, TestLog>; order: string[] }
+
+const KEY = 'schakel.v4';
+export const store: Store = { done: {}, have: {}, test: {}, order: [] };
+try {
+  const now = localStorage.getItem(KEY), old = localStorage.getItem('schakel.v3');
+  if (now) Object.assign(store, JSON.parse(now));
+  else if (old) {
+    /* Versie 0.1 bewaarde voortgang op lesnummer. Sindsdien staan er twee lessen voor. */
+    const v3 = JSON.parse(old) as { done?: Record<string, boolean>; have?: Record<string, boolean> };
+    for (const [n, v] of Object.entries(v3.done ?? {})) { const l = C.lessons[+n + 1]; if (v && l) store.done[l.slug] = true; }
+    Object.assign(store.have, v3.have ?? {});
+  }
+} catch { /* zonder opslag werkt alles ook */ }
+export const save = (): void => { try { localStorage.setItem(KEY, JSON.stringify(store)); } catch { /* idem */ } };
+
+export const $ = <E extends HTMLElement>(sel: string, el: ParentNode = document): E => el.querySelector<E>(sel)!;
+export const view = $('#view');
+export const euro = (n: number): string => '€ ' + n.toFixed(2).replace('.', ',');
+export const lessonById = (id: number): Lesson | undefined => C.lessons.find((l) => l.id === id);
+export const doneCount = (): number => C.lessons.filter((l) => store.done[l.slug]).length;
+export const nextLesson = (): Lesson => C.lessons.find((l) => !store.done[l.slug]) ?? C.lessons[0];
+export const LED_CSS: Record<string, string> = { red: '#e23b3b', green: '#2fb457', yellow: '#e0b000' };
+
+/** [[gewoon woord|begrip]] wordt een knop met de echte naam erachter: stroomrem (weerstand). */
+export const rich = (text: string): string => text.replace(/\[\[([^|\]]+)\|([^|\]]+)(?:\|([^\]]+))?\]\]/g, (_, label: string, id: string, plural?: string) => {
+  const real = plural ?? C.glossary[id]?.inline;
+  return '<button class="word" type="button" data-term="' + id + '">' + label + (real && real.toLowerCase() !== label.toLowerCase() ? ' (' + real + ')' : '') + '</button>';
+});
+
+const ICONS: Record<string, string> = {
+  box: '<path d="M6 13l14-7 14 7v15l-14 7-14-7zM6 13l14 7 14-7M20 20v15"/>',
+  lamp: '<path d="M14 26h12M16 31h8M20 5a9 9 0 0 0-6 15.7c1.3 1.2 2 2.4 2 4.3h8c0-1.9.7-3.1 2-4.3A9 9 0 0 0 20 5z"/>',
+  lock: '<rect x="9" y="18" width="22" height="16" rx="3"/><path d="M14 18v-5a6 6 0 0 1 12 0v5M20 24v4"/>',
+  calc: '<rect x="10" y="5" width="20" height="30" rx="3"/><path d="M14 11h12M15 19h2M23 19h2M15 25h2M23 25h2M15 30h2M23 30h2"/>',
+  memory: '<rect x="8" y="12" width="24" height="16" rx="2"/><path d="M14 12V7M20 12V7M26 12V7M14 33v-5M20 33v-5M26 33v-5M15 20h10"/>',
+  computer: '<rect x="6" y="8" width="28" height="19" rx="2"/><path d="M14 33h12M20 27v6M12 15l4 3-4 3M19 21h8"/>',
+};
+export const icon = (name: string): string => '<svg class="icon" viewBox="0 0 40 40" aria-hidden="true">' + (ICONS[name] ?? '') + '</svg>';
+
+export function partRow(id: string, n: number, withCheck = false): string {
+  const p = C.parts[id];
+  const name = '<span><b>' + (n > 1 ? n + ' × ' : '') + p.name + '</b><small>' + p.spec + '. ' + p.what + (p.note ? ' ' + p.note : '') + '</small></span>';
+  return '<li>' + (withCheck ? '<label><input type="checkbox" id="have-' + id + '" data-have="' + id + '"' + (store.have[id] ? ' checked' : '') + '>' + name + '</label>' : name) +
+    '<span class="price">' + (p.price === null ? 'zie winkel' : euro(p.price * n)) + '</span>' +
+    (p.url ? '<a class="buy" href="' + p.url + '" target="_blank" rel="noopener">Open bij ' + p.shop + '</a>' : '') + '</li>';
+}
+
+/* ---------- Overzetcode: voortgang meenemen naar een ander toestel, zonder account ---------- */
+const on = (r: Record<string, boolean>): string[] => Object.keys(r).filter((k) => r[k]);
+export const exportCode = (): string => encode({ done: on(store.done), have: on(store.have), order: store.order });
+/** Voegt samen met wat er al op dit toestel staat; er gaat niets verloren. */
+export function importCode(code: string): boolean {
+  const c = decode(code, C);
+  if (!c) return false;
+  for (const s of c.done) store.done[s] = true;
+  for (const id of c.have) store.have[id] = true;
+  if (c.order.length) store.order = c.order;
+  save();
+  return true;
+}
+
+/* ---------- Installeren op het beginscherm ---------- */
+export const install: { event: { prompt(): Promise<unknown> } | null } = { event: null };

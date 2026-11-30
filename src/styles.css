@@ -3,7 +3,7 @@
   --bg: #f1f4f6; --surface: #ffffff; --ink: #14202b; --muted: #566473; --line: #d5dce3;
   --brand: #0d5c75; --brand-ink: #ffffff; --hl: #b97c00; --hl-soft: #fff3d1;
   --plus: #c93434; --min: #2459b8; --ok: #1a7f45; --stage: #dfe6ec;
-  --display: "Bricolage Grotesque", "Trebuchet MS", sans-serif;
+  --display: "Bricolage Grotesque Variable", "Bricolage Grotesque", "Trebuchet MS", sans-serif;
   --body: "Atkinson Hyperlegible", Verdana, sans-serif;
   --mono: "JetBrains Mono", ui-monospace, Menlo, monospace;
   color-scheme: light;
@@ -123,7 +123,8 @@ ul.plain, ol.plain { margin: 0; padding-left: 22px; display: flex; flex-directio
 .need li:first-child { border-top: 0; }
 .need small { color: var(--muted); display: block; font-size: 14px; }
 .need .price { font-variant-numeric: tabular-nums; font-weight: 700; text-align: right; white-space: nowrap; }
-.need a.buy { grid-column: 1 / -1; justify-self: start; font-weight: 700; }
+.need a.buy { grid-column: 1 / -1; justify-self: start; font-weight: 700; display: inline-flex; align-items: center; min-height: 44px; padding: 0 16px; border: 1px solid var(--line); border-radius: 99px; text-decoration: none; }
+.need a.buy::after { content: " ↗"; white-space: pre; }
 .need label { display: flex; gap: 10px; align-items: flex-start; }
 .need input[type="checkbox"] { width: 22px; height: 22px; margin-top: 2px; accent-color: var(--ok); flex: none; }
 .total { display: flex; justify-content: space-between; font: 600 18px var(--display); font-variant-numeric: tabular-nums; }
@@ -139,7 +140,7 @@ ul.plain, ol.plain { margin: 0; padding-left: 22px; display: flex; flex-directio
 
 /* Tabbalk en uitlegvel */
 .tabs { position: fixed; left: 0; right: 0; bottom: 0; background: var(--surface); border-top: 1px solid var(--line); display: flex; justify-content: center; z-index: 5; padding-bottom: env(safe-area-inset-bottom, 0); }
-.tabs a { flex: 1; max-width: 220px; text-align: center; padding: 14px 6px; text-decoration: none; color: var(--muted); font-weight: 700; border-top: 3px solid transparent; }
+.tabs a { flex: 1; max-width: 160px; text-align: center; padding: 14px 2px; font-size: 15px; text-decoration: none; color: var(--muted); font-weight: 700; border-top: 3px solid transparent; }
 .tabs a[aria-current="page"] { color: var(--brand); border-top-color: var(--brand); }
 .sheet { position: fixed; inset: 0; background: rgba(0, 0, 0, 0.45); display: none; align-items: flex-end; z-index: 10; }
 .sheet.open { display: flex; }
@@ -167,3 +168,39 @@ textarea.search { resize: vertical; }
 .step .why b { font: 700 1em var(--body); background: none; padding: 0; color: var(--brand); }
 .more { border-top: 0; padding: 8px 0 0; }
 .more summary { font-weight: 400; color: var(--brand); text-decoration: underline; }
+
+/* ---------- Start, leerpad, bestellen, voortgang ---------- */
+a.pill { text-decoration: none; }
+.hero { padding-top: 6px; }
+.eyebrow { font: 700 13px var(--body); letter-spacing: 0.08em; text-transform: uppercase; color: var(--hl); }
+.wrap > section + section, .wrap > section + p, .wrap > section + details, .wrap > details + section { margin-top: 22px; }
+.how { list-style: none; margin: 0; padding: 0; counter-reset: how; display: flex; flex-direction: column; gap: 10px; }
+.how li { counter-increment: how; display: grid; grid-template-columns: 40px 1fr; column-gap: 12px; align-items: start; background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 12px 14px; }
+.how li::before { content: counter(how); grid-row: span 2; width: 40px; height: 40px; border-radius: 50%; display: grid; place-items: center; font: 800 18px var(--display); background: var(--hl-soft); color: var(--ink); }
+.how span { color: var(--muted); font-size: 15px; }
+.tiles { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 8px; }
+.tiles a { display: flex; gap: 12px; align-items: center; background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 12px 14px; text-decoration: none; color: inherit; min-height: 64px; }
+.tiles a > span:not(.pill) { flex: 1; }
+.tiles small { display: block; color: var(--muted); font-size: 14px; }
+.tiles a.soon { border-style: dashed; opacity: 0.75; }
+.tiles a.soon .icon { stroke: var(--muted); }
+.foot { text-align: center; padding: 6px 0 10px; }
+.total a { font: 400 15px var(--body); }
+.total.sum { border-top: 1px solid var(--line); padding-top: 10px; }
+.pick { display: flex; flex-direction: column; gap: 8px; align-items: flex-start; }
+.chip { min-height: 44px; border-radius: 99px; border: 1.5px solid var(--line); background: var(--surface); color: var(--ink); font: 400 15px var(--body); padding: 8px 14px; text-align: left; }
+.chip.head { font-weight: 700; }
+.chip[aria-pressed="true"] { border-color: var(--brand); background: var(--brand); color: var(--brand-ink); }
+.chip[aria-pressed="true"]::before { content: "✓ "; }
+textarea.search { font: 600 13px/1.4 var(--mono); word-break: break-all; }
+textarea.search[id^="tn-"], #otext, #treport { font: inherit; word-break: normal; }
+/* ---------- Het prikbord ontdekken ---------- */
+.board { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)) 4px repeat(5, minmax(0, 1fr)) 18px repeat(5, minmax(0, 1fr)) 4px repeat(2, minmax(0, 1fr)); gap: 2px; background: #eeeae0; border-radius: 12px; padding: 10px 6px; max-width: 440px; margin: 0 -8px; align-self: center; width: calc(100% + 16px); }
+.board > :nth-child(15n + 3) { grid-column-start: 4; }
+.board > :nth-child(15n + 14) { grid-column-start: 16; }
+.bh { font: 600 12px var(--mono); text-align: center; color: #6a7078; }
+.gap { font: 600 10px var(--mono); color: #9a9488; display: grid; place-items: center; }
+.hole { aspect-ratio: 1; min-width: 0; border-radius: 5px; border: 0; background: #d8d2c4; position: relative; padding: 0; }
+.hole::after { content: ""; position: absolute; inset: 32%; border-radius: 50%; background: #3a3f46; }
+.hole.plus { background: #f3cdcd; } .hole.min { background: #cfdcf5; }
+.hole.on { background: var(--hl); box-shadow: 0 0 0 2px #7a5200 inset; }

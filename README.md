@@ -1,18 +1,24 @@
 # Schakel
 
-Leer zelf een computer bouwen: van één lampje tot een rekenmachine, en later een complete 8-bit computer. Voor iedereen vanaf 8 jaar, op een telefoon te volgen.
+Een leerplatform waarmee je zelf een computer leert bouwen: van één lampje tot een rekenmachine, en later een complete 8-bit computer. Voor iedereen vanaf 8 jaar, op een telefoon te volgen.
 
-**Status: prototype.** Dertien lessen werken. De schakelingen zijn doorgerekend door automatische tests, maar nog niet fysiek gebouwd.
+**Live:** https://renevanes.github.io/schakel/
+
+**Status: bèta (0.x).** Vijftien lessen werken. De schakelingen zijn doorgerekend door automatische tests, maar nog niet allemaal met echte onderdelen gebouwd. Versie 1.0 komt als dat gedaan is.
 
 ## Wat erin zit
 
-- **Dertien lessen in vier hoofdstukken**: Licht, Slimme schakelingen, Rekenmachine en Geheugen. Je maakt onder meer een seinlamp, een nachtlampje, een alarm, een geheim slot, een rekenmachine die optelt tot 30, een tikker en een geheugenvakje.
+- **Een startpagina met uitleg**: wat Schakel is, hoe een les werkt, wat je maakt en wat je nodig hebt.
+- **Vijftien lessen in vijf hoofdstukken**: Voor je begint, Licht, Slimme schakelingen, Rekenmachine en Geheugen. Je leert eerst je spullen en het prikbord kennen. Daarna maak je onder meer een seinlamp, een nachtlampje, een alarm, een geheim slot, een rekenmachine die optelt tot 30, een tikker en een geheugenvakje.
 - **Uitleg bij alles**: elke les begint met wat je maakt, wat er gaat gebeuren, het bouwplan en wat je leert. Elke bouwstap zegt waarom hij nodig is en wat er gebeurt als je hem weglaat.
 - **Elke les in zeven korte fasen**: doel, proberen op het scherm, voorspellen, bouwen, testen, snappen, verder. Het vakwoord komt pas na het snappen.
 - **Een draaibaar prikbord in 3D.** Per bouwstap licht het nieuwe onderdeel op, de gaatjes zijn gemarkeerd en de rest van het bord is vervaagd. Bewegende lichtjes laten zien hoe de stroom loopt.
+- **Bestellen**: kies één of meer lessen en krijg één bestellijst met aantallen, prijzen en links per winkel, om te kopiëren en te delen.
+- **Mijn voortgang**: wat je gedaan hebt en welke woorden je kent, alleen op je eigen toestel. Met een overzetcode neem je het mee naar een ander toestel. Geen accounts, geen server.
+- **Te installeren en offline te gebruiken**: na één bezoek werken de lessen zonder internet. De site haalt niets op bij andere bedrijven.
 - **Hulp als het niet werkt**: vragen die elk één oorzaak uitsluiten.
 - **Begrippen in lagen**: het gewone woord, de echte naam en de uitleg voor bouwers.
-- **Onderdelen per hoofdstuk**, met bestellinks naar Nederlandse winkels.
+- **Wat is er nieuw**: elke versie met zijn wijzigingen, ook in de app.
 - **Een bouwtest voor testers** (`#bouwtest`): per les een afvinklijst, wat er hoort te gebeuren, de uitslag en een verslag om te kopiëren.
 
 ## Starten
@@ -35,8 +41,15 @@ npm run build    # typecheck en productiebuild in dist/
 | `src/content/nl-uitleg.ts` | De inleiding per les en het waarom per bouwstap. |
 | `src/content/types.ts` | De vorm van de inhoud. Een vertaling is een tweede bestand met dezelfde vorm. |
 | `src/stage.ts` | De 3D-weergave (three.js). Wordt pas geladen als je een les opent. |
-| `src/main.ts` | De schermen en de lesfasen. |
-| `tests/circuits.test.ts` | De tests. |
+| `src/main.ts` | De lessen, het woordenboek en de navigatie. |
+| `src/pages.ts` | Start, leerpad, bestellen, voortgang, meer, over en wat is er nieuw. |
+| `src/order.ts` | Rekent de bestellijst uit voor een keuze van lessen. |
+| `src/transfer.ts` | De overzetcode voor voortgang. |
+| `src/bouwtest.ts` | De bouwtest voor testers. |
+| `src/shared.ts` | Wat de schermen delen: inhoud, opslag en opmaak. |
+| `vite.config.ts` | De build, met de stap die de site offline bruikbaar maakt. |
+| `tests/` | De tests voor schakelingen, inhoud, bestellijst, overzetcode en versies. |
+| `changelog.json`, `wijzigingen/` | De versies en de regels voor de volgende versie. |
 | `docs/ontwerpregels.md` | De acht ontwerpregels en het onderzoek erachter. |
 
 Eén beschrijving van een schakeling voedt het 3D-beeld, de simulatie, het stroompad en de tests. Een fout kan zo niet op één plek goed staan en op een andere plek fout.
@@ -62,13 +75,19 @@ De tests controleren ook zichzelf: een verkeerd gestoken draadje, een chip zonde
 - Van de tikker en het nachtlampje is alleen de bedrading gecontroleerd. Het tempo en de lichtgevoeligheid zijn berekend, niet gemeten.
 - Ongebruikte ingangen van chips vastzetten staat alleen als tip in de verdieping, nog niet in de bouwstappen.
 - De drukknop heeft nog geen gecontroleerde bestellink en de voeding nog geen prijs.
-- De startdozen bestaan nog niet als product; bestellen gaat nu per onderdeel.
-- Alleen Nederlands, geen accounts, nog niet offline te gebruiken.
+- Er zijn nog geen dozen te koop; bestellen gaat per onderdeel. De winkels hebben geen link die een heel mandje vult, dus de bestellijst opent elk onderdeel apart.
+- Alleen Nederlands. De Engelse versie is nog niet gemaakt.
 - Het 3D-deel is ongeveer 570 kB (143 kB gecomprimeerd) en laadt pas bij het openen van een les.
+
+## Versies en wijzigingen
+
+Elke wijziging die een gebruiker merkt krijgt een eigen bestand in `wijzigingen/`, met één Nederlandse regel per wijziging. Bij een push naar `main` doet de workflow Publiceren de rest: testen, het versienummer verhogen, de regels in `changelog.json` zetten, de tag `versie-<nummer>` en een release maken, en de site live zetten. `changelog.json` en het versienummer pas je dus nooit met de hand aan. De app laat dezelfde lijst zien onder Meer > Wat is er nieuw.
+
+De afspraken voor wie aan de code werkt staan in [AGENTS.md](AGENTS.md).
 
 ## Live zetten
 
-`.github/workflows/pages.yml` zet elke push naar `main` op GitHub Pages zodra de repository openbaar is. Zet het één keer aan via Settings > Pages > Source: GitHub Actions.
+De workflow Publiceren zet elke push naar `main` op GitHub Pages. Pages staat aan via Settings > Pages > Source: GitHub Actions.
 
 ## Licentie
 

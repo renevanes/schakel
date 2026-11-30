@@ -15,6 +15,10 @@ export interface Step { text: string; add: Part[]; why: string; without: string 
 
 export interface Lesson extends Circuit {
   id: number;
+  /** Vaste naam van de les, voor adressen en opgeslagen voortgang. Verandert niet als de volgorde verandert. */
+  slug: string;
+  /** Geschatte duur in minuten. */
+  minutes: number;
   chapter: number;
   /** Wat je maakt. Dit is de naam die de leerling ziet. */
   title: string;
@@ -40,7 +44,7 @@ export interface Lesson extends Circuit {
   challenge: string;
   coach: string;
   parts: [string, number][];
-  play?: 'bits';
+  play?: 'bits' | 'board';
   own?: boolean;
 }
 

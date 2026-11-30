@@ -43,6 +43,8 @@ export interface Circuit {
   sequence?: State[];
   /** true: de LED's worden ook uit de bedrading zelf berekend en vergeleken met logic. */
   simulate?: boolean;
+  /** Een rondleiding langs onderdelen: ze staan op het bord, maar vormen geen schakeling. */
+  tour?: boolean;
   checks: Check[];
 }
 
@@ -317,6 +319,7 @@ export function checkCircuit(c: Circuit): string[] {
     if (used.has(t.key)) errors.push('Twee pootjes in gat ' + t.key);
     used.add(t.key);
   }
+  if (c.tour) return errors;
   const ids = c.inputs.map((i) => i.id), runs: State[] = [];
   if (c.sequence) runs.push(...c.sequence);
   else for (let m = 0; m < 1 << ids.length; m++) { const st: State = {}; ids.forEach((id, i) => { st[id] = !!(m & (1 << i)); }); runs.push(st); }

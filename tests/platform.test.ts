@@ -1,0 +1,85 @@
+import { readdirSync, readFileSync } from 'node:fs';
+import { describe, expect, it } from 'vitest';
+import changelog from '../changelog.json';
+import { nl } from '../src/content/nl';
+import { byShop, orderList } from '../src/order';
+import { decode, encode } from '../src/transfer';
+
+const slug = (title: string) => nl.lessons.find((l) => l.title === title)!.slug;
+
+describe('het leerpad', () => {
+  it('geeft elke les een eigen vaste naam', () => {
+    const slugs = nl.lessons.map((l) => l.slug);
+    expect(new Set(slugs).size).toBe(slugs.length);
+    for (const s of slugs) expect(s).toMatch(/^[a-z0-9]+(-[a-z0-9]+)*$/);
+  });
+  it('begint met de spullen en het prikbord, voordat er gebouwd wordt', () => {
+    expect(nl.lessons.slice(0, 2).map((l) => l.title)).toEqual(['Je spullen', 'Het prikbord']);
+    expect(nl.lessons.slice(0, 2).every((l) => l.parts.length === 0)).toBe(true);
+  });
+  it('stelt in de rondleiding elk onderdeel voor dat je later gebruikt', () => {
+    const shown = new Set(nl.lessons[0].steps.flatMap((s) => s.add.map((p) => p.t)));
+    for (const t of ['wire', 'led', 'res', 'btn', 'npn', 'chip', 'power']) expect(shown, t).toContain(t);
+  });
+  it('hoort elke les bij een bestaand hoofdstuk', () => {
+    for (const l of nl.lessons) expect(nl.chapters.some((c) => c.id === l.chapter && !c.soon), l.title).toBe(true);
+  });
+});
+
+describe('de bestellijst', () => {
+  it('telt een onderdeel dat je opnieuw gebruikt maar één keer', () => {
+    const a = orderList(nl, [slug('Je eerste lampje')]), both = orderList(nl, [slug('Je eerste lampje'), slug('De seinlamp')]);
+    const n = (list: typeof a, id: string) => list.find((l) => l.id === id)?.n ?? 0;
+    expect(n(a, 'bb')).toBe(1);
+    expect(n(both, 'bb')).toBe(1);
+    expect(n(both, 'led')).toBe(Math.max(n(a, 'led'), n(orderList(nl, [slug('De seinlamp')]), 'led')));
+  });
+  it('is leeg zonder lessen en bevat voor alle lessen elk gebruikt onderdeel', () => {
+    expect(orderList(nl, [])).toEqual([]);
+    const all = orderList(nl, nl.lessons.map((l) => l.slug)).map((l) => l.id);
+    for (const l of nl.lessons) for (const [id] of l.parts) expect(all).toContain(id);
+  });
+  it('rekent per winkel het bedrag uit en meldt wat nog geen prijs heeft', () => {
+    const lines = orderList(nl, nl.lessons.map((l) => l.slug)), groups = byShop(nl, lines);
+    expect(groups.reduce((s, g) => s + g.lines.length, 0)).toBe(lines.length);
+    const known = lines.reduce((s, l) => s + (nl.parts[l.id].price ?? 0) * l.n, 0);
+    expect(groups.reduce((s, g) => s + g.sum, 0)).toBeCloseTo(known, 6);
+    expect(groups.reduce((s, g) => s + g.open, 0)).toBe(lines.filter((l) => nl.parts[l.id].price === null).length);
+  });
+});
+
+describe('de overzetcode', () => {
+  const carry = { done: [slug('Je spullen'), slug('De seinlamp')], have: ['bb', 'led'], order: [slug('Het alarm')] };
+  it('komt er op een ander toestel precies zo weer uit', () => {
+    expect(decode(encode(carry), nl)).toEqual(carry);
+  });
+  it('werkt ook als er bij het plakken spaties of regeleinden in komen', () => {
+    const code = encode(carry);
+    expect(decode('  ' + code.slice(0, 20) + '\n' + code.slice(20) + ' ', nl)).toEqual(carry);
+  });
+  it('weigert onzin en laat onbekende lessen en onderdelen weg', () => {
+    expect(decode('hallo', nl)).toBeNull();
+    expect(decode('SCHAKEL1.@@@', nl)).toBeNull();
+    expect(decode(encode({ done: ['bestaat-niet'], have: ['xx'], order: [] }), nl)).toEqual({ done: [], have: [], order: [] });
+  });
+});
+
+describe('versies', () => {
+  it('staan met de nieuwste bovenaan, elk met een datum en minstens één regel', () => {
+    const num = (v: string) => v.split('.').map(Number).reduce((a, b) => a * 1000 + b, 0);
+    expect(changelog.length).toBeGreaterThan(0);
+    changelog.forEach((v, i) => {
+      expect(v.version).toMatch(/^\d+\.\d+$/);
+      expect(v.date).toMatch(/^\d{4}-\d{2}-\d{2}$/);
+      expect(v.changes.length).toBeGreaterThan(0);
+      if (i) expect(num(changelog[i - 1].version)).toBeGreaterThan(num(v.version));
+    });
+  });
+  it('hebben wijzigingsregels die een gebruiker kan lezen', () => {
+    const files = readdirSync('wijzigingen').filter((f) => f.endsWith('.txt'));
+    for (const f of files) for (const line of readFileSync('wijzigingen/' + f, 'utf8').split('\n').filter((s) => s.trim())) {
+      expect(line.length, f).toBeGreaterThan(20);
+      expect(line.trim().endsWith('.'), f + ': eindig met een punt').toBe(true);
+    }
+  });
+});

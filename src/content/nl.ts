@@ -45,7 +45,7 @@ const glossary: Record<string, Term> = {
   flipflop: { t: 'Flip-flop', kid: 'geheugenvakje', s: 'Een vakje dat één bit bewaart, en alleen kijkt op het moment dat jij het zegt.', x: 'Een D-flipflop neemt de ingang D over op de stijgende flank van de klok. Een rij flip-flops heet een register.' },
   klok: { t: 'Klok', kid: 'tikker', s: 'Een signaal dat steeds aan en uit gaat en zo de maat aangeeft.', x: 'De kloksnelheid van een computer is het aantal tikken per seconde, in hertz. Jouw tikker doet er minder dan één; een telefoon miljarden.' },
   led: {inline: 'LED',  t: 'LED', kid: 'lampje', s: 'Een lampje dat bijna geen stroom gebruikt. De lange poot moet naar de plus.', x: 'Light Emitting Diode. Laat stroom in één richting door. Over een rode LED staat ongeveer 2 V; de rest vangt de weerstand op.' },
-  breadboard: { t: 'Breadboard', kid: 'prikbord', s: 'Een plaat met gaatjes. De vijf gaatjes in één rij zitten onder de plaat aan elkaar vast.', x: 'In elke rij zijn a tot en met e verbonden en f tot en met j. De middengleuf scheidt links en rechts. De lange rijen aan de rand lopen over de hele lengte door.' },
+  breadboard: { inline: 'breadboard', t: 'Breadboard', kid: 'prikbord', s: 'Een plaat met gaatjes. De vijf gaatjes in één rij zitten onder de plaat aan elkaar vast.', x: 'In elke rij zijn a tot en met e verbonden en f tot en met j. De middengleuf scheidt links en rechts. De lange rijen aan de rand lopen over de hele lengte door.' },
   rail: { t: 'Voedingsrail', kid: 'plus-rij en min-rij', s: 'De twee lange rijen aan de rand. Rood is plus, blauw is min. Daar haalt alles zijn stroom vandaan.', x: 'Plus heet in schema\'s VCC, min heet GND (ground of massa).' },
   schakelaar: {inline: 'schakelaar',  t: 'Schakelaar', kid: 'knop', s: 'Een brug die je open of dicht zet. Dicht: stroom loopt. Open: stroom stopt.', x: 'Een drukknop maakt alleen contact zolang je drukt. Bij dit type zijn de pootjes tegenover elkaar altijd verbonden.' },
   transistor: {inline: 'transistor',  t: 'Transistor', kid: 'stroomdeurtje', s: 'Een schakelaar zonder knop. Een klein stroompje op de middelste poot zet de grote stroom open.', x: 'Een BC547 is een NPN-transistor met drie pootjes: collector, basis en emitter. Een kleine basisstroom laat een stroom van collector naar emitter lopen die meer dan 100 keer groter kan zijn.' },
@@ -68,9 +68,53 @@ const knopHulp = { q: 'Zit de knop over de middengleuf, met twee pootjes links e
 const voedingHulp = { q: 'Zit rood van de voeding in de plus-rij en zwart in de min-rij, en staat de voeding aan?', fix: 'Wissel rood en zwart om als ze verkeerd zitten, en zet de voeding aan.' };
 
 /** Een les zoals hij hier staat; nummer, inleiding en uitleg per stap komen er onderaan bij. */
-type RawLesson = Omit<Lesson, 'id' | 'intro' | 'steps'> & { steps: Omit<Step, 'why' | 'without'>[] };
+type RawLesson = Omit<Lesson, 'id' | 'slug' | 'minutes' | 'intro' | 'steps'> & { steps: Omit<Step, 'why' | 'without'>[] };
 
 const raw: RawLesson[] = [
+  {
+    chapter: 0, title: 'Je spullen', tech: 'De onderdelen', tour: true,
+    goal: 'Leer de onderdelen kennen waarmee je alles gaat bouwen.',
+    tryText: '',
+    predict: { q: 'Welke poot van een lampje gaat naar de kant van plus?', opts: ['De lange poot', 'De korte poot', 'Dat maakt niet uit'], a: 0, why: 'Een lampje laat stroom maar in één richting door. De lange poot is de kant van plus.' },
+    steps: [
+      { text: 'Dit is het [[prikbord|breadboard]]. Hierop bouw je alles, zonder lijm of soldeer. Elk gaatje heeft een letter en een rijnummer. Het gaatje <b>a5</b> zit in kolom a, rij 5.', add: [] },
+      { text: 'Een <b>draadje</b> heeft aan elke kant een stevig pinnetje. Je steekt het recht in een gaatje tot het vastzit.', add: [W('b4', 'b9', 'yellow')] },
+      { text: 'Het [[lampje|led]] heeft twee pootjes: een lange en een korte.', add: [LED('d12', 'd13', 'red', 'T1')] },
+      { text: 'De [[stroomrem|weerstand]] is een klein staafje met gekleurde ringen. Hij mag er in beide richtingen in.', add: [R('g4', 'g9', 220)] },
+      { text: 'De [[knop|schakelaar]] heeft vier pootjes en past precies over de gleuf in het midden van het bord.', add: [BTN(16, 'T2')] },
+      { text: 'Het [[stroomdeurtje|transistor]] is een zwart dopje met een platte kant en drie pootjes.', add: [NPN('h', 12)] },
+      { text: 'Een [[zwart blokje|chip]] heeft pootjes aan twee kanten en staat over de middengleuf. Op de bovenkant staat zijn naam, bijvoorbeeld <b>74HC08</b>.', add: [CHIP('74HC08', 22, 'T3')] },
+      { text: 'De <b>voeding</b> geeft 5 volt, via een USB-stekker of batterijen. Rood gaat naar de plus-rij, zwart naar de min-rij.', add: [PWR('L')] },
+    ],
+    inputs: [], logic: () => ({}), say: () => '',
+    help: [],
+    snap: 'Dit zijn de acht dingen waarmee je alles bouwt: het prikbord, draadjes, lampjes, stroomremmen, knoppen, stroomdeurtjes, blokjes en de voeding. Elke les zegt precies welk onderdeel waar moet. Je hoeft nu nog niets te onthouden; je komt ze allemaal vanzelf weer tegen.',
+    names: ['breadboard', 'led', 'weerstand', 'schakelaar', 'transistor', 'chip'],
+    deeper: [
+      { level: 1, h: 'Hoe bewaar je je spullen?', p: 'Leg kleine onderdelen in een doosje met vakjes. Laat de stroomremmen in hun strookje papier zitten: de waarde staat erop, en los lijken ze erg op elkaar.' },
+      { level: 2, h: 'De kleurcode van een weerstand', p: 'Elke kleur is een cijfer: zwart 0, bruin 1, rood 2, oranje 3, geel 4, groen 5, blauw 6, paars 7, grijs 8, wit 9. Bij vier ringen zijn de eerste twee de cijfers en is de derde het aantal nullen. Rood, rood, bruin is dus 2, 2 en één nul: 220 ohm.' },
+    ],
+    challenge: 'Leg je onderdelen op tafel en benoem ze één voor één, zonder te spieken.',
+    coach: 'Laat je kind elk onderdeel vasthouden terwijl jullie de kaart lezen. Zoek samen de lange poot van een lampje en de inkeping van een blokje.',
+    parts: [], checks: [],
+  },
+  {
+    chapter: 0, title: 'Het prikbord', tech: 'Het breadboard', play: 'board',
+    goal: 'Ontdek welke gaatjes van het prikbord aan elkaar vastzitten.',
+    tryText: 'Tik op een gaatje. Alle gaatjes die eraan vastzitten lichten op. Probeer er een aan de rand, een links van de gleuf en een rechts ervan.',
+    predict: { q: 'Je steekt een lampje in a5 en een draadje in c5. Zitten die aan elkaar vast?', opts: ['Ja, ze zitten in dezelfde rij aan dezelfde kant', 'Nee, daar is nog een draadje voor nodig', 'Alleen als de voeding aan staat'], a: 0, why: 'De gaatjes a tot en met e van één rij zitten onder het bord aan elkaar vast.' },
+    steps: [], inputs: [], logic: () => ({}), say: () => '',
+    help: [],
+    snap: 'Het prikbord heeft drie soorten strips. In het midden zitten in elke rij vijf gaatjes aan elkaar: a tot en met e links van de gleuf, en f tot en met j rechts ervan. De gleuf zelf verbindt niets. Aan de rand lopen de plus-rij en de min-rij over de hele lengte door.',
+    names: ['breadboard', 'rail'],
+    deeper: [
+      { level: 1, h: 'Waarom zit er een gleuf in het midden?', p: 'Een blokje (chip) heeft pootjes aan twee kanten. Staat het over de gleuf, dan komt elke poot in een eigen strip en raken de pootjes elkaar niet.' },
+      { level: 2, h: 'Als iets niet werkt', p: 'De meeste fouten op een prikbord zijn een pootje dat één rij te hoog of te laag zit, of een onderdeel dat niet diep genoeg is ingedrukt. Tel de rij altijd na aan het cijfer op het bord.' },
+    ],
+    challenge: 'Hoeveel gaatjes zitten er vast aan e12? En aan een gaatje in de plus-rij?',
+    coach: 'Dit is de les die later de meeste fouten voorkomt. Laat je kind hardop voorspellen welke gaatjes oplichten, en dan pas tikken.',
+    parts: [], checks: [],
+  },
   {
     chapter: 1, title: 'Je eerste lampje', tech: 'De stroomkring',
     goal: 'Laat een lampje branden op je eigen prikbord.',
@@ -515,7 +559,8 @@ const raw: RawLesson[] = [
 const lessons: Lesson[] = raw.map((l, i) => {
   const u = uitleg[l.title];
   if (!u || u.steps.length !== l.steps.length) throw new Error('Uitleg ontbreekt of klopt niet voor: ' + l.title);
-  return { ...l, id: i + 1, intro: u.intro, steps: l.steps.map((st, k) => ({ ...st, why: u.steps[k][0], without: u.steps[k][1] })) };
+  const slug = l.title.toLowerCase().normalize('NFD').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+  return { ...l, id: i + 1, slug, minutes: l.steps.length && !l.tour ? 10 + l.steps.length * 3 : 10, intro: u.intro, steps: l.steps.map((st, k) => ({ ...st, why: u.steps[k][0], without: u.steps[k][1] })) };
 });
 
 export const nl: Content = {
@@ -523,6 +568,7 @@ export const nl: Content = {
   parts,
   glossary,
   chapters: [
+    { id: 0, title: 'Voor je begint', sub: 'Leer je spullen en het prikbord kennen', icon: 'box' },
     { id: 1, title: 'Licht', sub: 'Lampjes, knoppen en stroom die zelf schakelt', icon: 'lamp' },
     { id: 2, title: 'Slimme schakelingen', sub: 'Schakelingen die een vraag beantwoorden', icon: 'lock' },
     { id: 3, title: 'Rekenmachine', sub: 'Tellen en optellen met lampjes', icon: 'calc' },

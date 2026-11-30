@@ -17,6 +17,33 @@ const BLOKJE_STROOM: [string, string] = [
 ];
 
 export const uitleg: Record<string, Uitleg> = {
+  'Je spullen': {
+    intro: {
+      what: 'Voordat je gaat bouwen, maak je kennis met je spullen. Je ziet elk onderdeel op het bord verschijnen en leest wat het is en waar het voor dient.',
+      happens: 'Je tikt van onderdeel naar onderdeel. Het bord op je scherm kun je draaien om alles van dichtbij te bekijken.',
+      plan: ['Eerst het prikbord, waarop je alles bouwt.', 'Dan draadjes, lampjes, stroomremmen en knoppen.', 'Dan de slimmere onderdelen: het stroomdeurtje en het blokje.', 'Als laatste de voeding.'],
+      learn: 'Je herkent elk onderdeel en weet waar het voor is.',
+    },
+    steps: [
+      ['Onder de gaatjes zitten metalen strips. Wat je in dezelfde strip steekt, zit aan elkaar vast. Zo verbind je onderdelen zonder ze aan elkaar te knopen.', 'Aan de rand lopen twee lange rijen: rood is plus, blauw is min. In de volgende les ontdek je precies welke gaatjes bij elkaar horen.'],
+      ['Een draadje brengt stroom van de ene strip naar de andere.', 'De kleur maakt voor de stroom niets uit. Handig is: rood voor plus, zwart voor min.'],
+      ['Het lampje (LED) geeft licht als er stroom doorheen loopt. Zo zie je wat je schakeling doet.', 'Stroom kan er maar in één richting doorheen: de lange poot moet naar de kant van plus. En een lampje heeft altijd een stroomrem nodig.'],
+      ['De stroomrem (weerstand) knijpt de stroom af, zodat andere onderdelen niet te veel krijgen.', 'Er zijn sterke en zwakke stroomremmen. De waarde staat op het strookje papier en in de ringen: 220, 1k of 10k. Hoe hoger het getal, hoe harder hij remt.'],
+      ['De knop (schakelaar) laat stroom door zolang je hem indrukt.', 'Druk hem stevig aan tot hij vlak op het bord ligt. Past hij niet, draai hem dan een kwartslag.'],
+      ['Het stroomdeurtje (transistor) is een schakelaar die je met stroom bedient in plaats van met je vinger. In een computer zitten er miljarden van.', 'De platte kant bepaalt hoe hij erin moet. Bij elke les staat erbij welke kant hij op wijst.'],
+      ['In een blokje (chip) zitten heel veel piepkleine stroomdeurtjes, die samen één taak doen.', 'De inkeping aan één kant wijst altijd naar rij 1. Zit het blokje andersom, dan kan het stukgaan. De pootjes zijn kwetsbaar: druk het recht naar beneden.'],
+      ['De voeding duwt de stroom door je schakeling. Zonder voeding gebeurt er niets.', 'Sluit de voeding altijd als laatste aan. Gebruik nooit rechtstreeks het stopcontact.'],
+    ],
+  },
+  'Het prikbord': {
+    intro: {
+      what: 'Het prikbord is de plaat met gaatjes waarop je alles bouwt. Het geheim zit aan de onderkant: daar zitten sommige gaatjes aan elkaar vast en andere niet.',
+      happens: 'Je tikt gaatjes aan op een bord op je scherm. De gaatjes die bij elkaar horen lichten op.',
+      plan: ['Tik een gaatje in het midden aan.', 'Tik een gaatje aan de rand aan.', 'Ontdek wat de gleuf in het midden doet.'],
+      learn: 'Je weet welke gaatjes aan elkaar vastzitten en waarom dat handig is.',
+    },
+    steps: [],
+  },
   'Je eerste lampje': {
     intro: {
       what: 'Je maakt het simpelste dat er bestaat: een lampje dat brandt. Het lijkt klein, maar elke computer begint hiermee: stroom die een rondje loopt.',

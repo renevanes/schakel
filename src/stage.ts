@@ -287,7 +287,8 @@ export class Stage {
       for (const t of terminals(b.part, this.state)) { const v = this.pos(t, 0.03); pts.push(v); this.ring(v); }
     }
     this.setWindow(holes);
-    if (power) this.focus(holes.map((h) => this.pos(h)).concat(pts), 34); else this.focus(pts, 24);
+    if (!pts.length) this.viewAll();
+    else if (power) this.focus(holes.map((h) => this.pos(h)).concat(pts), 34); else this.focus(pts, 24);
   }
   private focus(pts: T.Vector3[], minR: number): void {
     if (!pts.length) return;
