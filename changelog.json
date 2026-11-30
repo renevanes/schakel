@@ -1,5 +1,14 @@
 [
   {
+    "version": "0.5",
+    "date": "2026-11-30",
+    "changes": [
+      "Nieuw in hoofdstuk Computer: Het getal dat blijft staan. Je bouwt een register van vier geheugenvakjes dat een heel getal bewaart.",
+      "Nieuw in hoofdstuk Computer: Plus en min. Je rekenmachine kan nu ook aftrekken, met één draadje om te kiezen.",
+      "De les Jouw eerste programma volgt nog."
+    ]
+  },
+  {
     "version": "0.4",
     "date": "2026-11-30",
     "changes": [
