@@ -8,12 +8,12 @@ import '@fontsource/atkinson-hyperlegible/latin-700.css';
 import '@fontsource-variable/bricolage-grotesque/opsz.css';
 import '@fontsource/jetbrains-mono/latin-600.css';
 import './styles.css';
-import { allParts, num, type Led, type Leds, type State } from './core';
+import { allParts, num, SEGMENTS, type Led, type Leds, type Seg, type State } from './core';
 import type { Lesson } from './content/types';
 import type { Stage } from './stage';
 import { figure, thumb } from './art';
 import { renderBuildTest } from './bouwtest';
-import { boardExplorer, renderAbout, renderHome, renderLearn, renderMore, renderNews, renderOrder, renderProgress } from './pages';
+import { boardExplorer, computerSim, renderAbout, renderHome, renderLearn, renderMore, renderNews, renderOrder, renderProgress } from './pages';
 import { $, C, LED_CSS, install, lessonById, partRow, rich, save, store, view } from './shared';
 import { lang, setLang, t } from './i18n';
 
@@ -23,6 +23,12 @@ const PHASE_NAME: Record<Phase, string> = { doel: t('Doel'), probeer: t('Probeer
 /* ================= Les ================= */
 let stage: Stage | null = null;
 let ticker = 0;
+
+/** Een cijferschermpje als plaatje. Elk streepje heeft data-led, zodat de tikker het kan bijwerken. */
+const SEG_SHAPE: Record<string, string> = { a: 'x="12" y="4" width="36" height="9"', b: 'x="49" y="13" width="9" height="34"', c: 'x="49" y="53" width="9" height="34"', d: 'x="12" y="87" width="36" height="9"', e: 'x="2" y="53" width="9" height="34"', f: 'x="2" y="13" width="9" height="34"', g: 'x="12" y="45.5" width="36" height="9"' };
+function digitSvg(id: string, out: Leds): string {
+  return '<svg class="digit" viewBox="0 0 60 100" role="img" aria-label="' + t('Cijferschermpje') + '">' + SEGMENTS.map((s) => '<rect rx="3" ' + SEG_SHAPE[s] + ' class="' + (out[id + '.' + s] ? 'on' : '') + '" data-led="' + id + '.' + s + '"/>').join('') + '</svg>';
+}
 
 function controls(L: Lesson, st: State, out: Leds): string {
   const groups: Record<string, Lesson['inputs']> = {};
@@ -35,9 +41,9 @@ function controls(L: Lesson, st: State, out: Leds): string {
       ? '<button class="tog press" type="button" aria-pressed="' + on + '" data-in="' + i.id + '">' + i.label + '<small>' + (on ? i.on ?? t('ingedrukt') : i.off ?? t('los')) + '</small></button>'
       : '<div class="group"><span>' + i.label + '</span><button class="tog" type="button" aria-pressed="' + on + '" data-in="' + i.id + '"><span>' + (on ? 1 : 0) + '</span><small>' + t('draadje') + '</small></button></div>';
   }).join('');
-  const leds = allParts(L).filter((p): p is Led => p.t === 'led');
+  const leds = allParts(L).filter((p): p is Led => p.t === 'led'), segs = allParts(L).filter((p): p is Seg => p.t === 'seg');
   return (inputs ? '<div class="inputs' + (press ? ' row' : '') + '">' + inputs + '</div>' : '') +
-    '<div class="lamps">' + leds.map((p) => '<span class="lamp' + (out[p.id] ? ' on' : '') + '" data-led="' + p.id + '" style="--c:' + LED_CSS[p.color] + '"><i></i>' + (p.label ?? t('lampje')) + '</span>').join('') + '</div>' +
+    '<div class="lamps">' + segs.map((p) => digitSvg(p.id, out)).join('') + leds.map((p) => '<span class="lamp' + (out[p.id] ? ' on' : '') + '" data-led="' + p.id + '" style="--c:' + LED_CSS[p.color] + '"><i></i>' + (p.label ?? t('lampje')) + '</span>').join('') + '</div>' +
     '<p class="say" aria-live="polite">' + L.say(st) + '</p>';
 }
 
@@ -72,7 +78,7 @@ function renderLesson(id: number): void {
           (L.parts.length ? '<details class="card plan"><summary>' + t('Dit heb je nodig') + '</summary>' + partNames + '<div class="row" style="margin-top:10px"><button class="btn" type="button" data-order>' + t('Zet op mijn bestellijst') + '</button></div></details>' : '') +
           '<p class="note">' + (tour ? t('Je bekijkt ') + L.steps.length + t(' onderdelen op het bord. Je hoeft nog niets te kopen.') : built ? t('Je probeert het eerst op het scherm. Daarna bouw je het in ') + L.steps.length + t(' stappen.') : t('Deze les doe je op het scherm. Je hebt geen onderdelen nodig.')) + '</p>' + nav(tour ? t('Begin') : t('Laat zien'), false);
       case 'probeer':
-        return '<h2>' + t('Probeer het eerst') + '</h2><p>' + rich(L.tryText) + '</p>' + (L.play === 'bits' ? '<div class="card stack" id="bits"></div>' : L.play === 'board' ? '<div class="card stack" id="board"></div>' : '<div class="card stack">' + controls(L, st, out) + '</div>') + nav(t('Verder'));
+        return '<h2>' + t('Probeer het eerst') + '</h2><p>' + rich(L.tryText) + '</p>' + (L.play === 'bits' ? '<div class="card stack" id="bits"></div>' : L.play === 'board' ? '<div class="card stack" id="board"></div>' : L.play === 'computer' ? '<div class="card stack" id="computer"></div>' : '<div class="card stack">' + controls(L, st, out) + '</div>') + nav(t('Verder'));
       case 'voorspel': {
         const p = L.predict, answered = predicted !== null;
         return '<h2>' + t('Wat denk jij?') + '</h2><p>' + p.q + '</p><div class="opts">' + p.opts.map((o, i) => '<button type="button" data-opt="' + i + '"' + (answered ? ' disabled' : '') + ' class="' + (answered && i === p.a ? 'right' : answered && i === predicted ? 'wrong' : '') + '">' + o + '</button>').join('') + '</div>' +
@@ -124,6 +130,7 @@ function renderLesson(id: number): void {
     card.innerHTML = body(phase, out);
     if (phase === 'probeer' && L.play === 'bits') bitsGame($('#bits', card));
     if (phase === 'probeer' && L.play === 'board') boardExplorer($('#board', card));
+    if (phase === 'probeer' && L.play === 'computer') computerSim($('#computer', card));
     if (focusIn) card.querySelector<HTMLElement>('[data-in="' + focusIn + '"]')?.focus();
     if (!built) return;
     const el = $('#stage');
@@ -136,7 +143,7 @@ function renderLesson(id: number): void {
 
   view.onclick = (e) => {
     const b = (e.target as HTMLElement).closest<HTMLElement>('button');
-    if (!b || b.dataset.term || b.dataset.bit || b.dataset.c) return;
+    if (!b || b.dataset.term || b.dataset.bit || b.dataset.c || b.closest('#computer')) return;
     const d = b.dataset;
     if (d.go) go(+d.go);
     else if (d.view && stage) { if (d.view === 'top') stage.viewTop(); else stage.viewAll(); }

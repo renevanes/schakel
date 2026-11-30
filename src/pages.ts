@@ -37,7 +37,7 @@ export function renderHome(): void {
 export function renderLearn(): void {
   const next = nextLesson(), done = doneCount(), all = C.lessons.length;
   view.innerHTML =
-    '<section class="stack"><h1>' + t('Het leerpad') + '</h1><p class="lead">' + t('Zes hoofdstukken, van je eerste lampje tot een computer. Volg ze op volgorde: elke les bouwt voort op de vorige.') + '</p>' +
+    '<section class="stack"><h1>' + t('Het leerpad') + '</h1><p class="lead">' + t('Van je eerste lampje tot een computer. Volg de hoofdstukken op volgorde: elke les bouwt voort op de vorige. Eigen chips is een extra route voor wie wil weten wat er in een blokje zit.') + '</p>' +
     '<div class="card stack"><p class="total"><span>' + done + t(' van ') + all + t(' lessen klaar') + '</span><a href="#voortgang">' + t('Mijn voortgang') + '</a></p><div class="bar"><i style="width:' + (done / all) * 100 + '%"></i></div>' +
     '<div class="row"><a class="btn primary" href="#les-' + next.id + '">' + (done ? t('Ga verder: ') : t('Begin: ')) + next.title + '</a></div></div></section>' +
     '<section class="stack">' + C.chapters.map((ch) => {
@@ -189,4 +189,85 @@ export function boardExplorer(el: HTMLElement): void {
       : t('Gat ') + c + r + t(' zit vast aan de andere vier gaatjes van rij ') + r + t(' aan deze kant van de gleuf. De overkant hoort er niet bij.');
     $('#bfound', el).textContent = found.size === 3 ? t('Je hebt alle drie de soorten strips gevonden: de rand, links van de gleuf en rechts ervan.') : found.size + t(' van de 3 soorten strips gevonden.');
   };
+}
+
+/* ================= De computer voor Jouw eerste programma ================= */
+type Op = 'add' | 'sub' | 'jump' | 'stopz' | 'stop' | 'none';
+interface Instr { op: Op; n: number }
+const PROG_KEY = 'schakel.programma';
+
+export function computerSim(el: HTMLElement): void {
+  const OPS: Op[] = ['add', 'sub', 'jump', 'stopz', 'stop', 'none'];
+  const name = (o: Op): string => ({ add: t('Tel op'), sub: t('Trek af'), jump: t('Ga naar stap'), stopz: t('Stop als het 0 is'), stop: t('Stop'), none: t('Niets') })[o];
+  const empty = (): Instr[] => Array.from({ length: 8 }, () => ({ op: 'none' as Op, n: 1 }));
+  const EXAMPLES: [string, Instr[]][] = [
+    [t('Tel steeds 1 op'), [{ op: 'add', n: 1 }, { op: 'jump', n: 1 }]],
+    [t('Tafel van 3'), [{ op: 'add', n: 3 }, { op: 'jump', n: 1 }]],
+    [t('Aftellen vanaf 9'), [{ op: 'add', n: 9 }, { op: 'sub', n: 1 }, { op: 'stopz', n: 1 }, { op: 'jump', n: 2 }]],
+  ];
+  const GOALS: [string, (h: number[], reg: number, halted: boolean) => boolean][] = [
+    [t('Laat de computer stoppen op 10.'), (_, reg, halted) => halted && reg === 10],
+    [t('Tel af van 9 naar 0 en stop dan.'), (h, reg, halted) => halted && reg === 0 && h.join(',').includes('9,8,7,6,5,4,3,2,1,0')],
+    [t('Laat hem eindeloos tellen in stappen van 2.'), (h) => h.join(',').includes('2,4,6,8,10')],
+  ];
+  let prog: Instr[] = empty();
+  try { const saved = JSON.parse(localStorage.getItem(PROG_KEY) ?? 'null') as Instr[] | null; if (Array.isArray(saved) && saved.length === 8) prog = saved; } catch { /* dan een leeg programma */ }
+  let pc = 0, reg = 0, halted = false, timer = 0, history: number[] = [], ticks = 0;
+  const done = new Set<number>();
+  const keep = (): void => { try { localStorage.setItem(PROG_KEY, JSON.stringify(prog)); } catch { /* alleen voor dit bezoek */ } };
+  const reset = (): void => { pc = 0; reg = 0; halted = false; history = []; ticks = 0; };
+  const stopRun = (): void => { clearInterval(timer); timer = 0; };
+
+  const step = (): void => {
+    if (halted) return;
+    const ins = prog[pc];
+    ticks++;
+    switch (ins.op) {
+      case 'add': reg = (reg + ins.n) & 15; history.push(reg); pc = (pc + 1) % 8; break;
+      case 'sub': reg = (reg - ins.n) & 15; history.push(reg); pc = (pc + 1) % 8; break;
+      case 'jump': pc = ins.n - 1; break;
+      case 'stopz': if (reg === 0) halted = true; else pc = (pc + 1) % 8; break;
+      case 'stop': halted = true; break;
+      default: pc = (pc + 1) % 8;
+    }
+    if (history.length > 40) history = history.slice(-40);
+    GOALS.forEach(([, ok], i) => { if (ok(history, reg, halted)) done.add(i); });
+    if (halted) stopRun();
+  };
+
+  const draw = (): void => {
+    const bits = [8, 4, 2, 1];
+    el.innerHTML =
+      '<div class="cpu">' +
+      '<div class="cpu-parts"><span class="' + (timer ? 'on' : '') + '">' + t('Tikker') + '</span><span>' + t('Teller') + ': ' + t('stap') + ' ' + (pc + 1) + '</span><span>' + t('Rekenblok') + '</span><span>' + t('Register') + ': ' + reg + '</span></div>' +
+      '<div class="cpu-out"><span class="bignum">' + reg + '</span><span class="lamps">' + bits.map((b) => '<span class="lamp' + (reg & b ? ' on' : '') + '" style="--c:#2fb457"><i></i>' + b + '</span>').join('') + '</span></div>' +
+      '<p class="say" aria-live="polite">' + (halted ? t('De computer is gestopt na ') + ticks + t(' tikken.') : ticks ? t('Tik ') + ticks + '. ' + t('Nu aan de beurt: stap ') + (pc + 1) + '.' : t('Zet opdrachten in het geheugen en druk op Start.')) + '</p>' +
+      '<div class="row"><button class="btn primary" type="button" data-run>' + (timer ? t('Pauze') : t('Start')) + '</button><button class="btn" type="button" data-step>' + t('Eén stap') + '</button><button class="btn" type="button" data-reset>' + t('Opnieuw') + '</button></div>' +
+      '<h3>' + t('Het geheugen: jouw programma') + '</h3><ol class="prog">' + prog.map((ins, i) => {
+        const num = ins.op === 'add' || ins.op === 'sub' || ins.op === 'jump';
+        return '<li class="' + (i === pc && !halted ? 'cur' : '') + '"><span class="n">' + (i + 1) + '</span><button class="chip" type="button" data-op="' + i + '">' + name(ins.op) + '</button>' +
+          (num ? '<span class="stepper"><button type="button" data-dn="' + i + '" aria-label="' + t('Minder') + '">−</button><b>' + ins.n + '</b><button type="button" data-up="' + i + '" aria-label="' + t('Meer') + '">+</button></span>' : '') + '</li>';
+      }).join('') + '</ol>' +
+      '<p class="note">' + t('Tik op een opdracht om een andere te kiezen. Met − en + kies je het getal.') + '</p>' +
+      '<h3>' + t('Voorbeelden') + '</h3><div class="row">' + EXAMPLES.map(([label], i) => '<button class="chip" type="button" data-ex="' + i + '">' + label + '</button>').join('') + '<button class="chip" type="button" data-clear>' + t('Leeg geheugen') + '</button></div>' +
+      '<h3>' + t('Opdrachten') + '</h3><ul class="goals">' + GOALS.map(([g], i) => '<li class="' + (done.has(i) ? 'ok' : '') + '">' + (done.has(i) ? '✓ ' : '') + g + '</li>').join('') + '</ul></div>';
+  };
+
+  el.onclick = (e) => {
+    const b = (e.target as HTMLElement).closest<HTMLElement>('button');
+    if (!b) return;
+    const d = b.dataset, i = Number(d.op ?? d.up ?? d.dn ?? -1);
+    if ('run' in d) {
+      if (timer) stopRun();
+      else { if (halted) reset(); timer = window.setInterval(() => { if (!el.isConnected) return stopRun(); step(); draw(); }, 650); }
+    } else if ('step' in d) { stopRun(); if (halted) reset(); step(); }
+    else if ('reset' in d) { stopRun(); reset(); }
+    else if (d.op) { prog[i] = { op: OPS[(OPS.indexOf(prog[i].op) + 1) % OPS.length], n: prog[i].op === 'jump' ? 1 : prog[i].n }; keep(); }
+    else if (d.up) { prog[i].n = Math.min(prog[i].op === 'jump' ? 8 : 15, prog[i].n + 1); keep(); }
+    else if (d.dn) { prog[i].n = Math.max(prog[i].op === 'jump' ? 1 : 0, prog[i].n - 1); keep(); }
+    else if (d.ex) { stopRun(); reset(); prog = empty(); EXAMPLES[+d.ex][1].forEach((ins, k) => { prog[k] = { ...ins }; }); keep(); }
+    else if ('clear' in d) { stopRun(); reset(); prog = empty(); keep(); }
+    draw();
+  };
+  draw();
 }

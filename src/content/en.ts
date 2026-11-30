@@ -6,6 +6,7 @@
 import type { State } from '../core';
 import { lessons1 } from './en-lessen-1';
 import { lessons2 } from './en-lessen-2';
+import { lessons3 } from './en-lessen-3';
 import { nl } from './nl';
 import type { Content, Intro } from './types';
 
@@ -23,7 +24,7 @@ export interface LessonText {
   deeper: [h: string, p: string][];
 }
 
-const lessons: Record<string, LessonText> = { ...lessons1, ...lessons2 };
+const lessons: Record<string, LessonText> = { ...lessons1, ...lessons2, ...lessons3 };
 
 /** name, what, spec, note */
 const parts: Record<string, [string, string, string, string?]> = {
@@ -41,6 +42,9 @@ const parts: Record<string, [string, string, string, string?]> = {
   c74: ['Block 74HC74', 'Two memory boxes that each store one bit.', '14 legs, DIP'],
   c08: ['Block 74HC08', 'Four gatekeepers that only say yes when both inputs say yes (AND).', '14 legs, DIP'],
   c86: ['Block 74HC86', 'Four gatekeepers that say yes when the inputs differ (XOR).', '14 legs, DIP'],
+  c161: ['Block 74HC161', 'A counter that moves one further at every tick, from 0 to 15.', '16 legs, DIP'],
+  c4511: ['Block 74HC4511', 'Turns a number into the bars of a digit.', '16 legs, DIP', 'DigiKey charges shipping on orders under 75 euros. The CD4511 also works and fits in the same place.'],
+  seg: ['Digit displays (7-segment)', 'Seven lights in the shape of an 8, with one shared minus (common cathode).', '0.56 inch, 5 pieces', 'Choose a display with a common cathode. Other colors work too.'],
   c283: ['Block 74HC283', 'Adds two numbers of four lights each. The heart of your calculator.', '16 legs, DIP'],
 };
 
@@ -78,6 +82,12 @@ const glossary: Record<string, [string, string | null, string | null, string, st
   halfadder: ['Half adder', null, null, 'A circuit that adds two bits.', 'Consists of one XOR (the sum) and one AND (the carry). A full adder can also take in a carry from the right.'],
   register: ['Register', 'row of boxes', null, 'A row of memory boxes that store one number together.', 'All flip-flops in a register share the same clock, so they look at the same moment. A 4-bit register stores 0 to 15. A processor has a handful of them.'],
   alu: ['ALU', 'calculating block', null, 'The part of a computer that calculates: adding, subtracting and comparing.', 'Arithmetic Logic Unit. A control signal chooses the operation. It subtracts with the same adder: flip all bits of B and add 1. That is called two\'s complement.'],
+  segment: ['7-segment display', 'digit display', '7-segment display', 'Seven lights in the shape of an 8. By switching on the right bars you make every digit.', 'On a common-cathode display all the minus sides are joined (COM). The bars are called a to g: a at the top, then clockwise to f, and g in the middle.'],
+  decoder: ['Decoder', 'translator', null, 'A block that turns a number into something else, here into the bars of a digit.', 'The 74HC4511 turns a number from 0 to 9 in four bits (BCD) into seven segment signals. Numbers above 9 give a blank display.'],
+  teller: ['Counter', 'step counter', null, 'A circuit that counts one further at every tick.', 'A binary counter like the 74HC161 counts from 0 to 15 and then starts again. In a processor the counter that keeps track of the steps is called the program counter.'],
+  not: ['NOT gate', 'inverter', null, 'Turns yes into no, and no into yes.', 'With one transistor and two resistors you can build one. In diagrams it is a small triangle with a circle on its tip.'],
+  nor: ['NOR gate', null, null, 'Only says yes when none of the inputs says yes.', 'NOT-OR. The output is 1 only when all inputs are 0. Just like with NAND, you can build every other gate with nothing but NOR gates.'],
+  programma: ['Program', null, null, 'A list of instructions that a computer carries out step by step.', 'The program counter always points at the next instruction. A jump instruction sets the counter back, so part of the program repeats. That is called a loop.'],
   datasheet: ['Datasheet', null, null, 'The manual of a part, written by the factory.', 'Contains the pinout and the maximum voltage and current. Search for the type number plus the word datasheet.'],
 };
 
@@ -88,7 +98,8 @@ const chapters: Record<number, [string, string, string[]?]> = {
   2: ['Smart circuits', 'Circuits that answer a question'],
   3: ['Calculator', 'Counting and adding with lights'],
   4: ['Memory', 'Lights that remember and a ticker that runs by itself'],
-  5: ['Computer', 'Storing a number, subtracting and soon your first program', ['Your first program']],
+  5: ['Computer', 'A counter, a register, subtracting and your first program', ['Building the computer for real, on two breadboards']],
+  6: ['Own chips', 'Extra route: build what is inside a block yourself'],
 };
 
 function need<T>(value: T | undefined, what: string): T {

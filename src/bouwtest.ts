@@ -1,10 +1,15 @@
 /** Bouwtest: testers bouwen een les echt na en noteren wat er gebeurt. */
-import { allParts, type Led, type Leds, type State } from './core';
+import { allParts, DIGITS, SEGMENTS, type Led, type Leds, type State } from './core';
 import type { Lesson } from './content/types';
 import { $, C, rich, save, store, view, type TestLog } from './shared';
 import { t } from './i18n';
 
 const lampText = (L: Lesson, out: Leds): string => {
+  const seg = allParts(L).find((p) => p.t === 'seg');
+  if (seg) {
+    const lit = SEGMENTS.filter((s) => out[seg.id + '.' + s]).join(''), n = Object.keys(DIGITS).find((k) => DIGITS[+k] === lit);
+    return n !== undefined ? t('schermpje toont ') + n : t('schermpje leeg');
+  }
   const all = allParts(L).filter((p): p is Led => p.t === 'led'), on = all.filter((p) => out[p.id]);
   return all.length === 1 ? (on.length ? t('lampje aan') : t('lampje uit')) : on.length ? t('lampje ') + on.map((p) => p.label).join(', ') + t(' aan') : t('alle lampjes uit');
 };

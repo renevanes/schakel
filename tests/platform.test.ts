@@ -21,7 +21,7 @@ describe('het leerpad', () => {
   });
   it('stelt in de rondleiding elk onderdeel voor dat je later gebruikt', () => {
     const shown = new Set(nl.lessons[0].steps.flatMap((s) => s.add.map((p) => p.t)));
-    for (const t of ['wire', 'led', 'res', 'btn', 'npn', 'chip', 'power']) expect(shown, t).toContain(t);
+    for (const t of ['wire', 'led', 'res', 'btn', 'npn', 'chip', 'power', 'cap', 'ldr', 'seg']) expect(shown, t).toContain(t);
   });
   it('hoort elke les bij een bestaand hoofdstuk', () => {
     for (const l of nl.lessons) expect(nl.chapters.some((c) => c.id === l.chapter), l.title).toBe(true);

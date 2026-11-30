@@ -49,6 +49,7 @@ const ICONS: Record<string, string> = {
   lock: '<rect x="9" y="18" width="22" height="16" rx="3"/><path d="M14 18v-5a6 6 0 0 1 12 0v5M20 24v4"/>',
   calc: '<rect x="10" y="5" width="20" height="30" rx="3"/><path d="M14 11h12M15 19h2M23 19h2M15 25h2M23 25h2M15 30h2M23 30h2"/>',
   memory: '<rect x="8" y="12" width="24" height="16" rx="2"/><path d="M14 12V7M20 12V7M26 12V7M14 33v-5M20 33v-5M26 33v-5M15 20h10"/>',
+  npn: '<circle cx="20" cy="20" r="14"/><path d="M16 12v16M16 20H4M16 16l9-6V4M16 24l9 6v6"/>',
   computer: '<rect x="6" y="8" width="28" height="19" rx="2"/><path d="M14 33h12M20 27v6M12 15l4 3-4 3M19 21h8"/>',
 };
 export const icon = (name: string): string => '<svg class="icon" viewBox="0 0 40 40" aria-hidden="true">' + (ICONS[name] ?? '') + '</svg>';

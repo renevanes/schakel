@@ -1,0 +1,6 @@
+Nieuwe les in hoofdstuk Rekenmachine: Cijfers op een schermpje. Een blokje vertaalt je getal naar een echt cijfer.
+Nieuwe les in hoofdstuk Computer: De teller. De tikker laat een teller vanzelf van 0 tot 15 tellen.
+Nieuwe les in hoofdstuk Computer: Jouw eerste programma. Schrijf opdrachten voor een kleine computer op je scherm en los drie opdrachten op.
+Nieuwe route Eigen chips: bouw met losse stroomdeurtjes een omkeerder, een rustlampje en een slot zonder chip.
+Je spullen laat nu ook het emmertje, de lichtsensor en het cijferschermpje zien.
+De lessen met losse stroomdeurtjes worden nu ook uit de bedrading zelf nagerekend.

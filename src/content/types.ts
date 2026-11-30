@@ -44,7 +44,7 @@ export interface Lesson extends Circuit {
   challenge: string;
   coach: string;
   parts: [string, number][];
-  play?: 'bits' | 'board';
+  play?: 'bits' | 'board' | 'computer';
   own?: boolean;
 }
 

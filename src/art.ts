@@ -1,8 +1,8 @@
 /** Tekeningen van de echte onderdelen, zodat je ze herkent als je ze in je hand hebt. */
 import { t } from './i18n';
 
-const CHIP: Record<string, [label: string, legs: number]> = { c00: ['74HC00', 7], c08: ['74HC08', 7], c86: ['74HC86', 7], c74: ['74HC74', 7], c283: ['74HC283', 8], c555: ['NE555', 4] };
-const KIND: Record<string, string> = { wire: 'wire', led: 'led', res: 'res', btn: 'btn', npn: 'npn', chip: 'chip', power: 'pwr', cap: 'cap', ldr: 'ldr' };
+const CHIP: Record<string, [label: string, legs: number]> = { c161: ['74HC161', 8], c4511: ['74HC4511', 8], c00: ['74HC00', 7], c08: ['74HC08', 7], c86: ['74HC86', 7], c74: ['74HC74', 7], c283: ['74HC283', 8], c555: ['NE555', 4] };
+const KIND: Record<string, string> = { wire: 'wire', led: 'led', res: 'res', btn: 'btn', npn: 'npn', chip: 'chip', power: 'pwr', cap: 'cap', ldr: 'ldr', seg: 'seg' };
 
 const INK = 'var(--ink)', METAL = '#9aa1a9';
 const leg = (d: string) => '<path d="' + d + '" fill="none" stroke="' + METAL + '" stroke-width="3" stroke-linecap="round"/>';
@@ -33,6 +33,8 @@ const DRAW: Record<string, () => string> = {
   cap: () => leg('M52 56v28M68 56v16') + '<rect x="42" y="10" width="36" height="48" rx="5" fill="#27425f"/><rect x="66" y="10" width="12" height="48" rx="3" fill="#c9d3dd"/>' +
     '<path d="M70 20h4M70 32h4M70 44h4" stroke="#27425f" stroke-width="2"/>' + sign(40, 84, '+') + sign(80, 76, '−'),
   ldr: () => leg('M52 50v32M68 50v32') + '<circle cx="60" cy="34" r="20" fill="#d9c08c" stroke="#a88f5c" stroke-width="2"/><path d="M48 26h20v5H52v5h16v5H50" fill="none" stroke="#b5482c" stroke-width="2.5"/>',
+  seg: () => leg('M44 70v12M52 70v12M60 70v12M68 70v12M76 70v12') + '<rect x="38" y="6" width="44" height="64" rx="3" fill="#20252b"/>' +
+    '<path d="M50 14h20M72 17v18M72 41v18M50 62h20M48 41v18M48 17v18M50 38h20" stroke="#e23b3b" stroke-width="4" stroke-linecap="round"/><circle cx="77" cy="63" r="2.4" fill="#e23b3b"/>',
   pwr: () => '<rect x="22" y="18" width="76" height="46" rx="4" fill="#1f5f3b"/><rect x="14" y="30" width="22" height="22" rx="2" fill="#c9d3dd" stroke="' + METAL + '"/><rect x="18" y="36" width="10" height="10" fill="#59616b"/>' +
     '<circle cx="62" cy="34" r="5" fill="#e23b3b"/>' + leg('M78 64v14M90 64v14') + '<text x="66" y="56" font-size="11" font-weight="700" fill="#e9eff4" style="font-family:var(--mono)">5V</text>' + sign(78, 90, '+') + sign(90, 90, '−'),
 };
@@ -42,7 +44,7 @@ const how = (kind: string): string => ({
   led: t('De lange poot is plus. Het kapje heeft één platte kant: daar zit min.'), res: t('Een staafje met gekleurde ringen. De waarde staat ook op het papieren strookje.'),
   btn: t('Een vierkant blokje met een ronde knop en vier pootjes.'), npn: t('Een zwart dopje met één platte kant. Daar staat BC547 op.'),
   chip: t('Een zwart blokje met een inkeping aan één kant en de naam bovenop.'), cap: t('Een rond busje. De lichte streep en de korte poot zijn de min-kant.'),
-  ldr: t('Een plat schijfje met een kronkellijn erop.'), pwr: t('Een plaatje met een USB-aansluiting, of een houder met drie batterijen.'),
+  ldr: t('Een plat schijfje met een kronkellijn erop.'), seg: t('Een zwart blokje met een 8 en een puntje erop, en vijf pootjes aan twee kanten.'), pwr: t('Een plaatje met een USB-aansluiting, of een houder met drie batterijen.'),
 }[kind] ?? '');
 
 /** De soort tekening bij een onderdeel uit de onderdelenlijst (bb, led, c08, …). */

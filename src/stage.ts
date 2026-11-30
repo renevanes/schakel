@@ -28,6 +28,7 @@ export class Stage {
   private circuit: Circuit | null = null;
   private state: State = {};
   private ledObjs: Record<string, { lens: T.MeshStandardMaterial; glow: T.Sprite }> = {};
+  private segObjs: Record<string, T.MeshStandardMaterial> = {};
   private btnObjs: Record<string, T.Mesh> = {};
   private cur: View = { th: 0.4, ph: 0.82, r: 56, x: 8, z: 13 };
   private goal: View = { ...this.cur };
@@ -154,6 +155,7 @@ export class Stage {
       case 'power': this.drawPower(part); break;
       case 'cap': this.drawCap(part); break;
       case 'ldr': this.drawLdr(part); break;
+      case 'seg': this.drawSeg(part); break;
     }
     return { part, step, group: this.group, mats: this.mats, hl: false };
   }
@@ -243,6 +245,24 @@ export class Stage {
     g.stroke();
     this.mesh(new T.CircleGeometry(0.72, 24).rotateX(-Math.PI / 2), this.mat(0xffffff, { map: this.texture(cv) }), c.x, 1.34, c.z);
   }
+  /**
+   * Het cijferschermpje ligt over de gleuf. De onderkant van het cijfer wijst naar kolom a, de bovenkant naar kolom j:
+   * draai het bord een kwartslag om het cijfer recht te lezen.
+   */
+  private drawSeg(p: Extract<Part, { t: 'seg' }>): void {
+    const cx = 7.5, cz = p.row + 1;
+    for (let i = 0; i < 5; i++) for (const x of [4.5, 10.5]) this.mesh(new T.BoxGeometry(0.2, 0.7, 0.2), this.mat(COL.metal), x, 0.2, p.row - 1 + i);
+    this.mesh(new T.BoxGeometry(6.6, 1.1, 4.6), this.mat(0x1b1f24), cx, 0.75, cz);
+    /* u loopt naar rechts in het cijfer (= +z), v naar boven (= +x). */
+    const bars: Record<string, [number, number, boolean]> = { a: [0, 1.7, true], b: [0.95, 0.85, false], c: [0.95, -0.85, false], d: [0, -1.7, true], e: [-0.95, -0.85, false], f: [-0.95, 0.85, false], g: [0, 0, true] };
+    for (const [s, [u, v, flat]] of Object.entries(bars)) {
+      const m = new T.MeshStandardMaterial({ color: 0x3a1414, emissive: 0xff3030, emissiveIntensity: 0.02, roughness: 0.4 });
+      this.mats.push(m);
+      this.mesh(new T.BoxGeometry(flat ? 0.28 : 1.45, 0.06, flat ? 1.5 : 0.28), m, cx + v, 1.33, cz + u);
+      this.segObjs[p.id + '.' + s] = m;
+    }
+    this.mesh(new T.CylinderGeometry(0.16, 0.16, 0.06, 12), this.mat(0x3a1414), cx - 1.7, 1.33, cz + 1.35);
+  }
   private drawPower(p: Extract<Part, { t: 'power' }>): void {
     const x = p.side === 'L' ? 3 : 13, [c, g] = this.canvas(384, 192);
     g.fillStyle = '#20262d'; g.fillRect(0, 0, 384, 192); g.fillStyle = '#fff'; g.textAlign = 'center'; g.textBaseline = 'middle';
@@ -320,6 +340,7 @@ export class Stage {
       const o = this.ledObjs[id], on = !!leds[id];
       o.lens.emissiveIntensity = on ? 2.2 : 0.04; o.lens.opacity = on ? 1 : 0.82; o.glow.visible = on;
     }
+    for (const id of Object.keys(this.segObjs)) this.segObjs[id].emissiveIntensity = leds[id] ? 2.4 : 0.02;
     this.setFlow(this.circuit ? flowPaths(this.circuit, state, leds) : []);
   }
 
