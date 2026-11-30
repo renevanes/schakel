@@ -80,3 +80,9 @@ export function importCode(code: string): boolean {
 /* ---------- Installeren op het beginscherm ---------- */
 export const install: { event: { prompt(): Promise<unknown> } | null } = { event: null };
 
+
+export function lessonGuide(lesson: Lesson): string {
+  const [min, max, level] = lesson.estimate;
+  const labels = [t('Instap'), t('Een stap verder'), t('Uitdagend')];
+  return min + '–' + max + t(' min') + ' · ' + labels[level - 1];
+}

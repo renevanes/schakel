@@ -17,7 +17,7 @@ import { figure, thumb } from './art';
 import { renderBuildTest } from './bouwtest';
 import { renderProefbord } from './proefbord';
 import { boardExplorer, computerSim, renderAbout, renderHome, renderLearn, renderMore, renderNews, renderOrder, renderProgress } from './pages';
-import { $, C, LED_CSS, install, lessonById, partRow, rich, save, store, view } from './shared';
+import { lessonGuide, $, C, LED_CSS, install, lessonById, partRow, rich, save, store, view } from './shared';
 import { lang, setLang, t } from './i18n';
 
 type Phase = 'doel' | 'probeer' | 'voorspel' | 'bouw' | 'test' | 'snap' | 'verder';
@@ -74,7 +74,7 @@ function renderLesson(id: number): void {
   function body(phase: Phase, out: Leds): string {
     switch (phase) {
       case 'doel':
-        return '<div class="row pills"><span class="pill">' + t('Les ') + (C.lessons.indexOf(L) + 1) + '</span>' + (L.own ? '<span class="pill own">' + t('Je bouwt hier zelf wat er in een chip zit') + '</span>' : '') + '<span class="pill">' + t('Ongeveer ') + L.minutes + t(' minuten') + '</span>' + (store.done[L.slug] ? '<span class="pill ok">' + t('Klaar') + '</span>' : '') + '</div>' +
+        return '<div class="row pills"><span class="pill">' + t('Les ') + (C.lessons.indexOf(L) + 1) + '</span>' + (L.own ? '<span class="pill own">' + t('Je bouwt hier zelf wat er in een chip zit') + '</span>' : '') + '<span class="pill">' + lessonGuide(L) + '</span>' + (store.done[L.slug] ? '<span class="pill ok">' + t('Klaar') + '</span>' : '') + '</div>' +
           '<h1>' + L.title + '</h1><p class="lead">' + L.goal + '</p>' +
           '<div class="card intro"><h3>' + t('Wat je maakt') + '</h3><p>' + L.intro.what + '</p><h3>' + t('Wat er gaat gebeuren') + '</h3><p>' + L.intro.happens + '</p>' +
           '<h3>' + (built ? t('Zo bouwen we het') : t('Zo doen we het')) + '</h3><ol class="plain">' + L.intro.plan.map((x) => '<li>' + x + '</li>').join('') + '</ol><h3>' + t('Dit leer je') + '</h3><p>' + L.intro.learn + '</p></div>' +

@@ -1,3 +1,4 @@
+import { lessonEstimate } from './lesson-guide';
 /**
  * Alle Nederlandse inhoud: onderdelen, begrippen, hoofdstukken en lessen.
  * Een vertaling is een tweede bestand met dezelfde vorm (zie types.ts).
@@ -83,7 +84,7 @@ const knopHulp = { q: 'Zit de knop over de middengleuf, met twee pootjes links e
 const voedingHulp = { q: 'Zit rood van de voeding in de plus-rij en zwart in de min-rij, en staat de voeding aan?', fix: 'Wissel rood en zwart om als ze verkeerd zitten, en zet de voeding aan.' };
 
 /** Een les zoals hij hier staat; nummer, inleiding en uitleg per stap komen er onderaan bij. */
-type RawLesson = Omit<Lesson, 'id' | 'slug' | 'minutes' | 'intro' | 'steps'> & { steps: Omit<Step, 'why' | 'without'>[] };
+type RawLesson = Omit<Lesson, 'id' | 'slug' | 'estimate' | 'intro' | 'steps'> & { steps: Omit<Step, 'why' | 'without'>[] };
 
 const raw: RawLesson[] = [
   {
@@ -877,7 +878,7 @@ const lessons: Lesson[] = raw.map((l) => {
   if (!u || u.steps.length !== l.steps.length) throw new Error('Uitleg ontbreekt of klopt niet voor: ' + l.title);
   const slug = l.title.toLowerCase().normalize('NFD').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
   const id = NEW_IDS[slug] ?? ++counted;
-  return { ...l, id, slug, minutes: l.steps.length && !l.tour ? 10 + l.steps.length * 3 : 10, intro: u.intro, steps: l.steps.map((st, k) => ({ ...st, why: u.steps[k][0], without: u.steps[k][1] })) };
+  return { ...l, id, slug, estimate: lessonEstimate(slug), intro: u.intro, steps: l.steps.map((st, k) => ({ ...st, why: u.steps[k][0], without: u.steps[k][1] })) };
 });
 
 // Keep published lesson addresses stable while inserting the two intermediate builds.

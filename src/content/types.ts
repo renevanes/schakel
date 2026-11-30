@@ -20,7 +20,7 @@ export interface Lesson extends Circuit {
   /** Vaste naam van de les, voor adressen en opgeslagen voortgang. Verandert niet als de volgorde verandert. */
   slug: string;
   /** Geschatte duur in minuten. */
-  minutes: number;
+  estimate: ReturnType<typeof import('./lesson-guide').lessonEstimate>;
   chapter: number;
   /** Wat je maakt. Dit is de naam die de leerling ziet. */
   title: string;

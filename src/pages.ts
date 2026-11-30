@@ -2,7 +2,7 @@
 import { thumb } from './art';
 import { kits } from './kits';
 import { byShop, orderList } from './order';
-import { $, C, LOG, VERSION, doneCount, euro, exportCode, icon, importCode, install, nextLesson, save, store, view } from './shared';
+import { lessonGuide, $, C, LOG, VERSION, doneCount, euro, exportCode, icon, importCode, install, nextLesson, save, store, view } from './shared';
 import { lang, setLang, t } from './i18n';
 
 const chapterLessons = (id: number) => C.lessons.filter((l) => l.chapter === id);
@@ -29,7 +29,7 @@ export function renderHome(): void {
     }).join('') + '</ul></section>' +
     '<section class="card stack"><h2>' + t('Dit heb je nodig') + '</h2><p>' + t('Voor het bouwhoofdstuk Licht is het subtotaal van de bekende prijzen ') + euro(sum) + t(', plus de drukknoppen, voeding en verzendkosten. Je gebruikt ze in alle volgende lessen opnieuw.') + '</p>' +
     '<p class="note">' + t('De eerste twee lessen en al het proberen op het scherm kun je doen zonder iets te kopen.') + '</p><div class="row"><a class="btn" href="#bestellen">' + t('Stel je bestellijst samen') + '</a></div></section>' +
-    '<section class="card stack"><h2>' + t('Voor ouders en leraren') + '</h2><p>' + t('Je hoeft zelf niets van elektronica te weten. Elke les zegt wat je kind leert en hoe je helpt zonder voor te zeggen. Reken op twintig tot veertig minuten per les. Er is geen account nodig en er worden geen gegevens verzameld.') + '</p></section>' +
+    '<section class="card stack"><h2>' + t('Voor ouders en leraren') + '</h2><p>' + t('Je hoeft zelf niets van elektronica te weten. Elke les zegt wat je kind leert en hoe je helpt zonder voor te zeggen. Bij elke les zie je de geschatte tijd en hoe moeilijk die is. Er is geen account nodig en er worden geen gegevens verzameld.') + '</p></section>' +
     '<section class="card safe stack"><h2>' + t('Veilig bouwen') + '</h2><p>' + t('Gebruik alleen batterijen of een USB-voeding van 5 volt. Nooit het stopcontact. Ben je jonger dan 12? Bouw dan samen met een volwassene. Sluit de voeding altijd als laatste aan.') + '</p></section>' +
     '<p class="note foot">' + t('Schakel bèta ') + VERSION + ' · <a href="#nieuw">' + t('Wat is er nieuw') + '</a> · <a href="#over">' + t('Over Schakel') + '</a></p>';
 }
@@ -39,6 +39,7 @@ export function renderLearn(selected?: number): void {
   const next = nextLesson(), done = doneCount(), all = C.lessons.length;
   view.innerHTML =
     '<section class="stack"><h1>' + t('Het leerpad') + '</h1><p class="lead">' + t('Van je eerste lampje tot een computer. Volg de hoofdstukken op volgorde: elke les bouwt voort op de vorige. Eigen chips is een extra route voor wie wil weten wat er in een blokje zit.') + '</p>' +
+    '<details class="card"><summary>' + t('Wat betekenen tijd en niveau?') + '</summary><p>' + t('De tijd is een schatting voor je eerste keer, inclusief uitleg en uitproberen. Bij een bouwles telt het bouwen op je prikbord mee.') + '</p><p>' + t('Instap: je kunt meteen beginnen. Een stap verder: je gebruikt iets uit een eerdere les. Uitdagend: je combineert meerdere schakelingen en controleert ze één voor één.') + '</p></details>' +
     '<div class="card stack"><p class="total"><span>' + done + t(' van ') + all + t(' lessen klaar') + '</span><a href="#voortgang">' + t('Mijn voortgang') + '</a></p><div class="bar"><i style="width:' + (done / all) * 100 + '%"></i></div>' +
     '<div class="row"><a class="btn primary" href="#les-' + next.id + '">' + (done ? t('Ga verder: ') : t('Begin: ')) + next.title + '</a></div></div></section>' +
     '<section class="card stack"><h2>' + t('Proefbord') + '</h2><p>' + t('Bouw zelf een schakeling op je scherm, met opdrachten. Schakel rekent meteen na of het werkt.') + '</p><div class="row"><a class="btn" href="#proefbord">' + t('Open het proefbord') + '</a></div></section>' +
@@ -47,7 +48,7 @@ export function renderLearn(selected?: number): void {
       const head = icon(ch.icon) + '<span><b>' + ch.title + '</b><small>' + ch.sub + '</small></span>';
       if (!ls.length) return '<div class="chapter soon"><div class="chead">' + head + '<span class="pill">' + t('Volgt') + '</span></div><ul class="shadow">' + (ch.soon ?? []).map((x) => '<li>' + x + '</li>').join('') + '</ul></div>';
       return '<details id="chapter-' + ch.id + '" class="chapter"' + (ch.id === (selected ?? next.chapter) ? ' open' : '') + '><summary class="chead">' + head + '<span class="pill' + (n === ls.length ? ' ok' : '') + '">' + n + t(' van ') + ls.length + '</span></summary><ol class="path">' +
-        ls.map((l) => '<li><a href="#les-' + l.id + '" class="' + (store.done[l.slug] ? 'done' : '') + '"><span class="n">' + (store.done[l.slug] ? '✓' : C.lessons.indexOf(l) + 1) + '</span><span><b>' + l.title + '</b><small>' + l.goal + '</small><small>' + (l.steps.length && !l.tour ? t('Bouwen') : t('Op je scherm')) + t(' · ongeveer ') + l.minutes + t(' minuten') + '</small></span></a></li>').join('') +
+        ls.map((l) => '<li><a href="#les-' + l.id + '" class="' + (store.done[l.slug] ? 'done' : '') + '"><span class="n">' + (store.done[l.slug] ? '✓' : C.lessons.indexOf(l) + 1) + '</span><span><b>' + l.title + '</b><small>' + l.goal + '</small><small>' + (l.steps.length && !l.tour ? t('Bouwen') : t('Op je scherm')) + ' · ' + lessonGuide(l) + '</small></span></a></li>').join('') +
         (ch.soon ?? []).map((x) => '<li class="later"><span class="n">…</span><span><b>' + x + '</b><small>' + t('Volgt') + '</small></span></li>').join('') +
         '</ol></details>';
     }).join('') + '</section>';

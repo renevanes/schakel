@@ -1,3 +1,4 @@
+import { lessonEstimate } from './lesson-guide';
 import {
   BTN,
   CAP,
@@ -469,9 +470,10 @@ export function workshop(id: number, lang: Language): Lesson {
     counts[key] = (counts[key] ?? 0) + 1;
   }
   if (cpu) counts.btn = 1;
+  const slug = ['drie-ingangen', 'twee-kolommen', 'eerste-programma'][id - 18];
   return {
     id,
-    slug: ['drie-ingangen', 'twee-kolommen', 'eerste-programma'][id - 18],
+    slug,
     title,
     goal,
     tech: cpu
@@ -480,7 +482,7 @@ export function workshop(id: number, lang: Language): Lesson {
         ? w('Twee kolommen met overdracht', 'Two-column ripple carry')
         : w('Volledige opteller', 'Full adder'),
     chapter: cpu ? 5 : 3,
-    minutes: cpu ? 120 : pair ? 65 : 50,
+    estimate: lessonEstimate(slug),
     rows: cpu ? 60 : 30,
     intro: {
       what: cpu

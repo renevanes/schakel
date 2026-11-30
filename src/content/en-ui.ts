@@ -1,5 +1,13 @@
 /** Engelse schermteksten. De sleutel is de Nederlandse brontekst uit de code; zie src/i18n.ts. */
 export const ui: Record<string, string> = {
+  " min": " min",
+  "Instap": "Beginner",
+  "Een stap verder": "Intermediate",
+  "Uitdagend": "Challenging",
+  "Wat betekenen tijd en niveau?": "What do time and difficulty mean?",
+  "De tijd is een schatting voor je eerste keer, inclusief uitleg en uitproberen. Bij een bouwles telt het bouwen op je prikbord mee.": "Times are estimates for your first attempt, including reading and trying it out. For hands-on lessons they also include building on your board.",
+  "Instap: je kunt meteen beginnen. Een stap verder: je gebruikt iets uit een eerdere les. Uitdagend: je combineert meerdere schakelingen en controleert ze één voor één.": "Beginner: start right away. Intermediate: use something from an earlier lesson. Challenging: combine several circuits and check them one at a time.",
+
   'Een rode en een blauwe lijn langs de rand, en een gleuf in het midden.': "A red and a blue line along the edge, and a gap down the middle.",
   'Een pinnetje aan elke kant. De kleur maakt niet uit.': "A pin at each end. The color does not matter.",
   'De lange poot is plus. Het kapje heeft één platte kant: daar zit min.': "The long leg is plus. The cap has one flat edge: that is the minus side.",
@@ -183,7 +191,7 @@ export const ui: Record<string, string> = {
   'De eerste twee lessen en al het proberen op het scherm kun je doen zonder iets te kopen.': "You can do the first two lessons and all the trying on the screen without buying anything.",
   'Stel je bestellijst samen': "Put your order list together",
   'Voor ouders en leraren': "For parents and teachers",
-  'Je hoeft zelf niets van elektronica te weten. Elke les zegt wat je kind leert en hoe je helpt zonder voor te zeggen. Reken op twintig tot veertig minuten per les. Er is geen account nodig en er worden geen gegevens verzameld.': "You do not need to know anything about electronics yourself. Every lesson says what your child learns and how you can help without giving the answer away. Allow twenty to forty minutes per lesson. No account is needed and no data is collected.",
+  'Je hoeft zelf niets van elektronica te weten. Elke les zegt wat je kind leert en hoe je helpt zonder voor te zeggen. Bij elke les zie je de geschatte tijd en hoe moeilijk die is. Er is geen account nodig en er worden geen gegevens verzameld.': "You do not need to know anything about electronics yourself. Every lesson says what your child learns and how you can help without giving the answer away. Each lesson shows its estimated time and difficulty. No account is needed and no data is collected.",
   'Veilig bouwen': "Building safely",
   'Gebruik alleen batterijen of een USB-voeding van 5 volt. Nooit het stopcontact. Ben je jonger dan 12? Bouw dan samen met een volwassene. Sluit de voeding altijd als laatste aan.': "Only use batteries or a 5 volt USB power supply. Never a wall socket. Are you younger than 12? Then build together with a grown-up. Always connect the power supply last.",
   'Schakel bèta ': "Schakel beta ",
