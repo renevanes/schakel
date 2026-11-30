@@ -1,5 +1,12 @@
 [
   {
+    "version": "0.15",
+    "date": "2026-11-30",
+    "changes": [
+      "Via Meer → Beheer vind je de sitepublicaties en kunnen aangewezen beheerders na activering van Google-login per les de controlestatus en interne notities bijhouden."
+    ]
+  },
+  {
     "version": "0.14",
     "date": "2026-11-30",
     "changes": [
