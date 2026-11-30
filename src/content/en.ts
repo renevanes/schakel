@@ -1,0 +1,132 @@
+/**
+ * De Engelse versie van alle inhoud. Nederlands is de bron: de schakelingen, de volgorde en de
+ * prijzen komen uit nl.ts. Hier staat alleen de Engelse tekst, die eroverheen wordt gelegd.
+ * Ontbreekt er iets of klopt een aantal niet, dan geeft het bouwen van `en` een fout.
+ */
+import type { State } from '../core';
+import { lessons1 } from './en-lessen-1';
+import { lessons2 } from './en-lessen-2';
+import { nl } from './nl';
+import type { Content, Intro } from './types';
+
+export type Triple = [text: string, why: string, without: string];
+export type Pair = [q: string, fix: string];
+export interface LessonText {
+  title: string; tech: string; goal: string; tryText: string; snap: string; challenge: string; coach: string; expect?: string;
+  intro: Intro;
+  predict: { q: string; opts: string[]; why: string };
+  steps: Triple[];
+  /** Per ingang: de naam, en zo nodig de woorden voor aan en uit. */
+  inputs?: Record<string, [label: string, on?: string, off?: string]>;
+  say: (s: State) => string;
+  help: Pair[];
+  deeper: [h: string, p: string][];
+}
+
+const lessons: Record<string, LessonText> = { ...lessons1, ...lessons2 };
+
+/** name, what, spec, note */
+const parts: Record<string, [string, string, string, string?]> = {
+  bb: ['Board (breadboard)', 'The plate with holes that you build everything on, without soldering. The drawings show the first 30 rows.', '830 holes'],
+  led: ['Lights (LED set)', 'Small lights in five colors. You need a few; the set is cheaper than buying them one by one.', '5 mm, 50 pieces'],
+  res: ['Brakes (resistor set)', 'They slow the current down. The set has every value you need: 220, 1k and 10k.', '10 Ω to 1 MΩ'],
+  wire: ['Wires', 'Wires with sturdy ends for connecting holes to each other.', '65 pieces, different lengths', 'The link opens the best sellers list of the Dutch shop; look for Breadboard Draden 65 stuks.'],
+  pwr: ['5 volt power supply', 'A starter kit with a USB power module, a breadboard and wires. Three AA batteries in a holder work too.', 'Starter kit E23', 'The price is on the product page.'],
+  btn: ['Push buttons', 'They make contact for as long as you press. They fit across the center gap of the board.', '6 × 6 mm, 4 legs', 'No checked link yet. Search the shop for: push button 6x6 mm (drukknop).'],
+  npn: ['Valve (transistor BC547)', 'A switch you work with a small current. The building block of every chip.', 'NPN, TO-92'],
+  ldr: ['Light sensor (LDR GL5528)', 'A brake that changes with the light. In the dark it holds the current back.', 'GL5528'],
+  c00: ['Block 74HC00', 'Four gatekeepers that say yes, except when both inputs say yes (NAND). Two of them together form a memory.', '14 legs, DIP'],
+  c555: ['Block NE555', 'The ticker. Together with a bucket and two brakes it makes a light blink.', '8 legs, DIP'],
+  cap: ['Buckets (capacitor 100 µF)', 'Stores a little current and gives it back again. Careful: the long leg is plus.', '100 µF, 25 V, 10 pieces'],
+  c74: ['Block 74HC74', 'Two memory boxes that each store one bit.', '14 legs, DIP'],
+  c08: ['Block 74HC08', 'Four gatekeepers that only say yes when both inputs say yes (AND).', '14 legs, DIP'],
+  c86: ['Block 74HC86', 'Four gatekeepers that say yes when the inputs differ (XOR).', '14 legs, DIP'],
+  c283: ['Block 74HC283', 'Adds two numbers of four lights each. The heart of your calculator.', '16 legs, DIP'],
+};
+
+/** t (echte naam), kid (gewoon woord), inline (achter het gewone woord in een les), s, x */
+const glossary: Record<string, [string, string | null, string | null, string, string]> = {
+  stroom: ['Current', null, null, 'Electricity that moves, like water running through a hose.', 'The number of charge carriers per second. Unit: ampere (A). An LED uses about 0.01 A, which is 10 milliamps.'],
+  spanning: ['Voltage', null, null, 'How hard the electricity is pushed, like the pressure in a garden hose.', 'The difference in electric potential between two points. Unit: volt (V). Schakel works on 4.5 to 5 V.'],
+  kring: ['Circuit', 'loop', null, 'Current only runs when there is a loop: from plus, through your parts, back to minus.', 'A closed circuit. If the circuit is open anywhere, no current runs. A switch opens and closes the circuit.'],
+  weerstand: ['Resistor', 'brake', 'resistor', 'Squeezes the current, like a narrow spot in a hose.', 'Ohm\'s law: current = voltage ÷ resistance. Unit: ohm (Ω). The colored rings show the value.'],
+  r220: ['220 ohm resistor', '220 brake', 'resistor', 'The paper strip says 220. With four rings: red, red, brown, gold. With five rings: red, red, black, black, brown.', 'At 5 V with a red LED, (5 − 2) ÷ 220 = 14 milliamps runs. That is safe for the LED.'],
+  r1k: ['1 kilohm resistor', '1k brake', 'resistor', 'The paper strip says 1k. With four rings: brown, black, red, gold. With five rings: brown, black, black, brown, brown.', '1 kΩ is 1000 ohms. After a chip, this value keeps the current at about 3 milliamps, well within what a 74HC output can deliver.'],
+  r10k: ['10 kilohm resistor', '10k brake', 'resistor', 'The paper strip says 10k. With four rings: brown, black, orange, gold. With five rings: brown, black, black, red, brown.', 'At 5 V, 10 kΩ lets only half a milliamp through: enough to give a signal, too little to light anything.'],
+  r100k: ['100 kilohm resistor', '100k brake', 'resistor', 'The paper strip says 100k. With four rings: brown, black, yellow, gold. With five rings: brown, black, black, orange, brown.', 'At 5 V, 100 kΩ lets only 50 microamps through. Enough as a control current for a transistor, too little for anything else.'],
+  ldr: ['LDR', 'light sensor', 'LDR', 'A brake that changes with the light. Lots of light: little braking. Dark: hard braking.', 'Light Dependent Resistor. A GL5528 is a few kilohms in daylight and more than a megohm in the dark.'],
+  condensator: ['Capacitor', 'bucket', 'capacitor', 'A bucket for current. It fills up, and later it drains again.', 'Unit: farad (F), here microfarad (µF). An electrolytic capacitor has a plus leg and a minus leg; connecting it the wrong way round can damage it.'],
+  latch: ['Latch', 'light that remembers', null, 'Two gatekeepers that hold each other in place and so remember one bit.', 'An SR latch has one input to set and one to reset. Built from NAND gates, it responds to a 0.'],
+  flipflop: ['Flip-flop', 'memory box', null, 'A box that stores one bit, and only looks at the moment you say so.', 'A D flip-flop takes over input D on the rising edge of the clock. A row of flip-flops is called a register.'],
+  klok: ['Clock', 'ticker', null, 'A signal that keeps going on and off and so keeps the beat.', 'The clock speed of a computer is the number of ticks per second, in hertz. Your ticker does less than one; a phone does billions.'],
+  led: ['LED', 'light', 'LED', 'A light that uses almost no current. The long leg must go toward plus.', 'Light Emitting Diode. Lets current through in one direction. About 2 V sits across a red LED; the resistor takes up the rest.'],
+  breadboard: ['Breadboard', 'board', 'breadboard', 'A plate with holes. The five holes in one row are joined together under the plate.', 'In each row, a to e are connected and so are f to j. The center gap separates left from right. The long rows at the edge run the whole length.'],
+  rail: ['Power rail', 'plus row and minus row', null, 'The two long rows at the edge. Red is plus, blue is minus. Everything gets its current from there.', 'In diagrams plus is called VCC and minus is called GND (ground).'],
+  schakelaar: ['Switch', 'button', 'switch', 'A bridge you open or close. Closed: current runs. Open: current stops.', 'A push button only makes contact while you press. On this type, the legs opposite each other are always connected.'],
+  transistor: ['Transistor', 'valve', 'transistor', 'A switch without a button. A small current on the middle leg opens the big current.', 'A BC547 is an NPN transistor with three legs: collector, base and emitter. A small base current lets a current run from collector to emitter that can be more than 100 times bigger.'],
+  basis: ['Base', 'control leg', null, 'The middle leg of the valve. This is where the small current comes in.', 'The base always needs a resistor. Without one, too much current runs and the transistor breaks.'],
+  poort: ['Logic gate', 'gatekeeper', null, 'A circuit that answers a yes-or-no question.', 'A gate has inputs and an output that are 0 or 1. All the calculating in a computer is built from gates.'],
+  nand: ['NAND gate', null, null, 'Says yes, except when both inputs say yes.', 'NOT-AND. The output is 0 only when all inputs are 1. With nothing but NAND gates you can make every other gate.'],
+  and: ['AND gate', null, null, 'Only says yes when both inputs say yes.', 'The output is 1 only when all inputs are 1. Inside a chip it is a NAND followed by an inverter.'],
+  xor: ['XOR gate', null, null, 'Says yes when exactly one of the two inputs says yes.', 'Exclusive OR. The output is 1 when the inputs differ. When adding, XOR gives the digit of the sum.'],
+  chip: ['Chip', 'black block', 'chip', 'A block with legs. Inside there are lots and lots of tiny valves.', 'Officially: integrated circuit (IC). The 74HC series contains ready-made gates and works on 2 to 6 V.'],
+  pin: ['Pin', 'leg', 'pin', 'Every leg of a block has a number and a job.', 'Count from the notch: pin 1 is at the top left, then go counterclockwise. So the highest pin is at the top right, opposite pin 1.'],
+  pulldown: ['Pull-down resistor', null, null, 'A brake that holds an input calmly at no as long as you are not pressing the button.', 'A CMOS input that is not connected to anything floats and picks up noise. A 10 kΩ resistor to minus gives a clear 0.'],
+  bit: ['Bit', null, null, 'One light: on or off, 1 or 0.', 'The smallest unit of information. Eight bits form a byte and can take 256 different values.'],
+  binair: ['Binary', null, null, 'Counting with only 0 and 1. Each light is worth twice as much as the light next to it.', 'The base-two number system. The places are worth 1, 2, 4, 8, 16 instead of 1, 10, 100.'],
+  carry: ['Carry', 'carrying', null, 'If a sum does not fit in one light, you pass one on to the left. Just like with 7 + 5.', 'The carry bit. For 1 + 1 the sum is 0 and the carry is 1: together binary 10, which is two.'],
+  halfadder: ['Half adder', null, null, 'A circuit that adds two bits.', 'Consists of one XOR (the sum) and one AND (the carry). A full adder can also take in a carry from the right.'],
+  datasheet: ['Datasheet', null, null, 'The manual of a part, written by the factory.', 'Contains the pinout and the maximum voltage and current. Search for the type number plus the word datasheet.'],
+};
+
+/** title, sub, soon */
+const chapters: Record<number, [string, string, string[]?]> = {
+  0: ['Before you start', 'Get to know your parts and the board'],
+  1: ['Light', 'Lights, buttons and current that switches itself'],
+  2: ['Smart circuits', 'Circuits that answer a question'],
+  3: ['Calculator', 'Counting and adding with lights'],
+  4: ['Memory', 'Lights that remember and a ticker that runs by itself'],
+  5: ['Computer', 'Everything together, with your first program', ['Storing a whole number', 'The calculator that also subtracts', 'Your first program']],
+};
+
+function need<T>(value: T | undefined, what: string): T {
+  if (value === undefined) throw new Error('Geen Engelse tekst voor ' + what);
+  return value;
+}
+function same(a: number, b: number, what: string): void {
+  if (a !== b) throw new Error('De Engelse tekst van ' + what + ' heeft ' + a + ' regels, de Nederlandse ' + b);
+}
+
+export const en: Content = {
+  checked: 'November 30, 2026',
+  parts: Object.fromEntries(Object.entries(nl.parts).map(([id, p]) => {
+    const [name, what, spec, note] = need(parts[id], 'onderdeel ' + id);
+    return [id, { ...p, name, what, spec, note }];
+  })),
+  glossary: Object.fromEntries(Object.entries(nl.glossary).map(([id]) => {
+    const [t, kid, inline, s, x] = need(glossary[id], 'begrip ' + id);
+    return [id, { t, s, x, ...(kid ? { kid } : {}), ...(inline ? { inline } : {}) }];
+  })),
+  chapters: nl.chapters.map((c) => {
+    const [title, sub, soon] = need(chapters[c.id], 'hoofdstuk ' + c.id);
+    return { ...c, title, sub, ...(c.soon ? { soon: need(soon, 'wat volgt in hoofdstuk ' + c.id) } : {}) };
+  }),
+  lessons: nl.lessons.map((l) => {
+    const e = need(lessons[l.slug], 'les ' + l.slug);
+    same(e.steps.length, l.steps.length, 'de stappen van ' + l.slug);
+    same(e.help.length, l.help.length, 'de hulp van ' + l.slug);
+    same(e.deeper.length, l.deeper.length, 'de verdieping van ' + l.slug);
+    same(e.predict.opts.length, l.predict.opts.length, 'de antwoorden van ' + l.slug);
+    return {
+      ...l,
+      title: e.title, tech: e.tech, goal: e.goal, tryText: e.tryText, snap: e.snap, challenge: e.challenge, coach: e.coach, intro: e.intro,
+      ...(l.expect ? { expect: need(e.expect, 'de verwachting van ' + l.slug) } : {}),
+      predict: { ...l.predict, ...e.predict },
+      steps: l.steps.map((s, i) => ({ ...s, text: e.steps[i][0], why: e.steps[i][1], without: e.steps[i][2] })),
+      inputs: l.inputs.map((i) => { const x = e.inputs?.[i.id]; return x ? { ...i, label: x[0], ...(x[1] ? { on: x[1] } : {}), ...(x[2] ? { off: x[2] } : {}) } : i; }),
+      say: e.say,
+      help: e.help.map(([q, fix]) => ({ q, fix })),
+      deeper: l.deeper.map((d, i) => ({ ...d, h: e.deeper[i][0], p: e.deeper[i][1] })),
+    };
+  }),
+};

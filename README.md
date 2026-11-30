@@ -18,6 +18,7 @@ Een leerplatform waarmee je zelf een computer leert bouwen: van één lampje tot
 - **Te installeren en offline te gebruiken**: na één bezoek werken de lessen zonder internet. De site haalt niets op bij andere bedrijven.
 - **Hulp als het niet werkt**: vragen die elk één oorzaak uitsluiten.
 - **Begrippen in lagen**: het gewone woord, de echte naam en de uitleg voor bouwers.
+- **Nederlands en Engels**: alle lessen en schermen in twee talen, met een knop om te wisselen. De taal volgt het toestel.
 - **Wat is er nieuw**: elke versie met zijn wijzigingen, ook in de app.
 - **Een bouwtest voor testers** (`#bouwtest`): per les een afvinklijst, wat er hoort te gebeuren, de uitslag en een verslag om te kopiëren.
 
@@ -39,7 +40,9 @@ npm run build    # typecheck en productiebuild in dist/
 | `src/core.ts` | Het prikbord, de onderdelen, de simulatie, het stroompad en de controles. Geen DOM, geen 3D. |
 | `src/content/nl.ts` | Alle Nederlandse inhoud: lessen, begrippen, onderdelen, hoofdstukken. |
 | `src/content/nl-uitleg.ts` | De inleiding per les en het waarom per bouwstap. |
-| `src/content/types.ts` | De vorm van de inhoud. Een vertaling is een tweede bestand met dezelfde vorm. |
+| `src/content/types.ts` | De vorm van de inhoud. |
+| `src/content/en.ts`, `en-lessen-*.ts` | De Engelse tekst van lessen, begrippen en onderdelen. De schakelingen blijven uit `nl.ts` komen. |
+| `src/content/en-ui.ts`, `src/i18n.ts` | De Engelse schermteksten en de taalkeuze. |
 | `src/stage.ts` | De 3D-weergave (three.js). Wordt pas geladen als je een les opent. |
 | `src/main.ts` | De lessen, het woordenboek en de navigatie. |
 | `src/pages.ts` | Start, leerpad, bestellen, voortgang, meer, over en wat is er nieuw. |
@@ -76,7 +79,7 @@ De tests controleren ook zichzelf: een verkeerd gestoken draadje, een chip zonde
 - Ongebruikte ingangen van chips vastzetten staat alleen als tip in de verdieping, nog niet in de bouwstappen.
 - De drukknop heeft nog geen gecontroleerde bestellink en de voeding nog geen prijs.
 - Er zijn nog geen dozen te koop; bestellen gaat per onderdeel. De winkels hebben geen link die een heel mandje vult, dus de bestellijst opent elk onderdeel apart.
-- Alleen Nederlands. De Engelse versie is nog niet gemaakt.
+- De Engelse versie is een vertaling die niet door een moedertaalspreker is nagelezen. De winkels in de bestellijst zijn Nederlands, en de wijzigingsregels ook.
 - Het 3D-deel is ongeveer 570 kB (143 kB gecomprimeerd) en laadt pas bij het openen van een les.
 
 ## Versies en wijzigingen

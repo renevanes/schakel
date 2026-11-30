@@ -17,10 +17,10 @@ export function orderList(content: Content, slugs: string[]): OrderLine[] {
 }
 
 /** De lijst per winkel, met het bedrag waarvan de prijs bekend is. */
-export function byShop(content: Content, lines: OrderLine[]): { shop: string; lines: OrderLine[]; sum: number; open: number }[] {
+export function byShop(content: Content, lines: OrderLine[], noShop = 'Nog geen winkel'): { shop: string; lines: OrderLine[]; sum: number; open: number }[] {
   const groups = new Map<string, OrderLine[]>();
   for (const line of lines) {
-    const shop = content.parts[line.id].shop ?? 'Nog geen winkel';
+    const shop = content.parts[line.id].shop ?? noShop;
     groups.set(shop, [...(groups.get(shop) ?? []), line]);
   }
   return [...groups].map(([shop, ls]) => ({

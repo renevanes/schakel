@@ -5,7 +5,9 @@ Deze afspraken gelden voor iedereen die aan de code werkt, ook voor agents.
 
 ## Taal
 
-- Alles wat een gebruiker leest is Nederlands, in gewone woorden. Het vakwoord staat erbij tussen haakjes: stroomrem (weerstand).
+- Nederlands is de bron. Alles wat een gebruiker leest staat eerst in het Nederlands, in gewone woorden. Het vakwoord staat erbij tussen haakjes: stroomrem (weerstand).
+- Engels is een vertaling eroverheen. Lesinhoud staat in `src/content/en*.ts`, schermteksten in `src/content/en-ui.ts`. Zet schermtekst in de code altijd in `t('…')` en voeg de Engelse tekst toe; de tests keuren een ontbrekende vertaling af.
+- In het Engels heten de onderdelen: board (breadboard), light (LED), brake (resistor), button (switch), valve (transistor), block (chip), bucket (capacitor), gatekeeper (logic gate).
 - Berichten aan Rene, commitberichten en wijzigingsregels zijn Nederlands.
 
 ## Versies en wijzigingen

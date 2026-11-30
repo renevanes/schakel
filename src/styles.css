@@ -171,6 +171,9 @@ textarea.search { resize: vertical; }
 
 /* ---------- Start, leerpad, bestellen, voortgang ---------- */
 a.pill { text-decoration: none; }
+.top .pill { min-height: 36px; display: inline-flex; align-items: center; padding: 2px 10px; align-self: center; }
+button.pill { background: transparent; font-family: inherit; cursor: pointer; }
+.top .tag { min-width: 0; }
 .hero { padding-top: 6px; }
 .eyebrow { font: 700 13px var(--body); letter-spacing: 0.08em; text-transform: uppercase; color: var(--hl); }
 .wrap > section + section, .wrap > section + p, .wrap > section + details, .wrap > details + section { margin-top: 22px; }

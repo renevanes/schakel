@@ -1,10 +1,12 @@
 /** Wat alle schermen delen: de inhoud, de opgeslagen voortgang en kleine hulpjes voor opmaak. */
 import changelog from '../changelog.json';
+import { en } from './content/en';
 import { nl } from './content/nl';
 import type { Lesson } from './content/types';
 import { decode, encode } from './transfer';
+import { lang, t } from './i18n';
 
-export const C = nl;
+export const C = lang === 'en' ? en : nl;
 export const LOG: { version: string; date: string; changes: string[] }[] = changelog;
 export const VERSION = LOG[0].version;
 
@@ -28,7 +30,7 @@ export const save = (): void => { try { localStorage.setItem(KEY, JSON.stringify
 
 export const $ = <E extends HTMLElement>(sel: string, el: ParentNode = document): E => el.querySelector<E>(sel)!;
 export const view = $('#view');
-export const euro = (n: number): string => '€ ' + n.toFixed(2).replace('.', ',');
+export const euro = (n: number): string => (lang === 'en' ? '€' + n.toFixed(2) : '€ ' + n.toFixed(2).replace('.', ','));
 export const lessonById = (id: number): Lesson | undefined => C.lessons.find((l) => l.id === id);
 export const doneCount = (): number => C.lessons.filter((l) => store.done[l.slug]).length;
 export const nextLesson = (): Lesson => C.lessons.find((l) => !store.done[l.slug]) ?? C.lessons[0];
@@ -54,8 +56,8 @@ export function partRow(id: string, n: number, withCheck = false): string {
   const p = C.parts[id];
   const name = '<span><b>' + (n > 1 ? n + ' × ' : '') + p.name + '</b><small>' + p.spec + '. ' + p.what + (p.note ? ' ' + p.note : '') + '</small></span>';
   return '<li>' + (withCheck ? '<label><input type="checkbox" id="have-' + id + '" data-have="' + id + '"' + (store.have[id] ? ' checked' : '') + '>' + name + '</label>' : name) +
-    '<span class="price">' + (p.price === null ? 'zie winkel' : euro(p.price * n)) + '</span>' +
-    (p.url ? '<a class="buy" href="' + p.url + '" target="_blank" rel="noopener">Open bij ' + p.shop + '</a>' : '') + '</li>';
+    '<span class="price">' + (p.price === null ? t('zie winkel') : euro(p.price * n)) + '</span>' +
+    (p.url ? '<a class="buy" href="' + p.url + '" target="_blank" rel="noopener">' + t('Open bij ') + p.shop + '</a>' : '') + '</li>';
 }
 
 /* ---------- Overzetcode: voortgang meenemen naar een ander toestel, zonder account ---------- */

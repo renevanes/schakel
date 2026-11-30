@@ -14,9 +14,10 @@ import type { Stage } from './stage';
 import { renderBuildTest } from './bouwtest';
 import { boardExplorer, renderAbout, renderHome, renderLearn, renderMore, renderNews, renderOrder, renderProgress } from './pages';
 import { $, C, LED_CSS, install, lessonById, partRow, rich, save, store, view } from './shared';
+import { lang, setLang, t } from './i18n';
 
 type Phase = 'doel' | 'probeer' | 'voorspel' | 'bouw' | 'test' | 'snap' | 'verder';
-const PHASE_NAME: Record<Phase, string> = { doel: 'Doel', probeer: 'Probeer', voorspel: 'Voorspel', bouw: 'Bouw', test: 'Test', snap: 'Snap', verder: 'Verder' };
+const PHASE_NAME: Record<Phase, string> = { doel: t('Doel'), probeer: t('Probeer'), voorspel: t('Voorspel'), bouw: t('Bouw'), test: t('Test'), snap: t('Snap'), verder: t('Verder') };
 
 /* ================= Les ================= */
 let stage: Stage | null = null;
@@ -30,12 +31,12 @@ function controls(L: Lesson, st: State, out: Leds): string {
     if (k[0] !== '_') return '<div class="group"><span>' + k + ' = ' + num(st, k) + '</span>' + g.map((i) => '<button class="tog" type="button" aria-pressed="' + !!st[i.id] + '" data-in="' + i.id + '"><span>' + (st[i.id] ? 1 : 0) + '</span><small>' + (1 << (+i.id[1] - 1)) + '</small></button>').join('') + '</div>';
     const i = g[0], on = !!st[i.id];
     return i.kind === 'press'
-      ? '<button class="tog press" type="button" aria-pressed="' + on + '" data-in="' + i.id + '">' + i.label + '<small>' + (on ? i.on ?? 'ingedrukt' : i.off ?? 'los') + '</small></button>'
-      : '<div class="group"><span>' + i.label + '</span><button class="tog" type="button" aria-pressed="' + on + '" data-in="' + i.id + '"><span>' + (on ? 1 : 0) + '</span><small>draadje</small></button></div>';
+      ? '<button class="tog press" type="button" aria-pressed="' + on + '" data-in="' + i.id + '">' + i.label + '<small>' + (on ? i.on ?? t('ingedrukt') : i.off ?? t('los')) + '</small></button>'
+      : '<div class="group"><span>' + i.label + '</span><button class="tog" type="button" aria-pressed="' + on + '" data-in="' + i.id + '"><span>' + (on ? 1 : 0) + '</span><small>' + t('draadje') + '</small></button></div>';
   }).join('');
   const leds = allParts(L).filter((p): p is Led => p.t === 'led');
   return (inputs ? '<div class="inputs' + (press ? ' row' : '') + '">' + inputs + '</div>' : '') +
-    '<div class="lamps">' + leds.map((p) => '<span class="lamp' + (out[p.id] ? ' on' : '') + '" data-led="' + p.id + '" style="--c:' + LED_CSS[p.color] + '"><i></i>' + (p.label ?? 'lampje') + '</span>').join('') + '</div>' +
+    '<div class="lamps">' + leds.map((p) => '<span class="lamp' + (out[p.id] ? ' on' : '') + '" data-led="' + p.id + '" style="--c:' + LED_CSS[p.color] + '"><i></i>' + (p.label ?? t('lampje')) + '</span>').join('') + '</div>' +
     '<p class="say" aria-live="polite">' + L.say(st) + '</p>';
 }
 
@@ -53,62 +54,62 @@ function renderLesson(id: number): void {
   const setState = (to: State) => { leds = L.logic(to, leds, st); st = to; };
 
   view.innerHTML =
-    '<div class="lesbar"><a class="back" href="#leren">← Alle lessen</a><span id="phase-label"></span></div>' +
+    '<div class="lesbar"><a class="back" href="#leren">' + t('← Alle lessen') + '</a><span id="phase-label"></span></div>' +
     '<div class="bar" aria-hidden="true"><i id="phase-bar"></i></div>' +
-    (built ? '<div class="stage" id="stage" hidden><div class="views"><button type="button" data-view="top">Van boven</button><button type="button" data-view="all">Hele bord</button></div><span class="hint">Sleep om te draaien</span></div>' : '') +
+    (built ? '<div class="stage" id="stage" hidden><div class="views"><button type="button" data-view="top">' + t('Van boven') + '</button><button type="button" data-view="all">' + t('Hele bord') + '</button></div><span class="hint">' + t('Sleep om te draaien') + '</span></div>' : '') +
     '<section id="card" class="stack"></section>';
   const card = $('#card');
-  const nav = (primary: string, back = true) => '<div class="row">' + (back && ph > 0 ? '<button class="btn" type="button" data-go="-1">Terug</button>' : '') + '<button class="btn primary" type="button" data-go="1">' + primary + '</button></div>';
+  const nav = (primary: string, back = true) => '<div class="row">' + (back && ph > 0 ? '<button class="btn" type="button" data-go="-1">' + t('Terug') + '</button>' : '') + '<button class="btn primary" type="button" data-go="1">' + primary + '</button></div>';
 
   function body(phase: Phase, out: Leds): string {
     switch (phase) {
       case 'doel':
-        return '<div class="row pills"><span class="pill">Les ' + L.id + '</span>' + (L.own ? '<span class="pill own">Je bouwt hier zelf wat er in een chip zit</span>' : '') + '<span class="pill">Ongeveer ' + L.minutes + ' minuten</span>' + (store.done[L.slug] ? '<span class="pill ok">Klaar</span>' : '') + '</div>' +
+        return '<div class="row pills"><span class="pill">' + t('Les ') + L.id + '</span>' + (L.own ? '<span class="pill own">' + t('Je bouwt hier zelf wat er in een chip zit') + '</span>' : '') + '<span class="pill">' + t('Ongeveer ') + L.minutes + t(' minuten') + '</span>' + (store.done[L.slug] ? '<span class="pill ok">' + t('Klaar') + '</span>' : '') + '</div>' +
           '<h1>' + L.title + '</h1><p class="lead">' + L.goal + '</p>' +
-          '<div class="card intro"><h3>Wat je maakt</h3><p>' + L.intro.what + '</p><h3>Wat er gaat gebeuren</h3><p>' + L.intro.happens + '</p>' +
-          '<h3>' + (built ? 'Zo bouwen we het' : 'Zo doen we het') + '</h3><ol class="plain">' + L.intro.plan.map((x) => '<li>' + x + '</li>').join('') + '</ol><h3>Dit leer je</h3><p>' + L.intro.learn + '</p></div>' +
-          (L.parts.length ? '<details class="card plan"><summary>Dit heb je nodig</summary>' + partNames + '<div class="row" style="margin-top:10px"><button class="btn" type="button" data-order>Zet op mijn bestellijst</button></div></details>' : '') +
-          '<p class="note">' + (tour ? 'Je bekijkt ' + L.steps.length + ' onderdelen op het bord. Je hoeft nog niets te kopen.' : built ? 'Je probeert het eerst op het scherm. Daarna bouw je het in ' + L.steps.length + ' stappen.' : 'Deze les doe je op het scherm. Je hebt geen onderdelen nodig.') + '</p>' + nav(tour ? 'Begin' : 'Laat zien', false);
+          '<div class="card intro"><h3>' + t('Wat je maakt') + '</h3><p>' + L.intro.what + '</p><h3>' + t('Wat er gaat gebeuren') + '</h3><p>' + L.intro.happens + '</p>' +
+          '<h3>' + (built ? t('Zo bouwen we het') : t('Zo doen we het')) + '</h3><ol class="plain">' + L.intro.plan.map((x) => '<li>' + x + '</li>').join('') + '</ol><h3>' + t('Dit leer je') + '</h3><p>' + L.intro.learn + '</p></div>' +
+          (L.parts.length ? '<details class="card plan"><summary>' + t('Dit heb je nodig') + '</summary>' + partNames + '<div class="row" style="margin-top:10px"><button class="btn" type="button" data-order>' + t('Zet op mijn bestellijst') + '</button></div></details>' : '') +
+          '<p class="note">' + (tour ? t('Je bekijkt ') + L.steps.length + t(' onderdelen op het bord. Je hoeft nog niets te kopen.') : built ? t('Je probeert het eerst op het scherm. Daarna bouw je het in ') + L.steps.length + t(' stappen.') : t('Deze les doe je op het scherm. Je hebt geen onderdelen nodig.')) + '</p>' + nav(tour ? t('Begin') : t('Laat zien'), false);
       case 'probeer':
-        return '<h2>Probeer het eerst</h2><p>' + rich(L.tryText) + '</p>' + (L.play === 'bits' ? '<div class="card stack" id="bits"></div>' : L.play === 'board' ? '<div class="card stack" id="board"></div>' : '<div class="card stack">' + controls(L, st, out) + '</div>') + nav('Verder');
+        return '<h2>' + t('Probeer het eerst') + '</h2><p>' + rich(L.tryText) + '</p>' + (L.play === 'bits' ? '<div class="card stack" id="bits"></div>' : L.play === 'board' ? '<div class="card stack" id="board"></div>' : '<div class="card stack">' + controls(L, st, out) + '</div>') + nav(t('Verder'));
       case 'voorspel': {
         const p = L.predict, answered = predicted !== null;
-        return '<h2>Wat denk jij?</h2><p>' + p.q + '</p><div class="opts">' + p.opts.map((o, i) => '<button type="button" data-opt="' + i + '"' + (answered ? ' disabled' : '') + ' class="' + (answered && i === p.a ? 'right' : answered && i === predicted ? 'wrong' : '') + '">' + o + '</button>').join('') + '</div>' +
-          (answered ? '<div class="card stack"><p class="say">' + (predicted === p.a ? 'Goed gezien!' : 'Net anders dan je dacht.') + '</p><p>' + p.why + '</p>' + (built && p.set ? controls(L, st, out) : '') + '</div>' + nav(built && !tour ? 'Nu zelf bouwen' : 'Verder') : nav('Sla over'));
+        return '<h2>' + t('Wat denk jij?') + '</h2><p>' + p.q + '</p><div class="opts">' + p.opts.map((o, i) => '<button type="button" data-opt="' + i + '"' + (answered ? ' disabled' : '') + ' class="' + (answered && i === p.a ? 'right' : answered && i === predicted ? 'wrong' : '') + '">' + o + '</button>').join('') + '</div>' +
+          (answered ? '<div class="card stack"><p class="say">' + (predicted === p.a ? t('Goed gezien!') : t('Net anders dan je dacht.')) + '</p><p>' + p.why + '</p>' + (built && p.set ? controls(L, st, out) : '') + '</div>' + nav(built && !tour ? t('Nu zelf bouwen') : t('Verder')) : nav(t('Sla over')));
       }
       case 'bouw': {
         const s = L.steps[step];
-        return (step === 0 && !tour ? '<details class="card plan"><summary>Het bouwplan</summary><ol class="plain">' + L.intro.plan.map((x) => '<li>' + x + '</li>').join('') + '</ol></details><details class="card plan"><summary>Leg dit klaar</summary>' + partNames + '</details>' : '') +
-          '<div class="card step"><div class="count"><span>' + (tour ? 'Onderdeel ' : 'Stap ') + (step + 1) + ' van ' + L.steps.length + '</span><span class="dots">' + L.steps.map((_, i) => '<i class="' + (i <= step ? 'on' : '') + '"></i>').join('') + '</span></div>' +
+        return (step === 0 && !tour ? '<details class="card plan"><summary>' + t('Het bouwplan') + '</summary><ol class="plain">' + L.intro.plan.map((x) => '<li>' + x + '</li>').join('') + '</ol></details><details class="card plan"><summary>' + t('Leg dit klaar') + '</summary>' + partNames + '</details>' : '') +
+          '<div class="card step"><div class="count"><span>' + (tour ? t('Onderdeel ') : t('Stap ')) + (step + 1) + t(' van ') + L.steps.length + '</span><span class="dots">' + L.steps.map((_, i) => '<i class="' + (i <= step ? 'on' : '') + '"></i>').join('') + '</span></div>' +
           '<p>' + rich(s.text) + '</p>' +
-          (tour ? '<p class="why"><b>Waar is het voor?</b> ' + s.why + '</p><p class="why"><b>Goed om te weten:</b> ' + s.without + '</p>'
-            : '<p class="why"><b>Waarom?</b> ' + s.why + '</p><details class="more"><summary>En als je dit weglaat?</summary><p>' + s.without + '</p></details>') +
-          '<div class="row" style="margin-top:12px"><button class="btn" type="button" data-step="-1">' + (step === 0 ? 'Terug' : 'Vorige') + '</button><button class="btn primary" type="button" data-step="1">' + (step === last ? (tour ? 'Verder' : 'Klaar met bouwen') : tour ? 'Volgende' : 'Volgende stap') + '</button></div></div>' +
-          (tour ? '' : '<p class="note">Nog geen onderdelen? Kijk gerust mee. Bij <a href="#bestellen">Bestellen</a> stel je je lijst samen.</p>');
+          (tour ? '<p class="why"><b>' + t('Waar is het voor?') + '</b> ' + s.why + '</p><p class="why"><b>' + t('Goed om te weten:') + '</b> ' + s.without + '</p>'
+            : '<p class="why"><b>' + t('Waarom?') + '</b> ' + s.why + '</p><details class="more"><summary>' + t('En als je dit weglaat?') + '</summary><p>' + s.without + '</p></details>') +
+          '<div class="row" style="margin-top:12px"><button class="btn" type="button" data-step="-1">' + (step === 0 ? t('Terug') : t('Vorige')) + '</button><button class="btn primary" type="button" data-step="1">' + (step === last ? (tour ? t('Verder') : t('Klaar met bouwen')) : tour ? t('Volgende') : t('Volgende stap')) + '</button></div></div>' +
+          (tour ? '' : '<p class="note">' + t('Nog geen onderdelen? Kijk gerust mee. Bij ') + '<a href="#bestellen">' + t('Bestellen') + '</a>' + t(' stel je je lijst samen.') + '</p>');
       }
       case 'test':
-        if (helpAt < 0) return '<h2>Werkt het bij jou?</h2><p>Probeer het op je eigen bord. Hier zie je wat er hoort te gebeuren.</p><div class="card stack">' + controls(L, st, out) + '</div>' +
-          '<div class="row"><button class="btn" type="button" data-test="no">Nee, nog niet</button><button class="btn primary" type="button" data-test="yes">Ja, het werkt</button></div><p class="note"><button class="link" type="button" data-go="1">Ik kijk alleen mee</button></p>';
-        if (helpAt >= L.help.length) return '<h2>We zoeken het uit</h2><p>Dan zit de fout ergens anders. Loop de bouwstappen nog één keer na en vergelijk elk gaatje met het plaatje. Vaak zit één pootje een rij te hoog of te laag.</p>' +
-          '<div class="row"><button class="btn" type="button" data-go="1">Verder zonder werkend bord</button><button class="btn primary" type="button" data-rebuild>Terug naar stap 1</button></div>';
-        return '<h2>We zoeken het uit</h2><p class="note">Vraag ' + (helpAt + 1) + ' van ' + L.help.length + '. Elke vraag sluit één oorzaak uit.</p><div class="card stack help"><p><b>' + L.help[helpAt].q + '</b></p>' +
-          (helpFix ? '<p>' + L.help[helpAt].fix + '</p><div class="row"><button class="btn primary" type="button" data-help="retry">Opnieuw testen</button></div>'
-            : '<div class="row"><button class="btn" type="button" data-help="no">Nee</button><button class="btn primary" type="button" data-help="yes">Ja, dat zit goed</button></div>') + '</div>';
+        if (helpAt < 0) return '<h2>' + t('Werkt het bij jou?') + '</h2><p>' + t('Probeer het op je eigen bord. Hier zie je wat er hoort te gebeuren.') + '</p><div class="card stack">' + controls(L, st, out) + '</div>' +
+          '<div class="row"><button class="btn" type="button" data-test="no">' + t('Nee, nog niet') + '</button><button class="btn primary" type="button" data-test="yes">' + t('Ja, het werkt') + '</button></div><p class="note"><button class="link" type="button" data-go="1">' + t('Ik kijk alleen mee') + '</button></p>';
+        if (helpAt >= L.help.length) return '<h2>' + t('We zoeken het uit') + '</h2><p>' + t('Dan zit de fout ergens anders. Loop de bouwstappen nog één keer na en vergelijk elk gaatje met het plaatje. Vaak zit één pootje een rij te hoog of te laag.') + '</p>' +
+          '<div class="row"><button class="btn" type="button" data-go="1">' + t('Verder zonder werkend bord') + '</button><button class="btn primary" type="button" data-rebuild>' + t('Terug naar stap 1') + '</button></div>';
+        return '<h2>' + t('We zoeken het uit') + '</h2><p class="note">' + t('Vraag ') + (helpAt + 1) + t(' van ') + L.help.length + t('. Elke vraag sluit één oorzaak uit.') + '</p><div class="card stack help"><p><b>' + L.help[helpAt].q + '</b></p>' +
+          (helpFix ? '<p>' + L.help[helpAt].fix + '</p><div class="row"><button class="btn primary" type="button" data-help="retry">' + t('Opnieuw testen') + '</button></div>'
+            : '<div class="row"><button class="btn" type="button" data-help="no">' + t('Nee') + '</button><button class="btn primary" type="button" data-help="yes">' + t('Ja, dat zit goed') + '</button></div>') + '</div>';
       case 'snap':
-        return '<h2>Zo zit het</h2><p>' + L.snap + '</p><div class="card stack"><h3>Zo heet het echt</h3><p class="note">Je snapt het idee. Dit zijn de woorden die bouwers ervoor gebruiken.</p><ul class="names">' +
-          L.names.map((n) => { const g = C.glossary[n]; return '<li><button class="term" type="button" data-term="' + n + '">' + g.t + '</button><span>' + (g.kid ? 'Wij noemden het: ' + g.kid + '. ' : '') + g.s + '</span></li>'; }).join('') +
-          '</ul><p class="note">Deze les heet in vaktaal: ' + L.tech + '.</p></div><div class="row"><button class="btn" type="button" data-go="-1">Terug</button><button class="btn primary" type="button" data-done>Les klaar</button></div>';
+        return '<h2>' + t('Zo zit het') + '</h2><p>' + L.snap + '</p><div class="card stack"><h3>' + t('Zo heet het echt') + '</h3><p class="note">' + t('Je snapt het idee. Dit zijn de woorden die bouwers ervoor gebruiken.') + '</p><ul class="names">' +
+          L.names.map((n) => { const g = C.glossary[n]; return '<li><button class="term" type="button" data-term="' + n + '">' + g.t + '</button><span>' + (g.kid ? t('Wij noemden het: ') + g.kid + '. ' : '') + g.s + '</span></li>'; }).join('') +
+          '</ul><p class="note">' + t('Deze les heet in vaktaal: ') + L.tech + '.</p></div><div class="row"><button class="btn" type="button" data-go="-1">' + t('Terug') + '</button><button class="btn primary" type="button" data-done>' + t('Les klaar') + '</button></div>';
       case 'verder': {
         const lvl = (n: 1 | 2) => L.deeper.filter((d) => d.level === n).map((d) => '<details><summary>' + d.h + '</summary><p>' + d.p + '</p></details>').join('');
         const chapter = C.chapters.find((c) => c.id === L.chapter)!, inChapter = C.lessons.filter((l) => l.chapter === L.chapter);
-        return '<h2>Verder, als je wilt</h2><p class="note">Je bent klaar met deze les. Alles hieronder is extra.</p>' +
-          (inChapter.every((l) => store.done[l.slug]) ? '<div class="card stack safe"><h3>Hoofdstuk ' + chapter.title + ' is klaar</h3><p>Je hebt alle ' + inChapter.length + ' lessen van dit hoofdstuk gedaan. Bij <a href="#voortgang">Mijn voortgang</a> zie je wat je al kunt.</p></div>' : '') +
-          '<div class="card stack"><h3>Uitdaging</h3><p>' + L.challenge + '</p></div>' +
-          '<div class="card"><h3>Hoe werkt dit echt?</h3>' + lvl(1) + '</div>' +
-          (lvl(2) ? '<div class="card"><h3>Voor de echte bouwer</h3>' + lvl(2) + '</div>' : '') +
-          (L.parts.length ? '<div class="card"><h3>Dit heb je nodig</h3><ul class="need">' + L.parts.map(([p, n]) => partRow(p, n)).join('') + '</ul><p class="note">Richtprijzen, bekeken op ' + C.checked + '.</p><div class="row" style="margin-top:10px"><button class="btn" type="button" data-order>Zet op mijn bestellijst</button></div></div>' : '') +
-          '<div class="card stack"><h3>Voor de begeleider</h3><p>' + L.coach + '</p></div>' +
-          '<div class="row">' + (next ? '<a class="btn primary" href="#les-' + next.id + '">Volgende les: ' + next.title + '</a>' : '<a class="btn primary" href="#leren">Terug naar het leerpad</a>') + '</div>';
+        return '<h2>' + t('Verder, als je wilt') + '</h2><p class="note">' + t('Je bent klaar met deze les. Alles hieronder is extra.') + '</p>' +
+          (inChapter.every((l) => store.done[l.slug]) ? '<div class="card stack safe"><h3>' + t('Hoofdstuk ') + chapter.title + t(' is klaar') + '</h3><p>' + t('Je hebt alle ') + inChapter.length + t(' lessen van dit hoofdstuk gedaan. Bij ') + '<a href="#voortgang">' + t('Mijn voortgang') + '</a>' + t(' zie je wat je al kunt.') + '</p></div>' : '') +
+          '<div class="card stack"><h3>' + t('Uitdaging') + '</h3><p>' + L.challenge + '</p></div>' +
+          '<div class="card"><h3>' + t('Hoe werkt dit echt?') + '</h3>' + lvl(1) + '</div>' +
+          (lvl(2) ? '<div class="card"><h3>' + t('Voor de echte bouwer') + '</h3>' + lvl(2) + '</div>' : '') +
+          (L.parts.length ? '<div class="card"><h3>' + t('Dit heb je nodig') + '</h3><ul class="need">' + L.parts.map(([p, n]) => partRow(p, n)).join('') + '</ul><p class="note">' + t('Richtprijzen, bekeken op ') + C.checked + '.</p><div class="row" style="margin-top:10px"><button class="btn" type="button" data-order>' + t('Zet op mijn bestellijst') + '</button></div></div>' : '') +
+          '<div class="card stack"><h3>' + t('Voor de begeleider') + '</h3><p>' + L.coach + '</p></div>' +
+          '<div class="row">' + (next ? '<a class="btn primary" href="#les-' + next.id + '">' + t('Volgende les: ') + next.title + '</a>' : '<a class="btn primary" href="#leren">' + t('Terug naar het leerpad') + '</a>') + '</div>';
       }
     }
   }
@@ -117,7 +118,7 @@ function renderLesson(id: number): void {
     const phase = phases[ph];
     const live = phase !== 'bouw' || step === last;
     const out: Leds = built && live ? leds : {};
-    $('#phase-label').textContent = (ph + 1) + ' van ' + phases.length + ' · ' + (tour && phase === 'bouw' ? 'Bekijk' : PHASE_NAME[phase]);
+    $('#phase-label').textContent = (ph + 1) + t(' van ') + phases.length + ' · ' + (tour && phase === 'bouw' ? t('Bekijk') : PHASE_NAME[phase]);
     $('#phase-bar').style.width = ((ph + 1) / phases.length) * 100 + '%';
     card.innerHTML = body(phase, out);
     if (phase === 'probeer' && L.play === 'bits') bitsGame($('#bits', card));
@@ -174,7 +175,7 @@ function renderLesson(id: number): void {
         render();
       } catch {
         stage = null;
-        el.insertAdjacentHTML('beforeend', '<p class="fallback">De 3D-weergave werkt niet op dit toestel. De stappen kun je gewoon volgen: elk gaatje heeft een letter en een rijnummer.</p>');
+        el.insertAdjacentHTML('beforeend', '<p class="fallback">' + t('De 3D-weergave werkt niet op dit toestel. De stappen kun je gewoon volgen: elk gaatje heeft een letter en een rijnummer.') + '</p>');
       }
     }).catch(() => { /* zonder 3D blijven de teksten bruikbaar */ });
   }
@@ -190,9 +191,9 @@ function bitsGame(el: HTMLElement): void {
     const val = w.reduce((s, v, i) => s + (on[i] ? v : 0), 0), terms = w.filter((_, i) => on[i]);
     el.querySelectorAll('[data-bit]').forEach((b, i) => b.setAttribute('aria-pressed', String(!!on[i])));
     $('#bnum', el).textContent = String(val);
-    $('#bsum', el).textContent = 'In lampjes: ' + on.join('') + (terms.length ? ' = ' + terms.join(' + ') : '');
-    if (val === target) { $('#bgoal', el).textContent = 'Goed! ' + target + ' gemaakt. Tik op een lampje voor een nieuwe opdracht.'; target = 1 + ((target * 7 + 3) % 31); }
-    else $('#bgoal', el).textContent = 'Opdracht: maak het getal ' + target + '.';
+    $('#bsum', el).textContent = t('In lampjes: ') + on.join('') + (terms.length ? ' = ' + terms.join(' + ') : '');
+    if (val === target) { $('#bgoal', el).textContent = t('Goed! ') + target + t(' gemaakt. Tik op een lampje voor een nieuwe opdracht.'); target = 1 + ((target * 7 + 3) % 31); }
+    else $('#bgoal', el).textContent = t('Opdracht: maak het getal ') + target + '.';
   };
   el.onclick = (e) => { const b = (e.target as HTMLElement).closest<HTMLElement>('[data-bit]'); if (!b) return; on[+b.dataset.bit!] ^= 1; draw(); };
   draw();
@@ -200,11 +201,11 @@ function bitsGame(el: HTMLElement): void {
 
 /* ================= Begrippen ================= */
 function renderGlossary(): void {
-  view.innerHTML = '<section class="stack"><h1>Begrippen</h1><p class="lead">Elk woord in gewone taal. Wil je meer weten, klap dan de uitleg voor bouwers open.</p>' +
-    '<label for="q" class="note">Zoek een woord</label><input class="search" id="q" type="search" placeholder="Bijvoorbeeld stroomrem" autocomplete="off"></section><section class="card" id="glist"></section>';
+  view.innerHTML = '<section class="stack"><h1>' + t('Begrippen') + '</h1><p class="lead">' + t('Elk woord in gewone taal. Wil je meer weten, klap dan de uitleg voor bouwers open.') + '</p>' +
+    '<label for="q" class="note">' + t('Zoek een woord') + '</label><input class="search" id="q" type="search" placeholder="' + t('Bijvoorbeeld stroomrem') + '" autocomplete="off"></section><section class="card" id="glist"></section>';
   const draw = (q: string) => {
-    const ids = Object.keys(C.glossary).filter((id) => { const g = C.glossary[id]; return !q || (g.t + ' ' + (g.kid ?? '') + ' ' + g.s).toLowerCase().includes(q); }).sort((a, b) => C.glossary[a].t.localeCompare(C.glossary[b].t, 'nl'));
-    $('#glist').innerHTML = ids.length ? ids.map((id) => { const g = C.glossary[id]; return '<details><summary>' + g.t + (g.kid ? ' <small>(' + g.kid + ')</small>' : '') + '</summary><p class="plain">' + g.s + '</p><p>' + g.x + '</p></details>'; }).join('') : '<p class="note">Dit woord staat er nog niet in. Probeer een ander woord.</p>';
+    const ids = Object.keys(C.glossary).filter((id) => { const g = C.glossary[id]; return !q || (g.t + ' ' + (g.kid ?? '') + ' ' + g.s).toLowerCase().includes(q); }).sort((a, b) => C.glossary[a].t.localeCompare(C.glossary[b].t, lang));
+    $('#glist').innerHTML = ids.length ? ids.map((id) => { const g = C.glossary[id]; return '<details><summary>' + g.t + (g.kid ? ' <small>(' + g.kid + ')</small>' : '') + '</summary><p class="plain">' + g.s + '</p><p>' + g.x + '</p></details>'; }).join('') : '<p class="note">' + t('Dit woord staat er nog niet in. Probeer een ander woord.') + '</p>';
   };
   $<HTMLInputElement>('#q').oninput = (e) => draw((e.target as HTMLInputElement).value.trim().toLowerCase());
   draw('');
@@ -213,11 +214,11 @@ function renderGlossary(): void {
 /* ================= Uitlegvel en navigatie ================= */
 const sheet = $('#sheet');
 document.addEventListener('click', (e) => {
-  const target = e.target as HTMLElement, t = target.closest<HTMLElement>('[data-term]');
-  if (t) {
-    const g = C.glossary[t.dataset.term!];
+  const target = e.target as HTMLElement, hit = target.closest<HTMLElement>('[data-term]');
+  if (hit) {
+    const g = C.glossary[hit.dataset.term!];
     $('#sheet-title').textContent = g.t;
-    $('#sheet-kid').textContent = g.kid ? 'In de lessen noemen we dit: ' + g.kid + '.' : '';
+    $('#sheet-kid').textContent = g.kid ? t('In de lessen noemen we dit: ') + g.kid + '.' : '';
     $('#sheet-s').textContent = g.s;
     $('#sheet-x').textContent = g.x;
     sheet.classList.add('open');
@@ -245,12 +246,21 @@ function route(): void {
   view.onclick = null; view.onchange = null;
   const h = (location.hash || '#start').slice(1), m = /^les-(\d+)$/.exec(h), page = PAGES[h] ?? PAGES.start;
   if (m) renderLesson(+m[1]); else page.render();
-  if (!m && page.sub) view.insertAdjacentHTML('afterbegin', '<a class="back" href="#meer">← Meer</a>');
+  if (!m && page.sub) view.insertAdjacentHTML('afterbegin', '<a class="back" href="#meer">' + t('← Meer') + '</a>');
   const tab = m ? 'leren' : page.tab;
   document.querySelectorAll<HTMLElement>('.tabs a').forEach((a) => { if (a.dataset.tab === tab) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); });
-  document.title = (view.querySelector('h1')?.textContent ?? 'Leer een computer bouwen') + ' · Schakel';
+  document.title = (view.querySelector('h1')?.textContent ?? t('Leer een computer bouwen')) + t(' · Schakel');
   window.scrollTo(0, 0);
 }
+
+/* Taal: de vaste teksten van de pagina en de knop om te wisselen. */
+document.documentElement.lang = lang;
+document.querySelectorAll<HTMLElement>('[data-t]').forEach((el) => { el.textContent = t(el.textContent ?? ''); });
+$('.tabs').setAttribute('aria-label', t('Hoofdmenu'));
+const langButton = $('#lang');
+langButton.textContent = lang === 'nl' ? 'EN' : 'NL';
+langButton.setAttribute('aria-label', lang === 'nl' ? 'Switch to English' : 'Schakel over naar Nederlands');
+langButton.onclick = () => setLang(lang === 'nl' ? 'en' : 'nl');
 
 /* Offline: de service worker bewaart de site op het toestel. Zonder werkt alles ook, alleen niet zonder internet. */
 if ('serviceWorker' in navigator && import.meta.env.PROD) navigator.serviceWorker.register('./sw.js').catch(() => { /* geen melding nodig */ });

@@ -1,6 +1,8 @@
 import { readdirSync, readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import changelog from '../changelog.json';
+import { en } from '../src/content/en';
+import { ui } from '../src/content/en-ui';
 import { nl } from '../src/content/nl';
 import { byShop, orderList } from '../src/order';
 import { decode, encode } from '../src/transfer';
@@ -81,5 +83,48 @@ describe('versies', () => {
       expect(line.length, f).toBeGreaterThan(20);
       expect(line.trim().endsWith('.'), f + ': eindig met een punt').toBe(true);
     }
+  });
+});
+
+describe('de Engelse versie', () => {
+  const markup = /\[\[[^|\]]+\|([^|\]]+)(?:\|[^\]]+)?\]\]/g;
+  it('heeft voor elke les, elk begrip, elk onderdeel en elk hoofdstuk Engelse tekst', () => {
+    expect(en.lessons.length).toBe(nl.lessons.length);
+    expect(Object.keys(en.glossary)).toEqual(Object.keys(nl.glossary));
+    expect(Object.keys(en.parts)).toEqual(Object.keys(nl.parts));
+    expect(en.chapters.map((c) => c.id)).toEqual(nl.chapters.map((c) => c.id));
+  });
+  it('vertaalt alle tekst van een les en laat de schakeling ongemoeid', () => {
+    en.lessons.forEach((e, i) => {
+      const n = nl.lessons[i];
+      expect(e.slug).toBe(n.slug);
+      expect(e.title, n.title).not.toBe(n.title);
+      for (const k of ['goal', 'snap', 'challenge', 'coach'] as const) expect(e[k], n.slug + ' ' + k).not.toBe(n[k]);
+      expect(e.intro.plan.length).toBeGreaterThanOrEqual(3);
+      e.steps.forEach((s, j) => {
+        expect(s.add).toBe(n.steps[j].add);
+        expect(s.text, n.slug + ' stap ' + (j + 1)).not.toBe(n.steps[j].text);
+        /* Dezelfde gaatjes en dezelfde begrippen als in de Nederlandse stap. */
+        expect((s.text.match(/<b>/g) ?? []).length, n.slug + ' stap ' + (j + 1) + ': gaatjes').toBe((n.steps[j].text.match(/<b>/g) ?? []).length);
+        expect([...s.text.matchAll(markup)].map((m) => m[1]), n.slug + ' stap ' + (j + 1) + ': begrippen').toEqual([...n.steps[j].text.matchAll(markup)].map((m) => m[1]));
+        expect(s.why.length).toBeGreaterThan(20);
+        expect(s.without.length).toBeGreaterThan(20);
+      });
+      for (const input of e.inputs) expect(typeof input.label).toBe('string');
+      expect(typeof e.say({})).toBe('string');
+      expect(e.logic).toBe(n.logic);
+    });
+  });
+  it('noemt in elke stap dezelfde gaatjes als de Nederlandse les', () => {
+    const holes = (s: string) => [...s.matchAll(/<b>([^<]*)<\/b>/g)].flatMap((m) => m[1].match(/\b[a-j]\d{1,2}\b/g) ?? []);
+    en.lessons.forEach((e, i) => e.steps.forEach((s, j) => expect(holes(s.text), e.slug + ' stap ' + (j + 1)).toEqual(holes(nl.lessons[i].steps[j].text))));
+  });
+  it('heeft een Engelse tekst voor elke schermtekst in de code', () => {
+    const keys = new Set<string>();
+    for (const f of readdirSync('src').filter((x) => x.endsWith('.ts'))) for (const m of readFileSync('src/' + f, 'utf8').matchAll(/\bt\('((?:[^'\\]|\\.)*)'\)/g)) keys.add(m[1].replace(/\\n/g, '\n'));
+    for (const m of readFileSync('index.html', 'utf8').matchAll(/data-t>([^<]+)</g)) keys.add(m[1]);
+    expect(keys.size).toBeGreaterThan(200);
+    const known = new Set(Object.keys(ui).map((k) => k.replace(/\\n/g, '\n')));
+    expect([...keys].filter((k) => !known.has(k))).toEqual([]);
   });
 });
