@@ -1,3 +1,4 @@
+import { earn } from './rewards';
 import { renderPractice } from './practice';
 import { BoardPlan } from './board-plan';
 import { benchList } from './bench';
@@ -59,6 +60,7 @@ function renderLesson(id: number): void {
   const tour = !!L.tour, built = L.steps.length > 0, last = L.steps.length - 1, next = C.lessons[C.lessons.indexOf(L) + 1];
   const phases: Phase[] = tour ? ['doel', 'bouw', 'voorspel', 'snap', 'verder'] : built ? ['doel', 'probeer', 'voorspel', 'bouw', 'test', 'snap', 'verder'] : ['doel', 'probeer', 'voorspel', 'snap', 'verder'];
   const partNames = L.parts.length ? benchList(L) : "";
+  let buildReward = "", lessonReward = "";
   let ph = 0, step = 0, st: State = {}, predicted: number | null = null, helpAt = -1, helpFix = false;
   /* De lampjes volgen uit de stand van nu en, bij schakelingen met geheugen, uit die van vlak daarvoor. */
   let leds: Leds = L.logic(st, {}, st);
@@ -108,13 +110,13 @@ function renderLesson(id: number): void {
           (helpFix ? '<p>' + L.help[helpAt].fix + '</p><div class="row"><button class="btn primary" type="button" data-help="retry">' + t('Opnieuw testen') + '</button></div>'
             : '<div class="row"><button class="btn" type="button" data-help="no">' + t('Nee') + '</button><button class="btn primary" type="button" data-help="yes">' + t('Ja, dat zit goed') + '</button></div>') + '</div>';
       case 'snap':
-        return '<h2>' + t('Zo zit het') + '</h2><p>' + L.snap + '</p><div class="card stack"><h3>' + t('Zo heet het echt') + '</h3><p class="note">' + t('Je snapt het idee. Dit zijn de woorden die bouwers ervoor gebruiken.') + '</p><ul class="names">' +
+        return buildReward + '<h2>' + t('Zo zit het') + '</h2><p>' + L.snap + '</p><div class="card stack"><h3>' + t('Zo heet het echt') + '</h3><p class="note">' + t('Je snapt het idee. Dit zijn de woorden die bouwers ervoor gebruiken.') + '</p><ul class="names">' +
           L.names.map((n) => { const g = C.glossary[n]; return '<li><button class="term" type="button" data-term="' + n + '">' + g.t + '</button><span>' + (g.kid ? t('Wij noemden het: ') + g.kid + '. ' : '') + g.s + '</span></li>'; }).join('') +
           '</ul><p class="note">' + t('Deze les heet in vaktaal: ') + L.tech + '.</p></div><div class="row"><button class="btn" type="button" data-go="-1">' + t('Terug') + '</button><button class="btn primary" type="button" data-done>' + t('Les klaar') + '</button></div>';
       case 'verder': {
         const lvl = (n: 1 | 2) => L.deeper.filter((d) => d.level === n).map((d) => '<details><summary>' + d.h + '</summary><p>' + d.p + '</p></details>').join('');
         const chapter = C.chapters.find((c) => c.id === L.chapter)!, inChapter = C.lessons.filter((l) => l.chapter === L.chapter);
-        return '<h2>' + t('Verder, als je wilt') + '</h2><p class="note">' + t('Je bent klaar met deze les. Alles hieronder is extra.') + '</p>' +
+        return lessonReward + '<h2>' + t('Verder, als je wilt') + '</h2><p class="note">' + t('Je bent klaar met deze les. Alles hieronder is extra.') + '</p>' +
           (inChapter.every((l) => store.done[l.slug]) ? '<div class="card stack safe"><h3>' + t('Hoofdstuk ') + chapter.title + t(' is klaar') + '</h3><p>' + t('Je hebt alle ') + inChapter.length + t(' lessen van dit hoofdstuk gedaan. Bij ') + '<a href="#voortgang">' + t('Mijn voortgang') + '</a>' + t(' zie je wat je al kunt.') + '</p></div>' : '') +
           '<a class="btn" href="#oefenen-' + L.id + '">' + t('Oefen deze les in drie vragen') + '</a>' +
           '<div class="card stack"><h3>' + t('Uitdaging') + '</h3><p>' + L.challenge + '</p>' + (L.slug === 'de-rekenmachine' ? '<details><summary>' + t('Controleer je antwoord') + '</summary><p>' + t('15 + 15 = 30. De lampjes 16, 8, 4 en 2 branden. Het lampje van 1 is uit. Met alle vijf aan zou je 31 lezen.') + '</p></details>' : '') + '</div>' +
@@ -156,13 +158,13 @@ function renderLesson(id: number): void {
     else if (d.in) { setState({ ...st, [d.in]: !st[d.in] }); render(d.in); }
     else if (d.opt) { predicted = +d.opt; const set = L.predict.set; for (const x of set ? (Array.isArray(set) ? set : [set]) : []) setState({ ...x }); render(); }
     else if (d.step) { const n = step + +d.step; if (n < 0) go(-1); else if (n > last) go(1); else { step = n; render(); } }
-    else if (d.test === 'yes') go(1);
+    else if (d.test === 'yes') { buildReward=earn('build',L.slug); go(1); }
     else if (d.test === 'no') { helpAt = 0; render(); }
     else if (d.help === 'yes') { helpAt++; helpFix = false; render(); }
     else if (d.help === 'no') { helpFix = true; render(); }
     else if (d.help === 'retry') { helpAt = -1; helpFix = false; render(); }
     else if ('rebuild' in d) { ph = phases.indexOf('bouw'); step = 0; helpAt = -1; render(); window.scrollTo(0, 0); }
-    else if ('done' in d) { store.done[L.slug] = true; save(); go(1); }
+    else if ('done' in d) { lessonReward=earn('lesson',L.slug); go(1); }
     else if ('order' in d) { if (!store.order.includes(L.slug)) store.order.push(L.slug); save(); location.hash = '#bestellen'; }
   };
 

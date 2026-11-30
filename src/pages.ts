@@ -1,3 +1,4 @@
+import { rewardPanel } from './rewards';
 import { dailyGoal } from './practice';
 /** De schermen rond de lessen: start, leerpad, voortgang, bestellen, meer en over. */
 import { thumb } from './art';
@@ -45,6 +46,7 @@ export function renderLearn(selected?: number): void {
     '<div class="row"><a class="btn primary" href="#les-' + next.id + '">' + (done ? t('Ga verder: ') : t('Begin: ')) + next.title + '</a></div></div></section>' +
     '<section class="card stack"><h2>' + t('Dagelijkse oefenronde') + '</h2><p>' + t('Drie korte vragen over je lessen. Wat je lastig vond, komt terug.') + '</p><p class="note">' + dailyGoal() + '</p><div class="row"><a class="btn" href="#oefenen">' + t('Start de oefenronde') + '</a></div></section>' +
     '<section class="card stack"><h2>' + t('Proefbord') + '</h2><p>' + t('Bouw zelf een schakeling op je scherm, met opdrachten. Schakel rekent meteen na of het werkt.') + '</p><div class="row"><a class="btn" href="#proefbord">' + t('Open het proefbord') + '</a></div></section>' +
+    rewardPanel() +
     '<section class="stack">' + C.chapters.map((ch) => {
       const ls = chapterLessons(ch.id), n = ls.filter((l) => store.done[l.slug]).length;
       const head = icon(ch.icon) + '<span><b>' + ch.title + '</b><small>' + ch.sub + '</small></span>';
@@ -62,6 +64,7 @@ export function renderProgress(): void {
   const words = [...new Set(done.flatMap((l) => l.names))];
   view.innerHTML =
     '<section class="stack"><h1>' + t('Mijn voortgang') + '</h1><p class="lead">' + t('Wat je gedaan hebt staat alleen op dit toestel. Er is geen account en er gaat niets naar een server.') + '</p></section>' +
+    rewardPanel(true) +
     '<section class="card stack"><p class="total"><span>' + done.length + t(' van ') + C.lessons.length + t(' lessen klaar') + '</span></p><div class="bar"><i style="width:' + (done.length / C.lessons.length) * 100 + '%"></i></div>' +
     '<ul class="plain">' + C.chapters.filter((c) => chapterLessons(c.id).length).map((ch) => { const ls = chapterLessons(ch.id); return '<li>' + ch.title + ': ' + ls.filter((l) => store.done[l.slug]).length + t(' van ') + ls.length + '</li>'; }).join('') + '</ul>' +
     '<div class="row"><a class="btn primary" href="#les-' + nextLesson().id + '">' + (done.length ? t('Ga verder: ') : t('Begin: ')) + nextLesson().title + '</a></div></section>' +
@@ -78,7 +81,7 @@ export function renderProgress(): void {
     else if (id === 'puse') { if (importCode($<HTMLTextAreaElement>('#ppaste').value)) renderProgress(); else $('#pmsg').textContent = t('Deze code klopt niet. Kopieer hem opnieuw, helemaal van begin tot eind.'); }
     else if (id === 'preset') $('#pconfirm').hidden = false;
     else if (id === 'pno') $('#pconfirm').hidden = true;
-    else if (id === 'pyes') { store.practice = {}; store.kit = false; store.done = {}; store.have = {}; store.order = []; store.test = {}; save(); renderProgress(); }
+    else if (id === 'pyes') { delete store.builder; store.practice = {}; store.kit = false; store.done = {}; store.have = {}; store.order = []; store.test = {}; save(); renderProgress(); }
   };
 }
 

@@ -1,3 +1,4 @@
+import { earn } from './rewards';
 import { C, save, store, view } from './shared';
 import { t } from './i18n';
 import { thumb } from './art';
@@ -16,6 +17,7 @@ export function renderPractice(target?:Lesson): void {
   const cards = target ? lessonCards(C,target) : dailyCards(pool.flatMap(l=>lessonCards(C,l)),log,localDay());
   const queue = [...cards];
   const missed = new Set<string>();
+  let award = "", recovered = false;
   let firstWins=0, index=0, choice:number|null=null;
   const back=target??cards[0].lesson;
 
@@ -25,7 +27,7 @@ export function renderPractice(target?:Lesson): void {
     view.innerHTML='<section class="stack"><a href="#leren">'+t('← Alle lessen')+'</a><h1>'+heading+'</h1><div id="exercise" class="card stack practice"></div></section>';
     const el=view.querySelector<HTMLElement>('#exercise')!;
     if (!card) {
-      el.innerHTML='<h2 tabindex="-1">'+t('Ronde klaar')+'</h2><p>'+firstWins+' / '+cards.length+' '+t('in één keer goed')+'</p><p>'+dailyGoal()+'</p><p>'+back.goal+'</p><div class="row"><a class="btn primary" href="#les-'+back.id+'">'+t('Naar de les')+'</a><a class="btn" href="#leren">'+t('Het leerpad')+'</a></div>';
+      el.innerHTML='<h2 tabindex="-1">'+t('Ronde klaar')+'</h2>'+award+'<p>'+firstWins+' / '+cards.length+' '+t('in één keer goed')+'</p><p>'+dailyGoal()+'</p><p>'+back.goal+'</p><div class="row"><a class="btn primary" href="#les-'+back.id+'">'+t('Naar de les')+'</a><a class="btn" href="#leren">'+t('Het leerpad')+'</a></div>';
       el.querySelector('h2')?.focus();return;
     }
     const retry=index>=cards.length;
@@ -46,12 +48,15 @@ export function renderPractice(target?:Lesson): void {
       const card=queue[index];
       choice=Number(button.dataset.choice);
       const right=choice===card.answer;
+      if(index>=cards.length && right) recovered=true;
       if(index<cards.length && right) firstWins++;
       if(!right && !missed.has(card.id)){missed.add(card.id);queue.push(card);}
       log[card.id]=recordAnswer(log[card.id],localDay(),right);
       save();draw();
     } else if ('next' in button.dataset && choice!==null) {
-      index++;choice=null;draw();
+      index++;choice=null;
+      if(index===queue.length) award=earn('round',back.slug,recovered);
+      draw();
     }
   };
   draw();

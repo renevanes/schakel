@@ -1,3 +1,4 @@
+import { emptyLog, mergeLog, type BuilderLog } from './reward-core';
 import type { PracticeLog } from './practice-core';
 /** Wat alle schermen delen: de inhoud, de opgeslagen voortgang en kleine hulpjes voor opmaak. */
 import changelog from '../changelog.json';
@@ -14,7 +15,7 @@ export const VERSION = LOG[0].version;
 
 export interface TestLog { steps: boolean[]; result?: 'ok' | 'nok'; note?: string }
 /** done en order gebruiken de vaste naam (slug) van een les, zodat voortgang blijft kloppen als de volgorde verandert. */
-export interface Store { practice?: PracticeLog; kit?: boolean; done: Record<string, boolean>; have: Record<string, boolean>; test: Record<string, TestLog>; order: string[] }
+export interface Store { builder?: BuilderLog; practice?: PracticeLog; kit?: boolean; done: Record<string, boolean>; have: Record<string, boolean>; test: Record<string, TestLog>; order: string[] }
 
 const KEY = 'schakel.v4';
 export const store: Store = { done: {}, have: {}, test: {}, order: [] };
@@ -65,13 +66,14 @@ export function partRow(id: string, n: number, withCheck = false): string {
 
 /* ---------- Overzetcode: voortgang meenemen naar een ander toestel, zonder account ---------- */
 const on = (r: Record<string, boolean>): string[] => Object.keys(r).filter((k) => r[k]);
-export const exportCode = (): string => encode({ done: on(store.done), have: on(store.have), order: store.order, kit: store.kit });
+export const exportCode = (): string => encode({ done: on(store.done), have: on(store.have), order: store.order, kit: store.kit, builder:store.builder });
 /** Voegt samen met wat er al op dit toestel staat; er gaat niets verloren. */
 export function importCode(code: string): boolean {
   const c = decode(code, C);
   if (!c) return false;
   for (const s of c.done) store.done[s] = true;
   for (const id of c.have) store.have[id] = true;
+  if(c.builder) store.builder=mergeLog(store.builder??emptyLog(),c.builder);
   if (c.kit !== undefined) store.kit = c.kit;
   if (c.order.length) store.order = c.order;
   save();
