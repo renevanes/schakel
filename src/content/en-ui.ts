@@ -1,5 +1,23 @@
 /** Engelse schermteksten. De sleutel is de Nederlandse brontekst uit de code; zie src/i18n.ts. */
 export const ui: Record<string, string> = {
+  "Controleer je antwoord": "Check your answer",
+  "15 + 15 = 30. De lampjes 16, 8, 4 en 2 branden. Het lampje van 1 is uit. Met alle vijf aan zou je 31 lezen.": "15 + 15 = 30. Lights 16, 8, 4 and 2 are on. Light 1 stays off. With all five on you would read 31.",
+  "Voor het bouwhoofdstuk Licht is het subtotaal van de bekende prijzen ": "The known prices for the Light chapter add up to ",
+  ", plus de drukknoppen, voeding en verzendkosten. Je gebruikt ze in alle volgende lessen opnieuw.": ", plus buttons, power and shipping. The parts can be reused in later lessons.",
+  "Ik gebruik de E23-kit met prikbord en draadjes. Haal die losse aankopen van mijn lijst.": "I am using the E23 kit with board and wires. Remove those separate purchases from my list.",
+  "Subtotaal met bekende prijzen": "Known-price subtotal",
+  "\n\nSubtotaal met bekende prijzen: ": "\n\nKnown-price subtotal: ",
+  "De lessen zijn gratis. De bekende prijzen voor Licht tellen op tot ": "The lessons are free. Known prices for Light add up to ",
+  ", plus de drukknoppen, voeding en verzendkosten. Bij Bestellen zie je per les wat je nodig hebt en wat het kost.": ", plus buttons, power and shipping. Order lists the parts for each lesson.",
+  "Weerstand": "Resistor",
+  "rood": "red",
+  "geel": "yellow",
+  "groen": "green",
+  "Lampje": "Light",
+  "Prikdraad": "Jumper wire",
+  "Drukknop": "Button",
+  "Schakel neemt je stap voor stap mee: van één lampje naar een rekenmachine en een bord dat je eigen vier opdrachten uitvoert. Voor iedereen vanaf 8 jaar. Voorkennis heb je niet nodig.": "Build one light, a calculator and finally a board that runs your own four instructions. For ages eight and up. No experience needed.",
+
   'Een rode en een blauwe lijn langs de rand, en een gleuf in het midden.': "A red and a blue line along the edge, and a gap down the middle.",
   'Een pinnetje aan elke kant. De kleur maakt niet uit.': "A pin at each end. The color does not matter.",
   'De lange poot is plus. Het kapje heeft één platte kant: daar zit min.': "The long leg is plus. The cap has one flat edge: that is the minus side.",
@@ -281,3 +299,4 @@ export const ui: Record<string, string> = {
   'Leren': "Learn",
   'Sluiten': "Close",
 };
+

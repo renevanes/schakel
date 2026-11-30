@@ -1,0 +1,93 @@
+import type { Lesson } from './content/types';
+import type { Part } from './core';
+import { thumb } from './art';
+import { C } from './shared';
+import { t } from './i18n';
+
+const chips: Record<string, string> = {
+  '74HC00': 'c00',
+  '74HC08': 'c08',
+  '74HC86': 'c86',
+  '74HC283': 'c283',
+  '74HC74': 'c74',
+  NE555: 'c555',
+  '74HC14': 'c14',
+  '74HC4017': 'c4017',
+};
+export function benchList(lesson: Lesson): string {
+  const rows = new Map<
+    string,
+    { id: string; label: string; qty: number; uses: Map<number, string>; image: string }
+  >();
+  function count(id: string, label: string, step: number, why: string, image = thumb(id)) {
+    const row = rows.get(label) ?? { id, label, qty: 0, uses: new Map<number, string>(), image };
+    row.qty++;
+    row.uses.set(step, why);
+    rows.set(label, row);
+  }
+  function add(p: Part, step: number, why: string) {
+    if (p.t === 'res') {
+      const value =
+        p.ohm >= 1000000 ? p.ohm / 1000000 + ' MΩ' : p.ohm >= 1000 ? p.ohm / 1000 + ' kΩ' : p.ohm + ' Ω';
+      count('res', t('Weerstand') + ' · ' + value, step, why, thumb('res', p.ohm));
+    } else if (p.t === 'led') {
+      const color = { red: t('rood'), yellow: t('geel'), green: t('groen') }[p.color];
+      count('led', t('Lampje') + ' · ' + color, step, why, thumb('led', undefined, p.color));
+    } else {
+      const id =
+        p.t === 'chip'
+          ? chips[p.type]
+          : p.t === 'power'
+            ? 'pwr'
+            : p.t === 'cap' && p.uf === 0.1
+              ? 'cer'
+              : p.t;
+      const label =
+        p.t === 'chip'
+          ? p.type
+          : p.t === 'wire'
+            ? t('Prikdraad')
+            : p.t === 'btn'
+              ? t('Drukknop')
+              : C.parts[id].name;
+      count(id, label, step, why);
+    }
+  }
+  count('bb', C.parts.bb.name, 0, C.parts.bb.what);
+  lesson.steps.forEach((s, i) => s.add.forEach((p) => add(p, i + 1, s.why)));
+  return (
+    '<ul class="bench-list">' +
+    [...rows.values()]
+      .map(
+        (row) =>
+          '<li><details><summary>' +
+          row.image +
+          '<b>' +
+          row.qty +
+          ' × ' +
+          row.label +
+          '</b></summary><figure>' +
+          row.image +
+          '<figcaption>' +
+          row.label +
+          '</figcaption></figure><p>' +
+          C.parts[row.id].what +
+          '</p>' +
+          (C.parts[row.id].url
+            ? '<p><a href="' +
+              C.parts[row.id].url +
+              '" target="_blank" rel="noopener">' +
+              t('Open bij ') +
+              C.parts[row.id].shop +
+              '</a></p>'
+            : '') +
+          [...row.uses]
+            .filter(([n]) => n)
+            .map(([n, why]) => '<p><b>' + t('Stap ') + n + '</b> · ' + why + '</p>')
+            .join('') +
+          '</details></li>',
+      )
+      .join('') +
+    '</ul>'
+  );
+}

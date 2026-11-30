@@ -50,7 +50,7 @@ export const lessons1: Record<string, LessonText> = {
       ['The [[brake|weerstand]] is a small rod with colored rings. It can go in either way round.', 'The brake (resistor) squeezes the current, so other parts do not get too much.', 'There are strong and weak brakes. The value is on the paper strip and in the rings: 220, 1k or 10k. The higher the number, the harder it brakes.'],
       ['The [[button|schakelaar]] has four legs and fits exactly across the gap in the middle of the board.', 'The button (switch) lets current through for as long as you press it.', 'Press it in firmly until it lies flat on the board. If it does not fit, give it a quarter turn.'],
       ['The [[valve|transistor]] is a small black cap with a flat side and three legs.', 'The valve (transistor) is a switch you work with current instead of with your finger. A computer has billions of them.', 'The flat side decides which way round it goes. Every lesson tells you which way it points.'],
-      ['A [[black block|chip]] has legs on two sides and sits across the center gap. Its name is printed on top, for example <b>74HC08</b>.', 'Inside a block (chip) there are lots and lots of tiny valves that do one job together.', 'The notch at one end always points to row 1. If the block is the wrong way round, it can break. The legs are fragile: press it straight down.'],
+      ['A [[black block|chip]] has legs on two sides and sits across the center gap. Its name is printed on top, for example <b>74HC08</b>. Later the 74HC14 cleans up each button press and the 74HC4017 counts the steps of your program. The small disc marked 104 is a 100 nanofarad ceramic capacitor. It helps keep the power steady at a block.', 'Inside a block (chip) there are lots and lots of tiny valves that do one job together.', 'The notch at one end always points to row 1. If the block is the wrong way round, it can break. The legs are fragile: press it straight down.'],
       ['The <b>power supply</b> gives 5 volts, from a USB plug or batteries. Red goes to the plus row, black to the minus row.', 'The power supply pushes the current through your circuit. Without it nothing happens.', 'Always connect the power supply last. Never use a wall socket directly.'],
     ],
     say: () => '',
@@ -297,3 +297,4 @@ export const lessons1: Record<string, LessonText> = {
     ],
   },
 };
+

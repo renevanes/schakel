@@ -8,7 +8,7 @@
  */
 
 export type Side = 'L' | 'R';
-export type ChipType = '74HC00' | '74HC08' | '74HC86' | '74HC283' | '74HC74' | 'NE555';
+export type ChipType = '74HC00' | '74HC08' | '74HC86' | '74HC283' | '74HC74' | 'NE555' | '74HC14' | '74HC4017';
 export type LedColor = 'red' | 'green' | 'yellow';
 
 export interface Wire { t: 'wire'; from: string; to?: string; color?: string; toggle?: string; hi?: string; lo?: string }
@@ -35,6 +35,7 @@ export type Mem = Record<string, number>;
 export interface Check { p?: string[]; same?: [string, string][]; diff?: [string, string][]; links?: [string, string, 'res' | 'cap' | 'ldr', number?][] }
 
 export interface Circuit {
+  rows?: number;
   steps: { add: Part[] }[];
   inputs: { id: string }[];
   /** prev en was zijn de lampjes en de stand van vlak daarvoor; nodig voor schakelingen met geheugen. */
@@ -56,11 +57,14 @@ interface AdderDef { pins: 16; vcc: 16; gnd: 8; adder: { a: number[]; b: number[
 interface FlopDef { pins: 14; vcc: 14; gnd: 7; flops: { clr: number; d: number; clk: number; pre: number; q: number; nq: number }[] }
 /** De tikker: de uitgang volgt state.tick zolang reset hoog is. De timing zelf wordt niet nagerekend. */
 interface TimerDef { pins: 8; vcc: 8; gnd: 1; timer: { out: number; reset: number } }
-type ChipDef = QuadDef | AdderDef | FlopDef | TimerDef;
+interface CounterDef { pins: 16; vcc: 16; gnd: 8; outputs: number[] }
+type ChipDef = CounterDef | QuadDef | AdderDef | FlopDef | TimerDef;
 
 const quad = (fn: (a: number, b: number) => number): QuadDef => ({ pins: 14, vcc: 14, gnd: 7, outs: { 3: [1, 2], 6: [4, 5], 8: [9, 10], 11: [12, 13] }, fn });
 
 export const CHIPS: Record<ChipType, ChipDef> = {
+  '74HC14': { pins: 14, vcc: 14, gnd: 7, outs: { 2: [1,1], 4: [3,3], 6: [5,5], 8: [9,9], 10: [11,11], 12: [13,13] }, fn: a => 1-a },
+  '74HC4017': { pins: 16, vcc: 16, gnd: 8, outputs: [3,2,4,7,10,1,5,6,9,11] },
   '74HC00': quad((a, b) => (a && b ? 0 : 1)),
   '74HC08': quad((a, b) => (a && b ? 1 : 0)),
   '74HC86': quad((a, b) => (a !== b ? 1 : 0)),
@@ -75,6 +79,7 @@ export function outPins(type: ChipType): number[] {
   if ('outs' in def) return Object.keys(def.outs).map(Number);
   if ('adder' in def) return [...def.adder.s, def.adder.cout];
   if ('flops' in def) return def.flops.flatMap((f) => [f.q, f.nq]);
+  if ('outputs' in def) return def.outputs;
   return [def.timer.out];
 }
 
@@ -193,6 +198,7 @@ export function settle(c: Circuit, state: State = {}, mem: Mem = {}): Settled {
     if ('outs' in def) return def.outs[d.pin];
     if ('adder' in def) return [...def.adder.a, ...def.adder.b, def.adder.cin];
     if ('flops' in def) { const f = def.flops.find((x) => x.q === d.pin || x.nq === d.pin)!; return [f.clr, f.d, f.clk, f.pre]; }
+    if ('outputs' in def) return [13,14,15];
     return [def.timer.reset];
   };
   /* Alleen de uitgangen die een lampje beïnvloeden doen mee. Ongebruikte poorten mogen zweven. */
@@ -217,6 +223,7 @@ export function settle(c: Circuit, state: State = {}, mem: Mem = {}): Settled {
       const sum = a + b + pin(d.chip, ad.cin), i = ad.s.indexOf(d.pin);
       return i >= 0 ? (sum >> i) & 1 : (sum >> 4) & 1;
     }
+    if ('outputs' in def) return Number(def.outputs[val[d.chip.id + '.count'] ?? 0] === d.pin);
     if ('timer' in def) return pin(d.chip, def.timer.reset) && state.tick ? 1 : 0;
     const f = def.flops.find((x) => x.q === d.pin || x.nq === d.pin)!;
     return val[key(d)] ?? (d.pin === f.q ? 0 : 1);
@@ -229,6 +236,14 @@ export function settle(c: Circuit, state: State = {}, mem: Mem = {}): Settled {
     }
     throw new Error('De schakeling komt niet tot rust');
   };
+  relax();
+  for (const chip of Object.values(N.chips)) {
+    if (chip.type !== '74HC4017') continue;
+    const clk = pin(chip, 14), previous = mem[chip.id + '.clock'] ?? clk;
+    const count = mem[chip.id + '.count'] ?? 0;
+    val[chip.id + '.count'] = pin(chip, 15) ? 0 : (!previous && clk && !pin(chip, 13) ? (count + 1) % 10 : count);
+    val[chip.id + '.clock'] = clk;
+  }
   relax();
   /* Flip-flops nemen hun ingang alleen over op het moment dat de klok van 0 naar 1 gaat. */
   const done = new Set<string>();
@@ -315,7 +330,7 @@ export function checkCircuit(c: Circuit): string[] {
   if (!parts.length) return errors;
   const used = new Set<string>();
   for (const p of parts) for (const t of terminals(p)) {
-    if (t.row < 1 || t.row > ROWS) errors.push('Gat buiten het bord: ' + t.key);
+    if (t.row < 1 || t.row > (c.rows ?? ROWS)) errors.push('Gat buiten het bord: ' + t.key);
     if (used.has(t.key)) errors.push('Twee pootjes in gat ' + t.key);
     used.add(t.key);
   }
@@ -357,3 +372,4 @@ export function checkCircuit(c: Circuit): string[] {
 
 /** Het getal dat vier ingangen samen voorstellen, bijvoorbeeld A1 tot en met A4. */
 export const num = (s: State, k: string): number => (s[k + '1'] ? 1 : 0) + (s[k + '2'] ? 2 : 0) + (s[k + '3'] ? 4 : 0) + (s[k + '4'] ? 8 : 0);
+

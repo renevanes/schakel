@@ -3,6 +3,7 @@
  * prijzen komen uit nl.ts. Hier staat alleen de Engelse tekst, die eroverheen wordt gelegd.
  * Ontbreekt er iets of klopt een aantal niet, dan geeft het bouwen van `en` een fout.
  */
+import { workshop } from './workshop';
 import type { State } from '../core';
 import { lessons1 } from './en-lessen-1';
 import { lessons2 } from './en-lessen-2';
@@ -27,12 +28,15 @@ const lessons: Record<string, LessonText> = { ...lessons1, ...lessons2 };
 
 /** name, what, spec, note */
 const parts: Record<string, [string, string, string, string?]> = {
-  bb: ['Board (breadboard)', 'The plate with holes that you build everything on, without soldering. The drawings show the first 30 rows.', '830 holes'],
+  cer: ["Ceramic capacitor", "A small two-legged disc that smooths the power supply or delays a signal when paired with a resistor.", "100 nF · 104 · ≥ 10 V"],
+  c14: ["Switching block 74HC14", "Turns a slowly changing signal into a clean edge.", "74HC14 · DIP-14"],
+  c4017: ["Step counter 74HC4017", "Selects the next output on each tick. Its patch lead chooses the instruction.", "74HC4017 · DIP-16"],
+  bb: ['Board (breadboard)', 'The plate with holes that you build everything on, without soldering. Most drawings use the first 30 rows. The program build needs at least 60 rows.', '830 holes'],
   led: ['Lights (LED set)', 'Small lights in five colors. You need a few; the set is cheaper than buying them one by one.', '5 mm, 50 pieces'],
-  res: ['Brakes (resistor set)', 'They slow the current down. The set has every value you need: 220, 1k and 10k.', '10 Ω to 1 MΩ'],
-  wire: ['Wires', 'Wires with sturdy ends for connecting holes to each other.', '65 pieces, different lengths', 'The link opens the best sellers list of the Dutch shop; look for Breadboard Draden 65 stuks.'],
+  res: ['Brakes (resistor set)', 'They slow the current down. The set has every value you need: 220 Ω, 1 kΩ, 10 kΩ, 100 kΩ and 1 MΩ.', '10 Ω to 1 MΩ'],
+  wire: ['Wires', 'Wires with sturdy ends for connecting holes to each other.', '65 pieces, different lengths'],
   pwr: ['5 volt power supply', 'A starter kit with a USB power module, a breadboard and wires. Three AA batteries in a holder work too.', 'Starter kit E23', 'The price is on the product page.'],
-  btn: ['Push buttons', 'They make contact for as long as you press. They fit across the center gap of the board.', '6 × 6 mm, 4 legs', 'No checked link yet. Search the shop for: push button 6x6 mm (drukknop).'],
+  btn: ['Push buttons', 'They make contact for as long as you press. They fit across the center gap of the board.', '6 × 6 mm, 4 legs', 'One pack contains 20 buttons.'],
   npn: ['Valve (transistor BC547)', 'A switch you work with a small current. The building block of every chip.', 'NPN, TO-92'],
   ldr: ['Light sensor (LDR GL5528)', 'A brake that changes with the light. In the dark it holds the current back.', 'GL5528'],
   c00: ['Block 74HC00', 'Four gatekeepers that say yes, except when both inputs say yes (NAND). Two of them together form a memory.', '14 legs, DIP'],
@@ -88,7 +92,7 @@ const chapters: Record<number, [string, string, string[]?]> = {
   2: ['Smart circuits', 'Circuits that answer a question'],
   3: ['Calculator', 'Counting and adding with lights'],
   4: ['Memory', 'Lights that remember and a ticker that runs by itself'],
-  5: ['Computer', 'Storing a number, subtracting and soon your first program', ['Your first program']],
+  5: ['Computer', 'Memory, arithmetic and your first four-instruction program', ['Your first program']],
 };
 
 function need<T>(value: T | undefined, what: string): T {
@@ -114,6 +118,10 @@ export const en: Content = {
     return { ...c, title, sub, ...(c.soon ? { soon: need(soon, 'wat volgt in hoofdstuk ' + c.id) } : {}) };
   }),
   lessons: nl.lessons.map((l) => {
+    if (l.id >= 18) {
+      const e = workshop(l.id,1);
+      return { ...e, steps: e.steps.map((s,i) => ({...s, add:l.steps[i].add})) };
+    }
     const e = need(lessons[l.slug], 'les ' + l.slug);
     same(e.steps.length, l.steps.length, 'de stappen van ' + l.slug);
     same(e.help.length, l.help.length, 'de hulp van ' + l.slug);
@@ -132,3 +140,4 @@ export const en: Content = {
     };
   }),
 };
+

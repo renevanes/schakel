@@ -16,7 +16,7 @@ export function renderHome(): void {
   const first = orderList(C, chapterLessons(1).map((l) => l.slug)), sum = first.reduce((s, l) => s + (C.parts[l.id].price ?? 0) * l.n, 0);
   view.innerHTML =
     '<section class="stack hero"><p class="eyebrow">' + t('Leerplatform in bèta') + '</p><h1>' + t('Leer hoe een computer werkt door er zelf een te bouwen') + '</h1>' +
-    '<p class="lead">' + t('Schakel neemt je stap voor stap mee: van één lampje naar een rekenmachine, en later een complete computer. Voor iedereen vanaf 8 jaar. Voorkennis heb je niet nodig.') + '</p>' +
+    '<p class="lead">' + t('Schakel neemt je stap voor stap mee: van één lampje naar een rekenmachine en een bord dat je eigen vier opdrachten uitvoert. Voor iedereen vanaf 8 jaar. Voorkennis heb je niet nodig.') + '</p>' +
     '<div class="row"><a class="btn primary" href="#les-' + next.id + '">' + (started ? t('Ga verder: ') + next.title : t('Begin bij het begin')) + '</a><a class="btn" href="#leren">' + t('Bekijk het leerpad') + '</a></div></section>' +
     '<section class="stack"><h2>' + t('Zo werkt een les') + '</h2><ol class="how">' +
     '<li><b>' + t('Probeer het op je scherm') + '</b><span>' + t('Je ziet wat je gaat maken en speelt ermee, voordat je iets koopt of bouwt.') + '</span></li>' +
@@ -24,9 +24,9 @@ export function renderHome(): void {
     '<li><b>' + t('Snap waarom het werkt') + '</b><span>' + t('Eerst in gewone woorden. Daarna leer je hoe bouwers het noemen, en wie wil gaat de diepte in.') + '</span></li></ol></section>' +
     '<section class="stack"><h2>' + t('Dit ga je maken') + '</h2><ul class="tiles">' + C.chapters.map((ch) => {
       const n = chapterLessons(ch.id).length;
-      return '<li><a href="#leren"' + (n ? '' : ' class="soon"') + '>' + icon(ch.icon) + '<span><b>' + ch.title + '</b><small>' + ch.sub + '</small></span><span class="pill">' + (n ? n + (n === 1 ? t(' les') : t(' lessen')) : t('Volgt')) + '</span></a></li>';
+      return '<li><a href="#hoofdstuk-' + ch.id + '"' + (n ? '' : ' class="soon"') + '>' + icon(ch.icon) + '<span><b>' + ch.title + '</b><small>' + ch.sub + '</small></span><span class="pill">' + (n ? n + (n === 1 ? t(' les') : t(' lessen')) : t('Volgt')) + '</span></a></li>';
     }).join('') + '</ul></section>' +
-    '<section class="card stack"><h2>' + t('Dit heb je nodig') + '</h2><p>' + t('Een telefoon of computer voor de lessen, en een doos met onderdelen om echt te bouwen. De onderdelen voor het eerste hoofdstuk kosten ongeveer ') + euro(sum) + t(', zonder voeding en verzendkosten. Je gebruikt ze in alle volgende lessen opnieuw.') + '</p>' +
+    '<section class="card stack"><h2>' + t('Dit heb je nodig') + '</h2><p>' + t('Voor het bouwhoofdstuk Licht is het subtotaal van de bekende prijzen ') + euro(sum) + t(', plus de drukknoppen, voeding en verzendkosten. Je gebruikt ze in alle volgende lessen opnieuw.') + '</p>' +
     '<p class="note">' + t('De eerste twee lessen en al het proberen op het scherm kun je doen zonder iets te kopen.') + '</p><div class="row"><a class="btn" href="#bestellen">' + t('Stel je bestellijst samen') + '</a></div></section>' +
     '<section class="card stack"><h2>' + t('Voor ouders en leraren') + '</h2><p>' + t('Je hoeft zelf niets van elektronica te weten. Elke les zegt wat je kind leert en hoe je helpt zonder voor te zeggen. Reken op twintig tot veertig minuten per les. Er is geen account nodig en er worden geen gegevens verzameld.') + '</p></section>' +
     '<section class="card safe stack"><h2>' + t('Veilig bouwen') + '</h2><p>' + t('Gebruik alleen batterijen of een USB-voeding van 5 volt. Nooit het stopcontact. Ben je jonger dan 12? Bouw dan samen met een volwassene. Sluit de voeding altijd als laatste aan.') + '</p></section>' +
@@ -34,7 +34,7 @@ export function renderHome(): void {
 }
 
 /* ================= Leren ================= */
-export function renderLearn(): void {
+export function renderLearn(selected?: number): void {
   const next = nextLesson(), done = doneCount(), all = C.lessons.length;
   view.innerHTML =
     '<section class="stack"><h1>' + t('Het leerpad') + '</h1><p class="lead">' + t('Zes hoofdstukken, van je eerste lampje tot een computer. Volg ze op volgorde: elke les bouwt voort op de vorige.') + '</p>' +
@@ -44,8 +44,8 @@ export function renderLearn(): void {
       const ls = chapterLessons(ch.id), n = ls.filter((l) => store.done[l.slug]).length;
       const head = icon(ch.icon) + '<span><b>' + ch.title + '</b><small>' + ch.sub + '</small></span>';
       if (!ls.length) return '<div class="chapter soon"><div class="chead">' + head + '<span class="pill">' + t('Volgt') + '</span></div><ul class="shadow">' + (ch.soon ?? []).map((x) => '<li>' + x + '</li>').join('') + '</ul></div>';
-      return '<details class="chapter"' + (ch.id === next.chapter ? ' open' : '') + '><summary class="chead">' + head + '<span class="pill' + (n === ls.length ? ' ok' : '') + '">' + n + t(' van ') + ls.length + '</span></summary><ol class="path">' +
-        ls.map((l) => '<li><a href="#les-' + l.id + '" class="' + (store.done[l.slug] ? 'done' : '') + '"><span class="n">' + (store.done[l.slug] ? '✓' : l.id) + '</span><span><b>' + l.title + '</b><small>' + l.goal + '</small><small>' + (l.steps.length && !l.tour ? t('Bouwen') : t('Op je scherm')) + t(' · ongeveer ') + l.minutes + t(' minuten') + '</small></span></a></li>').join('') +
+      return '<details id="chapter-' + ch.id + '" class="chapter"' + (ch.id === (selected ?? next.chapter) ? ' open' : '') + '><summary class="chead">' + head + '<span class="pill' + (n === ls.length ? ' ok' : '') + '">' + n + t(' van ') + ls.length + '</span></summary><ol class="path">' +
+        ls.map((l) => '<li><a href="#les-' + l.id + '" class="' + (store.done[l.slug] ? 'done' : '') + '"><span class="n">' + (store.done[l.slug] ? '✓' : C.lessons.indexOf(l) + 1) + '</span><span><b>' + l.title + '</b><small>' + l.goal + '</small><small>' + (l.steps.length && !l.tour ? t('Bouwen') : t('Op je scherm')) + t(' · ongeveer ') + l.minutes + t(' minuten') + '</small></span></a></li>').join('') +
         (ch.soon ?? []).map((x) => '<li class="later"><span class="n">…</span><span><b>' + x + '</b><small>' + t('Volgt') + '</small></span></li>').join('') +
         '</ol></details>';
     }).join('') + '</section>';
@@ -73,7 +73,7 @@ export function renderProgress(): void {
     else if (id === 'puse') { if (importCode($<HTMLTextAreaElement>('#ppaste').value)) renderProgress(); else $('#pmsg').textContent = t('Deze code klopt niet. Kopieer hem opnieuw, helemaal van begin tot eind.'); }
     else if (id === 'preset') $('#pconfirm').hidden = false;
     else if (id === 'pno') $('#pconfirm').hidden = true;
-    else if (id === 'pyes') { store.done = {}; store.have = {}; store.order = []; store.test = {}; save(); renderProgress(); }
+    else if (id === 'pyes') { store.kit = false; store.done = {}; store.have = {}; store.order = []; store.test = {}; save(); renderProgress(); }
   };
 }
 
@@ -81,8 +81,12 @@ export function renderProgress(): void {
 export function renderOrder(): void {
   const chapters = C.chapters.filter((c) => chapterLessons(c.id).some((l) => l.parts.length));
   if (!store.order.length) store.order = chapterLessons(chapters[0].id).filter((l) => l.parts.length).map((l) => l.slug);
+  const shoppingLines = () => {
+    const lines = orderList(C, store.order);
+    return store.kit && lines.some(l => l.id === 'pwr') ? lines.filter(l => l.id !== 'bb' && l.id !== 'wire') : lines;
+  };
   const draw = (): void => {
-    const lines = orderList(C, store.order), groups = byShop(C, lines.filter((l) => !store.have[l.id]), t('Nog geen winkel'));
+    const lines = shoppingLines(), groups = byShop(C, lines.filter((l) => !store.have[l.id]), t('Nog geen winkel'));
     const total = groups.reduce((s, g) => s + g.sum, 0), open = groups.reduce((s, g) => s + g.open, 0);
     view.innerHTML =
       '<section class="stack"><h1>' + t('Bestellen') + '</h1><p class="lead">' + t('Kies de lessen die je wilt bouwen. Je krijgt één lijst met alles wat je daarvoor nodig hebt. Onderdelen gebruik je opnieuw, dus je koopt ze maar één keer.') + '</p></section>' +
@@ -90,24 +94,25 @@ export function renderOrder(): void {
       chapters.map((ch) => {
         const ls = chapterLessons(ch.id).filter((l) => l.parts.length), on = ls.every((l) => store.order.includes(l.slug));
         return '<div class="pick"><button class="chip head" type="button" aria-pressed="' + on + '" data-chapter="' + ch.id + '">' + t('Hoofdstuk ') + ch.title + '</button><div class="row">' +
-          ls.map((l) => '<button class="chip" type="button" aria-pressed="' + store.order.includes(l.slug) + '" data-lesson="' + l.slug + '">' + l.id + ' · ' + l.title + '</button>').join('') + '</div></div>';
+          ls.map((l) => '<button class="chip" type="button" aria-pressed="' + store.order.includes(l.slug) + '" data-lesson="' + l.slug + '">' + (C.lessons.indexOf(l) + 1) + ' · ' + l.title + '</button>').join('') + '</div></div>';
       }).join('') + '</section>' +
       '<section class="stack"><h2>' + t('2. Jouw bestellijst') + '</h2>' + (lines.length ? '<p class="note">' + store.order.length + (store.order.length === 1 ? t(' les') : t(' lessen')) + t(' gekozen. Vink af wat je al in huis hebt.') + '</p>' : '<p class="note">' + t('Kies hierboven minstens één les.') + '</p>') +
+      (lines.some(l => l.id === 'pwr') ? '<label class="card"><input type="checkbox" id="choose-kit"' + (store.kit ? ' checked' : '') + '> ' + t('Ik gebruik de E23-kit met prikbord en draadjes. Haal die losse aankopen van mijn lijst.') + '</label>' : '') +
       '<div class="card"><ul class="need">' + lines.map((l) => {
         const p = C.parts[l.id];
         return '<li><label><input type="checkbox" id="have-' + l.id + '" data-have="' + l.id + '"' + (store.have[l.id] ? ' checked' : '') + '>' + thumb(l.id) + '<span><b>' + (l.n > 1 ? l.n + ' × ' : '') + p.name + '</b><small>' + p.spec + '</small></span></label>' +
           '<span class="price">' + (p.price === null ? t('zie winkel') : euro(p.price * l.n)) + '</span>' + '<small class="what">' + p.what + (p.note ? ' ' + p.note : '') + '</small>' + (p.url ? '<a class="buy" href="' + p.url + '" target="_blank" rel="noopener">' + t('Open bij ') + p.shop + '</a>' : '') + '</li>';
       }).join('') + '</ul></div></section>' +
       (groups.length ? '<section class="card stack"><h2>' + t('3. Bestel per winkel') + '</h2>' + groups.map((g) => '<p class="total"><span>' + g.shop + ' (' + g.lines.length + (g.lines.length === 1 ? t(' onderdeel') : t(' onderdelen')) + ')</span><span>' + euro(g.sum) + '</span></p>').join('') +
-        '<p class="total sum"><span>' + t('Nog te bestellen') + '</span><span>' + euro(total) + '</span></p><p class="note">' + t('Richtprijzen inclusief btw, bekeken op ') + C.checked + t(', zonder verzendkosten.') + (open ? ' ' + open + (open === 1 ? t(' onderdeel heeft') : t(' onderdelen hebben')) + t(' nog geen prijs.') : '') + '</p>' +
+        '<p class="total sum"><span>' + t('Subtotaal met bekende prijzen') + '</span><span>' + euro(total) + '</span></p><p class="note">' + t('Richtprijzen inclusief btw, bekeken op ') + C.checked + t(', zonder verzendkosten.') + (open ? ' ' + open + (open === 1 ? t(' onderdeel heeft') : t(' onderdelen hebben')) + t(' nog geen prijs.') : '') + '</p>' +
         '<p class="note">' + t('De winkels hebben geen link waarmee alles in één keer in het mandje komt. Open de onderdelen één voor één; ze blijven in je mandje staan tot je afrekent.') + '</p>' +
         '<div class="row"><button class="btn primary" type="button" id="ocopy">' + t('Kopieer bestellijst') + '</button></div><p class="say" id="omsg" aria-live="polite"></p><textarea class="search" id="otext" rows="8" readonly hidden></textarea></section>' : '');
   };
   const text = (): string => {
-    const groups = byShop(C, orderList(C, store.order).filter((l) => !store.have[l.id]), t('Nog geen winkel'));
+    const groups = byShop(C, shoppingLines().filter((l) => !store.have[l.id]), t('Nog geen winkel'));
     return t('Bestellijst Schakel\nLessen: ') + C.lessons.filter((l) => store.order.includes(l.slug)).map((l) => l.title).join(', ') + '\n\n' +
       groups.map((g) => g.shop + '\n' + g.lines.map((l) => '- ' + l.n + ' × ' + C.parts[l.id].name + (C.parts[l.id].url ? ': ' + C.parts[l.id].url : '')).join('\n')).join('\n\n') +
-      t('\n\nTotaal ongeveer ') + euro(groups.reduce((s, g) => s + g.sum, 0)) + t(', zonder verzendkosten.');
+      t('\n\nSubtotaal met bekende prijzen: ') + euro(groups.reduce((s, g) => s + g.sum, 0)) + t(', zonder verzendkosten.');
   };
   view.onclick = (e) => {
     const b = (e.target as HTMLElement).closest<HTMLElement>('button');
@@ -120,7 +125,7 @@ export function renderOrder(): void {
     else return;
     save(); draw();
   };
-  view.onchange = (e) => { const el = e.target as HTMLInputElement; if (!el.dataset.have) return; store.have[el.dataset.have] = el.checked; save(); draw(); };
+  view.onchange = (e) => { const el = e.target as HTMLInputElement; if (el.id === 'choose-kit') { store.kit = el.checked; save(); draw(); return; } if (!el.dataset.have) return; store.have[el.dataset.have] = el.checked; save(); draw(); };
   draw();
 }
 
@@ -157,7 +162,7 @@ export function renderAbout(): void {
     '<section class="card"><h2>' + t('Veelgestelde vragen') + '</h2>' + ([
       [t('Moet ik kunnen solderen?'), t('Nee. Alles steek je in een prikbord. Er komt geen soldeerbout, lijm of gereedschap aan te pas.')],
       [t('Is het gevaarlijk?'), t('Nee, zolang je batterijen of een USB-voeding van 5 volt gebruikt. Daar voel je niets van. Gebruik nooit het stopcontact. Kleine onderdelen zijn niet geschikt voor heel jonge kinderen.')],
-      [t('Wat kost het?'), t('De lessen zijn gratis. De onderdelen voor het eerste hoofdstuk kosten ongeveer ') + euro(first) + t(', zonder voeding en verzendkosten. Bij Bestellen zie je per les wat je nodig hebt en wat het kost.')],
+      [t('Wat kost het?'), t('De lessen zijn gratis. De bekende prijzen voor Licht tellen op tot ') + euro(first) + t(', plus de drukknoppen, voeding en verzendkosten. Bij Bestellen zie je per les wat je nodig hebt en wat het kost.')],
       [t('Kan er iets stukgaan?'), t('Een lampje of blokje kan stukgaan als het verkeerd om zit of geen stroomrem heeft. Dat is niet erg en hoort bij leren: ze kosten een paar cent. Elke les waarschuwt op het moment dat het ertoe doet.')],
       [t('Mijn prikbord ziet er anders uit'), t('Er bestaan korte en lange prikborden. De lessen gaan uit van een bord met 30 rijen. Op een langer bord werkt alles hetzelfde: tel de rijen vanaf 1.')],
       [t('Het werkt niet. Wat nu?'), t('Elke bouwles heeft een hulp die vraag voor vraag de oorzaak zoekt. Tik bij Test op Nee, nog niet.')],
@@ -190,3 +195,4 @@ export function boardExplorer(el: HTMLElement): void {
     $('#bfound', el).textContent = found.size === 3 ? t('Je hebt alle drie de soorten strips gevonden: de rand, links van de gleuf en rechts ervan.') : found.size + t(' van de 3 soorten strips gevonden.');
   };
 }
+

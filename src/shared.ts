@@ -13,7 +13,7 @@ export const VERSION = LOG[0].version;
 
 export interface TestLog { steps: boolean[]; result?: 'ok' | 'nok'; note?: string }
 /** done en order gebruiken de vaste naam (slug) van een les, zodat voortgang blijft kloppen als de volgorde verandert. */
-export interface Store { done: Record<string, boolean>; have: Record<string, boolean>; test: Record<string, TestLog>; order: string[] }
+export interface Store { kit?: boolean; done: Record<string, boolean>; have: Record<string, boolean>; test: Record<string, TestLog>; order: string[] }
 
 const KEY = 'schakel.v4';
 export const store: Store = { done: {}, have: {}, test: {}, order: [] };
@@ -23,7 +23,7 @@ try {
   else if (old) {
     /* Versie 0.1 bewaarde voortgang op lesnummer. Sindsdien staan er twee lessen voor. */
     const v3 = JSON.parse(old) as { done?: Record<string, boolean>; have?: Record<string, boolean> };
-    for (const [n, v] of Object.entries(v3.done ?? {})) { const l = C.lessons[+n + 1]; if (v && l) store.done[l.slug] = true; }
+    for (const [n, v] of Object.entries(v3.done ?? {})) { const l = C.lessons.find((lesson) => lesson.id === +n + 2); if (v && l) store.done[l.slug] = true; }
     Object.assign(store.have, v3.have ?? {});
   }
 } catch { /* zonder opslag werkt alles ook */ }
@@ -57,19 +57,20 @@ export function partRow(id: string, n: number, withCheck = false): string {
   const p = C.parts[id];
   const name = thumb(id) + '<span><b>' + (n > 1 ? n + ' × ' : '') + p.name + '</b><small>' + p.spec + '</small></span>';
   return '<li>' + (withCheck ? '<label><input type="checkbox" id="have-' + id + '" data-have="' + id + '"' + (store.have[id] ? ' checked' : '') + '>' + name + '</label>' : '<span class="pn">' + name + '</span>') +
-    '<span class="price">' + (p.price === null ? t('zie winkel') : euro(p.price * n)) + '</span>' +
+    '<span class="price">' + (p.price === null ? t('zie winkel') : euro(p.price * Math.ceil(n / (p.pack ?? 1)))) + '</span>' +
     '<small class="what">' + p.what + (p.note ? ' ' + p.note : '') + '</small>' + (p.url ? '<a class="buy" href="' + p.url + '" target="_blank" rel="noopener">' + t('Open bij ') + p.shop + '</a>' : '') + '</li>';
 }
 
 /* ---------- Overzetcode: voortgang meenemen naar een ander toestel, zonder account ---------- */
 const on = (r: Record<string, boolean>): string[] => Object.keys(r).filter((k) => r[k]);
-export const exportCode = (): string => encode({ done: on(store.done), have: on(store.have), order: store.order });
+export const exportCode = (): string => encode({ done: on(store.done), have: on(store.have), order: store.order, kit: store.kit });
 /** Voegt samen met wat er al op dit toestel staat; er gaat niets verloren. */
 export function importCode(code: string): boolean {
   const c = decode(code, C);
   if (!c) return false;
   for (const s of c.done) store.done[s] = true;
   for (const id of c.have) store.have[id] = true;
+  if (c.kit !== undefined) store.kit = c.kit;
   if (c.order.length) store.order = c.order;
   save();
   return true;
@@ -77,3 +78,4 @@ export function importCode(code: string): boolean {
 
 /* ---------- Installeren op het beginscherm ---------- */
 export const install: { event: { prompt(): Promise<unknown> } | null } = { event: null };
+

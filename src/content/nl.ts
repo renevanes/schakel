@@ -7,18 +7,22 @@
  */
 import { BTN, CAP, CHIP, LDR, LED, NPN, PWR, R, TG, W, num, type State } from '../core';
 import { uitleg } from './nl-uitleg';
+import { workshop } from "./workshop";
 import type { Content, Lesson, PartInfo, Step, Term } from './types';
 
 const TT = 'https://www.tinytronics.nl/';
 const bit = (v: boolean | undefined) => (v ? 1 : 0);
 
 const parts: Record<string, PartInfo> = {
-  bb: { name: 'Prikbord (breadboard)', what: 'De plaat met gaatjes waarop je alles bouwt, zonder solderen. De tekeningen tonen de eerste 30 rijen.', spec: '830 gaatjes', price: 3.0, shop: 'TinyTronics', url: TT + 'shop/en/prototyping/breadboards/breadboard-830-points' },
+  cer: {"name": "Keramische condensator", "what": "Een plat schijfje met twee pootjes. Vangt korte stroompieken op of vertraagt samen met een weerstand een signaal.", "spec": "100 nF · 104 · ≥ 10 V", "price": null, "shop": "TinyTronics", "url": "https://www.tinytronics.nl/nl/componenten/condensatoren/keramische-condensator-100nf-50v"},
+  c14: {"name": "Schakelblok 74HC14", "what": "Maakt een nette tik van een langzaam veranderend signaal.", "spec": "74HC14 · DIP-14", "price": null, "shop": "Mouser", "url": "https://nl.mouser.com/nl/ProductDetail/Texas-Instruments/SN74HC14N?qs=tJ5HNKWh3OVki9FUzGEzjg%3D%3D"},
+  c4017: {"name": "Stappenteller 74HC4017", "what": "Kiest met elke tik de volgende uitgang. De programmadraad op die uitgang bepaalt wat er gebeurt.", "spec": "74HC4017 · DIP-16", "price": null, "shop": "DigiKey", "url": "https://www.digikey.nl/nl/products/detail/texas-instruments/CD74HC4017E/480317"},
+  bb: { name: 'Prikbord (breadboard)', what: 'De plaat met gaatjes waarop je alles bouwt, zonder solderen. De meeste lessen gebruiken de eerste 30 rijen. Voor je eerste programma gebruik je een bord met minstens 60 rijen.', spec: '830 gaatjes', price: 3.0, shop: 'TinyTronics', url: TT + 'shop/en/prototyping/breadboards/breadboard-830-points' },
   led: { name: 'Lampjes (LED-set)', what: 'Kleine lampjes in vijf kleuren. Je hebt er een paar nodig; de set is goedkoper dan los.', spec: '5 mm, 50 stuks', price: 3.0, shop: 'TinyTronics', url: TT + 'nl/componenten/led%27s/led%27s/led-set-5mm-groen-rood-geel-blauw-wit-50-stuks-helder' },
-  res: { name: 'Stroomremmen (weerstandenset)', what: 'Remmen de stroom af. In de set zitten alle waarden die je nodig hebt: 220, 1k en 10k.', spec: '10 Ω tot 1 MΩ', price: 5.0, shop: 'TinyTronics', url: TT + 'shop/nl/componenten/10%CF%89-1m%CF%89-weerstanden-set' },
-  wire: { name: 'Draadjes', what: 'Draadjes met stevige uiteinden om gaatjes met elkaar te verbinden.', spec: '65 stuks, verschillende lengtes', price: 3.0, shop: 'TinyTronics', url: TT + 'shop/nl/meest-verkocht', note: 'De link opent de lijst Meest verkocht; daar staat Breadboard Draden 65 stuks.' },
+  res: { name: 'Stroomremmen (weerstandenset)', what: 'Remmen de stroom af. In de set zitten alle waarden die je nodig hebt: 220 Ω, 1 kΩ, 10 kΩ, 100 kΩ en 1 MΩ.', spec: '10 Ω tot 1 MΩ', price: 5.0, shop: 'TinyTronics', url: TT + 'shop/nl/componenten/10%CF%89-1m%CF%89-weerstanden-set' },
+  wire: { name: 'Draadjes', what: 'Draadjes met stevige uiteinden om gaatjes met elkaar te verbinden.', spec: '65 stuks, verschillende lengtes', price: 3.0, shop: 'TinyTronics', url: 'https://www.tinytronics.nl/nl/kabels-en-connectoren/kabels-en-adapters/prototyping-draden/dupont-compatible-en-jumper/breadboard-draden-65-stuks-verschillende-maten' },
   pwr: { name: 'Voeding van 5 volt', what: 'Een startpakket met een voedingsmodule voor USB, een prikbord en draadjes. Drie AA-batterijen in een houder werken ook.', spec: 'Starterkit E23', price: null, shop: 'Bits & Parts', url: 'https://bitsandparts.nl/Elektronica-componenten-starterkit-groot-E23-p1920156', note: 'De prijs staat op de productpagina.' },
-  btn: { name: 'Drukknoppen', what: 'Maken contact zolang je drukt. Ze passen over de middengleuf van het prikbord.', spec: '6 × 6 mm, 4 pootjes', price: null, shop: null, url: null, note: 'Nog geen gecontroleerde link. Zoek in de winkel op: drukknop 6x6 mm.' },
+  btn: { name: 'Drukknoppen', what: 'Maken contact zolang je drukt. Ze passen over de middengleuf van het prikbord.', spec: '6 × 6 mm, 4 pootjes', price: null, shop: 'Kiwi Electronics', url: 'https://www.kiwi-electronics.com/nl/drukknop-6mm-20-stuks-404', pack: 20, note: 'Verpakking met 20 drukknoppen.' },
   npn: { name: 'Stroomdeurtje (transistor BC547)', what: 'Een schakelaar die je met een klein stroompje bedient. De bouwsteen van elke chip.', spec: 'NPN, TO-92', price: 0.15, shop: 'TinyTronics', url: TT + 'shop/en/components/transistor-fet/npn-transistor-bc547' },
   ldr: { name: 'Lichtsensor (LDR GL5528)', what: 'Een stroomrem die verandert met het licht. In het donker houdt hij de stroom tegen.', spec: 'GL5528', price: 0.3, shop: 'TinyTronics', url: TT + 'nl/sensoren/optisch/licht-en-kleur/gl5528-ldr-lichtgevoelige-weerstand' },
   c00: { name: 'Blokje 74HC00', what: 'Vier poortwachters die ja zeggen, behalve als beide ingangen ja zeggen (NAND). Twee ervan vormen samen een geheugen.', spec: '14 pootjes, DIP', price: 0.6, shop: 'TinyTronics', url: TT + 'nl/componenten/ic%27s-en-microcontrollerchips/ic%27s/74hc00n-2-input-nand-poort-4-kanalen-14-pin-dip' },
@@ -85,7 +89,7 @@ const raw: RawLesson[] = [
       { text: 'De [[stroomrem|weerstand]] is een klein staafje met gekleurde ringen. Hij mag er in beide richtingen in.', add: [R('g4', 'g9', 220)] },
       { text: 'De [[knop|schakelaar]] heeft vier pootjes en past precies over de gleuf in het midden van het bord.', add: [BTN(16, 'T2')] },
       { text: 'Het [[stroomdeurtje|transistor]] is een zwart dopje met een platte kant en drie pootjes.', add: [NPN('h', 12)] },
-      { text: 'Een [[zwart blokje|chip]] heeft pootjes aan twee kanten en staat over de middengleuf. Op de bovenkant staat zijn naam, bijvoorbeeld <b>74HC08</b>.', add: [CHIP('74HC08', 22, 'T3')] },
+      { text: 'Een [[zwart blokje|chip]] heeft pootjes aan twee kanten en staat over de middengleuf. Op de bovenkant staat zijn naam, bijvoorbeeld <b>74HC08</b>. Later maakt de 74HC14 van een druk één nette tik. De 74HC4017 telt die tikken en wijst de volgende opdracht aan. Het kleine schijfje met opschrift 104 is een keramische condensator van 100 nanofarad. Deze houdt de voeding bij een blokje stabiel.', add: [CHIP('74HC08', 22, 'T3')] },
       { text: 'De <b>voeding</b> geeft 5 volt, via een USB-stekker of batterijen. Rood gaat naar de plus-rij, zwart naar de min-rij.', add: [PWR('L')] },
     ],
     inputs: [], logic: () => ({}), say: () => '',
@@ -649,6 +653,10 @@ const lessons: Lesson[] = raw.map((l, i) => {
   return { ...l, id: i + 1, slug, minutes: l.steps.length && !l.tour ? 10 + l.steps.length * 3 : 10, intro: u.intro, steps: l.steps.map((st, k) => ({ ...st, why: u.steps[k][0], without: u.steps[k][1] })) };
 });
 
+// Keep published lesson addresses stable while inserting the two intermediate builds.
+lessons.splice(11, 0, workshop(18,0), workshop(19,0));
+lessons.push(workshop(20,0));
+
 export const nl: Content = {
   checked: '30 november 2026',
   parts,
@@ -659,7 +667,8 @@ export const nl: Content = {
     { id: 2, title: 'Slimme schakelingen', sub: 'Schakelingen die een vraag beantwoorden', icon: 'lock' },
     { id: 3, title: 'Rekenmachine', sub: 'Tellen en optellen met lampjes', icon: 'calc' },
     { id: 4, title: 'Geheugen', sub: 'Lampjes die onthouden en een tikker die vanzelf loopt', icon: 'memory' },
-    { id: 5, title: 'Computer', sub: 'Een getal bewaren, aftrekken en straks je eerste programma', icon: 'computer', soon: ['Jouw eerste programma'] },
+    { id: 5, title: 'Computer', sub: 'Geheugen, rekenen en je eigen programma met vier opdrachten', icon: 'computer' },
   ],
   lessons,
 };
+

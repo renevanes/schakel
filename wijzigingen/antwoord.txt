@@ -1,0 +1,1 @@
+Controleer welke vier lampjes bij de grootste som van de rekenmachine branden.

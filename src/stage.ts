@@ -7,8 +7,8 @@ import { CHIPS, flowPaths, terminals, type Circuit, type FlowPath, type FlowStep
 
 const X: Record<string, number> = { 'L+': 0, 'L-': 1, a: 2.5, b: 3.5, c: 4.5, d: 5.5, e: 6.5, f: 9.5, g: 10.5, h: 11.5, i: 12.5, j: 13.5, 'R+': 15, 'R-': 16 };
 const COL: Record<string, number> = { red: 0xe23b3b, green: 0x2fb457, yellow: 0xf2c200, blue: 0x3b7de2, orange: 0xe8730c, purple: 0x8a4fd3, black: 0x1b222b, metal: 0xb9bec4 };
-const BAND: Record<string, number> = { brown: 0x7a4a1e, black: 0x111111, red: 0xd22b2b, orange: 0xf07a13, yellow: 0xf2c200 };
-const BANDS: Record<number, string[]> = { 220: ['red', 'red', 'brown'], 1000: ['brown', 'black', 'red'], 10000: ['brown', 'black', 'orange'], 100000: ['brown', 'black', 'yellow'] };
+const BAND: Record<string, number> = { green: 0x31834c, brown: 0x7a4a1e, black: 0x111111, red: 0xd22b2b, orange: 0xf07a13, yellow: 0xf2c200 };
+const BANDS: Record<number, string[]> = { 220: ['red', 'red', 'brown'], 1000: ['brown', 'black', 'red'], 10000: ['brown', 'black', 'orange'], 100000: ['brown', 'black', 'yellow'], 1000000: ['brown','black','green'] };
 const AMBER = 0xffb000;
 const reduced = typeof matchMedia === 'function' && matchMedia('(prefers-reduced-motion: reduce)').matches;
 
@@ -38,7 +38,7 @@ export class Stage {
   private ro: ResizeObserver;
   private raf = 0;
 
-  constructor(private el: HTMLElement) {
+  constructor(private el: HTMLElement, private rows = 30) {
     this.renderer = new T.WebGLRenderer({ antialias: true, alpha: true });
     this.renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
     el.prepend(this.renderer.domElement);
@@ -47,10 +47,10 @@ export class Stage {
     sun.position.set(10, 30, 18);
     this.scene.add(sun, this.root, this.rings, this.flowGroup);
     this.board();
-    this.dimCanvas.width = 19 * 12; this.dimCanvas.height = 32 * 12;
+    this.dimCanvas.width = 19 * 12; this.dimCanvas.height = (this.rows + 2) * 12;
     this.dimTex = new T.CanvasTexture(this.dimCanvas);
-    const dim = new T.Mesh(new T.PlaneGeometry(19, 32).rotateX(-Math.PI / 2), new T.MeshBasicMaterial({ map: this.dimTex, transparent: true, depthWrite: false }));
-    dim.position.set(8, 0.012, 14.5);
+    const dim = new T.Mesh(new T.PlaneGeometry(19, this.rows + 2).rotateX(-Math.PI / 2), new T.MeshBasicMaterial({ map: this.dimTex, transparent: true, depthWrite: false }));
+    dim.position.set(8, 0.012, (this.rows - 1) / 2);
     this.scene.add(dim);
     this.bind();
     this.ro = new ResizeObserver(() => this.resize());
@@ -103,28 +103,28 @@ export class Stage {
 
   /* ---------- het bord ---------- */
   private board(): void {
-    const s = 48, [c, g] = this.canvas(19 * s, 32 * s);
+    const s = 48, [c, g] = this.canvas(19 * s, (this.rows + 2) * s);
     const px = (x: number) => (x + 1.5) * s, pz = (z: number) => (z + 1.5) * s;
     g.fillStyle = '#f3efe4'; g.fillRect(0, 0, c.width, c.height);
-    g.fillStyle = '#ddd7c8'; g.fillRect(px(7.35), pz(-0.7), 1.3 * s, 30.4 * s);
+    g.fillStyle = '#ddd7c8'; g.fillRect(px(7.35), pz(-0.7), 1.3 * s, (this.rows + 0.4) * s);
     g.textAlign = 'center'; g.textBaseline = 'middle';
     for (const [k, col, sign] of [['L+', '#f6c9c9', '+'], ['R+', '#f6c9c9', '+'], ['L-', '#c9d8f6', '−'], ['R-', '#c9d8f6', '−']]) {
-      g.fillStyle = col; g.fillRect(px(X[k]) - 0.44 * s, pz(-0.6), 0.88 * s, 30.2 * s);
+      g.fillStyle = col; g.fillRect(px(X[k]) - 0.44 * s, pz(-0.6), 0.88 * s, (this.rows + 0.2) * s);
       g.fillStyle = sign === '+' ? '#c93434' : '#2459b8'; g.font = '700 ' + 0.8 * s + 'px sans-serif';
-      g.fillText(sign, px(X[k]), pz(-1.02)); g.fillText(sign, px(X[k]), pz(30.05));
+      g.fillText(sign, px(X[k]), pz(-1.02)); g.fillText(sign, px(X[k]), pz(this.rows + 0.05));
     }
-    for (const k of 'abcdefghij') { g.fillStyle = '#4a5560'; g.font = '700 ' + 0.62 * s + 'px sans-serif'; g.fillText(k, px(X[k]), pz(-1)); g.fillText(k, px(X[k]), pz(30)); }
-    for (let r = 1; r <= 30; r++) {
+    for (const k of 'abcdefghij') { g.fillStyle = '#4a5560'; g.font = '700 ' + 0.62 * s + 'px sans-serif'; g.fillText(k, px(X[k]), pz(-1)); g.fillText(k, px(X[k]), pz(this.rows)); }
+    for (let r = 1; r <= this.rows; r++) {
       const strong = r % 5 === 0 || r === 1;
       g.fillStyle = strong ? '#222' : '#7a848e'; g.font = (strong ? '700 ' : '400 ') + 0.46 * s + 'px sans-serif';
       g.fillText(String(r), px(1.75), pz(r - 1)); g.fillText(String(r), px(14.25), pz(r - 1));
       g.fillStyle = '#2a2a2a';
       for (const k of Object.keys(X)) g.fillRect(px(X[k]) - 0.15 * s, pz(r - 1) - 0.15 * s, 0.3 * s, 0.3 * s);
     }
-    const base = new T.Mesh(new T.BoxGeometry(19, 0.8, 32), new T.MeshStandardMaterial({ color: 0xe6e0d0, roughness: 0.8 }));
-    base.position.set(8, -0.41, 14.5);
-    const top = new T.Mesh(new T.PlaneGeometry(19, 32).rotateX(-Math.PI / 2), new T.MeshStandardMaterial({ map: this.texture(c), roughness: 0.85 }));
-    top.position.set(8, 0, 14.5);
+    const base = new T.Mesh(new T.BoxGeometry(19, 0.8, this.rows + 2), new T.MeshStandardMaterial({ color: 0xe6e0d0, roughness: 0.8 }));
+    base.position.set(8, -0.41, (this.rows - 1) / 2);
+    const top = new T.Mesh(new T.PlaneGeometry(19, this.rows + 2).rotateX(-Math.PI / 2), new T.MeshStandardMaterial({ map: this.texture(c), roughness: 0.85 }));
+    top.position.set(8, 0, (this.rows - 1) / 2);
     this.scene.add(base, top);
   }
   /** Vervaagt alle rijen buiten het stuk dat nu meedoet. */
@@ -226,6 +226,10 @@ export class Stage {
     const [a, k] = terminals(p), A = this.pos(a), K = this.pos(k), c = A.clone().lerp(K, 0.5);
     this.line([A.clone().setY(-0.2), A.clone().lerp(c, 0.5).setY(0.5)], 0.05, COL.metal);
     this.line([K.clone().setY(-0.2), K.clone().lerp(c, 0.5).setY(0.5)], 0.05, COL.metal);
+    if (p.uf === 0.1) {
+      this.mesh(new T.SphereGeometry(0.7, 16, 12), this.mat(0xb97a3a), c.x, 0.9, c.z).scale.z = 0.35;
+      return;
+    }
     this.mesh(new T.CylinderGeometry(0.85, 0.85, 2.1, 24), this.mat(0x1d3a6b), c.x, 1.55, c.z);
     this.mesh(new T.CylinderGeometry(0.8, 0.8, 0.06, 24), this.mat(0xc8ccd2), c.x, 2.62, c.z);
     /* De lichte streep zit aan de kant van de min-poot. */
@@ -363,8 +367,8 @@ export class Stage {
   }
 
   /* ---------- camera en bediening ---------- */
-  viewAll(): void { Object.assign(this.goal, { x: 8, z: 13, r: 58, ph: 0.82, th: 0.4 }); }
-  viewTop(): void { Object.assign(this.goal, { ph: 0.03, th: 0, x: 8, z: 14.5, r: 62 }); }
+  viewAll(): void { Object.assign(this.goal, { x: 8, z: (this.rows - 1) / 2, r: this.rows * 1.94, ph: 0.82, th: 0.4 }); }
+  viewTop(): void { Object.assign(this.goal, { ph: 0.03, th: 0, x: 8, z: (this.rows - 1) / 2, r: this.rows * 2.07 }); }
   private bind(): void {
     const el = this.renderer.domElement, ptr = new Map<number, [number, number]>();
     let pinch = 0;
@@ -378,14 +382,14 @@ export class Stage {
         this.goal.ph = Math.max(0.03, Math.min(1.45, this.goal.ph - (e.clientY - prev[1]) * 0.006));
       } else if (ptr.size === 2) {
         const p = [...ptr.values()], d = Math.hypot(p[0][0] - p[1][0], p[0][1] - p[1][1]);
-        if (pinch) this.goal.r = Math.max(12, Math.min(80, this.goal.r * (pinch / d)));
+        if (pinch) this.goal.r = Math.max(12, Math.min(Math.max(80, this.rows * 2.5), this.goal.r * (pinch / d)));
         pinch = d;
       }
     });
     const up = (e: PointerEvent) => { ptr.delete(e.pointerId); pinch = 0; };
     el.addEventListener('pointerup', up);
     el.addEventListener('pointercancel', up);
-    el.addEventListener('wheel', (e) => { e.preventDefault(); this.goal.r = Math.max(12, Math.min(80, this.goal.r * (1 + Math.sign(e.deltaY) * 0.08))); }, { passive: false });
+    el.addEventListener('wheel', (e) => { e.preventDefault(); this.goal.r = Math.max(12, Math.min(Math.max(80, this.rows * 2.5), this.goal.r * (1 + Math.sign(e.deltaY) * 0.08))); }, { passive: false });
   }
   private resize(): void {
     const w = this.el.clientWidth, h = this.el.clientHeight;
@@ -414,3 +418,4 @@ export class Stage {
     this.renderer.domElement.remove();
   }
 }
+
