@@ -1,0 +1,391 @@
+/**
+ * De 3D-bouwweergave: een draaibaar prikbord met onderdelen.
+ * Tekent wat core.ts beschrijft; hier staat geen kennis over de schakeling zelf.
+ */
+import * as T from 'three';
+import { CHIPS, flowPaths, terminals, type Circuit, type FlowPath, type FlowStep, type Hole, type Leds, type Part, type State } from './core';
+
+const X: Record<string, number> = { 'L+': 0, 'L-': 1, a: 2.5, b: 3.5, c: 4.5, d: 5.5, e: 6.5, f: 9.5, g: 10.5, h: 11.5, i: 12.5, j: 13.5, 'R+': 15, 'R-': 16 };
+const COL: Record<string, number> = { red: 0xe23b3b, green: 0x2fb457, yellow: 0xf2c200, blue: 0x3b7de2, orange: 0xe8730c, purple: 0x8a4fd3, black: 0x1b222b, metal: 0xb9bec4 };
+const BAND: Record<string, number> = { brown: 0x7a4a1e, black: 0x111111, red: 0xd22b2b, orange: 0xf07a13 };
+const BANDS: Record<number, string[]> = { 220: ['red', 'red', 'brown'], 1000: ['brown', 'black', 'red'], 10000: ['brown', 'black', 'orange'] };
+const AMBER = 0xffb000;
+const reduced = typeof matchMedia === 'function' && matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+interface Built { part: Part; step: number; group: T.Group; mats: T.MeshStandardMaterial[]; hl: boolean }
+interface View { th: number; ph: number; r: number; x: number; z: number }
+interface Flow { pts: T.Vector3[]; cum: number[]; total: number; dots: T.Mesh[] }
+
+export class Stage {
+  private renderer: T.WebGLRenderer;
+  private scene = new T.Scene();
+  private cam = new T.PerspectiveCamera(35, 1, 0.1, 400);
+  private root = new T.Group();
+  private rings = new T.Group();
+  private flowGroup = new T.Group();
+  private flows: Flow[] = [];
+  private parts: Built[] = [];
+  private circuit: Circuit | null = null;
+  private state: State = {};
+  private ledObjs: Record<string, { lens: T.MeshStandardMaterial; glow: T.Sprite }> = {};
+  private btnObjs: Record<string, T.Mesh> = {};
+  private cur: View = { th: 0.4, ph: 0.82, r: 56, x: 8, z: 13 };
+  private goal: View = { ...this.cur };
+  private group = new T.Group();
+  private mats: T.MeshStandardMaterial[] = [];
+  private dimCanvas = document.createElement('canvas');
+  private dimTex: T.CanvasTexture;
+  private ro: ResizeObserver;
+  private raf = 0;
+
+  constructor(private el: HTMLElement) {
+    this.renderer = new T.WebGLRenderer({ antialias: true, alpha: true });
+    this.renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+    el.prepend(this.renderer.domElement);
+    this.scene.add(new T.HemisphereLight(0xffffff, 0x8a8f99, 1.5));
+    const sun = new T.DirectionalLight(0xffffff, 1.6);
+    sun.position.set(10, 30, 18);
+    this.scene.add(sun, this.root, this.rings, this.flowGroup);
+    this.board();
+    this.dimCanvas.width = 19 * 12; this.dimCanvas.height = 32 * 12;
+    this.dimTex = new T.CanvasTexture(this.dimCanvas);
+    const dim = new T.Mesh(new T.PlaneGeometry(19, 32).rotateX(-Math.PI / 2), new T.MeshBasicMaterial({ map: this.dimTex, transparent: true, depthWrite: false }));
+    dim.position.set(8, 0.012, 14.5);
+    this.scene.add(dim);
+    this.bind();
+    this.ro = new ResizeObserver(() => this.resize());
+    this.ro.observe(el);
+    this.resize();
+    this.raf = requestAnimationFrame(this.tick);
+  }
+
+  /* ---------- hulpjes ---------- */
+  private pos(t: Hole, y = 0): T.Vector3 { return new T.Vector3(X[t.col], y, t.row - 1); }
+  private mat(color: number, opts: T.MeshStandardMaterialParameters = {}): T.MeshStandardMaterial {
+    const m = new T.MeshStandardMaterial({ color, roughness: 0.55, metalness: 0.05, ...opts });
+    this.mats.push(m);
+    return m;
+  }
+  private mesh(geo: T.BufferGeometry, mat: T.Material | T.Material[], x = 0, y = 0, z = 0): T.Mesh {
+    const m = new T.Mesh(geo, mat);
+    m.position.set(x, y, z);
+    this.group.add(m);
+    return m;
+  }
+  private line(points: T.Vector3[], radius: number, color: number): T.Mesh {
+    const path = new T.CurvePath<T.Vector3>();
+    for (let i = 0; i < points.length - 1; i++) path.add(new T.LineCurve3(points[i], points[i + 1]));
+    return this.mesh(new T.TubeGeometry(path, points.length * 6, radius, 8, false), this.mat(color));
+  }
+  private wireCurve(A: T.Vector3, B: T.Vector3): T.CatmullRomCurve3 {
+    const h = Math.min(0.7 + A.distanceTo(B) * 0.13, 2.8), mid = A.clone().lerp(B, 0.5).setY(h);
+    return new T.CatmullRomCurve3([A.clone().setY(-0.2), A.clone().setY(h * 0.6), mid, B.clone().setY(h * 0.6), B.clone().setY(-0.2)]);
+  }
+  private canvas(w: number, h: number): [HTMLCanvasElement, CanvasRenderingContext2D] {
+    const c = document.createElement('canvas');
+    c.width = w; c.height = h;
+    return [c, c.getContext('2d')!];
+  }
+  private texture(c: HTMLCanvasElement): T.CanvasTexture {
+    const tex = new T.CanvasTexture(c);
+    tex.colorSpace = T.SRGBColorSpace; tex.anisotropy = 8;
+    return tex;
+  }
+  private sprite(text: string, size: number): T.Sprite {
+    const [c, g] = this.canvas(128, 128);
+    g.fillStyle = '#14202b'; g.beginPath(); g.arc(64, 64, 60, 0, 7); g.fill();
+    g.fillStyle = '#fff'; g.font = '700 ' + (text.length > 1 ? 56 : 72) + 'px sans-serif'; g.textAlign = 'center'; g.textBaseline = 'middle';
+    g.fillText(text, 64, 68);
+    const s = new T.Sprite(new T.SpriteMaterial({ map: new T.CanvasTexture(c), depthTest: false }));
+    s.scale.setScalar(size); s.renderOrder = 6;
+    return s;
+  }
+
+  /* ---------- het bord ---------- */
+  private board(): void {
+    const s = 48, [c, g] = this.canvas(19 * s, 32 * s);
+    const px = (x: number) => (x + 1.5) * s, pz = (z: number) => (z + 1.5) * s;
+    g.fillStyle = '#f3efe4'; g.fillRect(0, 0, c.width, c.height);
+    g.fillStyle = '#ddd7c8'; g.fillRect(px(7.35), pz(-0.7), 1.3 * s, 30.4 * s);
+    g.textAlign = 'center'; g.textBaseline = 'middle';
+    for (const [k, col, sign] of [['L+', '#f6c9c9', '+'], ['R+', '#f6c9c9', '+'], ['L-', '#c9d8f6', '−'], ['R-', '#c9d8f6', '−']]) {
+      g.fillStyle = col; g.fillRect(px(X[k]) - 0.44 * s, pz(-0.6), 0.88 * s, 30.2 * s);
+      g.fillStyle = sign === '+' ? '#c93434' : '#2459b8'; g.font = '700 ' + 0.8 * s + 'px sans-serif';
+      g.fillText(sign, px(X[k]), pz(-1.02)); g.fillText(sign, px(X[k]), pz(30.05));
+    }
+    for (const k of 'abcdefghij') { g.fillStyle = '#4a5560'; g.font = '700 ' + 0.62 * s + 'px sans-serif'; g.fillText(k, px(X[k]), pz(-1)); g.fillText(k, px(X[k]), pz(30)); }
+    for (let r = 1; r <= 30; r++) {
+      const strong = r % 5 === 0 || r === 1;
+      g.fillStyle = strong ? '#222' : '#7a848e'; g.font = (strong ? '700 ' : '400 ') + 0.46 * s + 'px sans-serif';
+      g.fillText(String(r), px(1.75), pz(r - 1)); g.fillText(String(r), px(14.25), pz(r - 1));
+      g.fillStyle = '#2a2a2a';
+      for (const k of Object.keys(X)) g.fillRect(px(X[k]) - 0.15 * s, pz(r - 1) - 0.15 * s, 0.3 * s, 0.3 * s);
+    }
+    const base = new T.Mesh(new T.BoxGeometry(19, 0.8, 32), new T.MeshStandardMaterial({ color: 0xe6e0d0, roughness: 0.8 }));
+    base.position.set(8, -0.41, 14.5);
+    const top = new T.Mesh(new T.PlaneGeometry(19, 32).rotateX(-Math.PI / 2), new T.MeshStandardMaterial({ map: this.texture(c), roughness: 0.85 }));
+    top.position.set(8, 0, 14.5);
+    this.scene.add(base, top);
+  }
+  /** Vervaagt alle rijen buiten het stuk dat nu meedoet. */
+  private setWindow(holes: Hole[]): void {
+    const s = 12, g = this.dimCanvas.getContext('2d')!;
+    g.clearRect(0, 0, this.dimCanvas.width, this.dimCanvas.height);
+    if (holes.length) {
+      const rows = holes.map((h) => h.row), r0 = Math.min(...rows), r1 = Math.max(...rows);
+      g.fillStyle = 'rgba(238,234,224,0.76)';
+      g.fillRect(0, 0, this.dimCanvas.width, this.dimCanvas.height);
+      g.clearRect(0, (r0 - 1 - 1.1 + 1.5) * s, this.dimCanvas.width, (r1 - r0 + 2.2) * s);
+    }
+    this.dimTex.needsUpdate = true;
+  }
+
+  /* ---------- onderdelen tekenen ---------- */
+  private build(part: Part, step: number): Built {
+    this.group = new T.Group();
+    this.mats = [];
+    switch (part.t) {
+      case 'wire': this.drawWire(part); break;
+      case 'res': this.drawRes(part); break;
+      case 'led': this.drawLed(part); break;
+      case 'btn': this.drawBtn(part); break;
+      case 'npn': this.drawNpn(part); break;
+      case 'chip': this.drawChip(part); break;
+      case 'power': this.drawPower(part); break;
+    }
+    return { part, step, group: this.group, mats: this.mats, hl: false };
+  }
+  private drawWire(p: Extract<Part, { t: 'wire' }>): void {
+    const [a, b] = terminals(p, this.state), nets = a.net + b.net;
+    const color = p.color ? COL[p.color] : p.toggle ? (p.toggle[0] === 'A' ? COL.orange : COL.purple) : nets.includes('+') ? COL.red : nets.includes('-') ? COL.black : COL.blue;
+    this.mesh(new T.TubeGeometry(this.wireCurve(this.pos(a), this.pos(b)), 28, 0.12, 8, false), this.mat(color));
+  }
+  private drawRes(p: Extract<Part, { t: 'res' }>): void {
+    const [a, b] = terminals(p), A = this.pos(a), B = this.pos(b), h = 0.8, bl = Math.min(2.4, A.distanceTo(B) * 0.6);
+    this.line([A.clone().setY(-0.2), A.clone().setY(h), B.clone().setY(h), B.clone().setY(-0.2)], 0.05, COL.metal);
+    const body = new T.Group(), outer = this.group;
+    body.position.copy(A.clone().lerp(B, 0.5).setY(h));
+    body.quaternion.setFromUnitVectors(new T.Vector3(0, 1, 0), B.clone().sub(A).normalize());
+    outer.add(body);
+    this.group = body;
+    this.mesh(new T.CylinderGeometry(0.3, 0.3, bl, 16), this.mat(0xd9bb8c));
+    (BANDS[p.ohm] ?? []).forEach((c, i) => this.mesh(new T.CylinderGeometry(0.315, 0.315, bl * 0.09, 16), this.mat(BAND[c]), 0, (i - 1.6) * bl * 0.17, 0));
+    this.mesh(new T.CylinderGeometry(0.315, 0.315, bl * 0.09, 16), this.mat(0xc9a227), 0, bl * 0.34, 0);
+    this.group = outer;
+  }
+  private drawLed(p: Extract<Part, { t: 'led' }>): void {
+    const [a, k] = terminals(p), A = this.pos(a), K = this.pos(k), c = A.clone().lerp(K, 0.5), color = COL[p.color];
+    this.line([A.clone().setY(-0.2), A.clone().lerp(c, 0.55).setY(0.95)], 0.05, COL.metal);
+    this.line([K.clone().setY(-0.2), K.clone().lerp(c, 0.55).setY(0.95)], 0.05, COL.metal);
+    this.mesh(new T.CylinderGeometry(0.6, 0.6, 0.14, 20), this.mat(color), c.x, 0.98, c.z);
+    const lens = new T.MeshStandardMaterial({ color, transparent: true, opacity: 0.82, roughness: 0.25, emissive: color, emissiveIntensity: 0.04 });
+    this.mesh(new T.CylinderGeometry(0.5, 0.5, 0.7, 20), lens, c.x, 1.4, c.z);
+    this.mesh(new T.SphereGeometry(0.5, 20, 12, 0, Math.PI * 2, 0, Math.PI / 2), lens, c.x, 1.75, c.z);
+    const [gc, g] = this.canvas(64, 64), gr = g.createRadialGradient(32, 32, 2, 32, 32, 32);
+    gr.addColorStop(0, 'rgba(255,255,255,0.95)'); gr.addColorStop(0.3, 'rgba(255,255,255,0.4)'); gr.addColorStop(1, 'rgba(255,255,255,0)');
+    g.fillStyle = gr; g.fillRect(0, 0, 64, 64);
+    const glow = new T.Sprite(new T.SpriteMaterial({ map: new T.CanvasTexture(gc), color, blending: T.AdditiveBlending, depthWrite: false, transparent: true }));
+    glow.scale.setScalar(4.2); glow.position.set(c.x, 1.7, c.z); glow.visible = false;
+    this.group.add(glow);
+    if (p.label) { const s = this.sprite(p.label, 1.25); s.position.set(c.x, 3.1, c.z); this.group.add(s); }
+    this.ledObjs[p.id] = { lens, glow };
+  }
+  private drawBtn(p: Extract<Part, { t: 'btn' }>): void {
+    this.mesh(new T.BoxGeometry(2.6, 0.8, 2.5), this.mat(0x2a3138), 8, 0.42, p.row);
+    for (const x of [6.5, 9.5]) for (const r of [p.row, p.row + 2]) this.mesh(new T.BoxGeometry(0.22, 0.6, 0.22), this.mat(COL.metal), x, 0.12, r - 1);
+    this.btnObjs[p.id] = this.mesh(new T.CylinderGeometry(0.75, 0.75, 0.5, 24), this.mat(p.id === 'B' ? COL.red : COL.blue), 8, 1.05, p.row);
+  }
+  private drawNpn(p: Extract<Part, { t: 'npn' }>): void {
+    const x = X[p.col], z = p.row;
+    /* De platte kant wijst naar links (kolom a). Dan is de bovenste poot de collector. */
+    this.mesh(new T.CylinderGeometry(0.9, 0.9, 1.15, 24, 1, false, 0, Math.PI), this.mat(0x23272c, { side: T.DoubleSide }), x - 0.35, 1.4, z);
+    this.mesh(new T.PlaneGeometry(1.8, 1.15).rotateY(-Math.PI / 2), this.mat(0x3a4047, { side: T.DoubleSide }), x - 0.35, 1.4, z);
+    for (let i = 0; i < 3; i++) this.mesh(new T.CylinderGeometry(0.05, 0.05, 1.1, 8), this.mat(COL.metal), x, 0.33, p.row - 1 + i);
+  }
+  private drawChip(p: Extract<Part, { t: 'chip' }>): void {
+    const N = CHIPS[p.type].pins, half = N / 2, z0 = p.row - 1, len = half - 0.1, w = 270, hgt = Math.round((w * len) / 2.7);
+    const [c, g] = this.canvas(w, hgt);
+    g.fillStyle = '#17191c'; g.fillRect(0, 0, w, hgt);
+    g.fillStyle = '#3d444c'; g.beginPath(); g.arc(w / 2, 0, 26, 0, Math.PI); g.fill(); g.beginPath(); g.arc(46, 54, 9, 0, 7); g.fill();
+    g.fillStyle = '#e4e8ec'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.font = '700 42px sans-serif'; g.fillText(p.type, w / 2, hgt / 2);
+    g.font = '700 24px sans-serif'; g.fillStyle = '#f2c200';
+    for (let i = 0; i < half; i++) {
+      const y = ((i + 0.5) * hgt) / half + (i === 0 ? 14 : 0);
+      g.textAlign = 'left'; g.fillText(String(i + 1), 8, y); g.textAlign = 'right'; g.fillText(String(N - i), w - 8, y);
+    }
+    const side = this.mat(0x17191c), topM = this.mat(0xffffff, { map: this.texture(c) });
+    this.mesh(new T.BoxGeometry(2.7, 0.75, len), [side, side, topM, side, side, side], 8, 0.72, z0 + (half - 1) / 2);
+    for (let i = 0; i < half; i++) for (const x of [6.5, 9.5]) {
+      this.mesh(new T.BoxGeometry(0.2, 0.7, 0.3), this.mat(COL.metal), x, 0.2, z0 + i);
+      this.mesh(new T.BoxGeometry(0.3, 0.1, 0.3), this.mat(COL.metal), x < 8 ? 6.6 : 9.4, 0.55, z0 + i);
+    }
+  }
+  private drawPower(p: Extract<Part, { t: 'power' }>): void {
+    const x = p.side === 'L' ? 3 : 13, [c, g] = this.canvas(384, 192);
+    g.fillStyle = '#20262d'; g.fillRect(0, 0, 384, 192); g.fillStyle = '#fff'; g.textAlign = 'center'; g.textBaseline = 'middle';
+    g.font = '700 54px sans-serif'; g.fillText('VOEDING', 192, 70); g.font = '700 44px sans-serif'; g.fillStyle = '#f2c200'; g.fillText('5 volt', 192, 132);
+    const side = this.mat(0x20262d), topM = this.mat(0xffffff, { map: this.texture(c) });
+    this.mesh(new T.BoxGeometry(6.4, 1.6, 3.2), [side, side, topM, side, side, side], x, 0.8, -4.6);
+    const [plus, min] = terminals(p).map((t) => this.pos(t));
+    const run = (to: T.Vector3, dx: number, color: number) => {
+      const curve = new T.CatmullRomCurve3([new T.Vector3(x + dx, 1.2, -3.1), new T.Vector3(x + dx, 2.3, -2.2), new T.Vector3(to.x, 1.6, -0.8), to.clone().setY(-0.2)]);
+      this.mesh(new T.TubeGeometry(curve, 24, 0.14, 8, false), this.mat(color));
+    };
+    run(plus, -1.2, COL.red); run(min, 1.2, COL.black);
+  }
+
+  /* ---------- schakeling laden, stap kiezen, toestand tonen ---------- */
+  load(circuit: Circuit): void {
+    this.circuit = circuit;
+    circuit.steps.forEach((st, si) => st.add.forEach((p) => { const b = this.build(p, si); this.root.add(b.group); this.parts.push(b); }));
+    this.showAll(true);
+  }
+  /** Alles zichtbaar en werkend, zonder markering. Voor proberen en testen. */
+  showAll(instant = false): void {
+    this.rings.clear();
+    const holes: Hole[] = [];
+    for (const b of this.parts) { b.group.visible = true; b.hl = false; b.mats.forEach((m) => { m.emissiveIntensity = 0; }); if (b.part.t !== 'power') holes.push(...terminals(b.part, this.state).filter((h) => !h.rail)); }
+    this.setWindow(holes);
+    this.focus(holes.map((h) => this.pos(h)), 30);
+    if (instant) Object.assign(this.cur, this.goal);
+  }
+  /** Bouwstand: alles tot en met stap i is zichtbaar, stap i licht op. */
+  setStep(i: number): void {
+    this.rings.clear();
+    const pts: T.Vector3[] = [], holes: Hole[] = [];
+    let power = false;
+    for (const b of this.parts) {
+      b.group.visible = b.step <= i; b.hl = b.step === i;
+      if (b.group.visible && b.part.t !== 'power') holes.push(...terminals(b.part, this.state).filter((h) => !h.rail));
+      if (!b.hl) { b.mats.forEach((m) => { m.emissiveIntensity = 0; }); continue; }
+      b.mats.forEach((m) => m.emissive.setHex(AMBER));
+      power = power || b.part.t === 'power';
+      for (const t of terminals(b.part, this.state)) { const v = this.pos(t, 0.03); pts.push(v); this.ring(v); }
+    }
+    this.setWindow(holes);
+    if (power) this.focus(holes.map((h) => this.pos(h)).concat(pts), 34); else this.focus(pts, 24);
+  }
+  private focus(pts: T.Vector3[], minR: number): void {
+    if (!pts.length) return;
+    const c = pts.reduce((s, v) => s.add(v), new T.Vector3()).multiplyScalar(1 / pts.length);
+    const spread = Math.max(...pts.map((v) => v.distanceTo(c)));
+    this.goal.x = c.x * 0.6 + 8 * 0.4; this.goal.z = c.z; this.goal.r = Math.max(minR, Math.min(60, 22 + spread * 2.4));
+  }
+  private ring(v: T.Vector3): void {
+    const r = new T.Mesh(new T.RingGeometry(0.34, 0.52, 24).rotateX(-Math.PI / 2), new T.MeshBasicMaterial({ color: AMBER, depthTest: false, transparent: true }));
+    r.position.copy(v); r.renderOrder = 5;
+    this.rings.add(r);
+  }
+  /** Toont de stand van knoppen, draadjes en lampjes, en laat de stroom lopen. */
+  apply(state: State, leds: Leds): void {
+    const changed = Object.keys({ ...state, ...this.state }).filter((k) => !!state[k] !== !!this.state[k]);
+    this.state = { ...state };
+    for (const b of this.parts) {
+      if (b.part.t !== 'wire' || !b.part.toggle || !changed.includes(b.part.toggle)) continue;
+      const visible = b.group.visible;
+      this.root.remove(b.group);
+      b.group.traverse((o) => { if (o instanceof T.Mesh) o.geometry.dispose(); });
+      const n = this.build(b.part, b.step);
+      b.group = n.group; b.mats = n.mats; b.group.visible = visible;
+      if (b.hl) b.mats.forEach((m) => m.emissive.setHex(AMBER));
+      this.root.add(b.group);
+    }
+    for (const id of Object.keys(this.btnObjs)) this.btnObjs[id].position.y = state[id] ? 0.82 : 1.05;
+    for (const id of Object.keys(this.ledObjs)) {
+      const o = this.ledObjs[id], on = !!leds[id];
+      o.lens.emissiveIntensity = on ? 2.2 : 0.04; o.lens.opacity = on ? 1 : 0.82; o.glow.visible = on;
+    }
+    this.setFlow(this.circuit ? flowPaths(this.circuit, state, leds) : []);
+  }
+
+  /* ---------- zichtbare stroom ---------- */
+  private stepPoints(s: FlowStep): T.Vector3[] {
+    const A = this.pos(s.from, 0.1), B = this.pos(s.to, 0.1), up = (v: T.Vector3, y: number) => v.clone().setY(y);
+    if (!s.part) return [A, B];
+    switch (s.part.t) {
+      case 'wire': return this.wireCurve(A, B).getPoints(14);
+      case 'res': return [A, up(A, 0.8), up(B, 0.8), B];
+      case 'led': { const c = A.clone().lerp(B, 0.5); return [A, A.clone().lerp(c, 0.55).setY(0.95), up(c, 1.7), B.clone().lerp(c, 0.55).setY(0.95), B]; }
+      case 'chip': return [A, up(A, 1.2), up(B, 1.2), B];
+      case 'npn': return [A, up(A, 1.0), up(B, 1.0), B];
+      default: return [A, up(A, 0.5), up(B, 0.5), B];
+    }
+  }
+  private setFlow(paths: FlowPath[]): void {
+    const old = this.flowGroup.children[0];
+    if (old instanceof T.Mesh) { old.geometry.dispose(); (old.material as T.Material).dispose(); }
+    this.flowGroup.clear();
+    const geo = new T.SphereGeometry(0.17, 10, 8), mat = new T.MeshBasicMaterial({ color: 0xfff3a8, depthTest: false, transparent: true, opacity: 0.95 });
+    this.flows = paths.map((path) => {
+      const pts = path.steps.flatMap((s) => this.stepPoints(s)), cum = [0];
+      for (let i = 1; i < pts.length; i++) cum.push(cum[i - 1] + pts[i].distanceTo(pts[i - 1]));
+      const total = cum[cum.length - 1], dots: T.Mesh[] = [];
+      for (let i = 0; i < Math.max(3, Math.floor(total / 2.2)); i++) { const d = new T.Mesh(geo, mat); d.renderOrder = 7; this.flowGroup.add(d); dots.push(d); }
+      return { pts, cum, total, dots };
+    });
+  }
+  private moveFlow(t: number): void {
+    for (const f of this.flows) {
+      if (f.total <= 0) continue;
+      f.dots.forEach((d, i) => {
+        const at = ((reduced ? 0 : t * 0.006) + (i * f.total) / f.dots.length) % f.total;
+        let k = 1;
+        while (k < f.cum.length - 1 && f.cum[k] < at) k++;
+        const seg = f.cum[k] - f.cum[k - 1];
+        d.position.lerpVectors(f.pts[k - 1], f.pts[k], seg > 0 ? (at - f.cum[k - 1]) / seg : 0);
+      });
+    }
+  }
+
+  /* ---------- camera en bediening ---------- */
+  viewAll(): void { Object.assign(this.goal, { x: 8, z: 13, r: 58, ph: 0.82, th: 0.4 }); }
+  viewTop(): void { Object.assign(this.goal, { ph: 0.03, th: 0, x: 8, z: 14.5, r: 62 }); }
+  private bind(): void {
+    const el = this.renderer.domElement, ptr = new Map<number, [number, number]>();
+    let pinch = 0;
+    el.addEventListener('pointerdown', (e) => { el.setPointerCapture(e.pointerId); ptr.set(e.pointerId, [e.clientX, e.clientY]); pinch = 0; });
+    el.addEventListener('pointermove', (e) => {
+      const prev = ptr.get(e.pointerId);
+      if (!prev) return;
+      ptr.set(e.pointerId, [e.clientX, e.clientY]);
+      if (ptr.size === 1) {
+        this.goal.th -= (e.clientX - prev[0]) * 0.008;
+        this.goal.ph = Math.max(0.03, Math.min(1.45, this.goal.ph - (e.clientY - prev[1]) * 0.006));
+      } else if (ptr.size === 2) {
+        const p = [...ptr.values()], d = Math.hypot(p[0][0] - p[1][0], p[0][1] - p[1][1]);
+        if (pinch) this.goal.r = Math.max(12, Math.min(80, this.goal.r * (pinch / d)));
+        pinch = d;
+      }
+    });
+    const up = (e: PointerEvent) => { ptr.delete(e.pointerId); pinch = 0; };
+    el.addEventListener('pointerup', up);
+    el.addEventListener('pointercancel', up);
+    el.addEventListener('wheel', (e) => { e.preventDefault(); this.goal.r = Math.max(12, Math.min(80, this.goal.r * (1 + Math.sign(e.deltaY) * 0.08))); }, { passive: false });
+  }
+  private resize(): void {
+    const w = this.el.clientWidth, h = this.el.clientHeight;
+    if (!w || !h) return;
+    this.renderer.setSize(w, h, false);
+    this.cam.aspect = w / h;
+    this.cam.updateProjectionMatrix();
+  }
+  private tick = (t: number): void => {
+    this.raf = requestAnimationFrame(this.tick);
+    const c = this.cur, g = this.goal, k = reduced ? 1 : 0.14;
+    for (const key of ['th', 'ph', 'r', 'x', 'z'] as const) c[key] += (g[key] - c[key]) * k;
+    this.cam.position.set(c.x + c.r * Math.sin(c.ph) * Math.sin(c.th), c.r * Math.cos(c.ph), c.z + c.r * Math.sin(c.ph) * Math.cos(c.th));
+    this.cam.lookAt(c.x, 0, c.z);
+    const pulse = reduced ? 0.5 : 0.38 + 0.3 * Math.sin(t * 0.005);
+    for (const b of this.parts) if (b.hl) b.mats.forEach((m) => { m.emissiveIntensity = pulse; });
+    for (const r of this.rings.children) ((r as T.Mesh).material as T.MeshBasicMaterial).opacity = reduced ? 0.9 : 0.55 + 0.45 * Math.sin(t * 0.005);
+    this.moveFlow(t);
+    this.renderer.render(this.scene, this.cam);
+  };
+  dispose(): void {
+    cancelAnimationFrame(this.raf);
+    this.ro.disconnect();
+    this.scene.traverse((o) => { if (o instanceof T.Mesh) o.geometry.dispose(); });
+    this.renderer.dispose();
+    this.renderer.domElement.remove();
+  }
+}

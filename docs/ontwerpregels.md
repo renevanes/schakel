@@ -1,0 +1,31 @@
+# Ontwerpregels
+
+Schakel moet makkelijk en leuk zijn zonder diepgang te verliezen. Deze acht regels volgen uit onderzoek naar hoe mensen leren en naar vergelijkbare producten. Toets elk nieuw scherm eraan.
+
+1. **Eerst laten werken, dan uitleggen, dan benoemen.** Binnen een minuut brandt er een lampje op het scherm, zonder account en zonder aankoop. Het vakwoord komt als laatste.
+2. **Begin bij wat je maakt.** Een les heet Het geheime slot, niet AND-poort.
+3. **Eén ding per scherm.** Eén handeling per bouwstap, één gedachte per kaart.
+4. **Drie lagen, één tik uit elkaar.** Doen, snappen, doorgronden. De eerste laag bevat geen formules. De derde bevat alles: pinbezetting, berekeningen, datasheet.
+5. **Fouten kunnen geen kwaad en zijn op te lossen.** Eerst op het scherm. Bij het bouwen een hulp die één oorzaak tegelijk uitsluit.
+6. **Het plezier zit in het ding zelf.** Geen versiering naast de bouwtekening, geen ranglijsten.
+7. **Eén doos, één knop.** Bestellen per hoofdstuk; de losse lijst is voor wie zelf wil samenstellen.
+8. **Een bouwdoos, geen laboratorium.** Licht en rustig. Chipnummers en symbolen pas in de tweede laag.
+
+## De zeven fasen van een les
+
+Doel, Probeer, Voorspel, Bouw, Test, Snap, Verder. Wie tot en met Snap komt, heeft iets werkends gebouwd en snapt het idee. Verder bevat de verdieping, de uitdaging, de onderdelen en de tips voor de begeleider.
+
+## Waar dit op rust
+
+- Gewone taal vóór vaktaal: [What Works Clearinghouse over Brown en Ryoo (2008)](https://ies.ed.gov/ncee/WWC/Docs/QuickReview/teachscience_120408.pdf)
+- Van tastbaar naar symbool: [Fyfe en Nathan (2018)](https://scholarworks.iu.edu/dspace/items/f1ea5994-0d9f-4215-abec-152a03149277)
+- Simuleren helpt ook bij echt bouwen: [Finkelstein e.a. (2005)](https://spot.colorado.edu/~finkelsn/cck_abst.html)
+- Bouwtekeningen per handeling: [Heiser e.a. (2004)](https://graphics.stanford.edu/papers/assembly_instructions_study/)
+- Kleine stukken, niets overbodigs: [Mayers principes](https://medicine.nus.edu.sg/medixperience/scholarly-article/mayers-12-principles-of-multimedia-instruction/)
+- Leuk mag, afleiding niet: [Sundar en Adesope (2020)](https://news.wsu.edu/2020/03/19/seductive-details-inhibit-learning/)
+- Spelelementen en verhaal: [Sailer en Homner](https://gamification-research.org/2019/08/does-gamification-of-learning-work/)
+- Hulp moet meegroeien: [Kalyuga, expertise-omkeereffect](https://my.chartered.college/impact_article/expertise-reversal-effect-and-its-instructional-implications/)
+- De uitstraling bepaalt wie blijft: [Cheryan e.a. (2009)](https://pubmed.ncbi.nlm.nih.gov/19968418/)
+- Lage drempel, brede muren: [Resnick en Silverman (2005)](https://www-prod.media.mit.edu/publications/some-reflections-on-designing-construction-kits-for-kids-2/)
+
+Het onderzoek geeft de richting, niet de zekerheid. De studies over simuleren en uitstraling gingen over studenten, niet over kinderen van acht. Test daarom met echte gebruikers voordat een keuze vaststaat.
