@@ -1,3 +1,4 @@
+import type { PracticeLog } from './practice-core';
 /** Wat alle schermen delen: de inhoud, de opgeslagen voortgang en kleine hulpjes voor opmaak. */
 import changelog from '../changelog.json';
 import { en } from './content/en';
@@ -13,7 +14,7 @@ export const VERSION = LOG[0].version;
 
 export interface TestLog { steps: boolean[]; result?: 'ok' | 'nok'; note?: string }
 /** done en order gebruiken de vaste naam (slug) van een les, zodat voortgang blijft kloppen als de volgorde verandert. */
-export interface Store { kit?: boolean; done: Record<string, boolean>; have: Record<string, boolean>; test: Record<string, TestLog>; order: string[] }
+export interface Store { practice?: PracticeLog; kit?: boolean; done: Record<string, boolean>; have: Record<string, boolean>; test: Record<string, TestLog>; order: string[] }
 
 const KEY = 'schakel.v4';
 export const store: Store = { done: {}, have: {}, test: {}, order: [] };

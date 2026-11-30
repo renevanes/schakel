@@ -1,3 +1,4 @@
+import { renderPractice } from './practice';
 import { BoardPlan } from './board-plan';
 import { benchList } from './bench';
 /**
@@ -78,6 +79,7 @@ function renderLesson(id: number): void {
           '<h1>' + L.title + '</h1><p class="lead">' + L.goal + '</p>' +
           '<div class="card intro"><h3>' + t('Wat je maakt') + '</h3><p>' + L.intro.what + '</p><h3>' + t('Wat er gaat gebeuren') + '</h3><p>' + L.intro.happens + '</p>' +
           '<h3>' + (built ? t('Zo bouwen we het') : t('Zo doen we het')) + '</h3><ol class="plain">' + L.intro.plan.map((x) => '<li>' + x + '</li>').join('') + '</ol><h3>' + t('Dit leer je') + '</h3><p>' + L.intro.learn + '</p></div>' +
+          '<div><a href="#oefenen-' + L.id + '">' + t('Oefen deze les in drie vragen') + '</a></div>' +
           (L.parts.length ? '<details class="card plan"><summary>' + t('Leg dit klaar') + '</summary>' + partNames + '<div class="row" style="margin-top:10px"><button class="btn" type="button" data-order>' + t('Zet op mijn bestellijst') + '</button></div></details>' : '') +
           '<p class="note">' + (tour ? t('Je bekijkt ') + L.steps.length + t(' onderdelen op het bord. Je hoeft nog niets te kopen.') : built ? t('Je probeert het eerst op het scherm. Daarna bouw je het in ') + L.steps.length + t(' stappen.') : t('Deze les doe je op het scherm. Je hebt geen onderdelen nodig.')) + '</p>' + nav(tour ? t('Begin') : t('Laat zien'), false);
       case 'probeer':
@@ -114,6 +116,7 @@ function renderLesson(id: number): void {
         const chapter = C.chapters.find((c) => c.id === L.chapter)!, inChapter = C.lessons.filter((l) => l.chapter === L.chapter);
         return '<h2>' + t('Verder, als je wilt') + '</h2><p class="note">' + t('Je bent klaar met deze les. Alles hieronder is extra.') + '</p>' +
           (inChapter.every((l) => store.done[l.slug]) ? '<div class="card stack safe"><h3>' + t('Hoofdstuk ') + chapter.title + t(' is klaar') + '</h3><p>' + t('Je hebt alle ') + inChapter.length + t(' lessen van dit hoofdstuk gedaan. Bij ') + '<a href="#voortgang">' + t('Mijn voortgang') + '</a>' + t(' zie je wat je al kunt.') + '</p></div>' : '') +
+          '<a class="btn" href="#oefenen-' + L.id + '">' + t('Oefen deze les in drie vragen') + '</a>' +
           '<div class="card stack"><h3>' + t('Uitdaging') + '</h3><p>' + L.challenge + '</p>' + (L.slug === 'de-rekenmachine' ? '<details><summary>' + t('Controleer je antwoord') + '</summary><p>' + t('15 + 15 = 30. De lampjes 16, 8, 4 en 2 branden. Het lampje van 1 is uit. Met alle vijf aan zou je 31 lezen.') + '</p></details>' : '') + '</div>' +
           '<div class="card"><h3>' + t('Hoe werkt dit echt?') + '</h3>' + lvl(1) + '</div>' +
           (lvl(2) ? '<div class="card"><h3>' + t('Voor de echte bouwer') + '</h3>' + lvl(2) + '</div>' : '') +
@@ -243,6 +246,7 @@ document.addEventListener('keydown', (e) => { if (e.key === 'Escape') sheet.clas
 const PAGES: Record<string, { tab: string; render: () => void; sub?: boolean }> = {
   start: { tab: 'start', render: renderHome },
   leren: { tab: 'leren', render: renderLearn },
+  oefenen: { tab: 'leren', render: renderPractice },
   proefbord: { tab: 'leren', render: renderProefbord },
   bestellen: { tab: 'bestellen', render: renderOrder },
   onderdelen: { tab: 'bestellen', render: renderOrder },
@@ -260,9 +264,10 @@ function route(): void {
   view.onclick = null; view.onchange = null;
   const h = (location.hash || '#start').slice(1), m = /^les-(\d+)$/.exec(h), page = PAGES[h] ?? PAGES.start;
   const chapter = /^hoofdstuk-(\d+)$/.exec(h);
-  if (chapter) renderLearn(+chapter[1]); else if (m) renderLesson(+m[1]); else page.render();
+  const practice = /^oefenen-(\d+)$/.exec(h);
+  if (practice) renderPractice(lessonById(+practice[1])); else if (chapter) renderLearn(+chapter[1]); else if (m) renderLesson(+m[1]); else page.render();
   if (!m && page.sub) view.insertAdjacentHTML('afterbegin', '<a class="back" href="#meer">' + t('← Meer') + '</a>');
-  const tab = m || chapter ? 'leren' : page.tab;
+  const tab = m || chapter || practice ? 'leren' : page.tab;
   document.querySelectorAll<HTMLElement>('.tabs a').forEach((a) => { if (a.dataset.tab === tab) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); });
   document.title = (view.querySelector('h1')?.textContent ?? t('Leer een computer bouwen')) + t(' · Schakel');
   if (chapter) document.getElementById('chapter-' + chapter[1])?.scrollIntoView();

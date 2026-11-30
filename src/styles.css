@@ -262,3 +262,6 @@ textarea.search[id^="tn-"], #otext, #treport { font: inherit; word-break: normal
 .tools .chip { min-height: 40px; padding: 6px 12px; }
 .pb-notes { margin: 0; padding: 10px 12px 10px 30px; border-radius: 12px; background: var(--hl-soft); display: flex; flex-direction: column; gap: 6px; }
 .say.good { color: var(--ok); }
+
+.practice-art .art { width: min(100%, 190px); height: auto; }
+.practice-art { text-align: center; }

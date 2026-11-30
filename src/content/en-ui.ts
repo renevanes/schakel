@@ -1,5 +1,20 @@
 /** Engelse schermteksten. De sleutel is de Nederlandse brontekst uit de code; zie src/i18n.ts. */
 export const ui: Record<string, string> = {
+  "Dagdoel": "Daily goal",
+  "vragen goed": "questions correct",
+  "Dagelijkse oefenronde": "Daily practice",
+  "Ronde klaar": "Round complete",
+  "in één keer goed": "correct on your first try",
+  "Naar de les": "Go to the lesson",
+  "Welk onderdeel zie je?": "Which part do you see?",
+  "Welk woord past hierbij?": "Which word fits this description?",
+  "Nog eens oefenen": "Try this one again",
+  "Oefenvraag": "Practice question",
+  "Het juiste antwoord is": "The correct answer is",
+  "Drie korte vragen over je lessen. Wat je lastig vond, komt terug.": "Three short questions about your lessons. Tricky questions come back for another try.",
+  "Start de oefenronde": "Start practice",
+  "Oefen deze les in drie vragen": "Practise this lesson in three questions",
+
   " min": " min",
   "Instap": "Beginner",
   "Een stap verder": "Intermediate",
