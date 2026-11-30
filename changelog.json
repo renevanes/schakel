@@ -1,5 +1,12 @@
 [
   {
+    "version": "0.14",
+    "date": "2026-11-30",
+    "changes": [
+      "Maak een eigen bouwprofiel op een gedeeld toestel en open vanuit je profiel je volgende les."
+    ]
+  },
+  {
     "version": "0.13",
     "date": "2026-11-30",
     "changes": [
