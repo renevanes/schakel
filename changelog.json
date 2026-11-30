@@ -1,5 +1,22 @@
 [
   {
+    "version": "0.2",
+    "date": "2026-11-30",
+    "changes": [
+      "Nieuw hoofdstuk Voor je begint: je leert eerst je spullen kennen en ontdekt welke gaatjes van het prikbord aan elkaar vastzitten.",
+      "Nieuwe startpagina: wat Schakel is, hoe een les werkt, wat je gaat maken en wat je nodig hebt.",
+      "Het menu heeft nu vijf onderdelen: Start, Leren, Bestellen, Begrippen en Meer.",
+      "Bestellen: kies één of meer lessen en krijg één bestellijst met aantallen, prijzen en links per winkel. De lijst kun je kopiëren en delen.",
+      "Mijn voortgang: zie wat je gebouwd hebt en welke woorden je kent. Met een code zet je je voortgang over naar een ander toestel.",
+      "Schakel is te installeren op je telefoon en werkt daarna ook zonder internet.",
+      "Elke bouwles laat aan het begin zien wat je nodig hebt en wat je klaarlegt, met een knop om het op je bestellijst te zetten.",
+      "Bij elke les staat hoe lang hij ongeveer duurt.",
+      "Schakel haalt niets meer op bij andere bedrijven: ook de lettertypes zitten nu in de site zelf.",
+      "Over Schakel en Wat is er nieuw: elke versie heeft een nummer en een lijst met wijzigingen.",
+      "Het label Prototype is nu Bèta."
+    ]
+  },
+  {
     "version": "0.1",
     "date": "2026-11-30",
     "changes": [
