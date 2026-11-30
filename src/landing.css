@@ -1,0 +1,12 @@
+.landing-hero {background:var(--surface);border:1px solid var(--line);border-radius:20px;overflow:hidden}
+.landing-hero>.stack {padding:clamp(18px,4vw,36px)}
+.landing-hero h1 {font-size:clamp(32px,6.5vw,51px);line-height:1.04;max-width:16ch}
+.landing-kicker {color:var(--brand);font-weight:bold}
+.landing-bench {margin:0;padding:16px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:center;gap:14px;background:#103d47;color:#fff;background-image:radial-gradient(#35616b 1px,transparent 1px);background-size:12px 12px}
+#lamp-preview {height:155px;min-width:0}
+.landing-bench figcaption {display:grid;gap:7px;justify-items:start;font-size:15px}
+.landing-bench figcaption b {font:700 21px var(--display)}
+.landing-bench .btn {color:#14343c;background:#e6f4f3}
+.landing-bench .btn[aria-pressed=true] {background:#ffe5a0}
+.project-picture {width:66px;flex-shrink:0}
+.project-picture svg {display:block;width:100%;height:auto}

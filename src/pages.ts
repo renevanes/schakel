@@ -1,3 +1,4 @@
+import { BoardPlan } from './board-plan';
 import { scoped } from './profiles';
 import { rewardPanel } from './rewards';
 import { dailyGoal } from './practice';
@@ -17,24 +18,24 @@ const copy = (text: string, msg: HTMLElement, box: HTMLTextAreaElement, ok: stri
 /* ================= Start ================= */
 export function renderHome(): void {
   const next = nextLesson(), started = doneCount() > 0;
-  const first = orderList(C, chapterLessons(1).map((l) => l.slug)), sum = first.reduce((s, l) => s + (C.parts[l.id].price ?? 0) * l.n, 0);
-  view.innerHTML =
-    '<section class="stack hero"><p class="eyebrow">' + t('Leerplatform in bèta') + '</p><h1>' + t('Leer hoe een computer werkt door er zelf een te bouwen') + '</h1>' +
-    '<p class="lead">' + t('Schakel neemt je stap voor stap mee: van één lampje naar een rekenmachine en een bord dat je eigen vier opdrachten uitvoert. Voor iedereen vanaf 8 jaar. Voorkennis heb je niet nodig.') + '</p>' +
-    '<div class="row"><a class="btn primary" href="#les-' + next.id + '">' + (started ? t('Ga verder: ') + next.title : t('Begin bij het begin')) + '</a><a class="btn" href="#leren">' + t('Bekijk het leerpad') + '</a></div></section>' +
-    '<section class="stack"><h2>' + t('Zo werkt een les') + '</h2><ol class="how">' +
-    '<li><b>' + t('Probeer het op je scherm') + '</b><span>' + t('Je ziet wat je gaat maken en speelt ermee, voordat je iets koopt of bouwt.') + '</span></li>' +
-    '<li><b>' + t('Bouw het echt') + '</b><span>' + t('Stap voor stap, op een bord dat je in 3D kunt draaien. Bij elke stap staat waarom je hem doet.') + '</span></li>' +
-    '<li><b>' + t('Snap waarom het werkt') + '</b><span>' + t('Eerst in gewone woorden. Daarna leer je hoe bouwers het noemen, en wie wil gaat de diepte in.') + '</span></li></ol></section>' +
-    '<section class="stack"><h2>' + t('Dit ga je maken') + '</h2><ul class="tiles">' + C.chapters.map((ch) => {
-      const n = chapterLessons(ch.id).length;
-      return '<li><a href="#hoofdstuk-' + ch.id + '"' + (n ? '' : ' class="soon"') + '>' + icon(ch.icon) + '<span><b>' + ch.title + '</b><small>' + ch.sub + '</small></span><span class="pill">' + (n ? n + (n === 1 ? t(' les') : t(' lessen')) : t('Volgt')) + '</span></a></li>';
-    }).join('') + '</ul></section>' +
-    '<section class="card stack"><h2>' + t('Dit heb je nodig') + '</h2><p>' + t('Voor het bouwhoofdstuk Licht is het subtotaal van de bekende prijzen ') + euro(sum) + t(', plus de drukknoppen, voeding en verzendkosten. Je gebruikt ze in alle volgende lessen opnieuw.') + '</p>' +
-    '<p class="note">' + t('De eerste twee lessen en al het proberen op het scherm kun je doen zonder iets te kopen.') + '</p><div class="row"><a class="btn" href="#bestellen">' + t('Stel je bestellijst samen') + '</a></div></section>' +
-    '<section class="card stack"><h2>' + t('Voor ouders en leraren') + '</h2><p>' + t('Je hoeft zelf niets van elektronica te weten. Elke les zegt wat je kind leert en hoe je helpt zonder voor te zeggen. Bij elke les zie je de geschatte tijd en hoe moeilijk die is. Je kunt alle lessen als gast doen.') + '</p></section>' +
-    '<section class="card safe stack"><h2>' + t('Veilig bouwen') + '</h2><p>' + t('Gebruik alleen batterijen of een USB-voeding van 5 volt. Nooit het stopcontact. Ben je jonger dan 12? Bouw dan samen met een volwassene. Sluit de voeding altijd als laatste aan.') + '</p></section>' +
+  const lamp = C.lessons.find(l => l.slug === 'de-seinlamp')!;
+  view.innerHTML = '<section class="landing-hero"><div class="stack"><p class="landing-kicker">' + t('Schakel · Leerwerkplaats') + '</p><h1>' + t('Bouw je eigen computer, lampje voor lampje') + '</h1><p>' + t('Steek draadjes en onderdelen in een prikbord. Eerst maak je een lamp die reageert op jouw knop. Later laat je een zelfgebouwd bord rekenen, onthouden en opdrachten uitvoeren. Je bouwt zonder te solderen.') + '</p><div class="row"><a class="btn primary" href="#les-' + next.id + '">' + (started ? t('Ga verder: ') + next.title : t('Start de eerste les')) + '</a><a href="#projecten">' + t('Kies je bouwproject') + ' →</a></div></div>' +
+    '<figure class="landing-bench"><div id="lamp-preview"></div><figcaption><b>' + lamp.title + '</b><button type="button" class="btn" id="lamp-switch" aria-pressed="false">' + t('Bedien de knop') + '</button><span id="lamp-result" aria-live="polite"></span></figcaption></figure></section>' +
+    '<section class="stack"><h2>' + t('Waar wil je beginnen?') + '</h2><ul class="tiles">' +
+    [[t('Kies je bouwproject'),t('Van seinlamp tot computer. Bekijk per project de route en de spullen.'),'#projecten','lamp'],[t('Bekijk het leerpad'),t('Volg alle lessen op volgorde en zie je volgende stap.'),'#leren','computer'],[t('Stel je bestellijst samen'),t('Bekijk onderdelen, herken ze aan hun vorm en vind de winkel.'),'#bestellen','box']].map(([name,sub,url,img]) => '<li><a href="' + url + '">' + icon(img) + '<span><b>' + name + '</b><small>' + sub + '</small></span></a></li>').join('') + '</ul></section>' +
+    '<details class="card"><summary>' + t('Voor wie is Schakel?') + '</summary><p>' + t('Voor nieuwsgierige bouwers vanaf 8 jaar, ouders en leerkrachten. Je kunt als gast beginnen. Elke les start in gewone woorden en biedt extra uitleg als je wilt weten hoe iets vanbinnen werkt.') + '</p></details>' +
+    '<details class="card"><summary>' + t('Wat heb ik nodig om te beginnen?') + '</summary><p>' + t('De eerste twee lessen en al het proberen op het scherm kun je doen zonder iets te kopen.') + '</p><p>' + t('Gebruik alleen batterijen of een USB-voeding van 5 volt. Nooit het stopcontact. Ben je jonger dan 12? Bouw dan samen met een volwassene. Sluit de voeding altijd als laatste aan.') + '</p></details>' +
     '<p class="note foot">' + t('Schakel bèta ') + VERSION + ' · <a href="#nieuw">' + t('Wat is er nieuw') + '</a> · <a href="#over">' + t('Over Schakel') + '</a></p>';
+  const plan = new BoardPlan($('#lamp-preview'), {...lamp, rows: 11});
+  const toggle = $('#lamp-switch');
+  function show(pressed: boolean) {
+    const st = { S: pressed };
+    plan.apply(st,lamp.logic(st,{},{}));
+    toggle.setAttribute('aria-pressed',String(pressed));
+    $('#lamp-result').textContent = pressed ? t('Knop ingedrukt. Het lampje brandt.') : t('Knop los. Het lampje is uit.');
+  }
+  toggle.onclick = () => show(toggle.getAttribute('aria-pressed') !== 'true');
+  show(false);
 }
 
 /* ================= Leren ================= */

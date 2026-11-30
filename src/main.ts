@@ -1,3 +1,4 @@
+import { renderProjects } from './projects';
 import { renderAdmin } from './admin';
 import { renderAccount } from './account';
 import { restoreGoogle } from './google-account';
@@ -249,6 +250,7 @@ document.addEventListener('click', (e) => {
 document.addEventListener('keydown', (e) => { if (e.key === 'Escape') sheet.classList.remove('open'); });
 
 const PAGES: Record<string, { tab: string; render: () => void; sub?: boolean }> = {
+  projecten: { tab: 'start', render: renderProjects },
   start: { tab: 'start', render: renderHome },
   leren: { tab: 'leren', render: renderLearn },
   oefenen: { tab: 'leren', render: renderPractice },
@@ -269,7 +271,7 @@ function route(): void {
   if (stage) { stage.dispose(); stage = null; }
   clearInterval(ticker);
   view.onclick = null; view.onchange = null;
-  const h = (location.hash || '#start').slice(1), m = /^les-(\d+)$/.exec(h), page = PAGES[h] ?? PAGES.start;
+  const h = (location.hash || '#start').slice(1), m = /^les-(\d+)$/.exec(h), page = (h.startsWith('project-') ? PAGES.projecten : PAGES[h]) ?? PAGES.start;
   const chapter = /^hoofdstuk-(\d+)$/.exec(h);
   const practice = /^oefenen-(\d+)$/.exec(h);
   if (practice) renderPractice(lessonById(+practice[1])); else if (chapter) renderLearn(+chapter[1]); else if (m) renderLesson(+m[1]); else page.render();
