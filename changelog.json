@@ -1,5 +1,12 @@
 [
   {
+    "version": "0.10",
+    "date": "2026-11-30",
+    "changes": [
+      "Nieuw: het proefbord. Zet zelf onderdelen op een prikbord op je scherm en los vier opdrachten op. Schakel rekent meteen na of het werkt en zegt het als een lampje andersom zit, geen stroomrem heeft of als er kortsluiting is."
+    ]
+  },
+  {
     "version": "0.9",
     "date": "2026-11-30",
     "changes": [
