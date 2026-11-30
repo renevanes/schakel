@@ -1,3 +1,4 @@
+import { BoardPlan } from './board-plan';
 import { benchList } from './bench';
 /**
  * Schakel: de lessen, het woordenboek en de navigatie. De andere schermen staan in pages.ts.
@@ -22,7 +23,7 @@ type Phase = 'doel' | 'probeer' | 'voorspel' | 'bouw' | 'test' | 'snap' | 'verde
 const PHASE_NAME: Record<Phase, string> = { doel: t('Doel'), probeer: t('Probeer'), voorspel: t('Voorspel'), bouw: t('Bouw'), test: t('Test'), snap: t('Snap'), verder: t('Verder') };
 
 /* ================= Les ================= */
-let stage: Stage | null = null;
+let stage: Stage | BoardPlan | null = null;
 let ticker = 0;
 
 function controls(L: Lesson, st: State, out: Leds): string {
@@ -164,22 +165,24 @@ function renderLesson(id: number): void {
     if (stage && el && !el.hidden) stage.apply(st, out);
   }, 730);
   if (built) {
+    const el = $('#stage');
+    const active = () => el === document.getElementById('stage') && location.hash === '#les-' + id;
+    const usePlan = () => {
+      if (!active()) return;
+      el.querySelector('canvas')?.remove();
+      stage = new BoardPlan(el, L);
+      lastMode = null;
+      render();
+    };
     import('./stage').then(({ Stage }) => {
-      const el = document.getElementById('stage');
-      if (!el || location.hash !== '#les-' + id) return;
-      try {
-        const wasHidden = el.hidden;
-        el.hidden = false;
-        stage = new Stage(el, L.rows);
-        stage.load(L);
-        el.hidden = wasHidden;
-        lastMode = null;
-        render();
-      } catch {
-        stage = null;
-        el.insertAdjacentHTML('beforeend', '<p class="fallback">' + t('De 3D-weergave werkt niet op dit toestel. De stappen kun je gewoon volgen: elk gaatje heeft een letter en een rijnummer.') + '</p>');
-      }
-    }).catch(() => { /* zonder 3D blijven de teksten bruikbaar */ });
+      if (!active()) return;
+      el.hidden = false;
+      const model = new Stage(el, L.rows);
+      model.load(L);
+      stage = model;
+      lastMode = null;
+      render();
+    }).catch(usePlan);
   }
 }
 

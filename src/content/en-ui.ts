@@ -1,5 +1,8 @@
 /** Engelse schermteksten. De sleutel is de Nederlandse brontekst uit de code; zie src/i18n.ts. */
 export const ui: Record<string, string> = {
+  'Bouwtekening van boven': 'Top-down wiring plan',
+  'Tik op een plek om te vergroten': 'Tap a spot to enlarge it',
+  'Inzoomen': 'Zoom in',
   "Controleer je antwoord": "Check your answer",
   "15 + 15 = 30. De lampjes 16, 8, 4 en 2 branden. Het lampje van 1 is uit. Met alle vijf aan zou je 31 lezen.": "15 + 15 = 30. Lights 16, 8, 4 and 2 are on. Light 1 stays off. With all five on you would read 31.",
   "Voor het bouwhoofdstuk Licht is het subtotaal van de bekende prijzen ": "The known prices for the Light chapter add up to ",

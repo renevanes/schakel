@@ -483,7 +483,20 @@ export function workshop(id: number, lang: Language): Lesson {
     minutes: cpu ? 120 : pair ? 65 : 50,
     rows: cpu ? 60 : 30,
     intro: {
-      what: goal,
+      what: cpu
+        ? w(
+            'Een machine met twee rijen antwoordlampjes. Jij kiest met vier draadjes de volgorde van de opdrachten.',
+            'A machine with two sets of number lights. Four patch leads set the instruction order.',
+          )
+        : pair
+          ? w(
+              'Twee verbonden rekenkolommen met een apart lampje op de draad ertussen.',
+              'Two connected columns with a separate lamp on the wire between them.',
+            )
+          : w(
+              'Drie ingangsdraadjes en twee lampjes die samen laten zien hoeveel ingangen aan staan.',
+              'Three input leads and two lights that show how many inputs are on.',
+            ),
       happens: test,
       plan: [
         w('Leg alle onderdelen per soort klaar.', 'Sort the loose parts on your bench.'),
@@ -493,7 +506,20 @@ export function workshop(id: number, lang: Language): Lesson {
         ),
         w('Test de lampjes met de proef hieronder.', 'Check the lights with the experiment below.'),
       ],
-      learn: goal,
+      learn: cpu
+        ? w(
+            'Je kunt aanwijzen waar de opdracht staat, waar het werkgetal blijft en wanneer de antwoordlampjes dat getal overnemen.',
+            'Trace where an instruction lives, where the working number is held, and when the display copies it.',
+          )
+        : pair
+          ? w(
+              'Je ontdekt waarom een één die naar links verhuist twee waard wordt. Volg hem met je vinger over het draadje.',
+              'Discover why a one moving one column to the left is worth two. Trace it along the wire.',
+            )
+          : w(
+              'Je kunt voorspellen wanneer twee enen samen één plek naar links opschuiven en wat de derde ingang verandert.',
+              'Predict when two ones carry into the next place and how a third input changes the result.',
+            ),
     },
     steps,
     tryText: test,
