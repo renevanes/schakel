@@ -1,5 +1,12 @@
 [
   {
+    "version": "0.13",
+    "date": "2026-11-30",
+    "changes": [
+      "Je bouwpas toont zes badges, bouwpunten, je leerweek en je volgende haalbare stap."
+    ]
+  },
+  {
     "version": "0.12",
     "date": "2026-11-30",
     "changes": [
