@@ -28,3 +28,15 @@
 .concept-grid a>span:last-child {padding:12px}
 .concept-grid small {display:block;color:var(--muted);margin-top:5px}
 @media(max-width:500px){.finished-design{grid-template-columns:1fr}.design-open{width:100%}.design-open img{max-height:300px;object-fit:contain;background:#103d47}.concept-grid a>span:last-child{padding:9px}}
+.field-check>summary {color:var(--brand);font-weight:bold;cursor:pointer}
+.field-check[open]>p,.field-check[open]>details {margin-top:12px}
+.field-output {margin:10px 0;padding:12px;background:#113540;color:#f5fbfb;border-radius:12px}
+.field-output>div {display:flex;gap:6px;margin-top:8px}
+.field-bulb {flex:1;display:grid;justify-items:center;gap:2px;font:700 15px var(--mono)}
+.field-bulb i {height:20px;width:20px;border-radius:50%;border:2px solid #90aaaf;background:#243f49}
+.field-bulb[data-lit=true] i {background:#ffc960;border-color:#fff1b7;box-shadow:0 0 8px #f7bd4c}
+.field-bulb small {font:13px var(--body)}
+.field-guess {padding:10px 12px;border:1px solid var(--line);border-radius:10px}
+.field-guess legend {padding:0 6px}
+.field-guess .chip[aria-pressed=true] {background:var(--brand);color:var(--brand-ink)}
+.field-feedback:empty {display:none}

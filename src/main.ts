@@ -1,3 +1,5 @@
+import { renderField } from './field';
+import { projects } from './project-routes';
 import { renderProjects } from './projects';
 import { renderAdmin } from './admin';
 import { renderAccount } from './account';
@@ -127,6 +129,7 @@ function renderLesson(id: number): void {
           '<div class="card"><h3>' + t('Hoe werkt dit echt?') + '</h3>' + lvl(1) + '</div>' +
           (lvl(2) ? '<div class="card"><h3>' + t('Voor de echte bouwer') + '</h3>' + lvl(2) + '</div>' : '') +
           (L.parts.length ? '<div class="card"><h3>' + t('Dit heb je nodig') + '</h3><ul class="need">' + L.parts.map(([p, n]) => partRow(p, n)).join('') + '</ul><p class="note">' + t('Richtprijzen, bekeken op ') + C.checked + '.</p><div class="row" style="margin-top:10px"><button class="btn" type="button" data-order>' + t('Zet op mijn bestellijst') + '</button></div></div>' : '') +
+          (projects.some(p => p.lessons.at(-1) === L.slug) ? '<a class="btn" href="#werktafel-' + projects.find(p => p.lessons.at(-1) === L.slug)!.key + '-1">' + t('Test je bouwwerk met vier proeven') + '</a>' : '') +
           '<div class="card stack"><h3>' + t('Voor de begeleider') + '</h3><p>' + L.coach + '</p></div>' +
           '<div class="row">' + (next ? '<a class="btn primary" href="#les-' + next.id + '">' + t('Volgende les: ') + next.title + '</a>' : '<a class="btn primary" href="#leren">' + t('Terug naar het leerpad') + '</a>') + '</div>';
       }
@@ -250,6 +253,7 @@ document.addEventListener('click', (e) => {
 document.addEventListener('keydown', (e) => { if (e.key === 'Escape') sheet.classList.remove('open'); });
 
 const PAGES: Record<string, { tab: string; render: () => void; sub?: boolean }> = {
+  werktafel: { tab:'leren', render:renderField },
   projecten: { tab: 'start', render: renderProjects },
   start: { tab: 'start', render: renderHome },
   leren: { tab: 'leren', render: renderLearn },
@@ -271,7 +275,7 @@ function route(): void {
   if (stage) { stage.dispose(); stage = null; }
   clearInterval(ticker);
   view.onclick = null; view.onchange = null;
-  const h = (location.hash || '#start').slice(1), m = /^les-(\d+)$/.exec(h), page = (h.startsWith('project-') ? PAGES.projecten : PAGES[h]) ?? PAGES.start;
+  const h = (location.hash || '#start').slice(1), m = /^les-(\d+)$/.exec(h), page = (h.startsWith('werktafel-') ? PAGES.werktafel : h.startsWith('project-') ? PAGES.projecten : PAGES[h]) ?? PAGES.start;
   const chapter = /^hoofdstuk-(\d+)$/.exec(h);
   const practice = /^oefenen-(\d+)$/.exec(h);
   if (practice) renderPractice(lessonById(+practice[1])); else if (chapter) renderLearn(+chapter[1]); else if (m) renderLesson(+m[1]); else page.render();
