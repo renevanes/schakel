@@ -1,5 +1,12 @@
 [
   {
+    "version": "0.12",
+    "date": "2026-11-30",
+    "changes": [
+      "Elke les heeft een oefenronde met drie vragen, directe uitleg en een herkansing. Het dagdoel en de dagelijkse herhaling volgen je eigen voortgang."
+    ]
+  },
+  {
     "version": "0.11",
     "date": "2026-11-30",
     "changes": [
