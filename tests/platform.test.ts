@@ -24,7 +24,7 @@ describe('het leerpad', () => {
     for (const t of ['wire', 'led', 'res', 'btn', 'npn', 'chip', 'power']) expect(shown, t).toContain(t);
   });
   it('hoort elke les bij een bestaand hoofdstuk', () => {
-    for (const l of nl.lessons) expect(nl.chapters.some((c) => c.id === l.chapter && !c.soon), l.title).toBe(true);
+    for (const l of nl.lessons) expect(nl.chapters.some((c) => c.id === l.chapter), l.title).toBe(true);
   });
 });
 

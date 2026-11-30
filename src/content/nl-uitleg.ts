@@ -263,4 +263,43 @@ export const uitleg: Record<string, Uitleg> = {
       VOEDING,
     ],
   },
+  'Het getal dat blijft staan': {
+    intro: {
+      what: 'Je maakt een geheugen voor een heel getal. Eén vakje onthield één bit; vier vakjes naast elkaar onthouden een getal van 0 tot 15. In een computer heet dat een register, en hij heeft ze nodig om tussenuitkomsten te bewaren.',
+      happens: 'Je stelt met vier draadjes een getal in en drukt op BEWAAR. De lampjes nemen het getal over. Verander je daarna de draadjes, dan blijven de lampjes staan tot je weer drukt.',
+      plan: ['Twee blokjes plaatsen en stroom geven.', 'De pootjes vastzetten die rustig moeten blijven.', 'Vier draadjes voor het getal en één knop voor BEWAAR.', 'Het seintje naar alle vier de vakjes brengen.', 'Vier lampjes, en de voeding als laatste.'],
+      learn: 'Een rij vakjes met één gedeeld seintje bewaart een heel getal.',
+    },
+    steps: [
+      ['In elk blokje (chip) zitten twee geheugenvakjes. Met twee blokjes heb je er vier: genoeg voor een getal tot 15.', 'Met één blokje bewaar je maar twee bits: een getal tot 3.'],
+      ['Allebei de blokjes krijgen hun eigen plus en min. De draadjes onderaan brengen plus en min ook naar de rechterkant van het bord.', 'Een blokje zonder stroom bewaart niets, en zijn lampjes blijven uit.'],
+      ['Elk vakje heeft een pootje om te wissen en een om te zetten. Die gebruik je nu niet, dus zet je ze vast op plus: de ruststand.', 'Zonder deze draadjes worden de vakjes op willekeurige momenten gewist of gezet.'],
+      ['Deze vier draadjes zijn samen het getal dat je wilt bewaren. Elk draadje gaat naar zijn eigen vakje.', 'Een draadje dat loshangt maakt van je getal een willekeurig getal.'],
+      ['De knop (schakelaar) BEWAAR geeft het seintje om te kijken. De stroomrem (weerstand) houdt het seintje in rust op min.', 'Zonder de stroomrem krijgen de vakjes ook seintjes als je niet drukt, en bewaren ze op willekeurige momenten.'],
+      ['Alle vier de vakjes moeten hetzelfde seintje krijgen, zodat ze op precies hetzelfde moment kijken.', 'Een vakje dat het seintje mist, bewaart nooit iets nieuws. Dan klopt je getal niet meer.'],
+      ['De lampjes (LED\'s) van 1 en 4 laten zien wat er in het eerste en het derde vakje zit. Elke uitgang krijgt een eigen stroomrem (weerstand).', 'Zonder deze lampjes onthoudt het register nog steeds, maar zie je de 1 en de 4 niet.'],
+      ['De lampjes van 2 en 8 laten het tweede en het vierde vakje zien.', 'Zonder deze lampjes mis je de 2 en de 8 in het getal.'],
+      VOEDING,
+    ],
+  },
+  'Plus en min': {
+    intro: {
+      what: 'Je breidt je rekenmachine uit: hij kan nu ook aftrekken. Daar is geen tweede rekenblokje voor nodig. Een computer trekt af door slim op te tellen, en dat ga jij nu ook doen.',
+      happens: 'Je stelt A en B in en kiest met één draadje: optellen of aftrekken. Bij 7 en 5 laten de lampjes 12 zien als je optelt, en 2 als je aftrekt.',
+      plan: ['Twee blokjes plaatsen en stroom geven.', 'Getal A naar de opteller, getal B naar het bovenste blokje.', 'Het draadje Aftrekken naar alle vier de poortwachters.', 'De antwoorden doorgeven aan de opteller.', 'Vier lampjes voor de uitkomst, en dan de voeding.'],
+      learn: 'Aftrekken is optellen met omgekeerde bits en 1 erbij.',
+    },
+    steps: [
+      ['Het onderste blokje (chip 74HC283) is de opteller uit het hoofdstuk Rekenmachine. Het bovenste (74HC86) kan elk bit van B omkeren.', 'Zonder het bovenste blokje kan je rekenmachine alleen optellen.'],
+      ['Allebei de blokjes krijgen hun eigen plus en min. De draadjes onderaan brengen plus en min ook naar de rechterkant van het bord.', 'Een blokje zonder stroom geeft geen antwoord.'],
+      ['Getal A hoeft niet veranderd te worden. Het gaat rechtstreeks naar de opteller.', 'Een draadje dat loshangt maakt van A een willekeurig getal.'],
+      ['Getal B gaat niet rechtstreeks naar de opteller, maar eerst langs de poortwachters. Die kunnen het omkeren.', 'Een draadje dat loshangt maakt van B een willekeurig getal.'],
+      ['Elke poortwachter kijkt of zijn twee ingangen verschillen. Staat Aftrekken op 0, dan geeft hij het bit van B gewoon door. Staat Aftrekken op 1, dan keert hij het om.', 'Mist een poortwachter dit draadje, dan wordt zijn bit van B nooit omgekeerd en klopt aftrekken niet.'],
+      ['Deze draadjes brengen B, gewoon of omgekeerd, naar de opteller.', 'Zonder deze draadjes weet de opteller niet wat B is.'],
+      ['Alleen omkeren is niet genoeg: je komt dan steeds 1 te laag uit. Dit draadje laat de opteller er 1 bij tellen zodra je aftrekt.', 'Zonder dit draadje geeft 7 − 5 als uitkomst 1 in plaats van 2.'],
+      ['De lampjes (LED\'s) van 1 en 2, elk met een eigen stroomrem (weerstand). Het lampje van 2 staat over de gleuf, omdat daar nog plaats is.', 'Zonder deze lampjes mis je de 1 en de 2 in de uitkomst.'],
+      ['De lampjes van 4 en 8 laten de hoogste twee plaatsen van de uitkomst zien.', 'Zonder deze lampjes mis je de 4 en de 8 in de uitkomst.'],
+      VOEDING,
+    ],
+  },
 };

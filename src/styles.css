@@ -217,3 +217,5 @@ textarea.search[id^="tn-"], #otext, #treport { font: inherit; word-break: normal
 .kit li, .need .pn { display: flex; align-items: center; gap: 10px; }
 .need label { align-items: center; }
 .need .what { grid-column: 1 / -1; }
+.path .later { display: grid; grid-template-columns: 40px 1fr; gap: 12px; align-items: center; border: 1px dashed var(--line); border-radius: 12px; padding: 10px 12px; opacity: 0.75; }
+.path .later .n { background: var(--line); color: var(--muted); }

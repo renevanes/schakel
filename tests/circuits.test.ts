@@ -103,3 +103,27 @@ describe('geheugen', () => {
     }
   });
 });
+
+describe('de computer', () => {
+  it('plus en min rekent alle 512 sommen goed uit, alleen op basis van de bedrading', () => {
+    const lesson = les('Plus en min');
+    for (const m of [false, true]) for (let a = 0; a < 16; a++) for (let b = 0; b < 16; b++) {
+      const st: State = { M: m };
+      for (let i = 0; i < 4; i++) { st['A' + (i + 1)] = !!((a >> i) & 1); st['B' + (i + 1)] = !!((b >> i) & 1); }
+      const o = simulate(lesson, st);
+      expect(o.S1 + 2 * o.S2 + 4 * o.S3 + 8 * o.S4, a + (m ? ' - ' : ' + ') + b).toBe((m ? a - b : a + b) & 15);
+    }
+  });
+  it('plus en min trekt niet meer goed af zonder het draadje dat er 1 bij telt', () => {
+    const lesson = les('Plus en min');
+    const broken = { ...lesson, steps: lesson.steps.map((s) => ({ ...s, add: s.add.filter((p) => !(p.t === 'wire' && p.from === 'd6')) })) };
+    expect(checkCircuit(broken).length).toBeGreaterThan(0);
+  });
+  it('het register neemt alle vier de bits tegelijk over, en alleen op het moment van drukken', () => {
+    const lesson = les('Het getal dat blijft staan');
+    let mem: Mem = {};
+    const states: State[] = [{ A1: true, A3: true }, { A1: true, A3: true, S: true }, { A2: true, A4: true }, { A2: true, A4: true, S: true }, {}];
+    const shown = states.map((st) => { const r = settle(lesson, st, mem); mem = r.mem; return r.leds.Q1 + 2 * r.leds.Q2 + 4 * r.leds.Q3 + 8 * r.leds.Q4; });
+    expect(shown).toEqual([0, 5, 5, 10, 10]);
+  });
+});

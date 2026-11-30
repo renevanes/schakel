@@ -24,7 +24,7 @@ export function renderHome(): void {
     '<li><b>' + t('Snap waarom het werkt') + '</b><span>' + t('Eerst in gewone woorden. Daarna leer je hoe bouwers het noemen, en wie wil gaat de diepte in.') + '</span></li></ol></section>' +
     '<section class="stack"><h2>' + t('Dit ga je maken') + '</h2><ul class="tiles">' + C.chapters.map((ch) => {
       const n = chapterLessons(ch.id).length;
-      return '<li><a href="#leren"' + (ch.soon ? ' class="soon"' : '') + '>' + icon(ch.icon) + '<span><b>' + ch.title + '</b><small>' + ch.sub + '</small></span><span class="pill">' + (ch.soon ? t('Volgt') : n + (n === 1 ? t(' les') : t(' lessen'))) + '</span></a></li>';
+      return '<li><a href="#leren"' + (n ? '' : ' class="soon"') + '>' + icon(ch.icon) + '<span><b>' + ch.title + '</b><small>' + ch.sub + '</small></span><span class="pill">' + (n ? n + (n === 1 ? t(' les') : t(' lessen')) : t('Volgt')) + '</span></a></li>';
     }).join('') + '</ul></section>' +
     '<section class="card stack"><h2>' + t('Dit heb je nodig') + '</h2><p>' + t('Een telefoon of computer voor de lessen, en een doos met onderdelen om echt te bouwen. De onderdelen voor het eerste hoofdstuk kosten ongeveer ') + euro(sum) + t(', zonder voeding en verzendkosten. Je gebruikt ze in alle volgende lessen opnieuw.') + '</p>' +
     '<p class="note">' + t('De eerste twee lessen en al het proberen op het scherm kun je doen zonder iets te kopen.') + '</p><div class="row"><a class="btn" href="#bestellen">' + t('Stel je bestellijst samen') + '</a></div></section>' +
@@ -37,15 +37,16 @@ export function renderHome(): void {
 export function renderLearn(): void {
   const next = nextLesson(), done = doneCount(), all = C.lessons.length;
   view.innerHTML =
-    '<section class="stack"><h1>' + t('Het leerpad') + '</h1><p class="lead">' + t('Vijf hoofdstukken, van je eerste lampje tot een computer. Volg ze op volgorde: elke les bouwt voort op de vorige.') + '</p>' +
+    '<section class="stack"><h1>' + t('Het leerpad') + '</h1><p class="lead">' + t('Zes hoofdstukken, van je eerste lampje tot een computer. Volg ze op volgorde: elke les bouwt voort op de vorige.') + '</p>' +
     '<div class="card stack"><p class="total"><span>' + done + t(' van ') + all + t(' lessen klaar') + '</span><a href="#voortgang">' + t('Mijn voortgang') + '</a></p><div class="bar"><i style="width:' + (done / all) * 100 + '%"></i></div>' +
     '<div class="row"><a class="btn primary" href="#les-' + next.id + '">' + (done ? t('Ga verder: ') : t('Begin: ')) + next.title + '</a></div></div></section>' +
     '<section class="stack">' + C.chapters.map((ch) => {
       const ls = chapterLessons(ch.id), n = ls.filter((l) => store.done[l.slug]).length;
       const head = icon(ch.icon) + '<span><b>' + ch.title + '</b><small>' + ch.sub + '</small></span>';
-      if (ch.soon) return '<div class="chapter soon"><div class="chead">' + head + '<span class="pill">' + t('Volgt') + '</span></div><ul class="shadow">' + ch.soon.map((x) => '<li>' + x + '</li>').join('') + '</ul></div>';
+      if (!ls.length) return '<div class="chapter soon"><div class="chead">' + head + '<span class="pill">' + t('Volgt') + '</span></div><ul class="shadow">' + (ch.soon ?? []).map((x) => '<li>' + x + '</li>').join('') + '</ul></div>';
       return '<details class="chapter"' + (ch.id === next.chapter ? ' open' : '') + '><summary class="chead">' + head + '<span class="pill' + (n === ls.length ? ' ok' : '') + '">' + n + t(' van ') + ls.length + '</span></summary><ol class="path">' +
         ls.map((l) => '<li><a href="#les-' + l.id + '" class="' + (store.done[l.slug] ? 'done' : '') + '"><span class="n">' + (store.done[l.slug] ? '✓' : l.id) + '</span><span><b>' + l.title + '</b><small>' + l.goal + '</small><small>' + (l.steps.length && !l.tour ? t('Bouwen') : t('Op je scherm')) + t(' · ongeveer ') + l.minutes + t(' minuten') + '</small></span></a></li>').join('') +
+        (ch.soon ?? []).map((x) => '<li class="later"><span class="n">…</span><span><b>' + x + '</b><small>' + t('Volgt') + '</small></span></li>').join('') +
         '</ol></details>';
     }).join('') + '</section>';
 }
@@ -57,7 +58,7 @@ export function renderProgress(): void {
   view.innerHTML =
     '<section class="stack"><h1>' + t('Mijn voortgang') + '</h1><p class="lead">' + t('Wat je gedaan hebt staat alleen op dit toestel. Er is geen account en er gaat niets naar een server.') + '</p></section>' +
     '<section class="card stack"><p class="total"><span>' + done.length + t(' van ') + C.lessons.length + t(' lessen klaar') + '</span></p><div class="bar"><i style="width:' + (done.length / C.lessons.length) * 100 + '%"></i></div>' +
-    '<ul class="plain">' + C.chapters.filter((c) => !c.soon).map((ch) => { const ls = chapterLessons(ch.id); return '<li>' + ch.title + ': ' + ls.filter((l) => store.done[l.slug]).length + t(' van ') + ls.length + '</li>'; }).join('') + '</ul>' +
+    '<ul class="plain">' + C.chapters.filter((c) => chapterLessons(c.id).length).map((ch) => { const ls = chapterLessons(ch.id); return '<li>' + ch.title + ': ' + ls.filter((l) => store.done[l.slug]).length + t(' van ') + ls.length + '</li>'; }).join('') + '</ul>' +
     '<div class="row"><a class="btn primary" href="#les-' + nextLesson().id + '">' + (done.length ? t('Ga verder: ') : t('Begin: ')) + nextLesson().title + '</a></div></section>' +
     '<section class="card stack"><h2>' + t('Dit heb je gedaan') + '</h2>' + (done.length ? '<ul class="plain">' + done.map((l) => '<li><a href="#les-' + l.id + '">' + l.title + '</a></li>').join('') + '</ul>' : '<p class="note">' + t('Nog niets. Na je eerste les staat hier wat je gemaakt hebt.') + '</p>') + '</section>' +
     '<section class="card stack"><h2>' + t('Woorden die je kent') + '</h2>' + (words.length ? '<div class="row">' + words.map((w) => '<button class="term" type="button" data-term="' + w + '">' + C.glossary[w].t + '</button>').join('') + '</div>' : '<p class="note">' + t('Na elke les komen hier de woorden bij die je geleerd hebt.') + '</p>') + '</section>' +

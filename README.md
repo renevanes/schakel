@@ -4,14 +4,15 @@ Een leerplatform waarmee je zelf een computer leert bouwen: van één lampje tot
 
 **Live:** https://renevanes.github.io/schakel/
 
-**Status: bèta (0.x).** Vijftien lessen werken. De schakelingen zijn doorgerekend door automatische tests, maar nog niet allemaal met echte onderdelen gebouwd. Versie 1.0 komt als dat gedaan is.
+**Status: bèta (0.x).** Zeventien lessen werken. De schakelingen zijn doorgerekend door automatische tests, maar nog niet allemaal met echte onderdelen gebouwd. Versie 1.0 komt als dat gedaan is.
 
 ## Wat erin zit
 
 - **Een startpagina met uitleg**: wat Schakel is, hoe een les werkt, wat je maakt en wat je nodig hebt.
-- **Vijftien lessen in vijf hoofdstukken**: Voor je begint, Licht, Slimme schakelingen, Rekenmachine en Geheugen. Je leert eerst je spullen en het prikbord kennen. Daarna maak je onder meer een seinlamp, een nachtlampje, een alarm, een geheim slot, een rekenmachine die optelt tot 30, een tikker en een geheugenvakje.
+- **Zeventien lessen in zes hoofdstukken**: Voor je begint, Licht, Slimme schakelingen, Rekenmachine, Geheugen en Computer. Je leert eerst je spullen en het prikbord kennen. Daarna maak je onder meer een seinlamp, een nachtlampje, een alarm, een geheim slot, een rekenmachine die optelt tot 30, een tikker, een geheugenvakje, een register voor een heel getal en een rekenmachine die ook aftrekt.
 - **Uitleg bij alles**: elke les begint met wat je maakt, wat er gaat gebeuren, het bouwplan en wat je leert. Elke bouwstap zegt waarom hij nodig is en wat er gebeurt als je hem weglaat.
 - **Elke les in zeven korte fasen**: doel, proberen op het scherm, voorspellen, bouwen, testen, snappen, verder. Het vakwoord komt pas na het snappen.
+- **Tekeningen van de echte onderdelen**, zodat je ze herkent: in de les Je spullen, in de bestellijst en bij Leg dit klaar.
 - **Een draaibaar prikbord in 3D.** Per bouwstap licht het nieuwe onderdeel op, de gaatjes zijn gemarkeerd en de rest van het bord is vervaagd. Bewegende lichtjes laten zien hoe de stroom loopt.
 - **Bestellen**: kies één of meer lessen en krijg één bestellijst met aantallen, prijzen en links per winkel, om te kopiëren en te delen.
 - **Mijn voortgang**: wat je gedaan hebt en welke woorden je kent, alleen op je eigen toestel. Met een overzetcode neem je het mee naar een ander toestel. Geen accounts, geen server.
@@ -76,7 +77,7 @@ De tests controleren ook zichzelf: een verkeerd gestoken draadje, een chip zonde
 
 - De lessen zijn niet fysiek nagebouwd. Dat is de eerste stap vóór een publieke versie; de bouwtest in de app is daarvoor gemaakt.
 - Van de tikker en het nachtlampje is alleen de bedrading gecontroleerd. Het tempo en de lichtgevoeligheid zijn berekend, niet gemeten.
-- Ongebruikte ingangen van chips vastzetten staat alleen als tip in de verdieping, nog niet in de bouwstappen.
+- Hoofdstuk Computer mist nog de les Jouw eerste programma. Die past niet zonder meer op een bord van 30 rijen en vraagt een eigen ontwerp.
 - De drukknop heeft nog geen gecontroleerde bestellink en de voeding nog geen prijs.
 - Er zijn nog geen dozen te koop; bestellen gaat per onderdeel. De winkels hebben geen link die een heel mandje vult, dus de bestellijst opent elk onderdeel apart.
 - De Engelse versie is een vertaling die niet door een moedertaalspreker is nagelezen. De winkels in de bestellijst zijn Nederlands, en de wijzigingsregels ook.

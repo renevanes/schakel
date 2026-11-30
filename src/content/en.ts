@@ -76,6 +76,8 @@ const glossary: Record<string, [string, string | null, string | null, string, st
   binair: ['Binary', null, null, 'Counting with only 0 and 1. Each light is worth twice as much as the light next to it.', 'The base-two number system. The places are worth 1, 2, 4, 8, 16 instead of 1, 10, 100.'],
   carry: ['Carry', 'carrying', null, 'If a sum does not fit in one light, you pass one on to the left. Just like with 7 + 5.', 'The carry bit. For 1 + 1 the sum is 0 and the carry is 1: together binary 10, which is two.'],
   halfadder: ['Half adder', null, null, 'A circuit that adds two bits.', 'Consists of one XOR (the sum) and one AND (the carry). A full adder can also take in a carry from the right.'],
+  register: ['Register', 'row of boxes', null, 'A row of memory boxes that store one number together.', 'All flip-flops in a register share the same clock, so they look at the same moment. A 4-bit register stores 0 to 15. A processor has a handful of them.'],
+  alu: ['ALU', 'calculating block', null, 'The part of a computer that calculates: adding, subtracting and comparing.', 'Arithmetic Logic Unit. A control signal chooses the operation. It subtracts with the same adder: flip all bits of B and add 1. That is called two\'s complement.'],
   datasheet: ['Datasheet', null, null, 'The manual of a part, written by the factory.', 'Contains the pinout and the maximum voltage and current. Search for the type number plus the word datasheet.'],
 };
 
@@ -86,7 +88,7 @@ const chapters: Record<number, [string, string, string[]?]> = {
   2: ['Smart circuits', 'Circuits that answer a question'],
   3: ['Calculator', 'Counting and adding with lights'],
   4: ['Memory', 'Lights that remember and a ticker that runs by itself'],
-  5: ['Computer', 'Everything together, with your first program', ['Storing a whole number', 'The calculator that also subtracts', 'Your first program']],
+  5: ['Computer', 'Storing a number, subtracting and soon your first program', ['Your first program']],
 };
 
 function need<T>(value: T | undefined, what: string): T {
