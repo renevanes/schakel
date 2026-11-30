@@ -2,6 +2,7 @@
 import changelog from '../changelog.json';
 import { en } from './content/en';
 import { nl } from './content/nl';
+import { thumb } from './art';
 import type { Lesson } from './content/types';
 import { decode, encode } from './transfer';
 import { lang, t } from './i18n';
@@ -54,10 +55,10 @@ export const icon = (name: string): string => '<svg class="icon" viewBox="0 0 40
 
 export function partRow(id: string, n: number, withCheck = false): string {
   const p = C.parts[id];
-  const name = '<span><b>' + (n > 1 ? n + ' × ' : '') + p.name + '</b><small>' + p.spec + '. ' + p.what + (p.note ? ' ' + p.note : '') + '</small></span>';
-  return '<li>' + (withCheck ? '<label><input type="checkbox" id="have-' + id + '" data-have="' + id + '"' + (store.have[id] ? ' checked' : '') + '>' + name + '</label>' : name) +
+  const name = thumb(id) + '<span><b>' + (n > 1 ? n + ' × ' : '') + p.name + '</b><small>' + p.spec + '</small></span>';
+  return '<li>' + (withCheck ? '<label><input type="checkbox" id="have-' + id + '" data-have="' + id + '"' + (store.have[id] ? ' checked' : '') + '>' + name + '</label>' : '<span class="pn">' + name + '</span>') +
     '<span class="price">' + (p.price === null ? t('zie winkel') : euro(p.price * n)) + '</span>' +
-    (p.url ? '<a class="buy" href="' + p.url + '" target="_blank" rel="noopener">' + t('Open bij ') + p.shop + '</a>' : '') + '</li>';
+    '<small class="what">' + p.what + (p.note ? ' ' + p.note : '') + '</small>' + (p.url ? '<a class="buy" href="' + p.url + '" target="_blank" rel="noopener">' + t('Open bij ') + p.shop + '</a>' : '') + '</li>';
 }
 
 /* ---------- Overzetcode: voortgang meenemen naar een ander toestel, zonder account ---------- */

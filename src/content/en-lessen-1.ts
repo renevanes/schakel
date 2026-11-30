@@ -14,6 +14,14 @@ export const BLOCK_POWER: [string, string] = [
   'A block only works with its own power: plus on the top right leg, minus on the bottom left leg. The wire at the bottom also brings plus to the right side of the board.',
   'Without power the block gives no answer and the light stays off.',
 ];
+export const LOOSE: [string, string] = [
+  'The block has more gatekeepers that you are not using. Their inputs must not dangle loose. That is why you fix them at minus or plus.',
+  'An input that is not connected to anything picks up noise. The block can then get warm, use more current or make the light flicker.',
+];
+export const LOOSE_BOX: [string, string] = [
+  'The block has a second box that you are not using. Its inputs must not dangle loose. That is why you fix them at plus.',
+  LOOSE[1],
+];
 const HELP_BUTTON: Pair = [
   'Does the button sit across the center gap, with two legs on the left and two on the right?',
   'Pull the button out, give it a quarter turn and press it in again. It only fits properly one way.',
@@ -270,6 +278,7 @@ export const lessons1: Record<string, LessonText> = {
       ['Two [[10k brakes|r10k|resistors]] keep the buttons calm: from <b>a4</b> to the <b>minus row</b> and from <b>a8</b> to the <b>minus row</b>.', 'These brakes (resistors) hold a button that is not pressed calmly at minus: a clear no.', 'Without these brakes an unpressed button is not connected to anything. The block then sees yes one moment and no the next, and the light acts strangely.'],
       ['Bring the buttons to the block: a wire from <b>c4</b> to <b>c10</b> and from <b>d8</b> to <b>d11</b>.', 'These wires bring the answer of each button to an input of the first gatekeeper: leg 1 and leg 2.', 'Without these wires the gatekeeper hears nothing from the buttons.'],
       ['The answer comes out of leg 3. [[1k brake|r1k]] from <b>b12</b> to <b>b19</b>. The light goes with the <b>long leg in a19</b>, short leg in the <b>minus row</b>.', 'The gatekeeper gives its answer on leg 3. The light (LED) shows it. The brake (resistor) protects the light and the block.', 'Without a brake the light asks for more current than the block is allowed to give.'],
+      ['Fix the legs you are not using. Short wires from <b>a13</b> and <b>a14</b> to the <b>minus row</b>, and from <b>j11</b>, <b>j12</b>, <b>j14</b> and <b>j15</b> to the <b>plus row</b> on the right.', ...LOOSE],
       POWER,
     ],
     inputs: { A: ['Button A'], B: ['Button B'] },
@@ -283,7 +292,7 @@ export const lessons1: Record<string, LessonText> = {
     deeper: [
       ['Counting legs', 'Lay the block with the notch away from you. Leg 1 is at the top left. Count down to 7, cross over and count up on the other side to 14. Leg 14 is plus, leg 7 is minus. That is true for almost every block in this series.'],
       ['The truth table', 'A released and B released gives no. Only A gives no. Only B gives no. A and B together gives yes. A little list of all the possibilities like this is called a truth table.'],
-      ['For the real builder', 'Connect the inputs of the three gates you are not using (pins 4, 5, 9, 10, 12 and 13) to minus. Put a 100 nF capacitor between pin 14 and pin 7. That prevents vague glitches once you use more chips.'],
+      ['For the real builder', 'Put a 100 nF capacitor between pin 14 and pin 7, as close to the block as you can. That prevents vague glitches once you use more chips.'],
       ['Why 1 kΩ for the LED?', 'A 74HC output is made for about 5 milliamps. With 1 kΩ, (5 − 2) ÷ 1000 = 3 milliamps runs: enough to see the LED, safe for the chip.'],
     ],
   },

@@ -11,6 +11,7 @@ import './styles.css';
 import { allParts, num, type Led, type Leds, type State } from './core';
 import type { Lesson } from './content/types';
 import type { Stage } from './stage';
+import { figure, thumb } from './art';
 import { renderBuildTest } from './bouwtest';
 import { boardExplorer, renderAbout, renderHome, renderLearn, renderMore, renderNews, renderOrder, renderProgress } from './pages';
 import { $, C, LED_CSS, install, lessonById, partRow, rich, save, store, view } from './shared';
@@ -47,7 +48,7 @@ function renderLesson(id: number): void {
   /* Een rondleiding laat onderdelen zien op het bord, zonder proberen en testen. */
   const tour = !!L.tour, built = L.steps.length > 0, last = L.steps.length - 1, next = lessonById(id + 1);
   const phases: Phase[] = tour ? ['doel', 'bouw', 'voorspel', 'snap', 'verder'] : built ? ['doel', 'probeer', 'voorspel', 'bouw', 'test', 'snap', 'verder'] : ['doel', 'probeer', 'voorspel', 'snap', 'verder'];
-  const partNames = '<ul class="plain">' + L.parts.map(([p, n]) => '<li>' + (n > 1 ? n + ' × ' : '') + C.parts[p].name + '</li>').join('') + '</ul>';
+  const partNames = '<ul class="kit">' + L.parts.map(([p, n]) => '<li>' + thumb(p) + '<span>' + (n > 1 ? n + ' × ' : '') + C.parts[p].name + '</span></li>').join('') + '</ul>';
   let ph = 0, step = 0, st: State = {}, predicted: number | null = null, helpAt = -1, helpFix = false;
   /* De lampjes volgen uit de stand van nu en, bij schakelingen met geheugen, uit die van vlak daarvoor. */
   let leds: Leds = L.logic(st, {}, st);
@@ -82,7 +83,7 @@ function renderLesson(id: number): void {
         return (step === 0 && !tour ? '<details class="card plan"><summary>' + t('Het bouwplan') + '</summary><ol class="plain">' + L.intro.plan.map((x) => '<li>' + x + '</li>').join('') + '</ol></details><details class="card plan"><summary>' + t('Leg dit klaar') + '</summary>' + partNames + '</details>' : '') +
           '<div class="card step"><div class="count"><span>' + (tour ? t('Onderdeel ') : t('Stap ')) + (step + 1) + t(' van ') + L.steps.length + '</span><span class="dots">' + L.steps.map((_, i) => '<i class="' + (i <= step ? 'on' : '') + '"></i>').join('') + '</span></div>' +
           '<p>' + rich(s.text) + '</p>' +
-          (tour ? '<p class="why"><b>' + t('Waar is het voor?') + '</b> ' + s.why + '</p><p class="why"><b>' + t('Goed om te weten:') + '</b> ' + s.without + '</p>'
+          (tour ? figure(s.add[0]?.t, s.add[0]?.t === 'chip' ? s.add[0].type : undefined) + '<p class="why"><b>' + t('Waar is het voor?') + '</b> ' + s.why + '</p><p class="why"><b>' + t('Goed om te weten:') + '</b> ' + s.without + '</p>'
             : '<p class="why"><b>' + t('Waarom?') + '</b> ' + s.why + '</p><details class="more"><summary>' + t('En als je dit weglaat?') + '</summary><p>' + s.without + '</p></details>') +
           '<div class="row" style="margin-top:12px"><button class="btn" type="button" data-step="-1">' + (step === 0 ? t('Terug') : t('Vorige')) + '</button><button class="btn primary" type="button" data-step="1">' + (step === last ? (tour ? t('Verder') : t('Klaar met bouwen')) : tour ? t('Volgende') : t('Volgende stap')) + '</button></div></div>' +
           (tour ? '' : '<p class="note">' + t('Nog geen onderdelen? Kijk gerust mee. Bij ') + '<a href="#bestellen">' + t('Bestellen') + '</a>' + t(' stel je je lijst samen.') + '</p>');

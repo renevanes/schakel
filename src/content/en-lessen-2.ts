@@ -1,7 +1,7 @@
 /** Engelse tekst van de lessen in Slimme schakelingen (vervolg), Rekenmachine en Geheugen. De schakelingen staan in nl.ts. */
 import { num } from '../core';
 import type { LessonText, Pair } from './en';
-import { BLOCK_POWER, HELP_POWER, POWER } from './en-lessen-1';
+import { BLOCK_POWER, HELP_POWER, LOOSE, LOOSE_BOX, POWER } from './en-lessen-1';
 
 const bit = (v: boolean | undefined): number => (v ? 1 : 0);
 const HELP_BLOCK_10: Pair = ['Does the block have power: a wire to j10 from plus, and from a16 to minus?', 'Connect the missing wires. Also check the wire that connects the two plus rows at the bottom.'];
@@ -27,6 +27,7 @@ export const lessons2: Record<string, LessonText> = {
       ['Give the block power. At the bottom, connect the two <b>plus rows</b>. A wire from plus on the right to <b>j3</b> and from <b>a9</b> to the <b>minus row</b>.', ...BLOCK_POWER],
       ['The switch downstairs is a wire in <b>a3</b>, the one upstairs a wire in <b>a4</b>. The other end goes in the <b>minus row</b> or the <b>plus row</b>.', 'Each wire is a switch with two positions: in the minus row is off, in the plus row is on.', 'A wire that dangles loose gives no clear yes or no. The lamp then switches on and off at random.'],
       ['[[1k brake|r1k]] from <b>b5</b> to <b>b10</b>. The light goes with the long leg in <b>a10</b> and the short one in the <b>minus row</b>.', 'The lamp (LED) on the output, with a brake (resistor) that protects the lamp and the block.', 'Without a brake the lamp asks for more current than the block is allowed to give.'],
+      ['Fix the legs you are not using. Short wires from <b>a6</b> and <b>a7</b> to the <b>minus row</b>, and from <b>j4</b>, <b>j5</b>, <b>j7</b> and <b>j8</b> to the <b>plus row</b> on the right.', ...LOOSE],
       POWER,
     ],
     inputs: { A: ['Downstairs'], B: ['Upstairs'] },
@@ -86,6 +87,7 @@ export const lessons2: Record<string, LessonText> = {
       ['Pass A and B on to the second block: a wire from <b>d3</b> to <b>d13</b> and from <b>c4</b> to <b>c14</b>.', 'Both blocks have to see the same A and B. These wires pass them on to the bottom block.', 'Without these wires the bottom block does not know what A and B are, and the light of 2 is wrong.'],
       ['Light of 1: [[1k brake|r1k]] from <b>b5</b> to <b>b10</b>, light with the long leg in <b>a10</b> and the short one in the <b>minus row</b>.', 'This light (LED) shows the answer of the top block. It is worth one.', 'Without this light you do not see the answer 1.'],
       ['Light of 2: [[1k brake|r1k]] from <b>b15</b> to <b>b21</b>, light with the long leg in <b>a21</b> and the short one in the <b>minus row</b>.', 'This light shows the answer of the bottom block. It is worth two, and it is on when the sum no longer fits in the first light.', 'Without this light 1 + 1 seems to be zero.'],
+      ['Fix the legs you are not using. Short wires from <b>a6</b>, <b>a7</b>, <b>a16</b> and <b>a17</b> to the <b>minus row</b>, and from <b>j4</b>, <b>j5</b>, <b>j7</b>, <b>j8</b>, <b>j14</b>, <b>j15</b>, <b>j17</b> and <b>j18</b> to the <b>plus row</b> on the right.', ...LOOSE],
       POWER,
     ],
     say: (s) => bit(s.A) + ' + ' + bit(s.B) + ' = ' + (bit(s.A) + bit(s.B)),
@@ -158,6 +160,7 @@ export const lessons2: Record<string, LessonText> = {
       ['Bring the buttons to the block: a wire from <b>b4</b> to <b>b10</b> and from <b>d8</b> to <b>d14</b>.', 'These wires bring ON to the first gatekeeper and OFF to the second.', 'Without these wires the block hears nothing from the buttons.'],
       ['Now the secret: the two gatekeepers listen to each other. A wire from <b>a12</b> to <b>a13</b> and from <b>c15</b> to <b>c11</b>.', 'This is the secret of memory. The answer of one gatekeeper goes to the input of the other, and the other way round. That is how they hold each other in place.', 'Without these crossing wires the gatekeepers do not listen to each other. The light then remembers nothing and acts unpredictably.'],
       ['[[1k brake|r1k]] from <b>b12</b> to <b>b19</b>. The light goes with the long leg in <b>a19</b> and the short one in the <b>minus row</b>.', 'The light (LED) shows what the memory remembers. The brake (resistor) protects the light and the block.', 'Without a light the memory still remembers, but you cannot see it.'],
+      ['Fix the legs you are not using. Short wires from <b>j11</b>, <b>j12</b>, <b>j14</b> and <b>j15</b> to the <b>plus row</b> on the right.', ...LOOSE],
       POWER,
     ],
     inputs: { A: ['ON'], B: ['OFF'] },
@@ -235,6 +238,7 @@ export const lessons2: Record<string, LessonText> = {
       ['The wire in <b>a11</b> is your choice. The other end goes in the <b>minus row</b> for a 0, or in the <b>plus row</b> for a 1.', 'This wire is your choice: what you want to store.', 'A wire that dangles loose gives a random choice.'],
       ['Put the SAVE button in <b>e2, f2, e4, f4</b>. A wire from <b>plus</b> on the right to <b>j2</b>. [[10k brake|r10k]] from <b>a4</b> to the <b>minus row</b>. A wire from <b>c4</b> to <b>c12</b>.', 'The SAVE button (switch) gives the box the signal to look. The brake (resistor) holds the button at minus when it is not pressed.', 'Without the brake the box also gets signals when you are not pressing, and it stores at random moments.'],
       ['[[1k brake|r1k]] from <b>b14</b> to <b>b20</b>. The light goes with the long leg in <b>a20</b> and the short one in the <b>minus row</b>.', 'The light (LED) shows what is in the box. The brake (resistor) protects the light and the block.', 'Without a light the box still stores, but you cannot see it.'],
+      ['Fix the legs you are not using. Short wires from <b>j11</b>, <b>j12</b>, <b>j13</b> and <b>j14</b> to the <b>plus row</b> on the right.', ...LOOSE_BOX],
       POWER,
     ],
     inputs: { D: ['Choice'], S: ['SAVE'] },
@@ -249,7 +253,7 @@ export const lessons2: Record<string, LessonText> = {
       ['Boxes side by side', 'This block holds two boxes; you use one. A row of boxes that store a number together is called a register. The memory of your phone consists of billions of boxes.'],
       ['On the edge', 'The box takes over D on the rising edge of the clock: the change from 0 to 1. If you connect the ticker from the previous lesson to pin 3 instead of the button, the box stores again at every tick.'],
       ['Pinout of the 74HC74', 'Left side from top to bottom: 1 clear, 2 D, 3 clock, 4 set, 5 Q, 6 Q inverted, 7 minus. The second box is on the right, with plus on pin 14. Clear and set respond to a 0; that is why they are fixed at plus here.'],
-      ['For the real builder', 'A push button bounces: it makes contact several times within a few milliseconds. Here that is harmless, because the box then stores the same choice a few times. Connect the inputs of the second box (pins 10 to 13) to plus.'],
+      ['For the real builder', 'A push button bounces: it makes contact several times within a few milliseconds. Here that is harmless, because the box then stores the same choice a few times.'],
     ],
   },
 };

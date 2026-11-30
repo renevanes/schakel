@@ -11,6 +11,14 @@ const VOEDING: [string, string] = [
   'De voeding duwt de stroom rond. Hij gaat er als laatste op, zodat je nooit bouwt aan een schakeling die al aan staat.',
   'Zonder voeding gebeurt er niets. Sluit je hem te vroeg aan, dan kan een verkeerd gestoken onderdeel meteen stukgaan.',
 ];
+const LOS: [string, string] = [
+  'In het blokje zitten nog poortwachters die je niet gebruikt. Hun ingangen mogen niet loshangen. Daarom zet je ze vast op min of plus.',
+  'Een ingang die nergens aan vastzit vangt storing op. Het blokje kan dan warm worden, meer stroom gebruiken of het lampje laten flikkeren.',
+];
+const LOS_VAKJE: [string, string] = [
+  'In het blokje zit nog een tweede vakje dat je niet gebruikt. Zijn ingangen mogen niet loshangen. Daarom zet je ze vast op plus.',
+  'Een ingang die nergens aan vastzit vangt storing op. Het blokje kan dan warm worden, meer stroom gebruiken of het lampje laten flikkeren.',
+];
 const BLOKJE_STROOM: [string, string] = [
   'Een blokje werkt alleen met eigen stroom: plus op het pootje rechtsboven, min op het pootje linksonder. Het draadje onderaan brengt plus ook naar de rechterkant van het bord.',
   'Zonder stroom geeft het blokje geen antwoord en blijft het lampje uit.',
@@ -136,6 +144,7 @@ export const uitleg: Record<string, Uitleg> = {
       ['Deze stroomremmen (weerstanden) houden een knop die los is rustig op min: een duidelijk nee.', 'Zonder deze stroomremmen hangt een losse knop nergens aan vast. Het blokje ziet dan soms ja en soms nee, en het lampje doet vreemd.'],
       ['Deze draadjes brengen het antwoord van elke knop naar een ingang van de eerste poortwachter: pootje 1 en pootje 2.', 'Zonder deze draadjes hoort de poortwachter niets van de knoppen.'],
       ['Op pootje 3 geeft de poortwachter zijn antwoord. Het lampje (LED) laat dat zien. De stroomrem (weerstand) beschermt het lampje en het blokje.', 'Zonder stroomrem vraagt het lampje meer stroom dan het blokje mag leveren.'],
+      LOS,
       VOEDING,
     ],
   },
@@ -151,6 +160,7 @@ export const uitleg: Record<string, Uitleg> = {
       BLOKJE_STROOM,
       ['Elk draadje is een schakelaar met twee standen: in de min-rij is uit, in de plus-rij is aan.', 'Een draadje dat loshangt geeft geen duidelijk ja of nee. De lamp gaat dan willekeurig aan en uit.'],
       ['De lamp (LED) op de uitgang, met een stroomrem (weerstand) die lamp en blokje beschermt.', 'Zonder stroomrem vraagt de lamp meer stroom dan het blokje mag leveren.'],
+      LOS,
       VOEDING,
     ],
   },
@@ -177,6 +187,7 @@ export const uitleg: Record<string, Uitleg> = {
       ['Beide blokjes moeten dezelfde A en B zien. Deze draadjes geven ze door aan het onderste blokje.', 'Zonder deze draadjes weet het onderste blokje niet wat A en B zijn, en klopt het lampje van 2 niet.'],
       ['Dit lampje (LED) laat het antwoord van het bovenste blokje zien. Het is één waard.', 'Zonder dit lampje zie je de uitkomst 1 niet.'],
       ['Dit lampje laat het antwoord van het onderste blokje zien. Het is twee waard, en brandt als de som niet meer in het eerste lampje past.', 'Zonder dit lampje lijkt 1 + 1 nul te zijn.'],
+      LOS,
       VOEDING,
     ],
   },
@@ -212,6 +223,7 @@ export const uitleg: Record<string, Uitleg> = {
       ['Deze draadjes brengen AAN naar de eerste poortwachter en UIT naar de tweede.', 'Zonder deze draadjes hoort het blokje niets van de knoppen.'],
       ['Dit is het geheim van geheugen. Het antwoord van de ene poortwachter gaat naar de ingang van de andere, en andersom. Zo houden ze elkaar vast.', 'Zonder deze kruisdraadjes luisteren de poortwachters niet naar elkaar. Het lampje onthoudt dan niets en doet onvoorspelbaar.'],
       ['Het lampje (LED) laat zien wat het geheugen onthoudt. De stroomrem (weerstand) beschermt lampje en blokje.', 'Zonder lampje onthoudt het geheugen nog steeds, maar zie je het niet.'],
+      LOS,
       VOEDING,
     ],
   },
@@ -247,6 +259,7 @@ export const uitleg: Record<string, Uitleg> = {
       ['Dit draadje is je keuze: wat je wilt bewaren.', 'Een draadje dat loshangt geeft een willekeurige keuze.'],
       ['De knop (schakelaar) BEWAAR geeft het vakje het seintje om te kijken. De stroomrem (weerstand) houdt de knop in rust op min.', 'Zonder de stroomrem krijgt het vakje ook seintjes als je niet drukt, en bewaart het op willekeurige momenten.'],
       ['Het lampje (LED) laat zien wat er in het vakje zit. De stroomrem (weerstand) beschermt lampje en blokje.', 'Zonder lampje bewaart het vakje nog steeds, maar zie je het niet.'],
+      LOS_VAKJE,
       VOEDING,
     ],
   },

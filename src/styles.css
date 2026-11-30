@@ -207,3 +207,13 @@ textarea.search[id^="tn-"], #otext, #treport { font: inherit; word-break: normal
 .hole::after { content: ""; position: absolute; inset: 32%; border-radius: 50%; background: #3a3f46; }
 .hole.plus { background: #f3cdcd; } .hole.min { background: #cfdcf5; }
 .hole.on { background: var(--hl); box-shadow: 0 0 0 2px #7a5200 inset; }
+/* ---------- Echte onderdelen ---------- */
+.art { width: 52px; height: 39px; flex: none; }
+.real { margin: 12px 0 0; display: grid; grid-template-columns: 104px 1fr; gap: 12px; align-items: center; background: var(--bg); border-radius: 12px; padding: 10px 12px; }
+.real .art { width: 104px; height: 78px; }
+.real figcaption { font-size: 15px; color: var(--muted); }
+.real figcaption b { display: block; color: var(--ink); }
+.kit { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 6px; }
+.kit li, .need .pn { display: flex; align-items: center; gap: 10px; }
+.need label { align-items: center; }
+.need .what { grid-column: 1 / -1; }

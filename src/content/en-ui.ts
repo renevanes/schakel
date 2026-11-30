@@ -1,5 +1,16 @@
 /** Engelse schermteksten. De sleutel is de Nederlandse brontekst uit de code; zie src/i18n.ts. */
 export const ui: Record<string, string> = {
+  'Een rode en een blauwe lijn langs de rand, en een gleuf in het midden.': "A red and a blue line along the edge, and a gap down the middle.",
+  'Een pinnetje aan elke kant. De kleur maakt niet uit.': "A pin at each end. The color does not matter.",
+  'De lange poot is plus. Het kapje heeft één platte kant: daar zit min.': "The long leg is plus. The cap has one flat edge: that is the minus side.",
+  'Een staafje met gekleurde ringen. De waarde staat ook op het papieren strookje.': "A small rod with colored rings. The value is also on the paper strip.",
+  'Een vierkant blokje met een ronde knop en vier pootjes.': "A small square block with a round button and four legs.",
+  'Een zwart dopje met één platte kant. Daar staat BC547 op.': "A black cap with one flat side. It says BC547 there.",
+  'Een zwart blokje met een inkeping aan één kant en de naam bovenop.': "A black block with a notch at one end and its name on top.",
+  'Een rond busje. De lichte streep en de korte poot zijn de min-kant.': "A small round can. The light stripe and the short leg are the minus side.",
+  'Een plat schijfje met een kronkellijn erop.': "A flat disc with a wavy line on it.",
+  'Een plaatje met een USB-aansluiting, of een houder met drie batterijen.': "A small board with a USB socket, or a holder with three batteries.",
+  'Zo herken je het echte onderdeel': "How to recognize the real part",
   'lampje aan': "light on",
   'lampje uit': "light off",
   'lampje ': "light ",
