@@ -1,5 +1,13 @@
 [
   {
+    "version": "0.3",
+    "date": "2026-11-30",
+    "changes": [
+      "Schakel is er nu ook in het Engels: alle vijftien lessen, de begrippen, de onderdelen en alle schermen. Je wisselt met de knop EN of NL bovenaan, of bij Meer.",
+      "De taal volgt de taal van je toestel. Je keuze wordt onthouden, en je voortgang blijft gelijk in beide talen."
+    ]
+  },
+  {
     "version": "0.2",
     "date": "2026-11-30",
     "changes": [
