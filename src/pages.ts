@@ -41,6 +41,7 @@ export function renderLearn(selected?: number): void {
     '<section class="stack"><h1>' + t('Het leerpad') + '</h1><p class="lead">' + t('Van je eerste lampje tot een computer. Volg de hoofdstukken op volgorde: elke les bouwt voort op de vorige. Eigen chips is een extra route voor wie wil weten wat er in een blokje zit.') + '</p>' +
     '<div class="card stack"><p class="total"><span>' + done + t(' van ') + all + t(' lessen klaar') + '</span><a href="#voortgang">' + t('Mijn voortgang') + '</a></p><div class="bar"><i style="width:' + (done / all) * 100 + '%"></i></div>' +
     '<div class="row"><a class="btn primary" href="#les-' + next.id + '">' + (done ? t('Ga verder: ') : t('Begin: ')) + next.title + '</a></div></div></section>' +
+    '<section class="card stack"><h2>' + t('Proefbord') + '</h2><p>' + t('Bouw zelf een schakeling op je scherm, met opdrachten. Schakel rekent meteen na of het werkt.') + '</p><div class="row"><a class="btn" href="#proefbord">' + t('Open het proefbord') + '</a></div></section>' +
     '<section class="stack">' + C.chapters.map((ch) => {
       const ls = chapterLessons(ch.id), n = ls.filter((l) => store.done[l.slug]).length;
       const head = icon(ch.icon) + '<span><b>' + ch.title + '</b><small>' + ch.sub + '</small></span>';
@@ -139,6 +140,7 @@ export function renderOrder(): void {
 export function renderMore(): void {
   const item = (href: string, title: string, sub: string) => '<li><a href="' + href + '"><span><b>' + title + '</b><small>' + sub + '</small></span></a></li>';
   view.innerHTML = '<section class="stack"><h1>' + t('Meer') + '</h1><ul class="tiles">' +
+    item('#proefbord', t('Proefbord'), t('Bouw zelf een schakeling op je scherm, met opdrachten')) +
     item('#voortgang', t('Mijn voortgang'), t('Wat je gedaan hebt, en meenemen naar een ander toestel')) +
     item('#nieuw', t('Wat is er nieuw'), t('Versie ') + VERSION + t(' en alle eerdere wijzigingen')) +
     item('#over', t('Over Schakel'), t('Voor wie het is, hoe lessen gecontroleerd worden en wat er met je gegevens gebeurt')) +

@@ -15,6 +15,7 @@ import type { Lesson } from './content/types';
 import type { Stage } from './stage';
 import { figure, thumb } from './art';
 import { renderBuildTest } from './bouwtest';
+import { renderProefbord } from './proefbord';
 import { boardExplorer, computerSim, renderAbout, renderHome, renderLearn, renderMore, renderNews, renderOrder, renderProgress } from './pages';
 import { $, C, LED_CSS, install, lessonById, partRow, rich, save, store, view } from './shared';
 import { lang, setLang, t } from './i18n';
@@ -242,6 +243,7 @@ document.addEventListener('keydown', (e) => { if (e.key === 'Escape') sheet.clas
 const PAGES: Record<string, { tab: string; render: () => void; sub?: boolean }> = {
   start: { tab: 'start', render: renderHome },
   leren: { tab: 'leren', render: renderLearn },
+  proefbord: { tab: 'leren', render: renderProefbord },
   bestellen: { tab: 'bestellen', render: renderOrder },
   onderdelen: { tab: 'bestellen', render: renderOrder },
   begrippen: { tab: 'begrippen', render: renderGlossary },

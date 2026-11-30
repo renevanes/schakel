@@ -140,3 +140,13 @@ describe('de startdozen', () => {
     for (const b of boxes) expect(b.items.length).toBeGreaterThan(0);
   });
 });
+
+describe('het proefbord', () => {
+  it('rekent een zelfgebouwd lampje met knop na, met dezelfde simulatie als de lessen', async () => {
+    const { proefbordCircuit } = await import('../src/proefbord-core');
+    const { BTN, LED, R, W, settle } = await import('../src/core');
+    const c = proefbordCircuit([W('L+:3', 'a3'), BTN(3, 'K1'), R('b5', 'b9', 220), LED('a9', 'L-:9', 'red', 'D1')]);
+    expect(settle(c, {}).leds.D1).toBe(0);
+    expect(settle(c, { K1: true }).leds.D1).toBe(1);
+  });
+});

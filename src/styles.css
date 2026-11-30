@@ -254,3 +254,11 @@ textarea.search[id^="tn-"], #otext, #treport { font: inherit; word-break: normal
 .kit-card > span:first-child { flex: 1; }
 .kit-card small { display: block; color: var(--muted); font-size: 14px; }
 .need .also a { font-weight: 700; }
+/* ---------- Proefbord ---------- */
+.pb { width: 100%; max-width: 480px; align-self: center; touch-action: manipulation; color: #6a7078; user-select: none; }
+.pb .ph { fill: #3a3f46; }
+.pb .ph.sel { fill: var(--hl); r: 5; }
+.tools { display: flex; flex-wrap: wrap; gap: 6px; }
+.tools .chip { min-height: 40px; padding: 6px 12px; }
+.pb-notes { margin: 0; padding: 10px 12px 10px 30px; border-radius: 12px; background: var(--hl-soft); display: flex; flex-direction: column; gap: 6px; }
+.say.good { color: var(--ok); }
