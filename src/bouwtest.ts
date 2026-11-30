@@ -38,7 +38,7 @@ export function renderBuildTest(): void {
   view.innerHTML = '<section class="stack"><h1>' + t('Bouwtest') + '</h1><p class="lead">' + t('Voor testers: bouw elke les echt na en noteer wat er gebeurt. Wat je invult blijft op dit toestel bewaard.') + '</p><p class="total"><span>' + t('Getest') + '</span><span id="tcount"></span></p></section>' +
     lessons.map((L) => {
       const rec = log(L.slug);
-      return '<details class="card test" id="t-' + L.slug + '"><summary>' + t('Les ') + L.id + ' · ' + L.title + ' <span data-status="' + L.slug + '">' + status(L.slug) + '</span></summary>' +
+      return '<details class="card test" id="t-' + L.slug + '"><summary>' + t('Les ') + (C.lessons.indexOf(L) + 1) + ' · ' + L.title + ' <span data-status="' + L.slug + '">' + status(L.slug) + '</span></summary>' +
         '<h3>' + t('Leg klaar') + '</h3><ul class="plain">' + L.parts.map(([p, n]) => '<li>' + (n > 1 ? n + ' × ' : '') + C.parts[p].name + '</li>').join('') + '</ul>' +
         '<h3>' + t('Bouwstappen') + '</h3><ol class="checks">' + L.steps.map((s, i) => '<li><label><input type="checkbox" id="ts-' + L.slug + '-' + i + '" data-ts="' + L.slug + ':' + i + '"' + (rec.steps[i] ? ' checked' : '') + '><span class="tstep">' + rich(s.text) + '</span></label></li>').join('') + '</ol>' +
         '<h3>' + t('Dit hoort er te gebeuren') + '</h3><ol class="plain">' + expected(L).map((x) => '<li>' + x + '</li>').join('') + '</ol>' +
@@ -47,7 +47,7 @@ export function renderBuildTest(): void {
     }).join('') +
     '<section class="card stack"><h3>' + t('Verslag') + '</h3><p class="note">' + t('Kopieer het verslag en stuur het naar de maker.') + '</p><div class="row"><button class="btn primary" type="button" id="tcopy">' + t('Kopieer verslag') + '</button></div><p class="say" id="tmsg" aria-live="polite"></p><textarea class="search" id="treport" rows="8" readonly hidden></textarea></section>';
   const count = () => { $('#tcount').textContent = lessons.filter((l) => store.test[l.slug]?.result).length + t(' van ') + lessons.length + t(' lessen'); };
-  const report = () => t('Bouwtest Schakel\n') + lessons.map((L) => { const rec = log(L.slug); return t('Les ') + L.id + ' ' + L.title + ': ' + (rec.result === 'ok' ? t('werkt') : rec.result === 'nok' ? t('werkt niet') : t('niet getest')) + t(', stappen ') + L.steps.filter((_, i) => rec.steps[i]).length + '/' + L.steps.length + (rec.note ? '. Notitie: ' + rec.note : ''); }).join('\n');
+  const report = () => t('Bouwtest Schakel\n') + lessons.map((L) => { const rec = log(L.slug); return t('Les ') + (C.lessons.indexOf(L) + 1) + ' ' + L.title + ': ' + (rec.result === 'ok' ? t('werkt') : rec.result === 'nok' ? t('werkt niet') : t('niet getest')) + t(', stappen ') + L.steps.filter((_, i) => rec.steps[i]).length + '/' + L.steps.length + (rec.note ? '. Notitie: ' + rec.note : ''); }).join('\n');
   view.onchange = (e) => {
     const el = e.target as HTMLInputElement;
     if (el.dataset.ts) { const [slug, i] = el.dataset.ts.split(':'); log(slug).steps[+i] = el.checked; save(); }
@@ -69,3 +69,4 @@ export function renderBuildTest(): void {
   };
   count();
 }
+

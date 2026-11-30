@@ -1,3 +1,5 @@
+import { BoardPlan } from './board-plan';
+import { benchList } from './bench';
 /**
  * Schakel: de lessen, het woordenboek en de navigatie. De andere schermen staan in pages.ts.
  * Een les loopt in vaste fasen: doel, proberen, voorspellen, bouwen, testen, snappen, verder.
@@ -21,7 +23,7 @@ type Phase = 'doel' | 'probeer' | 'voorspel' | 'bouw' | 'test' | 'snap' | 'verde
 const PHASE_NAME: Record<Phase, string> = { doel: t('Doel'), probeer: t('Probeer'), voorspel: t('Voorspel'), bouw: t('Bouw'), test: t('Test'), snap: t('Snap'), verder: t('Verder') };
 
 /* ================= Les ================= */
-let stage: Stage | null = null;
+let stage: Stage | BoardPlan | null = null;
 let ticker = 0;
 
 /** Een cijferschermpje als plaatje. Elk streepje heeft data-led, zodat de tikker het kan bijwerken. */
@@ -52,9 +54,9 @@ function renderLesson(id: number): void {
   if (!found) return renderLearn();
   const L: Lesson = found;
   /* Een rondleiding laat onderdelen zien op het bord, zonder proberen en testen. */
-  const tour = !!L.tour, built = L.steps.length > 0, last = L.steps.length - 1, next = lessonById(id + 1);
+  const tour = !!L.tour, built = L.steps.length > 0, last = L.steps.length - 1, next = C.lessons[C.lessons.indexOf(L) + 1];
   const phases: Phase[] = tour ? ['doel', 'bouw', 'voorspel', 'snap', 'verder'] : built ? ['doel', 'probeer', 'voorspel', 'bouw', 'test', 'snap', 'verder'] : ['doel', 'probeer', 'voorspel', 'snap', 'verder'];
-  const partNames = '<ul class="kit">' + L.parts.map(([p, n]) => '<li>' + thumb(p) + '<span>' + (n > 1 ? n + ' × ' : '') + C.parts[p].name + '</span></li>').join('') + '</ul>';
+  const partNames = L.parts.length ? benchList(L) : "";
   let ph = 0, step = 0, st: State = {}, predicted: number | null = null, helpAt = -1, helpFix = false;
   /* De lampjes volgen uit de stand van nu en, bij schakelingen met geheugen, uit die van vlak daarvoor. */
   let leds: Leds = L.logic(st, {}, st);
@@ -71,11 +73,11 @@ function renderLesson(id: number): void {
   function body(phase: Phase, out: Leds): string {
     switch (phase) {
       case 'doel':
-        return '<div class="row pills"><span class="pill">' + t('Les ') + L.id + '</span>' + (L.own ? '<span class="pill own">' + t('Je bouwt hier zelf wat er in een chip zit') + '</span>' : '') + '<span class="pill">' + t('Ongeveer ') + L.minutes + t(' minuten') + '</span>' + (store.done[L.slug] ? '<span class="pill ok">' + t('Klaar') + '</span>' : '') + '</div>' +
+        return '<div class="row pills"><span class="pill">' + t('Les ') + (C.lessons.indexOf(L) + 1) + '</span>' + (L.own ? '<span class="pill own">' + t('Je bouwt hier zelf wat er in een chip zit') + '</span>' : '') + '<span class="pill">' + t('Ongeveer ') + L.minutes + t(' minuten') + '</span>' + (store.done[L.slug] ? '<span class="pill ok">' + t('Klaar') + '</span>' : '') + '</div>' +
           '<h1>' + L.title + '</h1><p class="lead">' + L.goal + '</p>' +
           '<div class="card intro"><h3>' + t('Wat je maakt') + '</h3><p>' + L.intro.what + '</p><h3>' + t('Wat er gaat gebeuren') + '</h3><p>' + L.intro.happens + '</p>' +
           '<h3>' + (built ? t('Zo bouwen we het') : t('Zo doen we het')) + '</h3><ol class="plain">' + L.intro.plan.map((x) => '<li>' + x + '</li>').join('') + '</ol><h3>' + t('Dit leer je') + '</h3><p>' + L.intro.learn + '</p></div>' +
-          (L.parts.length ? '<details class="card plan"><summary>' + t('Dit heb je nodig') + '</summary>' + partNames + '<div class="row" style="margin-top:10px"><button class="btn" type="button" data-order>' + t('Zet op mijn bestellijst') + '</button></div></details>' : '') +
+          (L.parts.length ? '<details class="card plan"><summary>' + t('Leg dit klaar') + '</summary>' + partNames + '<div class="row" style="margin-top:10px"><button class="btn" type="button" data-order>' + t('Zet op mijn bestellijst') + '</button></div></details>' : '') +
           '<p class="note">' + (tour ? t('Je bekijkt ') + L.steps.length + t(' onderdelen op het bord. Je hoeft nog niets te kopen.') : built ? t('Je probeert het eerst op het scherm. Daarna bouw je het in ') + L.steps.length + t(' stappen.') : t('Deze les doe je op het scherm. Je hebt geen onderdelen nodig.')) + '</p>' + nav(tour ? t('Begin') : t('Laat zien'), false);
       case 'probeer':
         return '<h2>' + t('Probeer het eerst') + '</h2><p>' + rich(L.tryText) + '</p>' + (L.play === 'bits' ? '<div class="card stack" id="bits"></div>' : L.play === 'board' ? '<div class="card stack" id="board"></div>' : L.play === 'computer' ? '<div class="card stack" id="computer"></div>' : '<div class="card stack">' + controls(L, st, out) + '</div>') + nav(t('Verder'));
@@ -111,7 +113,7 @@ function renderLesson(id: number): void {
         const chapter = C.chapters.find((c) => c.id === L.chapter)!, inChapter = C.lessons.filter((l) => l.chapter === L.chapter);
         return '<h2>' + t('Verder, als je wilt') + '</h2><p class="note">' + t('Je bent klaar met deze les. Alles hieronder is extra.') + '</p>' +
           (inChapter.every((l) => store.done[l.slug]) ? '<div class="card stack safe"><h3>' + t('Hoofdstuk ') + chapter.title + t(' is klaar') + '</h3><p>' + t('Je hebt alle ') + inChapter.length + t(' lessen van dit hoofdstuk gedaan. Bij ') + '<a href="#voortgang">' + t('Mijn voortgang') + '</a>' + t(' zie je wat je al kunt.') + '</p></div>' : '') +
-          '<div class="card stack"><h3>' + t('Uitdaging') + '</h3><p>' + L.challenge + '</p></div>' +
+          '<div class="card stack"><h3>' + t('Uitdaging') + '</h3><p>' + L.challenge + '</p>' + (L.slug === 'de-rekenmachine' ? '<details><summary>' + t('Controleer je antwoord') + '</summary><p>' + t('15 + 15 = 30. De lampjes 16, 8, 4 en 2 branden. Het lampje van 1 is uit. Met alle vijf aan zou je 31 lezen.') + '</p></details>' : '') + '</div>' +
           '<div class="card"><h3>' + t('Hoe werkt dit echt?') + '</h3>' + lvl(1) + '</div>' +
           (lvl(2) ? '<div class="card"><h3>' + t('Voor de echte bouwer') + '</h3>' + lvl(2) + '</div>' : '') +
           (L.parts.length ? '<div class="card"><h3>' + t('Dit heb je nodig') + '</h3><ul class="need">' + L.parts.map(([p, n]) => partRow(p, n)).join('') + '</ul><p class="note">' + t('Richtprijzen, bekeken op ') + C.checked + '.</p><div class="row" style="margin-top:10px"><button class="btn" type="button" data-order>' + t('Zet op mijn bestellijst') + '</button></div></div>' : '') +
@@ -170,22 +172,24 @@ function renderLesson(id: number): void {
     if (stage && el && !el.hidden) stage.apply(st, out);
   }, 730);
   if (built) {
+    const el = $('#stage');
+    const active = () => el === document.getElementById('stage') && location.hash === '#les-' + id;
+    const usePlan = () => {
+      if (!active()) return;
+      el.querySelector('canvas')?.remove();
+      stage = new BoardPlan(el, L);
+      lastMode = null;
+      render();
+    };
     import('./stage').then(({ Stage }) => {
-      const el = document.getElementById('stage');
-      if (!el || location.hash !== '#les-' + id) return;
-      try {
-        const wasHidden = el.hidden;
-        el.hidden = false;
-        stage = new Stage(el);
-        stage.load(L);
-        el.hidden = wasHidden;
-        lastMode = null;
-        render();
-      } catch {
-        stage = null;
-        el.insertAdjacentHTML('beforeend', '<p class="fallback">' + t('De 3D-weergave werkt niet op dit toestel. De stappen kun je gewoon volgen: elk gaatje heeft een letter en een rijnummer.') + '</p>');
-      }
-    }).catch(() => { /* zonder 3D blijven de teksten bruikbaar */ });
+      if (!active()) return;
+      el.hidden = false;
+      const model = new Stage(el, L.rows);
+      model.load(L);
+      stage = model;
+      lastMode = null;
+      render();
+    }).catch(usePlan);
   }
 }
 
@@ -253,12 +257,14 @@ function route(): void {
   clearInterval(ticker);
   view.onclick = null; view.onchange = null;
   const h = (location.hash || '#start').slice(1), m = /^les-(\d+)$/.exec(h), page = PAGES[h] ?? PAGES.start;
-  if (m) renderLesson(+m[1]); else page.render();
+  const chapter = /^hoofdstuk-(\d+)$/.exec(h);
+  if (chapter) renderLearn(+chapter[1]); else if (m) renderLesson(+m[1]); else page.render();
   if (!m && page.sub) view.insertAdjacentHTML('afterbegin', '<a class="back" href="#meer">' + t('← Meer') + '</a>');
-  const tab = m ? 'leren' : page.tab;
+  const tab = m || chapter ? 'leren' : page.tab;
   document.querySelectorAll<HTMLElement>('.tabs a').forEach((a) => { if (a.dataset.tab === tab) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); });
   document.title = (view.querySelector('h1')?.textContent ?? t('Leer een computer bouwen')) + t(' · Schakel');
-  window.scrollTo(0, 0);
+  if (chapter) document.getElementById('chapter-' + chapter[1])?.scrollIntoView();
+  else window.scrollTo(0, 0);
 }
 
 /* Taal: de vaste teksten van de pagina en de knop om te wisselen. */
@@ -275,3 +281,4 @@ if ('serviceWorker' in navigator && import.meta.env.PROD) navigator.serviceWorke
 window.addEventListener('beforeinstallprompt', (e) => { e.preventDefault(); install.event = e as unknown as { prompt(): Promise<unknown> }; if (location.hash === '#meer') route(); });
 window.addEventListener('hashchange', route);
 route();
+

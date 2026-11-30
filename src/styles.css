@@ -239,3 +239,14 @@ textarea.search[id^="tn-"], #otext, #treport { font: inherit; word-break: normal
 .goals { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 6px; }
 .goals li { padding: 8px 10px; border-radius: 10px; background: var(--bg); }
 .goals li.ok { color: var(--ok); font-weight: 700; }
+
+
+.bench-list { padding: 0; list-style: none; }
+.bench-list li + li { border-top: 1px solid var(--line); }
+.bench-list summary { cursor: pointer; padding: .3rem 0; }
+.bench-list summary .art { vertical-align: middle; margin-right: .5rem; }
+.bench-list figure { margin: .5rem 0; text-align: center; }
+.bench-list figure .art { width: min(80%, 240px); height: auto; }
+.chapter { scroll-margin-top: 1rem; }
+
+.board-plan { width: 100%; height: 100%; display: block; cursor: zoom-in; }

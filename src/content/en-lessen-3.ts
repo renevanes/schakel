@@ -87,8 +87,8 @@ export const lessons3: Record<string, LessonText> = {
       ['Why are the data legs at minus?', 'You are not loading a number now, but an input must never dangle loose. At minus they stay calm.'],
     ],
   },
-  'jouw-eerste-programma': {
-    title: 'Your first program', tech: 'The programmable computer',
+  'de-computer-op-je-scherm': {
+    title: 'The computer on your screen', tech: 'The programmable computer',
     goal: 'Write a program and watch the computer carry it out step by step.',
     tryText: 'This is a small computer, made of everything you have already built. Put instructions in the memory and press Start. The counter walks through the steps, the calculating block calculates and the register stores the result.',
     snap: 'A computer is nothing more than what you have already built: a ticker that keeps the beat, a counter that keeps track of the step, a memory with instructions, a calculating block and a register that stores the result. The program is the list of instructions. Change the program and the same computer does something completely different.',

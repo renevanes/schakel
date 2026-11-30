@@ -1,5 +1,24 @@
 [
   {
+    "version": "0.7",
+    "date": "2026-11-30",
+    "changes": [
+      "Op toestellen zonder 3D kun je elke bouwstap nu op een inzoombare tekening van boven volgen."
+    ]
+  },
+  {
+    "version": "0.6",
+    "date": "2026-11-30",
+    "changes": [
+      "Controleer welke vier lampjes bij de grootste som van de rekenmachine branden.",
+      "Een hoofdstuktegel opent meteen het gekozen hoofdstuk in het leerpad.",
+      "Twee nieuwe bouwlessen laten zien hoe je een meegenomen één maakt en naar de volgende kolom stuurt.",
+      "Met vier programmadraadjes en een stapknop laat je je eigen machine laden, optellen, tonen en stoppen.",
+      "Leg per les precies het juiste aantal losse onderdelen klaar en vergroot de herkenningstekeningen.",
+      "De bestellijst heeft directe links voor knoppen en draadjes, verpakkingsaantallen en een keuze voor het startpakket."
+    ]
+  },
+  {
     "version": "0.5",
     "date": "2026-11-30",
     "changes": [

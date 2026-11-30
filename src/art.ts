@@ -1,8 +1,8 @@
 /** Tekeningen van de echte onderdelen, zodat je ze herkent als je ze in je hand hebt. */
 import { t } from './i18n';
 
-const CHIP: Record<string, [label: string, legs: number]> = { c161: ['74HC161', 8], c4511: ['74HC4511', 8], c00: ['74HC00', 7], c08: ['74HC08', 7], c86: ['74HC86', 7], c74: ['74HC74', 7], c283: ['74HC283', 8], c555: ['NE555', 4] };
-const KIND: Record<string, string> = { wire: 'wire', led: 'led', res: 'res', btn: 'btn', npn: 'npn', chip: 'chip', power: 'pwr', cap: 'cap', ldr: 'ldr', seg: 'seg' };
+const CHIP: Record<string, [label: string, legs: number]> = { c161: ['74HC161', 8], c4511: ['74HC4511', 8], c14: ['74HC14', 7], c4017: ['74HC4017', 8], c00: ['74HC00', 7], c08: ['74HC08', 7], c86: ['74HC86', 7], c74: ['74HC74', 7], c283: ['74HC283', 8], c555: ['NE555', 4] };
+const KIND: Record<string, string> = { wire: 'wire', led: 'led', res: 'res', btn: 'btn', npn: 'npn', chip: 'chip', power: 'pwr', cap: 'cap', ldr: 'ldr', seg: 'seg' }
 
 const INK = 'var(--ink)', METAL = '#9aa1a9';
 const leg = (d: string) => '<path d="' + d + '" fill="none" stroke="' + METAL + '" stroke-width="3" stroke-linecap="round"/>';
@@ -30,6 +30,7 @@ const DRAW: Record<string, () => string> = {
   btn: () => leg('M40 30h-10v-8M80 30h10v-8M40 60h-10v8M80 60h10v8') + '<rect x="38" y="23" width="44" height="44" rx="4" fill="#20252b"/><circle cx="60" cy="45" r="13" fill="#3b7de2"/><circle cx="60" cy="45" r="13" fill="none" stroke="#1b4fa0" stroke-width="2"/>',
   npn: () => leg('M48 50v32M60 50v32M72 50v32') + '<path d="M40 52V30a20 20 0 0 1 40 0v22z" fill="#20252b"/><rect x="43" y="22" width="34" height="30" fill="#2f363e"/>' +
     '<text x="60" y="41" font-size="8" font-weight="700" fill="#e9eff4" text-anchor="middle" style="font-family:var(--mono)">BC547</text>',
+  cer: () => leg('M52 45v38M68 45v38') + '<circle cx="60" cy="35" r="18" fill="#b97a3a"/><text x="60" y="39" text-anchor="middle">104</text>',
   cap: () => leg('M52 56v28M68 56v16') + '<rect x="42" y="10" width="36" height="48" rx="5" fill="#27425f"/><rect x="66" y="10" width="12" height="48" rx="3" fill="#c9d3dd"/>' +
     '<path d="M70 20h4M70 32h4M70 44h4" stroke="#27425f" stroke-width="2"/>' + sign(40, 84, '+') + sign(80, 76, '−'),
   ldr: () => leg('M52 50v32M68 50v32') + '<circle cx="60" cy="34" r="20" fill="#d9c08c" stroke="#a88f5c" stroke-width="2"/><path d="M48 26h20v5H52v5h16v5H50" fill="none" stroke="#b5482c" stroke-width="2.5"/>',
@@ -56,7 +57,21 @@ function svg(kind: string, partId?: string): string {
 }
 
 /** Klein plaatje voor in een lijst. */
-export const thumb = (partId: string): string => svg(kindOf(partId), partId);
+export function thumb(partId: string, ohms?: number, color?: string): string {
+  let image = svg(kindOf(partId), partId);
+  if (partId === 'res' && ohms) {
+    const colors = ['#191919','#7a4a1e','#d22b2b','#e97924','#e6bb23','#31834c'];
+    const digits = String(ohms);
+    const bands = [Number(digits[0]), Number(digits[1]), digits.length - 2];
+    let i = 0;
+    image = image.replace(/(x="(?:42|52|62)" y="34" width="5" height="22" fill=")[^"]+/g,
+      (_, start) => start + colors[bands[i++]]);
+  }
+  if (partId === 'led' && color && color !== 'red') {
+    image = image.replace(/#e23b3b|#8f2020|#b92d2d/g, color === 'green' ? '#21824c' : '#dbac1a');
+  }
+  return image;
+}
 
 /** Groot plaatje met de uitleg hoe je het onderdeel herkent. Voor de rondleiding: soort = het type op het bord. */
 export function figure(boardType: string | undefined, chipType?: string): string {
@@ -65,3 +80,4 @@ export function figure(boardType: string | undefined, chipType?: string): string
   const picture = svg(kind, partId);
   return picture ? '<figure class="real">' + picture + '<figcaption><b>' + t('Zo herken je het echte onderdeel') + '</b> ' + how(kind) + '</figcaption></figure>' : '';
 }
+

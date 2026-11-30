@@ -344,7 +344,7 @@ export const uitleg: Record<string, Uitleg> = {
       VOEDING,
     ],
   },
-  'Jouw eerste programma': {
+  'De computer op je scherm': {
     intro: {
       what: 'Je schrijft je eerste programma: een lijstje opdrachten voor een kleine computer. De computer bestaat uit onderdelen die je al hebt gebouwd: de tikker, de teller, het rekenblok en het register.',
       happens: 'Je kiest per stap een opdracht, zoals tel 3 op of ga terug naar stap 1. Bij Start loopt de computer de stappen af en zie je het getal veranderen.',
