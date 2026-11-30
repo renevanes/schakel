@@ -1,3 +1,5 @@
+import { renderAccount } from './account';
+import { restoreGoogle } from './google-account';
 import { earn } from './rewards';
 import { renderPractice } from './practice';
 import { BoardPlan } from './board-plan';
@@ -253,6 +255,7 @@ const PAGES: Record<string, { tab: string; render: () => void; sub?: boolean }> 
   bestellen: { tab: 'bestellen', render: renderOrder },
   onderdelen: { tab: 'bestellen', render: renderOrder },
   begrippen: { tab: 'begrippen', render: renderGlossary },
+  account: { tab: 'meer', render: renderAccount, sub: true },
   meer: { tab: 'meer', render: renderMore },
   voortgang: { tab: 'meer', render: renderProgress, sub: true },
   nieuw: { tab: 'meer', render: renderNews, sub: true },
@@ -289,5 +292,5 @@ langButton.onclick = () => setLang(lang === 'nl' ? 'en' : 'nl');
 if ('serviceWorker' in navigator && import.meta.env.PROD) navigator.serviceWorker.register('./sw.js').catch(() => { /* geen melding nodig */ });
 window.addEventListener('beforeinstallprompt', (e) => { e.preventDefault(); install.event = e as unknown as { prompt(): Promise<unknown> }; if (location.hash === '#meer') route(); });
 window.addEventListener('hashchange', route);
-route();
+void restoreGoogle().then(route);
 

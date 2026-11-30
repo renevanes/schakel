@@ -1,3 +1,4 @@
+import { scoped } from './profiles';
 /**
  * Het proefbord: zelf onderdelen op een prikbord op je scherm zetten. De schakeling wordt meteen nagerekend
  * met dezelfde simulatie als de lessen. Fouten worden in gewone woorden uitgelegd.
@@ -23,9 +24,9 @@ const hole = (col: string, row: number): string => (col.length === 2 ? col + ':'
 
 export function renderProefbord(): void {
   let parts: Part[] = [];
-  try { const saved = JSON.parse(localStorage.getItem(KEY) ?? 'null') as Part[] | null; if (Array.isArray(saved)) parts = saved; } catch { /* een leeg bord */ }
+  try { const saved = JSON.parse(localStorage.getItem(scoped(KEY)) ?? 'null') as Part[] | null; if (Array.isArray(saved)) parts = saved; } catch { /* een leeg bord */ }
   let tool: Tool = 'wire', first: string | null = null, state: State = {}, goal = 0, message = '';
-  const keep = () => { try { localStorage.setItem(KEY, JSON.stringify(parts)); } catch { /* alleen voor dit bezoek */ } };
+  const keep = () => { try { localStorage.setItem(scoped(KEY), JSON.stringify(parts)); } catch { /* alleen voor dit bezoek */ } };
   const ids = (kind: 'btn' | 'led' | 'chip'): string[] => parts.filter((p) => p.t === kind).map((p) => (p as { id: string }).id);
   const nextId = (prefix: string, kind: 'btn' | 'led' | 'chip') => { let n = 1; while (ids(kind).includes(prefix + n)) n++; return prefix + n; };
   const circuit = (list: Part[] = parts): Circuit => proefbordCircuit(list);

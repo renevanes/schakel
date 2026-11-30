@@ -1,3 +1,4 @@
+import { scoped } from './profiles';
 import { emptyLog, mergeLog, type BuilderLog } from './reward-core';
 import type { PracticeLog } from './practice-core';
 /** Wat alle schermen delen: de inhoud, de opgeslagen voortgang en kleine hulpjes voor opmaak. */
@@ -19,8 +20,11 @@ export interface Store { builder?: BuilderLog; practice?: PracticeLog; kit?: boo
 
 const KEY = 'schakel.v4';
 export const store: Store = { done: {}, have: {}, test: {}, order: [] };
-try {
-  const now = localStorage.getItem(KEY), old = localStorage.getItem('schakel.v3');
+export function loadProfile(): void {
+  Object.keys(store).forEach(key => delete store[key as keyof Store]);
+  Object.assign(store, { done: {}, have: {}, test: {}, order: [] });
+  try {
+  const now = localStorage.getItem(scoped(KEY)), old = scoped(KEY) === KEY && localStorage.getItem('schakel.v3');
   if (now) Object.assign(store, JSON.parse(now));
   else if (old) {
     /* Versie 0.1 bewaarde voortgang op lesnummer. Sindsdien staan er twee lessen voor. */
@@ -29,7 +33,9 @@ try {
     Object.assign(store.have, v3.have ?? {});
   }
 } catch { /* zonder opslag werkt alles ook */ }
-export const save = (): void => { try { localStorage.setItem(KEY, JSON.stringify(store)); } catch { /* idem */ } };
+}
+loadProfile();
+export const save = (): void => { try { localStorage.setItem(scoped(KEY), JSON.stringify(store)); } catch { /* idem */ } };
 
 export const $ = <E extends HTMLElement>(sel: string, el: ParentNode = document): E => el.querySelector<E>(sel)!;
 export const view = $('#view');

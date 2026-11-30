@@ -1,3 +1,4 @@
+import { scoped } from './profiles';
 import { rewardPanel } from './rewards';
 import { dailyGoal } from './practice';
 /** De schermen rond de lessen: start, leerpad, voortgang, bestellen, meer en over. */
@@ -31,7 +32,7 @@ export function renderHome(): void {
     }).join('') + '</ul></section>' +
     '<section class="card stack"><h2>' + t('Dit heb je nodig') + '</h2><p>' + t('Voor het bouwhoofdstuk Licht is het subtotaal van de bekende prijzen ') + euro(sum) + t(', plus de drukknoppen, voeding en verzendkosten. Je gebruikt ze in alle volgende lessen opnieuw.') + '</p>' +
     '<p class="note">' + t('De eerste twee lessen en al het proberen op het scherm kun je doen zonder iets te kopen.') + '</p><div class="row"><a class="btn" href="#bestellen">' + t('Stel je bestellijst samen') + '</a></div></section>' +
-    '<section class="card stack"><h2>' + t('Voor ouders en leraren') + '</h2><p>' + t('Je hoeft zelf niets van elektronica te weten. Elke les zegt wat je kind leert en hoe je helpt zonder voor te zeggen. Bij elke les zie je de geschatte tijd en hoe moeilijk die is. Er is geen account nodig en er worden geen gegevens verzameld.') + '</p></section>' +
+    '<section class="card stack"><h2>' + t('Voor ouders en leraren') + '</h2><p>' + t('Je hoeft zelf niets van elektronica te weten. Elke les zegt wat je kind leert en hoe je helpt zonder voor te zeggen. Bij elke les zie je de geschatte tijd en hoe moeilijk die is. Je kunt alle lessen als gast doen.') + '</p></section>' +
     '<section class="card safe stack"><h2>' + t('Veilig bouwen') + '</h2><p>' + t('Gebruik alleen batterijen of een USB-voeding van 5 volt. Nooit het stopcontact. Ben je jonger dan 12? Bouw dan samen met een volwassene. Sluit de voeding altijd als laatste aan.') + '</p></section>' +
     '<p class="note foot">' + t('Schakel bèta ') + VERSION + ' · <a href="#nieuw">' + t('Wat is er nieuw') + '</a> · <a href="#over">' + t('Over Schakel') + '</a></p>';
 }
@@ -63,7 +64,7 @@ export function renderProgress(): void {
   const done = C.lessons.filter((l) => store.done[l.slug]);
   const words = [...new Set(done.flatMap((l) => l.names))];
   view.innerHTML =
-    '<section class="stack"><h1>' + t('Mijn voortgang') + '</h1><p class="lead">' + t('Wat je gedaan hebt staat alleen op dit toestel. Er is geen account en er gaat niets naar een server.') + '</p></section>' +
+    '<section class="stack"><h1>' + t('Mijn voortgang') + '</h1><p class="lead">' + t('Hier zie je wat je met dit profiel hebt gebouwd en geoefend.') + '</p><a href="#account">' + t('Mijn bouwprofiel') + '</a></section>' +
     rewardPanel(true) +
     '<section class="card stack"><p class="total"><span>' + done.length + t(' van ') + C.lessons.length + t(' lessen klaar') + '</span></p><div class="bar"><i style="width:' + (done.length / C.lessons.length) * 100 + '%"></i></div>' +
     '<ul class="plain">' + C.chapters.filter((c) => chapterLessons(c.id).length).map((ch) => { const ls = chapterLessons(ch.id); return '<li>' + ch.title + ': ' + ls.filter((l) => store.done[l.slug]).length + t(' van ') + ls.length + '</li>'; }).join('') + '</ul>' +
@@ -146,6 +147,7 @@ export function renderOrder(): void {
 export function renderMore(): void {
   const item = (href: string, title: string, sub: string) => '<li><a href="' + href + '"><span><b>' + title + '</b><small>' + sub + '</small></span></a></li>';
   view.innerHTML = '<section class="stack"><h1>' + t('Meer') + '</h1><ul class="tiles">' +
+    item('#account', t('Mijn bouwprofiel'), t('Wissel van bouwer of open je account')) +
     item('#proefbord', t('Proefbord'), t('Bouw zelf een schakeling op je scherm, met opdrachten')) +
     item('#voortgang', t('Mijn voortgang'), t('Wat je gedaan hebt, en meenemen naar een ander toestel')) +
     item('#nieuw', t('Wat is er nieuw'), t('Versie ') + VERSION + t(' en alle eerdere wijzigingen')) +
@@ -171,7 +173,7 @@ export function renderAbout(): void {
   view.innerHTML = '<section class="stack"><h1>' + t('Over Schakel') + '</h1><p class="lead">' + t('Schakel is een leerplatform waarmee je zelf een computer leert bouwen, vanaf het allereerste lampje.') + '</p></section>' +
     '<section class="card stack"><h2>' + t('Voor wie') + '</h2><p>' + t('Voor kinderen vanaf 8 jaar, samen met een volwassene, en voor iedereen die altijd al wilde weten wat er in een computer gebeurt. De eerste hoofdstukken kan een kind van acht met hulp. Voor de complete computer is geduld nodig; reken daar op 12 jaar en ouder.') + '</p></section>' +
     '<section class="card stack"><h2>' + t('Hoe lessen gecontroleerd worden') + '</h2><p>' + t('Elke schakeling wordt automatisch nagerekend: of alles goed verbonden is, of er geen kortsluiting in zit en of de lampjes doen wat de les belooft. De lessen zijn nog niet allemaal met echte onderdelen nagebouwd. Daarom heet deze versie bèta. Versie 1.0 komt als elke les echt gebouwd en getest is.') + '</p></section>' +
-    '<section class="card stack"><h2>' + t('Je gegevens') + '</h2><p>' + t('Er is geen account. Je voortgang en je bestellijst staan alleen op je eigen toestel. Schakel verzamelt niets, gebruikt geen cookies en haalt niets op bij andere bedrijven. Alleen als je op een winkellink tikt, ga je naar de website van die winkel.') + '</p></section>' +
+    '<section class="card stack"><h2>' + t('Je gegevens') + '</h2><p>' + t('Gastprofielen en bouwprofielen op dit toestel bewaren je werk in deze browser. Kies je Google-login, dan verzorgt Google de aanmelding. Met een reservekopie bewaar je zelf geselecteerde voortgang bij je account.') + '</p></section>' +
     '<section class="card stack"><h2>' + t('Bestellen') + '</h2><p>' + t('Schakel verkoopt zelf geen onderdelen en verdient niets aan de links. De prijzen zijn richtprijzen van de dag waarop ze bekeken zijn.') + '</p></section>' +
     '<section class="card"><h2>' + t('Veelgestelde vragen') + '</h2>' + ([
       [t('Moet ik kunnen solderen?'), t('Nee. Alles steek je in een prikbord. Er komt geen soldeerbout, lijm of gereedschap aan te pas.')],
@@ -230,10 +232,10 @@ export function computerSim(el: HTMLElement): void {
     [t('Laat hem eindeloos tellen in stappen van 2.'), (h) => h.join(',').includes('2,4,6,8,10')],
   ];
   let prog: Instr[] = empty();
-  try { const saved = JSON.parse(localStorage.getItem(PROG_KEY) ?? 'null') as Instr[] | null; if (Array.isArray(saved) && saved.length === 8) prog = saved; } catch { /* dan een leeg programma */ }
+  try { const saved = JSON.parse(localStorage.getItem(scoped(PROG_KEY)) ?? 'null') as Instr[] | null; if (Array.isArray(saved) && saved.length === 8) prog = saved; } catch { /* dan een leeg programma */ }
   let pc = 0, reg = 0, halted = false, timer = 0, history: number[] = [], ticks = 0;
   const done = new Set<number>();
-  const keep = (): void => { try { localStorage.setItem(PROG_KEY, JSON.stringify(prog)); } catch { /* alleen voor dit bezoek */ } };
+  const keep = (): void => { try { localStorage.setItem(scoped(PROG_KEY), JSON.stringify(prog)); } catch { /* alleen voor dit bezoek */ } };
   const reset = (): void => { pc = 0; reg = 0; halted = false; history = []; ticks = 0; };
   const stopRun = (): void => { clearInterval(timer); timer = 0; };
 
