@@ -1,5 +1,6 @@
 /** De schermen rond de lessen: start, leerpad, voortgang, bestellen, meer en over. */
 import { thumb } from './art';
+import { kits } from './kits';
 import { byShop, orderList } from './order';
 import { $, C, LOG, VERSION, doneCount, euro, exportCode, icon, importCode, install, nextLesson, save, store, view } from './shared';
 import { lang, setLang, t } from './i18n';
@@ -90,6 +91,9 @@ export function renderOrder(): void {
     const total = groups.reduce((s, g) => s + g.sum, 0), open = groups.reduce((s, g) => s + g.open, 0);
     view.innerHTML =
       '<section class="stack"><h1>' + t('Bestellen') + '</h1><p class="lead">' + t('Kies de lessen die je wilt bouwen. Je krijgt één lijst met alles wat je daarvoor nodig hebt. Onderdelen gebruik je opnieuw, dus je koopt ze maar één keer.') + '</p></section>' +
+      '<section class="stack"><h2>' + t('Startdozen') + '</h2><p class="note">' + t('Per hoofdstuk één doos met wat je voor dat hoofdstuk nieuw nodig hebt. Wat al in een eerdere doos zat, zit er niet nog eens in.') + '</p><ul class="tiles">' +
+        kits(C).map((k) => '<li><button class="kit-card" type="button" data-kit="' + k.chapter + '"><span><b>' + t('Doos ') + k.title + '</b><small>' + k.items.length + t(' soorten onderdelen') + ' · ' + t('ongeveer ') + euro(k.cost) + (k.open ? ' + ' + k.open + t(' zonder prijs') : '') + '</small><small>' + k.items.map((i) => (i.n > 1 ? i.n + ' × ' : '') + C.parts[i.part].name).join(', ') + '</small></span><span class="pill">' + t('Kies') + '</span></button></li>').join('') + '</ul>' +
+        '<p class="note">' + t('Schakel verkoopt de dozen nog niet zelf. Kies een doos en je krijgt hieronder de lijst om los te bestellen.') + '</p></section>' +
       '<section class="card stack"><h2>' + t('1. Kies je lessen') + '</h2><div class="row"><button class="chip" type="button" data-pick="all">' + t('Alles') + '</button><button class="chip" type="button" data-pick="none">' + t('Niets') + '</button></div>' +
       chapters.map((ch) => {
         const ls = chapterLessons(ch.id).filter((l) => l.parts.length), on = ls.every((l) => store.order.includes(l.slug));
@@ -101,7 +105,8 @@ export function renderOrder(): void {
       '<div class="card"><ul class="need">' + lines.map((l) => {
         const p = C.parts[l.id];
         return '<li><label><input type="checkbox" id="have-' + l.id + '" data-have="' + l.id + '"' + (store.have[l.id] ? ' checked' : '') + '>' + thumb(l.id) + '<span><b>' + (l.n > 1 ? l.n + ' × ' : '') + p.name + '</b><small>' + p.spec + '</small></span></label>' +
-          '<span class="price">' + (p.price === null ? t('zie winkel') : euro(p.price * l.n)) + '</span>' + '<small class="what">' + p.what + (p.note ? ' ' + p.note : '') + '</small>' + (p.url ? '<a class="buy" href="' + p.url + '" target="_blank" rel="noopener">' + t('Open bij ') + p.shop + '</a>' : '') + '</li>';
+          '<span class="price">' + (p.price === null ? t('zie winkel') : euro(p.price * l.n)) + '</span>' + '<small class="what">' + p.what + (p.note ? ' ' + p.note : '') + '</small>' + (p.url ? '<a class="buy" href="' + p.url + '" target="_blank" rel="noopener">' + t('Open bij ') + p.shop + '</a>' : '') +
+          (p.offers?.length ? '<small class="what also">' + t('Ook te koop bij: ') + p.offers.map((o) => '<a href="' + o.url + '" target="_blank" rel="noopener">' + o.shop + (o.price === null ? '' : ' ' + euro(o.price * l.n)) + '</a>').join(', ') + '</small>' : '') + '</li>';
       }).join('') + '</ul></div></section>' +
       (groups.length ? '<section class="card stack"><h2>' + t('3. Bestel per winkel') + '</h2>' + groups.map((g) => '<p class="total"><span>' + g.shop + ' (' + g.lines.length + (g.lines.length === 1 ? t(' onderdeel') : t(' onderdelen')) + ')</span><span>' + euro(g.sum) + '</span></p>').join('') +
         '<p class="total sum"><span>' + t('Subtotaal met bekende prijzen') + '</span><span>' + euro(total) + '</span></p><p class="note">' + t('Richtprijzen inclusief btw, bekeken op ') + C.checked + t(', zonder verzendkosten.') + (open ? ' ' + open + (open === 1 ? t(' onderdeel heeft') : t(' onderdelen hebben')) + t(' nog geen prijs.') : '') + '</p>' +
@@ -119,6 +124,7 @@ export function renderOrder(): void {
     if (!b) return;
     const all = C.lessons.filter((l) => l.parts.length).map((l) => l.slug), d = b.dataset;
     if (b.id === 'ocopy') return copy(text(), $('#omsg'), $<HTMLTextAreaElement>('#otext'), t('De bestellijst staat op je klembord.'));
+    if (d.kit) { store.order = chapterLessons(+d.kit).filter((l) => l.parts.length).map((l) => l.slug); save(); draw(); document.querySelector('.pick')?.scrollIntoView({ behavior: 'smooth' }); return; }
     if (d.pick) store.order = d.pick === 'all' ? all : [];
     else if (d.lesson) store.order = store.order.includes(d.lesson) ? store.order.filter((s) => s !== d.lesson) : [...store.order, d.lesson];
     else if (d.chapter) { const ls = chapterLessons(+d.chapter).filter((l) => l.parts.length).map((l) => l.slug), on = ls.every((s) => store.order.includes(s)); store.order = on ? store.order.filter((s) => !ls.includes(s)) : [...new Set([...store.order, ...ls])]; }

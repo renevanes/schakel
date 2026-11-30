@@ -1,0 +1,49 @@
+# Kijkt elke maandagochtend of alle winkellinks nog werken en of de prijzen nog kloppen.
+# Moet er iets worden nagekeken, dan opent of werkt hij het issue "Linkcontrole: onderdelen nakijken" bij.
+# Met de hand starten: Actions → Linkcontrole → Run workflow.
+name: Linkcontrole
+
+on:
+  schedule:
+    - cron: '17 5 * * 1'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  issues: write
+
+jobs:
+  controleren:
+    name: Links en prijzen controleren
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: lts/*
+          cache: npm
+      - run: npm ci
+      - run: npm run build
+      - name: Links en prijzen nakijken
+        id: controle
+        run: |
+          set +e
+          node scripts/linkcontrole.mjs dist/onderdelen.json verslag.md
+          echo "uitkomst=$?" >> "$GITHUB_OUTPUT"
+          cat verslag.md >> "$GITHUB_STEP_SUMMARY"
+      - name: Issue openen of bijwerken
+        if: steps.controle.outputs.uitkomst == '2'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          titel="Linkcontrole: onderdelen nakijken"
+          nummer=$(gh issue list --state open --search "\"$titel\" in:title" --json number --jq '.[0].number')
+          if [ -n "$nummer" ]; then gh issue comment "$nummer" --body-file verslag.md
+          else gh issue create --title "$titel" --body-file verslag.md; fi
+      - name: Issue sluiten als alles weer klopt
+        if: steps.controle.outputs.uitkomst == '0'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          nummer=$(gh issue list --state open --search '"Linkcontrole: onderdelen nakijken" in:title' --json number --jq '.[0].number')
+          if [ -n "$nummer" ]; then gh issue close "$nummer" --comment "Alle links en prijzen kloppen weer."; fi

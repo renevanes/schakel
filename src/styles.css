@@ -250,3 +250,7 @@ textarea.search[id^="tn-"], #otext, #treport { font: inherit; word-break: normal
 .chapter { scroll-margin-top: 1rem; }
 
 .board-plan { width: 100%; height: 100%; display: block; cursor: zoom-in; }
+.kit-card { display: flex; gap: 12px; align-items: center; width: 100%; text-align: left; background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 12px 14px; color: inherit; font: inherit; min-height: 64px; }
+.kit-card > span:first-child { flex: 1; }
+.kit-card small { display: block; color: var(--muted); font-size: 14px; }
+.need .also a { font-weight: 700; }

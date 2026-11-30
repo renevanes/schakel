@@ -128,3 +128,15 @@ describe('de Engelse versie', () => {
     expect([...keys].filter((k) => !known.has(k))).toEqual([]);
   });
 });
+
+describe('de startdozen', () => {
+  it('bevatten samen precies alles wat alle lessen nodig hebben, zonder dubbele onderdelen', async () => {
+    const { kits } = await import('../src/kits');
+    const boxes = kits(nl), total = new Map<string, number>();
+    for (const b of boxes) for (const i of b.items) total.set(i.part, (total.get(i.part) ?? 0) + i.n);
+    const want = new Map(orderList(nl, nl.lessons.map((l) => l.slug)).map((l) => [l.id, l.n] as const));
+    expect(Object.fromEntries(total)).toEqual(Object.fromEntries(want));
+    expect(boxes[0].chapter).toBe(1);
+    for (const b of boxes) expect(b.items.length).toBeGreaterThan(0);
+  });
+});

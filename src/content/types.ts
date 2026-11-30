@@ -1,7 +1,9 @@
 import type { Circuit, Part, State } from '../core';
 
 /** Een onderdeel dat je kunt kopen. */
-export interface PartInfo { pack?: number; name: string; what: string; spec: string; price: number | null; shop: string | null; url: string | null; note?: string }
+/** offers: dezelfde soort onderdeel bij een andere winkel. */
+export interface Offer { shop: string; url: string; price: number | null }
+export interface PartInfo { offers?: Offer[]; pack?: number; name: string; what: string; spec: string; price: number | null; shop: string | null; url: string | null; note?: string }
 
 /** Een begrip in lagen: kid is het gewone woord, t de echte naam, s de uitleg, x de verdieping. */
 export interface Term { t: string; kid?: string; s: string; x: string; inline?: string }

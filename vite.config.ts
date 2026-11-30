@@ -1,6 +1,8 @@
 import { createHash } from 'node:crypto';
 import { readFileSync } from 'node:fs';
 import { defineConfig, type Plugin } from 'vite';
+import { nl } from './src/content/nl';
+import { kits } from './src/kits';
 
 /**
  * Schrijft sw.js met de lijst van alle bestanden van deze build. De service worker zet ze bij het
@@ -34,4 +36,20 @@ self.addEventListener('fetch', (e) => {
   };
 }
 
-export default defineConfig({ base: './', build: { target: 'es2022' }, plugins: [offline()] });
+/**
+ * Schrijft de onderdelen en de startdozen als JSON naast de site. De wekelijkse linkcontrole leest onderdelen.json;
+ * startdozen.json is de basis voor een latere webshop.
+ */
+function data(): Plugin {
+  return {
+    name: 'schakel-data',
+    apply: 'build',
+    generateBundle() {
+      this.emitFile({ type: 'asset', fileName: 'onderdelen.json', source: JSON.stringify({ checked: nl.checked, parts: nl.parts }, null, 2) });
+      const boxes = kits(nl).map((k) => ({ ...k, items: k.items.map((i) => ({ ...i, name: nl.parts[i.part].name, price: nl.parts[i.part].price, shop: nl.parts[i.part].shop, url: nl.parts[i.part].url })) }));
+      this.emitFile({ type: 'asset', fileName: 'startdozen.json', source: JSON.stringify({ checked: nl.checked, boxes }, null, 2) });
+    },
+  };
+}
+
+export default defineConfig({ base: './', build: { target: 'es2022' }, plugins: [data(), offline()] });
