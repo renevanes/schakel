@@ -9,3 +9,9 @@ Lokale bouwprofielen werken direct. Hun namen zijn zichtbaar voor iedereen die d
 5. Publiceer de site. Open Meer → Mijn bouwprofiel → Google-login openen → Doorgaan met Google. Rond een les af, bewaar de reservekopie en haal die met hetzelfde account op een tweede toestel op. Controleer met een tweede Google-account dat dit zijn eigen profiel ziet.
 
 Schakel laadt de Google-aanmeldsoftware bij gebruik van Google-login of bij hervatten van een Google-sessie. Het wisselen van profiel neemt geen gastgegevens over. Wie die wil meenemen kan in Mijn voortgang de overzetcode gebruiken. De Google-sessie geldt voor het tabblad. Uitloggen gaat terug naar het lokale profiel. Werken in de les bewaart de voortgang lokaal. Cloudopslag gebeurt op verzoek. Bij gelijktijdige wijzigingen weigert Firestore een verouderde kopie te overschrijven. Lees in dat geval eerst de recente reservekopie opnieuw.
+
+## Beheerders
+
+Open Meer → Beheer voor de links naar lesbestanden en publicaties. GitHub controleert de rechten voor wijzigingen aan het project.
+
+Voor de besloten lescontrole moet Google-login werken en moeten de actuele regels uit `firestore.rules` actief zijn. Laat de beoogde beheerder één keer inloggen. Zoek diens geverifieerde account op in Firebase Authentication en kopieer de gebruikers-ID. Maak als projecteigenaar in Firestore het document `schakelAdmins/<gebruikers-ID>` met het booleaanse veld `enabled` op `true`. De beheerder kan nu in Schakel per les een controlestatus en een interne notitie bewaren. Zet het veld op `false` om de toegang bij het volgende serververzoek in te trekken. Deze rol geeft geen toegang tot reservekopieën van leerlingen of schrijfrechten op GitHub.

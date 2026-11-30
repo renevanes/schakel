@@ -1,3 +1,4 @@
+import { renderAdmin } from './admin';
 import { renderAccount } from './account';
 import { restoreGoogle } from './google-account';
 import { earn } from './rewards';
@@ -255,6 +256,7 @@ const PAGES: Record<string, { tab: string; render: () => void; sub?: boolean }> 
   bestellen: { tab: 'bestellen', render: renderOrder },
   onderdelen: { tab: 'bestellen', render: renderOrder },
   begrippen: { tab: 'begrippen', render: renderGlossary },
+  admin: { tab: 'meer', render: renderAdmin, sub: true },
   account: { tab: 'meer', render: renderAccount, sub: true },
   meer: { tab: 'meer', render: renderMore },
   voortgang: { tab: 'meer', render: renderProgress, sub: true },
