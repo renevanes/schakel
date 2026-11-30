@@ -6,7 +6,7 @@ export interface PartInfo { name: string; what: string; spec: string; price: num
 /** Een begrip in lagen: kid is het gewone woord, t de echte naam, s de uitleg, x de verdieping. */
 export interface Term { t: string; kid?: string; s: string; x: string }
 
-export interface Input { id: string; label: string; kind: 'press' | 'bit'; on?: string; off?: string }
+export interface Input { id: string; label: string; kind: 'press' | 'bit' | 'clock'; on?: string; off?: string }
 export interface Step { text: string; add: Part[] }
 
 export interface Lesson extends Circuit {
@@ -18,7 +18,8 @@ export interface Lesson extends Circuit {
   tech: string;
   goal: string;
   tryText: string;
-  predict: { q: string; opts: string[]; a: number; why: string; set?: State };
+  /** set: de stand die de simulatie daarna laat zien; een lijst wordt in volgorde afgespeeld. */
+  predict: { q: string; opts: string[]; a: number; why: string; set?: State | State[] };
   steps: Step[];
   inputs: Input[];
   say: (s: State) => string;
@@ -29,6 +30,8 @@ export interface Lesson extends Circuit {
   names: string[];
   /** Verdieping. Niveau 1 is voor iedereen die meer wil weten, niveau 2 voor de echte bouwer. */
   deeper: { h: string; p: string; level: 1 | 2 }[];
+  /** Voor de bouwtest: wat er hoort te gebeuren, als dat niet uit de knoppen volgt. */
+  expect?: string;
   challenge: string;
   coach: string;
   parts: [string, number][];

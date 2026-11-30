@@ -12,9 +12,10 @@ import type { Stage } from './stage';
 type Phase = 'doel' | 'probeer' | 'voorspel' | 'bouw' | 'test' | 'snap' | 'verder';
 const PHASE_NAME: Record<Phase, string> = { doel: 'Doel', probeer: 'Probeer', voorspel: 'Voorspel', bouw: 'Bouw', test: 'Test', snap: 'Snap', verder: 'Verder' };
 
-const store: { done: Record<number, boolean>; have: Record<string, boolean> } = { done: {}, have: {} };
-try { Object.assign(store, JSON.parse(localStorage.getItem('schakel.v2') ?? '{}')); } catch { /* zonder opslag werkt alles ook */ }
-const save = () => { try { localStorage.setItem('schakel.v2', JSON.stringify(store)); } catch { /* idem */ } };
+interface TestLog { steps: boolean[]; result?: 'ok' | 'nok'; note?: string }
+const store: { done: Record<number, boolean>; have: Record<string, boolean>; test: Record<number, TestLog> } = { done: {}, have: {}, test: {} };
+try { Object.assign(store, JSON.parse(localStorage.getItem('schakel.v3') ?? '{}')); } catch { /* zonder opslag werkt alles ook */ }
+const save = () => { try { localStorage.setItem('schakel.v3', JSON.stringify(store)); } catch { /* idem */ } };
 
 const $ = <E extends HTMLElement>(sel: string, el: ParentNode = document) => el.querySelector<E>(sel)!;
 const view = $('#view');
@@ -59,15 +60,17 @@ function renderHome(): void {
         '</ol></details>';
     }).join('') + '</section>' +
     '<section class="card stack"><h3>Voor de begeleider</h3><p>Je hoeft zelf niets van elektronica te weten. Elke les zegt wat je kind leert en hoe je helpt zonder voor te zeggen. Reken op twintig tot veertig minuten per les.</p></section>' +
-    '<section class="card safe stack"><h3>Veilig bouwen</h3><p>Gebruik alleen batterijen of een USB-voeding van 5 volt. Nooit het stopcontact. Ben je jonger dan 12? Bouw dan samen met een volwassene. Sluit de voeding altijd als laatste aan.</p></section>';
+    '<section class="card safe stack"><h3>Veilig bouwen</h3><p>Gebruik alleen batterijen of een USB-voeding van 5 volt. Nooit het stopcontact. Ben je jonger dan 12? Bouw dan samen met een volwassene. Sluit de voeding altijd als laatste aan.</p></section>' +
+    '<p class="note"><a href="#bouwtest">Bouwtest voor testers</a></p>';
 }
 
 /* ================= Les ================= */
 let stage: Stage | null = null;
+let ticker = 0;
 
 function controls(L: Lesson, st: State, out: Leds): string {
   const groups: Record<string, Lesson['inputs']> = {};
-  for (const i of L.inputs) { const k = i.kind === 'bit' && i.id.length > 1 ? i.id[0] : '_' + i.id; (groups[k] ??= []).push(i); }
+  for (const i of L.inputs) { if (i.kind === 'clock') continue; const k = i.kind === 'bit' && i.id.length > 1 ? i.id[0] : '_' + i.id; (groups[k] ??= []).push(i); }
   const press = L.inputs.some((i) => i.kind === 'press');
   const inputs = Object.entries(groups).map(([k, g]) => {
     if (k[0] !== '_') return '<div class="group"><span>' + k + ' = ' + num(st, k) + '</span>' + g.map((i) => '<button class="tog" type="button" aria-pressed="' + !!st[i.id] + '" data-in="' + i.id + '"><span>' + (st[i.id] ? 1 : 0) + '</span><small>' + (1 << (+i.id[1] - 1)) + '</small></button>').join('') + '</div>';
@@ -78,7 +81,7 @@ function controls(L: Lesson, st: State, out: Leds): string {
   }).join('');
   const leds = allParts(L).filter((p): p is Led => p.t === 'led');
   return (inputs ? '<div class="inputs' + (press ? ' row' : '') + '">' + inputs + '</div>' : '') +
-    '<div class="lamps">' + leds.map((p) => '<span class="lamp' + (out[p.id] ? ' on' : '') + '" style="--c:' + LED_CSS[p.color] + '"><i></i>' + (p.label ?? 'lampje') + '</span>').join('') + '</div>' +
+    '<div class="lamps">' + leds.map((p) => '<span class="lamp' + (out[p.id] ? ' on' : '') + '" data-led="' + p.id + '" style="--c:' + LED_CSS[p.color] + '"><i></i>' + (p.label ?? 'lampje') + '</span>').join('') + '</div>' +
     '<p class="say" aria-live="polite">' + L.say(st) + '</p>';
 }
 
@@ -89,6 +92,9 @@ function renderLesson(id: number): void {
   const built = L.steps.length > 0, last = L.steps.length - 1, next = lessonById(id + 1);
   const phases: Phase[] = built ? ['doel', 'probeer', 'voorspel', 'bouw', 'test', 'snap', 'verder'] : ['doel', 'probeer', 'voorspel', 'snap', 'verder'];
   let ph = 0, step = 0, st: State = {}, predicted: number | null = null, helpAt = -1, helpFix = false;
+  /* De lampjes volgen uit de stand van nu en, bij schakelingen met geheugen, uit die van vlak daarvoor. */
+  let leds: Leds = L.logic(st, {}, st);
+  const setState = (to: State) => { leds = L.logic(to, leds, st); st = to; };
 
   view.innerHTML =
     '<div class="lesbar"><a class="back" href="#leren">← Alle lessen</a><span id="phase-label"></span></div>' +
@@ -143,7 +149,7 @@ function renderLesson(id: number): void {
   function render(focusIn?: string): void {
     const phase = phases[ph];
     const live = phase !== 'bouw' || step === last;
-    const out: Leds = built && live ? L.logic(st) : {};
+    const out: Leds = built && live ? leds : {};
     $('#phase-label').textContent = (ph + 1) + ' van ' + phases.length + ' · ' + PHASE_NAME[phase];
     $('#phase-bar').style.width = ((ph + 1) / phases.length) * 100 + '%';
     card.innerHTML = body(phase, out);
@@ -164,8 +170,8 @@ function renderLesson(id: number): void {
     const d = b.dataset;
     if (d.go) go(+d.go);
     else if (d.view && stage) { if (d.view === 'top') stage.viewTop(); else stage.viewAll(); }
-    else if (d.in) { st = { ...st, [d.in]: !st[d.in] }; render(d.in); }
-    else if (d.opt) { predicted = +d.opt; if (L.predict.set) st = { ...L.predict.set }; render(); }
+    else if (d.in) { setState({ ...st, [d.in]: !st[d.in] }); render(d.in); }
+    else if (d.opt) { predicted = +d.opt; const set = L.predict.set; for (const x of set ? (Array.isArray(set) ? set : [set]) : []) setState({ ...x }); render(); }
     else if (d.step) { const n = step + +d.step; if (n < 0) go(-1); else if (n > last) go(1); else { step = n; render(); } }
     else if (d.test === 'yes') go(1);
     else if (d.test === 'no') { helpAt = 0; render(); }
@@ -177,6 +183,14 @@ function renderLesson(id: number): void {
   };
 
   render();
+  /* De tikker loopt vanzelf. Alleen de lampjes worden bijgewerkt, zodat knoppen onder je vinger blijven staan. */
+  if (L.inputs.some((i) => i.kind === 'clock')) ticker = window.setInterval(() => {
+    setState({ ...st, tick: !st.tick });
+    const out: Leds = phases[ph] !== 'bouw' || step === last ? leds : {};
+    card.querySelectorAll<HTMLElement>('[data-led]').forEach((el) => el.classList.toggle('on', !!out[el.dataset.led!]));
+    const el = document.getElementById('stage');
+    if (stage && el && !el.hidden) stage.apply(st, out);
+  }, 730);
   if (built) {
     import('./stage').then(({ Stage }) => {
       const el = document.getElementById('stage');
@@ -256,6 +270,66 @@ function renderParts(): void {
   sum();
 }
 
+/* ================= Bouwtest ================= */
+const lampText = (L: Lesson, out: Leds): string => {
+  const all = allParts(L).filter((p): p is Led => p.t === 'led'), on = all.filter((p) => out[p.id]);
+  return all.length === 1 ? (on.length ? 'lampje aan' : 'lampje uit') : on.length ? 'lampje ' + on.map((p) => p.label).join(', ') + ' aan' : 'alle lampjes uit';
+};
+/** Wat er hoort te gebeuren, afgeleid uit dezelfde logica als de les zelf. */
+function expected(L: Lesson): string[] {
+  if (L.expect) return [L.expect];
+  const real = L.inputs.filter((i) => i.kind !== 'clock'), set = L.predict.set;
+  let runs: State[];
+  if (L.sequence) runs = L.sequence;
+  else if (real.length <= 2) runs = Array.from({ length: 1 << real.length }, (_, m) => Object.fromEntries(real.map((i, k) => [i.id, !!(m & (1 << k))])));
+  else runs = [{}, ...(set ? (Array.isArray(set) ? set.slice(-1) : [set]) : [])];
+  let prev: Leds = {}, was: State = {};
+  return runs.map((st) => {
+    const out = L.logic(st, prev, was);
+    prev = out; was = st;
+    const ins = real.length > 2 ? L.say(st) : real.map((i) => i.label + ' ' + (st[i.id] ? i.on ?? (i.kind === 'bit' ? '1' : 'ingedrukt') : i.off ?? (i.kind === 'bit' ? '0' : 'los'))).join(', ');
+    return (ins ? ins + ': ' : '') + lampText(L, out);
+  });
+}
+function renderBuildTest(): void {
+  const lessons = C.lessons.filter((l) => l.steps.length);
+  const log = (id: number): TestLog => (store.test[id] ??= { steps: [] });
+  const status = (id: number) => { const r = store.test[id]?.result; return r === 'ok' ? '<span class="pill ok">Werkt</span>' : r === 'nok' ? '<span class="pill bad">Werkt niet</span>' : '<span class="pill">Nog niet getest</span>'; };
+  view.innerHTML = '<section class="stack"><h1>Bouwtest</h1><p class="lead">Voor testers: bouw elke les echt na en noteer wat er gebeurt. Wat je invult blijft op dit toestel bewaard.</p><p class="total"><span>Getest</span><span id="tcount"></span></p></section>' +
+    lessons.map((L) => {
+      const t = log(L.id);
+      return '<details class="card test" id="t-' + L.id + '"><summary>Les ' + L.id + ' · ' + L.title + ' <span data-status="' + L.id + '">' + status(L.id) + '</span></summary>' +
+        '<h3>Leg klaar</h3><ul class="plain">' + L.parts.map(([p, n]) => '<li>' + (n > 1 ? n + ' × ' : '') + C.parts[p].name + '</li>').join('') + '</ul>' +
+        '<h3>Bouwstappen</h3><ol class="checks">' + L.steps.map((s, i) => '<li><label><input type="checkbox" id="ts-' + L.id + '-' + i + '" data-ts="' + L.id + ':' + i + '"' + (t.steps[i] ? ' checked' : '') + '><span class="tstep">' + rich(s.text) + '</span></label></li>').join('') + '</ol>' +
+        '<h3>Dit hoort er te gebeuren</h3><ol class="plain">' + expected(L).map((x) => '<li>' + x + '</li>').join('') + '</ol>' +
+        '<h3>Uitslag</h3><div class="row"><button class="tog press" type="button" data-res="' + L.id + ':ok" aria-pressed="' + (t.result === 'ok') + '">Werkt</button><button class="tog press" type="button" data-res="' + L.id + ':nok" aria-pressed="' + (t.result === 'nok') + '">Werkt niet</button></div>' +
+        '<label class="note" for="tn-' + L.id + '">Wat viel op, of wat ging mis?</label><textarea class="search" id="tn-' + L.id + '" data-note="' + L.id + '" rows="3">' + (t.note ?? '').replace(/</g, '&lt;') + '</textarea></details>';
+    }).join('') +
+    '<section class="card stack"><h3>Verslag</h3><p class="note">Kopieer het verslag en stuur het naar de maker.</p><div class="row"><button class="btn primary" type="button" id="tcopy">Kopieer verslag</button></div><p class="say" id="tmsg" aria-live="polite"></p><textarea class="search" id="treport" rows="8" readonly hidden></textarea></section>';
+  const count = () => { $('#tcount').textContent = lessons.filter((l) => store.test[l.id]?.result).length + ' van ' + lessons.length + ' lessen'; };
+  const report = () => 'Bouwtest Schakel\n' + lessons.map((L) => { const t = log(L.id); return 'Les ' + L.id + ' ' + L.title + ': ' + (t.result === 'ok' ? 'werkt' : t.result === 'nok' ? 'werkt niet' : 'niet getest') + ', stappen ' + L.steps.filter((_, i) => t.steps[i]).length + '/' + L.steps.length + (t.note ? '. Notitie: ' + t.note : ''); }).join('\n');
+  view.onchange = (e) => {
+    const el = e.target as HTMLInputElement;
+    if (el.dataset.ts) { const [id, i] = el.dataset.ts.split(':').map(Number); log(id).steps[i] = el.checked; save(); }
+    if (el.dataset.note) { log(+el.dataset.note).note = el.value; save(); }
+  };
+  view.onclick = (e) => {
+    const b = (e.target as HTMLElement).closest<HTMLElement>('button');
+    if (!b) return;
+    if (b.dataset.res) {
+      const [id, r] = b.dataset.res.split(':'), t = log(+id);
+      t.result = t.result === r ? undefined : (r as 'ok' | 'nok');
+      save(); count();
+      view.querySelectorAll<HTMLElement>('[data-res^="' + id + ':"]').forEach((x) => x.setAttribute('aria-pressed', String(x.dataset.res === id + ':' + t.result)));
+      $('[data-status="' + id + '"]').innerHTML = status(+id);
+    } else if (b.id === 'tcopy') {
+      const text = report(), fallback = () => { const ta = $<HTMLTextAreaElement>('#treport'); ta.hidden = false; ta.value = text; ta.select(); $('#tmsg').textContent = 'Kopiëren lukte niet. Selecteer de tekst hieronder en kopieer hem zelf.'; };
+      if (navigator.clipboard) navigator.clipboard.writeText(text).then(() => { $('#tmsg').textContent = 'Het verslag staat op je klembord.'; }).catch(fallback); else fallback();
+    }
+  };
+  count();
+}
+
 /* ================= Uitlegvel en navigatie ================= */
 const sheet = $('#sheet');
 document.addEventListener('click', (e) => {
@@ -274,10 +348,11 @@ document.addEventListener('keydown', (e) => { if (e.key === 'Escape') sheet.clas
 
 function route(): void {
   if (stage) { stage.dispose(); stage = null; }
+  clearInterval(ticker);
   view.onclick = null; view.onchange = null;
   const h = (location.hash || '#leren').slice(1), m = /^les-(\d+)$/.exec(h);
   let tab = 'leren';
-  if (m) renderLesson(+m[1]); else if (h === 'begrippen') { tab = h; renderGlossary(); } else if (h === 'onderdelen') { tab = h; renderParts(); } else renderHome();
+  if (m) renderLesson(+m[1]); else if (h === 'begrippen') { tab = h; renderGlossary(); } else if (h === 'onderdelen') { tab = h; renderParts(); } else if (h === 'bouwtest') renderBuildTest(); else renderHome();
   document.querySelectorAll<HTMLElement>('.tabs a').forEach((a) => { if (a.dataset.tab === tab) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); });
   window.scrollTo(0, 0);
 }

@@ -7,8 +7,8 @@ import { CHIPS, flowPaths, terminals, type Circuit, type FlowPath, type FlowStep
 
 const X: Record<string, number> = { 'L+': 0, 'L-': 1, a: 2.5, b: 3.5, c: 4.5, d: 5.5, e: 6.5, f: 9.5, g: 10.5, h: 11.5, i: 12.5, j: 13.5, 'R+': 15, 'R-': 16 };
 const COL: Record<string, number> = { red: 0xe23b3b, green: 0x2fb457, yellow: 0xf2c200, blue: 0x3b7de2, orange: 0xe8730c, purple: 0x8a4fd3, black: 0x1b222b, metal: 0xb9bec4 };
-const BAND: Record<string, number> = { brown: 0x7a4a1e, black: 0x111111, red: 0xd22b2b, orange: 0xf07a13 };
-const BANDS: Record<number, string[]> = { 220: ['red', 'red', 'brown'], 1000: ['brown', 'black', 'red'], 10000: ['brown', 'black', 'orange'] };
+const BAND: Record<string, number> = { brown: 0x7a4a1e, black: 0x111111, red: 0xd22b2b, orange: 0xf07a13, yellow: 0xf2c200 };
+const BANDS: Record<number, string[]> = { 220: ['red', 'red', 'brown'], 1000: ['brown', 'black', 'red'], 10000: ['brown', 'black', 'orange'], 100000: ['brown', 'black', 'yellow'] };
 const AMBER = 0xffb000;
 const reduced = typeof matchMedia === 'function' && matchMedia('(prefers-reduced-motion: reduce)').matches;
 
@@ -152,6 +152,8 @@ export class Stage {
       case 'npn': this.drawNpn(part); break;
       case 'chip': this.drawChip(part); break;
       case 'power': this.drawPower(part); break;
+      case 'cap': this.drawCap(part); break;
+      case 'ldr': this.drawLdr(part); break;
     }
     return { part, step, group: this.group, mats: this.mats, hl: false };
   }
@@ -219,6 +221,27 @@ export class Stage {
       this.mesh(new T.BoxGeometry(0.2, 0.7, 0.3), this.mat(COL.metal), x, 0.2, z0 + i);
       this.mesh(new T.BoxGeometry(0.3, 0.1, 0.3), this.mat(COL.metal), x < 8 ? 6.6 : 9.4, 0.55, z0 + i);
     }
+  }
+  private drawCap(p: Extract<Part, { t: 'cap' }>): void {
+    const [a, k] = terminals(p), A = this.pos(a), K = this.pos(k), c = A.clone().lerp(K, 0.5);
+    this.line([A.clone().setY(-0.2), A.clone().lerp(c, 0.5).setY(0.5)], 0.05, COL.metal);
+    this.line([K.clone().setY(-0.2), K.clone().lerp(c, 0.5).setY(0.5)], 0.05, COL.metal);
+    this.mesh(new T.CylinderGeometry(0.85, 0.85, 2.1, 24), this.mat(0x1d3a6b), c.x, 1.55, c.z);
+    this.mesh(new T.CylinderGeometry(0.8, 0.8, 0.06, 24), this.mat(0xc8ccd2), c.x, 2.62, c.z);
+    /* De lichte streep zit aan de kant van de min-poot. */
+    const dir = K.clone().sub(A).normalize(), stripe = this.mesh(new T.BoxGeometry(0.5, 1.9, 0.08), this.mat(0xdfe6f2), c.x + dir.x * 0.84, 1.55, c.z + dir.z * 0.84);
+    stripe.rotation.y = Math.atan2(dir.x, dir.z);
+  }
+  private drawLdr(p: Extract<Part, { t: 'ldr' }>): void {
+    const [a, b] = terminals(p), A = this.pos(a), B = this.pos(b), c = A.clone().lerp(B, 0.5);
+    this.line([A.clone().setY(-0.2), A.clone().lerp(c, 0.4).setY(1.0)], 0.05, COL.metal);
+    this.line([B.clone().setY(-0.2), B.clone().lerp(c, 0.4).setY(1.0)], 0.05, COL.metal);
+    this.mesh(new T.CylinderGeometry(0.85, 0.85, 0.35, 24), this.mat(0xb5562b), c.x, 1.15, c.z);
+    const [cv, g] = this.canvas(96, 96);
+    g.fillStyle = '#e9d9b0'; g.fillRect(0, 0, 96, 96); g.strokeStyle = '#9a3b12'; g.lineWidth = 7; g.beginPath();
+    for (let i = 0; i < 6; i++) { const y = 14 + i * 13.6; g.moveTo(i % 2 ? 78 : 18, y); g.lineTo(i % 2 ? 18 : 78, y); g.lineTo(i % 2 ? 18 : 78, y + 13.6); }
+    g.stroke();
+    this.mesh(new T.CircleGeometry(0.72, 24).rotateX(-Math.PI / 2), this.mat(0xffffff, { map: this.texture(cv) }), c.x, 1.34, c.z);
   }
   private drawPower(p: Extract<Part, { t: 'power' }>): void {
     const x = p.side === 'L' ? 3 : 13, [c, g] = this.canvas(384, 192);

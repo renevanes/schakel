@@ -8,7 +8,7 @@
  */
 
 export type Side = 'L' | 'R';
-export type ChipType = '74HC08' | '74HC86' | '74HC283';
+export type ChipType = '74HC00' | '74HC08' | '74HC86' | '74HC283' | '74HC74' | 'NE555';
 export type LedColor = 'red' | 'green' | 'yellow';
 
 export interface Wire { t: 'wire'; from: string; to?: string; color?: string; toggle?: string; hi?: string; lo?: string }
@@ -18,19 +18,29 @@ export interface Btn { t: 'btn'; row: number; id: string }
 export interface Npn { t: 'npn'; col: string; row: number }
 export interface Chip { t: 'chip'; type: ChipType; row: number; id: string }
 export interface Power { t: 'power'; side: Side }
-export type Part = Wire | Res | Led | Btn | Npn | Chip | Power;
+/** Elco: de plus-poot is de lange, de streep op de behuizing wijst naar min. */
+export interface Cap { t: 'cap'; plus: string; min: string; uf: number }
+/** Lichtsensor: hoe meer licht, hoe makkelijker de stroom erdoor gaat. */
+export interface Ldr { t: 'ldr'; from: string; to: string }
+export type Part = Wire | Res | Led | Btn | Npn | Chip | Power | Cap | Ldr;
 
 /** Stand van knoppen en ingangsdraadjes: true is ingedrukt of op plus. */
 export type State = Record<string, boolean>;
 /** Per LED-id: 1 is aan, 0 is uit. */
 export type Leds = Record<string, number>;
+/** Wat de schakeling onthoudt tussen twee standen: uitgangen van poorten en flip-flops. */
+export type Mem = Record<string, number>;
 
-export interface Check { p?: string[]; same?: [string, string][]; diff?: [string, string][] }
+/** links: tussen deze twee punten hoort een onderdeel van dit soort te zitten, eventueel met een waarde. */
+export interface Check { p?: string[]; same?: [string, string][]; diff?: [string, string][]; links?: [string, string, 'res' | 'cap' | 'ldr', number?][] }
 
 export interface Circuit {
   steps: { add: Part[] }[];
   inputs: { id: string }[];
-  logic: (s: State) => Leds;
+  /** prev en was zijn de lampjes en de stand van vlak daarvoor; nodig voor schakelingen met geheugen. */
+  logic: (s: State, prev?: Leds, was?: State) => Leds;
+  /** Schakelingen met geheugen worden getest met een reeks standen in volgorde. */
+  sequence?: State[];
   /** true: de LED's worden ook uit de bedrading zelf berekend en vergeleken met logic. */
   simulate?: boolean;
   checks: Check[];
@@ -41,15 +51,30 @@ export interface Hole { col: string; row: number; net: string; key: string; rail
 
 interface QuadDef { pins: 14; vcc: 14; gnd: 7; outs: Record<number, [number, number]>; fn: (a: number, b: number) => number }
 interface AdderDef { pins: 16; vcc: 16; gnd: 8; adder: { a: number[]; b: number[]; cin: number; s: number[]; cout: number } }
-type ChipDef = QuadDef | AdderDef;
+interface FlopDef { pins: 14; vcc: 14; gnd: 7; flops: { clr: number; d: number; clk: number; pre: number; q: number; nq: number }[] }
+/** De tikker: de uitgang volgt state.tick zolang reset hoog is. De timing zelf wordt niet nagerekend. */
+interface TimerDef { pins: 8; vcc: 8; gnd: 1; timer: { out: number; reset: number } }
+type ChipDef = QuadDef | AdderDef | FlopDef | TimerDef;
 
 const quad = (fn: (a: number, b: number) => number): QuadDef => ({ pins: 14, vcc: 14, gnd: 7, outs: { 3: [1, 2], 6: [4, 5], 8: [9, 10], 11: [12, 13] }, fn });
 
 export const CHIPS: Record<ChipType, ChipDef> = {
+  '74HC00': quad((a, b) => (a && b ? 0 : 1)),
   '74HC08': quad((a, b) => (a && b ? 1 : 0)),
   '74HC86': quad((a, b) => (a !== b ? 1 : 0)),
   '74HC283': { pins: 16, vcc: 16, gnd: 8, adder: { a: [5, 3, 14, 12], b: [6, 2, 15, 11], cin: 7, s: [4, 1, 13, 10], cout: 9 } },
+  '74HC74': { pins: 14, vcc: 14, gnd: 7, flops: [{ clr: 1, d: 2, clk: 3, pre: 4, q: 5, nq: 6 }, { clr: 13, d: 12, clk: 11, pre: 10, q: 9, nq: 8 }] },
+  NE555: { pins: 8, vcc: 8, gnd: 1, timer: { out: 3, reset: 4 } },
 };
+
+/** Alle pootjes van een chip die een signaal afgeven. */
+export function outPins(type: ChipType): number[] {
+  const def = CHIPS[type];
+  if ('outs' in def) return Object.keys(def.outs).map(Number);
+  if ('adder' in def) return [...def.adder.s, def.adder.cout];
+  if ('flops' in def) return def.flops.flatMap((f) => [f.q, f.nq]);
+  return [def.timer.out];
+}
 
 /* ---------- Onderdelen maken (korte schrijfwijze voor de lessen) ---------- */
 export const W = (from: string, to: string, color?: string): Wire => ({ t: 'wire', from, to, color });
@@ -61,6 +86,8 @@ export const BTN = (row: number, id: string): Btn => ({ t: 'btn', row, id });
 export const NPN = (col: string, row: number): Npn => ({ t: 'npn', col, row });
 export const CHIP = (type: ChipType, row: number, id: string): Chip => ({ t: 'chip', type, row, id });
 export const PWR = (side: Side): Power => ({ t: 'power', side });
+export const CAP = (plus: string, min: string, uf: number): Cap => ({ t: 'cap', plus, min, uf });
+export const LDR = (from: string, to: string): Ldr => ({ t: 'ldr', from, to });
 
 /* ---------- Gaatjes en pootjes ---------- */
 const LEFT = 'abcde';
@@ -97,6 +124,8 @@ export function terminals(p: Part, state: State = {}): Hole[] {
     case 'npn': return [0, 1, 2].map((i) => parseHole(p.col + (p.row + i)));
     case 'chip': { const out: Hole[] = []; for (let n = 1; n <= CHIPS[p.type].pins; n++) out.push(parseHole(pinHole(p, n))); return out; }
     case 'power': return [parseHole(p.side + '+:1'), parseHole(p.side + '-:1')];
+    case 'cap': { const a = parseHole(p.plus); return [a, parseHole(p.min, a.row)]; }
+    case 'ldr': { const a = parseHole(p.from); return [a, parseHole(p.to, a.row)]; }
   }
 }
 
@@ -127,51 +156,97 @@ export function buildNets(c: Circuit, state: State = {}): Nets {
 }
 
 /* ---------- Simulatie uit de bedrading, voor lessen met chips ---------- */
-export function simulate(c: Circuit, state: State = {}): Leds {
+export interface Settled { leds: Leds; mem: Mem }
+
+/**
+ * Rekent uit welke lampjes branden, alleen op basis van de bedrading.
+ * mem is wat de schakeling van de vorige stand onthoudt; geef het terug bij de volgende aanroep.
+ */
+export function settle(c: Circuit, state: State = {}, mem: Mem = {}): Settled {
   const N = buildNets(c, state), parts = allParts(c);
   const supply = parts.find((p): p is Power => p.t === 'power');
   if (!supply) throw new Error('Geen voeding');
   const hiNet = N.net(supply.side + '+'), loNet = N.net(supply.side + '-');
-  const driver: Record<string, { chip: Chip; pin: number }> = {};
+  type Driver = { chip: Chip; pin: number };
+  const driver: Record<string, Driver> = {};
   for (const chip of Object.values(N.chips)) {
     const def = CHIPS[chip.type];
     if (N.net(pinHole(chip, def.vcc)) !== hiNet || N.net(pinHole(chip, def.gnd)) !== loNet) throw new Error(chip.id + ' heeft geen voeding');
-    const outPins = 'outs' in def ? Object.keys(def.outs).map(Number) : [...def.adder.s, def.adder.cout];
-    for (const pin of outPins) { const n = N.net(pinHole(chip, pin)); if (driver[n]) throw new Error('Twee uitgangen op één net'); driver[n] = { chip, pin }; }
+    for (const pin of outPins(chip.type)) { const n = N.net(pinHole(chip, pin)); if (driver[n]) throw new Error('Twee uitgangen op één net'); driver[n] = { chip, pin }; }
   }
   const resistors = parts.filter((p): p is Res => p.t === 'res').map((p) => terminals(p).map((t) => N.find(t.net)));
-  const busy: Record<string, boolean> = {};
-  const strong = (n: string): number | null => {
-    if (n === hiNet) return 1;
-    if (n === loNet) return 0;
-    const d = driver[n];
-    if (!d) return null;
-    if (busy[n]) throw new Error('Lus in de logica');
-    busy[n] = true;
-    const def = CHIPS[d.chip.type];
-    const pv = (pin: number): number => { const v = value(N.net(pinHole(d.chip, pin))); if (v === null) throw new Error(d.chip.id + ' pin ' + pin + ' zweeft'); return v; };
-    let out: number;
-    if ('outs' in def) { const ins = def.outs[d.pin]; out = def.fn(pv(ins[0]), pv(ins[1])); }
-    else {
-      const ad = def.adder; let a = 0, b = 0;
-      ad.a.forEach((p, i) => { a += pv(p) << i; }); ad.b.forEach((p, i) => { b += pv(p) << i; });
-      const sum = a + b + pv(ad.cin), i = ad.s.indexOf(d.pin);
-      out = i >= 0 ? (sum >> i) & 1 : (sum >> 4) & 1;
-    }
-    busy[n] = false;
-    return out;
-  };
+  const behind = (n: string): string[] => resistors.flatMap(([x, y]) => (x === n ? [y] : y === n ? [x] : []));
+  const val: Mem = { ...mem }, key = (d: Driver) => d.chip.id + '.' + d.pin;
+  const strong = (n: string): number | null => (n === hiNet ? 1 : n === loNet ? 0 : driver[n] ? val[key(driver[n])] ?? 1 : null);
   /** Een sterk signaal, of anders het signaal aan de andere kant van één weerstand. */
   const value = (n: string): number | null => {
     const s = strong(n);
     if (s !== null) return s;
-    for (const [x, y] of resistors) { const other = x === n ? y : y === n ? x : null; if (other !== null) { const v = strong(other); if (v !== null) return v; } }
+    for (const other of behind(n)) { const v = strong(other); if (v !== null) return v; }
     return null;
   };
+  const pin = (chip: Chip, p: number): number => { const v = value(N.net(pinHole(chip, p))); if (v === null) throw new Error(chip.id + ' pin ' + p + ' zweeft'); return v; };
+  const inputsOf = (d: Driver): number[] => {
+    const def = CHIPS[d.chip.type];
+    if ('outs' in def) return def.outs[d.pin];
+    if ('adder' in def) return [...def.adder.a, ...def.adder.b, def.adder.cin];
+    if ('flops' in def) { const f = def.flops.find((x) => x.q === d.pin || x.nq === d.pin)!; return [f.clr, f.d, f.clk, f.pre]; }
+    return [def.timer.reset];
+  };
+  /* Alleen de uitgangen die een lampje beïnvloeden doen mee. Ongebruikte poorten mogen zweven. */
+  const needed: Driver[] = [], seen = new Set<string>();
+  const need = (n: string): void => {
+    for (const m of [n, ...behind(n)]) {
+      const d = driver[m];
+      if (!d || seen.has(key(d))) continue;
+      seen.add(key(d)); needed.push(d);
+      for (const p of inputsOf(d)) need(N.net(pinHole(d.chip, p)));
+    }
+  };
+  const leds = parts.filter((p): p is Led => p.t === 'led');
+  for (const p of leds) for (const t of terminals(p)) need(N.find(t.net));
+
+  const evaluate = (d: Driver): number => {
+    const def = CHIPS[d.chip.type];
+    if ('outs' in def) { const ins = def.outs[d.pin]; return def.fn(pin(d.chip, ins[0]), pin(d.chip, ins[1])); }
+    if ('adder' in def) {
+      const ad = def.adder; let a = 0, b = 0;
+      ad.a.forEach((p, i) => { a += pin(d.chip, p) << i; }); ad.b.forEach((p, i) => { b += pin(d.chip, p) << i; });
+      const sum = a + b + pin(d.chip, ad.cin), i = ad.s.indexOf(d.pin);
+      return i >= 0 ? (sum >> i) & 1 : (sum >> 4) & 1;
+    }
+    if ('timer' in def) return pin(d.chip, def.timer.reset) && state.tick ? 1 : 0;
+    const f = def.flops.find((x) => x.q === d.pin || x.nq === d.pin)!;
+    return val[key(d)] ?? (d.pin === f.q ? 0 : 1);
+  };
+  const relax = (): void => {
+    for (let i = 0; i < 40; i++) {
+      let changed = false;
+      for (const d of needed) { const v = evaluate(d); if (val[key(d)] !== v) { val[key(d)] = v; changed = true; } }
+      if (!changed) return;
+    }
+    throw new Error('De schakeling komt niet tot rust');
+  };
+  relax();
+  /* Flip-flops nemen hun ingang alleen over op het moment dat de klok van 0 naar 1 gaat. */
+  const done = new Set<string>();
+  for (const d of needed) {
+    const def = CHIPS[d.chip.type];
+    if (!('flops' in def)) continue;
+    const i = def.flops.findIndex((x) => x.q === d.pin || x.nq === d.pin), f = def.flops[i], id = d.chip.id + '.clk' + i;
+    if (done.has(id)) continue;
+    done.add(id);
+    const clk = pin(d.chip, f.clk), before = mem[id] ?? clk;
+    let q = val[d.chip.id + '.' + f.q] ?? 0;
+    if (!pin(d.chip, f.pre)) q = 1; else if (!pin(d.chip, f.clr)) q = 0; else if (!before && clk) q = pin(d.chip, f.d);
+    val[d.chip.id + '.' + f.q] = q; val[d.chip.id + '.' + f.nq] = q ? 0 : 1; val[id] = clk;
+  }
+  if (done.size) relax();
   const out: Leds = {};
-  for (const p of parts) if (p.t === 'led') { const [a, k] = terminals(p); out[p.id] = value(N.find(a.net)) === 1 && value(N.find(k.net)) === 0 ? 1 : 0; }
-  return out;
+  for (const p of leds) { const [a, k] = terminals(p); out[p.id] = value(N.find(a.net)) === 1 && value(N.find(k.net)) === 0 ? 1 : 0; }
+  return { leds: out, mem: val };
 }
+export const simulate = (c: Circuit, state: State = {}, mem: Mem = {}): Leds => settle(c, state, mem).leds;
 
 /* ---------- Stroompad: de weg van plus, door een brandend lampje, naar min ---------- */
 export interface FlowStep { from: Hole; to: Hole; part: Part | null }
@@ -197,8 +272,7 @@ export function flowPaths(c: Circuit, state: State, leds: Leds): FlowPath[] {
     if (p.t === 'btn') { link(t[0], t[1], p); link(t[2], t[3], p); if (state[p.id]) { link(t[0], t[2], p); link(t[1], t[3], p); } }
     if (p.t === 'npn') link(t[0], t[2], p);
     if (p.t === 'chip') {
-      const def = CHIPS[p.type], outs = 'outs' in def ? Object.keys(def.outs).map(Number) : [...def.adder.s, def.adder.cout];
-      for (const pin of outs) link(t[def.vcc - 1], t[pin - 1], p);
+      for (const pin of outPins(p.type)) link(t[CHIPS[p.type].vcc - 1], t[pin - 1], p);
     }
   }
   /* Gaatjes op dezelfde strip zitten onder het bord aan elkaar. */
@@ -243,29 +317,37 @@ export function checkCircuit(c: Circuit): string[] {
     if (used.has(t.key)) errors.push('Twee pootjes in gat ' + t.key);
     used.add(t.key);
   }
-  const ids = c.inputs.map((i) => i.id);
-  for (let m = 0; m < 1 << ids.length; m++) {
-    const st: State = {};
-    ids.forEach((id, i) => { st[id] = !!(m & (1 << i)); });
-    const label = JSON.stringify(st), N = buildNets(c, st);
+  const ids = c.inputs.map((i) => i.id), runs: State[] = [];
+  if (c.sequence) runs.push(...c.sequence);
+  else for (let m = 0; m < 1 << ids.length; m++) { const st: State = {}; ids.forEach((id, i) => { st[id] = !!(m & (1 << i)); }); runs.push(st); }
+  let mem: Mem = {}, prev: Leds = {}, was: State = {};
+  runs.forEach((st, n) => {
+    const label = (c.sequence ? 'stap ' + (n + 1) + ' ' : '') + JSON.stringify(st), N = buildNets(c, st);
     for (const side of ['L', 'R']) if (N.net(side + '+') === N.net(side + '-')) errors.push('Kortsluiting tussen plus en min bij ' + label);
     if (N.net('L+') === N.net('R-') || N.net('R+') === N.net('L-')) errors.push('Kortsluiting tussen links en rechts bij ' + label);
-    const want = c.logic(st);
+    const want = c.sequence ? c.logic(st, prev, was) : c.logic(st);
     if (c.simulate) {
       try {
-        const sim = simulate(c, st);
-        for (const k of Object.keys(want)) if ((want[k] ? 1 : 0) !== sim[k]) errors.push('LED ' + k + ' wijkt af bij ' + label);
+        const r = settle(c, st, c.sequence ? mem : {});
+        mem = r.mem;
+        for (const k of Object.keys(want)) if ((want[k] ? 1 : 0) !== r.leds[k]) errors.push('LED ' + k + ' wijkt af bij ' + label);
       } catch (e) { errors.push((e as Error).message + ' bij ' + label); }
     }
-    const lit = Object.keys(want).filter((k) => want[k]), paths = flowPaths(c, st, want);
-    for (const k of lit) if (!paths.some((p) => p.led === k)) errors.push('LED ' + k + ' brandt zonder gesloten kring bij ' + label);
-  }
+    const paths = flowPaths(c, st, want);
+    for (const k of Object.keys(want).filter((x) => want[x])) if (!paths.some((p) => p.led === k)) errors.push('LED ' + k + ' brandt zonder gesloten kring bij ' + label);
+    prev = want; was = st;
+  });
   for (const chk of c.checks) {
     const st: State = {};
     (chk.p ?? []).forEach((id) => { st[id] = true; });
     const N = buildNets(c, st);
     (chk.same ?? []).forEach(([a, b]) => { if (N.net(a) !== N.net(b)) errors.push(a + ' hoort verbonden te zijn met ' + b); });
     (chk.diff ?? []).forEach(([a, b]) => { if (N.net(a) === N.net(b)) errors.push(a + ' mag niet verbonden zijn met ' + b); });
+    (chk.links ?? []).forEach(([a, b, kind, size]) => {
+      const want = [N.net(a), N.net(b)].sort().join('|');
+      const ok = parts.some((p) => p.t === kind && terminals(p).map((t) => N.find(t.net)).sort().join('|') === want && (size === undefined || (p.t === 'res' ? p.ohm : p.t === 'cap' ? p.uf : size) === size));
+      if (!ok) errors.push('Tussen ' + a + ' en ' + b + ' ontbreekt een onderdeel (' + kind + (size ? ' ' + size : '') + ')');
+    });
   }
   return errors;
 }

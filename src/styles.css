@@ -39,6 +39,7 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .pill { font-size: 12px; font-weight: 700; padding: 2px 8px; border-radius: 99px; border: 1px solid var(--line); color: var(--muted); white-space: nowrap; }
 .pill.own { border-color: var(--hl); color: var(--hl); white-space: normal; }
 .pill.ok { border-color: var(--ok); color: var(--ok); }
+.pill.bad { border-color: var(--plus); color: var(--plus); }
 main { display: flex; flex-direction: column; gap: 16px; }
 .stack { display: flex; flex-direction: column; gap: 12px; }
 .lead { color: var(--muted); max-width: 60ch; font-size: 18px; }
@@ -145,3 +146,13 @@ ul.plain { margin: 0; padding-left: 20px; display: flex; flex-direction: column;
 .sheet > div { background: var(--surface); width: 100%; max-width: 680px; margin: 0 auto; border-radius: 18px 18px 0 0; padding: 18px 16px 24px; display: flex; flex-direction: column; gap: 8px; max-height: 80vh; overflow: auto; }
 .sheet .x { color: var(--muted); }
 @media (prefers-reduced-motion: reduce) { * { scroll-behavior: auto !important; transition: none !important; } }
+
+/* Bouwtest */
+.test { padding: 14px; border: 1px solid var(--line); }
+.test h3 { margin: 14px 0 6px; }
+.test summary { display: flex; justify-content: space-between; gap: 8px; align-items: center; }
+.checks { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 10px; }
+.checks label { display: flex; gap: 10px; align-items: flex-start; }
+.checks input { width: 22px; height: 22px; margin-top: 2px; flex: none; accent-color: var(--ok); }
+.checks .tstep b { font: 600 0.92em var(--mono); background: var(--hl-soft); padding: 1px 5px; border-radius: 5px; white-space: nowrap; }
+textarea.search { resize: vertical; }
