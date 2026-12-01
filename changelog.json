@@ -1,5 +1,14 @@
 [
   {
+    "version": "0.21",
+    "date": "2026-12-01",
+    "changes": [
+      "Tijd, niveau en soort les staan nu als icoontjes: een klokje met minuten, drie streepjes voor het niveau en een hamer of scherm. Bij het leerpad staat wat ze betekenen.",
+      "Elke les heeft een kaartje In het echt: een tekening van een apparaat dat net zo werkt, zoals een zaklamp, deurbel, lantaarnpaal of wekker.",
+      "In het leerpad zie je bij elke les die tekening, zodat je in één oogopslag ziet waar het over gaat."
+    ]
+  },
+  {
     "version": "0.20",
     "date": "2026-12-01",
     "changes": [
