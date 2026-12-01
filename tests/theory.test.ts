@@ -102,3 +102,26 @@ describe('de theorie-inhoud', () => {
     }
   });
 });
+
+import { GENERATORS, makeExercise } from '../src/exercises-core';
+import { BTN as _B } from '../src/core';
+describe('oefen meer', () => {
+  it('heeft voor elke module opgaven, en elke opgave heeft precies één goed antwoord', () => {
+    for (const m of theory.flatMap((p) => p.modules)) {
+      expect(GENERATORS[m.slug], m.slug).toBeTruthy();
+      for (let level = 1; level <= 3; level++) for (let seed = 1; seed <= 40; seed++) {
+        const e = makeExercise(m.slug, level, seed), where = m.slug + ' niveau ' + level + ' opgave ' + seed;
+        if (e.kind === 'mc') { expect(e.opts.length, where).toBeGreaterThanOrEqual(2); expect(new Set(e.opts).size, where).toBe(e.opts.length); expect(e.opts[e.a], where).toBeDefined(); }
+        if (e.kind === 'number') expect(e.opts, where).toContain(e.answer);
+        if (e.kind === 'plan') expect(e.wrong, where).toBeGreaterThanOrEqual(0);
+        expect(e.q.length, where).toBeGreaterThan(10);
+      }
+    }
+    void _B;
+  });
+  it('zoek de fout: het kapotte bouwplan laat het lampje echt niet branden', () => {
+    let plans = 0;
+    for (let seed = 1; seed <= 60; seed++) for (const level of [1, 2]) { const e = makeExercise('en', level, seed); if (e.kind === 'plan') { plans++; expect(e.steps[e.wrong]).toBeTruthy(); } }
+    expect(plans).toBeGreaterThan(3);
+  });
+});

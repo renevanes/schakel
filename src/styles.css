@@ -513,3 +513,10 @@ p.q { font: 600 18px var(--display); margin: 0; }
 .circuit { max-width: 100%; }
 .win { border-left: 5px solid var(--ok); }
 .vid video { width: 100%; max-width: 360px; display: block; margin: 10px auto 0; border-radius: 14px; background: #eef2f5; aspect-ratio: 9 / 16; }
+
+.bulb.ask { fill: var(--hl-soft); stroke: var(--hl); stroke-dasharray: 4 3; }
+.qmark-t { font: 700 15px var(--display); fill: var(--hl); text-anchor: middle; }
+.opts.grid { display: grid; grid-template-columns: 1fr 1fr; } .opts.grid button { text-align: center; font: 700 22px var(--display); }
+.opts.plan { list-style: none; padding: 0; margin: 0; } .opts.plan button { width: 100%; display: flex; gap: 10px; align-items: flex-start; }
+.tt.fill .cell { min-width: 64px; min-height: 40px; border-radius: 10px; border: 2px solid var(--line); background: var(--surface); font: 700 18px var(--mono); }
+.tt.fill .cell.right { border-color: var(--ok); } .tt.fill .cell.wrong { border-color: var(--plus); }

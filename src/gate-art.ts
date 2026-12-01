@@ -38,3 +38,21 @@ export function gateFigure(g: GateName, a: boolean, b: boolean, out: boolean): s
     gateShape(g, 70, 40, out) + '<path d="M130 40H168" class="wire' + (out ? ' on' : '') + '"/>' +
     '<circle cx="180" cy="40" r="12" class="bulb' + (out ? ' on' : '') + '"/></svg>';
 }
+
+/** Een poort als vraag: de ingangen staan vast, op de plek van het lampje staat een vraagteken. */
+export function gateQuestion(g: GateName, a: boolean, b: boolean): string {
+  const two = g !== 'NOT';
+  const wire = (y: number, on: boolean, to: number) => '<path d="M8 ' + y + 'H' + to + '" class="wire' + (on ? ' on' : '') + '"/>';
+  return '<svg class="gate-svg" viewBox="0 0 200 80" role="img" aria-label="' + gateLabel(g) + '">' +
+    (two ? wire(30, a, 72) + wire(50, b, 72) + '<text x="0" y="34" class="pin">A</text><text x="0" y="54" class="pin">B</text>' : wire(40, a, 70) + '<text x="0" y="44" class="pin">A</text>') +
+    gateShape(g, 70, 40, false) + '<path d="M130 40H168" class="wire"/><circle cx="180" cy="40" r="12" class="bulb ask"/><text x="180" y="45" class="qmark-t">?</text></svg>';
+}
+
+/** Twee poorten achter elkaar als vraag: A en B in de eerste, dat antwoord en C in de tweede. */
+export function chainQuestion(g1: GateName, g2: GateName, a: boolean, b: boolean, c: boolean): string {
+  const w = (d: string, on: boolean) => '<path d="' + d + '" class="wire' + (on ? ' on' : '') + '"/>';
+  return '<svg class="gate-svg" viewBox="0 0 280 100" role="img" aria-label="' + gateLabel(g1) + ', ' + gateLabel(g2) + '">' +
+    w('M8 25H52', a) + w('M8 45H52', b) + w('M8 80H130V65H142', c) + '<text x="0" y="29" class="pin">A</text><text x="0" y="49" class="pin">B</text><text x="0" y="84" class="pin">C</text>' +
+    gateShape(g1, 50, 35, false) + '<path d="M110 35H125V45H142" class="wire"/>' + gateShape(g2, 140, 55, false) +
+    '<path d="M200 55H246" class="wire"/><circle cx="258" cy="55" r="12" class="bulb ask"/><text x="258" y="60" class="qmark-t">?</text></svg>';
+}

@@ -27,11 +27,15 @@ import { realWorldCard } from './real-world';
 import { videos } from './content/videos';
 import { renderModule, renderTheory } from './theory';
 import { renderGame } from './games';
-import { renderProefbord } from './proefbord';
+import { renderExercises } from './exercises';
+import { renderProefbord, VARIANTS } from './proefbord';
 import { boardExplorer, computerSim, renderAbout, renderHome, renderLearn, renderMore, renderNews, renderOrder, renderProgress } from './pages';
 import { digitSvg, metaBadges, ioFigure, loopFigure, partStrip, predictFigure, readAloud, screenHero, storyFigure } from './visuals';
 import { lessonGuide, $, C, LED_CSS, install, lessonById, partRow, rich, save, store, view } from './shared';
 import { lang, setLang, t } from './i18n';
+
+/** De namen van de proefbord-opdrachten, voor de knoppen bij de varianten. */
+const PROEF_TITLES = (): Record<number, string> => ({ 4: t('Slot met drie knoppen'), 5: t('Deurbel met twee knoppen'), 6: t('Alarm met drie ramen'), 7: t('Traplamp met drie knoppen'), 8: t('Twee lampjes, één knop'), 9: t('Alleen A, niet B') });
 
 type Phase = 'doel' | 'probeer' | 'voorspel' | 'bouw' | 'test' | 'snap' | 'verder';
 const PHASE_NAME: Record<Phase, string> = { doel: t('Doel'), probeer: t('Probeer'), voorspel: t('Voorspel'), bouw: t('Bouw'), test: t('Test'), snap: t('Snap'), verder: t('Verder') };
@@ -148,6 +152,7 @@ function renderLesson(id: number): void {
         return lessonReward + '<h2>' + t('Verder, als je wilt') + '</h2><p class="note">' + t('Je bent klaar met deze les. Alles hieronder is extra.') + '</p>' +
           (inChapter.every((l) => store.done[l.slug]) ? '<div class="card stack safe"><h3>' + t('Hoofdstuk ') + chapter.title + t(' is klaar') + '</h3><p>' + t('Je hebt alle ') + inChapter.length + t(' lessen van dit hoofdstuk gedaan. Bij ') + '<a href="#voortgang">' + t('Mijn voortgang') + '</a>' + t(' zie je wat je al kunt.') + '</p></div>' : '') +
           '<a class="btn" href="#oefenen-' + L.id + '">' + t('Oefen deze les in drie vragen') + '</a>' +
+          (VARIANTS[L.slug] ? '<div class="card stack"><h3>' + t('Nog een keer, maar anders') + '</h3><p class="note">' + t('Bouw een variant op het proefbord. Schakel kijkt na of hij werkt.') + '</p><div class="row">' + VARIANTS[L.slug].map((n) => '<a class="btn" href="#proefbord-' + n + '">' + PROEF_TITLES()[n] + '</a>').join('') + '</div></div>' : '') +
           '<div class="card stack"><h3>' + t('Uitdaging') + '</h3><p>' + L.challenge + '</p>' + (L.slug === 'de-rekenmachine' ? '<details><summary>' + t('Controleer je antwoord') + '</summary><p>' + t('15 + 15 = 30. De lampjes 16, 8, 4 en 2 branden. Het lampje van 1 is uit. Met alle vijf aan zou je 31 lezen.') + '</p></details>' : '') + '</div>' +
           '<details class="card fold"><summary>' + t('Hoe werkt dit echt?') + '</summary>' + lvl(1) + '</details>' +
           (lvl(2) ? '<details class="card fold"><summary>' + t('Voor de echte bouwer') + '</summary>' + lvl(2) + '</details>' : '') +
@@ -301,10 +306,10 @@ function route(): void {
   if (stage) { stage.dispose(); stage = null; }
   clearInterval(ticker);
   view.onclick = null; view.onchange = null;
-  const h = (location.hash || '#start').slice(1), m = /^les-(\d+)$/.exec(h), page = (h.startsWith('theorie-') || h.startsWith('spel-') ? PAGES.theorie : h.startsWith('werktafel-') ? PAGES.werktafel : h.startsWith('project-') ? PAGES.projecten : PAGES[h]) ?? PAGES.start;
+  const h = (location.hash || '#start').slice(1), m = /^les-(\d+)$/.exec(h), page = (h.startsWith('proefbord-') ? PAGES.proefbord : h.startsWith('theorie-') || h.startsWith('spel-') || h.startsWith('meer-oefenen-') ? PAGES.theorie : h.startsWith('werktafel-') ? PAGES.werktafel : h.startsWith('project-') ? PAGES.projecten : PAGES[h]) ?? PAGES.start;
   const chapter = /^hoofdstuk-(\d+)$/.exec(h);
   const practice = /^oefenen-(\d+)$/.exec(h);
-  if (h.startsWith('theorie-')) renderModule(h.slice(8)); else if (h.startsWith('spel-')) renderGame(h.slice(5)); else if (practice) renderPractice(lessonById(+practice[1])); else if (chapter) renderLearn(+chapter[1]); else if (m) renderLesson(+m[1]); else page.render();
+  if (/^proefbord-\d+$/.test(h)) renderProefbord(+h.slice(10)); else if (h.startsWith('meer-oefenen-')) renderExercises(h.slice(13)); else if (h.startsWith('theorie-')) renderModule(h.slice(8)); else if (h.startsWith('spel-')) renderGame(h.slice(5)); else if (practice) renderPractice(lessonById(+practice[1])); else if (chapter) renderLearn(+chapter[1]); else if (m) renderLesson(+m[1]); else page.render();
   if (!m && page.sub) view.insertAdjacentHTML('afterbegin', '<a class="back" href="#meer">' + t('← Meer') + '</a>');
   const tab = m || chapter || practice ? 'leren' : page.tab;
   document.querySelectorAll<HTMLElement>('.tabs a').forEach((a) => { if (a.dataset.tab === tab) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); });

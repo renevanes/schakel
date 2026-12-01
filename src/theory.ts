@@ -288,6 +288,7 @@ export function renderModule(slug: string): void {
         (ans !== null ? '<p class="say">' + (ans === q.a ? t('Goed!') : t('Net niet.')) + ' ' + q.why + '</p>' : '') + '</div>';
     }).join('') +
       (all ? '<div class="card stack win"><h3>' + got + t(' van ') + m.quiz.length + t(' goed') + '</h3>' + (got < m.quiz.length ? '<button class="btn" type="button" data-retry>' + t('Probeer opnieuw') + '</button>' : '<p>' + t('Helemaal goed. Knap!') + '</p>') + '</div>' +
+        '<a class="btn" href="#meer-oefenen-' + m.slug + '">' + t('Oefen meer, met steeds andere opgaven') + '</a>' +
         (game ? '<a class="btn" href="#spel-' + game.key + '">' + gameIcon(game.key) + ' ' + t('Speel: ') + game.title + '</a>' : '') +
         (lesson ? '<a class="btn" href="#les-' + lesson.id + '">' + t('Bouw het echt: ') + lesson.title + '</a>' : '') +
         '<div class="row">' + (next ? '<a class="btn primary" href="#theorie-' + next.slug + '">' + t('Volgende: ') + next.title + '</a>' : '<a class="btn primary" href="#theorie">' + t('Terug naar Theorie') + '</a>') + '</div>' : '');
