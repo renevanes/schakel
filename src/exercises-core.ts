@@ -196,8 +196,55 @@ const planFault: Gen = (level, r) => {
   return { kind: 'plan', q: t('In dit bouwplan zit één fout: het lampje gaat niet branden. Tik op de stap die fout is.'), steps: broken.map(describe), wrong: pick.i, why: pick.why };
 };
 
+/* ---------- Hoe onderdelen werken ---------- */
+const ohmGen: Gen = (level, r) => {
+  if (level === 1) {
+    const bigger = r() < 0.5;
+    return mc(r, bigger ? t('Je kiest een grotere stroomrem. Wat doet de stroom?') : t('Je kiest een kleinere stroomrem. Wat doet de stroom?'), bigger ? t('Minder stroom') : t('Meer stroom'), [bigger ? t('Meer stroom') : t('Minder stroom'), t('Blijft gelijk')], t('Meer remmen geeft minder stroom, minder remmen meer.'));
+  }
+  const v = [3, 5, 9, 12][Math.floor(r() * 4)], rr = [100, 220, 470, 1000, 10000][Math.floor(r() * 5)], ma = (v / rr) * 1000;
+  const fmt = (x: number) => (x >= 10 ? String(Math.round(x)) : (Math.round(x * 10) / 10).toString().replace('.', lang === 'en' ? '.' : ',')) + ' mA';
+  return mc(r, f(t('{v} volt en een stroomrem van {r} ohm. Hoeveel stroom loopt er, ongeveer?'), { v, r: rr }), fmt(ma), [fmt(ma * 10), fmt(ma / 10), fmt(ma * 2)], f(t('Stroom = spanning / weerstand: {v} / {r} = {a} ampère, dat is {m}.'), { v, r: rr, a: (v / rr).toFixed(4).replace('.', lang === 'en' ? '.' : ','), m: fmt(ma) }));
+};
+const MATERIALS: [string, 0 | 1 | 2][] = [[t('koper'), 0], [t('zilver'), 0], [t('aluminium'), 0], [t('ijzer'), 0], [t('plastic'), 1], [t('rubber'), 1], [t('glas'), 1], [t('hout'), 1], [t('silicium'), 2]];
+const matGen: Gen = (_l, r) => {
+  const [m, kind] = MATERIALS[Math.floor(r() * MATERIALS.length)], names = [t('Geleider'), t('Isolator'), t('Halfgeleider')];
+  return mc(r, f(t('Wat is {m}?'), { m }), names[kind], names.filter((_, i) => i !== kind), [t('Metalen hebben losse elektronen: geleiders.'), t('Hier zitten de elektronen vast: een isolator.'), t('Silicium geleidt alleen als jij dat regelt: een halfgeleider.')][kind]);
+};
+const NP: [string, 'N' | 'P'][] = [[t('Er zitten losse elektronen extra in.'), 'N'], [t('Er ontbreken elektronen: er zijn gaten.'), 'P'], [t('Genoemd naar de negatieve lading van elektronen.'), 'N'], [t('Genoemd naar positief, omdat er elektronen ontbreken.'), 'P'], [t('Aan deze kant zit de anode van een diode.'), 'P'], [t('Aan deze kant zit de kathode van een diode.'), 'N'], [t('Het dunne middelste laagje van een NPN-transistor.'), 'P']];
+const npGen: Gen = (_l, r) => {
+  const [text, k] = NP[Math.floor(r() * NP.length)];
+  return mc(r, f(t('N of P? {s}'), { s: text }), k, [k === 'N' ? 'P' : 'N'], k === 'N' ? t('N: extra elektronen, negatief.') : t('P: gaten, positief.'));
+};
+const diodeGen: Gen = (level, r) => {
+  if (level === 1) {
+    const kat = r() < 0.5;
+    return mc(r, kat ? t('Welke poot van een lampje is de kathode?') : t('Welke poot van een lampje is de anode?'), kat ? t('De korte poot') : t('De lange poot'), [kat ? t('De lange poot') : t('De korte poot'), t('Dat maakt niet uit')], t('Lang is anode (plus), kort is kathode (min).'));
+  }
+  const longPlus = r() < 0.5, two = level === 3 && r() < 0.5;
+  if (two) {
+    const second = r() < 0.5, lit = longPlus && second;
+    return mc(r, f(t('Twee lampjes achter elkaar. Bij het eerste gaat de lange poot naar {a}, bij het tweede {b}. Branden ze?'), { a: longPlus ? t('plus') : t('min'), b: second ? t('ook naar plus') : t('naar min') }), lit ? t('Ja') : t('Nee'), [lit ? t('Nee') : t('Ja')], t('Achter elkaar moeten ze allebei goed om staan, anders houdt één muurtje alles tegen.'));
+  }
+  return mc(r, f(t('De lange poot van het lampje zit aan de kant van {s}. Brandt het?'), { s: longPlus ? t('plus') : t('min') }), longPlus ? t('Ja') : t('Nee'), [longPlus ? t('Nee') : t('Ja')], longPlus ? t('Plus aan de anode: het muurtje wordt dun.') : t('Plus aan de kathode: het muurtje houdt de stroom tegen.'));
+};
+const transGen: Gen = (level, r) => {
+  if (level === 1) {
+    const on = r() < 0.5;
+    return mc(r, on ? t('Er gaat een klein stroompje in de basis. Wat doet het lampje aan de collector?') : t('Er gaat geen stroompje in de basis. Wat doet het lampje aan de collector?'), on ? t('Het brandt') : t('Het is uit'), [on ? t('Het is uit') : t('Het brandt')], on ? t('Een stroompje in de basis opent het deurtje.') : t('Zonder stroompje blijft het deurtje dicht.'));
+  }
+  const Q: [string, string][] = [[t('Welk pootje zit aan het dunne P-laagje?'), 'basis'], [t('Via welk pootje komt de grote stroom binnen, van het lampje?'), 'collector'], [t('Via welk pootje gaat de stroom naar min?'), 'emitter'], [t('Welk pootje zit in het midden bij de BC547?'), 'basis']];
+  const [q, a] = Q[Math.floor(r() * Q.length)], names: Record<string, string> = { basis: t('De basis'), collector: t('De collector'), emitter: t('De emitter') };
+  return mc(r, q, names[a], Object.keys(names).filter((k) => k !== a).map((k) => names[k]), t('Collector en emitter zitten aan de N-kanten, de basis aan het dunne P-laagje.'));
+};
+
 /** Welke opgaven bij welke module horen. Ze worden om de beurt gekozen, met toeval. */
 export const GENERATORS: Record<string, Gen[]> = {
+  'stroom-en-spanning': [ohmGen],
+  geleiders: [matGen],
+  'n-en-p': [npGen],
+  'diode-en-led': [diodeGen],
+  'de-transistor': [transGen],
   'aan-en-uit': [switches, readBits],
   niet: [notChain, gateOut(['NOT'])],
   en: [gateOut(['AND']), series, planFault],

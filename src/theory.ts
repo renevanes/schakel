@@ -7,7 +7,7 @@ import { partTitles, theoryEn } from './content/en-theorie';
 import { gateFigure, gateLabel, gateShort } from './gate-art';
 import { lang, t } from './i18n';
 import { computerSim } from './pages';
-import { $, C, save, store, view } from './shared';
+import { $, C, linkTerms, save, store, view } from './shared';
 import { addColumns, alu, fromBits, gate, latch, rng, subtract, toBits, truthTable, weights, type AluOp, type GateName } from './theory-core';
 import { GAMES, gameIcon } from './games';
 
@@ -32,6 +32,11 @@ const theoryLog = (): Record<string, number> => (store.theory ??= {});
 
 /* ---------- Kleine bouwstenen ---------- */
 const MOD_ICON: Record<string, string> = {
+  flow: '<path d="M4 20h32"/><circle cx="10" cy="20" r="2.5" class="f"/><circle cx="20" cy="20" r="2.5" class="f"/><circle cx="30" cy="20" r="2.5" class="f"/><path d="M28 14l6 6-6 6"/>',
+  atom: '<circle cx="20" cy="20" r="4"/><ellipse cx="20" cy="20" rx="15" ry="6"/><ellipse cx="20" cy="20" rx="15" ry="6" transform="rotate(60 20 20)"/><ellipse cx="20" cy="20" rx="15" ry="6" transform="rotate(-60 20 20)"/>',
+  np: '<rect x="5" y="10" width="15" height="20"/><rect x="20" y="10" width="15" height="20"/><text x="12.5" y="24" font-size="10" text-anchor="middle" stroke="none" fill="currentColor">N</text><text x="27.5" y="24" font-size="10" text-anchor="middle" stroke="none" fill="currentColor">P</text>',
+  diode: '<path d="M4 20h10M26 20h10M14 11l12 9-12 9z"/><path d="M26 11v18"/>',
+
   switch: '<path d="M6 26h8l16-10M30 26h8"/><circle cx="14" cy="26" r="2"/><circle cx="30" cy="26" r="2"/>',
   not: '<path d="M10 10l18 10-18 10z"/><circle cx="31" cy="20" r="3"/>',
   and: '<path d="M10 9h10a11 11 0 0 1 0 22H10z"/>',
@@ -141,6 +146,82 @@ function mountWidget(el: HTMLElement, w: Widget, report: (s: State) => void): vo
       draw = () => '<div class="ticker"><svg class="bucket small" viewBox="0 0 120 120" aria-hidden="true"><path d="M30 20h60l-8 90H38z" class="pail"/><clipPath id="bk2"><path d="M30 20h60l-8 90H38z"/></clipPath><rect x="20" y="20" width="80" height="90" class="water loopfill" clip-path="url(#bk2)"/></svg>' +
         '<span class="lamp on blink" style="--c:#e0b000"><i></i>' + t('lampje') + '</span></div><p class="note">' + t('Vollopen: lampje aan. Leeglopen: lampje uit.') + '</p>';
       break;
+    case 'electrons':
+      draw = () => {
+        const on = !!s.A; s.closed = on;
+        return '<svg class="loop-svg" viewBox="0 0 220 120" aria-hidden="true"><rect x="30" y="20" width="160" height="80" rx="14" class="wire-base"/>' +
+          (on ? '<rect x="30" y="20" width="160" height="80" rx="14" class="e-flow"/>' : '<rect x="30" y="20" width="160" height="80" rx="14" class="e-still"/><path d="M105 14v12" class="cut"/>') +
+          '<path d="M18 52h24M24 60h12" class="batt"/><text x="45" y="58" class="pin">+</text><circle cx="190" cy="60" r="12" class="bulb' + (on ? ' on' : '') + '"/></svg>' +
+          '<div class="row ins">' + tog('A', t('Kring dicht'), on) + '</div><p class="note">' + (on ? t('De elektronen schuiven allemaal tegelijk een stukje op. Zo komt de stroom meteen aan.') : t('Open kring: de elektronen staan stil.')) + '</p>';
+      };
+      break;
+    case 'ohm': {
+      s.v = 5; s.r = 220;
+      draw = () => {
+        const v = s.v as number, r = s.r as number, ma = (v / r) * 1000, too = ma > 25; s.ma = ma;
+        const bright = Math.min(1, ma / 20), speed = Math.max(0.25, Math.min(6, 20 / Math.max(ma, 0.5)));
+        const num = (x: number) => (x >= 10 ? Math.round(x) : Math.round(x * 10) / 10).toString().replace('.', lang === 'en' ? '.' : ',');
+        return '<div class="row chips"><span class="chip-label">' + t('Spanning') + '</span>' + [3, 5, 9].map((x) => '<button type="button" class="chip" data-v="' + x + '" aria-pressed="' + (x === v) + '">' + x + ' V</button>').join('') + '</div>' +
+          '<div class="row chips"><span class="chip-label">' + t('Stroomrem') + '</span>' + [220, 470, 1000, 10000].map((x) => '<button type="button" class="chip" data-r="' + x + '" aria-pressed="' + (x === r) + '">' + (x >= 1000 ? x / 1000 + 'k' : x) + '</button>').join('') + '</div>' +
+          '<svg class="loop-svg" viewBox="0 0 220 120" aria-hidden="true"><rect x="30" y="20" width="160" height="80" rx="14" class="wire-base"/><rect x="30" y="20" width="160" height="80" rx="14" class="e-flow" style="animation-duration:' + speed.toFixed(2) + 's"/>' +
+          '<rect x="90" y="12" width="40" height="16" rx="4" class="res-body"/><path d="M18 52h24M24 60h12" class="batt"/><text x="45" y="58" class="pin">+</text>' +
+          '<circle cx="190" cy="60" r="12" class="bulb on" style="opacity:' + (0.15 + 0.85 * bright).toFixed(2) + '"/>' + (too ? '<text x="190" y="40" class="boom">!</text>' : '') + '</svg>' +
+          '<p class="say">' + v + ' V / ' + (r >= 1000 ? r / 1000 + 'k' : r) + ' Ω = ' + num(ma) + ' mA</p><p class="note">' + (too ? t('Te veel stroom: zo gaat het lampje stuk. Kies een grotere stroomrem.') : ma < 2 ? t('Heel weinig stroom: het lampje gloeit nauwelijks.') : t('Prima: het lampje brandt en blijft heel.')) + '</p>';
+      };
+      click = (d) => { if (d.v) s.v = +d.v; if (d.r) s.r = +d.r; };
+      break;
+    }
+    case 'material': {
+      s.m = 'cu';
+      const MATS: [string, string, number, string][] = [['cu', t('Koper'), 10, t('Veel losse elektronen: geleidt heel goed.')], ['plastic', t('Plastic'), 0, t('Alle elektronen zitten vast: geleidt niet.')], ['si', t('Silicium'), 2, t('Bijna alles zit vast: geleidt een heel klein beetje.')], ['sin', t('Silicium met een snufje'), 6, t('Door het snufje extra losse elektronen: geleidt goed.')]];
+      draw = () => {
+        const m = MATS.find((x) => x[0] === s.m)!, atoms: string[] = [], free: string[] = [];
+        for (let r = 0; r < 3; r++) for (let c = 0; c < 6; c++) atoms.push('<circle cx="' + (25 + c * 34) + '" cy="' + (25 + r * 34) + '" r="9" class="atom"/><circle cx="' + (34 + c * 34) + '" cy="' + (19 + r * 34) + '" r="3" class="e-bound"/>');
+        for (let i = 0; i < m[2]; i++) free.push('<circle cx="' + (10 + ((i * 37) % 200)) + '" cy="' + (42 + (i % 3) * 34 - 17) + '" r="3.5" class="e-free" style="animation-delay:-' + (i * 0.37).toFixed(2) + 's"/>');
+        return '<div class="row chips">' + MATS.map((x) => '<button type="button" class="chip" data-m="' + x[0] + '" aria-pressed="' + (x[0] === s.m) + '">' + x[1] + '</button>').join('') + '</div>' +
+          '<svg class="lattice" viewBox="0 0 220 110" aria-hidden="true">' + atoms.join('') + free.join('') + '</svg><p class="say">' + m[3] + '</p>';
+      };
+      click = (d) => { if (d.m) s.m = d.m; };
+      break;
+    }
+    case 'doping': {
+      s.k = 'n';
+      draw = () => {
+        const n = s.k === 'n', dots: string[] = [];
+        for (let r = 0; r < 3; r++) for (let c = 0; c < 6; c++) dots.push('<circle cx="' + (25 + c * 34) + '" cy="' + (25 + r * 34) + '" r="9" class="atom"/>');
+        const extra = [0, 1, 2, 3, 4].map((i) => n ? '<circle cx="' + (40 + i * 36) + '" cy="' + (42 + (i % 2) * 34) + '" r="4" class="e-free" style="animation-delay:-' + i * 0.5 + 's"/>' : '<circle cx="' + (40 + i * 36) + '" cy="' + (42 + (i % 2) * 34) + '" r="5" class="hole" style="animation-delay:-' + i * 0.5 + 's"/>').join('');
+        return '<div class="row chips"><button type="button" class="chip" data-k="n" aria-pressed="' + n + '">' + t('N: elektronen erbij') + '</button><button type="button" class="chip" data-k="p" aria-pressed="' + !n + '">' + t('P: gaten erin') + '</button></div>' +
+          '<svg class="lattice ' + (n ? 'n' : 'p') + '" viewBox="0 0 220 110" aria-hidden="true">' + dots.join('') + extra + '</svg><p class="note">' + (n ? t('Blauwe stipjes: losse elektronen die extra zijn. Ze kunnen vrij bewegen.') : t('Open rondjes: gaten. Springt er een elektron in, dan schuift het gat op.')) + '</p>';
+      };
+      click = (d) => { if (d.k) s.k = d.k; };
+      break;
+    }
+    case 'diode': {
+      s.fwd = false;
+      draw = () => {
+        const f = !!s.fwd; s.out = f;
+        return '<svg class="diode-svg" viewBox="0 0 240 130" aria-hidden="true"><rect x="40" y="30" width="80" height="60" class="p-block"/><rect x="120" y="30" width="80" height="60" class="n-block"/>' +
+          '<rect x="' + (f ? 117 : 106) + '" y="30" width="' + (f ? 6 : 28) + '" height="60" class="wall"/><text x="72" y="64" class="big-l">P</text><text x="168" y="64" class="big-l">N</text>' +
+          '<text x="80" y="22" class="pin c">' + t('anode') + '</text><text x="160" y="22" class="pin c">' + t('kathode') + '</text>' +
+          '<path d="M10 60H40M200 60H230" class="wire' + (f ? ' on' : '') + '"/><text x="8" y="52" class="pin">' + (f ? '+' : '−') + '</text><text x="226" y="52" class="pin">' + (f ? '−' : '+') + '</text>' +
+          (f ? '<path d="M50 110H190" class="e-arrow"/>' : '') + '</svg>' +
+          '<div class="row ins"><button class="tog press" type="button" data-fwd aria-pressed="' + f + '">' + (f ? t('Plus aan de P-kant') : t('Plus aan de N-kant')) + '<small>' + t('tik om om te draaien') + '</small></button>' + lamp(f, f ? t('stroom') : t('geen stroom')) + '</div>' +
+          '<p class="note">' + (f ? t('Het muurtje wordt dun: de stroom loopt.') : t('Het muurtje wordt dik: alles staat stil.')) + '</p>';
+      };
+      click = (d) => { if ('fwd' in d) s.fwd = !s.fwd; };
+      break;
+    }
+    case 'npn':
+      draw = () => {
+        const on = !!s.B; s.out = on;
+        return '<svg class="diode-svg" viewBox="0 0 240 150" aria-hidden="true"><rect x="50" y="20" width="140" height="34" class="n-block"/><rect x="50" y="54" width="140" height="12" class="p-block"/><rect x="50" y="66" width="140" height="34" class="n-block"/>' +
+          '<text x="120" y="42" class="big-l s">N</text><text x="120" y="64" class="big-l xs">P</text><text x="120" y="90" class="big-l s">N</text>' +
+          '<path d="M120 20V6M120 100V114" class="wire' + (on ? ' on' : '') + '"/><path d="M50 60H20" class="wire' + (on ? ' on' : '') + '"/>' +
+          '<text x="128" y="12" class="pin">' + t('collector') + '</text><text x="128" y="128" class="pin">' + t('emitter') + '</text><text x="4" y="52" class="pin">' + t('basis') + '</text>' +
+          (on ? '<path d="M100 96V26" class="e-arrow"/><path d="M140 96V26" class="e-arrow"/>' : '') + '<circle cx="210" cy="10" r="9" class="bulb' + (on ? ' on' : '') + '"/></svg>' +
+          '<div class="row ins">' + tog('B', t('Stroompje in de basis'), on) + lamp(on, on ? t('aan') : t('uit')) + '</div><p class="note">' + (on ? t('Het dunne P-laagje laat de elektronen door: het deurtje staat open.') : t('Twee muurtjes: er kan niets door.')) + '</p>';
+      };
+      break;
     case 'columns': {
       s.a = 7; s.b = 5;
       draw = () => {
@@ -239,6 +320,10 @@ function mountWidget(el: HTMLElement, w: Widget, report: (s: State) => void): vo
 
 /** Wanneer een kaart-opdracht gelukt is. */
 const GOALS: Record<string, (s: State) => boolean> = {
+  'stroom-en-spanning:0': (s) => !!s.closed,
+  'stroom-en-spanning:3': (s) => s.v === 9 && (s.ma as number) <= 25 && (s.ma as number) >= 2,
+  'diode-en-led:0': (s) => !!s.out,
+  'de-transistor:0': (s) => !!s.out,
   'aan-en-uit:0': (s) => !!s.out,
   'niet:0': (s) => !s.out,
   'en:0': (s) => !!s.out,
@@ -256,7 +341,7 @@ const GOALS: Record<string, (s: State) => boolean> = {
 export function renderTheory(): void {
   const log = theoryLog(), mods = allModules(), done = mods.filter((m) => log[m.slug] !== undefined).length;
   const next = mods.find((m) => log[m.slug] === undefined) ?? mods[0];
-  view.innerHTML = '<section class="stack"><h1>' + t('Theorie') + '</h1><p class="lead">' + t('Hoe een computer denkt: van één schakelaar tot een processor. Korte kaarten, proefjes en opdrachten.') + '</p>' +
+  view.innerHTML = '<section class="stack"><h1>' + t('Leren') + '</h1><p class="lead">' + t('Hoe een computer werkt: van stroom en onderdelen tot een processor. Korte kaarten, proefjes en opdrachten.') + '</p>' +
     '<div class="card stack"><p class="total"><span>' + done + t(' van ') + mods.length + t(' modules klaar') + '</span></p><div class="bar"><i style="width:' + (done / mods.length) * 100 + '%"></i></div>' +
     '<div class="row"><a class="btn primary" href="#theorie-' + next.slug + '">' + (done ? t('Ga verder: ') : t('Begin: ')) + next.title + '</a></div></div></section>' +
     '<section class="stack"><h2>' + t('Spelletjes') + '</h2><ul class="game-tiles">' + GAMES().map((g) => '<li><a href="#spel-' + g.key + '">' + gameIcon(g.key) + '<b>' + g.title + '</b><small>' + g.sub + '</small>' + (store.games?.[g.key] ? '<span class="pill ok">' + t('beste: ') + store.games[g.key] + '</span>' : '') + '</a></li>').join('') + '</ul></section>' +
@@ -291,12 +376,12 @@ export function renderModule(slug: string): void {
         '<a class="btn" href="#meer-oefenen-' + m.slug + '">' + t('Oefen meer, met steeds andere opgaven') + '</a>' +
         (game ? '<a class="btn" href="#spel-' + game.key + '">' + gameIcon(game.key) + ' ' + t('Speel: ') + game.title + '</a>' : '') +
         (lesson ? '<a class="btn" href="#les-' + lesson.id + '">' + t('Bouw het echt: ') + lesson.title + '</a>' : '') +
-        '<div class="row">' + (next ? '<a class="btn primary" href="#theorie-' + next.slug + '">' + t('Volgende: ') + next.title + '</a>' : '<a class="btn primary" href="#theorie">' + t('Terug naar Theorie') + '</a>') + '</div>' : '');
+        '<div class="row">' + (next ? '<a class="btn primary" href="#theorie-' + next.slug + '">' + t('Volgende: ') + next.title + '</a>' : '<a class="btn primary" href="#theorie">' + t('Terug naar Leren') + '</a>') + '</div>' : '');
   };
   const draw = () => {
-    view.innerHTML = '<div class="lesbar"><a class="back" href="#theorie">' + t('← Theorie') + '</a><span>' + (at + 1) + t(' van ') + steps + '</span></div><div class="bar" aria-hidden="true"><i style="width:' + ((at + 1) / steps) * 100 + '%"></i></div>' +
+    view.innerHTML = '<div class="lesbar"><a class="back" href="#theorie">' + t('← Leren') + '</a><span>' + (at + 1) + t(' van ') + steps + '</span></div><div class="bar" aria-hidden="true"><i style="width:' + ((at + 1) / steps) * 100 + '%"></i></div>' +
       (at === 0 ? '<div class="row pills"><span class="pill">' + t('Module ') + (idx + 1) + '</span></div><h1>' + m.title + '</h1>' : '') +
-      '<section class="stack" id="tbody">' + (at < m.cards.length ? cardHtml(m.cards[at], at) + '<div class="row">' + (at > 0 ? '<button class="btn" type="button" data-nav="-1">' + t('Terug') + '</button>' : '') + '<button class="btn primary" type="button" data-nav="1">' + (at === m.cards.length - 1 ? t('Naar de opdrachten') : t('Volgende')) + '</button></div>' : quizHtml()) + '</section>';
+      '<section class="stack" id="tbody">' + linkTerms(at < m.cards.length ? cardHtml(m.cards[at], at) + '<div class="row">' + (at > 0 ? '<button class="btn" type="button" data-nav="-1">' + t('Terug') + '</button>' : '') + '<button class="btn primary" type="button" data-nav="1">' + (at === m.cards.length - 1 ? t('Naar de opdrachten') : t('Volgende')) + '</button></div>' : quizHtml()) + '</section>';
     const c = m.cards[at];
     if (c?.w) {
       const goalOk = GOALS[m.slug + ':' + at];

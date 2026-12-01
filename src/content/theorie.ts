@@ -8,6 +8,7 @@
 export type Widget =
   | { t: 'switch' } | { t: 'gate'; g: 'NOT' | 'AND' | 'OR' } | { t: 'gates' } | { t: 'series' } | { t: 'parallel' } | { t: 'nand' }
   | { t: 'bits'; width: number } | { t: 'count' } | { t: 'bucket' } | { t: 'tick' }
+  | { t: 'electrons' } | { t: 'ohm' } | { t: 'material' } | { t: 'doping' } | { t: 'diode' } | { t: 'npn' }
   | { t: 'columns' } | { t: 'halfadder' } | { t: 'sub' } | { t: 'latch' } | { t: 'dff' } | { t: 'counter' } | { t: 'alu' } | { t: 'cycle' } | { t: 'computer' };
 
 export interface TheoryCard { h: string; p: string; w?: Widget; goal?: string }
@@ -21,6 +22,86 @@ export interface TheoryModule {
 export interface TheoryPart { title: string; modules: TheoryModule[] }
 
 export const theory: TheoryPart[] = [
+  {
+    title: 'Hoe onderdelen werken',
+    modules: [
+      {
+        slug: 'stroom-en-spanning', title: 'Stroom en spanning', sub: 'Wat er door een draadje gaat', icon: 'flow', lesson: 'je-eerste-lampje',
+        cards: [
+          { h: 'Piepkleine deeltjes', p: 'In een koperen draadje zitten ontelbaar veel elektronen: deeltjes die veel te klein zijn om te zien. Ze kunnen door het metaal bewegen, zoals knikkers door een buis.', w: { t: 'electrons' }, goal: 'Sluit de kring en kijk hoe de elektronen gaan lopen.' },
+          { h: 'Spanning: duwen', p: 'Een batterij duwt de elektronen rond. Hoe hard hij duwt heet spanning, en dat meet je in volt. Net als bij water: hoe hoger de watertoren, hoe harder het uit de kraan spuit.' },
+          { h: 'Stroom: hoeveel er langskomt', p: 'Stroom is hoeveel elektronen er per seconde langskomen. Je meet het in ampère. Een lampje heeft maar een klein beetje nodig: een paar duizendste ampère, milliampère.' },
+          { h: 'De stroomrem', p: 'Een stroomrem (weerstand) maakt de weg smaller. Meer remmen geeft minder stroom. Kies de spanning en de stroomrem en kijk hoe fel het lampje wordt.', w: { t: 'ohm' }, goal: 'Laat het lampje branden op 9 volt, zonder dat het stukgaat.' },
+          { h: 'De rekenregel', p: 'Stroom is spanning gedeeld door weerstand. Met 5 volt en een stroomrem van 220 ohm is dat 5 / 220: ongeveer 0,02 ampère, dus 20 milliampère. Precies goed voor een lampje.' },
+        ],
+        quiz: [
+          { q: 'Wat is spanning?', opts: ['Hoe hard de elektronen worden geduwd', 'Hoeveel elektronen er langskomen', 'Hoe warm een draadje wordt'], a: 0, why: 'Spanning is het duwen, in volt. Stroom is hoeveel er langskomt.' },
+          { q: 'Je kiest een grotere stroomrem. Wat gebeurt er met de stroom?', opts: ['Er loopt minder stroom', 'Er loopt meer stroom', 'Er verandert niets'], a: 0, why: 'Meer remmen: minder stroom.' },
+          { q: '5 volt en een stroomrem van 1000 ohm. Hoeveel stroom loopt er?', opts: ['5 milliampère', '50 milliampère', '0,5 milliampère'], a: 0, why: '5 / 1000 = 0,005 ampère, dat is 5 milliampère.' },
+        ],
+      },
+      {
+        slug: 'geleiders', title: 'Geleiders en halfgeleiders', sub: 'Waarom koper wel en plastic niet', icon: 'atom', lesson: 'de-onzichtbare-vinger',
+        cards: [
+          { h: 'Geleiders', p: 'In metaal zitten elektronen die los kunnen bewegen. Daarom laat koper stroom zo goed door. Draadjes zijn daarom van koper. Kies een stof en kijk wat de elektronen doen.', w: { t: 'material' } },
+          { h: 'Isolatoren', p: 'In plastic, rubber en glas zitten alle elektronen stevig vast. Er kan geen stroom door. Daarom zit er plastic om een snoer: zo raak je de stroom niet.' },
+          { h: 'Halfgeleiders', p: 'Silicium zit ertussenin: een halfgeleider. Zuiver geleidt het bijna niet. Maar met een snufje van een andere stof, of een klein stroompje erbij, gaat het ineens wel geleiden.' },
+          { h: 'Waarom dat zo handig is', p: 'Een stof die je met stroom aan en uit kunt zetten: dat is precies wat een schakelaar zonder vinger nodig heeft. Daarom zijn alle chips van silicium gemaakt.' },
+          { h: 'Silicium uit zand', p: 'Silicium komt uit gewoon zand. Het wordt heel zuiver gemaakt en in dunne plakjes gezaagd. Op zo’n plakje maken fabrieken miljarden stroomdeurtjes tegelijk.' },
+        ],
+        quiz: [
+          { q: 'Waarom laat koper stroom door?', opts: ['Er zitten elektronen in die los kunnen bewegen', 'Koper is zwaar', 'Koper glimt'], a: 0, why: 'Losse elektronen kunnen door het metaal lopen. Dat is stroom.' },
+          { q: 'Waarom zit er plastic om een snoer?', opts: ['Plastic laat geen stroom door', 'Plastic maakt de stroom sneller', 'Alleen voor de kleur'], a: 0, why: 'In plastic zitten de elektronen vast. Het is een isolator.' },
+          { q: 'Wat is bijzonder aan een halfgeleider?', opts: ['Je kunt kiezen of hij geleidt', 'Hij geleidt altijd een half beetje', 'Hij geleidt nooit'], a: 0, why: 'Met een snufje van een andere stof of een stroompje bepaal je of hij geleidt.' },
+        ],
+      },
+      {
+        slug: 'n-en-p', title: 'N en P', sub: 'Silicium met een extraatje', icon: 'np',
+        cards: [
+          { h: 'Een snufje erbij', p: 'Fabrieken stoppen een heel klein beetje van een andere stof in het silicium. Dat heet doteren. Zo kiezen ze of het silicium extra elektronen krijgt of juist gaten.', w: { t: 'doping' } },
+          { h: 'N: extra elektronen', p: 'In N-silicium zitten losse elektronen extra. N staat voor negatief, omdat elektronen negatief geladen zijn. Ze kunnen vrij bewegen.' },
+          { h: 'P: gaten', p: 'In P-silicium ontbreken juist elektronen: er zitten gaten. Een elektron kan in een gat springen, en dan schuift het gat een plekje op. P staat voor positief.' },
+          { h: 'Waar ze elkaar raken', p: 'Leg je N tegen P, dan vullen elektronen bij de grens de gaten op. Er ontstaat een dun laagje zonder losse deeltjes: een muurtje. Dat muurtje is de truc van elke diode en transistor.' },
+        ],
+        quiz: [
+          { q: 'Wat zit er extra in N-silicium?', opts: ['Losse elektronen', 'Gaten', 'Stukjes plastic'], a: 0, why: 'N: extra elektronen, negatief.' },
+          { q: 'Wat is een gat in P-silicium?', opts: ['Een plek waar een elektron ontbreekt', 'Een gaatje in het prikbord', 'Een kapot stukje'], a: 0, why: 'Een gat is een ontbrekend elektron. Het kan opschuiven.' },
+          { q: 'Wat ontstaat er waar N en P elkaar raken?', opts: ['Een dun muurtje zonder losse deeltjes', 'Kortsluiting', 'Licht, altijd'], a: 0, why: 'De elektronen vullen de gaten bij de grens. Daar blijft een muurtje over.' },
+        ],
+      },
+      {
+        slug: 'diode-en-led', title: 'De diode en het lampje', sub: 'Stroom in één richting', icon: 'diode', lesson: 'je-eerste-lampje',
+        cards: [
+          { h: 'Een deur die één kant op gaat', p: 'Een diode is P tegen N. Duw je van de P-kant, dan wordt het muurtje dun en loopt de stroom. Duw je andersom, dan wordt het muurtje dikker en stopt alles.', w: { t: 'diode' }, goal: 'Laat de stroom lopen.' },
+          { h: 'Anode en kathode', p: 'De P-kant heet de anode: daar komt plus. De N-kant heet de kathode: daar komt min. In een tekening wijst het pijltje van anode naar kathode.' },
+          { h: 'Zo herken je ze', p: 'Bij een lampje (LED) is de lange poot de anode en de korte poot de kathode. Aan de kant van de kathode heeft het kapje een plat randje.' },
+          { h: 'Waarom een LED licht geeft', p: 'Bij de grens valt een elektron in een gat. Daarbij komt een beetje energie vrij, als een flitsje licht. Miljarden flitsjes per seconde: het lampje brandt.' },
+          { h: 'Andersom geprikt?', p: 'Dan brandt het lampje niet: het muurtje houdt de stroom tegen. Draai het om en het werkt. Met de 5 volt van Schakel gaat het lampje daar meestal niet van stuk.' },
+        ],
+        quiz: [
+          { q: 'Welke poot van een lampje is de anode?', opts: ['De lange poot', 'De korte poot', 'Dat maakt niet uit'], a: 0, why: 'Lang is anode, de kant van plus.' },
+          { q: 'Waar moet plus komen bij een diode?', opts: ['Aan de anode', 'Aan de kathode'], a: 0, why: 'Van anode naar kathode laat hij stroom door.' },
+          { q: 'Waardoor geeft een LED licht?', opts: ['Elektronen vallen in gaten en geven een flitsje energie', 'Er zit een gloeidraadje in', 'Het plastic wordt warm'], a: 0, why: 'Bij de grens vallen elektronen in gaten. Die energie komt vrij als licht.' },
+          { q: 'Je prikt een lampje andersom. Wat gebeurt er?', opts: ['Hij brandt niet', 'Hij brandt feller', 'Hij knippert'], a: 0, why: 'Het muurtje houdt de stroom tegen.' },
+        ],
+      },
+      {
+        slug: 'de-transistor', title: 'De transistor', sub: 'Een klein stroompje opent een grote', icon: 'npn', lesson: 'de-onzichtbare-vinger',
+        cards: [
+          { h: 'Drie laagjes', p: 'Een NPN-transistor is een broodje: N, dan een heel dun laagje P, dan weer N. Er zitten twee muurtjes in, dus normaal kan er geen stroom door.', w: { t: 'npn' }, goal: 'Laat het lampje branden.' },
+          { h: 'Drie pootjes', p: 'De collector en de emitter zitten aan de twee N-kanten. De basis zit aan het dunne P-laagje. Bij de BC547, platte kant naar je toe: collector, basis, emitter.' },
+          { h: 'De truc', p: 'Stuur je een klein stroompje in de basis, dan schieten er ineens veel elektronen van de emitter dwars door het dunne laagje naar de collector. Het deurtje staat open.' },
+          { h: 'Klein stuurt groot', p: 'Het stroompje in de basis kan honderd keer kleiner zijn dan de stroom die erdoor gaat. Daarom zet je een stroomrem van 10k voor de basis: een klein stroompje is genoeg.' },
+          { h: 'Van deurtje tot chip', p: 'In een chip zitten precies zulke deurtjes, maar piepklein. In je telefoon zitten er miljarden op een stukje silicium zo groot als een vingernagel. Ze schakelen miljarden keren per seconde.' },
+        ],
+        quiz: [
+          { q: 'Hoeveel laagjes heeft een NPN-transistor?', opts: ['Drie', 'Twee', 'Eén'], a: 0, why: 'N, P en N: drie laagjes.' },
+          { q: 'Welk pootje bedient het deurtje?', opts: ['De basis', 'De collector', 'De emitter'], a: 0, why: 'Een stroompje in de basis opent het deurtje.' },
+          { q: 'Waarom staat er een stroomrem van 10k voor de basis?', opts: ['Een klein stroompje is genoeg om het deurtje te openen', 'Anders brandt het lampje niet', 'Alleen voor de kleur'], a: 0, why: 'Klein stuurt groot. Te veel stroom in de basis is zonde, of maakt de transistor stuk.' },
+        ],
+      },
+    ],
+  },
   {
     title: 'Schakelaars en poorten',
     modules: [

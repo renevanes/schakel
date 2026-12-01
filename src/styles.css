@@ -520,3 +520,24 @@ p.q { font: 600 18px var(--display); margin: 0; }
 .opts.plan { list-style: none; padding: 0; margin: 0; } .opts.plan button { width: 100%; display: flex; gap: 10px; align-items: flex-start; }
 .tt.fill .cell { min-width: 64px; min-height: 40px; border-radius: 10px; border: 2px solid var(--line); background: var(--surface); font: 700 18px var(--mono); }
 .tt.fill .cell.right { border-color: var(--ok); } .tt.fill .cell.wrong { border-color: var(--plus); }
+
+.wire-base { fill: none; stroke: #c9a56a; stroke-width: 7; }
+.e-flow, .e-still { fill: none; stroke: #3b7de2; stroke-width: 4; stroke-dasharray: 0.1 14; stroke-linecap: round; }
+.e-flow { animation: eloop 2s linear infinite; }
+@keyframes eloop { to { stroke-dashoffset: -28.2; } }
+.cut { stroke: var(--bg); stroke-width: 8; }
+.res-body { fill: #e0c79a; stroke: #8a6b3a; stroke-width: 1.5; }
+.boom { font: 800 22px var(--display); fill: var(--plus); text-anchor: middle; }
+.chip-label { font: 700 13px var(--display); color: var(--muted); align-self: center; min-width: 74px; }
+.lattice { width: 100%; max-width: 360px; align-self: center; }
+.lattice .atom { fill: #e8e1d2; stroke: #b9ab8e; } .lattice .e-bound { fill: #8aa4c6; }
+.lattice .e-free { fill: #3b7de2; animation: wander 2.4s linear infinite; } .lattice .hole { fill: none; stroke: #c93434; stroke-width: 2; stroke-dasharray: 2 2; animation: wander 2.4s linear infinite reverse; }
+@keyframes wander { from { transform: translateX(-20px); } to { transform: translateX(20px); } }
+.diode-svg { width: 100%; max-width: 380px; align-self: center; }
+.p-block { fill: #f6d6d3; stroke: #c93434; } .n-block { fill: #d6e2f6; stroke: #2459b8; } .wall { fill: #8d8d8d; opacity: .55; transition: all .3s; }
+.big-l { font: 800 24px var(--display); text-anchor: middle; fill: var(--ink); } .big-l.s { font-size: 18px; } .big-l.xs { font-size: 10px; }
+.e-arrow { stroke: #3b7de2; stroke-width: 3; stroke-dasharray: 6 8; animation: eloop 0.8s linear infinite; fill: none; }
+@media (prefers-reduced-motion: reduce) { .e-flow, .e-arrow, .lattice .e-free, .lattice .hole { animation: none; } }
+.sheet .btn { flex: none; }
+.sheet [hidden] { display: none; }
+.word.auto { font: inherit; }

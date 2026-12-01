@@ -81,8 +81,8 @@ import { theoryEn, partTitles } from '../src/content/en-theorie';
 import { nl } from '../src/content/nl';
 describe('de theorie-inhoud', () => {
   const mods = theory.flatMap((p) => p.modules);
-  it('heeft dertien modules van schakelaar tot processor, elk met kaarten en minstens drie vragen', () => {
-    expect(mods).toHaveLength(13);
+  it('heeft achttien modules, van stroom en spanning tot de processor, elk met kaarten en minstens drie vragen', () => {
+    expect(mods).toHaveLength(18);
     for (const m of mods) { expect(m.cards.length, m.slug).toBeGreaterThanOrEqual(3); expect(m.quiz.length, m.slug).toBeGreaterThanOrEqual(3); }
   });
   it('heeft voor elke kaart en vraag een Engelse tekst met evenveel antwoorden', () => {

@@ -1,9 +1,84 @@
 /** English text for the theory, in the same order as theorie.ts. The structure (widgets, answers, links) comes from the Dutch file. */
 export interface TheoryText { title: string; sub: string; cards: [string, string, string?][]; quiz: [string, string[], string][] }
 
-export const partTitles = ['Switches and gates', 'Calculating with bits', 'Remembering', 'The computer'];
+export const partTitles = ['How parts work', 'Switches and gates', 'Calculating with bits', 'Remembering', 'The computer'];
 
 export const theoryEn: Record<string, TheoryText> = {
+  'stroom-en-spanning': {
+    title: 'Current and voltage', sub: 'What goes through a wire',
+    cards: [
+      ['Tiny particles', 'A copper wire holds countless electrons: particles far too small to see. They can move through the metal, like marbles through a tube.', 'Close the circuit and watch the electrons start to move.'],
+      ['Voltage: pushing', 'A battery pushes the electrons around. How hard it pushes is called voltage, measured in volts. Just like water: the higher the water tower, the harder it sprays from the tap.'],
+      ['Current: how much passes', 'Current is how many electrons pass by per second. You measure it in amperes. A light only needs a little: a few thousandths of an ampere, milliamperes.'],
+      ['The brake', 'A brake (resistor) makes the path narrower. More braking gives less current. Choose the voltage and the brake and watch how bright the light gets.', 'Make the light glow on 9 volts without breaking it.'],
+      ['The rule', 'Current is voltage divided by resistance. With 5 volts and a 220 ohm brake that is 5 / 220: about 0.02 amperes, so 20 milliamperes. Just right for a light.'],
+    ],
+    quiz: [
+      ['What is voltage?', ['How hard the electrons are pushed', 'How many electrons pass by', 'How warm a wire gets'], 'Voltage is the pushing, in volts. Current is how much passes.'],
+      ['You choose a bigger brake. What happens to the current?', ['Less current flows', 'More current flows', 'Nothing changes'], 'More braking: less current.'],
+      ['5 volts and a 1000 ohm brake. How much current flows?', ['5 milliamperes', '50 milliamperes', '0.5 milliamperes'], '5 / 1000 = 0.005 amperes, which is 5 milliamperes.'],
+    ],
+  },
+  geleiders: {
+    title: 'Conductors and semiconductors', sub: 'Why copper does and plastic does not',
+    cards: [
+      ['Conductors', 'Metal has electrons that can move freely. That is why copper lets current through so well, and why wires are made of copper. Pick a material and watch the electrons.'],
+      ['Insulators', 'In plastic, rubber and glass all electrons are held tight. No current can get through. That is why a cable has plastic around it: so you do not touch the current.'],
+      ['Semiconductors', 'Silicon sits in between: a semiconductor. Pure, it hardly conducts. But with a pinch of another material, or a small current added, it suddenly does conduct.'],
+      ['Why that is so useful', 'A material you can switch on and off with current: exactly what a switch without a finger needs. That is why all chips are made of silicon.'],
+      ['Silicon from sand', 'Silicon comes from ordinary sand. It is made very pure and sawn into thin slices. On such a slice, factories make billions of valves at once.'],
+    ],
+    quiz: [
+      ['Why does copper let current through?', ['It has electrons that can move freely', 'Copper is heavy', 'Copper is shiny'], 'Free electrons can travel through the metal. That is current.'],
+      ['Why is there plastic around a cable?', ['Plastic does not let current through', 'Plastic makes the current faster', 'Only for the colour'], 'In plastic the electrons are held tight. It is an insulator.'],
+      ['What is special about a semiconductor?', ['You can choose whether it conducts', 'It always conducts a little', 'It never conducts'], 'With a pinch of another material or a small current you decide whether it conducts.'],
+    ],
+  },
+  'n-en-p': {
+    title: 'N and P', sub: 'Silicon with something extra',
+    cards: [
+      ['A pinch added', 'Factories put a tiny amount of another material into the silicon. That is called doping. That way they choose whether the silicon gets extra electrons or holes instead.'],
+      ['N: extra electrons', 'N silicon has extra free electrons. N stands for negative, because electrons carry a negative charge. They can move freely.'],
+      ['P: holes', 'P silicon is missing electrons: it has holes. An electron can jump into a hole, and then the hole moves one place along. P stands for positive.'],
+      ['Where they meet', 'Put N against P and electrons near the border fill the holes. A thin layer without free particles forms: a little wall. That wall is the trick behind every diode and transistor.'],
+    ],
+    quiz: [
+      ['What is extra in N silicon?', ['Free electrons', 'Holes', 'Bits of plastic'], 'N: extra electrons, negative.'],
+      ['What is a hole in P silicon?', ['A place where an electron is missing', 'A hole in the board', 'A broken bit'], 'A hole is a missing electron. It can move along.'],
+      ['What forms where N and P meet?', ['A thin wall without free particles', 'A short circuit', 'Light, always'], 'The electrons fill the holes near the border. A wall is left there.'],
+    ],
+  },
+  'diode-en-led': {
+    title: 'The diode and the light', sub: 'Current in one direction',
+    cards: [
+      ['A door that opens one way', 'A diode is P against N. Push from the P side and the wall gets thin and current flows. Push the other way and the wall gets thicker and everything stops.', 'Make the current flow.'],
+      ['Anode and cathode', 'The P side is called the anode: plus goes there. The N side is called the cathode: minus goes there. In a drawing the arrow points from anode to cathode.'],
+      ['How to recognise them', 'On a light (LED) the long leg is the anode and the short leg is the cathode. On the cathode side the cap has a flat edge.'],
+      ['Why an LED gives light', 'At the border an electron falls into a hole. A little energy is released, as a tiny flash of light. Billions of flashes per second: the light glows.'],
+      ['Plugged in the wrong way?', 'Then the light does not glow: the wall holds the current back. Turn it round and it works. With the 5 volts Schakel uses, the light usually does not break from it.'],
+    ],
+    quiz: [
+      ['Which leg of a light is the anode?', ['The long leg', 'The short leg', 'It does not matter'], 'Long is anode, the plus side.'],
+      ['Where does plus go on a diode?', ['On the anode', 'On the cathode'], 'From anode to cathode it lets current through.'],
+      ['What makes an LED give light?', ['Electrons fall into holes and release a flash of energy', 'There is a glowing wire inside', 'The plastic gets warm'], 'At the border electrons fall into holes. That energy comes out as light.'],
+      ['You plug a light in the wrong way round. What happens?', ['It does not glow', 'It glows brighter', 'It blinks'], 'The wall holds the current back.'],
+    ],
+  },
+  'de-transistor': {
+    title: 'The transistor', sub: 'A small current opens a big one',
+    cards: [
+      ['Three layers', 'An NPN transistor is a sandwich: N, then a very thin layer of P, then N again. It has two walls inside, so normally no current can get through.', 'Make the light glow.'],
+      ['Three legs', 'The collector and the emitter sit on the two N sides. The base sits on the thin P layer. On the BC547, flat side towards you: collector, base, emitter.'],
+      ['The trick', 'Send a small current into the base and suddenly lots of electrons shoot from the emitter right through the thin layer to the collector. The valve is open.'],
+      ['Small controls big', 'The current into the base can be a hundred times smaller than the current going through. That is why you put a 10k brake in front of the base: a small current is enough.'],
+      ['From valve to chip', 'A chip holds exactly these valves, but tiny. Your phone has billions of them on a piece of silicon the size of a fingernail. They switch billions of times per second.'],
+    ],
+    quiz: [
+      ['How many layers does an NPN transistor have?', ['Three', 'Two', 'One'], 'N, P and N: three layers.'],
+      ['Which leg works the valve?', ['The base', 'The collector', 'The emitter'], 'A small current into the base opens the valve.'],
+      ['Why is there a 10k brake in front of the base?', ['A small current is enough to open the valve', 'Otherwise the light does not glow', 'Only for the colour'], 'Small controls big. Too much current into the base is wasted, or breaks the transistor.'],
+    ],
+  },
   'aan-en-uit': {
     title: 'On and off', sub: 'One switch, two states',
     cards: [

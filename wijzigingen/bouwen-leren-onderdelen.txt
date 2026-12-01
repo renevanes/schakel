@@ -1,0 +1,3 @@
+De tabs heten nu Bouwen (de bouwlessen) en Leren (uitleg, proefjes, opdrachten en spelletjes).
+Moeilijke woorden in de lessen, zoals NOR-poort, transistor of anode, zijn nu aan te tikken. Je krijgt dan de uitleg, met een knop naar het deel van Leren waar het verder wordt uitgelegd.
+Leren begint met een nieuw hoofdstuk: Hoe onderdelen werken. In vijf modules leer je wat stroom en spanning zijn, wat geleiders en halfgeleiders zijn, wat N en P betekenen, hoe een diode en een lampje werken (anode en kathode) en hoe een transistor werkt. Met proefjes en oefenopgaven.

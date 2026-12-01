@@ -31,7 +31,8 @@ import { renderExercises } from './exercises';
 import { renderProefbord, VARIANTS } from './proefbord';
 import { boardExplorer, computerSim, renderAbout, renderHome, renderLearn, renderMore, renderNews, renderOrder, renderProgress } from './pages';
 import { digitSvg, metaBadges, ioFigure, loopFigure, partStrip, predictFigure, readAloud, screenHero, storyFigure } from './visuals';
-import { lessonGuide, $, C, LED_CSS, install, lessonById, partRow, rich, save, store, view } from './shared';
+import { lessonGuide, $, C, LED_CSS, install, lessonById, linkTerms, partRow, rich, save, store, view } from './shared';
+import { TERM_MODULE } from './content/term-links';
 import { lang, setLang, t } from './i18n';
 
 /** De namen van de proefbord-opdrachten, voor de knoppen bij de varianten. */
@@ -159,7 +160,7 @@ function renderLesson(id: number): void {
           (L.parts.length ? '<details class="card fold"><summary>' + t('Dit heb je nodig') + '</summary><ul class="need">' + L.parts.map(([p, n]) => partRow(p, n)).join('') + '</ul><p class="note">' + t('Richtprijzen, bekeken op ') + C.checked + '.</p><div class="row" style="margin-top:10px"><button class="btn" type="button" data-order>' + t('Zet op mijn bestellijst') + '</button></div></details>' : '') +
           (projects.some(p => p.lessons.at(-1) === L.slug) ? '<a class="btn" href="#werktafel-' + projects.find(p => p.lessons.at(-1) === L.slug)!.key + '-1">' + t('Test je bouwwerk met vier proeven') + '</a>' : '') +
           '<details class="card fold"><summary>' + t('Voor de begeleider') + '</summary><p>' + L.coach + '</p></details>' +
-          '<div class="row">' + (next ? '<a class="btn primary" href="#les-' + next.id + '">' + t('Volgende les: ') + next.title + '</a>' : '<a class="btn primary" href="#leren">' + t('Terug naar het leerpad') + '</a>') + '</div>';
+          '<div class="row">' + (next ? '<a class="btn primary" href="#les-' + next.id + '">' + t('Volgende les: ') + next.title + '</a>' : '<a class="btn primary" href="#leren">' + t('Terug naar Bouwen') + '</a>') + '</div>';
       }
     }
   }
@@ -170,7 +171,7 @@ function renderLesson(id: number): void {
     const out: Leds = built && live ? leds : {};
     $('#phase-label').textContent = (ph + 1) + t(' van ') + phases.length + ' · ' + (tour && phase === 'bouw' ? t('Bekijk') : PHASE_NAME[phase]);
     $('#phase-bar').style.width = ((ph + 1) / phases.length) * 100 + '%';
-    card.innerHTML = body(phase, out);
+    card.innerHTML = linkTerms(body(phase, out));
     if (phase === 'probeer' && L.play === 'bits') bitsGame($('#bits', card));
     if (phase === 'probeer' && L.play === 'board') boardExplorer($('#board', card));
     if (phase === 'probeer' && L.play === 'computer') computerSim($('#computer', card));
@@ -276,9 +277,12 @@ document.addEventListener('click', (e) => {
     $('#sheet-kid').textContent = g.kid ? t('In de lessen noemen we dit: ') + g.kid + '.' : '';
     $('#sheet-s').textContent = g.s;
     $('#sheet-x').textContent = g.x;
+    const mod = TERM_MODULE[hit.dataset.term!], learn = $<HTMLAnchorElement>('#sheet-learn');
+    learn.hidden = !mod || location.hash === '#theorie-' + mod;
+    if (mod) learn.href = '#theorie-' + mod;
     sheet.classList.add('open');
     $('#sheet-close').focus();
-  } else if (target === sheet || target.id === 'sheet-close') sheet.classList.remove('open');
+  } else if (target === sheet || target.id === 'sheet-close' || target.id === 'sheet-learn') sheet.classList.remove('open');
 });
 document.addEventListener('keydown', (e) => { if (e.key === 'Escape') sheet.classList.remove('open'); });
 

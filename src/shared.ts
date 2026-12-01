@@ -6,6 +6,7 @@ import changelog from '../changelog.json';
 import { en } from './content/en';
 import { nl } from './content/nl';
 import { thumb } from './art';
+import { TERM_WORDS } from './content/term-links';
 import type { Lesson } from './content/types';
 import { decode, encode } from './transfer';
 import { lang, t } from './i18n';
@@ -94,4 +95,45 @@ export function lessonGuide(lesson: Lesson): string {
   const [min, max, level] = lesson.estimate;
   const labels = [t('Instap'), t('Een stap verder'), t('Uitdagend')];
   return min + '–' + max + t(' min') + ' · ' + labels[level - 1];
+}
+
+/* ---------- Begrippen vanzelf aantikbaar maken ---------- */
+const SKIP = new Set(['button', 'a', 'summary', 'svg', 'h1', 'h2', 'h3', 'code', 'textarea', 'select', 'option', 'title', 'text', 'caption']);
+let wordRe: { re: RegExp; key: Map<string, string> } | null = null;
+function words(): { re: RegExp; key: Map<string, string> } {
+  if (wordRe) return wordRe;
+  const key = new Map<string, string>();
+  for (const [id, w] of Object.entries(TERM_WORDS)) if (C.glossary[id]) for (const form of w[lang]) key.set(form.toLowerCase(), id);
+  const forms = [...key.keys()].sort((a, b) => b.length - a.length).map((f) => f.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'));
+  wordRe = { re: new RegExp('(?<![\\p{L}\\p{N}-])(' + forms.join('|') + ')(?![\\p{L}\\p{N}-])', 'giu'), key };
+  return wordRe;
+}
+/** Hoofdletterwoorden (NOR, LED) tellen alleen in hoofdletters, zodat het Nederlandse "en" of "not" in een zin niet meedoet. */
+const caseOk = (found: string, form: string): boolean => (form === form.toUpperCase() && /[A-Z]/.test(form) ? found === form : true);
+
+/**
+ * Zet bij elk begrip uit het woordenboek dat los in de tekst staat een knop, die de uitleg opent.
+ * Elk begrip één keer per stuk tekst, en nooit binnen knoppen, links, koppen of tekeningen.
+ */
+export function linkTerms(html: string): string {
+  const { re, key } = words(), done = new Set<string>();
+  const original = new Map<string, string>();
+  for (const [id, w] of Object.entries(TERM_WORDS)) for (const form of w[lang]) original.set(form.toLowerCase(), form);
+  /* Begrippen die al als knop in de tekst staan, krijgen er niet nog een. */
+  for (const m of html.matchAll(/class="word" type="button" data-term="([^"]+)"/g)) done.add(m[1]);
+  const stack: string[] = [];
+  return html.split(/(<[^>]+>)/).map((part) => {
+    if (part.startsWith('<')) {
+      const m = /^<(\/?)([a-zA-Z0-9]+)/.exec(part);
+      if (m && !part.endsWith('/>')) { const tag = m[2].toLowerCase(); if (m[1]) { const i = stack.lastIndexOf(tag); if (i >= 0) stack.length = i; } else if (!['br', 'img', 'input', 'hr', 'circle', 'rect', 'path', 'line'].includes(tag)) stack.push(tag); }
+      return part;
+    }
+    if (!part.trim() || stack.some((tg) => SKIP.has(tg))) return part;
+    return part.replace(re, (found: string) => {
+      const low = found.toLowerCase(), id = key.get(low);
+      if (!id || done.has(id) || !caseOk(found, original.get(low) ?? found)) return found;
+      done.add(id);
+      return '<button class="word auto" type="button" data-term="' + id + '">' + found + '</button>';
+    });
+  }).join('');
 }
