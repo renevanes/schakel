@@ -1,3 +1,0 @@
-Nieuwe tab Theorie: dertien modules van één schakelaar tot een processor. Je leert onder andere NIET, EN, OF, NEN, NOF en XOR, binair tellen, het emmertje en de tik, binair optellen en aftrekken, de flipflop, register en teller, het rekenblok en hoe een processor werkt.
-Elke module heeft korte kaarten met een proefje om aan te zitten, een opdracht op de kaart en vragen aan het eind. Vanuit een module ga je naar een spelletje of naar de bouwles waarin je het echt maakt.
-Vier spelletjes: Poortpuzzel, Bits op tijd, Optelrace en Poortdetective, met niveaus en je beste score.
