@@ -150,6 +150,12 @@ export function renderOrder(): void {
 }
 
 /* ================= Meer, Over en Wat is er nieuw ================= */
+/** De Android-app geeft de site een klein venster op de app: versie en zoeken naar updates. Op het web is dit er niet. */
+const inApp = (window as unknown as { SchakelApp?: { version(): string; checkUpdates(): void } }).SchakelApp;
+const APK_URL = 'https://github.com/renevanes/schakel/raw/main/app/Schakel.apk';
+declare const __HAS_APP__: boolean;
+const HAS_APP = typeof __HAS_APP__ !== 'undefined' && __HAS_APP__;
+
 export function renderMore(): void {
   const item = (href: string, title: string, sub: string) => '<li><a href="' + href + '"><span><b>' + title + '</b><small>' + sub + '</small></span></a></li>';
   view.innerHTML = '<section class="stack"><h1>' + t('Meer') + '</h1><ul class="tiles">' +
@@ -165,11 +171,14 @@ export function renderMore(): void {
     (install.event ? '<div class="row"><button class="btn primary" type="button" id="minstall">' + t('Installeer Schakel') + '</button></div>' : '') +
     '<ul class="plain"><li><b>' + t('iPhone of iPad:') + '</b>' + t(' open Schakel in Safari, tik op Deel en kies Zet op beginscherm.') + '</li><li><b>' + t('Android:') + '</b>' + t(' open het menu van Chrome en kies App installeren of Toevoegen aan startscherm.') + '</li></ul>' +
     '<p class="note" id="mstate">' + t('Heb je Schakel één keer met internet geopend, dan staan de lessen op je toestel.') + '</p></section>' +
+    (inApp ? '<section class="card stack"><h2>' + t('De app') + '</h2><p>' + t('Versie ') + inApp.version() + '</p><p class="note">' + t('De app werkt zichzelf bij als er een nieuwe versie is.') + '</p><div class="row"><button class="btn" type="button" id="mupdate">' + t('Zoek naar updates') + '</button></div></section>'
+      : !HAS_APP ? '' : '<section class="card stack"><h2>' + t('Android-app') + '</h2><p>' + t('Op een Android-telefoon kun je Schakel ook als app installeren. Alles werkt dan zonder internet, en de app werkt zichzelf bij.') + '</p><div class="row"><a class="btn" href="' + APK_URL + '">' + t('Download de app') + '</a></div><p class="note">' + t('Je telefoon vraagt of je apps van buiten de Play Store wilt toestaan. Kies Toestaan voor je browser.') + '</p></section>') +
     '<section class="card stack"><h2>Taal · Language</h2><div class="row"><button class="tog press" type="button" data-lang="nl" aria-pressed="' + (lang === 'nl') + '">Nederlands</button><button class="tog press" type="button" data-lang="en" aria-pressed="' + (lang === 'en') + '">English</button></div>' +
     (lang === 'en' ? '<p class="note">The lessons are translated from Dutch. The shops in the order list are Dutch shops.</p>' : '') + '</section>';
   view.onclick = (e) => {
     const b = (e.target as HTMLElement).closest<HTMLElement>('button');
     if (b?.dataset.lang === 'nl' || b?.dataset.lang === 'en') { if (b.dataset.lang !== lang) setLang(b.dataset.lang); }
+    else if (b?.id === 'mupdate') inApp?.checkUpdates();
     else if (b?.id === 'minstall' && install.event) { void install.event.prompt(); install.event = null; renderMore(); }
   };
   navigator.serviceWorker?.getRegistration().then((r) => { const el = document.getElementById('mstate'); if (r?.active && el) el.textContent = t('De lessen staan op dit toestel. Je kunt ze ook zonder internet doen.'); }).catch(() => { /* geen melding nodig */ });

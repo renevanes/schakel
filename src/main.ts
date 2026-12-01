@@ -321,7 +321,8 @@ langButton.setAttribute('aria-label', lang === 'nl' ? 'Switch to English' : 'Sch
 langButton.onclick = () => setLang(lang === 'nl' ? 'en' : 'nl');
 
 /* Offline: de service worker bewaart de site op het toestel. Zonder werkt alles ook, alleen niet zonder internet. */
-if ('serviceWorker' in navigator && import.meta.env.PROD) navigator.serviceWorker.register('./sw.js').catch(() => { /* geen melding nodig */ });
+/* In de Android-app zit de site al op het toestel: daar is geen service worker nodig. */
+if ('serviceWorker' in navigator && import.meta.env.PROD && !/SchakelApp\//.test(navigator.userAgent)) navigator.serviceWorker.register('./sw.js').catch(() => { /* geen melding nodig */ });
 window.addEventListener('beforeinstallprompt', (e) => { e.preventDefault(); install.event = e as unknown as { prompt(): Promise<unknown> }; if (location.hash === '#meer') route(); });
 window.addEventListener('hashchange', route);
 void restoreGoogle().then(route);

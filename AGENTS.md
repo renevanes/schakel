@@ -24,6 +24,12 @@ Deze afspraken gelden voor iedereen die aan de code werkt, ook voor agents.
 - Gebruik altijd de nieuwste versies van bibliotheken, tools en Actions.
 - De site moet volledig werken op een telefoon, ook zonder internet. Haal niets op bij andere bedrijven: geen lettertypes, scripts of statistieken van buiten.
 
+## Android-app
+
+- De Android-app staat in `android/` en wordt door Publiceren gebouwd en uitgebracht in `app/`. Zie `android/LEESMIJ.md`.
+- Pas `app/` en `NATIVE_LEVEL` nooit met de hand aan. Zet nooit onversleutelde sleutels in de repository.
+- Test een wijziging in de site ook met de gedachte dat hij in een WebView draait: geen nieuwe vensters (`window.open`), geen pop-ups.
+
 ## Inhoud
 
 - Een nieuw onderdeel wordt eerst voorgesteld in de les Je spullen, voordat een les het gebruikt.

@@ -1,5 +1,5 @@
 import { createHash } from 'node:crypto';
-import { readFileSync } from 'node:fs';
+import { existsSync, readFileSync } from 'node:fs';
 import { defineConfig, type Plugin } from 'vite';
 import { nl } from './src/content/nl';
 import { kits } from './src/kits';
@@ -52,4 +52,6 @@ function data(): Plugin {
   };
 }
 
-export default defineConfig({ base: './', build: { target: 'es2022' }, plugins: [data(), offline()] });
+/** Is de Android-app al uitgebracht? Dan toont de site onder Meer de downloadknop. */
+const HAS_APP = existsSync('app/Schakel.apk');
+export default defineConfig({ base: './', build: { target: 'es2022' }, define: { __HAS_APP__: JSON.stringify(HAS_APP) }, plugins: [data(), offline()] });

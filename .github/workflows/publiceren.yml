@@ -50,6 +50,48 @@ jobs:
 
       - run: npm run build
 
+      # De Android-app (zie android/LEESMIJ.md). Met het geheim SIGNING_PASSPHRASE wordt hij ondertekend en
+      # uitgebracht in app/. Zonder dat geheim wordt hij alleen proef-gebouwd met een tijdelijke sleutel.
+      - name: Sleutels van de app ontgrendelen
+        id: sleutels
+        env:
+          SIGNING_PASSPHRASE: ${{ secrets.SIGNING_PASSPHRASE }}
+        run: |
+          mkdir -p keys
+          if [ -z "$SIGNING_PASSPHRASE" ]; then
+            echo "::warning::Geheim SIGNING_PASSPHRASE ontbreekt: de app wordt alleen proef-gebouwd, niet uitgebracht."
+            keytool -genkeypair -keystore keys/release.p12 -storetype PKCS12 -alias release -keyalg RSA -keysize 2048 -validity 2 -dname "CN=Proef" -storepass proefproef -keypass proefproef >/dev/null 2>&1
+            openssl ecparam -name prime256v1 -genkey -noout -out keys/update-ec.pem
+            echo "KEYSTORE_PASS=proefproef" > keys/env
+            echo "echt=nee" >> "$GITHUB_OUTPUT"; exit 0
+          fi
+          openssl enc -d -aes-256-cbc -pbkdf2 -iter 200000 -in android/sleutels.tar.gz.enc -pass env:SIGNING_PASSPHRASE | tar xz -C keys \
+            || { echo "::error::Sleutels ontsleutelen mislukt: klopt het geheim SIGNING_PASSPHRASE?"; exit 1; }
+          echo "echt=ja" >> "$GITHUB_OUTPUT"
+
+      - name: Android-app bouwen
+        id: app
+        # Lukt de app niet, dan gaat de site toch live; de fout staat dan in deze stap.
+        continue-on-error: true
+        run: |
+          ls "$ANDROID_HOME/platforms/android-36/android.jar" >/dev/null 2>&1 || yes | timeout 300 "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" "platforms;android-36" > /dev/null || true
+          if [ "${{ steps.sleutels.outputs.echt }}" = "ja" ] && { [ "${{ steps.versie.outputs.nieuw }}" = "ja" ] || [ ! -f app/update.json ]; }; then
+            node scripts/app-uitbrengen.mjs
+            echo "uit=ja" >> "$GITHUB_OUTPUT"
+            echo "::notice::App uitgebracht: $(node -p "require('./app/update.json').versionName")"
+          else
+            node scripts/app-uitbrengen.mjs --proef
+            echo "::notice::App proef-gebouwd (niet uitgebracht)"
+          fi
+
+      - name: Sleutels opruimen
+        if: always()
+        run: rm -rf keys
+
+      - name: Site opnieuw bouwen met de downloadknop van de app
+        if: steps.app.outputs.uit == 'ja'
+        run: npx vite build
+
       - name: Versie vastleggen, taggen en uitbrengen
         if: steps.versie.outputs.nieuw == 'ja'
         env:
@@ -59,12 +101,24 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add -A changelog.json package.json package-lock.json wijzigingen
+          if [ -d app ]; then git add -A app; fi
           git commit -m "Versie $V"
           git pull --rebase origin main
           git tag "versie-$V"
           git push origin HEAD:main "versie-$V"
           node -p "require('./changelog.json')[0].changes.map((c) => '- ' + c).join('\n')" > "$RUNNER_TEMP/wijzigingen.md"
           gh release create "versie-$V" --title "Versie $V" --notes-file "$RUNNER_TEMP/wijzigingen.md"
+          if [ -f app/Schakel.apk ]; then gh release upload "versie-$V" app/Schakel.apk --clobber; fi
+
+      - name: Eerste app vastleggen (zonder nieuwe versie)
+        if: steps.app.outputs.uit == 'ja' && steps.versie.outputs.nieuw != 'ja'
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A app
+          git commit -m "App $(node -p "require('./app/update.json').versionName")"
+          git pull --rebase origin main
+          git push origin HEAD:main
 
       - uses: actions/configure-pages@v6
         if: ${{ !github.event.repository.private }}
