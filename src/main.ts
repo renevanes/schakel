@@ -18,14 +18,14 @@ import '@fontsource/atkinson-hyperlegible/latin-700.css';
 import '@fontsource-variable/bricolage-grotesque/opsz.css';
 import '@fontsource/jetbrains-mono/latin-600.css';
 import './styles.css';
-import { allParts, num, SEGMENTS, type Led, type Leds, type Seg, type State } from './core';
+import { allParts, num, type Led, type Leds, type Seg, type State } from './core';
 import type { Lesson } from './content/types';
 import type { Stage } from './stage';
 import { figure, thumb } from './art';
 import { renderBuildTest } from './bouwtest';
 import { renderProefbord } from './proefbord';
 import { boardExplorer, computerSim, renderAbout, renderHome, renderLearn, renderMore, renderNews, renderOrder, renderProgress } from './pages';
-import { ioFigure, loopFigure, partStrip, readAloud, screenHero, storyFigure } from './visuals';
+import { digitSvg, ioFigure, loopFigure, partStrip, predictFigure, readAloud, screenHero, storyFigure } from './visuals';
 import { lessonGuide, $, C, LED_CSS, install, lessonById, partRow, rich, save, store, view } from './shared';
 import { lang, setLang, t } from './i18n';
 
@@ -36,17 +36,21 @@ const PHASE_NAME: Record<Phase, string> = { doel: t('Doel'), probeer: t('Probeer
 let stage: Stage | BoardPlan | null = null;
 let ticker = 0;
 
-/** Een cijferschermpje als plaatje. Elk streepje heeft data-led, zodat de tikker het kan bijwerken. */
-const SEG_SHAPE: Record<string, string> = { a: 'x="12" y="4" width="36" height="9"', b: 'x="49" y="13" width="9" height="34"', c: 'x="49" y="53" width="9" height="34"', d: 'x="12" y="87" width="36" height="9"', e: 'x="2" y="53" width="9" height="34"', f: 'x="2" y="13" width="9" height="34"', g: 'x="12" y="45.5" width="36" height="9"' };
-function digitSvg(id: string, out: Leds): string {
-  return '<svg class="digit" viewBox="0 0 60 100" role="img" aria-label="' + t('Cijferschermpje') + '">' + SEGMENTS.map((s) => '<rect rx="3" ' + SEG_SHAPE[s] + ' class="' + (out[id + '.' + s] ? 'on' : '') + '" data-led="' + id + '.' + s + '"/>').join('') + '</svg>';
-}
-
 /** De uitleg in losse zinnen: de eerste groot, de rest als genummerde stapjes. Eén idee per regel leest makkelijker. */
 function snapSteps(text: string): string {
   const parts = text.match(/[^.!?]+[.!?]+(\s|$)/g)?.map((x) => x.trim()) ?? [text];
   if (parts.length < 3) return '<p class="key">' + text + '</p>';
   return '<p class="key">' + parts[0] + '</p><ol class="idea">' + parts.slice(1).map((x) => '<li>' + x + '</li>').join('') + '</ol>';
+}
+
+/** Een bouwstap als afvinklijstje: één handeling per regel. Afvinken helpt je bij te houden waar je bent. */
+function todo(text: string): string {
+  if (text.includes('<ul')) return '<p>' + rich(text) + '</p>';
+  const parts = text.split(/(?<=[.!?])\s+(?=[A-Z<\[])/).filter(Boolean);
+  /* Een korte eerste zin zonder gaatjes is een kopje, geen handeling. */
+  const head = parts.length > 2 && !parts[0].includes('<b>') && parts[0].split(' ').length <= 5 ? '<p class="todo-h">' + rich(parts.shift()!) + '</p>' : '';
+  if (parts.length < 2) return head + '<p>' + rich(parts.join(' ')) + '</p>';
+  return head + '<ul class="todo">' + parts.map((p) => '<li><label><input type="checkbox"><span>' + rich(p) + '</span></label></li>').join('') + '</ul>';
 }
 
 function controls(L: Lesson, st: State, out: Leds): string {
@@ -106,14 +110,14 @@ function renderLesson(id: number): void {
         return '<h2>' + t('Probeer het eerst') + '</h2><p>' + rich(L.tryText) + '</p>' + (L.play === 'bits' ? '<div class="card stack" id="bits"></div>' : L.play === 'board' ? '<div class="card stack" id="board"></div>' : L.play === 'computer' ? '<div class="card stack" id="computer"></div>' : '<div class="card stack">' + controls(L, st, out) + '</div>') + nav(t('Verder'));
       case 'voorspel': {
         const p = L.predict, answered = predicted !== null;
-        return '<h2>' + t('Wat denk jij?') + '</h2><p>' + p.q + '</p><div class="opts">' + p.opts.map((o, i) => '<button type="button" data-opt="' + i + '"' + (answered ? ' disabled' : '') + ' class="' + (answered && i === p.a ? 'right' : answered && i === predicted ? 'wrong' : '') + '">' + o + '</button>').join('') + '</div>' +
+        return '<h2>' + t('Wat denk jij?') + '</h2>' + predictFigure(L, answered) + '<p class="q">' + p.q + '</p><div class="opts">' + p.opts.map((o, i) => '<button type="button" data-opt="' + i + '"' + (answered ? ' disabled' : '') + ' class="' + (answered && i === p.a ? 'right' : answered && i === predicted ? 'wrong' : '') + '">' + o + '</button>').join('') + '</div>' +
           (answered ? '<div class="card stack"><p class="say">' + (predicted === p.a ? t('Goed gezien!') : t('Net anders dan je dacht.')) + '</p><p>' + p.why + '</p>' + (built && p.set ? controls(L, st, out) : '') + '</div>' + nav(built && !tour ? t('Nu zelf bouwen') : t('Verder')) : nav(t('Sla over')));
       }
       case 'bouw': {
         const s = L.steps[step];
         return (step === 0 && !tour ? '<details class="card plan"><summary>' + t('Leg dit klaar') + '</summary>' + partNames + '</details>' : '') +
           '<div class="card step"><div class="count"><span>' + (tour ? t('Onderdeel ') : t('Stap ')) + (step + 1) + t(' van ') + L.steps.length + '</span><span class="dots">' + L.steps.map((_, i) => '<i class="' + (i <= step ? 'on' : '') + '"></i>').join('') + '</span></div>' +
-          (tour ? '' : partStrip(s.add)) + '<p>' + rich(s.text) + '</p>' +
+          (tour ? '' : partStrip(s.add)) + (tour ? '<p>' + rich(s.text) + '</p>' : todo(s.text)) +
           (tour ? figure(s.add[0]?.t, s.add[0]?.t === 'chip' ? s.add[0].type : undefined) + '<p class="why"><b>' + t('Waar is het voor?') + '</b> ' + s.why + '</p><p class="why"><b>' + t('Goed om te weten:') + '</b> ' + s.without + '</p>'
             : '<p class="why"><b>' + t('Waarom?') + '</b> ' + s.why + '</p><details class="more"><summary>' + t('En als je dit weglaat?') + '</summary><p>' + s.without + '</p></details>') +
           '<div class="row" style="margin-top:12px"><button class="btn" type="button" data-step="-1">' + (step === 0 ? t('Terug') : t('Vorige')) + '</button><button class="btn primary" type="button" data-step="1">' + (step === last ? (tour ? t('Verder') : t('Klaar met bouwen')) : tour ? t('Volgende') : t('Volgende stap')) + '</button></div></div>' +
@@ -164,7 +168,8 @@ function renderLesson(id: number): void {
     if (focusIn) card.querySelector<HTMLElement>('[data-in="' + focusIn + '"]')?.focus();
     if (!built) return;
     const el = $('#stage');
-    el.hidden = !(phase === 'probeer' || phase === 'voorspel' || phase === 'bouw' || phase === 'test');
+    /* Bij de voorspelvraag staat het plaatje van de vraag bovenaan, zonder bord ertussen: eerst denken, dan kijken. */
+    el.hidden = !(phase === 'probeer' || phase === 'bouw' || phase === 'test');
     if (stage && !el.hidden) { if (phase === 'bouw') stage.setStep(step); else if (lastMode !== phase) stage.showAll(); stage.apply(st, out); }
     lastMode = phase;
   }

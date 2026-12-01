@@ -91,3 +91,36 @@ export function storyRows(L: Lesson, max = 5): IoRow[] | null {
   }
   return out.length > 1 ? out : null;
 }
+
+export type PCell = { kind: 'press' | 'bit'; id: string; label: string; on: boolean } | { kind: 'num'; label: string; value: number; bits: boolean[] };
+export interface PRow { inputs: PCell[]; lamps: { id: string; label: string; color: string; on: boolean }[]; digit: boolean; leds: Leds }
+
+/** De standen uit de voorspelvraag, met wat de lampjes dan doen. Bits van één getal (A1..A4) worden samen één getal. */
+export function predictRows(L: Lesson): PRow[] | null {
+  const set = L.predict.set;
+  if (!set || L.inputs.some((i) => i.kind === 'clock')) return null;
+  const states = Array.isArray(set) ? set : [set];
+  const all = lamps(allParts(L));
+  const digit = all.some((l) => l.part.t === 'seg');
+  const lights = all.filter((l) => l.part.t === 'led');
+  if (!digit && (!lights.length || lights.length > 5)) return null;
+  const groups = new Map<string, Lesson['inputs']>();
+  for (const i of L.inputs) {
+    const m = /^([A-Z])(\d)$/.exec(i.id);
+    const key = m && i.kind === 'bit' ? m[1] : i.id;
+    groups.set(key, [...(groups.get(key) ?? []), i]);
+  }
+  const rows: PRow[] = [];
+  let prev: Leds = {}, was: State = {};
+  for (const st of states) {
+    const leds = L.logic(st, prev, was);
+    prev = leds; was = st;
+    const inputs: PCell[] = [...groups].map(([key, list]): PCell => {
+      if (list.length === 1) { const i = list[0]; return { kind: i.kind === 'press' ? 'press' : 'bit', id: i.id, label: i.label, on: !!st[i.id] }; }
+      const sorted = [...list].sort((a, b) => +b.id.slice(1) - +a.id.slice(1));
+      return { kind: 'num', label: key, bits: sorted.map((i) => !!st[i.id]), value: sorted.reduce((s, i) => s + (st[i.id] ? 1 << (+i.id.slice(1) - 1) : 0), 0) };
+    });
+    rows.push({ inputs, digit, leds, lamps: [...lights].sort((a, b) => (+((b.part as { label?: string }).label ?? 0) || 0) - (+((a.part as { label?: string }).label ?? 0) || 0)).map((l) => ({ id: l.id, label: (l.part as { label?: string }).label ?? '', color: (l.part as { color: string }).color, on: !!leds[l.id] })) });
+  }
+  return rows;
+}

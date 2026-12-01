@@ -3,7 +3,7 @@ import type { LessonText, Pair, Triple } from './en';
 
 export const POWER: Triple = [
   'Connect the power supply: red to plus, black to minus.',
-  'The power supply pushes the current around. It goes on last, so you never build on a circuit that is already switched on.',
+  'The power supply goes on last. That way you never build on something that is already on.',
   'Without the power supply nothing happens. If you connect it too early, a part that is plugged in wrong can break right away.',
 ];
 export const HELP_POWER: Pair = [
@@ -11,15 +11,15 @@ export const HELP_POWER: Pair = [
   'Swap red and black if they are the wrong way round, and switch the power on.',
 ];
 export const BLOCK_POWER: [string, string] = [
-  'A block only works with its own power: plus on the top right leg, minus on the bottom left leg. The wire at the bottom also brings plus to the right side of the board.',
+  'A block needs its own power: plus top right, minus bottom left. The wire at the bottom brings plus to the right.',
   'Without power the block gives no answer and the light stays off.',
 ];
 export const LOOSE: [string, string] = [
-  'The block has more gatekeepers that you are not using. Their inputs must not dangle loose. That is why you fix them at minus or plus.',
+  'Unused inputs must not dangle loose. So you fix them at minus or plus.',
   'An input that is not connected to anything picks up noise. The block can then get warm, use more current or make the light flicker.',
 ];
 export const LOOSE_BOX: [string, string] = [
-  'The block has a second box that you are not using. Its inputs must not dangle loose. That is why you fix them at plus.',
+  'You don\'t use the second box. Its inputs must not dangle loose, so you fix them at plus.',
   LOOSE[1],
 ];
 const HELP_BUTTON: Pair = [
@@ -33,7 +33,7 @@ export const lessons1: Record<string, LessonText> = {
     title: 'Your parts', tech: 'The components',
     goal: 'Get to know the parts you will build everything with.',
     tryText: '',
-    snap: 'These are the things you build everything with: the board, wires, lights, brakes, buttons, valves, blocks, buckets, the light sensor, the digit display and the power supply. Every lesson tells you exactly which part goes where. You do not have to remember anything yet; you will meet them all again soon enough.',
+    snap: 'These are your building blocks. Every lesson tells you exactly which part goes where. No need to remember them yet: you will meet them all again.',
     challenge: 'Lay your parts on the table and name them one by one, without peeking.',
     coach: 'Let your child hold each part while you read the card together. Look for the long leg of a light and the notch of a block.',
     intro: {
@@ -44,7 +44,7 @@ export const lessons1: Record<string, LessonText> = {
     },
     predict: { q: 'Which leg of a light goes toward plus?', opts: ['The long leg', 'The short leg', 'It does not matter'], why: 'A light only lets current through in one direction. The long leg is the plus side.' },
     steps: [
-      ['This is the [[board|breadboard]]. You build everything on it, without glue or solder. Every hole has a letter and a row number. Hole <b>a5</b> is in column a, row 5.', 'Under the holes there are metal strips. Whatever you plug into the same strip is joined together. That is how you connect parts without tying them to each other.', 'Two long rows run along the edge: red is plus, blue is minus. In the next lesson you find out exactly which holes belong together.'],
+      ['This is the [[board|breadboard]]. You build everything on it, without glue or solder. Every hole has a letter and a row number. Hole <b>a5</b> is in column a, row 5.', 'Under the holes are metal strips. Whatever is in the same strip is connected. No knots, no soldering.', 'Two long rows run along the edge: red is plus, blue is minus. In the next lesson you find out exactly which holes belong together.'],
       ['A <b>wire</b> has a sturdy pin at each end. You push it straight into a hole until it holds.', 'A wire carries current from one strip to another.', 'The color makes no difference to the current. A handy habit: red for plus, black for minus.'],
       ['The [[light|led]] has two legs: a long one and a short one.', 'The light (LED) glows when current runs through it. That is how you see what your circuit is doing.', 'Current can only go through it in one direction: the long leg must go toward plus. And a light always needs a brake.'],
       ['The [[brake|weerstand]] is a small rod with colored rings. It can go in either way round.', 'The brake (resistor) squeezes the current, so other parts do not get too much.', 'There are strong and weak brakes. The value is on the paper strip and in the rings: 220, 1k or 10k. The higher the number, the harder it brakes.'],
@@ -66,8 +66,8 @@ export const lessons1: Record<string, LessonText> = {
   'het-prikbord': {
     title: 'The board', tech: 'The breadboard',
     goal: 'Discover which holes of the board are joined together.',
-    tryText: 'Tap a hole. All the holes joined to it light up. Try one at the edge, one to the left of the gap and one to the right of it.',
-    snap: 'The board has three kinds of strips. In the middle, five holes in each row are joined: a to e on the left of the gap, and f to j on the right. The gap itself connects nothing. Along the edge, the plus row and the minus row run the whole length of the board.',
+    tryText: 'Tap a hole. Everything joined to it lights up. Try the edge, and left and right of the gap.',
+    snap: 'Under the board are metal strips. In the middle, five holes in a row are joined. The gap joins nothing. The plus row and the minus row run all the way along.',
     challenge: 'How many holes are joined to e12? And to a hole in the plus row?',
     coach: 'This is the lesson that prevents the most mistakes later on. Have your child predict out loud which holes will light up, and only then tap.',
     intro: {
@@ -88,7 +88,7 @@ export const lessons1: Record<string, LessonText> = {
   'je-eerste-lampje': {
     title: 'Your first light', tech: 'The circuit',
     goal: 'Make a light glow on your own board.',
-    tryText: 'Here it is already glowing. Turn the board with your finger. The moving dots show how the current runs: from plus, through the light, to minus.',
+    tryText: 'It is already glowing. Turn the board with your finger. The dots show the current: from plus, through the light, to minus.',
     snap: 'Current only runs when there is a loop: from plus, through the brake and the light, back to minus. The brake makes sure the light does not get too much.',
     challenge: 'Put the light in the other way round and see what happens. Then put it back.',
     coach: 'Let your child find the holes. Ask at every step: where does the current go now?',
@@ -120,7 +120,7 @@ export const lessons1: Record<string, LessonText> = {
     title: 'The signal lamp', tech: 'The switch',
     goal: 'Make a lamp you can use to send secret messages.',
     tryText: 'Press the button. Short is a dot, long is a dash. Three short, three long, three short means SOS.',
-    snap: 'The button is a little bridge in the loop. When you press, the bridge is closed and the current runs. When you let go, it stops. A computer only knows these two states: it calls closed 1 and open 0.',
+    snap: 'The button is a little bridge in the loop. Press it and the current runs. Let go and it stops. A computer calls closed 1 and open 0.',
     challenge: 'Signal your name in Morse code to someone on the other side of the room.',
     coach: 'Look up the Morse alphabet together. The signaling makes the lesson fun; the idea of open and closed is what sticks.',
     intro: {
@@ -132,7 +132,7 @@ export const lessons1: Record<string, LessonText> = {
     predict: { q: 'The button sits in the middle of the loop. What happens when you let go of it?', opts: ['The light stays on for a moment', 'The light goes out right away', 'The light starts blinking'], why: 'Letting go opens the loop. Without a loop no current runs.' },
     steps: [
       ['Put a wire from the <b>plus row</b> to <b>a3</b>.', 'This wire brings current from the plus row to the button.', 'Without this wire no current ever reaches the button, however hard you press.'],
-      ['Press the [[button|schakelaar]] across the center gap. The legs go in <b>e3, f3, e5 and f5</b>.', 'The button (switch) is a little bridge that is only closed while you press. It sits across the center gap because left and right are not joined there.', 'Without a button the loop is always open. If you put a wire there instead, the light is always on and you cannot signal.'],
+      ['Press the [[button|schakelaar]] across the center gap. The legs go in <b>e3, f3, e5 and f5</b>.', 'The button (switch) is a bridge that is closed while you press. It sits across the gap, because left and right are not joined there.', 'Without a button the loop is always open. If you put a wire there instead, the light is always on and you cannot signal.'],
       ['Put the [[220 brake|r220]] from <b>b5</b> to <b>b9</b>.', 'The brake (resistor) protects the light, just like in the previous lesson.', 'Without a brake the light breaks the first time you press the button.'],
       ['Put the [[light|led]] with the <b>long leg in a9</b> and the short leg in the <b>minus row</b> next to it.', 'The light (LED) shows whether current is running. The short leg goes straight into the minus row; that saves a wire.', 'Without a light you cannot see whether the loop is closed. If it is the wrong way round, it stays off.'],
       POWER,
@@ -154,7 +154,7 @@ export const lessons1: Record<string, LessonText> = {
     title: 'The invisible finger', tech: 'The transistor',
     goal: 'Build a switch that does not respond to your finger, but to a tiny bit of current.',
     tryText: 'Press the button. Only a tiny current runs through your button. The valve notices it and opens the big current for the light.',
-    snap: 'A valve is a switch without a button. A small current on the middle leg opens the big current. That way one circuit can work another, and that is exactly what a computer does all day long.',
+    snap: 'A valve is a switch without a button. A small current opens the big current. That way one circuit works another. A computer does that all day long.',
     challenge: 'Hold the button down and pull out the wire at a11. Why does the light go out, even though the control current is still there?',
     coach: 'The picture that helps: a big tap that opens when you give it a gentle push. Ask: who is pushing here, and what flows through then?',
     intro: {
@@ -192,7 +192,7 @@ export const lessons1: Record<string, LessonText> = {
     title: 'The night light', tech: 'The light sensor as control current',
     goal: 'Make a light that comes on by itself when it gets dark.',
     tryText: 'Tap the button to make the room dark. The light notices by itself; nobody presses a switch.',
-    snap: 'The light sensor is a brake that changes with the light. In the light it lets the control current drain away easily to minus, and the valve stays closed. In the dark it holds the current back. The current then goes to the valve, and the light comes on.',
+    snap: 'The light sensor brakes less in the light. Then the control current drains to minus and the valve stays closed. In the dark the current goes to the valve. The light comes on.',
     challenge: 'Swap the sensor and the 100k brake. What does the light do in daylight now?',
     coach: 'Let your child guess where in the house there is a circuit like this. Then take the board into a dark closet together.',
     intro: {
@@ -205,7 +205,7 @@ export const lessons1: Record<string, LessonText> = {
     steps: [
       ['Put the [[valve|transistor]] in <b>c9, c10 and c11</b>, with the <b>flat side to the left</b>. A wire from <b>a11</b> to the <b>minus row</b>.', 'The valve (transistor) will switch the light on and off. The wire connects its bottom leg to minus.', 'Without a valve the sensor cannot work the light: the sensor itself lets far too little current through.'],
       ['Put the [[220 brake|r220]] from the <b>plus row</b> to <b>a8</b>. The light goes with the <b>long leg in d8</b> and the short one in <b>d9</b>.', 'The light (LED) with its brake (resistor), exactly like in the previous lesson.', 'Without a brake the light breaks as soon as the valve opens.'],
-      ['Put the [[light sensor|ldr]] with one leg in <b>a10</b> and the other in the <b>minus row</b> next to it. It can go in either way round; both are fine.', 'The light sensor (LDR) is a brake that brakes less when light falls on it. In the light it lets the control current drain away to minus, so the valve stays closed.', 'Without a sensor all of the control current goes to the valve. The light is then always on, even during the day.'],
+      ['Put the [[light sensor|ldr]] with one leg in <b>a10</b> and the other in the <b>minus row</b> next to it. It can go in either way round; both are fine.', 'The light sensor (LDR) brakes less when light falls on it. Then the control current drains to minus and the valve stays closed.', 'Without a sensor all of the control current goes to the valve. The light is then always on, even during the day.'],
       ['A wire from the <b>plus row</b> to <b>a14</b>. Then the [[100k brake|r100k]] from <b>b14</b> to <b>b10</b>.', 'This very big brake (resistor) supplies the control current. That current chooses: through the sensor to minus, or into the valve.', 'Without this brake there is no control current and the light always stays off, however dark it is.'],
       ['Connect the power supply: red to plus, black to minus. Hold your hand over the sensor.', POWER[1], POWER[2]],
     ],
@@ -227,7 +227,7 @@ export const lessons1: Record<string, LessonText> = {
     title: 'The alarm', tech: 'Your own NAND gate',
     goal: 'Make an alarm that goes off as soon as the door or the window opens.',
     tryText: 'Each button is a contact. Pressed means closed. Keep the door and the window both closed, and then let go of one.',
-    snap: 'Two valves in a row form a gatekeeper: a circuit that answers a question. This one asks: are they both closed? If so, the current takes the easy path past the valves and skips the light.',
+    snap: 'Two valves in a row answer a question: are the door and the window both closed? If so, the current takes the easy path and skips the light. A circuit like this is called a gatekeeper.',
     challenge: 'Think of a third contact, for example the shed door. How many valves do you need then?',
     coach: 'Have your child try all four combinations and write them down: door open or closed, window open or closed. Later on, that little list is called a truth table.',
     intro: {
@@ -241,7 +241,7 @@ export const lessons1: Record<string, LessonText> = {
       ['Put two [[valves|transistor|transistors]] in column g: the first in <b>g4, g5, g6</b>, the second in <b>g8, g9, g10</b>. Flat side to the left.', 'Two valves (transistors) in a row. Current only gets past when both are open.', 'With only one valve the alarm watches one contact. The door or the window is then left out.'],
       ['Connect them: a wire from <b>f6</b> to <b>f8</b>. And a wire from <b>j10</b> to the <b>minus row</b>.', 'The yellow wire puts the two valves in a row. The other wire connects the bottom valve to minus.', 'Without these wires there is no path past the valves to minus. The light then always stays on.'],
       ['Put the [[1k brake|r1k]] from the <b>plus row</b> to <b>j4</b>.', 'This brake (resistor) supplies the current for the light and protects it as well.', 'Without this brake the light gets no current. If you put a wire there instead, you make a short circuit as soon as both valves are open.'],
-      ['Put the [[light|led]] with the <b>long leg in i4</b> and the short leg in <b>i3</b>. A wire from <b>j3</b> to the <b>minus row</b>.', 'The light (LED) sits beside the valves, not after them. When the valves are closed, the current has to go through the light. When they are open, the current takes that easy path and skips the light.', 'Without a light you have no alarm you can see.'],
+      ['Put the [[light|led]] with the <b>long leg in i4</b> and the short leg in <b>i3</b>. A wire from <b>j3</b> to the <b>minus row</b>.', 'The light (LED) sits beside the valves. When they are closed, the current must go through the light. When they are open, it skips the light.', 'Without a light you have no alarm you can see.'],
       ['Put the button for the door in <b>e12, f12, e14, f14</b> and the one for the window in <b>e16, f16, e18, f18</b>. Wires from the <b>plus row</b> to <b>j12</b> and <b>j16</b>.', 'Each button (switch) is a contact: pressed means closed. The wires bring current to the buttons.', 'Without buttons the valves never get a control current. The alarm then always goes off.'],
       ['Two [[10k brakes|r10k|resistors]]: from <b>i14</b> to <b>i5</b> and from <b>h18</b> to <b>h9</b>.', 'Each button works one valve through a big brake (resistor): the door the top one, the window the bottom one.', 'Without these brakes the valves get too much control current and break.'],
       ['Connect the power supply to the rows on the right: red to plus, black to minus.', 'The power supply goes on last, this time on the rows on the right, because the whole circuit is on that side.', POWER[2]],
@@ -264,7 +264,7 @@ export const lessons1: Record<string, LessonText> = {
     title: 'The secret lock', tech: 'The AND gate from a chip',
     goal: 'Make a lock that only opens when two people press their buttons at the same time.',
     tryText: 'The green light is the lock. Try to open it with one button, and then with two.',
-    snap: 'Inside the black block there is a gatekeeper that only says yes when both buttons say yes. In the previous lesson you built a gatekeeper yourself from two valves. This block has four of them, each made of much smaller valves.',
+    snap: 'The black block holds four gatekeepers. This one only says yes when both buttons say yes. Each gatekeeper is made of tiny valves, just like your alarm.',
     challenge: 'There are three more gatekeepers in the block. Can you make a lock that needs three buttons at once?',
     coach: 'Let two children each work one button. The lock only opens when they work together; that makes the idea of AND clear all by itself.',
     intro: {

@@ -107,7 +107,7 @@ const raw: RawLesson[] = [
     ],
     inputs: [], logic: () => ({}), say: () => '',
     help: [],
-    snap: 'Dit zijn de dingen waarmee je alles bouwt: het prikbord, draadjes, lampjes, stroomremmen, knoppen, stroomdeurtjes, blokjes, emmertjes, de lichtsensor, het cijferschermpje en de voeding. Elke les zegt precies welk onderdeel waar moet. Je hoeft nu nog niets te onthouden; je komt ze allemaal vanzelf weer tegen.',
+    snap: 'Dit zijn je bouwstenen. Elke les zegt precies welk onderdeel waar moet. Onthouden hoeft nog niet: je komt ze vanzelf weer tegen.',
     names: ['breadboard', 'led', 'weerstand', 'schakelaar', 'transistor', 'chip'],
     deeper: [
       { level: 1, h: 'Hoe bewaar je je spullen?', p: 'Leg kleine onderdelen in een doosje met vakjes. Laat de stroomremmen in hun strookje papier zitten: de waarde staat erop, en los lijken ze erg op elkaar.' },
@@ -120,11 +120,11 @@ const raw: RawLesson[] = [
   {
     chapter: 0, title: 'Het prikbord', tech: 'Het breadboard', play: 'board',
     goal: 'Ontdek welke gaatjes van het prikbord aan elkaar vastzitten.',
-    tryText: 'Tik op een gaatje. Alle gaatjes die eraan vastzitten lichten op. Probeer er een aan de rand, een links van de gleuf en een rechts ervan.',
+    tryText: 'Tik op een gaatje. Alles wat eraan vastzit, licht op. Probeer de rand, links en rechts van de gleuf.',
     predict: { q: 'Je steekt een lampje in a5 en een draadje in c5. Zitten die aan elkaar vast?', opts: ['Ja, ze zitten in dezelfde rij aan dezelfde kant', 'Nee, daar is nog een draadje voor nodig', 'Alleen als de voeding aan staat'], a: 0, why: 'De gaatjes a tot en met e van één rij zitten onder het bord aan elkaar vast.' },
     steps: [], inputs: [], logic: () => ({}), say: () => '',
     help: [],
-    snap: 'Het prikbord heeft drie soorten strips. In het midden zitten in elke rij vijf gaatjes aan elkaar: a tot en met e links van de gleuf, en f tot en met j rechts ervan. De gleuf zelf verbindt niets. Aan de rand lopen de plus-rij en de min-rij over de hele lengte door.',
+    snap: 'Onder het bord zitten metalen strips. In het midden zitten vijf gaatjes in een rij aan elkaar vast. De gleuf verbindt niets. De plus-rij en de min-rij lopen helemaal door.',
     names: ['breadboard', 'rail'],
     deeper: [
       { level: 1, h: 'Waarom zit er een gleuf in het midden?', p: 'Een blokje (chip) heeft pootjes aan twee kanten. Staat het over de gleuf, dan komt elke poot in een eigen strip en raken de pootjes elkaar niet.' },
@@ -137,7 +137,7 @@ const raw: RawLesson[] = [
   {
     chapter: 1, title: 'Je eerste lampje', tech: 'De stroomkring',
     goal: 'Laat een lampje branden op je eigen prikbord.',
-    tryText: 'Hier brandt het al. Draai het bord rond met je vinger. De lichtjes laten zien hoe de stroom loopt: van plus, door het lampje, naar min.',
+    tryText: 'Het brandt al. Draai het bord met je vinger. De lichtjes tonen de stroom: van plus, door het lampje, naar min.',
     predict: { q: 'Wat gebeurt er als je het zwarte draadje lostrekt?', opts: ['Het lampje gaat feller branden', 'Het lampje gaat uit', 'Er verandert niets'], a: 1, why: 'De stroom moet een rondje kunnen lopen. Is het rondje ergens open, dan stopt alles.' },
     steps: [
       { text: 'Pak de [[stroomrem van 220|r220]]. Steek één poot in de rode <b>plus-rij</b> en de andere in gat <b>a5</b>.', add: [R('L+:2', 'a5', 220)] },
@@ -183,7 +183,7 @@ const raw: RawLesson[] = [
       { q: 'Zit de lange poot van het lampje in a9 en de korte in de min-rij?', fix: 'Draai het lampje om.' },
       voedingHulp,
     ],
-    snap: 'De knop is een bruggetje in het rondje. Druk je, dan is de brug dicht en loopt de stroom. Laat je los, dan stopt hij. Een computer kent alleen die twee standen: dicht noemt hij 1, open noemt hij 0.',
+    snap: 'De knop is een bruggetje in het rondje. Druk je, dan loopt de stroom. Laat je los, dan stopt hij. Een computer noemt dicht 1 en open 0.',
     names: ['schakelaar', 'bit'],
     deeper: [
       { level: 1, h: 'Hier begint de computer', p: 'Aan of uit, 1 of 0. Meer kent een computer niet. Alles wat je telefoon doet, is opgebouwd uit miljarden schakelaars die heel snel aan en uit gaan.' },
@@ -217,7 +217,7 @@ const raw: RawLesson[] = [
       { q: 'Zit de korte poot van het lampje in d9, dezelfde rij als de bovenste poot van het deurtje?', fix: 'Zet het lampje in d8 (lang) en d9 (kort).' },
       knopHulp, voedingHulp,
     ],
-    snap: 'Een stroomdeurtje is een schakelaar zonder knop. Een klein stroompje op de middelste poot zet de grote stroom open. Zo kan de ene schakeling de andere bedienen, en dat is precies wat een computer de hele dag doet.',
+    snap: 'Een stroomdeurtje is een schakelaar zonder knop. Een klein stroompje zet de grote stroom open. Zo bedient de ene schakeling de andere. Dat doet een computer de hele dag.',
     names: ['transistor', 'basis'],
     deeper: [
       { level: 1, h: 'De drie pootjes', p: 'Kijk tegen de platte kant aan met de pootjes naar beneden. Van links naar rechts: collector, basis, emitter. De stroom voor het lampje loopt van collector naar emitter.' },
@@ -251,7 +251,7 @@ const raw: RawLesson[] = [
       { q: 'Is het donker genoeg? Dek de sensor helemaal af met je hand of een dop.', fix: 'Bij fel licht blijft het lampje uit. Dat hoort zo.' },
       voedingHulp,
     ],
-    snap: 'De lichtsensor is een stroomrem die verandert met het licht. In het licht laat hij het stuurstroompje makkelijk wegstromen naar min, en blijft het stroomdeurtje dicht. In het donker houdt hij de stroom tegen. Die gaat dan naar het deurtje, en het lampje gaat aan.',
+    snap: 'De lichtsensor remt minder in het licht. Dan stroomt het stuurstroompje weg naar min en blijft het deurtje dicht. In het donker gaat het stroompje naar het deurtje. Het lampje gaat aan.',
     names: ['ldr', 'transistor'],
     deeper: [
       { level: 1, h: 'Waar kom je dit tegen?', p: 'Straatlantaarns, nachtlampjes en het scherm van je telefoon werken zo: een sensor meet het licht en een schakeling beslist.' },
@@ -286,7 +286,7 @@ const raw: RawLesson[] = [
       { q: 'Zit de stroomrem van 1k van de plus-rij naar j4?', fix: 'Zonder deze stroomrem krijgt het lampje geen stroom en blijft het altijd uit.' },
       voedingHulp,
     ],
-    snap: 'Twee stroomdeurtjes achter elkaar vormen een poortwachter: een schakeling die een vraag beantwoordt. Deze vraagt: zijn ze allebei dicht? Zo ja, dan neemt de stroom de makkelijke weg langs de deurtjes en slaat hij het lampje over.',
+    snap: 'Twee stroomdeurtjes achter elkaar beantwoorden een vraag: zijn deur en raam allebei dicht? Zo ja, dan neemt de stroom de makkelijke weg en slaat hij het lampje over. Zo\'n schakeling heet een poortwachter.',
     names: ['poort', 'nand'],
     deeper: [
       { level: 1, h: 'Dit zit in een chip', p: 'Een chip is een blokje met heel veel van deze poortwachters erin, gemaakt van stroomdeurtjes die je alleen onder een microscoop kunt zien. In de volgende les gebruik je er een.' },
@@ -326,7 +326,7 @@ const raw: RawLesson[] = [
       { q: 'Zitten de twee stroomremmen van 10k van a4 en a8 naar de min-rij?', fix: 'Zonder deze stroomremmen weet het blokje niet of een losse knop ja of nee betekent, en doet het lampje raar.' },
       voedingHulp,
     ],
-    snap: 'In het zwarte blokje zit een poortwachter die pas ja zegt als beide knoppen ja zeggen. In de vorige les bouwde je zelf een poortwachter van twee stroomdeurtjes. In dit blokje zitten er vier, elk gemaakt van nog veel kleinere deurtjes.',
+    snap: 'In het zwarte blokje zitten vier poortwachters. Deze zegt pas ja als beide knoppen ja zeggen. Elke poortwachter is gemaakt van piepkleine stroomdeurtjes, net als jouw alarm.',
     names: ['and', 'chip', 'pin', 'pulldown'],
     deeper: [
       { level: 1, h: 'Pootjes tellen', p: 'Leg het blokje met de inkeping van je af. Pootje 1 zit linksboven. Tel omlaag tot 7, steek over en tel aan de andere kant omhoog tot 14. Pootje 14 is plus, pootje 7 is min. Dat is bij bijna alle blokjes uit deze serie zo.' },
@@ -382,7 +382,7 @@ const raw: RawLesson[] = [
     predict: { q: 'Welke lampjes zet je aan voor het getal 5?', opts: ['Het lampje van 4 en het lampje van 1', 'Vijf lampjes', 'Het lampje van 2, twee keer, en het lampje van 1'], a: 0, why: '4 + 1 = 5. Elk lampje mag maar één keer meedoen: aan of uit.' },
     steps: [], inputs: [], logic: () => ({}), say: () => '',
     help: [],
-    snap: 'Wij tellen met tien cijfers en plaatsen die 1, 10 en 100 waard zijn. Een computer heeft alleen aan en uit. Zijn plaatsen zijn 1, 2, 4, 8 en 16 waard: elk lampje twee keer zoveel als zijn buurman. Tel de lampjes die aan zijn bij elkaar op en je hebt het getal.',
+    snap: 'Een computer heeft alleen aan en uit. Elk lampje is twee keer zoveel waard als zijn buurman: 1, 2, 4, 8, 16. Tel de lampjes die aan zijn op en je hebt het getal.',
     names: ['bit', 'binair'],
     deeper: [
       { level: 1, h: 'Hoe ver kom je?', p: 'Met 5 lampjes tel je van 0 tot 31. Elk extra lampje verdubbelt dat. Met 8 lampjes kom je tot 255, met 32 tot ruim vier miljard.' },
@@ -395,7 +395,7 @@ const raw: RawLesson[] = [
   {
     chapter: 3, title: 'Optellen met lampjes', tech: 'De half adder',
     goal: 'Laat twee blokjes samen een som uitrekenen.',
-    tryText: 'A en B zijn elk 0 of 1. Zet ze om en lees de uitkomst af: het lampje met een 1 is één waard, het lampje met een 2 is twee waard.',
+    tryText: 'Zet A en B op 0 of 1. Lees de uitkomst: het lampje 1 is één waard, het lampje 2 is twee.',
     predict: { q: 'A is 1 en B is 1. Welk lampje brandt?', opts: ['Alleen het lampje van 1', 'Alleen het lampje van 2', 'Allebei'], a: 1, why: '1 + 1 = 2. Dat past niet in het lampje van 1, dus het lampje van 2 gaat aan.', set: { A: true, B: true } },
     steps: [
       { text: 'Druk het [[blokje|chip]] <b>74HC86</b> in met pootje 1 in <b>e3</b>, en het blokje <b>74HC08</b> met pootje 1 in <b>e13</b>. Inkepingen naar rij 1.', add: [CHIP('74HC86', 3, 'U1'), CHIP('74HC08', 13, 'U2')] },
@@ -416,7 +416,7 @@ const raw: RawLesson[] = [
       { q: 'Zit bovenaan het blokje 74HC86 en onderaan het blokje 74HC08?', fix: 'Wissel de blokjes om. Haal eerst de voeding los.' },
       voedingHulp,
     ],
-    snap: 'Het bovenste blokje kijkt of A en B verschillen: dan is de uitkomst 1. Het onderste blokje kijkt of ze allebei 1 zijn: dan is de uitkomst te groot voor één lampje en gaat het lampje van 2 aan. Samen tellen ze twee bits op.',
+    snap: 'Twee blokjes tellen samen. Het bovenste kijkt of A en B verschillen: dan brandt het lampje van 1. Het onderste kijkt of ze allebei 1 zijn: dan brandt het lampje van 2.',
     names: ['xor', 'and', 'carry', 'halfadder'],
     deeper: [
       { level: 1, h: 'De waarheidstabel', p: '0 + 0 geeft 0. 1 + 0 geeft 1. 0 + 1 geeft 1. 1 + 1 geeft het lampje van 2: binair 10, dat is twee.' },
@@ -489,7 +489,7 @@ const raw: RawLesson[] = [
       { q: 'Zit het puntje van het schermpje aan de kant van c18?', fix: 'Draai het schermpje om. Andersom gaan de verkeerde streepjes aan, of geen enkele.' },
       voedingHulp,
     ],
-    snap: 'In het blokje zit een vertaler. Hij krijgt een getal in de taal van lampjes binnen en weet voor elk cijfer welke streepjes aan moeten. Het schermpje is gewoon zeven lampjes in de vorm van een 8. Zo laat elke wekker en elke rekenmachine zijn cijfers zien.',
+    snap: 'In het blokje zit een vertaler. Hij krijgt een getal in lampjestaal en weet welke streepjes aan moeten. Het schermpje is zeven lampjes in de vorm van een 8.',
     names: ['segment', 'decoder', 'binair'],
     deeper: [
       { level: 1, h: 'Waarom blijft het leeg bij 10 tot en met 15?', p: 'Een schermpje heeft maar plaats voor één cijfer. Dit blokje laat bij getallen boven de 9 daarom niets zien. Voor 12 heb je twee schermpjes nodig.' },
@@ -529,14 +529,14 @@ const raw: RawLesson[] = [
       { q: 'Lopen de stroomremmen van 10k van de plus-rij naar a4 en a8, en de draadjes van a2 en a6 naar min?', fix: 'Bij deze schakeling staan de knoppen in rust op plus. Drukken trekt ze naar min.' },
       voedingHulp,
     ],
-    snap: 'Twee poortwachters die naar elkaars antwoord luisteren, houden elkaar vast. AAN zet ze in de ene stand, UIT in de andere. Laat je los, dan blijven ze staan. Dit is het kleinste geheugen dat er bestaat: het onthoudt precies één lampje.',
+    snap: 'Twee poortwachters luisteren naar elkaar en houden elkaar vast. AAN zet ze in de ene stand, UIT in de andere. Laat je los, dan blijven ze staan. Dit is het kleinste geheugen dat bestaat.',
     names: ['latch', 'nand', 'bit'],
     deeper: [
       { level: 1, h: 'Bij het aanzetten', p: 'Zet je de voeding aan zonder een knop in te drukken, dan kiest het lampje zelf een stand. Welke, dat verschilt per keer. Druk daarom altijd eerst op UIT.' },
       { level: 2, h: 'Waarom staan de knoppen andersom?', p: 'Deze latch is gemaakt van NAND-poorten en reageert op een 0. De weerstanden van 10 kΩ houden de ingangen in rust op 1; een knop trekt zijn ingang naar min. In schema\'s staan zulke ingangen met een streepje erboven.' },
       { level: 2, h: 'Beide knoppen tegelijk', p: 'Druk je AAN en UIT samen in, dan zeggen beide poorten 1 en is de afspraak tussen de twee uitgangen verbroken. Welke knop je het laatst loslaat, wint.' },
     ],
-    challenge: 'Druk op AAN, haal je vinger weg en tel tot tien. Vraag dan iemand anders welke knop jij het laatst hebt ingedrukt, alleen door naar het lampje te kijken.',
+    challenge: 'Druk op AAN, laat los en tel tot tien. Kan iemand anders aan het lampje zien welke knop je het laatst indrukte?',
     coach: 'Vergelijk het met een lichtschakelaar aan de muur: die blijft ook staan. Het verschil met de seinlamp uit hoofdstuk 1 is precies waar het om gaat.',
     parts: [['bb', 1], ['c00', 1], ['btn', 2], ['led', 1], ['res', 1], ['wire', 1], ['pwr', 1]],
     checks: [{ same: [['@U1.3', '@U1.4'], ['@U1.6', '@U1.2'], ['@U1.1', 'b4'], ['@U1.5', 'd8'], ['a2', 'L-'], ['a6', 'L-'], ['@U1.3', 'b12']], diff: [['L+', 'L-'], ['@U1.1', 'L-'], ['@U1.3', '@U1.6']], links: [['L+', 'a4', 'res', 10000], ['L+', 'a8', 'res', 10000]] }, { p: ['A', 'B'], same: [['@U1.1', 'L-'], ['@U1.5', 'L-']], diff: [['L+', 'L-']] }],
@@ -567,7 +567,7 @@ const raw: RawLesson[] = [
       { q: 'Loopt het draadje over het blokje van i12 naar d11, en het draadje van g17 naar g12?', fix: 'Deze twee draadjes laten het blokje voelen hoe vol het emmertje is. Zonder blijft het lampje aan of uit staan.' },
       voedingHulp,
     ],
-    snap: 'Het emmertje loopt langzaam vol met stroom, door de twee stroomremmen. Het blokje kijkt hoe vol het is. Is het vol, dan zet het blokje het lampje uit en laat het emmertje leeglopen. Is het bijna leeg, dan begint alles opnieuw. Zo ontstaat een tik die een computer gebruikt om stap voor stap te werken.',
+    snap: 'Het emmertje loopt langzaam vol met stroom. Is het vol, dan gaat het lampje uit en loopt het emmertje leeg. Is het leeg, dan begint het opnieuw. Zo maakt het blokje een tik.',
     names: ['condensator', 'klok'],
     deeper: [
       { level: 1, h: 'Waarom heeft een computer een tikker nodig?', p: 'Een computer doet alles in stappen: getal ophalen, optellen, bewaren. De klok zegt wanneer de volgende stap begint, zodat alle onderdelen in de maat blijven.' },
@@ -606,7 +606,7 @@ const raw: RawLesson[] = [
       { q: 'Zit de stroomrem van 10k van a4 naar min, en loopt het draadje van c4 naar c12?', fix: 'Zo komt de knop BEWAAR bij het blokje aan, en staat hij in rust op 0.' },
       voedingHulp,
     ],
-    snap: 'Dit vakje onthoudt één bit. Het kijkt maar heel even naar je keuze: precies op het moment dat BEWAAR van los naar ingedrukt gaat. Daarna mag je keuze veranderen; het vakje houdt vast wat het zag. Acht van deze vakjes naast elkaar onthouden een heel getal.',
+    snap: 'Dit vakje onthoudt één bit. Het kijkt alleen naar je keuze op het moment dat je BEWAAR indrukt. Daarna houdt het vast wat het zag. Acht vakjes samen onthouden een heel getal.',
     names: ['flipflop', 'bit', 'klok'],
     deeper: [
       { level: 1, h: 'Vakjes naast elkaar', p: 'In dit blokje zitten twee vakjes; je gebruikt er één. Een rij vakjes die samen een getal bewaren heet een register. Het geheugen van je telefoon bestaat uit miljarden vakjes.' },
@@ -614,7 +614,7 @@ const raw: RawLesson[] = [
       { level: 2, h: 'Pinbezetting 74HC74', p: 'Links van boven naar beneden: 1 wissen, 2 D, 3 klok, 4 zetten, 5 Q, 6 Q omgekeerd, 7 min. Rechts zit het tweede vakje, met plus op pin 14. Wissen en zetten werken op een 0; daarom staan ze hier vast op plus.' },
       { level: 2, h: 'Voor de echte bouwer', p: 'Een drukknop dendert: hij maakt in een paar milliseconden meerdere keren contact. Hier is dat onschadelijk, want het vakje bewaart dan een paar keer dezelfde keuze.' },
     ],
-    challenge: 'Laat iemand anders een keuze bewaren terwijl jij niet kijkt. Kun je daarna aan het bord zien wat hij koos, ook als het draadje al is teruggezet?',
+    challenge: 'Laat iemand een keuze bewaren terwijl jij niet kijkt. Zie je daarna aan het lampje wat hij koos?',
     coach: 'Vergelijk het met een foto: de camera kijkt alleen op het moment van de klik. Wat er daarna gebeurt, staat niet op de foto.',
     parts: [['bb', 1], ['c74', 1], ['btn', 1], ['led', 1], ['res', 1], ['wire', 1], ['pwr', 1]],
     checks: [{ same: [['@U1.1', 'L+'], ['@U1.4', 'L+'], ['@U1.2', 'a11'], ['@U1.3', 'c4'], ['@U1.5', 'b14'], ['b20', 'a20']], diff: [['L+', 'L-'], ['R+', '@U1.3']], links: [['c4', 'L-', 'res', 10000]] }, { p: ['S'], same: [['R+', '@U1.3']], diff: [['L+', 'L-']] }],
@@ -623,7 +623,7 @@ const raw: RawLesson[] = [
   {
     chapter: 5, title: 'De teller', tech: 'De binaire teller',
     goal: 'Maak een schakeling die zelf telt: bij elke tik één verder.',
-    tryText: 'Kijk naar de lampjes. Bij elke tik telt de teller één op: 1, 2, 3, tot 15, en dan begint hij weer bij 0. Tel de waarden van de groene lampjes bij elkaar op.',
+    tryText: 'Kijk naar de groene lampjes. Bij elke tik komt er één bij: 1, 2, 3… tot 15. Dan begint hij weer bij 0.',
     predict: { q: 'De teller staat op 15: alle vier de groene lampjes branden. Wat gebeurt er bij de volgende tik?', opts: ['Alle lampjes gaan uit: hij begint weer bij 0', 'Er gaat een vijfde lampje aan', 'Hij blijft op 15 staan'], a: 0, why: 'Vier lampjes kunnen tot 15 tellen. Daarna loopt de teller rond, net als een kilometerteller die van 9999 naar 0000 springt.' },
     steps: [
       { text: 'Druk het kleine [[blokje|chip]] <b>NE555</b> in met pootje 1 in <b>e2</b>, en het blokje <b>74HC161</b> met pootje 1 in <b>e12</b>. Inkepingen naar rij 1.', add: [CHIP('NE555', 2, 'U1'), CHIP('74HC161', 12, 'U2')] },
@@ -651,7 +651,7 @@ const raw: RawLesson[] = [
       { q: 'Loopt het draadje van c4 naar c13?', fix: 'Zonder dit draadje hoort de teller de tik niet.' },
       voedingHulp,
     ],
-    snap: 'De teller onthoudt een getal in vier vakjes, net als een register. Bij elke tik telt hij er zelf één bij op. Een computer heeft zo\'n teller om bij te houden bij welke stap van zijn programma hij is. Die heet de programmateller.',
+    snap: 'De teller onthoudt een getal in vier vakjes. Bij elke tik telt hij er zelf één bij op. Zo houdt een computer bij bij welke stap van zijn programma hij is.',
     names: ['teller', 'klok', 'binair'],
     deeper: [
       { level: 1, h: 'Tellen zonder rekenblok', p: 'De teller heeft geen opteller nodig. Een vakje klapt om als alle vakjes met een lagere waarde op 1 staan. Zo gaat 0111 bij de volgende tik naar 1000.' },
@@ -691,7 +691,7 @@ const raw: RawLesson[] = [
       { q: 'Komt het seintje bij alle vier de vakjes: c4 naar c9, d9 naar d19, h4 naar h10 en i10 naar i20?', fix: 'Een vakje dat geen seintje krijgt, bewaart nooit iets nieuws. Zijn lampje verandert dan niet.' },
       voedingHulp,
     ],
-    snap: 'Vier geheugenvakjes naast elkaar bewaren samen één getal. Ze krijgen allemaal hetzelfde seintje, dus ze kijken op precies hetzelfde moment. Zo\'n rij vakjes heet een register. Een computer bewaart er de getallen in waarmee hij op dat moment rekent.',
+    snap: 'Vier geheugenvakjes naast elkaar bewaren één getal. Ze krijgen hetzelfde seintje en kijken dus tegelijk. Zo\'n rij heet een register. Daarin bewaart een computer de getallen waarmee hij rekent.',
     names: ['register', 'flipflop', 'klok'],
     deeper: [
       { level: 1, h: 'Waarom allemaal tegelijk?', p: 'Stel dat de vakjes na elkaar zouden kijken. Dan zag het ene vakje nog het oude getal en het andere al het nieuwe, en bewaarde je een getal dat nooit heeft bestaan. Eén gedeeld seintje voorkomt dat.' },
@@ -730,7 +730,7 @@ const raw: RawLesson[] = [
       { q: 'Lopen de vier draadjes van het bovenste blokje naar de opteller: b7 naar b14, c4 naar c18, g8 naar g14 en h5 naar h18?', fix: 'Zonder deze draadjes weet de opteller niet wat B is.' },
       voedingHulp,
     ],
-    snap: 'Aftrekken is optellen met een trucje. Het bovenste blokje keert elk bit van B om zodra het draadje Aftrekken op 1 staat. Datzelfde draadje laat de opteller er 1 bij tellen. Samen is dat precies hetzelfde als B eraf halen. Eén schakeling doet nu twee soorten sommen, en een draadje kiest welke. Zo werkt het rekenblok van elke computer.',
+    snap: 'Aftrekken is optellen met een trucje. Staat Aftrekken op 1, dan keert het bovenste blokje B om. Hetzelfde draadje telt er 1 bij op. Samen haalt dat B eraf.',
     names: ['alu', 'xor', 'carry'],
     deeper: [
       { level: 1, h: 'Waarom werkt omkeren en 1 erbij?', p: 'Met vier lampjes tel je rond, net als een klok: na 15 komt weer 0. Er 5 afhalen is dan hetzelfde als er 11 bij optellen, want 5 + 11 = 16 en dat is één heel rondje. Keer je de bits van 5 om, dan krijg je 10. Tel er 1 bij op en je hebt 11.' },
@@ -747,11 +747,11 @@ const raw: RawLesson[] = [
   {
     chapter: 5, title: 'De computer op je scherm', tech: 'De programmeerbare computer', play: 'computer',
     goal: 'Schrijf een programma en kijk hoe de computer het stap voor stap uitvoert.',
-    tryText: 'Dit is een kleine computer, gemaakt van alles wat je al gebouwd hebt. Zet opdrachten in het geheugen en druk op Start. De teller loopt de stappen af, het rekenblok rekent en het register bewaart de uitkomst.',
-    predict: { q: 'Het programma is: tel 3 op, tel 3 op, ga terug naar stap 1. Wat laat het schermpje zien na vier tikken?', opts: ['9', '12', '6'], a: 0, why: 'Na twee opdrachten staat er 6. De derde opdracht stuurt de teller terug naar stap 1, en de vierde tik telt er nog 3 bij: 9. Zo blijft het programma steeds verder tellen.' },
+    tryText: 'Dit is een kleine computer, gemaakt van alles wat je al bouwde. Zet opdrachten in het geheugen en druk op Start.',
+    predict: { q: 'Het programma is: tel 3 op, tel 3 op, ga terug naar stap 1. Wat laat het schermpje zien na vier tikken?', opts: ['9', '12', '6'], a: 0, why: 'Na twee opdrachten staat er 6. Opdracht 3 springt terug naar stap 1. Tik vier telt er weer 3 bij: 9.' },
     steps: [], inputs: [], logic: () => ({}), say: () => '',
     help: [],
-    snap: 'Een computer is niets anders dan wat jij al gebouwd hebt: een tikker die de maat slaat, een teller die bijhoudt bij welke stap hij is, een geheugen met opdrachten, een rekenblok en een register dat de uitkomst bewaart. Het programma is de lijst opdrachten. Verander je het programma, dan doet dezelfde computer iets heel anders.',
+    snap: 'Een computer is wat jij al gebouwd hebt: een tikker, een teller, een geheugen met opdrachten, een rekenblok en een register. Het programma is de lijst opdrachten. Ander programma, ander werk.',
     names: ['programma', 'teller', 'alu', 'register'],
     deeper: [
       { level: 1, h: 'Waarom kan hij maar tot 15?', p: 'Het register heeft vier vakjes. Na 15 loopt het rond naar 0, net als de teller. Een echte computer heeft registers van 64 vakjes.' },
@@ -766,7 +766,7 @@ const raw: RawLesson[] = [
     chapter: 6, title: 'De omkeerder', tech: 'De NOT-poort',
     goal: 'Bouw een lampje dat uitgaat als je drukt, en aangaat als je loslaat.',
     tryText: 'Het lampje brandt al. Druk op de knop en kijk wat er gebeurt. Het lampje doet precies het omgekeerde van de knop.',
-    predict: { q: 'Wat doet het lampje als je de knop loslaat?', opts: ['Het gaat aan', 'Het gaat uit', 'Het blijft uit'], a: 0, why: 'De omkeerder doet het omgekeerde van de knop: knop los betekent lampje aan.' },
+    predict: { q: 'Wat doet het lampje als je de knop loslaat?', opts: ['Het gaat aan', 'Het gaat uit', 'Het blijft uit'], a: 0, why: 'De omkeerder doet het omgekeerde van de knop: knop los betekent lampje aan.', set: { S: false } },
     steps: [
       { text: 'Steek het [[stroomdeurtje|transistor]] in <b>c9, c10 en c11</b>, met de <b>platte kant naar links</b>. Draadje van <b>a11</b> naar de <b>min-rij</b>.', add: [NPN('c', 9), W('a11', 'L-')] },
       { text: '[[Stroomrem van 1k|r1k]] van de <b>plus-rij</b> naar <b>a9</b>. Lampje met de lange poot in <b>b9</b> en de korte in <b>b7</b>. Draadje van <b>a7</b> naar de <b>min-rij</b>.', add: [R('L+', 'a9', 1000), LED('b9', 'b7', 'yellow', 'D1'), W('a7', 'L-')] },
@@ -783,7 +783,7 @@ const raw: RawLesson[] = [
       { q: 'Zit de knop over de middengleuf, met twee pootjes links en twee rechts?', fix: 'Trek de knop los, draai hem een kwartslag en druk hem opnieuw vast. Hij past maar op één manier goed.' },
       voedingHulp,
     ],
-    snap: 'Staat het stroomdeurtje dicht, dan gaat de stroom door het lampje. Druk je, dan gaat het deurtje open en neemt de stroom de makkelijke weg naar min, langs het lampje. Zo\'n omkeerder maakt van 1 een 0 en van 0 een 1. Hij zit in bijna elke chip.',
+    snap: 'Is het deurtje dicht, dan gaat de stroom door het lampje. Druk je, dan gaat het deurtje open en neemt de stroom de makkelijke weg, langs het lampje. Zo wordt 1 een 0 en 0 een 1.',
     names: ['not', 'transistor', 'poort'],
     deeper: [
       { level: 1, h: 'Waar zit dit in?', p: 'Een NAND is een AND met een omkeerder erachter. In het blokje 74HC00 van het lampje dat onthoudt zit dus na elke poort zo\'n omkeerder.' },
@@ -799,7 +799,7 @@ const raw: RawLesson[] = [
     chapter: 6, title: 'Het rustlampje', tech: 'De NOR-poort',
     goal: 'Maak een lampje dat alleen brandt als niemand op een knop drukt.',
     tryText: 'Er zijn twee knoppen. Het lampje brandt alleen als je ze allebei loslaat. Druk op de ene, dan op de andere, dan op allebei.',
-    predict: { q: 'Je drukt alleen op knop B. Brandt het lampje?', opts: ['Nee', 'Ja', 'Alleen heel even'], a: 0, why: 'Eén ingedrukte knop is genoeg om een stroomdeurtje te openen. Dan gaat de stroom langs het lampje.' },
+    predict: { q: 'Je drukt alleen op knop B. Brandt het lampje?', opts: ['Nee', 'Ja', 'Alleen heel even'], a: 0, why: 'Eén ingedrukte knop is genoeg om een stroomdeurtje te openen. Dan gaat de stroom langs het lampje.', set: { B: true } },
     steps: [
       { text: 'Twee [[stroomdeurtjes|transistor|transistors]] naast elkaar: het eerste in <b>c9, c10, c11</b>, het tweede in <b>h9, h10, h11</b>. Allebei met de platte kant naar links.', add: [NPN('c', 9), NPN('h', 9)] },
       { text: 'Verbind onderaan de twee <b>plus-rijen</b> en de twee <b>min-rijen</b>. Draadjes van <b>a11</b> naar de <b>min-rij</b> links en van <b>j11</b> naar de <b>min-rij</b> rechts. Een draadje over de gleuf van <b>d9</b> naar <b>g9</b>.', add: [W('L+:30', 'R+:30'), W('L-:29', 'R-:29'), W('a11', 'L-'), W('j11', 'R-'), W('d9', 'g9', 'yellow')] },
@@ -817,7 +817,7 @@ const raw: RawLesson[] = [
       { q: 'Lopen er draadjes van a11 en j11 naar min, en zijn onderaan de min-rijen verbonden?', fix: 'Zonder weg naar min kan een open deurtje de stroom niet wegleiden. Het lampje blijft dan aan.' },
       voedingHulp,
     ],
-    snap: 'Twee stroomdeurtjes naast elkaar geven de stroom twee wegen om langs het lampje te gaan. Eén open deurtje is genoeg. Daarom brandt het lampje alleen als niemand drukt. Dit heet een NOR-poort: niet A en niet B.',
+    snap: 'Twee deurtjes naast elkaar geven de stroom twee wegen langs het lampje. Eén open deurtje is genoeg. Daarom brandt het lampje alleen als niemand drukt. Dit heet een NOR-poort.',
     names: ['nor', 'poort', 'transistor'],
     deeper: [
       { level: 1, h: 'Naast elkaar of achter elkaar', p: 'Bij het alarm stonden de stroomdeurtjes achter elkaar: ze moesten allebei open zijn. Hier staan ze naast elkaar: één open deurtje is genoeg. Dat kleine verschil maakt een andere poort.' },
@@ -852,7 +852,7 @@ const raw: RawLesson[] = [
       { q: 'Zijn onderaan de plus-rijen en de min-rijen met elkaar verbonden?', fix: 'De linkerkant krijgt zijn stroom via die draadjes. Zonder blijft het lampje uit.' },
       voedingHulp,
     ],
-    snap: 'Rechts zit een NAND, net als bij het alarm: die zegt nee als beide knoppen zijn ingedrukt. Links keert een omkeerder dat antwoord om. NAND en dan omgekeerd is precies AND: ja als beide knoppen ja zeggen. Je hebt zelf gebouwd wat er in het blokje 74HC08 zit.',
+    snap: 'Rechts zegt een NAND nee als beide knoppen zijn ingedrukt. Links keert een omkeerder dat om. Samen is dat AND: ja als beide ja zeggen. Precies wat er in de 74HC08 zit.',
     names: ['and', 'nand', 'not'],
     deeper: [
       { level: 1, h: 'Zo bouw je elke poort', p: 'Met deze drie lessen ken je de truc: stroomdeurtjes achter elkaar, naast elkaar, en een omkeerder erachter. Daarmee maak je AND, OR, NAND, NOR en NOT.' },

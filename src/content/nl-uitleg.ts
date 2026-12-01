@@ -8,19 +8,19 @@ import type { Intro } from './types';
 type Uitleg = { intro: Intro; steps: [why: string, without: string][] };
 
 const VOEDING: [string, string] = [
-  'De voeding duwt de stroom rond. Hij gaat er als laatste op, zodat je nooit bouwt aan een schakeling die al aan staat.',
+  'De voeding gaat er als laatste op. Zo bouw je nooit aan iets dat al aan staat.',
   'Zonder voeding gebeurt er niets. Sluit je hem te vroeg aan, dan kan een verkeerd gestoken onderdeel meteen stukgaan.',
 ];
 const LOS: [string, string] = [
-  'In het blokje zitten nog poortwachters die je niet gebruikt. Hun ingangen mogen niet loshangen. Daarom zet je ze vast op min of plus.',
+  'Ongebruikte ingangen mogen niet loshangen. Daarom zet je ze vast op min of plus.',
   'Een ingang die nergens aan vastzit vangt storing op. Het blokje kan dan warm worden, meer stroom gebruiken of het lampje laten flikkeren.',
 ];
 const LOS_VAKJE: [string, string] = [
-  'In het blokje zit nog een tweede vakje dat je niet gebruikt. Zijn ingangen mogen niet loshangen. Daarom zet je ze vast op plus.',
+  'Het tweede vakje gebruik je niet. Zijn ingangen mogen niet loshangen, dus zet je ze vast op plus.',
   'Een ingang die nergens aan vastzit vangt storing op. Het blokje kan dan warm worden, meer stroom gebruiken of het lampje laten flikkeren.',
 ];
 const BLOKJE_STROOM: [string, string] = [
-  'Een blokje werkt alleen met eigen stroom: plus op het pootje rechtsboven, min op het pootje linksonder. Het draadje onderaan brengt plus ook naar de rechterkant van het bord.',
+  'Een blokje heeft eigen stroom nodig: plus rechtsboven, min linksonder. Het draadje onderaan brengt plus naar rechts.',
   'Zonder stroom geeft het blokje geen antwoord en blijft het lampje uit.',
 ];
 
@@ -33,7 +33,7 @@ export const uitleg: Record<string, Uitleg> = {
       learn: 'Je herkent elk onderdeel en weet waar het voor is.',
     },
     steps: [
-      ['Onder de gaatjes zitten metalen strips. Wat je in dezelfde strip steekt, zit aan elkaar vast. Zo verbind je onderdelen zonder ze aan elkaar te knopen.', 'Aan de rand lopen twee lange rijen: rood is plus, blauw is min. In de volgende les ontdek je precies welke gaatjes bij elkaar horen.'],
+      ['Onder de gaatjes zitten metalen strips. Wat in dezelfde strip zit, is verbonden. Zonder knopen of solderen.', 'Aan de rand lopen twee lange rijen: rood is plus, blauw is min. In de volgende les ontdek je precies welke gaatjes bij elkaar horen.'],
       ['Een draadje brengt stroom van de ene strip naar de andere.', 'De kleur maakt voor de stroom niets uit. Handig is: rood voor plus, zwart voor min.'],
       ['Het lampje (LED) geeft licht als er stroom doorheen loopt. Zo zie je wat je schakeling doet.', 'Stroom kan er maar in één richting doorheen: de lange poot moet naar de kant van plus. En een lampje heeft altijd een stroomrem nodig.'],
       ['De stroomrem (weerstand) knijpt de stroom af, zodat andere onderdelen niet te veel krijgen.', 'Er zijn sterke en zwakke stroomremmen. De waarde staat op het strookje papier en in de ringen: 220, 1k of 10k. Hoe hoger het getal, hoe harder hij remt.'],
@@ -78,7 +78,7 @@ export const uitleg: Record<string, Uitleg> = {
     },
     steps: [
       ['Dit draadje brengt stroom van de plus-rij naar de knop.', 'Zonder dit draadje komt er nooit stroom bij de knop, hoe hard je ook drukt.'],
-      ['De knop (schakelaar) is een bruggetje dat alleen dicht is zolang je drukt. Hij zit over de middengleuf, omdat links en rechts daar niet aan elkaar vastzitten.', 'Zonder knop is het rondje altijd open. Steek je er een draadje voor in de plaats, dan brandt het lampje altijd en kun je niet seinen.'],
+      ['De knop (schakelaar) is een bruggetje dat dicht is zolang je drukt. Hij zit over de gleuf, want links en rechts zitten daar niet vast.', 'Zonder knop is het rondje altijd open. Steek je er een draadje voor in de plaats, dan brandt het lampje altijd en kun je niet seinen.'],
       ['De stroomrem (weerstand) beschermt het lampje, net als in de vorige les.', 'Zonder stroomrem gaat het lampje stuk bij de eerste druk op de knop.'],
       ['Het lampje (LED) laat zien of er stroom loopt. De korte poot gaat rechtstreeks de min-rij in; dat scheelt een draadje.', 'Zonder lampje zie je niet of het rondje dicht is. Zit het andersom, dan blijft het uit.'],
       VOEDING,
@@ -111,7 +111,7 @@ export const uitleg: Record<string, Uitleg> = {
     steps: [
       ['Het stroomdeurtje (transistor) zet straks het lampje aan en uit. Het draadje verbindt zijn onderste poot met min.', 'Zonder deurtje kan de sensor het lampje niet bedienen: de sensor laat zelf veel te weinig stroom door.'],
       ['Het lampje (LED) met zijn stroomrem (weerstand), precies zoals in de vorige les.', 'Zonder stroomrem gaat het lampje stuk zodra het deurtje opengaat.'],
-      ['De lichtsensor (LDR) is een stroomrem die minder remt als er licht op valt. In het licht laat hij het stuurstroompje wegstromen naar min, zodat het deurtje dicht blijft.', 'Zonder sensor gaat al het stuurstroompje naar het deurtje. Het lampje brandt dan altijd, ook overdag.'],
+      ['De lichtsensor (LDR) remt minder als er licht op valt. Dan stroomt het stuurstroompje weg naar min en blijft het deurtje dicht.', 'Zonder sensor gaat al het stuurstroompje naar het deurtje. Het lampje brandt dan altijd, ook overdag.'],
       ['Deze heel grote stroomrem (weerstand) levert het stuurstroompje. Dat stroompje kiest: door de sensor naar min, of het deurtje in.', 'Zonder deze stroomrem is er geen stuurstroompje en blijft het lampje altijd uit, hoe donker het ook is.'],
       VOEDING,
     ],
@@ -127,7 +127,7 @@ export const uitleg: Record<string, Uitleg> = {
       ['Twee stroomdeurtjes (transistors) achter elkaar. De stroom komt er alleen langs als ze allebei openstaan.', 'Met maar één deurtje let het alarm op één contact. De deur of het raam doet dan niet meer mee.'],
       ['Het gele draadje zet de twee deurtjes achter elkaar. Het andere draadje verbindt het onderste deurtje met min.', 'Zonder deze draadjes is er geen weg langs de deurtjes naar min. Het lampje blijft dan altijd aan.'],
       ['Deze stroomrem (weerstand) levert de stroom voor het lampje en beschermt het ook.', 'Zonder deze stroomrem krijgt het lampje geen stroom. Zet je er een draadje voor in de plaats, dan maak je kortsluiting zodra beide deurtjes openstaan.'],
-      ['Het lampje (LED) zit naast de deurtjes, niet erachter. Staan de deurtjes dicht, dan moet de stroom door het lampje. Staan ze open, dan neemt de stroom die makkelijke weg en slaat hij het lampje over.', 'Zonder lampje heb je geen alarm dat je kunt zien.'],
+      ['Het lampje (LED) zit naast de deurtjes. Staan die dicht, dan moet de stroom door het lampje. Staan ze open, dan slaat de stroom het lampje over.', 'Zonder lampje heb je geen alarm dat je kunt zien.'],
       ['Elke knop (schakelaar) is een contact: ingedrukt betekent dicht. De draadjes brengen stroom naar de knoppen.', 'Zonder knoppen krijgen de deurtjes nooit een stuurstroompje. Het alarm gaat dan altijd af.'],
       ['Elke knop stuurt via een grote stroomrem (weerstand) één deurtje aan: de deur het bovenste, het raam het onderste.', 'Zonder deze stroomremmen krijgen de deurtjes te veel stuurstroom en gaan ze stuk.'],
       ['De voeding gaat er als laatste op, dit keer op de rijen rechts, omdat de hele schakeling aan die kant zit.', VOEDING[1]],
@@ -203,7 +203,7 @@ export const uitleg: Record<string, Uitleg> = {
     },
     steps: [
       ['In dit blokje (chip) zitten vier optellers naast elkaar. Wat je in de vorige les met twee blokjes bouwde, zit hier vier keer in.', 'Zonder dit blokje zou je acht losse blokjes en tientallen draadjes nodig hebben.'],
-      ['Het blokje krijgt stroom, en plus en min gaan naar beide kanten van het bord. Het draadje op a14 vertelt het blokje dat er vooraf niets te onthouden is.', 'Zonder het draadje op a14 telt de rekenmachine er soms zomaar 1 bij op.'],
+      ['Het blokje krijgt stroom aan beide kanten. Het draadje op a14 zegt: er valt vooraf niets te onthouden.', 'Zonder het draadje op a14 telt de rekenmachine er soms zomaar 1 bij op.'],
       ['Vier draadjes vormen samen getal A. Elk draadje heeft een eigen waarde: 1, 2, 4 en 8.', 'Een draadje dat loshangt maakt van A een willekeurig getal.'],
       ['Vier draadjes vormen samen getal B, met dezelfde waarden.', 'Een draadje dat loshangt maakt van B een willekeurig getal.'],
       ['De lampjes (LED\'s) van 1 en 2 laten de laagste twee plaatsen van de uitkomst zien. Elke uitgang krijgt een eigen stroomrem (weerstand).', 'Zonder deze lampjes mis je de 1 en de 2 in de uitkomst.'],
@@ -275,7 +275,7 @@ export const uitleg: Record<string, Uitleg> = {
     },
     steps: [
       ['In elk blokje (chip) zitten twee geheugenvakjes. Met twee blokjes heb je er vier: genoeg voor een getal tot 15.', 'Met één blokje bewaar je maar twee bits: een getal tot 3.'],
-      ['Allebei de blokjes krijgen hun eigen plus en min. De draadjes onderaan brengen plus en min ook naar de rechterkant van het bord.', 'Een blokje zonder stroom bewaart niets, en zijn lampjes blijven uit.'],
+      ['Allebei de blokjes krijgen eigen plus en min, ook aan de rechterkant van het bord.', 'Een blokje zonder stroom bewaart niets, en zijn lampjes blijven uit.'],
       ['Elk vakje heeft een pootje om te wissen en een om te zetten. Die gebruik je nu niet, dus zet je ze vast op plus: de ruststand.', 'Zonder deze draadjes worden de vakjes op willekeurige momenten gewist of gezet.'],
       ['Deze vier draadjes zijn samen het getal dat je wilt bewaren. Elk draadje gaat naar zijn eigen vakje.', 'Een draadje dat loshangt maakt van je getal een willekeurig getal.'],
       ['De knop (schakelaar) BEWAAR geeft het seintje om te kijken. De stroomrem (weerstand) houdt het seintje in rust op min.', 'Zonder de stroomrem krijgen de vakjes ook seintjes als je niet drukt, en bewaren ze op willekeurige momenten.'],
@@ -294,10 +294,10 @@ export const uitleg: Record<string, Uitleg> = {
     },
     steps: [
       ['Het onderste blokje (chip 74HC283) is de opteller uit het hoofdstuk Rekenmachine. Het bovenste (74HC86) kan elk bit van B omkeren.', 'Zonder het bovenste blokje kan je rekenmachine alleen optellen.'],
-      ['Allebei de blokjes krijgen hun eigen plus en min. De draadjes onderaan brengen plus en min ook naar de rechterkant van het bord.', 'Een blokje zonder stroom geeft geen antwoord.'],
+      ['Allebei de blokjes krijgen eigen plus en min, ook aan de rechterkant van het bord.', 'Een blokje zonder stroom geeft geen antwoord.'],
       ['Getal A hoeft niet veranderd te worden. Het gaat rechtstreeks naar de opteller.', 'Een draadje dat loshangt maakt van A een willekeurig getal.'],
       ['Getal B gaat niet rechtstreeks naar de opteller, maar eerst langs de poortwachters. Die kunnen het omkeren.', 'Een draadje dat loshangt maakt van B een willekeurig getal.'],
-      ['Elke poortwachter kijkt of zijn twee ingangen verschillen. Staat Aftrekken op 0, dan geeft hij het bit van B gewoon door. Staat Aftrekken op 1, dan keert hij het om.', 'Mist een poortwachter dit draadje, dan wordt zijn bit van B nooit omgekeerd en klopt aftrekken niet.'],
+      ['Staat Aftrekken op 0, dan geeft elke poortwachter het bit van B gewoon door. Staat het op 1, dan keert hij het om.', 'Mist een poortwachter dit draadje, dan wordt zijn bit van B nooit omgekeerd en klopt aftrekken niet.'],
       ['Deze draadjes brengen B, gewoon of omgekeerd, naar de opteller.', 'Zonder deze draadjes weet de opteller niet wat B is.'],
       ['Alleen omkeren is niet genoeg: je komt dan steeds 1 te laag uit. Dit draadje laat de opteller er 1 bij tellen zodra je aftrekt.', 'Zonder dit draadje geeft 7 − 5 als uitkomst 1 in plaats van 2.'],
       ['De lampjes (LED\'s) van 1 en 2, elk met een eigen stroomrem (weerstand). Het lampje van 2 staat over de gleuf, omdat daar nog plaats is.', 'Zonder deze lampjes mis je de 1 en de 2 in de uitkomst.'],
@@ -314,8 +314,8 @@ export const uitleg: Record<string, Uitleg> = {
     },
     steps: [
       ['In dit blokje (chip 74HC4511) zit een vertaler. Hij weet voor elk cijfer welke streepjes aan moeten.', 'Zonder dit blokje zou je zelf voor elk streepje een schakeling van poortwachters moeten bouwen.'],
-      ['Een blokje werkt alleen met eigen stroom: plus op het pootje rechtsboven, min op het pootje linksonder.', 'Zonder stroom geeft het blokje geen antwoord en blijft het schermpje donker.'],
-      ['Het blokje heeft drie extra pootjes: alles aan (testen), alles uit, en vasthouden. Op deze manier vastgezet doen ze niets en vertaalt het blokje gewoon.', 'Een pootje dat loshangt kan het schermpje zomaar helemaal aan, helemaal uit of vast laten staan.'],
+      ['Een blokje heeft eigen stroom nodig: plus rechtsboven, min linksonder.', 'Zonder stroom geeft het blokje geen antwoord en blijft het schermpje donker.'],
+      ['Het blokje heeft drie extra pootjes: alles aan, alles uit en vasthouden. Zo vastgezet doen ze niets.', 'Een pootje dat loshangt kan het schermpje zomaar helemaal aan, helemaal uit of vast laten staan.'],
       ['Deze vier draadjes zijn samen het getal dat je wilt laten zien.', 'Een draadje dat loshangt maakt van het getal een willekeurig getal.'],
       ['Het cijferschermpje (7-segmentdisplay) heeft zeven streepjes en een puntje. Elk streepje is een lampje met een eigen pootje.', 'Zit het schermpje andersom, dan gaan de verkeerde streepjes aan.'],
       ['Alle streepjes delen één min-pootje in het midden. Daar zit de stroomrem (weerstand), zodat geen streepje te veel stroom krijgt.', 'Zonder stroomrem vragen de streepjes te veel stroom en kunnen het schermpje of het blokje stukgaan.'],
@@ -333,12 +333,12 @@ export const uitleg: Record<string, Uitleg> = {
     },
     steps: [
       ['Het kleine blokje (NE555) is de tikker uit hoofdstuk Geheugen. Het grote (74HC161) is de teller.', 'Zonder tikker telt de teller niet, want er komt geen tik.'],
-      ['Allebei de blokjes krijgen hun eigen plus en min. Het draadje onderaan brengt plus ook naar de rechterkant van het bord.', 'Een blokje zonder stroom doet niets.'],
+      ['Allebei de blokjes krijgen eigen plus en min. Het draadje onderaan brengt plus naar rechts.', 'Een blokje zonder stroom doet niets.'],
       ['Dit is dezelfde tikker als in de les De tikker, alleen op een andere plek op het bord.', 'Mist er een stroomrem of draadje, dan tikt de tikker niet en blijft de teller staan.'],
       ['Via dit draadje voelt het blokje hoe vol het emmertje (condensator) is. Vol- en leeglopen kost tijd, en die tijd is de tik.', 'Zonder emmertje of draadje tikt de tikker niet.'],
       ['Het gele lampje (LED) laat elke tik zien, zodat je kunt meekijken.', 'Zonder dit lampje telt de teller nog steeds, maar zie je de tik niet.'],
       ['Dit draadje brengt de tik naar de klok-ingang van de teller.', 'Zonder dit draadje hoort de teller de tik niet en blijft hij op 0.'],
-      ['De teller heeft pootjes om te wissen, om een getal in te laden en om het tellen aan te zetten. Zo vastgezet telt hij gewoon door.', 'Staat het wis-pootje op min, dan blijft hij op 0. Staan de tel-pootjes op min, dan telt hij niet.'],
+      ['De teller heeft pootjes om te wissen, te laden en te tellen. Zo vastgezet telt hij gewoon door.', 'Staat het wis-pootje op min, dan blijft hij op 0. Staan de tel-pootjes op min, dan telt hij niet.'],
       ['De uitgangen van de teller zitten rechts. Deze draadjes brengen ze naar links, waar plaats is voor de lampjes.', 'Zonder deze draadjes zie je het getal niet.'],
       ['De lampjes (LED\'s) van 1, 2, 4 en 8 laten het getal zien. Elk krijgt een eigen stroomrem (weerstand).', 'Zonder stroomrem vraagt een lampje te veel stroom van het blokje.'],
       VOEDING,

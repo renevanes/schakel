@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { nl } from '../src/content/nl';
-import { ioRows, stops, storyRows } from '../src/visuals-core';
+import { ioRows, predictRows, stops, storyRows } from '../src/visuals-core';
 
 const les = (slug: string) => nl.lessons.find((l) => l.slug === slug)!;
 
@@ -21,5 +21,15 @@ describe('de lesplaatjes', () => {
   });
   it('hebben voor elke bouwles minstens één plaatje', () => {
     for (const l of nl.lessons.filter((x) => x.steps.length && !x.tour)) expect(!!(ioRows(l) || storyRows(l) || stops(l)), l.slug).toBe(true);
+  });
+  it('tekenen de voorspelvraag van de rekenmachine als twee getallen: 5 en 6', () => {
+    const row = predictRows(les('de-rekenmachine'))![0];
+    expect(row.inputs.map((c) => (c.kind === 'num' ? c.value : -1))).toEqual([5, 6]);
+    expect(row.lamps.filter((l) => l.on).map((l) => l.label)).toEqual(['8', '2', '1']);
+  });
+  it('laten bij het getal dat blijft staan zien dat 5 blijft tot je op BEWAAR drukt', () => {
+    const rows = predictRows(les('het-getal-dat-blijft-staan'))!;
+    const shown = (r: (typeof rows)[number]) => r.lamps.filter((l) => l.on).reduce((s, l) => s + +l.label, 0);
+    expect(rows.map(shown)).toEqual([0, 5, 5, 5]);
   });
 });

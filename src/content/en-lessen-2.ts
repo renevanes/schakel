@@ -48,7 +48,7 @@ export const lessons2: Record<string, LessonText> = {
     title: 'The secret language of lights', tech: 'Counting in binary',
     goal: 'Learn to count like a computer: with nothing but on and off.',
     tryText: 'Each light is worth a number. Switch lights on and see which number you make.',
-    snap: 'We count with ten digits and places worth 1, 10 and 100. A computer only has on and off. Its places are worth 1, 2, 4, 8 and 16: each light twice as much as its neighbor. Add up the lights that are on and you have the number.',
+    snap: 'A computer only has on and off. Each light is worth twice its neighbor: 1, 2, 4, 8, 16. Add up the lights that are on and you have the number.',
     challenge: 'Count to 31 on the fingers of one hand. Each finger is a light: the thumb is 1, the index finger is 2, and so on.',
     coach: 'Finger counting works well at the table. Have your child write down your age in lights.',
     intro: {
@@ -69,8 +69,8 @@ export const lessons2: Record<string, LessonText> = {
   'optellen-met-lampjes': {
     title: 'Adding with lights', tech: 'The half adder',
     goal: 'Make two blocks work out a sum together.',
-    tryText: 'A and B are each 0 or 1. Flip them and read the answer: the light marked 1 is worth one, the light marked 2 is worth two.',
-    snap: 'The top block checks whether A and B differ: then the answer is 1. The bottom block checks whether they are both 1: then the answer is too big for one light and the light of 2 comes on. Together they add two bits.',
+    tryText: 'Set A and B to 0 or 1. Read the answer: light 1 is worth one, light 2 is worth two.',
+    snap: 'Two blocks add together. The top one checks whether A and B differ: then the light of 1 glows. The bottom one checks whether both are 1: then the light of 2 glows.',
     challenge: 'Write down all four sums this circuit can make, with the lights next to them.',
     coach: 'Work out 7 + 5 together on paper and name the carrying. That is exactly what the second light does.',
     intro: {
@@ -118,7 +118,7 @@ export const lessons2: Record<string, LessonText> = {
     predict: { q: 'You set A to 5 and B to 6. Which lights are on?', opts: ['The lights of 8, 2 and 1', 'The lights of 4 and 1', 'Only the light of 16'], why: '5 + 6 = 11, and 11 = 8 + 2 + 1.' },
     steps: [
       ['Press the [[block|chip]] <b>74HC283</b> across the center gap with leg 1 in <b>e8</b>. Notch toward row 1.', 'This block (chip) holds four adders side by side. What you built with two blocks in the previous lesson is in here four times.', 'Without this block you would need eight separate blocks and dozens of wires.'],
-      ['At the bottom, connect the left and right <b>plus row</b> and the left and right <b>minus row</b>. A wire from plus on the right to <b>j8</b>. Wires from <b>a15</b> and <b>a14</b> to minus on the left.', 'The block gets power, and plus and minus go to both sides of the board. The wire on a14 tells the block there is nothing to carry beforehand.', 'Without the wire on a14 the calculator sometimes just adds 1 extra.'],
+      ['At the bottom, connect the left and right <b>plus row</b> and the left and right <b>minus row</b>. A wire from plus on the right to <b>j8</b>. Wires from <b>a15</b> and <b>a14</b> to minus on the left.', 'The block gets power on both sides. The wire on a14 says: nothing to carry beforehand.', 'Without the wire on a14 the calculator sometimes just adds 1 extra.'],
       ['Number A: four wires in <b>a12</b> (value 1), <b>a10</b> (2), <b>j10</b> (4) and <b>j12</b> (8). The other end in minus for 0, in plus for 1.', 'Four wires together make number A. Each wire has its own value: 1, 2, 4 and 8.', 'A wire that dangles loose turns A into a random number.'],
       ['Number B: four wires in <b>a13</b> (value 1), <b>a9</b> (2), <b>j9</b> (4) and <b>j13</b> (8).', 'Four wires together make number B, with the same values.', 'A wire that dangles loose turns B into a random number.'],
       ['Lights on the left, each with a [[1k brake|r1k]]. Value 1: brake from <b>c11</b> to <b>c18</b>, light from <b>a18</b> to minus. Value 2: brake from <b>b8</b> to <b>b4</b>, light from <b>a4</b> to minus.', 'The lights (LEDs) of 1 and 2 show the lowest two places of the answer. Every output gets its own brake (resistor).', 'Without these lights you miss the 1 and the 2 in the answer.'],
@@ -142,8 +142,8 @@ export const lessons2: Record<string, LessonText> = {
     title: 'The light that remembers', tech: 'The latch',
     goal: 'Make a light that stays on after you let go of the button.',
     tryText: 'Press ON briefly and let go. The light remembers what you did, until you press OFF.',
-    snap: 'Two gatekeepers that listen to each other\'s answer hold each other in place. ON puts them in one state, OFF in the other. When you let go, they stay put. This is the smallest memory there is: it remembers exactly one light.',
-    challenge: 'Press ON, take your finger away and count to ten. Then ask someone else which button you pressed last, just by looking at the light.',
+    snap: 'Two gatekeepers listen to each other and hold each other in place. ON puts them one way, OFF the other. Let go and they stay put. This is the smallest memory there is.',
+    challenge: 'Press ON, let go and count to ten. Can someone else tell from the light which button you pressed last?',
     coach: 'Compare it with a light switch on the wall: that one stays put too. The difference from the signal lamp in chapter 1 is exactly the point.',
     intro: {
       what: 'You make the smallest memory there is. Until now every circuit forgot everything as soon as you let go. A computer has to be able to store numbers, and that starts here.',
@@ -181,7 +181,7 @@ export const lessons2: Record<string, LessonText> = {
     title: 'The ticker', tech: 'The clock with an NE555',
     goal: 'Make a light that keeps blinking by itself, without anyone pressing.',
     tryText: 'Watch the light. Nobody touches anything and still it goes on and off, for the same length of time each.',
-    snap: 'The bucket slowly fills up with current, through the two brakes. The block watches how full it is. When it is full, the block switches the light off and lets the bucket drain. When it is almost empty, everything starts again. That makes a tick, which a computer uses to work step by step.',
+    snap: 'The bucket slowly fills up with current. When it is full, the light goes off and the bucket drains. When it is empty, it starts again. That is how the block makes a tick.',
     challenge: 'Swap the 10k brake for the 1k one and see what happens to the pace. Then put it back.',
     coach: 'The picture of a bucket under a dripping tap works well. Have your child predict what a bigger bucket or a tighter tap does.',
     expect: 'The light blinks by itself: about three quarters of a second on and three quarters of a second off.',
@@ -221,8 +221,8 @@ export const lessons2: Record<string, LessonText> = {
     title: 'The memory box', tech: 'The D flip-flop',
     goal: 'Store a 0 or a 1 with one press of the button.',
     tryText: 'Choose what you want to store: 0 or 1. Then press SAVE. After that, change your choice and see whether the light follows.',
-    snap: 'This box remembers one bit. It only looks at your choice for an instant: exactly at the moment SAVE goes from released to pressed. After that your choice may change; the box holds on to what it saw. Eight of these boxes side by side remember a whole number.',
-    challenge: 'Have someone else store a choice while you are not looking. Can you tell from the board afterwards what they chose, even if the wire has already been put back?',
+    snap: 'This box remembers one bit. It only looks at your choice at the moment you press SAVE. After that it holds on to what it saw. Eight boxes together remember a whole number.',
+    challenge: 'Have someone store a choice while you are not looking. Can you tell from the light what they chose?',
     coach: 'Compare it with a photo: the camera only looks at the moment of the click. What happens afterwards is not in the picture.',
     intro: {
       what: 'You make a box that stores one bit, and that only looks when you say so. That is how the memory of every computer works: rows of boxes that capture something at the right moment.',
@@ -260,7 +260,7 @@ export const lessons2: Record<string, LessonText> = {
     title: 'The number that stays', tech: 'The register',
     goal: 'Store a whole number with one press of the button.',
     tryText: 'Set a number with the four boxes. Press SAVE. Then change the number and watch what the lights do.',
-    snap: 'Four memory boxes side by side store one number together. They all get the same signal, so they look at exactly the same moment. A row of boxes like this is called a register. A computer keeps the numbers it is working with at that moment in registers.',
+    snap: 'Four memory boxes side by side store one number. They get the same signal, so they look at the same moment. Such a row is called a register. A computer keeps the numbers it works with in it.',
     challenge: 'Store the number 6. Then set all the wires to 0 and ask someone to read the number from the lights.',
     coach: 'Have your child predict first what the lights do when the number changes without the button being pressed. The difference between setting and storing is the heart of this lesson.',
     intro: {
@@ -272,7 +272,7 @@ export const lessons2: Record<string, LessonText> = {
     predict: { q: 'The lights show 5. You set 9, but you do not press SAVE. What do the lights show?', opts: ['Still 5', '9 right away', 'Nothing anymore'], why: 'The four boxes only look at the moment you press SAVE. Until then they hold on to 5.' },
     steps: [
       ['Press two [[blocks|chip|chips]] <b>74HC74</b> across the center gap: the first with leg 1 in <b>e7</b>, the second with leg 1 in <b>e17</b>. Notches toward row 1.', 'Each block (chip) holds two memory boxes. With two blocks you have four: enough for a number up to 15.', 'With one block you only store two bits: a number up to 3.'],
-      ['Power for both blocks. At the bottom, connect the two <b>plus rows</b> and the two <b>minus rows</b>. Wires from plus on the right to <b>j7</b> and <b>j17</b>. Wires from <b>a13</b> and <b>a23</b> to the <b>minus row</b>.', 'Both blocks get their own plus and minus. The wires at the bottom also bring plus and minus to the right side of the board.', 'A block without power stores nothing, and its lights stay off.'],
+      ['Power for both blocks. At the bottom, connect the two <b>plus rows</b> and the two <b>minus rows</b>. Wires from plus on the right to <b>j7</b> and <b>j17</b>. Wires from <b>a13</b> and <b>a23</b> to the <b>minus row</b>.', 'Both blocks get their own plus and minus, also on the right side of the board.', 'A block without power stores nothing, and its lights stay off.'],
       ['Eight legs have to rest calmly at plus. On the left, to the <b>plus row</b>: <b>a7</b>, <b>a10</b>, <b>a17</b> and <b>a20</b>. On the right, to the <b>plus row</b>: <b>j8</b>, <b>j11</b>, <b>j18</b> and <b>j21</b>.', 'Every box has one leg for clearing and one for setting. You are not using them now, so you fix them at plus: the resting state.', 'Without these wires the boxes are cleared or set at random moments.'],
       ['The number: four wires in <b>a8</b> (value 1), <b>j9</b> (2), <b>a18</b> (4) and <b>j19</b> (8). The other end in minus for 0, in plus for 1.', 'These four wires together are the number you want to store. Each wire goes to its own box.', 'A wire that dangles loose turns your number into a random number.'],
       ['Put the SAVE button in <b>e2, f2, e4, f4</b>. A wire from <b>plus</b> on the right to <b>j2</b>. [[10k brake|r10k]] from <b>a4</b> to the <b>minus row</b>.', 'The SAVE button (switch) gives the signal to look. The brake (resistor) holds the signal at minus when the button is not pressed.', 'Without the brake the boxes also get signals when you are not pressing, and they store at random moments.'],
@@ -299,7 +299,7 @@ export const lessons2: Record<string, LessonText> = {
     title: 'Plus and minus', tech: 'Adding and subtracting with one circuit',
     goal: 'Build a calculator that can also subtract.',
     tryText: 'Set A and B. With the Subtract wire you choose: 0 is adding, 1 is subtracting. Try 7 − 5.',
-    snap: 'Subtracting is adding with a trick. The top block flips every bit of B as soon as the Subtract wire is at 1. That same wire makes the adder add 1 extra. Together that is exactly the same as taking B away. One circuit now does two kinds of sums, and a wire chooses which. That is how the calculating block of every computer works.',
+    snap: 'Subtracting is adding with a trick. When Subtract is 1, the top block flips B. The same wire adds 1 extra. Together that takes B away.',
     challenge: 'Use A and B to make a sum whose answer is 0. Can you do it in two ways: by adding and by subtracting?',
     coach: 'First work out 7 − 5 together on paper and then 7 + 11. Let your child discover that the lights show the same thing in both cases. That is the whole secret.',
     intro: {
@@ -311,10 +311,10 @@ export const lessons2: Record<string, LessonText> = {
     predict: { q: 'A is 7 and B is 5. You set Subtract to 1. Which lights are on?', opts: ['Only the light of 2', 'The lights of 8 and 4', 'No light at all'], why: '7 − 5 = 2. The circuit flips B and adds 1. For the adder that is the same as taking B away.' },
     steps: [
       ['Press in the [[block|chip]] <b>74HC86</b> with leg 1 in <b>e2</b>, and the block <b>74HC283</b> with leg 1 in <b>e13</b>. Notches toward row 1.', 'The bottom block (chip 74HC283) is the adder from the Calculator chapter. The top one (74HC86) can flip every bit of B.', 'Without the top block your calculator can only add.'],
-      ['Power for both blocks. At the bottom, connect the two <b>plus rows</b> and the two <b>minus rows</b>. Wires from plus on the right to <b>j2</b> and <b>j13</b>. Wires from <b>a8</b> and <b>a20</b> to the <b>minus row</b>.', 'Both blocks get their own plus and minus. The wires at the bottom also bring plus and minus to the right side of the board.', 'A block without power gives no answer.'],
+      ['Power for both blocks. At the bottom, connect the two <b>plus rows</b> and the two <b>minus rows</b>. Wires from plus on the right to <b>j2</b> and <b>j13</b>. Wires from <b>a8</b> and <b>a20</b> to the <b>minus row</b>.', 'Both blocks get their own plus and minus, also on the right side of the board.', 'A block without power gives no answer.'],
       ['Number A goes straight to the adder: four wires in <b>a17</b> (value 1), <b>a15</b> (2), <b>j15</b> (4) and <b>j17</b> (8). The other end in minus for 0, in plus for 1.', 'Number A does not need changing. It goes straight to the adder.', 'A wire that dangles loose turns A into a random number.'],
       ['Number B goes to the top block first: four wires in <b>a2</b> (value 1), <b>a5</b> (2), <b>j6</b> (4) and <b>j3</b> (8).', 'Number B does not go straight to the adder, but past the gatekeepers first. They can flip it.', 'A wire that dangles loose turns B into a random number.'],
-      ['The Subtract wire sits in <b>a3</b>: in minus is adding, in plus is subtracting. Pass it on to all four gatekeepers: a wire from <b>b3</b> to <b>b6</b>, over the top of the block from <b>c3</b> to <b>g4</b>, and from <b>i4</b> to <b>i7</b>.', 'Each gatekeeper checks whether its two inputs differ. When Subtract is 0, it simply passes the bit of B on. When Subtract is 1, it flips it.', 'If a gatekeeper misses this wire, its bit of B is never flipped and subtracting goes wrong.'],
+      ['The Subtract wire sits in <b>a3</b>: in minus is adding, in plus is subtracting. Pass it on to all four gatekeepers: a wire from <b>b3</b> to <b>b6</b>, over the top of the block from <b>c3</b> to <b>g4</b>, and from <b>i4</b> to <b>i7</b>.', 'When Subtract is 0, each gatekeeper simply passes the bit of B on. When it is 1, it flips it.', 'If a gatekeeper misses this wire, its bit of B is never flipped and subtracting goes wrong.'],
       ['Bring the four answers of the top block to the adder: wires from <b>b7</b> to <b>b14</b>, from <b>c4</b> to <b>c18</b>, from <b>g8</b> to <b>g14</b> and from <b>h5</b> to <b>h18</b>.', 'These wires bring B, plain or flipped, to the adder.', 'Without these wires the adder does not know what B is.'],
       ['The secret of subtracting: a wire from <b>d6</b> to <b>d19</b>.', 'Flipping alone is not enough: you always end up 1 too low. This wire makes the adder add 1 extra as soon as you subtract.', 'Without this wire 7 − 5 gives 1 instead of 2.'],
       ['Light of 1: [[1k brake|r1k]] from <b>b16</b> to <b>b23</b>, light from <b>a23</b> to minus. Light of 2: brake from <b>a13</b> to <b>a10</b>, light across the gap with the long leg in <b>e10</b> and the short one in <b>f10</b>, and a wire from <b>j10</b> to minus.', 'The lights (LEDs) of 1 and 2, each with its own brake (resistor). The light of 2 sits across the gap, because there is still room there.', 'Without these lights you miss the 1 and the 2 in the answer.'],

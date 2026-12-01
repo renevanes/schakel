@@ -5,6 +5,7 @@ import { rewardPanel } from './rewards';
 import { dailyGoal } from './practice';
 /** De schermen rond de lessen: start, leerpad, voortgang, bestellen, meer en over. */
 import { thumb } from './art';
+import { lessonThumb } from './visuals';
 import { kits } from './kits';
 import { byShop, orderList } from './order';
 import { lessonGuide, $, C, LOG, VERSION, doneCount, euro, exportCode, icon, importCode, install, nextLesson, save, store, view } from './shared';
@@ -46,22 +47,22 @@ export function renderHome(): void {
 export function renderLearn(selected?: number): void {
   const next = nextLesson(), done = doneCount(), all = C.lessons.length;
   view.innerHTML =
-    '<section class="stack"><h1>' + t('Het leerpad') + '</h1><p class="lead">' + t('Van je eerste lampje tot een computer. Volg de hoofdstukken op volgorde: elke les bouwt voort op de vorige. Eigen chips is een extra route voor wie wil weten wat er in een blokje zit.') + '</p>' +
+    '<section class="stack"><h1>' + t('Het leerpad') + '</h1><p class="lead">' + t('Van je eerste lampje tot een computer. Elke les bouwt voort op de vorige.') + '</p>' +
     '<details class="card"><summary>' + t('Wat betekenen tijd en niveau?') + '</summary><p>' + t('De tijd is een schatting voor je eerste keer, inclusief uitleg en uitproberen. Bij een bouwles telt het bouwen op je prikbord mee.') + '</p><p>' + t('Instap: je kunt meteen beginnen. Een stap verder: je gebruikt iets uit een eerdere les. Uitdagend: je combineert meerdere schakelingen en controleert ze één voor één.') + '</p></details>' +
     '<div class="card stack"><p class="total"><span>' + done + t(' van ') + all + t(' lessen klaar') + '</span><a href="#voortgang">' + t('Mijn voortgang') + '</a></p><div class="bar"><i style="width:' + (done / all) * 100 + '%"></i></div>' +
     '<div class="row"><a class="btn primary" href="#les-' + next.id + '">' + (done ? t('Ga verder: ') : t('Begin: ')) + next.title + '</a></div></div></section>' +
-    '<section class="card stack"><h2>' + t('Dagelijkse oefenronde') + '</h2><p>' + t('Drie korte vragen over je lessen. Wat je lastig vond, komt terug.') + '</p><p class="note">' + dailyGoal() + '</p><div class="row"><a class="btn" href="#oefenen">' + t('Start de oefenronde') + '</a></div></section>' +
-    '<section class="card stack"><h2>' + t('Proefbord') + '</h2><p>' + t('Bouw zelf een schakeling op je scherm, met opdrachten. Schakel rekent meteen na of het werkt.') + '</p><div class="row"><a class="btn" href="#proefbord">' + t('Open het proefbord') + '</a></div></section>' +
-    rewardPanel() +
     '<section class="stack">' + C.chapters.map((ch) => {
       const ls = chapterLessons(ch.id), n = ls.filter((l) => store.done[l.slug]).length;
       const head = icon(ch.icon) + '<span><b>' + ch.title + '</b><small>' + ch.sub + '</small></span>';
       if (!ls.length) return '<div class="chapter soon"><div class="chead">' + head + '<span class="pill">' + t('Volgt') + '</span></div><ul class="shadow">' + (ch.soon ?? []).map((x) => '<li>' + x + '</li>').join('') + '</ul></div>';
       return '<details id="chapter-' + ch.id + '" class="chapter"' + (ch.id === (selected ?? next.chapter) ? ' open' : '') + '><summary class="chead">' + head + '<span class="pill' + (n === ls.length ? ' ok' : '') + '">' + n + t(' van ') + ls.length + '</span></summary><ol class="path">' +
-        ls.map((l) => '<li><a href="#les-' + l.id + '" class="' + (store.done[l.slug] ? 'done' : '') + '"><span class="n">' + (store.done[l.slug] ? '✓' : C.lessons.indexOf(l) + 1) + '</span><span><b>' + l.title + '</b><small>' + l.goal + '</small><small>' + (l.steps.length && !l.tour ? t('Bouwen') : t('Op je scherm')) + ' · ' + lessonGuide(l) + '</small></span></a></li>').join('') +
+        ls.map((l) => '<li><a href="#les-' + l.id + '" class="' + (store.done[l.slug] ? 'done' : '') + '">' + lessonThumb(l) + '<span class="n">' + (store.done[l.slug] ? '✓' : C.lessons.indexOf(l) + 1) + '</span><span><b>' + l.title + '</b><small>' + l.goal + '</small><small>' + (l.steps.length && !l.tour ? t('Bouwen') : t('Op je scherm')) + ' · ' + lessonGuide(l) + '</small></span></a></li>').join('') +
         (ch.soon ?? []).map((x) => '<li class="later"><span class="n">…</span><span><b>' + x + '</b><small>' + t('Volgt') + '</small></span></li>').join('') +
         '</ol></details>';
-    }).join('') + '</section>';
+    }).join('') + '</section>' +
+    '<section class="card stack"><h2>' + t('Dagelijkse oefenronde') + '</h2><p>' + t('Drie korte vragen over je lessen. Wat je lastig vond, komt terug.') + '</p><p class="note">' + dailyGoal() + '</p><div class="row"><a class="btn" href="#oefenen">' + t('Start de oefenronde') + '</a></div></section>' +
+    '<section class="card stack"><h2>' + t('Proefbord') + '</h2><p>' + t('Bouw zelf een schakeling op je scherm, met opdrachten. Schakel rekent meteen na of het werkt.') + '</p><div class="row"><a class="btn" href="#proefbord">' + t('Open het proefbord') + '</a></div></section>' +
+    rewardPanel();
 }
 
 /* ================= Mijn voortgang ================= */

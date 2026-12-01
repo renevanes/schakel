@@ -4,10 +4,10 @@
  */
 import { thumb } from './art';
 import type { Lesson } from './content/types';
-import type { Part } from './core';
+import { SEGMENTS, type Leds, type Part } from './core';
 import { t } from './i18n';
 import { C, LED_CSS } from './shared';
-import { CHIP_PART, TERM_OF, ioRows, stops, storyRows, type IoRow } from './visuals-core';
+import { CHIP_PART, TERM_OF, ioRows, predictRows, stops, storyRows, type IoRow, type PCell } from './visuals-core';
 
 const kid = (kind: string): string => { const g = C.glossary[TERM_OF[kind] ?? '']; return g ? g.kid ?? g.t : kind; };
 
@@ -103,4 +103,79 @@ export function screenHero(L: Lesson): string {
     return '<figure class="chain"><ol>' + blocks.map((b) => '<li>' + b + '</li>').join('<li class="arr" aria-hidden="true">→</li>') + '</ol><figcaption>' + t('Vijf onderdelen die je al kent, samen één computer.') + '</figcaption></figure>';
   }
   return '';
+}
+/** Een cijferschermpje als plaatje. Elk streepje heeft data-led, zodat de tikker het kan bijwerken. */
+const SEG_SHAPE: Record<string, string> = { a: 'x="12" y="4" width="36" height="9"', b: 'x="49" y="13" width="9" height="34"', c: 'x="49" y="53" width="9" height="34"', d: 'x="12" y="87" width="36" height="9"', e: 'x="2" y="53" width="9" height="34"', f: 'x="2" y="13" width="9" height="34"', g: 'x="12" y="45.5" width="36" height="9"' };
+export function digitSvg(id: string, out: Leds): string {
+  return '<svg class="digit" viewBox="0 0 60 100" role="img" aria-label="' + t('Cijferschermpje') + '">' + SEGMENTS.map((s) => '<rect rx="3" ' + SEG_SHAPE[s] + ' class="' + (out[id + '.' + s] ? 'on' : '') + '" data-led="' + id + '.' + s + '"/>').join('') + '</svg>';
+}
+
+
+const QMARK = '<span class="qmark" aria-label="?">?</span>';
+
+function pcell(L: Lesson, c: PCell): string {
+  if (c.kind === 'num') return '<span class="io-cell"><span class="numchip">' + c.bits.map((b) => '<i class="' + (b ? 'on' : '') + '"></i>').join('') + '<b>' + c.value + '</b></span><small><b>' + c.label + '</b></small></span>';
+  const input = L.inputs.find((x) => x.id === c.id)!;
+  const word = c.on ? input.on ?? (c.kind === 'bit' ? '1' : t('ingedrukt')) : input.off ?? (c.kind === 'bit' ? '0' : t('los'));
+  return '<span class="io-cell">' + (c.kind === 'press' ? buttonIcon(c.on) : switchIcon(c.on)) + '<small><b>' + c.label + '</b> ' + word + '</small></span>';
+}
+
+/** De vraag als plaatje: de knoppen zoals in de vraag, en bij de laatste stand een vraagteken waar de lampjes komen. Na je antwoord zie je wat er echt gebeurt. */
+export function predictFigure(L: Lesson, answered: boolean): string {
+  const special = predictSpecial(L, answered);
+  if (special) return special;
+  const rows = predictRows(L);
+  if (!rows) return '';
+  return '<figure class="io predict' + (rows.length > 1 ? ' story' : '') + '"><ul>' + rows.map((r, n) => {
+    const hide = n === rows.length - 1 && !answered;
+    const many = r.lamps.length > 2;
+    const out = r.digit ? (hide ? QMARK : digitSvg('N', r.leds)) : hide ? (many ? QMARK : r.lamps.map(() => QMARK).join('')) : many
+      ? '<span class="mini-lamps">' + r.lamps.map((l) => '<span class="' + (l.on ? 'on' : '') + '" style="--c:' + LED_CSS[l.color] + '"><i></i>' + l.label + '</span>').join('') + '</span>'
+      : r.lamps.map((l) => '<span class="io-cell"><i class="io-lamp' + (l.on ? ' on' : '') + '" style="--c:' + LED_CSS[l.color] + '"></i><small>' + (l.label || (l.on ? t('aan') : t('uit'))) + '</small></span>').join('');
+    return '<li' + (hide ? ' class="ask"' : '') + '>' + (rows.length > 1 ? '<span class="io-n">' + (n + 1) + '</span>' : '') + '<span class="io-in">' + r.inputs.map((c) => pcell(L, c)).join('') + '</span><span class="io-arrow" aria-hidden="true">→</span><span class="io-out">' + out + '</span></li>';
+  }).join('') + '</ul></figure>';
+}
+
+const lampRow = (vals: number[], on: boolean[], color = '#2fa84f') => '<div class="lamps">' + vals.map((v, i) => '<span class="lamp' + (on[i] ? ' on' : '') + '" style="--c:' + color + '"><i></i>' + v + '</span>').join('') + '</div>';
+
+/** Plaatjes voor vragen zonder knoppen om te tekenen. */
+function predictSpecial(L: Lesson, answered: boolean): string {
+  switch (L.slug) {
+    case 'je-spullen':
+      return '<figure class="pic-q"><div class="big-part">' + thumb('led', undefined, 'red') + '</div><figcaption>' + t('Een lange en een korte poot. Welke hoort bij plus?') + '</figcaption></figure>';
+    case 'het-prikbord': {
+      const cols = 'abcde'.split('');
+      return '<figure class="mini-board"><svg viewBox="0 0 150 130" aria-hidden="true"><rect width="150" height="130" rx="10" class="bg"/>' +
+        cols.map((c, i) => '<text x="' + (25 + i * 24) + '" y="16" class="lbl">' + c + '</text>').join('') +
+        [3, 4, 5, 6].map((r, k) => '<text x="6" y="' + (40 + k * 24) + '" class="lbl">' + r + '</text>' + cols.map((c, i) => '<circle cx="' + (28 + i * 24) + '" cy="' + (36 + k * 24) + '" r="6" class="' + (r === 5 && (c === 'a' || c === 'c') ? 'on' : '') + '"/>').join('')).join('') +
+        (answered ? '<rect x="18" y="79" width="116' + '" height="10" rx="5" class="strip"/>' : '') + '</svg><figcaption>' + t('Gaatje a5 en c5. Zitten ze vast aan elkaar?') + '</figcaption></figure>';
+    }
+    case 'je-eerste-lampje': {
+      const fig = loopFigure(L);
+      return fig.replace('class="loop"', 'class="loop cut' + (answered ? ' off' : '') + '"').replace('<ol class="loop-stops">', '<span class="cut-mark" aria-hidden="true">✂</span><ol class="loop-stops">').replace(/<figcaption>.*?<\/figcaption>/, '<figcaption>' + t('Het zwarte draadje gaat los: het rondje is open.') + '</figcaption>');
+    }
+    case 'geheimtaal-van-lampjes':
+      return '<figure class="io predict"><figcaption>' + t('Maak 5 met deze lampjes') + '</figcaption>' + lampRow([8, 4, 2, 1], answered ? [false, true, false, true] : [false, false, false, false], '#e0b000') + (answered ? '<p class="note">4 + 1 = 5</p>' : '') + '</figure>';
+    case 'de-teller':
+      return '<figure class="io predict story"><ul><li><span class="io-n">1</span>' + lampRow([8, 4, 2, 1], [true, true, true, true]) + '<b class="io-val">15</b></li><li class="ask"><span class="io-n">2</span>' + (answered ? lampRow([8, 4, 2, 1], [false, false, false, false]) + '<b class="io-val">0</b>' : '<span class="io-out">' + QMARK + '</span>') + '</li></ul><figcaption>' + t('Nog één tik…') + '</figcaption></figure>';
+    case 'de-tikker':
+      return '<figure class="pic-q"><div class="big-part">' + thumb('cap') + '<span class="times">→</span>' + thumb('cap') + thumb('cap') + '</div><figcaption>' + t('Een emmertje dat twee keer zo groot is: dubbel zoveel om te vullen.') + '</figcaption></figure>';
+    case 'de-computer-op-je-scherm':
+      return '<figure class="chain prog"><ol><li>1 · +3</li><li class="arr" aria-hidden="true">→</li><li>2 · +3</li><li class="arr" aria-hidden="true">→</li><li>3 · ' + t('terug naar 1') + '</li></ol><figcaption>' + t('Het programma. Wat staat er na vier tikken?') + '</figcaption></figure>';
+    case 'het-slot-zonder-chip':
+      return '<figure class="pic-q"><div class="big-part">' + thumb('btn') + thumb('btn') + '<span class="times">+</span>' + thumb('npn') + '<span class="times">× ?</span></div><figcaption>' + t('Twee knoppen. Hoeveel stroomdeurtjes?') + '</figcaption></figure>';
+  }
+  return '';
+}
+
+const SIGNATURE = ['seg', 'c4511', 'c161', 'c283', 'c74', 'c86', 'c00', 'c08', 'c555', 'c14', 'c4017', 'ldr', 'cap', 'npn', 'btn', 'led'];
+/** Het kenmerkende onderdeel van een les, als klein plaatje in het leerpad. */
+export function lessonThumb(L: Lesson): string {
+  if (L.play === 'bits') return '<span class="lthumb bits" aria-hidden="true">' + [1, 1, 0, 1].map((x) => '<i class="' + (x ? 'on' : '') + '"></i>').join('') + '</span>';
+  if (L.play === 'computer') return '<span class="lthumb" aria-hidden="true">' + thumb('c161') + '</span>';
+  if (L.play === 'board' || L.tour) return '<span class="lthumb" aria-hidden="true">' + thumb('bb') + '</span>';
+  const ids = new Set(L.parts.map(([p]) => p));
+  const id = SIGNATURE.find((x) => ids.has(x)) ?? 'led';
+  const chip = /^c(\d+)$/.exec(id)?.[1];
+  return '<span class="lthumb" aria-hidden="true">' + thumb(id, undefined, id === 'led' ? 'red' : undefined) + (chip ? '<b>' + chip + '</b>' : '') + '</span>';
 }

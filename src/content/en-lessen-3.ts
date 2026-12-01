@@ -10,7 +10,7 @@ export const lessons3: Record<string, LessonText> = {
     title: 'Digits on a display', tech: 'The 7-segment decoder',
     goal: 'Show a number as a real digit, like on an alarm clock.',
     tryText: 'Set a number with the four boxes. The display shows it as a digit. Try 12 as well.',
-    snap: 'Inside the block there is a translator. It gets a number in the language of lights and knows for every digit which bars have to light up. The display is simply seven lights in the shape of an 8. That is how every alarm clock and every calculator shows its digits.',
+    snap: 'Inside the block is a translator. It gets a number in light language and knows which bars to switch on. The display is seven lights in the shape of an 8.',
     challenge: 'Make all the digits from 0 to 9 one after the other. Which digit uses the most bars, and which the fewest?',
     coach: 'Have your child draw an 8 on paper first and count the bars. After that, the block is a translator that knows exactly which bars belong to which digit.',
     intro: {
@@ -23,7 +23,7 @@ export const lessons3: Record<string, LessonText> = {
     steps: [
       ['Press the [[block|chip]] <b>74HC4511</b> across the center gap with leg 1 in <b>e2</b>. Notch toward row 1.', 'This block (chip 74HC4511) holds a translator. It knows for every digit which bars have to light up.', 'Without this block you would have to build a circuit of gatekeepers for every bar yourself.'],
       ['Give the block power. At the bottom, connect the two <b>plus rows</b>. A wire from plus on the right to <b>j2</b> and from <b>a9</b> to the <b>minus row</b>.', 'A block only works with its own power: plus on the top right leg, minus on the bottom left leg.', 'Without power the block gives no answer and the display stays dark.'],
-      ['You fix three legs: <b>a4</b> and <b>a5</b> to the <b>plus row</b>, <b>a6</b> to the <b>minus row</b>.', 'The block has three extra legs: everything on (testing), everything off, and hold. Fixed like this they do nothing and the block simply translates.', 'A leg that dangles loose can make the display go all on, all off or freeze.'],
+      ['You fix three legs: <b>a4</b> and <b>a5</b> to the <b>plus row</b>, <b>a6</b> to the <b>minus row</b>.', 'The block has three extra legs: all on, all off and hold. Fixed like this, they do nothing.', 'A leg that dangles loose can make the display go all on, all off or freeze.'],
       ['The number: four wires in <b>a8</b> (value 1), <b>a2</b> (2), <b>a3</b> (4) and <b>a7</b> (8). The other end in minus for 0, in plus for 1.', 'These four wires together are the number you want to show.', 'A wire that dangles loose turns the number into a random number.'],
       ['Press the [[digit display|segment]] across the gap, with the legs in <b>c14</b> to <b>c18</b> and <b>g14</b> to <b>g18</b>. The dot is on the side of <b>c18</b>.', 'The digit display (7-segment display) has seven bars and a dot. Every bar is a light with its own leg.', 'If the display is the wrong way round, the wrong bars light up.'],
       ['One [[220 brake|r220]] for the whole display: from <b>a16</b> to the <b>minus row</b>.', 'All bars share one minus leg in the middle. That is where the brake (resistor) goes, so no bar gets too much current.', 'Without a brake the bars ask for too much current and the display or the block can break.'],
@@ -48,8 +48,8 @@ export const lessons3: Record<string, LessonText> = {
   'de-teller': {
     title: 'The counter', tech: 'The binary counter',
     goal: 'Make a circuit that counts by itself: one further at every tick.',
-    tryText: 'Watch the lights. At every tick the counter adds one: 1, 2, 3, up to 15, and then it starts at 0 again. Add up the values of the green lights.',
-    snap: 'The counter remembers a number in four boxes, just like a register. At every tick it adds one by itself. A computer has a counter like this to keep track of which step of its program it is on. It is called the program counter.',
+    tryText: 'Watch the green lights. Every tick adds one: 1, 2, 3… up to 15. Then it starts at 0 again.',
+    snap: 'The counter remembers a number in four boxes. At every tick it adds one by itself. That is how a computer keeps track of which step of its program it is on.',
     challenge: 'How long does it take for the counter to get back to 0? Time it with a stopwatch and work out how long one tick takes.',
     coach: 'Have your child count out loud along with the lights. At 7, ask: which lights will flip at the next tick?',
     expect: 'The yellow light blinks. Every time it comes on, the counter adds one: the green lights show 1, 2, 3 up to 15 and then start at 0 again.',
@@ -62,12 +62,12 @@ export const lessons3: Record<string, LessonText> = {
     predict: { q: 'The counter is at 15: all four green lights are on. What happens at the next tick?', opts: ['All lights go out: it starts at 0 again', 'A fifth light comes on', 'It stays at 15'], why: 'Four lights can count to 15. After that the counter rolls over, like an odometer jumping from 9999 to 0000.' },
     steps: [
       ['Press in the small [[block|chip]] <b>NE555</b> with leg 1 in <b>e2</b>, and the block <b>74HC161</b> with leg 1 in <b>e12</b>. Notches toward row 1.', 'The small block (NE555) is the ticker from the Memory chapter. The big one (74HC161) is the counter.', 'Without the ticker the counter does not count, because no tick arrives.'],
-      ['Power for both blocks. At the bottom, connect the two <b>plus rows</b>. Wires from plus on the right to <b>j2</b> and <b>j12</b>. Wires from <b>a2</b> and <b>a19</b> to the <b>minus row</b>.', 'Both blocks get their own plus and minus. The wire at the bottom also brings plus to the right side of the board.', 'A block without power does nothing.'],
+      ['Power for both blocks. At the bottom, connect the two <b>plus rows</b>. Wires from plus on the right to <b>j2</b> and <b>j12</b>. Wires from <b>a2</b> and <b>a19</b> to the <b>minus row</b>.', 'Both blocks get their own plus and minus. The wire at the bottom brings plus to the right.', 'A block without power does nothing.'],
       ['Build the ticker, just like in the lesson The ticker. A wire from <b>a5</b> to the <b>plus row</b>. [[1k brake|r1k]] from the <b>plus row</b> on the right to <b>j3</b>. [[10k brake|r10k]] from <b>h3</b> to <b>h9</b>, and a wire from <b>g9</b> back to <b>g4</b>.', 'This is the same ticker as in the lesson The ticker, just in a different place on the board.', 'If a brake or wire is missing, the ticker does not tick and the counter stands still.'],
       ['A wire over the top of the block, from <b>i4</b> to <b>d3</b>. The [[bucket|condensator]]: <b>long leg in a3</b>, short leg in the <b>minus row</b>.', 'Through this wire the block feels how full the bucket (capacitor) is. Filling and draining takes time, and that time is the tick.', 'Without the bucket or the wire the ticker does not tick.'],
       ['[[1k brake|r1k]] from <b>b4</b> to <b>b8</b>. The yellow light goes with the long leg in <b>a8</b> and the short one in the <b>minus row</b>.', 'The yellow light (LED) shows every tick, so you can watch along.', 'Without this light the counter still counts, but you do not see the tick.'],
       ['Bring the tick to the counter: a wire from <b>c4</b> to <b>c13</b>.', 'This wire brings the tick to the clock input of the counter.', 'Without this wire the counter does not hear the tick and stays at 0.'],
-      ['Fix the legs of the counter. To the <b>plus row</b>: <b>a12</b> and <b>a18</b> on the left, <b>j18</b> and <b>j19</b> on the right. To the <b>minus row</b>: <b>a14</b>, <b>a15</b>, <b>a16</b> and <b>a17</b>.', 'The counter has legs for clearing, for loading a number and for switching counting on. Fixed like this it simply keeps counting.', 'If the clear leg is at minus, it stays at 0. If the count legs are at minus, it does not count.'],
+      ['Fix the legs of the counter. To the <b>plus row</b>: <b>a12</b> and <b>a18</b> on the left, <b>j18</b> and <b>j19</b> on the right. To the <b>minus row</b>: <b>a14</b>, <b>a15</b>, <b>a16</b> and <b>a17</b>.', 'The counter has legs for clearing, loading and counting. Fixed like this it simply keeps counting.', 'If the clear leg is at minus, it stays at 0. If the count legs are at minus, it does not count.'],
       ['Bring the four outputs to the left: wires from <b>g14</b> to <b>d21</b>, from <b>g15</b> to <b>d23</b>, from <b>g16</b> to <b>d25</b> and from <b>g17</b> to <b>d27</b>.', 'The outputs of the counter are on the right. These wires bring them to the left, where there is room for the lights.', 'Without these wires you do not see the number.'],
       ['Four lights, each with a [[1k brake|r1k]]: from <b>b21</b> to <b>b22</b> with the light from <b>a22</b> to minus, and likewise <b>b23</b> to <b>b24</b> with <b>a24</b>, <b>b25</b> to <b>b26</b> with <b>a26</b>, and <b>b27</b> to <b>b28</b> with <b>a28</b>.', 'The lights (LEDs) of 1, 2, 4 and 8 show the number. Each gets its own brake (resistor).', 'Without a brake a light asks the block for too much current.'],
       ['Connect the power supply: red to plus, black to minus. Use a 5 volt USB power supply here.', POWER[1], POWER[2]],
@@ -90,8 +90,8 @@ export const lessons3: Record<string, LessonText> = {
   'de-computer-op-je-scherm': {
     title: 'The computer on your screen', tech: 'The programmable computer',
     goal: 'Write a program and watch the computer carry it out step by step.',
-    tryText: 'This is a small computer, made of everything you have already built. Put instructions in the memory and press Start. The counter walks through the steps, the calculating block calculates and the register stores the result.',
-    snap: 'A computer is nothing more than what you have already built: a ticker that keeps the beat, a counter that keeps track of the step, a memory with instructions, a calculating block and a register that stores the result. The program is the list of instructions. Change the program and the same computer does something completely different.',
+    tryText: 'This is a small computer, made of everything you have built. Put instructions in the memory and press Start.',
+    snap: 'A computer is what you have already built: a ticker, a counter, a memory with instructions, a calculating block and a register. The program is the list of instructions. Another program, another job.',
     challenge: 'Write a program that counts down from 9 to 0 and then stops.',
     coach: 'Have your child predict on paper what the program will do first, and then run it. The difference between the plan and what the computer does is exactly how programmers find mistakes.',
     intro: {
@@ -100,7 +100,7 @@ export const lessons3: Record<string, LessonText> = {
       plan: ['Look at the computer and its parts.', 'Try an example program.', 'Write a program yourself and solve the challenges.'],
       learn: 'A program is a list of instructions, and the same computer does something else when you change the program.',
     },
-    predict: { q: 'The program is: add 3, add 3, go back to step 1. What does the display show after four ticks?', opts: ['9', '12', '6'], why: 'After two instructions it shows 6. The third instruction sends the counter back to step 1, and the fourth tick adds another 3: 9. That way the program keeps on counting.' },
+    predict: { q: 'The program is: add 3, add 3, go back to step 1. What does the display show after four ticks?', opts: ['9', '12', '6'], why: 'After two instructions it shows 6. Instruction 3 jumps back to step 1. Tick four adds 3 again: 9.' },
     steps: [],
     say: () => '',
     help: [],
@@ -114,7 +114,7 @@ export const lessons3: Record<string, LessonText> = {
     title: 'The inverter', tech: 'The NOT gate',
     goal: 'Build a light that goes out when you press, and comes on when you let go.',
     tryText: 'The light is already on. Press the button and see what happens. The light does exactly the opposite of the button.',
-    snap: 'When the valve is closed, the current goes through the light. When you press, the valve opens and the current takes the easy path to minus, past the light. An inverter like this turns 1 into 0 and 0 into 1. It is inside almost every chip.',
+    snap: 'When the valve is closed, the current goes through the light. Press, and the valve opens: the current takes the easy path, past the light. So 1 becomes 0 and 0 becomes 1.',
     challenge: 'Can you make an ordinary switch again with two inverters in a row?',
     coach: 'Ask: what is the opposite of on? And of pressed? Let your child put the rule into words before you start building.',
     intro: {
@@ -148,7 +148,7 @@ export const lessons3: Record<string, LessonText> = {
     title: 'The quiet light', tech: 'The NOR gate',
     goal: 'Make a light that only glows when nobody is pressing a button.',
     tryText: 'There are two buttons. The light only glows when you let go of both. Press one, then the other, then both.',
-    snap: 'Two valves side by side give the current two paths around the light. One open valve is enough. That is why the light only glows when nobody presses. This is called a NOR gate: not A and not B.',
+    snap: 'Two valves side by side give the current two paths past the light. One open valve is enough. So the light only glows when nobody presses. This is called a NOR gate.',
     challenge: 'Put the inverter from the previous lesson after this light. What kind of gate do you get then?',
     coach: 'Make a table with four rows: nobody, only A, only B, both. Have your child test and fill in every row.',
     intro: {
@@ -183,7 +183,7 @@ export const lessons3: Record<string, LessonText> = {
     title: 'The lock without a chip', tech: 'An AND gate from separate valves',
     goal: 'Build the secret lock again, but now with your own valves instead of a block.',
     tryText: 'Just like with the secret lock, the light only comes on when you press both buttons. But there is no block inside: only valves.',
-    snap: 'On the right there is a NAND, just like in the alarm: it says no when both buttons are pressed. On the left an inverter flips that answer. NAND and then flipped is exactly AND: yes when both buttons say yes. You have built yourself what is inside the 74HC08 block.',
+    snap: 'On the right, a NAND says no when both buttons are pressed. On the left, an inverter flips that. Together that is AND: yes when both say yes. Exactly what is inside the 74HC08.',
     challenge: 'Can you make an OR gate with the same parts: light on when at least one button is pressed?',
     coach: 'Put the secret lock from chapter 2 next to it, if you still have it. Compare: what does the block do, and what do your three valves do?',
     intro: {
