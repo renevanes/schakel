@@ -6,6 +6,7 @@ import { dailyGoal } from './practice';
 /** De schermen rond de lessen: start, leerpad, voortgang, bestellen, meer en over. */
 import { thumb } from './art';
 import { badgeLegend, lessonThumb, metaBadges } from './visuals';
+import { realWorldIcon } from './real-world';
 import { kits } from './kits';
 import { byShop, orderList } from './order';
 import { lessonGuide, $, C, LOG, VERSION, doneCount, euro, exportCode, icon, importCode, install, nextLesson, save, store, view } from './shared';
@@ -18,11 +19,25 @@ const copy = (text: string, msg: HTMLElement, box: HTMLTextAreaElement, ok: stri
 };
 
 /* ================= Start ================= */
+/** De route van de startpagina: vier dingen die je echt bouwt, elk met een apparaat uit het dagelijks leven dat net zo werkt. */
+function homeRoute(): string {
+  const steps: [string, string, string][] = [
+    ['je-eerste-lampje', t('Lampje'), t('zoals een zaklamp')],
+    ['het-geheime-slot', t('Slot'), t('dat pas opengaat met twee knoppen')],
+    ['de-rekenmachine', t('Rekenmachine'), t('die tot 30 optelt')],
+    ['de-computer-op-je-scherm', t('Computer'), t('die een programma uitvoert')],
+  ];
+  return '<figure class="route"><figcaption>' + t('Dit ga je bouwen') + '</figcaption><ol>' + steps.map(([slug, title, sub], i) => {
+    const l = C.lessons.find((x) => x.slug === slug)!, done = !!store.done[slug];
+    return '<li><a href="#les-' + l.id + '"' + (done ? ' class="done"' : '') + '><span class="route-ico">' + realWorldIcon(slug) + (done ? '<i>✓</i>' : '<i>' + (i + 1) + '</i>') + '</span><b>' + title + '</b><small>' + sub + '</small></a></li>';
+  }).join('') + '</ol><p>' + t('Elke stap bouw je echt, op een prikbord, en eerst probeer je hem hier op je scherm.') + '</p></figure>';
+}
+
 export function renderHome(): void {
   const next = nextLesson(), started = doneCount() > 0;
   const lamp = C.lessons.find(l => l.slug === 'de-seinlamp')!;
   view.innerHTML = '<section class="landing-hero"><div class="stack"><p class="landing-kicker">' + t('Schakel · Leerwerkplaats') + '</p><h1>' + t('Bouw je eigen computer, lampje voor lampje') + '</h1><p>' + t('Steek draadjes en onderdelen in een prikbord. Eerst maak je een lamp die reageert op jouw knop. Later laat je een zelfgebouwd bord rekenen, onthouden en opdrachten uitvoeren. Je bouwt zonder te solderen.') + '</p><div class="row"><a class="btn primary" href="#les-' + next.id + '">' + (started ? t('Ga verder: ') + next.title : t('Start de eerste les')) + '</a><a href="#projecten">' + t('Kies je bouwproject') + ' →</a></div></div>' +
-    conceptFigure('computer') + '</section><section class="stack"><h2>' + t('Probeer de seinlamp') + '</h2><figure class="landing-bench"><div id="lamp-preview"></div><figcaption><b>' + lamp.title + '</b><button type="button" class="btn" id="lamp-switch" aria-pressed="false">' + t('Bedien de knop') + '</button><span id="lamp-result" aria-live="polite"></span></figcaption></figure></section>' +
+    homeRoute() + '</section><section class="stack"><h2>' + t('Probeer de seinlamp') + '</h2><figure class="landing-bench"><div id="lamp-preview"></div><figcaption><b>' + lamp.title + '</b><button type="button" class="btn" id="lamp-switch" aria-pressed="false">' + t('Bedien de knop') + '</button><span id="lamp-result" aria-live="polite"></span></figcaption></figure></section>' +
     '<section class="card stack"><h2>' + t('Van een knop naar een computer') + '</h2><ol class="how">' +
     [[t('Geef een teken'),t('Met een knop stuur je een lamp. Zo geef je iets door met twee standen: aan en uit.')],[t('Laat het bord kiezen en rekenen'),t('Twee knoppen samen bepalen of een slot opent. Met meer van zulke schakelingen kun je getallen optellen.')],[t('Laat het bord iets onthouden'),t('Een computer bewaart een getal terwijl hij de volgende opdracht uitvoert. Met elke druk zie jij welke stap hij zet.')]].map(([h,p]) => '<li><b>'+h+'</b><span>'+p+'</span></li>').join('') + '</ol><p>'+t('Nieuw hier? Begin met Je spullen. Heb je al een project gebouwd? Open de werktafelproeven bij dat project en test je eigen bord.')+'</p></section>' +
     '<section class="stack"><h2>' + t('Waar wil je beginnen?') + '</h2><ul class="tiles">' +
@@ -48,7 +63,7 @@ export function renderLearn(selected?: number): void {
   const next = nextLesson(), done = doneCount(), all = C.lessons.length;
   view.innerHTML =
     '<section class="stack"><h1>' + t('Het leerpad') + '</h1><p class="lead">' + t('Van je eerste lampje tot een computer. Elke les bouwt voort op de vorige.') + '</p>' +
-    '<details class="card"><summary>' + t('Wat betekenen tijd en niveau?') + '</summary> + badgeLegend()<p>' + t('De tijd is een schatting voor je eerste keer, inclusief uitleg en uitproberen. Bij een bouwles telt het bouwen op je prikbord mee.') + '</p><p>' + t('Instap: je kunt meteen beginnen. Een stap verder: je gebruikt iets uit een eerdere les. Uitdagend: je combineert meerdere schakelingen en controleert ze één voor één.') + '</p></details>' +
+    '<details class="card"><summary>' + t('Wat betekenen tijd en niveau?') + '</summary>' + badgeLegend() + '<p>' + t('De tijd is een schatting voor je eerste keer, inclusief uitleg en uitproberen. Bij een bouwles telt het bouwen op je prikbord mee.') + '</p><p>' + t('Instap: je kunt meteen beginnen. Een stap verder: je gebruikt iets uit een eerdere les. Uitdagend: je combineert meerdere schakelingen en controleert ze één voor één.') + '</p></details>' +
     '<div class="card stack"><p class="total"><span>' + done + t(' van ') + all + t(' lessen klaar') + '</span><a href="#voortgang">' + t('Mijn voortgang') + '</a></p><div class="bar"><i style="width:' + (done / all) * 100 + '%"></i></div>' +
     '<div class="row"><a class="btn primary" href="#les-' + next.id + '">' + (done ? t('Ga verder: ') : t('Begin: ')) + next.title + '</a></div></div></section>' +
     '<section class="stack">' + C.chapters.map((ch) => {

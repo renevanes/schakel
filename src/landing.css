@@ -40,3 +40,20 @@
 .field-guess legend {padding:0 6px}
 .field-guess .chip[aria-pressed=true] {background:var(--brand);color:var(--brand-ink)}
 .field-feedback:empty {display:none}
+
+/* De route op de startpagina: van lampje tot computer. */
+.route{margin:0;background:var(--brand);color:var(--brand-ink);padding:clamp(18px,4vw,32px);display:flex;flex-direction:column;gap:14px}
+.route figcaption{font:700 13px var(--display);text-transform:uppercase;letter-spacing:.08em;opacity:.85}
+.route ol{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;position:relative}
+.route ol::before{content:"";position:absolute;left:12%;right:12%;top:34px;border-top:3px dashed color-mix(in srgb,var(--brand-ink) 45%,transparent)}
+.route a{position:relative;display:flex;flex-direction:column;align-items:center;text-align:center;gap:4px;color:inherit;text-decoration:none}
+.route-ico{position:relative;width:68px;height:68px;border-radius:50%;background:#fff3d1;display:grid;place-items:center;box-shadow:0 3px 0 rgba(0,0,0,.18)}
+.route-ico svg{width:46px;height:46px;fill:none;stroke:#1d2329;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.route-ico .fill{fill:#fff}.route-ico .dark{fill:#3a3f46;stroke:#3a3f46}.route-ico .fill-line{fill:none;stroke-width:2.4}
+.route-ico .glow{fill:#f5b400;stroke:#c98f00}.route-ico .glow-line,.route-ico .beam{stroke:#e0a400}.route-ico .danger{fill:#d64541;stroke:#a8302d}
+.route-ico text{stroke:none;fill:#1d2329;font:700 7px var(--mono);text-anchor:end}.route-ico text.seg{fill:#f5b400;font-size:10px;text-anchor:middle}
+.route-ico i{position:absolute;right:-4px;top:-4px;width:22px;height:22px;border-radius:50%;background:var(--hl);color:#fff;font:700 12px/22px var(--display);font-style:normal}
+.route .done .route-ico i{background:var(--ok)}
+.route b{font:700 13px/1.15 var(--display);margin-top:4px;hyphens:auto;overflow-wrap:anywhere;max-width:100%}
+.route small{font-size:12px;line-height:1.25;opacity:.85}
+.route p{margin:0;font-size:15px;opacity:.92}

@@ -1,0 +1,2 @@
+De startpagina toont nu wat je gaat bouwen: van een lampje, via een slot en een rekenmachine, naar een computer, elk met een apparaat uit het dagelijks leven dat net zo werkt.
+In het leerpad stond een stukje code in de uitleg over tijd en niveau. Dat is opgelost.
