@@ -42,7 +42,7 @@ public class MainActivity extends Activity implements Updater.Listener {
     static {
         MIME.put("html", "text/html"); MIME.put("js", "text/javascript"); MIME.put("css", "text/css"); MIME.put("json", "application/json");
         MIME.put("webmanifest", "application/manifest+json"); MIME.put("svg", "image/svg+xml"); MIME.put("png", "image/png"); MIME.put("webp", "image/webp");
-        MIME.put("jpg", "image/jpeg"); MIME.put("woff2", "font/woff2"); MIME.put("woff", "font/woff"); MIME.put("glb", "model/gltf-binary"); MIME.put("txt", "text/plain");
+        MIME.put("jpg", "image/jpeg"); MIME.put("woff2", "font/woff2"); MIME.put("woff", "font/woff"); MIME.put("glb", "model/gltf-binary"); MIME.put("txt", "text/plain"); MIME.put("mp4", "video/mp4");
     }
 
     private WebView web;

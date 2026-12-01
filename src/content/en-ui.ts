@@ -264,6 +264,7 @@ export const ui: Record<string, string> = {
   'Terug': "Back",
   'Je bouwt hier zelf wat er in een chip zit': "Here you build what is inside a chip yourself",
   'Klaar': "Done",
+  'Bekijk de video': "Watch the video",
   'Begin': "Start",
   'Laat zien': "Show me",
   'Meer over deze les': "More about this lesson",

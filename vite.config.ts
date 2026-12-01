@@ -25,7 +25,8 @@ self.addEventListener('install', (e) => e.waitUntil(caches.open(CACHE).then((c) 
 self.addEventListener('activate', (e) => e.waitUntil(caches.keys().then((keys) => Promise.all(keys.filter((k) => k.startsWith('schakel-') && k !== CACHE).map((k) => caches.delete(k)))).then(() => self.clients.claim())));
 self.addEventListener('fetch', (e) => {
   const req = e.request;
-  if (req.method !== 'GET' || new URL(req.url).origin !== location.origin) return;
+  /* Video's komen altijd van het net: ze worden in stukjes opgehaald, en dat past niet in de opslag. */
+  if (req.method !== 'GET' || new URL(req.url).origin !== location.origin || new URL(req.url).pathname.includes('/video/')) return;
   e.respondWith(req.mode === 'navigate'
     ? fetch(req).then((res) => keep('./', res)).catch(() => caches.match('./').then((hit) => hit ?? Response.error()))
     : caches.match(req).then((hit) => hit ?? fetch(req).then((res) => keep(req, res))));

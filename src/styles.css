@@ -512,3 +512,4 @@ p.q { font: 600 18px var(--display); margin: 0; }
 .goal-line { text-align: center; font: 700 18px var(--display); margin: 0; }
 .circuit { max-width: 100%; }
 .win { border-left: 5px solid var(--ok); }
+.vid video { width: 100%; max-width: 360px; display: block; margin: 10px auto 0; border-radius: 14px; background: #eef2f5; aspect-ratio: 9 / 16; }
