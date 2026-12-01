@@ -1,5 +1,14 @@
 [
   {
+    "version": "0.25",
+    "date": "2026-12-01",
+    "changes": [
+      "Oefen meer: bij elke theoriemodule kun je eindeloos nieuwe opgaven maken, steeds net anders. Twee goed op rij maakt het moeilijker, een fout maakt het makkelijker.",
+      "Nieuwe soorten opgaven: een waarheidstabel zelf invullen, raden welke poort bij een tabel hoort, getallen met lampjes maken en aflezen, en de fout zoeken in een bouwplan.",
+      "Het proefbord heeft zes nieuwe opdrachten: slot met drie knoppen, deurbel met twee knoppen, alarm met drie ramen, traplamp met drie knoppen, twee lampjes met één knop en alleen A, niet B. Aan het eind van een les vind je ze onder Nog een keer, maar anders."
+    ]
+  },
+  {
     "version": "0.24",
     "date": "2026-12-01",
     "changes": [
