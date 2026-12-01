@@ -403,3 +403,30 @@ p.q { font: 600 18px var(--display); margin: 0; }
 .lthumb { position: relative; }
 .lthumb b { position: absolute; bottom: 1px; right: 2px; font: 700 10px var(--mono); background: var(--hl-soft); border-radius: 4px; padding: 0 3px; }
 .step .why b:first-child::before { content: "💡 "; }
+
+.badges { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 6px; }
+.badge { display: inline-flex; align-items: center; gap: 5px; background: var(--surface); border: 1px solid var(--line); border-radius: 99px; padding: 4px 10px; font: 700 14px var(--display); color: var(--ink); }
+.badge svg { width: 18px; height: 18px; fill: none; stroke: var(--brand); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.badge span:empty { display: none; }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.lvl { display: inline-flex; align-items: flex-end; gap: 2px; height: 14px; }
+.lvl i { width: 5px; border-radius: 2px; background: var(--line); }
+.lvl i.on { background: var(--hl); }
+.lv3 .lvl i.on { background: #d0562b; }
+.path .badges { margin-top: 4px; }
+.path .badge { padding: 2px 8px; font-size: 12px; background: var(--surface); }
+.path .badge svg { width: 15px; height: 15px; }
+.legend { list-style: none; margin: 8px 0 0; padding: 0; display: grid; gap: 6px; font-size: 15px; }
+.legend li { display: flex; align-items: center; gap: 10px; }
+.legend svg { width: 20px; height: 20px; fill: none; stroke: var(--brand); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+
+.real { margin: 0; display: flex; gap: 12px; align-items: center; background: var(--hl-soft); border-radius: 14px; padding: 10px 12px; }
+.real svg, .real-ico { width: 56px; height: 56px; flex: none; fill: none; stroke: var(--ink); stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.real-ico { width: 38px; height: 38px; }
+.real-thumb { background: var(--hl-soft); }
+:is(.real, .real-thumb) .fill { fill: var(--surface); } :is(.real, .real-thumb) .dark { fill: #3a3f46; stroke: #3a3f46; } :is(.real, .real-thumb) .fill-line { fill: none; stroke-width: 2.4; }
+:is(.real, .real-thumb) .glow { fill: #f5b400; stroke: #c98f00; filter: drop-shadow(0 0 3px #f5b400); } :is(.real, .real-thumb) .glow-line { stroke: #f5b400; }
+:is(.real, .real-thumb) .beam { stroke: #e0a400; } :is(.real, .real-thumb) .danger { fill: #d64541; stroke: #a8302d; }
+:is(.real, .real-thumb) text { stroke: none; fill: var(--ink); font: 700 7px var(--mono); text-anchor: end; } :is(.real, .real-thumb) text.seg { fill: #f5b400; font-size: 10px; text-anchor: middle; } :is(.real, .real-thumb) text.glow-text { fill: #c98f00; }
+.real figcaption { font-size: 15px; line-height: 1.4; }
+.real figcaption b { display: block; font: 700 12px var(--display); text-transform: uppercase; letter-spacing: .06em; color: var(--brand); margin-bottom: 2px; }

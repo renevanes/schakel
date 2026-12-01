@@ -1,5 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { nl } from '../src/content/nl';
+import { realWorld } from '../src/content/echt';
+import { REAL_ICONS } from '../src/real-world';
 import { ioRows, predictRows, stops, storyRows } from '../src/visuals-core';
 
 const les = (slug: string) => nl.lessons.find((l) => l.slug === slug)!;
@@ -31,5 +33,13 @@ describe('de lesplaatjes', () => {
     const rows = predictRows(les('het-getal-dat-blijft-staan'))!;
     const shown = (r: (typeof rows)[number]) => r.lamps.filter((l) => l.on).reduce((s, l) => s + +l.label, 0);
     expect(rows.map(shown)).toEqual([0, 5, 5, 5]);
+  });
+  it('geven elke les een voorbeeld uit het echte leven, kort en met een tekening', () => {
+    for (const l of nl.lessons) {
+      const r = realWorld[l.slug];
+      expect(r, l.slug).toBeTruthy();
+      expect(REAL_ICONS, l.slug).toContain(r.icon);
+      for (const s of [r.nl, r.en]) expect(s.split(' ').length, l.slug).toBeLessThanOrEqual(16);
+    }
   });
 });

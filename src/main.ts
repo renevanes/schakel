@@ -23,9 +23,10 @@ import type { Lesson } from './content/types';
 import type { Stage } from './stage';
 import { figure, thumb } from './art';
 import { renderBuildTest } from './bouwtest';
+import { realWorldCard } from './real-world';
 import { renderProefbord } from './proefbord';
 import { boardExplorer, computerSim, renderAbout, renderHome, renderLearn, renderMore, renderNews, renderOrder, renderProgress } from './pages';
-import { digitSvg, ioFigure, loopFigure, partStrip, predictFigure, readAloud, screenHero, storyFigure } from './visuals';
+import { digitSvg, metaBadges, ioFigure, loopFigure, partStrip, predictFigure, readAloud, screenHero, storyFigure } from './visuals';
 import { lessonGuide, $, C, LED_CSS, install, lessonById, partRow, rich, save, store, view } from './shared';
 import { lang, setLang, t } from './i18n';
 
@@ -96,10 +97,9 @@ function renderLesson(id: number): void {
     switch (phase) {
       case 'doel': {
         const hero = ioFigure(L) || storyFigure(L) || screenHero(L) || loopFigure(L);
-        const facts = [lessonGuide(L), tour ? L.steps.length + t(' onderdelen bekijken') : built ? L.steps.length + t(' bouwstappen') : t('Op je scherm'), L.parts.length ? t('Onderdelen: ') + L.parts.length + t(' soorten') : t('Geen onderdelen nodig')];
         return '<div class="row pills"><span class="pill">' + t('Les ') + (C.lessons.indexOf(L) + 1) + '</span>' + (L.own ? '<span class="pill own">' + t('Je bouwt hier zelf wat er in een chip zit') + '</span>' : '') + (store.done[L.slug] ? '<span class="pill ok">' + t('Klaar') + '</span>' : '') + '</div>' +
-          '<h1>' + L.title + '</h1><p class="lead">' + L.goal + '</p>' + hero +
-          '<ul class="facts">' + facts.map((f) => '<li>' + f + '</li>').join('') + '</ul>' +
+          '<h1>' + L.title + '</h1><p class="lead">' + L.goal + '</p>' + hero + realWorldCard(L) +
+          metaBadges(L, true) +
           nav(tour ? t('Begin') : t('Laat zien'), false) +
           '<details class="card fold"><summary>' + t('Meer over deze les') + '</summary><div class="stack"><h3>' + t('Wat je maakt') + '</h3><p>' + L.intro.what + '</p><h3>' + t('Wat er gaat gebeuren') + '</h3><p>' + L.intro.happens + '</p>' +
           '<h3>' + (built ? t('Zo bouwen we het') : t('Zo doen we het')) + '</h3><ol class="plain">' + L.intro.plan.map((x) => '<li>' + x + '</li>').join('') + '</ol><h3>' + t('Dit leer je') + '</h3><p>' + L.intro.learn + '</p></div></details>' +

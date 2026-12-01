@@ -3,6 +3,7 @@
  * de stroomweg als rondje, wat er gebeurt bij elke stand van de knoppen, en welke onderdelen je bij een stap pakt.
  */
 import { thumb } from './art';
+import { realWorldIcon } from './real-world';
 import type { Lesson } from './content/types';
 import { SEGMENTS, type Leds, type Part } from './core';
 import { t } from './i18n';
@@ -171,6 +172,8 @@ function predictSpecial(L: Lesson, answered: boolean): string {
 const SIGNATURE = ['seg', 'c4511', 'c161', 'c283', 'c74', 'c86', 'c00', 'c08', 'c555', 'c14', 'c4017', 'ldr', 'cap', 'npn', 'btn', 'led'];
 /** Het kenmerkende onderdeel van een les, als klein plaatje in het leerpad. */
 export function lessonThumb(L: Lesson): string {
+  const real = realWorldIcon(L.slug);
+  if (real) return '<span class="lthumb real-thumb" aria-hidden="true">' + real + '</span>';
   if (L.play === 'bits') return '<span class="lthumb bits" aria-hidden="true">' + [1, 1, 0, 1].map((x) => '<i class="' + (x ? 'on' : '') + '"></i>').join('') + '</span>';
   if (L.play === 'computer') return '<span class="lthumb" aria-hidden="true">' + thumb('c161') + '</span>';
   if (L.play === 'board' || L.tour) return '<span class="lthumb" aria-hidden="true">' + thumb('bb') + '</span>';
@@ -178,4 +181,39 @@ export function lessonThumb(L: Lesson): string {
   const id = SIGNATURE.find((x) => ids.has(x)) ?? 'led';
   const chip = /^c(\d+)$/.exec(id)?.[1];
   return '<span class="lthumb" aria-hidden="true">' + thumb(id, undefined, id === 'led' ? 'red' : undefined) + (chip ? '<b>' + chip + '</b>' : '') + '</span>';
+}
+
+const ICO: Record<string, string> = {
+  clock: '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
+  build: '<path d="M8 4h9l2 4H8z"/><path d="M12 8v13"/>',
+  screen: '<rect x="3" y="4" width="18" height="12" rx="2"/><path d="M9 20h6M12 16v4"/>',
+  steps: '<path d="M9 6h11M9 12h11M9 18h11"/><path d="M4 6h.01M4 12h.01M4 18h.01" stroke-width="3"/>',
+  parts: '<path d="M3 8l9-5 9 5v8l-9 5-9-5z"/><path d="M3 8l9 5 9-5M12 13v8"/>',
+};
+const ico = (k: string): string => '<svg viewBox="0 0 24 24" aria-hidden="true">' + ICO[k] + '</svg>';
+const LEVELS = () => [t('Instap'), t('Een stap verder'), t('Uitdagend')];
+
+/** Niveau als drie streepjes: hoe meer gevuld, hoe pittiger. */
+export function levelBars(level: 1 | 2 | 3): string {
+  return '<span class="lvl" aria-hidden="true">' + [1, 2, 3].map((n) => '<i class="' + (n <= level ? 'on' : '') + '" style="height:' + (5 + n * 3) + 'px"></i>').join('') + '</span>';
+}
+
+/** Tijd, niveau en soort les als icoontjes. De woorden staan erbij voor schermlezers en als je je vinger erop houdt. */
+export function metaBadges(L: Lesson, more = false): string {
+  const [min, max, level] = L.estimate, built = L.steps.length > 0 && !L.tour;
+  const b = (icon: string, text: string, label: string, cls = '') => '<li class="badge' + cls + '" title="' + label + '">' + icon + '<span>' + text + '</span><span class="sr">' + label + '</span></li>';
+  const list = [
+    b(ico('clock'), min + '–' + max + '′', min + '–' + max + t(' min')),
+    b(levelBars(level), '', LEVELS()[level - 1], ' lv' + level),
+    b(ico(built ? 'build' : 'screen'), '', built ? t('Bouwen') : t('Op je scherm')),
+  ];
+  if (more && built) list.push(b(ico('steps'), String(L.steps.length), L.steps.length + t(' bouwstappen')));
+  if (more && L.parts.length) list.push(b(ico('parts'), String(L.parts.length), t('Onderdelen: ') + L.parts.length + t(' soorten')));
+  return '<ul class="badges">' + list.join('') + '</ul>';
+}
+
+/** Uitleg bij de icoontjes, voor in het leerpad. */
+export function badgeLegend(): string {
+  return '<ul class="legend"><li>' + ico('clock') + t('ongeveer zoveel minuten') + '</li>' + LEVELS().map((l, i) => '<li>' + levelBars((i + 1) as 1 | 2 | 3) + l + '</li>').join('') +
+    '<li>' + ico('build') + t('je bouwt op je prikbord') + '</li><li>' + ico('screen') + t('je doet het op je scherm') + '</li></ul>';
 }
