@@ -24,6 +24,8 @@ import type { Stage } from './stage';
 import { figure, thumb } from './art';
 import { renderBuildTest } from './bouwtest';
 import { realWorldCard } from './real-world';
+import { renderModule, renderTheory } from './theory';
+import { renderGame } from './games';
 import { renderProefbord } from './proefbord';
 import { boardExplorer, computerSim, renderAbout, renderHome, renderLearn, renderMore, renderNews, renderOrder, renderProgress } from './pages';
 import { digitSvg, metaBadges, ioFigure, loopFigure, partStrip, predictFigure, readAloud, screenHero, storyFigure } from './visuals';
@@ -278,6 +280,7 @@ const PAGES: Record<string, { tab: string; render: () => void; sub?: boolean }> 
   projecten: { tab: 'start', render: renderProjects },
   start: { tab: 'start', render: renderHome },
   leren: { tab: 'leren', render: renderLearn },
+  theorie: { tab: 'theorie', render: renderTheory },
   oefenen: { tab: 'leren', render: renderPractice },
   proefbord: { tab: 'leren', render: renderProefbord },
   bestellen: { tab: 'bestellen', render: renderOrder },
@@ -296,10 +299,10 @@ function route(): void {
   if (stage) { stage.dispose(); stage = null; }
   clearInterval(ticker);
   view.onclick = null; view.onchange = null;
-  const h = (location.hash || '#start').slice(1), m = /^les-(\d+)$/.exec(h), page = (h.startsWith('werktafel-') ? PAGES.werktafel : h.startsWith('project-') ? PAGES.projecten : PAGES[h]) ?? PAGES.start;
+  const h = (location.hash || '#start').slice(1), m = /^les-(\d+)$/.exec(h), page = (h.startsWith('theorie-') || h.startsWith('spel-') ? PAGES.theorie : h.startsWith('werktafel-') ? PAGES.werktafel : h.startsWith('project-') ? PAGES.projecten : PAGES[h]) ?? PAGES.start;
   const chapter = /^hoofdstuk-(\d+)$/.exec(h);
   const practice = /^oefenen-(\d+)$/.exec(h);
-  if (practice) renderPractice(lessonById(+practice[1])); else if (chapter) renderLearn(+chapter[1]); else if (m) renderLesson(+m[1]); else page.render();
+  if (h.startsWith('theorie-')) renderModule(h.slice(8)); else if (h.startsWith('spel-')) renderGame(h.slice(5)); else if (practice) renderPractice(lessonById(+practice[1])); else if (chapter) renderLearn(+chapter[1]); else if (m) renderLesson(+m[1]); else page.render();
   if (!m && page.sub) view.insertAdjacentHTML('afterbegin', '<a class="back" href="#meer">' + t('← Meer') + '</a>');
   const tab = m || chapter || practice ? 'leren' : page.tab;
   document.querySelectorAll<HTMLElement>('.tabs a').forEach((a) => { if (a.dataset.tab === tab) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); });
