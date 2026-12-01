@@ -1,5 +1,15 @@
 [
   {
+    "version": "0.20",
+    "date": "2026-12-01",
+    "changes": [
+      "Bij elke voorspelvraag zie je eerst een plaatje: de knoppen zoals in de vraag, met een vraagteken waar het lampje komt. Na je antwoord zie je wat er echt gebeurt.",
+      "Bouwstappen zijn nu een afvinklijstje: één handeling per regel.",
+      "De uitleg in de lessen is korter, in Nederlands en Engels.",
+      "In het leerpad heeft elke les een plaatje van het belangrijkste onderdeel, en de hoofdstukken staan bovenaan."
+    ]
+  },
+  {
     "version": "0.19",
     "date": "2026-12-01",
     "changes": [
