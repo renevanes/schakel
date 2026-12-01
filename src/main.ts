@@ -25,6 +25,7 @@ import { figure, thumb } from './art';
 import { renderBuildTest } from './bouwtest';
 import { renderProefbord } from './proefbord';
 import { boardExplorer, computerSim, renderAbout, renderHome, renderLearn, renderMore, renderNews, renderOrder, renderProgress } from './pages';
+import { ioFigure, loopFigure, partStrip, readAloud, screenHero, storyFigure } from './visuals';
 import { lessonGuide, $, C, LED_CSS, install, lessonById, partRow, rich, save, store, view } from './shared';
 import { lang, setLang, t } from './i18n';
 
@@ -39,6 +40,13 @@ let ticker = 0;
 const SEG_SHAPE: Record<string, string> = { a: 'x="12" y="4" width="36" height="9"', b: 'x="49" y="13" width="9" height="34"', c: 'x="49" y="53" width="9" height="34"', d: 'x="12" y="87" width="36" height="9"', e: 'x="2" y="53" width="9" height="34"', f: 'x="2" y="13" width="9" height="34"', g: 'x="12" y="45.5" width="36" height="9"' };
 function digitSvg(id: string, out: Leds): string {
   return '<svg class="digit" viewBox="0 0 60 100" role="img" aria-label="' + t('Cijferschermpje') + '">' + SEGMENTS.map((s) => '<rect rx="3" ' + SEG_SHAPE[s] + ' class="' + (out[id + '.' + s] ? 'on' : '') + '" data-led="' + id + '.' + s + '"/>').join('') + '</svg>';
+}
+
+/** De uitleg in losse zinnen: de eerste groot, de rest als genummerde stapjes. Eén idee per regel leest makkelijker. */
+function snapSteps(text: string): string {
+  const parts = text.match(/[^.!?]+[.!?]+(\s|$)/g)?.map((x) => x.trim()) ?? [text];
+  if (parts.length < 3) return '<p class="key">' + text + '</p>';
+  return '<p class="key">' + parts[0] + '</p><ol class="idea">' + parts.slice(1).map((x) => '<li>' + x + '</li>').join('') + '</ol>';
 }
 
 function controls(L: Lesson, st: State, out: Leds): string {
@@ -73,7 +81,7 @@ function renderLesson(id: number): void {
   const setState = (to: State) => { leds = L.logic(to, leds, st); st = to; };
 
   view.innerHTML =
-    '<div class="lesbar"><a class="back" href="#leren">' + t('← Alle lessen') + '</a><span id="phase-label"></span></div>' +
+    '<div class="lesbar"><a class="back" href="#leren">' + t('← Alle lessen') + '</a>' + ('speechSynthesis' in window ? '<button class="speak" type="button" data-speak aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9z" fill="currentColor"/><path d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"/></svg>' + t('Lees voor') + '</button>' : '') + '<span id="phase-label"></span></div>' +
     '<div class="bar" aria-hidden="true"><i id="phase-bar"></i></div>' +
     (built ? '<div class="stage" id="stage" hidden><div class="views"><button type="button" data-view="top">' + t('Van boven') + '</button><button type="button" data-view="all">' + t('Hele bord') + '</button></div><span class="hint">' + t('Sleep om te draaien') + '</span></div>' : '') +
     '<section id="card" class="stack"></section>';
@@ -82,14 +90,18 @@ function renderLesson(id: number): void {
 
   function body(phase: Phase, out: Leds): string {
     switch (phase) {
-      case 'doel':
-        return '<div class="row pills"><span class="pill">' + t('Les ') + (C.lessons.indexOf(L) + 1) + '</span>' + (L.own ? '<span class="pill own">' + t('Je bouwt hier zelf wat er in een chip zit') + '</span>' : '') + '<span class="pill">' + lessonGuide(L) + '</span>' + (store.done[L.slug] ? '<span class="pill ok">' + t('Klaar') + '</span>' : '') + '</div>' +
-          '<h1>' + L.title + '</h1><p class="lead">' + L.goal + '</p>' +
-          '<div class="card intro"><h3>' + t('Wat je maakt') + '</h3><p>' + L.intro.what + '</p><h3>' + t('Wat er gaat gebeuren') + '</h3><p>' + L.intro.happens + '</p>' +
-          '<h3>' + (built ? t('Zo bouwen we het') : t('Zo doen we het')) + '</h3><ol class="plain">' + L.intro.plan.map((x) => '<li>' + x + '</li>').join('') + '</ol><h3>' + t('Dit leer je') + '</h3><p>' + L.intro.learn + '</p></div>' +
-          '<div><a href="#oefenen-' + L.id + '">' + t('Oefen deze les in drie vragen') + '</a></div>' +
-          (L.parts.length ? '<details class="card plan"><summary>' + t('Leg dit klaar') + '</summary>' + partNames + '<div class="row" style="margin-top:10px"><button class="btn" type="button" data-order>' + t('Zet op mijn bestellijst') + '</button></div></details>' : '') +
-          '<p class="note">' + (tour ? t('Je bekijkt ') + L.steps.length + t(' onderdelen op het bord. Je hoeft nog niets te kopen.') : built ? t('Je probeert het eerst op het scherm. Daarna bouw je het in ') + L.steps.length + t(' stappen.') : t('Deze les doe je op het scherm. Je hebt geen onderdelen nodig.')) + '</p>' + nav(tour ? t('Begin') : t('Laat zien'), false);
+      case 'doel': {
+        const hero = ioFigure(L) || storyFigure(L) || screenHero(L) || loopFigure(L);
+        const facts = [lessonGuide(L), tour ? L.steps.length + t(' onderdelen bekijken') : built ? L.steps.length + t(' bouwstappen') : t('Op je scherm'), L.parts.length ? t('Onderdelen: ') + L.parts.length + t(' soorten') : t('Geen onderdelen nodig')];
+        return '<div class="row pills"><span class="pill">' + t('Les ') + (C.lessons.indexOf(L) + 1) + '</span>' + (L.own ? '<span class="pill own">' + t('Je bouwt hier zelf wat er in een chip zit') + '</span>' : '') + (store.done[L.slug] ? '<span class="pill ok">' + t('Klaar') + '</span>' : '') + '</div>' +
+          '<h1>' + L.title + '</h1><p class="lead">' + L.goal + '</p>' + hero +
+          '<ul class="facts">' + facts.map((f) => '<li>' + f + '</li>').join('') + '</ul>' +
+          nav(tour ? t('Begin') : t('Laat zien'), false) +
+          '<details class="card fold"><summary>' + t('Meer over deze les') + '</summary><div class="stack"><h3>' + t('Wat je maakt') + '</h3><p>' + L.intro.what + '</p><h3>' + t('Wat er gaat gebeuren') + '</h3><p>' + L.intro.happens + '</p>' +
+          '<h3>' + (built ? t('Zo bouwen we het') : t('Zo doen we het')) + '</h3><ol class="plain">' + L.intro.plan.map((x) => '<li>' + x + '</li>').join('') + '</ol><h3>' + t('Dit leer je') + '</h3><p>' + L.intro.learn + '</p></div></details>' +
+          (L.parts.length ? '<details class="card fold"><summary>' + t('Leg dit klaar') + '</summary>' + partNames + '<div class="row" style="margin-top:10px"><button class="btn" type="button" data-order>' + t('Zet op mijn bestellijst') + '</button></div></details>' : '') +
+          '<p class="note"><a href="#oefenen-' + L.id + '">' + t('Oefen deze les in drie vragen') + '</a></p>';
+      }
       case 'probeer':
         return '<h2>' + t('Probeer het eerst') + '</h2><p>' + rich(L.tryText) + '</p>' + (L.play === 'bits' ? '<div class="card stack" id="bits"></div>' : L.play === 'board' ? '<div class="card stack" id="board"></div>' : L.play === 'computer' ? '<div class="card stack" id="computer"></div>' : '<div class="card stack">' + controls(L, st, out) + '</div>') + nav(t('Verder'));
       case 'voorspel': {
@@ -99,9 +111,9 @@ function renderLesson(id: number): void {
       }
       case 'bouw': {
         const s = L.steps[step];
-        return (step === 0 && !tour ? '<details class="card plan"><summary>' + t('Het bouwplan') + '</summary><ol class="plain">' + L.intro.plan.map((x) => '<li>' + x + '</li>').join('') + '</ol></details><details class="card plan"><summary>' + t('Leg dit klaar') + '</summary>' + partNames + '</details>' : '') +
+        return (step === 0 && !tour ? '<details class="card plan"><summary>' + t('Leg dit klaar') + '</summary>' + partNames + '</details>' : '') +
           '<div class="card step"><div class="count"><span>' + (tour ? t('Onderdeel ') : t('Stap ')) + (step + 1) + t(' van ') + L.steps.length + '</span><span class="dots">' + L.steps.map((_, i) => '<i class="' + (i <= step ? 'on' : '') + '"></i>').join('') + '</span></div>' +
-          '<p>' + rich(s.text) + '</p>' +
+          (tour ? '' : partStrip(s.add)) + '<p>' + rich(s.text) + '</p>' +
           (tour ? figure(s.add[0]?.t, s.add[0]?.t === 'chip' ? s.add[0].type : undefined) + '<p class="why"><b>' + t('Waar is het voor?') + '</b> ' + s.why + '</p><p class="why"><b>' + t('Goed om te weten:') + '</b> ' + s.without + '</p>'
             : '<p class="why"><b>' + t('Waarom?') + '</b> ' + s.why + '</p><details class="more"><summary>' + t('En als je dit weglaat?') + '</summary><p>' + s.without + '</p></details>') +
           '<div class="row" style="margin-top:12px"><button class="btn" type="button" data-step="-1">' + (step === 0 ? t('Terug') : t('Vorige')) + '</button><button class="btn primary" type="button" data-step="1">' + (step === last ? (tour ? t('Verder') : t('Klaar met bouwen')) : tour ? t('Volgende') : t('Volgende stap')) + '</button></div></div>' +
@@ -115,10 +127,13 @@ function renderLesson(id: number): void {
         return '<h2>' + t('We zoeken het uit') + '</h2><p class="note">' + t('Vraag ') + (helpAt + 1) + t(' van ') + L.help.length + t('. Elke vraag sluit één oorzaak uit.') + '</p><div class="card stack help"><p><b>' + L.help[helpAt].q + '</b></p>' +
           (helpFix ? '<p>' + L.help[helpAt].fix + '</p><div class="row"><button class="btn primary" type="button" data-help="retry">' + t('Opnieuw testen') + '</button></div>'
             : '<div class="row"><button class="btn" type="button" data-help="no">' + t('Nee') + '</button><button class="btn primary" type="button" data-help="yes">' + t('Ja, dat zit goed') + '</button></div>') + '</div>';
-      case 'snap':
-        return buildReward + '<h2>' + t('Zo zit het') + '</h2><p>' + L.snap + '</p><div class="card stack"><h3>' + t('Zo heet het echt') + '</h3><p class="note">' + t('Je snapt het idee. Dit zijn de woorden die bouwers ervoor gebruiken.') + '</p><ul class="names">' +
-          L.names.map((n) => { const g = C.glossary[n]; return '<li><button class="term" type="button" data-term="' + n + '">' + g.t + '</button><span>' + (g.kid ? t('Wij noemden het: ') + g.kid + '. ' : '') + g.s + '</span></li>'; }).join('') +
-          '</ul><p class="note">' + t('Deze les heet in vaktaal: ') + L.tech + '.</p></div><div class="row"><button class="btn" type="button" data-go="-1">' + t('Terug') + '</button><button class="btn primary" type="button" data-done>' + t('Les klaar') + '</button></div>';
+      case 'snap': {
+        const extra = loopFigure(L);
+        return buildReward + '<h2>' + t('Zo zit het') + '</h2>' + extra + snapSteps(L.snap) +
+          '<h3>' + t('Zo heet het echt') + '</h3><p class="note">' + t('Tik op een kaartje om het echte woord te zien.') + '</p><div class="flips">' +
+          L.names.map((n) => { const g = C.glossary[n]; return '<details class="flip"><summary><span>' + (g.kid ?? g.t) + '</span><b aria-hidden="true">?</b></summary><strong>' + g.t + '</strong><span>' + g.s + '</span><button class="link" type="button" data-term="' + n + '">' + t('Meer weten') + '</button></details>'; }).join('') +
+          '</div><p class="note">' + t('Deze les heet in vaktaal: ') + L.tech + '.</p><div class="row"><button class="btn" type="button" data-go="-1">' + t('Terug') + '</button><button class="btn primary" type="button" data-done>' + t('Les klaar') + '</button></div>';
+      }
       case 'verder': {
         const lvl = (n: 1 | 2) => L.deeper.filter((d) => d.level === n).map((d) => '<details><summary>' + d.h + '</summary><p>' + d.p + '</p></details>').join('');
         const chapter = C.chapters.find((c) => c.id === L.chapter)!, inChapter = C.lessons.filter((l) => l.chapter === L.chapter);
@@ -126,11 +141,11 @@ function renderLesson(id: number): void {
           (inChapter.every((l) => store.done[l.slug]) ? '<div class="card stack safe"><h3>' + t('Hoofdstuk ') + chapter.title + t(' is klaar') + '</h3><p>' + t('Je hebt alle ') + inChapter.length + t(' lessen van dit hoofdstuk gedaan. Bij ') + '<a href="#voortgang">' + t('Mijn voortgang') + '</a>' + t(' zie je wat je al kunt.') + '</p></div>' : '') +
           '<a class="btn" href="#oefenen-' + L.id + '">' + t('Oefen deze les in drie vragen') + '</a>' +
           '<div class="card stack"><h3>' + t('Uitdaging') + '</h3><p>' + L.challenge + '</p>' + (L.slug === 'de-rekenmachine' ? '<details><summary>' + t('Controleer je antwoord') + '</summary><p>' + t('15 + 15 = 30. De lampjes 16, 8, 4 en 2 branden. Het lampje van 1 is uit. Met alle vijf aan zou je 31 lezen.') + '</p></details>' : '') + '</div>' +
-          '<div class="card"><h3>' + t('Hoe werkt dit echt?') + '</h3>' + lvl(1) + '</div>' +
-          (lvl(2) ? '<div class="card"><h3>' + t('Voor de echte bouwer') + '</h3>' + lvl(2) + '</div>' : '') +
-          (L.parts.length ? '<div class="card"><h3>' + t('Dit heb je nodig') + '</h3><ul class="need">' + L.parts.map(([p, n]) => partRow(p, n)).join('') + '</ul><p class="note">' + t('Richtprijzen, bekeken op ') + C.checked + '.</p><div class="row" style="margin-top:10px"><button class="btn" type="button" data-order>' + t('Zet op mijn bestellijst') + '</button></div></div>' : '') +
+          '<details class="card fold"><summary>' + t('Hoe werkt dit echt?') + '</summary>' + lvl(1) + '</details>' +
+          (lvl(2) ? '<details class="card fold"><summary>' + t('Voor de echte bouwer') + '</summary>' + lvl(2) + '</details>' : '') +
+          (L.parts.length ? '<details class="card fold"><summary>' + t('Dit heb je nodig') + '</summary><ul class="need">' + L.parts.map(([p, n]) => partRow(p, n)).join('') + '</ul><p class="note">' + t('Richtprijzen, bekeken op ') + C.checked + '.</p><div class="row" style="margin-top:10px"><button class="btn" type="button" data-order>' + t('Zet op mijn bestellijst') + '</button></div></details>' : '') +
           (projects.some(p => p.lessons.at(-1) === L.slug) ? '<a class="btn" href="#werktafel-' + projects.find(p => p.lessons.at(-1) === L.slug)!.key + '-1">' + t('Test je bouwwerk met vier proeven') + '</a>' : '') +
-          '<div class="card stack"><h3>' + t('Voor de begeleider') + '</h3><p>' + L.coach + '</p></div>' +
+          '<details class="card fold"><summary>' + t('Voor de begeleider') + '</summary><p>' + L.coach + '</p></details>' +
           '<div class="row">' + (next ? '<a class="btn primary" href="#les-' + next.id + '">' + t('Volgende les: ') + next.title + '</a>' : '<a class="btn primary" href="#leren">' + t('Terug naar het leerpad') + '</a>') + '</div>';
       }
     }
@@ -154,12 +169,13 @@ function renderLesson(id: number): void {
     lastMode = phase;
   }
   let lastMode: Phase | null = null;
-  const go = (d: number) => { ph = Math.max(0, Math.min(phases.length - 1, ph + d)); helpAt = -1; helpFix = false; if (phases[ph] === 'bouw' && d > 0) step = 0; render(); window.scrollTo(0, 0); };
+  const go = (d: number) => { window.speechSynthesis?.cancel(); ph = Math.max(0, Math.min(phases.length - 1, ph + d)); helpAt = -1; helpFix = false; if (phases[ph] === 'bouw' && d > 0) step = 0; render(); window.scrollTo(0, 0); };
 
   view.onclick = (e) => {
     const b = (e.target as HTMLElement).closest<HTMLElement>('button');
     if (!b || b.dataset.term || b.dataset.bit || b.dataset.c || b.closest('#computer')) return;
     const d = b.dataset;
+    if ('speak' in d) { b.setAttribute('aria-pressed', String(readAloud(card, lang))); return; }
     if (d.go) go(+d.go);
     else if (d.view && stage) { if (d.view === 'top') stage.viewTop(); else stage.viewAll(); }
     else if (d.in) { setState({ ...st, [d.in]: !st[d.in] }); render(d.in); }

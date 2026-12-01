@@ -279,3 +279,78 @@ textarea.search[id^="tn-"], #otext, #treport { font: inherit; word-break: normal
 .earned .medal { background:#ffe5a0; filter:none; box-shadow:inset 0 0 0 2px #bf8d27; }
 .award-note { padding:.85rem; border:2px solid #bc8920; border-radius:.8rem; }
 .award-note span span { display:inline; }
+/* ---------- Lessen: eerst het plaatje, dan een paar woorden ---------- */
+.facts { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 6px; }
+.facts li { background: var(--surface); border: 1px solid var(--line); border-radius: 99px; padding: 6px 12px; font-size: 14px; font-weight: 700; color: var(--muted); }
+.fold > summary { font: 600 17px var(--display); cursor: pointer; list-style-position: inside; }
+.fold[open] > summary { margin-bottom: 10px; }
+p.key { font-size: 19px; line-height: 1.5; }
+.speak { margin-left: auto; margin-right: 10px; display: inline-flex; align-items: center; gap: 6px; min-height: 40px; padding: 0 12px; border-radius: 99px; border: 1px solid var(--line); background: var(--surface); color: var(--brand); font: 700 14px var(--body); }
+.speak svg { width: 20px; height: 20px; }
+.speak[aria-pressed="true"] { background: var(--brand); color: var(--brand-ink); border-color: var(--brand); }
+.lesbar { align-items: center; }
+
+/* De stroomweg als rondje */
+.loop { margin: 0; display: flex; flex-direction: column; gap: 6px; }
+.loop-box { position: relative; padding: 0 2px; }
+.loop-track { position: absolute; inset: 0; width: 100%; height: 100%; }
+.loop-track .track { fill: none; stroke: var(--line); stroke-width: 6; vector-effect: non-scaling-stroke; }
+.loop-track .flow { fill: none; stroke: var(--hl); stroke-width: 3; stroke-dasharray: 6 14; vector-effect: non-scaling-stroke; animation: stroom 1.4s linear infinite; }
+@keyframes stroom { to { stroke-dashoffset: -40; } }
+@media (prefers-reduced-motion: reduce) { .loop-track .flow { animation: none; } }
+.loop-stops { position: relative; list-style: none; margin: 0; padding: 0 0 46px; display: flex; justify-content: space-around; align-items: flex-start; gap: 2px; }
+.loop-stops li { display: flex; flex-direction: column; align-items: center; gap: 2px; background: var(--bg); border-radius: 12px; padding: 4px 2px; min-width: 0; flex: 1 1 0; }
+.loop-stops .art { width: 48px; height: 36px; }
+.loop-stops small { font-size: 12px; font-weight: 700; color: var(--muted); text-align: center; line-height: 1.15; }
+.loop-stops .end span { width: 34px; height: 34px; border-radius: 50%; display: grid; place-items: center; font: 800 22px var(--display); color: #fff; margin-top: 1px; }
+.loop-stops .plus span { background: var(--plus); }
+.loop-stops .min span { background: var(--min); }
+.loop figcaption, .io figcaption { font-size: 14px; color: var(--muted); }
+.io figcaption { font: 600 15px var(--display); color: var(--ink); }
+
+/* Wat er gebeurt bij elke stand */
+.io { margin: 0; display: flex; flex-direction: column; gap: 8px; background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 12px; }
+.io ul { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 6px; }
+.io li { display: flex; align-items: center; gap: 8px; padding: 6px 8px; border-radius: 10px; background: var(--bg); }
+.io-in, .io-out { display: flex; gap: 8px; align-items: center; }
+.io-in { flex: 1; }
+.io-cell { display: flex; flex-direction: column; align-items: center; gap: 2px; min-width: 56px; }
+.io-cell small { font-size: 12px; color: var(--muted); text-align: center; line-height: 1.15; }
+.io-cell small b { color: var(--ink); display: block; }
+.io-arrow { font: 700 20px var(--display); color: var(--muted); }
+.btn-ico, .sw-ico { width: 36px; height: 36px; color: var(--hl); }
+.io-lamp { width: 28px; height: 28px; border-radius: 50%; border: 2px solid var(--line); background: var(--surface); }
+.io-lamp.on { background: var(--c); border-color: var(--c); box-shadow: 0 0 12px var(--c); }
+
+/* Pak deze onderdelen */
+.grab { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; padding: 8px; border-radius: 12px; background: var(--bg); margin-bottom: 8px; }
+.grab-title { font: 700 13px var(--body); text-transform: uppercase; letter-spacing: 0.06em; color: var(--hl); }
+.grab-item { display: flex; flex-direction: column; align-items: center; gap: 2px; }
+.grab-item .art { width: 56px; height: 42px; }
+.grab-item small { font-size: 12px; font-weight: 700; color: var(--muted); }
+
+/* Kaartjes: het gewone woord, tik voor het echte */
+.flips { display: grid; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: 8px; }
+.flip { background: var(--surface); border: 1.5px solid var(--brand); border-radius: 14px; padding: 10px 12px; }
+.flip > summary { list-style: none; display: flex; justify-content: space-between; align-items: center; gap: 6px; cursor: pointer; font-weight: 700; min-height: 32px; }
+.flip > summary::-webkit-details-marker { display: none; }
+.flip > summary b { width: 28px; height: 28px; border-radius: 50%; display: grid; place-items: center; background: var(--brand); color: var(--brand-ink); flex: none; }
+.flip[open] { grid-column: 1 / -1; background: var(--hl-soft); border-color: var(--hl); }
+.flip[open] > summary b { background: var(--hl); }
+.flip strong { display: block; font: 700 18px var(--display); margin: 4px 0; }
+.flip span { font-size: 15px; }
+.idea { list-style: none; counter-reset: idea; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 8px; }
+.idea li { counter-increment: idea; display: grid; grid-template-columns: 28px 1fr; gap: 10px; align-items: start; }
+.idea li::before { content: counter(idea); width: 28px; height: 28px; border-radius: 50%; display: grid; place-items: center; background: var(--hl-soft); color: var(--ink); font: 700 14px var(--display); }
+.io-n { width: 24px; height: 24px; border-radius: 50%; display: grid; place-items: center; background: var(--hl-soft); font: 700 13px var(--display); flex: none; }
+.io.story li + li { position: relative; }
+.hero-parts { justify-content: center; }
+.mini-board { margin: 0; display: flex; flex-direction: column; gap: 6px; }
+.mini-board svg { width: 100%; max-width: 360px; align-self: center; }
+.mini-board .bg { fill: #eeeae0; } .mini-board .gap { fill: #d5cebf; } .mini-board circle { fill: #3a3f46; } .mini-board circle.on { fill: var(--hl); } .mini-board .strip { fill: var(--hl-soft); }
+.mini-board figcaption { font-size: 14px; color: var(--muted); }
+.chain { margin: 0; display: flex; flex-direction: column; gap: 6px; }
+.chain ol { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+.chain li { background: var(--surface); border: 1.5px solid var(--brand); border-radius: 10px; padding: 8px 10px; font-weight: 700; font-size: 14px; }
+.chain li.arr { border: 0; background: none; padding: 0; color: var(--muted); }
+.chain figcaption { font-size: 14px; color: var(--muted); }
