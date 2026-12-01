@@ -145,7 +145,7 @@ export const theory: TheoryPart[] = [
         ],
       },
       {
-        slug: 'of', title: 'OF', sub: 'Eén is genoeg', icon: 'or', game: 'poortpuzzel', lesson: 'het-rustlampje',
+        slug: 'of', title: 'OF', sub: 'Eén is genoeg', icon: 'or', game: 'poortpuzzel', lesson: 'de-deurbel',
         cards: [
           { h: 'Twee knoppen naast elkaar', p: 'De stroom heeft nu twee wegen. Eén dichte knop is genoeg.', w: { t: 'parallel' }, goal: 'Laat het lampje branden met maar één knop.' },
           { h: 'De OF-poort', p: 'De OF-poort (OR) geeft 1 als A of B 1 is, of allebei. Alleen 0 en 0 geeft 0.', w: { t: 'gate', g: 'OR' } },

@@ -8,6 +8,7 @@ export const TERM_WORDS: Record<string, { nl: string[]; en: string[] }> = {
   nand: { nl: ['NAND-poort', 'NEN-poort', 'NAND', 'NEN'], en: ['NAND gate', 'NAND'] },
   xor: { nl: ['XOR-poort', 'XOR'], en: ['XOR gate', 'XOR'] },
   and: { nl: ['AND-poort', 'EN-poort', 'AND'], en: ['AND gate', 'AND'] },
+  or: { nl: ['OR-poort', 'OF-poort', 'OR', 'OF'], en: ['OR gate', 'OR'] },
   not: { nl: ['NOT-poort', 'NIET-poort', 'NOT'], en: ['NOT gate', 'NOT'] },
   poort: { nl: ['logische poort', 'poortwachter', 'poortwachters'], en: ['logic gate', 'gatekeeper', 'gatekeepers'] },
   transistor: { nl: ['transistor', 'transistors', 'stroomdeurtje', 'stroomdeurtjes'], en: ['transistor', 'transistors', 'valve', 'valves'] },
@@ -41,7 +42,7 @@ export const TERM_WORDS: Record<string, { nl: string[]; en: string[] }> = {
 
 /** Waar je bij Leren meer leest over een begrip. */
 export const TERM_MODULE: Record<string, string> = {
-  nor: 'meer-poorten', nand: 'meer-poorten', xor: 'meer-poorten', and: 'en', not: 'niet', poort: 'en',
+  nor: 'meer-poorten', nand: 'meer-poorten', xor: 'meer-poorten', and: 'en', or: 'of', not: 'niet', poort: 'en',
   transistor: 'de-transistor', basis: 'de-transistor', collector: 'de-transistor', emitter: 'de-transistor',
   halfgeleider: 'geleiders', silicium: 'geleiders', elektron: 'stroom-en-spanning', spanning: 'stroom-en-spanning', stroom: 'stroom-en-spanning', weerstand: 'stroom-en-spanning', kring: 'stroom-en-spanning',
   diode: 'diode-en-led', anode: 'diode-en-led', kathode: 'diode-en-led', led: 'diode-en-led',

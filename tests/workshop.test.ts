@@ -5,7 +5,8 @@ import { orderList } from '../src/order';
 
 describe('de fysieke bouwroute', () => {
   it('bewaart oude adressen en voegt beide optelproeven in vóór de rekenmachine', () => {
-    expect(nl.lessons.map((l) => l.id).slice(10, 14)).toEqual([11, 18, 19, 12]);
+    /* Na geheime slot volgen deurbel (27) en alleen-de-voordeur (28); daarna traplamp. Optelproeven blijven vóór de rekenmachine. */
+    expect(nl.lessons.map((l) => l.id).slice(12, 16)).toEqual([11, 18, 19, 12]);
     /* Jouw eerste programma komt na De computer op je scherm, en vóór de extra route Eigen chips. */
     const ids = nl.lessons.map((l) => l.id);
     expect(ids.indexOf(20)).toBe(ids.indexOf(23) + 1);

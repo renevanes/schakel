@@ -13,6 +13,8 @@ export const realWorld: Record<string, RealWorld> = {
   'het-nachtlampje': { icon: 'streetlamp', nl: 'Lantaarnpalen gaan zo vanzelf aan als het donker wordt.', en: 'Streetlights switch on by themselves like this when it gets dark.' },
   'het-alarm': { icon: 'house', nl: 'Een inbraakalarm let zo op alle deuren en ramen tegelijk.', en: 'A burglar alarm watches all doors and windows at once like this.' },
   'het-geheime-slot': { icon: 'safe', nl: 'Een bankkluis die twee sleutels tegelijk nodig heeft, werkt zo.', en: 'A bank vault that needs two keys at once works like this.' },
+  'de-deurbel': { icon: 'doorbell', nl: 'Een deurbel met knop voor én achter werkt precies zo.', en: 'A doorbell with a front and back button works exactly like this.' },
+  'alleen-de-voordeur': { icon: 'safe', nl: 'Een deur die alleen open mag met de goede sleutel, werkt zo.', en: 'A door that opens only with the right key works like this.' },
   'de-traplamp': { icon: 'stairs', nl: 'Thuis aan de trap: boven en beneden een schakelaar voor dezelfde lamp.', en: 'At home on the stairs: a switch upstairs and downstairs for one lamp.' },
   'geheimtaal-van-lampjes': { icon: 'qr', nl: 'Een QR-code is ook lampjestaal: zwart is 1, wit is 0.', en: 'A QR code is light language too: black is 1, white is 0.' },
   'optellen-met-lampjes': { icon: 'calculator', nl: 'Diep in elke rekenmachine telt zo’n schakeling twee bits op.', en: 'Deep inside every calculator a circuit like this adds two bits.' },
@@ -30,5 +32,6 @@ export const realWorld: Record<string, RealWorld> = {
   'eerste-programma': { icon: 'washer', nl: 'Een wasmachine volgt zo een programma: stap voor stap, steeds dezelfde volgorde.', en: 'A washing machine follows a program like this: step by step, always in order.' },
   'de-omkeerder': { icon: 'fridge', nl: 'Het koelkastlampje werkt omgekeerd: deur dicht drukt het knopje in, lamp uit.', en: 'The fridge light works the other way round: door shut presses the button, light off.' },
   'het-rustlampje': { icon: 'stop', nl: 'Een machine draait alleen als niemand op een noodknop drukt.', en: 'A machine only runs when nobody presses an emergency stop.' },
+  'het-of-lampje': { icon: 'doorbell', nl: 'Dezelfde deurbel, maar nu met stroomdeurtjes in plaats van alleen knoppen.', en: 'The same doorbell, but now with valves instead of buttons alone.' },
   'het-slot-zonder-chip': { icon: 'chip', nl: 'In elk zwart blokje zitten zulke poorten, alleen piepklein.', en: 'Every black block is full of gates like this, only tiny.' },
 };

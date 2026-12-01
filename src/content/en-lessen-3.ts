@@ -107,7 +107,7 @@ export const lessons3: Record<string, LessonText> = {
     deeper: [
       ['Why can it only go up to 15?', 'The register has four boxes. After 15 it rolls over to 0, just like the counter. A real computer has registers of 64 boxes.'],
       ['Instructions are numbers too', 'In a real computer the instructions are stored as numbers in the memory. Add might be 0001 and go back 0011. The computer reads the number and knows what to do.'],
-      ['Can you really build this computer?', 'Yes. It consists of the ticker, the counter, Plus and minus, the register and the digit display. You make the memory for the instructions with switches. Together that fits on two breadboards. That building lesson is still to come.'],
+      ['Can you really build this computer?', 'Yes. In Your first program you put the ticker, the counter, Plus and minus, the register, the digit display and the switches for the instructions on one large board of at least sixty rows.'],
     ],
   },
   'de-omkeerder': {
@@ -179,12 +179,48 @@ export const lessons3: Record<string, LessonText> = {
       ['You can build anything with NOR too', 'Just like with NAND, you can make every other gate with nothing but NOR gates. The computer of the first moon landing was built entirely from NOR gates.'],
     ],
   },
+  'het-of-lampje': {
+    title: 'The OR light', tech: 'An OR gate from separate valves',
+    goal: 'Build the doorbell again, but now with two valves side by side.',
+    tryText: 'Just like with the doorbell, the light glows when you press A or B. There is no button in the light circuit: the valves do the work.',
+    snap: 'Two valves side by side: one open valve is enough for a path through the light to minus. That is OR. In the quiet light they also sat side by side, but the light hung differently: then it glowed when nobody pressed (NOR).',
+    challenge: 'Put the inverter from The inverter after this light. What gate do you get then?',
+    coach: 'Put The doorbell and The quiet light next to it. Ask: when does the light glow in each of the three? Have them say the difference in one sentence.',
+    intro: {
+      what: 'You build the doorbell again, but now with valves. The buttons only control; the valves let the bell current through.',
+      happens: 'Press A, B or both and the light glows. Do nothing and it stays off.',
+      plan: ['Two valves side by side.', 'Join the collectors and take the emitters to minus.', 'The light from plus to the collectors.', 'Two buttons that each work a valve. Then the power supply.'],
+      learn: 'Valves side by side make an OR: one open valve is enough.',
+    },
+    predict: { q: 'How many valves must be open to make the light glow?', opts: ['One is enough', 'Both', 'Neither'], why: 'The valves sit side by side. One open valve already gives the current a path through the light to minus.' },
+    steps: [
+      ['Two [[valves|transistor|transistors]] side by side: the first in <b>c9, c10, c11</b>, the second in <b>h9, h10, h11</b>. Both with the flat side to the left.', 'Two valves (transistors) side by side. Either one can turn the light on.', 'With one valve the light only watches one button.'],
+      ['At the bottom, connect the two <b>plus rows</b> and the two <b>minus rows</b>. Wires from <b>a11</b> to the <b>minus row</b> on the left and from <b>j11</b> to the <b>minus row</b> on the right. A wire across the gap from <b>d9</b> to <b>g9</b>.', 'The wire across the gap joins the collectors. The emitters go to minus. That way the current has two paths through a valve.', 'Without the wire across the gap the second valve does nothing.'],
+      ['[[1k brake|r1k]] from the <b>plus row</b> to <b>a7</b>. The light goes with the long leg in <b>b7</b> and the short one in <b>b9</b>.', 'The light (LED) hangs between plus (through the brake) and the collectors. Open a valve and the loop is closed.', 'Without a brake the light gets too much current.'],
+      ['Button A in <b>e2, f2, e4, f4</b>. A wire from the <b>plus row</b> to <b>a2</b>. [[10k brake|r10k]] from <b>b4</b> to <b>b10</b>.', 'Button A works the left valve through a big brake (resistor).', 'Without this brake the valve gets too much control current.'],
+      ['Button B in <b>e13, f13, e15, f15</b>. A wire from the <b>plus row</b> on the right to <b>j13</b>. [[10k brake|r10k]] from <b>i15</b> to <b>i10</b>.', 'Button B works the right valve, also through a big brake.', 'Without button B it is an ordinary switch with one valve.'],
+      POWER,
+    ],
+    inputs: { A: ['Button A'], B: ['Button B'] },
+    say: (s) => (s.A || s.B ? 'Someone is pressing: a valve is open and the light glows.' : 'Nobody is pressing: both valves closed, light off.'),
+    help: [
+      ['Does the flat side of both valves point to the left?', 'Turn around the valve that is the wrong way.'],
+      ['Is there a wire across the gap from d9 to g9, and do the short legs of the light sit on row 9?', 'The light must reach the collectors. Without the wire across the gap, button B does nothing.'],
+      ['Are there wires from a11 and j11 to minus, and are the minus rows connected at the bottom?', 'Without a path to minus an open valve cannot pass the current. The light then stays off.'],
+      HELP_POWER,
+    ],
+    deeper: [
+      ['OR and NOR', 'Put an inverter after this OR light and you get NOR: on only when nobody presses. That is exactly the quiet light, but in two steps.'],
+      ['Compare with the doorbell', 'In the doorbell the buttons did the work themselves. Here the buttons open a valve, and that valve lets the bell current through. That is also how it works in a chip.'],
+      ['Why 1 kΩ and 10 kΩ?', 'The 1 kΩ protects the light. The 10 kΩ into the base lets enough control current through to open the valve, without breaking it.'],
+    ],
+  },
   'het-slot-zonder-chip': {
     title: 'The lock without a chip', tech: 'An AND gate from separate valves',
     goal: 'Build the secret lock again, but now with your own valves instead of a block.',
     tryText: 'Just like with the secret lock, the light only comes on when you press both buttons. But there is no block inside: only valves.',
     snap: 'On the right, a NAND says no when both buttons are pressed. On the left, an inverter flips that. Together that is AND: yes when both say yes. Exactly what is inside the 74HC08.',
-    challenge: 'Can you make an OR gate with the same parts: light on when at least one button is pressed?',
+    challenge: 'Now build The OR light: the same two buttons, but the light glows when at least one button is pressed.',
     coach: 'Put the secret lock from chapter 2 next to it, if you still have it. Compare: what does the block do, and what do your three valves do?',
     intro: {
       what: 'You build the secret lock from chapter 2 again, but without a block. That way you see with your own eyes what is inside a block like that.',

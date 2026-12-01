@@ -69,6 +69,7 @@ const glossary: Record<string, Term> = {
   poort: { t: 'Logische poort', kid: 'poortwachter', s: 'Een schakeling die een ja-of-nee-vraag beantwoordt.', x: 'Een poort heeft ingangen en een uitgang die 0 of 1 zijn. Alle rekenwerk in een computer is opgebouwd uit poorten.' },
   nand: { t: 'NAND-poort', s: 'Zegt ja, behalve als beide ingangen ja zeggen.', x: 'NOT-AND. De uitgang is 0 alleen als alle ingangen 1 zijn. Met alleen NAND-poorten kun je elke andere poort maken.' },
   and: { t: 'AND-poort', kid: 'EN-poort', s: 'Zegt alleen ja als beide ingangen ja zeggen.', x: 'De uitgang is 1 alleen als alle ingangen 1 zijn. In een chip is het een NAND met een omkeerder erachter.' },
+  or: { t: 'OR-poort', kid: 'OF-poort', s: 'Zegt ja als minstens één ingang ja zegt.', x: 'Inclusive OR. De uitgang is 0 alleen als alle ingangen 0 zijn. Met twee knoppen naast elkaar bouw je er een zonder chip.' },
   xor: { t: 'XOR-poort', s: 'Zegt ja als precies één van de twee ingangen ja zegt.', x: 'Exclusive OR. De uitgang is 1 als de ingangen verschillen. Bij optellen geeft XOR het cijfer van de som.' },
   chip: {inline: 'chip',  t: 'Chip', kid: 'zwart blokje', s: 'Een blokje met pootjes. Erin zitten heel veel piepkleine stroomdeurtjes.', x: 'Officieel: geïntegreerde schakeling (IC). De 74HC-serie bevat kant-en-klare poorten en werkt op 2 tot 6 V.' },
   pin: {inline: 'pin',  t: 'Pin', kid: 'pootje', s: 'Elk pootje van een blokje heeft een nummer en een taak.', x: 'Tel vanaf de inkeping: pin 1 zit linksboven, daarna tegen de klok in. De hoogste pin zit dus rechtsboven, tegenover pin 1.' },
@@ -764,7 +765,7 @@ const raw: RawLesson[] = [
     deeper: [
       { level: 1, h: 'Waarom kan hij maar tot 15?', p: 'Het register heeft vier vakjes. Na 15 loopt het rond naar 0, net als de teller. Een echte computer heeft registers van 64 vakjes.' },
       { level: 1, h: 'Opdrachten zijn ook getallen', p: 'In een echte computer staan de opdrachten als getallen in het geheugen. Tel op is bijvoorbeeld 0001 en ga terug 0011. De computer leest het getal en weet wat hij moet doen.' },
-      { level: 2, h: 'Kun je deze computer echt bouwen?', p: 'Ja. Hij bestaat uit de tikker, de teller, Plus en min, het register en het cijferschermpje. Het geheugen voor de opdrachten maak je met schakelaars. Samen past dat op twee prikborden. Die bouwles komt nog.' },
+      { level: 2, h: 'Kun je deze computer echt bouwen?', p: 'Ja. In Jouw eerste programma steek je vier programmadraadjes op een bord van 60 rijen: laden, optellen, tonen en stop. Dat is een vast programma. Op dit scherm kun je zelf kiezen welke opdrachten erin staan.' },
     ],
     challenge: 'Schrijf een programma dat aftelt van 9 naar 0 en dan stopt.',
     coach: 'Laat je kind eerst op papier voorspellen wat het programma doet, en het dan uitvoeren. Het verschil tussen het plan en wat de computer doet is precies hoe programmeurs fouten vinden.',
@@ -867,11 +868,121 @@ const raw: RawLesson[] = [
       { level: 1, h: 'Waarom dan toch een blokje?', p: 'Voor dit ene slot had je drie stroomdeurtjes en vijf stroomremmen nodig. In een blokje 74HC08 zitten vier zulke poorten, op een plekje kleiner dan je nagel.' },
       { level: 2, h: 'Hoeveel stroomdeurtjes zitten er in een telefoon?', p: 'Een chip in een telefoon heeft er meer dan tien miljard. Ze werken net als de jouwe, alleen duizenden keren kleiner en sneller.' },
     ],
-    challenge: 'Kun je met dezelfde onderdelen een OF-poort maken: lampje aan als minstens één knop is ingedrukt?',
+    challenge: 'Bouw nu Het OF-lampje: dezelfde twee knoppen, maar het lampje brandt als minstens één knop is ingedrukt.',
     coach: 'Leg het geheime slot uit hoofdstuk 2 ernaast, als je dat nog hebt. Vergelijk: wat doet het blokje, en wat doen jouw drie stroomdeurtjes?',
     parts: [['bb', 1], ['npn', 3], ['btn', 2], ['led', 1], ['res', 1], ['wire', 1], ['pwr', 1]],
     checks: [{ same: [['L+', 'R+'], ['L-', 'R-'], ['g6', 'f8']], links: [['f4', 'b6', 'res', 10000], ['i14', 'g5', 'res', 10000], ['h18', 'g9', 'res', 10000]] }],
     simulate: true,
+  },
+  {
+    chapter: 2, title: 'De deurbel', tech: 'De OF-poort',
+    goal: 'Maak een bel die rinkelt als je voor óf achter op de knop drukt.',
+    tryText: 'Er zijn twee knoppen: voordeur en achterdeur. Druk op de ene, dan op de andere, dan op allebei. Het lampje is de bel.',
+    predict: { q: 'Je drukt alleen op de achterdeur. Brandt het lampje?', opts: ['Ja', 'Nee', 'Alleen als de voordeur ook open is'], a: 0, why: 'Eén knop is genoeg. De stroom heeft twee wegen; welke je ook dichtzet, het lampje krijgt stroom.', set: { A: false, B: true } },
+    steps: [
+      { text: 'Draadje van de <b>plus-rij</b> naar <b>a2</b>. Zet knop A (voordeur) in <b>e2, f2, e4, f4</b>.', add: [W('L+', 'a2'), BTN(2, 'A')] },
+      { text: 'Draadje van de <b>plus-rij</b> naar <b>a6</b>. Zet knop B (achterdeur) in <b>e6, f6, e8, f8</b>.', add: [W('L+', 'a6'), BTN(6, 'B')] },
+      { text: 'Breng beide knoppen samen: draadje van <b>b4</b> naar <b>a12</b> en van <b>b8</b> naar <b>b12</b>.', add: [W('b4', 'a12', 'yellow'), W('b8', 'b12', 'green')] },
+      { text: '[[Stroomrem van 220|r220]] van <b>c12</b> naar <b>c15</b>. Lampje met de <b>lange poot in d15</b> en de korte in de <b>min-rij</b>.', add: [R('c12', 'c15', 220), LED('d15', 'L-', 'green', 'D1')] },
+      { text: 'Sluit de voeding aan: rood op plus, zwart op min.', add: [PWR('L')] },
+    ],
+    inputs: [{ id: 'A', label: 'Voordeur', kind: 'press' }, { id: 'B', label: 'Achterdeur', kind: 'press' }],
+    logic: (s) => ({ D1: s.A || s.B ? 1 : 0 }),
+    say: (s) => (s.A || s.B ? 'Er wordt gedrukt: de bel gaat.' : 'Niemand drukt: de bel is stil.'),
+    help: [
+      knopHulp,
+      { q: 'Lopen er draadjes van b4 naar a12 en van b8 naar b12?', fix: 'Zonder die draadjes komen de knoppen niet bij het lampje uit. Elke knop heeft zijn eigen weg nodig naar hetzelfde punt.' },
+      { q: 'Zit de stroomrem van 220 tussen c12 en c15, vóór het lampje?', fix: 'Zonder stroomrem krijgt het lampje te veel stroom. Het brandt fel en gaat snel stuk.' },
+      voedingHulp,
+    ],
+    snap: 'De twee knoppen staan naast elkaar. De stroom heeft twee wegen naar het lampje. Eén dichte knop is genoeg. Zo’n vraag — A of B? — heet een OF-poort.',
+    names: ['or', 'poort', 'kring'],
+    deeper: [
+      { level: 1, h: 'Naast elkaar of achter elkaar', p: 'Bij het geheime slot moeten beide knoppen ja zeggen: EN. Hier is één knop genoeg: OF. Het verschil is of de wegen naast of achter elkaar staan.' },
+      { level: 1, h: 'De waarheidstabel', p: 'Niemand: uit. Alleen voor: aan. Alleen achter: aan. Allebei: aan. Drie van de vier standen laten de bel rinkelen.' },
+      { level: 2, h: 'In een chip', p: 'In een blokje 74HC32 zitten vier van deze OF-poorten, gemaakt van piepkleine stroomdeurtjes. Jij bouwde er één met twee knoppen.' },
+    ],
+    challenge: 'Voeg een derde knop toe, bijvoorbeeld de schuur. Hoeveel extra draadjes heb je nodig?',
+    coach: 'Laat je kind alle vier de combinaties proberen en opschrijven. Vergelijk daarna met het geheime slot: waar brandt het lampje wél, en waar niet?',
+    parts: [['bb', 1], ['btn', 2], ['led', 1], ['res', 1], ['wire', 1], ['pwr', 1]],
+    checks: [
+      { same: [['a2', 'L+'], ['a6', 'L+']], diff: [['L+', 'L-'], ['a12', 'L+']] },
+      { p: ['A'], same: [['L+', 'a12']], links: [['a12', 'c15', 'res', 220]] },
+      { p: ['B'], same: [['L+', 'b12']], links: [['a12', 'c15', 'res', 220]] },
+    ],
+    simulate: true,
+  },
+  {
+    chapter: 2, title: 'Alleen de voordeur', tech: 'A en niet B',
+    goal: 'Maak een lampje dat alleen aangaat als je op A drukt, en uitgaat zodra B meedoet.',
+    tryText: 'Knop A mag het lampje aan zetten. Knop B is de rem: zodra je die ook indrukt, gaat het lampje weer uit.',
+    predict: { q: 'Je drukt A en B tegelijk in. Brandt het lampje?', opts: ['Nee', 'Ja', 'Het knippert'], a: 0, why: 'B zet een korte weg om het lampje heen. De stroom neemt die weg en het lampje krijgt niets.', set: { A: true, B: true } },
+    steps: [
+      { text: 'Draadje van de <b>plus-rij</b> naar <b>a2</b>. Zet knop A in <b>e2, f2, e4, f4</b>.', add: [W('L+', 'a2'), BTN(2, 'A')] },
+      { text: '[[Stroomrem van 220|r220]] van <b>b4</b> naar <b>b8</b>. Lampje met de <b>lange poot in a8</b> en de korte in <b>a10</b>. Draadje van <b>b10</b> naar de <b>min-rij</b>.', add: [R('b4', 'b8', 220), LED('a8', 'a10', 'green', 'D1'), W('b10', 'L-')] },
+      { text: 'Zet knop B in <b>e12, f12, e14, f14</b>. Draadje van <b>c8</b> naar <b>a12</b> en van <b>a14</b> naar de <b>min-rij</b>.', add: [BTN(12, 'B'), W('c8', 'a12', 'yellow'), W('a14', 'L-', 'black')] },
+      { text: 'Sluit de voeding aan: rood op plus, zwart op min.', add: [PWR('L')] },
+    ],
+    inputs: [{ id: 'A', label: 'Knop A', kind: 'press' }, { id: 'B', label: 'Knop B', kind: 'press' }],
+    logic: (s) => ({ D1: s.A && !s.B ? 1 : 0 }),
+    say: (s) => (s.A && !s.B ? 'Alleen A: het lampje brandt.' : s.A && s.B ? 'B remt: het lampje is uit.' : 'A is los: het lampje is uit.'),
+    help: [
+      knopHulp,
+      { q: 'Loopt er een draadje van c8 (bij de lange poot van het lampje) naar a12 van knop B?', fix: 'Zonder dit draadje kan B het lampje niet uitzetten. Dan brandt het lampje gewoon als A wordt ingedrukt.' },
+      { q: 'Zit a14 van knop B met een draadje aan de min-rij?', fix: 'B moet een weg naar min maken om het lampje over te slaan. Zonder dat draadje doet B niets.' },
+      voedingHulp,
+    ],
+    snap: 'A zet het rondje dicht, dus het lampje kan branden. B zet er een kortere weg naast, recht naar min. De stroom kiest die weg en slaat het lampje over. Dat is: A én niet B.',
+    names: ['and', 'not', 'kring'],
+    deeper: [
+      { level: 1, h: 'Waar zit dit in?', p: 'Een computer gebruikt dit om iets alleen te doen als een andere voorwaarde juist niet waar is. Bijvoorbeeld: schrijf naar geheugen, maar niet als de schrijfbeveiliging aan staat.' },
+      { level: 2, h: 'Met poorten', p: 'A én niet B is een EN-poort waarvan de tweede ingang eerst door een omkeerder gaat. In een chip gebeurt dat met piepkleine stroomdeurtjes.' },
+    ],
+    challenge: 'Kun je de rollen omdraaien: lampje aan bij alleen B, uit zodra A meedoet?',
+    coach: 'Laat vier standen tekenen: niemand, alleen A, alleen B, allebei. Vraag vóór het testen welke stand het lampje aan moet zetten.',
+    parts: [['bb', 1], ['btn', 2], ['led', 1], ['res', 1], ['wire', 1], ['pwr', 1]],
+    checks: [
+      { same: [['a10', 'L-']], links: [['b4', 'b8', 'res', 220]], diff: [['L+', 'L-']] },
+      { p: ['A'], same: [['L+', 'b4']], diff: [['a8', 'L-']] },
+      { p: ['A', 'B'], same: [['a8', 'L-']] },
+    ],
+    simulate: true,
+  },
+  {
+    chapter: 6, title: 'Het OF-lampje', tech: 'Een OF-poort uit losse stroomdeurtjes',
+    goal: 'Bouw de deurbel opnieuw, maar nu met twee stroomdeurtjes naast elkaar.',
+    tryText: 'Net als bij de deurbel brandt het lampje als je A of B indrukt. Er zit geen knop in het lampcircuit: de stroomdeurtjes doen het werk.',
+    predict: { q: 'Hoeveel stroomdeurtjes moeten openstaan om het lampje te laten branden?', opts: ['Eén is genoeg', 'Allebei', 'Geen van beide'], a: 0, why: 'De deurtjes staan naast elkaar. Eén open deurtje geeft de stroom al een weg door het lampje naar min.', set: { A: true, B: false } },
+    steps: [
+      { text: 'Twee [[stroomdeurtjes|transistor|transistors]] naast elkaar: het eerste in <b>c9, c10, c11</b>, het tweede in <b>h9, h10, h11</b>. Allebei met de platte kant naar links.', add: [NPN('c', 9), NPN('h', 9)] },
+      { text: 'Verbind onderaan de twee <b>plus-rijen</b> en de twee <b>min-rijen</b>. Draadjes van <b>a11</b> naar de <b>min-rij</b> links en van <b>j11</b> naar de <b>min-rij</b> rechts. Een draadje over de gleuf van <b>d9</b> naar <b>g9</b>.', add: [W('L+:30', 'R+:30'), W('L-:29', 'R-:29'), W('a11', 'L-'), W('j11', 'R-'), W('d9', 'g9', 'yellow')] },
+      { text: '[[Stroomrem van 1k|r1k]] van de <b>plus-rij</b> naar <b>a7</b>. Lampje met de lange poot in <b>b7</b> en de korte in <b>b9</b>.', add: [R('L+', 'a7', 1000), LED('b7', 'b9', 'green', 'D1')] },
+      { text: 'Knop A in <b>e2, f2, e4, f4</b>. Draadje van de <b>plus-rij</b> naar <b>a2</b>. [[Stroomrem van 10k|r10k]] van <b>b4</b> naar <b>b10</b>.', add: [BTN(2, 'A'), W('L+', 'a2'), R('b4', 'b10', 10000)] },
+      { text: 'Knop B in <b>e13, f13, e15, f15</b>. Draadje van de <b>plus-rij</b> rechts naar <b>j13</b>. [[Stroomrem van 10k|r10k]] van <b>i15</b> naar <b>i10</b>.', add: [BTN(13, 'B'), W('R+', 'j13'), R('i15', 'i10', 10000)] },
+      { text: 'Sluit de voeding aan: rood op plus, zwart op min.', add: [PWR('L')] },
+    ],
+    inputs: [{ id: 'A', label: 'Knop A', kind: 'press' }, { id: 'B', label: 'Knop B', kind: 'press' }],
+    logic: (s) => ({ D1: s.A || s.B ? 1 : 0 }),
+    say: (s) => (s.A || s.B ? 'Er wordt gedrukt: een deurtje is open en het lampje brandt.' : 'Niemand drukt: beide deurtjes dicht, lampje uit.'),
+    help: [
+      { q: 'Wijst de platte kant van beide stroomdeurtjes naar links?', fix: 'Draai het deurtje dat verkeerd zit om.' },
+      { q: 'Loopt er een draadje over de gleuf van d9 naar g9, en zitten de korte poten van het lampje op rij 9?', fix: 'Het lampje moet op de collectors uitkomen. Zonder het draadje over de gleuf doet knop B niets.' },
+      { q: 'Lopen er draadjes van a11 en j11 naar min, en zijn onderaan de min-rijen verbonden?', fix: 'Zonder weg naar min kan een open deurtje de stroom niet doorlaten. Het lampje blijft dan uit.' },
+      voedingHulp,
+    ],
+    snap: 'Twee deurtjes naast elkaar: één open deurtje is genoeg voor een weg door het lampje naar min. Dat is OF. Bij het rustlampje stonden ze ook naast elkaar, maar het lampje hing anders: toen brandde het juist als niemand drukte (NOR).',
+    names: ['or', 'nor', 'transistor'],
+    deeper: [
+      { level: 1, h: 'OF en NOR', p: 'Zet je een omkeerder achter dit OF-lampje, dan krijg je NOR: aan alleen als niemand drukt. Dat is precies het rustlampje, maar dan in twee stappen.' },
+      { level: 1, h: 'Vergelijk met de deurbel', p: 'Bij de deurbel deden de knoppen het werk zelf. Hier openen de knoppen een stroomdeurtje, en dat deurtje laat de belstroom door. Zo werkt het ook in een chip.' },
+      { level: 2, h: 'Waarom 1 kΩ en 10 kΩ?', p: 'De 1 kΩ beschermt het lampje. De 10 kΩ voor de basis laat genoeg stuurstroom door om het deurtje te openen, zonder het stuk te maken.' },
+    ],
+    challenge: 'Zet de omkeerder uit De omkeerder achter dit lampje. Welke poort heb je dan?',
+    coach: 'Leg De deurbel en Het rustlampje ernaast. Vraag: wanneer brandt het lampje bij elk van de drie? Laat het verschil in één zin zeggen.',
+    parts: [['bb', 1], ['npn', 2], ['btn', 2], ['led', 1], ['res', 1], ['wire', 1], ['pwr', 1]],
+    checks: [{ same: [['c9', 'h9'], ['L+', 'R+'], ['L-', 'R-']], links: [['b4', 'c10', 'res', 10000], ['i15', 'h10', 'res', 10000]] }],
+    simulate: true,
+    own: true,
   },
 ];
 
@@ -879,7 +990,10 @@ const raw: RawLesson[] = [
  * De lessen zijn genummerd in de volgorde waarin ze hier staan. Lessen die later zijn toegevoegd krijgen een eigen
  * nummer, zodat de adressen (#les-N) van bestaande lessen gelijk blijven.
  */
-const NEW_IDS: Record<string, number> = { 'cijfers-op-een-schermpje': 21, 'de-teller': 22, 'de-computer-op-je-scherm': 23, 'de-omkeerder': 24, 'het-rustlampje': 25, 'het-slot-zonder-chip': 26 };
+const NEW_IDS: Record<string, number> = {
+  'cijfers-op-een-schermpje': 21, 'de-teller': 22, 'de-computer-op-je-scherm': 23, 'de-omkeerder': 24, 'het-rustlampje': 25, 'het-slot-zonder-chip': 26,
+  'de-deurbel': 27, 'alleen-de-voordeur': 28, 'het-of-lampje': 29,
+};
 let counted = 0;
 const lessons: Lesson[] = raw.map((l) => {
   const u = uitleg[l.title];
@@ -893,6 +1007,16 @@ const lessons: Lesson[] = raw.map((l) => {
 lessons.splice(lessons.findIndex((l) => l.slug === 'de-rekenmachine'), 0, workshop(18, 0), workshop(19, 0));
 lessons.splice(lessons.findIndex((l) => l.slug === 'de-computer-op-je-scherm') + 1, 0, workshop(20, 0));
 
+/** Nieuwe lessen staan onderaan in raw (vaste nummers via NEW_IDS); hier komen ze op hun plek in het leerpad. */
+const placeAfter = (slug: string, after: string) => {
+  const i = lessons.findIndex((l) => l.slug === slug);
+  const [lesson] = lessons.splice(i, 1);
+  lessons.splice(lessons.findIndex((l) => l.slug === after) + 1, 0, lesson);
+};
+placeAfter('de-deurbel', 'het-geheime-slot');
+placeAfter('alleen-de-voordeur', 'de-deurbel');
+placeAfter('het-of-lampje', 'het-rustlampje');
+
 export const nl: Content = {
   checked: '30 november 2026',
   parts,
@@ -900,7 +1024,7 @@ export const nl: Content = {
   chapters: [
     { id: 0, title: 'Voor je begint', sub: 'Leer je spullen en het prikbord kennen', icon: 'box' },
     { id: 1, title: 'Licht', sub: 'Lampjes, knoppen en stroom die zelf schakelt', icon: 'lamp' },
-    { id: 2, title: 'Slimme schakelingen', sub: 'Schakelingen die een vraag beantwoorden', icon: 'lock' },
+    { id: 2, title: 'Slimme schakelingen', sub: 'EN, OF, XOR en schakelingen die een vraag beantwoorden', icon: 'lock' },
     { id: 3, title: 'Rekenmachine', sub: 'Tellen en optellen met lampjes', icon: 'calc' },
     { id: 4, title: 'Geheugen', sub: 'Lampjes die onthouden en een tikker die vanzelf loopt', icon: 'memory' },
     { id: 5, title: 'Computer', sub: 'Een teller, een register, aftrekken en je eigen programma', icon: 'computer' },

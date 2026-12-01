@@ -151,6 +151,35 @@ export const uitleg: Record<string, Uitleg> = {
       VOEDING,
     ],
   },
+  'De deurbel': {
+    intro: {
+      what: 'Je maakt een bel met twee knoppen: één voor en één achter. Welke je ook indrukt, de bel gaat. Zo zit een deurbel met twee drukknoppen in huis in elkaar.',
+      happens: 'Druk je op de voordeur, de achterdeur of allebei, dan brandt het groene lampje. Alleen als je niets doet, blijft het uit.',
+      plan: ['Twee knoppen, elk vanaf plus.', 'De uitgangen samenbrengen.', 'Eén stroomrem en één lampje.', 'De voeding als laatste.'],
+      learn: 'Als wegen naast elkaar staan, is één dichte weg genoeg. Dat heet OF.',
+    },
+    steps: [
+      ['Knop A (schakelaar) is de voordeur. Het draadje brengt plus naar de knop.', 'Zonder dit draadje krijgt de voordeur nooit stroom.'],
+      ['Knop B is de achterdeur, met een eigen draadje vanaf plus.', 'Zonder deze knop heb je maar één plek om te bellen.'],
+      ['Beide knoppen komen uit op hetzelfde punt. Zo heeft de stroom twee wegen.', 'Zonder deze draadjes komt de stroom van de knoppen nooit bij het lampje.'],
+      ['De stroomrem (weerstand) en het lampje (LED) laten zien of ergens een knop is ingedrukt.', 'Zonder stroomrem gaat het lampje stuk. Zonder lampje hoor je de bel niet.'],
+      VOEDING,
+    ],
+  },
+  'Alleen de voordeur': {
+    intro: {
+      what: 'Je maakt een lampje dat alleen mag branden bij knop A. Knop B is een rem: die zet het lampje uit, ook als A nog wordt ingedrukt.',
+      happens: 'Druk je alleen A in, dan brandt het lampje. Druk je A en B tegelijk, dan gaat het uit. Alleen B doet niets.',
+      plan: ['Eerst het rondje van knop A met lampje.', 'Dan knop B als korte weg om het lampje heen.', 'De voeding als laatste.'],
+      learn: 'Je kunt een voorwaarde omkeren: branden mag, behalve als B ook ja zegt.',
+    },
+    steps: [
+      ['Knop A (schakelaar) mag het rondje dichtzetten. Het draadje brengt plus naar de knop.', 'Zonder A kan het lampje nooit branden.'],
+      ['De stroomrem (weerstand) en het lampje (LED) vormen het zichtbare deel van het rondje, terug naar min.', 'Zonder stroomrem gaat het lampje stuk. Zonder weg naar min blijft het uit.'],
+      ['Knop B (schakelaar) zet een kortere weg van de lange poot van het lampje naar min. De stroom kiest die weg.', 'Zonder deze knop of draadjes kan niemand het lampje uitzetten terwijl A wordt ingedrukt.'],
+      VOEDING,
+    ],
+  },
   'De traplamp': {
     intro: {
       what: 'Je maakt de schakeling van een traplicht: één lamp die je op twee plekken kunt bedienen. Het idee erachter gebruikt een computer bij optellen, dus je komt het snel weer tegen.',
@@ -381,6 +410,22 @@ export const uitleg: Record<string, Uitleg> = {
       ['Het lampje (LED) met zijn stroomrem (weerstand), naast de deurtjes, net als bij de omkeerder.', 'Zonder stroomrem krijgt het lampje te veel stroom.'],
       ['Knop A stuurt het linker deurtje, via een grote stroomrem (weerstand).', 'Zonder deze stroomrem krijgt het deurtje te veel stuurstroom.'],
       ['Knop B stuurt het rechter deurtje, ook via een grote stroomrem.', 'Zonder knop B is het een omkeerder met één knop.'],
+      VOEDING,
+    ],
+  },
+  'Het OF-lampje': {
+    intro: {
+      what: 'Je bouwt de deurbel opnieuw, maar nu met stroomdeurtjes. De knoppen sturen alleen; de deurtjes laten de belstroom door.',
+      happens: 'Druk je op A, op B of op allebei, dan brandt het lampje. Doe je niets, dan blijft het uit.',
+      plan: ['Twee stroomdeurtjes naast elkaar.', 'Collectors verbinden en emitters naar min.', 'Het lampje van plus naar de collectors.', 'Twee knoppen die elk een deurtje sturen. Dan de voeding.'],
+      learn: 'Stroomdeurtjes naast elkaar maken een OF: één open deurtje is genoeg.',
+    },
+    steps: [
+      ['Twee stroomdeurtjes (transistors) naast elkaar. Elk kan het lampje aan zetten.', 'Met één deurtje let het lampje maar op één knop.'],
+      ['Het draadje over de gleuf verbindt de collectors. De emitters gaan naar min. Zo heeft de stroom twee wegen door een deurtje.', 'Zonder het draadje over de gleuf doet het tweede deurtje niets.'],
+      ['Het lampje (LED) hangt tussen plus (via de stroomrem) en de collectors. Gaat een deurtje open, dan is het rondje dicht.', 'Zonder stroomrem krijgt het lampje te veel stroom.'],
+      ['Knop A stuurt het linker deurtje via een grote stroomrem (weerstand).', 'Zonder deze stroomrem krijgt het deurtje te veel stuurstroom.'],
+      ['Knop B stuurt het rechter deurtje, ook via een grote stroomrem.', 'Zonder knop B is het een gewone schakelaar met één deurtje.'],
       VOEDING,
     ],
   },

@@ -1,0 +1,1 @@
+Nieuw: Alleen de voordeur. Het lampje brandt bij knop A, en gaat uit zodra knop B meedoet. Zo leer je A én niet B.

@@ -8,6 +8,74 @@ const HELP_BLOCK_10: Pair = ['Does the block have power: a wire to j10 from plus
 const LOOSE_WIRE = 'A switch wire must never dangle loose.';
 
 export const lessons2: Record<string, LessonText> = {
+  'de-deurbel': {
+    title: 'The doorbell', tech: 'The OR gate',
+    goal: 'Make a bell that rings when you press the button at the front or at the back.',
+    tryText: 'There are two buttons: front door and back door. Press one, then the other, then both. The light is the bell.',
+    snap: 'The two buttons sit side by side. The current has two paths to the light. One closed button is enough. A question like that — A or B? — is called an OR gate.',
+    challenge: 'Add a third button, for the shed for example. How many extra wires do you need?',
+    coach: 'Have your child try all four combinations and write them down. Then compare with the secret lock: where does the light glow, and where not?',
+    intro: {
+      what: 'You make a bell with two buttons: one at the front and one at the back. Whichever you press, the bell rings. That is how a doorbell with two push-buttons works at home.',
+      happens: 'Press the front door, the back door or both, and the green light comes on. Only when you do nothing does it stay off.',
+      plan: ['Two buttons, each from plus.', 'Bring the outputs together.', 'One brake and one light.', 'The power supply last.'],
+      learn: 'When paths sit side by side, one closed path is enough. That is called OR.',
+    },
+    predict: { q: 'You only press the back door. Does the light glow?', opts: ['Yes', 'No', 'Only if the front door is open too'], why: 'One button is enough. The current has two paths; whichever you close, the light gets current.' },
+    steps: [
+      ['A wire from the <b>plus row</b> to <b>a2</b>. Put button A (front door) in <b>e2, f2, e4, f4</b>.', 'Button A (switch) is the front door. The wire brings plus to the button.', 'Without this wire the front door never gets current.'],
+      ['A wire from the <b>plus row</b> to <b>a6</b>. Put button B (back door) in <b>e6, f6, e8, f8</b>.', 'Button B is the back door, with its own wire from plus.', 'Without this button you only have one place to ring.'],
+      ['Bring both buttons together: a wire from <b>b4</b> to <b>a12</b> and from <b>b8</b> to <b>b12</b>.', 'Both buttons end at the same point. That way the current has two paths.', 'Without these wires the current from the buttons never reaches the light.'],
+      ['[[220 brake|r220]] from <b>c12</b> to <b>c15</b>. The light goes with the <b>long leg in d15</b> and the short one in the <b>minus row</b>.', 'The brake (resistor) and the light (LED) show whether a button is pressed somewhere.', 'Without a brake the light breaks. Without a light you cannot hear the bell.'],
+      POWER,
+    ],
+    inputs: { A: ['Front door'], B: ['Back door'] },
+    say: (s) => (s.A || s.B ? 'Someone is pressing: the bell rings.' : 'Nobody is pressing: the bell is quiet.'),
+    help: [
+      ['Does the button sit across the center gap, with two legs on the left and two on the right?', 'Pull the button out, give it a quarter turn and press it in again. It only fits properly one way.'],
+      ['Do wires run from b4 to a12 and from b8 to b12?', 'Without those wires the buttons do not reach the light. Each button needs its own path to the same point.'],
+      ['Is the 220 brake between c12 and c15, before the light?', 'Without a brake the light gets too much current. It glows brightly and breaks quickly.'],
+      HELP_POWER,
+    ],
+    deeper: [
+      ['Side by side or in a row', 'With the secret lock both buttons must say yes: AND. Here one button is enough: OR. The difference is whether the paths sit side by side or in a row.'],
+      ['The truth table', 'Nobody: off. Front only: on. Back only: on. Both: on. Three of the four positions make the bell ring.'],
+      ['In a chip', 'A 74HC32 block holds four OR gates like this, made of tiny valves. You built one with two buttons.'],
+    ],
+  },
+  'alleen-de-voordeur': {
+    title: 'Front door only', tech: 'A and not B',
+    goal: 'Make a light that only comes on when you press A, and goes out as soon as B joins in.',
+    tryText: 'Button A may turn the light on. Button B is the brake: as soon as you press that too, the light goes out again.',
+    snap: 'A closes the loop, so the light can glow. B puts a shorter path beside it, straight to minus. The current takes that path and skips the light. That is: A and not B.',
+    challenge: 'Can you swap the roles: light on for B alone, off as soon as A joins in?',
+    coach: 'Have them draw four positions: nobody, only A, only B, both. Ask before testing which position should turn the light on.',
+    intro: {
+      what: 'You make a light that may only glow for button A. Button B is a brake: it turns the light off even while A is still pressed.',
+      happens: 'Press only A and the light glows. Press A and B together and it goes out. B alone does nothing.',
+      plan: ['First the loop of button A with the light.', 'Then button B as a short path around the light.', 'The power supply last.'],
+      learn: 'You can flip a condition: glowing is allowed, except when B also says yes.',
+    },
+    predict: { q: 'You press A and B at the same time. Does the light glow?', opts: ['No', 'Yes', 'It blinks'], why: 'B opens a short path around the light. The current takes that path and the light gets nothing.' },
+    steps: [
+      ['A wire from the <b>plus row</b> to <b>a2</b>. Put button A in <b>e2, f2, e4, f4</b>.', 'Button A (switch) may close the loop. The wire brings plus to the button.', 'Without A the light can never glow.'],
+      ['[[220 brake|r220]] from <b>b4</b> to <b>b8</b>. The light goes with the <b>long leg in a8</b> and the short one in <b>a10</b>. A wire from <b>b10</b> to the <b>minus row</b>.', 'The brake (resistor) and the light (LED) form the visible part of the loop, back to minus.', 'Without a brake the light breaks. Without a path to minus it stays off.'],
+      ['Put button B in <b>e12, f12, e14, f14</b>. A wire from <b>c8</b> to <b>a12</b> and from <b>a14</b> to the <b>minus row</b>.', 'Button B (switch) opens a shorter path from the long leg of the light to minus. The current chooses that path.', 'Without this button or these wires nobody can turn the light off while A is pressed.'],
+      POWER,
+    ],
+    inputs: { A: ['Button A'], B: ['Button B'] },
+    say: (s) => (s.A && !s.B ? 'Only A: the light glows.' : s.A && s.B ? 'B brakes: the light is off.' : 'A is released: the light is off.'),
+    help: [
+      ['Does the button sit across the center gap, with two legs on the left and two on the right?', 'Pull the button out, give it a quarter turn and press it in again. It only fits properly one way.'],
+      ['Is there a wire from c8 (at the long leg of the light) to a12 of button B?', 'Without this wire B cannot turn the light off. Then the light simply glows when A is pressed.'],
+      ['Is a14 of button B connected with a wire to the minus row?', 'B must make a path to minus to skip the light. Without that wire B does nothing.'],
+      HELP_POWER,
+    ],
+    deeper: [
+      ['Where do you find this?', 'A computer uses this to do something only when another condition is specifically not true. For example: write to memory, but not when write-protect is on.'],
+      ['With gates', 'A and not B is an AND gate whose second input first goes through an inverter. In a chip that is done with tiny valves.'],
+    ],
+  },
   'de-traplamp': {
     title: 'The staircase light', tech: 'The XOR gate',
     goal: 'Make a lamp you can switch on and off both upstairs and downstairs.',

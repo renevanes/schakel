@@ -24,7 +24,7 @@ const hole = (col: string, row: number): string => (col.length === 2 ? col + ':'
 
 /** Varianten op de lessen, voor wie het nog eens wil doen maar net anders. Les-slug → nummers van de opdrachten hieronder. */
 export const VARIANTS: Record<string, number[]> = {
-  'de-seinlamp': [8], 'de-omkeerder': [8], 'het-alarm': [6], 'het-geheime-slot': [4, 5, 9], 'de-traplamp': [7], 'het-slot-zonder-chip': [4], 'het-rustlampje': [5, 9],
+  'de-seinlamp': [8], 'de-omkeerder': [8], 'het-alarm': [6], 'het-geheime-slot': [4, 5, 9], 'de-deurbel': [5], 'alleen-de-voordeur': [9], 'de-traplamp': [7], 'het-slot-zonder-chip': [4], 'het-rustlampje': [5, 9], 'het-of-lampje': [5],
 };
 
 export function renderProefbord(start = 0): void {

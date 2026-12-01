@@ -9,6 +9,8 @@ const estimates: Record<string, Estimate> = {
   'het-nachtlampje': [25, 40, 2],
   'het-alarm': [30, 50, 2],
   'het-geheime-slot': [30, 45, 2],
+  'de-deurbel': [20, 35, 1],
+  'alleen-de-voordeur': [25, 40, 2],
   'de-traplamp': [30, 45, 2],
   'geheimtaal-van-lampjes': [10, 20, 1],
   'optellen-met-lampjes': [35, 55, 2],
@@ -26,6 +28,7 @@ const estimates: Record<string, Estimate> = {
   'eerste-programma': [90, 150, 3],
   'de-omkeerder': [20, 35, 2],
   'het-rustlampje': [30, 45, 2],
+  'het-of-lampje': [30, 45, 2],
   'het-slot-zonder-chip': [35, 55, 3],
 };
 
