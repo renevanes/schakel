@@ -32,6 +32,9 @@ jobs:
       versie: ${{ steps.versie.outputs.versie }}
     steps:
       - uses: actions/checkout@v7
+      # Een run die moest wachten, brengt de nieuwste main uit: anders maakt hij een versie die er al is.
+      - name: Nieuwste main gebruiken
+        run: git pull --ff-only origin main
       - uses: actions/setup-node@v7
         with:
           node-version: lts/*
