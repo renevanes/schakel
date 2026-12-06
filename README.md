@@ -11,6 +11,7 @@ Een leerplatform waarmee je zelf een computer leert bouwen: van één lampje tot
 - **Een startpagina met uitleg**: wat Schakel is, hoe een les werkt, wat je maakt en wat je nodig hebt.
 - **Zeventien lessen in zes hoofdstukken**: Voor je begint, Licht, Slimme schakelingen, Rekenmachine, Geheugen en Computer. Je leert eerst je spullen en het prikbord kennen. Daarna maak je onder meer een seinlamp, een nachtlampje, een alarm, een geheim slot, een rekenmachine die optelt tot 30, een tikker, een geheugenvakje, een register voor een heel getal en een rekenmachine die ook aftrekt.
 - **Uitleg bij alles**: elke les begint met wat je maakt, wat er gaat gebeuren, het bouwplan en wat je leert. Elke bouwstap zegt waarom hij nodig is en wat er gebeurt als je hem weglaat.
+- **Een doorlopende leerlijn onder Leren**: acht hoofdstukken van stroomkring tot programma, met drie niveaus, bronverwijzingen en teruglinks vanuit bestaande bouwopdrachten. Theorievoortgang staat los van afgeronde bouwlessen.
 - **Elke les in zeven korte fasen**: doel, proberen op het scherm, voorspellen, bouwen, testen, snappen, verder. Het vakwoord komt pas na het snappen.
 - **Tekeningen van de echte onderdelen**, zodat je ze herkent: in de les Je spullen, in de bestellijst en bij Leg dit klaar.
 - **Een draaibaar prikbord in 3D.** Per bouwstap licht het nieuwe onderdeel op, de gaatjes zijn gemarkeerd en de rest van het bord is vervaagd. Bewegende lichtjes laten zien hoe de stroom loopt.
