@@ -1,5 +1,13 @@
 [
   {
+    "version": "0.30",
+    "date": "2026-12-06",
+    "changes": [
+      "Nieuwe les Keer met de tikker: op een derde bord telt de tikker getal B zo vaak op als het geheugen zegt, terwijl een teller aftelt. Zo rekent je rekenmachine keer.",
+      "Bij een les met veel stappen lopen de bolletjes boven een stap niet meer van het scherm af op een telefoon."
+    ]
+  },
+  {
     "version": "0.29",
     "date": "2026-12-06",
     "changes": [
