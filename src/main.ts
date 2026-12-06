@@ -1,3 +1,5 @@
+import { renderCourse } from './course';
+import { parseCourseHash, parseLessonHash } from './course-route';
 import { renderField } from './field';
 import { projects } from './project-routes';
 import { renderProjects } from './projects';
@@ -79,7 +81,7 @@ function controls(L: Lesson, st: State, out: Leds): string {
     '<p class="say" aria-live="polite">' + L.say(st) + '</p>';
 }
 
-function renderLesson(id: number): void {
+function renderLesson(id: number, returnTo?: string): void {
   const found = lessonById(id);
   if (!found) return renderLearn();
   const L: Lesson = found;
@@ -95,6 +97,7 @@ function renderLesson(id: number): void {
 
   view.innerHTML =
     '<div class="lesbar"><a class="back" href="#leren">' + t('← Alle lessen') + '</a>' + ('speechSynthesis' in window ? '<button class="speak" type="button" data-speak aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9z" fill="currentColor"/><path d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"/></svg>' + t('Lees voor') + '</button>' : '') + '<span id="phase-label"></span></div>' +
+    (returnTo ? '<div class="row"><a class="btn" href="#' + returnTo + '">' + t('Terug naar je hoofdstuk') + '</a></div>' : '') +
     '<div class="bar" aria-hidden="true"><i id="phase-bar"></i></div>' +
     (built ? '<div class="stage" id="stage" hidden><div class="views"><button type="button" data-view="top">' + t('Van boven') + '</button><button type="button" data-view="all">' + t('Hele bord') + '</button></div><span class="hint">' + t('Sleep om te draaien') + '</span></div>' : '') +
     '<section id="card" class="stack"></section>';
@@ -217,7 +220,7 @@ function renderLesson(id: number): void {
   }, 730);
   if (built) {
     const el = $('#stage');
-    const active = () => el === document.getElementById('stage') && location.hash === '#les-' + id;
+    const active = () => el === document.getElementById('stage') && parseLessonHash(location.hash.slice(1))?.id === id;
     const usePlan = () => {
       if (!active()) return;
       el.querySelector('canvas')?.remove();
@@ -310,16 +313,20 @@ function route(): void {
   if (stage) { stage.dispose(); stage = null; }
   clearInterval(ticker);
   view.onclick = null; view.onchange = null;
-  const h = (location.hash || '#start').slice(1), m = /^les-(\d+)$/.exec(h), page = (h.startsWith('proefbord-') ? PAGES.proefbord : h.startsWith('theorie-') || h.startsWith('spel-') || h.startsWith('meer-oefenen-') ? PAGES.theorie : h.startsWith('werktafel-') ? PAGES.werktafel : h.startsWith('project-') ? PAGES.projecten : PAGES[h]) ?? PAGES.start;
+  const h = (location.hash || '#start').slice(1), m = parseLessonHash(h), page = (h.startsWith('proefbord-') ? PAGES.proefbord : h.startsWith('theorie-') || h.startsWith('cursus-') || h.startsWith('spel-') || h.startsWith('meer-oefenen-') ? PAGES.theorie : h.startsWith('werktafel-') ? PAGES.werktafel : h.startsWith('project-') ? PAGES.projecten : PAGES[h]) ?? PAGES.start;
   const chapter = /^hoofdstuk-(\d+)$/.exec(h);
   const practice = /^oefenen-(\d+)$/.exec(h);
-  if (/^proefbord-\d+$/.test(h)) renderProefbord(+h.slice(10)); else if (h.startsWith('meer-oefenen-')) renderExercises(h.slice(13)); else if (h.startsWith('theorie-')) renderModule(h.slice(8)); else if (h.startsWith('spel-')) renderGame(h.slice(5)); else if (practice) renderPractice(lessonById(+practice[1])); else if (chapter) renderLearn(+chapter[1]); else if (m) renderLesson(+m[1]); else page.render();
+  if (/^proefbord-\d+$/.test(h)) renderProefbord(+h.slice(10)); else if (h.startsWith('meer-oefenen-')) renderExercises(h.slice(13)); else if (h.startsWith('cursus-')) { if (!renderCourse(h)) renderTheory(); } else if (h.startsWith('theorie-')) renderModule(h.slice(8)); else if (h.startsWith('spel-')) renderGame(h.slice(5)); else if (practice) renderPractice(lessonById(+practice[1])); else if (chapter) renderLearn(+chapter[1]); else if (m) renderLesson(m.id, m.returnTo); else page.render();
   if (!m && page.sub) view.insertAdjacentHTML('afterbegin', '<a class="back" href="#meer">' + t('← Meer') + '</a>');
   const tab = m || chapter || practice ? 'leren' : page.tab;
   document.querySelectorAll<HTMLElement>('.tabs a').forEach((a) => { if (a.dataset.tab === tab) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); });
   document.title = (view.querySelector('h1')?.textContent ?? t('Leer een computer bouwen')) + t(' · Schakel');
   if (chapter) document.getElementById('chapter-' + chapter[1])?.scrollIntoView();
-  else window.scrollTo(0, 0);
+  else if (parseCourseHash(h)?.backToTask) {
+    const task = document.getElementById('course-task');
+    task?.scrollIntoView();
+    task?.focus({ preventScroll:true });
+  } else window.scrollTo(0, 0);
 }
 
 /* Taal: de vaste teksten van de pagina en de knop om te wisselen. */

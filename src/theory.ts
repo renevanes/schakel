@@ -1,3 +1,4 @@
+import { courseOverview } from './course';
 /**
  * De tab Theorie: van één schakelaar tot een processor. Elke module is een rijtje korte kaarten
  * met een proefje, daarna opdrachten. De rekenkern staat in theory-core.ts, de tekst in content/theorie.ts.
@@ -341,7 +342,8 @@ const GOALS: Record<string, (s: State) => boolean> = {
 export function renderTheory(): void {
   const log = theoryLog(), mods = allModules(), done = mods.filter((m) => log[m.slug] !== undefined).length;
   const next = mods.find((m) => log[m.slug] === undefined) ?? mods[0];
-  view.innerHTML = '<section class="stack"><h1>' + t('Leren') + '</h1><p class="lead">' + t('Hoe een computer werkt: van stroom en onderdelen tot een processor. Korte kaarten, proefjes en opdrachten.') + '</p>' +
+  view.innerHTML = '<section class="stack"><h1>' + t('Leren') + '</h1>' + courseOverview() + '</section>' +
+    '<section class="stack"><h2>' + t('Korte theoriekaarten') + '</h2><p>' + t('Hoe een computer werkt: van stroom en onderdelen tot een processor. Korte kaarten, proefjes en opdrachten.') + '</p>' +
     '<div class="card stack"><p class="total"><span>' + done + t(' van ') + mods.length + t(' modules klaar') + '</span></p><div class="bar"><i style="width:' + (done / mods.length) * 100 + '%"></i></div>' +
     '<div class="row"><a class="btn primary" href="#theorie-' + next.slug + '">' + (done ? t('Ga verder: ') : t('Begin: ')) + next.title + '</a></div></div></section>' +
     '<section class="stack"><h2>' + t('Spelletjes') + '</h2><ul class="game-tiles">' + GAMES().map((g) => '<li><a href="#spel-' + g.key + '">' + gameIcon(g.key) + '<b>' + g.title + '</b><small>' + g.sub + '</small>' + (store.games?.[g.key] ? '<span class="pill ok">' + t('beste: ') + store.games[g.key] + '</span>' : '') + '</a></li>').join('') + '</ul></section>' +
