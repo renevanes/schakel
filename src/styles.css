@@ -80,8 +80,9 @@ main { display: flex; flex-direction: column; gap: 16px; }
 .stage .hint { position: absolute; left: 8px; bottom: 8px; color: var(--muted); pointer-events: none; }
 .stage .fallback { position: absolute; inset: 0; display: grid; place-items: center; padding: 24px; text-align: center; color: var(--muted); }
 .step { border-left: 5px solid var(--hl); }
-.step .count { display: flex; justify-content: space-between; align-items: center; color: var(--muted); font-size: 14px; margin-bottom: 6px; }
-.dots { display: flex; gap: 5px; }
+.step .count { display: flex; justify-content: space-between; align-items: center; gap: 12px; color: var(--muted); font-size: 14px; margin-bottom: 6px; }
+.step .count > span:first-child { white-space: nowrap; }
+.dots { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 5px; min-width: 0; }
 .dots i { width: 9px; height: 9px; border-radius: 50%; background: var(--line); }
 .dots i.on { background: var(--hl); }
 .step p b { font: 600 0.92em var(--mono); background: var(--hl-soft); padding: 1px 5px; border-radius: 5px; white-space: nowrap; }
