@@ -67,6 +67,7 @@ Eén beschrijving van een schakeling voedt het 3D-beeld, de simulatie, het stroo
 - elke chip heeft voeding;
 - bij lessen met chips: de lampjes die uit de bedrading volgen zijn dezelfde als die de les belooft, inclusief alle 256 sommen van de rekenmachine;
 - bij lessen met geheugen: hetzelfde, maar dan voor een reeks standen achter elkaar, zodat ook het onthouden wordt nagerekend;
+- bij lessen met meer dan twaalf ingangen, zoals Rekenen tot 255: een vaste lijst sommen (`cases`) met de randen, elk bit apart en sommen waarbij de één doorreist. Een aparte test rekent elk getal van 0 tot 255 na tegen 0, 1, 127 en 255;
 - waar de logica het niet kan zien: of de juiste weerstand, condensator of sensor tussen de juiste punten zit;
 - elk brandend lampje heeft een gesloten kring van plus naar min;
 - elke verwijzing naar een begrip of onderdeel bestaat.
@@ -78,6 +79,7 @@ De tests controleren ook zichzelf: een verkeerd gestoken draadje, een chip zonde
 - De lessen zijn niet fysiek nagebouwd. Dat is de eerste stap vóór een publieke versie; de bouwtest in de app is daarvoor gemaakt.
 - Van de tikker en het nachtlampje is alleen de bedrading gecontroleerd. Het tempo en de lichtgevoeligheid zijn berekend, niet gemeten.
 - Hoofdstuk Computer mist nog de les Jouw eerste programma. Die past niet zonder meer op een bord van 30 rijen en vraagt een eigen ontwerp.
+- Hoofdstuk De grote rekenmachine heeft alleen de eerste les, Rekenen tot 255. De telmachine, drie cijfers, keer, delen en het complete apparaat staan als Volgt. Ze vragen schakelingen over meer borden en twee nieuwe blokjes (74HC192 en 74HC193).
 - De drukknop heeft nog geen gecontroleerde bestellink en de voeding nog geen prijs.
 - Er zijn nog geen dozen te koop; bestellen gaat per onderdeel. De winkels hebben geen link die een heel mandje vult, dus de bestellijst opent elk onderdeel apart.
 - De Engelse versie is een vertaling die niet door een moedertaalspreker is nagelezen. De winkels in de bestellijst zijn Nederlands, en de wijzigingsregels ook.
