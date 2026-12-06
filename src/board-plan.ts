@@ -2,8 +2,10 @@ import { CHIPS, terminals, type Circuit, type Hole, type Leds, type Part, type S
 import { t } from './i18n';
 
 const columns = ['L+', 'L-', 'a', 'b', 'c', 'd', 'e', 'f', 'g', 'h', 'i', 'j', 'R+', 'R-'];
-const x = (col: string) =>
-  18 + columns.indexOf(col) * 16 + ('fghij'.includes(col) || col.startsWith('R') ? 14 : 0);
+/** Elk bord is 260 breed; borden liggen naast elkaar. */
+const BOARD_W = 260;
+const x = (col: string, board = 1) =>
+  (board - 1) * BOARD_W + 18 + columns.indexOf(col) * 16 + ('fghij'.includes(col) || col.startsWith('R') ? 14 : 0);
 const y = (row: number) => 18 + 13 * row;
 const label = (cx: number, cy: number, text: string, size = 9, fill = '#162432') =>
   '<text x="' +
@@ -55,11 +57,21 @@ export class BoardPlan {
       this.draw();
     };
   }
+  private get boards() {
+    return this.lesson.boards ?? 1;
+  }
   private makeGrid() {
+    const one = this.boardGrid();
+    if (this.boards === 1) return one;
+    return Array.from({ length: this.boards }, (_, b) =>
+      '<g transform="translate(' + b * BOARD_W + ' 0)">' + one + label(129, 8, t('bord') + ' ' + (b + 1), 8, '#7a6a3a') + '</g>',
+    ).join('');
+  }
+  private boardGrid() {
     const rows = this.lesson.rows ?? 30;
     const h = y(rows) + 12;
     const pieces = [
-      '<rect width="260" height="' + h + '" rx="6" fill="#f6f1e4"/>',
+      '<rect x="2" width="256" height="' + h + '" rx="6" fill="#f6f1e4"/>',
       '<path d="M129 18V' + h + '" stroke="#d8d0bb" stroke-width="9"/>',
     ];
     for (const col of columns) {
@@ -85,9 +97,9 @@ export class BoardPlan {
   private shape(p: Part) {
     const ts = terminals(p, this.state);
     const [a, b] = ts;
-    const ax = x(a.col),
+    const ax = x(a.col, a.board),
       ay = y(a.row),
-      bx = x(b.col),
+      bx = x(b.col, b.board),
       by = y(b.row),
       mx = (ax + bx) / 2,
       my = (ay + by) / 2;
@@ -123,12 +135,14 @@ export class BoardPlan {
         '" y="' +
         (ay - 4) +
         '" width="' +
-        (x('f') - ax + 6) +
+        (x('f', a.board) - ax + 6) +
         '" height="' +
         (h + 8) +
         '" rx="3" fill="#253441"/>' +
         dot(ax, ay, '#f0ce78') +
-        '<text transform="translate(132 ' +
+        '<text transform="translate(' +
+        (x('e', a.board) + 15) +
+        ' ' +
         (ay + h / 2) +
         ') rotate(-90)" text-anchor="middle" font-size="7" fill="white">' +
         p.type +
@@ -180,19 +194,22 @@ export class BoardPlan {
         '</g>'
       );
     });
+    const full = BOARD_W * this.boards;
     let top = 0,
       height = y(this.lesson.rows ?? 30) + 16,
       left = 0,
-      width = 260;
+      width = full;
     if (this.zoom) {
       width = 150;
       height = 145;
-      left = Math.max(0, Math.min(260 - width, this.zoom.x - width / 2));
+      left = Math.max(0, Math.min(full - width, this.zoom.x - width / 2));
       top = Math.max(0, Math.min(y(this.lesson.rows ?? 30) + 16 - height, this.zoom.y - height / 2));
     } else if (areas.length && !this.fullView) {
-      const ys = areas.map((h) => y(h.row));
+      const ys = areas.map((h) => y(h.row)), boards = areas.map((h) => h.board);
       top = Math.max(0, Math.min(...ys) - 26);
       height = Math.max(105, Math.max(...ys) - top + 26);
+      left = (Math.min(...boards) - 1) * BOARD_W;
+      width = (Math.max(...boards) - Math.min(...boards) + 1) * BOARD_W;
     }
     this.svg.setAttribute('viewBox', [left, top, width, height].join(' '));
     this.svg.innerHTML = this.grid + shapes.join('');
@@ -213,7 +230,7 @@ export class BoardPlan {
   viewTop() {
     const step = this.lesson.steps[this.step];
     const holes = step?.add.flatMap((p) => terminals(p, this.state)) ?? [];
-    this.zoom = holes.length ? { x: x(holes[0].col), y: y(holes[0].row) } : { x: 125, y: y(7) };
+    this.zoom = holes.length ? { x: x(holes[0].col, holes[0].board), y: y(holes[0].row) } : { x: 125, y: y(7) };
     this.draw();
   }
   viewAll() {

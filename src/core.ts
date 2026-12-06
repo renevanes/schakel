@@ -8,15 +8,20 @@
  */
 
 export type Side = 'L' | 'R';
-export type ChipType = '74HC00' | '74HC08' | '74HC86' | '74HC283' | '74HC74' | '74HC161' | '74HC4511' | 'NE555' | '74HC14' | '74HC4017';
+export type ChipType = '74HC00' | '74HC08' | '74HC32' | '74HC86' | '74HC283' | '74HC74' | '74HC161' | '74HC192' | '74HC193' | '74HC4511' | 'NE555' | '74HC14' | '74HC4017';
 export type LedColor = 'red' | 'green' | 'yellow';
 
+/**
+ * Gaatjes op het eerste bord schrijf je zonder bord ervoor: 'a5', 'L+:12'. Bij meer borden naast elkaar
+ * zet je het nummer van het bord ervoor: '2:a5', '2:L+:12'. Onderdelen met een rij in plaats van gaatjes
+ * (knop, stroomdeurtje, blokje, schermpje) hebben daarvoor board.
+ */
 export interface Wire { t: 'wire'; from: string; to?: string; color?: string; toggle?: string; hi?: string; lo?: string }
 export interface Res { t: 'res'; from: string; to: string; ohm: number }
 export interface Led { t: 'led'; a: string; k: string; color: LedColor; id: string; label?: string }
-export interface Btn { t: 'btn'; row: number; id: string }
-export interface Npn { t: 'npn'; col: string; row: number }
-export interface Chip { t: 'chip'; type: ChipType; row: number; id: string }
+export interface Btn { t: 'btn'; row: number; id: string; board?: number }
+export interface Npn { t: 'npn'; col: string; row: number; board?: number }
+export interface Chip { t: 'chip'; type: ChipType; row: number; id: string; board?: number }
 export interface Power { t: 'power'; side: Side }
 /** Elco: de plus-poot is de lange, de streep op de behuizing wijst naar min. */
 export interface Cap { t: 'cap'; plus: string; min: string; uf: number }
@@ -26,13 +31,17 @@ export interface Ldr { t: 'ldr'; from: string; to: string }
  * Cijferschermpje (7-segment, gemeenschappelijke kathode). Het ligt over de gleuf met de pootjes in
  * kolom c (pin 1 tot 5, van boven naar beneden) en kolom g (pin 10 tot 6). Pin 3 en 8 zijn allebei min (COM).
  */
-export interface Seg { t: 'seg'; row: number; id: string }
+export interface Seg { t: 'seg'; row: number; id: string; board?: number }
 export type Part = Wire | Res | Led | Btn | Npn | Chip | Power | Cap | Ldr | Seg;
 
 /** Stand van knoppen en ingangsdraadjes: true is ingedrukt of op plus. */
 export type State = Record<string, boolean>;
-/** Per LED-id: 1 is aan, 0 is uit. */
+/**
+ * Per LED-id: 1 is aan, 0 is uit. Een sleutel die met _ begint is geen lampje maar iets wat de les onthoudt,
+ * zoals het getal in een geheugen. De controles slaan die over.
+ */
 export type Leds = Record<string, number>;
+export const hidden = (key: string): boolean => key.startsWith('_');
 /** Wat de schakeling onthoudt tussen twee standen: uitgangen van poorten en flip-flops. */
 export type Mem = Record<string, number>;
 
@@ -41,6 +50,8 @@ export interface Check { p?: string[]; same?: [string, string][]; diff?: [string
 
 export interface Circuit {
   rows?: number;
+  /** Aantal borden naast elkaar. Zonder: één bord. */
+  boards?: number;
   steps: { add: Part[] }[];
   inputs: { id: string }[];
   /** prev en was zijn de lampjes en de stand van vlak daarvoor; nodig voor schakelingen met geheugen. */
@@ -56,24 +67,33 @@ export interface Circuit {
   checks: Check[];
 }
 
-/** Eén gaatje op het bord. net is de metalen strip waar het gaatje aan vastzit. */
-export interface Hole { col: string; row: number; net: string; key: string; rail?: boolean }
+/** Eén gaatje op het bord. net is de metalen strip waar het gaatje aan vastzit. board is 1 voor het eerste bord. */
+export interface Hole { col: string; row: number; net: string; key: string; rail?: boolean; board: number }
 
 interface QuadDef { pins: 14; vcc: 14; gnd: 7; outs: Record<number, [number, number]>; fn: (a: number, b: number) => number }
 interface AdderDef { pins: 16; vcc: 16; gnd: 8; adder: { a: number[]; b: number[]; cin: number; s: number[]; cout: number } }
 interface FlopDef { pins: 14; vcc: 14; gnd: 7; flops: { clr: number; d: number; clk: number; pre: number; q: number; nq: number }[] }
-/** De tikker: de uitgang volgt state.tick zolang reset hoog is. De timing zelf wordt niet nagerekend. */
-interface TimerDef { pins: 8; vcc: 8; gnd: 1; timer: { out: number; reset: number } }
+/**
+ * De tikker: de uitgang volgt state.tick zolang reset hoog is. Met een keramisch condensatortje (minder dan 1 µF)
+ * op de drempel tikt hij honderden keren per seconde; dan volgt hij state.fast. De timing zelf wordt niet nagerekend.
+ */
+interface TimerDef { pins: 8; vcc: 8; gnd: 1; timer: { out: number; reset: number; threshold: number } }
 /**
  * Teller: telt één op als de klok van 0 naar 1 gaat en beide enable-ingangen hoog zijn. clr laag zet hem meteen op 0,
  * load laag neemt bij de volgende tik de data over. q en data lopen van waarde 1 naar 8.
  */
 interface BinCounterDef { pins: 16; vcc: 16; gnd: 8; counter: { clk: number; clr: number; load: number; data: number[]; en: number[]; q: number[] } }
+/**
+ * Op-en-af-teller (74HC193 tot 15, 74HC192 tot 9). Telt op als up van 0 naar 1 gaat terwijl down hoog is, en af
+ * andersom. load laag neemt de data meteen over, clr hoog zet hem meteen op 0. carry is laag zolang hij op het
+ * hoogste getal staat en up laag is; borrow is laag zolang hij op 0 staat en down laag is. Zo koppel je tellers.
+ */
+interface UpDownDef { pins: 16; vcc: 16; gnd: 8; updown: { up: number; down: number; load: number; clr: number; data: number[]; q: number[]; carry: number; borrow: number; max: number } }
 /** Vertaler naar een cijfer: vier bits in, zeven segmenten uit. lt laag zet alles aan, bi laag zet alles uit, le hoog houdt vast. */
 interface DecoderDef { pins: 16; vcc: 16; gnd: 8; decoder: { in: number[]; lt: number; bi: number; le: number; seg: Record<string, number> } }
 /** Tienteller (74HC4017): bij elke tik gaat de volgende van tien uitgangen aan. */
 interface CounterDef { pins: 16; vcc: 16; gnd: 8; outputs: number[] }
-type ChipDef = QuadDef | AdderDef | FlopDef | TimerDef | BinCounterDef | DecoderDef | CounterDef;
+type ChipDef = QuadDef | AdderDef | FlopDef | TimerDef | BinCounterDef | UpDownDef | DecoderDef | CounterDef;
 
 /** Welke segmenten branden per cijfer. De 74HC4511 laat 6 en 9 zonder staartje zien, en 10 tot en met 15 als leeg. */
 export const DIGITS: Record<number, string> = { 0: 'abcdef', 1: 'bc', 2: 'abdeg', 3: 'abcdg', 4: 'bcfg', 5: 'acdfg', 6: 'cdefg', 7: 'abc', 8: 'abcdefg', 9: 'abcfg' };
@@ -82,18 +102,22 @@ export const SEG_PINS: Record<string, number> = { e: 1, d: 2, c: 4, dp: 5, b: 6,
 export const SEGMENTS = ['a', 'b', 'c', 'd', 'e', 'f', 'g'];
 
 const quad = (fn: (a: number, b: number) => number): QuadDef => ({ pins: 14, vcc: 14, gnd: 7, outs: { 3: [1, 2], 6: [4, 5], 8: [9, 10], 11: [12, 13] }, fn });
+const updown = (max: number): UpDownDef => ({ pins: 16, vcc: 16, gnd: 8, updown: { up: 5, down: 4, load: 11, clr: 14, data: [15, 1, 10, 9], q: [3, 2, 6, 7], carry: 12, borrow: 13, max } });
 
 export const CHIPS: Record<ChipType, ChipDef> = {
   '74HC14': { pins: 14, vcc: 14, gnd: 7, outs: { 2: [1,1], 4: [3,3], 6: [5,5], 8: [9,9], 10: [11,11], 12: [13,13] }, fn: a => 1-a },
   '74HC4017': { pins: 16, vcc: 16, gnd: 8, outputs: [3,2,4,7,10,1,5,6,9,11] },
   '74HC00': quad((a, b) => (a && b ? 0 : 1)),
   '74HC08': quad((a, b) => (a && b ? 1 : 0)),
+  '74HC32': quad((a, b) => (a || b ? 1 : 0)),
   '74HC86': quad((a, b) => (a !== b ? 1 : 0)),
   '74HC283': { pins: 16, vcc: 16, gnd: 8, adder: { a: [5, 3, 14, 12], b: [6, 2, 15, 11], cin: 7, s: [4, 1, 13, 10], cout: 9 } },
   '74HC74': { pins: 14, vcc: 14, gnd: 7, flops: [{ clr: 1, d: 2, clk: 3, pre: 4, q: 5, nq: 6 }, { clr: 13, d: 12, clk: 11, pre: 10, q: 9, nq: 8 }] },
   '74HC161': { pins: 16, vcc: 16, gnd: 8, counter: { clk: 2, clr: 1, load: 9, data: [3, 4, 5, 6], en: [7, 10], q: [14, 13, 12, 11] } },
+  '74HC192': updown(9),
+  '74HC193': updown(15),
   '74HC4511': { pins: 16, vcc: 16, gnd: 8, decoder: { in: [7, 1, 2, 6], lt: 3, bi: 4, le: 5, seg: { a: 13, b: 12, c: 11, d: 10, e: 9, f: 15, g: 14 } } },
-  NE555: { pins: 8, vcc: 8, gnd: 1, timer: { out: 3, reset: 4 } },
+  NE555: { pins: 8, vcc: 8, gnd: 1, timer: { out: 3, reset: 4, threshold: 6 } },
 };
 
 /** Alle pootjes van een chip die een signaal afgeven. */
@@ -103,6 +127,7 @@ export function outPins(type: ChipType): number[] {
   if ('adder' in def) return [...def.adder.s, def.adder.cout];
   if ('flops' in def) return def.flops.flatMap((f) => [f.q, f.nq]);
   if ('counter' in def) return def.counter.q;
+  if ('updown' in def) return [...def.updown.q, def.updown.carry, def.updown.borrow];
   if ('decoder' in def) return Object.values(def.decoder.seg);
   if ('outputs' in def) return def.outputs;
   return [def.timer.out];
@@ -116,31 +141,42 @@ export const R = (from: string, to: string, ohm: number): Res => ({ t: 'res', fr
 export const LED = (a: string, k: string, color: LedColor, id: string, label?: string): Led => ({ t: 'led', a, k, color, id, label });
 export const BTN = (row: number, id: string): Btn => ({ t: 'btn', row, id });
 export const NPN = (col: string, row: number): Npn => ({ t: 'npn', col, row });
-export const CHIP = (type: ChipType, row: number, id: string): Chip => ({ t: 'chip', type, row, id });
+export const CHIP = (type: ChipType, row: number, id: string, board?: number): Chip => ({ t: 'chip', type, row, id, ...(board && board > 1 ? { board } : {}) });
 export const PWR = (side: Side): Power => ({ t: 'power', side });
 export const CAP = (plus: string, min: string, uf: number): Cap => ({ t: 'cap', plus, min, uf });
 export const LDR = (from: string, to: string): Ldr => ({ t: 'ldr', from, to });
-export const SEG = (row: number, id: string): Seg => ({ t: 'seg', row, id });
+export const SEG = (row: number, id: string, board?: number): Seg => ({ t: 'seg', row, id, ...(board && board > 1 ? { board } : {}) });
 
 /* ---------- Gaatjes en pootjes ---------- */
 const LEFT = 'abcde';
 const COLS = 'abcdefghij';
 export const ROWS = 30;
 
-/** 'a5' is kolom a, rij 5. 'L+' is de linker plus-rij; 'L+:12' kiest het gaatje bij rij 12. */
+/** Wat voor een gaatje komt om het bord aan te wijzen: niets op het eerste bord, '2:' op het tweede. */
+export const onBoard = (board: number | undefined, hole: string): string => (board && board > 1 ? board + ':' + hole : hole);
+
+const parsed = new Map<string, Hole>();
+/** 'a5' is kolom a, rij 5. 'L+' is de linker plus-rij; 'L+:12' kiest het gaatje bij rij 12. '2:a5' zit op het tweede bord. */
 export function parseHole(h: string, partnerRow?: number): Hole {
-  let m = /^([a-j])(\d+)$/.exec(h);
-  if (m) { const row = +m[2]; return { col: m[1], row, net: 'r' + row + (LEFT.includes(m[1]) ? 'L' : 'R'), key: h }; }
-  m = /^([LR][+-])(?::(\d+))?$/.exec(h);
-  if (m) { const row = m[2] ? +m[2] : partnerRow ?? 1; return { col: m[1], row, net: m[1], key: m[1] + ':' + row, rail: true }; }
-  throw new Error('Onbekend gat: ' + h);
+  const memo = h + '@' + (partnerRow ?? '');
+  const seen = parsed.get(memo);
+  if (seen) return seen;
+  const b = /^(\d+):(.+)$/.exec(h), board = b ? +b[1] : 1, rest = b ? b[2] : h, pre = board > 1 ? board + ':' : '';
+  let out: Hole | null = null;
+  let m = /^([a-j])(\d+)$/.exec(rest);
+  if (m) { const row = +m[2]; out = { col: m[1], row, net: pre + 'r' + row + (LEFT.includes(m[1]) ? 'L' : 'R'), key: pre + rest, board }; }
+  m = /^([LR][+-])(?::(\d+))?$/.exec(rest);
+  if (m) { const row = m[2] ? +m[2] : partnerRow ?? 1; out = { col: m[1], row, net: pre + m[1], key: pre + m[1] + ':' + row, rail: true, board }; }
+  if (!out || board < 1) throw new Error('Onbekend gat: ' + h);
+  parsed.set(memo, out);
+  return out;
 }
 
 /** Pin 1 zit linksboven; daarna tegen de klok in. De hoogste pin zit dus tegenover pin 1. */
 export function pinHole(chip: Chip, n: number): string {
   const N = CHIPS[chip.type].pins, half = N / 2;
   if (n < 1 || n > N) throw new Error('Pin bestaat niet: ' + n);
-  return n <= half ? 'e' + (chip.row + n - 1) : 'f' + (chip.row + (N - n));
+  return onBoard(chip.board, n <= half ? 'e' + (chip.row + n - 1) : 'f' + (chip.row + (N - n)));
 }
 
 /** Alle aansluitpunten van een onderdeel, in vaste volgorde. */
@@ -153,8 +189,8 @@ export function terminals(p: Part, state: State = {}): Hole[] {
     }
     case 'res': { const b = parseHole(p.to); const a = parseHole(p.from, b.row); return [a, parseHole(p.to, a.row)]; }
     case 'led': { const a = parseHole(p.a); return [a, parseHole(p.k, a.row)]; }
-    case 'btn': return ['e' + p.row, 'f' + p.row, 'e' + (p.row + 2), 'f' + (p.row + 2)].map((h) => parseHole(h));
-    case 'npn': return [0, 1, 2].map((i) => parseHole(p.col + (p.row + i)));
+    case 'btn': return ['e' + p.row, 'f' + p.row, 'e' + (p.row + 2), 'f' + (p.row + 2)].map((h) => parseHole(onBoard(p.board, h)));
+    case 'npn': return [0, 1, 2].map((i) => parseHole(onBoard(p.board, p.col + (p.row + i))));
     case 'chip': { const out: Hole[] = []; for (let n = 1; n <= CHIPS[p.type].pins; n++) out.push(parseHole(pinHole(p, n))); return out; }
     case 'power': return [parseHole(p.side + '+:1'), parseHole(p.side + '-:1')];
     case 'cap': { const a = parseHole(p.plus); return [a, parseHole(p.min, a.row)]; }
@@ -165,7 +201,7 @@ export function terminals(p: Part, state: State = {}): Hole[] {
 
 /** Het gaatje van een pootje van het cijferschermpje. */
 export function segHole(p: Seg, n: number): string {
-  return n <= 5 ? 'c' + (p.row + n - 1) : 'g' + (p.row + 10 - n);
+  return onBoard(p.board, n <= 5 ? 'c' + (p.row + n - 1) : 'g' + (p.row + 10 - n));
 }
 
 /** Alles wat licht geeft: gewone lampjes en elk segment van een cijferschermpje. a is plus, k is min. */
@@ -194,8 +230,9 @@ export function buildNets(c: Circuit, state: State = {}): Nets {
     if (p.t === 'seg') union(parseHole(segHole(p, 3)).net, parseHole(segHole(p, 8)).net);
     if (p.t === 'btn') {
       /* De pootjes tegenover elkaar zitten altijd aan elkaar; drukken verbindt de twee rijen. */
-      union('r' + p.row + 'L', 'r' + p.row + 'R'); union('r' + (p.row + 2) + 'L', 'r' + (p.row + 2) + 'R');
-      if (state[p.id]) union('r' + p.row + 'L', 'r' + (p.row + 2) + 'L');
+      const [e0, f0, e2, f2] = terminals(p).map((h) => h.net);
+      union(e0, f0); union(e2, f2);
+      if (state[p.id]) union(e0, e2);
     }
   }
   const net = (h: string): string => {
@@ -218,14 +255,26 @@ export function settle(c: Circuit, state: State = {}, mem: Mem = {}): Settled {
   if (!supply) throw new Error('Geen voeding');
   const hiNet = N.net(supply.side + '+'), loNet = N.net(supply.side + '-');
   type Driver = { chip: Chip; pin: number };
+  const pinNets = new Map<string, string>();
+  const netOf = (chip: Chip, p: number): string => {
+    const k = chip.id + '.' + p;
+    let n = pinNets.get(k);
+    if (n === undefined) { n = N.net(pinHole(chip, p)); pinNets.set(k, n); }
+    return n;
+  };
   const driver: Record<string, Driver> = {};
   for (const chip of Object.values(N.chips)) {
     const def = CHIPS[chip.type];
-    if (N.net(pinHole(chip, def.vcc)) !== hiNet || N.net(pinHole(chip, def.gnd)) !== loNet) throw new Error(chip.id + ' heeft geen voeding');
-    for (const pin of outPins(chip.type)) { const n = N.net(pinHole(chip, pin)); if (driver[n]) throw new Error('Twee uitgangen op één net'); driver[n] = { chip, pin }; }
+    if (netOf(chip, def.vcc) !== hiNet || netOf(chip, def.gnd) !== loNet) throw new Error(chip.id + ' heeft geen voeding');
+    for (const pin of outPins(chip.type)) { const n = netOf(chip, pin); if (driver[n]) throw new Error('Twee uitgangen op één net'); driver[n] = { chip, pin }; }
   }
-  const resistors = parts.filter((p): p is Res => p.t === 'res').map((p) => terminals(p).map((t) => N.find(t.net)));
-  const behind = (n: string): string[] => resistors.flatMap(([x, y]) => (x === n ? [y] : y === n ? [x] : []));
+  const behindMap = new Map<string, string[]>();
+  for (const p of parts) {
+    if (p.t !== 'res') continue;
+    const [x, y] = terminals(p).map((t) => N.find(t.net));
+    behindMap.set(x, [...(behindMap.get(x) ?? []), y]); behindMap.set(y, [...(behindMap.get(y) ?? []), x]);
+  }
+  const behind = (n: string): string[] => behindMap.get(n) ?? [];
   const val: Mem = { ...mem }, key = (d: Driver) => d.chip.id + '.' + d.pin;
   /* Een transistor die openstaat trekt zijn collector naar de emitter. low bevat die collectors. */
   const transistors = parts.filter((p): p is Npn => p.t === 'npn').map((p) => terminals(p).map((t) => N.find(t.net)));
@@ -239,13 +288,20 @@ export function settle(c: Circuit, state: State = {}, mem: Mem = {}): Settled {
     for (const other of behind(n)) { if (seen.has(other)) continue; const v = value(other, depth - 1, seen); if (v !== null) return v; }
     return null;
   };
-  const pin = (chip: Chip, p: number): number => { const v = value(N.net(pinHole(chip, p))); if (v === null) throw new Error(chip.id + ' pin ' + p + ' zweeft'); return v; };
+  const pin = (chip: Chip, p: number): number => { const v = value(netOf(chip, p)); if (v === null) throw new Error(chip.id + ' pin ' + p + ' zweeft'); return v; };
+  /* Een tikker met een keramisch condensatortje op de drempel is de snelle tikker. */
+  const caps = parts.filter((p): p is Cap => p.t === 'cap').map((p) => ({ uf: p.uf, nets: terminals(p).map((t) => N.find(t.net)) }));
+  const fastTimer = new Set(Object.values(N.chips).filter((chip) => {
+    const def = CHIPS[chip.type];
+    return 'timer' in def && caps.some((k) => k.uf < 1 && k.nets.includes(netOf(chip, def.timer.threshold)));
+  }).map((chip) => chip.id));
   const inputsOf = (d: Driver): number[] => {
     const def = CHIPS[d.chip.type];
     if ('outs' in def) return def.outs[d.pin];
     if ('adder' in def) return [...def.adder.a, ...def.adder.b, def.adder.cin];
     if ('flops' in def) { const f = def.flops.find((x) => x.q === d.pin || x.nq === d.pin)!; return [f.clr, f.d, f.clk, f.pre]; }
     if ('counter' in def) { const c = def.counter; return [c.clk, c.clr, c.load, ...c.data, ...c.en]; }
+    if ('updown' in def) { const u = def.updown; return [u.up, u.down, u.load, u.clr, ...u.data]; }
     if ('decoder' in def) return [...def.decoder.in, def.decoder.lt, def.decoder.bi, def.decoder.le];
     if ('outputs' in def) return [13,14,15];
     return [def.timer.reset];
@@ -257,7 +313,7 @@ export function settle(c: Circuit, state: State = {}, mem: Mem = {}): Settled {
       const d = driver[m];
       if (!d || seen.has(key(d))) continue;
       seen.add(key(d)); needed.push(d);
-      for (const p of inputsOf(d)) need(N.net(pinHole(d.chip, p)));
+      for (const p of inputsOf(d)) need(netOf(d.chip, p));
     }
   };
   const lit = lamps(parts);
@@ -265,6 +321,10 @@ export function settle(c: Circuit, state: State = {}, mem: Mem = {}): Settled {
   /* Ook wat een transistor aanstuurt kan van een chip komen. */
   for (const [, b] of transistors) need(b);
 
+  const bits = (ps: number[], get: (p: number) => number) => ps.reduce((sum, p, b) => sum + (get(p) << b), 0);
+  /** De stand van een op-en-af-teller. Wissen en laden werken meteen, zonder tik. */
+  const upDown = (chip: Chip, u: UpDownDef['updown']): number =>
+    pin(chip, u.clr) ? 0 : !pin(chip, u.load) ? bits(u.data, (p) => pin(chip, p)) : bits(u.q, (q) => val[chip.id + '.' + q] ?? 0);
   const evaluate = (d: Driver): number => {
     const def = CHIPS[d.chip.type];
     if ('outs' in def) { const ins = def.outs[d.pin]; return def.fn(pin(d.chip, ins[0]), pin(d.chip, ins[1])); }
@@ -275,8 +335,14 @@ export function settle(c: Circuit, state: State = {}, mem: Mem = {}): Settled {
       return i >= 0 ? (sum >> i) & 1 : (sum >> 4) & 1;
     }
     if ('outputs' in def) return Number(def.outputs[val[d.chip.id + '.count'] ?? 0] === d.pin);
-    if ('timer' in def) return pin(d.chip, def.timer.reset) && state.tick ? 1 : 0;
+    if ('timer' in def) return pin(d.chip, def.timer.reset) && (fastTimer.has(d.chip.id) ? state.fast : state.tick) ? 1 : 0;
     if ('counter' in def) return pin(d.chip, def.counter.clr) ? val[key(d)] ?? 0 : 0;
+    if ('updown' in def) {
+      const u = def.updown, n = upDown(d.chip, u), i = u.q.indexOf(d.pin);
+      if (i >= 0) return (n >> i) & 1;
+      if (d.pin === u.carry) return n === u.max && !pin(d.chip, u.up) ? 0 : 1;
+      return n === 0 && !pin(d.chip, u.down) ? 0 : 1;
+    }
     if ('decoder' in def) {
       const dc = def.decoder, seg = Object.keys(dc.seg).find((s) => dc.seg[s] === d.pin)!;
       if (!pin(d.chip, dc.lt)) return 1;
@@ -289,7 +355,7 @@ export function settle(c: Circuit, state: State = {}, mem: Mem = {}): Settled {
     return val[key(d)] ?? (d.pin === f.q ? 0 : 1);
   };
   const relax = (): void => {
-    for (let i = 0; i < 40; i++) {
+    for (let i = 0; i < 60; i++) {
       let changed = false;
       for (const d of needed) { const v = evaluate(d); if (val[key(d)] !== v) { val[key(d)] = v; changed = true; } }
       /* Meer transistors kunnen dezelfde collector hebben: één open transistor is genoeg. */
@@ -299,43 +365,69 @@ export function settle(c: Circuit, state: State = {}, mem: Mem = {}): Settled {
     }
     throw new Error('De schakeling komt niet tot rust');
   };
-  relax();
-  for (const chip of Object.values(N.chips)) {
-    if (chip.type !== '74HC4017') continue;
-    const clk = pin(chip, 14), previous = mem[chip.id + '.clock'] ?? clk;
-    const count = mem[chip.id + '.count'] ?? 0;
-    val[chip.id + '.count'] = pin(chip, 15) ? 0 : (!previous && clk && !pin(chip, 13) ? (count + 1) % 10 : count);
-    val[chip.id + '.clock'] = clk;
-  }
-  relax();
-  /* Flip-flops nemen hun ingang alleen over op het moment dat de klok van 0 naar 1 gaat. */
-  const done = new Set<string>();
+
+  /*
+   * Onderdelen met geheugen kijken alleen als hun klok van 0 naar 1 gaat. Ze kijken allemaal op hetzelfde moment:
+   * eerst lezen ze hun ingangen, daarna veranderen ze samen. Verandert daardoor een andere klok, dan volgt er een
+   * nieuwe ronde, net zoals een teller zijn buurman laat tellen.
+   */
+  type Update = [string, number];
+  const looks: (() => Update[])[] = [], done = new Set<string>();
   for (const d of needed) {
-    const def = CHIPS[d.chip.type];
-    if (!('flops' in def)) continue;
-    const i = def.flops.findIndex((x) => x.q === d.pin || x.nq === d.pin), f = def.flops[i], id = d.chip.id + '.clk' + i;
-    if (done.has(id)) continue;
-    done.add(id);
-    const clk = pin(d.chip, f.clk), before = mem[id] ?? clk;
-    let q = val[d.chip.id + '.' + f.q] ?? 0;
-    if (!pin(d.chip, f.pre)) q = 1; else if (!pin(d.chip, f.clr)) q = 0; else if (!before && clk) q = pin(d.chip, f.d);
-    val[d.chip.id + '.' + f.q] = q; val[d.chip.id + '.' + f.nq] = q ? 0 : 1; val[id] = clk;
+    const def = CHIPS[d.chip.type], chip = d.chip;
+    if ('flops' in def) {
+      const i = def.flops.findIndex((x) => x.q === d.pin || x.nq === d.pin), f = def.flops[i], id = chip.id + '.clk' + i;
+      if (done.has(id)) continue;
+      done.add(id);
+      looks.push(() => {
+        const clk = pin(chip, f.clk), before = val[id] ?? clk;
+        let q = val[chip.id + '.' + f.q] ?? 0;
+        if (!pin(chip, f.pre)) q = 1; else if (!pin(chip, f.clr)) q = 0; else if (!before && clk) q = pin(chip, f.d);
+        return [[chip.id + '.' + f.q, q], [chip.id + '.' + f.nq, q ? 0 : 1], [id, clk]];
+      });
+    } else if ('counter' in def) {
+      const c = def.counter, id = chip.id + '.cnt';
+      if (done.has(id)) continue;
+      done.add(id);
+      looks.push(() => {
+        const clk = pin(chip, c.clk), before = val[id] ?? clk;
+        let n = bits(c.q, (q) => val[chip.id + '.' + q] ?? 0);
+        if (!pin(chip, c.clr)) n = 0;
+        else if (!before && clk) n = !pin(chip, c.load) ? bits(c.data, (p) => pin(chip, p)) : c.en.every((p) => pin(chip, p)) ? (n + 1) & 15 : n;
+        return [...c.q.map((q, b): Update => [chip.id + '.' + q, (n >> b) & 1]), [id, clk]];
+      });
+    } else if ('updown' in def) {
+      const u = def.updown, id = chip.id + '.ud';
+      if (done.has(id)) continue;
+      done.add(id);
+      looks.push(() => {
+        const up = pin(chip, u.up), down = pin(chip, u.down), upBefore = val[id + 'u'] ?? up, downBefore = val[id + 'd'] ?? down;
+        let n = upDown(chip, u);
+        if (!pin(chip, u.clr) && pin(chip, u.load)) {
+          if (!upBefore && up && down) n = n >= u.max ? 0 : n + 1;
+          else if (!downBefore && down && up) n = n === 0 ? u.max : n - 1;
+        }
+        return [...u.q.map((q, b): Update => [chip.id + '.' + q, (n >> b) & 1]), [id + 'u', up], [id + 'd', down]];
+      });
+    } else if ('outputs' in def) {
+      const id = chip.id + '.clock';
+      if (done.has(id)) continue;
+      done.add(id);
+      looks.push(() => {
+        const clk = pin(chip, 14), before = val[id] ?? clk, count = val[chip.id + '.count'] ?? 0;
+        return [[chip.id + '.count', pin(chip, 15) ? 0 : !before && clk && !pin(chip, 13) ? (count + 1) % 10 : count], [id, clk]];
+      });
+    }
   }
-  /* Tellers tellen één op als de klok van 0 naar 1 gaat. */
-  for (const d of needed) {
-    const def = CHIPS[d.chip.type];
-    if (!('counter' in def)) continue;
-    const c = def.counter, id = d.chip.id + '.cnt';
-    if (done.has(id)) continue;
-    done.add(id);
-    const clk = pin(d.chip, c.clk), before = mem[id] ?? clk, bits = (ps: number[], get: (p: number) => number) => ps.reduce((sum, p, b) => sum + (get(p) << b), 0);
-    let n = bits(c.q, (q) => val[d.chip.id + '.' + q] ?? 0);
-    if (!pin(d.chip, c.clr)) n = 0;
-    else if (!before && clk) n = !pin(d.chip, c.load) ? bits(c.data, (p) => pin(d.chip, p)) : c.en.every((p) => pin(d.chip, p)) ? (n + 1) & 15 : n;
-    c.q.forEach((q, b) => { val[d.chip.id + '.' + q] = (n >> b) & 1; });
-    val[id] = clk;
+  for (let round = 0; ; round++) {
+    relax();
+    if (!looks.length) break;
+    if (round > 300) throw new Error('De schakeling komt niet tot rust');
+    const updates = looks.flatMap((look) => look());
+    let changed = false;
+    for (const [k, v] of updates) if (val[k] !== v) { val[k] = v; changed = true; }
+    if (!changed) break;
   }
-  if (done.size) relax();
   const out: Leds = {};
   for (const l of lit) out[l.id] = value(N.find(l.a.net)) === 1 && value(N.find(l.k.net)) === 0 ? 1 : 0;
   return { leds: out, mem: val };
@@ -407,8 +499,9 @@ export function checkCircuit(c: Circuit): string[] {
   const errors: string[] = [], parts = allParts(c);
   if (!parts.length) return errors;
   const used = new Set<string>();
+  const boards = c.boards ?? 1, railNets = (N: Nets, sign: '+' | '-') => Array.from({ length: boards }, (_, b) => ['L', 'R'].map((side) => N.net(onBoard(b + 1, side + sign)))).flat();
   for (const p of parts) for (const t of terminals(p)) {
-    if (t.row < 1 || t.row > (c.rows ?? ROWS)) errors.push('Gat buiten het bord: ' + t.key);
+    if (t.row < 1 || t.row > (c.rows ?? ROWS) || t.board > boards) errors.push('Gat buiten het bord: ' + t.key);
     if (used.has(t.key)) errors.push('Twee pootjes in gat ' + t.key);
     used.add(t.key);
   }
@@ -423,16 +516,18 @@ export function checkCircuit(c: Circuit): string[] {
     const label = (c.sequence ? 'stap ' + (n + 1) + ' ' : '') + JSON.stringify(st), N = buildNets(c, st);
     for (const side of ['L', 'R']) if (N.net(side + '+') === N.net(side + '-')) errors.push('Kortsluiting tussen plus en min bij ' + label);
     if (N.net('L+') === N.net('R-') || N.net('R+') === N.net('L-')) errors.push('Kortsluiting tussen links en rechts bij ' + label);
+    if (boards > 1) { const minus = new Set(railNets(N, '-')); if (railNets(N, '+').some((n) => minus.has(n))) errors.push('Kortsluiting tussen plus en min bij ' + label); }
     const want = c.sequence ? c.logic(st, prev, was) : c.logic(st);
+    const shown = Object.keys(want).filter((k) => !hidden(k));
     if (c.simulate) {
       try {
         const r = settle(c, st, c.sequence ? mem : {});
         mem = r.mem;
-        for (const k of Object.keys(want)) if ((want[k] ? 1 : 0) !== r.leds[k]) errors.push('LED ' + k + ' wijkt af bij ' + label);
+        for (const k of shown) if ((want[k] ? 1 : 0) !== r.leds[k]) errors.push('LED ' + k + ' wijkt af bij ' + label);
       } catch (e) { errors.push((e as Error).message + ' bij ' + label); }
     }
     const paths = flowPaths(c, st, want);
-    for (const k of Object.keys(want).filter((x) => want[x])) if (!paths.some((p) => p.led === k)) errors.push('LED ' + k + ' brandt zonder gesloten kring bij ' + label);
+    for (const k of shown.filter((x) => want[x])) if (!paths.some((p) => p.led === k)) errors.push('LED ' + k + ' brandt zonder gesloten kring bij ' + label);
     prev = want; was = st;
   });
   for (const chk of c.checks) {

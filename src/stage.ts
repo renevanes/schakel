@@ -10,6 +10,9 @@ const COL: Record<string, number> = { red: 0xe23b3b, green: 0x2fb457, yellow: 0x
 const BAND: Record<string, number> = { green: 0x31834c, brown: 0x7a4a1e, black: 0x111111, red: 0xd22b2b, orange: 0xf07a13, yellow: 0xf2c200 };
 const BANDS: Record<number, string[]> = { 220: ['red', 'red', 'brown'], 1000: ['brown', 'black', 'red'], 10000: ['brown', 'black', 'orange'], 100000: ['brown', 'black', 'yellow'], 1000000: ['brown','black','green'] };
 const AMBER = 0xffb000;
+/** Borden liggen naast elkaar; elk bord is 19 breed, inclusief de rand. */
+const BOARD_W = 19;
+const ox = (board = 1) => (board - 1) * BOARD_W;
 const reduced = typeof matchMedia === 'function' && matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 interface Built { part: Part; step: number; group: T.Group; mats: T.MeshStandardMaterial[]; hl: boolean }
@@ -19,7 +22,7 @@ interface Flow { pts: T.Vector3[]; cum: number[]; total: number; dots: T.Mesh[] 
 export class Stage {
   private renderer: T.WebGLRenderer;
   private scene = new T.Scene();
-  private cam = new T.PerspectiveCamera(35, 1, 0.1, 400);
+  private cam = new T.PerspectiveCamera(35, 1, 0.1, 900);
   private root = new T.Group();
   private rings = new T.Group();
   private flowGroup = new T.Group();
@@ -39,7 +42,7 @@ export class Stage {
   private ro: ResizeObserver;
   private raf = 0;
 
-  constructor(private el: HTMLElement, private rows = 30) {
+  constructor(private el: HTMLElement, private rows = 30, private boards = 1) {
     this.renderer = new T.WebGLRenderer({ antialias: true, alpha: true });
     this.renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
     el.prepend(this.renderer.domElement);
@@ -48,10 +51,10 @@ export class Stage {
     sun.position.set(10, 30, 18);
     this.scene.add(sun, this.root, this.rings, this.flowGroup);
     this.board();
-    this.dimCanvas.width = 19 * 12; this.dimCanvas.height = (this.rows + 2) * 12;
+    this.dimCanvas.width = BOARD_W * this.boards * 12; this.dimCanvas.height = (this.rows + 2) * 12;
     this.dimTex = new T.CanvasTexture(this.dimCanvas);
-    const dim = new T.Mesh(new T.PlaneGeometry(19, this.rows + 2).rotateX(-Math.PI / 2), new T.MeshBasicMaterial({ map: this.dimTex, transparent: true, depthWrite: false }));
-    dim.position.set(8, 0.012, (this.rows - 1) / 2);
+    const dim = new T.Mesh(new T.PlaneGeometry(BOARD_W * this.boards, this.rows + 2).rotateX(-Math.PI / 2), new T.MeshBasicMaterial({ map: this.dimTex, transparent: true, depthWrite: false }));
+    dim.position.set(this.midX(), 0.012, (this.rows - 1) / 2);
     this.scene.add(dim);
     this.bind();
     this.ro = new ResizeObserver(() => this.resize());
@@ -61,7 +64,9 @@ export class Stage {
   }
 
   /* ---------- hulpjes ---------- */
-  private pos(t: Hole, y = 0): T.Vector3 { return new T.Vector3(X[t.col], y, t.row - 1); }
+  private pos(t: Hole, y = 0): T.Vector3 { return new T.Vector3(X[t.col] + ox(t.board), y, t.row - 1); }
+  /** Het midden van alle borden samen. */
+  private midX(): number { return 8 + ox(this.boards) / 2; }
   private mat(color: number, opts: T.MeshStandardMaterialParameters = {}): T.MeshStandardMaterial {
     const m = new T.MeshStandardMaterial({ color, roughness: 0.55, metalness: 0.05, ...opts });
     this.mats.push(m);
@@ -122,11 +127,15 @@ export class Stage {
       g.fillStyle = '#2a2a2a';
       for (const k of Object.keys(X)) g.fillRect(px(X[k]) - 0.15 * s, pz(r - 1) - 0.15 * s, 0.3 * s, 0.3 * s);
     }
-    const base = new T.Mesh(new T.BoxGeometry(19, 0.8, this.rows + 2), new T.MeshStandardMaterial({ color: 0xe6e0d0, roughness: 0.8 }));
-    base.position.set(8, -0.41, (this.rows - 1) / 2);
-    const top = new T.Mesh(new T.PlaneGeometry(19, this.rows + 2).rotateX(-Math.PI / 2), new T.MeshStandardMaterial({ map: this.texture(c), roughness: 0.85 }));
-    top.position.set(8, 0, (this.rows - 1) / 2);
-    this.scene.add(base, top);
+    const baseGeo = new T.BoxGeometry(BOARD_W - 0.2, 0.8, this.rows + 2), baseMat = new T.MeshStandardMaterial({ color: 0xe6e0d0, roughness: 0.8 });
+    const topGeo = new T.PlaneGeometry(BOARD_W - 0.2, this.rows + 2).rotateX(-Math.PI / 2), topMat = new T.MeshStandardMaterial({ map: this.texture(c), roughness: 0.85 });
+    for (let b = 1; b <= this.boards; b++) {
+      const base = new T.Mesh(baseGeo, baseMat), top = new T.Mesh(topGeo, topMat);
+      base.position.set(8 + ox(b), -0.41, (this.rows - 1) / 2);
+      top.position.set(8 + ox(b), 0, (this.rows - 1) / 2);
+      this.scene.add(base, top);
+      if (this.boards > 1) { const tag = this.sprite(String(b), 2.4); tag.position.set(8 + ox(b), 1.2, -3.4); this.scene.add(tag); }
+    }
   }
   /** Vervaagt alle rijen buiten het stuk dat nu meedoet. */
   private setWindow(holes: Hole[]): void {
@@ -134,9 +143,10 @@ export class Stage {
     g.clearRect(0, 0, this.dimCanvas.width, this.dimCanvas.height);
     if (holes.length) {
       const rows = holes.map((h) => h.row), r0 = Math.min(...rows), r1 = Math.max(...rows);
+      const boards = holes.map((h) => h.board), b0 = Math.min(...boards), b1 = Math.max(...boards);
       g.fillStyle = 'rgba(238,234,224,0.76)';
       g.fillRect(0, 0, this.dimCanvas.width, this.dimCanvas.height);
-      g.clearRect(0, (r0 - 1 - 1.1 + 1.5) * s, this.dimCanvas.width, (r1 - r0 + 2.2) * s);
+      g.clearRect(ox(b0) * s, (r0 - 1 - 1.1 + 1.5) * s, (ox(b1) - ox(b0) + BOARD_W) * s, (r1 - r0 + 2.2) * s);
     }
     this.dimTex.needsUpdate = true;
   }
@@ -195,19 +205,20 @@ export class Stage {
     this.ledObjs[p.id] = { lens, glow };
   }
   private drawBtn(p: Extract<Part, { t: 'btn' }>): void {
-    this.mesh(new T.BoxGeometry(2.6, 0.8, 2.5), this.mat(0x2a3138), 8, 0.42, p.row);
-    for (const x of [6.5, 9.5]) for (const r of [p.row, p.row + 2]) this.mesh(new T.BoxGeometry(0.22, 0.6, 0.22), this.mat(COL.metal), x, 0.12, r - 1);
-    this.btnObjs[p.id] = this.mesh(new T.CylinderGeometry(0.75, 0.75, 0.5, 24), this.mat(p.id === 'B' ? COL.red : COL.blue), 8, 1.05, p.row);
+    const o = ox(p.board);
+    this.mesh(new T.BoxGeometry(2.6, 0.8, 2.5), this.mat(0x2a3138), 8 + o, 0.42, p.row);
+    for (const x of [6.5, 9.5]) for (const r of [p.row, p.row + 2]) this.mesh(new T.BoxGeometry(0.22, 0.6, 0.22), this.mat(COL.metal), x + o, 0.12, r - 1);
+    this.btnObjs[p.id] = this.mesh(new T.CylinderGeometry(0.75, 0.75, 0.5, 24), this.mat(p.id === 'B' ? COL.red : COL.blue), 8 + o, 1.05, p.row);
   }
   private drawNpn(p: Extract<Part, { t: 'npn' }>): void {
-    const x = X[p.col], z = p.row;
+    const x = X[p.col] + ox(p.board), z = p.row;
     /* De platte kant wijst naar links (kolom a). Dan is de bovenste poot de collector. */
     this.mesh(new T.CylinderGeometry(0.9, 0.9, 1.15, 24, 1, false, 0, Math.PI), this.mat(0x23272c, { side: T.DoubleSide }), x - 0.35, 1.4, z);
     this.mesh(new T.PlaneGeometry(1.8, 1.15).rotateY(-Math.PI / 2), this.mat(0x3a4047, { side: T.DoubleSide }), x - 0.35, 1.4, z);
     for (let i = 0; i < 3; i++) this.mesh(new T.CylinderGeometry(0.05, 0.05, 1.1, 8), this.mat(COL.metal), x, 0.33, p.row - 1 + i);
   }
   private drawChip(p: Extract<Part, { t: 'chip' }>): void {
-    const N = CHIPS[p.type].pins, half = N / 2, z0 = p.row - 1, len = half - 0.1, w = 270, hgt = Math.round((w * len) / 2.7);
+    const N = CHIPS[p.type].pins, half = N / 2, z0 = p.row - 1, len = half - 0.1, w = 270, hgt = Math.round((w * len) / 2.7), o = ox(p.board);
     const [c, g] = this.canvas(w, hgt);
     g.fillStyle = '#17191c'; g.fillRect(0, 0, w, hgt);
     g.fillStyle = '#3d444c'; g.beginPath(); g.arc(w / 2, 0, 26, 0, Math.PI); g.fill(); g.beginPath(); g.arc(46, 54, 9, 0, 7); g.fill();
@@ -218,10 +229,10 @@ export class Stage {
       g.textAlign = 'left'; g.fillText(String(i + 1), 8, y); g.textAlign = 'right'; g.fillText(String(N - i), w - 8, y);
     }
     const side = this.mat(0x17191c), topM = this.mat(0xffffff, { map: this.texture(c) });
-    this.mesh(new T.BoxGeometry(2.7, 0.75, len), [side, side, topM, side, side, side], 8, 0.72, z0 + (half - 1) / 2);
+    this.mesh(new T.BoxGeometry(2.7, 0.75, len), [side, side, topM, side, side, side], 8 + o, 0.72, z0 + (half - 1) / 2);
     for (let i = 0; i < half; i++) for (const x of [6.5, 9.5]) {
-      this.mesh(new T.BoxGeometry(0.2, 0.7, 0.3), this.mat(COL.metal), x, 0.2, z0 + i);
-      this.mesh(new T.BoxGeometry(0.3, 0.1, 0.3), this.mat(COL.metal), x < 8 ? 6.6 : 9.4, 0.55, z0 + i);
+      this.mesh(new T.BoxGeometry(0.2, 0.7, 0.3), this.mat(COL.metal), x + o, 0.2, z0 + i);
+      this.mesh(new T.BoxGeometry(0.3, 0.1, 0.3), this.mat(COL.metal), (x < 8 ? 6.6 : 9.4) + o, 0.55, z0 + i);
     }
   }
   private drawCap(p: Extract<Part, { t: 'cap' }>): void {
@@ -254,8 +265,8 @@ export class Stage {
    * draai het bord een kwartslag om het cijfer recht te lezen.
    */
   private drawSeg(p: Extract<Part, { t: 'seg' }>): void {
-    const cx = 7.5, cz = p.row + 1;
-    for (let i = 0; i < 5; i++) for (const x of [4.5, 10.5]) this.mesh(new T.BoxGeometry(0.2, 0.7, 0.2), this.mat(COL.metal), x, 0.2, p.row - 1 + i);
+    const o = ox(p.board), cx = 7.5 + o, cz = p.row + 1;
+    for (let i = 0; i < 5; i++) for (const x of [4.5, 10.5]) this.mesh(new T.BoxGeometry(0.2, 0.7, 0.2), this.mat(COL.metal), x + o, 0.2, p.row - 1 + i);
     this.mesh(new T.BoxGeometry(6.6, 1.1, 4.6), this.mat(0x1b1f24), cx, 0.75, cz);
     /* u loopt naar rechts in het cijfer (= +z), v naar boven (= +x). */
     const bars: Record<string, [number, number, boolean]> = { a: [0, 1.7, true], b: [0.95, 0.85, false], c: [0.95, -0.85, false], d: [0, -1.7, true], e: [-0.95, -0.85, false], f: [-0.95, 0.85, false], g: [0, 0, true] };
@@ -318,7 +329,8 @@ export class Stage {
     if (!pts.length) return;
     const c = pts.reduce((s, v) => s.add(v), new T.Vector3()).multiplyScalar(1 / pts.length);
     const spread = Math.max(...pts.map((v) => v.distanceTo(c)));
-    this.goal.x = c.x * 0.6 + 8 * 0.4; this.goal.z = c.z; this.goal.r = Math.max(minR, Math.min(60, 22 + spread * 2.4));
+    const board = 8 + Math.max(0, Math.min(this.boards - 1, Math.round((c.x - 8) / BOARD_W))) * BOARD_W;
+    this.goal.x = c.x * 0.6 + board * 0.4; this.goal.z = c.z; this.goal.r = Math.max(minR, Math.min(Math.max(60, this.wideR() * 0.8), 22 + spread * 2.4));
   }
   private ring(v: T.Vector3): void {
     const r = new T.Mesh(new T.RingGeometry(0.34, 0.52, 24).rotateX(-Math.PI / 2), new T.MeshBasicMaterial({ color: AMBER, depthTest: false, transparent: true }));
@@ -388,8 +400,11 @@ export class Stage {
   }
 
   /* ---------- camera en bediening ---------- */
-  viewAll(): void { Object.assign(this.goal, { x: 8, z: (this.rows - 1) / 2, r: this.rows * 1.94, ph: 0.82, th: 0.4 }); }
-  viewTop(): void { Object.assign(this.goal, { ph: 0.03, th: 0, x: 8, z: (this.rows - 1) / 2, r: this.rows * 2.07 }); }
+  /** Hoe ver de camera weg moet om alle borden naast elkaar te zien. */
+  private wideR(): number { return this.boards > 1 ? (BOARD_W * this.boards + 4) / (2 * Math.tan((this.cam.fov * Math.PI) / 360) * Math.max(0.5, this.cam.aspect)) : 0; }
+  private maxR(): number { return Math.max(80, this.rows * 2.5, this.wideR() * 1.3); }
+  viewAll(): void { Object.assign(this.goal, { x: this.midX(), z: (this.rows - 1) / 2, r: Math.max(this.rows * 1.94, this.wideR()), ph: 0.82, th: 0.4 }); }
+  viewTop(): void { Object.assign(this.goal, { ph: 0.03, th: 0, x: this.midX(), z: (this.rows - 1) / 2, r: Math.max(this.rows * 2.07, this.wideR()) }); }
   private bind(): void {
     const el = this.renderer.domElement, ptr = new Map<number, [number, number]>();
     let pinch = 0;
@@ -403,14 +418,14 @@ export class Stage {
         this.goal.ph = Math.max(0.03, Math.min(1.45, this.goal.ph - (e.clientY - prev[1]) * 0.006));
       } else if (ptr.size === 2) {
         const p = [...ptr.values()], d = Math.hypot(p[0][0] - p[1][0], p[0][1] - p[1][1]);
-        if (pinch) this.goal.r = Math.max(12, Math.min(Math.max(80, this.rows * 2.5), this.goal.r * (pinch / d)));
+        if (pinch) this.goal.r = Math.max(12, Math.min(this.maxR(), this.goal.r * (pinch / d)));
         pinch = d;
       }
     });
     const up = (e: PointerEvent) => { ptr.delete(e.pointerId); pinch = 0; };
     el.addEventListener('pointerup', up);
     el.addEventListener('pointercancel', up);
-    el.addEventListener('wheel', (e) => { e.preventDefault(); this.goal.r = Math.max(12, Math.min(Math.max(80, this.rows * 2.5), this.goal.r * (1 + Math.sign(e.deltaY) * 0.08))); }, { passive: false });
+    el.addEventListener('wheel', (e) => { e.preventDefault(); this.goal.r = Math.max(12, Math.min(this.maxR(), this.goal.r * (1 + Math.sign(e.deltaY) * 0.08))); }, { passive: false });
   }
   private resize(): void {
     const w = this.el.clientWidth, h = this.el.clientHeight;
