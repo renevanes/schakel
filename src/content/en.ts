@@ -30,7 +30,7 @@ const lessons: Record<string, LessonText> = { ...lessons1, ...lessons2, ...lesso
 
 /** name, what, spec, note */
 const parts: Record<string, [string, string, string, string?]> = {
-  cer: ["Ceramic capacitor", "A small two-legged disc that smooths the power supply or delays a signal when paired with a resistor.", "100 nF · 104 · ≥ 10 V"],
+  cer: ["Ceramic capacitor", "A small two-legged disc that smooths the power supply or delays a signal when paired with a resistor.", "100 nF · 104 · ≥ 10 V", "Out of stock on December 6, 2026. Expect a few weeks of delivery time."],
   c14: ["Switching block 74HC14", "Turns a slowly changing signal into a clean edge.", "74HC14 · DIP-14"],
   c4017: ["Step counter 74HC4017", "Selects the next output on each tick. Its patch lead chooses the instruction.", "74HC4017 · DIP-16"],
   bb: ['Board (breadboard)', 'The plate with holes that you build everything on, without soldering. Most drawings use the first 30 rows. The program build needs at least 60 rows.', '830 holes'],
@@ -49,7 +49,7 @@ const parts: Record<string, [string, string, string, string?]> = {
   c86: ['Block 74HC86', 'Four gatekeepers that say yes when the inputs differ (XOR).', '14 legs, DIP'],
   c161: ['Block 74HC161', 'A counter that moves one further at every tick, from 0 to 15.', '16 legs, DIP'],
   c4511: ['Block 74HC4511', 'Turns a number into the bars of a digit.', '16 legs, DIP', 'DigiKey charges shipping on orders under 75 euros. The CD4511 also works and fits in the same place.'],
-  seg: ['Digit displays (7-segment)', 'Seven lights in the shape of an 8, with one shared minus (common cathode).', '0.56 inch, 5 pieces', 'Choose a display with a common cathode. Other colors work too.'],
+  seg: ['Digit displays (7-segment)', 'Seven lights in the shape of an 8, with one shared minus (common cathode).', '0.56 inch (14 mm), each', 'Choose a display with a common cathode. Other colors work too.'],
   c283: ['Block 74HC283', 'Adds two numbers of four lights each. The heart of your calculator.', '16 legs, DIP'],
 };
 
@@ -125,7 +125,7 @@ function same(a: number, b: number, what: string): void {
 }
 
 export const en: Content = {
-  checked: 'November 30, 2026',
+  checked: 'December 6, 2026',
   parts: Object.fromEntries(Object.entries(nl.parts).map(([id, p]) => {
     const [name, what, spec, note] = need(parts[id], 'onderdeel ' + id);
     return [id, { ...p, name, what, spec, note }];

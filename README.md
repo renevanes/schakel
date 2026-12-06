@@ -81,7 +81,7 @@ De tests controleren ook zichzelf: een verkeerd gestoken draadje, een chip zonde
 - Van de tikker en het nachtlampje is alleen de bedrading gecontroleerd. Het tempo en de lichtgevoeligheid zijn berekend, niet gemeten.
 - Hoofdstuk Computer mist nog de les Jouw eerste programma. Die past niet zonder meer op een bord van 30 rijen en vraagt een eigen ontwerp.
 - Hoofdstuk De grote rekenmachine heeft alleen de eerste les, Rekenen tot 255. De telmachine, drie cijfers, keer, delen en het complete apparaat staan als Volgt. Ze vragen schakelingen over meer borden en twee nieuwe blokjes (74HC192 en 74HC193).
-- De drukknop heeft nog geen gecontroleerde bestellink en de voeding nog geen prijs.
+- De voeding heeft nog geen prijs in de bestellijst; die staat op de pagina van de winkel.
 - Er zijn nog geen dozen te koop; bestellen gaat per onderdeel. De winkels hebben geen link die een heel mandje vult, dus de bestellijst opent elk onderdeel apart.
 - De Engelse versie is een vertaling die niet door een moedertaalspreker is nagelezen. De winkels in de bestellijst zijn Nederlands, en de wijzigingsregels ook.
 - Het 3D-deel is ongeveer 570 kB (143 kB gecomprimeerd) en laadt pas bij het openen van een les.
