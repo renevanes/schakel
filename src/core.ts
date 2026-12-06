@@ -47,6 +47,8 @@ export interface Circuit {
   logic: (s: State, prev?: Leds, was?: State) => Leds;
   /** Schakelingen met geheugen worden getest met een reeks standen in volgorde. */
   sequence?: State[];
+  /** Bij meer dan 12 ingangen zijn alle standen te veel om na te rekenen. Dan worden alleen deze standen getest. */
+  cases?: State[];
   /** true: de LED's worden ook uit de bedrading zelf berekend en vergeleken met logic. */
   simulate?: boolean;
   /** Een rondleiding langs onderdelen: ze staan op het bord, maar vormen geen schakeling. */
@@ -400,6 +402,7 @@ export function flowPaths(c: Circuit, state: State, leds: Leds): FlowPath[] {
 }
 
 /* ---------- Controle van een hele schakeling. Een lege lijst betekent: goed. ---------- */
+const MAX_INPUTS = 12;
 export function checkCircuit(c: Circuit): string[] {
   const errors: string[] = [], parts = allParts(c);
   if (!parts.length) return errors;
@@ -412,6 +415,8 @@ export function checkCircuit(c: Circuit): string[] {
   if (c.tour) return errors;
   const ids = c.inputs.map((i) => i.id), runs: State[] = [];
   if (c.sequence) runs.push(...c.sequence);
+  else if (c.cases) runs.push(...c.cases);
+  else if (ids.length > MAX_INPUTS) errors.push('Te veel ingangen om elke stand na te rekenen: geef cases op');
   else for (let m = 0; m < 1 << ids.length; m++) { const st: State = {}; ids.forEach((id, i) => { st[id] = !!(m & (1 << i)); }); runs.push(st); }
   let mem: Mem = {}, prev: Leds = {}, was: State = {};
   runs.forEach((st, n) => {
@@ -445,6 +450,8 @@ export function checkCircuit(c: Circuit): string[] {
   return errors;
 }
 
-/** Het getal dat vier ingangen samen voorstellen, bijvoorbeeld A1 tot en met A4. */
-export const num = (s: State, k: string): number => (s[k + '1'] ? 1 : 0) + (s[k + '2'] ? 2 : 0) + (s[k + '3'] ? 4 : 0) + (s[k + '4'] ? 8 : 0);
+/** Het getal dat de ingangen samen voorstellen, bijvoorbeeld A1 tot en met A4, of A1 tot en met A8. */
+export const num = (s: State, k: string): number => Array.from({ length: 8 }, (_, i): number => (s[k + (i + 1)] ? 1 << i : 0)).reduce((a, b) => a + b, 0);
+/** De stand van de ingangen voor getal v, met bits ingangen: numState('A', 5) zet A1 en A3 aan. */
+export const numState = (k: string, v: number, bits = 8): State => Object.fromEntries(Array.from({ length: bits }, (_, i) => [k + (i + 1), !!((v >> i) & 1)]));
 
