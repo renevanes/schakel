@@ -9,6 +9,7 @@ import { lessonEstimate } from './lesson-guide';
 import { BTN, CAP, CHIP, DIGITS, LDR, LED, NPN, PWR, R, SEG, SEGMENTS, TG, W, num, numState, type State } from '../core';
 import { uitleg } from './nl-uitleg';
 import { workshop } from "./workshop";
+import { calculator } from './rekenmachine';
 import type { Content, Lesson, PartInfo, Step, Term } from './types';
 
 const TT = 'https://www.tinytronics.nl/';
@@ -36,6 +37,10 @@ const parts: Record<string, PartInfo> = {
   c4511: { name: 'Blokje 74HC4511', what: 'Zet een getal om in de streepjes van een cijfer.', spec: '16 pootjes, DIP', price: 1.4, shop: 'DigiKey', url: 'https://www.digikey.nl/en/products/detail/texas-instruments/CD74HC4511E/555825', note: 'DigiKey rekent onder de 75 euro verzendkosten. De CD4511 werkt ook en past op dezelfde plek.' },
   seg: { name: 'Cijferschermpjes (7-segment)', what: 'Zeven lampjes in de vorm van een 8, met één gezamenlijke min (common cathode).', spec: '0,56 inch (14 mm), per stuk', price: 0.95, shop: 'Bits & Parts', url: 'https://www.bitsandparts.nl/Cijferdisplay-LED-7-segments-1-4cm-blauw-enkel-common-cathode-p119058', note: 'Kies een schermpje met common cathode. Andere kleuren werken ook.' },
   c283: { name: 'Blokje 74HC283', what: 'Telt twee getallen van vier lampjes bij elkaar op. Het hart van je rekenmachine.', spec: '16 pootjes, DIP', price: 0.9, shop: 'TinyTronics', url: TT + 'nl/componenten/ic%27s-en-microcontrollerchips/ic%27s/sn74hc283n-4-bit-binaire-full-adder-16-pin-dip' },
+  c193: { name: 'Blokje 74HC193', what: 'Een teller die omhoog en omlaag telt, van 0 tot en met 15. Je kunt er ook in één keer een getal in zetten.', spec: '16 pootjes, DIP', price: 0.86, shop: 'TME', url: 'https://www.tme.eu/nl/details/sn74hc193n/tellers-delers/texas-instruments/', note: 'TME rekent verzendkosten. Bestel de 74HC192 en de 74HC193 daarom samen.' },
+  c192: { name: 'Blokje 74HC192', what: 'Een teller die omhoog en omlaag telt, van 0 tot en met 9: precies één cijfer van een gewoon getal.', spec: '16 pootjes, DIP', price: 1.14, shop: 'TME', url: 'https://www.tme.eu/nl/details/cd74hc192e/tellers-delers/texas-instruments/', note: 'TME rekent verzendkosten. Bestel de 74HC192 en de 74HC193 daarom samen.' },
+  c32: { offers: [{ shop: 'TME', url: 'https://www.tme.eu/nl/details/sn74hc32n/poorten-inverters/texas-instruments/', price: 0.73 }], name: 'Blokje 74HC32', what: 'Vier poortwachters die ja zeggen als minstens één ingang ja zegt (OR).', spec: '14 pootjes, DIP', price: 1.0, shop: 'TinyTronics', url: TT + 'nl/componenten/ic%27s-en-microcontrollerchips/ic%27s/sn74hc32n-2-input-or-poort-4-kanalen-14-pin-dip', note: 'Op 6 december 2026 had geen van beide winkels hem op voorraad. Reken op een paar weken levertijd.' },
+  dupont: { name: 'Lange draadjes (20 cm)', what: 'Soepele draadjes met een pinnetje aan beide kanten. Daarmee verbind je prikborden die naast elkaar liggen.', spec: '20 cm, 10 stuks', price: 0.75, shop: 'TinyTronics', url: TT + 'nl/kabels-en-connectoren/kabels-en-adapters/prototyping-draden/dupont-compatible-en-jumper/dupont-jumper-draad-male-male-20cm-10-draden', pack: 10, note: 'Verpakking met 10 draadjes.' },
 };
 
 const glossary: Record<string, Term> = {
@@ -104,12 +109,12 @@ const raw: RawLesson[] = [
     predict: { q: 'Welke poot van een lampje gaat naar de kant van plus?', opts: ['De lange poot', 'De korte poot', 'Dat maakt niet uit'], a: 0, why: 'Een lampje laat stroom maar in één richting door. De lange poot is de kant van plus.' },
     steps: [
       { text: 'Dit is het [[prikbord|breadboard]]. Hierop bouw je alles, zonder lijm of soldeer. Elk gaatje heeft een letter en een rijnummer. Het gaatje <b>a5</b> zit in kolom a, rij 5.', add: [] },
-      { text: 'Een <b>draadje</b> heeft aan elke kant een stevig pinnetje. Je steekt het recht in een gaatje tot het vastzit.', add: [W('b4', 'b9', 'yellow')] },
+      { text: 'Een <b>draadje</b> heeft aan elke kant een stevig pinnetje. Je steekt het recht in een gaatje tot het vastzit. Voor de grote rekenmachine leg je borden naast elkaar. Lange, soepele draadjes van 20 cm verbinden ze.', add: [W('b4', 'b9', 'yellow')] },
       { text: 'Het [[lampje|led]] heeft twee pootjes: een lange en een korte.', add: [LED('d12', 'd13', 'red', 'T1')] },
       { text: 'De [[stroomrem|weerstand]] is een klein staafje met gekleurde ringen. Hij mag er in beide richtingen in.', add: [R('g4', 'g9', 220)] },
       { text: 'De [[knop|schakelaar]] heeft vier pootjes en past precies over de gleuf in het midden van het bord.', add: [BTN(16, 'T2')] },
       { text: 'Het [[stroomdeurtje|transistor]] is een zwart dopje met een platte kant en drie pootjes.', add: [NPN('h', 12)] },
-      { text: 'Een [[zwart blokje|chip]] heeft pootjes aan twee kanten en staat over de middengleuf. Op de bovenkant staat zijn naam, bijvoorbeeld <b>74HC08</b>. Later maakt de 74HC14 van een druk één nette tik. De 74HC4017 telt die tikken en wijst de volgende opdracht aan. Het kleine schijfje met opschrift 104 is een keramische condensator van 100 nanofarad. Deze houdt de voeding bij een blokje stabiel.', add: [CHIP('74HC08', 22, 'T3')] },
+      { text: 'Een [[zwart blokje|chip]] heeft pootjes aan twee kanten en staat over de middengleuf. Op de bovenkant staat zijn naam, bijvoorbeeld <b>74HC08</b>. Later maakt de 74HC14 van een druk één nette tik. De 74HC4017 telt die tikken en wijst de volgende opdracht aan. Voor de grote rekenmachine komen er nog drie bij: de 74HC32 zegt ja als minstens één ingang ja zegt, en de 74HC193 en de 74HC192 tellen omhoog en omlaag, tot 15 en tot 9. Het kleine schijfje met opschrift 104 is een keramische condensator van 100 nanofarad. Deze houdt de voeding bij een blokje stabiel.', add: [CHIP('74HC08', 22, 'T3')] },
       { text: 'Het [[emmertje|condensator]] is een rond busje met twee pootjes. Een lichte streep wijst naar de min-kant.', add: [CAP('a14', 'L-', 100)] },
       { text: 'De [[lichtsensor|ldr]] is een plat schijfje met een kronkellijn.', add: [LDR('j7', 'R-')] },
       { text: 'Het [[cijferschermpje|segment]] heeft zeven streepjes en een puntje. Het staat over de gleuf, met vijf pootjes aan elke kant.', add: [SEG(17, 'T4')] },
@@ -953,6 +958,7 @@ const lessons: Lesson[] = raw.map((l) => {
 // Keep published lesson addresses stable while inserting the two intermediate builds.
 lessons.splice(lessons.findIndex((l) => l.slug === 'de-rekenmachine'), 0, workshop(18, 0), workshop(19, 0));
 lessons.splice(lessons.findIndex((l) => l.slug === 'de-computer-op-je-scherm') + 1, 0, workshop(20, 0));
+lessons.splice(lessons.findIndex((l) => l.slug === 'rekenen-tot-255') + 1, 0, ...calculator(lessons.find((l) => l.slug === 'rekenen-tot-255')!).nl);
 
 export const nl: Content = {
   checked: '6 december 2026',
@@ -965,7 +971,7 @@ export const nl: Content = {
     { id: 3, title: 'Rekenmachine', sub: 'Tellen en optellen met lampjes', icon: 'calc' },
     { id: 4, title: 'Geheugen', sub: 'Lampjes die onthouden en een tikker die vanzelf loopt', icon: 'memory' },
     { id: 5, title: 'Computer', sub: 'Een teller, een register, aftrekken en je eigen programma', icon: 'computer' },
-    { id: 7, title: 'De grote rekenmachine', sub: 'Plus, min, keer en delen met getallen tot 255', icon: 'calc', soon: ['De telmachine', 'Drie cijfers op een rij', 'Keer met de tikker', 'Delen met rest', 'De rekenmachine van 255'] },
+    { id: 7, title: 'De grote rekenmachine', sub: 'Plus, min, keer en delen met getallen tot 255', icon: 'calc', soon: ['Keer met de tikker', 'Delen met rest', 'Drie cijfers op een rij', 'De rekenmachine van 255'] },
     { id: 6, title: 'Eigen chips', sub: 'Extra route: bouw zelf wat er in een blokje zit', icon: 'npn' },
   ],
   lessons,

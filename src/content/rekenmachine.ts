@@ -1,0 +1,472 @@
+/**
+ * De grote rekenmachine, vanaf De telmachine. Elke les bouwt verder op het bouwwerk van de vorige les.
+ * De gaatjes worden hier uitgedeeld: elk pootje krijgt een vrij gaatje op zijn strip, en elk lampje een lege
+ * strip vlakbij. Nederlands en Engels gebruiken dezelfde onderdelen, dus ook dezelfde gaatjes.
+ */
+import { lessonEstimate } from './lesson-guide';
+import {
+  CAP, CHIP, CHIPS, DIGITS, LED, PWR, R, SEG, SEGMENTS, W, num, numState, onBoard, parseHole, pinHole, terminals,
+  type Btn, type Chip, type ChipType, type LedColor, type Leds, type Part, type State,
+} from '../core';
+import type { Input, Lesson, Step } from './types';
+
+type Words = [nl: string, en: string];
+type Language = 0 | 1;
+const ROWS = 63;
+const LEFT = 'abcde';
+/** Een lang draadje reikt tot drie borden verder. */
+const REACH = 3;
+
+/* ---------- Gaatjes uitdelen ---------- */
+
+class Plan {
+  readonly used = new Set<string>();
+  readonly chips: Record<string, Chip> = {};
+  private alias: Record<string, string[]> = {};
+  take(parts: Part[]): void { for (const p of parts) this.mark(p, true); }
+  drop(parts: Part[]): void { for (const p of parts) this.mark(p, false); }
+  private mark(p: Part, on: boolean): void {
+    const holes = p.t === 'wire' && p.toggle ? [...terminals(p), ...terminals(p, { [p.toggle]: true })] : terminals(p);
+    for (const h of holes) if (on) this.used.add(h.key); else this.used.delete(h.key);
+    if (p.t === 'chip') { if (on) this.chips[p.id] = p; else delete this.chips[p.id]; }
+  }
+  /** Een net met een naam, en de strips waar je het kunt aftappen. */
+  name(n: string, ...refs: string[]): void { this.alias[n] = refs; }
+  /** Het gaatje van een pootje ('U5.3'), of het gaatje zelf. */
+  at(ref: string): string {
+    const m = /^(U\d+)\.(\d+)$/.exec(ref);
+    if (m && !this.chips[m[1]]) throw new Error('Onbekend blokje: ' + m[1]);
+    return m ? pinHole(this.chips[m[1]], +m[2]) : (this.alias[ref] ?? [ref])[0];
+  }
+  private strip(ref: string): string[] {
+    const h = parseHole(this.at(ref));
+    return [...(LEFT.includes(h.col) ? 'abcde' : 'jihgf')].map((c) => onBoard(h.board, c + h.row));
+  }
+  /** Een vrij gaatje op de strip van ref, zo ver mogelijk van de middengleuf. */
+  hole(ref: string): string {
+    for (const r of this.alias[ref] ?? [ref]) for (const k of this.strip(r)) {
+      const key = parseHole(k).key;
+      if (!this.used.has(key)) { this.used.add(key); return k; }
+    }
+    throw new Error('Geen vrij gaatje bij ' + ref);
+  }
+  rail(board: number, side: 'L' | 'R', sign: '+' | '-', row: number): string {
+    for (let d = 0; d < ROWS; d++) for (const r of d ? [row + d, row - d] : [row]) {
+      if (r < 1 || r > ROWS) continue;
+      const k = onBoard(board, side + sign + ':' + r), key = parseHole(k).key;
+      if (!this.used.has(key)) { this.used.add(key); return k; }
+    }
+    throw new Error('Rail vol op bord ' + board);
+  }
+  /** Een gaatje in de plus- of min-rij naast de strip van ref. */
+  railBy(ref: string, sign: '+' | '-'): string {
+    const h = parseHole(this.at(ref));
+    return this.rail(h.board, LEFT.includes(h.col) ? 'L' : 'R', sign, h.row);
+  }
+  /** Een lege halve rij vlakbij, voor een lampje of een omweg. Geeft het buitenste gaatje terug. */
+  spare(ref: string, side?: 'L' | 'R'): string {
+    const h = parseHole(this.at(ref)), own = side ?? (LEFT.includes(h.col) ? 'L' : 'R');
+    for (let d = 0; d <= 12; d++) for (const r of d ? [h.row + d, h.row - d] : [h.row]) for (const s of [own, own === 'L' ? 'R' : 'L']) {
+      if (r < 1 || r > ROWS) continue;
+      const cols = s === 'L' ? 'abcde' : 'fghij';
+      if ([...cols].every((c) => !this.used.has(parseHole(onBoard(h.board, c + r)).key))) return onBoard(h.board, (s === 'L' ? 'a' : 'j') + r);
+    }
+    throw new Error('Geen lege strip bij ' + ref);
+  }
+}
+
+/* ---------- Bouwstenen ---------- */
+
+const boardOf = (h: string) => parseHole(h).board;
+
+function kit(P: Plan) {
+  const wire = (a: string, b: string, color?: string) => {
+    const x = P.hole(a), y = P.hole(b);
+    if (Math.abs(boardOf(x) - boardOf(y)) > REACH) throw new Error('Draad te lang: ' + a + ' → ' + b);
+    return W(x, y, color);
+  };
+  const tie = (ref: string, sign: '+' | '-') => W(P.hole(ref), P.railBy(ref, sign));
+  const ties = (refs: string[], sign: '+' | '-') => refs.map((r) => tie(r, sign));
+  const chip = (type: ChipType, row: number, id: string, board: number) => { const c = CHIP(type, row, id, board); P.take([c]); return c; };
+  /** Stroom voor een blokje, met een keramisch condensatortje dat de voeding rustig houdt. */
+  const supply = (id: string): Part[] => {
+    const c = P.chips[id], d = CHIPS[c.type], v = id + '.' + d.vcc, g = id + '.' + d.gnd;
+    return [W(P.hole(v), P.railBy(v, '+')), W(P.hole(g), P.railBy(g, '-')), CAP(P.hole(v), P.railBy(v, '-'), 0.1)];
+  };
+  const lamp = (src: string, id: string, label: string, color: LedColor): Part[] => {
+    const s = P.spare(src), a = P.hole(s), k = P.railBy(s, '-');
+    return [R(P.hole(src), P.hole(s), 1000), LED(a, k, color, id, label)];
+  };
+  /** Een nieuw bord krijgt stroom van zijn linkerbuur. De rijen worden net zo verbonden als op bord 1. */
+  const board = (b: number): Part[] => [
+    W(P.rail(b - 1, 'R', '+', 62), P.rail(b, 'L', '+', 62)), W(P.rail(b - 1, 'R', '-', 63), P.rail(b, 'L', '-', 63)),
+    W(P.rail(b, 'L', '+', 30), P.rail(b, 'R', '+', 30)), W(P.rail(b, 'L', '-', 29), P.rail(b, 'R', '-', 29)),
+    W(P.rail(b, 'L', '+', 60), P.rail(b, 'R', '+', 60)), W(P.rail(b, 'L', '-', 59), P.rail(b, 'R', '-', 59)),
+    W(P.rail(b, 'L', '+', 26), P.rail(b, 'L', '+', 36)), W(P.rail(b, 'L', '-', 26), P.rail(b, 'L', '-', 36)),
+  ];
+  const button = (row: number, id: string, b: number): Btn => { const p: Btn = { t: 'btn', row, id, board: b }; P.take([p]); return p; };
+  /** De tikker zoals in De tikker, met de condensator als keuze: 100 µF knippert, 100 nF tikt honderden keren per seconde. */
+  const ticker = (id: string, row: number, b: number, uf: number): { chip: Chip; parts: Part[] } => {
+    const c = chip('NE555', row, id, b), dis = id + '.7', thr = id + '.6', trg = id + '.2', around = P.spare(dis, 'R');
+    return {
+      chip: c,
+      parts: [...supply(id), tie(id + '.4', '+'), R(P.railBy(dis, '+'), P.hole(dis), 1000), R(P.hole(dis), P.hole(around), 10000), W(P.hole(around), P.hole(thr)), W(P.hole(thr), P.hole(trg)), CAP(P.hole(trg), P.railBy(trg, '-'), uf)],
+    };
+  };
+  return { wire, tie, ties, chip, supply, lamp, board, button, ticker };
+}
+
+/* ---------- Wat de schakeling doet, op het niveau van de blokjes ---------- */
+
+const bitsOf = (prefix: string, n: number, count = 8): Leds => Object.fromEntries(Array.from({ length: count }, (_, i) => [prefix + (i + 1), (n >> i) & 1]));
+
+/**
+ * Het gedrag van de hele rekenmachine per les. Elk blokje kijkt naar zijn eigen klok, net als in de simulatie van de
+ * bedrading: eerst rekenen alle poorten uit, dan kijken alle blokjes met geheugen tegelijk, en dat herhaalt zich tot
+ * niets meer verandert. Wat de rekenmachine onthoudt staat in de lampjes met een liggend streepje ervoor.
+ */
+function machine(level: number): Lesson['logic'] {
+  return (s, prev = {}) => {
+    const v = (k: string, d = 0) => prev['_' + k] ?? d;
+    let r = { R: v('R'), Kl: v('Kl'), Kh: v('Kh'), S: v('S'), U: v('U'), Cl: v('Cl'), Ch: v('Ch'), Du: v('Du'), Dt: v('Dt'), Dh: v('Dh'), Z: v('Z'), Y: v('Y'), OM: v('OM'), OH: v('OH'), n: v('n'), L0: v('L0', -1), L1: v('L1', -1), L2: v('L2', -1) };
+    const lv: Record<string, number> = {};
+    for (const k of Object.keys(prev)) if (k.startsWith('_c')) lv[k.slice(2)] = prev[k];
+    const rose = (k: string, now: number) => !(lv[k] ?? now) && now;
+    const B = num(s, 'B'), E = +!!s.E, W = +!!s.W, T = +!!s.tick, F = +!!s.fast;
+    const comb = () => {
+      const M = level >= 6 ? r.OM : +!!s.M, H = level >= 6 ? r.OH : level >= 3 ? +!!s.H : 0;
+      const go = level >= 3 ? +(r.U && !r.S) : 0, loadN = +!go && level >= 3 ? 1 : 0;
+      const keer = +(H && !M), deel = level >= 4 ? +(H && M) : 0;
+      const cpd = level >= 3 ? +!(!T && go && keer) : 1, cpu = level >= 4 ? +!(!T && go && deel) : 1;
+      const rClr = W || (keer && r.S && !E) ? 1 : 0, R = rClr ? 0 : r.R;
+      const kmr = +(r.S && deel), kpl = level >= 4 ? +(r.U || deel) : r.U;
+      const Kl = kmr ? 0 : !kpl ? R & 15 : r.Kl, Kh = kmr ? 0 : !kpl ? R >> 4 : r.Kh;
+      const tcdKl = +!(Kl === 0 && !cpd), tcuKl = +!(Kl === 15 && !cpu), tcdKh = +!(Kh === 0 && !tcdKl);
+      const sum = M ? R + 256 - B : R + B, S = sum & 255, CY = sum >> 8;
+      const x2 = +(!M && tcdKh), x = level >= 4 ? +((M && CY) || x2) : x2, stopN = +(x || !H);
+      const Cl = !r.Z ? Kl : r.Cl, Ch = !r.Z ? Kh : r.Ch;
+      let n = r.n, tcdCl = 1, tcdCh = 1;
+      for (let i = 0; i < 4; i++) {
+        tcdCl = +!(Cl === 0 && !n); tcdCh = +!(Ch === 0 && !tcdCl);
+        const m = +(F && tcdCh && r.Z && !r.Y);
+        if (m === n) break;
+        n = m;
+      }
+      const Du = r.Y ? 0 : r.Du, Dt = r.Y ? 0 : r.Dt, Dh = r.Y ? 0 : r.Dh;
+      const tcuDu = +!(Du === 9 && !n), tcuDt = +!(Dt === 9 && !tcuDu);
+      const om = +!!(s.Mi || s.D), oh = +!!(s.X || s.D), any = +!!(om || s.X || s.P);
+      return { M, H, loadN, cpd, cpu, rClr, R, kmr, kpl, Kl, Kh, tcdKl, tcuKl, tcdKh, S, CY, stopN, Cl, Ch, n, tcdCl, tcdCh, Du, Dt, Dh, tcuDu, tcuDt, om, oh, any };
+    };
+    for (let round = 0; ; round++) {
+      if (round > 500) throw new Error('De rekenmachine komt niet tot rust');
+      const g = comb(), next = { ...r, R: g.R, Kl: g.Kl, Kh: g.Kh, Cl: g.Cl, Ch: g.Ch, Du: g.Du, Dt: g.Dt, Dh: g.Dh, n: g.n };
+      if (level >= 5 && !g.tcdCh) { next.L0 = g.Du; next.L1 = g.Dt; next.L2 = g.Dh; }
+      const clocks: Record<string, number> = { r: level >= 3 ? T : E };
+      if (!g.rClr && rose('r', clocks.r) && !g.loadN) next.R = g.S;
+      if (level >= 3) {
+        Object.assign(clocks, { s: +!T, u: T, ku: g.cpu, kd: g.cpd, hu: g.tcuKl, hd: g.tcdKl });
+        next.S = E ? 1 : rose('s', clocks.s) ? 0 : r.S;
+        next.U = E ? 1 : !g.stopN ? 0 : rose('u', T) ? g.H : r.U;
+        if (!g.kmr && g.kpl) {
+          if (rose('ku', g.cpu) && g.cpd) next.Kl = (g.Kl + 1) & 15; else if (rose('kd', g.cpd) && g.cpu) next.Kl = (g.Kl + 15) & 15;
+          if (rose('hu', g.tcuKl) && g.tcdKl) next.Kh = (g.Kh + 1) & 15; else if (rose('hd', g.tcdKl) && g.tcuKl) next.Kh = (g.Kh + 15) & 15;
+        }
+      }
+      if (level >= 5) {
+        Object.assign(clocks, { f: F, cl: g.n, ch: g.tcdCl, du: g.n, dt: g.tcuDu, dh: g.tcuDt });
+        if (rose('f', F)) { next.Z = g.tcdCh; next.Y = +!r.Z; }
+        if (r.Z) {
+          if (rose('cl', g.n)) next.Cl = (g.Cl + 15) & 15;
+          if (rose('ch', g.tcdCl)) next.Ch = (g.Ch + 15) & 15;
+        }
+        if (!r.Y) {
+          if (rose('du', g.n)) next.Du = g.Du >= 9 ? 0 : g.Du + 1;
+          if (rose('dt', g.tcuDu)) next.Dt = g.Dt >= 9 ? 0 : g.Dt + 1;
+          if (rose('dh', g.tcuDt)) next.Dh = g.Dh >= 9 ? 0 : g.Dh + 1;
+        }
+      }
+      if (level >= 6) { clocks.o = g.any; if (rose('o', g.any)) { next.OM = g.om; next.OH = g.oh; } }
+      let changed = (Object.keys(next) as (keyof typeof r)[]).some((k) => next[k] !== r[k]);
+      for (const [k, x] of Object.entries(clocks)) { if (lv[k] !== x) changed = true; lv[k] = x; }
+      r = next;
+      if (!changed) break;
+    }
+    const g = comb();
+    const out: Leds = { ...bitsOf('S', g.S), C8: g.CY, ...bitsOf('R', g.R) };
+    if (level >= 3) Object.assign(out, bitsOf('K', g.Kh * 16 + g.Kl), { tik: T, bezig: r.U });
+    if (level >= 5) for (const [id, d] of [['N100', r.L2], ['N10', r.L1], ['N1', r.L0]] as const) for (const seg of SEGMENTS) out[id + '.' + seg] = +(DIGITS[d] ?? '').includes(seg);
+    if (level >= 6) Object.assign(out, { om: r.OM, oh: r.OH });
+    for (const [k, x] of Object.entries(r)) out['_' + k] = x;
+    for (const [k, x] of Object.entries(lv)) out['_c' + k] = x;
+    return out;
+  };
+}
+
+/* ---------- Teksten bij de stappen ---------- */
+
+interface Spec { title: Words; why: Words; without: Words; add: Part[]; gone?: Part[]; kept?: boolean }
+
+const ohm = (n: number) => (n >= 1000 ? n / 1000 + ' kΩ' : n + ' Ω');
+const COLOR: Record<LedColor, Words> = { red: ['rood', 'red'], green: ['groen', 'green'], yellow: ['geel', 'yellow'] };
+
+function spot(h: string, lang: Language, many: boolean): string {
+  const p = parseHole(h);
+  const name = p.rail ? (p.col[0] === 'L' ? ['links ', 'left '][lang] : ['rechts ', 'right '][lang]) + (p.col[1] === '+' ? '+' : '−') + ' (' + p.row + ')' : p.col + p.row;
+  return '<b>' + name + '</b>' + (many ? ' (' + ['bord ', 'board '][lang] + p.board + ')' : '');
+}
+
+function holesOf(p: Part): string[] {
+  return terminals(p).map((t) => t.key);
+}
+
+/** Ligt de stap op meer borden, dan krijgt een onderdeel op één bord het bordnummer één keer, achteraan. Een draadje tussen twee borden krijgt het bij elk gaatje. */
+function line(p: Part, lang: Language, many: boolean, names: Map<Part, Words>): string {
+  const own = p.t === 'power' ? [1] : [...new Set(holesOf(p).map(boardOf))];
+  const text = describe(p, lang, many && own.length > 1, names);
+  return many && own.length === 1 ? text + ' (' + ['bord ', 'board '][lang] + own[0] + ')' : text;
+}
+
+function describe(p: Part, lang: Language, each: boolean, names: Map<Part, Words>): string {
+  const at = (h: string) => spot(h, lang, each), named = names.get(p), pre = named ? named[lang] + ': ' : '';
+  switch (p.t) {
+    case 'chip': return p.id + ' · ' + p.type + ' · ' + ['pootje 1 in ', 'pin 1 in '][lang] + at(pinHole(p, 1));
+    case 'wire': return p.toggle ? p.toggle + ' · ' + at(p.from) + [' → min (0) of plus (1)', ' → minus (0) or plus (1)'][lang] : pre + at(p.from) + ' → ' + at(p.to!);
+    case 'res': return pre + ohm(p.ohm) + ' · ' + at(p.from) + ' → ' + at(p.to);
+    case 'led': return ['Lampje ', 'Light '][lang] + (p.label ?? '') + ' (' + COLOR[p.color][lang] + ') · ' + ['lange poot ', 'long leg '][lang] + at(p.a) + ' → ' + at(p.k);
+    case 'btn': return (named ? named[lang] : ['Knop', 'Button'][lang]) + ' · ' + [0, 1, 2, 3].map((i) => at(onBoard(p.board, (i % 2 ? 'f' : 'e') + (p.row + (i > 1 ? 2 : 0))))).join(' · ');
+    case 'cap': return p.uf < 1 ? pre + '100 nF · ' + at(p.plus) + ' ↔ ' + at(p.min) : pre + p.uf + ' µF · ' + ['lange poot ', 'long leg '][lang] + at(p.plus) + ' → ' + at(p.min);
+    case 'seg': return pre + ['Schermpje', 'Display'][lang] + ' · ' + ['pootjes in ', 'pins in '][lang] + at(onBoard(p.board, 'c' + p.row)) + [' tot ', ' to '][lang] + at(onBoard(p.board, 'c' + (p.row + 4))) + [' en ', ' and '][lang] + at(onBoard(p.board, 'g' + p.row)) + [' tot ', ' to '][lang] + at(onBoard(p.board, 'g' + (p.row + 4))) + [', puntje bij ', ', dot near '][lang] + at(onBoard(p.board, 'c' + (p.row + 4)));
+    case 'power': return ['5 V: rood op links + (1), zwart op links − (1).', '5 V: red on left + (1), black on left − (1).'][lang];
+    default: throw new Error('Onbekend onderdeel in de rekenmachine');
+  }
+}
+
+function stepOf(spec: Spec, lang: Language, names: Map<Part, Words>): Step {
+  const list = spec.kept ? spec.gone ?? [] : spec.add;
+  const boards = new Set(list.flatMap((p) => (p.t === 'power' ? [1] : holesOf(p).map(boardOf))));
+  const many = boards.size > 1, only = [...boards][0];
+  const where = !many && list.some((p) => p.t !== 'power') && !spec.kept ? [' Op bord ', ' On board '][lang] + only + '.' : '';
+  const items = list.map((p) => '<li>' + line(p, lang, many || !!spec.kept, names) + '</li>').join('');
+  return {
+    text: spec.title[lang] + where + (items ? '<ul class="plain">' + items + '</ul>' : ''),
+    why: spec.why[lang], without: spec.without[lang], add: spec.add, ...(spec.kept ? { kept: true } : {}),
+  };
+}
+
+/* ---------- De lessen ---------- */
+
+interface Meta {
+  slug: string; id: number; level: number; title: Words; tech: Words; goal: Words;
+  intro: { what: Words; happens: Words; plan: Words[]; learn: Words };
+  tryText: Words; predict: { q: Words; opts: Words[]; a: number; why: Words; set?: State | State[] };
+  inputs: (Omit<Input, 'label' | 'on' | 'off'> & { label: Words })[];
+  say: (lang: Language) => Lesson['say'];
+  help: [Words, Words][]; snap: Words; names: string[]; deeper: { level: 1 | 2; h: Words; p: Words }[];
+  challenge: Words; coach: Words; sequence: State[]; numbers: Record<string, Words>;
+}
+
+const bits = (b: number, extra: State = {}): State => ({ ...numState('B', b), ...extra });
+/** Een tik van de tikker: eerst hoog, dan weer laag. */
+const tick = (st: State, n = 1): State[] => Array.from({ length: n }, () => [{ ...st, tick: true }, { ...st, tick: false }]).flat();
+/** Drukken op = en loslaten, terwijl de tikker laag staat. */
+const press = (st: State, key = 'E'): State[] => [{ ...st, [key]: true }, { ...st }];
+const fast = (st: State, n: number): State[] => Array.from({ length: n }, () => [{ ...st, fast: true }, { ...st, fast: false }]).flat();
+
+interface Built { nl: Lesson[]; en: Lesson[] }
+let built: Built | null = null;
+
+/** De lessen van de grote rekenmachine, in het Nederlands en het Engels, met dezelfde onderdelen. */
+export function calculator(base: Lesson): Built {
+  if (built) return built;
+  const P = new Plan(), names = new Map<Part, Words>();
+  const k = kit(P);
+  const name = <T extends Part>(p: T, w: Words): T => { names.set(p, w); return p; };
+  const nameAll = <T extends Part>(ps: T[], w: Words): T[] => { ps.forEach((p) => names.set(p, w)); return ps; };
+  const baseParts = base.steps.flatMap((s) => s.add).filter((p) => p.t !== 'power');
+  P.take([...baseParts, PWR('L')]);
+  /* Het draadje Aftrekken loopt over bord 1. Op deze strips is nog plaats om het af te tappen. */
+  P.name('M', 'a3', 'a6', 'g4', 'i7', 'a33', 'b36', 'g34', 'i37');
+  P.name('CY', 'U4.9');
+
+  const lessons: { meta: Meta; specs: Spec[]; boards: number }[] = [];
+  let all = [...baseParts];
+  const finish = (meta: Meta, specs: Spec[], boards: number) => {
+    lessons.push({ meta, specs, boards });
+    all = specs.flatMap((s) => s.add).filter((p) => p.t !== 'power');
+  };
+  const carry = (gone: Part[], title: Words, why: Words, without: Words): Spec => {
+    P.drop(gone);
+    return { title, why, without, add: all.filter((p) => !gone.includes(p)), gone, kept: true };
+  };
+
+  /* ----- Les: De telmachine ----- */
+  {
+    const gone = baseParts.filter((p) => p.t === 'wire' && p.toggle?.startsWith('A'));
+    const specs: Spec[] = [];
+    specs.push(carry(gone,
+      ['Je bord van Rekenen tot 255 wordt bord 1. Trek de acht draadjes van getal A eruit.', 'Your board from Calculating up to 255 becomes board 1. Pull out the eight leads of number A.'],
+      ['Getal A komt straks uit het geheugen. De draadjes heb je daarom niet meer nodig.', 'Number A will come from the memory. That is why you no longer need these leads.'],
+      ['Blijven de draadjes zitten, dan duwen ze tegen het geheugen in. Dan weet je niet welk getal het rekenhart krijgt.', 'If the leads stay in, they push against the memory. Then you cannot tell which number the calculating heart gets.']));
+    specs.push({ title: ['Leg bord 2 rechts naast bord 1 en geef het stroom.', 'Place board 2 to the right of board 1 and give it power.'], add: k.board(2),
+      why: ['Twee draadjes brengen plus en min van bord 1 naar bord 2. De andere draadjes verbinden de rijen van bord 2, net als op bord 1.', 'Two leads bring plus and minus from board 1 to board 2. The other leads join the rails of board 2, just like on board 1.'],
+      without: ['Zonder deze draadjes heeft bord 2 geen stroom, of maar op een deel van de rijen.', 'Without these leads board 2 has no power, or only on part of its rails.'] });
+    const U5 = k.chip('74HC161', 2, 'U5', 2), U6 = k.chip('74HC161', 12, 'U6', 2), U7 = k.chip('74HC14', 23, 'U7', 2);
+    specs.push({ title: ['Druk de drie [[blokjes|chip]] in, inkepingen naar rij 1. De twee 74HC161 worden samen het geheugen. De 74HC14 maakt van een druk op de knop één nette tik.', 'Press in the three [[blocks|chip]], notches towards row 1. The two 74HC161 together become the memory. The 74HC14 turns a press of the button into one clean tick.'], add: [U5, U6, U7],
+      why: ['Elke 74HC161 onthoudt vier lampjes. Samen zijn dat er acht: een getal tot 255.', 'Each 74HC161 remembers four lights. Together that makes eight: a number up to 255.'],
+      without: ['Zonder geheugen vergeet de rekenmachine elk antwoord zodra je B verandert.', 'Without memory the calculator forgets every answer as soon as you change B.'] });
+    specs.push({ title: ['Geef de drie blokjes stroom. Het schijfje van 100 nF bij elk blokje houdt de stroom rustig.', 'Power the three blocks. The 100 nF disc next to each block keeps the power steady.'], add: [...k.supply('U5'), ...k.supply('U6'), ...k.supply('U7')],
+      why: ['Een geheugen schrikt van kleine stroomschokjes. Het schijfje vangt ze op, vlak bij het blokje.', 'A memory is startled by tiny power hiccups. The disc catches them, right next to the block.'],
+      without: ['Zonder stroom doet een blokje niets. Zonder schijfje kan het geheugen af en toe zomaar een getal verliezen.', 'Without power a block does nothing. Without the disc the memory can lose a number now and then.'] });
+    const E = k.button(32, 'E', 2), node = onBoard(2, 'e32');
+    P.name('Enode', node, onBoard(2, 'f32'));
+    specs.push({ title: ['De knop =. Hij zit over de gleuf. Een stroomrem van 100k houdt hem hoog, het schijfje dempt het natrillen.', 'The = button. It sits across the gap. A 100k brake keeps it high, the disc damps the bouncing.'],
+      add: [name(E, ['Knop =', 'Button =']), R(P.hole('Enode'), P.railBy(node, '+'), 100000), CAP(P.hole(onBoard(2, 'f32')), P.railBy(onBoard(2, 'f32'), '-'), 0.1), W(P.hole(onBoard(2, 'e34')), P.railBy(onBoard(2, 'e34'), '-')), k.wire('Enode', 'U7.1')],
+      why: ['Het metaal in een knop trilt even na. Het schijfje en de 74HC14 maken daar één nette tik van, anders telt het geheugen soms twee keer.', 'The metal in a button bounces for a moment. The disc and the 74HC14 turn that into one clean tick, otherwise the memory sometimes counts twice.'],
+      without: ['Zonder stroomrem zweeft de ingang. Zonder schijfje telt één druk soms dubbel.', 'Without the brake the input floats. Without the disc one press sometimes counts twice.'] });
+    const Wb = k.button(37, 'W', 2), wnode = onBoard(2, 'e37');
+    P.name('Wnode', wnode, onBoard(2, 'f37'));
+    const pull = R(P.hole('Wnode'), P.railBy(wnode, '+'), 10000);
+    specs.push({ title: ['De knop Wis. Een stroomrem van 10k houdt hem hoog. Drukken maakt het geheugen 0.', 'The Clear button. A 10k brake keeps it high. Pressing it makes the memory 0.'],
+      add: [name(Wb, ['Knop Wis', 'Clear button']), pull, W(P.hole(onBoard(2, 'e39')), P.railBy(onBoard(2, 'e39'), '-')), k.wire('Wnode', 'U5.1'), k.wire('Wnode', 'U6.1')],
+      why: ['Pootje 1 van de 74HC161 wist het geheugen zolang het laag is. De knop trekt het naar min.', 'Pin 1 of the 74HC161 clears the memory while it is low. The button pulls it to minus.'],
+      without: ['Zonder deze knop kun je niet opnieuw beginnen. Na het aanzetten staat er dan een willekeurig getal.', 'Without this button you cannot start over. After switching on there is a random number.'] });
+    const loads = k.ties(['U5.9', 'U6.9'], '-');
+    specs.push({ title: ['Zet het geheugen op laden: pootje 9 naar min. Pootjes 7 en 10 ook naar min, dan telt het niet zelf.', 'Set the memory to load: pin 9 to minus. Pins 7 and 10 to minus as well, so it does not count by itself.'], add: [...loads, ...k.ties(['U5.7', 'U5.10', 'U6.7', 'U6.10'], '-')],
+      why: ['Bij elke tik neemt het geheugen nu het getal over dat op pootje 3 tot en met 6 staat. Dat wordt de uitkomst van het rekenhart.', 'At every tick the memory now copies the number on pins 3 to 6. That will be the result of the calculating heart.'],
+      without: ['Zweeft pootje 9, dan weet het geheugen niet of het moet laden of tellen.', 'If pin 9 floats, the memory does not know whether to load or to count.'] });
+    const spare14 = k.ties(['U7.3', 'U7.5', 'U7.9', 'U7.11', 'U7.13'], '-');
+    specs.push({ title: ['Vijf ingangen van de 74HC14 gebruik je nog niet. Zet ze op min.', 'You do not use five inputs of the 74HC14 yet. Put them on minus.'], add: spare14,
+      why: ['Een ingang die nergens aan zit, reageert op je hand in de buurt. Op min houdt hij zich rustig.', 'An input that is not connected reacts to your hand nearby. On minus it stays calm.'],
+      without: ['Dan kan het blokje warm worden of rare dingen doen.', 'Then the block can get warm or behave strangely.'] });
+    const ticks = [k.wire('U7.2', 'U5.2', 'purple'), k.wire('U7.2', 'U6.2', 'purple')];
+    specs.push({ title: ['= geeft het geheugen de tik: van pootje 2 van de 74HC14 naar pootje 2 van elke 74HC161.', '= gives the memory its tick: from pin 2 of the 74HC14 to pin 2 of each 74HC161.'], add: ticks,
+      why: ['Druk je op =, dan gaat de klok van het geheugen van 0 naar 1. Precies dan neemt het de uitkomst over.', 'When you press =, the clock of the memory goes from 0 to 1. Exactly then it copies the result.'],
+      without: ['Zonder tik neemt het geheugen nooit iets over.', 'Without a tick the memory never copies anything.'] });
+    const S = ['U2.4', 'U2.1', 'U2.13', 'U2.10', 'U4.4', 'U4.1', 'U4.13', 'U4.10'], D = ['U5.3', 'U5.4', 'U5.5', 'U5.6', 'U6.3', 'U6.4', 'U6.5', 'U6.6'];
+    const A = ['U2.5', 'U2.3', 'U2.14', 'U2.12', 'U4.5', 'U4.3', 'U4.14', 'U4.12'], Q = ['U5.14', 'U5.13', 'U5.12', 'U5.11', 'U6.14', 'U6.13', 'U6.12', 'U6.11'];
+    const toD = S.map((s, i) => name(k.wire(s, D[i], 'green'), ['Uitkomst ' + (1 << i), 'Result ' + (1 << i)]));
+    const toA = Q.map((q, i) => name(k.wire(q, A[i], 'orange'), ['Geheugen ' + (1 << i), 'Memory ' + (1 << i)]));
+    for (const [h, part, why] of [
+      [['Lange draadjes van de uitkomst naar het geheugen, voor 1 tot en met 8.', 'Long leads from the result to the memory, for 1 to 8.'], toD.slice(0, 4), ['De uitkomst van het rekenhart moet bij het geheugen komen, anders kan het niets bewaren.', 'The result of the calculating heart must reach the memory, otherwise it has nothing to keep.']],
+      [['En voor 16 tot en met 128.', 'And for 16 to 128.'], toD.slice(4), ['Dit is de tweede helft van het getal. Het tweede blokje bewaart die.', 'This is the second half of the number. The second block keeps it.']],
+      [['Van het geheugen terug naar de plek van getal A, voor 1 tot en met 8.', 'From the memory back to where number A was, for 1 to 8.'], toA.slice(0, 4), ['Zo rekent het rekenhart steeds verder met wat in het geheugen staat. Het geheugen is nu getal A.', 'This way the heart keeps calculating with what is in the memory. The memory is now number A.']],
+      [['En voor 16 tot en met 128.', 'And for 16 to 128.'], toA.slice(4), ['De tweede helft van het geheugen gaat naar de tweede opteller.', 'The second half of the memory goes to the second adder.']],
+    ] as [Words, Part[], Words][]) specs.push({ title: h, add: part, why, without: ['Mist er één, dan klopt dat lampje niet. Het antwoord is dan precies zoveel te groot of te klein.', 'If one is missing, that light is wrong. The answer is then too big or too small by exactly that amount.'] });
+    const lamps = Q.map((q, i) => k.lamp(q, 'R' + (i + 1), String(1 << i), 'red'));
+    specs.push({ title: ['Rode lampjes laten zien wat in het geheugen staat: 1 tot en met 8.', 'Red lights show what is in the memory: 1 to 8.'], add: lamps.slice(0, 4).flat(),
+      why: ['Elk lampje krijgt zijn eigen stroomrem van 1k, net als bij Rekenen tot 255.', 'Each light gets its own 1k brake, just like in Calculating up to 255.'],
+      without: ['Dan zie je niet wat de rekenmachine onthoudt.', 'Then you cannot see what the calculator remembers.'] });
+    specs.push({ title: ['En 16 tot en met 128.', 'And 16 to 128.'], add: lamps.slice(4).flat(),
+      why: ['Tel de waarden op van de lampjes die branden. Dat is het getal in het geheugen.', 'Add up the values of the lights that are on. That is the number in the memory.'],
+      without: ['Dan zie je alleen de kleine helft van het getal.', 'Then you only see the small half of the number.'] });
+    specs.push({ title: ['Sluit de voeding aan op bord 1: rood op plus, zwart op min. Druk één keer op Wis.', 'Connect the power to board 1: red to plus, black to minus. Press Clear once.'], add: [PWR('L')],
+      why: ['Na het aanzetten staat er een willekeurig getal in het geheugen. Wis maakt er 0 van.', 'After switching on there is a random number in the memory. Clear makes it 0.'],
+      without: ['Zonder voeding gebeurt er niets.', 'Without power nothing happens.'] });
+    finish(telmachine(), specs, 2);
+  }
+
+  const nl = lessons.map((l) => lessonOf(l.meta, l.specs, l.boards, 0, names));
+  const en = lessons.map((l, i) => {
+    const e = lessonOf(l.meta, l.specs, l.boards, 1, names);
+    return { ...e, logic: nl[i].logic, steps: e.steps.map((s, j) => ({ ...s, add: nl[i].steps[j].add })) };
+  });
+  built = { nl, en };
+  return built;
+}
+
+function lessonOf(meta: Meta, specs: Spec[], boards: number, lang: Language, names: Map<Part, Words>): Lesson {
+  const w = (x: Words) => x[lang];
+  const steps = specs.map((s) => stepOf(s, lang, names));
+  return {
+    id: meta.id, slug: meta.slug, chapter: 7, estimate: lessonEstimate(meta.slug),
+    title: w(meta.title), tech: w(meta.tech), goal: w(meta.goal),
+    intro: { what: w(meta.intro.what), happens: w(meta.intro.happens), plan: meta.intro.plan.map(w), learn: w(meta.intro.learn) },
+    tryText: w(meta.tryText),
+    predict: { q: w(meta.predict.q), opts: meta.predict.opts.map(w), a: meta.predict.a, why: w(meta.predict.why), ...(meta.predict.set ? { set: meta.predict.set } : {}) },
+    steps,
+    inputs: meta.inputs.map((i) => ({ ...i, label: w(i.label) })),
+    logic: machine(meta.level),
+    say: meta.say(lang),
+    help: meta.help.map(([q, fix]) => ({ q: w(q), fix: w(fix) })),
+    snap: w(meta.snap), names: meta.names,
+    deeper: meta.deeper.map((d) => ({ level: d.level, h: w(d.h), p: w(d.p) })),
+    challenge: w(meta.challenge), coach: w(meta.coach),
+    parts: shopping(specs.flatMap((s) => s.add), boards),
+    rows: ROWS, boards, checks: [], simulate: true, sequence: meta.sequence,
+    numbers: Object.fromEntries(Object.entries(meta.numbers).map(([key, x]) => [key, w(x)])),
+  };
+}
+
+/** Wat je voor de hele les nodig hebt, ook wat er van eerdere lessen al op je borden zit. */
+function shopping(parts: Part[], boards: number): [string, number][] {
+  const n: Record<string, number> = { bb: boards };
+  const add = (id: string, x = 1) => { n[id] = (n[id] ?? 0) + x; };
+  const CHIP_ID: Partial<Record<ChipType, string>> = { '74HC86': 'c86', '74HC283': 'c283', '74HC161': 'c161', '74HC14': 'c14', '74HC74': 'c74', '74HC00': 'c00', '74HC08': 'c08', '74HC32': 'c32', '74HC193': 'c193', '74HC192': 'c192', '74HC4511': 'c4511', NE555: 'c555' };
+  let wires = 0;
+  for (const p of parts) {
+    if (p.t === 'chip') add(CHIP_ID[p.type]!);
+    if (p.t === 'btn') add('btn');
+    if (p.t === 'cap') add(p.uf < 1 ? 'cer' : 'cap', p.uf < 1 ? 1 : 0);
+    if (p.t === 'wire') { if (!p.toggle && boardOf(p.from) !== boardOf(p.to!)) add('dupont'); else wires++; }
+  }
+  if (n.cap === 0) n.cap = 1;
+  const order = ['bb', 'c86', 'c283', 'c161', 'c14', 'c555', 'c193', 'c74', 'c00', 'c08', 'c32', 'c192', 'c4511', 'seg', 'btn', 'cer', 'cap', 'led', 'res', 'wire', 'dupont', 'pwr'];
+  Object.assign(n, { led: 1, res: 1, wire: Math.ceil(wires / 65), pwr: 1 });
+  if (parts.some((p) => p.t === 'seg')) n.seg = 1;
+  return order.filter((id) => n[id]).map((id) => [id, n[id]]);
+}
+
+/* ---------- Wat de leerling leest ---------- */
+
+const PRESS: Words = ['ingedrukt', 'pressed'], LOOSE: Words = ['los', 'released'];
+
+function telmachine(): Meta {
+  const B = (b: number, x: State = {}) => bits(b, x);
+  return {
+    slug: 'de-telmachine', id: 28, level: 2,
+    title: ['De telmachine', 'The adding machine'], tech: ['Het accumulatorregister', 'The accumulator register'],
+    goal: ['Geef je rekenhart een geheugen. Bij elke druk op = telt het getal B erbij op, of trekt het eraf.', 'Give your calculating heart a memory. Every press on = adds number B to it, or takes it away.'],
+    intro: {
+      what: ['Een tweede bord met een geheugen van acht rode lampjes en twee knoppen: = en Wis. Het rekenhart van de vorige les rekent nu steeds verder met wat in het geheugen staat.', 'A second board with a memory of eight red lights and two buttons: = and Clear. The calculating heart from the previous lesson now keeps calculating with what is in the memory.'],
+      happens: ['Druk op Wis: het geheugen wordt 0. Zet B op 5 en druk op =: het geheugen wordt 5. Nog een keer =: 10. Met het draadje Aftrekken gaat er bij elke druk 5 af.', 'Press Clear: the memory becomes 0. Set B to 5 and press =: the memory becomes 5. Press = again: 10. With the Subtract lead, every press takes 5 away.'],
+      plan: [['Haal de draadjes van getal A uit bord 1.', 'Remove the leads of number A from board 1.'], ['Zet het geheugen en de knoppen op bord 2.', 'Put the memory and the buttons on board 2.'], ['Verbind de uitkomst met het geheugen, en het geheugen terug met het rekenhart.', 'Connect the result to the memory, and the memory back to the calculating heart.'], ['Zet rode lampjes op het geheugen en test.', 'Put red lights on the memory and test.']],
+      learn: ['Je ziet hoe een rekenmachine een tussenantwoord onthoudt. Dat geheugen heet de accumulator: hij verzamelt de uitkomst.', 'You see how a calculator remembers an intermediate answer. This memory is called the accumulator: it collects the result.'],
+    },
+    tryText: ['Druk eerst op Wis. Zet B op 5 en druk een paar keer op =. Kijk hoe het geheugen groeit. Zet daarna het draadje Aftrekken op 1 en druk weer op =.', 'First press Clear. Set B to 5 and press = a few times. Watch the memory grow. Then set the Subtract lead to 1 and press = again.'],
+    predict: {
+      q: ['Het geheugen staat op 0 en B is 5. Je drukt drie keer op =. Wat staat er dan in het geheugen?', 'The memory is 0 and B is 5. You press = three times. What is in the memory then?'],
+      opts: [['15', '15'], ['5', '5'], ['555', '555']], a: 0,
+      why: ['Elke druk telt B er één keer bij op: 5, 10, 15. Drie keer 5 erbij is hetzelfde als 3 × 5. Zo is keer niets anders dan vaak optellen.', 'Every press adds B once: 5, 10, 15. Adding 5 three times is the same as 3 × 5. So multiplying is nothing more than adding many times.'],
+      set: [{ W: true }, {}, ...[0, 1, 2].flatMap(() => press(B(5))), B(5)],
+    },
+    inputs: [...[8, 7, 6, 5, 4, 3, 2, 1].map((i) => ({ id: 'B' + i, label: ['B' + i, 'B' + i] as Words, kind: 'bit' as const })), { id: 'M', label: ['Aftrekken', 'Subtract'], kind: 'bit' }, { id: 'E', label: ['=', '='], kind: 'press', tap: true }, { id: 'W', label: ['Wis', 'Clear'], kind: 'press', tap: true }],
+    say: (lang) => (s, leds = {}) => {
+      const r = leds._R ?? 0, b = num(s, 'B'), next = s.M ? (r + 256 - b) & 255 : (r + b) & 255, op = s.M ? ' − ' : ' + ';
+      if (s.W) return ['Je drukt op Wis: het geheugen wordt 0.', 'You press Clear: the memory becomes 0.'][lang];
+      if (s.E) return ['Je drukt op =. Het geheugen neemt de uitkomst over: ', 'You press =. The memory copies the result: '][lang] + r + '.';
+      const now = ['In het geheugen staat ', 'The memory holds '][lang] + r + ['. Druk op = voor ', '. Press = for '][lang] + r + op + b;
+      if (s.M ? r < b : r + b > 255) return now + ['. Dat past niet in acht lampjes: ze laten ', '. That does not fit in eight lights: they show '][lang] + next + [' zien.', '.'][lang];
+      return now + ' = ' + next + '.';
+    },
+    help: [
+      [['Brandt geen enkel rood lampje, ook niet na een paar keer =?', 'Does no red light come on, even after pressing = a few times?'], ['Kijk of bord 2 stroom heeft: de twee draadjes onderaan van bord 1 naar bord 2, en de draadjes tussen de rijen. Kijk ook of elk blokje een draadje naar plus en naar min heeft.', 'Check that board 2 has power: the two leads at the bottom from board 1 to board 2, and the leads between the rails. Also check that every block has a lead to plus and to minus.']],
+      [['Verandert het geheugen als je op = drukt?', 'Does the memory change when you press =?'], ['Volg het draadje van de knop = naar pootje 1 van de 74HC14, en van pootje 2 naar pootje 2 van beide 74HC161. Zit de knop over de gleuf?', 'Follow the lead from the = button to pin 1 of the 74HC14, and from pin 2 to pin 2 of both 74HC161. Does the button sit across the gap?']],
+      [['Klopt het getal: wordt 0 + 5 echt 5?', 'Is the number right: does 0 + 5 really become 5?'], ['Kijk welk lampje fout is en volg zijn twee lange draadjes: van de uitkomst naar het geheugen, en van het geheugen terug naar het rekenhart.', 'Find which light is wrong and follow its two long leads: from the result to the memory, and from the memory back to the calculating heart.']],
+      [['Telt één druk soms dubbel?', 'Does one press sometimes count twice?'], ['Kijk of het schijfje van 100 nF bij de knop = zit, en de stroomrem van 100k naar plus.', 'Check that the 100 nF disc sits next to the = button, and the 100k brake to plus.']],
+    ],
+    snap: ['Het rekenhart rekent geheugen plus B. Bij een druk op = neemt het geheugen die uitkomst over. Daarna rekent het hart meteen verder met het nieuwe getal. Zo groeit het antwoord stap voor stap, zoals een rekenmachine die steeds + B doet.', 'The calculating heart computes memory plus B. When you press =, the memory copies that result. Then the heart immediately calculates on with the new number. So the answer grows step by step, like a calculator that keeps doing + B.'],
+    names: ['register', 'klok', 'alu'],
+    deeper: [
+      { level: 1, h: ['Waarom geen getal A meer?', 'Why no number A anymore?'], p: ['Een gewone rekenmachine onthoudt ook het vorige antwoord. Typ je + 5, dan rekent hij met wat er al stond. Het geheugen is jouw nieuwe getal A.', 'A normal calculator also remembers the previous answer. When you type + 5, it calculates with what was already there. The memory is your new number A.'] },
+      { level: 1, h: ['Zo maak je keer', 'This is how you multiply'], p: ['Druk drie keer op = met B op 5, en je hebt 3 × 5. In de volgende les drukt de tikker voor je, precies zo vaak als nodig.', 'Press = three times with B set to 5, and you have 3 × 5. In the next lesson the ticker presses for you, exactly as often as needed.'] },
+      { level: 2, h: ['De 74HC161 als register', 'The 74HC161 as a register'], p: ['Met pootje 9 (LOAD) op min neemt de teller bij elke tik de data van pootje 3 tot en met 6 over, in plaats van te tellen. Pootje 1 (CLR) wist hem meteen, zonder tik. Twee tellers met dezelfde tik vormen samen een register van acht bits.', 'With pin 9 (LOAD) on minus the counter copies the data on pins 3 to 6 at every tick, instead of counting. Pin 1 (CLR) clears it at once, without a tick. Two counters with the same tick together form an eight-bit register.'] },
+      { level: 2, h: ['Ontdenderen', 'Debouncing'], p: ['Een knop maakt bij het indrukken een paar keer kort contact. De stroomrem van 100k en het schijfje van 100 nF maken daar een rustige helling van. De 74HC14 heeft een Schmitt-trigger: hij springt pas om als de helling ver genoeg is, en maakt er zo één nette tik van.', 'A button makes contact a few times when you press it. The 100k brake and the 100 nF disc turn that into a calm slope. The 74HC14 has a Schmitt trigger: it only flips when the slope has gone far enough, which makes one clean tick.'] },
+    ],
+    challenge: ['Zet B op 255 en druk op =. Wat gebeurt er met het geheugen als het boven 255 komt? En hoe kun je met Aftrekken en = het getal 1 maken?', 'Set B to 255 and press =. What happens to the memory when it goes above 255? And how can you make the number 1 with Subtract and =?'],
+    coach: ['Laat je kind vóór elke druk op = zeggen welk getal er gaat komen. Schrijf de getallen onder elkaar: zo zie je dat herhaald optellen hetzelfde is als keer.', 'Ask your child to say which number will appear before every press on =. Write the numbers below each other: this shows that adding repeatedly is the same as multiplying.'],
+    sequence: [{ W: true }, {}, B(5), ...press(B(5)), ...press(B(5)), B(200), ...press(B(200)), B(10, { M: true }), ...press(B(10, { M: true })), B(250), ...press(B(250)), { W: true }, B(3, { W: true }), B(3), ...press(B(3, { M: true }))],
+    numbers: { R: ['Geheugen', 'Memory'], S: ['Uitkomst', 'Result'] },
+  };
+}
+
+void PRESS; void LOOSE; void tick; void fast;

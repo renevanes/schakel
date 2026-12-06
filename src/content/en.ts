@@ -4,7 +4,8 @@
  * Ontbreekt er iets of klopt een aantal niet, dan geeft het bouwen van `en` een fout.
  */
 import { workshop } from './workshop';
-import type { State } from '../core';
+import { calculator } from './rekenmachine';
+import type { Leds, State } from '../core';
 import { lessons1 } from './en-lessen-1';
 import { lessons2 } from './en-lessen-2';
 import { lessons3 } from './en-lessen-3';
@@ -21,7 +22,7 @@ export interface LessonText {
   steps: Triple[];
   /** Per ingang: de naam, en zo nodig de woorden voor aan en uit. */
   inputs?: Record<string, [label: string, on?: string, off?: string]>;
-  say: (s: State) => string;
+  say: (s: State, leds?: Leds) => string;
   help: Pair[];
   deeper: [h: string, p: string][];
 }
@@ -51,6 +52,10 @@ const parts: Record<string, [string, string, string, string?]> = {
   c4511: ['Block 74HC4511', 'Turns a number into the bars of a digit.', '16 legs, DIP', 'DigiKey charges shipping on orders under 75 euros. The CD4511 also works and fits in the same place.'],
   seg: ['Digit displays (7-segment)', 'Seven lights in the shape of an 8, with one shared minus (common cathode).', '0.56 inch (14 mm), each', 'Choose a display with a common cathode. Other colors work too.'],
   c283: ['Block 74HC283', 'Adds two numbers of four lights each. The heart of your calculator.', '16 legs, DIP'],
+  c193: ['Block 74HC193', 'A counter that counts up and down, from 0 to 15. You can also put a number into it in one go.', '16 legs, DIP', 'TME charges shipping. Order the 74HC192 and the 74HC193 together.'],
+  c192: ['Block 74HC192', 'A counter that counts up and down, from 0 to 9: exactly one digit of a normal number.', '16 legs, DIP', 'TME charges shipping. Order the 74HC192 and the 74HC193 together.'],
+  c32: ['Block 74HC32', 'Four gatekeepers that say yes when at least one input says yes (OR).', '14 legs, DIP', 'On December 6, 2026 neither shop had it in stock. Expect a few weeks of delivery time.'],
+  dupont: ['Long wires (20 cm)', 'Flexible wires with a pin at each end. They connect boards that lie side by side.', '20 cm, 10 pieces', 'One pack contains 10 wires.'],
 };
 
 /** t (echte naam), kid (gewoon woord), inline (achter het gewone woord in een les), s, x */
@@ -112,7 +117,7 @@ const chapters: Record<number, [string, string, string[]?]> = {
   3: ['Calculator', 'Counting and adding with lights'],
   4: ['Memory', 'Lights that remember and a ticker that runs by itself'],
   5: ['Computer', 'A counter, a register, subtracting and your own program'],
-  7: ['The big calculator', 'Plus, minus, times and divide with numbers up to 255', ['The adding machine', 'Three digits in a row', 'Multiply with the ticker', 'Divide with a remainder', 'The calculator up to 255']],
+  7: ['The big calculator', 'Plus, minus, times and divide with numbers up to 255', ['Multiply with the ticker', 'Divide with a remainder', 'Three digits in a row', 'The calculator up to 255']],
   6: ['Own chips', 'Extra route: build what is inside a block yourself'],
 };
 
@@ -143,6 +148,8 @@ export const en: Content = {
       const e = workshop(l.id,1);
       return { ...e, steps: e.steps.map((s,i) => ({...s, add:l.steps[i].add})) };
     }
+    const big = calculator(nl.lessons.find((x) => x.slug === 'rekenen-tot-255')!).en.find((x) => x.slug === l.slug);
+    if (big) return big;
     const e = need(lessons[l.slug], 'les ' + l.slug);
     same(e.steps.length, l.steps.length, 'de stappen van ' + l.slug);
     same(e.help.length, l.help.length, 'de hulp van ' + l.slug);

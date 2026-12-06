@@ -5,7 +5,7 @@
 import { thumb } from './art';
 import { realWorldIcon } from './real-world';
 import type { Lesson } from './content/types';
-import { SEGMENTS, type Leds, type Part } from './core';
+import { SEGMENTS, terminals, type Leds, type Part } from './core';
 import { t } from './i18n';
 import { C, LED_CSS } from './shared';
 import { CHIP_PART, TERM_OF, ioRows, predictRows, stops, storyRows, type IoRow, type PCell } from './visuals-core';
@@ -54,8 +54,9 @@ export function partStrip(parts: Part[]): string {
   const items = new Map<string, { html: string; n: number; label: string }>();
   for (const p of parts) {
     if (p.t === 'power') continue;
-    const key = p.t === 'res' ? 'res' + p.ohm : p.t === 'led' ? 'led' + p.color : p.t === 'chip' ? p.type : p.t;
-    const label = p.t === 'res' ? kid('res') + ' ' + (p.ohm >= 1000 ? p.ohm / 1000 + 'k' : p.ohm) : p.t === 'chip' ? p.type : p.t === 'wire' ? t('draadje') : kid(p.t);
+    const long = p.t === 'wire' && !!p.to && new Set(terminals(p).map((h) => h.board)).size > 1;
+    const key = long ? 'dupont' : p.t === 'res' ? 'res' + p.ohm : p.t === 'led' ? 'led' + p.color : p.t === 'chip' ? p.type : p.t;
+    const label = long ? t('lang draadje') : p.t === 'res' ? kid('res') + ' ' + (p.ohm >= 1000 ? p.ohm / 1000 + 'k' : p.ohm) : p.t === 'chip' ? p.type : p.t === 'wire' ? t('draadje') : kid(p.t);
     const html = p.t === 'res' ? thumb('res', p.ohm) : p.t === 'led' ? thumb('led', undefined, p.color) : p.t === 'chip' ? thumb(CHIP_PART[p.type] ?? 'c08') : thumb(p.t);
     const item = items.get(key) ?? { html, n: 0, label };
     item.n++; items.set(key, item);

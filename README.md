@@ -42,6 +42,7 @@ npm run build    # typecheck en productiebuild in dist/
 | `src/core.ts` | Het prikbord, de onderdelen, de simulatie, het stroompad en de controles. Geen DOM, geen 3D. |
 | `src/content/nl.ts` | Alle Nederlandse inhoud: lessen, begrippen, onderdelen, hoofdstukken. |
 | `src/content/nl-uitleg.ts` | De inleiding per les en het waarom per bouwstap. |
+| `src/content/rekenmachine.ts` | De lessen van de grote rekenmachine over meer borden, in beide talen, met de logica waartegen de bedrading wordt nagerekend. |
 | `src/content/types.ts` | De vorm van de inhoud. |
 | `src/content/en.ts`, `en-lessen-*.ts` | De Engelse tekst van lessen, begrippen en onderdelen. De schakelingen blijven uit `nl.ts` komen. |
 | `src/content/en-ui.ts`, `src/i18n.ts` | De Engelse schermteksten en de taalkeuze. |
@@ -69,6 +70,7 @@ Eén beschrijving van een schakeling voedt het 3D-beeld, de simulatie, het stroo
 - bij lessen met chips: de lampjes die uit de bedrading volgen zijn dezelfde als die de les belooft, inclusief alle 256 sommen van de rekenmachine;
 - bij lessen met geheugen: hetzelfde, maar dan voor een reeks standen achter elkaar, zodat ook het onthouden wordt nagerekend;
 - bij lessen met meer dan twaalf ingangen, zoals Rekenen tot 255: een vaste lijst sommen (`cases`) met de randen, elk bit apart en sommen waarbij de één doorreist. Een aparte test rekent elk getal van 0 tot 255 na tegen 0, 1, 127 en 255;
+- bij de lessen van de grote rekenmachine, die over meer borden lopen: een reeks drukken op de knoppen, waarbij de simulatie van de bedrading stap voor stap hetzelfde moet geven als de les belooft. Deze lessen staan in `src/content/rekenmachine.ts`, dat de gaatjes zelf kiest en de teksten per stap maakt;
 - waar de logica het niet kan zien: of de juiste weerstand, condensator of sensor tussen de juiste punten zit;
 - elk brandend lampje heeft een gesloten kring van plus naar min;
 - elke verwijzing naar een begrip of onderdeel bestaat.
@@ -80,7 +82,7 @@ De tests controleren ook zichzelf: een verkeerd gestoken draadje, een chip zonde
 - De lessen zijn niet fysiek nagebouwd. Dat is de eerste stap vóór een publieke versie; de bouwtest in de app is daarvoor gemaakt.
 - Van de tikker en het nachtlampje is alleen de bedrading gecontroleerd. Het tempo en de lichtgevoeligheid zijn berekend, niet gemeten.
 - Hoofdstuk Computer mist nog de les Jouw eerste programma. Die past niet zonder meer op een bord van 30 rijen en vraagt een eigen ontwerp.
-- Hoofdstuk De grote rekenmachine heeft alleen de eerste les, Rekenen tot 255. De telmachine, drie cijfers, keer, delen en het complete apparaat staan als Volgt. Ze vragen schakelingen over meer borden en twee nieuwe blokjes (74HC192 en 74HC193).
+- Hoofdstuk De grote rekenmachine heeft de lessen Rekenen tot 255 en De telmachine. Keer, delen, drie cijfers en het complete apparaat staan als Volgt.
 - De voeding heeft nog geen prijs in de bestellijst; die staat op de pagina van de winkel.
 - Er zijn nog geen dozen te koop; bestellen gaat per onderdeel. De winkels hebben geen link die een heel mandje vult, dus de bestellijst opent elk onderdeel apart.
 - De Engelse versie is een vertaling die niet door een moedertaalspreker is nagelezen. De winkels in de bestellijst zijn Nederlands, en de wijzigingsregels ook.

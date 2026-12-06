@@ -20,7 +20,7 @@ import '@fontsource/atkinson-hyperlegible/latin-700.css';
 import '@fontsource-variable/bricolage-grotesque/opsz.css';
 import '@fontsource/jetbrains-mono/latin-600.css';
 import './styles.css';
-import { allParts, num, type Led, type Leds, type Seg, type State } from './core';
+import { allParts, hidden, num, type Led, type Leds, type Seg, type State } from './core';
 import type { Lesson } from './content/types';
 import type { Stage } from './stage';
 import { figure, thumb } from './art';
@@ -45,7 +45,9 @@ const PHASE_NAME: Record<Phase, string> = { doel: t('Doel'), probeer: t('Probeer
 
 /* ================= Les ================= */
 let stage: Stage | BoardPlan | null = null;
-let ticker = 0;
+let ticker = 0, fastTicker = 0, tapTimer = 0;
+/** De snelle tikker tikt ongeveer 700 keer per seconde. Het scherm rekent per 40 milliseconden een pakketje tikken door. */
+const FAST_BATCH = 28, FAST_MS = 40;
 
 /** De uitleg in losse zinnen: de eerste groot, de rest als genummerde stapjes. Eén idee per regel leest makkelijker. */
 function snapSteps(text: string): string {
@@ -66,7 +68,7 @@ function todo(text: string): string {
 
 function controls(L: Lesson, st: State, out: Leds): string {
   const groups: Record<string, Lesson['inputs']> = {};
-  for (const i of L.inputs) { if (i.kind === 'clock') continue; const k = i.kind === 'bit' && i.id.length > 1 ? i.id[0] : '_' + i.id; (groups[k] ??= []).push(i); }
+  for (const i of L.inputs) { if (i.kind === 'clock' || i.kind === 'fast') continue; const k = i.kind === 'bit' && i.id.length > 1 ? i.id[0] : '_' + i.id; (groups[k] ??= []).push(i); }
   const press = L.inputs.some((i) => i.kind === 'press');
   const inputs = Object.entries(groups).map(([k, g]) => {
     if (k[0] !== '_') return '<div class="group"><span>' + k + ' = ' + num(st, k) + '</span>' + g.map((i) => '<button class="tog" type="button" aria-pressed="' + !!st[i.id] + '" data-in="' + i.id + '"><span>' + (st[i.id] ? 1 : 0) + '</span><small>' + (1 << (+i.id[1] - 1)) + '</small></button>').join('') + '</div>';
@@ -76,9 +78,23 @@ function controls(L: Lesson, st: State, out: Leds): string {
       : '<div class="group"><span>' + i.label + '</span><button class="tog" type="button" aria-pressed="' + on + '" data-in="' + i.id + '"><span>' + (on ? 1 : 0) + '</span><small>' + t('draadje') + '</small></button></div>';
   }).join('');
   const leds = allParts(L).filter((p): p is Led => p.t === 'led'), segs = allParts(L).filter((p): p is Seg => p.t === 'seg');
-  return (inputs ? '<div class="inputs' + (press ? ' row' : '') + '">' + inputs + '</div>' : '') +
-    '<div class="lamps">' + segs.map((p) => digitSvg(p.id, out)).join('') + leds.map((p) => '<span class="lamp' + (out[p.id] ? ' on' : '') + '" data-led="' + p.id + '" style="--c:' + LED_CSS[p.color] + '"><i></i>' + (p.label ?? t('lampje')) + '</span>').join('') + '</div>' +
-    '<p class="say" aria-live="polite">' + L.say(st) + '</p>';
+  const lamp = (p: Led) => '<span class="lamp' + (out[p.id] ? ' on' : '') + '" data-led="' + p.id + '" style="--c:' + LED_CSS[p.color] + '"><i></i>' + (p.label ?? t('lampje')) + '</span>';
+  const sets = Object.entries(L.numbers ?? {}).map(([k, name]) => {
+    const g = leds.filter((p) => numberOf(L, p.id) === k).sort((a, b) => +b.id.slice(1) - +a.id.slice(1));
+    return g.length ? '<div class="lampset"><span>' + name + ' = <b data-sum="' + k + '">' + lampSum(L, k, out) + '</b></span><div class="lamps">' + g.map(lamp).join('') + '</div></div>' : '';
+  }).join('');
+  return (inputs ? '<div class="inputs' + (press ? ' row' : '') + '">' + inputs + '</div>' : '') + sets +
+    '<div class="lamps">' + segs.map((p) => digitSvg(p.id, out)).join('') + leds.filter((p) => !numberOf(L, p.id)).map(lamp).join('') + '</div>' +
+    '<p class="say" aria-live="polite">' + L.say(st, out) + '</p>';
+}
+
+/** De letter van het getal waar dit lampje bij hoort, of niets. R3 hoort bij R en is 4 waard. */
+function numberOf(L: Lesson, id: string): string {
+  const m = /^([A-Z])(\d)$/.exec(id);
+  return m && L.numbers?.[m[1]] ? m[1] : '';
+}
+function lampSum(L: Lesson, k: string, out: Leds): number {
+  return allParts(L).reduce((s, p) => s + (p.t === 'led' && numberOf(L, p.id) === k && out[p.id] ? 1 << (+p.id.slice(1) - 1) : 0), 0);
 }
 
 function renderLesson(id: number, returnTo?: string): void {
@@ -129,7 +145,7 @@ function renderLesson(id: number, returnTo?: string): void {
         const s = L.steps[step];
         return (step === 0 && !tour ? '<details class="card plan"><summary>' + t('Leg dit klaar') + '</summary>' + partNames + '</details>' : '') +
           '<div class="card step"><div class="count"><span>' + (tour ? t('Onderdeel ') : t('Stap ')) + (step + 1) + t(' van ') + L.steps.length + '</span><span class="dots">' + L.steps.map((_, i) => '<i class="' + (i <= step ? 'on' : '') + '"></i>').join('') + '</span></div>' +
-          (tour ? '' : partStrip(s.add)) + (tour ? '<p>' + rich(s.text) + '</p>' : todo(s.text)) +
+          (tour || s.kept ? '' : partStrip(s.add)) + (tour ? '<p>' + rich(s.text) + '</p>' : todo(s.text)) +
           (tour ? figure(s.add[0]?.t, s.add[0]?.t === 'chip' ? s.add[0].type : undefined) + '<p class="why"><b>' + t('Waar is het voor?') + '</b> ' + s.why + '</p><p class="why"><b>' + t('Goed om te weten:') + '</b> ' + s.without + '</p>'
             : '<p class="why"><b>' + t('Waarom?') + '</b> ' + s.why + '</p><details class="more"><summary>' + t('En als je dit weglaat?') + '</summary><p>' + s.without + '</p></details>') +
           '<div class="row" style="margin-top:12px"><button class="btn" type="button" data-step="-1">' + (step === 0 ? t('Terug') : t('Vorige')) + '</button><button class="btn primary" type="button" data-step="1">' + (step === last ? (tour ? t('Verder') : t('Klaar met bouwen')) : tour ? t('Volgende') : t('Volgende stap')) + '</button></div></div>' +
@@ -196,6 +212,12 @@ function renderLesson(id: number, returnTo?: string): void {
     if ('speak' in d) { b.setAttribute('aria-pressed', String(readAloud(card, lang))); return; }
     if (d.go) go(+d.go);
     else if (d.view && stage) { if (d.view === 'top') stage.viewTop(); else stage.viewAll(); }
+    else if (d.in && L.inputs.find((i) => i.id === d.in)?.tap) {
+      const k = d.in;
+      if (st[k]) return;
+      setState({ ...st, [k]: true }); render(k);
+      tapTimer = window.setTimeout(() => { setState({ ...st, [k]: false }); render(k); }, 300);
+    }
     else if (d.in) { setState({ ...st, [d.in]: !st[d.in] }); render(d.in); }
     else if (d.opt) { predicted = +d.opt; const set = L.predict.set; for (const x of set ? (Array.isArray(set) ? set : [set]) : []) setState({ ...x }); render(); }
     else if (d.step) { const n = step + +d.step; if (n < 0) go(-1); else if (n > last) go(1); else { step = n; render(); } }
@@ -210,14 +232,24 @@ function renderLesson(id: number, returnTo?: string): void {
   };
 
   render();
-  /* De tikker loopt vanzelf. Alleen de lampjes worden bijgewerkt, zodat knoppen onder je vinger blijven staan. */
-  if (L.inputs.some((i) => i.kind === 'clock')) ticker = window.setInterval(() => {
-    setState({ ...st, tick: !st.tick });
+  /* De tikker loopt vanzelf. Alleen de lampjes en de zin eronder worden bijgewerkt, zodat knoppen onder je vinger blijven staan. */
+  let shown = '';
+  const refresh = () => {
     const out: Leds = phases[ph] !== 'bouw' || step === last ? leds : {};
+    const lit = Object.keys(out).filter((k) => out[k] && !hidden(k)).sort().join(','), say = card.querySelector<HTMLElement>('.say'), text = L.say(st, out);
+    if (say && say.dataset.text !== text) { say.dataset.text = text; say.innerHTML = text; }
+    if (lit === shown) return;
+    shown = lit;
     card.querySelectorAll<HTMLElement>('[data-led]').forEach((el) => el.classList.toggle('on', !!out[el.dataset.led!]));
+    card.querySelectorAll<HTMLElement>('[data-sum]').forEach((el) => { el.textContent = String(lampSum(L, el.dataset.sum!, out)); });
     const el = document.getElementById('stage');
     if (stage && el && !el.hidden) stage.apply(st, out);
-  }, 730);
+  };
+  if (L.inputs.some((i) => i.kind === 'clock')) ticker = window.setInterval(() => { setState({ ...st, tick: !st.tick }); shown = ''; refresh(); }, 730);
+  if (L.inputs.some((i) => i.kind === 'fast')) fastTicker = window.setInterval(() => {
+    for (let i = 0; i < 2 * FAST_BATCH; i++) setState({ ...st, fast: !st.fast });
+    refresh();
+  }, FAST_MS);
   if (built) {
     const el = $('#stage');
     const active = () => el === document.getElementById('stage') && parseLessonHash(location.hash.slice(1))?.id === id;
@@ -231,7 +263,7 @@ function renderLesson(id: number, returnTo?: string): void {
     import('./stage').then(({ Stage }) => {
       if (!active()) return;
       el.hidden = false;
-      const model = new Stage(el, L.rows);
+      const model = new Stage(el, L.rows, L.boards);
       model.load(L);
       stage = model;
       lastMode = null;
@@ -311,7 +343,7 @@ const PAGES: Record<string, { tab: string; render: () => void; sub?: boolean }> 
 
 function route(): void {
   if (stage) { stage.dispose(); stage = null; }
-  clearInterval(ticker);
+  clearInterval(ticker); clearInterval(fastTicker); clearTimeout(tapTimer);
   view.onclick = null; view.onchange = null;
   const h = (location.hash || '#start').slice(1), m = parseLessonHash(h), page = (h.startsWith('proefbord-') ? PAGES.proefbord : h.startsWith('theorie-') || h.startsWith('cursus-') || h.startsWith('spel-') || h.startsWith('meer-oefenen-') ? PAGES.theorie : h.startsWith('werktafel-') ? PAGES.werktafel : h.startsWith('project-') ? PAGES.projecten : PAGES[h]) ?? PAGES.start;
   const chapter = /^hoofdstuk-(\d+)$/.exec(h);

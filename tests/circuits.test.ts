@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { allParts, checkCircuit, flowPaths, numState, settle, simulate, type Leds, type Mem, type State } from '../src/core';
+import { allParts, checkCircuit, flowPaths, hidden, numState, settle, simulate, type Leds, type Mem, type State } from '../src/core';
 import { nl } from '../src/content/nl';
 
 const les = (title: string) => nl.lessons.find((l) => l.title === title)!;
@@ -97,7 +97,7 @@ describe('geheugen', () => {
       let prev: Leds = {}, was: State = {}, mem: Mem = {};
       for (const st of lesson.sequence!) {
         const want = lesson.logic(st, prev, was), got = settle(lesson, st, mem);
-        expect(got.leds, lesson.title + ' ' + JSON.stringify(st)).toEqual(want);
+        expect(got.leds, lesson.title + ' ' + JSON.stringify(st)).toEqual(Object.fromEntries(Object.entries(want).filter(([k]) => !hidden(k))));
         prev = want; was = st; mem = got.mem;
       }
     }
@@ -142,5 +142,20 @@ describe('de computer', () => {
     const states: State[] = [{ A1: true, A3: true }, { A1: true, A3: true, S: true }, { A2: true, A4: true }, { A2: true, A4: true, S: true }, {}];
     const shown = states.map((st) => { const r = settle(lesson, st, mem); mem = r.mem; return r.leds.Q1 + 2 * r.leds.Q2 + 4 * r.leds.Q3 + 8 * r.leds.Q4; });
     expect(shown).toEqual([0, 5, 5, 10, 10]);
+  });
+});
+
+describe('de grote rekenmachine', () => {
+  const value = (o: Leds, k: string) => Array.from({ length: 8 }, (_, i) => (o[k + (i + 1)] ? 1 << i : 0)).reduce((a, b) => a + b, 0);
+  it('de telmachine telt bij elke druk op = getal B bij het geheugen, alleen op basis van de bedrading', () => {
+    const lesson = les('De telmachine');
+    let mem: Mem = {};
+    const run = (st: State) => { const r = settle(lesson, st, mem); mem = r.mem; return value(r.leds, 'R'); };
+    const press = (st: State, key: string) => { run({ ...st, [key]: true }); return run(st); };
+    const sums: [boolean, number, number][] = [[false, 5, 5], [false, 5, 10], [true, 3, 7], [false, 200, 207], [false, 200, 151], [true, 200, 207]];
+    expect(press({}, 'W')).toBe(0);
+    for (const [m, b, want] of sums) expect(press({ M: m, ...numState('B', b) }, 'E'), (m ? '- ' : '+ ') + b).toBe(want);
+    expect(run({ ...numState('B', 9) }), 'zonder = blijft het geheugen staan').toBe(207);
+    expect(press({ ...numState('B', 9) }, 'W')).toBe(0);
   });
 });

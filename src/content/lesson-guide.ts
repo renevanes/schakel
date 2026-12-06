@@ -28,6 +28,7 @@ const estimates: Record<string, Estimate> = {
   'het-rustlampje': [30, 45, 2],
   'het-slot-zonder-chip': [35, 55, 3],
   'rekenen-tot-255': [80, 130, 3],
+  'de-telmachine': [90, 150, 3],
 };
 
 export function lessonEstimate(slug: string): Estimate {

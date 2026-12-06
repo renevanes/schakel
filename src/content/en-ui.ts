@@ -439,6 +439,7 @@ export const ui: Record<string, string> = {
   'Snap': "Get it",
   'Verder': "Next",
   'draadje': "wire",
+  'lang draadje': "long wire",
   'lampje': "light",
   '← Alle lessen': "← All lessons",
   'Lees voor': "Read aloud",
@@ -962,4 +963,5 @@ export const ui: Record<string, string> = {
   'Bouw je eigen computer': "Build your own computer",
   'Bèta': "Beta",
   'Lees meer bij Leren': "Read more under Learn",
+  'bord': "board",
 };

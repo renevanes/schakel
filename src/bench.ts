@@ -1,5 +1,5 @@
 import type { Lesson } from './content/types';
-import type { Part } from './core';
+import { terminals, type Part } from './core';
 import { thumb } from './art';
 import { C } from './shared';
 import { t } from './i18n';
@@ -15,6 +15,9 @@ const chips: Record<string, string> = {
   '74HC4017': 'c4017',
   '74HC161': 'c161',
   '74HC4511': 'c4511',
+  '74HC32': 'c32',
+  '74HC192': 'c192',
+  '74HC193': 'c193',
 };
 export function benchList(lesson: Lesson): string {
   const rows = new Map<
@@ -35,6 +38,8 @@ export function benchList(lesson: Lesson): string {
     } else if (p.t === 'led') {
       const color = { red: t('rood'), yellow: t('geel'), green: t('groen') }[p.color];
       count('led', t('Lampje') + ' · ' + color, step, why, thumb('led', undefined, p.color));
+    } else if (p.t === 'wire' && p.to && terminals(p)[0].board !== terminals(p)[1].board) {
+      count('dupont', C.parts.dupont.name, step, why);
     } else {
       const id =
         p.t === 'chip'
@@ -55,8 +60,10 @@ export function benchList(lesson: Lesson): string {
       count(id, label, step, why);
     }
   }
-  count('bb', C.parts.bb.name, 0, C.parts.bb.what);
-  lesson.steps.forEach((s, i) => s.add.forEach((p) => add(p, i + 1, s.why)));
+  /* Wat je uit de vorige les overneemt, staat al op je borden. Je legt alleen nieuwe borden en onderdelen klaar. */
+  const had = Math.max(0, ...lesson.steps.filter((s) => s.kept).flatMap((s) => s.add.flatMap((p) => terminals(p).map((h) => h.board))));
+  for (let b = had; b < (lesson.boards ?? 1); b++) count('bb', C.parts.bb.name, 0, C.parts.bb.what);
+  lesson.steps.forEach((s, i) => { if (!s.kept) s.add.forEach((p) => add(p, i + 1, s.why)); });
   return (
     '<ul class="bench-list">' +
     [...rows.values()]

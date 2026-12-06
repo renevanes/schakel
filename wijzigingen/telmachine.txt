@@ -1,0 +1,4 @@
+Nieuwe les De telmachine: je rekenmachine krijgt een geheugen op een tweede bord. Bij elke druk op = komt getal B erbij of gaat het eraf.
+Lessen kunnen nu over meer prikborden naast elkaar lopen, in 3D, in de bouwtekening en in de controle van de schakeling.
+Lampjes die samen een getal vormen staan in een rij, met het getal erbij.
+Je spullen stelt de lange draadjes en de blokjes 74HC32, 74HC192 en 74HC193 voor, met nagekeken winkellinks en prijzen.

@@ -8,7 +8,7 @@ import type { Lesson } from './content/types';
 
 export const CHIP_PART: Record<string, string> = {
   '74HC00': 'c00', '74HC08': 'c08', '74HC86': 'c86', '74HC283': 'c283', '74HC74': 'c74', '74HC161': 'c161',
-  '74HC4511': 'c4511', '74HC14': 'c14', '74HC4017': 'c4017', NE555: 'c555',
+  '74HC4511': 'c4511', '74HC14': 'c14', '74HC4017': 'c4017', NE555: 'c555', '74HC32': 'c32', '74HC192': 'c192', '74HC193': 'c193',
 };
 /** Het begrip in het woordenboek dat bij een soort onderdeel hoort. */
 export const TERM_OF: Record<string, string> = { res: 'weerstand', led: 'led', btn: 'schakelaar', npn: 'transistor', chip: 'chip', ldr: 'ldr', cap: 'condensator', seg: 'segment' };

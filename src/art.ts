@@ -1,7 +1,7 @@
 /** Tekeningen van de echte onderdelen, zodat je ze herkent als je ze in je hand hebt. */
 import { t } from './i18n';
 
-const CHIP: Record<string, [label: string, legs: number]> = { c161: ['74HC161', 8], c4511: ['74HC4511', 8], c14: ['74HC14', 7], c4017: ['74HC4017', 8], c00: ['74HC00', 7], c08: ['74HC08', 7], c86: ['74HC86', 7], c74: ['74HC74', 7], c283: ['74HC283', 8], c555: ['NE555', 4] };
+const CHIP: Record<string, [label: string, legs: number]> = { c161: ['74HC161', 8], c4511: ['74HC4511', 8], c14: ['74HC14', 7], c4017: ['74HC4017', 8], c00: ['74HC00', 7], c08: ['74HC08', 7], c86: ['74HC86', 7], c74: ['74HC74', 7], c283: ['74HC283', 8], c555: ['NE555', 4], c32: ['74HC32', 7], c192: ['74HC192', 8], c193: ['74HC193', 8] };
 const KIND: Record<string, string> = { wire: 'wire', led: 'led', res: 'res', btn: 'btn', npn: 'npn', chip: 'chip', power: 'pwr', cap: 'cap', ldr: 'ldr', seg: 'seg' }
 
 const INK = 'var(--ink)', METAL = '#9aa1a9';
@@ -49,7 +49,7 @@ const how = (kind: string): string => ({
 }[kind] ?? '');
 
 /** De soort tekening bij een onderdeel uit de onderdelenlijst (bb, led, c08, …). */
-const kindOf = (partId: string): string => (CHIP[partId] ? 'chip' : partId);
+const kindOf = (partId: string): string => (CHIP[partId] ? 'chip' : partId === 'dupont' ? 'wire' : partId);
 
 function svg(kind: string, partId?: string): string {
   const body = kind === 'chip' ? chip(...(CHIP[partId ?? ''] ?? CHIP.c08)) : DRAW[kind]?.() ?? '';

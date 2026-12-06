@@ -1,4 +1,4 @@
-import type { Circuit, Part, State } from '../core';
+import type { Circuit, Leds, Part, State } from '../core';
 
 /** Een onderdeel dat je kunt kopen. */
 /** offers: dezelfde soort onderdeel bij een andere winkel. */
@@ -11,9 +11,14 @@ export interface Term { t: string; kid?: string; s: string; x: string; inline?: 
 /** Het begin van een les: wat je maakt en waarvoor, wat er gaat gebeuren, het bouwplan en wat je leert. */
 export interface Intro { what: string; happens: string; plan: string[]; learn: string }
 
-export interface Input { id: string; label: string; kind: 'press' | 'bit' | 'clock'; on?: string; off?: string }
-/** why: waarom je deze stap doet. without: wat er gebeurt als je hem weglaat. */
-export interface Step { text: string; add: Part[]; why: string; without: string }
+/** clock is de gewone tikker (state.tick), fast de snelle tikker (state.fast). Beide lopen vanzelf. */
+/** tap: een knop die na één tik vanzelf weer loslaat, zoals = op een rekenmachine. */
+export interface Input { id: string; label: string; kind: 'press' | 'bit' | 'clock' | 'fast'; on?: string; off?: string; tap?: boolean }
+/**
+ * why: waarom je deze stap doet. without: wat er gebeurt als je hem weglaat.
+ * kept: de stap neemt het bouwwerk van de vorige les over; je pakt er geen nieuwe onderdelen voor.
+ */
+export interface Step { text: string; add: Part[]; why: string; without: string; kept?: boolean }
 
 export interface Lesson extends Circuit {
   id: number;
@@ -33,7 +38,8 @@ export interface Lesson extends Circuit {
   predict: { q: string; opts: string[]; a: number; why: string; set?: State | State[] };
   steps: Step[];
   inputs: Input[];
-  say: (s: State) => string;
+  /** Wat er nu gebeurt. leds zijn de lampjes van nu, met wat de les onthoudt. */
+  say: (s: State, leds?: Leds) => string;
   /** Hulp bij fouten: elke vraag sluit één oorzaak uit. Ja betekent: dit zit goed. */
   help: { q: string; fix: string }[];
   snap: string;
@@ -46,6 +52,8 @@ export interface Lesson extends Circuit {
   challenge: string;
   coach: string;
   parts: [string, number][];
+  /** Lampjes met dezelfde letter en een volgnummer (R1 tot en met R8) vormen samen een getal, met deze naam ervoor. */
+  numbers?: Record<string, string>;
   play?: 'bits' | 'board' | 'computer';
   own?: boolean;
 }

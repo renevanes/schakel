@@ -11,7 +11,7 @@ export interface Card {
 export const localDay = (date = new Date()) =>
   Date.UTC(date.getFullYear(), date.getMonth(), date.getDate()) / 86400000;
 
-const featured = ['led','bb','res','btn','npn','ldr','npn','c08','c86','led','c86','c283','c00','cap','c74','c74','c283','c00','c08','c4017','seg','c161','wire','npn','npn','npn','c283'];
+const featured = ['led','bb','res','btn','npn','ldr','npn','c08','c86','led','c86','c283','c00','cap','c74','c74','c283','c00','c08','c4017','seg','c161','wire','npn','npn','npn','c283','c161'];
 
 export function shuffle<T>(values: T[]): T[] {
   const arr = [...values];
