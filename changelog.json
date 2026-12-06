@@ -1,5 +1,13 @@
 [
   {
+    "version": "0.27",
+    "date": "2026-12-06",
+    "changes": [
+      "Nieuw hoofdstuk De grote rekenmachine: les voor les bouw je een rekenmachine die optelt, aftrekt, keer doet en deelt met getallen tot 255. De lessen die nog komen staan er al bij als Volgt.",
+      "Nieuwe les Rekenen tot 255: met vier blokjes (chip) bouw je het rekenhart dat twee getallen van acht bits optelt of van elkaar aftrekt. Negen lampjes laten de uitkomst zien."
+    ]
+  },
+  {
     "version": "0.26",
     "date": "2026-12-01",
     "changes": [
