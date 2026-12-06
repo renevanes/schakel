@@ -158,4 +158,29 @@ describe('de grote rekenmachine', () => {
     expect(run({ ...numState('B', 9) }), 'zonder = blijft het geheugen staan').toBe(207);
     expect(press({ ...numState('B', 9) }, 'W')).toBe(0);
   });
+  it('keer met de tikker telt B zo vaak op als het geheugen zegt, alleen op basis van de bedrading', () => {
+    const lesson = les('Keer met de tikker');
+    let mem: Mem = {}, leds: Leds = {};
+    const run = (st: State) => { const r = settle(lesson, st, mem); mem = r.mem; leds = r.leds; };
+    /* = indrukken en loslaten terwijl de tikker laag staat, en dan tikken tot het groene lampje uit is. */
+    const calc = (b: number, x: State) => {
+      const st = { ...numState('B', b), ...x };
+      run({ ...st, E: true }); run(st);
+      let ticks = 0;
+      do { run({ ...st, tick: true }); run(st); ticks++; } while (leds.bezig && ticks < 300);
+      const done = value(leds, 'R');
+      for (let i = 0; i < 3; i++) { run({ ...st, tick: true }); run(st); }
+      expect([value(leds, 'R'), leds.bezig], 'na de uitkomst blijft de machine stil').toEqual([done, 0]);
+      return [done, ticks];
+    };
+    run({ W: true }); run({});
+    const sums: [string, number, State, number, number][] = [
+      ['+ 6', 6, {}, 6, 2], ['× 7', 7, { H: true }, 42, 7], ['− 2', 2, { M: true }, 40, 2], ['× 0', 0, { H: true }, 0, 41], ['× 7 met 0 in het geheugen', 7, { H: true }, 0, 1],
+      ['+ 16', 16, {}, 16, 2], ['× 16', 16, { H: true }, 0, 17], ['+ 255', 255, {}, 255, 2], ['× 1', 1, { H: true }, 255, 256], ['keer en aftrekken samen', 3, { H: true, M: true }, 255, 1],
+    ];
+    for (const [what, b, x, want, ticks] of sums) {
+      expect(calc(b, x), what).toEqual([want, ticks]);
+      expect(value(leds, 'K'), 'de teller volgt het geheugen na ' + what).toBe(want);
+    }
+  });
 });

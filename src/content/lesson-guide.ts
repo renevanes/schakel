@@ -29,6 +29,7 @@ const estimates: Record<string, Estimate> = {
   'het-slot-zonder-chip': [35, 55, 3],
   'rekenen-tot-255': [80, 130, 3],
   'de-telmachine': [90, 150, 3],
+  'keer-met-de-tikker': [150, 240, 3],
 };
 
 export function lessonEstimate(slug: string): Estimate {

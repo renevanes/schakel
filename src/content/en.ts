@@ -117,7 +117,7 @@ const chapters: Record<number, [string, string, string[]?]> = {
   3: ['Calculator', 'Counting and adding with lights'],
   4: ['Memory', 'Lights that remember and a ticker that runs by itself'],
   5: ['Computer', 'A counter, a register, subtracting and your own program'],
-  7: ['The big calculator', 'Plus, minus, times and divide with numbers up to 255', ['Multiply with the ticker', 'Divide with a remainder', 'Three digits in a row', 'The calculator up to 255']],
+  7: ['The big calculator', 'Plus, minus, times and divide with numbers up to 255', ['Divide with a remainder', 'Three digits in a row', 'The calculator up to 255']],
   6: ['Own chips', 'Extra route: build what is inside a block yourself'],
 };
 

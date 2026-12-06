@@ -33,4 +33,5 @@ export const realWorld: Record<string, RealWorld> = {
   'het-slot-zonder-chip': { icon: 'chip', nl: 'In elk zwart blokje zitten zulke poorten, alleen piepklein.', en: 'Every black block is full of gates like this, only tiny.' },
   'rekenen-tot-255': { icon: 'cpu', nl: 'Oude spelcomputers rekenden met acht bits tegelijk, net als dit rekenhart.', en: 'Old game consoles calculated with eight bits at a time, just like this core.' },
   'de-telmachine': { icon: 'calculator', nl: 'Een kassa telt zo de prijzen op: bij elk product komt er iets bij het totaal.', en: 'A cash register adds up prices like this: every product adds something to the total.' },
+  'keer-met-de-tikker': { icon: 'cpu', nl: 'De eerste computers rekenden keer precies zo: steeds optellen en een teller laten aftellen.', en: 'The first computers multiplied exactly like this: adding again and again while a counter counts down.' },
 };

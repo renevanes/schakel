@@ -6,7 +6,7 @@
 import { lessonEstimate } from './lesson-guide';
 import {
   CAP, CHIP, CHIPS, DIGITS, LED, PWR, R, SEG, SEGMENTS, W, num, numState, onBoard, parseHole, pinHole, terminals,
-  type Btn, type Chip, type ChipType, type LedColor, type Leds, type Part, type State,
+  type Btn, type Chip, type ChipType, type LedColor, type Leds, type Part, type State, type Wire,
 } from '../core';
 import type { Input, Lesson, Step } from './types';
 
@@ -34,9 +34,11 @@ class Plan {
   name(n: string, ...refs: string[]): void { this.alias[n] = refs; }
   /** Het gaatje van een pootje ('U5.3'), of het gaatje zelf. */
   at(ref: string): string {
+    const a = this.alias[ref];
+    if (a) return this.at(a[0]);
     const m = /^(U\d+)\.(\d+)$/.exec(ref);
     if (m && !this.chips[m[1]]) throw new Error('Onbekend blokje: ' + m[1]);
-    return m ? pinHole(this.chips[m[1]], +m[2]) : (this.alias[ref] ?? [ref])[0];
+    return m ? pinHole(this.chips[m[1]], +m[2]) : ref;
   }
   private strip(ref: string): string[] {
     const h = parseHole(this.at(ref));
@@ -164,9 +166,10 @@ function machine(level: number): Lesson['logic'] {
       const clocks: Record<string, number> = { r: level >= 3 ? T : E };
       if (!g.rClr && rose('r', clocks.r) && !g.loadN) next.R = g.S;
       if (level >= 3) {
-        Object.assign(clocks, { s: +!T, u: T, ku: g.cpu, kd: g.cpd, hu: g.tcuKl, hd: g.tcdKl });
+        /* BEZIG krijgt alleen bij + en − een tik, en neemt dan START over. Bij H blijft hij aan tot STOP. */
+        Object.assign(clocks, { s: +!T, u: +(T || g.H), ku: g.cpu, kd: g.cpd, hu: g.tcuKl, hd: g.tcdKl });
         next.S = E ? 1 : rose('s', clocks.s) ? 0 : r.S;
-        next.U = E ? 1 : !g.stopN ? 0 : rose('u', T) ? g.H : r.U;
+        next.U = E ? 1 : !g.stopN ? 0 : rose('u', clocks.u) ? r.S : r.U;
         if (!g.kmr && g.kpl) {
           if (rose('ku', g.cpu) && g.cpd) next.Kl = (g.Kl + 1) & 15; else if (rose('kd', g.cpd) && g.cpu) next.Kl = (g.Kl + 15) & 15;
           if (rose('hu', g.tcuKl) && g.tcdKl) next.Kh = (g.Kh + 1) & 15; else if (rose('hd', g.tcdKl) && g.tcuKl) next.Kh = (g.Kh + 15) & 15;
@@ -230,7 +233,7 @@ function describe(p: Part, lang: Language, each: boolean, names: Map<Part, Words
   const at = (h: string) => spot(h, lang, each), named = names.get(p), pre = named ? named[lang] + ': ' : '';
   switch (p.t) {
     case 'chip': return p.id + ' · ' + p.type + ' · ' + ['pootje 1 in ', 'pin 1 in '][lang] + at(pinHole(p, 1));
-    case 'wire': return p.toggle ? p.toggle + ' · ' + at(p.from) + [' → min (0) of plus (1)', ' → minus (0) or plus (1)'][lang] : pre + at(p.from) + ' → ' + at(p.to!);
+    case 'wire': return p.toggle ? (named ? named[lang] : p.toggle) + ' · ' + at(p.from) + [' → min (0) of plus (1)', ' → minus (0) or plus (1)'][lang] : pre + at(p.from) + ' → ' + at(p.to!);
     case 'res': return pre + ohm(p.ohm) + ' · ' + at(p.from) + ' → ' + at(p.to);
     case 'led': return ['Lampje ', 'Light '][lang] + (p.label ?? '') + ' (' + COLOR[p.color][lang] + ') · ' + ['lange poot ', 'long leg '][lang] + at(p.a) + ' → ' + at(p.k);
     case 'btn': return (named ? named[lang] : ['Knop', 'Button'][lang]) + ' · ' + [0, 1, 2, 3].map((i) => at(onBoard(p.board, (i % 2 ? 'f' : 'e') + (p.row + (i > 1 ? 2 : 0))))).join(' · ');
@@ -298,6 +301,10 @@ export function calculator(base: Lesson): Built {
     P.drop(gone);
     return { title, why, without, add: all.filter((p) => !gone.includes(p)), gone, kept: true };
   };
+  /** Wat de telmachine neerzet en Keer met de tikker weer weghaalt. */
+  const replaced: Part[] = [];
+  /** De uitgangen van het geheugen, van 1 tot en met 128. */
+  const memory = ['U5.14', 'U5.13', 'U5.12', 'U5.11', 'U6.14', 'U6.13', 'U6.12', 'U6.11'];
 
   /* ----- Les: De telmachine ----- */
   {
@@ -343,7 +350,7 @@ export function calculator(base: Lesson): Built {
       why: ['Druk je op =, dan gaat de klok van het geheugen van 0 naar 1. Precies dan neemt het de uitkomst over.', 'When you press =, the clock of the memory goes from 0 to 1. Exactly then it copies the result.'],
       without: ['Zonder tik neemt het geheugen nooit iets over.', 'Without a tick the memory never copies anything.'] });
     const S = ['U2.4', 'U2.1', 'U2.13', 'U2.10', 'U4.4', 'U4.1', 'U4.13', 'U4.10'], D = ['U5.3', 'U5.4', 'U5.5', 'U5.6', 'U6.3', 'U6.4', 'U6.5', 'U6.6'];
-    const A = ['U2.5', 'U2.3', 'U2.14', 'U2.12', 'U4.5', 'U4.3', 'U4.14', 'U4.12'], Q = ['U5.14', 'U5.13', 'U5.12', 'U5.11', 'U6.14', 'U6.13', 'U6.12', 'U6.11'];
+    const A = ['U2.5', 'U2.3', 'U2.14', 'U2.12', 'U4.5', 'U4.3', 'U4.14', 'U4.12'], Q = memory;
     const toD = S.map((s, i) => name(k.wire(s, D[i], 'green'), ['Uitkomst ' + (1 << i), 'Result ' + (1 << i)]));
     const toA = Q.map((q, i) => name(k.wire(q, A[i], 'orange'), ['Geheugen ' + (1 << i), 'Memory ' + (1 << i)]));
     for (const [h, part, why] of [
@@ -362,7 +369,109 @@ export function calculator(base: Lesson): Built {
     specs.push({ title: ['Sluit de voeding aan op bord 1: rood op plus, zwart op min. Druk één keer op Wis.', 'Connect the power to board 1: red to plus, black to minus. Press Clear once.'], add: [PWR('L')],
       why: ['Na het aanzetten staat er een willekeurig getal in het geheugen. Wis maakt er 0 van.', 'After switching on there is a random number in the memory. Clear makes it 0.'],
       without: ['Zonder voeding gebeurt er niets.', 'Without power nothing happens.'] });
+    replaced.push(...ticks, ...loads, ...spare14, pull);
     finish(telmachine(), specs, 2);
+  }
+
+  /* ----- Les: Keer met de tikker ----- */
+  {
+    const specs: Spec[] = [];
+    specs.push(carry(replaced,
+      ['Je telmachine van de vorige les. Haal deze negen draadjes en de stroomrem van 10k van bord 2.', 'Your adding machine from the previous lesson. Remove these nine leads and the 10k brake from board 2.'],
+      ['Het geheugen krijgt zijn tik straks van de tikker, niet meer van =. Laden en Wis komen voortaan van nieuwe poortwachters. De vrije ingangen van de 74HC14 krijgen een taak.', 'From now on the memory gets its tick from the ticker, not from =. Loading and clearing will come from new gatekeepers. The free inputs of the 74HC14 get a job.'],
+      ['Blijft er een zitten, dan duwen een draadje en een poortwachter tegen elkaar in. Dan wordt een blokje warm en klopt het antwoord niet.', 'If one stays in, a lead and a gatekeeper push against each other. Then a block gets warm and the answer is wrong.']));
+    const tk = k.ticker('U8', 43, 2, 100), b3 = k.board(3);
+    const U15 = k.chip('74HC193', 1, 'U15', 3), U16 = k.chip('74HC193', 12, 'U16', 3), U10 = k.chip('74HC74', 23, 'U10', 3);
+    const gates = [k.chip('74HC00', 31, 'U11', 3), k.chip('74HC08', 39, 'U12', 3), k.chip('74HC08', 47, 'U13', 3), k.chip('74HC32', 55, 'U14', 3)];
+    /* Het draadje Keer heeft plus en min op zijn eigen rij nodig. Daarom krijgt het zijn gaatjes vóór de rest. */
+    const keer: Wire = name({ t: 'wire', from: P.hole('U14.12'), toggle: 'H', hi: onBoard(3, 'R+'), lo: onBoard(3, 'R-') }, ['Draadje Keer', 'Multiply lead']);
+    P.take([keer]);
+    P.name('T', 'U8.3', 'U5.2');
+    P.name('H', 'U14.12');
+    specs.push({ title: ['Zet de tikker neer: een NE555 met een [[emmertje|condensator]] van 100 µF, net als in de les De tikker.', 'Put down the ticker: an NE555 with a 100 µF [[bucket|condensator]], just like in the lesson The ticker.'], add: [tk.chip, ...tk.parts],
+      why: ['De tikker geeft het geheugen straks zijn tikken, steeds opnieuw, ongeveer elke anderhalve seconde. Zo hoef jij niet steeds op = te drukken.', 'The ticker will give the memory its ticks, again and again, about every one and a half seconds. That way you do not have to keep pressing =.'],
+      without: ['Zonder tikker krijgt het geheugen geen tik meer en verandert er na = niets.', 'Without the ticker the memory gets no more ticks, and nothing changes after =.'] });
+    specs.push({ title: ['Een geel lampje T knippert mee met de tikker.', 'A yellow light T blinks along with the ticker.'], add: k.lamp('T', 'tik', 'T', 'yellow'),
+      why: ['Zo zie je wanneer de tikker tikt. Precies als het lampje aangaat, zet de machine een stap.', 'This way you see when the ticker ticks. Exactly when the light comes on, the machine takes a step.'],
+      without: ['Zonder lampje werkt de machine ook, maar dan zie je niet wanneer hij een stap zet.', 'Without the light the machine still works, but you cannot see when it takes a step.'] });
+    specs.push({ title: ['De tikker geeft het geheugen zijn tik: van pootje 3 van de NE555 naar pootje 2 van elke 74HC161.', 'The ticker gives the memory its tick: from pin 3 of the NE555 to pin 2 of each 74HC161.'], add: [k.wire('T', 'U5.2', 'purple'), k.wire('T', 'U6.2', 'purple')],
+      why: ['Bij elke tik kan het geheugen nu de uitkomst overnemen. Of het dat ook doet, beslissen straks de poortwachters.', 'At every tick the memory can now copy the result. Whether it actually does, the gatekeepers will decide.'],
+      without: ['Dan krijgt het geheugen nooit een tik, en blijft het getal staan.', 'Then the memory never gets a tick, and the number stays the same.'] });
+    specs.push({ title: ['Leg bord 3 rechts naast bord 2 en geef het stroom.', 'Place board 3 to the right of board 2 and give it power.'], add: b3,
+      why: ['Net als bij bord 2: twee draadjes brengen plus en min, de andere verbinden de rijen.', 'Just like board 2: two leads bring plus and minus, the others join the rails.'],
+      without: ['Zonder deze draadjes heeft bord 3 geen stroom, of maar op een deel van de rijen.', 'Without these leads board 3 has no power, or only on part of its rails.'] });
+    specs.push({ title: ['Druk drie blokjes in op bord 3, inkepingen naar rij 1. De twee 74HC193 worden samen de teller K. De 74HC74 heeft twee geheugenvakjes: START en BEZIG.', 'Press three blocks into board 3, notches towards row 1. The two 74HC193 together become counter K. The 74HC74 has two memory boxes: START and BUSY.'], add: [U15, U16, U10],
+      why: ['De teller houdt bij hoe vaak B er nog bij moet. De twee vakjes onthouden of je net op = hebt gedrukt en of de machine bezig is.', 'The counter keeps track of how many more times B must be added. The two boxes remember whether you just pressed = and whether the machine is busy.'],
+      without: ['Zonder teller weet de machine niet wanneer hij moet stoppen.', 'Without a counter the machine does not know when to stop.'] });
+    specs.push({ title: ['Nog vier blokjes met [[poortwachters|poort]]: een 74HC00 (NAND), twee 74HC08 (AND) en een 74HC32 (OR).', 'Four more blocks with [[gatekeepers|poort]]: a 74HC00 (NAND), two 74HC08 (AND) and a 74HC32 (OR).'], add: gates,
+      why: ['Samen zijn ze de besturing. Ze kijken naar de knoppen, de tikker en de teller, en zeggen tegen het geheugen wanneer het moet laden of 0 moet worden.', 'Together they are the control. They look at the buttons, the ticker and the counter, and tell the memory when to load or become 0.'],
+      without: ['Zonder besturing doet het geheugen bij elke tik iets, ook als je niets wilt uitrekenen.', 'Without control the memory does something at every tick, even when you do not want to calculate anything.'] });
+    specs.push({ title: ['Geef de teller en de geheugenvakjes stroom, elk blokje met een schijfje van 100 nF.', 'Power the counter and the memory boxes, each block with a 100 nF disc.'], add: [...k.supply('U15'), ...k.supply('U16'), ...k.supply('U10')],
+      why: ['Een teller schrikt van stroomschokjes, net als het geheugen. Het schijfje vangt ze op.', 'A counter is startled by power hiccups, just like the memory. The disc catches them.'],
+      without: ['Zonder stroom doen de blokjes niets. Zonder schijfje telt de teller soms een stap te veel.', 'Without power the blocks do nothing. Without the disc the counter sometimes counts one step too many.'] });
+    specs.push({ title: ['Geef ook de vier blokjes met poortwachters stroom, elk met een schijfje.', 'Power the four blocks with gatekeepers too, each with a disc.'], add: gates.flatMap((c) => k.supply(c.id)),
+      why: ['Elk blokje heeft zijn eigen plus en min nodig. Het schijfje hoort er vlak naast.', 'Every block needs its own plus and minus. The disc belongs right next to it.'],
+      without: ['Een blokje zonder stroom geeft op elke uitgang onzin.', 'A block without power gives nonsense on every output.'] });
+    specs.push({ title: ['Zet de teller klaar. Pootje 5 van de eerste 74HC193 naar plus, pootje 14 van allebei naar min. Twee draadjes verbinden de eerste teller met zijn buurman.', 'Get the counter ready. Pin 5 of the first 74HC193 to plus, pin 14 of both to minus. Two leads connect the first counter to its neighbour.'],
+      add: [k.tie('U15.5', '+'), ...k.ties(['U15.14', 'U16.14'], '-'), k.wire('U15.13', 'U16.4'), k.wire('U15.12', 'U16.5')],
+      why: ['Pootje 5 telt omhoog; dat gebruik je in deze les nog niet. Pootje 14 zou de teller wissen. Gaat de eerste teller van 0 naar 15, dan telt de tweede er 1 af: samen tellen ze tot 255.', 'Pin 5 counts up; this lesson does not use that yet. Pin 14 would clear the counter. When the first counter goes from 0 to 15, the second takes 1 off: together they count to 255.'],
+      without: ['Zweeft pootje 14, dan wist de teller zichzelf af en toe. Zonder de twee draadjes telt alleen de kleine helft.', 'If pin 14 floats, the counter clears itself now and then. Without the two leads only the small half counts.'] });
+    const into = ['U15.15', 'U15.1', 'U15.10', 'U15.9', 'U16.15', 'U16.1', 'U16.10', 'U16.9'], outs = ['U15.3', 'U15.2', 'U15.6', 'U15.7', 'U16.3', 'U16.2', 'U16.6', 'U16.7'];
+    const toK = memory.map((q, i) => name(k.wire(q, into[i], 'yellow'), ['Teller ' + (1 << i), 'Counter ' + (1 << i)]));
+    const wrongCount: Words = ['Mist er één, dan telt de teller vanaf een verkeerd getal. Dan komt B er te vaak of te weinig bij.', 'If one is missing, the counter starts from the wrong number. Then B is added too often or too rarely.'];
+    specs.push({ title: ['Lange draadjes van het geheugen naar de teller, voor 1 tot en met 8.', 'Long leads from the memory to the counter, for 1 to 8.'], add: toK.slice(0, 4),
+      why: ['Zo kan de teller het getal uit het geheugen overnemen: zo vaak moet B erbij.', 'This way the counter can take over the number from the memory: that is how many times B must be added.'], without: wrongCount });
+    specs.push({ title: ['En voor 16 tot en met 128.', 'And for 16 to 128.'], add: toK.slice(4),
+      why: ['De tweede teller krijgt de grote helft van het getal.', 'The second counter gets the big half of the number.'], without: wrongCount });
+    const counted = outs.map((q, i) => k.lamp(q, 'K' + (i + 1), String(1 << i), 'yellow'));
+    specs.push({ title: ['Gele lampjes laten de teller K zien: 1 tot en met 8.', 'Yellow lights show counter K: 1 to 8.'], add: counted.slice(0, 4).flat(),
+      why: ['Zo zie je hoe vaak B er nog bij moet.', 'This way you see how many more times B must be added.'],
+      without: ['Dan rekent de machine wel, maar zie je niet hoe ver hij is.', 'Then the machine still calculates, but you cannot see how far along it is.'] });
+    specs.push({ title: ['En 16 tot en met 128.', 'And 16 to 128.'], add: counted.slice(4).flat(),
+      why: ['Tel de waarden op van de gele lampjes die branden. Dat is de stand van de teller.', 'Add up the values of the yellow lights that are on. That is the count.'],
+      without: ['Dan zie je alleen de kleine helft van de teller.', 'Then you only see the small half of the counter.'] });
+    specs.push({ title: ['Het draadje Keer. Steek het andere eind in min voor plus en min, of in plus voor keer.', 'The Multiply lead. Put the other end in minus for plus and minus, or in plus for times.'], add: [keer],
+      why: ['Met Keer op 0 doet = één keer + B of − B, net als in de telmachine. Met Keer op 1 telt = getal B zo vaak op als het getal in het geheugen.', 'With Multiply on 0, = does + B or − B once, just like the adding machine. With Multiply on 1, = adds number B as many times as the number in the memory.'],
+      without: ['Zweeft het draadje, dan weet de machine niet of hij moet optellen of keer moet doen.', 'If the lead floats, the machine does not know whether to add or to multiply.'] });
+    specs.push({ title: ['Vier ingangen van de 74HC14 krijgen een taak: =, de tikker, Keer en Aftrekken.', 'Four inputs of the 74HC14 get a job: =, the ticker, Multiply and Subtract.'], add: [k.wire('U7.2', 'U7.3'), k.wire('T', 'U7.5', 'purple'), k.wire('H', 'U7.9'), k.wire('M', 'U7.11')],
+      why: ['Elke ingang van de 74HC14 geeft het omgekeerde terug (NOT). De besturing heeft vaak juist het omgekeerde nodig, zoals: Aftrekken staat uit.', 'Each input of the 74HC14 gives back the opposite (NOT). The control often needs exactly the opposite, like: Subtract is off.'],
+      without: ['Dan zweven die ingangen, en krijgen de poortwachters onzin binnen.', 'Then those inputs float, and the gatekeepers get nonsense.'] });
+    specs.push({ title: ['De geheugenvakjes START en BEZIG. Pootje 1 naar plus en pootje 2 naar min. Daarna de draadjes van de tikker, van = en van START naar BEZIG.', 'The memory boxes START and BUSY. Pin 1 to plus and pin 2 to minus. Then the leads from the ticker, from = and from START to BUSY.'],
+      add: [k.tie('U10.1', '+'), k.tie('U10.2', '-'), k.wire('U7.6', 'U10.3'), k.wire('U7.4', 'U10.4'), k.wire('U7.4', 'U10.10'), k.wire('U10.5', 'U10.12')],
+      why: ['Druk je op =, dan worden beide vakjes 1. START gaat weer uit als de tikker laag wordt. BEZIG blijft aan zolang er nog gerekend moet worden.', 'When you press =, both boxes become 1. START goes off again when the ticker goes low. BUSY stays on as long as there is calculating left to do.'],
+      without: ['Zonder deze draadjes weet de machine niet dat je op = hebt gedrukt.', 'Without these leads the machine does not know that you pressed =.'] });
+    specs.push({ title: ['De 74HC00 (NAND) krijgt drie poortwachters: LADEN, AFTELLEN en WIS. De vierde gebruik je nog niet: zet zijn ingangen op min.', 'The 74HC00 (NAND) gets three gatekeepers: LOAD, COUNT DOWN and CLEAR. You do not use the fourth yet: put its inputs on minus.'],
+      add: [k.wire('U10.9', 'U11.1'), k.wire('U10.6', 'U11.2'), k.wire('U7.6', 'U11.4'), k.wire('U12.8', 'U11.5'), k.wire('U13.3', 'U11.12'), k.wire('U12.3', 'U11.13'), ...k.ties(['U11.9', 'U11.10'], '-')],
+      why: ['LADEN zegt: de machine is bezig en START is voorbij. Alleen dan neemt het geheugen bij een tik de uitkomst over. AFTELLEN laat de teller bij elke tik 1 aftellen, maar alleen bij Keer. WIS maakt het geheugen 0 als je bij Keer de knop = loslaat.', 'LOAD says: the machine is busy and START is over. Only then does the memory copy the result at a tick. COUNT DOWN makes the counter go down by 1 at every tick, but only with Multiply. CLEAR makes the memory 0 when you release = with Multiply.'],
+      without: ['Mist er een draadje, dan laadt het geheugen op het verkeerde moment, of telt de teller niet af.', 'If a lead is missing, the memory loads at the wrong moment, or the counter does not count down.'] });
+    specs.push({ title: ['Waar de 74HC00 naartoe gaat: LADEN naar pootje 9 van het geheugen en naar de 74HC14, AFTELLEN naar de teller. Het vakje BEZIG gaat naar pootje 11 van de teller.', 'Where the 74HC00 goes: LOAD to pin 9 of the memory and to the 74HC14, COUNT DOWN to the counter. The BUSY box goes to pin 11 of the counter.'],
+      add: [k.wire('U11.3', 'U5.9'), k.wire('U11.3', 'U6.9'), k.wire('U11.3', 'U7.13'), k.wire('U11.6', 'U15.4'), k.wire('U10.9', 'U15.11'), k.wire('U10.9', 'U16.11')],
+      why: ['Zolang de machine niet bezig is, neemt de teller steeds het getal uit het geheugen over. Begint hij, dan houdt de teller dat getal vast en telt het af. De 74HC14 maakt van LADEN het omgekeerde: GA.', 'As long as the machine is not busy, the counter keeps copying the number from the memory. When it starts, the counter holds on to that number and counts it down. The 74HC14 turns LOAD into its opposite: GO.'],
+      without: ['Zonder deze draadjes neemt het geheugen nooit iets over, of telt de teller vanaf een verkeerd getal.', 'Without these leads the memory never copies anything, or the counter starts from the wrong number.'] });
+    const via = P.spare('Wnode');
+    specs.push({ title: ['WIS naar de knop Wis: een stroomrem van 1k naast de knop, en een lang draadje naar pootje 11 van de 74HC00.', 'CLEAR to the Clear button: a 1k brake next to the button, and a long lead to pin 11 of the 74HC00.'],
+      add: [name(R(P.hole('Wnode'), P.hole(via), 1000), ['Wis', 'Clear']), k.wire(via, 'U11.11')],
+      why: ['Nu kan het geheugen op twee manieren 0 worden: als je op Wis drukt, en als WIS laag wordt. De stroomrem zorgt dat de knop wint als je drukt.', 'Now the memory can become 0 in two ways: when you press Clear, and when CLEAR goes low. The brake makes sure the button wins when you press it.'],
+      without: ['Zonder stroomrem duwen de knop en de poortwachter tegen elkaar in. Zonder draadje begint keer niet bij 0.', 'Without the brake the button and the gatekeeper push against each other. Without the lead, multiplying does not start at 0.'] });
+    specs.push({ title: ['De eerste 74HC08 (AND): KEER en GA KEER. Twee poortwachters gebruik je nog niet: hun ingangen naar min.', 'The first 74HC08 (AND): MULTIPLY and GO MULTIPLY. You do not use two gatekeepers yet: their inputs to minus.'],
+      add: [k.wire('H', 'U12.1'), k.wire('U7.10', 'U12.2'), k.wire('U7.12', 'U12.9'), k.wire('U12.3', 'U12.10'), ...k.ties(['U12.4', 'U12.5', 'U12.12', 'U12.13'], '-')],
+      why: ['KEER zegt: Keer staat aan en Aftrekken staat uit. GA KEER zegt: de machine is bezig én het is keer. Alleen dan telt de teller af.', 'MULTIPLY says: Multiply is on and Subtract is off. GO MULTIPLY says: the machine is busy and it is multiplying. Only then does the counter count down.'],
+      without: ['Dan telt de teller ook af bij plus, of nooit.', 'Then the counter also counts down with plus, or never.'] });
+    specs.push({ title: ['De tweede 74HC08 (AND): BEGIN en DOOR. Ook hier twee poortwachters met hun ingangen naar min.', 'The second 74HC08 (AND): BEGIN and GO ON. Here too, two gatekeepers with their inputs to minus.'],
+      add: [k.wire('U10.5', 'U13.1'), k.wire('U7.4', 'U13.2'), k.wire('U7.10', 'U13.12'), k.wire('U16.13', 'U13.13'), ...k.ties(['U13.4', 'U13.5', 'U13.9', 'U13.10'], '-')],
+      why: ['BEGIN zegt: START staat aan en je hebt = losgelaten. Dan wordt het geheugen 0. DOOR zegt: de teller is nog niet voorbij 0 en Aftrekken staat uit.', 'BEGIN says: START is on and you have released =. Then the memory becomes 0. GO ON says: the counter has not gone past 0 and Subtract is off.'],
+      without: ['Zonder BEGIN telt keer verder bij wat er al stond. Zonder DOOR stopt de machine nooit, of meteen.', 'Without BEGIN, multiplying carries on from what was already there. Without GO ON the machine never stops, or stops at once.'] });
+    specs.push({ title: ['De 74HC32 (OR): BLIJF en KLOK BEZIG, met twee draadjes naar het vakje BEZIG. De andere twee poortwachters gebruik je nog niet: ingangen naar min.', 'The 74HC32 (OR): STAY and BUSY CLOCK, with two leads to the BUSY box. You do not use the other two gatekeepers yet: inputs to minus.'],
+      add: [k.wire('U13.11', 'U14.9'), k.wire('U7.8', 'U14.10'), k.wire('T', 'U14.13', 'purple'), k.wire('U14.11', 'U10.11'), k.wire('U14.8', 'U10.13'), ...k.ties(['U14.1', 'U14.2', 'U14.4', 'U14.5'], '-')],
+      why: ['BLIJF is 1 zolang er nog iets te doen is. Wordt hij 0, dan gaat BEZIG meteen uit. KLOK BEZIG geeft BEZIG alleen bij plus en min een tik. Dan neemt BEZIG het vakje START over: na één keer optellen gaat hij uit. Bij Keer blijft BEZIG aan tot de teller op 0 staat.', 'STAY is 1 as long as there is something left to do. When it becomes 0, BUSY switches off at once. BUSY CLOCK only gives BUSY a tick with plus and minus. Then BUSY copies the START box: after adding once, it switches off. With Multiply, BUSY stays on until the counter reaches 0.'],
+      without: ['Zonder BLIJF stopt de machine nooit. Zonder KLOK BEZIG stopt plus nooit, of telt hij niets op.', 'Without STAY the machine never stops. Without BUSY CLOCK plus never stops, or adds nothing.'] });
+    specs.push({ title: ['Een groen lampje ↻ laat zien dat de machine bezig is.', 'A green light ↻ shows that the machine is busy.'], add: k.lamp('U10.9', 'bezig', '↻', 'green'),
+      why: ['Het lampje hangt aan het vakje BEZIG. Gaat het uit, dan is het antwoord klaar.', 'The light hangs on the BUSY box. When it goes off, the answer is ready.'],
+      without: ['Dan weet je niet wanneer de machine klaar is.', 'Then you do not know when the machine is done.'] });
+    specs.push({ title: ['Sluit de voeding aan op bord 1 en druk één keer op Wis.', 'Connect the power to board 1 and press Clear once.'], add: [PWR('L')],
+      why: ['Na het aanzetten staan het geheugen en de vakjes op een willekeurige stand. Wis maakt het geheugen 0. Brandt het groene lampje, wacht dan tot het uitgaat.', 'After switching on, the memory and the boxes are in a random state. Clear makes the memory 0. If the green light is on, wait until it goes off.'],
+      without: ['Zonder voeding gebeurt er niets.', 'Without power nothing happens.'] });
+    finish(keermachine(), specs, 3);
   }
 
   const nl = lessons.map((l) => lessonOf(l.meta, l.specs, l.boards, 0, names));
@@ -469,4 +578,63 @@ function telmachine(): Meta {
   };
 }
 
-void PRESS; void LOOSE; void tick; void fast;
+function keermachine(): Meta {
+  const B = (b: number, x: State = {}) => bits(b, x), X = { H: true };
+  return {
+    slug: 'keer-met-de-tikker', id: 29, level: 3,
+    title: ['Keer met de tikker', 'Multiply with the ticker'], tech: ['Herhaald optellen met een teller', 'Repeated addition with a counter'],
+    goal: ['Laat de tikker voor je op = drukken. Een teller telt hoe vaak, en zo rekent je machine keer.', 'Let the ticker press = for you. A counter keeps track of how often, and so your machine multiplies.'],
+    intro: {
+      what: ['Bord 3 met een teller K van acht gele lampjes, twee geheugenvakjes en vier blokjes met poortwachters. Op bord 2 komt de tikker.', 'Board 3 with a counter K of eight yellow lights, two memory boxes and four blocks with gatekeepers. The ticker goes on board 2.'],
+      happens: ['Zet 3 in het geheugen. Zet B op 5, het draadje Keer op 1 en druk op =. De teller neemt de 3 over en het geheugen wordt 0. Bij elke tik komt er 5 bij het geheugen en gaat er 1 af van de teller. Bij 0 stopt de machine: 3 × 5 = 15.', 'Put 3 in the memory. Set B to 5, the Multiply lead to 1 and press =. The counter takes over the 3 and the memory becomes 0. At every tick 5 is added to the memory and 1 is taken off the counter. At 0 the machine stops: 3 × 5 = 15.'],
+      plan: [['Haal een paar draadjes van bord 2 en zet de tikker erop.', 'Remove a few leads from board 2 and put the ticker on it.'], ['Zet de teller, de geheugenvakjes en de poortwachters op bord 3.', 'Put the counter, the memory boxes and the gatekeepers on board 3.'], ['Verbind het geheugen met de teller, en de poortwachters met elkaar.', 'Connect the memory to the counter, and the gatekeepers to each other.'], ['Zet lampjes op de teller en test 3 × 5.', 'Put lights on the counter and test 3 × 5.']],
+      learn: ['Je ziet dat keer niets anders is dan vaak optellen. Een teller houdt bij hoe vaak nog, en een geheugenvakje zegt wanneer de machine klaar is. Zo werkt het binnenin een computer ook: kleine stapjes in de maat van de klok.', 'You see that multiplying is nothing more than adding many times. A counter keeps track of how many times are left, and a memory box says when the machine is done. That is how it works inside a computer too: small steps to the beat of the clock.'],
+    },
+    tryText: ['Druk op Wis. Zet B op 3, Keer op 0 en druk op =: na een paar tikken staat 3 in het geheugen. Zet nu B op 5 en Keer op 1, en druk op =. Kijk hoe de teller aftelt en het geheugen groeit tot 15.', 'Press Clear. Set B to 3, Multiply to 0 and press =: after a few ticks the memory holds 3. Now set B to 5 and Multiply to 1, and press =. Watch the counter count down and the memory grow to 15.'],
+    predict: {
+      q: ['In het geheugen staat 4. Je zet B op 3, Keer op 1 en drukt op =. Wat staat er in het geheugen als het groene lampje uitgaat?', 'The memory holds 4. You set B to 3, Multiply to 1 and press =. What is in the memory when the green light goes off?'],
+      opts: [['12', '12'], ['7', '7'], ['3', '3']], a: 0,
+      why: ['De teller neemt de 4 over en het geheugen begint bij 0. Vier tikken lang komt er 3 bij: 3, 6, 9, 12. Dan staat de teller op 0 en stopt de machine. 4 × 3 = 12.', 'The counter takes over the 4 and the memory starts at 0. For four ticks 3 is added: 3, 6, 9, 12. Then the counter is at 0 and the machine stops. 4 × 3 = 12.'],
+      set: [{ W: true }, {}, ...press(B(4)), ...tick(B(4), 2), B(3, X)],
+    },
+    inputs: [...[8, 7, 6, 5, 4, 3, 2, 1].map((i) => ({ id: 'B' + i, label: ['B' + i, 'B' + i] as Words, kind: 'bit' as const })), { id: 'M', label: ['Aftrekken', 'Subtract'], kind: 'bit' }, { id: 'H', label: ['Keer', 'Multiply'], kind: 'bit' }, { id: 'E', label: ['=', '='], kind: 'press', tap: true }, { id: 'W', label: ['Wis', 'Clear'], kind: 'press', tap: true }, { id: 'tick', label: ['Tik', 'Tick'], kind: 'clock' }],
+    say: (lang) => (s, leds = {}) => {
+      const r = leds._R ?? 0, left = (leds._Kh ?? 0) * 16 + (leds._Kl ?? 0), b = num(s, 'B'), times = s.H && !s.M;
+      if (s.W) return ['Je drukt op Wis: het geheugen wordt 0.', 'You press Clear: the memory becomes 0.'][lang];
+      if (s.E) return times ? ['Je drukt op =. De teller neemt ', 'You press =. The counter takes over '][lang] + left + ['. Laat je los, dan wordt het geheugen 0.', '. When you let go, the memory becomes 0.'][lang] : ['Je drukt op =. Bij de volgende tikken komt de uitkomst in het geheugen.', 'You press =. Over the next ticks the result goes into the memory.'][lang];
+      if (leds._U && times) return ['Bezig: de teller staat op ', 'Busy: the counter is at '][lang] + left + ['. Bij elke tik komt er ', '. At every tick '][lang] + b + [' bij. In het geheugen staat ', ' is added. The memory holds '][lang] + r + '.';
+      if (leds._U) return ['Bezig: bij een van de volgende tikken komt de uitkomst in het geheugen.', 'Busy: at one of the next ticks the result goes into the memory.'][lang];
+      if (s.H && s.M) return ['Keer en Aftrekken samen doen nog niets. Dat wordt delen, in de volgende les.', 'Multiply and Subtract together do nothing yet. That becomes dividing, in the next lesson.'][lang];
+      const now = ['In het geheugen staat ', 'The memory holds '][lang] + r + ['. Druk op = voor ', '. Press = for '][lang] + r;
+      const want = times ? r * b : s.M ? r - b : r + b, shown = want & 255;
+      const sum = now + (times ? ' × ' : s.M ? ' − ' : ' + ') + b;
+      if (want !== shown) return sum + ['. Dat past niet in acht lampjes: ze laten ', '. That does not fit in eight lights: they show '][lang] + shown + [' zien.', '.'][lang];
+      return sum + ' = ' + shown + '.';
+    },
+    help: [
+      [['Knippert het gele lampje T niet?', 'Does the yellow light T not blink?'], ['Kijk naar de tikker op bord 2: het emmertje van 100 µF met de lange poot naar het blokje, de twee stroomremmen en het draadje van pootje 4 naar plus.', 'Check the ticker on board 2: the 100 µF bucket with its long leg towards the block, the two brakes and the lead from pin 4 to plus.']],
+      [['Telt de teller niet af bij Keer?', 'Does the counter not count down with Multiply?'], ['Brandt het groene lampje na =? Zo niet, volg dan de draadjes van pootje 4 van de 74HC14 naar de 74HC74. Zo wel, volg dan het draadje van pootje 6 van de 74HC00 naar pootje 4 van de eerste 74HC193.', 'Does the green light come on after =? If not, follow the leads from pin 4 of the 74HC14 to the 74HC74. If it does, follow the lead from pin 6 of the 74HC00 to pin 4 of the first 74HC193.']],
+      [['Stopt de machine niet als de teller op 0 staat?', 'Does the machine not stop when the counter is at 0?'], ['Volg het draadje van pootje 13 van de tweede 74HC193 naar de tweede 74HC08, en van pootje 8 van de 74HC32 naar pootje 13 van de 74HC74.', 'Follow the lead from pin 13 of the second 74HC193 to the second 74HC08, and from pin 8 of the 74HC32 to pin 13 of the 74HC74.']],
+      [['Komt B er één keer te veel of te weinig bij?', 'Is B added once too often or too rarely?'], ['Kijk of het geheugen bij 0 begint: pootje 11 van de 74HC00 gaat via de stroomrem van 1k naar de knop Wis. Kijk ook of de teller het goede getal overneemt: de lange gele draadjes van het geheugen naar de 74HC193.', 'Check that the memory starts at 0: pin 11 of the 74HC00 goes through the 1k brake to the Clear button. Also check that the counter takes over the right number: the long yellow leads from the memory to the 74HC193.']],
+    ],
+    snap: ['Keer is vaak optellen. Druk je op =, dan neemt de teller het getal uit het geheugen over en wordt het geheugen 0. Bij elke tik telt het rekenhart B erbij en telt de teller 1 af. Staat de teller op 0, dan zet het vakje BEZIG de machine stil.', 'Multiplying is adding many times. When you press =, the counter takes over the number from the memory and the memory becomes 0. At every tick the calculating heart adds B and the counter counts down by 1. When the counter reaches 0, the BUSY box stops the machine.'],
+    names: ['teller', 'klok', 'flipflop'],
+    deeper: [
+      { level: 1, h: ['Waarom duurt het zo lang?', 'Why does it take so long?'], p: ['Bij 3 × 5 doet de machine vier tikken. Bij 200 × 5 zijn het er tweehonderd: met deze tikker bijna vijf minuten. Een echte computer rekent keer slimmer. Hij schuift en telt op, zoals jij bij een vermenigvuldiging onder elkaar. Dan zijn acht stappen genoeg.', 'For 3 × 5 the machine takes four ticks. For 200 × 5 it takes two hundred: with this ticker almost five minutes. A real computer multiplies more cleverly. It shifts and adds, like you do in long multiplication. Then eight steps are enough.'] },
+      { level: 1, h: ['Waarom wacht de machine eerst een tik?', 'Why does the machine wait a tick first?'], p: ['Het vakje START blijft aan tot de tikker laag wordt. In die tijd neemt de teller het getal over en wordt het geheugen 0. Pas daarna mag het rekenhart beginnen. Zo gaat niets tegelijk door elkaar heen.', 'The START box stays on until the ticker goes low. In that time the counter takes over the number and the memory becomes 0. Only then may the calculating heart begin. That way nothing happens at the same time and gets mixed up.'] },
+      { level: 2, h: ['De 74HC193 telt terug', 'The 74HC193 counts down'], p: ['De 74HC193 telt op bij een tik op pootje 5 en terug bij een tik op pootje 4. Zolang pootje 11 (LOAD) laag is, neemt hij het getal op pootje 15, 1, 10 en 9 meteen over. Staat hij op 0 en gaat pootje 4 laag, dan wordt pootje 13 (BORROW) laag. Zo hoort de tweede teller dat hij 1 moet aftellen, en hoort de besturing dat de machine klaar is.', 'The 74HC193 counts up at a tick on pin 5 and down at a tick on pin 4. As long as pin 11 (LOAD) is low, it copies the number on pins 15, 1, 10 and 9 at once. When it is at 0 and pin 4 goes low, pin 13 (BORROW) goes low. That is how the second counter hears that it must count down by 1, and how the control hears that the machine is done.'] },
+      { level: 2, h: ['De besturing', 'The control unit'], p: ['De poortwachters en de twee geheugenvakjes samen heten de besturing (control unit). Ze kijken naar de knoppen, de klok en de teller, en zeggen tegen het geheugen wanneer het moet laden en wanneer het 0 moet worden. Elke computer heeft zo’n besturing, alleen veel groter.', 'The gatekeepers and the two memory boxes together are called the control unit. They look at the buttons, the clock and the counter, and tell the memory when to load and when to become 0. Every computer has a control unit like this, only much bigger.'] },
+    ],
+    challenge: ['Reken 0 × 7 en 7 × 0 uit. Wat doet de machine als de teller al op 0 staat? Hoeveel tikken duurt 10 × 10? En wat laten de lampjes zien bij 16 × 16?', 'Calculate 0 × 7 and 7 × 0. What does the machine do when the counter is already at 0? How many ticks does 10 × 10 take? And what do the lights show for 16 × 16?'],
+    coach: ['Laat je kind bij elke tik hardop meetellen: nog twee keer, nog één keer, klaar. Zo wordt zichtbaar dat de teller en het geheugen samen een som uitrekenen die je anders met de hand zou doen.', 'Ask your child to count along out loud at every tick: two more times, one more time, done. This shows that the counter and the memory together work out a sum you would otherwise do by hand.'],
+    sequence: [
+      { W: true }, {}, ...press(B(3)), ...tick(B(3), 2), ...press(B(5, X)), ...tick(B(5, X), 5),
+      ...press(B(4, { M: true })), ...tick(B(4, { M: true }), 2), ...press(B(4, { M: true, H: true })), ...tick(B(4, { M: true, H: true }), 2),
+      { ...B(2), tick: true }, { ...B(2), tick: true, E: true }, { ...B(2), tick: true }, ...tick(B(2), 2),
+      { W: true }, {}, ...press(B(7, X)), ...tick(B(7, X), 2), ...press(B(20)), ...tick(B(20), 2), ...press(B(20, X)), ...tick(B(20, X), 22),
+    ],
+    numbers: { R: ['Geheugen', 'Memory'], K: ['Teller', 'Counter'], S: ['Uitkomst', 'Result'] },
+  };
+}
+
+void PRESS; void LOOSE; void fast;
