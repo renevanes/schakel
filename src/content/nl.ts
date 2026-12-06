@@ -6,7 +6,7 @@ import { lessonEstimate } from './lesson-guide';
  * Opmaak in teksten: <b>a5</b> markeert een gaatje, [[stroomrem|weerstand]] maakt
  * van het gewone woord een knop die de echte naam en uitleg laat zien.
  */
-import { BTN, CAP, CHIP, DIGITS, LDR, LED, NPN, PWR, R, SEG, SEGMENTS, TG, W, num, type State } from '../core';
+import { BTN, CAP, CHIP, DIGITS, LDR, LED, NPN, PWR, R, SEG, SEGMENTS, TG, W, num, numState, type State } from '../core';
 import { uitleg } from './nl-uitleg';
 import { workshop } from "./workshop";
 import type { Content, Lesson, PartInfo, Step, Term } from './types';
@@ -90,6 +90,8 @@ const glossary: Record<string, Term> = {
 
 const knopHulp = { q: 'Zit de knop over de middengleuf, met twee pootjes links en twee rechts?', fix: 'Trek de knop los, draai hem een kwartslag en druk hem opnieuw vast. Hij past maar op één manier goed.' };
 const voedingHulp = { q: 'Zit rood van de voeding in de plus-rij en zwart in de min-rij, en staat de voeding aan?', fix: 'Wissel rood en zwart om als ze verkeerd zitten, en zet de voeding aan.' };
+/** De getallen waarmee Rekenen tot 255 wordt nagerekend: de randen, elk bit apart en sommen waarbij de één doorreist. */
+const SOMMEN = [0, 1, 2, 4, 8, 15, 16, 32, 64, 100, 127, 128, 200, 255];
 
 /** Een les zoals hij hier staat; nummer, inleiding en uitleg per stap komen er onderaan bij. */
 type RawLesson = Omit<Lesson, 'id' | 'slug' | 'estimate' | 'intro' | 'steps'> & { steps: Omit<Step, 'why' | 'without'>[] };
@@ -771,6 +773,65 @@ const raw: RawLesson[] = [
     parts: [], checks: [],
   },
   {
+    chapter: 7, title: 'Rekenen tot 255', tech: 'De 8-bit opteller en aftrekker', rows: 60,
+    goal: 'Bouw het rekenhart van je grote rekenmachine: het telt op en trekt af met getallen tot 255.',
+    tryText: 'Stel A en B in met de vakjes. Elk getal heeft nu acht vakjes, dus je kunt tot 255. Met het draadje Aftrekken kies je tussen plus en min. Probeer 100 + 55 en daarna 100 − 55.',
+    predict: { q: 'A is 15 en B is 1. Je telt op. Welk lampje gaat aan?', opts: ['Alleen het lampje van 16', 'De lampjes van 1 tot en met 8', 'Geen enkel lampje'], a: 0, why: '15 + 1 = 16. De eerste opteller is vol en geeft de één door aan de tweede. Daar is hij 16 waard.', set: { ...numState('A', 15), ...numState('B', 1) } },
+    steps: [
+      { text: 'Druk de vier [[blokjes|chip]] in, met de inkepingen naar rij 1. De twee <b>74HC86</b>: pootje 1 in <b>e2</b> en in <b>e32</b>. De twee <b>74HC283</b>: pootje 1 in <b>e13</b> en in <b>e43</b>.', add: [CHIP('74HC86', 2, 'U1'), CHIP('74HC283', 13, 'U2'), CHIP('74HC86', 32, 'U3'), CHIP('74HC283', 43, 'U4')] },
+      { text: 'Dit bord is lang, dus de stroom moet overal komen. Verbind de linker en rechter <b>plus-rij</b> bij rij 30 en bij rij 60, en de linker en rechter <b>min-rij</b> bij rij 29 en bij rij 59. Leg links twee lange draadjes van rij 26 naar rij 36: één in de plus-rij en één in de min-rij.', add: [W('L+:30', 'R+:30'), W('L-:29', 'R-:29'), W('L+:60', 'R+:60'), W('L-:59', 'R-:59'), W('L+:26', 'L+:36'), W('L-:26', 'L-:36')] },
+      { text: 'Stroom voor de blokjes: draadjes van rechts plus naar <b>j2</b>, <b>j13</b>, <b>j32</b> en <b>j43</b>. Draadjes van <b>a8</b>, <b>a20</b>, <b>a38</b> en <b>a50</b> naar links min.', add: [W('R+', 'j2'), W('R+', 'j13'), W('R+', 'j32'), W('R+', 'j43'), W('a8', 'L-'), W('a20', 'L-'), W('a38', 'L-'), W('a50', 'L-')] },
+      { text: 'Getal A gaat rechtstreeks naar de optellers. De eerste vier draadjes: in <b>a17</b> (waarde 1), <b>a15</b> (2), <b>j15</b> (4) en <b>j17</b> (8). Andere eind in min voor 0, in plus voor 1.', add: [TG('a17', 'A1', 'L'), TG('a15', 'A2', 'L'), TG('j15', 'A3', 'R'), TG('j17', 'A4', 'R')] },
+      { text: 'De andere vier draadjes van A gaan naar de tweede opteller: in <b>a47</b> (16), <b>a45</b> (32), <b>j45</b> (64) en <b>j47</b> (128).', add: [TG('a47', 'A5', 'L'), TG('a45', 'A6', 'L'), TG('j45', 'A7', 'R'), TG('j47', 'A8', 'R')] },
+      { text: 'Getal B gaat eerst langs de [[poortwachters|poort]]. De eerste vier draadjes: in <b>a2</b> (1), <b>a5</b> (2), <b>j6</b> (4) en <b>j3</b> (8).', add: [TG('a2', 'B1', 'L'), TG('a5', 'B2', 'L'), TG('j6', 'B3', 'R'), TG('j3', 'B4', 'R')] },
+      { text: 'En de andere vier: in <b>a32</b> (16), <b>a35</b> (32), <b>j36</b> (64) en <b>j33</b> (128).', add: [TG('a32', 'B5', 'L'), TG('a35', 'B6', 'L'), TG('j36', 'B7', 'R'), TG('j33', 'B8', 'R')] },
+      { text: 'Het draadje Aftrekken zit in <b>a3</b>: in min is optellen, in plus is aftrekken. Geef het door aan de vier poortwachters bovenaan: van <b>b3</b> naar <b>b6</b>, over het blokje van <b>c3</b> naar <b>g4</b>, en van <b>i4</b> naar <b>i7</b>.', add: [TG('a3', 'M', 'L'), W('b3', 'b6', 'yellow'), W('c3', 'g4', 'yellow'), W('i4', 'i7', 'yellow')] },
+      { text: 'Een lang draadje brengt Aftrekken naar de vier poortwachters lager op het bord: van <b>a6</b> naar <b>a33</b>. Geef het daar door: van <b>b33</b> naar <b>b36</b>, van <b>c33</b> naar <b>g34</b> en van <b>i34</b> naar <b>i37</b>.', add: [W('a6', 'a33', 'yellow'), W('b33', 'b36', 'yellow'), W('c33', 'g34', 'yellow'), W('i34', 'i37', 'yellow')] },
+      { text: 'Breng de antwoorden van de poortwachters bij rij 2 naar de opteller bij rij 13: draadjes van <b>b7</b> naar <b>b14</b>, van <b>c4</b> naar <b>c18</b>, van <b>g8</b> naar <b>g14</b> en van <b>h5</b> naar <b>h18</b>.', add: [W('b7', 'b14', 'blue'), W('c4', 'c18', 'blue'), W('g8', 'g14', 'blue'), W('h5', 'h18', 'blue')] },
+      { text: 'En die van de poortwachters bij rij 32 naar de opteller bij rij 43: van <b>b37</b> naar <b>b44</b>, van <b>c34</b> naar <b>c48</b>, van <b>g38</b> naar <b>g44</b> en van <b>h35</b> naar <b>h48</b>.', add: [W('b37', 'b44', 'blue'), W('c34', 'c48', 'blue'), W('g38', 'g44', 'blue'), W('h35', 'h48', 'blue')] },
+      { text: 'Het geheim van aftrekken: een draadje van <b>d6</b> naar <b>d19</b>.', add: [W('d6', 'd19', 'yellow')] },
+      { text: 'De één reist verder: een draadje van <b>g20</b> naar <b>d49</b>.', add: [W('g20', 'd49', 'green')] },
+      { text: 'Lampje van 1: [[stroomrem van 1k|r1k]] van <b>b16</b> naar <b>b23</b>, lampje van <b>a23</b> naar min. Lampje van 2: stroomrem van <b>a13</b> naar <b>a10</b>, lampje over de gleuf met de lange poot in <b>e10</b> en de korte in <b>f10</b>, en een draadje van <b>j10</b> naar min.', add: [R('b16', 'b23', 1000), LED('a23', 'L-', 'green', 'S1', '1'), R('a13', 'a10', 1000), LED('e10', 'f10', 'green', 'S2', '2'), W('j10', 'R-')] },
+      { text: 'Lampje van 4: stroomrem van <b>g16</b> naar <b>g23</b>, lampje van <b>j23</b> naar min. Lampje van 8: stroomrem van <b>i19</b> naar <b>i26</b>, lampje van <b>j26</b> naar min.', add: [R('g16', 'g23', 1000), LED('j23', 'R-', 'green', 'S3', '4'), R('i19', 'i26', 1000), LED('j26', 'R-', 'green', 'S4', '8')] },
+      { text: 'Lampje van 16: stroomrem van <b>b46</b> naar <b>b53</b>, lampje van <b>a53</b> naar min. Lampje van 32: stroomrem van <b>a43</b> naar <b>a40</b>, lampje over de gleuf met de lange poot in <b>e40</b> en de korte in <b>f40</b>, en een draadje van <b>j40</b> naar min.', add: [R('b46', 'b53', 1000), LED('a53', 'L-', 'green', 'S5', '16'), R('a43', 'a40', 1000), LED('e40', 'f40', 'green', 'S6', '32'), W('j40', 'R-')] },
+      { text: 'Lampje van 64: stroomrem van <b>g46</b> naar <b>g53</b>, lampje van <b>j53</b> naar min. Lampje van 128: stroomrem van <b>i49</b> naar <b>i56</b>, lampje van <b>j56</b> naar min.', add: [R('g46', 'g53', 1000), LED('j53', 'R-', 'green', 'S7', '64'), R('i49', 'i56', 1000), LED('j56', 'R-', 'green', 'S8', '128')] },
+      { text: 'Het rode lampje van 256: stroomrem van <b>g50</b> naar <b>g57</b>, lampje van <b>j57</b> naar min.', add: [R('g50', 'g57', 1000), LED('j57', 'R-', 'red', 'C8', '256')] },
+      { text: 'Sluit de voeding aan: rood op plus, zwart op min.', add: [PWR('L')] },
+    ],
+    inputs: [...['A8', 'A7', 'A6', 'A5', 'A4', 'A3', 'A2', 'A1', 'B8', 'B7', 'B6', 'B5', 'B4', 'B3', 'B2', 'B1'].map((id) => ({ id, label: id, kind: 'bit' as const })), { id: 'M', label: 'Aftrekken', kind: 'bit' as const }],
+    logic: (s) => {
+      const v = s.M ? num(s, 'A') + 256 - num(s, 'B') : num(s, 'A') + num(s, 'B');
+      return Object.fromEntries([...Array.from({ length: 8 }, (_, i) => ['S' + (i + 1), (v >> i) & 1]), ['C8', (v >> 8) & 1]]);
+    },
+    cases: [false, true].flatMap((m) => SOMMEN.flatMap((a) => SOMMEN.map((b): State => ({ M: m, ...numState('A', a), ...numState('B', b) })))),
+    say: (s: State) => {
+      const a = num(s, 'A'), b = num(s, 'B');
+      if (!s.M) return a + ' + ' + b + ' = ' + (a + b) + (a + b > 255 ? '. Dat is meer dan 255: het rode lampje van 256 doet mee.' : '');
+      return a >= b ? a + ' − ' + b + ' = ' + (a - b) + '. Bij aftrekken betekent het rode lampje: het past.' : a + ' − ' + b + ' komt onder nul. Het rode lampje is uit en de lampjes tellen de klok rond: ze laten ' + ((a - b) & 255) + ' zien.';
+    },
+    help: [
+      { q: 'Hebben alle vier de blokjes stroom: draadjes van rechts plus naar j2, j13, j32 en j43, en van a8, a20, a38 en a50 naar min?', fix: 'Sluit de ontbrekende draadjes aan. Een blokje zonder stroom geeft geen antwoord.' },
+      { q: 'Zijn de plus-rijen en de min-rijen verbonden bij rij 29 en 30 en bij rij 59 en 60, en lopen links de twee lange draadjes van rij 26 naar rij 36?', fix: 'Zonder deze draadjes krijgt de onderste helft van het bord misschien geen stroom. De lampjes van 16 tot en met 256 doen dan niet mee.' },
+      { q: 'Loopt er een draadje van g20 naar d49?', fix: 'Over dat draadje reist de één van de eerste opteller naar de tweede. Zonder dit draadje raakt hij onderweg kwijt, en geeft 15 + 1 geen 16.' },
+      { q: 'Komt het draadje Aftrekken overal: van b3 naar b6, van c3 naar g4, van i4 naar i7, van a6 naar a33, van b33 naar b36, van c33 naar g34, van i34 naar i37 en van d6 naar d19?', fix: 'Mist er één, dan wordt een deel van B niet omgekeerd of telt de opteller er geen 1 bij. Optellen klopt dan nog wel, maar aftrekken niet.' },
+      voedingHulp,
+    ],
+    snap: 'Twee optellers achter elkaar tellen samen tot 255. Wat niet past in de eerste, reist over één draadje naar de tweede. Daar is die één 16 waard. Zo kun je een rekenmachine zo groot maken als je wilt: steeds een blokje erbij.',
+    names: ['carry', 'bit', 'alu'],
+    deeper: [
+      { level: 1, h: 'Waarom juist 255?', p: 'Met acht lampjes maak je 256 verschillende getallen. Het kleinste is 0, dus het grootste is 255. Acht bits samen heten een byte.' },
+      { level: 1, h: 'Hoe gaat dit verder?', p: 'Dit wordt het rekenhart van je grote rekenmachine. Later krijgt hij een geheugen voor het antwoord, cijfers op schermpjes en een tikker voor keer en delen. Keer is herhaald optellen, delen is herhaald aftrekken. Die lessen volgen nog.' },
+      { level: 2, h: 'Twee blokjes, één opteller', p: 'Pin 9 van de eerste 74HC283 is de carry-uitgang, pin 7 van de tweede de carry-ingang. Het draadje van g20 naar d49 verbindt ze. Pin 7 van de eerste zit aan het draadje Aftrekken, zodat hij er 1 bij telt als je aftrekt. Die 1 hoort er maar één keer bij, dus de tweede opteller krijgt hem niet.' },
+      { level: 2, h: 'Het rode lampje', p: 'Het lampje van 256 hangt aan pin 9 van de tweede opteller. Bij optellen betekent het: de uitkomst is groter dan 255. Bij aftrekken is het juist aan als B in A past, en uit als de uitkomst onder nul komt. Zo kan een rekenmachine bij delen zien wanneer hij moet stoppen.' },
+      { level: 2, h: 'Een lang bord', p: 'Deze les gebruikt 57 rijen. Een bord met 830 gaatjes heeft er 63. Bij sommige borden zijn de plus- en min-rijen halverwege onderbroken. De twee lange draadjes links van rij 26 naar rij 36 overbruggen die onderbreking.' },
+    ],
+    challenge: 'Zoek een aftreksom waarbij alle acht groene lampjes branden. Kun je uitleggen waarom?',
+    coach: 'Reken eerst samen 15 + 1 uit in lampjestaal, op papier onder elkaar. Laat je kind daarna op het bord het draadje aanwijzen waarover de één naar de tweede opteller reist.',
+    parts: [['bb', 1], ['c86', 2], ['c283', 2], ['led', 1], ['res', 1], ['wire', 1], ['pwr', 1]],
+    checks: [{ same: [['@U2.9', '@U4.7'], ['@U2.7', 'a3'], ['@U3.2', 'a3'], ['@U3.5', 'a3'], ['@U3.9', 'a3'], ['@U3.12', 'a3'], ['@U4.5', 'a47'], ['@U4.3', 'a45'], ['@U4.14', 'j45'], ['@U4.12', 'j47'], ['@U3.1', 'a32'], ['@U3.4', 'a35'], ['@U3.10', 'j36'], ['@U3.13', 'j33'], ['@U3.3', '@U4.6'], ['@U3.6', '@U4.2'], ['@U3.8', '@U4.15'], ['@U3.11', '@U4.11'], ['L+', 'R+'], ['L-', 'R-']], diff: [['L+', 'L-'], ['@U4.7', 'a3']] }],
+    simulate: true,
+  },
+  {
     chapter: 6, title: 'De omkeerder', tech: 'De NOT-poort',
     goal: 'Bouw een lampje dat uitgaat als je drukt, en aangaat als je loslaat.',
     tryText: 'Het lampje brandt al. Druk op de knop en kijk wat er gebeurt. Het lampje doet precies het omgekeerde van de knop.',
@@ -879,7 +940,7 @@ const raw: RawLesson[] = [
  * De lessen zijn genummerd in de volgorde waarin ze hier staan. Lessen die later zijn toegevoegd krijgen een eigen
  * nummer, zodat de adressen (#les-N) van bestaande lessen gelijk blijven.
  */
-const NEW_IDS: Record<string, number> = { 'cijfers-op-een-schermpje': 21, 'de-teller': 22, 'de-computer-op-je-scherm': 23, 'de-omkeerder': 24, 'het-rustlampje': 25, 'het-slot-zonder-chip': 26 };
+const NEW_IDS: Record<string, number> = { 'cijfers-op-een-schermpje': 21, 'de-teller': 22, 'de-computer-op-je-scherm': 23, 'de-omkeerder': 24, 'het-rustlampje': 25, 'het-slot-zonder-chip': 26, 'rekenen-tot-255': 27 };
 let counted = 0;
 const lessons: Lesson[] = raw.map((l) => {
   const u = uitleg[l.title];
@@ -904,6 +965,7 @@ export const nl: Content = {
     { id: 3, title: 'Rekenmachine', sub: 'Tellen en optellen met lampjes', icon: 'calc' },
     { id: 4, title: 'Geheugen', sub: 'Lampjes die onthouden en een tikker die vanzelf loopt', icon: 'memory' },
     { id: 5, title: 'Computer', sub: 'Een teller, een register, aftrekken en je eigen programma', icon: 'computer' },
+    { id: 7, title: 'De grote rekenmachine', sub: 'Plus, min, keer en delen met getallen tot 255', icon: 'calc', soon: ['De telmachine', 'Drie cijfers op een rij', 'Keer met de tikker', 'Delen met rest', 'De rekenmachine van 255'] },
     { id: 6, title: 'Eigen chips', sub: 'Extra route: bouw zelf wat er in een blokje zit', icon: 'npn' },
   ],
   lessons,

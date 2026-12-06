@@ -31,4 +31,5 @@ export const realWorld: Record<string, RealWorld> = {
   'de-omkeerder': { icon: 'fridge', nl: 'Het koelkastlampje werkt omgekeerd: deur dicht drukt het knopje in, lamp uit.', en: 'The fridge light works the other way round: door shut presses the button, light off.' },
   'het-rustlampje': { icon: 'stop', nl: 'Een machine draait alleen als niemand op een noodknop drukt.', en: 'A machine only runs when nobody presses an emergency stop.' },
   'het-slot-zonder-chip': { icon: 'chip', nl: 'In elk zwart blokje zitten zulke poorten, alleen piepklein.', en: 'Every black block is full of gates like this, only tiny.' },
+  'rekenen-tot-255': { icon: 'cpu', nl: 'Oude spelcomputers rekenden met acht bits tegelijk, net als dit rekenhart.', en: 'Old game consoles calculated with eight bits at a time, just like this core.' },
 };

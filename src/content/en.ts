@@ -8,6 +8,7 @@ import type { State } from '../core';
 import { lessons1 } from './en-lessen-1';
 import { lessons2 } from './en-lessen-2';
 import { lessons3 } from './en-lessen-3';
+import { lessons4 } from './en-lessen-4';
 import { nl } from './nl';
 import type { Content, Intro } from './types';
 
@@ -25,7 +26,7 @@ export interface LessonText {
   deeper: [h: string, p: string][];
 }
 
-const lessons: Record<string, LessonText> = { ...lessons1, ...lessons2, ...lessons3 };
+const lessons: Record<string, LessonText> = { ...lessons1, ...lessons2, ...lessons3, ...lessons4 };
 
 /** name, what, spec, note */
 const parts: Record<string, [string, string, string, string?]> = {
@@ -111,6 +112,7 @@ const chapters: Record<number, [string, string, string[]?]> = {
   3: ['Calculator', 'Counting and adding with lights'],
   4: ['Memory', 'Lights that remember and a ticker that runs by itself'],
   5: ['Computer', 'A counter, a register, subtracting and your own program'],
+  7: ['The big calculator', 'Plus, minus, times and divide with numbers up to 255', ['The adding machine', 'Three digits in a row', 'Multiply with the ticker', 'Divide with a remainder', 'The calculator up to 255']],
   6: ['Own chips', 'Extra route: build what is inside a block yourself'],
 };
 

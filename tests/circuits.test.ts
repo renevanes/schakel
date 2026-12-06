@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { allParts, checkCircuit, flowPaths, settle, simulate, type Leds, type Mem, type State } from '../src/core';
+import { allParts, checkCircuit, flowPaths, numState, settle, simulate, type Leds, type Mem, type State } from '../src/core';
 import { nl } from '../src/content/nl';
 
 const les = (title: string) => nl.lessons.find((l) => l.title === title)!;
@@ -118,6 +118,23 @@ describe('de computer', () => {
     const lesson = les('Plus en min');
     const broken = { ...lesson, steps: lesson.steps.map((s) => ({ ...s, add: s.add.filter((p) => !(p.t === 'wire' && p.from === 'd6')) })) };
     expect(checkCircuit(broken).length).toBeGreaterThan(0);
+  });
+  it('rekenen tot 255 rekent elk getal goed uit tegen de randen, alleen op basis van de bedrading', () => {
+    const lesson = les('Rekenen tot 255');
+    const shown = (o: Leds) => Array.from({ length: 8 }, (_, i) => o['S' + (i + 1)] << i).reduce((a, b) => a + b, 0) + (o.C8 << 8);
+    for (const m of [false, true]) for (let x = 0; x < 256; x++) for (const y of [0, 1, 127, 255]) for (const [a, b] of [[x, y], [y, x]]) {
+      const o = simulate(lesson, { M: m, ...numState('A', a), ...numState('B', b) });
+      expect(shown(o), a + (m ? ' - ' : ' + ') + b).toBe(m ? a + 256 - b : a + b);
+    }
+  });
+  it('rekenen tot 255 klopt niet meer zonder het draadje waarover de één doorreist', () => {
+    const lesson = les('Rekenen tot 255');
+    const broken = { ...lesson, steps: lesson.steps.map((s) => ({ ...s, add: s.add.filter((p) => !(p.t === 'wire' && p.from === 'g20')) })) };
+    expect(checkCircuit(broken).length).toBeGreaterThan(0);
+  });
+  it('weigert een schakeling met te veel ingangen om na te rekenen als er geen standen bij staan', () => {
+    const lesson = les('Rekenen tot 255');
+    expect(checkCircuit({ ...lesson, cases: undefined }).join(' ')).toContain('Te veel ingangen');
   });
   it('het register neemt alle vier de bits tegelijk over, en alleen op het moment van drukken', () => {
     const lesson = les('Het getal dat blijft staan');
