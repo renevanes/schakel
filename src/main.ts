@@ -150,7 +150,7 @@ function renderLesson(id: number, returnTo?: string): void {
         const onScreen = screen === 'bouw';
         const choose = !tour && onProefbord(L) && (step === 0 || onScreen) ? '<div class="card stack pb-choose"><p><b>' + t('Hoe bouw je deze les?') + '</b></p><div class="pb-seg" role="group" aria-label="' + t('Hoe bouw je deze les?') + '"><button type="button" data-screen="" aria-pressed="' + !onScreen + '">' + icon('wrench') + '<span><b>' + t('Met echte onderdelen') + '</b><small>' + t('Volg de stappen op je eigen bord') + '</small></span></button><button type="button" data-screen="bouw" aria-pressed="' + onScreen + '">' + icon('cube') + '<span><b>' + t('Op het scherm') + '</b><small>' + t('Schakel kijkt elke stap na') + '</small></span></button></div></div>' : '';
         if (onScreen) return choose + '<div id="pb-slot"></div><p class="note">' + t('Sleep de onderdelen naar het bord. Doorzichtig zie je waar ze moeten. Klaar? Probeer de knoppen en ga dan verder.') + '</p>' +
-          '<div class="row"><button class="btn" type="button" data-go="-1">' + t('Terug') + '</button><button class="btn primary" type="button" data-go="1">' + t('Klaar met bouwen') + '</button></div>';
+          '<div class="row"><button class="btn" type="button" data-go="-1">' + t('Terug') + '</button><button class="btn primary" type="button" data-go="1" id="pb-ready">' + t('Klaar met bouwen') + '</button></div>';
         return choose +
           (step === 0 && !tour ? '<details class="card plan"><summary>' + t('Leg dit klaar') + '</summary>' + partNames + '</details>' : '') +
           '<div class="card step"><div class="count"><span>' + (tour ? t('Onderdeel ') : t('Stap ')) + (step + 1) + t(' van ') + L.steps.length + '</span><span class="dots">' + L.steps.map((_, i) => '<i class="' + (i <= step ? 'on' : '') + '"></i>').join('') + '</span></div>' +
@@ -161,6 +161,8 @@ function renderLesson(id: number, returnTo?: string): void {
           (tour ? '' : '<p class="note">' + t('Nog geen onderdelen? Kijk gerust mee. Bij ') + '<a href="#bestellen">' + t('Bestellen') + '</a>' + t(' stel je je lijst samen.') + '</p>');
       }
       case 'test':
+        if (screen === 'bouw') return '<h2>' + t('Werkt het?') + '</h2><p>' + t('Druk de knoppen op het proefbord in. Schakel vinkt elke stand af die werkt zoals de les zegt, en legt uit waar het anders gaat.') + '</p><div id="pb-slot"></div>' +
+          '<div class="row"><button class="btn" type="button" data-go="-1">' + t('Terug naar het bouwen') + '</button><button class="btn primary" type="button" data-test="yes" id="pb-ready" disabled>' + t('Ja, het werkt') + '</button></div><p class="note"><button class="link" type="button" data-go="1">' + t('Sla de test over') + '</button></p>';
         if (helpAt < 0) return '<h2>' + t('Werkt het bij jou?') + '</h2><p>' + t('Probeer het op je eigen bord. Hier zie je wat er hoort te gebeuren.') + '</p><div class="card stack">' + controls(L, st, out) + '</div>' +
           '<div class="row"><button class="btn" type="button" data-test="no">' + t('Nee, nog niet') + '</button><button class="btn primary" type="button" data-test="yes">' + t('Ja, het werkt') + '</button></div><p class="note"><button class="link" type="button" data-go="1">' + t('Ik kijk alleen mee') + '</button></p>';
         if (helpAt >= L.help.length) return '<h2>' + t('We zoeken het uit') + '</h2><p>' + t('Dan zit de fout ergens anders. Loop de bouwstappen nog één keer na en vergelijk elk gaatje met het plaatje. Vaak zit één pootje een rij te hoog of te laag.') + '</p>' +
@@ -208,7 +210,13 @@ function renderLesson(id: number, returnTo?: string): void {
     if (slot && screen) {
       if (!pbHost) { pbHost = document.createElement('div'); pbHost.className = 'pb-host'; }
       slot.replaceWith(pbHost);
-      if (pbOn !== screen) { pbOn = screen; renderProefbord({ lesson: L, mode: screen }, pbHost); }
+      const want = screen + (phase === 'test' ? '-test' : '');
+      if (pbOn !== want) {
+        pbOn = want;
+        /* De les hoort van het proefbord of alles klaar is: dan licht de knop verder op. */
+        const ready = (done: boolean) => { const b = document.getElementById('pb-ready') as HTMLButtonElement | null; if (!b) return; b.classList.toggle('glow', done); if (phase === 'test') b.disabled = !done; };
+        renderProefbord({ lesson: L, mode: screen }, pbHost, screen === 'bouw' ? { test: phase === 'test', ready, go: () => go(1) } : {});
+      }
     } else if (pbOn) { leaveProefbord(); pbOn = ''; pbHost = null; }
     if (phase === 'probeer' && L.play === 'bits') bitsGame($('#bits', card));
     if (phase === 'probeer' && L.play === 'board') boardExplorer($('#board', card));
@@ -217,7 +225,7 @@ function renderLesson(id: number, returnTo?: string): void {
     if (!built) return;
     const el = $('#stage');
     /* Bij de voorspelvraag staat het plaatje van de vraag bovenaan, zonder bord ertussen: eerst denken, dan kijken. */
-    el.hidden = !(phase === 'probeer' || phase === 'bouw' || phase === 'test') || (phase === 'bouw' && screen === 'bouw');
+    el.hidden = !(phase === 'probeer' || phase === 'bouw' || phase === 'test') || ((phase === 'bouw' || phase === 'test') && screen === 'bouw');
     if (stage && !el.hidden) { if (phase === 'bouw') stage.setStep(step); else if (lastMode !== phase) stage.showAll(); stage.apply(st, out); }
     lastMode = phase;
   }
@@ -226,7 +234,7 @@ function renderLesson(id: number, returnTo?: string): void {
 
   view.onclick = (e) => {
     const b = (e.target as HTMLElement).closest<HTMLElement>('button');
-    if (!b || b.dataset.term || b.dataset.bit || b.dataset.c || b.closest('#computer') || b.closest('#pb-ed')) return;
+    if (!b || b.dataset.term || b.dataset.bit || b.dataset.c || b.closest('#computer') || b.closest('#pb-ed') || !b.isConnected) return;
     const d = b.dataset;
     if ('screen' in d) { screen = d.screen as typeof screen; render(); if (screen) document.querySelector('.pb-host')?.scrollIntoView({ block: 'nearest', behavior: 'smooth' }); return; }
     if ('speak' in d) { b.setAttribute('aria-pressed', String(readAloud(card, lang))); return; }
