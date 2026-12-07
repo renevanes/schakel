@@ -81,3 +81,12 @@ export function figure(boardType: string | undefined, chipType?: string): string
   return picture ? '<figure class="real">' + picture + '<figcaption><b>' + t('Zo herken je het echte onderdeel') + '</b> ' + how(kind) + '</figcaption></figure>' : '';
 }
 
+
+/** Het plaatje bij een onderdeel op het bord, voor de onderdelenlijst van het proefbord. */
+export function partArt(p: { t: string; type?: string; ohm?: number; color?: string; uf?: number }): string {
+  if (p.t === 'chip') return svg('chip', Object.keys(CHIP).find((id) => CHIP[id][0] === p.type));
+  if (p.t === 'res') return thumb('res', p.ohm);
+  if (p.t === 'led') return thumb('led', undefined, p.color);
+  if (p.t === 'cap') return svg(p.uf !== undefined && p.uf < 1 ? 'cer' : 'cap');
+  return svg(KIND[p.t] ?? p.t);
+}

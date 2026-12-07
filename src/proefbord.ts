@@ -7,9 +7,10 @@ import { scoped } from './profiles';
  */
 import { BTN, CHIP, CHIPS, LED, NPN, R, W, allParts, flowPaths, settle, terminals, type ChipType, type Circuit, type Leds, type Mem, type Part, type State } from './core';
 import type { Lesson } from './content/types';
-import { t } from './i18n';
+import { lang, t } from './i18n';
 import { BASE, COLS, buildProgress, compareLesson, diagnose, explain, flipPart, holeName, moveEnd, movePart, offBy, partName, pinned, placeProblem, proefbordCircuit, rotatePart, twoLegged, type Problem } from './proefbord-core';
 import { $, C, rich, view } from './shared';
+import { partArt } from './art';
 import type { Stage } from './stage';
 
 const KEY = 'schakel.proefbord';
@@ -105,23 +106,31 @@ export function renderProefbord(start: number | { lesson: Lesson; mode: 'bouw' |
     const [h] = terminals(pinned(want)), to = /^([LR][+-]):(\d+)$/.exec(at) ?? /^([a-j])(\d+)$/.exec(at)!;
     return movePart(want, COLS.indexOf(to[1]) - COLS.indexOf(h.col), +to[2] - h.row, rows);
   };
-  /** Een nieuw onderdeel met een vaste vorm, in dit gaatje. Twee pootjes komen onder elkaar. */
-  const fresh2 = (kind: string, at: string): Part | null => {
+  /**
+   * Maakt het onderdeel dat er komt als je kind in gaatje at zet, zonder het neer te zetten.
+   * from is het eerste gaatje als je de twee pootjes los aanwijst. why zegt waarom het niet kan.
+   */
+  const make = (kind: string, at: string, from?: string | null): { part: Part | null; why: string } => {
     const m = /^([LR][+-]):(\d+)$/.exec(at) ?? /^([a-j])(\d+)$/.exec(at)!, col = m[1], row = +m[2];
-    const span = kind === 'led' ? 1 : kind === 'wire' ? 3 : 4, down = row + span <= rows ? span : -span, other = holeName(col, row + down);
-    if (kind === 'wire') return { ...W(at, other), color: WIRE_COLORS[parts.filter((p) => p.t === 'wire').length % WIRE_COLORS.length] };
-    if (kind === 'led') return LED(at, other, (['red', 'green', 'yellow'] as const)[ids('led').length % 3], nextId('D', 'led'));
-    if (kind.startsWith('res:')) return R(at, other, +kind.slice(4));
-    if (kind === 'btn') { if (col !== 'e' && col !== 'f') { message = t('Een knop staat over de gleuf. Zet hem in kolom e of f.'); return null; } return BTN(Math.min(row, rows - 2), nextId('K', 'btn')); }
-    if (kind === 'npn') { if (col.length === 2) { message = t('Zet het stroomdeurtje in het middenveld.'); return null; } return NPN(col, Math.min(row, rows - 2)); }
-    if (kind.startsWith('chip:')) {
+    const span = kind === 'led' ? 1 : kind === 'wire' ? 3 : 4, down = row + span <= rows ? span : -span;
+    const a = from ?? at, b = from ? at : holeName(col, row + down);
+    if (from && from === at) return { part: null, why: t('Twee pootjes kunnen niet in hetzelfde gaatje.') };
+    let part: Part | null = null;
+    if (kind === 'wire') part = { ...W(a, b), color: WIRE_COLORS[parts.filter((p) => p.t === 'wire').length % WIRE_COLORS.length] };
+    else if (kind === 'led') part = LED(a, b, (['red', 'green', 'yellow'] as const)[ids('led').length % 3], nextId('D', 'led'));
+    else if (kind.startsWith('res:')) part = R(a, b, +kind.slice(4));
+    else if (kind === 'btn') { if (col !== 'e' && col !== 'f') return { part: null, why: t('Een knop staat over de gleuf. Zet hem in kolom e of f.') }; part = BTN(Math.min(row, rows - 2), nextId('K', 'btn')); }
+    else if (kind === 'npn') { if (col.length === 2) return { part: null, why: t('Zet het stroomdeurtje in het middenveld.') }; part = NPN(col, Math.min(row, rows - 2)); }
+    else if (kind.startsWith('chip:')) {
       const type = kind.slice(5) as ChipType;
-      if (col !== 'e' && col !== 'f') { message = t('Een blokje staat over de gleuf. Zet pootje 1 in kolom e.'); return null; }
-      return CHIP(type, Math.min(row, rows - CHIPS[type].pins / 2 + 1), nextId('U', 'chip'));
-    }
-    if (kind.startsWith('les:')) { const want = todo()[+kind.slice(4)]; return want ? fromLesson(want, at) : null; }
-    return null;
+      if (col !== 'e' && col !== 'f') return { part: null, why: t('Een blokje staat over de gleuf. Zet pootje 1 in kolom e.') };
+      part = CHIP(type, Math.min(row, rows - CHIPS[type].pins / 2 + 1), nextId('U', 'chip'));
+    } else if (kind.startsWith('les:')) { const want = todo()[+kind.slice(4)]; part = want ? fromLesson(want, at) : null; }
+    if (!part) return { part: null, why: t('Dat past niet op het bord.') };
+    const why = placeProblem(all(), part, rows);
+    return { part, why: say(why) };
   };
+  const twoTap = (k: string) => k === 'wire' || k.startsWith('res:') || k === 'led';
   /** Wat er gebeurt als je met het gekozen gereedschap op het bord tikt. */
   const tap = (hole: string | null, part: Part | null): void => {
     message = '';
@@ -132,23 +141,29 @@ export function renderProefbord(start: number | { lesson: Lesson; mode: 'bouw' |
     }
     if (tool === 'druk') { if (part?.t === 'btn') { state = { ...state, [part.id]: !state[part.id] }; } else message = t('Tik op een knop om hem in te drukken.'); return; }
     if (!hole) { message = t('Tik precies op een gaatje.'); return; }
-    if ((tool === 'wire' || tool.startsWith('res:') || tool === 'led')) {
-      if (!first) { first = hole; message = tool === 'led' ? t('Nu het gaatje voor de korte poot.') : t('Nu het tweede gaatje.'); return; }
-      if (first === hole) { first = null; return; }
-      const a = first; first = null;
-      const part2 = tool === 'wire' ? { ...W(a, hole), color: WIRE_COLORS[parts.filter((p) => p.t === 'wire').length % WIRE_COLORS.length] } : tool === 'led' ? LED(a, hole, (['red', 'green', 'yellow'] as const)[ids('led').length % 3], nextId('D', 'led')) : R(a, hole, +tool.slice(4));
-      put(part2);
-      return;
+    if (twoTap(tool) && !first) {
+      if (all().some((p) => terminals(p, state).some((h) => holeName(h.col, h.row) === hole))) { message = t('Daar zit al iets.'); return; }
+      first = hole; message = tool === 'led' ? t('Nu het gaatje voor de korte poot.') : t('Nu het tweede gaatje.'); return;
     }
-    const made = fresh2(tool, hole);
-    if (made && put(made) && tool.startsWith('les:')) tool = todo().length ? 'les:0' : 'kies';
+    const { part: made, why } = make(tool, hole, twoTap(tool) ? first : null);
+    first = null;
+    if (!made || why) { message = why; return; }
+    put(made);
+    if (tool.startsWith('les:')) tool = todo().length ? 'les:0' : 'kies';
   };
   const drop = (kind: string, hole: string | null): void => {
-    message = '';
+    message = ''; first = null;
     if (!hole) { message = t('Laat het onderdeel los boven een gaatje.'); return; }
-    first = null;
-    const made = fresh2(kind, hole);
-    if (made) put(made);
+    const { part, why } = make(kind, hole);
+    if (!part || why) { message = why; return; }
+    put(part);
+  };
+  /** Het voorbeeld onder je vinger of muis: wat er komt, en of het past. */
+  const candidate = (kind: string, hole: string | null): { part: Part | null; ok: boolean; text: string } => {
+    if (!hole || ['kies', 'gum', 'druk'].includes(kind)) return { part: null, ok: false, text: '' };
+    const { part, why } = make(kind, hole, twoTap(kind) && kind === tool ? first : null);
+    if (!part) return { part: null, ok: false, text: why };
+    return { part, ok: !why, text: why || cap(partName(part)) + ': ' + terminals(part).map((h) => holeName(h.col, h.row)).filter((x, i, l) => l.indexOf(x) === i).slice(0, 4).join(', ') + (terminals(part).length > 4 ? ' …' : '') };
   };
   const act = (what: string): void => {
     message = '';
@@ -187,17 +202,34 @@ export function renderProefbord(start: number | { lesson: Lesson; mode: 'bouw' |
     return '<svg class="pb" viewBox="0 0 230 ' + (H + 2) + '" role="application" aria-label="' + t('Prikbord van boven') + '"><rect x="2" y="0" width="226" height="' + H + '" rx="6" fill="#eeeae0"/><rect x="108" y="8" width="12" height="' + (H - 12) + '" fill="#d5cebf"/>' +
       '<path d="M10 8V' + H + 'M204 8V' + H + '" stroke="#c93434" stroke-width="0.8" opacity="0.5"/><path d="M24 8V' + H + 'M218 8V' + H + '" stroke="#2459b8" stroke-width="0.8" opacity="0.5"/>' +
       labels + holes + ghosts.map((p) => svgPart(p, {}, 'ghost')).join('') + shown.map((p) => svgPart(p, leds, p === sel ? 'picked' : bad.includes(p) ? 'bad' : '')).join('') +
-      (sel ? terminals(sel, state).map((h) => '<circle class="end" cx="' + X[h.col] + '" cy="' + Y(h.row) + '" r="5"/>').join('') : '') + '</svg>';
+      (sel ? terminals(sel, state).map((h) => '<circle class="end" cx="' + X[h.col] + '" cy="' + Y(h.row) + '" r="5"/>').join('') : '') + '<g id="pb-prev"></g></svg>';
   };
 
-  const toolList = (): [string, string][] => {
-    const base: [string, string][] = [['kies', t('Kiezen en schuiven')]];
-    if (lesson && mode === 'bouw') return [...base, ...todo().map((p, i): [string, string] => ['les:' + i, partName(p)]), ['gum', t('Gum')]];
+  /** De onderdelen in de lijst: sleutel, naam en een voorbeeld om te tekenen. */
+  const toolList = (): [string, string, Part | null][] => {
+    if (lesson && mode === 'bouw') return todo().map((p, i): [string, string, Part] => ['les:' + i, cap(partName(p)), p]);
     const chips = ['74HC08', '74HC00', '74HC86', ...(lesson ? allParts(lesson).filter((p): p is Extract<Part, { t: 'chip' }> => p.t === 'chip').map((p) => p.type) : [])];
-    return [...base, ['wire', t('Draadje')], ['res:220', t('Stroomrem 220')], ['res:1000', t('Stroomrem 1k')], ['res:10000', t('Stroomrem 10k')], ['led', t('Lampje')], ['btn', t('Knop')], ['npn', t('Stroomdeurtje')],
-      ...[...new Set(chips)].map((c): [string, string] => ['chip:' + c, c]), ['gum', t('Gum')], ['druk', t('Knoppen indrukken')]];
+    return [['wire', t('Draadje'), W('a1', 'a4', 'orange')], ['res:220', t('Stroomrem 220'), R('a1', 'a5', 220)], ['res:1000', t('Stroomrem 1k'), R('a1', 'a5', 1000)], ['res:10000', t('Stroomrem 10k'), R('a1', 'a5', 10000)],
+      ['led', t('Lampje'), LED('a1', 'a2', 'red', 'D')], ['btn', t('Knop'), BTN(1, 'K')], ['npn', t('Stroomdeurtje'), NPN('a', 1)],
+      ...[...new Set(chips)].map((c): [string, string, Part] => ['chip:' + c, c, CHIP(c as ChipType, 1, 'U')])];
   };
-  const hint = (): string => message || (tool === 'kies' ? (sel ? t('Sleep het onderdeel, of een geel rondje om één pootje te verzetten. Of gebruik de pijltjes.') : t('Tik op een onderdeel om het te kiezen. Sleep een onderdeel uit de lijst naar het bord.')) : tool === 'gum' ? t('Tik op een onderdeel om het weg te halen.') : tool === 'druk' ? t('Tik op een knop op het bord om hem in te drukken of los te laten.') : first ? t('Gekozen: ') + first + '.' : tool.startsWith('les:') ? t('Tik op het gaatje voor het eerste pootje, of sleep het onderdeel naar het bord.') : t('Tik op een gaatje, of sleep het onderdeel naar het bord.'));
+  /** Wat een onderdeel doet en hoe je het neerzet, voor het voorbeeld naast de lijst. */
+  const about = (p: Part): string => {
+    switch (p.t) {
+      case 'wire': return t('Verbindt twee rijen. De stroom gaat er zonder remmen doorheen. Neerzetten: tik op het eerste en dan op het tweede gaatje, of sleep hem naar het bord en verzet daarna een pootje.');
+      case 'res': return t('Remt de stroom, zodat een lampje niet stukgaat. Hoe hoger het getal, hoe harder hij remt. Welke kant op maakt niet uit.');
+      case 'led': return t('Geeft licht als de stroom van het lange pootje (plus) naar het korte pootje (min) loopt. Tik eerst op het gaatje voor het lange pootje.');
+      case 'btn': return t('Verbindt zijn bovenste en onderste pootjes zolang je hem indrukt. Hij staat over de gleuf in het midden, in kolom e en f.');
+      case 'npn': return t('Een schakelaar zonder knop. Een klein stroompje op de middelste poot laat stroom door van de bovenste naar de onderste poot. Drie pootjes onder elkaar.');
+      case 'chip': return (p.type === '74HC08' ? t('Vier EN-poorten in één blokje. ') : p.type === '74HC00' ? t('Vier NIET-EN-poorten in één blokje. ') : p.type === '74HC86' ? t('Vier XOR-poorten in één blokje: de uitgang is 1 als precies één ingang 1 is. ') : '') +
+        t('Een blokje staat over de gleuf, met pootje 1 bij het kuiltje in kolom e. Het hoogste pootje gaat naar plus, het pootje linksonder naar min.');
+      case 'cap': return t('Een emmertje voor stroom: het loopt vol en weer leeg. Bij een groot emmertje gaat het lange pootje naar plus.');
+      case 'ldr': return t('Een stroomrem die verandert met het licht. Veel licht: weinig remmen.');
+      case 'seg': return t('Zeven lampjes in de vorm van een 8. Het schermpje staat over de gleuf.');
+      default: return '';
+    }
+  };
+  const hint = (): string => message || (tool === 'kies' ? (sel ? t('Sleep het onderdeel, of een geel rondje om één pootje te verzetten. Of gebruik de pijltjes.') : t('Sleep een onderdeel uit de lijst naar het bord. Tik op een onderdeel op het bord om het te kiezen.')) : tool === 'gum' ? t('Tik op een onderdeel om het weg te halen.') : tool === 'druk' ? t('Tik op een knop op het bord om hem in te drukken of los te laten.') : first ? t('Gekozen: ') + first + t('. Tik nu op het tweede gaatje.') : t('Tik op een gaatje, of sleep het onderdeel naar het bord. Je ziet eerst een voorbeeld: groen past, rood niet.'));
 
   const pressers = (): string => {
     if (lesson) return lesson.inputs.filter((i) => i.kind !== 'clock' && i.kind !== 'fast').map((i) => '<button class="tog press" type="button" aria-pressed="' + !!state[i.id] + '" data-in="' + i.id + '">' + i.label + '<small>' + (state[i.id] ? (i.kind === 'press' ? i.on ?? t('ingedrukt') : '1') : i.kind === 'press' ? i.off ?? t('los') : '0') + '</small></button>').join('');
@@ -230,11 +262,76 @@ export function renderProefbord(start: number | { lesson: Lesson; mode: 'bouw' |
   const cap = (s: string) => s.charAt(0).toUpperCase() + s.slice(1);
   const problemList = (list: Problem[]): string => list.map((p) => '<li class="pb-' + p.level + '"><b>' + (p.level === 'fout' ? t('Fout: ') : p.level === 'let' ? t('Let op: ') : t('Tip: ')) + p.what + '</b><details><summary>' + t('Wat gebeurt er en waarom?') + '</summary><p>' + p.why + '</p><p><b>' + t('Zo los je het op:') + '</b> ' + p.fix + '</p></details></li>').join('');
 
+  /* ---------- Terug en vooruit, en opslaan ---------- */
+  let past: string[] = [], future: string[] = [], now = JSON.stringify(parts), peek: string | null = null;
+  /** Begin de geschiedenis opnieuw, bijvoorbeeld na het wisselen van les-modus. */
+  const fresh0 = () => { past = []; future = []; now = JSON.stringify(parts); };
+  /** Onthoudt elke verandering van het bord, zodat Terug en Vooruit werken. */
+  const remember = () => { const n = JSON.stringify(parts); if (n === now) return; past.push(now); if (past.length > 200) past.shift(); future = []; now = n; };
+  const travel = (back: boolean) => {
+    const from = back ? past : future, to = back ? future : past;
+    if (!from.length) { message = back ? t('Er is niets om terug te zetten.') : t('Er is niets om opnieuw te doen.'); return; }
+    to.push(now); now = from.pop()!; parts = JSON.parse(now) as Part[]; sel = null; first = null; keep();
+  };
+  interface Saved { name: string; at: string; parts: Part[] }
+  const savesKey = () => store() + '.mijn';
+  const readSaves = (): Saved[] => { try { const v = JSON.parse(localStorage.getItem(savesKey()) ?? '[]') as Saved[]; return Array.isArray(v) ? v : []; } catch { return []; } };
+  const writeSaves = (list: Saved[]) => { try { localStorage.setItem(savesKey(), JSON.stringify(list)); } catch { message = t('Opslaan lukt niet op dit toestel.'); } };
+  const saves = () => {
+    const list = readSaves();
+    $('#pb-saves').innerHTML = list.length ? list.map((v, i) => '<li><span><b>' + v.name.replace(/[<&]/g, '') + '</b> <small>' + v.at + '</small></span><span class="row"><button class="btn" type="button" data-open="' + i + '">' + t('Openen') + '</button><button class="btn" type="button" data-forget="' + i + '">' + t('Weghalen') + '</button></span></li>').join('') : '<li class="note">' + t('Nog niets opgeslagen.') + '</li>';
+  };
+  /** Het voorbeeld naast de lijst: een groot plaatje en wat het onderdeel doet. */
+  const info = (key: string) => {
+    const hit = toolList().find(([k]) => k === key), el = $('#pb-info');
+    if (!hit || !hit[2]) { el.hidden = true; return; }
+    el.hidden = false;
+    el.innerHTML = partArt(hit[2]) + '<div><b>' + hit[1] + '</b><p>' + about(hit[2]) + '</p></div>';
+  };
+  /** Het label bij de vinger of de muis: wat er komt en of het past. */
+  const showTip = (text: string, ok: boolean, x: number, y: number, art = '') => {
+    const tip = document.getElementById('pb-tip');
+    if (!tip) return;
+    if (!text && !art) { tip.hidden = true; return; }
+    tip.hidden = false; tip.className = 'pb-tip ' + (ok ? 'ok' : 'bad');
+    tip.innerHTML = art + '<span>' + (text ? (ok ? '✓ ' : '✗ ') + text : '') + '</span>';
+    tip.style.transform = 'translate(' + Math.max(4, Math.min(window.innerWidth - 220, x + 14)) + 'px,' + Math.max(4, y - 78) + 'px)';
+  };
+  /** Het voorbeeld op het platte bord. */
+  const flatPreview = (part: Part | null, ok: boolean) => {
+    const g = document.getElementById('pb-prev');
+    if (!g) return;
+    if (!part) { g.innerHTML = ''; return; }
+    const seen = new Set<string>(), bars = terminals(part, state).filter((h) => h.row >= 1 && h.row <= rows && !seen.has(h.rail ? h.col : h.net) && !!seen.add(h.rail ? h.col : h.net)).map((h) =>
+      h.rail ? '<rect x="' + (X[h.col] - 5) + '" y="8" width="10" height="' + (Y(rows) - 2) + '" rx="4"/>' : '<rect x="' + (('abcde'.includes(h.col) ? X.a : X.f) - 6) + '" y="' + (Y(h.row) - 5) + '" width="' + (X.e - X.a + 12) + '" height="10" rx="4"/>').join('');
+    g.setAttribute('class', 'prev ' + (ok ? 'ok' : 'bad'));
+    g.innerHTML = '<g class="strips">' + bars + '</g>' + svgPart(part, {}, 'prevpart');
+  };
+  const flatHole = (svgEl: Element, x0: number, y0: number): string | null => {
+    const r = svgEl.getBoundingClientRect(), H = Y(rows) + 14, x = ((x0 - r.left) / r.width) * 230, y = ((y0 - r.top) / r.height) * H;
+    const col = COLS.reduce((best, k) => (Math.abs(X[k] - x) < Math.abs(X[best] - x) ? k : best), COLS[0]);
+    if (Math.abs(X[col] - x) > 9 || y < 4 || y > H) return null;
+    return holeName(col, Math.max(1, Math.min(rows, Math.round((y - 14) / 14) + 1)));
+  };
+  /** Laat zien wat er komt als je kind in dit gaatje zet, in de weergave die nu open is. */
+  const hoverAt = (kind: string, hole: string | null, x: number, y: number, art = '') => {
+    const c = candidate(kind, hole);
+    if (stage && !flat) stage.preview(c.part, c.ok); else flatPreview(c.part, c.ok);
+    showTip(hole ? c.text : art ? t('Sleep naar een gaatje op het bord') : '', c.ok, x, y, art);
+  };
+  const clearHover = () => { stage?.preview(null, false); flatPreview(null, false); showTip('', true, 0, 0); };
+
   const draw = (): void => {
+    remember();
     const c = circuit(all()), { leds, problems } = diagnose(c, state, mem), bad = problems.filter((p) => p.level !== 'tip').flatMap((p) => p.parts);
     const ghosts = lesson && mode === 'bouw' && help ? todo() : [];
     $('#pb-task').innerHTML = task();
-    $('#pb-tools').innerHTML = toolList().map(([k, label]) => '<button class="chip" type="button" aria-pressed="' + (k === tool) + '" data-tool="' + k + '">' + label + '</button>').join('');
+    const list = toolList();
+    $('#pb-tools').innerHTML = list.length ? list.map(([k, label, sample]) => '<button class="pb-tile" type="button" aria-pressed="' + (k === tool) + '" data-tool="' + k + '">' + (sample ? partArt(sample) : '') + '<span>' + label + '</span></button>').join('') : '<p class="note">' + t('Alle onderdelen van deze stap staan erop.') + '</p>';
+    info(peek ?? tool);
+    document.querySelectorAll<HTMLElement>('[data-mode-tool]').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.modeTool === tool)));
+    $<HTMLButtonElement>('#pb-undo').disabled = !past.length; $<HTMLButtonElement>('#pb-redo').disabled = !future.length;
+    saves();
     $('#pb-say').textContent = hint();
     $('#pb-sel').innerHTML = sel ? '<b>' + t('Gekozen: ') + partName(sel) + '</b><div class="row">' +
       [['up', '↑', t('Omhoog')], ['down', '↓', t('Omlaag')], ['left', '←', t('Naar links')], ['right', '→', t('Naar rechts')]].map(([k, s, l]) => '<button class="btn" type="button" data-act="' + k + '" aria-label="' + l + '">' + s + '</button>').join('') +
@@ -266,57 +363,92 @@ export function renderProefbord(start: number | { lesson: Lesson; mode: 'bouw' |
     (L ? t('Bouw deze les op je scherm, of verander hem en kijk wat er gebeurt. Wil je hem ook echt bouwen? Leg je eigen bord ernaast en doe elke stap twee keer: hier en in het echt.') : t('Bouw zelf een schakeling op je scherm. Schakel rekent meteen na wat er gebeurt en zegt het als er iets mis is.')) + '</p>' +
     (L ? '' : '<p class="note">' + t('De voeding zit er al op. De plus-rijen en de min-rijen links en rechts zijn onderaan verbonden.') + '</p>') + '</section>' +
     '<section class="card stack" id="pb-task"></section>' +
-    '<section class="card stack"><div class="tools" id="pb-tools" role="toolbar" aria-label="' + t('Onderdelen') + '"></div>' +
+    '<section class="card stack pb-editor">' +
+    '<div class="pb-bar" role="toolbar" aria-label="' + t('Bewerken') + '">' +
+    '<button class="pb-btn" type="button" id="pb-undo" data-undo title="' + t('Terug (Ctrl+Z)') + '"><span aria-hidden="true">↶</span>' + t('Terug') + '</button>' +
+    '<button class="pb-btn" type="button" id="pb-redo" data-redo title="' + t('Vooruit (Ctrl+Y)') + '"><span aria-hidden="true">↷</span>' + t('Vooruit') + '</button>' +
+    '<span class="pb-gap"></span>' +
+    '<button class="pb-btn" type="button" data-mode-tool="kies" data-tool="kies"><span aria-hidden="true">☝</span>' + t('Kiezen') + '</button>' +
+    '<button class="pb-btn" type="button" data-mode-tool="gum" data-tool="gum"><span aria-hidden="true">⌫</span>' + t('Gum') + '</button>' +
+    '<button class="pb-btn" type="button" data-mode-tool="druk" data-tool="druk"><span aria-hidden="true">◉</span>' + t('Indrukken') + '</button>' +
+    '<span class="pb-gap"></span>' +
+    '<button class="pb-btn" type="button" data-view3="3d"><span aria-hidden="true">◇</span>' + t('3D') + '</button>' +
+    '<button class="pb-btn" type="button" data-view3="plat"><span aria-hidden="true">▦</span>' + t('Plat') + '</button>' +
+    '<span class="pb-gap"></span>' +
+    '<button class="pb-btn" type="button" data-savepanel><span aria-hidden="true">⤓</span>' + t('Opslaan') + '</button>' +
+    '<button class="pb-btn" type="button" data-clear><span aria-hidden="true">✕</span>' + t('Leeg bord') + '</button></div>' +
+    '<div class="pb-save stack" id="pb-save" hidden><p class="note">' + t('Je bord wordt vanzelf bewaard op dit toestel. Geef het een naam om het later terug te halen.') + '</p>' +
+    '<form class="row" id="pb-saveform"><input class="search" id="pb-name" maxlength="40" placeholder="' + t('Naam, bijvoorbeeld Mijn deurbel') + '" aria-label="' + t('Naam van je bord') + '"><button class="btn primary" type="submit">' + t('Bewaar') + '</button></form><ul class="pb-saves" id="pb-saves"></ul></div>' +
+    '<div class="pb-palette"><div class="pb-tiles" id="pb-tools" role="toolbar" aria-label="' + t('Onderdelen') + '"></div><div class="pb-info" id="pb-info" aria-live="polite" hidden></div></div>' +
     '<p class="say" id="pb-say" aria-live="polite"></p>' +
     '<div class="stage pb-stage" id="pb-stage" hidden><div class="views"><button type="button" data-cam="top">' + t('Van boven') + '</button><button type="button" data-cam="all">' + t('Hele bord') + '</button></div><span class="hint">' + t('Sleep het bord om te draaien, knijp om te zoomen') + '</span></div>' +
-    '<div id="pb-flat"></div><div class="pb-sel" id="pb-sel" hidden></div>' + '<div class="row" role="group" aria-label="' + t('Weergave') + '"><button class="chip" type="button" data-view3="3d">' + t('3D') + '</button><button class="chip" type="button" data-view3="plat">' + t('Plat, van boven') + '</button></div>' +
-    '<div class="stack" id="pb-inputs"></div><div class="stack" id="pb-check" aria-live="polite"></div>' +
-    '<div class="row"><button class="btn" type="button" data-undo>' + t('Laatste weghalen') + '</button><button class="btn" type="button" data-clear>' + t('Alles weghalen') + '</button></div></section>' +
-    '<section class="card stack"><h2>' + t('Zo werkt het') + '</h2><ul class="plain"><li>' + t('Sleep een onderdeel uit de lijst naar het bord. Of kies het en tik op de gaatjes waar het in moet.') + '</li><li>' + t('Een lampje zet je met de lange poot eerst: tik eerst op het gaatje voor de lange poot.') + '</li><li>' + t('Tik op een onderdeel om het te kiezen. Dan kun je het verslepen, draaien, omdraaien of weghalen. Sleep een geel rondje om één pootje te verzetten.') + '</li><li>' + t('Een knop en een blokje zet je over de gleuf: tik op een gaatje in kolom e.') + '</li><li>' + t('Rood gekleurd betekent: hier zit een fout. Klap de uitleg open om te zien wat er gebeurt en waarom.') + '</li></ul></section>';
+    '<div id="pb-flat"></div><div class="pb-sel" id="pb-sel" hidden></div>' +
+    '<div class="stack" id="pb-inputs"></div><div class="stack" id="pb-check" aria-live="polite"></div></section>' +
+    '<div class="pb-tip" id="pb-tip" hidden></div>' +
+    '<section class="card stack"><h2>' + t('Zo werkt het') + '</h2><ul class="plain"><li>' + t('Sleep een onderdeel uit de lijst naar het bord. Onderweg zie je een voorbeeld: groen past, rood niet. De rijen die oplichten zitten straks aan het onderdeel vast.') + '</li><li>' + t('Of tik op een onderdeel in de lijst en dan op de gaatjes waar het in moet. Een lampje zet je met de lange poot eerst.') + '</li><li>' + t('Tik op een onderdeel om het te kiezen. Dan kun je het verslepen, draaien, omdraaien of weghalen. Sleep een geel rondje om één pootje te verzetten.') + '</li><li>' + t('Terug en Vooruit maken een stap ongedaan of weer opnieuw. Ook met Ctrl+Z en Ctrl+Y.') + '</li><li>' + t('Rood gekleurd betekent: hier zit een fout. Klap de uitleg open om te zien wat er gebeurt en waarom.') + '</li></ul></section>';
 
   /* Het platte bord: tikken op een gaatje. */
   $('#pb-flat').onclick = (e) => {
     const el = (e.target as Element).closest('svg');
     if (!el) return;
-    const r = el.getBoundingClientRect(), H = Y(rows) + 14, x = ((e.clientX - r.left) / r.width) * 230, y = ((e.clientY - r.top) / r.height) * H;
-    const col = COLS.reduce((best, k) => (Math.abs(X[k] - x) < Math.abs(X[best] - x) ? k : best), COLS[0]);
-    const row = Math.max(1, Math.min(rows, Math.round((y - 14) / 14) + 1));
-    const hole = Math.abs(X[col] - x) > 9 ? null : holeName(col, row);
+    const hole = flatHole(el, e.clientX, e.clientY), at = hole ? /^([LR][+-]):(\d+)$/.exec(hole) ?? /^([a-j])(\d+)$/.exec(hole) : null, col = at?.[1] ?? '', row = +(at?.[2] ?? 0);
     const part = hole ? [...all()].reverse().find((p) => !fixed(p) && (terminals(p, state).some((h) => h.col === col && h.row === row) || ((p.t === 'btn' || p.t === 'chip') && 'def'.includes(col) && row >= p.row && row < p.row + (p.t === 'btn' ? 3 : CHIPS[p.type].pins / 2)))) ?? null : null;
     tap(hole, part); draw();
   };
+  /* Met de muis boven het platte bord: een voorbeeld van wat er komt. */
+  $('#pb-flat').onpointermove = (e) => {
+    if (e.pointerType !== 'mouse' || carry) return;
+    const el = (e.target as Element).closest('svg');
+    if (!el || ['kies', 'gum', 'druk'].includes(tool)) return;
+    hoverAt(tool, flatHole(el, e.clientX, e.clientY), e.clientX, e.clientY);
+  };
+  $('#pb-flat').onpointerleave = () => { if (!carry) clearHover(); };
+  $('#pb-tools').addEventListener('pointerover', (e) => { const b = (e.target as HTMLElement).closest<HTMLElement>('[data-tool]'); if (b && peek !== b.dataset.tool) { peek = b.dataset.tool!; info(peek); } });
+  $('#pb-tools').addEventListener('pointerleave', () => { peek = null; info(tool); });
+  $('#pb-tools').addEventListener('focusin', (e) => { const b = (e.target as HTMLElement).closest<HTMLElement>('[data-tool]'); if (b) info(b.dataset.tool!); });
+  $<HTMLFormElement>('#pb-saveform').onsubmit = (e) => {
+    e.preventDefault();
+    const input = $<HTMLInputElement>('#pb-name'), name = input.value.trim() || t('Mijn bord') + ' ' + (readSaves().length + 1);
+    const list = readSaves().filter((v) => v.name !== name);
+    list.unshift({ name, at: new Date().toLocaleString(lang === 'en' ? 'en-GB' : 'nl-NL', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' }), parts: parts.filter((p) => !fixed(p)) });
+    writeSaves(list.slice(0, 30)); input.value = ''; message = message || t('Bewaard als ') + name + '.'; draw();
+  };
 
-  /* Slepen uit de lijst naar het 3D-bord of het platte bord. */
-  let carry: { kind: string; ghost: HTMLElement | null; sx: number; sy: number; id: number } | null = null;
+  /* Slepen uit de lijst naar het 3D-bord of het platte bord, met een voorbeeld onder de vinger. */
+  let carry: { kind: string; on: boolean; sx: number; sy: number; id: number; art: string } | null = null;
   const tools = $('#pb-tools');
-  tools.addEventListener('pointerdown', (e) => { const b = (e.target as HTMLElement).closest<HTMLElement>('[data-tool]'); if (!b || ['kies', 'gum', 'druk'].includes(b.dataset.tool!)) return; carry = { kind: b.dataset.tool!, ghost: null, sx: e.clientX, sy: e.clientY, id: e.pointerId }; });
+  tools.addEventListener('pointerdown', (e) => {
+    const b = (e.target as HTMLElement).closest<HTMLElement>('[data-tool]');
+    if (!b) return;
+    const hit = toolList().find(([k]) => k === b.dataset.tool);
+    carry = { kind: b.dataset.tool!, on: false, sx: e.clientX, sy: e.clientY, id: e.pointerId, art: hit?.[2] ? partArt(hit[2]) : '' };
+  });
+  /** Het gaatje onder de vinger, op het 3D-bord of het platte bord. */
+  const holeUnder = (x: number, y: number): string | null => {
+    const over = document.elementFromPoint(x, y);
+    if (stage && !flat && over?.closest('#pb-stage')) return stage.holeAt(x, y);
+    const svgEl = over?.closest('#pb-flat svg');
+    return svgEl ? flatHole(svgEl, x, y) : null;
+  };
   const onMove = (e: PointerEvent) => {
     if (!carry || e.pointerId !== carry.id) return;
-    if (!carry.ghost && Math.hypot(e.clientX - carry.sx, e.clientY - carry.sy) > 10) {
-      carry.ghost = document.createElement('div'); carry.ghost.className = 'pb-carry';
-      carry.ghost.textContent = toolList().find(([k]) => k === carry!.kind)?.[1] ?? '';
-      document.body.append(carry.ghost);
-    }
-    if (carry.ghost) { e.preventDefault(); carry.ghost.style.transform = 'translate(' + (e.clientX + 12) + 'px,' + (e.clientY - 30) + 'px)'; }
+    if (!carry.on && Math.hypot(e.clientX - carry.sx, e.clientY - carry.sy) > 10) { carry.on = true; first = null; }
+    if (!carry.on) return;
+    e.preventDefault();
+    hoverAt(carry.kind, holeUnder(e.clientX, e.clientY), e.clientX, e.clientY, carry.art);
   };
   const onUp = (e: PointerEvent) => {
     if (!carry || e.pointerId !== carry.id) return;
     const c = carry; carry = null;
-    if (!c.ghost) return;
-    c.ghost.remove();
+    clearHover();
+    if (!c.on || e.type === 'pointercancel') return;
     const over = document.elementFromPoint(e.clientX, e.clientY);
-    if (stage && !flat && over?.closest('#pb-stage')) { drop(c.kind, stage.holeAt(e.clientX, e.clientY)); draw(); return; }
-    const svgEl = over?.closest('#pb-flat svg');
-    if (svgEl) {
-      const r = svgEl.getBoundingClientRect(), H = Y(rows) + 14, x = ((e.clientX - r.left) / r.width) * 230, y = ((e.clientY - r.top) / r.height) * H;
-      const col = COLS.reduce((best, k) => (Math.abs(X[k] - x) < Math.abs(X[best] - x) ? k : best), COLS[0]);
-      drop(c.kind, Math.abs(X[col] - x) > 9 ? null : holeName(col, Math.max(1, Math.min(rows, Math.round((y - 14) / 14) + 1)))); draw();
-    }
+    if (over?.closest('#pb-stage, #pb-flat')) { drop(c.kind, holeUnder(e.clientX, e.clientY)); draw(); }
   };
   /* Een sleep die eindigt boven een knop is geen klik op die knop. */
   const noClick = (e: MouseEvent) => { if (dragging) { e.stopPropagation(); e.preventDefault(); dragging = false; } };
   let dragging = false;
-  const markDrag = () => { if (carry?.ghost) { dragging = true; window.setTimeout(() => { dragging = false; }, 60); } };
+  const markDrag = () => { if (carry?.on) { dragging = true; window.setTimeout(() => { dragging = false; }, 60); } };
   document.addEventListener('pointermove', onMove, { passive: false });
   document.addEventListener('pointerup', markDrag, true);
   document.addEventListener('pointerup', onUp);
@@ -324,7 +456,9 @@ export function renderProefbord(start: number | { lesson: Lesson; mode: 'bouw' |
   tools.addEventListener('click', noClick, true);
 
   const onKey = (e: KeyboardEvent) => {
-    if (!sel || (e.target as HTMLElement).closest('input, textarea, select')) return;
+    if ((e.target as HTMLElement).closest('input, textarea, select')) return;
+    if ((e.ctrlKey || e.metaKey) && (e.key === 'z' || e.key === 'Z' || e.key === 'y')) { e.preventDefault(); travel(e.key === 'z'); draw(); return; }
+    if (!sel) return;
     const k = ({ ArrowUp: 'up', ArrowDown: 'down', ArrowLeft: 'left', ArrowRight: 'right', Delete: 'del', Backspace: 'del', r: 'rotate', Escape: 'done' } as Record<string, string>)[e.key];
     if (!k) return;
     e.preventDefault(); act(k); draw();
@@ -336,16 +470,20 @@ export function renderProefbord(start: number | { lesson: Lesson; mode: 'bouw' |
     const b = (e.target as HTMLElement).closest<HTMLElement>('button');
     if (!b || b.closest('#pb-flat')) return;
     const d = b.dataset;
+    if ('undo' in d) { travel(true); draw(); return; }
+    if ('redo' in d) { travel(false); draw(); return; }
+    if ('savepanel' in d) { const panel = $('#pb-save'); panel.hidden = !panel.hidden; b.setAttribute('aria-pressed', String(!panel.hidden)); if (!panel.hidden) $('#pb-name').focus(); return; }
+    if (d.open) { const v = readSaves()[+d.open]; if (v) { parts = [...parts.filter(fixed), ...v.parts]; sel = null; state = {}; mem = {}; keep(); message = t('Geopend: ') + v.name + t('. Met Terug ga je terug naar je vorige bord.'); } draw(); return; }
+    if (d.forget) { const list = readSaves(); list.splice(+d.forget, 1); writeSaves(list); draw(); return; }
     if (d.tool) { tool = d.tool; first = null; message = ''; if (tool !== 'kies') sel = null; }
     else if (d.goal) goal = +d.goal;
     else if (d.act) act(d.act);
     else if (d.in) { state = { ...state, [d.in]: !state[d.in] }; }
     else if (d.view3) { flat = d.view3 === 'plat'; try { localStorage.setItem(KEY + '.plat', flat ? '1' : '0'); } catch { /* alleen nu */ } }
     else if (d.cam && stage) { if (d.cam === 'top') stage.viewTop(); else stage.viewAll(); return; }
-    else if (d.mode && lesson) { mode = d.mode as Mode; parts = load(); sel = null; first = null; state = {}; mem = {}; tool = 'kies'; step = firstOpen(); }
+    else if (d.mode && lesson) { mode = d.mode as Mode; parts = load(); fresh0(); sel = null; first = null; state = {}; mem = {}; tool = 'kies'; step = firstOpen(); if (mode === 'bouw' && todo().length) tool = 'les:0'; }
     else if (d.step && lesson) { step = Math.max(0, Math.min(lesson.steps.length - 1, step + +d.step)); tool = todo().length ? 'les:0' : 'kies'; }
     else if ('reset' in d) { parts = fresh(); keep(); sel = null; state = {}; mem = {}; }
-    else if ('undo' in d) { const i = parts.map((p) => !fixed(p)).lastIndexOf(true); if (i >= 0) { if (parts[i] === sel) sel = null; parts.splice(i, 1); keep(); } state = {}; }
     else if ('clear' in d) { parts = parts.filter(fixed); keep(); state = {}; mem = {}; first = null; sel = null; if (lesson) step = 0; }
     else return;
     draw();
@@ -383,6 +521,14 @@ export function renderProefbord(start: number | { lesson: Lesson; mode: 'bouw' |
       movable: (p) => !fixed(p) && tool !== 'gum' && tool !== 'druk',
       move: (p, dc, dr) => { message = ''; const n = movePart(p, dc, dr, rows); if (n) put(n, p); else message = t('Verder kan niet: dan valt het van het bord.'); draw(); },
       moveEnd: (p, end, to) => { message = ''; const n = moveEnd(p, end, to); if (n) put(n, p); else message = t('Twee pootjes kunnen niet in hetzelfde gaatje.'); draw(); },
+      propose: (p, how) => {
+        const n = 'end' in how ? moveEnd(p, how.end, how.to) : movePart(p, how.dc, how.dr, rows);
+        if (!n) return { part: null, ok: false, text: 'end' in how ? t('Twee pootjes kunnen niet in hetzelfde gaatje.') : t('Verder kan niet: dan valt het van het bord.') };
+        const why = say(placeProblem(all().filter((x) => x !== p), n, rows));
+        return { part: n, ok: !why, text: why || cap(partName(n)) + ': ' + terminals(n).map((h) => holeName(h.col, h.row)).slice(0, 4).join(', ') };
+      },
+      hover: (hole, x, y) => { if (carry) return; if (!hole || ['kies', 'gum', 'druk'].includes(tool)) { clearHover(); return; } hoverAt(tool, hole, x, y); },
+      say: (text, ok, x, y) => showTip(text, ok, x, y),
     });
     stage.viewAll();
     draw();
