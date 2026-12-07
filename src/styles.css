@@ -191,7 +191,8 @@ button.pill { background: transparent; font-family: inherit; cursor: pointer; }
 .tiles small { display: block; color: var(--muted); font-size: 14px; }
 .tiles a.soon { border-style: dashed; opacity: 0.75; }
 .tiles a.soon .icon { stroke: var(--muted); }
-.foot { text-align: center; padding: 6px 0 10px; }
+.foot { text-align: center; padding: 6px 16px 10px; }
+#foot { margin-top: 28px; border-top: 1px solid var(--line); padding-top: 14px; }
 .total a { font: 400 15px var(--body); }
 .total.sum { border-top: 1px solid var(--line); padding-top: 10px; }
 .pick { display: flex; flex-direction: column; gap: 8px; align-items: flex-start; }
