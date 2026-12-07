@@ -796,3 +796,14 @@ kbd { font: 600 13px var(--mono); padding: 1px 6px; border: 1px solid var(--line
 .pb-left-n { position: absolute; top: -7px; left: -4px; background: var(--surface); color: var(--ink); border: 1px solid var(--line); font: 700 10px var(--body); padding: 0 6px; border-radius: 99px; }
 .pb-free { justify-content: center; border-style: dashed; color: var(--brand); }
 .pb-free .ic { width: 28px; height: 28px; margin: 6px 0 2px; }
+
+/* Bestellen: filters en per winkel bestellen */
+.ofields { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; margin: 10px 0; }
+.ofields label { display: flex; flex-direction: column; gap: 4px; font-size: 14px; color: var(--muted); }
+.ofields label.wide { grid-column: 1 / -1; }
+.ofields label.check { flex-direction: row; align-items: center; gap: 10px; color: var(--ink); font-size: 15px; }
+.ofields input[type="checkbox"] { width: 22px; height: 22px; accent-color: var(--ok); }
+.ofields select.search { min-height: 44px; padding: 8px 10px; }
+.olines { margin: 0; padding-left: 22px; display: flex; flex-direction: column; gap: 6px; }
+.olines small { color: var(--muted); font-family: var(--mono); font-size: 13px; }
+.olines a::after { content: " ↗"; }
