@@ -1,0 +1,7 @@
+Het proefbord heeft nu een aparte pagina om te lezen en een editor die over het hele scherm opent.
+In de editor kun je de panelen met onderdelen en uitleg inklappen, en op een telefoon schuiven ze van onderen in beeld.
+Je kunt meer onderdelen tegelijk kiezen met Shift of Meer kiezen, en ze samen verschuiven, kopiëren, plakken, dupliceren of weghalen.
+Onder Eigenschappen verander je de kleur van een draadje of lampje en de waarde van een stroomrem.
+Inzoomen, uitzoomen en het bord verschuiven met slepen of twee vingers werkt nu in de editor.
+Je kunt een bord bewaren als bestand en later weer openen.
+Sneltoetsen zoals Ctrl+Z, Ctrl+C en Ctrl+V werken in de editor.

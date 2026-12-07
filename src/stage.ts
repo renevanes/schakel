@@ -19,12 +19,14 @@ const reduced = typeof matchMedia === 'function' && matchMedia('(prefers-reduced
 interface Built { part: Part; step: number; group: T.Group; mats: T.MeshStandardMaterial[]; hl: boolean; ghost?: boolean }
 /** Wat het proefbord wil weten als je op het bord tikt of iets versleept. */
 export interface EditHandlers {
-  tap(hole: string | null, part: Part | null): void;
+  tap(hole: string | null, part: Part | null, add: boolean): void;
   movable(p: Part): boolean;
   move(p: Part, dc: number, dr: number): void;
   moveEnd(p: Part, end: 0 | 1, to: string): void;
   /** Wat er zou komen als je dit onderdeel hierheen sleept, en of het past. */
-  propose(p: Part, how: { dc: number; dr: number } | { end: 0 | 1; to: string }): { part: Part | null; ok: boolean; text: string };
+  propose(p: Part, how: { dc: number; dr: number } | { end: 0 | 1; to: string }): { parts: Part[]; ok: boolean; text: string };
+  /** Onderdelen die met het gesleepte onderdeel mee verhuizen. */
+  group(p: Part): Part[];
   /** De muis zweeft boven het bord zonder te klikken, of verlaat het (hole null). x en y zijn schermcoördinaten. */
   hover(hole: string | null, x: number, y: number): void;
   /** Tijdens slepen: het voorbeeld en de uitleg bij de vinger. Leeg als het slepen stopt. */
@@ -59,6 +61,7 @@ export class Stage {
   private raf = 0;
   private edit: EditHandlers | null = null;
   private sel: Part | null = null;
+  private picked: Part[] = [];
   private ray = new T.Raycaster();
   private dragRing: T.Mesh | null = null;
   private previewGroup = new T.Group();
@@ -350,15 +353,16 @@ export class Stage {
     }
     circuit.steps.forEach((st, si) => st.add.forEach((p) => { const b = this.build(p, si); this.root.add(b.group); this.parts.push(b); }));
     this.setWindow([]);
-    this.mark(this.sel, []);
+    this.mark(this.picked, []);
   }
   /** Wijst onderdelen aan: het gekozen onderdeel knippert, onderdelen met een fout kleuren rood. */
-  mark(sel: Part | null, bad: Part[]): void {
-    this.sel = sel;
+  mark(picked: Part[], bad: Part[]): void {
+    const sel = picked.length === 1 ? picked[0] : null;
+    this.sel = sel; this.picked = picked;
     this.rings.clear();
     for (const b of this.parts) {
       if (b.ghost) continue;
-      b.hl = b.part === sel;
+      b.hl = picked.includes(b.part);
       if (b.hl) b.mats.forEach((m) => m.emissive.setHex(AMBER));
       else if (bad.includes(b.part)) b.mats.forEach((m) => { m.emissive.setHex(RED); m.emissiveIntensity = 0.55; });
       else b.mats.forEach((m) => { m.emissiveIntensity = 0; });
@@ -375,13 +379,17 @@ export class Stage {
    * Een voorbeeld van een onderdeel voordat je het neerzet: groen als het past, rood als het niet kan.
    * De strips waar de pootjes in komen lichten op, zodat je ziet wat er straks aan elkaar vastzit.
    */
-  preview(part: Part | null, ok: boolean): void {
+  preview(what: Part | Part[] | null, ok: boolean): void {
     this.previewGroup.traverse((o) => {
       if (o instanceof T.Mesh) { o.geometry.dispose(); for (const m of Array.isArray(o.material) ? o.material : [o.material]) m.dispose(); }
       if (o instanceof T.Sprite) { o.material.map?.dispose(); o.material.dispose(); }
     });
     this.previewGroup.clear();
-    if (!part) return;
+    const list = !what ? [] : Array.isArray(what) ? what : [what];
+    const strips = new Set<string>();
+    for (const part of list) this.previewOne(part, ok, strips);
+  }
+  private previewOne(part: Part, ok: boolean, strips: Set<string>): void {
     const keep = [this.ledObjs, this.segObjs, this.btnObjs] as const, outer = this.group, mats = this.mats;
     let b: Built;
     try { b = this.build(part, -1); } catch { this.group = outer; this.mats = mats; return; }
@@ -393,7 +401,6 @@ export class Stage {
       for (const m of Array.isArray(o.material) ? o.material : [o.material]) { m.transparent = true; m.opacity = Math.min(m.opacity, 0.75); if (m instanceof T.MeshStandardMaterial) { m.emissive.setHex(tint); m.emissiveIntensity = 0.5; } }
     });
     this.previewGroup.add(b.group);
-    const strips = new Set<string>();
     for (const h of terminals(part, this.state)) {
       if (h.row < 1 || h.row > this.rows) continue;
       const key = h.rail ? h.col : h.net;
@@ -547,13 +554,13 @@ export class Stage {
   private bind(): void {
     const el = this.renderer.domElement, ptr = new Map<number, [number, number]>();
     let pinch = 0;
-    type Drag = { kind: 'orbit' | 'part' | 'end'; sx: number; sy: number; moved: boolean; part: Part | null; built?: Built; from?: string; to?: string; end?: 0 | 1 };
+    type Drag = { kind: 'orbit' | 'part' | 'end'; sx: number; sy: number; moved: boolean; part: Part | null; built?: Built; from?: string; to?: string; end?: 0 | 1; hidden?: Part[]; add?: boolean };
     let drag: Drag | null = null;
-    const cancel = () => { if (drag?.built) drag.built.group.visible = true; if (this.dragRing) { this.scene.remove(this.dragRing); this.dragRing = null; } if (drag && drag.kind !== 'orbit') { this.preview(null, false); this.edit?.say('', true, 0, 0); } drag = null; };
+    const cancel = () => { if (drag?.built) drag.built.group.visible = true; for (const b of this.parts) if (drag?.hidden?.includes(b.part)) b.group.visible = true; if (this.dragRing) { this.scene.remove(this.dragRing); this.dragRing = null; } if (drag && drag.kind !== 'orbit') { this.preview(null, false); this.edit?.say('', true, 0, 0); } drag = null; };
     el.addEventListener('pointerdown', (e) => {
       el.setPointerCapture(e.pointerId); ptr.set(e.pointerId, [e.clientX, e.clientY]); pinch = 0;
       if (ptr.size > 1) { cancel(); return; }
-      drag = { kind: 'orbit', sx: e.clientX, sy: e.clientY, moved: false, part: null };
+      drag = { kind: 'orbit', sx: e.clientX, sy: e.clientY, moved: false, part: null, add: e.shiftKey || e.ctrlKey || e.metaKey };
       if (!this.edit) return;
       const part = this.partAt(e.clientX, e.clientY), hole = this.holeAt(e.clientX, e.clientY), sel = this.sel;
       drag.part = part;
@@ -576,8 +583,10 @@ export class Stage {
         const a = this.parseFree(drag.from), b = this.parseFree(to);
         const how = drag.kind === 'part' ? { dc: COLS.indexOf(b.col) - COLS.indexOf(a.col), dr: b.row - a.row } : { end: drag.end!, to };
         const next = drag.part && this.edit ? this.edit.propose(drag.part, how) : null;
-        if (drag.built) drag.built.group.visible = false;
-        this.preview(next?.part ?? null, !!next?.ok);
+        const moving = drag.kind === 'part' && drag.part && this.edit ? this.edit.group(drag.part) : drag.part ? [drag.part] : [];
+        for (const b of this.parts) if (moving.includes(b.part)) b.group.visible = false;
+        drag.hidden = moving;
+        this.preview(next?.parts ?? null, !!next?.ok);
         this.edit?.say(next?.text ?? '', !!next?.ok, e.clientX, e.clientY);
         if (drag.kind === 'end') {
           if (!this.dragRing) { this.dragRing = new T.Mesh(new T.RingGeometry(0.3, 0.6, 24).rotateX(-Math.PI / 2), new T.MeshBasicMaterial({ color: AMBER, depthTest: false })); this.dragRing.renderOrder = 8; this.scene.add(this.dragRing); }
@@ -585,13 +594,16 @@ export class Stage {
         }
         return;
       }
-      if (ptr.size === 1) {
+      if (ptr.size === 1 && (e.shiftKey || e.buttons === 2)) this.panBy(e.clientX - prev[0], e.clientY - prev[1]);
+      else if (ptr.size === 1) {
         this.goal.th -= (e.clientX - prev[0]) * 0.008;
         this.goal.ph = Math.max(0.03, Math.min(1.45, this.goal.ph - (e.clientY - prev[1]) * 0.006));
       } else if (ptr.size === 2) {
         const p = [...ptr.values()], d = Math.hypot(p[0][0] - p[1][0], p[0][1] - p[1][1]);
         if (pinch) this.goal.r = Math.max(12, Math.min(this.maxR(), this.goal.r * (pinch / d)));
         pinch = d;
+        /* Twee vingers samen verschuiven: het bord schuift mee. */
+        this.panBy((e.clientX - prev[0]) / 2, (e.clientY - prev[1]) / 2);
       }
     });
     const up = (e: PointerEvent) => {
@@ -601,7 +613,7 @@ export class Stage {
       if (!had || !d || e.type === 'pointercancel') { cancel(); return; }
       cancel();
       if (!this.edit) return;
-      if (!d.moved) { this.edit.tap(this.holeAt(e.clientX, e.clientY), d.part ?? this.partAt(e.clientX, e.clientY)); return; }
+      if (!d.moved) { this.edit.tap(this.holeAt(e.clientX, e.clientY), d.part ?? this.partAt(e.clientX, e.clientY), !!d.add); return; }
       if (d.kind === 'part' && d.part && d.from && d.to) {
         const a = this.parseFree(d.from), b = this.parseFree(d.to);
         if (a.col !== b.col || a.row !== b.row) this.edit.move(d.part, COLS.indexOf(b.col) - COLS.indexOf(a.col), b.row - a.row);
@@ -610,9 +622,18 @@ export class Stage {
     };
     el.addEventListener('pointerup', up);
     el.addEventListener('pointercancel', up);
+    el.addEventListener('contextmenu', (e) => e.preventDefault());
     el.addEventListener('pointerleave', (e) => { if (!ptr.size && this.edit) this.edit.hover(null, e.clientX, e.clientY); });
     el.addEventListener('wheel', (e) => { e.preventDefault(); this.goal.r = Math.max(12, Math.min(this.maxR(), this.goal.r * (1 + Math.sign(e.deltaY) * 0.08))); }, { passive: false });
   }
+  /** Schuift het beeld mee met de vinger, in de richting waarin de camera kijkt. */
+  private panBy(dx: number, dy: number): void {
+    const k = this.goal.r / Math.max(200, this.el.clientHeight) * 1.1, s = Math.sin(this.goal.th), c = Math.cos(this.goal.th);
+    this.goal.x -= (dx * c + dy * s) * k; this.goal.z -= (-dx * s + dy * c) * k;
+    this.goal.x = Math.max(-4, Math.min(BOARD_W * this.boards, this.goal.x)); this.goal.z = Math.max(-4, Math.min(this.rows + 4, this.goal.z));
+  }
+  /** In- of uitzoomen met de knoppen. */
+  zoom(f: number): void { this.goal.r = Math.max(12, Math.min(this.maxR(), this.goal.r * f)); }
   private parseFree(h: string): { col: string; row: number } {
     const m = /^([LR][+-]):(\d+)$/.exec(h) ?? /^([a-j])(\d+)$/.exec(h)!;
     return { col: m[1], row: +m[2] };
