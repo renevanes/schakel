@@ -25,7 +25,7 @@ function homeRoute(): string {
     ['je-eerste-lampje', t('Lampje'), t('zoals een zaklamp')],
     ['het-geheime-slot', t('Slot'), t('dat pas opengaat met twee knoppen')],
     ['de-rekenmachine', t('Rekenmachine'), t('die tot 30 optelt')],
-    ['de-computer-op-je-scherm', t('Computer'), t('die een programma uitvoert')],
+    ['eerste-programma', t('Computer'), t('die een programma uitvoert')],
   ];
   return '<figure class="route"><figcaption>' + t('Dit ga je bouwen') + '</figcaption><ol>' + steps.map(([slug, title, sub], i) => {
     const l = C.lessons.find((x) => x.slug === slug)!, done = !!store.done[slug];
