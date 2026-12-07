@@ -63,6 +63,24 @@ const ICONS: Record<string, string> = {
 };
 export const icon = (name: string): string => '<svg class="icon" viewBox="0 0 40 40" aria-hidden="true">' + (ICONS[name] ?? '') + '</svg>';
 
+/* Kleine lijniconen voor menu's, tabbalk en voettekst. */
+const UI: Record<string, string> = {
+  start: '<path d="M4 11l8-7 8 7v9h-5v-6H9v6H4z"/>',
+  bouwen: '<rect x="3" y="6" width="18" height="12" rx="2"/><path d="M7.5 10h.01M12 10h.01M16.5 10h.01M7.5 14h.01M12 14h.01M16.5 14h.01"/>',
+  leren: '<path d="M3 5h6a3 3 0 0 1 3 3v12a2 2 0 0 0-2-2H3zM21 5h-6a3 3 0 0 0-3 3v12a2 2 0 0 1 2-2h7z"/>',
+  bestellen: '<circle cx="9" cy="20" r="1.4"/><circle cx="18" cy="20" r="1.4"/><path d="M2 3h3l2.5 12h11.5l2-8H6.2"/>',
+  begrippen: '<circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .8-1 1.5v.4M12 17h.01"/>',
+  meer: '<path d="M5.5 12h.01M12 12h.01M18.5 12h.01"/>',
+  versie: '<rect x="7" y="7" width="10" height="10" rx="1.5"/><path d="M10 3v4M14 3v4M10 17v4M14 17v4M3 10h4M3 14h4M17 10h4M17 14h4"/>',
+  nieuw: '<path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8zM18.5 15.5l.8 2.2 2.2.8-2.2.8-.8 2.2-.8-2.2-2.2-.8 2.2-.8z"/>',
+  over: '<circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5h.01"/>',
+  profiel: '<circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/>',
+  voortgang: '<path d="M4 20V10M10 20V4M16 20v-7M2 20h20"/>',
+  beheer: '<circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M4.9 19.1L7 17M17 7l2.1-2.1"/>',
+  test: '<path d="M9 3h6M10 3v6l-5 9a2 2 0 0 0 1.8 3h10.4a2 2 0 0 0 1.8-3l-5-9V3M7.5 15h9"/>',
+};
+export const uiIcon = (name: string): string => '<svg class="ui-ico" viewBox="0 0 24 24" aria-hidden="true">' + (UI[name] ?? '') + '</svg>';
+
 export function partRow(id: string, n: number, withCheck = false): string {
   const p = C.parts[id];
   const name = thumb(id) + '<span><b>' + (n > 1 ? n + ' × ' : '') + p.name + '</b><small>' + p.spec + '</small></span>';
