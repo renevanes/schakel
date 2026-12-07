@@ -1,5 +1,0 @@
-De proefbord-editor staat nu meteen op de pagina, met een knop Groot scherm om hem het hele scherm te laten vullen.
-In een les kies je bij het bouwen tussen echte onderdelen en bouwen op het scherm, en dan staat het proefbord gewoon in de les.
-Aan het eind van een les kun je de schakeling meteen in de les veranderen en uitproberen.
-Op een telefoon staan de onderdelen als strook boven het bord en zie je de stap van de les onder het bord.
-Knoppen hebben nu een icoon, zodat je sneller ziet wat ze doen.
