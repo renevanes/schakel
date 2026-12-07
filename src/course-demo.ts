@@ -91,7 +91,9 @@ export function mountCourseDemo(root: HTMLElement, key: string): void {
     result.textContent = line;
     root.querySelectorAll<HTMLButtonElement>('[aria-pressed]').forEach(button => {
       const id = button.dataset.lab!;
-      button.setAttribute('aria-pressed', String(id === 'a' ? a : id === 'b' ? b : id === 'swap' ? swapped : !!(value & Number(id.slice(3)))));
+      const pressed = id === 'a' ? a : id === 'b' ? b : id === 'swap' ? swapped : !!(value & Number(id.slice(3)));
+      button.setAttribute('aria-pressed', String(pressed));
+      if (key === 'schakelaar' && id === 'a') button.textContent = t('Schakelaar') + ' · ' + (pressed ? t('1 = aan') : t('0 = uit'));
     });
   }
   root.addEventListener('click', event => {

@@ -24,14 +24,37 @@ const light = (x: number,y: number) => '<g transform="translate('+x+' '+y+')"><c
 const switchPlate = (x: number,y: number,on: boolean) => '<g transform="translate('+x+' '+y+')"><rect class="scene-shell" width="31" height="41" rx="6"/><path class="scene-rocker" d="M7 21l17 '+(on?'-10':'10')+'"/><text x="15.5" y="52" text-anchor="middle" class="scene-n">'+Number(on)+'</text></g>';
 const numbers = (n: number,width: number) => n.toString(2).padStart(width,'0');
 const display = (x: number,y: number, w: number, value: string) => '<rect class="scene-screen" x="'+x+'" y="'+y+'" width="'+w+'" height="61" rx="9"/><text class="scene-digits" x="'+(x+w/2)+'" y="'+(y+41)+'" text-anchor="middle">'+value+'</text>';
-const stair = (a: boolean,b: boolean,floor: StairFloor,move: boolean) =>
-  '<path class="scene-wall" d="M42 24h336v170H42z"/><path class="scene-wall-inset" d="M52 34h316v148H52z"/>'+
-  '<path class="stair-beam" d="M199 49 81 193h263L222 49Z"/>'+
-  '<path class="stair-solid" d="M43 191h91v-13h16v-13h16v-13h16v-13h16v-13h16v-13h16v-13h16V87h16V74h16V61h99v132H43Z"/>'+
-  '<path class="stair-edge" d="M43 191h91v-13h16v-13h16v-13h16v-13h16v-13h16v-13h16v-13h16V87h16V74h16V61h99"/>'+
-  '<path class="scene-line" d="M129 137 270 24m-111 89v36m38-63v36m39-66v36"/><path class="scene-line" d="M210 27v18"/>'+light(210,52)+
-  switchPlate(56,121,a)+switchPlate(329,12,b)+
-  '<g class="scene-walker '+floor+(move?' walking':'')+'"><circle cx="0" cy="-35" r="7" class="walker-face"/><path d="M0-26v17m-10-10 10-7 10 5M0-9l-8 9m8-9 10 9" class="walker-body"/></g>';
+const stair = (a: boolean,b: boolean,floor: StairFloor,move: boolean) => {
+  const edge = 'M22 193h110v-14h17v-14h17v-14h17v-14h17v-14h17v-14h17V95h17V81h17V67h130';
+  const risers = Array.from({length:9},(_,i) => '<path d="M'+(132+17*i)+' '+(179-i*14)+'l8 6h13l-8-6z"/>').join('');
+  return '<defs>'+
+    '<linearGradient id="stairs-wall" x2="1" y2="1"><stop stop-color="#213553"/><stop offset="1" stop-color="#4f536b"/></linearGradient>'+
+    '<radialGradient id="stairs-warm" cx=".49" cy=".27" r=".66"><stop stop-color="#ffce88" stop-opacity=".85"/><stop offset=".46" stop-color="#f8a65f" stop-opacity=".48"/><stop offset="1" stop-color="#f5a657" stop-opacity="0"/></radialGradient>'+
+    '<linearGradient id="stairs-oak" x2="1" y2="1"><stop stop-color="#b47960"/><stop offset=".57" stop-color="#885958"/><stop offset="1" stop-color="#52384e"/></linearGradient>'+
+    '<linearGradient id="stairs-floor" x2="0" y2="1"><stop stop-color="#554758"/><stop offset="1" stop-color="#211e34"/></linearGradient>'+
+    '<clipPath id="stairs-room"><rect x="14" y="12" width="392" height="186" rx="13"/></clipPath>'+
+    '<radialGradient id="stairs-shade"><stop stop-color="#fff5c3"/><stop offset="1" stop-color="#f7ad5c"/></radialGradient>'+
+    '</defs><rect x="14" y="12" width="392" height="192" rx="13" fill="#162137" stroke="#647591" stroke-width="2"/>'+
+    '<g clip-path="url(#stairs-room)"><rect x="15" y="13" width="392" height="182" fill="url(#stairs-wall)"/>'+
+    '<path d="M23 27h373v130H23z" fill="#a5a9c7" opacity=".055"/><path d="M15 102h391m-391 67h391" stroke="#798296" opacity=".24"/>'+
+    '<g class="stair-window"><rect x="283" y="16" width="59" height="38" rx="6" fill="#122842" stroke="#8699ac" stroke-width="2"/>'+
+    '<circle cx="327" cy="27" r="6" fill="#e1dec9"/><path d="M287 48l10-8 9 2 7-5 24 11z" fill="#456677"/><path d="M312.5 17v35m-28-18h56" stroke="#8fa3b6"/></g>'+
+    '<g class="stair-picture" transform="translate(129 46) rotate(-5)"><rect width="37" height="34" rx="3" fill="#b78161" stroke="#e8b279"/><rect x="4" y="4" width="29" height="26" fill="#e4bd8e"/><path d="M5 26l9-10 5 5 5-10 8 15z" fill="#668585"/><circle cx="12" cy="11" r="3" fill="#d28969"/></g>'+
+    '<path d="M45 191V108q0-9 9-9h35q9 0 9 9v83z" fill="#263951" stroke="#798598" stroke-width="2"/>'+
+    '<rect x="51" y="106" width="41" height="81" rx="3" fill="#344c60"/><path d="M55 115h33v39H55z" fill="#39576a"/><circle cx="84" cy="162" r="2.9" fill="#e8b383"/>'+
+    '<rect x="14" y="23" width="392" height="173" class="stair-wall-glow" fill="url(#stairs-warm)"/>'+
+    '<path class="stair-beam" d="M192 55 96 198h235L219 55Z"/>'+
+    '<path d="'+edge+'v130H22Z" fill="url(#stairs-oak)"/>'+
+    '<g class="stair-risers">'+risers+'</g><path class="stair-edge" d="'+edge+'"/>'+
+    '<path d="M16 193h390v25H16Z" fill="url(#stairs-floor)"/><path d="M19 203h385m-373 8h346" stroke="#b48d84" opacity=".25"/>'+
+    '<path d="M238 196h88l12 9h-108z" fill="#ba746c" opacity=".66"/><path d="M252 200h61" stroke="#f4ba80" opacity=".67"/>'+
+    '<g class="stair-rail"><path d="M141 133v43m40-76v43m36-70v43m37-72v42m34-43v26"/><path class="stair-handrail" d="M125 142 267 30h8"/></g>'+
+    '<g transform="translate(371 156)"><path d="M11 20Q-2 17 0 3q11 0 13 12 0-17 13-21 4 14-10 22" fill="#7fa598"/><path d="M3 19h23l-4 18H7z" fill="#e5a078"/><path d="M4 23h21" stroke="#f0c4a0"/></g>'+
+    '</g><path d="M205 14v24" stroke="#cbd2e0" stroke-width="2"/>'+
+    '<path class="stair-lamp" d="M189 57l9-18h14l9 18z"/><path d="M188 57h34" stroke="#e1b987" stroke-width="2"/>'+
+    light(205,65)+switchPlate(28,125,a)+switchPlate(355,19,b)+
+    '<g class="scene-walker '+floor+(move?' walking':'')+'"><ellipse cx="0" cy="0" rx="10" ry="3" fill="#121a2a" opacity=".5"/><circle cx="0" cy="-34" r="7" class="walker-face"/><path d="M-7-35q1-10 11-7l3 5q-7-3-14 2" fill="#533a42"/><path d="M0-12l-8 12m8-12 10 12" stroke="#acb6d3" stroke-width="4" fill="none" stroke-linecap="round"/><path d="M0-25v14m-10-10 10-5 9 6" class="walker-body"/><path d="M-2-26h-4v12h5" stroke="#eab77e" stroke-width="3" fill="none" stroke-linecap="round"/></g>';
+};
 const bitsValue = (out: Leds, prefix: string, width: number) =>
   Array.from({length:width},(_,i)=>Number(!!out[prefix+(i+1)])<<i).reduce((a,b)=>a+b,0);
 
@@ -115,9 +138,12 @@ export function lessonScene(L: Lesson, s: State, out: Leds, floor: StairFloor='d
   const kind=sceneKind(L.slug);
   if (!kind) return '';
   const on=sceneActive(kind,s,out);
+  const stairButton = (id: string, label: string, pressed: boolean) =>
+    '<button type="button" class="btn stair-switch" aria-pressed="'+pressed+'" data-in="'+id+'"><span>'+label+
+    '</span><b class="stair-state">'+(pressed?t('1 = aan'):t('0 = uit'))+'</b></button>';
   const stairKeys=kind==='stairs' && interactive ?
-    '<div class="stair-controls"><button type="button" class="btn" aria-pressed="'+!!s.A+'" data-in="A">'+t('Schakelaar beneden')+' <b>'+Number(!!s.A)+'</b></button>'+
-    '<button type="button" class="btn" aria-pressed="'+!!s.B+'" data-in="B">'+t('Schakelaar boven')+' <b>'+Number(!!s.B)+'</b></button>'+
+    '<div class="stair-controls">'+stairButton('A',t('Schakelaar beneden'),!!s.A)+
+    stairButton('B',t('Schakelaar boven'),!!s.B)+
     '<button type="button" class="btn primary" data-scene-walk>'+ (floor==='down'?t('Loop naar boven'):t('Loop naar beneden'))+'</button></div>'+
     '<figcaption><span>'+ (floor==='down'?t('Je staat beneden.'):t('Je staat boven.'))+'</span> <b role="status">'+(on?t('Lamp aan'):t('Lamp uit'))+'</b></figcaption>' : '';
   const reading=sceneReading(L.slug,s,out);

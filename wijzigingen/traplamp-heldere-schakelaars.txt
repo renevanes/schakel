@@ -1,0 +1,1 @@
+De schakelaars tonen 0 = uit of 1 = aan, en de traplamp laat het hele trapgat oplichten.

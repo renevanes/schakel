@@ -1,5 +1,7 @@
 /** Engelse schermteksten. De sleutel is de Nederlandse brontekst uit de code; zie src/i18n.ts. */
 export const ui: Record<string, string> = {
+  '1 = aan': "1 = on",
+  '0 = uit': "0 = off",
   'Uitkomst op de lampjes': "Result shown by the lights",
   "Speel met de traplamp": "Play with the stair light",
   "Met twee schakelaars kun je dezelfde lamp bedienen. Het licht verandert elke keer dat je één schakelaar omzet.": "Two switches control the same light. Flip either one to change the light.",

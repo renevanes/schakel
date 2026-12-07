@@ -4,6 +4,7 @@ import { en } from '../src/content/en';
 import { lessonScene, sceneKeys, sceneReading } from '../src/lesson-scenes';
 import { stepPicture } from '../src/course-pictures';
 import { course } from '../src/content/course';
+import { t } from '../src/i18n';
 
 const get=(slug:string)=>nl.lessons.find(l=>l.slug===slug)!;
 describe('visuele lessen',()=>{
@@ -20,7 +21,10 @@ describe('visuele lessen',()=>{
     for (const A of [false,true]) for(const B of [false,true]){
       const out=l.logic({A,B});
       expect(lessonScene(l,{A,B},out)).toContain(A!==B?'stairs active':'stairs"');
-      expect(lessonScene(l,{A,B},out,'up',true)).toContain('scene-walker up walking');
+      const walk=lessonScene(l,{A,B},out,'up',true);
+      expect(walk).toContain('scene-walker up walking');
+      expect(walk).toContain('stair-wall-glow');
+      expect(walk).toContain('data-in="A"><span>'+t('Schakelaar beneden')+'</span><b class="stair-state">'+(A?t('1 = aan'):t('0 = uit')));
       expect(lessonScene(l,{A,B},out,'up',false,false)).not.toContain('data-in=');
     }
   });
