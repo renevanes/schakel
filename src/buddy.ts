@@ -1,0 +1,188 @@
+/**
+ * Het chatmaatje: een knop rechtsonder die een chatvenster opent. Vragen gaan naar de chatserver uit buddy/,
+ * die Claude laat antwoorden met de kennis van de site. Zonder adres in buddy-config.json blijft het maatje weg.
+ * Het gesprek blijft alleen in dit tabblad staan. Geen nieuwe vensters: dit draait ook in de Android-app.
+ */
+import config from './buddy-config.json';
+import { answerHtml, forServer, newSession, pageSummary, type Turn } from './buddy-core';
+import { lang, t } from './i18n';
+
+const KEY = 'schakel.maatje';
+const OK_KEY = 'schakel.maatje.ok';
+export const buddyUrl = config.url.replace(/\/$/, '');
+
+interface Saved { sessie: string; beurten: Turn[] }
+function load(): Saved {
+  try {
+    const s = JSON.parse(sessionStorage.getItem(KEY) ?? '') as Saved;
+    if (typeof s.sessie === 'string' && Array.isArray(s.beurten)) return s;
+  } catch { /* nieuw gesprek */ }
+  return { sessie: newSession(), beurten: [] };
+}
+
+const ERRORS = (): Record<string, string> => ({
+  'te-snel': t('Je stelt veel vragen achter elkaar. Wacht even en probeer het dan opnieuw.'),
+  vol: t('Het maatje heeft vandaag al heel veel vragen beantwoord. Probeer het morgen weer.'),
+  druk: t('Het maatje is even heel druk. Probeer het over een minuutje opnieuw.'),
+  'niet-ingesteld': t('Het maatje is nog niet klaar voor gebruik.'),
+});
+
+export function mountBuddy(): void {
+  if (!buddyUrl || document.getElementById('buddy')) return;
+  let state = load();
+  let busy = false;
+  const save = () => { try { sessionStorage.setItem(KEY, JSON.stringify(state)); } catch { /* alleen voor dit bezoek */ } };
+
+  const open = document.createElement('button');
+  open.type = 'button';
+  open.className = 'buddy-open';
+  open.setAttribute('aria-expanded', 'false');
+  open.setAttribute('aria-controls', 'buddy');
+  open.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><circle cx="9" cy="10.5" r="1.2" fill="currentColor"/><circle cx="15" cy="10.5" r="1.2" fill="currentColor"/></svg><span></span>';
+  open.querySelector('span')!.textContent = t('Vraag het maatje');
+
+  const panel = document.createElement('section');
+  panel.id = 'buddy';
+  panel.className = 'buddy';
+  panel.hidden = true;
+  panel.setAttribute('role', 'dialog');
+  panel.setAttribute('aria-label', t('Chatmaatje'));
+  panel.innerHTML =
+    '<header><h2></h2><button type="button" class="buddy-new"></button><button type="button" class="buddy-close"></button></header>' +
+    '<div class="buddy-log" aria-live="polite"></div>' +
+    '<form class="buddy-form"><textarea rows="2" maxlength="1000" required></textarea><button class="btn primary" type="submit"></button></form>' +
+    '<p class="buddy-note"></p>';
+  const q = <E extends HTMLElement>(s: string) => panel.querySelector<E>(s)!;
+  q('h2').textContent = t('Chatmaatje');
+  q('.buddy-new').textContent = t('Nieuw gesprek');
+  q('.buddy-close').textContent = t('Sluiten');
+  q('.buddy-close').setAttribute('aria-label', t('Chatmaatje sluiten'));
+  const log = q('.buddy-log'), form = q<HTMLFormElement>('form'), input = q<HTMLTextAreaElement>('textarea'), send = q<HTMLButtonElement>('form button');
+  input.placeholder = t('Typ je vraag…');
+  input.setAttribute('aria-label', t('Je vraag'));
+  send.textContent = t('Stuur');
+  q('.buddy-note').textContent = t('Het maatje is een computer (AI) en kan zich vergissen. Kijk het na in de les.');
+  document.body.append(open, panel);
+  document.body.classList.add('has-buddy');
+
+  const el = (parent: HTMLElement, tag: string, cls: string, text = '') => {
+    const node = document.createElement(tag);
+    node.className = cls;
+    node.textContent = text;
+    parent.append(node);
+    return node;
+  };
+
+  function verdict(turn: Turn, box: HTMLElement) {
+    if (!turn.id) return;
+    const row = el(box, 'div', 'buddy-verdict');
+    if (turn.oordeel !== undefined) { row.textContent = t('Bedankt voor je mening!'); return; }
+    el(row, 'span', '', t('Had je hier iets aan?'));
+    for (const good of [true, false]) {
+      const b = el(row, 'button', 'chip', good ? t('Ja') : t('Nee')) as HTMLButtonElement;
+      b.type = 'button';
+      b.onclick = () => {
+        turn.oordeel = good;
+        save();
+        row.textContent = t('Bedankt voor je mening!');
+        void fetch(buddyUrl + '/oordeel', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ id: turn.id, sessie: state.sessie, goed: good }) }).catch(() => { /* niet erg */ });
+      };
+    }
+  }
+
+  function draw() {
+    log.replaceChildren();
+    if (!localStorageOk()) {
+      const box = el(log, 'div', 'buddy-msg buddy-maatje');
+      el(box, 'p', '', t('Hoi! Ik ben het chatmaatje van Schakel. Je kunt me alles vragen over de lessen, de onderdelen en de site.'));
+      el(box, 'p', '', t('Let op: je vraag gaat via internet naar een AI (Claude). Schrijf nooit je naam, adres, school of andere persoonlijke dingen. We bewaren de vragen zonder naam, om de lessen beter te maken.'));
+      const ok = el(box, 'button', 'btn primary', t('Begrepen')) as HTMLButtonElement;
+      ok.type = 'button';
+      ok.onclick = () => { try { localStorage.setItem(OK_KEY, '1'); } catch { /* dan vraagt hij het volgende keer weer */ } accepted = true; draw(); input.focus(); };
+      form.hidden = true;
+      return;
+    }
+    form.hidden = false;
+    if (!state.beurten.length) {
+      const box = el(log, 'div', 'buddy-msg buddy-maatje');
+      el(box, 'p', '', t('Waar kan ik je mee helpen?'));
+      const chips = el(box, 'div', 'buddy-chips');
+      for (const s of [t('Mijn lampje gaat niet aan'), t('Wat is een stroomrem?'), t('Welke spullen heb ik nodig?'), t('Hoe werkt een poortwachter?')]) {
+        const c = el(chips, 'button', 'chip', s) as HTMLButtonElement;
+        c.type = 'button';
+        c.onclick = () => { void ask(s); };
+      }
+    }
+    for (const turn of state.beurten) {
+      const box = el(log, 'div', 'buddy-msg buddy-' + turn.rol);
+      if (turn.rol === 'kind') box.textContent = turn.tekst;
+      else { const body = el(box, 'div', ''); body.innerHTML = answerHtml(turn.tekst); verdict(turn, box); }
+    }
+    if (busy) el(log, 'div', 'buddy-msg buddy-maatje buddy-busy', t('Even denken…'));
+    log.scrollTop = log.scrollHeight;
+  }
+
+  let accepted = false;
+  const localStorageOk = () => { if (accepted) return true; try { accepted = localStorage.getItem(OK_KEY) === '1'; } catch { /* nog niet */ } return accepted; };
+
+  function say(text: string) {
+    const box = el(log, 'div', 'buddy-msg buddy-maatje buddy-error', text);
+    box.setAttribute('role', 'status');
+    log.scrollTop = log.scrollHeight;
+  }
+
+  async function ask(question: string) {
+    question = question.trim();
+    if (!question || busy) return;
+    if (!navigator.onLine) { say(t('Het maatje werkt alleen met internet. De lessen zelf werken ook zonder.')); return; }
+    state.beurten.push({ rol: 'kind', tekst: question });
+    busy = true;
+    send.disabled = true;
+    input.value = '';
+    save();
+    draw();
+    try {
+      const res = await fetch(buddyUrl + '/chat', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ taal: lang, sessie: state.sessie, pagina: (location.hash || '#start').slice(1), paginatekst: pageSummary(document.getElementById('view')?.innerText ?? ''), beurten: forServer(state.beurten) }),
+      });
+      const data = await res.json().catch(() => ({})) as { id?: string; antwoord?: string; fout?: string };
+      if (!res.ok || !data.antwoord) throw Error(data.fout ?? 'fout');
+      state.beurten.push({ rol: 'maatje', tekst: data.antwoord, id: data.id });
+      save();
+      busy = false;
+      draw();
+    } catch (error) {
+      /* De vraag gaat terug in het invulvak, zodat je hem opnieuw kunt sturen. */
+      const last = state.beurten.pop();
+      if (last) input.value = last.tekst;
+      save();
+      busy = false;
+      draw();
+      const code = error instanceof Error ? error.message : '';
+      say(ERRORS()[code] ?? t('Het maatje kon nu geen antwoord geven. Controleer je internet en probeer het opnieuw.'));
+    } finally {
+      busy = false;
+      send.disabled = false;
+    }
+  }
+
+  function toggle(to: boolean) {
+    panel.hidden = !to;
+    open.hidden = to;
+    open.setAttribute('aria-expanded', String(to));
+    if (to) { draw(); (form.hidden ? q<HTMLButtonElement>('.buddy-log .btn') : input)?.focus(); } else open.focus();
+  }
+  open.onclick = () => toggle(true);
+  q('.buddy-close').onclick = () => toggle(false);
+  q('.buddy-new').onclick = () => { state = { sessie: newSession(), beurten: [] }; save(); draw(); input.focus(); };
+  panel.addEventListener('keydown', (e) => { if (e.key === 'Escape') toggle(false); });
+  form.onsubmit = (e) => { e.preventDefault(); void ask(input.value); };
+  input.addEventListener('keydown', (e) => { if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); void ask(input.value); } });
+  /* Een link in een antwoord opent de pagina; op een smal scherm gaat het venster dan dicht. */
+  log.addEventListener('click', (e) => {
+    const a = (e.target as HTMLElement).closest('a');
+    if (a && window.matchMedia('(max-width: 700px)').matches) toggle(false);
+  });
+}

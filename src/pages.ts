@@ -179,7 +179,7 @@ export function renderMore(): void {
     item('#voortgang', t('Mijn voortgang'), t('Wat je gedaan hebt, en meenemen naar een ander toestel')) +
     item('#nieuw', t('Wat is er nieuw'), t('Versie ') + VERSION + t(' en alle eerdere wijzigingen')) +
     item('#over', t('Over Schakel'), t('Voor wie het is, hoe lessen gecontroleerd worden en wat er met je gegevens gebeurt')) +
-    item('#admin', t('Beheer'), t('Publicaties en lescontrole')) +
+    item('#admin', t('Beheer'), t('Publicaties, lescontrole en chatanalyse')) +
     item('#bouwtest', t('Bouwtest voor testers'), t('Bouw een les echt na en noteer wat er gebeurt')) +
     '</ul></section>' +
     '<section class="card stack"><h2>' + t('Schakel op je telefoon') + '</h2><p>' + t('Zet Schakel op je beginscherm. Dan opent het als een app en werken de lessen ook zonder internet.') + '</p>' +

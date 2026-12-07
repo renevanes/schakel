@@ -22,3 +22,5 @@ jobs:
       - run: npm ci
       - run: npm test
       - run: npm run build
+      - name: Chatserver nakijken
+        run: npm ci --prefix buddy && npm run typecheck --prefix buddy

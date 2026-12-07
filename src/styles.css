@@ -546,6 +546,53 @@ p.q { font: 600 18px var(--display); margin: 0; }
 .sheet [hidden] { display: none; }
 .word.auto { font: inherit; }
 
+/* Het chatmaatje: een knop rechtsonder, boven het menu, en een venster dat op een telefoon het scherm vult. */
+.buddy-open { position: fixed; right: 14px; bottom: calc(80px + env(safe-area-inset-bottom, 0px)); z-index: 6; display: inline-flex; align-items: center; gap: 8px; min-height: 52px; padding: 10px 16px; border-radius: 99px; border: 0; background: var(--brand); color: var(--brand-ink); font: 700 16px var(--body); box-shadow: 0 4px 14px rgba(0, 0, 0, 0.22); cursor: pointer; }
+.buddy-open svg { width: 24px; height: 24px; }
+.buddy { position: fixed; z-index: 9; right: 14px; bottom: calc(80px + env(safe-area-inset-bottom, 0px)); width: min(420px, calc(100vw - 28px)); height: min(620px, calc(100vh - 110px)); background: var(--surface); color: var(--ink); border: 1px solid var(--line); border-radius: 18px; box-shadow: 0 10px 30px rgba(0, 0, 0, 0.25); display: flex; flex-direction: column; overflow: hidden; }
+.buddy[hidden] { display: none; }
+.buddy header { display: flex; align-items: center; gap: 8px; padding: 10px 12px; border-bottom: 1px solid var(--line); }
+.buddy h2 { margin: 0 auto 0 0; font: 800 19px var(--display); }
+.buddy header button { min-height: 40px; border-radius: 10px; border: 1px solid var(--line); background: var(--surface); color: var(--ink); font: 700 14px var(--body); padding: 6px 10px; }
+.buddy-log { flex: 1; overflow-y: auto; padding: 12px; display: flex; flex-direction: column; gap: 10px; }
+.buddy-msg { max-width: 88%; padding: 10px 12px; border-radius: 14px; line-height: 1.45; overflow-wrap: anywhere; }
+.buddy-msg p { margin: 0 0 6px; }
+.buddy-msg p:last-child { margin-bottom: 0; }
+.buddy-msg ul { margin: 4px 0; padding-left: 20px; }
+.buddy-kind { align-self: flex-end; background: var(--brand); color: var(--brand-ink); white-space: pre-wrap; }
+.buddy-maatje { align-self: flex-start; background: var(--bg); }
+.buddy-maatje a { color: var(--brand); font-weight: 700; }
+.buddy-maatje .btn { margin-top: 8px; width: 100%; }
+.buddy-error { border: 1px solid var(--hl); background: var(--hl-soft); }
+.buddy-busy { color: var(--muted); font-style: italic; }
+.buddy-chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+.buddy-verdict { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin-top: 8px; font-size: 14px; color: var(--muted); }
+.buddy-verdict .chip { min-height: 36px; padding: 4px 12px; }
+.buddy-form { display: flex; gap: 8px; padding: 10px 12px 4px; border-top: 1px solid var(--line); }
+.buddy-form[hidden] { display: none; }
+.buddy-form textarea { flex: 1; resize: none; min-height: 50px; border-radius: 12px; border: 1px solid var(--line); background: var(--bg); color: var(--ink); font: inherit; padding: 8px 10px; }
+.buddy-form .btn { flex: 0 0 auto; }
+.buddy-note { margin: 0; padding: 2px 12px 10px; font-size: 13px; color: var(--muted); }
+@media (max-width: 700px) {
+  .buddy { inset: 0; width: auto; height: auto; border-radius: 0; border: 0; }
+  .buddy-open span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+  .buddy-open { padding: 10px 14px; }
+}
+@media print { .buddy, .buddy-open { display: none; } }
+
+/* Chatanalyse in Beheer. */
+.stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(120px, 1fr)); gap: 8px; }
+.stats div { border: 1px solid var(--line); border-radius: 12px; padding: 10px; }
+.stats b { display: block; font: 800 24px var(--display); }
+.stats span { color: var(--muted); font-size: 14px; }
+.chat-table { width: 100%; border-collapse: collapse; font-size: 15px; }
+.chat-table th, .chat-table td { text-align: left; padding: 6px 4px; border-bottom: 1px solid var(--line); }
+.chat-table td:not(:first-child), .chat-table th:not(:first-child) { text-align: right; }
+.proposal { border-left: 4px solid var(--line); padding-left: 10px; }
+.proposal.hoog { border-left-color: var(--plus); }
+.proposal.middel { border-left-color: var(--hl); }
+body.has-buddy { padding-bottom: 144px; }
+.field { display: grid; gap: 6px; }
 /* Proefbord: kiezen, slepen, fouten en uitleg */
 #pb-tools .chip { touch-action: none; min-height: 38px; padding: 5px 11px; font-size: 14px; }
 .pb-stage { height: min(62vh, 560px); }

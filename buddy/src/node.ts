@@ -1,0 +1,53 @@
+/**
+ * Aansluiting op een gewone Node-server (vanaf Node 22.13), bijvoorbeeld op een VPS, in Docker of bij een andere host.
+ * De database is een SQLite-bestand via node:sqlite. Instellingen komen uit omgevingsvariabelen. Zie LEESMIJ.md.
+ *
+ *   ANTHROPIC_API_KEY=… BEHEER_SLEUTEL=… npm start
+ */
+import { createServer as http } from 'node:http';
+import { readFileSync } from 'node:fs';
+import { fileURLToPath } from 'node:url';
+import { DatabaseSync, type SQLInputValue } from 'node:sqlite';
+import { configFrom, createServer, type Db } from './server.ts';
+
+const file = new DatabaseSync(process.env.DATABASE ?? 'maatje.sqlite');
+file.exec(readFileSync(fileURLToPath(import.meta.resolve('../migrations/0001_chats.sql')), 'utf8'));
+
+const db: Db = {
+  async run(sql, params = []) { file.prepare(sql).run(...(params as SQLInputValue[])); },
+  async all<T>(sql: string, params: (string | number | null)[] = []) { return file.prepare(sql).all(...(params as SQLInputValue[])) as T[]; },
+};
+
+const server = createServer({ db, config: configFrom(process.env) });
+/** Achter een proxy (zoals nginx) staat het echte adres in X-Forwarded-For. Zet dan VERTROUW_PROXY=ja. */
+const behindProxy = process.env.VERTROUW_PROXY === 'ja';
+
+http(async (req, res) => {
+  try {
+    const chunks: Buffer[] = [];
+    let size = 0;
+    for await (const chunk of req) {
+      size += (chunk as Buffer).length;
+      if (size > 64_000) { res.writeHead(413).end(); return; }
+      chunks.push(chunk as Buffer);
+    }
+    const headers = new Headers();
+    for (const [k, v] of Object.entries(req.headers)) if (typeof v === 'string') headers.set(k, v); else if (v) headers.set(k, v.join(', '));
+    const request = new Request('http://' + (req.headers.host ?? 'localhost') + req.url, {
+      method: req.method, headers, body: ['GET', 'HEAD'].includes(req.method ?? 'GET') ? undefined : Buffer.concat(chunks),
+    });
+    const forwarded = behindProxy ? String(req.headers['x-forwarded-for'] ?? '').split(',')[0].trim() : '';
+    const response = await server.fetch(request, forwarded || req.socket.remoteAddress || 'onbekend');
+    res.writeHead(response.status, Object.fromEntries(response.headers));
+    res.end(Buffer.from(await response.arrayBuffer()));
+  } catch (error) {
+    console.error(error);
+    if (!res.headersSent) res.writeHead(500);
+    res.end();
+  }
+}).listen(Number(process.env.PORT ?? 8787), () => console.log('Chatmaatje luistert op poort ' + (process.env.PORT ?? 8787)));
+
+/* Eén keer per dag oude chats opruimen. */
+const tidy = () => server.cleanup().catch(console.error);
+void tidy();
+setInterval(tidy, 86_400_000).unref();

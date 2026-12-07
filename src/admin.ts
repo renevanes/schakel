@@ -2,6 +2,7 @@ import { allowed, readReview, writeReview, type ReviewState } from './admin-data
 import { configured, currentUser } from './google-account';
 import { C, view, lessonGuide, VERSION } from './shared';
 import { t } from './i18n';
+import { buddyCard } from './admin-buddy';
 
 export function renderAdmin(): void {
   const root = document.createElement('section');
@@ -31,6 +32,7 @@ export function renderAdmin(): void {
   add(site,'p',t('Open het project op GitHub om lessen te bewerken of een publicatie te beheren. Wijzigingen publiceren vereist schrijfrechten in het project.'));
   link(site,t('Lesbestanden op GitHub'),repo + '/tree/main/src/content');
   link(site,t('Publicaties op GitHub'),repo + '/actions/workflows/publiceren.yml');
+  buddyCard(add, card);
   const panel = card(t('Lescontrole'));
   const msg = add(panel,'p');
   msg.setAttribute('role','status');
