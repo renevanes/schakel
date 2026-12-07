@@ -790,3 +790,9 @@ kbd { font: 600 13px var(--mono); padding: 1px 6px; border: 1px solid var(--line
 @keyframes pb-glow { 50% { box-shadow: 0 0 0 8px color-mix(in srgb, var(--ok) 15%, transparent); } }
 @media (prefers-reduced-motion: reduce) { .btn.glow { animation: none; } }
 .pb-mini:not(.pb-full):not(.pb-testing) .pb-inputs { display: none; }
+/* Voorraad en blokkeren in de les: hoeveel er nog over zijn, en wat nu niet mag. */
+.pb-tile.off { opacity: .4; cursor: not-allowed; filter: grayscale(1); }
+.pb-tile small { font: 600 10px var(--body); color: var(--muted); line-height: 1.2; }
+.pb-left-n { position: absolute; top: -7px; left: -4px; background: var(--surface); color: var(--ink); border: 1px solid var(--line); font: 700 10px var(--body); padding: 0 6px; border-radius: 99px; }
+.pb-free { justify-content: center; border-style: dashed; color: var(--brand); }
+.pb-free .ic { width: 28px; height: 28px; margin: 6px 0 2px; }

@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { BTN, CHIP, LED, NPN, R, W, allParts, terminals } from '../src/core';
 import { nl } from '../src/content/nl';
 import { t } from '../src/i18n';
-import { BASE, buildProgress, compareLesson, diagnose, explain, flipPart, moveEnd, movePart, offBy, onProefbord, pinned, placeProblem, proefbordCircuit, rotatePart } from '../src/proefbord-core';
+import { BASE, buildProgress, layered, powered, stock, toolKey, compareLesson, diagnose, explain, flipPart, moveEnd, movePart, offBy, onProefbord, pinned, placeProblem, proefbordCircuit, rotatePart } from '../src/proefbord-core';
 
 const keys = (p: Parameters<typeof terminals>[0]) => terminals(p).map((h) => h.key);
 const lamp = [R('L+:5', 'a5', 220), LED('c5', 'c8', 'red', 'D1'), W('a8', 'L-:8')];
@@ -87,5 +87,37 @@ describe('een les op het proefbord', () => {
   });
   it('houdt de vaste voeding op het vrije bord', () => {
     expect(proefbordCircuit([]).steps[0].add).toEqual(BASE);
+  });
+});
+
+describe('het proefbord: gelaagd nakijken in de lessen', () => {
+  it('meldt tijdens het bouwen geen fout die bij een latere stap hoort, en de hele les komt er goed door', () => {
+    for (const L of nl.lessons.filter(onProefbord)) {
+      const power = allParts(L).filter((p) => p.t === 'power');
+      for (let k = 0; k < L.steps.length; k++) {
+        const done = k === L.steps.length - 1, now = done ? k : k + 1;
+        const list = [...power, ...L.steps.slice(0, k + 1).flatMap((s) => s.add).filter((p) => p.t !== 'power').map(pinned)];
+        const { problems } = diagnose({ ...L, steps: [{ add: list }] });
+        const shown = layered(problems, L.steps, now, done).filter((p) => p.level !== 'tip');
+        expect(shown.map((p) => p.what), L.slug + ' na stap ' + (k + 1)).toEqual([]);
+        if (!done && k + 1 < L.steps.findIndex((s) => s.add.some((p) => p.t === 'power'))) expect(powered(L.steps, now, false), L.slug).toBe(false);
+      }
+    }
+  });
+  it('zet stroom en werking pas aan bij de stap met de voeding, en een kortsluiting altijd', () => {
+    const L = nl.lessons.find((l) => l.slug === 'je-eerste-lampje')!;
+    expect(powered(L.steps, 0, false)).toBe(false);
+    expect(powered(L.steps, 3, false)).toBe(true);
+    const short = diagnose(proefbordCircuit([W('L+:5', 'L-:5')])).problems;
+    expect(layered(short, L.steps, 0, false).map((p) => p.kind)).toEqual(['kort']);
+    const noBrake = diagnose(proefbordCircuit([LED('a5', 'a6', 'red', 'D1'), W('L+:5', 'b5'), W('b6', 'L-:6')])).problems;
+    expect(noBrake.some((p) => p.kind === 'rem')).toBe(true);
+    expect(layered(noBrake, L.steps, 0, false).some((p) => p.kind === 'rem')).toBe(false);
+    expect(layered(noBrake, [{ add: [], check: { add: ['rem'] } }], 0, false).some((p) => p.kind === 'rem')).toBe(true);
+  });
+  it('telt de onderdelen die de les klaarlegt', () => {
+    const L = nl.lessons.find((l) => l.slug === 'de-seinlamp')!, s = stock(allParts(L));
+    expect(Object.fromEntries(s)).toEqual({ wire: 1, btn: 1, 'res:220': 1, led: 1 });
+    expect(toolKey(R('a1', 'a5', 1000))).toBe('res:1000');
   });
 });

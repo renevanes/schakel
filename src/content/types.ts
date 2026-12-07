@@ -18,7 +18,9 @@ export interface Input { id: string; label: string; kind: 'press' | 'bit' | 'clo
  * why: waarom je deze stap doet. without: wat er gebeurt als je hem weglaat.
  * kept: de stap neemt het bouwwerk van de vorige les over; je pakt er geen nieuwe onderdelen voor.
  */
-export interface Step { text: string; add: Part[]; why: string; without: string; kept?: boolean }
+/** Uitzondering op het gelaagd nakijken: add zet een controle bij deze stap al aan, skip zet er een uit. Zie ProblemKind in proefbord-core. */
+export interface StepCheck { add?: string[]; skip?: string[] }
+export interface Step { text: string; add: Part[]; why: string; without: string; kept?: boolean; check?: StepCheck }
 
 export interface Lesson extends Circuit {
   id: number;
