@@ -1,0 +1,1 @@
+Bouw en test het nachtlampje op het scherm met een eenvoudig model voor licht en donker.

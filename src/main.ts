@@ -1,5 +1,6 @@
+import { kindTag, workModes, type LessonKind } from './lesson-kind';
 import { renderCourse } from './course';
-import { parseCourseHash, parseLessonHash } from './course-route';
+import { parseLessonHash } from './course-route';
 import { renderField } from './field';
 import { projects } from './project-routes';
 import { renderProjects } from './projects';
@@ -32,7 +33,7 @@ import { videos } from './content/videos';
 import { renderModule, renderTheory } from './theory';
 import { renderGame } from './games';
 import { renderExercises } from './exercises';
-import { leaveProefbord, onProefbord, renderProefbord, VARIANTS } from './proefbord';
+import { leaveProefbord, onProefbord, renderProefbord, VARIANTS, type BoardSession } from './proefbord';
 import { boardExplorer, computerSim, renderAbout, renderHome, renderLearn, renderMore, renderNews, renderOrder, renderProgress } from './pages';
 import { digitSvg, metaBadges, ioFigure, loopFigure, partStrip, predictFigure, readAloud, screenHero, storyFigure } from './visuals';
 import { lessonGuide, $, C, LED_CSS, VERSION, install, uiIcon, lessonById, linkTerms, partRow, rich, save, store, view } from './shared';
@@ -44,6 +45,7 @@ import { icon, watchIcons } from './icons';
 const PROEF_TITLES = (): Record<number, string> => ({ 4: t('Slot met drie knoppen'), 5: t('Deurbel met twee knoppen'), 6: t('Alarm met drie ramen'), 7: t('Traplamp met drie knoppen'), 8: t('Twee lampjes, één knop'), 9: t('Alleen A, niet B') });
 
 type Phase = 'doel' | 'probeer' | 'voorspel' | 'bouw' | 'test' | 'snap' | 'verder';
+const PHASE_KIND: Record<Phase, LessonKind> = { doel: 'doel', probeer: 'probeer', voorspel: 'vraag', bouw: 'bouw', test: 'test', snap: 'uitleg', verder: 'extra' };
 const PHASE_NAME: Record<Phase, string> = { doel: t('Doel'), probeer: t('Probeer'), voorspel: t('Voorspel'), bouw: t('Bouw'), test: t('Test'), snap: t('Snap'), verder: t('Verder') };
 
 /* ================= Les ================= */
@@ -100,7 +102,7 @@ function lampSum(L: Lesson, k: string, out: Leds): number {
   return allParts(L).reduce((s, p) => s + (p.t === 'led' && numberOf(L, p.id) === k && out[p.id] ? 1 << (+p.id.slice(1) - 1) : 0), 0);
 }
 
-function renderLesson(id: number, returnTo?: string): void {
+function renderLesson(id: number, returnTo?: string, work?: 'real' | 'digital'): void {
   const found = lessonById(id);
   if (!found) return renderLearn();
   const L: Lesson = found;
@@ -117,8 +119,11 @@ function renderLesson(id: number, returnTo?: string): void {
     scenePanel(out) + '<div class="card stack">' + controls(L,st,out) + '</div>';
   let buildReward = "", lessonReward = "";
   let ph = 0, step = 0, st: State = {}, predicted: number | null = null, helpAt = -1, helpFix = false;
-  /** screen: bouw of bewerk als het proefbord klein in de les staat. */
-  let screen: '' | 'bouw' | 'bewerk' = '', pbHost: HTMLElement | null = null, pbOn = '';
+  const editable = onProefbord(L), checks = new Map<number, Set<number>>(), testSeen = new Set<string>();
+  let digital = work === 'digital' || (!work && !built), onlineMode: 'bouw' | 'speel' = 'bouw', editExtra = false, pbHost: HTMLElement | null = null, pbOn = '', session: BoardSession | undefined;
+  if (work) ph = phases.indexOf(built ? 'bouw' : 'probeer');
+  let conceptualDemo: HTMLElement | null = null;
+  const working = () => built ? phases[ph] === 'bouw' || phases[ph] === 'test' : phases[ph] === 'probeer';
   /* De lampjes volgen uit de stand van nu en, bij schakelingen met geheugen, uit die van vlak daarvoor. */
   let leds: Leds = L.logic(st, {}, st);
   const setState = (to: State) => { leds = L.logic(to, leds, st); st = to; };
@@ -127,6 +132,7 @@ function renderLesson(id: number, returnTo?: string): void {
     '<div class="lesbar"><a class="back" href="#leren">' + t('← Alle lessen') + '</a>' + ('speechSynthesis' in window ? '<button class="speak" type="button" data-speak aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9z" fill="currentColor"/><path d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"/></svg>' + t('Lees voor') + '</button>' : '') + '<span id="phase-label"></span></div>' +
     (returnTo ? '<div class="row"><a class="btn" href="#' + returnTo + '">' + t('Terug naar je hoofdstuk') + '</a></div>' : '') +
     '<div class="bar" aria-hidden="true"><i id="phase-bar"></i></div>' +
+    '<div id="lesson-modes" class="stack"></div>' +
     (built ? '<div class="stage" id="stage" hidden><div class="views"><button type="button" data-view="top">' + t('Van boven') + '</button><button type="button" data-view="all">' + t('Hele bord') + '</button></div><span class="hint">' + t('Sleep om te draaien') + '</span></div>' : '') +
     '<section id="card" class="stack"></section>';
   const card = $('#card');
@@ -148,6 +154,16 @@ function renderLesson(id: number, returnTo?: string): void {
           '<p class="note"><a href="#oefenen-' + L.id + '">' + t('Oefen deze les in drie vragen') + '</a></p>';
       }
       case 'probeer':
+        if (!built && !digital) {
+          const physical: Record<string, string> = {
+            board: t('Pak je losse prikbord zonder voeding. Zoek rij 5 en wijs a5, c5 en f5 aan. Voorspel welke twee gaatjes verbonden zijn. Wissel naar Op het scherm en tik op a5 om te controleren.'),
+            bits: t('Leg vijf muntjes of lampkaarten naast elkaar: 16, 8, 4, 2 en 1. Kop is aan, munt is uit. Maak 13, draai één munt om en lees het nieuwe getal. Controleer het daarna op het scherm.'),
+            computer: t('Deze simulatie heeft geen identiek bouwbord. In Eerste programma kun je wél met echte onderdelen vier opdrachten laten uitvoeren. Doorloop ze en vergelijk het werkgetal met de toonrij.'),
+          };
+          const real = C.lessons.find(l => l.slug === 'eerste-programma');
+          return '<h2>' + t('Doe het naast je scherm') + '</h2><p>' + (physical[L.play ?? ''] ?? L.tryText) +
+            '</p>' + (L.play === 'computer' && real ? '<a class="btn" href="#les-' + real.id + '?werk=real">' + real.title + '</a>' : '') + nav(t('Verder'));
+        }
         return '<h2>' + t('Probeer het eerst') + '</h2>' + (scene ?
           sceneControls(out) + '<p>' + rich(sceneText) + '</p><button class="link scene-board-link" type="button" aria-expanded="' + sceneBoard +
           '" aria-controls="stage" data-scene-board>' + (sceneBoard ? t('Verberg het prikbord') : t('Bekijk ook het prikbord')) + '</button>' :
@@ -159,21 +175,18 @@ function renderLesson(id: number, returnTo?: string): void {
       }
       case 'bouw': {
         const s = L.steps[step];
-        const onScreen = screen === 'bouw';
-        const choose = !tour && onProefbord(L) && (step === 0 || onScreen) ? '<div class="card stack pb-choose"><p><b>' + t('Hoe bouw je deze les?') + '</b></p><div class="pb-seg" role="group" aria-label="' + t('Hoe bouw je deze les?') + '"><button type="button" data-screen="" aria-pressed="' + !onScreen + '">' + icon('wrench') + '<span><b>' + t('Met echte onderdelen') + '</b><small>' + t('Volg de stappen op je eigen bord') + '</small></span></button><button type="button" data-screen="bouw" aria-pressed="' + onScreen + '">' + icon('cube') + '<span><b>' + t('Op het scherm') + '</b><small>' + t('Schakel kijkt elke stap na') + '</small></span></button></div></div>' : '';
-        if (onScreen) return choose + '<div id="pb-slot"></div><p class="note">' + t('Sleep de onderdelen naar het bord. Doorzichtig zie je waar ze moeten. Klaar? Probeer de knoppen en ga dan verder.') + '</p>' +
-          '<div class="row"><button class="btn" type="button" data-go="-1">' + t('Terug') + '</button><button class="btn primary" type="button" data-go="1" id="pb-ready">' + t('Klaar met bouwen') + '</button></div>';
-        return choose +
-          (step === 0 && !tour ? '<details class="card plan"><summary>' + t('Leg dit klaar') + '</summary>' + partNames + '</details>' : '') +
+        const onScreen = digital && editable;
+        return '<div class="build-step-content stack">' +
+          (step === 0 && !tour && !onScreen ? '<details class="card plan"><summary>' + t('Leg dit klaar') + '</summary>' + partNames + '</details>' : '') +
           '<div class="card step"><div class="count"><span>' + (tour ? t('Onderdeel ') : t('Stap ')) + (step + 1) + t(' van ') + L.steps.length + '</span><span class="dots">' + L.steps.map((_, i) => '<i class="' + (i <= step ? 'on' : '') + '"></i>').join('') + '</span></div>' +
-          (tour || s.kept ? '' : partStrip(s.add)) + (tour ? '<p>' + rich(s.text) + '</p>' : todo(s.text)) +
-          (tour ? figure(s.add[0]?.t, s.add[0]?.t === 'chip' ? s.add[0].type : undefined) + '<p class="why"><b>' + t('Waar is het voor?') + '</b> ' + s.why + '</p><p class="why"><b>' + t('Goed om te weten:') + '</b> ' + s.without + '</p>'
-            : '<p class="why"><b>' + t('Waarom?') + '</b> ' + s.why + '</p><details class="more"><summary>' + t('En als je dit weglaat?') + '</summary><p>' + s.without + '</p></details>') +
-          '<div class="row" style="margin-top:12px"><button class="btn" type="button" data-step="-1">' + (step === 0 ? t('Terug') : t('Vorige')) + '</button><button class="btn primary" type="button" data-step="1">' + (step === last ? (tour ? t('Verder') : t('Klaar met bouwen')) : tour ? t('Volgende') : t('Volgende stap')) + '</button></div></div>' +
-          (tour ? '' : '<p class="note">' + t('Nog geen onderdelen? Kijk gerust mee. Bij ') + '<a href="#bestellen">' + t('Bestellen') + '</a>' + t(' stel je je lijst samen.') + '</p>');
+          (tour || s.kept || onScreen ? '' : partStrip(s.add)) + (tour || onScreen ? '<p>' + rich(s.text) + '</p>' : todo(s.text)) +
+          (tour ? (digital ? '' : '<p class="note">' + t('Pak dit onderdeel en vergelijk het met de afbeelding.') + '</p>') + figure(s.add[0]?.t, s.add[0]?.t === 'chip' ? s.add[0].type : undefined) + '<p class="why"><b>' + t('Waar is het voor?') + '</b> ' + s.why + '</p><p class="why"><b>' + t('Goed om te weten:') + '</b> ' + s.without + '</p>'
+            : onScreen ? '<details class="more"><summary>' + t('Waarom?') + '</summary><p>' + s.why + '</p><p>' + s.without + '</p></details>' : '<p class="why"><b>' + t('Waarom?') + '</b> ' + s.why + '</p><details class="more"><summary>' + t('En als je dit weglaat?') + '</summary><p>' + s.without + '</p></details>') +
+          '</div></div><div class="row"><button class="btn" type="button" data-step="-1">' + (step === 0 ? t('Terug') : t('Vorige')) + '</button><button class="btn primary" type="button" data-step="1">' + (step === last ? (tour ? t('Verder') : t('Klaar met bouwen')) : tour ? t('Volgende') : t('Volgende stap')) + '</button></div>' +
+          (onScreen ? '<div id="pb-slot"></div>' : '') + (tour || onScreen ? '' : '<p class="note">' + t('Nog geen onderdelen? Kijk gerust mee. Bij ') + '<a href="#bestellen">' + t('Bestellen') + '</a>' + t(' stel je je lijst samen.') + '</p>');
       }
       case 'test':
-        if (screen === 'bouw') return '<h2>' + t('Werkt het?') + '</h2><p>' + t('Druk de knoppen op het proefbord in. Schakel vinkt elke stand af die werkt zoals de les zegt, en legt uit waar het anders gaat.') + '</p><div id="pb-slot"></div>' +
+        if (digital && editable) return '<h2>' + t('Werkt het?') + '</h2><p>' + t('Bedien je proefbord en kijk wat er gebeurt. Onder het bord zie je welke controle Schakel uitvoert.') + '</p><div id="pb-slot"></div>' +
           '<div class="row"><button class="btn" type="button" data-go="-1">' + t('Terug naar het bouwen') + '</button><button class="btn primary" type="button" data-test="yes" id="pb-ready" disabled>' + t('Ja, het werkt') + '</button></div><p class="note"><button class="link" type="button" data-go="1">' + t('Sla de test over') + '</button></p>';
         if (helpAt < 0) return '<h2>' + t('Werkt het bij jou?') + '</h2><p>' + t('Probeer het op je eigen bord. Hier zie je wat er hoort te gebeuren.') + '</p>' + (scene ? sceneControls(out) : '<div class="card stack">' + controls(L, st, out) + '</div>') +
           '<div class="row"><button class="btn" type="button" data-test="no">' + t('Nee, nog niet') + '</button><button class="btn primary" type="button" data-test="yes">' + t('Ja, het werkt') + '</button></div><p class="note"><button class="link" type="button" data-go="1">' + t('Ik kijk alleen mee') + '</button></p>';
@@ -196,7 +209,7 @@ function renderLesson(id: number, returnTo?: string): void {
           (inChapter.every((l) => store.done[l.slug]) ? '<div class="card stack safe"><h3>' + t('Hoofdstuk ') + chapter.title + t(' is klaar') + '</h3><p>' + t('Je hebt alle ') + inChapter.length + t(' lessen van dit hoofdstuk gedaan. Bij ') + '<a href="#voortgang">' + t('Mijn voortgang') + '</a>' + t(' zie je wat je al kunt.') + '</p></div>' : '') +
           '<a class="btn" href="#oefenen-' + L.id + '">' + t('Oefen deze les in drie vragen') + '</a>' +
           (onProefbord(L) ? '<div class="card stack"><h3>' + t('Wat als je iets verandert?') + '</h3><p class="note">' + t('Open deze schakeling op het proefbord. Verschuif een draadje, draai een lampje om of haal een stroomrem weg. Schakel laat zien wat er dan gebeurt en waarom.') + '</p>' +
-            (screen === 'bewerk' ? '<div id="pb-slot"></div><div class="row"><button class="btn" type="button" data-screen="">' + icon('x') + t('Sluit het proefbord') + '</button></div>' : '<div class="row"><button class="btn primary" type="button" data-screen="bewerk">' + icon('pencil') + t('Probeer het hier') + '</button></div>') + '</div>' : '') +
+            (editExtra ? '<div id="pb-slot"></div><div class="row"><button class="btn" type="button" data-screen="">' + icon('x') + t('Sluit het proefbord') + '</button></div>' : '<div class="row"><button class="btn primary" type="button" data-screen="bewerk">' + icon('pencil') + t('Probeer het hier') + '</button></div>') + '</div>' : '') +
           (VARIANTS[L.slug] ? '<div class="card stack"><h3>' + t('Nog een keer, maar anders') + '</h3><p class="note">' + t('Bouw een variant op het proefbord. Schakel kijkt na of hij werkt.') + '</p><div class="row">' + VARIANTS[L.slug].map((n) => '<a class="btn" href="#proefbord-' + n + '">' + PROEF_TITLES()[n] + '</a>').join('') + '</div></div>' : '') +
           '<div class="card stack"><h3>' + t('Uitdaging') + '</h3><p>' + L.challenge + '</p>' + (L.slug === 'de-rekenmachine' ? '<details><summary>' + t('Controleer je antwoord') + '</summary><p>' + t('15 + 15 = 30. De lampjes 16, 8, 4 en 2 branden. Het lampje van 1 is uit. Met alle vijf aan zou je 31 lezen.') + '</p></details>' : '') + '</div>' +
           '<details class="card fold"><summary>' + t('Hoe werkt dit echt?') + '</summary>' + lvl(1) + '</details>' +
@@ -215,40 +228,68 @@ function renderLesson(id: number, returnTo?: string): void {
     const out: Leds = built && live ? leds : {};
     $('#phase-label').textContent = (ph + 1) + t(' van ') + phases.length + ' · ' + (tour && phase === 'bouw' ? t('Bekijk') : PHASE_NAME[phase]);
     $('#phase-bar').style.width = ((ph + 1) / phases.length) * 100 + '%';
-    if (pbHost && card.contains(pbHost)) pbHost.remove();
-    card.innerHTML = linkTerms(body(phase, out));
-    /* Het proefbord in de les blijft bestaan als de kaart opnieuw getekend wordt: hij verhuist naar zijn plekje. */
+    const modesRoot = $('#lesson-modes');
+    if (working() && !modesRoot.children.length) {
+      modesRoot.innerHTML = workModes(digital) + '<p class="note">' + (editable ? t('Je blijft bij dezelfde stap. Schakel neemt je echte bedrading niet over.') : t('Wissel wanneer je wilt. Je blijft bij dezelfde stap.')) + '</p>';
+    } else if (!working() && modesRoot.children.length) modesRoot.innerHTML = '';
+    modesRoot.querySelectorAll<HTMLButtonElement>('[data-work]').forEach(button => button.setAttribute('aria-pressed', String((button.dataset.work === 'digital') === digital)));
+    const detached = pbHost && card.contains(pbHost);
+    if (detached) pbHost!.remove();
+    card.innerHTML = kindTag(PHASE_KIND[phase]) + linkTerms(body(phase, out));
+    if (phase === 'bouw' && !digital) {
+      card.querySelectorAll<HTMLInputElement>('.todo input').forEach((input, n) => {
+        input.checked = !!checks.get(step)?.has(n);
+        input.onchange = () => {
+          const selected = checks.get(step) ?? new Set<number>();
+          if (input.checked) selected.add(n); else selected.delete(n);
+          checks.set(step, selected);
+        };
+      });
+    }
     const slot = card.querySelector('#pb-slot');
-    if (slot && screen) {
+    const boardMode = phase === 'verder' && editExtra ? 'bewerk' : working() && editable && digital ? (phase === 'test' ? 'bouw' : onlineMode) : undefined;
+    if (slot && boardMode) {
       if (!pbHost) { pbHost = document.createElement('div'); pbHost.className = 'pb-host'; }
       slot.replaceWith(pbHost);
-      const want = screen + (phase === 'test' ? '-test' : '');
+      const want = boardMode + (phase === 'test' ? '-test' : '');
+      const ready = (done: boolean) => { const b = card.querySelector<HTMLButtonElement>('#pb-ready'); if (b) { b.classList.toggle('glow', done); b.disabled = !done; } };
       if (pbOn !== want) {
         pbOn = want;
-        /* De les hoort van het proefbord of alles klaar is: dan licht de knop verder op. */
-        const ready = (done: boolean) => { const b = document.getElementById('pb-ready') as HTMLButtonElement | null; if (!b) return; b.classList.toggle('glow', done); if (phase === 'test') b.disabled = !done; };
-        renderProefbord({ lesson: L, mode: screen }, pbHost, screen === 'bouw' ? { test: phase === 'test', ready, go: () => go(1) } : {});
+        renderProefbord({ lesson: L, mode: boardMode }, pbHost, boardMode !== 'bewerk' ? {
+          test: phase === 'test', step, ready, seen: testSeen, after: board => { session = board; },
+          onMode: mode => { if (phase === 'bouw') { onlineMode = mode; pbOn = mode; } },
+          onStep: n => { step = n; render(); },
+        } : {});
+      } else if (phase === 'bouw') session?.setStep(step);
+      else if (phase === 'test') session?.redraw();
+    } else if (pbOn) { leaveProefbord(); pbOn = ''; pbHost = null; session = undefined; }
+    if (!built && phase === 'probeer' && digital && L.play) {
+      const current = card.querySelector<HTMLElement>('#bits, #board, #computer');
+      if (current && conceptualDemo) current.replaceWith(conceptualDemo);
+      else if (current) {
+        conceptualDemo = current;
+        if (L.play === 'bits') bitsGame(current);
+        if (L.play === 'board') boardExplorer(current);
+        if (L.play === 'computer') computerSim(current);
       }
-    } else if (pbOn) { leaveProefbord(); pbOn = ''; pbHost = null; }
-    if (phase === 'probeer' && L.play === 'bits') bitsGame($('#bits', card));
-    if (phase === 'probeer' && L.play === 'board') boardExplorer($('#board', card));
-    if (phase === 'probeer' && L.play === 'computer') computerSim($('#computer', card));
+    }
     if (focusIn) card.querySelector<HTMLElement>('[data-in="' + focusIn + '"]')?.focus({ preventScroll:true });
     if (!built) return;
     const el = $('#stage');
     /* Bij de voorspelvraag staat het plaatje van de vraag bovenaan, zonder bord ertussen: eerst denken, dan kijken. */
-    el.hidden = !(phase === 'probeer' && (!scene || sceneBoard) || phase === 'bouw' || phase === 'test') || ((phase === 'bouw' || phase === 'test') && screen === 'bouw');
+    el.hidden = !(phase === 'probeer' && (!scene || sceneBoard) || phase === 'bouw' || phase === 'test') || ((phase === 'bouw' || phase === 'test') && digital && editable);
     if (stage && !el.hidden) { if (phase === 'bouw') stage.setStep(step); else if (lastMode !== phase) stage.showAll(); stage.apply(st, out); }
     lastMode = phase;
   }
   let lastMode: Phase | null = null;
-  const go = (d: number) => { window.speechSynthesis?.cancel(); ph = Math.max(0, Math.min(phases.length - 1, ph + d)); helpAt = -1; helpFix = false; if (phases[ph] === 'bouw' && d > 0) step = 0; render(); window.scrollTo(0, 0); };
+  const go = (d: number) => { window.speechSynthesis?.cancel(); ph = Math.max(0, Math.min(phases.length - 1, ph + d)); helpAt = -1; helpFix = false; render(); window.scrollTo(0, 0); };
 
   view.onclick = (e) => {
     const b = (e.target as HTMLElement).closest<HTMLElement>('button');
     if (!b || b.dataset.term || b.dataset.bit || b.dataset.c || b.closest('#computer') || b.closest('#pb-ed') || !b.isConnected) return;
     const d = b.dataset;
-    if ('screen' in d) { screen = d.screen as typeof screen; render(); if (screen) document.querySelector('.pb-host')?.scrollIntoView({ block: 'nearest', behavior: 'smooth' }); return; }
+    if (d.work) { digital = d.work === 'digital'; helpAt = -1; helpFix = false; render(); return; }
+    if ('screen' in d) { editExtra = !!d.screen; render(); return; }
     if ('speak' in d) { b.setAttribute('aria-pressed', String(readAloud(card, lang))); return; }
     if (d.go) go(+d.go);
     else if (d.view && stage) { if (d.view === 'top') stage.viewTop(); else stage.viewAll(); }
@@ -269,7 +310,7 @@ function renderLesson(id: number, returnTo?: string): void {
     }
     else if (d.in) { setState({ ...st, [d.in]: !st[d.in] }); render(d.in); }
     else if (d.opt) { predicted = +d.opt; const set = L.predict.set; for (const x of set ? (Array.isArray(set) ? set : [set]) : []) setState({ ...x }); render(); }
-    else if (d.step) { const n = step + +d.step; if (n < 0) go(-1); else if (n > last) go(1); else { step = n; render(); } }
+    else if (d.step) { const n = step + +d.step; if (n < 0) go(-1); else if (n > last) go(1); else { step = n; render(); card.querySelector<HTMLElement>('.count')?.scrollIntoView({block:'nearest'}); card.querySelector<HTMLButtonElement>('[data-step="1"]')?.focus({preventScroll:true}); } }
     else if (d.test === 'yes') { buildReward=earn('build',L.slug); go(1); }
     else if (d.test === 'no') { helpAt = 0; render(); }
     else if (d.help === 'yes') { helpAt++; helpFix = false; render(); }
@@ -293,7 +334,7 @@ function renderLesson(id: number, returnTo?: string): void {
     }
     if (lit === shown) return;
     shown = lit;
-    card.querySelectorAll<HTMLElement>('[data-led]').forEach((el) => el.classList.toggle('on', !!out[el.dataset.led!]));
+    card.querySelectorAll<HTMLElement>('[data-led]:not(#pb-ed [data-led])').forEach((el) => el.classList.toggle('on', !!out[el.dataset.led!]));
     card.querySelectorAll<HTMLElement>('[data-sum]').forEach((el) => { el.textContent = String(lampSum(L, el.dataset.sum!, out)); });
     const el = document.getElementById('stage');
     if (stage && el && !el.hidden) stage.apply(st, out);
@@ -402,18 +443,14 @@ function route(): void {
   const chapter = /^hoofdstuk-(\d+)$/.exec(h);
   const practice = /^oefenen-(\d+)$/.exec(h);
   const board = /^proefbord-(les|bewerk)-(.+)$/.exec(h), boardLesson = board ? C.lessons.find((l) => l.slug === board[2]) : undefined;
-  if (boardLesson && onProefbord(boardLesson)) renderProefbord({ lesson: boardLesson, mode: board![1] === 'les' ? 'bouw' : 'bewerk' }); else if (/^proefbord-\d+$/.test(h)) renderProefbord(+h.slice(10)); else if (h.startsWith('meer-oefenen-')) renderExercises(h.slice(13)); else if (h.startsWith('cursus-')) { if (!renderCourse(h)) renderTheory(); } else if (h.startsWith('theorie-')) renderModule(h.slice(8)); else if (h.startsWith('spel-')) renderGame(h.slice(5)); else if (practice) renderPractice(lessonById(+practice[1])); else if (chapter) renderLearn(+chapter[1]); else if (m) renderLesson(m.id, m.returnTo); else page.render();
+  if (boardLesson && onProefbord(boardLesson)) renderProefbord({ lesson: boardLesson, mode: board![1] === 'les' ? 'bouw' : 'bewerk' }); else if (/^proefbord-\d+$/.test(h)) renderProefbord(+h.slice(10)); else if (h.startsWith('meer-oefenen-')) renderExercises(h.slice(13)); else if (h.startsWith('cursus-')) { if (!renderCourse(h)) renderTheory(); } else if (h.startsWith('theorie-')) renderModule(h.slice(8)); else if (h.startsWith('spel-')) renderGame(h.slice(5)); else if (practice) renderPractice(lessonById(+practice[1])); else if (chapter) renderLearn(+chapter[1]); else if (m) renderLesson(m.id, m.returnTo, m.work); else page.render();
   if (!m && page.sub) view.insertAdjacentHTML('afterbegin', '<a class="back" href="#meer">' + t('← Meer') + '</a>');
   const tab = m || chapter || practice ? 'leren' : page.tab;
   document.querySelectorAll<HTMLElement>('.tabs a').forEach((a) => { if (a.dataset.tab === tab) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); });
   document.title = (view.querySelector('h1')?.textContent ?? t('Leer een computer bouwen')) + t(' · Schakel');
   watchTitle();
   if (chapter) document.getElementById('chapter-' + chapter[1])?.scrollIntoView();
-  else if (parseCourseHash(h)?.backToTask) {
-    const task = document.getElementById('course-task');
-    task?.scrollIntoView();
-    task?.focus({ preventScroll:true });
-  } else window.scrollTo(0, 0);
+  else window.scrollTo(0, 0);
 }
 
 /* Header: verdwijnt bij naar beneden scrollen, komt terug bij omhoog scrollen.

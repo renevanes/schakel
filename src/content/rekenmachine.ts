@@ -252,7 +252,7 @@ function stepOf(spec: Spec, lang: Language, names: Map<Part, Words>): Step {
   const items = list.map((p) => '<li>' + line(p, lang, many || !!spec.kept, names) + '</li>').join('');
   return {
     text: spec.title[lang] + where + (items ? '<ul class="plain">' + items + '</ul>' : ''),
-    why: spec.why[lang], without: spec.without[lang], add: spec.add, ...(spec.kept ? { kept: true } : {}),
+    why: spec.why[lang], without: spec.without[lang], add: spec.add, ...(spec.kept ? { kept: true, remove: spec.gone ?? [] } : {}),
   };
 }
 
