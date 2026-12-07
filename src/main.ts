@@ -33,7 +33,7 @@ import { renderExercises } from './exercises';
 import { leaveProefbord, onProefbord, renderProefbord, VARIANTS } from './proefbord';
 import { boardExplorer, computerSim, renderAbout, renderHome, renderLearn, renderMore, renderNews, renderOrder, renderProgress } from './pages';
 import { digitSvg, metaBadges, ioFigure, loopFigure, partStrip, predictFigure, readAloud, screenHero, storyFigure } from './visuals';
-import { lessonGuide, $, C, LED_CSS, install, lessonById, linkTerms, partRow, rich, save, store, view } from './shared';
+import { lessonGuide, $, C, LED_CSS, VERSION, install, lessonById, linkTerms, partRow, rich, save, store, view } from './shared';
 import { TERM_MODULE } from './content/term-links';
 import { lang, setLang, t } from './i18n';
 
@@ -369,6 +369,8 @@ function route(): void {
 document.documentElement.lang = lang;
 document.querySelectorAll<HTMLElement>('[data-t]').forEach((el) => { el.textContent = t(el.textContent ?? ''); });
 $('.tabs').setAttribute('aria-label', t('Hoofdmenu'));
+/* Vaste voettekst onder elke pagina: de versie en de weg naar het nieuws en de uitleg over Schakel. */
+$('#foot').innerHTML = t('Schakel bèta ') + VERSION + ' · <a href="#nieuw">' + t('Wat is er nieuw') + '</a> · <a href="#over">' + t('Over Schakel') + '</a>';
 const langButton = $('#lang');
 langButton.textContent = lang === 'nl' ? 'EN' : 'NL';
 langButton.setAttribute('aria-label', lang === 'nl' ? 'Switch to English' : 'Schakel over naar Nederlands');
