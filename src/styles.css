@@ -545,3 +545,25 @@ p.q { font: 600 18px var(--display); margin: 0; }
 .sheet .btn { flex: none; }
 .sheet [hidden] { display: none; }
 .word.auto { font: inherit; }
+
+/* Proefbord: kiezen, slepen, fouten en uitleg */
+#pb-tools .chip { touch-action: none; min-height: 38px; padding: 5px 11px; font-size: 14px; }
+.pb-stage { height: min(62vh, 560px); }
+.pb-sel { padding: 10px 12px; border-radius: 12px; background: var(--hl-soft); }
+.pb-sel { display: flex; flex-direction: column; gap: 8px; position: sticky; bottom: 70px; z-index: 5; box-shadow: 0 4px 16px #0002; }
+.pb-sel .row { gap: 6px; }
+.pb-sel .btn { flex: 0 0 auto; min-width: 44px; min-height: 44px; padding: 6px 12px; }
+.pb-carry { position: fixed; left: 0; top: 0; z-index: 50; pointer-events: none; padding: 6px 12px; border-radius: 99px; background: var(--brand); color: var(--brand-ink); font-weight: 700; box-shadow: 0 4px 14px #0004; }
+.pb .ghost { opacity: 0.3; }
+.pb .picked { filter: drop-shadow(0 0 3px var(--hl)) drop-shadow(0 0 2px var(--hl)); }
+.pb .bad { filter: drop-shadow(0 0 3px var(--plus)) drop-shadow(0 0 2px var(--plus)); }
+.pb .end { fill: none; stroke: var(--hl); stroke-width: 1.6; }
+.pb-problems, .pb-what { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 8px; }
+.pb-problems li { padding: 10px 12px; border-radius: 12px; border-left: 5px solid var(--hl); background: var(--hl-soft); }
+.pb-problems li.pb-fout { border-left-color: var(--plus); }
+.pb-problems li.pb-tip { border-left-color: var(--min); background: transparent; border: 1px solid var(--line); border-left: 5px solid var(--min); }
+.pb-problems details { margin-top: 6px; }
+.pb-what li { padding-left: 22px; position: relative; }
+.pb-what li::before { content: ""; position: absolute; left: 4px; top: 0.45em; width: 10px; height: 10px; border-radius: 50%; background: var(--line); }
+.pb-what li.on::before { background: var(--hl); box-shadow: 0 0 8px var(--hl); }
+.pb-diff ul { margin: 6px 0 0; padding-left: 20px; }
