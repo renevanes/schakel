@@ -1,9 +1,9 @@
 import type { Circuit, Leds, Part, State } from '../core';
 
 /** Een onderdeel dat je kunt kopen. */
-/** offers: dezelfde soort onderdeel bij een andere winkel. */
-export interface Offer { shop: string; url: string; price: number | null }
-export interface PartInfo { offers?: Offer[]; pack?: number; name: string; what: string; spec: string; price: number | null; shop: string | null; url: string | null; note?: string }
+/** offers: dezelfde soort onderdeel bij een andere winkel. sku: het bestelnummer van de winkel, voor een link die alles in één keer in je mandje zet. */
+export interface Offer { shop: string; url: string; price: number | null; sku?: string }
+export interface PartInfo { sku?: string; offers?: Offer[]; pack?: number; name: string; what: string; spec: string; price: number | null; shop: string | null; url: string | null; note?: string }
 
 /** Een begrip in lagen: kid is het gewone woord, t de echte naam, s de uitleg, x de verdieping. */
 export interface Term { t: string; kid?: string; s: string; x: string; inline?: string }

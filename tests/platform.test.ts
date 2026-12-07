@@ -4,7 +4,7 @@ import changelog from '../changelog.json';
 import { en } from '../src/content/en';
 import { ui } from '../src/content/en-ui';
 import { nl } from '../src/content/nl';
-import { byShop, orderList } from '../src/order';
+import { byShop, cartLink, filterPlan, groupPlan, orderList, partKind, planOrder, quickOrder } from '../src/order';
 import { decode, encode } from '../src/transfer';
 
 const slug = (title: string) => nl.lessons.find((l) => l.title === title)!.slug;
@@ -47,6 +47,45 @@ describe('de bestellijst', () => {
     const known = lines.reduce((s, l) => s + (nl.parts[l.id].price ?? 0) * l.n, 0);
     expect(groups.reduce((s, g) => s + g.sum, 0)).toBeCloseTo(known, 6);
     expect(groups.reduce((s, g) => s + g.open, 0)).toBe(lines.filter((l) => nl.parts[l.id].price === null).length);
+  });
+  const everything = () => orderList(nl, nl.lessons.map((l) => l.slug));
+  it('geeft elk onderdeel een soort om op te filteren', () => {
+    for (const id of Object.keys(nl.parts)) expect(partKind(id), id).not.toBe('overig');
+  });
+  it('kiest per onderdeel een winkel die het echt verkoopt', () => {
+    for (const mode of ['advies', 'goedkoop', 'weinig'] as const) {
+      const plan = planOrder(nl, everything(), mode);
+      expect(plan.map((l) => l.id)).toEqual(everything().map((l) => l.id));
+      for (const l of plan) expect([nl.parts[l.id].shop, ...(nl.parts[l.id].offers ?? []).map((o) => o.shop)], l.id).toContain(l.pick.shop);
+    }
+    expect(planOrder(nl, everything()).every((l) => l.pick.shop === nl.parts[l.id].shop)).toBe(true);
+  });
+  it('is bij goedkoopst nooit duurder en bij weinig winkels nooit verspreider dan het advies', () => {
+    const sum = (m: 'advies' | 'goedkoop' | 'weinig') => groupPlan(planOrder(nl, everything(), m)).reduce((s, g) => s + g.sum, 0);
+    const shops = (m: 'advies' | 'goedkoop' | 'weinig') => groupPlan(planOrder(nl, everything(), m)).length;
+    expect(sum('goedkoop')).toBeLessThanOrEqual(sum('advies') + 1e-9);
+    expect(shops('weinig')).toBeLessThanOrEqual(shops('advies'));
+    expect(shops('weinig')).toBeLessThanOrEqual(shops('goedkoop'));
+  });
+  it('filtert op soort, winkel, les, prijs en wat je al hebt', () => {
+    const plan = planOrder(nl, everything());
+    expect(filterPlan(nl, plan, { kind: 'blok' }).every((l) => l.id.startsWith('c'))).toBe(true);
+    expect(filterPlan(nl, plan, { shop: 'TinyTronics' }).every((l) => l.pick.shop === 'TinyTronics')).toBe(true);
+    const first = nl.lessons.find((l) => l.parts.length)!;
+    expect(filterPlan(nl, plan, { lesson: first.slug }).map((l) => l.id).sort()).toEqual([...new Set(first.parts.map(([id]) => id))].sort());
+    expect(filterPlan(nl, plan, { max: 1 }).every((l) => l.pick.price !== null && l.pick.price * l.n <= 1)).toBe(true);
+    expect(filterPlan(nl, plan, { hideHave: true }, { bb: true }).some((l) => l.id === 'bb')).toBe(false);
+    expect(filterPlan(nl, plan, { q: '74hc00' }).map((l) => l.id)).toEqual(['c00']);
+    const cheap = filterPlan(nl, plan, { sort: 'prijs' }).filter((l) => l.pick.price !== null).map((l) => l.pick.price! * l.n);
+    expect(cheap).toEqual([...cheap].sort((a, b) => a - b));
+  });
+  it('maakt een mandjeslink voor DigiKey en een plaklijst voor TME', () => {
+    const plan = planOrder(nl, everything());
+    const dk = plan.filter((l) => l.pick.shop === 'DigiKey'), tme = plan.filter((l) => l.pick.shop === 'TME');
+    expect(cartLink('DigiKey', dk)).toMatch(/^https:\/\/www\.digikey\.nl\/classic\/ordering\/fastadd\.aspx\?part1=296-14537-5-ND&qty1=1/);
+    expect(quickOrder('TME', tme)!.text.split('\n')).toEqual(tme.map((l) => l.pick.sku + ' ' + l.n));
+    expect(cartLink('TinyTronics', plan.filter((l) => l.pick.shop === 'TinyTronics'))).toBeNull();
+    expect(cartLink('DigiKey', [])).toBeNull();
   });
 });
 
