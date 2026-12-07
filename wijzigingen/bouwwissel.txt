@@ -1,1 +1,0 @@
-Wissel midden in iedere bouwstap en test tussen echte onderdelen en het bewerkbare proefbord, ook bij lessen met meerdere borden.
