@@ -1,5 +1,13 @@
 [
   {
+    "version": "0.36",
+    "date": "2026-12-07",
+    "changes": [
+      "De tabbalk, de voettekst en het menu Meer hebben iconen.",
+      "De voettekst met de versie staat nu helemaal onderaan het scherm, onder de tabbalk."
+    ]
+  },
+  {
     "version": "0.35",
     "date": "2026-12-07",
     "changes": [
