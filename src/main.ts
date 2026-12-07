@@ -358,6 +358,7 @@ function route(): void {
   const tab = m || chapter || practice ? 'leren' : page.tab;
   document.querySelectorAll<HTMLElement>('.tabs a').forEach((a) => { if (a.dataset.tab === tab) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); });
   document.title = (view.querySelector('h1')?.textContent ?? t('Leer een computer bouwen')) + t(' · Schakel');
+  watchTitle();
   if (chapter) document.getElementById('chapter-' + chapter[1])?.scrollIntoView();
   else if (parseCourseHash(h)?.backToTask) {
     const task = document.getElementById('course-task');
@@ -366,10 +367,32 @@ function route(): void {
   } else window.scrollTo(0, 0);
 }
 
+/* Header: verdwijnt bij naar beneden scrollen, komt terug bij omhoog scrollen.
+   Is de kop van de pagina uit beeld, dan staat de paginatitel in de header. */
+const head = $('#head'), headTitle = $('#head-title');
+let lastY = window.scrollY, titleWatch: IntersectionObserver | null = null;
+function showHead(on: boolean): void { head.classList.toggle('away', !on); document.body.classList.toggle('head-on', on); }
+window.addEventListener('scroll', () => {
+  const y = window.scrollY, dy = y - lastY;
+  if (y < 60 || dy < -6) showHead(true); else if (dy > 6 && !head.contains(document.activeElement)) showHead(false);
+  head.classList.toggle('scrolled', y > 4);
+  if (Math.abs(dy) > 6 || y < 60) lastY = y;
+}, { passive: true });
+head.addEventListener('focusin', () => showHead(true));
+function watchTitle(): void {
+  titleWatch?.disconnect(); head.classList.remove('titled'); showHead(true); lastY = 0;
+  const h1 = view.querySelector('h1');
+  headTitle.textContent = h1?.textContent ?? '';
+  if (!h1 || view.querySelector('.landing-hero') || !('IntersectionObserver' in window)) return;
+  titleWatch = new IntersectionObserver(([e]) => head.classList.toggle('titled', !e.isIntersecting && e.boundingClientRect.top < 0));
+  titleWatch.observe(h1);
+}
+
 /* Taal: de vaste teksten van de pagina en de knop om te wisselen. */
 document.documentElement.lang = lang;
 document.querySelectorAll<HTMLElement>('[data-t]').forEach((el) => { el.textContent = t(el.textContent ?? ''); });
 $('.tabs').setAttribute('aria-label', t('Hoofdmenu'));
+const me = $('#head-me'); me.innerHTML = uiIcon('profiel'); me.setAttribute('aria-label', t('Mijn bouwprofiel'));
 /* Vaste voettekst onder elke pagina: de versie en de weg naar het nieuws en de uitleg over Schakel. */
 $('#foot').innerHTML = '<a href="#nieuw">' + uiIcon('versie') + t('Schakel bèta ') + VERSION + '</a> · <a href="#nieuw">' + uiIcon('nieuw') + t('Wat is er nieuw') + '</a> · <a href="#over">' + uiIcon('over') + t('Over Schakel') + '</a>';
 document.querySelectorAll<HTMLElement>('.tabs a').forEach((a) => { a.insertAdjacentHTML('afterbegin', uiIcon(({ leren: 'bouwen', theorie: 'leren' } as Record<string, string>)[a.dataset.tab ?? ''] ?? a.dataset.tab ?? '')); });
