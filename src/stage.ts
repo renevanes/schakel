@@ -4,6 +4,7 @@
  */
 import * as T from 'three';
 import { CHIPS, flowPaths, terminals, type Circuit, type FlowPath, type FlowStep, type Hole, type Leds, type Part, type State } from './core';
+import { COLS, holeName, twoLegged } from './proefbord-core';
 
 const X: Record<string, number> = { 'L+': 0, 'L-': 1, a: 2.5, b: 3.5, c: 4.5, d: 5.5, e: 6.5, f: 9.5, g: 10.5, h: 11.5, i: 12.5, j: 13.5, 'R+': 15, 'R-': 16 };
 const COL: Record<string, number> = { red: 0xe23b3b, green: 0x2fb457, yellow: 0xf2c200, blue: 0x3b7de2, orange: 0xe8730c, purple: 0x8a4fd3, black: 0x1b222b, metal: 0xb9bec4 };
@@ -15,7 +16,15 @@ const BOARD_W = 19;
 const ox = (board = 1) => (board - 1) * BOARD_W;
 const reduced = typeof matchMedia === 'function' && matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-interface Built { part: Part; step: number; group: T.Group; mats: T.MeshStandardMaterial[]; hl: boolean }
+interface Built { part: Part; step: number; group: T.Group; mats: T.MeshStandardMaterial[]; hl: boolean; ghost?: boolean }
+/** Wat het proefbord wil weten als je op het bord tikt of iets versleept. */
+export interface EditHandlers {
+  tap(hole: string | null, part: Part | null): void;
+  movable(p: Part): boolean;
+  move(p: Part, dc: number, dr: number): void;
+  moveEnd(p: Part, end: 0 | 1, to: string): void;
+}
+const RED = 0xff2a2a;
 interface View { th: number; ph: number; r: number; x: number; z: number }
 interface Flow { pts: T.Vector3[]; cum: number[]; total: number; dots: T.Mesh[] }
 
@@ -41,6 +50,10 @@ export class Stage {
   private dimTex: T.CanvasTexture;
   private ro: ResizeObserver;
   private raf = 0;
+  private edit: EditHandlers | null = null;
+  private sel: Part | null = null;
+  private ray = new T.Raycaster();
+  private dragRing: T.Mesh | null = null;
 
   constructor(private el: HTMLElement, private rows = 30, private boards = 1) {
     this.renderer = new T.WebGLRenderer({ antialias: true, alpha: true });
@@ -171,7 +184,7 @@ export class Stage {
   }
   private drawWire(p: Extract<Part, { t: 'wire' }>): void {
     const [a, b] = terminals(p, this.state), nets = a.net + b.net;
-    const color = p.color ? COL[p.color] : p.toggle ? (p.toggle[0] === 'A' ? COL.orange : COL.purple) : nets.includes('+') ? COL.red : nets.includes('-') ? COL.black : COL.blue;
+    const color = p.color ? COL[p.color] ?? (/^#[0-9a-f]{6}$/i.test(p.color) ? parseInt(p.color.slice(1), 16) : COL.blue) : p.toggle ? (p.toggle[0] === 'A' ? COL.orange : COL.purple) : nets.includes('+') ? COL.red : nets.includes('-') ? COL.black : COL.blue;
     this.mesh(new T.TubeGeometry(this.wireCurve(this.pos(a), this.pos(b)), 28, 0.12, 8, false), this.mat(color));
   }
   private drawRes(p: Extract<Part, { t: 'res' }>): void {
@@ -201,7 +214,7 @@ export class Stage {
     const glow = new T.Sprite(new T.SpriteMaterial({ map: new T.CanvasTexture(gc), color, blending: T.AdditiveBlending, depthWrite: false, transparent: true }));
     glow.scale.setScalar(4.2); glow.position.set(c.x, 1.7, c.z); glow.visible = false;
     this.group.add(glow);
-    if (p.label) { const s = this.sprite(p.label, 1.25); s.position.set(c.x, 3.1, c.z); this.group.add(s); }
+    if (p.label || this.edit) { const s = this.sprite(p.label ?? p.id, 1.25); s.position.set(c.x, 3.1, c.z); this.group.add(s); }
     this.ledObjs[p.id] = { lens, glow };
   }
   private drawBtn(p: Extract<Part, { t: 'btn' }>): void {
@@ -209,6 +222,7 @@ export class Stage {
     this.mesh(new T.BoxGeometry(2.6, 0.8, 2.5), this.mat(0x2a3138), 8 + o, 0.42, p.row);
     for (const x of [6.5, 9.5]) for (const r of [p.row, p.row + 2]) this.mesh(new T.BoxGeometry(0.22, 0.6, 0.22), this.mat(COL.metal), x + o, 0.12, r - 1);
     this.btnObjs[p.id] = this.mesh(new T.CylinderGeometry(0.75, 0.75, 0.5, 24), this.mat(p.id === 'B' ? COL.red : COL.blue), 8 + o, 1.05, p.row);
+    if (this.edit) { const s = this.sprite(p.id, 1.25); s.position.set(8 + o, 2.4, p.row); this.group.add(s); }
   }
   private drawNpn(p: Extract<Part, { t: 'npn' }>): void {
     const x = X[p.col] + ox(p.board), z = p.row;
@@ -298,6 +312,88 @@ export class Stage {
     circuit.steps.forEach((st, si) => st.add.forEach((p) => { const b = this.build(p, si); this.root.add(b.group); this.parts.push(b); }));
     this.showAll(true);
   }
+  /** Haalt alle onderdelen van het bord, zonder de camera te verzetten. */
+  private clearParts(): void {
+    for (const b of this.parts) {
+      this.root.remove(b.group);
+      b.group.traverse((o) => {
+        if (o instanceof T.Mesh) o.geometry.dispose();
+        if (o instanceof T.Sprite) { o.material.map?.dispose(); o.material.dispose(); }
+      });
+      b.mats.forEach((m) => m.dispose());
+    }
+    this.parts = []; this.ledObjs = {}; this.segObjs = {}; this.btnObjs = {};
+  }
+  /**
+   * Voor het proefbord: zet deze onderdelen op het bord en laat de camera staan waar hij staat.
+   * ghosts zijn doorzichtige onderdelen: zo hoort het, maar het zit er nog niet.
+   */
+  setParts(circuit: Circuit, ghosts: Part[] = []): void {
+    this.clearParts();
+    this.circuit = circuit;
+    for (const p of ghosts) {
+      const b = this.build(p, -1);
+      b.ghost = true;
+      b.group.traverse((o) => {
+        if (!(o instanceof T.Mesh)) return;
+        for (const m of Array.isArray(o.material) ? o.material : [o.material]) { m.transparent = true; m.opacity = Math.min(m.opacity, 0.45); m.depthWrite = false; if (m instanceof T.MeshStandardMaterial) { m.emissive.setHex(AMBER); m.emissiveIntensity = 0.45; } }
+      });
+      this.root.add(b.group); this.parts.push(b);
+    }
+    circuit.steps.forEach((st, si) => st.add.forEach((p) => { const b = this.build(p, si); this.root.add(b.group); this.parts.push(b); }));
+    this.setWindow([]);
+    this.mark(this.sel, []);
+  }
+  /** Wijst onderdelen aan: het gekozen onderdeel knippert, onderdelen met een fout kleuren rood. */
+  mark(sel: Part | null, bad: Part[]): void {
+    this.sel = sel;
+    this.rings.clear();
+    for (const b of this.parts) {
+      if (b.ghost) continue;
+      b.hl = b.part === sel;
+      if (b.hl) b.mats.forEach((m) => m.emissive.setHex(AMBER));
+      else if (bad.includes(b.part)) b.mats.forEach((m) => { m.emissive.setHex(RED); m.emissiveIntensity = 0.55; });
+      else b.mats.forEach((m) => { m.emissiveIntensity = 0; });
+    }
+    if (sel && twoLegged(sel)) for (const h of terminals(sel, this.state)) this.ring(this.pos(h, 0.03));
+    for (const b of this.parts) if (b.ghost && b.part.t !== 'power') for (const h of terminals(b.part, this.state)) this.ring(this.pos(h, 0.03));
+  }
+  /** Draait de camera naar deze onderdelen toe. */
+  show(parts: Part[]): void {
+    const pts = parts.flatMap((p) => terminals(p, this.state).map((h) => this.pos(h)));
+    if (pts.length) this.focus(pts, 26);
+  }
+  /** Zet de bediening voor het proefbord aan: tikken, slepen en pootjes verzetten. */
+  enableEdit(h: EditHandlers): void { this.edit = h; }
+  private pointer(cx: number, cy: number): T.Vector3 | null {
+    const r = this.renderer.domElement.getBoundingClientRect();
+    if (!r.width || !r.height) return null;
+    this.ray.setFromCamera(new T.Vector2(((cx - r.left) / r.width) * 2 - 1, -((cy - r.top) / r.height) * 2 + 1), this.cam);
+    const at = new T.Vector3();
+    return this.ray.ray.intersectPlane(new T.Plane(new T.Vector3(0, 1, 0), 0), at);
+  }
+  /** Het gaatje onder de vinger. loose: altijd het dichtstbijzijnde gaatje, ook tussen de kolommen. */
+  holeAt(cx: number, cy: number, loose = false): string | null {
+    const p = this.pointer(cx, cy);
+    if (!p) return null;
+    const row = Math.max(1, Math.min(this.rows, Math.round(p.z) + 1));
+    if (!loose && Math.abs(p.z - (row - 1)) > 0.7) return null;
+    const col = COLS.reduce((best, k) => (Math.abs(X[k] - p.x) < Math.abs(X[best] - p.x) ? k : best), COLS[0]);
+    if (!loose && Math.abs(X[col] - p.x) > 0.7) return null;
+    return holeName(col, row);
+  }
+  /** Het onderdeel onder de vinger, zonder de doorzichtige. */
+  partAt(cx: number, cy: number): Part | null {
+    if (!this.pointer(cx, cy)) return null;
+    const list = this.parts.filter((b) => !b.ghost && b.group.visible);
+    for (const hit of this.ray.intersectObjects(list.map((b) => b.group), true)) {
+      let o: T.Object3D | null = hit.object, shown = true;
+      if (o instanceof T.Sprite) continue;
+      while (o && o !== this.root) { if (!o.visible) shown = false; const b = list.find((x) => x.group === o); if (b) return shown ? b.part : null; o = o.parent; }
+    }
+    return null;
+  }
+
   /** Alles zichtbaar en werkend, zonder markering. Voor proberen en testen. */
   showAll(instant = false): void {
     this.rings.clear();
@@ -408,11 +504,40 @@ export class Stage {
   private bind(): void {
     const el = this.renderer.domElement, ptr = new Map<number, [number, number]>();
     let pinch = 0;
-    el.addEventListener('pointerdown', (e) => { el.setPointerCapture(e.pointerId); ptr.set(e.pointerId, [e.clientX, e.clientY]); pinch = 0; });
+    type Drag = { kind: 'orbit' | 'part' | 'end'; sx: number; sy: number; moved: boolean; part: Part | null; built?: Built; from?: string; to?: string; end?: 0 | 1 };
+    let drag: Drag | null = null;
+    const cancel = () => { if (drag?.built) drag.built.group.position.set(0, 0, 0); if (this.dragRing) { this.scene.remove(this.dragRing); this.dragRing = null; } drag = null; };
+    el.addEventListener('pointerdown', (e) => {
+      el.setPointerCapture(e.pointerId); ptr.set(e.pointerId, [e.clientX, e.clientY]); pinch = 0;
+      if (ptr.size > 1) { cancel(); return; }
+      drag = { kind: 'orbit', sx: e.clientX, sy: e.clientY, moved: false, part: null };
+      if (!this.edit) return;
+      const part = this.partAt(e.clientX, e.clientY), hole = this.holeAt(e.clientX, e.clientY), sel = this.sel;
+      drag.part = part;
+      if (sel && hole && twoLegged(sel)) {
+        const end = terminals(sel, this.state).findIndex((h) => holeName(h.col, h.row) === hole);
+        if (end >= 0) { Object.assign(drag, { kind: 'end', part: sel, end: end as 0 | 1, from: hole }); return; }
+      }
+      if (part && this.edit.movable(part)) Object.assign(drag, { kind: 'part', built: this.parts.find((b) => b.part === part && !b.ghost), from: this.holeAt(e.clientX, e.clientY, true) ?? undefined });
+    });
     el.addEventListener('pointermove', (e) => {
       const prev = ptr.get(e.pointerId);
       if (!prev) return;
       ptr.set(e.pointerId, [e.clientX, e.clientY]);
+      if (drag && Math.hypot(e.clientX - drag.sx, e.clientY - drag.sy) > 6) drag.moved = true;
+      if (drag && drag.kind !== 'orbit') {
+        if (!drag.moved || !drag.from) return;
+        const to = this.holeAt(e.clientX, e.clientY, true);
+        if (!to) return;
+        drag.to = to;
+        const a = this.parseFree(drag.from), b = this.parseFree(to);
+        if (drag.kind === 'part' && drag.built) drag.built.group.position.set(X[b.col] - X[a.col], 0.4, b.row - a.row);
+        if (drag.kind === 'end') {
+          if (!this.dragRing) { this.dragRing = new T.Mesh(new T.RingGeometry(0.3, 0.6, 24).rotateX(-Math.PI / 2), new T.MeshBasicMaterial({ color: AMBER, depthTest: false })); this.dragRing.renderOrder = 8; this.scene.add(this.dragRing); }
+          this.dragRing.position.set(X[b.col], 0.05, b.row - 1);
+        }
+        return;
+      }
       if (ptr.size === 1) {
         this.goal.th -= (e.clientX - prev[0]) * 0.008;
         this.goal.ph = Math.max(0.03, Math.min(1.45, this.goal.ph - (e.clientY - prev[1]) * 0.006));
@@ -422,10 +547,27 @@ export class Stage {
         pinch = d;
       }
     });
-    const up = (e: PointerEvent) => { ptr.delete(e.pointerId); pinch = 0; };
+    const up = (e: PointerEvent) => {
+      const had = ptr.has(e.pointerId);
+      ptr.delete(e.pointerId); pinch = 0;
+      const d = drag;
+      if (!had || !d || e.type === 'pointercancel') { cancel(); return; }
+      cancel();
+      if (!this.edit) return;
+      if (!d.moved) { this.edit.tap(this.holeAt(e.clientX, e.clientY), d.part ?? this.partAt(e.clientX, e.clientY)); return; }
+      if (d.kind === 'part' && d.part && d.from && d.to) {
+        const a = this.parseFree(d.from), b = this.parseFree(d.to);
+        if (a.col !== b.col || a.row !== b.row) this.edit.move(d.part, COLS.indexOf(b.col) - COLS.indexOf(a.col), b.row - a.row);
+      }
+      if (d.kind === 'end' && d.part && d.to && d.to !== d.from) this.edit.moveEnd(d.part, d.end!, d.to);
+    };
     el.addEventListener('pointerup', up);
     el.addEventListener('pointercancel', up);
     el.addEventListener('wheel', (e) => { e.preventDefault(); this.goal.r = Math.max(12, Math.min(this.maxR(), this.goal.r * (1 + Math.sign(e.deltaY) * 0.08))); }, { passive: false });
+  }
+  private parseFree(h: string): { col: string; row: number } {
+    const m = /^([LR][+-]):(\d+)$/.exec(h) ?? /^([a-j])(\d+)$/.exec(h)!;
+    return { col: m[1], row: +m[2] };
   }
   private resize(): void {
     const w = this.el.clientWidth, h = this.el.clientHeight;

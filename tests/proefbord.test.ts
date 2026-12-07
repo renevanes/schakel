@@ -1,0 +1,91 @@
+import { describe, expect, it } from 'vitest';
+import { BTN, CHIP, LED, NPN, R, W, allParts, terminals } from '../src/core';
+import { nl } from '../src/content/nl';
+import { t } from '../src/i18n';
+import { BASE, buildProgress, compareLesson, diagnose, explain, flipPart, moveEnd, movePart, offBy, onProefbord, pinned, placeProblem, proefbordCircuit, rotatePart } from '../src/proefbord-core';
+
+const keys = (p: Parameters<typeof terminals>[0]) => terminals(p).map((h) => h.key);
+const lamp = [R('L+:5', 'a5', 220), LED('c5', 'c8', 'red', 'D1'), W('a8', 'L-:8')];
+
+describe('het proefbord: verschuiven en draaien', () => {
+  it('schuift een onderdeel mee over het bord, ook over de gleuf', () => {
+    expect(keys(movePart(R('a5', 'a9', 220), 1, 2)!)).toEqual(['b7', 'b11']);
+    expect(keys(movePart(R('e5', 'e9', 220), 1, 0)!)).toEqual(['f5', 'f9']);
+    expect(movePart(R('a1', 'a4', 220), 0, -1)).toBeNull();
+    expect(movePart(BTN(5, 'K1'), 3, 2)).toMatchObject({ row: 7 });
+    expect(movePart(NPN('j', 5), 1, 0)).toBeNull();
+  });
+  it('schrijft een plus-rij zonder rij voluit, zodat hij mee kan schuiven', () => {
+    expect(pinned(W('L+', 'a7'))).toMatchObject({ from: 'L+:7', to: 'a7' });
+  });
+  it('draait een stroomrem een kwartslag en een lampje om', () => {
+    expect(keys(rotatePart(R('c10', 'c14', 220))!)).toEqual(['c10', 'L+:10']);
+    expect(keys(rotatePart(R('a10', 'd10', 220))!)).toEqual(['a10', 'a13']);
+    expect(flipPart(LED('a5', 'a6', 'red', 'D1'))).toMatchObject({ a: 'a6', k: 'a5' });
+    expect(rotatePart(CHIP('74HC08', 3, 'U1'))).toBeNull();
+    expect(moveEnd(R('a5', 'a9', 220), 1, 'b12')).toMatchObject({ from: 'a5', to: 'b12' });
+    expect(moveEnd(R('a5', 'a9', 220), 1, 'a5')).toBeNull();
+  });
+  it('weigert een plek die bezet is of buiten het bord valt', () => {
+    expect(placeProblem([R('a5', 'a9', 220)], LED('a5', 'a6', 'red', 'D1'))).toBe('bezet');
+    expect(placeProblem([], CHIP('74HC08', 28, 'U1'))).toBe('buiten');
+    expect(placeProblem([], LED('b5', 'b6', 'red', 'D1'))).toBeNull();
+  });
+});
+
+describe('het proefbord: wat er mis is en waarom', () => {
+  it('ziet niets mis aan een goed lampje en legt uit welke weg de stroom neemt', () => {
+    const c = proefbordCircuit(lamp), { leds, problems } = diagnose(c);
+    expect(leds.D1).toBe(1);
+    expect(problems).toEqual([]);
+    expect(explain(c, {}, leds, problems)[0].text).toContain('220');
+  });
+  it('wijst bij kortsluiting het draadje aan dat het veroorzaakt', () => {
+    const short = W('L+:12', 'L-:12'), { problems } = diagnose(proefbordCircuit([...lamp, short]));
+    expect(problems[0]).toMatchObject({ level: 'fout', parts: [short] });
+    expect(problems[0].why.length).toBeGreaterThan(20);
+  });
+  it('ziet een lampje zonder stroomrem en een lampje dat andersom zit', () => {
+    const bare = LED('L+:3', 'L-:3', 'green', 'D2');
+    expect(diagnose(proefbordCircuit([bare])).problems[0]).toMatchObject({ level: 'let', parts: [bare] });
+    const turned = LED('c8', 'c5', 'red', 'D1');
+    expect(diagnose(proefbordCircuit([lamp[0], turned, lamp[2]])).problems.map((p) => p.parts[0])).toContain(turned);
+  });
+  it('ziet een stroomrem met beide pootjes in dezelfde rij en een pootje dat los hangt', () => {
+    const same = R('a5', 'c5', 220), loose = R('L+:20', 'a20', 1000);
+    const { problems } = diagnose(proefbordCircuit([same, loose]));
+    expect(problems.find((p) => p.parts[0] === same)?.level).toBe('fout');
+    expect(problems.find((p) => p.parts[0] === loose)?.level).toBe('tip');
+  });
+  it('legt uit dat een blokje zonder stroom niets doet', () => {
+    const chip = CHIP('74HC08', 5, 'U1'), { problems } = diagnose(proefbordCircuit([chip]));
+    expect(problems[0]).toMatchObject({ level: 'fout', parts: [chip] });
+    expect(problems[0].fix).toContain('14');
+  });
+});
+
+describe('een les op het proefbord', () => {
+  const les = nl.lessons.find((l) => l.slug === 'de-seinlamp')!;
+  it('kan elke les met een schakeling op één bord openen', () => {
+    expect(onProefbord(les)).toBe(true);
+    expect(onProefbord(nl.lessons[0])).toBe(false);
+    for (const l of nl.lessons.filter(onProefbord)) expect(diagnose(l, {}).problems.filter((p) => p.level === 'fout'), l.slug).toEqual([]);
+  });
+  it('telt een onderdeel als goed als het in dezelfde rij zit, ook in een ander gaatje', () => {
+    const start = allParts(les).filter((p) => p.t === 'power');
+    expect(buildProgress(les.steps, start).missing.flat().length).toBe(allParts(les).length - 1);
+    const all = allParts(les).map((p) => (p.t === 'led' ? moveEnd(p, 0, (p.a[0] === 'a' ? 'b' : 'a') + p.a.slice(1))! : p));
+    expect(all.find((p) => p.t === 'led')).not.toEqual(allParts(les).find((p) => p.t === 'led'));
+    expect(buildProgress(les.steps, all).missing.flat()).toEqual([]);
+    const res = allParts(les).find((p) => p.t === 'res')!, lower = movePart(res, 0, 1);
+    if (lower) expect(offBy(lower, res)).toBe(t('zit één rij te laag'));
+  });
+  it('doet de les zonder wijzigingen precies wat de les vraagt, en ziet het als je iets weghaalt', () => {
+    expect(compareLesson(les, allParts(les).map(pinned))).toEqual([]);
+    const withoutLed = allParts(les).filter((p) => p.t !== 'led');
+    expect(compareLesson(les, withoutLed).length).toBeGreaterThan(0);
+  });
+  it('houdt de vaste voeding op het vrije bord', () => {
+    expect(proefbordCircuit([]).steps[0].add).toEqual(BASE);
+  });
+});

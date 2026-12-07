@@ -11,6 +11,7 @@ import { computerSim } from './pages';
 import { $, C, linkTerms, save, store, view } from './shared';
 import { addColumns, alu, fromBits, gate, latch, rng, subtract, toBits, truthTable, weights, type AluOp, type GateName } from './theory-core';
 import { GAMES, gameIcon } from './games';
+import { onProefbord } from './proefbord-core';
 
 /* ---------- Tekst in de gekozen taal ---------- */
 export function theoryParts(): { title: string; modules: TheoryModule[] }[] {
@@ -379,6 +380,7 @@ export function renderModule(slug: string): void {
         '<a class="btn" href="#meer-oefenen-' + m.slug + '">' + t('Oefen meer, met steeds andere opgaven') + '</a>' +
         (game ? '<a class="btn" href="#spel-' + game.key + '">' + gameIcon(game.key) + ' ' + t('Speel: ') + game.title + '</a>' : '') +
         (lesson ? '<a class="btn" href="#les-' + lesson.id + '">' + t('Bouw het echt: ') + lesson.title + '</a>' : '') +
+        (lesson && onProefbord(lesson) ? '<a class="btn" href="#proefbord-les-' + lesson.slug + '">' + t('Probeer het op het proefbord') + '</a>' : '') +
         '<div class="row">' + (next ? '<a class="btn primary" href="#theorie-' + next.slug + '">' + t('Volgende: ') + next.title + '</a>' : '<a class="btn primary" href="#theorie">' + t('Terug naar Leren') + '</a>') + '</div>' : '');
   };
   const draw = () => {
