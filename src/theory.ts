@@ -1,3 +1,5 @@
+import { theoryPicture } from './course-pictures';
+import { mountStairScene } from './lesson-scenes';
 import { courseOverview, prepareCourseOverview } from './course';
 /**
  * De tab Theorie: van één schakelaar tot een processor. Elke module is een rijtje korte kaarten
@@ -367,7 +369,10 @@ export function renderModule(slug: string): void {
   const lesson = m.lesson ? C.lessons.find((l) => l.slug === m.lesson) : undefined;
   const game = m.game ? GAMES().find((g) => g.key === m.game) : undefined;
 
-  const cardHtml = (c: TheoryCard, k: number) => '<div class="card stack tcard"><h2>' + c.h + '</h2><p class="key">' + c.p + '</p>' + (c.w ? '<div class="widget" id="w' + k + '"></div>' : '') +
+  const stairs = C.lessons.find(l => l.slug === 'de-traplamp');
+  const hasStairs = (k: number) => m.slug === 'meer-poorten' && k === 1 && !!stairs;
+  const cardHtml = (c: TheoryCard, k: number) => '<div class="card stack tcard"><h2>' + c.h + '</h2>' +
+    (hasStairs(k) ? '<div data-theory-stairs></div>' : c.w ? '' : theoryPicture(m.slug,k)) + '<p class="key">' + c.p + '</p>' + (c.w ? '<div class="widget" id="w' + k + '"></div>' : '') +
     (c.goal ? '<p class="goal" id="goal"><span aria-hidden="true">🎯</span> ' + c.goal + '</p>' : '') + '</div>';
   const quizHtml = () => {
     const got = answers.filter((a, i) => a === m.quiz[i].a).length, all = answers.every((a) => a !== null);
@@ -388,6 +393,7 @@ export function renderModule(slug: string): void {
       (at === 0 ? '<div class="row pills"><span class="pill">' + t('Module ') + (idx + 1) + '</span></div><h1>' + m.title + '</h1>' : '') +
       '<section class="stack" id="tbody">' + linkTerms(at < m.cards.length ? cardHtml(m.cards[at], at) + '<div class="row">' + (at > 0 ? '<button class="btn" type="button" data-nav="-1">' + t('Terug') + '</button>' : '') + '<button class="btn primary" type="button" data-nav="1">' + (at === m.cards.length - 1 ? t('Naar de opdrachten') : t('Volgende')) + '</button></div>' : quizHtml()) + '</section>';
     const c = m.cards[at];
+    if (c && hasStairs(at) && stairs) mountStairScene($('[data-theory-stairs]'),stairs);
     if (c?.w) {
       const goalOk = GOALS[m.slug + ':' + at];
       mountWidget($('#w' + at), c.w, (s) => { if (goalOk && goalOk(s)) document.getElementById('goal')?.classList.add('ok'); });

@@ -1,3 +1,5 @@
+import { stepPicture } from './course-pictures';
+import { mountStairScene } from './lesson-scenes';
 import { course, levels, type CourseChapter, type Level, type Words } from './content/course';
 import { videos } from './content/videos';
 import { beginner } from './content/course-beginner';
@@ -5,7 +7,7 @@ import { courseSymbol, mountCourseDemo } from './course-demo';
 import board from './media/course-board.svg?no-inline';
 import { courseHash, parseCourseHash, practiceHash } from './course-route';
 import { lang, t } from './i18n';
-import { lessonById, save, store, view } from './shared';
+import { C, lessonById, save, store, view } from './shared';
 import './course.css';
 
 const word = (value: Words): string => value[lang === 'en' ? 1 : 0];
@@ -81,7 +83,7 @@ export function renderCourse(hash: string): boolean {
   const step = (index: number) => {
     const part = guide.steps[index];
     return '<li><span class="course-count" aria-hidden="true">' + (index + 1) + '</span><div><h3>' + copy(part.title) +
-      '</h3><p>' + copy(part.body) + '</p>' + (part.term ? '<p class="course-term">' + copy(part.term) + '</p>' : '') + '</div></li>';
+      '</h3>' + stepPicture(ch.key,index) + '<p>' + copy(part.body) + '</p>' + (part.term ? '<p class="course-term">' + copy(part.term) + '</p>' : '') + '</div></li>';
   };
   const walk = '<section class="course-steps card stack" aria-labelledby="course-explain"><h2 id="course-explain">' +
     t('Stap voor stap') + '</h2><ol>' + guide.steps.map((_, n) => step(n)).join('') + '</ol></section>';
@@ -93,6 +95,9 @@ export function renderCourse(hash: string): boolean {
     ' s</summary><p>' + t('Deze stille animatie van de bouwles laat zien hoe een drukknop het lampje bedient. De video op de website heeft internet nodig; voor de proef hierboven niet.') +
     '</p><video controls playsinline preload="none" poster="' + clip.poster + '" src="' + clip.src +
     '" aria-label="' + t('Animatie van de seinlamp') + '"></video><a class="back" href="#les-4">' + t('Naar de bouwles van de seinlamp') + '</a></details>' : '';
+  const stairs = ch.key === 'poorten' ? '<details class="card course-extra"><summary>' + t('Speel met de traplamp') +
+    '</summary><p>' + t('Met twee schakelaars kun je dezelfde lamp bedienen. Het licht verandert elke keer dat je één schakelaar omzet.') +
+    '</p><div data-theory-stairs></div></details>' : '';
   const quiz = '<section class="course-quiz card stack" aria-labelledby="course-quiz"><p class="course-tag">' + t('Even checken') +
     '</p><h2 id="course-quiz">' + copy(guide.check.question) + '</h2><div class="row">' + guide.check.options.map((option,n) =>
     '<button class="btn" type="button" data-course-answer="' + n + '" aria-pressed="false">' + copy(option) + '</button>').join('') +
@@ -108,7 +113,7 @@ export function renderCourse(hash: string): boolean {
     (basic ? t('Van schakelaar tot computer') : names[level]()) + '</p><h1>' +
     copy(basic ? guide.hook : ch.title) + '</h1>' + (!basic ? '<p>' + copy(ch.goal) + '</p>' : '') +
     '</div><div class="course-lesson-art">' + courseSymbol(ch.key) + '</div></header>' +
-    (basic ? walk + lab + quiz : nav(ch, level) + explain + lab) +
+    (basic ? walk + lab + stairs + quiz : nav(ch, level) + explain + lab + stairs) +
     '<section class="card stack course-task" id="course-task" aria-labelledby="course-task-title" tabindex="-1"><h2 id="course-task-title">' +
     t('Probeer het in de bouwles') + '</h2><p>' + copy(ch.practice.task) +
     '</p><div class="row">' + target + '</div><details><summary>' + t('Bekijk de verwachte uitkomst') +
@@ -126,6 +131,8 @@ export function renderCourse(hash: string): boolean {
 
   const demo = view.querySelector<HTMLElement>('[data-course-demo]')!;
   mountCourseDemo(demo, ch.key);
+  const stairRoot = view.querySelector<HTMLElement>('[data-theory-stairs]'), stairLesson = C.lessons.find(l => l.slug === 'de-traplamp');
+  if (stairRoot && stairLesson?.slug === 'de-traplamp') mountStairScene(stairRoot,stairLesson);
   const responses = [...view.querySelectorAll<HTMLButtonElement>('[data-course-answer]')];
   responses.forEach(option => { option.onclick = () => {
     const correct = Number(option.dataset.courseAnswer) === guide.check.answer;

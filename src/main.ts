@@ -27,6 +27,7 @@ import type { Stage } from './stage';
 import { figure, thumb } from './art';
 import { renderBuildTest } from './bouwtest';
 import { realWorldCard } from './real-world';
+import { lessonScene, sceneKind, type StairFloor } from './lesson-scenes';
 import { videos } from './content/videos';
 import { renderModule, renderTheory } from './theory';
 import { renderGame } from './games';
@@ -107,6 +108,13 @@ function renderLesson(id: number, returnTo?: string): void {
   const tour = !!L.tour, built = L.steps.length > 0, last = L.steps.length - 1, next = C.lessons[C.lessons.indexOf(L) + 1];
   const phases: Phase[] = tour ? ['doel', 'bouw', 'voorspel', 'snap', 'verder'] : built ? ['doel', 'probeer', 'voorspel', 'bouw', 'test', 'snap', 'verder'] : ['doel', 'probeer', 'voorspel', 'snap', 'verder'];
   const partNames = L.parts.length ? benchList(L) : "";
+  const scene = sceneKind(L.slug);
+  let floor: StairFloor = 'down', walking = false, sceneBoard = false;
+  const sceneText = scene === 'stairs' ? t('Zet beneden het licht aan, loop naar boven en probeer de andere schakelaar.') : L.tryText;
+  const scenePanel = (out: Leds) => lessonScene(L,st,out,floor,walking);
+  const sceneControls = (out: Leds) => scene === 'stairs' ?
+    scenePanel(out) :
+    scenePanel(out) + '<div class="card stack">' + controls(L,st,out) + '</div>';
   let buildReward = "", lessonReward = "";
   let ph = 0, step = 0, st: State = {}, predicted: number | null = null, helpAt = -1, helpFix = false;
   /** screen: bouw of bewerk als het proefbord klein in de les staat. */
@@ -127,7 +135,7 @@ function renderLesson(id: number, returnTo?: string): void {
   function body(phase: Phase, out: Leds): string {
     switch (phase) {
       case 'doel': {
-        const hero = ioFigure(L) || storyFigure(L) || screenHero(L) || loopFigure(L);
+        const hero = lessonScene(L,st,out,floor,false,false) || ioFigure(L) || storyFigure(L) || screenHero(L) || loopFigure(L);
         return '<div class="row pills"><span class="pill">' + t('Les ') + (C.lessons.indexOf(L) + 1) + '</span>' + (L.own ? '<span class="pill own">' + t('Je bouwt hier zelf wat er in een chip zit') + '</span>' : '') + (store.done[L.slug] ? '<span class="pill ok">' + t('Klaar') + '</span>' : '') + '</div>' +
           '<h1>' + L.title + '</h1><p class="lead">' + L.goal + '</p>' + hero + realWorldCard(L) +
           metaBadges(L, true) +
@@ -139,11 +147,14 @@ function renderLesson(id: number, returnTo?: string): void {
           '<p class="note"><a href="#oefenen-' + L.id + '">' + t('Oefen deze les in drie vragen') + '</a></p>';
       }
       case 'probeer':
-        return '<h2>' + t('Probeer het eerst') + '</h2><p>' + rich(L.tryText) + '</p>' + (L.play === 'bits' ? '<div class="card stack" id="bits"></div>' : L.play === 'board' ? '<div class="card stack" id="board"></div>' : L.play === 'computer' ? '<div class="card stack" id="computer"></div>' : '<div class="card stack">' + controls(L, st, out) + '</div>') + nav(t('Verder'));
+        return '<h2>' + t('Probeer het eerst') + '</h2>' + (scene ?
+          sceneControls(out) + '<p>' + rich(sceneText) + '</p><button class="link scene-board-link" type="button" aria-expanded="' + sceneBoard +
+          '" aria-controls="stage" data-scene-board>' + (sceneBoard ? t('Verberg het prikbord') : t('Bekijk ook het prikbord')) + '</button>' :
+          '<p>' + rich(L.tryText) + '</p>' + (L.play === 'bits' ? '<div class="card stack" id="bits"></div>' : L.play === 'board' ? '<div class="card stack" id="board"></div>' : L.play === 'computer' ? '<div class="card stack" id="computer"></div>' : '<div class="card stack">' + controls(L, st, out) + '</div>')) + nav(t('Verder'));
       case 'voorspel': {
         const p = L.predict, answered = predicted !== null;
         return '<h2>' + t('Wat denk jij?') + '</h2>' + predictFigure(L, answered) + '<p class="q">' + p.q + '</p><div class="opts">' + p.opts.map((o, i) => '<button type="button" data-opt="' + i + '"' + (answered ? ' disabled' : '') + ' class="' + (answered && i === p.a ? 'right' : answered && i === predicted ? 'wrong' : '') + '">' + o + '</button>').join('') + '</div>' +
-          (answered ? '<div class="card stack"><p class="say">' + (predicted === p.a ? t('Goed gezien!') : t('Net anders dan je dacht.')) + '</p><p>' + p.why + '</p>' + (built && p.set ? controls(L, st, out) : '') + '</div>' + nav(built && !tour ? t('Nu zelf bouwen') : t('Verder')) : nav(t('Sla over')));
+          (answered ? '<div class="card stack"><p class="say">' + (predicted === p.a ? t('Goed gezien!') : t('Net anders dan je dacht.')) + '</p><p>' + p.why + '</p>' + (built && p.set ? (scene ? lessonScene(L,st,out,floor,false,false) : '') + controls(L, st, out) : '') + '</div>' + nav(built && !tour ? t('Nu zelf bouwen') : t('Verder')) : nav(t('Sla over')));
       }
       case 'bouw': {
         const s = L.steps[step];
@@ -161,7 +172,7 @@ function renderLesson(id: number, returnTo?: string): void {
           (tour ? '' : '<p class="note">' + t('Nog geen onderdelen? Kijk gerust mee. Bij ') + '<a href="#bestellen">' + t('Bestellen') + '</a>' + t(' stel je je lijst samen.') + '</p>');
       }
       case 'test':
-        if (helpAt < 0) return '<h2>' + t('Werkt het bij jou?') + '</h2><p>' + t('Probeer het op je eigen bord. Hier zie je wat er hoort te gebeuren.') + '</p><div class="card stack">' + controls(L, st, out) + '</div>' +
+        if (helpAt < 0) return '<h2>' + t('Werkt het bij jou?') + '</h2><p>' + t('Probeer het op je eigen bord. Hier zie je wat er hoort te gebeuren.') + '</p>' + (scene ? sceneControls(out) : '<div class="card stack">' + controls(L, st, out) + '</div>') +
           '<div class="row"><button class="btn" type="button" data-test="no">' + t('Nee, nog niet') + '</button><button class="btn primary" type="button" data-test="yes">' + t('Ja, het werkt') + '</button></div><p class="note"><button class="link" type="button" data-go="1">' + t('Ik kijk alleen mee') + '</button></p>';
         if (helpAt >= L.help.length) return '<h2>' + t('We zoeken het uit') + '</h2><p>' + t('Dan zit de fout ergens anders. Loop de bouwstappen nog één keer na en vergelijk elk gaatje met het plaatje. Vaak zit één pootje een rij te hoog of te laag.') + '</p>' +
           '<div class="row"><button class="btn" type="button" data-go="1">' + t('Verder zonder werkend bord') + '</button><button class="btn primary" type="button" data-rebuild>' + t('Terug naar stap 1') + '</button></div>';
@@ -169,7 +180,7 @@ function renderLesson(id: number, returnTo?: string): void {
           (helpFix ? '<p>' + L.help[helpAt].fix + '</p><div class="row"><button class="btn primary" type="button" data-help="retry">' + t('Opnieuw testen') + '</button></div>'
             : '<div class="row"><button class="btn" type="button" data-help="no">' + t('Nee') + '</button><button class="btn primary" type="button" data-help="yes">' + t('Ja, dat zit goed') + '</button></div>') + '</div>';
       case 'snap': {
-        const extra = loopFigure(L);
+        const extra = (scene ? storyFigure(L) || ioFigure(L) : '') || loopFigure(L);
         return buildReward + '<h2>' + t('Zo zit het') + '</h2>' + extra + snapSteps(L.snap) +
           '<h3>' + t('Zo heet het echt') + '</h3><p class="note">' + t('Tik op een kaartje om het echte woord te zien.') + '</p><div class="flips">' +
           L.names.map((n) => { const g = C.glossary[n]; return '<details class="flip"><summary><span>' + (g.kid ?? g.t) + '</span><b aria-hidden="true">?</b></summary><strong>' + g.t + '</strong><span>' + g.s + '</span><button class="link" type="button" data-term="' + n + '">' + t('Meer weten') + '</button></details>'; }).join('') +
@@ -213,11 +224,11 @@ function renderLesson(id: number, returnTo?: string): void {
     if (phase === 'probeer' && L.play === 'bits') bitsGame($('#bits', card));
     if (phase === 'probeer' && L.play === 'board') boardExplorer($('#board', card));
     if (phase === 'probeer' && L.play === 'computer') computerSim($('#computer', card));
-    if (focusIn) card.querySelector<HTMLElement>('[data-in="' + focusIn + '"]')?.focus();
+    if (focusIn) card.querySelector<HTMLElement>('[data-in="' + focusIn + '"]')?.focus({ preventScroll:true });
     if (!built) return;
     const el = $('#stage');
     /* Bij de voorspelvraag staat het plaatje van de vraag bovenaan, zonder bord ertussen: eerst denken, dan kijken. */
-    el.hidden = !(phase === 'probeer' || phase === 'bouw' || phase === 'test') || (phase === 'bouw' && screen === 'bouw');
+    el.hidden = !(phase === 'probeer' && (!scene || sceneBoard) || phase === 'bouw' || phase === 'test') || (phase === 'bouw' && screen === 'bouw');
     if (stage && !el.hidden) { if (phase === 'bouw') stage.setStep(step); else if (lastMode !== phase) stage.showAll(); stage.apply(st, out); }
     lastMode = phase;
   }
@@ -232,6 +243,14 @@ function renderLesson(id: number, returnTo?: string): void {
     if ('speak' in d) { b.setAttribute('aria-pressed', String(readAloud(card, lang))); return; }
     if (d.go) go(+d.go);
     else if (d.view && stage) { if (d.view === 'top') stage.viewTop(); else stage.viewAll(); }
+    else if ('sceneWalk' in d) {
+      floor = floor === 'down' ? 'up' : 'down'; walking = true; render(); walking = false;
+      card.querySelector<HTMLButtonElement>('[data-scene-walk]')?.focus({ preventScroll:true });
+    }
+    else if ('sceneBoard' in d) {
+      sceneBoard = !sceneBoard; render();
+      card.querySelector<HTMLButtonElement>('[data-scene-board]')?.focus({ preventScroll:true });
+    }
     else if (d.in && L.inputs.find((i) => i.id === d.in)?.tap) {
       const k = d.in;
       if (st[k]) return;
@@ -258,6 +277,10 @@ function renderLesson(id: number, returnTo?: string): void {
     const out: Leds = phases[ph] !== 'bouw' || step === last ? leds : {};
     const lit = Object.keys(out).filter((k) => out[k] && !hidden(k)).sort().join(','), say = [...card.querySelectorAll<HTMLElement>('.say')].find((x) => !x.closest('#pb-ed')), text = L.say(st, out);
     if (say && say.dataset.text !== text) { say.dataset.text = text; say.innerHTML = text; }
+    if ((scene === 'bike' || scene === 'score') && (phases[ph] === 'probeer' || phases[ph] === 'test')) {
+      const current = card.querySelector<HTMLElement>('[data-lesson-scene]');
+      if (current) current.outerHTML = scenePanel(out);
+    }
     if (lit === shown) return;
     shown = lit;
     card.querySelectorAll<HTMLElement>('[data-led]').forEach((el) => el.classList.toggle('on', !!out[el.dataset.led!]));
@@ -282,7 +305,6 @@ function renderLesson(id: number, returnTo?: string): void {
     };
     import('./stage').then(({ Stage }) => {
       if (!active()) return;
-      el.hidden = false;
       const model = new Stage(el, L.rows, L.boards);
       model.load(L);
       stage = model;
