@@ -81,7 +81,7 @@ De tests controleren ook zichzelf: een verkeerd gestoken draadje, een chip zonde
 
 - De lessen zijn niet fysiek nagebouwd. Dat is de eerste stap vóór een publieke versie; de bouwtest in de app is daarvoor gemaakt.
 - Van de tikker en het nachtlampje is alleen de bedrading gecontroleerd. Het tempo en de lichtgevoeligheid zijn berekend, niet gemeten.
-- Hoofdstuk Computer mist nog de les Jouw eerste programma. Die past niet zonder meer op een bord van 30 rijen en vraagt een eigen ontwerp.
+- De les Jouw eerste programma gebruikt een prikbord van 60 rijen; volg de aparte materiaalkeuze in die bouwles.
 - Hoofdstuk De grote rekenmachine heeft de lessen Rekenen tot 255, De telmachine en Keer met de tikker. Delen, drie cijfers en het complete apparaat staan als Volgt.
 - De voeding heeft nog geen prijs in de bestellijst; die staat op de pagina van de winkel.
 - Er zijn nog geen dozen te koop; bestellen gaat per onderdeel. De winkels hebben geen link die een heel mandje vult, dus de bestellijst opent elk onderdeel apart.
