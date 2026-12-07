@@ -119,7 +119,9 @@ const cap = (s: string): string => s.charAt(0).toUpperCase() + s.slice(1);
 /* ---------- Wat er mis is, wat er dan gebeurt en waarom ---------- */
 
 /** fout: zo werkt het niet of gaat er iets stuk. let: het werkt, maar in het echt gaat het mis. tip: kijk hier eens naar. */
-export interface Problem { level: 'fout' | 'let' | 'tip'; what: string; why: string; fix: string; parts: Part[] }
+/** Soort probleem, voor het gelaagd nakijken: plaatsing, verbinding of werking. */
+export type ProblemKind = 'voeding' | 'kort' | 'chip' | 'zweeft' | 'uitgang' | 'onrust' | 'rem' | 'andersom' | 'cap' | 'basis' | 'vast' | 'los';
+export interface Problem { kind: ProblemKind; level: 'fout' | 'let' | 'tip'; what: string; why: string; fix: string; parts: Part[] }
 
 const lit = (leds: Leds, id: string) => !!leds[id];
 
@@ -130,12 +132,12 @@ const lit = (leds: Leds, id: string) => !!leds[id];
 export function diagnose(c: Circuit, state: State = {}, mem: Mem = {}): { leds: Leds; problems: Problem[] } {
   const parts = allParts(c), out: Problem[] = [], N = buildNets(c, state);
   const supply = parts.find((p) => p.t === 'power');
-  if (!supply) return { leds: {}, problems: [{ level: 'fout', what: t('Er zit geen voeding op het bord.'), why: t('Zonder voeding duwt niets de stroom rond, dus er gebeurt niets.'), fix: t('Zet de voeding terug.'), parts: [] }] };
+  if (!supply) return { leds: {}, problems: [{ kind: 'voeding', level: 'fout', what: t('Er zit geen voeding op het bord.'), why: t('Zonder voeding duwt niets de stroom rond, dus er gebeurt niets.'), fix: t('Zet de voeding terug.'), parts: [] }] };
   const shorted = (list: Part[]) => { const M = buildNets({ ...c, steps: [{ add: list }] }, state); return M.net('L+') === M.net('L-') || M.net('R+') === M.net('R-') || M.net('L+') === M.net('R-') || M.net('R+') === M.net('L-'); };
   if (shorted(parts)) {
     const guilty = parts.filter((p) => (p.t === 'wire' || p.t === 'btn') && !shorted(parts.filter((x) => x !== p)));
     out.push({
-      level: 'fout', what: t('Kortsluiting: plus zit rechtstreeks aan min, met niets ertussen.'),
+      kind: 'kort', level: 'fout', what: t('Kortsluiting: plus zit rechtstreeks aan min, met niets ertussen.'),
       why: t('Stroom neemt altijd de makkelijkste weg. Zonder lampje of stroomrem ertussen loopt er ineens heel veel stroom. In het echt worden de draadjes en de voeding heet, en een batterij is zo leeg.'),
       fix: guilty.length ? t('Haal het rood gekleurde onderdeel weg of zet het in een andere rij.') : t('Zoek het draadje dat van plus naar min loopt en haal het weg.'),
       parts: guilty,
@@ -148,10 +150,10 @@ export function diagnose(c: Circuit, state: State = {}, mem: Mem = {}): { leds: 
     const which = chip ? partName(chip) : t('een blokje');
     if (m.includes('heeft geen voeding') && chip?.t === 'chip') {
       const def = CHIPS[chip.type];
-      out.push({ level: 'fout', what: cap(which) + t(' heeft geen stroom.'), why: t('Een blokje werkt alleen als het zelf ook stroom krijgt. Zonder stroom doen de poortjes binnenin niets, en de uitgangen geven geen signaal.'), fix: t('Verbind pootje ') + def.vcc + t(' met plus en pootje ') + def.gnd + t(' met min. Pootje 1 zit bij het kuiltje.'), parts: [chip] });
-    } else if (m.includes('zweeft')) out.push({ level: 'fout', what: t('Pootje ') + pin + t(' van ') + which + t(' hangt los.'), why: t('Een blokje kijkt bij elke ingang of daar plus of min op staat. Hangt een ingang los, dan weet het niet wat het moet doen. In het echt gaat een lampje dan soms aan en soms uit, bijvoorbeeld als je je hand in de buurt houdt.'), fix: t('Verbind pootje ') + pin + t(' met plus, met min, met een knop of met een andere uitgang.'), parts: chip ? [chip] : [] });
-    else if (m.includes('Twee uitgangen')) out.push({ level: 'fout', what: t('Twee uitgangen zitten aan elkaar vast.'), why: t('Een uitgang duwt plus of min naar buiten. Zegt de ene plus en de andere min, dan vechten ze tegen elkaar. In het echt worden de blokjes daar warm van.'), fix: t('Haal het draadje weg tussen de twee uitgangen. Een uitgang mag naar een ingang, niet naar een andere uitgang.'), parts: parts.filter((p) => p.t === 'chip') });
-    else out.push({ level: 'fout', what: t('Deze schakeling komt niet tot rust.'), why: t('Een uitgang loopt in een rondje terug naar zijn eigen ingang en zet zichzelf steeds om. Dan knippert alles heel snel en weet je niet wat je ziet.'), fix: t('Kijk of er een draadje van een uitgang terug naar de ingang van hetzelfde poortje loopt.'), parts: [] });
+      out.push({ kind: 'chip', level: 'fout', what: cap(which) + t(' heeft geen stroom.'), why: t('Een blokje werkt alleen als het zelf ook stroom krijgt. Zonder stroom doen de poortjes binnenin niets, en de uitgangen geven geen signaal.'), fix: t('Verbind pootje ') + def.vcc + t(' met plus en pootje ') + def.gnd + t(' met min. Pootje 1 zit bij het kuiltje.'), parts: [chip] });
+    } else if (m.includes('zweeft')) out.push({ kind: 'zweeft', level: 'fout', what: t('Pootje ') + pin + t(' van ') + which + t(' hangt los.'), why: t('Een blokje kijkt bij elke ingang of daar plus of min op staat. Hangt een ingang los, dan weet het niet wat het moet doen. In het echt gaat een lampje dan soms aan en soms uit, bijvoorbeeld als je je hand in de buurt houdt.'), fix: t('Verbind pootje ') + pin + t(' met plus, met min, met een knop of met een andere uitgang.'), parts: chip ? [chip] : [] });
+    else if (m.includes('Twee uitgangen')) out.push({ kind: 'uitgang', level: 'fout', what: t('Twee uitgangen zitten aan elkaar vast.'), why: t('Een uitgang duwt plus of min naar buiten. Zegt de ene plus en de andere min, dan vechten ze tegen elkaar. In het echt worden de blokjes daar warm van.'), fix: t('Haal het draadje weg tussen de twee uitgangen. Een uitgang mag naar een ingang, niet naar een andere uitgang.'), parts: parts.filter((p) => p.t === 'chip') });
+    else out.push({ kind: 'onrust', level: 'fout', what: t('Deze schakeling komt niet tot rust.'), why: t('Een uitgang loopt in een rondje terug naar zijn eigen ingang en zet zichzelf steeds om. Dan knippert alles heel snel en weet je niet wat je ziet.'), fix: t('Kijk of er een draadje van een uitgang terug naar de ingang van hetzelfde poortje loopt.'), parts: [] });
     return { leds: {}, problems: out };
   }
   const side = (supply as Extract<Part, { t: 'power' }>).side, plus = N.net(side + '+'), min = N.net(side + '-');
@@ -160,7 +162,7 @@ export function diagnose(c: Circuit, state: State = {}, mem: Mem = {}): { leds: 
     if (p.steps.some((s) => s.part?.t === 'res' || s.part?.t === 'chip' || s.part?.t === 'ldr')) continue;
     const led = parts.find((x) => (x.t === 'led' || x.t === 'seg') && (x.id === p.led || p.led.startsWith(x.id + '.')));
     if (out.some((o) => led && o.parts.includes(led))) continue;
-    out.push({ level: 'let', what: cap(led ? partName(led) : t('lampje')) + t(' brandt zonder stroomrem (weerstand).'), why: t('Een lampje remt zelf bijna niets. Zonder stroomrem loopt er te veel stroom door. Op het scherm brandt het, maar in het echt is het heel fel en gaat het binnen een paar tellen stuk.'), fix: t('Zet een stroomrem van 220 tussen plus en het lampje, of tussen het lampje en min.'), parts: led ? [led] : [] });
+    out.push({ kind: 'rem', level: 'let', what: cap(led ? partName(led) : t('lampje')) + t(' brandt zonder stroomrem (weerstand).'), why: t('Een lampje remt zelf bijna niets. Zonder stroomrem loopt er te veel stroom door. Op het scherm brandt het, maar in het echt is het heel fel en gaat het binnen een paar tellen stuk.'), fix: t('Zet een stroomrem van 220 tussen plus en het lampje, of tussen het lampje en min.'), parts: led ? [led] : [] });
   }
   const count = new Map<string, number>();
   for (const p of parts) for (const h of terminals(p, state)) count.set(N.find(h.net), (count.get(N.find(h.net)) ?? 0) + 1);
@@ -169,21 +171,21 @@ export function diagnose(c: Circuit, state: State = {}, mem: Mem = {}): { leds: 
       const flipped = flipPart(p)!;
       let other: Leds = {};
       try { other = settle({ ...c, steps: [{ add: parts.map((x) => (x === p ? flipped : x)) }] }, state, mem).leds; } catch { /* andersom werkt het ook niet */ }
-      if (other[p.id]) { out.push({ level: 'fout', what: cap(partName(p)) + t(' zit andersom.'), why: t('Een lampje laat stroom maar één kant op door: van het lange pootje naar het korte. Andersom houdt het de stroom tegen, zoals een deurtje dat maar één kant op opengaat.'), fix: t('Kies het lampje en tik op Omdraaien. Het lange pootje hoort aan de kant van plus.'), parts: [p] }); continue; }
+      if (other[p.id]) { out.push({ kind: 'andersom', level: 'fout', what: cap(partName(p)) + t(' zit andersom.'), why: t('Een lampje laat stroom maar één kant op door: van het lange pootje naar het korte. Andersom houdt het de stroom tegen, zoals een deurtje dat maar één kant op opengaat.'), fix: t('Kies het lampje en tik op Omdraaien. Het lange pootje hoort aan de kant van plus.'), parts: [p] }); continue; }
     }
     if (p.t === 'cap' && p.uf >= 1) {
       const [a, k] = terminals(p).map((h) => N.find(h.net));
-      if (a === min || k === plus) out.push({ level: 'fout', what: t('Het emmertje (condensator) zit andersom.'), why: t('Een groot emmertje heeft een plus-poot en een min-poot. Andersom aangesloten kan het in het echt opzwellen of zelfs knappen.'), fix: t('Draai het om: het lange pootje naar plus, de kant met de streep naar min.'), parts: [p] });
+      if (a === min || k === plus) out.push({ kind: 'cap', level: 'fout', what: t('Het emmertje (condensator) zit andersom.'), why: t('Een groot emmertje heeft een plus-poot en een min-poot. Andersom aangesloten kan het in het echt opzwellen of zelfs knappen.'), fix: t('Draai het om: het lange pootje naar plus, de kant met de streep naar min.'), parts: [p] });
     }
     if (p.t === 'npn') {
       const [, base] = terminals(p).map((h) => N.find(h.net));
-      if (base === plus) out.push({ level: 'let', what: t('De stuurpoot (basis) van het stroomdeurtje zit rechtstreeks aan plus.'), why: t('Door de middelste poot hoort maar een klein stroompje te lopen. Zonder stroomrem loopt daar veel te veel stroom en wordt het stroomdeurtje in het echt heet.'), fix: t('Zet een stroomrem van 10k tussen plus en de middelste poot.'), parts: [p] });
+      if (base === plus) out.push({ kind: 'basis', level: 'let', what: t('De stuurpoot (basis) van het stroomdeurtje zit rechtstreeks aan plus.'), why: t('Door de middelste poot hoort maar een klein stroompje te lopen. Zonder stroomrem loopt daar veel te veel stroom en wordt het stroomdeurtje in het echt heet.'), fix: t('Zet een stroomrem van 10k tussen plus en de middelste poot.'), parts: [p] });
     }
     if (twoLegged(p) && p.t !== 'wire') {
       const [a, b] = terminals(p);
-      if (N.find(a.net) === N.find(b.net)) { out.push({ level: 'fout', what: cap(partName(p)) + t(' doet niets: beide pootjes zitten aan elkaar vast.'), why: a.net === b.net ? t('Gaatjes in dezelfde rij zitten onder het bord aan elkaar vast. De stroom gaat dan om het onderdeel heen, alsof het er niet zit.') : t('Een draadje verbindt de twee pootjes. De stroom neemt die makkelijke weg en gaat om het onderdeel heen.'), fix: t('Zet de pootjes in twee verschillende rijen.'), parts: [p] }); continue; }
+      if (N.find(a.net) === N.find(b.net)) { out.push({ kind: 'vast', level: 'fout', what: cap(partName(p)) + t(' doet niets: beide pootjes zitten aan elkaar vast.'), why: a.net === b.net ? t('Gaatjes in dezelfde rij zitten onder het bord aan elkaar vast. De stroom gaat dan om het onderdeel heen, alsof het er niet zit.') : t('Een draadje verbindt de twee pootjes. De stroom neemt die makkelijke weg en gaat om het onderdeel heen.'), fix: t('Zet de pootjes in twee verschillende rijen.'), parts: [p] }); continue; }
       const loose = [a, b].find((h) => !h.rail && (count.get(N.find(h.net)) ?? 0) < 2 && N.find(h.net) !== plus && N.find(h.net) !== min);
-      if (loose) out.push({ level: 'tip', what: t('Een pootje van ') + partName(p) + t(' zit in rij ') + loose.row + t(', maar daar zit verder niets aan vast.'), why: t('Stroom loopt alleen in een rondje: van plus, door je onderdelen, terug naar min. Een pootje dat nergens aan vastzit is een doodlopende weg.'), fix: t('Verbind rij ') + loose.row + t(' met een draadje of een ander onderdeel.'), parts: [p] });
+      if (loose) out.push({ kind: 'los', level: 'tip', what: t('Een pootje van ') + partName(p) + t(' zit in rij ') + loose.row + t(', maar daar zit verder niets aan vast.'), why: t('Stroom loopt alleen in een rondje: van plus, door je onderdelen, terug naar min. Een pootje dat nergens aan vastzit is een doodlopende weg.'), fix: t('Verbind rij ') + loose.row + t(' met een draadje of een ander onderdeel.'), parts: [p] });
     }
   }
   return { leds, problems: out };
@@ -278,4 +280,42 @@ export function compareLesson(lesson: Omit<Circuit, 'inputs'> & { inputs: { id: 
     }
   });
   return out;
+}
+
+/* ---------- Gelaagd nakijken in een les ---------- */
+/**
+ * Elke soort probleem hoort bij een laag. 1 plaatsing: geldt altijd (kortsluiting, beide pootjes in één rij).
+ * 2 verbinding: pas als alle onderdelen erop staan (een los pootje is tijdens het bouwen normaal).
+ * 3 werking: pas vanaf de stap waarin de voeding erbij komt (stroom, lampjes, blokjes).
+ */
+export const LAYER: Record<ProblemKind, 1 | 2 | 3> = { kort: 1, vast: 1, los: 2, voeding: 3, chip: 3, zweeft: 3, uitgang: 3, onrust: 3, rem: 3, andersom: 3, cap: 3, basis: 3 };
+type LessonStep = { add: Part[]; check?: { add?: string[]; skip?: string[] } };
+/** De stap waarin de voeding erbij komt. Zonder zo'n stap staat de stroom er vanaf het begin op. */
+export function powerStep(steps: LessonStep[]): number {
+  const i = steps.findIndex((s) => s.add.some((p) => p.t === 'power'));
+  return i < 0 ? 0 : i;
+}
+/** Staat de stroom al aan bij deze stap? Ook als alles erop staat. */
+export function powered(steps: LessonStep[], step: number, done: boolean): boolean {
+  return done || step >= powerStep(steps);
+}
+/** Alleen de problemen die bij deze stap aan de beurt zijn. Een stap kan met check een controle eerder aan of juist uit zetten. */
+export function layered(problems: Problem[], steps: LessonStep[], step: number, done: boolean): Problem[] {
+  const on = powered(steps, step, done), extra = steps[step]?.check;
+  return problems.filter((p) => {
+    if (extra?.skip?.includes(p.kind)) return false;
+    if (extra?.add?.includes(p.kind)) return true;
+    const l = LAYER[p.kind];
+    return l === 1 || (l === 2 && done) || (l === 3 && on);
+  });
+}
+
+/** Hoeveel van elk soort onderdeel de les nodig heeft, met dezelfde sleutels als de lijst met onderdelen. */
+export function toolKey(p: Part): string {
+  return p.t === 'res' ? 'res:' + p.ohm : p.t === 'chip' ? 'chip:' + p.type : p.t;
+}
+export function stock(lessonParts: Part[]): Map<string, number> {
+  const m = new Map<string, number>();
+  for (const p of lessonParts) if (p.t !== 'power') m.set(toolKey(p), (m.get(toolKey(p)) ?? 0) + 1);
+  return m;
 }

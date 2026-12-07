@@ -8,7 +8,7 @@ import { scoped } from './profiles';
 import { BTN, CHIP, CHIPS, LED, NPN, R, W, allParts, flowPaths, settle, terminals, type ChipType, type Circuit, type Leds, type Mem, type Part, type State } from './core';
 import type { Lesson } from './content/types';
 import { lang, t } from './i18n';
-import { BASE, COLS, buildProgress, compareLesson, diagnose, explain, flipPart, holeName, moveEnd, movePart, offBy, partName, pinned, placeProblem, proefbordCircuit, rotatePart, twoLegged, type Problem } from './proefbord-core';
+import { BASE, COLS, layered, powered, powerStep, stock, toolKey, buildProgress, compareLesson, diagnose, explain, flipPart, holeName, moveEnd, movePart, offBy, partName, pinned, placeProblem, proefbordCircuit, rotatePart, twoLegged, type Problem } from './proefbord-core';
 import { $, C, rich, view } from './shared';
 import { partArt } from './art';
 import { icon } from './icons';
@@ -22,7 +22,8 @@ const HEX: Record<string, string> = { orange: '#e8730c', blue: '#3b7de2', green:
 
 interface Goal { title: string; hint: string; check: (sim: Sim) => boolean }
 interface Sim { parts: Part[]; buttons: string[]; leds: string[]; run: (st: State) => Leds | null }
-type Mode = 'vrij' | 'bouw' | 'bewerk';
+/** vrij: het losse proefbord. bouw: een les stap voor stap. bewerk: de hele les veranderen. speel: een eigen speelbord naast de les, waar alles mag. */
+type Mode = 'vrij' | 'bouw' | 'bewerk' | 'speel';
 
 /** Varianten op de lessen, voor wie het nog eens wil doen maar net anders. Les-slug → nummers van de opdrachten hieronder. */
 export const VARIANTS: Record<string, number[]> = {
@@ -121,6 +122,8 @@ export function renderProefbord(start: number | { lesson: Lesson; mode: 'bouw' |
    * from is het eerste gaatje als je de twee pootjes los aanwijst. why zegt waarom het niet kan.
    */
   const make = (kind: string, at: string, from?: string | null): { part: Part | null; why: string } => {
+    const no = blocked(kind);
+    if (no) return { part: null, why: t('Dit onderdeel kun je nu niet pakken: ') + no + '.' };
     const m = /^([LR][+-]):(\d+)$/.exec(at) ?? /^([a-j])(\d+)$/.exec(at)!, col = m[1], row = +m[2];
     const span = kind === 'led' ? 1 : kind === 'wire' ? 3 : 4, down = row + span <= rows ? span : -span;
     const a = from ?? at, b = from ? at : holeName(col, row + down);
@@ -278,7 +281,11 @@ export function renderProefbord(start: number | { lesson: Lesson; mode: 'bouw' |
   /** De onderdelen in de lijst. Bij een les staan de onderdelen van deze stap vooraan, als nodig gemarkeerd. */
   const toolList = (): [string, string, Part | null, boolean?][] => {
     const need = lesson && mode === 'bouw' ? todo().map((p, i): [string, string, Part, boolean] => ['les:' + i, cap(partName(p)), p, true]) : [];
-    return [...need, ...loose()];
+    const keys = new Set(need.map(([, , p]) => toolKey(p)));
+    const rest = loose().filter(([k]) => !(lesson && mode === 'bouw' && keys.has(k)));
+    /* In een les: eerst wat in een latere stap nodig is, dan de rest. */
+    const when = (k: string) => { const i = lesson && mode === 'bouw' ? laterStep(k) : 0; return i < 0 ? 99 : i; };
+    return [...need, ...rest.map((x, i) => [x, i] as const).sort((a, b) => when(a[0][0]) - when(b[0][0]) || a[1] - b[1]).map(([x]) => x)];
   };
   const loose = (): [string, string, Part | null][] => {
     const chips = ['74HC08', '74HC00', '74HC86', ...(lesson ? allParts(lesson).filter((p): p is Extract<Part, { t: 'chip' }> => p.t === 'chip').map((p) => p.type) : [])];
@@ -315,6 +322,7 @@ export function renderProefbord(start: number | { lesson: Lesson; mode: 'bouw' |
       return '<h2>' + t('Opdracht') + '</h2><div class="row">' + GOALS.map((g, i) => '<button class="chip" type="button" aria-pressed="' + (i === goal) + '" data-goal="' + i + '">' + g.title + '</button>').join('') + '</div>' +
         '<p>' + GOALS[goal].hint + '</p><p class="say' + (done ? ' good' : '') + '" aria-live="polite">' + (done ? t('Gelukt! De schakeling doet precies wat de opdracht vraagt.') : t('Nog niet. Bouw verder of probeer de knoppen uit.')) + '</p>';
     }
+    if (mode === 'speel') return '<h2>' + t('Je speelbord') + '</h2><p>' + t('Hier mag alles: pak elk onderdeel en probeer wat er gebeurt. Je lesbord blijft zoals het was.') + '</p><div class="row"><button class="btn primary" type="button" data-mode="bouw">' + t('Terug naar de les') + '</button></div>';
     const modes = '<div class="row" role="group" aria-label="' + t('Hoe wil je werken?') + '"><button class="chip" type="button" data-mode="bouw" aria-pressed="' + (mode === 'bouw') + '">' + t('Zelf bouwen, stap voor stap') + '</button><button class="chip" type="button" data-mode="bewerk" aria-pressed="' + (mode === 'bewerk') + '">' + t('Bewerken en uitproberen') + '</button></div>';
     if (mode === 'bewerk') {
       const diff = compareLesson(lesson, parts);
@@ -335,6 +343,20 @@ export function renderProefbord(start: number | { lesson: Lesson; mode: 'bouw' |
   /** Onderdelen die bijna goed staan: wat er mis is, zoals een rij te laag. */
   const wrongNotes = (): string[] => progress().extra.filter((p) => !fixed(p)).map((p) => { const near = todo().map((w) => offBy(p, w)).find(Boolean); return near ? cap(partName(p)) + ' ' + near + '.' : ''; }).filter(Boolean);
   const allDone = () => !!lesson && progress().missing.every((m) => m.length === 0);
+  /* ---------- Voorraad: zoveel als de les klaarlegt ---------- */
+  const lessonStock = lesson ? stock(allParts(lesson)) : new Map<string, number>();
+  const counted = () => !!lesson && mode === 'bouw';
+  /** Hoeveel er nog over zijn van dit soort onderdeel, of null als er niet geteld wordt. */
+  const left = (key: string): number | null => (counted() ? (lessonStock.get(key) ?? 0) - parts.filter((p) => !fixed(p) && toolKey(p) === key).length : null);
+  /** De stap waarin dit soort onderdeel nodig is, vanaf nu. */
+  const laterStep = (key: string): number => (lesson ? progress().missing.findIndex((m, i) => i > step && m.some((p) => toolKey(p) === key)) : -1);
+  /** Waarom je dit onderdeel nu niet kunt pakken, of leeg als het wel mag. */
+  const blocked = (k: string): string => {
+    if (!counted() || ['kies', 'meer', 'gum', 'druk'].includes(k)) return '';
+    const key = k.startsWith('les:') ? (todo()[+k.slice(4)] ? toolKey(todo()[+k.slice(4)]) : '') : k;
+    if (!k.startsWith('les:')) { const later = laterStep(key); return later >= 0 ? t('komt in stap ') + (later + 1) : t('niet nodig in deze les'); }
+    return (left(key) ?? 1) <= 0 ? t('op') : '';
+  };
   /** Wat Schakel na elke verandering over deze stap zegt: klopt hij, en zo niet, wat er gebeurt en waarom. */
   const stepNote = (problems: Problem[]): { ok: boolean | null; text: string } => {
     const fout = problems.find((p) => p.level === 'fout');
@@ -476,11 +498,18 @@ export function renderProefbord(start: number | { lesson: Lesson; mode: 'bouw' |
       const n = firstOpen();
       if (n > step) { message = allDone() ? '' : t('Stap ') + (step + 1) + t(' klopt. Door naar stap ') + (n + 1) + '.'; step = n; if (todo().length && (tool === 'kies' || tool.startsWith('les:'))) { tool = 'les:0'; sel = null; extra = []; } }
     }
-    const c = circuit(all()), { leds, problems } = diagnose(c, state, mem), bad = problems.filter((p) => p.level !== 'tip').flatMap((p) => p.parts);
+    const c = circuit(all()), found = diagnose(c, state, mem), layer = !!lesson && mode === 'bouw';
+    /* In een les kijkt Schakel per stap alleen wat al aan de beurt is: eerst de plek, dan de verbindingen, en stroom pas als de voeding erbij komt. */
+    const live = !layer || powered(lesson!.steps, step, allDone()), problems = layer ? layered(found.problems, lesson!.steps, step, allDone()) : found.problems, leds = live ? found.leds : {};
+    const bad = problems.filter((p) => p.level !== 'tip').flatMap((p) => p.parts);
     const ghosts = lesson && mode === 'bouw' && help ? todo() : [];
     const list = toolList();
     const needs = list.some((x) => x[3]);
-    $('#pb-tools').innerHTML = list.map(([k, label, sample, need]) => '<button class="pb-tile' + (need ? ' need' : needs ? ' rest' : '') + '" type="button" aria-pressed="' + (k === tool) + '" data-tool="' + k + '">' + (need ? '<b class="pb-need">' + t('Nodig') + '</b>' : '') + (sample ? partArt(sample) : '') + '<span>' + label + '</span></button>').join('');
+    $('#pb-tools').innerHTML = list.map(([k, label, sample, need]) => {
+      const why = blocked(k), n = sample && counted() ? left(toolKey(sample)) : null;
+      return '<button class="pb-tile' + (need ? ' need' : needs ? ' rest' : '') + (why ? ' off' : '') + '" type="button" aria-pressed="' + (k === tool) + '"' + (why ? ' aria-disabled="true" title="' + why + '"' : '') + ' data-tool="' + k + '">' + (need ? '<b class="pb-need">' + t('Nodig') + '</b>' : '') + (n !== null && n > 0 ? '<b class="pb-left-n">' + n + t(' over') + '</b>' : '') + (sample ? partArt(sample) : '') + '<span>' + label + '</span>' + (why ? '<small>' + why + '</small>' : '') + '</button>';
+    }).join('') + (lesson && mode === 'bouw' && !hooks.test ? '<button class="pb-tile pb-free" type="button" data-free>' + icon('star') + '<span>' + t('Vrij bouwen') + '</span><small>' + t('alles mag') + '</small></button>' : '') +
+      (lesson && mode === 'speel' ? '<button class="pb-tile pb-free" type="button" data-mode="bouw">' + icon('back') + '<span>' + t('Terug naar de les') + '</span></button>' : '');
     info(peek ?? tool);
     document.querySelectorAll<HTMLButtonElement>('[data-undo]').forEach((b) => { b.disabled = !past.length; }); document.querySelectorAll<HTMLButtonElement>('[data-redo]').forEach((b) => { b.disabled = !future.length; });
     saves();
@@ -488,7 +517,7 @@ export function renderProefbord(start: number | { lesson: Lesson; mode: 'bouw' |
     sayEl.textContent = hooks.test && !message && !testInputs().length ? '' : message || !note ? hint() : note.text;
     sayEl.className = 'say' + (note && !message ? (note.ok ? ' good' : note.ok === false ? ' bad' : '') : '');
     const fine = allDone() && !problems.some((p) => p.level === 'fout');
-    $('#pb-next').innerHTML = hooks.go && !hooks.test && fine ? '<button class="btn primary" type="button" data-gotest>' + icon('check') + t('Klaar voor de test') + '</button>' : '';
+    $('#pb-next').innerHTML = hooks.go && !hooks.test && mode === 'bouw' && fine ? '<button class="btn primary" type="button" data-gotest>' + icon('check') + t('Klaar voor de test') + '</button>' : '';
     /* Smal scherm: de stap van de les staat onder het bord, zodat je niet steeds Info hoeft te openen. In de test staat hier wat al werkt. */
     const showStep = !!lesson && mode === 'bouw' && (narrow() || !!hooks.test);
     $('#pb-step').hidden = !showStep;
@@ -512,7 +541,7 @@ export function renderProefbord(start: number | { lesson: Lesson; mode: 'bouw' |
     layout();
     const press = pressers();
     $('#pb-inputs').innerHTML = press ? '<span class="note">' + t('Probeer het uit:') + '</span>' + press : '';
-    const what = explain(c, state, leds, problems);
+    const what = live ? explain(c, state, leds, problems) : [{ id: '', on: false, text: t('De voeding komt pas in stap ') + (powerStep(lesson!.steps) + 1) + t('. Tot die tijd kijkt Schakel alleen of alles op de goede plek staat.') }];
     $('#pb-check').innerHTML = (problems.length ? '<h3>' + t('Wat er mis is') + '</h3><ul class="pb-problems">' + problemList(problems) + '</ul>' : parts.some((p) => !fixed(p)) ? '<p class="say good">' + t('Schakel ziet geen fouten.') + '</p>' : '') +
       (what.length ? '<h3>' + t('Wat er nu gebeurt') + '</h3><ul class="pb-what">' + what.map((w) => '<li class="' + (w.on ? 'on' : '') + '">' + w.text + '</li>').join('') + '</ul>' : '');
     $('#pb-flat').hidden = !flat && !!stage;
@@ -610,7 +639,7 @@ export function renderProefbord(start: number | { lesson: Lesson; mode: 'bouw' |
   const tools = $('#pb-tools');
   tools.addEventListener('pointerdown', (e) => {
     const b = (e.target as HTMLElement).closest<HTMLElement>('[data-tool]');
-    if (!b) return;
+    if (!b || b.getAttribute('aria-disabled') === 'true') return;
     const hit = toolList().find(([k]) => k === b.dataset.tool);
     carry = { kind: b.dataset.tool!, on: false, sx: e.clientX, sy: e.clientY, id: e.pointerId, art: hit?.[2] ? partArt(hit[2]) : '' };
   });
@@ -720,13 +749,15 @@ export function renderProefbord(start: number | { lesson: Lesson; mode: 'bouw' |
     if ('savepanel' in d) { const panel = $('#pb-save'); panel.hidden = !panel.hidden; b.setAttribute('aria-pressed', String(!panel.hidden)); if (!panel.hidden) $('#pb-name').focus(); return; }
     if (d.open) { const v = readSaves()[+d.open]; if (v) { parts = [...parts.filter(fixed), ...v.parts]; sel = null; extra = []; state = {}; mem = {}; keep(); message = t('Geopend: ') + v.name + t('. Met Terug ga je terug naar je vorige bord.'); } draw(); return; }
     if (d.forget) { const list = readSaves(); list.splice(+d.forget, 1); writeSaves(list); draw(); return; }
-    if (d.tool) { tool = d.tool; first = null; message = ''; if (tool !== 'kies' && tool !== 'meer') { sel = null; extra = []; } if (narrow() && drawer === 'links' && placing(tool)) drawer = ''; }
+    if (d.tool && blocked(d.tool)) { message = t('Dit onderdeel kun je nu niet pakken: ') + blocked(d.tool) + t('. Wil je iets anders proberen? Kies Vrij bouwen.'); }
+    else if ('free' in d && lesson) { const copy = parts.map((p) => p); mode = 'speel'; parts = copy; keep(); fresh0(); sel = null; extra = []; first = null; tool = 'kies'; message = t('Dit is je eigen speelbord. Hier mag alles, en het telt niet mee voor de les.'); }
+    else if (d.tool) { tool = d.tool; first = null; message = ''; if (tool !== 'kies' && tool !== 'meer') { sel = null; extra = []; } if (narrow() && drawer === 'links' && placing(tool)) drawer = ''; }
     else if (d.goal) goal = +d.goal;
     else if (d.act) { act(d.act); if (narrow() && d.act.includes(':')) drawer = 'rechts'; }
     else if (d.in) { state = { ...state, [d.in]: !state[d.in] }; }
     else if (d.view3) { flat = d.view3 === 'plat'; try { localStorage.setItem(KEY + '.plat', flat ? '1' : '0'); } catch { /* alleen nu */ } }
     else if (d.cam && stage) { if (d.cam === 'top') stage.viewTop(); else stage.viewAll(); return; }
-    else if (d.mode && lesson) { mode = d.mode as Mode; parts = load(); fresh0(); sel = null; first = null; state = {}; mem = {}; tool = 'kies'; step = firstOpen(); if (mode === 'bouw' && todo().length) tool = 'les:0'; }
+    else if (d.mode && lesson) { mode = d.mode as Mode; message = ''; parts = load(); fresh0(); sel = null; first = null; state = {}; mem = {}; tool = 'kies'; step = firstOpen(); if (mode === 'bouw' && todo().length) tool = 'les:0'; }
     else if (d.step && lesson) { step = Math.max(0, Math.min(lesson.steps.length - 1, step + +d.step)); tool = todo().length ? 'les:0' : 'kies'; }
     else if ('reset' in d) { parts = fresh(); keep(); sel = null; state = {}; mem = {}; }
     else if ('clear' in d) { parts = parts.filter(fixed); keep(); state = {}; mem = {}; first = null; sel = null; extra = []; if (lesson) step = 0; message = t('Het bord is leeg. Met Terug komt alles terug.'); }
