@@ -76,6 +76,7 @@ export function decorate(root: ParentNode): void {
     b.dataset.ic = '';
     if (b.querySelector('svg, img, [aria-hidden="true"]')) return;
     const text = (b.textContent ?? '').trim();
+    if (text.length <= 2) return;
     const hit = RULES.find(([re]) => re.test(text));
     if (hit) b.insertAdjacentHTML('afterbegin', icon(hit[1]));
   });
