@@ -1,5 +1,16 @@
 [
   {
+    "version": "0.41",
+    "date": "2026-12-07",
+    "changes": [
+      "Op de proefbordpagina staat nu een rustig kijkvenster met één knop om op groot scherm te bouwen.",
+      "In de les is het proefbord een kleine editor met alleen het bord, de onderdelen en Terug en Vooruit; de rest staat op groot scherm.",
+      "Het proefbord in de les kijkt elke stap meteen na, zegt wat er mis is en waarom, en gaat vanzelf door naar de volgende stap.",
+      "Alle onderdelen staan in de lijst, en wat je voor de stap nodig hebt staat vooraan en valt op.",
+      "Staat alles goed, dan ga je met Klaar voor de test naar de test op het scherm: je drukt zelf de knoppen in en Schakel vinkt af wat werkt."
+    ]
+  },
+  {
     "version": "0.40",
     "date": "2026-12-07",
     "changes": [

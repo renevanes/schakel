@@ -752,3 +752,41 @@ kbd { font: 600 13px var(--mono); padding: 1px 6px; border: 1px solid var(--line
 .pb-stepbtn .ic { width: 20px; height: 20px; }
 .pb-stepbtn.go { background: var(--brand); color: var(--brand-ink); border-color: var(--brand); }
 .pb-stepbtn:disabled { opacity: .35; }
+/* Klein in de pagina: een rustig kijkvenster (pagina) of een mini-editor (les). Alles komt terug op groot scherm. */
+.pb-cta { display: none; }
+.pb-peek:not(.pb-full) { height: clamp(320px, 56vh, 500px); }
+.pb-peek:not(.pb-full) .pb-bar, .pb-peek:not(.pb-full) .pb-save, .pb-peek:not(.pb-full) .pb-left, .pb-peek:not(.pb-full) .pb-right,
+.pb-peek:not(.pb-full) .pb-sel, .pb-peek:not(.pb-full) .pb-step, .pb-peek:not(.pb-full) .views { display: none !important; }
+.pb-peek:not(.pb-full) .pb-body { grid-template-columns: minmax(0, 1fr) !important; grid-template-rows: minmax(0, 1fr); }
+.pb-peek:not(.pb-full) .pb-center { grid-column: 1; grid-row: 1; }
+.pb-peek:not(.pb-full) .pb-stage, .pb-peek:not(.pb-full) .pb-flat { cursor: pointer; }
+.pb-peek:not(.pb-full) .pb-cta, .pb-mini:not(.pb-full) .pb-cta { display: inline-flex; align-items: center; gap: 10px; position: absolute; left: 50%; transform: translateX(-50%); z-index: 4; border: 0; border-radius: 99px; background: var(--brand); color: var(--brand-ink); font: 700 17px var(--body); padding: 14px 24px; box-shadow: 0 8px 24px #0b2a3a40; white-space: nowrap; cursor: pointer; }
+.pb-peek:not(.pb-full) .pb-cta { top: 50%; translate: 0 -50%; }
+.pb-cta .ic { width: 22px; height: 22px; }
+.pb-peek:not(.pb-full) .pb-status { text-align: center; }
+.pb-mini:not(.pb-full) .pb-cta { top: 10px; left: 10px; transform: none; padding: 8px 14px; font-size: 14px; }
+.pb-mini:not(.pb-full) .pb-bar, .pb-mini:not(.pb-full) .pb-save, .pb-mini:not(.pb-full) .pb-right, .pb-mini:not(.pb-full) .views { display: none !important; }
+.pb-mini:not(.pb-full) .pb-left { display: flex !important; }
+.pb-mini-tools { display: none; }
+.pb-mini:not(.pb-full) .pb-mini-tools { display: flex; gap: 4px; position: absolute; top: 8px; right: 8px; z-index: 4; background: color-mix(in srgb, var(--surface) 90%, transparent); border: 1px solid var(--line); border-radius: 12px; padding: 2px; }
+/* De les in de editor: wat nodig is valt op, en Schakel zegt na elke stap of hij klopt. */
+.pb-tile { position: relative; }
+.pb-tile.need { border-color: var(--brand); border-width: 2px; background: color-mix(in srgb, var(--brand) 8%, var(--surface)); }
+.pb-tile.rest { opacity: .55; }
+.pb-tile.rest:hover, .pb-tile.rest[aria-pressed="true"] { opacity: 1; }
+.pb-need { position: absolute; top: -7px; right: -4px; background: var(--brand); color: var(--brand-ink); font: 700 10px var(--body); padding: 1px 6px; border-radius: 99px; }
+.pb-left { padding-top: 10px; }
+.pb-status .say.bad { color: var(--plus); }
+.pb-status .say.good { color: var(--ok); }
+#pb-next:empty { display: none; }
+#pb-next .btn { width: 100%; min-height: 44px; }
+.pb-testbox p { margin: 0 0 4px; font-size: 14px; }
+.pb-tests { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 4px 6px; font-size: 13px; }
+.pb-tests li { padding: 3px 8px; border: 1px solid var(--line); border-radius: 99px; background: var(--surface); }
+.pb-tests li.ok { border-color: var(--ok); color: var(--ok); font-weight: 700; }
+.pb-tests li.now { box-shadow: inset 0 0 0 2px var(--brand); }
+.pb-why { color: var(--plus); font-size: 14px; }
+.btn.glow { box-shadow: 0 0 0 4px color-mix(in srgb, var(--ok) 45%, transparent); animation: pb-glow 1.6s ease-in-out infinite; }
+@keyframes pb-glow { 50% { box-shadow: 0 0 0 8px color-mix(in srgb, var(--ok) 15%, transparent); } }
+@media (prefers-reduced-motion: reduce) { .btn.glow { animation: none; } }
+.pb-mini:not(.pb-full):not(.pb-testing) .pb-inputs { display: none; }
