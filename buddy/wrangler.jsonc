@@ -1,0 +1,27 @@
+// Cloudflare Workers-instellingen voor het chatmaatje. Zie LEESMIJ.md voor het eenmalig instellen.
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "schakel-maatje",
+  "main": "src/cloudflare.ts",
+  "compatibility_date": "2026-12-01",
+  "compatibility_flags": ["nodejs_compat"],
+  "observability": { "enabled": true },
+  // Elke nacht om 3 uur (UTC) oude chats weghalen.
+  "triggers": { "crons": ["0 3 * * *"] },
+  "d1_databases": [
+    // Vul hier de database_id in die "npx wrangler d1 create maatje" teruggeeft.
+    { "binding": "DB", "database_name": "maatje", "database_id": "VUL-IN", "migrations_dir": "migrations" }
+  ],
+  // Hooguit 8 vragen per minuut per afzender.
+  "ratelimits": [
+    { "name": "LIMIT", "namespace_id": "1001", "simple": { "limit": 8, "period": 60 } }
+  ],
+  "vars": {
+    "SITE_URL": "https://renevanes.github.io/schakel/",
+    "HERKOMSTEN": "https://renevanes.github.io,https://app.schakel.invalid",
+    "MODEL": "claude-opus-5-5",
+    "ANALYSE_MODEL": "claude-opus-5-5",
+    "BEWAARDAGEN": "90",
+    "MAX_PER_DAG": "2000"
+  }
+}

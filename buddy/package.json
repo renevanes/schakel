@@ -1,0 +1,25 @@
+{
+  "name": "schakel-maatje",
+  "private": true,
+  "license": "MIT",
+  "description": "De chatserver van het Schakel-chatmaatje. Zie LEESMIJ.md.",
+  "type": "module",
+  "engines": {
+    "node": ">=22.13"
+  },
+  "scripts": {
+    "typecheck": "tsc --noEmit",
+    "start": "node --experimental-strip-types src/node.ts",
+    "cloudflare": "wrangler dev",
+    "uitrollen": "wrangler d1 migrations apply maatje --remote && wrangler deploy"
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "^1.17.0"
+  },
+  "devDependencies": {
+    "@cloudflare/workers-types": "^5.20261203.1",
+    "@types/node": "^26.6.11",
+    "typescript": "^7.0.2",
+    "wrangler": "^4.171.1"
+  }
+}

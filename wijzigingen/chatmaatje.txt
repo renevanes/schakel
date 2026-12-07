@@ -1,0 +1,1 @@
+Beheer heeft een nieuwe plek voor de chatanalyse van het chatmaatje. Het maatje zelf verschijnt op de site zodra de chatserver draait.

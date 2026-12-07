@@ -1,7 +1,9 @@
 import { createHash } from 'node:crypto';
 import { existsSync, readFileSync } from 'node:fs';
 import { defineConfig, type Plugin } from 'vite';
+import { en } from './src/content/en';
 import { nl } from './src/content/nl';
+import { knowledge } from './src/buddy-knowledge';
 import { kits } from './src/kits';
 
 /**
@@ -14,7 +16,7 @@ function offline(): Plugin {
     name: 'schakel-offline',
     apply: 'build',
     generateBundle(_, bundle) {
-      const built = Object.keys(bundle).filter((f) => f !== 'index.html' && (!/\.woff2?$/.test(f) || /-latin-(?!ext)[^/]*\.woff2$/.test(f)));
+      const built = Object.keys(bundle).filter((f) => f !== 'index.html' && !f.startsWith('kennis-') && (!/\.woff2?$/.test(f) || /-latin-(?!ext)[^/]*\.woff2$/.test(f)));
       const files = ['./', 'manifest.webmanifest', 'favicon.svg', 'icons/icon-192.png', 'icons/icon-512.png', ...built.sort()];
       const version = (JSON.parse(readFileSync('changelog.json', 'utf8')) as { version: string }[])[0].version;
       const id = createHash('sha1').update(version + '|' + files.join('|')).digest('hex').slice(0, 10);
@@ -49,6 +51,9 @@ function data(): Plugin {
       this.emitFile({ type: 'asset', fileName: 'onderdelen.json', source: JSON.stringify({ checked: nl.checked, parts: nl.parts }, null, 2) });
       const boxes = kits(nl).map((k) => ({ ...k, items: k.items.map((i) => ({ ...i, name: nl.parts[i.part].name, price: nl.parts[i.part].price, shop: nl.parts[i.part].shop, url: nl.parts[i.part].url })) }));
       this.emitFile({ type: 'asset', fileName: 'startdozen.json', source: JSON.stringify({ checked: nl.checked, boxes }, null, 2) });
+      /* De kennis van het chatmaatje: de chatserver leest hem hier (zie buddy/LEESMIJ.md). Hij hoeft niet offline op het toestel. */
+      this.emitFile({ type: 'asset', fileName: 'kennis-nl.txt', source: knowledge(nl, 'nl') });
+      this.emitFile({ type: 'asset', fileName: 'kennis-en.txt', source: knowledge(en, 'en') });
     },
   };
 }

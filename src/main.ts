@@ -10,6 +10,7 @@ import { earn } from './rewards';
 import { renderPractice } from './practice';
 import { BoardPlan } from './board-plan';
 import { benchList } from './bench';
+import { mountBuddy } from './buddy';
 /**
  * Schakel: de lessen, het woordenboek en de navigatie. De andere schermen staan in pages.ts.
  * Een les loopt in vaste fasen: doel, proberen, voorspellen, bouwen, testen, snappen, verder.
@@ -376,4 +377,5 @@ if ('serviceWorker' in navigator && import.meta.env.PROD && !/SchakelApp\//.test
 window.addEventListener('beforeinstallprompt', (e) => { e.preventDefault(); install.event = e as unknown as { prompt(): Promise<unknown> }; if (location.hash === '#meer') route(); });
 window.addEventListener('hashchange', route);
 void restoreGoogle().then(route);
+mountBuddy();
 
