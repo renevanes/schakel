@@ -27,7 +27,7 @@ import type { Stage } from './stage';
 import { figure, thumb } from './art';
 import { renderBuildTest } from './bouwtest';
 import { realWorldCard } from './real-world';
-import { lessonScene, sceneKind, type StairFloor } from './lesson-scenes';
+import { beginSamWalk, finishSamWalk, lessonScene, samWalkElapsed, sceneKind, type StairFloor } from './lesson-scenes';
 import { videos } from './content/videos';
 import { renderModule, renderTheory } from './theory';
 import { renderGame } from './games';
@@ -109,9 +109,9 @@ function renderLesson(id: number, returnTo?: string): void {
   const phases: Phase[] = tour ? ['doel', 'bouw', 'voorspel', 'snap', 'verder'] : built ? ['doel', 'probeer', 'voorspel', 'bouw', 'test', 'snap', 'verder'] : ['doel', 'probeer', 'voorspel', 'snap', 'verder'];
   const partNames = L.parts.length ? benchList(L) : "";
   const scene = sceneKind(L.slug);
-  let floor: StairFloor = 'down', walking = false, sceneBoard = false;
+  let floor: StairFloor = 'down', walkStarted: number | undefined, sceneBoard = false;
   const sceneText = scene === 'stairs' ? t('Zet beneden het licht aan, loop naar boven en probeer de andere schakelaar.') : L.tryText;
-  const scenePanel = (out: Leds) => lessonScene(L,st,out,floor,walking);
+  const scenePanel = (out: Leds) => lessonScene(L,st,out,floor,samWalkElapsed(walkStarted));
   const sceneControls = (out: Leds) => scene === 'stairs' ?
     scenePanel(out) :
     scenePanel(out) + '<div class="card stack">' + controls(L,st,out) + '</div>';
@@ -130,6 +130,7 @@ function renderLesson(id: number, returnTo?: string): void {
     (built ? '<div class="stage" id="stage" hidden><div class="views"><button type="button" data-view="top">' + t('Van boven') + '</button><button type="button" data-view="all">' + t('Hele bord') + '</button></div><span class="hint">' + t('Sleep om te draaien') + '</span></div>' : '') +
     '<section id="card" class="stack"></section>';
   const card = $('#card');
+  card.addEventListener('animationend',e=>{ if(e.animationName==='stair-walk') { walkStarted=undefined; finishSamWalk(card,floor); } });
   const nav = (primary: string, back = true) => '<div class="row">' + (back && ph > 0 ? '<button class="btn" type="button" data-go="-1">' + t('Terug') + '</button>' : '') + '<button class="btn primary" type="button" data-go="1">' + primary + '</button></div>';
 
   function body(phase: Phase, out: Leds): string {
@@ -252,7 +253,8 @@ function renderLesson(id: number, returnTo?: string): void {
     if (d.go) go(+d.go);
     else if (d.view && stage) { if (d.view === 'top') stage.viewTop(); else stage.viewAll(); }
     else if ('sceneWalk' in d) {
-      floor = floor === 'down' ? 'up' : 'down'; walking = true; render(); walking = false;
+      if (samWalkElapsed(walkStarted) !== false) return;
+      floor = floor === 'down' ? 'up' : 'down'; walkStarted = beginSamWalk(); render();
       card.querySelector<HTMLButtonElement>('[data-scene-walk]')?.focus({ preventScroll:true });
     }
     else if ('sceneBoard' in d) {

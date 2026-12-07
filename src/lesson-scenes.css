@@ -35,9 +35,7 @@
 .scene-n { font: 700 13px var(--mono); fill: #d6f7ef; }
 .stair-solid { fill: #3c6577; }
 .stair-edge { fill: none; stroke: #b6d2d7; stroke-width: 3; stroke-linejoin: round; }
-.walker-face { fill: #ffd99c; }
-.walker-body { fill: none; stroke: #80e9c9; stroke-width: 4; stroke-linecap: round; }
-.scene-walker.walking { animation: stair-walk .75s ease-out both; }
+.scene-walker.walking { animation: stair-walk 2.4s linear var(--sam-delay, 0ms) both; }
 .scene-walker.down.walking { animation-direction: reverse; }
 .bike-wheel { fill: none; stroke: #60899b; stroke-width: 5; }
 .stair-controls { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: .45rem; padding: .65rem .65rem 0; }
@@ -80,12 +78,19 @@
 .scene-walker.up { transform: translate(306px,65px); }
 @keyframes stair-walk {
   0% { transform: translate(110px,189px); }
-  16% { transform: translate(141px,175px); }
-  36% { transform: translate(181px,146px); }
-  55% { transform: translate(220px,117px); }
-  74% { transform: translate(266px,78px); }
+  10% { transform: translate(136px,177px); }
+  20% { transform: translate(153px,163px); }
+  30% { transform: translate(170px,149px); }
+  40% { transform: translate(187px,135px); }
+  50% { transform: translate(204px,121px); }
+  60% { transform: translate(221px,107px); }
+  70% { transform: translate(238px,93px); }
+  80% { transform: translate(255px,79px); }
+  90% { transform: translate(272px,65px); }
   100% { transform: translate(306px,65px); }
 }
 .stair-controls .stair-switch { display: grid; justify-items: center; gap: .25rem; }
 .stair-state { padding: .08rem .5rem; border-radius: 999px; background: var(--bg); border: 1px solid var(--line); font: 700 .8rem var(--mono); white-space: nowrap; }
 .stair-switch[aria-pressed="true"] .stair-state { background: #ffe2a8; border-color: #b37a30; color: #41290e; }
+
+.stair-controls [aria-disabled='true'] { cursor: wait; }
