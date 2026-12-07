@@ -1,5 +1,12 @@
 [
   {
+    "version": "0.38",
+    "date": "2026-12-07",
+    "changes": [
+      "Bovenaan staat een smalle header met het logo, de paginatitel en je bouwprofiel. Hij verdwijnt als je naar beneden scrollt en komt terug zodra je omhoog scrollt."
+    ]
+  },
+  {
     "version": "0.37",
     "date": "2026-12-07",
     "changes": [
