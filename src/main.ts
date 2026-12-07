@@ -31,7 +31,7 @@ import { videos } from './content/videos';
 import { renderModule, renderTheory } from './theory';
 import { renderGame } from './games';
 import { renderExercises } from './exercises';
-import { renderProefbord, VARIANTS } from './proefbord';
+import { leaveProefbord, onProefbord, renderProefbord, VARIANTS } from './proefbord';
 import { boardExplorer, computerSim, renderAbout, renderHome, renderLearn, renderMore, renderNews, renderOrder, renderProgress } from './pages';
 import { digitSvg, metaBadges, ioFigure, loopFigure, partStrip, predictFigure, readAloud, screenHero, storyFigure } from './visuals';
 import { lessonGuide, $, C, LED_CSS, install, lessonById, linkTerms, partRow, rich, save, store, view } from './shared';
@@ -144,7 +144,8 @@ function renderLesson(id: number, returnTo?: string): void {
       }
       case 'bouw': {
         const s = L.steps[step];
-        return (step === 0 && !tour ? '<details class="card plan"><summary>' + t('Leg dit klaar') + '</summary>' + partNames + '</details>' : '') +
+        return (step === 0 && !tour && onProefbord(L) ? '<div class="card stack"><p><b>' + t('Hoe bouw je deze les?') + '</b> ' + t('Met echte onderdelen volg je de stappen hieronder. Nog geen onderdelen, of wil je eerst oefenen? Bouw hem dan op het proefbord. Schakel kijkt elke stap na en zegt wat er misgaat.') + '</p><div class="row"><a class="btn" href="#proefbord-les-' + L.slug + '">' + t('Bouw op het proefbord') + '</a></div></div>' : '') +
+          (step === 0 && !tour ? '<details class="card plan"><summary>' + t('Leg dit klaar') + '</summary>' + partNames + '</details>' : '') +
           '<div class="card step"><div class="count"><span>' + (tour ? t('Onderdeel ') : t('Stap ')) + (step + 1) + t(' van ') + L.steps.length + '</span><span class="dots">' + L.steps.map((_, i) => '<i class="' + (i <= step ? 'on' : '') + '"></i>').join('') + '</span></div>' +
           (tour || s.kept ? '' : partStrip(s.add)) + (tour ? '<p>' + rich(s.text) + '</p>' : todo(s.text)) +
           (tour ? figure(s.add[0]?.t, s.add[0]?.t === 'chip' ? s.add[0].type : undefined) + '<p class="why"><b>' + t('Waar is het voor?') + '</b> ' + s.why + '</p><p class="why"><b>' + t('Goed om te weten:') + '</b> ' + s.without + '</p>'
@@ -173,6 +174,7 @@ function renderLesson(id: number, returnTo?: string): void {
         return lessonReward + '<h2>' + t('Verder, als je wilt') + '</h2><p class="note">' + t('Je bent klaar met deze les. Alles hieronder is extra.') + '</p>' +
           (inChapter.every((l) => store.done[l.slug]) ? '<div class="card stack safe"><h3>' + t('Hoofdstuk ') + chapter.title + t(' is klaar') + '</h3><p>' + t('Je hebt alle ') + inChapter.length + t(' lessen van dit hoofdstuk gedaan. Bij ') + '<a href="#voortgang">' + t('Mijn voortgang') + '</a>' + t(' zie je wat je al kunt.') + '</p></div>' : '') +
           '<a class="btn" href="#oefenen-' + L.id + '">' + t('Oefen deze les in drie vragen') + '</a>' +
+          (onProefbord(L) ? '<div class="card stack"><h3>' + t('Wat als je iets verandert?') + '</h3><p class="note">' + t('Open deze schakeling op het proefbord. Verschuif een draadje, draai een lampje om of haal een stroomrem weg. Schakel laat zien wat er dan gebeurt en waarom.') + '</p><div class="row"><a class="btn" href="#proefbord-bewerk-' + L.slug + '">' + t('Bewerk op het proefbord') + '</a></div></div>' : '') +
           (VARIANTS[L.slug] ? '<div class="card stack"><h3>' + t('Nog een keer, maar anders') + '</h3><p class="note">' + t('Bouw een variant op het proefbord. Schakel kijkt na of hij werkt.') + '</p><div class="row">' + VARIANTS[L.slug].map((n) => '<a class="btn" href="#proefbord-' + n + '">' + PROEF_TITLES()[n] + '</a>').join('') + '</div></div>' : '') +
           '<div class="card stack"><h3>' + t('Uitdaging') + '</h3><p>' + L.challenge + '</p>' + (L.slug === 'de-rekenmachine' ? '<details><summary>' + t('Controleer je antwoord') + '</summary><p>' + t('15 + 15 = 30. De lampjes 16, 8, 4 en 2 branden. Het lampje van 1 is uit. Met alle vijf aan zou je 31 lezen.') + '</p></details>' : '') + '</div>' +
           '<details class="card fold"><summary>' + t('Hoe werkt dit echt?') + '</summary>' + lvl(1) + '</details>' +
@@ -344,12 +346,14 @@ const PAGES: Record<string, { tab: string; render: () => void; sub?: boolean }> 
 
 function route(): void {
   if (stage) { stage.dispose(); stage = null; }
+  leaveProefbord();
   clearInterval(ticker); clearInterval(fastTicker); clearTimeout(tapTimer);
   view.onclick = null; view.onchange = null;
   const h = (location.hash || '#start').slice(1), m = parseLessonHash(h), page = (h.startsWith('proefbord-') ? PAGES.proefbord : h.startsWith('theorie-') || h.startsWith('cursus-') || h.startsWith('spel-') || h.startsWith('meer-oefenen-') ? PAGES.theorie : h.startsWith('werktafel-') ? PAGES.werktafel : h.startsWith('project-') ? PAGES.projecten : PAGES[h]) ?? PAGES.start;
   const chapter = /^hoofdstuk-(\d+)$/.exec(h);
   const practice = /^oefenen-(\d+)$/.exec(h);
-  if (/^proefbord-\d+$/.test(h)) renderProefbord(+h.slice(10)); else if (h.startsWith('meer-oefenen-')) renderExercises(h.slice(13)); else if (h.startsWith('cursus-')) { if (!renderCourse(h)) renderTheory(); } else if (h.startsWith('theorie-')) renderModule(h.slice(8)); else if (h.startsWith('spel-')) renderGame(h.slice(5)); else if (practice) renderPractice(lessonById(+practice[1])); else if (chapter) renderLearn(+chapter[1]); else if (m) renderLesson(m.id, m.returnTo); else page.render();
+  const board = /^proefbord-(les|bewerk)-(.+)$/.exec(h), boardLesson = board ? C.lessons.find((l) => l.slug === board[2]) : undefined;
+  if (boardLesson && onProefbord(boardLesson)) renderProefbord({ lesson: boardLesson, mode: board![1] === 'les' ? 'bouw' : 'bewerk' }); else if (/^proefbord-\d+$/.test(h)) renderProefbord(+h.slice(10)); else if (h.startsWith('meer-oefenen-')) renderExercises(h.slice(13)); else if (h.startsWith('cursus-')) { if (!renderCourse(h)) renderTheory(); } else if (h.startsWith('theorie-')) renderModule(h.slice(8)); else if (h.startsWith('spel-')) renderGame(h.slice(5)); else if (practice) renderPractice(lessonById(+practice[1])); else if (chapter) renderLearn(+chapter[1]); else if (m) renderLesson(m.id, m.returnTo); else page.render();
   if (!m && page.sub) view.insertAdjacentHTML('afterbegin', '<a class="back" href="#meer">' + t('← Meer') + '</a>');
   const tab = m || chapter || practice ? 'leren' : page.tab;
   document.querySelectorAll<HTMLElement>('.tabs a').forEach((a) => { if (a.dataset.tab === tab) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); });
