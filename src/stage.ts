@@ -23,7 +23,14 @@ export interface EditHandlers {
   movable(p: Part): boolean;
   move(p: Part, dc: number, dr: number): void;
   moveEnd(p: Part, end: 0 | 1, to: string): void;
+  /** Wat er zou komen als je dit onderdeel hierheen sleept, en of het past. */
+  propose(p: Part, how: { dc: number; dr: number } | { end: 0 | 1; to: string }): { part: Part | null; ok: boolean; text: string };
+  /** De muis zweeft boven het bord zonder te klikken, of verlaat het (hole null). x en y zijn schermcoördinaten. */
+  hover(hole: string | null, x: number, y: number): void;
+  /** Tijdens slepen: het voorbeeld en de uitleg bij de vinger. Leeg als het slepen stopt. */
+  say(text: string, ok: boolean, x: number, y: number): void;
 }
+const GREEN = 0x2fd060;
 const RED = 0xff2a2a;
 interface View { th: number; ph: number; r: number; x: number; z: number }
 interface Flow { pts: T.Vector3[]; cum: number[]; total: number; dots: T.Mesh[] }
@@ -54,6 +61,7 @@ export class Stage {
   private sel: Part | null = null;
   private ray = new T.Raycaster();
   private dragRing: T.Mesh | null = null;
+  private previewGroup = new T.Group();
 
   constructor(private el: HTMLElement, private rows = 30, private boards = 1) {
     this.renderer = new T.WebGLRenderer({ antialias: true, alpha: true });
@@ -62,7 +70,7 @@ export class Stage {
     this.scene.add(new T.HemisphereLight(0xffffff, 0x8a8f99, 1.5));
     const sun = new T.DirectionalLight(0xffffff, 1.6);
     sun.position.set(10, 30, 18);
-    this.scene.add(sun, this.root, this.rings, this.flowGroup);
+    this.scene.add(sun, this.root, this.rings, this.flowGroup, this.previewGroup);
     this.board();
     this.dimCanvas.width = BOARD_W * this.boards * 12; this.dimCanvas.height = (this.rows + 2) * 12;
     this.dimTex = new T.CanvasTexture(this.dimCanvas);
@@ -363,6 +371,41 @@ export class Stage {
     const pts = parts.flatMap((p) => terminals(p, this.state).map((h) => this.pos(h)));
     if (pts.length) this.focus(pts, 26);
   }
+  /**
+   * Een voorbeeld van een onderdeel voordat je het neerzet: groen als het past, rood als het niet kan.
+   * De strips waar de pootjes in komen lichten op, zodat je ziet wat er straks aan elkaar vastzit.
+   */
+  preview(part: Part | null, ok: boolean): void {
+    this.previewGroup.traverse((o) => {
+      if (o instanceof T.Mesh) { o.geometry.dispose(); for (const m of Array.isArray(o.material) ? o.material : [o.material]) m.dispose(); }
+      if (o instanceof T.Sprite) { o.material.map?.dispose(); o.material.dispose(); }
+    });
+    this.previewGroup.clear();
+    if (!part) return;
+    const keep = [this.ledObjs, this.segObjs, this.btnObjs] as const, outer = this.group, mats = this.mats;
+    let b: Built;
+    try { b = this.build(part, -1); } catch { this.group = outer; this.mats = mats; return; }
+    [this.ledObjs, this.segObjs, this.btnObjs] = keep;
+    this.group = outer; this.mats = mats;
+    const tint = ok ? GREEN : RED;
+    b.group.traverse((o) => {
+      if (!(o instanceof T.Mesh)) return;
+      for (const m of Array.isArray(o.material) ? o.material : [o.material]) { m.transparent = true; m.opacity = Math.min(m.opacity, 0.75); if (m instanceof T.MeshStandardMaterial) { m.emissive.setHex(tint); m.emissiveIntensity = 0.5; } }
+    });
+    this.previewGroup.add(b.group);
+    const strips = new Set<string>();
+    for (const h of terminals(part, this.state)) {
+      if (h.row < 1 || h.row > this.rows) continue;
+      const key = h.rail ? h.col : h.net;
+      if (strips.has(key)) continue;
+      strips.add(key);
+      const left = 'abcde'.includes(h.col), x = h.rail ? X[h.col] : left ? (X.a + X.e) / 2 : (X.f + X.j) / 2;
+      const geo = h.rail ? new T.PlaneGeometry(0.8, this.rows) : new T.PlaneGeometry(X.e - X.a + 0.9, 0.8);
+      const bar = new T.Mesh(geo.rotateX(-Math.PI / 2), new T.MeshBasicMaterial({ color: tint, transparent: true, opacity: 0.35, depthWrite: false }));
+      bar.position.set(x, 0.02, h.rail ? (this.rows - 1) / 2 : h.row - 1);
+      this.previewGroup.add(bar);
+    }
+  }
   /** Zet de bediening voor het proefbord aan: tikken, slepen en pootjes verzetten. */
   enableEdit(h: EditHandlers): void { this.edit = h; }
   private pointer(cx: number, cy: number): T.Vector3 | null {
@@ -506,7 +549,7 @@ export class Stage {
     let pinch = 0;
     type Drag = { kind: 'orbit' | 'part' | 'end'; sx: number; sy: number; moved: boolean; part: Part | null; built?: Built; from?: string; to?: string; end?: 0 | 1 };
     let drag: Drag | null = null;
-    const cancel = () => { if (drag?.built) drag.built.group.position.set(0, 0, 0); if (this.dragRing) { this.scene.remove(this.dragRing); this.dragRing = null; } drag = null; };
+    const cancel = () => { if (drag?.built) drag.built.group.visible = true; if (this.dragRing) { this.scene.remove(this.dragRing); this.dragRing = null; } if (drag && drag.kind !== 'orbit') { this.preview(null, false); this.edit?.say('', true, 0, 0); } drag = null; };
     el.addEventListener('pointerdown', (e) => {
       el.setPointerCapture(e.pointerId); ptr.set(e.pointerId, [e.clientX, e.clientY]); pinch = 0;
       if (ptr.size > 1) { cancel(); return; }
@@ -522,7 +565,7 @@ export class Stage {
     });
     el.addEventListener('pointermove', (e) => {
       const prev = ptr.get(e.pointerId);
-      if (!prev) return;
+      if (!prev) { if (this.edit && e.pointerType === 'mouse') this.edit.hover(this.holeAt(e.clientX, e.clientY), e.clientX, e.clientY); return; }
       ptr.set(e.pointerId, [e.clientX, e.clientY]);
       if (drag && Math.hypot(e.clientX - drag.sx, e.clientY - drag.sy) > 6) drag.moved = true;
       if (drag && drag.kind !== 'orbit') {
@@ -531,7 +574,11 @@ export class Stage {
         if (!to) return;
         drag.to = to;
         const a = this.parseFree(drag.from), b = this.parseFree(to);
-        if (drag.kind === 'part' && drag.built) drag.built.group.position.set(X[b.col] - X[a.col], 0.4, b.row - a.row);
+        const how = drag.kind === 'part' ? { dc: COLS.indexOf(b.col) - COLS.indexOf(a.col), dr: b.row - a.row } : { end: drag.end!, to };
+        const next = drag.part && this.edit ? this.edit.propose(drag.part, how) : null;
+        if (drag.built) drag.built.group.visible = false;
+        this.preview(next?.part ?? null, !!next?.ok);
+        this.edit?.say(next?.text ?? '', !!next?.ok, e.clientX, e.clientY);
         if (drag.kind === 'end') {
           if (!this.dragRing) { this.dragRing = new T.Mesh(new T.RingGeometry(0.3, 0.6, 24).rotateX(-Math.PI / 2), new T.MeshBasicMaterial({ color: AMBER, depthTest: false })); this.dragRing.renderOrder = 8; this.scene.add(this.dragRing); }
           this.dragRing.position.set(X[b.col], 0.05, b.row - 1);
@@ -563,6 +610,7 @@ export class Stage {
     };
     el.addEventListener('pointerup', up);
     el.addEventListener('pointercancel', up);
+    el.addEventListener('pointerleave', (e) => { if (!ptr.size && this.edit) this.edit.hover(null, e.clientX, e.clientY); });
     el.addEventListener('wheel', (e) => { e.preventDefault(); this.goal.r = Math.max(12, Math.min(this.maxR(), this.goal.r * (1 + Math.sign(e.deltaY) * 0.08))); }, { passive: false });
   }
   private parseFree(h: string): { col: string; row: number } {
