@@ -1,3 +1,4 @@
+import { samCallout } from './sam';
 import { stepPicture } from './course-pictures';
 import { mountStairScene } from './lesson-scenes';
 import { course, levels, type CourseChapter, type Level, type Words } from './content/course';
@@ -42,6 +43,7 @@ export function courseOverview(): string {
     '<button type="button" class="course-peek" data-course-peek>' + t('Of probeer eerst de machine') + '</button>' +
     '<p class="course-meta">' + t('Geen voorkennis of onderdelen nodig om te beginnen') + '</p></div>' +
     '<figure class="course-machine"><img src="' + board + '" width="560" height="340" alt=""><figcaption>' + t('Illustratie: een eigen computer met een uitslag op het scherm') + '</figcaption></figure></header>' +
+    samCallout(t('Op ontdekking met Sam'),t('Voorspel wat er gebeurt, verander één ding en kijk of je gelijk had.'),t('Hulp van Sam')) +
     '<details class="course-teaser card"><summary><span class="course-emblem" aria-hidden="true">' + courseSymbol('programma') + '</span><span><b>' + t('Probeer alvast het eindresultaat') + '</b><small>' + t('Kijk wat er gebeurt als je dezelfde machine een andere volgorde geeft.') + '</small></span></summary>' +
     '<p>' + t('Tik vier keer op Volgende tik. Kijk naar het scherm. Kies daarna Andere volgorde en probeer het nog eens. Je hoeft nu nog niet te snappen hoe het werkt.') + '</p><div data-course-intro></div></details>' +
     '<section class="course-journey stack" aria-labelledby="course-journey"><div class="course-journey-head"><div><p class="course-tag">' + t('Jouw bouwroute') + '</p><h2 id="course-journey">' + t('Van één lampje tot een programma') + '</h2></div><p class="course-score">' + done + ' / ' + course.length + ' ' + t('hoofdstukken afgerond') + '</p></div>' +
@@ -114,6 +116,7 @@ export function renderCourse(hash: string): boolean {
     copy(basic ? guide.hook : ch.title) + '</h1>' + (!basic ? '<p>' + copy(ch.goal) + '</p>' : '') +
     '</div><div class="course-lesson-art">' + courseSymbol(ch.key) + '</div></header>' +
     (basic ? walk + lab + stairs + quiz : nav(ch, level) + explain + lab + stairs) +
+    samCallout(t('Loop je vast?'),t('Sam heeft een tip bij je les.'),t('Bekijk Sams tip')) +
     '<section class="card stack course-task" id="course-task" aria-labelledby="course-task-title" tabindex="-1"><h2 id="course-task-title">' +
     t('Probeer het in de bouwles') + '</h2><p>' + copy(ch.practice.task) +
     '</p><div class="row">' + target + '</div><details><summary>' + t('Bekijk de verwachte uitkomst') +

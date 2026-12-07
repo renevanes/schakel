@@ -1,11 +1,8 @@
-/**
- * Het chatmaatje: een knop rechtsonder die een chatvenster opent. Vragen gaan naar de chatserver uit buddy/,
- * die Claude laat antwoorden met de kennis van de site. Zonder adres in buddy-config.json blijft het maatje weg.
- * Het gesprek blijft alleen in dit tabblad staan. Geen nieuwe vensters: dit draait ook in de Android-app.
- */
+/** Sam biedt ingebouwde lestips. De AI-chat verschijnt pas met een ingestelde chatserver. */
 import config from './buddy-config.json';
 import { answerHtml, forServer, newSession, pageSummary, type Turn } from './buddy-core';
 import { lang, t } from './i18n';
+import { samPortrait, samTip } from './sam';
 
 const KEY = 'schakel.maatje';
 const OK_KEY = 'schakel.maatje.ok';
@@ -28,40 +25,44 @@ const ERRORS = (): Record<string, string> => ({
 });
 
 export function mountBuddy(): void {
-  if (!buddyUrl || document.getElementById('buddy')) return;
+  if (document.getElementById('buddy')) return;
   let state = load();
   let busy = false;
   const save = () => { try { sessionStorage.setItem(KEY, JSON.stringify(state)); } catch { /* alleen voor dit bezoek */ } };
 
   const open = document.createElement('button');
   open.type = 'button';
-  open.className = 'buddy-open';
+  open.className = 'buddy-open sam-open';
   open.setAttribute('aria-expanded', 'false');
   open.setAttribute('aria-controls', 'buddy');
-  open.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><circle cx="9" cy="10.5" r="1.2" fill="currentColor"/><circle cx="15" cy="10.5" r="1.2" fill="currentColor"/></svg><span></span>';
-  open.querySelector('span')!.textContent = t('Vraag het maatje');
+  open.innerHTML = samPortrait()+'<span></span>';
+  open.querySelector('span')!.textContent = 'Sam';
+  open.setAttribute('aria-label', t('Hulp van Sam'));
 
   const panel = document.createElement('section');
   panel.id = 'buddy';
   panel.className = 'buddy';
   panel.hidden = true;
   panel.setAttribute('role', 'dialog');
-  panel.setAttribute('aria-label', t('Chatmaatje'));
+  panel.setAttribute('aria-labelledby', 'sam-buddy-title');
   panel.innerHTML =
-    '<header><h2></h2><button type="button" class="buddy-new"></button><button type="button" class="buddy-close"></button></header>' +
+    '<header><div class="sam-buddy-name">'+samPortrait()+'<div><h2 id="sam-buddy-title" tabindex="-1">Sam</h2><small></small></div></div><button type="button" class="buddy-new"></button><button type="button" class="buddy-close"></button></header>' +
     '<div class="buddy-log" aria-live="polite"></div>' +
     '<form class="buddy-form"><textarea rows="2" maxlength="1000" required></textarea><button class="btn primary" type="submit"></button></form>' +
     '<p class="buddy-note"></p>';
   const q = <E extends HTMLElement>(s: string) => panel.querySelector<E>(s)!;
-  q('h2').textContent = t('Chatmaatje');
+  q('.sam-buddy-name small').textContent = buddyUrl ? t('AI-maatje') : t('Leshulp');
   q('.buddy-new').textContent = t('Nieuw gesprek');
+  q('.buddy-new').hidden = !buddyUrl;
   q('.buddy-close').textContent = t('Sluiten');
-  q('.buddy-close').setAttribute('aria-label', t('Chatmaatje sluiten'));
+  q('.buddy-close').setAttribute('aria-label', t('Hulp van Sam sluiten'));
   const log = q('.buddy-log'), form = q<HTMLFormElement>('form'), input = q<HTMLTextAreaElement>('textarea'), send = q<HTMLButtonElement>('form button');
   input.placeholder = t('Typ je vraag…');
   input.setAttribute('aria-label', t('Je vraag'));
   send.textContent = t('Stuur');
-  q('.buddy-note').textContent = t('Het maatje is een computer (AI) en kan zich vergissen. Kijk het na in de les.');
+  q('.buddy-note').textContent = buddyUrl ?
+    t('Sam is een computer (AI) en kan zich vergissen. Kijk het na in de les.') :
+    t('De AI-chat is nog niet aangesloten. Deze tips komen uit Schakel en werken ook zonder internet.');
   document.body.append(open, panel);
   document.body.classList.add('has-buddy');
 
@@ -92,9 +93,21 @@ export function mountBuddy(): void {
 
   function draw() {
     log.replaceChildren();
+    if (!buddyUrl) {
+      form.hidden = true;
+      const tip=samTip(location.hash), box=el(log,'div','buddy-msg buddy-maatje sam-tip');
+      el(box,'h3','',t('Tip bij deze pagina'));
+      el(box,'p','',tip.text);
+      const list=el(box,'ul','');
+      for(const [href,label] of tip.links) {
+        const link=el(el(list,'li',''),'a','',label) as HTMLAnchorElement;
+        link.href=href;
+      }
+      return;
+    }
     if (!localStorageOk()) {
       const box = el(log, 'div', 'buddy-msg buddy-maatje');
-      el(box, 'p', '', t('Hoi! Ik ben het chatmaatje van Schakel. Je kunt me alles vragen over de lessen, de onderdelen en de site.'));
+      el(box, 'p', '', t('Hoi, ik ben Sam, het AI-maatje van Schakel. Vraag me iets over de lessen, de onderdelen of de site.'));
       el(box, 'p', '', t('Let op: je vraag gaat via internet naar een AI (Claude). Schrijf nooit je naam, adres, school of andere persoonlijke dingen. We bewaren de vragen zonder naam, om de lessen beter te maken.'));
       const ok = el(box, 'button', 'btn primary', t('Begrepen')) as HTMLButtonElement;
       ok.type = 'button';
@@ -133,7 +146,7 @@ export function mountBuddy(): void {
 
   async function ask(question: string) {
     question = question.trim();
-    if (!question || busy) return;
+    if (!buddyUrl || !question || busy || !localStorageOk()) return;
     if (!navigator.onLine) { say(t('Het maatje werkt alleen met internet. De lessen zelf werken ook zonder.')); return; }
     state.beurten.push({ rol: 'kind', tekst: question });
     busy = true;
@@ -168,13 +181,25 @@ export function mountBuddy(): void {
     }
   }
 
+  let trigger: HTMLElement = open;
   function toggle(to: boolean) {
     panel.hidden = !to;
     open.hidden = to;
     open.setAttribute('aria-expanded', String(to));
-    if (to) { draw(); (form.hidden ? q<HTMLButtonElement>('.buddy-log .btn') : input)?.focus(); } else open.focus();
+    if (to) {
+      draw();
+      const target = !buddyUrl ? q('h2') : form.hidden ? panel.querySelector<HTMLElement>('.buddy-log .btn') : input;
+      target?.focus({preventScroll:true});
+    } else {
+      (trigger.isConnected && trigger.getClientRects().length ? trigger : open).focus({preventScroll:true});
+    }
   }
-  open.onclick = () => toggle(true);
+  open.onclick = () => { trigger=open; toggle(true); };
+  document.addEventListener('click',e=>{
+    const button=(e.target as Element).closest<HTMLElement>('[data-sam-help]');
+    if (button) { trigger=button; toggle(true); }
+  });
+  window.addEventListener('hashchange',()=> { if(!buddyUrl && !panel.hidden) draw(); });
   q('.buddy-close').onclick = () => toggle(false);
   q('.buddy-new').onclick = () => { state = { sessie: newSession(), beurten: [] }; save(); draw(); input.focus(); };
   panel.addEventListener('keydown', (e) => { if (e.key === 'Escape') toggle(false); });
@@ -183,6 +208,6 @@ export function mountBuddy(): void {
   /* Een link in een antwoord opent de pagina; op een smal scherm gaat het venster dan dicht. */
   log.addEventListener('click', (e) => {
     const a = (e.target as HTMLElement).closest('a');
-    if (a && window.matchMedia('(max-width: 700px)').matches) toggle(false);
+    if (a && (!buddyUrl || window.matchMedia('(max-width: 700px)').matches)) toggle(false);
   });
 }

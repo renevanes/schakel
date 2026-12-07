@@ -1,7 +1,8 @@
 import { describe, expect, it } from 'vitest';
+import { samTip } from '../src/sam';
 import { nl } from '../src/content/nl';
 import { en } from '../src/content/en';
-import { lessonScene, sceneKeys, sceneReading } from '../src/lesson-scenes';
+import { lessonScene, SAM_WALK_MS, samWalkElapsed, sceneKeys, sceneReading } from '../src/lesson-scenes';
 import { stepPicture } from '../src/course-pictures';
 import { course } from '../src/content/course';
 import { t } from '../src/i18n';
@@ -21,7 +22,7 @@ describe('visuele lessen',()=>{
     for (const A of [false,true]) for(const B of [false,true]){
       const out=l.logic({A,B});
       expect(lessonScene(l,{A,B},out)).toContain(A!==B?'stairs active':'stairs"');
-      const walk=lessonScene(l,{A,B},out,'up',true);
+      const walk=lessonScene(l,{A,B},out,'up',0);
       expect(walk).toContain('scene-walker up walking');
       expect(walk).toContain('stair-wall-glow');
       expect(walk).toContain('data-in="A"><span>'+t('Schakelaar beneden')+'</span><b class="stair-state">'+(A?t('1 = aan'):t('0 = uit')));
@@ -36,5 +37,24 @@ describe('visuele lessen',()=>{
   });
   it('geeft alle acht hoofdstukken elk drie beelden met een tekstalternatief',()=>{
     for(const ch of course) for(let i=0;i<3;i++) expect(stepPicture(ch.key,i)).toContain('<figcaption>');
+  });
+});
+
+describe('Sam op de trap en in de leshulp',()=>{
+  it('gebruikt passende tips bij de les, ook met een teruglink',()=>{
+    expect(samTip('#les-9?terug=cursus-poorten-begrijpen-opdracht').links[0][0]).toBe('#les-9');
+    expect(samTip('#cursus-geheugen-begrijpen').links[0][0]).toBe('#cursus-geheugen-begrijpen');
+    expect(samTip('#les-20').links[0][0]).toBe('#cursus-programma-begrijpen');
+    expect(samTip('#les-'+get('de-tikker').id).links[0][0]).toBe('#cursus-klok-begrijpen');
+    expect(samTip('#les-'+get('het-geheugenvakje').id).links[0][0]).toBe('#cursus-geheugen-begrijpen');
+  });
+  it('geeft de trapanimatie een nieuwe offset zonder van bestemming te wisselen',()=>{
+    const l=get('de-traplamp'), ms=samWalkElapsed(100,480);
+    expect(ms).toBe(380);
+    expect(samWalkElapsed(100,100)).toBe(0);
+    expect(samWalkElapsed(100,100+SAM_WALK_MS)).toBe(false);
+    expect(samWalkElapsed(undefined,100)).toBe(false);
+    expect(lessonScene(l,{A:true},{D1:1},'up',ms)).toContain('--sam-delay:-380ms');
+    expect(lessonScene(l,{},{} ,'down',ms)).toContain('data-sam-walker-art transform="scale(-1 1)"');
   });
 });
