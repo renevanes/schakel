@@ -22,7 +22,7 @@
 }
 * { box-sizing: border-box; }
 html { -webkit-text-size-adjust: 100%; }
-body { margin: 0; background: var(--bg); color: var(--ink); font: 400 17px/1.5 var(--body); padding-bottom: 76px; }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 400 17px/1.5 var(--body); padding-bottom: calc(108px + env(safe-area-inset-bottom, 0px)); }
 h1, h2, h3 { font-family: var(--display); line-height: 1.12; margin: 0; text-wrap: balance; }
 h1 { font-size: 30px; font-weight: 800; letter-spacing: -0.01em; }
 h2 { font-size: 22px; font-weight: 600; }
@@ -143,7 +143,10 @@ ul.plain, ol.plain { margin: 0; padding-left: 22px; display: flex; flex-directio
 .bignum { font: 800 54px/1 var(--display); font-variant-numeric: tabular-nums; }
 
 /* Tabbalk en uitlegvel */
-.tabs { position: fixed; left: 0; right: 0; bottom: 0; background: var(--surface); border-top: 1px solid var(--line); display: flex; justify-content: center; z-index: 5; padding-bottom: env(safe-area-inset-bottom, 0); }
+/* Vast onderaan elke pagina: de voettekst met de versie en daaronder de tabbalk. */
+.dock { position: fixed; left: 0; right: 0; bottom: 0; z-index: 5; background: var(--surface); border-top: 1px solid var(--line); padding-bottom: env(safe-area-inset-bottom, 0); }
+.dock .foot { margin: 0; padding: 4px 12px; text-align: center; font-size: 13px; line-height: 1.4; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.tabs { background: var(--surface); border-top: 1px solid var(--line); display: flex; justify-content: center; }
 .tabs a { flex: 1; max-width: 160px; text-align: center; padding: 14px 2px; font-size: 15px; text-decoration: none; color: var(--muted); font-weight: 700; border-top: 3px solid transparent; }
 .tabs a[aria-current="page"] { color: var(--brand); border-top-color: var(--brand); }
 .sheet { position: fixed; inset: 0; background: rgba(0, 0, 0, 0.45); display: none; align-items: flex-end; z-index: 10; }
@@ -192,7 +195,6 @@ button.pill { background: transparent; font-family: inherit; cursor: pointer; }
 .tiles a.soon { border-style: dashed; opacity: 0.75; }
 .tiles a.soon .icon { stroke: var(--muted); }
 .foot { text-align: center; padding: 6px 16px 10px; }
-#foot { margin-top: 28px; border-top: 1px solid var(--line); padding-top: 14px; }
 .total a { font: 400 15px var(--body); }
 .total.sum { border-top: 1px solid var(--line); padding-top: 10px; }
 .pick { display: flex; flex-direction: column; gap: 8px; align-items: flex-start; }
@@ -548,9 +550,9 @@ p.q { font: 600 18px var(--display); margin: 0; }
 .word.auto { font: inherit; }
 
 /* Het chatmaatje: een knop rechtsonder, boven het menu, en een venster dat op een telefoon het scherm vult. */
-.buddy-open { position: fixed; right: 14px; bottom: calc(80px + env(safe-area-inset-bottom, 0px)); z-index: 6; display: inline-flex; align-items: center; gap: 8px; min-height: 52px; padding: 10px 16px; border-radius: 99px; border: 0; background: var(--brand); color: var(--brand-ink); font: 700 16px var(--body); box-shadow: 0 4px 14px rgba(0, 0, 0, 0.22); cursor: pointer; }
+.buddy-open { position: fixed; right: 14px; bottom: calc(108px + env(safe-area-inset-bottom, 0px)); z-index: 6; display: inline-flex; align-items: center; gap: 8px; min-height: 52px; padding: 10px 16px; border-radius: 99px; border: 0; background: var(--brand); color: var(--brand-ink); font: 700 16px var(--body); box-shadow: 0 4px 14px rgba(0, 0, 0, 0.22); cursor: pointer; }
 .buddy-open svg { width: 24px; height: 24px; }
-.buddy { position: fixed; z-index: 9; right: 14px; bottom: calc(80px + env(safe-area-inset-bottom, 0px)); width: min(420px, calc(100vw - 28px)); height: min(620px, calc(100vh - 110px)); background: var(--surface); color: var(--ink); border: 1px solid var(--line); border-radius: 18px; box-shadow: 0 10px 30px rgba(0, 0, 0, 0.25); display: flex; flex-direction: column; overflow: hidden; }
+.buddy { position: fixed; z-index: 9; right: 14px; bottom: calc(108px + env(safe-area-inset-bottom, 0px)); width: min(420px, calc(100vw - 28px)); height: min(620px, calc(100vh - 138px)); background: var(--surface); color: var(--ink); border: 1px solid var(--line); border-radius: 18px; box-shadow: 0 10px 30px rgba(0, 0, 0, 0.25); display: flex; flex-direction: column; overflow: hidden; }
 .buddy[hidden] { display: none; }
 .buddy header { display: flex; align-items: center; gap: 8px; padding: 10px 12px; border-bottom: 1px solid var(--line); }
 .buddy h2 { margin: 0 auto 0 0; font: 800 19px var(--display); }
