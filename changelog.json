@@ -1,5 +1,15 @@
 [
   {
+    "version": "0.44",
+    "date": "2026-12-07",
+    "changes": [
+      "In de les zie je bij elk onderdeel hoeveel er nog over zijn; is het op, dan kun je het niet meer pakken.",
+      "Onderdelen die je in een lesstap nog niet nodig hebt zijn grijs, met erbij in welke stap ze komen.",
+      "Met Vrij bouwen neem je je bord mee naar een eigen speelbord waar alles mag, zonder dat je lesbord verandert.",
+      "Het proefbord kijkt een les nu in lagen na: eerst of alles op de goede plek staat, en stroom pas vanaf de stap met de voeding."
+    ]
+  },
+  {
     "version": "0.43",
     "date": "2026-12-07",
     "changes": [
