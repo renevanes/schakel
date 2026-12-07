@@ -37,6 +37,7 @@ import { digitSvg, metaBadges, ioFigure, loopFigure, partStrip, predictFigure, r
 import { lessonGuide, $, C, LED_CSS, VERSION, install, uiIcon, lessonById, linkTerms, partRow, rich, save, store, view } from './shared';
 import { TERM_MODULE } from './content/term-links';
 import { lang, setLang, t } from './i18n';
+import { icon, watchIcons } from './icons';
 
 /** De namen van de proefbord-opdrachten, voor de knoppen bij de varianten. */
 const PROEF_TITLES = (): Record<number, string> => ({ 4: t('Slot met drie knoppen'), 5: t('Deurbel met twee knoppen'), 6: t('Alarm met drie ramen'), 7: t('Traplamp met drie knoppen'), 8: t('Twee lampjes, één knop'), 9: t('Alleen A, niet B') });
@@ -108,6 +109,8 @@ function renderLesson(id: number, returnTo?: string): void {
   const partNames = L.parts.length ? benchList(L) : "";
   let buildReward = "", lessonReward = "";
   let ph = 0, step = 0, st: State = {}, predicted: number | null = null, helpAt = -1, helpFix = false;
+  /** screen: bouw of bewerk als het proefbord klein in de les staat. */
+  let screen: '' | 'bouw' | 'bewerk' = '', pbHost: HTMLElement | null = null, pbOn = '';
   /* De lampjes volgen uit de stand van nu en, bij schakelingen met geheugen, uit die van vlak daarvoor. */
   let leds: Leds = L.logic(st, {}, st);
   const setState = (to: State) => { leds = L.logic(to, leds, st); st = to; };
@@ -144,7 +147,11 @@ function renderLesson(id: number, returnTo?: string): void {
       }
       case 'bouw': {
         const s = L.steps[step];
-        return (step === 0 && !tour && onProefbord(L) ? '<div class="card stack"><p><b>' + t('Hoe bouw je deze les?') + '</b> ' + t('Met echte onderdelen volg je de stappen hieronder. Nog geen onderdelen, of wil je eerst oefenen? Bouw hem dan op het proefbord. Schakel kijkt elke stap na en zegt wat er misgaat.') + '</p><div class="row"><a class="btn" href="#proefbord-les-' + L.slug + '">' + t('Bouw op het proefbord') + '</a></div></div>' : '') +
+        const onScreen = screen === 'bouw';
+        const choose = !tour && onProefbord(L) && (step === 0 || onScreen) ? '<div class="card stack pb-choose"><p><b>' + t('Hoe bouw je deze les?') + '</b></p><div class="pb-seg" role="group" aria-label="' + t('Hoe bouw je deze les?') + '"><button type="button" data-screen="" aria-pressed="' + !onScreen + '">' + icon('wrench') + '<span><b>' + t('Met echte onderdelen') + '</b><small>' + t('Volg de stappen op je eigen bord') + '</small></span></button><button type="button" data-screen="bouw" aria-pressed="' + onScreen + '">' + icon('cube') + '<span><b>' + t('Op het scherm') + '</b><small>' + t('Schakel kijkt elke stap na') + '</small></span></button></div></div>' : '';
+        if (onScreen) return choose + '<div id="pb-slot"></div><p class="note">' + t('Sleep de onderdelen naar het bord. Doorzichtig zie je waar ze moeten. Klaar? Probeer de knoppen en ga dan verder.') + '</p>' +
+          '<div class="row"><button class="btn" type="button" data-go="-1">' + t('Terug') + '</button><button class="btn primary" type="button" data-go="1">' + t('Klaar met bouwen') + '</button></div>';
+        return choose +
           (step === 0 && !tour ? '<details class="card plan"><summary>' + t('Leg dit klaar') + '</summary>' + partNames + '</details>' : '') +
           '<div class="card step"><div class="count"><span>' + (tour ? t('Onderdeel ') : t('Stap ')) + (step + 1) + t(' van ') + L.steps.length + '</span><span class="dots">' + L.steps.map((_, i) => '<i class="' + (i <= step ? 'on' : '') + '"></i>').join('') + '</span></div>' +
           (tour || s.kept ? '' : partStrip(s.add)) + (tour ? '<p>' + rich(s.text) + '</p>' : todo(s.text)) +
@@ -174,7 +181,8 @@ function renderLesson(id: number, returnTo?: string): void {
         return lessonReward + '<h2>' + t('Verder, als je wilt') + '</h2><p class="note">' + t('Je bent klaar met deze les. Alles hieronder is extra.') + '</p>' +
           (inChapter.every((l) => store.done[l.slug]) ? '<div class="card stack safe"><h3>' + t('Hoofdstuk ') + chapter.title + t(' is klaar') + '</h3><p>' + t('Je hebt alle ') + inChapter.length + t(' lessen van dit hoofdstuk gedaan. Bij ') + '<a href="#voortgang">' + t('Mijn voortgang') + '</a>' + t(' zie je wat je al kunt.') + '</p></div>' : '') +
           '<a class="btn" href="#oefenen-' + L.id + '">' + t('Oefen deze les in drie vragen') + '</a>' +
-          (onProefbord(L) ? '<div class="card stack"><h3>' + t('Wat als je iets verandert?') + '</h3><p class="note">' + t('Open deze schakeling op het proefbord. Verschuif een draadje, draai een lampje om of haal een stroomrem weg. Schakel laat zien wat er dan gebeurt en waarom.') + '</p><div class="row"><a class="btn" href="#proefbord-bewerk-' + L.slug + '">' + t('Bewerk op het proefbord') + '</a></div></div>' : '') +
+          (onProefbord(L) ? '<div class="card stack"><h3>' + t('Wat als je iets verandert?') + '</h3><p class="note">' + t('Open deze schakeling op het proefbord. Verschuif een draadje, draai een lampje om of haal een stroomrem weg. Schakel laat zien wat er dan gebeurt en waarom.') + '</p>' +
+            (screen === 'bewerk' ? '<div id="pb-slot"></div><div class="row"><button class="btn" type="button" data-screen="">' + icon('x') + t('Sluit het proefbord') + '</button></div>' : '<div class="row"><button class="btn primary" type="button" data-screen="bewerk">' + icon('pencil') + t('Probeer het hier') + '</button></div>') + '</div>' : '') +
           (VARIANTS[L.slug] ? '<div class="card stack"><h3>' + t('Nog een keer, maar anders') + '</h3><p class="note">' + t('Bouw een variant op het proefbord. Schakel kijkt na of hij werkt.') + '</p><div class="row">' + VARIANTS[L.slug].map((n) => '<a class="btn" href="#proefbord-' + n + '">' + PROEF_TITLES()[n] + '</a>').join('') + '</div></div>' : '') +
           '<div class="card stack"><h3>' + t('Uitdaging') + '</h3><p>' + L.challenge + '</p>' + (L.slug === 'de-rekenmachine' ? '<details><summary>' + t('Controleer je antwoord') + '</summary><p>' + t('15 + 15 = 30. De lampjes 16, 8, 4 en 2 branden. Het lampje van 1 is uit. Met alle vijf aan zou je 31 lezen.') + '</p></details>' : '') + '</div>' +
           '<details class="card fold"><summary>' + t('Hoe werkt dit echt?') + '</summary>' + lvl(1) + '</details>' +
@@ -193,7 +201,15 @@ function renderLesson(id: number, returnTo?: string): void {
     const out: Leds = built && live ? leds : {};
     $('#phase-label').textContent = (ph + 1) + t(' van ') + phases.length + ' · ' + (tour && phase === 'bouw' ? t('Bekijk') : PHASE_NAME[phase]);
     $('#phase-bar').style.width = ((ph + 1) / phases.length) * 100 + '%';
+    if (pbHost && card.contains(pbHost)) pbHost.remove();
     card.innerHTML = linkTerms(body(phase, out));
+    /* Het proefbord in de les blijft bestaan als de kaart opnieuw getekend wordt: hij verhuist naar zijn plekje. */
+    const slot = card.querySelector('#pb-slot');
+    if (slot && screen) {
+      if (!pbHost) { pbHost = document.createElement('div'); pbHost.className = 'pb-host'; }
+      slot.replaceWith(pbHost);
+      if (pbOn !== screen) { pbOn = screen; renderProefbord({ lesson: L, mode: screen }, pbHost); }
+    } else if (pbOn) { leaveProefbord(); pbOn = ''; pbHost = null; }
     if (phase === 'probeer' && L.play === 'bits') bitsGame($('#bits', card));
     if (phase === 'probeer' && L.play === 'board') boardExplorer($('#board', card));
     if (phase === 'probeer' && L.play === 'computer') computerSim($('#computer', card));
@@ -201,7 +217,7 @@ function renderLesson(id: number, returnTo?: string): void {
     if (!built) return;
     const el = $('#stage');
     /* Bij de voorspelvraag staat het plaatje van de vraag bovenaan, zonder bord ertussen: eerst denken, dan kijken. */
-    el.hidden = !(phase === 'probeer' || phase === 'bouw' || phase === 'test');
+    el.hidden = !(phase === 'probeer' || phase === 'bouw' || phase === 'test') || (phase === 'bouw' && screen === 'bouw');
     if (stage && !el.hidden) { if (phase === 'bouw') stage.setStep(step); else if (lastMode !== phase) stage.showAll(); stage.apply(st, out); }
     lastMode = phase;
   }
@@ -210,8 +226,9 @@ function renderLesson(id: number, returnTo?: string): void {
 
   view.onclick = (e) => {
     const b = (e.target as HTMLElement).closest<HTMLElement>('button');
-    if (!b || b.dataset.term || b.dataset.bit || b.dataset.c || b.closest('#computer')) return;
+    if (!b || b.dataset.term || b.dataset.bit || b.dataset.c || b.closest('#computer') || b.closest('#pb-ed')) return;
     const d = b.dataset;
+    if ('screen' in d) { screen = d.screen as typeof screen; render(); if (screen) document.querySelector('.pb-host')?.scrollIntoView({ block: 'nearest', behavior: 'smooth' }); return; }
     if ('speak' in d) { b.setAttribute('aria-pressed', String(readAloud(card, lang))); return; }
     if (d.go) go(+d.go);
     else if (d.view && stage) { if (d.view === 'top') stage.viewTop(); else stage.viewAll(); }
@@ -239,7 +256,7 @@ function renderLesson(id: number, returnTo?: string): void {
   let shown = '';
   const refresh = () => {
     const out: Leds = phases[ph] !== 'bouw' || step === last ? leds : {};
-    const lit = Object.keys(out).filter((k) => out[k] && !hidden(k)).sort().join(','), say = card.querySelector<HTMLElement>('.say'), text = L.say(st, out);
+    const lit = Object.keys(out).filter((k) => out[k] && !hidden(k)).sort().join(','), say = [...card.querySelectorAll<HTMLElement>('.say')].find((x) => !x.closest('#pb-ed')), text = L.say(st, out);
     if (say && say.dataset.text !== text) { say.dataset.text = text; say.innerHTML = text; }
     if (lit === shown) return;
     shown = lit;
@@ -408,4 +425,6 @@ window.addEventListener('beforeinstallprompt', (e) => { e.preventDefault(); inst
 window.addEventListener('hashchange', route);
 void restoreGoogle().then(route);
 mountBuddy();
+/* Knoppen krijgen waar het kan een icoon, ook knoppen die later op de pagina komen. */
+watchIcons(document.body);
 
