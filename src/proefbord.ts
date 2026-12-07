@@ -11,6 +11,7 @@ import { lang, t } from './i18n';
 import { BASE, COLS, buildProgress, compareLesson, diagnose, explain, flipPart, holeName, moveEnd, movePart, offBy, partName, pinned, placeProblem, proefbordCircuit, rotatePart, twoLegged, type Problem } from './proefbord-core';
 import { $, C, rich, view } from './shared';
 import { partArt } from './art';
+import { icon } from './icons';
 import type { Stage } from './stage';
 
 const KEY = 'schakel.proefbord';
@@ -35,8 +36,10 @@ let leave: (() => void) | null = null;
 export function leaveProefbord(): void { leave?.(); leave = null; }
 
 /** start: het nummer van een opdracht, of een les met de manier waarop je hem opent. */
-export function renderProefbord(start: number | { lesson: Lesson; mode: 'bouw' | 'bewerk' } = 0): void {
+export function renderProefbord(start: number | { lesson: Lesson; mode: 'bouw' | 'bewerk' } = 0, host?: HTMLElement): void {
   leaveProefbord();
+  /** Met host staat de editor klein in een andere pagina, zoals een les. Zonder host is het de hele proefbordpagina. */
+  const root = host ?? view, embedded = !!host;
   const lesson = typeof start === 'object' ? start.lesson : null;
   let mode: Mode = typeof start === 'object' ? start.mode : 'vrij';
   const rows = lesson?.rows ?? 30;
@@ -56,7 +59,6 @@ export function renderProefbord(start: number | { lesson: Lesson; mode: 'bouw' |
   let step = 0, help = true, flat = false, stage: Stage | null = null, ticker = 0, built = '', looked = '';
   /** extra: de andere gekozen onderdelen als je er meer tegelijk kiest. sel is het laatst gekozen onderdeel. */
   let extra: Part[] = [], zoomFlat = 1, open = false, tab: 'taak' | 'controle' | 'eig' = 'taak', drawer: '' | 'links' | 'rechts' = '';
-  try { open = localStorage.getItem(KEY + '.open') === '1' || !!lesson; } catch { open = !!lesson; }
   const picked = (): Part[] => (sel && parts.includes(sel) ? [sel, ...extra.filter((p) => p !== sel && parts.includes(p))] : []);
   try { flat = localStorage.getItem(KEY + '.plat') === '1'; } catch { /* standaard 3D */ }
   const ids = (kind: 'btn' | 'led' | 'chip'): string[] => parts.filter((p) => p.t === kind).map((p) => (p as { id: string }).id);
@@ -320,7 +322,7 @@ export function renderProefbord(start: number | { lesson: Lesson; mode: 'bouw' |
       '<p class="say' + (ok ? ' good' : '') + '" aria-live="polite">' + (ok ? (last && stepDone(step) ? t('Alles staat erop! Probeer de knoppen hieronder.') : t('Deze stap klopt.')) : (missing[step].length === 1 ? t('Nog 1 onderdeel neer te zetten.') : t('Nog ') + missing[step].length + t(' onderdelen neer te zetten.'))) + '</p>' +
       (wrong.length ? '<ul class="pb-notes">' + wrong.map((w) => '<li>' + w + '</li>').join('') + '</ul>' : '') +
       '<label class="note"><input type="checkbox" data-help' + (help ? ' checked' : '') + '> ' + t('Laat doorzichtig zien waar het moet') + '</label>' +
-      '<div class="row" style="margin-top:10px"><button class="btn" type="button" data-step="-1"' + (step ? '' : ' disabled') + '>' + t('Vorige stap') + '</button>' + (last ? '<a class="btn primary" href="#les-' + L.id + '">' + t('Terug naar de les') + '</a>' : '<button class="btn primary" type="button" data-step="1">' + (ok ? t('Volgende stap') : t('Sla deze stap over')) + '</button>') + '</div></div>';
+      '<div class="row" style="margin-top:10px"><button class="btn" type="button" data-step="-1"' + (step ? '' : ' disabled') + '>' + t('Vorige stap') + '</button>' + (last ? (embedded ? '' : '<a class="btn primary" href="#les-' + L.id + '">' + t('Terug naar de les') + '</a>') : '<button class="btn primary" type="button" data-step="1">' + (ok ? t('Volgende stap') : t('Sla deze stap over')) + '</button>') + '</div></div>';
   };
 
   const cap = (s: string) => s.charAt(0).toUpperCase() + s.slice(1);
@@ -412,35 +414,43 @@ export function renderProefbord(start: number | { lesson: Lesson; mode: 'bouw' |
   /** Zet de editor open of dicht, en de panelen aan de zijkant. */
   const layout = () => {
     const ed = $('#pb-ed');
-    ed.hidden = !open;
+    ed.classList.toggle('pb-full', open);
     document.documentElement.classList.toggle('pb-open', open);
     ed.dataset.drawer = drawer;
-    ed.classList.toggle('no-left', drawer === '' && closedLeft); ed.classList.toggle('no-right', drawer === '' && closedRight);
-    document.querySelectorAll<HTMLElement>('[data-tab]').forEach((b) => b.setAttribute('aria-selected', String(b.dataset.tab === tab)));
-    document.querySelectorAll<HTMLElement>('[data-pane]').forEach((el) => { el.hidden = el.dataset.pane !== tab; });
-    document.querySelectorAll<HTMLElement>('[data-panel]').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.panel === 'links' ? (narrow() ? drawer === 'links' : !closedLeft) : (narrow() ? drawer === 'rechts' : !closedRight))));
+    ed.classList.toggle('no-left', closedLeft); ed.classList.toggle('no-right', drawer === '' && closedRight);
+    const full = $('[data-full]', ed);
+    full.innerHTML = icon(open ? 'shrink' : 'expand') + '<span>' + (open ? t('Kleiner') : t('Groot scherm')) + '</span>'; full.setAttribute('aria-pressed', String(open));
+    ed.querySelectorAll<HTMLElement>('[data-tab]').forEach((b) => b.setAttribute('aria-selected', String(b.dataset.tab === tab)));
+    ed.querySelectorAll<HTMLElement>('[data-pane]').forEach((el) => { el.hidden = el.dataset.pane !== tab; });
+    document.querySelectorAll<HTMLElement>('[data-panel]').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.panel === 'links' ? !closedLeft : (narrow() ? drawer === 'rechts' : !closedRight))));
     document.querySelectorAll<HTMLElement>('[data-mode-tool]').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.modeTool === tool)));
   };
   let closedLeft = false, closedRight = false;
-  const narrow = () => window.matchMedia('(max-width: 820px)').matches;
+  /** Smal: de editor zelf is smaller dan 820 pixels, op een telefoon of klein in een les. */
+  const narrow = () => (document.getElementById('pb-ed')?.clientWidth || window.innerWidth) <= 820;
 
   const draw = (): void => {
     remember();
     const c = circuit(all()), { leds, problems } = diagnose(c, state, mem), bad = problems.filter((p) => p.level !== 'tip').flatMap((p) => p.parts);
     const ghosts = lesson && mode === 'bouw' && help ? todo() : [];
-    $('#pb-task').innerHTML = task();
     const list = toolList();
     $('#pb-tools').innerHTML = list.length ? list.map(([k, label, sample]) => '<button class="pb-tile" type="button" aria-pressed="' + (k === tool) + '" data-tool="' + k + '">' + (sample ? partArt(sample) : '') + '<span>' + label + '</span></button>').join('') : '<p class="note">' + t('Alle onderdelen van deze stap staan erop.') + '</p>';
     info(peek ?? tool);
     $<HTMLButtonElement>('#pb-undo').disabled = !past.length; $<HTMLButtonElement>('#pb-redo').disabled = !future.length;
     saves();
     $('#pb-say').textContent = hint();
+    /* Smal scherm: de stap van de les staat onder het bord, zodat je niet steeds Info hoeft te openen. */
+    const showStep = !!lesson && mode === 'bouw' && narrow();
+    $('#pb-step').hidden = !showStep;
+    if (showStep && lesson) {
+      const ok = progress().missing[step].length === 0, n = lesson.steps.length;
+      $('#pb-step').innerHTML = '<button type="button" class="pb-stepbtn" data-step="-1" aria-label="' + t('Vorige stap') + '"' + (step ? '' : ' disabled') + '>' + icon('back') + '</button><p><b>' + t('Stap ') + (step + 1) + t(' van ') + n + (ok ? ' ✓' : '') + '</b> ' + rich(lesson.steps[step].text) + '</p><button type="button" class="pb-stepbtn' + (ok && step < n - 1 ? ' go' : '') + '" data-step="1" aria-label="' + t('Volgende stap') + '"' + (step < n - 1 ? '' : ' disabled') + '>' + icon('next') + '</button>';
+    }
     $('#pb-props').innerHTML = props();
     $('#pb-sel').innerHTML = quick();
     $('#pb-sel').hidden = !sel;
     const errs = problems.filter((p) => p.level !== 'tip').length;
     $('#pb-count').textContent = errs ? String(errs) : ''; $('#pb-count').hidden = !errs;
-    $('#pb-summary').innerHTML = (errs ? '<p class="say">' + (errs === 1 ? t('Schakel ziet 1 fout. Open de editor om te zien wat er gebeurt en waarom.') : t('Schakel ziet ') + errs + t(' fouten. Open de editor om te zien wat er gebeurt en waarom.')) + '</p>' : parts.some((p) => !fixed(p)) ? '<p class="say good">' + t('Schakel ziet geen fouten.') + '</p>' : '') + '<p class="note">' + parts.filter((p) => !fixed(p)).length + t(' onderdelen op het bord.') + '</p>';
     $('#pb-task2').innerHTML = task();
     layout();
     const press = pressers();
@@ -463,49 +473,49 @@ export function renderProefbord(start: number | { lesson: Lesson; mode: 'bouw' |
   };
 
   const L = lesson;
-  view.innerHTML =
-    '<section class="stack">' + (L ? '<a class="back" href="#les-' + L.id + '">' + t('← Terug naar de les') + '</a>' : '') + '<h1>' + (L ? t('Proefbord: ') + L.title : t('Proefbord')) + '</h1><p class="lead">' +
-    (L ? t('Bouw deze les op je scherm, of verander hem en kijk wat er gebeurt. Wil je hem ook echt bouwen? Leg je eigen bord ernaast en doe elke stap twee keer: hier en in het echt.') : t('Bouw zelf een schakeling op je scherm. Schakel rekent meteen na wat er gebeurt en zegt het als er iets mis is.')) + '</p>' +
-    '<button class="btn primary pb-open-btn" type="button" data-openeditor><span aria-hidden="true">✎</span> ' + t('Open de editor') + '</button><div id="pb-summary"></div></section>' +
-    '<section class="card stack" id="pb-task"></section>' +
-    '<section class="card stack"><h2>' + t('Zo werkt het') + '</h2><ul class="plain"><li>' + t('De editor opent over het hele scherm. Links liggen de onderdelen, in het midden het bord, rechts de opdracht, de controle en de eigenschappen. Met Klaar ga je terug naar deze pagina.') + '</li><li>' + t('Sleep een onderdeel uit de lijst naar het bord. Onderweg zie je een voorbeeld: groen past, rood niet. De rijen die oplichten zitten straks aan het onderdeel vast.') + '</li><li>' + t('Tik op een onderdeel om het te kiezen. Dan kun je het verslepen, draaien, omdraaien of weghalen. Sleep een geel rondje om één pootje te verzetten.') + '</li><li>' + t('Rood gekleurd betekent: hier zit een fout. Onder Controle staat wat er gebeurt en waarom.') + '</li></ul>' +
-    '<h3>' + t('Sneltoetsen') + '</h3><ul class="pb-keys"><li><kbd>Ctrl</kbd>+<kbd>Z</kbd> ' + t('terug') + '</li><li><kbd>Ctrl</kbd>+<kbd>Y</kbd> ' + t('vooruit') + '</li><li><kbd>Ctrl</kbd>+<kbd>C</kbd> / <kbd>X</kbd> / <kbd>V</kbd> ' + t('kopiëren, knippen, plakken') + '</li><li><kbd>Ctrl</kbd>+<kbd>D</kbd> ' + t('dupliceren') + '</li><li><kbd>Ctrl</kbd>+<kbd>A</kbd> ' + t('alles kiezen') + '</li><li><kbd>Shift</kbd> + ' + t('klik: meer kiezen') + '</li><li>' + t('pijltjes: verschuiven') + '</li><li><kbd>R</kbd> ' + t('draaien') + '</li><li><kbd>Delete</kbd> ' + t('weghalen') + '</li><li><kbd>Shift</kbd> + ' + t('slepen of twee vingers: bord verschuiven') + '</li><li><kbd>Esc</kbd> ' + t('loslaten of de editor sluiten') + '</li></ul></section>' +
-    '<div class="pb-ed" id="pb-ed" role="dialog" aria-modal="true" aria-label="' + t('Proefbord-editor') + '" hidden>' +
+  /** Een knop in de werkbalk: een icoon met een kort woord eronder. */
+  const btn = (attrs: string, ic: string, label: string, title = '') => '<button class="pb-btn" type="button" ' + attrs + (title ? ' title="' + title + '"' : '') + '>' + icon(ic) + '<span>' + label + '</span></button>';
+  const gap = '<span class="pb-gap"></span>';
+  const editor =
+    '<div class="pb-ed' + (embedded ? '' : ' pb-wide') + '" id="pb-ed" role="region" aria-label="' + t('Proefbord-editor') + '">' +
     '<div class="pb-bar" role="toolbar" aria-label="' + t('Bewerken') + '">' +
-    '<button class="pb-btn pb-close" type="button" data-close title="' + t('Sluit de editor (Esc)') + '"><span aria-hidden="true">←</span>' + t('Klaar') + '</button><span class="pb-gap"></span>' +
-    '<button class="pb-btn" type="button" data-panel="links"><span aria-hidden="true">▤</span>' + t('Onderdelen') + '</button>' +
-    '<button class="pb-btn" type="button" id="pb-undo" data-undo title="' + t('Terug (Ctrl+Z)') + '"><span aria-hidden="true">↶</span>' + t('Terug') + '</button>' +
-    '<button class="pb-btn" type="button" id="pb-redo" data-redo title="' + t('Vooruit (Ctrl+Y)') + '"><span aria-hidden="true">↷</span>' + t('Vooruit') + '</button>' +
-    '<span class="pb-gap"></span>' +
-    '<button class="pb-btn" type="button" data-mode-tool="kies" data-tool="kies"><span aria-hidden="true">☝</span>' + t('Kiezen') + '</button>' +
-    '<button class="pb-btn" type="button" data-mode-tool="meer" data-tool="meer" title="' + t('Of houd Shift ingedrukt') + '"><span aria-hidden="true">⧉</span>' + t('Meer kiezen') + '</button>' +
-    '<button class="pb-btn" type="button" data-mode-tool="gum" data-tool="gum"><span aria-hidden="true">⌫</span>' + t('Gum') + '</button>' +
-    '<button class="pb-btn" type="button" data-mode-tool="druk" data-tool="druk"><span aria-hidden="true">◉</span>' + t('Indrukken') + '</button>' +
-    '<span class="pb-gap"></span>' +
-    '<button class="pb-btn" type="button" data-act="copy" title="' + 'Ctrl+C' + '"><span aria-hidden="true">⎘</span>' + t('Kopiëren') + '</button>' +
-    '<button class="pb-btn" type="button" data-act="paste" title="' + 'Ctrl+V' + '"><span aria-hidden="true">📋</span>' + t('Plakken') + '</button>' +
-    '<span class="pb-gap"></span>' +
-    '<button class="pb-btn" type="button" data-view3="3d"><span aria-hidden="true">◇</span>' + t('3D') + '</button>' +
-    '<button class="pb-btn" type="button" data-view3="plat"><span aria-hidden="true">▦</span>' + t('Plat') + '</button>' +
-    '<button class="pb-btn" type="button" data-zoom="1.25"><span aria-hidden="true">−</span>' + t('Uitzoomen') + '</button>' +
-    '<button class="pb-btn" type="button" data-zoom="0.8"><span aria-hidden="true">+</span>' + t('Inzoomen') + '</button>' +
-    '<span class="pb-gap"></span>' +
-    '<button class="pb-btn" type="button" data-savepanel><span aria-hidden="true">⤓</span>' + t('Opslaan') + '</button>' +
-    '<button class="pb-btn" type="button" data-clear><span aria-hidden="true">✕</span>' + t('Leeg bord') + '</button>' +
-    '<button class="pb-btn" type="button" data-panel="rechts"><span aria-hidden="true">ℹ</span>' + t('Info') + '</button>' +
+    btn('data-full', 'expand', t('Groot scherm'), t('Over het hele scherm (Esc om terug te gaan)')) + gap +
+    btn('data-panel="links"', 'parts', t('Onderdelen')) +
+    btn('id="pb-undo" data-undo', 'undo', t('Terug'), t('Terug (Ctrl+Z)')) +
+    btn('id="pb-redo" data-redo', 'redo', t('Vooruit'), t('Vooruit (Ctrl+Y)')) + gap +
+    btn('data-mode-tool="kies" data-tool="kies"', 'pick', t('Kiezen')) +
+    btn('data-mode-tool="meer" data-tool="meer"', 'multi', t('Meer kiezen'), t('Of houd Shift ingedrukt')) +
+    btn('data-mode-tool="gum" data-tool="gum"', 'eraser', t('Gum')) +
+    btn('data-mode-tool="druk" data-tool="druk"', 'press', t('Indrukken')) + gap +
+    btn('data-act="copy"', 'copy', t('Kopiëren'), 'Ctrl+C') +
+    btn('data-act="paste"', 'paste', t('Plakken'), 'Ctrl+V') + gap +
+    btn('data-view3="3d"', 'cube', t('3D')) +
+    btn('data-view3="plat"', 'grid', t('Plat')) +
+    btn('data-zoom="1.25"', 'zoomout', t('Uitzoomen')) +
+    btn('data-zoom="0.8"', 'zoomin', t('Inzoomen')) + gap +
+    btn('data-savepanel', 'save', t('Opslaan')) +
+    btn('data-clear', 'trash', t('Leeg bord')) +
+    btn('data-panel="rechts"', 'info', t('Info')) +
     '</div>' +
     '<div class="pb-save stack" id="pb-save" hidden><p class="note">' + t('Je bord wordt vanzelf bewaard op dit toestel. Geef het een naam om het later terug te halen, of bewaar het als bestand.') + '</p>' +
     '<form class="row" id="pb-saveform"><input class="search" id="pb-name" maxlength="40" placeholder="' + t('Naam, bijvoorbeeld Mijn deurbel') + '" aria-label="' + t('Naam van je bord') + '"><button class="btn primary" type="submit">' + t('Bewaar') + '</button></form>' +
-    '<div class="row"><button class="btn" type="button" data-export>' + t('Bewaar als bestand') + '</button><label class="btn">' + t('Open een bestand') + '<input type="file" id="pb-file" accept=".json,application/json" hidden></label></div><ul class="pb-saves" id="pb-saves"></ul></div>' +
+    '<div class="row"><button class="btn" type="button" data-export>' + t('Bewaar als bestand') + '</button><label class="btn">' + icon('folder') + t('Open een bestand') + '<input type="file" id="pb-file" accept=".json,application/json" hidden></label></div><ul class="pb-saves" id="pb-saves"></ul></div>' +
     '<div class="pb-body">' +
     '<aside class="pb-left" aria-label="' + t('Onderdelen') + '"><h2 class="pb-h">' + t('Onderdelen') + '</h2><div class="pb-tiles" id="pb-tools" role="toolbar" aria-label="' + t('Onderdelen') + '"></div><div class="pb-info" id="pb-info" aria-live="polite" hidden></div></aside>' +
-    '<main class="pb-center">' +
-    '<div class="stage pb-stage" id="pb-stage" hidden><div class="views"><button type="button" data-cam="top">' + t('Van boven') + '</button><button type="button" data-cam="all">' + t('Hele bord') + '</button></div></div>' +
+    '<div class="pb-center">' +
+    '<div class="stage pb-stage" id="pb-stage" hidden><div class="views"><button type="button" data-cam="top">' + icon('grid') + t('Van boven') + '</button><button type="button" data-cam="all">' + icon('cube') + t('Hele bord') + '</button></div></div>' +
     '<div id="pb-flat" class="pb-flat"></div>' +
-    '<div class="pb-status"><p class="say" id="pb-say" aria-live="polite"></p><div class="pb-sel" id="pb-sel" hidden></div><div class="row pb-inputs" id="pb-inputs"></div></div></main>' +
-    '<aside class="pb-right"><div class="pb-tabs" role="tablist"><button type="button" role="tab" data-tab="taak">' + t('Opdracht') + '</button><button type="button" role="tab" data-tab="controle">' + t('Controle') + ' <b class="pb-badge" id="pb-count" hidden></b></button><button type="button" role="tab" data-tab="eig">' + t('Eigenschappen') + '</button></div>' +
+    '<div class="pb-status"><div class="pb-step" id="pb-step" hidden></div><p class="say" id="pb-say" aria-live="polite"></p><div class="pb-sel" id="pb-sel" hidden></div><div class="row pb-inputs" id="pb-inputs"></div></div></div>' +
+    '<aside class="pb-right"><div class="pb-tabs" role="tablist"><button type="button" role="tab" data-tab="taak">' + icon('target') + t('Opdracht') + '</button><button type="button" role="tab" data-tab="controle">' + icon('check') + t('Controle') + ' <b class="pb-badge" id="pb-count" hidden></b></button><button type="button" role="tab" data-tab="eig">' + icon('pencil') + t('Eigenschappen') + '</button></div>' +
     '<div class="stack" data-pane="taak" id="pb-task2"></div><div class="stack" data-pane="controle" id="pb-check" aria-live="polite"></div><div class="stack" data-pane="eig" id="pb-props"></div></aside>' +
-    '</div></div>' +
+    '</div></div>';
+  const keys = '<ul class="pb-keys"><li><kbd>Ctrl</kbd>+<kbd>Z</kbd> ' + t('terug') + '</li><li><kbd>Ctrl</kbd>+<kbd>Y</kbd> ' + t('vooruit') + '</li><li><kbd>Ctrl</kbd>+<kbd>C</kbd> / <kbd>X</kbd> / <kbd>V</kbd> ' + t('kopiëren, knippen, plakken') + '</li><li><kbd>Ctrl</kbd>+<kbd>D</kbd> ' + t('dupliceren') + '</li><li><kbd>Ctrl</kbd>+<kbd>A</kbd> ' + t('alles kiezen') + '</li><li><kbd>Shift</kbd> + ' + t('klik: meer kiezen') + '</li><li>' + t('pijltjes: verschuiven') + '</li><li><kbd>R</kbd> ' + t('draaien') + '</li><li><kbd>Delete</kbd> ' + t('weghalen') + '</li><li><kbd>Shift</kbd> + ' + t('slepen of twee vingers: bord verschuiven') + '</li><li><kbd>Esc</kbd> ' + t('loslaten of terug naar de pagina') + '</li></ul>';
+  root.innerHTML = embedded ? editor + '<div class="pb-tip" id="pb-tip" hidden></div>' :
+    '<section class="stack pb-head">' + (L ? '<a class="back" href="#les-' + L.id + '">' + t('← Terug naar de les') + '</a>' : '') + '<h1>' + (L ? t('Proefbord: ') + L.title : t('Proefbord')) + '</h1><p class="lead">' +
+    (L ? t('Bouw deze les op je scherm, of verander hem en kijk wat er gebeurt. Wil je hem ook echt bouwen? Leg je eigen bord ernaast en doe elke stap twee keer: hier en in het echt.') : t('Bouw zelf een schakeling op je scherm. Schakel rekent meteen na wat er gebeurt en zegt het als er iets mis is.')) + '</p></section>' +
+    editor +
+    '<details class="card fold pb-how"><summary>' + icon('bulb') + t('Zo werkt het') + '</summary><div class="stack"><ul class="plain"><li>' + t('Links liggen de onderdelen, in het midden het bord, rechts de opdracht, de controle en de eigenschappen. Met Groot scherm vult de editor het hele scherm.') + '</li><li>' + t('Sleep een onderdeel uit de lijst naar het bord. Onderweg zie je een voorbeeld: groen past, rood niet. De rijen die oplichten zitten straks aan het onderdeel vast.') + '</li><li>' + t('Tik op een onderdeel om het te kiezen. Dan kun je het verslepen, draaien, omdraaien of weghalen. Sleep een geel rondje om één pootje te verzetten.') + '</li><li>' + t('Rood gekleurd betekent: hier zit een fout. Onder Controle staat wat er gebeurt en waarom.') + '</li></ul>' +
+    '<h3>' + t('Sneltoetsen') + '</h3>' + keys + '</div></details>' +
     '<div class="pb-tip" id="pb-tip" hidden></div>';
 
   /* Het platte bord: tikken op een gaatje. */
@@ -578,26 +588,31 @@ export function renderProefbord(start: number | { lesson: Lesson; mode: 'bouw' |
 
   const onKey = (e: KeyboardEvent) => {
     if ((e.target as HTMLElement).closest('input, textarea, select')) return;
-    if (!open) return;
+    if (!open && !hot) return;
     const ctrl = e.ctrlKey || e.metaKey, key = e.key.toLowerCase();
     if (ctrl && (key === 'z' || key === 'y')) { e.preventDefault(); travel(key === 'z' && !e.shiftKey); draw(); return; }
     const short = ctrl ? ({ c: 'copy', x: 'cut', v: 'paste', d: 'dup', a: 'all' } as Record<string, string>)[key] : undefined;
     if (short) { e.preventDefault(); act(short); draw(); return; }
-    if (e.key === 'Escape' && !sel) { e.preventDefault(); setOpen(false); return; }
+    if (e.key === 'Escape' && !sel) { if (open) { e.preventDefault(); setOpen(false); } return; }
     if (!sel || ctrl) return;
     const k = ({ ArrowUp: 'up', ArrowDown: 'down', ArrowLeft: 'left', ArrowRight: 'right', Delete: 'del', Backspace: 'del', r: 'rotate', Escape: 'done' } as Record<string, string>)[e.key];
     if (!k) return;
     e.preventDefault(); act(k); draw();
   };
   document.addEventListener('keydown', onKey);
+  /* Sneltoetsen werken in de kleine editor zodra je erin tikt of klikt, en niet meer als je ergens anders op de pagina bent. */
+  let hot = false;
+  const onPoint = (e: Event) => { hot = !!(e.target as Element | null)?.closest?.('#pb-ed'); };
+  document.addEventListener('pointerdown', onPoint, true);
+  document.addEventListener('focusin', onPoint);
 
   /** Open de editor over het hele scherm, of sluit hem. */
   const setOpen = (on: boolean) => {
-    open = on; drawer = '';
-    try { localStorage.setItem(KEY + '.open', on ? '1' : '0'); } catch { /* alleen nu */ }
-    if (!on) { sel = null; extra = []; clearHover(); }
+    open = on; drawer = ''; hot = true;
+    clearHover();
     draw();
-    if (on) $<HTMLButtonElement>('.pb-close').focus(); else $<HTMLButtonElement>('[data-openeditor]').focus();
+    $<HTMLButtonElement>('[data-full]').focus();
+    if (!on) $('#pb-ed').scrollIntoView({ block: 'nearest' });
   };
   /** Een bord als bestand, zodat je het kunt bewaren of aan iemand anders kunt geven. */
   const exportFile = () => {
@@ -618,20 +633,19 @@ export function renderProefbord(start: number | { lesson: Lesson; mode: 'bouw' |
       message = t('Geopend: ') + file.name + t('. Met Terug ga je terug naar je vorige bord.');
     }).catch(() => { message = t('Dit bestand kan het proefbord niet lezen. Kies een bestand dat je hier zelf hebt bewaard.'); }).finally(draw);
   };
-  view.onchange = (e) => {
+  root.onchange = (e) => {
     const el = e.target as HTMLInputElement;
     if ('help' in el.dataset) { help = el.checked; draw(); }
     if (el.id === 'pb-file' && el.files?.[0]) { importFile(el.files[0]); el.value = ''; }
   };
-  view.onclick = (e) => {
+  root.onclick = (e) => {
     const b = (e.target as HTMLElement).closest<HTMLElement>('button');
     if (!b || b.closest('#pb-flat')) return;
     const d = b.dataset;
-    if ('openeditor' in d) { setOpen(true); return; }
-    if ('close' in d) { setOpen(false); return; }
+    if ('full' in d) { setOpen(!open); return; }
     if (d.panel) {
       const side = d.panel as 'links' | 'rechts';
-      if (narrow()) drawer = drawer === side ? '' : side; else if (side === 'links') closedLeft = !closedLeft; else closedRight = !closedRight;
+      if (narrow() && side === 'rechts') drawer = drawer === side ? '' : side; else if (side === 'links') closedLeft = !closedLeft; else closedRight = !closedRight;
       layout(); return;
     }
     if (d.tab) { tab = d.tab as typeof tab; if (narrow()) drawer = 'rechts'; layout(); return; }
@@ -674,6 +688,9 @@ export function renderProefbord(start: number | { lesson: Lesson; mode: 'bouw' |
     document.removeEventListener('pointerup', onUp);
     document.removeEventListener('pointercancel', onUp);
     document.removeEventListener('keydown', onKey);
+    document.removeEventListener('pointerdown', onPoint, true);
+    document.removeEventListener('focusin', onPoint);
+    if (embedded) { root.onclick = null; root.onchange = null; }
     stage?.dispose(); stage = null;
     document.documentElement.classList.remove('pb-open');
     window.removeEventListener('resize', layout);
