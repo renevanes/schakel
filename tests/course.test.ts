@@ -1,4 +1,6 @@
 import { describe, expect, it } from 'vitest';
+import { beginner } from '../src/content/course-beginner';
+import { programState } from '../src/course-demo';
 import { course, levels } from '../src/content/course';
 import { courseHash, parseCourseHash, parseLessonHash, practiceHash } from '../src/course-route';
 import { nl } from '../src/content/nl';
@@ -46,5 +48,29 @@ describe('leerlijn naast de bouwopdrachten', () => {
     expect(parseLessonHash('les-19?terug=cursus-programma-ontwerpen-opdracht')?.returnTo).toBeUndefined();
     expect(parseCourseHash('cursus-onbekend-ontwerpen')).toBeUndefined();
     expect(parseCourseHash('cursus-opteller-extra')).toBeUndefined();
+  });
+});
+
+describe('leren vanaf het eerste lampje', () => {
+  it('geeft elk hoofdstuk drie uitgewerkte stappen, een term, proef en vraag', () => {
+    expect(Object.keys(beginner)).toEqual(course.map(ch => ch.key));
+    for (const chapter of Object.values(beginner)) {
+      expect(chapter.steps).toHaveLength(3);
+      expect(chapter.steps.some(step => step.term)).toBe(true);
+      for (const step of chapter.steps) {
+        expect(step.body.every(line => line.length > 40)).toBe(true);
+      }
+      expect(chapter.check.options[0]).not.toEqual(chapter.check.options[1]);
+      expect(chapter.tryIt.every(line => line.length > 30)).toBe(true);
+    }
+  });
+
+  it('verandert het getoonde getal door de opdrachtvolgorde, niet het werkgetal', () => {
+    expect(programState(0)).toMatchObject({ at:-1, work:0, display:0, stopped:false });
+    expect(programState(2)).toMatchObject({ work:3, display:0 });
+    expect(programState(3)).toMatchObject({ work:3, display:3, stopped:false });
+    expect(programState(2,true)).toMatchObject({ work:2, display:2 });
+    expect(programState(4,true)).toMatchObject({ work:3, display:2, stopped:true });
+    expect(programState(5,true)).toEqual(programState(4,true));
   });
 });

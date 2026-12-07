@@ -1,4 +1,4 @@
-import { courseOverview } from './course';
+import { courseOverview, prepareCourseOverview } from './course';
 /**
  * De tab Theorie: van één schakelaar tot een processor. Elke module is een rijtje korte kaarten
  * met een proefje, daarna opdrachten. De rekenkern staat in theory-core.ts, de tekst in content/theorie.ts.
@@ -342,7 +342,7 @@ const GOALS: Record<string, (s: State) => boolean> = {
 export function renderTheory(): void {
   const log = theoryLog(), mods = allModules(), done = mods.filter((m) => log[m.slug] !== undefined).length;
   const next = mods.find((m) => log[m.slug] === undefined) ?? mods[0];
-  view.innerHTML = '<section class="stack"><h1>' + t('Leren') + '</h1>' + courseOverview() + '</section>' +
+  view.innerHTML = courseOverview() + '<details class="card course-library"><summary>' + t('Meer theoriekaarten en spelletjes') + '</summary><div class="stack">' +
     '<section class="stack"><h2>' + t('Korte theoriekaarten') + '</h2><p>' + t('Hoe een computer werkt: van stroom en onderdelen tot een processor. Korte kaarten, proefjes en opdrachten.') + '</p>' +
     '<div class="card stack"><p class="total"><span>' + done + t(' van ') + mods.length + t(' modules klaar') + '</span></p><div class="bar"><i style="width:' + (done / mods.length) * 100 + '%"></i></div>' +
     '<div class="row"><a class="btn primary" href="#theorie-' + next.slug + '">' + (done ? t('Ga verder: ') : t('Begin: ')) + next.title + '</a></div></div></section>' +
@@ -351,7 +351,8 @@ export function renderTheory(): void {
       const score = log[m.slug];
       return '<li><a href="#theorie-' + m.slug + '" class="' + (score !== undefined ? 'done' : '') + '"><span class="lthumb tico">' + modIcon(m.icon) + '</span><span><b>' + m.title + '</b><small>' + m.sub + '</small>' +
         '<ul class="badges"><li class="badge" title="' + m.cards.length + t(' kaarten') + '"><span>' + m.cards.length + t(' kaarten') + '</span></li><li class="badge"><span>' + m.quiz.length + t(' vragen') + '</span></li>' + (score !== undefined ? '<li class="badge ok"><span>✓ ' + score + '/' + m.quiz.length + '</span></li>' : '') + '</ul></span></a></li>';
-    }).join('') + '</ol></section>').join('');
+    }).join('') + '</ol></section>').join('') + '</div></details>';
+  prepareCourseOverview();
 }
 
 /* ---------- Eén module: kaarten, dan opdrachten ---------- */
