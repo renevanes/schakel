@@ -1,5 +1,13 @@
 [
   {
+    "version": "0.34",
+    "date": "2026-12-07",
+    "changes": [
+      "Beheer heeft een nieuwe plek voor de chatanalyse van het chatmaatje. Het maatje zelf verschijnt op de site zodra de chatserver draait.",
+      "Onder elke pagina staat nu de versie van Schakel, met links naar Wat is er nieuw en Over Schakel."
+    ]
+  },
+  {
     "version": "0.33",
     "date": "2026-12-07",
     "changes": [
