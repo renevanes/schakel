@@ -1,5 +1,17 @@
 [
   {
+    "version": "0.37",
+    "date": "2026-12-07",
+    "changes": [
+      "Het proefbord werkt nu als een echte bewerker, met een werkbalk voor Terug, Vooruit, Kiezen, Gum, Indrukken, 3D of plat, Opslaan en Leeg bord.",
+      "De onderdelen in de lijst hebben een plaatje, en naast de lijst staat een voorbeeld met wat het onderdeel doet en hoe je het neerzet.",
+      "Tijdens het slepen zie je het onderdeel al op het bord staan: groen als het past, rood als het niet kan, met de rijen die eraan vast komen te zitten.",
+      "Met de muis boven het bord zie je ook zonder slepen waar het gekozen onderdeel komt.",
+      "Terug en Vooruit maken elke stap ongedaan of weer opnieuw, ook met Ctrl+Z en Ctrl+Y.",
+      "Geef je bord een naam en bewaar het, zodat je het later weer opent."
+    ]
+  },
+  {
     "version": "0.36",
     "date": "2026-12-07",
     "changes": [
