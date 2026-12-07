@@ -1,5 +1,12 @@
 [
   {
+    "version": "0.47",
+    "date": "2026-12-07",
+    "changes": [
+      "De pagina Bestellen is korter en overzichtelijker: bovenaan zie je wat je bestelt en wat het kost, en daaronder kies je tussen Lessen, Lijst en Bestellen, met de filters in een eigen lade en de winkels als blokken die je openklapt."
+    ]
+  },
+  {
     "version": "0.46",
     "date": "2026-12-07",
     "changes": [
