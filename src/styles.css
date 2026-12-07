@@ -807,3 +807,30 @@ kbd { font: 600 13px var(--mono); padding: 1px 6px; border: 1px solid var(--line
 .olines { margin: 0; padding-left: 22px; display: flex; flex-direction: column; gap: 6px; }
 .olines small { color: var(--muted); font-family: var(--mono); font-size: 13px; }
 .olines a::after { content: " ↗"; }
+.osum { display: grid; grid-template-columns: 1fr auto; gap: 8px 12px; align-items: center; }
+.osum small { display: block; color: var(--muted); font-size: 14px; }
+.osum .price, .oshop .price { font: 700 20px var(--display); font-variant-numeric: tabular-nums; }
+.otabs { display: flex; gap: 4px; border-bottom: 1px solid var(--line); }
+.otabs button { flex: 1; min-height: 48px; background: none; border: 0; border-bottom: 3px solid transparent; font: 700 15px var(--body); color: var(--muted); }
+.otabs button[aria-selected="true"] { color: var(--brand); border-bottom-color: var(--brand); }
+.obar { display: flex; gap: 8px; align-items: center; }
+.obar .search { flex: 1; min-width: 0; }
+.ofields .btn, .ofields label.check { grid-column: 1 / -1; }
+.ofields[hidden] { display: none; }
+label.check { display: flex; gap: 10px; align-items: center; }
+label.check input { width: 22px; height: 22px; accent-color: var(--ok); flex: none; }
+.orows li { padding: 8px 0; }
+.orows small a { font-weight: 700; }
+.orows small { display: inline; }
+.orows details.what { display: inline; font-size: 14px; }
+.orows details.what > summary { display: inline; color: var(--brand); cursor: pointer; text-decoration: underline; }
+.orows details.what[open] small { display: block; margin-top: 4px; }
+.opick > summary small, .oshop small { color: var(--muted); font-weight: 400; }
+.oshop > summary { display: flex; justify-content: space-between; align-items: center; gap: 12px; cursor: pointer; list-style: none; }
+.oshop > summary::-webkit-details-marker { display: none; }
+.oshop > summary > span:first-child::before { content: "▸ "; }
+.oshop[open] > summary > span:first-child::before { content: "▾ "; }
+.oshop > summary small { display: block; font-size: 14px; }
+.oshop[open] > summary { margin-bottom: 10px; }
+.omode .chip { flex: 1; text-align: center; }
+.orows label > span > b { display: block; }
