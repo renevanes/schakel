@@ -1,5 +1,12 @@
 [
   {
+    "version": "0.31",
+    "date": "2026-12-07",
+    "changes": [
+      "De computer op de startpagina opent de les waarin je het programmabord fysiek bouwt."
+    ]
+  },
+  {
     "version": "0.30",
     "date": "2026-12-06",
     "changes": [
