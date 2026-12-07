@@ -1,5 +1,13 @@
 [
   {
+    "version": "0.43",
+    "date": "2026-12-07",
+    "changes": [
+      "Maak kennis met Sam op Start, in Leren en bij Bouwen, en open Sams lestips die ook zonder internet werken.",
+      "Sam loopt stap voor stap de trap op en af, ook als je tijdens het lopen een schakelaar omzet."
+    ]
+  },
+  {
     "version": "0.42",
     "date": "2026-12-07",
     "changes": [
