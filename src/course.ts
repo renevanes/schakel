@@ -6,9 +6,11 @@ import { videos } from './content/videos';
 import { beginner } from './content/course-beginner';
 import { courseSymbol, mountCourseDemo } from './course-demo';
 import board from './media/course-board.svg?no-inline';
-import { courseHash, parseCourseHash, practiceHash } from './course-route';
+import { courseHash, parseCourseHash, practiceHash, type CoursePage } from './course-route';
 import { lang, t } from './i18n';
 import { C, lessonById, save, store, view } from './shared';
+import { kindName, kindTag, type LessonKind } from './lesson-kind';
+import { icon } from './icons';
 import './course.css';
 
 const word = (value: Words): string => value[lang === 'en' ? 1 : 0];
@@ -71,24 +73,48 @@ const nav = (chapter: CourseChapter, current: Level) =>
     '<a href="#' + courseHash(chapter, level) + '"' + (current === level ? ' aria-current="true"' : '') + '><small>' +
     (index + 1) + '</small><span>' + names[level]() + '</span></a>').join('') + '</nav>';
 
+function showCard(requested: CoursePage, focus = true): void {
+  const cards = [...view.querySelectorAll<HTMLElement>('[data-course-card]')];
+  const active = cards.find(card => card.dataset.courseCard === requested) ?? cards[0];
+  cards.forEach(card => {
+    card.hidden = card !== active;
+    if (card.hidden) card.querySelectorAll('video').forEach(player => player.pause());
+  });
+  const menu = view.querySelector<HTMLDetailsElement>('.course-index-menu');
+  if (menu) menu.open = false;
+  view.querySelectorAll('[data-card-jump]').forEach(link => {
+    if ((link as HTMLElement).dataset.cardJump === active?.dataset.courseCard) link.setAttribute('aria-current', 'step');
+    else link.removeAttribute('aria-current');
+  });
+  const heading = active?.querySelector('h2');
+  if (focus && heading) { heading.tabIndex = -1; heading.focus({preventScroll: true}); }
+}
+
 export function renderCourse(hash: string): boolean {
   const stop = parseCourseHash(hash);
   if (!stop) return false;
   const { chapter: ch, level } = stop;
+  const group = courseHash(ch, level);
+  const old = view.querySelector<HTMLElement>('[data-course-group]');
+  if (old?.dataset.courseGroup === group && old.dataset.language === lang) {
+    showCard(stop.page);
+    return true;
+  }
   const i = course.indexOf(ch), next = course[i + 1], previous = course[i - 1];
   const lesson = lessonById(ch.practice.lesson);
-  const target = lesson ? '<a class="btn primary" href="#' + practiceHash(ch, level) + '">' +
-    (lesson.steps.length ? t('Open bouwopdracht: ') : t('Open simulatie: ')) + escape(lesson.title) + '</a>' : '';
+  const target = lesson ?
+    '<a class="btn" href="#' + practiceHash(ch, level, 'real') + '">' + icon('wrench') + t('Met echte onderdelen') + '</a>' +
+    '<a class="btn primary" href="#' + practiceHash(ch, level, 'digital') + '">' + icon('grid') + t('Op het scherm') + '</a>' : '';
 
   const guide = beginner[ch.key];
   const basic = level === 'begrijpen';
-  const step = (index: number) => {
+  const explainPages: CoursePage[] = ['uitleg-1', 'uitleg-2', 'uitleg-3'];
+  const explanation = (index: number) => {
     const part = guide.steps[index];
-    return '<li><span class="course-count" aria-hidden="true">' + (index + 1) + '</span><div><h3>' + copy(part.title) +
-      '</h3>' + stepPicture(ch.key,index) + '<p>' + copy(part.body) + '</p>' + (part.term ? '<p class="course-term">' + copy(part.term) + '</p>' : '') + '</div></li>';
+    return '<section class="card stack"><p class="course-tag">' + t('Stap ') + (index + 1) + t(' van ') + guide.steps.length +
+      '</p><h2 tabindex="-1">' + copy(part.title) + '</h2>' + stepPicture(ch.key, index) + '<p>' + copy(part.body) +
+      '</p>' + (part.term ? '<p class="course-term">' + copy(part.term) + '</p>' : '') + '</section>';
   };
-  const walk = '<section class="course-steps card stack" aria-labelledby="course-explain"><h2 id="course-explain">' +
-    t('Stap voor stap') + '</h2><ol>' + guide.steps.map((_, n) => step(n)).join('') + '</ol></section>';
   const lab = '<section class="course-lab card stack" aria-labelledby="course-lab"><p class="course-tag">' + t('Jij bent aan zet') +
     '</p><h2 id="course-lab">' + t('Probeer het op je scherm') + '</h2><p>' + copy(guide.tryIt) + '</p><div data-course-demo></div></section>';
   const clip = videos['de-seinlamp'];
@@ -109,29 +135,48 @@ export function renderCourse(hash: string): boolean {
     names[level]() + '</h2><ul class="course-flow" aria-label="' + t('De bouwblokken in deze les') + '">' +
     ch.flow.map(part => '<li>' + copy(part) + '</li>').join('') + '</ul>' +
     ch.text[level].map(line => '<p>' + copy(line) + '</p>').join('') + '</section>';
-  view.innerHTML = '<div class="course stack"><div class="lesbar"><a class="back" href="#theorie">' + t('← Hele leerlijn') +
+  const sections: { page: CoursePage; kind: LessonKind; html: string }[] = [
+    { page: 'intro', kind: 'doel', html: '<section class="card stack"><h2>' + t('Dit leer je') + '</h2><p class="lead">' +
+      copy(ch.goal) + '</p><p>' + t('Bekijk steeds één kaart. Ga met Verder naar de volgende of kies zelf een onderdeel.') + '</p>' + nav(ch, level) + '</section>' },
+    ...(basic ? explainPages.map((page, n) => ({ page, kind: 'uitleg' as const, html: explanation(n) })) :
+      [{ page: 'uitleg-1' as const, kind: 'uitleg' as const, html: explain }]),
+    { page: 'proberen', kind: 'probeer', html: lab + stairs },
+    { page: 'checkvraag', kind: 'vraag', html: quiz },
+    { page: 'opdracht', kind: 'bouw', html:
+      '<section class="card stack course-task" id="course-task" aria-labelledby="course-task-title"><h2 id="course-task-title">' +
+      t('Probeer het in de bouwles') + '</h2><p>' + copy(ch.practice.task) +
+      '</p><div class="row">' + target + '</div><details><summary>' + t('Bekijk de verwachte uitkomst') +
+      '</summary><p>' + copy(ch.practice.check) + '</p></details></section>' },
+    { page: 'verdieping', kind: 'extra', html: video + extra +
+      '<details class="card stack course-sources"><summary>' + t('Naslag en bronnen') + '</summary><ul class="plain"><li><a href="#theorie-' +
+      ch.theory + '">' + t('Schakel: interactieve uitleg') + '</a></li>' +
+      ch.sources.map(source => '<li><a href="' + escape(source.url) + '">' + copy(source.label) + '</a> <span class="note">(' +
+      t('Engelstalig') + ')</span></li>').join('') + '</ul></details>' },
+    { page: 'afronding', kind: 'klaar', html:
+      '<footer class="card stack course-footer"><h2>' + t('Rond je hoofdstuk af') + '</h2><div class="course-states" id="course-progress" aria-live="polite">' +
+      status(ch) + '</div><div class="row"><button class="btn" type="button" id="course-complete" aria-pressed="' + studied(ch) + '">' +
+      t('Theorie afronden') + '</button>' +
+      (next ? '<a class="btn primary" href="#' + courseHash(next, level) + '">' + t('Volgend hoofdstuk') + ': ' + copy(next.title) + ' →</a>' :
+        '<a class="btn primary" href="#theorie">' + t('Naar het overzicht') + '</a>') +
+      '</div>' + (previous ? '<a class="back" href="#' + courseHash(previous, level) + '">' + t('Vorig hoofdstuk') + '</a>' : '') + '</footer>' },
+  ];
+  view.innerHTML = '<div class="course stack" data-course-group="' + group + '" data-language="' + lang + '"><div class="lesbar"><a class="back" href="#theorie">' + t('← Hele leerlijn') +
     '</a><span>' + t('Hoofdstuk ') + (i + 1) + ' / ' + course.length + '</span></div>' +
     '<header class="course-lesson-hero tone-' + (i % 4) + '"><div class="stack"><p class="course-tag">' +
-    (basic ? t('Van schakelaar tot computer') : names[level]()) + '</p><h1>' +
-    copy(basic ? guide.hook : ch.title) + '</h1>' + (!basic ? '<p>' + copy(ch.goal) + '</p>' : '') +
-    '</div><div class="course-lesson-art">' + courseSymbol(ch.key) + '</div></header>' +
-    (basic ? walk + lab + stairs + quiz : nav(ch, level) + explain + lab + stairs) +
-    samCallout(t('Loop je vast?'),t('Sam heeft een tip bij je les.'),t('Bekijk Sams tip')) +
-    '<section class="card stack course-task" id="course-task" aria-labelledby="course-task-title" tabindex="-1"><h2 id="course-task-title">' +
-    t('Probeer het in de bouwles') + '</h2><p>' + copy(ch.practice.task) +
-    '</p><div class="row">' + target + '</div><details><summary>' + t('Bekijk de verwachte uitkomst') +
-    '</summary><p>' + copy(ch.practice.check) + '</p></details></section>' +
-    '<footer class="card stack course-footer"><div class="course-states" id="course-progress" aria-live="polite">' + status(ch) +
-    '</div><div class="row"><button class="btn" type="button" id="course-complete" aria-pressed="' + studied(ch) + '">' +
-    t('Theorie afronden') + '</button>' +
-    (next ? '<a class="btn primary" href="#' + courseHash(next, level) + '">' + t('Volgend hoofdstuk') + ': ' + copy(next.title) + ' →</a>' :
-      '<a class="btn primary" href="#theorie">' + t('Naar het overzicht') + '</a>') +
-    '</div>' + (previous ? '<a class="back" href="#' + courseHash(previous, level) + '">' + t('Vorig hoofdstuk') + '</a>' : '') + '</footer>' +
-    (basic ? video + extra : '') + '<details class="card stack course-sources"><summary>' + t('Naslag en bronnen') + '</summary><ul class="plain"><li><a href="#theorie-' +
-    ch.theory + '">' + t('Schakel: interactieve uitleg') + '</a></li>' +
-    ch.sources.map(source => '<li><a href="' + escape(source.url) + '">' + copy(source.label) + '</a> <span class="note">(' +
-    t('Engelstalig') + ')</span></li>').join('') + '</ul></details></div>';
-
+    names[level]() + '</p><h1>' + copy(ch.title) + '</h1></div><div class="course-lesson-art">' + courseSymbol(ch.key) + '</div></header>' +
+    '<details class="card course-extra course-index-menu"><summary>' + icon('parts') + t('In dit hoofdstuk') +
+    '</summary><ol>' + sections.map(({page,kind}, n) => '<li><a href="#' + courseHash(ch,level,page) + '" data-card-jump="' +
+      page + '"><small>' + (n + 1) + '</small> ' + kindTag(kind) +
+      (basic && kind === 'uitleg' ? ' <span>' + copy(guide.steps[n - 1].title) + '</span>' : '') + '</a></li>').join('') + '</ol></details>' +
+    sections.map(({page,kind,html}, n) =>
+      '<article class="course-card stack" data-course-card="' + page + '" hidden><div class="course-card-meta">' +
+      kindTag(kind) + '<span>' + t('Kaart ') + (n + 1) + ' / ' + sections.length + '</span></div>' + html +
+      '<nav class="course-card-nav" aria-label="' + t('Blader door het hoofdstuk') + '">' +
+      (n ? '<a class="btn" href="#' + courseHash(ch, level, sections[n - 1].page) + '">' + icon('back') + t('Terug') + '</a>' : '') +
+      (n + 1 < sections.length ? '<a class="btn primary" href="#' + courseHash(ch, level, sections[n + 1].page) + '">' +
+        t('Verder') + ': ' + kindName(sections[n + 1].kind) + ' ' + icon('next') + '</a>' : '') + '</nav></article>').join('') +
+    samCallout(t('Loop je vast?'),t('Sam heeft een tip bij je les.'),t('Bekijk Sams tip')) + '</div>';
+  showCard(stop.page, stop.page !== 'intro');
   const demo = view.querySelector<HTMLElement>('[data-course-demo]')!;
   mountCourseDemo(demo, ch.key);
   const stairRoot = view.querySelector<HTMLElement>('[data-theory-stairs]'), stairLesson = C.lessons.find(l => l.slug === 'de-traplamp');

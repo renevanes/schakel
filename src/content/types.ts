@@ -20,7 +20,7 @@ export interface Input { id: string; label: string; kind: 'press' | 'bit' | 'clo
  */
 /** Uitzondering op het gelaagd nakijken: add zet een controle bij deze stap al aan, skip zet er een uit. Zie ProblemKind in proefbord-core. */
 export interface StepCheck { add?: string[]; skip?: string[] }
-export interface Step { text: string; add: Part[]; why: string; without: string; kept?: boolean; check?: StepCheck }
+export interface Step { text: string; add: Part[]; why: string; without: string; kept?: boolean; remove?: Part[]; check?: StepCheck }
 
 export interface Lesson extends Circuit {
   id: number;

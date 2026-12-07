@@ -1,3 +1,4 @@
+import { kindTag } from './lesson-kind';
 import { earn } from './rewards';
 import { C, save, store, view } from './shared';
 import { t } from './i18n';
@@ -33,12 +34,15 @@ export function renderPractice(target?:Lesson): void {
     const retry=index>=cards.length;
     const prompt=card.kind==='part'?t('Welk onderdeel zie je?'):card.kind==='word'?t('Welk woord past hierbij?'):card.question;
     const right=choice===card.answer;
-    el.innerHTML='<p class="note">'+(retry?t('Nog eens oefenen'):t('Oefenvraag')+' '+(index+1)+' / '+cards.length)+' · '+card.lesson.title+'</p>'+
+    el.innerHTML=kindTag('vraag')+'<p class="note">'+(retry?t('Nog eens oefenen'):t('Oefenvraag')+' '+(index+1)+' / '+cards.length)+' · '+card.lesson.title+'</p>'+
       '<h2 tabindex="-1">'+prompt+'</h2>'+
       (card.image?'<div class="practice-art">'+thumb(card.image)+'</div>':'')+
       (card.kind==='word'?'<p>'+card.question+'</p>':'')+
       '<div class="opts">'+card.options.map((o,i)=>'<button type="button" data-choice="'+i+'"'+(choice!==null?' disabled class="'+(i===card.answer?'right':i===choice?'wrong':'')+'"':'')+'>'+o+'</button>').join('')+'</div>'+
       (choice===null?'':'<div role="status"><b>'+ (right?t('Goed gezien!'):t('Het juiste antwoord is')+' '+card.options[card.answer])+ '</b><p>'+card.why+'</p></div><button type="button" class="btn primary" data-next>'+t('Verder')+'</button>');
+    if (target) el.insertAdjacentHTML('beforeend', '<details><summary>' + t('Bekijk ook de bouwles') + '</summary><div class="row">' +
+      '<a class="btn" href="#les-' + target.id + '?werk=real">' + t('Met echte onderdelen') + '</a>' +
+      '<a class="btn" href="#les-' + target.id + '?werk=digital">' + t('Op het scherm') + '</a></div></details>');
     el.querySelector<HTMLElement>(choice===null?'h2':'[data-next]')?.focus();
   }
   view.onclick=e=>{

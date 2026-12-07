@@ -1,3 +1,4 @@
+import { kindTag } from './lesson-kind';
 import { theoryPicture } from './course-pictures';
 import { mountStairScene } from './lesson-scenes';
 import { courseOverview, prepareCourseOverview } from './course';
@@ -13,7 +14,6 @@ import { computerSim } from './pages';
 import { $, C, linkTerms, save, store, view } from './shared';
 import { addColumns, alu, fromBits, gate, latch, rng, subtract, toBits, truthTable, weights, type AluOp, type GateName } from './theory-core';
 import { GAMES, gameIcon } from './games';
-import { onProefbord } from './proefbord-core';
 
 /* ---------- Tekst in de gekozen taal ---------- */
 export function theoryParts(): { title: string; modules: TheoryModule[] }[] {
@@ -362,7 +362,7 @@ export function renderTheory(): void {
 export function renderModule(slug: string): void {
   const mods = allModules(), m = mods.find((x) => x.slug === slug);
   if (!m) return renderTheory();
-  const idx = mods.indexOf(m), next = mods[idx + 1], steps = m.cards.length + 1;
+  const idx = mods.indexOf(m), next = mods[idx + 1], steps = m.cards.length + m.quiz.length + 1;
   let at = 0;
   const answers: (number | null)[] = m.quiz.map(() => null);
   const order = m.quiz.map((q, qi) => { const r = rng(qi * 97 + idx * 13 + 5); return q.opts.map((_, i) => i).sort(() => r() - 0.5); });
@@ -375,23 +375,31 @@ export function renderModule(slug: string): void {
     (hasStairs(k) ? '<div data-theory-stairs></div>' : c.w ? '' : theoryPicture(m.slug,k)) + '<p class="key">' + c.p + '</p>' + (c.w ? '<div class="widget" id="w' + k + '"></div>' : '') +
     (c.goal ? '<p class="goal" id="goal"><span aria-hidden="true">🎯</span> ' + c.goal + '</p>' : '') + '</div>';
   const quizHtml = () => {
-    const got = answers.filter((a, i) => a === m.quiz[i].a).length, all = answers.every((a) => a !== null);
-    return '<h2>' + t('Opdrachten') + '</h2>' + m.quiz.map((q, qi) => {
-      const ans = answers[qi];
-      return '<div class="card stack quiz"><p class="q"><span class="io-n">' + (qi + 1) + '</span> ' + q.q + '</p><div class="opts">' + order[qi].map((oi) => '<button type="button" data-q="' + qi + '" data-o="' + oi + '"' + (ans !== null ? ' disabled' : '') + ' class="' + (ans !== null && oi === q.a ? 'right' : ans === oi ? 'wrong' : '') + '">' + q.opts[oi] + '</button>').join('') + '</div>' +
-        (ans !== null ? '<p class="say">' + (ans === q.a ? t('Goed!') : t('Net niet.')) + ' ' + q.why + '</p>' : '') + '</div>';
-    }).join('') +
-      (all ? '<div class="card stack win"><h3>' + got + t(' van ') + m.quiz.length + t(' goed') + '</h3>' + (got < m.quiz.length ? '<button class="btn" type="button" data-retry>' + t('Probeer opnieuw') + '</button>' : '<p>' + t('Helemaal goed. Knap!') + '</p>') + '</div>' +
-        '<a class="btn" href="#meer-oefenen-' + m.slug + '">' + t('Oefen meer, met steeds andere opgaven') + '</a>' +
-        (game ? '<a class="btn" href="#spel-' + game.key + '">' + gameIcon(game.key) + ' ' + t('Speel: ') + game.title + '</a>' : '') +
-        (lesson ? '<a class="btn" href="#les-' + lesson.id + '">' + t('Bouw het echt: ') + lesson.title + '</a>' : '') +
-        (lesson && onProefbord(lesson) ? '<a class="btn" href="#proefbord-les-' + lesson.slug + '">' + t('Probeer het op het proefbord') + '</a>' : '') +
-        '<div class="row">' + (next ? '<a class="btn primary" href="#theorie-' + next.slug + '">' + t('Volgende: ') + next.title + '</a>' : '<a class="btn primary" href="#theorie">' + t('Terug naar Leren') + '</a>') + '</div>' : '');
+    const qi = at - m.cards.length, q = m.quiz[qi], ans = answers[qi];
+    if (q) return kindTag('vraag') + '<div class="card stack quiz"><h2>' + t('Vraag ') + (qi + 1) + t(' van ') + m.quiz.length +
+      '</h2><p class="q">' + q.q + '</p><div class="opts">' + order[qi].map(oi => '<button type="button" data-q="' +
+      qi + '" data-o="' + oi + '"' + (ans !== null ? ' disabled' : '') + ' class="' +
+      (ans !== null && oi === q.a ? 'right' : ans === oi ? 'wrong' : '') + '">' + q.opts[oi] + '</button>').join('') +
+      '</div>' + (ans !== null ? '<p class="say" role="status">' + (ans === q.a ? t('Goed!') : t('Net niet.')) + ' ' + q.why + '</p>' : '') +
+      '</div><div class="row"><button class="btn" type="button" data-nav="-1">' + t('Terug') + '</button>' +
+      '<button class="btn primary" type="button" data-nav="1">' + (ans === null ? t('Sla over') :
+      qi + 1 < m.quiz.length ? t('Volgende vraag') : t('Verder')) + '</button></div>';
+    const got = answers.filter((a, i) => a === m.quiz[i].a).length;
+    return kindTag('klaar') + '<div class="card stack win"><h2>' + got + t(' van ') + m.quiz.length + t(' goed') + '</h2>' +
+      '<div class="row"><button class="btn" type="button" data-nav="-1">' + t('Terug') + '</button>' +
+      '<button class="btn" type="button" data-retry>' + t('Probeer opnieuw') + '</button></div></div>' +
+      '<a class="btn" href="#meer-oefenen-' + m.slug + '">' + t('Oefen meer, met steeds andere opgaven') + '</a>' +
+      (game ? '<a class="btn" href="#spel-' + game.key + '">' + gameIcon(game.key) + ' ' + t('Speel: ') + game.title + '</a>' : '') +
+      (lesson ? '<div class="card stack">' + kindTag('bouw') + '<strong>' + lesson.title + '</strong><div class="row">' +
+        '<a class="btn" href="#les-' + lesson.id + '?werk=real">' + t('Met echte onderdelen') + '</a>' +
+        '<a class="btn" href="#les-' + lesson.id + '?werk=digital">' + t('Op het scherm') + '</a></div></div>' : '') +
+      '<div class="row">' + (next ? '<a class="btn primary" href="#theorie-' + next.slug + '">' + t('Volgende: ') + next.title +
+        '</a>' : '<a class="btn primary" href="#theorie">' + t('Terug naar Leren') + '</a>') + '</div>';
   };
   const draw = () => {
     view.innerHTML = '<div class="lesbar"><a class="back" href="#theorie">' + t('← Leren') + '</a><span>' + (at + 1) + t(' van ') + steps + '</span></div><div class="bar" aria-hidden="true"><i style="width:' + ((at + 1) / steps) * 100 + '%"></i></div>' +
       (at === 0 ? '<div class="row pills"><span class="pill">' + t('Module ') + (idx + 1) + '</span></div><h1>' + m.title + '</h1>' : '') +
-      '<section class="stack" id="tbody">' + linkTerms(at < m.cards.length ? cardHtml(m.cards[at], at) + '<div class="row">' + (at > 0 ? '<button class="btn" type="button" data-nav="-1">' + t('Terug') + '</button>' : '') + '<button class="btn primary" type="button" data-nav="1">' + (at === m.cards.length - 1 ? t('Naar de opdrachten') : t('Volgende')) + '</button></div>' : quizHtml()) + '</section>';
+      '<section class="stack" id="tbody">' + linkTerms(at < m.cards.length ? kindTag(m.cards[at].w || hasStairs(at) ? 'probeer' : 'uitleg') + cardHtml(m.cards[at], at) + '<div class="row">' + (at > 0 ? '<button class="btn" type="button" data-nav="-1">' + t('Terug') + '</button>' : '') + '<button class="btn primary" type="button" data-nav="1">' + (at === m.cards.length - 1 ? t('Naar de opdrachten') : t('Volgende')) + '</button></div>' : quizHtml()) + '</section>';
     const c = m.cards[at];
     if (c && hasStairs(at) && stairs) mountStairScene($('[data-theory-stairs]'),stairs);
     if (c?.w) {
@@ -408,7 +416,7 @@ export function renderModule(slug: string): void {
       answers[+d.q] = +d.o;
       if (answers.every((a) => a !== null)) { const got = answers.filter((a, i) => a === m.quiz[i].a).length; const log = theoryLog(); log[m.slug] = Math.max(log[m.slug] ?? 0, got); save(); }
       const y = window.scrollY; draw(); window.scrollTo(0, y);
-    } else if ('retry' in d) { answers.fill(null); draw(); }
+    } else if ('retry' in d) { answers.fill(null); at = m.cards.length; draw(); window.scrollTo(0, 0); }
   };
   draw();
 }

@@ -269,10 +269,13 @@ export function settle(c: Circuit, state: State = {}, mem: Mem = {}): Settled {
     for (const pin of outPins(chip.type)) { const n = netOf(chip, pin); if (driver[n]) throw new Error('Twee uitgangen op één net'); driver[n] = { chip, pin }; }
   }
   const behindMap = new Map<string, string[]>();
+  const divider = new Map<string, { to: string; ohms: number; sensor: boolean }[]>();
   for (const p of parts) {
-    if (p.t !== 'res') continue;
+    if (p.t !== 'res' && p.t !== 'ldr') continue;
     const [x, y] = terminals(p).map((t) => N.find(t.net));
-    behindMap.set(x, [...(behindMap.get(x) ?? []), y]); behindMap.set(y, [...(behindMap.get(y) ?? []), x]);
+    const ohms = p.t === 'res' ? p.ohm : state.N ? 1_000_000 : 5_000;
+    for (const [from,to] of [[x,y],[y,x]]) divider.set(from, [...(divider.get(from) ?? []), {to, ohms, sensor: p.t === 'ldr'}]);
+    if (p.t === 'res') { behindMap.set(x, [...(behindMap.get(x) ?? []), y]); behindMap.set(y, [...(behindMap.get(y) ?? []), x]); }
   }
   const behind = (n: string): string[] => behindMap.get(n) ?? [];
   const val: Mem = { ...mem }, key = (d: Driver) => d.chip.id + '.' + d.pin;
@@ -287,6 +290,19 @@ export function settle(c: Circuit, state: State = {}, mem: Mem = {}): Settled {
     seen.add(n);
     for (const other of behind(n)) { if (seen.has(other)) continue; const v = value(other, depth - 1, seen); if (v !== null) return v; }
     return null;
+  };
+  /** Nachtlampje: modelleer licht en donker aan een spanningsdeler, niet de analoge helderheid.
+      De ingang geleidt vanaf ongeveer 0,6 V bij de lesvoeding van 5 V. */
+  const baseValue = (n: string): number | null => {
+    const edges = divider.get(n) ?? [];
+    const direct = strong(n);
+    if (direct !== null || !edges.some(edge => edge.sensor)) return direct ?? value(n);
+    let sum = 0, weighted = 0;
+    for (const edge of edges) {
+      const v = strong(edge.to);
+      if (v !== null) { sum += 1 / edge.ohms; weighted += v / edge.ohms; }
+    }
+    return sum > 0 ? +(weighted / sum >= 0.6 / 5) : value(n);
   };
   const pin = (chip: Chip, p: number): number => { const v = value(netOf(chip, p)); if (v === null) throw new Error(chip.id + ' pin ' + p + ' zweeft'); return v; };
   /* Een tikker met een keramisch condensatortje op de drempel is de snelle tikker. */
@@ -359,7 +375,7 @@ export function settle(c: Circuit, state: State = {}, mem: Mem = {}): Settled {
       let changed = false;
       for (const d of needed) { const v = evaluate(d); if (val[key(d)] !== v) { val[key(d)] = v; changed = true; } }
       /* Meer transistors kunnen dezelfde collector hebben: één open transistor is genoeg. */
-      const pulled = new Set(transistors.filter(([, b, e]) => value(b) === 1 && strong(e) === 0).map(([c]) => c));
+      const pulled = new Set(transistors.filter(([, b, e]) => baseValue(b) === 1 && strong(e) === 0).map(([c]) => c));
       if (pulled.size !== low.size || [...pulled].some((c) => !low.has(c))) { low.clear(); pulled.forEach((c) => low.add(c)); changed = true; }
       if (!changed) return;
     }

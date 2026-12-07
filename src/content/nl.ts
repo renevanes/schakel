@@ -277,6 +277,7 @@ const raw: RawLesson[] = [
     coach: 'Laat je kind raden waar in huis zo\'n schakeling zit. Ga daarna samen met het bord een donkere kast in.',
     parts: [['bb', 1], ['npn', 1], ['ldr', 1], ['led', 1], ['res', 1], ['wire', 1], ['pwr', 1]],
     checks: [{ same: [['c9', 'd9'], ['a11', 'c11'], ['c11', 'L-'], ['a8', 'd8'], ['b10', 'c10'], ['a10', 'c10'], ['L+', 'b14']], diff: [['L+', 'L-'], ['c9', 'c10'], ['c10', 'c11'], ['L+', 'c10']], links: [['L+', 'c10', 'res', 100000], ['c10', 'L-', 'ldr'], ['L+', 'd8', 'res', 220]] }],
+    simulate: true,
   },
   {
     chapter: 2, title: 'Het alarm', tech: 'Je eigen NAND-poort', own: true,

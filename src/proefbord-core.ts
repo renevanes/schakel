@@ -3,14 +3,14 @@
  * Hier staat hoe je een onderdeel verschuift en draait, wat er mis is aan een schakeling (en waarom),
  * en hoe ver je bent met het nabouwen van een les.
  */
-import { CHIPS, PWR, W, allParts, buildNets, flowPaths, hidden, parseHole, settle, terminals, type Circuit, type Hole, type Leds, type Mem, type Part, type State } from './core';
+import { CHIPS, PWR, W, allParts, buildNets, flowPaths, hidden, onBoard, parseHole, settle, terminals, type Circuit, type Hole, type Leds, type Mem, type Part, type State } from './core';
 import { t } from './i18n';
 
 /** De voeding zit er al op, en plus en min zijn links en rechts onderaan verbonden. */
 export const BASE: Part[] = [PWR('L'), W('L+:30', 'R+:30'), W('L-:29', 'R-:29')];
 
-/** Kan deze les op het proefbord? Alleen lessen met een schakeling op één bord, die de simulatie kan narekenen. */
-export const onProefbord = (L: Circuit): boolean => !!L.simulate && (L.boards ?? 1) === 1 && !L.tour && L.steps.length > 0;
+/** Kan deze les op het proefbord? Lessen met een schakeling die de simulatie kan narekenen. */
+export const onProefbord = (L: Circuit): boolean => !!L.simulate && !L.tour && L.steps.length > 0;
 
 export function proefbordCircuit(list: Part[]): Circuit {
   return { steps: [{ add: [...BASE, ...list] }], inputs: [], logic: () => ({}), checks: [], simulate: true };
@@ -22,13 +22,13 @@ export function proefbordCircuit(list: Part[]): Circuit {
 export const COLS = ['L+', 'L-', 'a', 'b', 'c', 'd', 'e', 'f', 'g', 'h', 'i', 'j', 'R+', 'R-'];
 /** De naam van een gaatje in de schrijfwijze van de kern: rails krijgen hun rij erbij. */
 export const holeName = (col: string, row: number): string => (col.length === 2 ? col + ':' + row : col + row);
-const name = (h: Hole): string => holeName(h.col, h.row);
+const name = (h: Hole): string => h.key;
 
 /** Een gaatje een paar kolommen en rijen verderop. null als dat buiten het bord valt. */
-export function shiftHole(h: string, dc: number, dr: number, rows = 30): string | null {
+export function shiftHole(h: string, dc: number, dr: number, rows = 30, db = 0): string | null {
   const p = parseHole(h), c = COLS.indexOf(p.col) + dc, r = p.row + dr;
-  if (p.board > 1 || c < 0 || c >= COLS.length || r < 1 || r > rows) return null;
-  return holeName(COLS[c], r);
+  if (p.board + db < 1 || c < 0 || c >= COLS.length || r < 1 || r > rows) return null;
+  return onBoard(p.board + db, holeName(COLS[c], r));
 }
 
 /** Schrijft de gaatjes voluit, zodat een onderdeel los van zijn buren te verschuiven is. */
@@ -48,20 +48,26 @@ const ENDS: Partial<Record<Part['t'], [string, string]>> = { wire: ['from', 'to'
 export const twoLegged = (p: Part): boolean => !!ENDS[p.t] && !(p.t === 'wire' && p.toggle);
 
 /** Verschuift een onderdeel dc kolommen en dr rijen. null als het niet kan. */
-export function movePart(part: Part, dc: number, dr: number, rows = 30): Part | null {
+export function movePart(part: Part, dc: number, dr: number, rows = 30, db = 0): Part | null {
   const p = pinned(part), ends = ENDS[p.t];
   if (p.t === 'power') return null;
-  if (p.t === 'wire' && p.toggle) { const from = shiftHole(p.from, dc, dr, rows); return from ? { ...p, from } : null; }
+  if (p.t === 'wire' && p.toggle) { const from = shiftHole(p.from, dc, dr, rows, db);
+    const rail = (at: string) => { const h = parseHole(at); return onBoard(h.board + db, h.col + (/:\d+$/.test(at.replace(/^\d+:/, '')) ? ':' + h.row : '')); };
+    if (!from || (db && [p.hi!, p.lo!].some(at => parseHole(at).board + db < 1))) return null;
+    return db ? { ...p, from, hi: rail(p.hi!), lo: rail(p.lo!) } : { ...p, from }; }
   if (ends) {
-    const rec = p as unknown as Record<string, string>, a = shiftHole(rec[ends[0]], dc, dr, rows), b = shiftHole(rec[ends[1]], dc, dr, rows);
+    const rec = p as unknown as Record<string, string>, a = shiftHole(rec[ends[0]], dc, dr, rows, db), b = shiftHole(rec[ends[1]], dc, dr, rows, db);
     return a && b ? ({ ...p, [ends[0]]: a, [ends[1]]: b } as Part) : null;
   }
+  if (p.t !== 'npn' && p.t !== 'btn' && p.t !== 'chip' && p.t !== 'seg') return null;
+  const board = p.board === undefined && !db ? undefined : (p.board ?? 1) + db;
+  if (board !== undefined && board < 1) return null;
   if (p.t === 'npn') {
     const c = COLS.indexOf(p.col) + dc;
     if (c < 2 || c > 11) return null;
-    return { ...p, col: COLS[c], row: p.row + dr };
+    return { ...p, col: COLS[c], row: p.row + dr, board };
   }
-  return { ...p, row: (p as { row: number }).row + dr } as Part;
+  return { ...p, row: p.row + dr, board };
 }
 
 /** Zet één pootje van een onderdeel met twee pootjes in een ander gaatje. */
@@ -77,6 +83,7 @@ export function moveEnd(part: Part, end: 0 | 1, to: string): Part | null {
 export function rotatePart(part: Part, rows = 30): Part | null {
   if (!twoLegged(part)) return null;
   const p = pinned(part), [a, b] = terminals(p), dc = COLS.indexOf(b.col) - COLS.indexOf(a.col), dr = b.row - a.row;
+  if (a.board !== b.board) return null;
   const to = shiftHole(name(a), -dr, dc, rows);
   return to ? moveEnd(p, 1, to) : null;
 }
@@ -90,10 +97,10 @@ export function flipPart(part: Part): Part | null {
 }
 
 /** Waarom een onderdeel niet op deze plek kan, of null als het past. others zijn de onderdelen die er al zitten. */
-export function placeProblem(others: Part[], part: Part, rows = 30): 'buiten' | 'bezet' | null {
+export function placeProblem(others: Part[], part: Part, rows = 30, boards = 1): 'buiten' | 'bezet' | null {
   let holes: Hole[];
   try { holes = terminals(part); } catch { return 'buiten'; }
-  if (holes.some((h) => h.row < 1 || h.row > rows || h.board > 1)) return 'buiten';
+  if (holes.some((h) => h.row < 1 || h.row > rows || h.board > boards)) return 'buiten';
   const taken = new Set(others.filter((o) => o !== part).flatMap((o) => terminals(o).map((h) => h.key)));
   return holes.some((h) => taken.has(h.key)) ? 'bezet' : null;
 }
@@ -219,9 +226,9 @@ export function signature(p: Part): string {
     case 'ldr': return 'ldr:' + nets(p).sort().join('|');
     case 'led': return 'led:' + nets(p).join('|');
     case 'cap': return 'cap' + p.uf + ':' + nets(p).join('|');
-    case 'btn': return 'btn:' + p.row;
-    case 'chip': return 'chip:' + p.type + ':' + p.row;
-    case 'seg': return 'seg:' + p.row;
+    case 'btn': return 'btn:' + (p.board ?? 1) + ':' + p.row;
+    case 'chip': return 'chip:' + p.type + ':' + (p.board ?? 1) + ':' + p.row;
+    case 'seg': return 'seg:' + (p.board ?? 1) + ':' + p.row;
     case 'npn': return 'npn:' + nets(p).join('|');
     case 'power': return 'power:' + p.side;
   }
@@ -235,6 +242,28 @@ export function buildProgress(steps: { add: Part[] }[], placed: Part[]): { missi
   return { missing, extra: [...free.values()].flat() };
 }
 
+/** De eerdere schakeling voor lessen die beginnen met onderdelen weghalen. */
+export function inheritedParts(steps: { add: Part[]; kept?: boolean; remove?: Part[] }[]): Part[] {
+  return steps[0]?.kept ? [...steps[0].add, ...(steps[0].remove ?? [])].map(pinned) : [];
+}
+
+/** Verwijderen gaat over de oorspronkelijke onderdelen, niet over een nieuw onderdeel elders op dezelfde rij. */
+export function partsStillToRemove(step: { remove?: Part[] }, placed: Part[]): Part[] {
+  const keys = new Set((step.remove ?? []).map(p => JSON.stringify(pinned(p))));
+  return placed.filter(p => keys.has(JSON.stringify(pinned(p))));
+}
+
+/** Zet alleen ontbrekende onderdelen uit voorafgaande stappen op hun voorbeeldplek. */
+export function addPreviousSteps(lesson: Circuit, placed: Part[], step: number): Part[] | null {
+  const next = [...placed];
+  for (const want of buildProgress(lesson.steps, placed).missing.slice(0, step).flat()) {
+    const part = pinned(want);
+    if (placeProblem(next, part, lesson.rows, lesson.boards)) return null;
+    next.push(part);
+  }
+  return next;
+}
+
 /** Hoe een onderdeel afwijkt van de plek in de les, in gewone woorden. null als er niets op lijkt. */
 export function offBy(p: Part, want: Part): string | null {
   if (p.t !== want.t) return null;
@@ -242,7 +271,7 @@ export function offBy(p: Part, want: Part): string | null {
   if (p.t === 'led' || p.t === 'cap') { const f = flipPart(p); if (f && signature(f) === signature(want)) return t('zit andersom'); }
   const a = terminals(pinned(p)), b = terminals(pinned(want));
   const dr = b[0].row - a[0].row;
-  if (dr && a.every((h, i) => b[i] && b[i].row - h.row === dr)) return dr > 0 ? (dr === 1 ? t('zit één rij te hoog') : t('zit ') + dr + t(' rijen te hoog')) : dr === -1 ? t('zit één rij te laag') : t('zit ') + -dr + t(' rijen te laag');
+  if (dr && a.every((h, i) => b[i] && b[i].board === h.board && b[i].row - h.row === dr)) return dr > 0 ? (dr === 1 ? t('zit één rij te hoog') : t('zit ') + dr + t(' rijen te hoog')) : dr === -1 ? t('zit één rij te laag') : t('zit ') + -dr + t(' rijen te laag');
   return null;
 }
 

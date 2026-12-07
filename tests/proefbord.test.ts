@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { BTN, CHIP, LED, NPN, R, W, allParts, terminals } from '../src/core';
 import { nl } from '../src/content/nl';
 import { t } from '../src/i18n';
-import { BASE, buildProgress, layered, powered, stock, toolKey, compareLesson, diagnose, explain, flipPart, moveEnd, movePart, offBy, onProefbord, pinned, placeProblem, proefbordCircuit, rotatePart } from '../src/proefbord-core';
+import { BASE, addPreviousSteps, inheritedParts, partsStillToRemove, buildProgress, layered, powered, stock, toolKey, compareLesson, diagnose, explain, flipPart, moveEnd, movePart, offBy, onProefbord, pinned, placeProblem, proefbordCircuit, rotatePart } from '../src/proefbord-core';
 
 const keys = (p: Parameters<typeof terminals>[0]) => terminals(p).map((h) => h.key);
 const lamp = [R('L+:5', 'a5', 220), LED('c5', 'c8', 'red', 'D1'), W('a8', 'L-:8')];
@@ -71,6 +71,47 @@ describe('een les op het proefbord', () => {
     expect(onProefbord(nl.lessons[0])).toBe(false);
     for (const l of nl.lessons.filter(onProefbord)) expect(diagnose(l, {}).problems.filter((p) => p.level === 'fout'), l.slug).toEqual([]);
   });
+  it('kan ieder constructiebord laden, inclusief draden tussen meerdere borden', () => {
+    const lessons = nl.lessons.filter(l => l.steps.length && !l.tour);
+    expect(lessons.filter(l => !onProefbord(l)).map(l => l.slug)).toEqual([]);
+    expect(lessons.some(l => (l.boards ?? 1) > 1)).toBe(true);
+    for (const l of lessons.filter(onProefbord)) {
+      expect(compareLesson(l, allParts(l).map(pinned)), l.slug).toEqual([]);
+      const power = allParts(l).filter(p => p.t === 'power');
+      const staged = addPreviousSteps(l, power, l.steps.length);
+      expect(staged, l.slug).not.toBeNull();
+      expect(buildProgress(l.steps, staged!).missing.flat(), l.slug).toEqual([]);
+    }
+  });
+  it('laadt voor overgenomen bouwsels eerst de oude schakeling en laat de leerling de oude onderdelen verwijderen', () => {
+    for (const lesson of nl.lessons.filter(l => l.steps[0]?.kept)) {
+      const first = lesson.steps[0], old = inheritedParts(lesson.steps), remove = partsStillToRemove(first, old);
+      expect(remove, lesson.slug).toHaveLength(first.remove!.length);
+      expect(remove.length).toBeGreaterThan(0);
+      expect(buildProgress([first], old).missing).toEqual([[]]);
+      const next = old.filter(p => !remove.includes(p));
+      expect(partsStillToRemove(first, next)).toEqual([]);
+      expect(next).toEqual(first.add.map(pinned));
+      expect(partsStillToRemove(first, allParts(lesson).map(pinned))).toEqual([]);
+    }
+  });
+  it('houdt de bordnummers aan bij het plaatsen, bewegen en controleren', () => {
+    const first = CHIP('74HC08', 5, 'U1'), second = CHIP('74HC08', 5, 'U2', 2);
+    expect(placeProblem([first], second, 30, 2)).toBeNull();
+    expect(placeProblem([first], second, 30, 1)).toBe('buiten');
+    expect(buildProgress([{add:[first,second]}],[first]).missing).toEqual([[second]]);
+    expect(movePart(second, 0, 1, 30)).toMatchObject({board:2,row:6});
+    const wire = W('2:a5', '3:L+:7');
+    expect(pinned(wire)).toMatchObject(wire);
+    expect(movePart(wire, 0, 2, 30, -1)).toMatchObject(W('a7', '2:L+:9'));
+  });
+  it('vervangt geen eigen werk bij het klaarzetten van de vorige stappen', () => {
+    const own = W('a3','a4');
+    expect(addPreviousSteps(les, [own], 1)).toBeNull();
+    const clear = W('a16','a17'), board = addPreviousSteps(les, [clear], 1);
+    expect(board?.[0]).toBe(clear);
+    expect(board).toHaveLength(2);
+  });
   it('telt een onderdeel als goed als het in dezelfde rij zit, ook in een ander gaatje', () => {
     const start = allParts(les).filter((p) => p.t === 'power');
     expect(buildProgress(les.steps, start).missing.flat().length).toBe(allParts(les).length - 1);
@@ -84,6 +125,16 @@ describe('een les op het proefbord', () => {
     expect(compareLesson(les, allParts(les).map(pinned))).toEqual([]);
     const withoutLed = allParts(les).filter((p) => p.t !== 'led');
     expect(compareLesson(les, withoutLed).length).toBeGreaterThan(0);
+  });
+  it('rekent licht en donker na uit de echte bedrading van het nachtlampje', () => {
+    const lesson = nl.lessons.find(l => l.slug === 'het-nachtlampje')!;
+    expect(diagnose(lesson, {N:false}).leds.D1).toBe(0);
+    expect(diagnose(lesson, {N:true}).leds.D1).toBe(1);
+    const changed = allParts(lesson).map(p => p.t === 'res' && p.ohm === 100000 ? {...p, from:'b10', to:'L-:10'} :
+      p.t === 'ldr' ? {...p, from:'a10', to:'L+:10'} : p);
+    const swapped = {...lesson, steps:[{add:changed}]};
+    expect(diagnose(swapped, {N:false}).leds.D1).toBe(1);
+    expect(diagnose(swapped, {N:true}).leds.D1).toBe(0);
   });
   it('houdt de vaste voeding op het vrije bord', () => {
     expect(proefbordCircuit([]).steps[0].add).toEqual(BASE);

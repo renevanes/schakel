@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { beginner } from '../src/content/course-beginner';
 import { programState } from '../src/course-demo';
 import { course, levels } from '../src/content/course';
-import { courseHash, parseCourseHash, parseLessonHash, practiceHash } from '../src/course-route';
+import { courseHash, coursePages, parseCourseHash, parseLessonHash, practiceHash } from '../src/course-route';
 import { nl } from '../src/content/nl';
 import { en } from '../src/content/en';
 import { theory } from '../src/content/theorie';
@@ -36,10 +36,21 @@ describe('leerlijn naast de bouwopdrachten', () => {
 
   it('geeft iedere opdracht een terugweg naar het juiste hoofdstuk, niveau en de vraag', () => {
     for (const chapter of course) for (const level of levels) {
-      expect(parseCourseHash(courseHash(chapter, level))).toEqual({ chapter, level, backToTask:false });
+      expect(parseCourseHash(courseHash(chapter, level))).toEqual({ chapter, level, page:'intro', backToTask:false });
       const lesson = parseLessonHash(practiceHash(chapter, level));
       expect(lesson?.id).toBe(chapter.practice.lesson);
-      expect(parseCourseHash(lesson!.returnTo!)).toEqual({ chapter, level, backToTask:true });
+      expect(parseCourseHash(lesson!.returnTo!)).toEqual({ chapter, level, page:'opdracht', backToTask:true });
+    }
+  });
+
+  it('linkt naar één kaart en kan direct naar dezelfde opdracht in beide werkmodi', () => {
+    for (const chapter of course) for (const level of levels) {
+      for (const page of coursePages) expect(parseCourseHash(courseHash(chapter, level, page))?.page).toBe(page);
+      for (const work of ['real', 'digital'] as const) {
+        expect(parseLessonHash(practiceHash(chapter, level, work))).toMatchObject({
+          id: chapter.practice.lesson, work, returnTo: courseHash(chapter, level, 'opdracht'),
+        });
+      }
     }
   });
 
