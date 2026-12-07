@@ -1,7 +1,0 @@
-Het proefbord is nu ook in 3D: sleep onderdelen uit de lijst op het bord, verschuif, draai, draai om of haal ze weg.
-Tik op een onderdeel om het te kiezen en sleep een geel rondje om één pootje te verzetten, of gebruik de pijltjes.
-Gaat er iets mis, dan kleurt het onderdeel rood en zegt het proefbord wat er gebeurt, waarom, en hoe je het oplost.
-Onder het bord zie je per lampje welke weg de stroom neemt, of waarom het uit is.
-Bouw een les stap voor stap na op het proefbord: doorzichtige onderdelen laten zien waar alles moet, en elke stap wordt nagekeken.
-Open een les in de bewerkingsmodus, verander de schakeling en zie meteen of hij nog doet wat de les vraagt.
-In elke bouwles en bij de theorie staat nu een knop om de schakeling op het proefbord te bouwen of te bewerken.
