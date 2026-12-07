@@ -9,7 +9,7 @@ import { badgeLegend, lessonThumb, metaBadges } from './visuals';
 import { realWorldIcon } from './real-world';
 import { kits } from './kits';
 import { byShop, orderList } from './order';
-import { lessonGuide, $, C, LOG, VERSION, doneCount, euro, exportCode, icon, importCode, install, nextLesson, save, store, view } from './shared';
+import { lessonGuide, $, C, LOG, VERSION, doneCount, euro, exportCode, icon, importCode, uiIcon, install, nextLesson, save, store, view } from './shared';
 import { lang, setLang, t } from './i18n';
 
 const chapterLessons = (id: number) => C.lessons.filter((l) => l.chapter === id);
@@ -171,15 +171,15 @@ declare const __HAS_APP__: boolean;
 const HAS_APP = typeof __HAS_APP__ !== 'undefined' && __HAS_APP__;
 
 export function renderMore(): void {
-  const item = (href: string, title: string, sub: string) => '<li><a href="' + href + '"><span><b>' + title + '</b><small>' + sub + '</small></span></a></li>';
+  const item = (href: string, title: string, sub: string, ico: string) => '<li><a href="' + href + '">' + uiIcon(ico) + '<span><b>' + title + '</b><small>' + sub + '</small></span></a></li>';
   view.innerHTML = '<section class="stack"><h1>' + t('Meer') + '</h1><ul class="tiles">' +
-    item('#account', t('Mijn bouwprofiel'), t('Wissel van bouwer of open je account')) +
-    item('#proefbord', t('Proefbord'), t('Bouw zelf een schakeling op je scherm, met opdrachten')) +
-    item('#voortgang', t('Mijn voortgang'), t('Wat je gedaan hebt, en meenemen naar een ander toestel')) +
-    item('#nieuw', t('Wat is er nieuw'), t('Versie ') + VERSION + t(' en alle eerdere wijzigingen')) +
-    item('#over', t('Over Schakel'), t('Voor wie het is, hoe lessen gecontroleerd worden en wat er met je gegevens gebeurt')) +
-    item('#admin', t('Beheer'), t('Publicaties, lescontrole en chatanalyse')) +
-    item('#bouwtest', t('Bouwtest voor testers'), t('Bouw een les echt na en noteer wat er gebeurt')) +
+    item('#account', t('Mijn bouwprofiel'), t('Wissel van bouwer of open je account'), 'profiel') +
+    item('#proefbord', t('Proefbord'), t('Bouw zelf een schakeling op je scherm, met opdrachten'), 'bouwen') +
+    item('#voortgang', t('Mijn voortgang'), t('Wat je gedaan hebt, en meenemen naar een ander toestel'), 'voortgang') +
+    item('#nieuw', t('Wat is er nieuw'), t('Versie ') + VERSION + t(' en alle eerdere wijzigingen'), 'nieuw') +
+    item('#over', t('Over Schakel'), t('Voor wie het is, hoe lessen gecontroleerd worden en wat er met je gegevens gebeurt'), 'over') +
+    item('#admin', t('Beheer'), t('Publicaties, lescontrole en chatanalyse'), 'beheer') +
+    item('#bouwtest', t('Bouwtest voor testers'), t('Bouw een les echt na en noteer wat er gebeurt'), 'test') +
     '</ul></section>' +
     '<section class="card stack"><h2>' + t('Schakel op je telefoon') + '</h2><p>' + t('Zet Schakel op je beginscherm. Dan opent het als een app en werken de lessen ook zonder internet.') + '</p>' +
     (install.event ? '<div class="row"><button class="btn primary" type="button" id="minstall">' + t('Installeer Schakel') + '</button></div>' : '') +

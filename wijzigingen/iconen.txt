@@ -1,0 +1,2 @@
+De tabbalk, de voettekst en het menu Meer hebben iconen.
+De voettekst met de versie staat nu helemaal onderaan het scherm, onder de tabbalk.

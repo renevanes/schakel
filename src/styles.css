@@ -22,7 +22,7 @@
 }
 * { box-sizing: border-box; }
 html { -webkit-text-size-adjust: 100%; }
-body { margin: 0; background: var(--bg); color: var(--ink); font: 400 17px/1.5 var(--body); padding-bottom: calc(108px + env(safe-area-inset-bottom, 0px)); }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 400 17px/1.5 var(--body); padding-bottom: calc(116px + env(safe-area-inset-bottom, 0px)); }
 h1, h2, h3 { font-family: var(--display); line-height: 1.12; margin: 0; text-wrap: balance; }
 h1 { font-size: 30px; font-weight: 800; letter-spacing: -0.01em; }
 h2 { font-size: 22px; font-weight: 600; }
@@ -143,11 +143,11 @@ ul.plain, ol.plain { margin: 0; padding-left: 22px; display: flex; flex-directio
 .bignum { font: 800 54px/1 var(--display); font-variant-numeric: tabular-nums; }
 
 /* Tabbalk en uitlegvel */
-/* Vast onderaan elke pagina: de voettekst met de versie en daaronder de tabbalk. */
-.dock { position: fixed; left: 0; right: 0; bottom: 0; z-index: 5; background: var(--surface); border-top: 1px solid var(--line); padding-bottom: env(safe-area-inset-bottom, 0); }
-.dock .foot { margin: 0; padding: 4px 12px; text-align: center; font-size: 13px; line-height: 1.4; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+/* Vast onderaan elke pagina: de tabbalk en helemaal onderaan de voettekst met de versie. */
+.dock { position: fixed; left: 0; right: 0; bottom: 0; z-index: 5; background: var(--surface); padding-bottom: env(safe-area-inset-bottom, 0); }
+.dock .foot { margin: 0; padding: 3px 12px 5px; border-top: 1px solid var(--line); text-align: center; font-size: 12px; line-height: 1.4; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .tabs { background: var(--surface); border-top: 1px solid var(--line); display: flex; justify-content: center; }
-.tabs a { flex: 1; max-width: 160px; text-align: center; padding: 14px 2px; font-size: 15px; text-decoration: none; color: var(--muted); font-weight: 700; border-top: 3px solid transparent; }
+.tabs a { flex: 1; max-width: 160px; text-align: center; padding: 8px 2px 7px; font-size: 13px; line-height: 1.3; text-decoration: none; color: var(--muted); font-weight: 700; border-top: 3px solid transparent; }
 .tabs a[aria-current="page"] { color: var(--brand); border-top-color: var(--brand); }
 .sheet { position: fixed; inset: 0; background: rgba(0, 0, 0, 0.45); display: none; align-items: flex-end; z-index: 10; }
 .sheet.open { display: flex; }
@@ -191,6 +191,11 @@ button.pill { background: transparent; font-family: inherit; cursor: pointer; }
 .tiles { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 8px; }
 .tiles a { display: flex; gap: 12px; align-items: center; background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 12px 14px; text-decoration: none; color: inherit; min-height: 64px; }
 .tiles a > span:not(.pill) { flex: 1; }
+.ui-ico { width: 20px; height: 20px; flex: none; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; vertical-align: -4px; }
+.tiles .ui-ico { width: 30px; height: 30px; color: var(--brand); stroke-width: 1.8; }
+.tabs a .ui-ico { display: block; margin: 0 auto 2px; width: 22px; height: 22px; }
+.dock .foot a { white-space: nowrap; }
+.dock .foot .ui-ico { width: 14px; height: 14px; vertical-align: -2px; margin-right: 3px; }
 .tiles small { display: block; color: var(--muted); font-size: 14px; }
 .tiles a.soon { border-style: dashed; opacity: 0.75; }
 .tiles a.soon .icon { stroke: var(--muted); }
@@ -550,9 +555,9 @@ p.q { font: 600 18px var(--display); margin: 0; }
 .word.auto { font: inherit; }
 
 /* Het chatmaatje: een knop rechtsonder, boven het menu, en een venster dat op een telefoon het scherm vult. */
-.buddy-open { position: fixed; right: 14px; bottom: calc(108px + env(safe-area-inset-bottom, 0px)); z-index: 6; display: inline-flex; align-items: center; gap: 8px; min-height: 52px; padding: 10px 16px; border-radius: 99px; border: 0; background: var(--brand); color: var(--brand-ink); font: 700 16px var(--body); box-shadow: 0 4px 14px rgba(0, 0, 0, 0.22); cursor: pointer; }
+.buddy-open { position: fixed; right: 14px; bottom: calc(116px + env(safe-area-inset-bottom, 0px)); z-index: 6; display: inline-flex; align-items: center; gap: 8px; min-height: 52px; padding: 10px 16px; border-radius: 99px; border: 0; background: var(--brand); color: var(--brand-ink); font: 700 16px var(--body); box-shadow: 0 4px 14px rgba(0, 0, 0, 0.22); cursor: pointer; }
 .buddy-open svg { width: 24px; height: 24px; }
-.buddy { position: fixed; z-index: 9; right: 14px; bottom: calc(108px + env(safe-area-inset-bottom, 0px)); width: min(420px, calc(100vw - 28px)); height: min(620px, calc(100vh - 138px)); background: var(--surface); color: var(--ink); border: 1px solid var(--line); border-radius: 18px; box-shadow: 0 10px 30px rgba(0, 0, 0, 0.25); display: flex; flex-direction: column; overflow: hidden; }
+.buddy { position: fixed; z-index: 9; right: 14px; bottom: calc(116px + env(safe-area-inset-bottom, 0px)); width: min(420px, calc(100vw - 28px)); height: min(620px, calc(100vh - 146px)); background: var(--surface); color: var(--ink); border: 1px solid var(--line); border-radius: 18px; box-shadow: 0 10px 30px rgba(0, 0, 0, 0.25); display: flex; flex-direction: column; overflow: hidden; }
 .buddy[hidden] { display: none; }
 .buddy header { display: flex; align-items: center; gap: 8px; padding: 10px 12px; border-bottom: 1px solid var(--line); }
 .buddy h2 { margin: 0 auto 0 0; font: 800 19px var(--display); }
