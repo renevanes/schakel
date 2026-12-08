@@ -2,8 +2,10 @@
  * Programmeren op het scherm: een blokkeneditor die je met tikken bedient, een nagebootst bordje en de Python-code ernaast.
  * Werkt zonder slepen, dus ook op een telefoon. De rekenkant staat in code-core.ts; de lessen in content/code-lessen.ts.
  */
-import { IMAGES, Runner, CodeError, SLOTS, decodeProgram, emptyProgram, encodeProgram, toPython, type Expr, type ImageName, type Inputs, type Program, type Sensor, type Slot, type Stmt } from './code-core';
-import { CODE_LESSONS, type CodeInput, type CodeLessonDef } from './content/code-lessen';
+import { CAR, IMAGES, ROBOT_SENSORS, Runner, CodeError, SLOTS, type World, decodeProgram, emptyProgram, encodeProgram, toPython, type Expr, type ImageName, type Inputs, type Program, type Sensor, type Slot, type Stmt } from './code-core';
+import { type CodeInput, type CodeLessonDef } from './content/code-lessen';
+import { ROBOT_NOTE } from './content/robot-lessen';
+import { codeSet, findCodeLesson } from './paths';
 import { icon } from './icons';
 import { lang, t } from './i18n';
 import { levelName, levelOf } from './levels';
@@ -20,11 +22,11 @@ const IMAGE_NAME: Record<ImageName, () => string> = {
   hart: () => t('Hart'), kleinhart: () => t('Klein hart'), blij: () => t('Blij'), verdrietig: () => t('Verdrietig'), boos: () => t('Boos'), ja: () => t('Ja'), nee: () => t('Nee'),
   vierkant: () => t('Vierkant'), ruit: () => t('Ruit'), pijl: () => t('Pijl'), alles: () => t('Alles aan'),
 };
-const SENSOR_NAME: Record<Sensor, () => string> = { temperatuur: () => t('temperatuur'), licht: () => t('licht'), kompas: () => t('kompas'), kantel: () => t('kantelen') };
+const SENSOR_NAME: Record<Sensor, () => string> = { temperatuur: () => t('temperatuur'), licht: () => t('licht'), kompas: () => t('kompas'), kantel: () => t('kantelen'), afstand: () => t('afstand (cm)'), lijnL: () => t('lijn links'), lijnR: () => t('lijn rechts') };
 
 /** De blokken in de kist, per kleur. */
 type Kind = Stmt['k'];
-const PALETTE: { kind: Kind; group: 'scherm' | 'tijd' | 'keuze' | 'geheugen'; name: () => string; make: () => Stmt }[] = [
+const PALETTE: { kind: Kind; group: 'scherm' | 'tijd' | 'keuze' | 'geheugen' | 'robot'; name: () => string; make: () => Stmt }[] = [
   { kind: 'plaatje', group: 'scherm', name: () => t('Toon plaatje'), make: () => ({ k: 'plaatje', p: 'hart' }) },
   { kind: 'toongetal', group: 'scherm', name: () => t('Toon getal'), make: () => ({ k: 'toongetal', e: { k: 'getal', v: 1 } }) },
   { kind: 'tekst', group: 'scherm', name: () => t('Laat tekst lopen'), make: () => ({ k: 'tekst', t: t('HOI') }) },
@@ -35,8 +37,13 @@ const PALETTE: { kind: Kind; group: 'scherm' | 'tijd' | 'keuze' | 'geheugen'; na
   { kind: 'als', group: 'keuze', name: () => t('Als … anders'), make: () => ({ k: 'als', c: { k: 'vergelijk', op: '<', a: { k: 'sensor', s: 'licht' }, b: { k: 'getal', v: 50 } }, dan: [], anders: [] }) },
   { kind: 'zet', group: 'geheugen', name: () => t('Zet variabele'), make: () => ({ k: 'zet', n: t('tellen'), e: { k: 'getal', v: 0 } }) },
   { kind: 'verhoog', group: 'geheugen', name: () => t('Verhoog variabele'), make: () => ({ k: 'verhoog', n: t('tellen'), e: { k: 'getal', v: 1 } }) },
+  { kind: 'motoren', group: 'robot', name: () => t('Motoren'), make: () => ({ k: 'motoren', l: 50, r: 50 }) },
+  { kind: 'stop', group: 'robot', name: () => t('Stop de motoren'), make: () => ({ k: 'stop' }) },
 ];
-const GROUP_NAME = { scherm: () => t('Scherm'), tijd: () => t('Tijd en herhalen'), keuze: () => t('Keuzes'), geheugen: () => t('Geheugen') };
+const GROUP_NAME = { scherm: () => t('Scherm'), tijd: () => t('Tijd en herhalen'), keuze: () => t('Keuzes'), geheugen: () => t('Geheugen'), robot: () => t('Robotauto') };
+
+/** Staat er een robotauto op de werkbank? Dan komen de robotblokken en -sensoren erbij. */
+let robotMode = false;
 
 /* ---------- Een pad in het programma: "knopA.0.body.1" ---------- */
 type Node = Record<string, unknown>;
@@ -53,7 +60,7 @@ function exprHtml(e: Expr, path: string, vars: string[]): string {
     case 'getal': inner = num('v', e.v); break;
     case 'var': inner = varInput(path + '.n', e.n, vars); break;
     case 'willekeurig': inner = t('van ') + num('min', e.min) + t(' tot ') + num('max', e.max); break;
-    case 'sensor': inner = '<select data-str="' + path + '.s" aria-label="' + t('Sensor') + '">' + (Object.keys(SENSOR_NAME) as Sensor[]).map((s) => '<option value="' + s + '"' + (e.s === s ? ' selected' : '') + '>' + SENSOR_NAME[s]() + '</option>').join('') + '</select>'; break;
+    case 'sensor': inner = '<select data-str="' + path + '.s" aria-label="' + t('Sensor') + '">' + (Object.keys(SENSOR_NAME) as Sensor[]).filter((s) => robotMode || !ROBOT_SENSORS.includes(s as never)).map((s) => '<option value="' + s + '"' + (e.s === s ? ' selected' : '') + '>' + SENSOR_NAME[s]() + '</option>').join('') + '</select>'; break;
     case 'knop': inner = '<select data-str="' + path + '.b" aria-label="' + t('Knop') + '"><option' + (e.b === 'A' ? ' selected' : '') + '>A</option><option' + (e.b === 'B' ? ' selected' : '') + '>B</option></select>'; break;
     case 'vergelijk': case 'reken':
       inner = exprHtml(e.a, path + '.a', vars) + '<select data-str="' + path + '.op" aria-label="' + t('Teken') + '">' + (e.k === 'vergelijk' ? ['<', '>', '='] : ['+', '-']).map((o) => '<option' + (e.op === o ? ' selected' : '') + '>' + o + '</option>').join('') + '</select>' + exprHtml(e.b, path + '.b', vars);
@@ -78,6 +85,8 @@ function stmtHtml(s: Stmt, path: string, vars: string[]): string {
     case 'als': head = t('Als') + ' ' + exprHtml(s.c, path + '.c', vars); inner = '<span class="sub-label">' + t('dan') + '</span>' + listHtml(s.dan, path + '.dan', vars) + '<span class="sub-label">' + t('anders') + '</span>' + listHtml(s.anders, path + '.anders', vars); break;
     case 'zet': head = t('Zet') + ' ' + varInput(path + '.n', s.n, vars) + ' ' + t('op') + ' ' + exprHtml(s.e, path + '.e', vars); break;
     case 'verhoog': head = t('Verhoog') + ' ' + varInput(path + '.n', s.n, vars) + ' ' + t('met') + ' ' + exprHtml(s.e, path + '.e', vars); break;
+    case 'motoren': head = t('Motoren') + ' ' + t('links') + ' ' + num('l', s.l, t('Snelheid links, van -100 tot 100')) + ' ' + t('rechts') + ' ' + num('r', s.r, t('Snelheid rechts, van -100 tot 100')); break;
+    case 'stop': head = t('Stop de motoren'); break;
   }
   return '<li class="blk g-' + group + '" data-path="' + path + '"><div class="blk-head"><span class="blk-text">' + head + '</span><span class="blk-tools">' +
     '<button type="button" class="ib" data-move="-1" aria-label="' + t('Omhoog') + '">' + icon('up') + '</button><button type="button" class="ib" data-move="1" aria-label="' + t('Omlaag') + '">' + icon('down') + '</button><button type="button" class="ib" data-del aria-label="' + t('Weg') + '">' + icon('trash') + '</button></span></div>' + inner + '</li>';
@@ -104,24 +113,35 @@ function boardSvg(): string {
 
 const INPUT_RANGE: Record<keyof Inputs, [number, number, string]> = { temperatuur: [-10, 40, '°C'], licht: [0, 255, ''], kompas: [0, 359, '°'], kantel: [-1024, 1024, ''] };
 
-interface Bench { program: Program; inputs: CodeInput[]; onChange: () => void }
+interface Bench { program: Program; inputs: CodeInput[]; onChange: () => void; world?: World }
+
+/** Het speelveld van boven: muren, de zwarte lijn, de vlag en de auto. */
+function arenaSvg(w: World): string {
+  const line = w.line ? '<polyline class="ar-line" points="' + w.line.map((p) => p.join(',')).join(' ') + '" stroke-width="' + CAR.lineHalf * 2 + '"/>' : '';
+  const flag = w.flag ? '<g class="ar-flag"><circle cx="' + w.flag.x + '" cy="' + w.flag.y + '" r="' + w.flag.r + '"/><path d="M' + (w.flag.x - 2) + ' ' + (w.flag.y + 5) + 'V' + (w.flag.y - 6) + 'l7 3-7 3"/></g>' : '';
+  return '<svg class="arena" viewBox="0 0 ' + w.w + ' ' + w.h + '" role="img" aria-label="' + t('Het speelveld van boven, met de robotauto') + '"><rect class="ar-floor" width="' + w.w + '" height="' + w.h + '"/>' + line + flag +
+    w.walls.map((s) => '<line class="ar-wall" x1="' + s.x1 + '" y1="' + s.y1 + '" x2="' + s.x2 + '" y2="' + s.y2 + '"/>').join('') +
+    '<polyline class="ar-trail" points=""/><line class="ar-sonar" x1="0" y1="0" x2="0" y2="0"/>' +
+    '<g class="ar-car"><rect x="-6" y="-5" width="11" height="10" rx="2.5" class="ar-body"/><rect x="-4" y="-6.6" width="6" height="2" rx="1" class="ar-wheel"/><rect x="-4" y="4.6" width="6" height="2" rx="1" class="ar-wheel"/><circle cx="4" cy="-1.2" r=".9" class="ar-eye"/><circle cx="4" cy="1.2" r=".9" class="ar-eye"/><path d="M1-2.5l3.5 2.5-3.5 2.5z" class="ar-nose"/></g></svg>';
+}
 /**
  * Zet een werkbank neer: het bordje met knoppen en schuifjes, de blokken en de Python-code.
  * Geeft een functie terug die het bordje stopt (bij het verlaten van de pagina).
  */
 export function mountBench(host: HTMLElement, bench: Bench): { stop: () => void; restart: () => void } {
-  const p = bench.program;
+  const p = bench.program, world = bench.world;
+  robotMode = !!world;
   const sensors = (['temperatuur', 'licht', 'kompas', 'kantel'] as const).filter((s) => bench.inputs.includes(s) || usedSensor(p, s));
   const level = levelOf(store.level);
-  host.innerHTML = '<div class="bench-grid"><div class="bench-board card stack">' + boardSvg() +
-    '<div class="row run-row"><button type="button" class="btn primary" data-run>' + icon('play') + t('Start') + '</button><button type="button" class="btn" data-stop>' + icon('stop') + t('Stop') + '</button></div>' +
-    '<div class="row"><button type="button" class="btn" data-shake>' + icon('rotate') + t('Schud') + '</button></div>' +
+  host.innerHTML = '<div class="bench-grid' + (world ? ' with-arena' : '') + '"><div class="bench-board card stack">' + (world ? arenaSvg(world) + '<p class="say ar-say" aria-live="polite"></p>' : '') + boardSvg() +
+    '<div class="row run-row"><button type="button" class="btn primary" data-run>' + icon('play') + t('Starten') + '</button><button type="button" class="btn" data-stop>' + icon('stop') + t('Stop') + '</button></div>' +
+    (world ? '' : '<div class="row"><button type="button" class="btn" data-shake>' + icon('rotate') + t('Schud') + '</button></div>') +
     sensors.map((s) => '<label class="sensor">' + SENSOR_NAME[s]() + ' <output data-out="' + s + '"></output><input type="range" min="' + INPUT_RANGE[s][0] + '" max="' + INPUT_RANGE[s][1] + '" data-sensor="' + s + '"></label>').join('') +
     '<p class="say code-say" aria-live="polite"></p></div>' +
     '<div class="bench-code stack"><div class="slots"></div><datalist id="code-vars"></datalist>' +
     '<details class="card fold py"' + (level === 'ontdekker' ? '' : ' open') + '><summary>' + t('Zo ziet het eruit in Python') + '</summary><pre class="pycode"></pre><div class="row"><button type="button" class="btn" data-copy>' + icon('copy') + t('Kopieer de code') + '</button></div></details></div></div>' +
     '<div class="sheet-blocks" hidden><div class="card stack"><h3>' + t('Kies een blok') + '</h3>' +
-    (Object.keys(GROUP_NAME) as (keyof typeof GROUP_NAME)[]).map((g) => '<p class="note">' + GROUP_NAME[g]() + '</p><div class="pal">' + PALETTE.filter((x) => x.group === g).map((x) => '<button type="button" class="pal-b g-' + g + '" data-make="' + x.kind + '">' + x.name() + '</button>').join('') + '</div>').join('') +
+    (Object.keys(GROUP_NAME) as (keyof typeof GROUP_NAME)[]).filter((g) => g !== 'robot' || world).map((g) => '<p class="note">' + GROUP_NAME[g]() + '</p><div class="pal">' + PALETTE.filter((x) => x.group === g).map((x) => '<button type="button" class="pal-b g-' + g + '" data-make="' + x.kind + '">' + x.name() + '</button>').join('') + '</div>').join('') +
     '<button type="button" class="btn" data-close>' + icon('x') + t('Sluiten') + '</button></div></div>';
   const slots = $('.slots', host), py = $('.pycode', host), say = $('.code-say', host), sheet = $<HTMLElement>('.sheet-blocks', host);
   let runner: Runner | null = null, frame = 0, last = 0, target = '';
@@ -135,7 +155,17 @@ export function mountBench(host: HTMLElement, bench: Bench): { stop: () => void;
   }
   function code(): void { py.textContent = toPython(p); }
   function changed(redraw: boolean): void { if (redraw) draw(); else code(); bench.onChange(); }
+  function car(): void {
+    if (!world) return;
+    const r = runner?.robot, x = r?.x ?? world.start.x, y = r?.y ?? world.start.y, h = r ? (r.h * 180) / Math.PI : world.start.h;
+    host.querySelector('.ar-car')!.setAttribute('transform', 'translate(' + x.toFixed(2) + ' ' + y.toFixed(2) + ') rotate(' + h.toFixed(1) + ')');
+    host.querySelector('.ar-trail')!.setAttribute('points', r ? r.trail.map((q) => q[0].toFixed(1) + ',' + q[1].toFixed(1)).join(' ') : '');
+    const sonar = host.querySelector('.ar-sonar')!, d = r ? r.sense('afstand') : 0, rad = (h * Math.PI) / 180;
+    sonar.setAttribute('x1', String(x)); sonar.setAttribute('y1', String(y)); sonar.setAttribute('x2', String(x + Math.cos(rad) * (d + CAR.radius))); sonar.setAttribute('y2', String(y + Math.sin(rad) * (d + CAR.radius)));
+    if (r) $('.ar-say', host).textContent = t('Afstand: ') + d + ' cm · ' + t('gereden: ') + Math.round(r.odo) + ' cm' + (r.bumps ? ' · ' + t('gebotst: ') + r.bumps + '×' : '');
+  }
   function leds(): void {
+    car();
     const l = runner?.board.leds ?? Array(25).fill(0);
     host.querySelectorAll<SVGElement>('.led').forEach((el, i) => { el.style.opacity = String(0.12 + (l[i] / 9) * 0.88); el.classList.toggle('on', l[i] > 0); });
   }
@@ -146,7 +176,7 @@ export function mountBench(host: HTMLElement, bench: Bench): { stop: () => void;
     leds(); frame = requestAnimationFrame(loop);
   }
   function start(): void {
-    stop(); runner = new Runner(JSON.parse(JSON.stringify(p)) as Program, Date.now());
+    stop(); runner = new Runner(JSON.parse(JSON.stringify(p)) as Program, Date.now(), world);
     for (const k of Object.keys(values) as (keyof Inputs)[]) runner.set(k, values[k]);
     last = 0; say.textContent = t('Het programma draait.'); frame = requestAnimationFrame(loop);
     host.classList.add('running');
@@ -214,21 +244,23 @@ const saved = (slug: string): Program => {
 };
 
 export function renderCodeLesson(slug: string): void {
-  const L = CODE_LESSONS.find((l) => l.slug === slug);
-  if (!L) { location.replace('#pad-programmeren'); return; }
+  const found = findCodeLesson(slug);
+  if (!found) { location.replace('#pad-programmeren'); return; }
+  const L = found.lesson, path = found.path, list = codeSet(path.key).lessons, home = '#pad-' + path.key;
   (store.started ??= {})[L.slug] = Date.now(); save();
-  const level = levelOf(store.level), i = CODE_LESSONS.indexOf(L), next = CODE_LESSONS[i + 1];
+  const level = levelOf(store.level), i = list.indexOf(L), next = list[i + 1];
   const lv = level === 'ontdekker' ? null : L.levels[level];
   const program = saved(L.slug); store.code![L.slug] = program;
-  view.innerHTML = '<a class="back" href="#pad-programmeren">' + t('← Programmeren') + '</a>' +
+  view.innerHTML = '<a class="back" href="' + home + '">← ' + path.title + '</a>' +
     '<section class="stack"><div class="row pills"><span class="pill">' + t('Les ') + (i + 1) + '</span>' + (store.done[L.slug] ? '<span class="pill ok">' + t('Klaar') + '</span>' : '') + '<a class="pill level-pill" href="#niveau">' + levelName(level) + '</a></div>' +
     '<h1>' + w(L.title) + '</h1><p class="lead">' + w(L.goal) + '</p>' + (lv ? '<p class="learn-line"><b>' + t('Dit leer je: ') + '</b>' + w(lv.learn) + '</p>' : '') +
-    '<details class="card fold"><summary>' + t('Wat je maakt') + '</summary><p>' + w(L.what) + '</p>' + (lv ? '' : '<p><b>' + t('Dit leer je: ') + '</b>' + w(L.learn) + '</p>') + '</details></section>' +
+    '<details class="card fold"><summary>' + t('Wat je maakt') + '</summary><p>' + w(L.what) + '</p>' + (lv ? '' : '<p><b>' + t('Dit leer je: ') + '</b>' + w(L.learn) + '</p>') + '</details>' +
+    (L.world ? '<p class="note">' + w(ROBOT_NOTE) + '</p>' : '') + '</section>' +
     '<section class="card stack"><h2>' + t('Opdracht') + '</h2><ol class="code-steps">' + L.steps.map((s) => '<li><span>' + w(s.text) + '</span><small>' + w(s.why) + '</small></li>').join('') + '</ol></section>' +
     '<div id="bench"></div>' +
     '<section class="card stack"><div class="row"><button type="button" class="btn primary" data-check>' + icon('check') + t('Kijk na') + '</button><button type="button" class="btn" data-example>' + icon('eye') + t('Zet het voorbeeld klaar') + '</button></div><div id="code-result" aria-live="polite"></div></section>' +
-    (next ? '<nav class="row"><a class="btn" href="#code-' + next.slug + '">' + t('Volgende les: ') + w(next.title) + ' →</a></nav>' : '<nav class="row"><a class="btn" href="#pad-programmeren">' + t('Terug naar Programmeren') + '</a></nav>');
-  const bench = mountBench($('#bench'), { program, inputs: L.inputs, onChange: () => save() });
+    (next ? '<nav class="row"><a class="btn" href="#code-' + next.slug + '">' + t('Volgende les: ') + w(next.title) + '</a></nav>' : '<nav class="row"><a class="btn" href="' + home + '">' + t('Terug naar het pad') + '</a></nav>');
+  const bench = mountBench($('#bench'), { program, inputs: L.inputs, onChange: () => save(), world: L.world });
   current = bench;
   const result = $('#code-result');
   let undo: Program | null = null;
@@ -247,13 +279,13 @@ export function renderCodeLesson(slug: string): void {
 
 function showCheck(L: CodeLessonDef, program: Program, result: HTMLElement, lv: { snap: [string, string] } | null): void {
   let why: [string, string] | null;
-  try { why = L.check(() => new Runner(JSON.parse(JSON.stringify(program)) as Program)); } catch (e) { if (!(e instanceof CodeError)) throw e; why = ['Het bordje loopt vast: een lus zonder Wacht doet te veel tegelijk. Zet een Wacht in je herhaling.', 'The board gets stuck: a loop without Wait does too much at once. Put a Wait in your repeat.']; }
+  try { why = L.check(() => new Runner(JSON.parse(JSON.stringify(program)) as Program, 1, L.world)); } catch (e) { if (!(e instanceof CodeError)) throw e; why = ['Het bordje loopt vast: een lus zonder Wacht doet te veel tegelijk. Zet een Wacht in je herhaling.', 'The board gets stuck: a loop without Wait does too much at once. Put a Wait in your repeat.']; }
   if (why) { result.innerHTML = '<div class="code-msg warn"><b>' + t('Nog niet') + '</b><p>' + w(why) + '</p></div>'; return; }
   const award = store.done[L.slug] ? '' : earn('lesson', L.slug);
   result.innerHTML = award + '<div class="code-msg ok"><b>' + t('Het werkt!') + '</b></div><h3>' + t('Zo zit het') + '</h3><p>' + w(lv ? lv.snap : L.snap) + '</p>' +
     '<h3>' + t('Probeer ook') + '</h3><p>' + w(L.challenge) + '</p>' +
     '<div class="card stack real"><h3>' + icon('wrench') + t('Op je echte bordje') + '</h3><ol class="plain"><li>' + t('Kopieer de Python-code hierboven.') + '</li><li>' + t('Open op een computer de Python-editor van micro:bit en plak de code erin.') + '</li><li>' + t('Sluit je bordje aan met een USB-kabel en kies Send to micro:bit.') + '</li></ol>' +
-    '<p class="note">' + t('Wat je dan ziet: ') + w(L.real) + '</p><div class="row"><a class="btn" href="https://python.microbit.org/" target="_blank" rel="noopener">' + icon('next') + t('Open de Python-editor') + '</a><button type="button" class="btn primary" data-real>' + icon('check') + t('Het werkt op mijn echte bordje') + '</button></div></div>';
+    (L.world ? '<p class="note">' + t('Zet daarna je bordje in de robotauto, zet de auto aan en zet hem op de grond met genoeg ruimte.') + '</p>' : '') + '<p class="note">' + t('Wat je dan ziet: ') + w(L.real) + '</p><div class="row"><a class="btn" href="https://python.microbit.org/" target="_blank" rel="noopener">' + icon('next') + t('Open de Python-editor') + '</a><button type="button" class="btn primary" data-real>' + icon('check') + t('Het werkt op mijn echte bordje') + '</button></div></div>';
 }
 
 /* ---------- Het programmeerlab: vrij programmeren, bewaren en delen ---------- */

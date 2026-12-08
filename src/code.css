@@ -55,3 +55,20 @@
 .real h3 { display: flex; gap: 6px; align-items: center; }
 .real h3 svg { width: 20px; height: 20px; }
 @media (prefers-reduced-motion: reduce) { .mb .led { transition: none; } }
+
+/* ---------- Robotauto: het speelveld van boven ---------- */
+.arena { width: 100%; height: auto; display: block; border-radius: 12px; border: 2px solid var(--line); background: #f3efe6; }
+.ar-floor { fill: #f3efe6; }
+.ar-line { fill: none; stroke: #1d1d1f; stroke-linejoin: round; stroke-linecap: round; }
+.ar-wall { stroke: #8a5a2b; stroke-width: 2.4; stroke-linecap: round; }
+.ar-flag circle { fill: color-mix(in srgb, var(--ok) 25%, transparent); stroke: var(--ok); stroke-width: .6; stroke-dasharray: 1.5 1; }
+.ar-flag path { fill: var(--ok); stroke: #2b2b2b; stroke-width: .5; }
+.ar-trail { fill: none; stroke: var(--accent, #3a7bd5); stroke-width: .7; stroke-opacity: .55; stroke-linecap: round; stroke-linejoin: round; }
+.ar-sonar { stroke: #e0a100; stroke-width: .6; stroke-dasharray: 1.2 1; }
+.ar-body { fill: #2f6fdf; stroke: #173c80; stroke-width: .5; }
+.ar-wheel { fill: #1d1d1f; }
+.ar-eye { fill: #fff; stroke: #1d1d1f; stroke-width: .3; }
+.ar-nose { fill: #ffd23f; }
+.ar-say { font-variant-numeric: tabular-nums; font-size: 14px; color: var(--muted); margin: 0; }
+.with-arena .mb { max-width: 170px; }
+@media (min-width: 860px) { .with-arena.bench-grid { grid-template-columns: 380px 1fr; } }
