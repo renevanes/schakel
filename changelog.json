@@ -1,5 +1,12 @@
 [
   {
+    "version": "0.68",
+    "date": "2026-12-08",
+    "changes": [
+      "Nieuwe les De rekenmachine van 255: vier knoppen voor plus, min, keer en delen. Daarmee is het hoofdstuk De grote rekenmachine compleet."
+    ]
+  },
+  {
     "version": "0.67",
     "date": "2026-12-08",
     "changes": [
