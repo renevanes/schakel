@@ -1,5 +1,16 @@
 [
   {
+    "version": "0.60",
+    "date": "2026-12-08",
+    "changes": [
+      "Nieuw pad Robots: zes lessen met een robotauto die je op het scherm in een speelveld ziet rijden.",
+      "De robotauto heeft motoren, een afstandssensor en twee lijnvolgers, met eigen blokken in de editor.",
+      "Je leert rijden, een vierkant draaien, stoppen voor een muur, een lijn volgen, uit een doolhof komen en een bezorgrobot bouwen.",
+      "Bij elke robotles staat de Python-code voor de Cutebot, met de melding dat de les nog niet met een echte robotauto is nagebouwd.",
+      "De knop Start heet in het Engels niet meer per ongeluk Home."
+    ]
+  },
+  {
     "version": "0.59",
     "date": "2026-12-08",
     "changes": [
