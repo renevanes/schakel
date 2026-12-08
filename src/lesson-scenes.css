@@ -40,7 +40,7 @@
 .bike-wheel { fill: none; stroke: #60899b; stroke-width: 5; }
 .stair-controls { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: .45rem; padding: .65rem .65rem 0; }
 .stair-controls .btn { flex: auto; gap: .35rem; padding: .45rem .3rem; min-height: 44px; font-size: .88rem; }
-.stair-controls [data-scene-walk] { grid-column: 1/-1; }
+.stair-controls .stair-switch.is-target { outline: 2px solid var(--brand); outline-offset: -2px; }
 .stair-controls [aria-pressed="true"] { background: var(--hl-soft); border-color: var(--hl); }
 .lesson-scene figcaption { display: flex; justify-content: space-between; gap: .5rem; padding: .55rem .75rem; color: var(--muted); font-size: .93rem; }
 .lesson-scene.active figcaption b { color: var(--ok); }
@@ -119,7 +119,6 @@
 .valve-signal { stroke: #93e8d7; stroke-width: 3; opacity: 0; }
 .valve-power { stroke: #ffd789; stroke-width: 6; opacity: 0; }
 .valve-signal.lit, .valve-power.lit { opacity: 1; stroke-dasharray: 4 8; }
-.bike-spokes { transform-box: fill-box; transform-origin: center; }
 .scene-ledger-arrow { stroke: #d6f7ef; stroke-width: 3; }
 .display-segment { stroke: #385467; stroke-width: 8; stroke-linecap: round; }
 .display-segment.lit { stroke: #ffda84; }
@@ -147,7 +146,6 @@
   .bell-ring[data-motion-changed][data-motion-value="1"] { transform-box: fill-box; transform-origin: left center; animation: ring-out 480ms ease-out both; }
   .alarm-edge[data-motion-changed] { transform-box: fill-box; transform-origin: left center; animation: contact-move 320ms ease-out; }
   .printer-sheet[data-motion-changed][data-motion-value="1"] { animation: print-down 560ms ease-out both; }
-  .bike-spokes[data-motion-changed] { animation: spokes-tick 410ms ease-out; }
   .carry-motion.carrying[data-motion-changed] { animation: carry-left 520ms ease-out both; }
   .scene-live.motion-copy[data-motion-changed][data-motion-value="1"] { animation: scene-flow 470ms linear; }
   .scene-ledger-arrow[data-motion-changed] { animation: ledger-signal 520ms ease-out; }
@@ -170,7 +168,6 @@
 @keyframes ring-out { from { transform: scaleX(.24); opacity: .3; } to { transform: none; opacity: 1; } }
 @keyframes contact-move { from { transform: scaleX(.55); } to { transform: none; } }
 @keyframes print-down { from { transform: translateY(-26px); opacity: .38; } to { transform: none; opacity: 1; } }
-@keyframes spokes-tick { from { transform: rotate(-40deg); } to { transform: none; } }
 @keyframes carry-left { from { transform: translateX(41px); opacity: 0; } to { transform: none; opacity: 1; } }
 @keyframes ledger-signal { from { stroke-dasharray: 6 90; stroke-dashoffset: 6; } to { stroke-dasharray: 90 6; stroke-dashoffset: 0; } }
 @keyframes value-in { from { opacity: .38; transform: translateY(4px); } to { opacity: 1; transform: none; } }
@@ -181,3 +178,6 @@
 @media (prefers-reduced-motion: no-preference) {
   .cpu .prog .cur[data-motion-changed] { animation: segment-in 330ms ease-out; }
 }
+
+.lesson-scene.active .scene-green .scene-bulb { fill: #8fe6ae; stroke: #e5ffe9; }
+.lesson-scene.active .scene-green .scene-halo { fill: #95ecb3; }

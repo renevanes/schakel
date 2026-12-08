@@ -1,5 +1,7 @@
 /** Engelse schermteksten. De sleutel is de Nederlandse brontekst uit de code; zie src/i18n.ts. */
 export const ui: Record<string, string> = {
+  "AAN": "ON",
+  "UIT": "OFF",
   "← Lessen": "← Lessons",
   "Nog niet. Lees de uitleg nog eens en kies opnieuw.": "Not yet. Read the explanation again and choose once more.",
   "Oefen en speel": "Practise and play",
@@ -73,7 +75,6 @@ export const ui: Record<string, string> = {
   'Bekijk de les over de klok': "See the lesson on the clock",
   'Maak eerst 7 met de lampjes voor 4, 2 en 1. Maak daarna 8 met één lampje. Hoeveel lampjes moet je omzetten?': "First make 7 with the lights for 4, 2 and 1. Then make 8 with one light. How many lights need to change?",
   'Bekijk de les over getallen': "See the lesson on numbers",
-  'Sam loopt…': "Sam is walking…",
   "Begin bij het eerste lampje": "Start with the first light",
   "Bekijk de les over poorten": "See the lesson on gates",
   "Bekijk de les over geheugen": "See the lesson on memory",
@@ -141,9 +142,6 @@ export const ui: Record<string, string> = {
   "Bij EN vergelijk je de bits per kolom.": "AND compares the bits one column at a time.",
   'Schakelaar beneden': "Downstairs switch",
   'Schakelaar boven': "Upstairs switch",
-  'Naar boven en omschakelen': "Go upstairs and flip the switch",
-  'Naar beneden en omschakelen': "Go downstairs and flip the switch",
-  'Sam schakelt…': "Sam is flipping the switch…",
   'Sam reikt naar de schakelaar.': "Sam reaches for the switch.",
   'Sam heeft de schakelaar boven omgezet.': "Sam flipped the upstairs switch.",
   'Sam heeft de schakelaar beneden omgezet.': "Sam flipped the downstairs switch.",
@@ -151,7 +149,6 @@ export const ui: Record<string, string> = {
   'Je staat boven.': "You are upstairs.",
   'Lamp aan': "Light on",
   'Lamp uit': "Light off",
-  'Zet de lamp beneden aan. Laat Sam naar boven lopen en kijk wat er gebeurt als hij daar de schakelaar omzet.': "Turn on the light downstairs. Send Sam upstairs and watch what happens when he flips the switch there.",
   'Verberg het prikbord': "Hide the breadboard",
   'Bekijk ook het prikbord': "Also see the breadboard",
   'Bekijk een seinlamp op een prikbord': "See a signal light on a breadboard",

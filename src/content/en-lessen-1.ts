@@ -88,7 +88,7 @@ export const lessons1: Record<string, LessonText> = {
   'je-eerste-lampje': {
     title: 'Your first light', tech: 'The circuit',
     goal: 'Make a light glow on your own board.',
-    tryText: 'It is already glowing. Turn the board with your finger. The dots show the current: from plus, through the light, to minus.',
+    tryText: 'The flashlight is already on. Choose Also see the breadboard to follow the circuit: from plus, through the light, back to minus.',
     snap: 'Current only runs when there is a loop: from plus, through the brake and the light, back to minus. The brake makes sure the light does not get too much.',
     challenge: 'Put the light in the other way round and see what happens. Then put it back.',
     coach: 'Let your child find the holes. Ask at every step: where does the current go now?',
@@ -119,7 +119,7 @@ export const lessons1: Record<string, LessonText> = {
   'de-seinlamp': {
     title: 'The signal lamp', tech: 'The switch',
     goal: 'Make a lamp you can use to send secret messages.',
-    tryText: 'Press the button. Short is a dot, long is a dash. Three short, three long, three short means SOS.',
+    tryText: 'Tap Button to turn the signal lamp on or off. On your own board you can send signals: hold briefly for a dot and longer for a dash. Three short, three long, three short means SOS.',
     snap: 'The button is a little bridge in the loop. Press it and the current runs. Let go and it stops. A computer calls closed 1 and open 0.',
     challenge: 'Signal your name in Morse code to someone on the other side of the room.',
     coach: 'Look up the Morse alphabet together. The signaling makes the lesson fun; the idea of open and closed is what sticks.',
@@ -191,7 +191,7 @@ export const lessons1: Record<string, LessonText> = {
   'het-nachtlampje': {
     title: 'The night light', tech: 'The light sensor as control current',
     goal: 'Make a light that comes on by itself when it gets dark.',
-    tryText: 'Tap the button to make the room dark. The light notices by itself; nobody presses a switch.',
+    tryText: 'Tap Outside it is to make the sun set. When it gets dark, the light sensor notices and the street lamp turns on by itself. On your own breadboard, do the same experiment by covering the sensor with your hand.',
     snap: 'The light sensor brakes less in the light. Then the control current drains to minus and the valve stays closed. In the dark the current goes to the valve. The light comes on.',
     challenge: 'Swap the sensor and the 100k brake. What does the light do in daylight now?',
     coach: 'Let your child guess where in the house there is a circuit like this. Then take the board into a dark closet together.',
@@ -201,7 +201,7 @@ export const lessons1: Record<string, LessonText> = {
       plan: ['The valve and its path to minus.', 'The light with its brake.', 'The light sensor, which takes the place of the button.', 'A very big brake for the control current, and then the power supply.'],
       learn: 'A sensor can take the place of your finger.',
     },
-    predict: { q: 'You hold your hand over the light sensor. What does the light do?', opts: ['It comes on', 'It goes out', 'Nothing changes'], why: 'In the dark the sensor holds the current back. The control current can then only go to the valve, and it opens.' },
+    predict: { q: 'The sun sets and less light reaches the sensor. What does the street lamp do?', opts: ['It comes on', 'It goes out', 'Nothing changes'], why: 'In the dark the sensor holds the current back. The control current can then only go to the valve, and it opens.' },
     steps: [
       ['Put the [[valve|transistor]] in <b>c9, c10 and c11</b>, with the <b>flat side to the left</b>. A wire from <b>a11</b> to the <b>minus row</b>.', 'The valve (transistor) will switch the light on and off. The wire connects its bottom leg to minus.', 'Without a valve the sensor cannot work the light: the sensor itself lets far too little current through.'],
       ['Put the [[220 brake|r220]] from the <b>plus row</b> to <b>a8</b>. The light goes with the <b>long leg in d8</b> and the short one in <b>d9</b>.', 'The light (LED) with its brake (resistor), exactly like in the previous lesson.', 'Without a brake the light breaks as soon as the valve opens.'],
@@ -209,8 +209,8 @@ export const lessons1: Record<string, LessonText> = {
       ['A wire from the <b>plus row</b> to <b>a14</b>. Then the [[100k brake|r100k]] from <b>b14</b> to <b>b10</b>.', 'This very big brake (resistor) supplies the control current. That current chooses: through the sensor to minus, or into the valve.', 'Without this brake there is no control current and the light always stays off, however dark it is.'],
       ['Connect the power supply: red to plus, black to minus. Hold your hand over the sensor.', POWER[1], POWER[2]],
     ],
-    inputs: { N: ['The room is', 'dark', 'light'] },
-    say: (s) => (s.N ? 'It is dark. The night light comes on by itself.' : 'There is enough light. The lamp stays off.'),
+    inputs: { N: ['Outside it is', 'dark', 'light'] },
+    say: (s) => (s.N ? 'It is dark outside. The street lamp turns on by itself.' : 'It is light outside. The street lamp stays off.'),
     help: [
       HELP_FLAT,
       ['Is the light sensor in a10 and in the minus row, and the 100k brake from b14 to b10?', 'The sensor and the brake must both end up in row 10, at the middle leg of the valve.'],
@@ -226,7 +226,7 @@ export const lessons1: Record<string, LessonText> = {
   'het-alarm': {
     title: 'The alarm', tech: 'Your own NAND gate',
     goal: 'Make an alarm that goes off as soon as the door or the window opens.',
-    tryText: 'Each button is a contact. Pressed means closed. Keep the door and the window both closed, and then let go of one.',
+    tryText: 'Tap Door and Window to close both. Then open either one. As soon as a door or window opens, you can see the alarm go off.',
     snap: 'Two valves in a row answer a question: are the door and the window both closed? If so, the current takes the easy path and skips the light. A circuit like this is called a gatekeeper.',
     challenge: 'Think of a third contact, for example the shed door. How many valves do you need then?',
     coach: 'Have your child try all four combinations and write them down: door open or closed, window open or closed. Later on, that little list is called a truth table.',
@@ -263,7 +263,7 @@ export const lessons1: Record<string, LessonText> = {
   'het-geheime-slot': {
     title: 'The secret lock', tech: 'The AND gate from a chip',
     goal: 'Make a lock that only opens when two people press their buttons at the same time.',
-    tryText: 'The green light is the lock. Try to open it with one button, and then with two.',
+    tryText: 'Tap one button first and watch the safe. Then turn both buttons on. On the breadboard, the green light tells you whether the safe can open.',
     snap: 'The black block holds four gatekeepers. This one only says yes when both buttons say yes. Each gatekeeper is made of tiny valves, just like your alarm.',
     challenge: 'There are three more gatekeepers in the block. Can you make a lock that needs three buttons at once?',
     coach: 'Let two children each work one button. The lock only opens when they work together; that makes the idea of AND clear all by itself.',

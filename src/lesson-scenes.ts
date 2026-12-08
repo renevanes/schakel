@@ -25,7 +25,7 @@ export type Walk = false | number;
 export const SAM_WALK_MS = 2400;
 type Gesture = false | 'reach' | 'clicked';
 const SAM_REACH_MS = 330, SAM_HOLD_MS = 360;
-const arrivalSwitch = (floor: StairFloor) => floor === 'up' ? 'B' : 'A';
+const floorFor = (key: 'A' | 'B'): StairFloor => key === 'A' ? 'down' : 'up';
 
 /** Laat beide lesweergaven dezelfde volgorde gebruiken: lopen, reiken, omschakelen. */
 export function samStairAction(host: HTMLElement, draw: () => void, flip: (key: 'A' | 'B') => void) {
@@ -33,9 +33,8 @@ export function samStairAction(host: HTMLElement, draw: () => void, flip: (key: 
   let gesture: Gesture = false, arrived = false, busy = false;
   const show = () => {
     const active = document.activeElement as HTMLElement | null;
-    const selector = active && host.contains(active) ?
-      'sceneWalk' in active.dataset ? '[data-scene-walk]' :
-        active.dataset.in === 'A' || active.dataset.in === 'B' ? '[data-in="'+active.dataset.in+'"]' : undefined : undefined;
+    const key = active && host.contains(active) && active.hasAttribute('data-stair-switch') ? active.dataset.in : undefined;
+    const selector = key === 'A' || key === 'B' ? '[data-stair-switch][data-in="'+key+'"]' : undefined;
     draw();
     if (selector) host.querySelector<HTMLElement>(selector)?.focus({preventScroll:true});
   };
@@ -47,9 +46,9 @@ export function samStairAction(host: HTMLElement, draw: () => void, flip: (key: 
   };
   let timer: ReturnType<typeof setTimeout>;
   const inScene = () => {
-    if (!host.isConnected || !host.querySelector('[data-scene-walk]')?.getClientRects().length) {
+    if (!host.isConnected || !host.querySelector('[data-stair-switch]')?.getClientRects().length) {
       cancel();
-      if (host.isConnected && host.querySelector('[data-scene-walk]')) show();
+      if (host.isConnected && host.querySelector('[data-stair-switch]')) show();
       return false;
     }
     return true;
@@ -60,15 +59,15 @@ export function samStairAction(host: HTMLElement, draw: () => void, flip: (key: 
     get gesture() { return gesture; },
     get arrived() { return arrived; },
     cancel,
-    start() {
+    start(key: 'A' | 'B') {
       if (busy) return;
-      from = floor; floor = floor === 'down' ? 'up' : 'down'; arrived = false;
-      const toggle = () => { flip(arrivalSwitch(floor)); arrived = true; };
+      from = floor; floor = floorFor(key); arrived = false;
+      const toggle = () => { flip(key); arrived = true; };
       if (typeof matchMedia !== 'undefined' && matchMedia('(prefers-reduced-motion: reduce)').matches) {
         toggle(); show(); return;
       }
-      busy = true; start = performance.now(); show();
-      timer = setTimeout(() => {
+      busy = true;
+      const reach = () => {
         if (!inScene()) return;
         start = undefined; gesture = 'reach'; show();
         timer = setTimeout(() => {
@@ -76,10 +75,12 @@ export function samStairAction(host: HTMLElement, draw: () => void, flip: (key: 
           toggle(); gesture = 'clicked'; show();
           timer = setTimeout(() => {
             cancel();
-            if (host.isConnected && host.querySelector('[data-scene-walk]')) show();
+            if (host.isConnected && host.querySelector('[data-stair-switch]')) show();
           }, SAM_HOLD_MS);
         }, SAM_REACH_MS);
-      }, SAM_WALK_MS);
+      };
+      if (from === floor) reach();
+      else { start = performance.now(); show(); timer = setTimeout(reach, SAM_WALK_MS); }
     },
   };
 }
@@ -89,7 +90,7 @@ export function samWalkElapsed(start: number | undefined, now=performance.now())
 }
 
 const bg = '<path class="scene-floor" d="M0 193H420v47H0z"/><path class="scene-edge" d="M0 193h420"/>';
-const light = (x: number,y: number,on = false) => '<g'+motionMark('lamp',on)+' transform="translate('+x+' '+y+')"><circle class="scene-halo" r="44"/><path class="scene-rays" d="M0-21v-8m18 13 6-5m-6 28 7 3M-18-16l-6-5m6 28-7 3M0 20v8"/><circle class="scene-bulb" r="12"/></g>';
+const light = (x: number,y: number,on = false, green = false) => '<g'+motionMark('lamp',on)+(green?' class="scene-green"':'')+' transform="translate('+x+' '+y+')"><circle class="scene-halo" r="44"/><path class="scene-rays" d="M0-21v-8m18 13 6-5m-6 28 7 3M-18-16l-6-5m6 28-7 3M0 20v8"/><circle class="scene-bulb" r="12"/></g>';
 const switchPlate = (x: number,y: number,on: boolean,clicked: boolean) =>
   '<g transform="translate('+x+' '+y+')">' +
   (clicked ? '<rect class="stair-contact" x="-4" y="-4" width="39" height="49" rx="9"/>' : '') +
@@ -198,19 +199,19 @@ const skin = (slug: string, kind: Kind, s: State, out: Leds, floor: StairFloor, 
     case 'alarm': return '<path class="scene-wall" d="M86 89l122-67 120 67v104H86z"/><path class="scene-line" d="M67 98 208 20l139 78"/><path class="scene-shell" d="M126 192v-81h50v81z"/>'+
       '<g class="alarm-edge"'+motionMark('alarm-door',!!s.A)+'>'+(s.A?'<path class="scene-panel" d="M128 113h46v78h-46z"/><circle class="scene-accent" cx="164" cy="151" r="3"/>':'<path class="scene-open" d="M128 113l-22 8v68l22 4z"/>')+'</g>'+
       '<rect class="scene-shell" x="226" y="109" width="62" height="43" rx="2"/>'+
-      '<g class="alarm-edge"'+motionMark('alarm-window',!!s.B)+'>'+(s.B?'<path class="scene-window" d="M230 113h54v35h-54z"/><path class="scene-line" d="M257 113v35m-27-17h54"/>':'<path class="scene-window" d="M230 113l-18 7v40l18-12m54-35 18 7v40l-18-12z"/>')+light(208,72,d);
+      '<g class="alarm-edge"'+motionMark('alarm-window',!!s.B)+'>'+(s.B?'<path class="scene-window" d="M230 113h54v35h-54z"/><path class="scene-line" d="M257 113v35m-27-17h54"/>':'<path class="scene-window" d="M230 113l-18 7v40l18-12m54-35 18 7v40l-18-12z"/>')+light(208,72,d)+'<path class="scene-rays" d="M225 63q12 9 0 18m10-26q23 17 0 34"/>';
     case 'safe': return '<rect x="88" y="31" width="242" height="159" rx="17" class="scene-shell"/>'+
       '<rect x="105" y="49" width="206" height="116" rx="10" class="scene-screen"/>'+
       '<g class="safe-leaf '+(d?'open':'shut')+'"'+motionMark('safe-door',d)+'><rect x="106" y="49" width="205" height="116" rx="6" class="scene-door"/>'+
       '<path d="M259 80v38" class="scene-line"/></g>'+buttonArt(152,134,!!s.A,'safe-a','A')+
-      buttonArt(266,134,!!s.B,'safe-b','B')+light(208,79,d);
+      buttonArt(266,134,!!s.B,'safe-b','B')+light(208,79,d,true);
     case 'fridge': return '<rect x="132" y="24" width="148" height="172" rx="12" class="scene-shell"/>'+
       '<path class="scene-screen" d="M145 40h131v139H145z"/><path class="scene-line" d="M149 93h123m-123 38h123"/>'+light(212,61,d)+
       '<g class="safe-leaf '+(d?'open':'shut')+'"'+motionMark('fridge-door',d)+'><rect x="141" y="34" width="139" height="151" rx="10" class="scene-door"/>'+
       '<path class="scene-rocker" d="M263 72v35"/></g>'+buttonArt(337,132,!!s.S,'fridge-button',t('Knop'));
     case 'stop': return '<rect x="93" y="34" width="234" height="139" rx="18" class="scene-shell"/>'+
       buttonArt(140,106,!!s.A,'stop-a','A')+buttonArt(280,106,!!s.B,'stop-b','B')+light(210,101,d);
-    case 'printer': return '<g class="printer-sheet"'+motionMark('sheet',d)+'><path d="M141 95V29h141v66M150 140l-12 44h146l-12-44" class="scene-paper"/><path class="scene-line" d="M162 49h97m-97 15h79m-78 94h97m-99 11h81"/></g><rect x="94" y="88" width="232" height="65" rx="12" class="scene-shell"/><path class="scene-edge" d="M121 133h178"/>'+light(281,108,d);
+    case 'printer': return '<g class="printer-sheet"'+motionMark('sheet',d)+'><path d="M141 95V29h141v66M150 140l-12 44h146l-12-44" class="scene-paper"/><path class="scene-line" d="M162 49h97m-97 15h79m-78 94h97m-99 11h81"/></g><rect x="94" y="88" width="232" height="65" rx="12" class="scene-shell"/><path class="scene-edge" d="M121 133h178"/>'+light(281,108,d)+buttonArt(49,120,!!s.A,'printer-on',t('AAN'))+buttonArt(371,120,!!s.B,'printer-off',t('UIT'));
     case 'memory': case 'register': {
       const isBit=kind==='memory';
       const {input:load,output:kept}=sceneReading(slug,s,out)!;
@@ -218,7 +219,7 @@ const skin = (slug: string, kind: Kind, s: State, out: Leds, floor: StairFloor, 
         display(33,62,132,numbers(load,isBit?1:4),'input')+display(254,62,132,numbers(kept,isBit?1:4),'saved')+
         '<text class="scene-caption" x="99" y="153">'+t('Invoer')+'</text><text class="scene-caption" x="320" y="153">'+t('Bewaard')+'</text>';
     }
-    case 'bike': return '<g class="bike-wheel"><circle cx="90" cy="143" r="42"/><circle cx="326" cy="143" r="42"/></g><path'+motionMark('bike-front',d)+' class="bike-wheel bike-spokes" d="M90 101v84m-42-42h84"/><path'+motionMark('bike-back',d)+' class="bike-wheel bike-spokes" d="M326 101v84m-42-42h84"/><path class="scene-line" d="M90 143l60-82 53 82H90l143-57 93 57-29-102h-35m-111 21-18-21h32"/><path class="scene-panel" d="M303 51h25v20h-25z"/>'+light(329,61,d);
+    case 'bike': return '<g class="bike-wheel"><circle cx="90" cy="143" r="42"/><circle cx="326" cy="143" r="42"/></g><path class="bike-wheel" d="M90 101v84m-42-42h84M326 101v84m-42-42h84"/><path class="scene-line" d="M90 143l60-82 53 82H90l143-57 93 57-29-102h-35m-111 21-18-21h32"/><path class="scene-panel" d="M303 51h25v20h-25z"/>'+light(329,61,d);
     case 'program': {
       const reading=sceneReading(slug,s,out)!;
       const instructions = [t('LADEN'),t('ERBIJ'),t('TONEN'),t('STOP')];
@@ -270,13 +271,14 @@ export function lessonScene(L: Lesson, s: State, out: Leds, floor: StairFloor='d
   const kind=sceneKind(L.slug);
   if (!kind) return '';
   const on=sceneActive(kind,s,out);
-  const stairButton = (id: string, label: string, pressed: boolean) =>
-    '<button type="button" class="btn stair-switch" aria-pressed="'+pressed+'" data-in="'+id+'"><span>'+label+
+  const busy = walk!==false || !!gesture;
+  const stairButton = (id: 'A' | 'B', label: string, pressed: boolean) =>
+    '<button type="button" class="btn stair-switch'+(busy && floorFor(id)===floor?' is-target':'')+
+    '" aria-pressed="'+pressed+'"'+(busy?' aria-disabled="true"':'')+' data-stair-switch data-in="'+id+'"><span>'+label+
     '</span><b class="stair-state">'+(pressed?t('1 = aan'):t('0 = uit'))+'</b></button>';
   const stairKeys=kind==='stairs' && interactive ?
     '<div class="stair-controls">'+stairButton('A',t('Schakelaar beneden'),!!s.A)+
-    stairButton('B',t('Schakelaar boven'),!!s.B)+
-    '<button type="button" class="btn primary" data-scene-walk'+(walk!==false || gesture?' aria-disabled="true"':'')+'>'+ (walk!==false?t('Sam loopt…'):gesture?t('Sam schakelt…'):samWalkButton(floor))+'</button></div>'+
+    stairButton('B',t('Schakelaar boven'),!!s.B)+'</div>'+
     '<figcaption><span data-sam-position role="status">'+ samPosition(floor,walk!==false,gesture,arrived)+'</span> <b role="status">'+(on?t('Lamp aan'):t('Lamp uit'))+'</b></figcaption>' : '';
   const reading=sceneReading(L.slug,s,out);
   const caption = !reading ? '' :
@@ -286,7 +288,6 @@ export function lessonScene(L: Lesson, s: State, out: Leds, floor: StairFloor='d
   return '<figure class="lesson-scene lesson-scene-'+kind+(on?' active':'')+'" data-lesson-scene><svg viewBox="0 0 420 218" aria-hidden="true" focusable="false">'+bg+skin(L.slug,kind,s,out,floor,walk,gesture)+'</svg>'+stairKeys+caption+'</figure>';
 }
 
-const samWalkButton = (floor: StairFloor) => floor==='down'?t('Naar boven en omschakelen'):t('Naar beneden en omschakelen');
 
 function samPosition(floor: StairFloor, moving: boolean, gesture: Gesture, arrived: boolean): string {
   if (moving) return floor==='up'?t('Sam loopt naar boven.'):t('Sam loopt naar beneden.');
@@ -301,15 +302,8 @@ export function mountStairScene(host: HTMLElement, lesson: Lesson): void {
   const draw = () => { host.innerHTML = lessonScene(lesson, st, lesson.logic(st), sam.floor, sam.walk, true, sam.gesture, sam.arrived); };
   const sam = samStairAction(host, draw, key => { st = {...st,[key]:!st[key]}; });
   host.onclick = e => {
-    const b = (e.target as Element).closest<HTMLButtonElement>('button');
-    if (!b) return;
-    if ('sceneWalk' in b.dataset) {
-      sam.start();
-    } else if (b.dataset.in === 'A' || b.dataset.in === 'B') {
-      const key=b.dataset.in;
-      st={...st,[key]:!st[key]}; draw();
-      host.querySelector<HTMLButtonElement>('[data-in="'+key+'"]')?.focus({preventScroll:true});
-    }
+    const key = (e.target as Element).closest<HTMLButtonElement>('[data-stair-switch]')?.dataset.in;
+    if (key === 'A' || key === 'B') sam.start(key);
   };
   draw();
 }

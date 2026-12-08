@@ -153,7 +153,7 @@ const raw: RawLesson[] = [
   {
     chapter: 1, title: 'Je eerste lampje', tech: 'De stroomkring',
     goal: 'Laat een lampje branden op je eigen prikbord.',
-    tryText: 'Het brandt al. Draai het bord met je vinger. De lichtjes tonen de stroom: van plus, door het lampje, naar min.',
+    tryText: 'De zaklamp brandt al. Kies Bekijk ook het prikbord om de stroomkring te volgen: van plus, door het lampje, terug naar min.',
     predict: { q: 'Wat gebeurt er als je het zwarte draadje lostrekt?', opts: ['Het lampje gaat feller branden', 'Het lampje gaat uit', 'Er verandert niets'], a: 1, why: 'De stroom moet een rondje kunnen lopen. Is het rondje ergens open, dan stopt alles.' },
     steps: [
       { text: 'Pak de [[stroomrem van 220|r220]]. Steek één poot in de rode <b>plus-rij</b> en de andere in gat <b>a5</b>.', add: [R('L+:2', 'a5', 220)] },
@@ -182,7 +182,7 @@ const raw: RawLesson[] = [
   {
     chapter: 1, title: 'De seinlamp', tech: 'De schakelaar',
     goal: 'Maak een lamp waarmee je geheime berichten kunt seinen.',
-    tryText: 'Druk op de knop. Kort is een punt, lang is een streep. Drie kort, drie lang, drie kort betekent SOS.',
+    tryText: 'Tik op Knop om de seinlamp aan of uit te zetten. Op je eigen bord kun je seinen: kort indrukken is een punt, lang is een streep. Drie kort, drie lang, drie kort betekent SOS.',
     predict: { q: 'De knop zit midden in het rondje. Wat gebeurt er als je hem loslaat?', opts: ['Het lampje blijft nog even branden', 'Het lampje gaat meteen uit', 'Het lampje gaat knipperen'], a: 1, why: 'Loslaten opent het rondje. Zonder rondje loopt er geen stroom.', set: { S: false } },
     steps: [
       { text: 'Steek een draadje van de <b>plus-rij</b> naar <b>a3</b>.', add: [W('L+', 'a3')] },
@@ -249,8 +249,8 @@ const raw: RawLesson[] = [
   {
     chapter: 1, title: 'Het nachtlampje', tech: 'De lichtsensor als stuurstroom',
     goal: 'Maak een lampje dat vanzelf aangaat als het donker wordt.',
-    tryText: 'Tik op de knop om het donker te maken in de kamer. Het lampje merkt het zelf; niemand drukt op een schakelaar.',
-    predict: { q: 'Je houdt je hand boven de lichtsensor. Wat doet het lampje?', opts: ['Het gaat aan', 'Het gaat uit', 'Er verandert niets'], a: 0, why: 'In het donker houdt de sensor de stroom tegen. Het stuurstroompje kan dan alleen nog naar het stroomdeurtje, en dat gaat open.', set: { N: true } },
+    tryText: 'Tik op Buiten is het om de zon te laten zakken. Zodra het donker wordt, merkt de lichtsensor dat en gaat de straatlamp vanzelf aan. Op je eigen prikbord maak je dezelfde proef door de sensor met je hand af te dekken.',
+    predict: { q: 'De zon zakt en er valt minder licht op de sensor. Wat doet de straatlamp?', opts: ['Het gaat aan', 'Het gaat uit', 'Er verandert niets'], a: 0, why: 'In het donker houdt de sensor de stroom tegen. Het stuurstroompje kan dan alleen nog naar het stroomdeurtje, en dat gaat open.', set: { N: true } },
     steps: [
       { text: 'Steek het [[stroomdeurtje|transistor]] in <b>c9, c10 en c11</b>, met de <b>platte kant naar links</b>. Draadje van <b>a11</b> naar de <b>min-rij</b>.', add: [NPN('c', 9), W('a11', 'L-')] },
       { text: 'Steek de [[stroomrem van 220|r220]] van de <b>plus-rij</b> naar <b>a8</b>. Lampje met de <b>lange poot in d8</b> en de korte in <b>d9</b>.', add: [R('L+:4', 'a8', 220), LED('d8', 'd9', 'yellow', 'D1')] },
@@ -258,9 +258,9 @@ const raw: RawLesson[] = [
       { text: 'Draadje van de <b>plus-rij</b> naar <b>a14</b>. Dan de [[stroomrem van 100k|r100k]] van <b>b14</b> naar <b>b10</b>.', add: [W('L+', 'a14'), R('b14', 'b10', 100000)] },
       { text: 'Sluit de voeding aan: rood op plus, zwart op min. Houd je hand boven de sensor.', add: [PWR('L')] },
     ],
-    inputs: [{ id: 'N', label: 'In de kamer is het', kind: 'press', on: 'donker', off: 'licht' }],
+    inputs: [{ id: 'N', label: 'Buiten is het', kind: 'press', on: 'donker', off: 'licht' }],
     logic: (s) => ({ D1: bit(s.N) }),
-    say: (s) => (s.N ? 'Het is donker. Het nachtlampje gaat vanzelf aan.' : 'Er is genoeg licht. Het lampje blijft uit.'),
+    say: (s) => (s.N ? 'Het is donker buiten. De straatlamp gaat vanzelf aan.' : 'Het is licht buiten. De straatlamp blijft uit.'),
     help: [
       { q: 'Wijst de platte kant van het stroomdeurtje naar links?', fix: 'Draai het om. Andersom zitten de pootjes verwisseld.' },
       { q: 'Zit de lichtsensor in a10 en in de min-rij, en de stroomrem van 100k van b14 naar b10?', fix: 'De sensor en de stroomrem moeten allebei in rij 10 uitkomen, bij de middelste poot van het deurtje.' },
@@ -283,7 +283,7 @@ const raw: RawLesson[] = [
   {
     chapter: 2, title: 'Het alarm', tech: 'Je eigen NAND-poort', own: true,
     goal: 'Maak een alarm dat afgaat zodra de deur of het raam opengaat.',
-    tryText: 'Elke knop is een contact. Ingedrukt betekent dicht. Houd deur en raam allebei dicht, en laat er dan één los.',
+    tryText: 'Tik op Deur en Raam om ze allebei te sluiten. Open er daarna één. Zodra de deur of het raam openstaat, zie je het alarm afgaan.',
     predict: { q: 'De deur is dicht, maar het raam staat open. Wat doet het alarm?', opts: ['Het lampje brandt: alarm', 'Het lampje is uit: alles veilig'], a: 0, why: 'Het alarm is pas stil als deur en raam allebei dicht zijn.', set: { A: true, B: false } },
     steps: [
       { text: 'Steek twee [[stroomdeurtjes|transistor|transistors]] in kolom g: het eerste in <b>g4, g5, g6</b>, het tweede in <b>g8, g9, g10</b>. Platte kant naar links.', add: [NPN('g', 4), NPN('g', 8)] },
@@ -322,7 +322,7 @@ const raw: RawLesson[] = [
   {
     chapter: 2, title: 'Het geheime slot', tech: 'De AND-poort uit een chip',
     goal: 'Maak een slot dat alleen opengaat als twee mensen tegelijk hun knop indrukken.',
-    tryText: 'Het groene lampje is het slot. Probeer het open te krijgen met één knop, en daarna met twee.',
+    tryText: 'Tik eerst op één knop en kijk naar de kluis. Zet daarna beide knoppen aan. Op het prikbord vertelt het groene lampje of de kluis open mag.',
     predict: { q: 'Eén persoon drukt op zijn knop. Gaat het slot open?', opts: ['Ja', 'Nee', 'Alleen als je lang drukt'], a: 1, why: 'De poortwachter in het blokje zegt pas ja als beide knoppen ja zeggen.', set: { A: true, B: false } },
     steps: [
       { text: 'Druk het [[zwarte blokje|chip]] waar <b>74HC08</b> op staat over de middengleuf. De inkeping wijst naar rij 1. [[Pootje|pin]] 1 komt in <b>e10</b>.', add: [CHIP('74HC08', 10, 'U1')] },
@@ -360,7 +360,7 @@ const raw: RawLesson[] = [
   {
     chapter: 2, title: 'De traplamp', tech: 'De XOR-poort',
     goal: 'Maak een lamp die je boven én beneden aan de trap kunt aan- en uitzetten.',
-    tryText: 'Zet beneden de lamp aan. Loop in gedachten de trap op en zet hem boven weer uit.',
+    tryText: 'Tik op Schakelaar beneden. Sam zet de lamp aan. Tik daarna op Schakelaar boven. Wat doet de lamp zodra Sam boven de schakelaar omzet?',
     predict: { q: 'De lamp is aan. Boven aan de trap zet je de schakelaar om. Wat gebeurt er?', opts: ['De lamp gaat uit', 'De lamp blijft aan', 'Dat kan alleen beneden'], a: 0, why: 'Elke keer dat je één schakelaar omzet, verandert de lamp. De poortwachter kijkt alleen of de twee schakelaars verschillend staan.', set: [{ A: true }, { A: true, B: true }] },
     steps: [
       { text: 'Druk het [[blokje|chip]] <b>74HC86</b> over de middengleuf met pootje 1 in <b>e3</b>. Inkeping naar rij 1.', add: [CHIP('74HC86', 3, 'U1')] },
@@ -523,7 +523,7 @@ const raw: RawLesson[] = [
   {
     chapter: 4, title: 'Het lampje dat onthoudt', tech: 'De latch',
     goal: 'Maak een lampje dat blijft branden nadat je de knop hebt losgelaten.',
-    tryText: 'Druk kort op AAN en laat weer los. Het lampje onthoudt wat je deed, tot je op UIT drukt.',
+    tryText: 'Tik op AAN en tik nog eens om die knop los te laten. Het lampje op de printer blijft aan. Tik daarna op UIT: alleen die knop wist wat het lampje onthield.',
     predict: { q: 'Je drukt op AAN en laat weer los. Wat doet het lampje?', opts: ['Het gaat uit zodra je loslaat', 'Het blijft branden', 'Het gaat knipperen'], a: 1, why: 'De twee poortwachters houden elkaar vast. Samen onthouden ze dat jij op AAN hebt gedrukt.', set: [{ A: true }, {}] },
     steps: [
       { text: 'Druk het [[blokje|chip]] <b>74HC00</b> over de middengleuf met pootje 1 in <b>e10</b>. Inkeping naar rij 1.', add: [CHIP('74HC00', 10, 'U1')] },
@@ -562,7 +562,7 @@ const raw: RawLesson[] = [
   {
     chapter: 4, title: 'De tikker', tech: 'De klok met een NE555',
     goal: 'Maak een lampje dat vanzelf blijft knipperen, zonder dat iemand drukt.',
-    tryText: 'Kijk naar het lampje. Niemand raakt iets aan en toch gaat het aan en uit, steeds even lang.',
+    tryText: 'Kijk naar het fietslampje. De fiets staat stil, maar het lampje blijft knipperen. De tikker bepaalt het ritme.',
     predict: { q: 'Je vervangt het emmertje door een emmertje dat twee keer zo groot is. Wat doet het lampje?', opts: ['Het knippert twee keer zo langzaam', 'Het knippert twee keer zo snel', 'Er verandert niets'], a: 0, why: 'Een groter emmertje doet er langer over om vol te lopen en weer leeg te lopen. Elke tik duurt dus langer.' },
     steps: [
       { text: 'Druk het kleine [[blokje|chip]] <b>NE555</b> over de middengleuf met pootje 1 in <b>e10</b>. Inkeping naar rij 1.', add: [CHIP('NE555', 10, 'U1')] },
@@ -841,7 +841,7 @@ const raw: RawLesson[] = [
   {
     chapter: 6, title: 'De omkeerder', tech: 'De NOT-poort',
     goal: 'Bouw een lampje dat uitgaat als je drukt, en aangaat als je loslaat.',
-    tryText: 'Het lampje brandt al. Druk op de knop en kijk wat er gebeurt. Het lampje doet precies het omgekeerde van de knop.',
+    tryText: 'Tik op Knop om de koelkastdeur te sluiten. De dichte deur drukt de knop in en het lampje gaat uit. Tik nog eens: de deur gaat open en het lampje gaat aan.',
     predict: { q: 'Wat doet het lampje als je de knop loslaat?', opts: ['Het gaat aan', 'Het gaat uit', 'Het blijft uit'], a: 0, why: 'De omkeerder doet het omgekeerde van de knop: knop los betekent lampje aan.', set: { S: false } },
     steps: [
       { text: 'Steek het [[stroomdeurtje|transistor]] in <b>c9, c10 en c11</b>, met de <b>platte kant naar links</b>. Draadje van <b>a11</b> naar de <b>min-rij</b>.', add: [NPN('c', 9), W('a11', 'L-')] },
