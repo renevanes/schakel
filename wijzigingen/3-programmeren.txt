@@ -1,4 +1,0 @@
-Nieuw pad Programmeren: tien lessen met blokken, van een hart op je bordje tot steen, papier, schaar.
-Je programmeert een nagebootst bordje (micro:bit) op je scherm, met knoppen, schudden en schuifjes voor de sensoren. Schakel kijkt na of je programma doet wat de opdracht vraagt en legt uit wat er nog mist.
-Bij elk programma zie je dezelfde code in Python, om op een echt bordje te zetten.
-In het Programmeerlab maak je je eigen programma en deel je het met een link.
