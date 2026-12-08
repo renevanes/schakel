@@ -38,6 +38,7 @@ import { renderGame } from './games';
 import { renderExercises } from './exercises';
 import { leaveProefbord, onProefbord, renderProefbord, VARIANTS, type BoardSession } from './proefbord';
 import { pathOfLesson } from './paths';
+import { leaveCode, renderCodeLab, renderCodeLesson } from './code';
 import { levelName, levelOf } from './levels';
 import { boardExplorer, computerSim, renderAbout, renderHome, renderLearn, renderPath, renderLevel, renderMore, renderNews, renderOrder, renderProgress } from './pages';
 import { digitSvg, metaBadges, ioFigure, loopFigure, partStrip, predictFigure, readAloud, screenHero, storyFigure } from './visuals';
@@ -521,14 +522,14 @@ function route(): void {
   const old = /^#cursus-/.test(location.hash) ? parseCourseHash(location.hash.slice(1)) : undefined;
   if (old || location.hash.startsWith('#cursus-')) { location.replace('#' + (old ? 'les-' + old.chapter.practice.lesson : 'leren')); return; }
   if (stage) { stage.dispose(); stage = null; }
-  leaveProefbord();
+  leaveProefbord(); leaveCode();
   clearInterval(ticker); clearInterval(fastTicker); clearTimeout(tapTimer);
   view.onclick = null; view.onchange = null;
-  const h = (location.hash || '#start').slice(1), m = parseLessonHash(h), page = (h.startsWith('proefbord-') ? PAGES.proefbord : h.startsWith('theorie-') || h.startsWith('spel-') || h.startsWith('meer-oefenen-') ? PAGES.theorie : h.startsWith('werktafel-') ? PAGES.werktafel : h.startsWith('project-') ? PAGES.projecten : h.startsWith('pad-') ? PAGES.leren : h.startsWith('bestellen-') ? PAGES.bestellen : PAGES[h]) ?? PAGES.start;
+  const h = (location.hash || '#start').slice(1), m = parseLessonHash(h), page = (h.startsWith('proefbord-') ? PAGES.proefbord : h.startsWith('theorie-') || h.startsWith('spel-') || h.startsWith('meer-oefenen-') ? PAGES.theorie : h.startsWith('werktafel-') ? PAGES.werktafel : h.startsWith('project-') ? PAGES.projecten : h.startsWith('pad-') || h === 'code' || h.startsWith('code-') ? PAGES.leren : h.startsWith('bestellen-') ? PAGES.bestellen : PAGES[h]) ?? PAGES.start;
   const chapter = /^hoofdstuk-(\d+)$/.exec(h);
   const practice = /^oefenen-(\d+)$/.exec(h);
   const board = /^proefbord-(les|bewerk)-(.+)$/.exec(h), boardLesson = board ? C.lessons.find((l) => l.slug === board[2]) : undefined;
-  if (boardLesson && onProefbord(boardLesson)) renderProefbord({ lesson: boardLesson, mode: board![1] === 'les' ? 'bouw' : 'bewerk' }); else if (/^proefbord-\d+$/.test(h)) renderProefbord(+h.slice(10)); else if (h.startsWith('meer-oefenen-')) renderExercises(h.slice(13)); else if (h.startsWith('theorie-')) renderModule(h.slice(8)); else if (h.startsWith('spel-')) renderGame(h.slice(5)); else if (practice) renderPractice(lessonById(+practice[1])); else if (chapter) renderPath('computer', +chapter[1]); else if (h.startsWith('pad-')) renderPath(h.slice(4)); else if (m) renderLesson(m.id, m.work); else page.render();
+  if (boardLesson && onProefbord(boardLesson)) renderProefbord({ lesson: boardLesson, mode: board![1] === 'les' ? 'bouw' : 'bewerk' }); else if (/^proefbord-\d+$/.test(h)) renderProefbord(+h.slice(10)); else if (h.startsWith('meer-oefenen-')) renderExercises(h.slice(13)); else if (h.startsWith('theorie-')) renderModule(h.slice(8)); else if (h.startsWith('spel-')) renderGame(h.slice(5)); else if (practice) renderPractice(lessonById(+practice[1])); else if (chapter) renderPath('computer', +chapter[1]); else if (h.startsWith('pad-')) renderPath(h.slice(4)); else if (h === 'code') renderCodeLab(); else if (h.startsWith('code-deel-')) renderCodeLab(h.slice(10)); else if (h.startsWith('code-')) renderCodeLesson(h.slice(5)); else if (m) renderLesson(m.id, m.work); else page.render();
   if (!m && page.sub) view.insertAdjacentHTML('afterbegin', '<a class="back" href="#meer">' + t('← Meer') + '</a>');
   const tab = m || chapter || practice ? 'leren' : page.tab;
   document.querySelectorAll<HTMLElement>('.tabs a').forEach((a) => { if (a.dataset.tab === tab) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); });

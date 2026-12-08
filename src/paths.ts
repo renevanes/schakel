@@ -4,7 +4,8 @@
  * Hier staat ook de status van een les. Geen DOM; draait ook in de tests.
  */
 import type { Content, Lesson } from './content/types';
-import { t } from './i18n';
+import { CODE_CHAPTERS, CODE_LESSONS } from './content/code-lessen';
+import { lang, t } from './i18n';
 
 export type PathKey = 'computer' | 'programmeren' | 'robots' | 'sensoren';
 
@@ -24,6 +25,8 @@ export interface PathDef {
   learn: string;
   /** Lessen uit andere paden die helpen voordat je begint (slug). */
   after: string[];
+  /** Een pad met programmeerlessen (content/code-lessen.ts) in plaats van bouwlessen op het prikbord. */
+  code?: boolean;
 }
 
 export const PATHS: PathDef[] = [
@@ -35,7 +38,7 @@ export const PATHS: PathDef[] = [
   },
   {
     key: 'programmeren', title: t('Programmeren'), sub: t('Laat een klein bordje doen wat jij bedenkt, met blokken'), icon: 'board',
-    chapters: [], planned: [t('Je bordje leren kennen'), t('Lichtjes en plaatjes'), t('Knoppen en keuzes'), t('Herhalen en tellen'), t('Sensoren'), t('Spelletjes')],
+    chapters: [], planned: [], code: true,
     needs: t('Een micro:bit, ongeveer 20 euro. Alles kun je eerst op het scherm proberen.'),
     learn: t('Hoe je een computer opdrachten geeft: als-dan, herhalen, tellen en meten.'), after: ['het-geheime-slot', 'geheimtaal-van-lampjes'],
   },
@@ -54,8 +57,17 @@ export const PATHS: PathDef[] = [
 ];
 
 export const pathOf = (key: string): PathDef | undefined => PATHS.find((p) => p.key === key);
+const w = (x: [string, string]): string => x[lang === 'en' ? 1 : 0];
+
+/** Eén les in een pad, of het nu een bouwles of een programmeerles is. */
+export interface PathItem { slug: string; title: string; goal: string; href: string; chapter: { key: string; title: string; sub: string; icon: string }; lesson?: Lesson }
+export function pathItems(c: Content, p: PathDef): PathItem[] {
+  if (p.code) return CODE_LESSONS.map((l) => { const ch = CODE_CHAPTERS.find((x) => x.key === l.chapter)!; return { slug: l.slug, title: w(l.title), goal: w(l.goal), href: '#code-' + l.slug, chapter: { key: ch.key, title: w(ch.title), sub: w(ch.sub), icon: p.icon } }; });
+  return pathLessons(c, p).map((l) => { const ch = c.chapters.find((x) => x.id === l.chapter)!; return { slug: l.slug, title: l.title, goal: l.goal, href: '#les-' + l.id, chapter: { key: String(ch.id), title: ch.title, sub: ch.sub, icon: ch.icon }, lesson: l }; });
+}
 export const pathLessons = (c: Content, p: PathDef): Lesson[] => p.chapters.flatMap((ch) => c.lessons.filter((l) => l.chapter === ch));
 export const pathOfLesson = (l: Lesson): PathDef => PATHS.find((p) => p.chapters.includes(l.chapter)) ?? PATHS[0];
+const codePath = (): PathDef => PATHS.find((p) => p.code)!;
 
 /**
  * De status van een les, van nieuw naar echt gebouwd.
@@ -77,10 +89,10 @@ export function lessonStatus(s: ProgressStore, slug: string): LessonStatus {
 export const STATUS_ORDER: LessonStatus[] = ['nieuw', 'bezig', 'klaar', 'gebouwd'];
 export const statusName = (s: LessonStatus): string => ({ nieuw: t('Nog niet begonnen'), bezig: t('Bezig'), klaar: t('Klaar'), gebouwd: t('Echt gebouwd') })[s];
 
-export interface PathProgress { total: number; done: number; built: number; started: number; next?: Lesson; share: number }
+export interface PathProgress { total: number; done: number; built: number; started: number; next?: PathItem; share: number }
 /** Hoe ver je bent in een pad: klaar telt gebouwd mee. next is de eerste les die nog niet klaar is. */
 export function pathProgress(c: Content, s: ProgressStore, p: PathDef): PathProgress {
-  const ls = pathLessons(c, p), st = ls.map((l) => lessonStatus(s, l.slug));
+  const ls = pathItems(c, p), st = ls.map((l) => lessonStatus(s, l.slug));
   const done = st.filter((x) => x === 'klaar' || x === 'gebouwd').length;
   return {
     total: ls.length, done, built: st.filter((x) => x === 'gebouwd').length, started: st.filter((x) => x === 'bezig').length,
@@ -92,5 +104,6 @@ export function pathProgress(c: Content, s: ProgressStore, p: PathDef): PathProg
 export function currentPath(c: Content, s: ProgressStore): PathDef {
   let best: PathDef | undefined, at = 0;
   for (const l of c.lessons) { const when = s.started?.[l.slug] ?? 0; if (when > at) { at = when; best = pathOfLesson(l); } }
+  for (const l of CODE_LESSONS) { const when = s.started?.[l.slug] ?? 0; if (when > at) { at = when; best = codePath(); } }
   return best ?? PATHS[0];
 }

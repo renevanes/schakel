@@ -1,0 +1,258 @@
+/**
+ * Programmeren: de blokken, het nagebootste bordje en de vertaling naar Python. Geen DOM; draait ook in de tests.
+ *
+ * Een programma bestaat uit vijf rijtjes blokken: bij start, steeds, bij knop A, bij knop B en bij schudden.
+ * Het bordje voert ze precies zo uit als de Python-code die eruit komt: eerst start, daarna steeds opnieuw
+ * de knoppen en het schudden nakijken en dan het rijtje steeds, met 20 milliseconden rust per ronde.
+ * Zo doet het echte bordje met de gemaakte code hetzelfde als het bordje op je scherm.
+ */
+
+export type ImageName = 'hart' | 'kleinhart' | 'blij' | 'verdrietig' | 'boos' | 'ja' | 'nee' | 'vierkant' | 'ruit' | 'pijl' | 'alles';
+/** Elk plaatje als vijf rijen van vijf, 9 is fel en 0 is uit. */
+export const IMAGES: Record<ImageName, string> = {
+  hart: '09090:99999:99999:09990:00900',
+  kleinhart: '00000:09090:09990:00900:00000',
+  blij: '00000:09090:00000:90009:09990',
+  verdrietig: '00000:09090:00000:09990:90009',
+  boos: '90009:09090:00000:99999:90909',
+  ja: '00000:00009:00090:90900:09000',
+  nee: '90009:09090:00900:09090:90009',
+  vierkant: '99999:90009:90009:90009:99999',
+  ruit: '00900:09090:90009:09090:00900',
+  pijl: '00900:09990:90909:00900:00900',
+  alles: '99999:99999:99999:99999:99999',
+};
+
+export type Sensor = 'temperatuur' | 'licht' | 'kompas' | 'kantel';
+export type Expr =
+  | { k: 'getal'; v: number }
+  | { k: 'var'; n: string }
+  | { k: 'willekeurig'; min: number; max: number }
+  | { k: 'sensor'; s: Sensor }
+  | { k: 'knop'; b: 'A' | 'B' }
+  | { k: 'vergelijk'; op: '<' | '>' | '='; a: Expr; b: Expr }
+  | { k: 'reken'; op: '+' | '-'; a: Expr; b: Expr };
+
+export type Stmt =
+  | { k: 'plaatje'; p: ImageName }
+  | { k: 'toongetal'; e: Expr }
+  | { k: 'tekst'; t: string }
+  | { k: 'wis' }
+  | { k: 'lichtje'; x: number; y: number; aan: boolean }
+  | { k: 'wacht'; ms: number }
+  | { k: 'herhaal'; n: number; body: Stmt[] }
+  | { k: 'als'; c: Expr; dan: Stmt[]; anders: Stmt[] }
+  | { k: 'zet'; n: string; e: Expr }
+  | { k: 'verhoog'; n: string; e: Expr };
+
+export type Slot = 'start' | 'steeds' | 'knopA' | 'knopB' | 'schud';
+export const SLOTS: Slot[] = ['start', 'knopA', 'knopB', 'schud', 'steeds'];
+export type Program = Record<Slot, Stmt[]>;
+export const emptyProgram = (): Program => ({ start: [], steeds: [], knopA: [], knopB: [], schud: [] });
+
+/* ---------- Letters en cijfers: een eigen lettertype van vijf bij vijf ---------- */
+const FONT: Record<string, string> = {
+  '0': '09900:90990:99090:90090:09900', '1': '00900:09900:00900:00900:09990', '2': '99900:00090:09900:90000:99990',
+  '3': '99990:00090:00900:90090:09900', '4': '00990:09090:90090:99999:00090', '5': '99999:90000:99990:00009:99990',
+  '6': '00090:00900:09990:90009:09990', '7': '99999:00090:00900:09000:90000', '8': '09990:90009:09990:90009:09990',
+  '9': '09990:90009:09990:00900:09000', ' ': '00000:00000:00000:00000:00000', '-': '00000:00000:09990:00000:00000',
+  '!': '09000:09000:09000:00000:09000', '?': '09990:90009:00990:00000:00900', '.': '00000:00000:00000:00000:09000',
+  A: '09900:90090:99990:90090:90090', B: '99900:90090:99900:90090:99900', C: '09990:90000:90000:90000:09990',
+  D: '99900:90090:90090:90090:99900', E: '99990:90000:99900:90000:99990', F: '99990:90000:99900:90000:90000',
+  G: '09990:90000:90090:90090:09990', H: '90090:90090:99990:90090:90090', I: '99900:09000:09000:09000:99900',
+  J: '99999:00090:00090:90090:09900', K: '90090:90900:99000:90900:90090', L: '90000:90000:90000:90000:99990',
+  M: '90009:99099:90909:90009:90009', N: '90009:99009:90909:90099:90009', O: '09900:90090:90090:90090:09900',
+  P: '99900:90090:99900:90000:90000', Q: '09900:90090:90090:09900:00990', R: '99900:90090:99900:90090:90009',
+  S: '09990:90000:09900:00090:99900', T: '99999:00900:00900:00900:00900', U: '90090:90090:90090:90090:09900',
+  V: '90009:90009:90009:09090:00900', W: '90009:90009:90909:99099:90009', X: '90090:90090:09900:90090:90090',
+  Y: '90009:09090:00900:00900:00900', Z: '99990:00900:09000:90000:99990',
+};
+export const glyph = (ch: string): string => FONT[ch.toUpperCase()] ?? FONT['?'];
+const rows = (pattern: string): number[] => pattern.split(':').join('').split('').map(Number);
+
+/* ---------- Het bordje ---------- */
+export interface Inputs { temperatuur: number; licht: number; kompas: number; kantel: number }
+export interface Board extends Inputs { leds: number[]; t: number; held: { A: boolean; B: boolean }; pressed: { A: boolean; B: boolean }; shaken: boolean; vars: Record<string, number> }
+export const newBoard = (): Board => ({ leds: Array(25).fill(0), t: 0, held: { A: false, B: false }, pressed: { A: false, B: false }, shaken: false, vars: {}, temperatuur: 21, licht: 128, kompas: 0, kantel: 0 });
+
+/** Een eenvoudige voorspelbare dobbelsteen, zodat een test steeds hetzelfde ziet. */
+function rng(seed: number): () => number { let s = seed >>> 0; return () => { s = (s * 1664525 + 1013904223) >>> 0; return s / 4294967296; }; }
+
+const SCROLL_MS = 150, SHOW_MS = 400, LOOP_MS = 20;
+/** Zoveel stappen mag één ronde zonder wachten duren, zodat een programma het scherm nooit laat vastlopen. */
+const MAX_STEPS = 20000;
+
+export class CodeError extends Error {}
+
+/**
+ * Voert een programma uit. Elke yield geeft een aantal milliseconden dat het bordje wacht.
+ * De speler (op het scherm of in de test) laat de tijd lopen en zet knoppen en sensoren.
+ */
+export class Runner {
+  board = newBoard();
+  private gen: Generator<number, void, void>;
+  private wait = 0;
+  private random: () => number;
+  steps = 0;
+  constructor(readonly prog: Program, seed = 1) { this.random = rng(seed); this.gen = this.main(); }
+
+  private value(e: Expr): number {
+    const b = this.board;
+    switch (e.k) {
+      case 'getal': return e.v;
+      case 'var': return b.vars[e.n] ?? 0;
+      case 'willekeurig': return Math.min(e.min, e.max) + Math.floor(this.random() * (Math.abs(e.max - e.min) + 1));
+      case 'sensor': return Math.round(b[e.s]);
+      case 'knop': return b.held[e.b] ? 1 : 0;
+      case 'vergelijk': { const x = this.value(e.a), y = this.value(e.b); return (e.op === '<' ? x < y : e.op === '>' ? x > y : x === y) ? 1 : 0; }
+      case 'reken': return e.op === '+' ? this.value(e.a) + this.value(e.b) : this.value(e.a) - this.value(e.b);
+    }
+  }
+
+  private show(pattern: string): void { this.board.leds = rows(pattern); }
+
+  private *scroll(text: string): Generator<number, void, void> {
+    /* Alle letters naast elkaar met één lege kolom ertussen, en het scherm schuift er kolom voor kolom overheen. */
+    const cols: number[][] = [];
+    for (let i = 0; i < 5; i++) cols.push([0, 0, 0, 0, 0]);
+    for (const ch of text) { const g = rows(glyph(ch)); for (let x = 0; x < 5; x++) cols.push([0, 1, 2, 3, 4].map((y) => g[y * 5 + x])); cols.push([0, 0, 0, 0, 0]); }
+    for (let i = 0; i < 5; i++) cols.push([0, 0, 0, 0, 0]);
+    for (let start = 0; start + 5 <= cols.length; start++) {
+      const leds = Array(25).fill(0);
+      for (let x = 0; x < 5; x++) for (let y = 0; y < 5; y++) leds[y * 5 + x] = cols[start + x][y];
+      this.board.leds = leds;
+      yield SCROLL_MS;
+    }
+  }
+
+  private *run(list: Stmt[]): Generator<number, void, void> {
+    for (const s of list) {
+      if (++this.steps > MAX_STEPS) throw new CodeError('te veel stappen zonder wachten');
+      const b = this.board;
+      switch (s.k) {
+        case 'plaatje': this.show(IMAGES[s.p]); break;
+        case 'toongetal': {
+          const text = String(this.value(s.e));
+          for (const [i, ch] of [...text].entries()) { this.show(glyph(ch)); if (i < text.length - 1 || text.length > 1) yield SHOW_MS; }
+          break;
+        }
+        case 'tekst': yield* this.scroll(s.t); break;
+        case 'wis': b.leds = Array(25).fill(0); break;
+        case 'lichtje': if (s.x >= 0 && s.x < 5 && s.y >= 0 && s.y < 5) b.leds[s.y * 5 + s.x] = s.aan ? 9 : 0; break;
+        case 'wacht': if (s.ms > 0) yield s.ms; break;
+        case 'herhaal': for (let i = 0; i < s.n; i++) yield* this.run(s.body); break;
+        case 'als': yield* this.run(this.value(s.c) ? s.dan : s.anders); break;
+        case 'zet': b.vars[s.n] = this.value(s.e); break;
+        case 'verhoog': b.vars[s.n] = (b.vars[s.n] ?? 0) + this.value(s.e); break;
+      }
+    }
+  }
+
+  private *main(): Generator<number, void, void> {
+    yield* this.run(this.prog.start);
+    for (;;) {
+      this.steps = 0;
+      const b = this.board;
+      if (b.pressed.A) { b.pressed.A = false; yield* this.run(this.prog.knopA); }
+      if (b.pressed.B) { b.pressed.B = false; yield* this.run(this.prog.knopB); }
+      if (b.shaken) { b.shaken = false; yield* this.run(this.prog.schud); }
+      yield* this.run(this.prog.steeds);
+      yield LOOP_MS;
+    }
+  }
+
+  /** Laat de tijd ms milliseconden lopen. */
+  advance(ms: number): void {
+    const end = this.board.t + ms;
+    while (this.board.t < end) {
+      if (this.wait <= 0) { const r = this.gen.next(); if (r.done) { this.board.t = end; return; } this.wait = r.value; }
+      const step = Math.min(this.wait, end - this.board.t);
+      this.wait -= step; this.board.t += step;
+    }
+  }
+  /** Een knop indrukken en loslaten, zoals een vinger dat doet. */
+  press(b: 'A' | 'B'): void { this.board.pressed[b] = true; }
+  hold(b: 'A' | 'B', on: boolean): void { this.board.held[b] = on; if (on) this.board.pressed[b] = true; }
+  shake(): void { this.board.shaken = true; }
+  set(input: keyof Inputs, v: number): void { this.board[input] = v; }
+}
+
+/** Het scherm als tekst van vijf rijen, handig om te vergelijken. Alles boven 0 telt als aan. */
+export const screen = (leds: number[]): string => [0, 1, 2, 3, 4].map((y) => leds.slice(y * 5, y * 5 + 5).map((v) => (v ? '9' : '0')).join('')).join(':');
+export const isImage = (leds: number[], p: ImageName): boolean => screen(leds) === IMAGES[p];
+export const isGlyph = (leds: number[], ch: string): boolean => screen(leds) === glyph(ch);
+export const litCount = (leds: number[]): number => leds.filter((v) => v > 0).length;
+
+/* ---------- Naar Python, voor het echte bordje ---------- */
+const PY_SENSOR: Record<Sensor, string> = { temperatuur: 'temperature()', licht: 'display.read_light_level()', kompas: 'compass.heading()', kantel: 'accelerometer.get_x()' };
+const pyName = (n: string): string => { const c = n.normalize('NFD').replace(/[^A-Za-z0-9_]/g, '_').replace(/^(\d)/, '_$1'); return c || 'x'; };
+function pyExpr(e: Expr): string {
+  switch (e.k) {
+    case 'getal': return String(e.v);
+    case 'var': return pyName(e.n);
+    case 'willekeurig': return 'random.randint(' + Math.min(e.min, e.max) + ', ' + Math.max(e.min, e.max) + ')';
+    case 'sensor': return PY_SENSOR[e.s];
+    case 'knop': return 'button_' + e.b.toLowerCase() + '.is_pressed()';
+    case 'vergelijk': return pyExpr(e.a) + ' ' + (e.op === '=' ? '==' : e.op) + ' ' + pyExpr(e.b);
+    case 'reken': return '(' + pyExpr(e.a) + ' ' + e.op + ' ' + pyExpr(e.b) + ')';
+  }
+}
+function pyLines(list: Stmt[], pad: string, vars: Set<string>): string[] {
+  const out: string[] = [];
+  for (const s of list) {
+    switch (s.k) {
+      case 'plaatje': out.push(pad + 'display.show(Image("' + IMAGES[s.p] + '"))  # ' + s.p); break;
+      case 'toongetal': out.push(pad + 'display.show(' + pyExpr(s.e) + ')'); break;
+      case 'tekst': out.push(pad + 'display.scroll(' + JSON.stringify(s.t) + ')'); break;
+      case 'wis': out.push(pad + 'display.clear()'); break;
+      case 'lichtje': out.push(pad + 'display.set_pixel(' + s.x + ', ' + s.y + ', ' + (s.aan ? 9 : 0) + ')'); break;
+      case 'wacht': out.push(pad + 'sleep(' + s.ms + ')'); break;
+      case 'herhaal': out.push(pad + 'for _ in range(' + s.n + '):', ...body(s.body, pad + '    ', vars)); break;
+      case 'als': out.push(pad + 'if ' + pyExpr(s.c) + ':', ...body(s.dan, pad + '    ', vars)); if (s.anders.length) out.push(pad + 'else:', ...pyLines(s.anders, pad + '    ', vars)); break;
+      case 'zet': vars.add(pyName(s.n)); out.push(pad + pyName(s.n) + ' = ' + pyExpr(s.e)); break;
+      case 'verhoog': vars.add(pyName(s.n)); out.push(pad + pyName(s.n) + ' += ' + pyExpr(s.e)); break;
+    }
+  }
+  return out;
+}
+const body = (list: Stmt[], pad: string, vars: Set<string>): string[] => { const l = pyLines(list, pad, vars); return l.length ? l : [pad + 'pass']; };
+const usesRandom = (p: Program): boolean => JSON.stringify(p).includes('"willekeurig"');
+
+/** Het programma als MicroPython voor de micro:bit. Hetzelfde gedrag als de Runner hierboven. */
+export function toPython(p: Program): string {
+  const vars = new Set<string>();
+  const start = pyLines(p.start, '', vars);
+  const loop: string[] = [];
+  const handler = (cond: string, list: Stmt[]) => { if (list.length) loop.push('    if ' + cond + ':', ...body(list, '        ', vars)); };
+  handler('button_a.was_pressed()', p.knopA);
+  handler('button_b.was_pressed()', p.knopB);
+  handler("accelerometer.was_gesture('shake')", p.schud);
+  loop.push(...pyLines(p.steeds, '    ', vars));
+  const inLoop = [...vars];
+  const globals = inLoop.length && (p.knopA.length || p.knopB.length || p.schud.length || p.steeds.length);
+  return ['from microbit import *', ...(usesRandom(p) ? ['import random'] : []), '',
+    /* Een variabele die je nergens bij start een waarde geeft, begint op 0, net als op het scherm. */
+    ...inLoop.filter((v) => !start.some((l) => l.startsWith(v + ' = '))).map((v) => v + ' = 0'),
+    ...start, ...(globals || start.length ? [''] : []), 'while True:', ...loop, '    sleep(' + LOOP_MS + ')', ''].join('\n');
+}
+
+/** Tel de blokken, ook die binnen herhaal en als. */
+export function countBlocks(p: Program): number {
+  const n = (l: Stmt[]): number => l.reduce((s, x) => s + 1 + (x.k === 'herhaal' ? n(x.body) : x.k === 'als' ? n(x.dan) + n(x.anders) : 0), 0);
+  return SLOTS.reduce((s, k) => s + n(p[k]), 0);
+}
+
+/* ---------- Delen: een programma in een korte code ---------- */
+export function encodeProgram(p: Program): string {
+  const json = JSON.stringify(p);
+  const bytes = new TextEncoder().encode(json);
+  let bin = ''; for (const b of bytes) bin += String.fromCharCode(b);
+  return btoa(bin).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+}
+export function decodeProgram(code: string): Program | null {
+  try {
+    const bin = atob(code.replace(/-/g, '+').replace(/_/g, '/'));
+    const p = JSON.parse(new TextDecoder().decode(Uint8Array.from(bin, (c) => c.charCodeAt(0)))) as Program;
+    return SLOTS.every((k) => Array.isArray(p[k])) ? p : null;
+  } catch { return null; }
+}
