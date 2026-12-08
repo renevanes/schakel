@@ -100,6 +100,13 @@ export function renderLearn(): void {
 }
 
 /** Eén pad: de hoofdstukken met hun lessen, of bij een pad dat nog komt wat je gaat leren en wat je nodig hebt. */
+/** Wat je voor een programmeerpad koopt, met prijs en winkel, en een knop die alles op je bestellijst zet. */
+function pathParts(parts: [string, number][], needs: string): string {
+  const sum = parts.reduce((x, [id, n]) => x + (C.parts[id].price ?? 0) * n, 0);
+  return '<section class="card stack"><h2>' + t('Wat heb je nodig?') + '</h2><p>' + needs + '</p><ul class="plain path-parts">' +
+    parts.map(([id, n]) => { const part = C.parts[id]; return '<li><span><b>' + (n > 1 ? n + ' × ' : '') + part.name + '</b><small>' + part.what + '</small></span><span class="price">' + (part.price === null ? t('zie winkel') : euro(part.price * n)) + '<small>' + part.shop + '</small></span></li>'; }).join('') +
+    '</ul><p><b>' + t('Samen ongeveer ') + euro(sum) + '</b> · ' + t('zonder verzendkosten. Op het scherm kun je alles gratis proberen.') + '</p><div class="row"><button type="button" class="btn" data-path-order>' + btnIcon('cart') + t('Zet op mijn bestellijst') + '</button></div></section>';
+}
 export function renderPath(key: string, selected?: number): void {
   const p = pathOf(key);
   if (!p) { location.replace('#leren'); return; }
@@ -132,6 +139,15 @@ export function renderPath(key: string, selected?: number): void {
     }).join('') + '</section>') +
     (p.key === 'robots' ? '<section class="card stack"><h2>' + t('Robotlab') + '</h2><p>' + t('Programmeer de robotauto zonder opdracht, in een speelveld naar keuze. Bewaar het en deel het met een link.') + '</p><div class="row"><a class="btn" href="#robotlab">' + btnIcon('pencil') + t('Open het robotlab') + '</a></div></section>' :
       p.code ? '<section class="card stack"><h2>' + t('Programmeerlab') + '</h2><p>' + t('Maak je eigen programma, zonder opdracht. Bewaar het en deel het met een link.') + '</p><div class="row"><a class="btn" href="#code">' + btnIcon('pencil') + t('Open het programmeerlab') + '</a></div></section>' : '');
+  if (p.parts) {
+    view.insertAdjacentHTML('beforeend', pathParts(p.parts, p.needs));
+    view.querySelector<HTMLButtonElement>('[data-path-order]')!.onclick = (e) => {
+      const extra = (store.extra ??= {});
+      for (const [id, n] of p.parts!) extra[id] = Math.max(extra[id] ?? 0, n);
+      save();
+      (e.currentTarget as HTMLElement).insertAdjacentHTML('afterend', '<p class="say" role="status">' + t('Staat op je bestellijst. ') + '<a href="#bestellen">' + t('Naar Bestellen') + '</a></p>');
+    };
+  }
   if (p.key === 'computer') prepareMachineTeaser();
 }
 
@@ -195,7 +211,7 @@ const HAS_PRINT = typeof window.print === 'function' && !(window as unknown as {
 const esc = (s: string): string => s.replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;');
 const kindName = (k: Kind): string => ({
   basis: t('Prikbord, draad en voeding'), licht: t('Lampjes en schermpjes (LED)'), rem: t('Stroomremmen en sensoren (weerstand)'),
-  knop: t('Knoppen (schakelaar)'), deurtje: t('Stroomdeurtjes (transistor)'), emmer: t('Emmertjes (condensator)'), blok: t('Blokjes (chip)'), overig: t('Overig'),
+  knop: t('Knoppen (schakelaar)'), deurtje: t('Stroomdeurtjes (transistor)'), emmer: t('Emmertjes (condensator)'), blok: t('Blokjes (chip)'), bordje: t('Computerbordjes en robots (microcontroller)'), module: t('Sensoren, motoren en modules'), overig: t('Overig'),
 })[k];
 
 export function renderOrder(): void {

@@ -98,9 +98,9 @@ export function quickOrder(shop: string, lines: PlanLine[]): { url: string; text
 }
 
 /** Soorten onderdelen om op te filteren. Het eerste woord is wat een kind herkent, het vakwoord staat erbij. */
-export const KINDS = ['basis', 'licht', 'rem', 'knop', 'deurtje', 'emmer', 'blok'] as const;
+export const KINDS = ['basis', 'licht', 'rem', 'knop', 'deurtje', 'emmer', 'blok', 'bordje', 'module'] as const;
 export type Kind = typeof KINDS[number] | 'overig';
-const KIND_OF: Record<string, Kind> = { cer: 'emmer', bb: 'basis', wire: 'basis', pwr: 'basis', dupont: 'basis', led: 'licht', seg: 'licht', res: 'rem', ldr: 'rem', btn: 'knop', npn: 'deurtje', cap: 'emmer' };
+const KIND_OF: Record<string, Kind> = { cer: 'emmer', bb: 'basis', wire: 'basis', pwr: 'basis', dupont: 'basis', led: 'licht', seg: 'licht', res: 'rem', ldr: 'rem', btn: 'knop', npn: 'deurtje', cap: 'emmer', mb: 'bordje', cutebot: 'bordje', clips: 'basis', bat4: 'basis', vocht: 'module', servo: 'module', reed: 'module', zoemer: 'module', mosfet: 'module', pomp: 'module', fan: 'module' };
 export const partKind = (id: string): Kind => KIND_OF[id] ?? (/^c\d/.test(id) ? 'blok' : 'overig');
 
 export interface OrderFilter { q?: string; kind?: Kind | ''; shop?: string; lesson?: string; max?: number; hideHave?: boolean; sort?: 'lijst' | 'prijs' | 'duur' | 'naam' }

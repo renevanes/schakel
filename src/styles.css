@@ -907,3 +907,9 @@ label.check input { width: 22px; height: 22px; accent-color: var(--ok); flex: no
 .tech-name { margin: -6px 0 0; font: 700 15px var(--mono); color: var(--muted); }
 .learn-line { margin: 0; padding: 10px 14px; background: var(--hl-soft); border-radius: 12px; }
 .level-pill { text-decoration: none; color: inherit; }
+
+/* Wat je voor een programmeerpad koopt */
+.path-parts li { display: flex; gap: 12px; justify-content: space-between; align-items: flex-start; padding: 8px 0; border-bottom: 1px solid var(--line); }
+.path-parts li > span:first-child { display: flex; flex-direction: column; min-width: 0; }
+.path-parts small { color: var(--muted); font-size: 13px; }
+.path-parts .price { display: flex; flex-direction: column; align-items: flex-end; white-space: nowrap; font-weight: 700; }
