@@ -37,7 +37,8 @@ import { GAMES, gameIcon } from './games';
 import { renderGame } from './games';
 import { renderExercises } from './exercises';
 import { leaveProefbord, onProefbord, renderProefbord, VARIANTS, type BoardSession } from './proefbord';
-import { boardExplorer, computerSim, renderAbout, renderHome, renderLearn, renderMore, renderNews, renderOrder, renderProgress } from './pages';
+import { pathOfLesson } from './paths';
+import { boardExplorer, computerSim, renderAbout, renderHome, renderLearn, renderPath, renderMore, renderNews, renderOrder, renderProgress } from './pages';
 import { digitSvg, metaBadges, ioFigure, loopFigure, partStrip, predictFigure, readAloud, screenHero, storyFigure } from './visuals';
 import { lessonGuide, $, C, LED_CSS, VERSION, install, uiIcon, lessonById, linkTerms, partRow, rich, save, store, view } from './shared';
 import { TERM_MODULE } from './content/term-links';
@@ -119,6 +120,8 @@ function renderLesson(id: number, work?: 'real' | 'digital'): void {
   const found = lessonById(id);
   if (!found) return renderLearn();
   const L: Lesson = found;
+  /* Onthoud wanneer je deze les opende: zo staat hij op Bezig en weet de padenkaart waar je bent. */
+  (store.started ??= {})[L.slug] = Date.now(); save();
   /* Een rondleiding laat onderdelen zien op het bord, zonder proberen en testen. */
   const tour = !!L.tour, built = L.steps.length > 0, last = L.steps.length - 1, next = C.lessons[C.lessons.indexOf(L) + 1];
   const theoryItems = lessonTheory(L);
@@ -172,7 +175,7 @@ function renderLesson(id: number, work?: 'real' | 'digital'): void {
   const setState = (to: State) => { leds = L.logic(to, leds, st); st = to; };
 
   view.innerHTML =
-    '<div class="lesbar"><a class="back" href="#leren">' + t('← Alle lessen') + '</a>' + ('speechSynthesis' in window ? '<button class="speak" type="button" data-speak aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9z" fill="currentColor"/><path d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"/></svg>' + t('Lees voor') + '</button>' : '') + '</div>' +
+    '<div class="lesbar"><a class="back" href="#pad-' + pathOfLesson(L).key + '">' + t('← Alle lessen') + '</a>' + ('speechSynthesis' in window ? '<button class="speak" type="button" data-speak aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9z" fill="currentColor"/><path d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"/></svg>' + t('Lees voor') + '</button>' : '') + '</div>' +
     lessonStrip(stops, 0, t('In deze les')) +
     '<div id="lesson-modes" class="stack"></div>' +
     (built ? '<div class="stage" id="stage" hidden><div class="views"><button type="button" data-view="top">' + icon('grid') + t('Van boven') + '</button><button type="button" data-view="all">' + icon('cube') + t('Hele bord') + '</button></div><span class="hint">' + t('Sleep om te draaien') + '</span></div>' : '') +
@@ -518,11 +521,11 @@ function route(): void {
   leaveProefbord();
   clearInterval(ticker); clearInterval(fastTicker); clearTimeout(tapTimer);
   view.onclick = null; view.onchange = null;
-  const h = (location.hash || '#start').slice(1), m = parseLessonHash(h), page = (h.startsWith('proefbord-') ? PAGES.proefbord : h.startsWith('theorie-') || h.startsWith('spel-') || h.startsWith('meer-oefenen-') ? PAGES.theorie : h.startsWith('werktafel-') ? PAGES.werktafel : h.startsWith('project-') ? PAGES.projecten : h.startsWith('bestellen-') ? PAGES.bestellen : PAGES[h]) ?? PAGES.start;
+  const h = (location.hash || '#start').slice(1), m = parseLessonHash(h), page = (h.startsWith('proefbord-') ? PAGES.proefbord : h.startsWith('theorie-') || h.startsWith('spel-') || h.startsWith('meer-oefenen-') ? PAGES.theorie : h.startsWith('werktafel-') ? PAGES.werktafel : h.startsWith('project-') ? PAGES.projecten : h.startsWith('pad-') ? PAGES.leren : h.startsWith('bestellen-') ? PAGES.bestellen : PAGES[h]) ?? PAGES.start;
   const chapter = /^hoofdstuk-(\d+)$/.exec(h);
   const practice = /^oefenen-(\d+)$/.exec(h);
   const board = /^proefbord-(les|bewerk)-(.+)$/.exec(h), boardLesson = board ? C.lessons.find((l) => l.slug === board[2]) : undefined;
-  if (boardLesson && onProefbord(boardLesson)) renderProefbord({ lesson: boardLesson, mode: board![1] === 'les' ? 'bouw' : 'bewerk' }); else if (/^proefbord-\d+$/.test(h)) renderProefbord(+h.slice(10)); else if (h.startsWith('meer-oefenen-')) renderExercises(h.slice(13)); else if (h.startsWith('theorie-')) renderModule(h.slice(8)); else if (h.startsWith('spel-')) renderGame(h.slice(5)); else if (practice) renderPractice(lessonById(+practice[1])); else if (chapter) renderLearn(+chapter[1]); else if (m) renderLesson(m.id, m.work); else page.render();
+  if (boardLesson && onProefbord(boardLesson)) renderProefbord({ lesson: boardLesson, mode: board![1] === 'les' ? 'bouw' : 'bewerk' }); else if (/^proefbord-\d+$/.test(h)) renderProefbord(+h.slice(10)); else if (h.startsWith('meer-oefenen-')) renderExercises(h.slice(13)); else if (h.startsWith('theorie-')) renderModule(h.slice(8)); else if (h.startsWith('spel-')) renderGame(h.slice(5)); else if (practice) renderPractice(lessonById(+practice[1])); else if (chapter) renderPath('computer', +chapter[1]); else if (h.startsWith('pad-')) renderPath(h.slice(4)); else if (m) renderLesson(m.id, m.work); else page.render();
   if (!m && page.sub) view.insertAdjacentHTML('afterbegin', '<a class="back" href="#meer">' + t('← Meer') + '</a>');
   const tab = m || chapter || practice ? 'leren' : page.tab;
   document.querySelectorAll<HTMLElement>('.tabs a').forEach((a) => { if (a.dataset.tab === tab) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); });

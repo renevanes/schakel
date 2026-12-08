@@ -855,3 +855,38 @@ label.check input { width: 22px; height: 22px; accent-color: var(--ok); flex: no
   #oprint table { width: 100%; border-collapse: collapse; margin-bottom: 12px; }
   #oprint td { border-bottom: 1px solid #ccc; padding: 4px 6px; }
 }
+
+/* ---------- Paden: elk pad een eigen kleur, een ring voor de voortgang en een status per les ---------- */
+:root { --pad-computer: var(--brand); --pad-programmeren: #7a3fb8; --pad-robots: #c4501b; --pad-sensoren: #2f8a3c; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --pad-programmeren: #c39bf0; --pad-robots: #ff9a6b; --pad-sensoren: #7fd88c; } }
+:root[data-theme="dark"] { --pad-programmeren: #c39bf0; --pad-robots: #ff9a6b; --pad-sensoren: #7fd88c; }
+.pad-computer { --pad: var(--pad-computer); } .pad-programmeren { --pad: var(--pad-programmeren); }
+.pad-robots { --pad: var(--pad-robots); } .pad-sensoren { --pad: var(--pad-sensoren); }
+.kicker { margin: 0; font: 700 13px var(--body); letter-spacing: .06em; text-transform: uppercase; color: var(--pad, var(--brand)); }
+.ring { width: 56px; height: 56px; flex: none; }
+.ring circle { fill: none; stroke-width: 6; }
+.ring .ring-bg { stroke: var(--line); }
+.ring .ring-fg { stroke: var(--pad, var(--brand)); stroke-linecap: round; transition: stroke-dasharray .6s ease; }
+.ring text { font: 800 13px var(--display); fill: var(--ink); }
+.path-head { display: flex; gap: 14px; align-items: center; }
+.path-head b { font: 700 20px var(--display); display: block; }
+.path-head small { display: block; color: var(--muted); font-size: 14px; }
+.path-now { border-left: 6px solid var(--pad); }
+.paths { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); }
+.paths a { display: flex; gap: 12px; align-items: center; background: var(--surface); border: 1px solid var(--line); border-top: 5px solid var(--pad); border-radius: 14px; padding: 14px; text-decoration: none; color: inherit; min-height: 96px; }
+.paths a > span { flex: 1; display: flex; flex-direction: column; gap: 4px; align-items: flex-start; }
+.paths b { font: 700 18px var(--display); }
+.paths small { color: var(--muted); font-size: 14px; }
+.paths .icon { stroke: var(--pad); }
+.paths .soon { border-style: dashed; border-top-style: solid; }
+.path-count { font-weight: 700; }
+.path-hero { align-items: flex-start; }
+.path-hero .icon { width: 64px; height: 64px; stroke: var(--pad); }
+.path-hero h1 { margin: 0; }
+.st { display: inline-flex; align-items: center; gap: 4px; margin-top: 4px; padding: 2px 8px 2px 6px; border-radius: 999px; font-size: 13px; font-weight: 700; background: var(--bg); border: 1px solid var(--line); color: var(--ink); width: fit-content; }
+.st svg { width: 15px; height: 15px; }
+.st-bezig { background: var(--hl-soft); border-color: var(--hl); }
+.st-klaar { color: var(--ok); border-color: var(--ok); }
+.st-gebouwd { background: var(--ok); border-color: var(--ok); color: #fff; }
+.path .st { display: flex; }
+@media (prefers-reduced-motion: reduce) { .ring .ring-fg { transition: none; } }
