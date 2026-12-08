@@ -111,7 +111,11 @@ export const niveausNl: LevelTexts = {
   'keer-met-de-tikker': {
     bouwer: { learn: 'Vermenigvuldigen is herhaald optellen: een teller telt af, en een flipflop zegt wanneer de machine klaar is.', snap: 'Bij = laadt de teller het aantal keer en wordt de accumulator 0. Bij elke tik telt de rekeneenheid B op en telt de teller één af. Bij 0 zet de BEZIG-flipflop de machine stil. Zo werkt een processor zonder vermenigvuldiger ook.' },
     maker: { learn: 'Vermenigvuldigen via herhaald optellen met een 74HC193 down-counter en een besturings-flipflop.', snap: 'Het aantal klokcycli is gelijk aan de vermenigvuldiger, dus O(n). Echte processors gebruiken shift-and-add (O(bits)) of een hardware-vermenigvuldiger. Het principe van datapad plus besturing is hetzelfde.' },
+  },  'delen-met-rest': {
+    bouwer: { learn: 'Delen is herhaald aftrekken: de teller telt op hoe vaak B in het geheugen past, en de overdracht van de opteller zegt wanneer het niet meer past.', snap: 'Bij elke tik trekt de rekeneenheid B af en telt de teller één op. Zodra de opteller zou moeten lenen, wordt de overdracht 0 en zet de BEZIG-flipflop de machine stil. De teller is het quotiënt, de accumulator de rest.' },
+    maker: { learn: 'Integer-deling met rest via herhaald aftrekken, met de carry-out van de ALU als vergelijker.', snap: 'Bij A − B via tweecomplement is C4 = 1 precies als A ≥ B (geen borrow). Dat is de stopconditie. Het aantal cycli is het quotiënt, dus O(n); echte processors gebruiken restoring of non-restoring division in O(bits) stappen.' },
   },
+
   'de-omkeerder': {
     bouwer: { learn: 'Met één transistor maak je een NOT-poort: de uitgang is altijd het omgekeerde van de ingang.', snap: 'Druk je, dan geleidt de transistor en neemt de stroom de kortere weg langs de LED. Laat je los, dan gaat de stroom door de LED. 1 wordt 0 en 0 wordt 1.' },
     maker: { learn: 'Een RTL-inverter met één NPN-transistor die de LED overbrugt.', snap: 'In verzadiging valt over de transistor maar zo’n 0,2 V, ver onder de drempel van de LED, dus die gaat uit. De weerstand naar plus voorkomt dat de transistor de voeding kortsluit.' },

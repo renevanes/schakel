@@ -105,7 +105,11 @@ export const niveausEn: LevelTexts = {
   'keer-met-de-tikker': {
     bouwer: { learn: 'Multiplying is repeated adding: a counter counts down, and a flip-flop says when the machine is done.', snap: 'On = the counter loads the number of times and the accumulator becomes 0. Each tick the arithmetic unit adds B and the counter counts one down. At 0 the BUSY flip-flop stops the machine. A processor without a multiplier works like this too.' },
     maker: { learn: 'Multiplication by repeated addition with a 74HC193 down-counter and a control flip-flop.', snap: 'The number of clock cycles equals the multiplier, so O(n). Real processors use shift-and-add (O(bits)) or a hardware multiplier. The principle of datapath plus control is the same.' },
+  },  'delen-met-rest': {
+    bouwer: { learn: 'Dividing is repeated subtracting: the counter counts how often B fits in the memory, and the carry of the adder says when it no longer fits.', snap: 'Each tick the arithmetic unit subtracts B and the counter counts one up. As soon as the adder would have to borrow, the carry becomes 0 and the BUSY flip-flop stops the machine. The counter is the quotient, the accumulator the remainder.' },
+    maker: { learn: 'Integer division with remainder by repeated subtraction, using the ALU carry-out as a comparator.', snap: 'For A − B in two’s complement, C4 = 1 exactly when A ≥ B (no borrow). That is the stop condition. The number of cycles is the quotient, so O(n); real processors use restoring or non-restoring division in O(bits) steps.' },
   },
+
   'de-omkeerder': {
     bouwer: { learn: 'With one transistor you make a NOT gate: the output is always the opposite of the input.', snap: 'Press, and the transistor conducts and the current takes the short way past the LED. Release, and the current flows through the LED. 1 becomes 0 and 0 becomes 1.' },
     maker: { learn: 'An RTL inverter with a single NPN transistor bypassing the LED.', snap: 'In saturation only about 0.2 V drops across the transistor, far below the LED’s threshold, so it goes off. The resistor to plus keeps the transistor from shorting the supply.' },
