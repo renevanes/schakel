@@ -1,5 +1,16 @@
 [
   {
+    "version": "0.57",
+    "date": "2026-12-08",
+    "changes": [
+      "Lessen is nu een kaart met leerpaden: Computer bouwen, en de nieuwe paden Programmeren, Robots en Sensoren en slim huis die eraan komen.",
+      "Bovenaan Lessen staat het pad waar je nu mee bezig bent, met een ring die laat zien hoe ver je bent en een knop naar je volgende les.",
+      "Elke les heeft een status: bezig, klaar of echt gebouwd.",
+      "Bij een pad dat eraan komt zie je wat je gaat bouwen, wat je nodig hebt en welke lessen je alvast kunt doen.",
+      "Mijn voortgang laat per pad zien hoe ver je bent."
+    ]
+  },
+  {
     "version": "0.56",
     "date": "2026-12-08",
     "changes": [
