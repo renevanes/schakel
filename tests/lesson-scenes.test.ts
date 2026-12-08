@@ -1,8 +1,8 @@
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 import { samTip } from '../src/sam';
 import { nl } from '../src/content/nl';
 import { en } from '../src/content/en';
-import { lessonScene, SAM_WALK_MS, samWalkElapsed, sceneKeys, sceneReading } from '../src/lesson-scenes';
+import { lessonScene, SAM_WALK_MS, samStairAction, samWalkElapsed, sceneKeys, sceneReading } from '../src/lesson-scenes';
 import { stepPicture } from '../src/course-pictures';
 import { course } from '../src/content/course';
 import { t } from '../src/i18n';
@@ -17,7 +17,7 @@ describe('visuele lessen',()=>{
       expect(lessonScene(l,{},l.logic({}, {}, {}))).toContain('<svg');
     }
   });
-  it('laat de traplamp door beide schakelaars veranderen zonder dat wandelen de lamp bedient',()=>{
+  it('toont beide schakelaarstanden en volgt de werkelijke lampuitgang tijdens het lopen',()=>{
     const l=get('de-traplamp');
     for (const A of [false,true]) for(const B of [false,true]){
       const out=l.logic({A,B});
@@ -57,4 +57,37 @@ describe('Sam op de trap en in de leshulp',()=>{
     expect(lessonScene(l,{A:true},{D1:1},'up',ms)).toContain('--sam-delay:-380ms');
     expect(lessonScene(l,{},{} ,'down',ms)).toContain('data-sam-walker-art transform="scale(-1 1)"');
   });
+});
+
+it('laat Sam pas bij zijn handbeweging schakelen en niet tweemaal bij snel tikken', () => {
+  vi.useFakeTimers();
+  vi.stubGlobal('document', { activeElement: null });
+  const switchButton = { getClientRects: () => [1] };
+  const host = { isConnected: true, querySelector: () => switchButton } as unknown as HTMLElement;
+  const flip = vi.fn<(key: 'A' | 'B') => void>();
+  const draw = vi.fn();
+  const sam = samStairAction(host, draw, flip);
+  try {
+    sam.start();
+    sam.start();
+    vi.advanceTimersByTime(SAM_WALK_MS);
+    expect(sam.gesture).toBe('reach');
+    expect(flip).not.toHaveBeenCalled();
+    vi.advanceTimersByTime(330);
+    expect(sam.gesture).toBe('clicked');
+    expect(flip.mock.calls).toEqual([['B']]);
+    vi.advanceTimersByTime(360);
+    expect(sam.arrived).toBe(true);
+    sam.start();
+    vi.runAllTimers();
+    expect(flip.mock.calls).toEqual([['B'], ['A']]);
+    sam.start();
+    sam.cancel();
+    vi.runAllTimers();
+    expect(sam.floor).toBe('down');
+    expect(flip).toHaveBeenCalledTimes(2);
+  } finally {
+    vi.unstubAllGlobals();
+    vi.useRealTimers();
+  }
 });
