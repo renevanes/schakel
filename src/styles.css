@@ -890,3 +890,20 @@ label.check input { width: 22px; height: 22px; accent-color: var(--ok); flex: no
 .st-gebouwd { background: var(--ok); border-color: var(--ok); color: #fff; }
 .path .st { display: flex; }
 @media (prefers-reduced-motion: reduce) { .ring .ring-fg { transition: none; } }
+
+/* ---------- Niveaus per leeftijd ---------- */
+.level-row { display: flex; gap: 10px; align-items: center; background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 10px 14px; text-decoration: none; color: inherit; min-height: 48px; }
+.level-row > span:first-of-type { flex: 1; }
+.level-row svg { width: 22px; height: 22px; color: var(--brand); }
+.level-change { color: var(--brand); font-weight: 700; text-decoration: underline; }
+.levels { display: grid; gap: 10px; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); }
+.level-card { display: flex; gap: 12px; align-items: flex-start; text-align: start; font: inherit; color: var(--ink); background: var(--surface); border: 2px solid var(--line); border-radius: 14px; padding: 14px; cursor: pointer; min-height: 64px; }
+.level-card svg { width: 28px; height: 28px; flex: none; color: var(--brand); }
+.level-card b { display: block; font: 700 19px var(--display); }
+.level-card small { display: block; color: var(--muted); font-size: 14px; }
+.level-card .age { color: var(--ink); font-weight: 700; }
+.level-card[aria-checked="true"] { border-color: var(--brand); background: var(--hl-soft); }
+.level-sample { margin: 0; padding: 10px 14px; border-left: 4px solid var(--brand); background: var(--bg); border-radius: 8px; }
+.tech-name { margin: -6px 0 0; font: 700 15px var(--mono); color: var(--muted); }
+.learn-line { margin: 0; padding: 10px 14px; background: var(--hl-soft); border-radius: 12px; }
+.level-pill { text-decoration: none; color: inherit; }
