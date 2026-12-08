@@ -11,7 +11,7 @@ export const lessons2: Record<string, LessonText> = {
   'de-traplamp': {
     title: 'The staircase light', tech: 'The XOR gate',
     goal: 'Make a lamp you can switch on and off both upstairs and downstairs.',
-    tryText: 'Switch the lamp on downstairs. Walk up the stairs in your mind and switch it off again upstairs.',
+    tryText: 'Tap Downstairs switch. Sam turns on the light. Then tap Upstairs switch. What happens when Sam flips that switch?',
     snap: 'The gatekeeper in this block says yes when the two switches are in different positions. Flip one of them and the answer always changes. That is how the lamp works on every staircase with two switches.',
     challenge: 'Think of a staircase with three switches. Which position of the three turns the lamp on?',
     coach: 'Walk together to a real staircase or hallway with two switches and try all four positions. Only then start building.',
@@ -141,7 +141,7 @@ export const lessons2: Record<string, LessonText> = {
   'het-lampje-dat-onthoudt': {
     title: 'The light that remembers', tech: 'The latch',
     goal: 'Make a light that stays on after you let go of the button.',
-    tryText: 'Press ON briefly and let go. The light remembers what you did, until you press OFF.',
+    tryText: 'Tap ON, then tap it again to release the button. The printer light stays on. Then tap OFF: only that button clears what the light remembered.',
     snap: 'Two gatekeepers listen to each other and hold each other in place. ON puts them one way, OFF the other. Let go and they stay put. This is the smallest memory there is.',
     challenge: 'Press ON, let go and count to ten. Can someone else tell from the light which button you pressed last?',
     coach: 'Compare it with a light switch on the wall: that one stays put too. The difference from the signal lamp in chapter 1 is exactly the point.',
@@ -180,7 +180,7 @@ export const lessons2: Record<string, LessonText> = {
   'de-tikker': {
     title: 'The ticker', tech: 'The clock with an NE555',
     goal: 'Make a light that keeps blinking by itself, without anyone pressing.',
-    tryText: 'Watch the light. Nobody touches anything and still it goes on and off, for the same length of time each.',
+    tryText: 'Watch the bike light. The bike is standing still, but the light keeps blinking. The ticker sets the rhythm.',
     snap: 'The bucket slowly fills up with current. When it is full, the light goes off and the bucket drains. When it is empty, it starts again. That is how the block makes a tick.',
     challenge: 'Swap the 10k brake for the 1k one and see what happens to the pace. Then put it back.',
     coach: 'The picture of a bucket under a dripping tap works well. Have your child predict what a bigger bucket or a tighter tap does.',

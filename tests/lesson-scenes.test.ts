@@ -25,6 +25,8 @@ describe('visuele lessen',()=>{
       const walk=lessonScene(l,{A,B},out,'up',0);
       expect(walk).toContain('scene-walker up walking');
       expect(walk).toContain('stair-wall-glow');
+      expect(walk.match(/<button /g)).toHaveLength(2);
+      expect(walk.match(/aria-disabled="true"/g)).toHaveLength(2);
       expect(walk).toContain('data-in="A"><span>'+t('Schakelaar beneden')+'</span><b class="stair-state">'+(A?t('1 = aan'):t('0 = uit')));
       expect(lessonScene(l,{A,B},out,'up',false,false)).not.toContain('data-in=');
     }
@@ -68,8 +70,8 @@ it('laat Sam pas bij zijn handbeweging schakelen en niet tweemaal bij snel tikke
   const draw = vi.fn();
   const sam = samStairAction(host, draw, flip);
   try {
-    sam.start();
-    sam.start();
+    sam.start('B');
+    sam.start('A');
     vi.advanceTimersByTime(SAM_WALK_MS);
     expect(sam.gesture).toBe('reach');
     expect(flip).not.toHaveBeenCalled();
@@ -78,14 +80,19 @@ it('laat Sam pas bij zijn handbeweging schakelen en niet tweemaal bij snel tikke
     expect(flip.mock.calls).toEqual([['B']]);
     vi.advanceTimersByTime(360);
     expect(sam.arrived).toBe(true);
-    sam.start();
+    sam.start('B');
+    expect(sam.walk).toBe(false);
+    expect(sam.gesture).toBe('reach');
     vi.runAllTimers();
-    expect(flip.mock.calls).toEqual([['B'], ['A']]);
-    sam.start();
+    expect(flip.mock.calls).toEqual([['B'], ['B']]);
+    sam.start('A');
+    vi.runAllTimers();
+    expect(flip.mock.calls).toEqual([['B'], ['B'], ['A']]);
+    sam.start('B');
     sam.cancel();
     vi.runAllTimers();
     expect(sam.floor).toBe('down');
-    expect(flip).toHaveBeenCalledTimes(2);
+    expect(flip).toHaveBeenCalledTimes(3);
   } finally {
     vi.unstubAllGlobals();
     vi.useRealTimers();

@@ -1,5 +1,6 @@
 import { describe, expect, it, vi } from 'vitest';
 import { nl } from '../src/content/nl';
+import { en } from '../src/content/en';
 import { type State, type Leds } from '../src/core';
 import { highlightMotion, motionSnapshot } from '../src/learning-motion';
 import { lessonScene, sceneKind, sceneReading } from '../src/lesson-scenes';
@@ -50,4 +51,16 @@ describe('bewegende lesvoorbeelden', () => {
     highlightMotion(root(current),motionSnapshot(root(old)));
     expect(current.map(el => el.setAttribute.mock.calls.length)).toEqual([1,0,0]);
   });
+});
+
+it('gebruikt bij de straatlamp ook in de bediening, voorspelling en uitslag de situatie buiten', () => {
+  const nlLesson = lesson('het-nachtlampje');
+  expect(nlLesson.inputs.find(i => i.id === 'N')?.label).toBe('Buiten is het');
+  expect(nlLesson.tryText).toMatch(/zon.+straatlamp.+prikbord.+sensor/);
+  expect(nlLesson.predict.q).toMatch(/zon.+sensor.+straatlamp/);
+  expect(nlLesson.say({N:true}, {D1:1})).toMatch(/donker buiten.+straatlamp.+aan/);
+  const english = en.lessons.find(l => l.slug === nlLesson.slug)!;
+  expect(english.inputs.find(i => i.id === 'N')?.label).toBe('Outside it is');
+  expect(english.tryText).toMatch(/sun.+street lamp.+breadboard.+sensor/);
+  expect(nlLesson.steps.at(-1)?.text).toContain('je hand boven de sensor');
 });

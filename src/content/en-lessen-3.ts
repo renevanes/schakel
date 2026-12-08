@@ -113,7 +113,7 @@ export const lessons3: Record<string, LessonText> = {
   'de-omkeerder': {
     title: 'The inverter', tech: 'The NOT gate',
     goal: 'Build a light that goes out when you press, and comes on when you let go.',
-    tryText: 'The light is already on. Press the button and see what happens. The light does exactly the opposite of the button.',
+    tryText: 'Tap Button to close the fridge door. The closed door presses the button and the light goes out. Tap again: the door opens and the light comes on.',
     snap: 'When the valve is closed, the current goes through the light. Press, and the valve opens: the current takes the easy path, past the light. So 1 becomes 0 and 0 becomes 1.',
     challenge: 'Can you make an ordinary switch again with two inverters in a row?',
     coach: 'Ask: what is the opposite of on? And of pressed? Let your child put the rule into words before you start building.',

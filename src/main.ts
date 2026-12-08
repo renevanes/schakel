@@ -136,7 +136,6 @@ function renderLesson(id: number, returnTo?: string, work?: 'real' | 'digital'):
       reducedMotion() ? t('Volgende voorbeeldstap') : t('Stop het voorbeeld')) + '</button>' +
     (exampleIndex >= 0 ? '<span role="status" class="note">'+t('Stap ')+(exampleIndex+1)+t(' van ')+example.length+'</span>' : '') + '</div>' : '';
 
-  const sceneText = scene === 'stairs' ? t('Zet de lamp beneden aan. Laat Sam naar boven lopen en kijk wat er gebeurt als hij daar de schakelaar omzet.') : L.tryText;
   const scenePanel = (out: Leds) => lessonScene(L,st,out,sam.floor,sam.walk,true,sam.gesture,sam.arrived);
   const sceneControls = (out: Leds) => scene === 'stairs' ?
     scenePanel(out) :
@@ -189,7 +188,7 @@ function renderLesson(id: number, returnTo?: string, work?: 'real' | 'digital'):
             '</p>' + (L.play === 'computer' && real ? '<a class="btn" href="#les-' + real.id + '?werk=real">' + real.title + '</a>' : '') + nav(t('Verder'));
         }
         return '<h2>' + t('Probeer het eerst') + '</h2>' + (scene ?
-          sceneControls(out) + exampleControls() + '<p>' + rich(sceneText) + '</p><button class="link scene-board-link" type="button" aria-expanded="' + sceneBoard +
+          sceneControls(out) + exampleControls() + '<p>' + rich(L.tryText) + '</p><button class="link scene-board-link" type="button" aria-expanded="' + sceneBoard +
           '" aria-controls="stage" data-scene-board>' + (sceneBoard ? t('Verberg het prikbord') : t('Bekijk ook het prikbord')) + '</button>' :
           '<p>' + rich(L.tryText) + '</p>' + (L.play === 'bits' ? '<div class="card stack" id="bits"></div>' : L.play === 'board' ? '<div class="card stack" id="board"></div>' : L.play === 'computer' ? '<div class="card stack" id="computer"></div>' : '<div class="card stack">' + controls(L, st, out) + '</div>')) + nav(t('Verder'));
       case 'voorspel': {
@@ -323,8 +322,8 @@ function renderLesson(id: number, returnTo?: string, work?: 'real' | 'digital'):
       if (exampleIndex >= 0 && !reducedMotion()) { clearExample(); render('[data-scene-play]'); }
       else showExample();
     }
-    else if ('sceneWalk' in d) {
-      sam.start();
+    else if ('stairSwitch' in d && (d.in === 'A' || d.in === 'B')) {
+      sam.start(d.in);
     }
     else if ('sceneBoard' in d) {
       sceneBoard = !sceneBoard; render();
