@@ -49,4 +49,11 @@ describe('de catalogus', () => {
     expect(dateText('2026-12-06', 'en')).toBe('December 6, 2026');
     expect(dateText('2026-12-06', 'nl', true)).toMatch(/^6 dec/);
   });
+  it('geeft verzendkosten met een bron en een datum', () => {
+    for (const [naam, w] of Object.entries(catalogus.winkels)) if (w.verzending) {
+      expect(w.verzending.kosten, naam).toBeGreaterThanOrEqual(0);
+      expect(w.verzending.nagekeken, naam).toMatch(/^\d{4}-\d{2}-\d{2}$/);
+      expect(() => new URL(w.verzending!.bron), naam).not.toThrow();
+    }
+  });
 });

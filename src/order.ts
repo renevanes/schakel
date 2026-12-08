@@ -122,3 +122,46 @@ export function filterPlan(content: Content, lines: PlanLine[], f: OrderFilter, 
   else if (f.sort === 'naam') out.sort((a, b) => content.parts[a.id].name.localeCompare(content.parts[b.id].name));
   return out;
 }
+
+/* ================= Aanpassen, verzenden, delen en waarschuwen ================= */
+
+/** Telt eigen aanpassingen op bij de lijst uit de lessen: reserve erbij, minder, of een los onderdeel dat geen les nodig heeft. */
+export function applyExtra(lines: OrderLine[], extra: Record<string, number> = {}): OrderLine[] {
+  const out = lines.map((l) => ({ ...l, n: l.n + (extra[l.id] ?? 0) }));
+  for (const [id, n] of Object.entries(extra)) if (!lines.some((l) => l.id === id)) out.push({ id, n });
+  return out.filter((l) => l.n > 0);
+}
+
+/** De verzendkosten bij een winkel voor dit bedrag: 0 boven de grens voor gratis verzenden, null als Schakel het niet weet. */
+export function shippingCost(ship: { kosten: number; gratisVanaf?: number } | undefined, sum: number): number | null {
+  if (!ship) return null;
+  return ship.gratisVanaf !== undefined && sum >= ship.gratisVanaf ? 0 : ship.kosten;
+}
+
+/** De sleutel waaronder de prijs bewaard wordt die je zag: per onderdeel en winkel. */
+export const seenKey = (l: PlanLine): string => l.id + '@' + (l.pick.shop ?? '');
+/** Onderdelen waarvan de prijs anders is dan toen je ze op je lijst zette, met de oude prijs. */
+export function priceChanges(lines: PlanLine[], seen: Record<string, number> = {}): Record<string, number> {
+  const out: Record<string, number> = {};
+  for (const l of lines) { const old = seen[seenKey(l)]; if (old !== undefined && l.pick.price !== null && Math.abs(old - l.pick.price) > 0.004) out[l.id] = old; }
+  return out;
+}
+
+/** Wat er in een gedeelde bestellijst staat. */
+export interface SharedList { order: string[]; extra?: Record<string, number>; kit?: boolean; mode?: ShopMode }
+const b64 = (s: string) => btoa(unescape(encodeURIComponent(s))).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+const unb64 = (s: string) => decodeURIComponent(escape(atob(s.replace(/-/g, '+').replace(/_/g, '/'))));
+export function shareCode(list: SharedList): string {
+  return b64(JSON.stringify({ o: list.order, ...(list.extra && Object.keys(list.extra).length ? { e: list.extra } : {}), ...(list.kit ? { k: 1 } : {}), ...(list.mode && list.mode !== 'advies' ? { m: list.mode } : {}) }));
+}
+/** Leest een gedeelde lijst. Onbekende lessen en onderdelen vallen weg; een kapotte code geeft null. */
+export function readShareCode(code: string, content: Content): SharedList | null {
+  try {
+    const raw = JSON.parse(unb64(code)) as { o?: unknown; e?: unknown; k?: unknown; m?: unknown };
+    if (!Array.isArray(raw.o)) return null;
+    const order = raw.o.filter((s): s is string => typeof s === 'string' && content.lessons.some((l) => l.slug === s));
+    const extra = Object.fromEntries(Object.entries(typeof raw.e === 'object' && raw.e ? raw.e : {}).filter(([id, n]) => content.parts[id] && Number.isInteger(n) && Math.abs(n as number) < 1000)) as Record<string, number>;
+    const mode = (['advies', 'goedkoop', 'weinig'] as const).find((m) => m === raw.m);
+    return { order, ...(Object.keys(extra).length ? { extra } : {}), ...(raw.k ? { kit: true } : {}), ...(mode ? { mode } : {}) };
+  } catch { return null; }
+}

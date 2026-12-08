@@ -8,8 +8,8 @@ import { thumb } from './art';
 import { badgeLegend, lessonThumb, metaBadges } from './visuals';
 import { realWorldIcon } from './real-world';
 import { kits } from './kits';
-import { dateText } from './content/catalogus';
-import { cartLink, choicesOf, filterPlan, groupPlan, orderList, partKind, planOrder, quickOrder, type Kind, type OrderFilter, type PlanLine, type ShopMode } from './order';
+import { dateText, shops } from './content/catalogus';
+import { applyExtra, priceChanges, readShareCode, seenKey, shareCode, shippingCost, cartLink, choicesOf, filterPlan, groupPlan, orderList, partKind, planOrder, quickOrder, type Kind, type OrderFilter, type PlanLine, type ShopMode } from './order';
 import { lessonGuide, $, C, LOG, VERSION, doneCount, euro, exportCode, icon, importCode, uiIcon, install, nextLesson, save, store, view, type Store } from './shared';
 import { lang, setLang, t } from './i18n';
 
@@ -109,6 +109,8 @@ export function renderProgress(): void {
 }
 
 /* ================= Bestellen ================= */
+/** Printen werkt niet in de WebView van de Android-app; daar laten we de knop weg. */
+const HAS_PRINT = typeof window.print === 'function' && !(window as unknown as { SchakelApp?: unknown }).SchakelApp;
 const esc = (s: string): string => s.replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;');
 const kindName = (k: Kind): string => ({
   basis: t('Prikbord, draad en voeding'), licht: t('Lampjes en schermpjes (LED)'), rem: t('Stroomremmen en sensoren (weerstand)'),
@@ -119,15 +121,23 @@ export function renderOrder(): void {
   const chapters = C.chapters.filter((c) => chapterLessons(c.id).some((l) => l.parts.length));
   /* Een nieuwe bezoeker krijgt hoofdstuk 1 als voorbeeld. Wie zelf iets kiest of alles wist, houdt zijn eigen keuze, ook als die leeg is. */
   if (!store.order.length && !store.orderTouched) store.order = chapterLessons(chapters[0].id).filter((l) => l.parts.length).map((l) => l.slug);
-  let undo: Pick<Store, 'order' | 'have' | 'kit' | 'shopMode'> | null = null;
+  type Saved = Pick<Store, 'order' | 'have' | 'kit' | 'shopMode' | 'extra' | 'orders' | 'seen'>;
+  let undo: Saved | null = null;
+  const snapshot = (): Saved => JSON.parse(JSON.stringify({ order: store.order, have: store.have, kit: store.kit, shopMode: store.shopMode, extra: store.extra, orders: store.orders, seen: store.seen })) as Saved;
+  const restore = (s: Saved): void => { for (const k of ['kit', 'shopMode', 'extra', 'orders', 'seen'] as const) delete store[k]; Object.assign(store, s); };
+  /* Een gedeelde bestellijst komt binnen als #bestellen-lijst-<code>. Je kiest zelf of je hem overneemt. */
+  const shared = location.hash.startsWith('#bestellen-lijst-') ? readShareCode(location.hash.slice('#bestellen-lijst-'.length), C) : null;
+  let incoming = shared;
+  const today = (): string => new Date().toISOString().slice(0, 10);
   const noShop = t('Nog geen winkel');
   const f: OrderFilter = {};
   type Tab = 'lessen' | 'lijst' | 'winkels';
   let tab: Tab = 'lijst', drawer = false;
   const shoppingLines = () => {
     const lines = orderList(C, store.order);
-    return store.kit && lines.some(l => l.id === 'pwr') ? lines.filter(l => l.id !== 'bb' && l.id !== 'wire') : lines;
+    return applyExtra(store.kit && lines.some(l => l.id === 'pwr') ? lines.filter(l => l.id !== 'bb' && l.id !== 'wire') : lines, store.extra);
   };
+  const baseN = (id: string): number => (store.kit && (id === 'bb' || id === 'wire') && orderList(C, store.order).some((l) => l.id === 'pwr') ? 0 : orderList(C, store.order).find((l) => l.id === id)?.n ?? 0);
   const plan = () => planOrder(C, shoppingLines(), store.shopMode ?? 'advies');
   const groups = () => groupPlan(plan().filter((l) => !store.have[l.id]), noShop);
   const lineText = (l: PlanLine) => '- ' + l.n + ' × ' + C.parts[l.id].name + (l.pick.url ? ': ' + l.pick.url : '');
@@ -150,38 +160,54 @@ export function renderOrder(): void {
       '<button class="btn" type="button" id="oclear">' + t('Wis filters') + '</button></div>';
   };
   const list = (all: PlanLine[]): string => {
-    const lines = filterPlan(C, all, f, store.have, noShop);
+    const lines = filterPlan(C, all, f, store.have, noShop), changed = priceChanges(all, store.seen);
+    const missing = Object.keys(C.parts).filter((id) => !all.some((l) => l.id === id)).sort((a, b) => C.parts[a].name.localeCompare(C.parts[b].name));
     return (lines.length < all.length ? '<p class="note">' + lines.length + t(' van de ') + all.length + t(' onderdelen te zien.') + '</p>' : '') +
       (lines.length ? '<ul class="card need orows">' + lines.map((l) => {
         const p = C.parts[l.id], other = choicesOf(C, l.id).filter((c) => c.shop && c.url && c.shop !== l.pick.shop);
-        return '<li><label><input type="checkbox" id="have-' + l.id + '" data-have="' + l.id + '" aria-label="' + esc(t('Heb ik al')) + '"' + (store.have[l.id] ? ' checked' : '') + '>' + thumb(l.id) + '<span><b>' + (l.n > 1 ? l.n + ' × ' : '') + p.name + '</b><small>' + p.spec + (l.pick.shop ? ' · ' + (l.pick.url ? '<a href="' + l.pick.url + '" target="_blank" rel="noopener">' + l.pick.shop + ' ↗</a>' : l.pick.shop) : '') + (l.pick.checked && l.pick.price !== null ? ' · ' + t('prijs van ') + dateText(l.pick.checked, lang, true) : '') + (l.pick.soldOut ? ' · <b>' + t('niet op voorraad') + '</b>' : '') + ' · </small><details class="what"><summary>' + t('meer') + '</summary><small>' + p.what + (p.note ? ' ' + p.note : '') + '</small>' +
+        return '<li><label><input type="checkbox" id="have-' + l.id + '" data-have="' + l.id + '" aria-label="' + esc(t('Heb ik al')) + '"' + (store.have[l.id] ? ' checked' : '') + '>' + thumb(l.id) + '<span><b>' + p.name + '</b><small>' + p.spec + (l.pick.shop ? ' · ' + (l.pick.url ? '<a href="' + l.pick.url + '" target="_blank" rel="noopener">' + l.pick.shop + ' ↗</a>' : l.pick.shop) : '') + (l.pick.checked && l.pick.price !== null ? ' · ' + t('prijs van ') + dateText(l.pick.checked, lang, true) : '') + (l.pick.soldOut ? ' · <b class="owarn">' + t('niet op voorraad') + '</b>' : '') + (changed[l.id] !== undefined ? ' · <b class="owarn">' + t('was ') + euro(changed[l.id] * l.n) + '</b>' : '') + ((store.extra?.[l.id] ?? 0) > 0 ? ' · ' + (baseN(l.id) ? '+' + store.extra![l.id] + t(' extra') : t('los toegevoegd')) : (store.extra?.[l.id] ?? 0) < 0 ? ' · ' + store.extra![l.id] + t(' minder') : '') + ' · </small><details class="what"><summary>' + t('meer') + '</summary><small>' + p.what + (p.note ? ' ' + p.note : '') + '</small>' +
           (p.mpn ? '<small>' + t('Typenummer: ') + (p.maker ? p.maker + ' ' : '') + p.mpn + '</small>' : '') +
           (other.length ? '<small class="also">' + t('Ook te koop bij: ') + other.map((o) => '<a href="' + o.url + '" target="_blank" rel="noopener">' + o.shop + (o.price === null ? '' : ' ' + euro(o.price * l.n)) + '</a>').join(', ') + '</small>' : '') + '</details></span></label>' +
-          '<span class="price">' + (l.pick.price === null ? t('zie winkel') : euro(l.pick.price * l.n)) + '</span></li>';
-      }).join('') + '</ul>' : '<p class="note">' + t('Niets gevonden met deze filters.') + '</p>');
+          '<span class="oright"><span class="price">' + (l.pick.price === null ? t('zie winkel') : euro(l.pick.price * l.n)) + '</span><span class="ostep"><button type="button" data-step="-1" data-id="' + l.id + '" aria-label="' + esc(t('Eén minder')) + '">−</button><b>' + l.n + '</b><button type="button" data-step="1" data-id="' + l.id + '" aria-label="' + esc(t('Eén extra')) + '">+</button></span></span></li>';
+      }).join('') + '</ul>' : '<p class="note">' + t('Niets gevonden met deze filters.') + '</p>') +
+      (missing.length ? '<label class="oadd">' + t('Los onderdeel toevoegen') + '<select class="search" id="oadd">' + option('', t('Kies een onderdeel'), true) + missing.map((id) => option(id, C.parts[id].name, false)).join('') + '</select></label>' : '') +
+      (store.extra && Object.keys(store.extra).length ? '<button class="chip" type="button" id="oextra-reset">' + t('Aantallen terugzetten zoals de lessen') + '</button>' : '');
   };
   const shopsHtml = (): string => {
     const gs = groups();
-    if (!gs.length) return '<p class="note">' + t('Je hebt alles al in huis, of je hebt nog geen les gekozen.') + '</p>';
+    if (!gs.length) return '<p class="note">' + t('Je hebt alles al in huis, of je hebt nog geen les gekozen.') + '</p>' + (arrived().length ? '<p class="note">' + t('Binnen: ') + arrived().map(([s, o]) => s + ' (' + dateText(o.at, lang, true) + ')').join(', ') + '.</p>' : '');
     const open = gs.reduce((s, g) => s + g.open, 0);
     return '<p class="note">' + (gs.length === 1 ? t('Alles komt uit één winkel.') : t('Je bestelt bij ') + gs.length + t(' winkels. Elke winkel rekent zijn eigen verzendkosten.')) + '</p>' +
       gs.map((g, i) => {
-        const cart = cartLink(g.shop, g.lines), quick = quickOrder(g.shop, g.lines);
-        return '<details class="card oshop"><summary><span><b>' + g.shop + '</b><small>' + g.lines.length + (g.lines.length === 1 ? t(' onderdeel') : t(' onderdelen')) + (cart ? ' · ' + t('mandje met één tik') : quick ? ' · ' + t('snel bestellen') : '') + '</small></span><span class="price">' + (g.open && !g.sum ? t('zie winkel') : euro(g.sum) + (g.open ? ' +' : '')) + '</span></summary>' +
+        const cart = cartLink(g.shop, g.lines), quick = quickOrder(g.shop, g.lines), st = store.orders?.[g.shop], ship = shops[g.shop]?.verzending, cost = shippingCost(ship, g.sum);
+        return '<details class="card oshop' + (st ? ' done' : '') + '" data-open="' + esc(g.shop) + '"><summary><span><b>' + g.shop + (st ? ' <span class="pill">' + t('besteld') + '</span>' : '') + '</b><small>' + g.lines.length + (g.lines.length === 1 ? t(' onderdeel') : t(' onderdelen')) + (st ? ' · ' + t('besteld op ') + dateText(st.at, lang, true) : cart ? ' · ' + t('mandje met één tik') : quick ? ' · ' + t('snel bestellen') : '') + '</small></span><span class="price">' + (g.open && !g.sum ? t('zie winkel') : euro(g.sum) + (g.open ? ' +' : '')) + '</span></summary>' +
+          '<p class="note">' + (cost === null ? t('Verzendkosten: zie de winkel.') : (cost === 0 ? t('Verzending gratis') : t('Verzending ') + euro(cost)) + (ship?.gratisVanaf !== undefined && cost ? t(', gratis vanaf ') + euro(ship.gratisVanaf) + t(' (nog ') + euro(ship.gratisVanaf - g.sum) + ')' : '') + '. ' + t('Nagekeken op ') + dateText(ship!.nagekeken, lang, true) + '.') + '</p>' +
           '<ol class="olines">' + g.lines.map((l) => '<li>' + (l.pick.url ? '<a href="' + l.pick.url + '" target="_blank" rel="noopener">' : '') + l.n + ' × ' + C.parts[l.id].name + (l.pick.url ? '</a>' : '') + (l.pick.sku ? ' <small>' + l.pick.sku + '</small>' : '') + '</li>').join('') + '</ol>' +
           (cart ? '<p class="note">' + t('Met één tik staat alles in je mandje. Je rekent zelf af bij de winkel.') + '</p><div class="row"><a class="btn primary" href="' + esc(cart) + '" target="_blank" rel="noopener">' + t('Zet alles in je mandje bij ') + g.shop + ' ↗</a></div>'
             : quick ? '<p class="note">' + t('Kopieer de bestelnummers en plak ze bij Snel bestellen. Dan komt alles in één keer in je mandje.') + '</p><div class="row"><button class="btn primary" type="button" data-quick="' + i + '">' + t('Kopieer bestelnummers') + '</button><a class="btn" href="' + quick.url + '" target="_blank" rel="noopener">' + t('Open Snel bestellen ↗') + '</a></div>'
             : g.shop === noShop ? '' : '<p class="note">' + t('Deze winkel heeft geen link voor een heel mandje. Tik de onderdelen hierboven één voor één aan; ze blijven in je mandje staan tot je afrekent.') + '</p>') +
-          '<div class="row"><button class="btn" type="button" data-copyshop="' + i + '">' + t('Kopieer lijst voor ') + g.shop + '</button></div></details>';
+          '<div class="row"><button class="btn" type="button" data-copyshop="' + i + '">' + t('Kopieer lijst voor ') + g.shop + '</button></div>' +
+          '<div class="row ostatus">' + (st ? '<button class="btn primary" type="button" data-arrived="' + i + '">' + t('Alles is binnen') + '</button><button class="btn" type="button" data-unorder="' + esc(g.shop) + '">' + t('Toch niet besteld') + '</button>'
+            : g.shop === noShop ? '' : '<button class="btn" type="button" data-ordered="' + esc(g.shop) + '">' + t('Ik heb hier besteld') + '</button>') + '</div></details>';
       }).join('') +
-      '<p class="note">' + t('Richtprijzen inclusief btw, zonder verzendkosten. Bij elk onderdeel staat wanneer de prijs is nagekeken.') + (open ? ' ' + open + (open === 1 ? t(' onderdeel heeft') : t(' onderdelen hebben')) + t(' nog geen prijs.') : '') + '</p><div class="row"><button class="btn" type="button" id="ocopy">' + t('Kopieer de hele bestellijst') + '</button></div><p class="say" id="omsg" aria-live="polite"></p><textarea class="search" id="otext" rows="8" readonly hidden></textarea>';
+      (arrived().length ? '<p class="note">' + t('Binnen: ') + arrived().map(([s, o]) => s + ' (' + dateText(o.at, lang, true) + ')').join(', ') + '.</p>' : '') +
+      '<p class="note">' + t('Richtprijzen inclusief btw. Bij elk onderdeel staat wanneer de prijs is nagekeken. Verzendkosten zijn de goedkoopste manier naar een adres in Nederland.') + (open ? ' ' + open + (open === 1 ? t(' onderdeel heeft') : t(' onderdelen hebben')) + t(' nog geen prijs.') : '') + '</p><div class="row"><button class="btn" type="button" id="ocopy">' + t('Kopieer de hele bestellijst') + '</button></div><p class="say" id="omsg" aria-live="polite"></p><textarea class="search" id="otext" rows="8" readonly hidden></textarea>';
   };
+  const arrived = () => Object.entries(store.orders ?? {}).filter(([, o]) => o.status === 'binnen');
   const summary = (): string => {
     const gs = groups(), n = gs.reduce((s, g) => s + g.lines.length, 0), total = gs.reduce((s, g) => s + g.sum, 0);
-    return '<div class="card osum"><span><b>' + (n ? n + (n === 1 ? t(' onderdeel') : t(' onderdelen')) + ' · ' + gs.length + (gs.length === 1 ? t(' winkel') : t(' winkels')) : t('Nog niets te bestellen')) + '</b><small>' + store.order.length + (store.order.length === 1 ? t(' les') : t(' lessen')) + t(' gekozen') + '</small></span><span class="price">' + euro(total) + '</span>' +
-      (undo ? '<p class="say" role="status">' + t('Je bestelling is gewist.') + ' <button class="chip" type="button" id="oundo">' + t('Ongedaan maken') + '</button></p>'
-        : store.order.length || Object.values(store.have).some(Boolean) ? '<button class="chip" type="button" id="oreset">' + t('Begin opnieuw') + '</button>' : '') + '</div>';
+    const costs = gs.filter((g) => g.shop !== noShop).map((g) => shippingCost(shops[g.shop]?.verzending, g.sum)), ship = costs.reduce<number>((s, c) => s + (c ?? 0), 0), unknown = costs.filter((c) => c === null).length;
+    const ordered = gs.filter((g) => store.orders?.[g.shop]?.status === 'besteld').length;
+    const busy = store.order.length || Object.values(store.have).some(Boolean) || Object.keys(store.extra ?? {}).length || Object.keys(store.orders ?? {}).length;
+    return '<div class="card osum"><span><b>' + (n ? n + (n === 1 ? t(' onderdeel') : t(' onderdelen')) + ' · ' + gs.length + (gs.length === 1 ? t(' winkel') : t(' winkels')) : t('Nog niets te bestellen')) + '</b><small>' + store.order.length + (store.order.length === 1 ? t(' les') : t(' lessen')) + t(' gekozen') + (ordered ? ' · ' + t('besteld bij ') + ordered + t(' van ') + gs.length : '') + '</small></span>' +
+      '<span class="price">' + euro(total + ship) + '<small>' + (n ? t('waarvan ') + euro(ship) + t(' verzending') + (unknown ? ' + ' + unknown + t(' onbekend') : '') : '') + '</small></span>' +
+      (incoming ? '<div class="say oshared" role="status">' + t('Je hebt een gedeelde bestellijst geopend met ') + incoming.order.length + (incoming.order.length === 1 ? t(' les') : t(' lessen')) + '. <div class="row"><button class="chip" type="button" id="otake">' + t('Neem deze lijst over') + '</button><button class="chip" type="button" id="oskip">' + t('Houd mijn eigen lijst') + '</button></div></div>' : '') +
+      (incoming ? '' : undo ? '<p class="say" role="status">' + t('Je bestelling is gewist.') + ' <button class="chip" type="button" id="oundo">' + t('Ongedaan maken') + '</button></p>'
+        : '<div class="row oacts">' + (n ? '<button class="chip" type="button" id="oshare">' + t('Delen') + '</button>' + (HAS_PRINT ? '<button class="chip" type="button" id="oprintbtn">' + t('Printen') + '</button>' : '') : '') + (busy ? '<button class="chip" type="button" id="oreset">' + t('Begin opnieuw') + '</button>' : '') + '</div><p class="say" id="osay" aria-live="polite"></p><textarea class="search" id="osharetext" rows="3" readonly hidden></textarea>') + '</div>';
   };
+  /** Een nette lijst per winkel, alleen zichtbaar op papier. */
+  const printHtml = (): string => '<div id="oprint"><h1>' + t('Bestellijst Schakel') + '</h1><p>' + t('Lessen: ') + C.lessons.filter((l) => store.order.includes(l.slug)).map((l) => l.title).join(', ') + '</p>' +
+    groups().map((g) => '<h2>' + g.shop + '</h2><table><tbody>' + g.lines.map((l) => '<tr><td>☐</td><td>' + l.n + ' ×</td><td>' + C.parts[l.id].name + (l.pick.sku ? ' (' + l.pick.sku + ')' : '') + '</td><td>' + (l.pick.price === null ? '' : euro(l.pick.price * l.n)) + '</td></tr>').join('') + '</tbody></table>').join('') + '</div>';
   const drawList = (): void => { $('#olist').innerHTML = list(plan()); const b = document.getElementById('ofilter'); if (b) b.textContent = t('Filters') + (active() ? ' (' + active() + ')' : ''); };
   const drawShops = (): void => { const el = document.getElementById('oshops'); if (el) { const openNow = new Set([...el.querySelectorAll<HTMLElement>('details[open]')].map((d) => d.dataset.open)); el.innerHTML = shopsHtml(); el.querySelectorAll<HTMLDetailsElement>('details[data-open]').forEach((d) => { if (openNow.has(d.dataset.open)) d.open = true; }); } const sum = document.getElementById('osum'); if (sum) sum.innerHTML = summary(); };
   const panel = (): string => {
@@ -202,6 +228,9 @@ export function renderOrder(): void {
   const draw = (): void => {
     const openNow = new Set([...view.querySelectorAll<HTMLElement>('details[data-open][open]')].map((d) => d.dataset.open));
     if (f.lesson && !store.order.includes(f.lesson)) delete f.lesson;
+    let fresh = false;
+    for (const l of plan()) if (l.pick.price !== null && store.seen?.[seenKey(l)] === undefined) { (store.seen ??= {})[seenKey(l)] = l.pick.price; fresh = true; }
+    if (fresh) save();
     const tabs: [Tab, string][] = [['lessen', t('1. Lessen')], ['lijst', t('2. Lijst')], ['winkels', t('3. Bestellen')]];
     view.innerHTML =
       '<section class="stack"><h1>' + t('Bestellen') + '</h1><div id="osum"></div>' +
@@ -221,12 +250,31 @@ export function renderOrder(): void {
     if (d.copyshop) return copy(shopText(groups()[+d.copyshop]), $('#omsg'), $<HTMLTextAreaElement>('#otext'), t('De lijst voor deze winkel staat op je klembord.'));
     if (d.quick) { const g = groups()[+d.quick]; return copy(quickOrder(g.shop, g.lines)!.text, $('#omsg'), $<HTMLTextAreaElement>('#otext'), t('De bestelnummers staan op je klembord. Plak ze bij Snel bestellen.')); }
     if (b.id === 'oreset') {
-      undo = { order: [...store.order], have: { ...store.have }, kit: store.kit, shopMode: store.shopMode };
-      store.order = []; store.have = {}; store.kit = false; delete store.shopMode; store.orderTouched = true;
+      undo = snapshot();
+      store.order = []; store.have = {}; store.kit = false; for (const k of ['shopMode', 'extra', 'orders', 'seen'] as const) delete store[k]; store.orderTouched = true;
       for (const k of Object.keys(f)) delete f[k as keyof OrderFilter];
       save(); tab = 'lessen'; draw(); return;
     }
-    if (b.id === 'oundo' && undo) { Object.assign(store, undo); if (!undo.shopMode) delete store.shopMode; undo = null; save(); tab = 'lijst'; draw(); return; }
+    if (b.id === 'oundo' && undo) { restore(undo); undo = null; save(); tab = 'lijst'; draw(); return; }
+    if (d.step && d.id) {
+      const id = d.id, now = plan().find((l) => l.id === id)?.n ?? 0, next = Math.max(0, now + +d.step);
+      const extra = { ...(store.extra ?? {}) }, diff = next - baseN(id);
+      if (diff) extra[id] = diff; else delete extra[id];
+      store.extra = extra; save(); drawList(); drawShops(); return;
+    }
+    if (b.id === 'oextra-reset') { delete store.extra; save(); drawList(); drawShops(); return; }
+    if (d.ordered) { (store.orders ??= {})[d.ordered] = { status: 'besteld', at: today() }; save(); drawShops(); return; }
+    if (d.unorder && store.orders) { delete store.orders[d.unorder]; save(); drawShops(); return; }
+    if (d.arrived) { const g = groups()[+d.arrived]; for (const l of g.lines) store.have[l.id] = true; (store.orders ??= {})[g.shop] = { status: 'binnen', at: today() }; save(); drawShops(); return; }
+    if (b.id === 'oshare') {
+      const url = location.href.split('#')[0] + '#bestellen-lijst-' + shareCode({ order: store.order, extra: store.extra, kit: store.kit, mode: store.shopMode });
+      const nav = navigator as Navigator & { share?: (d: { title: string; url: string }) => Promise<void> };
+      if (nav.share) { nav.share({ title: t('Bestellijst Schakel'), url }).catch(() => undefined); return; }
+      return copy(url, $('#osay'), $<HTMLTextAreaElement>('#osharetext'), t('De link naar je bestellijst staat op je klembord. Wie hem opent, kan de lijst overnemen.'));
+    }
+    if (b.id === 'oprintbtn') { document.getElementById('oprint')?.remove(); view.insertAdjacentHTML('beforeend', printHtml()); window.print(); return; }
+    if (b.id === 'otake' && incoming) { undo = snapshot(); store.order = incoming.order; store.kit = !!incoming.kit; if (incoming.extra) store.extra = incoming.extra; else delete store.extra; if (incoming.mode) store.shopMode = incoming.mode; else delete store.shopMode; store.orderTouched = true; incoming = null; save(); history.replaceState(null, '', '#bestellen'); tab = 'lijst'; draw(); return; }
+    if (b.id === 'oskip') { incoming = null; history.replaceState(null, '', '#bestellen'); drawShops(); return; }
     if (d.tab) { tab = d.tab as Tab; draw(); return; }
     if (b.id === 'ofilter') { drawer = !drawer; $('#odrawer').hidden = !drawer; b.setAttribute('aria-expanded', String(drawer)); return; }
     if (b.id === 'oclear') { for (const k of Object.keys(f)) delete f[k as keyof OrderFilter]; draw(); return; }
@@ -243,6 +291,7 @@ export function renderOrder(): void {
   view.onchange = (e) => {
     const el = e.target as HTMLInputElement;
     if (el.id === 'choose-kit') { store.kit = el.checked; save(); drawList(); drawShops(); return; }
+    if (el.id === 'oadd') { if (el.value) { store.extra = { ...(store.extra ?? {}), [el.value]: (store.extra?.[el.value] ?? 0) + 1 }; save(); drawList(); drawShops(); } return; }
     if (el.id === 'okind') f.kind = el.value as Kind | '';
     else if (el.id === 'oshop') f.shop = el.value;
     else if (el.id === 'olesson') f.lesson = el.value;

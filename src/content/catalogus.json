@@ -4,20 +4,46 @@
     "TinyTronics": {
       "site": "https://www.tinytronics.nl",
       "soort": "hobby",
-      "blokkeertBots": true
+      "blokkeertBots": true,
+      "verzending": {
+        "kosten": 2.95,
+        "nagekeken": "2026-12-08",
+        "bron": "https://www.tinytronics.nl/nl/bezorginformatie",
+        "uitleg": "Brievenbuspost tot 75 euro als het past. Een pakket kost 6,95 euro."
+      }
     },
     "Kiwi Electronics": {
       "site": "https://www.kiwi-electronics.com",
       "soort": "hobby",
-      "paginaZonderBtw": true
+      "paginaZonderBtw": true,
+      "verzending": {
+        "kosten": 3.95,
+        "gratisVanaf": 100,
+        "nagekeken": "2026-12-08",
+        "bron": "https://help.kiwi-electronics.com/en_US/articles/366464-wat-zijn-de-verzendkosten",
+        "uitleg": "Brievenbuspakje. Een pakket kost 6,95 euro."
+      }
     },
     "Bits & Parts": {
       "site": "https://www.bitsandparts.nl",
-      "soort": "hobby"
+      "soort": "hobby",
+      "verzending": {
+        "kosten": 3.95,
+        "gratisVanaf": 80,
+        "nagekeken": "2026-12-08",
+        "bron": "https://www.bitsandparts.nl/en/",
+        "uitleg": "Brievenbuspakje tot 2 kilo. Een pakket kost 5,95 euro."
+      }
     },
     "Opencircuit": {
       "site": "https://opencircuit.nl",
-      "soort": "hobby"
+      "soort": "hobby",
+      "verzending": {
+        "kosten": 3.5,
+        "gratisVanaf": 100,
+        "nagekeken": "2026-12-08",
+        "bron": "https://opencircuit.shop/bestelinformatie"
+      }
     },
     "RS": {
       "site": "https://benl.rs-online.com",
@@ -28,7 +54,14 @@
       "site": "https://www.digikey.nl",
       "soort": "groothandel",
       "koppeling": "digikey",
-      "blokkeertBots": true
+      "blokkeertBots": true,
+      "verzending": {
+        "kosten": 18,
+        "gratisVanaf": 50,
+        "nagekeken": "2026-12-08",
+        "bron": "https://digikey.at/en/help/free-shipping",
+        "uitleg": "Zo rekent DigiKey in de eurolanden; voor Nederland niet apart te vinden."
+      }
     },
     "TME": {
       "site": "https://www.tme.eu/nl",
