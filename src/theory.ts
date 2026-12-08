@@ -1,7 +1,6 @@
 import { kindTag } from './lesson-kind';
 import { theoryPicture } from './course-pictures';
 import { mountStairScene } from './lesson-scenes';
-import { courseOverview, prepareCourseOverview } from './course';
 /**
  * De tab Theorie: van één schakelaar tot een processor. Elke module is een rijtje korte kaarten
  * met een proefje, daarna opdrachten. De rekenkern staat in theory-core.ts, de tekst in content/theorie.ts.
@@ -343,32 +342,17 @@ const GOALS: Record<string, (s: State) => boolean> = {
 };
 
 /* ---------- Overzicht ---------- */
-export function renderTheory(): void {
-  const log = theoryLog(), mods = allModules(), done = mods.filter((m) => log[m.slug] !== undefined).length;
-  const next = mods.find((m) => log[m.slug] === undefined) ?? mods[0];
-  view.innerHTML = courseOverview() + '<details class="card course-library"><summary>' + t('Meer theoriekaarten en spelletjes') + '</summary><div class="stack">' +
-    '<section class="stack"><h2>' + t('Korte theoriekaarten') + '</h2><p>' + t('Hoe een computer werkt: van stroom en onderdelen tot een processor. Korte kaarten, proefjes en opdrachten.') + '</p>' +
-    '<div class="card stack"><p class="total"><span>' + done + t(' van ') + mods.length + t(' modules klaar') + '</span></p><div class="bar"><i style="width:' + (done / mods.length) * 100 + '%"></i></div>' +
-    '<div class="row"><a class="btn primary" href="#theorie-' + next.slug + '">' + (done ? t('Ga verder: ') : t('Begin: ')) + next.title + '</a></div></div></section>' +
-    '<section class="stack"><h2>' + t('Spelletjes') + '</h2><ul class="game-tiles">' + GAMES().map((g) => '<li><a href="#spel-' + g.key + '">' + gameIcon(g.key) + '<b>' + g.title + '</b><small>' + g.sub + '</small>' + (store.games?.[g.key] ? '<span class="pill ok">' + t('beste: ') + store.games[g.key] + '</span>' : '') + '</a></li>').join('') + '</ul></section>' +
-    theoryParts().map((p, pi) => '<section class="stack"><h2>' + (pi + 1) + '. ' + p.title + '</h2><ol class="path theory">' + p.modules.map((m) => {
-      const score = log[m.slug];
-      return '<li><a href="#theorie-' + m.slug + '" class="' + (score !== undefined ? 'done' : '') + '"><span class="lthumb tico">' + modIcon(m.icon) + '</span><span><b>' + m.title + '</b><small>' + m.sub + '</small>' +
-        '<ul class="badges"><li class="badge" title="' + m.cards.length + t(' kaarten') + '"><span>' + m.cards.length + t(' kaarten') + '</span></li><li class="badge"><span>' + m.quiz.length + t(' vragen') + '</span></li>' + (score !== undefined ? '<li class="badge ok"><span>✓ ' + score + '/' + m.quiz.length + '</span></li>' : '') + '</ul></span></a></li>';
-    }).join('') + '</ol></section>').join('') + '</div></details>';
-  prepareCourseOverview();
-}
-
 /* ---------- Eén module: kaarten, dan opdrachten ---------- */
 export function renderModule(slug: string): void {
   const mods = allModules(), m = mods.find((x) => x.slug === slug);
-  if (!m) return renderTheory();
+  if (!m) { location.replace('#leren'); return; }
   const idx = mods.indexOf(m), next = mods[idx + 1], steps = m.cards.length + m.quiz.length + 1;
   let at = 0;
   const answers: (number | null)[] = m.quiz.map(() => null);
   const order = m.quiz.map((q, qi) => { const r = rng(qi * 97 + idx * 13 + 5); return q.opts.map((_, i) => i).sort(() => r() - 0.5); });
   const lesson = m.lesson ? C.lessons.find((l) => l.slug === m.lesson) : undefined;
   const game = m.game ? GAMES().find((g) => g.key === m.game) : undefined;
+  const home = lesson ? '#les-' + lesson.id : '#leren';
 
   const stairs = C.lessons.find(l => l.slug === 'de-traplamp');
   const hasStairs = (k: number) => m.slug === 'meer-poorten' && k === 1 && !!stairs;
@@ -395,10 +379,10 @@ export function renderModule(slug: string): void {
         '<a class="btn" href="#les-' + lesson.id + '?werk=real">' + t('Met echte onderdelen') + '</a>' +
         '<a class="btn" href="#les-' + lesson.id + '?werk=digital">' + t('Op het scherm') + '</a></div></div>' : '') +
       '<div class="row">' + (next ? '<a class="btn primary" href="#theorie-' + next.slug + '">' + t('Volgende: ') + next.title +
-        '</a>' : '<a class="btn primary" href="#theorie">' + t('Terug naar Leren') + '</a>') + '</div>';
+        '</a>' : '<a class="btn primary" href="' + home + '">' + t('Terug naar de les') + '</a>') + '</div>';
   };
   const draw = () => {
-    view.innerHTML = '<div class="lesbar"><a class="back" href="#theorie">' + t('← Leren') + '</a><span>' + (at + 1) + t(' van ') + steps + '</span></div><div class="bar" aria-hidden="true"><i style="width:' + ((at + 1) / steps) * 100 + '%"></i></div>' +
+    view.innerHTML = '<div class="lesbar"><a class="back" href="' + home + '">' + (lesson ? '← ' + lesson.title : t('← Lessen')) + '</a><span>' + (at + 1) + t(' van ') + steps + '</span></div><div class="bar" aria-hidden="true"><i style="width:' + ((at + 1) / steps) * 100 + '%"></i></div>' +
       (at === 0 ? '<div class="row pills"><span class="pill">' + t('Module ') + (idx + 1) + '</span></div><h1>' + m.title + '</h1>' : '') +
       '<section class="stack" id="tbody">' + linkTerms(at < m.cards.length ? kindTag(m.cards[at].w || hasStairs(at) ? 'probeer' : 'uitleg') + cardHtml(m.cards[at], at) + '<div class="row">' + (at > 0 ? '<button class="btn" type="button" data-nav="-1">' + t('Terug') + '</button>' : '') + '<button class="btn primary" type="button" data-nav="1">' + (at === m.cards.length - 1 ? t('Naar de opdrachten') : t('Volgende')) + '</button></div>' : quizHtml()) + '</section>';
     const c = m.cards[at];
@@ -421,3 +405,25 @@ export function renderModule(slug: string): void {
   };
   draw();
 }
+
+/** Eén theoriekaart van een module, los te tonen in een les. Geeft de html en zet daarna het proefje erin. */
+export function theoryCard(slug: string, k: number): { title: string; html: string; live: boolean; mount: (root: HTMLElement) => void } | undefined {
+  const m = allModules().find((x) => x.slug === slug), c = m?.cards[k];
+  if (!m || !c) return;
+  const stairs = C.lessons.find(l => l.slug === 'de-traplamp'), withStairs = slug === 'meer-poorten' && k === 1 && !!stairs;
+  return {
+    title: c.h, live: !!c.w || withStairs,
+    html: '<div class="card stack tcard"><h2 tabindex="-1">' + c.h + '</h2>' + (withStairs ? '<div data-theory-stairs></div>' : c.w ? '' : theoryPicture(slug, k)) +
+      '<p class="key">' + c.p + '</p>' + (c.w ? '<div class="widget" data-widget></div>' : '') +
+      (c.goal ? '<p class="goal" data-goal><span aria-hidden="true">🎯</span> ' + c.goal + '</p>' : '') + '</div>',
+    mount: (root) => {
+      const at = root.querySelector<HTMLElement>('[data-theory-stairs]');
+      if (at && stairs) mountStairScene(at, stairs);
+      const el = root.querySelector<HTMLElement>('[data-widget]'), goal = GOALS[slug + ':' + k];
+      if (el && c.w) mountWidget(el, c.w, (s) => { if (goal && goal(s)) root.querySelector('[data-goal]')?.classList.add('ok'); });
+    },
+  };
+}
+
+/** De modules die bij een les horen, in de volgorde van de leerlijn. */
+export const lessonModules = (slug: string): TheoryModule[] => allModules().filter((m) => m.lesson === slug);

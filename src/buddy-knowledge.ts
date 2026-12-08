@@ -25,14 +25,14 @@ export function plain(text: string, content?: Content): string {
 const SITE: Record<'nl' | 'en', string[]> = {
   nl: [
     'Schakel is een gratis leerplatform waarmee je zelf een computer leert bouwen, van één lampje tot een rekenmachine, voor iedereen vanaf 8 jaar. Schakel is nog bèta.',
-    'Menu onderaan: Start (#start), Bouwen (#leren, alle bouwlessen per hoofdstuk), Leren (#theorie, theorie in korte kaarten met proefjes, spelletjes en de cursus), Bestellen (#bestellen, de onderdelen en je bestellijst), Begrippen (#begrippen, het woordenboek) en Meer (#meer: Mijn voortgang #voortgang, Mijn bouwprofiel #account, Wat is er nieuw #nieuw, Over Schakel #over, Bouwtest #bouwtest).',
-    'Een les staat op #les-<nummer>. Een les loopt in vaste fasen: Doel, Probeer, Voorspel, Bouw, Test, Snap en Verder. Oefenen bij een les staat op #oefenen-<nummer>. Een theoriemodule staat op #theorie-<naam>. Het proefbord, waar je zelf vrij bouwt, staat op #proefbord.',
+    'Menu onderaan: Start (#start), Lessen (#leren, alle lessen per hoofdstuk: eerst de theorie, dan bouwen), Oefenen (#theorie, spelletjes, korte theoriekaarten en de dagelijkse oefenronde), Bestellen (#bestellen, de onderdelen en je bestellijst), Begrippen (#begrippen, het woordenboek) en Meer (#meer: Mijn voortgang #voortgang, Mijn bouwprofiel #account, Wat is er nieuw #nieuw, Over Schakel #over, Bouwtest #bouwtest).',
+    'Een les staat op #les-<nummer>. Een les loopt in vaste fasen: Doel, Theorie, Probeer, Voorspel, Bouw, Test, Snap en Verder. Bij Doel kies je Rustig (alle uitleg) of Snel (uitleg overslaan, de vraag blijft). Een stappenstrook bovenaan laat zien waar je bent. Oefenen bij een les staat op #oefenen-<nummer>. Een theoriemodule staat op #theorie-<naam>. Het proefbord, waar je zelf vrij bouwt, staat op #proefbord.',
     'Voortgang blijft op het toestel. Met een overzetcode (Meer, Mijn voortgang) neem je je voortgang mee naar een ander toestel. De site werkt ook zonder internet en als Android-app.',
   ],
   en: [
     'Schakel is a free learning platform where you learn to build a computer yourself, from one light to a calculator, for everyone aged 8 and up. Schakel is still in beta.',
-    'Menu at the bottom: Start (#start), Build (#leren, all building lessons per chapter), Learn (#theorie, theory in short cards with experiments, games and the course), Order (#bestellen, the parts and your shopping list), Words (#begrippen, the dictionary) and More (#meer: My progress #voortgang, My builder profile #account, What is new #nieuw, About Schakel #over, Build test #bouwtest).',
-    'A lesson lives at #les-<number>. A lesson has fixed phases: Goal, Try, Predict, Build, Test, Understand and Next. Practice for a lesson is at #oefenen-<number>. A theory module is at #theorie-<name>. The test board, where you build freely, is at #proefbord.',
+    'Menu at the bottom: Start (#start), Lessons (#leren, all lessons per chapter: theory first, then building), Practice (#theorie, games, short theory cards and the daily practice round), Order (#bestellen, the parts and your shopping list), Words (#begrippen, the dictionary) and More (#meer: My progress #voortgang, My builder profile #account, What is new #nieuw, About Schakel #over, Build test #bouwtest).',
+    'A lesson lives at #les-<number>. A lesson has fixed phases: Goal, Theory, Try, Predict, Build, Test, Understand and Next. At Goal you pick Calm (all explanations) or Fast (skip the explanations, the question stays). A step strip at the top shows where you are. Practice for a lesson is at #oefenen-<number>. A theory module is at #theorie-<name>. The test board, where you build freely, is at #proefbord.',
     'Progress stays on the device. With a transfer code (More, My progress) you take your progress to another device. The site also works offline and as an Android app.',
   ],
 };
@@ -68,7 +68,7 @@ export function knowledge(content: Content, lang: 'nl' | 'en'): string {
   });
   out.push('');
 
-  out.push('# ' + (en ? 'Theory (Learn tab)' : 'Theorie (tab Leren)'));
+  out.push('# ' + (en ? 'Theory (Practice tab)' : 'Theorie (tab Oefenen)'));
   theory.forEach((part, i) => {
     out.push('', '## ' + (en ? partTitles[i] ?? part.title : part.title));
     for (const m of part.modules) {
@@ -86,7 +86,7 @@ export function knowledge(content: Content, lang: 'nl' | 'en'): string {
   out.push('# ' + (en ? 'Course' : 'Cursus'));
   const w = (x: readonly [string, string]) => p(en ? x[1] : x[0]);
   for (const c of course) {
-    out.push('', '## ' + w(c.title) + ' (#cursus-' + c.key + ')', (en ? 'Goal: ' : 'Doel: ') + w(c.goal));
+    out.push('', '## ' + w(c.title) + ' (#les-' + c.practice.lesson + ')', (en ? 'Goal: ' : 'Doel: ') + w(c.goal));
     for (const level of levels) out.push(level + ': ' + c.text[level].map(w).join(' '));
     out.push((en ? 'Practice: ' : 'Oefening: ') + w(c.practice.task) + ' ' + w(c.practice.check));
   }

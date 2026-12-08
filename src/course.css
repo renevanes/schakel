@@ -114,6 +114,22 @@
 .pb-host > .pb-previous:not([hidden]) { margin-bottom: .6rem; }
 .pb-assignment select { display:block; font:inherit; max-width:100%; min-height:44px; margin-top:.3rem; padding:.35rem; background:var(--surface); color:var(--ink); }
 
+/* De stappenstrook bovenaan een les: zonder uitklappen zie je waar je bent. */
+.lesson-strip { display:grid; gap:.3rem; }
+.lesson-strip ol { list-style:none; margin:0; padding:0; display:flex; flex-wrap:wrap; gap:.3rem; }
+.lesson-strip li { position:relative; }
+.strip-stop { display:grid; place-items:center; width:2.1rem; height:2.1rem; min-height:0; margin:0; padding:0; border-radius:50%; border:2px solid var(--line); background:var(--surface); color:var(--muted); cursor:pointer; }
+.strip-stop .ic { width:1.05rem; height:1.05rem; }
+.lesson-strip .is-done .strip-stop { background:var(--kind-bg,#d0f0ea); border-color:transparent; color:var(--kind-ink,#055c5e); }
+.lesson-strip .is-skip .strip-stop { opacity:.45; border-style:dashed; }
+.strip-stop[aria-current] { border-color:var(--brand); background:var(--brand); color:#fff; opacity:1 !important; transform:scale(1.12); box-shadow:0 0 0 3px var(--hl-soft); }
+.lesson-strip ol { align-items:center; }
+.strip-mini { width:1.35rem; height:1.35rem; border-width:2px; }
+.strip-mini .ic { width:.75rem; height:.75rem; }
+.strip-mini[aria-current] { width:2.1rem; height:2.1rem; }
+.strip-mini[aria-current] .ic { width:1.05rem; height:1.05rem; }
+.strip-now { margin:0; font-size:.86rem; color:var(--muted); font-weight:700; }
+.pace .work-modes { margin:0; }
 .lab-circuit .lever.open { transform: rotate(-24deg); }
 .lab-current { fill: none; stroke: #f5d485; stroke-width: 2; stroke-dasharray: 4 9; opacity: 0; pointer-events: none; }
 .lab-copy { align-self: center; color: #a7c7d0; font-size: 1.1rem; }

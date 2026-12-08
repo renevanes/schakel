@@ -16,7 +16,7 @@ const levelBars = (n: number): string => '<span class="lvl" aria-hidden="true">'
 
 export function renderExercises(slug: string): void {
   const mod = theoryParts().flatMap((p) => p.modules).find((m) => m.slug === slug);
-  if (!mod || !theory.flatMap((p) => p.modules).some((m) => m.slug === slug)) { location.hash = '#theorie'; return; }
+  if (!mod || !theory.flatMap((p) => p.modules).some((m) => m.slug === slug)) { location.hash = '#leren'; return; }
   const key = 'oefen-' + slug, games = (store.games ??= {});
   let level = 1, inRow = 0, streak = 0, seed = Math.floor(Math.random() * 1e6), ex: Exercise = makeExercise(slug, level, seed);
   let answered: null | boolean = null, pickedOpt = -1, table: (boolean | null)[] = [], bits: boolean[] = [];
