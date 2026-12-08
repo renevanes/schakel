@@ -15,7 +15,7 @@ import { applyExtra, priceChanges, readShareCode, seenKey, shareCode, shippingCo
 import { setLevel, lessonGuide, $, C, LOG, VERSION, doneCount, euro, exportCode, icon, importCode, uiIcon, install, nextLesson, save, store, view, type Store } from './shared';
 import { lang, setLang, t } from './i18n';
 import { LEVELS, levelName, levelOf } from './levels';
-import { PATHS, STATUS_ORDER, currentPath, lessonStatus, pathLessons, pathOf, pathProgress, statusName, type LessonStatus, type PathProgress } from './paths';
+import { PATHS, STATUS_ORDER, currentPath, lessonStatus, pathItems, pathOf, pathProgress, statusName, type LessonStatus, type PathItem, type PathProgress } from './paths';
 import { highlightMotion, motionMark, motionSnapshot } from './learning-motion';
 
 const chapterLessons = (id: number) => C.lessons.filter((l) => l.chapter === id);
@@ -79,12 +79,12 @@ export function statusChip(slug: string): string {
 const progressLine = (p: PathProgress): string => p.done + t(' van ') + p.total + t(' lessen klaar') + (p.built ? ' · ' + p.built + ' ' + t('echt gebouwd') : '');
 
 export function renderLearn(): void {
-  const now = currentPath(C, store), np = pathProgress(C, store, now), next = np.next ?? nextLesson();
+  const now = currentPath(C, store), np = pathProgress(C, store, now), next = np.next ?? { href: '#les-' + nextLesson().id, title: nextLesson().title };
   view.innerHTML =
     '<section class="stack"><h1>' + t('Lessen') + '</h1><p class="lead">' + t('Kies een pad. Elk pad is een rij lessen die op elkaar voortbouwen. Bij elke les zie je hoe ver je bent: bezig, klaar of echt gebouwd.') + '</p></section>' +
     '<a class="level-row" href="#niveau">' + btnIcon(LEVELS.find((x) => x.key === levelOf(store.level))!.icon) + '<span>' + t('Jouw niveau: ') + '<b>' + levelName(levelOf(store.level)) + '</b> · ' + LEVELS.find((x) => x.key === levelOf(store.level))!.age + '</span><span class="level-change">' + t('Wijzig') + '</span></a>' +
     '<section class="card stack path-now pad-' + now.key + '"><p class="kicker">' + t('Je pad nu') + '</p><div class="path-head">' + ring(np.share, progressLine(np), now.key) + '<span><b>' + now.title + '</b><small>' + progressLine(np) + '</small></span></div>' +
-    '<div class="row"><a class="btn primary" href="#les-' + next.id + '">' + btnIcon('play') + (np.done || np.started ? t('Ga verder: ') : t('Begin: ')) + next.title + '</a><a class="btn" href="#pad-' + now.key + '">' + btnIcon('list') + t('Alle lessen van dit pad') + '</a></div></section>' +
+    '<div class="row"><a class="btn primary" href="' + next.href + '">' + btnIcon('play') + (np.done || np.started ? t('Ga verder: ') : t('Begin: ')) + next.title + '</a><a class="btn" href="#pad-' + now.key + '">' + btnIcon('list') + t('Alle lessen van dit pad') + '</a></div></section>' +
     '<section class="stack"><h2>' + t('Alle paden') + '</h2><ul class="paths">' + PATHS.map((p) => {
       const pr = pathProgress(C, store, p), soon = !pr.total;
       return '<li><a href="#pad-' + p.key + '" class="pad-' + p.key + (soon ? ' soon' : '') + '">' + icon(p.icon) + '<span><b>' + p.title + '</b><small>' + p.sub + '</small>' +
@@ -111,23 +111,34 @@ export function renderPath(key: string, selected?: number): void {
         after.map((l) => '<li><a href="#les-' + l.id + '" class="' + (store.done[l.slug] ? 'done' : '') + '">' + lessonThumb(l) + '<span class="n">' + (store.done[l.slug] ? '✓' : '→') + '</span><span><b>' + l.title + '</b><small>' + l.goal + '</small>' + statusChip(l.slug) + '</span></a></li>').join('') + '</ol></section>' : '');
     return;
   }
-  const next = pr.next ?? nextLesson(), counts = STATUS_ORDER.map((s) => [s, pathLessons(C, p).filter((l) => lessonStatus(store, l.slug) === s).length] as const);
+  const items = pathItems(C, p), next = pr.next ?? items[0], counts = STATUS_ORDER.map((s) => [s, items.filter((l) => lessonStatus(store, l.slug) === s).length] as const);
   view.innerHTML = back +
     '<section class="stack"><h1>' + p.title + '</h1><p class="lead">' + p.sub + '. ' + t('In elke les lees je eerst wat je gaat doen en waarom, daarna bouw je het. Wil je sneller naar het bouwen? Kies dan Snel aan het begin van de les.') + '</p></section>' +
     '<div class="card stack pad-' + p.key + '"><div class="path-head">' + ring(pr.share, progressLine(pr), p.key) + '<span><b>' + progressLine(pr) + '</b><small class="st-counts">' + counts.filter(([s, n]) => n && s !== 'nieuw').map(([s, n]) => n + ' ' + statusName(s).toLowerCase()).join(' · ') + '</small></span></div>' +
-    '<div class="row"><a class="btn primary" href="#les-' + next.id + '">' + btnIcon('play') + (pr.done || pr.started ? t('Ga verder: ') : t('Begin: ')) + next.title + '</a></div>' +
+    '<div class="row"><a class="btn primary" href="' + next.href + '">' + btnIcon('play') + (pr.done || pr.started ? t('Ga verder: ') : t('Begin: ')) + next.title + '</a></div>' +
     '<details><summary>' + t('Wat betekenen tijd, niveau en status?') + '</summary>' + badgeLegend() + '<p>' + t('De tijd is een schatting voor je eerste keer, inclusief uitleg en uitproberen. Bij een bouwles telt het bouwen op je prikbord mee.') + '</p><p>' + t('Instap: je kunt meteen beginnen. Een stap verder: je gebruikt iets uit een eerdere les. Uitdagend: je combineert meerdere schakelingen en controleert ze één voor één.') + '</p><p>' + t('Bezig: je hebt de les geopend. Klaar: je hebt hem afgerond. Echt gebouwd: je hebt bij de test bevestigd dat je eigen bord werkt.') + '</p></details></div>' +
     (p.key === 'computer' ? machineTeaser() : '') +
-    '<section class="stack">' + p.chapters.map((id) => C.chapters.find((c) => c.id === id)!).map((ch) => {
+    (p.code ? codeChapters(items, next) : '<section class="stack">' + p.chapters.map((id) => C.chapters.find((c) => c.id === id)!).map((ch) => {
       const ls = chapterLessons(ch.id), n = ls.filter((l) => store.done[l.slug]).length;
       const head = icon(ch.icon) + '<span><b>' + ch.title + '</b><small>' + ch.sub + '</small></span>';
       if (!ls.length) return '<div class="chapter soon"><div class="chead">' + head + '<span class="pill">' + t('Volgt') + '</span></div><ul class="shadow">' + (ch.soon ?? []).map((x) => '<li>' + x + '</li>').join('') + '</ul></div>';
-      return '<details id="chapter-' + ch.id + '" class="chapter"' + (ch.id === (selected ?? next.chapter) ? ' open' : '') + '><summary class="chead">' + head + '<span class="pill' + (n === ls.length ? ' ok' : '') + '">' + n + t(' van ') + ls.length + '</span></summary><ol class="path">' +
+      return '<details id="chapter-' + ch.id + '" class="chapter"' + (ch.id === (selected ?? next.lesson?.chapter) ? ' open' : '') + '><summary class="chead">' + head + '<span class="pill' + (n === ls.length ? ' ok' : '') + '">' + n + t(' van ') + ls.length + '</span></summary><ol class="path">' +
         ls.map((l) => '<li><a href="#les-' + l.id + '" class="' + (store.done[l.slug] ? 'done' : '') + '">' + lessonThumb(l) + '<span class="n">' + (store.done[l.slug] ? '✓' : C.lessons.indexOf(l) + 1) + '</span><span><b>' + l.title + '</b><small>' + l.goal + '</small>' + metaBadges(l) + statusChip(l.slug) + '</span></a></li>').join('') +
         (ch.soon ?? []).map((x) => '<li class="later"><span class="n">…</span><span><b>' + x + '</b><small>' + t('Volgt') + '</small></span></li>').join('') +
         '</ol></details>';
-    }).join('') + '</section>';
+    }).join('') + '</section>') +
+    (p.code ? '<section class="card stack"><h2>' + t('Programmeerlab') + '</h2><p>' + t('Maak je eigen programma, zonder opdracht. Bewaar het en deel het met een link.') + '</p><div class="row"><a class="btn" href="#code">' + btnIcon('pencil') + t('Open het programmeerlab') + '</a></div></section>' : '');
   if (p.key === 'computer') prepareMachineTeaser();
+}
+
+/** De hoofdstukken van een programmeerpad, met hun lessen. */
+function codeChapters(items: PathItem[], next: PathItem): string {
+  const groups = [...new Map(items.map((i) => [i.chapter.key, i.chapter])).values()];
+  return '<section class="stack">' + groups.map((ch) => {
+    const ls = items.filter((i) => i.chapter.key === ch.key), done = ls.filter((l) => store.done[l.slug]).length;
+    return '<details class="chapter"' + (ch.key === next.chapter.key ? ' open' : '') + '><summary class="chead">' + icon(ch.icon) + '<span><b>' + ch.title + '</b><small>' + ch.sub + '</small></span><span class="pill' + (done === ls.length ? ' ok' : '') + '">' + done + t(' van ') + ls.length + '</span></summary><ol class="path">' +
+      ls.map((l) => '<li><a href="' + l.href + '" class="' + (store.done[l.slug] ? 'done' : '') + '"><span class="n">' + (store.done[l.slug] ? '✓' : items.indexOf(l) + 1) + '</span><span><b>' + l.title + '</b><small>' + l.goal + '</small>' + statusChip(l.slug) + '</span></a></li>').join('') + '</ol></details>';
+  }).join('') + '</section>';
 }
 
 /* ================= Niveau ================= */

@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { nl } from '../src/content/nl';
 import { en } from '../src/content/en';
-import { PATHS, currentPath, lessonStatus, pathLessons, pathOfLesson, pathProgress } from '../src/paths';
+import { PATHS, currentPath, lessonStatus, pathItems, pathLessons, pathOfLesson, pathProgress } from '../src/paths';
 
 describe('de leerpaden', () => {
   it('zet elke les in precies één pad en elk hoofdstuk in een pad', () => {
@@ -14,7 +14,7 @@ describe('de leerpaden', () => {
   it('geeft een pad zonder lessen geplande hoofdstukken en zegt wat je nodig hebt', () => {
     for (const p of PATHS) {
       expect(p.needs.length, p.key).toBeGreaterThan(20);
-      if (!pathLessons(nl, p).length) expect(p.planned.length, p.key).toBeGreaterThanOrEqual(3);
+      if (!pathItems(nl, p).length) expect(p.planned.length, p.key).toBeGreaterThanOrEqual(3);
       for (const slug of p.after) expect(nl.lessons.some((l) => l.slug === slug), slug).toBe(true);
     }
   });
@@ -35,6 +35,12 @@ describe('de leerpaden', () => {
     expect(p).toMatchObject({ done: 2, built: 1, started: 1, total: ls.length });
     /* Een les waar je mee bezig bent, gaat voor op een nieuwe. */
     expect(p.next?.slug).toBe(ls[3].slug);
+  });
+  it('zet de programmeerlessen in het pad Programmeren, met een eigen adres', () => {
+    const items = pathItems(nl, PATHS.find((p) => p.key === 'programmeren')!);
+    expect(items.length).toBeGreaterThanOrEqual(10);
+    for (const i of items) expect(i.href).toBe('#code-' + i.slug);
+    expect(currentPath(nl, { done: {}, started: { [items[2].slug]: 99 } }).key).toBe('programmeren');
   });
   it('weet in welk pad je het laatst bezig was', () => {
     const l = nl.lessons[5];
