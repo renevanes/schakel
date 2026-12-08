@@ -7,6 +7,7 @@
  */
 import { gateLabel, gateShape, gateShort } from './gate-art';
 import { t } from './i18n';
+import { icon } from './icons';
 import { save, store, view } from './shared';
 import {
   addColumns, bitsTarget, DETECTIVE_SETS, evaluate, fromBits, gate, inputsOf, makeMystery, makePuzzle, stillPossible, sumTask, toBits, weights, type GateName, type Node, type Puzzle,
@@ -81,7 +82,7 @@ function puzzleGame(): void {
       '<p class="q goal-line">' + (p.target ? t('Laat het lampje branden') : t('Laat het lampje uitgaan')) + '</p>' +
       '<div class="card stack">' + circuitSvg(p, sw) + '<div class="row ins">' + sw.map((v, i) => '<button class="tog" type="button" data-sw="' + i + '" aria-pressed="' + v + '"' + (won ? ' disabled' : '') + '>' + String.fromCharCode(65 + i) + '<small>' + (v ? 1 : 0) + '</small></button>').join('') + lampEl(out, out ? '1' : '0') + '</div></div>' +
       (won ? '<div class="card stack win"><h3>' + t('Opgelost!') + '</h3><p>' + (moves <= p.inputs ? t('In weinig stappen. Sterk!') : t('Gelukt. Probeer de volgende in minder stappen.')) + '</p><button class="btn primary" type="button" data-next>' + t('Volgende puzzel') + '</button></div>'
-        : '<p class="note">' + t('Stappen: ') + moves + '</p><div class="row"><button class="btn" type="button" data-skip>' + t('Andere puzzel') + '</button></div>') + '</section>';
+        : '<p class="note">' + t('Stappen: ') + moves + '</p><div class="row"><button class="btn" type="button" data-skip>' + icon('again') + t('Andere puzzel') + '</button></div>') + '</section>';
   };
   view.onclick = (e) => {
     const b = (e.target as HTMLElement).closest<HTMLElement>('button');

@@ -355,13 +355,13 @@ export function renderProefbord(start: number | { lesson: Lesson; mode: 'bouw' |
       return '<h2>' + t('Opdracht') + '</h2><div class="row">' + GOALS.map((g, i) => '<button class="chip" type="button" aria-pressed="' + (i === goal) + '" data-goal="' + i + '">' + g.title + '</button>').join('') + '</div>' +
         '<p>' + GOALS[goal].hint + '</p><p class="say' + (done ? ' good' : '') + '" aria-live="polite">' + (done ? t('Gelukt! De schakeling doet precies wat de opdracht vraagt.') : t('Nog niet. Bouw verder of probeer de knoppen uit.')) + '</p>';
     }
-    if (mode === 'speel') return '<h2>' + t('Je speelbord') + '</h2><p>' + t('Hier mag alles: pak elk onderdeel en probeer wat er gebeurt. Je lesbord blijft zoals het was.') + '</p><div class="row"><button class="btn primary" type="button" data-mode="bouw">' + t('Terug naar de les') + '</button></div>';
+    if (mode === 'speel') return '<h2>' + t('Je speelbord') + '</h2><p>' + t('Hier mag alles: pak elk onderdeel en probeer wat er gebeurt. Je lesbord blijft zoals het was.') + '</p><div class="row"><button class="btn primary" type="button" data-mode="bouw">' + icon('back') + t('Terug naar de les') + '</button></div>';
     const modes = hooks.onStep ? '' : '<div class="row" role="group" aria-label="' + t('Hoe wil je werken?') + '"><button class="chip" type="button" data-mode="bouw" aria-pressed="' + (mode === 'bouw') + '">' + t('Zelf bouwen, stap voor stap') + '</button><button class="chip" type="button" data-mode="bewerk" aria-pressed="' + (mode === 'bewerk') + '">' + t('Bewerken en uitproberen') + '</button></div>';
     if (mode === 'bewerk') {
       const diff = compareLesson(lesson, parts);
       return modes + '<p>' + t('De hele schakeling van de les staat op het bord. Verander iets en kijk wat er gebeurt: verschuif een draadje, draai een lampje om of haal een stroomrem weg.') + '</p>' +
         (diff.length ? '<div class="pb-diff"><p class="say">' + t('Je versie doet iets anders dan de les:') + '</p><ul>' + diff.slice(0, 4).map((d) => '<li>' + d + '</li>').join('') + '</ul></div>' : '<p class="say good">' + t('Je versie doet nog precies wat de les vraagt.') + '</p>') +
-        '<div class="row"><button class="btn" type="button" data-reset>' + t('Zet terug zoals in de les') + '</button></div>';
+        '<div class="row"><button class="btn" type="button" data-reset>' + icon('again') + t('Zet terug zoals in de les') + '</button></div>';
     }
     const L = lesson, missing = progress().missing, s = L.steps[step], ok = missing[step].length === 0 && !leftToRemove(step).length, last = step === L.steps.length - 1;
     const wrong = wrongNotes();
@@ -455,7 +455,7 @@ export function renderProefbord(start: number | { lesson: Lesson; mode: 'bouw' |
   const writeSaves = (list: Saved[]) => { try { localStorage.setItem(savesKey(), JSON.stringify(list)); } catch { message = t('Opslaan lukt niet op dit toestel.'); } };
   const saves = () => {
     const list = readSaves();
-    $('#pb-saves').innerHTML = list.length ? list.map((v, i) => '<li><span><b>' + v.name.replace(/[<&]/g, '') + '</b> <small>' + v.at + '</small></span><span class="row"><button class="btn" type="button" data-open="' + i + '">' + t('Openen') + '</button><button class="btn" type="button" data-forget="' + i + '">' + t('Weghalen') + '</button></span></li>').join('') : '<li class="note">' + t('Nog niets opgeslagen.') + '</li>';
+    $('#pb-saves').innerHTML = list.length ? list.map((v, i) => '<li><span><b>' + v.name.replace(/[<&]/g, '') + '</b> <small>' + v.at + '</small></span><span class="row"><button class="btn" type="button" data-open="' + i + '">' + icon('folder') + t('Openen') + '</button><button class="btn" type="button" data-forget="' + i + '">' + icon('trash') + t('Weghalen') + '</button></span></li>').join('') : '<li class="note">' + t('Nog niets opgeslagen.') + '</li>';
   };
   /** Het voorbeeld naast de lijst: een groot plaatje en wat het onderdeel doet. */
   const info = (key: string) => {
@@ -503,9 +503,9 @@ export function renderProefbord(start: number | { lesson: Lesson; mode: 'bouw' |
     const list = picked();
     if (!list.length) return '';
     return '<b>' + (list.length === 1 ? t('Gekozen: ') + partName(list[0]) : list.length + t(' onderdelen gekozen')) + '</b><div class="row">' +
-      [['up', '↑', t('Omhoog')], ['down', '↓', t('Omlaag')], ['left', '←', t('Naar links')], ['right', '→', t('Naar rechts')]].map(([k, sym, l]) => '<button class="btn" type="button" data-act="' + k + '" aria-label="' + l + '" title="' + l + '">' + sym + '</button>').join('') +
-      (list.length === 1 ? '<button class="btn" type="button" data-act="rotate">' + t('Draaien') + '</button>' + (list[0].t === 'led' || list[0].t === 'cap' ? '<button class="btn" type="button" data-act="flip">' + t('Omdraaien') + '</button>' : '') : '') +
-      '<button class="btn" type="button" data-act="dup" title="Ctrl+D">' + t('Dupliceren') + '</button><button class="btn" type="button" data-act="del">' + t('Weghalen') + '</button><button class="btn" type="button" data-act="done">' + t('Klaar') + '</button></div>';
+      [['up', 'up', t('Omhoog')], ['down', 'down', t('Omlaag')], ['left', 'back', t('Naar links')], ['right', 'next', t('Naar rechts')]].map(([k, ic, l]) => '<button class="btn pb-arrow" type="button" data-act="' + k + '" aria-label="' + l + '" title="' + l + '">' + icon(ic) + '</button>').join('') +
+      (list.length === 1 ? '<button class="btn" type="button" data-act="rotate">' + icon('rotate') + t('Draaien') + '</button>' + (list[0].t === 'led' || list[0].t === 'cap' ? '<button class="btn" type="button" data-act="flip">' + icon('flip') + t('Omdraaien') + '</button>' : '') : '') +
+      '<button class="btn" type="button" data-act="dup" title="Ctrl+D">' + icon('copy') + t('Dupliceren') + '</button><button class="btn" type="button" data-act="del">' + icon('trash') + t('Weghalen') + '</button><button class="btn" type="button" data-act="done">' + icon('check') + t('Klaar') + '</button></div>';
   };
   /** Het paneel Eigenschappen: wat het gekozen onderdeel is en wat je eraan kunt veranderen. */
   const props = (): string => {
@@ -626,7 +626,7 @@ export function renderProefbord(start: number | { lesson: Lesson; mode: 'bouw' |
   const btn = (attrs: string, ic: string, label: string, title = '') => '<button class="pb-btn" type="button" ' + attrs + (title ? ' title="' + title + '"' : '') + '>' + icon(ic) + '<span>' + label + '</span></button>';
   const gap = '<span class="pb-gap"></span>';
   const editor =
-    '<div class="pb-previous" id="pb-previous" hidden><button class="btn" type="button" data-previousparts>' +
+    '<div class="pb-previous" id="pb-previous" hidden><button class="btn" type="button" data-previousparts>' + icon('parts') +
     t('Zet ontbrekende onderdelen uit vorige stappen klaar') + '</button></div><div class="pb-ed ' + (embedded ? 'pb-mini' : 'pb-peek') + (hooks.test ? ' pb-testing' : '') + '" id="pb-ed" role="region" aria-label="' + t('Proefbord-editor') + '">' +
     '<div class="pb-bar" role="toolbar" aria-label="' + t('Bewerken') + '">' +
     btn('data-full', 'expand', t('Groot scherm'), t('Over het hele scherm (Esc om terug te gaan)')) + gap +
@@ -648,8 +648,8 @@ export function renderProefbord(start: number | { lesson: Lesson; mode: 'bouw' |
     btn('data-panel="rechts"', 'info', t('Info')) +
     '</div>' +
     '<div class="pb-save stack" id="pb-save" hidden><p class="note">' + t('Je bord wordt vanzelf bewaard op dit toestel. Geef het een naam om het later terug te halen, of bewaar het als bestand.') + '</p>' +
-    '<form class="row" id="pb-saveform"><input class="search" id="pb-name" maxlength="40" placeholder="' + t('Naam, bijvoorbeeld Mijn deurbel') + '" aria-label="' + t('Naam van je bord') + '"><button class="btn primary" type="submit">' + t('Bewaar') + '</button></form>' +
-    '<div class="row"><button class="btn" type="button" data-export>' + t('Bewaar als bestand') + '</button><label class="btn">' + icon('folder') + t('Open een bestand') + '<input type="file" id="pb-file" accept=".json,application/json" hidden></label></div><ul class="pb-saves" id="pb-saves"></ul></div>' +
+    '<form class="row" id="pb-saveform"><input class="search" id="pb-name" maxlength="40" placeholder="' + t('Naam, bijvoorbeeld Mijn deurbel') + '" aria-label="' + t('Naam van je bord') + '"><button class="btn primary" type="submit">' + icon('save') + t('Bewaar') + '</button></form>' +
+    '<div class="row"><button class="btn" type="button" data-export>' + icon('save') + t('Bewaar als bestand') + '</button><label class="btn">' + icon('folder') + t('Open een bestand') + '<input type="file" id="pb-file" accept=".json,application/json" hidden></label></div><ul class="pb-saves" id="pb-saves"></ul></div>' +
     '<div class="pb-body">' +
     '<aside class="pb-left" aria-label="' + t('Onderdelen') + '"><h2 class="pb-h">' + t('Onderdelen') + '</h2><div class="pb-tiles" id="pb-tools" role="toolbar" aria-label="' + t('Onderdelen') + '"></div><div class="pb-info" id="pb-info" aria-live="polite" hidden></div></aside>' +
     '<div class="pb-center">' +

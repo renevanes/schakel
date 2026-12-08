@@ -12,6 +12,7 @@ import { gateFigure, gateLabel, gateShort } from './gate-art';
 import { lang, t } from './i18n';
 import { computerSim } from './pages';
 import { $, C, linkTerms, save, store, view } from './shared';
+import { icon } from './icons';
 import { addColumns, alu, fromBits, gate, latch, rng, subtract, toBits, truthTable, weights, type AluOp, type GateName } from './theory-core';
 import { GAMES, gameIcon } from './games';
 
@@ -59,7 +60,7 @@ const modIcon = (k: string): string => '<svg class="icon" viewBox="0 0 40 40" ar
 const tog = (k: string, label: string, on: boolean): string => '<button class="tog" type="button" data-k="' + k + '" aria-pressed="' + on + '">' + label + '<small>' + (on ? 1 : 0) + '</small></button>';
 const lamp = (on: boolean, label = '', color = '#e0b000'): string => '<span class="lamp' + (on ? ' on' : '') + '" style="--c:' + color + '"><i></i>' + label + '</span>';
 const bitRow = (bits: boolean[], cls = ''): string => '<span class="bitrow ' + cls + '">' + bits.map((b) => '<i class="' + (b ? 'on' : '') + '">' + (b ? 1 : 0) + '</i>').join('') + '</span>';
-const stepper = (k: string, label: string, n: number): string => '<div class="stepper"><span>' + label + '</span><button type="button" data-step="' + k + ':-1" aria-label="−">−</button><b>' + n + '</b><button type="button" data-step="' + k + ':1" aria-label="+">+</button></div>';
+const stepper = (k: string, label: string, n: number): string => '<div class="stepper"><span>' + label + '</span><button type="button" data-step="' + k + ':-1" aria-label="' + t('Minder') + '">' + icon('minus') + '</button><b>' + n + '</b><button type="button" data-step="' + k + ':1" aria-label="' + t('Meer') + '">' + icon('plus') + '</button></div>';
 
 /* Een stroomkring met één of twee schakelaars, achter elkaar of naast elkaar. */
 function loopSvg(kind: 'one' | 'series' | 'parallel', s: boolean[], on: boolean): string {

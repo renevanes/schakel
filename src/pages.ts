@@ -7,6 +7,7 @@ import { dailyGoal } from './practice';
 import { thumb } from './art';
 import { badgeLegend, lessonThumb, metaBadges } from './visuals';
 import { realWorldIcon } from './real-world';
+import { icon as btnIcon } from './icons';
 import { kits } from './kits';
 import { dateText, shops } from './content/catalogus';
 import { applyExtra, priceChanges, readShareCode, seenKey, shareCode, shippingCost, cartLink, choicesOf, filterPlan, groupPlan, orderList, partKind, planOrder, quickOrder, type Kind, type OrderFilter, type PlanLine, type ShopMode } from './order';
@@ -39,7 +40,7 @@ export function renderHome(): void {
   const lamp = C.lessons.find(l => l.slug === 'de-seinlamp')!;
   view.innerHTML = '<section class="landing-hero"><div class="stack"><p class="landing-kicker">' + t('Schakel · Leerwerkplaats') + '</p><h1>' + t('Bouw je eigen computer, lampje voor lampje') + '</h1><p>' + t('Steek draadjes en onderdelen in een prikbord. Eerst maak je een lamp die reageert op jouw knop. Later laat je een zelfgebouwd bord rekenen, onthouden en opdrachten uitvoeren. Je bouwt zonder te solderen.') + '</p><div class="row"><a class="btn primary" href="#les-' + next.id + '">' + (started ? t('Ga verder: ') + next.title : t('Start de eerste les')) + '</a><a href="#projecten">' + t('Kies je bouwproject') + ' →</a></div></div>' +
     homeRoute() + '</section>' +
-    '<section class="stack"><h2>' + t('Probeer de seinlamp') + '</h2><figure class="landing-bench"><div id="lamp-preview"></div><figcaption><b>' + lamp.title + '</b><button type="button" class="btn" id="lamp-switch" aria-pressed="false">' + t('Bedien de knop') + '</button><span id="lamp-result" aria-live="polite"></span></figcaption></figure></section>' +
+    '<section class="stack"><h2>' + t('Probeer de seinlamp') + '</h2><figure class="landing-bench"><div id="lamp-preview"></div><figcaption><b>' + lamp.title + '</b><button type="button" class="btn" id="lamp-switch" aria-pressed="false">' + btnIcon('power') + t('Bedien de knop') + '</button><span id="lamp-result" aria-live="polite"></span></figcaption></figure></section>' +
     '<section class="card stack"><h2>' + t('Van een knop naar een computer') + '</h2><ol class="how">' +
     [[t('Geef een teken'),t('Met een knop stuur je een lamp. Zo geef je iets door met twee standen: aan en uit.')],[t('Laat het bord kiezen en rekenen'),t('Twee knoppen samen bepalen of een slot opent. Met meer van zulke schakelingen kun je getallen optellen.')],[t('Laat het bord iets onthouden'),t('Een computer bewaart een getal terwijl hij de volgende opdracht uitvoert. Met elke druk zie jij welke stap hij zet.')]].map(([h,p]) => '<li><b>'+h+'</b><span>'+p+'</span></li>').join('') + '</ol><p>'+t('Nieuw hier? Begin met Je spullen. Heb je al een project gebouwd? Open de werktafelproeven bij dat project en test je eigen bord.')+'</p></section>' +
     '<section class="stack"><h2>' + t('Waar wil je beginnen?') + '</h2><ul class="tiles">' +
@@ -149,7 +150,7 @@ export function renderOrder(): void {
     const kinds = [...new Set(lines.map((l) => partKind(l.id)))], shops = [...new Set(lines.map((l) => l.pick.shop ?? noShop))];
     const lessons = C.lessons.filter((l) => store.order.includes(l.slug)), n = active();
     return '<div class="obar"><input class="search" type="search" id="oq" aria-label="' + esc(t('Zoek een onderdeel')) + '" value="' + esc(f.q ?? '') + '" placeholder="' + esc(t('Zoek, bijvoorbeeld lampje of 74HC')) + '">' +
-      '<button class="chip" type="button" id="ofilter" aria-expanded="' + drawer + '">' + t('Filters') + (n ? ' (' + n + ')' : '') + '</button></div>' +
+      '<button class="chip" type="button" id="ofilter" aria-expanded="' + drawer + '">' + btnIcon('filter') + t('Filters') + (n ? ' (' + n + ')' : '') + '</button></div>' +
       '<div class="card ofields" id="odrawer"' + (drawer ? '' : ' hidden') + '>' +
       '<label>' + t('Soort') + '<select class="search" id="okind">' + option('', t('Alle soorten'), !f.kind) + kinds.map((k) => option(k, kindName(k), f.kind === k)).join('') + '</select></label>' +
       '<label>' + t('Winkel') + '<select class="search" id="oshop">' + option('', t('Alle winkels'), !f.shop) + shops.map((s) => option(s, s, f.shop === s)).join('') + '</select></label>' +
@@ -157,7 +158,7 @@ export function renderOrder(): void {
       '<label>' + t('Prijs') + '<select class="search" id="omax">' + option('', t('Alle prijzen'), f.max === undefined) + [1, 2, 5].map((m) => option(String(m), t('tot ') + euro(m), f.max === m)).join('') + '</select></label>' +
       '<label>' + t('Volgorde') + '<select class="search" id="osort">' + option('lijst', t('Zoals in de lessen'), !f.sort || f.sort === 'lijst') + option('prijs', t('Goedkoopste eerst'), f.sort === 'prijs') + option('duur', t('Duurste eerst'), f.sort === 'duur') + option('naam', t('Op naam'), f.sort === 'naam') + '</select></label>' +
       '<label class="check"><input type="checkbox" id="ohide"' + (f.hideHave ? ' checked' : '') + '> ' + t('Verberg wat ik al in huis heb') + '</label>' +
-      '<button class="btn" type="button" id="oclear">' + t('Wis filters') + '</button></div>';
+      '<button class="btn" type="button" id="oclear">' + btnIcon('x') + t('Wis filters') + '</button></div>';
   };
   const list = (all: PlanLine[]): string => {
     const lines = filterPlan(C, all, f, store.have, noShop), changed = priceChanges(all, store.seen);
@@ -168,10 +169,10 @@ export function renderOrder(): void {
         return '<li><label><input type="checkbox" id="have-' + l.id + '" data-have="' + l.id + '" aria-label="' + esc(t('Heb ik al')) + '"' + (store.have[l.id] ? ' checked' : '') + '>' + thumb(l.id) + '<span><b>' + p.name + '</b><small>' + p.spec + (l.pick.shop ? ' · ' + (l.pick.url ? '<a href="' + l.pick.url + '" target="_blank" rel="noopener">' + l.pick.shop + ' ↗</a>' : l.pick.shop) : '') + (l.pick.checked && l.pick.price !== null ? ' · ' + t('prijs van ') + dateText(l.pick.checked, lang, true) : '') + (l.pick.soldOut ? ' · <b class="owarn">' + t('niet op voorraad') + '</b>' : '') + (changed[l.id] !== undefined ? ' · <b class="owarn">' + t('was ') + euro(changed[l.id] * l.n) + '</b>' : '') + ((store.extra?.[l.id] ?? 0) > 0 ? ' · ' + (baseN(l.id) ? '+' + store.extra![l.id] + t(' extra') : t('los toegevoegd')) : (store.extra?.[l.id] ?? 0) < 0 ? ' · ' + store.extra![l.id] + t(' minder') : '') + ' · </small><details class="what"><summary>' + t('meer') + '</summary><small>' + p.what + (p.note ? ' ' + p.note : '') + '</small>' +
           (p.mpn ? '<small>' + t('Typenummer: ') + (p.maker ? p.maker + ' ' : '') + p.mpn + '</small>' : '') +
           (other.length ? '<small class="also">' + t('Ook te koop bij: ') + other.map((o) => '<a href="' + o.url + '" target="_blank" rel="noopener">' + o.shop + (o.price === null ? '' : ' ' + euro(o.price * l.n)) + '</a>').join(', ') + '</small>' : '') + '</details></span></label>' +
-          '<span class="oright"><span class="price">' + (l.pick.price === null ? t('zie winkel') : euro(l.pick.price * l.n)) + '</span><span class="ostep"><button type="button" data-step="-1" data-id="' + l.id + '" aria-label="' + esc(t('Eén minder')) + '">−</button><b>' + l.n + '</b><button type="button" data-step="1" data-id="' + l.id + '" aria-label="' + esc(t('Eén extra')) + '">+</button></span></span></li>';
+          '<span class="oright"><span class="price">' + (l.pick.price === null ? t('zie winkel') : euro(l.pick.price * l.n)) + '</span><span class="ostep"><button type="button" data-step="-1" data-id="' + l.id + '" aria-label="' + esc(t('Eén minder')) + '">' + btnIcon('minus') + '</button><b>' + l.n + '</b><button type="button" data-step="1" data-id="' + l.id + '" aria-label="' + esc(t('Eén extra')) + '">' + btnIcon('plus') + '</button></span></span></li>';
       }).join('') + '</ul>' : '<p class="note">' + t('Niets gevonden met deze filters.') + '</p>') +
       (missing.length ? '<label class="oadd">' + t('Los onderdeel toevoegen') + '<select class="search" id="oadd">' + option('', t('Kies een onderdeel'), true) + missing.map((id) => option(id, C.parts[id].name, false)).join('') + '</select></label>' : '') +
-      (store.extra && Object.keys(store.extra).length ? '<button class="chip" type="button" id="oextra-reset">' + t('Aantallen terugzetten zoals de lessen') + '</button>' : '');
+      (store.extra && Object.keys(store.extra).length ? '<button class="chip" type="button" id="oextra-reset">' + btnIcon('again') + t('Aantallen terugzetten zoals de lessen') + '</button>' : '');
   };
   const shopsHtml = (): string => {
     const gs = groups();
@@ -184,14 +185,14 @@ export function renderOrder(): void {
           '<p class="note">' + (cost === null ? t('Verzendkosten: zie de winkel.') : (cost === 0 ? t('Verzending gratis') : t('Verzending ') + euro(cost)) + (ship?.gratisVanaf !== undefined && cost ? t(', gratis vanaf ') + euro(ship.gratisVanaf) + t(' (nog ') + euro(ship.gratisVanaf - g.sum) + ')' : '') + '. ' + t('Nagekeken op ') + dateText(ship!.nagekeken, lang, true) + '.') + '</p>' +
           '<ol class="olines">' + g.lines.map((l) => '<li>' + (l.pick.url ? '<a href="' + l.pick.url + '" target="_blank" rel="noopener">' : '') + l.n + ' × ' + C.parts[l.id].name + (l.pick.url ? '</a>' : '') + (l.pick.sku ? ' <small>' + l.pick.sku + '</small>' : '') + '</li>').join('') + '</ol>' +
           (cart ? '<p class="note">' + t('Met één tik staat alles in je mandje. Je rekent zelf af bij de winkel.') + '</p><div class="row"><a class="btn primary" href="' + esc(cart) + '" target="_blank" rel="noopener">' + t('Zet alles in je mandje bij ') + g.shop + ' ↗</a></div>'
-            : quick ? '<p class="note">' + t('Kopieer de bestelnummers en plak ze bij Snel bestellen. Dan komt alles in één keer in je mandje.') + '</p><div class="row"><button class="btn primary" type="button" data-quick="' + i + '">' + t('Kopieer bestelnummers') + '</button><a class="btn" href="' + quick.url + '" target="_blank" rel="noopener">' + t('Open Snel bestellen ↗') + '</a></div>'
+            : quick ? '<p class="note">' + t('Kopieer de bestelnummers en plak ze bij Snel bestellen. Dan komt alles in één keer in je mandje.') + '</p><div class="row"><button class="btn primary" type="button" data-quick="' + i + '">' + btnIcon('copy') + t('Kopieer bestelnummers') + '</button><a class="btn" href="' + quick.url + '" target="_blank" rel="noopener">' + t('Open Snel bestellen ↗') + '</a></div>'
             : g.shop === noShop ? '' : '<p class="note">' + t('Deze winkel heeft geen link voor een heel mandje. Tik de onderdelen hierboven één voor één aan; ze blijven in je mandje staan tot je afrekent.') + '</p>') +
-          '<div class="row"><button class="btn" type="button" data-copyshop="' + i + '">' + t('Kopieer lijst voor ') + g.shop + '</button></div>' +
-          '<div class="row ostatus">' + (st ? '<button class="btn primary" type="button" data-arrived="' + i + '">' + t('Alles is binnen') + '</button><button class="btn" type="button" data-unorder="' + esc(g.shop) + '">' + t('Toch niet besteld') + '</button>'
-            : g.shop === noShop ? '' : '<button class="btn" type="button" data-ordered="' + esc(g.shop) + '">' + t('Ik heb hier besteld') + '</button>') + '</div></details>';
+          '<div class="row"><button class="btn" type="button" data-copyshop="' + i + '">' + btnIcon('copy') + t('Kopieer lijst voor ') + g.shop + '</button></div>' +
+          '<div class="row ostatus">' + (st ? '<button class="btn primary" type="button" data-arrived="' + i + '">' + btnIcon('inbox') + t('Alles is binnen') + '</button><button class="btn" type="button" data-unorder="' + esc(g.shop) + '">' + btnIcon('x') + t('Toch niet besteld') + '</button>'
+            : g.shop === noShop ? '' : '<button class="btn" type="button" data-ordered="' + esc(g.shop) + '">' + btnIcon('check') + t('Ik heb hier besteld') + '</button>') + '</div></details>';
       }).join('') +
       (arrived().length ? '<p class="note">' + t('Binnen: ') + arrived().map(([s, o]) => s + ' (' + dateText(o.at, lang, true) + ')').join(', ') + '.</p>' : '') +
-      '<p class="note">' + t('Richtprijzen inclusief btw. Bij elk onderdeel staat wanneer de prijs is nagekeken. Verzendkosten zijn de goedkoopste manier naar een adres in Nederland.') + (open ? ' ' + open + (open === 1 ? t(' onderdeel heeft') : t(' onderdelen hebben')) + t(' nog geen prijs.') : '') + '</p><div class="row"><button class="btn" type="button" id="ocopy">' + t('Kopieer de hele bestellijst') + '</button></div><p class="say" id="omsg" aria-live="polite"></p><textarea class="search" id="otext" rows="8" readonly hidden></textarea>';
+      '<p class="note">' + t('Richtprijzen inclusief btw. Bij elk onderdeel staat wanneer de prijs is nagekeken. Verzendkosten zijn de goedkoopste manier naar een adres in Nederland.') + (open ? ' ' + open + (open === 1 ? t(' onderdeel heeft') : t(' onderdelen hebben')) + t(' nog geen prijs.') : '') + '</p><div class="row"><button class="btn" type="button" id="ocopy">' + btnIcon('copy') + t('Kopieer de hele bestellijst') + '</button></div><p class="say" id="omsg" aria-live="polite"></p><textarea class="search" id="otext" rows="8" readonly hidden></textarea>';
   };
   const arrived = () => Object.entries(store.orders ?? {}).filter(([, o]) => o.status === 'binnen');
   const summary = (): string => {
@@ -201,20 +202,20 @@ export function renderOrder(): void {
     const busy = store.order.length || Object.values(store.have).some(Boolean) || Object.keys(store.extra ?? {}).length || Object.keys(store.orders ?? {}).length;
     return '<div class="card osum"><span><b>' + (n ? n + (n === 1 ? t(' onderdeel') : t(' onderdelen')) + ' · ' + gs.length + (gs.length === 1 ? t(' winkel') : t(' winkels')) : t('Nog niets te bestellen')) + '</b><small>' + store.order.length + (store.order.length === 1 ? t(' les') : t(' lessen')) + t(' gekozen') + (ordered ? ' · ' + t('besteld bij ') + ordered + t(' van ') + gs.length : '') + '</small></span>' +
       '<span class="price">' + euro(total + ship) + '<small>' + (n ? t('waarvan ') + euro(ship) + t(' verzending') + (unknown ? ' + ' + unknown + t(' onbekend') : '') : '') + '</small></span>' +
-      (incoming ? '<div class="say oshared" role="status">' + t('Je hebt een gedeelde bestellijst geopend met ') + incoming.order.length + (incoming.order.length === 1 ? t(' les') : t(' lessen')) + '. <div class="row"><button class="chip" type="button" id="otake">' + t('Neem deze lijst over') + '</button><button class="chip" type="button" id="oskip">' + t('Houd mijn eigen lijst') + '</button></div></div>' : '') +
-      (incoming ? '' : undo ? '<p class="say" role="status">' + t('Je bestelling is gewist.') + ' <button class="chip" type="button" id="oundo">' + t('Ongedaan maken') + '</button></p>'
-        : '<div class="row oacts">' + (n ? '<button class="chip" type="button" id="oshare">' + t('Delen') + '</button>' + (HAS_PRINT ? '<button class="chip" type="button" id="oprintbtn">' + t('Printen') + '</button>' : '') : '') + (busy ? '<button class="chip" type="button" id="oreset">' + t('Begin opnieuw') + '</button>' : '') + '</div><p class="say" id="osay" aria-live="polite"></p><textarea class="search" id="osharetext" rows="3" readonly hidden></textarea>') + '</div>';
+      (incoming ? '<div class="say oshared" role="status">' + t('Je hebt een gedeelde bestellijst geopend met ') + incoming.order.length + (incoming.order.length === 1 ? t(' les') : t(' lessen')) + '. <div class="row"><button class="chip" type="button" id="otake">' + btnIcon('check') + t('Neem deze lijst over') + '</button><button class="chip" type="button" id="oskip">' + btnIcon('x') + t('Houd mijn eigen lijst') + '</button></div></div>' : '') +
+      (incoming ? '' : undo ? '<p class="say" role="status">' + t('Je bestelling is gewist.') + ' <button class="chip" type="button" id="oundo">' + btnIcon('undo') + t('Ongedaan maken') + '</button></p>'
+        : '<div class="row oacts">' + (n ? '<button class="chip" type="button" id="oshare">' + btnIcon('share') + t('Delen') + '</button>' + (HAS_PRINT ? '<button class="chip" type="button" id="oprintbtn">' + btnIcon('print') + t('Printen') + '</button>' : '') : '') + (busy ? '<button class="chip" type="button" id="oreset">' + btnIcon('again') + t('Begin opnieuw') + '</button>' : '') + '</div><p class="say" id="osay" aria-live="polite"></p><textarea class="search" id="osharetext" rows="3" readonly hidden></textarea>') + '</div>';
   };
   /** Een nette lijst per winkel, alleen zichtbaar op papier. */
   const printHtml = (): string => '<div id="oprint"><h1>' + t('Bestellijst Schakel') + '</h1><p>' + t('Lessen: ') + C.lessons.filter((l) => store.order.includes(l.slug)).map((l) => l.title).join(', ') + '</p>' +
     groups().map((g) => '<h2>' + g.shop + '</h2><table><tbody>' + g.lines.map((l) => '<tr><td>☐</td><td>' + l.n + ' ×</td><td>' + C.parts[l.id].name + (l.pick.sku ? ' (' + l.pick.sku + ')' : '') + '</td><td>' + (l.pick.price === null ? '' : euro(l.pick.price * l.n)) + '</td></tr>').join('') + '</tbody></table>').join('') + '</div>';
-  const drawList = (): void => { $('#olist').innerHTML = list(plan()); const b = document.getElementById('ofilter'); if (b) b.textContent = t('Filters') + (active() ? ' (' + active() + ')' : ''); };
+  const drawList = (): void => { $('#olist').innerHTML = list(plan()); const b = document.getElementById('ofilter'); if (b) b.innerHTML = btnIcon('filter') + t('Filters') + (active() ? ' (' + active() + ')' : ''); };
   const drawShops = (): void => { const el = document.getElementById('oshops'); if (el) { const openNow = new Set([...el.querySelectorAll<HTMLElement>('details[open]')].map((d) => d.dataset.open)); el.innerHTML = shopsHtml(); el.querySelectorAll<HTMLDetailsElement>('details[data-open]').forEach((d) => { if (openNow.has(d.dataset.open)) d.open = true; }); } const sum = document.getElementById('osum'); if (sum) sum.innerHTML = summary(); };
   const panel = (): string => {
     const all = plan(), mode = store.shopMode ?? 'advies';
     if (tab === 'lessen') return '<p class="note">' + t('Kies een startdoos per hoofdstuk, of tik losse lessen aan. Onderdelen gebruik je opnieuw, dus je koopt ze maar één keer.') + '</p>' +
-      '<b>' + t('Startdozen') + '</b><div class="row">' + kits(C).map((k) => '<button class="chip" type="button" data-kit="' + k.chapter + '" title="' + esc(k.items.map((i) => (i.n > 1 ? i.n + ' × ' : '') + C.parts[i.part].name).join(', ')) + '">' + t('Doos ') + k.title + ' · ' + euro(k.cost) + '</button>').join('') + '</div>' +
-      '<b>' + t('Of kies losse lessen') + '</b><div class="row"><button class="chip" type="button" data-pick="all">' + t('Alle lessen') + '</button><button class="chip" type="button" data-pick="none">' + t('Geen') + '</button></div>' +
+      '<b>' + t('Startdozen') + '</b><div class="row">' + kits(C).map((k) => '<button class="chip" type="button" data-kit="' + k.chapter + '" title="' + esc(k.items.map((i) => (i.n > 1 ? i.n + ' × ' : '') + C.parts[i.part].name).join(', ')) + '">' + btnIcon('box') + t('Doos ') + k.title + ' · ' + euro(k.cost) + '</button>').join('') + '</div>' +
+      '<b>' + t('Of kies losse lessen') + '</b><div class="row"><button class="chip" type="button" data-pick="all">' + btnIcon('check') + t('Alle lessen') + '</button><button class="chip" type="button" data-pick="none">' + btnIcon('x') + t('Geen') + '</button></div>' +
       chapters.map((ch) => {
         const ls = chapterLessons(ch.id).filter((l) => l.parts.length), on = ls.filter((l) => store.order.includes(l.slug)).length;
         return '<details class="card fold opick" data-open="ch' + ch.id + '"><summary>' + t('Hoofdstuk ') + ch.title + ' <small>' + on + '/' + ls.length + '</small></summary><div class="row"><button class="chip head" type="button" aria-pressed="' + (on === ls.length) + '" data-chapter="' + ch.id + '">' + t('Hele hoofdstuk') + '</button>' +
@@ -231,7 +232,7 @@ export function renderOrder(): void {
     let fresh = false;
     for (const l of plan()) if (l.pick.price !== null && store.seen?.[seenKey(l)] === undefined) { (store.seen ??= {})[seenKey(l)] = l.pick.price; fresh = true; }
     if (fresh) save();
-    const tabs: [Tab, string][] = [['lessen', t('1. Lessen')], ['lijst', t('2. Lijst')], ['winkels', t('3. Bestellen')]];
+    const tabs: [Tab, string][] = [['lessen', btnIcon('book') + t('1. Lessen')], ['lijst', btnIcon('list') + t('2. Lijst')], ['winkels', btnIcon('cart') + t('3. Bestellen')]];
     view.innerHTML =
       '<section class="stack"><h1>' + t('Bestellen') + '</h1><div id="osum"></div>' +
       '<div class="otabs" role="tablist">' + tabs.map(([id, label]) => '<button type="button" role="tab" aria-selected="' + (tab === id) + '" data-tab="' + id + '">' + label + '</button>').join('') + '</div>' +
@@ -437,14 +438,14 @@ export function computerSim(el: HTMLElement): void {
       '<div class="cpu-parts"><span class="' + (timer ? 'on' : '') + '">' + t('Tikker') + '</span><span>' + t('Teller') + ': ' + t('stap') + ' ' + (pc + 1) + '</span><span>' + t('Rekenblok') + '</span><span>' + t('Register') + ': ' + reg + '</span></div>' +
       '<div class="cpu-out"><span class="bignum">' + reg + '</span><span class="lamps">' + bits.map((b) => '<span class="lamp' + (reg & b ? ' on' : '') + '" style="--c:#2fb457"><i></i>' + b + '</span>').join('') + '</span></div>' +
       '<p class="say" aria-live="polite">' + (halted ? t('De computer is gestopt na ') + ticks + t(' tikken.') : ticks ? t('Tik ') + ticks + '. ' + t('Nu aan de beurt: stap ') + (pc + 1) + '.' : t('Zet opdrachten in het geheugen en druk op Start.')) + '</p>' +
-      '<div class="row"><button class="btn primary" type="button" data-run>' + (timer ? t('Pauze') : t('Start')) + '</button><button class="btn" type="button" data-step>' + t('Eén stap') + '</button><button class="btn" type="button" data-reset>' + t('Opnieuw') + '</button></div>' +
+      '<div class="row"><button class="btn primary" type="button" data-run>' + (timer ? btnIcon('pause') + t('Pauze') : btnIcon('play') + t('Start')) + '</button><button class="btn" type="button" data-step>' + btnIcon('step') + t('Eén stap') + '</button><button class="btn" type="button" data-reset>' + btnIcon('again') + t('Opnieuw') + '</button></div>' +
       '<h3>' + t('Het geheugen: jouw programma') + '</h3><ol class="prog">' + prog.map((ins, i) => {
         const num = ins.op === 'add' || ins.op === 'sub' || ins.op === 'jump';
         return '<li class="' + (i === pc && !halted ? 'cur' : '') + '"><span class="n">' + (i + 1) + '</span><button class="chip" type="button" data-op="' + i + '">' + name(ins.op) + '</button>' +
-          (num ? '<span class="stepper"><button type="button" data-dn="' + i + '" aria-label="' + t('Minder') + '">−</button><b>' + ins.n + '</b><button type="button" data-up="' + i + '" aria-label="' + t('Meer') + '">+</button></span>' : '') + '</li>';
+          (num ? '<span class="stepper"><button type="button" data-dn="' + i + '" aria-label="' + t('Minder') + '">' + btnIcon('minus') + '</button><b>' + ins.n + '</b><button type="button" data-up="' + i + '" aria-label="' + t('Meer') + '">' + btnIcon('plus') + '</button></span>' : '') + '</li>';
       }).join('') + '</ol>' +
       '<p class="note">' + t('Tik op een opdracht om een andere te kiezen. Met − en + kies je het getal.') + '</p>' +
-      '<h3>' + t('Voorbeelden') + '</h3><div class="row">' + EXAMPLES.map(([label], i) => '<button class="chip" type="button" data-ex="' + i + '">' + label + '</button>').join('') + '<button class="chip" type="button" data-clear>' + t('Leeg geheugen') + '</button></div>' +
+      '<h3>' + t('Voorbeelden') + '</h3><div class="row">' + EXAMPLES.map(([label], i) => '<button class="chip" type="button" data-ex="' + i + '">' + label + '</button>').join('') + '<button class="chip" type="button" data-clear>' + btnIcon('trash') + t('Leeg geheugen') + '</button></div>' +
       '<h3>' + t('Opdrachten') + '</h3><ul class="goals">' + GOALS.map(([g], i) => '<li class="' + (done.has(i) ? 'ok' : '') + '">' + (done.has(i) ? '✓ ' : '') + g + '</li>').join('') + '</ul></div>';
   };
 

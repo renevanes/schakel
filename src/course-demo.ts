@@ -1,4 +1,5 @@
 import { t } from './i18n';
+import { icon } from './icons';
 import { toBits } from './theory-core';
 
 type Command = 'LADEN' | 'ERBIJ' | 'TONEN' | 'STOP';
@@ -48,7 +49,7 @@ export function mountCourseDemo(root: HTMLElement, key: string): void {
   let a = false, b = false, value = 0, saved = false, ticks = 0, swapped = false;
   const isProgram = ['processor','programma','intro'].includes(key);
   const control = (id: string, label: string, toggle = false, primary = false) => '<button class="btn' + (primary ? ' primary' : '') +
-    '" type="button" data-lab="' + id + '"' + (toggle ? ' aria-pressed="false"' : '') + '>' + label + '</button>';
+    '" type="button" data-lab="' + id + '"' + (toggle ? ' aria-pressed="false"' : '') + '>' + icon(({ tick: 'clock', reset: 'again', swap: 'swap', save: 'save' } as Record<string, string>)[id] ?? '') + label + '</button>';
   const buttons = isProgram
     ? control('tick', t('Volgende tik'), false, true) + control('reset', t('Opnieuw beginnen')) +
       (key !== 'processor' ? control('swap', t('Andere volgorde'), true) : '')
