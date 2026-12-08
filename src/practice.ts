@@ -28,7 +28,7 @@ export function renderPractice(target?:Lesson): void {
     view.innerHTML='<section class="stack"><a href="#leren">'+t('← Alle lessen')+'</a><h1>'+heading+'</h1><div id="exercise" class="card stack practice"></div></section>';
     const el=view.querySelector<HTMLElement>('#exercise')!;
     if (!card) {
-      el.innerHTML='<h2 tabindex="-1">'+t('Ronde klaar')+'</h2>'+award+'<p>'+firstWins+' / '+cards.length+' '+t('in één keer goed')+'</p><p>'+dailyGoal()+'</p><p>'+back.goal+'</p><div class="row"><a class="btn primary" href="#les-'+back.id+'">'+t('Naar de les')+'</a><a class="btn" href="#leren">'+t('Bouwen')+'</a></div>';
+      el.innerHTML='<h2 tabindex="-1">'+t('Ronde klaar')+'</h2>'+award+'<p>'+firstWins+' / '+cards.length+' '+t('in één keer goed')+'</p><p>'+dailyGoal()+'</p><p>'+back.goal+'</p><div class="row"><a class="btn primary" href="#les-'+back.id+'">'+t('Naar de les')+'</a><a class="btn" href="#leren">'+t('Lessen')+'</a></div>';
       el.querySelector('h2')?.focus();return;
     }
     const retry=index>=cards.length;

@@ -35,7 +35,7 @@ const best = (k: string, score: number): boolean => {
 };
 const head = (k: GameKey, how: string) => {
   const g = GAMES().find((x) => x.key === k)!;
-  return '<a class="back" href="#theorie">' + t('← Leren') + '</a><section class="stack"><div class="game-head">' + gameIcon(k) + '<div><h1>' + g.title + '</h1><p class="note">' + how + '</p></div></div>';
+  return '<a class="back" href="#leren">' + t('← Lessen') + '</a><section class="stack"><div class="game-head">' + gameIcon(k) + '<div><h1>' + g.title + '</h1><p class="note">' + how + '</p></div></div>';
 };
 const lampEl = (on: boolean, label = '') => '<span class="lamp' + (on ? ' on' : '') + '" style="--c:#e0b000"><i></i>' + label + '</span>';
 const seed = () => Math.floor(Math.random() * 1e6);
@@ -45,7 +45,7 @@ export function renderGame(key: string): void {
   if (key === 'bits-op-tijd') return bitsGame();
   if (key === 'optelrace') return sumGame();
   if (key === 'poortdetective') return detectiveGame();
-  location.hash = '#theorie';
+  location.hash = '#leren';
 }
 
 /* ---------- Poortpuzzel ---------- */

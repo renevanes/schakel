@@ -1,3 +1,4 @@
+import { machineTeaser, prepareMachineTeaser } from './course';
 import { conceptFigure, enableConceptZoom } from './concepts';
 import { BoardPlan } from './board-plan';
 import { scoped } from './profiles';
@@ -64,10 +65,11 @@ export function renderHome(): void {
 export function renderLearn(selected?: number): void {
   const next = nextLesson(), done = doneCount(), all = C.lessons.length;
   view.innerHTML =
-    '<section class="stack"><h1>' + t('Bouwen') + '</h1><p class="lead">' + t('Van je eerste lampje tot een computer. Elke les bouwt voort op de vorige.') + '</p>' +
+    '<section class="stack"><h1>' + t('Lessen') + '</h1><p class="lead">' + t('Van je eerste lampje tot een computer. In elke les lees je eerst wat je gaat doen en waarom, daarna bouw je het. Wil je sneller naar het bouwen? Kies dan Snel aan het begin van de les.') + '</p>' +
     '<details class="card"><summary>' + t('Wat betekenen tijd en niveau?') + '</summary>' + badgeLegend() + '<p>' + t('De tijd is een schatting voor je eerste keer, inclusief uitleg en uitproberen. Bij een bouwles telt het bouwen op je prikbord mee.') + '</p><p>' + t('Instap: je kunt meteen beginnen. Een stap verder: je gebruikt iets uit een eerdere les. Uitdagend: je combineert meerdere schakelingen en controleert ze één voor één.') + '</p></details>' +
     '<div class="card stack"><p class="total"><span>' + done + t(' van ') + all + t(' lessen klaar') + '</span><a href="#voortgang">' + t('Mijn voortgang') + '</a></p><div class="bar"><i style="width:' + (done / all) * 100 + '%"></i></div>' +
     '<div class="row"><a class="btn primary" href="#les-' + next.id + '">' + (done ? t('Ga verder: ') : t('Begin: ')) + next.title + '</a></div></div></section>' +
+    machineTeaser() +
     '<section class="stack">' + C.chapters.map((ch) => {
       const ls = chapterLessons(ch.id), n = ls.filter((l) => store.done[l.slug]).length;
       const head = icon(ch.icon) + '<span><b>' + ch.title + '</b><small>' + ch.sub + '</small></span>';
@@ -77,9 +79,10 @@ export function renderLearn(selected?: number): void {
         (ch.soon ?? []).map((x) => '<li class="later"><span class="n">…</span><span><b>' + x + '</b><small>' + t('Volgt') + '</small></span></li>').join('') +
         '</ol></details>';
     }).join('') + '</section>' +
-    '<section class="card stack"><h2>' + t('Dagelijkse oefenronde') + '</h2><p>' + t('Drie korte vragen over je lessen. Wat je lastig vond, komt terug.') + '</p><p class="note">' + dailyGoal() + '</p><div class="row"><a class="btn" href="#oefenen">' + t('Start de oefenronde') + '</a></div></section>' +
+    '<section class="card stack"><h2>' + t('Dagelijkse oefenronde') + '</h2><p>' + t('Drie korte vragen over je lessen. Wat je lastig vond, komt terug.') + '</p><p class="note">' + dailyGoal() + '</p><div class="row"><a class="btn" href="#oefenen">' + icon('play') + t('Start de oefenronde') + '</a></div></section>' +
     '<section class="card stack"><h2>' + t('Proefbord') + '</h2><p>' + t('Bouw zelf een schakeling op je scherm, met opdrachten. Schakel rekent meteen na of het werkt.') + '</p><div class="row"><a class="btn" href="#proefbord">' + t('Open het proefbord') + '</a></div></section>' +
     rewardPanel();
+  prepareMachineTeaser();
 }
 
 /* ================= Mijn voortgang ================= */
