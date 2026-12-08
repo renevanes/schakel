@@ -81,3 +81,30 @@
 .month-card h2 { margin: 0; }
 .gallery { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); }
 .gallery h3, .gallery p { margin: 0; }
+
+/* ---------- Onderdelen aan de aansluitingen (pad Sensoren) ---------- */
+.kit .note { margin: 0; }
+.kit-parts { display: grid; gap: 8px; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); }
+.kp { display: flex; gap: 8px; align-items: center; padding: 8px; border-radius: 12px; border: 2px solid var(--line); background: var(--surface); color: inherit; font: inherit; text-align: left; flex-wrap: wrap; }
+.kp > span { display: flex; flex-direction: column; min-width: 0; flex: 1; }
+.kp small { color: var(--muted); font-size: 12px; }
+.kp output { font-weight: 700; font-variant-numeric: tabular-nums; font-size: 14px; }
+.kp-slide input { width: 100%; flex-basis: 100%; }
+button.kp { cursor: pointer; min-height: 44px; }
+button.kp[aria-pressed="true"] { border-color: var(--hl); }
+.kp-art { width: 40px; height: 40px; flex: none; }
+.kp-pcb { fill: #2f6f4f; stroke: #1d4733; stroke-width: 1; }
+.kp-metal { fill: #c9ced6; stroke: #7d848f; stroke-width: 1; }
+.kp-line { stroke: #f2f2f2; stroke-width: 4; stroke-linecap: round; fill: none; }
+.kp-servo .kp-line { stroke: #e9c46a; }
+.kp-arm { transition: transform .3s ease; }
+.kp-glow { fill: #f4f1e8; stroke: #9a9a9a; stroke-width: 1; }
+.kp-lamp.on .kp-glow { fill: #ffd23f; filter: drop-shadow(0 0 4px #ffcc33); }
+.kp-drop, .kp-wave { fill: none; stroke: #4a90d9; stroke-width: 2; stroke-linecap: round; opacity: .15; }
+.kp-zoemer .kp-wave { stroke: #e76f51; }
+.kp.on .kp-drop, .kp.on .kp-wave { opacity: 1; }
+.kp-spin { transform-origin: 20px 20px; }
+.kp-ventilator.on .kp-spin { animation: kp-spin .5s linear infinite; }
+.kp.on { border-color: var(--ok); }
+@keyframes kp-spin { to { transform: rotate(360deg); } }
+@media (prefers-reduced-motion: reduce) { .kp-ventilator.on .kp-spin { animation-duration: 3s; } .kp-arm { transition: none; } }

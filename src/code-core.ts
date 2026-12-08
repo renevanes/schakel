@@ -23,7 +23,11 @@ export const IMAGES: Record<ImageName, string> = {
   alles: '99999:99999:99999:99999:99999',
 };
 
-export type Sensor = 'temperatuur' | 'licht' | 'kompas' | 'kantel' | RobotSensor;
+export type Sensor = 'temperatuur' | 'licht' | 'kompas' | 'kantel' | RobotSensor | PinSensor;
+/** Wat er op de grote aansluitingen 0, 1 en 2 binnenkomt, van 0 tot 1023 (read_analog). */
+export type PinSensor = 'pin0' | 'pin1' | 'pin2';
+export const PIN_SENSORS: PinSensor[] = ['pin0', 'pin1', 'pin2'];
+export type Pin = 0 | 1 | 2;
 /** De sensoren van de robotauto: afstand in centimeters, en 1 als een lijnvolger op zwart staat. */
 export type RobotSensor = 'afstand' | 'lijnL' | 'lijnR';
 export const ROBOT_SENSORS: RobotSensor[] = ['afstand', 'lijnL', 'lijnR'];
@@ -48,7 +52,9 @@ export type Stmt =
   | { k: 'zet'; n: string; e: Expr }
   | { k: 'verhoog'; n: string; e: Expr }
   | { k: 'motoren'; l: number; r: number }
-  | { k: 'stop' };
+  | { k: 'stop' }
+  | { k: 'pin'; p: Pin; aan: boolean }
+  | { k: 'servo'; p: Pin; hoek: number };
 
 export type Slot = 'start' | 'steeds' | 'knopA' | 'knopB' | 'schud';
 export const SLOTS: Slot[] = ['start', 'knopA', 'knopB', 'schud', 'steeds'];
@@ -76,9 +82,20 @@ export const glyph = (ch: string): string => FONT[ch.toUpperCase()] ?? FONT['?']
 const rows = (pattern: string): number[] => pattern.split(':').join('').split('').map(Number);
 
 /* ---------- Het bordje ---------- */
-export interface Inputs { temperatuur: number; licht: number; kompas: number; kantel: number }
-export interface Board extends Inputs { leds: number[]; t: number; held: { A: boolean; B: boolean }; pressed: { A: boolean; B: boolean }; shaken: boolean; vars: Record<string, number> }
-export const newBoard = (): Board => ({ leds: Array(25).fill(0), t: 0, held: { A: false, B: false }, pressed: { A: false, B: false }, shaken: false, vars: {}, temperatuur: 21, licht: 128, kompas: 0, kantel: 0 });
+export interface Inputs { temperatuur: number; licht: number; kompas: number; kantel: number; pin0: number; pin1: number; pin2: number }
+/** out: wat het programma op een aansluiting zet (0 of 1); servo: de hoek van een servo op die aansluiting, of null. */
+export interface Board extends Inputs { leds: number[]; t: number; held: { A: boolean; B: boolean }; pressed: { A: boolean; B: boolean }; shaken: boolean; vars: Record<string, number>; out: number[]; servo: (number | null)[] }
+export const newBoard = (): Board => ({ leds: Array(25).fill(0), t: 0, held: { A: false, B: false }, pressed: { A: false, B: false }, shaken: false, vars: {}, temperatuur: 21, licht: 128, kompas: 0, kantel: 0, pin0: 0, pin1: 0, pin2: 0, out: [0, 0, 0], servo: [null, null, null] });
+
+/* ---------- Onderdelen aan de aansluitingen ---------- */
+/** Ingangen: bodemvochtsensor, deurcontact (schakelaar) en draaiknop. Uitgangen: lamp, ventilator, pomp, zoemer en servo. */
+export type PartKind = 'vocht' | 'schakelaar' | 'draaiknop' | 'lamp' | 'ventilator' | 'pomp' | 'zoemer' | 'servo';
+export const INPUT_PARTS: PartKind[] = ['vocht', 'schakelaar', 'draaiknop'];
+export interface KitPart { pin: Pin; kind: PartKind }
+/** Wat er in een les aan het bordje vastzit. */
+export interface Kit { parts: KitPart[] }
+/** Een pomp maakt de grond natter: zoveel per seconde op de vochtsensor. */
+const PUMP_PER_S = 250;
 
 /** Een eenvoudige voorspelbare dobbelsteen, zodat een test steeds hetzelfde ziet. */
 function rng(seed: number): () => number { let s = seed >>> 0; return () => { s = (s * 1664525 + 1013904223) >>> 0; return s / 4294967296; }; }
@@ -101,7 +118,7 @@ export class Runner {
   steps = 0;
   /** De robotauto, als het programma in een speelveld rijdt. */
   robot: Robot | null;
-  constructor(readonly prog: Program, seed = 1, world?: World) { this.random = rng(seed); this.gen = this.main(); this.robot = world ? new Robot(world) : null; }
+  constructor(readonly prog: Program, seed = 1, world?: World, readonly kit?: Kit) { this.random = rng(seed); this.gen = this.main(); this.robot = world ? new Robot(world) : null; }
 
   private value(e: Expr): number {
     const b = this.board;
@@ -153,6 +170,8 @@ export class Runner {
         case 'verhoog': b.vars[s.n] = (b.vars[s.n] ?? 0) + this.value(s.e); break;
         case 'motoren': this.robot?.drive(s.l, s.r); break;
         case 'stop': this.robot?.drive(0, 0); break;
+        case 'pin': b.out[s.p] = s.aan ? 1 : 0; break;
+        case 'servo': b.servo[s.p] = Math.max(0, Math.min(180, s.hoek)); break;
       }
     }
   }
@@ -179,7 +198,15 @@ export class Runner {
       const step = Math.min(this.wait, end - this.board.t, this.robot ? PHYS_MS : Infinity);
       this.wait -= step; this.board.t += step;
       this.robot?.step(step);
+      if (this.kit) this.plant(step);
     }
+  }
+  /** Een pomp die aanstaat maakt de grond bij de vochtsensor natter. */
+  private plant(ms: number): void {
+    const pump = this.kit!.parts.find((x) => x.kind === 'pomp'), wet = this.kit!.parts.find((x) => x.kind === 'vocht');
+    if (!pump || !wet || !this.board.out[pump.pin]) return;
+    const k = ('pin' + wet.pin) as PinSensor;
+    this.board[k] = Math.min(1023, this.board[k] + (PUMP_PER_S * ms) / 1000);
   }
   /** Een knop indrukken en loslaten, zoals een vinger dat doet. */
   press(b: 'A' | 'B'): void { this.board.pressed[b] = true; }
@@ -195,7 +222,7 @@ export const isGlyph = (leds: number[], ch: string): boolean => screen(leds) ===
 export const litCount = (leds: number[]): number => leds.filter((v) => v > 0).length;
 
 /* ---------- Naar Python, voor het echte bordje ---------- */
-const PY_SENSOR: Record<Sensor, string> = { temperatuur: 'temperature()', licht: 'display.read_light_level()', kompas: 'compass.heading()', kantel: 'accelerometer.get_x()', afstand: 'afstand()', lijnL: 'lijn_links()', lijnR: 'lijn_rechts()' };
+const PY_SENSOR: Record<Sensor, string> = { temperatuur: 'temperature()', licht: 'display.read_light_level()', kompas: 'compass.heading()', kantel: 'accelerometer.get_x()', afstand: 'afstand()', lijnL: 'lijn_links()', lijnR: 'lijn_rechts()', pin0: 'pin0.read_analog()', pin1: 'pin1.read_analog()', pin2: 'pin2.read_analog()' };
 const pyName = (n: string): string => { const c = n.normalize('NFD').replace(/[^A-Za-z0-9_]/g, '_').replace(/^(\d)/, '_$1'); return c || 'x'; };
 function pyExpr(e: Expr): string {
   switch (e.k) {
@@ -224,6 +251,8 @@ function pyLines(list: Stmt[], pad: string, vars: Set<string>): string[] {
       case 'verhoog': vars.add(pyName(s.n)); out.push(pad + pyName(s.n) + ' += ' + pyExpr(s.e)); break;
       case 'motoren': out.push(pad + 'motoren(' + s.l + ', ' + s.r + ')'); break;
       case 'stop': out.push(pad + 'motoren(0, 0)'); break;
+      case 'pin': out.push(pad + 'pin' + s.p + '.write_digital(' + (s.aan ? 1 : 0) + ')'); break;
+      case 'servo': out.push(pad + 'servo(pin' + s.p + ', ' + Math.max(0, Math.min(180, s.hoek)) + ')'); break;
     }
   }
   return out;
@@ -261,6 +290,15 @@ const ROBOT_PY = [
 ];
 
 /** Het programma als MicroPython voor de micro:bit. Hetzelfde gedrag als de Runner hierboven. */
+export const usesServo = (p: Program): boolean => JSON.stringify(p).includes('"k":"servo"');
+/** Hulpje voor een servo: een puls van 0,5 tot 2,5 milliseconde, elke 20 milliseconden. */
+const SERVO_PY = [
+  '# Servo: van 0 tot 180 graden.',
+  'def servo(pin, hoek):',
+  '    pin.set_analog_period(20)',
+  '    pin.write_analog(int(26 + hoek * 102 / 180))',
+  '',
+];
 export function toPython(p: Program): string {
   const vars = new Set<string>();
   const start = pyLines(p.start, '', vars);
@@ -272,7 +310,7 @@ export function toPython(p: Program): string {
   loop.push(...pyLines(p.steeds, '    ', vars));
   const inLoop = [...vars];
   const globals = inLoop.length && (p.knopA.length || p.knopB.length || p.schud.length || p.steeds.length);
-  return ['from microbit import *', ...(usesRandom(p) ? ['import random'] : []), ...(usesRobot(p) ? ROBOT_PY : ['']),
+  return ['from microbit import *', ...(usesRandom(p) ? ['import random'] : []), ...(usesRobot(p) ? ROBOT_PY : ['']), ...(usesServo(p) ? SERVO_PY : []),
     /* Een variabele die je nergens bij start een waarde geeft, begint op 0, net als op het scherm. */
     ...inLoop.filter((v) => !start.some((l) => l.startsWith(v + ' = '))).map((v) => v + ' = 0'),
     ...start, ...(globals || start.length ? [''] : []), 'while True:', ...loop, '    sleep(' + LOOP_MS + ')', ''].join('\n');

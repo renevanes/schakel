@@ -6,6 +6,7 @@
 import type { Content, Lesson } from './content/types';
 import { CODE_CHAPTERS, CODE_LESSONS, type CodeChapterDef, type CodeLessonDef } from './content/code-lessen';
 import { ROBOT_CHAPTERS, ROBOT_LESSONS } from './content/robot-lessen';
+import { SENSOR_CHAPTERS, SENSOR_LESSONS } from './content/sensor-lessen';
 import { lang, t } from './i18n';
 
 export type PathKey = 'computer' | 'programmeren' | 'robots' | 'sensoren';
@@ -51,8 +52,8 @@ export const PATHS: PathDef[] = [
   },
   {
     key: 'sensoren', title: t('Sensoren en slim huis'), sub: t('Meet licht, warmte en vocht en laat je huis slim reageren'), icon: 'plant',
-    chapters: [], planned: [t('Meten'), t('Schakelen met een motor en een relais'), t('Plant en weer'), t('Alarm en slot')],
-    needs: t('Een micro:bit en een paar sensoren. Bestellen laat per les zien wat je nodig hebt.'),
+    chapters: [], planned: [], code: true,
+    needs: t('Een micro:bit met een paar losse onderdelen: een vochtsensor, een servo, een ventilatortje of pompje met schakelmodule, een zoemer en een deurcontact. Alles kun je eerst op het scherm proberen.'),
     learn: t('Hoe apparaten in huis meten en zelf iets aanzetten.'), after: ['het-nachtlampje', 'het-alarm'],
   },
 ];
@@ -70,7 +71,7 @@ export const pathLessons = (c: Content, p: PathDef): Lesson[] => p.chapters.flat
 export const pathOfLesson = (l: Lesson): PathDef => PATHS.find((p) => p.chapters.includes(l.chapter)) ?? PATHS[0];
 /** De programmeerlessen van een pad: Robots heeft eigen lessen met een speelveld, Programmeren de gewone. */
 export function codeSet(key: string): { lessons: CodeLessonDef[]; chapters: CodeChapterDef[] } {
-  return key === 'robots' ? { lessons: ROBOT_LESSONS, chapters: ROBOT_CHAPTERS } : { lessons: CODE_LESSONS, chapters: CODE_CHAPTERS };
+  return key === 'robots' ? { lessons: ROBOT_LESSONS, chapters: ROBOT_CHAPTERS } : key === 'sensoren' ? { lessons: SENSOR_LESSONS, chapters: SENSOR_CHAPTERS } : { lessons: CODE_LESSONS, chapters: CODE_CHAPTERS };
 }
 /** Zoek een programmeerles in alle paden, met het pad waar hij bij hoort. */
 export function findCodeLesson(slug: string): { lesson: CodeLessonDef; path: PathDef } | undefined {
