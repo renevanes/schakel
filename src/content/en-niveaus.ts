@@ -1,0 +1,121 @@
+/** English texts per age level. See niveaus.ts. In English the parts are called board, light, brake, button, valve, block, bucket and gatekeeper; the real name follows in brackets. */
+import type { LevelTexts } from './niveaus';
+
+export const niveausEn: LevelTexts = {
+  'je-spullen': {
+    bouwer: { learn: 'You recognise every part by its shape and know what it does in a circuit.', snap: 'You now know the building blocks: brake (resistor), light (LED), button (switch), valve (transistor), block (chip) and bucket (capacitor). Every lesson says which part goes in which hole, so there is nothing to memorise.' },
+    maker: { learn: 'Component overview: passive (resistor, capacitor, LDR), active (NPN transistor, 74HC logic, NE555) and the LED as indicator.', snap: 'All circuits run on 5 V. LEDs always get a series resistor; chips are 74HC family (CMOS) and take power on their corner pins.' },
+  },
+  'het-prikbord': {
+    bouwer: { learn: 'You know which holes are connected under the board (breadboard) and how to use that to connect parts without soldering.', snap: 'In every row, five holes (a to e, and f to j) share one metal strip. The gap in the middle separates the two halves so a chip can sit across it. The plus and minus rails run the full length.' },
+    maker: { learn: 'The net structure of a breadboard: rows of five contacts per half, split by the DIP channel, with continuous power rails.', snap: 'Each row of five is one node. The channel is exactly 0.3 inch wide for DIP packages. Note: on some long boards the rails are split halfway.' },
+  },
+  'je-eerste-lampje': {
+    bouwer: { learn: 'A circuit must be closed, and a brake (resistor) limits the current through the light (LED).', snap: 'Current flows from plus through the resistor and the LED back to minus. The LED only lets current through one way: long leg (anode) to plus. The 220 ohm resistor keeps the current at about 14 milliamps.' },
+    maker: { learn: 'Closed loop, diode behaviour of the LED and sizing the series resistor with Ohm’s law.', snap: 'I = (5 V − 2 V) / 220 Ω ≈ 14 mA, well under the 20 mA of a standard LED. Without a series resistor only the internal resistance of supply and LED sets the current, and that ends badly.' },
+  },
+  'de-seinlamp': {
+    bouwer: { learn: 'A button (switch) opens and closes the circuit. A computer calls closed 1 and open 0.', snap: 'The button is a break in the circuit that your finger closes. Two states, on and off, are enough to pass on information: that is why a computer works with ones and zeros.' },
+    maker: { learn: 'A mechanical switch as a binary input, and why two states are the basis of digital logic.', snap: 'A tactile switch shorts two pairs of pins. In digital circuits such a contact usually gets a pull-up or pull-down resistor, so the input never floats.' },
+  },
+  'de-onzichtbare-vinger': {
+    bouwer: { learn: 'A valve (transistor) is a switch you control with a tiny current instead of your finger.', snap: 'A small current into the base of the NPN transistor lets a much larger current flow from collector to emitter. That way one circuit can control another. A processor is made of billions of such switches.' },
+    maker: { learn: 'The NPN transistor as a switch: base current controls collector current, with a base resistor to limit the base current.', snap: 'With 10 kΩ at the base about (5 − 0.7) / 10,000 ≈ 0.4 mA flows into the base. With a gain well over 100 that is plenty to drive the LED current fully into saturation.' },
+  },
+  'het-nachtlampje': {
+    bouwer: { learn: 'A sensor can take the place of your finger: a light sensor (LDR) controls the transistor based on light.', snap: 'The LDR and the 100k resistor form a voltage divider. In light the LDR is low and pulls the base to minus, so the transistor stays shut. In the dark the LDR goes high and the 100k opens the transistor.' },
+    maker: { learn: 'An LDR in a voltage divider as light-dependent control voltage for an NPN switch.', snap: 'The base sees Vb = 5 V · R_LDR / (R_LDR + 100 kΩ). In daylight (a few kΩ) Vb stays well below 0.6 V; in the dark (over 1 MΩ) it rises above it. The switching point moves with the fixed resistor.' },
+  },
+  'het-alarm': {
+    bouwer: { learn: 'With two transistors you make a gatekeeper (logic gate): a circuit that answers a yes-no question. This one is called NAND.', snap: 'Two transistors in series only conduct if both bases get current. Then the LED is bypassed and goes off. In every other case it lights: that is NAND, not-and. With NAND gates alone you can build any other gate.' },
+    maker: { learn: 'An RTL-style NAND gate with two NPN transistors in series, and why NAND is universal.', snap: 'The series transistors form the pull-down path; the LED sits in parallel with it. Output low only for A·B. NAND is functionally complete: NOT, AND, OR and XOR can all be built from it.' },
+  },
+  'het-geheime-slot': {
+    bouwer: { learn: 'A block (chip) holds ready-made gates. The 74HC08 holds four AND gates: 1 only if both inputs are 1.', snap: 'The 74HC08 needs power on pin 14 (plus) and pin 7 (minus). Each AND gate has two inputs and one output. Inside are transistors, just like in your alarm, but a thousand times smaller.' },
+    maker: { learn: 'Working with a 74HC logic chip: power, pinout and the AND truth table.', snap: 'The 74HC08 is a quad 2-input CMOS AND. Tie unused inputs to a fixed level, or they may float and draw current. An output can drive an LED with a 1 kΩ series resistor easily.' },
+  },
+  'de-traplamp': {
+    bouwer: { learn: 'The XOR gate gives 1 when its inputs differ. That is exactly how a stair light works.', snap: 'XOR means exclusive or: one of the two, but not both. Flip one switch and the output always changes. In addition, XOR gives the digit below the line.' },
+    maker: { learn: 'The 74HC86 (quad XOR) and XOR’s role as sum bit and as programmable inverter.', snap: 'A ⊕ B = 1 when A ≠ B. XOR with a fixed 1 inverts, with a fixed 0 passes through: you use that later to subtract with the same adder.' },
+  },
+  'geheimtaal-van-lampjes': {
+    bouwer: { learn: 'Binary counting: each bit is worth twice the bit to its right.', snap: 'With n bits you make 2ⁿ different numbers: with 4 bits 0 to 15, with 8 bits 0 to 255. A computer stores everything this way, including letters, colours and sound.' },
+    maker: { learn: 'Positional notation in base 2, the range of n bits and the link to hexadecimal.', snap: 'Value = Σ bᵢ · 2ⁱ. Four bits make one hexadecimal digit (0 to F), which is why programmers write bytes as two hex digits, like 0xFF for 255.' },
+  },
+  'optellen-met-lampjes': {
+    bouwer: { learn: 'A half adder adds two bits with an XOR (the sum) and an AND (the carry).', snap: 'The XOR gives the sum: 1 if exactly one input is 1. The AND gives the carry to the next column: 1 if both are 1. 1 + 1 is 10 in binary: sum 0, carry 1.' },
+    maker: { learn: 'The half adder: S = A ⊕ B, C = A · B.', snap: 'A half adder has no carry input, so you can only use it for the least significant bit. The next columns need a full adder.' },
+  },
+  'drie-ingangen': {
+    bouwer: { learn: 'A full adder adds three bits: A, B and the carry from the previous column.', snap: 'With three inputs the sum can be 0 to 3. The sum light is the ones bit, the carry light is worth two and moves to the next column.' },
+    maker: { learn: 'The full adder: S = A ⊕ B ⊕ Cin, Cout = A·B + Cin·(A ⊕ B), built here from XOR and NAND gates.', snap: 'The carry expression can be built from NAND gates because A·B + C·D equals NAND(NAND(A,B), NAND(C,D)). That way you only need two kinds of chip.' },
+  },
+  'twee-kolommen': {
+    bouwer: { learn: 'Two adders side by side add two-bit numbers, because the carry goes from the first to the second.', snap: 'The carry from column 1 becomes the third input of column 2. There it is worth two. Adding on paper works the same way: what does not fit moves one place to the left.' },
+    maker: { learn: 'A 2-bit ripple-carry adder from a half adder and a full adder.', snap: 'In a ripple-carry adder the carry must pass through every stage: delay grows linearly with the number of bits. Fast processors therefore use carry-lookahead.' },
+  },
+  'de-rekenmachine': {
+    bouwer: { learn: 'The 74HC283 holds four full adders in a row: a 4-bit adder in one chip.', snap: 'You set two numbers from 0 to 15 with switches, and five LEDs show the sum from 0 to 30. The fifth light is the carry from the last column and is worth 16.' },
+    maker: { learn: 'The 74HC283 4-bit binary full adder with fast carry, and how to cascade it.', snap: 'The 74HC283 has internal carry-lookahead, so it is faster than four separate full adders. C4 is carry-out; connect it to C0 of a second chip for 8 bits.' },
+  },
+  'cijfers-op-een-schermpje': {
+    bouwer: { learn: 'A decoder translates a binary number into the seven segments of a digit.', snap: 'The 74HC4511 takes a four-bit number (0 to 9) and switches on the right segments a to g. Each segment is an LED with its own resistor.' },
+    maker: { learn: 'The 74HC4511 BCD-to-7-segment latch/decoder/driver on a common-cathode display.', snap: 'The 4511 only shows BCD 0 to 9; codes 10 to 15 blank the display. LE latches the input, BI blanks the display and LT lights all segments for testing.' },
+  },
+  'het-lampje-dat-onthoudt': {
+    bouwer: { learn: 'Memory comes from feedback: two NAND gates that use each other’s output as input.', snap: 'This is an SR latch. A short signal on SET or RESET puts it in one state, and then the feedback holds that state. This is the smallest memory there is: one bit.' },
+    maker: { learn: 'The SR latch from two cross-coupled NAND gates (active-low inputs) and the forbidden state.', snap: 'With S̄ = R̄ = 1 the latch holds its state. S̄ = R̄ = 0 at once forces both outputs high; release both at the same moment and the final state is undefined.' },
+  },
+  'de-tikker': {
+    bouwer: { learn: 'The NE555 makes a clock: a bucket (capacitor) charges and discharges, again and again.', snap: 'The capacitor charges through the resistors up to two thirds of the supply and then discharges to one third. Every round the output flips. The bigger the capacitor or resistor, the slower the clock.' },
+    maker: { learn: 'The NE555 as an astable multivibrator and the RC time constant.', snap: 'f ≈ 1.44 / ((R1 + 2·R2) · C). The capacitor swings between ⅓ and ⅔ Vcc, so the frequency barely depends on the supply voltage.' },
+  },
+  'het-geheugenvakje': {
+    bouwer: { learn: 'A D flip-flop remembers one bit and only looks at its input at the moment of the clock pulse.', snap: 'The 74HC74 copies the value of D on the rising edge of the clock and holds it until the next edge. That is why everything in a computer happens to the beat of the clock.' },
+    maker: { learn: 'The edge-triggered D flip-flop (74HC74) with asynchronous set and reset.', snap: 'Q follows D only on the rising clock edge. Set and reset act immediately and are active low. Respect setup and hold time around the edge, or the flip-flop can go metastable.' },
+  },
+  'de-teller': {
+    bouwer: { learn: 'A binary counter is a row of flip-flops that counts one up on every clock pulse.', snap: 'The 74HC161 counts from 0 to 15 and then starts again. The NE555 provides the ticks. In a processor such a counter points to the instruction whose turn it is: the program counter.' },
+    maker: { learn: 'The 74HC161 synchronous 4-bit counter with load and reset, as a program counter.', snap: 'Synchronous means all flip-flops switch on the same clock edge, so no ripple glitches. The parallel load input lets you jump to an address, the basis of a jump instruction.' },
+  },
+  'het-getal-dat-blijft-staan': {
+    bouwer: { learn: 'A register is a row of flip-flops with a shared clock that together store a number.', snap: 'All flip-flops get the same STORE signal and so take their bit at the same time. A processor has a handful of registers holding the numbers it is working with right now.' },
+    maker: { learn: 'A parallel register from D flip-flops with a shared clock.', snap: 'A register is n D flip-flops with a common clock. A real CPU usually adds an enable, so a register only loads when the control logic says so.' },
+  },
+  'plus-en-min': {
+    bouwer: { learn: 'Subtracting is adding the two’s complement: invert all bits of B and add 1.', snap: 'The XOR gates invert B when Subtract is 1. That same signal goes to the adder’s carry input and adds 1. A + (not B) + 1 is exactly A − B.' },
+    maker: { learn: 'An adder/subtractor: two’s complement via XOR on B and the carry-in of the 74HC283.', snap: 'A − B = A + B̄ + 1. The mode line drives both the XORs and C0. When subtracting, C4 = 1 means no borrow, so A ≥ B.' },
+  },
+  'de-computer-op-je-scherm': {
+    bouwer: { learn: 'A computer consists of a clock, a program counter, program memory, an arithmetic unit and registers.', snap: 'The clock ticks, the program counter points to an instruction, the control carries it out with the arithmetic unit and the registers. Change the program and the same hardware does something else.' },
+    maker: { learn: 'The fetch-execute cycle in a minimal programmable machine.', snap: 'This is essentially a small Von Neumann-like machine: PC → memory → instruction → ALU → accumulator. The instruction set decides what the machine can do; the program decides what it does.' },
+  },
+  'eerste-programma': {
+    bouwer: { learn: 'You build a program counter and a program memory out of wires, and watch a program run step by step.', snap: 'The 74HC4017 sets one output high per step. The wires you plug in choose which action happens at each step. Your program lives in the wiring: that is how the first computers worked too.' },
+    maker: { learn: 'Hardwired program memory: a 74HC4017 ring counter as sequencer, with wires as instruction bits.', snap: 'The 4017 is a one-hot decade counter: exactly one active output per clock. Each wire to a control line is one bit of microcode. Replace the wires with an EEPROM and you have real program memory.' },
+  },
+  'rekenen-tot-255': {
+    bouwer: { learn: 'Two 4-bit adders in a row form an 8-bit adder and subtractor, for numbers from 0 to 255.', snap: 'The carry from the first 74HC283 goes to the carry input of the second. There it is worth 16. With the XOR gates in front, the same circuit can subtract too.' },
+    maker: { learn: 'Cascading two 74HC283s into an 8-bit ALU core with two’s complement subtraction.', snap: 'C4 of the low nibble goes to C0 of the high nibble. For subtraction the mode line drives all eight XORs and C0 of the low nibble. Signed overflow shows when the carry into and out of the sign bit differ.' },
+  },
+  'de-telmachine': {
+    bouwer: { learn: 'An accumulator is a register that catches the result of the arithmetic unit, so you can keep calculating.', snap: 'The adder computes memory plus B. On the clock pulse of = the register takes that result. That way the answer builds up step by step, and the intermediate result is kept.' },
+    maker: { learn: 'An accumulator architecture: ALU output fed back through a register to its own input.', snap: 'Acc ← Acc + B on every clock edge. This is the datapath of an accumulator machine; most early processors, like the 6502, have such an accumulator as their central register.' },
+  },
+  'keer-met-de-tikker': {
+    bouwer: { learn: 'Multiplying is repeated adding: a counter counts down, and a flip-flop says when the machine is done.', snap: 'On = the counter loads the number of times and the accumulator becomes 0. Each tick the arithmetic unit adds B and the counter counts one down. At 0 the BUSY flip-flop stops the machine. A processor without a multiplier works like this too.' },
+    maker: { learn: 'Multiplication by repeated addition with a 74HC193 down-counter and a control flip-flop.', snap: 'The number of clock cycles equals the multiplier, so O(n). Real processors use shift-and-add (O(bits)) or a hardware multiplier. The principle of datapath plus control is the same.' },
+  },
+  'de-omkeerder': {
+    bouwer: { learn: 'With one transistor you make a NOT gate: the output is always the opposite of the input.', snap: 'Press, and the transistor conducts and the current takes the short way past the LED. Release, and the current flows through the LED. 1 becomes 0 and 0 becomes 1.' },
+    maker: { learn: 'An RTL inverter with a single NPN transistor bypassing the LED.', snap: 'In saturation only about 0.2 V drops across the transistor, far below the LED’s threshold, so it goes off. The resistor to plus keeps the transistor from shorting the supply.' },
+  },
+  'het-rustlampje': {
+    bouwer: { learn: 'Two transistors in parallel make a NOR gate: the output is 1 only if neither input is 1.', snap: 'Each transistor is its own path past the LED. One conducting transistor is enough to bypass the LED. Only when nobody presses does it light: not-or, NOR. NOR is universal too.' },
+    maker: { learn: 'The RTL NOR gate with parallel NPN transistors, and NOR as a universal gate.', snap: 'Parallel pull-down paths give NOR, series paths give NAND. The Apollo Guidance Computer was built entirely from NOR gates.' },
+  },
+  'het-slot-zonder-chip': {
+    bouwer: { learn: 'An AND gate is a NAND gate followed by a NOT gate, and here you build it yourself from transistors.', snap: 'On the right, two transistors in series make a NAND. On the left, one transistor inverts it. Together that gives AND, exactly what is inside the 74HC08, but from separate parts.' },
+    maker: { learn: 'An AND gate from discrete transistors: NAND followed by an inverter.', snap: 'In CMOS, AND is always NAND plus inverter too, because a single CMOS stage inverts by nature. That is why NAND and NOR are the cheapest gates on a chip.' },
+  },
+};

@@ -38,7 +38,8 @@ import { renderGame } from './games';
 import { renderExercises } from './exercises';
 import { leaveProefbord, onProefbord, renderProefbord, VARIANTS, type BoardSession } from './proefbord';
 import { pathOfLesson } from './paths';
-import { boardExplorer, computerSim, renderAbout, renderHome, renderLearn, renderPath, renderMore, renderNews, renderOrder, renderProgress } from './pages';
+import { levelName, levelOf } from './levels';
+import { boardExplorer, computerSim, renderAbout, renderHome, renderLearn, renderPath, renderLevel, renderMore, renderNews, renderOrder, renderProgress } from './pages';
 import { digitSvg, metaBadges, ioFigure, loopFigure, partStrip, predictFigure, readAloud, screenHero, storyFigure } from './visuals';
 import { lessonGuide, $, C, LED_CSS, VERSION, install, uiIcon, lessonById, linkTerms, partRow, rich, save, store, view } from './shared';
 import { TERM_MODULE } from './content/term-links';
@@ -120,6 +121,7 @@ function renderLesson(id: number, work?: 'real' | 'digital'): void {
   const found = lessonById(id);
   if (!found) return renderLearn();
   const L: Lesson = found;
+  const level = levelOf(store.level);
   /* Onthoud wanneer je deze les opende: zo staat hij op Bezig en weet de padenkaart waar je bent. */
   (store.started ??= {})[L.slug] = Date.now(); save();
   /* Een rondleiding laat onderdelen zien op het bord, zonder proberen en testen. */
@@ -188,8 +190,8 @@ function renderLesson(id: number, work?: 'real' | 'digital'): void {
     switch (phase) {
       case 'doel': {
         const hero = lessonScene(L,st,out,sam.floor,false,false) || ioFigure(L) || storyFigure(L) || screenHero(L) || loopFigure(L);
-        return '<div class="row pills"><span class="pill">' + t('Les ') + (C.lessons.indexOf(L) + 1) + '</span>' + (L.own ? '<span class="pill own">' + t('Je bouwt hier zelf wat er in een chip zit') + '</span>' : '') + (store.done[L.slug] ? '<span class="pill ok">' + t('Klaar') + '</span>' : '') + '</div>' +
-          '<h1>' + L.title + '</h1><p class="lead">' + L.goal + '</p>' + hero + realWorldCard(L) +
+        return '<div class="row pills"><span class="pill">' + t('Les ') + (C.lessons.indexOf(L) + 1) + '</span>' + (L.own ? '<span class="pill own">' + t('Je bouwt hier zelf wat er in een chip zit') + '</span>' : '') + (store.done[L.slug] ? '<span class="pill ok">' + t('Klaar') + '</span>' : '') + '<a class="pill level-pill" href="#niveau">' + levelName(level) + '</a></div>' +
+          '<h1>' + L.title + '</h1>' + (level !== 'ontdekker' ? '<p class="tech-name">' + L.tech + '</p>' : '') + '<p class="lead">' + L.goal + '</p>' + (level !== 'ontdekker' ? '<p class="learn-line"><b>' + t('Dit leer je: ') + '</b>' + L.intro.learn + '</p>' : '') + hero + realWorldCard(L) +
           metaBadges(L, true) +
           (videos[L.slug] && lang === 'nl' ? '<details class="card fold vid"><summary>' + t('Bekijk de video') + ' · ' + videos[L.slug].seconds + ' s</summary><video controls playsinline preload="none" poster="' + videos[L.slug].poster + '" src="' + videos[L.slug].src + '"></video></details>' : '') +
           (theoryItems.length ? '<div class="card stack pace"><h2>' + t('Hoe wil je beginnen?') + '</h2><div class="work-modes" role="group" aria-label="' + t('Hoe wil je beginnen?') + '">' +
@@ -266,8 +268,8 @@ function renderLesson(id: number, work?: 'real' | 'digital'): void {
             (editExtra ? '<div id="pb-slot"></div><div class="row"><button class="btn" type="button" data-screen="">' + icon('x') + t('Sluit het proefbord') + '</button></div>' : '<div class="row"><button class="btn primary" type="button" data-screen="bewerk">' + icon('pencil') + t('Probeer het hier') + '</button></div>') + '</div>' : '') +
           (VARIANTS[L.slug] ? '<div class="card stack"><h3>' + t('Nog een keer, maar anders') + '</h3><p class="note">' + t('Bouw een variant op het proefbord. Schakel kijkt na of hij werkt.') + '</p><div class="row">' + VARIANTS[L.slug].map((n) => '<a class="btn" href="#proefbord-' + n + '">' + PROEF_TITLES()[n] + '</a>').join('') + '</div></div>' : '') +
           '<div class="card stack"><h3>' + t('Uitdaging') + '</h3><p>' + L.challenge + '</p>' + (L.slug === 'de-rekenmachine' ? '<details><summary>' + t('Controleer je antwoord') + '</summary><p>' + t('15 + 15 = 30. De lampjes 16, 8, 4 en 2 branden. Het lampje van 1 is uit. Met alle vijf aan zou je 31 lezen.') + '</p></details>' : '') + '</div>' +
-          '<details class="card fold"><summary>' + t('Hoe werkt dit echt?') + '</summary>' + lvl(1) + '</details>' + chapterDeeper(L) +
-          (lvl(2) ? '<details class="card fold"><summary>' + t('Voor de echte bouwer') + '</summary>' + lvl(2) + '</details>' : '') +
+          '<details class="card fold"' + (level !== 'ontdekker' ? ' open' : '') + '><summary>' + t('Hoe werkt dit echt?') + '</summary>' + lvl(1) + '</details>' + chapterDeeper(L) +
+          (lvl(2) ? '<details class="card fold"' + (level === 'maker' ? ' open' : '') + '><summary>' + t('Voor de echte bouwer') + '</summary>' + lvl(2) + '</details>' : '') +
           (L.parts.length ? '<details class="card fold"><summary>' + t('Dit heb je nodig') + '</summary><ul class="need">' + L.parts.map(([p, n]) => partRow(p, n)).join('') + '</ul><p class="note">' + t('Richtprijzen. De oudste prijs is nagekeken op ') + C.checked + '.</p><div class="row" style="margin-top:10px"><button class="btn" type="button" data-order>' + t('Zet op mijn bestellijst') + '</button></div></details>' : '') +
           (projects.some(p => p.lessons.at(-1) === L.slug) ? '<a class="btn" href="#werktafel-' + projects.find(p => p.lessons.at(-1) === L.slug)!.key + '-1">' + t('Test je bouwwerk met vier proeven') + '</a>' : '') +
           '<details class="card fold"><summary>' + t('Voor de begeleider') + '</summary><p>' + L.coach + '</p></details>' +
@@ -498,6 +500,7 @@ const PAGES: Record<string, { tab: string; render: () => void; sub?: boolean }> 
   projecten: { tab: 'start', render: renderProjects },
   start: { tab: 'start', render: renderHome },
   leren: { tab: 'leren', render: renderLearn },
+  niveau: { tab: 'leren', render: renderLevel },
   theorie: { tab: 'leren', render: () => location.replace('#leren') },
   oefenen: { tab: 'leren', render: renderPractice },
   proefbord: { tab: 'leren', render: renderProefbord },

@@ -12,8 +12,9 @@ import { icon as btnIcon } from './icons';
 import { kits } from './kits';
 import { dateText, shops } from './content/catalogus';
 import { applyExtra, priceChanges, readShareCode, seenKey, shareCode, shippingCost, cartLink, choicesOf, filterPlan, groupPlan, orderList, partKind, planOrder, quickOrder, type Kind, type OrderFilter, type PlanLine, type ShopMode } from './order';
-import { lessonGuide, $, C, LOG, VERSION, doneCount, euro, exportCode, icon, importCode, uiIcon, install, nextLesson, save, store, view, type Store } from './shared';
+import { setLevel, lessonGuide, $, C, LOG, VERSION, doneCount, euro, exportCode, icon, importCode, uiIcon, install, nextLesson, save, store, view, type Store } from './shared';
 import { lang, setLang, t } from './i18n';
+import { LEVELS, levelName, levelOf } from './levels';
 import { PATHS, STATUS_ORDER, currentPath, lessonStatus, pathLessons, pathOf, pathProgress, statusName, type LessonStatus, type PathProgress } from './paths';
 import { highlightMotion, motionMark, motionSnapshot } from './learning-motion';
 
@@ -81,6 +82,7 @@ export function renderLearn(): void {
   const now = currentPath(C, store), np = pathProgress(C, store, now), next = np.next ?? nextLesson();
   view.innerHTML =
     '<section class="stack"><h1>' + t('Lessen') + '</h1><p class="lead">' + t('Kies een pad. Elk pad is een rij lessen die op elkaar voortbouwen. Bij elke les zie je hoe ver je bent: bezig, klaar of echt gebouwd.') + '</p></section>' +
+    '<a class="level-row" href="#niveau">' + btnIcon(LEVELS.find((x) => x.key === levelOf(store.level))!.icon) + '<span>' + t('Jouw niveau: ') + '<b>' + levelName(levelOf(store.level)) + '</b> · ' + LEVELS.find((x) => x.key === levelOf(store.level))!.age + '</span><span class="level-change">' + t('Wijzig') + '</span></a>' +
     '<section class="card stack path-now pad-' + now.key + '"><p class="kicker">' + t('Je pad nu') + '</p><div class="path-head">' + ring(np.share, progressLine(np), now.key) + '<span><b>' + now.title + '</b><small>' + progressLine(np) + '</small></span></div>' +
     '<div class="row"><a class="btn primary" href="#les-' + next.id + '">' + btnIcon('play') + (np.done || np.started ? t('Ga verder: ') : t('Begin: ')) + next.title + '</a><a class="btn" href="#pad-' + now.key + '">' + btnIcon('list') + t('Alle lessen van dit pad') + '</a></div></section>' +
     '<section class="stack"><h2>' + t('Alle paden') + '</h2><ul class="paths">' + PATHS.map((p) => {
@@ -126,6 +128,19 @@ export function renderPath(key: string, selected?: number): void {
         '</ol></details>';
     }).join('') + '</section>';
   if (p.key === 'computer') prepareMachineTeaser();
+}
+
+/* ================= Niveau ================= */
+/** Kies je niveau per leeftijd. Je ziet meteen hoe dezelfde les dan klinkt. */
+export function renderLevel(): void {
+  const now = levelOf(store.level), sample = C.lessons.find((l) => l.slug === 'je-eerste-lampje')!;
+  view.innerHTML = '<a class="back" href="#leren">' + t('← Lessen') + '</a><section class="stack"><h1>' + t('Jouw niveau') + '</h1><p class="lead">' + t('Kies hoe Schakel tegen je praat. De lessen, het bouwen en het nakijken blijven hetzelfde; de uitleg past zich aan. Je kunt altijd wisselen.') + '</p>' +
+    '<div class="levels" role="radiogroup" aria-label="' + t('Jouw niveau') + '">' + LEVELS.map((l) => '<button type="button" role="radio" class="level-card" data-level="' + l.key + '" aria-checked="' + (l.key === now) + '">' + btnIcon(l.icon) + '<span><b>' + l.name + '</b><small class="age">' + l.age + '</small><small>' + l.sub + '</small></span></button>').join('') + '</div></section>' +
+    '<section class="card stack"><h2>' + t('Zo klinkt het') + '</h2><p class="note">' + t('Uit de les ') + sample.title + ':</p><blockquote class="level-sample">' + sample.snap + '</blockquote></section>';
+  view.onclick = (e) => {
+    const b = (e.target as HTMLElement).closest<HTMLElement>('[data-level]');
+    if (b) { setLevel(levelOf(b.dataset.level)); renderLevel(); }
+  };
 }
 
 /* ================= Mijn voortgang ================= */
