@@ -4,7 +4,8 @@
  * Hier staat ook de status van een les. Geen DOM; draait ook in de tests.
  */
 import type { Content, Lesson } from './content/types';
-import { CODE_CHAPTERS, CODE_LESSONS } from './content/code-lessen';
+import { CODE_CHAPTERS, CODE_LESSONS, type CodeChapterDef, type CodeLessonDef } from './content/code-lessen';
+import { ROBOT_CHAPTERS, ROBOT_LESSONS } from './content/robot-lessen';
 import { lang, t } from './i18n';
 
 export type PathKey = 'computer' | 'programmeren' | 'robots' | 'sensoren';
@@ -44,7 +45,7 @@ export const PATHS: PathDef[] = [
   },
   {
     key: 'robots', title: t('Robots'), sub: t('Een robotauto die rijdt, ziet en zelf beslist'), icon: 'robot',
-    chapters: [], planned: [t('De auto leren rijden'), t('Bochten en vormen'), t('Zien met afstand'), t('Lijn volgen'), t('Zelf beslissen'), t('Eindproject: de doolhofrobot')],
+    chapters: [], planned: [], code: true,
     needs: t('Een micro:bit en een robotauto, samen vanaf ongeveer 50 euro. Op het scherm rijdt een robotauto die net zo werkt.'),
     learn: t('Hoe een robot meet, beslist en beweegt, en waarom hij soms toch botst.'), after: [],
   },
@@ -62,12 +63,20 @@ const w = (x: [string, string]): string => x[lang === 'en' ? 1 : 0];
 /** Eén les in een pad, of het nu een bouwles of een programmeerles is. */
 export interface PathItem { slug: string; title: string; goal: string; href: string; chapter: { key: string; title: string; sub: string; icon: string }; lesson?: Lesson }
 export function pathItems(c: Content, p: PathDef): PathItem[] {
-  if (p.code) return CODE_LESSONS.map((l) => { const ch = CODE_CHAPTERS.find((x) => x.key === l.chapter)!; return { slug: l.slug, title: w(l.title), goal: w(l.goal), href: '#code-' + l.slug, chapter: { key: ch.key, title: w(ch.title), sub: w(ch.sub), icon: p.icon } }; });
+  if (p.code) { const { lessons, chapters } = codeSet(p.key); return lessons.map((l) => { const ch = chapters.find((x) => x.key === l.chapter)!; return { slug: l.slug, title: w(l.title), goal: w(l.goal), href: '#code-' + l.slug, chapter: { key: ch.key, title: w(ch.title), sub: w(ch.sub), icon: p.icon } }; }); }
   return pathLessons(c, p).map((l) => { const ch = c.chapters.find((x) => x.id === l.chapter)!; return { slug: l.slug, title: l.title, goal: l.goal, href: '#les-' + l.id, chapter: { key: String(ch.id), title: ch.title, sub: ch.sub, icon: ch.icon }, lesson: l }; });
 }
 export const pathLessons = (c: Content, p: PathDef): Lesson[] => p.chapters.flatMap((ch) => c.lessons.filter((l) => l.chapter === ch));
 export const pathOfLesson = (l: Lesson): PathDef => PATHS.find((p) => p.chapters.includes(l.chapter)) ?? PATHS[0];
-const codePath = (): PathDef => PATHS.find((p) => p.code)!;
+/** De programmeerlessen van een pad: Robots heeft eigen lessen met een speelveld, Programmeren de gewone. */
+export function codeSet(key: string): { lessons: CodeLessonDef[]; chapters: CodeChapterDef[] } {
+  return key === 'robots' ? { lessons: ROBOT_LESSONS, chapters: ROBOT_CHAPTERS } : { lessons: CODE_LESSONS, chapters: CODE_CHAPTERS };
+}
+/** Zoek een programmeerles in alle paden, met het pad waar hij bij hoort. */
+export function findCodeLesson(slug: string): { lesson: CodeLessonDef; path: PathDef } | undefined {
+  for (const p of PATHS) if (p.code) { const l = codeSet(p.key).lessons.find((x) => x.slug === slug); if (l) return { lesson: l, path: p }; }
+  return undefined;
+}
 
 /**
  * De status van een les, van nieuw naar echt gebouwd.
@@ -104,6 +113,6 @@ export function pathProgress(c: Content, s: ProgressStore, p: PathDef): PathProg
 export function currentPath(c: Content, s: ProgressStore): PathDef {
   let best: PathDef | undefined, at = 0;
   for (const l of c.lessons) { const when = s.started?.[l.slug] ?? 0; if (when > at) { at = when; best = pathOfLesson(l); } }
-  for (const l of CODE_LESSONS) { const when = s.started?.[l.slug] ?? 0; if (when > at) { at = when; best = codePath(); } }
+  for (const p of PATHS) if (p.code) for (const l of codeSet(p.key).lessons) { const when = s.started?.[l.slug] ?? 0; if (when > at) { at = when; best = p; } }
   return best ?? PATHS[0];
 }

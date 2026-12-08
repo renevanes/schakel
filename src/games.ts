@@ -110,7 +110,7 @@ function bitsGame(): void {
       '<div class="row chips">' + [1, 2, 3].map((l) => '<button type="button" class="chip" data-level="' + l + '" aria-pressed="' + (l === level) + '"' + (running ? ' disabled' : '') + '>' + [4, 6, 8][l - 1] + t(' lampjes') + '</button>').join('') + '</div>' +
       '<div class="card stack"><div class="row between"><span class="timer' + (left <= 10 && running ? ' low' : '') + '">⏱ ' + left + 's</span><span class="pill">' + t('Score: ') + score + '</span>' + (store.games?.[key()] ? '<span class="pill">' + t('Beste: ') + store.games[key()] + '</span>' : '') + '</div>' +
       (running ? '<p class="target">' + t('Maak ') + '<b>' + target.n + '</b></p><div class="bits' + (width > 6 ? ' tight' : '') + '">' + weights(width).map((v, i) => '<button type="button" data-bit="' + i + '" aria-pressed="' + bits[i] + '"><i></i>' + v + '</button>').join('') + '</div><p class="note">' + t('Nu: ') + n + '</p>'
-        : '<p>' + (left === 0 ? t('Tijd om! Je maakte ') + score + t(' getallen.') : t('Klaar? De klok loopt zodra je start.')) + '</p><button class="btn primary" type="button" data-start>' + (left === 0 ? t('Nog een keer') : t('Start')) + '</button>') + '</div></section>';
+        : '<p>' + (left === 0 ? t('Tijd om! Je maakte ') + score + t(' getallen.') : t('Klaar? De klok loopt zodra je start.')) + '</p><button class="btn primary" type="button" data-start>' + (left === 0 ? t('Nog een keer') : t('Starten')) + '</button>') + '</div></section>';
   };
   const stop = () => { running = false; clearInterval(timer); best(key(), score); draw(); };
   view.onclick = (e) => {
@@ -145,7 +145,7 @@ function sumGame(): void {
         '<div class="pr"><span></span>' + cells([false, ...toBits(task.a, w)], 'ghost-first') + '</div><div class="pr"><span>+</span>' + cells([false, ...toBits(task.b, w)], 'ghost-first') + '</div>' +
         '<div class="pr sum"><span>=</span>' + cells(ans, 'tap', 'a') + '</div></div>' + (feedback ? '<p class="say">' + feedback + '</p>' : '') +
         '<div class="row"><button class="btn" type="button" data-hint>' + t('Toon onthouden') + '</button><button class="btn primary" type="button" data-check>' + t('Controleer') + '</button></div>'
-        : '<p>' + (left === 0 ? t('Tijd om! Je loste er ') + score + t(' op.') : t('Je hebt anderhalve minuut. Elke goede som is een punt.')) + '</p><button class="btn primary" type="button" data-start>' + (left === 0 ? t('Nog een keer') : t('Start')) + '</button>') + '</div></section>';
+        : '<p>' + (left === 0 ? t('Tijd om! Je loste er ') + score + t(' op.') : t('Je hebt anderhalve minuut. Elke goede som is een punt.')) + '</p><button class="btn primary" type="button" data-start>' + (left === 0 ? t('Nog een keer') : t('Starten')) + '</button>') + '</div></section>';
   };
   const stop = () => { running = false; clearInterval(timer); best('optelrace', score); draw(); };
   view.onclick = (e) => {

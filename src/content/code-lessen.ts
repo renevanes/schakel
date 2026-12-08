@@ -4,7 +4,7 @@
  * of uitleg in beide talen wat er gebeurt en wat je kunt doen.
  * solution is een voorbeeldprogramma; de tests halen het door check.
  */
-import { IMAGES, isGlyph, isImage, litCount, screen, type ImageName, type Program, type Runner, type Stmt } from '../code-core';
+import { IMAGES, isGlyph, isImage, litCount, screen, type ImageName, type Program, type Runner, type Stmt, type World } from '../code-core';
 
 type W = [nl: string, en: string];
 export type CodeInput = 'A' | 'B' | 'schud' | 'temperatuur' | 'licht' | 'kompas' | 'kantel';
@@ -25,6 +25,10 @@ export interface CodeLessonDef {
   inputs: CodeInput[];
   solution: Program;
   check: (fresh: () => Runner) => W | null;
+  /** Een speelveld voor de robotauto. Met een speelveld hoort de les bij het pad Robots. */
+  world?: World;
+  /** Het pad waar de les bij hoort. Standaard Programmeren. */
+  path?: 'robots';
 }
 
 export interface CodeChapterDef { key: string; title: W; sub: W }

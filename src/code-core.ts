@@ -23,7 +23,10 @@ export const IMAGES: Record<ImageName, string> = {
   alles: '99999:99999:99999:99999:99999',
 };
 
-export type Sensor = 'temperatuur' | 'licht' | 'kompas' | 'kantel';
+export type Sensor = 'temperatuur' | 'licht' | 'kompas' | 'kantel' | RobotSensor;
+/** De sensoren van de robotauto: afstand in centimeters, en 1 als een lijnvolger op zwart staat. */
+export type RobotSensor = 'afstand' | 'lijnL' | 'lijnR';
+export const ROBOT_SENSORS: RobotSensor[] = ['afstand', 'lijnL', 'lijnR'];
 export type Expr =
   | { k: 'getal'; v: number }
   | { k: 'var'; n: string }
@@ -43,7 +46,9 @@ export type Stmt =
   | { k: 'herhaal'; n: number; body: Stmt[] }
   | { k: 'als'; c: Expr; dan: Stmt[]; anders: Stmt[] }
   | { k: 'zet'; n: string; e: Expr }
-  | { k: 'verhoog'; n: string; e: Expr };
+  | { k: 'verhoog'; n: string; e: Expr }
+  | { k: 'motoren'; l: number; r: number }
+  | { k: 'stop' };
 
 export type Slot = 'start' | 'steeds' | 'knopA' | 'knopB' | 'schud';
 export const SLOTS: Slot[] = ['start', 'knopA', 'knopB', 'schud', 'steeds'];
@@ -78,7 +83,7 @@ export const newBoard = (): Board => ({ leds: Array(25).fill(0), t: 0, held: { A
 /** Een eenvoudige voorspelbare dobbelsteen, zodat een test steeds hetzelfde ziet. */
 function rng(seed: number): () => number { let s = seed >>> 0; return () => { s = (s * 1664525 + 1013904223) >>> 0; return s / 4294967296; }; }
 
-const SCROLL_MS = 150, SHOW_MS = 400, LOOP_MS = 20;
+const SCROLL_MS = 150, SHOW_MS = 400, LOOP_MS = 20, PHYS_MS = 10;
 /** Zoveel stappen mag één ronde zonder wachten duren, zodat een programma het scherm nooit laat vastlopen. */
 const MAX_STEPS = 20000;
 
@@ -94,7 +99,9 @@ export class Runner {
   private wait = 0;
   private random: () => number;
   steps = 0;
-  constructor(readonly prog: Program, seed = 1) { this.random = rng(seed); this.gen = this.main(); }
+  /** De robotauto, als het programma in een speelveld rijdt. */
+  robot: Robot | null;
+  constructor(readonly prog: Program, seed = 1, world?: World) { this.random = rng(seed); this.gen = this.main(); this.robot = world ? new Robot(world) : null; }
 
   private value(e: Expr): number {
     const b = this.board;
@@ -102,7 +109,7 @@ export class Runner {
       case 'getal': return e.v;
       case 'var': return b.vars[e.n] ?? 0;
       case 'willekeurig': return Math.min(e.min, e.max) + Math.floor(this.random() * (Math.abs(e.max - e.min) + 1));
-      case 'sensor': return Math.round(b[e.s]);
+      case 'sensor': return e.s === 'afstand' || e.s === 'lijnL' || e.s === 'lijnR' ? (this.robot ? this.robot.sense(e.s) : 0) : Math.round(b[e.s]);
       case 'knop': return b.held[e.b] ? 1 : 0;
       case 'vergelijk': { const x = this.value(e.a), y = this.value(e.b); return (e.op === '<' ? x < y : e.op === '>' ? x > y : x === y) ? 1 : 0; }
       case 'reken': return e.op === '+' ? this.value(e.a) + this.value(e.b) : this.value(e.a) - this.value(e.b);
@@ -144,6 +151,8 @@ export class Runner {
         case 'als': yield* this.run(this.value(s.c) ? s.dan : s.anders); break;
         case 'zet': b.vars[s.n] = this.value(s.e); break;
         case 'verhoog': b.vars[s.n] = (b.vars[s.n] ?? 0) + this.value(s.e); break;
+        case 'motoren': this.robot?.drive(s.l, s.r); break;
+        case 'stop': this.robot?.drive(0, 0); break;
       }
     }
   }
@@ -166,8 +175,10 @@ export class Runner {
     const end = this.board.t + ms;
     while (this.board.t < end) {
       if (this.wait <= 0) { const r = this.gen.next(); if (r.done) { this.board.t = end; return; } this.wait = r.value; }
-      const step = Math.min(this.wait, end - this.board.t);
+      /* Met een robot rekenen we in stapjes van hooguit 10 ms, zodat hij niet door een muur heen springt. */
+      const step = Math.min(this.wait, end - this.board.t, this.robot ? PHYS_MS : Infinity);
       this.wait -= step; this.board.t += step;
+      this.robot?.step(step);
     }
   }
   /** Een knop indrukken en loslaten, zoals een vinger dat doet. */
@@ -184,7 +195,7 @@ export const isGlyph = (leds: number[], ch: string): boolean => screen(leds) ===
 export const litCount = (leds: number[]): number => leds.filter((v) => v > 0).length;
 
 /* ---------- Naar Python, voor het echte bordje ---------- */
-const PY_SENSOR: Record<Sensor, string> = { temperatuur: 'temperature()', licht: 'display.read_light_level()', kompas: 'compass.heading()', kantel: 'accelerometer.get_x()' };
+const PY_SENSOR: Record<Sensor, string> = { temperatuur: 'temperature()', licht: 'display.read_light_level()', kompas: 'compass.heading()', kantel: 'accelerometer.get_x()', afstand: 'afstand()', lijnL: 'lijn_links()', lijnR: 'lijn_rechts()' };
 const pyName = (n: string): string => { const c = n.normalize('NFD').replace(/[^A-Za-z0-9_]/g, '_').replace(/^(\d)/, '_$1'); return c || 'x'; };
 function pyExpr(e: Expr): string {
   switch (e.k) {
@@ -211,12 +222,43 @@ function pyLines(list: Stmt[], pad: string, vars: Set<string>): string[] {
       case 'als': out.push(pad + 'if ' + pyExpr(s.c) + ':', ...body(s.dan, pad + '    ', vars)); if (s.anders.length) out.push(pad + 'else:', ...pyLines(s.anders, pad + '    ', vars)); break;
       case 'zet': vars.add(pyName(s.n)); out.push(pad + pyName(s.n) + ' = ' + pyExpr(s.e)); break;
       case 'verhoog': vars.add(pyName(s.n)); out.push(pad + pyName(s.n) + ' += ' + pyExpr(s.e)); break;
+      case 'motoren': out.push(pad + 'motoren(' + s.l + ', ' + s.r + ')'); break;
+      case 'stop': out.push(pad + 'motoren(0, 0)'); break;
     }
   }
   return out;
 }
 const body = (list: Stmt[], pad: string, vars: Set<string>): string[] => { const l = pyLines(list, pad, vars); return l.length ? l : [pad + 'pass']; };
 const usesRandom = (p: Program): boolean => JSON.stringify(p).includes('"willekeurig"');
+export const usesRobot = (p: Program): boolean => /"k":"(motoren|stop)"|"s":"(afstand|lijnL|lijnR)"/.test(JSON.stringify(p));
+/** Hulpjes voor de robotauto Cutebot: motoren via I2C, de afstandssensor en de twee lijnvolgers. */
+const ROBOT_PY = [
+  'import machine',
+  'import utime',
+  '',
+  '# Robotauto Cutebot. Nog niet op een echte auto nagebouwd: kijk of vooruit en de lijnvolgers bij jou kloppen.',
+  'def motoren(links, rechts):',
+  '    # Het motorbord luistert op I2C-adres 0x10. Wiel 1 is links, 2 is rechts; richting 2 is vooruit, 1 achteruit.',
+  '    for wiel, v in ((1, links), (2, rechts)):',
+  '        i2c.write(0x10, bytes([wiel, 2 if v >= 0 else 1, min(100, abs(v)), 0]))',
+  '',
+  'def afstand():',
+  '    # Afstandssensor: een geluidspuls op pin 8, de echo komt terug op pin 12.',
+  '    pin8.write_digital(0)',
+  '    utime.sleep_us(2)',
+  '    pin8.write_digital(1)',
+  '    utime.sleep_us(10)',
+  '    pin8.write_digital(0)',
+  '    t = machine.time_pulse_us(pin12, 1, 25000)',
+  '    return 255 if t < 0 else int(t / 58)',
+  '',
+  'def lijn_links():',
+  '    return 1 if pin13.read_digital() == 0 else 0',
+  '',
+  'def lijn_rechts():',
+  '    return 1 if pin14.read_digital() == 0 else 0',
+  '',
+];
 
 /** Het programma als MicroPython voor de micro:bit. Hetzelfde gedrag als de Runner hierboven. */
 export function toPython(p: Program): string {
@@ -230,7 +272,7 @@ export function toPython(p: Program): string {
   loop.push(...pyLines(p.steeds, '    ', vars));
   const inLoop = [...vars];
   const globals = inLoop.length && (p.knopA.length || p.knopB.length || p.schud.length || p.steeds.length);
-  return ['from microbit import *', ...(usesRandom(p) ? ['import random'] : []), '',
+  return ['from microbit import *', ...(usesRandom(p) ? ['import random'] : []), ...(usesRobot(p) ? ROBOT_PY : ['']),
     /* Een variabele die je nergens bij start een waarde geeft, begint op 0, net als op het scherm. */
     ...inLoop.filter((v) => !start.some((l) => l.startsWith(v + ' = '))).map((v) => v + ' = 0'),
     ...start, ...(globals || start.length ? [''] : []), 'while True:', ...loop, '    sleep(' + LOOP_MS + ')', ''].join('\n');
@@ -255,4 +297,73 @@ export function decodeProgram(code: string): Program | null {
     const p = JSON.parse(new TextDecoder().decode(Uint8Array.from(bin, (c) => c.charCodeAt(0)))) as Program;
     return SLOTS.every((k) => Array.isArray(p[k])) ? p : null;
   } catch { return null; }
+}
+
+/* ---------- De robotauto in een speelveld ---------- */
+/** Een speelveld in centimeters, met y naar beneden. Muren zijn lijnstukken; de lijn is een rij punten. */
+export interface Seg { x1: number; y1: number; x2: number; y2: number }
+export interface World { w: number; h: number; walls: Seg[]; line?: [number, number][]; flag?: { x: number; y: number; r: number }; start: { x: number; y: number; h: number } }
+/** Een rechthoek als vier muren. */
+export const box = (x: number, y: number, w: number, h: number): Seg[] => [{ x1: x, y1: y, x2: x + w, y2: y }, { x1: x + w, y1: y, x2: x + w, y2: y + h }, { x1: x + w, y1: y + h, x2: x, y2: y + h }, { x1: x, y1: y + h, x2: x, y2: y }];
+
+/** Afmetingen van de auto: wielen 8 cm uit elkaar, 5 cm straal, snelheid 100 is 30 cm per seconde. */
+export const CAR = { wheelbase: 8, radius: 5, perUnit: 0.3, sonar: 200, lineHalf: 1.5, eyeAhead: 4, eyeSide: 1.2 };
+
+function distToSeg(px: number, py: number, s: Seg): number {
+  const dx = s.x2 - s.x1, dy = s.y2 - s.y1, l2 = dx * dx + dy * dy;
+  const u = l2 ? Math.max(0, Math.min(1, ((px - s.x1) * dx + (py - s.y1) * dy) / l2)) : 0;
+  return Math.hypot(px - (s.x1 + u * dx), py - (s.y1 + u * dy));
+}
+function rayToSeg(px: number, py: number, ux: number, uy: number, s: Seg): number {
+  const ex = s.x2 - s.x1, ey = s.y2 - s.y1, den = ux * ey - uy * ex;
+  if (Math.abs(den) < 1e-9) return Infinity;
+  const tt = ((s.x1 - px) * ey - (s.y1 - py) * ex) / den, uu = ((s.x1 - px) * uy - (s.y1 - py) * ux) / den;
+  return tt >= 0 && uu >= 0 && uu <= 1 ? tt : Infinity;
+}
+export function lineDistance(w: World, x: number, y: number): number {
+  const pts = w.line ?? []; let best = Infinity;
+  for (let i = 0; i + 1 < pts.length; i++) best = Math.min(best, distToSeg(x, y, { x1: pts[i][0], y1: pts[i][1], x2: pts[i + 1][0], y2: pts[i + 1][1] }));
+  return best;
+}
+
+export class Robot {
+  x: number; y: number; h: number;
+  vl = 0; vr = 0;
+  bumps = 0;
+  /** Hoeveel centimeter de auto heeft gereden. */
+  odo = 0;
+  trail: [number, number][] = [];
+  private touching = false;
+  constructor(readonly world: World) { this.x = world.start.x; this.y = world.start.y; this.h = (world.start.h * Math.PI) / 180; this.trail.push([this.x, this.y]); }
+  drive(l: number, r: number): void { this.vl = Math.max(-100, Math.min(100, l)); this.vr = Math.max(-100, Math.min(100, r)); }
+  get moving(): boolean { return this.vl !== 0 || this.vr !== 0; }
+  /** Rijd ms milliseconden verder. Raakt de auto een muur, dan blijft hij staan waar hij was. */
+  step(ms: number): void {
+    if (!this.moving) return;
+    const dt = ms / 1000, vl = this.vl * CAR.perUnit, vr = this.vr * CAR.perUnit;
+    const v = (vl + vr) / 2, w = (vl - vr) / CAR.wheelbase;
+    const h = this.h + w * dt, x = this.x + Math.cos(this.h + (w * dt) / 2) * v * dt, y = this.y + Math.sin(this.h + (w * dt) / 2) * v * dt;
+    const hit = this.world.walls.some((s) => distToSeg(x, y, s) < CAR.radius) || x < CAR.radius || y < CAR.radius || x > this.world.w - CAR.radius || y > this.world.h - CAR.radius;
+    if (hit) { if (!this.touching) this.bumps++; this.touching = true; this.h = h; return; }
+    this.touching = false;
+    this.odo += Math.hypot(x - this.x, y - this.y);
+    this.x = x; this.y = y; this.h = h;
+    const last = this.trail[this.trail.length - 1];
+    if (Math.hypot(last[0] - x, last[1] - y) > 2) this.trail.push([x, y]);
+  }
+  /** Waar een lijnvolger zit: iets voor de auto, links of rechts van het midden. */
+  eye(side: -1 | 1): [number, number] {
+    const c = Math.cos(this.h), s = Math.sin(this.h);
+    return [this.x + c * CAR.eyeAhead - s * CAR.eyeSide * side, this.y + s * CAR.eyeAhead + c * CAR.eyeSide * side];
+  }
+  sense(s: RobotSensor): number {
+    if (s === 'afstand') {
+      const ux = Math.cos(this.h), uy = Math.sin(this.h), sx = this.x + ux * CAR.radius, sy = this.y + uy * CAR.radius;
+      const edges = box(0, 0, this.world.w, this.world.h);
+      const d = Math.min(...[...this.world.walls, ...edges].map((w) => rayToSeg(sx, sy, ux, uy, w)));
+      return Math.min(CAR.sonar, Math.round(d));
+    }
+    const [ex, ey] = this.eye(s === 'lijnL' ? -1 : 1);
+    return lineDistance(this.world, ex, ey) <= CAR.lineHalf ? 1 : 0;
+  }
 }
