@@ -1,5 +1,12 @@
 [
   {
+    "version": "0.50",
+    "date": "2026-12-08",
+    "changes": [
+      "Bij Bestellen wis je met Begin opnieuw in één keer je gekozen lessen, je vinkjes en je winkelkeuze, en met Ongedaan maken zet je alles terug."
+    ]
+  },
+  {
     "version": "0.49",
     "date": "2026-12-08",
     "changes": [
