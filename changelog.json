@@ -1,5 +1,13 @@
 [
   {
+    "version": "0.48",
+    "date": "2026-12-08",
+    "changes": [
+      "Bij elk onderdeel op de bestelpagina staat nu wanneer de prijs is nagekeken.",
+      "Bij de blokjes staan nu ook het merk en het typenummer."
+    ]
+  },
+  {
     "version": "0.47",
     "date": "2026-12-07",
     "changes": [

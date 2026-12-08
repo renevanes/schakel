@@ -1,2 +1,0 @@
-Bij elk onderdeel op de bestelpagina staat nu wanneer de prijs is nagekeken.
-Bij de blokjes staan nu ook het merk en het typenummer.
