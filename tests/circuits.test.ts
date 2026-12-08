@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { allParts, checkCircuit, flowPaths, hidden, numState, settle, simulate, type Leds, type Mem, type State } from '../src/core';
+import { allParts, checkCircuit, DIGITS, flowPaths, hidden, numState, SEGMENTS, settle, simulate, type Leds, type Mem, type State } from '../src/core';
 import { nl } from '../src/content/nl';
 
 const les = (title: string) => nl.lessons.find((l) => l.title === title)!;
@@ -206,4 +206,25 @@ describe('de grote rekenmachine', () => {
     calc(6, {});
     expect(calc(7, { H: true }), 'keer werkt nog: 6 × 7').toEqual([42, 42]);
   });
+  it('drie cijfers op een rij laten de teller zien als gewone cijfers, alleen op basis van de bedrading', () => {
+    const lesson = les('Drie cijfers op een rij');
+    let mem: Mem = {}, leds: Leds = {};
+    const run = (st: State) => { const r = settle(lesson, st, mem); mem = r.mem; leds = r.leds; };
+    const digit = (id: string) => { const on = SEGMENTS.filter((x) => leds[id + '.' + x]).join(''); const d = Object.entries(DIGITS).find(([, v]) => v === on); return d ? d[0] : on ? '?' : ' '; };
+    const shown = () => digit('N100') + digit('N10') + digit('N1');
+    const calc = (b: number, x: State) => {
+      const st = { ...numState('B', b), ...x };
+      run({ ...st, E: true }); run(st);
+      for (let i = 0; leds.bezig && i < 300; i++) { run({ ...st, tick: true }); run(st); }
+      for (let i = 0; i < 270; i++) { run({ ...st, fast: true }); run(st); }
+      return shown();
+    };
+    run({ W: true }); run({});
+    expect(calc(0, {}), 'na Wis').toBe('000');
+    expect(calc(200, {})).toBe('200');
+    expect(calc(7, { H: true, M: true }), '200 : 7').toBe('028');
+    expect(value(leds, 'R'), 'de rest').toBe(4);
+    expect(calc(251, {})).toBe('255');
+    expect(calc(9, { M: true })).toBe('246');
+  }, 60000);
 });

@@ -984,7 +984,7 @@ export const nl: Content = {
     { id: 3, title: 'Rekenmachine', sub: 'Tellen en optellen met lampjes', icon: 'calc' },
     { id: 4, title: 'Geheugen', sub: 'Lampjes die onthouden en een tikker die vanzelf loopt', icon: 'memory' },
     { id: 5, title: 'Computer', sub: 'Een teller, een register, aftrekken en je eigen programma', icon: 'computer' },
-    { id: 7, title: 'De grote rekenmachine', sub: 'Plus, min, keer en delen met getallen tot 255', icon: 'calc', soon: ['Drie cijfers op een rij', 'De rekenmachine van 255'] },
+    { id: 7, title: 'De grote rekenmachine', sub: 'Plus, min, keer en delen met getallen tot 255', icon: 'calc', soon: ['De rekenmachine van 255'] },
     { id: 6, title: 'Eigen chips', sub: 'Extra route: bouw zelf wat er in een blokje zit', icon: 'npn' },
   ],
   lessons,

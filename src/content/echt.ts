@@ -35,4 +35,5 @@ export const realWorld: Record<string, RealWorld> = {
   'de-telmachine': { icon: 'calculator', nl: 'Een kassa telt zo de prijzen op: bij elk product komt er iets bij het totaal.', en: 'A cash register adds up prices like this: every product adds something to the total.' },
   'keer-met-de-tikker': { icon: 'cpu', nl: 'De eerste computers rekenden keer precies zo: steeds optellen en een teller laten aftellen.', en: 'The first computers multiplied exactly like this: adding again and again while a counter counts down.' },
   'delen-met-rest': { icon: 'calculator', nl: 'Snoep eerlijk verdelen: steeds een rondje uitdelen, tot het niet meer past.', en: 'Sharing sweets fairly: hand out a round each time, until it no longer fits.' },
+  'drie-cijfers-op-een-rij': { icon: 'scoreboard', nl: 'Een scorebord zet een getal ook om in grote cijfers.', en: 'A scoreboard also turns a number into big digits.' },
 };

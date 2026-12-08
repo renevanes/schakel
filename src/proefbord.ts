@@ -865,7 +865,9 @@ export function renderProefbord(start: number | { lesson: Lesson; mode: 'bouw' |
 
   if (lesson?.inputs.some(i => i.kind === 'fast')) fastTicker = window.setInterval(() => {
     if (mode === 'bouw' && !powered(lesson.steps, step, allDone())) return;
-    for (let i = 0; i < 56; i++) {
+    /* Een groot bouwwerk kost per stand meer rekenwerk: stop op tijd, zodat het scherm blijft reageren. */
+    const t0 = performance.now();
+    for (let i = 0; i < 56 && (i % 2 || performance.now() - t0 < 14); i++) {
       state = {...state, fast: !state.fast};
       try { mem = settle(circuit(), state, mem).mem; } catch { break; }
     }
