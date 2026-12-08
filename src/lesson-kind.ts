@@ -48,6 +48,9 @@ export function markStrip(root: ParentNode, now: number): void {
     const stop = item.firstElementChild!;
     if (n === now) stop.setAttribute('aria-current', 'step'); else stop.removeAttribute('aria-current');
   });
+  /* Een lange strook schuift opzij zodat de huidige stop in het midden staat, zonder de pagina zelf te verschuiven. */
+  const list = root.querySelector<HTMLElement>('.lesson-strip ol'), at = items[now];
+  if (list && at && list.scrollWidth > list.clientWidth) list.scrollLeft = at.offsetLeft - list.offsetLeft - (list.clientWidth - at.offsetWidth) / 2;
   const text = root.querySelector('.lesson-strip .strip-now'), current = items[now]?.querySelector('.sr');
   if (text && current) text.textContent = (now + 1) + ' / ' + items.length + ' · ' + current.textContent!.replace(/^\d+\. /, '');
 }

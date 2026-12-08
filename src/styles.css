@@ -116,9 +116,22 @@ main { display: flex; flex-direction: column; gap: 16px; }
 .lamp.on i { background: var(--c, #e33); border-color: var(--c, #e33); box-shadow: 0 0 14px var(--c, #e33); }
 .say { font-weight: 700; min-height: 1.5em; }
 .opts { display: flex; flex-direction: column; gap: 8px; }
-.opts button { text-align: left; min-height: 50px; border-radius: 12px; border: 1px solid var(--line); background: var(--surface); padding: 10px 14px; }
+.opts button { text-align: left; min-height: 54px; border-radius: 12px; border: 2px solid var(--line); background: var(--surface); padding: 8px 14px 8px 10px; display: flex; align-items: center; gap: 12px; line-height: 1.35; }
+.opts button:not([disabled]):hover { border-color: var(--ans, var(--brand)); background: color-mix(in srgb, var(--ans, var(--brand)) 7%, var(--surface)); }
 .opts button.right { border-color: var(--ok); background: color-mix(in srgb, var(--ok) 14%, var(--surface)); opacity: 1; }
-.opts button.wrong { border-color: var(--plus); }
+.opts button.wrong { border-color: var(--plus); background: color-mix(in srgb, var(--plus) 8%, var(--surface)); opacity: 1; }
+.opts button[disabled]:not(.right, .wrong) { opacity: .6; }
+.ans-text { flex: 1; min-width: 0; }
+/* Merkje vóór elk antwoord: letter, kleur en vorm (A rondje, B driehoek, C vierkant, D ruit). Rood en groen blijven voor fout en goed. */
+.ans-mark { --ans: #2f6fdb; flex: none; position: relative; width: 34px; height: 34px; display: grid; place-items: center; }
+.ans-mark svg:not(.ic) { position: absolute; inset: 0; width: 100%; height: 100%; fill: var(--ans); }
+.ans-mark b { position: relative; color: #fff; font: 800 15px/1 var(--display); }
+.ans-1 { --ans: #e2a400; } .ans-1 b { color: #1d1606; top: 4px; }
+.ans-2 { --ans: #7b4fd1; } .ans-3 { --ans: #0e8f86; }
+.opts button:has(.ans-1) { --ans: #c48e00; } .opts button:has(.ans-2) { --ans: #7b4fd1; } .opts button:has(.ans-3) { --ans: #0e8f86; }
+.ans-right, .ans-wrong { border-radius: 50%; color: #fff; background: var(--ok); }
+.ans-wrong { background: var(--plus); }
+.ans-right .ic, .ans-wrong .ic { width: 20px; height: 20px; stroke-width: 3; }
 .help { border-left: 5px solid var(--brand); }
 .names { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 10px; }
 .names li { display: flex; flex-direction: column; gap: 4px; align-items: flex-start; }
@@ -306,7 +319,8 @@ textarea.search[id^="tn-"], #otext, #treport { font: inherit; word-break: normal
 /* ---------- Lessen: eerst het plaatje, dan een paar woorden ---------- */
 .facts { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 6px; }
 .facts li { background: var(--surface); border: 1px solid var(--line); border-radius: 99px; padding: 6px 12px; font-size: 14px; font-weight: 700; color: var(--muted); }
-.fold > summary { font: 600 17px var(--display); cursor: pointer; list-style-position: inside; }
+.fold > summary { font: 600 17px var(--display); cursor: pointer; list-style-position: inside; margin: -14px; padding: 14px; min-height: 24px; }
+.fold[open] > summary { padding-bottom: 0; }
 .fold[open] > summary { margin-bottom: 10px; }
 p.key { font-size: 19px; line-height: 1.5; }
 .speak { margin-left: auto; margin-right: 10px; display: inline-flex; align-items: center; gap: 6px; min-height: 40px; padding: 0 12px; border-radius: 99px; border: 1px solid var(--line); background: var(--surface); color: var(--brand); font: 700 14px var(--body); }
@@ -540,7 +554,7 @@ p.q { font: 600 18px var(--display); margin: 0; }
 
 .bulb.ask { fill: var(--hl-soft); stroke: var(--hl); stroke-dasharray: 4 3; }
 .qmark-t { font: 700 15px var(--display); fill: var(--hl); text-anchor: middle; }
-.opts.grid { display: grid; grid-template-columns: 1fr 1fr; } .opts.grid button { text-align: center; font: 700 22px var(--display); }
+.opts.grid { display: grid; grid-template-columns: 1fr 1fr; } .opts.grid button { text-align: center; font: 700 22px var(--display); } .opts.grid .ans-text { text-align: center; padding-right: 34px; }
 .opts.plan { list-style: none; padding: 0; margin: 0; } .opts.plan button { width: 100%; display: flex; gap: 10px; align-items: flex-start; }
 .tt.fill .cell { min-width: 64px; min-height: 40px; border-radius: 10px; border: 2px solid var(--line); background: var(--surface); font: 700 18px var(--mono); }
 .tt.fill .cell.right { border-color: var(--ok); } .tt.fill .cell.wrong { border-color: var(--plus); }
@@ -913,3 +927,31 @@ label.check input { width: 22px; height: 22px; accent-color: var(--ok); flex: no
 .path-parts li > span:first-child { display: flex; flex-direction: column; min-width: 0; }
 .path-parts small { color: var(--muted); font-size: 13px; }
 .path-parts .price { display: flex; flex-direction: column; align-items: flex-end; white-space: nowrap; font-weight: 700; }
+
+/* ---------- Lezen en navigeren op elk scherm ---------- */
+/* Vorige/Volgende in een les blijft onderin in beeld, boven het menu, zodat je niet hoeft te scrollen om verder te gaan. Niet op een heel laag scherm: daar kost het te veel ruimte. */
+@media (min-height: 700px) {
+#card .row:has(> .btn.primary:is([data-go], [data-step], [data-test], [data-done], [data-help], [data-rebuild])),
+#view > .row:has(> .btn.primary[data-nav]), #view .stack > .row:has(> .btn.primary[data-nav]) {
+  position: sticky; bottom: calc(var(--dock-h, 90px) + 6px); z-index: 4;
+  padding: 18px 0 6px; margin-top: -12px;
+  background: linear-gradient(to bottom, transparent, var(--bg) 16px);
+}
+#card .card .row:has(> .btn.primary) { position: static; padding: 0; margin: 0; background: none; }
+}
+.count, .stage, #card { scroll-margin-top: 64px; }
+/* Op een smal scherm de footer zonder iconen, zodat alles past. */
+@media (max-width: 360px) { .dock .foot .ui-ico { display: none; } .dock .foot { padding-left: 6px; padding-right: 6px; } }
+/* Groot scherm (laptop, groot beeld): in een les staat het bord links en de uitleg rechts, en een programmeerles krijgt meer ruimte. */
+@media (min-width: 1100px) {
+  main.wide { max-width: 1240px; }
+  body:has(main.wide) .top { max-width: 1240px; }
+  main.wide :is(p, li, .lead) { max-width: 72ch; }
+  main.les:not(:has(#stage:not([hidden]))) { max-width: 760px; }
+  body:has(main.les:not(:has(#stage:not([hidden])))) .top { max-width: 760px; }
+  main.les .les-body:has(> #stage:not([hidden])) { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: 24px; align-items: start; }
+  main.les .les-body > #stage { position: sticky; top: 64px; height: clamp(340px, calc(100vh - var(--dock-h, 90px) - 330px), 720px); }
+  main.wide .bench-grid { grid-template-columns: 400px 1fr; }
+  main.wide .with-arena.bench-grid { grid-template-columns: 480px 1fr; }
+  main.wide .mb { max-width: 360px; }
+}

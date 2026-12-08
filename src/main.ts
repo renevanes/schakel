@@ -47,7 +47,7 @@ import { digitSvg, metaBadges, ioFigure, loopFigure, partStrip, predictFigure, r
 import { lessonGuide, $, C, LED_CSS, VERSION, install, uiIcon, lessonById, linkTerms, partRow, rich, save, store, view } from './shared';
 import { TERM_MODULE } from './content/term-links';
 import { lang, setLang, t } from './i18n';
-import { icon, watchIcons } from './icons';
+import { answerButton, icon, watchIcons } from './icons';
 
 /** De namen van de proefbord-opdrachten, voor de knoppen bij de varianten. */
 const PROEF_TITLES = (): Record<number, string> => ({ 4: t('Slot met drie knoppen'), 5: t('Deurbel met twee knoppen'), 6: t('Alarm met drie ramen'), 7: t('Traplamp met drie knoppen'), 8: t('Twee lampjes, één knop'), 9: t('Alleen A, niet B') });
@@ -183,8 +183,9 @@ function renderLesson(id: number, work?: 'real' | 'digital'): void {
     '<div class="lesbar"><a class="back" href="#pad-' + pathOfLesson(L).key + '">' + t('← Alle lessen') + '</a>' + ('speechSynthesis' in window ? '<button class="speak" type="button" data-speak aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9z" fill="currentColor"/><path d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"/></svg>' + t('Lees voor') + '</button>' : '') + '</div>' +
     lessonStrip(stops, 0, t('In deze les')) +
     '<div id="lesson-modes" class="stack"></div>' +
-    (built ? '<div class="stage" id="stage" hidden><div class="views"><button type="button" data-view="top">' + icon('grid') + t('Van boven') + '</button><button type="button" data-view="all">' + icon('cube') + t('Hele bord') + '</button></div><span class="hint">' + t('Sleep om te draaien') + '</span></div>' : '') +
-    '<section id="card" class="stack"></section>';
+    '<div class="les-body">' + (built ? '<div class="stage" id="stage" hidden><div class="views"><button type="button" data-view="top">' + icon('grid') + t('Van boven') + '</button><button type="button" data-view="all">' + icon('cube') + t('Hele bord') + '</button></div><span class="hint">' + t('Sleep om te draaien') + '</span></div>' : '') +
+    '<section id="card" class="stack"></section></div>';
+  view.classList.add('les');
   const card = $('#card');
   const sam = samStairAction(card, render, key => setState({ ...st, [key]: !st[key] }));
   const nav = (primary: string, back = true) => '<div class="row">' + (back && ph > 0 ? '<button class="btn" type="button" data-go="-1">' + t('Terug') + '</button>' : '') + '<button class="btn primary" type="button" data-go="1">' + primary + '</button></div>';
@@ -229,7 +230,7 @@ function renderLesson(id: number, work?: 'real' | 'digital'): void {
           '<p>' + rich(L.tryText) + '</p>' + (L.play === 'bits' ? '<div class="card stack" id="bits"></div>' : L.play === 'board' ? '<div class="card stack" id="board"></div>' : L.play === 'computer' ? '<div class="card stack" id="computer"></div>' : '<div class="card stack">' + controls(L, st, out) + '</div>')) + nav(t('Verder'));
       case 'voorspel': {
         const p = L.predict, answered = predicted !== null;
-        return '<h2>' + t('Wat denk jij?') + '</h2>' + predictFigure(L, answered) + '<p class="q">' + p.q + '</p><div class="opts">' + p.opts.map((o, i) => '<button type="button" data-opt="' + i + '"' + (answered ? ' disabled' : '') + ' class="' + (answered && i === p.a ? 'right' : answered && i === predicted ? 'wrong' : '') + '">' + o + '</button>').join('') + '</div>' +
+        return '<h2>' + t('Wat denk jij?') + '</h2>' + predictFigure(L, answered) + '<p class="q">' + p.q + '</p><div class="opts">' + p.opts.map((o, i) => answerButton(i, o, 'data-opt="' + i + '"', answered && i === p.a ? 'right' : answered && i === predicted ? 'wrong' : '', answered)).join('') + '</div>' +
           (answered ? '<div class="card stack"><p class="say">' + (predicted === p.a ? t('Goed gezien!') : t('Net anders dan je dacht.')) + '</p><p>' + p.why + '</p>' + (built && p.set ? (scene ? lessonScene(L,st,out,sam.floor,false,false) : '') + controls(L, st, out) : '') + '</div>' + nav(built && !tour ? t('Nu zelf bouwen') : t('Verder')) : nav(t('Sla over')));
       }
       case 'bouw': {
@@ -527,6 +528,8 @@ function route(): void {
   leaveProefbord(); leaveCode();
   clearInterval(ticker); clearInterval(fastTicker); clearTimeout(tapTimer);
   view.onclick = null; view.onchange = null;
+  view.classList.remove('les');
+  view.classList.toggle('wide', /^#(les-|code|robot|uitdaging-)/.test(location.hash));
   const h = (location.hash || '#start').slice(1), m = parseLessonHash(h), page = (h.startsWith('proefbord-') ? PAGES.proefbord : h.startsWith('theorie-') || h.startsWith('spel-') || h.startsWith('meer-oefenen-') ? PAGES.theorie : h.startsWith('werktafel-') ? PAGES.werktafel : h.startsWith('project-') ? PAGES.projecten : h.startsWith('pad-') || h === 'code' || h.startsWith('code-') || h.startsWith('robot') || h.startsWith('uitdaging-') || h === 'samen' || h.startsWith('groep') ? PAGES.leren : h.startsWith('bestellen-') ? PAGES.bestellen : PAGES[h]) ?? PAGES.start;
   const chapter = /^hoofdstuk-(\d+)$/.exec(h);
   const practice = /^oefenen-(\d+)$/.exec(h);
@@ -544,6 +547,9 @@ function route(): void {
 
 /* Header: verdwijnt bij naar beneden scrollen, komt terug bij omhoog scrollen.
    Is de kop van de pagina uit beeld, dan staat de paginatitel in de header. */
+/* Hoe hoog het menu onderin is, zodat knoppen die blijven staan er precies boven passen. */
+const dock = document.querySelector<HTMLElement>('.dock');
+if (dock) new ResizeObserver(() => document.documentElement.style.setProperty('--dock-h', dock.offsetHeight + 'px')).observe(dock);
 const head = $('#head'), headTitle = $('#head-title');
 let lastY = window.scrollY, titleWatch: IntersectionObserver | null = null;
 function showHead(on: boolean): void { head.classList.toggle('away', !on); document.body.classList.toggle('head-on', on); }

@@ -1,6 +1,8 @@
 /** Engelse schermteksten. De sleutel is de Nederlandse brontekst uit de code; zie src/i18n.ts. */
 export const ui: Record<string, string> = {
   "AAN": "ON",
+  "goed": "right",
+  "fout": "wrong",
   "UIT": "OFF",
   "← Lessen": "← Lessons",
   "Nog niet. Lees de uitleg nog eens en kies opnieuw.": "Not yet. Read the explanation again and choose once more.",

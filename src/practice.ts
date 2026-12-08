@@ -2,6 +2,7 @@ import { kindTag } from './lesson-kind';
 import { earn } from './rewards';
 import { C, save, store, view } from './shared';
 import { t } from './i18n';
+import { answerButton } from './icons';
 import { thumb } from './art';
 import { dailyCards, dailyWins, lessonCards, localDay, recordAnswer, type Card } from './practice-core';
 import type { Lesson } from './content/types';
@@ -38,7 +39,7 @@ export function renderPractice(target?:Lesson): void {
       '<h2 tabindex="-1">'+prompt+'</h2>'+
       (card.image?'<div class="practice-art">'+thumb(card.image)+'</div>':'')+
       (card.kind==='word'?'<p>'+card.question+'</p>':'')+
-      '<div class="opts">'+card.options.map((o,i)=>'<button type="button" data-choice="'+i+'"'+(choice!==null?' disabled class="'+(i===card.answer?'right':i===choice?'wrong':'')+'"':'')+'>'+o+'</button>').join('')+'</div>'+
+      '<div class="opts">'+card.options.map((o,i)=>answerButton(i,o,'data-choice="'+i+'"',choice===null?'':i===card.answer?'right':i===choice?'wrong':'',choice!==null)).join('')+'</div>'+
       (choice===null?'':'<div role="status"><b>'+ (right?t('Goed gezien!'):t('Het juiste antwoord is')+' '+card.options[card.answer])+ '</b><p>'+card.why+'</p></div><button type="button" class="btn primary" data-next>'+t('Verder')+'</button>');
     if (target) el.insertAdjacentHTML('beforeend', '<details><summary>' + t('Bekijk ook de bouwles') + '</summary><div class="row">' +
       '<a class="btn" href="#les-' + target.id + '?werk=real">' + t('Met echte onderdelen') + '</a>' +
