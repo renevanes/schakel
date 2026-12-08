@@ -17,7 +17,7 @@ export const VERSION = LOG[0].version;
 
 export interface TestLog { steps: boolean[]; result?: 'ok' | 'nok'; note?: string }
 /** done en order gebruiken de vaste naam (slug) van een les, zodat voortgang blijft kloppen als de volgorde verandert. */
-export interface Store { builder?: BuilderLog; practice?: PracticeLog; kit?: boolean; shopMode?: 'advies' | 'goedkoop' | 'weinig'; orderTouched?: boolean; extra?: Record<string, number>; orders?: Record<string, { status: 'besteld' | 'binnen'; at: string }>; seen?: Record<string, number>; done: Record<string, boolean>; have: Record<string, boolean>; test: Record<string, TestLog>; order: string[]; theory?: Record<string, number>; course?: Record<string, boolean>; pace?: 'rustig' | 'snel'; games?: Record<string, number> }
+export interface Store { builder?: BuilderLog; practice?: PracticeLog; kit?: boolean; shopMode?: 'advies' | 'goedkoop' | 'weinig'; orderTouched?: boolean; extra?: Record<string, number>; orders?: Record<string, { status: 'besteld' | 'binnen'; at: string }>; seen?: Record<string, number>; done: Record<string, boolean>; have: Record<string, boolean>; test: Record<string, TestLog>; order: string[]; theory?: Record<string, number>; course?: Record<string, boolean>; pace?: 'rustig' | 'snel'; games?: Record<string, number>; started?: Record<string, number> }
 
 const KEY = 'schakel.v4';
 export const store: Store = { done: {}, have: {}, test: {}, order: [] };
@@ -60,6 +60,10 @@ const ICONS: Record<string, string> = {
   memory: '<rect x="8" y="12" width="24" height="16" rx="2"/><path d="M14 12V7M20 12V7M26 12V7M14 33v-5M20 33v-5M26 33v-5M15 20h10"/>',
   npn: '<circle cx="20" cy="20" r="14"/><path d="M16 12v16M16 20H4M16 16l9-6V4M16 24l9 6v6"/>',
   computer: '<rect x="6" y="8" width="28" height="19" rx="2"/><path d="M14 33h12M20 27v6M12 15l4 3-4 3M19 21h8"/>',
+  /* Een klein programmeerbaar bordje: vijf bij vijf lichtjes, twee knoppen en aansluitingen onderaan. */
+  board: '<rect x="5" y="9" width="30" height="22" rx="3"/><circle cx="10" cy="17" r="2"/><circle cx="30" cy="17" r="2"/><path d="M16 14h.01M20 14h.01M24 14h.01M16 18h.01M20 18h.01M24 18h.01M16 22h.01M20 22h.01M24 22h.01M9 31v3M15 31v3M20 31v3M25 31v3M31 31v3"/>',
+  robot: '<rect x="8" y="12" width="24" height="15" rx="4"/><circle cx="12" cy="30" r="4"/><circle cx="28" cy="30" r="4"/><path d="M15 18h.01M25 18h.01M17 22h6M20 12V7M17 7h6"/>',
+  plant: '<path d="M20 35V19M20 24c-6 0-10-4-10-10 6 0 10 4 10 10zM20 19c0-6 4-10 10-10 0 6-4 10-10 10zM12 35h16"/>',
 };
 export const icon = (name: string): string => '<svg class="icon" viewBox="0 0 40 40" aria-hidden="true">' + (ICONS[name] ?? '') + '</svg>';
 

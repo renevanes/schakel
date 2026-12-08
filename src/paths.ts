@@ -1,0 +1,96 @@
+/**
+ * Leerpaden: Schakel heeft meer dan één route. Computer bouwen is de kern; de andere paden bouwen erop voort.
+ * Een pad bestaat uit hoofdstukken (C.chapters). Een pad zonder lessen staat als Komt eraan, met de hoofdstukken die gepland zijn.
+ * Hier staat ook de status van een les. Geen DOM; draait ook in de tests.
+ */
+import type { Content, Lesson } from './content/types';
+import { t } from './i18n';
+
+export type PathKey = 'computer' | 'programmeren' | 'robots' | 'sensoren';
+
+export interface PathDef {
+  key: PathKey;
+  title: string;
+  sub: string;
+  /** Icoon uit icon() in shared.ts. */
+  icon: string;
+  /** Kleur van het pad, als CSS-variabele in styles.css (--pad-<key>). */
+  chapters: number[];
+  /** Hoofdstukken die gepland zijn maar nog geen lessen hebben. */
+  planned: string[];
+  /** Wat je nodig hebt om dit pad echt te bouwen. */
+  needs: string;
+  /** Wat je in dit pad leert, in één zin. */
+  learn: string;
+  /** Lessen uit andere paden die helpen voordat je begint (slug). */
+  after: string[];
+}
+
+export const PATHS: PathDef[] = [
+  {
+    key: 'computer', title: t('Computer bouwen'), sub: t('Van één lampje tot een computer die een programma uitvoert'), icon: 'computer',
+    chapters: [0, 1, 2, 3, 4, 5, 7, 6], planned: [],
+    needs: t('Een prikbord, draadjes, lampjes, knoppen en blokjes. Bestellen laat zien wat je per les nodig hebt.'),
+    learn: t('Hoe stroom, schakelaars en poorten samen kunnen rekenen en onthouden.'), after: [],
+  },
+  {
+    key: 'programmeren', title: t('Programmeren'), sub: t('Laat een klein bordje doen wat jij bedenkt, met blokken'), icon: 'board',
+    chapters: [], planned: [t('Je bordje leren kennen'), t('Lichtjes en plaatjes'), t('Knoppen en keuzes'), t('Herhalen en tellen'), t('Sensoren'), t('Spelletjes')],
+    needs: t('Een micro:bit, ongeveer 20 euro. Alles kun je eerst op het scherm proberen.'),
+    learn: t('Hoe je een computer opdrachten geeft: als-dan, herhalen, tellen en meten.'), after: ['het-geheime-slot', 'geheimtaal-van-lampjes'],
+  },
+  {
+    key: 'robots', title: t('Robots'), sub: t('Een robotauto die rijdt, ziet en zelf beslist'), icon: 'robot',
+    chapters: [], planned: [t('De auto leren rijden'), t('Bochten en vormen'), t('Zien met afstand'), t('Lijn volgen'), t('Zelf beslissen'), t('Eindproject: de doolhofrobot')],
+    needs: t('Een micro:bit en een robotauto, samen vanaf ongeveer 50 euro. Op het scherm rijdt een robotauto die net zo werkt.'),
+    learn: t('Hoe een robot meet, beslist en beweegt, en waarom hij soms toch botst.'), after: [],
+  },
+  {
+    key: 'sensoren', title: t('Sensoren en slim huis'), sub: t('Meet licht, warmte en vocht en laat je huis slim reageren'), icon: 'plant',
+    chapters: [], planned: [t('Meten'), t('Schakelen met een motor en een relais'), t('Plant en weer'), t('Alarm en slot')],
+    needs: t('Een micro:bit en een paar sensoren. Bestellen laat per les zien wat je nodig hebt.'),
+    learn: t('Hoe apparaten in huis meten en zelf iets aanzetten.'), after: ['het-nachtlampje', 'het-alarm'],
+  },
+];
+
+export const pathOf = (key: string): PathDef | undefined => PATHS.find((p) => p.key === key);
+export const pathLessons = (c: Content, p: PathDef): Lesson[] => p.chapters.flatMap((ch) => c.lessons.filter((l) => l.chapter === ch));
+export const pathOfLesson = (l: Lesson): PathDef => PATHS.find((p) => p.chapters.includes(l.chapter)) ?? PATHS[0];
+
+/**
+ * De status van een les, van nieuw naar echt gebouwd.
+ * - nieuw: nog niet geopend;
+ * - bezig: geopend, nog niet afgerond;
+ * - klaar: afgerond (op het scherm, of met echte onderdelen zonder test);
+ * - gebouwd: bij de test bevestigd dat je echte bord werkt.
+ */
+export type LessonStatus = 'nieuw' | 'bezig' | 'klaar' | 'gebouwd';
+export interface ProgressStore { done: Record<string, boolean>; started?: Record<string, number>; builder?: { builds: string[] } }
+
+export function lessonStatus(s: ProgressStore, slug: string): LessonStatus {
+  if (s.builder?.builds.includes(slug)) return 'gebouwd';
+  if (s.done[slug]) return 'klaar';
+  if (s.started?.[slug]) return 'bezig';
+  return 'nieuw';
+}
+
+export const STATUS_ORDER: LessonStatus[] = ['nieuw', 'bezig', 'klaar', 'gebouwd'];
+export const statusName = (s: LessonStatus): string => ({ nieuw: t('Nog niet begonnen'), bezig: t('Bezig'), klaar: t('Klaar'), gebouwd: t('Echt gebouwd') })[s];
+
+export interface PathProgress { total: number; done: number; built: number; started: number; next?: Lesson; share: number }
+/** Hoe ver je bent in een pad: klaar telt gebouwd mee. next is de eerste les die nog niet klaar is. */
+export function pathProgress(c: Content, s: ProgressStore, p: PathDef): PathProgress {
+  const ls = pathLessons(c, p), st = ls.map((l) => lessonStatus(s, l.slug));
+  const done = st.filter((x) => x === 'klaar' || x === 'gebouwd').length;
+  return {
+    total: ls.length, done, built: st.filter((x) => x === 'gebouwd').length, started: st.filter((x) => x === 'bezig').length,
+    next: ls.find((l, i) => st[i] === 'bezig') ?? ls.find((l, i) => st[i] === 'nieuw'), share: ls.length ? done / ls.length : 0,
+  };
+}
+
+/** Het pad waar je nu mee bezig bent: waar je het laatst een les opende, anders het eerste pad met lessen. */
+export function currentPath(c: Content, s: ProgressStore): PathDef {
+  let best: PathDef | undefined, at = 0;
+  for (const l of c.lessons) { const when = s.started?.[l.slug] ?? 0; if (when > at) { at = when; best = pathOfLesson(l); } }
+  return best ?? PATHS[0];
+}
