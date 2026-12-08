@@ -34,7 +34,7 @@ export function byShop(content: Content, lines: OrderLine[], noShop = 'Nog geen 
 /* ================= Winkel kiezen, filteren en direct bestellen ================= */
 
 /** Eén plek waar je een onderdeel kunt kopen: de vaste winkel of een van de andere aanbiedingen. */
-export interface Choice { shop: string | null; url: string | null; price: number | null; sku?: string }
+export interface Choice { shop: string | null; url: string | null; price: number | null; sku?: string; checked?: string; soldOut?: boolean }
 /** Een regel van de bestellijst met de winkel die ervoor gekozen is. */
 export interface PlanLine extends OrderLine { pick: Choice }
 /** advies: de winkel die Schakel aanraadt. goedkoop: per onderdeel de laagste prijs. weinig: zo weinig mogelijk winkels, dus minder verzendkosten. */
@@ -42,7 +42,7 @@ export type ShopMode = 'advies' | 'goedkoop' | 'weinig';
 
 export function choicesOf(content: Content, id: string): Choice[] {
   const p = content.parts[id];
-  return [{ shop: p.shop, url: p.url, price: p.price, ...(p.sku ? { sku: p.sku } : {}) }, ...(p.offers ?? [])];
+  return [{ shop: p.shop, url: p.url, price: p.price, ...(p.sku ? { sku: p.sku } : {}), ...(p.checked ? { checked: p.checked } : {}), ...(p.soldOut ? { soldOut: true } : {}) }, ...(p.offers ?? [])];
 }
 
 /** Kiest per regel een winkel. Een onderdeel zonder prijs telt bij goedkoop als duurst. */

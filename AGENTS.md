@@ -33,5 +33,7 @@ Deze afspraken gelden voor iedereen die aan de code werkt, ook voor agents.
 ## Inhoud
 
 - Een nieuw onderdeel wordt eerst voorgesteld in de les Je spullen, voordat een les het gebruikt.
-- Winkellinks en prijzen zijn nagekeken. Zet de datum in `checked` in `src/content/nl.ts`.
+- Alle winkels, onderdelen en prijzen staan in één catalogus: `src/content/catalogus.json` (uitleg in `src/content/catalogus.ts`). Per onderdeel staan daar de naam, het merk, het typenummer en het aanbod per winkel, met link, bestelnummer, prijs inclusief btw en de datum `nagekeken`. De teksten over wat een onderdeel doet staan in `nl.ts` en `en.ts`.
+- Winkellinks en prijzen zijn nagekeken. Zet bij elk aanbod dat je nakijkt de datum in `nagekeken`. De tests in `tests/catalogus.test.ts` bewaken de catalogus.
+- De workflow Prijzen bijwerken haalt elke maandag de prijzen van DigiKey en TME op via hun koppeling. De andere winkels kijkt Claude wekelijks na. De Linkcontrole meldt links die niet werken en prijzen ouder dan 60 dagen.
 - Schrijf nergens dat een les echt gebouwd is als dat niet zo is.

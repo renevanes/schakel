@@ -96,7 +96,7 @@ export function knowledge(content: Content, lang: 'nl' | 'en'): string {
   for (const g of Object.values(content.glossary)) out.push('- ' + p(g.t) + (g.kid ? ' (' + (en ? 'in the lessons: ' : 'in de lessen: ') + p(g.kid) + ')' : '') + ': ' + p(g.s) + ' ' + p(g.x));
   out.push('');
 
-  out.push('# ' + (en ? 'Parts and shops' : 'Onderdelen en winkels') + ' (' + (en ? 'checked ' : 'nagekeken ') + content.checked + ')');
+  out.push('# ' + (en ? 'Parts and shops' : 'Onderdelen en winkels') + ' (' + (en ? 'oldest price checked ' : 'oudste prijs nagekeken ') + content.checked + ')');
   for (const part of Object.values(content.parts)) {
     const price = part.price === null ? '' : ' €' + part.price.toFixed(2);
     out.push('- ' + p(part.name) + ': ' + p(part.what) + ' ' + p(part.spec) + (part.shop ? ' (' + part.shop + price + ')' : '') + (part.note ? ' ' + p(part.note) : ''));

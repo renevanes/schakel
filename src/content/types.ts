@@ -1,9 +1,13 @@
 import type { Circuit, Leds, Part, State } from '../core';
 
 /** Een onderdeel dat je kunt kopen. */
-/** offers: dezelfde soort onderdeel bij een andere winkel. sku: het bestelnummer van de winkel, voor een link die alles in één keer in je mandje zet. */
-export interface Offer { shop: string; url: string; price: number | null; sku?: string }
-export interface PartInfo { sku?: string; offers?: Offer[]; pack?: number; name: string; what: string; spec: string; price: number | null; shop: string | null; url: string | null; note?: string }
+/**
+ * offers: dezelfde soort onderdeel bij een andere winkel. sku: het bestelnummer van de winkel, voor een link die alles in één keer in je mandje zet.
+ * checked: de dag waarop de prijs is nagekeken (jjjj-mm-dd). soldOut: de winkel heeft het niet op voorraad. maker en mpn: het merk en het typenummer.
+ * De winkelgegevens komen uit catalogus.json; de teksten uit nl.ts en en.ts.
+ */
+export interface Offer { shop: string; url: string; price: number | null; sku?: string; checked?: string; soldOut?: boolean }
+export interface PartInfo { sku?: string; offers?: Offer[]; pack?: number; name: string; what: string; spec: string; price: number | null; shop: string | null; url: string | null; note?: string; checked?: string; soldOut?: boolean; maker?: string; mpn?: string }
 
 /** Een begrip in lagen: kid is het gewone woord, t de echte naam, s de uitleg, x de verdieping. */
 export interface Term { t: string; kid?: string; s: string; x: string; inline?: string }
