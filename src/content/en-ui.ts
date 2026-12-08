@@ -1912,4 +1912,10 @@ export const ui: Record<string, string> = {
   "Aangesloten op het bordje": "Connected to the board",
   "Sluit eerst de onderdelen aan zoals naast het bordje op je scherm staat: elk onderdeel op zijn eigen aansluiting, en de min (GND) van alles aan elkaar.": "First connect the parts as shown next to the board on your screen: each part on its own pin, and the minus (GND) of everything joined together.",
   "Een micro:bit met een paar losse onderdelen: een vochtsensor, een servo, een ventilatortje of pompje met schakelmodule, een zoemer en een deurcontact. Alles kun je eerst op het scherm proberen.": "A micro:bit with a few separate parts: a moisture sensor, a servo, a little fan or pump with a switch module, a buzzer and a door contact. You can try everything on the screen first.",
+  "Computerbordjes en robots (microcontroller)": "Computer boards and robots (microcontroller)",
+  "Sensoren, motoren en modules": "Sensors, motors and modules",
+  "Samen ongeveer ": "Together about ",
+  "zonder verzendkosten. Op het scherm kun je alles gratis proberen.": "without shipping. On the screen you can try everything for free.",
+  "Staat op je bestellijst. ": "It is on your order list. ",
+  "Naar Bestellen": "To Order",
 };

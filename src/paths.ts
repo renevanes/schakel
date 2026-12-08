@@ -29,6 +29,8 @@ export interface PathDef {
   after: string[];
   /** Een pad met programmeerlessen (content/code-lessen.ts) in plaats van bouwlessen op het prikbord. */
   code?: boolean;
+  /** Wat je voor het hele pad koopt, als [onderdeel uit de catalogus, aantal]. Bouwpaden rekenen het per les uit. */
+  parts?: [string, number][];
 }
 
 export const PATHS: PathDef[] = [
@@ -40,19 +42,19 @@ export const PATHS: PathDef[] = [
   },
   {
     key: 'programmeren', title: t('Programmeren'), sub: t('Laat een klein bordje doen wat jij bedenkt, met blokken'), icon: 'board',
-    chapters: [], planned: [], code: true,
+    chapters: [], planned: [], code: true, parts: [['mb', 1]],
     needs: t('Een micro:bit, ongeveer 20 euro. Alles kun je eerst op het scherm proberen.'),
     learn: t('Hoe je een computer opdrachten geeft: als-dan, herhalen, tellen en meten.'), after: ['het-geheime-slot', 'geheimtaal-van-lampjes'],
   },
   {
     key: 'robots', title: t('Robots'), sub: t('Een robotauto die rijdt, ziet en zelf beslist'), icon: 'robot',
-    chapters: [], planned: [], code: true,
+    chapters: [], planned: [], code: true, parts: [['mb', 1], ['cutebot', 1]],
     needs: t('Een micro:bit en een robotauto, samen vanaf ongeveer 50 euro. Op het scherm rijdt een robotauto die net zo werkt.'),
     learn: t('Hoe een robot meet, beslist en beweegt, en waarom hij soms toch botst.'), after: [],
   },
   {
     key: 'sensoren', title: t('Sensoren en slim huis'), sub: t('Meet licht, warmte en vocht en laat je huis slim reageren'), icon: 'plant',
-    chapters: [], planned: [], code: true,
+    chapters: [], planned: [], code: true, parts: [['mb', 1], ['clips', 1], ['vocht', 1], ['fan', 1], ['mosfet', 1], ['servo', 1], ['pomp', 1], ['zoemer', 1], ['reed', 1], ['bat4', 1]],
     needs: t('Een micro:bit met een paar losse onderdelen: een vochtsensor, een servo, een ventilatortje of pompje met schakelmodule, een zoemer en een deurcontact. Alles kun je eerst op het scherm proberen.'),
     learn: t('Hoe apparaten in huis meten en zelf iets aanzetten.'), after: ['het-nachtlampje', 'het-alarm'],
   },

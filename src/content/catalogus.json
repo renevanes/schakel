@@ -394,6 +394,137 @@
           "nagekeken": "2026-12-06"
         }
       ]
+    },
+    "mb": {
+      "naam": "micro:bit V2 (Go-set)",
+      "merk": "Micro:bit Educational Foundation",
+      "typenummer": "micro:bit V2.2 Go",
+      "aanbod": [
+        {
+          "winkel": "Kiwi Electronics",
+          "url": "https://www.kiwi-electronics.com/nl/educatieve-kits-288/bbc-microbit-v2-2-go-bundel-10260",
+          "prijs": 21.77,
+          "nagekeken": "2026-12-08",
+          "bestelnummer": "KW-2728"
+        }
+      ]
+    },
+    "cutebot": {
+      "naam": "Robotauto Cutebot",
+      "merk": "Elecfreaks",
+      "typenummer": "EF08209",
+      "aanbod": [
+        {
+          "winkel": "Kiwi Electronics",
+          "url": "https://www.kiwi-electronics.com/nl/microbit-smart-cutebot-zonder-microbit-11154",
+          "prijs": 32.05,
+          "nagekeken": "2026-12-08",
+          "bestelnummer": "EF-08209"
+        }
+      ]
+    },
+    "clips": {
+      "naam": "Klemsnoertjes (testclip naar jumper)",
+      "aanbod": [
+        {
+          "winkel": "Kiwi Electronics",
+          "url": "https://www.kiwi-electronics.com/nl/test-clips-naar-female-jumper-wires-10-pack-3165",
+          "prijs": 4.22,
+          "nagekeken": "2026-12-08",
+          "bestelnummer": "KW-1926"
+        }
+      ]
+    },
+    "vocht": {
+      "naam": "Bodemvochtsensor (capacitief)",
+      "merk": "Keyestudio",
+      "typenummer": "KS0510",
+      "aanbod": [
+        {
+          "winkel": "TinyTronics",
+          "url": "https://www.tinytronics.nl/nl/sensoren/vloeistof/keyestudio-capacitieve-bodemvochtsensor",
+          "prijs": 4.0,
+          "nagekeken": "2026-12-08"
+        }
+      ]
+    },
+    "servo": {
+      "naam": "Servo SG90",
+      "typenummer": "SG90",
+      "aanbod": [
+        {
+          "winkel": "TinyTronics",
+          "url": "https://www.tinytronics.nl/nl/mechanica-en-actuatoren/motoren/servomotoren/sg90-mini-servo",
+          "prijs": 3.25,
+          "nagekeken": "2026-12-08"
+        }
+      ]
+    },
+    "reed": {
+      "naam": "Deurcontact (reedschakelaar met magneet)",
+      "aanbod": [
+        {
+          "winkel": "TinyTronics",
+          "url": "https://www.tinytronics.nl/nl/schakelaars/magneetschakelaars/deur-schakelaar-reed-relais-met-magneet",
+          "prijs": 2.5,
+          "nagekeken": "2026-12-08"
+        }
+      ]
+    },
+    "zoemer": {
+      "naam": "Zoemer (actieve buzzermodule)",
+      "aanbod": [
+        {
+          "winkel": "TinyTronics",
+          "url": "https://www.tinytronics.nl/nl/audio/speakers/buzzers/actieve-buzzer-module-5v",
+          "prijs": 1.5,
+          "nagekeken": "2026-12-08"
+        }
+      ]
+    },
+    "mosfet": {
+      "naam": "Schakelmodule (MOSFET)",
+      "aanbod": [
+        {
+          "winkel": "TinyTronics",
+          "url": "https://www.tinytronics.nl/nl/schakelaars/transistoren-en-mosfet%27s/mosfet%27s/high-power-mosfet-module-5-36v-15a",
+          "prijs": 2.0,
+          "nagekeken": "2026-12-08"
+        }
+      ]
+    },
+    "pomp": {
+      "naam": "Pompje (onderwaterpomp 3-6 V)",
+      "aanbod": [
+        {
+          "winkel": "TinyTronics",
+          "url": "https://www.tinytronics.nl/nl/mechanica-en-actuatoren/motoren/pompen/onderwaterpomp-horizontaal-3-6v",
+          "prijs": 4.0,
+          "nagekeken": "2026-12-08"
+        }
+      ]
+    },
+    "fan": {
+      "naam": "Ventilatortje 5 V",
+      "aanbod": [
+        {
+          "winkel": "TinyTronics",
+          "url": "https://www.tinytronics.nl/nl/mechanica-en-actuatoren/ventilatoren/ventilator-30x30x7mm-5v-dupont-2x1p-voor-raspberry-pi",
+          "prijs": 2.5,
+          "nagekeken": "2026-11-19"
+        }
+      ]
+    },
+    "bat4": {
+      "naam": "Batterijhouder 4 × AA met schakelaar",
+      "aanbod": [
+        {
+          "winkel": "TinyTronics",
+          "url": "https://www.tinytronics.nl/nl/power/batterijhouders-en-clips/aa/4x-aa-batterijdoosje-met-losse-draden-en-schakelaar",
+          "prijs": 2.0,
+          "nagekeken": "2026-11-26"
+        }
+      ]
     }
   }
 }
