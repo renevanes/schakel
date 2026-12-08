@@ -70,15 +70,20 @@
 .lesson-scene-stairs .scene-bulb { r: 7px; opacity: .95; }
 .stair-lamp { fill: #8190a3; stroke: #b7c8d1; stroke-width: 1.4; }
 .lesson-scene-stairs.active .stair-lamp { fill: url(#stairs-shade); stroke: #ffdf97; }
+.stair-contact { fill: none; stroke: #ffcd7d; stroke-width: 2; }
+.sam-reach.reach { transform-origin: 0 0; animation: stair-reach 330ms ease-out both; }
+@keyframes stair-reach { from { transform: rotate(65deg) scaleX(.46); } to { transform: none; } }
+@media (prefers-reduced-motion: reduce) { .sam-reach.reach { animation: none; } }
 .stair-risers { fill: #e0b08b; opacity: .27; }
 .lesson-scene-stairs .stair-edge { stroke: #e3b18d; stroke-width: 2.4; }
 .stair-rail { fill: none; stroke: #abc0cc; stroke-width: 2.7; stroke-linecap: round; }
 .stair-rail .stair-handrail { stroke: #d3b492; stroke-width: 4; }
-.scene-walker { transform: translate(110px,189px); }
-.scene-walker.up { transform: translate(306px,65px); }
+.scene-walker { transform: translate(64px,189px); }
+.scene-walker.up { transform: translate(350px,65px); }
 @keyframes stair-walk {
-  0% { transform: translate(110px,189px); }
-  10% { transform: translate(136px,177px); }
+  0% { transform: translate(64px,189px); }
+  9% { transform: translate(105px,189px); }
+  16% { transform: translate(136px,177px); }
   20% { transform: translate(153px,163px); }
   30% { transform: translate(170px,149px); }
   40% { transform: translate(187px,135px); }
@@ -86,8 +91,8 @@
   60% { transform: translate(221px,107px); }
   70% { transform: translate(238px,93px); }
   80% { transform: translate(255px,79px); }
-  90% { transform: translate(272px,65px); }
-  100% { transform: translate(306px,65px); }
+  90% { transform: translate(299px,65px); }
+  100% { transform: translate(350px,65px); }
 }
 .stair-controls .stair-switch { display: grid; justify-items: center; gap: .25rem; }
 .stair-state { padding: .08rem .5rem; border-radius: 999px; background: var(--bg); border: 1px solid var(--line); font: 700 .8rem var(--mono); white-space: nowrap; }

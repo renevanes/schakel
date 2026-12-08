@@ -41,10 +41,13 @@ function strideArm(name: string, x: number, y: number, back: boolean): string {
     '<circle cx="1" cy="14" r="2.7" fill="'+palette.skin+'"/></g></g>';
 }
 
-export function samWalker(down: boolean): string {
+export function samWalker(down: boolean, gesture: false | 'reach' | 'clicked' = false): string {
+  const arm = gesture ? '<g transform="translate(-9 -43)"><g class="sam-reach '+gesture+'"><path d="M0 0L14 '+(down?'-9':'3')+
+    'L33 '+(down?'-7':'14')+'" fill="none" stroke="'+palette.shirt+'" stroke-width="5.6" stroke-linecap="round" stroke-linejoin="round"/>'+
+    '<circle cx="33" cy="'+(down?-7:14)+'" r="3" fill="'+palette.skin+'"/></g></g>' : strideArm('sam-front',-9,-43,false);
   return '<g data-sam-walker-art transform="scale('+(down?-1:1)+' 1)"><g class="sam-walk-art" transform="scale(.86)">'+
     strideLeg('sam-back',3,true)+strideArm('sam-back',8,-43,true)+strideLeg('sam-front',-3,false)+
-    '<g transform="translate(0 -20)">'+jacket()+'</g>'+strideArm('sam-front',-9,-43,false)+
+    '<g transform="translate(0 -20)">'+jacket()+'</g>'+arm+
     '<g transform="translate(1 -57) scale(.71)">'+face(true)+'</g></g></g>';
 }
 
