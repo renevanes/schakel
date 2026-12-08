@@ -1,5 +1,15 @@
 [
   {
+    "version": "0.54",
+    "date": "2026-12-08",
+    "changes": [
+      "Lesbeelden laten niet alleen de uitkomst zien: de zon zakt, knoppen bewegen en geheugen en tellers lichten alleen op als er iets verandert.",
+      "Speel korte voorbeelden in Bouwen af of doorloop ze stap voor stap met minder beweging aan.",
+      "Op het prikbord zie je een lichte golf over verbonden gaatjes; op de schermcomputer zie je wat de volgende opdracht is.",
+      "De proefjes in Leren tonen welke schakelaars, bits of opdrachten veranderen."
+    ]
+  },
+  {
     "version": "0.53",
     "date": "2026-12-08",
     "changes": [
