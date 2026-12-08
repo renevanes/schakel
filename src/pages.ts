@@ -9,6 +9,7 @@ import { thumb } from './art';
 import { badgeLegend, lessonThumb, metaBadges } from './visuals';
 import { realWorldIcon } from './real-world';
 import { icon as btnIcon } from './icons';
+import { monthCard } from './samen';
 import { kits } from './kits';
 import { dateText, shops } from './content/catalogus';
 import { applyExtra, priceChanges, readShareCode, seenKey, shareCode, shippingCost, cartLink, choicesOf, filterPlan, groupPlan, orderList, partKind, planOrder, quickOrder, type Kind, type OrderFilter, type PlanLine, type ShopMode } from './order';
@@ -90,9 +91,11 @@ export function renderLearn(): void {
       return '<li><a href="#pad-' + p.key + '" class="pad-' + p.key + (soon ? ' soon' : '') + '">' + icon(p.icon) + '<span><b>' + p.title + '</b><small>' + p.sub + '</small>' +
         (soon ? '<span class="pill">' + t('Komt eraan') + '</span>' : '<small class="path-count">' + progressLine(pr) + '</small>') + '</span>' + (soon ? '' : ring(pr.share, progressLine(pr), p.key)) + '</a></li>';
     }).join('') + '</ul></section>' +
+    monthCard() +
     '<section class="stack"><h2>' + t('Oefenen en proberen') + '</h2><ul class="tiles">' +
     '<li><a href="#oefenen">' + uiIcon('leren') + '<span><b>' + t('Dagelijkse oefenronde') + '</b><small>' + dailyGoal() + '</small></span></a></li>' +
-    '<li><a href="#proefbord">' + uiIcon('bouwen') + '<span><b>' + t('Proefbord') + '</b><small>' + t('Bouw zelf een schakeling op je scherm, met opdrachten. Schakel rekent meteen na of het werkt.') + '</small></span></a></li></ul></section>' +
+    '<li><a href="#proefbord">' + uiIcon('bouwen') + '<span><b>' + t('Proefbord') + '</b><small>' + t('Bouw zelf een schakeling op je scherm, met opdrachten. Schakel rekent meteen na of het werkt.') + '</small></span></a></li>' +
+    '<li><a href="#samen">' + uiIcon('profiel') + '<span><b>' + t('Samen maken') + '</b><small>' + t('Uitdagingen, een galerij en je eigen programma delen met een link of QR-code') + '</small></span></a></li></ul></section>' +
     rewardPanel();
 }
 
@@ -127,7 +130,8 @@ export function renderPath(key: string, selected?: number): void {
         (ch.soon ?? []).map((x) => '<li class="later"><span class="n">…</span><span><b>' + x + '</b><small>' + t('Volgt') + '</small></span></li>').join('') +
         '</ol></details>';
     }).join('') + '</section>') +
-    (p.code ? '<section class="card stack"><h2>' + t('Programmeerlab') + '</h2><p>' + t('Maak je eigen programma, zonder opdracht. Bewaar het en deel het met een link.') + '</p><div class="row"><a class="btn" href="#code">' + btnIcon('pencil') + t('Open het programmeerlab') + '</a></div></section>' : '');
+    (p.key === 'robots' ? '<section class="card stack"><h2>' + t('Robotlab') + '</h2><p>' + t('Programmeer de robotauto zonder opdracht, in een speelveld naar keuze. Bewaar het en deel het met een link.') + '</p><div class="row"><a class="btn" href="#robotlab">' + btnIcon('pencil') + t('Open het robotlab') + '</a></div></section>' :
+      p.code ? '<section class="card stack"><h2>' + t('Programmeerlab') + '</h2><p>' + t('Maak je eigen programma, zonder opdracht. Bewaar het en deel het met een link.') + '</p><div class="row"><a class="btn" href="#code">' + btnIcon('pencil') + t('Open het programmeerlab') + '</a></div></section>' : '');
   if (p.key === 'computer') prepareMachineTeaser();
 }
 

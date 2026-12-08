@@ -218,3 +218,14 @@ export const ROBOT_LESSONS: CodeLessonDef[] = [
     },
   },
 ];
+
+/** Speelvelden voor het robotlab en de uitdagingen. */
+export interface RobotWorldDef { key: string; name: [string, string]; world: World }
+export const ROBOT_WORLDS: RobotWorldDef[] = [
+  { key: 'kamer', name: ['Lege kamer', 'Empty room'], world: { w: 200, h: 140, walls: room(200, 140), start: { x: 60, y: 40, h: 0 } } },
+  { key: 'lijn', name: ['Lijnparcours', 'Line track'], world: { w: 200, h: 140, walls: room(200, 140), line: LINE_TRACK, start: { x: 170, y: 70, h: 90 } } },
+  { key: 'doolhof', name: ['Doolhof', 'Maze'], world: ROBOT_LESSONS.find((l) => l.slug === 'uit-het-doolhof')!.world! },
+  { key: 'garage', name: ['Garage', 'Garage'], world: { w: 160, h: 60, walls: room(160, 60, [{ x1: 20, y1: 16, x2: 62, y2: 16 }, { x1: 20, y1: 44, x2: 62, y2: 44 }, { x1: 20, y1: 16, x2: 20, y2: 44 }]), flag: { x: 40, y: 30, r: 8 }, start: { x: 110, y: 30, h: 0 } } },
+  { key: 'blokken', name: ['Kamer met blokken', 'Room with blocks'], world: { w: 200, h: 140, walls: room(200, 140, [...box(60, 30, 16, 16), ...box(130, 80, 20, 14), ...box(40, 95, 14, 20)]), start: { x: 100, y: 70, h: 0 } } },
+];
+export const robotWorld = (key: string): RobotWorldDef => ROBOT_WORLDS.find((w) => w.key === key) ?? ROBOT_WORLDS[0];

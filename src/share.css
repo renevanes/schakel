@@ -1,0 +1,7 @@
+/* ---------- Delen: QR-code en link ---------- */
+.share-panel { align-items: stretch; }
+.share-qr { display: flex; gap: 14px; align-items: center; flex-wrap: wrap; }
+.share-qr .qr { width: 168px; height: 168px; border-radius: 8px; border: 1px solid var(--line); background: #fff; }
+.share-qr .note { flex: 1 1 160px; margin: 0; }
+.share-link { display: flex; flex-direction: column; gap: 4px; font-weight: 700; }
+.share-link input { font: inherit; font-weight: 400; font-size: 14px; padding: 8px 10px; border-radius: 10px; border: 2px solid var(--line); background: var(--surface); color: inherit; min-width: 0; }

@@ -4,8 +4,10 @@
  */
 import { CAR, IMAGES, ROBOT_SENSORS, Runner, CodeError, SLOTS, type World, decodeProgram, emptyProgram, encodeProgram, toPython, type Expr, type ImageName, type Inputs, type Program, type Sensor, type Slot, type Stmt } from './code-core';
 import { type CodeInput, type CodeLessonDef } from './content/code-lessen';
-import { ROBOT_NOTE } from './content/robot-lessen';
 import { codeSet, findCodeLesson } from './paths';
+import { challengeOf, challengeSlug } from './content/uitdagingen';
+import { ROBOT_NOTE, ROBOT_WORLDS, robotWorld } from './content/robot-lessen';
+import { linkTo, sharePanel, wireShare } from './share';
 import { icon } from './icons';
 import { lang, t } from './i18n';
 import { levelName, levelOf } from './levels';
@@ -288,27 +290,65 @@ function showCheck(L: CodeLessonDef, program: Program, result: HTMLElement, lv: 
     (L.world ? '<p class="note">' + t('Zet daarna je bordje in de robotauto, zet de auto aan en zet hem op de grond met genoeg ruimte.') + '</p>' : '') + '<p class="note">' + t('Wat je dan ziet: ') + w(L.real) + '</p><div class="row"><a class="btn" href="https://python.microbit.org/" target="_blank" rel="noopener">' + icon('next') + t('Open de Python-editor') + '</a><button type="button" class="btn primary" data-real>' + icon('check') + t('Het werkt op mijn echte bordje') + '</button></div></div>';
 }
 
-/* ---------- Het programmeerlab: vrij programmeren, bewaren en delen ---------- */
-export function renderCodeLab(shared?: string): void {
-  const fromLink = shared ? decodeProgram(shared) : null;
-  const program = fromLink ?? saved('lab');
+/* ---------- De labs: vrij programmeren, met of zonder robotauto, en de uitdaging van de maand ---------- */
+export interface LabOptions { shared?: string; robot?: boolean; worldKey?: string; challenge?: string }
+
+export function renderCodeLab(o: LabOptions = {}): void {
+  const ch = o.challenge ? challengeOf(o.challenge) : undefined;
+  if (o.challenge && !ch) { location.replace('#samen'); return; }
+  const robot = !!o.robot || !!ch?.world;
+  const fromLink = o.shared ? decodeProgram(o.shared) : null;
+  const slot = ch ? challengeSlug(ch) : robot ? 'robotlab' : 'lab';
+  const program = fromLink ?? saved(slot);
+  let worldKey = ch?.world ?? (o.worldKey && ROBOT_WORLDS.some((w) => w.key === o.worldKey) ? o.worldKey : store.robotWorld ?? 'kamer');
   store.code ??= {};
-  view.innerHTML = '<a class="back" href="#pad-programmeren">' + t('← Programmeren') + '</a><section class="stack"><h1>' + t('Programmeerlab') + '</h1><p class="lead">' + t('Maak wat je wilt met het bordje. Alle sensoren staan aan. Je programma blijft bewaard op dit toestel.') + '</p>' +
-    (fromLink ? '<div class="code-msg ok"><b>' + t('Iemand heeft een programma met je gedeeld.') + '</b><p>' + t('Probeer het uit. Wil je het houden? Kies Bewaar als mijn programma.') + '</p><button type="button" class="btn" data-keep>' + icon('save') + t('Bewaar als mijn programma') + '</button></div>' : '') + '</section>' +
-    '<div id="bench"></div><section class="card stack"><h2>' + t('Delen') + '</h2><p class="note">' + t('Maak een link naar je programma. Wie hem opent, ziet je blokken en kan ze proberen. Er gaat niets naar een server: alles zit in de link.') + '</p>' +
-    '<div class="row"><button type="button" class="btn" data-share>' + icon('share') + t('Maak een deellink') + '</button><button type="button" class="btn" data-clear>' + icon('trash') + t('Begin opnieuw') + '</button></div><p class="say" id="lab-msg" aria-live="polite"></p></section>';
-  const keep = () => { if (!fromLink) { store.code!.lab = program; save(); } };
+  const back = ch ? '<a class="back" href="#samen">' + t('← Samen maken') + '</a>' : robot ? '<a class="back" href="#pad-robots">' + t('← Robots') + '</a>' : '<a class="back" href="#pad-programmeren">' + t('← Programmeren') + '</a>';
+  const title = ch ? w(ch.title) : robot ? t('Robotlab') : t('Programmeerlab');
+  const lead = ch ? w(ch.goal) : robot ? t('Programmeer de robotauto zoals jij wilt. Kies een speelveld en kijk wat hij doet. Je programma blijft bewaard op dit toestel.') : t('Maak wat je wilt met het bordje. Alle sensoren staan aan. Je programma blijft bewaard op dit toestel.');
+  view.innerHTML = back + '<section class="stack">' + (ch ? '<div class="row pills"><span class="pill">' + t('Uitdaging') + '</span>' + (store.done[slot] ? '<span class="pill ok">' + t('Gehaald') + '</span>' : '') + '</div>' : '') +
+    '<h1>' + title + '</h1><p class="lead">' + lead + '</p>' +
+    (ch ? '<details class="card fold"><summary>' + t('Een tip') + '</summary><p>' + w(ch.tip) + '</p></details>' : '') +
+    (fromLink ? '<div class="code-msg ok"><b>' + t('Iemand heeft een programma met je gedeeld.') + '</b><p>' + t('Probeer het uit. Wil je het houden? Kies Bewaar als mijn programma.') + '</p><button type="button" class="btn" data-keep>' + icon('save') + t('Bewaar als mijn programma') + '</button></div>' : '') +
+    (robot && !ch ? '<div class="row world-pick" role="radiogroup" aria-label="' + t('Speelveld') + '">' + ROBOT_WORLDS.map((x) => '<button type="button" class="chip" role="radio" data-world="' + x.key + '" aria-checked="' + (x.key === worldKey) + '">' + w(x.name) + '</button>').join('') + '</div>' : '') +
+    '</section><div id="bench"></div>' +
+    (ch ? '<section class="card stack"><div class="row"><button type="button" class="btn primary" data-check>' + icon('check') + t('Kijk na') + '</button></div><div id="code-result" aria-live="polite"></div></section>' : '') +
+    '<section class="card stack"><h2>' + t('Delen') + '</h2><p class="note">' + t('Maak een link naar je programma. Wie hem opent, ziet je blokken en kan ze proberen. Er gaat niets naar een server: alles zit in de link.') + '</p>' +
+    '<div class="row"><button type="button" class="btn" data-share>' + icon('share') + t('Deel je programma') + '</button><button type="button" class="btn" data-clear>' + icon('trash') + t('Begin opnieuw') + '</button></div><div id="lab-share"></div></section>';
+  const keep = () => { if (!fromLink) { store.code![slot] = program; save(); } };
   keep();
-  const bench = mountBench($('#bench'), { program, inputs: ['A', 'B', 'schud', 'temperatuur', 'licht', 'kompas', 'kantel'], onChange: keep });
-  current = bench;
+  let bench: { stop: () => void; restart: () => void };
+  const mount = () => {
+    current?.stop();
+    bench = mountBench($('#bench'), { program, inputs: ch ? ch.inputs : robot ? ['A', 'B'] : ['A', 'B', 'schud', 'temperatuur', 'licht', 'kompas', 'kantel'], onChange: keep, world: robot ? robotWorld(worldKey).world : undefined });
+    current = bench;
+  };
+  mount();
+  wireShare(view);
+  let undo: Program | null = null;
   view.onclick = (e) => {
     const b = (e.target as HTMLElement).closest<HTMLElement>('button');
-    if (!b || b.closest('#bench')) return;
-    if (b.dataset.share !== undefined) {
-      const url = location.href.split('#')[0] + '#code-deel-' + encodeProgram(program);
-      void navigator.clipboard?.writeText(url).then(() => { $('#lab-msg').textContent = t('De link staat op je klembord.'); }, () => { $('#lab-msg').textContent = url; });
-      if (!navigator.clipboard) $('#lab-msg').textContent = url;
-    } else if (b.dataset.keep !== undefined) { store.code!.lab = program; save(); location.hash = 'code'; }
+    if (!b || b.closest('#bench') || b.closest('.share-panel')) return;
+    if (b.dataset.world) {
+      worldKey = b.dataset.world; store.robotWorld = worldKey; save();
+      view.querySelectorAll('[data-world]').forEach((x) => x.setAttribute('aria-checked', String(x === b)));
+      mount();
+    } else if (b.dataset.share !== undefined) {
+      const code = encodeProgram(program);
+      const url = linkTo(ch ? 'code-deel-' + code : robot ? 'robot-deel-' + worldKey + '-' + code : 'code-deel-' + code);
+      $('#lab-share').innerHTML = sharePanel(url, title);
+    } else if (b.dataset.keep !== undefined) { store.code![slot] = program; save(); location.hash = robot ? 'robotlab' : 'code'; }
     else if (b.dataset.clear !== undefined) { Object.assign(program, emptyProgram()); keep(); bench.restart(); bench.stop(); }
+    else if (b.dataset.check !== undefined && ch) {
+      const result = $('#code-result');
+      let why: [string, string] | null;
+      try { why = ch.check(() => new Runner(JSON.parse(JSON.stringify(program)) as Program, 1, ch.world ? robotWorld(ch.world).world : undefined)); } catch (err) { if (!(err instanceof CodeError)) throw err; why = ['Het bordje loopt vast: een lus zonder Wacht doet te veel tegelijk. Zet een Wacht in je herhaling.', 'The board gets stuck: a loop without Wait does too much at once. Put a Wait in your repeat.']; }
+      if (why) { result.innerHTML = '<div class="code-msg warn"><b>' + t('Nog niet') + '</b><p>' + w(why) + '</p></div><button type="button" class="btn" data-solution>' + icon('eye') + t('Laat een oplossing zien') + '</button>'; return; }
+      const award = store.done[slot] ? '' : earn('lesson', slot);
+      result.innerHTML = award + '<div class="code-msg ok"><b>' + t('Uitdaging gehaald!') + '</b><p>' + t('Deel je oplossing met iemand, of probeer een andere uitdaging.') + '</p></div><a class="btn" href="#samen">' + icon('next') + t('Meer uitdagingen') + '</a>';
+    } else if (b.dataset.solution !== undefined && ch) {
+      undo = JSON.parse(JSON.stringify(program)) as Program;
+      Object.assign(program, JSON.parse(JSON.stringify(ch.solution)) as Program); keep(); bench.restart();
+      $('#code-result').innerHTML = '<p class="note">' + t('Dit is één manier. Er zijn er meer: kijk wat elk blok doet en maak het jouw eigen versie.') + '</p><button type="button" class="btn" data-undo>' + icon('undo') + t('Terug naar mijn eigen blokken') + '</button>';
+    } else if (b.dataset.undo !== undefined && undo) { Object.assign(program, undo); undo = null; keep(); bench.restart(); $('#code-result').innerHTML = ''; }
   };
 }
