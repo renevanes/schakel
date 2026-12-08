@@ -13,6 +13,7 @@ import { dateText, shops } from './content/catalogus';
 import { applyExtra, priceChanges, readShareCode, seenKey, shareCode, shippingCost, cartLink, choicesOf, filterPlan, groupPlan, orderList, partKind, planOrder, quickOrder, type Kind, type OrderFilter, type PlanLine, type ShopMode } from './order';
 import { lessonGuide, $, C, LOG, VERSION, doneCount, euro, exportCode, icon, importCode, uiIcon, install, nextLesson, save, store, view, type Store } from './shared';
 import { lang, setLang, t } from './i18n';
+import { highlightMotion, motionMark, motionSnapshot } from './learning-motion';
 
 const chapterLessons = (id: number) => C.lessons.filter((l) => l.chapter === id);
 const copy = (text: string, msg: HTMLElement, box: HTMLTextAreaElement, ok: string): void => {
@@ -376,9 +377,16 @@ export function boardExplorer(el: HTMLElement): void {
     const b = (e.target as HTMLElement).closest<HTMLElement>('.hole');
     if (!b) return;
     const c = b.dataset.c!, r = b.dataset.r!, rail = c.length === 2, left = 'abcde'.includes(c);
+    const animated = !window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     el.querySelectorAll<HTMLElement>('.hole').forEach((h) => {
       const hc = h.dataset.c!, same = rail ? hc === c : hc.length === 1 && h.dataset.r === r && 'abcde'.includes(hc) === left;
       h.classList.toggle('on', same);
+      if (animated && same) {
+        const distance = rail ? Math.abs(Number(h.dataset.r) - Number(r)) : Math.abs(hc.charCodeAt(0) - c.charCodeAt(0));
+        h.getAnimations().forEach(animation => animation.cancel());
+        h.animate([{opacity:.42,transform:'scale(.72)'},{opacity:1,transform:'none'}],
+          {duration:260,delay:distance*38,fill:'backwards',easing:'ease-out'});
+      }
     });
     found.add(rail ? 'rand' : left ? 'links' : 'rechts');
     $('#bmsg', el).textContent = rail ? t('De hele ') + (c[1] === '+' ? t('plus-rij') : t('min-rij')) + t(' zit aan elkaar vast, van boven tot onder.')
@@ -433,20 +441,22 @@ export function computerSim(el: HTMLElement): void {
 
   const draw = (): void => {
     const bits = [8, 4, 2, 1];
+    const before = motionSnapshot(el);
     el.innerHTML =
       '<div class="cpu">' +
       '<div class="cpu-parts"><span class="' + (timer ? 'on' : '') + '">' + t('Tikker') + '</span><span>' + t('Teller') + ': ' + t('stap') + ' ' + (pc + 1) + '</span><span>' + t('Rekenblok') + '</span><span>' + t('Register') + ': ' + reg + '</span></div>' +
-      '<div class="cpu-out"><span class="bignum">' + reg + '</span><span class="lamps">' + bits.map((b) => '<span class="lamp' + (reg & b ? ' on' : '') + '" style="--c:#2fb457"><i></i>' + b + '</span>').join('') + '</span></div>' +
+      '<div class="cpu-out"><span class="bignum lab-motion-value"'+motionMark('cpu-register',reg)+'>' + reg + '</span><span class="lamps">' + bits.map((b) => '<span class="lamp' + (reg & b ? ' on' : '') + '" style="--c:#2fb457"><i></i>' + b + '</span>').join('') + '</span></div>' +
       '<p class="say" aria-live="polite">' + (halted ? t('De computer is gestopt na ') + ticks + t(' tikken.') : ticks ? t('Tik ') + ticks + '. ' + t('Nu aan de beurt: stap ') + (pc + 1) + '.' : t('Zet opdrachten in het geheugen en druk op Start.')) + '</p>' +
       '<div class="row"><button class="btn primary" type="button" data-run>' + (timer ? btnIcon('pause') + t('Pauze') : btnIcon('play') + t('Start')) + '</button><button class="btn" type="button" data-step>' + btnIcon('step') + t('Eén stap') + '</button><button class="btn" type="button" data-reset>' + btnIcon('again') + t('Opnieuw') + '</button></div>' +
       '<h3>' + t('Het geheugen: jouw programma') + '</h3><ol class="prog">' + prog.map((ins, i) => {
         const num = ins.op === 'add' || ins.op === 'sub' || ins.op === 'jump';
-        return '<li class="' + (i === pc && !halted ? 'cur' : '') + '"><span class="n">' + (i + 1) + '</span><button class="chip" type="button" data-op="' + i + '">' + name(ins.op) + '</button>' +
+        return '<li class="' + (i === pc && !halted ? 'cur' : '') + '"' + motionMark('instruction-'+i, i === pc && !halted) + '><span class="n">' + (i + 1) + '</span><button class="chip" type="button" data-op="' + i + '">' + name(ins.op) + '</button>' +
           (num ? '<span class="stepper"><button type="button" data-dn="' + i + '" aria-label="' + t('Minder') + '">' + btnIcon('minus') + '</button><b>' + ins.n + '</b><button type="button" data-up="' + i + '" aria-label="' + t('Meer') + '">' + btnIcon('plus') + '</button></span>' : '') + '</li>';
       }).join('') + '</ol>' +
       '<p class="note">' + t('Tik op een opdracht om een andere te kiezen. Met − en + kies je het getal.') + '</p>' +
       '<h3>' + t('Voorbeelden') + '</h3><div class="row">' + EXAMPLES.map(([label], i) => '<button class="chip" type="button" data-ex="' + i + '">' + label + '</button>').join('') + '<button class="chip" type="button" data-clear>' + btnIcon('trash') + t('Leeg geheugen') + '</button></div>' +
       '<h3>' + t('Opdrachten') + '</h3><ul class="goals">' + GOALS.map(([g], i) => '<li class="' + (done.has(i) ? 'ok' : '') + '">' + (done.has(i) ? '✓ ' : '') + g + '</li>').join('') + '</ul></div>';
+    highlightMotion(el,before);
   };
 
   el.onclick = (e) => {

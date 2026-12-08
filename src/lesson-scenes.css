@@ -99,3 +99,85 @@
 .stair-switch[aria-pressed="true"] .stair-state { background: #ffe2a8; border-color: #b37a30; color: #41290e; }
 
 .stair-controls [aria-disabled='true'] { cursor: wait; }
+
+/* Beweging volgt een echte verandering in het lesmodel, niet het tekenen van een nieuwe kaart. */
+.night-world .night-daylight, .night-world .night-starry { opacity: 1; }
+.night-world.dark .night-daylight { opacity: 0; }
+.night-world.day .night-starry { opacity: 0; }
+.night-sensor { fill: #b7b7a5; stroke: #f0dda0; stroke-width: 1; }
+.night-world.day .night-sensor { fill: #ffe180; }
+.night-beam { fill: #ffd789; opacity: 0; }
+.lesson-scene.active .night-beam { opacity: .46; }
+.carry-motion { opacity: 0; }
+.carry-motion.carrying { opacity: 1; }
+.scene-plunger.down { transform: translateY(6px); }
+.safe-leaf { transform-box: fill-box; transform-origin: left center; }
+.safe-leaf.open { transform: perspective(240px) rotateY(-70deg); }
+.scene-lever { transform-box: fill-box; transform-origin: left center; }
+.scene-lever.open { transform: rotate(-24deg); }
+.valve-signal, .valve-power, .scene-ledger-arrow { fill: none; stroke-linecap: round; stroke-linejoin: round; }
+.valve-signal { stroke: #93e8d7; stroke-width: 3; opacity: 0; }
+.valve-power { stroke: #ffd789; stroke-width: 6; opacity: 0; }
+.valve-signal.lit, .valve-power.lit { opacity: 1; stroke-dasharray: 4 8; }
+.bike-spokes { transform-box: fill-box; transform-origin: center; }
+.scene-ledger-arrow { stroke: #d6f7ef; stroke-width: 3; }
+.display-segment { stroke: #385467; stroke-width: 8; stroke-linecap: round; }
+.display-segment.lit { stroke: #ffda84; }
+.printer-sheet[data-motion-value="0"] { opacity: .38; }
+.scene-live.motion-copy { animation: none; }
+.scene-play-row { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem; }
+.scene-play-row .btn { flex: 0 1 auto; min-height: 44px; }
+.scene-play-row .note { margin: 0; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .night-world.dark[data-motion-changed] .night-daylight { animation: sky-out 950ms ease-in both; }
+  .night-world.dark[data-motion-changed] .night-sun { animation: sunset 900ms ease-in both; }
+  .night-world.dark[data-motion-changed] :is(.night-beam,.scene-rays,.scene-bulb,.scene-halo) { animation: night-light 1050ms ease-out; }
+  .night-world.day[data-motion-changed] .night-daylight { animation: sky-in 850ms ease-out both; }
+  .night-world.day[data-motion-changed] .night-sun { animation: sunrise 820ms ease-out both; }
+  .scene-plunger.down[data-motion-changed] { animation: push-down 230ms ease-out both; }
+  .scene-plunger.up[data-motion-changed] { animation: release-up 230ms ease-out both; }
+  .safe-leaf.open[data-motion-changed] { animation: door-open 450ms ease-out both; }
+  .safe-leaf.shut[data-motion-changed] { animation: door-close 380ms ease-out both; }
+  .scene-lever.closed[data-motion-changed] { animation: lever-close 210ms ease-out both; }
+  .scene-lever.open[data-motion-changed] { animation: lever-open 210ms ease-out both; }
+  .valve-signal.lit[data-motion-changed] { animation: scene-flow 460ms linear; }
+  .valve-power.lit[data-motion-changed] { animation: scene-flow 440ms 120ms linear backwards, lit-after 120ms backwards; }
+  .lesson-scene-valve.active [data-motion="lamp"][data-motion-changed] { animation: valve-lamp 270ms ease-out backwards; }
+  .bell-ring[data-motion-changed][data-motion-value="1"] { transform-box: fill-box; transform-origin: left center; animation: ring-out 480ms ease-out both; }
+  .alarm-edge[data-motion-changed] { transform-box: fill-box; transform-origin: left center; animation: contact-move 320ms ease-out; }
+  .printer-sheet[data-motion-changed][data-motion-value="1"] { animation: print-down 560ms ease-out both; }
+  .bike-spokes[data-motion-changed] { animation: spokes-tick 410ms ease-out; }
+  .carry-motion.carrying[data-motion-changed] { animation: carry-left 520ms ease-out both; }
+  .scene-live.motion-copy[data-motion-changed][data-motion-value="1"] { animation: scene-flow 470ms linear; }
+  .scene-ledger-arrow[data-motion-changed] { animation: ledger-signal 520ms ease-out; }
+  .scene-digits[data-motion-changed], .lab-motion-value[data-motion-changed] { animation: value-in 340ms ease-out both; }
+  .display-segment.lit[data-motion-changed], [data-motion^="instruction-"][data-motion-value="1"][data-motion-changed] { animation: segment-in 370ms ease-out; }
+}
+@keyframes sky-out { from { opacity: 1; } to { opacity: 0; } }
+@keyframes sky-in { from { opacity: 0; } to { opacity: 1; } }
+@keyframes sunrise { from { transform: translate(10px,85px); } to { transform: none; } }
+@keyframes sunset { from { transform: none; } to { transform: translate(16px,85px); } }
+@keyframes night-light { 0%, 62% { opacity: 0; } }
+@keyframes push-down { from { transform: none; } to { transform: translateY(6px); } }
+@keyframes release-up { from { transform: translateY(6px); } to { transform: none; } }
+@keyframes door-open { from { transform: none; } to { transform: perspective(240px) rotateY(-70deg); } }
+@keyframes door-close { from { transform: perspective(240px) rotateY(-70deg); } to { transform: none; } }
+@keyframes lever-close { from { transform: rotate(-24deg); } to { transform: none; } }
+@keyframes lever-open { from { transform: none; } to { transform: rotate(-24deg); } }
+@keyframes lit-after { from { opacity: 0; } }
+@keyframes valve-lamp { 0%, 55% { opacity: .42; } }
+@keyframes ring-out { from { transform: scaleX(.24); opacity: .3; } to { transform: none; opacity: 1; } }
+@keyframes contact-move { from { transform: scaleX(.55); } to { transform: none; } }
+@keyframes print-down { from { transform: translateY(-26px); opacity: .38; } to { transform: none; opacity: 1; } }
+@keyframes spokes-tick { from { transform: rotate(-40deg); } to { transform: none; } }
+@keyframes carry-left { from { transform: translateX(41px); opacity: 0; } to { transform: none; opacity: 1; } }
+@keyframes ledger-signal { from { stroke-dasharray: 6 90; stroke-dashoffset: 6; } to { stroke-dasharray: 90 6; stroke-dashoffset: 0; } }
+@keyframes value-in { from { opacity: .38; transform: translateY(4px); } to { opacity: 1; transform: none; } }
+@keyframes segment-in { from { opacity: .30; } to { opacity: 1; } }
+@media (prefers-reduced-motion: no-preference) {
+  .lesson-scene:not(.lesson-scene-night):not(.lesson-scene-valve).active [data-motion="lamp"][data-motion-changed] .scene-bulb { animation: segment-in 360ms ease-out; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .cpu .prog .cur[data-motion-changed] { animation: segment-in 330ms ease-out; }
+}

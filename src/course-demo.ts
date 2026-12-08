@@ -1,6 +1,7 @@
 import { t } from './i18n';
 import { icon } from './icons';
 import { toBits } from './theory-core';
+import { highlightMotion, motionMark, motionSnapshot } from './learning-motion';
 
 type Command = 'LADEN' | 'ERBIJ' | 'TONEN' | 'STOP';
 const commandLabel = (op: Command) => ({
@@ -32,21 +33,23 @@ export const symbols: Record<string, string> = {
 };
 export const courseSymbol = (key: string) => '<svg viewBox="0 0 40 40" aria-hidden="true" focusable="false">' + (symbols[key] ?? '') + '</svg>';
 const bitLamps = (n: number, width: number, labels?: number[]) => '<div class="lab-lamps">' + toBits(n, width).map((on, i) =>
-  '<span class="' + (on ? 'on' : '') + '"><i></i><b>' + Number(on) + '</b>' + (labels ? '<small>' + labels[i] + '</small>' : '') + '</span>').join('') + '</div>';
+  '<span class="' + (on ? 'on' : '') + '"' + motionMark('bit-'+i,on) + '><i></i><b>' + Number(on) + '</b>' + (labels ? '<small>' + labels[i] + '</small>' : '') + '</span>').join('') + '</div>';
 
 function diagram(kind: 'switch' | 'and', a: boolean, b: boolean) {
   const dual = kind === 'and';
-  const contact = (x: number, on: boolean) => '<circle cx="' + x + '" cy="51" r="5"/><circle cx="' + (x + 60) + '" cy="51" r="5"/>' +
-    '<path class="lever" d="M' + x + ' 51l' + (on ? '60 0' : '48 -24') + '"/>';
-  return '<svg class="lab-circuit ' + (a && (!dual || b) ? 'on' : '') + '" viewBox="0 0 340 142" aria-hidden="true">' +
+  const contact = (x: number, on: boolean) => '<g transform="translate('+x+' 51)"><circle r="5"/><circle cx="60" r="5"/>'+
+    '<path class="lever '+(on?'closed':'open')+'"' + motionMark('lever-'+x,on) + ' d="M0 0h60"/></g>';
+  const closed = a && (!dual || b);
+  return '<svg class="lab-circuit ' + (closed ? 'on' : '') + '" viewBox="0 0 340 142" aria-hidden="true">' +
     '<path d="M34 84V51h' + (dual ? 43 : 85) + 'M' + (dual ? 137 : 179) + ' 51H' + (dual ? 185 : 302) +
     (dual ? 'M245 51H302' : '') + 'M302 51V73m0 36v17H34v-25M21 84h26m-20 17h14"/>' +
     contact(dual ? 77 : 119, a) + (dual ? contact(185,b) + '<text x="107" y="23">A</text><text x="215" y="23">B</text>' : '') +
-    '<circle class="lab-bulb" cx="302" cy="91" r="18"/><path d="m295 84 14 14m0-14-14 14"/></svg>';
+    '<circle class="lab-bulb"' + motionMark('lab-light',closed) + ' cx="302" cy="91" r="18"/><path d="m295 84 14 14m0-14-14 14"/>'+
+    '<path class="lab-current"' + motionMark('lab-current',closed) + ' d="M34 84V51h268v22m0 36v17H34v-25"/></svg>';
 }
 
 export function mountCourseDemo(root: HTMLElement, key: string): void {
-  let a = false, b = false, value = 0, saved = false, ticks = 0, swapped = false;
+  let a = false, b = false, value = 0, saved = false, ticks = 0, swapped = false, writes = 0;
   const isProgram = ['processor','programma','intro'].includes(key);
   const control = (id: string, label: string, toggle = false, primary = false) => '<button class="btn' + (primary ? ' primary' : '') +
     '" type="button" data-lab="' + id + '"' + (toggle ? ' aria-pressed="false"' : '') + '>' + icon(({ tick: 'clock', reset: 'again', swap: 'swap', save: 'save' } as Record<string, string>)[id] ?? '') + label + '</button>';
@@ -59,13 +62,16 @@ export function mountCourseDemo(root: HTMLElement, key: string): void {
     : control('a', key === 'schakelaar' ? t('Schakelaar') : 'A', true) + (key === 'schakelaar' ? '' : control('b','B',true));
   root.innerHTML = '<div class="lab-stage"></div><div class="lab-controls">' + buttons + '</div><p class="lab-readout" role="status"></p>';
   const stage = root.querySelector('.lab-stage')!, result = root.querySelector('.lab-readout')!;
+  const valueCell = (label: string, value: number, key: string) =>
+    '<div><span>'+label+'</span><b class="lab-motion-value"'+motionMark(key,value)+'>'+value+'</b></div>';
   function paint() {
+    const before = motionSnapshot(stage);
     let line: string;
     if (isProgram) {
       const { order, at, work, display, stopped } = programState(ticks, swapped);
       stage.innerHTML = '<ol class="lab-commands">' + order.map((op,i) => '<li' + (at === i ? ' aria-current="step"' : '') +
-        '><small>' + (i + 1) + '</small>' + commandLabel(op) + '</li>').join('') + '</ol><div class="lab-values"><div><span>' +
-        t('Werkbakje') + '</span><b>' + work + '</b></div><div><span>' + t('Scherm') + '</span><b>' + display + '</b></div></div>';
+        motionMark('instruction-'+i,at===i) + '><small>' + (i + 1) + '</small>' + commandLabel(op) + '</li>').join('') +
+        '</ol><div class="lab-values">' + valueCell(t('Werkbakje'),work,'work') + valueCell(t('Scherm'),display,'screen') + '</div>';
       line = (stopped ? t('Gestopt.') : at < 0 ? t('Klaar voor de eerste opdracht.') : commandLabel(order[at]) + '.') + ' ' +
         t('Werkbakje') + ': ' + work + ' · ' + t('Scherm') + ': ' + display;
     } else if (key === 'schakelaar' || key === 'poorten') {
@@ -82,13 +88,15 @@ export function mountCourseDemo(root: HTMLElement, key: string): void {
       stage.innerHTML = bitLamps(sum,2,[2,1]);
       line = Number(a) + ' + ' + Number(b) + ' → ' + sum.toString(2).padStart(2,'0') + ' (' + t('Getal') + ': ' + sum + ')';
     } else if (key === 'geheugen') {
-      stage.innerHTML = '<div class="lab-values"><div><span>' + t('Invoer') + '</span><b>' + Number(a) +
-        '</b></div><div><span>' + t('Bewaard') + '</span><b>' + Number(saved) + '</b></div></div>';
+      stage.innerHTML = '<div class="lab-values">' + valueCell(t('Invoer'),Number(a),'input') +
+        '<span class="lab-copy" aria-hidden="true"'+motionMark('copy',writes)+'>→</span>' +
+        valueCell(t('Bewaard'),Number(saved),'saved') + '</div>';
       line = t('Invoer') + ': ' + Number(a) + ' · ' + t('Bewaard') + ': ' + Number(saved);
     } else {
       stage.innerHTML = bitLamps(ticks % 16,4,[8,4,2,1]);
       line = t('Tikken') + ': ' + ticks + ' · ' + t('Tellerstand') + ': ' + ticks % 16;
     }
+    highlightMotion(stage,before);
     result.textContent = line;
     root.querySelectorAll<HTMLButtonElement>('[aria-pressed]').forEach(button => {
       const id = button.dataset.lab!;
@@ -102,7 +110,7 @@ export function mountCourseDemo(root: HTMLElement, key: string): void {
     if (!id) return;
     if (id === 'a') a = !a;
     if (id === 'b') b = !b;
-    if (id === 'save') saved = a;
+    if (id === 'save') { saved = a; writes++; }
     if (id === 'tick' && (!isProgram || ticks < 4)) ticks++;
     if (id === 'reset') ticks = 0;
     if (id === 'swap') { swapped = !swapped; ticks = 0; }
