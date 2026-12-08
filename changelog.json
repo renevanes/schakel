@@ -1,5 +1,14 @@
 [
   {
+    "version": "0.69",
+    "date": "2026-12-08",
+    "changes": [
+      "Nieuw pad Pico op het prikbord: zeven lessen met een Raspberry Pi Pico, lampjes, knoppen en een lichtsensor, met MicroPython-code voor Thonny.",
+      "De Pico staat in de catalogus en in Bestellen, bij Kiwi Electronics en TinyTronics.",
+      "In de Engelse blokkeneditor staat bij Zet weer to in plaats van used up."
+    ]
+  },
+  {
     "version": "0.68",
     "date": "2026-12-08",
     "changes": [

@@ -1,3 +1,0 @@
-Nieuw pad Pico op het prikbord: zeven lessen met een Raspberry Pi Pico, lampjes, knoppen en een lichtsensor, met MicroPython-code voor Thonny.
-De Pico staat in de catalogus en in Bestellen, bij Kiwi Electronics en TinyTronics.
-In de Engelse blokkeneditor staat bij Zet weer to in plaats van used up.
