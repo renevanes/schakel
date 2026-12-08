@@ -86,7 +86,7 @@ export function knowledge(content: Content, lang: 'nl' | 'en'): string {
   out.push('# ' + (en ? 'Course' : 'Cursus'));
   const w = (x: readonly [string, string]) => p(en ? x[1] : x[0]);
   for (const c of course) {
-    out.push('', '## ' + w(c.title) + ' (#cursus-' + c.key + ')', (en ? 'Goal: ' : 'Doel: ') + w(c.goal));
+    out.push('', '## ' + w(c.title) + ' (#les-' + c.practice.lesson + ')', (en ? 'Goal: ' : 'Doel: ') + w(c.goal));
     for (const level of levels) out.push(level + ': ' + c.text[level].map(w).join(' '));
     out.push((en ? 'Practice: ' : 'Oefening: ') + w(c.practice.task) + ' ' + w(c.practice.check));
   }

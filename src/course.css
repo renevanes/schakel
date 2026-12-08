@@ -130,3 +130,16 @@
 .strip-mini[aria-current] .ic { width:1.05rem; height:1.05rem; }
 .strip-now { margin:0; font-size:.86rem; color:var(--muted); font-weight:700; }
 .pace .work-modes { margin:0; }
+.lab-circuit .lever.open { transform: rotate(-24deg); }
+.lab-current { fill: none; stroke: #f5d485; stroke-width: 2; stroke-dasharray: 4 9; opacity: 0; pointer-events: none; }
+.lab-copy { align-self: center; color: #a7c7d0; font-size: 1.1rem; }
+@media (prefers-reduced-motion: no-preference) {
+  .lab-circuit .lever.open[data-motion-changed] { animation: lever-open 240ms ease-out both; }
+  .lab-circuit .lever.closed[data-motion-changed] { animation: lever-close 240ms ease-out both; }
+  .lab-circuit.on .lab-current[data-motion-changed] { animation: lab-flow 550ms ease-out; }
+  .lab-circuit.on .lab-bulb[data-motion-changed] { animation: segment-in 480ms ease-out; }
+  .lab-lamps > span[data-motion-changed] b { animation: value-in 340ms ease-out both; }
+  .lab-copy[data-motion-changed] { animation: lab-copy 450ms ease-out; }
+}
+@keyframes lab-flow { 0% { opacity: 0; stroke-dashoffset: 25; } 30% { opacity: 1; } 100% { opacity: 0; stroke-dashoffset: -40; } }
+@keyframes lab-copy { 0% { transform: translateX(-8px); color: #ffcd75; } 100% { transform: none; } }

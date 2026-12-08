@@ -3,6 +3,7 @@ import type { Lesson } from './content/types';
 import { num, type Leds, type State } from './core';
 import { t } from './i18n';
 import { samWalker } from './sam';
+import { motionMark } from './learning-motion';
 import './lesson-scenes.css';
 
 export const sceneKeys = {
@@ -14,7 +15,8 @@ export const sceneKeys = {
   'de-tikker':'bike', 'de-teller':'score',
   'optellen-met-lampjes':'halfadd', 'drie-ingangen':'fulladd', 'twee-kolommen':'carry',
   'de-rekenmachine':'calc', 'plus-en-min':'calc', 'rekenen-tot-255':'calc',
-  'eerste-programma':'program',
+  'eerste-programma':'program', 'cijfers-op-een-schermpje':'segments',
+  'de-telmachine':'accumulate', 'keer-met-de-tikker':'multiply',
 } as const;
 export type Kind = typeof sceneKeys[keyof typeof sceneKeys];
 export const sceneKind = (slug: string): Kind | undefined => sceneKeys[slug as keyof typeof sceneKeys];
@@ -87,13 +89,35 @@ export function samWalkElapsed(start: number | undefined, now=performance.now())
 }
 
 const bg = '<path class="scene-floor" d="M0 193H420v47H0z"/><path class="scene-edge" d="M0 193h420"/>';
-const light = (x: number,y: number) => '<g transform="translate('+x+' '+y+')"><circle class="scene-halo" r="44"/><path class="scene-rays" d="M0-21v-8m18 13 6-5m-6 28 7 3M-18-16l-6-5m6 28-7 3M0 20v8"/><circle class="scene-bulb" r="12"/></g>';
+const light = (x: number,y: number,on = false) => '<g'+motionMark('lamp',on)+' transform="translate('+x+' '+y+')"><circle class="scene-halo" r="44"/><path class="scene-rays" d="M0-21v-8m18 13 6-5m-6 28 7 3M-18-16l-6-5m6 28-7 3M0 20v8"/><circle class="scene-bulb" r="12"/></g>';
 const switchPlate = (x: number,y: number,on: boolean,clicked: boolean) =>
   '<g transform="translate('+x+' '+y+')">' +
   (clicked ? '<rect class="stair-contact" x="-4" y="-4" width="39" height="49" rx="9"/>' : '') +
   '<rect class="scene-shell" width="31" height="41" rx="6"/><path class="scene-rocker" d="M7 '+(on?26:16)+'l17 '+(on?'-10':'10')+'"/><text x="15.5" y="52" text-anchor="middle" class="scene-n">'+Number(on)+'</text></g>';
 const numbers = (n: number,width: number) => n.toString(2).padStart(width,'0');
-const display = (x: number,y: number, w: number, value: string) => '<rect class="scene-screen" x="'+x+'" y="'+y+'" width="'+w+'" height="61" rx="9"/><text class="scene-digits" x="'+(x+w/2)+'" y="'+(y+41)+'" text-anchor="middle">'+value+'</text>';
+const display = (x: number,y: number, w: number, value: string, key = 'result') => '<rect class="scene-screen" x="'+x+'" y="'+y+'" width="'+w+'" height="61" rx="9"/><text class="scene-digits"'+motionMark(key,Number(value))+' x="'+(x+w/2)+'" y="'+(y+41)+'" text-anchor="middle">'+value+'</text>';
+const parts = ['M184 60h52', 'M246 70v38', 'M246 128v38', 'M184 176h52', 'M174 128v38', 'M174 70v38', 'M184 118h52'];
+const buttonArt = (x: number, y: number, on: boolean, key: string, label: string) =>
+  '<g transform="translate('+x+' '+y+')"><rect x="-24" y="-8" width="48" height="24" rx="8" class="scene-shell"/>'+
+  '<g'+motionMark(key,on)+' class="scene-plunger '+(on?'down':'up')+'"><rect x="-17" y="-17" width="34" height="14" rx="6" class="scene-panel"/></g>'+
+  '<text y="38" class="scene-caption">'+label+'</text></g>';
+const note = (x: number, y: number, label: string) => '<text x="'+x+'" y="'+y+'" class="scene-caption">'+label+'</text>';
+const street = (dark: boolean, on: boolean) =>
+  '<g class="night-world '+(dark?'dark':'day')+'"'+motionMark('weather',dark)+'>'+
+  '<rect width="420" height="194" fill="#172f54"/>'+
+  '<g class="night-starry"><path class="scene-stars" d="M37 33h2m56-15h2m33 33h2m142-25h2m21 44h2m74-56h2m20 61h2"/>'+
+  '<path d="M337 33a24 24 0 1 0 25 30 25 25 0 0 1-25-30z" fill="#ffeeaa"/></g>'+
+  '<g class="night-daylight"><rect width="420" height="194" fill="#589daf"/>'+
+  '<circle class="night-sun" cx="334" cy="57" r="24" fill="#ffe1a0"/>'+
+  '<path d="M32 52h47m-34 9h43m190 25h37" stroke="#f4ead7" stroke-width="5" stroke-linecap="round" opacity=".8"/></g>'+
+  '<path d="M0 119q65-41 119-5 63-3 95 18 105-55 206-11v74H0z" fill="#3c685f"/>'+
+  '<path d="M15 140v-25l21-17 22 17v25m12 0v-33l18-14 18 14v33m206 0v-22l28-22 28 22v22" fill="#30465b"/>'+
+  '<path d="M0 160q93-20 177-12t243 0v48H0z" fill="#536374"/>'+
+  '<path d="M10 178h44m23 0h44m23 0h44m23 0h44m23 0h44m23 0h44" stroke="#ac9e85" stroke-width="2"/>'+
+  '<path class="scene-line" d="M145 168V69q0-12 12-12h63"/><path class="scene-panel" d="M214 53h38l-8 17h-25z"/>'+
+  '<path class="night-beam" d="M222 75 158 166h155L244 75z"/>'+light(233,75,on)+
+  '<rect x="223" y="46" width="20" height="7" rx="3" class="night-sensor"/>'+
+  '<path d="M198 32h27l6 13" fill="none" stroke="#d6f7ef" stroke-width="1.5"/>'+note(148,36,t('Lichtsensor'))+'</g>';
 const stair = (a: boolean,b: boolean,floor: StairFloor,walk: Walk,gesture: Gesture) => {
   const edge = 'M22 193h110v-14h17v-14h17v-14h17v-14h17v-14h17v-14h17V95h17V81h17V67h130';
   const risers = Array.from({length:9},(_,i) => '<path d="M'+(132+17*i)+' '+(179-i*14)+'l8 6h13l-8-6z"/>').join('');
@@ -149,6 +173,7 @@ export function sceneReading(slug: string, s: State, out: Leds): { input:number;
         bitsValue(out,'S',slug==='rekenen-tot-255'?8:4)+(sub?0:16*Number(!!out.C4)+256*Number(!!out.C8));
       return {input:a,output:result,line:a+(sub?' − ':' + ')+b+(c===undefined?'':' + '+c)};
     }
+    case 'accumulate': case 'multiply': return { input:num(s,'B'), output:bitsValue(out,'R',8), line:'' };
     case 'program': return {input:Number(!!out.A0)+2*Number(!!out.A1),output:Number(!!out.D0)+2*Number(!!out.D1),line:''};
   }
 }
@@ -156,32 +181,50 @@ const skin = (slug: string, kind: Kind, s: State, out: Leds, floor: StairFloor, 
   const d=!!out.D1;
   switch (kind) {
     case 'stairs': return stair(!!s.A,!!s.B,floor,walk,gesture);
-    case 'torch': return '<path class="scene-light-fan" d="M214 78 420 24v151l-206-49Z"/><rect x="50" y="83" width="142" height="42" rx="13" class="scene-shell"/><path d="M177 83l38-15v72l-38-15z" class="scene-panel"/><rect x="100" y="76" width="34" height="12" rx="4" class="scene-accent"/>'+light(223,104)+'<path class="scene-edge" d="M50 154h173"/>';
-    case 'bell': return '<path class="scene-wall" d="M53 19h286v177H53z"/><path d="M87 194V34h132v160" class="scene-panel"/><path class="scene-line" d="M99 181V45h108v136M183 108h9"/><rect x="245" y="77" width="42" height="59" rx="9" class="scene-shell"/>'+light(266,108)+'<path class="scene-rays" d="M304 98q18 10 0 20m12-29q28 19 0 38"/>';
-    case 'valve': return '<path d="M46 69h329m-329 93h112l52-93" class="scene-track"/><path d="M46 69h329m-329 93h112l52-93" class="scene-live"/><rect x="171" y="37" width="78" height="73" rx="16" class="scene-shell"/><path class="scene-rocker" d="'+(d?'M186 70h48':'M186 70l45-22')+'"/><circle cx="186" cy="70" r="4" class="scene-accent"/><circle cx="234" cy="70" r="4" class="scene-accent"/>'+light(349,69)+'<rect x="50" y="144" width="40" height="33" rx="9" class="scene-panel"/>';
-    case 'night': return '<g class="scene-day"><rect width="420" height="194" fill="#438b9d"/><circle cx="331" cy="45" r="23" fill="#ffe1a0"/><path d="M0 154q83-72 162 0 99-84 258 1v42H0z" fill="#54977a"/></g><g class="scene-night"><circle cx="329" cy="45" r="25" fill="#f3e8b3"/><circle cx="339" cy="37" r="21" fill="#102b46"/><path class="scene-stars" d="M48 30h2m69 25h2m141-30h2m106 58h2m-301 13h2"/></g><path class="scene-line" d="M145 196V60h75"/><path class="scene-panel" d="M214 53h38l-8 17h-25z"/><path class="stair-beam" d="M217 72l-78 121h170L245 72z"/>'+light(233,75);
+    case 'torch': return '<path class="scene-light-fan" d="M214 78 420 24v151l-206-49Z"/><rect x="50" y="83" width="142" height="42" rx="13" class="scene-shell"/><path d="M177 83l38-15v72l-38-15z" class="scene-panel"/><rect x="100" y="76" width="34" height="12" rx="4" class="scene-accent"/>'+light(223,104,d)+'<path class="scene-edge" d="M50 154h173"/>';
+    case 'bell': return '<path class="scene-wall" d="M53 19h286v177H53z"/><path d="M87 194V34h132v160" class="scene-panel"/><path class="scene-line" d="M99 181V45h108v136M183 108h9"/><rect x="245" y="77" width="42" height="59" rx="9" class="scene-shell"/>'+light(266,108,d)+'<path'+motionMark('bell-sound',d)+' class="scene-rays bell-ring" d="M304 98q18 10 0 20m12-29q28 19 0 38"/>'+buttonArt(80,125,!!s.S,'bell-button',t('Knop'));
+    case 'valve': {
+      const flow=!!s.S;
+      return '<path d="M46 69h329m-329 93h113l53-93" class="scene-track"/>'+
+        '<path'+motionMark('valve-signal',flow)+' d="M75 162h84l41-72" class="valve-signal '+(flow?'lit':'')+'"/>'+
+        '<path'+motionMark('valve-power',d)+' d="M47 69h329" class="valve-power '+(d?'lit':'')+'"/>'+
+        '<rect x="171" y="37" width="92" height="63" rx="14" class="scene-shell"/>'+
+        '<path class="scene-rocker scene-lever '+(d?'closed':'open')+'"'+motionMark('valve',d)+' d="M186 70h58"/>'+
+        '<circle cx="186" cy="70" r="4" class="scene-accent"/><circle cx="244" cy="70" r="4" class="scene-accent"/>'+
+        light(349,69,d)+buttonArt(69,145,flow,'valve-button',t('Knop'))+
+        note(116,131,t('Stuurstroom'))+note(105,44,t('Stroom voor het lampje'));
+    }
+    case 'night': return street(!!s.N,d);
     case 'alarm': return '<path class="scene-wall" d="M86 89l122-67 120 67v104H86z"/><path class="scene-line" d="M67 98 208 20l139 78"/><path class="scene-shell" d="M126 192v-81h50v81z"/>'+
-      (s.A?'<path class="scene-panel" d="M128 113h46v78h-46z"/><circle class="scene-accent" cx="164" cy="151" r="3"/>':'<path class="scene-open" d="M128 113l-22 8v68l22 4z"/>')+
+      '<g class="alarm-edge"'+motionMark('alarm-door',!!s.A)+'>'+(s.A?'<path class="scene-panel" d="M128 113h46v78h-46z"/><circle class="scene-accent" cx="164" cy="151" r="3"/>':'<path class="scene-open" d="M128 113l-22 8v68l22 4z"/>')+'</g>'+
       '<rect class="scene-shell" x="226" y="109" width="62" height="43" rx="2"/>'+
-      (s.B?'<path class="scene-window" d="M230 113h54v35h-54z"/><path class="scene-line" d="M257 113v35m-27-17h54"/>':'<path class="scene-window" d="M230 113l-18 7v40l18-12m54-35 18 7v40l-18-12z"/>')+light(208,72);
-    case 'safe': return '<rect x="88" y="31" width="242" height="152" rx="17" class="scene-shell"/><rect x="105" y="48" width="208" height="118" rx="10" class="scene-screen"/><path class="scene-door" d="'+(d?'M105 48 59 63v94l46 9V48Z':'M106 49h205v116H106Z')+'"/>'+[[-1,156,!!s.A],[1,264,!!s.B]].map(([,x,yes])=>'<circle cx="'+x+'" cy="107" r="17" class="'+(yes?'scene-litFixed':'scene-shell')+'"/><path d="M'+(Number(x)-7)+' 107h14" class="scene-rocker"/>').join('')+light(207,87);
-    case 'fridge': return '<rect x="132" y="25" width="157" height="168" rx="14" class="scene-shell"/><path class="scene-screen" d="M145 40h131v139H145z"/><path class="scene-line" d="M149 93h123m-123 38h123"/>'+(d?light(212,61)+'<path class="scene-door" d="M136 40 77 54v116l59 10z"/>':'<rect x="141" y="34" width="139" height="151" rx="10" class="scene-door"/><path class="scene-rocker" d="M161 72v35"/>');
-    case 'stop': return '<rect x="93" y="34" width="234" height="139" rx="18" class="scene-shell"/>'+[140,280].map((x,i)=>'<circle cx="'+x+'" cy="103" r="34" class="scene-panel"/><circle cx="'+x+'" cy="'+(s[i?'B':'A']?'105':'98')+'" r="24" class="scene-red"/>').join('')+light(210,101);
-    case 'printer': return '<path d="M141 95V29h141v66M150 140l-12 44h146l-12-44" class="scene-paper"/><path class="scene-line" d="M162 49h97m-97 15h79m-78 94h97m-99 11h81"/><rect x="94" y="88" width="232" height="65" rx="12" class="scene-shell"/><path class="scene-edge" d="M121 133h178"/>'+light(281,108);
+      '<g class="alarm-edge"'+motionMark('alarm-window',!!s.B)+'>'+(s.B?'<path class="scene-window" d="M230 113h54v35h-54z"/><path class="scene-line" d="M257 113v35m-27-17h54"/>':'<path class="scene-window" d="M230 113l-18 7v40l18-12m54-35 18 7v40l-18-12z"/>')+light(208,72,d);
+    case 'safe': return '<rect x="88" y="31" width="242" height="159" rx="17" class="scene-shell"/>'+
+      '<rect x="105" y="49" width="206" height="116" rx="10" class="scene-screen"/>'+
+      '<g class="safe-leaf '+(d?'open':'shut')+'"'+motionMark('safe-door',d)+'><rect x="106" y="49" width="205" height="116" rx="6" class="scene-door"/>'+
+      '<path d="M259 80v38" class="scene-line"/></g>'+buttonArt(152,134,!!s.A,'safe-a','A')+
+      buttonArt(266,134,!!s.B,'safe-b','B')+light(208,79,d);
+    case 'fridge': return '<rect x="132" y="24" width="148" height="172" rx="12" class="scene-shell"/>'+
+      '<path class="scene-screen" d="M145 40h131v139H145z"/><path class="scene-line" d="M149 93h123m-123 38h123"/>'+light(212,61,d)+
+      '<g class="safe-leaf '+(d?'open':'shut')+'"'+motionMark('fridge-door',d)+'><rect x="141" y="34" width="139" height="151" rx="10" class="scene-door"/>'+
+      '<path class="scene-rocker" d="M263 72v35"/></g>'+buttonArt(337,132,!!s.S,'fridge-button',t('Knop'));
+    case 'stop': return '<rect x="93" y="34" width="234" height="139" rx="18" class="scene-shell"/>'+
+      buttonArt(140,106,!!s.A,'stop-a','A')+buttonArt(280,106,!!s.B,'stop-b','B')+light(210,101,d);
+    case 'printer': return '<g class="printer-sheet"'+motionMark('sheet',d)+'><path d="M141 95V29h141v66M150 140l-12 44h146l-12-44" class="scene-paper"/><path class="scene-line" d="M162 49h97m-97 15h79m-78 94h97m-99 11h81"/></g><rect x="94" y="88" width="232" height="65" rx="12" class="scene-shell"/><path class="scene-edge" d="M121 133h178"/>'+light(281,108,d);
     case 'memory': case 'register': {
       const isBit=kind==='memory';
       const {input:load,output:kept}=sceneReading(slug,s,out)!;
-      return '<path class="scene-track" d="M146 93h135"/><path class="scene-live" d="M146 93h135"/><path class="scene-line" d="M242 83l14 10-14 10"/>'+
-        display(33,62,132,numbers(load,isBit?1:4))+display(254,62,132,numbers(kept,isBit?1:4))+
+      return '<path class="scene-track" d="M146 93h135"/><path'+motionMark('copy',!!s.S)+' class="scene-live motion-copy" d="M146 93h135"/><path class="scene-line" d="M242 83l14 10-14 10"/>'+
+        display(33,62,132,numbers(load,isBit?1:4),'input')+display(254,62,132,numbers(kept,isBit?1:4),'saved')+
         '<text class="scene-caption" x="99" y="153">'+t('Invoer')+'</text><text class="scene-caption" x="320" y="153">'+t('Bewaard')+'</text>';
     }
-    case 'bike': return '<g class="bike-wheel"><circle cx="90" cy="143" r="42"/><circle cx="326" cy="143" r="42"/><path d="M90 101v84m-42-42h84m194-42v84m-42-42h84"/></g><path class="scene-line" d="M90 143l60-82 53 82H90l143-57 93 57-29-102h-35m-111 21-18-21h32"/><path class="scene-panel" d="M303 51h25v20h-25z"/>'+light(329,61);
+    case 'bike': return '<g class="bike-wheel"><circle cx="90" cy="143" r="42"/><circle cx="326" cy="143" r="42"/></g><path'+motionMark('bike-front',d)+' class="bike-wheel bike-spokes" d="M90 101v84m-42-42h84"/><path'+motionMark('bike-back',d)+' class="bike-wheel bike-spokes" d="M326 101v84m-42-42h84"/><path class="scene-line" d="M90 143l60-82 53 82H90l143-57 93 57-29-102h-35m-111 21-18-21h32"/><path class="scene-panel" d="M303 51h25v20h-25z"/>'+light(329,61,d);
     case 'program': {
       const reading=sceneReading(slug,s,out)!;
       const instructions = [t('LADEN'),t('ERBIJ'),t('TONEN'),t('STOP')];
       return '<path class="scene-track" d="M66 58h289"/>'+
-        instructions.map((op,i)=>'<rect x="'+(23+i*100)+'" y="35" width="92" height="46" rx="8" class="'+(out['P'+(i+1)]?'scene-litFixed':'scene-shell')+'"/><text x="'+(69+i*100)+'" y="64" class="'+(out['P'+(i+1)]?'scene-caption scene-selected':'scene-caption')+'">'+op+'</text>').join('')+
-        display(43,102,135,String(reading.input))+display(241,102,135,String(reading.output))+
+        instructions.map((op,i)=>'<rect'+motionMark('instruction-'+i,!!out['P'+(i+1)])+' x="'+(23+i*100)+'" y="35" width="92" height="46" rx="8" class="'+(out['P'+(i+1)]?'scene-litFixed':'scene-shell')+'"/><text x="'+(69+i*100)+'" y="64" class="'+(out['P'+(i+1)]?'scene-caption scene-selected':'scene-caption')+'">'+op+'</text>').join('')+
+        display(43,102,135,String(reading.input),'work')+display(241,102,135,String(reading.output),'screen')+
         '<text x="110.5" y="182" class="scene-caption">'+t('Werkbakje')+'</text><text x="308.5" y="182" class="scene-caption">'+t('Scherm')+'</text>';
     }
     case 'halfadd': case 'fulladd': case 'carry': case 'calc': {
@@ -191,7 +234,25 @@ const skin = (slug: string, kind: Kind, s: State, out: Leds, floor: StairFloor, 
         '<text x="210" y="57" class="scene-caption">'+line+'</text>'+
         display(135,72,150,String(output))+
         '<text x="210" y="163" class="scene-caption">'+t('Uitkomst op de lampjes')+'</text>'+
-        (carrying ? '<path class="scene-line" d="M103 94h-28m0 0 11-9m-11 9 11 9"/><circle cx="103" cy="94" r="13" class="scene-litFixed"/><text x="103" y="99" class="scene-caption scene-selected">1</text>' : '');
+        '<g class="carry-motion '+(carrying?'carrying':'')+'"'+motionMark('carry',carrying)+'><path class="scene-line" d="M103 94h-28m0 0 11-9m-11 9 11 9"/><circle cx="103" cy="94" r="13" class="scene-litFixed"/><text x="103" y="99" class="scene-caption scene-selected">1</text></g>';
+    }
+    case 'segments': {
+      const shown = num(s,'A');
+      return '<rect x="151" y="36" width="118" height="160" rx="18" class="scene-screen"/>'+
+        parts.map((path,i) => {
+          const key = 'N.'+'abcdefg'[i], on = !!out[key];
+          return '<path'+motionMark('segment-'+i,on)+' class="display-segment'+(on?' lit':'')+'" d="'+path+'"/>';
+        }).join('')+
+        note(85,92,t('Invoer'))+display(32,101,106,numbers(shown,4),'bits')+
+        (shown>9?note(337,124,t('Scherm leeg')):'');
+    }
+    case 'accumulate': case 'multiply': {
+      const kept=bitsValue(out,'R',8), b=num(s,'B'), k=bitsValue(out,'K',8);
+      return '<rect class="scene-shell" x="31" y="21" width="358" height="172" rx="18"/>'+
+        note(108,55,t('Invoer'))+note(311,55,t('Bewaard'))+
+        display(53,66,110,String(b),'input')+display(256,66,110,String(kept),'saved')+
+        '<path class="scene-track" d="M173 96h70"/><path'+motionMark('transfer',kept)+' class="scene-ledger-arrow" d="M176 96h67m-13-10 13 10-13 10"/>'+
+        (kind==='multiply'?note(210,166,t('Tellerstand')+': '+k):note(210,166,s.M?'−':'+'));
     }
     case 'score': {
       const {output:score}=sceneReading(slug,s,out)!;
@@ -220,7 +281,7 @@ export function lessonScene(L: Lesson, s: State, out: Leds, floor: StairFloor='d
   const reading=sceneReading(L.slug,s,out);
   const caption = !reading ? '' :
     '<figcaption>'+ (kind==='program' ? t('Werkbakje')+': '+reading.input+' · '+t('Scherm')+': ' :
-      kind==='memory'||kind==='register' ? t('Invoer')+': '+reading.input+' · '+t('Bewaard')+': ' :
+      kind==='memory'||kind==='register'||kind==='accumulate'||kind==='multiply' ? t('Invoer')+': '+reading.input+' · '+t('Bewaard')+': ' :
       kind==='score' ? t('Tellerstand')+': ' : reading.line+' · '+t('Uitkomst op de lampjes')+': ') +reading.output+'</figcaption>';
   return '<figure class="lesson-scene lesson-scene-'+kind+(on?' active':'')+'" data-lesson-scene><svg viewBox="0 0 420 218" aria-hidden="true" focusable="false">'+bg+skin(L.slug,kind,s,out,floor,walk,gesture)+'</svg>'+stairKeys+caption+'</figure>';
 }
