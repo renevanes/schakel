@@ -1,5 +1,0 @@
-Bij Bestellen pas je per onderdeel het aantal aan met + en −, en voeg je losse onderdelen toe die geen les nodig heeft.
-Bij Bestellen zie je per winkel de verzendkosten en wat je nog nodig hebt voor gratis verzending, en het totaal bovenaan telt de verzending mee.
-Bij Bestellen houd je per winkel bij dat je besteld hebt en dat alles binnen is; wat binnen is, staat daarna bij wat je al in huis hebt.
-Je deelt je bestellijst met een link of print hem; wie de link opent, kiest zelf of hij de lijst overneemt.
-De bestellijst waarschuwt als een onderdeel niet op voorraad is of als de prijs sinds je keuze is veranderd.
