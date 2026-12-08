@@ -1,5 +1,14 @@
 [
   {
+    "version": "0.62",
+    "date": "2026-12-08",
+    "changes": [
+      "Nieuw: leren in een groep. Een begeleider maakt een groepslink met lessen, deelnemers doen mee met een bijnaam.",
+      "Deelnemers sturen hun stand terug met een link of QR-code, en de begeleider ziet in één overzicht hoe ver iedereen is.",
+      "Groepen werken zonder account en zonder server: alles gaat via links en blijft op de toestellen."
+    ]
+  },
+  {
     "version": "0.61",
     "date": "2026-12-08",
     "changes": [
