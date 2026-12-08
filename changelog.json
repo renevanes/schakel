@@ -1,5 +1,13 @@
 [
   {
+    "version": "0.67",
+    "date": "2026-12-08",
+    "changes": [
+      "Nieuwe les Drie cijfers op een rij: je rekenmachine laat het getal zien op drie cijferschermpjes, van 000 tot 255.",
+      "Op het proefbord blijft een groot bouwwerk met een snelle tikker vlot reageren."
+    ]
+  },
+  {
     "version": "0.66",
     "date": "2026-12-08",
     "changes": [
