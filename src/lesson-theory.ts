@@ -3,6 +3,7 @@ import { mountCourseDemo } from './course-demo';
 import { course, type CourseChapter, type Words } from './content/course';
 import { beginner } from './content/course-beginner';
 import { lang, t } from './i18n';
+import { answerButton } from './icons';
 import { save, store } from './shared';
 import { lessonModules, theoryCard } from './theory';
 import type { Pace, TheoryItem } from './lesson-kind';
@@ -41,20 +42,28 @@ export function lessonTheory(L: Lesson): TheoryItem[] {
       '<section class="course-lab card stack"><h2 tabindex="-1">' + t('Probeer het op je scherm') + '</h2><p>' + copy(guide.tryIt) +
       '</p><div data-course-demo></div></section>', mount: root => mountCourseDemo(root.querySelector<HTMLElement>('[data-course-demo]')!, ch.key) });
     items.push({ kind: 'vraag', label: word(guide.check.question), html:
-      '<section class="course-quiz card stack"><h2 tabindex="-1">' + copy(guide.check.question) + '</h2><div class="row">' + guide.check.options.map((option, n) =>
-      '<button class="btn" type="button" data-noicon data-course-answer="' + n + '" aria-pressed="false">' + copy(option) + '</button>').join('') +
+      '<section class="course-quiz card stack"><h2 tabindex="-1">' + copy(guide.check.question) + '</h2><div class="opts" data-course-answers>' + courseAnswers(guide.check.options.map(copy), []) +
       '</div><p class="course-feedback" role="status" hidden></p></section>', mount: root => {
-        const answers = [...root.querySelectorAll<HTMLButtonElement>('[data-course-answer]')];
-        answers.forEach(option => { option.onclick = () => {
-          const right = Number(option.dataset.courseAnswer) === guide.check.answer, feedback = root.querySelector<HTMLElement>('.course-feedback')!;
-          answers.forEach(b => b.setAttribute('aria-pressed', String(b === option)));
+        const box = root.querySelector<HTMLElement>('[data-course-answers]')!, tried: number[] = [];
+        box.onclick = (e) => {
+          const option = (e.target as HTMLElement).closest<HTMLButtonElement>('[data-course-answer]');
+          if (!option || option.disabled) return;
+          const pick = Number(option.dataset.courseAnswer), right = pick === guide.check.answer, feedback = root.querySelector<HTMLElement>('.course-feedback')!;
+          tried.push(pick);
+          box.innerHTML = courseAnswers(guide.check.options.map(copy), tried, right ? guide.check.answer : undefined);
+          if (!right) box.querySelector<HTMLButtonElement>('button:not([disabled])')?.focus();
           feedback.hidden = false;
           feedback.textContent = right ? t('Precies!') + ' ' + word(guide.check.why) : t('Nog niet. Lees de uitleg nog eens en kies opnieuw.');
           if (right) { (store.course ??= {})[ch.key] = true; save(); }
-        }; });
+        };
       } });
   }
   return items;
+}
+
+/** Antwoorden van de checkvraag: een fout antwoord krijgt een kruisje en je kiest opnieuw; bij het goede antwoord staat alles vast. */
+function courseAnswers(options: string[], tried: number[], right?: number): string {
+  return options.map((option, n) => answerButton(n, option, 'data-course-answer="' + n + '"', n === right ? 'right' : tried.includes(n) ? 'wrong' : '', right !== undefined || tried.includes(n))).join('');
 }
 
 /** Extra uitleg uit de leerlijn voor wie dieper wil: verklaren, ontwerpen en bronnen. Komt in de fase Verder. */

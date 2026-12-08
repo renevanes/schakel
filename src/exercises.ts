@@ -7,6 +7,7 @@ import { theory } from './content/theorie';
 import { theoryParts } from './theory';
 import { chainQuestion, gateQuestion } from './gate-art';
 import { t } from './i18n';
+import { answerButton } from './icons';
 import { save, store, view } from './shared';
 import { makeExercise, type Exercise } from './exercises-core';
 import { toBits, truthTable, weights } from './theory-core';
@@ -33,10 +34,10 @@ export function renderExercises(slug: string): void {
     switch (e.kind) {
       case 'mc': {
         const fig = !e.fig ? '' : 'tableOf' in e.fig ? '<table class="tt"><tr><th>A</th><th>B</th><th>' + t('uit') + '</th></tr>' + truthTable(e.fig.tableOf).map((r) => '<tr><td>' + +r.a + '</td><td>' + +r.b + '</td><td><b>' + +r.out + '</b></td></tr>').join('') + '</table>' : 'bits' in e.fig ? lampRow(e.fig.bits) : 'gates' in e.fig ? chainQuestion(e.fig.gates[0], e.fig.gates[1], e.fig.a, e.fig.b, e.fig.c) : gateQuestion(e.fig.gate, e.fig.a, e.fig.b);
-        return fig + '<p class="q">' + e.q + '</p><div class="opts">' + e.opts.map((o, i) => '<button type="button" data-o="' + i + '"' + (done ? ' disabled' : '') + ' class="' + (done && i === e.a ? 'right' : done && i === pickedOpt ? 'wrong' : '') + '">' + o + '</button>').join('') + '</div>';
+        return fig + '<p class="q">' + e.q + '</p><div class="opts">' + e.opts.map((o, i) => answerButton(i, o, 'data-o="' + i + '"', done && i === e.a ? 'right' : done && i === pickedOpt ? 'wrong' : '', done)).join('') + '</div>';
       }
       case 'number':
-        return lampRow(e.bits) + '<p class="q">' + e.q + '</p><div class="opts grid">' + e.opts.map((o, i) => '<button type="button" data-o="' + i + '"' + (done ? ' disabled' : '') + ' class="' + (done && o === e.answer ? 'right' : done && i === pickedOpt ? 'wrong' : '') + '">' + o + '</button>').join('') + '</div>';
+        return lampRow(e.bits) + '<p class="q">' + e.q + '</p><div class="opts grid">' + e.opts.map((o, i) => answerButton(i, String(o), 'data-o="' + i + '"', done && o === e.answer ? 'right' : done && i === pickedOpt ? 'wrong' : '', done)).join('') + '</div>';
       case 'tobits': {
         const n = bits.reduce((s, b, i) => s + (b ? 2 ** (bits.length - 1 - i) : 0), 0);
         return '<p class="target">' + e.q + '</p><div class="bits' + (e.width > 4 ? ' tight' : '') + '">' + weights(e.width).map((v, i) => '<button type="button" data-bit="' + i + '" aria-pressed="' + bits[i] + '"' + (done ? ' disabled' : '') + '><i></i>' + v + '</button>').join('') + '</div><p class="note">' + t('Nu: ') + n + '</p>' +

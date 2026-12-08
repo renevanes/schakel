@@ -11,7 +11,7 @@ import { gateFigure, gateLabel, gateShort } from './gate-art';
 import { lang, t } from './i18n';
 import { computerSim } from './pages';
 import { $, C, linkTerms, save, store, view } from './shared';
-import { icon } from './icons';
+import { answerButton, icon } from './icons';
 import { addColumns, alu, fromBits, gate, latch, rng, subtract, toBits, truthTable, weights, type AluOp, type GateName } from './theory-core';
 import { GAMES, gameIcon } from './games';
 
@@ -362,9 +362,8 @@ export function renderModule(slug: string): void {
   const quizHtml = () => {
     const qi = at - m.cards.length, q = m.quiz[qi], ans = answers[qi];
     if (q) return kindTag('vraag') + '<div class="card stack quiz"><h2>' + t('Vraag ') + (qi + 1) + t(' van ') + m.quiz.length +
-      '</h2><p class="q">' + q.q + '</p><div class="opts">' + order[qi].map(oi => '<button type="button" data-q="' +
-      qi + '" data-o="' + oi + '"' + (ans !== null ? ' disabled' : '') + ' class="' +
-      (ans !== null && oi === q.a ? 'right' : ans === oi ? 'wrong' : '') + '">' + q.opts[oi] + '</button>').join('') +
+      '</h2><p class="q">' + q.q + '</p><div class="opts">' + order[qi].map((oi, n) => answerButton(n, q.opts[oi], 'data-q="' + qi + '" data-o="' + oi + '"',
+      ans !== null && oi === q.a ? 'right' : ans === oi ? 'wrong' : '', ans !== null)).join('') +
       '</div>' + (ans !== null ? '<p class="say" role="status">' + (ans === q.a ? t('Goed!') : t('Net niet.')) + ' ' + q.why + '</p>' : '') +
       '</div><div class="row"><button class="btn" type="button" data-nav="-1">' + t('Terug') + '</button>' +
       '<button class="btn primary" type="button" data-nav="1">' + (ans === null ? t('Sla over') :
