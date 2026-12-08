@@ -2,11 +2,12 @@
  * Programmeren op het scherm: een blokkeneditor die je met tikken bedient, een nagebootst bordje en de Python-code ernaast.
  * Werkt zonder slepen, dus ook op een telefoon. De rekenkant staat in code-core.ts; de lessen in content/code-lessen.ts.
  */
-import { CAR, IMAGES, ROBOT_SENSORS, Runner, CodeError, SLOTS, type World, decodeProgram, emptyProgram, encodeProgram, toPython, type Expr, type ImageName, type Inputs, type Program, type Sensor, type Slot, type Stmt } from './code-core';
+import { CAR, IMAGES, INPUT_PARTS, PIN_SENSORS, ROBOT_SENSORS, type Kit, type PartKind, type Pin, type PinSensor, Runner, CodeError, SLOTS, type World, decodeProgram, emptyProgram, encodeProgram, toPython, type Expr, type ImageName, type Inputs, type Program, type Sensor, type Slot, type Stmt } from './code-core';
 import { type CodeInput, type CodeLessonDef } from './content/code-lessen';
 import { codeSet, findCodeLesson } from './paths';
 import { challengeOf, challengeSlug } from './content/uitdagingen';
 import { ROBOT_NOTE, ROBOT_WORLDS, robotWorld } from './content/robot-lessen';
+import { SENSOR_NOTE } from './content/sensor-lessen';
 import { linkTo, sharePanel, wireShare } from './share';
 import { icon } from './icons';
 import { lang, t } from './i18n';
@@ -24,11 +25,15 @@ const IMAGE_NAME: Record<ImageName, () => string> = {
   hart: () => t('Hart'), kleinhart: () => t('Klein hart'), blij: () => t('Blij'), verdrietig: () => t('Verdrietig'), boos: () => t('Boos'), ja: () => t('Ja'), nee: () => t('Nee'),
   vierkant: () => t('Vierkant'), ruit: () => t('Ruit'), pijl: () => t('Pijl'), alles: () => t('Alles aan'),
 };
-const SENSOR_NAME: Record<Sensor, () => string> = { temperatuur: () => t('temperatuur'), licht: () => t('licht'), kompas: () => t('kompas'), kantel: () => t('kantelen'), afstand: () => t('afstand (cm)'), lijnL: () => t('lijn links'), lijnR: () => t('lijn rechts') };
+const SENSOR_NAME: Record<Sensor, () => string> = { temperatuur: () => t('temperatuur'), licht: () => t('licht'), kompas: () => t('kompas'), kantel: () => t('kantelen'), afstand: () => t('afstand (cm)'), lijnL: () => t('lijn links'), lijnR: () => t('lijn rechts'), pin0: () => pinName(0), pin1: () => pinName(1), pin2: () => pinName(2) };
+const PART_NAME: Record<PartKind, () => string> = { vocht: () => t('vochtsensor'), schakelaar: () => t('deurcontact'), draaiknop: () => t('draaiknop'), lamp: () => t('lamp'), ventilator: () => t('ventilator'), pomp: () => t('pomp'), zoemer: () => t('zoemer'), servo: () => t('servo') };
+/** Wat er op een aansluiting zit, in de les waar je nu bent. */
+let kitParts: Kit['parts'] = [];
+const pinName = (p: Pin): string => { const part = kitParts.find((x) => x.pin === p); return t('aansluiting ') + p + (part ? ' (' + PART_NAME[part.kind]() + ')' : ''); };
 
 /** De blokken in de kist, per kleur. */
 type Kind = Stmt['k'];
-const PALETTE: { kind: Kind; group: 'scherm' | 'tijd' | 'keuze' | 'geheugen' | 'robot'; name: () => string; make: () => Stmt }[] = [
+const PALETTE: { kind: Kind; group: 'scherm' | 'tijd' | 'keuze' | 'geheugen' | 'robot' | 'pinnen'; name: () => string; make: () => Stmt }[] = [
   { kind: 'plaatje', group: 'scherm', name: () => t('Toon plaatje'), make: () => ({ k: 'plaatje', p: 'hart' }) },
   { kind: 'toongetal', group: 'scherm', name: () => t('Toon getal'), make: () => ({ k: 'toongetal', e: { k: 'getal', v: 1 } }) },
   { kind: 'tekst', group: 'scherm', name: () => t('Laat tekst lopen'), make: () => ({ k: 'tekst', t: t('HOI') }) },
@@ -41,8 +46,10 @@ const PALETTE: { kind: Kind; group: 'scherm' | 'tijd' | 'keuze' | 'geheugen' | '
   { kind: 'verhoog', group: 'geheugen', name: () => t('Verhoog variabele'), make: () => ({ k: 'verhoog', n: t('tellen'), e: { k: 'getal', v: 1 } }) },
   { kind: 'motoren', group: 'robot', name: () => t('Motoren'), make: () => ({ k: 'motoren', l: 50, r: 50 }) },
   { kind: 'stop', group: 'robot', name: () => t('Stop de motoren'), make: () => ({ k: 'stop' }) },
+  { kind: 'pin', group: 'pinnen', name: () => t('Zet aansluiting aan of uit'), make: () => ({ k: 'pin', p: (kitParts.find((x) => !INPUT_PARTS.includes(x.kind) && x.kind !== 'servo')?.pin ?? 1), aan: true }) },
+  { kind: 'servo', group: 'pinnen', name: () => t('Draai servo'), make: () => ({ k: 'servo', p: (kitParts.find((x) => x.kind === 'servo')?.pin ?? 2), hoek: 90 }) },
 ];
-const GROUP_NAME = { scherm: () => t('Scherm'), tijd: () => t('Tijd en herhalen'), keuze: () => t('Keuzes'), geheugen: () => t('Geheugen'), robot: () => t('Robotauto') };
+const GROUP_NAME = { scherm: () => t('Scherm'), tijd: () => t('Tijd en herhalen'), keuze: () => t('Keuzes'), geheugen: () => t('Geheugen'), robot: () => t('Robotauto'), pinnen: () => t('Aansluitingen') };
 
 /** Staat er een robotauto op de werkbank? Dan komen de robotblokken en -sensoren erbij. */
 let robotMode = false;
@@ -62,7 +69,7 @@ function exprHtml(e: Expr, path: string, vars: string[]): string {
     case 'getal': inner = num('v', e.v); break;
     case 'var': inner = varInput(path + '.n', e.n, vars); break;
     case 'willekeurig': inner = t('van ') + num('min', e.min) + t(' tot ') + num('max', e.max); break;
-    case 'sensor': inner = '<select data-str="' + path + '.s" aria-label="' + t('Sensor') + '">' + (Object.keys(SENSOR_NAME) as Sensor[]).filter((s) => robotMode || !ROBOT_SENSORS.includes(s as never)).map((s) => '<option value="' + s + '"' + (e.s === s ? ' selected' : '') + '>' + SENSOR_NAME[s]() + '</option>').join('') + '</select>'; break;
+    case 'sensor': inner = '<select data-str="' + path + '.s" aria-label="' + t('Sensor') + '">' + (Object.keys(SENSOR_NAME) as Sensor[]).filter((s) => (robotMode || !ROBOT_SENSORS.includes(s as never)) && (!PIN_SENSORS.includes(s as never) || kitParts.some((x) => 'pin' + x.pin === s && INPUT_PARTS.includes(x.kind)))).map((s) => '<option value="' + s + '"' + (e.s === s ? ' selected' : '') + '>' + SENSOR_NAME[s]() + '</option>').join('') + '</select>'; break;
     case 'knop': inner = '<select data-str="' + path + '.b" aria-label="' + t('Knop') + '"><option' + (e.b === 'A' ? ' selected' : '') + '>A</option><option' + (e.b === 'B' ? ' selected' : '') + '>B</option></select>'; break;
     case 'vergelijk': case 'reken':
       inner = exprHtml(e.a, path + '.a', vars) + '<select data-str="' + path + '.op" aria-label="' + t('Teken') + '">' + (e.k === 'vergelijk' ? ['<', '>', '='] : ['+', '-']).map((o) => '<option' + (e.op === o ? ' selected' : '') + '>' + o + '</option>').join('') + '</select>' + exprHtml(e.b, path + '.b', vars);
@@ -89,10 +96,13 @@ function stmtHtml(s: Stmt, path: string, vars: string[]): string {
     case 'verhoog': head = t('Verhoog') + ' ' + varInput(path + '.n', s.n, vars) + ' ' + t('met') + ' ' + exprHtml(s.e, path + '.e', vars); break;
     case 'motoren': head = t('Motoren') + ' ' + t('links') + ' ' + num('l', s.l, t('Snelheid links, van -100 tot 100')) + ' ' + t('rechts') + ' ' + num('r', s.r, t('Snelheid rechts, van -100 tot 100')); break;
     case 'stop': head = t('Stop de motoren'); break;
+    case 'pin': head = t('Zet') + ' ' + pinSelect(path, s.p) + ' <select data-bool="' + path + '.aan" aria-label="' + t('Aan of uit') + '"><option value="1"' + (s.aan ? ' selected' : '') + '>' + t('aan') + '</option><option value="0"' + (s.aan ? '' : ' selected') + '>' + t('uit') + '</option></select>'; break;
+    case 'servo': head = t('Draai servo op') + ' ' + pinSelect(path, s.p) + ' ' + t('naar') + ' ' + num('hoek', s.hoek, t('Hoek in graden, van 0 tot 180')) + ' ' + t('graden'); break;
   }
   return '<li class="blk g-' + group + '" data-path="' + path + '"><div class="blk-head"><span class="blk-text">' + head + '</span><span class="blk-tools">' +
     '<button type="button" class="ib" data-move="-1" aria-label="' + t('Omhoog') + '">' + icon('up') + '</button><button type="button" class="ib" data-move="1" aria-label="' + t('Omlaag') + '">' + icon('down') + '</button><button type="button" class="ib" data-del aria-label="' + t('Weg') + '">' + icon('trash') + '</button></span></div>' + inner + '</li>';
 }
+const pinSelect = (path: string, p: Pin): string => '<select data-pin="' + path + '.p" aria-label="' + t('Aansluiting') + '">' + ([0, 1, 2] as Pin[]).map((x) => '<option value="' + x + '"' + (x === p ? ' selected' : '') + '>' + pinName(x) + '</option>').join('') + '</select>';
 function listHtml(list: Stmt[], path: string, vars: string[]): string {
   return '<ol class="blk-list" data-list="' + path + '">' + list.map((s, i) => stmtHtml(s, path + '.' + i, vars)).join('') + '<li class="blk-add"><button type="button" class="add" data-add="' + path + '">' + icon('plus') + t('Blok') + '</button></li></ol>';
 }
@@ -113,9 +123,9 @@ function boardSvg(): string {
     '<g class="mb-btn" data-btn="A"><circle cx="34" cy="80" r="15"/><text x="34" y="116">A</text></g><g class="mb-btn" data-btn="B"><circle cx="206" cy="80" r="15"/><text x="206" y="116">B</text></g>' + pins + '</svg>';
 }
 
-const INPUT_RANGE: Record<keyof Inputs, [number, number, string]> = { temperatuur: [-10, 40, '°C'], licht: [0, 255, ''], kompas: [0, 359, '°'], kantel: [-1024, 1024, ''] };
+const INPUT_RANGE: Record<keyof Inputs, [number, number, string]> = { temperatuur: [-10, 40, '°C'], licht: [0, 255, ''], kompas: [0, 359, '°'], kantel: [-1024, 1024, ''], pin0: [0, 1023, ''], pin1: [0, 1023, ''], pin2: [0, 1023, ''] };
 
-interface Bench { program: Program; inputs: CodeInput[]; onChange: () => void; world?: World }
+interface Bench { program: Program; inputs: CodeInput[]; onChange: () => void; world?: World; kit?: Kit }
 
 /** Het speelveld van boven: muren, de zwarte lijn, de vlag en de auto. */
 function arenaSvg(w: World): string {
@@ -131,23 +141,26 @@ function arenaSvg(w: World): string {
  * Geeft een functie terug die het bordje stopt (bij het verlaten van de pagina).
  */
 export function mountBench(host: HTMLElement, bench: Bench): { stop: () => void; restart: () => void } {
-  const p = bench.program, world = bench.world;
-  robotMode = !!world;
+  const p = bench.program, world = bench.world, kit = bench.kit;
+  robotMode = !!world; kitParts = kit?.parts ?? [];
   const sensors = (['temperatuur', 'licht', 'kompas', 'kantel'] as const).filter((s) => bench.inputs.includes(s) || usedSensor(p, s));
   const level = levelOf(store.level);
   host.innerHTML = '<div class="bench-grid' + (world ? ' with-arena' : '') + '"><div class="bench-board card stack">' + (world ? arenaSvg(world) + '<p class="say ar-say" aria-live="polite"></p>' : '') + boardSvg() +
     '<div class="row run-row"><button type="button" class="btn primary" data-run>' + icon('play') + t('Starten') + '</button><button type="button" class="btn" data-stop>' + icon('stop') + t('Stop') + '</button></div>' +
-    (world ? '' : '<div class="row"><button type="button" class="btn" data-shake>' + icon('rotate') + t('Schud') + '</button></div>') +
+    (world || kit ? '' : '<div class="row"><button type="button" class="btn" data-shake>' + icon('rotate') + t('Schud') + '</button></div>') +
+    (kit ? kitPanel(kit) : '') +
     sensors.map((s) => '<label class="sensor">' + SENSOR_NAME[s]() + ' <output data-out="' + s + '"></output><input type="range" min="' + INPUT_RANGE[s][0] + '" max="' + INPUT_RANGE[s][1] + '" data-sensor="' + s + '"></label>').join('') +
     '<p class="say code-say" aria-live="polite"></p></div>' +
     '<div class="bench-code stack"><div class="slots"></div><datalist id="code-vars"></datalist>' +
     '<details class="card fold py"' + (level === 'ontdekker' ? '' : ' open') + '><summary>' + t('Zo ziet het eruit in Python') + '</summary><pre class="pycode"></pre><div class="row"><button type="button" class="btn" data-copy>' + icon('copy') + t('Kopieer de code') + '</button></div></details></div></div>' +
     '<div class="sheet-blocks" hidden><div class="card stack"><h3>' + t('Kies een blok') + '</h3>' +
-    (Object.keys(GROUP_NAME) as (keyof typeof GROUP_NAME)[]).filter((g) => g !== 'robot' || world).map((g) => '<p class="note">' + GROUP_NAME[g]() + '</p><div class="pal">' + PALETTE.filter((x) => x.group === g).map((x) => '<button type="button" class="pal-b g-' + g + '" data-make="' + x.kind + '">' + x.name() + '</button>').join('') + '</div>').join('') +
+    (Object.keys(GROUP_NAME) as (keyof typeof GROUP_NAME)[]).filter((g) => (g !== 'robot' || world) && (g !== 'pinnen' || kit)).map((g) => '<p class="note">' + GROUP_NAME[g]() + '</p><div class="pal">' + PALETTE.filter((x) => x.group === g).map((x) => '<button type="button" class="pal-b g-' + g + '" data-make="' + x.kind + '">' + x.name() + '</button>').join('') + '</div>').join('') +
     '<button type="button" class="btn" data-close>' + icon('x') + t('Sluiten') + '</button></div></div>';
   const slots = $('.slots', host), py = $('.pycode', host), say = $('.code-say', host), sheet = $<HTMLElement>('.sheet-blocks', host);
   let runner: Runner | null = null, frame = 0, last = 0, target = '';
-  const values: Inputs = { temperatuur: 21, licht: 128, kompas: 0, kantel: 0 };
+  const values: Inputs = { temperatuur: 21, licht: 128, kompas: 0, kantel: 0, pin0: 0, pin1: 0, pin2: 0 };
+  /* Een deurcontact staat bij het begin dicht: 0. Een vochtsensor begint in droge grond. */
+  for (const part of kit?.parts ?? []) if (part.kind === 'vocht') values[('pin' + part.pin) as PinSensor] = 200;
 
   function draw(): void {
     const vars = usedVars(p);
@@ -166,8 +179,19 @@ export function mountBench(host: HTMLElement, bench: Bench): { stop: () => void;
     sonar.setAttribute('x1', String(x)); sonar.setAttribute('y1', String(y)); sonar.setAttribute('x2', String(x + Math.cos(rad) * (d + CAR.radius))); sonar.setAttribute('y2', String(y + Math.sin(rad) * (d + CAR.radius)));
     if (r) $('.ar-say', host).textContent = t('Afstand: ') + d + ' cm · ' + t('gereden: ') + Math.round(r.odo) + ' cm' + (r.bumps ? ' · ' + t('gebotst: ') + r.bumps + '×' : '');
   }
+  function parts(): void {
+    if (!kit) return;
+    const b = runner?.board;
+    for (const part of kit.parts) {
+      const el = host.querySelector<HTMLElement>('[data-part="' + part.pin + '"]');
+      if (!el) continue;
+      if (part.kind === 'servo') { const h = b?.servo[part.pin] ?? 0; el.querySelector('.kp-arm')!.setAttribute('transform', 'rotate(' + (-h) + ' 20 26)'); el.querySelector('output')!.textContent = h + '°'; }
+      else if (part.kind === 'vocht' && b) { const k = ('pin' + part.pin) as PinSensor, v = Math.round(b[k]); if (v !== values[k]) { values[k] = v; el.querySelector<HTMLInputElement>('input')!.value = String(v); el.querySelector('output')!.textContent = String(v); } }
+      else if (!INPUT_PARTS.includes(part.kind)) { const on = !!b?.out[part.pin]; el.classList.toggle('on', on); el.querySelector('output')!.textContent = on ? t('aan') : t('uit'); }
+    }
+  }
   function leds(): void {
-    car();
+    car(); parts();
     const l = runner?.board.leds ?? Array(25).fill(0);
     host.querySelectorAll<SVGElement>('.led').forEach((el, i) => { el.style.opacity = String(0.12 + (l[i] / 9) * 0.88); el.classList.toggle('on', l[i] > 0); });
   }
@@ -178,7 +202,7 @@ export function mountBench(host: HTMLElement, bench: Bench): { stop: () => void;
     leds(); frame = requestAnimationFrame(loop);
   }
   function start(): void {
-    stop(); runner = new Runner(JSON.parse(JSON.stringify(p)) as Program, Date.now(), world);
+    stop(); runner = new Runner(JSON.parse(JSON.stringify(p)) as Program, Date.now(), world, kit);
     for (const k of Object.keys(values) as (keyof Inputs)[]) runner.set(k, values[k]);
     last = 0; say.textContent = t('Het programma draait.'); frame = requestAnimationFrame(loop);
     host.classList.add('running');
@@ -191,6 +215,11 @@ export function mountBench(host: HTMLElement, bench: Bench): { stop: () => void;
     const blk = b.closest<HTMLElement>('.blk');
     if (b.dataset.run !== undefined) start();
     else if (b.dataset.stop !== undefined) stop();
+    else if (b.dataset.door) {
+      const k = ('pin' + b.dataset.door) as PinSensor, open = values[k] < 512;
+      values[k] = open ? 1023 : 0; runner?.set(k, values[k]);
+      b.setAttribute('aria-pressed', String(open)); b.querySelector('output')!.textContent = open ? t('open') : t('dicht');
+    }
     else if (b.dataset.shake !== undefined) { runner?.shake(); if (!runner) say.textContent = t('Druk eerst op Start.'); }
     else if (b.dataset.copy !== undefined) { void navigator.clipboard?.writeText(toPython(p)).then(() => { say.textContent = t('De Python-code staat op je klembord.'); }); }
     else if (b.dataset.add) { target = b.dataset.add; sheet.hidden = false; sheet.querySelector<HTMLElement>('button')?.focus(); }
@@ -211,7 +240,8 @@ export function mountBench(host: HTMLElement, bench: Bench): { stop: () => void;
         knop: { k: 'knop', b: 'A' }, vergelijk: { k: 'vergelijk', op: '<', a: { k: 'sensor', s: 'licht' }, b: { k: 'getal', v: 50 } }, reken: { k: 'reken', op: '+', a: { k: 'getal', v: 1 }, b: { k: 'getal', v: 1 } },
       };
       setAt(p, el.dataset.ekind, fresh[kind]); changed(true);
-    } else if (el.dataset.str !== undefined) { setAt(p, el.dataset.str, el.value); changed(el.tagName === 'SELECT'); }
+    } else if (el.dataset.pin) { setAt(p, el.dataset.pin, +el.value); changed(true); }
+    else if (el.dataset.str !== undefined) { setAt(p, el.dataset.str, el.value); changed(el.tagName === 'SELECT'); }
   };
   host.oninput = (e) => {
     const el = e.target as HTMLInputElement;
@@ -219,6 +249,7 @@ export function mountBench(host: HTMLElement, bench: Bench): { stop: () => void;
     else if (el.dataset.bool) { setAt(p, el.dataset.bool, el.value === '1'); changed(false); }
     else if (el.dataset.str !== undefined && el.tagName === 'INPUT') { setAt(p, el.dataset.str, el.dataset.str.endsWith('.t') ? el.value.toUpperCase() : el.value); changed(false); }
     else if (el.dataset.sensor) { const k = el.dataset.sensor as keyof Inputs; values[k] = +el.value; runner?.set(k, values[k]); host.querySelector<HTMLOutputElement>('[data-out="' + k + '"]')!.textContent = el.value + INPUT_RANGE[k][2]; }
+    else if (el.dataset.kpin !== undefined) { const k = ('pin' + el.dataset.kpin) as PinSensor; values[k] = +el.value; runner?.set(k, values[k]); el.closest('.kp')!.querySelector('output')!.textContent = el.value; }
   };
   /* De knoppen A en B: indrukken en loslaten, met muis, vinger of toetsenbord. */
   host.querySelectorAll<SVGGElement>('.mb-btn').forEach((g) => {
@@ -230,9 +261,29 @@ export function mountBench(host: HTMLElement, bench: Bench): { stop: () => void;
     g.addEventListener('keydown', (ev) => { if (ev.key === ' ' || ev.key === 'Enter') down(ev); });
     g.addEventListener('keyup', up);
   });
+  for (const part of kit?.parts ?? []) if (part.kind === 'vocht' || part.kind === 'draaiknop') { const v = values[('pin' + part.pin) as PinSensor]; const el = host.querySelector<HTMLElement>('[data-part="' + part.pin + '"]')!; el.querySelector<HTMLInputElement>('input')!.value = String(v); el.querySelector('output')!.textContent = String(v); }
   for (const s of sensors) { const input = host.querySelector<HTMLInputElement>('[data-sensor="' + s + '"]')!; input.value = String(values[s]); host.querySelector<HTMLOutputElement>('[data-out="' + s + '"]')!.textContent = values[s] + INPUT_RANGE[s][2]; }
   draw(); leds();
   return { stop, restart: () => { draw(); start(); } };
+}
+/** Plaatjes van de onderdelen die aan het bordje vastzitten. */
+const PART_ART: Record<PartKind, string> = {
+  vocht: '<path d="M14 6v22l3 6 3-6V6zM24 6v22l3 6 3-6V6z" class="kp-metal"/><rect x="10" y="2" width="24" height="8" rx="2" class="kp-pcb"/>',
+  schakelaar: '<rect x="6" y="12" width="12" height="18" rx="2" class="kp-pcb"/><rect x="24" y="12" width="10" height="18" rx="2" class="kp-metal"/>',
+  draaiknop: '<circle cx="20" cy="20" r="13" class="kp-pcb"/><path d="M20 20L20 9" class="kp-line"/>',
+  lamp: '<circle cx="20" cy="17" r="10" class="kp-glow"/><path d="M15 28h10v5H15z" class="kp-metal"/>',
+  ventilator: '<g class="kp-spin"><path d="M20 20C20 8 28 8 26 16zM20 20c12 0 12 8 4 6zM20 20c0 12-8 12-6 4zM20 20C8 20 8 12 16 14z" class="kp-pcb"/></g><circle cx="20" cy="20" r="3" class="kp-metal"/>',
+  pomp: '<rect x="8" y="14" width="18" height="16" rx="3" class="kp-pcb"/><path d="M26 18h8v4" class="kp-line"/><path d="M34 26c-2 3 2 3 0 6" class="kp-drop"/>',
+  zoemer: '<circle cx="16" cy="20" r="9" class="kp-pcb"/><path d="M28 13c3 4 3 10 0 14M32 10c5 6 5 14 0 20" class="kp-wave"/>',
+  servo: '<rect x="6" y="20" width="28" height="14" rx="2" class="kp-pcb"/><g class="kp-arm"><path d="M20 26h14" class="kp-line"/></g><circle cx="20" cy="26" r="3" class="kp-metal"/>',
+};
+function kitPanel(kit: Kit): string {
+  return '<div class="kit stack"><p class="note">' + t('Aangesloten op het bordje') + '</p><div class="kit-parts">' + kit.parts.map((part) => {
+    const art = '<svg viewBox="0 0 40 40" class="kp-art" aria-hidden="true">' + PART_ART[part.kind] + '</svg>', label = '<b>' + PART_NAME[part.kind]() + '</b><small>' + t('aansluiting ') + part.pin + '</small>';
+    if (part.kind === 'schakelaar') return '<button type="button" class="kp kp-in" data-part="' + part.pin + '" data-door="' + part.pin + '" aria-pressed="false">' + art + '<span>' + label + '<output>' + t('dicht') + '</output></span></button>';
+    if (part.kind === 'vocht' || part.kind === 'draaiknop') return '<label class="kp kp-in kp-slide" data-part="' + part.pin + '">' + art + '<span>' + label + '<output></output></span><input type="range" min="0" max="1023" data-kpin="' + part.pin + '" aria-label="' + PART_NAME[part.kind]() + '"></label>';
+    return '<div class="kp kp-out kp-' + part.kind + '" data-part="' + part.pin + '">' + art + '<span>' + label + '<output>' + (part.kind === 'servo' ? '0°' : t('uit')) + '</output></span></div>';
+  }).join('') + '</div></div>';
 }
 function usedSensor(p: Program, s: Sensor): boolean { return JSON.stringify(p).includes('"s":"' + s + '"'); }
 
@@ -257,12 +308,12 @@ export function renderCodeLesson(slug: string): void {
     '<section class="stack"><div class="row pills"><span class="pill">' + t('Les ') + (i + 1) + '</span>' + (store.done[L.slug] ? '<span class="pill ok">' + t('Klaar') + '</span>' : '') + '<a class="pill level-pill" href="#niveau">' + levelName(level) + '</a></div>' +
     '<h1>' + w(L.title) + '</h1><p class="lead">' + w(L.goal) + '</p>' + (lv ? '<p class="learn-line"><b>' + t('Dit leer je: ') + '</b>' + w(lv.learn) + '</p>' : '') +
     '<details class="card fold"><summary>' + t('Wat je maakt') + '</summary><p>' + w(L.what) + '</p>' + (lv ? '' : '<p><b>' + t('Dit leer je: ') + '</b>' + w(L.learn) + '</p>') + '</details>' +
-    (L.world ? '<p class="note">' + w(ROBOT_NOTE) + '</p>' : '') + '</section>' +
+    (L.world ? '<p class="note">' + w(ROBOT_NOTE) + '</p>' : L.kit ? '<p class="note">' + w(SENSOR_NOTE) + '</p>' : '') + '</section>' +
     '<section class="card stack"><h2>' + t('Opdracht') + '</h2><ol class="code-steps">' + L.steps.map((s) => '<li><span>' + w(s.text) + '</span><small>' + w(s.why) + '</small></li>').join('') + '</ol></section>' +
     '<div id="bench"></div>' +
     '<section class="card stack"><div class="row"><button type="button" class="btn primary" data-check>' + icon('check') + t('Kijk na') + '</button><button type="button" class="btn" data-example>' + icon('eye') + t('Zet het voorbeeld klaar') + '</button></div><div id="code-result" aria-live="polite"></div></section>' +
     (next ? '<nav class="row"><a class="btn" href="#code-' + next.slug + '">' + t('Volgende les: ') + w(next.title) + '</a></nav>' : '<nav class="row"><a class="btn" href="' + home + '">' + t('Terug naar het pad') + '</a></nav>');
-  const bench = mountBench($('#bench'), { program, inputs: L.inputs, onChange: () => save(), world: L.world });
+  const bench = mountBench($('#bench'), { program, inputs: L.inputs, onChange: () => save(), world: L.world, kit: L.kit });
   current = bench;
   const result = $('#code-result');
   let undo: Program | null = null;
@@ -281,13 +332,13 @@ export function renderCodeLesson(slug: string): void {
 
 function showCheck(L: CodeLessonDef, program: Program, result: HTMLElement, lv: { snap: [string, string] } | null): void {
   let why: [string, string] | null;
-  try { why = L.check(() => new Runner(JSON.parse(JSON.stringify(program)) as Program, 1, L.world)); } catch (e) { if (!(e instanceof CodeError)) throw e; why = ['Het bordje loopt vast: een lus zonder Wacht doet te veel tegelijk. Zet een Wacht in je herhaling.', 'The board gets stuck: a loop without Wait does too much at once. Put a Wait in your repeat.']; }
+  try { why = L.check(() => new Runner(JSON.parse(JSON.stringify(program)) as Program, 1, L.world, L.kit)); } catch (e) { if (!(e instanceof CodeError)) throw e; why = ['Het bordje loopt vast: een lus zonder Wacht doet te veel tegelijk. Zet een Wacht in je herhaling.', 'The board gets stuck: a loop without Wait does too much at once. Put a Wait in your repeat.']; }
   if (why) { result.innerHTML = '<div class="code-msg warn"><b>' + t('Nog niet') + '</b><p>' + w(why) + '</p></div>'; return; }
   const award = store.done[L.slug] ? '' : earn('lesson', L.slug);
   result.innerHTML = award + '<div class="code-msg ok"><b>' + t('Het werkt!') + '</b></div><h3>' + t('Zo zit het') + '</h3><p>' + w(lv ? lv.snap : L.snap) + '</p>' +
     '<h3>' + t('Probeer ook') + '</h3><p>' + w(L.challenge) + '</p>' +
     '<div class="card stack real"><h3>' + icon('wrench') + t('Op je echte bordje') + '</h3><ol class="plain"><li>' + t('Kopieer de Python-code hierboven.') + '</li><li>' + t('Open op een computer de Python-editor van micro:bit en plak de code erin.') + '</li><li>' + t('Sluit je bordje aan met een USB-kabel en kies Send to micro:bit.') + '</li></ol>' +
-    (L.world ? '<p class="note">' + t('Zet daarna je bordje in de robotauto, zet de auto aan en zet hem op de grond met genoeg ruimte.') + '</p>' : '') + '<p class="note">' + t('Wat je dan ziet: ') + w(L.real) + '</p><div class="row"><a class="btn" href="https://python.microbit.org/" target="_blank" rel="noopener">' + icon('next') + t('Open de Python-editor') + '</a><button type="button" class="btn primary" data-real>' + icon('check') + t('Het werkt op mijn echte bordje') + '</button></div></div>';
+    (L.kit ? '<p class="note">' + t('Sluit eerst de onderdelen aan zoals naast het bordje op je scherm staat: elk onderdeel op zijn eigen aansluiting, en de min (GND) van alles aan elkaar.') + '</p>' : '') + (L.world ? '<p class="note">' + t('Zet daarna je bordje in de robotauto, zet de auto aan en zet hem op de grond met genoeg ruimte.') + '</p>' : '') + '<p class="note">' + t('Wat je dan ziet: ') + w(L.real) + '</p><div class="row"><a class="btn" href="https://python.microbit.org/" target="_blank" rel="noopener">' + icon('next') + t('Open de Python-editor') + '</a><button type="button" class="btn primary" data-real>' + icon('check') + t('Het werkt op mijn echte bordje') + '</button></div></div>';
 }
 
 /* ---------- De labs: vrij programmeren, met of zonder robotauto, en de uitdaging van de maand ---------- */
