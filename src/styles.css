@@ -830,3 +830,4 @@ label.check input { width: 22px; height: 22px; accent-color: var(--ok); flex: no
 .oshop[open] > summary { margin-bottom: 10px; }
 .omode .chip { flex: 1; text-align: center; }
 .orows label > span > b { display: block; }
+.osum > .chip, .osum > .say { grid-column: 1 / -1; justify-self: start; }

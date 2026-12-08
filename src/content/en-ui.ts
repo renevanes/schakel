@@ -1563,4 +1563,7 @@ export const ui: Record<string, string> = {
   "Ik heb de E23-kit al (met prikbord en draadjes)": "I already have the E23 kit (with board and wires)",
   "Advies": "Suggested",
   "Of kies losse lessen": "Or pick single lessons",
+  "Je bestelling is gewist.": "Your order has been cleared.",
+  "Ongedaan maken": "Undo",
+  "Begin opnieuw": "Start over",
 };

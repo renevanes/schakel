@@ -10,7 +10,7 @@ import { realWorldIcon } from './real-world';
 import { kits } from './kits';
 import { dateText } from './content/catalogus';
 import { cartLink, choicesOf, filterPlan, groupPlan, orderList, partKind, planOrder, quickOrder, type Kind, type OrderFilter, type PlanLine, type ShopMode } from './order';
-import { lessonGuide, $, C, LOG, VERSION, doneCount, euro, exportCode, icon, importCode, uiIcon, install, nextLesson, save, store, view } from './shared';
+import { lessonGuide, $, C, LOG, VERSION, doneCount, euro, exportCode, icon, importCode, uiIcon, install, nextLesson, save, store, view, type Store } from './shared';
 import { lang, setLang, t } from './i18n';
 
 const chapterLessons = (id: number) => C.lessons.filter((l) => l.chapter === id);
@@ -117,7 +117,9 @@ const kindName = (k: Kind): string => ({
 
 export function renderOrder(): void {
   const chapters = C.chapters.filter((c) => chapterLessons(c.id).some((l) => l.parts.length));
-  if (!store.order.length) store.order = chapterLessons(chapters[0].id).filter((l) => l.parts.length).map((l) => l.slug);
+  /* Een nieuwe bezoeker krijgt hoofdstuk 1 als voorbeeld. Wie zelf iets kiest of alles wist, houdt zijn eigen keuze, ook als die leeg is. */
+  if (!store.order.length && !store.orderTouched) store.order = chapterLessons(chapters[0].id).filter((l) => l.parts.length).map((l) => l.slug);
+  let undo: Pick<Store, 'order' | 'have' | 'kit' | 'shopMode'> | null = null;
   const noShop = t('Nog geen winkel');
   const f: OrderFilter = {};
   type Tab = 'lessen' | 'lijst' | 'winkels';
@@ -177,7 +179,8 @@ export function renderOrder(): void {
   const summary = (): string => {
     const gs = groups(), n = gs.reduce((s, g) => s + g.lines.length, 0), total = gs.reduce((s, g) => s + g.sum, 0);
     return '<div class="card osum"><span><b>' + (n ? n + (n === 1 ? t(' onderdeel') : t(' onderdelen')) + ' · ' + gs.length + (gs.length === 1 ? t(' winkel') : t(' winkels')) : t('Nog niets te bestellen')) + '</b><small>' + store.order.length + (store.order.length === 1 ? t(' les') : t(' lessen')) + t(' gekozen') + '</small></span><span class="price">' + euro(total) + '</span>' +
-      '</div>';
+      (undo ? '<p class="say" role="status">' + t('Je bestelling is gewist.') + ' <button class="chip" type="button" id="oundo">' + t('Ongedaan maken') + '</button></p>'
+        : store.order.length || Object.values(store.have).some(Boolean) ? '<button class="chip" type="button" id="oreset">' + t('Begin opnieuw') + '</button>' : '') + '</div>';
   };
   const drawList = (): void => { $('#olist').innerHTML = list(plan()); const b = document.getElementById('ofilter'); if (b) b.textContent = t('Filters') + (active() ? ' (' + active() + ')' : ''); };
   const drawShops = (): void => { const el = document.getElementById('oshops'); if (el) { const openNow = new Set([...el.querySelectorAll<HTMLElement>('details[open]')].map((d) => d.dataset.open)); el.innerHTML = shopsHtml(); el.querySelectorAll<HTMLDetailsElement>('details[data-open]').forEach((d) => { if (openNow.has(d.dataset.open)) d.open = true; }); } const sum = document.getElementById('osum'); if (sum) sum.innerHTML = summary(); };
@@ -217,15 +220,23 @@ export function renderOrder(): void {
     if (b.id === 'ocopy') return copy(text(), $('#omsg'), $<HTMLTextAreaElement>('#otext'), t('De bestellijst staat op je klembord.'));
     if (d.copyshop) return copy(shopText(groups()[+d.copyshop]), $('#omsg'), $<HTMLTextAreaElement>('#otext'), t('De lijst voor deze winkel staat op je klembord.'));
     if (d.quick) { const g = groups()[+d.quick]; return copy(quickOrder(g.shop, g.lines)!.text, $('#omsg'), $<HTMLTextAreaElement>('#otext'), t('De bestelnummers staan op je klembord. Plak ze bij Snel bestellen.')); }
+    if (b.id === 'oreset') {
+      undo = { order: [...store.order], have: { ...store.have }, kit: store.kit, shopMode: store.shopMode };
+      store.order = []; store.have = {}; store.kit = false; delete store.shopMode; store.orderTouched = true;
+      for (const k of Object.keys(f)) delete f[k as keyof OrderFilter];
+      save(); tab = 'lessen'; draw(); return;
+    }
+    if (b.id === 'oundo' && undo) { Object.assign(store, undo); if (!undo.shopMode) delete store.shopMode; undo = null; save(); tab = 'lijst'; draw(); return; }
     if (d.tab) { tab = d.tab as Tab; draw(); return; }
     if (b.id === 'ofilter') { drawer = !drawer; $('#odrawer').hidden = !drawer; b.setAttribute('aria-expanded', String(drawer)); return; }
     if (b.id === 'oclear') { for (const k of Object.keys(f)) delete f[k as keyof OrderFilter]; draw(); return; }
     if (d.mode) { store.shopMode = d.mode as ShopMode; delete f.shop; save(); draw(); return; }
-    if (d.kit) { store.order = chapterLessons(+d.kit).filter((l) => l.parts.length).map((l) => l.slug); save(); tab = 'lijst'; draw(); return; }
+    if (d.kit) { store.order = chapterLessons(+d.kit).filter((l) => l.parts.length).map((l) => l.slug); store.orderTouched = true; undo = null; save(); tab = 'lijst'; draw(); return; }
     if (d.pick) store.order = d.pick === 'all' ? all : [];
     else if (d.lesson) store.order = store.order.includes(d.lesson) ? store.order.filter((s) => s !== d.lesson) : [...store.order, d.lesson];
     else if (d.chapter) { const ls = chapterLessons(+d.chapter).filter((l) => l.parts.length).map((l) => l.slug), on = ls.every((s) => store.order.includes(s)); store.order = on ? store.order.filter((s) => !ls.includes(s)) : [...new Set([...store.order, ...ls])]; }
     else return;
+    store.orderTouched = true; undo = null;
     save(); draw();
   };
   view.oninput = (e) => { const el = e.target as HTMLInputElement; if (el.id === 'oq') { f.q = el.value; drawList(); } };
