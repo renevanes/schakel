@@ -8,6 +8,15 @@ const KEY = 'schakel.maatje';
 const OK_KEY = 'schakel.maatje.ok';
 export const buddyUrl = config.url.replace(/\/$/, '');
 
+let lastLesson: { hash: string; title: string; summary: string } | undefined;
+
+/** Vanuit Meer blijft de hulp over de laatst geopende les gaan, alleen tijdens dit bezoek. */
+export function rememberBuddyLesson(hash: string, view: HTMLElement, lessonTitle?: string): void {
+  if (!/^#(?:les-\d+(?:\?|$)|cursus-|theorie-|proefbord-|werktafel-)/.test(hash)) return;
+  const title = lessonTitle ?? view.querySelector('h1')?.textContent;
+  if (title) lastLesson = { hash, title, summary: buddyUrl ? pageSummary(view.innerText) : '' };
+}
+
 interface Saved { sessie: string; beurten: Turn[] }
 function load(): Saved {
   try {
@@ -29,15 +38,6 @@ export function mountBuddy(): void {
   let state = load();
   let busy = false;
   const save = () => { try { sessionStorage.setItem(KEY, JSON.stringify(state)); } catch { /* alleen voor dit bezoek */ } };
-
-  const open = document.createElement('button');
-  open.type = 'button';
-  open.className = 'buddy-open sam-open';
-  open.setAttribute('aria-expanded', 'false');
-  open.setAttribute('aria-controls', 'buddy');
-  open.innerHTML = samPortrait()+'<span></span>';
-  open.querySelector('span')!.textContent = 'Sam';
-  open.setAttribute('aria-label', t('Hulp van Sam'));
 
   const panel = document.createElement('section');
   panel.id = 'buddy';
@@ -62,9 +62,8 @@ export function mountBuddy(): void {
   send.textContent = t('Stuur');
   q('.buddy-note').textContent = buddyUrl ?
     t('Sam is een computer (AI) en kan zich vergissen. Kijk het na in de les.') :
-    t('De AI-chat is nog niet aangesloten. Deze tips komen uit Schakel en werken ook zonder internet.');
-  document.body.append(open, panel);
-  document.body.classList.add('has-buddy');
+    t('Deze tips werken ook zonder internet.');
+  document.body.append(panel);
 
   const el = (parent: HTMLElement, tag: string, cls: string, text = '') => {
     const node = document.createElement(tag);
@@ -95,11 +94,15 @@ export function mountBuddy(): void {
     log.replaceChildren();
     if (!buddyUrl) {
       form.hidden = true;
-      const tip=samTip(location.hash), box=el(log,'div','buddy-msg buddy-maatje sam-tip');
-      el(box,'h3','',t('Tip bij deze pagina'));
+      const context = lastLesson;
+      const tip=samTip(context?.hash ?? ''), box=el(log,'div','buddy-msg buddy-maatje sam-tip');
+      el(box,'h3','',context ? t('Tip bij {les}').replace('{les}', () => context.title) : t('Tip om te beginnen'));
       el(box,'p','',tip.text);
       const list=el(box,'ul','');
-      for(const [href,label] of tip.links) {
+      const links: readonly [string, string][] = context
+        ? [[context.hash, t('Terug naar je les')], ...tip.links.filter(([href]) => href !== context.hash)]
+        : tip.links;
+      for(const [href,label] of links) {
         const link=el(el(list,'li',''),'a','',label) as HTMLAnchorElement;
         link.href=href;
       }
@@ -158,7 +161,7 @@ export function mountBuddy(): void {
       const res = await fetch(buddyUrl + '/chat', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ taal: lang, sessie: state.sessie, pagina: (location.hash || '#start').slice(1), paginatekst: pageSummary(document.getElementById('view')?.innerText ?? ''), beurten: forServer(state.beurten) }),
+        body: JSON.stringify({ taal: lang, sessie: state.sessie, pagina: (lastLesson?.hash || location.hash || '#start').slice(1), paginatekst: lastLesson?.summary ?? '', beurten: forServer(state.beurten) }),
       });
       const data = await res.json().catch(() => ({})) as { id?: string; antwoord?: string; fout?: string };
       if (!res.ok || !data.antwoord) throw Error(data.fout ?? 'fout');
@@ -181,25 +184,23 @@ export function mountBuddy(): void {
     }
   }
 
-  let trigger: HTMLElement = open;
-  function toggle(to: boolean) {
+  let trigger: HTMLElement | null = null;
+  function toggle(to: boolean, returnFocus = true) {
     panel.hidden = !to;
-    open.hidden = to;
-    open.setAttribute('aria-expanded', String(to));
     if (to) {
       draw();
       const target = !buddyUrl ? q('h2') : form.hidden ? panel.querySelector<HTMLElement>('.buddy-log .btn') : input;
       target?.focus({preventScroll:true});
-    } else {
-      (trigger.isConnected && trigger.getClientRects().length ? trigger : open).focus({preventScroll:true});
+    } else if (returnFocus) {
+      const current = trigger?.isConnected ? trigger : document.querySelector<HTMLElement>('[data-lesson-help]');
+      current?.focus({preventScroll:true});
     }
   }
-  open.onclick = () => { trigger=open; toggle(true); };
   document.addEventListener('click',e=>{
-    const button=(e.target as Element).closest<HTMLElement>('[data-sam-help]');
+    const button=(e.target as Element).closest<HTMLElement>('[data-lesson-help]');
     if (button) { trigger=button; toggle(true); }
   });
-  window.addEventListener('hashchange',()=> { if(!buddyUrl && !panel.hidden) draw(); });
+  window.addEventListener('hashchange',()=> { if (!panel.hidden) toggle(false, false); });
   q('.buddy-close').onclick = () => toggle(false);
   q('.buddy-new').onclick = () => { state = { sessie: newSession(), beurten: [] }; save(); draw(); input.focus(); };
   panel.addEventListener('keydown', (e) => { if (e.key === 'Escape') toggle(false); });

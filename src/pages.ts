@@ -1,4 +1,3 @@
-import { samCallout } from './sam';
 import { conceptFigure, enableConceptZoom } from './concepts';
 import { BoardPlan } from './board-plan';
 import { scoped } from './profiles';
@@ -39,7 +38,7 @@ export function renderHome(): void {
   const next = nextLesson(), started = doneCount() > 0;
   const lamp = C.lessons.find(l => l.slug === 'de-seinlamp')!;
   view.innerHTML = '<section class="landing-hero"><div class="stack"><p class="landing-kicker">' + t('Schakel · Leerwerkplaats') + '</p><h1>' + t('Bouw je eigen computer, lampje voor lampje') + '</h1><p>' + t('Steek draadjes en onderdelen in een prikbord. Eerst maak je een lamp die reageert op jouw knop. Later laat je een zelfgebouwd bord rekenen, onthouden en opdrachten uitvoeren. Je bouwt zonder te solderen.') + '</p><div class="row"><a class="btn primary" href="#les-' + next.id + '">' + (started ? t('Ga verder: ') + next.title : t('Start de eerste les')) + '</a><a href="#projecten">' + t('Kies je bouwproject') + ' →</a></div></div>' +
-    homeRoute() + '</section>' + samCallout(t('Hoi, ik ben Sam'),t('Ik probeer de proeven met je mee. Begin bij één schakelaar en ontdek wat je er allemaal mee kunt bouwen.'),t('Hulp van Sam')) +
+    homeRoute() + '</section>' +
     '<section class="stack"><h2>' + t('Probeer de seinlamp') + '</h2><figure class="landing-bench"><div id="lamp-preview"></div><figcaption><b>' + lamp.title + '</b><button type="button" class="btn" id="lamp-switch" aria-pressed="false">' + t('Bedien de knop') + '</button><span id="lamp-result" aria-live="polite"></span></figcaption></figure></section>' +
     '<section class="card stack"><h2>' + t('Van een knop naar een computer') + '</h2><ol class="how">' +
     [[t('Geef een teken'),t('Met een knop stuur je een lamp. Zo geef je iets door met twee standen: aan en uit.')],[t('Laat het bord kiezen en rekenen'),t('Twee knoppen samen bepalen of een slot opent. Met meer van zulke schakelingen kun je getallen optellen.')],[t('Laat het bord iets onthouden'),t('Een computer bewaart een getal terwijl hij de volgende opdracht uitvoert. Met elke druk zie jij welke stap hij zet.')]].map(([h,p]) => '<li><b>'+h+'</b><span>'+p+'</span></li>').join('') + '</ol><p>'+t('Nieuw hier? Begin met Je spullen. Heb je al een project gebouwd? Open de werktafelproeven bij dat project en test je eigen bord.')+'</p></section>' +
@@ -65,7 +64,6 @@ export function renderLearn(selected?: number): void {
   const next = nextLesson(), done = doneCount(), all = C.lessons.length;
   view.innerHTML =
     '<section class="stack"><h1>' + t('Bouwen') + '</h1><p class="lead">' + t('Van je eerste lampje tot een computer. Elke les bouwt voort op de vorige.') + '</p>' +
-    samCallout(t('Een bouwtip van Sam'),t('Probeer een schakeling eerst op je scherm. Pak je prikbord erbij als je weet wat je wilt testen.'),t('Hulp van Sam')) +
     '<details class="card"><summary>' + t('Wat betekenen tijd en niveau?') + '</summary>' + badgeLegend() + '<p>' + t('De tijd is een schatting voor je eerste keer, inclusief uitleg en uitproberen. Bij een bouwles telt het bouwen op je prikbord mee.') + '</p><p>' + t('Instap: je kunt meteen beginnen. Een stap verder: je gebruikt iets uit een eerdere les. Uitdagend: je combineert meerdere schakelingen en controleert ze één voor één.') + '</p></details>' +
     '<div class="card stack"><p class="total"><span>' + done + t(' van ') + all + t(' lessen klaar') + '</span><a href="#voortgang">' + t('Mijn voortgang') + '</a></p><div class="bar"><i style="width:' + (done / all) * 100 + '%"></i></div>' +
     '<div class="row"><a class="btn primary" href="#les-' + next.id + '">' + (done ? t('Ga verder: ') : t('Begin: ')) + next.title + '</a></div></div></section>' +
@@ -260,6 +258,8 @@ export function renderMore(): void {
     item('#account', t('Mijn bouwprofiel'), t('Wissel van bouwer of open je account'), 'profiel') +
     item('#proefbord', t('Proefbord'), t('Bouw zelf een schakeling op je scherm, met opdrachten'), 'bouwen') +
     item('#voortgang', t('Mijn voortgang'), t('Wat je gedaan hebt, en meenemen naar een ander toestel'), 'voortgang') +
+    '<li><button type="button" class="help-tile" data-lesson-help aria-haspopup="dialog" aria-controls="buddy">' + uiIcon('begrippen') +
+    '<span><b>' + t('Leshulp') + '</b><small>' + t('Tips als je vastloopt bij een les') + '</small></span></button></li>' +
     item('#nieuw', t('Wat is er nieuw'), t('Versie ') + VERSION + t(' en alle eerdere wijzigingen'), 'nieuw') +
     item('#over', t('Over Schakel'), t('Voor wie het is, hoe lessen gecontroleerd worden en wat er met je gegevens gebeurt'), 'over') +
     item('#admin', t('Beheer'), t('Publicaties, lescontrole en chatanalyse'), 'beheer') +

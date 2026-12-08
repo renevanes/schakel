@@ -87,8 +87,3 @@ export function samTip(hash: string): { text: string; links: readonly [string,st
     links:basics,
   };
 }
-
-export function samCallout(title: string, text: string, action: string): string {
-  return '<aside class="sam-callout">'+samPortrait()+'<div><strong>'+title+'</strong><p>'+text+'</p>'+
-    '<button type="button" class="link sam-action" aria-haspopup="dialog" aria-controls="buddy" data-sam-help>'+action+'</button></div></aside>';
-}
