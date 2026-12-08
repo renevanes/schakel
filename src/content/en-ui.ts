@@ -1,5 +1,13 @@
 /** Engelse schermteksten. De sleutel is de Nederlandse brontekst uit de code; zie src/i18n.ts. */
 export const ui: Record<string, string> = {
+  "Lichtsensor": "Light sensor",
+  "Scherm leeg": "Blank display",
+  "Stuurstroom": "Control current",
+  "Stroom voor het lampje": "Current for the light",
+  "Bekijk het voorbeeld stap voor stap": "See the example step by step",
+  "Speel het voorbeeld af": "Play the example",
+  "Volgende voorbeeldstap": "Next example step",
+  "Stop het voorbeeld": "Stop the example",
   "Gebruik de gum om de rood gemarkeerde onderdelen weg te halen.": "Use the eraser to remove the parts marked in red.",
   "Bekijk ook de bouwles": "See the build lesson too",
   "Bekijk steeds één kaart. Ga met Verder naar de volgende of kies zelf een onderdeel.": "Read one card at a time. Choose Next to continue, or jump to any part.",

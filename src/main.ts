@@ -29,6 +29,8 @@ import { figure, thumb } from './art';
 import { renderBuildTest } from './bouwtest';
 import { realWorldCard } from './real-world';
 import { lessonScene, samStairAction, sceneKind } from './lesson-scenes';
+import { highlightMotion, motionSnapshot } from './learning-motion';
+import { sceneExamples } from './scene-examples';
 import { videos } from './content/videos';
 import { renderModule, renderTheory } from './theory';
 import { renderGame } from './games';
@@ -112,6 +114,28 @@ function renderLesson(id: number, returnTo?: string, work?: 'real' | 'digital'):
   const partNames = L.parts.length ? benchList(L) : "";
   const scene = sceneKind(L.slug);
   let sceneBoard = false;
+  const example = sceneExamples[L.slug];
+  let exampleIndex = -1, exampleTimer: ReturnType<typeof setTimeout> | undefined;
+  const reducedMotion = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const clearExample = () => {
+    clearTimeout(exampleTimer);
+    exampleTimer = undefined;
+    exampleIndex = -1;
+  };
+  const showExample = () => {
+    if (!example || !card.isConnected || phases[ph] !== 'probeer') { clearExample(); return; }
+    if (exampleIndex < 0) { st = {}; leds = L.logic({}, {}, {}); }
+    exampleIndex++;
+    setState(example[exampleIndex]);
+    if (exampleIndex + 1 >= example.length) clearExample();
+    render(card.querySelector('[data-scene-play]') === document.activeElement ? '[data-scene-play]' : undefined);
+    if (exampleIndex >= 0 && !reducedMotion()) exampleTimer = setTimeout(showExample, scene === 'night' ? 1850 : 920);
+  };
+  const exampleControls = () => example ? '<div class="scene-play-row"><button type="button" class="btn" data-scene-play>' +
+    (exampleIndex < 0 ? (reducedMotion() ? t('Bekijk het voorbeeld stap voor stap') : t('Speel het voorbeeld af')) :
+      reducedMotion() ? t('Volgende voorbeeldstap') : t('Stop het voorbeeld')) + '</button>' +
+    (exampleIndex >= 0 ? '<span role="status" class="note">'+t('Stap ')+(exampleIndex+1)+t(' van ')+example.length+'</span>' : '') + '</div>' : '';
+
   const sceneText = scene === 'stairs' ? t('Zet de lamp beneden aan. Laat Sam naar boven lopen en kijk wat er gebeurt als hij daar de schakelaar omzet.') : L.tryText;
   const scenePanel = (out: Leds) => lessonScene(L,st,out,sam.floor,sam.walk,true,sam.gesture,sam.arrived);
   const sceneControls = (out: Leds) => scene === 'stairs' ?
@@ -165,7 +189,7 @@ function renderLesson(id: number, returnTo?: string, work?: 'real' | 'digital'):
             '</p>' + (L.play === 'computer' && real ? '<a class="btn" href="#les-' + real.id + '?werk=real">' + real.title + '</a>' : '') + nav(t('Verder'));
         }
         return '<h2>' + t('Probeer het eerst') + '</h2>' + (scene ?
-          sceneControls(out) + '<p>' + rich(sceneText) + '</p><button class="link scene-board-link" type="button" aria-expanded="' + sceneBoard +
+          sceneControls(out) + exampleControls() + '<p>' + rich(sceneText) + '</p><button class="link scene-board-link" type="button" aria-expanded="' + sceneBoard +
           '" aria-controls="stage" data-scene-board>' + (sceneBoard ? t('Verberg het prikbord') : t('Bekijk ook het prikbord')) + '</button>' :
           '<p>' + rich(L.tryText) + '</p>' + (L.play === 'bits' ? '<div class="card stack" id="bits"></div>' : L.play === 'board' ? '<div class="card stack" id="board"></div>' : L.play === 'computer' ? '<div class="card stack" id="computer"></div>' : '<div class="card stack">' + controls(L, st, out) + '</div>')) + nav(t('Verder'));
       case 'voorspel': {
@@ -235,7 +259,9 @@ function renderLesson(id: number, returnTo?: string, work?: 'real' | 'digital'):
     modesRoot.querySelectorAll<HTMLButtonElement>('[data-work]').forEach(button => button.setAttribute('aria-pressed', String((button.dataset.work === 'digital') === digital)));
     const detached = pbHost && card.contains(pbHost);
     if (detached) pbHost!.remove();
+    const before = motionSnapshot(card);
     card.innerHTML = kindTag(PHASE_KIND[phase]) + linkTerms(body(phase, out));
+    highlightMotion(card, before);
     if (phase === 'bouw' && !digital) {
       card.querySelectorAll<HTMLInputElement>('.todo input').forEach((input, n) => {
         input.checked = !!checks.get(step)?.has(n);
@@ -273,7 +299,7 @@ function renderLesson(id: number, returnTo?: string, work?: 'real' | 'digital'):
         if (L.play === 'computer') computerSim(current);
       }
     }
-    if (focusIn) card.querySelector<HTMLElement>('[data-in="' + focusIn + '"]')?.focus({ preventScroll:true });
+    if (focusIn) card.querySelector<HTMLElement>(focusIn === '[data-scene-play]' ? focusIn : '[data-in="' + focusIn + '"]')?.focus({ preventScroll:true });
     if (!built) return;
     const el = $('#stage');
     /* Bij de voorspelvraag staat het plaatje van de vraag bovenaan, zonder bord ertussen: eerst denken, dan kijken. */
@@ -282,7 +308,7 @@ function renderLesson(id: number, returnTo?: string, work?: 'real' | 'digital'):
     lastMode = phase;
   }
   let lastMode: Phase | null = null;
-  const go = (d: number) => { sam.cancel(); window.speechSynthesis?.cancel(); ph = Math.max(0, Math.min(phases.length - 1, ph + d)); helpAt = -1; helpFix = false; render(); window.scrollTo(0, 0); };
+  const go = (d: number) => { clearExample(); sam.cancel(); window.speechSynthesis?.cancel(); ph = Math.max(0, Math.min(phases.length - 1, ph + d)); helpAt = -1; helpFix = false; render(); window.scrollTo(0, 0); };
 
   view.onclick = (e) => {
     const b = (e.target as HTMLElement).closest<HTMLElement>('button');
@@ -293,6 +319,10 @@ function renderLesson(id: number, returnTo?: string, work?: 'real' | 'digital'):
     if ('speak' in d) { b.setAttribute('aria-pressed', String(readAloud(card, lang))); return; }
     if (d.go) go(+d.go);
     else if (d.view && stage) { if (d.view === 'top') stage.viewTop(); else stage.viewAll(); }
+    else if ('scenePlay' in d) {
+      if (exampleIndex >= 0 && !reducedMotion()) { clearExample(); render('[data-scene-play]'); }
+      else showExample();
+    }
     else if ('sceneWalk' in d) {
       sam.start();
     }
@@ -301,12 +331,13 @@ function renderLesson(id: number, returnTo?: string, work?: 'real' | 'digital'):
       card.querySelector<HTMLButtonElement>('[data-scene-board]')?.focus({ preventScroll:true });
     }
     else if (d.in && L.inputs.find((i) => i.id === d.in)?.tap) {
+      clearExample();
       const k = d.in;
       if (st[k]) return;
       setState({ ...st, [k]: true }); render(k);
       tapTimer = window.setTimeout(() => { setState({ ...st, [k]: false }); render(k); }, 300);
     }
-    else if (d.in) { setState({ ...st, [d.in]: !st[d.in] }); render(d.in); }
+    else if (d.in) { clearExample(); setState({ ...st, [d.in]: !st[d.in] }); render(d.in); }
     else if (d.opt) { predicted = +d.opt; const set = L.predict.set; for (const x of set ? (Array.isArray(set) ? set : [set]) : []) setState({ ...x }); render(); }
     else if (d.step) { const n = step + +d.step; if (n < 0) go(-1); else if (n > last) go(1); else { step = n; render(); card.querySelector<HTMLElement>('.count')?.scrollIntoView({block:'nearest'}); card.querySelector<HTMLButtonElement>('[data-step="1"]')?.focus({preventScroll:true}); } }
     else if (d.test === 'yes') { buildReward=earn('build',L.slug); go(1); }
@@ -326,9 +357,14 @@ function renderLesson(id: number, returnTo?: string, work?: 'real' | 'digital'):
     const out: Leds = phases[ph] !== 'bouw' || step === last ? leds : {};
     const lit = Object.keys(out).filter((k) => out[k] && !hidden(k)).sort().join(','), say = [...card.querySelectorAll<HTMLElement>('.say')].find((x) => !x.closest('#pb-ed')), text = L.say(st, out);
     if (say && say.dataset.text !== text) { say.dataset.text = text; say.innerHTML = text; }
-    if ((scene === 'bike' || scene === 'score') && (phases[ph] === 'probeer' || phases[ph] === 'test')) {
+    if ((scene === 'bike' || scene === 'score' || scene === 'multiply') && (phases[ph] === 'probeer' || phases[ph] === 'test')) {
       const current = card.querySelector<HTMLElement>('[data-lesson-scene]');
-      if (current) current.outerHTML = scenePanel(out);
+      if (current) {
+        const before = motionSnapshot(current);
+        current.outerHTML = scenePanel(out);
+        const after = card.querySelector('[data-lesson-scene]');
+        if (after) highlightMotion(after, before);
+      }
     }
     if (lit === shown) return;
     shown = lit;
@@ -372,7 +408,10 @@ function bitsGame(el: HTMLElement): void {
   const draw = () => {
     const val = w.reduce((s, v, i) => s + (on[i] ? v : 0), 0), terms = w.filter((_, i) => on[i]);
     el.querySelectorAll('[data-bit]').forEach((b, i) => b.setAttribute('aria-pressed', String(!!on[i])));
-    $('#bnum', el).textContent = String(val);
+    const number = $('#bnum', el);
+    const changed = number.textContent !== String(val);
+    number.textContent = String(val);
+    if (changed && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) number.animate([{opacity:.55},{opacity:1}], {duration:280,easing:'ease-out'});
     $('#bsum', el).textContent = t('In lampjes: ') + on.join('') + (terms.length ? ' = ' + terms.join(' + ') : '');
     if (val === target) { $('#bgoal', el).textContent = t('Goed! ') + target + t(' gemaakt. Tik op een lampje voor een nieuwe opdracht.'); target = 1 + ((target * 7 + 3) % 31); }
     else $('#bgoal', el).textContent = t('Opdracht: maak het getal ') + target + '.';
