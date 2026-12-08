@@ -1,0 +1,366 @@
+{
+  "//": "Alle winkels, onderdelen en prijzen van Schakel. Prijzen in euro inclusief btw, zonder verzendkosten. Het eerste aanbod is de winkel die Schakel aanraadt. Zie src/content/catalogus.ts.",
+  "winkels": {
+    "TinyTronics": {
+      "site": "https://www.tinytronics.nl",
+      "soort": "hobby",
+      "blokkeertBots": true
+    },
+    "Kiwi Electronics": {
+      "site": "https://www.kiwi-electronics.com",
+      "soort": "hobby",
+      "paginaZonderBtw": true
+    },
+    "Bits & Parts": {
+      "site": "https://www.bitsandparts.nl",
+      "soort": "hobby"
+    },
+    "Opencircuit": {
+      "site": "https://opencircuit.nl",
+      "soort": "hobby"
+    },
+    "RS": {
+      "site": "https://benl.rs-online.com",
+      "soort": "groothandel",
+      "blokkeertBots": true
+    },
+    "DigiKey": {
+      "site": "https://www.digikey.nl",
+      "soort": "groothandel",
+      "koppeling": "digikey",
+      "blokkeertBots": true
+    },
+    "TME": {
+      "site": "https://www.tme.eu/nl",
+      "soort": "groothandel",
+      "koppeling": "tme",
+      "blokkeertBots": true
+    }
+  },
+  "onderdelen": {
+    "cer": {
+      "naam": "Keramische condensator",
+      "aanbod": [
+        {
+          "winkel": "TinyTronics",
+          "url": "https://www.tinytronics.nl/nl/componenten/condensatoren/keramische-condensator-100nf-50v",
+          "prijs": 0.1,
+          "nagekeken": "2026-12-06"
+        }
+      ]
+    },
+    "c14": {
+      "naam": "Schakelblok 74HC14",
+      "typenummer": "74HC14N",
+      "aanbod": [
+        {
+          "winkel": "TinyTronics",
+          "url": "https://www.tinytronics.nl/nl/componenten/ic%27s-en-microcontrollerchips/ic%27s/74hc14n-schmitt-trigger-inverter-6-kanalen-14-pin-dip",
+          "prijs": 0.5,
+          "nagekeken": "2026-12-06"
+        }
+      ]
+    },
+    "c4017": {
+      "naam": "Stappenteller 74HC4017",
+      "merk": "Texas Instruments",
+      "typenummer": "CD74HC4017E",
+      "aanbod": [
+        {
+          "winkel": "DigiKey",
+          "url": "https://www.digikey.nl/nl/products/detail/texas-instruments/CD74HC4017E/480317",
+          "prijs": 1.31,
+          "bestelnummer": "296-25989-5-ND",
+          "nagekeken": "2026-12-06"
+        }
+      ]
+    },
+    "bb": {
+      "naam": "Prikbord (breadboard)",
+      "aanbod": [
+        {
+          "winkel": "TinyTronics",
+          "url": "https://www.tinytronics.nl/shop/en/prototyping/breadboards/breadboard-830-points",
+          "prijs": 3,
+          "nagekeken": "2026-12-06"
+        },
+        {
+          "winkel": "Opencircuit",
+          "url": "https://opencircuit.nl/product/breadboard-830-punten-wit",
+          "prijs": 4.85,
+          "nagekeken": "2026-12-06"
+        }
+      ]
+    },
+    "led": {
+      "naam": "Lampjes (LED-set)",
+      "aanbod": [
+        {
+          "winkel": "TinyTronics",
+          "url": "https://www.tinytronics.nl/nl/componenten/led%27s/led%27s/led-set-5mm-groen-rood-geel-blauw-wit-50-stuks-helder",
+          "prijs": 3,
+          "nagekeken": "2026-12-06"
+        }
+      ]
+    },
+    "res": {
+      "naam": "Stroomremmen (weerstandenset)",
+      "aanbod": [
+        {
+          "winkel": "TinyTronics",
+          "url": "https://www.tinytronics.nl/nl/componenten/weerstanden/weerstanden/10%CF%89-1m%CF%89-weerstanden-set",
+          "prijs": 5.5,
+          "nagekeken": "2026-12-06"
+        }
+      ]
+    },
+    "wire": {
+      "naam": "Draadjes",
+      "aanbod": [
+        {
+          "winkel": "TinyTronics",
+          "url": "https://www.tinytronics.nl/nl/kabels-en-connectoren/kabels-en-adapters/prototyping-draden/dupont-compatible-en-jumper/breadboard-draden-65-stuks-verschillende-maten",
+          "prijs": 3,
+          "nagekeken": "2026-12-06"
+        }
+      ]
+    },
+    "pwr": {
+      "naam": "Voeding van 5 volt",
+      "aanbod": [
+        {
+          "winkel": "Bits & Parts",
+          "url": "https://bitsandparts.nl/Elektronica-componenten-starterkit-groot-E23-p1920156",
+          "prijs": null,
+          "nagekeken": "2026-12-06"
+        }
+      ]
+    },
+    "btn": {
+      "naam": "Drukknoppen",
+      "aanbod": [
+        {
+          "winkel": "Kiwi Electronics",
+          "url": "https://www.kiwi-electronics.com/nl/drukknop-6mm-20-stuks-404",
+          "prijs": 2.41,
+          "verpakking": 20,
+          "nagekeken": "2026-12-06"
+        }
+      ]
+    },
+    "npn": {
+      "naam": "Stroomdeurtje (transistor BC547)",
+      "typenummer": "BC547",
+      "aanbod": [
+        {
+          "winkel": "TinyTronics",
+          "url": "https://www.tinytronics.nl/nl/schakelaars/transistoren-en-mosfets/transistoren/npn-transistor-bc547",
+          "prijs": 0.15,
+          "nagekeken": "2026-12-06"
+        }
+      ]
+    },
+    "ldr": {
+      "naam": "Lichtsensor (LDR GL5528)",
+      "typenummer": "GL5528",
+      "aanbod": [
+        {
+          "winkel": "TinyTronics",
+          "url": "https://www.tinytronics.nl/nl/sensoren/optisch/licht-en-kleur/gl5528-ldr-lichtgevoelige-weerstand",
+          "prijs": 0.3,
+          "nagekeken": "2026-12-06"
+        }
+      ]
+    },
+    "c00": {
+      "naam": "Blokje 74HC00",
+      "typenummer": "74HC00N",
+      "aanbod": [
+        {
+          "winkel": "TinyTronics",
+          "url": "https://www.tinytronics.nl/nl/componenten/ic%27s-en-microcontrollerchips/ic%27s/74hc00n-2-input-nand-poort-4-kanalen-14-pin-dip",
+          "prijs": 0.6,
+          "nagekeken": "2026-12-06"
+        }
+      ]
+    },
+    "c555": {
+      "naam": "Blokje NE555",
+      "merk": "Texas Instruments",
+      "typenummer": "NE555P",
+      "aanbod": [
+        {
+          "winkel": "TinyTronics",
+          "url": "https://www.tinytronics.nl/nl/componenten/ic%27s-en-microcontrollerchips/ic%27s/ne555p",
+          "prijs": 0.5,
+          "nagekeken": "2026-12-06"
+        },
+        {
+          "winkel": "Opencircuit",
+          "url": "https://opencircuit.nl/product/ne555p-precision-timer-dip8",
+          "prijs": 1.1,
+          "nagekeken": "2026-12-06"
+        }
+      ]
+    },
+    "cap": {
+      "naam": "Emmertjes (condensator 100 µF)",
+      "aanbod": [
+        {
+          "winkel": "TinyTronics",
+          "url": "https://www.tinytronics.nl/nl/componenten/condensatoren/aishi-elektrolytische-condensator-100uf-25v-10-stuks",
+          "prijs": 1,
+          "nagekeken": "2026-12-06"
+        }
+      ]
+    },
+    "c74": {
+      "naam": "Blokje 74HC74",
+      "merk": "Texas Instruments",
+      "typenummer": "SN74HC74N",
+      "aanbod": [
+        {
+          "winkel": "TinyTronics",
+          "url": "https://www.tinytronics.nl/nl/componenten/ic%27s-en-microcontrollerchips/ic%27s/sn74hc74n-dual-d-type-flip-flop-met-set-en-reset-14-pin-dip",
+          "prijs": 0.8,
+          "nagekeken": "2026-12-06"
+        }
+      ]
+    },
+    "c08": {
+      "naam": "Blokje 74HC08",
+      "typenummer": "74HC08N",
+      "aanbod": [
+        {
+          "winkel": "TinyTronics",
+          "url": "https://www.tinytronics.nl/nl/componenten/ic%27s-en-microcontrollerchips/ic%27s/74hc08-2-input-and-poort-4-kanalen-14-pin-dip",
+          "prijs": 0.6,
+          "nagekeken": "2026-12-06"
+        }
+      ]
+    },
+    "c86": {
+      "naam": "Blokje 74HC86",
+      "typenummer": "74HC86",
+      "aanbod": [
+        {
+          "winkel": "RS",
+          "url": "https://benl.rs-online.com/web/p/logic-gates/0442993",
+          "prijs": 1.23,
+          "nagekeken": "2026-12-06"
+        }
+      ]
+    },
+    "c161": {
+      "naam": "Blokje 74HC161",
+      "merk": "Texas Instruments",
+      "typenummer": "SN74HC161N",
+      "aanbod": [
+        {
+          "winkel": "TinyTronics",
+          "url": "https://www.tinytronics.nl/nl/componenten/ic%27s-en-microcontrollerchips/ic%27s/sn74hc161n-4-bit-synchrone-binaire-counter-16-pin-dip",
+          "prijs": 0.8,
+          "nagekeken": "2026-12-06"
+        }
+      ]
+    },
+    "c4511": {
+      "naam": "Blokje 74HC4511",
+      "merk": "Texas Instruments",
+      "typenummer": "CD74HC4511E",
+      "aanbod": [
+        {
+          "winkel": "DigiKey",
+          "url": "https://www.digikey.nl/en/products/detail/texas-instruments/CD74HC4511E/555825",
+          "prijs": 1.4,
+          "bestelnummer": "296-14537-5-ND",
+          "nagekeken": "2026-12-06"
+        }
+      ]
+    },
+    "seg": {
+      "naam": "Cijferschermpjes (7-segment)",
+      "aanbod": [
+        {
+          "winkel": "Bits & Parts",
+          "url": "https://www.bitsandparts.nl/Cijferdisplay-LED-7-segments-1-4cm-blauw-enkel-common-cathode-p119058",
+          "prijs": 0.95,
+          "nagekeken": "2026-12-06"
+        }
+      ]
+    },
+    "c283": {
+      "naam": "Blokje 74HC283",
+      "merk": "Texas Instruments",
+      "typenummer": "SN74HC283N",
+      "aanbod": [
+        {
+          "winkel": "TinyTronics",
+          "url": "https://www.tinytronics.nl/nl/componenten/ic%27s-en-microcontrollerchips/ic%27s/sn74hc283n-4-bit-binaire-full-adder-16-pin-dip",
+          "prijs": 0.9,
+          "nagekeken": "2026-12-06"
+        }
+      ]
+    },
+    "c193": {
+      "naam": "Blokje 74HC193",
+      "merk": "Texas Instruments",
+      "typenummer": "SN74HC193N",
+      "aanbod": [
+        {
+          "winkel": "TME",
+          "url": "https://www.tme.eu/nl/details/sn74hc193n/tellers-delers/texas-instruments/",
+          "prijs": 0.86,
+          "bestelnummer": "SN74HC193N",
+          "nagekeken": "2026-12-06"
+        }
+      ]
+    },
+    "c192": {
+      "naam": "Blokje 74HC192",
+      "merk": "Texas Instruments",
+      "typenummer": "CD74HC192E",
+      "aanbod": [
+        {
+          "winkel": "TME",
+          "url": "https://www.tme.eu/nl/details/cd74hc192e/tellers-delers/texas-instruments/",
+          "prijs": 1.14,
+          "bestelnummer": "CD74HC192E",
+          "nagekeken": "2026-12-06"
+        }
+      ]
+    },
+    "c32": {
+      "naam": "Blokje 74HC32",
+      "merk": "Texas Instruments",
+      "typenummer": "SN74HC32N",
+      "aanbod": [
+        {
+          "winkel": "TinyTronics",
+          "url": "https://www.tinytronics.nl/nl/componenten/ic%27s-en-microcontrollerchips/ic%27s/sn74hc32n-2-input-or-poort-4-kanalen-14-pin-dip",
+          "prijs": 1,
+          "nagekeken": "2026-12-06"
+        },
+        {
+          "winkel": "TME",
+          "url": "https://www.tme.eu/nl/details/sn74hc32n/poorten-inverters/texas-instruments/",
+          "prijs": 0.73,
+          "bestelnummer": "SN74HC32N",
+          "nagekeken": "2026-12-06"
+        }
+      ]
+    },
+    "dupont": {
+      "naam": "Lange draadjes (20 cm)",
+      "aanbod": [
+        {
+          "winkel": "TinyTronics",
+          "url": "https://www.tinytronics.nl/nl/kabels-en-connectoren/kabels-en-adapters/prototyping-draden/dupont-compatible-en-jumper/dupont-jumper-draad-male-male-20cm-10-draden",
+          "prijs": 0.75,
+          "verpakking": 10,
+          "nagekeken": "2026-12-06"
+        }
+      ]
+    }
+  }
+}

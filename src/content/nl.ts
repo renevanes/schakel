@@ -11,37 +11,38 @@ import { uitleg } from './nl-uitleg';
 import { workshop } from "./workshop";
 import { calculator } from './rekenmachine';
 import type { Content, Lesson, PartInfo, Step, Term } from './types';
+import { withShops, checkedSince } from './catalogus';
 
-const TT = 'https://www.tinytronics.nl/';
 const bit = (v: boolean | undefined) => (v ? 1 : 0);
 
-const parts: Record<string, PartInfo> = {
-  cer: {"name": "Keramische condensator", "what": "Een plat schijfje met twee pootjes. Vangt korte stroompieken op of vertraagt samen met een weerstand een signaal.", "spec": "100 nF · 104 · ≥ 10 V", "price": 0.1, "shop": "TinyTronics", "url": "https://www.tinytronics.nl/nl/componenten/condensatoren/keramische-condensator-100nf-50v", "note": "Op 6 december 2026 niet op voorraad. Reken op een paar weken levertijd."},
-  c14: {"name": "Schakelblok 74HC14", "what": "Maakt een nette tik van een langzaam veranderend signaal.", "spec": "74HC14 · DIP-14", "price": 0.5, "shop": "TinyTronics", "url": "https://www.tinytronics.nl/nl/componenten/ic%27s-en-microcontrollerchips/ic%27s/74hc14n-schmitt-trigger-inverter-6-kanalen-14-pin-dip"},
-  c4017: {"sku": "296-25989-5-ND", "name": "Stappenteller 74HC4017", "what": "Kiest met elke tik de volgende uitgang. De programmadraad op die uitgang bepaalt wat er gebeurt.", "spec": "74HC4017 · DIP-16", "price": 1.31, "shop": "DigiKey", "url": "https://www.digikey.nl/nl/products/detail/texas-instruments/CD74HC4017E/480317"},
-  bb: { offers: [{ shop: 'Opencircuit', url: 'https://opencircuit.nl/product/breadboard-830-punten-wit', price: 4.85 }], name: 'Prikbord (breadboard)', what: 'De plaat met gaatjes waarop je alles bouwt, zonder solderen. De meeste lessen gebruiken de eerste 30 rijen. Voor je eerste programma gebruik je een bord met minstens 60 rijen.', spec: '830 gaatjes', price: 3.0, shop: 'TinyTronics', url: TT + 'shop/en/prototyping/breadboards/breadboard-830-points' },
-  led: { name: 'Lampjes (LED-set)', what: 'Kleine lampjes in vijf kleuren. Je hebt er een paar nodig; de set is goedkoper dan los.', spec: '5 mm, 50 stuks', price: 3.0, shop: 'TinyTronics', url: TT + 'nl/componenten/led%27s/led%27s/led-set-5mm-groen-rood-geel-blauw-wit-50-stuks-helder' },
-  res: { name: 'Stroomremmen (weerstandenset)', what: 'Remmen de stroom af. In de set zitten alle waarden die je nodig hebt: 220 Ω, 1 kΩ, 10 kΩ, 100 kΩ en 1 MΩ.', spec: '10 Ω tot 1 MΩ', price: 5.5, shop: 'TinyTronics', url: TT + 'nl/componenten/weerstanden/weerstanden/10%CF%89-1m%CF%89-weerstanden-set' },
-  wire: { name: 'Draadjes', what: 'Draadjes met stevige uiteinden om gaatjes met elkaar te verbinden.', spec: '65 stuks, verschillende lengtes', price: 3.0, shop: 'TinyTronics', url: 'https://www.tinytronics.nl/nl/kabels-en-connectoren/kabels-en-adapters/prototyping-draden/dupont-compatible-en-jumper/breadboard-draden-65-stuks-verschillende-maten' },
-  pwr: { name: 'Voeding van 5 volt', what: 'Een startpakket met een voedingsmodule voor USB, een prikbord en draadjes. Drie AA-batterijen in een houder werken ook.', spec: 'Starterkit E23', price: null, shop: 'Bits & Parts', url: 'https://bitsandparts.nl/Elektronica-componenten-starterkit-groot-E23-p1920156', note: 'De prijs staat op de productpagina.' },
-  btn: { name: 'Drukknoppen', what: 'Maken contact zolang je drukt. Ze passen over de middengleuf van het prikbord.', spec: '6 × 6 mm, 4 pootjes', price: 2.41, shop: 'Kiwi Electronics', url: 'https://www.kiwi-electronics.com/nl/drukknop-6mm-20-stuks-404', pack: 20, note: 'Verpakking met 20 drukknoppen.' },
-  npn: { name: 'Stroomdeurtje (transistor BC547)', what: 'Een schakelaar die je met een klein stroompje bedient. De bouwsteen van elke chip.', spec: 'NPN, TO-92', price: 0.15, shop: 'TinyTronics', url: TT + 'nl/schakelaars/transistoren-en-mosfets/transistoren/npn-transistor-bc547' },
-  ldr: { name: 'Lichtsensor (LDR GL5528)', what: 'Een stroomrem die verandert met het licht. In het donker houdt hij de stroom tegen.', spec: 'GL5528', price: 0.3, shop: 'TinyTronics', url: TT + 'nl/sensoren/optisch/licht-en-kleur/gl5528-ldr-lichtgevoelige-weerstand' },
-  c00: { name: 'Blokje 74HC00', what: 'Vier poortwachters die ja zeggen, behalve als beide ingangen ja zeggen (NAND). Twee ervan vormen samen een geheugen.', spec: '14 pootjes, DIP', price: 0.6, shop: 'TinyTronics', url: TT + 'nl/componenten/ic%27s-en-microcontrollerchips/ic%27s/74hc00n-2-input-nand-poort-4-kanalen-14-pin-dip' },
-  c555: { offers: [{ shop: 'Opencircuit', url: 'https://opencircuit.nl/product/ne555p-precision-timer-dip8', price: 1.1 }], name: 'Blokje NE555', what: 'De tikker. Laat samen met een emmertje en twee stroomremmen een lampje knipperen.', spec: '8 pootjes, DIP', price: 0.5, shop: 'TinyTronics', url: TT + 'nl/componenten/ic%27s-en-microcontrollerchips/ic%27s/ne555p' },
-  cap: { name: 'Emmertjes (condensator 100 µF)', what: 'Slaat een beetje stroom op en geeft die weer af. Let op: de lange poot is plus.', spec: '100 µF, 25 V, 10 stuks', price: 1.0, shop: 'TinyTronics', url: TT + 'nl/componenten/condensatoren/aishi-elektrolytische-condensator-100uf-25v-10-stuks' },
-  c74: { name: 'Blokje 74HC74', what: 'Twee geheugenvakjes die elk één bit bewaren.', spec: '14 pootjes, DIP', price: 0.8, shop: 'TinyTronics', url: TT + 'nl/componenten/ic%27s-en-microcontrollerchips/ic%27s/sn74hc74n-dual-d-type-flip-flop-met-set-en-reset-14-pin-dip' },
-  c08: { name: 'Blokje 74HC08', what: 'Vier poortwachters die pas ja zeggen als beide ingangen ja zeggen (AND).', spec: '14 pootjes, DIP', price: 0.6, shop: 'TinyTronics', url: TT + 'nl/componenten/ic%27s-en-microcontrollerchips/ic%27s/74hc08-2-input-and-poort-4-kanalen-14-pin-dip' },
-  c86: { name: 'Blokje 74HC86', what: 'Vier poortwachters die ja zeggen als de ingangen verschillen (XOR).', spec: '14 pootjes, DIP', price: 1.23, shop: 'RS', url: 'https://benl.rs-online.com/web/p/logic-gates/0442993' },
-  c161: { name: 'Blokje 74HC161', what: 'Een teller die bij elke tik één verder telt, van 0 tot en met 15.', spec: '16 pootjes, DIP', price: 0.8, shop: 'TinyTronics', url: TT + 'nl/componenten/ic%27s-en-microcontrollerchips/ic%27s/sn74hc161n-4-bit-synchrone-binaire-counter-16-pin-dip' },
-  c4511: { sku: '296-14537-5-ND', name: 'Blokje 74HC4511', what: 'Zet een getal om in de streepjes van een cijfer.', spec: '16 pootjes, DIP', price: 1.4, shop: 'DigiKey', url: 'https://www.digikey.nl/en/products/detail/texas-instruments/CD74HC4511E/555825', note: 'DigiKey rekent onder de 75 euro verzendkosten. De CD4511 werkt ook en past op dezelfde plek.' },
-  seg: { name: 'Cijferschermpjes (7-segment)', what: 'Zeven lampjes in de vorm van een 8, met één gezamenlijke min (common cathode).', spec: '0,56 inch (14 mm), per stuk', price: 0.95, shop: 'Bits & Parts', url: 'https://www.bitsandparts.nl/Cijferdisplay-LED-7-segments-1-4cm-blauw-enkel-common-cathode-p119058', note: 'Kies een schermpje met common cathode. Andere kleuren werken ook.' },
-  c283: { name: 'Blokje 74HC283', what: 'Telt twee getallen van vier lampjes bij elkaar op. Het hart van je rekenmachine.', spec: '16 pootjes, DIP', price: 0.9, shop: 'TinyTronics', url: TT + 'nl/componenten/ic%27s-en-microcontrollerchips/ic%27s/sn74hc283n-4-bit-binaire-full-adder-16-pin-dip' },
-  c193: { sku: 'SN74HC193N', name: 'Blokje 74HC193', what: 'Een teller die omhoog en omlaag telt, van 0 tot en met 15. Je kunt er ook in één keer een getal in zetten.', spec: '16 pootjes, DIP', price: 0.86, shop: 'TME', url: 'https://www.tme.eu/nl/details/sn74hc193n/tellers-delers/texas-instruments/', note: 'TME rekent verzendkosten. Bestel de 74HC192 en de 74HC193 daarom samen.' },
-  c192: { sku: 'CD74HC192E', name: 'Blokje 74HC192', what: 'Een teller die omhoog en omlaag telt, van 0 tot en met 9: precies één cijfer van een gewoon getal.', spec: '16 pootjes, DIP', price: 1.14, shop: 'TME', url: 'https://www.tme.eu/nl/details/cd74hc192e/tellers-delers/texas-instruments/', note: 'TME rekent verzendkosten. Bestel de 74HC192 en de 74HC193 daarom samen.' },
-  c32: { offers: [{ shop: 'TME', url: 'https://www.tme.eu/nl/details/sn74hc32n/poorten-inverters/texas-instruments/', price: 0.73, sku: 'SN74HC32N' }], name: 'Blokje 74HC32', what: 'Vier poortwachters die ja zeggen als minstens één ingang ja zegt (OR).', spec: '14 pootjes, DIP', price: 1.0, shop: 'TinyTronics', url: TT + 'nl/componenten/ic%27s-en-microcontrollerchips/ic%27s/sn74hc32n-2-input-or-poort-4-kanalen-14-pin-dip', note: 'Op 6 december 2026 had geen van beide winkels hem op voorraad. Reken op een paar weken levertijd.' },
-  dupont: { name: 'Lange draadjes (20 cm)', what: 'Soepele draadjes met een pinnetje aan beide kanten. Daarmee verbind je prikborden die naast elkaar liggen.', spec: '20 cm, 10 stuks', price: 0.75, shop: 'TinyTronics', url: TT + 'nl/kabels-en-connectoren/kabels-en-adapters/prototyping-draden/dupont-compatible-en-jumper/dupont-jumper-draad-male-male-20cm-10-draden', pack: 10, note: 'Verpakking met 10 draadjes.' },
-};
+/** De teksten van de onderdelen. Naam, winkels, prijzen, merk en typenummer staan in catalogus.json. */
+const parts: Record<string, PartInfo> = withShops({
+  cer: { what: 'Een plat schijfje met twee pootjes. Vangt korte stroompieken op of vertraagt samen met een weerstand een signaal.', spec: '100 nF · 104 · ≥ 10 V', note: 'Op 6 december 2026 niet op voorraad. Reken op een paar weken levertijd.' },
+  c14: { what: 'Maakt een nette tik van een langzaam veranderend signaal.', spec: '74HC14 · DIP-14' },
+  c4017: { what: 'Kiest met elke tik de volgende uitgang. De programmadraad op die uitgang bepaalt wat er gebeurt.', spec: '74HC4017 · DIP-16' },
+  bb: { what: 'De plaat met gaatjes waarop je alles bouwt, zonder solderen. De meeste lessen gebruiken de eerste 30 rijen. Voor je eerste programma gebruik je een bord met minstens 60 rijen.', spec: '830 gaatjes' },
+  led: { what: 'Kleine lampjes in vijf kleuren. Je hebt er een paar nodig; de set is goedkoper dan los.', spec: '5 mm, 50 stuks' },
+  res: { what: 'Remmen de stroom af. In de set zitten alle waarden die je nodig hebt: 220 Ω, 1 kΩ, 10 kΩ, 100 kΩ en 1 MΩ.', spec: '10 Ω tot 1 MΩ' },
+  wire: { what: 'Draadjes met stevige uiteinden om gaatjes met elkaar te verbinden.', spec: '65 stuks, verschillende lengtes' },
+  pwr: { what: 'Een startpakket met een voedingsmodule voor USB, een prikbord en draadjes. Drie AA-batterijen in een houder werken ook.', spec: 'Starterkit E23', note: 'De prijs staat op de productpagina.' },
+  btn: { what: 'Maken contact zolang je drukt. Ze passen over de middengleuf van het prikbord.', spec: '6 × 6 mm, 4 pootjes', note: 'Verpakking met 20 drukknoppen.' },
+  npn: { what: 'Een schakelaar die je met een klein stroompje bedient. De bouwsteen van elke chip.', spec: 'NPN, TO-92' },
+  ldr: { what: 'Een stroomrem die verandert met het licht. In het donker houdt hij de stroom tegen.', spec: 'GL5528' },
+  c00: { what: 'Vier poortwachters die ja zeggen, behalve als beide ingangen ja zeggen (NAND). Twee ervan vormen samen een geheugen.', spec: '14 pootjes, DIP' },
+  c555: { what: 'De tikker. Laat samen met een emmertje en twee stroomremmen een lampje knipperen.', spec: '8 pootjes, DIP' },
+  cap: { what: 'Slaat een beetje stroom op en geeft die weer af. Let op: de lange poot is plus.', spec: '100 µF, 25 V, 10 stuks' },
+  c74: { what: 'Twee geheugenvakjes die elk één bit bewaren.', spec: '14 pootjes, DIP' },
+  c08: { what: 'Vier poortwachters die pas ja zeggen als beide ingangen ja zeggen (AND).', spec: '14 pootjes, DIP' },
+  c86: { what: 'Vier poortwachters die ja zeggen als de ingangen verschillen (XOR).', spec: '14 pootjes, DIP' },
+  c161: { what: 'Een teller die bij elke tik één verder telt, van 0 tot en met 15.', spec: '16 pootjes, DIP' },
+  c4511: { what: 'Zet een getal om in de streepjes van een cijfer.', spec: '16 pootjes, DIP', note: 'DigiKey rekent onder de 75 euro verzendkosten. De CD4511 werkt ook en past op dezelfde plek.' },
+  seg: { what: 'Zeven lampjes in de vorm van een 8, met één gezamenlijke min (common cathode).', spec: '0,56 inch (14 mm), per stuk', note: 'Kies een schermpje met common cathode. Andere kleuren werken ook.' },
+  c283: { what: 'Telt twee getallen van vier lampjes bij elkaar op. Het hart van je rekenmachine.', spec: '16 pootjes, DIP' },
+  c193: { what: 'Een teller die omhoog en omlaag telt, van 0 tot en met 15. Je kunt er ook in één keer een getal in zetten.', spec: '16 pootjes, DIP', note: 'TME rekent verzendkosten. Bestel de 74HC192 en de 74HC193 daarom samen.' },
+  c192: { what: 'Een teller die omhoog en omlaag telt, van 0 tot en met 9: precies één cijfer van een gewoon getal.', spec: '16 pootjes, DIP', note: 'TME rekent verzendkosten. Bestel de 74HC192 en de 74HC193 daarom samen.' },
+  c32: { what: 'Vier poortwachters die ja zeggen als minstens één ingang ja zegt (OR).', spec: '14 pootjes, DIP', note: 'Op 6 december 2026 had geen van beide winkels hem op voorraad. Reken op een paar weken levertijd.' },
+  dupont: { what: 'Soepele draadjes met een pinnetje aan beide kanten. Daarmee verbind je prikborden die naast elkaar liggen.', spec: '20 cm, 10 stuks', note: 'Verpakking met 10 draadjes.' },
+});
 
 const glossary: Record<string, Term> = {
   stroom: { t: 'Stroom', s: 'Elektriciteit die beweegt, zoals water dat door een slang loopt.', x: 'Het aantal ladingsdragers per seconde. Eenheid: ampère (A). Een LED gebruikt ongeveer 0,01 A, dat is 10 milliampère.' },
@@ -962,7 +963,7 @@ lessons.splice(lessons.findIndex((l) => l.slug === 'de-computer-op-je-scherm') +
 lessons.splice(lessons.findIndex((l) => l.slug === 'rekenen-tot-255') + 1, 0, ...calculator(lessons.find((l) => l.slug === 'rekenen-tot-255')!).nl);
 
 export const nl: Content = {
-  checked: '6 december 2026',
+  checked: checkedSince('nl'),
   parts,
   glossary,
   chapters: [

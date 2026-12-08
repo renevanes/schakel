@@ -12,6 +12,7 @@ import { lessons3 } from './en-lessen-3';
 import { lessons4 } from './en-lessen-4';
 import { nl } from './nl';
 import type { Content, Intro } from './types';
+import { checkedSince } from './catalogus';
 
 export type Triple = [text: string, why: string, without: string];
 export type Pair = [q: string, fix: string];
@@ -130,7 +131,7 @@ function same(a: number, b: number, what: string): void {
 }
 
 export const en: Content = {
-  checked: 'December 6, 2026',
+  checked: checkedSince('en'),
   parts: Object.fromEntries(Object.entries(nl.parts).map(([id, p]) => {
     const [name, what, spec, note] = need(parts[id], 'onderdeel ' + id);
     return [id, { ...p, name, what, spec, note }];
