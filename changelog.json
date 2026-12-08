@@ -1,5 +1,15 @@
 [
   {
+    "version": "0.61",
+    "date": "2026-12-08",
+    "changes": [
+      "Nieuwe pagina Samen maken met de uitdaging van de maand, twaalf uitdagingen met nakijken en een galerij om programma's te proberen.",
+      "Delen gaat nu ook met een QR-code, die Schakel zelf maakt zonder internet.",
+      "Nieuw robotlab: programmeer de robotauto vrij in vijf speelvelden en deel je programma met een link.",
+      "Je kunt een project insturen voor de galerij met een formulier, met een bijnaam in plaats van je echte naam."
+    ]
+  },
+  {
     "version": "0.60",
     "date": "2026-12-08",
     "changes": [
