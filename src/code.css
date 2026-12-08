@@ -72,3 +72,12 @@
 .ar-say { font-variant-numeric: tabular-nums; font-size: 14px; color: var(--muted); margin: 0; }
 .with-arena .mb { max-width: 170px; }
 @media (min-width: 860px) { .with-arena.bench-grid { grid-template-columns: 380px 1fr; } }
+
+
+/* ---------- Robotlab, uitdagingen en galerij ---------- */
+.world-pick { gap: 8px; }
+.world-pick .chip[aria-checked="true"] { border-color: var(--brand); background: var(--brand); color: var(--brand-ink); }
+.month-card { border: 2px solid var(--hl); background: color-mix(in srgb, var(--hl) 8%, var(--surface)); }
+.month-card h2 { margin: 0; }
+.gallery { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); }
+.gallery h3, .gallery p { margin: 0; }

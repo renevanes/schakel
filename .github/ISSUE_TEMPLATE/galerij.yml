@@ -1,0 +1,44 @@
+name: Project voor de galerij
+description: Stuur een programma uit het programmeerlab of robotlab in voor de galerij van Schakel.
+title: "Galerij: "
+labels: ["galerij"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Leuk dat je een project wilt delen! Vul dit samen met de maker in. Zet er nooit een echte naam, adres of school bij: een bijnaam is genoeg.
+        Schakel kijkt elk project na voordat het in de galerij komt.
+  - type: input
+    id: link
+    attributes:
+      label: Deellink
+      description: De link die je kreeg bij Deel je programma (begint met https://renevanes.github.io/schakel/#code-deel- of #robot-deel-).
+    validations:
+      required: true
+  - type: input
+    id: titel
+    attributes:
+      label: Naam van het project
+    validations:
+      required: true
+  - type: textarea
+    id: uitleg
+    attributes:
+      label: Wat doet het?
+      description: Eén of twee zinnen, zodat anderen weten wat ze kunnen proberen.
+    validations:
+      required: true
+  - type: input
+    id: bijnaam
+    attributes:
+      label: Bijnaam van de maker
+      description: Geen echte naam. Deze bijnaam komt bij het project te staan.
+    validations:
+      required: true
+  - type: checkboxes
+    id: toestemming
+    attributes:
+      label: Toestemming
+      options:
+        - label: Ik ben volwassen of help de maker, en we vinden het goed dat dit project met de bijnaam in de galerij komt.
+          required: true

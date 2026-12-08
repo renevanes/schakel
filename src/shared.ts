@@ -21,7 +21,7 @@ export const VERSION = LOG[0].version;
 
 export interface TestLog { steps: boolean[]; result?: 'ok' | 'nok'; note?: string }
 /** done en order gebruiken de vaste naam (slug) van een les, zodat voortgang blijft kloppen als de volgorde verandert. */
-export interface Store { builder?: BuilderLog; practice?: PracticeLog; kit?: boolean; shopMode?: 'advies' | 'goedkoop' | 'weinig'; orderTouched?: boolean; extra?: Record<string, number>; orders?: Record<string, { status: 'besteld' | 'binnen'; at: string }>; seen?: Record<string, number>; done: Record<string, boolean>; have: Record<string, boolean>; test: Record<string, TestLog>; order: string[]; theory?: Record<string, number>; course?: Record<string, boolean>; pace?: 'rustig' | 'snel'; level?: Level; games?: Record<string, number>; started?: Record<string, number>; code?: Record<string, Program> }
+export interface Store { builder?: BuilderLog; practice?: PracticeLog; kit?: boolean; shopMode?: 'advies' | 'goedkoop' | 'weinig'; orderTouched?: boolean; extra?: Record<string, number>; orders?: Record<string, { status: 'besteld' | 'binnen'; at: string }>; seen?: Record<string, number>; done: Record<string, boolean>; have: Record<string, boolean>; test: Record<string, TestLog>; order: string[]; theory?: Record<string, number>; course?: Record<string, boolean>; pace?: 'rustig' | 'snel'; level?: Level; games?: Record<string, number>; started?: Record<string, number>; code?: Record<string, Program>; robotWorld?: string }
 
 const KEY = 'schakel.v4';
 export const store: Store = { done: {}, have: {}, test: {}, order: [] };
