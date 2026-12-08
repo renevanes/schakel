@@ -138,7 +138,7 @@ export function renderPath(key: string, selected?: number): void {
         '</ol></details>';
     }).join('') + '</section>') +
     (p.key === 'robots' ? '<section class="card stack"><h2>' + t('Robotlab') + '</h2><p>' + t('Programmeer de robotauto zonder opdracht, in een speelveld naar keuze. Bewaar het en deel het met een link.') + '</p><div class="row"><a class="btn" href="#robotlab">' + btnIcon('pencil') + t('Open het robotlab') + '</a></div></section>' :
-      p.code ? '<section class="card stack"><h2>' + t('Programmeerlab') + '</h2><p>' + t('Maak je eigen programma, zonder opdracht. Bewaar het en deel het met een link.') + '</p><div class="row"><a class="btn" href="#code">' + btnIcon('pencil') + t('Open het programmeerlab') + '</a></div></section>' : '');
+      p.code && p.key !== 'pico' ? '<section class="card stack"><h2>' + t('Programmeerlab') + '</h2><p>' + t('Maak je eigen programma, zonder opdracht. Bewaar het en deel het met een link.') + '</p><div class="row"><a class="btn" href="#code">' + btnIcon('pencil') + t('Open het programmeerlab') + '</a></div></section>' : '');
   if (p.parts) {
     view.insertAdjacentHTML('beforeend', pathParts(p.parts, p.needs));
     view.querySelector<HTMLButtonElement>('[data-path-order]')!.onclick = (e) => {

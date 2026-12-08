@@ -84,16 +84,27 @@ const rows = (pattern: string): number[] => pattern.split(':').join('').split(''
 /* ---------- Het bordje ---------- */
 export interface Inputs { temperatuur: number; licht: number; kompas: number; kantel: number; pin0: number; pin1: number; pin2: number }
 /** out: wat het programma op een aansluiting zet (0 of 1); servo: de hoek van een servo op die aansluiting, of null. */
-export interface Board extends Inputs { leds: number[]; t: number; held: { A: boolean; B: boolean }; pressed: { A: boolean; B: boolean }; shaken: boolean; vars: Record<string, number>; out: number[]; servo: (number | null)[] }
-export const newBoard = (): Board => ({ leds: Array(25).fill(0), t: 0, held: { A: false, B: false }, pressed: { A: false, B: false }, shaken: false, vars: {}, temperatuur: 21, licht: 128, kompas: 0, kantel: 0, pin0: 0, pin1: 0, pin2: 0, out: [0, 0, 0], servo: [null, null, null] });
+/** shell: wat een Pico met print() naar de computer schrijft, de laatste regels. */
+export interface Board extends Inputs { leds: number[]; t: number; held: { A: boolean; B: boolean }; pressed: { A: boolean; B: boolean }; shaken: boolean; vars: Record<string, number>; out: number[]; servo: (number | null)[]; shell: string[] }
+export const newBoard = (): Board => ({ leds: Array(25).fill(0), t: 0, held: { A: false, B: false }, pressed: { A: false, B: false }, shaken: false, vars: {}, temperatuur: 21, licht: 128, kompas: 0, kantel: 0, pin0: 0, pin1: 0, pin2: 0, out: [0, 0, 0], servo: [null, null, null], shell: [] });
+/** Zoveel regels van de shell onthoudt het bordje op het scherm. */
+export const SHELL_LINES = 40;
 
 /* ---------- Onderdelen aan de aansluitingen ---------- */
-/** Ingangen: bodemvochtsensor, deurcontact (schakelaar) en draaiknop. Uitgangen: lamp, ventilator, pomp, zoemer en servo. */
-export type PartKind = 'vocht' | 'schakelaar' | 'draaiknop' | 'lamp' | 'ventilator' | 'pomp' | 'zoemer' | 'servo';
-export const INPUT_PARTS: PartKind[] = ['vocht', 'schakelaar', 'draaiknop'];
-export interface KitPart { pin: Pin; kind: PartKind }
-/** Wat er in een les aan het bordje vastzit. */
-export interface Kit { parts: KitPart[] }
+/**
+ * Ingangen: bodemvochtsensor, deurcontact (schakelaar), draaiknop, en op de Pico een knop en een lichtsensor.
+ * Uitgangen: lamp, ventilator, pomp, zoemer, servo, en op de Pico een lampje op het prikbord.
+ */
+export type PartKind = 'vocht' | 'schakelaar' | 'draaiknop' | 'lamp' | 'ventilator' | 'pomp' | 'zoemer' | 'servo' | 'lampje' | 'knop' | 'ldr';
+export const INPUT_PARTS: PartKind[] = ['vocht', 'schakelaar', 'draaiknop', 'knop', 'ldr'];
+/**
+ * pin is de aansluiting in het programma (0, 1 of 2). Op de Pico zegt gp aan welk pootje (GP0 tot GP28) het onderdeel
+ * echt vastzit; 25 is het lampje op de Pico zelf. Een knop op de Pico speelt knop A of B (key).
+ */
+export interface KitPart { pin: Pin; kind: PartKind; gp?: number; key?: 'A' | 'B'; color?: 'rood' | 'geel' | 'groen' }
+/** Wat er in een les aan het bordje vastzit. board: 'pico' is een Raspberry Pi Pico op het prikbord in plaats van een micro:bit. */
+export interface Kit { parts: KitPart[]; board?: 'pico' }
+export const isPico = (kit?: Kit): boolean => kit?.board === 'pico';
 /** Een pomp maakt de grond natter: zoveel per seconde op de vochtsensor. */
 const PUMP_PER_S = 250;
 
@@ -134,6 +145,8 @@ export class Runner {
   }
 
   private show(pattern: string): void { this.board.leds = rows(pattern); }
+  /** De Pico heeft geen scherm: wat je laat zien, schrijft hij als regel in de shell op de computer. */
+  private print(line: string): void { const sh = this.board.shell; sh.push(line); if (sh.length > SHELL_LINES) sh.splice(0, sh.length - SHELL_LINES); }
 
   private *scroll(text: string): Generator<number, void, void> {
     /* Alle letters naast elkaar met één lege kolom ertussen, en het scherm schuift er kolom voor kolom overheen. */
@@ -156,11 +169,12 @@ export class Runner {
       switch (s.k) {
         case 'plaatje': this.show(IMAGES[s.p]); break;
         case 'toongetal': {
+          if (isPico(this.kit)) { this.print(String(this.value(s.e))); break; }
           const text = String(this.value(s.e));
           for (const [i, ch] of [...text].entries()) { this.show(glyph(ch)); if (i < text.length - 1 || text.length > 1) yield SHOW_MS; }
           break;
         }
-        case 'tekst': yield* this.scroll(s.t); break;
+        case 'tekst': if (isPico(this.kit)) this.print(s.t); else yield* this.scroll(s.t); break;
         case 'wis': b.leds = Array(25).fill(0); break;
         case 'lichtje': if (s.x >= 0 && s.x < 5 && s.y >= 0 && s.y < 5) b.leds[s.y * 5 + s.x] = s.aan ? 9 : 0; break;
         case 'wacht': if (s.ms > 0) yield s.ms; break;
@@ -299,7 +313,8 @@ const SERVO_PY = [
   '    pin.write_analog(int(26 + hoek * 102 / 180))',
   '',
 ];
-export function toPython(p: Program): string {
+export function toPython(p: Program, kit?: Kit): string {
+  if (isPico(kit)) return toPico(p, kit!);
   const vars = new Set<string>();
   const start = pyLines(p.start, '', vars);
   const loop: string[] = [];
@@ -404,4 +419,56 @@ export class Robot {
     const [ex, ey] = this.eye(s === 'lijnL' ? -1 : 1);
     return lineDistance(this.world, ex, ey) <= CAR.lineHalf ? 1 : 0;
   }
+}
+
+/* ---------- Naar MicroPython voor de Raspberry Pi Pico ---------- */
+const PICO_NAME: Partial<Record<PartKind, string>> = { lampje: 'lampje', knop: 'knop', ldr: 'licht' };
+/** Wat er aan het pootje hangt: voor een knop knop_a, anders lampje0, licht1 en zo verder. */
+const picoVar = (part: KitPart): string => (part.kind === 'knop' ? 'knop_' + (part.key ?? 'A').toLowerCase() : (PICO_NAME[part.kind] ?? 'pin') + part.pin);
+/** Een stukje Python met de Pico-namen in plaats van de micro:bit-namen. */
+function picoLines(list: Stmt[], pad: string, vars: Set<string>, kit: Kit): string[] {
+  const part = (p: Pin) => kit.parts.find((x) => x.pin === p && !INPUT_PARTS.includes(x.kind));
+  return pyLines(list, pad, vars).map((l) => l
+    .replace(/display\.show\((.*)\)$/, 'print($1)')
+    .replace(/display\.scroll\((.*)\)$/, 'print($1)')
+    .replace(/sleep\((\d+)\)$/, 'time.sleep_ms($1)')
+    .replace(/pin(\d)\.write_digital\(([01])\)/, (_m, p: string, v: string) => (part(+p as Pin) ? picoVar(part(+p as Pin)!) : 'pin' + p) + '.value(' + v + ')')
+    .replace(/pin(\d)\.read_analog\(\)/g, (_m, p: string) => { const s = kit.parts.find((x) => x.pin === +p && INPUT_PARTS.includes(x.kind)); return (s ? picoVar(s) : 'pin' + p) + '.read_u16() // 64'; })
+    .replace(/button_([ab])\.is_pressed\(\)/g, 'knop_$1.value()')
+    .replace(/temperature\(\)/g, 'temperatuur()'));
+}
+const TEMP_PY = [
+  '# De temperatuursensor zit in de Pico zelf, op ingang 4.',
+  'def temperatuur():',
+  '    v = ADC(4).read_u16() * 3.3 / 65535',
+  '    return round(27 - (v - 0.706) / 0.001721)',
+  '',
+];
+function toPico(p: Program, kit: Kit): string {
+  const vars = new Set<string>();
+  const start = picoLines(p.start, '', vars, kit);
+  const loop: string[] = [];
+  const setup = kit.parts.map((part) => {
+    const gp = part.gp ?? 0, where = gp === 25 ? '"LED"' : String(gp);
+    if (part.kind === 'knop') return picoVar(part) + ' = Pin(' + where + ', Pin.IN, Pin.PULL_DOWN)  # knop ' + (part.key ?? 'A') + ' op GP' + gp + ', andere kant naar 3V3';
+    if (part.kind === 'ldr') return picoVar(part) + ' = ADC(' + gp + ')  # lichtsensor op GP' + gp;
+    return picoVar(part) + ' = Pin(' + where + ', Pin.OUT)  # ' + (gp === 25 ? 'het lampje op de Pico' : 'lampje op GP' + gp);
+  });
+  const keys = kit.parts.filter((x) => x.kind === 'knop');
+  for (const [slot, key] of [['knopA', 'A'], ['knopB', 'B']] as const) {
+    const k = keys.find((x) => (x.key ?? 'A') === key), list = p[slot];
+    if (!k || !list.length) continue;
+    const v = picoVar(k);
+    /* Net als button_a.was_pressed(): alleen op het moment dat de knop van los naar ingedrukt gaat. */
+    const l = picoLines(list, '        ', vars, kit);
+    loop.push('    nu = ' + v + '.value()', '    if nu and not was_' + key.toLowerCase() + ':', ...(l.length ? l : ['        pass']), '    was_' + key.toLowerCase() + ' = nu');
+  }
+  loop.push(...picoLines(p.steeds, '    ', vars, kit));
+  const edges = keys.filter((k) => p[k.key === 'B' ? 'knopB' : 'knopA'].length).map((k) => 'was_' + (k.key ?? 'A').toLowerCase());
+  const inLoop = [...vars, ...edges];
+  const globals = inLoop.length && loop.length;
+  const usesTemp = JSON.stringify(p).includes('"s":"temperatuur"');
+  return ['from machine import Pin, ADC', 'import time', ...(usesRandom(p) ? ['import random'] : []), '', ...setup, '', ...(usesTemp ? TEMP_PY : []),
+    ...inLoop.filter((v) => !start.some((l) => l.startsWith(v + ' = '))).map((v) => v + ' = 0'),
+    ...start, ...(globals || start.length ? [''] : []), 'while True:', ...loop, '    time.sleep_ms(' + LOOP_MS + ')', ''].join('\n');
 }

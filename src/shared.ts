@@ -73,6 +73,8 @@ const ICONS: Record<string, string> = {
   /* Een klein programmeerbaar bordje: vijf bij vijf lichtjes, twee knoppen en aansluitingen onderaan. */
   board: '<rect x="5" y="9" width="30" height="22" rx="3"/><circle cx="10" cy="17" r="2"/><circle cx="30" cy="17" r="2"/><path d="M16 14h.01M20 14h.01M24 14h.01M16 18h.01M20 18h.01M24 18h.01M16 22h.01M20 22h.01M24 22h.01M9 31v3M15 31v3M20 31v3M25 31v3M31 31v3"/>',
   robot: '<rect x="8" y="12" width="24" height="15" rx="4"/><circle cx="12" cy="30" r="4"/><circle cx="28" cy="30" r="4"/><path d="M15 18h.01M25 18h.01M17 22h6M20 12V7M17 7h6"/>',
+  /* Een Raspberry Pi Pico: een lang plankje met pootjes aan twee kanten en de USB-aansluiting links. */
+  pico: '<rect x="7" y="11" width="28" height="18" rx="2"/><path d="M3 17h4v6H3zM11 11V7M16 11V7M21 11V7M26 11V7M31 11V7M11 29v4M16 29v4M21 29v4M26 29v4M31 29v4"/><rect x="18" y="16" width="8" height="8" rx="1"/>',
   plant: '<path d="M20 35V19M20 24c-6 0-10-4-10-10 6 0 10 4 10 10zM20 19c0-6 4-10 10-10 0 6-4 10-10 10zM12 35h16"/>',
 };
 export const icon = (name: string): string => '<svg class="icon" viewBox="0 0 40 40" aria-hidden="true">' + (ICONS[name] ?? '') + '</svg>';

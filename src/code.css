@@ -108,3 +108,25 @@ button.kp[aria-pressed="true"] { border-color: var(--hl); }
 .kp.on { border-color: var(--ok); }
 @keyframes kp-spin { to { transform: rotate(360deg); } }
 @media (prefers-reduced-motion: reduce) { .kp-ventilator.on .kp-spin { animation-duration: 3s; } .kp-arm { transition: none; } }
+
+/* De Raspberry Pi Pico op het prikbord, met de shell eronder. */
+.pico { width: 100%; max-width: 340px; margin: 0 auto; display: block; }
+.pc-body { fill: #1d7a46; stroke: #11502d; stroke-width: 2; }
+.pc-usb { fill: #c9ced6; stroke: #7d848f; }
+.pc-chip { fill: #23272e; }
+.pc-boot { fill: #f4f1e8; stroke: #9a9a9a; }
+.pc-pin { fill: #d9a93a; stroke: #8a6a1f; stroke-width: .8; }
+.pc-name { fill: #e9f5ee; font: 800 14px var(--display); text-anchor: middle; }
+.pico .pc-led { fill: #3ddc6b; opacity: .2; }
+.pico .pc-led.on { opacity: 1; filter: drop-shadow(0 0 4px #3ddc6b); }
+.running .pc-body { stroke: var(--hl); }
+.shell-box .note { margin: 0 0 4px; }
+.shell { margin: 0; min-height: 6.5em; max-height: 10em; overflow: auto; padding: 8px 10px; border-radius: 10px; background: #14181d; color: #d8f5dd; font: 13px/1.45 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; white-space: pre-wrap; }
+.kp-lampje .kp-glow { fill: #f4f1e8; }
+.kp-lampje.kp-rood.on .kp-glow { fill: #ff4b3a; filter: drop-shadow(0 0 4px #ff4b3a); }
+.kp-lampje.kp-geel.on .kp-glow { fill: #ffc233; filter: drop-shadow(0 0 4px #ffc233); }
+.kp-lampje.kp-groen.on .kp-glow { fill: #3ddc6b; filter: drop-shadow(0 0 4px #3ddc6b); }
+.kp-rood .kp-glow { stroke: #ff4b3a; } .kp-geel .kp-glow { stroke: #e0a400; } .kp-groen .kp-glow { stroke: #2aa357; }
+.kp-knop { touch-action: none; user-select: none; }
+.kp-knop.down { border-color: var(--hl); background: color-mix(in srgb, var(--hl) 15%, var(--surface)); }
+.kp-knop.down .kp-metal { fill: #ffc233; }
