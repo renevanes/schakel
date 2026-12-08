@@ -183,4 +183,27 @@ describe('de grote rekenmachine', () => {
       expect(value(leds, 'K'), 'de teller volgt het geheugen na ' + what).toBe(want);
     }
   });
+  it('delen met rest geeft het antwoord in de teller en de rest in het geheugen, alleen op basis van de bedrading', () => {
+    const lesson = les('Delen met rest');
+    let mem: Mem = {}, leds: Leds = {};
+    const run = (st: State) => { const r = settle(lesson, st, mem); mem = r.mem; leds = r.leds; };
+    const calc = (b: number, x: State) => {
+      const st = { ...numState('B', b), ...x };
+      run({ ...st, E: true }); run(st);
+      let ticks = 0;
+      while (leds.bezig && ticks < 300) { run({ ...st, tick: true }); run(st); ticks++; }
+      return [value(leds, 'K'), value(leds, 'R')];
+    };
+    const D = { H: true, M: true };
+    run({ W: true }); run({});
+    for (const [n, b] of [[17, 5], [255, 1], [200, 7], [3, 9], [12, 12], [0, 4], [255, 16]]) {
+      run({ W: true }); run({});
+      calc(n, {});
+      expect(value(leds, 'R'), 'eerst ' + n + ' in het geheugen').toBe(n);
+      expect(calc(b, D), n + ' : ' + b).toEqual([Math.floor(n / b), n % b]);
+    }
+    run({ W: true }); run({});
+    calc(6, {});
+    expect(calc(7, { H: true }), 'keer werkt nog: 6 × 7').toEqual([42, 42]);
+  });
 });

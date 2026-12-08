@@ -1,0 +1,1 @@
+Nieuwe les Delen met rest: je rekenmachine deelt door steeds af te trekken, met het antwoord in de teller en de rest in het geheugen.
