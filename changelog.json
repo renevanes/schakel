@@ -1,5 +1,14 @@
 [
   {
+    "version": "0.63",
+    "date": "2026-12-08",
+    "changes": [
+      "Nieuw pad Sensoren en slim huis: zeven lessen met een micro:bit en onderdelen aan de aansluitingen, zoals een vochtsensor, ventilator, servo, pomp, zoemer en deurcontact.",
+      "De onderdelen staan op het scherm naast het bordje en reageren net als echt: een pomp maakt de grond natter, een servo draait en een ventilator gaat rond.",
+      "Nieuwe blokken Zet aansluiting aan of uit en Draai servo, met Python-code voor het echte bordje."
+    ]
+  },
+  {
     "version": "0.62",
     "date": "2026-12-08",
     "changes": [
