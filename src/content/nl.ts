@@ -29,6 +29,7 @@ const parts: Record<string, PartInfo> = withShops({
   npn: { what: 'Een schakelaar die je met een klein stroompje bedient. De bouwsteen van elke chip.', spec: 'NPN, TO-92' },
   ldr: { what: 'Een stroomrem die verandert met het licht. In het donker houdt hij de stroom tegen.', spec: 'GL5528' },
   mb: { what: 'Een klein computerbordje met 25 lichtjes, twee knoppen en sensoren. Voor de paden Programmeren, Robots en Sensoren. De Go-set heeft een USB-kabel, een batterijhouder en twee AAA-batterijen.', spec: 'micro:bit V2.2 · USB · 2 × AAA' },
+  pico: { what: 'Een computertje van een paar euro met 40 pootjes die precies in je prikbord passen. Voor het pad Pico op het prikbord. Neem de H-versie: daar zitten de pootjes al aan. Een USB-kabel (micro-USB) zit er niet bij.', spec: 'Raspberry Pi Pico H · RP2040 · micro-USB' },
   cutebot: { what: 'Een robotautootje waar je micro:bit in past, met twee motoren, een afstandssensor en twee lijnvolgers. Zonder micro:bit en zonder batterijen.', spec: 'Elecfreaks Cutebot · 3 × AAA', note: 'Op 8 december 2026 niet op voorraad bij Kiwi. Kijk ook bij andere winkels.' },
   clips: { what: 'Snoertjes met een klemmetje aan één kant en een stekkertje aan de andere. Zo maak je onderdelen vast aan de grote aansluitingen van de micro:bit.', spec: '10 stuks, 24 cm' },
   vocht: { what: 'Steek je in de potgrond. Hoe natter de grond, hoe hoger het getal dat het bordje leest. Capacitief, dus hij roest niet.', spec: 'analoog · 3,3 tot 5,5 V' },

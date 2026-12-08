@@ -7,9 +7,10 @@ import type { Content, Lesson } from './content/types';
 import { CODE_CHAPTERS, CODE_LESSONS, type CodeChapterDef, type CodeLessonDef } from './content/code-lessen';
 import { ROBOT_CHAPTERS, ROBOT_LESSONS } from './content/robot-lessen';
 import { SENSOR_CHAPTERS, SENSOR_LESSONS } from './content/sensor-lessen';
+import { PICO_CHAPTERS, PICO_LESSONS } from './content/pico-lessen';
 import { lang, t } from './i18n';
 
-export type PathKey = 'computer' | 'programmeren' | 'robots' | 'sensoren';
+export type PathKey = 'computer' | 'programmeren' | 'robots' | 'sensoren' | 'pico';
 
 export interface PathDef {
   key: PathKey;
@@ -58,6 +59,12 @@ export const PATHS: PathDef[] = [
     needs: t('Een micro:bit met een paar losse onderdelen: een vochtsensor, een servo, een ventilatortje of pompje met schakelmodule, een zoemer en een deurcontact. Alles kun je eerst op het scherm proberen.'),
     learn: t('Hoe apparaten in huis meten en zelf iets aanzetten.'), after: ['het-nachtlampje', 'het-alarm'],
   },
+  {
+    key: 'pico', title: t('Pico op het prikbord'), sub: t('Een computertje van een paar euro, met de spullen die je al hebt'), icon: 'pico',
+    chapters: [], planned: [], code: true, parts: [['pico', 1], ['bb', 1], ['led', 1], ['res', 1], ['btn', 1], ['ldr', 1], ['wire', 1]],
+    needs: t('Een Raspberry Pi Pico H van ongeveer 6 euro, een USB-kabel en spullen die je al hebt: een prikbord, lampjes, stroomremmen, knoppen en een lichtsensor.'),
+    learn: t('Hoe je met Python lampjes, knoppen en een sensor op een prikbord bestuurt.'), after: ['het-nachtlampje', 'eerste-programma'],
+  },
 ];
 
 export const pathOf = (key: string): PathDef | undefined => PATHS.find((p) => p.key === key);
@@ -73,7 +80,7 @@ export const pathLessons = (c: Content, p: PathDef): Lesson[] => p.chapters.flat
 export const pathOfLesson = (l: Lesson): PathDef => PATHS.find((p) => p.chapters.includes(l.chapter)) ?? PATHS[0];
 /** De programmeerlessen van een pad: Robots heeft eigen lessen met een speelveld, Programmeren de gewone. */
 export function codeSet(key: string): { lessons: CodeLessonDef[]; chapters: CodeChapterDef[] } {
-  return key === 'robots' ? { lessons: ROBOT_LESSONS, chapters: ROBOT_CHAPTERS } : key === 'sensoren' ? { lessons: SENSOR_LESSONS, chapters: SENSOR_CHAPTERS } : { lessons: CODE_LESSONS, chapters: CODE_CHAPTERS };
+  return key === 'robots' ? { lessons: ROBOT_LESSONS, chapters: ROBOT_CHAPTERS } : key === 'pico' ? { lessons: PICO_LESSONS, chapters: PICO_CHAPTERS } : key === 'sensoren' ? { lessons: SENSOR_LESSONS, chapters: SENSOR_CHAPTERS } : { lessons: CODE_LESSONS, chapters: CODE_CHAPTERS };
 }
 /** Zoek een programmeerles in alle paden, met het pad waar hij bij hoort. */
 export function findCodeLesson(slug: string): { lesson: CodeLessonDef; path: PathDef } | undefined {

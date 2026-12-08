@@ -409,6 +409,27 @@
         }
       ]
     },
+    "pico": {
+      "naam": "Raspberry Pi Pico H",
+      "merk": "Raspberry Pi",
+      "typenummer": "SC0917",
+      "aanbod": [
+        {
+          "winkel": "Kiwi Electronics",
+          "url": "https://www.kiwi-electronics.com/nl/raspberry-pi-pico-h-10939",
+          "prijs": 5.43,
+          "nagekeken": "2026-12-08",
+          "bestelnummer": "KW-3018"
+        },
+        {
+          "winkel": "TinyTronics",
+          "url": "https://www.tinytronics.nl/nl/development-boards/microcontroller-boards/overige/raspberry-pi-pico-h-met-gesoldeerde-headers-rp2040",
+          "prijs": 6.5,
+          "nagekeken": "2026-11-26",
+          "bestelnummer": "004387"
+        }
+      ]
+    },
     "cutebot": {
       "naam": "Robotauto Cutebot",
       "merk": "Elecfreaks",
