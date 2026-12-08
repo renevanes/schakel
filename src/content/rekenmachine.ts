@@ -5,7 +5,7 @@
  */
 import { lessonEstimate } from './lesson-guide';
 import {
-  CAP, CHIP, CHIPS, DIGITS, LED, PWR, R, SEG, SEGMENTS, W, num, numState, onBoard, parseHole, pinHole, terminals,
+  CAP, CHIP, CHIPS, DIGITS, LED, PWR, R, SEG, SEG_PINS, SEGMENTS, W, num, numState, onBoard, parseHole, pinHole, segHole, terminals,
   type Btn, type Chip, type ChipType, type LedColor, type Leds, type Part, type State, type Wire,
 } from '../core';
 import type { Input, Lesson, Step } from './types';
@@ -510,6 +510,87 @@ export function calculator(base: Lesson): Built {
     finish(delen(), specs, 3);
   }
 
+  /* ----- Les: Drie cijfers op een rij ----- */
+  {
+    const specs: Spec[] = [];
+    specs.push(carry([],
+      ['Je deelmachine van de vorige les blijft helemaal staan. Je bouwt er drie borden aan vast.', 'Your dividing machine from the previous lesson stays exactly as it is. You add three boards to it.'],
+      ['Tot nu toe moest je de waarden van de lampjes optellen om het getal te lezen. Na deze les staat het er gewoon, in cijfers.', 'Until now you had to add up the values of the lights to read the number. After this lesson it is simply there, in digits.'],
+      ['Haal je toch iets weg, dan werkt het rekenen niet meer zoals in de vorige les.', 'If you remove something anyway, calculating no longer works as in the previous lesson.']));
+    specs.push({ title: ['Leg bord 4 rechts naast bord 3 en geef het stroom.', 'Place board 4 to the right of board 3 and give it power.'], add: k.board(4),
+      why: ['Op bord 4 komt de vertaler van lampjestaal naar gewone cijfers. Op bord 5 en 6 komen de cijfers zelf.', 'Board 4 gets the translator from light language to ordinary digits. Boards 5 and 6 get the digits themselves.'],
+      without: ['Zonder deze draadjes heeft bord 4 geen stroom, of maar op een deel van de rijen.', 'Without these leads board 4 has no power, or only on part of its rails.'] });
+    const fastT = k.ticker('U21', 2, 4, 0.1);
+    const U19 = k.chip('74HC74', 12, 'U19', 4), U20 = k.chip('74HC08', 22, 'U20', 4), U17 = k.chip('74HC193', 32, 'U17', 4), U18 = k.chip('74HC193', 43, 'U18', 4);
+    P.name('F', 'U21.3');
+    specs.push({ title: ['Een snelle tikker: een NE555 met een schijfje van 100 nF in plaats van een emmertje.', 'A fast ticker: an NE555 with a 100 nF disc instead of a bucket.'], add: [fastT.chip, ...fastT.parts],
+      why: ['Met een klein schijfje tikt de NE555 honderden keren per seconde. Zo snel dat je het cijfer niet ziet tellen, alleen het antwoord.', 'With a small disc the NE555 ticks hundreds of times per second. So fast that you do not see the digit counting, only the answer.'],
+      without: ['Zonder snelle tikker verandert het cijfer nooit.', 'Without the fast ticker the digit never changes.'] });
+    specs.push({ title: ['Druk vier blokjes in op bord 4, inkepingen naar rij 1: een 74HC74, een 74HC08 en twee 74HC193. Geef ze stroom, elk met een schijfje.', 'Press four blocks into board 4, notches towards row 1: a 74HC74, a 74HC08 and two 74HC193. Power them, each with a disc.'],
+      add: [U19, U20, U17, U18, ...['U19', 'U20', 'U17', 'U18'].flatMap((id) => k.supply(id))],
+      why: ['De twee 74HC193 worden de kopie: ze nemen het getal van de teller over en tellen het af. De 74HC74 en de 74HC08 regelen wanneer.', 'The two 74HC193 become the copy: they take over the number from the counter and count it down. The 74HC74 and the 74HC08 decide when.'],
+      without: ['Zonder stroom doen de blokjes niets. Zonder schijfje telt de kopie soms een stap te veel.', 'Without power the blocks do nothing. Without the disc the copy sometimes counts one step too many.'] });
+    const fromK = ['U15.3', 'U15.2', 'U15.6', 'U15.7', 'U16.3', 'U16.2', 'U16.6', 'U16.7'], copyIn = ['U17.15', 'U17.1', 'U17.10', 'U17.9', 'U18.15', 'U18.1', 'U18.10', 'U18.9'];
+    const toCopy = fromK.map((q, i) => name(k.wire(q, copyIn[i], 'yellow'), ['Kopie ' + (1 << i), 'Copy ' + (1 << i)]));
+    const copyWhy: Words = ['Mist er één, dan telt de kopie vanaf een verkeerd getal en klopt het cijfer niet.', 'If one is missing, the copy starts from the wrong number and the digit is wrong.'];
+    specs.push({ title: ['Lange draadjes van de teller K op bord 3 naar de kopie, voor 1 tot en met 8.', 'Long leads from counter K on board 3 to the copy, for 1 to 8.'], add: toCopy.slice(0, 4),
+      why: ['Het schermpje laat de teller zien. Die is gelijk aan het geheugen, en na delen is hij het antwoord.', 'The display shows the counter. It is equal to the memory, and after dividing it is the answer.'], without: copyWhy });
+    specs.push({ title: ['En voor 16 tot en met 128.', 'And for 16 to 128.'], add: toCopy.slice(4),
+      why: ['De tweede 74HC193 krijgt de grote helft van het getal.', 'The second 74HC193 gets the big half of the number.'], without: copyWhy });
+    P.name('Z', 'U19.5'); P.name('Y', 'U19.9'); P.name('LE', 'U18.13'); P.name('n', 'U20.8');
+    specs.push({ title: ['Zet de kopie klaar: pootje 5 naar plus, pootje 14 naar min. De twee blokjes geven elkaar door wanneer ze lenen.', 'Get the copy ready: pin 5 to plus, pin 14 to minus. The two blocks tell each other when they borrow.'],
+      add: [...k.ties(['U17.5', 'U18.5'], '+'), ...k.ties(['U17.14', 'U18.14'], '-'), k.wire('U17.13', 'U18.4'), k.wire('Z', 'U17.11'), k.wire('Z', 'U18.11')],
+      why: ['De kopie telt alleen af. Zolang het vakje KLAAR (pootje 5 van de 74HC74) 0 is, neemt hij het getal van de teller over.', 'The copy only counts down. As long as the READY box (pin 5 of the 74HC74) is 0, it takes over the number from the counter.'],
+      without: ['Zweeft pootje 14, dan wist de kopie zichzelf af en toe. Zonder het draadje tussen de blokjes telt alleen de kleine helft.', 'If pin 14 floats, the copy clears itself now and then. Without the lead between the blocks only the small half counts.'] });
+    specs.push({ title: ['De twee vakjes van de 74HC74: KLAAR en WIS CIJFERS. Pootjes 1, 4, 10 en 13 naar plus. De snelle tikker geeft ze allebei een tik.', 'The two boxes of the 74HC74: READY and CLEAR DIGITS. Pins 1, 4, 10 and 13 to plus. The fast ticker gives both of them a tick.'],
+      add: [...k.ties(['U19.1', 'U19.4', 'U19.10', 'U19.13'], '+'), k.wire('F', 'U19.3', 'purple'), k.wire('F', 'U19.11', 'purple'), k.wire('LE', 'U19.2'), k.wire('U19.6', 'U19.12')],
+      why: ['KLAAR wordt 0 als de kopie op 0 staat: dan neemt hij een nieuw getal over. Eén tik later wist WIS CIJFERS de cijfers, en daarna begint het tellen opnieuw.', 'READY becomes 0 when the copy is at 0: then it takes over a new number. One tick later CLEAR DIGITS clears the digits, and after that counting starts again.'],
+      without: ['Zonder deze draadjes neemt de kopie nooit een nieuw getal over, en blijft het cijfer staan.', 'Without these leads the copy never takes over a new number, and the digit stays the same.'] });
+    specs.push({ title: ['De 74HC08 maakt de teltik: snelle tik én kopie nog niet op 0 én KLAAR én niet WIS CIJFERS. De vierde poortwachter gebruik je niet: ingangen naar min.', 'The 74HC08 makes the counting tick: fast tick and copy not yet at 0 and READY and not CLEAR DIGITS. You do not use the fourth gatekeeper: inputs to minus.'],
+      add: [k.wire('F', 'U20.1', 'purple'), k.wire('LE', 'U20.2'), k.wire('Z', 'U20.4'), k.wire('U19.8', 'U20.5'), k.wire('U20.3', 'U20.9'), k.wire('U20.6', 'U20.10'), ...k.ties(['U20.12', 'U20.13'], '-'), k.wire('n', 'U17.4')],
+      why: ['Bij elke teltik telt de kopie 1 af. Straks telt dezelfde tik de cijfers 1 op. Als de kopie op 0 staat, staat in de cijfers precies het getal van de teller.', 'At every counting tick the copy counts down by 1. Soon the same tick will count the digits up by 1. When the copy reaches 0, the digits hold exactly the number of the counter.'],
+      without: ['Zonder teltik telt niets, en blijven de cijfers leeg.', 'Without the counting tick nothing counts, and the digits stay empty.'] });
+    specs.push({ title: ['Leg bord 5 rechts naast bord 4 en geef het stroom. Druk drie 74HC192 in: honderdtallen bij rij 2, tientallen bij rij 22, eenheden bij rij 42.', 'Place board 5 to the right of board 4 and give it power. Press in three 74HC192: hundreds at row 2, tens at row 22, units at row 42.'],
+      add: [...k.board(5), k.chip('74HC192', 2, 'U24', 5), k.chip('74HC192', 22, 'U23', 5), k.chip('74HC192', 42, 'U22', 5), ...['U24', 'U23', 'U22'].flatMap((id) => k.supply(id))],
+      why: ['Een 74HC192 telt net als een 74HC193, maar na 9 komt weer 0. Dan geeft hij zijn buurman een tik: zo tel je in tientallen, zoals op papier.', 'A 74HC192 counts just like a 74HC193, but after 9 comes 0 again. Then it gives its neighbour a tick: that is how you count in tens, just like on paper.'],
+      without: ['Zonder deze blokjes zie je het getal alleen in lampjestaal.', 'Without these blocks you only see the number in light language.'] });
+    const digit = (id: string): Part[] => [...k.ties([id + '.4', id + '.11'], '+'), ...k.ties([id + '.15', id + '.1', id + '.10', id + '.9'], '-'), k.wire('Y', id + '.14')];
+    specs.push({ title: ['Zet de drie tellers klaar: pootjes 4 en 11 naar plus, de pootjes 15, 1, 10 en 9 naar min. WIS CIJFERS (pootje 9 van de 74HC74) naar pootje 14.', 'Get the three counters ready: pins 4 and 11 to plus, pins 15, 1, 10 and 9 to minus. CLEAR DIGITS (pin 9 of the 74HC74) to pin 14.'],
+      add: [...digit('U24'), ...digit('U23'), ...digit('U22')],
+      why: ['Deze tellers tellen alleen op en laden nooit een getal. Ze beginnen bij 0 zodra WIS CIJFERS 1 is.', 'These counters only count up and never load a number. They start at 0 as soon as CLEAR DIGITS is 1.'],
+      without: ['Zwevende pootjes laten de tellers zomaar springen.', 'Floating pins make the counters jump around.'] });
+    specs.push({ title: ['De teltik naar de eenheden. Elke teller geeft zijn buurman links een tik als hij van 9 naar 0 gaat.', 'The counting tick to the units. Every counter gives its neighbour on the left a tick when it goes from 9 to 0.'],
+      add: [k.wire('n', 'U22.5', 'purple'), k.wire('U22.12', 'U23.5'), k.wire('U23.12', 'U24.5')],
+      why: ['Na 9 eenheden komt er 1 tiental bij, en na 9 tientallen 1 honderdtal. Precies zoals je telt: 8, 9, 10, 11.', 'After 9 units one ten is added, and after 9 tens one hundred. Exactly how you count: 8, 9, 10, 11.'],
+      without: ['Zonder deze draadjes tellen de tientallen en honderdtallen niet mee.', 'Without these leads the tens and hundreds do not count along.'] });
+    specs.push({ title: ['Leg bord 6 rechts naast bord 5 en geef het stroom. Druk drie 74HC4511 in, op dezelfde rijen als de tellers.', 'Place board 6 to the right of board 5 and give it power. Press in three 74HC4511, on the same rows as the counters.'],
+      add: [...k.board(6), k.chip('74HC4511', 2, 'U25', 6), k.chip('74HC4511', 22, 'U26', 6), k.chip('74HC4511', 42, 'U27', 6), ...['U25', 'U26', 'U27'].flatMap((id) => k.supply(id))],
+      why: ['Net als in de les Cijfers op een schermpje vertaalt elke 74HC4511 een getal van 0 tot 9 naar de streepjes van een cijfer.', 'Just like in the lesson Digits on a display, each 74HC4511 translates a number from 0 to 9 into the bars of a digit.'],
+      without: ['Zonder vertaler weet het schermpje niet welke streepjes aan moeten.', 'Without a translator the display does not know which bars to switch on.'] });
+    const dec = (from: string, id: string, le: string): Part[] => [...[3, 2, 6, 7].map((q, i) => k.wire(from + '.' + q, id + '.' + [7, 1, 2, 6][i], 'green')), ...k.ties([id + '.3', id + '.4'], '+'), k.wire(le, id + '.5')];
+    specs.push({ title: ['Verbind elke teller met zijn vertaler: vier draadjes van pootje 3, 2, 6 en 7 naar pootje 7, 1, 2 en 6. Pootjes 3 en 4 naar plus. Pootje 5 krijgt VASTHOUDEN: van pootje 13 van de tweede kopie naar de eerste vertaler, en van daar door naar de volgende.', 'Connect every counter to its translator: four leads from pins 3, 2, 6 and 7 to pins 7, 1, 2 and 6. Pins 3 and 4 to plus. Pin 5 gets HOLD: from pin 13 of the second copy to the first translator, and from there on to the next.'],
+      add: [...dec('U24', 'U25', 'LE'), ...dec('U23', 'U26', 'U25.5'), ...dec('U22', 'U27', 'U26.5')],
+      why: ['Zolang pootje 5 hoog is, houdt de vertaler het oude cijfer vast. Pas als het tellen klaar is, wordt hij laag en neemt hij het nieuwe cijfer over. Zo zie je het tellen niet flikkeren.', 'As long as pin 5 is high, the translator holds on to the old digit. Only when counting is done does it go low and take over the new digit. That way you do not see the counting flicker.'],
+      without: ['Zonder pootje 5 zie je de cijfers razendsnel meetellen. Zonder de vier draadjes blijft het cijfer leeg of fout.', 'Without pin 5 you see the digits counting along at lightning speed. Without the four leads the digit stays empty or wrong.'] });
+    const SEG_OUT: Record<string, number> = { a: 13, b: 12, c: 11, d: 10, e: 9, f: 15, g: 14 };
+    const show = (id: string, row: number, n: string): Part[] => {
+      const d = SEG(row, n, 6);
+      P.take([d]);
+      return [name(d, [['Honderdtallen', 'Tientallen', 'Eenheden'][['N100', 'N10', 'N1'].indexOf(n)], ['Hundreds', 'Tens', 'Units'][['N100', 'N10', 'N1'].indexOf(n)]]),
+        R(P.hole(segHole(d, 3)), P.railBy(segHole(d, 3), '-'), 220), ...SEGMENTS.map((sg) => k.wire(id + '.' + SEG_OUT[sg], segHole(d, SEG_PINS[sg]), 'blue'))];
+    };
+    const shows = [show('U25', 12, 'N100'), show('U26', 32, 'N10'), show('U27', 52, 'N1')];
+    for (const [i, part] of shows.entries()) specs.push({
+      title: [['Het schermpje van de honderdtallen, over de gleuf. Eén stroomrem van 220 naar min, en zeven draadjes van de vertaler naar de streepjes.', 'Nu het schermpje van de tientallen, op dezelfde manier.', 'En het schermpje van de eenheden.'][i], ['The display for the hundreds, across the gap. One 220 brake to minus, and seven leads from the translator to the bars.', 'Now the display for the tens, in the same way.', 'And the display for the units.'][i]],
+      add: part,
+      why: [['Lees bord 6 van links naar rechts als je het met de rij j naar boven legt: honderdtallen, tientallen, eenheden. Drie cijfers op een rij.', 'Elk streepje krijgt zijn eigen draadje, net als in de les Cijfers op een schermpje.', 'Nu zie je het hele getal tot 255 als gewone cijfers.'][i], ['Read board 6 from left to right when you lay it with row j at the top: hundreds, tens, units. Three digits in a row.', 'Every bar gets its own lead, just like in the lesson Digits on a display.', 'Now you see the whole number up to 255 as ordinary digits.'][i]],
+      without: ['Zonder stroomrem krijgen de streepjes te veel stroom. Mist er een draadje, dan blijft dat streepje uit.', 'Without the brake the bars get too much current. If a lead is missing, that bar stays off.'] });
+    specs.push({ title: ['Sluit de voeding aan op bord 1 en druk één keer op Wis.', 'Connect the power to board 1 and press Clear once.'], add: [PWR('L')],
+      why: ['Na een paar honderdste seconde staat 000 op de schermpjes. Reken iets uit en kijk mee.', 'After a few hundredths of a second the displays show 000. Calculate something and watch.'],
+      without: ['Zonder voeding gebeurt er niets.', 'Without power nothing happens.'] });
+    finish(cijfers(), specs, 6);
+  }
+
   const nl = lessons.map((l) => lessonOf(l.meta, l.specs, l.boards, 0, names));
   const en = lessons.map((l, i) => {
     const e = lessonOf(l.meta, l.specs, l.boards, 1, names);
@@ -728,4 +809,57 @@ function delen(): Meta {
   };
 }
 
-void PRESS; void LOOSE; void fast;
+function cijfers(): Meta {
+  const B = (b: number, x: State = {}) => bits(b, x), X = { H: true }, Dv = { H: true, M: true };
+  const base = delen();
+  const seen = (leds: Leds) => [leds._L2, leds._L1, leds._L0].map((d) => (d === undefined || d < 0 ? ' ' : String(d))).join('');
+  return {
+    ...base,
+    slug: 'drie-cijfers-op-een-rij', id: 31, level: 5,
+    title: ['Drie cijfers op een rij', 'Three digits in a row'], tech: ['Van binair naar decimaal', 'From binary to decimal'],
+    goal: ['Laat je rekenmachine het antwoord in gewone cijfers zien, van 000 tot 255, zonder dat je lampjes hoeft op te tellen.', 'Make your calculator show the answer in ordinary digits, from 000 to 255, without having to add up lights.'],
+    intro: {
+      what: ['Drie nieuwe borden: een snelle tikker met een kopie van de teller, drie tientellers en drie cijferschermpjes met hun vertalers.', 'Three new boards: a fast ticker with a copy of the counter, three decimal counters and three digit displays with their translators.'],
+      happens: ['De kopie neemt het getal van de teller over en telt het razendsnel af. Bij elke stap tellen de cijfers 1 op: eenheden, tientallen, honderdtallen. Staat de kopie op 0, dan staat in de cijfers hetzelfde getal, nu in gewone cijfers. Dat gebeurt honderden keren per seconde.', 'The copy takes over the number of the counter and counts it down at lightning speed. At every step the digits count up by 1: units, tens, hundreds. When the copy reaches 0, the digits hold the same number, now in ordinary digits. This happens hundreds of times per second.'],
+      plan: [['Zet een snelle tikker en een kopie van de teller op bord 4.', 'Put a fast ticker and a copy of the counter on board 4.'], ['Zet drie tientellers op bord 5.', 'Put three decimal counters on board 5.'], ['Zet drie vertalers en drie schermpjes op bord 6.', 'Put three translators and three displays on board 6.'], ['Reken 17 gedeeld door 5 en lees het antwoord af.', 'Calculate 17 divided by 5 and read the answer.']],
+      learn: ['Je ziet hoe een computer van lampjestaal (binair) gewone cijfers maakt: door te tellen. Je leert ook waarom een schermpje een vasthouder nodig heeft, zodat je het tellen niet ziet flikkeren.', 'You see how a computer turns light language (binary) into ordinary digits: by counting. You also learn why a display needs a latch, so that you do not see the counting flicker.'],
+    },
+    tryText: ['Druk op Wis: de schermpjes laten 000 zien. Zet B op 200 en druk op =. Kijk hoe de lampjes 128 en 64 en 8 branden, en de schermpjes gewoon 200 zeggen. Deel daarna door 7.', 'Press Clear: the displays show 000. Set B to 200 and press =. See how the lights 128, 64 and 8 are on, while the displays simply say 200. Then divide by 7.'],
+    predict: {
+      q: ['De lampjes van het geheugen 64, 32 en 4 branden. Wat zeggen de drie schermpjes?', 'The memory lights 64, 32 and 4 are on. What do the three displays say?'],
+      opts: [['100', '100'], ['643', '643'], ['064', '064']], a: 0,
+      why: ['64 + 32 + 4 = 100. De kopie telt 100 stappen af, en de cijfers tellen 100 stappen op: 0 honderdtallen... tot 1 honderdtal, 0 tientallen en 0 eenheden.', '64 + 32 + 4 = 100. The copy counts down 100 steps, and the digits count up 100 steps: until 1 hundred, 0 tens and 0 units.'],
+      set: [{ W: true }, {}, ...press(B(100)), ...tick(B(100), 2), ...fast(B(100), 110), B(0)],
+    },
+    inputs: [...base.inputs, { id: 'fast', label: ['Snelle tikker', 'Fast ticker'], kind: 'fast' }],
+    say: (lang) => (s, leds = {}) => {
+      const r = leds._R ?? 0, kk = (leds._Kh ?? 0) * 16 + (leds._Kl ?? 0), d = seen(leds);
+      if (s.W || s.E || leds._U) return base.say(lang)(s, leds);
+      if (d.trim() === '') return ['De schermpjes zijn nog leeg. Zodra de snelle tikker loopt, verschijnt het getal.', 'The displays are still empty. As soon as the fast ticker runs, the number appears.'][lang];
+      if (s.H && s.M && kk !== r) return ['De schermpjes zeggen ', 'The displays say '][lang] + d + ['. Dat is het antwoord van de deling. De rest staat in de rode lampjes: ', '. That is the answer of the division. The remainder is in the red lights: '][lang] + r + '.';
+      return ['In het geheugen staat ', 'The memory holds '][lang] + r + ['. De schermpjes zeggen ', '. The displays say '][lang] + d + ['. Zelfde getal, andere taal.', '. Same number, different language.'][lang];
+    },
+    help: [
+      [['Blijven de schermpjes leeg?', 'Do the displays stay empty?'], ['Kijk naar de snelle tikker op bord 4: het schijfje van 100 nF, de twee stroomremmen en het draadje van pootje 4 naar plus. Kijk ook naar de stroomrem van 220 bij elk schermpje en naar pootje 3 en 4 van de 74HC4511.', 'Check the fast ticker on board 4: the 100 nF disc, the two brakes and the lead from pin 4 to plus. Also check the 220 brake at every display and pins 3 and 4 of the 74HC4511.']],
+      [['Flikkeren de cijfers of tellen ze zichtbaar mee?', 'Do the digits flicker or visibly count along?'], ['Pootje 5 van elke 74HC4511 moet naar pootje 13 van de tweede 74HC193 op bord 4. Dat draadje houdt het cijfer vast tijdens het tellen.', 'Pin 5 of every 74HC4511 must go to pin 13 of the second 74HC193 on board 4. That lead holds the digit while counting.']],
+      [['Klopt alleen de eenheid, of springen de tientallen niet door?', 'Are only the units right, or do the tens not move on?'], ['Volg de draadjes van pootje 12 van de eenheden naar pootje 5 van de tientallen, en van daar naar de honderdtallen.', 'Follow the leads from pin 12 of the units to pin 5 of the tens, and from there to the hundreds.']],
+      [['Is een streepje steeds uit of steeds aan?', 'Is one bar always off or always on?'], ['Volg de zeven blauwe draadjes van de 74HC4511 naar het schermpje. Kijk of het puntje van het schermpje aan de goede kant zit.', 'Follow the seven blue leads from the 74HC4511 to the display. Check that the dot of the display is on the right side.']],
+    ],
+    snap: ['Lampjestaal omzetten in gewone cijfers is tellen. De kopie telt het getal af, en bij elke stap tellen de tientellers op. Na 9 geeft een tienteller zijn buurman een tik. Is de kopie op 0, dan houden de vertalers het cijfer vast tot de volgende ronde klaar is.', 'Turning light language into ordinary digits is counting. The copy counts the number down, and at every step the decimal counters count up. After 9 a decimal counter gives its neighbour a tick. When the copy reaches 0, the translators hold the digit until the next round is done.'],
+    names: ['decoder', 'teller', 'binair'],
+    deeper: [
+      { level: 1, h: ['Waarom staat er 017 en niet 17?', 'Why does it say 017 and not 17?'], p: ['Je machine laat altijd drie cijfers zien, ook de nullen vooraan. Een zakrekenmachine dooft die nullen. Dat kan met pootje 4 van de 74HC4511: laag maakt het schermpje leeg. Kun jij bedenken wanneer het honderdtal leeg moet zijn?', 'Your machine always shows three digits, including the zeros at the front. A pocket calculator blanks those zeros. You can do that with pin 4 of the 74HC4511: low makes the display empty. Can you work out when the hundreds should be blank?'] },
+      { level: 1, h: ['Hoe snel gaat dit?', 'How fast is this?'], p: ['Voor 255 telt de kopie 255 stappen. De snelle tikker doet dat in ongeveer een halve seconde, en begint dan opnieuw. Daarom zie je het nieuwe getal bijna meteen.', 'For 255 the copy counts 255 steps. The fast ticker does that in about half a second, and then starts again. That is why you see the new number almost at once.'] },
+      { level: 2, h: ['BCD', 'BCD'], p: ['Een 74HC192 bewaart één cijfer van 0 tot 9 in vier lampjes. Dat heet BCD (binary coded decimal). Drie BCD-cijfers samen zijn 12 bits voor een getal tot 999. Rekenmachines en klokken gebruiken BCD vaak, omdat het makkelijk naar een schermpje gaat.', 'A 74HC192 keeps one digit from 0 to 9 in four lights. That is called BCD (binary coded decimal). Three BCD digits together are 12 bits for a number up to 999. Calculators and clocks often use BCD, because it goes easily to a display.'] },
+      { level: 2, h: ['Vasthouden (latch)', 'Latch'], p: ['Pootje 5 van de 74HC4511 heet LE (latch enable). Is het hoog, dan houdt de vertaler het laatste cijfer vast, wat er ook binnenkomt. Zo zie je alleen het eindgetal van elke ronde. Dezelfde truc zit in elk schermpje dat snel ververst wordt.', 'Pin 5 of the 74HC4511 is called LE (latch enable). When it is high, the translator holds the last digit, whatever comes in. That way you only see the final number of every round. The same trick is in every display that refreshes quickly.'] },
+    ],
+    challenge: ['Reken 9 × 9 uit en kijk wanneer de schermpjes het antwoord laten zien: na elke stap of pas aan het eind? Wat zeggen de schermpjes na 100 gedeeld door 7?', 'Calculate 9 × 9 and watch when the displays show the answer: after every step or only at the end? What do the displays say after 100 divided by 7?'],
+    coach: ['Laat je kind een getal in lampjes lezen en vergelijken met de schermpjes. Vraag hoe het zelf van 64 + 32 + 4 naar 100 komt: ook door op te tellen. Dat doet de machine ook, alleen veel sneller.', 'Ask your child to read a number in lights and compare it with the displays. Ask how they get from 64 + 32 + 4 to 100 themselves: also by adding. The machine does the same, only much faster.'],
+    sequence: [
+      { W: true }, {}, ...fast({}, 3), ...press(B(12)), ...tick(B(12), 2), ...fast(B(12), 17),
+      ...press(B(5, Dv)), ...tick(B(5, Dv), 3), ...fast(B(5, Dv), 6), ...press(B(1, X)), ...tick(B(1, X), 2), { ...B(1, X), fast: true }, ...tick(B(1, X), 1), ...fast(B(1, X), 4),
+    ],
+  };
+}
+
+void PRESS; void LOOSE;

@@ -108,7 +108,11 @@ export const niveausEn: LevelTexts = {
   },  'delen-met-rest': {
     bouwer: { learn: 'Dividing is repeated subtracting: the counter counts how often B fits in the memory, and the carry of the adder says when it no longer fits.', snap: 'Each tick the arithmetic unit subtracts B and the counter counts one up. As soon as the adder would have to borrow, the carry becomes 0 and the BUSY flip-flop stops the machine. The counter is the quotient, the accumulator the remainder.' },
     maker: { learn: 'Integer division with remainder by repeated subtraction, using the ALU carry-out as a comparator.', snap: 'For A − B in two’s complement, C4 = 1 exactly when A ≥ B (no borrow). That is the stop condition. The number of cycles is the quotient, so O(n); real processors use restoring or non-restoring division in O(bits) steps.' },
+  },  'drie-cijfers-op-een-rij': {
+    bouwer: { learn: 'You turn a binary number into decimal by counting: a copy counts down, three decade counters count up.', snap: 'The copy (two 74HC193) takes over the counter and counts down on a fast clock. At every step three 74HC192 count up, and after 9 they give their neighbour a tick. At 0 the 74HC4511s take over the digit and hold it.' },
+    maker: { learn: 'Binary-to-BCD conversion by counting down, with a cascade of 74HC192 decade counters and latched 74HC4511 decoders.', snap: 'The conversion takes n clock cycles plus three for loading and clearing, so at most 258 on a 555 of a few kHz. Faster is double dabble (shift-and-add-3) in eight steps. LE on the borrow output keeps you from seeing the intermediate states.' },
   },
+
 
   'de-omkeerder': {
     bouwer: { learn: 'With one transistor you make a NOT gate: the output is always the opposite of the input.', snap: 'Press, and the transistor conducts and the current takes the short way past the LED. Release, and the current flows through the LED. 1 becomes 0 and 0 becomes 1.' },

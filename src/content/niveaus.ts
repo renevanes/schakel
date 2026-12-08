@@ -114,7 +114,11 @@ export const niveausNl: LevelTexts = {
   },  'delen-met-rest': {
     bouwer: { learn: 'Delen is herhaald aftrekken: de teller telt op hoe vaak B in het geheugen past, en de overdracht van de opteller zegt wanneer het niet meer past.', snap: 'Bij elke tik trekt de rekeneenheid B af en telt de teller één op. Zodra de opteller zou moeten lenen, wordt de overdracht 0 en zet de BEZIG-flipflop de machine stil. De teller is het quotiënt, de accumulator de rest.' },
     maker: { learn: 'Integer-deling met rest via herhaald aftrekken, met de carry-out van de ALU als vergelijker.', snap: 'Bij A − B via tweecomplement is C4 = 1 precies als A ≥ B (geen borrow). Dat is de stopconditie. Het aantal cycli is het quotiënt, dus O(n); echte processors gebruiken restoring of non-restoring division in O(bits) stappen.' },
+  },  'drie-cijfers-op-een-rij': {
+    bouwer: { learn: 'Een binair getal maak je decimaal door te tellen: een kopie telt af, drie tientellers tellen op.', snap: 'De kopie (twee 74HC193) neemt de teller over en telt af op een snelle klok. Bij elke stap tellen drie 74HC192 op, die na 9 hun buurman een tik geven. Op 0 nemen de 74HC4511’s het cijfer over en houden het vast.' },
+    maker: { learn: 'Binair-naar-BCD-conversie door af te tellen, met een cascade van 74HC192 decadetellers en gelatchte 74HC4511-decoders.', snap: 'De conversie kost n klokcycli plus drie voor laden en wissen, dus maximaal 258 op een 555 van een paar kHz. Sneller gaat met double dabble (shift-and-add-3) in acht stappen. LE op de borrow-uitgang voorkomt dat je de tussenstanden ziet.' },
   },
+
 
   'de-omkeerder': {
     bouwer: { learn: 'Met één transistor maak je een NOT-poort: de uitgang is altijd het omgekeerde van de ingang.', snap: 'Druk je, dan geleidt de transistor en neemt de stroom de kortere weg langs de LED. Laat je los, dan gaat de stroom door de LED. 1 wordt 0 en 0 wordt 1.' },

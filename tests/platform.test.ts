@@ -107,7 +107,7 @@ describe('de bestellijst', () => {
   it('maakt een mandjeslink voor DigiKey en een plaklijst voor TME', () => {
     const plan = planOrder(nl, everything());
     const dk = plan.filter((l) => l.pick.shop === 'DigiKey'), tme = plan.filter((l) => l.pick.shop === 'TME');
-    expect(cartLink('DigiKey', dk)).toMatch(/^https:\/\/www\.digikey\.nl\/classic\/ordering\/fastadd\.aspx\?part1=296-14537-5-ND&qty1=1/);
+    expect(cartLink('DigiKey', dk)).toMatch(/^https:\/\/www\.digikey\.nl\/classic\/ordering\/fastadd\.aspx\?part1=296-14537-5-ND&qty1=\d+&/);
     expect(quickOrder('TME', tme)!.text.split('\n')).toEqual(tme.map((l) => l.pick.sku + ' ' + l.n));
     expect(cartLink('TinyTronics', plan.filter((l) => l.pick.shop === 'TinyTronics'))).toBeNull();
     expect(cartLink('DigiKey', [])).toBeNull();

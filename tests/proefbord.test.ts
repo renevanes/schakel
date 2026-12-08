@@ -87,7 +87,8 @@ describe('een les op het proefbord', () => {
     for (const lesson of nl.lessons.filter(l => l.steps[0]?.kept)) {
       const first = lesson.steps[0], old = inheritedParts(lesson.steps), remove = partsStillToRemove(first, old);
       expect(remove, lesson.slug).toHaveLength(first.remove!.length);
-      expect(remove.length).toBeGreaterThan(0);
+      /* Een les die alles laat staan heeft niets om weg te halen. */
+      expect(remove.length > 0 || !first.remove!.length).toBe(true);
       expect(buildProgress([first], old).missing).toEqual([[]]);
       const next = old.filter(p => !remove.includes(p));
       expect(partsStillToRemove(first, next)).toEqual([]);
