@@ -1,5 +1,16 @@
 [
   {
+    "version": "0.66",
+    "date": "2026-12-08",
+    "changes": [
+      "Bij vragen heeft elk antwoord nu een eigen letter, kleur en vorm (A rondje, B driehoek, C vierkant, D ruit), en na het antwoorden zie je een vinkje of een kruisje.",
+      "In een les blijven Vorige en Volgende onderin in beeld, zodat je niet hoeft te scrollen om verder te gaan.",
+      "Op een telefoon is de stappenstrook bovenaan een les één regel die je opzij schuift, met grotere rondjes; je huidige stap schuift vanzelf in beeld.",
+      "Op een laptop of groot scherm staat het prikbord in een les naast de uitleg, en programmeerlessen krijgen meer ruimte.",
+      "Uitklapblokken zijn makkelijker aan te tikken en de footer past ook op een smalle telefoon."
+    ]
+  },
+  {
     "version": "0.65",
     "date": "2026-12-08",
     "changes": [
