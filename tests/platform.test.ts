@@ -4,7 +4,7 @@ import changelog from '../changelog.json';
 import { en } from '../src/content/en';
 import { ui } from '../src/content/en-ui';
 import { nl } from '../src/content/nl';
-import { byShop, cartLink, filterPlan, groupPlan, orderList, partKind, planOrder, quickOrder } from '../src/order';
+import { applyExtra, priceChanges, readShareCode, seenKey, shareCode, shippingCost, byShop, cartLink, filterPlan, groupPlan, orderList, partKind, planOrder, quickOrder } from '../src/order';
 import { decode, encode } from '../src/transfer';
 
 const slug = (title: string) => nl.lessons.find((l) => l.title === title)!.slug;
@@ -78,6 +78,31 @@ describe('de bestellijst', () => {
     expect(filterPlan(nl, plan, { q: '74hc00' }).map((l) => l.id)).toEqual(['c00']);
     const cheap = filterPlan(nl, plan, { sort: 'prijs' }).filter((l) => l.pick.price !== null).map((l) => l.pick.price! * l.n);
     expect(cheap).toEqual([...cheap].sort((a, b) => a - b));
+  });
+  it('telt eigen aantallen en losse onderdelen mee', () => {
+    const base = [{ id: 'led', n: 1 }, { id: 'bb', n: 1 }];
+    expect(applyExtra(base, { led: 2, bb: -1, c00: 1 })).toEqual([{ id: 'led', n: 3 }, { id: 'c00', n: 1 }]);
+    expect(applyExtra(base)).toEqual(base);
+  });
+  it('rekent verzendkosten met de grens voor gratis verzenden', () => {
+    expect(shippingCost({ kosten: 3.95, gratisVanaf: 80 }, 20)).toBe(3.95);
+    expect(shippingCost({ kosten: 3.95, gratisVanaf: 80 }, 80)).toBe(0);
+    expect(shippingCost({ kosten: 2.95 }, 500)).toBe(2.95);
+    expect(shippingCost(undefined, 10)).toBeNull();
+  });
+  it('ziet een prijswijziging per onderdeel en winkel', () => {
+    const plan = planOrder(nl, [{ id: 'led', n: 2 }]), key = seenKey(plan[0]), now = plan[0].pick.price!;
+    expect(priceChanges(plan, { [key]: now })).toEqual({});
+    expect(priceChanges(plan, { [key]: now + 1 })).toEqual({ led: now + 1 });
+    expect(priceChanges(plan, { ['led@Andere winkel']: now + 1 })).toEqual({});
+  });
+  it('deelt een bestellijst als link en leest hem weer terug', () => {
+    const slugs = nl.lessons.filter((l) => l.parts.length).slice(0, 3).map((l) => l.slug);
+    const list = { order: slugs, extra: { led: 2 }, kit: true, mode: 'weinig' as const };
+    expect(readShareCode(shareCode(list), nl)).toEqual(list);
+    expect(shareCode(list)).toMatch(/^[A-Za-z0-9_-]+$/);
+    expect(readShareCode(shareCode({ order: ['bestaat-niet', slugs[0]], extra: { nep: 3 } }), nl)).toEqual({ order: [slugs[0]] });
+    expect(readShareCode('kapot!!', nl)).toBeNull();
   });
   it('maakt een mandjeslink voor DigiKey en een plaklijst voor TME', () => {
     const plan = planOrder(nl, everything());

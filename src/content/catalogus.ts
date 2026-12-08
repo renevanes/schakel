@@ -12,7 +12,9 @@ import type { Offer, PartInfo } from './types';
  * blokkeertBots: de winkel weigert automatische bezoekers; de linkcontrole kan hem niet nakijken.
  * paginaZonderBtw: de prijs die de winkel aan zoekmachines doorgeeft is zonder btw.
  */
-export interface Shop { site: string; soort: 'hobby' | 'groothandel'; koppeling?: 'digikey' | 'tme'; blokkeertBots?: boolean; paginaZonderBtw?: boolean }
+/** verzending: de goedkoopste manier van verzenden naar Nederland, met de grens voor gratis verzenden. bron: de pagina waar het staat. */
+export interface Verzending { kosten: number; gratisVanaf?: number; nagekeken: string; bron: string; uitleg?: string }
+export interface Shop { verzending?: Verzending; site: string; soort: 'hobby' | 'groothandel'; koppeling?: 'digikey' | 'tme'; blokkeertBots?: boolean; paginaZonderBtw?: boolean }
 /**
  * Eén plek waar je een onderdeel kunt kopen. bestelnummer: het nummer van de winkel. verpakking: zoveel stuks zitten er in één keer kopen.
  * nagekeken: de dag waarop de prijs is bekeken (jjjj-mm-dd). opVoorraad: alleen ingevuld als een koppeling de voorraad heeft opgehaald.

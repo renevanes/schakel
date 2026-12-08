@@ -831,3 +831,23 @@ label.check input { width: 22px; height: 22px; accent-color: var(--ok); flex: no
 .omode .chip { flex: 1; text-align: center; }
 .orows label > span > b { display: block; }
 .osum > .chip, .osum > .say { grid-column: 1 / -1; justify-self: start; }
+/* Bestellen: aantallen, waarschuwingen, status en printen */
+.oright { display: flex; flex-direction: column; align-items: flex-end; gap: 4px; }
+.ostep { display: inline-flex; align-items: center; border: 1px solid var(--line); border-radius: 99px; overflow: hidden; }
+.ostep button { width: 36px; height: 34px; border: 0; background: var(--surface); color: var(--ink); font: 700 18px var(--body); }
+.ostep b { min-width: 26px; text-align: center; font-variant-numeric: tabular-nums; }
+.owarn { color: #b4541a; }
+.oadd { display: flex; flex-direction: column; gap: 4px; font-size: 14px; color: var(--muted); }
+.osum > .price small { display: block; font: 400 13px var(--body); color: var(--muted); text-align: right; }
+.osum > .oacts, .osum > .oshared, .osum > textarea, .osum > #osay { grid-column: 1 / -1; }
+.osum > #osay:empty { display: none; }
+.oshop.done > summary b { color: var(--muted); }
+.oshop .pill { font-size: 12px; padding: 2px 8px; vertical-align: 2px; }
+#oprint { display: none; }
+@media print {
+  .head, .dock, .sheet, .buddy { display: none !important; }
+  #view:has(#oprint) > :not(#oprint) { display: none !important; }
+  #oprint { display: block; color: #000; }
+  #oprint table { width: 100%; border-collapse: collapse; margin-bottom: 12px; }
+  #oprint td { border-bottom: 1px solid #ccc; padding: 4px 6px; }
+}
