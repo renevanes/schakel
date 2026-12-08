@@ -15,15 +15,10 @@ export function parseCourseHash(hash: string): CourseStop | undefined {
   if (chapter && level && page) return { chapter, level, page, backToTask: page === 'opdracht' };
 }
 
-export function practiceHash(chapter: CourseChapter, level: Level, work?: 'real' | 'digital'): string {
-  return 'les-' + chapter.practice.lesson + '?terug=' + courseHash(chapter, level, true) + (work ? '&werk=' + work : '');
-}
-
-export function parseLessonHash(hash: string): { id: number; returnTo?: string; work?: 'real' | 'digital' } | undefined {
+/** Een leslink: les-<nummer>, eventueel met ?werk=real of digital. Een oude terugweg (?terug=) wordt genegeerd. */
+export function parseLessonHash(hash: string): { id: number; work?: 'real' | 'digital' } | undefined {
   const match = /^les-(\d+)(?:\?(.+))?$/.exec(hash);
   if (!match) return;
-  const id = Number(match[1]), params = new URLSearchParams(match[2]);
-  const back = params.get('terug') ?? '', stop = parseCourseHash(back), mode = params.get('werk');
-  return { id, returnTo: stop?.backToTask && stop.chapter.practice.lesson === id ? back : undefined,
-    ...(mode === 'real' || mode === 'digital' ? {work: mode} : {}) };
+  const mode = new URLSearchParams(match[2]).get('werk');
+  return { id: Number(match[1]), ...(mode === 'real' || mode === 'digital' ? {work: mode} : {}) };
 }

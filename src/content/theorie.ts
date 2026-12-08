@@ -56,7 +56,7 @@ export const theory: TheoryPart[] = [
         ],
       },
       {
-        slug: 'n-en-p', title: 'N en P', sub: 'Silicium met een extraatje', icon: 'np',
+        slug: 'n-en-p', title: 'N en P', sub: 'Silicium met een extraatje', icon: 'np', lesson: 'de-onzichtbare-vinger',
         cards: [
           { h: 'Een snufje erbij', p: 'Fabrieken stoppen een heel klein beetje van een andere stof in het silicium. Dat heet doteren. Zo kiezen ze of het silicium extra elektronen krijgt of juist gaten.', w: { t: 'doping' } },
           { h: 'N: extra elektronen', p: 'In N-silicium zitten losse elektronen extra. N staat voor negatief, omdat elektronen negatief geladen zijn. Ze kunnen vrij bewegen.' },

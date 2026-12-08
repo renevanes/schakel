@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { beginner } from '../src/content/course-beginner';
 import { programState } from '../src/course-demo';
 import { course, levels } from '../src/content/course';
-import { courseHash, coursePages, parseCourseHash, parseLessonHash, practiceHash } from '../src/course-route';
+import { courseHash, coursePages, parseCourseHash, parseLessonHash } from '../src/course-route';
 import { nl } from '../src/content/nl';
 import { en } from '../src/content/en';
 import { theory } from '../src/content/theorie';
@@ -34,31 +34,21 @@ describe('leerlijn naast de bouwopdrachten', () => {
     expect(nl.lessons.find(l => l.id === course.at(-1)?.practice.lesson)?.slug).toBe('eerste-programma');
   });
 
-  it('geeft iedere opdracht een terugweg naar het juiste hoofdstuk, niveau en de vraag', () => {
-    for (const chapter of course) for (const level of levels) {
-      expect(parseCourseHash(courseHash(chapter, level))).toEqual({ chapter, level, page:'intro', backToTask:false });
-      const lesson = parseLessonHash(practiceHash(chapter, level));
-      expect(lesson?.id).toBe(chapter.practice.lesson);
-      expect(parseCourseHash(lesson!.returnTo!)).toEqual({ chapter, level, page:'opdracht', backToTask:true });
-    }
-  });
-
-  it('linkt naar één kaart en kan direct naar dezelfde opdracht in beide werkmodi', () => {
-    for (const chapter of course) for (const level of levels) {
-      for (const page of coursePages) expect(parseCourseHash(courseHash(chapter, level, page))?.page).toBe(page);
-      for (const work of ['real', 'digital'] as const) {
-        expect(parseLessonHash(practiceHash(chapter, level, work))).toMatchObject({
-          id: chapter.practice.lesson, work, returnTo: courseHash(chapter, level, 'opdracht'),
-        });
-      }
-    }
-  });
-
-  it('laat oude leslinks werken en negeert een terugweg voor een andere opdracht', () => {
-    expect(parseLessonHash('les-19')).toEqual({ id:19, returnTo:undefined });
-    expect(parseLessonHash('les-19?terug=cursus-programma-ontwerpen-opdracht')?.returnTo).toBeUndefined();
+  it('stuurt oude hoofdstuklinks naar de les waar de theorie nu in staat', () => {
+    for (const chapter of course) for (const level of levels) for (const page of coursePages)
+      expect(parseCourseHash(courseHash(chapter, level, page))?.chapter.practice.lesson).toBe(chapter.practice.lesson);
     expect(parseCourseHash('cursus-onbekend-ontwerpen')).toBeUndefined();
     expect(parseCourseHash('cursus-opteller-extra')).toBeUndefined();
+  });
+
+  it('laat oude leslinks werken, ook met een terugweg of werkmodus', () => {
+    expect(parseLessonHash('les-19')).toEqual({ id:19 });
+    expect(parseLessonHash('les-19?terug=cursus-programma-ontwerpen-opdracht')).toEqual({ id:19 });
+    expect(parseLessonHash('les-19?werk=digital')).toEqual({ id:19, work:'digital' });
+  });
+
+  it('geeft elk hoofdstuk precies één les, zodat de theorie maar op één plek staat', () => {
+    expect(new Set(course.map(ch => ch.practice.lesson)).size).toBe(course.length);
   });
 });
 

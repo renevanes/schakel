@@ -1,3 +1,4 @@
+import { course } from './content/course';
 /** Sam: dezelfde schuine kuif, turquoise werkjas en gele schoudertas in les, portret en chat. */
 import { t } from './i18n';
 import './sam.css';
@@ -57,36 +58,39 @@ export function samPortrait(): string {
     '<g transform="translate(34 63) scale(1.09)">'+jacket()+'</g><g transform="translate(35 34) scale(.97)">'+face(false)+'</g></svg>';
 }
 
+/** De les waar de theorie van een hoofdstuk uit de leerlijn in staat. */
+const chapterLesson = (key: string): string => '#les-' + (course.find(ch => ch.key === key)?.practice.lesson ?? '');
+
 /** Alleen vooraf geschreven leshulp. Geen netwerk of leerlinggegevens nodig. */
 export function samTip(hash: string): { text: string; links: readonly [string,string][] } {
   const page=hash.replace(/^#/,'').split('?')[0];
-  const basics: readonly [string,string][]=[['#cursus-schakelaar-begrijpen',t('Begin bij het eerste lampje')],['#leren',t('Bekijk de bouwlessen')]];
-  if (page==='les-9'||page==='theorie-meer-poorten'||page.startsWith('cursus-poorten-')) return {
+  const basics: readonly [string,string][]=[[chapterLesson('schakelaar'),t('Begin bij het eerste lampje')],['#leren',t('Bekijk de lessen')]];
+  if (page==='les-9'||page==='theorie-meer-poorten') return {
     text:t('Verander maar één schakelaar en kijk naar de lamp. Probeer daarna beide schakelaars op 1 te zetten. Zijn de standen gelijk of verschillend?'),
-    links:[['#les-9',t('Speel met de traplamp')],['#cursus-poorten-begrijpen',t('Bekijk de les over poorten')]],
+    links:[['#les-9',t('Speel met de traplamp')],[chapterLesson('poorten'),t('Bekijk de les over poorten')]],
   };
-  if (page.startsWith('cursus-geheugen-')||['les-13','les-15','les-16'].includes(page)) return {
+  if (['les-13','les-15','les-16'].includes(page)) return {
     text:t('Bewaar eerst een 1. Verander alleen de invoer. Kijk of de bewaarde waarde verandert zonder opnieuw op Bewaar te drukken.'),
-    links:[['#cursus-geheugen-begrijpen',t('Bekijk de les over geheugen')]],
+    links:[[chapterLesson('geheugen'),t('Bekijk de les over geheugen')]],
   };
-  if (page.startsWith('cursus-klok-')||['les-14','les-22'].includes(page)) return {
+  if (['les-14','les-22'].includes(page)) return {
     text:t('Let op het moment van de tik. Verandert de teller bij elke tik, of ook tussen twee tikken?'),
-    links:[['#cursus-klok-begrijpen',t('Bekijk de les over de klok')]],
+    links:[[chapterLesson('klok'),t('Bekijk de les over de klok')]],
   };
-  if (page.startsWith('cursus-getallen-')||page==='les-10') return {
+  if (page==='les-10') return {
     text:t('Maak eerst 7 met de lampjes voor 4, 2 en 1. Maak daarna 8 met één lampje. Hoeveel lampjes moet je omzetten?'),
-    links:[['#cursus-getallen-begrijpen',t('Bekijk de les over getallen')]],
+    links:[[chapterLesson('getallen'),t('Bekijk de les over getallen')]],
   };
-  if (page.startsWith('cursus-programma-')||page==='les-20'||page==='les-23') return {
+  if (page==='les-20'||page==='les-23') return {
     text:t('Volg het werkgetal en het scherm apart. Voorspel wat je ziet als TONEN vóór ERBIJ komt.'),
-    links:[['#cursus-programma-begrijpen',t('Bekijk de les over programma’s')]],
+    links:[[chapterLesson('programma'),t('Bekijk de les over programma’s')]],
   };
-  if (page.startsWith('cursus-')||page.startsWith('theorie')) return {
+  if (page.startsWith('theorie')) return {
     text:t('Lees eerst de vraag en doe dan het proefje. Verander steeds één ding; zo kun je zien waardoor de uitkomst verandert.'),
-    links:[['#theorie',t('Naar het overzicht')]],
+    links:[['#leren',t('Naar de lessen')]],
   };
   return {
-    text:/^les-\d+$/.test(page) ? t('Probeer de schakeling eerst op je scherm. Ga daarna naar Bouwen en vergelijk je eigen bord met het plaatje.') : t('Begin zonder spullen: kies het eerste lampje. Als je weet waarom het brandt, kun je het zelf gaan bouwen.'),
+    text:/^les-\d+$/.test(page) ? t('Probeer de schakeling eerst op je scherm. Ga daarna naar de bouwstap en vergelijk je eigen bord met het plaatje.') : t('Begin zonder spullen: kies het eerste lampje. Als je weet waarom het brandt, kun je het zelf gaan bouwen.'),
     links:basics,
   };
 }

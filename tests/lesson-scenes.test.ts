@@ -43,10 +43,11 @@ describe('visuele lessen',()=>{
 describe('Sam op de trap en in de leshulp',()=>{
   it('gebruikt passende tips bij de les, ook met een teruglink',()=>{
     expect(samTip('#les-9?terug=cursus-poorten-begrijpen-opdracht').links[0][0]).toBe('#les-9');
-    expect(samTip('#cursus-geheugen-begrijpen').links[0][0]).toBe('#cursus-geheugen-begrijpen');
-    expect(samTip('#les-20').links[0][0]).toBe('#cursus-programma-begrijpen');
-    expect(samTip('#les-'+get('de-tikker').id).links[0][0]).toBe('#cursus-klok-begrijpen');
-    expect(samTip('#les-'+get('het-geheugenvakje').id).links[0][0]).toBe('#cursus-geheugen-begrijpen');
+    const lesson = (key: string) => '#les-' + course.find(ch => ch.key === key)!.practice.lesson;
+    expect(samTip('#les-20').links[0][0]).toBe(lesson('programma'));
+    expect(samTip('#les-'+get('de-tikker').id).links[0][0]).toBe(lesson('klok'));
+    expect(samTip('#les-'+get('het-geheugenvakje').id).links[0][0]).toBe(lesson('geheugen'));
+    expect(JSON.stringify(samTip('#start').links)).not.toContain('cursus-');
   });
   it('geeft de trapanimatie een nieuwe offset zonder van bestemming te wisselen',()=>{
     const l=get('de-traplamp'), ms=samWalkElapsed(100,480);
