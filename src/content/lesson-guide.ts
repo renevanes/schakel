@@ -30,6 +30,7 @@ const estimates: Record<string, Estimate> = {
   'rekenen-tot-255': [80, 130, 3],
   'de-telmachine': [90, 150, 3],
   'keer-met-de-tikker': [150, 240, 3],
+  'delen-met-rest': [60, 100, 3],
 };
 
 export function lessonEstimate(slug: string): Estimate {
