@@ -133,7 +133,7 @@ function renderLesson(id: number, returnTo?: string, work?: 'real' | 'digital'):
     (returnTo ? '<div class="row"><a class="btn" href="#' + returnTo + '">' + t('Terug naar je hoofdstuk') + '</a></div>' : '') +
     '<div class="bar" aria-hidden="true"><i id="phase-bar"></i></div>' +
     '<div id="lesson-modes" class="stack"></div>' +
-    (built ? '<div class="stage" id="stage" hidden><div class="views"><button type="button" data-view="top">' + t('Van boven') + '</button><button type="button" data-view="all">' + t('Hele bord') + '</button></div><span class="hint">' + t('Sleep om te draaien') + '</span></div>' : '') +
+    (built ? '<div class="stage" id="stage" hidden><div class="views"><button type="button" data-view="top">' + icon('grid') + t('Van boven') + '</button><button type="button" data-view="all">' + icon('cube') + t('Hele bord') + '</button></div><span class="hint">' + t('Sleep om te draaien') + '</span></div>' : '') +
     '<section id="card" class="stack"></section>';
   const card = $('#card');
   card.addEventListener('animationend',e=>{ if(e.animationName==='stair-walk') { walkStarted=undefined; finishSamWalk(card,floor); } });
@@ -199,7 +199,7 @@ function renderLesson(id: number, returnTo?: string, work?: 'real' | 'digital'):
         const extra = (scene ? storyFigure(L) || ioFigure(L) : '') || loopFigure(L);
         return buildReward + '<h2>' + t('Zo zit het') + '</h2>' + extra + snapSteps(L.snap) +
           '<h3>' + t('Zo heet het echt') + '</h3><p class="note">' + t('Tik op een kaartje om het echte woord te zien.') + '</p><div class="flips">' +
-          L.names.map((n) => { const g = C.glossary[n]; return '<details class="flip"><summary><span>' + (g.kid ?? g.t) + '</span><b aria-hidden="true">?</b></summary><strong>' + g.t + '</strong><span>' + g.s + '</span><button class="link" type="button" data-term="' + n + '">' + t('Meer weten') + '</button></details>'; }).join('') +
+          L.names.map((n) => { const g = C.glossary[n]; return '<details class="flip"><summary><span>' + (g.kid ?? g.t) + '</span><b aria-hidden="true">?</b></summary><strong>' + g.t + '</strong><span>' + g.s + '</span><button class="link" type="button" data-term="' + n + '">' + icon('info') + t('Meer weten') + '</button></details>'; }).join('') +
           '</div><p class="note">' + t('Deze les heet in vaktaal: ') + L.tech + '.</p><div class="row"><button class="btn" type="button" data-go="-1">' + t('Terug') + '</button><button class="btn primary" type="button" data-done>' + t('Les klaar') + '</button></div>';
       }
       case 'verder': {

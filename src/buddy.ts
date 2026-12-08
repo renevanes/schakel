@@ -3,6 +3,7 @@ import config from './buddy-config.json';
 import { answerHtml, forServer, newSession, pageSummary, type Turn } from './buddy-core';
 import { lang, t } from './i18n';
 import { samPortrait, samTip } from './sam';
+import { icon } from './icons';
 
 const KEY = 'schakel.maatje';
 const OK_KEY = 'schakel.maatje.ok';
@@ -52,14 +53,14 @@ export function mountBuddy(): void {
     '<p class="buddy-note"></p>';
   const q = <E extends HTMLElement>(s: string) => panel.querySelector<E>(s)!;
   q('.sam-buddy-name small').textContent = buddyUrl ? t('AI-maatje') : t('Leshulp');
-  q('.buddy-new').textContent = t('Nieuw gesprek');
+  q('.buddy-new').innerHTML = icon('plus') + t('Nieuw gesprek');
   q('.buddy-new').hidden = !buddyUrl;
-  q('.buddy-close').textContent = t('Sluiten');
+  q('.buddy-close').innerHTML = icon('x') + t('Sluiten');
   q('.buddy-close').setAttribute('aria-label', t('Hulp van Sam sluiten'));
   const log = q('.buddy-log'), form = q<HTMLFormElement>('form'), input = q<HTMLTextAreaElement>('textarea'), send = q<HTMLButtonElement>('form button');
   input.placeholder = t('Typ je vraag…');
   input.setAttribute('aria-label', t('Je vraag'));
-  send.textContent = t('Stuur');
+  send.innerHTML = icon('send') + t('Stuur');
   q('.buddy-note').textContent = buddyUrl ?
     t('Sam is een computer (AI) en kan zich vergissen. Kijk het na in de les.') :
     t('Deze tips werken ook zonder internet.');

@@ -40,6 +40,23 @@ const P: Record<string, string> = {
   bulb: 'M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2.1h5c0-.9.4-1.6 1-2.1A6 6 0 0 0 12 3z',
   rotate: 'M20 12a8 8 0 1 1-2.3-5.7L20 8.5M20 4v4.5h-4.5',
   flip: 'M12 3v18M8 7l-5 5 5 5V7zM16 7l5 5-5 5V7z',
+  up: 'M12 19V5M6 11l6-6 6 6',
+  down: 'M12 5v14M6 13l6 6 6-6',
+  plus: 'M12 5v14M5 12h14',
+  minus: 'M5 12h14',
+  share: 'M18 5m-3 0a3 3 0 1 0 6 0a3 3 0 1 0-6 0M6 12m-3 0a3 3 0 1 0 6 0a3 3 0 1 0-6 0M18 19m-3 0a3 3 0 1 0 6 0a3 3 0 1 0-6 0M8.6 13.5l6.8 4M15.4 6.5l-6.8 4',
+  print: 'M7 9V3h10v6M7 18H4v-8h16v8h-3M7 14h10v7H7z',
+  filter: 'M4 5h16l-6 7.5V19l-4 2v-8.5z',
+  inbox: 'M4 13h4l1.5 3h5l1.5-3h4M4 13l2.5-8h11l2.5 8v6H4z',
+  list: 'M9 6h11M9 12h11M9 18h11M4.5 6h.01M4.5 12h.01M4.5 18h.01',
+  swap: 'M7 4L3 8l4 4M3 8h14M17 20l4-4-4-4M21 16H7',
+  pause: 'M8 5v14M16 5v14',
+  step: 'M6 5v14l9-7zM18 5v14',
+  stop: 'M6 6h12v12H6z',
+  power: 'M12 3v9M6.3 7a8 8 0 1 0 11.4 0',
+  clock: 'M12 12m-9 0a9 9 0 1 0 18 0a9 9 0 1 0-18 0M12 7v5l3 2',
+  box: 'M3 8l9-4 9 4-9 4zM3 8v9l9 4 9-4V8M12 12v9',
+  send: 'M4 12l16-8-6 16-3-7zM11 13l9-9',
 };
 
 /** Een icoon als stukje SVG. Het kleurt mee met de tekst. */
@@ -53,10 +70,34 @@ const RULES: [RegExp, string][] = [
   [/^(←|terug|vorige|back|previous|go back)/i, 'back'],
   [/^(laat zien|show me|bekijk|watch|kijk)/i, 'eye'],
   [/^(begin|start|speel|play)/i, 'play'],
-  [/^(nee|no\b|not yet)/i, 'x'],
+  [/^(nee|no\b|not yet|toch niet|houd mijn|keep my|sluit|close)/i, 'x'],
+  [/(kopieer|kopiëren|dupliceer|copy|duplicate)/i, 'copy'],
+  [/(alles is binnen|everything has arrived|arrived)/i, 'inbox'],
+  [/(ongedaan|undo)/i, 'undo'],
+  [/(omdraai|flip)/i, 'flip'],
+  [/(draai|rotate)/i, 'rotate'],
+  [/(wis|weghalen|leeg|erase|delete|remove|clear)/i, 'trash'],
+  [/^(deel|delen|share)\b/i, 'share'],
+  [/(print)/i, 'print'],
+  [/(filter)/i, 'filter'],
+  [/(pauze|pause)/i, 'pause'],
+  [/^(stop)/i, 'stop'],
+  [/^(tik|tick)$/i, 'clock'],
+  [/(zet over|code|transfer)/i, 'swap'],
+  [/(neem .*over|take )/i, 'save'],
+  [/(installeer|install)/i, 'save'],
+  [/(update)/i, 'again'],
+  [/(bedien|toggle|druk|press)/i, 'power'],
+  [/(controleer|check)/i, 'check'],
+  [/(herstart|restart|terugzetten)/i, 'again'],
+  [/^(toon|show|laat zien)/i, 'eye'],
+  [/^(laat (vol)?lopen|let it run|fill|run)/i, 'play'],
+  [/(doos|kit|box)/i, 'box'],
   [/(klaar|gelukt|^ja\b|^yes|done|finished|ik snap)/i, 'check'],
   [/(opnieuw|nog een keer|again|retry|reset|zet terug|start over)/i, 'again'],
   [/(bestel|winkel|order|shop|kopen|buy)/i, 'cart'],
+  [/(lijst|list)/i, 'list'],
+  [/(voeg .*toe|add )/i, 'plus'],
   [/(oefen|practi|quiz|toets|test je|proef)/i, 'target'],
   [/(bewerk|verander|edit|change)/i, 'pencil'],
   [/(bouw|build|maak|make)/i, 'wrench'],
@@ -68,15 +109,16 @@ const RULES: [RegExp, string][] = [
   [/(les\b|lessen|lesson|leer|learn|theorie|theory|hoofdstuk|chapter|uitleg|lees|read|begrip|term)/i, 'book'],
   [/(uitdaging|challenge|beloning|reward|badge)/i, 'star'],
   [/(idee|tip|hint)/i, 'bulb'],
+  [/(stap|step)/i, 'step'],
 ];
 
-/** Geeft knoppen zonder plaatje een passend icoon. Knoppen met een eigen plaatje of data-noicon blijven zoals ze zijn. */
+/** Geeft knoppen, actiechips en tabbladen zonder plaatje een passend icoon. Knoppen met een eigen plaatje of data-noicon blijven zoals ze zijn. */
 export function decorate(root: ParentNode): void {
-  root.querySelectorAll<HTMLElement>('.btn:not([data-noicon]):not([data-ic])').forEach((b) => {
-    b.dataset.ic = '';
-    if (b.querySelector('svg, img, [aria-hidden="true"]')) return;
+  root.querySelectorAll<HTMLElement>(':is(.btn, .chip:not([aria-pressed]), [role="tab"]):not([data-noicon]):not([data-ic])').forEach((b) => {
+    if (b.querySelector('svg, img, [aria-hidden="true"]')) { b.dataset.ic = ''; return; }
     const text = (b.textContent ?? '').trim();
     if (text.length <= 2) return;
+    b.dataset.ic = '';
     const hit = RULES.find(([re]) => re.test(text));
     if (hit) b.insertAdjacentHTML('afterbegin', icon(hit[1]));
   });

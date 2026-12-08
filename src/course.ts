@@ -40,8 +40,8 @@ export function courseOverview(): string {
   return '<header class="course-welcome" aria-labelledby="course-title"><div class="course-welcome-copy stack">' +
     '<p class="course-tag">' + t('Schakel · Leren') + '</p><h1 id="course-title">' + t('Bouw je eigen computer') + '</h1>' +
     '<p>' + t('Een computer voert opdrachten uit die jij kiest. Hier bouw je er zelf een: van één schakelaar en een lampje tot een machine die rekent, onthoudt en jouw programma uitvoert.') + '</p>' +
-    '<a class="btn course-cta" href="#' + courseHash(next) + '">' + (done === course.length ? t('Lees opnieuw') : done ? t('Ga verder: ') + copy(next.title) : t('Start bij het eerste lampje')) + ' <span aria-hidden="true">→</span></a>' +
-    '<button type="button" class="course-peek" data-course-peek>' + t('Of probeer eerst de machine') + '</button>' +
+    '<a class="btn course-cta" href="#' + courseHash(next) + '">' + icon(done === course.length ? 'again' : done ? 'next' : 'play') + (done === course.length ? t('Lees opnieuw') : done ? t('Ga verder: ') + copy(next.title) : t('Start bij het eerste lampje')) + ' <span aria-hidden="true">→</span></a>' +
+    '<button type="button" class="course-peek" data-course-peek>' + icon('eye') + t('Of probeer eerst de machine') + '</button>' +
     '<p class="course-meta">' + t('Geen voorkennis of onderdelen nodig om te beginnen') + '</p></div>' +
     '<figure class="course-machine"><img src="' + board + '" width="560" height="340" alt=""><figcaption>' + t('Illustratie: een eigen computer met een uitslag op het scherm') + '</figcaption></figure></header>' +
     '<details class="course-teaser card"><summary><span class="course-emblem" aria-hidden="true">' + courseSymbol('programma') + '</span><span><b>' + t('Probeer alvast het eindresultaat') + '</b><small>' + t('Kijk wat er gebeurt als je dezelfde machine een andere volgorde geeft.') + '</small></span></summary>' +

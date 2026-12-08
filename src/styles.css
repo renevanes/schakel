@@ -676,6 +676,10 @@ kbd { font: 600 13px var(--mono); padding: 1px 6px; border: 1px solid var(--line
 .pb-how summary .ic, .pb-tabs .ic, .pb-ed .views .ic { width: 16px; height: 16px; vertical-align: -3px; margin-right: 4px; }
 .pb-ed .views button { display: inline-flex; align-items: center; }
 .btn .ic { width: 20px; height: 20px; flex: none; margin-right: 8px; }
+.chip .ic, .otabs .ic, .buddy header .ic, .stage .views .ic { width: 16px; height: 16px; vertical-align: -3px; margin-right: 6px; flex: none; }
+.ostep .ic, .stepper .ic { width: 16px; height: 16px; vertical-align: middle; }
+.link .ic, .course-peek .ic { width: 16px; height: 16px; vertical-align: -3px; margin-right: 4px; }
+.btn.pb-arrow .ic { margin-right: 0; }
 .pb-ed .pb-bar { position: static; flex-wrap: nowrap; overflow-x: auto; border-radius: 0; border-width: 0 0 1px; padding: 4px 6px; padding-top: max(4px, env(safe-area-inset-top, 0px)); scrollbar-width: thin; }
 .pb-ed .pb-btn { flex: none; }
 .pb-ed [data-full] { background: var(--brand); color: var(--brand-ink); }
