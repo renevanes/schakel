@@ -11,7 +11,7 @@ import { earn } from './rewards';
 import { renderPractice } from './practice';
 import { BoardPlan } from './board-plan';
 import { benchList } from './bench';
-import { mountBuddy } from './buddy';
+import { mountBuddy, rememberBuddyLesson } from './buddy';
 /**
  * Schakel: de lessen, het woordenboek en de navigatie. De andere schermen staan in pages.ts.
  * Een les loopt in vaste fasen: doel, proberen, voorspellen, bouwen, testen, snappen, verder.
@@ -448,6 +448,7 @@ function route(): void {
   const tab = m || chapter || practice ? 'leren' : page.tab;
   document.querySelectorAll<HTMLElement>('.tabs a').forEach((a) => { if (a.dataset.tab === tab) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); });
   document.title = (view.querySelector('h1')?.textContent ?? t('Leer een computer bouwen')) + t(' · Schakel');
+  rememberBuddyLesson(location.hash, view, m ? lessonById(m.id)?.title : undefined);
   watchTitle();
   if (chapter) document.getElementById('chapter-' + chapter[1])?.scrollIntoView();
   else window.scrollTo(0, 0);

@@ -1,23 +1,9 @@
-.sam-portrait { display: block; width: 3.2rem; height: 3.2rem; flex: none; }
-.sam-callout {
-  display: grid; grid-template-columns: auto minmax(0,1fr); align-items: start; gap: .75rem;
-  padding: .8rem 1rem; border: 1px solid var(--line); border-radius: 17px;
-  color: var(--ink); background: color-mix(in srgb, var(--surface) 93%, var(--brand));
-}
-.sam-callout strong, .sam-buddy-name strong { font-family: var(--display); font-size: 1.16rem; }
-.sam-callout p { font-size: .97rem; }
-.sam-callout .sam-action { min-height: 44px; font-weight: 700; text-align: left; }
 .sam-buddy-name { display: flex; gap: .5rem; align-items: center; flex: 1; min-width: 0; line-height: 1.18; }
 .sam-buddy-name h2 { margin: 0; }
 .sam-buddy-name .sam-portrait { width: 2.45rem; height: 2.45rem; }
 .sam-buddy-name small { color: var(--muted); font-size: .76rem; }
 .buddy .sam-tip { align-self: stretch; max-width: 100%; }
 .buddy .sam-tip ul { padding-inline-start: 1.2rem; }
-.buddy-open.sam-open { background: var(--surface); color: var(--ink); border: 1px solid var(--line); gap: .35rem; padding: 5px 12px 5px 5px; }
-.buddy-open.sam-open .sam-portrait { width: 2.55rem; height: 2.55rem; }
-@media (max-width: 700px) {
-  .buddy-open.sam-open { padding: .3rem; bottom: calc(73px + env(safe-area-inset-bottom, 0px)); }
-}
 .sam-walk-art { pointer-events: none; }
 .sam-limb { transform-origin: 0 0; }
 .scene-walker.walking .sam-leg { animation: sam-leg .48s ease-in-out var(--sam-delay, 0ms) 5 both; }
