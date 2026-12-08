@@ -36,4 +36,5 @@ export const realWorld: Record<string, RealWorld> = {
   'keer-met-de-tikker': { icon: 'cpu', nl: 'De eerste computers rekenden keer precies zo: steeds optellen en een teller laten aftellen.', en: 'The first computers multiplied exactly like this: adding again and again while a counter counts down.' },
   'delen-met-rest': { icon: 'calculator', nl: 'Snoep eerlijk verdelen: steeds een rondje uitdelen, tot het niet meer past.', en: 'Sharing sweets fairly: hand out a round each time, until it no longer fits.' },
   'drie-cijfers-op-een-rij': { icon: 'scoreboard', nl: 'Een scorebord zet een getal ook om in grote cijfers.', en: 'A scoreboard also turns a number into big digits.' },
+  'de-rekenmachine-van-255': { icon: 'calculator', nl: 'Een zakrekenmachine: knoppen, een rekenhart en cijfers.', en: 'A pocket calculator: buttons, a calculating heart and digits.' },
 };

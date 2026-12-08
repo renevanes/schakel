@@ -111,7 +111,11 @@ export const niveausEn: LevelTexts = {
   },  'drie-cijfers-op-een-rij': {
     bouwer: { learn: 'You turn a binary number into decimal by counting: a copy counts down, three decade counters count up.', snap: 'The copy (two 74HC193) takes over the counter and counts down on a fast clock. At every step three 74HC192 count up, and after 9 they give their neighbour a tick. At 0 the 74HC4511s take over the digit and hold it.' },
     maker: { learn: 'Binary-to-BCD conversion by counting down, with a cascade of 74HC192 decade counters and latched 74HC4511 decoders.', snap: 'The conversion takes n clock cycles plus three for loading and clearing, so at most 258 on a 555 of a few kHz. Faster is double dabble (shift-and-add-3) in eight steps. LE on the borrow output keeps you from seeing the intermediate states.' },
+  },  'de-rekenmachine-van-255': {
+    bouwer: { learn: 'An instruction register remembers which operation you chose: two bits for +, −, × and ÷.', snap: 'Four buttons go through OR gates to two bits: Subtract and Multiply. A 74HC74 clocks those bits in as soon as you press a button. The control reads the register instead of the old switch leads.' },
+    maker: { learn: 'A 2-bit instruction register with an encoder, replacing manual mode lines.', snap: 'The OR encoder supplies the opcode and a strobe (any key) that clocks both D flip-flops; the opcode is stable before the clock edge, and bounce keeps clocking in the same value. 00 = ADD, 10 = SUB, 01 = MUL, 11 = DIV: the control decodes the opcode into control signals.' },
   },
+
 
 
   'de-omkeerder': {
