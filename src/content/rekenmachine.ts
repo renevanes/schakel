@@ -591,6 +591,55 @@ export function calculator(base: Lesson): Built {
     finish(cijfers(), specs, 6);
   }
 
+  /* ----- Les: De rekenmachine van 255 ----- */
+  {
+    const specs: Spec[] = [];
+    const leads = all.filter((p) => p.t === 'wire' && (p.toggle === 'M' || p.toggle === 'H'));
+    specs.push(carry(leads,
+      ['Je machine met drie cijfers van de vorige les. Trek de draadjes Aftrekken (bord 1) en Keer (bord 3) eruit.', 'Your machine with three digits from the previous lesson. Pull out the Subtract lead (board 1) and the Multiply lead (board 3).'],
+      ['Voortaan kies je de som met vier knoppen: +, −, × en ÷. Een geheugenvakje onthoudt welke knop je het laatst indrukte, en neemt de plaats van de twee draadjes in.', 'From now on you choose the sum with four buttons: +, −, × and ÷. A memory box remembers which button you pressed last, and takes the place of the two leads.'],
+      ['Blijft een draadje zitten, dan duwt het tegen het geheugenvakje in. Dan doet de machine niet wat de knop zegt.', 'If a lead stays in, it pushes against the memory box. Then the machine does not do what the button says.']));
+    specs.push({ title: ['Leg bord 7 rechts naast bord 6 en geef het stroom.', 'Place board 7 to the right of board 6 and give it power.'], add: k.board(7),
+      why: ['Op bord 7 komen de vier knoppen voor de som.', 'Board 7 gets the four buttons for the sum.'],
+      without: ['Zonder deze draadjes heeft bord 7 geen stroom, of maar op een deel van de rijen.', 'Without these leads board 7 has no power, or only on part of its rails.'] });
+    const keys: [string, number, Words][] = [['P', 3, ['Knop +', 'Button +']], ['Mi', 10, ['Knop −', 'Button −']], ['X', 17, ['Knop ×', 'Button ×']], ['D', 24, ['Knop ÷', 'Button ÷']]];
+    const keyParts = keys.map(([id, row, w]) => {
+      const node = onBoard(7, 'e' + row), far = onBoard(7, 'e' + (row + 2));
+      const btn = name(k.button(row, id, 7), w);
+      P.name(id + 'node', node, onBoard(7, 'f' + row));
+      return [btn, R(P.hole(id + 'node'), P.railBy(node, '-'), 10000), W(P.hole(far), P.railBy(far, '+'))];
+    });
+    specs.push({ title: ['De knoppen + en −, over de gleuf. Elke knop krijgt een stroomrem van 10k naar min, en een draadje naar plus aan de andere kant.', 'The + and − buttons, across the gap. Every button gets a 10k brake to minus, and a lead to plus on the other side.'], add: keyParts.slice(0, 2).flat(),
+      why: ['Deze knoppen zijn andersom dan = en Wis: de stroomrem houdt ze laag, en drukken maakt ze hoog. Zo betekent 1: ingedrukt.', 'These buttons work the other way round from = and Clear: the brake keeps them low, and pressing makes them high. That way 1 means: pressed.'],
+      without: ['Zonder stroomrem zweeft de knop als je hem loslaat.', 'Without the brake the button floats when you let go.'] });
+    specs.push({ title: ['En de knoppen × en ÷, op dezelfde manier.', 'And the × and ÷ buttons, in the same way.'], add: keyParts.slice(2).flat(),
+      why: ['Vier knoppen, vier sommen. ÷ is eigenlijk − en × samen, net als de twee draadjes in de les Delen met rest.', 'Four buttons, four sums. ÷ is really − and × together, just like the two leads in the lesson Divide with a remainder.'],
+      without: ['Dan kun je alleen optellen en aftrekken.', 'Then you can only add and subtract.'] });
+    const U29 = k.chip('74HC32', 32, 'U29', 7), U28 = k.chip('74HC74', 54, 'U28', 4);
+    specs.push({ title: ['Twee blokjes: een 74HC32 (OR) op bord 7 en een 74HC74 onderaan bord 4. Geef ze stroom, elk met een schijfje.', 'Two blocks: a 74HC32 (OR) on board 7 and a 74HC74 at the bottom of board 4. Power them, each with a disc.'], add: [U29, U28, ...k.supply('U29'), ...k.supply('U28')],
+      why: ['De poortwachters in de 74HC32 vertalen de knoppen naar Aftrekken en Keer. De 74HC74 onthoudt wat je koos.', 'The gatekeepers in the 74HC32 translate the buttons into Subtract and Multiply. The 74HC74 remembers what you chose.'],
+      without: ['Zonder stroom doen de blokjes niets.', 'Without power the blocks do nothing.'] });
+    specs.push({ title: ['De 74HC32 krijgt vier poortwachters: AF (− of ÷), KEER (× of ÷), × OF + en KNOP (een van de vier).', 'The 74HC32 gets four gatekeepers: SUB (− or ÷), TIMES (× or ÷), × OR + and KEY (any of the four).'],
+      add: [k.wire('Minode', 'U29.1'), k.wire('Dnode', 'U29.2'), k.wire('Xnode', 'U29.4'), k.wire('Dnode', 'U29.5'), k.wire('Xnode', 'U29.9'), k.wire('Pnode', 'U29.10'), k.wire('U29.3', 'U29.12'), k.wire('U29.8', 'U29.13')],
+      why: ['Delen is aftrekken en keer samen. Daarom gaat ÷ naar AF én naar KEER. KNOP is 1 zodra je een van de vier knoppen indrukt.', 'Dividing is subtracting and multiplying together. That is why ÷ goes to SUB and to TIMES. KEY is 1 as soon as you press any of the four buttons.'],
+      without: ['Mist er een draadje, dan doet een knop de verkeerde som, of niets.', 'If a lead is missing, a button does the wrong sum, or nothing.'] });
+    specs.push({ title: ['De 74HC74 onthoudt de som. Pootjes 1, 4, 10 en 13 naar plus. KNOP geeft beide vakjes een tik, AF en KEER gaan naar hun ingang.', 'The 74HC74 remembers the sum. Pins 1, 4, 10 and 13 to plus. KEY gives both boxes a tick, SUB and TIMES go to their inputs.'],
+      add: [...k.ties(['U28.1', 'U28.4', 'U28.10', 'U28.13'], '+'), k.wire('U29.3', 'U28.2'), k.wire('U29.11', 'U28.3'), k.wire('U29.6', 'U28.12'), k.wire('U29.11', 'U28.11')],
+      why: ['Je laat een knop meteen weer los. Het vakje onthoudt hem toch, tot je een andere knop indrukt. Zo hoef je hem niet vast te houden tot het antwoord klaar is.', 'You let go of a button straight away. The box still remembers it, until you press another button. That way you do not have to hold it until the answer is ready.'],
+      without: ['Zonder vakjes vergeet de machine de som zodra je loslaat.', 'Without the boxes the machine forgets the sum as soon as you let go.'] });
+    specs.push({ title: ['Vakje AF naar de plek van het draadje Aftrekken op bord 1, en vakje KEER naar de plek van het draadje Keer op bord 3.', 'The SUB box to where the Subtract lead was on board 1, and the TIMES box to where the Multiply lead was on board 3.'],
+      add: [name(k.wire('U28.5', 'M', 'orange'), ['Aftrekken', 'Subtract']), name(k.wire('U28.9', 'H', 'orange'), ['Keer', 'Multiply'])],
+      why: ['Nu doet het vakje wat jij eerst met de draadjes deed. De rest van de machine merkt geen verschil.', 'Now the box does what you used to do with the leads. The rest of the machine does not notice any difference.'],
+      without: ['Dan zweven Aftrekken en Keer, en rekent de machine onzin.', 'Then Subtract and Multiply float, and the machine calculates nonsense.'] });
+    specs.push({ title: ['Twee rode lampjes laten zien welke som je koos: − en ×. Brandt geen van beide, dan is het +. Branden ze allebei, dan is het ÷.', 'Two red lights show which sum you chose: − and ×. If neither is on, it is +. If both are on, it is ÷.'], add: [...k.lamp('U28.5', 'om', '−', 'red'), ...k.lamp('U28.9', 'oh', '×', 'red')],
+      why: ['Zo zie je altijd wat = straks gaat doen.', 'That way you always see what = is going to do.'],
+      without: ['Dan moet je onthouden welke knop je het laatst indrukte.', 'Then you have to remember which button you pressed last.'] });
+    specs.push({ title: ['Sluit de voeding aan op bord 1, druk op Wis en op +.', 'Connect the power to board 1, press Clear and +.'], add: [PWR('L')],
+      why: ['Na het aanzetten staat het vakje op een willekeurige som. Met + weet je zeker waar je begint.', 'After switching on the box holds a random sum. With + you know for sure where you start.'],
+      without: ['Zonder voeding gebeurt er niets.', 'Without power nothing happens.'] });
+    finish(rekenmachine(), specs, 7);
+  }
+
   const nl = lessons.map((l) => lessonOf(l.meta, l.specs, l.boards, 0, names));
   const en = lessons.map((l, i) => {
     const e = lessonOf(l.meta, l.specs, l.boards, 1, names);
@@ -858,6 +907,60 @@ function cijfers(): Meta {
     sequence: [
       { W: true }, {}, ...fast({}, 3), ...press(B(12)), ...tick(B(12), 2), ...fast(B(12), 17),
       ...press(B(5, Dv)), ...tick(B(5, Dv), 3), ...fast(B(5, Dv), 6), ...press(B(1, X)), ...tick(B(1, X), 2), { ...B(1, X), fast: true }, ...tick(B(1, X), 1), ...fast(B(1, X), 4),
+    ],
+  };
+}
+
+function rekenmachine(): Meta {
+  const B = (b: number, x: State = {}) => bits(b, x);
+  const base = cijfers();
+  /** De knoppen nemen de plaats in van de draadjes Aftrekken en Keer: wat het vakje onthoudt, telt als stand van de draadjes. */
+  const asLeads = (s: State, leds: Leds): State => ({ ...s, M: !!leds._OM, H: !!leds._OH });
+  const op = (key: string, b = 0): State[] => press(B(b), key);
+  const KEYS: Record<string, Words> = { P: ['+', '+'], Mi: ['−', '−'], X: ['×', '×'], D: ['÷', '÷'] };
+  const bitsIn = base.inputs.filter((i) => /^B\d$/.test(i.id)), rest = base.inputs.filter((i) => !/^(B\d|M|H)$/.test(i.id));
+  return {
+    ...base,
+    slug: 'de-rekenmachine-van-255', id: 32, level: 6,
+    title: ['De rekenmachine van 255', 'The calculator up to 255'], tech: ['Bediening met een opdrachtregister', 'Control with an instruction register'],
+    goal: ['Maak je rekenmachine af: vier knoppen voor +, −, × en ÷, en het antwoord op drie schermpjes.', 'Finish your calculator: four buttons for +, −, × and ÷, and the answer on three displays.'],
+    intro: {
+      what: ['Bord 7 met vier knoppen en een 74HC32, en een 74HC74 onderaan bord 4. De draadjes Aftrekken en Keer gaan eruit: voortaan kies je de som met een knop.', 'Board 7 with four buttons and a 74HC32, and a 74HC74 at the bottom of board 4. The Subtract and Multiply leads come out: from now on you choose the sum with a button.'],
+      happens: ['Druk op Wis. Zet B op 12, druk op + en op =: 012. Zet B op 5, druk op × en op =: 060. Druk op ÷, zet B op 7 en druk op =: 008, en in de rode lampjes de rest 4.', 'Press Clear. Set B to 12, press + and =: 012. Set B to 5, press × and =: 060. Press ÷, set B to 7 and press =: 008, and the remainder 4 in the red lights.'],
+      plan: [['Haal de draadjes Aftrekken en Keer eruit.', 'Take out the Subtract and Multiply leads.'], ['Zet vier knoppen en een 74HC32 op bord 7.', 'Put four buttons and a 74HC32 on board 7.'], ['Laat een 74HC74 onthouden welke knop je indrukte.', 'Let a 74HC74 remember which button you pressed.'], ['Reken 12 × 5 : 7 uit.', 'Calculate 12 × 5 : 7.']],
+      learn: ['Je ziet hoe een computer een opdracht onthoudt: een knop zet een paar bits in een geheugenvakje, en de besturing doet de rest. Je hebt nu een rekenmachine gebouwd uit blokjes, van het rekenhart tot de cijfers.', 'You see how a computer remembers an instruction: a button puts a few bits in a memory box, and the control does the rest. You have now built a calculator out of blocks, from the calculating heart to the digits.'],
+    },
+    tryText: ['Druk op Wis. Zet B op 12, druk op + en op =. Zet B op 5, druk op × en op =. Kijk hoe de schermpjes 060 laten zien als het groene lampje uitgaat. Probeer daarna ÷.', 'Press Clear. Set B to 12, press + and =. Set B to 5, press × and =. See the displays show 060 when the green light goes off. Then try ÷.'],
+    predict: {
+      q: ['Het lampje − brandt en het lampje × ook. Je zet B op 4 en drukt op =. Wat doet de machine?', 'The − light is on and the × light too. You set B to 4 and press =. What does the machine do?'],
+      opts: [['Hij deelt door 4', 'It divides by 4'], ['Hij trekt 4 af', 'It subtracts 4'], ['Hij doet keer 4', 'It multiplies by 4']], a: 0,
+      why: ['− en × samen is ÷. Het vakje onthoudt dat je op ÷ drukte, ook al heb je de knop allang losgelaten.', '− and × together is ÷. The box remembers that you pressed ÷, even though you let go of the button long ago.'],
+      set: [{ W: true }, {}, ...op('D'), B(4)],
+    },
+    inputs: [...bitsIn, ...['P', 'Mi', 'X', 'D'].map((id) => ({ id, label: KEYS[id], kind: 'press' as const, tap: true })), ...rest],
+    say: (lang) => (s, leds = {}) => {
+      for (const key of ['P', 'Mi', 'X', 'D']) if (s[key]) return ['Je drukt op ', 'You press '][lang] + KEYS[key][lang] + ['. Het vakje onthoudt het tot je een andere knop indrukt.', '. The box remembers it until you press another button.'][lang];
+      return base.say(lang)(asLeads(s, leds), leds);
+    },
+    help: [
+      [['Gaan de lampjes − en × niet aan?', 'Do the − and × lights not come on?'], ['Kijk naar de knoppen op bord 7: de stroomrem van 10k naar min en het draadje naar plus aan de andere kant. Volg dan KNOP (pootje 11 van de 74HC32) naar pootje 3 en 11 van de 74HC74 op bord 4.', 'Check the buttons on board 7: the 10k brake to minus and the lead to plus on the other side. Then follow KEY (pin 11 of the 74HC32) to pins 3 and 11 of the 74HC74 on board 4.']],
+      [['Doet ÷ hetzelfde als −?', 'Does ÷ do the same as −?'], ['Knop ÷ moet naar twee poortwachters: pootje 2 en pootje 5 van de 74HC32.', 'The ÷ button must go to two gatekeepers: pin 2 and pin 5 of the 74HC32.']],
+      [['Rekent de machine anders dan de lampjes zeggen?', 'Does the machine calculate differently from what the lights say?'], ['Volg de oranje draadjes: van pootje 5 van de 74HC74 naar de plek van Aftrekken op bord 1, en van pootje 9 naar de plek van Keer op bord 3.', 'Follow the orange leads: from pin 5 of the 74HC74 to where Subtract was on board 1, and from pin 9 to where Multiply was on board 3.']],
+      base.help[0],
+    ],
+    snap: ['Een knop zet twee bits in een geheugenvakje: Aftrekken en Keer. Dat is de opdracht. De besturing leest die bits en laat het rekenhart, de teller en het geheugen de som uitrekenen. De cijfers laten het antwoord zien. Zo is je rekenmachine af.', 'A button puts two bits in a memory box: Subtract and Multiply. That is the instruction. The control reads those bits and has the calculating heart, the counter and the memory work out the sum. The digits show the answer. That is how your calculator is finished.'],
+    names: ['register', 'flipflop', 'decoder'],
+    deeper: [
+      { level: 1, h: ['Wat heb je gebouwd?', 'What have you built?'], p: ['Een rekenhart dat optelt en aftrekt, een geheugen, een tikker, een teller, een besturing en schermpjes. Dat zijn precies de delen die in elke computer zitten. Alleen zijn ze daar heel klein en tikt de klok miljarden keren per seconde.', 'A calculating heart that adds and subtracts, a memory, a ticker, a counter, a control and displays. Those are exactly the parts inside every computer. Only there they are tiny and the clock ticks billions of times per second.'] },
+      { level: 1, h: ['Waarom stopt het bij 255?', 'Why does it stop at 255?'], p: ['Je geheugen heeft acht lampjes. Het grootste getal met acht lampjes is 128 + 64 + 32 + 16 + 8 + 4 + 2 + 1 = 255. Wil je verder, dan heb je meer lampjes nodig: met zestien gaat het tot 65535.', 'Your memory has eight lights. The biggest number with eight lights is 128 + 64 + 32 + 16 + 8 + 4 + 2 + 1 = 255. To go further you need more lights: with sixteen it goes up to 65535.'] },
+      { level: 2, h: ['Een opdrachtregister', 'An instruction register'], p: ['De 74HC74 met de twee bits heet in een computer het opdrachtregister (instruction register). Twee bits zijn genoeg voor vier opdrachten: 00 is +, 10 is −, 01 is ×, 11 is ÷. Een processor heeft er meer, maar het idee is hetzelfde: bits zeggen wat de besturing moet doen.', 'The 74HC74 with its two bits is called the instruction register in a computer. Two bits are enough for four instructions: 00 is +, 10 is −, 01 is ×, 11 is ÷. A processor has more, but the idea is the same: bits say what the control has to do.'] },
+      { level: 2, h: ['Waarom geen natrillen?', 'Why no bouncing?'], p: ['De knop = heeft een schijfje en een 74HC14 tegen het natrillen. Deze vier knoppen niet. Trilt de knop × na, dan krijgt het vakje een paar tikken extra, maar elke keer met dezelfde bits. Het vakje onthoudt dus gewoon ×.', 'The = button has a disc and a 74HC14 against bouncing. These four buttons do not. If the × button bounces, the box gets a few extra ticks, but each time with the same bits. So the box simply remembers ×.'] },
+    ],
+    challenge: ['Reken (100 − 37) : 9 uit, met de rest. Hoeveel tikken duurt 15 × 17? En wat gebeurt er als je 200 + 100 doet?', 'Calculate (100 − 37) : 9, with the remainder. How many ticks does 15 × 17 take? And what happens when you do 200 + 100?'],
+    coach: ['Laat je kind een som bedenken, eerst op papier uitrekenen en dan op de machine. Vraag bij elke knop wat er binnenin gebeurt: welk vakje gaat aan, wat doet de teller? Je kind kan nu uitleggen hoe een rekenmachine werkt.', 'Ask your child to come up with a sum, work it out on paper first and then on the machine. At every button ask what happens inside: which box comes on, what does the counter do? Your child can now explain how a calculator works.'],
+    sequence: [
+      { W: true }, {}, ...op('P'), ...fast({}, 2), ...press(B(12)), ...tick(B(12), 2), ...op('X', 3), ...press(B(3)), ...tick(B(3), 14), ...fast(B(3), 4),
+      ...op('D', 5), ...press(B(5)), ...tick(B(5), 9), ...op('Mi', 1), ...press(B(1)), ...tick(B(1), 2), ...fast(B(1), 9),
     ],
   };
 }

@@ -227,4 +227,24 @@ describe('de grote rekenmachine', () => {
     expect(calc(251, {})).toBe('255');
     expect(calc(9, { M: true })).toBe('246');
   }, 60000);
+  it('de rekenmachine van 255 kiest de som met vier knoppen, alleen op basis van de bedrading', () => {
+    const lesson = les('De rekenmachine van 255');
+    let mem: Mem = {}, leds: Leds = {};
+    const run = (st: State) => { const r = settle(lesson, st, mem); mem = r.mem; leds = r.leds; };
+    const digit = (id: string) => { const on = SEGMENTS.filter((x) => leds[id + '.' + x]).join(''); const d = Object.entries(DIGITS).find(([, v]) => v === on); return d ? d[0] : on ? '?' : ' '; };
+    const calc = (key: string, b: number) => {
+      run({ [key]: true }); run({});
+      const st = numState('B', b);
+      run({ ...st, E: true }); run(st);
+      for (let i = 0; leds.bezig && i < 300; i++) { run({ ...st, tick: true }); run(st); }
+      for (let i = 0; i < 270; i++) { run({ ...st, fast: true }); run(st); }
+      return [digit('N100') + digit('N10') + digit('N1'), value(leds, 'R'), leds.om + '' + leds.oh];
+    };
+    run({ W: true }); run({});
+    expect(calc('P', 12), '+ 12').toEqual(['012', 12, '00']);
+    expect(calc('X', 5), '× 5').toEqual(['060', 60, '01']);
+    expect(calc('D', 7), '÷ 7').toEqual(['008', 4, '11']);
+    expect(calc('Mi', 1), '− 1').toEqual(['003', 3, '10']);
+    expect(calc('P', 250), '+ 250').toEqual(['253', 253, '00']);
+  }, 60000);
 });
