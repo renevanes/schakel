@@ -1,5 +1,16 @@
 [
   {
+    "version": "0.71",
+    "date": "2026-12-09",
+    "changes": [
+      "Nieuwe Startpagina: in één blik zie je waar Schakel voor is, voor wie, en hoe je begint, met de vijf leerpaden als kaarten met een plaatje.",
+      "Wie al bezig is, ziet bovenaan de Startpagina meteen Ga verder met de volgende les.",
+      "De vier bouwprojecten met foto's staan nu in het pad Computer bouwen; de losse pagina Kies je bouwproject is weg.",
+      "De pagina Lessen en elke padpagina gebruiken dezelfde kaarten en plaatjes als de Startpagina, en zijn op een groot scherm breder.",
+      "Meer is ingedeeld in groepjes, met ook Samen maken en Groepen."
+    ]
+  },
+  {
     "version": "0.70",
     "date": "2026-12-09",
     "changes": [
