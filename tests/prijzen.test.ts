@@ -1,7 +1,6 @@
-import { createHmac } from 'node:crypto';
 import { describe, expect, it } from 'vitest';
 // @ts-expect-error: script zonder types
-import { apply, digikey, smallestBreak, tme, tmeSignature, withVat } from '../scripts/prijzen.mjs';
+import { apply, digikey, smallestBreak, tme, withVat } from '../scripts/prijzen.mjs';
 // @ts-expect-error: script zonder types
 import { daysSince, findPrice } from '../scripts/linkcontrole.mjs';
 
@@ -13,11 +12,6 @@ describe('de prijsupdate', () => {
     expect(smallestBreak([{ BreakQuantity: 10, UnitPrice: 0.9 }, { BreakQuantity: 1, UnitPrice: 1.2 }])).toBe(1.2);
     expect(smallestBreak([])).toBe(null);
   });
-  it('tekent een verzoek aan TME met HMAC-SHA1 over de gesorteerde gegevens', () => {
-    const url = 'https://api.tme.eu/Products/GetPricesAndStocks.json';
-    const base = 'POST&' + encodeURIComponent(url) + '&' + encodeURIComponent('Country=NL&SymbolList%5B0%5D=SN74HC193N&Token=abc');
-    expect(tmeSignature(url, { Token: 'abc', 'SymbolList[0]': 'SN74HC193N', Country: 'NL' }, 'geheim')).toBe(createHmac('sha1', 'geheim').update(base).digest('base64'));
-  });
   it('leest prijs en voorraad uit het antwoord van DigiKey', async () => {
     const calls: string[] = [];
     const get = (url: string) => { calls.push(url); return url.includes('oauth2') ? json({ access_token: 't' }) : url.includes('ONBEKEND') ? json({}, false) : json({ Product: { UnitPrice: 2, QuantityAvailable: 5, ProductVariations: [{ DigiKeyProductNumber: '296-14537-5-ND', QuantityAvailableforPackageType: 0, StandardPricing: [{ BreakQuantity: 1, UnitPrice: 1.16 }] }] } }); };
@@ -27,8 +21,15 @@ describe('de prijsupdate', () => {
     expect(calls[1]).toBe('https://api.digikey.com/products/v4/search/296-14537-5-ND/productdetails');
   });
   it('leest prijs en voorraad uit het antwoord van TME', async () => {
-    const get = () => json({ Status: 'OK', Data: { ProductList: [{ Symbol: 'SN74HC193N', Amount: 120, PriceList: [{ Amount: 25, PriceValue: 0.5 }, { Amount: 1, PriceValue: 0.71 }] }] } });
-    expect(await tme(['SN74HC193N', 'WEG'], { token: 't', secret: 's' }, get)).toEqual({ SN74HC193N: { net: 0.71, stock: 120 }, WEG: null });
+    const calls: [string, { headers?: Record<string, string> }][] = [];
+    const get = (url: string, init: { headers?: Record<string, string> }) => { calls.push([url, init]); return url.includes('auth/token') ? json({ access_token: 'x' }) : json({ data: { elements: [
+      { symbol: 'SN74HC193N', stock_quantity: 120, prices: { type: 'NET', currency: 'EUR', elements: [{ amount: 25, price: 0.5 }, { amount: 1, price: 0.71 }] } },
+      { symbol: 'BRUTO', stock_quantity: 0, prices: { type: 'GROSS', currency: 'EUR', elements: [{ amount: 1, price: 1.21 }] } },
+    ] } }); };
+    expect(await tme(['SN74HC193N', 'BRUTO', 'WEG'], { token: 't', secret: 's' }, get)).toEqual({ SN74HC193N: { net: 0.71, stock: 120 }, BRUTO: { net: 1, stock: 0 }, WEG: null });
+    expect(calls[0][1].headers!.authorization).toBe('Basic ' + Buffer.from('t:s').toString('base64'));
+    expect(calls[1][0]).toContain('https://api.tme.eu/products/data?country=NL&currency=EUR&scope%5B%5D=prices&scope%5B%5D=stock&symbols%5B%5D=SN74HC193N');
+    expect(calls[1][1].headers!.authorization).toBe('Bearer x');
   });
   it('neemt een gewone prijswijziging over en houdt een rare sprong tegen', () => {
     const catalog = { onderdelen: {
