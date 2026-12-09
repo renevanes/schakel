@@ -347,7 +347,8 @@
           "url": "https://www.tme.eu/nl/details/sn74hc193n/tellers-delers/texas-instruments/",
           "prijs": 0.86,
           "bestelnummer": "SN74HC193N",
-          "nagekeken": "2026-12-06"
+          "nagekeken": "2026-12-09",
+          "opVoorraad": true
         }
       ]
     },
@@ -359,9 +360,10 @@
         {
           "winkel": "TME",
           "url": "https://www.tme.eu/nl/details/cd74hc192e/tellers-delers/texas-instruments/",
-          "prijs": 1.14,
+          "prijs": 1.13,
           "bestelnummer": "CD74HC192E",
-          "nagekeken": "2026-12-06"
+          "nagekeken": "2026-12-09",
+          "opVoorraad": true
         }
       ]
     },
@@ -379,9 +381,10 @@
         {
           "winkel": "TME",
           "url": "https://www.tme.eu/nl/details/sn74hc32n/poorten-inverters/texas-instruments/",
-          "prijs": 0.73,
+          "prijs": 0.72,
           "bestelnummer": "SN74HC32N",
-          "nagekeken": "2026-12-06"
+          "nagekeken": "2026-12-09",
+          "opVoorraad": false
         }
       ]
     },
