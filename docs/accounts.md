@@ -1,3 +1,12 @@
+# Accounts in Schakel
+
+Schakel kent drie manieren om voortgang te bewaren. Alles werkt ook zonder account.
+
+- Gast en bouwprofielen op dit toestel (`src/profiles.ts`).
+- Schakel-account voor ouders en begeleiders, met kinderen als bouwers eronder. Dit draait op de server van het
+  chatmaatje. Zie het deel Schakel-accounts in `buddy/LEESMIJ.md`. Het blok verschijnt zodra `src/buddy-config.json` een adres heeft.
+- Google-aanmelding met een reservekopie in Firebase (hieronder).
+
 # Google-aanmelding voor Schakel activeren
 
 Lokale bouwprofielen werken direct. Hun namen zijn zichtbaar voor iedereen die dezelfde browser gebruikt. Het gastprofiel behoudt de oorspronkelijke gegevens.

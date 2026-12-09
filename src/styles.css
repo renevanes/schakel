@@ -955,3 +955,15 @@ label.check input { width: 22px; height: 22px; accent-color: var(--ok); flex: no
 /* Bestellen op een heel smal scherm: de naam mag afbreken, zodat aantal en prijs in beeld blijven. */
 .need label, .need label > span { min-width: 0; overflow-wrap: anywhere; }
 @media (max-width: 360px) { .orows .art { width: 44px; height: 33px; } }
+
+/* Schakel-account */
+.code-big { font-family: 'JetBrains Mono', monospace; font-size: 20px; letter-spacing: 1px; text-align: center; padding: 12px; border: 2px dashed var(--line); border-radius: 12px; user-select: all; overflow-wrap: anywhere; }
+.account details.stack > summary { min-height: 44px; display: flex; align-items: center; }
+.muted { color: var(--muted); }
+.account label:not(.check) { display: flex; flex-direction: column; gap: 6px; font-weight: 600; }
+.account label:not(.check) :is(input, select) { min-height: 44px; font: inherit; font-weight: 400; padding: 8px 12px; border: 1px solid var(--line); border-radius: 10px; background: var(--surface); color: var(--ink); }
+.account details.stack:not([open]) { gap: 0; }
+.account details > summary { list-style: none; gap: 10px; }
+.account details > summary::-webkit-details-marker { display: none; }
+.account details > summary::before { content: '›'; font-size: 22px; transition: transform .15s; }
+.account details[open] > summary::before { transform: rotate(90deg); }

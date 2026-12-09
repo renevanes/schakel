@@ -7,6 +7,7 @@ import { renderProjects } from './projects';
 import { renderAdmin } from './admin';
 import { renderAccount } from './account';
 import { restoreGoogle } from './google-account';
+import { startSync } from './schakel-account';
 import { earn } from './rewards';
 import { renderPractice } from './practice';
 import { BoardPlan } from './board-plan';
@@ -590,6 +591,8 @@ if ('serviceWorker' in navigator && import.meta.env.PROD && !/SchakelApp\//.test
 window.addEventListener('beforeinstallprompt', (e) => { e.preventDefault(); install.event = e as unknown as { prompt(): Promise<unknown> }; if (location.hash === '#meer') route(); });
 window.addEventListener('hashchange', route);
 void restoreGoogle().then(route);
+/* Met een Schakel-account: voortgang bijwerken. Kwam er iets bij van een ander toestel, dan tekenen overzichtspagina's opnieuw. */
+startSync(() => { if (['', '#start', '#voortgang', '#account', '#leren'].includes(location.hash)) route(); });
 mountBuddy();
 /* Knoppen krijgen waar het kan een icoon, ook knoppen die later op de pagina komen. */
 watchIcons(document.body);

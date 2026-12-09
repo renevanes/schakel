@@ -8,6 +8,7 @@ import {
   ANALYSIS_SCHEMA, ANSWER_SCHEMA, analysisPrompt, allowedOrigin, concerns, lastQuestion, overview, readAnswer, readChat,
   readReport, sameSecret, scrub, systemPrompt, type ChatRow, type Lang,
 } from './logic.ts';
+import { createAccounts } from './accounts.ts';
 
 /** Alles wat de kern van een database nodig heeft. SQLite-dialect: Cloudflare D1 en node:sqlite spreken het allebei. */
 export interface Db {
@@ -99,6 +100,8 @@ export function createServer(p: Platform) {
     if (origin) Object.assign(headers, { 'Access-Control-Allow-Origin': origin, Vary: 'Origin' });
     return new Response(JSON.stringify(data), { status, headers });
   }
+
+  const accounts = (origin: string | null) => createAccounts({ db, allowed, json: (data, status) => json(data, status, origin) });
 
   async function chat(req: Request, origin: string | null, sender: string): Promise<Response> {
     if (!origin) return json({ fout: 'herkomst' }, 403, null);
@@ -194,7 +197,7 @@ export function createServer(p: Platform) {
       if (req.method === 'OPTIONS') {
         if (!origin) return new Response(null, { status: 403 });
         return new Response(null, { status: 204, headers: {
-          'Access-Control-Allow-Origin': origin, 'Access-Control-Allow-Methods': 'GET, POST, OPTIONS',
+          'Access-Control-Allow-Origin': origin, 'Access-Control-Allow-Methods': 'GET, POST, PUT, DELETE, OPTIONS',
           'Access-Control-Allow-Headers': 'Content-Type, Authorization', 'Access-Control-Max-Age': '86400', Vary: 'Origin',
         } });
       }
@@ -203,6 +206,10 @@ export function createServer(p: Platform) {
         if (url.pathname === '/chat' && req.method === 'POST') return await chat(req, origin, sender);
         if (url.pathname === '/oordeel' && req.method === 'POST') return await verdict(req, origin);
         if (url.pathname.startsWith('/beheer/')) return await admin(req, url, origin);
+        if (url.pathname === '/account' || url.pathname.startsWith('/account/')) {
+          if (!origin) return json({ fout: 'herkomst' }, 403, null);
+          return await accounts(origin).handle(req, url, sender);
+        }
         return json({ fout: 'onbekend' }, 404, origin);
       } catch (error) {
         console.error(error);
@@ -214,6 +221,7 @@ export function createServer(p: Platform) {
     async cleanup(): Promise<void> {
       await db.run('DELETE FROM chats WHERE tijd < ?', [Date.now() - config.keepDays * DAY]);
       await db.run('DELETE FROM analyses WHERE tijd < ?', [Date.now() - 365 * DAY]);
+      await accounts(null).cleanup();
     },
   };
 }

@@ -22,6 +22,21 @@ export function createLocal(name: string): void {
   localStorage.setItem(roster, JSON.stringify([...profiles(), { id, name: clean }]));
   selectLocal(id);
 }
-let namespace = localProfile()?.id || '';
+/* ---------- Schakel-account: wie er op dit toestel is ingelogd ---------- */
+export interface AccountState { token: string; rol: 'ouder' | 'bouwer'; naam?: string; bouwer?: Profile }
+const ACCOUNT = 'schakel.account';
+export function accountState(): AccountState | null {
+  try {
+    const s = JSON.parse(localStorage.getItem(ACCOUNT) || 'null') as AccountState | null;
+    if (!s || typeof s.token !== 'string' || (s.rol !== 'ouder' && s.rol !== 'bouwer')) return null;
+    if (s.bouwer && !(uuid.test(s.bouwer.id) && typeof s.bouwer.name === 'string')) delete s.bouwer;
+    return s;
+  } catch { return null; }
+}
+export function setAccountState(s: AccountState | null): void {
+  try { if (s) localStorage.setItem(ACCOUNT, JSON.stringify(s)); else localStorage.removeItem(ACCOUNT); } catch { /* zonder opslag geen account */ }
+  namespace = s?.bouwer ? 'acc.' + s.bouwer.id : localProfile()?.id || '';
+}
+let namespace = (() => { const b = accountState()?.bouwer; return b ? 'acc.' + b.id : localProfile()?.id || ''; })();
 export function googleNamespace(uid: string): void { namespace = 'google.' + encodeURIComponent(uid); }
 export function scoped(key: string): string { return namespace ? key + '.' + namespace : key; }
