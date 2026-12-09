@@ -258,6 +258,18 @@ export const GENERATORS: Record<string, Gen[]> = {
   'register-en-teller': [counterAfter, dSeq],
   rekenblok: [aluMc],
   'de-processor': [program, counterAfter],
+  'de-lichtsensor': [transGen],
+  anders: [gateOut(['XOR']), whichGate(['XOR', 'AND', 'OR', 'XNOR'])],
+  'halve-opteller': [gateOut(['XOR', 'AND']), addMc],
+  'hele-opteller': [addMc, carries],
+  cijferschermpje: [readBits, makeBits],
+  'tot-255': [maxNumber, readBits, makeBits],
+  'kijken-op-de-tik': [dSeq],
+  'de-accumulator': [addMc, counterAfter],
+  'keer-is-vaak-optellen': [addMc, counterAfter],
+  'delen-is-vaak-aftrekken': [aluMc, flipB],
+  'van-bits-naar-cijfers': [readBits, bitsMc],
+  'een-opdracht-onthouden': [aluMc, program],
 };
 
 export function makeExercise(slug: string, level: number, seed: number): Exercise {

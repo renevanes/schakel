@@ -1,0 +1,5 @@
+Programmeerlessen (micro:bit, robots, sensoren en Pico) hebben nu dezelfde stappenstrook als de bouwlessen: lesdoel, uitleg, programmeren, nakijken en verder, met Lees voor en Rustig of Snel.
+Bij het programmeren vink je de stappen van de opdracht af, en staan alleen de blokplekken die de les nodig heeft; de rest zit achter Meer plekken.
+Twaalf lessen kregen theoriekaarten met plaatjes, vragen en oefenopgaven, waaronder alle lessen van hoofdstuk 7 van Rekenen tot 255 tot De rekenmachine van 255.
+De Startpagina laat nu ook de leerpaden Programmeren, Robots, Sensoren en slim huis en Pico op het prikbord zien.
+Bestellen past nu ook op een heel smalle telefoon.

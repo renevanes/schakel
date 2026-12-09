@@ -252,4 +252,160 @@ export const theoryEn: Record<string, TheoryText> = {
       ['What is a program?', ['A list of instructions', 'A chip', 'A kind of current'], 'The processor carries out the list step by step.'],
     ],
   },
+  'de-lichtsensor': {
+    title: 'The light sensor', sub: 'A brake that feels light',
+    cards: [
+      ['A brake that feels light', 'A light sensor (LDR) is a brake that changes with the light. In the light it hardly brakes at all. In the dark it brakes a lot.'],
+      ['Two ways', 'The control current can go two ways: to the valve (transistor), or through the light sensor to minus. Current always takes the easiest way.'],
+      ['Dark: valve open', 'In the dark the light sensor brakes so hard that the current goes to the valve. The valve opens and the light comes on. A street lamp works the same way.'],
+    ],
+    quiz: [
+      ['What does a light sensor do in the dark?', ['It brakes the current a lot', 'It gives light itself', 'It lets everything through'], 'In the dark it brakes a lot. In the light hardly at all.'],
+      ['Why does the light go off when it is bright?', ['The control current slips through the sensor to minus', 'The battery runs out', 'The light gets too warm'], 'In the light the sensor is the easiest way. Then the valve gets nothing.'],
+      ['Where do you see a light circuit like this in real life?', ['A street lamp that switches on by itself', 'A doorbell', 'A calculator'], 'A street lamp switches on by itself when it gets dark.'],
+    ],
+  },
+  anders: {
+    title: 'XOR: yes when they differ', sub: 'The gatekeeper of the stair light',
+    cards: [
+      ['Yes when they differ', 'The XOR gatekeeper says 1 when A and B are different. When they are the same, both 0 or both 1, it says 0.'],
+      ['Two switches, one light', 'There is a switch at the top and at the bottom of the stairs. Flip one, and the answer always changes: from on to off, or from off to on.'],
+      ['You will meet it again', 'XOR is also inside every adder. There it works out the digit of the column. So remember it well.'],
+    ],
+    quiz: [
+      ['A is 1 and B is 1. What does XOR say?', ['0', '1'], 'A and B are the same, so 0.'],
+      ['You flip one stair switch. What does the light do?', ['It always changes', 'It always goes on', 'Nothing happens'], 'Flipping one switch turns different into the same, or the same into different. So the light changes.'],
+      ['A is 0 and B is 1. What does XOR say?', ['1', '0'], 'They differ, so 1.'],
+    ],
+  },
+  'halve-opteller': {
+    title: 'Adding with two gatekeepers', sub: 'The half adder',
+    cards: [
+      ['Two gatekeepers', 'Add two bits. XOR gives the digit of the column. AND says whether there is something to carry. Switch A and B on and off and watch what happens.'],
+      ['1 + 1 = 10', 'In the language of lights there is no 2. So you write 1 + 1 as 10: a 0, and a 1 that moves one place to the left.'],
+      ['Why half?', 'Together these two gatekeepers are called a half adder. Half, because it does not yet count what comes from the previous column. You learn that in Add three lights.'],
+    ],
+    quiz: [
+      ['What is 1 + 1 in the language of lights?', ['10', '2', '11'], 'A 0 in the column and a 1 that moves to the left.'],
+      ['Which gatekeeper says whether you need to carry something?', ['AND', 'XOR', 'NOT'], 'Only when A and B are both 1 does a 1 move on. That is AND.'],
+      ['A is 1 and B is 0. What does the half adder give?', ['Digit 1, nothing to carry', 'Digit 0, carry a 1', 'Digit 0, nothing to carry'], '1 + 0 = 1. Nothing moves on.'],
+    ],
+  },
+  'hele-opteller': {
+    title: 'The one that travels along', sub: 'Adding three bits',
+    cards: [
+      ['Three bits in one column', 'When you add numbers on paper, you sometimes carry a 1. You count it in the next column. There you add three bits: A, B and the 1 that travels along.'],
+      ['On paper', 'Choose A and B. Look above each column to see which 1 travels along.', 'Make a 1 travel along in three columns in a row.'],
+      ['A full adder', 'An adder with three inputs is called a full adder. Put four side by side and you can add numbers up to 15.'],
+    ],
+    quiz: [
+      ['What is 1 + 1 + 1 in the language of lights?', ['11', '10', '111'], '3 is 2 + 1. In the language of lights that is 11.'],
+      ['Why does this adder have a third input?', ['For the 1 from the previous column', 'For the power', 'For an extra light'], 'The third input counts the 1 that comes from the column next to it.'],
+      ['How many full adders do you need for numbers up to 15?', ['4', '2', '15'], 'One per bit. With four bits you get to 15.'],
+    ],
+  },
+  cijferschermpje: {
+    title: 'Seven stripes', sub: 'From the language of lights to a digit',
+    cards: [
+      ['Seven stripes', 'A digit display (7-segment display) is seven lights in the shape of an 8. With the right stripes on, you make every digit from 0 to 9.'],
+      ['The translator', 'A block gets a number in the language of lights, for example 0011. It knows which stripes must go on for a 3. Such a translator is called a decoder.'],
+      ['All around you', 'Alarm clocks, microwaves and kitchen scales use the same seven stripes. Take a good look in the kitchen.'],
+    ],
+    quiz: [
+      ['How many stripes does a digit display have?', ['7', '8', '10'], 'Seven stripes in the shape of an 8.'],
+      ['What does the translator do?', ['It chooses which stripes go on', 'It adds two numbers', 'It remembers a number'], 'It translates the language of lights into stripes.'],
+      ['For which digit are all seven stripes on?', ['8', '0', '1'], 'The 8 uses all of them.'],
+    ],
+  },
+  'tot-255': {
+    title: 'Calculating up to 255', sub: 'Eight lights, two adders',
+    cards: [
+      ['Eight lights', 'With eight lights you can count to 255. Tap the lights and see which number it makes.'],
+      ['Two adders together', 'One four-bit adder counts to 15. Put a second one next to it and pass on the 1 that is left over. In the second adder that 1 is worth sixteen.'],
+      ['Too big', '200 + 100 does not fit in eight lights. Then the answer starts again at 0, just like a counter that goes round. The 256 light shows that it did not fit.'],
+    ],
+    quiz: [
+      ['What is the biggest number with eight lights?', ['255', '256', '100'], '128 + 64 + 32 + 16 + 8 + 4 + 2 + 1 = 255.'],
+      ['What travels from the first to the second adder?', ['The 1 that is left over', 'The whole number', 'The power'], 'Only the 1 that no longer fits. In the second adder it is worth 16.'],
+      ['How much is the 1 worth that travels to the second adder?', ['16', '2', '8'], 'The second adder starts at the 16 light.'],
+    ],
+  },
+  'kijken-op-de-tik': {
+    title: 'Looking on the tick', sub: 'The memory box',
+    cards: [
+      ['Looking on the tick', 'A memory box (D flip-flop) only looks at D at the moment of the tick. Switch D on, press Tick and watch Q.'],
+      ['After that D does not matter', 'If you flip D without a tick, Q stays the same. Only at the next tick does the box take the new position.'],
+      ['Eight boxes, one number', 'Put eight boxes side by side with the same tick. Together they remember a number up to 255. Such a row is called a register.'],
+    ],
+    quiz: [
+      ['When does the memory box look at D?', ['Only on the tick', 'All the time', 'Never'], 'Only on the tick. After that it holds on to what it saw.'],
+      ['You flip D, but you do not tick. What does Q do?', ['Q stays the same', 'Q changes along', 'Q starts blinking'], 'Without a tick the box does not look.'],
+      ['How many memory boxes do you need for a number up to 255?', ['8', '4', '255'], 'Eight bits go up to 255.'],
+    ],
+  },
+  'de-accumulator': {
+    title: 'Remembering an answer so far', sub: 'The accumulator',
+    cards: [
+      ['An answer so far', 'A calculator remembers the result, so you can keep calculating. That memory is called the accumulator: it collects the answer.'],
+      ['Round and round', 'The calculating heart works out memory plus B. When you press =, the memory takes over that result. Then the heart carries on straight away with the new number.'],
+      ['Why the = button', 'Without = the memory would keep adding, thousands of times per second. Pressing = makes sure it happens exactly once.'],
+    ],
+    quiz: [
+      ['The memory holds 7 and B is 3. You press =. What is in the memory now?', ['10', '3', '7'], '7 + 3 = 10. The memory takes over the result.'],
+      ['You press = once more. What is in it now?', ['13', '10', '6'], 'The heart already carried on: 10 + 3 = 13.'],
+      ['What does accumulator mean?', ['Collector', 'Calculator', 'Counter'], 'It collects the answer.'],
+    ],
+  },
+  'keer-is-vaak-optellen': {
+    title: 'Times is adding many times', sub: 'A counter counts down',
+    cards: [
+      ['4 × 3 = 3 + 3 + 3 + 3', 'Times is nothing more than adding many times. Four times three is three, added four times in a row.'],
+      ['A counter counts down', 'The counter remembers how many times are left. At every tick the calculating heart adds B and the counter goes down by one.'],
+      ['Done is done', 'When the counter reaches 0, the BUSY memory box stops the machine. That is how the machine knows by itself when it is done.'],
+    ],
+    quiz: [
+      ['How do you work out 5 × 2 by adding?', ['2 + 2 + 2 + 2 + 2', '5 + 2', '5 + 5 + 5'], 'Five times two: add a 2 five times.'],
+      ['What stops the machine?', ['The BUSY box, when the counter is at 0', 'The battery', 'The display'], 'At 0 it is done. Then BUSY goes off.'],
+      ['The counter is at 3. How many ticks until the machine stops?', ['3', '0', '6'], 'One less at every tick: 2, 1, 0.'],
+    ],
+  },
+  'delen-is-vaak-aftrekken': {
+    title: 'Dividing is subtracting many times', sub: 'How many times does it fit?',
+    cards: [
+      ['How many times does it fit?', '13 divided by 4: take 4 away as often as you can. 13, 9, 5, 1. That works three times, and 1 is left. So 13 : 4 = 3, remainder 1.'],
+      ['The counter counts along', 'At every tick B is taken from the memory and the counter goes up by one. At the end the counter is the answer and the memory is the remainder.'],
+      ['Borrowing means stop', 'When B no longer fits, the calculating heart has to borrow. That signal stops the machine before the memory goes below 0.'],
+    ],
+    quiz: [
+      ['What is 17 : 5?', ['3, remainder 2', '3, remainder 0', '4, remainder 1'], '17, 12, 7, 2: three times 5 taken away, and 2 is left.'],
+      ['Where is the remainder when the machine is done?', ['In the memory', 'In the counter', 'In the BUSY box'], 'The counter counted how many times. What was left in the memory is the remainder.'],
+      ['What is 20 : 4?', ['5, remainder 0', '4, remainder 4', '5, remainder 1'], '20, 16, 12, 8, 4, 0: five times, and nothing is left.'],
+    ],
+  },
+  'van-bits-naar-cijfers': {
+    title: 'From the language of lights to digits', sub: 'Counting until it is right',
+    cards: [
+      ['Hard to read', '11001000 is 200, but you cannot see that at a glance. People prefer to read ordinary digits. So your calculator converts it.'],
+      ['Counting until it is right', 'A copy of the number counts down to 0. At every step the tens counter counts up by one. After 9 the neighbour gets a tick: that is how 9 + 1 becomes 10.'],
+      ['A holder', 'While counting, the digits jump very fast. A holder only shows the new number when the counting is done. So you see nothing flicker.'],
+    ],
+    quiz: [
+      ['A tens counter is at 9 and gets a tick. What happens?', ['It becomes 0 and the neighbour counts up by one', 'It becomes 10', 'Nothing happens'], 'Just like normal counting: after 9 comes 10.'],
+      ['Why is there a holder at the displays?', ['So you do not see the counting flicker', 'To save power', 'To make the number bigger'], 'It only shows the final number.'],
+      ['Which number is 00001010?', ['10', '2', '8'], '8 + 2 = 10.'],
+    ],
+  },
+  'een-opdracht-onthouden': {
+    title: 'Remembering an instruction', sub: 'Four buttons, two bits',
+    cards: [
+      ['Four buttons, two bits', 'For +, −, × and ÷ you only need two bits: Subtract and Multiply. 00 is +, 10 is −, 01 is × and 11 is ÷.'],
+      ['The box remembers it', 'A button puts the two bits in a memory box. When you let go of the button, the machine still knows what you wanted. That box is called the instruction register.'],
+      ['A computer in miniature', 'Remembering an instruction, calculating, counting and showing digits: every processor does that. It just has many more instructions and ticks billions of times per second.'],
+    ],
+    quiz: [
+      ['How many choices fit in two bits?', ['4', '2', '8'], '00, 01, 10 and 11: four choices.'],
+      ['Where does the machine remember which button you pressed?', ['In a memory box', 'In the calculating heart', 'In the displays'], 'The instruction register holds on to the two bits.'],
+      ['Which two bits belong to ÷?', ['11', '00', '10'], 'Subtract and Multiply: subtracting many times is dividing.'],
+    ],
+  },
 };
