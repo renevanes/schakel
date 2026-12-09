@@ -2038,4 +2038,8 @@ export const ui: Record<string, string> = {
   "Voor een klas of club: volg samen de voortgang, zonder accounts": "For a class or club: follow progress together, without accounts",
   "Hulp en informatie": "Help and information",
   "Voor beheerders en testers": "For admins and testers",
+  "Mijlpaal ": "Milestone ",
+  "Gehaald! Test je eigen bord met de proeven.": "Reached! Test your own board with the tests.",
+  "Na deze lessen werkt het echt. Daarna test je je eigen bord met de proeven.": "After these lessons it really works. Then you test your own board with the tests.",
+  " van Computer bouwen": " of Build a computer",
 };

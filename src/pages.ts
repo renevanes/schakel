@@ -52,8 +52,6 @@ export function renderHome(): void {
         ['play', t('Probeer het op je scherm'), t('Bouw de schakeling of het programma eerst op je scherm. Schakel kijkt meteen na en legt uit wat er gebeurt.')],
         ['wrench', t('Bouw het echt'), t('Met een prikbord en losse onderdelen, zonder solderen. Bestellen zet per les op een rij wat je nodig hebt.')]] as [string, string, string][]).map(([ic, h, p], i) =>
         '<li><span class="how2-n">' + (i + 1) + '</span>' + btnIcon(ic) + '<b>' + h + '</b><span>' + p + '</span></li>').join('') + '</ol></section>' +
-    '<section class="stack"><h2 class="sec-title">' + t('Van lampje tot computer') + '</h2><p class="sec-lead">' + t('In Computer bouwen maak je deze vier dingen, elk met echte onderdelen. Tik op een foto voor de route en de spullen.') + '</p>' +
-      milestones() + '</section>' +
     monthCard() +
     '<section class="grid2">' +
       '<div class="card stack"><h2>' + btnIcon('user') + t('Voor ouders en leraren') + '</h2><ul class="plain ticks"><li>' + t('Elke les in gewone woorden, met het vakwoord erbij. Kies het niveau dat past: 8 tot 11, 12 tot 15 of volwassen.') + '</li><li>' + t('Je kind kan als gast beginnen. Voortgang blijft op dit toestel.') + '</li><li>' + t('Met een groep volg je samen de voortgang, zonder accounts.') + '</li></ul>' +
@@ -74,12 +72,16 @@ export function renderHome(): void {
   show(false);
 }
 
-/** De vier bouwprojecten van Computer bouwen als foto's met een nummer: wat je echt maakt. Op Start en op het pad. */
-function milestones(): string {
-  return '<ul class="milestones">' + projects.map((pj, i) => {
-    const total = pj.lessons.length, done = pj.lessons.filter((x) => store.done[x]).length;
-    return '<li><a href="#project-' + pj.key + '"' + (done === total ? ' class="done"' : '') + '><span class="project-picture">' + conceptImage(pj.key) + '<i>' + (done === total ? '✓' : i + 1) + '</i></span><b>' + pj.title + '</b><small>' + done + t(' van ') + total + t(' lessen klaar') + '</small></a></li>';
-  }).join('') + '</ul>';
+/**
+ * Een bouwproject als mijlpaal in de lesreeks (keuze Rene, 9 dec 2026): na de laatste les van het project,
+ * met een kleine foto en de weg naar de proeven op je eigen bord. Zo hoort het project bij de lessen in plaats van ernaast.
+ */
+function milestoneRow(slug: string): string {
+  const i = projects.findIndex((pj) => pj.lessons[pj.lessons.length - 1] === slug);
+  if (i < 0) return '';
+  const pj = projects[i], done = pj.lessons.every((x) => store.done[x]);
+  return '<li class="milestone"><a href="#project-' + pj.key + '"' + (done ? ' class="done"' : '') + '><span class="ms-pic">' + conceptImage(pj.key) + '</span><span><span class="ms-kicker">' + btnIcon(done ? 'check' : 'star') + t('Mijlpaal ') + (i + 1) + '</span><b>' + pj.title + '</b><small>' +
+    (done ? t('Gehaald! Test je eigen bord met de proeven.') : t('Na deze lessen werkt het echt. Daarna test je je eigen bord met de proeven.')) + '</small></span></a></li>';
 }
 
 /** Een pad als kaart met plaatje: op Start en op de pagina Lessen dezelfde kaart, zodat je hem herkent. */
@@ -149,13 +151,13 @@ export function renderPath(key: string, selected?: number): void {
     '<div class="card stack pad-' + p.key + '"><div class="path-head">' + ring(pr.share, progressLine(pr), p.key) + '<span><b>' + progressLine(pr) + '</b><small class="st-counts">' + counts.filter(([s, n]) => n && s !== 'nieuw').map(([s, n]) => n + ' ' + statusName(s).toLowerCase()).join(' · ') + '</small></span></div>' +
     '<div class="row"><a class="btn primary" href="' + next.href + '">' + btnIcon('play') + (pr.done || pr.started ? t('Ga verder: ') : t('Begin: ')) + next.title + '</a></div>' +
     '<details><summary>' + t('Wat betekenen tijd, niveau en status?') + '</summary>' + badgeLegend() + '<p>' + t('De tijd is een schatting voor je eerste keer, inclusief uitleg en uitproberen. Bij een bouwles telt het bouwen op je prikbord mee.') + '</p><p>' + t('Instap: je kunt meteen beginnen. Een stap verder: je gebruikt iets uit een eerdere les. Uitdagend: je combineert meerdere schakelingen en controleert ze één voor één.') + '</p><p>' + t('Bezig: je hebt de les geopend. Klaar: je hebt hem afgerond. Echt gebouwd: je hebt bij de test bevestigd dat je eigen bord werkt.') + '</p></details></div>' +
-    (p.key === 'computer' ? '<section class="stack"><h2>' + t('Wat je bouwt') + '</h2><p class="note">' + t('Vier bouwprojecten, elk met echte onderdelen. Tik op een foto voor de route, de spullen en de proeven op je eigen bord.') + '</p>' + milestones() + '</section>' + machineTeaser() : '') +
+    (p.key === 'computer' ? machineTeaser() : '') +
     (p.code ? codeChapters(items, next) : '<section class="stack">' + p.chapters.map((id) => C.chapters.find((c) => c.id === id)!).map((ch) => {
       const ls = chapterLessons(ch.id), n = ls.filter((l) => store.done[l.slug]).length;
       const head = icon(ch.icon) + '<span><b>' + ch.title + '</b><small>' + ch.sub + '</small></span>';
       if (!ls.length) return '<div class="chapter soon"><div class="chead">' + head + '<span class="pill">' + t('Volgt') + '</span></div><ul class="shadow">' + (ch.soon ?? []).map((x) => '<li>' + x + '</li>').join('') + '</ul></div>';
       return '<details id="chapter-' + ch.id + '" class="chapter"' + (ch.id === (selected ?? next.lesson?.chapter) ? ' open' : '') + '><summary class="chead">' + head + '<span class="pill' + (n === ls.length ? ' ok' : '') + '">' + n + t(' van ') + ls.length + '</span></summary><ol class="path">' +
-        ls.map((l) => '<li><a href="#les-' + l.id + '" class="' + (store.done[l.slug] ? 'done' : '') + '">' + lessonThumb(l) + '<span class="n">' + (store.done[l.slug] ? '✓' : C.lessons.indexOf(l) + 1) + '</span><span><b>' + l.title + '</b><small>' + l.goal + '</small>' + metaBadges(l) + statusChip(l.slug) + '</span></a></li>').join('') +
+        ls.map((l) => '<li><a href="#les-' + l.id + '" class="' + (store.done[l.slug] ? 'done' : '') + '">' + lessonThumb(l) + '<span class="n">' + (store.done[l.slug] ? '✓' : C.lessons.indexOf(l) + 1) + '</span><span><b>' + l.title + '</b><small>' + l.goal + '</small>' + metaBadges(l) + statusChip(l.slug) + '</span></a></li>' + milestoneRow(l.slug)).join('') +
         (ch.soon ?? []).map((x) => '<li class="later"><span class="n">…</span><span><b>' + x + '</b><small>' + t('Volgt') + '</small></span></li>').join('') +
         '</ol></details>';
     }).join('') + '</section>') +

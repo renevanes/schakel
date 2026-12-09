@@ -133,21 +133,15 @@ export function watchIcons(root: HTMLElement): void {
   new MutationObserver(() => decorate(root)).observe(root, { childList: true, subtree: true });
 }
 
-/* Antwoordknoppen bij vragen: elk antwoord een eigen letter, kleur en vorm, zodat je ze ook zonder kleur uit elkaar houdt. */
-const SHAPES = [
-  'M12 12m-11 0a11 11 0 1 0 22 0a11 11 0 1 0-22 0', // A: rondje
-  'M12 1.5l11 20H1z', // B: driehoek
-  'M2 2h20v20H2z', // C: vierkant
-  'M12 0.5l11.5 11.5L12 23.5.5 12z', // D: ruit
-];
+/* Antwoordknoppen bij vragen: een letter in een rustig rondje (keuze Rene, 9 dec 2026). Geen kleuren of vormen die iets lijken te betekenen,
+   zoals een driehoek die op een waarschuwing lijkt. Rood en groen komen pas na het antwoorden, voor fout en goed. */
 const LETTERS = 'ABCDEFGH';
 export type AnswerState = '' | 'right' | 'wrong';
 
 /** Het merkje vóór een antwoord: letter in een vorm, of na het antwoorden een vinkje of kruisje. */
 export function answerMark(i: number, state: AnswerState = ''): string {
-  const shape = i % SHAPES.length;
   if (state) return '<span class="ans-mark ans-' + state + '" aria-hidden="true">' + icon(state === 'right' ? 'check' : 'x') + '</span>';
-  return '<span class="ans-mark ans-' + shape + '" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="' + SHAPES[shape] + '"/></svg><b>' + LETTERS[i % LETTERS.length] + '</b></span>';
+  return '<span class="ans-mark" aria-hidden="true"><b>' + LETTERS[i % LETTERS.length] + '</b></span>';
 }
 
 /**
