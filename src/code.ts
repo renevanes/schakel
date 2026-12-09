@@ -14,6 +14,9 @@ import { icon } from './icons';
 import { lang, t } from './i18n';
 import { levelName, levelOf } from './levels';
 import { earn } from './rewards';
+import { kindTag, lessonStrip, markStrip, type StripStop } from './lesson-kind';
+import { pace, setPace } from './lesson-theory';
+import { readAloud } from './visuals';
 import { $, save, store, view } from './shared';
 import './code.css';
 
@@ -145,7 +148,8 @@ function picoSvg(): string {
 
 const INPUT_RANGE: Record<keyof Inputs, [number, number, string]> = { temperatuur: [-10, 40, '°C'], licht: [0, 255, ''], kompas: [0, 359, '°'], kantel: [-1024, 1024, ''], pin0: [0, 1023, ''], pin1: [0, 1023, ''], pin2: [0, 1023, ''] };
 
-interface Bench { program: Program; inputs: CodeInput[]; onChange: () => void; world?: World; kit?: Kit }
+/** focus: in een les alleen deze plekken laten zien (plus de plekken waar al blokken staan); de rest komt achter de knop Meer plekken. */
+interface Bench { program: Program; inputs: CodeInput[]; onChange: () => void; world?: World; kit?: Kit; focus?: Slot[] }
 
 /** Het speelveld van boven: muren, de zwarte lijn, de vlag en de auto. */
 function arenaSvg(w: World): string {
@@ -163,7 +167,9 @@ function arenaSvg(w: World): string {
 export function mountBench(host: HTMLElement, bench: Bench): { stop: () => void; restart: () => void } {
   const p = bench.program, world = bench.world, kit = bench.kit;
   robotMode = !!world; kitParts = kit?.parts ?? []; picoMode = isPico(kit);
-  const shown = SLOTS.filter((s) => !picoMode || s === 'start' || s === 'steeds' || (s !== 'schud' && kitParts.some((x) => x.kind === 'knop' && (x.key ?? 'A') === (s === 'knopA' ? 'A' : 'B')) ) || p[s].length);
+  const fits = SLOTS.filter((s) => !picoMode || s === 'start' || s === 'steeds' || (s !== 'schud' && kitParts.some((x) => x.kind === 'knop' && (x.key ?? 'A') === (s === 'knopA' ? 'A' : 'B')) ) || p[s].length);
+  let wide = !bench.focus;
+  const shown = (): Slot[] => fits.filter((s) => wide || bench.focus!.includes(s) || p[s].length > 0);
   const sensors = (['temperatuur', 'licht', 'kompas', 'kantel'] as const).filter((s) => bench.inputs.includes(s) || usedSensor(p, s));
   const level = levelOf(store.level);
   host.innerHTML = '<div class="bench-grid' + (world ? ' with-arena' : '') + '"><div class="bench-board card stack">' + (world ? arenaSvg(world) + '<p class="say ar-say" aria-live="polite"></p>' : '') + (picoMode ? picoSvg() : boardSvg()) +
@@ -186,7 +192,9 @@ export function mountBench(host: HTMLElement, bench: Bench): { stop: () => void;
 
   function draw(): void {
     const vars = usedVars(p);
-    slots.innerHTML = shown.map((s) => '<section class="slot slot-' + s + '"><h3>' + icon(SLOT_ICON[s]) + SLOT_NAME[s]() + '</h3>' + listHtml(p[s], s, vars) + '</section>').join('');
+    const list = shown(), rest = fits.filter((s) => !list.includes(s));
+    slots.innerHTML = list.map((s) => '<section class="slot slot-' + s + '"><h3>' + icon(SLOT_ICON[s]) + SLOT_NAME[s]() + '</h3>' + listHtml(p[s], s, vars) + '</section>').join('') +
+      (rest.length ? '<button type="button" class="btn more-slots" data-more-slots>' + icon('plus') + t('Meer plekken: ') + rest.map((s) => SLOT_NAME[s]()).join(', ') + '</button>' : '');
     $('#code-vars', host).innerHTML = vars.map((v) => '<option value="' + esc(v) + '">').join('');
     code();
   }
@@ -238,6 +246,7 @@ export function mountBench(host: HTMLElement, bench: Bench): { stop: () => void;
     if (!b) return;
     const blk = b.closest<HTMLElement>('.blk');
     if (b.dataset.run !== undefined) start();
+    else if (b.dataset.moreSlots !== undefined) { wide = true; draw(); slots.querySelector<HTMLElement>('.slot:not(.slot-start) h3')?.scrollIntoView({ block: 'nearest' }); }
     else if (b.dataset.stop !== undefined) stop();
     else if (b.dataset.door) {
       const k = ('pin' + b.dataset.door) as PinSensor, open = values[k] < 512;
@@ -324,6 +333,18 @@ const saved = (slug: string): Program => {
   return p && SLOTS.every((k) => Array.isArray(p[k])) ? p : emptyProgram();
 };
 
+/** Welke stappen van de opdracht je in deze les al hebt afgevinkt. Alleen zolang de pagina open is. */
+const ticked = new Map<string, Set<number>>();
+
+type CodePhase = 'doel' | 'uitleg' | 'probeer' | 'test' | 'extra';
+const CODE_PHASES: CodePhase[] = ['doel', 'uitleg', 'probeer', 'test', 'extra'];
+
+/**
+ * Een programmeerles heeft dezelfde opbouw als een bouwles (keuze Rene, 9 dec 2026): losse schermen met de stappenstrook bovenaan.
+ * Doel (met Rustig of Snel), Uitleg (wat je maakt en de opdracht met waarom), Programmeren (blokken en bordje, de opdracht ingeklapt erboven),
+ * Nakijken en Verder (zo zit het, probeer ook, op je echte bordje). Snel slaat de uitleg over.
+ * Alle schermen staan tegelijk in de pagina en alleen het huidige is zichtbaar, zodat het bordje blijft lopen en je blokken blijven staan.
+ */
 export function renderCodeLesson(slug: string): void {
   const found = findCodeLesson(slug);
   if (!found) { location.replace('#pad-programmeren'); return; }
@@ -332,47 +353,114 @@ export function renderCodeLesson(slug: string): void {
   const level = levelOf(store.level), i = list.indexOf(L), next = list[i + 1];
   const lv = level === 'ontdekker' ? null : L.levels[level];
   const program = saved(L.slug); store.code![L.slug] = program;
-  view.innerHTML = '<a class="back" href="' + home + '">← ' + path.title + '</a>' +
-    '<section class="stack"><div class="row pills"><span class="pill">' + t('Les ') + (i + 1) + '</span>' + (store.done[L.slug] ? '<span class="pill ok">' + t('Klaar') + '</span>' : '') + '<a class="pill level-pill" href="#niveau">' + levelName(level) + '</a></div>' +
-    '<h1>' + w(L.title) + '</h1><p class="lead">' + w(L.goal) + '</p>' + (lv ? '<p class="learn-line"><b>' + t('Dit leer je: ') + '</b>' + w(lv.learn) + '</p>' : '') +
-    '<details class="card fold"><summary>' + t('Wat je maakt') + '</summary><p>' + w(L.what) + '</p>' + (lv ? '' : '<p><b>' + t('Dit leer je: ') + '</b>' + w(L.learn) + '</p>') + '</details>' +
-    (L.world ? '<p class="note">' + w(ROBOT_NOTE) + '</p>' : L.kit ? '<p class="note">' + w(isPico(L.kit) ? PICO_NOTE : SENSOR_NOTE) + '</p>' : '') + '</section>' +
-    '<section class="card stack"><h2>' + t('Opdracht') + '</h2><ol class="code-steps">' + L.steps.map((s) => '<li><span>' + w(s.text) + '</span><small>' + w(s.why) + '</small></li>').join('') + '</ol></section>' +
-    '<div id="bench"></div>' +
-    '<section class="card stack"><div class="row"><button type="button" class="btn primary" data-check>' + icon('check') + t('Kijk na') + '</button><button type="button" class="btn" data-example>' + icon('eye') + t('Zet het voorbeeld klaar') + '</button></div><div id="code-result" aria-live="polite"></div></section>' +
-    (next ? '<nav class="row"><a class="btn" href="#code-' + next.slug + '">' + t('Volgende les: ') + w(next.title) + '</a></nav>' : '<nav class="row"><a class="btn" href="' + home + '">' + t('Terug naar het pad') + '</a></nav>');
-  const bench = mountBench($('#bench'), { program, inputs: L.inputs, onChange: () => save(), world: L.world, kit: L.kit });
+  const done = ticked.get(L.slug) ?? new Set<number>(); ticked.set(L.slug, done);
+  const names: Record<CodePhase, string> = { doel: t('Lesdoel'), uitleg: t('Uitleg en opdracht'), probeer: t('Programmeren'), test: t('Nakijken'), extra: t('Verder') };
+  const stops: StripStop[] = CODE_PHASES.map((k) => ({ kind: k, label: '', name: names[k] }));
+  let ph = 0, solved = !!store.done[L.slug];
+  const stepList = (ticks: boolean, why: boolean) => '<ol class="code-steps">' + L.steps.map((st, n) => '<li' + (ticks && done.has(n) ? ' class="is-done"' : '') + '>' +
+    (ticks ? '<button type="button" class="step-tick" data-tick="' + n + '" aria-pressed="' + done.has(n) + '" aria-label="' + t('Stap ') + (n + 1) + t(' gedaan') + '">' + icon('check') + '</button>' : '') +
+    '<span>' + w(st.text) + (why ? '<small>' + w(st.why) + '</small>' : '') + '</span></li>').join('') + '</ol>';
+  const paceCard = () => '<div class="card stack pace"><h2>' + t('Hoe wil je beginnen?') + '</h2><div class="work-modes" role="group" aria-label="' + t('Hoe wil je beginnen?') + '">' +
+    '<button type="button" class="btn" data-pace="rustig" aria-pressed="' + (pace() === 'rustig') + '">' + icon('book') + t('Rustig, met alle uitleg') + '</button>' +
+    '<button type="button" class="btn" data-pace="snel" aria-pressed="' + (pace() === 'snel') + '">' + icon('next') + t('Snel naar de blokken') + '</button></div>' +
+    '<p class="note">' + (pace() === 'snel' ? t('Je slaat de uitleg over. De opdracht staat ingeklapt boven je blokken. Tik in de strook bovenaan op Uitleg om hem toch te lezen.') : t('Je leest eerst wat je gaat maken en waarom. Daarna zet je de blokken neer.')) + '</p></div>';
+  view.innerHTML =
+    '<div class="lesbar"><a class="back" href="' + home + '">' + t('← Alle lessen') + '</a>' + ('speechSynthesis' in window ? '<button class="speak" type="button" data-speak aria-pressed="false">' + icon('speak') + t('Lees voor') + '</button>' : '') + '</div>' +
+    lessonStrip(stops, 0, t('In deze les')) +
+    '<section id="card" class="stack code-lesson">' +
+    '<div class="stack code-phase" data-phase="doel">' + kindTag('doel', names.doel) + '<div class="row pills"><span class="pill">' + t('Les ') + (i + 1) + t(' van ') + list.length + '</span>' + (solved ? '<span class="pill ok">' + t('Klaar') + '</span>' : '') + '<a class="pill level-pill" href="#niveau">' + levelName(level) + '</a></div>' +
+      '<h1>' + w(L.title) + '</h1><p class="lead">' + w(L.goal) + '</p>' + (lv ? '<p class="learn-line"><b>' + t('Dit leer je: ') + '</b>' + w(lv.learn) + '</p>' : '') +
+      '<div class="code-hero">' + (L.world ? arenaSvg(L.world) : isPico(L.kit) ? picoSvg() : boardSvg()) + '</div>' +
+      (L.world ? '<p class="note">' + w(ROBOT_NOTE) + '</p>' : L.kit ? '<p class="note">' + w(isPico(L.kit) ? PICO_NOTE : SENSOR_NOTE) + '</p>' : '') + '<div class="pace-slot">' + paceCard() + '</div></div>' +
+    '<div class="stack code-phase" data-phase="uitleg" hidden>' + kindTag('uitleg', names.uitleg) + '<h2>' + t('Wat je maakt') + '</h2><p>' + w(L.what) + '</p>' + (lv ? '' : '<p><b>' + t('Dit leer je: ') + '</b>' + w(L.learn) + '</p>') +
+      '<div class="card stack"><h2>' + icon('wrench') + t('De opdracht') + '</h2>' + stepList(false, true) + '</div></div>' +
+    '<div class="stack code-phase" data-phase="probeer" hidden>' + kindTag('probeer', names.probeer) +
+      '<details class="card fold opdracht"' + (pace() === 'snel' ? ' open' : '') + '><summary>' + t('Opdracht') + ' <span class="step-count"></span></summary>' + stepList(true, false) + '</details><div id="bench"></div></div>' +
+    '<div class="stack code-phase" data-phase="test" hidden>' + kindTag('test', names.test) + '<h2>' + t('Doet je programma wat de opdracht vraagt?') + '</h2><div id="code-result" aria-live="polite"></div></div>' +
+    '<div class="stack code-phase" data-phase="extra" hidden>' + kindTag('extra', names.extra) + '<div id="code-more"></div></div>' +
+    '<div class="row code-nav"></div></section>';
+  const bench = mountBench($('#bench'), { program, inputs: L.inputs, onChange: () => save(), world: L.world, kit: L.kit, focus: SLOTS.filter((s) => s === 'start' || L.solution[s].length > 0) });
   current = bench;
-  const result = $('#code-result');
+  const result = $('#code-result'), more = $('#code-more'), navRow = $('.code-nav');
+  const count = () => { $('.step-count').textContent = '(' + done.size + t(' van ') + L.steps.length + ')'; };
   let undo: Program | null = null;
+  function check(): void {
+    const why = checkWhy(L, program);
+    if (why) {
+      result.innerHTML = '<div class="code-msg warn"><b>' + t('Nog niet') + '</b><p>' + w(why) + '</p></div><p class="note">' + t('Ga terug naar je blokken en probeer het nog eens. Kom je er niet uit? Zet dan het voorbeeld klaar en kijk hoe het werkt.') + '</p>' +
+        '<div class="row"><button type="button" class="btn" data-example>' + icon('eye') + t('Zet het voorbeeld klaar') + '</button></div>';
+      return;
+    }
+    const award = solved ? '' : earn('lesson', L.slug);
+    solved = true;
+    result.innerHTML = award + '<div class="code-msg ok"><b>' + t('Het werkt!') + '</b><p>' + t('Je programma doet wat de opdracht vraagt. Ga verder en lees hoe het zit.') + '</p></div>';
+  }
+  function show(to: number): void {
+    ph = Math.max(0, Math.min(CODE_PHASES.length - 1, to));
+    const k = CODE_PHASES[ph];
+    view.querySelectorAll<HTMLElement>('.code-phase').forEach((x) => { x.hidden = x.dataset.phase !== k; });
+    if (k === 'test') check();
+    if (k === 'extra') more.innerHTML = verderHtml(L, lv, solved);
+    if (k !== 'probeer') bench.stop();
+    markStrip(view, ph);
+    const back = ph > 0 ? '<button class="btn" type="button" data-go="-1">' + t('Terug') + '</button>' : '';
+    const primary =
+      k === 'doel' ? t('Begin') :
+      k === 'uitleg' ? t('Naar de blokken') :
+      k === 'probeer' ? t('Klaar? Kijk na') :
+      k === 'test' ? (solved ? t('Verder') : t('Kijk opnieuw')) :
+      next ? t('Volgende les: ') + w(next.title) : t('Terug naar het pad');
+    navRow.innerHTML = (k === 'test' && !solved ? '<button class="btn" type="button" data-go="-1">' + t('Terug naar je blokken') + '</button>' : back) +
+      '<button class="btn primary" type="button" data-go="' + (k === 'extra' ? 'next' : k === 'test' && !solved ? '0' : '1') + '">' + primary + '</button>';
+    count();
+  }
+  show(0);
   view.onclick = (e) => {
     const b = (e.target as HTMLElement).closest<HTMLElement>('button');
     if (!b || b.closest('#bench')) return;
-    if (b.dataset.check !== undefined) showCheck(L, program, result, lv);
-    else if (b.dataset.example !== undefined) {
+    if (b.dataset.strip !== undefined) { show(+b.dataset.strip); window.scrollTo(0, 0); }
+    else if (b.dataset.go !== undefined) {
+      const go = b.dataset.go;
+      if (go === 'next') { location.hash = next ? 'code-' + next.slug : home.slice(1); return; }
+      if (go === '0') { check(); show(ph); return; }
+      let to = ph + +go;
+      if (pace() === 'snel' && CODE_PHASES[to] === 'uitleg') to += +go;
+      show(to); window.scrollTo(0, 0);
+    } else if (b.dataset.speak !== undefined) b.setAttribute('aria-pressed', String(readAloud(view.querySelector<HTMLElement>('.code-phase:not([hidden])')!, lang)));
+    else if (b.dataset.pace) { setPace(b.dataset.pace === 'snel' ? 'snel' : 'rustig'); $('.pace-slot').innerHTML = paceCard(); }
+    else if (b.dataset.tick !== undefined) {
+      const n = +b.dataset.tick;
+      if (done.has(n)) done.delete(n); else done.add(n);
+      b.setAttribute('aria-pressed', String(done.has(n))); b.closest('li')!.classList.toggle('is-done', done.has(n)); count();
+    } else if (b.dataset.example !== undefined) {
       undo = JSON.parse(JSON.stringify(program)) as Program;
       Object.assign(program, JSON.parse(JSON.stringify(L.solution)) as Program); save(); bench.restart();
-      result.innerHTML = '<p class="note">' + t('Het voorbeeld staat klaar en draait. Kijk wat elk blok doet, en verander er iets aan.') + '</p><button type="button" class="btn" data-undo>' + icon('undo') + t('Terug naar mijn eigen blokken') + '</button>';
-    } else if (b.dataset.undo !== undefined && undo) { Object.assign(program, undo); undo = null; save(); bench.restart(); result.innerHTML = ''; }
+      show(CODE_PHASES.indexOf('probeer')); window.scrollTo(0, 0);
+      $('#bench').insertAdjacentHTML('beforebegin', '<div class="code-msg undo-msg"><p>' + t('Het voorbeeld staat klaar en draait. Kijk wat elk blok doet, en verander er iets aan.') + '</p><button type="button" class="btn" data-undo>' + icon('undo') + t('Terug naar mijn eigen blokken') + '</button></div>');
+    } else if (b.dataset.undo !== undefined && undo) { Object.assign(program, undo); undo = null; save(); bench.restart(); view.querySelector('.undo-msg')?.remove(); }
+    else if (b.dataset.copyCode !== undefined) { void navigator.clipboard?.writeText(toPython(program, L.kit)).then(() => { b.lastChild!.textContent = t('Gekopieerd'); }); }
     else if (b.dataset.real !== undefined) { const award = earn('build', L.slug); b.closest('.real')!.insertAdjacentHTML('beforeend', award + '<p class="say">' + t('Top! Deze les staat nu op Echt gebouwd.') + '</p>'); b.remove(); }
   };
 }
 
-function showCheck(L: CodeLessonDef, program: Program, result: HTMLElement, lv: { snap: [string, string] } | null): void {
-  let why: [string, string] | null;
-  try { why = L.check(() => new Runner(JSON.parse(JSON.stringify(program)) as Program, 1, L.world, L.kit)); } catch (e) { if (!(e instanceof CodeError)) throw e; why = ['Het bordje loopt vast: een lus zonder Wacht doet te veel tegelijk. Zet een Wacht in je herhaling.', 'The board gets stuck: a loop without Wait does too much at once. Put a Wait in your repeat.']; }
-  if (why) { result.innerHTML = '<div class="code-msg warn"><b>' + t('Nog niet') + '</b><p>' + w(why) + '</p></div>'; return; }
-  const award = store.done[L.slug] ? '' : earn('lesson', L.slug);
-  result.innerHTML = award + '<div class="code-msg ok"><b>' + t('Het werkt!') + '</b></div><h3>' + t('Zo zit het') + '</h3><p>' + w(lv ? lv.snap : L.snap) + '</p>' +
-    '<h3>' + t('Probeer ook') + '</h3><p>' + w(L.challenge) + '</p>' +
+/** Of het programma doet wat de les vraagt: null als het klopt, anders wat er nog mist. */
+function checkWhy(L: CodeLessonDef, program: Program): [string, string] | null {
+  try { return L.check(() => new Runner(JSON.parse(JSON.stringify(program)) as Program, 1, L.world, L.kit)); } catch (e) { if (!(e instanceof CodeError)) throw e; return ['Het bordje loopt vast: een lus zonder Wacht doet te veel tegelijk. Zet een Wacht in je herhaling.', 'The board gets stuck: a loop without Wait does too much at once. Put a Wait in your repeat.']; }
+}
+
+/** Het scherm Verder: zo zit het, probeer ook, en hoe je het op je echte bordje zet. */
+function verderHtml(L: CodeLessonDef, lv: { snap: [string, string] } | null, solved: boolean): string {
+  return (solved ? '' : '<p class="note">' + t('Je hebt deze les nog niet nagekeken. Lees gerust verder, of ga terug naar Nakijken.') + '</p>') +
+    '<div class="card stack"><h2>' + icon('bulb') + t('Zo zit het') + '</h2><p>' + w(lv ? lv.snap : L.snap) + '</p></div>' +
+    '<div class="card stack"><h2>' + icon('star') + t('Probeer ook') + '</h2><p>' + w(L.challenge) + '</p></div>' +
     (isPico(L.kit) ? picoReal(L) :
-    '<div class="card stack real"><h3>' + icon('wrench') + t('Op je echte bordje') + '</h3><ol class="plain"><li>' + t('Kopieer de Python-code hierboven.') + '</li><li>' + t('Open op een computer de Python-editor van micro:bit en plak de code erin.') + '</li><li>' + t('Sluit je bordje aan met een USB-kabel en kies Send to micro:bit.') + '</li></ol>' +
-    (L.kit ? '<p class="note">' + t('Sluit eerst de onderdelen aan zoals naast het bordje op je scherm staat: elk onderdeel op zijn eigen aansluiting, en de min (GND) van alles aan elkaar.') + '</p>' : '') + (L.world ? '<p class="note">' + t('Zet daarna je bordje in de robotauto, zet de auto aan en zet hem op de grond met genoeg ruimte.') + '</p>' : '') + '<p class="note">' + t('Wat je dan ziet: ') + w(L.real) + '</p><div class="row"><a class="btn" href="https://python.microbit.org/" target="_blank" rel="noopener">' + icon('next') + t('Open de Python-editor') + '</a><button type="button" class="btn primary" data-real>' + icon('check') + t('Het werkt op mijn echte bordje') + '</button></div></div>');
+    '<div class="card stack real"><h3>' + icon('wrench') + t('Op je echte bordje') + '</h3><ol class="plain"><li>' + t('Kopieer de Python-code met de knop hieronder.') + '</li><li>' + t('Open op een computer de Python-editor van micro:bit en plak de code erin.') + '</li><li>' + t('Sluit je bordje aan met een USB-kabel en kies Send to micro:bit.') + '</li></ol>' +
+    (L.kit ? '<p class="note">' + t('Sluit eerst de onderdelen aan zoals naast het bordje op je scherm staat: elk onderdeel op zijn eigen aansluiting, en de min (GND) van alles aan elkaar.') + '</p>' : '') + (L.world ? '<p class="note">' + t('Zet daarna je bordje in de robotauto, zet de auto aan en zet hem op de grond met genoeg ruimte.') + '</p>' : '') + '<p class="note">' + t('Wat je dan ziet: ') + w(L.real) + '</p><div class="row"><button type="button" class="btn" data-copy-code>' + icon('copy') + '<span>' + t('Kopieer de code') + '</span></button><a class="btn" href="https://python.microbit.org/" target="_blank" rel="noopener">' + icon('next') + t('Open de Python-editor') + '</a><button type="button" class="btn primary" data-real>' + icon('check') + t('Het werkt op mijn echte bordje') + '</button></div></div>');
 }
 /** Zo zet je de code op een echte Pico: met Thonny, een gratis programma voor de computer. */
 function picoReal(L: CodeLessonDef): string {
-  return '<div class="card stack real"><h3>' + icon('wrench') + t('Op je echte Pico') + '</h3><ol class="plain"><li>' + t('Bouw eerst de onderdelen op het prikbord zoals in de opdracht staat.') + '</li><li>' + t('Installeer op een computer het gratis programma Thonny. Kies rechtsonder MicroPython (Raspberry Pi Pico).') + '</li><li>' + t('Houd de witte knop BOOTSEL ingedrukt terwijl je de USB-kabel insteekt. De eerste keer zet Thonny dan MicroPython op je Pico.') + '</li><li>' + t('Kopieer de Python-code hierboven, plak hem in Thonny en druk op de groene Run-knop.') + '</li></ol>' +
-    '<p class="note">' + t('Wat je dan ziet: ') + w(L.real) + '</p><div class="row"><a class="btn" href="https://thonny.org/" target="_blank" rel="noopener">' + icon('next') + t('Naar de site van Thonny') + '</a><button type="button" class="btn primary" data-real>' + icon('check') + t('Het werkt op mijn echte bordje') + '</button></div></div>';
+  return '<div class="card stack real"><h3>' + icon('wrench') + t('Op je echte Pico') + '</h3><ol class="plain"><li>' + t('Bouw eerst de onderdelen op het prikbord zoals in de opdracht staat.') + '</li><li>' + t('Installeer op een computer het gratis programma Thonny. Kies rechtsonder MicroPython (Raspberry Pi Pico).') + '</li><li>' + t('Houd de witte knop BOOTSEL ingedrukt terwijl je de USB-kabel insteekt. De eerste keer zet Thonny dan MicroPython op je Pico.') + '</li><li>' + t('Kopieer de Python-code met de knop hieronder, plak hem in Thonny en druk op de groene Run-knop.') + '</li></ol>' +
+    '<p class="note">' + t('Wat je dan ziet: ') + w(L.real) + '</p><div class="row"><button type="button" class="btn" data-copy-code>' + icon('copy') + '<span>' + t('Kopieer de code') + '</span></button><a class="btn" href="https://thonny.org/" target="_blank" rel="noopener">' + icon('next') + t('Naar de site van Thonny') + '</a><button type="button" class="btn primary" data-real>' + icon('check') + t('Het werkt op mijn echte bordje') + '</button></div></div>';
 }
 
 /* ---------- De labs: vrij programmeren, met of zonder robotauto, en de uitdaging van de maand ---------- */

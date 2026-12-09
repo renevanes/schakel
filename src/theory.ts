@@ -335,6 +335,7 @@ const GOALS: Record<string, (s: State) => boolean> = {
   'binair-tellen:0': (s) => s.n === 6,
   'het-emmertje:0': (s) => s.r === 2,
   'binair-optellen:1': (s) => !!s.allCarry,
+  'hele-opteller:1': (s) => !!s.allCarry,
   'aftrekken:0': (s) => s.a === 7 && s.b === 5,
   'flipflop:0': (s) => !!s.q && !s.S && !s.R && !!s.wasSet,
   'register-en-teller:0': (s) => !!s.q && !s.D && !!s.saved,

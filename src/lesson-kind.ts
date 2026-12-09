@@ -13,8 +13,8 @@ const kinds = {
 } as const;
 export type LessonKind = keyof typeof kinds;
 export const kindName = (kind: LessonKind): string => kinds[kind][1]();
-export const kindTag = (kind: LessonKind): string =>
-  '<span class="lesson-kind kind-' + kind + '">' + icon(kinds[kind][0]) + kindName(kind) + '</span>';
+export const kindTag = (kind: LessonKind, name?: string): string =>
+  '<span class="lesson-kind kind-' + kind + '">' + icon(kinds[kind][0]) + (name ?? kindName(kind)) + '</span>';
 
 export const workModes = (digital: boolean, extra = ''): string =>
   '<div class="work-modes" role="group" aria-label="' + t('Hoe werk je aan deze stap?') + '">' +
@@ -22,7 +22,7 @@ export const workModes = (digital: boolean, extra = ''): string =>
   '<button type="button" class="btn" data-work="digital" aria-pressed="' + digital + '">' + icon('grid') + t('Op het scherm') + '</button>' + extra + '</div>';
 
 /** Eén stop in de stappenstrook bovenaan een les: een rondje met het icoon van de soort kaart. */
-export type StripStop = { kind: LessonKind; label: string; href?: string; data?: string; mini?: boolean };
+export type StripStop = { kind: LessonKind; label: string; href?: string; data?: string; mini?: boolean; name?: string };
 
 /**
  * De stappenstrook: zonder uitklappen zie je waar je bent in de les.
@@ -31,7 +31,7 @@ export type StripStop = { kind: LessonKind; label: string; href?: string; data?:
  */
 export function lessonStrip(stops: StripStop[], now: number, label: string): string {
   return '<nav class="lesson-strip" aria-label="' + label + '"><ol>' + stops.map((stop, n) => {
-    const name = (n + 1) + '. ' + kindName(stop.kind) + (stop.label ? ': ' + stop.label : '');
+    const name = (n + 1) + '. ' + (stop.name ?? kindName(stop.kind) + (stop.label ? ': ' + stop.label : ''));
     const attrs = ' class="strip-stop kind-' + stop.kind + (stop.mini ? ' strip-mini' : '') + '" title="' + name.replace(/"/g, '&quot;') + '"' + (stop.data ?? '');
     const inner = icon(kinds[stop.kind][0]) + '<span class="sr">' + name + '</span>';
     return '<li' + (n < now ? ' class="is-done"' : '') + '>' + (stop.href ?

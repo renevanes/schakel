@@ -147,7 +147,7 @@ details p { color: var(--muted); margin-top: 6px; }
 details p.plain { color: var(--ink); }
 ul.plain, ol.plain { margin: 0; padding-left: 22px; display: flex; flex-direction: column; gap: 4px; }
 .need { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; }
-.need li { display: grid; grid-template-columns: 1fr auto; gap: 4px 12px; padding: 10px 0; border-top: 1px solid var(--line); align-items: center; }
+.need li { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 4px 12px; padding: 10px 0; border-top: 1px solid var(--line); align-items: center; }
 .need li:first-child { border-top: 0; }
 .need small { color: var(--muted); display: block; font-size: 14px; }
 .need .price { font-variant-numeric: tabular-nums; font-weight: 700; text-align: right; white-space: nowrap; }
@@ -955,3 +955,6 @@ label.check input { width: 22px; height: 22px; accent-color: var(--ok); flex: no
   main.wide .with-arena.bench-grid { grid-template-columns: 480px 1fr; }
   main.wide .mb { max-width: 360px; }
 }
+/* Bestellen op een heel smal scherm: de naam mag afbreken, zodat aantal en prijs in beeld blijven. */
+.need label, .need label > span { min-width: 0; overflow-wrap: anywhere; }
+@media (max-width: 360px) { .orows .art { width: 44px; height: 33px; } }

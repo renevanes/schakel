@@ -46,8 +46,17 @@
 .pal { display: flex; flex-wrap: wrap; gap: 6px; }
 .pal-b { border: 0; color: #fff; border-radius: 10px; padding: 10px 12px; font: inherit; font-weight: 700; cursor: pointer; min-height: 44px; }
 .pycode { font: 13px/1.45 var(--mono); background: var(--bg); border-radius: 10px; padding: 10px; overflow: auto; white-space: pre; margin: 8px 0; }
-.code-steps { margin: 0; padding-left: 22px; display: flex; flex-direction: column; gap: 8px; }
+.code-steps { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 10px; counter-reset: stap; }
+.code-steps li { display: flex; gap: 10px; align-items: flex-start; counter-increment: stap; }
+.code-steps li > span::before { content: counter(stap) '. '; font-weight: 700; }
+.code-steps li.is-done > span { color: var(--muted); }
 .code-steps small { display: block; color: var(--muted); font-size: 14px; }
+/* Een stap afvinken: een rond vakje van 36 px, groot genoeg voor een vinger. */
+.step-tick { flex: none; width: 36px; height: 36px; border-radius: 50%; border: 2px solid var(--line); background: var(--surface); color: transparent; display: grid; place-items: center; cursor: pointer; padding: 0; }
+.step-tick .ic { width: 20px; height: 20px; }
+.step-tick[aria-pressed="true"] { background: #2fb457; border-color: #2fb457; color: #fff; }
+.more-slots { align-self: flex-start; border-style: dashed; }
+
 .code-msg { border-radius: 12px; padding: 10px 14px; border: 2px solid var(--line); }
 .code-msg p { margin: 4px 0 0; }
 .code-msg.ok { border-color: var(--ok); background: color-mix(in srgb, var(--ok) 10%, var(--surface)); }
@@ -130,3 +139,13 @@ button.kp[aria-pressed="true"] { border-color: var(--hl); }
 .kp-knop { touch-action: none; user-select: none; }
 .kp-knop.down { border-color: var(--hl); background: color-mix(in srgb, var(--hl) 15%, var(--surface)); }
 .kp-knop.down .kp-metal { fill: #ffc233; }
+.code-lesson h2 { display: flex; gap: 8px; align-items: center; }
+.code-lesson h2 .ic { width: 24px; height: 24px; flex: none; }
+.code-hero { display: flex; justify-content: center; }
+.code-hero svg { width: 100%; max-width: 320px; height: auto; }
+.opdracht summary .step-count { color: var(--muted); font-weight: 400; font-size: 14px; }
+.opdracht .code-steps { margin-top: 10px; }
+.undo-msg { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; justify-content: space-between; }
+.undo-msg p { margin: 0; }
+.slots .more-slots { flex: none; width: auto; max-width: 100%; min-height: 44px; padding: 8px 14px; font-size: 15px; font-weight: 600; justify-content: flex-start; text-align: left; background: transparent; }
+.slots .more-slots .ic { width: 20px; height: 20px; flex: none; }

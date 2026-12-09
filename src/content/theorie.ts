@@ -100,6 +100,19 @@ export const theory: TheoryPart[] = [
           { q: 'Waarom staat er een stroomrem van 10k voor de basis?', opts: ['Een klein stroompje is genoeg om het deurtje te openen', 'Anders brandt het lampje niet', 'Alleen voor de kleur'], a: 0, why: 'Klein stuurt groot. Te veel stroom in de basis is zonde, of maakt de transistor stuk.' },
         ],
       },
+      {
+        slug: 'de-lichtsensor', title: 'De lichtsensor', sub: 'Een stroomrem die licht voelt', icon: 'flow', lesson: 'het-nachtlampje',
+        cards: [
+          { h: 'Een stroomrem die licht voelt', p: 'Een lichtsensor (LDR) is een stroomrem die verandert met het licht. In het licht remt hij bijna niets. In het donker remt hij heel veel.' },
+          { h: 'Twee wegen', p: 'Het stuurstroompje kan twee kanten op: naar het stroomdeurtje (transistor), of via de lichtsensor naar min. Stroom kiest altijd de makkelijkste weg.' },
+          { h: 'Donker: deurtje open', p: 'In het donker remt de lichtsensor zo hard dat het stroompje naar het deurtje gaat. Het deurtje gaat open en het lampje brandt. Een straatlantaarn werkt ook zo.' },
+        ],
+        quiz: [
+          { q: 'Wat doet een lichtsensor in het donker?', opts: ['Hij remt de stroom heel veel', 'Hij geeft zelf licht', 'Hij laat alles door'], a: 0, why: 'In het donker remt hij veel. In het licht bijna niets.' },
+          { q: 'Waarom gaat het lampje uit als het licht is?', opts: ['Het stuurstroompje glipt via de sensor naar min', 'De batterij raakt leeg', 'Het lampje wordt te warm'], a: 0, why: 'In het licht is de sensor de makkelijkste weg. Dan krijgt het deurtje niets.' },
+          { q: 'Waar zie je zo’n lichtschakeling in het echt?', opts: ['Een straatlantaarn die vanzelf aangaat', 'Een deurbel', 'Een rekenmachine'], a: 0, why: 'Een straatlantaarn gaat vanzelf aan als het donker wordt.' },
+        ],
+      },
     ],
   },
   {
@@ -170,6 +183,19 @@ export const theory: TheoryPart[] = [
           { q: 'Welke poort zit in de traplamp?', opts: ['XOR', 'EN', 'NIET'], a: 0, why: 'Elke keer dat één schakelaar omgaat, verandert het antwoord. Dat is XOR.' },
         ],
       },
+      {
+        slug: 'anders', title: 'ANDERS: ja als ze verschillen', sub: 'De poortwachter van de traplamp', icon: 'gates', lesson: 'de-traplamp',
+        cards: [
+          { h: 'Ja als ze verschillen', p: 'De poortwachter ANDERS (XOR) zegt 1 als A en B verschillend staan. Staan ze hetzelfde, allebei 0 of allebei 1, dan zegt hij 0.' },
+          { h: 'Twee schakelaars, één lamp', p: 'Boven en onder aan de trap zit een schakelaar. Zet je er één om, dan verandert het antwoord altijd: van aan naar uit, of van uit naar aan.' },
+          { h: 'Je ziet hem straks weer', p: 'ANDERS zit ook in elke opteller. Daar rekent hij het cijfer van de kolom uit. Onthoud hem dus goed.' },
+        ],
+        quiz: [
+          { q: 'A is 1 en B is 1. Wat zegt ANDERS?', opts: ['0', '1'], a: 0, why: 'A en B zijn hetzelfde, dus 0.' },
+          { q: 'Je zet één trapschakelaar om. Wat doet de lamp?', opts: ['Hij wisselt altijd', 'Hij gaat altijd aan', 'Er gebeurt niets'], a: 0, why: 'Eén schakelaar om maakt verschillend gelijk, of gelijk verschillend. Dus de lamp wisselt.' },
+          { q: 'A is 0 en B is 1. Wat zegt ANDERS?', opts: ['1', '0'], a: 0, why: 'Ze verschillen, dus 1.' },
+        ],
+      },
     ],
   },
   {
@@ -230,6 +256,58 @@ export const theory: TheoryPart[] = [
           { q: 'Waarom hoeft er geen aparte aftrekker te zijn?', opts: ['Aftrekken is optellen met een trucje', 'Computers trekken nooit af', 'Een chip kan het niet'], a: 0, why: 'Omkeren plus 1, en dan dezelfde opteller gebruiken.' },
         ],
       },
+      {
+        slug: 'halve-opteller', title: 'Optellen met twee poortwachters', sub: 'De halve opteller', icon: 'plus', lesson: 'optellen-met-lampjes',
+        cards: [
+          { h: 'Twee poortwachters', p: 'Tel twee bits op. ANDERS geeft het cijfer van de kolom. EN zegt of er iets te onthouden is. Zet A en B aan en uit en kijk wat er gebeurt.', w: { t: 'halfadder' } },
+          { h: '1 + 1 = 10', p: 'In lampjestaal bestaat geen 2. Daarom schrijf je 1 + 1 als 10: een 0, en een 1 die één plek naar links schuift.' },
+          { h: 'Waarom half?', p: 'Samen heten deze twee poortwachters een halve opteller (half adder). Half, omdat hij nog niet meetelt wat er uit de vorige kolom komt. Dat leer je in Tel drie lampjes op.' },
+        ],
+        quiz: [
+          { q: 'Wat is 1 + 1 in lampjestaal?', opts: ['10', '2', '11'], a: 0, why: 'Een 0 in de kolom en een 1 die naar links schuift.' },
+          { q: 'Welke poortwachter zegt of je iets moet onthouden?', opts: ['EN', 'ANDERS', 'NIET'], a: 0, why: 'Alleen als A en B allebei 1 zijn, schuift er een 1 door. Dat is EN.' },
+          { q: 'A is 1 en B is 0. Wat geeft de halve opteller?', opts: ['Cijfer 1, niets onthouden', 'Cijfer 0, een 1 onthouden', 'Cijfer 0, niets onthouden'], a: 0, why: '1 + 0 = 1. Er schuift niets door.' },
+        ],
+      },
+      {
+        slug: 'hele-opteller', title: 'De één die meereist', sub: 'Drie bits optellen', icon: 'plus', lesson: 'drie-ingangen',
+        cards: [
+          { h: 'Drie bits in één kolom', p: 'Bij optellen onder elkaar onthoud je soms een 1. Die tel je in de volgende kolom mee. Dan tel je daar drie bits op: A, B en de 1 die meereist.' },
+          { h: 'Onder elkaar', p: 'Kies A en B. Kijk boven elke kolom welke 1 er meereist.', w: { t: 'columns' }, goal: 'Laat in drie kolommen achter elkaar een 1 meereizen.' },
+          { h: 'Een hele opteller', p: 'Een opteller met drie ingangen heet een hele opteller (full adder). Zet je er vier naast elkaar, dan tel je getallen tot 15 op.' },
+        ],
+        quiz: [
+          { q: 'Wat is 1 + 1 + 1 in lampjestaal?', opts: ['11', '10', '111'], a: 0, why: '3 is 2 + 1. In lampjestaal is dat 11.' },
+          { q: 'Waarom heeft deze opteller een derde ingang?', opts: ['Voor de 1 uit de vorige kolom', 'Voor de voeding', 'Voor een extra lampje'], a: 0, why: 'De derde ingang telt de 1 mee die uit de kolom ernaast komt.' },
+          { q: 'Hoeveel hele optellers heb je nodig voor getallen tot 15?', opts: ['4', '2', '15'], a: 0, why: 'Eén per bit. Met vier bits kom je tot 15.' },
+        ],
+      },
+      {
+        slug: 'cijferschermpje', title: 'Zeven streepjes', sub: 'Van lampjestaal naar een cijfer', icon: 'bits', lesson: 'cijfers-op-een-schermpje',
+        cards: [
+          { h: 'Zeven streepjes', p: 'Een cijferschermpje (7-segmentdisplay) is zeven lampjes in de vorm van een 8. Met de goede streepjes aan maak je elk cijfer van 0 tot 9.' },
+          { h: 'De vertaler', p: 'Een blokje krijgt een getal in lampjestaal, bijvoorbeeld 0011. Het weet welke streepjes aan moeten voor een 3. Zo’n vertaler heet een decoder.' },
+          { h: 'Overal om je heen', p: 'Wekkers, magnetrons en weegschalen gebruiken dezelfde zeven streepjes. Kijk maar eens goed in de keuken.' },
+        ],
+        quiz: [
+          { q: 'Hoeveel streepjes heeft een cijferschermpje?', opts: ['7', '8', '10'], a: 0, why: 'Zeven streepjes in de vorm van een 8.' },
+          { q: 'Wat doet de vertaler?', opts: ['Hij kiest welke streepjes aan moeten', 'Hij telt twee getallen op', 'Hij onthoudt een getal'], a: 0, why: 'Hij vertaalt lampjestaal naar streepjes.' },
+          { q: 'Bij welk cijfer zijn alle zeven streepjes aan?', opts: ['8', '0', '1'], a: 0, why: 'De 8 gebruikt ze allemaal.' },
+        ],
+      },
+      {
+        slug: 'tot-255', title: 'Rekenen tot 255', sub: 'Acht lampjes, twee optellers', icon: 'bits', lesson: 'rekenen-tot-255',
+        cards: [
+          { h: 'Acht lampjes', p: 'Met acht lampjes kun je tot 255. Tik op de lampjes en kijk welk getal het wordt.', w: { t: 'bits', width: 8 } },
+          { h: 'Twee optellers aan elkaar', p: 'Eén opteller van vier bits telt tot 15. Zet er een tweede naast en geef de 1 die over is door. In de tweede opteller is die 1 zestien waard.' },
+          { h: 'Te groot', p: '200 + 100 past niet in acht lampjes. Dan begint de uitkomst weer bij 0, net als een teller die rond gaat. Het lampje 256 laat zien dat het niet paste.' },
+        ],
+        quiz: [
+          { q: 'Wat is het grootste getal met acht lampjes?', opts: ['255', '256', '100'], a: 0, why: '128 + 64 + 32 + 16 + 8 + 4 + 2 + 1 = 255.' },
+          { q: 'Wat reist er van de eerste naar de tweede opteller?', opts: ['De 1 die over is', 'Het hele getal', 'De voeding'], a: 0, why: 'Alleen de 1 die niet meer past. In de tweede is hij 16 waard.' },
+          { q: 'Hoeveel is de 1 waard die naar de tweede opteller reist?', opts: ['16', '2', '8'], a: 0, why: 'De tweede opteller begint bij het lampje van 16.' },
+        ],
+      },
     ],
   },
   {
@@ -259,6 +337,71 @@ export const theory: TheoryPart[] = [
           { q: 'Wanneer kijkt een D-flipflop naar D?', opts: ['Op het moment van de tik', 'Altijd', 'Nooit'], a: 0, why: 'Alleen op de tik. Daarna houdt hij vast.' },
           { q: 'Wat is een register?', opts: ['Een rij vakjes die samen een getal bewaren', 'Een lijst opdrachten', 'Een soort lampje'], a: 0, why: 'Vier vakjes met dezelfde tik: één getal.' },
           { q: 'De teller staat op 0111. Wat staat er na de tik?', opts: ['1000', '0110', '1111'], a: 0, why: '7 + 1 = 8.' },
+        ],
+      },
+      {
+        slug: 'kijken-op-de-tik', title: 'Kijken op de tik', sub: 'Het geheugenvakje', icon: 'latch', lesson: 'het-geheugenvakje',
+        cards: [
+          { h: 'Kijken op de tik', p: 'Een geheugenvakje (D-flipflop) kijkt alleen naar D op het moment van de tik. Zet D aan, druk op Tik en kijk naar Q.', w: { t: 'dff' } },
+          { h: 'Daarna maakt D niet uit', p: 'Zet je D om zonder tik, dan blijft Q hetzelfde. Pas bij de volgende tik neemt het vakje de nieuwe stand over.' },
+          { h: 'Acht vakjes, één getal', p: 'Zet acht vakjes naast elkaar met dezelfde tik. Dan onthouden ze samen een getal tot 255. Zo’n rij heet een register.' },
+        ],
+        quiz: [
+          { q: 'Wanneer kijkt het geheugenvakje naar D?', opts: ['Alleen op de tik', 'De hele tijd', 'Nooit'], a: 0, why: 'Alleen op de tik. Daarna houdt het vast wat het zag.' },
+          { q: 'Je zet D om, maar je tikt niet. Wat doet Q?', opts: ['Q blijft hetzelfde', 'Q verandert mee', 'Q gaat knipperen'], a: 0, why: 'Zonder tik kijkt het vakje niet.' },
+          { q: 'Hoeveel geheugenvakjes heb je nodig voor een getal tot 255?', opts: ['8', '4', '255'], a: 0, why: 'Acht bits gaan tot 255.' },
+        ],
+      },
+      {
+        slug: 'de-accumulator', title: 'Een tussenantwoord onthouden', sub: 'De accumulator', icon: 'register', lesson: 'de-telmachine',
+        cards: [
+          { h: 'Een tussenantwoord', p: 'Een rekenmachine onthoudt de uitkomst, zodat je verder kunt rekenen. Dat geheugen heet de accumulator: hij verzamelt het antwoord.' },
+          { h: 'Steeds een rondje', p: 'Het rekenhart rekent geheugen plus B. Druk je op =, dan neemt het geheugen die uitkomst over. Daarna rekent het hart meteen verder met het nieuwe getal.' },
+          { h: 'Waarom de knop =', p: 'Zonder = zou het geheugen steeds opnieuw optellen, duizenden keren per seconde. De druk op = zorgt dat het precies één keer gebeurt.' },
+        ],
+        quiz: [
+          { q: 'In het geheugen staat 7 en B is 3. Je drukt op =. Wat staat er nu in het geheugen?', opts: ['10', '3', '7'], a: 0, why: '7 + 3 = 10. Het geheugen neemt de uitkomst over.' },
+          { q: 'Je drukt nog een keer op =. Wat staat er nu?', opts: ['13', '10', '6'], a: 0, why: 'Het hart rekende al verder: 10 + 3 = 13.' },
+          { q: 'Wat betekent accumulator?', opts: ['Verzamelaar', 'Rekenaar', 'Teller'], a: 0, why: 'Hij verzamelt het antwoord.' },
+        ],
+      },
+      {
+        slug: 'keer-is-vaak-optellen', title: 'Keer is vaak optellen', sub: 'Een teller telt af', icon: 'register', lesson: 'keer-met-de-tikker',
+        cards: [
+          { h: '4 × 3 = 3 + 3 + 3 + 3', p: 'Keer is niets anders dan vaak optellen. Vier keer drie is drie, vier keer achter elkaar opgeteld.' },
+          { h: 'Een teller telt af', p: 'De teller onthoudt hoe vaak het nog moet. Bij elke tik telt het rekenhart B erbij en gaat de teller één omlaag.' },
+          { h: 'Klaar is klaar', p: 'Staat de teller op 0, dan zet het geheugenvakje BEZIG de machine stil. Zo weet de machine zelf wanneer hij klaar is.' },
+        ],
+        quiz: [
+          { q: 'Hoe reken je 5 × 2 met optellen?', opts: ['2 + 2 + 2 + 2 + 2', '5 + 2', '5 + 5 + 5'], a: 0, why: 'Vijf keer twee: vijf keer een 2 erbij.' },
+          { q: 'Wat zet de machine stil?', opts: ['Het vakje BEZIG, als de teller op 0 staat', 'De batterij', 'Het schermpje'], a: 0, why: 'Bij 0 is het klaar. Dan gaat BEZIG uit.' },
+          { q: 'De teller staat op 3. Hoeveel tikken nog tot de machine stopt?', opts: ['3', '0', '6'], a: 0, why: 'Bij elke tik één minder: 2, 1, 0.' },
+        ],
+      },
+      {
+        slug: 'delen-is-vaak-aftrekken', title: 'Delen is vaak aftrekken', sub: 'Hoe vaak past het?', icon: 'register', lesson: 'delen-met-rest',
+        cards: [
+          { h: 'Hoe vaak past het?', p: '13 gedeeld door 4: haal er 4 af zo vaak als het kan. 13, 9, 5, 1. Dat lukt drie keer, en 1 blijft over. Dus 13 : 4 = 3, rest 1.' },
+          { h: 'De teller telt mee', p: 'Bij elke tik gaat er B van het geheugen af en telt de teller één op. Aan het eind is de teller het antwoord en het geheugen de rest.' },
+          { h: 'Lenen betekent stop', p: 'Past B er niet meer in, dan moet het rekenhart lenen. Dat seintje zet de machine stil, voordat het geheugen onder 0 komt.' },
+        ],
+        quiz: [
+          { q: 'Hoeveel is 17 : 5?', opts: ['3, rest 2', '3, rest 0', '4, rest 1'], a: 0, why: '17, 12, 7, 2: drie keer 5 eraf, en 2 blijft over.' },
+          { q: 'Waar staat de rest als de machine klaar is?', opts: ['In het geheugen', 'In de teller', 'In het vakje BEZIG'], a: 0, why: 'De teller telde hoe vaak. Wat in het geheugen overbleef, is de rest.' },
+          { q: 'Hoeveel is 20 : 4?', opts: ['5, rest 0', '4, rest 4', '5, rest 1'], a: 0, why: '20, 16, 12, 8, 4, 0: vijf keer, en er blijft niets over.' },
+        ],
+      },
+      {
+        slug: 'van-bits-naar-cijfers', title: 'Van lampjestaal naar cijfers', sub: 'Tellen tot het klopt', icon: 'bits', lesson: 'drie-cijfers-op-een-rij',
+        cards: [
+          { h: 'Lastig te lezen', p: '11001000 is 200, maar dat zie je niet zomaar. Mensen lezen liever gewone cijfers. Daarom zet je rekenmachine het om.' },
+          { h: 'Tellen tot het klopt', p: 'Een kopie van het getal telt af naar 0. Bij elke stap telt de tienteller één op. Na 9 krijgt de buurman een tik: zo wordt 9 + 1 een 10.' },
+          { h: 'Een vasthouder', p: 'Tijdens het tellen springen de cijfers heel snel. Een vasthouder laat het nieuwe getal pas zien als het tellen klaar is. Zo zie je niets flikkeren.' },
+        ],
+        quiz: [
+          { q: 'Een tienteller staat op 9 en krijgt een tik. Wat gebeurt er?', opts: ['Hij wordt 0 en de buurman telt één op', 'Hij wordt 10', 'Er gebeurt niets'], a: 0, why: 'Net als bij gewoon tellen: na 9 komt 10.' },
+          { q: 'Waarom zit er een vasthouder bij de schermpjes?', opts: ['Zodat je het tellen niet ziet flikkeren', 'Om stroom te sparen', 'Om het getal groter te maken'], a: 0, why: 'Hij laat pas het eindgetal zien.' },
+          { q: 'Welk getal is 00001010?', opts: ['10', '2', '8'], a: 0, why: '8 + 2 = 10.' },
         ],
       },
     ],
@@ -291,6 +434,19 @@ export const theory: TheoryPart[] = [
           { q: 'Wat doet een processor bij elke tik?', opts: ['Ophalen, begrijpen, doen', 'Alleen rekenen', 'Het scherm tekenen'], a: 0, why: 'Ophalen, begrijpen en uitvoeren: steeds weer.' },
           { q: 'Wat houdt bij welke opdracht de volgende is?', opts: ['De teller', 'Het rekenblok', 'Het emmertje'], a: 0, why: 'De programmateller wijst naar de volgende opdracht.' },
           { q: 'Wat is een programma?', opts: ['Een lijst opdrachten', 'Een chip', 'Een soort stroom'], a: 0, why: 'De processor voert de lijst stap voor stap uit.' },
+        ],
+      },
+      {
+        slug: 'een-opdracht-onthouden', title: 'Een opdracht onthouden', sub: 'Vier knoppen, twee bits', icon: 'cpu', lesson: 'de-rekenmachine-van-255',
+        cards: [
+          { h: 'Vier knoppen, twee bits', p: 'Voor +, −, × en ÷ heb je maar twee bits nodig: Aftrekken en Keer. 00 is +, 10 is −, 01 is × en 11 is ÷.' },
+          { h: 'Het vakje onthoudt het', p: 'Een knop zet de twee bits in een geheugenvakje. Laat je de knop los, dan weet de machine nog steeds wat je wilde. Dat vakje heet het opdrachtregister.' },
+          { h: 'Een computer in het klein', p: 'Een opdracht onthouden, rekenen, tellen en cijfers tonen: dat doet elke processor. Alleen heeft die veel meer opdrachten en tikt hij miljarden keren per seconde.' },
+        ],
+        quiz: [
+          { q: 'Hoeveel keuzes passen in twee bits?', opts: ['4', '2', '8'], a: 0, why: '00, 01, 10 en 11: vier keuzes.' },
+          { q: 'Waar onthoudt de machine welke knop je indrukte?', opts: ['In een geheugenvakje', 'In het rekenhart', 'In de schermpjes'], a: 0, why: 'Het opdrachtregister houdt de twee bits vast.' },
+          { q: 'Welke twee bits horen bij ÷?', opts: ['11', '00', '10'], a: 0, why: 'Aftrekken én Keer: vaak aftrekken is delen.' },
         ],
       },
     ],

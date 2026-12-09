@@ -5,6 +5,7 @@ import { t } from './i18n';
  * icon() geeft een los icoon; decorate() zet vanzelf een passend icoon voor knoppen die er nog geen hebben.
  */
 const P: Record<string, string> = {
+  speak: 'M4 9v6h4l5 4V5L8 9zM16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12',
   back: 'M19 12H5M11 6l-6 6 6 6',
   next: 'M5 12h14M13 6l6 6-6 6',
   check: 'M5 12.5l4.5 4.5L19 7',
