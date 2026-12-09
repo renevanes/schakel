@@ -1,5 +1,13 @@
 [
   {
+    "version": "0.75",
+    "date": "2026-12-09",
+    "changes": [
+      "Elke bouwles zegt nu eerlijk of hij al met echte onderdelen is nagebouwd. Een nagebouwde les krijgt het merkje Nagebouwd.",
+      "Schakel start sneller: de Engelse tekst wordt alleen nog geladen als je Schakel in het Engels gebruikt."
+    ]
+  },
+  {
     "version": "0.74",
     "date": "2026-12-09",
     "changes": [
