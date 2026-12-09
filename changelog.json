@@ -1,5 +1,13 @@
 [
   {
+    "version": "0.74",
+    "date": "2026-12-09",
+    "changes": [
+      "Mijn bouwprofiel is klaar voor een Schakel-account: een ouder of begeleider maakt het account, kinderen loggen in met een kindcode en hun voortgang gaat vanzelf mee naar andere toestellen. Het account verschijnt zodra de server aanstaat.",
+      "Knoppen om uit te loggen of iets te verwijderen hebben nu een passend icoon."
+    ]
+  },
+  {
     "version": "0.73",
     "date": "2026-12-09",
     "changes": [

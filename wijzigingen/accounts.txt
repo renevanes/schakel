@@ -1,2 +1,0 @@
-Mijn bouwprofiel is klaar voor een Schakel-account: een ouder of begeleider maakt het account, kinderen loggen in met een kindcode en hun voortgang gaat vanzelf mee naar andere toestellen. Het account verschijnt zodra de server aanstaat.
-Knoppen om uit te loggen of iets te verwijderen hebben nu een passend icoon.
