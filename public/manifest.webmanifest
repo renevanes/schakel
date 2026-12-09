@@ -1,7 +1,7 @@
 {
-  "name": "Schakel: leer een computer bouwen",
+  "name": "Schakel: leer techniek door te bouwen",
   "short_name": "Schakel",
-  "description": "Leer stap voor stap zelf een computer bouwen: van één lampje tot een rekenmachine.",
+  "description": "Ontdek hoe techniek werkt door het zelf te bouwen: lampjes, een computer, programmeren, robots, sensoren en de Pico.",
   "lang": "nl",
   "start_url": "./",
   "scope": "./",

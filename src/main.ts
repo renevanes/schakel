@@ -501,7 +501,7 @@ document.addEventListener('keydown', (e) => { if (e.key === 'Escape') sheet.clas
 
 const PAGES: Record<string, { tab: string; render: () => void; sub?: boolean }> = {
   werktafel: { tab:'leren', render:renderField },
-  projecten: { tab: 'start', render: renderProjects },
+  projecten: { tab: 'leren', render: renderProjects },
   start: { tab: 'start', render: renderHome },
   leren: { tab: 'leren', render: renderLearn },
   niveau: { tab: 'leren', render: renderLevel },
@@ -530,6 +530,8 @@ function route(): void {
   view.onclick = null; view.onchange = null;
   view.classList.remove('les');
   view.classList.toggle('wide', /^#(les-|code|robot|uitdaging-)/.test(location.hash));
+  /* Start, Lessen en de padpagina's zijn op een groot scherm breder, met de padkaarten naast elkaar. */
+  view.classList.toggle('broad', /^#?(start|leren|pad-.*)?$/.test(location.hash));
   const h = (location.hash || '#start').slice(1), m = parseLessonHash(h), page = (h.startsWith('proefbord-') ? PAGES.proefbord : h.startsWith('theorie-') || h.startsWith('spel-') || h.startsWith('meer-oefenen-') ? PAGES.theorie : h.startsWith('werktafel-') ? PAGES.werktafel : h.startsWith('project-') ? PAGES.projecten : h.startsWith('pad-') || h === 'code' || h.startsWith('code-') || h.startsWith('robot') || h.startsWith('uitdaging-') || h === 'samen' || h.startsWith('groep') ? PAGES.leren : h.startsWith('bestellen-') ? PAGES.bestellen : PAGES[h]) ?? PAGES.start;
   const chapter = /^hoofdstuk-(\d+)$/.exec(h);
   const practice = /^oefenen-(\d+)$/.exec(h);
@@ -538,7 +540,7 @@ function route(): void {
   if (!m && page.sub) view.insertAdjacentHTML('afterbegin', '<a class="back" href="#meer">' + t('← Meer') + '</a>');
   const tab = m || chapter || practice ? 'leren' : page.tab;
   document.querySelectorAll<HTMLElement>('.tabs a').forEach((a) => { if (a.dataset.tab === tab) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); });
-  document.title = (view.querySelector('h1')?.textContent ?? t('Leer een computer bouwen')) + t(' · Schakel');
+  document.title = (view.querySelector('h1')?.textContent ?? t('Leer techniek door te bouwen')) + t(' · Schakel');
   rememberBuddyLesson(location.hash, view, m ? lessonById(m.id)?.title : undefined);
   watchTitle();
   if (chapter) document.getElementById('chapter-' + chapter[1])?.scrollIntoView();

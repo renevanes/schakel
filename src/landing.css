@@ -57,3 +57,90 @@
 .route b{font:700 13px/1.15 var(--display);margin-top:4px;hyphens:auto;overflow-wrap:anywhere;max-width:100%}
 .route small{font-size:12px;line-height:1.25;opacity:.85}
 .route p{margin:0;font-size:15px;opacity:.92}
+
+/* ---------- Startpagina (9 dec 2026): een brede kop, de vijf paden als kaarten, zo werkt het ---------- */
+@media (min-width: 760px) { main.broad, body:has(main.broad) .top { max-width: 1120px; } }
+.more-head { font-size: 18px; margin: 10px 0 0; color: var(--muted); }
+.hero2 { display: grid; gap: 18px; background: var(--surface); border: 1px solid var(--line); border-radius: 22px; padding: clamp(18px, 4vw, 40px); overflow: hidden;
+  background-image: radial-gradient(circle at 100% 0, color-mix(in srgb, var(--pad-sensoren) 12%, transparent) 0 180px, transparent 181px), radial-gradient(circle at 0 100%, color-mix(in srgb, var(--pad-programmeren) 10%, transparent) 0 160px, transparent 161px); }
+.hero2 h1 { font-size: clamp(32px, 6vw, 56px); line-height: 1.04; margin: 0; max-width: 15ch; }
+.hero2-lead { font-size: clamp(17px, 2.2vw, 20px); color: var(--ink); max-width: 46ch; margin: 0; }
+.hero2-cta .btn { flex: 1 1 200px; }
+.facts { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; }
+.facts li { display: inline-flex; align-items: center; gap: 6px; padding: 6px 12px; border-radius: 99px; background: var(--bg); border: 1px solid var(--line); font-size: 14px; font-weight: 600; }
+.facts .ic { width: 18px; height: 18px; color: var(--brand); }
+.hero2-try { border-radius: 18px; position: relative; padding-top: 40px; }
+.try-label { position: absolute; top: 12px; left: 16px; margin: 0; font: 700 13px var(--display); letter-spacing: .06em; text-transform: uppercase; color: #ffd36b; }
+@media (min-width: 900px) {
+  .hero2 { grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); align-items: center; gap: 32px; }
+  .hero2-try { grid-template-columns: 1fr; }
+  .hero2-try #lamp-preview { height: 220px; }
+}
+.sec-title { font-size: clamp(24px, 3.4vw, 32px); margin: 8px 0 0; }
+.sec-lead { margin: 0; color: var(--muted); max-width: 62ch; }
+.welcome { border-left: 6px solid var(--pad); }
+.welcome .kicker { margin: 0; font: 700 13px var(--display); text-transform: uppercase; letter-spacing: .06em; color: var(--pad); }
+
+/* De padkaarten: plaatje in de kleur van het pad, titel, korte zin en hoeveel lessen. Op Start en op Lessen dezelfde kaart. */
+.path-cards { list-style: none; margin: 0; padding: 0; display: grid; gap: 14px; grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr)); }
+.path-card { position: relative; display: flex; flex-direction: column; height: 100%; border-radius: 18px; overflow: hidden; background: var(--surface); border: 1px solid var(--line); text-decoration: none; color: var(--ink); transition: transform .15s ease, box-shadow .15s ease; }
+.path-card:hover, .path-card:focus-visible { transform: translateY(-3px); box-shadow: 0 10px 24px #0002; }
+.path-card-art { position: relative; display: block; background: color-mix(in srgb, var(--pad) 16%, var(--surface)); padding: 10px 16px 0; border-bottom: 4px solid var(--pad); }
+.path-art { display: block; width: 100%; max-width: 320px; margin: 0 auto; height: auto; aspect-ratio: 5 / 3; }
+.path-card .tip { position: absolute; top: 10px; left: 10px; background: var(--hl, #e0a400); color: #fff; border: 0; font-weight: 700; }
+.path-card-body { display: flex; flex-direction: column; gap: 4px; padding: 14px 16px 16px; flex: 1; }
+.path-card-body b { font: 700 20px/1.2 var(--display); }
+.path-card-body small { color: var(--muted); font-size: 15px; }
+.path-card-meta { display: flex; align-items: center; gap: 8px; margin-top: auto; padding-top: 8px; font-size: 14px; font-weight: 600; color: var(--pad); }
+.path-card-meta .ring { width: 36px; height: 36px; }
+.path-card-go { position: absolute; right: 12px; bottom: 12px; width: 36px; height: 36px; border-radius: 50%; display: grid; place-items: center; background: var(--pad); color: var(--surface); }
+.path-card-go .ic { width: 20px; height: 20px; }
+.path-card-body { padding-right: 56px; }
+.path-art .glow { animation: path-glow 2.4s ease-in-out infinite; }
+@keyframes path-glow { 0%, 100% { opacity: 1; } 50% { opacity: .45; } }
+@media (prefers-reduced-motion: reduce) { .path-art .glow { animation: none; } .path-card { transition: none; } }
+
+/* Zo werkt het: drie stappen naast elkaar op een groot scherm. */
+.how2-steps { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr)); }
+.how2-steps li { position: relative; display: flex; flex-direction: column; gap: 6px; padding: 18px; border-radius: 16px; background: var(--surface); border: 1px solid var(--line); }
+.how2-steps .ic { width: 30px; height: 30px; color: var(--brand); }
+.how2-steps b { font: 700 18px var(--display); }
+.how2-steps span:last-child { color: var(--muted); font-size: 15px; }
+.how2-n { position: absolute; top: 14px; right: 14px; width: 30px; height: 30px; border-radius: 50%; background: #fff3d1; color: #1d2329; display: grid; place-items: center; font: 700 15px var(--display); }
+
+/* Van lampje tot computer: de vier foto's als mijlpalen. */
+.milestones { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+@media (min-width: 760px) { .milestones { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+.milestones a { display: flex; flex-direction: column; gap: 8px; height: 100%; text-decoration: none; color: var(--ink); border-radius: 16px; overflow: hidden; background: var(--surface); border: 1px solid var(--line); }
+.milestones .project-picture { position: relative; width: 100%; display: block; }
+.milestones img { display: block; width: 100%; height: auto; aspect-ratio: 1; object-fit: cover; }
+.milestones i { position: absolute; left: 8px; top: 8px; width: 28px; height: 28px; border-radius: 50%; background: var(--hl, #e0a400); color: #fff; font: 700 14px/28px var(--display); font-style: normal; text-align: center; }
+.milestones b { padding: 0 12px 12px; font: 700 15px/1.25 var(--display); }
+
+.grid2 { display: grid; gap: 14px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr)); }
+.grid2 h2 { display: flex; gap: 8px; align-items: center; margin: 0; }
+.grid2 h2 .ic { width: 26px; height: 26px; color: var(--brand); }
+.ticks li { padding-left: 26px; position: relative; margin: 6px 0; }
+.ticks li::before { content: "✓"; position: absolute; left: 0; color: var(--ok); font-weight: 700; }
+.ticks { list-style: none; padding: 0; }
+/* Op een telefoon staan plaatje en tekst naast elkaar, zodat je de vijf paden snel overziet. */
+@media (max-width: 560px) {
+  .path-card { flex-direction: row; }
+  .path-card-art { width: 38%; flex: none; display: flex; align-items: center; padding: 6px; border-bottom: 0; border-right: 4px solid var(--pad); }
+  .path-card .tip { top: 6px; left: 6px; font-size: 11px; padding: 2px 8px; min-height: 0; }
+  .path-card-body { padding: 12px 44px 12px 12px; }
+  .path-card-body b { font-size: 18px; }
+  .path-card-body small { font-size: 14px; }
+  .path-card-go { width: 30px; height: 30px; right: 8px; bottom: 8px; }
+  .path-card-meta { font-size: 13px; }
+}
+.milestones small { padding: 0 12px 12px; margin-top: -6px; color: var(--muted); font-size: 13px; }
+.milestones a.done i { background: var(--ok); }
+/* Bovenaan een padpagina: het plaatje van het pad naast de titel, net als op de kaart. */
+.path-top { display: grid; gap: 14px; align-items: center; }
+.path-top .path-card-art { border-radius: 18px; border-bottom: 4px solid var(--pad); }
+.path-top .path-art { max-width: 260px; }
+.path-top h1 { margin: 0; }
+@media (min-width: 640px) { .path-top { grid-template-columns: 240px 1fr; } }
+.path-top .path-card-art { width: auto; display: block; padding: 10px 16px 0; border-right: 0; }
+@media (max-width: 639px) { .path-top .path-art { max-height: 150px; } }

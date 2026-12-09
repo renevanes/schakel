@@ -9,7 +9,7 @@ import { C, view } from './shared';
 export function renderField(): void {
   const [,key,number] = location.hash.slice(1).split('-');
   const project = projects.find(p => p.key === key);
-  if (!project || !tasks[key]) { location.replace('#projecten'); return; }
+  if (!project || !tasks[key]) { location.replace('#pad-computer'); return; }
   const route = tasks[key];
   const index = Math.max(0, Math.min(route.length-1,Number(number || 1)-1));
   if (!Number.isInteger(index)) { location.replace('#project-'+key); return; }
