@@ -2114,4 +2114,11 @@ export const ui: Record<string, string> = {
   "Weet je het zeker? De voortgang van deze bouwer op de server gaat weg.": "Are you sure? This builder's progress on the server will be removed.",
   "Ja, verwijder": "Yes, remove",
   "Met een Schakel-account bewaart de server van Schakel alleen een gebruikersnaam, de bijnamen van de bouwers en hun voortgang. Geen e-mail en geen echte namen. Wachtwoorden en codes staan er alleen onleesbaar gemaakt in (als hash). Je kunt alles downloaden en het account zelf verwijderen. Een account dat twee jaar niet gebruikt is, gaat vanzelf weg.": "With a Schakel account, the Schakel server only keeps a username, the nicknames of the builders and their progress. No email and no real names. Passwords and codes are only stored in unreadable form (as a hash). You can download everything and delete the account yourself. An account that has not been used for two years is removed automatically.",
+  "Nagebouwd": "Rebuilt",
+  "Echt nagebouwd op ": "Really built on ",
+  "Deze les is echt nagebouwd op ": "This lesson was really built on ",
+  " door ": " by ",
+  ". Het werkte.": ". It worked.",
+  "Deze les is op het scherm nagerekend, maar nog niet met echte onderdelen nagebouwd. Werkt iets niet? Help mee met de ": "This lesson has been checked on screen, but not yet built with real parts. Does something not work? Help out with the ",
+  "bouwtest": "build test",
 };

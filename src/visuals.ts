@@ -3,6 +3,7 @@
  * de stroomweg als rondje, wat er gebeurt bij elke stand van de knoppen, en welke onderdelen je bij een stap pakt.
  */
 import { thumb } from './art';
+import { rebuilt } from './content/nagebouwd';
 import { realWorldIcon } from './real-world';
 import type { Lesson } from './content/types';
 import { SEGMENTS, terminals, type Leds, type Part } from './core';
@@ -187,6 +188,7 @@ export function lessonThumb(L: Lesson): string {
 const ICO: Record<string, string> = {
   clock: '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
   build: '<path d="M8 4h9l2 4H8z"/><path d="M12 8v13"/>',
+  check: '<path d="M5 12.5l4.5 4.5L19 7"/>',
   screen: '<rect x="3" y="4" width="18" height="12" rx="2"/><path d="M9 20h6M12 16v4"/>',
   steps: '<path d="M9 6h11M9 12h11M9 18h11"/><path d="M4 6h.01M4 12h.01M4 18h.01" stroke-width="3"/>',
   parts: '<path d="M3 8l9-5 9 5v8l-9 5-9-5z"/><path d="M3 8l9 5 9-5M12 13v8"/>',
@@ -208,6 +210,8 @@ export function metaBadges(L: Lesson, more = false): string {
     b(levelBars(level), '', LEVELS()[level - 1], ' lv' + level),
     b(ico(built ? 'build' : 'screen'), '', built ? t('Bouwen') : t('Op je scherm')),
   ];
+  const real = built ? rebuilt(L.slug) : undefined;
+  if (real) list.push(b(ico('check'), t('Nagebouwd'), t('Echt nagebouwd op ') + real.date, ' real'));
   if (more && built) list.push(b(ico('steps'), String(L.steps.length), L.steps.length + t(' bouwstappen')));
   if (more && L.parts.length) list.push(b(ico('parts'), String(L.parts.length), t('Onderdelen: ') + L.parts.length + t(' soorten')));
   return '<ul class="badges">' + list.join('') + '</ul>';
