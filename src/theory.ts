@@ -6,7 +6,7 @@ import { mountStairScene } from './lesson-scenes';
  * met een proefje, daarna opdrachten. De rekenkern staat in theory-core.ts, de tekst in content/theorie.ts.
  */
 import { theory, type TheoryCard, type TheoryModule, type Widget } from './content/theorie';
-import { partTitles, theoryEn } from './content/en-theorie';
+import { pack } from './lang-pack';
 import { gateFigure, gateLabel, gateShort } from './gate-art';
 import { lang, t } from './i18n';
 import { computerSim } from './pages';
@@ -17,7 +17,8 @@ import { GAMES, gameIcon } from './games';
 
 /* ---------- Tekst in de gekozen taal ---------- */
 export function theoryParts(): { title: string; modules: TheoryModule[] }[] {
-  if (lang !== 'en') return theory;
+  const { partTitles, theoryEn } = pack;
+  if (lang !== 'en' || !partTitles || !theoryEn) return theory;
   return theory.map((p, i) => ({
     title: partTitles[i] ?? p.title,
     modules: p.modules.map((m) => {

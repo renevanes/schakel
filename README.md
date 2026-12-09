@@ -1,22 +1,25 @@
 # Schakel
 
-Een leerplatform waarmee je zelf een computer leert bouwen: van één lampje tot een rekenmachine, en later een complete 8-bit computer. Voor iedereen vanaf 8 jaar, op een telefoon te volgen.
+Een leerplatform waarmee je ontdekt hoe techniek werkt, door het zelf te bouwen: van één lampje tot een rekenmachine en een computer, en daarnaast programmeren, robots, sensoren en de Raspberry Pi Pico. Voor iedereen vanaf 8 jaar, op een telefoon te volgen.
 
 **Live:** https://renevanes.github.io/schakel/
 
-**Status: bèta (0.x).** Zeventien lessen werken. De schakelingen zijn doorgerekend door automatische tests, maar nog niet allemaal met echte onderdelen gebouwd. Versie 1.0 komt als dat gedaan is.
+**Status: bèta (0.x).** 62 lessen in vijf paden werken op het scherm. De schakelingen zijn doorgerekend door automatische tests, maar nog geen enkele les is met echte onderdelen nagebouwd. Versie 1.0 komt als dat gedaan is.
 
 ## Wat erin zit
 
 - **Een startpagina met uitleg**: wat Schakel is, hoe een les werkt, wat je maakt en wat je nodig hebt.
-- **Zeventien lessen in zes hoofdstukken**: Voor je begint, Licht, Slimme schakelingen, Rekenmachine, Geheugen en Computer. Je leert eerst je spullen en het prikbord kennen. Daarna maak je onder meer een seinlamp, een nachtlampje, een alarm, een geheim slot, een rekenmachine die optelt tot 30, een tikker, een geheugenvakje, een register voor een heel getal en een rekenmachine die ook aftrekt.
+- **Vijf leerpaden**: Computer bouwen (32 lessen), Programmeren met de micro:bit (10), Robots (6), Sensoren en slim huis (7) en Pico op het prikbord (7). Elk pad heeft een eigen pagina met voortgang.
+- **Computer bouwen in acht hoofdstukken**: Voor je begint, Licht, Slimme schakelingen, Rekenmachine, Geheugen, Computer, De grote rekenmachine en Eigen chips. Je leert eerst je spullen en het prikbord kennen. Daarna maak je onder meer een seinlamp, een nachtlampje, een alarm, een geheim slot, een rekenmachine die optelt tot 30, een tikker, een geheugenvakje, een register voor een heel getal en een rekenmachine die ook aftrekt.
 - **Uitleg bij alles**: elke les begint met wat je maakt, wat er gaat gebeuren, het bouwplan en wat je leert. Elke bouwstap zegt waarom hij nodig is en wat er gebeurt als je hem weglaat.
 - **Een doorlopende leerlijn onder Leren**: acht hoofdstukken van stroomkring tot programma, met drie niveaus, bronverwijzingen en teruglinks vanuit bestaande bouwopdrachten. Theorievoortgang staat los van afgeronde bouwlessen.
 - **Elke les in zeven korte fasen**: doel, proberen op het scherm, voorspellen, bouwen, testen, snappen, verder. Het vakwoord komt pas na het snappen.
 - **Tekeningen van de echte onderdelen**, zodat je ze herkent: in de les Je spullen, in de bestellijst en bij Leg dit klaar.
 - **Een draaibaar prikbord in 3D.** Per bouwstap licht het nieuwe onderdeel op, de gaatjes zijn gemarkeerd en de rest van het bord is vervaagd. Bewegende lichtjes laten zien hoe de stroom loopt.
 - **Bestellen**: kies één of meer lessen en krijg één bestellijst met aantallen, prijzen en links per winkel, om te kopiëren en te delen.
-- **Mijn voortgang**: wat je gedaan hebt en welke woorden je kent, alleen op je eigen toestel. Met een overzetcode neem je het mee naar een ander toestel. Geen accounts, geen server.
+- **Mijn voortgang**: wat je gedaan hebt, badges en welke woorden je kent, op je eigen toestel. Met een overzetcode neem je het mee naar een ander toestel. Een Schakel-account voor ouders met kindcodes is gebouwd, maar staat nog uit (zie `docs/accounts.md`).
+- **Samen maken**: een uitdaging per maand, een galerij met voorbeelden, delen via een link of QR-code en leren in een groep, zonder server.
+- **Drie niveaus**: 8 tot 11, 12 tot 15 en volwassenen, met eigen teksten.
 - **Te installeren en offline te gebruiken**: na één bezoek werken de lessen zonder internet. De site haalt niets op bij andere bedrijven.
 - **Hulp als het niet werkt**: vragen die elk één oorzaak uitsluiten.
 - **Begrippen in lagen**: het gewone woord, de echte naam en de uitleg voor bouwers.
@@ -47,7 +50,11 @@ npm run build    # typecheck en productiebuild in dist/
 | `src/content/en.ts`, `en-lessen-*.ts` | De Engelse tekst van lessen, begrippen en onderdelen. De schakelingen blijven uit `nl.ts` komen. |
 | `src/content/en-ui.ts`, `src/i18n.ts` | De Engelse schermteksten en de taalkeuze. |
 | `src/stage.ts` | De 3D-weergave (three.js). Wordt pas geladen als je een les opent. |
+| `src/start.ts` | Het begin van de site: laadt bij Engels eerst het taalpakket (`src/content/en-pack.ts`, via `src/lang-pack.ts`) en start dan `main.ts`. Wie Nederlands gebruikt, downloadt de Engelse tekst niet. |
 | `src/main.ts` | De lessen, het woordenboek en de navigatie. |
+| `src/paths.ts` | De vijf leerpaden en de status van een les. |
+| `src/code.ts`, `src/code-core.ts` | De blokkeneditor, het bordje en de robotauto op het scherm, en de vertaling naar Python. |
+| `src/content/code-lessen.ts`, `robot-lessen.ts`, `sensor-lessen.ts`, `pico-lessen.ts` | De programmeerlessen per pad. |
 | `src/pages.ts` | Start, leerpad, bestellen, voortgang, meer, over en wat is er nieuw. |
 | `src/order.ts` | Rekent de bestellijst uit voor een keuze van lessen. |
 | `src/transfer.ts` | De overzetcode voor voortgang. |
@@ -82,7 +89,8 @@ De tests controleren ook zichzelf: een verkeerd gestoken draadje, een chip zonde
 - De lessen zijn niet fysiek nagebouwd. Dat is de eerste stap vóór een publieke versie; de bouwtest in de app is daarvoor gemaakt.
 - Van de tikker en het nachtlampje is alleen de bedrading gecontroleerd. Het tempo en de lichtgevoeligheid zijn berekend, niet gemeten.
 - De les Jouw eerste programma gebruikt een prikbord van 60 rijen; volg de aparte materiaalkeuze in die bouwles.
-- Hoofdstuk De grote rekenmachine heeft de lessen Rekenen tot 255, De telmachine en Keer met de tikker. Delen, drie cijfers en het complete apparaat staan als Volgt.
+- De les De computer op je scherm draait alleen op het scherm. Een bouwles voor een echte computer op het prikbord komt nog.
+- De programmeerlessen zijn niet op een echte micro:bit, robotauto of Pico getest.
 - De voeding heeft nog geen prijs in de bestellijst; die staat op de pagina van de winkel.
 - Er zijn nog geen dozen te koop; bestellen gaat per onderdeel. De winkels hebben geen link die een heel mandje vult, dus de bestellijst opent elk onderdeel apart.
 - De Engelse versie is een vertaling die niet door een moedertaalspreker is nagelezen. De winkels in de bestellijst zijn Nederlands, en de wijzigingsregels ook.

@@ -1,0 +1,1 @@
+Schakel start sneller: de Engelse tekst wordt alleen nog geladen als je Schakel in het Engels gebruikt.
