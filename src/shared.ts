@@ -3,7 +3,6 @@ import { emptyLog, mergeLog, type BuilderLog } from './reward-core';
 import type { PracticeLog } from './practice-core';
 /** Wat alle schermen delen: de inhoud, de opgeslagen voortgang en kleine hulpjes voor opmaak. */
 import changelog from '../changelog.json';
-import { en } from './content/en';
 import { nl } from './content/nl';
 import { thumb } from './art';
 import { TERM_WORDS } from './content/term-links';
@@ -13,9 +12,9 @@ import { lang, t } from './i18n';
 import type { Program } from './code-core';
 import { applyLevel, levelOf, type Level } from './levels';
 import { niveausNl } from './content/niveaus';
-import { niveausEn } from './content/en-niveaus';
+import { pack } from './lang-pack';
 
-export const C = lang === 'en' ? en : nl;
+export const C = lang === 'en' && pack.en ? pack.en : nl;
 export const LOG: { version: string; date: string; changes: string[] }[] = changelog;
 export const VERSION = LOG[0].version;
 
@@ -42,7 +41,7 @@ export function loadProfile(): void {
 }
 /** Kies een niveau per leeftijd: de lesteksten wisselen meteen mee. */
 export function setLevel(level: Level, keep = true): void {
-  applyLevel(C, lang === 'en' ? niveausEn : niveausNl, level);
+  applyLevel(C, lang === 'en' && pack.niveausEn ? pack.niveausEn : niveausNl, level);
   if (keep) { store.level = level; save(); }
 }
 loadProfile();

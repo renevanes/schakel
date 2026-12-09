@@ -1,5 +1,5 @@
 /** Taal: Nederlands is de bron, Engels is een vertaling eroverheen. De keuze staat op het toestel. */
-import { ui } from './content/en-ui';
+import { pack } from './lang-pack';
 
 export type Lang = 'nl' | 'en';
 const KEY = 'schakel.lang';
@@ -14,7 +14,7 @@ function detect(): Lang {
 export const lang: Lang = detect();
 
 /** De Engelse tekst bij een Nederlandse brontekst. Ontbreekt die, dan blijft het Nederlands staan. */
-export const t = (s: string): string => (lang === 'en' ? ui[s] ?? s : s);
+export const t = (s: string): string => (lang === 'en' ? pack.ui?.[s] ?? s : s);
 
 export function setLang(to: Lang): void {
   try { localStorage.setItem(KEY, to); } catch { /* dan geldt de keuze alleen voor dit bezoek niet; de browsertaal blijft */ }
