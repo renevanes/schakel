@@ -104,7 +104,8 @@
           "url": "https://www.digikey.nl/nl/products/detail/texas-instruments/CD74HC4017E/480317",
           "prijs": 1.31,
           "bestelnummer": "296-25989-5-ND",
-          "nagekeken": "2026-12-06"
+          "nagekeken": "2026-12-09",
+          "opVoorraad": true
         }
       ]
     },
@@ -307,7 +308,8 @@
           "url": "https://www.digikey.nl/en/products/detail/texas-instruments/CD74HC4511E/555825",
           "prijs": 1.4,
           "bestelnummer": "296-14537-5-ND",
-          "nagekeken": "2026-12-06"
+          "nagekeken": "2026-12-09",
+          "opVoorraad": true
         }
       ]
     },
@@ -464,7 +466,7 @@
         {
           "winkel": "TinyTronics",
           "url": "https://www.tinytronics.nl/nl/sensoren/vloeistof/keyestudio-capacitieve-bodemvochtsensor",
-          "prijs": 4.0,
+          "prijs": 4,
           "nagekeken": "2026-12-08"
         }
       ]
@@ -509,7 +511,7 @@
         {
           "winkel": "TinyTronics",
           "url": "https://www.tinytronics.nl/nl/schakelaars/transistoren-en-mosfet%27s/mosfet%27s/high-power-mosfet-module-5-36v-15a",
-          "prijs": 2.0,
+          "prijs": 2,
           "nagekeken": "2026-12-08"
         }
       ]
@@ -520,7 +522,7 @@
         {
           "winkel": "TinyTronics",
           "url": "https://www.tinytronics.nl/nl/mechanica-en-actuatoren/motoren/pompen/onderwaterpomp-horizontaal-3-6v",
-          "prijs": 4.0,
+          "prijs": 4,
           "nagekeken": "2026-12-08"
         }
       ]
@@ -542,7 +544,7 @@
         {
           "winkel": "TinyTronics",
           "url": "https://www.tinytronics.nl/nl/power/batterijhouders-en-clips/aa/4x-aa-batterijdoosje-met-losse-draden-en-schakelaar",
-          "prijs": 2.0,
+          "prijs": 2,
           "nagekeken": "2026-11-26"
         }
       ]
