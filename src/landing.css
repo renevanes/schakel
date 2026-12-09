@@ -108,15 +108,6 @@
 .how2-steps span:last-child { color: var(--muted); font-size: 15px; }
 .how2-n { position: absolute; top: 14px; right: 14px; width: 30px; height: 30px; border-radius: 50%; background: #fff3d1; color: #1d2329; display: grid; place-items: center; font: 700 15px var(--display); }
 
-/* Van lampje tot computer: de vier foto's als mijlpalen. */
-.milestones { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; grid-template-columns: repeat(2, minmax(0, 1fr)); }
-@media (min-width: 760px) { .milestones { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
-.milestones a { display: flex; flex-direction: column; gap: 8px; height: 100%; text-decoration: none; color: var(--ink); border-radius: 16px; overflow: hidden; background: var(--surface); border: 1px solid var(--line); }
-.milestones .project-picture { position: relative; width: 100%; display: block; }
-.milestones img { display: block; width: 100%; height: auto; aspect-ratio: 1; object-fit: cover; }
-.milestones i { position: absolute; left: 8px; top: 8px; width: 28px; height: 28px; border-radius: 50%; background: var(--hl, #e0a400); color: #fff; font: 700 14px/28px var(--display); font-style: normal; text-align: center; }
-.milestones b { padding: 0 12px 12px; font: 700 15px/1.25 var(--display); }
-
 .grid2 { display: grid; gap: 14px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr)); }
 .grid2 h2 { display: flex; gap: 8px; align-items: center; margin: 0; }
 .grid2 h2 .ic { width: 26px; height: 26px; color: var(--brand); }
@@ -134,8 +125,6 @@
   .path-card-go { width: 30px; height: 30px; right: 8px; bottom: 8px; }
   .path-card-meta { font-size: 13px; }
 }
-.milestones small { padding: 0 12px 12px; margin-top: -6px; color: var(--muted); font-size: 13px; }
-.milestones a.done i { background: var(--ok); }
 /* Bovenaan een padpagina: het plaatje van het pad naast de titel, net als op de kaart. */
 .path-top { display: grid; gap: 14px; align-items: center; }
 .path-top .path-card-art { border-radius: 18px; border-bottom: 4px solid var(--pad); }
@@ -144,3 +133,14 @@
 @media (min-width: 640px) { .path-top { grid-template-columns: 240px 1fr; } }
 .path-top .path-card-art { width: auto; display: block; padding: 10px 16px 0; border-right: 0; }
 @media (max-width: 639px) { .path-top .path-art { max-height: 150px; } }
+
+/* Een bouwproject als mijlpaal in de lesreeks: een opvallende rij met foto, tussen de lessen. */
+.path li.milestone > a { display: flex; gap: 12px; align-items: center; padding: 10px; border-radius: 14px; border: 2px dashed var(--hl); background: var(--hl-soft); text-decoration: none; color: var(--ink); }
+.path li.milestone > a.done { border-style: solid; border-color: var(--ok); background: color-mix(in srgb, var(--ok) 10%, var(--surface)); }
+.ms-pic { flex: none; width: 72px; height: 72px; border-radius: 12px; overflow: hidden; }
+.ms-pic img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.path li.milestone > a > span:last-child { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.ms-kicker { display: inline-flex; align-items: center; gap: 4px; font: 700 12px var(--display); text-transform: uppercase; letter-spacing: .06em; color: var(--hl); margin: 0; }
+.ms-kicker .ic { width: 16px; height: 16px; }
+.path li.milestone b { font: 700 16px/1.25 var(--display); }
+.path li.milestone small { color: var(--muted); font-size: 14px; }
