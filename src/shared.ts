@@ -46,7 +46,9 @@ export function setLevel(level: Level, keep = true): void {
   if (keep) { store.level = level; save(); }
 }
 loadProfile();
-export const save = (): void => { try { localStorage.setItem(scoped(KEY), JSON.stringify(store)); } catch { /* idem */ } };
+/** Wie wil weten dat de voortgang veranderd is, zoals de synchronisatie met een Schakel-account. */
+export const afterSave: (() => void)[] = [];
+export const save = (): void => { try { localStorage.setItem(scoped(KEY), JSON.stringify(store)); } catch { /* idem */ } afterSave.forEach((f) => f()); };
 
 export const $ = <E extends HTMLElement>(sel: string, el: ParentNode = document): E => el.querySelector<E>(sel)!;
 export const view = $('#view');

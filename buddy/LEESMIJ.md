@@ -60,11 +60,43 @@ Alle platforms gebruiken dezelfde namen.
    als `{"url": "https://…"}` en publiceer de site. Nu staat de knop op de site.
 7. Open Meer → Beheer → Chatmaatje en chatanalyse en vul de beheersleutel in.
 
+## Schakel-accounts
+
+Dezelfde server bewaart ook de Schakel-accounts (`src/accounts.ts`, tabellen in `migrations/0002_accounts.sql`).
+Zodra er een adres in `src/buddy-config.json` staat, verschijnt in Meer → Mijn bouwprofiel het blok Schakel-account.
+Zonder account blijft alles werken zoals eerst.
+
+- Een ouder, begeleider of volwassen bouwer maakt een account met een gebruikersnaam en een wachtwoord en bevestigt
+  16 jaar of ouder te zijn. Er is geen e-mail. Bij het maken krijg je één keer een herstelcode: daarmee zet je een nieuw
+  wachtwoord als je het kwijt bent. Je krijgt dan meteen een nieuwe herstelcode.
+- Onder een account staan hooguit 20 bouwers, met alleen een bijnaam. Elke bouwer heeft een kindcode van acht tekens.
+  Daarmee logt een kind op een eigen toestel in. Een nieuwe kindcode maakt de oude ongeldig.
+- De voortgang van een bouwer gaat als overzetcode (`SCHAKEL1.…`) naar de server, na elke wijziging, bij openen en zodra
+  er weer internet is. De site voegt samen wat op de server en op het toestel staat: er gaat niets verloren. Een
+  versienummer voorkomt dat twee toestellen elkaar overschrijven.
+- Wachtwoorden staan er als PBKDF2-hash in (100.000 rondes, het maximum van Workers). Herstelcodes, kindcodes en
+  sessies staan er als SHA-256-hash in.
+- Inloggen, kindcodes en herstellen tellen mee voor dezelfde teller per afzender als de chat (`LIMIT`).
+- Elke nacht gaan sessies weg die 180 dagen niet gebruikt zijn, en accounts die twee jaar niet gebruikt zijn.
+- De ouder kan in de site alle gegevens downloaden en het account met alle bouwers verwijderen.
+
+| Route | Wie | Wat |
+| --- | --- | --- |
+| `POST /account/registreren` | iedereen | `{naam, wachtwoord, volwassen: true}` → token en herstelcode |
+| `POST /account/inloggen` | iedereen | `{naam, wachtwoord}` → token |
+| `POST /account/kindcode` | iedereen | `{code}` → token voor één bouwer |
+| `POST /account/herstellen` | iedereen | `{naam, herstelcode, wachtwoord}` → token en nieuwe herstelcode |
+| `GET /account/ik` | ingelogd | rol en bouwers |
+| `GET`/`PUT /account/bouwers/<id>/voortgang` | ouder of die bouwer | `{code, versie}`; bij een verouderde versie 409 |
+| `POST /account/bouwers`, `DELETE /account/bouwers/<id>`, `POST /account/bouwers/<id>/code` | ouder | bouwers beheren |
+| `POST /account/wachtwoord`, `GET /account/gegevens`, `DELETE /account` | ouder | wachtwoord, gegevens, account weg |
+| `POST /account/uitloggen` | ingelogd | sessie weg |
+
 ## Privacy
 
 - Kinderen zien bij het eerste gebruik dat hun vraag naar een AI gaat en dat ze geen persoonlijke dingen moeten typen.
   Het maatje vraagt er nooit om.
-- De server bewaart geen namen, accounts of IP-adressen. Een gesprek heeft alleen een willekeurige code. E-mailadressen,
+- De chats zijn niet gekoppeld aan namen, accounts of IP-adressen. Een gesprek heeft alleen een willekeurige code. E-mailadressen,
   telefoonnummers, postcodes en links worden uit vraag en antwoord gehaald voordat ze bewaard worden.
 - Chats verdwijnen na `BEWAARDAGEN` dagen. Alleen wie de beheersleutel heeft kan ze lezen.
 - Claude krijgt de vraag, de vorige beurten van het gesprek en de tekst van de pagina waar het kind op zit.

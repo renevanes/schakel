@@ -19,6 +19,7 @@ import { lang, setLang, t } from './i18n';
 import { LEVELS, levelName, levelOf } from './levels';
 import { PATHS, type PathDef, STATUS_ORDER, currentPath, lessonStatus, pathItems, pathOf, pathProgress, statusName, type LessonStatus, type PathItem, type PathProgress } from './paths';
 import { highlightMotion, motionMark, motionSnapshot } from './learning-motion';
+import { accountsOn } from './schakel-account';
 
 const chapterLessons = (id: number) => C.lessons.filter((l) => l.chapter === id);
 const copy = (text: string, msg: HTMLElement, box: HTMLTextAreaElement, ok: string): void => {
@@ -475,7 +476,7 @@ export function renderAbout(): void {
   view.innerHTML = '<section class="stack"><h1>' + t('Over Schakel') + '</h1><p class="lead">' + t('Schakel is een leerplatform waarmee je zelf een computer leert bouwen, vanaf het allereerste lampje.') + '</p></section>' +
     '<section class="card stack"><h2>' + t('Voor wie') + '</h2><p>' + t('Voor kinderen vanaf 8 jaar, samen met een volwassene, en voor iedereen die altijd al wilde weten wat er in een computer gebeurt. De eerste hoofdstukken kan een kind van acht met hulp. Voor de complete computer is geduld nodig; reken daar op 12 jaar en ouder.') + '</p></section>' +
     '<section class="card stack"><h2>' + t('Hoe lessen gecontroleerd worden') + '</h2><p>' + t('Elke schakeling wordt automatisch nagerekend: of alles goed verbonden is, of er geen kortsluiting in zit en of de lampjes doen wat de les belooft. De lessen zijn nog niet allemaal met echte onderdelen nagebouwd. Daarom heet deze versie bèta. Versie 1.0 komt als elke les echt gebouwd en getest is.') + '</p></section>' +
-    '<section class="card stack"><h2>' + t('Je gegevens') + '</h2><p>' + t('Gastprofielen en bouwprofielen op dit toestel bewaren je werk in deze browser. Kies je Google-login, dan verzorgt Google de aanmelding. Met een reservekopie bewaar je zelf geselecteerde voortgang bij je account.') + '</p></section>' +
+    '<section class="card stack"><h2>' + t('Je gegevens') + '</h2><p>' + t('Gastprofielen en bouwprofielen op dit toestel bewaren je werk in deze browser. Kies je Google-login, dan verzorgt Google de aanmelding. Met een reservekopie bewaar je zelf geselecteerde voortgang bij je account.') + '</p>' + (accountsOn ? '<p>' + t('Met een Schakel-account bewaart de server van Schakel alleen een gebruikersnaam, de bijnamen van de bouwers en hun voortgang. Geen e-mail en geen echte namen. Wachtwoorden en codes staan er alleen onleesbaar gemaakt in (als hash). Je kunt alles downloaden en het account zelf verwijderen. Een account dat twee jaar niet gebruikt is, gaat vanzelf weg.') + '</p>' : '') + '</section>' +
     '<section class="card stack"><h2>' + t('Bestellen') + '</h2><p>' + t('Schakel verkoopt zelf geen onderdelen en verdient niets aan de links. De prijzen zijn richtprijzen van de dag waarop ze bekeken zijn.') + '</p></section>' +
     '<section class="card"><h2>' + t('Veelgestelde vragen') + '</h2>' + ([
       [t('Moet ik kunnen solderen?'), t('Nee. Alles steek je in een prikbord. Er komt geen soldeerbout, lijm of gereedschap aan te pas.')],

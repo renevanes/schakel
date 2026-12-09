@@ -11,7 +11,7 @@ import { DatabaseSync, type SQLInputValue } from 'node:sqlite';
 import { configFrom, createServer, type Db } from './server.ts';
 
 const file = new DatabaseSync(process.env.DATABASE ?? 'maatje.sqlite');
-file.exec(readFileSync(fileURLToPath(import.meta.resolve('../migrations/0001_chats.sql')), 'utf8'));
+for (const migration of ['0001_chats.sql', '0002_accounts.sql']) file.exec(readFileSync(fileURLToPath(import.meta.resolve('../migrations/' + migration)), 'utf8'));
 
 const db: Db = {
   async run(sql, params = []) { file.prepare(sql).run(...(params as SQLInputValue[])); },
