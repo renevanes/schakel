@@ -31,6 +31,15 @@ describe('de prijsupdate', () => {
     expect(calls[1][0]).toContain('https://api.tme.eu/products/data?country=NL&currency=EUR&scope%5B%5D=prices&scope%5B%5D=stock&symbols%5B%5D=SN74HC193N');
     expect(calls[1][1].headers!.authorization).toBe('Bearer x');
   });
+  it('probeert TME opnieuw met minder velden als TME extra velden weigert', async () => {
+    const urls: string[] = [];
+    const get = (url: string) => { urls.push(url); if (url.includes('auth/token')) return json({ access_token: 'x' });
+      if (url.includes('amounts')) return Promise.resolve({ ok: false, status: 400, json: () => Promise.resolve({ message: 'Input data is not valid.', error_data: [{ message: 'This form should not contain extra fields.' }] }) });
+      return json({ data: { elements: [{ symbol: 'A', stock_quantity: 1, prices: { type: 'NET', elements: [{ amount: 1, price: 1 }] } }] } }); };
+    expect(await tme(['A'], { token: 't', secret: 's' }, get)).toEqual({ A: { net: 1, stock: 1 } });
+    expect(urls).toHaveLength(3);
+    expect(urls[2]).not.toContain('amounts');
+  });
   it('neemt een gewone prijswijziging over en houdt een rare sprong tegen', () => {
     const catalog = { onderdelen: {
       a: { naam: 'A', aanbod: [{ winkel: 'TME', url: '', prijs: 1, bestelnummer: 'A1', nagekeken: '2026-01-01' }] },

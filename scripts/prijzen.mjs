@@ -39,6 +39,9 @@ export async function digikey(numbers, { id, secret }, get = fetch) {
   return out;
 }
 
+/** Welke velden hij weglaat als TME ze weigert, in volgorde. */
+const TME_DROP = [[], ['amounts[]'], ['amounts[]', 'country'], ['amounts[]', 'country', 'currency'], ['country'], ['currency'], ['country', 'currency']];
+
 /**
  * Haalt prijs en voorraad op bij TME (API versie 2, verplicht voor sleutels van na 14 mei 2026), in groepjes van vijftig.
  * Eerst een toegangsbewijs via /auth/token met het token en het app-geheim, daarna /products/data.
@@ -52,12 +55,17 @@ export async function tme(symbols, { token, secret }, get = fetch) {
   const out = {};
   for (let i = 0; i < symbols.length; i += 50) {
     const part = symbols.slice(i, i + 50);
-    const q = new URLSearchParams([['country', 'NL'], ['currency', 'EUR'], ['scope[]', 'prices'], ['scope[]', 'stock'], ...part.flatMap((s) => [['symbols[]', s], ['amounts[]', '1']])]);
-    const r = await get('https://api.tme.eu/products/data?' + q, { headers: { authorization: 'Bearer ' + auth.access_token, accept: 'application/json' } });
-    if (!r.ok) {
-      const e = await r.json().catch(() => ({}));
-      throw new Error('TME gaf een fout (' + r.status + (e.message ? ': ' + e.message : '') + (e.error_data ? ' ' + JSON.stringify(e.error_data).slice(0, 300) : '') + ')');
+    // TME weigert velden die bij een sleutel niet horen ("extra fields"). Lukt het niet, dan probeert hij het met minder velden.
+    let r, e = {};
+    for (const drop of TME_DROP) {
+      const all = [['country', 'NL'], ['currency', 'EUR'], ['scope[]', 'prices'], ['scope[]', 'stock'], ...part.flatMap((s) => [['symbols[]', s], ['amounts[]', '1']])];
+      const q = new URLSearchParams(all.filter(([k]) => !drop.includes(k)));
+      r = await get('https://api.tme.eu/products/data?' + q, { headers: { authorization: 'Bearer ' + auth.access_token, accept: 'application/json' } });
+      if (r.ok) { if (drop.length) console.log('TME werkte zonder: ' + drop.join(', ')); break; }
+      e = await r.json().catch(() => ({}));
+      if (!(r.status === 400 && /extra fields/i.test(JSON.stringify(e)))) break;
     }
+    if (!r.ok) throw new Error('TME gaf een fout (' + r.status + (e.message ? ': ' + e.message : '') + (e.error_data ? ' ' + JSON.stringify(e.error_data).slice(0, 300) : '') + ')');
     const list = (await r.json()).data?.elements ?? [];
     for (const s of part) {
       const p = list.find((x) => x.symbol === s);
