@@ -1,0 +1,61 @@
+/**
+ * Plaatjes bij de vijf leerpaden, voor de Startpagina en de pagina Lessen.
+ * Eén getekend tafereel per pad, met vaste kleuren zodat het in licht en donker hetzelfde oogt.
+ * De lampjes gloeien zacht (class="glow"); met minder beweging aan staan ze stil.
+ */
+import type { PathKey } from './paths';
+
+const leds = (xs: number[], y: number, colors: string[]): string => xs.map((x, i) =>
+  '<g class="glow" style="animation-delay:' + (i * 0.35).toFixed(2) + 's"><circle cx="' + x + '" cy="' + y + '" r="9" fill="' + colors[i % colors.length] + '" opacity=".28"/><circle cx="' + x + '" cy="' + y + '" r="5" fill="' + colors[i % colors.length] + '"/></g>').join('');
+
+const holes = (x0: number, y0: number, cols: number, rows: number, step = 8): string => {
+  let s = '';
+  for (let r = 0; r < rows; r++) for (let c = 0; c < cols; c++) s += '<rect x="' + (x0 + c * step) + '" y="' + (y0 + r * step) + '" width="2.6" height="2.6" rx=".6" fill="#b9b2a2"/>';
+  return s;
+};
+
+const ART: Record<PathKey, string> = {
+  /* Een prikbord met blokjes, draadjes en een rij brandende lampjes. */
+  computer:
+    '<rect x="14" y="22" width="172" height="86" rx="8" fill="#efe9dc" stroke="#cfc6b3"/>' +
+    '<path d="M22 30h156M22 100h156" stroke="#d64541" stroke-width="2"/><path d="M22 35h156M22 95h156" stroke="#2f62c4" stroke-width="2"/>' +
+    holes(26, 44, 19, 6) + '<rect x="96" y="44" width="6" height="46" fill="#ddd5c4"/>' +
+    '<rect x="42" y="56" width="34" height="20" rx="2" fill="#22262b"/><rect x="118" y="56" width="34" height="20" rx="2" fill="#22262b"/>' +
+    '<path d="M50 56c0-14 22-14 30-26M138 76c4 10 18 10 24 20M62 76c6 12 40 12 56 0" fill="none" stroke="#e08a1e" stroke-width="2.4" stroke-linecap="round"/>' +
+    '<path d="M70 56c4-12 30-12 40-24" fill="none" stroke="#2f9e57" stroke-width="2.4" stroke-linecap="round"/>' +
+    leds([60, 84, 108, 132], 14, ['#ffc23a']),
+  /* Een micro:bit met een hartje van lampjes en twee programmeerblokken. */
+  programmeren:
+    '<rect x="40" y="16" width="120" height="88" rx="12" fill="#18323a"/>' +
+    [[0, 1], [0, 3], [1, 0], [1, 2], [1, 4], [2, 0], [2, 4], [3, 1], [3, 3], [4, 2]].map(([r, c]) => '<g class="glow" style="animation-delay:' + ((r + c) * 0.15).toFixed(2) + 's"><circle cx="' + (76 + c * 12) + '" cy="' + (32 + r * 11) + '" r="4.2" fill="#ff5a4a"/></g>').join('') +
+    [0, 1, 2, 3, 4].flatMap((r) => [0, 1, 2, 3, 4].map((c) => '<circle cx="' + (76 + c * 12) + '" cy="' + (32 + r * 11) + '" r="2" fill="#3c5a62"/>')).join('') +
+    '<circle cx="56" cy="56" r="8" fill="#26444c" stroke="#8fa7ad" stroke-width="2"/><circle cx="144" cy="56" r="8" fill="#26444c" stroke="#8fa7ad" stroke-width="2"/>' +
+    [0, 1, 2, 3, 4].map((i) => '<rect x="' + (52 + i * 22) + '" y="92" width="' + (i % 2 ? 8 : 14) + '" height="12" rx="2" fill="#d8a83a"/>').join('') +
+    '<rect x="4" y="22" width="34" height="14" rx="5" fill="#7a3fb8"/><rect x="10" y="40" width="28" height="14" rx="5" fill="#9a64d4"/><rect x="162" y="66" width="34" height="14" rx="5" fill="#7a3fb8"/>',
+  /* Een robotauto die naar een vlag rijdt, met een stippellijn erachter. */
+  robots:
+    '<path d="M18 98c30-30 70 10 112-14" fill="none" stroke="#c4501b" stroke-width="2.4" stroke-dasharray="5 6" stroke-linecap="round" opacity=".7"/>' +
+    '<rect x="58" y="44" width="76" height="40" rx="12" fill="#f07a3c"/><rect x="72" y="34" width="48" height="16" rx="4" fill="#18323a"/>' +
+    leds([84, 96, 108], 42, ['#ff5a4a']) +
+    '<circle cx="74" cy="88" r="13" fill="#2a2e33"/><circle cx="74" cy="88" r="5" fill="#8c939b"/><circle cx="120" cy="88" r="13" fill="#2a2e33"/><circle cx="120" cy="88" r="5" fill="#8c939b"/>' +
+    '<circle cx="138" cy="58" r="6" fill="#e6f4f3" stroke="#2a2e33" stroke-width="2"/><circle cx="138" cy="72" r="6" fill="#e6f4f3" stroke="#2a2e33" stroke-width="2"/>' +
+    '<path d="M168 100V30" stroke="#5a5f66" stroke-width="3" stroke-linecap="round"/><path d="M168 30l22 9-22 9z" fill="#2f9e57"/>',
+  /* Een plant in een pot met een vochtsensor in de grond, druppels en een zon. */
+  sensoren:
+    '<g class="glow"><circle cx="164" cy="26" r="16" fill="#ffc23a" opacity=".3"/><circle cx="164" cy="26" r="10" fill="#ffc23a"/></g>' +
+    '<path d="M70 82h64l-8 30H78z" fill="#c96f3b"/><rect x="66" y="76" width="72" height="10" rx="3" fill="#d9844f"/>' +
+    '<path d="M102 76V44" stroke="#2f8a3c" stroke-width="4" stroke-linecap="round"/><path d="M102 56c-22 0-28-16-26-24 14 0 26 8 26 24zM102 48c20 0 28-14 26-22-14 0-26 8-26 22z" fill="#3fae52"/>' +
+    '<rect x="116" y="58" width="16" height="26" rx="2" fill="#2f62c4"/><path d="M120 84v14M128 84v14" stroke="#c9ccd1" stroke-width="3" stroke-linecap="round"/>' +
+    '<path d="M40 46c0 6-8 6-8 0 0-4 4-10 4-10s4 6 4 10zM28 66c0 6-8 6-8 0 0-4 4-10 4-10s4 6 4 10zM52 70c0 6-8 6-8 0 0-4 4-10 4-10s4 6 4 10z" fill="#4aa3e0"/>',
+  /* Een Pico op het prikbord met een stoplicht van drie lampjes. */
+  pico:
+    '<rect x="12" y="40" width="176" height="70" rx="8" fill="#efe9dc" stroke="#cfc6b3"/>' + holes(20, 48, 21, 7) +
+    '<rect x="24" y="58" width="96" height="36" rx="4" fill="#1f7a45"/><rect x="16" y="68" width="12" height="16" rx="2" fill="#c9ccd1"/><rect x="64" y="66" width="18" height="18" rx="2" fill="#22262b"/>' +
+    Array.from({ length: 11 }, (_, i) => '<circle cx="' + (34 + i * 8) + '" cy="62" r="1.8" fill="#e6c25a"/><circle cx="' + (34 + i * 8) + '" cy="90" r="1.8" fill="#e6c25a"/>').join('') +
+    '<path d="M114 62c10-14 20-14 30-24M114 70c14-8 30-8 44-30M114 78c18 0 40-4 56-38" fill="none" stroke="#e08a1e" stroke-width="2.2" stroke-linecap="round"/>' +
+    leds([144, 158, 172], 30, ['#2fb457', '#ffc23a', '#ff5a4a']),
+};
+
+/** Het plaatje van een pad, als losse SVG. Het is versiering: de naam van het pad staat er altijd naast. */
+export const pathArt = (key: PathKey): string =>
+  '<svg class="path-art" viewBox="0 0 200 120" aria-hidden="true" focusable="false">' + ART[key] + '</svg>';
