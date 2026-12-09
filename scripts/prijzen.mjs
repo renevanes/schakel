@@ -1,9 +1,8 @@
 // Werkt de prijzen en de voorraad in src/content/catalogus.json bij via de officiële koppelingen (API's) van DigiKey en TME.
-// De sleutels komen uit de omgeving: DIGIKEY_CLIENT_ID, DIGIKEY_CLIENT_SECRET, TME_TOKEN en TME_SECRET.
+// De sleutels komen uit de omgeving: DIGIKEY_CLIENT_ID, DIGIKEY_CLIENT_SECRET, TME_TOKEN en TME_SECRET (het app-geheim).
 // Ontbreekt een sleutel, dan slaat hij die winkel over. De andere winkels kijkt Claude wekelijks na.
 // Gebruik: node scripts/prijzen.mjs src/content/catalogus.json verslag.md
 // Schrijft het verslag en, als er een prijs is veranderd, de regel wijzigingen/prijzen.txt.
-import { createHmac } from 'node:crypto';
 import { readFileSync, writeFileSync } from 'node:fs';
 
 export const BTW = 1.21;
@@ -17,17 +16,6 @@ export const withVat = (net) => Math.round(net * BTW * 100) / 100;
 export function smallestBreak(breaks, qty = 'BreakQuantity', price = 'UnitPrice') {
   const sorted = [...(breaks ?? [])].filter((b) => b[price] > 0).sort((a, b) => a[qty] - b[qty]);
   return sorted.length ? sorted[0][price] : null;
-}
-
-/** PHP urlencode en rawurlencode, zoals TME ze gebruikt voor de handtekening. */
-const raw = (s) => encodeURIComponent(s).replace(/[!'()*]/g, (c) => '%' + c.charCodeAt(0).toString(16).toUpperCase());
-const form = (s) => raw(s).replace(/~/g, '%7E').replace(/%20/g, '+');
-
-/** De handtekening (ApiSignature) voor een verzoek aan TME: HMAC-SHA1 met het app-geheim, in base64. */
-export function tmeSignature(url, params, secret) {
-  const query = Object.keys(params).sort().map((k) => form(k) + '=' + form(String(params[k]))).join('&');
-  const base = 'POST&' + raw(url) + '&' + raw(query);
-  return createHmac('sha1', secret).update(base).digest('base64');
 }
 
 /** Haalt prijs en voorraad op bij DigiKey. Geeft per bestelnummer { net, stock } of null. */
@@ -51,20 +39,27 @@ export async function digikey(numbers, { id, secret }, get = fetch) {
   return out;
 }
 
-/** Haalt prijs en voorraad op bij TME, in groepjes van twintig. Geeft per symbool { net, stock } of null. */
+/**
+ * Haalt prijs en voorraad op bij TME (API versie 2, verplicht voor sleutels van na 14 mei 2026), in groepjes van vijftig.
+ * Eerst een toegangsbewijs via /auth/token met het token en het app-geheim, daarna /products/data.
+ * Geeft per symbool { net, stock } of null.
+ */
 export async function tme(symbols, { token, secret }, get = fetch) {
-  const url = 'https://api.tme.eu/Products/GetPricesAndStocks.json', out = {};
-  for (let i = 0; i < symbols.length; i += 20) {
-    const part = symbols.slice(i, i + 20);
-    const params = { Token: token, Country: 'NL', Currency: 'EUR', Language: 'NL', ...Object.fromEntries(part.map((s, k) => ['SymbolList[' + k + ']', s])) };
-    params.ApiSignature = tmeSignature(url, params, secret);
-    const r = await get(url, { method: 'POST', headers: { 'content-type': 'application/x-www-form-urlencoded' }, body: new URLSearchParams(params) });
-    const data = await r.json();
-    if (!r.ok || data.Status !== 'OK') throw new Error('TME gaf een fout: ' + (data.Status ?? r.status));
+  const auth = await get('https://api.tme.eu/auth/token', {
+    method: 'POST', headers: { authorization: 'Basic ' + Buffer.from(token + ':' + secret).toString('base64'), 'content-type': 'application/x-www-form-urlencoded', accept: 'application/json' },
+    body: new URLSearchParams({ grant_type: 'client_credentials' }),
+  }).then((r) => { if (!r.ok) throw new Error('TME gaf geen toegang (' + r.status + ')'); return r.json(); });
+  const out = {};
+  for (let i = 0; i < symbols.length; i += 50) {
+    const part = symbols.slice(i, i + 50);
+    const q = new URLSearchParams([['country', 'NL'], ['currency', 'EUR'], ['scope[]', 'prices'], ['scope[]', 'stock'], ...part.flatMap((s) => [['symbols[]', s], ['amounts[]', '1']])]);
+    const r = await get('https://api.tme.eu/products/data?' + q, { headers: { authorization: 'Bearer ' + auth.access_token, accept: 'application/json' } });
+    if (!r.ok) throw new Error('TME gaf een fout (' + r.status + ')');
+    const list = (await r.json()).data?.elements ?? [];
     for (const s of part) {
-      const p = (data.Data?.ProductList ?? []).find((x) => x.Symbol === s);
-      const net = smallestBreak(p?.PriceList, 'Amount', 'PriceValue');
-      out[s] = net === null ? null : { net, stock: p.Amount ?? null };
+      const p = list.find((x) => x.symbol === s);
+      const price = smallestBreak(p?.prices?.elements, 'amount', 'price');
+      out[s] = price === null ? null : { net: p.prices.type === 'GROSS' ? price / BTW : price, stock: p.stock_quantity ?? null };
     }
   }
   return out;
