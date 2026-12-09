@@ -54,7 +54,10 @@ export async function tme(symbols, { token, secret }, get = fetch) {
     const part = symbols.slice(i, i + 50);
     const q = new URLSearchParams([['country', 'NL'], ['currency', 'EUR'], ['scope[]', 'prices'], ['scope[]', 'stock'], ...part.flatMap((s) => [['symbols[]', s], ['amounts[]', '1']])]);
     const r = await get('https://api.tme.eu/products/data?' + q, { headers: { authorization: 'Bearer ' + auth.access_token, accept: 'application/json' } });
-    if (!r.ok) throw new Error('TME gaf een fout (' + r.status + ')');
+    if (!r.ok) {
+      const e = await r.json().catch(() => ({}));
+      throw new Error('TME gaf een fout (' + r.status + (e.message ? ': ' + e.message : '') + (e.error_data ? ' ' + JSON.stringify(e.error_data).slice(0, 300) : '') + ')');
+    }
     const list = (await r.json()).data?.elements ?? [];
     for (const s of part) {
       const p = list.find((x) => x.symbol === s);
