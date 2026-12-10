@@ -43,7 +43,7 @@ import { leaveCode, renderCodeLab, renderCodeLesson } from './code';
 import { renderSamen } from './samen';
 import { renderGroups } from './groep';
 import { levelName, levelOf } from './levels';
-import { boardExplorer, computerSim, renderAbout, renderCity, renderWorkshop, renderHome, renderLearn, renderPath, renderLevel, renderMore, renderNews, renderOrder, renderProgress } from './pages';
+import { boardExplorer, computerSim, renderAbout, renderCity, renderDiploma, renderWorkshop, renderHome, renderLearn, renderPath, renderLevel, renderMore, renderNews, renderOrder, renderProgress } from './pages';
 import { digitSvg, metaBadges, ioFigure, loopFigure, partStrip, predictFigure, readAloud, screenHero, storyFigure } from './visuals';
 import { lessonGuide, $, C, LED_CSS, VERSION, install, uiIcon, lessonById, linkTerms, partRow, rich, save, store, view } from './shared';
 import { TERM_MODULE } from './content/term-links';
@@ -515,6 +515,7 @@ const PAGES: Record<string, { tab: string; render: () => void; sub?: boolean }> 
   leren: { tab: 'leren', render: renderLearn },
   stad: { tab: 'leren', render: renderCity },
   werkplaats: { tab: 'meer', render: renderWorkshop, sub: true },
+  diploma: { tab: 'leren', render: () => renderDiploma(location.hash.slice(9)) },
   niveau: { tab: 'leren', render: renderLevel },
   theorie: { tab: 'leren', render: () => location.replace('#leren') },
   oefenen: { tab: 'leren', render: renderPractice },
@@ -543,7 +544,7 @@ function route(): void {
   view.classList.toggle('wide', /^#(les-|code|robot|uitdaging-)/.test(location.hash));
   /* Start, Lessen en de padpagina's zijn op een groot scherm breder, met de padkaarten naast elkaar. */
   view.classList.toggle('broad', /^#?(start|leren|stad|pad-.*)?$/.test(location.hash));
-  const h = (location.hash || '#start').slice(1), m = parseLessonHash(h), page = (h.startsWith('proefbord-') ? PAGES.proefbord : h.startsWith('theorie-') || h.startsWith('spel-') || h.startsWith('meer-oefenen-') ? PAGES.theorie : h.startsWith('werktafel-') ? PAGES.werktafel : h.startsWith('project-') ? PAGES.projecten : h.startsWith('pad-') || h === 'code' || h.startsWith('code-') || h.startsWith('robot') || h.startsWith('uitdaging-') || h === 'samen' || h.startsWith('groep') ? PAGES.leren : h.startsWith('bestellen-') ? PAGES.bestellen : h.startsWith('werkplaats-') ? PAGES.werkplaats : PAGES[h]) ?? PAGES.start;
+  const h = (location.hash || '#start').slice(1), m = parseLessonHash(h), page = (h.startsWith('proefbord-') ? PAGES.proefbord : h.startsWith('theorie-') || h.startsWith('spel-') || h.startsWith('meer-oefenen-') ? PAGES.theorie : h.startsWith('werktafel-') ? PAGES.werktafel : h.startsWith('project-') ? PAGES.projecten : h.startsWith('pad-') || h === 'code' || h.startsWith('code-') || h.startsWith('robot') || h.startsWith('uitdaging-') || h === 'samen' || h.startsWith('groep') ? PAGES.leren : h.startsWith('bestellen-') ? PAGES.bestellen : h.startsWith('werkplaats-') ? PAGES.werkplaats : h.startsWith('diploma-') ? PAGES.diploma : PAGES[h]) ?? PAGES.start;
   const chapter = /^hoofdstuk-(\d+)$/.exec(h);
   const practice = /^oefenen-(\d+)$/.exec(h);
   const board = /^proefbord-(les|bewerk)-(.+)$/.exec(h), boardLesson = board ? C.lessons.find((l) => l.slug === board[2]) : undefined;

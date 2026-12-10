@@ -133,7 +133,36 @@ export function renderLearn(): void {
 /** De rang in een pad, met wat je nog moet doen voor de volgende. */
 function rankLine(p: PathDef): string {
   const r = pathRank(C, store, p);
-  return '<small class="rank-line"><a href="#voortgang">' + (RANK_MEDALS[r.rank] ? '<span aria-hidden="true">' + RANK_MEDALS[r.rank] + '</span> ' : '') + t('Rang: ') + RANK_NAMES()[r.rank] + '</a>' + (r.todo ? ' · ' + r.todo : '') + '</small>';
+  return '<small class="rank-line"><a href="#voortgang">' + (RANK_MEDALS[r.rank] ? '<span aria-hidden="true">' + RANK_MEDALS[r.rank] + '</span> ' : '') + t('Rang: ') + RANK_NAMES()[r.rank] + '</a>' + (r.todo ? ' · ' + r.todo : '') +
+    ' · <a href="#diploma-' + p.key + '">' + (r.rank >= 2 ? t('Je diploma') : t('Bekijk het diploma')) + '</a></small>';
+}
+
+/** Het diploma van een pad: te printen of te laten zien. Pas echt vanaf Zilver (alle lessen klaar); daarvoor een voorbeeld. */
+export function renderDiploma(key: string): void {
+  const p = pathOf(key);
+  if (!p || !pathItems(C, p).length) { location.replace('#leren'); return; }
+  const pr = pathProgress(C, store, p), r = pathRank(C, store, p), earned = r.rank >= 2, NAME = scopedKey('schakel.diplomanaam');
+  let name = ''; try { name = localStorage.getItem(NAME) ?? ''; } catch { /* geen naam */ }
+  const items = pathItems(C, p), chapters = [...new Map(items.map((i) => [i.chapter.key, i.chapter])).values()];
+  const date = new Date().toLocaleDateString(t('nl-NL'), { day: 'numeric', month: 'long', year: 'numeric' });
+  const esc = (x: string) => x.replace(/[<&"]/g, '');
+  view.innerHTML = '<a class="back" href="#pad-' + p.key + '">' + t('← ') + p.title + '</a>' +
+    '<section class="stack"><h1>' + t('Diploma: ') + p.title + '</h1>' +
+    (earned ? '<p class="lead">' + t('Je hebt alle lessen van dit pad afgerond. Zet je naam erop en print het, of laat het zien op je scherm.') + '</p>' :
+      '<p class="lead">' + t('Dit is een voorbeeld. Je krijgt het diploma als je alle lessen van dit pad hebt afgerond.') + ' ' + (pr.total - pr.done) + t(' lessen te gaan.') + '</p>') +
+    '<label class="field"><span>' + t('Naam op het diploma') + '</span><input type="text" id="dname" maxlength="40" autocomplete="off" value="' + esc(name) + '"></label>' +
+    '<p class="note">' + t('De naam blijft op dit toestel.') + '</p>' +
+    (HAS_PRINT && earned ? '<div class="row"><button type="button" class="btn primary" data-print>' + btnIcon('print') + t('Printen') + '</button></div>' : earned ? '<p class="note">' + t('Printen kan in de browser, niet in de app.') + '</p>' : '') + '</section>' +
+    '<article id="diploma" class="diploma pad-' + p.key + (earned ? '' : ' preview') + '">' + (earned ? '' : '<span class="diploma-stamp">' + t('Voorbeeld') + '</span>') +
+    '<p class="diploma-brand">Schakel</p><h2>' + t('Diploma') + '</h2><p class="diploma-path">' + p.title + '</p>' +
+    '<p class="diploma-name" id="dshow">' + (esc(name) || '&nbsp;') + '</p>' +
+    '<p>' + t('heeft alle ') + pr.total + t(' lessen van dit pad afgerond') + (pr.built ? t(', waarvan ') + pr.built + t(' echt gebouwd') : '') + '.</p>' +
+    '<p class="diploma-rank"><span aria-hidden="true">' + (RANK_MEDALS[Math.max(2, r.rank)]) + '</span> ' + t('Rang: ') + RANK_NAMES()[Math.max(2, r.rank)] + '</p>' +
+    '<h3>' + t('Wat je kunt') + '</h3><ul>' + chapters.map((ch) => '<li><b>' + ch.title + '</b>: ' + ch.sub + '</li>').join('') + '</ul>' +
+    '<p class="diploma-date">' + date + '</p></article>';
+  const input = $<HTMLInputElement>('#dname');
+  input.oninput = () => { $('#dshow').textContent = input.value || '\u00a0'; try { localStorage.setItem(NAME, input.value); } catch { /* alleen nu */ } };
+  view.onclick = (e) => { if ((e.target as HTMLElement).closest('[data-print]')) window.print(); };
 }
 
 /** Mijn werkplaats, of met een code erachter de werkplaats die iemand anders deelde. */
