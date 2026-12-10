@@ -1036,3 +1036,18 @@ body.has-buddy { padding-bottom: calc(190px + env(safe-area-inset-bottom, 0px));
 .shelf-item small { color: var(--muted); }
 .shelf-item .row { gap: 6px; }
 .btn.small { min-height: 36px; padding: 4px 10px; font-size: 14px; }
+/* Diploma per pad: op het scherm een kaart, bij printen alleen het diploma. */
+.diploma { position: relative; background: var(--surface); border: 2px solid var(--pad); outline: 6px double color-mix(in srgb, var(--pad) 35%, transparent); outline-offset: -14px; border-radius: 12px; padding: 36px 28px; text-align: center; display: flex; flex-direction: column; gap: 8px; overflow: hidden; }
+.diploma.preview { opacity: .7; }
+.diploma-stamp { position: absolute; top: 18px; right: -34px; transform: rotate(35deg); background: var(--pad); color: #fff; padding: 4px 40px; font-weight: 700; font-size: 13px; }
+.diploma-brand { font-family: var(--display); font-weight: 700; color: var(--pad); margin: 0; letter-spacing: .04em; }
+.diploma h2 { font-size: 34px; margin: 0; }
+.diploma-path { font-size: 20px; margin: 0; }
+.diploma-name { font-family: var(--display); font-size: 28px; border-bottom: 1px solid var(--line); margin: 16px auto 4px; min-width: 60%; padding-bottom: 4px; }
+.diploma ul { text-align: left; margin: 0 auto; max-width: 520px; padding-left: 1.2em; }
+.diploma-rank { font-size: 18px; font-weight: 700; }
+.diploma-date { color: var(--muted); margin-top: 12px; }
+@media print {
+  #view:has(#diploma) > :not(#diploma) { display: none !important; }
+  .diploma { border-color: #000; outline-color: #999; opacity: 1; color: #000; }
+}
