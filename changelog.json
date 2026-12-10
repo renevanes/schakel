@@ -1,5 +1,13 @@
 [
   {
+    "version": "0.83",
+    "date": "2026-12-10",
+    "changes": [
+      "Nieuwe les Springen, bewaren en stoppen: je computer kent nu alle acht opdrachten en kan herhalen, beslissen en stoppen.",
+      "Schakel meldt nu welke twee uitgangen tegen elkaar in duwen, en een poortje dat maar één kant op werkt telt niet meer als botsing."
+    ]
+  },
+  {
     "version": "0.82",
     "date": "2026-12-10",
     "changes": [
