@@ -1,5 +1,13 @@
 [
   {
+    "version": "0.96",
+    "date": "2026-12-10",
+    "changes": [
+      "In het programmeerlab en het robotlab beschrijf je in gewone woorden wat het programma moet doen, en Sam zet de blokken neer met uitleg per plek.",
+      "Met één knop zet je je eigen blokken terug."
+    ]
+  },
+  {
     "version": "0.95",
     "date": "2026-12-10",
     "changes": [
