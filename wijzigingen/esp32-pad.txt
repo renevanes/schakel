@@ -1,4 +1,0 @@
-Nieuw pad ESP32: maak je huis echt slim met een ESP32-C3 met wifi, in zes lessen met blokken en MicroPython.
-De ESP32 maakt een eigen webpagina die je in je thuis-wifi op je telefoon opent, zonder cloud; op je scherm zie je die telefoon naast het bordje.
-Je wifi-naam en wachtwoord vul je pas in bij kopiëren of overzetten; Schakel bewaart ze niet.
-De ESP32-C3 DevKitM-1 staat in de catalogus en wordt genoemd in de les Je spullen.
