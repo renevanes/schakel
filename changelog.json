@@ -1,5 +1,12 @@
 [
   {
+    "version": "0.87",
+    "date": "2026-12-10",
+    "changes": [
+      "Schakelstad: je voortgang als kaart, met een wijk per pad en een gebouw per les. Je eigen wijk staat ook op de pagina van elk pad."
+    ]
+  },
+  {
     "version": "0.86",
     "date": "2026-12-10",
     "changes": [
