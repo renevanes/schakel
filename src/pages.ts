@@ -11,6 +11,7 @@ import { thumb } from './art';
 import { badgeLegend, lessonThumb, metaBadges } from './visuals';
 import { icon as btnIcon } from './icons';
 import { cpu8Sim } from './cpu8';
+import { city, cityLegend, district, districtSvg } from './stad';
 import { monthCard } from './samen';
 import { kits } from './kits';
 import { dateText, shops } from './content/catalogus';
@@ -125,6 +126,16 @@ export function renderLearn(): void {
     rewardPanel();
 }
 
+/** Schakelstad: alle paden als wijken van één stad. */
+export function renderCity(): void {
+  const ds = city(C, store), done = ds.reduce((n, d) => n + d.done, 0), built = ds.reduce((n, d) => n + d.built, 0), total = ds.reduce((n, d) => n + d.total, 0);
+  view.innerHTML = '<a class="back" href="#leren">' + t('← Lessen') + '</a>' +
+    '<section class="stack"><h1>' + t('Schakelstad') + '</h1><p class="lead">' + t('Je voortgang als kaart. Elk pad is een wijk en elke les een gebouw. Rond je een les af, dan krijgt het gebouw kleur. Bouw je hem echt, met onderdelen op je tafel, dan brandt er een lamp op het dak.') + '</p>' +
+    '<p><b>' + done + t(' van ') + total + t(' lessen klaar') + '</b>' + (built ? ' · ' + built + ' ' + t('echt gebouwd') : '') + '</p>' + cityLegend() + '</section>' +
+    '<ul class="city">' + ds.map((d) => '<li class="card stack pad-' + d.key + '"><div class="city-head"><span><b>' + d.name + '</b><small>' + d.title + '</small></span><span class="pill' + (d.done === d.total ? ' ok' : '') + '">' + d.done + t(' van ') + d.total + '</span></div>' +
+      districtSvg(d) + '<a class="btn" href="#pad-' + d.key + '">' + btnIcon('list') + t('Naar het pad') + '</a></li>').join('') + '</ul>';
+}
+
 /** Eén pad: de hoofdstukken met hun lessen, of bij een pad dat nog komt wat je gaat leren en wat je nodig hebt. */
 /** Wat je voor een programmeerpad koopt, met prijs en winkel, en een knop die alles op je bestellijst zet. */
 function pathParts(parts: [string, number][], needs: string): string {
@@ -152,6 +163,7 @@ export function renderPath(key: string, selected?: number): void {
     '<section class="path-top pad-' + p.key + '"><span class="path-card-art">' + pathArt(p.key) + '</span><div class="stack"><h1>' + p.title + '</h1><p class="lead">' + p.sub + '. ' + (p.code ? t('In elke les lees je eerst wat je gaat maken. Daarna zet je blokken neer en probeer je het meteen op het scherm. Wil je sneller naar de blokken? Kies dan Snel aan het begin van de les.') : t('In elke les lees je eerst wat je gaat doen en waarom, daarna bouw je het. Wil je sneller naar het bouwen? Kies dan Snel aan het begin van de les.')) + '</p></div></section>' +
     '<div class="card stack pad-' + p.key + '"><div class="path-head">' + ring(pr.share, progressLine(pr), p.key) + '<span><b>' + progressLine(pr) + '</b><small class="st-counts">' + counts.filter(([s, n]) => n && s !== 'nieuw').map(([s, n]) => n + ' ' + statusName(s).toLowerCase()).join(' · ') + '</small></span></div>' +
     '<div class="row"><a class="btn primary" href="' + next.href + '">' + btnIcon('play') + (pr.done || pr.started ? t('Ga verder: ') : t('Begin: ')) + next.title + '</a></div>' +
+    '<figure class="city-wijk">' + districtSvg(district(C, store, p)) + '<figcaption>' + t('Jouw wijk in Schakelstad: elk gebouw is een les. ') + '<a href="#stad">' + t('Bekijk de hele stad') + '</a></figcaption></figure>' +
     '<details><summary>' + t('Wat betekenen tijd, niveau en status?') + '</summary>' + badgeLegend() + '<p>' + t('De tijd is een schatting voor je eerste keer, inclusief uitleg en uitproberen. Bij een bouwles telt het bouwen op je prikbord mee.') + '</p><p>' + t('Instap: je kunt meteen beginnen. Een stap verder: je gebruikt iets uit een eerdere les. Uitdagend: je combineert meerdere schakelingen en controleert ze één voor één.') + '</p><p>' + t('Bezig: je hebt de les geopend. Klaar: je hebt hem afgerond. Echt gebouwd: je hebt bij de test bevestigd dat je eigen bord werkt.') + '</p></details></div>' +
     (p.key === 'computer' ? machineTeaser() : '') +
     (p.code ? codeChapters(items, next) : '<section class="stack">' + p.chapters.map((id) => C.chapters.find((c) => c.id === id)!).map((ch) => {
