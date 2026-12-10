@@ -137,6 +137,10 @@ export const niveausNl: LevelTexts = {
     bouwer: { learn: 'Een decoder maakt van de grote helft van de opdracht één stuurdraadje. Laad en Toon zijn je eerste opdrachten.', snap: 'De 74HC138 zet bij Doen precies één uitgang laag. Uitgang 1 laat het werkgetal de bus laden, uitgang 5 laat de uitgang het werkgetal overnemen. Een tweede kiezer laat bij Doen de plek uit de opdracht naar het geheugen.' },
     maker: { learn: 'Instructiedecodering met een 74HC138, gegate met de execute-fase, plus een adres-mux voor de operand.', snap: 'De opcode (IR[6:4]) gaat naar A0-A2, IR[7] naar /E1 zodat opcodes 8-15 niets doen, en de execute-fase naar E3. De actief-lage uitgangen gaan direct naar /LOAD van de registers. In de execute-fase kiest een 157 IR[3:0] als geheugenadres: directe adressering.' },
   },
+  'rekenen-uit-het-geheugen': {
+    bouwer: { learn: 'Een rekenhart (ALU) rekent het werkgetal plus of min een getal uit het geheugen.', snap: 'De 74HC86 draaien het getal van de bus om bij Min, de 74HC283 tellen op. Twee 74HC157 laten bij Laad de bus en bij Plus en Min de som door naar het werkgetal. Een 74HC08 laat het werkgetal bij alle drie de opdrachten laden.' },
+    maker: { learn: 'Een 8-bit ALU (add/sub met tweecomplement) in een accumulatorarchitectuur, met een mux voor de bron van de accumulator.', snap: 'Opcode-bit 4 is SUB (XOR-inversie plus carry-in), opcode-bit 5 kiest ALU-uitvoer of bus. /LOAD_A = /Y1 AND /Y2 AND /Y3. De carry-out van de hoge nibble is het overloop- of geen-leen-signaal voor een latere conditionele sprong.' },
+  },
 
 
 

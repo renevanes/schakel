@@ -45,10 +45,12 @@ function cpuLogic(level: number): Lesson['logic'] {
       if (!f) { ir = bus; pc = (pc + 1) & 15; } else if (level >= 4) {
         const code = ir >> 4;
         if (code === 1) a = bus; else if (code === 5) o = a;
+        else if (level >= 5 && code === 2) a = (a + bus) & 255; else if (level >= 5 && code === 3) a = (a + 256 - bus) & 255;
       }
       f = f ? 0 : 1;
     }
     const out = memoryLogic({ ...s, ...numState('P', place(s, pc, f, ir), 4) }, prev);
+    if (level >= 5) { const m = (ir >> 4) & 1, b = out._read; out.over = (a + (m ? 255 - b : b) + m) >> 8; }
     delete out._read;
     for (let i = 0; i < 4; i++) out['A' + (i + 1)] = (pc >> i) & 1;
     for (let i = 0; i < 8; i++) out['I' + (i + 1)] = (ir >> i) & 1;
@@ -316,7 +318,7 @@ export function computer(): Built {
       why: ['Bij de opdracht Toon neemt de uitgang het werkgetal over. Daarna blijft het staan, ook als het werkgetal verandert.', 'For the Show instruction the output takes over the working number. Then it stays, even when the working number changes.'],
       without: ['Dan kan de computer niets laten zien.', 'Then the computer cannot show anything.'] });
     specs.push({ title: ['De vertaler stuurt: uitgang Laad (pootje 14) naar pootje 9 van het werkgetal, uitgang Toon (pootje 10) naar pootje 9 van de uitgang.', 'The translator steers: output Load (pin 14) to pin 9 of the working number, output Show (pin 10) to pin 9 of the output.'],
-      add: [k.wire('U13.14', 'U9.9', 'orange'), k.wire('U9.9', 'U10.9', 'orange'), k.wire('U13.10', 'U11.9', 'orange'), k.wire('U11.9', 'U12.9', 'orange')],
+      add: [later.loadA = [k.wire('U13.14', 'U9.9', 'orange')], k.wire('U9.9', 'U10.9', 'orange'), k.wire('U13.10', 'U11.9', 'orange'), k.wire('U11.9', 'U12.9', 'orange')].flat(),
       why: ['Opdracht 1 is Laad: de vertaler maakt pootje 14 laag. Opdracht 5 is Toon: pootje 10 wordt laag. Precies dat register neemt bij de tik iets over.', 'Instruction 1 is Load: the translator makes pin 14 low. Instruction 5 is Show: pin 10 goes low. Exactly that register takes something over at the tick.'],
       without: ['Dan laden de registers nooit, of bij elke opdracht.', 'Then the registers never load, or at every instruction.'] });
     const aLamps = aOut.map((q, i) => k.lamp(q, 'R' + (i + 1), String(1 << i), 'red'));
@@ -331,6 +333,66 @@ export function computer(): Built {
       why: ['Terug zet ook het werkgetal en de uitgang op 0.', 'Back also sets the working number and the output to 0.'],
       without: ['Zonder voeding gebeurt er niets.', 'Without power nothing happens.'] });
     finish(vertaler(), specs, 4, cpuLogic(4));
+  }
+
+  /* ----- Les: Rekenen uit het geheugen ----- */
+  {
+    const specs: Spec[] = [];
+    specs.push(carry([...later.busA, ...later.loadA],
+      ['Je computer van de vorige les. Trek de acht blauwe draadjes van de bus naar het werkgetal eruit, en het oranje draadje van pootje 14 van de vertaler.', 'Your computer from the previous lesson. Pull out the eight blue leads from the bus to the working number, and the orange lead from pin 14 of the translator.'],
+      ['Het werkgetal krijgt straks zijn getal van een kiezer: van de bus bij Laad, van het rekenhart bij Plus en Min. En het laadt nu bij drie opdrachten in plaats van één.', 'The working number will get its number from a chooser: from the bus at Load, from the calculating heart at Plus and Minus. And it now loads at three instructions instead of one.'],
+      ['Blijven ze zitten, dan duwen de bus en de kiezer tegen elkaar in.', 'If they stay in, the bus and the chooser push against each other.']));
+    specs.push({ title: ['Leg bord 5 rechts naast bord 4 en geef het stroom.', 'Place board 5 to the right of board 4 and give it power.'], add: k.board(5),
+      why: ['Op bord 5 komt het rekenhart van je computer, net als in Rekenen tot 255.', 'Board 5 gets the calculating heart of your computer, just like in Calculating up to 255.'],
+      without: ['Zonder deze draadjes heeft bord 5 geen stroom, of maar op een deel van de rijen.', 'Without these leads board 5 has no power, or only on part of its rails.'] });
+    const U16 = k.chip('74HC86', 1, 'U16', 5), U17 = k.chip('74HC86', 11, 'U17', 5), U18 = k.chip('74HC283', 21, 'U18', 5), U19 = k.chip('74HC283', 31, 'U19', 5);
+    const U20 = k.chip('74HC157', 42, 'U20', 5), U21 = k.chip('74HC157', 53, 'U21', 5), U15 = k.chip('74HC08', 51, 'U15', 3);
+    specs.push({ title: ['Het rekenhart op bord 5: twee 74HC86 en twee 74HC283, inkepingen naar rij 1. Geef ze stroom, elk met een schijfje.', 'The calculating heart on board 5: two 74HC86 and two 74HC283, notches towards row 1. Power them, each with a disc.'], add: [U16, U17, U18, U19, ...['U16', 'U17', 'U18', 'U19'].flatMap((id) => k.supply(id))],
+      why: ['De 74HC283 tellen op, de 74HC86 draaien het getal om als de computer moet aftrekken. Precies zoals in je rekenmachine van 255.', 'The 74HC283 add, the 74HC86 flip the number when the computer has to subtract. Exactly like in your calculator up to 255.'],
+      without: ['Zonder stroom doen de blokjes niets.', 'Without power the blocks do nothing.'] });
+    const bus = ['U7.3', 'U7.4', 'U7.5', 'U7.6', 'U8.3', 'U8.4', 'U8.5', 'U8.6'];
+    const xin = ['U16.1', 'U16.4', 'U16.9', 'U16.12', 'U17.1', 'U17.4', 'U17.9', 'U17.12'], xm = ['U16.2', 'U16.5', 'U16.10', 'U16.13', 'U17.2', 'U17.5', 'U17.10', 'U17.13'], xout = ['U16.3', 'U16.6', 'U16.8', 'U16.11', 'U17.3', 'U17.6', 'U17.8', 'U17.11'];
+    const ain = ['U18.5', 'U18.3', 'U18.14', 'U18.12', 'U19.5', 'U19.3', 'U19.14', 'U19.12'], bin = ['U18.6', 'U18.2', 'U18.15', 'U18.11', 'U19.6', 'U19.2', 'U19.15', 'U19.11'], sum = ['U18.4', 'U18.1', 'U18.13', 'U18.10', 'U19.4', 'U19.1', 'U19.13', 'U19.10'];
+    const aOut = ['U9.14', 'U9.13', 'U9.12', 'U9.11', 'U10.14', 'U10.13', 'U10.12', 'U10.11'];
+    specs.push({ title: ['Lange blauwe draadjes van de bus naar de poortwachters op bord 5. Je tapt de bus af bij het opdrachtregister op bord 3.', 'Long blue leads from the bus to the gatekeepers on board 5. You tap the bus at the instruction register on board 3.'], add: bus.map((b, i) => name(k.wire(b, xin[i], 'blue'), ['Bus ' + (1 << i), 'Bus ' + (1 << i)])),
+      why: ['Bij Plus en Min komt het tweede getal uit het geheugen, over de bus.', 'For Plus and Minus the second number comes from the memory, over the bus.'],
+      without: ['Mist er één, dan rekent de computer met een verkeerd getal.', 'If one is missing, the computer calculates with a wrong number.'] });
+    specs.push({ title: ['Aftrekken: bit 16 van de opdracht (bord 3) naar de andere ingang van alle acht poortwachters, en naar pootje 7 van de eerste opteller.', 'Subtract: bit 16 of the instruction (board 3) to the other input of all eight gatekeepers, and to pin 7 of the first adder.'],
+      add: [k.wire('U8.14', xm[0], 'yellow'), ...xm.slice(1).map((x, i) => k.wire(xm[i], x, 'yellow')), k.wire(xm[0], 'U18.7', 'yellow')],
+      why: ['Plus is opdracht 2 (0010), Min is opdracht 3 (0011). Het enige verschil is bit 16. Is het 1, dan draaien de poortwachters het getal om en komt er 1 bij: zo wordt optellen aftrekken.', 'Plus is instruction 2 (0010), Minus is instruction 3 (0011). The only difference is bit 16. When it is 1, the gatekeepers flip the number and 1 is added: that turns adding into subtracting.'],
+      without: ['Dan kan de computer alleen optellen, of rekent hij onzin.', 'Then the computer can only add, or it calculates nonsense.'] });
+    specs.push({ title: ['De poortwachters naar de B-ingangen van de optellers. Pootje 9 van de eerste opteller naar pootje 7 van de tweede.', 'The gatekeepers to the B inputs of the adders. Pin 9 of the first adder to pin 7 of the second.'], add: [...xout.map((x, i) => k.wire(x, bin[i], 'blue')), k.wire('U18.9', 'U19.7', 'green')],
+      why: ['Wat niet past in de eerste opteller, gaat over één draadje naar de tweede. Daar is het 16 waard.', 'What does not fit in the first adder goes over one lead to the second. There it is worth 16.'],
+      without: ['Zonder dat draadje telt de computer alleen tot 15 goed.', 'Without that lead the computer only adds correctly up to 15.'] });
+    specs.push({ title: ['Lange draadjes van het werkgetal op bord 4 naar de A-ingangen van de optellers.', 'Long leads from the working number on board 4 to the A inputs of the adders.'], add: aOut.map((q, i) => name(k.wire(q, ain[i], 'red'), ['Werkgetal ' + (1 << i), 'Working number ' + (1 << i)])),
+      why: ['Het rekenhart rekent werkgetal plus (of min) het getal van de bus.', 'The calculating heart computes working number plus (or minus) the number from the bus.'],
+      without: ['Mist er één, dan klopt de som niet.', 'If one is missing, the sum is wrong.'] });
+    specs.push({ title: ['Een rood lampje Over op pootje 9 van de tweede opteller.', 'A red light Over on pin 9 of the second adder.'], add: k.lamp('U19.9', 'over', ['Over', 'Over'][0], 'red'),
+      why: ['Bij Plus brandt het als de som niet in 255 past. Bij Min brandt het juist als het getal van de bus erin past. Straks kan de computer daarop springen.', 'At Plus it lights up when the sum does not fit in 255. At Minus it lights up when the number from the bus fits. Soon the computer can jump on it.'],
+      without: ['Dan rekent de computer wel, maar zie je niet wanneer hij overloopt.', 'Then the computer calculates, but you cannot see when it overflows.'] });
+    specs.push({ title: ['Twee kiezers op bord 5, onderaan. Geef ze stroom, met een schijfje. Pootje 15 van beide naar min.', 'Two choosers at the bottom of board 5. Power them, with a disc. Pin 15 of both to minus.'], add: [U20, U21, ...k.supply('U20'), ...k.supply('U21'), ...k.ties(['U20.15', 'U21.15'], '-')],
+      why: ['Deze kiezers bepalen wat het werkgetal overneemt: het getal van de bus of de som van het rekenhart.', 'These choosers decide what the working number takes over: the number from the bus or the sum of the calculating heart.'],
+      without: ['Zonder kiezers krijgt het werkgetal niets binnen.', 'Without choosers the working number gets nothing in.'] });
+    const ma = ['U20.2', 'U20.5', 'U20.11', 'U20.14', 'U21.2', 'U21.5', 'U21.11', 'U21.14'], mb = ['U20.3', 'U20.6', 'U20.10', 'U20.13', 'U21.3', 'U21.6', 'U21.10', 'U21.13'], my = ['U20.4', 'U20.7', 'U20.9', 'U20.12', 'U21.4', 'U21.7', 'U21.9', 'U21.12'];
+    const intoA = ['U9.3', 'U9.4', 'U9.5', 'U9.6', 'U10.3', 'U10.4', 'U10.5', 'U10.6'];
+    specs.push({ title: ['De bus naar de ingangen voor 0 van de kiezers, de som naar de ingangen voor 1.', 'The bus to the 0 inputs of the choosers, the sum to the 1 inputs.'], add: [...xin.map((x, i) => k.wire(x, ma[i], 'blue')), ...sum.map((x, i) => k.wire(x, mb[i], 'green'))],
+      why: ['Elke ingang heeft weer een tweelingbroer: het getal van de bus en de som.', 'Every input has a twin again: the number from the bus and the sum.'],
+      without: ['Mist er één, dan laadt of rekent de computer dat bit verkeerd.', 'If one is missing, the computer loads or calculates that bit wrongly.'] });
+    specs.push({ title: ['Bit 32 van de opdracht naar pootje 1 van beide kiezers. Lange draadjes van de kiezers naar de ingangen van het werkgetal op bord 4.', 'Bit 32 of the instruction to pin 1 of both choosers. Long leads from the choosers to the inputs of the working number on board 4.'],
+      add: [k.wire('U8.13', 'U20.1', 'yellow'), k.wire('U20.1', 'U21.1', 'yellow'), ...my.map((y, i) => k.wire(y, intoA[i], 'orange'))],
+      why: ['Laad is 0001, Plus is 0010, Min is 0011. Bit 32 is 0 bij Laad en 1 bij Plus en Min. Zo kiest de opdracht zelf: bus of som.', 'Load is 0001, Plus is 0010, Minus is 0011. Bit 32 is 0 for Load and 1 for Plus and Minus. That way the instruction chooses itself: bus or sum.'],
+      without: ['Dan laadt het werkgetal altijd de bus, of altijd de som.', 'Then the working number always loads the bus, or always the sum.'] });
+    specs.push({ title: ['Een 74HC08 (AND) op bord 3, onder de vertaler. Geef hem stroom, met een schijfje.', 'A 74HC08 (AND) on board 3, below the translator. Power it, with a disc.'], add: [U15, ...k.supply('U15'), ...k.ties(['U15.9', 'U15.10', 'U15.12', 'U15.13'], '-')],
+      why: ['Het werkgetal moet nu bij drie opdrachten laden: Laad, Plus en Min. Twee AND-poortwachters maken van drie stuurdraadjes één. De twee andere gebruik je niet: hun ingangen op min.', 'The working number must now load at three instructions: Load, Plus and Minus. Two AND gatekeepers turn three control leads into one. You do not use the other two: their inputs on minus.'],
+      without: ['Zonder stroom doet het blokje niets.', 'Without power the block does nothing.'] });
+    specs.push({ title: ['Uitgangen 14, 13 en 12 van de vertaler door de twee poortwachters, en het antwoord naar pootje 9 van het werkgetal op bord 4.', 'Outputs 14, 13 and 12 of the translator through the two gatekeepers, and the answer to pin 9 of the working number on board 4.'],
+      add: [k.wire('U13.14', 'U15.1', 'orange'), k.wire('U13.13', 'U15.2', 'orange'), k.wire('U15.3', 'U15.4', 'orange'), k.wire('U13.12', 'U15.5', 'orange'), k.wire('U15.6', 'U9.9', 'orange')],
+      why: ['De uitgangen van de vertaler zijn laag als hun opdracht aan de beurt is. AND geeft pas 1 als alles 1 is. Is er één laag, dan wordt het antwoord laag, en laadt het werkgetal.', 'The outputs of the translator are low when their instruction is next. AND only gives 1 when everything is 1. If one is low, the answer goes low, and the working number loads.'],
+      without: ['Dan laadt het werkgetal bij Plus en Min niet, en rekent de computer niets uit.', 'Then the working number does not load at Plus and Minus, and the computer calculates nothing.'] });
+    specs.push({ title: ['Sluit de voeding aan op bord 1 en druk op Terug.', 'Connect the power to board 1 and press Back.'], add: [PWR('L')],
+      why: ['Nu kan je computer laden, rekenen en laten zien.', 'Now your computer can load, calculate and show.'],
+      without: ['Zonder voeding gebeurt er niets.', 'Without power nothing happens.'] });
+    finish(rekenen(), specs, 5, cpuLogic(5));
   }
 
   const nl = lessons.map((l) => lessonOf(l.meta, l.specs, l.boards, 0, names, { chapter: COMPUTER_CHAPTER, logic: l.logic }));
@@ -556,5 +618,52 @@ function vertaler(): Meta {
       { ...run, W: true }, run, ...steps(8), { ...run, W: true }, run, ...steps(2), st(4, 0), ...press(st(4, 0), 'T'), run,
     ],
     numbers: { ...base.numbers, R: ['Werkgetal', 'Working number'], O: ['Uitgang', 'Output'] },
+  };
+}
+
+function rekenen(): Meta {
+  const base = vertaler();
+  const st = (place: number, value: number, extra: State = {}): State => at(place, value, extra);
+  const run = { H: true }, steps = (n: number): State[] => Array.from({ length: n }, () => press(run, 'T')).flat();
+  const program = (list: [number, number][]): State[] => list.flatMap(([p, v]) => press(st(p, v), 'S'));
+  return {
+    ...base,
+    slug: 'rekenen-uit-het-geheugen', id: 37, level: 5,
+    title: ['Rekenen uit het geheugen', 'Calculating from memory'], tech: ['De ALU met de opdrachten Plus en Min', 'The ALU with the Plus and Minus instructions'],
+    goal: ['Geef je computer een rekenhart. Met Plus en Min rekent hij met getallen uit zijn geheugen.', 'Give your computer a calculating heart. With Plus and Minus it calculates with numbers from its memory.'],
+    intro: {
+      what: ['Bord 5 met een rekenhart (twee 74HC86 en twee 74HC283) en twee kiezers, en een 74HC08 op bord 3.', 'Board 5 with a calculating heart (two 74HC86 and two 74HC283) and two choosers, and a 74HC08 on board 3.'],
+      happens: ['Je programma: Laad plek 8 (24), Plus plek 9 (41), Toon (80). Op plek 8 staat 30 en op plek 9 staat 12. Na zes tikken staat 42 op de uitgang.', 'Your program: Load place 8 (24), Plus place 9 (41), Show (80). Place 8 holds 30 and place 9 holds 12. After six ticks 42 is on the output.'],
+      plan: [['Haal de bus van het werkgetal af.', 'Take the bus off the working number.'], ['Zet het rekenhart op bord 5.', 'Put the calculating heart on board 5.'], ['Laat kiezers kiezen tussen de bus en de som.', 'Let choosers choose between the bus and the sum.'], ['Laat het werkgetal laden bij Laad, Plus en Min.', 'Let the working number load at Load, Plus and Minus.']],
+      learn: ['Je ziet hoe een processor rekent: het werkgetal en een getal uit het geheugen gaan samen door het rekenhart (ALU), en de uitkomst gaat terug in het werkgetal.', 'You see how a processor calculates: the working number and a number from the memory go through the calculating heart (ALU) together, and the result goes back into the working number.'],
+    },
+    tryText: ['Typ het programma in: 24 op plek 0, 41 op plek 1, 80 op plek 2, 30 op plek 8 en 12 op plek 9. Zet Teller op 1, druk op Terug en tik zes keer. Maak er daarna Min van: 57 op plek 1.', 'Type in the program: 24 at place 0, 41 at place 1, 80 at place 2, 30 at place 8 and 12 at place 9. Set Counter to 1, press Back and tick six times. Then make it Minus: 57 at place 1.'],
+    predict: {
+      q: ['Het werkgetal is 30. De opdracht is 57 en op plek 9 staat 12. Wat is het werkgetal na Doen?', 'The working number is 30. The instruction is 57 and place 9 holds 12. What is the working number after Do?'],
+      opts: [['18', '18'], ['42', '42'], ['12', '12']], a: 0,
+      why: ['57 = 48 + 9: opdracht 3 (Min) met plek 9. 30 − 12 = 18.', '57 = 48 + 9: instruction 3 (Minus) with place 9. 30 − 12 = 18.'],
+      set: [{ W: true }, {}, ...program([[0, 24], [1, 57], [8, 30], [9, 12]]), { ...run, W: true }, run, ...steps(4), run],
+    },
+    help: [
+      [['Klopt Laad nog, maar rekent Plus verkeerd?', 'Does Load still work, but Plus calculates wrongly?'], ['Volg de rode draadjes van het werkgetal naar de A-ingangen van de optellers, en het groene draadje van pootje 9 naar pootje 7.', 'Follow the red leads from the working number to the A inputs of the adders, and the green lead from pin 9 to pin 7.']],
+      [['Telt Min op in plaats van af te trekken?', 'Does Minus add instead of subtract?'], ['Volg het gele draadje van bit 16 van de opdracht naar de poortwachters en naar pootje 7 van de eerste opteller.', 'Follow the yellow lead from bit 16 of the instruction to the gatekeepers and to pin 7 of the first adder.']],
+      [['Verandert het werkgetal bij Plus helemaal niet?', 'Does the working number not change at all at Plus?'], ['Kijk naar de 74HC08 op bord 3: uitgang 13 en 12 van de vertaler moeten erin, en pootje 6 naar pootje 9 van het werkgetal. Kijk ook naar het gele draadje van bit 32 naar de kiezers.', 'Check the 74HC08 on board 3: outputs 13 and 12 of the translator must go in, and pin 6 to pin 9 of the working number. Also check the yellow lead from bit 32 to the choosers.']],
+      base.help[3],
+    ],
+    snap: ['Het rekenhart rekent altijd: werkgetal plus het getal op de bus, of min als bit 16 aan staat. Bij Plus en Min laat de kiezer die som door, en neemt het werkgetal hem bij de tik over. Bij Laad laat de kiezer de bus zelf door. Zo rekent een processor: werkgetal, getal uit het geheugen, uitkomst terug.', 'The calculating heart always calculates: working number plus the number on the bus, or minus when bit 16 is on. At Plus and Minus the chooser lets that sum through, and the working number takes it over at the tick. At Load the chooser lets the bus itself through. That is how a processor calculates: working number, number from the memory, result back.'],
+    names: ['alu', 'register', 'carry'],
+    deeper: [
+      { level: 1, h: ['Rekenen met wat er staat', 'Calculating with what is there'], p: ['Je verandert het programma niet als je andere getallen wilt optellen. Je verandert alleen plek 8 en 9. Zo werkt elk programma: dezelfde opdrachten, andere getallen.', 'You do not change the program when you want to add other numbers. You only change places 8 and 9. Every program works like that: the same instructions, other numbers.'] },
+      { level: 1, h: ['Het lampje Over', 'The Over light'], p: ['30 + 240 past niet in acht lampjes. Het werkgetal laat dan 14 zien, en het lampje Over brandt: er was 256 te veel. In de volgende les laat je de computer op dat lampje springen.', '30 + 240 does not fit in eight lights. The working number then shows 14, and the Over light is on: there was 256 too much. In the next lesson you let the computer jump on that light.'] },
+      { level: 2, h: ['De opcode kiest zelf', 'The opcode chooses itself'], p: ['De bits van de opcode sturen hier direct: bit 4 (16) is subtract, bit 5 (32) kiest ALU of bus. Zo heb je weinig poorten nodig. Echte processors kiezen hun opcodes ook zo dat bits iets betekenen.', 'The bits of the opcode steer directly here: bit 4 (16) is subtract, bit 5 (32) chooses ALU or bus. That way you need few gates. Real processors also choose their opcodes so that bits mean something.'] },
+      { level: 2, h: ['Accumulatormachine', 'Accumulator machine'], p: ['Jouw computer heeft één werkgetal (accumulator). Elke som gaat erdoor. Zo werkten veel vroege processors, zoals de 6502 in oude spelcomputers.', 'Your computer has one working number (accumulator). Every sum goes through it. Many early processors worked like that, such as the 6502 in old game consoles.'] },
+    ],
+    challenge: ['Schrijf een programma dat 10 + 20 + 30 uitrekent en laat zien. Hoeveel plekken heb je nodig? Kan het ook met minder?', 'Write a program that calculates and shows 10 + 20 + 30. How many places do you need? Can it be done with fewer?'],
+    coach: ['Laat je kind een som bedenken en die eerst op papier als programma schrijven: welke opdracht op welke plek, welke getallen achteraan. Typ het dan in en laat de computer het narekenen.', 'Ask your child to think of a sum and first write it on paper as a program: which instruction at which place, which numbers at the end. Then type it in and let the computer calculate it.'],
+    sequence: [
+      { W: true }, {}, ...program([[0, 24], [1, 41], [2, 80], [3, 57], [4, 80], [5, 42], [6, 80], [8, 30], [9, 12], [10, 240]]), st(10, 0),
+      { ...run, W: true }, run, ...steps(14), { ...run, W: true }, run, ...steps(5),
+    ],
+    numbers: base.numbers,
   };
 }

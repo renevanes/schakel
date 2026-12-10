@@ -41,4 +41,5 @@ export const realWorld: Record<string, RealWorld> = {
   'de-programmateller': { icon: 'washer', nl: 'Een wasmachine weet ook steeds welke stap aan de beurt is: weken, wassen, spoelen, centrifugeren.', en: 'A washing machine also always knows which step is next: soak, wash, rinse, spin.' },
   'halen-en-doen': { icon: 'cpu', nl: 'De processor in je telefoon doet dit miljarden keren per seconde: halen, doen.', en: 'The processor in your phone does this billions of times per second: fetch, do.' },
   'de-vertaler': { icon: 'cpu', nl: 'Een spelcomputer leest zijn spel ook als getallen die opdrachten zijn.', en: 'A game console also reads its game as numbers that are instructions.' },
+  'rekenen-uit-het-geheugen': { icon: 'calculator', nl: 'Een spreadsheet rekent zo: getallen uit vakjes halen, optellen, terugzetten.', en: 'A spreadsheet calculates like this: take numbers from cells, add, put back.' },
 };

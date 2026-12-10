@@ -131,6 +131,10 @@ export const niveausEn: LevelTexts = {
     bouwer: { learn: 'A decoder turns the big half of the instruction into one control lead. Load and Show are your first instructions.', snap: 'At Do the 74HC138 makes exactly one output low. Output 1 makes the working number load the bus, output 5 makes the output take over the working number. A second chooser sends the place from the instruction to the memory at Do.' },
     maker: { learn: 'Instruction decoding with a 74HC138, gated by the execute phase, plus an address mux for the operand.', snap: 'The opcode (IR[6:4]) goes to A0-A2, IR[7] to /E1 so opcodes 8-15 do nothing, and the execute phase to E3. The active-low outputs go straight to /LOAD of the registers. In the execute phase a 157 selects IR[3:0] as the memory address: direct addressing.' },
   },
+  'rekenen-uit-het-geheugen': {
+    bouwer: { learn: 'A calculating heart (ALU) computes the working number plus or minus a number from the memory.', snap: 'The 74HC86 flip the number from the bus at Minus, the 74HC283 add. Two 74HC157 pass the bus at Load and the sum at Plus and Minus to the working number. A 74HC08 makes the working number load at all three instructions.' },
+    maker: { learn: 'An 8-bit ALU (two’s complement add/sub) in an accumulator architecture, with a mux for the accumulator source.', snap: 'Opcode bit 4 is SUB (XOR inversion plus carry-in), opcode bit 5 selects ALU output or bus. /LOAD_A = /Y1 AND /Y2 AND /Y3. The carry-out of the high nibble is the overflow or no-borrow signal for a later conditional jump.' },
+  },
 
 
 
