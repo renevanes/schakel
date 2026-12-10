@@ -2141,4 +2141,8 @@ export const ui: Record<string, string> = {
   "De vertaler maakt één draadje laag.": "The translator makes one lead low.",
   "Laad en daarna Toon.": "Load and then Show.",
   "Laad": "Load",
+  "Werkgetal plus het getal van een plek.": "Working number plus the number from a place.",
+  "Min: bits omdraaien en 1 erbij.": "Minus: flip the bits and add 1.",
+  "De kiezer: bus of som.": "The chooser: bus or sum.",
+  "som": "sum",
 };

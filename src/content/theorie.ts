@@ -501,6 +501,19 @@ export const theory: TheoryPart[] = [
           { q: 'Hoeveel stuurdraadjes maakt de vertaler tegelijk laag?', opts: ['1', '3', '8'], a: 0, why: 'Precies één: dat van de opdracht die aan de beurt is.' },
         ],
       },
+      {
+        slug: 'het-rekenhart-van-de-computer', title: 'Het rekenhart van de computer', sub: 'Plus en Min', icon: 'alu', lesson: 'rekenen-uit-het-geheugen',
+        cards: [
+          { h: 'Werkgetal en geheugen', p: 'Bij Plus rekent de computer: werkgetal plus het getal van een plek. De uitkomst gaat terug in het werkgetal.' },
+          { h: 'Min is omgekeerd plus', p: 'Voor Min draaien poortwachters elk bit van het getal om en komt er 1 bij. Dan geeft optellen precies het verschil.' },
+          { h: 'Een kiezer voor het werkgetal', p: 'Bij Laad neemt het werkgetal de bus over, bij Plus en Min de som. Een kiezer laat het juiste getal door, en bit 32 van de opdracht zegt welk.' },
+        ],
+        quiz: [
+          { q: 'Het werkgetal is 30 en op plek 9 staat 12. Wat doet Plus plek 9?', opts: ['Werkgetal wordt 42', 'Werkgetal wordt 12', 'Plek 9 wordt 42'], a: 0, why: '30 + 12 = 42, en dat gaat terug in het werkgetal.' },
+          { q: 'Welk getal is de opdracht Min plek 9?', opts: ['57', '39', '93'], a: 0, why: 'Min is nummer 3: 16 × 3 + 9 = 57.' },
+          { q: 'Het werkgetal is 200 en je telt 100 op. Wat gebeurt er?', opts: ['Werkgetal wordt 44 en Over brandt', 'Werkgetal wordt 300', 'Er gebeurt niets'], a: 0, why: '300 past niet in acht lampjes: 300 − 256 = 44, en Over brandt.' },
+        ],
+      },
     ],
   },
 ];

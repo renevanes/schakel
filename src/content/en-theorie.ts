@@ -447,6 +447,19 @@ export const theoryEn: Record<string, TheoryText> = {
       ['How many control leads does the translator make low at once?', ['1', '3', '8'], 'Exactly one: that of the instruction whose turn it is.'],
     ],
   },
+  'het-rekenhart-van-de-computer': {
+    title: 'The calculating heart of the computer', sub: 'Plus and Minus',
+    cards: [
+      ['Working number and memory', 'At Plus the computer calculates: working number plus the number from a place. The result goes back into the working number.'],
+      ['Minus is flipped plus', 'For Minus gatekeepers flip every bit of the number and add 1. Then adding gives exactly the difference.'],
+      ['A chooser for the working number', 'At Load the working number takes over the bus, at Plus and Minus the sum. A chooser lets the right number through, and bit 32 of the instruction says which.'],
+    ],
+    quiz: [
+      ['The working number is 30 and place 9 holds 12. What does Plus place 9 do?', ['Working number becomes 42', 'Working number becomes 12', 'Place 9 becomes 42'], '30 + 12 = 42, and that goes back into the working number.'],
+      ['Which number is the instruction Minus place 9?', ['57', '39', '93'], 'Minus is number 3: 16 × 3 + 9 = 57.'],
+      ['The working number is 200 and you add 100. What happens?', ['Working number becomes 44 and Over lights up', 'Working number becomes 300', 'Nothing happens'], '300 does not fit in eight lights: 300 − 256 = 44, and Over lights up.'],
+    ],
+  },
   'een-opdracht-onthouden': {
     title: 'Remembering an instruction', sub: 'Four buttons, two bits',
     cards: [
