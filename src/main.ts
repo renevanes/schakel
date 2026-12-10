@@ -8,6 +8,7 @@ import { renderAdmin } from './admin';
 import { renderAccount } from './account';
 import { restoreGoogle } from './google-account';
 import { startSync } from './schakel-account';
+import { headAccount, renderAuth } from './auth';
 import { earn } from './rewards';
 import { renderPractice } from './practice';
 import { BoardPlan } from './board-plan';
@@ -527,6 +528,10 @@ const PAGES: Record<string, { tab: string; render: () => void; sub?: boolean }> 
   begrippen: { tab: 'begrippen', render: renderGlossary },
   admin: { tab: 'meer', render: renderAdmin, sub: true },
   account: { tab: 'meer', render: renderAccount, sub: true },
+  inloggen: { tab: 'meer', render: renderAuth },
+  registreren: { tab: 'meer', render: renderAuth },
+  'wachtwoord-vergeten': { tab: 'meer', render: renderAuth },
+  inlogcode: { tab: 'meer', render: renderAuth },
   meer: { tab: 'meer', render: renderMore },
   voortgang: { tab: 'meer', render: renderProgress, sub: true },
   nieuw: { tab: 'meer', render: renderNews, sub: true },
@@ -551,6 +556,7 @@ function route(): void {
   const practice = /^oefenen-(\d+)$/.exec(h);
   const board = /^proefbord-(les|bewerk)-(.+)$/.exec(h), boardLesson = board ? C.lessons.find((l) => l.slug === board[2]) : undefined;
   if (boardLesson && onProefbord(boardLesson)) renderProefbord({ lesson: boardLesson, mode: board![1] === 'les' ? 'bouw' : 'bewerk' }); else if (/^proefbord-\d+$/.test(h)) renderProefbord(+h.slice(10)); else if (h.startsWith('meer-oefenen-')) renderExercises(h.slice(13)); else if (h.startsWith('theorie-')) renderModule(h.slice(8)); else if (h.startsWith('spel-')) renderGame(h.slice(5)); else if (practice) renderPractice(lessonById(+practice[1])); else if (chapter) renderPath('computer', +chapter[1]); else if (h.startsWith('pad-')) renderPath(h.slice(4)); else if (h === 'code') renderCodeLab(); else if (h.startsWith('code-deel-')) renderCodeLab({ shared: h.slice(10) }); else if (h === 'robotlab') renderCodeLab({ robot: true }); else if (h.startsWith('robot-deel-')) { const x = h.slice(11), i = x.indexOf('-'); renderCodeLab({ robot: true, worldKey: x.slice(0, i), shared: x.slice(i + 1) }); } else if (h.startsWith('uitdaging-')) renderCodeLab({ challenge: h.slice(10) }); else if (h === 'samen') renderSamen(); else if (h === 'groep' || h.startsWith('groep-')) renderGroups(h); else if (h.startsWith('code-')) renderCodeLesson(h.slice(5)); else if (m) renderLesson(m.id, m.work); else page.render();
+  headAccount(me, uiIcon('profiel'));
   if (!m && page.sub) view.insertAdjacentHTML('afterbegin', '<a class="back" href="#meer">' + t('← Meer') + '</a>');
   const tab = m || chapter || practice ? 'leren' : page.tab;
   document.querySelectorAll<HTMLElement>('.tabs a').forEach((a) => { if (a.dataset.tab === tab) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); });
@@ -589,7 +595,7 @@ function watchTitle(): void {
 document.documentElement.lang = lang;
 document.querySelectorAll<HTMLElement>('[data-t]').forEach((el) => { el.textContent = t(el.textContent ?? ''); });
 $('.tabs').setAttribute('aria-label', t('Hoofdmenu'));
-const me = $('#head-me'); me.innerHTML = uiIcon('profiel'); me.setAttribute('aria-label', t('Mijn bouwprofiel'));
+const me = $<HTMLAnchorElement>('#head-me');
 /* Vaste voettekst onder elke pagina: de versie en de weg naar het nieuws en de uitleg over Schakel. */
 $('#foot').innerHTML = '<a href="#nieuw">' + uiIcon('versie') + t('Schakel bèta ') + VERSION + '</a> · <a href="#nieuw">' + uiIcon('nieuw') + t('Wat is er nieuw') + '</a> · <a href="#over">' + uiIcon('over') + t('Over Schakel') + '</a>';
 document.querySelectorAll<HTMLElement>('.tabs a').forEach((a) => { a.insertAdjacentHTML('afterbegin', uiIcon(({ leren: 'bouwen', theorie: 'leren' } as Record<string, string>)[a.dataset.tab ?? ''] ?? a.dataset.tab ?? '')); });

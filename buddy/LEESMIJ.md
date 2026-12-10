@@ -66,11 +66,13 @@ Dezelfde server bewaart ook de Schakel-accounts (`src/accounts.ts`, tabellen in 
 Zodra er een adres in `src/buddy-config.json` staat, verschijnt in Meer → Mijn bouwprofiel het blok Schakel-account.
 Zonder account blijft alles werken zoals eerst.
 
-- Een ouder, begeleider of volwassen bouwer maakt een account met een gebruikersnaam en een wachtwoord en bevestigt
-  16 jaar of ouder te zijn. Er is geen e-mail. Bij het maken krijg je één keer een herstelcode: daarmee zet je een nieuw
-  wachtwoord als je het kwijt bent. Je krijgt dan meteen een nieuwe herstelcode.
-- Onder een account staan hooguit 20 bouwers, met alleen een bijnaam. Elke bouwer heeft een kindcode van acht tekens.
-  Daarmee logt een kind op een eigen toestel in. Een nieuwe kindcode maakt de oude ongeldig.
+- Iedereen kan een account maken met een gebruikersnaam en een wachtwoord. Je kiest 16 jaar of ouder, of jonger dan 16
+  met een vinkje dat een ouder of verzorger toestemming geeft (kolom `jong`). Er is geen e-mail. Bij het maken krijg je één
+  keer een herstelcode: daarmee zet je een nieuw wachtwoord als je het kwijt bent. Je krijgt dan meteen een nieuwe herstelcode.
+- Elk nieuw account krijgt een eigen bouwer (kolom `eigen`), zodat de voortgang van de eigenaar meteen meegaat.
+  Inloggen geeft die terug. Pagina's in de site: `#inloggen`, `#registreren`, `#wachtwoord-vergeten` en `#inlogcode`.
+- Onder een account kunnen hooguit 20 leden staan (gezin of groep), met alleen een naam. Elk lid heeft een inlogcode van
+  acht tekens (in de code: kindcode). Daarmee logt het lid op een eigen apparaat in. Een nieuwe code maakt de oude ongeldig.
 - De voortgang van een bouwer gaat als overzetcode (`SCHAKEL1.…`) naar de server, na elke wijziging, bij openen en zodra
   er weer internet is. De site voegt samen wat op de server en op het toestel staat: er gaat niets verloren. Een
   versienummer voorkomt dat twee toestellen elkaar overschrijven.
@@ -82,7 +84,7 @@ Zonder account blijft alles werken zoals eerst.
 
 | Route | Wie | Wat |
 | --- | --- | --- |
-| `POST /account/registreren` | iedereen | `{naam, wachtwoord, volwassen: true}` → token en herstelcode |
+| `POST /account/registreren` | iedereen | `{naam, wachtwoord, leeftijd: '16+' \| 'jonger', toestemming}` → token, herstelcode en eigen bouwer |
 | `POST /account/inloggen` | iedereen | `{naam, wachtwoord}` → token |
 | `POST /account/kindcode` | iedereen | `{code}` → token voor één bouwer |
 | `POST /account/herstellen` | iedereen | `{naam, herstelcode, wachtwoord}` → token en nieuwe herstelcode |

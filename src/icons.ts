@@ -58,6 +58,7 @@ const P: Record<string, string> = {
   stop: 'M6 6h12v12H6z',
   power: 'M12 3v9M6.3 7a8 8 0 1 0 11.4 0',
   clock: 'M12 12m-9 0a9 9 0 1 0 18 0a9 9 0 1 0-18 0M12 7v5l3 2',
+  lock: 'M6 11h12v10H6zM8.5 11V7.5a3.5 3.5 0 0 1 7 0V11M12 15v2',
   box: 'M3 8l9-4 9 4-9 4zM3 8v9l9 4 9-4V8M12 12v9',
   send: 'M4 12l16-8-6 16-3-7zM11 13l9-9',
   map: 'M3 6l6-2 6 2 6-2v14l-6 2-6-2-6 2zM9 4v14M15 6v14',

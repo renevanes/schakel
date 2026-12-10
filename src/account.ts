@@ -3,25 +3,24 @@ import { currentUser, configured, login as googleLogin, logout as googleLogout, 
 import { profiles, createLocal, selectLocal, localProfile, accountState } from './profiles';
 import { view, doneCount, nextLesson, exportCode, importCode } from './shared';
 import {
-  AccountError, accountsOn, addBuilder, changePassword, childLogin, deleteAccount, download, login, logout, me, newCode, recover,
-  register, removeBuilder, syncState, sync, useBuilder, type Builder,
+  AccountError, accountsOn, addBuilder, changePassword, deleteAccount, download, logout, me, newCode,
+  removeBuilder, syncState, sync, useBuilder, type Builder,
 } from './schakel-account';
+import { rememberReturn } from './auth';
 import { galleryAccount } from './galerij';
 
 /** Foutcodes van de server in gewone woorden. */
 function problem(e: unknown): string {
   const code = e instanceof AccountError ? e.code : 'offline';
   const words: Record<string, string> = {
-    naam: t('Kies een gebruikersnaam van 3 tot 30 tekens: letters, cijfers, punt of streepje.'),
     wachtwoord: t('Kies een wachtwoord van minstens 8 tekens.'),
-    bezet: t('Die gebruikersnaam is al in gebruik. Kies een andere.'),
-    onjuist: t('Dat klopt niet. Kijk de naam en het wachtwoord of de code nog eens na.'),
-    'te-snel': t('Even wachten: je hebt het te vaak achter elkaar geprobeerd. Probeer het over een minuut opnieuw.'),
-    toestemming: t('Alleen een volwassene kan een account maken.'),
-    bijnaam: t('Vul eerst een bijnaam in.'),
-    vol: t('Er kunnen hooguit 20 bouwers onder één account.'),
+    onjuist: t('Je huidige wachtwoord klopt niet.'),
+    'te-snel': t('Te veel pogingen achter elkaar. Wacht een minuut en probeer het opnieuw.'),
+    bijnaam: t('Vul eerst een naam in.'),
+    vol: t('Er kunnen hooguit 20 leden onder één account.'),
+    eigen: t('Je eigen plek kun je niet verwijderen. Verwijder dan het hele account.'),
   };
-  return words[code] ?? t('Dit is niet gelukt. Controleer je verbinding en probeer het opnieuw.');
+  return words[code] ?? t('Er ging iets mis. Controleer je internetverbinding en probeer het opnieuw.');
 }
 
 /** note: een melding die na het opnieuw tekenen bovenaan blijft staan, zoals een nieuwe kindcode. */
@@ -69,20 +68,10 @@ export function renderAccount(note = ''): void {
     el(d, 'summary', title);
     return d;
   };
-  const carryBox = (parent: HTMLElement) => {
-    const label = el(parent, 'label', ' ' + t('Neem de voortgang mee die nu op dit toestel staat'));
-    label.className = 'check';
-    const box = document.createElement('input');
-    box.type = 'checkbox';
-    box.checked = doneCount() > 0;
-    label.prepend(box);
-    return box;
-  };
-
   const user = currentUser();
   const acc = accountsOn ? accountState() : null;
-  el(box, 'h1', t('Mijn bouwprofiel'));
-  const dashboard = card(acc?.bouwer?.name || (user ? user.displayName || t('Google-account') : localProfile()?.name || t('Gast')));
+  el(box, 'h1', acc ? t('Mijn account') : t('Mijn bouwprofiel'));
+  const dashboard = card(acc ? t('Je voortgang') : user ? user.displayName || t('Google-account') : localProfile()?.name || t('Gast'));
   el(dashboard, 'p', doneCount() + t(' lessen klaar'));
   const lesson = el(dashboard, 'a', t('Ga naar je les') + ' · ' + nextLesson().title);
   lesson.href = '#les-' + nextLesson().id;
@@ -91,7 +80,8 @@ export function renderAccount(note = ''): void {
   status.setAttribute('role', 'status');
 
   if (accountsOn) schakelAccount();
-  if (acc) return;
+  /* Ingelogd: eerst wie je bent, dan je voortgang. */
+  if (acc) { box.querySelector('[data-who]')?.after(dashboard); return; }
 
   if (user) {
     const cloud = card(t('Mijn reservekopie'));
@@ -144,119 +134,107 @@ export function renderAccount(note = ''): void {
   /* ---------- Schakel-account ---------- */
   function schakelAccount(): void {
     if (!acc) return loggedOut();
-    if (acc.rol === 'bouwer') return child();
-    parent();
+    if (acc.rol === 'bouwer') return member();
+    owner();
   }
 
   function syncLine(parent: HTMLElement): void {
     const line = el(parent, 'p');
-    line.className = 'muted';
+    line.className = 'muted sync-line';
     const show = () => {
       line.textContent = syncState.error
         ? (syncState.error === 'offline' ? t('Nog niet bijgewerkt: er is geen internet. Dat gebeurt vanzelf zodra er weer verbinding is.') : t('Bijwerken lukte niet. Probeer het later opnieuw.'))
-        : syncState.last ? t('Je voortgang is bijgewerkt om') + ' ' + new Date(syncState.last).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }) + '.' : t('Je voortgang wordt bijgewerkt na elke les, ook op je andere toestellen.');
+        : syncState.last ? t('Je voortgang is bijgewerkt om') + ' ' + new Date(syncState.last).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }) + '.' : t('Je voortgang wordt na elke wijziging bijgewerkt, ook op je andere apparaten.');
     };
     show();
-    action(parent, t('Werk mijn voortgang nu bij'), async () => { if (await sync()) renderAccount(); else show(); });
+    const row = el(parent, 'div');
+    row.className = 'row';
+    action(row, t('Nu bijwerken'), async () => { if (await sync()) renderAccount(); else show(); });
+    action(row, t('Uitloggen'), async () => { await logout(); renderAccount(t('Je bent uitgelogd.')); });
+  }
+
+  /** Bovenaan: wie er is ingelogd. */
+  function who(title: string, sub: string): HTMLElement {
+    const c = el(box, 'section');
+    c.className = 'card stack';
+    c.dataset.who = '';
+    const head = el(c, 'div');
+    head.className = 'who';
+    const avatar = el(head, 'span', (title || '?').slice(0, 1).toUpperCase());
+    avatar.className = 'avatar big';
+    avatar.setAttribute('aria-hidden', 'true');
+    const text = el(head, 'div');
+    el(text, 'h2', title);
+    el(text, 'p', sub).className = 'muted';
+    return c;
   }
 
   function loggedOut(): void {
     const c = card(t('Schakel-account'));
-    el(c, 'p', t('Je hebt geen account nodig. Met een account gaat je voortgang mee naar je andere toestellen. Een ouder of begeleider maakt het account en zet de kinderen eronder, met alleen een bijnaam.'));
-    const kid = fold(c, t('Ik heb een kindcode'), true);
-    el(kid, 'p', t('Je ouder of begeleider geeft je een kindcode van acht tekens.'));
-    const code = field(kid, t('Kindcode'), 'text', 'one-time-code', 12);
-    code.placeholder = 'ABCD-EFGH';
-    const carry = carryBox(kid);
-    action(kid, t('Inloggen met mijn kindcode'), async () => {
-      await childLogin(code.value, carry.checked);
-      renderAccount();
-    }, true);
-
-    const inl = fold(c, t('Inloggen als ouder of begeleider'));
-    const n1 = field(inl, t('Gebruikersnaam'), 'text', 'username', 30);
-    const p1 = field(inl, t('Wachtwoord'), 'password', 'current-password');
-    action(inl, t('Inloggen'), async () => { await login(n1.value, p1.value); renderAccount(); }, true);
-
-    const reg = fold(c, t('Account maken'));
-    el(reg, 'p', t('Voor ouders, begeleiders en volwassen bouwers. Schakel vraagt geen e-mail en geen echte naam. Kies een gebruikersnaam die niet je eigen naam is.'));
-    const n2 = field(reg, t('Gebruikersnaam'), 'text', 'username', 30);
-    const p2 = field(reg, t('Wachtwoord (minstens 8 tekens)'), 'password', 'new-password');
-    const adult = carryBox(reg);
-    adult.checked = false;
-    adult.parentElement!.lastChild!.textContent = ' ' + t('Ik ben 16 jaar of ouder. Voor kinderen onder de 16 maak ik het account als ouder of begeleider.');
-    action(reg, t('Maak mijn account'), async () => {
-      if (!adult.checked) { status.textContent = t('Alleen een volwassene kan een account maken.'); return; }
-      showRecovery(await register(n2.value, p2.value), true);
-    }, true);
-
-    const lost = fold(c, t('Wachtwoord kwijt'));
-    el(lost, 'p', t('Gebruik de herstelcode die je kreeg toen je het account maakte. Je krijgt dan meteen een nieuwe herstelcode.'));
-    const n3 = field(lost, t('Gebruikersnaam'), 'text', 'username', 30);
-    const r3 = field(lost, t('Herstelcode'), 'text', 'off', 24);
-    r3.placeholder = 'ABCD-EFGH-JKLM-NPQR';
-    const p3 = field(lost, t('Nieuw wachtwoord'), 'password', 'new-password');
-    action(lost, t('Zet mijn nieuwe wachtwoord'), async () => showRecovery(await recover(n3.value, r3.value, p3.value), false), true);
+    el(c, 'p', t('Met een account heb je je voortgang op al je apparaten. Je hebt het niet nodig: zonder account blijft alles op dit toestel.'));
+    const row = el(c, 'div');
+    row.className = 'row';
+    const a = el(row, 'a', t('Inloggen'));
+    a.className = 'btn primary';
+    a.href = '#inloggen';
+    const b = el(row, 'a', t('Account maken'));
+    b.className = 'btn';
+    b.href = '#registreren';
+    for (const link of [a, b]) link.onclick = () => rememberReturn();
   }
 
-  /** Na registreren of herstellen: de herstelcode één keer laten zien. Schakel kan hem daarna niet meer tonen. */
-  function showRecovery(code: string, fresh: boolean): void {
-    box.replaceChildren();
-    el(box, 'h1', fresh ? t('Je account is klaar') : t('Je nieuwe wachtwoord werkt'));
-    const c = card(t('Bewaar je herstelcode'));
-    el(c, 'p', t('Ben je je wachtwoord kwijt, dan zet je met deze code een nieuw wachtwoord. Schakel kan hem later niet meer laten zien. Schrijf hem op of bewaar hem in je wachtwoordbeheer.'));
-    const pre = el(c, 'p', code);
-    pre.className = 'code-big';
-    action(c, t('Kopieer de herstelcode'), async () => { await navigator.clipboard.writeText(code); status.textContent = t('Gekopieerd.'); });
-    action(c, t('Klaar, ik heb hem bewaard'), () => renderAccount(), true);
-    box.append(status);
-  }
-
-  function child(): void {
-    const c = card(t('Ingelogd met een kindcode'));
-    el(c, 'p', t('Je bouwt als') + ' ' + (acc!.bouwer?.name ?? '') + '. ' + t('Je ouder of begeleider beheert dit account.'));
+  function member(): void {
+    const c = who(acc!.bouwer?.name ?? '', t('Ingelogd met een inlogcode. De eigenaar van het account beheert deze plek.'));
     syncLine(c);
-    action(c, t('Uitloggen'), async () => { await logout(); renderAccount(); });
     galleryAccount(box, false);
   }
 
-  function parent(): void {
-    const c = card(t('Account') + ' ' + (acc!.naam ?? ''));
-    const list = el(c, 'div');
-    list.className = 'stack';
-    el(list, 'p', t('Even laden…'));
-    const active = acc!.bouwer;
-    if (active) syncLine(c);
+  function owner(): void {
+    const c = who(acc!.bouwer?.name ?? acc!.naam ?? '', t('Gebruikersnaam') + ': ' + (acc!.naam ?? ''));
+    if (acc!.bouwer) syncLine(c);
+    else {
+      el(c, 'p', t('Kies hieronder voor wie de voortgang op dit apparaat telt.')).className = 'muted';
+      action(c, t('Uitloggen'), async () => { await logout(); renderAccount(t('Je bent uitgelogd.')); });
+    }
 
-    void me().then(({ bouwers }) => {
+    /* Leden: anderen die onder dit account bouwen, zoals een gezin of een groep. */
+    const team = card(t('Gezin of groep'));
+    el(team, 'p', t('Bouw je samen met anderen? Geef ieder een eigen plek met een eigen inlogcode. Zij loggen daarmee in op hun eigen apparaat, en jij houdt overzicht.')).className = 'muted';
+    const list = el(team, 'div');
+    list.className = 'stack';
+    el(list, 'p', t('Even laden…')).className = 'muted';
+    void me().then(({ bouwers, eigen }) => {
       if (!list.isConnected) return;
       list.replaceChildren();
-      el(list, 'h3', t('Bouwers'));
-      if (!bouwers.length) el(list, 'p', t('Zet hieronder iedereen die gaat bouwen, ook jezelf als je zelf meedoet. Een bijnaam is genoeg.'));
-      for (const b of bouwers) builderRow(list, b, active?.id === b.id);
+      const others = bouwers.filter((b) => b.id !== eigen);
+      if (!others.length) el(list, 'p', t('Nog geen leden.')).className = 'muted';
+      /* Een oud account zonder eigen plek kiest zelf voor wie dit apparaat telt. */
+      for (const b of eigen ? others : bouwers) memberRow(list, b, acc!.bouwer?.id === b.id, !eigen);
+      if (eigen && acc!.bouwer && acc!.bouwer.id !== eigen) {
+        const mine = bouwers.find((b) => b.id === eigen);
+        if (mine) action(list, t('Terug naar mijn eigen voortgang'), async () => { await useBuilder({ id: mine.id, name: mine.bijnaam }); renderAccount(); });
+      }
     }).catch((e) => { if (list.isConnected) list.replaceChildren(Object.assign(document.createElement('p'), { textContent: problem(e) })); if (!accountState()) renderAccount(); });
-
-    const add = fold(c, t('Bouwer toevoegen'));
-    const nick = field(add, t('Bijnaam'), 'text', 'off', 30);
-    nick.autocapitalize = 'words';
-    action(add, t('Voeg deze bouwer toe'), async () => {
-      if (!nick.value.trim()) { nick.focus(); status.textContent = t('Vul eerst een bijnaam in.'); return; }
-      const b = await addBuilder(nick.value);
-      renderAccount(t('Kindcode voor') + ' ' + b.bijnaam + ': ' + b.code + '. ' + t('Hiermee logt deze bouwer in op een eigen toestel.'));
+    const add = form(team, t('Lid toevoegen'), [[t('Naam'), 'text', 'off', 'nick']], t('Toevoegen'), async (v) => {
+      if (!v.nick.trim()) throw new AccountError('bijnaam', 400);
+      const b = await addBuilder(v.nick);
+      renderAccount(t('Inlogcode voor') + ' ' + b.bijnaam + ': ' + b.code + '. ' + t('Hiermee logt dit lid in op een eigen apparaat, via Inloggen met een inlogcode.'));
     });
+    add.querySelector('input')!.autocapitalize = 'words';
 
-    const pw = fold(c, t('Wachtwoord wijzigen'));
-    const old = field(pw, t('Huidig wachtwoord'), 'password', 'current-password');
-    const fresh = field(pw, t('Nieuw wachtwoord'), 'password', 'new-password');
-    action(pw, t('Wijzig mijn wachtwoord'), async () => {
-      await changePassword(old.value, fresh.value);
-      old.value = fresh.value = '';
+    const sec = card(t('Beveiliging'));
+    form(sec, t('Wachtwoord wijzigen'), [[t('Huidig wachtwoord'), 'password', 'current-password', 'old'], [t('Nieuw wachtwoord'), 'password', 'new-password', 'fresh']], t('Wachtwoord wijzigen'), async (v, f) => {
+      if (v.fresh.length < 8) throw new AccountError('wachtwoord', 400);
+      await changePassword(v.old, v.fresh);
+      f.reset();
       status.textContent = t('Je wachtwoord is gewijzigd.');
     });
 
-    const data = fold(c, t('Je gegevens'));
-    el(data, 'p', t('Schakel bewaart de gebruikersnaam, de bijnamen en de voortgang per bouwer. Geen e-mail, geen echte namen. Een account dat twee jaar niet gebruikt is, gaat vanzelf weg.'));
-    action(data, t('Download mijn gegevens'), async () => {
+    const data = card(t('Privacy en gegevens'));
+    el(data, 'p', t('Schakel bewaart je gebruikersnaam, de namen van de leden en de voortgang. Geen e-mailadres. Een account dat twee jaar niet gebruikt is, wordt vanzelf verwijderd.')).className = 'muted';
+    const row = el(data, 'div');
+    row.className = 'row';
+    action(row, t('Download mijn gegevens'), async () => {
       const blob = new Blob([JSON.stringify(await download(), null, 2)], { type: 'application/json' });
       const a = el(data, 'a');
       a.href = URL.createObjectURL(blob);
@@ -264,35 +242,52 @@ export function renderAccount(note = ''): void {
       a.click();
       a.remove();
     });
-    action(data, t('Account verwijderen'), () => {
+    action(row, t('Account verwijderen'), () => {
+      data.querySelector('.danger-zone')?.remove();
       const sure = el(data, 'div');
-      sure.className = 'stack';
-      el(sure, 'p', t('Weet je het zeker? Het account, alle bouwers en hun voortgang op de server gaan weg. Wat op dit toestel staat, blijft bij Gast.'));
-      action(sure, t('Ja, verwijder alles'), async () => { await deleteAccount(); renderAccount(t('Je account is verwijderd.')); });
+      sure.className = 'stack danger-zone';
+      el(sure, 'p', t('Weet je het zeker? Je account, alle leden en hun voortgang op de server worden verwijderd. Wat op dit apparaat staat, blijft hier.'));
+      action(sure, t('Ja, verwijder mijn account'), async () => { await deleteAccount(); renderAccount(t('Je account is verwijderd.')); });
     });
-    action(c, t('Uitloggen'), async () => { await logout(); renderAccount(); });
     galleryAccount(box, true);
   }
 
-  function builderRow(list: HTMLElement, b: Builder, here: boolean): void {
+  /** Een klein formulier in een uitklapblok, met Enter om te versturen. */
+  function form(parent: HTMLElement, title: string, fields: [string, string, string, string][], button: string, fn: (v: Record<string, string>, f: HTMLFormElement) => Promise<void>): HTMLFormElement {
+    const d = fold(parent, title);
+    const f = el(d, 'form');
+    f.className = 'stack';
+    for (const [label, type, auto, name] of fields) field(f, label, type, auto).name = name;
+    const go = el(f, 'button', button);
+    go.className = 'btn';
+    go.type = 'submit';
+    f.onsubmit = async (e) => {
+      e.preventDefault();
+      go.disabled = true;
+      status.textContent = '';
+      const v = Object.fromEntries(fields.map(([, , , n]) => [n, (f.elements.namedItem(n) as HTMLInputElement).value]));
+      try { await fn(v, f); } catch (err) { status.textContent = problem(err); } finally { go.disabled = false; }
+    };
+    return f;
+  }
+
+  function memberRow(list: HTMLElement, b: Builder, here: boolean, choose: boolean): void {
     const row = el(list, 'div');
-    row.className = 'card stack';
-    el(row, 'b', b.bijnaam + (here ? ' · ' + t('bouwt nu op dit toestel') : ''));
+    row.className = 'member';
+    const name = el(row, 'b', b.bijnaam);
+    if (here) { const tag = el(name, 'span', t('op dit apparaat')); tag.className = 'pill ok'; }
     const actions = el(row, 'div');
     actions.className = 'row';
-    if (!here) {
-      const carry = carryBox(row);
-      row.insertBefore(carry.parentElement!, actions);
-      action(actions, t('Bouw hier als') + ' ' + b.bijnaam, async () => { await useBuilder({ id: b.id, name: b.bijnaam }, carry.checked); renderAccount(); }, true);
-    } else action(actions, t('Stop met bouwen op dit toestel'), async () => { await sync().catch(() => false); await useBuilder(undefined); renderAccount(); });
-    action(actions, t('Nieuwe kindcode'), async () => {
+    if (!here) action(actions, (choose ? t('Bouw hier als') : t('Bekijk als')) + ' ' + b.bijnaam, async () => { await useBuilder({ id: b.id, name: b.bijnaam }); renderAccount(); });
+    action(actions, t('Nieuwe inlogcode'), async () => {
       const { code } = await newCode(b.id);
-      status.textContent = t('Nieuwe kindcode voor') + ' ' + b.bijnaam + ': ' + code + '. ' + t('De oude code werkt niet meer.');
+      status.textContent = t('Nieuwe inlogcode voor') + ' ' + b.bijnaam + ': ' + code + '. ' + t('De oude code werkt niet meer.');
     });
-    action(actions, t('Verwijder bouwer'), () => {
+    action(actions, t('Verwijder lid'), () => {
+      row.querySelector('.danger-zone')?.remove();
       const sure = el(row, 'div');
-      sure.className = 'stack';
-      el(sure, 'p', t('Weet je het zeker? De voortgang van deze bouwer op de server gaat weg.'));
+      sure.className = 'stack danger-zone';
+      el(sure, 'p', t('Weet je het zeker? De voortgang van dit lid op de server wordt verwijderd.'));
       action(sure, t('Ja, verwijder') + ' ' + b.bijnaam, async () => { await removeBuilder(b.id); if (here) await useBuilder(undefined); renderAccount(); });
     });
   }
