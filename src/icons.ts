@@ -60,6 +60,7 @@ const P: Record<string, string> = {
   clock: 'M12 12m-9 0a9 9 0 1 0 18 0a9 9 0 1 0-18 0M12 7v5l3 2',
   box: 'M3 8l9-4 9 4-9 4zM3 8v9l9 4 9-4V8M12 12v9',
   send: 'M4 12l16-8-6 16-3-7zM11 13l9-9',
+  chip: 'M7 7h10v10H7zM9 3v4M12 3v4M15 3v4M9 17v4M12 17v4M15 17v4M3 9h4M3 12h4M3 15h4M17 9h4M17 12h4M17 15h4',
 };
 
 /** Een icoon als stukje SVG. Het kleurt mee met de tekst. */
