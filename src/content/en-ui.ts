@@ -2149,4 +2149,8 @@ export const ui: Record<string, string> = {
   "Het vlaggetje beslist.": "The flag decides.",
   "Bewaar zet het werkgetal terug.": "Store puts the working number back.",
   "spring": "jump",
+  "De tikker geeft de maat.": "The ticker gives the beat.",
+  "Zeven keer 6 erbij.": "Adding 6 seven times.",
+  "Acht opdrachten, eindeloos veel programma’s.": "Eight instructions, endless programs.",
+  "software": "software",
 };

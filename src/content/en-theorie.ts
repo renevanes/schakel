@@ -473,6 +473,19 @@ export const theoryEn: Record<string, TheoryText> = {
       ['Which instruction is 0?', ['Stop', 'Load', 'Show'], 'Number 0 is Stop. So an empty place is also Stop.'],
     ],
   },
+  'keer-zonder-keer': {
+    title: 'Times without times', sub: 'Your program',
+    cards: [
+      ['A clock', 'The ticker gives the beat. At every tick the computer takes one step: fetch or do. That way it runs through your program by itself.'],
+      ['Times with a loop', 'Your computer cannot multiply. But 6 × 7 is adding 6 seven times. A loop does that, and a counter at a place in the memory counts down.'],
+      ['Software', 'With eight simple instructions you can make much more than those eight. That is software: clever orders of simple instructions.'],
+    ],
+    quiz: [
+      ['How does your computer calculate 6 × 7?', ['Adding 6 seven times', 'With a multiply block', 'It cannot'], 'With a loop: 6 more each time and a counter that counts down.'],
+      ['How many ticks does one instruction take?', ['2', '1', '7'], 'One to fetch, one to do.'],
+      ['Why does the program keep the answer so far at a place?', ['There is only one working number, and the counter needs it too', 'To save power', 'It does not need to'], 'The working number is also used to count the counter down. That is why the answer goes to place 13 for a while.'],
+    ],
+  },
   'een-opdracht-onthouden': {
     title: 'Remembering an instruction', sub: 'Four buttons, two bits',
     cards: [

@@ -139,6 +139,10 @@ export const niveausEn: LevelTexts = {
     bouwer: { learn: 'With Store, Jump, Jump if over and Stop your computer can remember, repeat and decide.', snap: 'A second 74HC245 puts the working number on the bus at Store. At Jump the program counter loads the place from the instruction. A flag remembers Over from the last Plus or Minus, and only then does Jump if over jump. Stop holds back the tick of the Phase box.' },
     maker: { learn: 'STA through a second tri-state buffer, JMP/JC as a synchronous PC load, a carry flag and HLT through clock gating.', snap: 'WE = /Write AND /Y4, OE of the 245 = /Y4. /LOAD_PC = /Y6 AND NAND(NOT /Y7, C). The carry flag (a 161 as a 1-bit register) only loads at /Y2 AND /Y3. HLT: CLK_phase = tick AND /Y0, so the machine freezes in the execute phase of opcode 0.' },
   },
+  'jouw-programma': {
+    bouwer: { learn: 'With a clock your computer runs by itself. With a loop you make times out of plus and a counter.', snap: 'An NE555 gives the ticks, the Auto lead chooses between ticker and button. The program adds 6 seven times, stores the answer so far at place 13 and counts a counter at place 12 down until Jump if over no longer jumps.' },
+    maker: { learn: 'An astable 555 as the system clock and multiplication in software with a loop.', snap: 'The program uses memory variables for the product and the loop counter, because there is only one register. The loop runs n + 1 times because JC after SUB jumps as long as there is no borrow (counter ≥ 1 before the subtraction). About 14 clocks per iteration: CPI 2, seven instructions.' },
+  },
 
 
 

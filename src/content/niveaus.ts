@@ -145,6 +145,10 @@ export const niveausNl: LevelTexts = {
     bouwer: { learn: 'Met Bewaar, Spring, Spring als over en Stop kan je computer onthouden, herhalen en beslissen.', snap: 'Een tweede 74HC245 zet bij Bewaar het werkgetal op de bus. Bij Spring laadt de programmateller de plek uit de opdracht. Een vlaggetje onthoudt Over van de laatste Plus of Min, en alleen dan springt Spring als over. Stop houdt de tik van het vakje Fase tegen.' },
     maker: { learn: 'STA via een tweede tri-state buffer, JMP/JC als synchrone PC-load, een carry-vlag en HLT via clock gating.', snap: 'WE = /Schrijf AND /Y4, OE van de 245 = /Y4. /LOAD_PC = /Y6 AND NAND(NOT /Y7, C). De carry-vlag (een 161 als 1-bit register) laadt alleen bij /Y2 AND /Y3. HLT: CLK_fase = tik AND /Y0, zodat de machine in de execute-fase van opcode 0 bevriest.' },
   },
+  'jouw-programma': {
+    bouwer: { learn: 'Met een klok loopt je computer vanzelf. Met een lus maak je keer uit plus en een teller.', snap: 'Een NE555 geeft de tikken, het draadje Vanzelf kiest tussen tikker en knop. Het programma telt zeven keer 6 op, bewaart het tussenantwoord op plek 13 en telt een teller op plek 12 af tot Spring als over niet meer springt.' },
+    maker: { learn: 'Een astabiele 555 als systeemklok en een vermenigvuldiging in software met een lus.', snap: 'Het programma gebruikt geheugenvariabelen voor product en lusteller, omdat er maar één register is. De lus draait n + 1 keer omdat JC na SUB springt zolang er geen borrow is (teller ≥ 1 vóór de aftrekking). Ongeveer 14 klokken per iteratie: CPI 2, zeven instructies.' },
+  },
 
 
 

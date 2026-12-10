@@ -527,6 +527,19 @@ export const theory: TheoryPart[] = [
           { q: 'Welke opdracht is 0?', opts: ['Stop', 'Laad', 'Toon'], a: 0, why: 'Nummer 0 is Stop. Een lege plek is dus ook Stop.' },
         ],
       },
+      {
+        slug: 'keer-zonder-keer', title: 'Keer zonder keer', sub: 'Jouw programma', icon: 'cpu', lesson: 'jouw-programma',
+        cards: [
+          { h: 'Een klok', p: 'De tikker geeft de maat. Bij elke tik zet de computer één stap: halen of doen. Zo loopt hij vanzelf door je programma.' },
+          { h: 'Keer met een lus', p: 'Je computer kan niet keer rekenen. Maar 6 × 7 is zeven keer 6 erbij. Een lus doet dat, en een teller op een plek in het geheugen telt af.' },
+          { h: 'Software', p: 'Met acht simpele opdrachten kun je veel meer maken dan die acht. Dat is software: slimme volgordes van simpele opdrachten.' },
+        ],
+        quiz: [
+          { q: 'Hoe rekent jouw computer 6 × 7?', opts: ['Zeven keer 6 erbij', 'Met een keer-blokje', 'Dat kan hij niet'], a: 0, why: 'Met een lus: steeds 6 erbij en een teller die aftelt.' },
+          { q: 'Hoeveel tikken kost één opdracht?', opts: ['2', '1', '7'], a: 0, why: 'Eén om te halen, één om te doen.' },
+          { q: 'Waarom bewaart het programma het tussenantwoord op een plek?', opts: ['Er is maar één werkgetal, en dat heeft de teller ook nodig', 'Om stroom te sparen', 'Dat hoeft niet'], a: 0, why: 'Het werkgetal wordt ook gebruikt om de teller af te tellen. Daarom gaat het antwoord even naar plek 13.' },
+        ],
+      },
     ],
   },
 ];
