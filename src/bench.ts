@@ -23,7 +23,8 @@ const chips: Record<string, string> = {
   '74HC245': 'c245',
   AS6C1008: 'sram',
 };
-export function benchList(lesson: Lesson): string {
+/** compact: kleine kaartjes naast elkaar (voor het voorblad van een les), anders een lijst met uitleg per onderdeel. */
+export function benchList(lesson: Lesson, compact = false): string {
   const rows = new Map<
     string,
     { id: string; label: string; qty: number; uses: Map<number, string>; image: string }
@@ -68,6 +69,7 @@ export function benchList(lesson: Lesson): string {
   const had = Math.max(0, ...lesson.steps.filter((s) => s.kept).flatMap((s) => s.add.flatMap((p) => terminals(p).map((h) => h.board))));
   for (let b = had; b < (lesson.boards ?? 1); b++) count('bb', C.parts.bb.name, 0, C.parts.bb.what);
   lesson.steps.forEach((s, i) => { if (!s.kept) s.add.forEach((p) => add(p, i + 1, s.why)); });
+  if (compact) return '<ul class="bench-chips">' + [...rows.values()].map((row) => '<li title="' + C.parts[row.id].what.replace(/"/g, '&quot;') + '">' + row.image + '<span>' + row.qty + ' × ' + row.label + '</span></li>').join('') + '</ul>';
   return (
     '<ul class="bench-list">' +
     [...rows.values()]

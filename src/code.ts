@@ -18,7 +18,7 @@ import { icon } from './icons';
 import { lang, t } from './i18n';
 import { levelName, levelOf } from './levels';
 import { earn } from './rewards';
-import { kindTag, lessonStrip, markStrip, type StripStop } from './lesson-kind';
+import { lessonTop, phaseBar, type PhaseGroup } from './lesson-kind';
 import { pace, setPace } from './lesson-theory';
 import { readAloud } from './visuals';
 import { $, save, store, view } from './shared';
@@ -378,29 +378,29 @@ export function renderCodeLesson(slug: string): void {
   const program = saved(L.slug); store.code![L.slug] = program;
   const done = ticked.get(L.slug) ?? new Set<number>(); ticked.set(L.slug, done);
   const names: Record<CodePhase, string> = { doel: t('Lesdoel'), uitleg: t('Uitleg en opdracht'), probeer: t('Programmeren'), test: t('Nakijken'), extra: t('Verder') };
-  const stops: StripStop[] = CODE_PHASES.map((k) => ({ kind: k, label: '', name: names[k] }));
+  /* De fasenbalk: het voorblad (doel) staat er niet in, elke andere fase is één stapje. */
+  const groups: PhaseGroup[] = CODE_PHASES.slice(1).map((k, n) => ({ kind: k === 'extra' ? 'klaar' : k, label: k === 'uitleg' ? t('Uitleg') : k === 'extra' ? t('Klaar') : k === 'probeer' ? t('Blokken') : names[k], target: n + 1, units: 1, start: n }));
   let ph = 0, solved = !!store.done[L.slug];
   const stepList = (ticks: boolean, why: boolean) => '<ol class="code-steps">' + L.steps.map((st, n) => '<li' + (ticks && done.has(n) ? ' class="is-done"' : '') + '>' +
     (ticks ? '<button type="button" class="step-tick" data-tick="' + n + '" aria-pressed="' + done.has(n) + '" aria-label="' + t('Stap ') + (n + 1) + t(' gedaan') + '">' + icon('check') + '</button>' : '') +
     '<span>' + w(st.text) + (why ? '<small>' + w(st.why) + '</small>' : '') + '</span></li>').join('') + '</ol>';
-  const paceCard = () => '<div class="card stack pace"><h2>' + t('Hoe wil je beginnen?') + '</h2><div class="work-modes" role="group" aria-label="' + t('Hoe wil je beginnen?') + '">' +
-    '<button type="button" class="btn" data-pace="rustig" aria-pressed="' + (pace() === 'rustig') + '">' + icon('book') + t('Rustig, met alle uitleg') + '</button>' +
-    '<button type="button" class="btn" data-pace="snel" aria-pressed="' + (pace() === 'snel') + '">' + icon('next') + t('Snel naar de blokken') + '</button></div>' +
-    '<p class="note">' + (pace() === 'snel' ? t('Je slaat de uitleg over. De opdracht staat ingeklapt boven je blokken. Tik in de strook bovenaan op Uitleg om hem toch te lezen.') : t('Je leest eerst wat je gaat maken en waarom. Daarna zet je de blokken neer.')) + '</p></div>';
+  const paceCard = () => '<div class="pace-toggle" role="group" aria-label="' + t('Hoe wil je beginnen?') + '">' +
+    '<button type="button" data-pace="rustig" aria-pressed="' + (pace() === 'rustig') + '">' + icon('book') + t('Met alle uitleg') + '</button>' +
+    '<button type="button" data-pace="snel" aria-pressed="' + (pace() === 'snel') + '">' + icon('next') + t('Meteen naar de blokken') + '</button></div>';
+  document.body.classList.add('lesmodus');
   view.innerHTML =
-    '<div class="lesbar"><a class="back" href="' + home + '">' + t('← Alle lessen') + '</a>' + ('speechSynthesis' in window ? '<button class="speak" type="button" data-speak aria-pressed="false">' + icon('speak') + t('Lees voor') + '</button>' : '') + '</div>' +
-    lessonStrip(stops, 0, t('In deze les')) +
+    lessonTop(home, w(L.title), '') +
     '<section id="card" class="stack code-lesson">' +
-    '<div class="stack code-phase" data-phase="doel">' + kindTag('doel', names.doel) + '<div class="row pills"><span class="pill">' + t('Les ') + (i + 1) + t(' van ') + list.length + '</span>' + (solved ? '<span class="pill ok">' + t('Klaar') + '</span>' : '') + '<a class="pill level-pill" href="#niveau">' + levelName(level) + '</a></div>' +
+    '<div class="stack code-phase" data-phase="doel"><div class="row pills"><span class="pill">' + t('Les ') + (i + 1) + t(' van ') + list.length + '</span>' + (solved ? '<span class="pill ok">' + t('Klaar') + '</span>' : '') + '<a class="pill level-pill" href="#niveau">' + levelName(level) + '</a></div>' +
       '<h1>' + w(L.title) + '</h1><p class="lead">' + w(L.goal) + '</p>' + (lv ? '<p class="learn-line"><b>' + t('Dit leer je: ') + '</b>' + w(lv.learn) + '</p>' : '') +
       '<div class="code-hero">' + (L.world ? arenaSvg(L.world) : isEsp32(L.kit) ? esp32Svg() : isPico(L.kit) ? picoSvg() : boardSvg()) + '</div>' +
       (L.world ? '<p class="note">' + w(ROBOT_NOTE) + '</p>' : L.kit ? '<p class="note">' + w(isEsp32(L.kit) ? ESP32_NOTE : isPico(L.kit) ? PICO_NOTE : SENSOR_NOTE) + '</p>' : '') + '<div class="pace-slot">' + paceCard() + '</div></div>' +
-    '<div class="stack code-phase" data-phase="uitleg" hidden>' + kindTag('uitleg', names.uitleg) + '<h2>' + t('Wat je maakt') + '</h2><p>' + w(L.what) + '</p>' + (lv ? '' : '<p><b>' + t('Dit leer je: ') + '</b>' + w(L.learn) + '</p>') +
+    '<div class="stack code-phase" data-phase="uitleg" hidden><h2>' + t('Wat je maakt') + '</h2><p>' + w(L.what) + '</p>' + (lv ? '' : '<p><b>' + t('Dit leer je: ') + '</b>' + w(L.learn) + '</p>') +
       '<div class="card stack"><h2>' + icon('wrench') + t('De opdracht') + '</h2>' + stepList(false, true) + '</div></div>' +
-    '<div class="stack code-phase" data-phase="probeer" hidden>' + kindTag('probeer', names.probeer) +
-      '<details class="card fold opdracht"' + (pace() === 'snel' ? ' open' : '') + '><summary>' + t('Opdracht') + ' <span class="step-count"></span></summary>' + stepList(true, false) + '</details><div id="bench"></div></div>' +
-    '<div class="stack code-phase" data-phase="test" hidden>' + kindTag('test', names.test) + '<h2>' + t('Doet je programma wat de opdracht vraagt?') + '</h2><div id="code-result" aria-live="polite"></div></div>' +
-    '<div class="stack code-phase" data-phase="extra" hidden>' + kindTag('extra', names.extra) + '<div id="code-more"></div></div>' +
+    '<div class="stack code-phase" data-phase="probeer" hidden>' +
+      '<details class="card fold opdracht" open><summary>' + t('Opdracht') + ' <span class="step-count"></span></summary>' + stepList(true, false) + '</details><div id="bench"></div></div>' +
+    '<div class="stack code-phase" data-phase="test" hidden><h2>' + t('Doet je programma wat de opdracht vraagt?') + '</h2><div id="code-result" aria-live="polite"></div></div>' +
+    '<div class="stack code-phase" data-phase="extra" hidden><div id="code-more"></div></div>' +
     '<div class="row code-nav"></div></section>';
   const bench = mountBench($('#bench'), { program, inputs: L.inputs, onChange: () => save(), world: L.world, kit: L.kit, focus: SLOTS.filter((s) => s === 'start' || L.solution[s].length > 0) });
   current = bench;
@@ -425,10 +425,10 @@ export function renderCodeLesson(slug: string): void {
     if (k === 'test') check();
     if (k === 'extra') more.innerHTML = verderHtml(L, lv, solved);
     if (k !== 'probeer') bench.stop();
-    markStrip(view, ph);
+    $('#phase-slot').innerHTML = phaseBar(groups, ph - 1, t('In deze les'));
     const back = ph > 0 ? '<button class="btn" type="button" data-go="-1">' + t('Terug') + '</button>' : '';
     const primary =
-      k === 'doel' ? t('Begin') :
+      k === 'doel' ? t('Start de les') :
       k === 'uitleg' ? t('Naar de blokken') :
       k === 'probeer' ? t('Klaar? Kijk na') :
       k === 'test' ? (solved ? t('Verder') : t('Kijk opnieuw')) :

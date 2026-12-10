@@ -252,23 +252,32 @@ export function renderPath(key: string, selected?: number): void {
     return;
   }
   const items = pathItems(C, p), next = pr.next ?? items[0], counts = STATUS_ORDER.map((s) => [s, items.filter((l) => lessonStatus(store, l.slug) === s).length] as const);
+  /* De hoofdstukken als tabbladen: je ziet één hoofdstuk tegelijk, zodat het pad op één scherm past. */
+  type Tab = { id: string; icon: string; title: string; sub: string; done: number; total: number; rows: string; soon?: boolean };
+  const tabs: Tab[] = p.code ? [...new Map(items.map((i) => [i.chapter.key, i.chapter])).values()].map((ch) => {
+    const ls = items.filter((i) => i.chapter.key === ch.key);
+    return { id: ch.key, icon: ch.icon, title: ch.title, sub: ch.sub, done: ls.filter((l) => store.done[l.slug]).length, total: ls.length,
+      rows: ls.map((l) => '<li><a href="' + l.href + '" class="' + (store.done[l.slug] ? 'done' : '') + (l === next ? ' is-next' : '') + '"><span class="n">' + (store.done[l.slug] ? '✓' : items.indexOf(l) + 1) + '</span><span><b>' + l.title + '</b><small>' + l.goal + '</small>' + statusChip(l.slug) + '</span></a></li>').join('') };
+  }) : p.chapters.map((id) => C.chapters.find((c) => c.id === id)!).map((ch) => {
+    const ls = chapterLessons(ch.id);
+    return { id: String(ch.id), icon: ch.icon, title: ch.title, sub: ch.sub, done: ls.filter((l) => store.done[l.slug]).length, total: ls.length, soon: !ls.length,
+      rows: ls.map((l) => '<li><a href="#les-' + l.id + '" class="' + (store.done[l.slug] ? 'done' : '') + (l.slug === next.slug ? ' is-next' : '') + '">' + lessonThumb(l) + '<span class="n">' + (store.done[l.slug] ? '✓' : C.lessons.indexOf(l) + 1) + '</span><span><b>' + l.title + '</b><small>' + l.goal + '</small>' + metaBadges(l) + statusChip(l.slug) + '</span></a></li>' + milestoneRow(l.slug)).join('') +
+        (ch.soon ?? []).map((x) => '<li class="later"><span class="n">…</span><span><b>' + x + '</b><small>' + t('Volgt') + '</small></span></li>').join('') };
+  });
+  if (p.key === 'computer') tabs.push({ id: 'opdrachten', icon: 'grid', title: t('Bouwopdrachten'), sub: t('Zonder stappenplan, op het proefbord'), done: 0, total: 0, rows: '' });
+  const nextTab = p.code ? next.chapter.key : String(next.lesson?.chapter ?? tabs[0].id);
+  let open = selected !== undefined ? String(selected) : tabs.some((x) => x.id === nextTab) ? nextTab : tabs[0].id;
+  const panel = (tab: Tab) => tab.id === 'opdrachten' ? goalsSection() :
+    '<div class="chapter-panel stack"><p class="chapter-sub">' + tab.sub + (tab.total ? ' · ' + tab.done + t(' van ') + tab.total + t(' klaar') : '') + '</p>' +
+    (tab.soon ? '<p class="note">' + t('Dit hoofdstuk volgt nog.') + '</p>' : '') + '<ol class="path">' + tab.rows + '</ol></div>';
+  const tabRow = () => '<div class="chapter-tabs" role="tablist" aria-label="' + t('Hoofdstukken') + '">' + tabs.map((tab, i) => '<button type="button" role="tab" id="tab-' + tab.id + '" data-tab="' + tab.id + '" aria-selected="' + (tab.id === open) + '" tabindex="' + (tab.id === open ? 0 : -1) + '" class="' + (tab.total && tab.done === tab.total ? 'is-done' : '') + (tab.soon ? ' is-soon' : '') + '">' +
+    '<span class="tab-n">' + (tab.total && tab.done === tab.total ? btnIcon('check') : tab.id === 'opdrachten' ? btnIcon('grid') : i + 1) + '</span><span class="tab-t">' + tab.title + '</span>' + (tab.total ? '<span class="tab-bar" aria-hidden="true"><i style="width:' + Math.round(tab.done / tab.total * 100) + '%"></i></span>' : '') + '</button>').join('') + '</div>';
   view.innerHTML = back +
-    '<section class="path-top pad-' + p.key + '"><span class="path-card-art">' + pathArt(p.key) + '</span><div class="stack"><h1>' + p.title + '</h1><p class="lead">' + p.sub + '. ' + (p.code ? t('In elke les lees je eerst wat je gaat maken. Daarna zet je blokken neer en probeer je het meteen op het scherm. Wil je sneller naar de blokken? Kies dan Snel aan het begin van de les.') : t('In elke les lees je eerst wat je gaat doen en waarom, daarna bouw je het. Wil je sneller naar het bouwen? Kies dan Snel aan het begin van de les.')) + '</p></div></section>' +
-    '<div class="card stack pad-' + p.key + '"><div class="path-head">' + ring(pr.share, progressLine(pr), p.key) + '<span><b>' + progressLine(pr) + '</b><small class="st-counts">' + counts.filter(([s, n]) => n && s !== 'nieuw').map(([s, n]) => n + ' ' + statusName(s).toLowerCase()).join(' · ') + '</small>' + rankLine(p) + '</span></div>' +
-    '<div class="row"><a class="btn primary" href="' + next.href + '">' + btnIcon('play') + (pr.done || pr.started ? t('Ga verder: ') : t('Begin: ')) + next.title + '</a></div>' +
-    '<figure class="city-wijk">' + districtSvg(district(C, store, p)) + '<figcaption>' + t('Jouw wijk in Schakelstad: elk gebouw is een les. ') + '<a href="#stad">' + t('Bekijk de hele stad') + '</a></figcaption></figure>' +
-    '<details><summary>' + t('Wat betekenen tijd, niveau en status?') + '</summary>' + badgeLegend() + '<p>' + t('De tijd is een schatting voor je eerste keer, inclusief uitleg en uitproberen. Bij een bouwles telt het bouwen op je prikbord mee.') + '</p><p>' + t('Instap: je kunt meteen beginnen. Een stap verder: je gebruikt iets uit een eerdere les. Uitdagend: je combineert meerdere schakelingen en controleert ze één voor één.') + '</p><p>' + t('Bezig: je hebt de les geopend. Klaar: je hebt hem afgerond. Echt gebouwd: je hebt bij de test bevestigd dat je eigen bord werkt.') + '</p></details></div>' +
-    (p.key === 'computer' ? machineTeaser() : '') +
-    (p.code ? codeChapters(items, next) : '<section class="stack">' + p.chapters.map((id) => C.chapters.find((c) => c.id === id)!).map((ch) => {
-      const ls = chapterLessons(ch.id), n = ls.filter((l) => store.done[l.slug]).length;
-      const head = icon(ch.icon) + '<span><b>' + ch.title + '</b><small>' + ch.sub + '</small></span>';
-      if (!ls.length) return '<div class="chapter soon"><div class="chead">' + head + '<span class="pill">' + t('Volgt') + '</span></div><ul class="shadow">' + (ch.soon ?? []).map((x) => '<li>' + x + '</li>').join('') + '</ul></div>';
-      return '<details id="chapter-' + ch.id + '" class="chapter"' + (ch.id === (selected ?? next.lesson?.chapter) ? ' open' : '') + '><summary class="chead">' + head + '<span class="pill' + (n === ls.length ? ' ok' : '') + '">' + n + t(' van ') + ls.length + '</span></summary><ol class="path">' +
-        ls.map((l) => '<li><a href="#les-' + l.id + '" class="' + (store.done[l.slug] ? 'done' : '') + '">' + lessonThumb(l) + '<span class="n">' + (store.done[l.slug] ? '✓' : C.lessons.indexOf(l) + 1) + '</span><span><b>' + l.title + '</b><small>' + l.goal + '</small>' + metaBadges(l) + statusChip(l.slug) + '</span></a></li>' + milestoneRow(l.slug)).join('') +
-        (ch.soon ?? []).map((x) => '<li class="later"><span class="n">…</span><span><b>' + x + '</b><small>' + t('Volgt') + '</small></span></li>').join('') +
-        '</ol></details>';
-    }).join('') + '</section>') +
-    (p.key === 'computer' ? goalsSection() : '') +
+    '<section class="path-top pad-' + p.key + '"><span class="path-card-art">' + pathArt(p.key) + '</span><div class="stack"><h1>' + p.title + '</h1><p class="lead">' + p.sub + '.</p></div></section>' +
+    '<div class="card stack path-next pad-' + p.key + '"><div class="path-head">' + ring(pr.share, progressLine(pr), p.key) + '<span><b>' + progressLine(pr) + '</b><small class="st-counts">' + counts.filter(([s, n]) => n && s !== 'nieuw').map(([s, n]) => n + ' ' + statusName(s).toLowerCase()).join(' · ') + '</small>' + rankLine(p) + '</span></div>' +
+    '<a class="btn primary big next-lesson" href="' + next.href + '">' + btnIcon('play') + '<span><small>' + (pr.done || pr.started ? t('Ga verder') : t('Begin')) + '</small>' + next.title + '</span></a></div>' +
+    '<section class="chapters stack" id="hoofdstukken">' + tabRow() + '<div id="chapter-panel" role="tabpanel" aria-labelledby="tab-' + open + '">' + panel(tabs.find((x) => x.id === open)!) + '</div></section>' +
+    (p.key === 'computer' ? machineTeaser() + '<p class="note"><a href="#stad">' + t('Jouw voortgang als stad: bekijk Schakelstad') + '</a></p>' : '') +
     (p.key === 'robots' ? '<section class="card stack"><h2>' + t('Robotlab') + '</h2><p>' + t('Programmeer de robotauto zonder opdracht, in een speelveld naar keuze. Bewaar het en deel het met een link.') + '</p><div class="row"><a class="btn" href="#robotlab">' + btnIcon('pencil') + t('Open het robotlab') + '</a></div></section>' :
       p.code && p.key !== 'pico' && p.key !== 'esp32' ? '<section class="card stack"><h2>' + t('Programmeerlab') + '</h2><p>' + t('Maak je eigen programma, zonder opdracht. Bewaar het en deel het met een link.') + '</p><div class="row"><a class="btn" href="#code">' + btnIcon('pencil') + t('Open het programmeerlab') + '</a></div></section>' : '');
   if (p.parts) {
@@ -281,16 +290,21 @@ export function renderPath(key: string, selected?: number): void {
     };
   }
   if (p.key === 'computer') prepareMachineTeaser();
-}
-
-/** De hoofdstukken van een programmeerpad, met hun lessen. */
-function codeChapters(items: PathItem[], next: PathItem): string {
-  const groups = [...new Map(items.map((i) => [i.chapter.key, i.chapter])).values()];
-  return '<section class="stack">' + groups.map((ch) => {
-    const ls = items.filter((i) => i.chapter.key === ch.key), done = ls.filter((l) => store.done[l.slug]).length;
-    return '<details class="chapter"' + (ch.key === next.chapter.key ? ' open' : '') + '><summary class="chead">' + icon(ch.icon) + '<span><b>' + ch.title + '</b><small>' + ch.sub + '</small></span><span class="pill' + (done === ls.length ? ' ok' : '') + '">' + done + t(' van ') + ls.length + '</span></summary><ol class="path">' +
-      ls.map((l) => '<li><a href="' + l.href + '" class="' + (store.done[l.slug] ? 'done' : '') + '"><span class="n">' + (store.done[l.slug] ? '✓' : items.indexOf(l) + 1) + '</span><span><b>' + l.title + '</b><small>' + l.goal + '</small>' + statusChip(l.slug) + '</span></a></li>').join('') + '</ol></details>';
-  }).join('') + '</section>';
+  const tabsEl = view.querySelector<HTMLElement>('.chapter-tabs')!;
+  /* Schuif de tabrij opzij zodat het gekozen hoofdstuk in beeld staat, zonder de pagina zelf te verschuiven. */
+  const center = (b: HTMLElement) => { if (tabsEl.scrollWidth > tabsEl.clientWidth) tabsEl.scrollLeft = b.offsetLeft - tabsEl.offsetLeft - (tabsEl.clientWidth - b.offsetWidth) / 2; };
+  const pick = (id: string, focus = false) => {
+    open = id;
+    tabsEl.querySelectorAll<HTMLButtonElement>('[data-tab]').forEach((b) => { const on = b.dataset.tab === id; b.setAttribute('aria-selected', String(on)); b.tabIndex = on ? 0 : -1; if (on && focus) b.focus(); if (on) center(b); });
+    const box = $('#chapter-panel'); box.setAttribute('aria-labelledby', 'tab-' + id); box.innerHTML = panel(tabs.find((x) => x.id === id)!);
+  };
+  tabsEl.onclick = (e) => { const b = (e.target as HTMLElement).closest<HTMLElement>('[data-tab]'); if (b) pick(b.dataset.tab!); };
+  tabsEl.onkeydown = (e) => {
+    const i = tabs.findIndex((x) => x.id === open), d = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0;
+    if (d) { e.preventDefault(); pick(tabs[(i + d + tabs.length) % tabs.length].id, true); }
+  };
+  const first = tabsEl.querySelector<HTMLElement>('[aria-selected="true"]');
+  if (first) center(first);
 }
 
 /* ================= Niveau ================= */
