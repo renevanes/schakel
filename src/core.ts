@@ -452,16 +452,20 @@ export function settle(c: Circuit, state: State = {}, mem: Mem = {}): Settled {
     for (let i = 0; i < 60; i++) {
       let changed = false;
       for (const d of needed) { if (loose(d) && !active(d)) continue; const v = evaluate(d); if (val[key(d)] !== v) { val[key(d)] = v; changed = true; } }
-      /* Een geheugenchip schrijft zolang ce en we laag zijn: het getal op de io-pootjes gaat in de aangewezen plek. */
+      /* Meer transistors kunnen dezelfde collector hebben: één open transistor is genoeg. */
+      const pulled = new Set(transistors.filter(([, b, e]) => baseValue(b) === 1 && strong(e) === 0).map(([c]) => c));
+      if (pulled.size !== low.size || [...pulled].some((c) => !low.has(c))) { low.clear(); pulled.forEach((c) => low.add(c)); changed = true; }
+      if (changed) continue;
+      /*
+       * Een geheugenchip schrijft zolang ce en we laag zijn: het getal op de io-pootjes gaat in de aangewezen plek.
+       * Dat gebeurt pas als de rest stilstaat, zodat een poortwachter die nog achterloopt geen verkeerde plek beschrijft.
+       */
       for (const chip of srams) {
         const m = (CHIPS[chip.type] as SramDef).sram;
         if (pin(chip, m.ce) || !pin(chip, m.ce2) || pin(chip, m.we)) continue;
         const k = chip.id + '.m' + address(chip, m), v = bits(m.io, (p) => pin(chip, p));
         if (val[k] !== v) { val[k] = v; changed = true; }
       }
-      /* Meer transistors kunnen dezelfde collector hebben: één open transistor is genoeg. */
-      const pulled = new Set(transistors.filter(([, b, e]) => baseValue(b) === 1 && strong(e) === 0).map(([c]) => c));
-      if (pulled.size !== low.size || [...pulled].some((c) => !low.has(c))) { low.clear(); pulled.forEach((c) => low.add(c)); changed = true; }
       if (!changed) return;
     }
     throw new Error('De schakeling komt niet tot rust');

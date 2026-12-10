@@ -45,7 +45,9 @@ function cpuLogic(level: number): Lesson['logic'] {
       const store = level >= 6 && fv && irv >> 4 === 4;
       return memoryLogic({ ...st, ...numState('P', place(st, pcv, fv, irv), 4), ...(store ? { ...numState('D', av), S: true } : {}) }, mem);
     };
-    if (s.W) { pc = 0; f = 0; ir = 0; a = 0; o = 0; flag = 0; } else if (s.T && !was.T && !(level >= 6 && f && ir >> 4 === 0)) {
+    /* Vanaf Jouw programma kiest het draadje Vanzelf: de knop Stap of de tikker. De 74HC14 draait de tikker om. */
+    const clock = (st: State) => (level >= 7 && st.V ? !st.tick : !!st.T);
+    if (s.W) { pc = 0; f = 0; ir = 0; a = 0; o = 0; flag = 0; } else if (clock(s) && !clock(was) && !(level >= 6 && f && ir >> 4 === 0)) {
       const bus = view({ ...was, S: false }, pc, f, ir, a, prev)._read;
       if (!f) { ir = bus; pc = (pc + 1) & 15; } else if (level >= 4) {
         const code = ir >> 4, k = ir & 15;
@@ -65,6 +67,7 @@ function cpuLogic(level: number): Lesson['logic'] {
     for (let i = 0; i < 8; i++) out['I' + (i + 1)] = (ir >> i) & 1;
     if (level >= 4) for (let i = 0; i < 8; i++) { out['R' + (i + 1)] = (a >> i) & 1; out['O' + (i + 1)] = (o >> i) & 1; }
     if (level >= 6) out.vlag = flag;
+    if (level >= 7) out.tik = +!!s.tick;
     Object.assign(out, { halen: +!f, doen: f, _pc: pc, _f: f, _ir: ir, _a: a, _o: o, _c: flag });
     return out;
   };
@@ -190,7 +193,7 @@ export function computer(): Built {
     const T = k.button(32, 'T', 2), tnode = onBoard(2, 'e32');
     P.name('Tnode', tnode, onBoard(2, 'f32'));
     specs.push({ title: ['De knop Stap, over de gleuf. Een stroomrem van 100k houdt hem hoog, het schijfje dempt het natrillen. De 74HC14 geeft de tik aan de teller.', 'The Step button, across the gap. A 100k brake keeps it high, the disc damps the bouncing. The 74HC14 gives the tick to the counter.'],
-      add: [name(T, ['Knop Stap', 'Step button']), R(P.hole('Tnode'), P.railBy(tnode, '+'), 100000), CAP(P.hole(onBoard(2, 'f32')), P.railBy(onBoard(2, 'f32'), '-'), 0.1), W(P.hole(onBoard(2, 'e34')), P.railBy(onBoard(2, 'e34'), '-')), k.wire('Tnode', 'U5.1'), k.wire('U5.2', 'U3.2', 'purple')],
+      add: [name(T, ['Knop Stap', 'Step button']), R(P.hole('Tnode'), P.railBy(tnode, '+'), 100000), CAP(P.hole(onBoard(2, 'f32')), P.railBy(onBoard(2, 'f32'), '-'), 0.1), W(P.hole(onBoard(2, 'e34')), P.railBy(onBoard(2, 'e34'), '-')), ...(later.tnode = [k.wire('Tnode', 'U5.1')]), k.wire('U5.2', 'U3.2', 'purple')],
       why: ['Druk je op Stap, dan wordt pootje 2 van de 74HC14 hoog. Op dat moment telt de teller één verder.', 'When you press Step, pin 2 of the 74HC14 goes high. At that moment the counter moves one on.'],
       without: ['Zonder 74HC14 en schijfje telt één druk soms twee of drie keer.', 'Without the 74HC14 and the disc one press sometimes counts two or three times.'] });
     const Wb = k.button(37, 'W', 2), wnode = onBoard(2, 'e37');
@@ -462,6 +465,33 @@ export function computer(): Built {
       why: ['Je computer kent nu alle acht opdrachten.', 'Your computer now knows all eight instructions.'],
       without: ['Zonder voeding gebeurt er niets.', 'Without power nothing happens.'] });
     finish(springen(), specs, 6, cpuLogic(6));
+  }
+
+  /* ----- Les: Jouw programma ----- */
+  {
+    const specs: Spec[] = [];
+    specs.push(carry(later.tnode,
+      ['Je computer van de vorige les. Trek het draadje van de knop Stap naar pootje 1 van de 74HC14 op bord 2 eruit.', 'Your computer from the previous lesson. Pull out the lead from the Step button to pin 1 of the 74HC14 on board 2.'],
+      ['Op die plek komt een draadje waarmee je kiest: zelf tikken met Stap, of de tikker laten tikken.', 'In its place comes a lead you use to choose: tick yourself with Step, or let the ticker tick.'],
+      ['Blijft het zitten, dan duwen de knop en de tikker tegen elkaar in.', 'If it stays in, the button and the ticker push against each other.']));
+    const tk = k.ticker('U26', 59, 3, 100);
+    specs.push({ title: ['De tikker onderaan bord 3: een NE555 met een [[emmertje|condensator]] van 100 µF, net als in de les De tikker.', 'The ticker at the bottom of board 3: an NE555 with a 100 µF [[bucket|condensator]], just like in the lesson The ticker.'], add: [tk.chip, ...tk.parts],
+      why: ['De tikker tikt ongeveer elke anderhalve seconde. Zo loopt je computer vanzelf, ook als jij niet drukt.', 'The ticker ticks about every one and a half seconds. That way your computer runs by itself, even when you do not press.'],
+      without: ['Zonder tikker moet je voor elke stap zelf op Stap drukken.', 'Without the ticker you have to press Step yourself for every step.'] });
+    const out = P.spare('U26.3');
+    const V: Wire = { t: 'wire', from: P.hole('U5.1'), toggle: 'V', hi: P.hole(out), lo: P.hole('Tnode') };
+    P.take([V]);
+    specs.push({ title: ['Een draadje van pootje 3 van de tikker naar een lege rij ernaast. Het draadje Vanzelf in pootje 1 van de 74HC14: het andere eind bij de knop Stap of bij de tikker.', 'A lead from pin 3 of the ticker to an empty row next to it. The Auto lead in pin 1 of the 74HC14: the other end at the Step button or at the ticker.'],
+      add: [k.wire('U26.3', out, 'purple'), name(V, ['Draadje Vanzelf', 'Auto lead'])],
+      why: ['Steek je het eind bij de knop, dan tik jij. Steek je het bij de tikker, dan tikt de computer zelf. De 74HC14 maakt van allebei een nette tik.', 'If you put the end at the button, you tick. If you put it at the ticker, the computer ticks by itself. The 74HC14 turns both into a clean tick.'],
+      without: ['Zweeft het draadje, dan tikt de computer als het hem uitkomt.', 'If the lead floats, the computer ticks whenever it likes.'] });
+    specs.push({ title: ['Een geel lampje T knippert mee met de tikker.', 'A yellow light T blinks along with the ticker.'], add: k.lamp('U26.3', 'tik', 'T', 'yellow'),
+      why: ['Zo zie je wanneer de tikker tikt.', 'This way you see when the ticker ticks.'],
+      without: ['Dan werkt het wel, maar zie je de maat niet.', 'Then it works, but you cannot see the beat.'] });
+    specs.push({ title: ['Sluit de voeding aan op bord 1, typ je programma in en druk op Terug.', 'Connect the power to board 1, type in your program and press Back.'], add: [PWR('L')],
+      why: ['Je computer is af: zes borden vol blokjes die samen een programma uitvoeren.', 'Your computer is finished: six boards full of blocks that together run a program.'],
+      without: ['Zonder voeding gebeurt er niets.', 'Without power nothing happens.'] });
+    finish(jouwProgramma(), specs, 6, cpuLogic(7));
   }
 
   const nl = lessons.map((l) => lessonOf(l.meta, l.specs, l.boards, 0, names, { chapter: COMPUTER_CHAPTER, logic: l.logic }));
@@ -789,6 +819,58 @@ function springen(): Meta {
       { W: true }, {}, ...program([...COUNTDOWN, [5, 0], [6, 30], [7, 46], [8, 77], [9, 29], [10, 80], [11, 0], [12, 0], [13, 0]]), st(13, 0),
       { ...run, W: true }, run, ...steps(36),
       ...program([[0, 102]]), { ...run, W: true }, run, ...steps(16),
+    ],
+    numbers: base.numbers,
+  };
+}
+
+/** 6 × 7 met een lus: zeven keer 6 erbij, met een teller op plek 12. */
+const TIMES: [number, number][] = [[0, 29], [1, 46], [2, 77], [3, 28], [4, 63], [5, 76], [6, 112], [7, 29], [8, 80], [9, 0], [12, 6], [13, 0], [14, 6], [15, 1]];
+
+function jouwProgramma(): Meta {
+  const base = springen();
+  const st = (place: number, value: number, extra: State = {}): State => at(place, value, extra);
+  const auto = { H: true, V: true }, ticks = (n: number): State[] => Array.from({ length: n }, () => [{ ...auto, tick: true }, { ...auto, tick: false }]).flat();
+  const program = (list: [number, number][]): State[] => list.flatMap(([p, v]) => press(st(p, v), 'S'));
+  return {
+    ...base,
+    slug: 'jouw-programma', id: 39, level: 7,
+    title: ['Jouw programma', 'Your program'], tech: ['Een klok en een programma met een lus', 'A clock and a program with a loop'],
+    goal: ['Laat je computer vanzelf lopen en schrijf je eigen programma: 6 × 7 met een lus.', 'Let your computer run by itself and write your own program: 6 × 7 with a loop.'],
+    intro: {
+      what: ['Een tikker (NE555) onderaan bord 3, een draadje Vanzelf en een geel lampje. Verder is je computer af.', 'A ticker (NE555) at the bottom of board 3, an Auto lead and a yellow light. Apart from that your computer is finished.'],
+      happens: ['Je computer kan niet keer rekenen. Maar met een lus telt hij zeven keer 6 bij elkaar op, en een teller op plek 12 zegt wanneer hij klaar is. Na ongeveer honderd tikken staat 42 op de uitgang.', 'Your computer cannot multiply. But with a loop it adds 6 seven times, and a counter at place 12 says when it is done. After about a hundred ticks 42 is on the output.'],
+      plan: [['Zet de tikker op bord 3.', 'Put the ticker on board 3.'], ['Kies met het draadje Vanzelf: knop of tikker.', 'Choose with the Auto lead: button or ticker.'], ['Typ het programma voor 6 × 7 in.', 'Type in the program for 6 × 7.'], ['Laat het lopen en schrijf daarna je eigen programma.', 'Let it run and then write your own program.']],
+      learn: ['Je ziet dat een computer met een paar simpele opdrachten alles kan, als je ze slim achter elkaar zet. Keer bestaat niet in je computer, maar je programma maakt het toch. Zo werkt alle software.', 'You see that a computer can do anything with a few simple instructions, if you put them in a clever order. Times does not exist in your computer, but your program makes it anyway. That is how all software works.'],
+    },
+    tryText: ['Typ het programma in (zie de tabel bij Verder). Zet Teller op 1 en Vanzelf op 1, druk op Terug en kijk hoe het werkgetal groeit: 6, 12, 18 … tot 42 op de uitgang staat.', 'Type in the program (see the table under Next). Set Counter to 1 and Auto to 1, press Back and watch the working number grow: 6, 12, 18 … until 42 is on the output.'],
+    predict: {
+      q: ['Op plek 12 zet je 2 in plaats van 6. Wat staat er aan het eind op de uitgang?', 'At place 12 you put 2 instead of 6. What is on the output at the end?'],
+      opts: [['18', '18'], ['12', '12'], ['42', '42']], a: 0,
+      why: ['De lus loopt één keer meer dan het getal op plek 12: bij 2, 1 en 0 paste er nog 1 af. Dus drie keer 6: 18.', 'The loop runs once more than the number at place 12: at 2, 1 and 0 one more could still be taken off. So three times 6: 18.'],
+      set: [{ W: true }, {}, ...program([...TIMES.filter(([p]) => p !== 12), [12, 2]]), { ...auto, W: true }, auto, ...ticks(60), auto],
+    },
+    inputs: [{ id: 'V', label: ['Vanzelf', 'Auto'], kind: 'bit' }, { id: 'tick', label: ['Tik', 'Tick'], kind: 'clock' }, ...base.inputs],
+    help: [
+      [['Loopt de computer niet vanzelf?', 'Does the computer not run by itself?'], ['Kijk of het gele lampje T knippert. Zo niet, kijk dan naar de NE555: pootje 4 naar plus, de twee stroomremmen en het emmertje van 100 µF. Steekt het draadje Vanzelf bij de tikker?', 'Check that the yellow light T blinks. If not, check the NE555: pin 4 to plus, the two brakes and the 100 µF bucket. Is the Auto lead in at the ticker?']],
+      [['Komt er een ander getal dan 42 uit?', 'Does a number other than 42 come out?'], ['Lees je programma na, plek voor plek, met Teller op 0. Staat er op plek 13 een 0 voordat je begint?', 'Read through your program, place by place, with Counter on 0. Is there a 0 at place 13 before you start?']],
+      [['Stopt de computer nooit?', 'Does the computer never stop?'], ['Kijk of plek 15 een 1 heeft en plek 9 een 0. Zonder Stop loopt de computer door je getallen heen.', 'Check that place 15 holds 1 and place 9 holds 0. Without Stop the computer runs right through your numbers.']],
+      base.help[0],
+    ],
+    snap: ['Je computer kent maar acht opdrachten, maar met een lus kan hij keer rekenen: steeds 6 erbij, en een teller die aftelt. De tikker geeft de maat, Halen en Doen wisselen elkaar af, en het programma in het geheugen zegt wat er gebeurt. Dit is een echte computer, en jij hebt hem gebouwd en geprogrammeerd.', 'Your computer only knows eight instructions, but with a loop it can multiply: 6 more each time, and a counter that counts down. The ticker gives the beat, Fetch and Do take turns, and the program in the memory says what happens. This is a real computer, and you built and programmed it.'],
+    names: ['programma', 'klok', 'teller'],
+    deeper: [
+      { level: 1, h: ['Het programma voor 6 × 7', 'The program for 6 × 7'], p: ['0: 29 Laad 13 · 1: 46 Plus 14 · 2: 77 Bewaar 13 · 3: 28 Laad 12 · 4: 63 Min 15 · 5: 76 Bewaar 12 · 6: 112 Spring als over 0 · 7: 29 Laad 13 · 8: 80 Toon · 9: 0 Stop. Getallen: 12: 6 (teller) · 13: 0 (antwoord) · 14: 6 · 15: 1.', '0: 29 Load 13 · 1: 46 Plus 14 · 2: 77 Store 13 · 3: 28 Load 12 · 4: 63 Minus 15 · 5: 76 Store 12 · 6: 112 Jump if over 0 · 7: 29 Load 13 · 8: 80 Show · 9: 0 Stop. Numbers: 12: 6 (counter) · 13: 0 (answer) · 14: 6 · 15: 1.'] },
+      { level: 1, h: ['Hoe snel is dit?', 'How fast is this?'], p: ['Jouw tikker tikt ongeveer één keer per anderhalve seconde, dus 6 × 7 duurt een paar minuten. De processor in een telefoon tikt miljarden keren per seconde en heeft een eigen keer-blokje.', 'Your ticker ticks about once every one and a half seconds, so 6 × 7 takes a few minutes. The processor in a phone ticks billions of times per second and has its own multiply block.'] },
+      { level: 2, h: ['Turingvolledig?', 'Turing complete?'], p: ['Met optellen, aftrekken, bewaren en een voorwaardelijke sprong kun je in principe alles uitrekenen wat een computer kan. Alleen het geheugen van 16 plekken houdt je tegen. Daarom heet zo’n instructieset bijna turingvolledig.', 'With add, subtract, store and a conditional jump you can in principle compute anything a computer can. Only the memory of 16 places holds you back. That is why such an instruction set is called almost Turing complete.'] },
+      { level: 2, h: ['Microcode in draadjes', 'Microcode in wires'], p: ['Jouw besturing is hardwired: de vertaler en de poortwachters bepalen per opdracht wat er gebeurt. Grotere processors zetten die stappen in een eigen geheugen, de microcode. Dan kun je opdrachten toevoegen zonder te solderen.', 'Your control is hardwired: the translator and the gatekeepers decide per instruction what happens. Bigger processors put those steps in a memory of their own, the microcode. Then you can add instructions without soldering.'] },
+    ],
+    challenge: ['Pas het programma aan voor 9 × 9. Wat verander je? Bedenk daarna zelf een programma: tel af van 10 naar 0 in stappen van 2, of tel de getallen 1 tot en met 5 op.', 'Change the program for 9 × 9. What do you change? Then think up a program yourself: count down from 10 to 0 in steps of 2, or add up the numbers 1 to 5.'],
+    coach: ['Laat je kind het programma eerst op papier schrijven, als een tabel met plek, getal en betekenis. Typ het dan samen in en kijk of het klopt. Een fout zoeken in je eigen programma is precies wat programmeurs elke dag doen.', 'Ask your child to write the program on paper first, as a table with place, number and meaning. Then type it in together and check that it works. Finding a mistake in your own program is exactly what programmers do every day.'],
+    sequence: [
+      { W: true }, {}, ...program(TIMES), st(15, 0),
+      { ...auto, W: true }, auto, ...ticks(105),
+      { H: true }, ...press({ H: true }, 'T'), { H: true, W: true }, { H: true }, ...press({ H: true }, 'T'), ...press({ H: true }, 'T'),
     ],
     numbers: base.numbers,
   };

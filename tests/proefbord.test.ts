@@ -155,7 +155,7 @@ describe('het proefbord: gelaagd nakijken in de lessen', () => {
         if (!done && k + 1 < L.steps.findIndex((s) => s.add.some((p) => p.t === 'power'))) expect(powered(L.steps, now, false), L.slug).toBe(false);
       }
     }
-  });
+  }, 30_000); // alle lessen stap voor stap: duurt langer nu het hoofdstuk De computer van Schakel erbij is
   it('zet stroom en werking pas aan bij de stap met de voeding, en een kortsluiting altijd', () => {
     const L = nl.lessons.find((l) => l.slug === 'je-eerste-lampje')!;
     expect(powered(L.steps, 0, false)).toBe(false);

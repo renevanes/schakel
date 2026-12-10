@@ -121,6 +121,9 @@ export function theoryPicture(slug: string, index: number): string {
     'herhalen-en-beslissen:0':[t('Spring terug: een lus.'),'1','|','2','|','3','|','*1'],
     'herhalen-en-beslissen:1':[t('Het vlaggetje beslist.'),'2 − 1','|','*'+t('spring'),'0 − 1','|','*'+t('stop')],
     'herhalen-en-beslissen:2':[t('Bewaar zet het werkgetal terug.'),'#geheugen','|','*6','|','#geheugen'],
+    'keer-zonder-keer:0':[t('De tikker geeft de maat.'),'#klok','|',t('halen'),'|',t('doen')],
+    'keer-zonder-keer:1':[t('Zeven keer 6 erbij.'),'6','|','12','|','18','|','*42'],
+    'keer-zonder-keer:2':[t('Acht opdrachten, eindeloos veel programma’s.'),'#processor','|','*'+t('software')],
     'een-opdracht-onthouden:2':[t('Klok, rekenhart en geheugen: een computer in het klein.'),'#klok','|','#opteller','|','#geheugen','|','#processor'],
   };
   const entry=cases[slug+':'+index]; return entry?picture(entry):'';
