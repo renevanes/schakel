@@ -17,6 +17,7 @@ export function flashButton(kind: BoardKind): string {
 function problem(e: unknown, kind: BoardKind): string {
   const code = e instanceof FlashProblem ? e.code : 'verbinding';
   if (code === 'geen-keuze') return t('Er is geen bordje gekozen. Sluit het aan met een USB-kabel en kies het in de lijst.');
+  if (code === 'geen-micropython' && kind === 'esp32') return t('Het bordje antwoordt niet. Staat MicroPython er al op? Zet het er één keer op met Thonny: kies rechtsonder MicroPython (ESP32) en Install or update MicroPython. Of kopieer de code.');
   if (code === 'geen-micropython') return kind === 'pico'
     ? t('Het bordje antwoordt niet. Staat MicroPython er al op? Zet het er één keer op met Thonny: houd de knop BOOTSEL ingedrukt terwijl je de kabel insteekt. Of kopieer de code.')
     : t('Het bordje antwoordt niet. Zet één keer een Python-programma op je micro:bit met de Python-editor, daarna werkt deze knop. Of kopieer de code.');
@@ -33,7 +34,7 @@ export async function runFlash(button: HTMLButtonElement, code: string): Promise
   try {
     const port = await pickPort(kind);
     say.textContent = t('Verbinden met je bordje…');
-    await flash(port, code, (n, total) => { say!.textContent = t('Bezig met overzetten: ') + Math.round((n / total) * 100) + '%'; });
+    await flash(port, code, (n, total) => { say!.textContent = t('Bezig met overzetten: ') + Math.round((n / total) * 100) + '%'; }, 4000, kind === 'esp32' ? 1500 : 0);
     say.textContent = t('Klaar! Je programma staat op je bordje en start vanzelf.');
   } catch (e) {
     say.textContent = problem(e, kind);

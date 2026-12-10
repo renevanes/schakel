@@ -102,9 +102,15 @@ export const INPUT_PARTS: PartKind[] = ['vocht', 'schakelaar', 'draaiknop', 'kno
  * echt vastzit; 25 is het lampje op de Pico zelf. Een knop op de Pico speelt knop A of B (key).
  */
 export interface KitPart { pin: Pin; kind: PartKind; gp?: number; key?: 'A' | 'B'; color?: 'rood' | 'geel' | 'groen' }
-/** Wat er in een les aan het bordje vastzit. board: 'pico' is een Raspberry Pi Pico op het prikbord in plaats van een micro:bit. */
-export interface Kit { parts: KitPart[]; board?: 'pico' }
+/**
+ * Wat er in een les aan het bordje vastzit. board: 'pico' is een Raspberry Pi Pico op het prikbord in plaats van een micro:bit,
+ * 'esp32' een ESP32-C3 met wifi. web: het bordje maakt een webpagina in je thuis-wifi met knop A en B (en hun tekst) en de waarden.
+ */
+export interface Kit { parts: KitPart[]; board?: 'pico' | 'esp32'; web?: { a?: [string, string]; b?: [string, string] } }
 export const isPico = (kit?: Kit): boolean => kit?.board === 'pico';
+export const isEsp32 = (kit?: Kit): boolean => kit?.board === 'esp32';
+/** Een bordje met MicroPython op een prikbord (Pico of ESP32): geen scherm, wel een shell. */
+export const isMpy = (kit?: Kit): boolean => isPico(kit) || isEsp32(kit);
 /** Een pomp maakt de grond natter: zoveel per seconde op de vochtsensor. */
 const PUMP_PER_S = 250;
 
@@ -169,12 +175,12 @@ export class Runner {
       switch (s.k) {
         case 'plaatje': this.show(IMAGES[s.p]); break;
         case 'toongetal': {
-          if (isPico(this.kit)) { this.print(String(this.value(s.e))); break; }
+          if (isMpy(this.kit)) { this.print(String(this.value(s.e))); break; }
           const text = String(this.value(s.e));
           for (const [i, ch] of [...text].entries()) { this.show(glyph(ch)); if (i < text.length - 1 || text.length > 1) yield SHOW_MS; }
           break;
         }
-        case 'tekst': if (isPico(this.kit)) this.print(s.t); else yield* this.scroll(s.t); break;
+        case 'tekst': if (isMpy(this.kit)) this.print(s.t); else yield* this.scroll(s.t); break;
         case 'wis': b.leds = Array(25).fill(0); break;
         case 'lichtje': if (s.x >= 0 && s.x < 5 && s.y >= 0 && s.y < 5) b.leds[s.y * 5 + s.x] = s.aan ? 9 : 0; break;
         case 'wacht': if (s.ms > 0) yield s.ms; break;
@@ -314,7 +320,7 @@ const SERVO_PY = [
   '',
 ];
 export function toPython(p: Program, kit?: Kit): string {
-  if (isPico(kit)) return toPico(p, kit!);
+  if (isMpy(kit)) return toPico(p, kit!);
   const vars = new Set<string>();
   const start = pyLines(p.start, '', vars);
   const loop: string[] = [];
@@ -444,31 +450,106 @@ const TEMP_PY = [
   '    return round(27 - (v - 0.706) / 0.001721)',
   '',
 ];
+/** Platte tekst veilig in een stukje HTML in een Python-string. */
+const htmlText = (x: string): string => x.replace(/[&<>"'\\]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;', '\\': '' })[c]!);
+/** Een Python-tekst tussen aanhalingstekens, veilig voor elk teken. */
+const pyString = (x: string): string => '"' + x.replace(/\\/g, '\\\\').replace(/"/g, '\\"').replace(/[\r\n]/g, '') + '"';
+/**
+ * Vul de wifi-naam en het wachtwoord in de code, vlak voor kopiëren of overzetten. Schakel bewaart ze niet.
+ * Lege velden laten de voorbeeldtekst staan.
+ */
+export function fillWifi(py: string, name?: string, pass?: string): string {
+  if (name) py = py.replace('WIFI_NAAM = "jouw-wifi"', () => 'WIFI_NAAM = ' + pyString(name));
+  if (pass) py = py.replace('WIFI_WACHTWOORD = "jouw-wachtwoord"', () => 'WIFI_WACHTWOORD = ' + pyString(pass));
+  return py;
+}
+
+/**
+ * Wifi en een kleine webserver voor de ESP32. De server wacht niet: web() kijkt elke ronde of er een verzoek is.
+ * /a en /b drukken knop A of B in en sturen je terug naar de pagina, zodat je de nieuwe waarden ziet.
+ */
+function webPy(kit: Kit, vars: string[]): string[] {
+  const buttons = (['a', 'b'] as const).filter((k) => kit.web?.[k]).map((k) => '<form action=\"/' + k + '\"><button>' + htmlText(kit.web![k]![0]) + '</button></form>').join('');
+  const rows = vars.map((v) => "'<p>" + v + ": <b>' + str(" + v + ") + '</b></p>'");
+  return [
+    '# Vul hier de naam en het wachtwoord van je wifi in. Ze blijven op je bordje.',
+    'WIFI_NAAM = "jouw-wifi"',
+    'WIFI_WACHTWOORD = "jouw-wachtwoord"',
+    '',
+    'wlan = network.WLAN(network.STA_IF)',
+    'wlan.active(True)',
+    'wlan.connect(WIFI_NAAM, WIFI_WACHTWOORD)',
+    'while not wlan.isconnected():',
+    '    time.sleep_ms(200)',
+    'print("Open op je telefoon: http://" + wlan.ifconfig()[0])',
+    'server = socket.socket()',
+    'server.setsockopt(socket.SOL_SOCKET, socket.SO_REUSEADDR, 1)',
+    "server.bind(('', 80))",
+    'server.listen(2)',
+    'server.setblocking(False)',
+    '',
+    'def pagina():',
+    "    html = '<!DOCTYPE html><meta charset=\"utf-8\"><meta name=\"viewport\" content=\"width=device-width\"><meta http-equiv=\"refresh\" content=\"5; url=/\"><title>Schakel</title>'",
+    ...rows.map((r) => '    html += ' + r),
+    ...(buttons ? ["    html += '" + buttons + "'"] : []),
+    '    return html',
+    '',
+    'def web():',
+    '    try:',
+    '        verbinding, adres = server.accept()',
+    '    except OSError:',
+    "        return ''",
+    "    knop = ''",
+    '    try:',
+    '        verbinding.setblocking(True)',
+    '        verzoek = verbinding.recv(512)',
+    "        if verzoek.startswith(b'GET /a'):",
+    "            knop = 'A'",
+    "        elif verzoek.startswith(b'GET /b'):",
+    "            knop = 'B'",
+    '        if knop:',
+    "            verbinding.send(b'HTTP/1.0 303 See Other\\r\\nLocation: /\\r\\n\\r\\n')",
+    '        else:',
+    "            verbinding.send(b'HTTP/1.0 200 OK\\r\\nContent-Type: text/html; charset=utf-8\\r\\n\\r\\n')",
+    '            verbinding.send(pagina())',
+    '    except OSError:',
+    '        pass',
+    '    verbinding.close()',
+    '    return knop',
+    '',
+  ];
+}
 function toPico(p: Program, kit: Kit): string {
   const vars = new Set<string>();
   const start = picoLines(p.start, '', vars, kit);
   const loop: string[] = [];
+  const esp = isEsp32(kit), gpName = esp ? 'GPIO' : 'GP';
   const setup = kit.parts.map((part) => {
-    const gp = part.gp ?? 0, where = gp === 25 ? '"LED"' : String(gp);
-    if (part.kind === 'knop') return picoVar(part) + ' = Pin(' + where + ', Pin.IN, Pin.PULL_DOWN)  # knop ' + (part.key ?? 'A') + ' op GP' + gp + ', andere kant naar 3V3';
-    if (part.kind === 'ldr') return picoVar(part) + ' = ADC(' + gp + ')  # lichtsensor op GP' + gp;
-    return picoVar(part) + ' = Pin(' + where + ', Pin.OUT)  # ' + (gp === 25 ? 'het lampje op de Pico' : 'lampje op GP' + gp);
+    const gp = part.gp ?? 0, where = gp === 25 && !esp ? '"LED"' : String(gp);
+    if (part.kind === 'knop') return picoVar(part) + ' = Pin(' + where + ', Pin.IN, Pin.PULL_DOWN)  # knop ' + (part.key ?? 'A') + ' op ' + gpName + gp + ', andere kant naar 3V3';
+    if (part.kind === 'ldr') return picoVar(part) + ' = ADC(' + (esp ? 'Pin(' + gp + '), atten=ADC.ATTN_11DB' : gp) + ')  # lichtsensor op ' + gpName + gp;
+    return picoVar(part) + ' = Pin(' + where + ', Pin.OUT)  # ' + (gp === 25 && !esp ? 'het lampje op de Pico' : 'lampje op ' + gpName + gp);
   });
+  const web = esp && kit.web;
   const keys = kit.parts.filter((x) => x.kind === 'knop');
+  if (web) loop.push('    gevraagd = web()');
   for (const [slot, key] of [['knopA', 'A'], ['knopB', 'B']] as const) {
     const k = keys.find((x) => (x.key ?? 'A') === key), list = p[slot];
-    if (!k || !list.length) continue;
+    const viaWeb = !!web && !!kit.web![key === 'A' ? 'a' : 'b'];
+    if ((!k && !viaWeb) || !list.length) continue;
+    const l = picoLines(list, '        ', vars, kit), fromWeb = viaWeb ? "gevraagd == '" + key + "'" : '';
+    if (!k) { loop.push('    if ' + fromWeb + ':', ...(l.length ? l : ['        pass'])); continue; }
     const v = picoVar(k);
     /* Net als button_a.was_pressed(): alleen op het moment dat de knop van los naar ingedrukt gaat. */
-    const l = picoLines(list, '        ', vars, kit);
-    loop.push('    nu = ' + v + '.value()', '    if nu and not was_' + key.toLowerCase() + ':', ...(l.length ? l : ['        pass']), '    was_' + key.toLowerCase() + ' = nu');
+    loop.push('    nu = ' + v + '.value()', (viaWeb ? '    if (nu and not was_' + key.toLowerCase() + ') or ' + fromWeb + ':' : '    if nu and not was_' + key.toLowerCase() + ':'), ...(l.length ? l : ['        pass']), '    was_' + key.toLowerCase() + ' = nu');
   }
   loop.push(...picoLines(p.steeds, '    ', vars, kit));
   const edges = keys.filter((k) => p[k.key === 'B' ? 'knopB' : 'knopA'].length).map((k) => 'was_' + (k.key ?? 'A').toLowerCase());
   const inLoop = [...vars, ...edges];
   const globals = inLoop.length && loop.length;
   const usesTemp = JSON.stringify(p).includes('"s":"temperatuur"');
-  return ['from machine import Pin, ADC', 'import time', ...(usesRandom(p) ? ['import random'] : []), '', ...setup, '', ...(usesTemp ? TEMP_PY : []),
+  return ['from machine import Pin, ADC', 'import time', ...(usesRandom(p) ? ['import random'] : []), ...(web ? ['import network', 'import socket'] : []), '', ...setup, '', ...(usesTemp && !esp ? TEMP_PY : []),
+    ...(web ? webPy(kit, [...vars]) : []),
     ...inLoop.filter((v) => !start.some((l) => l.startsWith(v + ' = '))).map((v) => v + ' = 0'),
     ...start, ...(globals || start.length ? [''] : []), 'while True:', ...loop, '    time.sleep_ms(' + LOOP_MS + ')', ''].join('\n');
 }
