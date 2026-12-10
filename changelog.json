@@ -1,5 +1,15 @@
 [
   {
+    "version": "0.95",
+    "date": "2026-12-10",
+    "changes": [
+      "Vier nieuwe bouwopdrachten op het proefbord voor Computer bouwen: tel twee knoppen op, zijn ze gelijk, de kiezer en onthoud één bit.",
+      "Een gehaalde bouwopdracht telt mee voor je punten en badges, en krijgt een vinkje.",
+      "De bouwopdrachten staan nu ook op de padpagina van Computer bouwen en bij Samen maken.",
+      "Op het vrije proefbord zie je bij elke knop of het knop A, B of C is."
+    ]
+  },
+  {
     "version": "0.94",
     "date": "2026-12-10",
     "changes": [
