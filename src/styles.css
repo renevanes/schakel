@@ -1027,3 +1027,12 @@ body.has-buddy { padding-bottom: calc(190px + env(safe-area-inset-bottom, 0px));
 .rank-medals i { font-style: normal; filter: grayscale(1); opacity: .45; }
 .rank-medals i.on { filter: none; opacity: 1; }
 .rank-line { display: block; }
+/* Mijn werkplaats: een plank met wat je echt bouwde (src/werkplaats.ts). */
+.shelf { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; grid-template-columns: repeat(auto-fill, minmax(min(100%, 260px), 1fr)); }
+.shelf-item { display: flex; gap: 12px; align-items: flex-start; border-top: 4px solid var(--pad); }
+.shelf-item figure { margin: 0; flex: none; width: 96px; height: 96px; border-radius: 10px; background: var(--stage); display: grid; place-items: center; overflow: hidden; }
+.shelf-item figure img { width: 100%; height: 100%; object-fit: cover; }
+.shelf-item figure.has-photo .lthumb { display: none; }
+.shelf-item small { color: var(--muted); }
+.shelf-item .row { gap: 6px; }
+.btn.small { min-height: 36px; padding: 4px 10px; font-size: 14px; }

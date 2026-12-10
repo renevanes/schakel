@@ -13,6 +13,9 @@ import { icon as btnIcon } from './icons';
 import { cpu8Sim } from './cpu8';
 import { city, cityLegend, district, districtSvg } from './stad';
 import { pathRank, RANK_MEDALS, RANK_NAMES } from './ranks';
+import { allItems, decodeShowcase, encodeShowcase, photo, rankRow, setPhoto, showcase, shrink, type Showcase } from './werkplaats';
+import { linkTo, sharePanel, wireShare } from './share';
+import { scoped as scopedKey } from './profiles';
 import { monthCard } from './samen';
 import { kits } from './kits';
 import { dateText, shops } from './content/catalogus';
@@ -131,6 +134,57 @@ export function renderLearn(): void {
 function rankLine(p: PathDef): string {
   const r = pathRank(C, store, p);
   return '<small class="rank-line"><a href="#voortgang">' + (RANK_MEDALS[r.rank] ? '<span aria-hidden="true">' + RANK_MEDALS[r.rank] + '</span> ' : '') + t('Rang: ') + RANK_NAMES()[r.rank] + '</a>' + (r.todo ? ' · ' + r.todo : '') + '</small>';
+}
+
+/** Mijn werkplaats, of met een code erachter de werkplaats die iemand anders deelde. */
+export function renderWorkshop(): void {
+  const code = /^#werkplaats-(.+)$/.exec(location.hash)?.[1], items = allItems(C);
+  const shared = code ? decodeShowcase(code, C) : null;
+  if (code && !shared) { view.innerHTML = '<section class="stack"><h1>' + t('Mijn werkplaats') + '</h1><p>' + t('Deze link klopt niet. Vraag of iemand hem opnieuw stuurt.') + '</p></section>'; return; }
+  const x: Showcase = shared ?? showcase(C, store), own = !shared;
+  const inApp = !!(window as unknown as { SchakelApp?: unknown }).SchakelApp;
+  const card = (slug: string): string => {
+    const it = items.get(slug)!, L = C.lessons.find((l) => l.slug === slug);
+    return '<li class="card shelf-item pad-' + it.path + '"><figure data-photo="' + slug + '">' + (L ? lessonThumb(L) : '<span class="lthumb" aria-hidden="true">' + icon('board') + '</span>') + '</figure>' +
+      '<div class="stack"><a href="' + it.item.href + '"><b>' + it.item.title + '</b></a><small>' + it.item.chapter.title + '</small>' +
+      (own ? (inApp ? '' : '<div class="row"><label class="btn small">' + btnIcon('plus') + '<span data-photo-label="' + slug + '">' + t('Foto') + '</span><input type="file" accept="image/*" capture="environment" data-photo-file="' + slug + '" hidden></label><button type="button" class="btn small" data-photo-off="' + slug + '" hidden>' + btnIcon('trash') + t('Weg') + '</button></div>') : '') + '</div></li>';
+  };
+  const boards = own ? (() => { try { const v = JSON.parse(localStorage.getItem(scopedKey('schakel.proefbord') + '.mijn') ?? '[]') as { name: string; at: string }[]; return Array.isArray(v) ? v : []; } catch { return []; } })() : [];
+  view.innerHTML = '<section class="stack"><h1>' + (own ? t('Mijn werkplaats') : t('De werkplaats van een bouwer')) + '</h1><p class="lead">' +
+    (own ? t('Wat je echt gebouwd hebt, met onderdelen op je tafel of op je eigen bordje. Zet er een foto bij; die blijft op dit toestel.') : t('Iemand deelde een werkplaats met je. Dit is wat deze bouwer echt gebouwd heeft.')) + '</p>' +
+    '<p><b>' + x.built.length + ' ' + t('echt gebouwd') + '</b> · ' + x.done + t(' lessen klaar') + '</p></section>' +
+    '<section class="card stack"><h2>' + t('Rangen') + '</h2>' + rankRow(x.ranks, C) + '</section>' +
+    '<section class="stack"><h2>' + t('Echt gebouwd') + '</h2>' + (x.built.length ? '<ul class="shelf">' + x.built.map(card).join('') + '</ul>' :
+      '<p class="note">' + (own ? t('Nog niets. Bouw je een les echt na en werkt hij bij de test, dan komt hij hier te staan.') : t('Nog niets echt gebouwd.')) + '</p>') +
+    (own && inApp && x.built.length ? '<p class="note">' + t('Een foto toevoegen kan in de browser, niet in de app.') + '</p>' : '') + '</section>' +
+    (boards.length ? '<section class="card stack"><h2>' + t('Je eigen schakelingen') + '</h2><ul class="plain">' + boards.map((b) => '<li><b>' + b.name.replace(/[<&]/g, '') + '</b> <small>' + b.at + '</small></li>').join('') + '</ul><a class="btn" href="#proefbord">' + btnIcon('folder') + t('Open het proefbord') + '</a></section>' : '') +
+    (own ? '<section class="card stack"><h2>' + t('Deel je werkplaats') + '</h2><p class="note">' + t('In de link zit alleen welke lessen je echt bouwde en je rangen. Je naam en je foto’s gaan niet mee.') + '</p><div class="row"><button type="button" class="btn" data-ws-share>' + btnIcon('share') + t('Maak een link') + '</button></div><div id="ws-share"></div></section>' :
+      '<div class="row"><a class="btn primary" href="#start">' + btnIcon('play') + t('Begin zelf met Schakel') + '</a></div>');
+  if (!own) return;
+  const urls: string[] = [];
+  const show = async (slug: string): Promise<void> => {
+    const blob = await photo(scopedKey('foto.' + slug)), fig = view.querySelector<HTMLElement>('[data-photo="' + slug + '"]');
+    if (!fig) return;
+    const off = view.querySelector<HTMLElement>('[data-photo-off="' + slug + '"]'), label = view.querySelector<HTMLElement>('[data-photo-label="' + slug + '"]');
+    if (off) off.hidden = !blob;
+    if (label) label.textContent = blob ? t('Andere foto') : t('Foto');
+    const old = fig.querySelector('img'); if (old) old.remove();
+    if (blob) { const u = URL.createObjectURL(blob); urls.push(u); fig.insertAdjacentHTML('afterbegin', '<img alt="' + t('Foto van je gebouwde schakeling') + '" src="' + u + '">'); }
+    fig.classList.toggle('has-photo', !!blob);
+  };
+  x.built.forEach((slug) => void show(slug));
+  view.onchange = async (e) => {
+    const input = (e.target as HTMLElement).closest<HTMLInputElement>('[data-photo-file]'), file = input?.files?.[0];
+    if (!input || !file) return;
+    try { await setPhoto(scopedKey('foto.' + input.dataset.photoFile), await shrink(file)); } catch { /* geen foto */ }
+    await show(input.dataset.photoFile!);
+  };
+  view.onclick = async (e) => {
+    const b = (e.target as HTMLElement).closest<HTMLElement>('button');
+    if (!b) return;
+    if (b.dataset.photoOff) { await setPhoto(scopedKey('foto.' + b.dataset.photoOff), null); await show(b.dataset.photoOff); }
+    else if ('wsShare' in b.dataset) { const box = $('#ws-share'); box.innerHTML = sharePanel(linkTo('werkplaats-' + encodeShowcase(x)), t('Mijn werkplaats in Schakel')); wireShare(box); }
+  };
 }
 
 /** Schakelstad: alle paden als wijken van één stad. */
@@ -461,6 +515,8 @@ export function renderMore(): void {
     '<h2 class="more-head">' + t('Jij') + '</h2><ul class="tiles">' +
     item('#account', t('Mijn bouwprofiel'), t('Wissel van bouwer of open je account'), 'profiel') +
     item('#voortgang', t('Mijn voortgang'), t('Wat je gedaan hebt, en meenemen naar een ander toestel'), 'voortgang') +
+    item('#werkplaats', t('Mijn werkplaats'), t('Wat je echt gebouwd hebt, met foto, en je rangen. Te delen met een link.'), 'bouwen') +
+    item('#stad', t('Schakelstad'), t('Je voortgang als kaart: elk pad een wijk, elke les een gebouw'), 'leren') +
     '</ul><h2 class="more-head">' + t('Zelf maken en samen doen') + '</h2><ul class="tiles">' +
     item('#proefbord', t('Proefbord'), t('Bouw zelf een schakeling op je scherm, met opdrachten'), 'bouwen') +
     item('#samen', t('Samen maken'), t('Uitdagingen, een galerij en je eigen programma delen met een link of QR-code'), 'profiel') +
