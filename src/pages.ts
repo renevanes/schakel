@@ -16,6 +16,7 @@ import { pathRank, RANK_MEDALS, RANK_NAMES } from './ranks';
 import { allItems, decodeShowcase, encodeShowcase, photo, rankRow, setPhoto, showcase, shrink, type Showcase } from './werkplaats';
 import { linkTo, sharePanel, wireShare } from './share';
 import { scoped as scopedKey } from './profiles';
+import { solvedToday } from './puzzle';
 import { monthCard } from './samen';
 import { kits } from './kits';
 import { dateText, shops } from './content/catalogus';
@@ -125,6 +126,7 @@ export function renderLearn(): void {
     monthCard() +
     '<section class="stack"><h2>' + t('Oefenen en proberen') + '</h2><ul class="tiles">' +
     '<li><a href="#oefenen">' + uiIcon('leren') + '<span><b>' + t('Dagelijkse oefenronde') + '</b><small>' + dailyGoal() + '</small></span></a></li>' +
+    '<li><a href="#puzzel">' + uiIcon('begrippen') + '<span><b>' + t('Puzzel van de dag') + '</b><small>' + (solvedToday() ? t('Vandaag opgelost. Morgen staat er een nieuwe klaar.') : t('Een korte denkpuzzel met poortwachters, elke dag een nieuwe')) + '</small></span></a></li>' +
     '<li><a href="#proefbord">' + uiIcon('bouwen') + '<span><b>' + t('Proefbord') + '</b><small>' + t('Bouw zelf een schakeling op je scherm, met opdrachten. Schakel rekent meteen na of het werkt.') + '</small></span></a></li>' +
     '<li><a href="#samen">' + uiIcon('profiel') + '<span><b>' + t('Samen maken') + '</b><small>' + t('Uitdagingen, een galerij en je eigen programma delen met een link of QR-code') + '</small></span></a></li></ul></section>' +
     rewardPanel();

@@ -43,6 +43,7 @@ import { leaveCode, renderCodeLab, renderCodeLesson } from './code';
 import { renderSamen } from './samen';
 import { renderGroups } from './groep';
 import { levelName, levelOf } from './levels';
+import { renderPuzzle } from './puzzle';
 import { boardExplorer, computerSim, renderAbout, renderCity, renderDiploma, renderWorkshop, renderHome, renderLearn, renderPath, renderLevel, renderMore, renderNews, renderOrder, renderProgress } from './pages';
 import { digitSvg, metaBadges, ioFigure, loopFigure, partStrip, predictFigure, readAloud, screenHero, storyFigure } from './visuals';
 import { lessonGuide, $, C, LED_CSS, VERSION, install, uiIcon, lessonById, linkTerms, partRow, rich, save, store, view } from './shared';
@@ -514,6 +515,7 @@ const PAGES: Record<string, { tab: string; render: () => void; sub?: boolean }> 
   start: { tab: 'start', render: renderHome },
   leren: { tab: 'leren', render: renderLearn },
   stad: { tab: 'leren', render: renderCity },
+  puzzel: { tab: 'leren', render: renderPuzzle },
   werkplaats: { tab: 'meer', render: renderWorkshop, sub: true },
   diploma: { tab: 'leren', render: () => renderDiploma(location.hash.slice(9)) },
   niveau: { tab: 'leren', render: renderLevel },
