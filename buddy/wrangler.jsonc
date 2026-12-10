@@ -9,8 +9,8 @@
   // Elke nacht om 3 uur (UTC) oude chats weghalen.
   "triggers": { "crons": ["0 3 * * *"] },
   "d1_databases": [
-    // Vul hier de database_id in die "npx wrangler d1 create maatje" teruggeeft.
-    { "binding": "DB", "database_name": "maatje", "database_id": "VUL-IN", "migrations_dir": "migrations" }
+    // De D1-database maatje van Rene (niet geheim).
+    { "binding": "DB", "database_name": "maatje", "database_id": "b6ac2fb3-fde3-443d-a3ba-b007af93c5a5", "migrations_dir": "migrations" }
   ],
   // Hooguit 8 vragen per minuut per afzender.
   "ratelimits": [
