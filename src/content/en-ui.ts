@@ -2277,4 +2277,12 @@ export const ui: Record<string, string> = {
   "De lamp brandt nog niet. ": "The lamp is not on yet. ",
   "Het is ": "It is ",
   "Kijk naar de rij A ": "Look at the row A ",
+  'Sam heeft vandaag al heel veel vragen beantwoord. Probeer het morgen weer.': "Sam has already answered a lot of questions today. Please try again tomorrow.",
+  'Sam is even erg druk. Probeer het over een minuut opnieuw.': "Sam is very busy right now. Please try again in a minute.",
+  'Sam is nog niet klaar voor gebruik.': "Sam is not ready to use yet.",
+  'AI-assistent': "AI assistant",
+  'Ik ben Sam, de AI-assistent van Schakel. Stel je vraag over de lessen, de onderdelen of de site.': "I am Sam, the AI assistant of Schakel. Ask your question about the lessons, the parts or the site.",
+  'Let op: je vraag gaat via internet naar een AI (Claude). Deel geen persoonsgegevens, zoals je naam of adres. We bewaren de vragen zonder naam, om de lessen beter te maken.': "Note: your question goes over the internet to an AI (Claude). Do not share personal details, such as your name or address. We keep the questions without names, to improve the lessons.",
+  'Sam werkt alleen met internet. De lessen zelf werken ook zonder.': "Sam only works with internet. The lessons themselves also work without.",
+  'Sam kon nu geen antwoord geven. Controleer je internet en probeer het opnieuw.': "Sam could not answer right now. Check your internet connection and try again.",
 };

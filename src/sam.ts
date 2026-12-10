@@ -1,61 +1,74 @@
 import { course } from './content/course';
-/** Sam: dezelfde schuine kuif, turquoise werkjas en gele schoudertas in les, portret en chat. */
+/** Sam: dezelfde volwassen maker met bril en werkjas in les, portret en chat. */
 import { t } from './i18n';
 import './sam.css';
 
+/* Sam is een volwassen maker: rustige kleuren, gewone verhoudingen, een bril en een werkjas. Geen stripfiguur. */
 const palette = {
-  hair:'#372b43', skin:'#e8a681', shadow:'#b86e59', shirt:'#2b8a83',
-  trim:'#93d6c6', pocket:'#ffc76e', denim:'#40496b', shoe:'#f2e9d8', edge:'#193348',
+  hair:'#2e2a30', skin:'#d8a07f', shadow:'#a8705a', jacket:'#4d7f91', jacketBack:'#3d6676',
+  shirt:'#e9eef2', accent:'#c99a3d', trousers:'#3b414d', trousersBack:'#4d5462', shoe:'#24272d', edge:'#16242f', lens:'#5f6b75',
 };
 
 function face(profile: boolean): string {
-  const {hair,skin,shadow,pocket}=palette;
-  return '<path fill="'+skin+'" d="M-7 5h14l2 9H-10z"/>'+
-    '<path fill="'+skin+'" d="'+(profile?'M-12-5Q-13-17-1-18q14 0 15 11l2 4-2 2q-1 13-14 12-11 0-12-16Z':'M-14-6Q-14-19 0-19q14 0 14 13l-1 8Q10 11 0 11T-13 2Z')+'"/>'+
-    '<path fill="'+hair+'" d="M-14 1q-5-7-2-15 3-10 15-10 5 0 9 2l6-3q3 10-1 14-9-3-13-6-4 6-13 8l2 10Z"/>'+
-    '<path d="M-12-14q7-8 17-5" fill="none" stroke="#67516c" stroke-width="1.5" stroke-linecap="round"/>'+
-    '<circle cx="-11" cy="0" r="3.1" fill="'+skin+'"/><path d="M-12 0q1-2 2 0" fill="none" stroke="'+shadow+'" stroke-width=".8"/>'+
-    '<path d="M-11 3h1" fill="none" stroke="'+pocket+'" stroke-width="2.2" stroke-linecap="round"/>'+
-    (profile?'<circle cx="7" cy="-4" r="1.6" fill="'+hair+'"/>':'<circle cx="-5" cy="-4" r="1.35" fill="'+hair+'"/><circle cx="7" cy="-4" r="1.35" fill="'+hair+'"/>')+
-    '<path d="'+(profile?'M7 3q2 2 4 0':'M-3 2q4 5 9 0')+'" stroke="#8f4d43" fill="none" stroke-width="1.2" stroke-linecap="round"/>'+
-    '<path d="M3 0h1m1-1h1" stroke="'+shadow+'" stroke-width=".8" opacity=".8"/>';
+  const {hair,skin,shadow,lens}=palette;
+  if (profile) return '<path fill="'+skin+'" d="M-4 8h8l1 8H-5z"/>'+
+    '<path fill="'+skin+'" d="M-10-4Q-10-17 1-17q11 0 11 11l2 5-2 1q0 8-3 11-3 3-7 3-12-1-12-18Z"/>'+
+    '<path fill="'+hair+'" d="M-11 2q-3-6-1-12 3-9 13-9 10 0 12 7-8-1-15 3-3 4-5 12z"/>'+
+    '<path d="M3-3h8m-8 0q0 4 4 4t4-4" fill="none" stroke="'+lens+'" stroke-width="1.1"/>'+
+    '<circle cx="7.5" cy="-2" r="1" fill="'+hair+'"/><path d="M6 7q2 1 4 0" stroke="'+shadow+'" fill="none" stroke-width="1" stroke-linecap="round"/>';
+  return '<path fill="'+skin+'" d="M-5 9h10l1 9H-6z"/>'+
+    '<ellipse cx="-11.5" cy="-1" rx="2.2" ry="3.2" fill="'+skin+'"/><ellipse cx="11.5" cy="-1" rx="2.2" ry="3.2" fill="'+skin+'"/>'+
+    '<path fill="'+skin+'" d="M-11-6Q-11-18 0-18q11 0 11 12v4q-1 9-5 13-3 3-6 3t-6-3q-4-4-5-13Z"/>'+
+    '<path fill="'+hair+'" d="M-11.6-3q-1.5-16 11.6-16 13 0 11.6 15-2-7-8-9-7 3-15 3z"/>'+
+    '<g fill="none" stroke="'+lens+'" stroke-width="1"><rect x="-9" y="-5" width="7.4" height="5.2" rx="1.8"/><rect x="1.6" y="-5" width="7.4" height="5.2" rx="1.8"/><path d="M-1.6-3.2h3.2"/></g>'+
+    '<circle cx="-5.3" cy="-2.4" r="1" fill="'+hair+'"/><circle cx="5.3" cy="-2.4" r="1" fill="'+hair+'"/>'+
+    '<path d="M-6.5-7.5h4m5 0h4" stroke="'+hair+'" stroke-width="1" stroke-linecap="round"/>'+
+    '<path d="M-3 6.5q3 1.3 6 0" stroke="'+shadow+'" fill="none" stroke-width="1.1" stroke-linecap="round"/>';
 }
 
-function jacket(): string {
+/** Schouders en borst voor het portret: werkjas over een licht overhemd, een pen in het borstzakje. */
+function shoulders(): string {
   const c=palette;
-  return '<path d="M-9-25-3-29h10l10 5-2 26h-28l1-23z" fill="'+c.shirt+'" stroke="'+c.edge+'" stroke-width="1.4" stroke-linejoin="round"/>'+
-    '<path d="M-3-28 2-23l5-6 4 2-6 9h-5l-7-8z" fill="'+c.trim+'"/><path d="M3-18v19" stroke="'+c.edge+'" stroke-width="1"/>'+
-    '<path d="M12-24-9-4" stroke="'+c.pocket+'" stroke-width="2.2" stroke-linecap="round"/>'+
-    '<rect x="-12" y="-10" width="10" height="9" rx="2" fill="'+c.pocket+'" stroke="#9e684e" stroke-width=".8"/>'+
-    '<path d="M-10-7h6" stroke="#fff0b3" stroke-width="1"/><path d="M8-11h4m-3 3h3" stroke="'+c.trim+'" stroke-width="1"/>';
+  return '<path d="M-21 6q0-14 11-17l6-2h8l6 2q11 3 11 17z" fill="'+c.jacket+'" stroke="'+c.edge+'" stroke-width="1.2" stroke-linejoin="round"/>'+
+    '<path d="M-5-13 0-4l5-9z" fill="'+c.shirt+'"/><path d="M-5-13-2-3M5-13 2-3" stroke="'+c.edge+'" stroke-width=".9"/>'+
+    '<rect x="6" y="-5" width="7" height="6" rx="1" fill="none" stroke="'+c.edge+'" stroke-width=".8"/><path d="M8-8v5" stroke="'+c.accent+'" stroke-width="1.6" stroke-linecap="round"/>';
+}
+
+/** Het lijf van de lopende Sam, met de voeten op hoogte 0. */
+function torso(): string {
+  const c=palette;
+  return '<path d="M-8-58q8-3 16 0l2 27q-10 2-20 0z" fill="'+c.jacket+'" stroke="'+c.edge+'" stroke-width="1.2" stroke-linejoin="round"/>'+
+    '<path d="M-3-58 0-53l3-5z" fill="'+c.shirt+'"/><path d="M0-53v20" stroke="'+c.edge+'" stroke-width=".8"/>'+
+    '<path d="M3-50v4" stroke="'+c.accent+'" stroke-width="1.4" stroke-linecap="round"/>';
 }
 
 function strideLeg(name: string, dx: number, back: boolean): string {
   const c=palette;
-  return '<g transform="translate('+dx+' -21)"><g class="sam-limb sam-leg '+name+'">'+
-    '<path d="M0 0l1 10-1 11" fill="none" stroke="'+(back?'#66748f':c.denim)+'" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>'+
-    '<path d="M-4 18h6l6 3q2 3-2 4H-4z" fill="'+c.shoe+'" stroke="'+c.edge+'" stroke-width=".9"/><path d="M0 21h3" stroke="#d27762" stroke-width="1.2"/>'+
+  return '<g transform="translate('+dx+' -31)"><g class="sam-limb sam-leg '+name+'">'+
+    '<path d="M0 0l1 15-1 13" fill="none" stroke="'+(back?c.trousersBack:c.trousers)+'" stroke-width="6.2" stroke-linecap="round" stroke-linejoin="round"/>'+
+    '<path d="M-3 26h6l5 2q1 3-2 3H-3z" fill="'+c.shoe+'"/>'+
     '</g></g>';
 }
 function strideArm(name: string, x: number, y: number, back: boolean): string {
-  return '<g transform="translate('+x+' '+y+')"><g class="sam-limb sam-arm '+name+'"><path d="M0 0l-2 7 3 6" fill="none" stroke="'+(back?'#236d73':palette.shirt)+'" stroke-width="5.6" stroke-linejoin="round" stroke-linecap="round"/>'+
-    '<circle cx="1" cy="14" r="2.7" fill="'+palette.skin+'"/></g></g>';
+  return '<g transform="translate('+x+' '+y+')"><g class="sam-limb sam-arm '+name+'"><path d="M0 0l-1 12 2 9" fill="none" stroke="'+(back?palette.jacketBack:palette.jacket)+'" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>'+
+    '<circle cx="1" cy="22.5" r="2.4" fill="'+palette.skin+'"/></g></g>';
 }
 
 export function samWalker(down: boolean, gesture: false | 'reach' | 'clicked' = false): string {
-  const arm = gesture ? '<g transform="translate(-9 -43)"><g class="sam-reach '+gesture+'"><path d="M0 0L14 '+(down?'-9':'3')+
-    'L33 '+(down?'-7':'14')+'" fill="none" stroke="'+palette.shirt+'" stroke-width="5.6" stroke-linecap="round" stroke-linejoin="round"/>'+
-    '<circle cx="33" cy="'+(down?-7:14)+'" r="3" fill="'+palette.skin+'"/></g></g>' : strideArm('sam-front',-9,-43,false);
+  /* De hand komt op dezelfde plek uit als eerst, zodat de scènes niet verschuiven. */
+  const arm = gesture ? '<g transform="translate(-5 -55)"><g class="sam-reach '+gesture+'"><path d="M0 0L14 '+(down?'2':'12')+
+    'L29 '+(down?'5':'26')+'" fill="none" stroke="'+palette.jacket+'" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>'+
+    '<circle cx="29" cy="'+(down?5:26)+'" r="2.6" fill="'+palette.skin+'"/></g></g>' : strideArm('sam-front',-5,-55,false);
   return '<g data-sam-walker-art transform="scale('+(down?-1:1)+' 1)"><g class="sam-walk-art" transform="scale(.86)">'+
-    strideLeg('sam-back',3,true)+strideArm('sam-back',8,-43,true)+strideLeg('sam-front',-3,false)+
-    '<g transform="translate(0 -20)">'+jacket()+'</g>'+arm+
-    '<g transform="translate(1 -57) scale(.71)">'+face(true)+'</g></g></g>';
+    strideLeg('sam-back',3,true)+strideArm('sam-back',5,-55,true)+strideLeg('sam-front',-3,false)+
+    torso()+arm+
+    '<g transform="translate(1 -68) scale(.52)">'+face(true)+'</g></g></g>';
 }
 
 export function samPortrait(): string {
-  return '<svg class="sam-portrait" viewBox="0 0 72 72" aria-hidden="true" focusable="false"><circle cx="36" cy="36" r="34" fill="#e1f4ee"/>'+
-    '<path d="M12 52h48m-8-35h8m-4-4v8" stroke="#83b9aa" stroke-width="1.5" stroke-linecap="round"/>'+
-    '<g transform="translate(34 63) scale(1.09)">'+jacket()+'</g><g transform="translate(35 34) scale(.97)">'+face(false)+'</g></svg>';
+  return '<svg class="sam-portrait" viewBox="0 0 72 72" aria-hidden="true" focusable="false"><defs><clipPath id="sam-rond"><circle cx="36" cy="36" r="34"/></clipPath></defs>'+
+    '<g clip-path="url(#sam-rond)"><circle cx="36" cy="36" r="34" fill="#e3e9ee"/>'+
+    '<g transform="translate(36 62)">'+shoulders()+'</g><g transform="translate(36 33)">'+face(false)+'</g></g></svg>';
 }
 
 /** De les waar de theorie van een hoofdstuk uit de leerlijn in staat. */

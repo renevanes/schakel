@@ -36,9 +36,9 @@ function load(): Saved {
 
 const ERRORS = (): Record<string, string> => ({
   'te-snel': t('Je stelt veel vragen achter elkaar. Wacht even en probeer het dan opnieuw.'),
-  vol: t('Het maatje heeft vandaag al heel veel vragen beantwoord. Probeer het morgen weer.'),
-  druk: t('Het maatje is even heel druk. Probeer het over een minuutje opnieuw.'),
-  'niet-ingesteld': t('Het maatje is nog niet klaar voor gebruik.'),
+  vol: t('Sam heeft vandaag al heel veel vragen beantwoord. Probeer het morgen weer.'),
+  druk: t('Sam is even erg druk. Probeer het over een minuut opnieuw.'),
+  'niet-ingesteld': t('Sam is nog niet klaar voor gebruik.'),
 });
 
 export function mountBuddy(): void {
@@ -59,7 +59,7 @@ export function mountBuddy(): void {
     '<form class="buddy-form"><textarea rows="2" maxlength="1000" required></textarea><button class="btn primary" type="submit"></button></form>' +
     '<p class="buddy-note"></p>';
   const q = <E extends HTMLElement>(s: string) => panel.querySelector<E>(s)!;
-  q('.sam-buddy-name small').textContent = buddyUrl ? t('AI-maatje') : t('Leshulp');
+  q('.sam-buddy-name small').textContent = buddyUrl ? t('AI-assistent') : t('Leshulp');
   q('.buddy-new').innerHTML = icon('plus') + t('Nieuw gesprek');
   q('.buddy-new').hidden = !buddyUrl;
   q('.buddy-close').innerHTML = icon('x') + t('Sluiten');
@@ -133,8 +133,8 @@ export function mountBuddy(): void {
     }
     if (!localStorageOk()) {
       const box = el(log, 'div', 'buddy-msg buddy-maatje');
-      el(box, 'p', '', t('Hoi, ik ben Sam, het AI-maatje van Schakel. Vraag me iets over de lessen, de onderdelen of de site.'));
-      el(box, 'p', '', t('Let op: je vraag gaat via internet naar een AI (Claude). Schrijf nooit je naam, adres, school of andere persoonlijke dingen. We bewaren de vragen zonder naam, om de lessen beter te maken.'));
+      el(box, 'p', '', t('Ik ben Sam, de AI-assistent van Schakel. Stel je vraag over de lessen, de onderdelen of de site.'));
+      el(box, 'p', '', t('Let op: je vraag gaat via internet naar een AI (Claude). Deel geen persoonsgegevens, zoals je naam of adres. We bewaren de vragen zonder naam, om de lessen beter te maken.'));
       const ok = el(box, 'button', 'btn primary', t('Begrepen')) as HTMLButtonElement;
       ok.type = 'button';
       ok.onclick = () => { try { localStorage.setItem(OK_KEY, '1'); } catch { /* dan vraagt hij het volgende keer weer */ } accepted = true; draw(); input.focus(); };
@@ -173,7 +173,7 @@ export function mountBuddy(): void {
   async function ask(question: string) {
     question = question.trim();
     if (!buddyUrl || !question || busy || !localStorageOk()) return;
-    if (!navigator.onLine) { say(t('Het maatje werkt alleen met internet. De lessen zelf werken ook zonder.')); return; }
+    if (!navigator.onLine) { say(t('Sam werkt alleen met internet. De lessen zelf werken ook zonder.')); return; }
     state.beurten.push({ rol: 'kind', tekst: question });
     busy = true;
     send.disabled = true;
@@ -200,7 +200,7 @@ export function mountBuddy(): void {
       busy = false;
       draw();
       const code = error instanceof Error ? error.message : '';
-      say(ERRORS()[code] ?? t('Het maatje kon nu geen antwoord geven. Controleer je internet en probeer het opnieuw.'));
+      say(ERRORS()[code] ?? t('Sam kon nu geen antwoord geven. Controleer je internet en probeer het opnieuw.'));
     } finally {
       busy = false;
       send.disabled = false;
