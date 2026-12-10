@@ -107,7 +107,7 @@ export const lessons3: Record<string, LessonText> = {
     deeper: [
       ['Why can it only go up to 15?', 'The register has four boxes. After 15 it rolls over to 0, just like the counter. A real computer has registers of 64 boxes.'],
       ['Instructions are numbers too', 'In a real computer the instructions are stored as numbers in the memory. Add might be 0001 and go back 0011. The computer reads the number and knows what to do.'],
-      ['Can you really build this computer?', 'Yes. It consists of the ticker, the counter, Plus and minus, the register and the digit display. You make the memory for the instructions with switches. Together that fits on two breadboards. That building lesson is still to come.'],
+      ['Can you really build this computer?', 'Yes. It consists of the ticker, the counter, Plus and minus, the register and the digit display. You make the memory for the instructions with switches. Together that fits on two breadboards. In the chapter The computer of Schakel you build a bigger one: 8-bit, with a memory chip. Choose Computer of Schakel above to try it on your screen first.'],
     ],
   },
   'de-omkeerder': {

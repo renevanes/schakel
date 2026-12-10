@@ -262,6 +262,12 @@ textarea.search[id^="tn-"], #otext, #treport { font: inherit; word-break: normal
 .cpu-parts span.on { border-color: var(--hl); background: var(--hl-soft); }
 .cpu-out { display: flex; align-items: center; gap: 16px; }
 .cpu-out .bignum { min-width: 2ch; }
+.cpu-row, .cpu8 .cpu-out { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.cpu8 .prog li { flex-wrap: wrap; row-gap: 4px; }
+.cpu8 .prog li > .note:last-child { margin-left: auto; }
+.cpu8 .lamps { gap: 6px; }
+.cpu8 .lamp i { width: 22px; height: 22px; }
+.cpu-label { font-size: 14px; color: var(--muted, inherit); min-width: 6.5em; }
 .prog { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 6px; }
 .prog li { display: flex; align-items: center; gap: 8px; padding: 4px 6px; border-radius: 10px; }
 .prog li.cur { background: var(--hl-soft); outline: 2px solid var(--hl); }

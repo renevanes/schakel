@@ -10,6 +10,7 @@ import { dailyGoal } from './practice';
 import { thumb } from './art';
 import { badgeLegend, lessonThumb, metaBadges } from './visuals';
 import { icon as btnIcon } from './icons';
+import { cpu8Sim } from './cpu8';
 import { monthCard } from './samen';
 import { kits } from './kits';
 import { dateText, shops } from './content/catalogus';
@@ -527,7 +528,29 @@ type Op = 'add' | 'sub' | 'jump' | 'stopz' | 'stop' | 'none';
 interface Instr { op: Op; n: number }
 const PROG_KEY = 'schakel.programma';
 
+const MODE_KEY = 'schakel.computer-soort';
+
+/** Kies tussen de kleine computer (4-bit) en de computer van Schakel (8-bit), die je ook echt bouwt. */
 export function computerSim(el: HTMLElement): void {
+  let big = false;
+  try { big = localStorage.getItem(scoped(MODE_KEY)) === '8'; } catch { /* klein */ }
+  const show = (): void => {
+    el.innerHTML = '<div class="row cpu-size" role="group" aria-label="' + t('Welke computer?') + '">' +
+      '<button class="chip" type="button" aria-pressed="' + !big + '" data-size="4">' + btnIcon('parts') + t('Klein (4-bit)') + '</button>' +
+      '<button class="chip" type="button" aria-pressed="' + big + '" data-size="8">' + btnIcon('chip') + t('Computer van Schakel (8-bit)') + '</button></div>' +
+      '<p class="note">' + (big ? t('Dit is de computer die je bouwt in het hoofdstuk De computer van Schakel: 8-bit, 16 plekken geheugen en dezelfde acht opdrachten.') : t('Een kleine computer met vier vakjes en makkelijke opdrachten. Klaar? Probeer dan de computer van Schakel.')) + '</p><div></div>';
+    const inner = el.lastElementChild as HTMLElement;
+    el.querySelectorAll<HTMLElement>('[data-size]').forEach((b) => b.addEventListener('click', () => {
+      big = b.dataset.size === '8';
+      try { localStorage.setItem(scoped(MODE_KEY), big ? '8' : '4'); } catch { /* alleen nu */ }
+      show();
+    }));
+    (big ? cpu8Sim : smallComputer)(inner);
+  };
+  show();
+}
+
+function smallComputer(el: HTMLElement): void {
   const OPS: Op[] = ['add', 'sub', 'jump', 'stopz', 'stop', 'none'];
   const name = (o: Op): string => ({ add: t('Tel op'), sub: t('Trek af'), jump: t('Ga naar stap'), stopz: t('Stop als het 0 is'), stop: t('Stop'), none: t('Niets') })[o];
   const empty = (): Instr[] => Array.from({ length: 8 }, () => ({ op: 'none' as Op, n: 1 }));

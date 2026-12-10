@@ -791,7 +791,7 @@ const raw: RawLesson[] = [
     deeper: [
       { level: 1, h: 'Waarom kan hij maar tot 15?', p: 'Het register heeft vier vakjes. Na 15 loopt het rond naar 0, net als de teller. Een echte computer heeft registers van 64 vakjes.' },
       { level: 1, h: 'Opdrachten zijn ook getallen', p: 'In een echte computer staan de opdrachten als getallen in het geheugen. Tel op is bijvoorbeeld 0001 en ga terug 0011. De computer leest het getal en weet wat hij moet doen.' },
-      { level: 2, h: 'Kun je deze computer echt bouwen?', p: 'Ja. Hij bestaat uit de tikker, de teller, Plus en min, het register en het cijferschermpje. Het geheugen voor de opdrachten maak je met schakelaars. Samen past dat op twee prikborden. Die bouwles komt nog.' },
+      { level: 2, h: 'Kun je deze computer echt bouwen?', p: 'Ja. Hij bestaat uit de tikker, de teller, Plus en min, het register en het cijferschermpje. Het geheugen voor de opdrachten maak je met schakelaars. Samen past dat op twee prikborden. In het hoofdstuk De computer van Schakel bouw je een grotere: 8-bit, met een geheugenchip. Kies hierboven Computer van Schakel om hem eerst op je scherm te proberen.' },
     ],
     challenge: 'Schrijf een programma dat aftelt van 9 naar 0 en dan stopt.',
     coach: 'Laat je kind eerst op papier voorspellen wat het programma doet, en het dan uitvoeren. Het verschil tussen het plan en wat de computer doet is precies hoe programmeurs fouten vinden.',
