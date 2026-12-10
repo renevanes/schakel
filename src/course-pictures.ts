@@ -109,6 +109,9 @@ export function theoryPicture(slug: string, index: number): string {
     'de-vinger-die-aanwijst:0':[t('De teller wijst de plek aan die aan de beurt is.'),'#klok','|','*3','|','#geheugen'],
     'de-vinger-die-aanwijst:1':[t('Na 15 begint de teller weer bij 0.'),'14','|','15','|','*0'],
     'de-vinger-die-aanwijst:2':[t('De kiezer laat jou of de teller door.'),t('jij'),t('teller'),'|','*'+t('teller'),'|','#geheugen'],
+    'opdracht-voor-opdracht:0':[t('Halen: van het geheugen naar het opdrachtregister.'),'#geheugen','|','*17','|','#processor'],
+    'opdracht-voor-opdracht:1':[t('De grote helft zegt wat, de kleine helft met welke plek.'),'0001','0001','|','*1 · 1'],
+    'opdracht-voor-opdracht:2':[t('Halen, doen, halen, doen.'),'#klok','|',t('halen'),'|',t('doen'),'|','*'+t('halen')],
     'een-opdracht-onthouden:2':[t('Klok, rekenhart en geheugen: een computer in het klein.'),'#klok','|','#opteller','|','#geheugen','|','#processor'],
   };
   const entry=cases[slug+':'+index]; return entry?picture(entry):'';

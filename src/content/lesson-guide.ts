@@ -35,6 +35,7 @@ const estimates: Record<string, Estimate> = {
   'de-rekenmachine-van-255': [90, 150, 3],
   'de-geheugenchip': [60, 90, 2],
   'de-programmateller': [75, 120, 3],
+  'halen-en-doen': [90, 150, 3],
 };
 
 export function lessonEstimate(slug: string): Estimate {

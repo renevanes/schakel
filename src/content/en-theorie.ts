@@ -421,6 +421,19 @@ export const theoryEn: Record<string, TheoryText> = {
       ['What does the chooser do?', ['It lets one of two inputs through', 'It adds up', 'It remembers a number'], 'The 74HC157 chooses: your leads or the counter.'],
     ],
   },
+  'opdracht-voor-opdracht': {
+    title: 'Instruction by instruction', sub: 'Fetch and do',
+    cards: [
+      ['Fetch', 'The computer fetches the instruction from the place the counter points at, and puts it in the instruction register. Then the counter moves one on.'],
+      ['Do', 'The control looks at the instruction in the register and carries it out. The big half says what, the small half which place.'],
+      ['Again and again', 'Fetch, do, fetch, do. A memory box remembers which of the two is next. Every computer works like this, including the one in your phone.'],
+    ],
+    quiz: [
+      ['How many ticks does one instruction take in your computer?', ['2', '1', '8'], 'One tick to fetch and one to do.'],
+      ['When does the program counter move one on?', ['At Fetch', 'At Do', 'At every tick'], 'At Fetch. That way it moves one place per instruction.'],
+      ['The instruction register holds 35. What does the big half say?', ['Instruction 2', 'Place 3', 'Instruction 35'], '35 = 32 + 3. The big half is 2 (32 = 2 × 16), the small half is 3.'],
+    ],
+  },
   'een-opdracht-onthouden': {
     title: 'Remembering an instruction', sub: 'Four buttons, two bits',
     cards: [
