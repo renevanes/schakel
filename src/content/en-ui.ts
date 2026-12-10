@@ -2137,4 +2137,8 @@ export const ui: Record<string, string> = {
   "Halen, doen, halen, doen.": "Fetch, do, fetch, do.",
   "halen": "fetch",
   "doen": "do",
+  "20 is opdracht 1 met plek 4.": "20 is instruction 1 with place 4.",
+  "De vertaler maakt één draadje laag.": "The translator makes one lead low.",
+  "Laad en daarna Toon.": "Load and then Show.",
+  "Laad": "Load",
 };

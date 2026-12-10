@@ -127,6 +127,10 @@ export const niveausEn: LevelTexts = {
     bouwer: { learn: 'Every instruction takes two ticks: Fetch puts the instruction in the instruction register, Do carries it out.', snap: 'A 74HC74 changes phase at every tick. At Fetch the instruction register (two 74HC161) loads the bus and the program counter moves one on. At Do the register holds the instruction for the control.' },
     maker: { learn: 'A two-phase fetch-execute cycle with a toggle flip-flop and an 8-bit instruction register.', snap: 'The 74HC74 is wired as a T flip-flop (D = /Q). /Q drives ENP/ENT of the PC, Q drives LOAD of the IR (active low), so both act on the same edge: IR ← M[PC], PC ← PC + 1. The high nibble is the opcode, the low nibble the operand address.' },
   },
+  'de-vertaler': {
+    bouwer: { learn: 'A decoder turns the big half of the instruction into one control lead. Load and Show are your first instructions.', snap: 'At Do the 74HC138 makes exactly one output low. Output 1 makes the working number load the bus, output 5 makes the output take over the working number. A second chooser sends the place from the instruction to the memory at Do.' },
+    maker: { learn: 'Instruction decoding with a 74HC138, gated by the execute phase, plus an address mux for the operand.', snap: 'The opcode (IR[6:4]) goes to A0-A2, IR[7] to /E1 so opcodes 8-15 do nothing, and the execute phase to E3. The active-low outputs go straight to /LOAD of the registers. In the execute phase a 157 selects IR[3:0] as the memory address: direct addressing.' },
+  },
 
 
 

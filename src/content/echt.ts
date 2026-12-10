@@ -40,4 +40,5 @@ export const realWorld: Record<string, RealWorld> = {
   'de-geheugenchip': { icon: 'chip', nl: 'In elke computer en spelcomputer zitten zulke geheugenchips, alleen met miljarden plekken.', en: 'Every computer and game console has memory chips like this, only with billions of places.' },
   'de-programmateller': { icon: 'washer', nl: 'Een wasmachine weet ook steeds welke stap aan de beurt is: weken, wassen, spoelen, centrifugeren.', en: 'A washing machine also always knows which step is next: soak, wash, rinse, spin.' },
   'halen-en-doen': { icon: 'cpu', nl: 'De processor in je telefoon doet dit miljarden keren per seconde: halen, doen.', en: 'The processor in your phone does this billions of times per second: fetch, do.' },
+  'de-vertaler': { icon: 'cpu', nl: 'Een spelcomputer leest zijn spel ook als getallen die opdrachten zijn.', en: 'A game console also reads its game as numbers that are instructions.' },
 };

@@ -1,0 +1,1 @@
+Nieuwe les De vertaler: je computer voert zijn eerste programma uit, met de opdrachten Laad en Toon, een werkgetal en een uitgang.
