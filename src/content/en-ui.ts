@@ -2176,4 +2176,5 @@ export const ui: Record<string, string> = {
   "Computer van Schakel (8-bit)": "Computer of Schakel (8-bit)",
   "Dit is de computer die je bouwt in het hoofdstuk De computer van Schakel: 8-bit, 16 plekken geheugen en dezelfde acht opdrachten.": "This is the computer you build in the chapter The computer of Schakel: 8-bit, 16 places of memory and the same eight instructions.",
   "Een kleine computer met vier vakjes en makkelijke opdrachten. Klaar? Probeer dan de computer van Schakel.": "A small computer with four boxes and easy instructions. Done? Then try the computer of Schakel.",
+  'Vraag het Sam': "Ask Sam",
 };

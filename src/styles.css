@@ -973,3 +973,14 @@ label.check input { width: 22px; height: 22px; accent-color: var(--ok); flex: no
 .account details > summary::-webkit-details-marker { display: none; }
 .account details > summary::before { content: '›'; font-size: 22px; transition: transform .15s; }
 .account details[open] > summary::before { transform: rotate(90deg); }
+
+/* Sam op elke pagina: een ronde knop rechtsonder, boven het menu. In een les schuift hij boven de knoppen Terug en Verder. */
+.buddy-open { position: fixed; right: 12px; bottom: calc(var(--dock-h, 90px) + 12px); z-index: 6; width: 58px; height: 58px; padding: 0; border-radius: 50%; border: 2px solid var(--brand); background: var(--surface); box-shadow: 0 4px 14px rgba(0, 0, 0, 0.22); cursor: pointer; }
+.buddy-open[hidden] { display: none; }
+.buddy-open .sam-portrait { width: 100%; height: 100%; display: block; }
+.buddy-open:focus-visible { outline: 3px solid var(--hl); outline-offset: 2px; }
+body.has-buddy { padding-bottom: calc(190px + env(safe-area-inset-bottom, 0px)); }
+@media (min-height: 700px) {
+  body:has(#card .row > .btn.primary:is([data-go], [data-step], [data-test], [data-done], [data-help], [data-rebuild]), #view > .row > .btn.primary[data-nav], #view .stack > .row > .btn.primary[data-nav]) .buddy-open { bottom: calc(var(--dock-h, 90px) + 92px); }
+}
+@media print { .buddy-open { display: none; } }

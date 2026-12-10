@@ -18,6 +18,13 @@ export function rememberBuddyLesson(hash: string, view: HTMLElement, lessonTitle
   if (title) lastLesson = { hash, title, summary: buddyUrl ? pageSummary(view.innerText) : '' };
 }
 
+/** Waar de vraag over gaat: de pagina waar je nu bent. Vanuit Meer is dat de laatst geopende les. */
+function pageContext(): { pagina: string; paginatekst: string } {
+  const hash = location.hash || '#start';
+  if (lastLesson && /^#meer/.test(hash)) return { pagina: lastLesson.hash.slice(1), paginatekst: lastLesson.summary };
+  return { pagina: hash.slice(1), paginatekst: pageSummary(document.getElementById('view')?.innerText ?? '') };
+}
+
 interface Saved { sessie: string; beurten: Turn[] }
 function load(): Saved {
   try {
@@ -65,6 +72,21 @@ export function mountBuddy(): void {
     t('Sam is een computer (AI) en kan zich vergissen. Kijk het na in de les.') :
     t('Deze tips werken ook zonder internet.');
   document.body.append(panel);
+
+  /* Met een chatserver staat Sam op elke pagina klaar: een ronde knop rechtsonder, boven het menu. */
+  const open = document.createElement('button');
+  if (buddyUrl) {
+    open.type = 'button';
+    open.className = 'buddy-open';
+    open.dataset.lessonHelp = '';
+    open.setAttribute('aria-haspopup', 'dialog');
+    open.setAttribute('aria-controls', 'buddy');
+    open.setAttribute('aria-label', t('Vraag het Sam'));
+    open.title = t('Vraag het Sam');
+    open.innerHTML = samPortrait();
+    document.body.append(open);
+    document.body.classList.add('has-buddy');
+  }
 
   const el = (parent: HTMLElement, tag: string, cls: string, text = '') => {
     const node = document.createElement(tag);
@@ -162,7 +184,7 @@ export function mountBuddy(): void {
       const res = await fetch(buddyUrl + '/chat', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ taal: lang, sessie: state.sessie, pagina: (lastLesson?.hash || location.hash || '#start').slice(1), paginatekst: lastLesson?.summary ?? '', beurten: forServer(state.beurten) }),
+        body: JSON.stringify({ taal: lang, sessie: state.sessie, ...pageContext(), beurten: forServer(state.beurten) }),
       });
       const data = await res.json().catch(() => ({})) as { id?: string; antwoord?: string; fout?: string };
       if (!res.ok || !data.antwoord) throw Error(data.fout ?? 'fout');
@@ -188,6 +210,8 @@ export function mountBuddy(): void {
   let trigger: HTMLElement | null = null;
   function toggle(to: boolean, returnFocus = true) {
     panel.hidden = !to;
+    open.hidden = to;
+    open.setAttribute('aria-expanded', String(to));
     if (to) {
       draw();
       const target = !buddyUrl ? q('h2') : form.hidden ? panel.querySelector<HTMLElement>('.buddy-log .btn') : input;
