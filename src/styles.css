@@ -1051,3 +1051,7 @@ body.has-buddy { padding-bottom: calc(190px + env(safe-area-inset-bottom, 0px));
   #view:has(#diploma) > :not(#diploma) { display: none !important; }
   .diploma { border-color: #000; outline-color: #999; opacity: 1; color: #000; }
 }
+/* Puzzel van de dag (src/puzzle.ts). */
+.puzzle .gate-hole { fill: var(--hl-soft); stroke: var(--hl); stroke-width: 2; stroke-dasharray: 5 4; }
+.truth { border-collapse: collapse; margin: 0 auto; font-family: var(--mono); }
+.truth th, .truth td { padding: 6px 14px; border-bottom: 1px solid var(--line); text-align: center; }
