@@ -12,6 +12,7 @@ import { PICO_NOTE } from './content/pico-lessen';
 import { linkTo, sharePanel, wireShare } from './share';
 import { galleryOffer, wireGalleryOffer } from './galerij';
 import { samPanel, wireSam } from './sam-schrijft';
+import { flashButton, flashNote, runFlash } from './board-flash';
 import { icon } from './icons';
 import { lang, t } from './i18n';
 import { levelName, levelOf } from './levels';
@@ -182,7 +183,7 @@ export function mountBench(host: HTMLElement, bench: Bench): { stop: () => void;
     (picoMode ? '<div class="shell-box"><p class="note">' + t('Shell: wat de Pico naar je computer schrijft') + '</p><pre class="shell" aria-live="polite"></pre></div>' : '') +
     '<p class="say code-say" aria-live="polite"></p></div>' +
     '<div class="bench-code stack"><div class="slots"></div><datalist id="code-vars"></datalist>' +
-    '<details class="card fold py"' + (level === 'ontdekker' ? '' : ' open') + '><summary>' + t('Zo ziet het eruit in Python') + '</summary><pre class="pycode"></pre><div class="row"><button type="button" class="btn" data-copy>' + icon('copy') + t('Kopieer de code') + '</button></div></details></div></div>' +
+    '<details class="card fold py"' + (level === 'ontdekker' ? '' : ' open') + '><summary>' + t('Zo ziet het eruit in Python') + '</summary><pre class="pycode"></pre><div class="row">' + flashButton(picoMode ? 'pico' : 'microbit').replace('btn primary', 'btn') + '<button type="button" class="btn" data-copy>' + icon('copy') + t('Kopieer de code') + '</button></div></details></div></div>' +
     '<div class="sheet-blocks" hidden><div class="card stack"><h3>' + t('Kies een blok') + '</h3>' +
     (Object.keys(GROUP_NAME) as (keyof typeof GROUP_NAME)[]).filter((g) => (g !== 'robot' || world) && (g !== 'pinnen' || kit) && (!picoMode || g !== 'robot')).map((g) => '<p class="note">' + GROUP_NAME[g]() + '</p><div class="pal">' + PALETTE.filter((x) => x.group === g && (!picoMode || !NOT_ON_PICO.includes(x.kind))).map((x) => '<button type="button" class="pal-b g-' + g + '" data-make="' + x.kind + '">' + blockName(x) + '</button>').join('') + '</div>').join('') +
     '<button type="button" class="btn" data-close>' + icon('x') + t('Sluiten') + '</button></div></div>';
@@ -257,6 +258,7 @@ export function mountBench(host: HTMLElement, bench: Bench): { stop: () => void;
     }
     else if (b.dataset.shake !== undefined) { runner?.shake(); if (!runner) say.textContent = t('Druk eerst op Start.'); }
     else if (b.dataset.copy !== undefined) { void navigator.clipboard?.writeText(toPython(p, kit)).then(() => { say.textContent = t('De Python-code staat op je klembord.'); }); }
+    else if (b.dataset.flash) void runFlash(b as HTMLButtonElement, toPython(p, kit));
     else if (b.dataset.add) { target = b.dataset.add; sheet.hidden = false; sheet.querySelector<HTMLElement>('button')?.focus(); }
     else if (b.dataset.close !== undefined) { sheet.hidden = true; }
     else if (b.dataset.make) { (at(p, target) as Stmt[]).push(PALETTE.find((x) => x.kind === b.dataset.make)!.make()); sheet.hidden = true; changed(true); }
@@ -441,6 +443,7 @@ export function renderCodeLesson(slug: string): void {
       $('#bench').insertAdjacentHTML('beforebegin', '<div class="code-msg undo-msg"><p>' + t('Het voorbeeld staat klaar en draait. Kijk wat elk blok doet, en verander er iets aan.') + '</p><button type="button" class="btn" data-undo>' + icon('undo') + t('Terug naar mijn eigen blokken') + '</button></div>');
     } else if (b.dataset.undo !== undefined && undo) { Object.assign(program, undo); undo = null; save(); bench.restart(); view.querySelector('.undo-msg')?.remove(); }
     else if (b.dataset.copyCode !== undefined) { void navigator.clipboard?.writeText(toPython(program, L.kit)).then(() => { b.lastChild!.textContent = t('Gekopieerd'); }); }
+    else if (b.dataset.flash) void runFlash(b as HTMLButtonElement, toPython(program, L.kit));
     else if (b.dataset.real !== undefined) { const award = earn('build', L.slug); b.closest('.real')!.insertAdjacentHTML('beforeend', award + '<p class="say">' + t('Top! Deze les staat nu op Echt gebouwd.') + '</p>'); b.remove(); }
   };
 }
@@ -457,12 +460,12 @@ function verderHtml(L: CodeLessonDef, lv: { snap: [string, string] } | null, sol
     '<div class="card stack"><h2>' + icon('star') + t('Probeer ook') + '</h2><p>' + w(L.challenge) + '</p></div>' +
     (isPico(L.kit) ? picoReal(L) :
     '<div class="card stack real"><h3>' + icon('wrench') + t('Op je echte bordje') + '</h3><ol class="plain"><li>' + t('Kopieer de Python-code met de knop hieronder.') + '</li><li>' + t('Open op een computer de Python-editor van micro:bit en plak de code erin.') + '</li><li>' + t('Sluit je bordje aan met een USB-kabel en kies Send to micro:bit.') + '</li></ol>' +
-    (L.kit ? '<p class="note">' + t('Sluit eerst de onderdelen aan zoals naast het bordje op je scherm staat: elk onderdeel op zijn eigen aansluiting, en de min (GND) van alles aan elkaar.') + '</p>' : '') + (L.world ? '<p class="note">' + t('Zet daarna je bordje in de robotauto, zet de auto aan en zet hem op de grond met genoeg ruimte.') + '</p>' : '') + '<p class="note">' + t('Wat je dan ziet: ') + w(L.real) + '</p><div class="row"><button type="button" class="btn" data-copy-code>' + icon('copy') + '<span>' + t('Kopieer de code') + '</span></button><a class="btn" href="https://python.microbit.org/" target="_blank" rel="noopener">' + icon('next') + t('Open de Python-editor') + '</a><button type="button" class="btn primary" data-real>' + icon('check') + t('Het werkt op mijn echte bordje') + '</button></div></div>');
+    (L.kit ? '<p class="note">' + t('Sluit eerst de onderdelen aan zoals naast het bordje op je scherm staat: elk onderdeel op zijn eigen aansluiting, en de min (GND) van alles aan elkaar.') + '</p>' : '') + (L.world ? '<p class="note">' + t('Zet daarna je bordje in de robotauto, zet de auto aan en zet hem op de grond met genoeg ruimte.') + '</p>' : '') + '<p class="note">' + t('Wat je dan ziet: ') + w(L.real) + '</p>' + flashNote() + '<div class="row">' + flashButton('microbit') + '<button type="button" class="btn" data-copy-code>' + icon('copy') + '<span>' + t('Kopieer de code') + '</span></button><a class="btn" href="https://python.microbit.org/" target="_blank" rel="noopener">' + icon('next') + t('Open de Python-editor') + '</a><button type="button" class="btn primary" data-real>' + icon('check') + t('Het werkt op mijn echte bordje') + '</button></div></div>');
 }
 /** Zo zet je de code op een echte Pico: met Thonny, een gratis programma voor de computer. */
 function picoReal(L: CodeLessonDef): string {
   return '<div class="card stack real"><h3>' + icon('wrench') + t('Op je echte Pico') + '</h3><ol class="plain"><li>' + t('Bouw eerst de onderdelen op het prikbord zoals in de opdracht staat.') + '</li><li>' + t('Installeer op een computer het gratis programma Thonny. Kies rechtsonder MicroPython (Raspberry Pi Pico).') + '</li><li>' + t('Houd de witte knop BOOTSEL ingedrukt terwijl je de USB-kabel insteekt. De eerste keer zet Thonny dan MicroPython op je Pico.') + '</li><li>' + t('Kopieer de Python-code met de knop hieronder, plak hem in Thonny en druk op de groene Run-knop.') + '</li></ol>' +
-    '<p class="note">' + t('Wat je dan ziet: ') + w(L.real) + '</p><div class="row"><button type="button" class="btn" data-copy-code>' + icon('copy') + '<span>' + t('Kopieer de code') + '</span></button><a class="btn" href="https://thonny.org/" target="_blank" rel="noopener">' + icon('next') + t('Naar de site van Thonny') + '</a><button type="button" class="btn primary" data-real>' + icon('check') + t('Het werkt op mijn echte bordje') + '</button></div></div>';
+    '<p class="note">' + t('Wat je dan ziet: ') + w(L.real) + '</p>' + flashNote() + '<div class="row">' + flashButton('pico') + '<button type="button" class="btn" data-copy-code>' + icon('copy') + '<span>' + t('Kopieer de code') + '</span></button><a class="btn" href="https://thonny.org/" target="_blank" rel="noopener">' + icon('next') + t('Naar de site van Thonny') + '</a><button type="button" class="btn primary" data-real>' + icon('check') + t('Het werkt op mijn echte bordje') + '</button></div></div>';
 }
 
 /* ---------- De labs: vrij programmeren, met of zonder robotauto, en de uitdaging van de maand ---------- */
