@@ -129,6 +129,10 @@ export const niveausNl: LevelTexts = {
     bouwer: { learn: 'Een programmateller wijst de plek aan die aan de beurt is. Een kiezer bepaalt of jij of de teller het adres maakt.', snap: 'De 74HC161 telt bij elke tik één verder. De 74HC157 laat jouw draadjes of de teller door naar de adrespootjes van de geheugenchip. Zo leest de computer zijn programma plek voor plek.' },
     maker: { learn: 'Een 4-bit program counter (74HC161) met een 2:1-multiplexer (74HC157) op de adresbus.', snap: 'De PC incrementeert op de stijgende klokflank (ENP/ENT hoog, LOAD hoog); CLR is asynchroon. De mux kiest tussen handmatige adresinvoer en de PC, zoals de run/program-schakelaar van vroege homebrew-computers. Een JMP wordt later een synchrone LOAD van de PC.' },
   },
+  'halen-en-doen': {
+    bouwer: { learn: 'Elke opdracht kost twee tikken: Halen zet de opdracht in het opdrachtregister, Doen voert hem uit.', snap: 'Een 74HC74 wisselt bij elke tik van fase. Bij Halen laadt het opdrachtregister (twee 74HC161) de bus en telt de programmateller één verder. Bij Doen houdt het register de opdracht vast voor de besturing.' },
+    maker: { learn: 'Een twee-fasen fetch-execute-cyclus met een toggle-flipflop en een 8-bit instructieregister.', snap: 'De 74HC74 is als T-flipflop geschakeld (D = /Q). /Q stuurt ENP/ENT van de PC, Q stuurt LOAD van het IR (actief laag), zodat beide op dezelfde flank werken: IR ← M[PC], PC ← PC + 1. De hoge nibble is de opcode, de lage nibble het operand-adres.' },
+  },
 
 
 

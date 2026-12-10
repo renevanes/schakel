@@ -123,6 +123,10 @@ export const niveausEn: LevelTexts = {
     bouwer: { learn: 'A program counter points at the place whose turn it is. A chooser decides whether you or the counter makes the address.', snap: 'The 74HC161 moves one on at every tick. The 74HC157 lets your leads or the counter through to the address pins of the memory chip. That way the computer reads its program place by place.' },
     maker: { learn: 'A 4-bit program counter (74HC161) with a 2:1 multiplexer (74HC157) on the address bus.', snap: 'The PC increments on the rising clock edge (ENP/ENT high, LOAD high); CLR is asynchronous. The mux selects between manual address entry and the PC, like the run/program switch of early homebrew computers. A JMP will later become a synchronous LOAD of the PC.' },
   },
+  'halen-en-doen': {
+    bouwer: { learn: 'Every instruction takes two ticks: Fetch puts the instruction in the instruction register, Do carries it out.', snap: 'A 74HC74 changes phase at every tick. At Fetch the instruction register (two 74HC161) loads the bus and the program counter moves one on. At Do the register holds the instruction for the control.' },
+    maker: { learn: 'A two-phase fetch-execute cycle with a toggle flip-flop and an 8-bit instruction register.', snap: 'The 74HC74 is wired as a T flip-flop (D = /Q). /Q drives ENP/ENT of the PC, Q drives LOAD of the IR (active low), so both act on the same edge: IR ← M[PC], PC ← PC + 1. The high nibble is the opcode, the low nibble the operand address.' },
+  },
 
 
 

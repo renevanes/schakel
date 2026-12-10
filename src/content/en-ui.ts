@@ -2132,4 +2132,9 @@ export const ui: Record<string, string> = {
   "De kiezer laat jou of de teller door.": "The chooser lets you or the counter through.",
   "jij": "you",
   "teller": "counter",
+  "Halen: van het geheugen naar het opdrachtregister.": "Fetch: from the memory to the instruction register.",
+  "De grote helft zegt wat, de kleine helft met welke plek.": "The big half says what, the small half which place.",
+  "Halen, doen, halen, doen.": "Fetch, do, fetch, do.",
+  "halen": "fetch",
+  "doen": "do",
 };

@@ -17,6 +17,7 @@ function memoryLogic(s: State, prev: Leds = {}): Leds {
   let shown: number;
   if (s.S) { shown = num(s, 'D'); out['_m' + place] = shown; } else shown = out['_m' + place] ?? 0;
   for (let i = 0; i < 8; i++) out['Q' + (i + 1)] = (shown >> i) & 1;
+  out._read = shown;
   return out;
 }
 
@@ -26,7 +27,23 @@ function counterLogic(s: State, prev: Leds = {}, was: State = {}): Leds {
   if (s.W) pc = 0; else if (s.T && !was.T) pc = (pc + 1) & 15;
   const out = memoryLogic({ ...s, ...numState('P', s.H ? pc : num(s, 'P'), 4) }, prev);
   for (let i = 0; i < 4; i++) out['A' + (i + 1)] = (pc >> i) & 1;
+  delete out._read;
   out._pc = pc;
+  return out;
+}
+
+/** Halen en doen: elke tik wisselt de fase. Bij Halen neemt het opdrachtregister het getal van de bus over en telt de teller één verder. */
+function fetchLogic(s: State, prev: Leds = {}, was: State = {}): Leds {
+  let pc = prev._pc ?? 0, f = prev._f ?? 0, ir = prev._ir ?? 0;
+  if (s.W) { pc = 0; f = 0; ir = 0; } else if (s.T && !was.T) {
+    if (!f) { ir = memoryLogic({ ...was, ...numState('P', was.H ? pc : num(was, 'P'), 4), S: false }, prev)._read; pc = (pc + 1) & 15; }
+    f = f ? 0 : 1;
+  }
+  const out = memoryLogic({ ...s, ...numState('P', s.H ? pc : num(s, 'P'), 4) }, prev);
+  delete out._read;
+  for (let i = 0; i < 4; i++) out['A' + (i + 1)] = (pc >> i) & 1;
+  for (let i = 0; i < 8; i++) out['I' + (i + 1)] = (ir >> i) & 1;
+  Object.assign(out, { halen: +!f, doen: f, _pc: pc, _f: f, _ir: ir });
   return out;
 }
 
@@ -124,7 +141,7 @@ export function computer(): Built {
       why: ['Na het aanzetten staan er willekeurige getallen in het geheugen. Schrijf eerst je eigen getallen erin.', 'After switching on there are random numbers in the memory. Write your own numbers into it first.'],
       without: ['Zonder voeding gebeurt er niets.', 'Without power nothing happens.'] });
     later.plek = plek;
-    finish(geheugenchip(), specs, 1, memoryLogic);
+    finish(geheugenchip(), specs, 1, (st, prev) => { const o = memoryLogic(st, prev); delete o._read; return o; });
     P.name('A0', pins[0]); P.name('A1', pins[1]); P.name('A2', pins[2]); P.name('A3', pins[3]);
   }
 
@@ -142,7 +159,9 @@ export function computer(): Built {
     specs.push({ title: ['Druk drie blokjes in op bord 2, inkepingen naar rij 1: een 74HC161, een 74HC157 en een 74HC14. Geef ze stroom, elk met een schijfje.', 'Press three blocks into board 2, notches towards row 1: a 74HC161, a 74HC157 and a 74HC14. Power them, each with a disc.'], add: [U3, U4, U5, ...k.supply('U3'), ...k.supply('U4'), ...k.supply('U5')],
       why: ['De 74HC161 wordt de programmateller: hij wijst aan welke plek aan de beurt is. De 74HC157 is de kiezer. De 74HC14 maakt van een druk op de knop één nette tik.', 'The 74HC161 becomes the program counter: it points at the place whose turn it is. The 74HC157 is the chooser. The 74HC14 turns a press of the button into one clean tick.'],
       without: ['Zonder stroom doen de blokjes niets. Zonder schijfje telt de teller soms een stap te veel.', 'Without power the blocks do nothing. Without the disc the counter sometimes counts one step too many.'] });
-    specs.push({ title: ['Zet de teller op tellen: pootjes 7, 9 en 10 naar plus. Pootjes 3 tot en met 6 naar min.', 'Set the counter to count: pins 7, 9 and 10 to plus. Pins 3 to 6 to minus.'], add: [...k.ties(['U3.7', 'U3.9', 'U3.10'], '+'), ...k.ties(['U3.3', 'U3.4', 'U3.5', 'U3.6'], '-')],
+    const enable = k.ties(['U3.7', 'U3.10'], '+');
+    later.enable = enable;
+    specs.push({ title: ['Zet de teller op tellen: pootjes 7, 9 en 10 naar plus. Pootjes 3 tot en met 6 naar min.', 'Set the counter to count: pins 7, 9 and 10 to plus. Pins 3 to 6 to minus.'], add: [...enable, k.tie('U3.9', '+'), ...k.ties(['U3.3', 'U3.4', 'U3.5', 'U3.6'], '-')],
       why: ['Met 7 en 10 op plus telt de teller bij elke tik één verder. Met 9 op plus laadt hij niets. De pootjes 3 tot en met 6 gebruik je pas later, bij Spring.', 'With 7 and 10 on plus the counter moves one on at every tick. With 9 on plus it loads nothing. You only use pins 3 to 6 later, for Jump.'],
       without: ['Zweeft een van deze pootjes, dan telt de teller soms niet of springt hij naar een rare plek.', 'If one of these pins floats, the counter sometimes does not count or jumps to a strange place.'] });
     const T = k.button(32, 'T', 2), tnode = onBoard(2, 'e32');
@@ -180,6 +199,58 @@ export function computer(): Built {
       why: ['Na het aanzetten staat de teller ergens. Terug zet hem op plek 0.', 'After switching on the counter points somewhere. Back puts it on place 0.'],
       without: ['Zonder voeding gebeurt er niets.', 'Without power nothing happens.'] });
     finish(programmateller(), specs, 2, counterLogic);
+  }
+
+  /* ----- Les: Halen en doen ----- */
+  {
+    const specs: Spec[] = [];
+    specs.push(carry(later.enable,
+      ['Je computer van de vorige les. Trek de draadjes van pootje 7 en pootje 10 van de teller op bord 2 naar plus eruit.', 'Your computer from the previous lesson. Pull out the leads from pin 7 and pin 10 of the counter on board 2 to plus.'],
+      ['De teller mag niet meer bij elke tik verder. Straks zegt een geheugenvakje wanneer het mag: alleen bij Halen.', 'The counter may no longer move on at every tick. Soon a memory box says when it may: only at Fetch.'],
+      ['Blijven ze zitten, dan duwen ze tegen het geheugenvakje in. Dan telt de teller twee keer per opdracht.', 'If they stay in, they push against the memory box. Then the counter counts twice per instruction.']));
+    specs.push({ title: ['Leg bord 3 rechts naast bord 2 en geef het stroom.', 'Place board 3 to the right of board 2 and give it power.'], add: k.board(3),
+      why: ['Op bord 3 komt de besturing: het deel dat zegt wat er bij elke tik gebeurt.', 'Board 3 gets the control: the part that says what happens at every tick.'],
+      without: ['Zonder deze draadjes heeft bord 3 geen stroom, of maar op een deel van de rijen.', 'Without these leads board 3 has no power, or only on part of its rails.'] });
+    const U6 = k.chip('74HC74', 2, 'U6', 3), U7 = k.chip('74HC161', 11, 'U7', 3), U8 = k.chip('74HC161', 21, 'U8', 3);
+    specs.push({ title: ['Druk drie blokjes in op bord 3, inkepingen naar rij 1: een 74HC74 en twee 74HC161. Geef ze stroom, elk met een schijfje.', 'Press three blocks into board 3, notches towards row 1: a 74HC74 and two 74HC161. Power them, each with a disc.'], add: [U6, U7, U8, ...k.supply('U6'), ...k.supply('U7'), ...k.supply('U8')],
+      why: ['Het geheugenvakje in de 74HC74 onthoudt de fase: Halen of Doen. De twee 74HC161 worden samen het opdrachtregister: daar staat de opdracht die de computer nu uitvoert.', 'The memory box in the 74HC74 remembers the phase: Fetch or Do. The two 74HC161 together become the instruction register: it holds the instruction the computer is carrying out now.'],
+      without: ['Zonder stroom doen de blokjes niets.', 'Without power the blocks do nothing.'] });
+    specs.push({ title: ['Het vakje Fase: pootje 4 naar plus, pootje 6 terug naar pootje 2. Het tweede vakje gebruik je niet: pootjes 10 en 13 naar plus, 11 en 12 naar min.', 'The Phase box: pin 4 to plus, pin 6 back to pin 2. You do not use the second box: pins 10 and 13 to plus, 11 and 12 to minus.'],
+      add: [k.tie('U6.4', '+'), k.wire('U6.6', 'U6.2'), ...k.ties(['U6.10', 'U6.13'], '+'), ...k.ties(['U6.11', 'U6.12'], '-')],
+      why: ['Pootje 6 is het omgekeerde van wat het vakje onthoudt. Gaat dat terug naar de ingang, dan wisselt het vakje bij elke tik: Halen, Doen, Halen, Doen.', 'Pin 6 is the opposite of what the box remembers. When that goes back to the input, the box flips at every tick: Fetch, Do, Fetch, Do.'],
+      without: ['Zonder dat draadje blijft de fase hangen en doet de computer steeds hetzelfde.', 'Without that lead the phase gets stuck and the computer keeps doing the same thing.'] });
+    specs.push({ title: ['Stap en Terug gaan ook naar bord 3: de tik naar pootje 3 van de 74HC74 en pootje 2 van beide 74HC161, Terug naar hun pootje 1.', 'Step and Back also go to board 3: the tick to pin 3 of the 74HC74 and pin 2 of both 74HC161, Back to their pin 1.'],
+      add: [k.wire('U3.2', 'U6.3', 'purple'), k.wire('U6.3', 'U7.2', 'purple'), k.wire('U7.2', 'U8.2', 'purple'), k.wire('Wnode', 'U6.1'), k.wire('U6.1', 'U7.1'), k.wire('U7.1', 'U8.1')],
+      why: ['Alle blokjes met geheugen krijgen dezelfde tik. Terug zet alles in één keer op de beginstand: plek 0, fase Halen, opdracht leeg.', 'All blocks with memory get the same tick. Back puts everything in its starting state at once: place 0, phase Fetch, instruction empty.'],
+      without: ['Zonder tik gebeurt er op bord 3 niets. Zonder Terug kan de fase na het aanzetten verkeerd om staan.', 'Without a tick nothing happens on board 3. Without Back the phase can be the wrong way round after switching on.'] });
+    specs.push({ title: ['De fase stuurt de teller: pootje 6 van de 74HC74 naar pootje 7 en 10 van de teller op bord 2.', 'The phase steers the counter: pin 6 of the 74HC74 to pins 7 and 10 of the counter on board 2.'], add: [k.wire('U6.6', 'U3.7', 'orange'), k.wire('U3.7', 'U3.10', 'orange')],
+      why: ['Pootje 6 is hoog bij Halen. Alleen dan telt de teller één verder. Zo gaat hij één plek verder per opdracht, niet per tik.', 'Pin 6 is high at Fetch. Only then does the counter move one on. That way it moves one place per instruction, not per tick.'],
+      without: ['Dan blijft de teller staan, of zweeft hij en telt hij als het hem uitkomt.', 'Then the counter stands still, or it floats and counts whenever it likes.'] });
+    specs.push({ title: ['Het opdrachtregister: pootje 9 van beide 74HC161 naar pootje 5 van de 74HC74. Pootjes 7 en 10 naar min.', 'The instruction register: pin 9 of both 74HC161 to pin 5 of the 74HC74. Pins 7 and 10 to minus.'], add: [k.wire('U6.5', 'U7.9', 'orange'), k.wire('U7.9', 'U8.9', 'orange'), ...k.ties(['U7.7', 'U7.10', 'U8.7', 'U8.10'], '-')],
+      why: ['Pootje 5 is laag bij Halen. Pootje 9 laag zegt: neem bij de tik over wat er binnenkomt. Bij Doen houdt het register de opdracht vast.', 'Pin 5 is low at Fetch. Pin 9 low says: take over what comes in at the tick. At Do the register holds on to the instruction.'],
+      without: ['Dan neemt het register bij elke tik iets nieuws over, of nooit.', 'Then the register takes over something new at every tick, or never.'] });
+    const bus = ['U1.13', 'U1.14', 'U1.15', 'U1.17', 'U1.18', 'U1.19', 'U1.20', 'U1.21'], into = ['U7.3', 'U7.4', 'U7.5', 'U7.6', 'U8.3', 'U8.4', 'U8.5', 'U8.6'];
+    const fetch = bus.map((b, i) => name(k.wire(b, into[i], 'blue'), ['Bus ' + (1 << i), 'Bus ' + (1 << i)]));
+    specs.push({ title: ['Lange blauwe draadjes van de bus op bord 1 naar het opdrachtregister, voor 1 tot en met 8.', 'Long blue leads from the bus on board 1 to the instruction register, for 1 to 8.'], add: fetch.slice(0, 4),
+      why: ['De kleine helft van de opdracht zegt straks met welke plek de computer iets doet.', 'The small half of the instruction will say which place the computer works with.'],
+      without: ['Mist er één, dan komt de opdracht verkeerd aan.', 'If one is missing, the instruction arrives wrong.'] });
+    specs.push({ title: ['En voor 16 tot en met 128.', 'And for 16 to 128.'], add: fetch.slice(4),
+      why: ['De grote helft van de opdracht zegt wat de computer moet doen: laden, optellen, springen.', 'The big half of the instruction says what the computer must do: load, add, jump.'],
+      without: ['Dan weet de computer straks niet welke opdracht het is.', 'Then the computer will not know which instruction it is.'] });
+    const ir = ['U7.14', 'U7.13', 'U7.12', 'U7.11', 'U8.14', 'U8.13', 'U8.12', 'U8.11'].map((q, i) => k.lamp(q, 'I' + (i + 1), String(1 << i), 'green'));
+    specs.push({ title: ['Groene lampjes op het opdrachtregister: 1 tot en met 8.', 'Green lights on the instruction register: 1 to 8.'], add: ir.slice(0, 4).flat(),
+      why: ['Zo zie je welke plek de opdracht noemt.', 'This way you see which place the instruction names.'],
+      without: ['Dan werkt het wel, maar zie je de opdracht niet.', 'Then it works, but you cannot see the instruction.'] });
+    specs.push({ title: ['En 16 tot en met 128.', 'And 16 to 128.'], add: ir.slice(4).flat(),
+      why: ['Zo zie je welke opdracht het is.', 'This way you see which instruction it is.'],
+      without: ['Dan zie je maar de helft van de opdracht.', 'Then you only see half of the instruction.'] });
+    specs.push({ title: ['Twee lampjes voor de fase: geel voor Halen op pootje 6, rood voor Doen op pootje 5.', 'Two lights for the phase: yellow for Fetch on pin 6, red for Do on pin 5.'], add: [...k.lamp('U6.6', 'halen', 'Halen', 'yellow'), ...k.lamp('U6.5', 'doen', 'Doen', 'red')],
+      why: ['Zo zie je wat de computer bij de volgende tik gaat doen.', 'This way you see what the computer will do at the next tick.'],
+      without: ['Dan moet je de tikken zelf bijhouden.', 'Then you have to keep track of the ticks yourself.'] });
+    specs.push({ title: ['Sluit de voeding aan op bord 1 en druk op Terug.', 'Connect the power to board 1 and press Back.'], add: [PWR('L')],
+      why: ['Terug zet de teller op 0 en de fase op Halen. Dan begint je computer netjes bij de eerste opdracht.', 'Back puts the counter on 0 and the phase on Fetch. Then your computer starts neatly at the first instruction.'],
+      without: ['Zonder voeding gebeurt er niets.', 'Without power nothing happens.'] });
+    finish(halenEnDoen(), specs, 3, fetchLogic);
   }
 
   const nl = lessons.map((l) => lessonOf(l.meta, l.specs, l.boards, 0, names, { chapter: COMPUTER_CHAPTER, logic: l.logic }));
@@ -299,5 +370,58 @@ function programmateller(): Meta {
       { ...run, W: true }, run, ...press(run, 'T'), ...press({ ...run, ...numState('D', 99) }, 'S'), run, { ...run, ...numState('D', 99) }, st(1, 0),
     ],
     numbers: { ...base.numbers, A: ['Teller', 'Counter'] },
+  };
+}
+
+function halenEnDoen(): Meta {
+  const base = programmateller();
+  const st = (place: number, value: number, extra: State = {}): State => at(place, value, extra);
+  const run = { H: true };
+  const op = (leds: Leds) => [1, 2, 3, 4, 5, 6, 7, 8].reduce((a, i) => a + (leds['I' + i] ? 1 << (i - 1) : 0), 0);
+  return {
+    ...base,
+    slug: 'halen-en-doen', id: 35, level: 3,
+    title: ['Halen en doen', 'Fetch and do'], tech: ['De opdrachtcyclus en het opdrachtregister', 'The instruction cycle and the instruction register'],
+    goal: ['Laat je computer in twee tikken een opdracht ophalen uit het geheugen en klaarzetten om uit te voeren.', 'Let your computer fetch an instruction from the memory in two ticks and get it ready to carry out.'],
+    intro: {
+      what: ['Bord 3 met een geheugenvakje voor de fase (74HC74), een opdrachtregister van twee 74HC161, acht groene lampjes en twee lampjes Halen en Doen.', 'Board 3 with a memory box for the phase (74HC74), an instruction register of two 74HC161, eight green lights and two lights Fetch and Do.'],
+      happens: ['Bij Halen neemt het opdrachtregister het getal over dat op de plek van de teller staat, en telt de teller één verder. Bij Doen gebeurt er nu nog niets: dat bouw je in de volgende lessen. Halen, Doen, Halen, Doen: zo loopt je computer zijn programma af.', 'At Fetch the instruction register takes over the number at the place of the counter, and the counter moves one on. At Do nothing happens yet: you build that in the next lessons. Fetch, Do, Fetch, Do: that is how your computer walks through its program.'],
+      plan: [['Laat de teller alleen bij Halen tellen.', 'Let the counter count only at Fetch.'], ['Zet het vakje Fase en het opdrachtregister op bord 3.', 'Put the Phase box and the instruction register on board 3.'], ['Verbind de bus met het opdrachtregister.', 'Connect the bus to the instruction register.'], ['Schrijf een paar opdrachten en tik ze langs.', 'Write a few instructions and tick past them.']],
+      learn: ['Je ziet hoe elke computer werkt: opdracht halen, opdracht doen, steeds opnieuw. Dat heet de opdrachtcyclus. Je leert ook waarom de opdracht in een eigen register komt.', 'You see how every computer works: fetch an instruction, do it, again and again. That is called the instruction cycle. You also learn why the instruction goes into a register of its own.'],
+    },
+    tryText: ['Zet Teller op 0 en schrijf 17 op plek 0 en 34 op plek 1. Zet Teller op 1 en druk op Terug. Druk vier keer op Stap en kijk naar de groene lampjes en naar Halen en Doen.', 'Set Counter to 0 and write 17 to place 0 and 34 to place 1. Set Counter to 1 and press Back. Press Step four times and watch the green lights and Fetch and Do.'],
+    predict: {
+      q: ['Het lampje Halen brandt en de teller staat op 2. Je drukt één keer op Stap. Waar staat de teller daarna?', 'The Fetch light is on and the counter is at 2. You press Step once. Where is the counter after that?'],
+      opts: [['Op 3, en Doen brandt', 'At 3, and Do is on'], ['Op 2, en Doen brandt', 'At 2, and Do is on'], ['Op 4, en Halen brandt', 'At 4, and Fetch is on']], a: 0,
+      why: ['Bij Halen haalt de computer de opdracht van plek 2 en telt de teller één verder. Daarna is het tijd voor Doen.', 'At Fetch the computer fetches the instruction from place 2 and the counter moves one on. After that it is time for Do.'],
+      set: [{ ...run, W: true }, run, ...press(run, 'T'), ...press(run, 'T'), ...press(run, 'T'), ...press(run, 'T'), ...press(run, 'T'), run],
+    },
+    say: (lang: Language) => (s, leds = {}) => {
+      if (s.W) return ['Je drukt op Terug: teller op 0, fase Halen.', 'You press Back: counter on 0, phase Fetch.'][lang];
+      const o = op(leds), phase = leds.doen ? ['Doen', 'Do'][lang] : ['Halen', 'Fetch'][lang];
+      return ['In het opdrachtregister staat ', 'The instruction register holds '][lang] + o + ' (' + (o >> 4) + ' · ' + (o & 15) + ['). De volgende tik is ', '). The next tick is '][lang] + phase + '.';
+    },
+    help: [
+      [['Gaan Halen en Doen niet om en om?', 'Do Fetch and Do not take turns?'], ['Kijk naar het draadje van pootje 6 naar pootje 2 van de 74HC74, en naar het paarse draadje van de tik naar pootje 3.', 'Check the lead from pin 6 to pin 2 of the 74HC74, and the purple tick lead to pin 3.']],
+      [['Telt de teller bij elke tik in plaats van om de tik?', 'Does the counter count at every tick instead of every other tick?'], ['Kijk of de draadjes van pootje 7 en 10 van de teller naar plus er echt uit zijn, en of pootje 6 van de 74HC74 eraan zit.', 'Check that the leads from pins 7 and 10 of the counter to plus are really out, and that pin 6 of the 74HC74 is connected.']],
+      [['Blijven de groene lampjes uit?', 'Do the green lights stay off?'], ['Volg het oranje draadje van pootje 5 van de 74HC74 naar pootje 9 van beide 74HC161. Kijk of pootje 7 en 10 op min zitten.', 'Follow the orange lead from pin 5 of the 74HC74 to pin 9 of both 74HC161. Check that pins 7 and 10 are on minus.']],
+      [['Is één groen lampje steeds fout?', 'Is one green light always wrong?'], ['Volg het blauwe draadje van dat bit, van de geheugenchip naar het opdrachtregister.', 'Follow the blue lead of that bit, from the memory chip to the instruction register.']],
+    ],
+    snap: ['Een computer doet steeds twee dingen om en om. Halen: de opdracht van de plek van de teller gaat naar het opdrachtregister, en de teller telt één verder. Doen: de besturing kijkt naar de opdracht en voert hem uit. Het vakje Fase onthoudt welke van de twee aan de beurt is.', 'A computer keeps doing two things in turn. Fetch: the instruction at the place of the counter goes to the instruction register, and the counter moves one on. Do: the control looks at the instruction and carries it out. The Phase box remembers which of the two is next.'],
+    names: ['register', 'flipflop', 'klok'],
+    deeper: [
+      { level: 1, h: ['Twee helften', 'Two halves'], p: ['Een opdracht is acht bits. De grote helft (16 tot en met 128) zegt wat de computer moet doen. De kleine helft (1 tot en met 8) zegt met welke plek. 17 is dus opdracht 1 met plek 1.', 'An instruction is eight bits. The big half (16 to 128) says what the computer must do. The small half (1 to 8) says which place. So 17 is instruction 1 with place 1.'] },
+      { level: 1, h: ['Waarom een eigen register?', 'Why a register of its own?'], p: ['Bij Doen wil de computer straks iets anders van het geheugen lezen, bijvoorbeeld een getal. De bus laat dan dat getal zien. Het opdrachtregister houdt de opdracht vast, zodat de besturing hem niet kwijtraakt.', 'At Do the computer will soon want to read something else from the memory, such as a number. The bus then shows that number. The instruction register holds on to the instruction, so the control does not lose it.'] },
+      { level: 2, h: ['Fetch-execute', 'Fetch-execute'], p: ['In het Engels heet dit de fetch-execute cycle. Echte processors splitsen het vaak in meer stappen: halen, ontcijferen, uitvoeren, terugschrijven. Snelle processors doen die stappen voor verschillende opdrachten tegelijk, als een lopende band (pipeline).', 'This is called the fetch-execute cycle. Real processors often split it into more steps: fetch, decode, execute, write back. Fast processors do those steps for different instructions at the same time, like an assembly line (pipeline).'] },
+      { level: 2, h: ['Een 74HC161 als register', 'A 74HC161 as a register'], p: ['Met ENP en ENT (pootje 7 en 10) laag telt de 74HC161 niet. Met LOAD (pootje 9) laag neemt hij bij de tik de data over. Zo wordt een teller een gewoon register van vier bits, met een stuurpootje om te laden.', 'With ENP and ENT (pins 7 and 10) low the 74HC161 does not count. With LOAD (pin 9) low it takes over the data at the tick. That turns a counter into an ordinary four-bit register, with a control pin for loading.'] },
+    ],
+    challenge: ['Schrijf op plek 0 tot en met 3 de getallen 16, 33, 50 en 67. Wat zie je in de groene lampjes na elke Halen? Hoeveel keer druk je op Stap tot alle vier opgehaald zijn?', 'Write the numbers 16, 33, 50 and 67 to places 0 to 3. What do you see in the green lights after every Fetch? How many times do you press Step until all four have been fetched?'],
+    coach: ['Speel het samen na: jij bent de teller en wijst een regel aan, je kind is het register en schrijft over wat er staat. Wissel steeds: halen, doen. Vraag waarom de teller alleen bij halen verdergaat.', 'Act it out together: you are the counter and point at a line, your child is the register and copies what is there. Keep switching: fetch, do. Ask why the counter only moves on at fetch.'],
+    sequence: [
+      { W: true }, {}, ...press(st(0, 17), 'S'), ...press(st(1, 34), 'S'), ...press(st(2, 255), 'S'), st(2, 0),
+      { ...run, W: true }, run, ...press(run, 'T'), ...press(run, 'T'), ...press(run, 'T'), ...press(run, 'T'), ...press(run, 'T'), ...press(run, 'T'), ...press(run, 'T'),
+      { ...run, W: true }, run, ...press(run, 'T'),
+    ],
+    numbers: { ...base.numbers, I: ['Opdracht', 'Instruction'] },
   };
 }

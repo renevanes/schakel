@@ -475,6 +475,19 @@ export const theory: TheoryPart[] = [
           { q: 'Wat doet de kiezer?', opts: ['Hij laat één van twee ingangen door', 'Hij telt op', 'Hij onthoudt een getal'], a: 0, why: 'De 74HC157 kiest: jouw draadjes of de teller.' },
         ],
       },
+      {
+        slug: 'opdracht-voor-opdracht', title: 'Opdracht voor opdracht', sub: 'Halen en doen', icon: 'cpu', lesson: 'halen-en-doen',
+        cards: [
+          { h: 'Halen', p: 'De computer haalt de opdracht van de plek waar de teller staat, en zet hem in het opdrachtregister. Daarna telt de teller één verder.' },
+          { h: 'Doen', p: 'De besturing kijkt naar de opdracht in het register en voert hem uit. De grote helft zegt wat, de kleine helft met welke plek.' },
+          { h: 'Steeds opnieuw', p: 'Halen, doen, halen, doen. Een geheugenvakje onthoudt welke van de twee aan de beurt is. Zo werkt elke computer, ook die in je telefoon.' },
+        ],
+        quiz: [
+          { q: 'Hoeveel tikken kost één opdracht in jouw computer?', opts: ['2', '1', '8'], a: 0, why: 'Eén tik om te halen en één om te doen.' },
+          { q: 'Wanneer telt de programmateller één verder?', opts: ['Bij Halen', 'Bij Doen', 'Bij elke tik'], a: 0, why: 'Bij Halen. Zo gaat hij één plek per opdracht verder.' },
+          { q: 'In het opdrachtregister staat 35. Wat zegt de grote helft?', opts: ['Opdracht 2', 'Plek 3', 'Opdracht 35'], a: 0, why: '35 = 32 + 3. De grote helft is 2 (32 = 2 × 16), de kleine helft is 3.' },
+        ],
+      },
     ],
   },
 ];
