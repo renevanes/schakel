@@ -53,6 +53,10 @@ const parts: Record<string, PartInfo> = withShops({
   c193: { what: 'Een teller die omhoog en omlaag telt, van 0 tot en met 15. Je kunt er ook in één keer een getal in zetten.', spec: '16 pootjes, DIP', note: 'TME rekent verzendkosten. Bestel de 74HC192 en de 74HC193 daarom samen.' },
   c192: { what: 'Een teller die omhoog en omlaag telt, van 0 tot en met 9: precies één cijfer van een gewoon getal.', spec: '16 pootjes, DIP', note: 'TME rekent verzendkosten. Bestel de 74HC192 en de 74HC193 daarom samen.' },
   c32: { what: 'Vier poortwachters die ja zeggen als minstens één ingang ja zegt (OR).', spec: '14 pootjes, DIP', note: 'Op 6 december 2026 had geen van beide winkels hem op voorraad. Reken op een paar weken levertijd.' },
+  c157: { what: 'Een kiezer: laat vier lampjes van de ene of van de andere kant door. Voor de computer van Schakel.', spec: '16 pootjes, DIP' },
+  c138: { what: 'Een vertaler: maakt van een getal van drie lampjes één lijntje per getal. Voor de computer van Schakel.', spec: '16 pootjes, DIP' },
+  c245: { what: 'Een poortje voor acht draadjes dat open of dicht kan. Dicht laat het de draadjes vrij voor een andere chip.', spec: '20 pootjes, DIP' },
+  sram: { what: 'De geheugenchip van de computer van Schakel. Hij onthoudt ruim honderdduizend getallen; de computer gebruikt er 16.', spec: '32 pootjes, breed (600 mil)', note: 'Breder dan de andere blokjes: hij staat met zijn pootjes in kolom c en g.' },
   dupont: { what: 'Soepele draadjes met een pinnetje aan beide kanten. Daarmee verbind je prikborden die naast elkaar liggen.', spec: '20 cm, 10 stuks', note: 'Verpakking met 10 draadjes.' },
 });
 
@@ -128,6 +132,7 @@ const raw: RawLesson[] = [
       { text: 'De [[knop|schakelaar]] heeft vier pootjes en past precies over de gleuf in het midden van het bord.', add: [BTN(16, 'T2')] },
       { text: 'Het [[stroomdeurtje|transistor]] is een zwart dopje met een platte kant en drie pootjes.', add: [NPN('h', 12)] },
       { text: 'Een [[zwart blokje|chip]] heeft pootjes aan twee kanten en staat over de middengleuf. Op de bovenkant staat zijn naam, bijvoorbeeld <b>74HC08</b>. Later maakt de 74HC14 van een druk één nette tik. De 74HC4017 telt die tikken en wijst de volgende opdracht aan. Voor de grote rekenmachine komen er nog drie bij: de 74HC32 zegt ja als minstens één ingang ja zegt, en de 74HC193 en de 74HC192 tellen omhoog en omlaag, tot 15 en tot 9. Het kleine schijfje met opschrift 104 is een keramische condensator van 100 nanofarad. Deze houdt de voeding bij een blokje stabiel.', add: [CHIP('74HC08', 22, 'T3')] },
+      { text: 'Voor De computer van Schakel komen er later vier blokjes bij. De <b>74HC157</b> is een kiezer: hij laat het ene of het andere getal door. De <b>74HC138</b> is een vertaler: van drie lampjes maakt hij één lijntje per getal. De <b>74HC245</b> is een poortje voor acht draadjes dat open of dicht kan. En de <b>AS6C1008</b> is de geheugenchip: een breed blokje met 32 pootjes dat heel veel getallen kan onthouden.', add: [CHIP('74HC157', 1, 'T5')] },
       { text: 'Het [[emmertje|condensator]] is een rond busje met twee pootjes. Een lichte streep wijst naar de min-kant.', add: [CAP('a14', 'L-', 100)] },
       { text: 'De [[lichtsensor|ldr]] is een plat schijfje met een kronkellijn.', add: [LDR('j7', 'R-')] },
       { text: 'Het [[cijferschermpje|segment]] heeft zeven streepjes en een puntje. Het staat over de gleuf, met vijf pootjes aan elke kant.', add: [SEG(17, 'T4')] },

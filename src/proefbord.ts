@@ -5,7 +5,7 @@ import { scoped } from './profiles';
  * Gaat er iets mis, dan zegt het proefbord wat er gebeurt, waarom, en hoe je het oplost.
  * Een les kun je hier stap voor stap nabouwen, of in zijn geheel openen en veranderen.
  */
-import { BTN, CHIP, CHIPS, LED, NPN, R, SEGMENTS, W, allParts, flowPaths, onBoard, parseHole, settle, terminals, type ChipType, type Circuit, type Leds, type Mem, type Part, type State } from './core';
+import { BTN, CHIP, CHIPS, isWide, LED, NPN, R, SEGMENTS, W, allParts, flowPaths, onBoard, parseHole, settle, terminals, type ChipType, type Circuit, type Leds, type Mem, type Part, type State } from './core';
 import type { Lesson } from './content/types';
 import { lang, t } from './i18n';
 import { BASE, COLS, addPreviousSteps, layered, powered, powerStep, stock, toolKey, buildProgress, inheritedParts, partsStillToRemove, compareLesson, diagnose, explain, flipPart, holeName, moveEnd, movePart, offBy, partName, pinned, placeProblem, proefbordCircuit, rotatePart, twoLegged, type Problem } from './proefbord-core';
@@ -152,7 +152,7 @@ export function renderProefbord(start: number | { lesson: Lesson; mode: 'bouw' |
     else if (kind === 'npn') { if (col.length === 2) return { part: null, why: t('Zet het stroomdeurtje in het middenveld.') }; part = { ...NPN(col, Math.min(row, rows - 2)), board }; }
     else if (kind.startsWith('chip:')) {
       const type = kind.slice(5) as ChipType;
-      if (col !== 'e' && col !== 'f') return { part: null, why: t('Een blokje staat over de gleuf. Zet pootje 1 in kolom e.') };
+      if (isWide(type) ? !'cdefg'.includes(col) : col !== 'e' && col !== 'f') return { part: null, why: isWide(type) ? t('Een breed blokje staat over de gleuf. Zet pootje 1 in kolom c.') : t('Een blokje staat over de gleuf. Zet pootje 1 in kolom e.') };
       part = CHIP(type, Math.min(row, rows - CHIPS[type].pins / 2 + 1), nextId('U', 'chip'), board);
     } else if (kind.startsWith('les:')) { const want = todo()[+kind.slice(4)]; part = want ? fromLesson(want, at) : null; }
     if (!part) return { part: null, why: t('Dat past niet op het bord.') };
@@ -278,7 +278,7 @@ export function renderProefbord(start: number | { lesson: Lesson; mode: 'bouw' |
       case 'led': { const [a, k] = hs, mx = (a[0] + k[0]) / 2, my = (a[1] + k[1]) / 2, c = { red: '#e23b3b', green: '#2fb457', yellow: '#e0b000' }[p.color], on = !!leds[p.id]; return g('<line x1="' + a[0] + '" y1="' + a[1] + '" x2="' + k[0] + '" y2="' + k[1] + '" stroke="#8a929b" stroke-width="2"/>' + (on ? '<circle cx="' + mx + '" cy="' + my + '" r="13" fill="' + c + '" opacity="0.35"/>' : '') + '<circle cx="' + mx + '" cy="' + my + '" r="6.5" fill="' + c + '" opacity="' + (on ? 1 : 0.45) + '" stroke="#00000033"/><text x="' + (a[0] + 5) + '" y="' + (a[1] - 3) + '" font-size="7" fill="currentColor">+</text><text x="' + (mx + 8) + '" y="' + (my + 3) + '" font-size="7" fill="currentColor">' + (p.label ?? p.id) + '</text>'); }
       case 'btn': return g('<rect x="' + (X.e - 6) + '" y="' + (Y(p.row) - 6) + '" width="' + (X.f - X.e + 12) + '" height="40" rx="4" fill="#2a3138"/><circle cx="' + (X.e + X.f) / 2 + '" cy="' + Y(p.row + 1) + '" r="9" fill="' + (state[p.id] ? '#1b4fa0' : '#3b7de2') + '"/><text x="' + (X.e + X.f) / 2 + '" y="' + (Y(p.row + 1) + 3) + '" font-size="8" text-anchor="middle" fill="#fff">' + p.id + '</text>');
       case 'npn': { const x = X[p.col]; return g('<path d="M' + (x - 2) + ' ' + (Y(p.row) - 6) + ' a8 18 0 0 0 0 ' + (Y(p.row + 2) - Y(p.row) + 12) + 'z" fill="#23272c"/><rect x="' + (x - 3) + '" y="' + (Y(p.row) - 6) + '" width="5" height="' + (Y(p.row + 2) - Y(p.row) + 12) + '" fill="#3a4047"/>'); }
-      case 'chip': { const half = CHIPS[p.type].pins / 2, top = Y(p.row) - 6, h = Y(p.row + half - 1) - Y(p.row) + 12; return g('<rect x="' + (X.e - 4) + '" y="' + top + '" width="' + (X.f - X.e + 8) + '" height="' + h + '" rx="2" fill="#17191c"/><path d="M' + ((X.e + X.f) / 2 - 5) + ' ' + top + ' a5 5 0 0 0 10 0z" fill="#59616b"/><text x="' + (X.e + X.f) / 2 + '" y="' + (top + h / 2) + '" font-size="7" text-anchor="middle" fill="#e9eff4" transform="rotate(90 ' + (X.e + X.f) / 2 + ' ' + (top + h / 2) + ')">' + p.type + '</text>'); }
+      case 'chip': { const half = CHIPS[p.type].pins / 2, top = Y(p.row) - 6, h = Y(p.row + half - 1) - Y(p.row) + 12, [xl, xr] = isWide(p.type) ? [X.c, X.g] : [X.e, X.f], m = (xl + xr) / 2; return g('<rect x="' + (xl - 4) + '" y="' + top + '" width="' + (xr - xl + 8) + '" height="' + h + '" rx="2" fill="#17191c"/><path d="M' + (m - 5) + ' ' + top + ' a5 5 0 0 0 10 0z" fill="#59616b"/><text x="' + m + '" y="' + (top + h / 2) + '" font-size="7" text-anchor="middle" fill="#e9eff4" transform="rotate(90 ' + m + ' ' + (top + h / 2) + ')">' + p.type + '</text>'); }
       case 'seg': {
         const mx = (X.e + X.f) / 2, my = Y(p.row + 2);
         const shapes = ['M-7 -13h14','M7 -13v13','M7 0v13','M-7 13h14','M-7 0v13','M-7 -13v13','M-7 0h14'];
@@ -683,7 +683,7 @@ export function renderProefbord(start: number | { lesson: Lesson; mode: 'bouw' |
     const el = (e.target as Element).closest('svg');
     if (!el) return;
     const hole = flatHole(el, e.clientX, e.clientY), at = hole ? parseHole(hole) : null, col = at?.col ?? '', row = at?.row ?? 0;
-    const part = hole ? [...all()].reverse().find((p) => !fixed(p) && (terminals(p, state).some((h) => h.key === hole) || ((p.t === 'btn' || p.t === 'chip') && (p.board ?? 1) === at?.board && 'def'.includes(col) && row >= p.row && row < p.row + (p.t === 'btn' ? 3 : CHIPS[p.type].pins / 2)))) ?? null : null;
+    const part = hole ? [...all()].reverse().find((p) => !fixed(p) && (terminals(p, state).some((h) => h.key === hole) || ((p.t === 'btn' || p.t === 'chip') && (p.board ?? 1) === at?.board && (p.t === 'chip' && isWide(p.type) ? 'cdefg' : 'def').includes(col) && row >= p.row && row < p.row + (p.t === 'btn' ? 3 : CHIPS[p.type].pins / 2)))) ?? null : null;
     if (still()) { setOpen(true); return; }
     tap(hole, part, e.shiftKey || e.ctrlKey || e.metaKey); draw();
   };

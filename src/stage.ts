@@ -3,7 +3,7 @@
  * Tekent wat core.ts beschrijft; hier staat geen kennis over de schakeling zelf.
  */
 import * as T from 'three';
-import { CHIPS, flowPaths, onBoard, parseHole, terminals, type Circuit, type FlowPath, type FlowStep, type Hole, type Leds, type Part, type State } from './core';
+import { CHIPS, isWide, flowPaths, onBoard, parseHole, terminals, type Circuit, type FlowPath, type FlowStep, type Hole, type Leds, type Part, type State } from './core';
 import { COLS, holeName, twoLegged } from './proefbord-core';
 
 const X: Record<string, number> = { 'L+': 0, 'L-': 1, a: 2.5, b: 3.5, c: 4.5, d: 5.5, e: 6.5, f: 9.5, g: 10.5, h: 11.5, i: 12.5, j: 13.5, 'R+': 15, 'R-': 16 };
@@ -243,7 +243,9 @@ export class Stage {
     for (let i = 0; i < 3; i++) this.mesh(new T.CylinderGeometry(0.05, 0.05, 1.1, 8), this.mat(COL.metal), x, 0.33, p.row - 1 + i);
   }
   private drawChip(p: Extract<Part, { t: 'chip' }>): void {
-    const N = CHIPS[p.type].pins, half = N / 2, z0 = p.row - 1, len = half - 0.1, w = 270, hgt = Math.round((w * len) / 2.7), o = ox(p.board);
+    /* Een brede chip (600 mil) staat met zijn pootjes in kolom c en g, net naast het midden. */
+    const wide = isWide(p.type), [xl, xr] = wide ? [X.c, X.g] : [X.e, X.f], bw = wide ? xr - xl - 0.3 : 2.7, mid = (xl + xr) / 2;
+    const N = CHIPS[p.type].pins, half = N / 2, z0 = p.row - 1, len = half - 0.1, w = Math.round(270 * bw / 2.7), hgt = Math.round((270 * len) / 2.7), o = ox(p.board);
     const [c, g] = this.canvas(w, hgt);
     g.fillStyle = '#17191c'; g.fillRect(0, 0, w, hgt);
     g.fillStyle = '#3d444c'; g.beginPath(); g.arc(w / 2, 0, 26, 0, Math.PI); g.fill(); g.beginPath(); g.arc(46, 54, 9, 0, 7); g.fill();
@@ -254,10 +256,10 @@ export class Stage {
       g.textAlign = 'left'; g.fillText(String(i + 1), 8, y); g.textAlign = 'right'; g.fillText(String(N - i), w - 8, y);
     }
     const side = this.mat(0x17191c), topM = this.mat(0xffffff, { map: this.texture(c) });
-    this.mesh(new T.BoxGeometry(2.7, 0.75, len), [side, side, topM, side, side, side], 8 + o, 0.72, z0 + (half - 1) / 2);
-    for (let i = 0; i < half; i++) for (const x of [6.5, 9.5]) {
+    this.mesh(new T.BoxGeometry(bw, 0.75, len), [side, side, topM, side, side, side], mid + o, 0.72, z0 + (half - 1) / 2);
+    for (let i = 0; i < half; i++) for (const x of [xl, xr]) {
       this.mesh(new T.BoxGeometry(0.2, 0.7, 0.3), this.mat(COL.metal), x + o, 0.2, z0 + i);
-      this.mesh(new T.BoxGeometry(0.3, 0.1, 0.3), this.mat(COL.metal), (x < 8 ? 6.6 : 9.4) + o, 0.55, z0 + i);
+      this.mesh(new T.BoxGeometry(0.3, 0.1, 0.3), this.mat(COL.metal), (x < mid ? x + 0.1 : x - 0.1) + o, 0.55, z0 + i);
     }
   }
   private drawCap(p: Extract<Part, { t: 'cap' }>): void {

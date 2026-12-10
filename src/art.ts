@@ -1,7 +1,7 @@
 /** Tekeningen van de echte onderdelen, zodat je ze herkent als je ze in je hand hebt. */
 import { t } from './i18n';
 
-const CHIP: Record<string, [label: string, legs: number]> = { c161: ['74HC161', 8], c4511: ['74HC4511', 8], c14: ['74HC14', 7], c4017: ['74HC4017', 8], c00: ['74HC00', 7], c08: ['74HC08', 7], c86: ['74HC86', 7], c74: ['74HC74', 7], c283: ['74HC283', 8], c555: ['NE555', 4], c32: ['74HC32', 7], c192: ['74HC192', 8], c193: ['74HC193', 8] };
+const CHIP: Record<string, [label: string, legs: number]> = { c161: ['74HC161', 8], c4511: ['74HC4511', 8], c14: ['74HC14', 7], c4017: ['74HC4017', 8], c00: ['74HC00', 7], c08: ['74HC08', 7], c86: ['74HC86', 7], c74: ['74HC74', 7], c283: ['74HC283', 8], c555: ['NE555', 4], c32: ['74HC32', 7], c192: ['74HC192', 8], c193: ['74HC193', 8], c157: ['74HC157', 8], c138: ['74HC138', 8], c245: ['74HC245', 10], sram: ['AS6C1008', 16] };
 const KIND: Record<string, string> = { wire: 'wire', led: 'led', res: 'res', btn: 'btn', npn: 'npn', chip: 'chip', power: 'pwr', cap: 'cap', ldr: 'ldr', seg: 'seg' }
 
 const INK = 'var(--ink)', METAL = '#9aa1a9';
@@ -9,10 +9,13 @@ const leg = (d: string) => '<path d="' + d + '" fill="none" stroke="' + METAL + 
 const sign = (x: number, y: number, s: string) => '<text x="' + x + '" y="' + y + '" font-size="15" font-weight="700" text-anchor="middle" fill="' + INK + '">' + s + '</text>';
 
 function chip(label: string, legs: number): string {
-  const top = 45 - legs * 5, h = legs * 10, pins = Array.from({ length: legs }, (_, i) => leg('M33 ' + (top + 5 + i * 10) + 'h9M78 ' + (top + 5 + i * 10) + 'h9')).join('');
-  return pins + '<rect x="40" y="' + top + '" width="40" height="' + h + '" rx="3" fill="#20252b"/>' +
-    '<path d="M54 ' + top + 'a6 6 0 0 0 12 0z" fill="#59616b"/><circle cx="47" cy="' + (top + 9) + '" r="2.2" fill="#8a929b"/>' +
-    '<text x="62" y="46" font-size="9" font-weight="700" fill="#e9eff4" text-anchor="middle" transform="rotate(90 62 45)" style="font-family:var(--mono)">' + label + '</text>';
+  /* Veel pootjes passen alleen als ze dichter op elkaar staan. De geheugenchip (16 per kant) is ook breder. */
+  const step = Math.min(10, 84 / legs), wide = legs >= 16, x = wide ? 30 : 40, w = wide ? 60 : 40;
+  const top = 45 - (legs * step) / 2, h = legs * step, mid = x + w / 2;
+  const pins = Array.from({ length: legs }, (_, i) => leg('M' + (x - 7) + ' ' + (top + step / 2 + i * step) + 'h9M' + (x + w - 2) + ' ' + (top + step / 2 + i * step) + 'h9')).join('');
+  return pins + '<rect x="' + x + '" y="' + top + '" width="' + w + '" height="' + h + '" rx="3" fill="#20252b"/>' +
+    '<path d="M' + (mid - 6) + ' ' + top + 'a6 6 0 0 0 12 0z" fill="#59616b"/><circle cx="' + (x + 7) + '" cy="' + (top + 9) + '" r="2.2" fill="#8a929b"/>' +
+    '<text x="' + mid + '" y="46" font-size="9" font-weight="700" fill="#e9eff4" text-anchor="middle" transform="rotate(90 ' + mid + ' 45)" style="font-family:var(--mono)">' + label + '</text>';
 }
 
 const DRAW: Record<string, () => string> = {
