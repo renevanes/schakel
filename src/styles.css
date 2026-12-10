@@ -1020,3 +1020,10 @@ body.has-buddy { padding-bottom: calc(190px + env(safe-area-inset-bottom, 0px));
   body:has(#card .row > .btn.primary:is([data-go], [data-step], [data-test], [data-done], [data-help], [data-rebuild]), #view > .row > .btn.primary[data-nav], #view .stack > .row > .btn.primary[data-nav]) .buddy-open { bottom: calc(var(--dock-h, 90px) + 92px); }
 }
 @media print { .buddy-open { display: none; } }
+.rank-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 8px; }
+.rank-list li { display: flex; gap: 10px; align-items: flex-start; }
+.rank-list small { display: block; color: var(--muted); }
+.rank-medals { display: flex; gap: 2px; font-size: 20px; line-height: 1.2; flex: none; }
+.rank-medals i { font-style: normal; filter: grayscale(1); opacity: .45; }
+.rank-medals i.on { filter: none; opacity: 1; }
+.rank-line { display: block; }
