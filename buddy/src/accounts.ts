@@ -20,7 +20,7 @@ export const ACCOUNT_LIMITS = { builders: 20, progress: 150_000, sessionDays: 18
 
 export interface AccountRow { id: string; naam: string; wachtwoord: string; herstel: string; gemaakt: number; gezien: number }
 export interface BuilderRow { id: string; account: string; bijnaam: string; code: string; voortgang: string; versie: number; bijgewerkt: number }
-interface Session { account: string; bouwer: string | null }
+export interface Session { account: string; bouwer: string | null }
 
 /* ---------- Regels voor invoer. Los te testen. ---------- */
 
@@ -217,10 +217,18 @@ export function createAccounts({ db, allowed, json, rounds = ROUNDS }: AccountDe
   async function removeAccount(s: Session): Promise<void> {
     await db.run('DELETE FROM bouwers WHERE account = ?', [s.account]);
     await db.run('DELETE FROM sessies WHERE account = ?', [s.account]);
+    /* Wie zijn account weghaalt, haalt ook zijn inzendingen uit de galerij weg. */
+    await db.run('DELETE FROM inzendingen WHERE account = ?', [s.account]).catch(() => undefined);
     await db.run('DELETE FROM accounts WHERE id = ?', [s.account]);
   }
 
   return {
+    /** Wie hoort er bij dit verzoek? Voor andere routes, zoals de galerij. */
+    session,
+    /** De bijnaam van een bouwer, als hij bij dit account hoort. */
+    async builderOf(account: string, id: string): Promise<{ id: string; bijnaam: string } | undefined> {
+      return one<{ id: string; bijnaam: string }>('SELECT id, bijnaam FROM bouwers WHERE id = ? AND account = ?', [id, account]);
+    },
     /** Beantwoordt een verzoek onder /account/. */
     async handle(req: Request, url: URL, sender: string): Promise<Response> {
       const path = url.pathname.replace(/^\/account/, '') || '/', m = req.method;
@@ -252,6 +260,7 @@ export function createAccounts({ db, allowed, json, rounds = ROUNDS }: AccountDe
       if (builder && !builder[2] && m === 'DELETE') {
         if (!(await mine(s, builder[1]))) return json({ fout: 'onbekend' }, 404);
         await db.run('DELETE FROM sessies WHERE bouwer = ?', [builder[1]]);
+        await db.run('DELETE FROM inzendingen WHERE bouwer = ?', [builder[1]]).catch(() => undefined);
         await db.run('DELETE FROM bouwers WHERE id = ?', [builder[1]]);
         return json({ ok: true }, 200);
       }

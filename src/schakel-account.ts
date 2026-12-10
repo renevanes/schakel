@@ -14,15 +14,19 @@ export class AccountError extends Error {
   constructor(public code: string, public status: number) { super(code); }
 }
 
-export async function api<T = Record<string, unknown>>(method: string, path: string, body?: unknown, token = accountState()?.token): Promise<T> {
-  const res = await fetch(base + '/account' + path, {
+export const api = <T = Record<string, unknown>>(method: string, path: string, body?: unknown, token = accountState()?.token): Promise<T> =>
+  request<T>(method, '/account' + path, body, token);
+
+/** Een verzoek aan de server van Schakel, met de sessie van dit toestel als die er is. */
+export async function request<T = Record<string, unknown>>(method: string, path: string, body?: unknown, token = accountState()?.token): Promise<T> {
+  const res = await fetch(base + path, {
     method, cache: 'no-store',
     headers: { ...(body === undefined ? {} : { 'Content-Type': 'application/json' }), ...(token ? { Authorization: 'Bearer ' + token } : {}) },
     body: body === undefined ? undefined : JSON.stringify(body),
   });
   const data = await res.json().catch(() => ({})) as T & { fout?: string };
   /* Is de sessie verlopen of het account weg, dan log je op dit toestel uit. De voortgang blijft hier staan. */
-  if (res.status === 401 && token && path !== '/wachtwoord') forget();
+  if (res.status === 401 && token && path !== '/account/wachtwoord') forget();
   if (!res.ok) throw new AccountError(data.fout ?? 'fout', res.status);
   return data;
 }

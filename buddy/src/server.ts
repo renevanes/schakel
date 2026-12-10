@@ -9,6 +9,7 @@ import {
   readReport, sameSecret, scrub, systemPrompt, type ChatRow, type Lang,
 } from './logic.ts';
 import { createAccounts } from './accounts.ts';
+import { MODERATION_PROMPT, MODERATION_SCHEMA, createGallery, readVerdict, type Moderate } from './gallery.ts';
 
 /** Alles wat de kern van een database nodig heeft. SQLite-dialect: Cloudflare D1 en node:sqlite spreken het allebei. */
 export interface Db {
@@ -103,6 +104,24 @@ export function createServer(p: Platform) {
 
   const accounts = (origin: string | null) => createAccounts({ db, allowed, json: (data, status) => json(data, status, origin) });
 
+  /** Claude kijkt de teksten van een galerij-inzending na. Zonder sleutel blijft de inzending wachten op het beheer. */
+  const moderate: Moderate | undefined = config.apiKey ? async (texts) => {
+    const response = await claude().beta.messages.create({
+      model: config.model,
+      max_tokens: 1000,
+      ...(HAS_FALLBACK.test(config.model) ? { betas: ['server-side-fallback-2026-07-01'], fallbacks: 'default' as const } : {}),
+      output_config: { effort: 'low', format: { type: 'json_schema', schema: MODERATION_SCHEMA } },
+      system: MODERATION_PROMPT,
+      messages: [{ role: 'user', content: '<inzending>\n' + texts.map((t) => '- ' + t.replace(/<\/?inzending>/g, '')).join('\n') + '\n</inzending>' }],
+    });
+    if (response.stop_reason === 'refusal') return { ok: false, reden: 'Dit project past niet in de galerij.' };
+    return readVerdict(response.content.map((b) => (b.type === 'text' ? b.text : '')).join(''));
+  } : undefined;
+  const gallery = (origin: string | null) => {
+    const a = accounts(origin);
+    return createGallery({ db, allowed, moderate, session: a.session, builderOf: a.builderOf, json: (data, status) => json(data, status, origin) });
+  };
+
   async function chat(req: Request, origin: string | null, sender: string): Promise<Response> {
     if (!origin) return json({ fout: 'herkomst' }, 403, null);
     if (!config.apiKey) return json({ fout: 'niet-ingesteld' }, 503, origin);
@@ -186,6 +205,13 @@ export function createServer(p: Platform) {
       await db.run('INSERT INTO analyses (id, tijd, dagen, aantal, rapport) VALUES (?, ?, ?, ?, ?)', [id, tijd, d, worries.length, JSON.stringify(report)]);
       return json({ id, tijd, dagen: d, aantal: worries.length, rapport: report }, 200, origin);
     }
+    if (url.pathname === '/beheer/galerij' && req.method === 'GET') return json({ inzendingen: await gallery(origin).overview() }, 200, origin);
+    const pick = url.pathname.match(/^\/beheer\/galerij\/([0-9a-f-]{36})\/(publiceren|verwijderen)$/);
+    if (pick && req.method === 'POST') {
+      const b = await req.json().catch(() => ({})) as { reden?: unknown };
+      const ok = await gallery(origin).decide(pick[1], pick[2] === 'publiceren', typeof b.reden === 'string' ? b.reden : '');
+      return json(ok ? { ok } : { fout: 'onbekend' }, ok ? 200 : 404, origin);
+    }
     return json({ fout: 'onbekend' }, 404, origin);
   }
 
@@ -210,6 +236,10 @@ export function createServer(p: Platform) {
           if (!origin) return json({ fout: 'herkomst' }, 403, null);
           return await accounts(origin).handle(req, url, sender);
         }
+        if (url.pathname === '/galerij' || url.pathname.startsWith('/galerij/')) {
+          if (!origin) return json({ fout: 'herkomst' }, 403, null);
+          return await gallery(origin).handle(req, url, sender);
+        }
         return json({ fout: 'onbekend' }, 404, origin);
       } catch (error) {
         console.error(error);
@@ -222,6 +252,7 @@ export function createServer(p: Platform) {
       await db.run('DELETE FROM chats WHERE tijd < ?', [Date.now() - config.keepDays * DAY]);
       await db.run('DELETE FROM analyses WHERE tijd < ?', [Date.now() - 365 * DAY]);
       await accounts(null).cleanup();
+      await gallery(null).check().catch((error) => console.error(error));
     },
   };
 }

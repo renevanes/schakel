@@ -92,6 +92,20 @@ Zonder account blijft alles werken zoals eerst.
 | `POST /account/wachtwoord`, `GET /account/gegevens`, `DELETE /account` | ouder | wachtwoord, gegevens, account weg |
 | `POST /account/uitloggen` | ingelogd | sessie weg |
 
+### Galerij
+
+Bouwers sturen projecten in vanuit Schakel (`src/gallery.ts`, tabellen in `migrations/0003_galerij.sql`). Een kind stuurt in, de ouder of begeleider van hetzelfde account keurt goed, daarna kijkt Claude de teksten na (bijnaam, titel, uitleg en tekst in het programma). Links, e-mailadressen en telefoonnummers worden altijd afgewezen. Lukt het nakijken niet, dan blijft de inzending wachten en probeert de dagelijkse taak het opnieuw. Alleen bijnamen, geen vrije reacties: wel sterren en "nagebouwd".
+
+| Route | Wie | Wat |
+| --- | --- | --- |
+| `GET /galerij` | iedereen | gepubliceerde projecten, zonder account of bouwer |
+| `POST /galerij` | ingelogd | `{soort, titel, uitleg, code, wereld?, bouwer?}`; kind → wacht op ouder, ouder (met `bouwer`) → direct nakijken |
+| `GET /galerij/mijn` | ingelogd | eigen inzendingen met status en reden |
+| `POST /galerij/<id>/goedkeuren`, `/afwijzen` | ouder | inzending van een kind |
+| `POST /galerij/<id>/ster`, `/nagebouwd` | ingelogd | aan of uit, één per bouwer |
+| `DELETE /galerij/<id>` | eigenaar | weghalen |
+| `GET /beheer/galerij`, `POST /beheer/galerij/<id>/publiceren`, `/verwijderen` | beheersleutel | zelf beslissen |
+
 ## Privacy
 
 - Kinderen zien bij het eerste gebruik dat hun vraag naar een AI gaat en dat ze geen persoonlijke dingen moeten typen.

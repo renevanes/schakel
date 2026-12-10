@@ -6,6 +6,7 @@ import {
   AccountError, accountsOn, addBuilder, changePassword, childLogin, deleteAccount, download, login, logout, me, newCode, recover,
   register, removeBuilder, syncState, sync, useBuilder, type Builder,
 } from './schakel-account';
+import { galleryAccount } from './galerij';
 
 /** Foutcodes van de server in gewone woorden. */
 function problem(e: unknown): string {
@@ -216,6 +217,7 @@ export function renderAccount(note = ''): void {
     el(c, 'p', t('Je bouwt als') + ' ' + (acc!.bouwer?.name ?? '') + '. ' + t('Je ouder of begeleider beheert dit account.'));
     syncLine(c);
     action(c, t('Uitloggen'), async () => { await logout(); renderAccount(); });
+    galleryAccount(box, false);
   }
 
   function parent(): void {
@@ -269,6 +271,7 @@ export function renderAccount(note = ''): void {
       action(sure, t('Ja, verwijder alles'), async () => { await deleteAccount(); renderAccount(t('Je account is verwijderd.')); });
     });
     action(c, t('Uitloggen'), async () => { await logout(); renderAccount(); });
+    galleryAccount(box, true);
   }
 
   function builderRow(list: HTMLElement, b: Builder, here: boolean): void {

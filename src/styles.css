@@ -1055,3 +1055,13 @@ body.has-buddy { padding-bottom: calc(190px + env(safe-area-inset-bottom, 0px));
 .puzzle .gate-hole { fill: var(--hl-soft); stroke: var(--hl); stroke-width: 2; stroke-dasharray: 5 4; }
 .truth { border-collapse: collapse; margin: 0 auto; font-family: var(--mono); }
 .truth th, .truth td { padding: 6px 14px; border-bottom: 1px solid var(--line); text-align: center; }
+
+/* ---------- Galerij: insturen en stemmen ---------- */
+.gallery-offer h3 { display: flex; align-items: center; gap: 8px; margin: 0; }
+.gallery-offer label.field { display: flex; flex-direction: column; gap: 6px; font-weight: 600; }
+.gallery-offer label.field :is(input, select, textarea) { min-height: 44px; font: inherit; font-weight: 400; padding: 8px 12px; border: 1px solid var(--line); border-radius: 10px; background: var(--surface); color: var(--ink); width: 100%; box-sizing: border-box; }
+.gallery-offer .note { margin: 0; }
+.gallery-entry .pills .ic { width: 14px; height: 14px; vertical-align: -2px; }
+.gallery-entry [aria-pressed="true"] { border-color: var(--hl); color: var(--hl); }
+.account ul.plain { list-style: none; margin: 0; padding: 0; }
+.gallery-entry .say:empty, .gallery-offer .say:empty { display: none; }

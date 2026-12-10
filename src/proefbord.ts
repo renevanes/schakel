@@ -15,6 +15,7 @@ import { kindTag, workModes } from './lesson-kind';
 import { icon } from './icons';
 import type { Stage } from './stage';
 import { decodeBoard, encodeBoard } from './board-share';
+import { galleryOffer, wireGalleryOffer } from './galerij';
 import { linkTo, sharePanel, wireShare } from './share';
 
 const KEY = 'schakel.proefbord';
@@ -829,8 +830,9 @@ export function renderProefbord(start: number | { lesson: Lesson; mode: 'bouw' |
     if ('shareBoard' in d) {
       void encodeBoard(parts.filter((p) => !fixed(p))).then((code) => {
         const box = $('#pb-share');
-        box.innerHTML = '<p class="note">' + t('Wie de link opent, krijgt deze schakeling op het eigen proefbord en kan hem nabouwen of aanpassen. Er gaat niets naar een server.') + '</p>' + sharePanel(linkTo('proefbord-deel-' + code), t('Mijn schakeling in Schakel'));
+        box.innerHTML = '<p class="note">' + t('Wie de link opent, krijgt deze schakeling op het eigen proefbord en kan hem nabouwen of aanpassen. Er gaat niets naar een server.') + '</p>' + sharePanel(linkTo('proefbord-deel-' + code), t('Mijn schakeling in Schakel')) + galleryOffer('schakeling', code);
         wireShare(box);
+        wireGalleryOffer(box);
       });
       return;
     }
