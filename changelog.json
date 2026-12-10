@@ -1,5 +1,12 @@
 [
   {
+    "version": "0.79",
+    "date": "2026-12-10",
+    "changes": [
+      "Nieuwe les De programmateller: een teller wijst de plekken van het geheugen één voor één aan, met een kiezer tussen jouw draadjes en de teller."
+    ]
+  },
+  {
     "version": "0.78",
     "date": "2026-12-10",
     "changes": [
