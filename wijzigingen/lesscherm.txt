@@ -1,0 +1,5 @@
+Een les is nu een eigen scherm: een kort voorblad met één knop Start de les, daarna zonder hoofdmenu, met een kruisje om te sluiten en Vorige en Volgende altijd onderin.
+Bovenin een les zie je vijf fasen met hun naam (Uitleg, Proberen, Bouwen, Testen, Klaar) en een balkje dat laat zien hoe ver je in de fase bent, in plaats van een rij losse rondjes.
+Korte uitlegkaartjes staan nu samen op één scherm, en op een breed scherm staat de tekening naast de tekst.
+Bij het bouwen op een telefoon zie je het bord en de bouwopdracht samen in beeld, zonder te scrollen.
+Op de pagina van een pad zie je bovenaan groot met welke les je verder gaat, en de hoofdstukken staan als tabbladen: je ziet één hoofdstuk tegelijk in plaats van één lange lijst.

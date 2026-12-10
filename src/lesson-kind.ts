@@ -61,3 +61,30 @@ export type TheoryItem = { kind: LessonKind; label: string; html: string; mount?
 export type Pace = 'rustig' | 'snel';
 /** Bij Snel sla je uitleg en proefjes over; vragen blijven staan. */
 export const skipped = (item: { kind: LessonKind }, now: Pace): boolean => now === 'snel' && item.kind !== 'vraag';
+
+/** Eén fase in de fasenbalk van een les: Uitleg, Proberen, Bouwen, Testen of Klaar. */
+export type PhaseGroup = { kind: LessonKind; label: string; target: number; units: number; start: number; skip?: boolean };
+
+/**
+ * De fasenbalk bovenin een les: vijf benoemde fasen in plaats van een rij losse rondjes.
+ * Onder elke fase een balkje dat laat zien hoe ver je erin bent. Tikken brengt je naar het begin van die fase.
+ * at is waar je nu bent, geteld in stapjes over de hele les (een bouwstap telt als één stapje); -1 is het voorblad.
+ */
+export function phaseBar(groups: PhaseGroup[], at: number, label: string): string {
+  return '<nav class="phase-bar" aria-label="' + label + '"><ol>' + groups.map((g) => {
+    const inside = at - g.start, now = at >= 0 && inside >= 0 && inside < g.units, done = at >= g.start + g.units;
+    const fill = done ? 1 : now ? (inside + 1) / g.units : 0;
+    const count = now && g.units > 1 ? ' <span class="phase-count">' + (inside + 1) + '/' + g.units + '</span>' : '';
+    return '<li class="' + (done ? 'is-done' : '') + (g.skip ? ' is-skip' : '') + '"><button type="button" class="phase kind-' + g.kind + '" data-strip="' + g.target + '"' + (now ? ' aria-current="step"' : '') + '>' +
+      '<span class="phase-name">' + icon(done ? 'check' : kinds[g.kind][0]) + '<span>' + g.label + '</span>' + count + '</span>' +
+      '<span class="phase-fill" aria-hidden="true"><i style="width:' + Math.round(fill * 100) + '%"></i></span></button></li>';
+  }).join('') + '</ol></nav>';
+}
+
+/** De balk bovenin het lesscherm: sluiten (terug naar het pad), de titel en voorlezen. Het hoofdmenu is in een les weg. */
+export function lessonTop(home: string, title: string, bar: string): string {
+  return '<div class="lestop"><div class="lestop-row"><a class="les-close" href="' + home + '" aria-label="' + t('Sluit de les') + '" title="' + t('Sluit de les') + '">' + icon('x') + '</a>' +
+    '<span class="les-title">' + title + '</span>' +
+    ('speechSynthesis' in window ? '<button class="speak" type="button" data-speak aria-pressed="false" aria-label="' + t('Lees voor') + '" title="' + t('Lees voor') + '">' + icon('speak') + '</button>' : '') +
+    '</div><div id="phase-slot">' + bar + '</div></div>';
+}

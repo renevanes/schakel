@@ -77,3 +77,23 @@ export function chapterDeeper(L: Lesson): string {
     '<h3>' + t('Naslag en bronnen') + '</h3><ul class="plain">' + ch.sources.map(source => '<li><a href="' + escape(source.url) + '">' + copy(source.label) +
     '</a> <span class="note">(' + t('Engelstalig') + ')</span></li>').join('') + '</ul></details>';
 }
+
+/**
+ * Losse uitlegkaartjes van een paar zinnen samen op één scherm, zodat je minder vaak hoeft te tikken
+ * en de uitleg als één verhaal leest. Proefjes en vragen blijven een eigen scherm.
+ * Een scherm krijgt hoogstens drie kaartjes en ongeveer 650 tekens, zodat het op een telefoon past.
+ */
+export function theoryScreens(items: TheoryItem[]): TheoryItem[] {
+  const size = (item: TheoryItem) => item.html.replace(/<[^>]+>/g, '').length;
+  const out: TheoryItem[][] = [];
+  for (const item of items) {
+    const last = out.at(-1), total = last ? last.reduce((sum, x) => sum + size(x), 0) : 0;
+    if (last && item.kind === 'uitleg' && last[0].kind === 'uitleg' && last.length < 3 && total + size(item) <= 650) last.push(item);
+    else out.push([item]);
+  }
+  return out.map(group => group.length === 1 ? group[0] : {
+    kind: 'uitleg', label: group.map(x => x.label).join(' · '),
+    html: '<div class="theory-screen">' + group.map((x, n) => '<div data-part="' + n + '">' + x.html + '</div>').join('') + '</div>',
+    mount: root => group.forEach((x, n) => { const part = root.querySelector<HTMLElement>('[data-part="' + n + '"]'); if (part) x.mount?.(part); }),
+  });
+}

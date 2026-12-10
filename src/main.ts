@@ -1,6 +1,6 @@
-import { kindTag, lessonStrip, markStrip, workModes, type LessonKind } from './lesson-kind';
+import { kindTag, lessonTop, phaseBar, workModes, type LessonKind, type PhaseGroup } from './lesson-kind';
 import { parseCourseHash, parseLessonHash } from './course-route';
-import { chapterDeeper, lessonTheory, pace, setPace, skipped } from './lesson-theory';
+import { chapterDeeper, lessonTheory, pace, setPace, skipped, theoryScreens } from './lesson-theory';
 import { renderField } from './field';
 import { projects } from './project-routes';
 import { renderProjects } from './projects';
@@ -65,6 +65,9 @@ const PROEF_TITLES = (): Record<number, string> => ({ 4: t('Slot met drie knoppe
 
 type Phase = 'doel' | 'theorie' | 'probeer' | 'voorspel' | 'bouw' | 'test' | 'snap' | 'verder';
 const PHASE_KIND: Record<Phase, LessonKind> = { doel: 'doel', theorie: 'uitleg', probeer: 'probeer', voorspel: 'vraag', bouw: 'bouw', test: 'test', snap: 'uitleg', verder: 'extra' };
+/** In welke fase van de fasenbalk elke stap valt. Het voorblad (doel) staat er niet in. */
+const PHASE_GROUP: Record<Phase, '' | 'uitleg' | 'proberen' | 'bouwen' | 'testen' | 'klaar'> = { doel: '', theorie: 'uitleg', probeer: 'proberen', voorspel: 'proberen', bouw: 'bouwen', test: 'testen', snap: 'klaar', verder: 'klaar' };
+const PHASE_GROUP_NAME = (): Record<string, string> => ({ uitleg: t('Uitleg'), proberen: t('Proberen'), bouwen: t('Bouwen'), testen: t('Testen'), klaar: t('Klaar') });
 const PHASE_NAME: Record<Phase, string> = { doel: t('Doel'), theorie: t('Theorie'), probeer: t('Probeer'), voorspel: t('Voorspel'), bouw: t('Bouw'), test: t('Test'), snap: t('Snap'), verder: t('Verder') };
 
 /* ================= Les ================= */
@@ -140,7 +143,7 @@ function renderLesson(id: number, work?: 'real' | 'digital'): void {
   (store.started ??= {})[L.slug] = Date.now(); save();
   /* Een rondleiding laat onderdelen zien op het bord, zonder proberen en testen. */
   const tour = !!L.tour, built = L.steps.length > 0, last = L.steps.length - 1, next = C.lessons[C.lessons.indexOf(L) + 1];
-  const theoryItems = lessonTheory(L);
+  const theoryItems = theoryScreens(lessonTheory(L));
   const phases: Phase[] = tour ? ['doel', 'bouw', 'voorspel', 'snap', 'verder'] : built ? ['doel', 'probeer', 'voorspel', 'bouw', 'test', 'snap', 'verder'] : ['doel', 'probeer', 'voorspel', 'snap', 'verder'];
   if (theoryItems.length) phases.splice(1, 0, 'theorie');
   /* De stappenstrook: elke theoriekaart is een eigen stop, de andere fasen één stop. */
@@ -149,6 +152,20 @@ function renderLesson(id: number, work?: 'real' | 'digital'): void {
   const isSkipped = (stop: typeof stops[number]) => phases[stop.ph] === 'theorie' && skipped(theoryItems[stop.th], pace());
   /** Waar je nu bent in de strook. */
   const here = () => stops.findIndex(stop => stop.ph === ph && stop.th === (phases[ph] === 'theorie' ? th : 0));
+  /* De fasenbalk: de stops samen in vijf benoemde fasen. Een bouwles telt elke bouwstap als een eigen stapje. */
+  const units = (n: number) => phases[stops[n].ph] === 'bouw' ? Math.max(1, L.steps.length) : 1;
+  const unitStart = (n: number) => stops.slice(0, n).reduce((sum, _, i) => sum + units(i), 0);
+  const groups: PhaseGroup[] = [];
+  stops.forEach((stop, n) => {
+    const phase = phases[stop.ph], name = PHASE_GROUP[phase];
+    if (!name) return;
+    const kind: LessonKind = name === 'uitleg' ? 'uitleg' : name === 'proberen' ? 'probeer' : name === 'bouwen' ? 'bouw' : name === 'testen' ? 'test' : 'klaar';
+    const label = name === 'bouwen' && tour ? t('Bekijken') : PHASE_GROUP_NAME()[name];
+    const last = groups.at(-1);
+    if (last && last.label === label) { last.units += units(n); last.skip = last.skip && isSkipped(stop); }
+    else groups.push({ kind, label, target: n, units: units(n), start: unitStart(n), skip: isSkipped(stop) });
+  });
+  const position = () => phases[ph] === 'doel' ? -1 : unitStart(here()) + (phases[ph] === 'bouw' ? step : 0);
   const buildAt = phases.indexOf(built && !tour ? 'bouw' : 'probeer');
   const partNames = L.parts.length ? benchList(L) : "";
   const scene = sceneKind(L.slug);
@@ -190,9 +207,9 @@ function renderLesson(id: number, work?: 'real' | 'digital'): void {
   let leds: Leds = L.logic(st, {}, st);
   const setState = (to: State) => { leds = L.logic(to, leds, st); st = to; };
 
+  document.body.classList.add('lesmodus');
   view.innerHTML =
-    '<div class="lesbar"><a class="back" href="#pad-' + pathOfLesson(L).key + '">' + t('← Alle lessen') + '</a>' + ('speechSynthesis' in window ? '<button class="speak" type="button" data-speak aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9z" fill="currentColor"/><path d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"/></svg>' + t('Lees voor') + '</button>' : '') + '</div>' +
-    lessonStrip(stops, 0, t('In deze les')) +
+    lessonTop('#pad-' + pathOfLesson(L).key, L.title, '') +
     '<div id="lesson-modes" class="stack"></div>' +
     '<div class="les-body">' + (built ? '<div class="stage" id="stage" hidden><div class="views"><button type="button" data-view="top">' + icon('grid') + t('Van boven') + '</button><button type="button" data-view="all">' + icon('cube') + t('Hele bord') + '</button></div><span class="hint">' + t('Sleep om te draaien') + '</span></div>' : '') +
     '<section id="card" class="stack"></section></div>';
@@ -204,20 +221,20 @@ function renderLesson(id: number, work?: 'real' | 'digital'): void {
   function body(phase: Phase, out: Leds): string {
     switch (phase) {
       case 'doel': {
+        /* Het voorblad: waar gaat de les over, wat heb je nodig, en één grote knop om te beginnen. */
         const hero = lessonScene(L,st,out,sam.floor,false,false) || ioFigure(L) || storyFigure(L) || screenHero(L) || loopFigure(L);
-        return '<div class="row pills"><span class="pill">' + t('Les ') + (C.lessons.indexOf(L) + 1) + '</span>' + (L.own ? '<span class="pill own">' + t('Je bouwt hier zelf wat er in een chip zit') + '</span>' : '') + (store.done[L.slug] ? '<span class="pill ok">' + t('Klaar') + '</span>' : '') + '<a class="pill level-pill" href="#niveau">' + levelName(level) + '</a></div>' +
-          '<h1>' + L.title + '</h1>' + (level !== 'ontdekker' ? '<p class="tech-name">' + L.tech + '</p>' : '') + '<p class="lead">' + L.goal + '</p>' + (level !== 'ontdekker' ? '<p class="learn-line"><b>' + t('Dit leer je: ') + '</b>' + L.intro.learn + '</p>' : '') + hero + realWorldCard(L) +
+        return '<div class="les-cover"><div class="cover-text stack"><div class="row pills"><span class="pill">' + t('Les ') + (C.lessons.indexOf(L) + 1) + '</span>' + (L.own ? '<span class="pill own">' + t('Je bouwt hier zelf wat er in een chip zit') + '</span>' : '') + (store.done[L.slug] ? '<span class="pill ok">' + t('Klaar') + '</span>' : '') + '<a class="pill level-pill" href="#niveau">' + levelName(level) + '</a></div>' +
+          '<h1>' + L.title + '</h1>' + (level !== 'ontdekker' ? '<p class="tech-name">' + L.tech + '</p>' : '') + '<p class="lead">' + L.goal + '</p>' + (level !== 'ontdekker' ? '<p class="learn-line"><b>' + t('Dit leer je: ') + '</b>' + L.intro.learn + '</p>' : '') +
           metaBadges(L, true) +
-          (videos[L.slug] && lang === 'nl' ? '<details class="card fold vid"><summary>' + t('Bekijk de video') + ' · ' + videos[L.slug].seconds + ' s</summary><video controls playsinline preload="none" poster="' + videos[L.slug].poster + '" src="' + videos[L.slug].src + '"></video></details>' : '') +
-          (theoryItems.length ? '<div class="card stack pace"><h2>' + t('Hoe wil je beginnen?') + '</h2><div class="work-modes" role="group" aria-label="' + t('Hoe wil je beginnen?') + '">' +
-            '<button type="button" class="btn" data-pace="rustig" aria-pressed="' + (pace() === 'rustig') + '">' + icon('book') + t('Rustig, met alle uitleg') + '</button>' +
-            '<button type="button" class="btn" data-pace="snel" aria-pressed="' + (pace() === 'snel') + '">' + icon('next') + (built && !tour ? t('Snel naar het bouwen') : t('Snel naar het proberen')) + '</button></div>' +
-            '<p class="note">' + (pace() === 'snel' ? t('Je slaat de uitleg over. De vraag blijft, zodat je weet of je het snapt. Tik in de strook bovenaan op een kaart om hem toch te lezen.') : t('Je leest eerst de uitleg en probeert een proefje. Daarna ga je bouwen.')) + '</p></div>' : '') +
-          nav(tour ? t('Begin') : t('Laat zien'), false) +
-          '<details class="card fold"><summary>' + t('Meer over deze les') + '</summary><div class="stack"><h3>' + t('Wat je maakt') + '</h3><p>' + L.intro.what + '</p><h3>' + t('Wat er gaat gebeuren') + '</h3><p>' + L.intro.happens + '</p>' +
-          '<h3>' + (built ? t('Zo bouwen we het') : t('Zo doen we het')) + '</h3><ol class="plain">' + L.intro.plan.map((x) => '<li>' + x + '</li>').join('') + '</ol><h3>' + t('Dit leer je') + '</h3><p>' + L.intro.learn + '</p></div></details>' +
-          (L.parts.length ? '<details class="card fold"><summary>' + t('Leg dit klaar') + '</summary>' + partNames + '<div class="row" style="margin-top:10px"><button class="btn" type="button" data-order>' + t('Zet op mijn bestellijst') + '</button></div></details>' : '') +
-          '<p class="note"><a href="#oefenen-' + L.id + '">' + t('Oefen deze les in drie vragen') + '</a></p>';
+          '<div class="cover-start stack"><button class="btn primary big" type="button" data-go="1">' + icon('play') + (store.done[L.slug] ? t('Doe de les opnieuw') : t('Start de les')) + '</button>' +
+          (theoryItems.length ? '<div class="pace-toggle" role="group" aria-label="' + t('Hoe wil je beginnen?') + '">' +
+            '<button type="button" data-pace="rustig" aria-pressed="' + (pace() === 'rustig') + '">' + icon('book') + t('Met alle uitleg') + '</button>' +
+            '<button type="button" data-pace="snel" aria-pressed="' + (pace() === 'snel') + '">' + icon('next') + (built && !tour ? t('Meteen bouwen') : t('Meteen proberen')) + '</button></div>' : '') +
+          '</div>' +
+          (L.parts.length && built && !tour ? '<div class="cover-parts"><b>' + icon('parts') + t('Dit heb je nodig') + '</b>' + benchList(L, true) + '<button class="link" type="button" data-order>' + icon('cart') + t('Zet op mijn bestellijst') + '</button></div>' : '') +
+          '</div><div class="cover-media">' + hero + '</div></div>' +
+          realWorldCard(L) +
+          (videos[L.slug] && lang === 'nl' ? '<details class="card fold vid"><summary>' + t('Bekijk de video') + ' · ' + videos[L.slug].seconds + ' s</summary><video controls playsinline preload="none" poster="' + videos[L.slug].poster + '" src="' + videos[L.slug].src + '"></video></details>' : '');
       }
       case 'theorie': {
         const item = theoryItems[th];
@@ -297,9 +314,8 @@ function renderLesson(id: number, work?: 'real' | 'digital'): void {
     const phase = phases[ph];
     const live = phase !== 'bouw' || step === last;
     const out: Leds = built && live ? leds : {};
-    const now = here();
-    markStrip(view, now);
-    view.querySelectorAll('.lesson-strip li').forEach((item, n) => item.classList.toggle('is-skip', isSkipped(stops[n])));
+    groups.forEach(g => { g.skip = stops.every((stop, n) => n < g.target || unitStart(n) >= g.start + g.units || isSkipped(stop)); });
+    $('#phase-slot').innerHTML = phaseBar(groups, position(), t('In deze les'));
     const modesRoot = $('#lesson-modes');
     if (working() && !modesRoot.children.length) {
       modesRoot.innerHTML = workModes(digital) + '<p class="note">' + (editable ? t('Je blijft bij dezelfde stap. Schakel neemt je echte bedrading niet over.') : t('Wissel wanneer je wilt. Je blijft bij dezelfde stap.')) + '</p>';
@@ -308,7 +324,7 @@ function renderLesson(id: number, work?: 'real' | 'digital'): void {
     const detached = pbHost && card.contains(pbHost);
     if (detached) pbHost!.remove();
     const before = motionSnapshot(card);
-    card.innerHTML = kindTag(phase === 'theorie' ? theoryItems[th].kind : PHASE_KIND[phase]) + linkTerms(body(phase, out));
+    card.innerHTML = (phase === 'theorie' && theoryItems[th].kind !== 'uitleg' ? kindTag(theoryItems[th].kind) : '') + linkTerms(body(phase, out));
     if (phase === 'theorie') theoryItems[th].mount?.(card);
     highlightMotion(card, before);
     if (phase === 'bouw' && !digital) {
@@ -547,7 +563,7 @@ function route(): void {
   leaveProefbord(); leaveCode();
   clearInterval(ticker); clearInterval(fastTicker); clearTimeout(tapTimer);
   view.onclick = null; view.onchange = null;
-  view.classList.remove('les');
+  view.classList.remove('les'); document.body.classList.remove('lesmodus');
   view.classList.toggle('wide', /^#(les-|code|robot|uitdaging-)/.test(location.hash));
   /* Start, Lessen en de padpagina's zijn op een groot scherm breder, met de padkaarten naast elkaar. */
   view.classList.toggle('broad', /^#?(start|leren|stad|pad-.*)?$/.test(location.hash));
@@ -563,7 +579,7 @@ function route(): void {
   document.title = (view.querySelector('h1')?.textContent ?? t('Leer techniek door te bouwen')) + t(' · Schakel');
   rememberBuddyLesson(location.hash, view, m ? lessonById(m.id)?.title : undefined);
   watchTitle();
-  if (chapter) document.getElementById('chapter-' + chapter[1])?.scrollIntoView();
+  if (chapter) document.getElementById('hoofdstukken')?.scrollIntoView();
   else window.scrollTo(0, 0);
 }
 
