@@ -1,1 +1,0 @@
-Met de knop Zet op mijn bordje zet je je programma met één klik op een micro:bit of Raspberry Pi Pico, in Chrome of Edge op een computer. In andere browsers kopieer je de code zoals eerst.
