@@ -149,3 +149,19 @@ button.kp[aria-pressed="true"] { border-color: var(--hl); }
 .undo-msg p { margin: 0; }
 .slots .more-slots { flex: none; width: auto; max-width: 100%; min-height: 44px; padding: 8px 14px; font-size: 15px; font-weight: 600; justify-content: flex-start; text-align: left; background: transparent; }
 .slots .more-slots .ic { width: 20px; height: 20px; flex: none; }
+
+/* De ESP32-C3: zwart plankje met een zilveren kapje en een antenne langs de rand. */
+.esp32 .pc-body { fill: #22262b; stroke: #111; }
+.esp32 .pc-chip { fill: #b9bec5; stroke: #8c939b; }
+.esp32 .pc-name { fill: #22262b; }
+.esp-ant { fill: none; stroke: #e6c25a; stroke-width: 3; stroke-dasharray: 6 4; }
+
+/* De telefoon naast het bordje: de webpagina die de ESP32 maakt. */
+.phone { margin-top: .6rem; }
+.phone-screen { max-width: 15rem; border: 6px solid #22262b; border-radius: 18px; padding: .8rem .7rem; background: var(--surface); color: var(--ink); display: grid; gap: .5rem; }
+.phone-vals { display: grid; gap: .2rem; font-size: .95rem; min-height: 1.2rem; overflow-wrap: anywhere; }
+.phone-vals:empty::before { content: '…'; color: var(--muted); }
+.phone-screen .row { flex-wrap: wrap; gap: .4rem; }
+.wifi-fields { display: grid; gap: .6rem; grid-template-columns: repeat(auto-fit, minmax(12rem, 1fr)); }
+.wifi-fields label { display: grid; gap: .25rem; font-weight: 600; }
+.wifi-fields input { font: inherit; padding: .5rem .6rem; border: 1px solid var(--line); background: var(--bg); color: var(--ink); border-radius: 8px; min-width: 0; }

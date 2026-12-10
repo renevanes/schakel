@@ -1,5 +1,5 @@
 /**
- * Plaatjes bij de vijf leerpaden, voor de Startpagina en de pagina Lessen.
+ * Plaatjes bij de leerpaden, voor de Startpagina en de pagina Lessen.
  * Eén getekend tafereel per pad, met vaste kleuren zodat het in licht en donker hetzelfde oogt.
  * De lampjes gloeien zacht (class="glow"); met minder beweging aan staan ze stil.
  */
@@ -54,6 +54,14 @@ const ART: Record<PathKey, string> = {
     Array.from({ length: 11 }, (_, i) => '<circle cx="' + (34 + i * 8) + '" cy="62" r="1.8" fill="#e6c25a"/><circle cx="' + (34 + i * 8) + '" cy="90" r="1.8" fill="#e6c25a"/>').join('') +
     '<path d="M114 62c10-14 20-14 30-24M114 70c14-8 30-8 44-30M114 78c18 0 40-4 56-38" fill="none" stroke="#e08a1e" stroke-width="2.2" stroke-linecap="round"/>' +
     leds([144, 158, 172], 30, ['#2fb457', '#ffc23a', '#ff5a4a']),
+  /* Een ESP32 met wifi-golven en een telefoon met een lampknop. */
+  esp32:
+    '<rect x="12" y="58" width="112" height="52" rx="8" fill="#efe9dc" stroke="#cfc6b3"/>' + holes(20, 66, 13, 5) +
+    '<rect x="26" y="70" width="74" height="28" rx="3" fill="#1d1f24"/><rect x="30" y="74" width="26" height="20" rx="2" fill="#8c939b"/><path d="M62 76h30v4H66v4h26v4H66v4h26" fill="none" stroke="#e6c25a" stroke-width="1.6"/>' +
+    '<path d="M48 50a20 20 0 0 1 28 0M54 42a32 32 0 0 1 40 0M42 58a10 10 0 0 1 16 0" fill="none" stroke="#2f62c4" stroke-width="2.6" stroke-linecap="round" transform="translate(4 0)"/>' +
+    '<rect x="140" y="18" width="46" height="92" rx="8" fill="#22262b"/><rect x="145" y="26" width="36" height="72" rx="3" fill="#e6f4f3"/>' +
+    '<rect x="150" y="34" width="26" height="6" rx="2" fill="#b9c4c6"/><rect x="150" y="46" width="18" height="5" rx="2" fill="#b9c4c6"/>' +
+    '<rect x="150" y="74" width="26" height="14" rx="4" fill="#2f9e57"/>' + leds([163], 60, ['#ffc23a']),
 };
 
 /** Het plaatje van een pad, als losse SVG. Het is versiering: de naam van het pad staat er altijd naast. */

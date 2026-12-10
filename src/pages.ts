@@ -38,7 +38,7 @@ const copy = (text: string, msg: HTMLElement, box: HTMLTextAreaElement, ok: stri
 /* ================= Start ================= */
 /**
  * De Startpagina (keuzes Rene, 9 dec 2026): brede boodschap "ontdek hoe techniek werkt door het zelf te bouwen",
- * de vijf paden als kaarten met een plaatje, en één duidelijke eerste stap. Wie al bezig is, ziet eerst Ga verder.
+ * de paden als kaarten met een plaatje, en één duidelijke eerste stap. Wie al bezig is, ziet eerst Ga verder.
  */
 export function renderHome(): void {
   const lamp = C.lessons.find(l => l.slug === 'de-seinlamp')!, first = C.lessons[0];
@@ -54,7 +54,7 @@ export function renderHome(): void {
       '<div class="row hero2-cta"><button type="button" class="btn primary" data-scroll="paden">' + btnIcon('next') + t('Kies wat je wilt maken') + '</button><a class="btn" href="#les-' + first.id + '">' + btnIcon('play') + t('Begin meteen met les 1') + '</a></div>' +
       '<ul class="facts">' + facts.map(([ic, x]) => '<li>' + btnIcon(ic) + x + '</li>').join('') + '</ul></div>' +
       '<figure class="landing-bench hero2-try"><p class="try-label">' + t('Probeer het meteen') + '</p><div id="lamp-preview"></div><figcaption><b>' + lamp.title + '</b><button type="button" class="btn" id="lamp-switch" aria-pressed="false">' + btnIcon('power') + t('Druk op de knop') + '</button><span id="lamp-result" aria-live="polite"></span></figcaption></figure></section>' +
-    '<section class="stack" id="paden"><h2 class="sec-title">' + t('Kies je pad') + '</h2><p class="sec-lead">' + t('Vijf paden, elk met lessen die op elkaar voortbouwen. Weet je het niet? Begin met Computer bouwen: daar leer je hoe alles werkt.') + '</p>' +
+    '<section class="stack" id="paden"><h2 class="sec-title">' + t('Kies je pad') + '</h2><p class="sec-lead">' + t('Zes paden, elk met lessen die op elkaar voortbouwen. Weet je het niet? Begin met Computer bouwen: daar leer je hoe alles werkt.') + '</p>' +
       '<ul class="path-cards">' + PATHS.map((p) => pathCard(p)).join('') + '</ul></section>' +
     '<section class="stack how2"><h2 class="sec-title">' + t('Zo werkt het') + '</h2><ol class="how2-steps">' +
       ([['list', t('Kies een pad'), t('Lampjes en een computer, programmeren, robots, sensoren of de Pico. Elke les zegt hoe lang hij duurt en wat je leert.')],
@@ -270,7 +270,7 @@ export function renderPath(key: string, selected?: number): void {
     }).join('') + '</section>') +
     (p.key === 'computer' ? goalsSection() : '') +
     (p.key === 'robots' ? '<section class="card stack"><h2>' + t('Robotlab') + '</h2><p>' + t('Programmeer de robotauto zonder opdracht, in een speelveld naar keuze. Bewaar het en deel het met een link.') + '</p><div class="row"><a class="btn" href="#robotlab">' + btnIcon('pencil') + t('Open het robotlab') + '</a></div></section>' :
-      p.code && p.key !== 'pico' ? '<section class="card stack"><h2>' + t('Programmeerlab') + '</h2><p>' + t('Maak je eigen programma, zonder opdracht. Bewaar het en deel het met een link.') + '</p><div class="row"><a class="btn" href="#code">' + btnIcon('pencil') + t('Open het programmeerlab') + '</a></div></section>' : '');
+      p.code && p.key !== 'pico' && p.key !== 'esp32' ? '<section class="card stack"><h2>' + t('Programmeerlab') + '</h2><p>' + t('Maak je eigen programma, zonder opdracht. Bewaar het en deel het met een link.') + '</p><div class="row"><a class="btn" href="#code">' + btnIcon('pencil') + t('Open het programmeerlab') + '</a></div></section>' : '');
   if (p.parts) {
     view.insertAdjacentHTML('beforeend', pathParts(p.parts, p.needs));
     view.querySelector<HTMLButtonElement>('[data-path-order]')!.onclick = (e) => {

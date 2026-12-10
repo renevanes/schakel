@@ -12,15 +12,15 @@ export interface PortLike {
   readable: ReadableStream<Uint8Array> | null;
   writable: WritableStream<Uint8Array> | null;
 }
-export type BoardKind = 'microbit' | 'pico';
+export type BoardKind = 'microbit' | 'pico' | 'esp32';
 export type FlashError = 'geen-keuze' | 'geen-micropython' | 'fout-in-code' | 'verbinding';
 export class FlashProblem extends Error { constructor(public code: FlashError, public detail = '') { super(code); } }
 
 /** Kan deze browser het? Niet in de Android-app (WebView) en niet zonder Web Serial. */
 export const serialSupported = (): boolean => typeof navigator !== 'undefined' && 'serial' in navigator && window.isSecureContext;
 
-/** USB-fabrikanten: micro:bit (Arm DAPLink) en Raspberry Pi (Pico). */
-const FILTERS = { microbit: [{ usbVendorId: 0x0d28 }], pico: [{ usbVendorId: 0x2e8a }] };
+/** USB-fabrikanten: micro:bit (Arm DAPLink), Raspberry Pi (Pico), en voor de ESP32 Espressif zelf of de USB-chip op de DevKit (Silicon Labs, WCH). */
+const FILTERS = { microbit: [{ usbVendorId: 0x0d28 }], pico: [{ usbVendorId: 0x2e8a }], esp32: [{ usbVendorId: 0x303a }, { usbVendorId: 0x10c4 }, { usbVendorId: 0x1a86 }] };
 
 export async function pickPort(kind: BoardKind): Promise<PortLike> {
   const serial = (navigator as unknown as { serial: { requestPort(o: unknown): Promise<PortLike> } }).serial;
@@ -39,8 +39,10 @@ export function writeCommands(code: string, chunk = 200): string[] {
  * Praat met de raw REPL: Ctrl-C stopt wat draait, Ctrl-A opent de raw REPL, elk commando eindigt met Ctrl-D
  * en het bordje antwoordt met OK, de uitvoer, \x04, de fout, \x04 en weer >. Ctrl-B sluit af, Ctrl-D herstart en start main.py.
  */
-export async function flash(port: PortLike, code: string, onStep: (done: number, total: number) => void = () => undefined, timeout = 4000): Promise<void> {
+export async function flash(port: PortLike, code: string, onStep: (done: number, total: number) => void = () => undefined, timeout = 4000, settle = 0): Promise<void> {
   try { await port.open({ baudRate: 115200 }); } catch { throw new FlashProblem('verbinding'); }
+  /* Een DevKit met een USB-chip start soms opnieuw als de verbinding opengaat: even wachten tot MicroPython klaar is. */
+  if (settle) await pause(settle);
   const writer = port.writable!.getWriter(), reader = port.readable!.getReader();
   const enc = new TextEncoder(), dec = new TextDecoder();
   let buffer = '';

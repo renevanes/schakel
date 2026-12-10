@@ -435,6 +435,21 @@
         }
       ]
     },
+    "esp32": {
+      "naam": "ESP32-C3 DevKitM-1",
+      "merk": "Espressif",
+      "typenummer": "ESP32-C3-DEVKITM-1-N4X",
+      "aanbod": [
+        {
+          "winkel": "DigiKey",
+          "url": "https://www.digikey.nl/nl/products/detail/espressif-systems/ESP32-C3-DEVKITM-1-N4X/25587617",
+          "prijs": 8.89,
+          "bestelnummer": "1965-ESP32-C3-DEVKITM-1-N4X-ND",
+          "nagekeken": "2026-12-10",
+          "opVoorraad": true
+        }
+      ]
+    },
     "cutebot": {
       "naam": "Robotauto Cutebot",
       "merk": "Elecfreaks",
