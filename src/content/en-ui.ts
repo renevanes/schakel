@@ -2188,4 +2188,5 @@ export const ui: Record<string, string> = {
   "De Pico-werkplaats": "The Pico Workshop",
   " (lamp op het dak)": " (light on the roof)",
   "Volgende les": "Next lesson",
+  'Vraag het Sam': "Ask Sam",
 };

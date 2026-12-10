@@ -1,5 +1,12 @@
 [
   {
+    "version": "0.86",
+    "date": "2026-12-10",
+    "changes": [
+      "Sam staat nu op elke pagina klaar: tik rechtsonder op Sam om een vraag te stellen over de pagina waar je bent."
+    ]
+  },
+  {
     "version": "0.85",
     "date": "2026-12-10",
     "changes": [
