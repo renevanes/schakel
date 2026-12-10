@@ -40,6 +40,7 @@ export const uitleg: Record<string, Uitleg> = {
       ['De knop (schakelaar) laat stroom door zolang je hem indrukt.', 'Druk hem stevig aan tot hij vlak op het bord ligt. Past hij niet, draai hem dan een kwartslag.'],
       ['Het stroomdeurtje (transistor) is een schakelaar die je met stroom bedient in plaats van met je vinger. In een computer zitten er miljarden van.', 'De platte kant bepaalt hoe hij erin moet. Bij elke les staat erbij welke kant hij op wijst.'],
       ['In een blokje (chip) zitten heel veel piepkleine stroomdeurtjes, die samen één taak doen.', 'De inkeping aan één kant wijst altijd naar rij 1. Zit het blokje andersom, dan kan het stukgaan. De pootjes zijn kwetsbaar: druk het recht naar beneden.'],
+      ['Met deze vier blokjes wordt je rekenmachine een computer: hij onthoudt een programma en voert het zelf uit.', 'De geheugenchip is breder dan de andere blokjes. Hij staat net naast het midden: pootje 1 in kolom c, de andere kant in kolom g.'],
       ['Het emmertje (condensator) slaat een beetje stroom op en geeft die weer af. Zo kun je tijd maken, zoals in de tikker.', 'Het emmertje moet de goede kant op: de lange poot naar plus. Andersom kan het stukgaan.'],
       ['De lichtsensor (LDR) is een stroomrem die verandert met het licht. Zo kan een schakeling merken of het donker is.', 'Hij mag er in beide richtingen in.'],
       ['In het cijferschermpje (7-segmentdisplay) zitten zeven lampjes in de vorm van een 8. Samen maken ze elk cijfer.', 'Lees je het cijfer recht, dan zit het puntje rechtsonder. Zo weet je hoe het erin moet.'],

@@ -1,4 +1,4 @@
-import { CHIPS, terminals, type Circuit, type Hole, type Leds, type Part, type State } from './core';
+import { CHIPS, isWide, terminals, type Circuit, type Hole, type Leds, type Part, type State } from './core';
 import { t } from './i18n';
 
 const columns = ['L+', 'L-', 'a', 'b', 'c', 'd', 'e', 'f', 'g', 'h', 'i', 'j', 'R+', 'R-'];
@@ -135,13 +135,13 @@ export class BoardPlan {
         '" y="' +
         (ay - 4) +
         '" width="' +
-        (x('f', a.board) - ax + 6) +
+        (x(isWide(p.type) ? 'g' : 'f', a.board) - ax + 6) +
         '" height="' +
         (h + 8) +
         '" rx="3" fill="#253441"/>' +
         dot(ax, ay, '#f0ce78') +
         '<text transform="translate(' +
-        (x('e', a.board) + 15) +
+        ((ax + x(isWide(p.type) ? 'g' : 'f', a.board)) / 2) +
         ' ' +
         (ay + h / 2) +
         ') rotate(-90)" text-anchor="middle" font-size="7" fill="white">' +

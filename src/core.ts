@@ -8,7 +8,7 @@
  */
 
 export type Side = 'L' | 'R';
-export type ChipType = '74HC00' | '74HC08' | '74HC32' | '74HC86' | '74HC283' | '74HC74' | '74HC161' | '74HC192' | '74HC193' | '74HC4511' | 'NE555' | '74HC14' | '74HC4017';
+export type ChipType = '74HC00' | '74HC08' | '74HC32' | '74HC86' | '74HC283' | '74HC74' | '74HC161' | '74HC192' | '74HC193' | '74HC4511' | 'NE555' | '74HC14' | '74HC4017' | '74HC157' | '74HC138' | '74HC245' | 'AS6C1008';
 export type LedColor = 'red' | 'green' | 'yellow';
 
 /**
@@ -93,7 +93,23 @@ interface UpDownDef { pins: 16; vcc: 16; gnd: 8; updown: { up: number; down: num
 interface DecoderDef { pins: 16; vcc: 16; gnd: 8; decoder: { in: number[]; lt: number; bi: number; le: number; seg: Record<string, number> } }
 /** Tienteller (74HC4017): bij elke tik gaat de volgende van tien uitgangen aan. */
 interface CounterDef { pins: 16; vcc: 16; gnd: 8; outputs: number[] }
-type ChipDef = QuadDef | AdderDef | FlopDef | TimerDef | BinCounterDef | UpDownDef | DecoderDef | CounterDef;
+/** Kiezer (74HC157): vier keer kiezen tussen A en B. s hoog kiest B; e hoog zet alle uitgangen laag. */
+interface MuxDef { pins: 16; vcc: 16; gnd: 8; mux: { s: number; e: number; a: number[]; b: number[]; y: number[] } }
+/** Vertaler 3 naar 8 (74HC138): de uitgang met het nummer van a gaat laag, als e[0] en e[1] laag zijn en e[2] hoog. */
+interface Dec3Def { pins: 16; vcc: 16; gnd: 8; dec3: { a: number[]; e: number[]; y: number[] } }
+/**
+ * Poortje (74HC245): acht doorgangen die open of dicht kunnen. oe laag zet ze open; dir hoog laat A naar B gaan,
+ * dir laag B naar A. Dicht staan de uitgangen los, zodat een andere chip dezelfde draadjes kan gebruiken.
+ */
+interface BusDef { pins: 20; vcc: 20; gnd: 10; bus: { dir: number; oe: number; a: number[]; b: number[] } }
+/**
+ * Geheugenchip (AS6C1008, 128K x 8). a loopt van A0 tot A16, io van DQ0 tot DQ7. ce laag en ce2 hoog kiezen de chip.
+ * we laag schrijft dan het getal op io in de plek van a; oe laag (en we hoog) zet het getal uit die plek op io.
+ * Anders staan de io-pootjes los. De chip is breed (600 mil): hij staat met zijn pootjes in kolom c en g.
+ * Pootje 1 hoort nergens bij (NC).
+ */
+interface SramDef { pins: 32; vcc: 32; gnd: 16; wide: true; sram: { a: number[]; io: number[]; ce: number; ce2: number; oe: number; we: number } }
+type ChipDef = QuadDef | AdderDef | FlopDef | TimerDef | BinCounterDef | UpDownDef | DecoderDef | CounterDef | MuxDef | Dec3Def | BusDef | SramDef;
 
 /** Welke segmenten branden per cijfer. De 74HC4511 laat 6 en 9 zonder staartje zien, en 10 tot en met 15 als leeg. */
 export const DIGITS: Record<number, string> = { 0: 'abcdef', 1: 'bc', 2: 'abdeg', 3: 'abcdg', 4: 'bcfg', 5: 'acdfg', 6: 'cdefg', 7: 'abc', 8: 'abcdefg', 9: 'abcfg' };
@@ -118,7 +134,21 @@ export const CHIPS: Record<ChipType, ChipDef> = {
   '74HC193': updown(15),
   '74HC4511': { pins: 16, vcc: 16, gnd: 8, decoder: { in: [7, 1, 2, 6], lt: 3, bi: 4, le: 5, seg: { a: 13, b: 12, c: 11, d: 10, e: 9, f: 15, g: 14 } } },
   NE555: { pins: 8, vcc: 8, gnd: 1, timer: { out: 3, reset: 4, threshold: 6 } },
+  '74HC157': { pins: 16, vcc: 16, gnd: 8, mux: { s: 1, e: 15, a: [2, 5, 11, 14], b: [3, 6, 10, 13], y: [4, 7, 9, 12] } },
+  '74HC138': { pins: 16, vcc: 16, gnd: 8, dec3: { a: [1, 2, 3], e: [4, 5, 6], y: [15, 14, 13, 12, 11, 10, 9, 7] } },
+  '74HC245': { pins: 20, vcc: 20, gnd: 10, bus: { dir: 1, oe: 19, a: [2, 3, 4, 5, 6, 7, 8, 9], b: [18, 17, 16, 15, 14, 13, 12, 11] } },
+  AS6C1008: { pins: 32, vcc: 32, gnd: 16, wide: true, sram: { a: [12, 11, 10, 9, 8, 7, 6, 5, 27, 26, 23, 25, 4, 28, 3, 31, 2], io: [13, 14, 15, 17, 18, 19, 20, 21], ce: 22, ce2: 30, oe: 24, we: 29 } },
 };
+
+/** Een brede chip (600 mil) staat met zijn pootjes in kolom c en g in plaats van e en f. */
+export const isWide = (type: ChipType): boolean => 'wide' in CHIPS[type];
+/** Pootjes die los kunnen staan: dan mag een andere chip hetzelfde draadje gebruiken, maar nooit tegelijk. */
+export function busPins(type: ChipType): number[] {
+  const def = CHIPS[type];
+  if ('bus' in def) return [...def.bus.a, ...def.bus.b];
+  if ('sram' in def) return def.sram.io;
+  return [];
+}
 
 /** Alle pootjes van een chip die een signaal afgeven. */
 export function outPins(type: ChipType): number[] {
@@ -130,6 +160,9 @@ export function outPins(type: ChipType): number[] {
   if ('updown' in def) return [...def.updown.q, def.updown.carry, def.updown.borrow];
   if ('decoder' in def) return Object.values(def.decoder.seg);
   if ('outputs' in def) return def.outputs;
+  if ('mux' in def) return def.mux.y;
+  if ('dec3' in def) return def.dec3.y;
+  if ('bus' in def || 'sram' in def) return busPins(type);
   return [def.timer.out];
 }
 
@@ -176,7 +209,8 @@ export function parseHole(h: string, partnerRow?: number): Hole {
 export function pinHole(chip: Chip, n: number): string {
   const N = CHIPS[chip.type].pins, half = N / 2;
   if (n < 1 || n > N) throw new Error('Pin bestaat niet: ' + n);
-  return onBoard(chip.board, n <= half ? 'e' + (chip.row + n - 1) : 'f' + (chip.row + (N - n)));
+  const [l, r] = isWide(chip.type) ? ['c', 'g'] : ['e', 'f'];
+  return onBoard(chip.board, n <= half ? l + (chip.row + n - 1) : r + (chip.row + (N - n)));
 }
 
 /** Alle aansluitpunten van een onderdeel, in vaste volgorde. */
@@ -262,11 +296,19 @@ export function settle(c: Circuit, state: State = {}, mem: Mem = {}): Settled {
     if (n === undefined) { n = N.net(pinHole(chip, p)); pinNets.set(k, n); }
     return n;
   };
-  const driver: Record<string, Driver> = {};
+  /* Op een net mag één gewone uitgang zitten, of meer uitgangen die los kunnen (poortje, geheugenchip). */
+  const drivers: Record<string, Driver[]> = {};
+  const loose = (d: Driver): boolean => busPins(d.chip.type).includes(d.pin);
+  const srams: Chip[] = [];
   for (const chip of Object.values(N.chips)) {
     const def = CHIPS[chip.type];
     if (netOf(chip, def.vcc) !== hiNet || netOf(chip, def.gnd) !== loNet) throw new Error(chip.id + ' heeft geen voeding');
-    for (const pin of outPins(chip.type)) { const n = netOf(chip, pin); if (driver[n]) throw new Error('Twee uitgangen op één net'); driver[n] = { chip, pin }; }
+    if ('sram' in def) srams.push(chip);
+    for (const pin of outPins(chip.type)) {
+      const n = netOf(chip, pin), d = { chip, pin }, list = (drivers[n] ??= []);
+      if (list.length && (!loose(d) || list.some((x) => !loose(x)))) throw new Error('Twee uitgangen op één net');
+      list.push(d);
+    }
   }
   const behindMap = new Map<string, string[]>();
   const divider = new Map<string, { to: string; ohms: number; sensor: boolean }[]>();
@@ -282,7 +324,22 @@ export function settle(c: Circuit, state: State = {}, mem: Mem = {}): Settled {
   /* Een transistor die openstaat trekt zijn collector naar de emitter. low bevat die collectors. */
   const transistors = parts.filter((p): p is Npn => p.t === 'npn').map((p) => terminals(p).map((t) => N.find(t.net)));
   const low = new Set<string>();
-  const strong = (n: string): number | null => (n === hiNet ? 1 : n === loNet || low.has(n) ? 0 : driver[n] ? val[key(driver[n])] ?? 1 : null);
+  /** Staat deze uitgang aan? Een gewone uitgang altijd; een poortje of geheugenchip alleen als hij open staat. */
+  const active = (d: Driver): boolean => {
+    const def = CHIPS[d.chip.type];
+    if ('bus' in def) { const b = def.bus; if (pin(d.chip, b.oe)) return false; return pin(d.chip, b.dir) ? b.b.includes(d.pin) : b.a.includes(d.pin); }
+    if ('sram' in def) { const m = def.sram; return !pin(d.chip, m.ce) && !!pin(d.chip, m.ce2) && !pin(d.chip, m.oe) && !!pin(d.chip, m.we); }
+    return true;
+  };
+  const driving = (n: string): Driver | undefined => {
+    const list = drivers[n];
+    if (!list) return undefined;
+    if (list.length === 1 && !loose(list[0])) return list[0];
+    const on = list.filter(active);
+    if (on.length > 1) throw new Error('Twee uitgangen tegelijk aan op één net: ' + on.map((d) => d.chip.id).join(' en '));
+    return on[0];
+  };
+  const strong = (n: string): number | null => { if (n === hiNet) return 1; if (n === loNet || low.has(n)) return 0; const d = driving(n); return d ? val[key(d)] ?? 1 : null; };
   /** Een sterk signaal, of anders het signaal dat via weerstanden binnenkomt (tot drie weerstanden ver). */
   const value = (n: string, depth = 3, seen: Set<string> = new Set()): number | null => {
     const s = strong(n);
@@ -320,14 +377,17 @@ export function settle(c: Circuit, state: State = {}, mem: Mem = {}): Settled {
     if ('updown' in def) { const u = def.updown; return [u.up, u.down, u.load, u.clr, ...u.data]; }
     if ('decoder' in def) return [...def.decoder.in, def.decoder.lt, def.decoder.bi, def.decoder.le];
     if ('outputs' in def) return [13,14,15];
+    if ('mux' in def) { const m = def.mux, i = m.y.indexOf(d.pin); return [m.s, m.e, m.a[i], m.b[i]]; }
+    if ('dec3' in def) return [...def.dec3.a, ...def.dec3.e];
+    if ('bus' in def) { const b = def.bus, i = b.b.indexOf(d.pin); return [b.dir, b.oe, i >= 0 ? b.a[i] : b.b[b.a.indexOf(d.pin)]]; }
+    if ('sram' in def) { const m = def.sram; return [...m.a, m.ce, m.ce2, m.oe, m.we]; }
     return [def.timer.reset];
   };
   /* Alleen de uitgangen die een lampje beïnvloeden doen mee. Ongebruikte poorten mogen zweven. */
   const needed: Driver[] = [], seen = new Set<string>();
   const need = (n: string): void => {
-    for (const m of [n, ...behind(n)]) {
-      const d = driver[m];
-      if (!d || seen.has(key(d))) continue;
+    for (const m of [n, ...behind(n)]) for (const d of drivers[m] ?? []) {
+      if (seen.has(key(d))) continue;
       seen.add(key(d)); needed.push(d);
       for (const p of inputsOf(d)) need(netOf(d.chip, p));
     }
@@ -341,8 +401,14 @@ export function settle(c: Circuit, state: State = {}, mem: Mem = {}): Settled {
   /** De stand van een op-en-af-teller. Wissen en laden werken meteen, zonder tik. */
   const upDown = (chip: Chip, u: UpDownDef['updown']): number =>
     pin(chip, u.clr) ? 0 : !pin(chip, u.load) ? bits(u.data, (p) => pin(chip, p)) : bits(u.q, (q) => val[chip.id + '.' + q] ?? 0);
+  /** De plek in de geheugenchip die de adrespootjes nu aanwijzen. */
+  const address = (chip: Chip, m: SramDef['sram']): number => bits(m.a, (p) => pin(chip, p));
   const evaluate = (d: Driver): number => {
     const def = CHIPS[d.chip.type];
+    if ('mux' in def) { const m = def.mux, i = m.y.indexOf(d.pin); return pin(d.chip, m.e) ? 0 : pin(d.chip, m.s) ? pin(d.chip, m.b[i]) : pin(d.chip, m.a[i]); }
+    if ('dec3' in def) { const m = def.dec3, on = !pin(d.chip, m.e[0]) && !pin(d.chip, m.e[1]) && pin(d.chip, m.e[2]); return on && m.y[bits(m.a, (p) => pin(d.chip, p))] === d.pin ? 0 : 1; }
+    if ('bus' in def) { const b = def.bus, i = b.b.indexOf(d.pin); return pin(d.chip, i >= 0 ? b.a[i] : b.b[b.a.indexOf(d.pin)]); }
+    if ('sram' in def) { const m = def.sram; return ((val[d.chip.id + '.m' + address(d.chip, m)] ?? 0) >> m.io.indexOf(d.pin)) & 1; }
     if ('outs' in def) { const ins = def.outs[d.pin]; return def.fn(pin(d.chip, ins[0]), pin(d.chip, ins[1])); }
     if ('adder' in def) {
       const ad = def.adder; let a = 0, b = 0;
@@ -373,7 +439,14 @@ export function settle(c: Circuit, state: State = {}, mem: Mem = {}): Settled {
   const relax = (): void => {
     for (let i = 0; i < 60; i++) {
       let changed = false;
-      for (const d of needed) { const v = evaluate(d); if (val[key(d)] !== v) { val[key(d)] = v; changed = true; } }
+      for (const d of needed) { if (loose(d) && !active(d)) continue; const v = evaluate(d); if (val[key(d)] !== v) { val[key(d)] = v; changed = true; } }
+      /* Een geheugenchip schrijft zolang ce en we laag zijn: het getal op de io-pootjes gaat in de aangewezen plek. */
+      for (const chip of srams) {
+        const m = (CHIPS[chip.type] as SramDef).sram;
+        if (pin(chip, m.ce) || !pin(chip, m.ce2) || pin(chip, m.we)) continue;
+        const k = chip.id + '.m' + address(chip, m), v = bits(m.io, (p) => pin(chip, p));
+        if (val[k] !== v) { val[k] = v; changed = true; }
+      }
       /* Meer transistors kunnen dezelfde collector hebben: één open transistor is genoeg. */
       const pulled = new Set(transistors.filter(([, b, e]) => baseValue(b) === 1 && strong(e) === 0).map(([c]) => c));
       if (pulled.size !== low.size || [...pulled].some((c) => !low.has(c))) { low.clear(); pulled.forEach((c) => low.add(c)); changed = true; }

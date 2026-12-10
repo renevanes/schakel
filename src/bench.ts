@@ -18,6 +18,10 @@ const chips: Record<string, string> = {
   '74HC32': 'c32',
   '74HC192': 'c192',
   '74HC193': 'c193',
+  '74HC157': 'c157',
+  '74HC138': 'c138',
+  '74HC245': 'c245',
+  AS6C1008: 'sram',
 };
 export function benchList(lesson: Lesson): string {
   const rows = new Map<

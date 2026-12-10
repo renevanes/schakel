@@ -551,6 +551,57 @@
           "nagekeken": "2026-11-26"
         }
       ]
+    },
+    "c157": {
+      "naam": "Blokje 74HC157",
+      "typenummer": "SN74HC157N",
+      "aanbod": [
+        {
+          "winkel": "TinyTronics",
+          "url": "https://www.tinytronics.nl/nl/componenten/ic%27s-en-microcontrollerchips/ic%27s/sn74hc157n-quad-2-naar-1-multiplexer-16-pin-dip",
+          "prijs": 0.9,
+          "nagekeken": "2026-12-10"
+        }
+      ]
+    },
+    "c138": {
+      "naam": "Blokje 74HC138",
+      "typenummer": "SN74HC138N",
+      "aanbod": [
+        {
+          "winkel": "TinyTronics",
+          "url": "https://www.tinytronics.nl/en/components/ics-and-microcontroller-chips/ics/sn74hc138n-3-to-8-line-decoder-demultiplexer-16-pin-dip",
+          "prijs": 0.8,
+          "nagekeken": "2026-12-10"
+        }
+      ]
+    },
+    "c245": {
+      "naam": "Blokje 74HC245",
+      "merk": "XBLW",
+      "typenummer": "SN74HC245N",
+      "aanbod": [
+        {
+          "winkel": "TinyTronics",
+          "url": "https://www.tinytronics.nl/nl/componenten/ic%27s-en-microcontrollerchips/ic%27s/sn74hc245n-octal-bus-transceiver-met-3-state-outputs-20-pin-dip",
+          "prijs": 0.8,
+          "nagekeken": "2026-12-10"
+        }
+      ]
+    },
+    "sram": {
+      "naam": "Geheugenchip AS6C1008",
+      "merk": "Alliance Memory",
+      "typenummer": "AS6C1008-55PCN",
+      "aanbod": [
+        {
+          "winkel": "DigiKey",
+          "url": "https://www.digikey.nl/en/products/detail/alliance-memory-inc/AS6C1008-55PCN/4234576",
+          "prijs": 10.42,
+          "bestelnummer": "1450-1017-ND",
+          "nagekeken": "2026-12-10"
+        }
+      ]
     }
   }
 }
