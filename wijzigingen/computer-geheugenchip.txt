@@ -1,2 +1,0 @@
-Nieuw hoofdstuk De computer van Schakel: hier bouw je een echte 8-bit computer met een geheugenchip, op eigen borden.
-Nieuwe les De geheugenchip: schrijf getallen op zestien plekken en lees ze terug, met theorie en oefenvragen.
