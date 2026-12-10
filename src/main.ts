@@ -93,7 +93,7 @@ function controls(L: Lesson, st: State, out: Leds): string {
   for (const i of L.inputs) { if (i.kind === 'clock' || i.kind === 'fast') continue; const k = i.kind === 'bit' && i.id.length > 1 ? i.id[0] : '_' + i.id; (groups[k] ??= []).push(i); }
   const press = L.inputs.some((i) => i.kind === 'press');
   const inputs = Object.entries(groups).map(([k, g]) => {
-    if (k[0] !== '_') return '<div class="group"><span>' + k + ' = ' + num(st, k) + '</span>' + g.map((i) => '<button class="tog" type="button" aria-pressed="' + !!st[i.id] + '" data-in="' + i.id + '"><span>' + (st[i.id] ? 1 : 0) + '</span><small>' + (1 << (+i.id[1] - 1)) + '</small></button>').join('') + '</div>';
+    if (k[0] !== '_') return '<div class="group"><span>' + (L.numbers?.[k] ?? k) + ' = ' + num(st, k) + '</span>' + g.map((i) => '<button class="tog" type="button" aria-pressed="' + !!st[i.id] + '" data-in="' + i.id + '"><span>' + (st[i.id] ? 1 : 0) + '</span><small>' + (1 << (+i.id[1] - 1)) + '</small></button>').join('') + '</div>';
     const i = g[0], on = !!st[i.id];
     return i.kind === 'press'
       ? '<button class="tog press" type="button" aria-pressed="' + on + '" data-in="' + i.id + '">' + i.label + '<small>' + (on ? i.on ?? t('ingedrukt') : i.off ?? t('los')) + '</small></button>'

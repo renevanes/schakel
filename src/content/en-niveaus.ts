@@ -115,6 +115,10 @@ export const niveausEn: LevelTexts = {
     bouwer: { learn: 'An instruction register remembers which operation you chose: two bits for +, −, × and ÷.', snap: 'Four buttons go through OR gates to two bits: Subtract and Multiply. A 74HC74 clocks those bits in as soon as you press a button. The control reads the register instead of the old switch leads.' },
     maker: { learn: 'A 2-bit instruction register with an encoder, replacing manual mode lines.', snap: 'The OR encoder supplies the opcode and a strobe (any key) that clocks both D flip-flops; the opcode is stable before the clock edge, and bounce keeps clocking in the same value. 00 = ADD, 10 = SUB, 01 = MUL, 11 = DIV: the control decodes the opcode into control signals.' },
   },
+  'de-geheugenchip': {
+    bouwer: { learn: 'A memory chip (RAM) keeps a number in every place. Four address bits choose one of the sixteen places.', snap: 'When reading, the chip puts the contents of the chosen place on the bus. When writing, the 74HC245 opens and puts your number on the bus, and WE low makes the chip store it. Only one block at a time may talk on the bus.' },
+    maker: { learn: 'An SRAM (AS6C1008) with a tri-state buffer (74HC245) on a shared 8-bit data bus.', snap: 'Read: CE low, CE2 high, OE low, WE high; the SRAM drives the bus. Write: WE low disables the SRAM outputs and the 245 drives the bus. Bus contention happens when two tri-state drivers are active at once; the control must always prevent that.' },
+  },
 
 
 

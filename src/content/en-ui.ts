@@ -2122,4 +2122,9 @@ export const ui: Record<string, string> = {
   "Deze les is op het scherm nagerekend, maar nog niet met echte onderdelen nagebouwd. Werkt iets niet? Help mee met de ": "This lesson has been checked on screen, but not yet built with real parts. Does something not work? Help out with the ",
   "bouwtest": "build test",
   "Een breed blokje staat over de gleuf. Zet pootje 1 in kolom c.": "A wide block sits across the gap. Put leg 1 in column c.",
+  "Elk laatje heeft een nummer: het adres.": "Every drawer has a number: the address.",
+  "Schrijven vervangt het oude getal.": "Writing replaces the old number.",
+  "Eén blokje tegelijk op de bus.": "One block at a time on the bus.",
+  "Schrijf": "Write",
+
 };

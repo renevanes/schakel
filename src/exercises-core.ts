@@ -270,6 +270,7 @@ export const GENERATORS: Record<string, Gen[]> = {
   'delen-is-vaak-aftrekken': [aluMc, flipB],
   'van-bits-naar-cijfers': [readBits, bitsMc],
   'een-opdracht-onthouden': [aluMc, program],
+  'laatjes-met-nummers': [readBits, makeBits, maxNumber],
 };
 
 export function makeExercise(slug: string, level: number, seed: number): Exercise {

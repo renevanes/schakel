@@ -10,6 +10,7 @@ import { BTN, CAP, CHIP, DIGITS, LDR, LED, NPN, PWR, R, SEG, SEGMENTS, TG, W, nu
 import { uitleg } from './nl-uitleg';
 import { workshop } from "./workshop";
 import { calculator } from './rekenmachine';
+import { COMPUTER_CHAPTER, computer } from './computer';
 import type { Content, Lesson, PartInfo, Step, Term } from './types';
 import { withShops, checkedSince } from './catalogus';
 
@@ -978,6 +979,7 @@ const lessons: Lesson[] = raw.map((l) => {
 lessons.splice(lessons.findIndex((l) => l.slug === 'de-rekenmachine'), 0, workshop(18, 0), workshop(19, 0));
 lessons.splice(lessons.findIndex((l) => l.slug === 'de-computer-op-je-scherm') + 1, 0, workshop(20, 0));
 lessons.splice(lessons.findIndex((l) => l.slug === 'rekenen-tot-255') + 1, 0, ...calculator(lessons.find((l) => l.slug === 'rekenen-tot-255')!).nl);
+lessons.splice(lessons.findIndex((l) => l.slug === 'de-rekenmachine-van-255') + 1, 0, ...computer().nl);
 
 export const nl: Content = {
   checked: checkedSince('nl'),
@@ -991,6 +993,7 @@ export const nl: Content = {
     { id: 4, title: 'Geheugen', sub: 'Lampjes die onthouden en een tikker die vanzelf loopt', icon: 'memory' },
     { id: 5, title: 'Computer', sub: 'Een teller, een register, aftrekken en je eigen programma', icon: 'computer' },
     { id: 7, title: 'De grote rekenmachine', sub: 'Plus, min, keer en delen met getallen tot 255', icon: 'calc' },
+    { id: COMPUTER_CHAPTER, title: 'De computer van Schakel', sub: 'Een echte 8-bit computer met een geheugenchip', icon: 'computer' },
     { id: 6, title: 'Eigen chips', sub: 'Extra route: bouw zelf wat er in een blokje zit', icon: 'npn' },
   ],
   lessons,

@@ -395,6 +395,19 @@ export const theoryEn: Record<string, TheoryText> = {
       ['Which number is 00001010?', ['10', '2', '8'], '8 + 2 = 10.'],
     ],
   },
+  'laatjes-met-nummers': {
+    title: 'Numbered drawers', sub: 'Working memory (RAM)',
+    cards: [
+      ['A cupboard with drawers', 'A memory chip is a cupboard with numbered drawers. Each drawer holds one number. The number of the drawer is called the address.'],
+      ['Reading and writing', 'Reading: you choose an address and the chip shows what is inside. Writing: you choose an address, make a number and press Write. The old number is then gone.'],
+      ['One at a time on the bus', 'The bus is a row of leads that numbers travel along. Only one block at a time may talk on it. The gate is silent when reading, the chip is silent when writing.'],
+    ],
+    quiz: [
+      ['How many places can you choose with four address leads?', ['16', '4', '8'], 'Four bits go from 0 to 15: sixteen places.'],
+      ['Place 3 holds 5. You write 9 to place 3. What is in it now?', ['9', '5', '14'], 'Writing replaces the old number.'],
+      ['What happens when the gate and the chip talk on the bus at the same time?', ['They push against each other', 'They add up', 'Nothing'], 'Two outputs on at once: who wins is chance, and blocks get warm.'],
+    ],
+  },
   'een-opdracht-onthouden': {
     title: 'Remembering an instruction', sub: 'Four buttons, two bits',
     cards: [
