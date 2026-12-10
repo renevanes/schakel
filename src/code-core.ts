@@ -472,3 +472,60 @@ function toPico(p: Program, kit: Kit): string {
     ...inLoop.filter((v) => !start.some((l) => l.startsWith(v + ' = '))).map((v) => v + ' = 0'),
     ...start, ...(globals || start.length ? [''] : []), 'while True:', ...loop, '    time.sleep_ms(' + LOOP_MS + ')', ''].join('\n');
 }
+
+/* ---------- Een programma van buiten nakijken (van Sam, of uit een bestand) ---------- */
+const SENSORS: Sensor[] = ['temperatuur', 'licht', 'kompas', 'kantel', ...ROBOT_SENSORS, ...PIN_SENSORS];
+const clampN = (v: unknown, lo: number, hi: number, fallback = 0): number => (typeof v === 'number' && Number.isFinite(v) ? Math.max(lo, Math.min(hi, Math.round(v))) : fallback);
+const varName = (v: unknown): string | null => (typeof v === 'string' && /^[a-z][a-z0-9_]{0,15}$/i.test(v) ? v.toLowerCase() : null);
+const pinOf = (v: unknown): Pin | null => (v === 0 || v === 1 || v === 2 ? v : null);
+
+/**
+ * Maakt van onbekende JSON een veilig programma: alleen bekende blokken, getallen binnen de grenzen,
+ * hooguit 6 lagen diep en 200 blokken. Een blok dat niet klopt valt weg. null als er niets bruikbaars over is.
+ */
+export function cleanProgram(raw: unknown, robot = false): Program | null {
+  if (!raw || typeof raw !== 'object') return null;
+  let count = 0;
+  const expr = (e: unknown, depth: number): Expr | null => {
+    if (!e || typeof e !== 'object' || depth > 6) return null;
+    const x = e as Record<string, unknown>;
+    switch (x.k) {
+      case 'getal': return { k: 'getal', v: clampN(x.v, -100000, 100000) };
+      case 'var': { const n = varName(x.n); return n ? { k: 'var', n } : null; }
+      case 'willekeurig': return { k: 'willekeurig', min: clampN(x.min, -10000, 10000), max: clampN(x.max, -10000, 10000, 10) };
+      case 'sensor': return SENSORS.includes(x.s as Sensor) ? { k: 'sensor', s: x.s as Sensor } : null;
+      case 'knop': return x.b === 'A' || x.b === 'B' ? { k: 'knop', b: x.b } : null;
+      case 'vergelijk': case 'reken': {
+        const a = expr(x.a, depth + 1), b = expr(x.b, depth + 1);
+        if (!a || !b) return null;
+        if (x.k === 'vergelijk') return ['<', '>', '='].includes(x.op as string) ? { k: 'vergelijk', op: x.op as '<' | '>' | '=', a, b } : null;
+        return x.op === '+' || x.op === '-' ? { k: 'reken', op: x.op, a, b } : null;
+      }
+      default: return null;
+    }
+  };
+  const list = (v: unknown, depth: number): Stmt[] => (Array.isArray(v) ? v.map((s) => stmt(s, depth)).filter((s): s is Stmt => !!s) : []);
+  const stmt = (s: unknown, depth: number): Stmt | null => {
+    if (!s || typeof s !== 'object' || depth > 6 || ++count > 200) return null;
+    const x = s as Record<string, unknown>;
+    switch (x.k) {
+      case 'plaatje': return typeof x.p === 'string' && x.p in IMAGES ? { k: 'plaatje', p: x.p as ImageName } : null;
+      case 'toongetal': { const e = expr(x.e, depth); return e ? { k: 'toongetal', e } : null; }
+      case 'tekst': return typeof x.t === 'string' && x.t.trim() ? { k: 'tekst', t: x.t.replace(/[^\x20-\x7e]/g, '').slice(0, 40) } : null;
+      case 'wis': return { k: 'wis' };
+      case 'lichtje': return { k: 'lichtje', x: clampN(x.x, 0, 4), y: clampN(x.y, 0, 4), aan: x.aan !== false };
+      case 'wacht': return { k: 'wacht', ms: clampN(x.ms, 0, 60000, 500) };
+      case 'herhaal': return { k: 'herhaal', n: clampN(x.n, 1, 1000, 2), body: list(x.body, depth + 1) };
+      case 'als': { const c = expr(x.c, depth); return c ? { k: 'als', c, dan: list(x.dan, depth + 1), anders: list(x.anders, depth + 1) } : null; }
+      case 'zet': case 'verhoog': { const n = varName(x.n), e = expr(x.e, depth); return n && e ? { k: x.k, n, e } : null; }
+      case 'motoren': return robot ? { k: 'motoren', l: clampN(x.l, -100, 100), r: clampN(x.r, -100, 100) } : null;
+      case 'stop': return robot ? { k: 'stop' } : null;
+      case 'pin': { const p = pinOf(x.p); return p !== null ? { k: 'pin', p, aan: x.aan !== false } : null; }
+      case 'servo': { const p = pinOf(x.p); return p !== null ? { k: 'servo', p, hoek: clampN(x.hoek, 0, 180, 90) } : null; }
+      default: return null;
+    }
+  };
+  const r = raw as Record<string, unknown>, out = emptyProgram();
+  for (const k of SLOTS) out[k] = list(r[k], 0);
+  return SLOTS.some((k) => out[k].length) ? out : null;
+}

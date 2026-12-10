@@ -9,6 +9,7 @@ import {
   readReport, sameSecret, scrub, systemPrompt, type ChatRow, type Lang,
 } from './logic.ts';
 import { createAccounts } from './accounts.ts';
+import { PROGRAM_SCHEMA, programMessage, programPrompt, readProgramAnswer, readProgramRequest } from './program.ts';
 import { MODERATION_PROMPT, MODERATION_SCHEMA, createGallery, readVerdict, type Moderate } from './gallery.ts';
 
 /** Alles wat de kern van een database nodig heeft. SQLite-dialect: Cloudflare D1 en node:sqlite spreken het allebei. */
@@ -163,6 +164,26 @@ export function createServer(p: Platform) {
     return json({ id, antwoord: final.antwoord, dekking: final.dekking }, 200, origin);
   }
 
+  /** Sam schrijft een programma voor het bordje of de robotauto. Er wordt niets bewaard. */
+  async function program(req: Request, origin: string | null, sender: string): Promise<Response> {
+    if (!origin) return json({ fout: 'herkomst' }, 403, null);
+    if (!config.apiKey) return json({ fout: 'niet-ingesteld' }, 503, origin);
+    if (!await allowed(sender)) return json({ fout: 'te-snel' }, 429, origin);
+    const body = readProgramRequest(await req.json().catch(() => null));
+    if (typeof body === 'string') return json({ fout: body }, 400, origin);
+    const response = await claude().beta.messages.create({
+      model: config.model,
+      max_tokens: 8000,
+      ...(HAS_FALLBACK.test(config.model) ? { betas: ['server-side-fallback-2026-07-01'], fallbacks: 'default' as const } : {}),
+      output_config: { effort: 'medium', format: { type: 'json_schema', schema: PROGRAM_SCHEMA } },
+      system: programPrompt(body),
+      messages: [{ role: 'user', content: programMessage(body) }],
+    });
+    const answer = response.stop_reason === 'refusal' ? null : readProgramAnswer(response.content.map((b) => (b.type === 'text' ? b.text : '')).join(''));
+    if (!answer) return json({ fout: 'geen-programma' }, 502, origin);
+    return json(answer, 200, origin);
+  }
+
   async function verdict(req: Request, origin: string | null): Promise<Response> {
     if (!origin) return json({ fout: 'herkomst' }, 403, null);
     const b = await req.json().catch(() => null) as { id?: unknown; sessie?: unknown; goed?: unknown } | null;
@@ -230,6 +251,7 @@ export function createServer(p: Platform) {
       try {
         if (url.pathname === '/' && req.method === 'GET') return json({ naam: 'schakel-maatje', ok: true }, 200, origin);
         if (url.pathname === '/chat' && req.method === 'POST') return await chat(req, origin, sender);
+        if (url.pathname === '/programma' && req.method === 'POST') return await program(req, origin, sender);
         if (url.pathname === '/oordeel' && req.method === 'POST') return await verdict(req, origin);
         if (url.pathname.startsWith('/beheer/')) return await admin(req, url, origin);
         if (url.pathname === '/account' || url.pathname.startsWith('/account/')) {

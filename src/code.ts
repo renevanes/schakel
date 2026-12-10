@@ -11,6 +11,7 @@ import { SENSOR_NOTE } from './content/sensor-lessen';
 import { PICO_NOTE } from './content/pico-lessen';
 import { linkTo, sharePanel, wireShare } from './share';
 import { galleryOffer, wireGalleryOffer } from './galerij';
+import { samPanel, wireSam } from './sam-schrijft';
 import { icon } from './icons';
 import { lang, t } from './i18n';
 import { levelName, levelOf } from './levels';
@@ -484,7 +485,7 @@ export function renderCodeLab(o: LabOptions = {}): void {
     (ch ? '<details class="card fold"><summary>' + t('Een tip') + '</summary><p>' + w(ch.tip) + '</p></details>' : '') +
     (fromLink ? '<div class="code-msg ok"><b>' + t('Iemand heeft een programma met je gedeeld.') + '</b><p>' + t('Probeer het uit. Wil je het houden? Kies Bewaar als mijn programma.') + '</p><button type="button" class="btn" data-keep>' + icon('save') + t('Bewaar als mijn programma') + '</button></div>' : '') +
     (robot && !ch ? '<div class="row world-pick" role="radiogroup" aria-label="' + t('Speelveld') + '">' + ROBOT_WORLDS.map((x) => '<button type="button" class="chip" role="radio" data-world="' + x.key + '" aria-checked="' + (x.key === worldKey) + '">' + w(x.name) + '</button>').join('') + '</div>' : '') +
-    '</section><div id="bench"></div>' +
+    '</section>' + (ch ? '' : samPanel(robot)) + '<div id="bench"></div>' +
     (ch ? '<section class="card stack"><div class="row"><button type="button" class="btn primary" data-check>' + icon('check') + t('Kijk na') + '</button></div><div id="code-result" aria-live="polite"></div></section>' : '') +
     '<section class="card stack"><h2>' + t('Delen') + '</h2><p class="note">' + t('Maak een link naar je programma. Wie hem opent, ziet je blokken en kan ze proberen. Er gaat niets naar een server: alles zit in de link.') + '</p>' +
     '<div class="row"><button type="button" class="btn" data-share>' + icon('share') + t('Deel je programma') + '</button><button type="button" class="btn" data-clear>' + icon('trash') + t('Begin opnieuw') + '</button></div><div id="lab-share"></div></section>';
@@ -498,6 +499,7 @@ export function renderCodeLab(o: LabOptions = {}): void {
   };
   mount();
   wireShare(view);
+  wireSam(view, { program, robot, name: (s) => SLOT_NAME[s](), apply: () => { keep(); bench.restart(); } });
   let undo: Program | null = null;
   view.onclick = (e) => {
     const b = (e.target as HTMLElement).closest<HTMLElement>('button');
