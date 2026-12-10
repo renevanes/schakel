@@ -9,13 +9,16 @@ import { BTN, CHIP, CHIPS, isWide, LED, NPN, R, SEGMENTS, W, allParts, flowPaths
 import type { Lesson } from './content/types';
 import { lang, t } from './i18n';
 import { BASE, COLS, addPreviousSteps, layered, powered, powerStep, stock, toolKey, buildProgress, inheritedParts, partsStillToRemove, compareLesson, diagnose, explain, flipPart, holeName, moveEnd, movePart, offBy, partName, pinned, placeProblem, proefbordCircuit, rotatePart, twoLegged, type Problem } from './proefbord-core';
-import { $, C, rich, view } from './shared';
+import { $, C, rich, store as progress, view } from './shared';
+const doneStore = () => progress.done;
 import { partArt } from './art';
 import { kindTag, workModes } from './lesson-kind';
 import { icon } from './icons';
 import type { Stage } from './stage';
 import { decodeBoard, encodeBoard } from './board-share';
 import { galleryOffer, wireGalleryOffer } from './galerij';
+import { boardGoals, boardSim, goalSlug, type Sim } from './bouwopdrachten';
+import { earn } from './rewards';
 import { linkTo, sharePanel, wireShare } from './share';
 
 const KEY = 'schakel.proefbord';
@@ -24,8 +27,6 @@ const Y = (r: number) => 14 + (r - 1) * 14;
 const WIRE_COLORS = ['orange', 'blue', 'green', 'purple', 'yellow'];
 const HEX: Record<string, string> = { orange: '#e8730c', blue: '#3b7de2', green: '#2fb457', purple: '#8a4fd3', yellow: '#e0b000', red: '#e23b3b', black: '#1b222b' };
 
-interface Goal { title: string; hint: string; check: (sim: Sim) => boolean }
-interface Sim { parts: Part[]; buttons: string[]; leds: string[]; run: (st: State) => Leds | null }
 /** vrij: het losse proefbord. bouw: een les stap voor stap. bewerk: de hele les veranderen. speel: een eigen speelbord naast de les, waar alles mag. */
 type Mode = 'vrij' | 'bouw' | 'bewerk' | 'speel';
 
@@ -88,30 +89,11 @@ export function renderProefbord(start: number | { lesson: Lesson; mode: 'bouw' |
   const circuit = (list: Part[] = parts): Circuit => (lesson ? { ...lesson, steps: [{ add: list }] } : proefbordCircuit(list));
   const all = (): Part[] => (lesson ? parts : [...BASE, ...parts]);
 
-  /* ---------- De opdrachten van het vrije bord ---------- */
-  const sim = (): Sim => ({ parts, buttons: ids('btn'), leds: ids('led'), run: (st) => { try { return settle(circuit(), st).leds; } catch { return null; } } });
+  /* ---------- De opdrachten van het vrije bord (bouwopdrachten.ts) ---------- */
+  const GOALS = boardGoals();
+  if (!GOALS[goal]) goal = 0;
+  const sim = (): Sim => boardSim(parts);
   const combos = (buttons: string[]): State[] => Array.from({ length: 1 << buttons.length }, (_, m) => Object.fromEntries(buttons.map((b, i) => [b, !!(m & (1 << i))])));
-  const withBrake = (st: State, leds: Leds): boolean => flowPaths(circuit(), st, leds).every((p) => p.steps.some((s) => s.part?.t === 'res' || s.part?.t === 'chip'));
-  /** Een opdracht als tabel: voor elke stand van de eerste knoppen moeten de eerste lampjes precies dit doen. */
-  const spec = (nb: number, nl: number, want: (b: boolean[]) => boolean[]) => (s: Sim): boolean =>
-    s.buttons.length >= nb && s.leds.length >= nl && combos(s.buttons.slice(0, nb)).every((st) => {
-      const o = s.run(st);
-      if (!o) return false;
-      const w = want(s.buttons.slice(0, nb).map((k) => !!st[k]));
-      return w.every((v, i) => !!o[s.leds[i]] === v) && withBrake(st, o);
-    });
-  const GOALS: Goal[] = [
-    { title: t('Laat een lampje branden'), hint: t('Plus, een stroomrem, een lampje met de lange poot naar plus, en terug naar min.'), check: (s) => { const o = s.run({}); return !!o && s.leds.some((l) => o[l]) && withBrake({}, o); } },
-    { title: t('Een lampje met een knop'), hint: t('Het lampje brandt alleen zolang je de knop indrukt.'), check: (s) => s.buttons.length > 0 && s.leds.length > 0 && combos(s.buttons.slice(0, 1)).every((st) => { const o = s.run(st); return !!o && !!o[s.leds[0]] === !!st[s.buttons[0]]; }) },
-    { title: t('De omkeerder'), hint: t('Het lampje brandt, en gaat uit als je drukt. Gebruik een stroomdeurtje.'), check: (s) => s.buttons.length > 0 && s.leds.length > 0 && combos(s.buttons.slice(0, 1)).every((st) => { const o = s.run(st); return !!o && !!o[s.leds[0]] === !st[s.buttons[0]]; }) },
-    { title: t('Het geheime slot'), hint: t('Twee knoppen. Het lampje brandt alleen als je ze allebei indrukt.'), check: (s) => s.buttons.length > 1 && s.leds.length > 0 && combos(s.buttons.slice(0, 2)).every((st) => { const o = s.run(st); return !!o && !!o[s.leds[0]] === (!!st[s.buttons[0]] && !!st[s.buttons[1]]); }) },
-    { title: t('Slot met drie knoppen'), hint: t('Het lampje brandt alleen als alle drie de knoppen zijn ingedrukt. Tip: drie knoppen achter elkaar, of twee EN-poorten.'), check: spec(3, 1, (b) => [b[0] && b[1] && b[2]]) },
-    { title: t('Deurbel met twee knoppen'), hint: t('Welke knop je ook indrukt, het lampje brandt. Tip: twee knoppen naast elkaar.'), check: spec(2, 1, (b) => [b[0] || b[1]]) },
-    { title: t('Alarm met drie ramen'), hint: t('Het lampje brandt, behalve als alle drie de knoppen zijn ingedrukt. Tip: een 74HC00, of drie stroomdeurtjes.'), check: spec(3, 1, (b) => [!(b[0] && b[1] && b[2])]) },
-    { title: t('Traplamp met drie knoppen'), hint: t('Elke knop zet het lampje om. Tip: twee XOR-poorten van de 74HC86 achter elkaar.'), check: spec(3, 1, (b) => [b[0] !== b[1] !== b[2]]) },
-    { title: t('Twee lampjes, één knop'), hint: t('Lampje 1 brandt als de knop los is, lampje 2 als je drukt. Tip: een omkeerder voor lampje 1.'), check: spec(1, 2, (b) => [!b[0], b[0]]) },
-    { title: t('Alleen A, niet B'), hint: t('Het lampje brandt als je A indrukt, maar niet als B ook is ingedrukt.'), check: spec(2, 1, (b) => [b[0] && !b[1]]) }
-  ];
 
   /* ---------- Een les nabouwen ---------- */
   const progress = () => buildProgress(lesson!.steps, parts);
@@ -349,14 +331,17 @@ export function renderProefbord(start: number | { lesson: Lesson; mode: 'bouw' |
 
   const pressers = (): string => {
     if (lesson) return lesson.inputs.filter((i) => i.kind !== 'clock' && i.kind !== 'fast').map((i) => '<button class="tog press" type="button" aria-pressed="' + !!state[i.id] + '" data-in="' + i.id + '">' + i.label + '<small>' + (state[i.id] ? (i.kind === 'press' ? i.on ?? t('ingedrukt') : '1') : i.kind === 'press' ? i.off ?? t('los') : '0') + '</small></button>').join('');
-    return ids('btn').map((b) => '<button class="tog press" type="button" aria-pressed="' + !!state[b] + '" data-in="' + b + '">' + t('Knop ') + b + '<small>' + (state[b] ? t('ingedrukt') : t('los')) + '</small></button>').join('');
+    return ids('btn').map((b, i) => '<button class="tog press" type="button" aria-pressed="' + !!state[b] + '" data-in="' + b + '">' + t('Knop ') + b + (i < 26 ? ' (' + String.fromCharCode(65 + i) + ')' : '') + '<small>' + (state[b] ? t('ingedrukt') : t('los')) + '</small></button>').join('');
   };
 
   const task = (): string => {
     if (!lesson) {
-      const done = GOALS[goal].check(sim());
-      return '<h2>' + t('Opdracht') + '</h2><div class="row">' + GOALS.map((g, i) => '<button class="chip" type="button" aria-pressed="' + (i === goal) + '" data-goal="' + i + '">' + g.title + '</button>').join('') + '</div>' +
-        '<p>' + GOALS[goal].hint + '</p><p class="say' + (done ? ' good' : '') + '" aria-live="polite">' + (done ? t('Gelukt! De schakeling doet precies wat de opdracht vraagt.') : t('Nog niet. Bouw verder of probeer de knoppen uit.')) + '</p>';
+      const g = GOALS[goal], done = g.check(sim());
+      /* De eerste keer gehaald: onthouden, met punten en badges, net als een uitdaging in het programmeerlab. */
+      const award = done && !doneStore()[goalSlug(g)] ? earn('lesson', goalSlug(g)) : '';
+      const mark = (x: typeof g) => (doneStore()[goalSlug(x)] ? '✓ ' : '');
+      return '<h2>' + t('Opdracht') + '</h2><div class="row">' + GOALS.map((x, i) => '<button class="chip" type="button" aria-pressed="' + (i === goal) + '" data-goal="' + i + '">' + mark(x) + x.title + '</button>').join('') + '</div>' +
+        '<p>' + g.hint + '</p>' + award + '<p class="say' + (done ? ' good' : '') + '" aria-live="polite">' + (done ? t('Gelukt! De schakeling doet precies wat de opdracht vraagt.') : t('Nog niet. Bouw verder of probeer de knoppen uit.')) + '</p>';
     }
     if (mode === 'speel') return '<h2>' + t('Je speelbord') + '</h2><p>' + t('Hier mag alles: pak elk onderdeel en probeer wat er gebeurt. Je lesbord blijft zoals het was.') + '</p><div class="row"><button class="btn primary" type="button" data-mode="bouw">' + icon('back') + t('Terug naar de les') + '</button></div>';
     const modes = hooks.onStep ? '' : '<div class="row" role="group" aria-label="' + t('Hoe wil je werken?') + '"><button class="chip" type="button" data-mode="bouw" aria-pressed="' + (mode === 'bouw') + '">' + t('Zelf bouwen, stap voor stap') + '</button><button class="chip" type="button" data-mode="bewerk" aria-pressed="' + (mode === 'bewerk') + '">' + t('Bewerken en uitproberen') + '</button></div>';

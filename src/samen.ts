@@ -4,6 +4,7 @@
  */
 import { encodeProgram } from './code-core';
 import { loadGallery } from './galerij';
+import { goalsSection } from './bouwopdrachten-view';
 import { accountsOn } from './schakel-account';
 import { GALLERY } from './content/galerij';
 import { ROBOT_WORLDS } from './content/robot-lessen';
@@ -35,6 +36,7 @@ export function renderSamen(): void {
     '<a class="level-row" href="#groep">' + icon('list') + '<span><b>' + t('Leren in een groep') + '</b> · ' + t('voor een klas, club of gezin, zonder accounts') + '</span><span class="level-change">' + t('Open') + '</span></a>' +
     '<section class="stack"><h2>' + t('Alle uitdagingen') + '</h2><p class="note">' + doneCount + t(' van ') + CHALLENGES.length + t(' gehaald. Elke maand komt er één bij in de schijnwerpers, maar je kunt ze altijd allemaal doen.') + '</p><ul class="path">' +
     others.map((c) => '<li><a href="#uitdaging-' + c.key + '" class="' + (done(c) ? 'done' : '') + '"><span class="n">' + (done(c) ? '✓' : MONTHS()[c.month].slice(0, 3)) + '</span><span><b>' + w(c.title) + '</b><small>' + kind(c) + ' · ' + w(c.goal) + '</small></span></a></li>').join('') + '</ul></section>' +
+    goalsSection() +
     '<section class="stack"><h2>' + t('Galerij') + '</h2><p class="note" data-gallery-intro>' + t('Programma’s om te proberen en van te leren. Open er een, kijk hoe de blokken werken en maak er je eigen versie van.') + '</p><ul class="gallery" id="gallery-list">' +
     GALLERY.map((g) => '<li class="card stack"><p class="eyebrow">' + (g.world ? t('Robotauto') + ' · ' + w(ROBOT_WORLDS.find((x) => x.key === g.world)!.name) : t('Bordje')) + '</p><h3>' + w(g.title) + '</h3><p>' + w(g.about) + '</p><p class="note">' + t('Gemaakt door ') + g.by + '</p><div class="row"><a class="btn" href="' + link(g) + '">' + icon('play') + t('Probeer het') + '</a></div></li>').join('') + '</ul></section>' +
     (accountsOn
