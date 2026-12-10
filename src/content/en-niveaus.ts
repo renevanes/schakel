@@ -135,6 +135,10 @@ export const niveausEn: LevelTexts = {
     bouwer: { learn: 'A calculating heart (ALU) computes the working number plus or minus a number from the memory.', snap: 'The 74HC86 flip the number from the bus at Minus, the 74HC283 add. Two 74HC157 pass the bus at Load and the sum at Plus and Minus to the working number. A 74HC08 makes the working number load at all three instructions.' },
     maker: { learn: 'An 8-bit ALU (two’s complement add/sub) in an accumulator architecture, with a mux for the accumulator source.', snap: 'Opcode bit 4 is SUB (XOR inversion plus carry-in), opcode bit 5 selects ALU output or bus. /LOAD_A = /Y1 AND /Y2 AND /Y3. The carry-out of the high nibble is the overflow or no-borrow signal for a later conditional jump.' },
   },
+  'springen-bewaren-en-stoppen': {
+    bouwer: { learn: 'With Store, Jump, Jump if over and Stop your computer can remember, repeat and decide.', snap: 'A second 74HC245 puts the working number on the bus at Store. At Jump the program counter loads the place from the instruction. A flag remembers Over from the last Plus or Minus, and only then does Jump if over jump. Stop holds back the tick of the Phase box.' },
+    maker: { learn: 'STA through a second tri-state buffer, JMP/JC as a synchronous PC load, a carry flag and HLT through clock gating.', snap: 'WE = /Write AND /Y4, OE of the 245 = /Y4. /LOAD_PC = /Y6 AND NAND(NOT /Y7, C). The carry flag (a 161 as a 1-bit register) only loads at /Y2 AND /Y3. HLT: CLK_phase = tick AND /Y0, so the machine freezes in the execute phase of opcode 0.' },
+  },
 
 
 

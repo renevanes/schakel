@@ -514,6 +514,19 @@ export const theory: TheoryPart[] = [
           { q: 'Het werkgetal is 200 en je telt 100 op. Wat gebeurt er?', opts: ['Werkgetal wordt 44 en Over brandt', 'Werkgetal wordt 300', 'Er gebeurt niets'], a: 0, why: '300 past niet in acht lampjes: 300 − 256 = 44, en Over brandt.' },
         ],
       },
+      {
+        slug: 'herhalen-en-beslissen', title: 'Herhalen en beslissen', sub: 'Springen, bewaren en stoppen', icon: 'cpu', lesson: 'springen-bewaren-en-stoppen',
+        cards: [
+          { h: 'Springen', p: 'Spring zet een nieuwe plek in de programmateller. Het programma gaat daar verder. Spring terug, en je hebt een lus.' },
+          { h: 'Beslissen', p: 'Spring als over springt alleen als het vlaggetje aan staat. Na Min betekent dat: het paste nog. Zo stopt een lus vanzelf.' },
+          { h: 'Bewaren en stoppen', p: 'Bewaar zet het werkgetal terug op een plek in het geheugen. Stop houdt de tik tegen: de computer blijft staan tot je op Terug drukt.' },
+        ],
+        quiz: [
+          { q: 'Wat doet de opdracht 102?', opts: ['Spring naar plek 6', 'Bewaar op plek 6', 'Laad plek 6'], a: 0, why: '102 = 96 + 6. Nummer 6 is Spring, plek 6.' },
+          { q: 'Het werkgetal is 2 en je doet Min 1. Springt Spring als over?', opts: ['Ja, 1 past in 2', 'Nee', 'Alleen bij Plus'], a: 0, why: '2 − 1 = 1 past: het vlaggetje gaat aan, dus de computer springt.' },
+          { q: 'Welke opdracht is 0?', opts: ['Stop', 'Laad', 'Toon'], a: 0, why: 'Nummer 0 is Stop. Een lege plek is dus ook Stop.' },
+        ],
+      },
     ],
   },
 ];

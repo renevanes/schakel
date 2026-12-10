@@ -38,6 +38,7 @@ const estimates: Record<string, Estimate> = {
   'halen-en-doen': [90, 150, 3],
   'de-vertaler': [120, 180, 3],
   'rekenen-uit-het-geheugen': [150, 240, 3],
+  'springen-bewaren-en-stoppen': [150, 240, 3],
 };
 
 export function lessonEstimate(slug: string): Estimate {

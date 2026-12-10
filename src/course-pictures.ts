@@ -118,6 +118,9 @@ export function theoryPicture(slug: string, index: number): string {
     'het-rekenhart-van-de-computer:0':[t('Werkgetal plus het getal van een plek.'),'30','plus','12','|','*42'],
     'het-rekenhart-van-de-computer:1':[t('Min: bits omdraaien en 1 erbij.'),'#poorten','|','#opteller','|','*18'],
     'het-rekenhart-van-de-computer:2':[t('De kiezer: bus of som.'),'bus',t('som'),'|','#opteller','|','#geheugen'],
+    'herhalen-en-beslissen:0':[t('Spring terug: een lus.'),'1','|','2','|','3','|','*1'],
+    'herhalen-en-beslissen:1':[t('Het vlaggetje beslist.'),'2 − 1','|','*'+t('spring'),'0 − 1','|','*'+t('stop')],
+    'herhalen-en-beslissen:2':[t('Bewaar zet het werkgetal terug.'),'#geheugen','|','*6','|','#geheugen'],
     'een-opdracht-onthouden:2':[t('Klok, rekenhart en geheugen: een computer in het klein.'),'#klok','|','#opteller','|','#geheugen','|','#processor'],
   };
   const entry=cases[slug+':'+index]; return entry?picture(entry):'';

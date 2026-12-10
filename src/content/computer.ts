@@ -38,24 +38,34 @@ function counterLogic(s: State, prev: Leds = {}, was: State = {}): Leds {
  */
 function cpuLogic(level: number): Lesson['logic'] {
   return (s, prev = {}, was = {}) => {
-    let pc = prev._pc ?? 0, f = prev._f ?? 0, ir = prev._ir ?? 0, a = prev._a ?? 0, o = prev._o ?? 0;
+    let pc = prev._pc ?? 0, f = prev._f ?? 0, ir = prev._ir ?? 0, a = prev._a ?? 0, o = prev._o ?? 0, flag = prev._c ?? 0;
     const place = (st: State, pcv: number, fv: number, irv: number) => (st.H ? (level >= 4 && fv ? irv & 15 : pcv) : num(st, 'P'));
-    if (s.W) { pc = 0; f = 0; ir = 0; a = 0; o = 0; } else if (s.T && !was.T) {
-      const bus = memoryLogic({ ...was, ...numState('P', place(was, pc, f, ir), 4), S: false }, prev)._read;
+    /* Bij Bewaar zet het tweede poortje het werkgetal op de bus, en schrijft de chip het weg. */
+    const view = (st: State, pcv: number, fv: number, irv: number, av: number, mem: Leds) => {
+      const store = level >= 6 && fv && irv >> 4 === 4;
+      return memoryLogic({ ...st, ...numState('P', place(st, pcv, fv, irv), 4), ...(store ? { ...numState('D', av), S: true } : {}) }, mem);
+    };
+    if (s.W) { pc = 0; f = 0; ir = 0; a = 0; o = 0; flag = 0; } else if (s.T && !was.T && !(level >= 6 && f && ir >> 4 === 0)) {
+      const bus = view({ ...was, S: false }, pc, f, ir, a, prev)._read;
       if (!f) { ir = bus; pc = (pc + 1) & 15; } else if (level >= 4) {
-        const code = ir >> 4;
+        const code = ir >> 4, k = ir & 15;
         if (code === 1) a = bus; else if (code === 5) o = a;
-        else if (level >= 5 && code === 2) a = (a + bus) & 255; else if (level >= 5 && code === 3) a = (a + 256 - bus) & 255;
+        else if (level >= 5 && (code === 2 || code === 3)) {
+          const r = code === 2 ? a + bus : a + 256 - bus;
+          if (level >= 6) flag = r >> 8;
+          a = r & 255;
+        } else if (level >= 6 && (code === 6 || (code === 7 && flag))) pc = k;
       }
       f = f ? 0 : 1;
     }
-    const out = memoryLogic({ ...s, ...numState('P', place(s, pc, f, ir), 4) }, prev);
+    const out = view(s, pc, f, ir, a, prev);
     if (level >= 5) { const m = (ir >> 4) & 1, b = out._read; out.over = (a + (m ? 255 - b : b) + m) >> 8; }
     delete out._read;
     for (let i = 0; i < 4; i++) out['A' + (i + 1)] = (pc >> i) & 1;
     for (let i = 0; i < 8; i++) out['I' + (i + 1)] = (ir >> i) & 1;
     if (level >= 4) for (let i = 0; i < 8; i++) { out['R' + (i + 1)] = (a >> i) & 1; out['O' + (i + 1)] = (o >> i) & 1; }
-    Object.assign(out, { halen: +!f, doen: f, _pc: pc, _f: f, _ir: ir, _a: a, _o: o });
+    if (level >= 6) out.vlag = flag;
+    Object.assign(out, { halen: +!f, doen: f, _pc: pc, _f: f, _ir: ir, _a: a, _o: o, _c: flag });
     return out;
   };
 }
@@ -147,7 +157,7 @@ export function computer(): Built {
       add: [name(S, ['Knop Schrijf', 'Write button']), R(P.hole('Snode'), P.railBy(node, '+'), 10000), W(P.hole(onBoard(1, 'e52')), P.railBy(onBoard(1, 'e52'), '-'))],
       why: ['Loslaten is 1: lezen. Indrukken is 0: schrijven. Bij veel chips betekent 0 juist: doe het.', 'Released is 1: read. Pressed is 0: write. For many chips 0 means: do it.'],
       without: ['Zonder stroomrem zweeft de knop als je hem loslaat.', 'Without the brake the button floats when you let go.'] });
-    specs.push({ title: ['Schrijf gaat naar pootje 29 van de chip en pootje 19 van het poortje.', 'Write goes to pin 29 of the chip and pin 19 of the gate.'], add: [k.wire('Snode', 'U1.29', 'purple'), k.wire('Snode', 'U2.19', 'purple')],
+    specs.push({ title: ['Schrijf gaat naar pootje 29 van de chip en pootje 19 van het poortje.', 'Write goes to pin 29 of the chip and pin 19 of the gate.'], add: [...(later.we = [k.wire('Snode', 'U1.29', 'purple')]), k.wire('Snode', 'U2.19', 'purple')],
       why: ['Druk je op Schrijf, dan gaat het poortje open en zet het jouw getal op de bus. Tegelijk zegt pootje 29: onthoud wat op de bus staat. Laat je los, dan sluit het poortje en laat de chip weer zien wat hij weet.', 'When you press Write, the gate opens and puts your number on the bus. At the same time pin 29 says: remember what is on the bus. When you let go, the gate closes and the chip shows what it knows again.'],
       without: ['Zonder pootje 29 onthoudt de chip niets. Zonder pootje 19 komt jouw getal nooit op de bus.', 'Without pin 29 the chip remembers nothing. Without pin 19 your number never reaches the bus.'] });
     specs.push({ title: ['Sluit de voeding aan op bord 1: rood op plus, zwart op min.', 'Connect the power to board 1: red to plus, black to minus.'], add: [PWR('L')],
@@ -174,7 +184,7 @@ export function computer(): Built {
       without: ['Zonder stroom doen de blokjes niets. Zonder schijfje telt de teller soms een stap te veel.', 'Without power the blocks do nothing. Without the disc the counter sometimes counts one step too many.'] });
     const enable = k.ties(['U3.7', 'U3.10'], '+');
     later.enable = enable;
-    specs.push({ title: ['Zet de teller op tellen: pootjes 7, 9 en 10 naar plus. Pootjes 3 tot en met 6 naar min.', 'Set the counter to count: pins 7, 9 and 10 to plus. Pins 3 to 6 to minus.'], add: [...enable, k.tie('U3.9', '+'), ...k.ties(['U3.3', 'U3.4', 'U3.5', 'U3.6'], '-')],
+    specs.push({ title: ['Zet de teller op tellen: pootjes 7, 9 en 10 naar plus. Pootjes 3 tot en met 6 naar min.', 'Set the counter to count: pins 7, 9 and 10 to plus. Pins 3 to 6 to minus.'], add: [...enable, ...(later.pcload = [k.tie('U3.9', '+'), ...k.ties(['U3.3', 'U3.4', 'U3.5', 'U3.6'], '-')])],
       why: ['Met 7 en 10 op plus telt de teller bij elke tik één verder. Met 9 op plus laadt hij niets. De pootjes 3 tot en met 6 gebruik je pas later, bij Spring.', 'With 7 and 10 on plus the counter moves one on at every tick. With 9 on plus it loads nothing. You only use pins 3 to 6 later, for Jump.'],
       without: ['Zweeft een van deze pootjes, dan telt de teller soms niet of springt hij naar een rare plek.', 'If one of these pins floats, the counter sometimes does not count or jumps to a strange place.'] });
     const T = k.button(32, 'T', 2), tnode = onBoard(2, 'e32');
@@ -234,7 +244,7 @@ export function computer(): Built {
       why: ['Pootje 6 is het omgekeerde van wat het vakje onthoudt. Gaat dat terug naar de ingang, dan wisselt het vakje bij elke tik: Halen, Doen, Halen, Doen.', 'Pin 6 is the opposite of what the box remembers. When that goes back to the input, the box flips at every tick: Fetch, Do, Fetch, Do.'],
       without: ['Zonder dat draadje blijft de fase hangen en doet de computer steeds hetzelfde.', 'Without that lead the phase gets stuck and the computer keeps doing the same thing.'] });
     specs.push({ title: ['Stap en Terug gaan ook naar bord 3: de tik naar pootje 3 van de 74HC74 en pootje 2 van beide 74HC161, Terug naar hun pootje 1.', 'Step and Back also go to board 3: the tick to pin 3 of the 74HC74 and pin 2 of both 74HC161, Back to their pin 1.'],
-      add: [k.wire('U3.2', 'U6.3', 'purple'), k.wire('U6.3', 'U7.2', 'purple'), k.wire('U7.2', 'U8.2', 'purple'), k.wire('Wnode', 'U6.1'), k.wire('U6.1', 'U7.1'), k.wire('U7.1', 'U8.1')],
+      add: [...(later.phaseclk = [k.wire('U3.2', 'U6.3', 'purple'), k.wire('U6.3', 'U7.2', 'purple')]), k.wire('U7.2', 'U8.2', 'purple'), k.wire('Wnode', 'U6.1'), k.wire('U6.1', 'U7.1'), k.wire('U7.1', 'U8.1')],
       why: ['Alle blokjes met geheugen krijgen dezelfde tik. Terug zet alles in één keer op de beginstand: plek 0, fase Halen, opdracht leeg.', 'All blocks with memory get the same tick. Back puts everything in its starting state at once: place 0, phase Fetch, instruction empty.'],
       without: ['Zonder tik gebeurt er op bord 3 niets. Zonder Terug kan de fase na het aanzetten verkeerd om staan.', 'Without a tick nothing happens on board 3. Without Back the phase can be the wrong way round after switching on.'] });
     specs.push({ title: ['De fase stuurt de teller: pootje 6 van de 74HC74 naar pootje 7 en 10 van de teller op bord 2.', 'The phase steers the counter: pin 6 of the 74HC74 to pins 7 and 10 of the counter on board 2.'], add: [k.wire('U6.6', 'U3.7', 'orange'), k.wire('U3.7', 'U3.10', 'orange')],
@@ -382,7 +392,7 @@ export function computer(): Built {
       add: [k.wire('U8.13', 'U20.1', 'yellow'), k.wire('U20.1', 'U21.1', 'yellow'), ...my.map((y, i) => k.wire(y, intoA[i], 'orange'))],
       why: ['Laad is 0001, Plus is 0010, Min is 0011. Bit 32 is 0 bij Laad en 1 bij Plus en Min. Zo kiest de opdracht zelf: bus of som.', 'Load is 0001, Plus is 0010, Minus is 0011. Bit 32 is 0 for Load and 1 for Plus and Minus. That way the instruction chooses itself: bus or sum.'],
       without: ['Dan laadt het werkgetal altijd de bus, of altijd de som.', 'Then the working number always loads the bus, or always the sum.'] });
-    specs.push({ title: ['Een 74HC08 (AND) op bord 3, onder de vertaler. Geef hem stroom, met een schijfje.', 'A 74HC08 (AND) on board 3, below the translator. Power it, with a disc.'], add: [U15, ...k.supply('U15'), ...k.ties(['U15.9', 'U15.10', 'U15.12', 'U15.13'], '-')],
+    specs.push({ title: ['Een 74HC08 (AND) op bord 3, onder de vertaler. Geef hem stroom, met een schijfje.', 'A 74HC08 (AND) on board 3, below the translator. Power it, with a disc.'], add: [U15, ...k.supply('U15'), ...(later.u15free = k.ties(['U15.9', 'U15.10', 'U15.12', 'U15.13'], '-'))],
       why: ['Het werkgetal moet nu bij drie opdrachten laden: Laad, Plus en Min. Twee AND-poortwachters maken van drie stuurdraadjes één. De twee andere gebruik je niet: hun ingangen op min.', 'The working number must now load at three instructions: Load, Plus and Minus. Two AND gatekeepers turn three control leads into one. You do not use the other two: their inputs on minus.'],
       without: ['Zonder stroom doet het blokje niets.', 'Without power the block does nothing.'] });
     specs.push({ title: ['Uitgangen 14, 13 en 12 van de vertaler door de twee poortwachters, en het antwoord naar pootje 9 van het werkgetal op bord 4.', 'Outputs 14, 13 and 12 of the translator through the two gatekeepers, and the answer to pin 9 of the working number on board 4.'],
@@ -393,6 +403,65 @@ export function computer(): Built {
       why: ['Nu kan je computer laden, rekenen en laten zien.', 'Now your computer can load, calculate and show.'],
       without: ['Zonder voeding gebeurt er niets.', 'Without power nothing happens.'] });
     finish(rekenen(), specs, 5, cpuLogic(5));
+  }
+
+  /* ----- Les: Springen, bewaren en stoppen ----- */
+  {
+    const specs: Spec[] = [];
+    specs.push(carry([...later.pcload, ...later.we, ...later.phaseclk, ...later.u15free],
+      ['Je computer van de vorige les. Haal deze draadjes eruit: vijf bij de teller op bord 2, Schrijf naar pootje 29 op bord 1, twee paarse tikdraadjes op bord 3 en vier draadjes naar min bij de 74HC08.', 'Your computer from the previous lesson. Take out these leads: five at the counter on board 2, Write to pin 29 on board 1, two purple tick leads on board 3 and four leads to minus at the 74HC08.'],
+      ['De teller moet straks een nieuwe plek kunnen laden, de chip moet ook bij Bewaar schrijven, en Stop moet de tik kunnen tegenhouden.', 'The counter must soon be able to load a new place, the chip must also write at Store, and Stop must be able to hold back the tick.'],
+      ['Blijven ze zitten, dan duwen ze tegen de nieuwe poortwachters in.', 'If they stay in, they push against the new gatekeepers.']));
+    specs.push({ title: ['De tik gaat voortaan direct van de teller naar het opdrachtregister: van pootje 2 van de teller op bord 2 naar pootje 2 van de eerste 74HC161 op bord 3.', 'From now on the tick goes straight from the counter to the instruction register: from pin 2 of the counter on board 2 to pin 2 of the first 74HC161 on board 3.'], add: [k.wire('U3.2', 'U7.2', 'purple')],
+      why: ['Het vakje Fase krijgt zijn tik straks via een poortwachter. De rest van de computer krijgt de tik zoals altijd.', 'The Phase box will get its tick through a gatekeeper. The rest of the computer gets the tick as always.'],
+      without: ['Dan krijgen de registers op bord 3, 4 en 5 geen tik meer.', 'Then the registers on boards 3, 4 and 5 no longer get a tick.'] });
+    const U22 = k.chip('74HC245', 54, 'U22', 1);
+    specs.push({ title: ['Een tweede poortje onderaan bord 1: een 74HC245. Geef het stroom, met een schijfje. Pootje 1 naar plus.', 'A second gate at the bottom of board 1: a 74HC245. Power it, with a disc. Pin 1 to plus.'], add: [U22, ...k.supply('U22'), k.tie('U22.1', '+')],
+      why: ['Dit poortje zet bij Bewaar het werkgetal op de bus, zodat de chip het kan onthouden.', 'This gate puts the working number on the bus at Store, so the chip can remember it.'],
+      without: ['Dan kan de computer niets in zijn geheugen terugzetten.', 'Then the computer cannot put anything back into its memory.'] });
+    const aOut = ['U9.14', 'U9.13', 'U9.12', 'U9.11', 'U10.14', 'U10.13', 'U10.12', 'U10.11'], gA = ['U22.2', 'U22.3', 'U22.4', 'U22.5', 'U22.6', 'U22.7', 'U22.8', 'U22.9'], gB = ['U22.18', 'U22.17', 'U22.16', 'U22.15', 'U22.14', 'U22.13', 'U22.12', 'U22.11'];
+    const io = ['U1.13', 'U1.14', 'U1.15', 'U1.17', 'U1.18', 'U1.19', 'U1.20', 'U1.21'];
+    specs.push({ title: ['Lange rode draadjes van het werkgetal op bord 4 naar de linkerkant van het nieuwe poortje.', 'Long red leads from the working number on board 4 to the left side of the new gate.'], add: aOut.map((q, i) => name(k.wire(q, gA[i], 'red'), ['Werkgetal ' + (1 << i), 'Working number ' + (1 << i)])),
+      why: ['Zo kan het werkgetal over de bus terug naar het geheugen.', 'That way the working number can travel back over the bus to the memory.'],
+      without: ['Mist er één, dan bewaart de computer dat bit verkeerd.', 'If one is missing, the computer stores that bit wrongly.'] });
+    specs.push({ title: ['Blauwe draadjes van de rechterkant van het nieuwe poortje naar de datapootjes van de chip.', 'Blue leads from the right side of the new gate to the data pins of the chip.'], add: gB.map((b, i) => name(k.wire(b, io[i], 'blue'), ['Bus ' + (1 << i), 'Bus ' + (1 << i)])),
+      why: ['Nu praten er drie blokjes op de bus: de chip, jouw poortje en dit poortje. Er mag er steeds maar één tegelijk aan staan.', 'Now three blocks talk on the bus: the chip, your gate and this gate. Only one of them may be on at a time.'],
+      without: ['Dan komt het werkgetal nooit bij de chip.', 'Then the working number never reaches the chip.'] });
+    specs.push({ title: ['Bewaar: uitgang 11 van de vertaler naar pootje 19 van het nieuwe poortje. De 74HC08 op bord 3 maakt van Schrijf en Bewaar samen het schrijfdraadje voor pootje 29 van de chip.', 'Store: output 11 of the translator to pin 19 of the new gate. The 74HC08 on board 3 combines Write and Store into the write lead for pin 29 of the chip.'],
+      add: [k.wire('U13.11', 'U22.19', 'orange'), k.wire('Snode', 'U15.12', 'purple'), k.wire('U13.11', 'U15.13', 'orange'), k.wire('U15.11', 'U1.29', 'purple')],
+      why: ['Opdracht 4 is Bewaar. Bij Doen gaat het poortje open en wordt pootje 29 laag: de chip onthoudt het werkgetal op de plek uit de opdracht. Met de knop Schrijf kun je nog steeds zelf schrijven.', 'Instruction 4 is Store. At Do the gate opens and pin 29 goes low: the chip remembers the working number at the place from the instruction. With the Write button you can still write yourself.'],
+      without: ['Dan kan de computer niets bewaren, of kun jij geen programma meer intypen.', 'Then the computer cannot store anything, or you can no longer type in a program.'] });
+    specs.push({ title: ['Spring: de kleine helft van de opdracht op bord 3 naar pootjes 3 tot en met 6 van de teller op bord 2.', 'Jump: the small half of the instruction on board 3 to pins 3 to 6 of the counter on board 2.'], add: ['U7.14', 'U7.13', 'U7.12', 'U7.11'].map((q, i) => k.wire(q, ['U3.3', 'U3.4', 'U3.5', 'U3.6'][i], 'green')),
+      why: ['Bij Spring laadt de teller deze plek in plaats van één verder te tellen. Dan gaat het programma daar verder.', 'At Jump the counter loads this place instead of counting one on. Then the program carries on there.'],
+      without: ['Dan springt de computer naar een verkeerde plek.', 'Then the computer jumps to a wrong place.'] });
+    specs.push({ title: ['Leg bord 6 rechts naast bord 5 en geef het stroom. Druk er een 74HC161 in voor het vlaggetje, met stroom en een schijfje.', 'Place board 6 to the right of board 5 and give it power. Press a 74HC161 into it for the flag, with power and a disc.'], add: [...k.board(6), k.chip('74HC161', 2, 'U23', 6), ...k.supply('U23')],
+      why: ['Het vlaggetje onthoudt of de laatste Plus of Min over de rand ging. Bij Min betekent dat: het paste nog.', 'The flag remembers whether the last Plus or Minus went over the edge. At Minus that means: it still fitted.'],
+      without: ['Zonder vlaggetje kan de computer niet kiezen of hij springt.', 'Without the flag the computer cannot choose whether to jump.'] });
+    specs.push({ title: ['Het vlaggetje: Over van bord 5 naar pootje 3. Pootjes 4, 5, 6, 7 en 10 naar min. Tik en Terug van bord 4. Poortwachter 3 van de 74HC08 op bord 3 (uitgang 13 en 12 van de vertaler) naar pootje 9.', 'The flag: Over from board 5 to pin 3. Pins 4, 5, 6, 7 and 10 to minus. Tick and Back from board 4. Gatekeeper 3 of the 74HC08 on board 3 (outputs 13 and 12 of the translator) to pin 9.'],
+      add: [k.wire('U19.9', 'U23.3', 'red'), ...k.ties(['U23.4', 'U23.5', 'U23.6', 'U23.7', 'U23.10'], '-'), k.wire('U12.2', 'U23.2', 'purple'), k.wire('U12.1', 'U23.1'), k.wire('U13.13', 'U15.9', 'orange'), k.wire('U13.12', 'U15.10', 'orange'), k.wire('U15.8', 'U23.9', 'orange'), ...k.lamp('U23.14', 'vlag', 'Vlag', 'yellow')],
+      why: ['Alleen bij Plus en Min neemt het vlaggetje Over over. Een geel lampje laat zien wat het onthoudt.', 'Only at Plus and Minus does the flag take over Over. A yellow light shows what it remembers.'],
+      without: ['Dan onthoudt het vlaggetje niets, of iets van de verkeerde opdracht.', 'Then the flag remembers nothing, or something from the wrong instruction.'] });
+    const U25 = k.chip('74HC00', 55, 'U25', 4), U24 = k.chip('74HC08', 53, 'U24', 2);
+    specs.push({ title: ['Twee blokjes met poortwachters: een 74HC00 (NAND) onderaan bord 4 en een 74HC08 (AND) onderaan bord 2. Geef ze stroom, elk met een schijfje. De ingangen die je niet gebruikt naar min.', 'Two blocks with gatekeepers: a 74HC00 (NAND) at the bottom of board 4 and a 74HC08 (AND) at the bottom of board 2. Power them, each with a disc. The inputs you do not use to minus.'],
+      add: [U25, U24, ...k.supply('U25'), ...k.supply('U24'), ...k.ties(['U25.9', 'U25.10', 'U25.12', 'U25.13', 'U24.9', 'U24.10', 'U24.12', 'U24.13'], '-')],
+      why: ['Ze beslissen of de teller springt, en of de tik door mag naar het vakje Fase.', 'They decide whether the counter jumps, and whether the tick may pass to the Phase box.'],
+      without: ['Zonder stroom doen de blokjes niets.', 'Without power the blocks do nothing.'] });
+    specs.push({ title: ['Spring als over: uitgang 7 van de vertaler (pootje 7) naar beide ingangen van de eerste NAND. Zijn antwoord en het vlaggetje naar de tweede NAND.', 'Jump if over: output 7 of the translator (pin 7) to both inputs of the first NAND. Its answer and the flag to the second NAND.'],
+      add: [k.wire('U13.7', 'U25.1', 'orange'), k.wire('U25.1', 'U25.2', 'orange'), k.wire('U25.3', 'U25.4', 'orange'), k.wire('U23.14', 'U25.5', 'yellow')],
+      why: ['De tweede NAND wordt laag als het Spring als over is én het vlaggetje aan staat. Dan moet de teller springen.', 'The second NAND goes low when it is Jump if over and the flag is on. Then the counter must jump.'],
+      without: ['Dan springt de computer nooit, of altijd.', 'Then the computer never jumps, or always.'] });
+    specs.push({ title: ['Op bord 2: Spring (pootje 9 van de vertaler) en de tweede NAND naar de eerste AND, en zijn antwoord naar pootje 9 van de teller.', 'On board 2: Jump (pin 9 of the translator) and the second NAND to the first AND, and its answer to pin 9 of the counter.'],
+      add: [k.wire('U13.9', 'U24.1', 'orange'), k.wire('U25.6', 'U24.2', 'orange'), k.wire('U24.3', 'U3.9', 'orange')],
+      why: ['Pootje 9 laag zegt tegen de teller: laad bij de tik de plek uit de opdracht. Dat gebeurt bij Spring altijd, en bij Spring als over alleen met het vlaggetje aan.', 'Pin 9 low tells the counter: load the place from the instruction at the tick. That always happens at Jump, and at Jump if over only with the flag on.'],
+      without: ['Dan telt de teller gewoon door en springt het programma nooit.', 'Then the counter just counts on and the program never jumps.'] });
+    specs.push({ title: ['Stop: de tik van pootje 2 van de 74HC14 en uitgang 0 van de vertaler (pootje 15) naar de tweede AND. Zijn antwoord naar pootje 3 van de 74HC74 op bord 3.', 'Stop: the tick from pin 2 of the 74HC14 and output 0 of the translator (pin 15) to the second AND. Its answer to pin 3 of the 74HC74 on board 3.'],
+      add: [k.wire('U5.2', 'U24.4', 'purple'), k.wire('U13.15', 'U24.5', 'orange'), k.wire('U24.6', 'U6.3', 'purple')],
+      why: ['Opdracht 0 is Stop. Bij Doen maakt de vertaler pootje 15 laag, en dan komt er geen tik meer bij het vakje Fase. De computer blijft staan tot je op Terug drukt.', 'Instruction 0 is Stop. At Do the translator makes pin 15 low, and then no more ticks reach the Phase box. The computer stays put until you press Back.'],
+      without: ['Dan loopt de computer na het einde van je programma gewoon door, door de getallen heen.', 'Then the computer just carries on after the end of your program, right through the numbers.'] });
+    specs.push({ title: ['Sluit de voeding aan op bord 1 en druk op Terug.', 'Connect the power to board 1 and press Back.'], add: [PWR('L')],
+      why: ['Je computer kent nu alle acht opdrachten.', 'Your computer now knows all eight instructions.'],
+      without: ['Zonder voeding gebeurt er niets.', 'Without power nothing happens.'] });
+    finish(springen(), specs, 6, cpuLogic(6));
   }
 
   const nl = lessons.map((l) => lessonOf(l.meta, l.specs, l.boards, 0, names, { chapter: COMPUTER_CHAPTER, logic: l.logic }));
@@ -663,6 +732,63 @@ function rekenen(): Meta {
     sequence: [
       { W: true }, {}, ...program([[0, 24], [1, 41], [2, 80], [3, 57], [4, 80], [5, 42], [6, 80], [8, 30], [9, 12], [10, 240]]), st(10, 0),
       { ...run, W: true }, run, ...steps(14), { ...run, W: true }, run, ...steps(5),
+    ],
+    numbers: base.numbers,
+  };
+}
+
+/** Aftellen van 3 naar 0: het voorbeeldprogramma uit het ontwerp. */
+const COUNTDOWN: [number, number][] = [[0, 30], [1, 80], [2, 63], [3, 113], [4, 0], [14, 3], [15, 1]];
+
+function springen(): Meta {
+  const base = rekenen();
+  const st = (place: number, value: number, extra: State = {}): State => at(place, value, extra);
+  const run = { H: true }, steps = (n: number): State[] => Array.from({ length: n }, () => press(run, 'T')).flat();
+  const program = (list: [number, number][]): State[] => list.flatMap(([p, v]) => press(st(p, v), 'S'));
+  return {
+    ...base,
+    slug: 'springen-bewaren-en-stoppen', id: 38, level: 6,
+    title: ['Springen, bewaren en stoppen', 'Jump, store and stop'], tech: ['Sprongen, een vlag en terugschrijven naar het geheugen', 'Jumps, a flag and writing back to memory'],
+    goal: ['Leer je computer de laatste vier opdrachten: Bewaar, Spring, Spring als over en Stop. Dan kan hij herhalen en beslissen.', 'Teach your computer the last four instructions: Store, Jump, Jump if over and Stop. Then it can repeat and decide.'],
+    intro: {
+      what: ['Een tweede poortje op bord 1, een vlaggetje op bord 6, een 74HC00 op bord 4 en een 74HC08 op bord 2.', 'A second gate on board 1, a flag on board 6, a 74HC00 on board 4 and a 74HC08 on board 2.'],
+      happens: ['Je programma telt af: Laad plek 14 (30), Toon (80), Min plek 15 (63), Spring als over naar plek 1 (113), Stop (0). Met 3 op plek 14 en 1 op plek 15 zie je 3, 2, 1, 0 op de uitgang, en dan stopt de computer.', 'Your program counts down: Load place 14 (30), Show (80), Minus place 15 (63), Jump if over to place 1 (113), Stop (0). With 3 at place 14 and 1 at place 15 you see 3, 2, 1, 0 on the output, and then the computer stops.'],
+      plan: [['Haal een paar draadjes weg die in de weg zitten.', 'Remove a few leads that are in the way.'], ['Bewaar: een tweede poortje zet het werkgetal op de bus.', 'Store: a second gate puts the working number on the bus.'], ['Spring en Spring als over: de teller laadt een nieuwe plek.', 'Jump and Jump if over: the counter loads a new place.'], ['Stop: de tik naar het vakje Fase wordt tegengehouden.', 'Stop: the tick to the Phase box is held back.']],
+      learn: ['Je ziet hoe een computer herhaalt en beslist. Een sprong zet de programmateller terug, en het vlaggetje zegt of dat moet. Zo kan een klein programma heel lang doorgaan, en weet het zelf wanneer het klaar is.', 'You see how a computer repeats and decides. A jump puts the program counter back, and the flag says whether it should. That way a small program can go on for a long time, and know by itself when it is done.'],
+    },
+    tryText: ['Typ het aftelprogramma in: 30, 80, 63, 113 en 0 op plek 0 tot en met 4, en 3 en 1 op plek 14 en 15. Zet Teller op 1, druk op Terug en tik tot de computer stopt. Wat zie je op de uitgang?', 'Type in the countdown program: 30, 80, 63, 113 and 0 at places 0 to 4, and 3 and 1 at places 14 and 15. Set Counter to 1, press Back and tick until the computer stops. What do you see on the output?'],
+    predict: {
+      q: ['Het werkgetal is 0 en de computer doet Min plek 15 (daar staat 1). Springt hij daarna bij Spring als over?', 'The working number is 0 and the computer does Minus place 15 (it holds 1). Does it jump after that at Jump if over?'],
+      opts: [['Nee, 1 past niet in 0: hij stopt', 'No, 1 does not fit in 0: it stops'], ['Ja, hij springt terug', 'Yes, it jumps back'], ['Hij laat 255 zien', 'It shows 255']], a: 0,
+      why: ['Bij Min gaat het vlaggetje aan als het getal erin paste. 0 − 1 past niet, dus het vlaggetje blijft uit en de computer gaat door naar Stop.', 'At Minus the flag comes on when the number fitted. 0 − 1 does not fit, so the flag stays off and the computer carries on to Stop.'],
+      set: [{ W: true }, {}, ...program(COUNTDOWN), { ...run, W: true }, run, ...steps(30), run],
+    },
+    say: (lang: Language) => (s, leds = {}) => {
+      const o = [1, 2, 3, 4, 5, 6, 7, 8].reduce((x, i) => x + (leds['I' + i] ? 1 << (i - 1) : 0), 0);
+      if (leds.doen && o >> 4 === 0 && !s.W) return ['De computer staat op Stop. Druk op Terug om opnieuw te beginnen.', 'The computer is on Stop. Press Back to start again.'][lang];
+      const said = base.say(lang)(s, leds);
+      return said + (leds.vlag ? [' Het vlaggetje is aan.', ' The flag is on.'][lang] : '');
+    },
+    help: [
+      [['Springt de computer nooit terug?', 'Does the computer never jump back?'], ['Kijk naar het vlaggetje op bord 6: krijgt het bij Min een tik en het oranje draadje van de 74HC08 op pootje 9? Volg dan de twee NAND-poortwachters op bord 4 en de AND op bord 2 naar pootje 9 van de teller.', 'Check the flag on board 6: does it get a tick and the orange lead from the 74HC08 on pin 9 at Minus? Then follow the two NAND gatekeepers on board 4 and the AND on board 2 to pin 9 of the counter.']],
+      [['Springt de computer naar een rare plek?', 'Does the computer jump to a strange place?'], ['Volg de groene draadjes van de kleine helft van de opdracht naar pootjes 3 tot en met 6 van de teller.', 'Follow the green leads from the small half of the instruction to pins 3 to 6 of the counter.']],
+      [['Blijft het geheugen na Bewaar hetzelfde?', 'Does the memory stay the same after Store?'], ['Volg uitgang 11 van de vertaler naar pootje 19 van het nieuwe poortje en naar de 74HC08. Pootje 11 van de 74HC08 moet naar pootje 29 van de chip.', 'Follow output 11 of the translator to pin 19 of the new gate and to the 74HC08. Pin 11 of the 74HC08 must go to pin 29 of the chip.']],
+      [['Loopt de computer door na Stop?', 'Does the computer carry on after Stop?'], ['Het vakje Fase moet zijn tik krijgen van de AND op bord 2, niet meer rechtstreeks van de teller. Kijk of pootje 15 van de vertaler naar die AND gaat.', 'The Phase box must get its tick from the AND on board 2, no longer straight from the counter. Check that pin 15 of the translator goes to that AND.']],
+    ],
+    snap: ['Bewaar zet het werkgetal terug in het geheugen. Spring laadt een nieuwe plek in de programmateller, zodat het programma ergens anders verder gaat. Spring als over doet dat alleen als het vlaggetje aan staat: zo beslist de computer zelf. Stop houdt de tik tegen. Met deze acht opdrachten kun je echte programma’s schrijven.', 'Store puts the working number back into the memory. Jump loads a new place into the program counter, so the program carries on somewhere else. Jump if over only does that when the flag is on: that is how the computer decides by itself. Stop holds back the tick. With these eight instructions you can write real programs.'],
+    names: ['programma', 'carry', 'flipflop'],
+    deeper: [
+      { level: 1, h: ['Een lus', 'A loop'], p: ['Het aftelprogramma heeft maar vijf opdrachten, maar de computer voert er veel meer uit. Spring als over stuurt hem steeds terug naar plek 1. Zo’n rondje heet een lus.', 'The countdown program has only five instructions, but the computer carries out many more. Jump if over keeps sending it back to place 1. Such a round is called a loop.'] },
+      { level: 1, h: ['Getal of opdracht?', 'Number or instruction?'], p: ['Bewaar kan ook op een plek schrijven waar een opdracht staat. Dan verandert je programma zichzelf. Vroege programmeurs gebruikten die truc echt, maar het maakt fouten zoeken lastig.', 'Store can also write to a place that holds an instruction. Then your program changes itself. Early programmers really used that trick, but it makes finding mistakes hard.'] },
+      { level: 2, h: ['Carry-vlag', 'Carry flag'], p: ['Het vlaggetje is de carry-vlag. Bij aftrekken is carry 1 als er niet geleend hoeft te worden: A ≥ B. Daarom betekent Spring als over na Min: spring als het nog paste. Echte processors hebben ook een nul-vlag en een min-vlag.', 'The flag is the carry flag. When subtracting, carry is 1 if no borrow is needed: A ≥ B. That is why Jump if over after Minus means: jump if it still fitted. Real processors also have a zero flag and a negative flag.'] },
+      { level: 2, h: ['De klok tegenhouden', 'Gating the clock'], p: ['Stop werkt door de klok van de fase-flipflop te blokkeren (clock gating). Omdat alle andere registers alleen in een bepaalde fase iets doen, staat de hele machine dan stil. Clock gating wordt in chips ook gebruikt om stroom te sparen.', 'Stop works by blocking the clock of the phase flip-flop (clock gating). Because all other registers only act in a certain phase, the whole machine stands still. Clock gating is also used in chips to save power.'] },
+    ],
+    challenge: ['Maak het aftelprogramma zo dat het van 10 aftelt in stapjes van 2. Welke getallen verander je? En kun je een programma maken dat 5 + 5 + 5 + 5 uitrekent met een lus?', 'Change the countdown program so it counts down from 10 in steps of 2. Which numbers do you change? And can you make a program that calculates 5 + 5 + 5 + 5 with a loop?'],
+    coach: ['Loop het aftelprogramma samen op papier na: schrijf bij elke tik op wat de teller, het werkgetal en het vlaggetje doen. Vraag je kind waar de lus begint en waarom hij ophoudt.', 'Walk through the countdown program together on paper: write down at every tick what the counter, the working number and the flag do. Ask your child where the loop starts and why it stops.'],
+    sequence: [
+      { W: true }, {}, ...program([...COUNTDOWN, [5, 0], [6, 30], [7, 46], [8, 77], [9, 29], [10, 80], [11, 0], [12, 0], [13, 0]]), st(13, 0),
+      { ...run, W: true }, run, ...steps(36),
+      ...program([[0, 102]]), { ...run, W: true }, run, ...steps(16),
     ],
     numbers: base.numbers,
   };

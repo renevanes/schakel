@@ -460,6 +460,19 @@ export const theoryEn: Record<string, TheoryText> = {
       ['The working number is 200 and you add 100. What happens?', ['Working number becomes 44 and Over lights up', 'Working number becomes 300', 'Nothing happens'], '300 does not fit in eight lights: 300 − 256 = 44, and Over lights up.'],
     ],
   },
+  'herhalen-en-beslissen': {
+    title: 'Repeating and deciding', sub: 'Jump, store and stop',
+    cards: [
+      ['Jumping', 'Jump puts a new place into the program counter. The program carries on there. Jump back, and you have a loop.'],
+      ['Deciding', 'Jump if over only jumps when the flag is on. After Minus that means: it still fitted. That way a loop stops by itself.'],
+      ['Storing and stopping', 'Store puts the working number back into a place in the memory. Stop holds back the tick: the computer stays put until you press Back.'],
+    ],
+    quiz: [
+      ['What does the instruction 102 do?', ['Jump to place 6', 'Store at place 6', 'Load place 6'], '102 = 96 + 6. Number 6 is Jump, place 6.'],
+      ['The working number is 2 and you do Minus 1. Does Jump if over jump?', ['Yes, 1 fits in 2', 'No', 'Only at Plus'], '2 − 1 = 1 fits: the flag comes on, so the computer jumps.'],
+      ['Which instruction is 0?', ['Stop', 'Load', 'Show'], 'Number 0 is Stop. So an empty place is also Stop.'],
+    ],
+  },
   'een-opdracht-onthouden': {
     title: 'Remembering an instruction', sub: 'Four buttons, two bits',
     cards: [

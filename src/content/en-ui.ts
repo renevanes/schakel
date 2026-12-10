@@ -2145,4 +2145,8 @@ export const ui: Record<string, string> = {
   "Min: bits omdraaien en 1 erbij.": "Minus: flip the bits and add 1.",
   "De kiezer: bus of som.": "The chooser: bus or sum.",
   "som": "sum",
+  "Spring terug: een lus.": "Jump back: a loop.",
+  "Het vlaggetje beslist.": "The flag decides.",
+  "Bewaar zet het werkgetal terug.": "Store puts the working number back.",
+  "spring": "jump",
 };

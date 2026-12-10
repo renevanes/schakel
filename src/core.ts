@@ -304,9 +304,12 @@ export function settle(c: Circuit, state: State = {}, mem: Mem = {}): Settled {
     const def = CHIPS[chip.type];
     if (netOf(chip, def.vcc) !== hiNet || netOf(chip, def.gnd) !== loNet) throw new Error(chip.id + ' heeft geen voeding');
     if ('sram' in def) srams.push(chip);
+    /* Een 74HC245 met pootje 1 vast aan plus of min stuurt maar naar één kant. De andere kant is dan alleen ingang. */
+    const oneWay = 'bus' in def && def.bus.dir ? (netOf(chip, def.bus.dir) === hiNet ? def.bus.a : netOf(chip, def.bus.dir) === loNet ? def.bus.b : []) : [];
     for (const pin of outPins(chip.type)) {
+      if (oneWay.includes(pin)) continue;
       const n = netOf(chip, pin), d = { chip, pin }, list = (drivers[n] ??= []);
-      if (list.length && (!loose(d) || list.some((x) => !loose(x)))) throw new Error('Twee uitgangen op één net');
+      if (list.length && (!loose(d) || list.some((x) => !loose(x)))) throw new Error('Twee uitgangen op één net: ' + list[0].chip.id + '.' + list[0].pin + ' en ' + chip.id + '.' + pin);
       list.push(d);
     }
   }
@@ -336,9 +339,11 @@ export function settle(c: Circuit, state: State = {}, mem: Mem = {}): Settled {
     if (!list) return undefined;
     if (list.length === 1 && !loose(list[0])) return list[0];
     const on = list.filter(active);
-    if (on.length > 1) throw new Error('Twee uitgangen tegelijk aan op één net: ' + on.map((d) => d.chip.id).join(' en '));
+    /* Tijdens het rekenen kan een poortwachter nog even achterlopen. Pas als alles stilstaat telt een botsing. */
+    if (on.length > 1 && strict) throw new Error('Twee uitgangen tegelijk aan op één net: ' + on.map((d) => d.chip.id).join(' en '));
     return on[0];
   };
+  let strict = true;
   const strong = (n: string): number | null => { if (n === hiNet) return 1; if (n === loNet || low.has(n)) return 0; const d = driving(n); return d ? val[key(d)] ?? 1 : null; };
   /** Een sterk signaal, of anders het signaal dat via weerstanden binnenkomt (tot drie weerstanden ver). */
   const value = (n: string, depth = 3, seen: Set<string> = new Set()): number | null => {
@@ -361,7 +366,7 @@ export function settle(c: Circuit, state: State = {}, mem: Mem = {}): Settled {
     }
     return sum > 0 ? +(weighted / sum >= 0.6 / 5) : value(n);
   };
-  const pin = (chip: Chip, p: number): number => { const v = value(netOf(chip, p)); if (v === null) throw new Error(chip.id + ' pin ' + p + ' zweeft'); return v; };
+  const pin = (chip: Chip, p: number): number => { const v = value(netOf(chip, p)); if (v === null) { if (!strict) return 0; throw new Error(chip.id + ' pin ' + p + ' zweeft'); } return v; };
   /* Een tikker met een keramisch condensatortje op de drempel is de snelle tikker. */
   const caps = parts.filter((p): p is Cap => p.t === 'cap').map((p) => ({ uf: p.uf, nets: terminals(p).map((t) => N.find(t.net)) }));
   const fastTimer = new Set(Object.values(N.chips).filter((chip) => {
@@ -437,6 +442,13 @@ export function settle(c: Circuit, state: State = {}, mem: Mem = {}): Settled {
     return val[key(d)] ?? (d.pin === f.q ? 0 : 1);
   };
   const relax = (): void => {
+    strict = false;
+    try { settleNets(); } finally { strict = true; }
+    /* Nu alles stilstaat: zweeft er echt iets, of staan er echt twee uitgangen tegelijk aan? */
+    for (const d of needed) if (!loose(d) || active(d)) evaluate(d);
+    for (const n of Object.keys(drivers)) if (drivers[n].some(loose)) driving(n);
+  };
+  const settleNets = (): void => {
     for (let i = 0; i < 60; i++) {
       let changed = false;
       for (const d of needed) { if (loose(d) && !active(d)) continue; const v = evaluate(d); if (val[key(d)] !== v) { val[key(d)] = v; changed = true; } }
