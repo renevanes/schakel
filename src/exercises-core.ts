@@ -271,6 +271,7 @@ export const GENERATORS: Record<string, Gen[]> = {
   'van-bits-naar-cijfers': [readBits, bitsMc],
   'een-opdracht-onthouden': [aluMc, program],
   'laatjes-met-nummers': [readBits, makeBits, maxNumber],
+  'de-vinger-die-aanwijst': [counterAfter, readBits],
 };
 
 export function makeExercise(slug: string, level: number, seed: number): Exercise {

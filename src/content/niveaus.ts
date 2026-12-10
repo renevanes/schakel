@@ -125,6 +125,10 @@ export const niveausNl: LevelTexts = {
     bouwer: { learn: 'Een geheugenchip (RAM) bewaart op elke plek een getal. Vier adresbits kiezen een van de zestien plekken.', snap: 'Bij lezen zet de chip de inhoud van de gekozen plek op de bus. Bij schrijven opent de 74HC245 en zet jouw getal op de bus, en WE laag laat de chip het opslaan. Er mag altijd maar één blokje tegelijk op de bus praten.' },
     maker: { learn: 'Een SRAM (AS6C1008) met een tri-state buffer (74HC245) op een gedeelde 8-bit databus.', snap: 'Lezen: CE laag, CE2 hoog, OE laag, WE hoog; de SRAM drijft de bus. Schrijven: WE laag schakelt de uitgangen van de SRAM af en de 245 drijft de bus. Bus contention ontstaat als twee tri-state drivers tegelijk actief zijn; de besturing moet dat altijd voorkomen.' },
   },
+  'de-programmateller': {
+    bouwer: { learn: 'Een programmateller wijst de plek aan die aan de beurt is. Een kiezer bepaalt of jij of de teller het adres maakt.', snap: 'De 74HC161 telt bij elke tik één verder. De 74HC157 laat jouw draadjes of de teller door naar de adrespootjes van de geheugenchip. Zo leest de computer zijn programma plek voor plek.' },
+    maker: { learn: 'Een 4-bit program counter (74HC161) met een 2:1-multiplexer (74HC157) op de adresbus.', snap: 'De PC incrementeert op de stijgende klokflank (ENP/ENT hoog, LOAD hoog); CLR is asynchroon. De mux kiest tussen handmatige adresinvoer en de PC, zoals de run/program-schakelaar van vroege homebrew-computers. Een JMP wordt later een synchrone LOAD van de PC.' },
+  },
 
 
 

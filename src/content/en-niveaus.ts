@@ -119,6 +119,10 @@ export const niveausEn: LevelTexts = {
     bouwer: { learn: 'A memory chip (RAM) keeps a number in every place. Four address bits choose one of the sixteen places.', snap: 'When reading, the chip puts the contents of the chosen place on the bus. When writing, the 74HC245 opens and puts your number on the bus, and WE low makes the chip store it. Only one block at a time may talk on the bus.' },
     maker: { learn: 'An SRAM (AS6C1008) with a tri-state buffer (74HC245) on a shared 8-bit data bus.', snap: 'Read: CE low, CE2 high, OE low, WE high; the SRAM drives the bus. Write: WE low disables the SRAM outputs and the 245 drives the bus. Bus contention happens when two tri-state drivers are active at once; the control must always prevent that.' },
   },
+  'de-programmateller': {
+    bouwer: { learn: 'A program counter points at the place whose turn it is. A chooser decides whether you or the counter makes the address.', snap: 'The 74HC161 moves one on at every tick. The 74HC157 lets your leads or the counter through to the address pins of the memory chip. That way the computer reads its program place by place.' },
+    maker: { learn: 'A 4-bit program counter (74HC161) with a 2:1 multiplexer (74HC157) on the address bus.', snap: 'The PC increments on the rising clock edge (ENP/ENT high, LOAD high); CLR is asynchronous. The mux selects between manual address entry and the PC, like the run/program switch of early homebrew computers. A JMP will later become a synchronous LOAD of the PC.' },
+  },
 
 
 
