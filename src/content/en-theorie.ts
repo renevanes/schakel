@@ -408,6 +408,19 @@ export const theoryEn: Record<string, TheoryText> = {
       ['What happens when the gate and the chip talk on the bus at the same time?', ['They push against each other', 'They add up', 'Nothing'], 'Two outputs on at once: who wins is chance, and blocks get warm.'],
     ],
   },
+  'de-vinger-die-aanwijst': {
+    title: 'The pointing finger', sub: 'The program counter',
+    cards: [
+      ['A finger along the lines', 'When you read a recipe, your finger points at the line you are on. In a computer the program counter does that: it points at the place in the memory whose turn it is.'],
+      ['One on at every tick', 'At every tick the counter adds one. The chip then shows the number of the next place. After place 15 it starts at 0 again.'],
+      ['Who chooses the place?', 'A chooser lets one of two inputs through. With the Counter lead on 0 you choose the place, to type in a program. On 1 the counter chooses, to read the program.'],
+    ],
+    quiz: [
+      ['The counter is at 6. You give two ticks. Where is it now?', ['8', '7', '6'], 'One on at every tick: 7, then 8.'],
+      ['The counter is at 15. You give one tick. Where is it now?', ['0', '16', '15'], 'Four lights go up to 15. After that it starts at 0 again.'],
+      ['What does the chooser do?', ['It lets one of two inputs through', 'It adds up', 'It remembers a number'], 'The 74HC157 chooses: your leads or the counter.'],
+    ],
+  },
   'een-opdracht-onthouden': {
     title: 'Remembering an instruction', sub: 'Four buttons, two bits',
     cards: [

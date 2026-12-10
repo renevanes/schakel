@@ -462,6 +462,19 @@ export const theory: TheoryPart[] = [
           { q: 'Wat gebeurt er als het poortje en de chip tegelijk op de bus praten?', opts: ['Ze duwen tegen elkaar in', 'Ze tellen op', 'Niets'], a: 0, why: 'Twee uitgangen tegelijk aan: wie wint is toeval, en blokjes worden warm.' },
         ],
       },
+      {
+        slug: 'de-vinger-die-aanwijst', title: 'De vinger die aanwijst', sub: 'De programmateller', icon: 'register', lesson: 'de-programmateller',
+        cards: [
+          { h: 'Een vinger langs de regels', p: 'Lees je een recept, dan wijst je vinger de regel aan waar je bent. In een computer doet de programmateller dat: hij wijst de plek in het geheugen aan die aan de beurt is.' },
+          { h: 'Elke tik één verder', p: 'Bij elke tik telt de teller één op. De chip laat dan het getal van de volgende plek zien. Na plek 15 begint hij weer bij 0.' },
+          { h: 'Wie kiest de plek?', p: 'Een kiezer laat één van twee ingangen door. Met het draadje Teller op 0 kies jij de plek, om een programma in te typen. Op 1 kiest de teller, om het programma te lezen.' },
+        ],
+        quiz: [
+          { q: 'De teller staat op 6. Je geeft twee tikken. Waar staat hij nu?', opts: ['8', '7', '6'], a: 0, why: 'Elke tik één verder: 7, dan 8.' },
+          { q: 'De teller staat op 15. Je geeft één tik. Waar staat hij nu?', opts: ['0', '16', '15'], a: 0, why: 'Vier lampjes gaan tot 15. Daarna begint hij weer bij 0.' },
+          { q: 'Wat doet de kiezer?', opts: ['Hij laat één van twee ingangen door', 'Hij telt op', 'Hij onthoudt een getal'], a: 0, why: 'De 74HC157 kiest: jouw draadjes of de teller.' },
+        ],
+      },
     ],
   },
 ];

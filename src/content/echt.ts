@@ -38,4 +38,5 @@ export const realWorld: Record<string, RealWorld> = {
   'drie-cijfers-op-een-rij': { icon: 'scoreboard', nl: 'Een scorebord zet een getal ook om in grote cijfers.', en: 'A scoreboard also turns a number into big digits.' },
   'de-rekenmachine-van-255': { icon: 'calculator', nl: 'Een zakrekenmachine: knoppen, een rekenhart en cijfers.', en: 'A pocket calculator: buttons, a calculating heart and digits.' },
   'de-geheugenchip': { icon: 'chip', nl: 'In elke computer en spelcomputer zitten zulke geheugenchips, alleen met miljarden plekken.', en: 'Every computer and game console has memory chips like this, only with billions of places.' },
+  'de-programmateller': { icon: 'washer', nl: 'Een wasmachine weet ook steeds welke stap aan de beurt is: weken, wassen, spoelen, centrifugeren.', en: 'A washing machine also always knows which step is next: soak, wash, rinse, spin.' },
 };

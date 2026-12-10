@@ -2,7 +2,7 @@
  * De computer van Schakel: een echte 8-bit computer met een geheugenchip, op eigen borden. Elke les bouwt verder op
  * het bouwwerk van de vorige les. De gaatjes worden uitgedeeld zoals in De grote rekenmachine (rekenmachine.ts).
  */
-import { PWR, R, W, num, numState, onBoard, type Leds, type Part, type State, type Wire } from '../core';
+import { CAP, PWR, R, W, num, numState, onBoard, type Leds, type Part, type State, type Wire } from '../core';
 import { Plan, kit, lessonOf, press, type Language, type Meta, type Spec, type Words } from './rekenmachine';
 import type { Lesson } from './types';
 
@@ -17,6 +17,16 @@ function memoryLogic(s: State, prev: Leds = {}): Leds {
   let shown: number;
   if (s.S) { shown = num(s, 'D'); out['_m' + place] = shown; } else shown = out['_m' + place] ?? 0;
   for (let i = 0; i < 8; i++) out['Q' + (i + 1)] = (shown >> i) & 1;
+  return out;
+}
+
+/** De programmateller: Stap telt één verder, Terug maakt hem 0. Met het draadje Teller op 1 kiest de teller de plek. */
+function counterLogic(s: State, prev: Leds = {}, was: State = {}): Leds {
+  let pc = prev._pc ?? 0;
+  if (s.W) pc = 0; else if (s.T && !was.T) pc = (pc + 1) & 15;
+  const out = memoryLogic({ ...s, ...numState('P', s.H ? pc : num(s, 'P'), 4) }, prev);
+  for (let i = 0; i < 4; i++) out['A' + (i + 1)] = (pc >> i) & 1;
+  out._pc = pc;
   return out;
 }
 
@@ -38,6 +48,17 @@ export function computer(): Built {
   const P = new Plan(), names = new Map<Part, Words>(), k = kit(P);
   const name = <T extends Part>(p: T, w: Words): T => { names.set(p, w); return p; };
   const lessons: { meta: Meta; specs: Spec[]; boards: number; logic: Lesson['logic'] }[] = [];
+  let all: Part[] = [];
+  const finish = (meta: Meta, specs: Spec[], boards: number, logic: Lesson['logic']) => {
+    lessons.push({ meta, specs, boards, logic });
+    all = specs.flatMap((x) => x.add).filter((p) => p.t !== 'power');
+  };
+  const carry = (gone: Part[], title: Words, why: Words, without: Words): Spec => {
+    P.drop(gone);
+    return { title, why, without, add: all.filter((p) => !gone.includes(p)), gone, kept: true };
+  };
+  /* Wat de ene les neerzet en een volgende weer weghaalt. */
+  const later: Record<string, Part[]> = {};
 
   /* ----- Les: De geheugenchip ----- */
   {
@@ -64,6 +85,7 @@ export function computer(): Built {
     specs.push({ title: ['Zet de chip aan: pootje 22 en pootje 24 naar min, pootje 30 naar plus.', 'Switch the chip on: pin 22 and pin 24 to minus, pin 30 to plus.'], add: [...k.ties(['U1.22', 'U1.24'], '-'), k.tie('U1.30', '+')],
       why: ['Pootje 22 en pootje 30 zeggen samen: deze chip doet mee. Pootje 24 laag zegt: zet wat je onthoudt op je datapootjes.', 'Pin 22 and pin 30 together say: this chip takes part. Pin 24 low says: put what you remember on your data pins.'],
       without: ['Dan slaapt de chip, en zie je niets uit het geheugen.', 'Then the chip sleeps, and you see nothing from the memory.'] });
+    const pins = ['U1.12', 'U1.11', 'U1.10', 'U1.9'];
     const plek = ['U1.12', 'U1.11', 'U1.10', 'U1.9'].map((ref, i) => name(toggle(P, ref, 'P' + (i + 1)), ['Plek ' + (1 << i), 'Place ' + (1 << i)]));
     specs.push({ title: ['Vier draadjes kiezen de plek: 1, 2, 4 en 8. Steek het andere eind in min voor 0 en in plus voor 1.', 'Four leads choose the place: 1, 2, 4 and 8. Put the other end in minus for 0 and in plus for 1.'], add: plek,
       why: ['Elke plek in het geheugen heeft een nummer: het adres. Met vier draadjes kies je een adres van 0 tot en met 15.', 'Every place in the memory has a number: the address. With four leads you choose an address from 0 to 15.'],
@@ -101,7 +123,63 @@ export function computer(): Built {
     specs.push({ title: ['Sluit de voeding aan op bord 1: rood op plus, zwart op min.', 'Connect the power to board 1: red to plus, black to minus.'], add: [PWR('L')],
       why: ['Na het aanzetten staan er willekeurige getallen in het geheugen. Schrijf eerst je eigen getallen erin.', 'After switching on there are random numbers in the memory. Write your own numbers into it first.'],
       without: ['Zonder voeding gebeurt er niets.', 'Without power nothing happens.'] });
-    lessons.push({ meta: geheugenchip(), specs, boards: 1, logic: memoryLogic });
+    later.plek = plek;
+    finish(geheugenchip(), specs, 1, memoryLogic);
+    P.name('A0', pins[0]); P.name('A1', pins[1]); P.name('A2', pins[2]); P.name('A3', pins[3]);
+  }
+
+  /* ----- Les: De programmateller ----- */
+  {
+    const specs: Spec[] = [];
+    specs.push(carry(later.plek,
+      ['Je geheugen van de vorige les is bord 1. Trek de vier draadjes Plek uit de chip.', 'Your memory from the previous lesson is board 1. Pull the four Place leads out of the chip.'],
+      ['De plek komt straks van een kiezer. Die kiest tussen jouw draadjes en de programmateller.', 'The place will come from a chooser. It chooses between your leads and the program counter.'],
+      ['Blijven ze zitten, dan duwen de draadjes en de kiezer tegen elkaar in. Dan weet je niet welke plek de chip leest.', 'If they stay in, the leads and the chooser push against each other. Then you cannot tell which place the chip reads.']));
+    specs.push({ title: ['Leg bord 2 rechts naast bord 1 en geef het stroom.', 'Place board 2 to the right of board 1 and give it power.'], add: k.board(2),
+      why: ['Twee draadjes brengen plus en min van bord 1 naar bord 2. De andere draadjes verbinden de rijen van bord 2.', 'Two leads bring plus and minus from board 1 to board 2. The other leads join the rails of board 2.'],
+      without: ['Zonder deze draadjes heeft bord 2 geen stroom, of maar op een deel van de rijen.', 'Without these leads board 2 has no power, or only on part of its rails.'] });
+    const U3 = k.chip('74HC161', 2, 'U3', 2), U4 = k.chip('74HC157', 12, 'U4', 2), U5 = k.chip('74HC14', 23, 'U5', 2);
+    specs.push({ title: ['Druk drie blokjes in op bord 2, inkepingen naar rij 1: een 74HC161, een 74HC157 en een 74HC14. Geef ze stroom, elk met een schijfje.', 'Press three blocks into board 2, notches towards row 1: a 74HC161, a 74HC157 and a 74HC14. Power them, each with a disc.'], add: [U3, U4, U5, ...k.supply('U3'), ...k.supply('U4'), ...k.supply('U5')],
+      why: ['De 74HC161 wordt de programmateller: hij wijst aan welke plek aan de beurt is. De 74HC157 is de kiezer. De 74HC14 maakt van een druk op de knop één nette tik.', 'The 74HC161 becomes the program counter: it points at the place whose turn it is. The 74HC157 is the chooser. The 74HC14 turns a press of the button into one clean tick.'],
+      without: ['Zonder stroom doen de blokjes niets. Zonder schijfje telt de teller soms een stap te veel.', 'Without power the blocks do nothing. Without the disc the counter sometimes counts one step too many.'] });
+    specs.push({ title: ['Zet de teller op tellen: pootjes 7, 9 en 10 naar plus. Pootjes 3 tot en met 6 naar min.', 'Set the counter to count: pins 7, 9 and 10 to plus. Pins 3 to 6 to minus.'], add: [...k.ties(['U3.7', 'U3.9', 'U3.10'], '+'), ...k.ties(['U3.3', 'U3.4', 'U3.5', 'U3.6'], '-')],
+      why: ['Met 7 en 10 op plus telt de teller bij elke tik één verder. Met 9 op plus laadt hij niets. De pootjes 3 tot en met 6 gebruik je pas later, bij Spring.', 'With 7 and 10 on plus the counter moves one on at every tick. With 9 on plus it loads nothing. You only use pins 3 to 6 later, for Jump.'],
+      without: ['Zweeft een van deze pootjes, dan telt de teller soms niet of springt hij naar een rare plek.', 'If one of these pins floats, the counter sometimes does not count or jumps to a strange place.'] });
+    const T = k.button(32, 'T', 2), tnode = onBoard(2, 'e32');
+    P.name('Tnode', tnode, onBoard(2, 'f32'));
+    specs.push({ title: ['De knop Stap, over de gleuf. Een stroomrem van 100k houdt hem hoog, het schijfje dempt het natrillen. De 74HC14 geeft de tik aan de teller.', 'The Step button, across the gap. A 100k brake keeps it high, the disc damps the bouncing. The 74HC14 gives the tick to the counter.'],
+      add: [name(T, ['Knop Stap', 'Step button']), R(P.hole('Tnode'), P.railBy(tnode, '+'), 100000), CAP(P.hole(onBoard(2, 'f32')), P.railBy(onBoard(2, 'f32'), '-'), 0.1), W(P.hole(onBoard(2, 'e34')), P.railBy(onBoard(2, 'e34'), '-')), k.wire('Tnode', 'U5.1'), k.wire('U5.2', 'U3.2', 'purple')],
+      why: ['Druk je op Stap, dan wordt pootje 2 van de 74HC14 hoog. Op dat moment telt de teller één verder.', 'When you press Step, pin 2 of the 74HC14 goes high. At that moment the counter moves one on.'],
+      without: ['Zonder 74HC14 en schijfje telt één druk soms twee of drie keer.', 'Without the 74HC14 and the disc one press sometimes counts two or three times.'] });
+    const Wb = k.button(37, 'W', 2), wnode = onBoard(2, 'e37');
+    P.name('Wnode', wnode, onBoard(2, 'f37'));
+    specs.push({ title: ['De knop Terug, ook over de gleuf. Een stroomrem van 10k houdt hem hoog. Drukken zet de teller op 0.', 'The Back button, also across the gap. A 10k brake keeps it high. Pressing it sets the counter to 0.'],
+      add: [name(Wb, ['Knop Terug', 'Back button']), R(P.hole('Wnode'), P.railBy(wnode, '+'), 10000), W(P.hole(onBoard(2, 'e39')), P.railBy(onBoard(2, 'e39'), '-')), k.wire('Wnode', 'U3.1')],
+      why: ['Pootje 1 van de 74HC161 wist de teller zolang het laag is. Zo begint je programma altijd op plek 0.', 'Pin 1 of the 74HC161 clears the counter while it is low. That way your program always starts at place 0.'],
+      without: ['Na het aanzetten staat de teller op een willekeurige plek.', 'After switching on the counter points at a random place.'] });
+    specs.push({ title: ['Vijf ingangen van de 74HC14 gebruik je nog niet. Zet ze op min.', 'You do not use five inputs of the 74HC14 yet. Put them on minus.'], add: k.ties(['U5.3', 'U5.5', 'U5.9', 'U5.11', 'U5.13'], '-'),
+      why: ['Een ingang die nergens aan zit, reageert op je hand in de buurt. Op min houdt hij zich rustig.', 'An input that is not connected reacts to your hand nearby. On minus it stays calm.'],
+      without: ['Dan kan het blokje warm worden of rare dingen doen.', 'Then the block can get warm or behave strangely.'] });
+    const counted = ['U3.14', 'U3.13', 'U3.12', 'U3.11'].map((q, i) => k.lamp(q, 'A' + (i + 1), String(1 << i), 'yellow'));
+    specs.push({ title: ['Gele lampjes laten zien waar de teller staat: 1, 2, 4 en 8.', 'Yellow lights show where the counter points: 1, 2, 4 and 8.'], add: counted.flat(),
+      why: ['Tel de waarden op van de gele lampjes die branden. Dat is de plek die aan de beurt is.', 'Add up the values of the yellow lights that are on. That is the place whose turn it is.'],
+      without: ['Dan telt de teller wel, maar zie je niet waar hij is.', 'Then the counter still counts, but you cannot see where it is.'] });
+    const hand = ['U4.2', 'U4.5', 'U4.11', 'U4.14'].map((ref, i) => name(toggle(P, ref, 'P' + (i + 1), 2), ['Plek ' + (1 << i), 'Place ' + (1 << i)]));
+    const H = name(toggle(P, 'U4.1', 'H', 2), ['Draadje Teller', 'Counter lead']);
+    specs.push({ title: ['De vier draadjes Plek komen nu in de kiezer, op bord 2. Pootje 15 naar min. Het draadje Teller in pootje 1: min is jij kiest, plus is de teller kiest.', 'The four Place leads now go into the chooser, on board 2. Pin 15 to minus. The Counter lead in pin 1: minus means you choose, plus means the counter chooses.'], add: [...hand, k.tie('U4.15', '-'), H],
+      why: ['Zo kun je nog steeds zelf een programma in het geheugen zetten. Daarna laat je de teller de plekken langslopen.', 'That way you can still put a program into the memory yourself. Then you let the counter walk past the places.'],
+      without: ['Zonder draadje Teller weet de kiezer niet naar wie hij moet luisteren.', 'Without the Counter lead the chooser does not know whom to listen to.'] });
+    specs.push({ title: ['De teller gaat naar de andere ingangen van de kiezer.', 'The counter goes to the other inputs of the chooser.'], add: [k.wire('U3.14', 'U4.3', 'yellow'), k.wire('U3.13', 'U4.6', 'yellow'), k.wire('U3.12', 'U4.10', 'yellow'), k.wire('U3.11', 'U4.13', 'yellow')],
+      why: ['Elke ingang van de kiezer heeft een tweelingbroer. Pootje 1 bepaalt wie van de twee doorgaat.', 'Every input of the chooser has a twin. Pin 1 decides which of the two goes through.'],
+      without: ['Mist er één, dan slaat de teller plekken over als hij kiest.', 'If one is missing, the counter skips places when it chooses.'] });
+    const addr = ['U4.4', 'U4.7', 'U4.9', 'U4.12'].map((ref, i) => name(k.wire(ref, 'A' + i, 'orange'), ['Adres ' + (1 << i), 'Address ' + (1 << i)]));
+    specs.push({ title: ['Lange oranje draadjes van de kiezer naar de adrespootjes van de geheugenchip op bord 1.', 'Long orange leads from the chooser to the address pins of the memory chip on board 1.'], add: addr,
+      why: ['Dit is de adresbus. Wat de kiezer doorlaat, is de plek die de chip leest of schrijft.', 'This is the address bus. What the chooser lets through is the place the chip reads or writes.'],
+      without: ['Mist er één, dan zweeft dat adrespootje en leest de chip steeds een andere plek.', 'If one is missing, that address pin floats and the chip keeps reading a different place.'] });
+    specs.push({ title: ['Sluit de voeding aan op bord 1 en druk op Terug.', 'Connect the power to board 1 and press Back.'], add: [PWR('L')],
+      why: ['Na het aanzetten staat de teller ergens. Terug zet hem op plek 0.', 'After switching on the counter points somewhere. Back puts it on place 0.'],
+      without: ['Zonder voeding gebeurt er niets.', 'Without power nothing happens.'] });
+    finish(programmateller(), specs, 2, counterLogic);
   }
 
   const nl = lessons.map((l) => lessonOf(l.meta, l.specs, l.boards, 0, names, { chapter: COMPUTER_CHAPTER, logic: l.logic }));
@@ -166,5 +244,60 @@ function geheugenchip(): Meta {
       at(0, 0), ...write(0, 0), ...write(3, 5), at(3, 77), ...write(9, 200), at(9, 0), at(3, 0), ...write(15, 255), at(15, 1), ...write(3, 77), at(0, 99), at(3, 99), at(9, 99),
     ],
     numbers: { Q: ['Uit het geheugen', 'From memory'], P: ['Plek', 'Place'], D: ['Getal', 'Number'] },
+  };
+}
+
+function programmateller(): Meta {
+  const base = geheugenchip();
+  const st = (place: number, value: number, extra: State = {}): State => at(place, value, extra);
+  const run = { H: true };
+  return {
+    ...base,
+    slug: 'de-programmateller', id: 34, level: 2,
+    title: ['De programmateller', 'The program counter'], tech: ['Een teller die het adres aanwijst', 'A counter that points at the address'],
+    goal: ['Laat een teller de plekken van het geheugen één voor één aanwijzen, zoals een computer zijn programma leest.', 'Let a counter point at the places of the memory one by one, the way a computer reads its program.'],
+    intro: {
+      what: ['Bord 2 met een teller (74HC161), een kiezer (74HC157), een 74HC14, de knoppen Stap en Terug en vier gele lampjes.', 'Board 2 with a counter (74HC161), a chooser (74HC157), a 74HC14, the Step and Back buttons and four yellow lights.'],
+      happens: ['Zet met de hand vier getallen op plek 0 tot en met 3. Zet het draadje Teller op 1 en druk op Terug. Bij elke druk op Stap gaat de teller één plek verder, en zie je het volgende getal.', 'Put four numbers into places 0 to 3 by hand. Set the Counter lead to 1 and press Back. At every press on Step the counter moves one place on, and you see the next number.'],
+      plan: [['Haal de draadjes Plek uit de geheugenchip.', 'Take the Place leads out of the memory chip.'], ['Zet de teller, de kiezer en de knoppen op bord 2.', 'Put the counter, the chooser and the buttons on board 2.'], ['Verbind de kiezer met de adrespootjes van de chip.', 'Connect the chooser to the address pins of the chip.'], ['Schrijf vier getallen en loop ze langs met Stap.', 'Write four numbers and walk past them with Step.']],
+      learn: ['Je ziet hoe een computer weet welke opdracht aan de beurt is: de programmateller wijst steeds de volgende plek aan. Je leert ook wat een kiezer (multiplexer) doet.', 'You see how a computer knows which instruction is next: the program counter keeps pointing at the next place. You also learn what a chooser (multiplexer) does.'],
+    },
+    tryText: ['Zet Teller op 0. Schrijf 1 op plek 0, 2 op plek 1, 4 op plek 2 en 8 op plek 3. Zet Teller op 1, druk op Terug en dan een paar keer op Stap. Wat doen de rode lampjes?', 'Set Counter to 0. Write 1 to place 0, 2 to place 1, 4 to place 2 and 8 to place 3. Set Counter to 1, press Back and then press Step a few times. What do the red lights do?'],
+    predict: {
+      q: ['De teller staat op 3 en het draadje Teller staat op 1. Je drukt één keer op Stap. Welke plek leest de chip nu?', 'The counter is at 3 and the Counter lead is on 1. You press Step once. Which place does the chip read now?'],
+      opts: [['4', '4'], ['3', '3'], ['0', '0']], a: 0,
+      why: ['Bij elke tik telt de teller één verder: van 3 naar 4. Omdat Teller op 1 staat, laat de kiezer de teller door naar de chip.', 'At every tick the counter moves one on: from 3 to 4. Because Counter is on 1, the chooser lets the counter through to the chip.'],
+      set: [{ W: true }, {}, ...[0, 1, 2].flatMap(() => press(run, 'T')), ...press(run, 'T'), run],
+    },
+    inputs: [{ id: 'H', label: ['Teller', 'Counter'], kind: 'bit' }, { id: 'T', label: ['Stap', 'Step'], kind: 'press', tap: true }, { id: 'W', label: ['Terug', 'Back'], kind: 'press', tap: true }, ...base.inputs],
+    say: (lang: Language) => (s, leds = {}) => {
+      const pc = [1, 2, 3, 4].reduce((a, i) => a + (leds['A' + i] ? 1 << (i - 1) : 0), 0);
+      if (s.W) return ['Je drukt op Terug: de teller wijst plek 0 aan.', 'You press Back: the counter points at place 0.'][lang];
+      if (s.T) return ['Stap: de teller wijst nu plek ', 'Step: the counter now points at place '][lang] + pc + '.';
+      if (!s.H) return base.say(lang)(s, leds) + [' De teller staat op ', ' The counter is at '][lang] + pc + ['. Zet Teller op 1 om hem te laten kiezen.', '. Set Counter to 1 to let it choose.'][lang];
+      return base.say(lang)({ ...s, ...numState('P', pc, 4) }, leds);
+    },
+    help: [
+      [['Gaan de gele lampjes niet verder bij Stap?', 'Do the yellow lights not move on at Step?'], ['Kijk of pootjes 7, 9 en 10 van de 74HC161 op plus zitten. Volg dan het paarse draadje van pootje 2 van de 74HC14 naar pootje 2 van de teller.', 'Check that pins 7, 9 and 10 of the 74HC161 are on plus. Then follow the purple lead from pin 2 of the 74HC14 to pin 2 of the counter.']],
+      [['Springt de teller twee of drie plekken bij één druk?', 'Does the counter jump two or three places at one press?'], ['Kijk of het schijfje van 100 nF bij de knop Stap zit, en de stroomrem van 100k naar plus.', 'Check that the 100 nF disc sits by the Step button, and the 100k brake to plus.']],
+      [['Klopt het getal niet bij de plek van de teller?', 'Does the number not match the place of the counter?'], ['Volg de gele draadjes van de teller naar de kiezer en de oranje draadjes naar de chip. Een omgedraaid paar laat de chip de verkeerde plek lezen.', 'Follow the yellow leads from the counter to the chooser and the orange leads to the chip. A swapped pair makes the chip read the wrong place.']],
+      base.help[0],
+    ],
+    snap: ['De programmateller wijst één plek in het geheugen aan. Bij elke tik telt hij één verder, dus de chip laat steeds het volgende getal zien. De kiezer bepaalt wie het adres maakt: jij met de draadjes, of de teller. Zo leest een computer zijn programma: plek voor plek.', 'The program counter points at one place in the memory. At every tick it moves one on, so the chip shows the next number each time. The chooser decides who makes the address: you with the leads, or the counter. That is how a computer reads its program: place by place.'],
+    names: ['teller', 'programma', 'klok'],
+    deeper: [
+      { level: 1, h: ['Na plek 15', 'After place 15'], p: ['De teller heeft vier lampjes. Na 15 begint hij weer bij 0, net als een klok die na 12 weer bij 1 begint. Een programma dat niet stopt, loopt dus rond.', 'The counter has four lights. After 15 it starts at 0 again, just like a clock that starts at 1 again after 12. A program that does not stop goes round and round.'] },
+      { level: 1, h: ['Waarom zelf schrijven?', 'Why write by hand?'], p: ['Je computer heeft geen toetsenbord. Je zet het programma er dus met de hand in: plek kiezen, getal maken, Schrijf. Zo deden de eerste computers het ook, met rijen schakelaars op de voorkant.', 'Your computer has no keyboard. So you put the program in by hand: choose a place, make a number, Write. The first computers worked like that too, with rows of switches on the front.'] },
+      { level: 2, h: ['Multiplexer', 'Multiplexer'], p: ['De 74HC157 is een multiplexer: vier keer een keuze uit twee. Pootje 1 (S) laag laat de A-ingangen door, hoog de B-ingangen. Pootje 15 (E) laag zet de kiezer aan. In een processor kiezen zulke multiplexers steeds welke bron een bus of adres mag sturen.', 'The 74HC157 is a multiplexer: four times a choice of two. Pin 1 (S) low lets the A inputs through, high the B inputs. Pin 15 (E) low switches the chooser on. In a processor such multiplexers keep choosing which source may drive a bus or address.'] },
+      { level: 2, h: ['PC', 'PC'], p: ['In het Engels heet de programmateller program counter, kort PC. Ook in je laptop zit er een, alleen met 64 bits in plaats van 4. Een sprong in een programma is niets anders dan een nieuw getal in de PC laden. Dat ga je later met pootje 9 doen.', 'The program counter is called PC for short. Your laptop has one too, only with 64 bits instead of 4. A jump in a program is nothing more than loading a new number into the PC. You will do that later with pin 9.'] },
+    ],
+    challenge: ['Zet op plek 0 tot en met 7 de getallen 1, 2, 4, 8, 16, 32, 64 en 128. Loop ze langs met Stap: wat zie je? Hoe vaak moet je op Stap drukken tot je weer bij plek 0 bent?', 'Put the numbers 1, 2, 4, 8, 16, 32, 64 and 128 in places 0 to 7. Walk past them with Step: what do you see? How many times do you press Step until you are back at place 0?'],
+    coach: ['Laat je kind een lichtje laten wandelen: op elke plek een ander lampje. Vraag bij elke druk op Stap welk lampje er nu komt. Zo voelt je kind hoe een computer stap voor stap zijn programma leest.', 'Ask your child to make a light walk: a different light at every place. At every press on Step ask which light comes next. That way your child feels how a computer reads its program step by step.'],
+    sequence: [
+      { W: true }, {}, ...press(st(0, 1), 'S'), ...press(st(1, 2), 'S'), ...press(st(2, 4), 'S'), ...press(st(3, 8), 'S'), st(3, 0),
+      { ...run, W: true }, run, ...press(run, 'T'), ...press(run, 'T'), ...press(run, 'T'), ...press(run, 'T'), ...press(st(5, 0), 'T'), st(0, 0),
+      { ...run, W: true }, run, ...press(run, 'T'), ...press({ ...run, ...numState('D', 99) }, 'S'), run, { ...run, ...numState('D', 99) }, st(1, 0),
+    ],
+    numbers: { ...base.numbers, A: ['Teller', 'Counter'] },
   };
 }

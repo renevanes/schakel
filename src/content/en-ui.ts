@@ -2127,4 +2127,9 @@ export const ui: Record<string, string> = {
   "Eén blokje tegelijk op de bus.": "One block at a time on the bus.",
   "Schrijf": "Write",
 
+  "De teller wijst de plek aan die aan de beurt is.": "The counter points at the place whose turn it is.",
+  "Na 15 begint de teller weer bij 0.": "After 15 the counter starts at 0 again.",
+  "De kiezer laat jou of de teller door.": "The chooser lets you or the counter through.",
+  "jij": "you",
+  "teller": "counter",
 };
