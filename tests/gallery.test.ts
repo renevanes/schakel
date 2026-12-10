@@ -8,7 +8,7 @@ import { encodeBoard } from '../src/board-share';
 
 function setup(verdict: (texts: string[]) => Verdict | null = () => ({ ok: true, reden: '' })) {
   const file = new DatabaseSync(':memory:');
-  for (const m of ['0002_accounts.sql', '0003_galerij.sql']) file.exec(readFileSync(new URL('../buddy/migrations/' + m, import.meta.url), 'utf8'));
+  for (const m of ['0002_accounts.sql', '0003_galerij.sql', '0004_eigen_account.sql']) file.exec(readFileSync(new URL('../buddy/migrations/' + m, import.meta.url), 'utf8'));
   const db: Db = {
     async run(sql, params = []) { file.prepare(sql).run(...(params as SQLInputValue[])); },
     async all<T>(sql: string, params: (string | number | null)[] = []) { return file.prepare(sql).all(...(params as SQLInputValue[])) as T[]; },

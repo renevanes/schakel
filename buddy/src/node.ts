@@ -11,7 +11,12 @@ import { DatabaseSync, type SQLInputValue } from 'node:sqlite';
 import { configFrom, createServer, type Db } from './server.ts';
 
 const file = new DatabaseSync(process.env.DATABASE ?? 'maatje.sqlite');
-for (const migration of ['0001_chats.sql', '0002_accounts.sql', '0003_galerij.sql']) file.exec(readFileSync(fileURLToPath(import.meta.resolve('../migrations/' + migration)), 'utf8'));
+/* Elke migratie mag vaker draaien: CREATE ... IF NOT EXISTS, en een kolom die er al is slaan we over. */
+for (const migration of ['0001_chats.sql', '0002_accounts.sql', '0003_galerij.sql', '0004_eigen_account.sql']) {
+  for (const sql of readFileSync(fileURLToPath(import.meta.resolve('../migrations/' + migration)), 'utf8').split(/;\s*\n/)) {
+    try { if (sql.replace(/--.*$/gm, '').trim()) file.exec(sql); } catch (e) { if (!/duplicate column/i.test(String(e))) throw e; }
+  }
+}
 
 const db: Db = {
   async run(sql, params = []) { file.prepare(sql).run(...(params as SQLInputValue[])); },

@@ -33,27 +33,33 @@ export async function request<T = Record<string, unknown>>(method: string, path:
 
 export interface Builder { id: string; bijnaam: string; bijgewerkt?: number }
 
-export async function register(naam: string, wachtwoord: string): Promise<string> {
-  const r = await api<{ token: string; naam: string; herstelcode: string }>('POST', '/registreren', { naam, wachtwoord, volwassen: true }, '');
+export type Age = '16+' | 'jonger';
+interface Signed { token: string; naam: string; eigen?: Builder | null }
+/** Na inloggen bouw je meteen als jezelf, zodat je voortgang vanzelf meegaat. carry: neem mee wat nu op dit toestel staat. */
+async function signedIn(r: Signed, carry: boolean): Promise<void> {
   setAccountState({ token: r.token, rol: 'ouder', naam: r.naam });
+  if (r.eigen) await useBuilder({ id: r.eigen.id, name: r.eigen.bijnaam }, carry);
+}
+export async function register(naam: string, wachtwoord: string, leeftijd: Age, toestemming: boolean, carry = true): Promise<string> {
+  const r = await api<Signed & { herstelcode: string }>('POST', '/registreren', { naam, wachtwoord, leeftijd, toestemming }, '');
+  await signedIn(r, carry);
   return r.herstelcode;
 }
-export async function login(naam: string, wachtwoord: string): Promise<void> {
-  const r = await api<{ token: string; naam: string }>('POST', '/inloggen', { naam, wachtwoord }, '');
-  setAccountState({ token: r.token, rol: 'ouder', naam: r.naam });
+export async function login(naam: string, wachtwoord: string, carry = true): Promise<void> {
+  await signedIn(await api<Signed>('POST', '/inloggen', { naam, wachtwoord }, ''), carry);
 }
-export async function recover(naam: string, herstelcode: string, wachtwoord: string): Promise<string> {
-  const r = await api<{ token: string; naam: string; herstelcode: string }>('POST', '/herstellen', { naam, herstelcode, wachtwoord }, '');
-  setAccountState({ token: r.token, rol: 'ouder', naam: r.naam });
+export async function recover(naam: string, herstelcode: string, wachtwoord: string, carry = true): Promise<string> {
+  const r = await api<Signed & { herstelcode: string }>('POST', '/herstellen', { naam, herstelcode, wachtwoord }, '');
+  await signedIn(r, carry);
   return r.herstelcode;
 }
-/** Een kind logt in met de kindcode en bouwt dan meteen als zichzelf. */
+/** Een lid logt in met de inlogcode die de eigenaar van het account maakte, en bouwt dan meteen als zichzelf. */
 export async function childLogin(code: string, carry: boolean): Promise<void> {
   const r = await api<{ token: string; bouwer: Builder }>('POST', '/kindcode', { code }, '');
   setAccountState({ token: r.token, rol: 'bouwer' });
   await useBuilder({ id: r.bouwer.id, name: r.bouwer.bijnaam }, carry);
 }
-export const me = () => api<{ rol: 'ouder' | 'bouwer'; naam?: string; bouwers: Builder[] }>('GET', '/ik');
+export const me = () => api<{ rol: 'ouder' | 'bouwer'; naam?: string; eigen?: string | null; bouwers: Builder[] }>('GET', '/ik');
 export const addBuilder = (bijnaam: string) => api<Builder & { code: string }>('POST', '/bouwers', { bijnaam });
 export const newCode = (id: string) => api<{ code: string }>('POST', '/bouwers/' + id + '/code');
 export const removeBuilder = (id: string) => api('DELETE', '/bouwers/' + id);

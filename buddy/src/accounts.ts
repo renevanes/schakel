@@ -18,7 +18,7 @@ const ROUNDS = 100_000;
 const CODE_CHARS = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
 export const ACCOUNT_LIMITS = { builders: 20, progress: 150_000, sessionDays: 180, accountDays: 730 } as const;
 
-export interface AccountRow { id: string; naam: string; wachtwoord: string; herstel: string; gemaakt: number; gezien: number }
+export interface AccountRow { id: string; naam: string; wachtwoord: string; herstel: string; gemaakt: number; gezien: number; jong: number; eigen: string | null }
 export interface BuilderRow { id: string; account: string; bijnaam: string; code: string; voortgang: string; versie: number; bijgewerkt: number }
 export interface Session { account: string; bouwer: string | null }
 
@@ -128,17 +128,26 @@ export function createAccounts({ db, allowed, json, rounds = ROUNDS }: AccountDe
     return b && typeof b === 'object' ? b as Record<string, unknown> : {};
   }
 
+  /** De eigen bouwer van de eigenaar, of null bij een oud account zonder. */
+  async function own(acc: Pick<AccountRow, 'eigen'>): Promise<{ id: string; bijnaam: string } | null> {
+    return acc.eigen ? (await one<{ id: string; bijnaam: string }>('SELECT id, bijnaam FROM bouwers WHERE id = ?', [acc.eigen])) ?? null : null;
+  }
+
   async function register(req: Request): Promise<Response> {
     const b = await body(req);
     const naam = cleanName(b.naam);
     if (!naam) return json({ fout: 'naam' }, 400);
     if (!okPassword(b.wachtwoord)) return json({ fout: 'wachtwoord' }, 400);
-    if (b.volwassen !== true) return json({ fout: 'toestemming' }, 400);
+    /* 16 jaar of ouder, of jonger met toestemming van een ouder of verzorger (AVG). volwassen: true is de oude vorm. */
+    const adult = b.leeftijd === '16+' || b.volwassen === true;
+    const young = b.leeftijd === 'jonger' && b.toestemming === true;
+    if (!adult && !young) return json({ fout: 'toestemming' }, 400);
     if (await one('SELECT id FROM accounts WHERE naam = ?', [naam])) return json({ fout: 'bezet' }, 409);
     const id = crypto.randomUUID(), herstelcode = randomCode(4);
-    await db.run('INSERT INTO accounts (id, naam, wachtwoord, herstel, gemaakt, gezien) VALUES (?, ?, ?, ?, ?, ?)',
-      [id, naam, await hashPassword(b.wachtwoord, rounds), await sha(normCode(herstelcode)), now(), now()]);
-    return json({ token: await startSession(id, null), naam, herstelcode }, 200);
+    const self = await newBuilder(id, cleanNickname(b.naam) ?? naam);
+    await db.run('INSERT INTO accounts (id, naam, wachtwoord, herstel, gemaakt, gezien, jong, eigen) VALUES (?, ?, ?, ?, ?, ?, ?, ?)',
+      [id, naam, await hashPassword(b.wachtwoord, rounds), await sha(normCode(herstelcode)), now(), now(), young ? 1 : 0, self.id]);
+    return json({ token: await startSession(id, null), naam, herstelcode, eigen: { id: self.id, bijnaam: self.bijnaam } }, 200);
   }
 
   async function login(req: Request): Promise<Response> {
@@ -146,7 +155,7 @@ export function createAccounts({ db, allowed, json, rounds = ROUNDS }: AccountDe
     const naam = cleanName(b.naam);
     const acc = naam ? await one<AccountRow>('SELECT * FROM accounts WHERE naam = ?', [naam]) : undefined;
     if (!acc || typeof b.wachtwoord !== 'string' || !(await checkPassword(b.wachtwoord, acc.wachtwoord))) return json({ fout: 'onjuist' }, 401);
-    return json({ token: await startSession(acc.id, null), naam: acc.naam }, 200);
+    return json({ token: await startSession(acc.id, null), naam: acc.naam, eigen: await own(acc) }, 200);
   }
 
   async function childLogin(req: Request): Promise<Response> {
@@ -166,15 +175,15 @@ export function createAccounts({ db, allowed, json, rounds = ROUNDS }: AccountDe
     await db.run('UPDATE accounts SET wachtwoord = ?, herstel = ? WHERE id = ?', [await hashPassword(b.wachtwoord, rounds), await sha(normCode(herstelcode)), acc.id]);
     /* Wie het wachtwoord kwijt was, wil ook dat andere toestellen van de ouder uitgelogd worden. Kinderen blijven ingelogd. */
     await db.run('DELETE FROM sessies WHERE account = ? AND bouwer IS NULL', [acc.id]);
-    return json({ token: await startSession(acc.id, null), naam: acc.naam, herstelcode }, 200);
+    return json({ token: await startSession(acc.id, null), naam: acc.naam, herstelcode, eigen: await own(acc) }, 200);
   }
 
   async function me(s: Session): Promise<Response> {
-    const acc = await one<AccountRow>('SELECT naam, gemaakt FROM accounts WHERE id = ?', [s.account]);
+    const acc = await one<AccountRow>('SELECT naam, gemaakt, eigen FROM accounts WHERE id = ?', [s.account]);
     if (!acc) return json({ fout: 'geen-toegang' }, 401);
     const list = await builders(s.account);
     if (s.bouwer) return json({ rol: 'bouwer', bouwers: list.filter((x) => x.id === s.bouwer) }, 200);
-    return json({ rol: 'ouder', naam: acc.naam, bouwers: list }, 200);
+    return json({ rol: 'ouder', naam: acc.naam, eigen: acc.eigen, bouwers: list }, 200);
   }
 
   async function changePassword(req: Request, s: Session): Promise<Response> {
@@ -208,7 +217,7 @@ export function createAccounts({ db, allowed, json, rounds = ROUNDS }: AccountDe
   }
 
   async function everything(s: Session): Promise<Response> {
-    const acc = await one<AccountRow>('SELECT naam, gemaakt, gezien FROM accounts WHERE id = ?', [s.account]);
+    const acc = await one<AccountRow>('SELECT naam, gemaakt, gezien, jong FROM accounts WHERE id = ?', [s.account]);
     const list = await db.all<BuilderRow>('SELECT bijnaam, voortgang, versie, bijgewerkt FROM bouwers WHERE account = ? ORDER BY rowid', [s.account]);
     const sessions = await db.all<{ bouwer: string | null; gemaakt: number; gezien: number }>('SELECT bouwer, gemaakt, gezien FROM sessies WHERE account = ?', [s.account]);
     return json({ account: acc, bouwers: list, ingelogd: sessions.length, uitleg: 'Dit is alles wat Schakel over dit account bewaart. Wachtwoord, herstelcode en kindcodes staan er alleen als onleesbare hash in en zijn hier weggelaten.' }, 200);
@@ -259,6 +268,7 @@ export function createAccounts({ db, allowed, json, rounds = ROUNDS }: AccountDe
       }
       if (builder && !builder[2] && m === 'DELETE') {
         if (!(await mine(s, builder[1]))) return json({ fout: 'onbekend' }, 404);
+        if ((await one<{ eigen: string | null }>('SELECT eigen FROM accounts WHERE id = ?', [s.account]))?.eigen === builder[1]) return json({ fout: 'eigen' }, 409);
         await db.run('DELETE FROM sessies WHERE bouwer = ?', [builder[1]]);
         await db.run('DELETE FROM inzendingen WHERE bouwer = ?', [builder[1]]).catch(() => undefined);
         await db.run('DELETE FROM bouwers WHERE id = ?', [builder[1]]);

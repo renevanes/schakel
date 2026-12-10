@@ -5,7 +5,7 @@ import { checkPassword, cleanName, cleanNickname, createAccounts, hashPassword, 
 
 function setup() {
   const file = new DatabaseSync(':memory:');
-  file.exec(readFileSync(new URL('../buddy/migrations/0002_accounts.sql', import.meta.url), 'utf8'));
+  for (const m of ['0002_accounts.sql', '0004_eigen_account.sql']) file.exec(readFileSync(new URL('../buddy/migrations/' + m, import.meta.url), 'utf8'));
   const db: Db = {
     async run(sql, params = []) { file.prepare(sql).run(...(params as SQLInputValue[])); },
     async all<T>(sql: string, params: (string | number | null)[] = []) { return file.prepare(sql).all(...(params as SQLInputValue[])) as T[]; },
@@ -128,7 +128,7 @@ describe('accounts op de server', () => {
     expect((await call('POST', '/kindcode', { code: fresh })).status).toBe(200);
     const data = (await call('GET', '/gegevens', undefined, parent)).data;
     expect(data.account.naam).toBe('bakker');
-    expect(data.bouwers[0].bijnaam).toBe('Lin');
+    expect(data.bouwers.map((b: { bijnaam: string }) => b.bijnaam)).toEqual(['bakker', 'Lin']);
     expect(JSON.stringify(data)).not.toMatch(/wachtwoord"|herstel"|pbkdf2/);
     expect((await call('POST', '/uitloggen', undefined, parent)).status).toBe(200);
     expect((await call('GET', '/ik', undefined, parent)).status).toBe(401);
@@ -147,5 +147,24 @@ describe('accounts op de server', () => {
     await accounts.cleanup();
     expect(file.prepare('SELECT COUNT(*) AS n FROM accounts').get()).toEqual({ n: 0 });
     expect(file.prepare('SELECT COUNT(*) AS n FROM sessies').get()).toEqual({ n: 0 });
+  });
+
+  it('laat iedereen een eigen account maken, onder 16 alleen met toestemming, en geeft een eigen bouwer', async () => {
+    const { call, file } = setup();
+    expect((await call('POST', '/registreren', { naam: 'jip', wachtwoord: 'geheim123', leeftijd: 'jonger' })).data.fout).toBe('toestemming');
+    const young = await call('POST', '/registreren', { naam: 'Jip', wachtwoord: 'geheim123', leeftijd: 'jonger', toestemming: true });
+    expect(young.status).toBe(200);
+    expect(young.data.eigen.bijnaam).toBe('Jip');
+    expect(file.prepare('SELECT jong FROM accounts WHERE naam = ?').get('jip')).toEqual({ jong: 1 });
+    const adult = await call('POST', '/registreren', { naam: 'anna', wachtwoord: 'geheim123', leeftijd: '16+' });
+    expect(file.prepare('SELECT jong FROM accounts WHERE naam = ?').get('anna')).toEqual({ jong: 0 });
+    const login = await call('POST', '/inloggen', { naam: 'anna', wachtwoord: 'geheim123' });
+    expect(login.data.eigen).toEqual(adult.data.eigen);
+    const me = (await call('GET', '/ik', undefined, login.data.token)).data;
+    expect(me.eigen).toBe(adult.data.eigen.id);
+    expect(me.bouwers.map((b: { id: string }) => b.id)).toEqual([adult.data.eigen.id]);
+    /* De eigen voortgang gaat meteen mee, en de eigen bouwer kun je niet los weghalen. */
+    expect((await call('PUT', '/bouwers/' + adult.data.eigen.id + '/voortgang', { code: CODE, versie: 0 }, login.data.token)).status).toBe(200);
+    expect((await call('DELETE', '/bouwers/' + adult.data.eigen.id, undefined, login.data.token)).status).toBe(409);
   });
 });
