@@ -2285,4 +2285,11 @@ export const ui: Record<string, string> = {
   'Let op: je vraag gaat via internet naar een AI (Claude). Deel geen persoonsgegevens, zoals je naam of adres. We bewaren de vragen zonder naam, om de lessen beter te maken.': "Note: your question goes over the internet to an AI (Claude). Do not share personal details, such as your name or address. We keep the questions without names, to improve the lessons.",
   'Sam werkt alleen met internet. De lessen zelf werken ook zonder.': "Sam only works with internet. The lessons themselves also work without.",
   'Sam kon nu geen antwoord geven. Controleer je internet en probeer het opnieuw.': "Sam could not answer right now. Check your internet connection and try again.",
+  "Deel met een link": "Share with a link",
+  "Wie de link opent, krijgt deze schakeling op het eigen proefbord en kan hem nabouwen of aanpassen. Er gaat niets naar een server.": "Whoever opens the link gets this circuit on their own breadboard and can rebuild or change it. Nothing goes to a server.",
+  "Mijn schakeling in Schakel": "My circuit in Schakel",
+  "Deze schakeling past niet op het proefbord.": "This circuit does not fit on the breadboard.",
+  "Mijn bord van voor de gedeelde schakeling": "My board from before the shared circuit",
+  "Iemand deelde deze schakeling met je. Bouw hem na of pas hem aan.": "Someone shared this circuit with you. Rebuild it or change it.",
+  "Je eigen bord staat bewaard onder Opslaan.": "Your own board is kept under Save.",
 };
