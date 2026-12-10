@@ -42,4 +42,5 @@ export const realWorld: Record<string, RealWorld> = {
   'halen-en-doen': { icon: 'cpu', nl: 'De processor in je telefoon doet dit miljarden keren per seconde: halen, doen.', en: 'The processor in your phone does this billions of times per second: fetch, do.' },
   'de-vertaler': { icon: 'cpu', nl: 'Een spelcomputer leest zijn spel ook als getallen die opdrachten zijn.', en: 'A game console also reads its game as numbers that are instructions.' },
   'rekenen-uit-het-geheugen': { icon: 'calculator', nl: 'Een spreadsheet rekent zo: getallen uit vakjes halen, optellen, terugzetten.', en: 'A spreadsheet calculates like this: take numbers from cells, add, put back.' },
+  'springen-bewaren-en-stoppen': { icon: 'washer', nl: 'Een wasmachine spoelt opnieuw tot het water schoon is.', en: 'A washing machine rinses again until the water is clean.' },
 };

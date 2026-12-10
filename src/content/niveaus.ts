@@ -141,6 +141,10 @@ export const niveausNl: LevelTexts = {
     bouwer: { learn: 'Een rekenhart (ALU) rekent het werkgetal plus of min een getal uit het geheugen.', snap: 'De 74HC86 draaien het getal van de bus om bij Min, de 74HC283 tellen op. Twee 74HC157 laten bij Laad de bus en bij Plus en Min de som door naar het werkgetal. Een 74HC08 laat het werkgetal bij alle drie de opdrachten laden.' },
     maker: { learn: 'Een 8-bit ALU (add/sub met tweecomplement) in een accumulatorarchitectuur, met een mux voor de bron van de accumulator.', snap: 'Opcode-bit 4 is SUB (XOR-inversie plus carry-in), opcode-bit 5 kiest ALU-uitvoer of bus. /LOAD_A = /Y1 AND /Y2 AND /Y3. De carry-out van de hoge nibble is het overloop- of geen-leen-signaal voor een latere conditionele sprong.' },
   },
+  'springen-bewaren-en-stoppen': {
+    bouwer: { learn: 'Met Bewaar, Spring, Spring als over en Stop kan je computer onthouden, herhalen en beslissen.', snap: 'Een tweede 74HC245 zet bij Bewaar het werkgetal op de bus. Bij Spring laadt de programmateller de plek uit de opdracht. Een vlaggetje onthoudt Over van de laatste Plus of Min, en alleen dan springt Spring als over. Stop houdt de tik van het vakje Fase tegen.' },
+    maker: { learn: 'STA via een tweede tri-state buffer, JMP/JC als synchrone PC-load, een carry-vlag en HLT via clock gating.', snap: 'WE = /Schrijf AND /Y4, OE van de 245 = /Y4. /LOAD_PC = /Y6 AND NAND(NOT /Y7, C). De carry-vlag (een 161 als 1-bit register) laadt alleen bij /Y2 AND /Y3. HLT: CLK_fase = tik AND /Y0, zodat de machine in de execute-fase van opcode 0 bevriest.' },
+  },
 
 
 
