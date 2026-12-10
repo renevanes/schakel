@@ -449,6 +449,19 @@ export const theory: TheoryPart[] = [
           { q: 'Welke twee bits horen bij ÷?', opts: ['11', '00', '10'], a: 0, why: 'Aftrekken én Keer: vaak aftrekken is delen.' },
         ],
       },
+      {
+        slug: 'laatjes-met-nummers', title: 'Laatjes met nummers', sub: 'Het werkgeheugen (RAM)', icon: 'register', lesson: 'de-geheugenchip',
+        cards: [
+          { h: 'Een kast met laatjes', p: 'Een geheugenchip is een kast met genummerde laatjes. In elk laatje past één getal. Het nummer van het laatje heet het adres.' },
+          { h: 'Lezen en schrijven', p: 'Lezen: je kiest een adres en de chip laat zien wat erin ligt. Schrijven: je kiest een adres, maakt een getal en drukt op Schrijf. Het oude getal is dan weg.' },
+          { h: 'Eén tegelijk op de bus', p: 'De bus is een rij draadjes waarover getallen reizen. Er mag maar één blokje tegelijk op praten. Het poortje zwijgt bij lezen, de chip zwijgt bij schrijven.' },
+        ],
+        quiz: [
+          { q: 'Hoeveel plekken kies je met vier adresdraadjes?', opts: ['16', '4', '8'], a: 0, why: 'Vier bits gaan van 0 tot en met 15: zestien plekken.' },
+          { q: 'Op plek 3 staat 5. Je schrijft 9 op plek 3. Wat staat er nu?', opts: ['9', '5', '14'], a: 0, why: 'Schrijven vervangt het oude getal.' },
+          { q: 'Wat gebeurt er als het poortje en de chip tegelijk op de bus praten?', opts: ['Ze duwen tegen elkaar in', 'Ze tellen op', 'Niets'], a: 0, why: 'Twee uitgangen tegelijk aan: wie wint is toeval, en blokjes worden warm.' },
+        ],
+      },
     ],
   },
 ];

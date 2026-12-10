@@ -103,6 +103,9 @@ export function theoryPicture(slug: string, index: number): string {
     'van-bits-naar-cijfers:2':[t('De vasthouder laat pas het eindgetal zien.'),'#geheugen','|','*200'],
     'een-opdracht-onthouden:0':[t('Twee bits, vier opdrachten.'),'00 +','10 −','01 ×','*11 ÷'],
     'een-opdracht-onthouden:1':[t('Het vakje onthoudt welke knop je indrukte.'),'÷','|','#geheugen','|','*11'],
+    'laatjes-met-nummers:0':[t('Elk laatje heeft een nummer: het adres.'),'0','1','2','*3','|','*5'],
+    'laatjes-met-nummers:1':[t('Schrijven vervangt het oude getal.'),'3: 5','|',t('Schrijf')+' 9','|','*3: 9'],
+    'laatjes-met-nummers:2':[t('Eén blokje tegelijk op de bus.'),'#geheugen','|','*bus','|','#poorten'],
     'een-opdracht-onthouden:2':[t('Klok, rekenhart en geheugen: een computer in het klein.'),'#klok','|','#opteller','|','#geheugen','|','#processor'],
   };
   const entry=cases[slug+':'+index]; return entry?picture(entry):'';

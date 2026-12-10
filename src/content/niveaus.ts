@@ -121,6 +121,10 @@ export const niveausNl: LevelTexts = {
     bouwer: { learn: 'Een opdrachtregister onthoudt welke bewerking je koos: twee bits voor +, −, × en ÷.', snap: 'Vier knoppen gaan via OR-poorten naar twee bits: Aftrekken en Keer. Een 74HC74 klokt die bits in zodra je een knop indrukt. De besturing leest het register in plaats van de oude schakeldraadjes.' },
     maker: { learn: 'Een 2-bit instructieregister met encoder, als vervanging van handmatige mode-lijnen.', snap: 'De OR-encoder levert de opcode en een strobe (any-key) die beide D-flipflops klokt; de opcode is stabiel vóór de klokflank, en dender klokt steeds dezelfde waarde in. 00 = ADD, 10 = SUB, 01 = MUL, 11 = DIV: de besturing decodeert de opcode tot stuursignalen.' },
   },
+  'de-geheugenchip': {
+    bouwer: { learn: 'Een geheugenchip (RAM) bewaart op elke plek een getal. Vier adresbits kiezen een van de zestien plekken.', snap: 'Bij lezen zet de chip de inhoud van de gekozen plek op de bus. Bij schrijven opent de 74HC245 en zet jouw getal op de bus, en WE laag laat de chip het opslaan. Er mag altijd maar één blokje tegelijk op de bus praten.' },
+    maker: { learn: 'Een SRAM (AS6C1008) met een tri-state buffer (74HC245) op een gedeelde 8-bit databus.', snap: 'Lezen: CE laag, CE2 hoog, OE laag, WE hoog; de SRAM drijft de bus. Schrijven: WE laag schakelt de uitgangen van de SRAM af en de 245 drijft de bus. Bus contention ontstaat als twee tri-state drivers tegelijk actief zijn; de besturing moet dat altijd voorkomen.' },
+  },
 
 
 

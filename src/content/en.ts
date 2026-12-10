@@ -5,6 +5,7 @@
  */
 import { workshop } from './workshop';
 import { calculator } from './rekenmachine';
+import { computer } from './computer';
 import type { Leds, State } from '../core';
 import { lessons1 } from './en-lessen-1';
 import { lessons2 } from './en-lessen-2';
@@ -135,6 +136,7 @@ const chapters: Record<number, [string, string, string[]?]> = {
   4: ['Memory', 'Lights that remember and a ticker that runs by itself'],
   5: ['Computer', 'A counter, a register, subtracting and your own program'],
   7: ['The big calculator', 'Plus, minus, times and divide with numbers up to 255'],
+  8: ['The computer of Schakel', 'A real 8-bit computer with a memory chip'],
   6: ['Own chips', 'Extra route: build what is inside a block yourself'],
 };
 
@@ -167,6 +169,8 @@ export const en: Content = {
     }
     const big = calculator(nl.lessons.find((x) => x.slug === 'rekenen-tot-255')!).en.find((x) => x.slug === l.slug);
     if (big) return big;
+    const pc = computer().en.find((x) => x.slug === l.slug);
+    if (pc) return pc;
     const e = need(lessons[l.slug], 'les ' + l.slug);
     same(e.steps.length, l.steps.length, 'de stappen van ' + l.slug);
     same(e.help.length, l.help.length, 'de hulp van ' + l.slug);

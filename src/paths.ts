@@ -37,7 +37,7 @@ export interface PathDef {
 export const PATHS: PathDef[] = [
   {
     key: 'computer', title: t('Computer bouwen'), sub: t('Van één lampje tot een computer die een programma uitvoert'), icon: 'computer',
-    chapters: [0, 1, 2, 3, 4, 5, 7, 6], planned: [],
+    chapters: [0, 1, 2, 3, 4, 5, 7, 8, 6], planned: [],
     needs: t('Een prikbord, draadjes, lampjes, knoppen en blokjes. Bestellen laat zien wat je per les nodig hebt.'),
     learn: t('Hoe stroom, schakelaars en poorten samen kunnen rekenen en onthouden.'), after: [],
   },

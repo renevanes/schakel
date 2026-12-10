@@ -10,16 +10,16 @@ import {
 } from '../core';
 import type { Input, Lesson, Step } from './types';
 
-type Words = [nl: string, en: string];
-type Language = 0 | 1;
-const ROWS = 63;
+export type Words = [nl: string, en: string];
+export type Language = 0 | 1;
+export const ROWS = 63;
 const LEFT = 'abcde';
 /** Een lang draadje reikt tot drie borden verder. */
 const REACH = 3;
 
 /* ---------- Gaatjes uitdelen ---------- */
 
-class Plan {
+export class Plan {
   readonly used = new Set<string>();
   readonly chips: Record<string, Chip> = {};
   private alias: Record<string, string[]> = {};
@@ -81,7 +81,7 @@ class Plan {
 
 const boardOf = (h: string) => parseHole(h).board;
 
-function kit(P: Plan) {
+export function kit(P: Plan) {
   const wire = (a: string, b: string, color?: string) => {
     const x = P.hole(a), y = P.hole(b);
     if (Math.abs(boardOf(x) - boardOf(y)) > REACH) throw new Error('Draad te lang: ' + a + ' → ' + b);
@@ -207,7 +207,7 @@ function machine(level: number): Lesson['logic'] {
 
 /* ---------- Teksten bij de stappen ---------- */
 
-interface Spec { title: Words; why: Words; without: Words; add: Part[]; gone?: Part[]; kept?: boolean }
+export interface Spec { title: Words; why: Words; without: Words; add: Part[]; gone?: Part[]; kept?: boolean }
 
 const ohm = (n: number) => (n >= 1000 ? n / 1000 + ' kΩ' : n + ' Ω');
 const COLOR: Record<LedColor, Words> = { red: ['rood', 'red'], green: ['groen', 'green'], yellow: ['geel', 'yellow'] };
@@ -258,7 +258,7 @@ function stepOf(spec: Spec, lang: Language, names: Map<Part, Words>): Step {
 
 /* ---------- De lessen ---------- */
 
-interface Meta {
+export interface Meta {
   slug: string; id: number; level: number; title: Words; tech: Words; goal: Words;
   intro: { what: Words; happens: Words; plan: Words[]; learn: Words };
   tryText: Words; predict: { q: Words; opts: Words[]; a: number; why: Words; set?: State | State[] };
@@ -268,11 +268,11 @@ interface Meta {
   challenge: Words; coach: Words; sequence: State[]; numbers: Record<string, Words>;
 }
 
-const bits = (b: number, extra: State = {}): State => ({ ...numState('B', b), ...extra });
+export const bits = (b: number, extra: State = {}): State => ({ ...numState('B', b), ...extra });
 /** Een tik van de tikker: eerst hoog, dan weer laag. */
-const tick = (st: State, n = 1): State[] => Array.from({ length: n }, () => [{ ...st, tick: true }, { ...st, tick: false }]).flat();
+export const tick = (st: State, n = 1): State[] => Array.from({ length: n }, () => [{ ...st, tick: true }, { ...st, tick: false }]).flat();
 /** Drukken op = en loslaten, terwijl de tikker laag staat. */
-const press = (st: State, key = 'E'): State[] => [{ ...st, [key]: true }, { ...st }];
+export const press = (st: State, key = 'E'): State[] => [{ ...st, [key]: true }, { ...st }];
 const fast = (st: State, n: number): State[] => Array.from({ length: n }, () => [{ ...st, fast: true }, { ...st, fast: false }]).flat();
 
 interface Built { nl: Lesson[]; en: Lesson[] }
@@ -649,7 +649,7 @@ export function calculator(base: Lesson): Built {
   return built;
 }
 
-function lessonOf(meta: Meta, specs: Spec[], boards: number, lang: Language, names: Map<Part, Words>): Lesson {
+export function lessonOf(meta: Meta, specs: Spec[], boards: number, lang: Language, names: Map<Part, Words>, extra: Partial<Lesson> = {}): Lesson {
   const w = (x: Words) => x[lang];
   const steps = specs.map((s) => stepOf(s, lang, names));
   return {
@@ -669,6 +669,7 @@ function lessonOf(meta: Meta, specs: Spec[], boards: number, lang: Language, nam
     parts: shopping(specs.flatMap((s) => s.add), boards),
     rows: ROWS, boards, checks: [], simulate: true, sequence: meta.sequence,
     numbers: Object.fromEntries(Object.entries(meta.numbers).map(([key, x]) => [key, w(x)])),
+    ...extra,
   };
 }
 
@@ -676,7 +677,7 @@ function lessonOf(meta: Meta, specs: Spec[], boards: number, lang: Language, nam
 function shopping(parts: Part[], boards: number): [string, number][] {
   const n: Record<string, number> = { bb: boards };
   const add = (id: string, x = 1) => { n[id] = (n[id] ?? 0) + x; };
-  const CHIP_ID: Partial<Record<ChipType, string>> = { '74HC86': 'c86', '74HC283': 'c283', '74HC161': 'c161', '74HC14': 'c14', '74HC74': 'c74', '74HC00': 'c00', '74HC08': 'c08', '74HC32': 'c32', '74HC193': 'c193', '74HC192': 'c192', '74HC4511': 'c4511', NE555: 'c555' };
+  const CHIP_ID: Partial<Record<ChipType, string>> = { '74HC86': 'c86', '74HC283': 'c283', '74HC161': 'c161', '74HC14': 'c14', '74HC74': 'c74', '74HC00': 'c00', '74HC08': 'c08', '74HC32': 'c32', '74HC193': 'c193', '74HC192': 'c192', '74HC4511': 'c4511', NE555: 'c555', '74HC245': 'c245', '74HC157': 'c157', '74HC138': 'c138', AS6C1008: 'sram' };
   let wires = 0;
   for (const p of parts) {
     if (p.t === 'chip') add(CHIP_ID[p.type]!);
@@ -685,7 +686,7 @@ function shopping(parts: Part[], boards: number): [string, number][] {
     if (p.t === 'wire') { if (!p.toggle && boardOf(p.from) !== boardOf(p.to!)) add('dupont'); else wires++; }
   }
   if (n.cap === 0) n.cap = 1;
-  const order = ['bb', 'c86', 'c283', 'c161', 'c14', 'c555', 'c193', 'c74', 'c00', 'c08', 'c32', 'c192', 'c4511', 'seg', 'btn', 'cer', 'cap', 'led', 'res', 'wire', 'dupont', 'pwr'];
+  const order = ['bb', 'sram', 'c245', 'c157', 'c138', 'c86', 'c283', 'c161', 'c14', 'c555', 'c193', 'c74', 'c00', 'c08', 'c32', 'c192', 'c4511', 'seg', 'btn', 'cer', 'cap', 'led', 'res', 'wire', 'dupont', 'pwr'];
   Object.assign(n, { led: 1, res: 1, wire: Math.ceil(wires / 65), pwr: 1 });
   if (parts.some((p) => p.t === 'seg')) n.seg = 1;
   return order.filter((id) => n[id]).map((id) => [id, n[id]]);

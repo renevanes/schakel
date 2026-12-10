@@ -37,4 +37,5 @@ export const realWorld: Record<string, RealWorld> = {
   'delen-met-rest': { icon: 'calculator', nl: 'Snoep eerlijk verdelen: steeds een rondje uitdelen, tot het niet meer past.', en: 'Sharing sweets fairly: hand out a round each time, until it no longer fits.' },
   'drie-cijfers-op-een-rij': { icon: 'scoreboard', nl: 'Een scorebord zet een getal ook om in grote cijfers.', en: 'A scoreboard also turns a number into big digits.' },
   'de-rekenmachine-van-255': { icon: 'calculator', nl: 'Een zakrekenmachine: knoppen, een rekenhart en cijfers.', en: 'A pocket calculator: buttons, a calculating heart and digits.' },
+  'de-geheugenchip': { icon: 'chip', nl: 'In elke computer en spelcomputer zitten zulke geheugenchips, alleen met miljarden plekken.', en: 'Every computer and game console has memory chips like this, only with billions of places.' },
 };
