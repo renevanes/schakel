@@ -10,6 +10,7 @@ import { ROBOT_NOTE, ROBOT_WORLDS, robotWorld } from './content/robot-lessen';
 import { SENSOR_NOTE } from './content/sensor-lessen';
 import { PICO_NOTE } from './content/pico-lessen';
 import { linkTo, sharePanel, wireShare } from './share';
+import { galleryOffer, wireGalleryOffer } from './galerij';
 import { icon } from './icons';
 import { lang, t } from './i18n';
 import { levelName, levelOf } from './levels';
@@ -508,7 +509,8 @@ export function renderCodeLab(o: LabOptions = {}): void {
     } else if (b.dataset.share !== undefined) {
       const code = encodeProgram(program);
       const url = linkTo(ch ? 'code-deel-' + code : robot ? 'robot-deel-' + worldKey + '-' + code : 'code-deel-' + code);
-      $('#lab-share').innerHTML = sharePanel(url, title);
+      $('#lab-share').innerHTML = sharePanel(url, title) + galleryOffer(robot ? 'robot' : 'programma', code, robot ? worldKey : undefined);
+      wireGalleryOffer($('#lab-share'));
     } else if (b.dataset.keep !== undefined) { store.code![slot] = program; save(); location.hash = robot ? 'robotlab' : 'code'; }
     else if (b.dataset.clear !== undefined) { Object.assign(program, emptyProgram()); keep(); bench.restart(); bench.stop(); }
     else if (b.dataset.check !== undefined && ch) {
