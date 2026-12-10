@@ -1,4 +1,0 @@
-Inloggen en een account maken hebben een eigen pagina, met een knop rechtsboven die na het inloggen je naam laat zien.
-Iedereen kan een eigen account maken. Ben je jonger dan 16, dan bevestig je dat een ouder of verzorger toestemming geeft.
-Na het inloggen gaat je voortgang meteen mee naar al je apparaten, en kom je terug op de pagina waar je was.
-Gezin of groep: geef anderen een eigen plek onder je account, met een eigen inlogcode.
