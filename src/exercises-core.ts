@@ -273,6 +273,7 @@ export const GENERATORS: Record<string, Gen[]> = {
   'laatjes-met-nummers': [readBits, makeBits, maxNumber],
   'de-vinger-die-aanwijst': [counterAfter, readBits],
   'opdracht-voor-opdracht': [program, readBits],
+  'een-getal-als-opdracht': [program, readBits, makeBits],
 };
 
 export function makeExercise(slug: string, level: number, seed: number): Exercise {

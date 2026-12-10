@@ -112,6 +112,9 @@ export function theoryPicture(slug: string, index: number): string {
     'opdracht-voor-opdracht:0':[t('Halen: van het geheugen naar het opdrachtregister.'),'#geheugen','|','*17','|','#processor'],
     'opdracht-voor-opdracht:1':[t('De grote helft zegt wat, de kleine helft met welke plek.'),'0001','0001','|','*1 · 1'],
     'opdracht-voor-opdracht:2':[t('Halen, doen, halen, doen.'),'#klok','|',t('halen'),'|',t('doen'),'|','*'+t('halen')],
+    'een-getal-als-opdracht:0':[t('20 is opdracht 1 met plek 4.'),'0001','0100','|','*1 · 4'],
+    'een-getal-als-opdracht:1':[t('De vertaler maakt één draadje laag.'),'1','|','#poorten','|','*'+t('Laad')],
+    'een-getal-als-opdracht:2':[t('Laad en daarna Toon.'),'#geheugen','|','*42','|','▣ 42'],
     'een-opdracht-onthouden:2':[t('Klok, rekenhart en geheugen: een computer in het klein.'),'#klok','|','#opteller','|','#geheugen','|','#processor'],
   };
   const entry=cases[slug+':'+index]; return entry?picture(entry):'';

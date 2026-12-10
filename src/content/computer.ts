@@ -32,19 +32,30 @@ function counterLogic(s: State, prev: Leds = {}, was: State = {}): Leds {
   return out;
 }
 
-/** Halen en doen: elke tik wisselt de fase. Bij Halen neemt het opdrachtregister het getal van de bus over en telt de teller één verder. */
-function fetchLogic(s: State, prev: Leds = {}, was: State = {}): Leds {
-  let pc = prev._pc ?? 0, f = prev._f ?? 0, ir = prev._ir ?? 0;
-  if (s.W) { pc = 0; f = 0; ir = 0; } else if (s.T && !was.T) {
-    if (!f) { ir = memoryLogic({ ...was, ...numState('P', was.H ? pc : num(was, 'P'), 4), S: false }, prev)._read; pc = (pc + 1) & 15; }
-    f = f ? 0 : 1;
-  }
-  const out = memoryLogic({ ...s, ...numState('P', s.H ? pc : num(s, 'P'), 4) }, prev);
-  delete out._read;
-  for (let i = 0; i < 4; i++) out['A' + (i + 1)] = (pc >> i) & 1;
-  for (let i = 0; i < 8; i++) out['I' + (i + 1)] = (ir >> i) & 1;
-  Object.assign(out, { halen: +!f, doen: f, _pc: pc, _f: f, _ir: ir });
-  return out;
+/**
+ * De computer per les. Elke tik wisselt de fase. Bij Halen neemt het opdrachtregister het getal van de bus over en telt
+ * de teller één verder. Vanaf De vertaler leest de chip bij Doen de plek uit de opdracht, en voert Doen de opdracht uit.
+ */
+function cpuLogic(level: number): Lesson['logic'] {
+  return (s, prev = {}, was = {}) => {
+    let pc = prev._pc ?? 0, f = prev._f ?? 0, ir = prev._ir ?? 0, a = prev._a ?? 0, o = prev._o ?? 0;
+    const place = (st: State, pcv: number, fv: number, irv: number) => (st.H ? (level >= 4 && fv ? irv & 15 : pcv) : num(st, 'P'));
+    if (s.W) { pc = 0; f = 0; ir = 0; a = 0; o = 0; } else if (s.T && !was.T) {
+      const bus = memoryLogic({ ...was, ...numState('P', place(was, pc, f, ir), 4), S: false }, prev)._read;
+      if (!f) { ir = bus; pc = (pc + 1) & 15; } else if (level >= 4) {
+        const code = ir >> 4;
+        if (code === 1) a = bus; else if (code === 5) o = a;
+      }
+      f = f ? 0 : 1;
+    }
+    const out = memoryLogic({ ...s, ...numState('P', place(s, pc, f, ir), 4) }, prev);
+    delete out._read;
+    for (let i = 0; i < 4; i++) out['A' + (i + 1)] = (pc >> i) & 1;
+    for (let i = 0; i < 8; i++) out['I' + (i + 1)] = (ir >> i) & 1;
+    if (level >= 4) for (let i = 0; i < 8; i++) { out['R' + (i + 1)] = (a >> i) & 1; out['O' + (i + 1)] = (o >> i) & 1; }
+    Object.assign(out, { halen: +!f, doen: f, _pc: pc, _f: f, _ir: ir, _a: a, _o: o });
+    return out;
+  };
 }
 
 /* ---------- De lessen ---------- */
@@ -188,7 +199,8 @@ export function computer(): Built {
     specs.push({ title: ['De vier draadjes Plek komen nu in de kiezer, op bord 2. Pootje 15 naar min. Het draadje Teller in pootje 1: min is jij kiest, plus is de teller kiest.', 'The four Place leads now go into the chooser, on board 2. Pin 15 to minus. The Counter lead in pin 1: minus means you choose, plus means the counter chooses.'], add: [...hand, k.tie('U4.15', '-'), H],
       why: ['Zo kun je nog steeds zelf een programma in het geheugen zetten. Daarna laat je de teller de plekken langslopen.', 'That way you can still put a program into the memory yourself. Then you let the counter walk past the places.'],
       without: ['Zonder draadje Teller weet de kiezer niet naar wie hij moet luisteren.', 'Without the Counter lead the chooser does not know whom to listen to.'] });
-    specs.push({ title: ['De teller gaat naar de andere ingangen van de kiezer.', 'The counter goes to the other inputs of the chooser.'], add: [k.wire('U3.14', 'U4.3', 'yellow'), k.wire('U3.13', 'U4.6', 'yellow'), k.wire('U3.12', 'U4.10', 'yellow'), k.wire('U3.11', 'U4.13', 'yellow')],
+    later.pcmux = [k.wire('U3.14', 'U4.3', 'yellow'), k.wire('U3.13', 'U4.6', 'yellow'), k.wire('U3.12', 'U4.10', 'yellow'), k.wire('U3.11', 'U4.13', 'yellow')];
+    specs.push({ title: ['De teller gaat naar de andere ingangen van de kiezer.', 'The counter goes to the other inputs of the chooser.'], add: later.pcmux,
       why: ['Elke ingang van de kiezer heeft een tweelingbroer. Pootje 1 bepaalt wie van de twee doorgaat.', 'Every input of the chooser has a twin. Pin 1 decides which of the two goes through.'],
       without: ['Mist er één, dan slaat de teller plekken over als hij kiest.', 'If one is missing, the counter skips places when it chooses.'] });
     const addr = ['U4.4', 'U4.7', 'U4.9', 'U4.12'].map((ref, i) => name(k.wire(ref, 'A' + i, 'orange'), ['Adres ' + (1 << i), 'Address ' + (1 << i)]));
@@ -250,7 +262,75 @@ export function computer(): Built {
     specs.push({ title: ['Sluit de voeding aan op bord 1 en druk op Terug.', 'Connect the power to board 1 and press Back.'], add: [PWR('L')],
       why: ['Terug zet de teller op 0 en de fase op Halen. Dan begint je computer netjes bij de eerste opdracht.', 'Back puts the counter on 0 and the phase on Fetch. Then your computer starts neatly at the first instruction.'],
       without: ['Zonder voeding gebeurt er niets.', 'Without power nothing happens.'] });
-    finish(halenEnDoen(), specs, 3, fetchLogic);
+    finish(halenEnDoen(), specs, 3, cpuLogic(3));
+  }
+
+  /* ----- Les: De vertaler ----- */
+  {
+    const specs: Spec[] = [];
+    specs.push(carry(later.pcmux,
+      ['Je computer van de vorige les. Trek de vier gele draadjes van de teller naar de kiezer op bord 2 eruit.', 'Your computer from the previous lesson. Pull out the four yellow leads from the counter to the chooser on board 2.'],
+      ['Bij Doen moet de chip straks de plek uit de opdracht lezen, niet de plek van de teller. Een tweede kiezer komt ertussen.', 'At Do the chip must soon read the place from the instruction, not the place of the counter. A second chooser goes in between.'],
+      ['Blijven ze zitten, dan duwen de teller en de tweede kiezer tegen elkaar in.', 'If they stay in, the counter and the second chooser push against each other.']));
+    const U14 = k.chip('74HC157', 44, 'U14', 2), U13 = k.chip('74HC138', 40, 'U13', 3);
+    specs.push({ title: ['Druk een tweede 74HC157 in op bord 2, onder de knoppen. Geef hem stroom, met een schijfje. Pootje 15 naar min.', 'Press a second 74HC157 into board 2, below the buttons. Power it, with a disc. Pin 15 to minus.'], add: [U14, ...k.supply('U14'), k.tie('U14.15', '-')],
+      why: ['Deze kiezer kiest tussen de teller en de kleine helft van de opdracht. Bij Halen de teller, bij Doen de opdracht.', 'This chooser chooses between the counter and the small half of the instruction. At Fetch the counter, at Do the instruction.'],
+      without: ['Dan leest de computer bij Doen de verkeerde plek.', 'Then the computer reads the wrong place at Do.'] });
+    specs.push({ title: ['De teller naar de ingangen voor 0 van de nieuwe kiezer, en de kleine helft van de opdracht van bord 3 naar de ingangen voor 1.', 'The counter to the 0 inputs of the new chooser, and the small half of the instruction from board 3 to the 1 inputs.'],
+      add: [...['U3.14', 'U3.13', 'U3.12', 'U3.11'].map((q, i) => k.wire(q, ['U14.2', 'U14.5', 'U14.11', 'U14.14'][i], 'yellow')), ...['U7.14', 'U7.13', 'U7.12', 'U7.11'].map((q, i) => k.wire(q, ['U14.3', 'U14.6', 'U14.10', 'U14.13'][i], 'green'))],
+      why: ['Elke ingang heeft weer een tweelingbroer. De teller is de ene, de plek uit de opdracht de andere.', 'Every input has a twin again. The counter is one, the place from the instruction the other.'],
+      without: ['Mist er één, dan slaat de computer plekken over.', 'If one is missing, the computer skips places.'] });
+    specs.push({ title: ['De fase kiest: pootje 5 van de 74HC74 naar pootje 1 van de nieuwe kiezer. Zijn uitgangen naar de oude kiezer.', 'The phase chooses: pin 5 of the 74HC74 to pin 1 of the new chooser. Its outputs go to the old chooser.'],
+      add: [k.wire('U6.5', 'U14.1', 'orange'), ...['U14.4', 'U14.7', 'U14.9', 'U14.12'].map((y, i) => k.wire(y, ['U4.3', 'U4.6', 'U4.10', 'U4.13'][i], 'orange'))],
+      why: ['Pootje 5 is hoog bij Doen. Dan laat de nieuwe kiezer de plek uit de opdracht door. De oude kiezer laat die door naar de chip als het draadje Teller op 1 staat.', 'Pin 5 is high at Do. Then the new chooser lets the place from the instruction through. The old chooser passes it on to the chip when the Counter lead is on 1.'],
+      without: ['Dan blijft de chip steeds de plek van de teller lezen.', 'Then the chip keeps reading the place of the counter.'] });
+    specs.push({ title: ['De vertaler: een 74HC138 op bord 3. Geef hem stroom, met een schijfje.', 'The translator: a 74HC138 on board 3. Power it, with a disc.'], add: [U13, ...k.supply('U13')],
+      why: ['De vertaler kijkt naar de grote helft van de opdracht en maakt precies één uitgang laag: de uitgang van die opdracht.', 'The translator looks at the big half of the instruction and makes exactly one output low: the output of that instruction.'],
+      without: ['Zonder vertaler weet de computer niet wat een opdracht betekent.', 'Without the translator the computer does not know what an instruction means.'] });
+    specs.push({ title: ['De grote helft van de opdracht naar de vertaler: 16, 32 en 64 naar pootje 1, 2 en 3, en 128 naar pootje 4. Pootje 5 naar min, en de fase Doen naar pootje 6.', 'The big half of the instruction to the translator: 16, 32 and 64 to pins 1, 2 and 3, and 128 to pin 4. Pin 5 to minus, and the phase Do to pin 6.'],
+      add: [k.wire('U8.14', 'U13.1', 'green'), k.wire('U8.13', 'U13.2', 'green'), k.wire('U8.12', 'U13.3', 'green'), k.wire('U8.11', 'U13.4', 'green'), k.tie('U13.5', '-'), k.wire('U6.5', 'U13.6', 'orange')],
+      why: ['Pootje 6 zet de vertaler alleen aan bij Doen. Pootje 4 zet hem uit bij opdrachten van 8 en hoger: die gebruikt je computer niet.', 'Pin 6 only switches the translator on at Do. Pin 4 switches it off for instructions 8 and higher: your computer does not use those.'],
+      without: ['Dan voert de computer ook bij Halen opdrachten uit, en gaat alles door elkaar.', 'Then the computer also carries out instructions at Fetch, and everything gets mixed up.'] });
+    specs.push({ title: ['Leg bord 4 rechts naast bord 3 en geef het stroom.', 'Place board 4 to the right of board 3 and give it power.'], add: k.board(4),
+      why: ['Op bord 4 komen het werkgetal en de uitgang.', 'Board 4 gets the working number and the output.'],
+      without: ['Zonder deze draadjes heeft bord 4 geen stroom, of maar op een deel van de rijen.', 'Without these leads board 4 has no power, or only on part of its rails.'] });
+    const U9 = k.chip('74HC161', 1, 'U9', 4), U10 = k.chip('74HC161', 14, 'U10', 4), U11 = k.chip('74HC161', 32, 'U11', 4), U12 = k.chip('74HC161', 45, 'U12', 4);
+    specs.push({ title: ['Druk vier 74HC161 in op bord 4, inkepingen naar rij 1. Geef ze stroom, elk met een schijfje.', 'Press four 74HC161 into board 4, notches towards row 1. Power them, each with a disc.'], add: [U9, U10, U11, U12, ...['U9', 'U10', 'U11', 'U12'].flatMap((id) => k.supply(id))],
+      why: ['De bovenste twee onthouden samen het werkgetal: het getal waar de computer mee rekent. De onderste twee onthouden de uitgang: wat de computer laat zien.', 'The top two together remember the working number: the number the computer calculates with. The bottom two remember the output: what the computer shows.'],
+      without: ['Zonder stroom doen de blokjes niets.', 'Without power the blocks do nothing.'] });
+    specs.push({ title: ['Alle vier zijn registers: pootjes 7 en 10 naar min. De tik en Terug van bord 3 naar pootje 2 en pootje 1 van elk.', 'All four are registers: pins 7 and 10 to minus. The tick and Back from board 3 to pin 2 and pin 1 of each.'],
+      add: [...k.ties(['U9.7', 'U9.10', 'U10.7', 'U10.10', 'U11.7', 'U11.10', 'U12.7', 'U12.10'], '-'), k.wire('U8.2', 'U9.2', 'purple'), k.wire('U9.2', 'U10.2', 'purple'), k.wire('U10.2', 'U11.2', 'purple'), k.wire('U11.2', 'U12.2', 'purple'), k.wire('U8.1', 'U9.1'), k.wire('U9.1', 'U10.1'), k.wire('U10.1', 'U11.1'), k.wire('U11.1', 'U12.1')],
+      why: ['Met 7 en 10 op min tellen ze niet. Ze nemen alleen iets over als hun pootje 9 laag is bij een tik.', 'With 7 and 10 on minus they do not count. They only take something over when their pin 9 is low at a tick.'],
+      without: ['Dan tellen de registers vanzelf op, of krijgen ze nooit een tik.', 'Then the registers count up by themselves, or never get a tick.'] });
+    const bus = ['U1.13', 'U1.14', 'U1.15', 'U1.17', 'U1.18', 'U1.19', 'U1.20', 'U1.21'], intoA = ['U9.3', 'U9.4', 'U9.5', 'U9.6', 'U10.3', 'U10.4', 'U10.5', 'U10.6'];
+    const toA = bus.map((b, i) => name(k.wire(b, intoA[i], 'blue'), ['Bus ' + (1 << i), 'Bus ' + (1 << i)]));
+    later.busA = toA;
+    specs.push({ title: ['Lange blauwe draadjes van de bus op bord 1 naar het werkgetal, voor 1 tot en met 8.', 'Long blue leads from the bus on board 1 to the working number, for 1 to 8.'], add: toA.slice(0, 4),
+      why: ['Bij de opdracht Laad neemt het werkgetal over wat op de bus staat.', 'For the Load instruction the working number takes over what is on the bus.'],
+      without: ['Mist er één, dan laadt de computer een verkeerd getal.', 'If one is missing, the computer loads a wrong number.'] });
+    specs.push({ title: ['En voor 16 tot en met 128.', 'And for 16 to 128.'], add: toA.slice(4),
+      why: ['De tweede 74HC161 krijgt de grote helft.', 'The second 74HC161 gets the big half.'],
+      without: ['Dan laadt de computer alleen de kleine helft.', 'Then the computer only loads the small half.'] });
+    const aOut = ['U9.14', 'U9.13', 'U9.12', 'U9.11', 'U10.14', 'U10.13', 'U10.12', 'U10.11'], intoO = ['U11.3', 'U11.4', 'U11.5', 'U11.6', 'U12.3', 'U12.4', 'U12.5', 'U12.6'];
+    specs.push({ title: ['Het werkgetal naar de uitgang: van elke uitgang van de bovenste twee blokjes naar de ingang van de onderste twee.', 'The working number to the output: from every output of the top two blocks to the input of the bottom two.'], add: aOut.map((q, i) => k.wire(q, intoO[i], 'yellow')),
+      why: ['Bij de opdracht Toon neemt de uitgang het werkgetal over. Daarna blijft het staan, ook als het werkgetal verandert.', 'For the Show instruction the output takes over the working number. Then it stays, even when the working number changes.'],
+      without: ['Dan kan de computer niets laten zien.', 'Then the computer cannot show anything.'] });
+    specs.push({ title: ['De vertaler stuurt: uitgang Laad (pootje 14) naar pootje 9 van het werkgetal, uitgang Toon (pootje 10) naar pootje 9 van de uitgang.', 'The translator steers: output Load (pin 14) to pin 9 of the working number, output Show (pin 10) to pin 9 of the output.'],
+      add: [k.wire('U13.14', 'U9.9', 'orange'), k.wire('U9.9', 'U10.9', 'orange'), k.wire('U13.10', 'U11.9', 'orange'), k.wire('U11.9', 'U12.9', 'orange')],
+      why: ['Opdracht 1 is Laad: de vertaler maakt pootje 14 laag. Opdracht 5 is Toon: pootje 10 wordt laag. Precies dat register neemt bij de tik iets over.', 'Instruction 1 is Load: the translator makes pin 14 low. Instruction 5 is Show: pin 10 goes low. Exactly that register takes something over at the tick.'],
+      without: ['Dan laden de registers nooit, of bij elke opdracht.', 'Then the registers never load, or at every instruction.'] });
+    const aLamps = aOut.map((q, i) => k.lamp(q, 'R' + (i + 1), String(1 << i), 'red'));
+    specs.push({ title: ['Rode lampjes op het werkgetal.', 'Red lights on the working number.'], add: aLamps.flat(),
+      why: ['Zo zie je met welk getal de computer werkt.', 'This way you see which number the computer works with.'],
+      without: ['Dan werkt het wel, maar zie je het werkgetal niet.', 'Then it works, but you cannot see the working number.'] });
+    const oLamps = ['U11.14', 'U11.13', 'U11.12', 'U11.11', 'U12.14', 'U12.13', 'U12.12', 'U12.11'].map((q, i) => k.lamp(q, 'O' + (i + 1), String(1 << i), 'green'));
+    specs.push({ title: ['Groene lampjes op de uitgang.', 'Green lights on the output.'], add: oLamps.flat(),
+      why: ['Dit is het scherm van je computer: hier zie je het antwoord van je programma.', 'This is the screen of your computer: here you see the answer of your program.'],
+      without: ['Dan rekent je computer wel, maar zie je het antwoord niet.', 'Then your computer calculates, but you cannot see the answer.'] });
+    specs.push({ title: ['Sluit de voeding aan op bord 1 en druk op Terug.', 'Connect the power to board 1 and press Back.'], add: [PWR('L')],
+      why: ['Terug zet ook het werkgetal en de uitgang op 0.', 'Back also sets the working number and the output to 0.'],
+      without: ['Zonder voeding gebeurt er niets.', 'Without power nothing happens.'] });
+    finish(vertaler(), specs, 4, cpuLogic(4));
   }
 
   const nl = lessons.map((l) => lessonOf(l.meta, l.specs, l.boards, 0, names, { chapter: COMPUTER_CHAPTER, logic: l.logic }));
@@ -423,5 +503,58 @@ function halenEnDoen(): Meta {
       { ...run, W: true }, run, ...press(run, 'T'),
     ],
     numbers: { ...base.numbers, I: ['Opdracht', 'Instruction'] },
+  };
+}
+
+function vertaler(): Meta {
+  const base = halenEnDoen();
+  const st = (place: number, value: number, extra: State = {}): State => at(place, value, extra);
+  const run = { H: true }, steps = (n: number): State[] => Array.from({ length: n }, () => press(run, 'T')).flat();
+  const sum = (leds: Leds, k: string) => [1, 2, 3, 4, 5, 6, 7, 8].reduce((a, i) => a + (leds[k + i] ? 1 << (i - 1) : 0), 0);
+  return {
+    ...base,
+    slug: 'de-vertaler', id: 36, level: 4,
+    title: ['De vertaler', 'The translator'], tech: ['Een decoder voor de opdrachten Laad en Toon', 'A decoder for the Load and Show instructions'],
+    goal: ['Laat je computer zijn eerste opdrachten uitvoeren: Laad een getal uit het geheugen en Toon het op de uitgang.', 'Let your computer carry out its first instructions: Load a number from the memory and Show it on the output.'],
+    intro: {
+      what: ['Een tweede kiezer op bord 2, een vertaler (74HC138) op bord 3, en bord 4 met het werkgetal en de uitgang: vier 74HC161 en zestien lampjes.', 'A second chooser on board 2, a translator (74HC138) on board 3, and board 4 with the working number and the output: four 74HC161 and sixteen lights.'],
+      happens: ['Je programma: op plek 0 de opdracht 20 (Laad plek 4), op plek 1 de opdracht 80 (Toon), op plek 4 het getal 42. Tik vier keer: na Laad staat 42 in het werkgetal, na Toon ook op de uitgang.', 'Your program: at place 0 the instruction 20 (Load place 4), at place 1 the instruction 80 (Show), at place 4 the number 42. Tick four times: after Load the working number holds 42, after Show the output too.'],
+      plan: [['Zet een tweede kiezer op bord 2.', 'Put a second chooser on board 2.'], ['Zet de vertaler op bord 3.', 'Put the translator on board 3.'], ['Zet het werkgetal en de uitgang op bord 4.', 'Put the working number and the output on board 4.'], ['Typ een programma in en laat het lopen.', 'Type in a program and let it run.']],
+      learn: ['Je ziet hoe een computer een getal begrijpt als opdracht. De vertaler (decoder) maakt van de grote helft van de opdracht één stuurdraadje. Zo voert de computer zijn eerste programma uit.', 'You see how a computer understands a number as an instruction. The translator (decoder) turns the big half of the instruction into one control lead. That is how the computer runs its first program.'],
+    },
+    tryText: ['Zet Teller op 0. Schrijf 20 op plek 0, 80 op plek 1 en 42 op plek 4. Zet Teller op 1, druk op Terug en tik vier keer met Stap. Kijk naar het werkgetal en de uitgang.', 'Set Counter to 0. Write 20 to place 0, 80 to place 1 and 42 to place 4. Set Counter to 1, press Back and tick four times with Step. Watch the working number and the output.'],
+    predict: {
+      q: ['In het opdrachtregister staat 23 en het is tijd voor Doen. Wat doet de computer bij de volgende tik?', 'The instruction register holds 23 and it is time for Do. What does the computer do at the next tick?'],
+      opts: [['Hij laadt het getal van plek 7 in het werkgetal', 'It loads the number from place 7 into the working number'], ['Hij laat 23 zien op de uitgang', 'It shows 23 on the output'], ['Hij springt naar plek 7', 'It jumps to place 7']], a: 0,
+      why: ['23 = 16 + 7. De grote helft is 1: Laad. De kleine helft is 7: de plek. Dus het getal van plek 7 komt in het werkgetal.', '23 = 16 + 7. The big half is 1: Load. The small half is 7: the place. So the number from place 7 goes into the working number.'],
+      set: [{ W: true }, {}, ...press(st(0, 23), 'S'), ...press(st(7, 9), 'S'), { ...run, W: true }, run, ...press(run, 'T'), run],
+    },
+    say: (lang: Language) => (s, leds = {}) => {
+      if (s.W) return ['Je drukt op Terug: alles begint opnieuw bij plek 0.', 'You press Back: everything starts again at place 0.'][lang];
+      const o = sum(leds, 'I'), code = o >> 4, what = code === 1 ? ['Laad plek ', 'Load place '][lang] + (o & 15) : code === 5 ? ['Toon', 'Show'][lang] : ['opdracht ', 'instruction '][lang] + code;
+      const next = leds.doen ? ['De volgende tik doet: ', 'The next tick does: '][lang] + what + '.' : ['De volgende tik haalt een nieuwe opdracht.', 'The next tick fetches a new instruction.'][lang];
+      return ['Werkgetal ', 'Working number '][lang] + sum(leds, 'R') + [', uitgang ', ', output '][lang] + sum(leds, 'O') + '. ' + next;
+    },
+    help: [
+      [['Verandert het werkgetal niet bij Laad?', 'Does the working number not change at Load?'], ['Volg het oranje draadje van pootje 14 van de 74HC138 naar pootje 9 van beide 74HC161 bovenaan bord 4. Kijk of pootje 6 van de vertaler de fase Doen krijgt.', 'Follow the orange lead from pin 14 of the 74HC138 to pin 9 of both 74HC161 at the top of board 4. Check that pin 6 of the translator gets the phase Do.']],
+      [['Laadt de computer het verkeerde getal?', 'Does the computer load the wrong number?'], ['Kijk naar de tweede kiezer op bord 2: de groene draadjes van de opdracht en het oranje draadje van de fase naar pootje 1.', 'Check the second chooser on board 2: the green leads from the instruction and the orange phase lead to pin 1.']],
+      [['Blijft de uitgang leeg bij Toon?', 'Does the output stay empty at Show?'], ['Volg het oranje draadje van pootje 10 van de vertaler naar pootje 9 van de onderste twee 74HC161, en de gele draadjes van het werkgetal naar de uitgang.', 'Follow the orange lead from pin 10 of the translator to pin 9 of the bottom two 74HC161, and the yellow leads from the working number to the output.']],
+      base.help[0],
+    ],
+    snap: ['De grote helft van de opdracht is een nummer. De vertaler maakt voor elk nummer één ander draadje laag, maar alleen bij Doen. Dat draadje zegt tegen één register: neem bij de tik over. Laad pakt een getal van de bus, Toon kopieert het werkgetal naar de uitgang. Zo is een getal een opdracht geworden.', 'The big half of the instruction is a number. The translator makes one different lead low for every number, but only at Do. That lead tells one register: take over at the tick. Load takes a number from the bus, Show copies the working number to the output. That is how a number has become an instruction.'],
+    names: ['decoder', 'register', 'programma'],
+    deeper: [
+      { level: 1, h: ['Opdrachten zijn getallen', 'Instructions are numbers'], p: ['In het geheugen staan opdrachten en getallen door elkaar. De chip weet niet wat wat is. Alleen het moment bepaalt het: bij Halen is het een opdracht, bij Doen een getal.', 'Instructions and numbers sit side by side in the memory. The chip does not know which is which. Only the moment decides: at Fetch it is an instruction, at Do a number.'] },
+      { level: 1, h: ['Opdracht maken', 'Making an instruction'], p: ['Een opdracht is 16 × het nummer + de plek. Laad plek 4 is 16 × 1 + 4 = 20. Toon is 16 × 5 = 80; de plek doet er bij Toon niet toe.', 'An instruction is 16 × the number + the place. Load place 4 is 16 × 1 + 4 = 20. Show is 16 × 5 = 80; the place does not matter for Show.'] },
+      { level: 2, h: ['3-naar-8 decoder', '3-to-8 decoder'], p: ['De 74HC138 heeft drie ingangen en acht uitgangen. Bij elk getal van 0 tot en met 7 wordt precies één uitgang laag. Met drie enable-pootjes zet je hem aan of uit. Zo maakt hij van de opcode losse stuursignalen.', 'The 74HC138 has three inputs and eight outputs. For every number from 0 to 7 exactly one output goes low. With three enable pins you switch it on or off. That way it turns the opcode into separate control signals.'] },
+      { level: 2, h: ['Von Neumann', 'Von Neumann'], p: ['Programma en getallen in hetzelfde geheugen: dat idee heet de von-neumannarchitectuur, naar een wiskundige uit 1945. Bijna elke computer werkt nog zo.', 'Program and numbers in the same memory: that idea is called the von Neumann architecture, after a mathematician from 1945. Almost every computer still works like that.'] },
+    ],
+    challenge: ['Schrijf een programma dat eerst het getal van plek 8 laat zien en daarna dat van plek 9. Welke opdrachten zet je op plek 0 tot en met 3?', 'Write a program that first shows the number from place 8 and then the one from place 9. Which instructions do you put in places 0 to 3?'],
+    coach: ['Laat je kind een opdracht ontcijferen: wat betekent 20? Eerst 16 eraf: dat is 1, dus Laad, en 4 blijft over: de plek. Vraag daarna wat 80 betekent. Zo leert je kind de taal van de computer lezen.', 'Ask your child to decode an instruction: what does 20 mean? Take off 16 first: that is 1, so Load, and 4 is left: the place. Then ask what 80 means. That way your child learns to read the language of the computer.'],
+    sequence: [
+      { W: true }, {}, ...press(st(0, 20), 'S'), ...press(st(1, 80), 'S'), ...press(st(2, 21), 'S'), ...press(st(3, 80), 'S'), ...press(st(4, 42), 'S'), ...press(st(5, 200), 'S'), st(5, 0),
+      { ...run, W: true }, run, ...steps(8), { ...run, W: true }, run, ...steps(2), st(4, 0), ...press(st(4, 0), 'T'), run,
+    ],
+    numbers: { ...base.numbers, R: ['Werkgetal', 'Working number'], O: ['Uitgang', 'Output'] },
   };
 }

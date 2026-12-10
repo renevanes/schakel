@@ -434,6 +434,19 @@ export const theoryEn: Record<string, TheoryText> = {
       ['The instruction register holds 35. What does the big half say?', ['Instruction 2', 'Place 3', 'Instruction 35'], '35 = 32 + 3. The big half is 2 (32 = 2 × 16), the small half is 3.'],
     ],
   },
+  'een-getal-als-opdracht': {
+    title: 'A number as an instruction', sub: 'The translator',
+    cards: [
+      ['Two halves', 'An instruction is one number. The big half is the number of the instruction, the small half the place. 20 = 16 × 1 + 4: instruction 1 with place 4.'],
+      ['The translator', 'The translator looks at the number and makes exactly one control lead low. Number 1 is Load, number 5 is Show.'],
+      ['Load and Show', 'Load puts the number from a place into the working number. Show copies the working number to the output, where it stays.'],
+    ],
+    quiz: [
+      ['What does the instruction 21 mean?', ['Load place 5', 'Show place 1', 'Load place 21'], '21 = 16 + 5. Number 1 is Load, place 5.'],
+      ['Which number is the Show instruction?', ['80', '5', '50'], 'Show is number 5: 16 × 5 = 80.'],
+      ['How many control leads does the translator make low at once?', ['1', '3', '8'], 'Exactly one: that of the instruction whose turn it is.'],
+    ],
+  },
   'een-opdracht-onthouden': {
     title: 'Remembering an instruction', sub: 'Four buttons, two bits',
     cards: [

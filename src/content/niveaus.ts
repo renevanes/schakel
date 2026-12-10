@@ -133,6 +133,10 @@ export const niveausNl: LevelTexts = {
     bouwer: { learn: 'Elke opdracht kost twee tikken: Halen zet de opdracht in het opdrachtregister, Doen voert hem uit.', snap: 'Een 74HC74 wisselt bij elke tik van fase. Bij Halen laadt het opdrachtregister (twee 74HC161) de bus en telt de programmateller één verder. Bij Doen houdt het register de opdracht vast voor de besturing.' },
     maker: { learn: 'Een twee-fasen fetch-execute-cyclus met een toggle-flipflop en een 8-bit instructieregister.', snap: 'De 74HC74 is als T-flipflop geschakeld (D = /Q). /Q stuurt ENP/ENT van de PC, Q stuurt LOAD van het IR (actief laag), zodat beide op dezelfde flank werken: IR ← M[PC], PC ← PC + 1. De hoge nibble is de opcode, de lage nibble het operand-adres.' },
   },
+  'de-vertaler': {
+    bouwer: { learn: 'Een decoder maakt van de grote helft van de opdracht één stuurdraadje. Laad en Toon zijn je eerste opdrachten.', snap: 'De 74HC138 zet bij Doen precies één uitgang laag. Uitgang 1 laat het werkgetal de bus laden, uitgang 5 laat de uitgang het werkgetal overnemen. Een tweede kiezer laat bij Doen de plek uit de opdracht naar het geheugen.' },
+    maker: { learn: 'Instructiedecodering met een 74HC138, gegate met de execute-fase, plus een adres-mux voor de operand.', snap: 'De opcode (IR[6:4]) gaat naar A0-A2, IR[7] naar /E1 zodat opcodes 8-15 niets doen, en de execute-fase naar E3. De actief-lage uitgangen gaan direct naar /LOAD van de registers. In de execute-fase kiest een 157 IR[3:0] als geheugenadres: directe adressering.' },
+  },
 
 
 

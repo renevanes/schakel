@@ -488,6 +488,19 @@ export const theory: TheoryPart[] = [
           { q: 'In het opdrachtregister staat 35. Wat zegt de grote helft?', opts: ['Opdracht 2', 'Plek 3', 'Opdracht 35'], a: 0, why: '35 = 32 + 3. De grote helft is 2 (32 = 2 × 16), de kleine helft is 3.' },
         ],
       },
+      {
+        slug: 'een-getal-als-opdracht', title: 'Een getal als opdracht', sub: 'De vertaler', icon: 'cpu', lesson: 'de-vertaler',
+        cards: [
+          { h: 'Twee helften', p: 'Een opdracht is één getal. De grote helft is het nummer van de opdracht, de kleine helft de plek. 20 = 16 × 1 + 4: opdracht 1 met plek 4.' },
+          { h: 'De vertaler', p: 'De vertaler kijkt naar het nummer en maakt precies één stuurdraadje laag. Nummer 1 is Laad, nummer 5 is Toon.' },
+          { h: 'Laad en Toon', p: 'Laad zet het getal van een plek in het werkgetal. Toon kopieert het werkgetal naar de uitgang, waar het blijft staan.' },
+        ],
+        quiz: [
+          { q: 'Wat betekent de opdracht 21?', opts: ['Laad plek 5', 'Toon plek 1', 'Laad plek 21'], a: 0, why: '21 = 16 + 5. Nummer 1 is Laad, plek 5.' },
+          { q: 'Welk getal is de opdracht Toon?', opts: ['80', '5', '50'], a: 0, why: 'Toon is nummer 5: 16 × 5 = 80.' },
+          { q: 'Hoeveel stuurdraadjes maakt de vertaler tegelijk laag?', opts: ['1', '3', '8'], a: 0, why: 'Precies één: dat van de opdracht die aan de beurt is.' },
+        ],
+      },
     ],
   },
 ];
