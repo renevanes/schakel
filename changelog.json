@@ -1,5 +1,12 @@
 [
   {
+    "version": "0.93",
+    "date": "2026-12-10",
+    "changes": [
+      "Schakelingen van het proefbord delen met een link en QR-code: wie hem opent krijgt de schakeling op het eigen proefbord om na te bouwen of aan te passen."
+    ]
+  },
+  {
     "version": "0.92",
     "date": "2026-12-10",
     "changes": [
