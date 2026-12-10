@@ -14,6 +14,8 @@ import { partArt } from './art';
 import { kindTag, workModes } from './lesson-kind';
 import { icon } from './icons';
 import type { Stage } from './stage';
+import { decodeBoard, encodeBoard } from './board-share';
+import { linkTo, sharePanel, wireShare } from './share';
 
 const KEY = 'schakel.proefbord';
 const X: Record<string, number> = { 'L+': 10, 'L-': 24, a: 44, b: 58, c: 72, d: 86, e: 100, f: 128, g: 142, h: 156, i: 170, j: 184, 'R+': 204, 'R-': 218 };
@@ -649,7 +651,7 @@ export function renderProefbord(start: number | { lesson: Lesson; mode: 'bouw' |
     '</div>' +
     '<div class="pb-save stack" id="pb-save" hidden><p class="note">' + t('Je bord wordt vanzelf bewaard op dit toestel. Geef het een naam om het later terug te halen, of bewaar het als bestand.') + '</p>' +
     '<form class="row" id="pb-saveform"><input class="search" id="pb-name" maxlength="40" placeholder="' + t('Naam, bijvoorbeeld Mijn deurbel') + '" aria-label="' + t('Naam van je bord') + '"><button class="btn primary" type="submit">' + icon('save') + t('Bewaar') + '</button></form>' +
-    '<div class="row"><button class="btn" type="button" data-export>' + icon('save') + t('Bewaar als bestand') + '</button><label class="btn">' + icon('folder') + t('Open een bestand') + '<input type="file" id="pb-file" accept=".json,application/json" hidden></label></div><ul class="pb-saves" id="pb-saves"></ul></div>' +
+    '<div class="row"><button class="btn" type="button" data-export>' + icon('save') + t('Bewaar als bestand') + '</button><label class="btn">' + icon('folder') + t('Open een bestand') + '<input type="file" id="pb-file" accept=".json,application/json" hidden></label>' + (lesson ? '' : '<button class="btn" type="button" data-share-board>' + icon('share') + t('Deel met een link') + '</button>') + '</div><div id="pb-share"></div><ul class="pb-saves" id="pb-saves"></ul></div>' +
     '<div class="pb-body">' +
     '<aside class="pb-left" aria-label="' + t('Onderdelen') + '"><h2 class="pb-h">' + t('Onderdelen') + '</h2><div class="pb-tiles" id="pb-tools" role="toolbar" aria-label="' + t('Onderdelen') + '"></div><div class="pb-info" id="pb-info" aria-live="polite" hidden></div></aside>' +
     '<div class="pb-center">' +
@@ -824,6 +826,14 @@ export function renderProefbord(start: number | { lesson: Lesson; mode: 'bouw' |
     if (d.tab) { tab = d.tab as typeof tab; if (narrow()) drawer = 'rechts'; layout(); return; }
     if (d.zoom) { if (stage && !flat) stage.zoom(+d.zoom); else { zoomFlat = Math.max(1, Math.min(4, zoomFlat / +d.zoom)); draw(); } return; }
     if ('export' in d) { exportFile(); draw(); return; }
+    if ('shareBoard' in d) {
+      void encodeBoard(parts.filter((p) => !fixed(p))).then((code) => {
+        const box = $('#pb-share');
+        box.innerHTML = '<p class="note">' + t('Wie de link opent, krijgt deze schakeling op het eigen proefbord en kan hem nabouwen of aanpassen. Er gaat niets naar een server.') + '</p>' + sharePanel(linkTo('proefbord-deel-' + code), t('Mijn schakeling in Schakel'));
+        wireShare(box);
+      });
+      return;
+    }
     if ('undo' in d) { travel(true); draw(); return; }
     if ('redo' in d) { travel(false); draw(); return; }
     if ('savepanel' in d) { const panel = $('#pb-save'); panel.hidden = !panel.hidden; b.setAttribute('aria-pressed', String(!panel.hidden)); if (!panel.hidden) $('#pb-name').focus(); return; }
@@ -891,6 +901,25 @@ export function renderProefbord(start: number | { lesson: Lesson; mode: 'bouw' |
   window.addEventListener('resize', layout);
   const mine = leave;
   draw();
+  /* Een gedeelde schakeling: je eigen bord gaat eerst naar Opslaan, daarna komt de gedeelde op het bord. */
+  const sharedCode = !lesson && !embedded ? /^#proefbord-deel-(.+)$/.exec(location.hash)?.[1] : undefined;
+  if (sharedCode) void decodeBoard(sharedCode).then((list) => {
+    if (leave !== mine) return;
+    history.replaceState(null, '', '#proefbord');
+    if (!list || !list.length) { message = t('Deze link klopt niet. Vraag of iemand hem opnieuw stuurt.'); draw(); return; }
+    let fits = true;
+    try { list.forEach((p) => terminals(p)); fits = !list.some((p) => placeProblem(list.filter((q) => q !== p).concat(BASE), p, rows, boards)); } catch { fits = false; }
+    if (!fits) { message = t('Deze schakeling past niet op het proefbord.'); draw(); return; }
+    const own = parts.filter((p) => !fixed(p));
+    if (own.length) {
+      const saves = readSaves(), name = t('Mijn bord van voor de gedeelde schakeling');
+      saves.unshift({ name, at: new Date().toLocaleString(lang === 'en' ? 'en-GB' : 'nl-NL', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' }), parts: own });
+      writeSaves(saves.slice(0, 30));
+    }
+    parts = [...parts.filter(fixed), ...list]; sel = null; extra = []; state = {}; mem = {}; keep();
+    message = t('Iemand deelde deze schakeling met je. Bouw hem na of pas hem aan.') + (own.length ? ' ' + t('Je eigen bord staat bewaard onder Opslaan.') : '');
+    draw();
+  });
   hooks.after?.({setStep, redraw: draw});
   import('./stage').then(({ Stage }) => {
     if (leave !== mine) return;
