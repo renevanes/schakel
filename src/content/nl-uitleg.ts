@@ -334,6 +334,40 @@ export const uitleg: Record<string, Uitleg> = {
       VOEDING,
     ],
   },
+  'De volle opteller zonder chip': {
+    intro: {
+      what: 'Je bouwt een volle opteller: hij telt A, B en een binnenkomende 1 bij elkaar op. Dat is één bit van de 74HC283.',
+      happens: 'Je zet drie draadjes op 0 of 1. De lampjes laten het cijfer en de doorschuivende 1 zien.',
+      plan: ['Drie blokjes met stroom.', 'Ongebruikte poorten vastzetten.', 'De drie ingangen A, B en Erbij.', 'Het cijfer met twee ANDERS-poorten.', 'Doorschuiven met EN en OF, de lampjes en de voeding.'],
+      learn: 'Een volle opteller is twee halve optellers met een OF-poort. Vier op een rij tellen tot 15.',
+    },
+    steps: [
+      ['ANDERS-poorten (XOR) maken het cijfer, EN-poorten (AND) en een OF-poort (OR) de doorschuivende 1.', 'Zonder blokjes is er niets om mee te rekenen.'],
+      ['Elk blokje heeft eigen stroom nodig: plus rechtsboven, min linksonder.', 'Zonder stroom geven de blokjes geen antwoord.'],
+      ['Ongebruikte ingangen mogen niet loshangen.', 'Een losse ingang vangt storing op en dan wordt het blokje warm.'],
+      ['Drie draadjes zijn de drie bits die je optelt. A en B gaan ook naar een EN-poort.', 'Zonder ingangen is er niets op te tellen.'],
+      ['De eerste ANDERS-poort maakt A ANDERS B, de tweede doet daar Erbij bij.', 'Zonder deze draadjes klopt het cijfer niet.'],
+      ['Er schuift een 1 door als A EN B, of als (A ANDERS B) EN Erbij. De OF-poort voegt die twee samen.', 'Zonder deze draadjes schuift er nooit een 1 door.'],
+      ['De lampjes (LED) laten de Som en de Door zien.', 'Zonder lampjes zie je de uitkomst niet.'],
+      VOEDING,
+    ],
+  },
+  'De tikker zonder 555': {
+    intro: {
+      what: 'Je maakt een tikker zonder NE555. Eén omkeerder met drempel uit de 74HC14, een emmertje en een stroomrem zijn genoeg.',
+      happens: 'Het lampje knippert vanzelf, terwijl het emmertje steeds vol- en leegloopt.',
+      plan: ['Eén blokje 74HC14 met stroom, ongebruikte omkeerders vast.', 'Het emmertje op de ingang.', 'Een stroomrem van de uitgang terug naar de ingang.', 'Het lampje op de uitgang.', 'De voeding als laatste.'],
+      learn: 'Een klok is iets dat zichzelf steeds omzet. Een emmertje en een drempel bepalen het tempo.',
+    },
+    steps: [
+      ['De 74HC14 heeft zes omkeerders (NIET) met een drempel. Je hebt er één nodig.', 'Zonder omkeerder klapt er niets om.'],
+      ['Het blokje heeft stroom nodig. De omkeerders die je niet gebruikt mogen niet loshangen.', 'Een losse ingang vangt storing op.'],
+      ['Het emmertje (condensator) op de ingang loopt langzaam vol en leeg. Dat bepaalt hoe lang een tik duurt.', 'Zonder emmertje klapt de omkeerder zo snel om dat je niets ziet knipperen.'],
+      ['De stroomrem (weerstand) van uitgang naar ingang vult en leegt het emmertje, steeds de andere kant op.', 'Zonder deze stroomrem gebeurt er niets met het emmertje en staat de tikker stil.'],
+      ['Het lampje (LED) op de uitgang laat de tik zien.', 'Zonder lampje zie je de tik niet.'],
+      VOEDING,
+    ],
+  },
   'Het lekkende emmertje': {
     intro: {
       what: 'Je bouwt één bit van het werkgeheugen van een laptop: een emmertje (condensator) dat een 1 vasthoudt, met een stroomdeurtje ervoor. Anders dan je geheugenvakje lekt dit emmertje langzaam leeg.',

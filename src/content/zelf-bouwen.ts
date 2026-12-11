@@ -18,6 +18,8 @@ export const SELF_BUILD: Readonly<Record<string, readonly string[]>> = {
   'het-toetsenbord': ['de-toetsenchip-zonder-chip'],
   'cijfers-op-een-schermpje': ['het-cijferblokje-zonder-chip'],
   'halen-en-doen': ['het-poortje-zonder-chip'],
+  'drie-ingangen': ['de-volle-opteller-zonder-chip'],
+  'de-tikker': ['de-tikker-zonder-555'],
 };
 
 export const INSIDE: Readonly<Record<string, string>> = {

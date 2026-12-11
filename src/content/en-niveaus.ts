@@ -241,5 +241,13 @@ export const niveausEn: LevelTexts = {
     bouwer: { learn: 'An open-collector bus with pull-up: two senders with enable, one receiver.', snap: 'Each sender pulls the bus low with an NPN when Bit · Open = 1. The pull-up makes the bus high at rest. That is a wired-OR of the senders (active low), and the 74HC14 inverts it.' },
     maker: { learn: 'Open-collector wired-OR as a model for tri-state bus sharing (74HC245).', snap: 'A real tri-state output has a PMOS and NMOS that can both be off (high impedance). The 245 has DIR and ¬OE; bus contention (two drivers active) causes short-circuit current. I²C uses open drain precisely for safe multi-master.' },
   },
+  'de-volle-opteller-zonder-chip': {
+    bouwer: { learn: 'A full adder: S = A ⊕ B ⊕ Cin, Cout = A·B + Cin·(A ⊕ B).', snap: 'Two half adders in series plus an OR gate for the carry. Four of these in a row form a 4-bit ripple-carry adder.' },
+    maker: { learn: 'The standard full adder from 2 XOR, 2 AND and 1 OR, one bit slice of the 74HC283.', snap: 'Generate G = A·B and propagate P = A ⊕ B; Cout = G + P·Cin. The 74HC283 computes C1..C4 directly from G and P (carry lookahead) so the delay does not grow linearly.' },
+  },
+  'de-tikker-zonder-555': {
+    bouwer: { learn: 'A relaxation oscillator from one Schmitt-trigger inverter, an RC network and feedback.', snap: 'The capacitor charges through R to the upper threshold (~0.6 Vcc), the output flips low and discharges to the lower threshold (~0.4 Vcc). Period ≈ 0.8 · R · C at 5 V, here about 0.8 s.' },
+    maker: { learn: 'A Schmitt-trigger oscillator (74HC14) as a simple alternative to the 555 astable circuit.', snap: 'Period T = RC · ln(((Vcc − VT−)/(Vcc − VT+)) · (VT+/VT−)); the hysteresis VT+ − VT− varies per chip, so the frequency is less accurate than with the 555 and its fixed 1/3 and 2/3 Vcc thresholds.' },
+  },
 
 };

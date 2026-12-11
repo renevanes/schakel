@@ -48,6 +48,8 @@ export const realWorld: Record<string, RealWorld> = {
   'de-toetsenchip-zonder-chip': { icon: 'laptop', nl: 'Het toetsenbord van je laptop vertaalt zo elke toets naar een nummer.', en: 'The keyboard of your laptop translates every key into a number like this.' },
   'het-cijferblokje-zonder-chip': { icon: 'alarmclock', nl: 'Een wekker vertaalt zo elk getal naar de streepjes op zijn scherm.', en: 'An alarm clock translates every number into the segments on its display like this.' },
   'het-poortje-zonder-chip': { icon: 'pcb', nl: 'Op de printplaat van een computer praten alle chips zo om de beurt over de bus.', en: 'On a computer’s circuit board all chips take turns talking over the bus like this.' },
+  'de-volle-opteller-zonder-chip': { icon: 'calculator', nl: 'Een rekenmachine heeft per bit zo’n opteller, allemaal naast elkaar.', en: 'A calculator has an adder like this for every bit, all side by side.' },
+  'de-tikker-zonder-555': { icon: 'bikelight', nl: 'Een knipperend fietslampje kan precies zo werken: één omkeerder en een emmertje.', en: 'A blinking bike light can work exactly like this: one inverter and a bucket.' },
   'onthouden-zonder-chip': { icon: 'ram', nl: 'Het snelste geheugen in een processor bewaart elk bit met zo’n kringetje.', en: 'The fastest memory in a processor keeps every bit with a loop like this.' },
   'rekenen-tot-255': { icon: 'cpu', nl: 'Oude spelcomputers rekenden met acht bits tegelijk, net als dit rekenhart.', en: 'Old game consoles calculated with eight bits at a time, just like this core.' },
   'de-telmachine': { icon: 'calculator', nl: 'Een kassa telt zo de prijzen op: bij elk product komt er iets bij het totaal.', en: 'A cash register adds up prices like this: every product adds something to the total.' },
