@@ -7,9 +7,9 @@ import { pathItems, pathOf } from '../src/paths';
 import { coil, conducts, glow, isNpn, pencilMilliamp, pencilOhm, relayLamp, wiringGate } from '../src/diep-core';
 
 describe('Nog dieper', () => {
-  it('heeft zes lessen met uitleg, een proefje en vragen, in het Nederlands en het Engels', () => {
-    expect(DIEP_LESSONS).toHaveLength(6);
-    expect(new Set(DIEP_LESSONS.map((l) => l.widget.w)).size).toBe(6);
+  it('heeft acht lessen met uitleg, een proefje en vragen, in het Nederlands en het Engels', () => {
+    expect(DIEP_LESSONS).toHaveLength(8);
+    expect(new Set(DIEP_LESSONS.map((l) => l.widget.w)).size).toBe(8);
     const src = readFileSync('src/diep.ts', 'utf8');
     for (const l of DIEP_LESSONS) {
       expect(l.slug).toMatch(/^diep-[a-z0-9-]+$/);
@@ -21,7 +21,7 @@ describe('Nog dieper', () => {
       for (const [a, b] of words) { expect(a.trim(), l.slug).not.toBe(''); expect(b.trim(), l.slug).not.toBe(''); }
       if (l.built) expect(nl.lessons.some((x) => x.slug === l.built!.slug), l.built.slug).toBe(true);
     }
-    /* Wat je thuis maakt heeft altijd een veiligheidsregel; de transistor en de chip maak je niet thuis. */
+    /* Wat je thuis maakt heeft altijd een veiligheidsregel; de transistor, de chip, het glas en de EEPROM maak je niet thuis. */
     expect(DIEP_LESSONS.filter((l) => l.make).map((l) => l.slug)).toEqual(DIEP_LESSONS.slice(0, 3).map((l) => l.slug));
     expect(JSON.stringify(DIEP_LESSONS)).not.toMatch(/€|euro|prijs|winkel/i);
   });
@@ -46,5 +46,22 @@ describe('Nog dieper', () => {
     expect(isNpn(['N', 'P', 'N'])).toBe(true);
     expect([conducts(['N', 'P', 'N'], false), conducts(['N', 'P', 'N'], true), conducts(['N', 'N', 'N'], false)]).toEqual([false, true, true]);
     expect(CHIP_YEARS.map((c) => c.count)).toEqual([...CHIP_YEARS.map((c) => c.count)].sort((a, b) => a - b));
+  });
+});
+
+describe('Nog dieper: lettervenster en EEPROM', () => {
+  it('een puntje is donker met spanning, en alleen met bovenste filter', async () => {
+    const { lcdDark, lcdMatches, LCD_L } = await import('../src/diep-core');
+    expect([lcdDark(false), lcdDark(true), lcdDark(true, false)]).toEqual([false, true, false]);
+    expect(lcdMatches(LCD_L.map((r) => [...r].map((c) => c === '1')))).toBe(true);
+    expect(lcdMatches(LCD_L.map((r) => [...r].map(() => false)))).toBe(false);
+  });
+  it('de EEPROM onthoudt zonder stroom, het werkgeheugen niet', async () => {
+    const { writeBit, switchPower, readEeprom, readSram } = await import('../src/diep-core');
+    let c = writeBit({ eeprom: false, sram: 1, power: true }, 0);
+    expect([readEeprom(c), readSram(c)]).toEqual([0, 0]);
+    c = switchPower(switchPower(c));
+    expect([readEeprom(c), readSram(c)]).toEqual([0, null]);
+    expect(readEeprom(writeBit(c, 1))).toBe(1);
   });
 });

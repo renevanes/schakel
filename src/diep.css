@@ -10,3 +10,11 @@
 .diep-layer { display: flex; justify-content: space-between; align-items: center; min-height: 48px; padding: 6px 14px; border-radius: 10px; border: 1px solid var(--line); font: 700 16px/1.2 var(--body); cursor: pointer; color: #1b222b; }
 .diep-layer.is-n { background: #cfe3ff; } .diep-layer.is-p { background: #ffd8c9; } .diep-layer span { font-weight: 400; font-size: 14px; }
 .diep-dots { display: flex; flex-wrap: wrap; gap: 6px; } .diep-dots i { width: 14px; height: 14px; border-radius: 3px; background: var(--brand); }
+.diep-lcd { display: grid; grid-template-columns: repeat(5, 30px); gap: 3px; padding: 10px; border-radius: 8px; background: #9fc36a; }
+.diep-dot { width: 30px; height: 30px; border: 0; border-radius: 3px; background: #b3d47e; cursor: pointer; padding: 0; }
+.diep-dot.dark { background: #22311a; }
+.diep-cells { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 10px; max-width: 420px; }
+.diep-cell { display: grid; gap: 6px; justify-items: center; padding: 10px; border: 1px solid var(--line); border-radius: 10px; text-align: center; }
+.diep-bit { font: 700 32px/1 var(--body); }
+.diep-gate { display: flex; gap: 4px; justify-content: center; width: 90px; height: 18px; border-radius: 4px; background: #cfe3ff; border: 2px solid #7a8fa8; align-items: center; }
+.diep-gate i { width: 8px; height: 8px; border-radius: 50%; background: #1f5fbf; }

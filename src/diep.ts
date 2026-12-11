@@ -4,7 +4,7 @@
  */
 import { CHIP_YEARS, DIEP_CHAPTER, DIEP_LESSONS } from './content/diep-lessen';
 import type { Words } from './content/pc-lessen';
-import { coil, conducts, glow, isNpn, pencilMilliamp, pencilOhm, relayLamp, wiringGate, type Layer, type Wiring } from './diep-core';
+import { coil, conducts, glow, isNpn, lcdDark, lcdMatches, pencilMilliamp, pencilOhm, readEeprom, readSram, relayLamp, switchPower, wiringGate, writeBit, type Cells, type Layer, type Wiring } from './diep-core';
 import { lang, t } from './i18n';
 import { renderKijkLesson, type KijkSet, type Widget } from './pc';
 import './diep.css';
@@ -136,11 +136,62 @@ const WIDGETS: Record<string, Widget> = {
       input.oninput = show; show();
     },
   },
+  lcd: {
+    html: () => '<div class="diep-row"><div class="diep-lcd" data-grid role="group" aria-label="' + t('Puntjes van één letter') + '"></div><button type="button" class="btn" data-filter aria-pressed="true"></button></div><p class="pc-big" data-out role="status"></p>',
+    mount: (root, done) => {
+      const grid = Array.from({ length: 8 }, () => Array<boolean>(5).fill(false));
+      let top = true;
+      const show = () => {
+        root.querySelector('[data-grid]')!.innerHTML = grid.map((row, r) => row.map((v, k) => '<button type="button" class="diep-dot' + (lcdDark(v, top) ? ' dark' : '') + '" data-dot="' + r + ',' + k + '" aria-pressed="' + v + '" aria-label="' + t('Puntje ') + (r * 5 + k + 1) + '"></button>').join('')).join('');
+        const fb = root.querySelector<HTMLElement>('[data-filter]')!;
+        fb.setAttribute('aria-pressed', String(top)); fb.textContent = top ? t('Bovenste filter: erop') : t('Bovenste filter: eraf');
+        const n = grid.flat().filter(Boolean).length, ok = lcdMatches(grid);
+        root.querySelector('[data-out]')!.textContent = !top ? t('Zonder bovenste filter zie je niets: het kristal draait het licht wel, maar niets houdt het tegen.') :
+          ok ? t('Dat is een L! Zo zet de chip achter het glas elke letter neer.') : n + t(' puntjes onder spanning, en die zijn donker.');
+        if (top && ok) done();
+      };
+      root.onclick = (e) => {
+        const b = (e.target as HTMLElement).closest<HTMLElement>('button');
+        if (!b) return;
+        if (b.dataset.dot) { const [r, k] = b.dataset.dot.split(',').map(Number); grid[r][k] = !grid[r][k]; }
+        if ('filter' in b.dataset) top = !top;
+        show();
+      };
+      show();
+    },
+  },
+  eeprom: {
+    html: () => '<div class="row"><button type="button" class="btn" data-write="0">' + t('Schrijf 0') + '</button><button type="button" class="btn" data-write="1">' + t('Schrijf 1') + '</button><button type="button" class="btn" data-power aria-pressed="true"></button></div>' +
+      '<div class="diep-cells"><div class="diep-cell" data-cell="sram"></div><div class="diep-cell" data-cell="eeprom"></div></div><p class="pc-big" data-out role="status"></p>',
+    mount: (root, done) => {
+      let c: Cells = { eeprom: false, sram: 1, power: true };
+      let wrote0 = false, cycled = false;
+      const bit = (b: 0 | 1 | null): string => (b === null ? '–' : String(b));
+      const show = () => {
+        const pb = root.querySelector<HTMLElement>('[data-power]')!;
+        pb.setAttribute('aria-pressed', String(c.power)); pb.textContent = c.power ? t('Stroom: aan') : t('Stroom: uit');
+        root.querySelectorAll<HTMLButtonElement>('[data-write]').forEach((b) => (b.disabled = !c.power));
+        root.querySelector('[data-cell="sram"]')!.innerHTML = '<b>' + t('Werkgeheugen (SRAM)') + '</b><span class="diep-bit">' + bit(readSram(c)) + '</span><small>' + (c.sram === null ? t('leeg: zonder stroom vergeten') : t('vastgehouden met stroom')) + '</small>';
+        root.querySelector('[data-cell="eeprom"]')!.innerHTML = '<b>EEPROM</b><span class="diep-gate' + (c.eeprom ? ' full' : '') + '" aria-hidden="true">' + (c.eeprom ? '<i></i><i></i><i></i><i></i>' : '') + '</span><span class="diep-bit">' + bit(readEeprom(c)) + '</span><small>' + (c.eeprom ? t('elektronen op de zwevende poort') : t('zwevende poort leeg')) + '</small>';
+        root.querySelector('[data-out]')!.textContent = !c.power ? t('De stroom is eraf. Zet hem weer aan en lees beide vakjes.') :
+          wrote0 && cycled && readEeprom(c) === 0 ? t('De EEPROM weet het nog: 0. Het werkgeheugen is het kwijt.') : t('Lees: werkgeheugen ') + bit(readSram(c)) + t(', EEPROM ') + bit(readEeprom(c)) + '.';
+        if (c.power && wrote0 && cycled && readEeprom(c) === 0) done();
+      };
+      root.onclick = (e) => {
+        const b = (e.target as HTMLElement).closest<HTMLElement>('button');
+        if (!b) return;
+        if (b.dataset.write) { const v = +b.dataset.write as 0 | 1; c = writeBit(c, v); wrote0 = v === 0; cycled = false; }
+        if ('power' in b.dataset) { c = switchPower(c); if (!c.power && wrote0) cycled = true; }
+        show();
+      };
+      show();
+    },
+  },
 };
 
 const DIEP_SET: KijkSet = {
   lessons: DIEP_LESSONS, chapter: DIEP_CHAPTER, home: '#pad-computer', widgets: WIDGETS,
   cover: () => '',
-  end: t('Je bent nu helemaal onderaan: van zand en potlood tot de chip. Alles wat je in Schakel bouwde, rust op deze schakelaars.'),
+  end: t('Je bent nu helemaal onderaan: van zand en potlood tot de chip, het glas en het geheugen dat blijft. Alles wat je in Schakel bouwde, rust op deze schakelaars.'),
 };
 export const renderDiepLesson = (slug: string): void => renderKijkLesson(DIEP_SET, slug);
