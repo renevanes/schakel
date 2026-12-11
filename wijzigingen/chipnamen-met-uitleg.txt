@@ -1,1 +1,0 @@
-Overal waar een chip genoemd wordt, staat er nu meteen bij wat hij is, zoals 74HC86 (vier ANDERS-poorten): in de onderdelenlijst, bij Pak, in de bouwstappen, bij Dit ken je al en op het proefbord. Tik erop voor het chipscherm.
