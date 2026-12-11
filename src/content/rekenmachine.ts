@@ -677,7 +677,7 @@ export function lessonOf(meta: Meta, specs: Spec[], boards: number, lang: Langua
 function shopping(parts: Part[], boards: number): [string, number][] {
   const n: Record<string, number> = { bb: boards };
   const add = (id: string, x = 1) => { n[id] = (n[id] ?? 0) + x; };
-  const CHIP_ID: Partial<Record<ChipType, string>> = { '74HC86': 'c86', '74HC283': 'c283', '74HC161': 'c161', '74HC14': 'c14', '74HC74': 'c74', '74HC00': 'c00', '74HC08': 'c08', '74HC32': 'c32', '74HC193': 'c193', '74HC192': 'c192', '74HC4511': 'c4511', NE555: 'c555', '74HC245': 'c245', '74HC157': 'c157', '74HC138': 'c138', AS6C1008: 'sram' };
+  const CHIP_ID: Partial<Record<ChipType, string>> = { '74HC86': 'c86', '74HC283': 'c283', '74HC161': 'c161', '74HC14': 'c14', '74HC74': 'c74', '74HC00': 'c00', '74HC08': 'c08', '74HC32': 'c32', '74HC193': 'c193', '74HC192': 'c192', '74HC4511': 'c4511', NE555: 'c555', '74HC245': 'c245', '74HC157': 'c157', '74HC138': 'c138', AS6C1008: 'sram', AT28C256: 'eeprom' };
   let wires = 0;
   for (const p of parts) {
     if (p.t === 'chip') add(CHIP_ID[p.type]!);
@@ -686,7 +686,7 @@ function shopping(parts: Part[], boards: number): [string, number][] {
     if (p.t === 'wire') { if (!p.toggle && boardOf(p.from) !== boardOf(p.to!)) add('dupont'); else wires++; }
   }
   if (n.cap === 0) n.cap = 1;
-  const order = ['bb', 'sram', 'c245', 'c157', 'c138', 'c86', 'c283', 'c161', 'c14', 'c555', 'c193', 'c74', 'c00', 'c08', 'c32', 'c192', 'c4511', 'seg', 'btn', 'cer', 'cap', 'led', 'res', 'wire', 'dupont', 'pwr'];
+  const order = ['bb', 'sram', 'eeprom', 'c245', 'c157', 'c138', 'c86', 'c283', 'c161', 'c14', 'c555', 'c193', 'c74', 'c00', 'c08', 'c32', 'c192', 'c4511', 'seg', 'btn', 'cer', 'cap', 'led', 'res', 'wire', 'dupont', 'pwr'];
   Object.assign(n, { led: 1, res: 1, wire: Math.ceil(wires / 65), pwr: 1 });
   if (parts.some((p) => p.t === 'seg')) n.seg = 1;
   return order.filter((id) => n[id]).map((id) => [id, n[id]]);

@@ -73,6 +73,18 @@ function cpuLogic(level: number): Lesson['logic'] {
   };
 }
 
+/** De computer met geheugen dat blijft: zonder stroom gaat alles uit en vergeten de registers alles, het geheugen niet. */
+function lasting(): Lesson['logic'] {
+  const run = cpuLogic(7), dark = Object.keys(run({ W: true }, {}, {})).filter((k) => !k.startsWith('_'));
+  return (s, prev = {}, was = {}) => {
+    if (!s.OFF) return run(s, s.OFF === was.OFF ? prev : Object.fromEntries(Object.entries(prev).filter(([k]) => k.startsWith('_m'))), was);
+    const out: Leds = {};
+    for (const k of dark) out[k] = 0;
+    for (const [k, x] of Object.entries(prev)) if (k.startsWith('_m')) out[k] = x;
+    return out;
+  };
+}
+
 /* ---------- De lessen ---------- */
 
 interface Built { nl: Lesson[]; en: Lesson[] }
@@ -118,14 +130,15 @@ export function computer(): Built {
     specs.push({ title: ['Druk de geheugenchip in: de brede AS6C1008, inkeping naar rij 1. Hij is zo breed dat hij in kolom c en kolom g staat.', 'Press in the memory chip: the wide AS6C1008, notch towards row 1. It is so wide that it sits in column c and column g.'], add: [U1],
       why: ['Dit is het werkgeheugen (RAM) van je computer. Er passen 131072 getallen in. Jouw computer gebruikt er 16: genoeg voor een klein programma.', 'This is the working memory (RAM) of your computer. It holds 131072 numbers. Your computer uses 16 of them: enough for a small program.'],
       without: ['Zonder geheugen kan de computer geen programma onthouden.', 'Without memory the computer cannot remember a program.'] });
-    specs.push({ title: ['Geef de geheugenchip stroom, met een schijfje van 100 nF ernaast.', 'Power the memory chip, with a 100 nF disc next to it.'], add: k.supply('U1'),
+    later.sram = [U1, ...k.supply('U1')];
+    specs.push({ title: ['Geef de geheugenchip stroom, met een schijfje van 100 nF ernaast.', 'Power the memory chip, with a 100 nF disc next to it.'], add: later.sram.slice(1),
       why: ['Pootje 32 gaat naar plus en pootje 16 naar min. Het schijfje vangt kleine stroomschokjes op.', 'Pin 32 goes to plus and pin 16 to minus. The disc catches tiny power hiccups.'],
       without: ['Zonder stroom vergeet de chip alles. Zonder schijfje kan hij soms een getal verkeerd onthouden.', 'Without power the chip forgets everything. Without the disc it can sometimes remember a number wrongly.'] });
     const free = ['U1.5', 'U1.6', 'U1.7', 'U1.8', 'U1.4', 'U1.3', 'U1.2', 'U1.27', 'U1.26', 'U1.23', 'U1.25', 'U1.28', 'U1.31'];
-    specs.push({ title: ['Je gebruikt maar 16 plekken. Zet de dertien andere adrespootjes op min.', 'You only use 16 places. Put the thirteen other address pins on minus.'], add: k.ties(free, '-'),
+    specs.push({ title: ['Je gebruikt maar 16 plekken. Zet de dertien andere adrespootjes op min.', 'You only use 16 places. Put the thirteen other address pins on minus.'], add: (later.free = k.ties(free, '-')),
       why: ['Elk adrespootje is een bit van het plaatsnummer. Op min is dat bit altijd 0. Zo blijven alleen de plekken 0 tot en met 15 over.', 'Each address pin is one bit of the place number. On minus that bit is always 0. That leaves only places 0 to 15.'],
       without: ['Een pootje dat zweeft kiest soms 0 en soms 1. Dan leest de chip steeds een andere plek.', 'A pin that floats picks 0 at one moment and 1 at the next. Then the chip keeps reading a different place.'] });
-    specs.push({ title: ['Zet de chip aan: pootje 22 en pootje 24 naar min, pootje 30 naar plus.', 'Switch the chip on: pin 22 and pin 24 to minus, pin 30 to plus.'], add: [...k.ties(['U1.22', 'U1.24'], '-'), k.tie('U1.30', '+')],
+    specs.push({ title: ['Zet de chip aan: pootje 22 en pootje 24 naar min, pootje 30 naar plus.', 'Switch the chip on: pin 22 and pin 24 to minus, pin 30 to plus.'], add: [k.tie('U1.22', '-'), ...(later.oe = [k.tie('U1.24', '-')]), ...(later.ce2 = [k.tie('U1.30', '+')])],
       why: ['Pootje 22 en pootje 30 zeggen samen: deze chip doet mee. Pootje 24 laag zegt: zet wat je onthoudt op je datapootjes.', 'Pin 22 and pin 30 together say: this chip takes part. Pin 24 low says: put what you remember on your data pins.'],
       without: ['Dan slaapt de chip, en zie je niets uit het geheugen.', 'Then the chip sleeps, and you see nothing from the memory.'] });
     const pins = ['U1.12', 'U1.11', 'U1.10', 'U1.9'];
@@ -202,7 +215,7 @@ export function computer(): Built {
       add: [name(Wb, ['Knop Terug', 'Back button']), R(P.hole('Wnode'), P.railBy(wnode, '+'), 10000), W(P.hole(onBoard(2, 'e39')), P.railBy(onBoard(2, 'e39'), '-')), k.wire('Wnode', 'U3.1')],
       why: ['Pootje 1 van de 74HC161 wist de teller zolang het laag is. Zo begint je programma altijd op plek 0.', 'Pin 1 of the 74HC161 clears the counter while it is low. That way your program always starts at place 0.'],
       without: ['Na het aanzetten staat de teller op een willekeurige plek.', 'After switching on the counter points at a random place.'] });
-    specs.push({ title: ['Vijf ingangen van de 74HC14 gebruik je nog niet. Zet ze op min.', 'You do not use five inputs of the 74HC14 yet. Put them on minus.'], add: k.ties(['U5.3', 'U5.5', 'U5.9', 'U5.11', 'U5.13'], '-'),
+    specs.push({ title: ['Vijf ingangen van de 74HC14 gebruik je nog niet. Zet ze op min.', 'You do not use five inputs of the 74HC14 yet. Put them on minus.'], add: (later.u5free = k.ties(['U5.3', 'U5.5', 'U5.9', 'U5.11', 'U5.13'], '-')),
       why: ['Een ingang die nergens aan zit, reageert op je hand in de buurt. Op min houdt hij zich rustig.', 'An input that is not connected reacts to your hand nearby. On minus it stays calm.'],
       without: ['Dan kan het blokje warm worden of rare dingen doen.', 'Then the block can get warm or behave strangely.'] });
     const counted = ['U3.14', 'U3.13', 'U3.12', 'U3.11'].map((q, i) => k.lamp(q, 'A' + (i + 1), String(1 << i), 'yellow'));
@@ -431,7 +444,7 @@ export function computer(): Built {
       why: ['Nu praten er drie blokjes op de bus: de chip, jouw poortje en dit poortje. Er mag er steeds maar één tegelijk aan staan.', 'Now three blocks talk on the bus: the chip, your gate and this gate. Only one of them may be on at a time.'],
       without: ['Dan komt het werkgetal nooit bij de chip.', 'Then the working number never reaches the chip.'] });
     specs.push({ title: ['Bewaar: uitgang 11 van de vertaler naar pootje 19 van het nieuwe poortje. De 74HC08 op bord 3 maakt van Schrijf en Bewaar samen het schrijfdraadje voor pootje 29 van de chip.', 'Store: output 11 of the translator to pin 19 of the new gate. The 74HC08 on board 3 combines Write and Store into the write lead for pin 29 of the chip.'],
-      add: [k.wire('U13.11', 'U22.19', 'orange'), k.wire('Snode', 'U15.12', 'purple'), k.wire('U13.11', 'U15.13', 'orange'), k.wire('U15.11', 'U1.29', 'purple')],
+      add: [k.wire('U13.11', 'U22.19', 'orange'), k.wire('Snode', 'U15.12', 'purple'), k.wire('U13.11', 'U15.13', 'orange'), ...(later.we6 = [k.wire('U15.11', 'U1.29', 'purple')])],
       why: ['Opdracht 4 is Bewaar. Bij Doen gaat het poortje open en wordt pootje 29 laag: de chip onthoudt het werkgetal op de plek uit de opdracht. Met de knop Schrijf kun je nog steeds zelf schrijven.', 'Instruction 4 is Store. At Do the gate opens and pin 29 goes low: the chip remembers the working number at the place from the instruction. With the Write button you can still write yourself.'],
       without: ['Dan kan de computer niets bewaren, of kun jij geen programma meer intypen.', 'Then the computer cannot store anything, or you can no longer type in a program.'] });
     specs.push({ title: ['Spring: de kleine helft van de opdracht op bord 3 naar pootjes 3 tot en met 6 van de teller op bord 2.', 'Jump: the small half of the instruction on board 3 to pins 3 to 6 of the counter on board 2.'], add: ['U7.14', 'U7.13', 'U7.12', 'U7.11'].map((q, i) => k.wire(q, ['U3.3', 'U3.4', 'U3.5', 'U3.6'][i], 'green')),
@@ -492,6 +505,29 @@ export function computer(): Built {
       why: ['Je computer is af: zes borden vol blokjes die samen een programma uitvoeren.', 'Your computer is finished: six boards full of blocks that together run a program.'],
       without: ['Zonder voeding gebeurt er niets.', 'Without power nothing happens.'] });
     finish(jouwProgramma(), specs, 6, cpuLogic(7));
+  }
+
+  /* ----- Les: Geheugen dat blijft ----- */
+  {
+    const specs: Spec[] = [];
+    /* Van de vrije adrespootjes horen pootje 2 (A16) en 31 (A15) bij de oude chip. De EEPROM heeft ze niet. */
+    const old = [later.sram[0], later.sram[1], later.sram[3], later.free[6], later.free[12], ...later.oe, ...later.we6, later.u5free[0], later.u5free[1]];
+    specs.push(carry(old,
+      ['Je computer van de vorige les. Trek de geheugenchip voorzichtig uit bord 1, met zijn twee stroomdraadjes en het schijfje. Haal ook deze draadjes eruit: van pootje 2, 24 en 31 van de chip, het paarse draadje naar pootje 29, en de draadjes van pootje 3 en 5 van de 74HC14 op bord 2 naar min.', 'Your computer from the previous lesson. Carefully pull the memory chip out of board 1, with its two power leads and the disc. Also take out these leads: from pins 2, 24 and 31 of the chip, the purple lead to pin 29, and the leads from pins 3 and 5 of the 74HC14 on board 2 to minus.'],
+      ['Op de plek van de geheugenchip komt geheugen dat blijft: een EEPROM. Die heeft 28 pootjes in plaats van 32, en hij wil op een andere manier horen dat hij moet schrijven.', 'In the place of the memory chip comes memory that lasts: an EEPROM. It has 28 legs instead of 32, and it wants to be told to write in a different way.'],
+      ['Blijven de oude draadjes zitten, dan komen ze straks op de verkeerde pootjes van de nieuwe chip.', 'If the old leads stay in, they end up on the wrong legs of the new chip.']));
+    const U27 = k.chip('AT28C256', 3, 'U27', 1);
+    specs.push({ title: ['Druk het geheugen dat blijft in: de AT28C256, inkeping naar rij 3. Hij is net zo breed als de oude chip, maar korter: hij staat in rij 3 tot en met 16. Zet een schijfje bij pootje 28.', 'Press in the memory that lasts: the AT28C256, notch towards row 3. It is just as wide as the old chip, but shorter: it sits in rows 3 to 16. Put a disc next to pin 28.'], add: [U27, CAP(P.hole('U27.28'), P.railBy('U27.28', '-'), 0.1)],
+      why: ['De makers hebben de pootjes zo gekozen dat ze passen: op rij 3 tot en met 16 doet elk pootje hetzelfde als bij de oude chip. Je draadjes voor de plek, de bus en pootje 20 (bij de oude chip 22) zitten dus meteen goed. Ook de stroom: pootje 28 komt op het draadje naar plus van de oude pootje 30, pootje 14 op het draadje naar min.', 'The makers chose the legs so they fit: in rows 3 to 16 every leg does the same as on the old chip. Your leads for the place, the bus and pin 20 (pin 22 on the old chip) are right straight away. The power too: pin 28 lands on the lead to plus of the old pin 30, pin 14 on the lead to minus.'],
+      without: ['Zonder stroom onthoudt hij wel alles, maar kan hij niets laten zien.', 'Without power it still remembers everything, but it cannot show anything.'] });
+    specs.push({ title: ['Het schrijfdraadje van de 74HC08 op bord 3 (pootje 11) naar pootje 3 van de 74HC14 op bord 2. Pootje 4 naar pootje 5, en ook naar pootje 22 van de nieuwe chip. Pootje 6 naar pootje 27.', 'The write lead from the 74HC08 on board 3 (pin 11) to pin 3 of the 74HC14 on board 2. Pin 4 to pin 5, and also to pin 22 of the new chip. Pin 6 to pin 27.'],
+      add: [k.wire('U15.11', 'U5.3', 'purple'), k.wire('U5.4', 'U5.5', 'purple'), k.wire('U5.4', 'U27.22', 'purple'), k.wire('U5.6', 'U27.27', 'purple')],
+      why: ['Pootje 22 laag zegt: laat zien wat je weet. Pootje 27 laag zegt: schrijf. Een EEPROM schrijft alleen als pootje 22 hoog is. De eerste omdraaier maakt pootje 22 hoog zodra je schrijft, de tweede draait het terug voor pootje 27. Zo staat 22 al hoog vlak voordat 27 laag wordt.', 'Pin 22 low says: show what you know. Pin 27 low says: write. An EEPROM only writes when pin 22 is high. The first inverter makes pin 22 high as soon as you write, the second turns it back for pin 27. That way 22 is already high just before 27 goes low.'],
+      without: ['Zonder deze draadjes leest de chip wel, maar schrijft hij nooit. Je programma komt er dan niet in.', 'Without these leads the chip reads, but never writes. Your program never gets in.'] });
+    specs.push({ title: ['Sluit de voeding aan, typ je programma in en haal daarna de stroom eraf. Sluit hem weer aan en druk op Terug.', 'Connect the power, type in your program and then take the power off. Connect it again and press Back.'], add: [PWR('L')],
+      why: ['Je programma staat er nog. Zo bewaart ook je laptop zijn programma’s en foto’s: in geheugen dat blijft.', 'Your program is still there. That is also how your laptop keeps its programs and photos: in memory that lasts.'],
+      without: ['Zonder voeding gebeurt er niets.', 'Without power nothing happens.'] });
+    finish(geheugenDatBlijft(), specs, 6, lasting());
   }
 
   const nl = lessons.map((l) => lessonOf(l.meta, l.specs, l.boards, 0, names, { chapter: COMPUTER_CHAPTER, logic: l.logic }));
@@ -871,6 +907,56 @@ function jouwProgramma(): Meta {
       { W: true }, {}, ...program(TIMES), st(15, 0),
       { ...auto, W: true }, auto, ...ticks(105),
       { H: true }, ...press({ H: true }, 'T'), { H: true, W: true }, { H: true }, ...press({ H: true }, 'T'), ...press({ H: true }, 'T'),
+    ],
+    numbers: base.numbers,
+  };
+}
+
+/** Laad 8, Plus 9, Toon, Stop, met 30 en 12: na de stroom eraf staat het programma er nog, en komt er 42 uit. */
+const LASTING: [number, number][] = [[0, 24], [1, 41], [2, 80], [3, 0], [8, 30], [9, 12]];
+
+function geheugenDatBlijft(): Meta {
+  const base = jouwProgramma();
+  const program = (list: [number, number][]): State[] => list.flatMap(([p, v]) => press(at(p, v), 'S'));
+  const step = (n: number): State[] => Array.from({ length: n }, () => press({ H: true }, 'T')).flat();
+  return {
+    ...base,
+    slug: 'geheugen-dat-blijft', id: 41, level: 8,
+    title: ['Geheugen dat blijft', 'Memory that lasts'], tech: ['EEPROM: geheugen zonder stroom', 'EEPROM: memory without power'],
+    goal: ['Geef je computer geheugen dat blijft: je programma staat er nog als je de stroom eraf haalt.', 'Give your computer memory that lasts: your program is still there when you take the power off.'],
+    intro: {
+      what: ['Een AT28C256 (EEPROM) op de plek van de geheugenchip, en vier paarse draadjes naar de 74HC14. Verder blijft je computer zoals hij was.', 'An AT28C256 (EEPROM) in the place of the memory chip, and four purple leads to the 74HC14. Apart from that your computer stays as it was.'],
+      happens: ['Je typt een programma in en haalt de stroom eraf. Alle lampjes gaan uit en de registers vergeten alles. Maar als de stroom terug is en je op Terug drukt, loopt je programma gewoon weer: na acht tikken staat 42 op de uitgang.', 'You type in a program and take the power off. All the lights go out and the registers forget everything. But when the power is back and you press Back, your program simply runs again: after eight ticks 42 is on the output.'],
+      plan: [['Trek de oude geheugenchip eruit.', 'Pull out the old memory chip.'], ['Druk de EEPROM in, twee rijen lager.', 'Press in the EEPROM, two rows lower.'], ['Laat de 74HC14 het schrijven regelen.', 'Let the 74HC14 handle the writing.'], ['Typ een programma in, haal de stroom eraf en kijk wat er blijft.', 'Type in a program, take the power off and see what stays.']],
+      learn: ['Je ziet het verschil tussen werkgeheugen (RAM), dat alles vergeet zonder stroom, en geheugen dat blijft. Zo werken ook de SSD in je laptop en het geheugen van je telefoon.', 'You see the difference between working memory (RAM), which forgets everything without power, and memory that lasts. The SSD in your laptop and the memory of your phone work like this too.'],
+    },
+    tryText: ['Typ het programma in: 24, 41, 80 en 0 op plek 0 tot en met 3, en 30 en 12 op plek 8 en 9. Druk op Stroom eruit en laat weer los. Zet Teller op 1, druk op Terug en tik acht keer.', 'Type in the program: 24, 41, 80 and 0 at places 0 to 3, and 30 and 12 at places 8 and 9. Press Power off and let go again. Set Counter to 1, press Back and tick eight times.'],
+    predict: {
+      q: ['Je programma staat erin en de computer heeft net 42 laten zien. Je haalt de stroom eraf en zet hem weer aan. Wat staat er dan op de uitgang?', 'Your program is in and the computer has just shown 42. You take the power off and switch it on again. What is on the output then?'],
+      opts: [['0, tot je het programma weer laat lopen', '0, until you run the program again'], ['Nog steeds 42', 'Still 42'], ['Een willekeurig getal', 'A random number']], a: 0,
+      why: ['De uitgang is een register: dat vergeet alles zonder stroom. Alleen het geheugen onthoudt het programma. Laat je het opnieuw lopen, dan komt er weer 42 uit.', 'The output is a register: it forgets everything without power. Only the memory keeps the program. If you run it again, 42 comes out again.'],
+      set: [{ W: true }, {}, ...program(LASTING), { H: true, W: true }, { H: true }, ...step(8), { OFF: true }, {}],
+    },
+    inputs: [{ id: 'OFF', label: ['Stroom eruit', 'Power off'], kind: 'press' }, ...base.inputs],
+    help: [
+      [['Komt je programma er niet in?', 'Does your program not go in?'], ['Kijk of pootje 22 van de nieuwe chip hoog wordt als je op Schrijf drukt. Volg de paarse draadjes van pootje 11 van de 74HC08 naar pootje 3 van de 74HC14, en van pootje 4 en 6 naar de chip.', 'Check that pin 22 of the new chip goes high when you press Write. Follow the purple leads from pin 11 of the 74HC08 to pin 3 of the 74HC14, and from pins 4 and 6 to the chip.']],
+      [['Zie je steeds 255?', 'Do you keep seeing 255?'], ['Een nieuwe EEPROM is vaak helemaal gevuld met enen. Schrijf eerst op elke plek die je gebruikt je eigen getal.', 'A new EEPROM is often filled with ones. First write your own number to every place you use.']],
+      [['Is een getal na een tijdje toch anders?', 'Is a number different after a while?'], ['Na elk getal is de chip ongeveer een honderdste seconde bezig met schrijven. Druk Schrijf niet heel snel achter elkaar, en laat de tikker niet sneller tikken dan in de les De tikker.', 'After each number the chip spends about a hundredth of a second writing. Do not press Write very quickly in a row, and do not let the ticker tick faster than in the lesson The ticker.']],
+      base.help[0],
+    ],
+    snap: ['Werkgeheugen (RAM) houdt elke bit vast met stroom, dus zonder stroom is alles weg. Een EEPROM sluit elke bit op als een klein beetje lading achter een isolerend laagje. Dat blijft zitten, ook zonder stroom. Daarom staat je programma er nog als je de stroom terugzet. De registers vergeten wel alles: daarom begin je met Terug.', 'Working memory (RAM) holds every bit with power, so without power everything is gone. An EEPROM locks every bit in as a tiny bit of charge behind an insulating layer. That stays put, even without power. That is why your program is still there when you switch the power back on. The registers do forget everything: that is why you start with Back.'],
+    names: ['eeprom', 'register', 'programma'],
+    deeper: [
+      { level: 1, h: ['Waarom niet alles als EEPROM?', 'Why not make everything EEPROM?'], p: ['Schrijven in een EEPROM duurt ongeveer een honderdste seconde, en elke plek kan maar zo’n honderdduizend keer beschreven worden. Werkgeheugen schrijft miljoenen keren sneller en slijt niet. Daarom heeft een computer allebei: werkgeheugen om mee te rekenen, en geheugen dat blijft om te bewaren.', 'Writing to an EEPROM takes about a hundredth of a second, and each place can only be written about a hundred thousand times. Working memory writes millions of times faster and does not wear out. That is why a computer has both: working memory to calculate with, and memory that lasts to keep things.'] },
+      { level: 1, h: ['Je laptop doet hetzelfde', 'Your laptop does the same'], p: ['Als je laptop aangaat, staat alles nog in de SSD: geheugen dat blijft, een snel familielid van de EEPROM (flash). Bij het opstarten haalt hij het besturingssysteem van de SSD naar het werkgeheugen. Pas dan kan hij snel werken.', 'When your laptop switches on, everything is still in the SSD: memory that lasts, a fast relative of the EEPROM (flash). When starting up, it copies the operating system from the SSD into working memory. Only then can it work quickly.'] },
+      { level: 2, h: ['Zwevende poort', 'Floating gate'], p: ['In elke cel zit een transistor met een extra poort die nergens aan vastzit, helemaal ingepakt in isolatie. Met een hoge spanning duw je er elektronen doorheen (tunnelen). Daarna kunnen ze er jarenlang niet meer uit. De chip maakt die hoge spanning zelf, uit je 5 volt.', 'Every cell holds a transistor with an extra gate that is connected to nothing, fully wrapped in insulation. With a high voltage you push electrons through it (tunnelling). After that they cannot get out for years. The chip makes that high voltage itself, from your 5 volts.'] },
+      { level: 2, h: ['Data polling', 'Data polling'], p: ['Tijdens het schrijven geeft de chip bij lezen bit 7 omgekeerd terug. Zo kan een processor wachten tot het schrijven klaar is. Jouw computer tikt zo langzaam dat het altijd al klaar is.', 'While writing, the chip returns bit 7 inverted when read. That way a processor can wait until the writing is done. Your computer ticks so slowly that it is always done already.'] },
+    ],
+    challenge: ['Zet het programma voor 6 × 7 uit de vorige les in de EEPROM. Haal de stroom eraf, wacht een dag, en laat het lopen. Kun je een programma bedenken dat zelf iets in het geheugen bewaart, zodat het de volgende keer verder telt?', 'Put the program for 6 × 7 from the previous lesson into the EEPROM. Take the power off, wait a day, and run it. Can you think of a program that stores something in the memory itself, so it counts on the next time?'],
+    coach: ['Vraag waar je laptop zijn foto’s bewaart als hij uit staat, en waar hij mee werkt als hij aan staat. Laat de stroom eraf halen en vraag van tevoren wat er straks nog brandt.', 'Ask where your laptop keeps its photos when it is off, and what it works with when it is on. Have the power taken off and ask beforehand what will still be lit afterwards.'],
+    sequence: [
+      { W: true }, {}, ...program(LASTING), { H: true, W: true }, { H: true }, ...step(8),
+      { OFF: true }, {}, { H: true }, { H: true, W: true }, { H: true }, ...step(8), { H: true, OFF: true }, { H: true },
     ],
     numbers: base.numbers,
   };

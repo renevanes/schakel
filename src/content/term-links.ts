@@ -26,6 +26,7 @@ export const TERM_WORDS: Record<string, { nl: string[]; en: string[] }> = {
   spanning: { nl: ['spanning', 'volt'], en: ['voltage', 'volts'] },
   flipflop: { nl: ['flipflop', 'flip-flop', 'D-flipflop'], en: ['flip-flop', 'D flip-flop'] },
   latch: { nl: ['latch'], en: ['latch'] },
+  eeprom: { nl: ['EEPROM'], en: ['EEPROM'] },
   register: { nl: ['register', 'registers'], en: ['register', 'registers'] },
   alu: { nl: ['ALU'], en: ['ALU'] },
   binair: { nl: ['binair'], en: ['binary'] },

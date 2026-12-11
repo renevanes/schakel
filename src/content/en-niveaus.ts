@@ -147,6 +147,10 @@ export const niveausEn: LevelTexts = {
     bouwer: { learn: 'With a clock your computer runs by itself. With a loop you make times out of plus and a counter.', snap: 'An NE555 gives the ticks, the Auto lead chooses between ticker and button. The program adds 6 seven times, stores the answer so far at place 13 and counts a counter at place 12 down until Jump if over no longer jumps.' },
     maker: { learn: 'An astable 555 as the system clock and multiplication in software with a loop.', snap: 'The program uses memory variables for the product and the loop counter, because there is only one register. The loop runs n + 1 times because JC after SUB jumps as long as there is no borrow (counter ≥ 1 before the subtraction). About 14 clocks per iteration: CPI 2, seven instructions.' },
   },
+  'geheugen-dat-blijft': {
+    bouwer: { learn: 'Working memory forgets everything without power, an EEPROM does not. You put your program in and it stays.', snap: 'The AT28C256 fits two rows lower in the footprint of the old chip. It only writes when pin 22 is high: the 74HC14 inverts the write lead for pin 22 and back again for pin 27. Without power the registers forget everything, the memory does not.' },
+    maker: { learn: 'A parallel EEPROM (AT28C256) as program memory in the JEDEC footprint of the SRAM.', snap: 'Byte write through /WE with /OE high (otherwise write inhibit). /OE = NOT /WE through one inverter, /WE delayed through a second, so /OE rises before /WE falls. Write cycle tWC max 10 ms; while writing, reads return bit 7 inverted (data polling). With a clock around 1 Hz it is done well in time.' },
+  },
 
 
 

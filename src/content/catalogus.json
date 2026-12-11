@@ -617,6 +617,20 @@
           "nagekeken": "2026-12-10"
         }
       ]
+    },
+    "eeprom": {
+      "naam": "Geheugen dat blijft AT28C256",
+      "merk": "Microchip",
+      "typenummer": "AT28C256-15PU",
+      "aanbod": [
+        {
+          "winkel": "DigiKey",
+          "url": "https://www.digikey.nl/en/products/detail/microchip-technology/AT28C256-15PU/1008506",
+          "prijs": 12.92,
+          "bestelnummer": "AT28C256-15PU-ND",
+          "nagekeken": "2026-12-11"
+        }
+      ]
     }
   }
 }

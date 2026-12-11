@@ -8,7 +8,7 @@
  */
 
 export type Side = 'L' | 'R';
-export type ChipType = '74HC00' | '74HC08' | '74HC32' | '74HC86' | '74HC283' | '74HC74' | '74HC161' | '74HC192' | '74HC193' | '74HC4511' | 'NE555' | '74HC14' | '74HC4017' | '74HC157' | '74HC138' | '74HC245' | 'AS6C1008';
+export type ChipType = '74HC00' | '74HC08' | '74HC32' | '74HC86' | '74HC283' | '74HC74' | '74HC161' | '74HC192' | '74HC193' | '74HC4511' | 'NE555' | '74HC14' | '74HC4017' | '74HC157' | '74HC138' | '74HC245' | 'AS6C1008' | 'AT28C256';
 export type LedColor = 'red' | 'green' | 'yellow';
 
 /**
@@ -107,8 +107,10 @@ interface BusDef { pins: 20; vcc: 20; gnd: 10; bus: { dir: number; oe: number; a
  * we laag schrijft dan het getal op io in de plek van a; oe laag (en we hoog) zet het getal uit die plek op io.
  * Anders staan de io-pootjes los. De chip is breed (600 mil): hij staat met zijn pootjes in kolom c en g.
  * Pootje 1 hoort nergens bij (NC).
+ * Ook de EEPROM (AT28C256, 32K x 8, 28 pootjes) werkt zo, zonder ce2. Hij schrijft alleen als oe hoog is, en met keeps
+ * onthoudt hij zijn getallen ook als de stroom eraf gaat.
  */
-interface SramDef { pins: 32; vcc: 32; gnd: 16; wide: true; sram: { a: number[]; io: number[]; ce: number; ce2: number; oe: number; we: number } }
+interface SramDef { pins: 28 | 32; vcc: number; gnd: number; wide: true; sram: { a: number[]; io: number[]; ce: number; ce2?: number; oe: number; we: number; keeps?: true } }
 type ChipDef = QuadDef | AdderDef | FlopDef | TimerDef | BinCounterDef | UpDownDef | DecoderDef | CounterDef | MuxDef | Dec3Def | BusDef | SramDef;
 
 /** Welke segmenten branden per cijfer. De 74HC4511 laat 6 en 9 zonder staartje zien, en 10 tot en met 15 als leeg. */
@@ -138,7 +140,13 @@ export const CHIPS: Record<ChipType, ChipDef> = {
   '74HC138': { pins: 16, vcc: 16, gnd: 8, dec3: { a: [1, 2, 3], e: [4, 5, 6], y: [15, 14, 13, 12, 11, 10, 9, 7] } },
   '74HC245': { pins: 20, vcc: 20, gnd: 10, bus: { dir: 1, oe: 19, a: [2, 3, 4, 5, 6, 7, 8, 9], b: [18, 17, 16, 15, 14, 13, 12, 11] } },
   AS6C1008: { pins: 32, vcc: 32, gnd: 16, wide: true, sram: { a: [12, 11, 10, 9, 8, 7, 6, 5, 27, 26, 23, 25, 4, 28, 3, 31, 2], io: [13, 14, 15, 17, 18, 19, 20, 21], ce: 22, ce2: 30, oe: 24, we: 29 } },
+  AT28C256: { pins: 28, vcc: 28, gnd: 14, wide: true, sram: { a: [10, 9, 8, 7, 6, 5, 4, 3, 25, 24, 21, 23, 2, 26, 1], io: [11, 12, 13, 15, 16, 17, 18, 19], ce: 20, oe: 22, we: 27, keeps: true } },
 };
+
+/** Ingang die de stroom eraf haalt: alles gaat uit, en alleen een geheugen dat blijft (EEPROM) onthoudt zijn getallen. */
+export const POWER_OFF = 'OFF';
+/** Kiest de chip mee? ce laag, en ce2 hoog als de chip dat pootje heeft. */
+const selected = (pinOf: (p: number) => number, m: SramDef['sram']): boolean => !pinOf(m.ce) && (m.ce2 === undefined || !!pinOf(m.ce2));
 
 /** Een brede chip (600 mil) staat met zijn pootjes in kolom c en g in plaats van e en f. */
 export const isWide = (type: ChipType): boolean => 'wide' in CHIPS[type];
@@ -289,6 +297,13 @@ export function settle(c: Circuit, state: State = {}, mem: Mem = {}): Settled {
   const N = buildNets(c, state), parts = allParts(c);
   const supply = parts.find((p): p is Power => p.t === 'power');
   if (!supply) throw new Error('Geen voeding');
+  if (state[POWER_OFF]) {
+    /* Zonder stroom gaat alles uit. Alleen een geheugen dat blijft houdt zijn getallen vast. */
+    const keep = new Set(parts.filter((p): p is Chip => p.t === 'chip' && 'sram' in CHIPS[p.type] && !!(CHIPS[p.type] as SramDef).sram.keeps).map((p) => p.id + '.m'));
+    const leds: Leds = {};
+    for (const l of lamps(parts)) leds[l.id] = 0;
+    return { leds, mem: Object.fromEntries(Object.entries(mem).filter(([k]) => [...keep].some((x) => k.startsWith(x)))) };
+  }
   const hiNet = N.net(supply.side + '+'), loNet = N.net(supply.side + '-');
   type Driver = { chip: Chip; pin: number };
   const pinNets = new Map<string, string>();
@@ -333,7 +348,7 @@ export function settle(c: Circuit, state: State = {}, mem: Mem = {}): Settled {
   const active = (d: Driver): boolean => {
     const def = CHIPS[d.chip.type];
     if ('bus' in def) { const b = def.bus; if (pin(d.chip, b.oe)) return false; return pin(d.chip, b.dir) ? b.b.includes(d.pin) : b.a.includes(d.pin); }
-    if ('sram' in def) { const m = def.sram; return !pin(d.chip, m.ce) && !!pin(d.chip, m.ce2) && !pin(d.chip, m.oe) && !!pin(d.chip, m.we); }
+    if ('sram' in def) { const m = def.sram; return selected((p) => pin(d.chip, p), m) && !pin(d.chip, m.oe) && !!pin(d.chip, m.we); }
     return true;
   };
   const driving = (n: string): Driver | undefined => {
@@ -398,7 +413,7 @@ export function settle(c: Circuit, state: State = {}, mem: Mem = {}): Settled {
     if ('mux' in def) { const m = def.mux, i = m.y.indexOf(d.pin); return [m.s, m.e, m.a[i], m.b[i]]; }
     if ('dec3' in def) return [...def.dec3.a, ...def.dec3.e];
     if ('bus' in def) { const b = def.bus, i = b.b.indexOf(d.pin); return [b.dir, b.oe, i >= 0 ? b.a[i] : b.b[b.a.indexOf(d.pin)]]; }
-    if ('sram' in def) { const m = def.sram; return [...m.a, m.ce, m.ce2, m.oe, m.we]; }
+    if ('sram' in def) { const m = def.sram; return [...m.a, m.ce, ...(m.ce2 === undefined ? [] : [m.ce2]), m.oe, m.we]; }
     return [def.timer.reset];
   };
   /* Alleen de uitgangen die een lampje beïnvloeden doen mee. Ongebruikte poorten mogen zweven. */
@@ -475,7 +490,9 @@ export function settle(c: Circuit, state: State = {}, mem: Mem = {}): Settled {
        */
       for (const chip of srams) {
         const m = (CHIPS[chip.type] as SramDef).sram;
-        if (pin(chip, m.ce) || !pin(chip, m.ce2) || pin(chip, m.we)) continue;
+        if (!selected((p) => pin(chip, p), m) || pin(chip, m.we)) continue;
+        /* Een EEPROM schrijft alleen als oe hoog is. Met oe laag zet hij juist zijn eigen getal op de bus. */
+        if (m.keeps && !pin(chip, m.oe)) continue;
         const k = chip.id + '.m' + address(chip, m), v = bits(m.io, (p) => pin(chip, p));
         if (val[k] !== v) { val[k] = v; changed = true; }
       }

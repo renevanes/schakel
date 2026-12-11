@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
-import { CHIP, LED, PWR, TG, W, numState, settle, type Circuit, type Mem, type Part, type State } from '../src/core';
+import { CHIP, LED, POWER_OFF, PWR, TG, W, allParts, checkCircuit, numState, onBoard, parseHole, pinHole, settle, type Chip, type Circuit, type Mem, type Part, type State } from '../src/core';
+import { computer } from '../src/content/computer';
 
 /**
  * Een geheugenchip (AS6C1008) met een poortje (74HC245) ervoor. P1-P4 kiezen de plek, D1-D8 het getal.
@@ -40,6 +41,30 @@ describe('geheugenchip', () => {
   });
   it('geeft een fout als het poortje en de chip tegelijk op de draadjes zetten', () => {
     expect(() => settle(memoryBoard(true), at(3, 5, true))).toThrow(/Twee uitgangen tegelijk/);
+  });
+  it('vergeet alles als de stroom eraf gaat', () => {
+    const c = memoryBoard();
+    let mem: Mem = settle(c, at(3, 5, false)).mem;
+    mem = settle(c, at(3, 5, true), mem).mem;
+    const off = settle(c, { ...at(3, 5, true), [POWER_OFF]: true }, mem);
+    expect(shown(off.leds)).toBe(0);
+    expect(shown(settle(c, at(3, 5, true), off.mem).leds)).toBe(0);
+  });
+});
+
+describe('geheugen dat blijft', () => {
+  const L = computer().nl.find((l) => l.slug === 'geheugen-dat-blijft')!;
+  it('rekent zonder fouten na, ook na stroom eraf', () => {
+    expect(L.sequence!.some((st) => st[POWER_OFF])).toBe(true);
+    expect(checkCircuit(L)).toEqual([]);
+  });
+  it('schrijft niet als pootje 22 laag blijft', () => {
+    const parts = allParts(L), eeprom = parts.find((p) => p.t === 'chip' && p.type === 'AT28C256') as Chip;
+    const row = parseHole(pinHole(eeprom, 22));
+    const toOe = (h: string) => { const x = parseHole(h); return x.board === row.board && x.row === row.row && 'fghij'.includes(x.col); };
+    const wrong = parts.map((p) => (p.t === 'wire' && p.to && toOe(p.to) && parseHole(p.from).board === 2 ? W(p.to, onBoard(1, 'R-')) : p));
+    expect(wrong.filter((p, i) => p !== parts[i])).toHaveLength(1);
+    expect(checkCircuit({ ...L, steps: [{ add: wrong }] }).some((e) => e.includes('wijkt af'))).toBe(true);
   });
 });
 

@@ -74,6 +74,7 @@ const parts: Record<string, [string, string, string, string?]> = {
   c138: ['Block 74HC138', 'A translator: turns a number of three lights into one line per number. For the computer of Schakel.', '16 legs, DIP'],
   c245: ['Block 74HC245', 'A little gate for eight wires that can open or close. Closed, it leaves the wires free for another chip.', '20 legs, DIP'],
   sram: ['Memory chip AS6C1008', 'The memory chip of the computer of Schakel. It remembers over a hundred thousand numbers; the computer uses 16.', '32 legs, wide (600 mil)', 'Wider than the other blocks: its legs go in columns c and g.'],
+  eeprom: ['Lasting memory AT28C256', 'Memory that lasts (EEPROM): keeps your program even when the power goes off. It fits in the place of the memory chip.', '28 legs, wide (600 mil)', 'Just as wide as the memory chip: it sits in columns c and g, two rows lower.'],
   dupont: ['Long wires (20 cm)', 'Flexible wires with a pin at each end. They connect boards that lie side by side.', '20 cm, 10 pieces', 'One pack contains 10 wires.'],
 };
 
@@ -117,6 +118,7 @@ const glossary: Record<string, [string, string | null, string | null, string, st
   binair: ['Binary', null, null, 'Counting with only 0 and 1. Each light is worth twice as much as the light next to it.', 'The base-two number system. The places are worth 1, 2, 4, 8, 16 instead of 1, 10, 100.'],
   carry: ['Carry', 'carrying', null, 'If a sum does not fit in one light, you pass one on to the left. Just like with 7 + 5.', 'The carry bit. For 1 + 1 the sum is 0 and the carry is 1: together binary 10, which is two.'],
   halfadder: ['Half adder', null, null, 'A circuit that adds two bits.', 'Consists of one XOR (the sum) and one AND (the carry). A full adder can also take in a carry from the right.'],
+  eeprom: ['EEPROM', 'memory that lasts', null, 'A memory chip that keeps its numbers, even without power.', 'In an EEPROM every bit is a tiny bit of charge locked behind an insulating layer. Writing takes longer than with RAM, about a hundredth of a second per number. Flash memory in an SSD or USB stick is a fast relative of it.'],
   register: ['Register', 'row of boxes', null, 'A row of memory boxes that store one number together.', 'All flip-flops in a register share the same clock, so they look at the same moment. A 4-bit register stores 0 to 15. A processor has a handful of them.'],
   alu: ['ALU', 'calculating block', null, 'The part of a computer that calculates: adding, subtracting and comparing.', 'Arithmetic Logic Unit. A control signal chooses the operation. It subtracts with the same adder: flip all bits of B and add 1. That is called two\'s complement.'],
   segment: ['7-segment display', 'digit display', '7-segment display', 'Seven lights in the shape of an 8. By switching on the right bars you make every digit.', 'On a common-cathode display all the minus sides are joined (COM). The bars are called a to g: a at the top, then clockwise to f, and g in the middle.'],
