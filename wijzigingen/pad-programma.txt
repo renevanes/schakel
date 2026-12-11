@@ -1,2 +1,0 @@
-Elk pad heeft nu een uitgebreide omschrijving: wat je leert, wat je daarna kunt, hoe je leert, wat je vooraf moet weten en waar je daarna verder kunt.
-Het pad ESP32 heeft nu een eigen kleur.
