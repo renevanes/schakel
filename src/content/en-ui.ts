@@ -2859,4 +2859,5 @@ export const ui: Record<string, string> = {
   "Lees: werkgeheugen ": "Read: working memory ",
   ", EEPROM ": ", EEPROM ",
   "Zo ziet het eruit als het werkt.": "This is what it looks like when it works.",
+  "Het spoor dat de robotauto rijdt als je programma klopt.": "The track the robot car drives when your program is right.",
 };
