@@ -751,3 +751,5 @@ export const makeArt = (slug: string, n: number): string => (MAKE[slug]?.[n] ? a
 /** Voor de tests: welke lessen en kaarten een tekening hebben. */
 export const lessonArtKeys = (): { slug: string; cards: number; make: number }[] =>
   [...new Set([...Object.keys(CARDS), ...Object.keys(MAKE)])].map((slug) => ({ slug, cards: CARDS[slug]?.length ?? 0, make: MAKE[slug]?.length ?? 0 }));
+/** De tekening van de eerste uitlegkaart, zonder onderschrift: het plaatje van de les in de overzichten. */
+export const coverArt = (slug: string): string => (CARDS[slug]?.[0] ? artThumb(CARDS[slug][0][1]) : '');

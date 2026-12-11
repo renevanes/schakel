@@ -13,6 +13,7 @@ import { dailyGoal } from './practice';
 /** De schermen rond de lessen: start, leerpad, voortgang, bestellen, meer en over. */
 import { thumb } from './art';
 import { badgeLegend, lessonThumb, metaBadges } from './visuals';
+import { buildThumb, codeThumb, kijkThumb } from './item-art';
 import { icon as btnIcon } from './icons';
 import { REKEN_CHAPTER_ID } from './content/reken-lessen';
 import { cpu8Sim } from './cpu8';
@@ -30,7 +31,7 @@ import { applyExtra, priceChanges, readShareCode, seenKey, shareCode, shippingCo
 import { setLevel, lessonGuide, $, C, LOG, VERSION, doneCount, euro, exportCode, icon, importCode, uiIcon, install, nextLesson, save, store, view, type Store } from './shared';
 import { lang, setLang, t } from './i18n';
 import { LEVELS, levelName, levelOf } from './levels';
-import { KIJK, PATHS, type PathDef, STATUS_ORDER, currentPath, lessonStatus, pathItems, pathOf, pathProgress, statusName, type LessonStatus, type PathItem, type PathProgress } from './paths';
+import { KIJK, PATHS, type PathDef, STATUS_ORDER, codeSet, currentPath, lessonStatus, pathItems, pathOf, pathProgress, statusName, type LessonStatus, type PathItem, type PathProgress } from './paths';
 import { highlightMotion, motionMark, motionSnapshot } from './learning-motion';
 import { accountsOn } from './schakel-account';
 
@@ -247,6 +248,13 @@ function pathParts(parts: [string, number][], needs: string): string {
 /** Bij Rekenen met lampjes: de Rekenspeelplaats. */
 const speelTeaser = (): string => '<div class="card stack"><h3>' + t('Rekenspeelplaats') + '</h3><p>' + t('Zet twee getallen met lampjes en kies plus, min, keer of delen. Je ziet meteen het antwoord en hoe het tot stand komt.') + '</p><div class="row"><a class="btn" href="#reken-speelplaats">' + btnIcon('play') + t('Open de rekenspeelplaats') + '</a></div></div>';
 
+/** Het plaatje van een les in een padoverzicht: bouwles, kijkles of programmeerles. */
+function itemThumb(p: PathDef, item: PathItem): string {
+  if (item.lesson) return buildThumb(item.lesson);
+  if (p.code) { const L = codeSet(p.key).lessons.find((x) => x.slug === item.slug); if (L) return codeThumb(L, icon(item.chapter.icon)); }
+  return kijkThumb(item.slug, icon(item.chapter.icon));
+}
+
 export function renderPath(key: string, selected?: number): void {
   /* Rekenen met lampjes was eerst een eigen pad; het is nu een extra route in Computer bouwen. */
   if (key === 'rekenen') { location.replace('#hoofdstuk-' + REKEN_CHAPTER_ID); return; }
@@ -260,7 +268,7 @@ export function renderPath(key: string, selected?: number): void {
       p.planned.map((x, i) => '<li class="later"><span class="n">' + (i + 1) + '</span><span><b>' + x + '</b><small>' + t('Komt eraan') + '</small></span></li>').join('') + '</ol></section>' +
       (PAD_PROGRAMMA[p.key] ? programmeCard(p) : '<section class="card stack"><h2>' + t('Wat heb je nodig?') + '</h2><p>' + p.needs + '</p></section>') +
       (after.length ? '<section class="card stack"><h2>' + t('Alvast beginnen') + '</h2><p>' + t('Deze lessen uit Computer bouwen helpen bij dit pad. Je kunt ze nu al doen.') + '</p><ol class="path">' +
-        after.map((l) => '<li><a href="#les-' + l.id + '" class="' + (store.done[l.slug] ? 'done' : '') + '">' + lessonThumb(l) + '<span class="n">' + (store.done[l.slug] ? '✓' : '→') + '</span><span><b>' + l.title + '</b><small>' + l.goal + '</small>' + statusChip(l.slug) + '</span></a></li>').join('') + '</ol></section>' : '');
+        after.map((l) => '<li><a href="#les-' + l.id + '" class="' + (store.done[l.slug] ? 'done' : '') + '">' + buildThumb(l) + '<span class="n">' + (store.done[l.slug] ? '✓' : '→') + '</span><span><b>' + l.title + '</b><small>' + l.goal + '</small>' + statusChip(l.slug) + '</span></a></li>').join('') + '</ol></section>' : '');
     return;
   }
   /* Wie nog niet begonnen is, leest eerst het programma van het pad. Wie al bezig is, ziet eerst de hoofdstukken. */
@@ -271,14 +279,14 @@ export function renderPath(key: string, selected?: number): void {
   const tabs: Tab[] = p.code ? [...new Map(items.map((i) => [i.chapter.key, i.chapter])).values()].map((ch) => {
     const ls = items.filter((i) => i.chapter.key === ch.key);
     return { id: ch.key, icon: ch.icon, title: ch.title, sub: ch.sub, done: ls.filter((l) => store.done[l.slug]).length, total: ls.length,
-      rows: ls.map((l) => '<li><a href="' + l.href + '" class="' + (store.done[l.slug] ? 'done' : '') + (l === next ? ' is-next' : '') + '"><span class="n">' + (store.done[l.slug] ? '✓' : items.indexOf(l) + 1) + '</span><span><b>' + l.title + '</b><small>' + l.goal + '</small>' + statusChip(l.slug) + '</span></a></li>').join('') };
+      rows: ls.map((l) => '<li><a href="' + l.href + '" class="' + (store.done[l.slug] ? 'done' : '') + (l === next ? ' is-next' : '') + '">' + itemThumb(p, l) + '<span class="n">' + (store.done[l.slug] ? '✓' : items.indexOf(l) + 1) + '</span><span><b>' + l.title + '</b><small>' + l.goal + '</small>' + statusChip(l.slug) + '</span></a></li>').join('') };
   }) : p.chapters.map((id) => C.chapters.find((c) => c.id === id)!).flatMap((ch): Tab[] => {
     const kijk = KIJK.find((k) => k.id === ch.id);
     if (kijk) {
       /* Kijklessen met hun bouwles ertussen. Een hoofdstuk met delen (zoals Van opdracht tot AI) wordt een tab per deel. */
       const ls = items.filter((l) => l.chapter.key === String(ch.id));
       const tab = (id: string, title: string, sub: string, list: PathItem[]): Tab => ({ id, icon: ch.icon, title, sub, done: list.filter((l) => store.done[l.slug]).length, total: list.length, group: p.extra?.includes(ch.id) ? 'extra' as const : undefined, slugs: list.map((l) => l.slug),
-        rows: list.map((l) => '<li><a href="' + l.href + '" class="' + (store.done[l.slug] ? 'done' : '') + (l.slug === next.slug ? ' is-next' : '') + '">' + (l.lesson ? lessonThumb(l.lesson) : '<span class="lthumb" aria-hidden="true">' + icon(ch.icon) + '</span>') +
+        rows: list.map((l) => '<li><a href="' + l.href + '" class="' + (store.done[l.slug] ? 'done' : '') + (l.slug === next.slug ? ' is-next' : '') + '">' + itemThumb(p, l) +
           '<span class="n">' + (store.done[l.slug] ? '✓' : ls.indexOf(l) + 1) + '</span><span><b>' + l.title + '</b><small>' + l.goal + '</small>' + (l.lesson ? metaBadges(l.lesson) : '') + statusChip(l.slug) + '</span></a></li>').join('') });
       if (!kijk.parts) return [tab(String(ch.id), ch.title, ch.sub.replace(/^Extra route: /i, ''), ls)];
       const groups = kijk.parts.map(() => [] as PathItem[]);
@@ -288,7 +296,7 @@ export function renderPath(key: string, selected?: number): void {
     }
     const ls = chapterLessons(ch.id);
     return [{ id: String(ch.id), icon: ch.icon, title: ch.title, sub: ch.sub.replace(/^Extra route: /i, ''), done: ls.filter((l) => store.done[l.slug]).length, total: ls.length, soon: !ls.length, group: p.extra?.includes(ch.id) ? 'extra' as const : undefined,
-      rows: ls.map((l) => '<li><a href="#les-' + l.id + '" class="' + (store.done[l.slug] ? 'done' : '') + (l.slug === next.slug ? ' is-next' : '') + '">' + lessonThumb(l) + '<span class="n">' + (store.done[l.slug] ? '✓' : C.lessons.indexOf(l) + 1) + '</span><span><b>' + l.title + '</b><small>' + l.goal + '</small>' + metaBadges(l) + statusChip(l.slug) + '</span></a></li>' + milestoneRow(l.slug)).join('') +
+      rows: ls.map((l) => '<li><a href="#les-' + l.id + '" class="' + (store.done[l.slug] ? 'done' : '') + (l.slug === next.slug ? ' is-next' : '') + '">' + buildThumb(l) + '<span class="n">' + (store.done[l.slug] ? '✓' : C.lessons.indexOf(l) + 1) + '</span><span><b>' + l.title + '</b><small>' + l.goal + '</small>' + metaBadges(l) + statusChip(l.slug) + '</span></a></li>' + milestoneRow(l.slug)).join('') +
         (ch.soon ?? []).map((x) => '<li class="later"><span class="n">…</span><span><b>' + x + '</b><small>' + t('Volgt') + '</small></span></li>').join('') }];
   });
   if (p.key === 'computer') tabs.push({ id: 'opdrachten', icon: 'grid', title: t('Bouwopdrachten'), sub: t('Zonder stappenplan, op het proefbord'), done: 0, total: 0, rows: '', group: 'oefen' });
@@ -315,7 +323,7 @@ export function renderPath(key: string, selected?: number): void {
   view.innerHTML = back +
     '<section class="path-top pad-' + p.key + '"><span class="path-card-art">' + pathArt(p.key) + '</span><div class="stack"><h1>' + p.title + '</h1><p class="lead">' + p.sub + '.</p></div></section>' +
     '<div class="card stack path-next pad-' + p.key + '"><div class="path-head">' + ring(pr.share, progressLine(pr), p.key) + '<span><b>' + progressLine(pr) + '</b><small class="st-counts">' + (pr.extra.total ? t('Hoofdroute') + (counts.some(([s, n]) => n && s !== 'nieuw') ? ' · ' : '') : '') + counts.filter(([s, n]) => n && s !== 'nieuw').map(([s, n]) => n + ' ' + statusName(s).toLowerCase()).join(' · ') + (pr.extra.total ? '<br>' + t('Extra routes: ') + pr.extra.done + t(' van ') + pr.extra.total + t(' klaar') : '') + '</small>' + rankLine(p) + '</span></div>' +
-    '<a class="btn primary big next-lesson" href="' + next.href + '">' + btnIcon('play') + '<span><small>' + (store.at?.[next.slug] && !store.done[next.slug] ? t('Ga verder waar je was') : pr.done || pr.started ? t('Ga verder') : t('Begin')) + '</small>' + next.title + '</span>' + (store.at?.[next.slug] && !store.done[next.slug] ? '<span class="next-at">' + store.at[next.slug].n + t(' van ') + store.at[next.slug].of + '</span>' : '') + '</a></div>' +
+    '<a class="btn primary big next-lesson" href="' + next.href + '">' + itemThumb(p, next) + btnIcon('play') + '<span><small>' + (store.at?.[next.slug] && !store.done[next.slug] ? t('Ga verder waar je was') : pr.done || pr.started ? t('Ga verder') : t('Begin')) + '</small>' + next.title + '</span>' + (store.at?.[next.slug] && !store.done[next.slug] ? '<span class="next-at">' + store.at[next.slug].n + t(' van ') + store.at[next.slug].of + '</span>' : '') + '</a></div>' +
     (fresh ? programmeCard(p) : '') +
     '<section class="path-toc" id="hoofdstukken">' + toc() + '<div id="chapter-panel" class="stack">' + panel(tabs.find((x) => x.id === open)!) + '</div></section>' +
     (fresh ? '' : programmeCard(p)) +
