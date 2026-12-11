@@ -8,7 +8,7 @@
  */
 
 export type Side = 'L' | 'R';
-export type ChipType = '74HC00' | '74HC08' | '74HC32' | '74HC86' | '74HC283' | '74HC74' | '74HC161' | '74HC192' | '74HC193' | '74HC4511' | 'NE555' | '74HC14' | '74HC4017' | '74HC157' | '74HC138' | '74HC245' | 'AS6C1008' | 'AT28C256';
+export type ChipType = '74HC00' | '74HC08' | '74HC32' | '74HC86' | '74HC283' | '74HC74' | '74HC161' | '74HC192' | '74HC193' | '74HC4511' | 'NE555' | '74HC14' | '74HC4017' | '74HC157' | '74HC138' | '74HC245' | 'AS6C1008' | 'AT28C256' | '74HC148';
 export type LedColor = 'red' | 'green' | 'yellow';
 
 /**
@@ -111,7 +111,13 @@ interface BusDef { pins: 20; vcc: 20; gnd: 10; bus: { dir: number; oe: number; a
  * onthoudt hij zijn getallen ook als de stroom eraf gaat.
  */
 interface SramDef { pins: 28 | 32; vcc: number; gnd: number; wide: true; sram: { a: number[]; io: number[]; ce: number; ce2?: number; oe: number; we: number; keeps?: true } }
-type ChipDef = QuadDef | AdderDef | FlopDef | TimerDef | BinCounterDef | UpDownDef | DecoderDef | CounterDef | MuxDef | Dec3Def | BusDef | SramDef;
+/**
+ * Toetsenchip (74HC148): acht ingangen, actief laag. De hoogste ingang die laag is wint. a geeft zijn nummer omgekeerd
+ * (actief laag). gs is laag als er een toets is, eo is laag als de chip aan staat maar niemand drukt. Met eo naar ei
+ * van een tweede chip maak je er zestien toetsen van. ei hoog zet de chip uit: dan zijn alle uitgangen hoog.
+ */
+interface EncDef { pins: 16; vcc: 16; gnd: 8; enc: { i: number[]; ei: number; a: number[]; gs: number; eo: number } }
+type ChipDef = EncDef | QuadDef | AdderDef | FlopDef | TimerDef | BinCounterDef | UpDownDef | DecoderDef | CounterDef | MuxDef | Dec3Def | BusDef | SramDef;
 
 /** Welke segmenten branden per cijfer. De 74HC4511 laat 6 en 9 zonder staartje zien, en 10 tot en met 15 als leeg. */
 export const DIGITS: Record<number, string> = { 0: 'abcdef', 1: 'bc', 2: 'abdeg', 3: 'abcdg', 4: 'bcfg', 5: 'acdfg', 6: 'cdefg', 7: 'abc', 8: 'abcdefg', 9: 'abcfg' };
@@ -140,6 +146,7 @@ export const CHIPS: Record<ChipType, ChipDef> = {
   '74HC138': { pins: 16, vcc: 16, gnd: 8, dec3: { a: [1, 2, 3], e: [4, 5, 6], y: [15, 14, 13, 12, 11, 10, 9, 7] } },
   '74HC245': { pins: 20, vcc: 20, gnd: 10, bus: { dir: 1, oe: 19, a: [2, 3, 4, 5, 6, 7, 8, 9], b: [18, 17, 16, 15, 14, 13, 12, 11] } },
   AS6C1008: { pins: 32, vcc: 32, gnd: 16, wide: true, sram: { a: [12, 11, 10, 9, 8, 7, 6, 5, 27, 26, 23, 25, 4, 28, 3, 31, 2], io: [13, 14, 15, 17, 18, 19, 20, 21], ce: 22, ce2: 30, oe: 24, we: 29 } },
+  '74HC148': { pins: 16, vcc: 16, gnd: 8, enc: { i: [10, 11, 12, 13, 1, 2, 3, 4], ei: 5, a: [9, 7, 6], gs: 14, eo: 15 } },
   AT28C256: { pins: 28, vcc: 28, gnd: 14, wide: true, sram: { a: [10, 9, 8, 7, 6, 5, 4, 3, 25, 24, 21, 23, 2, 26, 1], io: [11, 12, 13, 15, 16, 17, 18, 19], ce: 20, oe: 22, we: 27, keeps: true } },
 };
 
@@ -170,6 +177,7 @@ export function outPins(type: ChipType): number[] {
   if ('outputs' in def) return def.outputs;
   if ('mux' in def) return def.mux.y;
   if ('dec3' in def) return def.dec3.y;
+  if ('enc' in def) return [...def.enc.a, def.enc.gs, def.enc.eo];
   if ('bus' in def || 'sram' in def) return busPins(type);
   return [def.timer.out];
 }
@@ -412,6 +420,7 @@ export function settle(c: Circuit, state: State = {}, mem: Mem = {}): Settled {
     if ('outputs' in def) return [13,14,15];
     if ('mux' in def) { const m = def.mux, i = m.y.indexOf(d.pin); return [m.s, m.e, m.a[i], m.b[i]]; }
     if ('dec3' in def) return [...def.dec3.a, ...def.dec3.e];
+    if ('enc' in def) return [...def.enc.i, def.enc.ei];
     if ('bus' in def) { const b = def.bus, i = b.b.indexOf(d.pin); return [b.dir, b.oe, i >= 0 ? b.a[i] : b.b[b.a.indexOf(d.pin)]]; }
     if ('sram' in def) { const m = def.sram; return [...m.a, m.ce, ...(m.ce2 === undefined ? [] : [m.ce2]), m.oe, m.we]; }
     return [def.timer.reset];
@@ -439,6 +448,15 @@ export function settle(c: Circuit, state: State = {}, mem: Mem = {}): Settled {
   const evaluate = (d: Driver): number => {
     const def = CHIPS[d.chip.type];
     if ('mux' in def) { const m = def.mux, i = m.y.indexOf(d.pin); return pin(d.chip, m.e) ? 0 : pin(d.chip, m.s) ? pin(d.chip, m.b[i]) : pin(d.chip, m.a[i]); }
+    if ('enc' in def) {
+      const m = def.enc;
+      if (pin(d.chip, m.ei)) return 1;
+      let k = -1;
+      m.i.forEach((p, n) => { if (!pin(d.chip, p)) k = n; });
+      if (d.pin === m.gs) return k < 0 ? 1 : 0;
+      if (d.pin === m.eo) return k < 0 ? 0 : 1;
+      return k < 0 ? 1 : (k >> m.a.indexOf(d.pin)) & 1 ? 0 : 1;
+    }
     if ('dec3' in def) { const m = def.dec3, on = !pin(d.chip, m.e[0]) && !pin(d.chip, m.e[1]) && pin(d.chip, m.e[2]); return on && m.y[bits(m.a, (p) => pin(d.chip, p))] === d.pin ? 0 : 1; }
     if ('bus' in def) { const b = def.bus, i = b.b.indexOf(d.pin); return pin(d.chip, i >= 0 ? b.a[i] : b.b[b.a.indexOf(d.pin)]); }
     if ('sram' in def) { const m = def.sram; return ((val[d.chip.id + '.m' + address(d.chip, m)] ?? 0) >> m.io.indexOf(d.pin)) & 1; }

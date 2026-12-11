@@ -85,6 +85,20 @@ function lasting(): Lesson['logic'] {
   };
 }
 
+/** Het toetsenbord: bij elke nieuwe toets schuift het getypte getal vier bits op, en komt de toets er onderin bij. */
+function keyboardLogic(): Lesson['logic'] {
+  const run = lasting();
+  const key = (st: State) => { let k = -1; for (let n = 0; n < 16; n++) if (st['K' + n]) k = n; return k; };
+  return (s, prev = {}, was = {}) => {
+    let typed = prev._k ?? 0;
+    if (s.OFF) typed = 0; else if (key(s) >= 0 && key(was) < 0) typed = ((typed << 4) | key(s)) & 255;
+    const out = run({ ...s, ...numState('D', typed) }, prev, was);
+    if (!s.OFF) for (let i = 0; i < 8; i++) out['G' + (i + 1)] = (typed >> i) & 1; else for (let i = 0; i < 8; i++) out['G' + (i + 1)] = 0;
+    out._k = typed;
+    return out;
+  };
+}
+
 /* ---------- De lessen ---------- */
 
 interface Built { nl: Lesson[]; en: Lesson[] }
@@ -156,7 +170,7 @@ export function computer(): Built {
     specs.push({ title: ['Druk het poortje in: een 74HC245, inkeping naar rij 1. Geef het stroom, met een schijfje.', 'Press in the gate: a 74HC245, notch towards row 1. Power it, with a disc.'], add: [U2, ...k.supply('U2')],
       why: ['Het poortje zet jouw getal op de datapootjes, maar alleen als je op Schrijf drukt. De rest van de tijd staat het open en mag de chip zelf praten.', 'The gate puts your number on the data pins, but only when you press Write. The rest of the time it stays out of the way and the chip may talk.'],
       without: ['Zonder poortje duwen jouw draadjes en de chip tegelijk op dezelfde pootjes. Wie wint is dan toeval.', 'Without the gate your leads and the chip push on the same pins at the same time. Who wins is then pure chance.'] });
-    const data = ['U2.2', 'U2.3', 'U2.4', 'U2.5', 'U2.6', 'U2.7', 'U2.8', 'U2.9'].map((ref, i) => name(toggle(P, ref, 'D' + (i + 1)), ['Getal ' + (1 << i), 'Number ' + (1 << i)]));
+    const data = later.data = ['U2.2', 'U2.3', 'U2.4', 'U2.5', 'U2.6', 'U2.7', 'U2.8', 'U2.9'].map((ref, i) => name(toggle(P, ref, 'D' + (i + 1)), ['Getal ' + (1 << i), 'Number ' + (1 << i)]));
     specs.push({ title: ['Acht draadjes maken het getal dat je wilt bewaren: 1 tot en met 128. Pootje 1 van het poortje naar plus.', 'Eight leads make the number you want to store: 1 to 128. Pin 1 of the gate to plus.'], add: [...data, k.tie('U2.1', '+')],
       why: ['Pootje 1 op plus zegt: van links naar rechts. Wat links op het poortje staat, komt rechts eruit.', 'Pin 1 on plus says: from left to right. What is on the left of the gate comes out on the right.'],
       without: ['Zweeft pootje 1, dan weet het poortje niet welke kant op.', 'If pin 1 floats, the gate does not know which way to go.'] });
@@ -459,7 +473,7 @@ export function computer(): Built {
       without: ['Dan onthoudt het vlaggetje niets, of iets van de verkeerde opdracht.', 'Then the flag remembers nothing, or something from the wrong instruction.'] });
     const U25 = k.chip('74HC00', 55, 'U25', 4), U24 = k.chip('74HC08', 53, 'U24', 2);
     specs.push({ title: ['Twee blokjes met poortwachters: een 74HC00 (NAND) onderaan bord 4 en een 74HC08 (AND) onderaan bord 2. Geef ze stroom, elk met een schijfje. De ingangen die je niet gebruikt naar min.', 'Two blocks with gatekeepers: a 74HC00 (NAND) at the bottom of board 4 and a 74HC08 (AND) at the bottom of board 2. Power them, each with a disc. The inputs you do not use to minus.'],
-      add: [U25, U24, ...k.supply('U25'), ...k.supply('U24'), ...k.ties(['U25.9', 'U25.10', 'U25.12', 'U25.13', 'U24.9', 'U24.10', 'U24.12', 'U24.13'], '-')],
+      add: [U25, U24, ...k.supply('U25'), ...k.supply('U24'), ...(later.u25free = k.ties(['U25.9', 'U25.10'], '-')), ...k.ties(['U25.12', 'U25.13', 'U24.9', 'U24.10', 'U24.12', 'U24.13'], '-')],
       why: ['Ze beslissen of de teller springt, en of de tik door mag naar het vakje Fase.', 'They decide whether the counter jumps, and whether the tick may pass to the Phase box.'],
       without: ['Zonder stroom doen de blokjes niets.', 'Without power the blocks do nothing.'] });
     specs.push({ title: ['Spring als over: uitgang 7 van de vertaler (pootje 7) naar beide ingangen van de eerste NAND. Zijn antwoord en het vlaggetje naar de tweede NAND.', 'Jump if over: output 7 of the translator (pin 7) to both inputs of the first NAND. Its answer and the flag to the second NAND.'],
@@ -528,6 +542,70 @@ export function computer(): Built {
       why: ['Je programma staat er nog. Zo bewaart ook je laptop zijn programma’s en foto’s: in geheugen dat blijft.', 'Your program is still there. That is also how your laptop keeps its programs and photos: in memory that lasts.'],
       without: ['Zonder voeding gebeurt er niets.', 'Without power nothing happens.'] });
     finish(geheugenDatBlijft(), specs, 6, lasting());
+  }
+
+  /* ----- Les: Het toetsenbord ----- */
+  {
+    const specs: Spec[] = [];
+    specs.push(carry([...later.data, ...later.u25free, later.u5free[2], later.u5free[3]],
+      ['Je computer van de vorige les. Trek de acht draadjes Getal uit het poortje op bord 1. Haal ook vier draadjes naar min weg: bij pootje 9 en 10 van de 74HC00 op bord 4, en bij pootje 9 en 11 van de 74HC14 op bord 2.', 'Your computer from the previous lesson. Pull the eight Number leads out of the gate on board 1. Also take out four leads to minus: at pins 9 and 10 of the 74HC00 on board 4, and at pins 9 and 11 of the 74HC14 on board 2.'],
+      ['Het getal dat je wilt schrijven komt straks van het toetsenbord. De vrije poortwachters helpen daarbij.', 'The number you want to write will come from the keyboard. The free gatekeepers help with that.'],
+      ['Blijven de draadjes zitten, dan duwen ze tegen het toetsenbord in.', 'If the leads stay in, they push against the keyboard.']));
+    specs.push({ title: ['Leg bord 7 rechts naast bord 6 en geef het stroom.', 'Place board 7 to the right of board 6 and give it power.'], add: k.board(7),
+      why: ['Bord 7 wordt je toetsenbord: zestien knoppen onder elkaar.', 'Board 7 becomes your keyboard: sixteen buttons in a row.'],
+      without: ['Zonder stroom geven de knoppen niets door.', 'Without power the buttons pass nothing on.'] });
+    const keys = Array.from({ length: 16 }, (_, n) => {
+      const row = 1 + 3 * n, b = k.button(row, 'K' + n, 7), node = onBoard(7, 'e' + row), low = onBoard(7, 'e' + (row + 2));
+      P.name('K' + n + 'node', node, onBoard(7, 'f' + row));
+      return [name(b, ['Toets ' + n, 'Key ' + n]), R(P.hole('K' + n + 'node'), P.railBy(node, '+'), 10000), W(P.hole(low), P.railBy(low, '-'))];
+    });
+    specs.push({ title: ['Zestien knoppen over de gleuf van bord 7, van boven naar beneden toets 0 tot en met 7. Elke knop krijgt een stroomrem van 10k naar plus. De andere kant gaat naar min.', 'Sixteen buttons across the gap of board 7, from top to bottom key 0 to 7. Every button gets a 10k brake to plus. The other side goes to minus.'], add: keys.slice(0, 8).flat(),
+      why: ['Losgelaten houdt de stroomrem de knop hoog. Druk je, dan wordt hij laag: deze toets is aan de beurt.', 'Released, the brake keeps the button high. When you press, it goes low: this key is the one.'],
+      without: ['Zonder stroomrem zweeft een knop die je loslaat, en denkt het toetsenbord soms dat je drukt.', 'Without the brake a released button floats, and the keyboard sometimes thinks you are pressing.'] });
+    specs.push({ title: ['En toets 8 tot en met 15, op dezelfde manier.', 'And keys 8 to 15, the same way.'], add: keys.slice(8).flat(),
+      why: ['Zestien toetsen: precies alle getallen die in vier bits passen, van 0 tot en met 15.', 'Sixteen keys: exactly all numbers that fit in four bits, from 0 to 15.'],
+      without: ['Dan kun je alleen kleine getallen typen.', 'Then you can only type small numbers.'] });
+    const U30 = k.chip('74HC148', 14, 'U30', 6), U31 = k.chip('74HC148', 24, 'U31', 6), U32 = k.chip('74HC00', 34, 'U32', 6);
+    const ins = [10, 11, 12, 13, 1, 2, 3, 4];
+    specs.push({ title: ['Twee toetsenchips op bord 6: 74HC148, inkepingen naar rij 1. Geef ze stroom, elk met een schijfje.', 'Two key chips on board 6: 74HC148, notches towards row 1. Power them, each with a disc.'], add: [U30, U31, ...k.supply('U30'), ...k.supply('U31')],
+      why: ['Elke toetsenchip luistert naar acht toetsen, en zegt met drie draadjes welke het is. De onderste doet toets 0 tot en met 7, de bovenste 8 tot en met 15.', 'Each key chip listens to eight keys, and says with three leads which one it is. The lower one does keys 0 to 7, the upper one 8 to 15.'],
+      without: ['Zonder toetsenchip heb je zestien draadjes nodig voor zestien toetsen. Met de chip zijn het er vier.', 'Without a key chip you need sixteen leads for sixteen keys. With the chip it is four.'] });
+    specs.push({ title: ['Lange draadjes van de knoppen naar de toetsenchips: toets 0 tot en met 7 naar de onderste, 8 tot en met 15 naar de bovenste. Pootje 5 van de bovenste naar min, pootje 15 van de bovenste naar pootje 5 van de onderste.', 'Long leads from the buttons to the key chips: keys 0 to 7 to the lower one, 8 to 15 to the upper one. Pin 5 of the upper one to minus, pin 15 of the upper one to pin 5 of the lower one.'],
+      add: [...Array.from({ length: 16 }, (_, n) => name(k.wire('K' + n + 'node', (n < 8 ? 'U31.' : 'U30.') + ins[n % 8], 'white'), ['Toets ' + n, 'Key ' + n])), k.tie('U30.5', '-'), k.wire('U30.15', 'U31.5', 'orange')],
+      why: ['Drukt je op twee toetsen tegelijk, dan wint de hoogste. Pootje 15 zegt tegen de onderste chip: boven drukt niemand, jij mag. Zo werken ze samen als één chip met zestien toetsen.', 'If you press two keys at once, the highest wins. Pin 15 tells the lower chip: nobody is pressing up here, your turn. That way they work together as one chip with sixteen keys.'],
+      without: ['Zonder pootje 15 praten beide chips tegelijk, en krijg je een mengsel van twee toetsen.', 'Without pin 15 both chips talk at once, and you get a mix of two keys.'] });
+    specs.push({ title: ['Een 74HC00 (NAND) op bord 6, met stroom en een schijfje. Pootjes 9, 7 en 6 van beide toetsenchips gaan per paar naar een NAND. Pootje 14 van de bovenste naar beide ingangen van de vierde.', 'A 74HC00 (NAND) on board 6, with power and a disc. Pins 9, 7 and 6 of both key chips go in pairs to a NAND. Pin 14 of the upper one to both inputs of the fourth.'],
+      add: [U32, ...k.supply('U32'), k.wire('U30.9', 'U32.1', 'orange'), k.wire('U31.9', 'U32.2', 'orange'), k.wire('U30.7', 'U32.4', 'orange'), k.wire('U31.7', 'U32.5', 'orange'), k.wire('U30.6', 'U32.9', 'orange'), k.wire('U31.6', 'U32.10', 'orange'), k.wire('U30.14', 'U32.12', 'orange'), k.wire('U32.12', 'U32.13', 'orange')],
+      why: ['De toetsenchips zeggen hun nummer omgekeerd: 0 is aan (actief laag). Een NAND draait het om en voegt de twee chips samen. Pootje 14 van de bovenste is laag als er een toets van 8 of hoger is: dat wordt het vierde bit, 8.', 'The key chips say their number upside down: 0 is on (active low). A NAND turns it round and combines the two chips. Pin 14 of the upper one is low when a key of 8 or higher is pressed: that becomes the fourth bit, 8.'],
+      without: ['Dan krijg je het nummer van de toets omgekeerd, of alleen van de helft van de toetsen.', 'Then you get the key number upside down, or only for half of the keys.'] });
+    specs.push({ title: ['Pootje 14 van beide toetsenchips naar de vrije NAND onderaan bord 4 (pootje 9 en 10).', 'Pin 14 of both key chips to the free NAND at the bottom of board 4 (pins 9 and 10).'], add: [k.wire('U30.14', 'U25.9', 'orange'), k.wire('U31.14', 'U25.10', 'orange')],
+      why: ['Pootje 14 is laag zodra er op een toets gedrukt wordt. De NAND maakt daarvan één draadje dat hoog is bij elke toets: Toets.', 'Pin 14 goes low as soon as a key is pressed. The NAND turns that into one lead that is high at every key: Key.'],
+      without: ['Zonder dit draadje weet de computer niet wanneer je een toets indrukt.', 'Without this lead the computer does not know when you press a key.'] });
+    const U28 = k.chip('74HC161', 30, 'U28', 3), U29 = k.chip('74HC161', 23, 'U29', 4);
+    specs.push({ title: ['Twee 74HC161 als geheugenvakjes: één op bord 3 (rij 30) en één op bord 4 (rij 23). Geef ze stroom, met een schijfje. Pootje 1 naar plus, pootjes 7, 9 en 10 naar min.', 'Two 74HC161 as memory boxes: one on board 3 (row 30) and one on board 4 (row 23). Power them, with a disc. Pin 1 to plus, pins 7, 9 and 10 to minus.'],
+      add: [U28, U29, ...k.supply('U28'), ...k.supply('U29'), k.tie('U28.1', '+'), k.tie('U29.1', '+'), ...k.ties(['U28.7', 'U28.9', 'U28.10', 'U29.7', 'U29.9', 'U29.10'], '-')],
+      why: ['Met pootje 9 op min laden ze bij elke tik het getal op hun ingangen. Ze onthouden samen het getal dat je typt: de onderste helft en de bovenste helft.', 'With pin 9 on minus they load the number on their inputs at every tick. Together they remember the number you type: the lower half and the upper half.'],
+      without: ['Zonder vakjes vergeet de computer je toets zodra je loslaat.', 'Without boxes the computer forgets your key as soon as you let go.'] });
+    specs.push({ title: ['De vier antwoorden van de NAND op bord 6 (pootje 3, 6, 8 en 11) naar pootje 3 tot en met 6 van het vakje op bord 3. Zijn uitgangen (pootje 14 tot en met 11) naar pootje 3 tot en met 6 van het vakje op bord 4.', 'The four answers of the NAND on board 6 (pins 3, 6, 8 and 11) to pins 3 to 6 of the box on board 3. Its outputs (pins 14 to 11) to pins 3 to 6 of the box on board 4.'],
+      add: [...['U32.3', 'U32.6', 'U32.8', 'U32.11'].map((q, i) => k.wire(q, 'U28.' + (3 + i), 'green')), ...['U28.14', 'U28.13', 'U28.12', 'U28.11'].map((q, i) => k.wire(q, 'U29.' + (3 + i), 'green'))],
+      why: ['Bij elke toets schuift het getal een plaats op: wat in het onderste vakje stond gaat naar het bovenste, en de nieuwe toets komt onderin. Twee toetsen maken zo één getal: 2 en 10 wordt 2 × 16 + 10 = 42.', 'At every key the number shifts up one place: what was in the lower box moves to the upper one, and the new key comes in at the bottom. Two keys make one number this way: 2 and 10 becomes 2 × 16 + 10 = 42.'],
+      without: ['Dan onthoudt de computer alleen je laatste toets.', 'Then the computer only remembers your last key.'] });
+    const sp = P.spare('U5.9');
+    specs.push({ title: ['De tik voor de vakjes: Toets (pootje 8 van de NAND op bord 4) naar een lege rij bij de 74HC14 op bord 2. Een stroomrem van 100k naar pootje 9, een schijfje van 100 nF naar min. Pootje 8 naar pootje 11, en pootje 10 naar pootje 2 van beide vakjes.', 'The tick for the boxes: Key (pin 8 of the NAND on board 4) to an empty row near the 74HC14 on board 2. A 100k brake to pin 9, a 100 nF disc to minus. Pin 8 to pin 11, and pin 10 to pin 2 of both boxes.'],
+      add: [k.wire('U25.8', sp, 'purple'), R(P.hole(sp), P.hole('U5.9'), 100000), CAP(P.hole('U5.9'), P.railBy('U5.9', '-'), 0.1), k.wire('U5.8', 'U5.11', 'purple'), k.wire('U5.10', 'U28.2', 'purple'), k.wire('U5.10', 'U29.2', 'purple')],
+      why: ['Een knop stuitert: één druk is eerst een paar keer aan en uit. De stroomrem en het schijfje wachten een honderdste seconde, en de 74HC14 maakt er één nette tik van. Dan staat het nummer van de toets al klaar.', 'A button bounces: one press is first on and off a few times. The brake and the disc wait a hundredth of a second, and the 74HC14 turns it into one clean tick. By then the number of the key is ready.'],
+      without: ['Zonder schijfje schuift één druk soms twee of drie keer, en staat er een rare waarde in de vakjes.', 'Without the disc one press sometimes shifts two or three times, and a strange value ends up in the boxes.'] });
+    const typed = [...['U28.14', 'U28.13', 'U28.12', 'U28.11'], ...['U29.14', 'U29.13', 'U29.12', 'U29.11']];
+    const gwires = typed.map((q, i) => name(k.wire(q, 'U2.' + (2 + i), 'blue'), ['Getypt ' + (1 << i), 'Typed ' + (1 << i)]));
+    const glamps = typed.map((_, i) => k.lamp('U2.' + (2 + i), 'G' + (i + 1), String(1 << i), 'green'));
+    specs.push({ title: ['Lange blauwe draadjes van de vakjes naar de linkerkant van het poortje op bord 1, waar de draadjes Getal zaten. Groene lampjes laten zien wat je typt.', 'Long blue leads from the boxes to the left side of the gate on board 1, where the Number leads were. Green lights show what you type.'],
+      add: [...gwires, ...glamps.flat()],
+      why: ['Het getypte getal gaat naar het poortje, net als eerst je draadjes. Druk je op Schrijf, dan gaat het in het geheugen.', 'The typed number goes to the gate, just like your leads did. When you press Write, it goes into the memory.'],
+      without: ['Dan typ je wel, maar komt er niets in het geheugen.', 'Then you type, but nothing goes into the memory.'] });
+    specs.push({ title: ['Sluit de voeding aan. Kies een plek, typ twee toetsen en druk op Schrijf.', 'Connect the power. Choose a place, type two keys and press Write.'], add: [PWR('L')],
+      why: ['Eerste toets: de opdracht. Tweede toets: de plek. Typ 1 en 8, en je hebt Laad plek 8.', 'First key: the instruction. Second key: the place. Type 1 and 8, and you have Load place 8.'],
+      without: ['Zonder voeding gebeurt er niets.', 'Without power nothing happens.'] });
+    finish(hetToetsenbord(), specs, 7, keyboardLogic());
   }
 
   const nl = lessons.map((l) => lessonOf(l.meta, l.specs, l.boards, 0, names, { chapter: COMPUTER_CHAPTER, logic: l.logic }));
@@ -959,5 +1037,56 @@ function geheugenDatBlijft(): Meta {
       { OFF: true }, {}, { H: true }, { H: true, W: true }, { H: true }, ...step(8), { H: true, OFF: true }, { H: true },
     ],
     numbers: base.numbers,
+  };
+}
+
+function hetToetsenbord(): Meta {
+  const base = geheugenDatBlijft();
+  const place = (p: number, extra: State = {}): State => ({ ...numState('P', p, 4), ...extra });
+  /** Kies de plek, typ twee toetsen en druk op Schrijf. */
+  const type = (p: number, v: number): State[] => [...press(place(p), 'K' + (v >> 4)), ...press(place(p), 'K' + (v & 15)), ...press(place(p), 'S')];
+  const program = (list: [number, number][]): State[] => list.flatMap(([p, v]) => type(p, v));
+  const step = (n: number): State[] => Array.from({ length: n }, () => press({ H: true }, 'T')).flat();
+  const keys = Array.from({ length: 16 }, (_, n) => ({ id: 'K' + n, label: [String(n), String(n)] as Words, kind: 'press' as const, tap: true }));
+  return {
+    ...base,
+    slug: 'het-toetsenbord', id: 42, level: 9,
+    title: ['Het toetsenbord', 'The keyboard'], tech: ['Toetsenchips en een schuifregister', 'Key chips and a shift register'],
+    goal: ['Geef je computer een toetsenbord: typ je programma met zestien toetsen in plaats van met acht draadjes.', 'Give your computer a keyboard: type your program with sixteen keys instead of eight leads.'],
+    intro: {
+      what: ['Bord 7 met zestien knoppen, twee toetsenchips (74HC148) en een 74HC00 op bord 6, twee geheugenvakjes (74HC161) en acht groene lampjes.', 'Board 7 with sixteen buttons, two key chips (74HC148) and a 74HC00 on board 6, two memory boxes (74HC161) and eight green lights.'],
+      happens: ['Je typt elk getal met twee toetsen: eerst de opdracht, dan de plek. 1 en 8 is Laad plek 8 (24). De groene lampjes laten zien wat je getypt hebt. Met Schrijf zet je het in het geheugen.', 'You type every number with two keys: first the instruction, then the place. 1 and 8 is Load place 8 (24). The green lights show what you have typed. With Write you put it into the memory.'],
+      plan: [['Zet zestien knoppen op bord 7.', 'Put sixteen buttons on board 7.'], ['Laat twee toetsenchips zeggen welke toets je indrukt.', 'Let two key chips say which key you press.'], ['Laat twee geheugenvakjes de toetsen onthouden en opschuiven.', 'Let two memory boxes remember the keys and shift them along.'], ['Typ een programma in en laat het lopen.', 'Type in a program and let it run.']],
+      learn: ['Je ziet hoe een toetsenbord werkt: elke toets wordt een getal, en de computer onthoudt de toetsen achter elkaar. Het toetsenbord van je laptop doet hetzelfde, met een eigen klein chipje.', 'You see how a keyboard works: every key becomes a number, and the computer remembers the keys one after another. Your laptop keyboard does the same, with a small chip of its own.'],
+    },
+    tryText: ['Kies plek 0 en typ 1 en 8, dan Schrijf. Plek 1: 2 en 9. Plek 2: 5 en 0. Plek 3: 0 en 0. Plek 8: 1 en 14 (30). Plek 9: 0 en 12 (12). Zet Teller op 1, druk op Terug en tik acht keer.', 'Choose place 0 and type 1 and 8, then Write. Place 1: 2 and 9. Place 2: 5 and 0. Place 3: 0 and 0. Place 8: 1 and 14 (30). Place 9: 0 and 12 (12). Set Counter to 1, press Back and tick eight times.'],
+    predict: {
+      q: ['Je typt 2 en daarna 10. Welk getal laten de groene lampjes zien?', 'You type 2 and then 10. Which number do the green lights show?'],
+      opts: [['42', '42'], ['12', '12'], ['210', '210']], a: 0,
+      why: ['De eerste toets schuift naar boven: 2 × 16 = 32. De tweede komt onderin: 32 + 10 = 42.', 'The first key shifts up: 2 × 16 = 32. The second comes in at the bottom: 32 + 10 = 42.'],
+      set: [{ W: true }, {}, ...press({}, 'K2'), ...press({}, 'K10')],
+    },
+    inputs: [...keys, ...base.inputs.filter((i) => !/^D\d$/.test(i.id))],
+    help: [
+      [['Schuift een toets twee keer op?', 'Does one key shift twice?'], ['De knop stuitert. Kijk of het schijfje van 100 nF bij pootje 9 van de 74HC14 zit, en de stroomrem van 100k ervoor.', 'The button bounces. Check that the 100 nF disc is at pin 9 of the 74HC14, with the 100k brake in front of it.']],
+      [['Komt er een verkeerd nummer bij één toets?', 'Does one key give a wrong number?'], ['Volg het witte draadje van die knop naar zijn toetsenchip. Toets 0 hoort bij pootje 10, toets 7 bij pootje 4.', 'Follow the white lead of that button to its key chip. Key 0 belongs at pin 10, key 7 at pin 4.']],
+      [['Werken de toetsen 0 tot en met 7 niet?', 'Do keys 0 to 7 not work?'], ['Pootje 15 van de bovenste chip moet naar pootje 5 van de onderste. Anders staat de onderste uit.', 'Pin 15 of the upper chip must go to pin 5 of the lower one. Otherwise the lower one is switched off.']],
+      base.help[0],
+    ],
+    snap: ['Elke toets trekt één draadje laag. De toetsenchips maken daar een nummer van vier bits van, en een NAND zegt: er is een toets. Op dat moment schuiven twee geheugenvakjes het getypte getal vier bits op en zetten de nieuwe toets onderin. Twee toetsen vullen zo één getal van acht bits: eerst de opdracht, dan de plek.', 'Every key pulls one lead low. The key chips turn that into a number of four bits, and a NAND says: there is a key. At that moment two memory boxes shift the typed number up four bits and put the new key at the bottom. Two keys fill one number of eight bits this way: first the instruction, then the place.'],
+    names: ['register', 'bit', 'programma'],
+    deeper: [
+      { level: 1, h: ['Zestien toetsen, vier bits', 'Sixteen keys, four bits'], p: ['Met vier bits maak je zestien getallen. Daarom past elke toets in een halve geheugenplek, en vullen twee toetsen een hele. Programmeurs schrijven zulke halve getallen als 0 tot en met 9 en A tot en met F: hexadecimaal.', 'With four bits you make sixteen numbers. That is why each key fits in half a memory place, and two keys fill a whole one. Programmers write such halves as 0 to 9 and A to F: hexadecimal.'] },
+      { level: 1, h: ['Het toetsenbord van je laptop', 'Your laptop keyboard'], p: ['Een laptop heeft meer dan honderd toetsen. Daar zit een eigen klein computertje onder dat steeds alle toetsen afloopt (een matrix) en per toets een nummer doorgeeft. Het idee is hetzelfde: elke toets een nummer.', 'A laptop has more than a hundred keys. Underneath sits a small computer of its own that keeps scanning all keys (a matrix) and passes on a number per key. The idea is the same: every key a number.'] },
+      { level: 2, h: ['Prioriteit', 'Priority'], p: ['De 74HC148 heet een priority encoder: drukt je op meer toetsen tegelijk, dan geeft hij het hoogste nummer. Met EO naar EI geef je de voorrang door aan een tweede chip, zodat je er zestien hebt.', 'The 74HC148 is a priority encoder: if you press several keys at once, it gives the highest number. With EO to EI you pass the priority on to a second chip, so you have sixteen.'] },
+      { level: 2, h: ['Ontdenderen', 'Debouncing'], p: ['De RC-tijd van 100k en 100 nF is 10 ms. De Schmitt-trigger van de 74HC14 maakt van de langzame flank één scherpe. Zo krijgt het schuifregister precies één klok per toets, en staat de code van de 148 al stil.', 'The RC time of 100k and 100 nF is 10 ms. The Schmitt trigger of the 74HC14 turns the slow edge into one sharp one. That way the shift register gets exactly one clock per key, and the code of the 148 is already stable.'] },
+    ],
+    challenge: ['Typ het programma voor 6 × 7 uit Jouw programma in met het toetsenbord. Hoeveel toetsen druk je in? En hoeveel draadjes had je eerst moeten verzetten?', 'Type the program for 6 × 7 from Your program in with the keyboard. How many keys do you press? And how many leads would you have had to move before?'],
+    coach: ['Vraag eerst welk getal 3 en 5 samen worden, en controleer het dan met de groene lampjes. Laat daarna een programma van een papiertje overtypen, opdracht en plek per regel.', 'Ask first which number 3 and 5 make together, then check it with the green lights. Then have a program typed over from a piece of paper, instruction and place per line.'],
+    sequence: [
+      { W: true }, {}, ...program(LASTING), { H: true, W: true }, { H: true }, ...step(8),
+      ...press({ H: true }, 'K2'), { H: true, K2: true, K10: true }, { H: true }, ...press({ H: true }, 'K10'), { H: true, OFF: true }, { H: true },
+    ],
+    numbers: { ...base.numbers, G: ['Getypt', 'Typed'] },
   };
 }

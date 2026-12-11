@@ -554,6 +554,19 @@ export const theory: TheoryPart[] = [
         ],
       },
       {
+        slug: 'toetsen-worden-getallen', title: 'Toetsen worden getallen', sub: 'Het toetsenbord', icon: 'cpu', lesson: 'het-toetsenbord',
+        cards: [
+          { h: 'Elke toets een nummer', p: 'Zestien toetsen passen precies in vier bits: 0 tot en met 15. Een toetsenchip ziet welke toets laag is en zegt zijn nummer.' },
+          { h: 'Opschuiven', p: 'Bij elke toets schuift het getypte getal vier bits op: wat er stond wordt 16 keer zo groot, en de nieuwe toets komt erbij. Twee toetsen vullen zo één getal van 0 tot en met 255.' },
+          { h: 'Stuiteren', p: 'Een knop maakt bij één druk een paar keer contact. Een stroomrem en een schijfje laten de computer even wachten, zodat één druk één toets is.' },
+        ],
+        quiz: [
+          { q: 'Je typt 1 en daarna 8. Welk getal komt er?', opts: ['24', '18', '9'], a: 0, why: '1 × 16 + 8 = 24. Dat is de opdracht Laad plek 8.' },
+          { q: 'Je drukt toets 3 en toets 12 tegelijk in. Wat geeft de toetsenchip door?', opts: ['12: de hoogste wint', '3: de laagste wint', '15: ze tellen op'], a: 0, why: 'De 74HC148 geeft voorrang aan de hoogste toets.' },
+          { q: 'Waarom zit er een schijfje bij de tik van het toetsenbord?', opts: ['Zodat één druk één tik is', 'Om stroom te sparen', 'Om de toetsen te laten oplichten'], a: 0, why: 'Zonder schijfje stuitert de knop en schuift één druk soms twee keer.' },
+        ],
+      },
+      {
         slug: 'geheugen-zonder-stroom', title: 'Geheugen zonder stroom', sub: 'Werkgeheugen en EEPROM', icon: 'chip', lesson: 'geheugen-dat-blijft',
         cards: [
           { h: 'Vergeten zonder stroom', p: 'Werkgeheugen (RAM) en registers houden elke bit vast met stroom. Haal je de stroom eraf, dan is alles weg.' },

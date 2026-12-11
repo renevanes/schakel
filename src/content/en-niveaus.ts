@@ -151,6 +151,10 @@ export const niveausEn: LevelTexts = {
     bouwer: { learn: 'Working memory forgets everything without power, an EEPROM does not. You put your program in and it stays.', snap: 'The AT28C256 fits two rows lower in the footprint of the old chip. It only writes when pin 22 is high: the 74HC14 inverts the write lead for pin 22 and back again for pin 27. Without power the registers forget everything, the memory does not.' },
     maker: { learn: 'A parallel EEPROM (AT28C256) as program memory in the JEDEC footprint of the SRAM.', snap: 'Byte write through /WE with /OE high (otherwise write inhibit). /OE = NOT /WE through one inverter, /WE delayed through a second, so /OE rises before /WE falls. Write cycle tWC max 10 ms; while writing, reads return bit 7 inverted (data polling). With a clock around 1 Hz it is done well in time.' },
   },
+  'het-toetsenbord': {
+    bouwer: { learn: 'Sixteen keys become a number of four bits. Two keys together fill a memory place.', snap: 'Two 74HC148 turn the keys into a number, a NAND says there is a key. Then two 74HC161 shift the typed number up four bits and put the new key at the bottom. A brake and a disc in front of the 74HC14 stop the bouncing.' },
+    maker: { learn: 'A 16-key hex keypad with two cascaded 74HC148 priority encoders and an 8-bit nibble shift register made from two 74HC161.', snap: 'Outputs active low: bit = NAND(A_hi, A_lo), bit 3 = NOT GS_hi, strobe = NAND(GS_hi, GS_lo). EO_hi → EI_lo gives priority to 8-15. Strobe through RC 100k/100 nF (10 ms) and two Schmitt inverters to CLK of both 161s in parallel load, so Q_lo → D_hi gives a nibble shift.' },
+  },
 
 
 

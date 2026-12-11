@@ -143,6 +143,12 @@ const keepGen: Gen = (level, r) => {
   return mc(r, f(t('Op plek {p} van het {k} staat {v}. Je haalt de stroom eraf en zet hem weer aan. Wat staat er op plek {p}?'), { p: place, k: kind, v: value }), answer, [lasting ? t('Niets meer: het is weg') : String(value), String(255 - value === value ? 0 : 255 - value)],
     lasting ? t('Een EEPROM houdt zijn lading vast, ook zonder stroom.') : t('Werkgeheugen houdt zijn bits alleen vast zolang er stroom is.'));
 };
+/** Het toetsenbord: twee toetsen maken samen één getal. */
+const keysGen: Gen = (level, r) => {
+  const a = Math.floor(r() * (level >= 2 ? 16 : 8)), b = Math.floor(r() * 16), v = a * 16 + b;
+  return mc(r, f(t('Je typt {a} en daarna {b}. Welk getal laten de groene lampjes zien?'), { a, b }), String(v), [...new Set([String(b * 16 + a), String(a + b), String(a * 10 + b), String(v + 16)])].filter((x) => x !== String(v)).slice(0, 2),
+    f(t('De eerste toets schuift op: {a} × 16 = {x}. Daar komt {b} bij: {v}.'), { a, b, x: a * 16, v }));
+};
 const counterAfter: Gen = (level, r) => {
   const start = Math.floor(r() * 16), ticks = 1 + Math.floor(r() * (level * 3)), end = (start + ticks) % 16;
   return mc(r, f(t('Een teller met 4 lampjes staat op {s}. Wat staat er na {n} tikken?'), { s: b2(toBits(start, 4)), n: ticks }), b2(toBits(end, 4)), near(r, end, 15).map((x) => b2(toBits(x, 4))),
@@ -292,6 +298,7 @@ export const GENERATORS: Record<string, Gen[]> = {
   'herhalen-en-beslissen': [program, counterAfter],
   'keer-zonder-keer': [addMc, program],
   'geheugen-zonder-stroom': [keepGen],
+  'toetsen-worden-getallen': [keysGen],
 };
 
 export function makeExercise(slug: string, level: number, seed: number): Exercise {

@@ -157,6 +157,10 @@ export const niveausNl: LevelTexts = {
     bouwer: { learn: 'Werkgeheugen vergeet alles zonder stroom, een EEPROM niet. Je zet je programma erin en het blijft staan.', snap: 'De AT28C256 past twee rijen lager in de voetafdruk van de oude chip. Hij schrijft alleen als pootje 22 hoog is: de 74HC14 draait het schrijfdraadje om voor pootje 22 en weer terug voor pootje 27. Zonder stroom vergeten de registers alles, het geheugen niet.' },
     maker: { learn: 'Een parallelle EEPROM (AT28C256) als programmageheugen in de JEDEC-voetafdruk van de SRAM.', snap: 'Byte-write via /WE met /OE hoog (anders write inhibit). /OE = NOT /WE via één inverter, /WE vertraagd via een tweede, zodat /OE stijgt vóór /WE daalt. Write cycle tWC max 10 ms; tijdens het schrijven geeft lezen bit 7 omgekeerd (data polling). Bij een klok van rond 1 Hz is dat ruim op tijd klaar.' },
   },
+  'het-toetsenbord': {
+    bouwer: { learn: 'Zestien toetsen worden een nummer van vier bits. Twee toetsen samen vullen een geheugenplek.', snap: 'Twee 74HC148 maken van de toetsen een nummer, een NAND zegt dat er een toets is. Dan schuiven twee 74HC161 het getypte getal vier bits op en zetten de nieuwe toets onderin. Een stroomrem en een schijfje voor de 74HC14 houden het stuiteren tegen.' },
+    maker: { learn: 'Een 16-toetsen hex-keypad met twee gecascadeerde 74HC148 priority encoders en een 8-bit nibble-schuifregister uit twee 74HC161.', snap: 'Uitgangen actief laag: bit = NAND(A_hi, A_lo), bit 3 = NOT GS_hi, strobe = NAND(GS_hi, GS_lo). EO_hi → EI_lo geeft voorrang aan 8-15. Strobe via RC 100k/100 nF (10 ms) en twee Schmitt-inverters naar CLK van beide 161s in parallel-load, zodat Q_lo → D_hi een nibble-shift geeft.' },
+  },
 
 
 
