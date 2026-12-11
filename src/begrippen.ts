@@ -7,6 +7,7 @@ import { TERM_MODULE } from './content/term-links';
 import type { Lesson } from './content/types';
 import { lang, t } from './i18n';
 import { icon } from './icons';
+import { termArt } from './term-art';
 import { $, C, linkTerms, view } from './shared';
 import { theoryParts } from './theory';
 
@@ -75,7 +76,7 @@ export function renderTerm(id: string): void {
       (seen.length ? '<h2>' + t('Hier kom je het weer tegen') + '</h2><div class="term-lessons">' + seen.map((L) => lessonLink(L)).join('') + '</div>' : '') +
       (mod ? '<h2>' + t('Theorie met proefjes') + '</h2><a class="term-les" href="#theorie-' + mod.slug + '">' + icon('book') + mod.title + '</a>' : '');
     if (tab === 'samen') return rel.length ? '<p class="note">' + t('Deze begrippen horen erbij. Tik erop voor hun eigen uitleg.') + '</p><div class="term-grid">' + rel.map((r) => termTile(r, true)).join('') + '</div>' : '<p class="note">' + t('Nog geen verwante begrippen.') + '</p>';
-    return linkTerms('<p class="lead">' + g.s + '</p><h2>' + t('Hoe het precies zit') + '</h2><p>' + g.x + '</p>' +
+    return termArt(id) + linkTerms('<p class="lead">' + g.s + '</p><h2>' + t('Hoe het precies zit') + '</h2><p>' + g.x + '</p>' +
       (mod ? '<h2>' + t('Uitgebreide uitleg') + '</h2><ol class="term-cards">' + mod.cards.map((c) => '<li><b>' + c.h + '</b> ' + c.p + '</li>').join('') + '</ol>' +
         '<a class="btn" href="#theorie-' + mod.slug + '">' + icon('book') + t('Probeer het met proefjes') + '</a>' : ''), [id]);
   };
@@ -135,7 +136,7 @@ export function termSheet(id: string): string {
   const rel = related(id, C.glossary).slice(0, 6);
   return '<p class="note">' + t('Zo heet het echt') + '</p><h2 id="sheet-title">' + g.t + '</h2>' +
     (g.kid ? '<p class="note">' + t('In de lessen noemen we dit: ') + g.kid + '.</p>' : '') +
-    '<p>' + g.s + '</p><p class="x">' + g.x + '</p>' +
+    termArt(id, true) + '<p>' + g.s + '</p><p class="x">' + g.x + '</p>' +
     (first && String(first.id) !== here ? '<p class="note">' + t('Uitgelegd in ') + lessonLink(first) + '</p>' : first ? '<p class="note">' + t('Dit leer je in deze les.') + '</p>' : '') +
     (rel.length ? '<div class="sheet-rel"><b>' + t('Hangt samen met') + '</b><div class="row chips">' + rel.map((r) => '<button class="pill term-chip" type="button" data-term="' + r + '">' + C.glossary[r].t + '</button>').join('') + '</div></div>' : '') +
     '<div class="row"><a class="btn" id="sheet-learn" href="#begrip-' + id + '">' + icon('book') + t('Alles over ') + g.t + '</a><button class="btn primary" id="sheet-close" type="button">' + t('Sluiten') + '</button></div>';

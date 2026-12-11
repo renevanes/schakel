@@ -1,5 +1,6 @@
 import { kindTag } from './lesson-kind';
 import { theoryPicture } from './course-pictures';
+import { theoryArt } from './term-art';
 import { mountStairScene } from './lesson-scenes';
 /**
  * De tab Theorie: van één schakelaar tot een processor. Elke module is een rijtje korte kaarten
@@ -359,7 +360,7 @@ export function renderModule(slug: string): void {
   const stairs = C.lessons.find(l => l.slug === 'de-traplamp');
   const hasStairs = (k: number) => m.slug === 'anders' && k === 1 && !!stairs;
   const cardHtml = (c: TheoryCard, k: number) => '<div class="card stack tcard"><h2>' + c.h + '</h2>' +
-    (hasStairs(k) ? '<div data-theory-stairs></div>' : c.w ? '' : theoryPicture(m.slug,k)) + '<p class="key">' + c.p + '</p>' + (c.w ? '<div class="widget" id="w' + k + '"></div>' : '') +
+    (hasStairs(k) ? '<div data-theory-stairs></div>' : c.w ? '' : (theoryPicture(m.slug,k) || theoryArt(m.slug,k))) + '<p class="key">' + c.p + '</p>' + (c.w ? '<div class="widget" id="w' + k + '"></div>' : '') +
     (c.goal ? '<p class="goal" id="goal"><span aria-hidden="true">🎯</span> ' + c.goal + '</p>' : '') + '</div>';
   const quizHtml = () => {
     const qi = at - m.cards.length, q = m.quiz[qi], ans = answers[qi];
@@ -414,7 +415,7 @@ export function theoryCard(slug: string, k: number): { title: string; html: stri
   const stairs = C.lessons.find(l => l.slug === 'de-traplamp'), withStairs = slug === 'anders' && k === 1 && !!stairs;
   return {
     title: c.h, live: !!c.w || withStairs,
-    html: '<div class="card stack tcard"><h2 tabindex="-1">' + c.h + '</h2>' + (withStairs ? '<div data-theory-stairs></div>' : c.w ? '' : theoryPicture(slug, k)) +
+    html: '<div class="card stack tcard"><h2 tabindex="-1">' + c.h + '</h2>' + (withStairs ? '<div data-theory-stairs></div>' : c.w ? '' : (theoryPicture(slug, k) || theoryArt(slug, k))) +
       '<p class="key">' + c.p + '</p>' + (c.w ? '<div class="widget" data-widget></div>' : '') +
       (c.goal ? '<p class="goal" data-goal><span aria-hidden="true">🎯</span> ' + c.goal + '</p>' : '') + '</div>',
     mount: (root) => {
