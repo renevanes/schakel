@@ -68,4 +68,5 @@ export const realWorld: Record<string, RealWorld> = {
   'geheugen-dat-blijft': { icon: 'chip', nl: 'Je laptop bewaart zijn programma’s zo: in geheugen dat blijft, ook zonder stroom.', en: 'Your laptop keeps its programs like this: in memory that lasts, even without power.' },
   'het-toetsenbord': { icon: 'chip', nl: 'Onder elk toetsenbord zit een chipje dat van elke toets een nummer maakt.', en: 'Under every keyboard sits a little chip that turns every key into a number.' },
   'het-lettervenster': { icon: 'chip', nl: 'Elk scherm werkt zo: getallen worden letters, en commando’s zeggen waar ze komen.', en: 'Every screen works like this: numbers become letters, and commands say where they go.' },
+  'spring-als-nul': { icon: 'cpu', nl: 'Een magnetron telt de seconden af en piept precies als hij bij 0 is.', en: 'A microwave counts the seconds down and beeps exactly when it reaches 0.' },
 };

@@ -148,3 +148,20 @@ describe('het lettervenster', () => {
     expect(lcdApply(st, 0, 1).chars.every((c) => c === 32)).toBe(true);
   });
 });
+
+describe('spring als nul', () => {
+  const L = computer().nl.find((l) => l.slug === 'spring-als-nul')!;
+  const outAfter = (states: State[]): Record<string, number> => {
+    let out: Record<string, number> = {}, was: State = {};
+    for (const st of states) { out = L.logic(st, out, was) as Record<string, number>; was = st; }
+    return out;
+  };
+  const output = (o: Record<string, number>): number => Array.from({ length: 8 }, (_, i) => (o['O' + (i + 1)] ?? 0) << i).reduce((a, b) => a + b, 0);
+  it('rekent zonder fouten na en rekent 2 × 3 uit', () => {
+    expect(checkCircuit(L)).toEqual([]);
+    expect(output(outAfter(L.sequence!.slice(0, -2)))).toBe(6);
+  });
+  it('geeft 0 bij 0 × 7, waar Spring als over 7 zou geven', () => {
+    expect(output(outAfter(L.predict!.set as State[]))).toBe(0);
+  });
+});

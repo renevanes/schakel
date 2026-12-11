@@ -64,6 +64,7 @@ const estimates: Record<string, Estimate> = {
   'geheugen-dat-blijft': [45, 90, 3],
   'het-toetsenbord': [120, 210, 3],
   'het-lettervenster': [60, 120, 3],
+  'spring-als-nul': [60, 120, 3],
 };
 
 export function lessonEstimate(slug: string): Estimate {

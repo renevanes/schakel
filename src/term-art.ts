@@ -234,6 +234,7 @@ const THEORY: Record<string, string> = {
   'schuifregister:0': 'schuif', 'schuifregister:2': 'register', 'een-neuron:0': 'and', 'een-neuron:1': 'neuron',
   'rekenblok:2': 'alu', 'de-processor:3': 'programma', 'toetsen-worden-getallen:0': 'toetsen', 'toetsen-worden-getallen:1': 'schuif',
   'toetsen-worden-getallen:2': 'stuiter', 'letters-zijn-getallen:0': 'ascii', 'geheugen-zonder-stroom:0': 'lek', 'geheugen-zonder-stroom:1': 'eeprom',
+  'beslissen-op-nul:1': 'or', 'beslissen-op-nul:2': 'programma',
 };
 /** De tekening bij een theoriekaart zonder eigen plaatje. */
 export const theoryArt = (slug: string, index: number): string => (THEORY[slug + ':' + index] ? termArt(THEORY[slug + ':' + index], true) : '');
