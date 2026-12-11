@@ -1,5 +1,13 @@
 [
   {
+    "version": "0.149",
+    "date": "2026-12-11",
+    "changes": [
+      "Nieuwe bouwles Spring als nul in De computer van Schakel: een nul-vlag uit OF-poorten (OR) laat je computer zien of een getal 0 is, zodat een lus precies op tijd stopt.",
+      "De computer op je scherm kent ook Spring als nul (opdracht 15), met een voorbeeld voor 6 × 7 dat ook bij 0 keer klopt."
+    ]
+  },
+  {
     "version": "0.148",
     "date": "2026-12-11",
     "changes": [
