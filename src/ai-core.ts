@@ -125,3 +125,74 @@ export const SORT_TASKS: { what: Words; bin: Bin }[] = [
   { what: ['Je wachtwoord om in te loggen', 'Your password to log in'], bin: 'niet' },
   { what: ['Het adres en telefoonnummer van een vriend', 'A friend’s address and phone number'], bin: 'niet' },
 ];
+
+/* ---------- Wat is AI eigenlijk? ---------- */
+/** Regels van een mens (true) of geleerd uit voorbeelden (false). */
+export const RULE_OR_LEARNED: { what: Words; yes: boolean }[] = [
+  { what: ['Een rekenmachine telt 30 en 12 op', 'A calculator adds 30 and 12'], yes: true },
+  { what: ['Je telefoon herkent je gezicht', 'Your phone recognises your face'], yes: false },
+  { what: ['Een wekker gaat om 7 uur af', 'An alarm clock goes off at 7 o’clock'], yes: true },
+  { what: ['Een app zegt welke vogel je hoort zingen', 'An app tells you which bird you hear singing'], yes: false },
+  { what: ['Jouw computer van Schakel voert je programma uit', 'Your computer of Schakel runs your program'], yes: true },
+  { what: ['Een spamfilter leert van mails die jij als spam aanwijst', 'A spam filter learns from emails you mark as spam'], yes: false },
+  { what: ['Een stoplicht springt elke 30 seconden op groen', 'A traffic light turns green every 30 seconds'], yes: true },
+  { what: ['Een chatbot schrijft een gedichtje over je kat', 'A chatbot writes a little poem about your cat'], yes: false },
+];
+
+/* ---------- Lagen van neuronen ---------- */
+export const INPUTS2: [number, number][] = [[0, 0], [0, 1], [1, 0], [1, 1]];
+export const xor = (x: number[]): boolean => x[0] + x[1] === 1;
+/** De gewichten liggen vast: neuron 1 telt de ingangen op, neuron 2 trekt ze eraf, de uitgang telt neuron 1 en 2 op. Jij kiest de drie drempels. */
+export const LAYER_W = { a: [1, 1], b: [-1, -1], out: [1, 1] } as const;
+export const LAYER_START: [number, number, number] = [2, 0, 2];
+export const LAYER_MIN = -2, LAYER_MAX = 3;
+export function layerNet(x: number[], th: readonly number[]): { a: boolean; b: boolean; out: boolean } {
+  const a = fires(x, [...LAYER_W.a], th[0]), b = fires(x, [...LAYER_W.b], th[1]);
+  return { a, b, out: fires([+a, +b], [...LAYER_W.out], th[2]) };
+}
+export const isXor = (th: readonly number[]): boolean => INPUTS2.every((x) => layerNet(x, th).out === xor(x));
+/** Kan één neuron met gewichten en drempel tussen -r en r een ANDERS zijn? (Nee.) */
+export function oneNeuronXor(r = 4): boolean {
+  for (let w0 = -r; w0 <= r; w0++) for (let w1 = -r; w1 <= r; w1++) for (let th = -r; th <= r; th++)
+    if (INPUTS2.every((x) => fires(x, [w0, w1], th) === xor(x))) return true;
+  return false;
+}
+
+/* ---------- Plaatjes herkennen ---------- */
+/** Een raster van 3 bij 3 puntjes, rij voor rij. Elk neuron zoekt een streep: plus op de streep, min ernaast. */
+export type Shape = 'staand' | 'liggend' | 'schuin';
+export const SHAPES: Shape[] = ['staand', 'liggend', 'schuin'];
+const LINES: Record<Shape, number[]> = { staand: [1, 4, 7], liggend: [3, 4, 5], schuin: [0, 4, 8] };
+export const PIXEL_THRESHOLD = 3;
+export const pixelWeights = (s: Shape): number[] => Array.from({ length: 9 }, (_, i) => (LINES[s].includes(i) ? 1 : -1));
+export const pixelSum = (grid: number[], s: Shape): number => neuronSum(grid, pixelWeights(s));
+export const pixelFires = (grid: number[], s: Shape): boolean => pixelSum(grid, s) >= PIXEL_THRESHOLD;
+export const shapeGrid = (s: Shape): number[] => Array.from({ length: 9 }, (_, i) => (LINES[s].includes(i) ? 1 : 0));
+
+/* ---------- Oefenen en toetsen ---------- */
+/** Na elke oefenronde: hoeveel procent goed op de oefenfoto's en op nieuwe toetsfoto's. */
+export const FIT_TRAIN = [42, 58, 70, 79, 86, 91, 95, 98, 100, 100];
+export const FIT_TEST = [40, 55, 66, 74, 79, 77, 73, 68, 64, 61];
+export const bestRound = (): number => FIT_TEST.indexOf(Math.max(...FIT_TEST)) + 1;
+
+/* ---------- Zo wordt een chatbot gemaakt ---------- */
+export const CHATBOT_STEPS: Words[] = [
+  ['Heel veel tekst verzamelen', 'Collect a huge amount of text'],
+  ['Leren het volgende stukje te raden (voortrainen)', 'Learn to guess the next piece (pre-training)'],
+  ['Bijleren met voorbeeldgesprekken', 'Learn more from example conversations'],
+  ['Mensen kiezen het betere antwoord, het model krijgt een beloning', 'People choose the better answer, the model gets a reward'],
+  ['Testen op fouten en gevaarlijke antwoorden', 'Test for mistakes and dangerous answers'],
+  ['Uitbrengen, en later een nieuwe versie maken', 'Release it, and make a new version later'],
+];
+export const CHATBOT_START = [3, 0, 5, 2, 4, 1];
+
+/* ---------- AI en de wereld ---------- */
+export const WORLD_ISSUES: Words[] = [['Vooroordeel', 'Bias'], ['Nepbeeld', 'Fake'], ['Stroom en water', 'Power and water'], ['Privacy', 'Privacy'], ['Wie is de maker?', 'Who is the maker?']];
+export const WORLD_CASES: { what: Words; right: number }[] = [
+  { what: ['Een AI kiest sollicitanten en leerde van oude keuzes, waarin vooral mannen werden gekozen', 'An AI picks job applicants and learned from old choices, in which mostly men were picked'], right: 0 },
+  { what: ['Een filmpje waarin een bekend iemand iets zegt wat die persoon nooit zei', 'A video in which a famous person says something they never said'], right: 1 },
+  { what: ['Een gebouw vol AI-computers gebruikt zoveel stroom als een kleine stad', 'A building full of AI computers uses as much power as a small town'], right: 2 },
+  { what: ['Een app bewaart alles wat je in de chat typt', 'An app stores everything you type in the chat'], right: 3 },
+  { what: ['Een AI tekent in de stijl van een tekenaar, die er niets voor krijgt', 'An AI draws in the style of an illustrator, who gets nothing for it'], right: 4 },
+  { what: ['Gezichtsherkenning werkt slechter bij mensen die weinig in de voorbeelden zaten', 'Face recognition works worse for people who were rare in the examples'], right: 0 },
+];

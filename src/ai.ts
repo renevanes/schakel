@@ -4,10 +4,11 @@
  */
 import { AI_CHAPTER, AI_LESSONS } from './content/ai-lessen';
 import type { Words } from './content/pc-lessen';
-import { AI_PROGRAM, BIKE, CORPUS, INPUTS3, LEARN_START, MUSIC_WAIT, SORT_TASKS, bestQuantum, bigrams, compile, firstWords, fires, followers, learnStep, learnedRight, majority, neuronSum, osStats, runLines, runProgram, schedule, setCode, type Bin, type Op, type Task } from './ai-core';
+import { AI_PROGRAM, BIKE, CHATBOT_START, CHATBOT_STEPS, CORPUS, FIT_TEST, FIT_TRAIN, INPUTS2, INPUTS3, LAYER_MAX, LAYER_MIN, LAYER_START, PIXEL_THRESHOLD, RULE_OR_LEARNED, SHAPES, WORLD_CASES, WORLD_ISSUES, bestRound, isXor, layerNet, pixelFires, pixelSum, pixelWeights, xor, type Shape, LEARN_START, MUSIC_WAIT, SORT_TASKS, bestQuantum, bigrams, compile, firstWords, fires, followers, learnStep, learnedRight, majority, neuronSum, osStats, runLines, runProgram, schedule, setCode, type Bin, type Op, type Task } from './ai-core';
 import { CODES } from './cpu8';
 import { icon } from './icons';
 import { lang, t } from './i18n';
+import { matchWidget, orderWidget, twoWayWidget } from './kijk-widgets';
 import { renderKijkLesson, type KijkSet, type Widget } from './pc';
 import './ai.css';
 
@@ -81,6 +82,75 @@ const WIDGETS: Record<string, Widget> = {
       draw();
     },
   },
+  regels: twoWayWidget(RULE_OR_LEARNED, ['list', () => t('Regels van een mens')], ['bulb', () => t('Geleerd uit voorbeelden')], () => t('Alles goed. Regels schrijft een mens, AI vindt ze in voorbeelden.')),
+  lagen: {
+    html: () => '<div class="ai-knobs" data-knobs></div><table class="ai-table" data-table></table><p data-lagen-say role="status"></p>',
+    mount: (root, done) => {
+      const th = [...LAYER_START];
+      const names = () => [t('Drempel neuron 1'), t('Drempel neuron 2'), t('Drempel uitgang')];
+      const draw = (focus?: string) => {
+        root.querySelector('[data-knobs]')!.innerHTML = names().map((n, i) => '<label><span>' + n + '</span>' + stepper('t' + i, th[i], n) + '</label>').join('');
+        const yn = (b: boolean) => (b ? t('ja') : t('nee'));
+        root.querySelector('[data-table]')!.innerHTML = '<thead><tr><th>A</th><th>B</th><th>' + t('Neuron 1') + '</th><th>' + t('Neuron 2') + '</th><th>' + t('Uitgang') + '</th><th>' + t('ANDERS') + '</th></tr></thead><tbody>' +
+          INPUTS2.map((x) => { const r = layerNet(x, th), ok = r.out === xor(x); return '<tr class="' + (ok ? 'ok' : 'bad') + '"><td>' + x[0] + '</td><td>' + x[1] + '</td><td>' + yn(r.a) + '</td><td>' + yn(r.b) + '</td><td>' + yn(r.out) + '</td><td>' + yn(xor(x)) + ' ' + (ok ? '✓' : '✗') + '</td></tr>'; }).join('') + '</tbody>';
+        const good = isXor(th);
+        root.querySelector('[data-lagen-say]')!.textContent = good ? t('Gelukt: neuron 1 is een OF, neuron 2 een NEN, en de uitgang een EN. Samen een ANDERS.') : t('Neuron 1 telt A + B, neuron 2 telt −A − B. Welk neuron moet OF worden, en welk NEN?');
+        if (focus) root.querySelector<HTMLElement>('[data-' + focus + ']')?.focus();
+        if (good) done();
+      };
+      root.onclick = (e) => {
+        const b = (e.target as HTMLElement).closest<HTMLElement>('button');
+        if (!b || !(b.dataset.up || b.dataset.dn)) return;
+        const i = +(b.dataset.up ?? b.dataset.dn)!.slice(1);
+        th[i] = Math.max(LAYER_MIN, Math.min(LAYER_MAX, th[i] + (b.dataset.up ? 1 : -1)));
+        draw((b.dataset.up ? 'up' : 'dn') + '="t' + i + '"');
+      };
+      draw();
+    },
+  },
+  pixels: {
+    html: () => '<div class="ai-pixrow"><div class="ai-pix" data-grid role="group" aria-label="' + t('Raster van 3 bij 3 puntjes') + '"></div><ul class="ai-finders" data-finders></ul></div><div class="row"><button type="button" class="btn" data-clear>' + icon('undo') + t('Maak leeg') + '</button></div><p data-pix-say role="status"></p>',
+    mount: (root, done) => {
+      const grid = Array(9).fill(0) as number[], seen = new Set<Shape>();
+      const label: Record<Shape, () => string> = { staand: () => t('Staande streep'), liggend: () => t('Liggende streep'), schuin: () => t('Schuine streep') };
+      const draw = (focus?: number) => {
+        root.querySelector('[data-grid]')!.innerHTML = grid.map((v, i) => '<button type="button" class="ai-dot' + (v ? ' on' : '') + '" data-px="' + i + '" aria-pressed="' + (v === 1) + '" aria-label="' + t('Puntje ') + (i + 1) + '"></button>').join('');
+        for (const s of SHAPES) if (pixelFires(grid, s)) seen.add(s);
+        root.querySelector('[data-finders]')!.innerHTML = SHAPES.map((s) => {
+          const sum = pixelSum(grid, s), yes = pixelFires(grid, s);
+          return '<li class="' + (yes ? 'ok' : '') + '"><span class="ai-mini" aria-hidden="true">' + pixelWeights(s).map((wt) => '<i class="' + (wt > 0 ? 'p' : 'm') + '">' + (wt > 0 ? '+' : '−') + '</i>').join('') + '</span><span><b>' + label[s]() + '</b><br>' + t('som') + ' ' + sum + ' · ' + (yes ? t('ja') : t('nee')) + (seen.has(s) ? ' ✓' : '') + '</span></li>';
+        }).join('');
+        root.querySelector('[data-pix-say]')!.textContent = seen.size === SHAPES.length ? t('Alle drie gevonden. Zo zoekt de eerste laag van een beeldherkenner naar streepjes.') : seen.size + t(' van 3 neuronen zeiden al een keer ja.');
+        if (focus !== undefined) root.querySelector<HTMLElement>('[data-px="' + focus + '"]')?.focus();
+        if (seen.size === SHAPES.length) done();
+      };
+      root.onclick = (e) => {
+        const b = (e.target as HTMLElement).closest<HTMLElement>('button');
+        if (!b) return;
+        if (b.dataset.px) { const i = +b.dataset.px; grid[i] = 1 - grid[i]; draw(i); }
+        else if ('clear' in b.dataset) { grid.fill(0); draw(); }
+      };
+      draw();
+    },
+  },
+  toetsen: {
+    html: () => '<label class="field pc-range"><span>' + t('Oefenrondes') + ': <b data-r></b></span><input type="range" min="1" max="' + FIT_TRAIN.length + '" step="1" value="1" data-round></label>' +
+      '<div class="ai-fit" data-fit aria-hidden="true"></div><p class="ai-legend"><span><i class="t-oefen"></i>' + t('Oefenfoto’s') + '</span><span><i class="t-toets"></i>' + t('Nieuwe toetsfoto’s') + '</span></p><p data-fit-say role="status"></p>',
+    mount: (root, done) => {
+      const input = root.querySelector<HTMLInputElement>('[data-round]')!, best = bestRound();
+      const show = () => {
+        const r = +input.value;
+        root.querySelector('[data-r]')!.textContent = String(r);
+        root.querySelector('[data-fit]')!.innerHTML = FIT_TRAIN.map((a, i) => '<span class="' + (i + 1 === r ? 'cur' : '') + '"><i class="t-oefen" style="height:' + a + '%"></i><i class="t-toets" style="height:' + FIT_TEST[i] + '%"></i></span>').join('');
+        const a = FIT_TRAIN[r - 1], b = FIT_TEST[r - 1];
+        root.querySelector('[data-fit-say]')!.textContent = t('Oefenfoto’s ') + a + t('% goed, nieuwe foto’s ') + b + '%. ' +
+          (r === best ? t('Hier is het netwerk het best op nieuwe foto’s. Stop hier met oefenen.') : r < best ? t('Het netwerk wordt nog beter. Oefen verder.') : t('De oefenscore stijgt, maar op nieuwe foto’s gaat het slechter: overleren.'));
+        if (r === best) done();
+      };
+      input.oninput = show;
+      show();
+    },
+  },
   learn: {
     html: () => '<p class="pc-big" data-weights></p><table class="ai-table" data-table></table><div class="row"><button type="button" class="btn primary" data-step>' + icon('step') + t('Leer één voorbeeld') + '</button><button type="button" class="btn" data-round>' + icon('next') + t('Leer een hele ronde') + '</button><button type="button" class="btn" data-restart>' + icon('undo') + t('Begin opnieuw') + '</button></div><p data-learn-say role="status"></p>',
     mount: (root, done) => {
@@ -135,6 +205,8 @@ const WIDGETS: Record<string, Widget> = {
       draw();
     },
   },
+  chatbot: orderWidget(CHATBOT_STEPS, CHATBOT_START, () => t('Goed zo. Eerst taal leren uit tekst, dan leren van mensen, dan testen.')),
+  wereld: matchWidget(WORLD_CASES, () => WORLD_ISSUES.map(w)),
   check: {
     html: () => '<ol class="ai-prog" data-prog></ol><div class="row"><button type="button" class="btn primary" data-run>' + icon('play') + t('Laat lopen') + '</button></div><p class="pc-big" data-out role="status"></p>',
     mount: (root, done) => {

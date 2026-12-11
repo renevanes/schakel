@@ -4,17 +4,18 @@ import { nl } from '../src/content/nl';
 import { en } from '../src/content/en';
 import { AI_CHAPTER_ID, AI_LESSONS } from '../src/content/ai-lessen';
 import { currentPath, pathItems, pathOf } from '../src/paths';
+import { CHATBOT_START, CHATBOT_STEPS, FIT_TEST, FIT_TRAIN, LAYER_START, RULE_OR_LEARNED, SHAPES, WORLD_CASES, WORLD_ISSUES, bestRound, isXor, oneNeuronXor, pixelFires, shapeGrid } from '../src/ai-core';
 import { AI_PROGRAM, BIKE, CORPUS, INPUTS3, LEARN_START, MUSIC_WAIT, SORT_TASKS, bestQuantum, bigrams, compile, firstWords, followers, isMajority, learnStep, learnedRight, osStats, runLines, runProgram, schedule, setCode } from '../src/ai-core';
 
 describe('Van opdracht tot AI', () => {
-  it('heeft zeven kijklessen met uitleg, een proefje en vragen, in het Nederlands en het Engels', () => {
-    expect(AI_LESSONS).toHaveLength(7);
-    expect(new Set(AI_LESSONS.map((l) => l.slug)).size).toBe(7);
-    expect(new Set(AI_LESSONS.map((l) => l.widget.w)).size).toBe(7);
+  it('heeft dertien kijklessen met uitleg, een proefje en vragen, in het Nederlands en het Engels', () => {
+    expect(AI_LESSONS).toHaveLength(13);
+    expect(new Set(AI_LESSONS.map((l) => l.slug)).size).toBe(13);
+    expect(new Set(AI_LESSONS.map((l) => l.widget.w)).size).toBe(13);
     const src = readFileSync('src/ai.ts', 'utf8');
     for (const l of AI_LESSONS) {
       expect(l.slug).toMatch(/^ai-[a-z0-9-]+$/);
-      expect(src, l.widget.w).toContain('\n  ' + l.widget.w + ': {');
+      expect(src, l.widget.w).toContain('\n  ' + l.widget.w + ': ');
       expect(l.cards.length, l.slug).toBeGreaterThanOrEqual(3);
       expect(l.quiz.length, l.slug).toBeGreaterThanOrEqual(3);
       const words = [l.title, l.goal, l.learn, l.widget.h, l.widget.p, l.widget.goal, ...l.cards.flatMap((c) => [c.h, c.p]), ...l.quiz.flatMap((q) => [q.q, q.why, ...q.opts])];
@@ -73,5 +74,30 @@ describe('Van opdracht tot AI', () => {
     expect(runProgram(AI_PROGRAM)).toEqual({ out: 18, halted: true });
     expect(runProgram(setCode(AI_PROGRAM, 1, 2))).toEqual({ out: 42, halted: true });
     expect(new Set(SORT_TASKS.map((x) => x.bin)).size).toBe(3);
+  });
+  it('regels of geleerd: van allebei vier voorbeelden', () => {
+    expect(RULE_OR_LEARNED.filter((x) => x.yes)).toHaveLength(4);
+    expect(RULE_OR_LEARNED.filter((x) => !x.yes)).toHaveLength(4);
+  });
+  it('één neuron kan geen ANDERS zijn, drie neuronen in twee lagen wel', () => {
+    expect(oneNeuronXor()).toBe(false);
+    expect(isXor(LAYER_START)).toBe(false);
+    expect(isXor([1, -1, 2])).toBe(true);
+  });
+  it('elke streepzoeker zegt alleen ja bij zijn eigen streep', () => {
+    for (const s of SHAPES) for (const g of SHAPES) expect(pixelFires(shapeGrid(g), s), s + ' bij ' + g).toBe(s === g);
+    expect(pixelFires(Array(9).fill(1), 'staand')).toBe(false);
+  });
+  it('oefenen en toetsen: de oefenscore stijgt, de toetsscore heeft een top in het midden', () => {
+    expect(FIT_TRAIN.every((v, i) => i === 0 || v >= FIT_TRAIN[i - 1])).toBe(true);
+    expect(FIT_TEST).toHaveLength(FIT_TRAIN.length);
+    expect(bestRound()).toBeGreaterThan(1);
+    expect(bestRound()).toBeLessThan(FIT_TRAIN.length);
+  });
+  it('de chatbotstappen beginnen door elkaar, en elk geval van AI en de wereld heeft een bestaand probleem', () => {
+    expect([...CHATBOT_START].sort()).toEqual(CHATBOT_STEPS.map((_, i) => i));
+    expect(CHATBOT_START.some((s, i) => s !== i)).toBe(true);
+    for (const c of WORLD_CASES) expect(WORLD_ISSUES[c.right]).toBeTruthy();
+    expect(new Set(WORLD_CASES.map((c) => c.right)).size).toBe(WORLD_ISSUES.length);
   });
 });
