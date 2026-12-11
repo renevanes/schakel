@@ -82,7 +82,7 @@ import { nl } from '../src/content/nl';
 describe('de theorie-inhoud', () => {
   const mods = theory.flatMap((p) => p.modules);
   it('heeft dertig modules, van stroom en spanning tot de processor, elk met kaarten en minstens drie vragen', () => {
-    expect(mods).toHaveLength(39);
+    expect(mods).toHaveLength(40);
     for (const m of mods) { expect(m.cards.length, m.slug).toBeGreaterThanOrEqual(3); expect(m.quiz.length, m.slug).toBeGreaterThanOrEqual(3); }
   });
   it('heeft voor elke kaart en vraag een Engelse tekst met evenveel antwoorden', () => {

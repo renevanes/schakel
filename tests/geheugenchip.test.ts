@@ -69,7 +69,7 @@ describe('geheugen dat blijft', () => {
 });
 
 /** Eén chip met voeding links en rechts; elke ingang is een omzetdraadje, elke uitgang een lampje. */
-function single(type: '74HC157' | '74HC138', inputs: Record<number, string>, outputs: number[], pins: number): Circuit {
+function single(type: '74HC157' | '74HC138' | '74HC148', inputs: Record<number, string>, outputs: number[], pins: number): Circuit {
   const half = pins / 2, hole = (n: number, col: 'a' | 'j') => col + (n <= half ? n : pins + 1 - n);
   const parts: Part[] = [PWR('L'), W('L+:40', 'R+:40'), W('L-:41', 'R-:41'), CHIP(type, 1, 'U'), W('a' + half, 'L-'), W('j1', 'R+')];
   for (const [n, id] of Object.entries(inputs)) { const p = +n; parts.push(TG(hole(p, p <= half ? 'a' : 'j'), id, p <= half ? 'L' : 'R')); }
@@ -99,5 +99,27 @@ describe('vertaler 74HC138', () => {
   it('houdt alles hoog als hij niet aan staat', () => {
     const l = settle(c, { ...numState('A', 2, 3), E3: false }).leds;
     expect(ys.every((p) => l['Y' + p] === 1)).toBe(true);
+  });
+});
+
+describe('toetsenchip 74HC148', () => {
+  /* Ingangen I0-I7 op pootje 10-13 en 1-4, EI op 5. Uitgangen A0, A1, A2 (9, 7, 6), GS (14) en EO (15). */
+  const c = single('74HC148', { 10: 'I0', 11: 'I1', 12: 'I2', 13: 'I3', 1: 'I4', 2: 'I5', 3: 'I6', 4: 'I7', 5: 'EI' }, [9, 7, 6, 14, 15], 16);
+  const all = (extra: State): State => ({ I0: true, I1: true, I2: true, I3: true, I4: true, I5: true, I6: true, I7: true, ...extra });
+  const out = (st: State) => { const l = settle(c, st).leds; return { a: (l.Y9 ? 0 : 1) + (l.Y7 ? 0 : 2) + (l.Y6 ? 0 : 4), gs: l.Y14, eo: l.Y15 }; };
+  it('geeft het nummer van de hoogste toets die laag is', () => {
+    expect(out(all({ I5: false }))).toEqual({ a: 5, gs: 0, eo: 1 });
+    expect(out(all({ I2: false, I6: false }))).toEqual({ a: 6, gs: 0, eo: 1 });
+  });
+  it('zegt met eo dat niemand drukt, en zwijgt met ei hoog', () => {
+    expect(out(all({}))).toEqual({ a: 0, gs: 1, eo: 0 });
+    expect(out(all({ EI: true, I3: false }))).toEqual({ a: 0, gs: 1, eo: 1 });
+  });
+});
+
+describe('het toetsenbord', () => {
+  it('rekent zonder fouten na', () => {
+    const L = computer().nl.find((l) => l.slug === 'het-toetsenbord')!;
+    expect(checkCircuit(L)).toEqual([]);
   });
 });

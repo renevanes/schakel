@@ -2535,6 +2535,8 @@ export const ui: Record<string, string> = {
   "Een vol emmertje zakt in {n} tikken onder de helft. Je ververst om de {k} tikken. Blijft de 1 bewaard?": "A full bucket drops below half in {n} ticks. You refresh every {k} ticks. Is the 1 kept?",
   "Je ververst na {k} tikken, voordat hij na {n} tikken onder de helft zakt.": "You refresh after {k} ticks, before it drops below half after {n} ticks.",
   "geheugen dat blijft (EEPROM)": "memory that lasts (EEPROM)",
+  "Je typt {a} en daarna {b}. Welk getal laten de groene lampjes zien?": "You type {a} and then {b}. Which number do the green lights show?",
+  "De eerste toets schuift op: {a} × 16 = {x}. Daar komt {b} bij: {v}.": "The first key shifts up: {a} × 16 = {x}. Then {b} is added: {v}.",
   "werkgeheugen (RAM)": "working memory (RAM)",
   "Niets meer: het is weg": "Nothing any more: it is gone",
   "Op plek {p} van het {k} staat {v}. Je haalt de stroom eraf en zet hem weer aan. Wat staat er op plek {p}?": "Place {p} of the {k} holds {v}. You take the power off and switch it on again. What is at place {p}?",

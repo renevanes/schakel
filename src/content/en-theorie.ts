@@ -499,6 +499,19 @@ export const theoryEn: Record<string, TheoryText> = {
       ['Why does the program keep the answer so far at a place?', ['There is only one working number, and the counter needs it too', 'To save power', 'It does not need to'], 'The working number is also used to count the counter down. That is why the answer goes to place 13 for a while.'],
     ],
   },
+  'toetsen-worden-getallen': {
+    title: 'Keys become numbers', sub: 'The keyboard',
+    cards: [
+      ['Every key a number', 'Sixteen keys fit exactly in four bits: 0 to 15. A key chip sees which key is low and says its number.'],
+      ['Shifting along', 'At every key the typed number shifts up four bits: what was there becomes 16 times bigger, and the new key is added. Two keys fill one number from 0 to 255 this way.'],
+      ['Bouncing', 'A button makes contact a few times on one press. A brake and a disc make the computer wait a moment, so one press is one key.'],
+    ],
+    quiz: [
+      ['You type 1 and then 8. Which number do you get?', ['24', '18', '9'], '1 × 16 + 8 = 24. That is the instruction Load place 8.'],
+      ['You press key 3 and key 12 at the same time. What does the key chip pass on?', ['12: the highest wins', '3: the lowest wins', '15: they add up'], 'The 74HC148 gives priority to the highest key.'],
+      ['Why is there a disc at the tick of the keyboard?', ['So one press is one tick', 'To save power', 'To make the keys light up'], 'Without the disc the button bounces and one press sometimes shifts twice.'],
+    ],
+  },
   'geheugen-zonder-stroom': {
     title: 'Memory without power', sub: 'Working memory and EEPROM',
     cards: [

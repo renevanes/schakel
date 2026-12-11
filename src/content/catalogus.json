@@ -618,6 +618,20 @@
         }
       ]
     },
+    "c148": {
+      "naam": "Toetsenchip 74HC148",
+      "merk": "Texas Instruments",
+      "typenummer": "SN74HC148N",
+      "aanbod": [
+        {
+          "winkel": "DigiKey",
+          "url": "https://www.digikey.nl/en/products/detail/texas-instruments/SN74HC148N/376979",
+          "prijs": 1.09,
+          "bestelnummer": "296-8233-5-ND",
+          "nagekeken": "2026-12-11"
+        }
+      ]
+    },
     "eeprom": {
       "naam": "Geheugen dat blijft AT28C256",
       "merk": "Microchip",

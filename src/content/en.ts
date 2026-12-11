@@ -72,6 +72,7 @@ const parts: Record<string, [string, string, string, string?]> = {
   c32: ['Block 74HC32', 'Four gatekeepers that say yes when at least one input says yes (OR).', '14 legs, DIP', 'On December 6, 2026 neither shop had it in stock. Expect a few weeks of delivery time.'],
   c157: ['Block 74HC157', 'A chooser: lets four lights through from one side or the other. For the computer of Schakel.', '16 legs, DIP'],
   c138: ['Block 74HC138', 'A translator: turns a number of three lights into one line per number. For the computer of Schakel.', '16 legs, DIP'],
+  c148: ['Block 74HC148', 'A key chip: turns eight keys into one number. The highest key you press wins. Two together make sixteen keys.', '16 legs, DIP'],
   c245: ['Block 74HC245', 'A little gate for eight wires that can open or close. Closed, it leaves the wires free for another chip.', '20 legs, DIP'],
   sram: ['Memory chip AS6C1008', 'The memory chip of the computer of Schakel. It remembers over a hundred thousand numbers; the computer uses 16.', '32 legs, wide (600 mil)', 'Wider than the other blocks: its legs go in columns c and g.'],
   eeprom: ['Lasting memory AT28C256', 'Memory that lasts (EEPROM): keeps your program even when the power goes off. It fits in the place of the memory chip.', '28 legs, wide (600 mil)', 'Just as wide as the memory chip: it sits in columns c and g, two rows lower.'],

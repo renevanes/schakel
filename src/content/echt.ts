@@ -46,4 +46,5 @@ export const realWorld: Record<string, RealWorld> = {
   'springen-bewaren-en-stoppen': { icon: 'washer', nl: 'Een wasmachine spoelt opnieuw tot het water schoon is.', en: 'A washing machine rinses again until the water is clean.' },
   'jouw-programma': { icon: 'cpu', nl: 'Elke app is zo gemaakt: simpele opdrachten, slim achter elkaar.', en: 'Every app is made like this: simple instructions, cleverly in a row.' },
   'geheugen-dat-blijft': { icon: 'chip', nl: 'Je laptop bewaart zijn programma’s zo: in geheugen dat blijft, ook zonder stroom.', en: 'Your laptop keeps its programs like this: in memory that lasts, even without power.' },
+  'het-toetsenbord': { icon: 'chip', nl: 'Onder elk toetsenbord zit een chipje dat van elke toets een nummer maakt.', en: 'Under every keyboard sits a little chip that turns every key into a number.' },
 };

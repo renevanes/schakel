@@ -23,6 +23,7 @@ const chips: Record<string, string> = {
   '74HC245': 'c245',
   AS6C1008: 'sram',
   AT28C256: 'eeprom',
+  '74HC148': 'c148',
 };
 /** compact: kleine kaartjes naast elkaar (voor het voorblad van een les), anders een lijst met uitleg per onderdeel. */
 export function benchList(lesson: Lesson, compact = false): string {
