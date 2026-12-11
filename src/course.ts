@@ -5,10 +5,10 @@ import './course.css';
 
 /**
  * De leerlijn zit sinds de samenvoeging in de lessen zelf (zie lesson-theory.ts).
- * Hier staat alleen nog het proefje met de hele machine, voor de pagina Oefenen.
+ * Hier staat alleen nog het proefje met de hele machine: de opwarmer bovenaan hoofdstuk 5 (Computer) van Computer bouwen.
  */
 export const machineTeaser = (): string =>
-  '<details class="course-teaser card"><summary><span class="course-emblem" aria-hidden="true">' + courseSymbol('programma') + '</span><span><b>' + t('Probeer alvast het eindresultaat') + '</b><small>' + t('Kijk wat er gebeurt als je dezelfde machine een andere volgorde geeft.') + '</small></span></summary>' +
+  '<details class="course-teaser card"><summary><span class="course-emblem" aria-hidden="true">' + courseSymbol('programma') + '</span><span><b>' + t('Opwarmer: een machine met vier opdrachten') + '</b><small>' + t('Kijk wat er gebeurt als je dezelfde machine een andere volgorde geeft. In dit hoofdstuk bouw je hem zelf.') + '</small></span></summary>' +
   '<p>' + t('Tik vier keer op Volgende tik. Kijk naar het scherm. Kies daarna Andere volgorde en probeer het nog eens. Je hoeft nu nog niet te snappen hoe het werkt.') + '</p><div data-course-intro></div></details>';
 
 export function prepareMachineTeaser(): void {

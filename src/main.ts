@@ -50,11 +50,12 @@ import { pathOfLesson } from './paths';
 import { leaveCode, renderCodeLab, renderCodeLesson } from './code';
 import { renderSamen } from './samen';
 import { renderGroups } from './groep';
-import { levelName, levelOf } from './levels';
+import { levelPill, levelOf } from './levels';
 import { renderPuzzle } from './puzzle';
 import { boardExplorer, computerSim, renderAbout, renderCity, renderDiploma, renderWorkshop, renderHome, renderLearn, renderPath, renderLevel, renderMore, renderNews, renderOrder, renderProgress } from './pages';
 import { stepArts } from './step-art';
 import { termArt } from './term-art';
+import { wireTips } from './tips';
 import { digitSvg, metaBadges, ioFigure, loopFigure, partStrip, predictFigure, readAloud, screenHero, storyFigure } from './visuals';
 import { lessonGuide, $, C, LED_CSS, VERSION, install, uiIcon, lessonById, linkTerms, partRow, rich, save, store, view } from './shared';
 import { newChipNote, priorKnowledge, renderGlossary, renderSearch, renderTerm, termSheet } from './begrippen';
@@ -251,7 +252,7 @@ function renderLesson(id: number, work?: 'real' | 'digital'): void {
       case 'doel': {
         /* Het voorblad: waar gaat de les over, wat heb je nodig, en één grote knop om te beginnen. */
         const hero = lessonScene(L,st,out,sam.floor,false,false) || ioFigure(L) || storyFigure(L) || screenHero(L) || loopFigure(L);
-        return '<div class="les-cover"><div class="cover-text stack"><div class="row pills"><span class="pill">' + t('Les ') + (C.lessons.indexOf(L) + 1) + '</span>' + (L.own ? '<span class="pill own">' + t('Je bouwt hier zelf wat er in een chip zit') + '</span>' : '') + (store.done[L.slug] ? '<span class="pill ok">' + t('Klaar') + '</span>' : '') + '<a class="pill level-pill" href="#niveau">' + levelName(level) + '</a></div>' +
+        return '<div class="les-cover"><div class="cover-text stack"><div class="row pills"><span class="pill">' + t('Les ') + (C.lessons.indexOf(L) + 1) + '</span>' + (L.own ? '<span class="pill own">' + t('Je bouwt hier zelf wat er in een chip zit') + '</span>' : '') + (store.done[L.slug] ? '<span class="pill ok">' + t('Klaar') + '</span>' : '') + levelPill(level) + '</div>' +
           '<h1>' + L.title + '</h1>' + (level !== 'ontdekker' ? '<p class="tech-name">' + L.tech + '</p>' : '') + '<p class="lead">' + L.goal + '</p>' + (level !== 'ontdekker' ? '<p class="learn-line"><b>' + t('Dit leer je: ') + '</b>' + L.intro.learn + '</p>' : '') +
           metaBadges(L, true) + newChipNote(L) + priorKnowledge(L) +
           buildChoice(L) +
@@ -535,7 +536,9 @@ document.addEventListener('click', (e) => {
   if (hit && C.glossary[hit.dataset.term!]) {
     sheetBox.innerHTML = termSheet(hit.dataset.term!);
     sheet.classList.add('open');
-    $('#sheet-close').focus();
+    /* Altijd bovenaan beginnen: de focus op Sluiten (onderaan) mag het vel niet naar beneden schuiven. */
+    $('#sheet-close').focus({ preventScroll: true });
+    sheetBox.scrollTop = 0;
   } else if (target === sheet || target.id === 'sheet-close' || target.closest('#sheet a')) sheet.classList.remove('open');
 });
 document.addEventListener('keydown', (e) => { if (e.key === 'Escape') sheet.classList.remove('open'); });
@@ -645,6 +648,7 @@ langButton.onclick = () => setLang(lang === 'nl' ? 'en' : 'nl');
 if ('serviceWorker' in navigator && import.meta.env.PROD && !/SchakelApp\//.test(navigator.userAgent)) navigator.serviceWorker.register('./sw.js').catch(() => { /* geen melding nodig */ });
 window.addEventListener('beforeinstallprompt', (e) => { e.preventDefault(); install.event = e as unknown as { prompt(): Promise<unknown> }; if (location.hash === '#meer') route(); });
 window.addEventListener('hashchange', route);
+wireTips();
 /* Waar ook een chipnaam op het scherm komt: zet erachter wat de chip is (chip-view.ts). Eén keer per beeld, na de wijzigingen. */
 let chipFrame = 0;
 new MutationObserver(() => { if (!chipFrame) chipFrame = requestAnimationFrame(() => { chipFrame = 0; annotateChips(document.body); }); }).observe(document.body, { childList: true, subtree: true, characterData: true });

@@ -17,7 +17,7 @@ import { samPanel, wireSam } from './sam-schrijft';
 import { flashButton, flashNote, runFlash } from './board-flash';
 import { icon } from './icons';
 import { lang, t } from './i18n';
-import { levelName, levelOf } from './levels';
+import { levelPill, levelOf } from './levels';
 import { earn } from './rewards';
 import { lessonTop, phaseBar, type PhaseGroup } from './lesson-kind';
 import { pace, setPace } from './lesson-theory';
@@ -391,7 +391,7 @@ export function renderCodeLesson(slug: string): void {
   view.innerHTML =
     lessonTop(home, w(L.title), '') +
     '<section id="card" class="stack code-lesson">' +
-    '<div class="stack code-phase" data-phase="doel"><div class="row pills"><span class="pill">' + t('Les ') + (i + 1) + t(' van ') + list.length + '</span>' + (solved ? '<span class="pill ok">' + t('Klaar') + '</span>' : '') + '<a class="pill level-pill" href="#niveau">' + levelName(level) + '</a></div>' +
+    '<div class="stack code-phase" data-phase="doel"><div class="row pills"><span class="pill">' + t('Les ') + (i + 1) + t(' van ') + list.length + '</span>' + (solved ? '<span class="pill ok">' + t('Klaar') + '</span>' : '') + levelPill(level) + '</div>' +
       '<h1>' + w(L.title) + '</h1><p class="lead">' + w(L.goal) + '</p>' + (lv ? '<p class="learn-line"><b>' + t('Dit leer je: ') + '</b>' + w(lv.learn) + '</p>' : '') +
       '<div class="code-hero">' + (L.world ? arenaSvg(L.world) : isEsp32(L.kit) ? esp32Svg() : isPico(L.kit) ? picoSvg() : boardSvg()) + '</div>' +
       (L.world ? '<p class="note">' + w(ROBOT_NOTE) + '</p>' : L.kit ? '<p class="note">' + w(isEsp32(L.kit) ? ESP32_NOTE : isPico(L.kit) ? PICO_NOTE : SENSOR_NOTE) + '</p>' : '') + '<div class="pace-slot">' + paceCard() + '</div></div>' +
