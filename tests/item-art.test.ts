@@ -1,0 +1,28 @@
+import { describe, expect, it } from 'vitest';
+import { nl } from '../src/content/nl';
+import { AI_LESSONS } from '../src/content/ai-lessen';
+import { DIEP_LESSONS } from '../src/content/diep-lessen';
+import { NET_LESSONS } from '../src/content/netwerk-lessen';
+import { PC_LESSONS } from '../src/content/pc-lessen';
+import { PCB_LESSONS } from '../src/content/pcbouw-lessen';
+import { REKEN_LESSONS } from '../src/content/reken-lessen';
+import { codeSet } from '../src/paths';
+import { buildThumb, codeThumb, kijkThumb, lessonArtId } from '../src/item-art';
+
+describe('het plaatje van elke les in de lesoverzichten', () => {
+  it('geeft elke bouwles een eigen tekening, en Je spullen en Het prikbord verschillen', () => {
+    for (const L of nl.lessons) expect(buildThumb(L), L.slug).toMatch(/class="lthumb wide[^"]*"[\s\S]*<svg/);
+    const id = (slug: string) => lessonArtId(nl.lessons.find((l) => l.slug === slug)!);
+    expect(id('je-spullen')).not.toBe(id('het-prikbord'));
+  });
+  it('geeft elke kijkles de tekening van zijn eerste uitlegkaart', () => {
+    for (const L of [...DIEP_LESSONS, ...NET_LESSONS, ...AI_LESSONS, ...PC_LESSONS, ...PCB_LESSONS, ...REKEN_LESSONS]) expect(kijkThumb(L.slug), L.slug).toContain('ta-thumb');
+  });
+  it('geeft elke programmeerles een plaatje van wat het programma doet', () => {
+    for (const key of ['programmeren', 'robots', 'sensoren', 'pico', 'esp32']) for (const L of codeSet(key).lessons) {
+      const html = codeThumb(L);
+      expect(html, L.slug).toMatch(/lthumb wide code-thumb[\s\S]*<svg/);
+      expect(html).not.toMatch(/role="img"|NaN|undefined/);
+    }
+  });
+});
