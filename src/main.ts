@@ -1,3 +1,5 @@
+import { reducedMotion } from './display-settings';
+import { renderDisplay } from './display-view';
 import { kindTag, lessonTop, phaseBar, workModes, type LessonKind, type PhaseGroup } from './lesson-kind';
 import { renderLesdoelen } from './lesdoelen';
 import { parseCourseHash, parseLessonHash } from './course-route';
@@ -204,7 +206,6 @@ function renderLesson(id: number, work?: 'real' | 'digital'): void {
   let sceneBoard = false;
   const example = sceneExamples[L.slug];
   let exampleIndex = -1, exampleTimer: ReturnType<typeof setTimeout> | undefined;
-  const reducedMotion = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   const clearExample = () => {
     clearTimeout(exampleTimer);
     exampleTimer = undefined;
@@ -524,7 +525,7 @@ function bitsGame(el: HTMLElement): void {
     const number = $('#bnum', el);
     const changed = number.textContent !== String(val);
     number.textContent = String(val);
-    if (changed && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) number.animate([{opacity:.55},{opacity:1}], {duration:280,easing:'ease-out'});
+    if (changed && !reducedMotion()) number.animate([{opacity:.55},{opacity:1}], {duration:280,easing:'ease-out'});
     $('#bsum', el).textContent = t('In lampjes: ') + on.join('') + (terms.length ? ' = ' + terms.join(' + ') : '');
     if (val === target) { $('#bgoal', el).textContent = t('Goed! ') + target + t(' gemaakt. Tik op een lampje voor een nieuwe opdracht.'); target = 1 + ((target * 7 + 3) % 31); }
     else $('#bgoal', el).textContent = t('Opdracht: maak het getal ') + target + '.';
@@ -571,6 +572,7 @@ const PAGES: Record<string, { tab: string; render: () => void; sub?: boolean }> 
   'wachtwoord-vergeten': { tab: 'meer', render: renderAuth },
   inlogcode: { tab: 'meer', render: renderAuth },
   meer: { tab: 'meer', render: renderMore },
+  weergave: { tab: 'meer', render: renderDisplay, sub: true },
   voortgang: { tab: 'meer', render: renderProgress, sub: true },
   nieuw: { tab: 'meer', render: renderNews, sub: true },
   over: { tab: 'meer', render: renderAbout, sub: true },

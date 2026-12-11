@@ -1,3 +1,4 @@
+import { reducedMotion } from './display-settings';
 import { selectTextField } from './text-focus';
 import { canResetLocalProgress, progressReset } from './progress-reset';
 import { goalsSection } from './bouwopdrachten-view';
@@ -618,6 +619,7 @@ export function renderMore(): void {
   view.innerHTML = '<section class="stack"><h1>' + t('Meer') + '</h1>' +
     '<h2 class="more-head">' + t('Jij') + '</h2><ul class="tiles">' +
     item('#account', t('Mijn bouwprofiel'), t('Wissel van bouwer of open je account'), 'profiel') +
+    item('#weergave', t('Weergave en leesbaarheid'), t('Licht of donker, grotere tekst en minder beweging'), 'over') +
     item('#voortgang', t('Mijn voortgang'), t('Wat je gedaan hebt, en meenemen naar een ander toestel'), 'voortgang') +
     item('#werkplaats', t('Mijn werkplaats'), t('Wat je echt gebouwd hebt, met foto, en je rangen. Te delen met een link.'), 'bouwen') +
     item('#stad', t('Schakelstad'), t('Je voortgang als kaart: elk pad een wijk, elke les een gebouw'), 'leren') +
@@ -685,7 +687,7 @@ export function boardExplorer(el: HTMLElement): void {
     const b = (e.target as HTMLElement).closest<HTMLElement>('.hole');
     if (!b) return;
     const c = b.dataset.c!, r = b.dataset.r!, rail = c.length === 2, left = 'abcde'.includes(c);
-    const animated = !window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const animated = !reducedMotion();
     el.querySelectorAll<HTMLElement>('.hole').forEach((h) => {
       const hc = h.dataset.c!, same = rail ? hc === c : hc.length === 1 && h.dataset.r === r && 'abcde'.includes(hc) === left;
       h.classList.toggle('on', same);
