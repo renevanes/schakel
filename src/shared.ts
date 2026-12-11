@@ -1,3 +1,4 @@
+import { withoutLearningProgress } from './progress-core';
 import { scoped } from './profiles';
 import { emptyLog, mergeLog, type BuilderLog } from './reward-core';
 import type { PracticeLog } from './practice-core';
@@ -58,6 +59,15 @@ loadProfile();
 /** Wie wil weten dat de voortgang veranderd is, zoals de synchronisatie met een Schakel-account. */
 export const afterSave: (() => void)[] = [];
 export const save = (): void => { try { localStorage.setItem(scoped(KEY), JSON.stringify(store)); } catch { /* idem */ } afterSave.forEach((f) => f()); };
+
+/** Schrijf eerst de reset weg; bij geblokkeerde browseropslag blijft de voortgang intact. */
+export function resetLearningProgress(): boolean {
+  const clean = withoutLearningProgress(store);
+  try { localStorage.setItem(scoped(KEY), JSON.stringify(clean)); } catch { return false; }
+  for (const key of Object.keys(store) as (keyof Store)[]) if (!(key in clean)) delete store[key];
+  Object.assign(store, clean);
+  return true;
+}
 
 export const $ = <E extends HTMLElement>(sel: string, el: ParentNode = document): E => el.querySelector<E>(sel)!;
 export const view = $('#view');
