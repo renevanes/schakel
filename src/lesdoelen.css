@@ -1,0 +1,14 @@
+.ld-goals { list-style: none; margin: 0; padding: 0; display: grid; gap: 18px; }
+.ld-goals > li { min-width: 0; }
+.ld-goals h2 { font-size: 18px; margin: 0 0 4px; display: flex; gap: 8px; align-items: baseline; }
+.ld-code { font: 700 14px var(--mono); color: var(--muted); flex: none; }
+.ld-paths { list-style: none; margin: 8px 0 0; padding: 0; display: grid; gap: 8px; }
+.ld-paths li { display: grid; grid-template-columns: 1fr auto; gap: 2px 10px; align-items: center; padding: 8px 10px; border-left: 4px solid var(--pad, var(--brand)); background: var(--bg); border-radius: 8px; min-width: 0; }
+.ld-paths a { display: flex; gap: 8px; align-items: center; color: var(--ink); text-decoration: none; min-height: 32px; min-width: 0; }
+.ld-paths a b { overflow-wrap: anywhere; }
+.ld-paths small { grid-column: 1 / -1; color: var(--muted); }
+.ld-dot { width: 12px; height: 12px; border-radius: 50%; background: var(--pad, var(--brand)); flex: none; }
+.ld-cover { font: 700 12px var(--body); padding: 3px 9px; border-radius: 99px; border: 1.5px solid var(--line); }
+.ld-goed { background: var(--pad, var(--brand)); border-color: var(--pad, var(--brand)); color: var(--surface); }
+.ld-tabs { flex-wrap: wrap; overflow: visible; }
+.ld-tabs [role="tab"] { flex: 1 1 auto; display: block; text-align: center; }

@@ -1,4 +1,5 @@
 import { kindTag, lessonTop, phaseBar, workModes, type LessonKind, type PhaseGroup } from './lesson-kind';
+import { renderLesdoelen } from './lesdoelen';
 import { parseCourseHash, parseLessonHash } from './course-route';
 import { chapterDeeper, lessonTheory, pace, setPace, skipped, theoryScreens } from './lesson-theory';
 import { renderField } from './field';
@@ -540,6 +541,7 @@ const PAGES: Record<string, { tab: string; render: () => void; sub?: boolean }> 
   voortgang: { tab: 'meer', render: renderProgress, sub: true },
   nieuw: { tab: 'meer', render: renderNews, sub: true },
   over: { tab: 'meer', render: renderAbout, sub: true },
+  lesdoelen: { tab: 'meer', render: renderLesdoelen, sub: true },
   bouwtest: { tab: 'meer', render: renderBuildTest, sub: true },
 };
 
