@@ -3,6 +3,7 @@
  * De schakeling, de stappen en het nakijken zijn op elk niveau hetzelfde; alleen de teksten verschillen.
  * Ontbreekt een tekst voor Maker, dan neemt Schakel die van Bouwer, en anders die van Ontdekker. Geen DOM.
  */
+import { tipAttrs } from './tips';
 import type { Content, Lesson } from './content/types';
 import type { LevelText, LevelTexts } from './content/niveaus';
 import { t } from './i18n';
@@ -33,4 +34,10 @@ export function applyLevel(c: Content, texts: LevelTexts, level: Level): void {
     l.intro = { ...l.intro, learn: x?.learn ?? o.learn };
     l.snap = x?.snap ?? o.snap;
   }
+}
+
+/** Het niveau-labeltje bovenaan een les, met een uitlegvakje. Tik één keer voor uitleg, nog een keer om je niveau te wisselen. */
+export function levelPill(l: Level): string {
+  const d = LEVELS.find((x) => x.key === l)!;
+  return '<a class="pill level-pill" href="#niveau"' + tipAttrs(t('Jouw niveau: ') + d.name + ' (' + d.age + ')', d.sub + ' ' + t('Tik nog een keer om je niveau te wisselen.')) + '>' + d.name + '</a>';
 }
