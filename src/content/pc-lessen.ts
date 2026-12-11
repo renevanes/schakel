@@ -10,7 +10,8 @@ export type PcWidget = 'speed' | 'dram' | 'flash' | 'mobo' | 'watt' | 'pixels' |
 /** De plekken op de plaat van het moederbord. */
 export type BoardSpot = 'cpu' | 'ram' | 'ssd' | 'pcie' | 'power' | 'chipset' | 'bios' | 'io';
 
-export interface PcCard { h: Words; p: Words }
+/** Een uitlegkaart. levels: dezelfde uitleg met vakwoorden (bouwer) of technisch (maker); zonder levels is er één tekst. */
+export interface PcCard { h: Words; p: Words; levels?: { bouwer?: Words; maker?: Words } }
 export interface PcQuestion { q: Words; opts: Words[]; a: number; why: Words }
 export interface PcLesson {
   slug: string;
