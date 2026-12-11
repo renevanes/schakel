@@ -1,5 +1,12 @@
 [
   {
+    "version": "0.137",
+    "date": "2026-12-11",
+    "changes": [
+      "Op een telefoon springt het toetsenbord niet meer meteen open als je de chat met Sam opent; je ziet eerst Sams welkom en de snelle vragen, en met het toetsenbord open past de chat zich aan het scherm aan."
+    ]
+  },
+  {
     "version": "0.136",
     "date": "2026-12-11",
     "changes": [

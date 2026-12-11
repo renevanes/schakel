@@ -1,1 +1,0 @@
-Op een telefoon springt het toetsenbord niet meer meteen open als je de chat met Sam opent; je ziet eerst Sams welkom en de snelle vragen, en met het toetsenbord open past de chat zich aan het scherm aan.
