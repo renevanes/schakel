@@ -327,6 +327,19 @@ export const theory: TheoryPart[] = [
         ],
       },
       {
+        slug: 'lekkend-geheugen', title: 'Lekkend geheugen', sub: 'Een emmertje als bit, en waarom je moet verversen', icon: 'cap', lesson: 'het-lekkende-emmertje',
+        cards: [
+          { h: 'Een bit in een emmertje', p: 'Je kunt een 1 ook bewaren als lading in een emmertje (condensator). Vol is 1, leeg is 0. Dat kost maar één stroomdeurtje per bit.', w: { t: 'bucket' }, goal: 'Laat het emmertje vollopen.' },
+          { h: 'Het lekt', p: 'Een emmertje houdt zijn lading niet voor altijd vast. Via het stroomdeurtje en de lucht eromheen loopt het langzaam leeg. Na een tijdje lees je een 0 waar een 1 stond.' },
+          { h: 'Verversen', p: 'Daarom leest het werkgeheugen elk bit steeds opnieuw: is het emmertje boven de helft, dan vult het hem weer helemaal. Dat heet verversen (refresh), en het gebeurt vijftien keer per seconde.' },
+        ],
+        quiz: [
+          { q: 'Wat betekent een vol emmertje?', opts: ['Een 1', 'Een 0', 'Dat het geheugen kapot is'], a: 0, why: 'Vol is 1, leeg is 0.' },
+          { q: 'Waarom moet lekkend geheugen ververst worden?', opts: ['Anders wordt een 1 vanzelf een 0', 'Anders wordt het te warm', 'Anders gaat het sneller'], a: 0, why: 'Het emmertje loopt leeg. Verversen vult het op tijd bij.' },
+          { q: 'Je ververst een emmertje dat al onder de helft zit. Wat gebeurt er?', opts: ['Het wordt helemaal leeg: een 0', 'Het wordt weer vol: een 1', 'Er gebeurt niets'], a: 0, why: 'Onder de helft lees je een 0. Verversen schrijft terug wat het leest.' },
+        ],
+      },
+      {
         slug: 'register-en-teller', title: 'Register en teller', sub: 'Een getal vasthouden en tellen', icon: 'register', lesson: 'de-teller',
         cards: [
           { h: 'Kijken op de tik', p: 'Dit vakje (D-flipflop) kijkt alleen naar D op het moment van de tik. Daarna mag D veranderen.', w: { t: 'dff' }, goal: 'Bewaar een 1 en zet D daarna op 0.' },

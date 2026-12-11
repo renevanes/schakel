@@ -277,6 +277,8 @@ export function buildNets(c: Circuit, state: State = {}): Nets {
 }
 
 /* ---------- Simulatie uit de bedrading, voor lessen met chips ---------- */
+/** Zoveel tikken houdt een vol emmertje (condensator van 10 µF of meer) een transistor nog open. */
+export const BUCKET_TICKS = 3;
 export interface Settled { leds: Leds; mem: Mem }
 
 /**
@@ -346,12 +348,17 @@ export function settle(c: Circuit, state: State = {}, mem: Mem = {}): Settled {
   let strict = true;
   const strong = (n: string): number | null => { if (n === hiNet) return 1; if (n === loNet || low.has(n)) return 0; const d = driving(n); return d ? val[key(d)] ?? 1 : null; };
   /** Een sterk signaal, of anders het signaal dat via weerstanden binnenkomt (tot drie weerstanden ver). */
-  const value = (n: string, depth = 3, seen: Set<string> = new Set()): number | null => {
+  const plain = (n: string, depth = 3, seen: Set<string> = new Set()): number | null => {
     const s = strong(n);
     if (s !== null || !depth) return s;
     seen.add(n);
     for (const other of behind(n)) { if (seen.has(other)) continue; const v = value(other, depth - 1, seen); if (v !== null) return v; }
     return null;
+  };
+  /** Een emmertje dat nergens anders stroom krijgt, geeft nog even 1 zolang het niet leeg is. Zie BUCKET_TICKS. */
+  const value = (n: string, depth = 3, seen: Set<string> = new Set()): number | null => {
+    const v = plain(n, depth, seen);
+    return v === null && buckets.has(n) ? ((val['cap.' + n] ?? 0) > 0 ? 1 : 0) : v;
   };
   /** Nachtlampje: modelleer licht en donker aan een spanningsdeler, niet de analoge helderheid.
       De ingang geleidt vanaf ongeveer 0,6 V bij de lesvoeding van 5 V. */
@@ -369,6 +376,12 @@ export function settle(c: Circuit, state: State = {}, mem: Mem = {}): Settled {
   const pin = (chip: Chip, p: number): number => { const v = value(netOf(chip, p)); if (v === null) { if (!strict) return 0; throw new Error(chip.id + ' pin ' + p + ' zweeft'); } return v; };
   /* Een tikker met een keramisch condensatortje op de drempel is de snelle tikker. */
   const caps = parts.filter((p): p is Cap => p.t === 'cap').map((p) => ({ uf: p.uf, nets: terminals(p).map((t) => N.find(t.net)) }));
+  /*
+   * Het lekkende emmertje: een grote condensator met één poot op min en de andere op een net zonder uitgang van een chip.
+   * Krijgt het net via stroomremmen een 1, dan loopt het emmertje vol. Daarna houdt het net nog BUCKET_TICKS tikken een 1 vast,
+   * en bij elke tik van de tikker lekt er een stukje weg. Zo rekent Schakel na dat het lampje even blijft nabranden.
+   */
+  const buckets = new Set(caps.filter((k) => k.uf >= 10 && k.nets.includes(loNet)).map((k) => k.nets.find((x) => x !== loNet)).filter((x): x is string => !!x && x !== hiNet && !drivers[x]));
   const fastTimer = new Set(Object.values(N.chips).filter((chip) => {
     const def = CHIPS[chip.type];
     return 'timer' in def && caps.some((k) => k.uf < 1 && k.nets.includes(netOf(chip, def.timer.threshold)));
@@ -532,6 +545,17 @@ export function settle(c: Circuit, state: State = {}, mem: Mem = {}): Settled {
     let changed = false;
     for (const [k, v] of updates) if (val[k] !== v) { val[k] = v; changed = true; }
     if (!changed) break;
+  }
+  if (buckets.size) {
+    /* Na het rekenen: vult een emmertje zich, of lekt het een stukje weg bij een nieuwe tik? */
+    const rising = !!state.tick && !val['cap.tick'];
+    let changed = false;
+    for (const n of buckets) {
+      const now = val['cap.' + n] ?? 0, next = plain(n) === 1 ? BUCKET_TICKS : rising ? Math.max(0, now - 1) : now;
+      if (next !== now) { val['cap.' + n] = next; changed = true; }
+    }
+    val['cap.tick'] = state.tick ? 1 : 0;
+    if (changed) relax();
   }
   const out: Leds = {};
   for (const l of lit) out[l.id] = value(N.find(l.a.net)) === 1 && value(N.find(l.k.net)) === 0 ? 1 : 0;

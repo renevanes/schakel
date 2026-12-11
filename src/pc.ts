@@ -219,6 +219,8 @@ export function renderPcLesson(slug: string): void {
   const paceCard = () => '<div class="pace-toggle" role="group" aria-label="' + t('Hoe wil je beginnen?') + '">' +
     '<button type="button" data-pace="rustig" aria-pressed="' + (pace() === 'rustig') + '">' + icon('book') + t('Met alle uitleg') + '</button>' +
     '<button type="button" data-pace="snel" aria-pressed="' + (pace() === 'snel') + '">' + icon('next') + t('Meteen naar de vragen') + '</button></div>';
+  const bouw = L.bouw ? C.lessons.find((l) => l.slug === L.bouw) : undefined;
+  const bouwCard = () => bouw ? '<div class="card stack pc-built"><b>' + icon('wrench') + t('Bouw het echt op je prikbord') + '</b><p>' + bouw.goal + '</p><a class="btn" href="#les-' + bouw.id + '">' + bouw.title + '</a></div>' : '';
   const builtCard = () => built && L.built ? '<div class="card stack pc-built">' + '<b>' + icon('wrench') + t('Dit bouwde je al') + '</b><p>' + w(L.built.what) + '</p><a href="#les-' + built.id + '">' + built.title + '</a></div>' : '';
   const answers = (n: number) => {
     const qq = L.quiz[n];
@@ -239,7 +241,7 @@ export function renderPcLesson(slug: string): void {
       }
       case 'probeer':
         return '<div class="card stack"><h2 tabindex="-1">' + w(L.widget.h) + '</h2><p>' + w(L.widget.p) + '</p><div class="pc-widget" data-widget>' + WIDGETS[L.widget.w].html() + '</div>' +
-          '<p class="goal' + (goalDone ? ' ok' : '') + '" id="goal"><span aria-hidden="true">🎯</span> ' + w(L.widget.goal) + '</p></div>';
+          '<p class="goal' + (goalDone ? ' ok' : '') + '" id="goal"><span aria-hidden="true">🎯</span> ' + w(L.widget.goal) + '</p></div>' + bouwCard();
       case 'vraag': {
         const qq = L.quiz[s.n];
         return '<div class="card stack quiz"><h2 tabindex="-1">' + t('Vraag ') + (s.n + 1) + t(' van ') + L.quiz.length + '</h2><p class="q">' + w(qq.q) + '</p><div class="opts" data-opts>' + answers(s.n) + '</div>' +
@@ -249,7 +251,7 @@ export function renderPcLesson(slug: string): void {
         const open = right.filter((x) => !x).length;
         const award = !open && !store.done[L.slug] ? earn('lesson', L.slug) : '';
         return award + (open ? '<div class="card stack"><h2 tabindex="-1">' + t('Bijna klaar') + '</h2><p>' + t('Beantwoord nog ') + open + (open === 1 ? t(' vraag goed') : t(' vragen goed')) + t(', dan is de les klaar.') + '</p></div>' :
-          '<div class="card stack win"><h2 tabindex="-1">' + t('Les klaar!') + '</h2><p>' + w(L.learn) + '</p></div>') + builtCard() +
+          '<div class="card stack win"><h2 tabindex="-1">' + t('Les klaar!') + '</h2><p>' + w(L.learn) + '</p></div>') + bouwCard() + builtCard() +
           (next ? '' : '<div class="card stack"><p>' + t('Je hebt nu elk onderdeel van een pc gezien. Wil je verder bouwen? In het pad Computer bouwen staan nog de extra lessen Eigen chips.') + '</p></div>');
       }
     }
