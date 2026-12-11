@@ -19,6 +19,8 @@ export const sceneExamples: Readonly<Record<string, readonly State[]>> = {
   'de-traplamp-zonder-chip': [{}, {A:true}, {A:true,B:true}, {B:true}, {}],
   'de-traplamp-uit-vier-nen-poorten': [{}, {A:true}, {A:true,B:true}, {B:true}, {}],
   'optellen-zonder-chip': [{}, {A:true}, {A:true,B:true}],
+  'het-geheugenvakje-zonder-chip': [{}, {D:true}, ...press({D:true},'S'), {}, ...press({},'S')],
+  'een-geheugen-met-twee-plekken': [{}, {D:true}, ...press({D:true},'S'), {A:true}, ...press({A:true},'S'), {}],
   'onthouden-zonder-chip': [{}, {A:true}, {}, {B:true}, {}],
   'optellen-met-lampjes': [{}, {A:true}, {A:true,B:true}],
   'drie-ingangen': [{}, {A:true}, {A:true,B:true}, {A:true,B:true,C:true}],

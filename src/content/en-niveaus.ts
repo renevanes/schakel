@@ -201,5 +201,13 @@ export const niveausEn: LevelTexts = {
     maker: { learn: 'A bistable multivibrator: two cross-coupled RTL inverters as an SR latch.', snap: 'The loop gain is greater than 1, so the circuit settles in one of two stable points. An SRAM cell is the same idea with two CMOS inverters (4 transistors) plus 2 access transistors.' },
   },
 
+  'het-geheugenvakje-zonder-chip': {
+    bouwer: { learn: 'An edge-triggered D flip-flop from eight NAND gates.', snap: 'Two SR latches watch the clock and drive a third SR latch that holds the bit. Only on the rising edge does D get through.' },
+    maker: { learn: 'The classic edge-triggered D flip-flop from six NAND gates, with the 3-input NAND built as NAND + inverter + NAND.', snap: 'G3 = NAND(CLK, G2·G4) is built here from 74HC00 gates. Because G2·G4 does not change on the clock edge itself, no glitch occurs. The real 74HC74 uses transmission gates (master-slave).' },
+  },
+  'een-geheugen-met-twee-plekken': {
+    bouwer: { learn: 'A 2 × 1 bit RAM: address decoding for writing and a multiplexer for reading.', snap: 'The clock of place n is WRITE · (address = n). The output is a 2-to-1 multiplexer from three NAND gates. A real RAM is this, but in a grid.' },
+    maker: { learn: 'A minimal SRAM model: write-enable decoded per word, read-out through a mux of NAND gates.', snap: 'In a real SRAM the cell is a 6T latch on a word line and bit-line pairs with sense amplifiers. Here they are D flip-flops with a gated clock; avoid that in real designs (clock gating causes skew).' },
+  },
 
 };

@@ -38,6 +38,8 @@ export const realWorld: Record<string, RealWorld> = {
   'de-traplamp-zonder-chip': { icon: 'stairs', nl: 'In het blokje 74HC86 zit deze poort vier keer, alleen piepklein.', en: 'The 74HC86 block holds this gate four times, only tiny.' },
   'de-traplamp-uit-vier-nen-poorten': { icon: 'chip', nl: 'Er zijn computers gebouwd uit alleen NEN-poorten (NAND).', en: 'Whole computers have been built from NAND gates alone.' },
   'optellen-zonder-chip': { icon: 'calculator', nl: 'De eerste rekenmachines met transistors waren zo gebouwd: kasten vol losse stroomdeurtjes.', en: 'The first transistor calculators were built like this: cabinets full of separate valves.' },
+  'het-geheugenvakje-zonder-chip': { icon: 'ram', nl: 'Elk register in een processor is een rij van zulke vakjes op één klok.', en: 'Every register in a processor is a row of boxes like this on one clock.' },
+  'een-geheugen-met-twee-plekken': { icon: 'ram', nl: 'Het werkgeheugen van je laptop heeft miljarden van zulke plekken, elk met een adres.', en: 'Your laptop’s working memory has billions of places like this, each with an address.' },
   'onthouden-zonder-chip': { icon: 'ram', nl: 'Het snelste geheugen in een processor bewaart elk bit met zo’n kringetje.', en: 'The fastest memory in a processor keeps every bit with a loop like this.' },
   'rekenen-tot-255': { icon: 'cpu', nl: 'Oude spelcomputers rekenden met acht bits tegelijk, net als dit rekenhart.', en: 'Old game consoles calculated with eight bits at a time, just like this core.' },
   'de-telmachine': { icon: 'calculator', nl: 'Een kassa telt zo de prijzen op: bij elk product komt er iets bij het totaal.', en: 'A cash register adds up prices like this: every product adds something to the total.' },
