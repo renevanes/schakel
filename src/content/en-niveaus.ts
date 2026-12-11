@@ -173,7 +173,7 @@ export const niveausEn: LevelTexts = {
   },
   'spring-als-nul': {
     bouwer: { learn: 'A zero flag says whether the working number is 0. Jump if zero only jumps then.', snap: 'Seven OR gates in two 74HC32 turn the eight bits of the working number into one signal: 0 when everything is 0. Bit 7 of the instruction uses two NAND gates to choose whether the jump looks at that signal or at the flag.' },
-    maker: { learn: 'A zero flag as a NOR over the eight bits of the accumulator, and a conditional jump: opcode 7 with IR7 on jumps on zero.', snap: 'Not-zero = OR tree over A0-A7 (seven OR gates with two inputs). Jumping = NAND(NAND(/IR7, C), OR(IR7, not-zero)): a 2:1 mux from spare gates. The flag is not latched but made from the accumulator all the time. That works here because only LDA, ADD and SUB write the accumulator. Opcode 0xF? jumps on zero, 0x7? on carry.' },
+    maker: { learn: 'A zero flag as a NOR over the eight bits of the accumulator, and a conditional jump: opcode 7 with IR7 on jumps on zero.', snap: 'Not-zero = OR tree over A0-A7 (seven OR gates with two inputs). Jumping = NAND(NAND(/IR7, C), OR(/IR7, not-zero)): a 2:1 mux from spare gates. The flag is not latched but made from the accumulator all the time. That works here because only LDA, ADD and SUB write the accumulator. Opcode 0xF? jumps on zero, 0x7? on carry.' },
   },
 
 
