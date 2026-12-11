@@ -2911,4 +2911,9 @@ export const ui: Record<string, string> = {
   "Regels van een mens": "Rules from a person",
   "Schuine streep": "Slanted line",
   "Staande streep": "Upright line",
+  "Wat je leert": "What you learn",
+  "Na dit pad kun je": "After this path you can",
+  "Zo leer je": "How you learn",
+  "Voorkennis": "What you need to know first",
+  "Daarna verder": "Where to go next",
 };
