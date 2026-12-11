@@ -8,11 +8,11 @@ import { CHATBOT_START, CHATBOT_STEPS, FIT_TEST, FIT_TRAIN, LAYER_START, RULE_OR
 import { AI_PROGRAM, BIKE, CORPUS, INPUTS3, LEARN_START, MUSIC_WAIT, SORT_TASKS, bestQuantum, bigrams, compile, firstWords, followers, isMajority, learnStep, learnedRight, osStats, runLines, runProgram, schedule, setCode } from '../src/ai-core';
 
 describe('Van opdracht tot AI', () => {
-  it('heeft dertien kijklessen met uitleg, een proefje en vragen, in het Nederlands en het Engels', () => {
-    expect(AI_LESSONS).toHaveLength(13);
-    expect(new Set(AI_LESSONS.map((l) => l.slug)).size).toBe(13);
-    expect(new Set(AI_LESSONS.map((l) => l.widget.w)).size).toBe(13);
-    const src = readFileSync('src/ai.ts', 'utf8');
+  it('heeft negentien kijklessen met uitleg, een proefje en vragen, in het Nederlands en het Engels', () => {
+    expect(AI_LESSONS).toHaveLength(19);
+    expect(new Set(AI_LESSONS.map((l) => l.slug)).size).toBe(19);
+    expect(new Set(AI_LESSONS.map((l) => l.widget.w)).size).toBe(19);
+    const src = readFileSync('src/ai.ts', 'utf8') + readFileSync('src/ai-motor.ts', 'utf8');
     for (const l of AI_LESSONS) {
       expect(l.slug).toMatch(/^ai-[a-z0-9-]+$/);
       expect(src, l.widget.w).toContain('\n  ' + l.widget.w + ': ');
@@ -99,5 +99,65 @@ describe('Van opdracht tot AI', () => {
     expect(CHATBOT_START.some((s, i) => s !== i)).toBe(true);
     for (const c of WORLD_CASES) expect(WORLD_ISSUES[c.right]).toBeTruthy();
     expect(new Set(WORLD_CASES.map((c) => c.right)).size).toBe(WORLD_ISSUES.length);
+  });
+});
+
+describe('AI onder de motorkap: de rekenkern', () => {
+  it('terugrekenen geeft dezelfde hellingen als een heel klein beetje schuiven', async () => {
+    const { makeNet, grads, sampleLoss, predict, copyNet } = await import('../src/ai-nn');
+    for (const acts of [['sigmoid', 'sigmoid'], ['relu', 'lineair']] as const) {
+      const n = makeNet([3, 4, 2], [...acts], 7), x = [0.3, -0.8, 0.5], t = [0.2, 0.9];
+      const g = grads(n, x, t), eps = 1e-6;
+      n.w.forEach((l, li) => l.forEach((r, j) => r.forEach((_, i) => {
+        const up = copyNet(n), dn = copyNet(n); up.w[li][j][i] += eps; dn.w[li][j][i] -= eps;
+        const num = (sampleLoss(predict(up, x), t) - sampleLoss(predict(dn, x), t)) / (2 * eps);
+        expect(g.gw[li][j][i]).toBeCloseTo(num, 5);
+      })));
+    }
+  });
+  it('leert een ANDERS met twee lagen', async () => {
+    const { makeNet, train, predict, lossOf } = await import('../src/ai-nn');
+    const data = [[0, 0, 0], [0, 1, 1], [1, 0, 1], [1, 1, 0]].map(([a, b, y]) => ({ x: [a, b], t: [y] }));
+    const n0 = makeNet([2, 3, 1], ['sigmoid', 'sigmoid'], 3), n = train(n0, data, 2, 3000);
+    expect(lossOf(n, data)).toBeLessThan(lossOf(n0, data) / 10);
+    for (const d of data) expect(Math.round(predict(n, d.x)[0])).toBe(d.t[0]);
+  });
+  it('rekent een laag als rij keer rij', async () => {
+    const { matVec } = await import('../src/ai-nn');
+    expect(matVec([[1, 2, 0], [0, 1, 3]], [2, 1, 2])).toEqual([4, 7]);
+  });
+});
+
+describe('AI onder de motorkap: de proefjes', () => {
+  it('de beste lijn met stapjes van 0,5 heeft fout 1,25, en het begin is ver weg', async () => {
+    const { bestLineLoss, lineLoss, LINE_START } = await import('../src/ai-core');
+    expect(bestLineLoss()).toBeCloseTo(1.25);
+    expect(lineLoss(LINE_START.a, LINE_START.b)).toBeGreaterThan(100);
+  });
+  it('bergaf met de goede kant komt binnen tien stapjes beneden, bergop niet', async () => {
+    const { VALLEY_START, valleyStep, downhill, atBottom } = await import('../src/ai-core');
+    let w = VALLEY_START, k = 0;
+    while (!atBottom(w) && k < 10) { w = valleyStep(w, downhill(w)); k++; }
+    expect(atBottom(w)).toBe(true);
+    expect(valleyStep(VALLEY_START, -1)).toBeLessThan(VALLEY_START);
+  });
+  it('de leersnelheden laten elk gedrag zien, en precies één is het snelst', async () => {
+    const { LEARN_RATES, rateResult, fastestRate } = await import('../src/ai-core');
+    expect(new Set(LEARN_RATES.map(rateResult))).toEqual(new Set(['traag', 'goed', 'schommelt', 'ontploft']));
+    expect(fastestRate()).toBe(0.45);
+  });
+  it('terugrekenen in de keten klopt met de kettingregel en brengt de fout onder 0,01', async () => {
+    const { CHAIN, CHAIN_DONE, chainCalc, chainLearn } = await import('../src/ai-core');
+    const g = chainCalc({ w1: CHAIN.w1, w2: CHAIN.w2, steps: 0 });
+    expect([g.y, g.loss, g.dy, g.dw2, g.dw1]).toEqual([1, 4, -4, -2, -8]);
+    let c = { w1: CHAIN.w1, w2: CHAIN.w2, steps: 0 };
+    while (chainCalc(c).loss >= CHAIN_DONE && c.steps < 30) c = chainLearn(c);
+    expect(c.steps).toBeLessThan(15);
+  });
+  it('de laag met de hand heeft precies één antwoord', async () => {
+    const { MAT_W, MAT_GOAL, MAT_MAX } = await import('../src/ai-core');
+    const hits: number[][] = [];
+    for (let a = 0; a <= MAT_MAX; a++) for (let b = 0; b <= MAT_MAX; b++) for (let c = 0; c <= MAT_MAX; c++) { const x = [a, b, c]; if (MAT_W.every((r, j) => r.reduce((s, w, i) => s + w * x[i], 0) === MAT_GOAL[j])) hits.push(x); }
+    expect(hits).toEqual([[2, 1, 2]]);
   });
 });
