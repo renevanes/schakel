@@ -62,6 +62,13 @@ const ART: Record<PathKey, string> = {
     '<rect x="140" y="18" width="46" height="92" rx="8" fill="#22262b"/><rect x="145" y="26" width="36" height="72" rx="3" fill="#e6f4f3"/>' +
     '<rect x="150" y="34" width="26" height="6" rx="2" fill="#b9c4c6"/><rect x="150" y="46" width="18" height="5" rx="2" fill="#b9c4c6"/>' +
     '<rect x="150" y="74" width="26" height="14" rx="4" fill="#2f9e57"/>' + leds([163], 60, ['#ffc23a']),
+  /* Een klein netwerk van neuronen: drie ingangen, twee lagen en één uitgang die gloeit, met een tekstballon. */
+  ai:
+    '<rect x="128" y="10" width="62" height="34" rx="10" fill="#e6f4f3" stroke="#0f7c86" stroke-width="2"/><path d="M140 44l-6 10 14-10" fill="#e6f4f3" stroke="#0f7c86" stroke-width="2" stroke-linejoin="round"/>' +
+    '<path d="M138 22h40M138 32h26" stroke="#0f7c86" stroke-width="3" stroke-linecap="round"/>' +
+    '<g stroke="#9aa7b3" stroke-width="1.6" opacity=".8">' + [40, 70, 100].flatMap((y1) => [52, 88].map((y2) => '<path d="M30 ' + y1 + 'L80 ' + y2 + '"/>')).join('') + [52, 88].map((y) => '<path d="M80 ' + y + 'L130 70"/>').join('') + '</g>' +
+    [40, 70, 100].map((y) => '<circle cx="30" cy="' + y + '" r="9" fill="#2b3640"/>').join('') + [52, 88].map((y) => '<circle cx="80" cy="' + y + '" r="10" fill="#0f7c86"/>').join('') +
+    leds([130], 70, ['#ffc23a']),
 };
 
 /** Het plaatje van een pad, als losse SVG. Het is versiering: de naam van het pad staat er altijd naast. */

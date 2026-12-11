@@ -9,10 +9,11 @@ import { ROBOT_CHAPTERS, ROBOT_LESSONS } from './content/robot-lessen';
 import { SENSOR_CHAPTERS, SENSOR_LESSONS } from './content/sensor-lessen';
 import { PICO_CHAPTERS, PICO_LESSONS } from './content/pico-lessen';
 import { ESP32_CHAPTERS, ESP32_LESSONS } from './content/esp32-lessen';
-import { PC_CHAPTER, PC_CHAPTER_ID, PC_LESSONS, findPcLesson } from './content/pc-lessen';
+import { PC_CHAPTER, PC_CHAPTER_ID, PC_LESSONS, type PcLesson, type Words } from './content/pc-lessen';
+import { AI_CHAPTER, AI_CHAPTER_ID, AI_LESSONS } from './content/ai-lessen';
 import { lang, t } from './i18n';
 
-export type PathKey = 'computer' | 'programmeren' | 'robots' | 'sensoren' | 'pico' | 'esp32';
+export type PathKey = 'computer' | 'programmeren' | 'robots' | 'sensoren' | 'pico' | 'esp32' | 'ai';
 
 export interface PathDef {
   key: PathKey;
@@ -73,6 +74,12 @@ export const PATHS: PathDef[] = [
     needs: t('Een ESP32-C3 DevKit van ongeveer 9 euro, een USB-kabel, thuis-wifi en spullen die je al hebt: een prikbord, een lampje, stroomremmen, een knop en een lichtsensor.'),
     learn: t('Hoe een slim apparaat in je eigen wifi meet, beslist en een webpagina voor je telefoon maakt.'), after: ['het-nachtlampje'],
   },
+  {
+    key: 'ai', title: t('Van opdracht tot AI'), sub: t('Van jouw acht opdrachten naar apps, besturingssystemen en kunstmatige intelligentie'), icon: 'brain',
+    chapters: [AI_CHAPTER_ID], planned: [],
+    needs: t('Alles kan op het scherm. Voor de bouwles Het neuron gebruik je een prikbord, drie knoppen, een lampje en twee blokjes.'),
+    learn: t('Hoe woorden code worden, hoe je laptop veel programma’s tegelijk draait en hoe AI leert, zodat je AI laat programmeren en zelf controleert.'), after: ['jouw-programma'],
+  },
 ];
 
 export const pathOf = (key: string): PathDef | undefined => PATHS.find((p) => p.key === key);
@@ -83,23 +90,34 @@ export interface PathItem { slug: string; title: string; goal: string; href: str
 export function pathItems(c: Content, p: PathDef): PathItem[] {
   if (p.code) { const { lessons, chapters } = codeSet(p.key); return lessons.map((l) => { const ch = chapters.find((x) => x.key === l.chapter)!; return { slug: l.slug, title: w(l.title), goal: w(l.goal), href: '#code-' + l.slug, chapter: { key: ch.key, title: w(ch.title), sub: w(ch.sub), icon: p.icon } }; }); }
   const items: PathItem[] = pathLessons(c, p).map((l) => { const ch = c.chapters.find((x) => x.id === l.chapter)!; return { slug: l.slug, title: l.title, goal: l.goal, href: '#les-' + l.id, chapter: { key: String(ch.id), title: ch.title, sub: ch.sub, icon: ch.icon }, lesson: l }; });
-  /* Computer bouwen: in Van jouw computer naar je laptop staan de kijklessen, met elke bouwles direct na de kijkles die erbij hoort. */
-  if (p.key === 'computer') {
-    const key = String(PC_CHAPTER_ID), builds = items.filter((x) => x.chapter.key === key);
-    let at = items.findIndex((x) => x.chapter.key === key);
-    if (at < 0) { at = items.length; items.forEach((x, n) => { if (x.chapter.key === String(PC_AFTER)) at = n + 1; }); }
-    const merged = pcItems().flatMap((pc) => [pc, ...builds.filter((b) => b.slug === findPcLesson(pc.slug)?.bouw)]);
+  /* Hoofdstukken met kijklessen (Van jouw computer naar je laptop, Van opdracht tot AI): elke bouwles staat direct na de kijkles die erbij hoort. */
+  let out = items;
+  for (const k of KIJK) {
+    if (!p.chapters.includes(k.id)) continue;
+    const key = String(k.id), before = p.chapters.slice(0, p.chapters.indexOf(k.id)).map(String), builds = out.filter((x) => x.chapter.key === key);
+    let at = 0;
+    out.forEach((x, n) => { if (before.includes(x.chapter.key)) at = n + 1; });
+    const merged = kijkItems(k).flatMap((it) => [it, ...builds.filter((b) => b.slug === k.lessons.find((l) => l.slug === it.slug)?.bouw)]);
     merged.push(...builds.filter((b) => !merged.includes(b)));
-    const rest = items.filter((x) => x.chapter.key !== key);
+    const rest = out.filter((x) => x.chapter.key !== key);
     rest.splice(at, 0, ...merged);
-    return rest;
+    out = rest;
   }
-  return items;
+  return out;
 }
 /** Het hoofdstuk waarna de kijklessen over de pc komen: De computer van Schakel. */
 export const PC_AFTER = 8;
+/** Een hoofdstuk met kijklessen: uitleg, een proefje op het scherm en vragen, zonder prikbord. */
+export interface KijkChapter { id: number; chapter: { key: string; title: Words; sub: Words; icon: string }; lessons: PcLesson[] }
+export const KIJK: KijkChapter[] = [
+  { id: PC_CHAPTER_ID, chapter: PC_CHAPTER, lessons: PC_LESSONS },
+  { id: AI_CHAPTER_ID, chapter: AI_CHAPTER, lessons: AI_LESSONS },
+];
+export const kijkItems = (k: KijkChapter): PathItem[] => k.lessons.map((l) => ({ slug: l.slug, title: w(l.title), goal: w(l.goal), href: '#' + l.slug, chapter: { key: k.chapter.key, title: w(k.chapter.title), sub: w(k.chapter.sub), icon: k.chapter.icon } }));
 /** De kijklessen Van jouw computer naar je laptop als lessen in het pad. */
-export const pcItems = (): PathItem[] => PC_LESSONS.map((l) => ({ slug: l.slug, title: w(l.title), goal: w(l.goal), href: '#' + l.slug, chapter: { key: PC_CHAPTER.key, title: w(PC_CHAPTER.title), sub: w(PC_CHAPTER.sub), icon: PC_CHAPTER.icon } }));
+export const pcItems = (): PathItem[] => kijkItems(KIJK[0]);
+/** Het hoofdstuk met kijklessen waar een les bij hoort. */
+export const kijkOf = (slug: string): KijkChapter | undefined => KIJK.find((k) => k.lessons.some((l) => l.slug === slug));
 export const pathLessons = (c: Content, p: PathDef): Lesson[] => p.chapters.flatMap((ch) => c.lessons.filter((l) => l.chapter === ch));
 export const pathOfLesson = (l: Lesson): PathDef => PATHS.find((p) => p.chapters.includes(l.chapter)) ?? PATHS[0];
 /** De programmeerlessen van een pad: Robots heeft eigen lessen met een speelveld, Programmeren de gewone. */
@@ -147,8 +165,7 @@ export function pathProgress(c: Content, s: ProgressStore, p: PathDef): PathProg
 export function currentPath(c: Content, s: ProgressStore): PathDef {
   let best: PathDef | undefined, at = 0;
   for (const l of c.lessons) { const when = s.started?.[l.slug] ?? 0; if (when > at) { at = when; best = pathOfLesson(l); } }
-  for (const l of PC_LESSONS) { const when = s.started?.[l.slug] ?? 0; if (when > at) { at = when; best = PATHS[0]; } }
-  for (const l of PC_LESSONS) { const when = s.started?.[l.slug] ?? 0; if (when > at) { at = when; best = PATHS[0]; } }
+  for (const k of KIJK) for (const l of k.lessons) { const when = s.started?.[l.slug] ?? 0; if (when > at) { at = when; best = PATHS.find((p) => p.chapters.includes(k.id)) ?? PATHS[0]; } }
   for (const p of PATHS) if (p.code) for (const l of codeSet(p.key).lessons) { const when = s.started?.[l.slug] ?? 0; if (when > at) { at = when; best = p; } }
   return best ?? PATHS[0];
 }

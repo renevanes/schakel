@@ -13,7 +13,7 @@ export interface District { key: PathKey; title: string; name: string; plots: Pl
 
 /** De wijknamen: een plek in de stad die past bij wat je er leert. */
 export const DISTRICT_NAMES: Record<PathKey, string> = {
-  computer: t('De Rekenfabriek'), programmeren: t('Het Codekwartier'), robots: t('Het Robotpark'), sensoren: t('De Kas'), pico: t('De Pico-werkplaats'), esp32: t('De Slimme straat'),
+  computer: t('De Rekenfabriek'), programmeren: t('Het Codekwartier'), robots: t('Het Robotpark'), sensoren: t('De Kas'), pico: t('De Pico-werkplaats'), esp32: t('De Slimme straat'), ai: t('Het Denklab'),
 };
 
 const PER_ROW = 6;

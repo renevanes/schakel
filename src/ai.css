@@ -1,0 +1,35 @@
+/* Van opdracht tot AI: de proefjes op het scherm. */
+.ai-sum { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+.ai-sum code { font: 700 18px var(--mono); }
+.ai-op { min-width: 44px; min-height: 44px; font: 800 20px var(--mono); justify-content: center; }
+.ai-prog { list-style: none; margin: 0; padding: 0; display: grid; gap: 4px; max-width: 420px; }
+.ai-prog li { display: grid; grid-template-columns: 2.2em 1fr auto auto; gap: 8px; align-items: center; padding: 4px 8px; border: 1px solid var(--line); border-radius: 8px; background: var(--surface); }
+.ai-prog li:has(> span + b:nth-child(3)) { grid-template-columns: 2.2em 1fr auto; }
+.ai-prog .n { color: var(--muted); font: 700 14px var(--mono); }
+.ai-prog b { font: 700 16px var(--mono); min-width: 3ch; text-align: right; }
+.ai-prog select { min-height: 40px; font: inherit; }
+.ai-line { display: grid; grid-template-columns: repeat(36, 1fr); gap: 2px; }
+.ai-line i, .ai-legend i { display: block; height: 28px; border-radius: 3px; }
+.ai-legend { display: flex; flex-wrap: wrap; gap: 12px; margin: 0; font-size: 14px; }
+.ai-legend span { display: inline-flex; gap: 6px; align-items: center; }
+.ai-legend i { width: 14px; height: 14px; }
+.t-muziek { background: #2fb457; } .t-browser { background: #2f62c4; } .t-download { background: #e8a10c; } .t-wissel { background: repeating-linear-gradient(45deg, #9aa7b3 0 3px, transparent 3px 6px); border: 1px solid #9aa7b3; }
+[data-os-say] .bad { color: var(--plus); } [data-os-say] .ok { color: var(--ok); }
+.ai-knobs { display: grid; grid-template-columns: repeat(auto-fill, minmax(130px, 1fr)); gap: 8px 14px; }
+.ai-knobs label { display: flex; flex-direction: column; gap: 4px; font-weight: 700; font-size: 14px; }
+.ai-table { border-collapse: collapse; font-variant-numeric: tabular-nums; width: 100%; max-width: 420px; }
+.ai-table th, .ai-table td { padding: 4px 6px; text-align: center; border-bottom: 1px solid var(--line); }
+.ai-table tr.ok td:last-child { color: var(--ok); font-weight: 700; }
+.ai-table tr.bad td:last-child { color: var(--plus); font-weight: 700; }
+.ai-table tr.cur { outline: 2px solid var(--hl); outline-offset: -2px; }
+.ai-sentence { min-height: 1.6em; font-weight: 700; }
+.ai-sentence::first-letter { text-transform: uppercase; }
+[data-next] .chip small { color: var(--muted); margin-left: 4px; }
+.ai-sort { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+.ai-sort li { display: flex; flex-direction: column; gap: 6px; padding: 8px; border: 1px solid var(--line); border-radius: 10px; }
+.ai-bins { display: grid; grid-template-columns: repeat(3, 1fr); gap: 4px; }
+.ai-bins .chip { display: flex; align-items: center; border-radius: 12px; flex-direction: column; justify-content: center; gap: 2px; padding: 6px 4px; font-size: 13px; min-height: 52px; text-align: center; }
+@media (min-width: 700px) { .ai-sort li { flex-direction: row; align-items: center; justify-content: space-between; } .ai-bins { flex: 0 0 360px; } }
+.ai-sort li.ok { border-color: var(--ok); } .ai-sort li.bad { border-color: var(--plus); }
+.ai-sort .chip[aria-pressed="true"] { background: var(--brand); color: #fff; border-color: var(--brand); }
+.ai-sort .chip svg { width: 16px; height: 16px; }

@@ -1,0 +1,2 @@
+Nieuw pad Van opdracht tot AI: zeven lessen van compiler en besturingssysteem tot neuronen, een mini-taalmodel en AI laten programmeren, elk met een proefje op het scherm.
+In het proefje AI laten programmeren zoek je de fout in een programma dat een AI schreef, en laat je het lopen op de computer van Schakel.
