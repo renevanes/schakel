@@ -404,7 +404,7 @@ export const uitleg: Record<string, Uitleg> = {
   },
   'Het alarm': {
     intro: {
-      what: 'Je maakt een inbraakalarm met twee contacten: één op de deur en één op het raam. Het is je eerste schakeling die een vraag beantwoordt: is alles dicht? Zo\'n schakeling heet een poort, en een computer rekent ermee.',
+      what: 'Je maakt een inbraakalarm met twee contacten: één op de deur en één op het raam. Het is je eerste schakeling die een vraag beantwoordt: is alles dicht? Zo\'n schakeling heet een poortwachter (logische poort), en een computer rekent ermee.',
       happens: 'Houd je beide knoppen ingedrukt, dan is alles dicht en blijft het lampje uit. Laat je er één los, dan gaat het lampje aan: alarm.',
       plan: ['Twee stroomdeurtjes achter elkaar.', 'Het lampje ernaast, met zijn stroomrem.', 'Twee knoppen die elk één deurtje bedienen.', 'De voeding als laatste, op de rijen rechts.'],
       learn: 'Met twee stroomdeurtjes maak je een schakeling die een vraag met ja of nee beantwoordt.',
@@ -488,7 +488,7 @@ export const uitleg: Record<string, Uitleg> = {
       learn: 'Een rekenmachine is een rij optellers die elkaar doorgeven wat ze onthouden.',
     },
     steps: [
-      ['In dit blokje (chip) zitten vier optellers naast elkaar. Wat je in de vorige les met twee blokjes bouwde, zit hier vier keer in.', 'Zonder dit blokje zou je acht losse blokjes en tientallen draadjes nodig hebben.'],
+      ['In dit blokje (chip) zitten vier optellers naast elkaar. Elke opteller telt twee bits op, zoals in de vorige les, en neemt ook mee wat zijn buurman onthield.', 'Zonder dit blokje zou je minstens vijf losse blokjes en tientallen draadjes nodig hebben.'],
       ['Het blokje krijgt stroom aan beide kanten. Het draadje op a14 zegt: er valt vooraf niets te onthouden.', 'Zonder het draadje op a14 telt de rekenmachine er soms zomaar 1 bij op.'],
       ['Vier draadjes vormen samen getal A. Elk draadje heeft een eigen waarde: 1, 2, 4 en 8.', 'Een draadje dat loshangt maakt van A een willekeurig getal.'],
       ['Vier draadjes vormen samen getal B, met dezelfde waarden.', 'Een draadje dat loshangt maakt van B een willekeurig getal.'],

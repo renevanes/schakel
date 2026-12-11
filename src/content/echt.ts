@@ -26,7 +26,7 @@ export const realWorld: Record<string, RealWorld> = {
   'cijfers-op-een-schermpje': { icon: 'alarmclock', nl: 'Wekkers, magnetrons en weegschalen tonen hun cijfers zo.', en: 'Alarm clocks, microwaves and scales show their digits like this.' },
   'het-lampje-dat-onthoudt': { icon: 'power', nl: 'De aan-uitknop van een printer onthoudt zo of hij aan staat.', en: 'The power button of a printer remembers like this whether it is on.' },
   'de-tikker': { icon: 'bikelight', nl: 'Een knipperend fietslampje en de richtingaanwijzer van een auto tikken zo.', en: 'A blinking bike light and a car indicator tick like this.' },
-  'het-geheugenvakje': { icon: 'ram', nl: 'Het werkgeheugen van een computer bestaat uit miljarden van zulke vakjes.', en: 'A computer’s memory is made of billions of boxes like this.' },
+  'het-geheugenvakje': { icon: 'cpu', nl: 'Een processor heeft miljoenen van zulke vakjes, die allemaal op dezelfde tik van de klok kijken.', en: 'A processor has millions of boxes like this, all looking at the same clock tick.' },
   'de-teller': { icon: 'scoreboard', nl: 'Een scorebord en een kilometerteller tellen zo, tik voor tik.', en: 'A scoreboard and a mileage counter count like this, tick by tick.' },
   'het-getal-dat-blijft-staan': { icon: 'cpu', nl: 'De processor in je laptop bewaart zijn getallen in zulke registers.', en: 'The processor in your laptop keeps its numbers in registers like this.' },
   'plus-en-min': { icon: 'cpu', nl: 'Het rekenblok in elke processor kiest zo tussen plus en min.', en: 'The calculating block in every processor chooses between plus and minus like this.' },

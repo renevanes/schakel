@@ -69,7 +69,7 @@ export const lessons2: Record<string, LessonText> = {
   'optellen-met-lampjes': {
     title: 'Adding with lights', tech: 'The half adder',
     goal: 'Make two blocks work out a sum together.',
-    tryText: 'Set A and B to 0 or 1. Read the answer: light 1 is worth one, light 2 is worth two.',
+    tryText: 'Set A and B to 0 or 1. Read the answer: the light of 1 is worth one, the light of 2 is worth two.',
     snap: 'Two blocks add together. The top one checks whether A and B differ: then the light of 1 glows. The bottom one checks whether both are 1: then the light of 2 glows.',
     challenge: 'Write down all four sums this circuit can make, with the lights next to them.',
     coach: 'Work out 7 + 5 together on paper and name the carrying. That is exactly what the second light does.',
@@ -117,7 +117,7 @@ export const lessons2: Record<string, LessonText> = {
     },
     predict: { q: 'You set A to 5 and B to 6. Which lights are on?', opts: ['The lights of 8, 2 and 1', 'The lights of 4 and 1', 'Only the light of 16'], why: '5 + 6 = 11, and 11 = 8 + 2 + 1.' },
     steps: [
-      ['Press the [[block|chip]] <b>74HC283</b> across the center gap with leg 1 in <b>e8</b>. Notch toward row 1.', 'This block (chip) holds four adders side by side. What you built with two blocks in the previous lesson is in here four times.', 'Without this block you would need eight separate blocks and dozens of wires.'],
+      ['Press the [[block|chip]] <b>74HC283</b> across the center gap with leg 1 in <b>e8</b>. Notch toward row 1.', 'This block (chip) holds four adders side by side. Each one adds two bits, like in the previous lesson, and also takes along what its neighbor carried.', 'Without this block you would need at least five separate blocks and dozens of wires.'],
       ['At the bottom, connect the left and right <b>plus row</b> and the left and right <b>minus row</b>. A wire from plus on the right to <b>j8</b>. Wires from <b>a15</b> and <b>a14</b> to minus on the left.', 'The block gets power on both sides. The wire on a14 says: nothing to carry beforehand.', 'Without the wire on a14 the calculator sometimes just adds 1 extra.'],
       ['Number A: four wires in <b>a12</b> (value 1), <b>a10</b> (2), <b>j10</b> (4) and <b>j12</b> (8). The other end in minus for 0, in plus for 1.', 'Four wires together make number A. Each wire has its own value: 1, 2, 4 and 8.', 'A wire that dangles loose turns A into a random number.'],
       ['Number B: four wires in <b>a13</b> (value 1), <b>a9</b> (2), <b>j9</b> (4) and <b>j13</b> (8).', 'Four wires together make number B, with the same values.', 'A wire that dangles loose turns B into a random number.'],
@@ -144,7 +144,7 @@ export const lessons2: Record<string, LessonText> = {
     tryText: 'Tap ON, then tap it again to release the button. The printer light stays on. Then tap OFF: only that button clears what the light remembered.',
     snap: 'Two gatekeepers listen to each other and hold each other in place. ON puts them one way, OFF the other. Let go and they stay put. This is the smallest memory there is.',
     challenge: 'Press ON, let go and count to ten. Can someone else tell from the light which button you pressed last?',
-    coach: 'Compare it with a light switch on the wall: that one stays put too. The difference from the signal lamp in chapter 1 is exactly the point.',
+    coach: 'Compare it with a light switch on the wall: that one stays put too. The difference from the signal lamp in the Light chapter is exactly the point.',
     intro: {
       what: 'You make the smallest memory there is. Until now every circuit forgot everything as soon as you let go. A computer has to be able to store numbers, and that starts here.',
       happens: 'You press ON briefly: the light comes on and stays on, even when you let go. It only goes out after you press OFF.',
@@ -221,7 +221,7 @@ export const lessons2: Record<string, LessonText> = {
     title: 'The memory box', tech: 'The D flip-flop',
     goal: 'Store a 0 or a 1 with one press of the button.',
     tryText: 'Choose what you want to store: 0 or 1. Then press SAVE. After that, change your choice and see whether the light follows.',
-    snap: 'This box remembers one bit. It only looks at your choice at the moment you press SAVE. After that it holds on to what it saw. Eight boxes together remember a whole number.',
+    snap: 'This box remembers one bit. It only looks at your choice at the moment you press SAVE. After that it holds on to what it saw. Four boxes together already remember a number up to 15.',
     challenge: 'Have someone store a choice while you are not looking. Can you tell from the light what they chose?',
     coach: 'Compare it with a photo: the camera only looks at the moment of the click. What happens afterwards is not in the picture.',
     intro: {
@@ -291,7 +291,7 @@ export const lessons2: Record<string, LessonText> = {
     ],
     deeper: [
       ['Why all at once?', 'Suppose the boxes looked one after the other. Then one box would still see the old number and another already the new one, and you would store a number that never existed. One shared signal prevents that.'],
-      ['How big is the memory of a computer?', 'This register stores 4 bits: one number from 0 to 15. A phone has billions of them, made of the same boxes, only much smaller.'],
+      ['How big is the memory of a computer?', 'This register stores 4 bits: one number from 0 to 15. The working memory of a phone stores billions of bits. For that it uses even simpler boxes: each bit is a tiny bucket that is full or empty.'],
       ['There is a block for this', 'The 74HC175 has four boxes with a shared clock in one block, and the 74HC574 has eight. With two 74HC74 blocks you see better what is going on.'],
     ],
   },

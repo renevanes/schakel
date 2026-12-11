@@ -152,7 +152,7 @@ const raw: RawLesson[] = [
       { text: 'De [[stroomrem|weerstand]] is een klein staafje met gekleurde ringen. Hij mag er in beide richtingen in.', add: [R('g4', 'g9', 220)] },
       { text: 'De [[knop|schakelaar]] heeft vier pootjes en past precies over de gleuf in het midden van het bord.', add: [BTN(16, 'T2')] },
       { text: 'Het [[stroomdeurtje|transistor]] is een zwart dopje met een platte kant en drie pootjes.', add: [NPN('h', 12)] },
-      { text: 'Een [[zwart blokje|chip]] heeft pootjes aan twee kanten en staat over de middengleuf. Op de bovenkant staat zijn naam, bijvoorbeeld <b>74HC08</b>. Later maakt de 74HC14 van een druk één nette tik. De 74HC4017 telt die tikken en wijst de volgende opdracht aan. Voor de grote rekenmachine komen er nog drie bij: de 74HC32 zegt ja als minstens één ingang ja zegt, en de 74HC193 en de 74HC192 tellen omhoog en omlaag, tot 15 en tot 9. Het kleine schijfje met opschrift 104 is een keramische condensator van 100 nanofarad. Deze houdt de voeding bij een blokje stabiel.', add: [CHIP('74HC08', 22, 'T3')] },
+      { text: 'Een [[zwart blokje|chip]] heeft pootjes aan twee kanten en staat over de middengleuf. Op de bovenkant staat zijn naam, bijvoorbeeld <b>74HC08</b>. Later maakt de 74HC14 van een druk één nette tik. De 74HC4017 telt die tikken en wijst de volgende opdracht aan. Voor de grote rekenmachine komen er nog drie bij: de 74HC32 zegt ja als minstens één ingang ja zegt, en de 74HC193 en de 74HC192 tellen omhoog en omlaag, tot 15 en tot 9. Het kleine platte schijfje met opschrift 104 is een piepklein emmertje voor stroom (keramische condensator) van 100 nanofarad. Het houdt de voeding bij een blokje rustig.', add: [CHIP('74HC08', 22, 'T3')] },
       { text: 'Voor De computer van Schakel komen er later vier blokjes bij. De <b>74HC157</b> is een kiezer: hij laat het ene of het andere getal door. De <b>74HC138</b> is een vertaler: van drie lampjes maakt hij één lijntje per getal. De <b>74HC245</b> is een poortje voor acht draadjes dat open of dicht kan. En de <b>AS6C1008</b> is de geheugenchip: een breed blokje met 32 pootjes dat heel veel getallen kan onthouden. Voor het toetsenbord komt de <b>74HC148</b> erbij: een toetsenchip die van acht toetsen één getal maakt. En het <b>lettervenster</b> (LCD) laat woorden zien: een plat schermpje met zestien pootjes op één rij. Later vervang je de geheugenchip door de <b>AT28C256</b>, een [[geheugen dat blijft|eeprom]] (EEPROM): die vergeet je programma niet als de stroom eraf gaat. Voor het neuron met stroomremmen heb je de <b>LM393</b> nodig, een vergelijker (comparator) die kijkt welke van twee spanningen hoger is, en een <b>draaiknop</b> (potmeter): een stroomrem met drie pootjes die je zelf groter of kleiner draait.', add: [CHIP('74HC157', 1, 'T5')] },
       { text: 'Het [[emmertje|condensator]] is een rond busje met twee pootjes. Een lichte streep wijst naar de min-kant.', add: [CAP('a14', 'L-', 100)] },
       { text: 'De [[lichtsensor|ldr]] is een plat schijfje met een kronkellijn.', add: [LDR('j7', 'R-')] },
@@ -288,7 +288,7 @@ const raw: RawLesson[] = [
     chapter: 1, title: 'Het nachtlampje', tech: 'De lichtsensor als stuurstroom',
     goal: 'Maak een lampje dat vanzelf aangaat als het donker wordt.',
     tryText: 'Tik op Buiten is het om de zon te laten zakken. Zodra het donker wordt, merkt de lichtsensor dat en gaat de straatlamp vanzelf aan. Op je eigen prikbord maak je dezelfde proef door de sensor met je hand af te dekken.',
-    predict: { q: 'De zon zakt en er valt minder licht op de sensor. Wat doet de straatlamp?', opts: ['Het gaat aan', 'Het gaat uit', 'Er verandert niets'], a: 0, why: 'In het donker houdt de sensor de stroom tegen. Het stuurstroompje kan dan alleen nog naar het stroomdeurtje, en dat gaat open.', set: { N: true } },
+    predict: { q: 'De zon zakt en er valt minder licht op de sensor. Wat doet de straatlamp?', opts: ['Hij gaat aan', 'Hij gaat uit', 'Er verandert niets'], a: 0, why: 'In het donker houdt de sensor de stroom tegen. Het stuurstroompje kan dan alleen nog naar het stroomdeurtje, en dat gaat open.', set: { N: true } },
     steps: [
       { text: 'Steek het [[stroomdeurtje|transistor]] in <b>c9, c10 en c11</b>, met de <b>platte kant naar links</b>. Draadje van <b>a11</b> naar de <b>min-rij</b>.', add: [NPN('c', 9), W('a11', 'L-')] },
       { text: 'Steek de [[stroomrem van 220|r220]] van de <b>plus-rij</b> naar <b>a8</b>. Lampje met de <b>lange poot in d8</b> en de korte in <b>d9</b>.', add: [R('L+:4', 'a8', 220), LED('d8', 'd9', 'yellow', 'D1')] },
@@ -319,7 +319,7 @@ const raw: RawLesson[] = [
     simulate: true,
   },
   {
-    chapter: 2, title: 'Het alarm', tech: 'Je eigen NAND-poort', own: true,
+    chapter: 2, title: 'Het alarm', tech: 'Je eigen NEN-poort (NAND)', own: true,
     goal: 'Maak een alarm dat afgaat zodra de deur of het raam opengaat.',
     tryText: 'Tik op Deur en Raam om ze allebei te sluiten. Open er daarna één. Zodra de deur of het raam openstaat, zie je het alarm afgaan.',
     predict: { q: 'De deur is dicht, maar het raam staat open. Wat doet het alarm?', opts: ['Het lampje brandt: alarm', 'Het lampje is uit: alles veilig'], a: 0, why: 'Het alarm is pas stil als deur en raam allebei dicht zijn.', set: { A: true, B: false } },
@@ -387,7 +387,7 @@ const raw: RawLesson[] = [
       { level: 1, h: 'Pootjes tellen', p: 'Leg het blokje met de inkeping van je af. Pootje 1 zit linksboven. Tel omlaag tot 7, steek over en tel aan de andere kant omhoog tot 14. Pootje 14 is plus, pootje 7 is min. Dat is bij bijna alle blokjes uit deze serie zo.' },
       { level: 1, h: 'De waarheidstabel', p: 'A los en B los geeft nee. Alleen A geeft nee. Alleen B geeft nee. A en B samen geeft ja. Zo\'n lijstje van alle mogelijkheden heet een waarheidstabel.' },
       { level: 2, h: 'Voor de echte bouwer', p: 'Zet een condensator van 100 nF tussen pin 14 en pin 7, zo dicht mogelijk bij het blokje. Dat voorkomt vage storingen zodra je meer chips gebruikt.' },
-      { level: 2, h: 'Waarom 1 kΩ voor de LED?', p: 'Een 74HC-uitgang is gemaakt voor ongeveer 5 milliampère. Met 1 kΩ loopt er (5 − 2) ÷ 1000 = 3 milliampère: genoeg om de LED te zien, veilig voor de chip.' },
+      { level: 2, h: 'Waarom 1 kΩ voor de LED?', p: 'Een 74HC-uitgang is gemaakt voor ongeveer 4 milliampère. Met 1 kΩ loopt er (5 − 2) ÷ 1000 = 3 milliampère: genoeg om de LED te zien, veilig voor de chip.' },
     ],
     challenge: 'In het blokje zitten nog drie poortwachters. Kun je een slot maken dat drie knoppen tegelijk nodig heeft?',
     coach: 'Laat twee kinderen elk één knop bedienen. Het slot gaat pas open als ze samenwerken; dat maakt het begrip EN vanzelf duidelijk.',
@@ -396,7 +396,7 @@ const raw: RawLesson[] = [
     simulate: true,
   },
   {
-    chapter: 2, title: 'De traplamp', tech: 'De XOR-poort',
+    chapter: 2, title: 'De traplamp', tech: 'De ANDERS-poort (XOR)',
     goal: 'Maak een lamp die je boven én beneden aan de trap kunt aan- en uitzetten.',
     tryText: 'Tik op Schakelaar beneden. Sam zet de lamp aan. Tik daarna op Schakelaar boven. Wat doet de lamp zodra Sam boven de schakelaar omzet?',
     predict: { q: 'De lamp is aan. Boven aan de trap zet je de schakelaar om. Wat gebeurt er?', opts: ['De lamp gaat uit', 'De lamp blijft aan', 'Dat kan alleen beneden'], a: 0, why: 'Elke keer dat je één schakelaar omzet, verandert de lamp. De poortwachter kijkt alleen of de twee schakelaars verschillend staan.', set: [{ A: true }, { A: true, B: true }] },
@@ -450,7 +450,7 @@ const raw: RawLesson[] = [
   {
     chapter: 3, title: 'Optellen met lampjes', tech: 'De half adder',
     goal: 'Laat twee blokjes samen een som uitrekenen.',
-    tryText: 'Zet A en B op 0 of 1. Lees de uitkomst: het lampje 1 is één waard, het lampje 2 is twee.',
+    tryText: 'Zet A en B op 0 of 1. Lees de uitkomst: het lampje van 1 is één waard, het lampje van 2 is twee waard.',
     predict: { q: 'A is 1 en B is 1. Welk lampje brandt?', opts: ['Alleen het lampje van 1', 'Alleen het lampje van 2', 'Allebei'], a: 1, why: '1 + 1 = 2. Dat past niet in het lampje van 1, dus het lampje van 2 gaat aan.', set: { A: true, B: true } },
     steps: [
       { text: 'Druk het [[blokje|chip]] <b>74HC86</b> in met pootje 1 in <b>e3</b>, en het blokje <b>74HC08</b> met pootje 1 in <b>e13</b>. Inkepingen naar rij 1.', add: [CHIP('74HC86', 3, 'U1'), CHIP('74HC08', 13, 'U2')] },
@@ -592,7 +592,7 @@ const raw: RawLesson[] = [
       { level: 2, h: 'Beide knoppen tegelijk', p: 'Druk je AAN en UIT samen in, dan zeggen beide poorten 1 en is de afspraak tussen de twee uitgangen verbroken. Welke knop je het laatst loslaat, wint.' },
     ],
     challenge: 'Druk op AAN, laat los en tel tot tien. Kan iemand anders aan het lampje zien welke knop je het laatst indrukte?',
-    coach: 'Vergelijk het met een lichtschakelaar aan de muur: die blijft ook staan. Het verschil met de seinlamp uit hoofdstuk 1 is precies waar het om gaat.',
+    coach: 'Vergelijk het met een lichtschakelaar aan de muur: die blijft ook staan. Het verschil met de seinlamp uit het hoofdstuk Licht is precies waar het om gaat.',
     parts: [['bb', 1], ['c00', 1], ['btn', 2], ['led', 1], ['res', 1], ['wire', 1], ['pwr', 1]],
     checks: [{ same: [['@U1.3', '@U1.4'], ['@U1.6', '@U1.2'], ['@U1.1', 'b4'], ['@U1.5', 'd8'], ['a2', 'L-'], ['a6', 'L-'], ['@U1.3', 'b12']], diff: [['L+', 'L-'], ['@U1.1', 'L-'], ['@U1.3', '@U1.6']], links: [['L+', 'a4', 'res', 10000], ['L+', 'a8', 'res', 10000]] }, { p: ['A', 'B'], same: [['@U1.1', 'L-'], ['@U1.5', 'L-']], diff: [['L+', 'L-']] }],
     simulate: true,
@@ -661,7 +661,7 @@ const raw: RawLesson[] = [
       { q: 'Zit de stroomrem van 10k van a4 naar min, en loopt het draadje van c4 naar c12?', fix: 'Zo komt de knop BEWAAR bij het blokje aan, en staat hij in rust op 0.' },
       voedingHulp,
     ],
-    snap: 'Dit vakje onthoudt één bit. Het kijkt alleen naar je keuze op het moment dat je BEWAAR indrukt. Daarna houdt het vast wat het zag. Acht vakjes samen onthouden een heel getal.',
+    snap: 'Dit vakje onthoudt één bit. Het kijkt alleen naar je keuze op het moment dat je BEWAAR indrukt. Daarna houdt het vast wat het zag. Vier vakjes samen onthouden al een getal tot 15.',
     names: ['flipflop', 'bit', 'klok'],
     deeper: [
       { level: 1, h: 'Vakjes naast elkaar', p: 'In dit blokje zitten twee vakjes; je gebruikt er één. Een rij vakjes die samen een getal bewaren heet een register. Het geheugen van je telefoon bestaat uit miljarden vakjes.' },
@@ -750,7 +750,7 @@ const raw: RawLesson[] = [
     names: ['register', 'flipflop', 'klok'],
     deeper: [
       { level: 1, h: 'Waarom allemaal tegelijk?', p: 'Stel dat de vakjes na elkaar zouden kijken. Dan zag het ene vakje nog het oude getal en het andere al het nieuwe, en bewaarde je een getal dat nooit heeft bestaan. Eén gedeeld seintje voorkomt dat.' },
-      { level: 1, h: 'Hoe groot is het geheugen van een computer?', p: 'Dit register bewaart 4 bits: één getal van 0 tot 15. Een telefoon heeft er miljarden van, gemaakt van dezelfde vakjes, alleen veel kleiner.' },
+      { level: 1, h: 'Hoe groot is het geheugen van een computer?', p: 'Dit register bewaart 4 bits: één getal van 0 tot 15. Het werkgeheugen van een telefoon bewaart miljarden bits. Daarvoor gebruikt hij nog eenvoudigere vakjes: elk bit is een piepklein emmertje dat vol of leeg is.' },
       { level: 2, h: 'Er bestaat een blokje voor', p: 'De 74HC175 heeft vier vakjes met een gedeelde klok in één blokje, en de 74HC574 acht. Met twee blokjes 74HC74 zie je beter wat er gebeurt.' },
     ],
     challenge: 'Bewaar het getal 6. Zet daarna alle draadjes op 0 en vraag iemand het getal af te lezen van de lampjes.',
