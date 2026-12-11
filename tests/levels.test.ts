@@ -3,9 +3,9 @@ import { nl } from '../src/content/nl';
 import { en } from '../src/content/en';
 import { niveausNl } from '../src/content/niveaus';
 import { niveausEn } from '../src/content/en-niveaus';
-import { applyLevel, levelOf, levelText } from '../src/levels';
+import { LEVELS, applyLevel, chooseLevel, easierButton, easierLevel, lessonLevel, levelOf, levelText } from '../src/levels';
 
-describe('de niveaus per leeftijd', () => {
+describe('de niveaus (hoe de uitleg klinkt)', () => {
   it('heeft voor elke les een tekst voor Bouwer en Maker, in beide talen', () => {
     for (const [c, texts] of [[nl, niveausNl], [en, niveausEn]] as const) {
       expect(Object.keys(texts).sort()).toEqual(c.lessons.map((l) => l.slug).sort());
@@ -37,5 +37,38 @@ describe('de niveaus per leeftijd', () => {
     expect(levelText(texts, 'a', 'maker')?.snap).toBe('B');
     expect(levelText(texts, 'b', 'maker')).toBeUndefined();
     expect(levelOf('iets')).toBe('ontdekker');
+  });
+});
+
+describe('niveau per les kiezen', () => {
+  it('onthoudt per les een eigen keuze, en een nieuwe les begint bij de laatste keuze', () => {
+    const s: { level?: 'ontdekker' | 'bouwer' | 'maker'; levels?: Record<string, 'ontdekker' | 'bouwer' | 'maker'> } = {};
+    expect(lessonLevel(s, 'a')).toBe('ontdekker');
+    chooseLevel(s, 'a', 'maker');
+    expect(lessonLevel(s, 'a')).toBe('maker');
+    expect(lessonLevel(s, 'b')).toBe('maker');
+    chooseLevel(s, 'b', 'ontdekker');
+    expect(lessonLevel(s, 'a')).toBe('maker');
+    expect(lessonLevel(s, 'b')).toBe('ontdekker');
+    expect(lessonLevel(s, 'c')).toBe('ontdekker');
+  });
+  it('zet per les de tekst van het gekozen niveau', () => {
+    const [a, b] = nl.lessons;
+    applyLevel(nl, niveausNl, (slug) => (slug === a.slug ? 'maker' : 'ontdekker'));
+    expect(a.snap).toBe(niveausNl[a.slug].maker.snap);
+    expect(b.snap).not.toBe(niveausNl[b.slug].maker.snap);
+    applyLevel(nl, niveausNl, 'ontdekker');
+  });
+  it('Zeg het makkelijker gaat een stand omlaag, en vraagt Sam pas op Gewone woorden', () => {
+    expect(easierLevel('maker')).toBe('bouwer');
+    expect(easierLevel('bouwer')).toBe('ontdekker');
+    expect(easierLevel('ontdekker')).toBeUndefined();
+    expect(easierButton('bouwer', 'x', true)).toContain('data-easier');
+    expect(easierButton('ontdekker', '<b>Een "lastige"</b> tekst', true)).toContain('data-ask-sam="');
+    expect(easierButton('ontdekker', '<b>Een "lastige"</b> tekst', true)).toContain('&quot;lastige&quot;');
+    expect(easierButton('ontdekker', 'x', false)).toBe('');
+  });
+  it('noemt nergens een leeftijd bij de niveaus', () => {
+    for (const l of LEVELS) expect(l.name + l.sub).not.toMatch(/\d+ (tot|to) \d+|jaar|volwassen|years|adult/i);
   });
 });

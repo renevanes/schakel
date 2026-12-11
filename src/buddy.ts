@@ -224,6 +224,13 @@ export function mountBuddy(): void {
   document.addEventListener('click',e=>{
     const button=(e.target as Element).closest<HTMLElement>('[data-lesson-help]');
     if (button) { trigger=button; toggle(true); }
+    /* Zeg het makkelijker: Sam krijgt de lastige tekst meteen als vraag. Eerst toestemming? Dan staat de vraag klaar in het invulvak. */
+    const easier=(e.target as Element).closest<HTMLElement>('[data-ask-sam]');
+    if (easier && buddyUrl) {
+      trigger=easier; toggle(true);
+      const question = easier.dataset.askSam ?? '';
+      if (localStorageOk()) void ask(question); else input.value = question;
+    }
   });
   window.addEventListener('hashchange',()=> { if (!panel.hidden) toggle(false, false); });
   q('.buddy-close').onclick = () => toggle(false);

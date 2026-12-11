@@ -17,12 +17,14 @@ import { samPanel, wireSam } from './sam-schrijft';
 import { flashButton, flashNote, runFlash } from './board-flash';
 import { icon } from './icons';
 import { lang, t } from './i18n';
-import { levelPill, levelOf } from './levels';
+import { easierButton, levelPill, levelOf, levelSwitch, type Level } from './levels';
+import { levelClick } from './level-switch';
+import { buddyUrl } from './buddy';
 import { earn } from './rewards';
 import { lessonTop, phaseBar, type PhaseGroup } from './lesson-kind';
 import { pace, setPace } from './lesson-theory';
 import { readAloud } from './visuals';
-import { $, save, store, view } from './shared';
+import { $, levelFor, save, store, view } from './shared';
 import './code.css';
 
 const w = (x: [string, string]): string => x[lang === 'en' ? 1 : 0];
@@ -373,8 +375,13 @@ export function renderCodeLesson(slug: string): void {
   const found = findCodeLesson(slug);
   if (!found) { location.replace('#pad-programmeren'); return; }
   const L = found.lesson, path = found.path, list = codeSet(path.key).lessons, home = '#pad-' + path.key;
-  const level = levelOf(store.level), i = list.indexOf(L), next = list[i + 1];
-  const lv = level === 'ontdekker' ? null : L.levels[level];
+  const i = list.indexOf(L), next = list[i + 1];
+  /* Hoe de uitleg klinkt kies je per les, bovenaan met het knopje Uitleg. */
+  let level: Level = levelFor(L.slug);
+  const lvOf = () => level === 'ontdekker' ? null : L.levels[level];
+  let lv = lvOf();
+  const doelLearn = () => lv ? '<p class="learn-line"><b>' + t('Dit leer je: ') + '</b>' + w(lv.learn) + '</p>' : '';
+  const uitlegLearn = () => lv ? '' : '<p><b>' + t('Dit leer je: ') + '</b>' + w(L.learn) + '</p>';
   const program = saved(L.slug); store.code![L.slug] = program;
   const done = ticked.get(L.slug) ?? new Set<number>(); ticked.set(L.slug, done);
   const names: Record<CodePhase, string> = { doel: t('Lesdoel'), uitleg: t('Uitleg en opdracht'), probeer: t('Programmeren'), test: t('Nakijken'), extra: t('Verder') };
@@ -389,13 +396,13 @@ export function renderCodeLesson(slug: string): void {
     '<button type="button" data-pace="snel" aria-pressed="' + (pace() === 'snel') + '">' + icon('next') + t('Meteen naar de blokken') + '</button></div>';
   document.body.classList.add('lesmodus');
   view.innerHTML =
-    lessonTop(home, w(L.title), '') +
+    lessonTop(home, w(L.title), '', levelSwitch(level)) +
     '<section id="card" class="stack code-lesson">' +
     '<div class="stack code-phase" data-phase="doel"><div class="row pills"><span class="pill">' + t('Les ') + (i + 1) + t(' van ') + list.length + '</span>' + (solved ? '<span class="pill ok">' + t('Klaar') + '</span>' : '') + levelPill(level) + '</div>' +
-      '<h1>' + w(L.title) + '</h1><p class="lead">' + w(L.goal) + '</p>' + (lv ? '<p class="learn-line"><b>' + t('Dit leer je: ') + '</b>' + w(lv.learn) + '</p>' : '') +
+      '<h1>' + w(L.title) + '</h1><p class="lead">' + w(L.goal) + '</p><div data-lv-doel>' + doelLearn() + '</div>' +
       '<div class="code-hero">' + (L.world ? arenaSvg(L.world) : isEsp32(L.kit) ? esp32Svg() : isPico(L.kit) ? picoSvg() : boardSvg()) + '</div>' +
       (L.world ? '<p class="note">' + w(ROBOT_NOTE) + '</p>' : L.kit ? '<p class="note">' + w(isEsp32(L.kit) ? ESP32_NOTE : isPico(L.kit) ? PICO_NOTE : SENSOR_NOTE) + '</p>' : '') + '<div class="pace-slot">' + paceCard() + '</div></div>' +
-    '<div class="stack code-phase" data-phase="uitleg" hidden><h2>' + t('Wat je maakt') + '</h2><p>' + w(L.what) + '</p>' + (lv ? '' : '<p><b>' + t('Dit leer je: ') + '</b>' + w(L.learn) + '</p>') +
+    '<div class="stack code-phase" data-phase="uitleg" hidden><h2>' + t('Wat je maakt') + '</h2><p>' + w(L.what) + '</p><div data-lv-uitleg>' + uitlegLearn() + '</div>' +
       previewArt(L) + '<div class="card stack"><h2>' + icon('wrench') + t('De opdracht') + '</h2>' + stepList(false, true) + '</div></div>' +
     '<div class="stack code-phase" data-phase="probeer" hidden>' +
       '<details class="card fold opdracht" open><summary>' + t('Opdracht') + ' <span class="step-count"></span></summary>' + stepList(true, false) + '</details><div id="bench"></div></div>' +
@@ -425,7 +432,7 @@ export function renderCodeLesson(slug: string): void {
     if (ph > 0 && !store.started?.[L.slug]) { (store.started ??= {})[L.slug] = Date.now(); save(); }
     view.querySelectorAll<HTMLElement>('.code-phase').forEach((x) => { x.hidden = x.dataset.phase !== k; });
     if (k === 'test') check();
-    if (k === 'extra') more.innerHTML = verderHtml(L, lv, solved);
+    if (k === 'extra') more.innerHTML = verderHtml(L, lv, solved, level);
     if (k !== 'probeer') bench.stop();
     $('#phase-slot').innerHTML = phaseBar(groups, ph - 1, t('In deze les'));
     const back = ph > 0 ? '<button class="btn" type="button" data-go="-1">' + t('Terug') + '</button>' : '';
@@ -443,6 +450,12 @@ export function renderCodeLesson(slug: string): void {
   view.onclick = (e) => {
     const b = (e.target as HTMLElement).closest<HTMLElement>('button');
     if (!b || b.closest('#bench')) return;
+    if (levelClick(b, L.slug, (to) => {
+      level = to; lv = lvOf();
+      $('[data-lv-doel]').innerHTML = doelLearn(); $('[data-lv-uitleg]').innerHTML = uitlegLearn();
+      const pill = view.querySelector('.code-phase .level-pill'); if (pill) pill.outerHTML = levelPill(level);
+      if (CODE_PHASES[ph] === 'extra') more.innerHTML = verderHtml(L, lv, solved, level);
+    })) return;
     if (b.dataset.strip !== undefined) { show(+b.dataset.strip); window.scrollTo(0, 0); }
     else if (b.dataset.go !== undefined) {
       const go = b.dataset.go;
@@ -475,9 +488,9 @@ function checkWhy(L: CodeLessonDef, program: Program): [string, string] | null {
 }
 
 /** Het scherm Verder: zo zit het, probeer ook, en hoe je het op je echte bordje zet. */
-function verderHtml(L: CodeLessonDef, lv: { snap: [string, string] } | null, solved: boolean): string {
+function verderHtml(L: CodeLessonDef, lv: { snap: [string, string] } | null, solved: boolean, level: Level): string {
   return (solved ? '' : '<p class="note">' + t('Je hebt deze les nog niet nagekeken. Lees gerust verder, of ga terug naar Nakijken.') + '</p>') +
-    '<div class="card stack"><h2>' + icon('bulb') + t('Zo zit het') + '</h2><p>' + w(lv ? lv.snap : L.snap) + '</p></div>' +
+    '<div class="card stack"><h2>' + icon('bulb') + t('Zo zit het') + '</h2><p>' + w(lv ? lv.snap : L.snap) + '</p>' + easierButton(level, w(lv ? lv.snap : L.snap), !!buddyUrl) + '</div>' +
     '<div class="card stack"><h2>' + icon('star') + t('Probeer ook') + '</h2><p>' + w(L.challenge) + '</p></div>' +
     (isEsp32(L.kit) ? esp32Real(L) : isPico(L.kit) ? picoReal(L) :
     '<div class="card stack real"><h3>' + icon('wrench') + t('Op je echte bordje') + '</h3><ol class="plain"><li>' + t('Kopieer de Python-code met de knop hieronder.') + '</li><li>' + t('Open op een computer de Python-editor van micro:bit en plak de code erin.') + '</li><li>' + t('Sluit je bordje aan met een USB-kabel en kies Send to micro:bit.') + '</li></ol>' +

@@ -1,21 +1,37 @@
 /**
- * Niveaus per leeftijd: Ontdekker (8-11), Bouwer (12-15) en Maker (volwassen).
+ * Drie manieren van uitleggen: Gewone woorden, Met vakwoorden en Technisch. Geen leeftijden: iedereen kiest
+ * wat prettig leest, en wisselt per les zo vaak als hij wil. Elke les onthoudt zijn eigen keuze; een nieuwe les
+ * begint bij de laatst gekozen stand.
  * De schakeling, de stappen en het nakijken zijn op elk niveau hetzelfde; alleen de teksten verschillen.
- * Ontbreekt een tekst voor Maker, dan neemt Schakel die van Bouwer, en anders die van Ontdekker. Geen DOM.
+ * Ontbreekt een tekst voor Technisch, dan neemt Schakel die van Met vakwoorden, en anders de gewone. Geen DOM.
+ * De interne sleutels (ontdekker, bouwer, maker) blijven, zodat opgeslagen voortgang blijft werken.
  */
 import { tipAttrs } from './tips';
+import { icon } from './icons';
 import type { Content, Lesson } from './content/types';
 import type { LevelText, LevelTexts } from './content/niveaus';
 import { t } from './i18n';
 
 export type Level = 'ontdekker' | 'bouwer' | 'maker';
-export const LEVELS: { key: Level; name: string; age: string; sub: string; icon: string }[] = [
-  { key: 'ontdekker', name: t('Ontdekker'), age: t('8 tot 11 jaar'), sub: t('Gewone woorden. Het vakwoord komt pas als je het snapt.'), icon: 'star' },
-  { key: 'bouwer', name: t('Bouwer'), age: t('12 tot 15 jaar'), sub: t('Het vakwoord staat er meteen bij, en je rekent een beetje mee.'), icon: 'wrench' },
-  { key: 'maker', name: t('Maker'), age: t('Volwassen'), sub: t('Beknopt en technisch: formules, typenummers en waarom het zo ontworpen is.'), icon: 'bulb' },
+export const LEVELS: { key: Level; name: string; short: string; sub: string; icon: string }[] = [
+  { key: 'ontdekker', name: t('Gewone woorden'), short: t('Gewoon'), sub: t('Alles in gewone woorden. Het vakwoord komt pas als je het snapt.'), icon: 'chat' },
+  { key: 'bouwer', name: t('Met vakwoorden'), short: t('Vakwoorden'), sub: t('Het vakwoord staat er meteen bij, en je rekent een beetje mee.'), icon: 'book' },
+  { key: 'maker', name: t('Technisch'), short: t('Technisch'), sub: t('Beknopt en technisch: formules, typenummers en waarom het zo ontworpen is.'), icon: 'bulb' },
 ];
 export const levelOf = (x: unknown): Level => (x === 'bouwer' || x === 'maker' ? x : 'ontdekker');
 export const levelName = (l: Level): string => LEVELS.find((x) => x.key === l)!.name;
+/** Het niveau onder dit niveau, voor Zeg het makkelijker. Gewone woorden heeft er geen. */
+export const easierLevel = (l: Level): Level | undefined => (l === 'maker' ? 'bouwer' : l === 'bouwer' ? 'ontdekker' : undefined);
+
+/** Waar het niveau bewaard wordt: één stand als begin voor nieuwe lessen, en per les wat je daar koos. */
+export interface LevelStore { level?: Level; levels?: Record<string, Level> }
+/** Het niveau van een les: wat je in die les koos, anders je laatst gekozen stand. */
+export const lessonLevel = (s: LevelStore, key: string): Level => levelOf(s.levels?.[key] ?? s.level);
+/** Kies een niveau in een les. Die les onthoudt het, en een nieuwe les begint ermee. */
+export function chooseLevel(s: LevelStore, key: string, l: Level): void {
+  (s.levels ??= {})[key] = l;
+  s.level = l;
+}
 
 /** De tekst voor een les op een niveau, met terugval naar het niveau eronder. undefined: gebruik de gewone les. */
 export function levelText(texts: LevelTexts, slug: string, level: Level): LevelText | undefined {
@@ -25,19 +41,47 @@ export function levelText(texts: LevelTexts, slug: string, level: Level): LevelT
 }
 
 const originals = new WeakMap<Lesson, { learn: string; snap: string }>();
-/** Zet de teksten van een niveau in de lessen. Kan vaker worden aangeroepen: de gewone tekst blijft bewaard. */
-export function applyLevel(c: Content, texts: LevelTexts, level: Level): void {
+/**
+ * Zet de teksten van een niveau in de lessen. Kan vaker worden aangeroepen: de gewone tekst blijft bewaard.
+ * Geef één niveau voor alle lessen, of een functie die per les het niveau geeft.
+ */
+export function applyLevel(c: Content, texts: LevelTexts, level: Level | ((slug: string) => Level)): void {
   for (const l of c.lessons) {
     let o = originals.get(l);
     if (!o) { o = { learn: l.intro.learn, snap: l.snap }; originals.set(l, o); }
-    const x = levelText(texts, l.slug, level);
+    const x = levelText(texts, l.slug, typeof level === 'function' ? level(l.slug) : level);
     l.intro = { ...l.intro, learn: x?.learn ?? o.learn };
     l.snap = x?.snap ?? o.snap;
   }
 }
 
-/** Het niveau-labeltje bovenaan een les, met een uitlegvakje. Tik één keer voor uitleg, nog een keer om je niveau te wisselen. */
+const attr = (s: string) => s.replace(/<[^>]*>/g, '').replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;');
+
+/**
+ * Het knopje bovenaan elk lesscherm: hoe klinkt de uitleg? Tik om de drie standen te zien en te wisselen.
+ * Werkt met data-level-open en data-lesson-level; zie levelClick in lesson-kind.ts.
+ */
+export function levelSwitch(l: Level): string {
+  const d = LEVELS.find((x) => x.key === l)!;
+  return '<div class="level-switch"><button type="button" class="level-btn" data-level-open aria-expanded="false" aria-haspopup="true" aria-label="' + attr(t('Uitleg: ') + d.name + '. ' + t('Tik om te wisselen.')) + '" title="' + attr(t('Uitleg: ') + d.name) + '"><b class="aa" aria-hidden="true">Aa</b><span>' + d.short + '</span></button>' +
+    '<div class="level-menu" role="radiogroup" aria-label="' + attr(t('Hoe wil je de uitleg?')) + '" hidden><p class="level-menu-head">' + t('Hoe wil je de uitleg?') + '</p>' +
+    LEVELS.map((x) => '<button type="button" role="radio" data-lesson-level="' + x.key + '" aria-checked="' + (x.key === l) + '">' + icon(x.icon) + '<span><b>' + x.name + '</b><small>' + x.sub + '</small></span></button>').join('') +
+    '<p class="note">' + t('Wissel zo vaak als je wilt. Deze les onthoudt je keuze.') + '</p></div></div>';
+}
+
+/**
+ * Zeg het makkelijker: op een hoger niveau zet de knop de les een stand lager.
+ * Op Gewone woorden vraag je Sam (AI) om het nog eenvoudiger te zeggen, als Sam aan staat.
+ */
+export function easierButton(l: Level, text: string, sam: boolean): string {
+  if (easierLevel(l)) return '<p class="easier-row"><button class="link easier" type="button" data-easier>' + icon('chat') + t('Zeg het makkelijker') + '</button></p>';
+  const plain = text.replace(/<[^>]*>/g, ' ').replace(/\s+/g, ' ').trim().slice(0, 700);
+  if (!sam || !plain) return '';
+  return '<p class="easier-row"><button class="link easier" type="button" data-ask-sam="' + attr(t('Kun je dit nog makkelijker uitleggen, in gewone woorden en met een voorbeeld uit het dagelijks leven? ') + '"' + plain + '"') + '" aria-haspopup="dialog" aria-controls="buddy">' + icon('chat') + t('Nog steeds lastig? Vraag Sam om het makkelijker te zeggen') + '</button></p>';
+}
+
+/** Het niveau-labeltje op een voorblad, met een uitlegvakje. */
 export function levelPill(l: Level): string {
   const d = LEVELS.find((x) => x.key === l)!;
-  return '<a class="pill level-pill" href="#niveau"' + tipAttrs(t('Jouw niveau: ') + d.name + ' (' + d.age + ')', d.sub + ' ' + t('Tik nog een keer om je niveau te wisselen.')) + '>' + d.name + '</a>';
+  return '<span class="pill level-pill"' + tipAttrs(t('Uitleg: ') + d.name, d.sub + ' ' + t('Wissel bovenaan met het knopje Uitleg, zo vaak als je wilt.')) + '>' + d.name + '</span>';
 }
