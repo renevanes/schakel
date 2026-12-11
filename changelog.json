@@ -1,5 +1,13 @@
 [
   {
+    "version": "0.146",
+    "date": "2026-12-11",
+    "changes": [
+      "Het AI-pad is nu een opleiding in zeven hoofdstukken, elk met een eigen tab op de padpagina.",
+      "Nieuw eindproject in het AI-pad: train een netwerk op je eigen tekeningen, toets het eerlijk en deel het met een link."
+    ]
+  },
+  {
     "version": "0.145",
     "date": "2026-12-11",
     "changes": [

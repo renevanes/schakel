@@ -1,2 +1,0 @@
-Het AI-pad is nu een opleiding in zeven hoofdstukken, elk met een eigen tab op de padpagina.
-Nieuw eindproject in het AI-pad: train een netwerk op je eigen tekeningen, toets het eerlijk en deel het met een link.
