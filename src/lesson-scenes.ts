@@ -157,9 +157,10 @@ const bitsValue = (out: Leds, prefix: string, width: number) =>
 
 export function sceneReading(slug: string, s: State, out: Leds): { input:number; output:number; line:string } | undefined {
   switch (sceneKind(slug)) {
-    case 'memory': return {input:Number(!!s.D),output:Number(!!out.D1),line:''};
+    case 'memory': return {input:Number(!!s.D),output:Number(!!(slug==='een-geheugen-met-twee-plekken'?out.D3:out.D1)),line:''};
     case 'register': return {input:num(s,'A'),output:bitsValue(out,'Q',4),line:''};
-    case 'score': return {input:Number(!!s.tick),output:bitsValue(out,'Q',4),line:''};
+    /* De teller zonder chip en Op en af tellen zonder chip tellen met de knop TEL, op de lampjes D1 (1) en D2 (2). */
+    case 'score': return {input:Number(!!(s.tick||s.S)),output:bitsValue(out,'Q',4)||bitsValue(out,'D',2),line:''};
     case 'halfadd':
     case 'fulladd':
     case 'carry':
@@ -170,7 +171,7 @@ export function sceneReading(slug: string, s: State, out: Leds): { input:number;
       const c=kind==='fulladd'?Number(!!s.C):undefined;
       const sub=kind==='calc' && !!s.M;
       const result=kind==='halfadd'?Number(!!out.S)+2*Number(!!out.C):
-        kind==='fulladd'?Number(!!out.S)+2*Number(!!out.H):
+        kind==='fulladd'?Number(!!(out.S??out.D1))+2*Number(!!(out.H??out.D2)):
         kind==='carry'?Number(!!out.S)+2*Number(!!out.T)+4*Number(!!out.H):
         bitsValue(out,'S',slug==='rekenen-tot-255'?8:4)+(sub?0:16*Number(!!out.C4)+256*Number(!!out.C8));
       return {input:a,output:result,line:a+(sub?' − ':' + ')+b+(c===undefined?'':' + '+c)};
@@ -239,7 +240,7 @@ const skin = (slug: string, kind: Kind, s: State, out: Leds, floor: StairFloor, 
         '<g class="carry-motion '+(carrying?'carrying':'')+'"'+motionMark('carry',carrying)+'><path class="scene-line" d="M103 94h-28m0 0 11-9m-11 9 11 9"/><circle cx="103" cy="94" r="13" class="scene-litFixed"/><text x="103" y="99" class="scene-caption scene-selected">1</text></g>';
     }
     case 'segments': {
-      const shown = num(s,'A');
+      const shown = slug==='het-cijferblokje-zonder-chip' ? Number(!!s.A)+2*Number(!!s.B) : num(s,'A');
       return '<rect x="151" y="36" width="118" height="160" rx="18" class="scene-screen"/>'+
         parts.map((path,i) => {
           const key = 'N.'+'abcdefg'[i], on = !!out[key];
@@ -264,7 +265,7 @@ const skin = (slug: string, kind: Kind, s: State, out: Leds, floor: StairFloor, 
   }
 };
 export function sceneActive(kind: Kind, st: State, out: Leds): boolean {
-  return kind==='memory'||kind==='register' ? !!st.S : kind==='score' ? !!st.tick : !!out.D1;
+  return kind==='memory'||kind==='register' ? !!st.S : kind==='score' ? !!(st.tick||st.S) : !!out.D1;
 }
 
 /** De knoppen buiten het SVG blijven native knoppen; het beeld is aanvullend op de geschreven status. */
