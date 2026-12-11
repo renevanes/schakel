@@ -1,3 +1,4 @@
+import { selectTextField } from './text-focus';
 import { canResetLocalProgress, progressReset } from './progress-reset';
 import { goalsSection } from './bouwopdrachten-view';
 import { machineTeaser, prepareMachineTeaser } from './course';
@@ -33,7 +34,7 @@ import { accountsOn } from './schakel-account';
 
 const chapterLessons = (id: number) => C.lessons.filter((l) => l.chapter === id);
 const copy = (text: string, msg: HTMLElement, box: HTMLTextAreaElement, ok: string): void => {
-  const fallback = () => { box.hidden = false; box.value = text; box.select(); msg.textContent = t('Kopiëren lukte niet. Selecteer de tekst hieronder en kopieer hem zelf.'); };
+  const fallback = () => { box.hidden = false; box.value = text; selectTextField(box); msg.textContent = t('Kopiëren lukte niet. Selecteer de tekst hieronder en kopieer hem zelf.'); };
   if (navigator.clipboard) navigator.clipboard.writeText(text).then(() => { msg.textContent = ok; }).catch(fallback); else fallback();
 };
 

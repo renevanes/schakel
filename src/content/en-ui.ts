@@ -1871,6 +1871,7 @@ export const ui: Record<string, string> = {
   "De link": "The link",
   "Kopieer de link": "Copy the link",
   "Stuur door": "Send on",
+  "Kopiëren lukt hier niet vanzelf. Houd de link ingedrukt om hem te kopiëren.": "Automatic copying is unavailable here. Touch and hold the link to copy it.",
   "Kopiëren lukt hier niet vanzelf. De link is geselecteerd: kopieer hem zelf.": "Copying does not work by itself here. The link is selected: copy it yourself.",
   "Leren in een groep": "Learning in a group",
   "Voor een klas, een club of thuis met een paar kinderen. De begeleider kiest de lessen, iedereen werkt op een eigen toestel, en deelnemers kunnen laten zien hoe ver ze zijn. Er is geen account en geen server: alles gaat via links.": "For a class, a club or at home with a few children. The leader picks the lessons, everyone works on their own device, and participants can show how far they are. There is no account and no server: everything goes through links.",

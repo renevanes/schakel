@@ -1,3 +1,4 @@
+import { focusTextField } from './text-focus';
 import { canResetLocalProgress, progressReset } from './progress-reset';
 import { t } from './i18n';
 import { currentUser, configured, login as googleLogin, logout as googleLogout, prepareGoogle, readBackup, saveBackup } from './google-account';
@@ -126,7 +127,7 @@ export function renderAccount(note = ''): void {
   const name = field(local, t('Naam voor een nieuw profiel'), 'text', 'off', 40);
   name.autocapitalize = 'words';
   action(local, t('Maak mijn profiel'), () => {
-    if (!name.value.trim()) { name.focus(); status.textContent = t('Vul eerst een naam in.'); return; }
+    if (!name.value.trim()) { focusTextField(name); status.textContent = t('Vul eerst een naam in.'); return; }
     createLocal(name.value); location.reload();
   });
   const google = card(t('Google-account'));
@@ -135,7 +136,7 @@ export function renderAccount(note = ''): void {
     await prepareGoogle();
     if (!box.isConnected) return;
     google.querySelector('button')?.remove();
-    action(google, t('Doorgaan met Google'), async () => { await googleLogin(); if (location.hash === '#account') renderAccount(); else location.reload(); }).focus();
+    action(google, t('Doorgaan met Google'), async () => { await googleLogin(); if (location.hash === '#account') renderAccount(); else location.reload(); });
   });
 
   /* ---------- Schakel-account ---------- */

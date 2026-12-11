@@ -1,3 +1,4 @@
+import { selectTextField } from './text-focus';
 /**
  * Delen zonder server: een link waar alles in zit, met een QR-code om over te nemen met een telefoon.
  * Geen pop-ups of nieuwe vensters (ook goed in de Android-app): het deelblok verschijnt gewoon in de pagina.
@@ -34,7 +35,7 @@ export function wireShare(root: HTMLElement): void {
     if (b.dataset.shareCopy !== undefined) {
       const input = panel.querySelector('input')!;
       const done = () => { say.textContent = t('De link staat op je klembord.'); };
-      const fallback = () => { input.select(); say.textContent = t('Kopiëren lukt hier niet vanzelf. De link is geselecteerd: kopieer hem zelf.'); };
+      const fallback = () => { say.textContent = selectTextField(input) ? t('Kopiëren lukt hier niet vanzelf. De link is geselecteerd: kopieer hem zelf.') : t('Kopiëren lukt hier niet vanzelf. Houd de link ingedrukt om hem te kopiëren.'); };
       if (navigator.clipboard) navigator.clipboard.writeText(url).then(done, fallback); else fallback();
     } else navigator.share?.({ title: panel.dataset.title, url }).catch(() => { /* afgebroken */ });
   });
