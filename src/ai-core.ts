@@ -4,6 +4,7 @@
  */
 import type { Words } from './content/pc-lessen';
 import { run } from './cpu8';
+import { makeNet, predict, rng, train, type Net, type Sample } from './ai-nn';
 
 /* ---------- De compiler ---------- */
 export type Op = '+' | '-';
@@ -328,3 +329,149 @@ export function windowAnswer(story: string, question: string, n: number): { seen
   return { seen, answer: right ? STORY_NAME : STORY_GUESS, right };
 }
 export const WINDOWS = [8, 16, 24, 32];
+
+/* ---------- De dichtstbijzijnde buur ---------- */
+/** Fruit op een kaart: x is hoe zwaar, y hoe langwerpig (0 tot 9 en 0 tot 7). 0 = appel, 1 = peer. */
+export const FRUIT: { x: number; y: number; c: 0 | 1 }[] = [
+  { x: 1, y: 1, c: 0 }, { x: 2, y: 2, c: 0 }, { x: 1, y: 3, c: 0 }, { x: 3, y: 1, c: 0 }, { x: 2, y: 0, c: 0 }, { x: 3, y: 3, c: 0 },
+  { x: 6, y: 5, c: 1 }, { x: 7, y: 6, c: 1 }, { x: 8, y: 4, c: 1 }, { x: 6, y: 7, c: 1 }, { x: 7, y: 4, c: 1 }, { x: 8, y: 6, c: 1 },
+  { x: 6, y: 4, c: 0 },
+];
+export const FRUIT_NAMES: Words[] = [['appel', 'apple'], ['peer', 'pear']];
+export const FRUIT_MAX: [number, number] = [9, 7];
+export const FRUIT_START: [number, number] = [4, 6];
+/** De k dichtstbijzijnde voorbeelden (bij gelijke afstand het eerste) en wat de meerderheid zegt. */
+export function knn(x: number, y: number, k: number): { near: number[]; vote: 0 | 1 } {
+  const near = FRUIT.map((_, i) => i).sort((a, b) => Math.hypot(FRUIT[a].x - x, FRUIT[a].y - y) - Math.hypot(FRUIT[b].x - x, FRUIT[b].y - y) || a - b).slice(0, k);
+  const pears = near.filter((i) => FRUIT[i].c === 1).length;
+  return { near, vote: pears * 2 > k ? 1 : 0 };
+}
+export const knnDiffers = (x: number, y: number): boolean => knn(x, y, 1).vote !== knn(x, y, 5).vote;
+
+/* ---------- Een beslisboom ---------- */
+export type Kind = 0 | 1 | 2;
+export const KINDS: Words[] = [['vogel', 'bird'], ['vis', 'fish'], ['zoogdier', 'mammal']];
+export const QUESTIONS: Words[] = [['Kan het vliegen?', 'Can it fly?'], ['Kan het zwemmen?', 'Can it swim?'], ['Heeft het veren?', 'Does it have feathers?'], ['Heeft het vacht?', 'Does it have fur?']];
+/** Acht dieren met antwoorden op de vier vragen (vliegen, zwemmen, veren, vacht) en hun soort. */
+export const ANIMALS: { w: Words; a: [number, number, number, number]; kind: Kind }[] = [
+  { w: ['mus', 'sparrow'], a: [1, 0, 1, 0], kind: 0 }, { w: ['eend', 'duck'], a: [1, 1, 1, 0], kind: 0 }, { w: ['pinguïn', 'penguin'], a: [0, 1, 1, 0], kind: 0 },
+  { w: ['zalm', 'salmon'], a: [0, 1, 0, 0], kind: 1 }, { w: ['goudvis', 'goldfish'], a: [0, 1, 0, 0], kind: 1 },
+  { w: ['hond', 'dog'], a: [0, 0, 0, 1], kind: 2 }, { w: ['kat', 'cat'], a: [0, 0, 0, 1], kind: 2 }, { w: ['vleermuis', 'bat'], a: [1, 0, 0, 1], kind: 2 },
+];
+/** Een boom: een vraag bovenaan, en per tak nog een vraag of −1 (geen vraag). Elk blad zegt de soort die er het meest in zit. */
+export type Tree = [number, number, number];
+export const TREE_START: Tree = [0, -1, -1];
+const majorityKind = (ids: number[]): Kind => ([0, 1, 2] as Kind[]).reduce((best, k) => (ids.filter((i) => ANIMALS[i].kind === k).length > ids.filter((i) => ANIMALS[i].kind === best).length ? k : best), 0 as Kind);
+export function treeLeaves(tree: Tree): { path: string; ids: number[]; says: Kind }[] {
+  const all = ANIMALS.map((_, i) => i), out: { path: string; ids: number[]; says: Kind }[] = [];
+  ([1, 0] as const).forEach((yes, side) => {
+    const ids = all.filter((i) => ANIMALS[i].a[tree[0]] === yes), q = tree[1 + side];
+    if (q < 0 || !ids.length) out.push({ path: yes ? 'j' : 'n', ids, says: majorityKind(ids) });
+    else ([1, 0] as const).forEach((y2) => { const sub = ids.filter((i) => ANIMALS[i].a[q] === y2); out.push({ path: (yes ? 'j' : 'n') + (y2 ? 'j' : 'n'), ids: sub, says: majorityKind(sub) }); });
+  });
+  return out;
+}
+export const treeScore = (tree: Tree): number => treeLeaves(tree).reduce((s, l) => s + l.ids.filter((i) => ANIMALS[i].kind === l.says).length, 0);
+
+/* ---------- Een filter dat schuift ---------- */
+/** Een plaatje van 8 bij 8: een huisje. 1 is licht. */
+export const HOUSE = ['00011000', '00111100', '01111110', '11111111', '01000010', '01011010', '01011010', '01111110'].map((r) => [...r].map(Number));
+export const FILTERS: { w: Words; k: number[][] }[] = [
+  { w: ['Staande rand', 'Upright edge'], k: [[-1, 0, 1], [-1, 0, 1], [-1, 0, 1]] },
+  { w: ['Liggende rand', 'Lying edge'], k: [[-1, -1, -1], [0, 0, 0], [1, 1, 1]] },
+];
+/** De filter met zijn linkerbovenhoek op rij r, kolom c: negen keer pixel × gewicht, opgeteld. */
+export const convAt = (img: number[][], k: number[][], r: number, c: number): number => k.reduce((s, row, i) => s + row.reduce((t, v, j) => t + v * img[r + i][c + j], 0), 0);
+export const CONV_SIZE = 6;
+export const convMap = (img: number[][], k: number[][]): number[][] => Array.from({ length: CONV_SIZE }, (_, r) => Array.from({ length: CONV_SIZE }, (_, c) => convAt(img, k, r, c)));
+
+/* ---------- Een cijferherkenner ---------- */
+const DIGIT_ROWS = [
+  ['.###.', '#...#', '#...#', '#...#', '.###.'], ['..#..', '.##..', '..#..', '..#..', '.###.'], ['.###.', '#...#', '..##.', '.#...', '#####'],
+  ['####.', '....#', '.###.', '....#', '####.'], ['#..#.', '#..#.', '#####', '...#.', '...#.'], ['#####', '#....', '####.', '....#', '####.'],
+  ['.###.', '#....', '####.', '#...#', '.###.'], ['#####', '...#.', '..#..', '.#...', '.#...'], ['.###.', '#...#', '.###.', '#...#', '.###.'],
+  ['.###.', '#...#', '.####', '....#', '.###.'],
+];
+/** De tien cijfers als 25 puntjes, rij voor rij. */
+export const DIGITS: number[][] = DIGIT_ROWS.map((rows) => rows.join('').split('').map((c) => (c === '#' ? 1 : 0)));
+/** Oefenvoorbeelden: elk cijfer zoals het is, plus vier keer met één puntje omgedraaid. */
+export function digitSamples(seed = 5): Sample[] {
+  const r = rng(seed), out: Sample[] = [];
+  DIGITS.forEach((d, k) => {
+    const t = Array.from({ length: 10 }, (_, i) => (i === k ? 1 : 0));
+    out.push({ x: d, t });
+    for (let n = 0; n < 4; n++) { const x = [...d], i = Math.floor(r() * 25); x[i] = 1 - x[i]; out.push({ x, t }); }
+  });
+  return out;
+}
+export const DIGIT_NET_SIZES = [25, 12, 10];
+/** Het getrainde netwerk: 25 ingangen, 12 verborgen neuronen, 10 uitgangen. */
+export function digitNet(rounds = 400): Net { return train(makeNet(DIGIT_NET_SIZES, ['sigmoid', 'sigmoid'], 11), digitSamples(), 1.5, rounds); }
+export const digitGuess = (n: Net, x: number[]): { best: number; p: number[] } => { const y = predict(n, x), s = y.reduce((a, b) => a + b, 0) || 1; const p = y.map((v) => v / s); return { best: p.indexOf(Math.max(...p)), p }; };
+/** Leer bij van één nieuwe tekening, samen met de oude voorbeelden. */
+export const digitTeach = (n: Net, x: number[], k: number, rounds = 60): Net => train(n, [...digitSamples(), ...Array.from({ length: 5 }, () => ({ x, t: Array.from({ length: 10 }, (_, i) => (i === k ? 1 : 0)) }))], 1.5, rounds);
+
+/* ---------- Leren met beloning ---------- */
+/** Een doolhof van 5 bij 5: # is een muur, S de start, B de batterij. */
+export const MAZE = ['S..#.', '.#...', '.#.#.', '...#.', '##..B'];
+export const MAZE_ACTIONS: [number, number][] = [[-1, 0], [0, 1], [1, 0], [0, -1]];
+const mazeAt = (r: number, c: number): string => (r < 0 || c < 0 || r > 4 || c > 4 ? '#' : MAZE[r][c]);
+export const mazeFind = (ch: string): number => { const i = MAZE.join('').indexOf(ch); return i; };
+export function mazeMove(s: number, a: number): { s: number; reward: number; end: boolean } {
+  const r = Math.floor(s / 5) + MAZE_ACTIONS[a][0], c = (s % 5) + MAZE_ACTIONS[a][1];
+  if (mazeAt(r, c) === '#') return { s, reward: -1, end: false };
+  const n = r * 5 + c;
+  return mazeAt(r, c) === 'B' ? { s: n, reward: 10, end: true } : { s: n, reward: -0.1, end: false };
+}
+export interface QState { q: number[][]; episodes: number; lastSteps: number; seed: number }
+export const Q_START = (): QState => ({ q: Array.from({ length: 25 }, () => [0, 0, 0, 0]), episodes: 0, lastSteps: 0, seed: 1 });
+/** Eén keer proberen: van de start tot de batterij (of 100 stappen), met af en toe een gok (ε = 0,2). */
+export function qEpisode(st: QState, alpha = 0.5, gamma = 0.9, eps = 0.2): QState {
+  const r = rng(st.seed * 7919), q = st.q.map((x) => [...x]);
+  let s = mazeFind('S'), steps = 0;
+  while (steps < 100) {
+    const best = q[s].indexOf(Math.max(...q[s])), a = r() < eps ? Math.floor(r() * 4) : best;
+    const m = mazeMove(s, a);
+    q[s][a] += alpha * (m.reward + (m.end ? 0 : gamma * Math.max(...q[m.s])) - q[s][a]);
+    s = m.s; steps++;
+    if (m.end) break;
+  }
+  return { q, episodes: st.episodes + 1, lastSteps: steps, seed: st.seed + 1 };
+}
+/** De weg als het robotje steeds de beste keuze uit zijn tabel neemt. */
+export function qPath(q: number[][]): number[] {
+  let s = mazeFind('S');
+  const path = [s];
+  for (let i = 0; i < 30 && MAZE.join('')[s] !== 'B'; i++) { const m = mazeMove(s, q[s].indexOf(Math.max(...q[s]))); if (m.s === s) break; s = m.s; path.push(s); }
+  return path;
+}
+/** De kortste weg, met zoeken in de breedte. */
+export function mazeShortest(): number {
+  const start = mazeFind('S'), dist = new Map([[start, 0]]), todo = [start];
+  while (todo.length) { const s = todo.shift()!; for (let a = 0; a < 4; a++) { const m = mazeMove(s, a); if (!dist.has(m.s)) { dist.set(m.s, dist.get(s)! + 1); todo.push(m.s); } } }
+  return dist.get(mazeFind('B'))!;
+}
+
+/* ---------- Plaatjes maken uit ruis ---------- */
+export const SHAPES_8: { w: Words; img: number[][] }[] = [
+  { w: ['hartje', 'heart'], img: ['00000000', '01100110', '11111111', '11111111', '01111110', '00111100', '00011000', '00000000'].map((r) => [...r].map(Number)) },
+  { w: ['huisje', 'house'], img: HOUSE },
+  { w: ['smiley', 'smiley'], img: ['00111100', '01000010', '10100101', '10000001', '10100101', '10011001', '01000010', '00111100'].map((r) => [...r].map(Number)) },
+];
+export const NOISE_STEPS = 10;
+/** Stap k van 0 (pure ruis) tot NOISE_STEPS (het plaatje): elke stap haalt een deel van de ruis weg. */
+export function denoise(shape: number, k: number, seed: number): number[][] {
+  const r = rng(seed * 104729 + 3), img = SHAPES_8[shape].img, a = k / NOISE_STEPS;
+  return img.map((row) => row.map((v) => { const n = r(); return Math.max(0, Math.min(1, a * v + (1 - a) * n)); }));
+}
+
+/* ---------- Hoe groot is een model? ---------- */
+export const MODEL_SIZES: { w: Words; params: number; year: number | null }[] = [
+  { w: ['Jouw neuron op het prikbord', 'Your neuron on the board'], params: 3, year: null },
+  { w: ['De cijferherkenner uit dit pad', 'The digit recogniser from this path'], params: 25 * 12 + 12 + 12 * 10 + 10, year: null },
+  { w: ['GPT-2, een taalmodel uit 2019', 'GPT-2, a language model from 2019'], params: 1.5e9, year: 2019 },
+  { w: ['Llama 3.1, een groot open taalmodel uit 2024', 'Llama 3.1, a big open language model from 2024'], params: 405e9, year: 2024 },
+];
+/** Opslag bij 2 bytes per gewicht, en sommen per woord (2 per gewicht). */
+export const modelBytes = (p: number): number => p * 2;
+export const modelSums = (p: number): number => p * 2;

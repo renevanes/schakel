@@ -11,7 +11,7 @@ import type { Widget } from './pc';
 
 const w = (x: Words): string => x[lang === 'en' ? 1 : 0];
 const pct = (p: number): string => Math.round(p * 100) + '%';
-const bars = (rows: [string, number][], hl = -1): string => '<ul class="ai-bars">' + rows.map(([name, p], i) => '<li class="' + (i === hl ? 'hl' : '') + '"><span>' + name + '</span><i><b style="width:' + Math.max(1, Math.round(p * 100)) + '%"></b></i><em>' + pct(p) + '</em></li>').join('') + '</ul>';
+export const bars = (rows: [string, number][], hl = -1): string => '<ul class="ai-bars">' + rows.map(([name, p], i) => '<li class="' + (i === hl ? 'hl' : '') + '"><span>' + name + '</span><i><b style="width:' + Math.max(1, Math.round(p * 100)) + '%"></b></i><em>' + pct(p) + '</em></li>').join('') + '</ul>';
 
 export const TAAL_WIDGETS: Record<string, Widget> = {
   woordkaart: {
