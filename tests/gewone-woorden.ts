@@ -6,6 +6,8 @@
 
 /** Gewone woorden: gewoon Nederlands of Engels, of een samenstelling van woorden die al uitgelegd zijn. Kleine letters. */
 export const GEWOON: string[] = [
+  /* Van woorden naar getallen. */
+  'compilers', 'opdrachtnummer', 'quietly', 'stilletjes', 'translated', 'vertaald',
   /* AI onder de motorkap, fase 3. */
   'zuiverheid', 'actie', 'afweging', 'belooft', 'benutten', 'beperk', 'bladeren', 'coarse', 'depth', 'diepte', 'eindigen', 'exploiting', 'grof', 'imitate', 'impurity', 'purity', 'kommagetal', 'kwaliteit', 'leertempo', 'map', 'meng', 'nadoen', 'nodes', 'oefenplaatjes', 'oefentokens', 'predicted', 'predicting', 'predicts', 'preferences', 'proces', 'prune', 'pure', 'removing', 'sigmoïde', 'snoei', 'splitsing', 'stemming', 'stijlen', 'styles', 'tabellen', 'tables', 'toetsset', 'trade-off', 'tree', 'max', 'summed', 'geleidingen', 'conductances', 'stapfunctie', 'matrixvermenigvuldigingen', 'computing', 'variatie', 'belangrijker', 'instellingen', 'projecten', 'testscore', 'trainingsscore', 'trainings-', 'uitschietertje', 'verlies', 'verwachtte', 'voorkeuren', 'voorspelde', 'voorspelt', 'voorwaartse', 'widely', 'gradiënten', 'neighbours', 'forest', 'σ',
   'index',
