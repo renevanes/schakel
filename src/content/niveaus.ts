@@ -194,6 +194,14 @@ export const niveausNl: LevelTexts = {
   'de-traplamp-uit-vier-nen-poorten': {
     bouwer: { learn: 'Met vier NEN-poorten (NAND) maak je een ANDERS-poort (XOR). NEN is universeel: elke poort is ermee te bouwen.', snap: 'Poort 1 geeft NEN (A, B). Poort 2 en 3 combineren dat met A en met B. Poort 4 maakt van hun twee antwoorden de uitkomst: 1 als A en B verschillen.' },
     maker: { learn: 'De klassieke XOR uit vier NAND-poorten en de functionele volledigheid van NAND.', snap: 'Met N = NAND(A, B) geldt Y = NAND(NAND(A, N), NAND(B, N)) = A XOR B. Drie poortvertragingen diep. Nand2Tetris bouwt op deze manier een hele computer uit NAND.' },
+  },  'optellen-zonder-chip': {
+    bouwer: { learn: 'Een half adder uit acht transistors: vijf voor ANDERS (XOR), drie voor EN (AND).', snap: 'De som is A ANDERS B en de carry is A EN B. Beide poorten bouw je uit transistors in RTL-stijl: parallel voor NOF (NOR), serie voor NEN (NAND), en een transistor als omkeerder.' },
+    maker: { learn: 'Een discrete half adder: S = A ⊕ B als AOI-structuur, C = A·B als NAND plus inverter.', snap: 'Acht NPN-transistors en twaalf weerstanden voor één bit. Een ripple-carry-opteller van vier bits zou zo meer dan honderd transistors kosten, wat laat zien waarom integratie op chips nodig was.' },
   },
+  'onthouden-zonder-chip': {
+    bouwer: { learn: 'Een SR-latch uit twee kruislings gekoppelde transistors.', snap: 'Elke transistor is een omkeerder en stuurt via 10 kΩ de basis van de andere. Er zijn twee stabiele standen. Een knop geeft één basis extra stroom en zet de latch om.' },
+    maker: { learn: 'Een bistabiele multivibrator: twee kruisgekoppelde RTL-inverters als SR-latch.', snap: 'De lusversterking is groter dan 1, dus de schakeling kiest één van twee stabiele punten. Een SRAM-cel is hetzelfde idee met twee CMOS-inverters (4 transistors) plus 2 toegangstransistors.' },
+  },
+
 
 };

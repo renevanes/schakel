@@ -188,6 +188,14 @@ export const niveausEn: LevelTexts = {
   'de-traplamp-uit-vier-nen-poorten': {
     bouwer: { learn: 'With four NAND gates you make an XOR gate. NAND is universal: every gate can be built from it.', snap: 'Gate 1 gives NAND(A, B). Gates 2 and 3 combine that with A and with B. Gate 4 turns their two answers into the result: 1 when A and B differ.' },
     maker: { learn: 'The classic XOR from four NAND gates and the functional completeness of NAND.', snap: 'With N = NAND(A, B), Y = NAND(NAND(A, N), NAND(B, N)) = A XOR B. Three gate delays deep. Nand2Tetris builds a whole computer from NAND this way.' },
+  },  'optellen-zonder-chip': {
+    bouwer: { learn: 'A half adder from eight transistors: five for XOR, three for AND.', snap: 'The sum is A XOR B and the carry is A AND B. You build both gates from transistors in RTL style: parallel for NOR, series for NAND, and one transistor as an inverter.' },
+    maker: { learn: 'A discrete half adder: S = A ⊕ B as an AOI structure, C = A·B as NAND plus inverter.', snap: 'Eight NPN transistors and twelve resistors for one bit. A four-bit ripple-carry adder would take more than a hundred transistors this way, which shows why integration on chips was needed.' },
   },
+  'onthouden-zonder-chip': {
+    bouwer: { learn: 'An SR latch from two cross-coupled transistors.', snap: 'Each transistor is an inverter and drives the base of the other through 10 kΩ. There are two stable states. A button gives one base extra current and flips the latch.' },
+    maker: { learn: 'A bistable multivibrator: two cross-coupled RTL inverters as an SR latch.', snap: 'The loop gain is greater than 1, so the circuit settles in one of two stable points. An SRAM cell is the same idea with two CMOS inverters (4 transistors) plus 2 access transistors.' },
+  },
+
 
 };

@@ -2664,4 +2664,9 @@ export const ui: Record<string, string> = {
   "Poort 1 zegt {p1}, poort 2 zegt {p2}, poort 3 zegt {p3} en poort 4 zegt {p4}.": "Gate 1 says {p1}, gate 2 says {p2}, gate 3 says {p3} and gate 4 says {p4}.",
   "Zelf bouwen, zonder blokje": "Build it yourself, without a block",
   "In de route Eigen chips bouw je de poorten uit dit blokje zelf, uit stroomdeurtjes of uit andere poorten.": "In the Own chips route you build the gates from this block yourself, from valves or from other gates.",
+  "Van binnen": "From the inside",
+  "Met blokje": "With a block",
+  "Hoe wil je bouwen?": "How do you want to build?",
+  "Van binnen bouw je hetzelfde uit losse stroomdeurtjes, zonder blokje.": "From the inside you build the same thing from separate valves, without a block.",
+  "Met blokje bouw je hetzelfde met een chip, in minder stappen.": "With a block you build the same thing with a chip, in fewer steps.",
 };

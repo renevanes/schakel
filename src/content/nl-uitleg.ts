@@ -517,6 +517,42 @@ export const uitleg: Record<string, Uitleg> = {
       ['Het antwoord van de vierde poort komt uit pootje 11 en gaat via een stroomrem (weerstand) naar het lampje (LED).', 'Zonder stroomrem krijgt het lampje te veel stroom.'],
       VOEDING,
     ],
+  },  'Optellen zonder chip': {
+    intro: {
+      what: 'Je bouwt optellen met lampjes opnieuw, maar zonder blokjes. Je eigen ANDERS-poort (XOR) geeft het lampje van 1, je eigen EN-poort (AND) het lampje van 2.',
+      happens: 'Zet A en B op 0 of 1. Bij 1 + 0 brandt het lampje van 1, bij 1 + 1 het lampje van 2.',
+      plan: ['De traplamp zonder chip, met het lampje als lampje van 1.', 'De ingangen A en B.', 'Je eigen EN-poort (AND): twee deurtjes achter elkaar.', 'Een omkeerder met het lampje van 2.', 'De voeding op de rijen rechts.'],
+      learn: 'Een half adder is een ANDERS-poort (XOR) en een EN-poort (AND) naast elkaar, en die kun je helemaal uit stroomdeurtjes maken.',
+    },
+    steps: [
+      ['Twee stroomdeurtjes (transistors) naast elkaar met een stroomrem (weerstand) naar plus. Ze zeggen ja als A en B allebei 0 zijn.', 'Zonder deze twee deurtjes gaat het lampje van 1 niet uit bij 0 + 0.'],
+      ['De ingangsdraadjes geven plus of min. Via grote stroomremmen sturen ze de twee deurtjes.', 'Een ingangsdraadje dat loshangt geeft geen duidelijk antwoord.'],
+      ['Het derde deurtje zet het lampje van 1 uit als A en B allebei 0 zijn. De draadjes onderaan brengen plus en min naar links.', 'Zonder dit deurtje brandt het lampje van 1 ook bij 0 + 0.'],
+      ['Het lampje van 1 (LED) zit naast het derde deurtje, met een stroomrem naar plus.', 'Zonder stroomrem krijgt het lampje te veel stroom.'],
+      ['Twee deurtjes achter elkaar zetten het lampje van 1 uit als A en B allebei 1 zijn. Nu is het lampje van 1 een ANDERS-poort (XOR).', 'Zonder deze deurtjes brandt het lampje van 1 ook bij 1 + 1.'],
+      ['Twee deurtjes achter elkaar met een stroomrem naar plus: een NEN-poort (NAND), net als bij het alarm.', 'Zonder deze deurtjes weet het lampje van 2 niet of A en B allebei 1 zijn.'],
+      ['A en B sturen ook de twee nieuwe deurtjes, via grote stroomremmen.', 'Zonder deze stroomremmen gaan de deurtjes van de EN-poort nooit open.'],
+      ['Een omkeerder maakt van NEN een EN-poort (AND). Het lampje van 2 zit ernaast.', 'Zonder omkeerder brandt het lampje van 2 juist als het niet moet.'],
+      ['De voeding gaat er als laatste op, aan de rechterkant.', 'Zonder voeding gebeurt er niets.'],
+    ],
   },
+  'Onthouden zonder chip': {
+    intro: {
+      what: 'Je bouwt het lampje dat onthoudt opnieuw, zonder blokje. Twee stroomdeurtjes sturen elkaar en houden zo samen één bit vast.',
+      happens: 'Druk op AAN en laat los: het lampje blijft branden. Druk op UIT en het blijft uit.',
+      plan: ['Twee stroomdeurtjes tegenover elkaar.', 'Een stroomrem naar plus voor elk deurtje.', 'De knoppen AAN en UIT.', 'De kruisverbinding: elk deurtje stuurt het andere.', 'Het lampje en de voeding.'],
+      learn: 'Twee omkeerders die elkaar sturen onthouden één bit. Dat is het hart van elk geheugen.',
+    },
+    steps: [
+      ['Twee stroomdeurtjes (transistors), elk met een weg naar min. Straks is er altijd precies één open.', 'Met één deurtje is er niets om elkaar vast te houden.'],
+      ['Elke stroomrem (weerstand) houdt de bovenste poot van een deurtje op plus zolang dat deurtje dicht is.', 'Zonder deze stroomremmen kan een dicht deurtje het andere niet openzetten.'],
+      ['De knop AAN (schakelaar) geeft het linker deurtje een stuurstroompje. Dan gaat het open.', 'Zonder deze knop kun je het lampje niet aanzetten.'],
+      ['De knop UIT geeft het rechter deurtje een stuurstroompje.', 'Zonder deze knop kun je het lampje niet uitzetten.'],
+      ['Elk deurtje stuurt via een grote stroomrem het andere. Is het ene open, dan krijgt het andere geen stuurstroom.', 'Zonder deze kruisverbinding vergeet het lampje alles zodra je loslaat.'],
+      ['Het lampje (LED) zit naast het rechter deurtje. Het brandt als dat deurtje dicht is.', 'Zonder lampje zie je niet wat er onthouden is.'],
+      ['De voeding gaat er als laatste op, aan de rechterkant.', 'Zonder voeding gebeurt er niets.'],
+    ],
+  },
+
 
 };

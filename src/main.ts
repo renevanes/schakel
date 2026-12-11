@@ -37,7 +37,7 @@ import { lessonScene, samStairAction, sceneKind } from './lesson-scenes';
 import { highlightMotion, motionSnapshot } from './learning-motion';
 import { sceneExamples } from './scene-examples';
 import { videos } from './content/videos';
-import { SELF_BUILD } from './content/zelf-bouwen';
+import { SELF_BUILD, twinOf } from './content/zelf-bouwen';
 import { lessonModules, renderModule } from './theory';
 import { GAMES, gameIcon } from './games';
 import { renderGame } from './games';
@@ -234,7 +234,7 @@ function renderLesson(id: number, work?: 'real' | 'digital'): void {
           (theoryItems.length ? '<div class="pace-toggle" role="group" aria-label="' + t('Hoe wil je beginnen?') + '">' +
             '<button type="button" data-pace="rustig" aria-pressed="' + (pace() === 'rustig') + '">' + icon('book') + t('Met alle uitleg') + '</button>' +
             '<button type="button" data-pace="snel" aria-pressed="' + (pace() === 'snel') + '">' + icon('next') + (built && !tour ? t('Meteen bouwen') : t('Meteen proberen')) + '</button></div>' : '') +
-          '</div>' +
+          buildChoice(L) + '</div>' +
           (L.parts.length && built && !tour ? '<div class="cover-parts"><b>' + icon('parts') + t('Dit heb je nodig') + '</b>' + benchList(L, true) + '<button class="link" type="button" data-order>' + icon('cart') + t('Zet op mijn bestellijst') + '</button></div>' : '') +
           '</div><div class="cover-media">' + hero + '</div></div>' +
           realWorldCard(L) +
@@ -425,7 +425,7 @@ function renderLesson(id: number, work?: 'real' | 'digital'): void {
     else if (d.help === 'no') { helpFix = true; render(); }
     else if (d.help === 'retry') { helpAt = -1; helpFix = false; render(); }
     else if ('rebuild' in d) { ph = phases.indexOf('bouw'); step = 0; helpAt = -1; render(); window.scrollTo(0, 0); }
-    else if ('done' in d) { lessonReward=earn('lesson',L.slug); go(1); }
+    else if ('done' in d) { const tw = twinOf(L.slug); if (tw) store.done[tw.slug] = true; lessonReward=earn('lesson',L.slug); go(1); }
     else if ('order' in d) { if (!store.order.includes(L.slug)) store.order.push(L.slug); save(); location.hash = '#bestellen'; }
   };
 
@@ -628,4 +628,16 @@ function selfBuildCard(L: Lesson): string {
   if (!own.length) return '';
   return '<div class="card stack"><h3>' + t('Zelf bouwen, zonder blokje') + '</h3><p class="note">' + t('In de route Eigen chips bouw je de poorten uit dit blokje zelf, uit stroomdeurtjes of uit andere poorten.') + '</p><div class="row">' +
     own.map((l) => '<a class="btn" href="#les-' + l.id + '">' + l.title + '</a>').join('') + '</div></div>';
+}
+
+/** Op het voorblad: bouw deze les met een blokje, of van binnen uit losse stroomdeurtjes. */
+function buildChoice(L: Lesson): string {
+  const tw = twinOf(L.slug), other = tw && C.lessons.find((l) => l.slug === tw.slug);
+  if (!tw || !other) return '';
+  const opt = (inside: boolean) => {
+    const here = inside !== tw.inside, label = inside ? icon('eye') + t('Van binnen') : icon('chip') + t('Met blokje');
+    return here ? '<span class="choice-on" aria-current="true">' + label + '</span>' : '<a href="#les-' + other.id + '">' + label + '</a>';
+  };
+  return '<div class="build-choice"><div class="pace-toggle" role="group" aria-label="' + t('Hoe wil je bouwen?') + '">' + opt(false) + opt(true) + '</div><p class="note">' +
+    (tw.inside ? t('Van binnen bouw je hetzelfde uit losse stroomdeurtjes, zonder blokje.') : t('Met blokje bouw je hetzelfde met een chip, in minder stappen.')) + '</p></div>';
 }

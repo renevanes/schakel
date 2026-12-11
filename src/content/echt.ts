@@ -36,6 +36,8 @@ export const realWorld: Record<string, RealWorld> = {
   'de-bel-voor-en-achter': { icon: 'doorbell', nl: 'Een huis met een voordeur en een achterdeur heeft vaak één bel voor allebei.', en: 'A house with a front and a back door often has one bell for both.' },
   'de-traplamp-zonder-chip': { icon: 'stairs', nl: 'In het blokje 74HC86 zit deze poort vier keer, alleen piepklein.', en: 'The 74HC86 block holds this gate four times, only tiny.' },
   'de-traplamp-uit-vier-nen-poorten': { icon: 'chip', nl: 'Er zijn computers gebouwd uit alleen NEN-poorten (NAND).', en: 'Whole computers have been built from NAND gates alone.' },
+  'optellen-zonder-chip': { icon: 'calculator', nl: 'De eerste rekenmachines met transistors waren zo gebouwd: kasten vol losse stroomdeurtjes.', en: 'The first transistor calculators were built like this: cabinets full of separate valves.' },
+  'onthouden-zonder-chip': { icon: 'ram', nl: 'Het snelste geheugen in een processor bewaart elk bit met zo’n kringetje.', en: 'The fastest memory in a processor keeps every bit with a loop like this.' },
   'rekenen-tot-255': { icon: 'cpu', nl: 'Oude spelcomputers rekenden met acht bits tegelijk, net als dit rekenhart.', en: 'Old game consoles calculated with eight bits at a time, just like this core.' },
   'de-telmachine': { icon: 'calculator', nl: 'Een kassa telt zo de prijzen op: bij elk product komt er iets bij het totaal.', en: 'A cash register adds up prices like this: every product adds something to the total.' },
   'keer-met-de-tikker': { icon: 'cpu', nl: 'De eerste computers rekenden keer precies zo: steeds optellen en een teller laten aftellen.', en: 'The first computers multiplied exactly like this: adding again and again while a counter counts down.' },
