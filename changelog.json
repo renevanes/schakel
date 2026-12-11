@@ -1,5 +1,12 @@
 [
   {
+    "version": "0.125",
+    "date": "2026-12-11",
+    "changes": [
+      "Netwerk en veiligheid en Van opdracht tot AI hebben nu bij elke uitlegkaart een tekening."
+    ]
+  },
+  {
     "version": "0.124",
     "date": "2026-12-11",
     "changes": [
