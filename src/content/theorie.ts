@@ -32,7 +32,7 @@ export const theory: TheoryPart[] = [
           { h: 'Spanning: duwen', p: 'Een batterij duwt de elektronen rond. Hoe hard hij duwt heet spanning, en dat meet je in volt. Net als bij water: hoe hoger de watertoren, hoe harder het uit de kraan spuit.' },
           { h: 'Stroom: hoeveel er langskomt', p: 'Stroom is hoeveel elektronen er per seconde langskomen. Je meet het in ampère. Een lampje heeft maar een klein beetje nodig: een paar duizendste ampère, milliampère.' },
           { h: 'De stroomrem', p: 'Een stroomrem (weerstand) maakt de weg smaller. Meer remmen geeft minder stroom. Kies de spanning en de stroomrem en kijk hoe fel het lampje wordt.', w: { t: 'ohm' }, goal: 'Laat het lampje branden op 9 volt, zonder dat het stukgaat.' },
-          { h: 'De rekenregel', p: 'Stroom is spanning gedeeld door weerstand. Met 5 volt en een stroomrem van 220 ohm is dat 5 / 220: ongeveer 0,02 ampère, dus 20 milliampère. Precies goed voor een lampje.' },
+          { h: 'De rekenregel', p: 'Stroom is spanning gedeeld door weerstand. Met 5 volt en een stroomrem van 220 ohm: 5 / 220 is ongeveer 0,02 ampère, dus 20 milliampère. Het lampje gebruikt zelf ook wat spanning, dus echt is het iets minder.' },
         ],
         quiz: [
           { q: 'Wat is spanning?', opts: ['Hoe hard de elektronen worden geduwd', 'Hoeveel elektronen er langskomen', 'Hoe warm een draadje wordt'], a: 0, why: 'Spanning is het duwen, in volt. Stroom is hoeveel er langskomt.' },
@@ -91,7 +91,7 @@ export const theory: TheoryPart[] = [
           { h: 'Drie laagjes', p: 'Een NPN-transistor is een broodje: N, dan een heel dun laagje P, dan weer N. Er zitten twee muurtjes in, dus normaal kan er geen stroom door.', w: { t: 'npn' }, goal: 'Laat het lampje branden.' },
           { h: 'Drie pootjes', p: 'De collector en de emitter zitten aan de twee N-kanten. De basis zit aan het dunne P-laagje. Bij de BC547, platte kant naar je toe: collector, basis, emitter.' },
           { h: 'De truc', p: 'Stuur je een klein stroompje in de basis, dan schieten er ineens veel elektronen van de emitter dwars door het dunne laagje naar de collector. Het deurtje staat open.' },
-          { h: 'Klein stuurt groot', p: 'Het stroompje in de basis kan honderd keer kleiner zijn dan de stroom die erdoor gaat. Daarom zet je een stroomrem van 10k voor de basis: een klein stroompje is genoeg.' },
+          { h: 'Klein stuurt groot', p: 'Het stroompje in de basis kan honderd keer kleiner zijn dan de stroom die erdoor gaat. Daarom zet je een stroomrem van 10 000 ohm (10k) voor de basis: een klein stroompje is genoeg.' },
           { h: 'Van deurtje tot chip', p: 'In een chip zitten precies zulke deurtjes, maar piepklein. In je telefoon zitten er miljarden op een stukje silicium zo groot als een vingernagel. Ze schakelen miljarden keren per seconde.' },
         ],
         quiz: [
@@ -104,12 +104,12 @@ export const theory: TheoryPart[] = [
         slug: 'de-lichtsensor', title: 'De lichtsensor', sub: 'Een stroomrem die licht voelt', icon: 'flow', lesson: 'het-nachtlampje',
         cards: [
           { h: 'Een stroomrem die licht voelt', p: 'Een lichtsensor (LDR) is een stroomrem die verandert met het licht. In het licht remt hij bijna niets. In het donker remt hij heel veel.' },
-          { h: 'Twee wegen', p: 'Het stuurstroompje kan twee kanten op: naar het stroomdeurtje (transistor), of via de lichtsensor naar min. Stroom kiest altijd de makkelijkste weg.' },
+          { h: 'Twee wegen', p: 'Het stuurstroompje kan twee kanten op: naar het stroomdeurtje (transistor), of via de lichtsensor naar min. De meeste stroom kiest de makkelijkste weg.' },
           { h: 'Donker: deurtje open', p: 'In het donker remt de lichtsensor zo hard dat het stroompje naar het deurtje gaat. Het deurtje gaat open en het lampje brandt. Een straatlantaarn werkt ook zo.' },
         ],
         quiz: [
           { q: 'Wat doet een lichtsensor in het donker?', opts: ['Hij remt de stroom heel veel', 'Hij geeft zelf licht', 'Hij laat alles door'], a: 0, why: 'In het donker remt hij veel. In het licht bijna niets.' },
-          { q: 'Waarom gaat het lampje uit als het licht is?', opts: ['Het stuurstroompje glipt via de sensor naar min', 'De batterij raakt leeg', 'Het lampje wordt te warm'], a: 0, why: 'In het licht is de sensor de makkelijkste weg. Dan krijgt het deurtje niets.' },
+          { q: 'Waarom gaat het lampje uit als het licht is?', opts: ['Het stuurstroompje glipt via de sensor naar min', 'De batterij raakt leeg', 'Het lampje wordt te warm'], a: 0, why: 'In het licht is de sensor de makkelijkste weg. Dan krijgt het deurtje bijna niets.' },
           { q: 'Waar zie je zo’n lichtschakeling in het echt?', opts: ['Een straatlantaarn die vanzelf aangaat', 'Een deurbel', 'Een rekenmachine'], a: 0, why: 'Een straatlantaarn gaat vanzelf aan als het donker wordt.' },
         ],
       },
@@ -213,7 +213,7 @@ export const theory: TheoryPart[] = [
       },      {
         slug: 'poorten-uit-poorten', title: 'Poorten uit poorten', sub: 'Elke poort uit stroomdeurtjes of uit NEN', icon: 'gates', game: 'poortpuzzel', lesson: 'de-traplamp-uit-vier-nen-poorten',
         cards: [
-          { h: 'Achter elkaar of naast elkaar', p: 'Stroomdeurtjes achter elkaar moeten allebei open zijn: dat geeft NEN (NAND). Naast elkaar is één open deurtje genoeg: dat geeft NOF (NOR).', w: { t: 'series' } },
+          { h: 'Achter elkaar of naast elkaar', p: 'Twee knoppen achter elkaar vóór het lampje: dat is EN (hieronder). Zet twee stroomdeurtjes achter elkaar langs het lampje. Zijn ze allebei open, dan gaat het lampje uit: NEN (NAND). Naast elkaar is één open deurtje genoeg: NOF (NOR).', w: { t: 'series' } },
           { h: 'Een omkeerder erachter', p: 'Zet je een omkeerder achter NEN, dan krijg je EN (AND). Achter NOF krijg je OF (OR). Zo zitten de blokjes 74HC08 en 74HC32 vanbinnen in elkaar.', w: { t: 'gates' } },
           { h: 'ANDERS uit vier NEN-poorten', p: 'Poort 1 kijkt of A en B allebei 1 zijn. Poort 2 en 3 vergelijken A en B elk met dat antwoord. Poort 4 voegt ze samen. Uit komt ANDERS (XOR): 1 als A en B verschillen.', w: { t: 'nand' } },
         ],
@@ -249,7 +249,7 @@ export const theory: TheoryPart[] = [
         cards: [
           { h: 'Een emmertje voor stroom', p: 'Een emmertje (condensator) loopt vol met stroom en kan weer leeglopen. Een grotere stroomrem laat hem langzamer vollopen.', w: { t: 'bucket' }, goal: 'Maak het vollopen twee keer zo langzaam.' },
           { h: 'Vol, leeg, vol', p: 'Een blokje kijkt hoe vol het emmertje is. Vol: lampje uit en leeglopen. Leeg: lampje aan en weer vullen. Zo ontstaat een tik.', w: { t: 'tick' } },
-          { h: 'De maat van de computer', p: 'Bij elke tik doet een computer één stap. Je laptop tikt miljarden keren per seconde. Dat getal heet de kloksnelheid (in gigahertz).' },
+          { h: 'De maat van de computer', p: 'Bij elke tik doet een computer één stap. Je laptop tikt miljarden keren per seconde. Dat getal heet de kloksnelheid. Eén gigahertz is een miljard tikken per seconde.' },
         ],
         quiz: [
           { q: 'Je kiest een grotere stroomrem. Wat gebeurt er met het tikken?', opts: ['Het gaat langzamer', 'Het gaat sneller', 'Er verandert niets'], a: 0, why: 'Minder stroom per seconde: het emmertje is later vol.' },
@@ -328,7 +328,7 @@ export const theory: TheoryPart[] = [
         cards: [
           { h: 'Acht lampjes', p: 'Met acht lampjes kun je tot 255. Tik op de lampjes en kijk welk getal het wordt.', w: { t: 'bits', width: 8 } },
           { h: 'Twee optellers aan elkaar', p: 'Eén opteller van vier bits telt tot 15. Zet er een tweede naast en geef de 1 die over is door. In de tweede opteller is die 1 zestien waard.' },
-          { h: 'Te groot', p: '200 + 100 past niet in acht lampjes. Dan begint de uitkomst weer bij 0, net als een teller die rond gaat. Het lampje 256 laat zien dat het niet paste.' },
+          { h: 'Te groot', p: '200 + 100 past niet in acht lampjes. Dan begint de uitkomst weer bij 0, net als een teller die rond gaat: je ziet 44, want 300 − 256 = 44. Het lampje 256 laat zien dat het niet paste.' },
         ],
         quiz: [
           { q: 'Wat is het grootste getal met acht lampjes?', opts: ['255', '256', '100'], a: 0, why: '128 + 64 + 32 + 16 + 8 + 4 + 2 + 1 = 255.' },
@@ -346,7 +346,7 @@ export const theory: TheoryPart[] = [
         cards: [
           { h: 'Een lus', p: 'Twee NOF-poorten geven hun antwoord aan elkaar door. Zo houden ze elkaar vast, ook als je loslaat.', w: { t: 'latch' }, goal: 'Zet het lampje aan en laat dan los.' },
           { h: 'Zet en wis', p: 'S (zetten) maakt het lampje aan. R (wissen) maakt het uit. Druk je op niets, dan blijft het zoals het was.' },
-          { h: 'Het kleinste geheugen', p: 'Zo’n flipflop onthoudt één bit. Je werkgeheugen bestaat uit miljarden van deze vakjes.' },
+          { h: 'Het kleinste geheugen', p: 'Zo’n flipflop onthoudt één bit. Het snelste geheugen in een processor bestaat uit miljoenen van zulke vakjes.' },
         ],
         quiz: [
           { q: 'Je drukt op S en laat los. Wat doet het lampje?', opts: ['Blijft aan', 'Gaat uit', 'Knippert'], a: 0, why: 'De twee poorten houden elkaar vast.' },
@@ -358,7 +358,7 @@ export const theory: TheoryPart[] = [
         slug: 'lekkend-geheugen', title: 'Lekkend geheugen', sub: 'Een emmertje als bit, en waarom je moet verversen', icon: 'cap', lesson: 'het-lekkende-emmertje',
         cards: [
           { h: 'Een bit in een emmertje', p: 'Je kunt een 1 ook bewaren als lading in een emmertje (condensator). Vol is 1, leeg is 0. Dat kost maar één stroomdeurtje per bit.', w: { t: 'bucket' }, goal: 'Laat het emmertje vollopen.' },
-          { h: 'Het lekt', p: 'Een emmertje houdt zijn lading niet voor altijd vast. Via het stroomdeurtje en de lucht eromheen loopt het langzaam leeg. Na een tijdje lees je een 0 waar een 1 stond.' },
+          { h: 'Het lekt', p: 'Een emmertje houdt zijn lading niet voor altijd vast. Via het stroomdeurtje en het materiaal eromheen loopt het langzaam leeg. Na een tijdje lees je een 0 waar een 1 stond.' },
           { h: 'Verversen', p: 'Daarom leest het werkgeheugen elk bit steeds opnieuw: is het emmertje boven de helft, dan vult het hem weer helemaal. Dat heet verversen (refresh), en het gebeurt vijftien keer per seconde.' },
         ],
         quiz: [
@@ -506,7 +506,7 @@ export const theory: TheoryPart[] = [
       {
         slug: 'een-opdracht-onthouden', title: 'Een opdracht onthouden', sub: 'Vier knoppen, twee bits', icon: 'cpu', lesson: 'de-rekenmachine-van-255',
         cards: [
-          { h: 'Vier knoppen, twee bits', p: 'Voor +, −, × en ÷ heb je maar twee bits nodig: Aftrekken en Keer. 00 is +, 10 is −, 01 is × en 11 is ÷.' },
+          { h: 'Vier knoppen, twee bits', p: 'Voor +, −, × en ÷ heb je maar twee bits nodig: Aftrekken en Keer, in die volgorde. 00 is +, 10 is −, 01 is × en 11 is ÷.' },
           { h: 'Het vakje onthoudt het', p: 'Een knop zet de twee bits in een geheugenvakje. Laat je de knop los, dan weet de machine nog steeds wat je wilde. Dat vakje heet het opdrachtregister.' },
           { h: 'Een computer in het klein', p: 'Een opdracht onthouden, rekenen, tellen en cijfers tonen: dat doet elke processor. Alleen heeft die veel meer opdrachten en tikt hij miljarden keren per seconde.' },
         ],
@@ -521,7 +521,7 @@ export const theory: TheoryPart[] = [
         cards: [
           { h: 'Een kast met laatjes', p: 'Een geheugenchip is een kast met genummerde laatjes. In elk laatje past één getal. Het nummer van het laatje heet het adres.' },
           { h: 'Lezen en schrijven', p: 'Lezen: je kiest een adres en de chip laat zien wat erin ligt. Schrijven: je kiest een adres, maakt een getal en drukt op Schrijf. Het oude getal is dan weg.' },
-          { h: 'Eén tegelijk op de bus', p: 'De bus is een rij draadjes waarover getallen reizen. Er mag maar één blokje tegelijk op praten. Het poortje zwijgt bij lezen, de chip zwijgt bij schrijven.' },
+          { h: 'Eén tegelijk op de bus', p: 'De bus is een rij draadjes waarover getallen reizen. Er mag maar één blokje tegelijk op praten. Bij schrijven zet een poortje jouw getal op de bus en zwijgt de chip. Bij lezen praat de chip en zwijgt het poortje.' },
         ],
         quiz: [
           { q: 'Hoeveel plekken kies je met vier adresdraadjes?', opts: ['16', '4', '8'], a: 0, why: 'Vier bits gaan van 0 tot en met 15: zestien plekken.' },
@@ -546,7 +546,7 @@ export const theory: TheoryPart[] = [
         slug: 'opdracht-voor-opdracht', title: 'Opdracht voor opdracht', sub: 'Halen en doen', icon: 'cpu', lesson: 'halen-en-doen',
         cards: [
           { h: 'Halen', p: 'De computer haalt de opdracht van de plek waar de teller staat, en zet hem in het opdrachtregister. Daarna telt de teller één verder.' },
-          { h: 'Doen', p: 'De besturing kijkt naar de opdracht in het register en voert hem uit. De grote helft zegt wat, de kleine helft met welke plek.' },
+          { h: 'Doen', p: 'De besturing kijkt naar de opdracht in het register en voert hem uit. De opdracht is één getal: de grote helft (de zestientallen) zegt wat, de kleine helft (0 tot en met 15) met welke plek.' },
           { h: 'Steeds opnieuw', p: 'Halen, doen, halen, doen. Een geheugenvakje onthoudt welke van de twee aan de beurt is. Zo werkt elke computer, ook die in je telefoon.' },
         ],
         quiz: [
@@ -573,7 +573,7 @@ export const theory: TheoryPart[] = [
         cards: [
           { h: 'Werkgetal en geheugen', p: 'Bij Plus rekent de computer: werkgetal plus het getal van een plek. De uitkomst gaat terug in het werkgetal.' },
           { h: 'Min is omgekeerd plus', p: 'Voor Min draaien poortwachters elk bit van het getal om en komt er 1 bij. Dan geeft optellen precies het verschil.' },
-          { h: 'Een kiezer voor het werkgetal', p: 'Bij Laad neemt het werkgetal de bus over, bij Plus en Min de som. Een kiezer laat het juiste getal door, en bit 32 van de opdracht zegt welk.' },
+          { h: 'Een kiezer voor het werkgetal', p: 'Bij Laad neemt het werkgetal de bus over, bij Plus en Min de som. Een kiezer laat het juiste getal door. Dat kiest het bit van de opdracht dat 32 waard is: Plus en Min hebben het, Laad niet.' },
         ],
         quiz: [
           { q: 'Het werkgetal is 30 en op plek 9 staat 12. Wat doet Plus plek 9?', opts: ['Werkgetal wordt 42', 'Werkgetal wordt 12', 'Plek 9 wordt 42'], a: 0, why: '30 + 12 = 42, en dat gaat terug in het werkgetal.' },
@@ -585,7 +585,7 @@ export const theory: TheoryPart[] = [
         slug: 'herhalen-en-beslissen', title: 'Herhalen en beslissen', sub: 'Springen, bewaren en stoppen', icon: 'cpu', lesson: 'springen-bewaren-en-stoppen',
         cards: [
           { h: 'Springen', p: 'Spring zet een nieuwe plek in de programmateller. Het programma gaat daar verder. Spring terug, en je hebt een lus.' },
-          { h: 'Beslissen', p: 'Spring als over springt alleen als het vlaggetje aan staat. Na Min betekent dat: het paste nog. Zo stopt een lus vanzelf.' },
+          { h: 'Beslissen', p: 'Spring als over springt alleen als het vlaggetje Over aan staat. Na Min betekent dat: het paste nog. Zo stopt een lus vanzelf.' },
           { h: 'Bewaren en stoppen', p: 'Bewaar zet het werkgetal terug op een plek in het geheugen. Stop houdt de tik tegen: de computer blijft staan tot je op Terug drukt.' },
         ],
         quiz: [
@@ -604,7 +604,7 @@ export const theory: TheoryPart[] = [
         quiz: [
           { q: 'Hoe rekent jouw computer 6 × 7?', opts: ['Zeven keer 6 erbij', 'Met een keer-blokje', 'Dat kan hij niet'], a: 0, why: 'Met een lus: steeds 6 erbij en een teller die aftelt.' },
           { q: 'Hoeveel tikken kost één opdracht?', opts: ['2', '1', '7'], a: 0, why: 'Eén om te halen, één om te doen.' },
-          { q: 'Waarom bewaart het programma het tussenantwoord op een plek?', opts: ['Er is maar één werkgetal, en dat heeft de teller ook nodig', 'Om stroom te sparen', 'Dat hoeft niet'], a: 0, why: 'Het werkgetal wordt ook gebruikt om de teller af te tellen. Daarom gaat het antwoord even naar plek 13.' },
+          { q: 'Waarom bewaart het programma het tussenantwoord op een plek?', opts: ['Er is maar één werkgetal, en dat heeft de teller ook nodig', 'Om stroom te sparen', 'Dat hoeft niet'], a: 0, why: 'Het werkgetal wordt ook gebruikt om de teller af te tellen. Daarom gaat het antwoord even naar een eigen plek in het geheugen (in de les is dat plek 13).' },
         ],
       },
       {
@@ -615,7 +615,7 @@ export const theory: TheoryPart[] = [
           { h: 'Stuiteren', p: 'Een knop maakt bij één druk een paar keer contact. Een stroomrem en een schijfje laten de computer even wachten, zodat één druk één toets is.' },
         ],
         quiz: [
-          { q: 'Je typt 1 en daarna 8. Welk getal komt er?', opts: ['24', '18', '9'], a: 0, why: '1 × 16 + 8 = 24. Dat is de opdracht Laad plek 8.' },
+          { q: 'Je typt 1 en daarna 8. Welk getal komt er?', opts: ['24', '18', '9'], a: 0, why: 'De eerste toets schuift vier bits op en wordt 16 keer zo groot: 1 × 16 = 16. Dan komt de 8 erbij: 16 + 8 = 24.' },
           { q: 'Je drukt toets 3 en toets 12 tegelijk in. Wat geeft de toetsenchip door?', opts: ['12: de hoogste wint', '3: de laagste wint', '15: ze tellen op'], a: 0, why: 'De 74HC148 geeft voorrang aan de hoogste toets.' },
           { q: 'Waarom zit er een schijfje bij de tik van het toetsenbord?', opts: ['Zodat één druk één tik is', 'Om stroom te sparen', 'Om de toetsen te laten oplichten'], a: 0, why: 'Zonder schijfje stuitert de knop en schuift één druk soms twee keer.' },
         ],
@@ -630,7 +630,7 @@ export const theory: TheoryPart[] = [
         quiz: [
           { q: 'Welke letter is 66?', opts: ['B', 'A', 'C'], a: 0, why: 'A is 65, dus 66 is B.' },
           { q: 'Waarom zie je niets voordat het commando 12 komt?', opts: ['Het scherm staat na het aanzetten uit', 'Er is nog geen stroom', 'De letters zijn wit op wit'], a: 0, why: 'Na het aanzetten wacht het scherm op het commando om aan te gaan.' },
-          { q: 'Wat doet de opdracht Commando (208) anders dan Toon (80)?', opts: ['Het scherm leest het werkgetal als commando', 'Het werkgetal wordt groter', 'De computer stopt'], a: 0, why: 'Bit 7 maakt RS laag: het scherm ziet een commando in plaats van een letter.' },
+          { q: 'Wat doet de opdracht Commando (208) anders dan Toon (80)?', opts: ['Het scherm leest het werkgetal als commando', 'Het werkgetal wordt groter', 'De computer stopt'], a: 0, why: '208 is 80 + 128. Dat extra bit van 128 maakt RS laag: het scherm ziet een commando in plaats van een letter.' },
         ],
       },
       {
@@ -642,7 +642,7 @@ export const theory: TheoryPart[] = [
         ],
         quiz: [
           { q: 'Het werkgetal is 0. Wat doet Spring als nul naar plek 9?', opts: ['Hij springt naar plek 9', 'Hij gaat door met de volgende plek', 'Hij stopt'], a: 0, why: 'Bij 0 springt hij. Bij elk ander getal gaat hij gewoon door.' },
-          { q: 'Hoe ziet de computer dat het werkgetal 0 is?', opts: ['De OF-poorten vinden nergens een 1', 'Het vlaggetje gaat aan', 'Het werkgetal wordt rood'], a: 0, why: 'Alleen als alle acht bits 0 zijn, komt er uit de OF-poorten een 0.' },
+          { q: 'Hoe ziet de computer dat het werkgetal 0 is?', opts: ['De OF-poorten vinden nergens een 1', 'Het vlaggetje Over gaat aan', 'Het werkgetal wordt rood'], a: 0, why: 'Alleen als alle acht bits 0 zijn, komt er uit de OF-poorten een 0.' },
           { q: 'Welk getal is de opdracht Spring als nul naar plek 9?', opts: ['249', '121', '9'], a: 0, why: 'Spring als nul is opdracht 15: 15 × 16 + 9 = 249. 121 is Spring als over naar plek 9.' },
         ],
       },
