@@ -11,7 +11,7 @@ export const theoryEn: Record<string, TheoryText> = {
       ['Voltage: pushing', 'A battery pushes the electrons around. How hard it pushes is called voltage, measured in volts. Just like water: the higher the water tower, the harder it sprays from the tap.'],
       ['Current: how much passes', 'Current is how many electrons pass by per second. You measure it in amperes. A light only needs a little: a few thousandths of an ampere, milliamperes.'],
       ['The brake', 'A brake (resistor) makes the path narrower. More braking gives less current. Choose the voltage and the brake and watch how bright the light gets.', 'Make the light glow on 9 volts without breaking it.'],
-      ['The rule', 'Current is voltage divided by resistance. With 5 volts and a 220 ohm brake that is 5 / 220: about 0.02 amperes, so 20 milliamperes. Just right for a light.'],
+      ['The rule', 'Current is voltage divided by resistance. With 5 volts and a 220 ohm brake: 5 / 220 is about 0.02 amperes, so 20 milliamperes. The light itself also uses some voltage, so really it is a bit less.'],
     ],
     quiz: [
       ['What is voltage?', ['How hard the electrons are pushed', 'How many electrons pass by', 'How warm a wire gets'], 'Voltage is the pushing, in volts. Current is how much passes.'],
@@ -70,7 +70,7 @@ export const theoryEn: Record<string, TheoryText> = {
       ['Three layers', 'An NPN transistor is a sandwich: N, then a very thin layer of P, then N again. It has two walls inside, so normally no current can get through.', 'Make the light glow.'],
       ['Three legs', 'The collector and the emitter sit on the two N sides. The base sits on the thin P layer. On the BC547, flat side towards you: collector, base, emitter.'],
       ['The trick', 'Send a small current into the base and suddenly lots of electrons shoot from the emitter right through the thin layer to the collector. The valve is open.'],
-      ['Small controls big', 'The current into the base can be a hundred times smaller than the current going through. That is why you put a 10k brake in front of the base: a small current is enough.'],
+      ['Small controls big', 'The current into the base can be a hundred times smaller than the current going through. That is why you put a 10,000 ohm (10k) brake in front of the base: a small current is enough.'],
       ['From valve to chip', 'A chip holds exactly these valves, but tiny. Your phone has billions of them on a piece of silicon the size of a fingernail. They switch billions of times per second.'],
     ],
     quiz: [
@@ -161,7 +161,7 @@ export const theoryEn: Record<string, TheoryText> = {
   },  'poorten-uit-poorten': {
     title: 'Gates from gates', sub: 'Every gate from valves or from NAND',
     cards: [
-      ['In a row or side by side', 'Valves in a row must both be open: that gives NAND. Side by side, one open valve is enough: that gives NOR.'],
+      ['In a row or side by side', 'Two buttons in a row in front of the light: that is AND (below). Put two valves in a row alongside the light. When both are open, the light goes out: NAND. Side by side, one open valve is enough: NOR.'],
       ['An inverter after it', 'Put an inverter after NAND and you get AND. After NOR you get OR. That is how the 74HC08 and 74HC32 blocks are built inside.'],
       ['XOR from four NAND gates', 'Gate 1 checks whether A and B are both 1. Gates 2 and 3 each compare A and B with that answer. Gate 4 combines them. Out comes XOR: 1 when A and B differ.'],
     ],
@@ -192,7 +192,7 @@ export const theoryEn: Record<string, TheoryText> = {
     cards: [
       ['A bucket for current', 'A bucket (capacitor) fills up with current and can drain again. A bigger brake makes it fill more slowly.', 'Make the filling twice as slow.'],
       ['Full, empty, full', 'A block watches how full the bucket is. Full: light off and drain. Empty: light on and fill again. That makes a tick.'],
-      ['The beat of the computer', 'At every tick a computer does one step. Your laptop ticks billions of times per second. That number is the clock speed (in gigahertz).'],
+      ['The beat of the computer', 'At every tick a computer does one step. Your laptop ticks billions of times per second. That number is the clock speed. One gigahertz is a billion ticks per second.'],
     ],
     quiz: [
       ['You choose a bigger brake. What happens to the ticking?', ['It gets slower', 'It gets faster', 'Nothing changes'], 'Less current per second: the bucket is full later.'],
@@ -232,7 +232,7 @@ export const theoryEn: Record<string, TheoryText> = {
     cards: [
       ['A loop', 'Two NOR gates pass their answer to each other. That way they hold each other in place, even when you let go.', 'Switch the light on and then let go.'],
       ['Set and reset', 'S (set) switches the light on. R (reset) switches it off. Press nothing and it stays as it was.'],
-      ['The smallest memory', 'A flip-flop like this remembers one bit. Your computer memory is made of billions of these boxes.'],
+      ['The smallest memory', 'A flip-flop like this remembers one bit. The fastest memory in a processor is made of millions of these boxes.'],
     ],
     quiz: [
       ['You press S and let go. What does the light do?', ['Stays on', 'Goes off', 'Blinks'], 'The two gates hold each other in place.'],
@@ -244,7 +244,7 @@ export const theoryEn: Record<string, TheoryText> = {
     title: 'Leaking memory', sub: 'A bucket as a bit, and why you must refresh',
     cards: [
       ['A bit in a bucket', 'You can also keep a 1 as charge in a bucket (capacitor). Full is 1, empty is 0. That costs just one valve per bit.', 'Let the bucket fill up.'],
-      ['It leaks', 'A bucket does not hold its charge forever. Through the valve and the air around it, it slowly drains. After a while you read a 0 where a 1 used to be.'],
+      ['It leaks', 'A bucket does not hold its charge forever. Through the valve and the material around it, it slowly drains. After a while you read a 0 where a 1 used to be.'],
       ['Refreshing', 'That is why working memory reads every bit again and again: if the bucket is above half, it fills it up completely. This is called refreshing, and it happens fifteen times a second.'],
     ],
     quiz: [
@@ -323,12 +323,12 @@ export const theoryEn: Record<string, TheoryText> = {
     title: 'The light sensor', sub: 'A brake that feels light',
     cards: [
       ['A brake that feels light', 'A light sensor (LDR) is a brake that changes with the light. In the light it hardly brakes at all. In the dark it brakes a lot.'],
-      ['Two ways', 'The control current can go two ways: to the valve (transistor), or through the light sensor to minus. Current always takes the easiest way.'],
+      ['Two ways', 'The control current can go two ways: to the valve (transistor), or through the light sensor to minus. Most of the current takes the easiest way.'],
       ['Dark: valve open', 'In the dark the light sensor brakes so hard that the current goes to the valve. The valve opens and the light comes on. A street lamp works the same way.'],
     ],
     quiz: [
       ['What does a light sensor do in the dark?', ['It brakes the current a lot', 'It gives light itself', 'It lets everything through'], 'In the dark it brakes a lot. In the light hardly at all.'],
-      ['Why does the light go off when it is bright?', ['The control current slips through the sensor to minus', 'The battery runs out', 'The light gets too warm'], 'In the light the sensor is the easiest way. Then the valve gets nothing.'],
+      ['Why does the light go off when it is bright?', ['The control current slips through the sensor to minus', 'The battery runs out', 'The light gets too warm'], 'In the light the sensor is the easiest way. Then the valve gets almost nothing.'],
       ['Where do you see a light circuit like this in real life?', ['A street lamp that switches on by itself', 'A doorbell', 'A calculator'], 'A street lamp switches on by itself when it gets dark.'],
     ],
   },
@@ -389,7 +389,7 @@ export const theoryEn: Record<string, TheoryText> = {
     cards: [
       ['Eight lights', 'With eight lights you can count to 255. Tap the lights and see which number it makes.'],
       ['Two adders together', 'One four-bit adder counts to 15. Put a second one next to it and pass on the 1 that is left over. In the second adder that 1 is worth sixteen.'],
-      ['Too big', '200 + 100 does not fit in eight lights. Then the answer starts again at 0, just like a counter that goes round. The 256 light shows that it did not fit.'],
+      ['Too big', '200 + 100 does not fit in eight lights. Then the answer starts again at 0, just like a counter that goes round: you see 44, because 300 − 256 = 44. The 256 light shows that it did not fit.'],
     ],
     quiz: [
       ['What is the biggest number with eight lights?', ['255', '256', '100'], '128 + 64 + 32 + 16 + 8 + 4 + 2 + 1 = 255.'],
@@ -467,7 +467,7 @@ export const theoryEn: Record<string, TheoryText> = {
     cards: [
       ['A cupboard with drawers', 'A memory chip is a cupboard with numbered drawers. Each drawer holds one number. The number of the drawer is called the address.'],
       ['Reading and writing', 'Reading: you choose an address and the chip shows what is inside. Writing: you choose an address, make a number and press Write. The old number is then gone.'],
-      ['One at a time on the bus', 'The bus is a row of leads that numbers travel along. Only one block at a time may talk on it. The gate is silent when reading, the chip is silent when writing.'],
+      ['One at a time on the bus', 'The bus is a row of leads that numbers travel along. Only one block at a time may talk on it. When writing, a gate puts your number on the bus and the chip is silent. When reading, the chip talks and the gate is silent.'],
     ],
     quiz: [
       ['How many places can you choose with four address leads?', ['16', '4', '8'], 'Four bits go from 0 to 15: sixteen places.'],
@@ -492,7 +492,7 @@ export const theoryEn: Record<string, TheoryText> = {
     title: 'Instruction by instruction', sub: 'Fetch and do',
     cards: [
       ['Fetch', 'The computer fetches the instruction from the place the counter points at, and puts it in the instruction register. Then the counter moves one on.'],
-      ['Do', 'The control looks at the instruction in the register and carries it out. The big half says what, the small half which place.'],
+      ['Do', 'The control looks at the instruction in the register and carries it out. The instruction is one number: the big half (the sixteens) says what, the small half (0 to 15) which place.'],
       ['Again and again', 'Fetch, do, fetch, do. A memory box remembers which of the two is next. Every computer works like this, including the one in your phone.'],
     ],
     quiz: [
@@ -519,7 +519,7 @@ export const theoryEn: Record<string, TheoryText> = {
     cards: [
       ['Working number and memory', 'At Plus the computer calculates: working number plus the number from a place. The result goes back into the working number.'],
       ['Minus is flipped plus', 'For Minus gatekeepers flip every bit of the number and add 1. Then adding gives exactly the difference.'],
-      ['A chooser for the working number', 'At Load the working number takes over the bus, at Plus and Minus the sum. A chooser lets the right number through, and bit 32 of the instruction says which.'],
+      ['A chooser for the working number', 'At Load the working number takes over the bus, at Plus and Minus the sum. A chooser lets the right number through. The bit of the instruction worth 32 decides: Plus and Minus have it, Load does not.'],
     ],
     quiz: [
       ['The working number is 30 and place 9 holds 12. What does Plus place 9 do?', ['Working number becomes 42', 'Working number becomes 12', 'Place 9 becomes 42'], '30 + 12 = 42, and that goes back into the working number.'],
@@ -531,7 +531,7 @@ export const theoryEn: Record<string, TheoryText> = {
     title: 'Repeating and deciding', sub: 'Jump, store and stop',
     cards: [
       ['Jumping', 'Jump puts a new place into the program counter. The program carries on there. Jump back, and you have a loop.'],
-      ['Deciding', 'Jump if over only jumps when the flag is on. After Minus that means: it still fitted. That way a loop stops by itself.'],
+      ['Deciding', 'Jump if over only jumps when the Over flag is on. After Minus that means: it still fitted. That way a loop stops by itself.'],
       ['Storing and stopping', 'Store puts the working number back into a place in the memory. Stop holds back the tick: the computer stays put until you press Back.'],
     ],
     quiz: [
@@ -550,7 +550,7 @@ export const theoryEn: Record<string, TheoryText> = {
     quiz: [
       ['How does your computer calculate 6 × 7?', ['Adding 6 seven times', 'With a multiply block', 'It cannot'], 'With a loop: 6 more each time and a counter that counts down.'],
       ['How many ticks does one instruction take?', ['2', '1', '7'], 'One to fetch, one to do.'],
-      ['Why does the program keep the answer so far at a place?', ['There is only one working number, and the counter needs it too', 'To save power', 'It does not need to'], 'The working number is also used to count the counter down. That is why the answer goes to place 13 for a while.'],
+      ['Why does the program keep the answer so far at a place?', ['There is only one working number, and the counter needs it too', 'To save power', 'It does not need to'], 'The working number is also used to count the counter down. That is why the answer goes to a place of its own in the memory for a while (in the lesson that is place 13).'],
     ],
   },
   'toetsen-worden-getallen': {
@@ -561,7 +561,7 @@ export const theoryEn: Record<string, TheoryText> = {
       ['Bouncing', 'A button makes contact a few times on one press. A brake and a disc make the computer wait a moment, so one press is one key.'],
     ],
     quiz: [
-      ['You type 1 and then 8. Which number do you get?', ['24', '18', '9'], '1 × 16 + 8 = 24. That is the instruction Load place 8.'],
+      ['You type 1 and then 8. Which number do you get?', ['24', '18', '9'], 'The first key shifts up four bits and becomes 16 times bigger: 1 × 16 = 16. Then the 8 is added: 16 + 8 = 24.'],
       ['You press key 3 and key 12 at the same time. What does the key chip pass on?', ['12: the highest wins', '3: the lowest wins', '15: they add up'], 'The 74HC148 gives priority to the highest key.'],
       ['Why is there a disc at the tick of the keyboard?', ['So one press is one tick', 'To save power', 'To make the keys light up'], 'Without the disc the button bounces and one press sometimes shifts twice.'],
     ],
@@ -576,7 +576,7 @@ export const theoryEn: Record<string, TheoryText> = {
     quiz: [
       ['Which letter is 66?', ['B', 'A', 'C'], 'A is 65, so 66 is B.'],
       ['Why do you see nothing before the command 12 comes?', ['The screen is off after switching on', 'There is no power yet', 'The letters are white on white'], 'After switching on, the screen waits for the command to switch on.'],
-      ['What does the instruction Command (208) do differently from Show (80)?', ['The screen reads the working number as a command', 'The working number gets bigger', 'The computer stops'], 'Bit 7 makes RS low: the screen sees a command instead of a letter.'],
+      ['What does the instruction Command (208) do differently from Show (80)?', ['The screen reads the working number as a command', 'The working number gets bigger', 'The computer stops'], '208 is 80 + 128. That extra bit worth 128 makes RS low: the screen sees a command instead of a letter.'],
     ],
   },
   'beslissen-op-nul': {
@@ -588,7 +588,7 @@ export const theoryEn: Record<string, TheoryText> = {
     ],
     quiz: [
       ['The working number is 0. What does Jump if zero to place 9 do?', ['It jumps to place 9', 'It carries on with the next place', 'It stops'], 'At 0 it jumps. At any other number it just carries on.'],
-      ['How does the computer see that the working number is 0?', ['The OR gates find no 1 anywhere', 'The flag goes on', 'The working number turns red'], 'Only when all eight bits are 0 does a 0 come out of the OR gates.'],
+      ['How does the computer see that the working number is 0?', ['The OR gates find no 1 anywhere', 'The Over flag goes on', 'The working number turns red'], 'Only when all eight bits are 0 does a 0 come out of the OR gates.'],
       ['Which number is the instruction Jump if zero to place 9?', ['249', '121', '9'], 'Jump if zero is instruction 15: 15 × 16 + 9 = 249. 121 is Jump if over to place 9.'],
     ],
   },
@@ -608,7 +608,7 @@ export const theoryEn: Record<string, TheoryText> = {
   'een-opdracht-onthouden': {
     title: 'Remembering an instruction', sub: 'Four buttons, two bits',
     cards: [
-      ['Four buttons, two bits', 'For +, −, × and ÷ you only need two bits: Subtract and Multiply. 00 is +, 10 is −, 01 is × and 11 is ÷.'],
+      ['Four buttons, two bits', 'For +, −, × and ÷ you only need two bits: Subtract and Multiply, in that order. 00 is +, 10 is −, 01 is × and 11 is ÷.'],
       ['The box remembers it', 'A button puts the two bits in a memory box. When you let go of the button, the machine still knows what you wanted. That box is called the instruction register.'],
       ['A computer in miniature', 'Remembering an instruction, calculating, counting and showing digits: every processor does that. It just has many more instructions and ticks billions of times per second.'],
     ],
