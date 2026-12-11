@@ -2858,4 +2858,5 @@ export const ui: Record<string, string> = {
   "De EEPROM weet het nog: 0. Het werkgeheugen is het kwijt.": "The EEPROM still knows: 0. The working memory has lost it.",
   "Lees: werkgeheugen ": "Read: working memory ",
   ", EEPROM ": ", EEPROM ",
+  "Zo ziet het eruit als het werkt.": "This is what it looks like when it works.",
 };

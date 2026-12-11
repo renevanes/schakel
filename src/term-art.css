@@ -76,6 +76,8 @@
   .ta .t-turn.t-t2 { animation: ta-turn2 3s steps(1) infinite; }
   .ta .t-turn.t-t3 { animation: ta-turn3 4.5s steps(1) infinite; }
   .ta .t-turn.t-t4 { animation: ta-turn4 6s steps(1) infinite; }
+  .ta .t-turn.t-t5 { animation: ta-turn5 7.5s steps(1) infinite; }
+  .ta .t-turn.t-t6 { animation: ta-turn6 9s steps(1) infinite; }
   .ta .t-turn.t-t7 { animation: ta-turn7 10.5s steps(1) infinite; }
   .ta .t-row.t-r4 .t-rowbg { animation: ta-row4 6s steps(1) infinite; animation-delay: inherit; }
   .ta .t-row.t-r2 .t-rowbg { animation: ta-row2 3s steps(1) infinite; animation-delay: inherit; }
@@ -124,3 +126,6 @@
   .card.step > .term-art { grid-column: 2; grid-row: 2 / span 6; }
 }
 .ta .wire.t-on { stroke: #e0a800; filter: drop-shadow(0 0 2px #f5c400); }
+@keyframes ta-turn5 { 0% { opacity: 1; } 20% { opacity: 0; } }
+@keyframes ta-turn6 { 0% { opacity: 1; } 16.66% { opacity: 0; } }
+.ta .t-mb { fill: #26313b; } .ta .t-led-on { fill: #ff4d3d; } .ta .t-led-off { fill: #3a4550; }
