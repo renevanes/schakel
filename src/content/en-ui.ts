@@ -1808,7 +1808,7 @@ export const ui: Record<string, string> = {
   "Kies een blok": "Choose a block",
   "Het bordje loopt vast: een lus zonder Wacht doet te veel tegelijk. Zet een Wacht in je herhaling.": "The board gets stuck: a loop without Wait does too much at once. Put a Wait in your repeat.",
   "Het programma draait.": "The program is running.",
-  "Druk eerst op Start.": "Press Run first.",
+  "Druk eerst op Starten.": "Press Start first.",
   "De Python-code staat op je klembord.": "The Python code is on your clipboard.",
   "← Programmeren": "← Programming",
   "Kijk na": "Check",
