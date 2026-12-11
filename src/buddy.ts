@@ -1,3 +1,4 @@
+import { focusTextField, textFocusTarget } from './text-focus';
 /** Sam biedt ingebouwde lestips. De AI-chat verschijnt pas met een ingestelde chatserver. */
 import config from './buddy-config.json';
 import { answerHtml, forServer, newSession, pageSummary, type Turn } from './buddy-core';
@@ -35,7 +36,6 @@ function load(): Saved {
 }
 
 /** Op een aanraakscherm opent het toetsenbord pas als je zelf in het invulvak tikt: anders is het halve scherm meteen weg. */
-const touchScreen = () => window.matchMedia('(hover: none) and (pointer: coarse)').matches;
 
 const ERRORS = (): Record<string, string> => ({
   'te-snel': t('Je stelt veel vragen achter elkaar. Wacht even en probeer het dan opnieuw.'),
@@ -92,7 +92,7 @@ export function mountBuddy(): void {
   }
 
   /* Naar het invulvak, behalve op een aanraakscherm: daar blijft het toetsenbord dicht tot je zelf tikt. */
-  const focusInput = () => { if (!touchScreen()) input.focus(); };
+  const focusInput = () => focusTextField(input);
 
   /* Opent het toetsenbord wel, dan past het venster zich aan het stuk scherm aan dat overblijft. */
   const vv = window.visualViewport;
@@ -234,7 +234,7 @@ export function mountBuddy(): void {
     if (to) {
       draw();
       fit();
-      const target = !buddyUrl ? q('h2') : form.hidden ? panel.querySelector<HTMLElement>('.buddy-log .btn') : touchScreen() ? q('h2') : input;
+      const target = !buddyUrl ? q('h2') : form.hidden ? panel.querySelector<HTMLElement>('.buddy-log .btn') : textFocusTarget(input, q('h2'));
       target?.focus({preventScroll:true});
     } else if (returnFocus) {
       const current = trigger?.isConnected ? trigger : document.querySelector<HTMLElement>('[data-lesson-help]');

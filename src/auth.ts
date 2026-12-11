@@ -1,3 +1,4 @@
+import { focusTextField } from './text-focus';
 /**
  * Inloggen en registreren: een eigen pagina met twee tabbladen, voor iedereen.
  * #inloggen, #registreren, #wachtwoord-vergeten en #inlogcode. Na inloggen ga je terug naar waar je was.
@@ -126,7 +127,7 @@ export function renderAuth(): void {
       g.querySelector('.field-msg')!.textContent = text;
       const input = g.querySelector<HTMLInputElement>('input');
       input?.setAttribute('aria-invalid', 'true');
-      input?.focus();
+      focusTextField(input);
     } else msg.textContent = text;
   };
 
@@ -184,7 +185,7 @@ export function renderAuth(): void {
       setError(mode === 'inlogcode' && p.field === undefined && err instanceof AccountError && err.code === 'onjuist' ? 'code' : p.field, p.text);
     } finally { if (submit.isConnected) { submit.disabled = false; submit.textContent = label; } }
   };
-  form.querySelector<HTMLInputElement>('input')?.focus({ preventScroll: true });
+  focusTextField(form.querySelector('input'), view.querySelector('h1'));
 }
 
 /** Na registreren of herstellen: de herstelcode één keer laten zien, om te kopiëren of te downloaden. */

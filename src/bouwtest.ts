@@ -1,3 +1,4 @@
+import { selectTextField } from './text-focus';
 /** Bouwtest: testers bouwen een les echt na en noteren wat er gebeurt. */
 import { allParts, DIGITS, SEGMENTS, type Led, type Leds, type State } from './core';
 import type { Lesson } from './content/types';
@@ -63,7 +64,7 @@ export function renderBuildTest(): void {
       view.querySelectorAll<HTMLElement>('[data-res^="' + slug + ':"]').forEach((x) => x.setAttribute('aria-pressed', String(x.dataset.res === slug + ':' + rec.result)));
       $('[data-status="' + slug + '"]').innerHTML = status(slug);
     } else if (b.id === 'tcopy') {
-      const text = report(), fallback = () => { const ta = $<HTMLTextAreaElement>('#treport'); ta.hidden = false; ta.value = text; ta.select(); $('#tmsg').textContent = t('Kopiëren lukte niet. Selecteer de tekst hieronder en kopieer hem zelf.'); };
+      const text = report(), fallback = () => { const ta = $<HTMLTextAreaElement>('#treport'); ta.hidden = false; ta.value = text; selectTextField(ta); $('#tmsg').textContent = t('Kopiëren lukte niet. Selecteer de tekst hieronder en kopieer hem zelf.'); };
       if (navigator.clipboard) navigator.clipboard.writeText(text).then(() => { $('#tmsg').textContent = t('Het verslag staat op je klembord.'); }).catch(fallback); else fallback();
     }
   };

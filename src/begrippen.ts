@@ -1,3 +1,4 @@
+import { focusTextField } from './text-focus';
 /**
  * De begrippenlijst, het scherm per begrip, de zoekfunctie en het uitlegvel dat opent als je op een woord tikt.
  * De rekenkern (welke begrippen waar staan, zoeken) staat in begrippen-core.ts.
@@ -145,7 +146,7 @@ export function renderSearch(): void {
     if (b) { open.add(b.dataset.all as HitKind); draw(); }
   };
   draw();
-  if (!q0) input.focus();
+  if (!q0) focusTextField(input, view.querySelector('h1'));
 }
 
 /** Bij een vakterm is het gewone woord een korte omschrijving, geen naam die de lessen gebruiken. */
