@@ -7,6 +7,7 @@
  */
 import { TERM_INTRO, TERM_MODULE, TERM_RELATED, TERM_WORDS } from './content/term-links';
 import { CHIP_INFO, chipById, chipByType } from './content/chips';
+import { VAKTERMEN } from './content/vaktermen';
 import type { TheoryModule } from './content/theorie';
 import type { Content, Lesson } from './content/types';
 
@@ -24,7 +25,7 @@ export function termMatcher(glossary: Content['glossary'], lang: Lang): { re: Re
   const key = new Map<string, string>(), original = new Map<string, string>();
   for (const [id, w] of Object.entries(TERM_WORDS)) if (glossary[id]) for (const form of w[lang]) { key.set(form.toLowerCase(), id); original.set(form.toLowerCase(), form); }
   const forms = [...key.keys()].sort((a, b) => b.length - a.length).map((f) => f.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'));
-  const made = { re: new RegExp('(?<![\\p{L}\\p{N}-])(' + forms.join('|') + ')(?![\\p{L}\\p{N}-])', 'giu'), key, original };
+  const made = { re: new RegExp('(?<![\\p{L}\\p{N}])(' + forms.join('|') + ')(?![\\p{L}\\p{N}])', 'giu'), key, original };
   matchers.set(cacheKey, made);
   return made;
 }
@@ -41,6 +42,13 @@ export function findTerms(text: string, glossary: Content['glossary'], lang: Lan
     if (id && caseOk(m[0], original.get(low) ?? m[0])) found.add(id);
   }
   return found;
+}
+
+/** De tekst zonder de begrippen erin: wat overblijft moet een gewoon woord zijn (zie tests/vaktermen.test.ts). */
+export function stripTerms(text: string, glossary: Content['glossary'], lang: Lang): string {
+  const plain = text.replace(/\[\[([^|\]]+)\|[^\]]+\]\]/g, ' ').replace(/<[^>]+>/g, ' ');
+  const { re, key, original } = termMatcher(glossary, lang);
+  return plain.replace(re, (m) => { const low = m.toLowerCase(); return key.get(low) && caseOk(m, original.get(low) ?? m) ? ' ' : m; });
 }
 
 /* ---------- Lessen in de volgorde van het pad ---------- */
@@ -89,8 +97,8 @@ export function termMap(content: Content, modules: TheoryModule[], lang: Lang): 
     const ids = findTerms(text, content.glossary, lang);
     for (const id of L.names) ids.add(id);
     used.set(L.id, ids);
-    /* Een chip die nergens op het bord komt, wordt uitgelegd waar hij voor het eerst genoemd wordt. */
-    for (const id of ids) if (chipById(id) && !intro.has(id)) offer(id, L.slug);
+    /* Een chip die nergens op het bord komt, en een vakterm, wordt uitgelegd waar hij voor het eerst genoemd wordt. */
+    for (const id of ids) if ((chipById(id) || VAKTERMEN[id]) && !intro.has(id)) offer(id, L.slug);
     for (const id of ids) { const list = seen.get(id) ?? []; list.push(L); seen.set(id, list); }
   }
   return { intro, seen, used };

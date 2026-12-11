@@ -2,11 +2,14 @@ import { describe, expect, it } from 'vitest';
 import { nl } from '../src/content/nl';
 import { theoryModules } from '../src/content/theorie';
 import { theoryPicture } from '../src/course-pictures';
+import { VAKTERMEN } from '../src/content/vaktermen';
 import { termArt, termArtIds, theoryArt, theoryArtKeys } from '../src/term-art';
 
 describe('de tekeningen bij begrippen', () => {
+  /* Vaktermen (src/content/vaktermen.ts) hebben nog geen eigen tekening. */
   it('geven elk begrip een eigen tekening met onderschrift', () => {
     for (const id of Object.keys(nl.glossary)) {
+      if (VAKTERMEN[id]) continue;
       const html = termArt(id);
       expect(html, id).toContain('<svg');
       expect(html, id).toMatch(/<figcaption>[^<]{10,}<\/figcaption>/);

@@ -195,14 +195,14 @@ export const chipByType = (type: string): ChipInfo | undefined => CHIP_INFO.find
 export const chipGlossary = (lang: 'nl' | 'en'): Record<string, Term> =>
   Object.fromEntries(CHIP_INFO.map((c) => [c.id, { t: c[lang].t, kid: c[lang].kid, s: c[lang].s, x: c[lang].x }]));
 
-/** De schrijfwijzen waaronder een chip in een tekst staat. */
+/** De schrijfwijzen waaronder een chip in een tekst staat, ook meervoud: twee 74HC283’s, two 74HC283s. */
 export const chipWords = (): Record<string, { nl: string[]; en: string[] }> =>
-  Object.fromEntries(CHIP_INFO.map((c) => { const w = [c.type, ...(c.also ?? [])]; return [c.id, { nl: w, en: w }]; }));
+  Object.fromEntries(CHIP_INFO.map((c) => { const w = [c.type, ...(c.also ?? [])]; return [c.id, { nl: [...w, ...w.map((x) => x + '’s')], en: [...w, ...w.map((x) => x + 's')] }]; }));
 
 /** Wat een chip is, in een paar woorden, zonder 'blokje met': 74HC86 → vier ANDERS-poorten. Leeg als de chip onbekend is. */
 export const chipShortOf = (type: string, lang: 'nl' | 'en'): string => chipByType(type)?.[lang].kid.replace(/^(blokje met|block with) /, '') ?? '';
-/** Wat achter een chipnaam in lopende tekst komt, zodat hij meteen zegt wat hij is. Niets als dat er al staat. */
+/** Wat achter een chipnaam in lopende tekst komt, zodat hij meteen zegt wat hij is. Niets als dat er al staat, of midden in een samenstelling (74HC4017-ringteller). */
 export const chipNote = (id: string, after: string, lang: 'nl' | 'en'): string => {
   const c = chipById(id);
-  return c && !/^\s*\(/.test(after) ? ' (' + chipShortOf(c.type, lang) + ')' : '';
+  return c && !/^\s*\(|^-/.test(after) ? ' (' + chipShortOf(c.type, lang) + ')' : '';
 };

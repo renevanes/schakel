@@ -8,7 +8,7 @@ export const niveausEn: LevelTexts = {
   },
   'het-prikbord': {
     bouwer: { learn: 'You know which holes are connected under the board (breadboard) and how to use that to connect parts without soldering.', snap: 'In every row, five holes (a to e, and f to j) share one metal strip. The gap in the middle separates the two halves so a chip can sit across it. The plus and minus rails run the full length.' },
-    maker: { learn: 'The net structure of a breadboard: rows of five contacts per half, split by the DIP channel, with continuous power rails.', snap: 'Each row of five is one node. The channel is exactly 0.3 inch wide for DIP packages. Note: on some long boards the rails are split halfway.' },
+    maker: { learn: 'How a breadboard is connected inside: rows of five contacts per half, split by the DIP channel, with continuous power rails.', snap: 'Each row of five is one node. The channel is exactly 0.3 inch wide for DIP packages. Note: on some long boards the rails are split halfway.' },
   },
   'je-eerste-lampje': {
     bouwer: { learn: 'A circuit must be closed, and a brake (resistor) limits the current through the light (LED).', snap: 'Current flows from plus through the resistor and the LED back to minus. The LED only lets current through one way: long leg (anode) to plus. The 220 ohm resistor keeps the current at about 14 milliamps.' },
@@ -36,7 +36,7 @@ export const niveausEn: LevelTexts = {
   },
   'het-lekkende-emmertje': {
     bouwer: { learn: 'A capacitor holds charge and lets it drain slowly through a resistor. That is how DRAM keeps a bit.', snap: 'After Refresh the capacitor is at 5 V. Through the 100k resistor the charge flows into the base, so the transistor keeps conducting for a while. When the voltage drops below about 0.6 V, the light goes out. That is why working memory refreshes every bit about every 64 milliseconds.' },
-    maker: { learn: 'A DRAM cell as an RC discharge: storage as charge on a capacitor, read through an NPN buffer, with refreshing as the answer to leakage.', snap: 'τ = RC = 100 kΩ · 100 µF ≈ 10 s, loaded by the base-emitter diode. Real DRAM cells are femtofarads with a single access FET; leakage requires a 64 ms refresh interval, and a sense amplifier restores the full charge on every read.' },
+    maker: { learn: 'A DRAM cell as an RC discharge: storage as charge on a capacitor, read through an NPN buffer, with refreshing as the answer to leakage.', snap: 'τ = RC = 100 kΩ · 100 µF ≈ 10 s, loaded by the diode between base and emitter. A real DRAM cell is a tiny capacitor with one MOSFET; leakage means every cell is refreshed about every 64 ms, and a sense amplifier restores the full charge on every read.' },
   },
   'het-alarm': {
     bouwer: { learn: 'With two transistors you make a gatekeeper (logic gate): a circuit that answers a yes-no question. This one is called NAND.', snap: 'Two transistors in series only conduct if both bases get current. Then the LED is bypassed and goes off. In every other case it lights: that is NAND, not-and. With NAND gates alone you can build any other gate.' },
@@ -119,10 +119,10 @@ export const niveausEn: LevelTexts = {
     maker: { learn: 'Multiplication by repeated addition with a 74HC193 down-counter and a control flip-flop.', snap: 'The number of clock cycles equals the multiplier, so O(n). Real processors use shift-and-add (O(bits)) or a hardware multiplier. The principle of datapath plus control is the same.' },
   },  'delen-met-rest': {
     bouwer: { learn: 'Dividing is repeated subtracting: the counter counts how often B fits in the memory, and the carry of the adder says when it no longer fits.', snap: 'Each tick the arithmetic unit subtracts B and the counter counts one up. As soon as the adder would have to borrow, the carry becomes 0 and the BUSY flip-flop stops the machine. The counter is the quotient, the accumulator the remainder.' },
-    maker: { learn: 'Integer division with remainder by repeated subtraction, using the ALU carry-out as a comparator.', snap: 'For A − B in two’s complement, C4 = 1 exactly when A ≥ B (no borrow). That is the stop condition. The number of cycles is the quotient, so O(n); real processors use restoring or non-restoring division in O(bits) steps.' },
+    maker: { learn: 'Dividing whole numbers with remainder by repeated subtraction, using the ALU carry-out as a comparator.', snap: 'For A − B in two’s complement, C4 = 1 exactly when A ≥ B (no borrow). That is the stop condition. The number of cycles is the quotient, so O(n); real processors divide by shifting and subtracting, like long division, in O(bits) steps.' },
   },  'drie-cijfers-op-een-rij': {
     bouwer: { learn: 'You turn a binary number into decimal by counting: a copy counts down, three decade counters count up.', snap: 'The copy (two 74HC193) takes over the counter and counts down on a fast clock. At every step three 74HC192 count up, and after 9 they give their neighbour a tick. At 0 the 74HC4511s take over the digit and hold it.' },
-    maker: { learn: 'Binary-to-BCD conversion by counting down, with a cascade of 74HC192 decade counters and latched 74HC4511 decoders.', snap: 'The conversion takes n clock cycles plus three for loading and clearing, so at most 258 on a 555 of a few kHz. Faster is double dabble (shift-and-add-3) in eight steps. LE on the borrow output keeps you from seeing the intermediate states.' },
+    maker: { learn: 'Binary-to-BCD conversion by counting down, with a cascade of 74HC192 decade counters and latched 74HC4511 decoders.', snap: 'The conversion takes n clock cycles plus three for loading and clearing, so at most 258 on a 555 of a few kHz. LE on the borrow output keeps you from seeing the intermediate states.' },
   },  'de-rekenmachine-van-255': {
     bouwer: { learn: 'An instruction register remembers which operation you chose: two bits for +, −, × and ÷.', snap: 'Four buttons go through OR gates to two bits: Subtract and Multiply. A 74HC74 clocks those bits in as soon as you press a button. The control reads the register instead of the old switch leads.' },
     maker: { learn: 'A 2-bit instruction register with an encoder, replacing manual mode lines.', snap: 'The OR encoder supplies the opcode and a strobe (any key) that clocks both D flip-flops; the opcode is stable before the clock edge, and bounce keeps clocking in the same value. 00 = ADD, 10 = SUB, 01 = MUL, 11 = DIV: the control decodes the opcode into control signals.' },
@@ -133,7 +133,7 @@ export const niveausEn: LevelTexts = {
   },
   'de-programmateller': {
     bouwer: { learn: 'A program counter points at the place whose turn it is. A chooser decides whether you or the counter makes the address.', snap: 'The 74HC161 moves one on at every tick. The 74HC157 lets your leads or the counter through to the address pins of the memory chip. That way the computer reads its program place by place.' },
-    maker: { learn: 'A 4-bit program counter (74HC161) with a 2:1 multiplexer (74HC157) on the address bus.', snap: 'The PC increments on the rising clock edge (ENP/ENT high, LOAD high); CLR is asynchronous. The mux selects between manual address entry and the PC, like the run/program switch of early homebrew computers. A JMP will later become a synchronous LOAD of the PC.' },
+    maker: { learn: 'A 4-bit program counter (74HC161) with a 2:1 multiplexer (74HC157) on the address bus.', snap: 'The PC increments on the rising clock edge (ENP/ENT high, LOAD high); CLR is asynchronous. The mux selects between manual address entry and the PC, like the run/program switch of early home-built computers. A JMP will later become a synchronous LOAD of the PC.' },
   },
   'halen-en-doen': {
     bouwer: { learn: 'Every instruction takes two ticks: Fetch puts the instruction in the instruction register, Do carries it out.', snap: 'A 74HC74 changes phase at every tick. At Fetch the instruction register (two 74HC161) loads the bus and the program counter moves one on. At Do the register holds the instruction for the control.' },
@@ -157,7 +157,7 @@ export const niveausEn: LevelTexts = {
   },
   'geheugen-dat-blijft': {
     bouwer: { learn: 'Working memory forgets everything without power, an EEPROM does not. You put your program in and it stays.', snap: 'The AT28C256 fits two rows lower in the footprint of the old chip. It only writes when pin 22 is high: the 74HC14 inverts the write lead for pin 22 and back again for pin 27. Without power the registers forget everything, the memory does not.' },
-    maker: { learn: 'A parallel EEPROM (AT28C256) as program memory in the JEDEC footprint of the SRAM.', snap: 'Byte write through /WE with /OE high (otherwise write inhibit). /OE = NOT /WE through one inverter, /WE delayed through a second, so /OE rises before /WE falls. Write cycle tWC max 10 ms; while writing, reads return bit 7 inverted (data polling). With a clock around 1 Hz it is done well in time.' },
+    maker: { learn: 'A parallel EEPROM (AT28C256) as program memory in the same footprint as the SRAM.', snap: 'You write a byte with /WE while /OE is high (otherwise it does not write). /OE = NOT /WE through one inverter, /WE delayed through a second, so /OE rises before /WE falls. Writing one byte takes at most 10 ms; while writing, reading returns bit 7 inverted, so you can see when it is done. With a clock around 1 Hz it is done well in time.' },
   },
   'het-toetsenbord': {
     bouwer: { learn: 'Sixteen keys become a number of four bits. Two keys together fill a memory place.', snap: 'Two 74HC148 turn the keys into a number, a NAND says there is a key. Then two 74HC161 shift the typed number up four bits and put the new key at the bottom. A brake and a disc in front of the 74HC14 stop the bouncing.' },
@@ -176,7 +176,7 @@ export const niveausEn: LevelTexts = {
   },
   'het-rustlampje': {
     bouwer: { learn: 'Two transistors in parallel make a NOR gate: the output is 1 only if neither input is 1.', snap: 'Each transistor is its own path past the LED. One conducting transistor is enough to bypass the LED. Only when nobody presses does it light: not-or, NOR. NOR is universal too.' },
-    maker: { learn: 'The RTL NOR gate with parallel NPN transistors, and NOR as a universal gate.', snap: 'Parallel pull-down paths give NOR, series paths give NAND. The Apollo Guidance Computer was built entirely from NOR gates.' },
+    maker: { learn: 'The RTL NOR gate with parallel NPN transistors, and NOR as a universal gate.', snap: 'Parallel pull-down paths give NOR, series paths give NAND. Like NAND, NOR is universal: with only NOR gates you can build any circuit.' },
   },
   'het-slot-zonder-chip': {
     bouwer: { learn: 'An AND gate is a NAND gate followed by a NOT gate, and here you build it yourself from transistors.', snap: 'On the right, two transistors in series make a NAND. On the left, one transistor inverts it. Together that gives AND, exactly what is inside the 74HC08, but from separate parts.' },
@@ -191,7 +191,7 @@ export const niveausEn: LevelTexts = {
   },
   'de-traplamp-uit-vier-nen-poorten': {
     bouwer: { learn: 'With four NAND gates you make an XOR gate. NAND is universal: every gate can be built from it.', snap: 'Gate 1 gives NAND(A, B). Gates 2 and 3 combine that with A and with B. Gate 4 turns their two answers into the result: 1 when A and B differ.' },
-    maker: { learn: 'The classic XOR from four NAND gates and the functional completeness of NAND.', snap: 'With N = NAND(A, B), Y = NAND(NAND(A, N), NAND(B, N)) = A XOR B. Three gate delays deep. Nand2Tetris builds a whole computer from NAND this way.' },
+    maker: { learn: 'The classic XOR from four NAND gates and the functional completeness of NAND.', snap: 'With N = NAND(A, B), Y = NAND(NAND(A, N), NAND(B, N)) = A XOR B. Three gate delays deep.' },
   },  'optellen-zonder-chip': {
     bouwer: { learn: 'A half adder from eight transistors: five for XOR, three for AND.', snap: 'The sum is A XOR B and the carry is A AND B. You build both gates from transistors in RTL style: parallel for NOR, series for NAND, and one transistor as an inverter.' },
     maker: { learn: 'A discrete half adder: S = A ⊕ B as an AOI structure, C = A·B as NAND plus inverter.', snap: 'Eight NPN transistors and twelve resistors for one bit. A four-bit ripple-carry adder would take more than a hundred transistors this way, which shows why integration on chips was needed.' },
@@ -203,7 +203,7 @@ export const niveausEn: LevelTexts = {
 
   'het-geheugenvakje-zonder-chip': {
     bouwer: { learn: 'An edge-triggered D flip-flop from eight NAND gates.', snap: 'Two SR latches watch the clock and drive a third SR latch that holds the bit. Only on the rising edge does D get through.' },
-    maker: { learn: 'The classic edge-triggered D flip-flop from six NAND gates, with the 3-input NAND built as NAND + inverter + NAND.', snap: 'G3 = NAND(CLK, G2·G4) is built here from 74HC00 gates. Because G2·G4 does not change on the clock edge itself, no glitch occurs. The real 74HC74 uses transmission gates (master-slave).' },
+    maker: { learn: 'The classic edge-triggered D flip-flop from six NAND gates, with the 3-input NAND built as NAND + inverter + NAND.', snap: 'G3 = NAND(CLK, G2·G4) is built here from 74HC00 gates. Because G2·G4 does not change on the clock edge itself, no glitch occurs. The real 74HC74 is built differently inside, from two latches one behind the other.' },
   },
   'een-geheugen-met-twee-plekken': {
     bouwer: { learn: 'A 2 × 1 bit RAM: address decoding for writing and a multiplexer for reading.', snap: 'The clock of place n is WRITE · (address = n). The output is a 2-to-1 multiplexer from three NAND gates. A real RAM is this, but in a grid.' },
@@ -235,7 +235,7 @@ export const niveausEn: LevelTexts = {
   },
   'het-cijferblokje-zonder-chip': {
     bouwer: { learn: 'A BCD-to-7-segment decoder for 0 to 3, with its own formula per segment.', snap: 'a = d = B ∨ ¬A, b = 1, c = A ∨ ¬B, e = ¬A, f = ¬(A ∨ B), g = B (A is the 1, B the 2). Each formula follows from a truth table per segment.' },
-    maker: { learn: 'Segment decoding with minimal logic per segment, a scaled-down 74HC4511.', snap: 'With Karnaugh maps you minimise each segment. The 4511 also has a latch (LE), lamp test (¬LT), blanking (¬BI) and NPN emitter followers that deliver ~25 mA per segment.' },
+    maker: { learn: 'Segment decoding with minimal logic per segment, a scaled-down 74HC4511.', snap: 'With Karnaugh maps you minimise each segment. The 4511 also has a latch (LE), a lamp test (¬LT), an input to blank everything (¬BI) and an NPN transistor per segment that delivers about 25 mA.' },
   },
   'het-poortje-zonder-chip': {
     bouwer: { learn: 'An open-collector bus with pull-up: two senders with enable, one receiver.', snap: 'Each sender pulls the bus low with an NPN when Bit · Open = 1. The pull-up makes the bus high at rest. That is a wired-OR of the senders (active low), and the 74HC14 inverts it.' },
@@ -243,11 +243,11 @@ export const niveausEn: LevelTexts = {
   },
   'de-volle-opteller-zonder-chip': {
     bouwer: { learn: 'A full adder: S = A ⊕ B ⊕ Cin, Cout = A·B + Cin·(A ⊕ B).', snap: 'Two half adders in series plus an OR gate for the carry. Four of these in a row form a 4-bit ripple-carry adder.' },
-    maker: { learn: 'The standard full adder from 2 XOR, 2 AND and 1 OR, one bit slice of the 74HC283.', snap: 'Generate G = A·B and propagate P = A ⊕ B; Cout = G + P·Cin. The 74HC283 computes C1..C4 directly from G and P (carry lookahead) so the delay does not grow linearly.' },
+    maker: { learn: 'The standard full adder from 2 XOR, 2 AND and 1 OR, one bit of the 74HC283.', snap: 'Generate G = A·B and propagate P = A ⊕ B; Cout = G + P·Cin. The 74HC283 computes C1..C4 directly from G and P (carry lookahead) so the delay does not grow linearly.' },
   },
   'de-tikker-zonder-555': {
     bouwer: { learn: 'A relaxation oscillator from one Schmitt-trigger inverter, an RC network and feedback.', snap: 'The capacitor charges through R to the upper threshold (~0.6 Vcc), the output flips low and discharges to the lower threshold (~0.4 Vcc). Period ≈ 0.8 · R · C at 5 V, here about 0.8 s.' },
-    maker: { learn: 'A Schmitt-trigger oscillator (74HC14) as a simple alternative to the 555 astable circuit.', snap: 'Period T = RC · ln(((Vcc − VT−)/(Vcc − VT+)) · (VT+/VT−)); the hysteresis VT+ − VT− varies per chip, so the frequency is less accurate than with the 555 and its fixed 1/3 and 2/3 Vcc thresholds.' },
+    maker: { learn: 'A Schmitt-trigger oscillator (74HC14) as a simple alternative to the 555 astable circuit.', snap: 'The period depends on RC and on the two thresholds of the Schmitt trigger. That hysteresis varies per chip, so the frequency is less accurate than with the 555 and its fixed 1/3 and 2/3 Vcc thresholds.' },
   },
 
 };

@@ -1,3 +1,4 @@
+import { canResetLocalProgress, progressReset } from './progress-reset';
 import { goalsSection } from './bouwopdrachten-view';
 import { machineTeaser, prepareMachineTeaser } from './course';
 import { conceptImage, enableConceptZoom } from './concepts';
@@ -371,7 +372,7 @@ export function renderLevel(): void {
 }
 
 /* ================= Mijn voortgang ================= */
-export function renderProgress(): void {
+export function renderProgress(reset = false): void {
   const done = C.lessons.filter((l) => store.done[l.slug]);
   const words = [...new Set(done.flatMap((l) => l.names))];
   view.innerHTML =
@@ -389,15 +390,15 @@ export function renderProgress(): void {
     '<section class="card stack"><h2>' + t('Meenemen naar een ander toestel') + '</h2><p class="note">' + t('Maak hier een code en vul die in op je andere toestel. Je voortgang, je bestellijst en wat je al in huis hebt gaan mee.') + '</p>' +
     '<div class="row"><button class="btn" type="button" id="pmake">' + t('Maak een code') + '</button></div><textarea class="search" id="pcode" rows="4" readonly hidden></textarea>' +
     '<label class="note" for="ppaste">' + t('Heb je een code van een ander toestel? Plak hem hier.') + '</label><textarea class="search" id="ppaste" rows="3"></textarea>' +
-    '<div class="row"><button class="btn" type="button" id="puse">' + t('Zet over') + '</button></div><p class="say" id="pmsg" aria-live="polite"></p></section>' +
-    '<section class="card stack"><h2>' + t('Opnieuw beginnen') + '</h2><p class="note">' + t('Dit wist je voortgang op dit toestel. Dat kan niet ongedaan worden gemaakt.') + '</p><div class="row"><button class="btn" type="button" id="preset">' + t('Wis mijn voortgang') + '</button></div><div class="row" id="pconfirm" hidden><button class="btn" type="button" id="pno">' + t('Toch niet') + '</button><button class="btn primary" type="button" id="pyes">' + t('Ja, wis alles') + '</button></div></section>';
+    '<div class="row"><button class="btn" type="button" id="puse">' + t('Zet over') + '</button></div><p class="say" id="pmsg" aria-live="polite"></p></section>';
+  const intro = view.firstElementChild!;
+  if (reset) intro.insertAdjacentHTML('beforeend', '<p role="status" tabindex="-1" data-progress-reset-result>' + t('De gekozen gegevens zijn gewist.') + '</p>');
+  if (canResetLocalProgress()) intro.append(progressReset(() => renderProgress(true)));
   view.onclick = (e) => {
     const id = (e.target as HTMLElement).closest('button')?.id;
     if (id === 'pmake') { const code = exportCode(); copy(code, $('#pmsg'), $<HTMLTextAreaElement>('#pcode'), t('De code staat op je klembord.')); const box = $<HTMLTextAreaElement>('#pcode'); box.hidden = false; box.value = code; }
     else if (id === 'puse') { if (importCode($<HTMLTextAreaElement>('#ppaste').value)) renderProgress(); else $('#pmsg').textContent = t('Deze code klopt niet. Kopieer hem opnieuw, helemaal van begin tot eind.'); }
-    else if (id === 'preset') $('#pconfirm').hidden = false;
-    else if (id === 'pno') $('#pconfirm').hidden = true;
-    else if (id === 'pyes') { delete store.builder; store.practice = {}; store.kit = false; store.done = {}; store.have = {}; store.order = []; store.test = {}; save(); renderProgress(); }
+
   };
 }
 

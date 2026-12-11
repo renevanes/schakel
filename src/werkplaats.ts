@@ -77,6 +77,26 @@ export async function setPhoto(key: string, blob: Blob | null): Promise<boolean>
     });
   } catch { return false; }
 }
+/** Wis alleen de gekozen foto's in één transactie; laat gedeelde of andere profielen met rust. */
+export async function removePhotos(matches: (key: IDBValidKey) => boolean): Promise<boolean> {
+  try {
+    const d = await db();
+    try {
+      return await new Promise((ok) => {
+        const tx = d.transaction(STORE, 'readwrite');
+        const read = tx.objectStore(STORE).openCursor();
+        read.onsuccess = () => {
+          const cursor = read.result;
+          if (!cursor) return;
+          if (matches(cursor.primaryKey)) cursor.delete();
+          cursor.continue();
+        };
+        tx.oncomplete = () => ok(true);
+        tx.onabort = () => ok(false);
+      });
+    } finally { d.close(); }
+  } catch { return false; }
+}
 /** Maakt een foto kleiner (hooguit 900 pixels breed of hoog), zodat hij weinig ruimte inneemt. */
 export async function shrink(file: File): Promise<Blob> {
   const bmp = await createImageBitmap(file);

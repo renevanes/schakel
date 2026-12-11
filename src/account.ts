@@ -1,3 +1,4 @@
+import { canResetLocalProgress, progressReset } from './progress-reset';
 import { t } from './i18n';
 import { currentUser, configured, login as googleLogin, logout as googleLogout, prepareGoogle, readBackup, saveBackup } from './google-account';
 import { profiles, createLocal, selectLocal, localProfile, accountState } from './profiles';
@@ -78,6 +79,12 @@ export function renderAccount(note = ''): void {
   el(dashboard, 'a', t('Mijn voortgang')).href = '#voortgang';
   const status = el(box, 'p', typeof note === 'string' ? note : '');
   status.setAttribute('role', 'status');
+
+  if (note === t('De gekozen gegevens zijn gewist.')) {
+    status.dataset.progressResetResult = '';
+    status.tabIndex = -1;
+  }
+  if (canResetLocalProgress()) dashboard.append(progressReset(() => renderAccount(t('De gekozen gegevens zijn gewist.'))));
 
   if (accountsOn) schakelAccount();
   /* Ingelogd: eerst wie je bent, dan je voortgang. */
