@@ -53,6 +53,8 @@ import { renderGroups } from './groep';
 import { levelName, levelOf } from './levels';
 import { renderPuzzle } from './puzzle';
 import { boardExplorer, computerSim, renderAbout, renderCity, renderDiploma, renderWorkshop, renderHome, renderLearn, renderPath, renderLevel, renderMore, renderNews, renderOrder, renderProgress } from './pages';
+import { stepArts } from './step-art';
+import { termArt } from './term-art';
 import { digitSvg, metaBadges, ioFigure, loopFigure, partStrip, predictFigure, readAloud, screenHero, storyFigure } from './visuals';
 import { lessonGuide, $, C, LED_CSS, VERSION, install, uiIcon, lessonById, linkTerms, partRow, rich, save, store, view } from './shared';
 import { newChipNote, priorKnowledge, renderGlossary, renderSearch, renderTerm, termSheet } from './begrippen';
@@ -276,7 +278,7 @@ function renderLesson(id: number, work?: 'real' | 'digital'): void {
           '<div class="card step"><div class="count"><span>' + (tour ? t('Onderdeel ') : t('Stap ')) + (step + 1) + t(' van ') + L.steps.length + '</span><span class="dots">' + L.steps.map((_, i) => '<i class="' + (i <= step ? 'on' : '') + '"></i>').join('') + '</span></div>' +
           (tour || s.kept || onScreen ? '' : partStrip(s.add)) + (tour || onScreen ? '<p>' + rich(s.text) + '</p>' : todo(s.text)) +
           (tour ? (digital ? '' : '<p class="note">' + t('Pak dit onderdeel en vergelijk het met de afbeelding.') + '</p>') + figure(s.add[0]?.t, s.add[0]?.t === 'chip' ? s.add[0].type : undefined) + '<p class="why"><b>' + t('Waar is het voor?') + '</b> ' + s.why + '</p><p class="why"><b>' + t('Goed om te weten:') + '</b> ' + s.without + '</p>'
-            : onScreen ? '<details class="more"><summary>' + t('Waarom?') + '</summary><p>' + s.why + '</p><p>' + s.without + '</p></details>' : '<p class="why"><b>' + t('Waarom?') + '</b> ' + s.why + '</p><details class="more"><summary>' + t('En als je dit weglaat?') + '</summary><p>' + s.without + '</p></details>') +
+            : onScreen ? '<details class="more"><summary>' + t('Waarom?') + '</summary><p>' + s.why + '</p><p>' + s.without + '</p></details>' : '<p class="why"><b>' + t('Waarom?') + '</b> ' + s.why + '</p>' + termArt(stepArts(L.steps)[step] ?? '', true) + '<details class="more"><summary>' + t('En als je dit weglaat?') + '</summary><p>' + s.without + '</p></details>') +
           '</div></div><div class="row"><button class="btn" type="button" data-step="-1">' + (step === 0 ? t('Terug') : t('Vorige')) + '</button><button class="btn primary" type="button" data-step="1">' + (step === last ? (tour ? t('Verder') : t('Klaar met bouwen')) : tour ? t('Volgende') : t('Volgende stap')) + '</button></div>' +
           (onScreen ? '<div id="pb-slot"></div>' : '') + (tour || onScreen ? '' : '<p class="note">' + t('Nog geen onderdelen? Kijk gerust mee. Bij ') + '<a href="#bestellen">' + t('Bestellen') + '</a>' + t(' stel je je lijst samen.') + '</p>') + (tour || step !== 0 ? '' : rebuiltNote(L.slug));
       }

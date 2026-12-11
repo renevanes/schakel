@@ -113,3 +113,12 @@
   .term-page #tpanel:has(> .term-art) > * { grid-column: 1; }
   .term-page #tpanel > .term-art { grid-column: 2; grid-row: 1 / span 6; }
 }
+/* In een bouwstap staat de tekening rechts naast de opdracht als de stap de hele breedte heeft.
+   Vanaf 1100px staat het bord links en is de stap zelf smal: dan komt de tekening eronder, niet te groot. */
+.card.step > .term-art { max-width: 320px; margin: 4px auto 0; width: 100%; }
+@media (min-width: 760px) and (max-width: 1099px) {
+  .card.step:has(> .term-art) { display: grid; grid-template-columns: minmax(0, 1fr) 260px; column-gap: 20px; align-items: start; }
+  .card.step:has(> .term-art) > * { grid-column: 1; }
+  .card.step:has(> .term-art) > .count { grid-column: 1 / -1; }
+  .card.step > .term-art { grid-column: 2; grid-row: 2 / span 6; }
+}
