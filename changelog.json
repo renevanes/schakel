@@ -1,5 +1,13 @@
 [
   {
+    "version": "0.151",
+    "date": "2026-12-11",
+    "changes": [
+      "De les Van woorden naar getallen legt nu stap voor stap uit hoe een opdracht een getal wordt, met nieuwe tekeningen en een extra vraag.",
+      "De les Het besturingssysteem legt kernen en het wisselen tussen programma's duidelijker uit."
+    ]
+  },
+  {
     "version": "0.150",
     "date": "2026-12-11",
     "changes": [
