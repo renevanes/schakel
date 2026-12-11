@@ -1,0 +1,115 @@
+/* Tekeningen bij begrippen (term-art.ts). Beweging alleen als het toestel dat goed vindt. */
+.term-art { margin: 0; padding: 10px 12px 8px; background: var(--bg); border: 1px solid var(--line); border-radius: 14px; display: grid; gap: 4px; }
+.term-art svg { width: 100%; max-width: 420px; height: auto; display: block; margin: 0 auto; overflow: visible; }
+.term-art figcaption { font-size: 14px; color: var(--muted); line-height: 1.35; text-align: center; }
+.term-art.small svg { max-width: 260px; }
+.term-art.small figcaption { font-size: 13px; }
+.ta .w { fill: none; stroke: var(--ink); stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
+.ta .w.thick { stroke-width: 5; }
+.ta .w.fine { stroke-width: 1.4; opacity: .55; }
+.ta .w.dash { stroke-dasharray: 4 4; opacity: .7; }
+.ta .hot, .ta .w.hot { stroke: var(--hl); fill: var(--hl); }
+.ta .w.hot { fill: none; stroke-width: 3.5; }
+.ta .bg { fill: var(--bg); }
+.ta .part { fill: var(--surface); stroke: var(--ink); stroke-width: 2.2; }
+.ta .chip { fill: #26313b; stroke: #26313b; stroke-width: 2; stroke-linejoin: round; }
+.ta .notch { fill: none; stroke: #8b98a5; stroke-width: 2; }
+.ta .pinleg { fill: #a9b4bf; }
+.ta .pinleg.hot { fill: var(--hl); }
+.ta .dot { fill: var(--ink); }
+.ta .tx { font: 700 13px var(--mono); fill: var(--ink); }
+.ta .tx.mid { text-anchor: middle; }
+.ta .tx.end { text-anchor: end; }
+.ta .tx.big { font-size: 20px; }
+.ta .tx.small { font-size: 11px; }
+.ta .tx.tiny { font-size: 8px; }
+.ta .tx.note { font: 700 12px var(--body); fill: var(--muted); }
+.ta .tx.plus { fill: var(--plus); } .ta .tx.min { fill: var(--min); }
+
+.ta .tx.chiptx { fill: #e9eff4; }
+.ta .tx.one, .ta .tx.hot { fill: var(--hl); }
+.ta .tx.ok { fill: var(--ok); font-size: 16px; } .ta .tx.bad { fill: var(--plus); font-size: 16px; }
+.ta .tx.sun { fill: var(--hl); }
+.ta .flow { fill: none; stroke: #f5c400; stroke-width: 5; stroke-linecap: round; stroke-dasharray: 0 12; }
+.ta .flow.big { stroke-width: 7; stroke-dasharray: 0 9; }
+.ta .flow.thin, .ta .flow.small-flow { stroke-width: 3; stroke-dasharray: 0 18; }
+.ta .flow.electrons { stroke: var(--min); stroke-width: 6; stroke-dasharray: 0 16; }
+.ta .lamp { fill: var(--surface); stroke: var(--line); stroke-width: 2.5; }
+.ta .lamp.on, .ta .lamp.sync-on { fill: #f5c400; stroke: #c99a00; }
+.ta .halo { fill: #f5c400; opacity: .22; }
+.ta .lever.open { transform: rotate(-28deg); }
+.ta .lens { fill: #ff6b6b; fill-opacity: .55; stroke: #c93434; stroke-width: 2; }
+.ta .leg { stroke: #a9b4bf; stroke-width: 4; stroke-linecap: round; }
+.ta .leg.hot { stroke: var(--hl); }
+.ta .hole { fill: var(--line); }
+.ta .hole.hot { fill: var(--hl); }
+.ta .strip { fill: none; stroke: var(--hl); stroke-width: 2.5; stroke-dasharray: 5 4; }
+.ta .rail { fill: none; stroke-width: 2.5; } .ta .plusrail { stroke: var(--plus); } .ta .minrail { stroke: var(--min); }
+.ta .scale { fill: var(--line); }
+.ta .marker { fill: var(--hl); stroke: var(--surface); stroke-width: 3; }
+.ta .bond { stroke: var(--line); stroke-width: 3; }
+.ta .atom { fill: var(--surface); stroke: var(--brand); stroke-width: 2; }
+.ta .atom.dope { stroke: var(--hl); stroke-width: 3; }
+.ta .electron { fill: var(--min); }
+.ta .fill-level { fill: var(--brand); opacity: .55; transform-box: fill-box; transform-origin: bottom; }
+.ta .cell { fill: var(--surface); stroke: var(--line); stroke-width: 1.8; }
+.ta .cell.set { fill: var(--hl-soft); stroke: var(--hl); }
+.ta .pick { fill: none; stroke: var(--brand); stroke-width: 2.5; }
+.ta .pin-glow { fill: var(--hl); }
+.ta .arrow { fill: none; stroke: var(--brand); stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round; }
+.ta .seg { stroke: var(--line); stroke-width: 7; stroke-linecap: round; opacity: .5; }
+.ta .seg.lit { stroke: #e23d3d; opacity: 1; }
+.ta .rowbg { fill: transparent; }
+.ta .turn { opacity: 0; } .ta .turn.first { opacity: 1; }
+.ta .gbody { fill: var(--surface); }
+.ta .fill-level.leak { transform: scaleY(.8); }
+.ta .drop { fill: var(--brand); opacity: .6; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .ta .flow { animation: ta-flow .7s linear infinite; }
+  .ta .flow.thin, .ta .flow.small-flow { animation-duration: 1.4s; }
+  .ta .flow.electrons { animation-duration: 1.2s; }
+  .ta .lever.tik { animation: ta-lever 3s steps(1) infinite; }
+  .ta .lamp.sync-on, .ta .halo.sync { animation: ta-off-first 3s steps(1) infinite; }
+  .ta .sync-flow { animation: ta-hide-first 3s steps(1) infinite; }
+  .ta .turn.t2 { animation: ta-turn2 3s steps(1) infinite; }
+  .ta .turn.t3 { animation: ta-turn3 4.5s steps(1) infinite; }
+  .ta .turn.t4 { animation: ta-turn4 6s steps(1) infinite; }
+  .ta .turn.t7 { animation: ta-turn7 10.5s steps(1) infinite; }
+  .ta .row.r4 .rowbg { animation: ta-row4 6s steps(1) infinite; animation-delay: inherit; }
+  .ta .row.r2 .rowbg { animation: ta-row2 3s steps(1) infinite; animation-delay: inherit; }
+  .ta .scroll { animation: ta-scroll 2s linear infinite; }
+  .ta .fill-level { animation: ta-fill 4s ease-in-out infinite; }
+  .ta .fill-level.leak { animation: ta-leak 6s ease-in infinite; }
+  .ta .drop { animation: ta-drop 1.2s ease-in infinite; }
+  .ta .slide { animation: ta-slide 4s linear infinite; }
+  .ta .carry { animation: ta-carry 3s ease-in-out infinite; }
+  .ta .marker { animation: ta-wobble 3s ease-in-out infinite; }
+  .ta .electron.free { animation: ta-free 3s ease-in-out infinite; }
+}
+@keyframes ta-flow { to { stroke-dashoffset: -12; } }
+@keyframes ta-lever { 0% { transform: rotate(-28deg); } 50% { transform: none; } }
+@keyframes ta-off-first { 0% { fill: var(--surface); stroke: var(--line); opacity: 1; } 50% { fill: #f5c400; stroke: #c99a00; } }
+.ta .halo.sync { animation-name: ta-halo; }
+@keyframes ta-halo { 0% { opacity: 0; } 50% { opacity: .22; } }
+@keyframes ta-hide-first { 0% { opacity: 0; } 50% { opacity: 1; } }
+@keyframes ta-turn2 { 0% { opacity: 1; } 50% { opacity: 0; } }
+@keyframes ta-turn3 { 0% { opacity: 1; } 33.33% { opacity: 0; } }
+@keyframes ta-turn4 { 0% { opacity: 1; } 25% { opacity: 0; } }
+@keyframes ta-turn7 { 0% { opacity: 1; } 14.28% { opacity: 0; } }
+@keyframes ta-row4 { 0% { fill: var(--hl-soft); } 25% { fill: transparent; } }
+@keyframes ta-row2 { 0% { fill: var(--hl-soft); } 50% { fill: transparent; } }
+@keyframes ta-scroll { to { transform: translateX(-60px); } }
+@keyframes ta-fill { 0% { transform: scaleY(0); } 45%, 60% { transform: scaleY(1); } 100% { transform: scaleY(0); } }
+@keyframes ta-carry { 0%, 20% { transform: translate(40px, 64px); opacity: 0; } 30% { transform: translate(40px, 64px); opacity: 1; } 70%, 100% { transform: none; opacity: 1; } }
+@keyframes ta-wobble { 0%, 100% { transform: translateX(-14px); } 50% { transform: translateX(14px); } }
+@keyframes ta-free { 0%, 100% { transform: none; } 50% { transform: translate(18px, -14px); } }
+@keyframes ta-leak { 0% { transform: scaleY(1); } 85% { transform: scaleY(.55); } 100% { transform: scaleY(1); } }
+@keyframes ta-drop { 0% { transform: translateY(-6px); opacity: 0; } 30% { opacity: .7; } 100% { transform: translateY(8px); opacity: 0; } }
+@keyframes ta-slide { 0% { transform: translateX(-60px); opacity: 0; } 15% { opacity: 1; } 85% { opacity: 1; } 100% { transform: translateX(110px); opacity: 0; } }
+/* Op een breed scherm staat de tekening van een begrip rechts naast de uitleg, zodat je minder hoeft te scrollen. */
+@media (min-width: 760px) {
+  .term-page #tpanel:has(> .term-art) { display: grid; grid-template-columns: minmax(0, 1fr) 320px; column-gap: 24px; align-items: start; }
+  .term-page #tpanel:has(> .term-art) > * { grid-column: 1; }
+  .term-page #tpanel > .term-art { grid-column: 2; grid-row: 1 / span 6; }
+}
