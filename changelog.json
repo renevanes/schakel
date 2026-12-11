@@ -1,5 +1,12 @@
 [
   {
+    "version": "0.139",
+    "date": "2026-12-11",
+    "changes": [
+      "Reset zonder account per categorie of alles tegelijk vanuit Mijn bouwprofiel of Mijn voortgang, zonder andere profielen of online gegevens te wissen."
+    ]
+  },
+  {
     "version": "0.138",
     "date": "2026-12-11",
     "changes": [
