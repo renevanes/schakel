@@ -179,7 +179,7 @@ export const niveausNl: LevelTexts = {
   },
   'spring-als-nul': {
     bouwer: { learn: 'Een nul-vlag zegt of het werkgetal 0 is. Spring als nul springt alleen dan.', snap: 'Zeven OF-poorten (OR) in twee 74HC32 maken van de acht bits van het werkgetal één seintje: 0 als alles 0 is. Bit 7 van de opdracht kiest met twee NEN-poorten (NAND) of de sprong naar dat seintje kijkt of naar het vlaggetje.' },
-    maker: { learn: 'Een nul-vlag als NOR over de acht bits van de accumulator, en een voorwaardelijke sprong: opcode 7 met IR7 aan springt bij nul.', snap: 'Niet-nul = OR-boom over A0-A7 (zeven OR-poorten met twee ingangen). Springen = NAND(NAND(/IR7, C), OR(IR7, niet-nul)): een 2:1-mux uit vrije poorten. De vlag zit niet in een latch, maar wordt steeds opnieuw uit de accumulator gemaakt. Dat klopt hier, omdat alleen LDA, ADD en SUB de accumulator schrijven. Opcode 0xF? springt bij nul, 0x7? bij carry.' },
+    maker: { learn: 'Een nul-vlag als NOR over de acht bits van de accumulator, en een voorwaardelijke sprong: opcode 7 met IR7 aan springt bij nul.', snap: 'Niet-nul = OR-boom over A0-A7 (zeven OR-poorten met twee ingangen). Springen = NAND(NAND(/IR7, C), OR(/IR7, niet-nul)): een 2:1-mux uit vrije poorten. De vlag zit niet in een latch, maar wordt steeds opnieuw uit de accumulator gemaakt. Dat klopt hier, omdat alleen LDA, ADD en SUB de accumulator schrijven. Opcode 0xF? springt bij nul, 0x7? bij carry.' },
   },
 
 
