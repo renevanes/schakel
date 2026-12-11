@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { CHIP, LED, POWER_OFF, PWR, TG, W, allParts, checkCircuit, numState, onBoard, parseHole, pinHole, settle, type Chip, type Circuit, type Mem, type Part, type State } from '../src/core';
+import { CHIP, LCD_START, LED, POWER_OFF, lcdApply, PWR, TG, W, allParts, checkCircuit, numState, onBoard, parseHole, pinHole, settle, type Chip, type Circuit, type Mem, type Part, type State } from '../src/core';
 import { computer } from '../src/content/computer';
 
 /**
@@ -121,5 +121,30 @@ describe('het toetsenbord', () => {
   it('rekent zonder fouten na', () => {
     const L = computer().nl.find((l) => l.slug === 'het-toetsenbord')!;
     expect(checkCircuit(L)).toEqual([]);
+  });
+});
+
+describe('het lettervenster', () => {
+  const L = computer().nl.find((l) => l.slug === 'het-lettervenster')!;
+  it('schrijft HOI en rekent zonder fouten na', () => {
+    expect(checkCircuit(L)).toEqual([]);
+    let out: Record<string, number> = {}, was: State = {};
+    for (const st of L.sequence!.slice(0, -2)) { out = L.logic(st, out, was) as Record<string, number>; was = st; }
+    expect(out['~U34.on']).toBe(1);
+    expect([0, 1, 2].map((i) => String.fromCharCode(out['~U34.' + i])).join('')).toBe('HOI');
+  });
+  it('ziet het als RS verkeerd zit', () => {
+    const parts = allParts(L), rs = pinHole(parts.find((p) => p.t === 'chip' && p.id === 'U34') as Chip, 4);
+    const wrong = parts.filter((p) => !(p.t === 'wire' && p.to && parseHole(p.to).row === parseHole(rs).row && parseHole(p.to).board === parseHole(rs).board && 'abcde'.includes(parseHole(p.to).col)));
+    expect(wrong.length).toBe(parts.length - 1);
+    expect(checkCircuit({ ...L, steps: [{ add: [...wrong, W(onBoard(6, 'b51'), onBoard(6, 'L-'))] }] }).some((e) => e.startsWith('Scherm'))).toBe(true);
+  });
+  it('kent de commando’s aan, leeg en tweede regel', () => {
+    let st = lcdApply(LCD_START(), 0, 12);
+    expect(st.on).toBe(1);
+    st = lcdApply(lcdApply(st, 1, 72), 0, 192);
+    st = lcdApply(st, 1, 73);
+    expect([st.chars[0], st.chars[16]]).toEqual([72, 73]);
+    expect(lcdApply(st, 0, 1).chars.every((c) => c === 32)).toBe(true);
   });
 });

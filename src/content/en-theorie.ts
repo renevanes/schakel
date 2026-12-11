@@ -527,6 +527,19 @@ export const theoryEn: Record<string, TheoryText> = {
       ['Why is there a disc at the tick of the keyboard?', ['So one press is one tick', 'To save power', 'To make the keys light up'], 'Without the disc the button bounces and one press sometimes shifts twice.'],
     ],
   },
+  'letters-zijn-getallen': {
+    title: 'Letters are numbers', sub: 'The letter window',
+    cards: [
+      ['A number per letter', 'To a computer a letter is a number. A is 65, B is 66, H is 72, a space is 32. That list is called ASCII.'],
+      ['A screen with its own chip', 'The letter window has a little chip that draws the letter for every number, and remembers where the next letter goes.'],
+      ['Letter or command', 'With RS high the number is a letter. With RS low it is a command for the screen: 12 switches it on, 1 clears it, 192 jumps to the second line.'],
+    ],
+    quiz: [
+      ['Which letter is 66?', ['B', 'A', 'C'], 'A is 65, so 66 is B.'],
+      ['Why do you see nothing before the command 12 comes?', ['The screen is off after switching on', 'There is no power yet', 'The letters are white on white'], 'After switching on, the screen waits for the command to switch on.'],
+      ['What does the instruction Command (208) do differently from Show (80)?', ['The screen reads the working number as a command', 'The working number gets bigger', 'The computer stops'], 'Bit 7 makes RS low: the screen sees a command instead of a letter.'],
+    ],
+  },
   'geheugen-zonder-stroom': {
     title: 'Memory without power', sub: 'Working memory and EEPROM',
     cards: [

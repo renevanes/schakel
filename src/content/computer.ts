@@ -2,7 +2,7 @@
  * De computer van Schakel: een echte 8-bit computer met een geheugenchip, op eigen borden. Elke les bouwt verder op
  * het bouwwerk van de vorige les. De gaatjes worden uitgedeeld zoals in De grote rekenmachine (rekenmachine.ts).
  */
-import { CAP, PWR, R, W, num, numState, onBoard, type Leds, type Part, type State, type Wire } from '../core';
+import { CAP, LCD_START, PWR, R, W, lcdApply, lcdLeds, num, numState, onBoard, type LcdState, type Leds, type Part, type State, type Wire } from '../core';
 import { Plan, kit, lessonOf, press, type Language, type Meta, type Spec, type Words } from './rekenmachine';
 import type { Lesson } from './types';
 
@@ -37,20 +37,22 @@ function counterLogic(s: State, prev: Leds = {}, was: State = {}): Leds {
  * de teller één verder. Vanaf De vertaler leest de chip bij Doen de plek uit de opdracht, en voert Doen de opdracht uit.
  */
 function cpuLogic(level: number): Lesson['logic'] {
+  /* Vanaf Het lettervenster telt bit 7 niet mee: 13 is Toon met bit 7, het Commando voor het scherm. */
+  const op = (x: number) => (level >= 10 ? (x >> 4) & 7 : x >> 4);
   return (s, prev = {}, was = {}) => {
     let pc = prev._pc ?? 0, f = prev._f ?? 0, ir = prev._ir ?? 0, a = prev._a ?? 0, o = prev._o ?? 0, flag = prev._c ?? 0;
     const place = (st: State, pcv: number, fv: number, irv: number) => (st.H ? (level >= 4 && fv ? irv & 15 : pcv) : num(st, 'P'));
     /* Bij Bewaar zet het tweede poortje het werkgetal op de bus, en schrijft de chip het weg. */
     const view = (st: State, pcv: number, fv: number, irv: number, av: number, mem: Leds) => {
-      const store = level >= 6 && fv && irv >> 4 === 4;
+      const store = level >= 6 && fv && op(irv) === 4;
       return memoryLogic({ ...st, ...numState('P', place(st, pcv, fv, irv), 4), ...(store ? { ...numState('D', av), S: true } : {}) }, mem);
     };
     /* Vanaf Jouw programma kiest het draadje Vanzelf: de knop Stap of de tikker. De 74HC14 draait de tikker om. */
     const clock = (st: State) => (level >= 7 && st.V ? !st.tick : !!st.T);
-    if (s.W) { pc = 0; f = 0; ir = 0; a = 0; o = 0; flag = 0; } else if (clock(s) && !clock(was) && !(level >= 6 && f && ir >> 4 === 0)) {
+    if (s.W) { pc = 0; f = 0; ir = 0; a = 0; o = 0; flag = 0; } else if (clock(s) && !clock(was) && !(level >= 6 && f && op(ir) === 0)) {
       const bus = view({ ...was, S: false }, pc, f, ir, a, prev)._read;
       if (!f) { ir = bus; pc = (pc + 1) & 15; } else if (level >= 4) {
-        const code = ir >> 4, k = ir & 15;
+        const code = op(ir), k = ir & 15;
         if (code === 1) a = bus; else if (code === 5) o = a;
         else if (level >= 5 && (code === 2 || code === 3)) {
           const r = code === 2 ? a + bus : a + 256 - bus;
@@ -74,8 +76,8 @@ function cpuLogic(level: number): Lesson['logic'] {
 }
 
 /** De computer met geheugen dat blijft: zonder stroom gaat alles uit en vergeten de registers alles, het geheugen niet. */
-function lasting(): Lesson['logic'] {
-  const run = cpuLogic(7), dark = Object.keys(run({ W: true }, {}, {})).filter((k) => !k.startsWith('_'));
+function lasting(run = cpuLogic(7)): Lesson['logic'] {
+  const dark = Object.keys(run({ W: true }, {}, {})).filter((k) => !k.startsWith('_'));
   return (s, prev = {}, was = {}) => {
     if (!s.OFF) return run(s, s.OFF === was.OFF ? prev : Object.fromEntries(Object.entries(prev).filter(([k]) => k.startsWith('_m'))), was);
     const out: Leds = {};
@@ -86,8 +88,7 @@ function lasting(): Lesson['logic'] {
 }
 
 /** Het toetsenbord: bij elke nieuwe toets schuift het getypte getal vier bits op, en komt de toets er onderin bij. */
-function keyboardLogic(): Lesson['logic'] {
-  const run = lasting();
+function keyboardLogic(run = lasting()): Lesson['logic'] {
   const key = (st: State) => { let k = -1; for (let n = 0; n < 16; n++) if (st['K' + n]) k = n; return k; };
   return (s, prev = {}, was = {}) => {
     let typed = prev._k ?? 0;
@@ -95,6 +96,24 @@ function keyboardLogic(): Lesson['logic'] {
     const out = run({ ...s, ...numState('D', typed) }, prev, was);
     if (!s.OFF) for (let i = 0; i < 8; i++) out['G' + (i + 1)] = (typed >> i) & 1; else for (let i = 0; i < 8; i++) out['G' + (i + 1)] = 0;
     out._k = typed;
+    return out;
+  };
+}
+
+/**
+ * Het lettervenster: e is hoog tijdens Doen van Toon (ook met bit 7). Als e daalt, leest het scherm het werkgetal:
+ * zonder bit 7 als letter, met bit 7 (Commando, 208) als commando.
+ */
+export const LCD_ID = 'U34';
+function screenLogic(): Lesson['logic'] {
+  const run = keyboardLogic(lasting(cpuLogic(10)));
+  const e = (l: Leds) => l._f === 1 && ((l._ir ?? 0) >> 4 & 7) === 5;
+  const read = (l: Leds): LcdState => ({ chars: Array.from({ length: 32 }, (_, i) => l['~' + LCD_ID + '.' + i] ?? 32), cur: l._lcur ?? 0, on: l['~' + LCD_ID + '.on'] ?? 0 });
+  return (s, prev = {}, was = {}) => {
+    const out = run(s, prev, was);
+    let st = s.OFF ? LCD_START() : read(prev);
+    if (!s.OFF && e(prev) && !e(out)) st = lcdApply(st, (out._ir ?? 0) & 128 ? 0 : 1, out._a ?? 0);
+    Object.assign(out, lcdLeds(LCD_ID, st), { _lcur: st.cur });
     return out;
   };
 }
@@ -330,7 +349,7 @@ export function computer(): Built {
       why: ['De vertaler kijkt naar de grote helft van de opdracht en maakt precies één uitgang laag: de uitgang van die opdracht.', 'The translator looks at the big half of the instruction and makes exactly one output low: the output of that instruction.'],
       without: ['Zonder vertaler weet de computer niet wat een opdracht betekent.', 'Without the translator the computer does not know what an instruction means.'] });
     specs.push({ title: ['De grote helft van de opdracht naar de vertaler: 16, 32 en 64 naar pootje 1, 2 en 3, en 128 naar pootje 4. Pootje 5 naar min, en de fase Doen naar pootje 6.', 'The big half of the instruction to the translator: 16, 32 and 64 to pins 1, 2 and 3, and 128 to pin 4. Pin 5 to minus, and the phase Do to pin 6.'],
-      add: [k.wire('U8.14', 'U13.1', 'green'), k.wire('U8.13', 'U13.2', 'green'), k.wire('U8.12', 'U13.3', 'green'), k.wire('U8.11', 'U13.4', 'green'), k.tie('U13.5', '-'), k.wire('U6.5', 'U13.6', 'orange')],
+      add: [k.wire('U8.14', 'U13.1', 'green'), k.wire('U8.13', 'U13.2', 'green'), k.wire('U8.12', 'U13.3', 'green'), ...(later.ir7 = [k.wire('U8.11', 'U13.4', 'green')]), k.tie('U13.5', '-'), k.wire('U6.5', 'U13.6', 'orange')],
       why: ['Pootje 6 zet de vertaler alleen aan bij Doen. Pootje 4 zet hem uit bij opdrachten van 8 en hoger: die gebruikt je computer niet.', 'Pin 6 only switches the translator on at Do. Pin 4 switches it off for instructions 8 and higher: your computer does not use those.'],
       without: ['Dan voert de computer ook bij Halen opdrachten uit, en gaat alles door elkaar.', 'Then the computer also carries out instructions at Fetch, and everything gets mixed up.'] });
     specs.push({ title: ['Leg bord 4 rechts naast bord 3 en geef het stroom.', 'Place board 4 to the right of board 3 and give it power.'], add: k.board(4),
@@ -606,6 +625,43 @@ export function computer(): Built {
       why: ['Eerste toets: de opdracht. Tweede toets: de plek. Typ 1 en 8, en je hebt Laad plek 8.', 'First key: the instruction. Second key: the place. Type 1 and 8, and you have Load place 8.'],
       without: ['Zonder voeding gebeurt er niets.', 'Without power nothing happens.'] });
     finish(hetToetsenbord(), specs, 7, keyboardLogic());
+  }
+
+  /* ----- Les: Het lettervenster ----- */
+  {
+    const specs: Spec[] = [];
+    specs.push(carry(later.ir7,
+      ['Je computer van de vorige les. Haal het groene draadje van pootje 11 van het tweede opdrachtvakje op bord 3 naar pootje 4 van de vertaler eruit.', 'Your computer from the previous lesson. Take out the green lead from pin 11 of the second instruction box on board 3 to pin 4 of the translator.'],
+      ['Bit 7 van de opdracht krijgt een nieuwe taak: het zegt straks tegen het scherm of het werkgetal een letter is of een commando.', 'Bit 7 of the instruction gets a new job: it will tell the screen whether the working number is a letter or a command.'],
+      ['Blijft het zitten, dan doet de vertaler niets bij een opdracht met bit 7, ook niet bij Commando.', 'If it stays in, the translator does nothing for an instruction with bit 7, not even for Command.']));
+    specs.push({ title: ['Pootje 4 van de vertaler naar min.', 'Pin 4 of the translator to minus.'], add: [k.tie('U13.4', '-')],
+      why: ['Nu kijkt de vertaler alleen naar bit 4, 5 en 6. Opdracht 13 (208) doet dan hetzelfde als Toon (80), maar met bit 7 aan.', 'Now the translator only looks at bits 4, 5 and 6. Instruction 13 (208) then does the same as Show (80), but with bit 7 on.'],
+      without: ['Zweeft pootje 4, dan doet de vertaler soms niets.', 'If pin 4 floats, the translator sometimes does nothing.'] });
+    const U33 = k.chip('74HC00', 41, 'U33', 6);
+    specs.push({ title: ['Een 74HC00 (NAND) op bord 6, rij 41, met stroom en een schijfje. Pootjes 9, 10, 12 en 13 naar min.', 'A 74HC00 (NAND) on board 6, row 41, with power and a disc. Pins 9, 10, 12 and 13 to minus.'], add: [U33, ...k.supply('U33'), ...k.ties(['U33.9', 'U33.10', 'U33.12', 'U33.13'], '-')],
+      why: ['Twee poortwachters draaien straks een seintje om: één voor het moment van schrijven, één voor letter of commando.', 'Two gatekeepers will turn a signal around: one for the moment of writing, one for letter or command.'],
+      without: ['Zonder deze blokjes krijgt het scherm zijn seintjes verkeerd om.', 'Without these blocks the screen gets its signals the wrong way round.'] });
+    specs.push({ title: ['Uitgang 5 van de vertaler (pootje 10 op bord 3) naar pootje 1 en 2 van de 74HC00. Bit 7 (pootje 11 van het tweede opdrachtvakje) naar pootje 4 en 5.', 'Output 5 of the translator (pin 10 on board 3) to pins 1 and 2 of the 74HC00. Bit 7 (pin 11 of the second instruction box) to pins 4 and 5.'],
+      add: [k.wire('U13.10', 'U33.1', 'orange'), k.wire('U33.1', 'U33.2', 'orange'), k.wire('U8.11', 'U33.4', 'green'), k.wire('U33.4', 'U33.5', 'green')],
+      why: ['Uitgang 5 is laag tijdens Doen van Toon en Commando. Omgedraaid wordt dat Schrijf voor het scherm (E). Bit 7 omgedraaid zegt: letter (1) of commando (0) (RS).', 'Output 5 is low during Do of Show and Command. Turned around that becomes Write for the screen (E). Bit 7 turned around says: letter (1) or command (0) (RS).'],
+      without: ['Dan weet het scherm niet wanneer het moet lezen, of leest het een letter als commando.', 'Then the screen does not know when to read, or reads a letter as a command.'] });
+    const U34 = k.chip('LCD1602', 48, LCD_ID, 6);
+    specs.push({ title: ['Steek het lettervenster met zijn zestien pootjes in kolom a van bord 6, rij 48 tot en met 63. Pootje 1 en 16 naar min, pootje 2 naar plus, pootje 5 naar min. Een stroomrem van 1k van pootje 3 naar min, en een van 220 van pootje 15 naar plus.', 'Put the letter window with its sixteen pins in column a of board 6, rows 48 to 63. Pins 1 and 16 to minus, pin 2 to plus, pin 5 to minus. A 1k brake from pin 3 to minus, and a 220 one from pin 15 to plus.'],
+      add: [U34, ...k.supply(LCD_ID), k.tie(LCD_ID + '.5', '-'), k.tie(LCD_ID + '.16', '-'), R(P.hole(LCD_ID + '.3'), P.railBy(LCD_ID + '.3', '-'), 1000), R(P.hole(LCD_ID + '.15'), P.railBy(LCD_ID + '.15', '+'), 220)],
+      why: ['In het scherm zit een eigen chipje (HD44780) dat de letters tekent. Pootje 3 regelt hoe donker de letters zijn, pootje 15 en 16 zijn het lampje erachter. Pootje 5 op min zegt: alleen schrijven.', 'The screen has its own little chip (HD44780) that draws the letters. Pin 3 sets how dark the letters are, pins 15 and 16 are the light behind it. Pin 5 on minus says: only write.'],
+      without: ['Zonder de stroomrem op pootje 3 zie je soms alleen blokjes, of helemaal niets.', 'Without the brake on pin 3 you sometimes see only blocks, or nothing at all.'] });
+    specs.push({ title: ['Pootje 3 van de 74HC00 naar pootje 6 van het scherm (E). Pootje 6 naar pootje 4 van het scherm (RS).', 'Pin 3 of the 74HC00 to pin 6 of the screen (E). Pin 6 to pin 4 of the screen (RS).'], add: [k.wire('U33.3', LCD_ID + '.6', 'purple'), k.wire('U33.6', LCD_ID + '.4', 'green')],
+      why: ['E gaat omhoog aan het begin van Doen en weer omlaag aan het eind. Precies bij het omlaaggaan leest het scherm.', 'E goes up at the start of Do and down again at the end. Exactly when it goes down, the screen reads.'],
+      without: ['Dan leest het scherm nooit iets.', 'Then the screen never reads anything.'] });
+    /* Het werkgetal ligt ook op de ingangen van het uitgangsvakje; daar is nog plek om af te tappen. */
+    const aOut = ['U11.3', 'U11.4', 'U11.5', 'U11.6', 'U12.3', 'U12.4', 'U12.5', 'U12.6'];
+    specs.push({ title: ['Lange rode draadjes van het werkgetal naar pootje 7 tot en met 14 van het scherm. Tap het af bij pootje 3 tot en met 6 van de twee uitgangsvakjes op bord 4.', 'Long red leads from the working number to pins 7 to 14 of the screen. Tap it off at pins 3 to 6 of the two output boxes on board 4.'], add: aOut.map((q, i) => name(k.wire(q, LCD_ID + '.' + (7 + i), 'red'), ['Werkgetal ' + (1 << i), 'Working number ' + (1 << i)])),
+      why: ['Het scherm krijgt het werkgetal. Elke letter heeft een eigen nummer: A is 65, B is 66, en zo verder (ASCII).', 'The screen gets the working number. Every letter has its own number: A is 65, B is 66, and so on (ASCII).'],
+      without: ['Mist er één, dan krijg je een andere letter.', 'If one is missing, you get a different letter.'] });
+    specs.push({ title: ['Sluit de voeding aan. Typ het programma voor HOI in en laat het lopen.', 'Connect the power. Type in the program for HOI and let it run.'], add: [PWR('L')],
+      why: ['Eerst zet een commando het scherm aan, daarna schrijft Toon drie letters.', 'First a command switches the screen on, then Show writes three letters.'],
+      without: ['Zonder voeding gebeurt er niets.', 'Without power nothing happens.'] });
+    finish(hetLettervenster(), specs, 7, screenLogic());
   }
 
   const nl = lessons.map((l) => lessonOf(l.meta, l.specs, l.boards, 0, names, { chapter: COMPUTER_CHAPTER, logic: l.logic }));
@@ -1088,5 +1144,55 @@ function hetToetsenbord(): Meta {
       ...press({ H: true }, 'K2'), { H: true, K2: true, K10: true }, { H: true }, ...press({ H: true }, 'K10'), { H: true, OFF: true }, { H: true },
     ],
     numbers: { ...base.numbers, G: ['Getypt', 'Typed'] },
+  };
+}
+
+/** HOI: zet het scherm aan (12) en schrijf H (72), O (79) en I (73). */
+const HOI: [number, number][] = [[0, 28], [1, 208], [2, 29], [3, 80], [4, 30], [5, 80], [6, 31], [7, 80], [8, 0], [12, 12], [13, 72], [14, 79], [15, 73]];
+
+function hetLettervenster(): Meta {
+  const base = hetToetsenbord();
+  const place = (p: number, extra: State = {}): State => ({ ...numState('P', p, 4), ...extra });
+  const type = (p: number, v: number): State[] => [...press(place(p), 'K' + (v >> 4)), ...press(place(p), 'K' + (v & 15)), ...press(place(p), 'S')];
+  const program = (list: [number, number][]): State[] => list.flatMap(([p, v]) => type(p, v));
+  const step = (n: number): State[] => Array.from({ length: n }, () => press({ H: true }, 'T')).flat();
+  return {
+    ...base,
+    slug: 'het-lettervenster', id: 43, level: 10,
+    title: ['Het lettervenster', 'The letter window'], tech: ['Een LCD met letters en commando’s', 'An LCD with letters and commands'],
+    goal: ['Geef je computer een scherm met letters: laat hem HOI schrijven.', 'Give your computer a screen with letters: make it write HOI.'],
+    intro: {
+      what: ['Een lettervenster van 16 × 2 (LCD) op bord 6, een 74HC00 en tien draadjes. Verder blijft je computer zoals hij was.', 'A 16 × 2 letter window (LCD) on board 6, a 74HC00 and ten leads. Apart from that your computer stays as it was.'],
+      happens: ['Toon zet het werkgetal voortaan ook op het scherm, als letter. Een nieuwe opdracht, Commando (13, dus 208), stuurt het scherm aan: 12 zet het aan, 1 maakt het leeg. Met acht opdrachten schrijft je computer HOI.', 'From now on Show also puts the working number on the screen, as a letter. A new instruction, Command (13, so 208), controls the screen: 12 switches it on, 1 clears it. With eight instructions your computer writes HOI.'],
+      plan: [['Geef bit 7 een nieuwe taak.', 'Give bit 7 a new job.'], ['Maak met een 74HC00 de seintjes E en RS.', 'Make the signals E and RS with a 74HC00.'], ['Steek het scherm in en sluit het werkgetal aan.', 'Put in the screen and connect the working number.'], ['Typ het programma voor HOI in.', 'Type in the program for HOI.']],
+      learn: ['Je ziet dat letters voor een computer ook gewoon getallen zijn: H is 72. Een scherm is een apparaat met een eigen chipje, dat je met getallen en commando’s aanstuurt. Zo praat ook je laptop met zijn scherm.', 'You see that letters are just numbers to a computer too: H is 72. A screen is a device with a chip of its own, which you control with numbers and commands. That is how your laptop talks to its screen too.'],
+    },
+    tryText: ['Typ het programma in: plek 0: 1 en 12, plek 1: 13 en 0, plek 2: 1 en 13, plek 3: 5 en 0, plek 4: 1 en 14, plek 5: 5 en 0, plek 6: 1 en 15, plek 7: 5 en 0, plek 8: 0 en 0. Daarna plek 12: 0 en 12, plek 13: 4 en 8, plek 14: 4 en 15, plek 15: 4 en 9. Zet Teller op 1, druk op Terug en tik.', 'Type in the program: place 0: 1 and 12, place 1: 13 and 0, place 2: 1 and 13, place 3: 5 and 0, place 4: 1 and 14, place 5: 5 and 0, place 6: 1 and 15, place 7: 5 and 0, place 8: 0 and 0. Then place 12: 0 and 12, place 13: 4 and 8, place 14: 4 and 15, place 15: 4 and 9. Set Counter to 1, press Back and tick.'],
+    predict: {
+      q: ['Op plek 13 zet je 65 in plaats van 72. Wat staat er op het scherm?', 'At place 13 you put 65 instead of 72. What is on the screen?'],
+      opts: [['AOI', 'AOI'], ['HOI', 'HOI'], ['65OI', '65OI']], a: 0,
+      why: ['65 is de letter A. Het scherm tekent bij elk getal de letter met dat nummer.', '65 is the letter A. The screen draws the letter with that number for every number.'],
+      set: [{ W: true }, {}, ...program(HOI.map(([p, v]): [number, number] => [p, p === 13 ? 65 : v])), { H: true, W: true }, { H: true }, ...step(18)],
+    },
+    help: [
+      [['Zie je alleen blokjes op de bovenste regel?', 'Do you only see blocks on the top line?'], ['Het scherm heeft stroom, maar krijgt geen commando’s. Kijk naar E (pootje 6) en RS (pootje 4), en of plek 12 echt 12 is.', 'The screen has power, but gets no commands. Check E (pin 6) and RS (pin 4), and whether place 12 really is 12.']],
+      [['Zie je helemaal niets?', 'Do you see nothing at all?'], ['Kijk naar de stroomrem van 1k op pootje 3. Met een iets grotere of kleinere stroomrem worden de letters donkerder of lichter.', 'Check the 1k brake on pin 3. With a slightly larger or smaller brake the letters get darker or lighter.']],
+      [['Komen er verkeerde letters?', 'Do wrong letters appear?'], ['Volg de rode draadjes van het werkgetal naar pootje 7 tot en met 14. Een omgewisseld draadje geeft een letter verderop in het alfabet.', 'Follow the red leads from the working number to pins 7 to 14. A swapped lead gives a letter further on in the alphabet.']],
+      base.help[3],
+    ],
+    snap: ['Voor de computer is een letter een getal: H is 72, O is 79, I is 73. Het scherm heeft een eigen chipje dat bij elk getal de letter tekent. Toon stuurt het werkgetal als letter. Commando stuurt het als opdracht voor het scherm: aan, leeg, of naar de tweede regel. Zo werkt elk scherm: getallen en commando’s.', 'To the computer a letter is a number: H is 72, O is 79, I is 73. The screen has its own little chip that draws the letter for each number. Show sends the working number as a letter. Command sends it as an instruction for the screen: on, clear, or to the second line. That is how every screen works: numbers and commands.'],
+    names: ['register', 'bit', 'programma'],
+    deeper: [
+      { level: 1, h: ['Letters zijn getallen', 'Letters are numbers'], p: ['De lijst met lettercodes heet ASCII. A is 65, a is 97, 0 is 48, een spatie is 32. Je laptop gebruikt een grotere lijst (Unicode), met ook é, emoji en Chinese tekens. Maar het idee is hetzelfde.', 'The list of letter codes is called ASCII. A is 65, a is 97, 0 is 48, a space is 32. Your laptop uses a bigger list (Unicode), with é, emoji and Chinese characters too. But the idea is the same.'] },
+      { level: 1, h: ['Commando’s voor het scherm', 'Commands for the screen'], p: ['1 maakt het scherm leeg. 12 zet het aan zonder streepje, 15 met een knipperend blokje. 128 springt naar het begin van de eerste regel, 192 naar de tweede regel.', '1 clears the screen. 12 switches it on without a cursor, 15 with a blinking block. 128 jumps to the start of the first line, 192 to the second line.'] },
+      { level: 2, h: ['De HD44780', 'The HD44780'], p: ['Het chipje op het scherm onthoudt 80 letters en tekent ze uit een eigen lettertype van 5 × 8 puntjes. Het leest op de dalende flank van E. Bij 5 volt is het snel genoeg voor elke tik van jouw computer, behalve wissen: dat duurt 1,5 ms.', 'The chip on the screen remembers 80 letters and draws them from its own font of 5 × 8 dots. It reads on the falling edge of E. At 5 volts it is fast enough for every tick of your computer, except clearing: that takes 1.5 ms.'] },
+      { level: 2, h: ['Memory-mapped I/O', 'Memory-mapped I/O'], p: ['Jouw computer praat met het scherm via een eigen opdracht. Grotere computers geven een scherm vaak een plek in het geheugen: schrijven naar die plek is schrijven naar het scherm.', 'Your computer talks to the screen through an instruction of its own. Bigger computers often give a screen a place in the memory: writing to that place is writing to the screen.'] },
+    ],
+    challenge: ['Laat je computer je naam schrijven. Past hij in 16 plekken? Tip: zet je letters achteraan en gebruik een lus met Spring, of schrijf eerst een korte naam.', 'Make your computer write your name. Does it fit in 16 places? Tip: put your letters at the end and use a loop with Jump, or write a short name first.'],
+    coach: ['Vraag welk getal bij de letter A hoort, en laat het opzoeken in de lijst bij Verder. Laat daarna één letter in het programma veranderen en vooraf zeggen wat er op het scherm komt.', 'Ask which number belongs to the letter A, and have it looked up in the list under Next. Then have one letter in the program changed and ask beforehand what will appear on the screen.'],
+    sequence: [
+      { W: true }, {}, ...program(HOI), { H: true, W: true }, { H: true }, ...step(18), { H: true, OFF: true }, { H: true },
+    ],
+    numbers: base.numbers,
   };
 }

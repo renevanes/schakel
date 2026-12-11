@@ -8,7 +8,7 @@
  */
 
 export type Side = 'L' | 'R';
-export type ChipType = '74HC00' | '74HC08' | '74HC32' | '74HC86' | '74HC283' | '74HC74' | '74HC161' | '74HC192' | '74HC193' | '74HC4511' | 'NE555' | '74HC14' | '74HC4017' | '74HC157' | '74HC138' | '74HC245' | 'AS6C1008' | 'AT28C256' | '74HC148';
+export type ChipType = '74HC00' | '74HC08' | '74HC32' | '74HC86' | '74HC283' | '74HC74' | '74HC161' | '74HC192' | '74HC193' | '74HC4511' | 'NE555' | '74HC14' | '74HC4017' | '74HC157' | '74HC138' | '74HC245' | 'AS6C1008' | 'AT28C256' | '74HC148' | 'LCD1602';
 export type LedColor = 'red' | 'green' | 'yellow';
 
 /**
@@ -41,7 +41,9 @@ export type State = Record<string, boolean>;
  * zoals het getal in een geheugen. De controles slaan die over.
  */
 export type Leds = Record<string, number>;
-export const hidden = (key: string): boolean => key.startsWith('_');
+export const hidden = (key: string): boolean => key.startsWith('_') || key.startsWith('~');
+/** Wat een scherm laat zien, als getal per vakje: '~U33.0' is de letter linksboven. Geen lampje, wel nagerekend. */
+export const isScreenKey = (key: string): boolean => key.startsWith('~');
 /** Wat de schakeling onthoudt tussen twee standen: uitgangen van poorten en flip-flops. */
 export type Mem = Record<string, number>;
 
@@ -117,7 +119,12 @@ interface SramDef { pins: 28 | 32; vcc: number; gnd: number; wide: true; sram: {
  * van een tweede chip maak je er zestien toetsen van. ei hoog zet de chip uit: dan zijn alle uitgangen hoog.
  */
 interface EncDef { pins: 16; vcc: 16; gnd: 8; enc: { i: number[]; ei: number; a: number[]; gs: number; eo: number } }
-type ChipDef = EncDef | QuadDef | AdderDef | FlopDef | TimerDef | BinCounterDef | UpDownDef | DecoderDef | CounterDef | MuxDef | Dec3Def | BusDef | SramDef;
+/**
+ * Lettervenster 16×2 (LCD1602 met een HD44780). Zestien pootjes op één rij, in kolom a. rs hoog is een letter,
+ * rs laag een commando. Bij de daling van e leest het scherm d (8 bits). Pootje 5 (lezen of schrijven) hoort op min.
+ */
+interface LcdDef { pins: 16; vcc: 2; gnd: 1; sip: true; lcd: { rs: number; e: number; d: number[] } }
+type ChipDef = LcdDef | EncDef | QuadDef | AdderDef | FlopDef | TimerDef | BinCounterDef | UpDownDef | DecoderDef | CounterDef | MuxDef | Dec3Def | BusDef | SramDef;
 
 /** Welke segmenten branden per cijfer. De 74HC4511 laat 6 en 9 zonder staartje zien, en 10 tot en met 15 als leeg. */
 export const DIGITS: Record<number, string> = { 0: 'abcdef', 1: 'bc', 2: 'abdeg', 3: 'abcdg', 4: 'bcfg', 5: 'acdfg', 6: 'cdefg', 7: 'abc', 8: 'abcdefg', 9: 'abcfg' };
@@ -147,6 +154,7 @@ export const CHIPS: Record<ChipType, ChipDef> = {
   '74HC245': { pins: 20, vcc: 20, gnd: 10, bus: { dir: 1, oe: 19, a: [2, 3, 4, 5, 6, 7, 8, 9], b: [18, 17, 16, 15, 14, 13, 12, 11] } },
   AS6C1008: { pins: 32, vcc: 32, gnd: 16, wide: true, sram: { a: [12, 11, 10, 9, 8, 7, 6, 5, 27, 26, 23, 25, 4, 28, 3, 31, 2], io: [13, 14, 15, 17, 18, 19, 20, 21], ce: 22, ce2: 30, oe: 24, we: 29 } },
   '74HC148': { pins: 16, vcc: 16, gnd: 8, enc: { i: [10, 11, 12, 13, 1, 2, 3, 4], ei: 5, a: [9, 7, 6], gs: 14, eo: 15 } },
+  LCD1602: { pins: 16, vcc: 2, gnd: 1, sip: true, lcd: { rs: 4, e: 6, d: [7, 8, 9, 10, 11, 12, 13, 14] } },
   AT28C256: { pins: 28, vcc: 28, gnd: 14, wide: true, sram: { a: [10, 9, 8, 7, 6, 5, 4, 3, 25, 24, 21, 23, 2, 26, 1], io: [11, 12, 13, 15, 16, 17, 18, 19], ce: 20, oe: 22, we: 27, keeps: true } },
 };
 
@@ -154,6 +162,38 @@ export const CHIPS: Record<ChipType, ChipDef> = {
 export const POWER_OFF = 'OFF';
 /** Kiest de chip mee? ce laag, en ce2 hoog als de chip dat pootje heeft. */
 const selected = (pinOf: (p: number) => number, m: SramDef['sram']): boolean => !pinOf(m.ce) && (m.ce2 === undefined || !!pinOf(m.ce2));
+
+/** Een onderdeel met al zijn pootjes op één rij (zoals het lettervenster) staat in kolom a. */
+export const isSip = (type: ChipType): boolean => 'sip' in CHIPS[type];
+/** Hoeveel rijen een blokje inneemt. */
+export const chipRows = (type: ChipType): number => (isSip(type) ? CHIPS[type].pins : CHIPS[type].pins / 2);
+
+/* ---------- Het lettervenster: wat het onthoudt en hoe een letter of commando het verandert ---------- */
+/** 32 vakjes (twee regels van 16) met lettercodes, de plek van de cursor (adres zoals de HD44780) en of het scherm aan staat. */
+export interface LcdState { chars: number[]; cur: number; on: number }
+export const LCD_START = (): LcdState => ({ chars: Array(32).fill(32), cur: 0, on: 0 });
+const lcdIndex = (addr: number): number => (addr < 16 ? addr : addr >= 0x40 && addr < 0x50 ? addr - 0x40 + 16 : -1);
+/** Wat het scherm doet met één letter (rs 1) of commando (rs 0). Alleen de commando's die Schakel gebruikt. */
+export function lcdApply(st: LcdState, rs: number, d: number): LcdState {
+  const next = { chars: [...st.chars], cur: st.cur, on: st.on };
+  if (rs) {
+    const i = lcdIndex(next.cur);
+    if (i >= 0) next.chars[i] = d;
+    next.cur = next.cur + 1 === 0x28 ? 0x40 : next.cur + 1 === 0x68 ? 0 : next.cur + 1;
+  } else if (d >= 0x80) next.cur = d & 0x7f;
+  else if (d >= 0x08 && d < 0x10) next.on = (d >> 2) & 1;
+  else if (d === 0x01) { next.chars.fill(32); next.cur = 0; }
+  else if (d === 0x02 || d === 0x03) next.cur = 0;
+  return next;
+}
+const lcdRead = (val: Mem, id: string): LcdState => ({ chars: Array.from({ length: 32 }, (_, i) => val[id + '.l' + i] ?? 32), cur: val[id + '.cur'] ?? 0, on: val[id + '.on'] ?? 0 });
+const lcdStore = (id: string, st: LcdState): [string, number][] => [...st.chars.map((c, i): [string, number] => [id + '.l' + i, c]), [id + '.cur', st.cur], [id + '.on', st.on]];
+/** Het scherm als uitkomst: per vakje een lettercode, en of het aan staat. */
+export function lcdLeds(id: string, st: LcdState): Leds {
+  const out: Leds = { ['~' + id + '.on']: st.on };
+  st.chars.forEach((c, i) => { out['~' + id + '.' + i] = c; });
+  return out;
+}
 
 /** Een brede chip (600 mil) staat met zijn pootjes in kolom c en g in plaats van e en f. */
 export const isWide = (type: ChipType): boolean => 'wide' in CHIPS[type];
@@ -178,6 +218,7 @@ export function outPins(type: ChipType): number[] {
   if ('mux' in def) return def.mux.y;
   if ('dec3' in def) return def.dec3.y;
   if ('enc' in def) return [...def.enc.a, def.enc.gs, def.enc.eo];
+  if ('lcd' in def) return [];
   if ('bus' in def || 'sram' in def) return busPins(type);
   return [def.timer.out];
 }
@@ -225,6 +266,7 @@ export function parseHole(h: string, partnerRow?: number): Hole {
 export function pinHole(chip: Chip, n: number): string {
   const N = CHIPS[chip.type].pins, half = N / 2;
   if (n < 1 || n > N) throw new Error('Pin bestaat niet: ' + n);
+  if (isSip(chip.type)) return onBoard(chip.board, 'a' + (chip.row + n - 1));
   const [l, r] = isWide(chip.type) ? ['c', 'g'] : ['e', 'f'];
   return onBoard(chip.board, n <= half ? l + (chip.row + n - 1) : r + (chip.row + (N - n)));
 }
@@ -310,6 +352,7 @@ export function settle(c: Circuit, state: State = {}, mem: Mem = {}): Settled {
     const keep = new Set(parts.filter((p): p is Chip => p.t === 'chip' && 'sram' in CHIPS[p.type] && !!(CHIPS[p.type] as SramDef).sram.keeps).map((p) => p.id + '.m'));
     const leds: Leds = {};
     for (const l of lamps(parts)) leds[l.id] = 0;
+    for (const p of parts) if (p.t === 'chip' && 'lcd' in CHIPS[p.type]) Object.assign(leds, lcdLeds(p.id, LCD_START()));
     return { leds, mem: Object.fromEntries(Object.entries(mem).filter(([k]) => [...keep].some((x) => k.startsWith(x)))) };
   }
   const hiNet = N.net(supply.side + '+'), loNet = N.net(supply.side + '-');
@@ -423,6 +466,7 @@ export function settle(c: Circuit, state: State = {}, mem: Mem = {}): Settled {
     if ('enc' in def) return [...def.enc.i, def.enc.ei];
     if ('bus' in def) { const b = def.bus, i = b.b.indexOf(d.pin); return [b.dir, b.oe, i >= 0 ? b.a[i] : b.b[b.a.indexOf(d.pin)]]; }
     if ('sram' in def) { const m = def.sram; return [...m.a, m.ce, ...(m.ce2 === undefined ? [] : [m.ce2]), m.oe, m.we]; }
+    if ('lcd' in def) return [];
     return [def.timer.reset];
   };
   /* Alleen de uitgangen die een lampje beïnvloeden doen mee. Ongebruikte poorten mogen zweven. */
@@ -438,6 +482,9 @@ export function settle(c: Circuit, state: State = {}, mem: Mem = {}): Settled {
   for (const l of lit) for (const t of [l.a, l.k]) need(N.find(t.net));
   /* Ook wat een transistor aanstuurt kan van een chip komen. */
   for (const [, b] of transistors) need(b);
+  /* Een lettervenster heeft geen uitgangen, maar luistert wel: wat op zijn pootjes staat moet uitgerekend worden. */
+  const lcds = Object.values(N.chips).filter((c) => 'lcd' in CHIPS[c.type]);
+  for (const c of lcds) { const m = (CHIPS[c.type] as LcdDef).lcd; for (const p of [m.rs, m.e, ...m.d]) need(netOf(c, p)); }
 
   const bits = (ps: number[], get: (p: number) => number) => ps.reduce((sum, p, b) => sum + (get(p) << b), 0);
   /** De stand van een op-en-af-teller. Wissen en laden werken meteen, zonder tik. */
@@ -484,6 +531,7 @@ export function settle(c: Circuit, state: State = {}, mem: Mem = {}): Settled {
       const n = dc.in.reduce((sum, p, i) => sum + (pin(d.chip, p) << i), 0);
       return (DIGITS[n] ?? '').includes(seg) ? 1 : 0;
     }
+    if ('lcd' in def) return 0;
     const f = def.flops.find((x) => x.q === d.pin || x.nq === d.pin)!;
     return val[key(d)] ?? (d.pin === f.q ? 0 : 1);
   };
@@ -572,6 +620,15 @@ export function settle(c: Circuit, state: State = {}, mem: Mem = {}): Settled {
       });
     }
   }
+  /* Het lettervenster leest bij de daling van e: een letter (rs hoog) of een commando (rs laag). */
+  for (const c of lcds) {
+    const m = (CHIPS[c.type] as LcdDef).lcd;
+    looks.push(() => {
+      const e = pin(c, m.e), before = val[c.id + '.e'] ?? e, ups: Update[] = [[c.id + '.e', e]];
+      if (before && !e) ups.push(...lcdStore(c.id, lcdApply(lcdRead(val, c.id), pin(c, m.rs), bits(m.d, (p) => pin(c, p)))));
+      return ups;
+    });
+  }
   for (let round = 0; ; round++) {
     relax();
     if (!looks.length) break;
@@ -594,6 +651,7 @@ export function settle(c: Circuit, state: State = {}, mem: Mem = {}): Settled {
   }
   const out: Leds = {};
   for (const l of lit) out[l.id] = value(N.find(l.a.net)) === 1 && value(N.find(l.k.net)) === 0 ? 1 : 0;
+  for (const c of lcds) Object.assign(out, lcdLeds(c.id, lcdRead(val, c.id)));
   return { leds: out, mem: val };
 }
 export const simulate = (c: Circuit, state: State = {}, mem: Mem = {}): Leds => settle(c, state, mem).leds;
@@ -682,12 +740,13 @@ export function checkCircuit(c: Circuit): string[] {
     if (N.net('L+') === N.net('R-') || N.net('R+') === N.net('L-')) errors.push('Kortsluiting tussen links en rechts bij ' + label);
     if (boards > 1) { const minus = new Set(railNets(N, '-')); if (railNets(N, '+').some((n) => minus.has(n))) errors.push('Kortsluiting tussen plus en min bij ' + label); }
     const want = c.sequence ? c.logic(st, prev, was) : c.logic(st);
-    const shown = Object.keys(want).filter((k) => !hidden(k));
+    const shown = Object.keys(want).filter((k) => !hidden(k)), screen = Object.keys(want).filter(isScreenKey);
     if (c.simulate) {
       try {
         const r = settle(c, st, c.sequence ? mem : {});
         mem = r.mem;
         for (const k of shown) if ((want[k] ? 1 : 0) !== r.leds[k]) errors.push('LED ' + k + ' wijkt af bij ' + label);
+        for (const k of screen) if (want[k] !== (r.leds[k] ?? 0)) errors.push('Scherm ' + k + ' wijkt af bij ' + label);
       } catch (e) { errors.push((e as Error).message + ' bij ' + label); }
     }
     const paths = flowPaths(c, st, want);

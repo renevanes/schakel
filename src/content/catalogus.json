@@ -632,6 +632,19 @@
         }
       ]
     },
+    "lcd": {
+      "naam": "Lettervenster 16×2 (LCD)",
+      "merk": "Adafruit",
+      "typenummer": "ADA-1447",
+      "aanbod": [
+        {
+          "winkel": "Kiwi Electronics",
+          "url": "https://www.kiwi-electronics.com/nl/elektronica-componenten-onderdelen-113/lcd-led-en-oled-displays-129/gesoldeerde-standaard-lcd-16x2-plus-extras-wit-op-blauw-10879",
+          "prijs": 12.09,
+          "nagekeken": "2026-12-11"
+        }
+      ]
+    },
     "eeprom": {
       "naam": "Geheugen dat blijft AT28C256",
       "merk": "Microchip",

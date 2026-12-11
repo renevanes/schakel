@@ -155,6 +155,10 @@ export const niveausEn: LevelTexts = {
     bouwer: { learn: 'Sixteen keys become a number of four bits. Two keys together fill a memory place.', snap: 'Two 74HC148 turn the keys into a number, a NAND says there is a key. Then two 74HC161 shift the typed number up four bits and put the new key at the bottom. A brake and a disc in front of the 74HC14 stop the bouncing.' },
     maker: { learn: 'A 16-key hex keypad with two cascaded 74HC148 priority encoders and an 8-bit nibble shift register made from two 74HC161.', snap: 'Outputs active low: bit = NAND(A_hi, A_lo), bit 3 = NOT GS_hi, strobe = NAND(GS_hi, GS_lo). EO_hi → EI_lo gives priority to 8-15. Strobe through RC 100k/100 nF (10 ms) and two Schmitt inverters to CLK of both 161s in parallel load, so Q_lo → D_hi gives a nibble shift.' },
   },
+  'het-lettervenster': {
+    bouwer: { learn: 'Letters are numbers. A screen with its own little chip draws a letter for every number.', snap: 'Show puts the working number on the screen as a letter. Command (208) is Show with bit 7: then the screen reads the working number as an instruction, like 12 for on and 1 for clear. A 74HC00 makes E from output 5 of the translator and RS from bit 7.' },
+    maker: { learn: 'An HD44780 LCD in 8-bit mode on the accumulator, with E from the decoder and RS from IR7.', snap: 'E = NOT /Y5, so E is high during execute of opcode 5/13 and falls on the clock that ends execute; data (A) and RS (NOT IR7) are stable then. IR7 no longer goes to /E1 of the 138, so opcodes 8-15 alias 0-7. After power-on the display is off (0x0C needed); 1-line mode is enough for 16 characters.' },
+  },
 
 
 

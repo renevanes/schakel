@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { allParts, checkCircuit, DIGITS, flowPaths, hidden, numState, SEGMENTS, settle, simulate, type Leds, type Mem, type State } from '../src/core';
+import { allParts, checkCircuit, DIGITS, flowPaths, hidden, isScreenKey, numState, SEGMENTS, settle, simulate, type Leds, type Mem, type State } from '../src/core';
 import { nl } from '../src/content/nl';
 
 const les = (title: string) => nl.lessons.find((l) => l.title === title)!;
@@ -97,7 +97,7 @@ describe('geheugen', () => {
       let prev: Leds = {}, was: State = {}, mem: Mem = {};
       for (const st of lesson.sequence!) {
         const want = lesson.logic(st, prev, was), got = settle(lesson, st, mem);
-        expect(got.leds, lesson.title + ' ' + JSON.stringify(st)).toEqual(Object.fromEntries(Object.entries(want).filter(([k]) => !hidden(k))));
+        expect(got.leds, lesson.title + ' ' + JSON.stringify(st)).toEqual(Object.fromEntries(Object.entries(want).filter(([k]) => !hidden(k) || isScreenKey(k))));
         prev = want; was = st; mem = got.mem;
       }
     }
