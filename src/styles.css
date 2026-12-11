@@ -1154,9 +1154,10 @@ main.les .les-body > #stage:not([hidden]) + #card { margin-top: 10px; }
 @media (min-width: 1100px) { main.les .les-body > #stage:not([hidden]) + #card { margin-top: 0; } }
 /* Een uitlegkaart met een tekening: op een breed scherm de tekening rechts naast de tekst. */
 @media (min-width: 760px) {
-  main.les #card :is(section.card, .tcard):has(> .lesson-drawing) { display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: 24px; align-items: start; }
-  main.les #card :is(section.card, .tcard):has(> .lesson-drawing) > * { grid-column: 1; }
-  main.les #card :is(section.card, .tcard):has(> .lesson-drawing) > .lesson-drawing { grid-column: 2; grid-row: 1 / span 4; max-width: 340px; margin: 0; }
+  main.les #card :is(section.card, .tcard):has(> :is(.lesson-drawing, .term-art)) { display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: 24px; align-items: start; }
+  main.les #card :is(section.card, .tcard):has(> :is(.lesson-drawing, .term-art)) > * { grid-column: 1; }
+  main.les #card :is(section.card, .tcard):has(> :is(.lesson-drawing, .term-art)) > :is(.lesson-drawing, .term-art) { grid-column: 2; grid-row: 1 / span 4; max-width: 340px; margin: 0; }
+  main.les #card :is(section.card, .tcard) > .term-art { width: 300px; }
 }
 
 /* ---------- Een pad: verder gaan en de hoofdstukken als tabbladen ---------- */
