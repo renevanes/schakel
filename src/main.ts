@@ -37,6 +37,7 @@ import { lessonScene, samStairAction, sceneKind } from './lesson-scenes';
 import { highlightMotion, motionSnapshot } from './learning-motion';
 import { sceneExamples } from './scene-examples';
 import { videos } from './content/videos';
+import { SELF_BUILD } from './content/zelf-bouwen';
 import { lessonModules, renderModule } from './theory';
 import { GAMES, gameIcon } from './games';
 import { renderGame } from './games';
@@ -298,7 +299,7 @@ function renderLesson(id: number, work?: 'real' | 'digital'): void {
         const chapter = C.chapters.find((c) => c.id === L.chapter)!, inChapter = C.lessons.filter((l) => l.chapter === L.chapter);
         return lessonReward + '<h2>' + t('Verder, als je wilt') + '</h2><p class="note">' + t('Je bent klaar met deze les. Alles hieronder is extra.') + '</p>' +
           (inChapter.every((l) => store.done[l.slug]) ? '<div class="card stack safe"><h3>' + t('Hoofdstuk ') + chapter.title + t(' is klaar') + '</h3><p>' + t('Je hebt alle ') + inChapter.length + t(' lessen van dit hoofdstuk gedaan. Bij ') + '<a href="#voortgang">' + t('Mijn voortgang') + '</a>' + t(' zie je wat je al kunt.') + '</p></div>' : '') +
-          '<a class="btn" href="#oefenen-' + L.id + '">' + icon('chat') + t('Oefen deze les in drie vragen') + '</a>' + practiceCard(L) +
+          '<a class="btn" href="#oefenen-' + L.id + '">' + icon('chat') + t('Oefen deze les in drie vragen') + '</a>' + practiceCard(L) + selfBuildCard(L) +
           (onProefbord(L) ? '<div class="card stack"><h3>' + t('Wat als je iets verandert?') + '</h3><p class="note">' + t('Open deze schakeling op het proefbord. Verschuif een draadje, draai een lampje om of haal een stroomrem weg. Schakel laat zien wat er dan gebeurt en waarom.') + '</p>' +
             (editExtra ? '<div id="pb-slot"></div><div class="row"><button class="btn" type="button" data-screen="">' + icon('x') + t('Sluit het proefbord') + '</button></div>' : '<div class="row"><button class="btn primary" type="button" data-screen="bewerk">' + icon('pencil') + t('Probeer het hier') + '</button></div>') + '</div>' : '') +
           (VARIANTS[L.slug] ? '<div class="card stack"><h3>' + t('Nog een keer, maar anders') + '</h3><p class="note">' + t('Bouw een variant op het proefbord. Schakel kijkt na of hij werkt.') + '</p><div class="row">' + VARIANTS[L.slug].map((n) => '<a class="btn" href="#proefbord-' + n + '">' + PROEF_TITLES()[n] + '</a>').join('') + '</div></div>' : '') +
@@ -621,3 +622,10 @@ mountBuddy();
 /* Knoppen krijgen waar het kan een icoon, ook knoppen die later op de pagina komen. */
 watchIcons(document.body);
 
+/** Verwijzing naar de lessen in Eigen chips waarin je de poorten uit dit blokje zelf bouwt. */
+function selfBuildCard(L: Lesson): string {
+  const own = (SELF_BUILD[L.slug] ?? []).map((slug) => C.lessons.find((l) => l.slug === slug)).filter((l): l is Lesson => !!l);
+  if (!own.length) return '';
+  return '<div class="card stack"><h3>' + t('Zelf bouwen, zonder blokje') + '</h3><p class="note">' + t('In de route Eigen chips bouw je de poorten uit dit blokje zelf, uit stroomdeurtjes of uit andere poorten.') + '</p><div class="row">' +
+    own.map((l) => '<a class="btn" href="#les-' + l.id + '">' + l.title + '</a>').join('') + '</div></div>';
+}

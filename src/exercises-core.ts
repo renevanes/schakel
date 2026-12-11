@@ -164,6 +164,13 @@ const neuronGen: Gen = (level, r) => {
   return mc(r, f(t('Ingangen {x}, gewichten {w}, drempel {d}. Zegt het neuron ja?'), { x: x.join(', '), w: wt.join(', '), d: th }), yes ? t('Ja') : t('Nee'), [yes ? t('Nee') : t('Ja')],
     f(t('De som is {s}. Ja als de som minstens {d} is.'), { s: sum, d: th }));
 };
+/** ANDERS (XOR) uit vier NEN-poorten (NAND): wat zegt poort k bij A en B? */
+const nandXor: Gen = (level, r) => {
+  const a = r() < 0.5, b = r() < 0.5, n1 = !(a && b), n2 = !(a && n1), n3 = !(b && n1), y = !(n2 && n3);
+  const k = level >= 3 ? 1 + Math.floor(r() * 4) : level === 2 ? 1 + Math.floor(r() * 2) : 4, out = [n1, n2, n3, y][k - 1];
+  return mc(r, f(t('ANDERS (XOR) uit vier NEN-poorten (NAND). A = {a} en B = {b}. Wat zegt poort {k}?'), { a: +a, b: +b, k }), String(+out), [String(+!out)],
+    f(t('Poort 1 zegt {p1}, poort 2 zegt {p2}, poort 3 zegt {p3} en poort 4 zegt {p4}.'), { p1: +n1, p2: +n2, p3: +n3, p4: +y }));
+};
 const counterAfter: Gen = (level, r) => {
   const start = Math.floor(r() * 16), ticks = 1 + Math.floor(r() * (level * 3)), end = (start + ticks) % 16;
   return mc(r, f(t('Een teller met 4 lampjes staat op {s}. Wat staat er na {n} tikken?'), { s: b2(toBits(start, 4)), n: ticks }), b2(toBits(end, 4)), near(r, end, 15).map((x) => b2(toBits(x, 4))),
@@ -291,6 +298,7 @@ export const GENERATORS: Record<string, Gen[]> = {
   aftrekken: [flipB],
   flipflop: [latchSeq],
   'lekkend-geheugen': [leakGen],
+  'poorten-uit-poorten': [nandXor, gateOut(['NAND', 'NOR', 'AND', 'OR'])],
   'een-neuron': [neuronGen],
   'register-en-teller': [counterAfter, dSeq],
   rekenblok: [aluMc],

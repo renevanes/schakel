@@ -177,5 +177,17 @@ export const niveausEn: LevelTexts = {
   'het-slot-zonder-chip': {
     bouwer: { learn: 'An AND gate is a NAND gate followed by a NOT gate, and here you build it yourself from transistors.', snap: 'On the right, two transistors in series make a NAND. On the left, one transistor inverts it. Together that gives AND, exactly what is inside the 74HC08, but from separate parts.' },
     maker: { learn: 'An AND gate from discrete transistors: NAND followed by an inverter.', snap: 'In CMOS, AND is always NAND plus inverter too, because a single CMOS stage inverts by nature. That is why NAND and NOR are the cheapest gates on a chip.' },
+  },  'de-bel-voor-en-achter': {
+    bouwer: { learn: 'An OR gate is a NOR gate followed by a NOT gate, and here you build it yourself from transistors.', snap: 'On the right, two transistors in parallel make a NOR. On the left, one transistor inverts it. Together that gives OR, exactly what is inside the 74HC32, but from separate parts.' },
+    maker: { learn: 'An OR gate from discrete transistors: NOR followed by an inverter.', snap: 'Parallel pull-down paths give NOR; the inverter turns it into OR. You must not tie two gate outputs together directly (wired-OR), which is why the transistors keep the inputs separate here.' },
   },
+  'de-traplamp-zonder-chip': {
+    bouwer: { learn: 'An XOR gate from five transistors: two paths around the light, one for both off and one for both on.', snap: 'Two parallel transistors make NOR(A, B). That drives a third transistor that bypasses the light. Two transistors in series bypass the light when A and B are both 1. Only when A and B differ does the LED light: XOR.' },
+    maker: { learn: 'An RTL-style XOR with five NPN transistors: Y = NOT(NOR(A, B) + A·B).', snap: 'The output node has two pull-down paths: one transistor driven by NOR(A, B) and a series chain A·B. That is an AOI structure (AND-OR-Invert). In CMOS an XOR usually takes 8 to 12 transistors.' },
+  },
+  'de-traplamp-uit-vier-nen-poorten': {
+    bouwer: { learn: 'With four NAND gates you make an XOR gate. NAND is universal: every gate can be built from it.', snap: 'Gate 1 gives NAND(A, B). Gates 2 and 3 combine that with A and with B. Gate 4 turns their two answers into the result: 1 when A and B differ.' },
+    maker: { learn: 'The classic XOR from four NAND gates and the functional completeness of NAND.', snap: 'With N = NAND(A, B), Y = NAND(NAND(A, N), NAND(B, N)) = A XOR B. Three gate delays deep. Nand2Tetris builds a whole computer from NAND this way.' },
+  },
+
 };

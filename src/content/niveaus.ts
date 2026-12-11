@@ -183,5 +183,17 @@ export const niveausNl: LevelTexts = {
   'het-slot-zonder-chip': {
     bouwer: { learn: 'Een EN-poort (AND) is een NEN-poort (NAND) met een NIET-poort (NOT) erachter, en je bouwt hem hier zelf uit transistors.', snap: 'Rechts maakt een NEN (NAND) van twee transistors in serie. Links keert één transistor dat om. Samen geeft dat EN (AND), precies wat er in de 74HC08 zit, maar dan van losse onderdelen.' },
     maker: { learn: 'Een EN-poort (AND) uit discrete transistors: NEN (NAND) gevolgd door een inverter.', snap: 'In CMOS is EN (AND) ook altijd NEN (NAND) plus inverter, omdat een enkele CMOS-trap van nature inverteert. Daarom zijn NEN en NOF (NOR) de goedkoopste poorten op een chip.' },
+  },  'de-bel-voor-en-achter': {
+    bouwer: { learn: 'Een OF-poort (OR) is een NOF-poort (NOR) met een NIET-poort (NOT) erachter, en je bouwt hem hier zelf uit transistors.', snap: 'Rechts maken twee transistors parallel een NOF (NOR). Links keert één transistor dat om. Samen geeft dat OF (OR), precies wat er in de 74HC32 zit, maar dan van losse onderdelen.' },
+    maker: { learn: 'Een OF-poort (OR) uit discrete transistors: NOF (NOR) gevolgd door een inverter.', snap: 'Parallelle pull-down-paden geven NOR; de inverter maakt er OR van. Twee uitgangen van poorten mag je niet direct verbinden (wired-OR), daarom zijn de ingangen hier gescheiden door de transistors.' },
   },
+  'de-traplamp-zonder-chip': {
+    bouwer: { learn: 'Een ANDERS-poort (XOR) uit vijf transistors: twee wegen langs het lampje, één voor allebei uit en één voor allebei aan.', snap: 'Twee parallelle transistors maken NOF (A, B). Dat stuurt een derde transistor die het lampje overbrugt. Twee transistors in serie overbruggen het lampje als A en B allebei 1 zijn. Alleen als A en B verschillen, brandt de LED: ANDERS (XOR).' },
+    maker: { learn: 'Een RTL-achtige XOR met vijf NPN-transistors: Y = NIET (NOF (A, B) + A·B).', snap: 'De uitgangsknoop heeft twee pull-down-paden: één transistor gestuurd door NOR(A, B) en een serieketen A·B. Dat is een AOI-structuur (AND-OR-Invert). In CMOS kost een XOR doorgaans 8 tot 12 transistors.' },
+  },
+  'de-traplamp-uit-vier-nen-poorten': {
+    bouwer: { learn: 'Met vier NEN-poorten (NAND) maak je een ANDERS-poort (XOR). NEN is universeel: elke poort is ermee te bouwen.', snap: 'Poort 1 geeft NEN (A, B). Poort 2 en 3 combineren dat met A en met B. Poort 4 maakt van hun twee antwoorden de uitkomst: 1 als A en B verschillen.' },
+    maker: { learn: 'De klassieke XOR uit vier NAND-poorten en de functionele volledigheid van NAND.', snap: 'Met N = NAND(A, B) geldt Y = NAND(NAND(A, N), NAND(B, N)) = A XOR B. Drie poortvertragingen diep. Nand2Tetris bouwt op deze manier een hele computer uit NAND.' },
+  },
+
 };

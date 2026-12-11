@@ -210,7 +210,20 @@ export const theory: TheoryPart[] = [
           { q: 'Er gaat 1 in een NIET-poort. Wat komt eruit?', opts: ['0', '1'], a: 0, why: 'NIET keert om: 1 wordt 0.' },
           { q: 'A is 1 en B is 1. Wat geeft NEN (NAND)?', opts: ['0', '1'], a: 0, why: 'EN zou 1 geven. NEN keert dat om: 0.' },
         ],
+      },      {
+        slug: 'poorten-uit-poorten', title: 'Poorten uit poorten', sub: 'Elke poort uit stroomdeurtjes of uit NEN', icon: 'gates', game: 'poortpuzzel', lesson: 'de-traplamp-uit-vier-nen-poorten',
+        cards: [
+          { h: 'Achter elkaar of naast elkaar', p: 'Stroomdeurtjes achter elkaar moeten allebei open zijn: dat geeft NEN (NAND). Naast elkaar is één open deurtje genoeg: dat geeft NOF (NOR).', w: { t: 'series' } },
+          { h: 'Een omkeerder erachter', p: 'Zet je een omkeerder achter NEN, dan krijg je EN (AND). Achter NOF krijg je OF (OR). Zo zitten de blokjes 74HC08 en 74HC32 vanbinnen in elkaar.', w: { t: 'gates' } },
+          { h: 'ANDERS uit vier NEN-poorten', p: 'Poort 1 kijkt of A en B allebei 1 zijn. Poort 2 en 3 vergelijken A en B elk met dat antwoord. Poort 4 voegt ze samen. Uit komt ANDERS (XOR): 1 als A en B verschillen.', w: { t: 'nand' } },
+        ],
+        quiz: [
+          { q: 'Welke poort krijg je met een omkeerder achter een NOF (NOR)?', opts: ['OF (OR)', 'EN (AND)', 'ANDERS (XOR)'], a: 0, why: 'NOF is OF omgekeerd. Nog een keer omkeren geeft weer OF.' },
+          { q: 'Hoeveel NEN-poorten (NAND) heb je nodig voor één ANDERS-poort (XOR)?', opts: ['Vier', 'Twee', 'Eén'], a: 0, why: 'Eén die A en B samen bekijkt, twee die elk een ingang vergelijken, en één die alles samenvoegt.' },
+          { q: 'A is 1 en B is 1. Wat zegt de eerste NEN-poort in de ANDERS van vier NEN-poorten?', opts: ['0', '1'], a: 0, why: 'NEN zegt alleen 0 als beide ingangen 1 zijn. Hier zijn ze allebei 1.' },
+        ],
       },
+
     ],
   },
   {
