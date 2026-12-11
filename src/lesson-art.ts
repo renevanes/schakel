@@ -486,6 +486,14 @@ const AI: Record<string, Art[]> = {
     [['Een tekst stuurt welke kant de ruis op gaat.', 'A text steers which way the noise goes.'],
       bubble(14, 14, 100, 30) + tx(64, 34, L('kat op de maan', 'cat on the moon'), 'mid tiny') + '<circle cx="190" cy="44" r="26" class="paper"/>' + animal(184, 80, 14)],
   ],
+  'ai-eindproject': [
+    [['Drie soorten, elk een paar keer getekend, steeds een beetje anders.', 'Three kinds, each drawn a few times, each a bit different.'],
+      [[0, 4, 6, 12, 18, 20, 24, 8, 16], [1, 2, 3, 5, 9, 10, 14, 15, 19, 21, 22, 23], [2, 7, 12, 17, 22]].map((on, k) => [0, 1].map((v) => Array.from({ length: 25 }, (_, i) => '<rect x="' + (14 + k * 76 + v * 34 + (i % 5) * 6) + '" y="' + (30 + v * 30 + Math.floor(i / 5) * 6) + '" width="5" height="5" class="pixel ' + (on.includes(v && k === 2 ? i - 1 : i) ? 'on' : 'off') + '"/>').join('')).join('')).join('')],
+    [['Een stapel om te oefenen, en een paar apart voor de toets.', 'A pile for practising, and a few kept apart for the test.'],
+      [0, 1, 2, 3].map((i) => '<rect x="' + (30 + i * 6) + '" y="' + (30 + i * 6) + '" width="60" height="44" rx="5" class="paper"/>').join('') + tx(78, 108, L('oefenen', 'practise'), 'mid small') + '<path d="M120 20V110" class="dash"/>' + '<rect x="160" y="40" width="50" height="40" rx="5" class="card-ex same"/>' + tx(185, 108, L('toetsen', 'test'), 'mid small')],
+    [['Twee getallen: oefenen en toetsen. Samen vertellen ze wat het netwerk leerde.', 'Two numbers: practice and test. Together they tell what the network learned.'],
+      '<rect x="40" y="' + (100 - 80) + '" width="40" height="80" class="bar strong"/><rect x="140" y="' + (100 - 70) + '" width="40" height="70" class="bar strong"/>' + tx(60, 114, '12/12', 'mid tiny') + tx(160, 114, '5/6', 'mid tiny')],
+  ],
   'ai-ai-en-de-wereld': [
     [['Een AI neemt de vooroordelen uit zijn voorbeelden over. Controleer of hij eerlijk is.', 'An AI takes over the biases in its examples. Check whether it is fair.'],
       Array.from({ length: 10 }, (_, i) => '<rect x="' + (16 + (i % 5) * 30) + '" y="' + (26 + Math.floor(i / 5) * 40) + '" width="24" height="30" rx="3" class="card-ex' + (i < 8 ? ' same' : '') + '"/>').join('') + '<path d="M176 60h16" class="arrow"/>' + tx(214, 66, '⚖', 'mid big bad')],

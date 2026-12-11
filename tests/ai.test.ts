@@ -9,10 +9,10 @@ import { AI_PROGRAM, BIKE, CORPUS, INPUTS3, LEARN_START, MUSIC_WAIT, SORT_TASKS,
 
 describe('Van opdracht tot AI', () => {
   it('heeft vierentwintig kijklessen met uitleg, een proefje en vragen, in het Nederlands en het Engels', () => {
-    expect(AI_LESSONS).toHaveLength(31);
-    expect(new Set(AI_LESSONS.map((l) => l.slug)).size).toBe(31);
-    expect(new Set(AI_LESSONS.map((l) => l.widget.w)).size).toBe(31);
-    const src = readFileSync('src/ai.ts', 'utf8') + readFileSync('src/ai-motor.ts', 'utf8') + readFileSync('src/ai-taal.ts', 'utf8') + readFileSync('src/ai-zien.ts', 'utf8');
+    expect(AI_LESSONS).toHaveLength(32);
+    expect(new Set(AI_LESSONS.map((l) => l.slug)).size).toBe(32);
+    expect(new Set(AI_LESSONS.map((l) => l.widget.w)).size).toBe(32);
+    const src = readFileSync('src/ai.ts', 'utf8') + readFileSync('src/ai-motor.ts', 'utf8') + readFileSync('src/ai-taal.ts', 'utf8') + readFileSync('src/ai-zien.ts', 'utf8') + readFileSync('src/ai-eind.ts', 'utf8');
     for (const l of AI_LESSONS) {
       expect(l.slug).toMatch(/^ai-[a-z0-9-]+$/);
       expect(src, l.widget.w).toContain('\n  ' + l.widget.w + ': ');
@@ -245,5 +245,29 @@ describe('AI onder de motorkap: zien, belonen en maken', () => {
     const { MODEL_SIZES } = await import('../src/ai-core');
     expect(MODEL_SIZES[1].params).toBe(442);
     for (let i = 1; i < MODEL_SIZES.length; i++) expect(MODEL_SIZES[i].params).toBeGreaterThan(MODEL_SIZES[i - 1].params);
+  });
+});
+
+describe('AI onder de motorkap: opleiding en eindproject', () => {
+  it('heeft zeven delen die elk bij een les beginnen, in volgorde', async () => {
+    const { AI_PARTS } = await import('../src/content/ai-lessen');
+    expect(AI_PARTS).toHaveLength(7);
+    const at = AI_PARTS.map((x) => AI_LESSONS.findIndex((l) => l.slug === x.first));
+    expect(at[0]).toBe(0);
+    for (let i = 1; i < at.length; i++) expect(at[i]).toBeGreaterThan(at[i - 1]);
+    expect(AI_LESSONS[AI_LESSONS.length - 1].slug).toBe('ai-eindproject');
+  });
+  it('een eindproject gaat heel door een link en leert eigen tekeningen', async () => {
+    const { gridToPx, projDecode, projEncode, projReady, projScore, projTrain } = await import('../src/ai-core');
+    const shapes = [[0, 4, 6, 8, 12, 16, 18, 20, 24], [1, 2, 3, 5, 9, 10, 14, 15, 19, 21, 22, 23], [2, 7, 12, 17, 22]];
+    const ex = shapes.flatMap((on, c) => [0, 1, 2, 3].map((k) => { const g = Array.from({ length: 25 }, (_, i) => (on.includes(i) ? 1 : 0)); if (k) g[(k * 7 + c) % 25] ^= 1; return { px: gridToPx(g), c, test: k === 3 }; }));
+    const p = { names: ['kruis, groot', 'rondje', 'streep~'], ex };
+    expect(projReady(p)).toBe(true);
+    const back = projDecode(projEncode(p))!;
+    expect(back).toEqual(p);
+    expect(projDecode('kapot')).toBeUndefined();
+    const s = projScore(projTrain(p, 8, 1.5, 200), p);
+    expect(s.train[0]).toBe(s.train[1]);
+    expect(s.test[0]).toBeGreaterThanOrEqual(2);
   });
 });

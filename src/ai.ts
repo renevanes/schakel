@@ -11,6 +11,7 @@ import { lang, t } from './i18n';
 import { MOTOR_WIDGETS } from './ai-motor';
 import { TAAL_WIDGETS } from './ai-taal';
 import { ZIEN_WIDGETS } from './ai-zien';
+import { EIND_WIDGETS, importProject } from './ai-eind';
 import { matchWidget, orderWidget, twoWayWidget } from './kijk-widgets';
 import { renderKijkLesson, type KijkSet, type Widget } from './pc';
 import './ai.css';
@@ -24,6 +25,7 @@ const WIDGETS: Record<string, Widget> = {
   ...MOTOR_WIDGETS,
   ...TAAL_WIDGETS,
   ...ZIEN_WIDGETS,
+  ...EIND_WIDGETS,
   compile: {
     html: () => '<div class="ai-sum" data-sum></div><ol class="ai-prog" data-prog></ol><p class="pc-big" data-out></p>',
     mount: (root, done) => {
@@ -265,4 +267,9 @@ const AI_SET: KijkSet = {
   cover: () => '',
   end: t('Je hebt het hele pad gedaan. Vraag Sam nu eens om een programma voor je bordje, en test het zelf voordat je het gebruikt.'),
 };
-export const renderAiLesson = (slug: string): void => renderKijkLesson(AI_SET, slug);
+/** Een AI-les openen. Een gedeeld eindproject (#ai-eindproject-deel-…) wordt eerst overgenomen. */
+export function renderAiLesson(slug: string): void {
+  const shared = slug.match(/^(ai-eindproject)-deel-(.+)$/);
+  if (shared) { importProject(shared[2]); history.replaceState(null, '', '#' + shared[1]); slug = shared[1]; }
+  renderKijkLesson(AI_SET, slug);
+}
