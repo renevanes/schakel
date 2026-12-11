@@ -874,11 +874,11 @@ label.check input { width: 22px; height: 22px; accent-color: var(--ok); flex: no
 }
 
 /* ---------- Paden: elk pad een eigen kleur, een ring voor de voortgang en een status per les ---------- */
-:root { --pad-computer: var(--brand); --pad-programmeren: #7a3fb8; --pad-robots: #c4501b; --pad-sensoren: #2f8a3c; --pad-pico: #b8285c; --pad-ai: #0f7c86; }
-@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --pad-programmeren: #c39bf0; --pad-robots: #ff9a6b; --pad-sensoren: #7fd88c; --pad-pico: #ff8fb5; --pad-ai: #6fd3dc; } }
-:root[data-theme="dark"] { --pad-programmeren: #c39bf0; --pad-robots: #ff9a6b; --pad-sensoren: #7fd88c; --pad-pico: #ff8fb5; --pad-ai: #6fd3dc; }
+:root { --pad-computer: var(--brand); --pad-programmeren: #7a3fb8; --pad-robots: #c4501b; --pad-sensoren: #2f8a3c; --pad-pico: #b8285c; --pad-ai: #0f7c86; --pad-samenstellen: #6b4fa0; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --pad-programmeren: #c39bf0; --pad-robots: #ff9a6b; --pad-sensoren: #7fd88c; --pad-pico: #ff8fb5; --pad-ai: #6fd3dc; --pad-samenstellen: #b9a2e6; } }
+:root[data-theme="dark"] { --pad-programmeren: #c39bf0; --pad-robots: #ff9a6b; --pad-sensoren: #7fd88c; --pad-pico: #ff8fb5; --pad-ai: #6fd3dc; --pad-samenstellen: #b9a2e6; }
 .pad-computer { --pad: var(--pad-computer); } .pad-programmeren { --pad: var(--pad-programmeren); }
-.pad-robots { --pad: var(--pad-robots); } .pad-sensoren { --pad: var(--pad-sensoren); } .pad-pico { --pad: var(--pad-pico); } .pad-ai { --pad: var(--pad-ai); }
+.pad-robots { --pad: var(--pad-robots); } .pad-sensoren { --pad: var(--pad-sensoren); } .pad-pico { --pad: var(--pad-pico); } .pad-ai { --pad: var(--pad-ai); } .pad-samenstellen { --pad: var(--pad-samenstellen); }
 .kicker { margin: 0; font: 700 13px var(--body); letter-spacing: .06em; text-transform: uppercase; color: var(--pad, var(--brand)); }
 .ring { width: 56px; height: 56px; flex: none; }
 .ring circle { fill: none; stroke-width: 6; }

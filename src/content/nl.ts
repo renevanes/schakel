@@ -13,6 +13,7 @@ import { calculator } from './rekenmachine';
 import { COMPUTER_CHAPTER, computer } from './computer';
 import { PC_CHAPTER_ID } from './pc-lessen';
 import { AI_CHAPTER_ID } from './ai-lessen';
+import { PCB_CHAPTER_ID } from './pcbouw-lessen';
 import type { Content, Lesson, PartInfo, Step, Term } from './types';
 import { withShops, checkedSince } from './catalogus';
 
@@ -1087,6 +1088,7 @@ export const nl: Content = {
     { id: COMPUTER_CHAPTER, title: 'De computer van Schakel', sub: 'Een echte 8-bit computer met een geheugenchip', icon: 'computer' },
     { id: PC_CHAPTER_ID, title: 'Van jouw computer naar je laptop', sub: 'Elk onderdeel van een gewone pc, en wat jij er al van bouwde', icon: 'computer' },
     { id: AI_CHAPTER_ID, title: 'Van opdracht tot AI', sub: 'Van jouw acht opdrachten naar apps, besturingssystemen en AI', icon: 'brain' },
+    { id: PCB_CHAPTER_ID, title: 'Pc samenstellen', sub: 'Zelf een echte pc in elkaar zetten, stap voor stap', icon: 'tools' },
     { id: 6, title: 'Eigen chips', sub: 'Extra route: bouw zelf wat er in een blokje zit', icon: 'npn' },
   ],
   lessons,
