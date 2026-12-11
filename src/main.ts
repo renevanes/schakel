@@ -536,7 +536,9 @@ document.addEventListener('click', (e) => {
   if (hit && C.glossary[hit.dataset.term!]) {
     sheetBox.innerHTML = termSheet(hit.dataset.term!);
     sheet.classList.add('open');
-    $('#sheet-close').focus();
+    /* Altijd bovenaan beginnen: de focus op Sluiten (onderaan) mag het vel niet naar beneden schuiven. */
+    $('#sheet-close').focus({ preventScroll: true });
+    sheetBox.scrollTop = 0;
   } else if (target === sheet || target.id === 'sheet-close' || target.closest('#sheet a')) sheet.classList.remove('open');
 });
 document.addEventListener('keydown', (e) => { if (e.key === 'Escape') sheet.classList.remove('open'); });
