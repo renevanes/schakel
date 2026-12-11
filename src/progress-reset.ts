@@ -1,3 +1,4 @@
+import './progress-reset.css';
 import { currentUser } from './google-account';
 import { t } from './i18n';
 import { accountState, scoped } from './profiles';
@@ -15,9 +16,9 @@ export function progressReset(onReset: () => void): HTMLElement {
   ];
   const panel = document.createElement('details');
   panel.className = 'stack progress-reset';
-  panel.innerHTML = '<summary>' + t('Gegevens resetten') + '</summary><fieldset class="stack"><legend>' + t('Wat wil je wissen?') +
-    '</legend><label><input type="checkbox" data-all> ' + t('Selecteer alles') + '</label>' +
-    labels.map((label, i) => '<label><input type="checkbox" data-choice' + (i === 0 ? ' checked' : '') + '> ' + label + '</label>').join('') +
+  panel.innerHTML = '<summary>' + t('Gegevens resetten') + '</summary><fieldset class="progress-reset-choices"><legend>' + t('Wat wil je wissen?') +
+    '</legend><label class="progress-reset-choice progress-reset-all"><input type="checkbox" data-all><span>' + t('Selecteer alles') + '</span></label>' +
+    labels.map((label, i) => '<label class="progress-reset-choice"><input type="checkbox" data-choice' + (i === 0 ? ' checked' : '') + '><span>' + label + '</span></label>').join('') +
     '</fieldset><p class="note">' + t('Dit geldt alleen voor dit bouwprofiel in deze browser. Je profielnaam, andere profielen en online gegevens blijven staan.') +
     '</p><div class="row"><button type="button" class="btn" aria-controls="reset-progress-confirm" aria-expanded="false">' +
     t('Controleer je keuze') + '</button></div><div class="stack" id="reset-progress-confirm" hidden><ul class="plain"></ul><p class="note">' +
