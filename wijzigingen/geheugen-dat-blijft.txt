@@ -1,4 +1,0 @@
-Nieuwe bouwles Geheugen dat blijft: de computer van Schakel krijgt een EEPROM (AT28C256), zodat je programma blijft staan als de stroom eraf gaat.
-In de simulator kun je nu de stroom eraf halen: lampjes en registers gaan uit, alleen geheugen dat blijft onthoudt zijn getallen.
-Nieuwe theorie Geheugen zonder stroom, met oefenvragen.
-De AT28C256 staat in Bestellen en in Je spullen.
