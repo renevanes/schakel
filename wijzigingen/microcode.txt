@@ -1,0 +1,2 @@
+Nieuwe kijkles Microcode in Van jouw computer naar je laptop: zie hoe een processor elke opdracht vertaalt in stuurdraadjes, en schrijf zelf de microcode van jouw computer.
+Sam kent nu alle leerpaden en zegt niet meer dat Programmeren, Robots en Sensoren nog in de maak zijn.

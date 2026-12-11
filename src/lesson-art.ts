@@ -531,6 +531,15 @@ const PC: Record<string, Art[]> = {
     [['Een laptopprocessor heeft tientallen miljarden stroomdeurtjes, duizenden keren dunner dan een haar.', 'A laptop processor has tens of billions of valves, thousands of times thinner than a hair.'],
       termSvg('transistor').replace(/<text[^>]*class="tx note"[^>]*>[^<]*<\/text>/, '') + tx(196, 64, '× 10.000.000.000', 'mid tiny one')],
   ],
+  'pc-microcode': [
+    [['De vertaler maakt van een opdracht losse stuurdraadjes.', 'The translator turns an instruction into separate control lines.'], termSvg('decoder')],
+    [['Het adres is de opdracht, het getal zegt welke stuurdraadjes aan gaan.', 'The address is the instruction, the number says which control lines switch on.'],
+      '<rect x="20" y="20" width="200" height="84" rx="6" class="paper"/>' + [L('Laad', 'Load'), L('Plus', 'Plus'), L('Toon', 'Show')].map((n, r) => tx(30, 44 + r * 24, n, 'small') + [[1, 1, 0, 0, 1, 0], [1, 1, 0, 0, 1, 1], [0, 0, 0, 0, 0, 0]][r].map((b, c) => '<rect x="' + (96 + c * 20) + '" y="' + (32 + r * 24) + '" width="14" height="14" rx="3" class="cell' + (b || (r === 2 && c === 5) ? ' set' : '') + '"/>').join('')).join('')],
+    [['Met microcode kan één opdracht uit veel kleine stapjes bestaan.', 'With microcode one instruction can consist of many small steps.'],
+      ['1', '2', '3', '4'].map((c, i) => '<rect x="' + (20 + i * 52) + '" y="44" width="40" height="32" rx="5" class="cell' + (i === 1 ? ' set' : '') + '"/>' + tx(40 + i * 52, 65, c, 'mid small') + (i < 3 ? '<path d="M' + (62 + i * 52) + ' 60h8" class="arrow"/>' : '')).join('') + tx(120, 100, L('stap voor stap', 'step by step'), 'mid tiny')],
+    [['Een laptop hakt ingewikkelde opdrachten in micro-ops, en kan zijn microcode laten bijwerken.', 'A laptop chops complicated instructions into micro-ops, and can have its microcode updated.'],
+      cpu(70, 60, 56) + '<path d="M104 60h26m-6-6 6 6-6 6" class="arrow"/>' + [0, 1, 2].map((i) => '<rect x="' + (140 + i * 26) + '" y="48" width="20" height="24" rx="3" class="core"/>').join('') + tx(170, 96, 'µops', 'mid tiny')],
+  ],
   'pc-werkgeheugen': [
     [['Jouw geheugenvakje: poortwachters houden elkaar vast zolang er stroom is (SRAM).', 'Your memory box: gatekeepers hold each other as long as there is power (SRAM).'], termSvg('latch')],
     [['In een pc is elk bit een piepklein emmertje met één stroomdeurtje ervoor. Vol is 1, leeg is 0.', 'In a PC every bit is a tiny bucket with one valve in front of it. Full is 1, empty is 0.'],

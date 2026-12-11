@@ -7,11 +7,11 @@ import { PATHS, PC_AFTER, currentPath, pathItems } from '../src/paths';
 import { BOOT_START, BOOT_STEPS, PC_OPTIONS, PC_START, bootRight, checkPc, leak, levelsOf, readBit, refresh, valueOf, yearsAtOneTick } from '../src/pc-core';
 
 describe('Van jouw computer naar je laptop', () => {
-  it('heeft acht lessen met een vaste naam, uitleg, een proefje en vragen, in het Nederlands en het Engels', () => {
-    expect(PC_LESSONS).toHaveLength(8);
-    expect(new Set(PC_LESSONS.map((l) => l.slug)).size).toBe(8);
+  it('heeft negen lessen met een vaste naam, uitleg, een proefje en vragen, in het Nederlands en het Engels', () => {
+    expect(PC_LESSONS).toHaveLength(9);
+    expect(new Set(PC_LESSONS.map((l) => l.slug)).size).toBe(9);
     const widgets = new Set(PC_LESSONS.map((l) => l.widget.w));
-    expect(widgets.size).toBe(8);
+    expect(widgets.size).toBe(9);
     for (const l of PC_LESSONS) {
       expect(l.slug).toMatch(/^pc-[a-z0-9-]+$/);
       expect(l.cards.length, l.slug).toBeGreaterThanOrEqual(3);
@@ -92,5 +92,17 @@ describe('het lekkende emmertje', () => {
     expect(on.slice(0, 2)).toEqual([1, 1]);
     expect(on.at(-1)).toBe(0);
     expect(on.filter(Boolean).length).toBe(2 + 2 * (BUCKET_TICKS - 1));
+  });
+});
+
+describe('microcode', () => {
+  it('heeft per opdracht een eigen woord, en Laad staat als voorbeeld al goed', async () => {
+    const { MICRO_OPS, MICRO_LINES, MICRO_START, microRight, microWord } = await import('../src/pc-core');
+    const words = MICRO_OPS.map((op) => microWord(op.on));
+    expect(new Set(words).size).toBe(MICRO_OPS.length);
+    for (const op of MICRO_OPS) for (const k of op.on) expect(k).toBeLessThan(MICRO_LINES.length);
+    expect(microRight(MICRO_START())).toEqual(MICRO_OPS.map((_, i) => i === 0));
+    expect(microRight(words).every(Boolean)).toBe(true);
+    expect(microWord([0, 1, 4])).toBe(19);
   });
 });
