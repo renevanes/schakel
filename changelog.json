@@ -1,5 +1,12 @@
 [
   {
+    "version": "0.145",
+    "date": "2026-12-11",
+    "changes": [
+      "Bij Gegevens resetten zijn de keuzevakjes compact en tik je op de hele regel, ook bij Selecteer alles."
+    ]
+  },
+  {
     "version": "0.144",
     "date": "2026-12-11",
     "changes": [
