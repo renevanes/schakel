@@ -117,6 +117,24 @@ export const uitleg: Record<string, Uitleg> = {
       VOEDING,
     ],
   },
+  'Het berichtje over de draad': {
+    intro: {
+      what: 'Je bouwt de ontvanger van een netwerk: vier geheugenvakjes in een ketting, een schuifregister. Bits die na elkaar over één draad komen, komen zo naast elkaar te staan.',
+      happens: 'Je zet de Draad op 1 of 0 en drukt op Tik. Bij elke tik schuift alles een lampje op en komt de nieuwe bit bij het eerste lampje.',
+      plan: ['Twee blokjes met elk twee vakjes, en hun stroom.', 'Wissen en zetten vast op plus.', 'De Draad als ingang.', 'De ketting tussen de vakjes.', 'De knop Tik naar alle vakjes, de lampjes en de voeding.'],
+      learn: 'Hoe een netwerkkaart bits die na elkaar komen weer tot een getal maakt.',
+    },
+    steps: [
+      ['In elke 74HC74 zitten twee geheugenvakjes (D-flipflops), net als in Het geheugenvakje. Samen heb je er vier: één per bit.', 'Zonder vakjes wordt er niets onthouden en schuift er niets.'],
+      ['Elk blokje krijgt plus op pootje 14 en min op pootje 7. De lampjes rechts gaan naar de rechter min-rij, daarom verbind je ook de twee min-rijen.', 'Zonder stroom doen de blokjes niets. Zonder de brug tussen de min-rijen blijven de rechter lampjes uit.'],
+      ['Wissen en zetten werken op een 0. Op plus doen ze niets en luistert het vakje alleen naar de tik.', 'Een los pootje wist of zet een vakje zomaar.'],
+      ['Dit is de draad van het netwerk. Wat jij hier zet, gaat bij de volgende tik het eerste vakje in.', 'Zonder Draad heeft de ontvanger niets om te ontvangen.'],
+      ['De uitgang van elk vakje gaat naar de ingang van het volgende. Zo geeft elk vakje zijn bit door, als een emmertjesketting.', 'Zonder ketting krijgt het volgende vakje niets door en schuift er niets op.'],
+      ['De tik gaat naar alle vier de vakjes tegelijk. Op hetzelfde moment neemt elk vakje de bit van zijn buurman over.', 'Krijgt een vakje geen tik, dan schuift het niet mee en raakt je bericht door elkaar.'],
+      ['Elk lampje laat één vakje zien. Na vier tikken lees je je vier bits naast elkaar.', 'Zonder stroomrem krijgen de lampjes te veel stroom.'],
+      VOEDING,
+    ],
+  },
   'Het neuron': {
     intro: {
       what: 'Je bouwt een neuron: het bouwsteentje van AI. Het heeft drie ingangen en zegt ja als er minstens twee aan staan. Zo\'n schakeling heet ook een meerderheidspoort.',

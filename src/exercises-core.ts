@@ -157,6 +157,14 @@ const asciiGen: Gen = (level, r) => {
     ? mc(r, f(t('Welke letter zet het scherm neer bij het getal {c}?'), { c: code }), letter, near.map((x) => String.fromCharCode(65 + x)), f(t('A is 65. {c} is {k} verder: {l}.'), { c: code, k: n, l: letter }))
     : mc(r, f(t('Welk getal stuur je naar het scherm voor de letter {l}?'), { l: letter }), String(code), near.map((x) => String(65 + x)), f(t('A is 65. {l} is {k} letters verder: {c}.'), { c: code, k: n, l: letter }));
 };
+/** Een schuifregister: wat staat er na een paar tikken in de vakjes? */
+const shiftGen: Gen = (level, r) => {
+  const n = 2 + Math.min(3, level), sent = Array.from({ length: n }, () => (r() < 0.5 ? 0 : 1)), boxes = [0, 0, 0, 0];
+  for (const b of sent) { boxes.pop(); boxes.unshift(b); }
+  const right = boxes.join(''), flip = (k: number) => boxes.map((b, i) => (i === k ? 1 - b : b)).join(''), wrong = [...new Set([[...boxes].reverse().join(''), flip(0), flip(3)])].filter((x) => x !== right);
+  return mc(r, f(t('Een leeg schuifregister van vier vakjes. Je stuurt {s}, met elke keer een tik. Wat staat er in vakje 1 tot 4?'), { s: sent.join(', ') }), right, wrong,
+    t('Bij elke tik schuift alles een vakje op en komt de nieuwe bit in vakje 1.'));
+};
 /** Een neuron: ingangen keer gewichten opgeteld, ja vanaf de drempel. */
 const neuronGen: Gen = (level, r) => {
   const n = 2 + Math.min(2, level), x: number[] = Array.from({ length: n }, () => (r() < 0.5 ? 0 : 1)), wt = Array.from({ length: n }, () => Math.floor(r() * (level + 2)));
@@ -300,6 +308,7 @@ export const GENERATORS: Record<string, Gen[]> = {
   'lekkend-geheugen': [leakGen],
   'poorten-uit-poorten': [nandXor, gateOut(['NAND', 'NOR', 'AND', 'OR'])],
   'een-neuron': [neuronGen],
+  schuifregister: [shiftGen],
   'register-en-teller': [counterAfter, dSeq],
   rekenblok: [aluMc],
   'de-processor': [program, counterAfter],

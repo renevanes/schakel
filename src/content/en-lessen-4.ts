@@ -4,6 +4,45 @@ import type { LessonText } from './en';
 import { HELP_POWER, POWER } from './en-lessen-1';
 
 export const lessons4: Record<string, LessonText> = {
+  'het-berichtje-over-de-draad': {
+    title: 'The message over the wire', tech: 'The shift register: from one after another to side by side',
+    goal: 'Send four bits over one wire, one after another, and see them appear side by side at the other end.',
+    tryText: 'Set the Wire to 1 and press Tick: the first light comes on. Set the Wire to 0 and tick again: your 1 moves up one light. After four ticks all four of your bits stand side by side.',
+    snap: 'Four memory boxes in a chain are called a shift register. At every tick each box takes over the bit of its neighbour. That way bits arriving one after another over one wire end up side by side, ready to read as a number. Every network card, USB port and wifi chip does this, millions of times a second.',
+    challenge: 'Send your own four-bit number. Which bit must you send first, so it ends up at the fourth light?',
+    coach: 'Act it out first with four people in a row: at every tick everyone passes their note to their neighbour.',
+    intro: {
+      what: 'You build the receiver of a network: four memory boxes in a chain, a shift register. Bits that arrive one after another over one wire end up side by side.',
+      happens: 'You set the Wire to 1 or 0 and press Tick. At every tick everything moves up one light and the new bit arrives at the first light.',
+      plan: ['Two blocks with two boxes each, and their power.', 'Clear and set tied to plus.', 'The Wire as input.', 'The chain between the boxes.', 'The Tick button to all boxes, the lights and the power.'],
+      learn: 'How a network card turns bits arriving one after another back into a number.',
+    },
+    predict: { q: 'You send 1, then 0, then 0, then 0, with a tick each time. Where is your 1 now?', opts: ['At the fourth light', 'At the first light', 'It is gone'], why: 'At every tick everything moves up one box. After four ticks the first bit is at the last box.' },
+    steps: [
+      ['Press two [[blocks|chip]] <b>74HC74</b> across the center gap: the first with leg 1 in <b>e10</b>, the second with leg 1 in <b>e20</b>. Notches towards row 1.', 'Each 74HC74 holds two memory boxes (D flip-flops), just like in The memory box. Together you have four: one per bit.', 'Without boxes nothing is remembered and nothing shifts.'],
+      ['Give the blocks power. Connect the two <b>plus rows</b> and the two <b>minus rows</b> at the bottom. Wires from right plus to <b>j10</b> and <b>j20</b>, and from <b>a16</b> and <b>a26</b> to the <b>minus row</b>.', 'Each block gets plus on leg 14 and minus on leg 7. The lights on the right go to the right minus row, so you connect the two minus rows too.', 'Without power the blocks do nothing. Without the bridge between the minus rows the right lights stay off.'],
+      ['Clear and set must rest on plus. Wires from <b>a10</b>, <b>a13</b>, <b>a20</b> and <b>a23</b> to the left <b>plus row</b>, and from <b>j11</b>, <b>j14</b>, <b>j21</b> and <b>j24</b> to the right one.', 'Clear and set work on a 0. On plus they do nothing and the box only listens to the tick.', 'A loose leg clears or sets a box at random.'],
+      ['The switch wire in <b>a11</b> is the Wire: the bits come in over it. In the <b>plus row</b> it is a 1, in the <b>minus row</b> a 0.', 'This is the wire of the network. What you set here goes into the first box at the next tick.', 'Without the Wire the receiver has nothing to receive.'],
+      ['Make the chain: every box passes its bit to the next. Wires from <b>c14</b> to <b>h12</b>, from <b>h15</b> to <b>c21</b> and from <b>c24</b> to <b>h22</b>.', 'The output of each box goes to the input of the next. That way each box passes on its bit, like a bucket chain.', 'Without the chain the next box gets nothing and nothing moves up.'],
+      ['Put the Tick button in <b>e2, f2, e4, f4</b>. A wire from right <b>plus</b> to <b>j2</b>. [[10k brake|r10k]] from <b>a4</b> to the <b>minus row</b>. The tick goes to all four boxes: wires from <b>c4</b> to <b>c12</b>, from <b>b4</b> to <b>b22</b>, from <b>h4</b> to <b>h13</b> and from <b>i4</b> to <b>i23</b>.', 'The tick goes to all four boxes at once. At the same moment every box takes over the bit of its neighbour.', 'If a box gets no tick, it does not move along and your message gets jumbled.'],
+      ['Four lights show the boxes, each with a [[1k brake|r1k]]. Left: from <b>b14</b> to <b>b18</b> with the light in <b>a18</b>, and from <b>b24</b> to <b>b28</b> with the light in <b>a28</b>. Right: from <b>i15</b> to <b>i18</b> with the light in <b>j18</b>, and from <b>i25</b> to <b>i28</b> with the light in <b>j28</b>. Short legs in the <b>minus row</b>.', 'Each light shows one box. After four ticks you read your four bits side by side.', 'Without brakes the lights get too much current.'],
+      ['Connect the power supply: red to plus, black to minus.', POWER[1], POWER[2]],
+    ],
+    inputs: { D: ['Wire'], S: ['Tick'] },
+    say: (s) => 'The Wire is at ' + (s.D ? 1 : 0) + (s.S ? '. Tick: everything moves up one box.' : '.'),
+    help: [
+      ['Do both blocks have power: j10 and j20 to plus, a16 and a26 to minus?', 'Connect the missing wires. Also check the wires that connect the plus rows and the minus rows at the bottom.'],
+      ['Are clear and set of all four boxes on plus (a10, a13, a20, a23, j11, j14, j21 and j24)?', 'A loose leg clears or sets the box at random, and then the lights act strangely.'],
+      ['Does the tick reach all four boxes: c12, b22, h13 and i23?', 'A box without a tick does not move along. Then its light stays put.'],
+      ['Do the chain wires run from c14 to h12, from h15 to c21 and from c24 to h22?', 'Without the chain the next box gets nothing passed on.'],
+      HELP_POWER,
+    ],
+    deeper: [
+      ['Who decides the tick?', 'Here you press Tick. In a real network sender and receiver agree a speed, or the sender sends its own tick along a second wire. That is called a clock wire.'],
+      ['The other way round works too', 'A shift register can also load side by side and send one after another. That is how the sender turns a number into a row of bits for the wire.'],
+      ['Why all ticks at once?', 'All boxes get the same tick and look at their neighbour at the same moment. So everything moves exactly one place, and not all the way through in one go.'],
+    ],
+  },
   'het-neuron': {
     title: 'The neuron', tech: 'A majority gate, the building block of AI',
     goal: 'Build a neuron that says yes when at least two of its three inputs are on.',

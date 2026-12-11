@@ -26,6 +26,10 @@ export const niveausEn: LevelTexts = {
     bouwer: { learn: 'A sensor can take the place of your finger: a light sensor (LDR) controls the transistor based on light.', snap: 'The LDR and the 100k resistor form a voltage divider. In light the LDR is low and pulls the base to minus, so the transistor stays shut. In the dark the LDR goes high and the 100k opens the transistor.' },
     maker: { learn: 'An LDR in a voltage divider as light-dependent control voltage for an NPN switch.', snap: 'The base sees Vb = 5 V · R_LDR / (R_LDR + 100 kΩ). In daylight (a few kΩ) Vb stays well below 0.6 V; in the dark (over 1 MΩ) it rises above it. The switching point moves with the fixed resistor.' },
   },
+  'het-berichtje-over-de-draad': {
+    bouwer: { learn: 'A shift register turns bits arriving one after another into bits side by side. That is how the receiver of every network works.', snap: 'Four D flip-flops in a chain, with one shared clock. At every rising edge each box takes over the output of the one before it. After four ticks a whole nibble is ready.' },
+    maker: { learn: 'A 4-bit SIPO shift register from two 74HC74s, as the basis of serial communication (UART, SPI).', snap: 'All flip-flops clock synchronously; because Q’s propagation delay exceeds D’s hold time, data moves exactly one position. SPI uses a separate clock wire (SCLK), a UART agrees a baud rate and synchronises on a start bit.' },
+  },
   'het-neuron': {
     bouwer: { learn: 'A neuron adds up its inputs with weights and says yes from a threshold. With gates you build the simplest one: the majority of three.', snap: 'M = AB + BC + AC. Three AND gates make the pairs, two OR gates combine them. That is exactly a neuron with weights 1, 1, 1 and threshold 2.' },
     maker: { learn: 'A majority function as a threshold gate, and how it relates to a perceptron.', snap: 'A perceptron outputs 1 when Σ wᵢxᵢ ≥ θ. With w = (1, 1, 1) and θ = 2 that is the majority M = AB + BC + AC. Threshold gates are more powerful than single AND/OR, but XOR is impossible with one neuron: that needs layers.' },

@@ -52,7 +52,7 @@ export const NET_LESSONS: PcLesson[] = [
     goal: ['Ontdek hoe een letter als een rijtje bits over één draad gaat, na elkaar.', 'Discover how a letter travels over one wire as a row of bits, one after another.'],
     learn: ['Een netwerk stuurt bits na elkaar, in een vast ritme.', 'A network sends bits one after another, at a fixed rhythm.'],
     built: { slug: 'het-lettervenster', what: ['Je lettervenster kreeg elke letter als getal over acht draadjes tegelijk. Over een netwerk gaan dezelfde getallen over één draad, bit voor bit.', 'Your character display got each letter as a number over eight wires at once. Over a network the same numbers go over one wire, bit by bit.'] },
-    bouw: 'het-berichtje-over-een-draad',
+    bouw: 'het-berichtje-over-de-draad',
     cards: [
       { h: ['Acht draden is te veel', 'Eight wires is too many'], p: ['In je computer gaan getallen over acht draadjes tegelijk. Naar de buren of naar de andere kant van de wereld kan dat niet: daar heb je maar één draad, één glasvezel of één radiogolf.', 'Inside your computer numbers travel over eight wires at once. To the neighbours or the other side of the world that does not work: there you have just one wire, one fibre or one radio wave.'] },
       { h: ['Na elkaar', 'One after another'], p: ['Dus stuur je de bits na elkaar: aan is 1, uit is 0. Zender en ontvanger spreken een ritme af, zoals jouw tikker. Bij elke tik leest de ontvanger één bit.', 'So you send the bits one after another: on is 1, off is 0. Sender and receiver agree a rhythm, like your ticker. At every tick the receiver reads one bit.'] },
