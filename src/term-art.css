@@ -36,6 +36,7 @@
 .ta .flow.electrons { stroke: var(--min); stroke-width: 6; stroke-dasharray: 0 16; }
 .ta .lamp { fill: var(--surface); stroke: var(--line); stroke-width: 2.5; }
 .ta .lamp.on, .ta .lamp.sync-on { fill: #f5c400; stroke: #c99a00; }
+.ta .lamp.dim { fill: #fff0b3; stroke: #d9b84a; }
 .ta .halo { fill: #f5c400; opacity: .22; }
 .ta .lever.open { transform: rotate(-28deg); }
 .ta .lens { fill: #ff6b6b; fill-opacity: .55; stroke: #c93434; stroke-width: 2; }

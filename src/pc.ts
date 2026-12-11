@@ -3,6 +3,7 @@
  * Zelfde opbouw als de andere lessen: voorblad, uitleg, een proefje op het scherm, vragen en klaar.
  * De teksten staan in content/pc-lessen.ts, de rekenregels van de proefjes in pc-core.ts.
  */
+import { lessonArt, makeArt } from './lesson-art';
 import { BOARD_SPOTS, PC_CHAPTER, PC_LESSONS, type BoardSpot, type PcLesson, type PcWidget, type Words } from './content/pc-lessen';
 import { BOOT_START, BOOT_STEPS, PC_OPTIONS, PC_START, bootRight, checkPc, leak, levelsOf, readBit, refresh, valueOf, yearsAtOneTick, type PcPick, type PcSlot } from './pc-core';
 import { answerButton, icon } from './icons';
@@ -248,12 +249,12 @@ export function renderKijkLesson(set: KijkSet, slug: string): void {
           '<div class="cover-media">' + set.cover(L) + '</div></div>' + builtCard();
       case 'uitleg': {
         const c = L.cards[s.n];
-        return '<div class="card stack"><h2 tabindex="-1">' + w(c.h) + '</h2><p>' + w(c.p) + '</p></div>' + (s.n === 0 ? builtCard() : '');
+        return '<div class="card stack"><h2 tabindex="-1">' + w(c.h) + '</h2>' + lessonArt(L.slug, s.n) + '<p>' + w(c.p) + '</p></div>' + (s.n === 0 ? builtCard() : '');
       }
       case 'maak': {
         const m = L.make!;
         return '<div class="card stack pc-make"><h2 tabindex="-1">' + icon('wrench') + t('Maak het zelf') + '</h2><h3>' + t('Dit heb je nodig') + '</h3><ul>' + m.need.map((x) => '<li>' + w(x) + '</li>').join('') + '</ul>' +
-          '<h3>' + t('Zo doe je het') + '</h3><ol>' + m.steps.map((x) => '<li>' + w(x) + '</li>').join('') + '</ol><p class="pc-safe"><b>' + icon('info') + t('Let op') + '</b> ' + w(m.safe) + '</p>' +
+          '<h3>' + t('Zo doe je het') + '</h3>' + (makeArt(L.slug, 0) ? '<ol class="make-steps">' + m.steps.map((x, i) => '<li>' + makeArt(L.slug, i) + '<p>' + w(x) + '</p></li>').join('') + '</ol>' : '<ol>' + m.steps.map((x) => '<li>' + w(x) + '</li>').join('') + '</ol>') + '<p class="pc-safe"><b>' + icon('info') + t('Let op') + '</b> ' + w(m.safe) + '</p>' +
           '<p class="note">' + t('Geen spullen bij de hand? Het proefje op het volgende scherm laat zien wat er gebeurt.') + '</p></div>';
       }
       case 'probeer':

@@ -11,31 +11,31 @@ import { chipById } from './content/chips';
 import { chipPinout } from './chip-view';
 import './term-art.css';
 
-const tx = (x: number, y: number, s: string, cls = ''): string => '<text x="' + x + '" y="' + y + '" class="tx ' + cls + '">' + s + '</text>';
-const wire = (d: string, cls = ''): string => '<path d="' + d + '" class="w ' + cls + '"/>';
-const flow = (d: string, cls = ''): string => '<path d="' + d + '" class="flow ' + cls + '"/>';
+export const tx = (x: number, y: number, s: string, cls = ''): string => '<text x="' + x + '" y="' + y + '" class="tx ' + cls + '">' + s + '</text>';
+export const wire = (d: string, cls = ''): string => '<path d="' + d + '" class="w ' + cls + '"/>';
+export const flow = (d: string, cls = ''): string => '<path d="' + d + '" class="flow ' + cls + '"/>';
 
 /** Batterij op een staand draadje: lange streep is plus, korte dikke streep is min. */
-const battery = (x: number, y: number): string =>
+export const battery = (x: number, y: number): string =>
   '<rect x="' + (x - 14) + '" y="' + (y - 6) + '" width="28" height="12" class="bg"/>' +
   '<path d="M' + (x - 13) + ' ' + (y - 4) + 'H' + (x + 13) + '" class="w"/><path d="M' + (x - 7) + ' ' + (y + 4) + 'H' + (x + 7) + '" class="w thick"/>' +
   tx(x - 24, y - 1, '+', 'plus') + tx(x - 24, y + 11, '−', 'min');
 /** Stroomrem met gekleurde ringen, liggend op een draadje. */
-const resistor = (x: number, y: number, bands: string[] = [], w = 34): string =>
+export const resistor = (x: number, y: number, bands: string[] = [], w = 34): string =>
   '<rect x="' + (x - w / 2) + '" y="' + (y - 7) + '" width="' + w + '" height="14" rx="4" class="part"/>' +
   bands.map((c, i) => '<rect x="' + (x - w / 2 + 5 + i * (w - 12) / Math.max(1, bands.length - 1) - 1.5) + '" y="' + (y - 7) + '" width="3.5" height="14" fill="' + c + '"/>').join('');
 /** Lampje: een rondje dat geel gloeit als het aan is. Met blink knippert het mee met de schakelaar. */
-const lamp = (x: number, y: number, on: boolean | 'blink' = true, r = 11): string =>
-  (on ? '<circle cx="' + x + '" cy="' + y + '" r="' + (r + 7) + '" class="halo' + (on === 'blink' ? ' sync' : '') + '"/>' : '') +
+export const lamp = (x: number, y: number, on: boolean | 'blink' | 'dim' = true, r = 11): string =>
+  (on === 'dim' ? '<circle cx="' + x + '" cy="' + y + '" r="' + r + '" class="lamp dim"/><path d="M' + (x - 5) + ' ' + (y - 5) + 'l10 10m0-10l-10 10" class="w fine"/>' : '') + (on === 'dim' ? '' : (on ? '<circle cx="' + x + '" cy="' + y + '" r="' + (r + 7) + '" class="halo' + (on === 'blink' ? ' sync' : '') + '"/>' : '') +
   '<circle cx="' + x + '" cy="' + y + '" r="' + r + '" class="lamp' + (on === true ? ' on' : on === 'blink' ? ' sync-on' : '') + '"/>' +
-  '<path d="M' + (x - 5) + ' ' + (y - 5) + 'l10 10m0-10l-10 10" class="w fine"/>';
+  '<path d="M' + (x - 5) + ' ' + (y - 5) + 'l10 10m0-10l-10 10" class="w fine"/>');
 /** Schakelaar op een liggend draadje van x tot x+30: open, dicht of heen en weer. */
-const toggle = (x: number, y: number, state: 'open' | 'dicht' | 'tik'): string =>
+export const toggle = (x: number, y: number, state: 'open' | 'dicht' | 'tik'): string =>
   '<rect x="' + (x + 1) + '" y="' + (y - 5) + '" width="28" height="10" class="bg"/>' +
   '<circle cx="' + x + '" cy="' + y + '" r="3" class="dot"/><circle cx="' + (x + 30) + '" cy="' + y + '" r="3" class="dot"/>' +
   '<path d="M' + x + ' ' + y + 'h30" class="w lever ' + state + '" style="transform-origin:' + x + 'px ' + y + 'px"/>';
 /** Een kring als rechthoek, met batterij links en lampje rechts. */
-const LOOP = 'M30 60V28H210V92H30Z';
+export const LOOP = 'M30 60V28H210V92H30Z';
 const loop = (on: boolean, top = ''): string => wire(LOOP) + (on ? flow(LOOP) : '') + battery(30, 60) + lamp(210, 60, on) + top;
 
 /** Waarheidstabel naast een poort; de rijen lichten om de beurt op. */
@@ -56,7 +56,7 @@ const gate = (g: GateName): string =>
   turns(rows(g).map((r) => { const q = OUT[g](r[0], r[1] ?? 0) === 1; return gateShape(g, 48, 60, q) + lamp(122, 60, q, 9) + r.map((v, i) => tx(28, (g === 'NOT' ? 56 : 46 + i * 20), String(v), 'small' + (v ? ' one' : ''))).join(''); })) + table(g, 160);
 
 /** Getekend chipje met inkeping en pootjes; pin 1 kan oplichten. */
-function chip(x: number, y: number, label: string, pins = 7, mark = 0): string {
+export function chip(x: number, y: number, label: string, pins = 7, mark = 0): string {
   const w = pins * 16 + 8;
   let s = '<rect x="' + x + '" y="' + y + '" width="' + w + '" height="40" rx="4" class="chip"/><path d="M' + x + ' ' + (y + 14) + 'a6 6 0 0 1 0 12" class="notch"/>' + tx(x + w / 2, y + 25, label, 'chiptx mid');
   for (let i = 0; i < pins; i++) {
@@ -66,10 +66,10 @@ function chip(x: number, y: number, label: string, pins = 7, mark = 0): string {
   return s;
 }
 /** Teksten die om de beurt in beeld komen (zonder animatie staat de eerste er). */
-const turns = (items: string[], n = items.length): string => items.map((s, i) => '<g class="turn t' + n + (i === 0 ? ' first' : '') + '" style="animation-delay:' + i * 1.5 + 's">' + s + '</g>').join('');
+export const turns = (items: string[], n = items.length): string => items.map((s, i) => '<g class="turn t' + n + (i === 0 ? ' first' : '') + '" style="animation-delay:' + i * 1.5 + 's">' + s + '</g>').join('');
 
 /** NPN-schakelaar (transistor) met de poot die bij het begrip hoort gemarkeerd. */
-function transistor(mark: 'basis' | 'collector' | 'emitter' | '' = ''): string {
+export function transistor(mark: 'basis' | 'collector' | 'emitter' | '' = ''): string {
   const hot = (k: string) => (mark === k ? ' hot' : '');
   return wire('M128 8V40M128 80V112') + flow('M128 8V40L110 52M110 68L128 80V112', 'big') + flow('M40 60H108', 'small-flow') +
     '<circle cx="120" cy="60" r="24" class="part"/>' +
@@ -249,14 +249,19 @@ function seven(d: string): string {
 let cache: Record<string, Art> | undefined;
 /** Heeft dit begrip een tekening? */
 export const hasTermArt = (id: string): boolean => id in (cache ??= arts());
+/** Een tekening met onderschrift, in dezelfde stijl als de begrippen. */
+export function artFigure(caption: string, svg: string, small = false): string {
+  return '<figure class="term-art' + (small ? ' small' : '') + '"><svg class="ta" viewBox="0 0 240 120" role="img" aria-label="' + caption.replace(/"/g, '&quot;') + '">' + svg + '</svg><figcaption>' + caption + '</figcaption></figure>';
+}
+/** Een kleine tekening zonder onderschrift, naast een tekst die hem al uitlegt. */
+export const artThumb = (svg: string): string => '<svg class="ta ta-thumb" viewBox="0 0 240 120" aria-hidden="true" focusable="false">' + svg + '</svg>';
 /** De tekening bij een begrip, met onderschrift. Leeg als er (nog) geen is. */
 export function termArt(id: string, small = false): string {
   /* Een blokje (chip) heeft als tekening zijn pootjes. */
   const chip = chipById(id);
   if (chip) return '<figure class="term-art chip-art' + (small ? ' small' : '') + '">' + chipPinout(chip, true) + '<figcaption>' + t('De pootjes van de ') + chip.type + t(', met pootje 1 bij de inkeping.') + '</figcaption></figure>';
   const a = (cache ??= arts())[id];
-  if (!a) return '';
-  return '<figure class="term-art' + (small ? ' small' : '') + '"><svg class="ta" viewBox="0 0 240 120" role="img" aria-label="' + a[0].replace(/"/g, '&quot;') + '">' + a[1] + '</svg><figcaption>' + a[0] + '</figcaption></figure>';
+  return a ? artFigure(a[0], a[1], small) : '';
 }
 /** Alle begrippen met een tekening, voor de tests. */
 export const termArtIds = (): string[] => Object.keys((cache ??= arts()));
