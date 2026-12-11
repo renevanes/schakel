@@ -34,6 +34,9 @@ function load(): Saved {
   return { sessie: newSession(), beurten: [] };
 }
 
+/** Op een aanraakscherm opent het toetsenbord pas als je zelf in het invulvak tikt: anders is het halve scherm meteen weg. */
+const touchScreen = () => window.matchMedia('(hover: none) and (pointer: coarse)').matches;
+
 const ERRORS = (): Record<string, string> => ({
   'te-snel': t('Je stelt veel vragen achter elkaar. Wacht even en probeer het dan opnieuw.'),
   vol: t('Sam heeft vandaag al heel veel vragen beantwoord. Probeer het morgen weer.'),
@@ -88,6 +91,22 @@ export function mountBuddy(): void {
     document.body.classList.add('has-buddy');
   }
 
+  /* Naar het invulvak, behalve op een aanraakscherm: daar blijft het toetsenbord dicht tot je zelf tikt. */
+  const focusInput = () => { if (!touchScreen()) input.focus(); };
+
+  /* Opent het toetsenbord wel, dan past het venster zich aan het stuk scherm aan dat overblijft. */
+  const vv = window.visualViewport;
+  function fit() {
+    if (panel.hidden || !vv) return;
+    panel.style.setProperty('--buddy-h', Math.round(vv.height) + 'px');
+    panel.style.setProperty('--buddy-top', Math.round(vv.offsetTop) + 'px');
+    log.scrollTop = log.scrollHeight;
+  }
+  vv?.addEventListener('resize', fit);
+  vv?.addEventListener('scroll', fit);
+  input.addEventListener('focus', () => { panel.classList.add('typing'); fit(); });
+  input.addEventListener('blur', () => { panel.classList.remove('typing'); fit(); });
+
   const el = (parent: HTMLElement, tag: string, cls: string, text = '') => {
     const node = document.createElement(tag);
     node.className = cls;
@@ -137,7 +156,7 @@ export function mountBuddy(): void {
       el(box, 'p', '', t('Let op: je vraag gaat via internet naar een AI (Claude). Deel geen persoonsgegevens, zoals je naam of adres. We bewaren de vragen zonder naam, om de lessen beter te maken.'));
       const ok = el(box, 'button', 'btn primary', t('Begrepen')) as HTMLButtonElement;
       ok.type = 'button';
-      ok.onclick = () => { try { localStorage.setItem(OK_KEY, '1'); } catch { /* dan vraagt hij het volgende keer weer */ } accepted = true; draw(); input.focus(); };
+      ok.onclick = () => { try { localStorage.setItem(OK_KEY, '1'); } catch { /* dan vraagt hij het volgende keer weer */ } accepted = true; draw(); focusInput(); };
       form.hidden = true;
       return;
     }
@@ -214,7 +233,8 @@ export function mountBuddy(): void {
     open.setAttribute('aria-expanded', String(to));
     if (to) {
       draw();
-      const target = !buddyUrl ? q('h2') : form.hidden ? panel.querySelector<HTMLElement>('.buddy-log .btn') : input;
+      fit();
+      const target = !buddyUrl ? q('h2') : form.hidden ? panel.querySelector<HTMLElement>('.buddy-log .btn') : touchScreen() ? q('h2') : input;
       target?.focus({preventScroll:true});
     } else if (returnFocus) {
       const current = trigger?.isConnected ? trigger : document.querySelector<HTMLElement>('[data-lesson-help]');
@@ -234,7 +254,7 @@ export function mountBuddy(): void {
   });
   window.addEventListener('hashchange',()=> { if (!panel.hidden) toggle(false, false); });
   q('.buddy-close').onclick = () => toggle(false);
-  q('.buddy-new').onclick = () => { state = { sessie: newSession(), beurten: [] }; save(); draw(); input.focus(); };
+  q('.buddy-new').onclick = () => { state = { sessie: newSession(), beurten: [] }; save(); draw(); focusInput(); };
   panel.addEventListener('keydown', (e) => { if (e.key === 'Escape') toggle(false); });
   form.onsubmit = (e) => { e.preventDefault(); void ask(input.value); };
   input.addEventListener('keydown', (e) => { if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); void ask(input.value); } });
