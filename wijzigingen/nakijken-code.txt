@@ -1,2 +1,0 @@
-Uitleg in de lessen van Programmeren, Robots, Sensoren, Pico en ESP32 nagekeken: de startknop heet overal Starten, en de aan-uitknop op de ESP32 legt de rekensom stap voor stap uit.
-Kleine fouten verbeterd, zoals het meetbereik van de lichtmeting op de ESP32 en de verwijzing naar de les Volg de lijn bij de bezorgrobot.

@@ -1,2 +1,0 @@
-Uitleg in Van opdracht tot AI, Nog dieper, Rekenen met lampjes en de bouwlessen over het neuron nagekeken: onduidelijke stappen aangevuld en een paar feiten verbeterd, zoals de snelheid van de Z3 en een verkeerd rijnummer bij het neuron met stroomremmen.
-In het proefje Aandacht klopte de opdracht niet met wat het proefje liet zien; de opdracht is nu: zoek uit naar welk woord hij de meeste aandacht geeft.

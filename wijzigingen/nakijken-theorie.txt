@@ -1,2 +1,0 @@
-Theorie en chipschermen nagekeken: onduidelijke stappen uitgelegd (zoals hoe 1 en 8 samen 24 worden), een fout bij het cijferblokje verbeterd en een quizvraag met twee goede antwoorden rechtgezet.
-Tekeningen bij de theorie kloppen nu met de tekst, en de Engelse chipteksten gebruiken de Engelse onderdeelnamen.

@@ -1,5 +1,23 @@
 [
   {
+    "version": "0.153",
+    "date": "2026-12-11",
+    "changes": [
+      "Uitleg in de lessen van Voor je begint tot en met Geheugen, en Het getal dat blijft staan en Plus en min, nagekeken: een paar onduidelijke zinnen herschreven en een paar kleine fouten over geheugen en stroom verbeterd.",
+      "Uitleg in de lessen Cijfers op een schermpje, De teller, De computer op je scherm, de grote rekenmachine, Het lekkende emmertje en de route Eigen chips nagekeken: onduidelijke stappen herschreven en foute getallen, lampjes links en rechts en voorbeelden verbeterd.",
+      "De plaatjes bij een paar lessen van Eigen chips laten nu de echte lampjes en het echte getal zien.",
+      "Uitleg in de lessen van Programmeren, Robots, Sensoren, Pico en ESP32 nagekeken: de startknop heet overal Starten, en de aan-uitknop op de ESP32 legt de rekensom stap voor stap uit.",
+      "Kleine fouten verbeterd, zoals het meetbereik van de lichtmeting op de ESP32 en de verwijzing naar de les Volg de lijn bij de bezorgrobot.",
+      "Uitleg in de lessen van de computer nagekeken: bij elke opdracht staat nu hoe je het getal uitrekent (zoals 16 × 1 + 8 = 24 voor Laad plek 8), en een paar fouten in de uitleg over Spring als nul zijn verbeterd.",
+      "Uitleg in Van opdracht tot AI, Nog dieper, Rekenen met lampjes en de bouwlessen over het neuron nagekeken: onduidelijke stappen aangevuld en een paar feiten verbeterd, zoals de snelheid van de Z3 en een verkeerd rijnummer bij het neuron met stroomremmen.",
+      "In het proefje Aandacht klopte de opdracht niet met wat het proefje liet zien; de opdracht is nu: zoek uit naar welk woord hij de meeste aandacht geeft.",
+      "Uitleg in Van jouw computer naar je laptop, Pc samenstellen en Netwerk en veiligheid nagekeken: een paar feiten over geheugen, voeding, versleuteling en het lampje VGA verbeterd.",
+      "Begrippen nagekeken: uitleg over pc-onderdelen, internetpoorten en AI-chips bijgewerkt, en de tekening van een chip telt de pootjes nu goed.",
+      "Theorie en chipschermen nagekeken: onduidelijke stappen uitgelegd (zoals hoe 1 en 8 samen 24 worden), een fout bij het cijferblokje verbeterd en een quizvraag met twee goede antwoorden rechtgezet.",
+      "Tekeningen bij de theorie kloppen nu met de tekst, en de Engelse chipteksten gebruiken de Engelse onderdeelnamen."
+    ]
+  },
+  {
     "version": "0.152",
     "date": "2026-12-11",
     "changes": [

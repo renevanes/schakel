@@ -1,1 +1,0 @@
-Uitleg in de lessen van de computer nagekeken: bij elke opdracht staat nu hoe je het getal uitrekent (zoals 16 × 1 + 8 = 24 voor Laad plek 8), en een paar fouten in de uitleg over Spring als nul zijn verbeterd.
