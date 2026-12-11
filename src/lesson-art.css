@@ -135,3 +135,4 @@
 @keyframes ta-core { 0% { fill: #3d4c5a; } 50% { fill: var(--hl); } }
 @keyframes ta-heat { 0% { transform: translateY(6px); opacity: 0; } 40% { opacity: .8; } 100% { transform: translateY(-10px); opacity: 0; } }
 @keyframes ta-drop-in { 0%, 20% { transform: translateY(-14px); } 60%, 100% { transform: none; } }
+.ta .t-rk-l { stroke-width: 2.5; }
