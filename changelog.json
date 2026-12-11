@@ -1,5 +1,14 @@
 [
   {
+    "version": "0.131",
+    "date": "2026-12-11",
+    "changes": [
+      "Het proefje met de machine staat niet meer onderaan Computer bouwen, maar als opwarmer bovenaan hoofdstuk 5 (Computer).",
+      "Tik op de icoontjes bij een les (duur, moeilijkheid, bouwen, stappen, onderdelen en je niveau) voor een korte uitleg.",
+      "Het uitlegvel van een begrip (Zo heet het echt) begint nu altijd bovenaan."
+    ]
+  },
+  {
     "version": "0.130",
     "date": "2026-12-11",
     "changes": [
