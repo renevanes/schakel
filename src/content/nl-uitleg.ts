@@ -192,6 +192,60 @@ export const uitleg: Record<string, Uitleg> = {
       VOEDING,
     ],
   },
+  'De teller zonder chip': {
+    intro: {
+      what: 'Je bouwt een kleine teller: twee geheugenvakjes en een ANDERS-poort. Zo werkt de 74HC161 van binnen, alleen met twee bits in plaats van vier.',
+      happens: 'Bij elke druk op TEL telt de teller één verder: 0, 1, 2, 3 en weer 0.',
+      plan: ['Twee blokjes met stroom.', 'Wissen, zetten en ongebruikte poorten vastzetten.', 'Het eerste vakje klapt om bij elke tik.', 'Het tweede vakje via de ANDERS-poort.', 'De knop TEL, de lampjes en de voeding.'],
+      learn: 'Een teller is een rij geheugenvakjes die samen op één tik letten en omklappen volgens een vaste regel.',
+    },
+    steps: [
+      ['De 74HC74 heeft twee geheugenvakjes: de 1 en de 2 van je getal. De ANDERS-poort (XOR) beslist wanneer de 2 omklapt.', 'Zonder geheugenvakjes is er niets om te tellen.'],
+      ['Elk blokje heeft eigen stroom nodig: plus rechtsboven, min linksonder.', 'Zonder stroom geven de blokjes geen antwoord.'],
+      ['Wissen en zetten werken op een 0, dus op plus doen ze niets. Ongebruikte poorten mogen niet loshangen.', 'Een losse ingang vangt storing op: de teller springt dan zomaar naar 0 of het blokje wordt warm.'],
+      ['Het vakje krijgt zijn eigen omgekeerde als nieuwe waarde. Bij elke tik klapt het dus om: 0, 1, 0, 1.', 'Zonder dit draadje weet het eerste vakje niet wat het moet bewaren.'],
+      ['Nieuw = oud ANDERS eerste: het tweede vakje klapt alleen om als het eerste op 1 staat.', 'Zonder de ANDERS-poort telt het tweede vakje niet mee en kom je niet verder dan 1.'],
+      ['De knop TEL is de klok voor beide vakjes tegelijk. De stroomrem (weerstand) houdt hem in rust op 0.', 'Zonder klok kijken de vakjes nooit en blijft de teller staan.'],
+      ['De lampjes (LED) laten het getal zien: rechts is 1 waard, links 2.', 'Zonder lampjes zie je niet tot hoever je geteld hebt.'],
+      VOEDING,
+    ],
+  },
+  'Op en af tellen zonder chip': {
+    intro: {
+      what: 'Je bouwt een teller die omhoog én omlaag kan tellen, uit twee geheugenvakjes en twee ANDERS-poorten. Zo werkt de 74HC193 van binnen, in het klein.',
+      happens: 'Met Richting op min telt de teller omhoog bij elke druk, met Richting op plus telt hij omlaag.',
+      plan: ['Twee blokjes met stroom.', 'Wissen, zetten en ongebruikte poorten vastzetten.', 'Het eerste vakje klapt om bij elke tik.', 'De richting en twee ANDERS-poorten.', 'De knop TEL, de lampjes en de voeding.'],
+      learn: 'Omlaag tellen is omhoog tellen met de vakjes omgedraaid. Eén ANDERS-poort met de richting doet dat omdraaien.',
+    },
+    steps: [
+      ['De 74HC74 heeft de twee vakjes van je getal. De 74HC86 heeft de ANDERS-poorten (XOR) die beslissen wat er omklapt.', 'Zonder geheugenvakjes is er niets om te tellen.'],
+      ['Elk blokje heeft eigen stroom nodig: plus rechtsboven, min linksonder.', 'Zonder stroom geven de blokjes geen antwoord.'],
+      ['Wissen en zetten werken op een 0, dus op plus doen ze niets. Ongebruikte poorten mogen niet loshangen.', 'Een losse ingang vangt storing op: de teller springt dan zomaar of het blokje wordt warm.'],
+      ['Het eerste vakje krijgt zijn eigen omgekeerde terug. Omhoog of omlaag: de 1 klapt altijd om.', 'Zonder dit draadje weet het eerste vakje niet wat het moet bewaren.'],
+      ['De eerste ANDERS-poort draait de 1 om als je omlaag telt.', 'Zonder richting telt de teller alleen omhoog.'],
+      ['De tweede ANDERS-poort: de 2 klapt om als de (eventueel omgedraaide) 1 op 1 staat.', 'Zonder deze poort telt de 2 niet mee.'],
+      ['De knop TEL is de klok voor beide vakjes tegelijk. De stroomrem (weerstand) houdt hem in rust op 0.', 'Zonder klok blijft de teller staan.'],
+      ['De lampjes (LED) laten het getal zien: rechts is 1 waard, links 2.', 'Zonder lampjes zie je niet waar de teller staat.'],
+      VOEDING,
+    ],
+  },
+  'De stappenteller zonder chip': {
+    intro: {
+      what: 'Je bouwt een stappenteller: een lichtje dat bij elke tik één lampje opschuift. Twee geheugenvakjes in een kring en vier EN-poorten. Zo werkt de 74HC4017 van binnen, met vier stappen in plaats van tien.',
+      happens: 'Bij elke druk op STAP gaat het volgende lampje aan en het vorige uit. Na stap 3 begint het weer bij 0.',
+      plan: ['Twee blokjes met stroom, wissen en zetten vast.', 'De kring tussen de twee vakjes.', 'De knop STAP voor beide vakjes.', 'Vier EN-poorten die elk één stand herkennen.', 'Vier lampjes en de voeding.'],
+      learn: 'Geheugenvakjes in een kring lopen langs vaste standen. Poorten herkennen elke stand en wijzen zo één stap aan.',
+    },
+    steps: [
+      ['De 74HC74 heeft de twee vakjes van de kring. De 74HC08 heeft vier EN-poorten (AND): één per stap.', 'Zonder vakjes onthoudt niemand bij welke stap je bent.'],
+      ['Elk blokje heeft eigen stroom nodig. Wissen en zetten werken op een 0, dus op plus doen ze niets.', 'Een losse ingang vangt storing op en dan springt het lichtje zomaar.'],
+      ['Het eerste vakje krijgt het omgekeerde van het tweede. Zo wordt het een kring met een draai.', 'Zonder kring geven de vakjes niets aan elkaar door en staat het lichtje stil.'],
+      ['De knop STAP is de klok voor beide vakjes tegelijk. De stroomrem (weerstand) houdt hem in rust op 0.', 'Zonder klok gebeurt er niets.'],
+      ['Elke EN-poort krijgt twee draadjes: van elk vakje de stand die bij zijn stap hoort.', 'Zonder deze draadjes weet geen enkel lampje wanneer het aan moet.'],
+      ['De lampjes (LED) laten zien bij welke stap je bent.', 'Zonder lampjes zie je de stappen niet.'],
+      VOEDING,
+    ],
+  },
   'Het lekkende emmertje': {
     intro: {
       what: 'Je bouwt één bit van het werkgeheugen van een laptop: een emmertje (condensator) dat een 1 vasthoudt, met een stroomdeurtje ervoor. Anders dan je geheugenvakje lekt dit emmertje langzaam leeg.',
