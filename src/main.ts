@@ -19,7 +19,8 @@ import { earn } from './rewards';
 import { renderPractice } from './practice';
 import { BoardPlan } from './board-plan';
 import { benchList } from './bench';
-import { mountBuddy, rememberBuddyLesson } from './buddy';
+import { buddyUrl, mountBuddy, rememberBuddyLesson } from './buddy';
+import { levelClick } from './level-switch';
 /**
  * Schakel: de lessen, het woordenboek en de navigatie. De andere schermen staan in pages.ts.
  * Een les loopt in vaste fasen: doel, proberen, voorspellen, bouwen, testen, snappen, verder.
@@ -50,14 +51,14 @@ import { pathOfLesson } from './paths';
 import { leaveCode, renderCodeLab, renderCodeLesson } from './code';
 import { renderSamen } from './samen';
 import { renderGroups } from './groep';
-import { levelPill, levelOf } from './levels';
+import { easierButton, levelPill, levelSwitch } from './levels';
 import { renderPuzzle } from './puzzle';
 import { boardExplorer, computerSim, renderAbout, renderCity, renderDiploma, renderWorkshop, renderHome, renderLearn, renderPath, renderLevel, renderMore, renderNews, renderOrder, renderProgress } from './pages';
 import { stepArts } from './step-art';
 import { termArt } from './term-art';
 import { wireTips } from './tips';
 import { digitSvg, metaBadges, ioFigure, loopFigure, partStrip, predictFigure, readAloud, screenHero, storyFigure } from './visuals';
-import { lessonGuide, $, C, LED_CSS, VERSION, install, uiIcon, lessonById, linkTerms, partRow, rich, save, store, view } from './shared';
+import { levelFor, lessonGuide, $, C, LED_CSS, VERSION, install, uiIcon, lessonById, linkTerms, partRow, rich, save, store, view } from './shared';
 import { newChipNote, priorKnowledge, renderGlossary, renderSearch, renderTerm, termSheet } from './begrippen';
 import { lang, setLang, t } from './i18n';
 import { answerButton, icon, watchIcons } from './icons';
@@ -149,7 +150,7 @@ function renderLesson(id: number, work?: 'real' | 'digital'): void {
   const found = lessonById(id);
   if (!found) return renderLearn();
   const L: Lesson = found;
-  const level = levelOf(store.level);
+  let level = levelFor(L.slug);
   /* Een les staat pas op Bezig als je echt begint (na het voorblad), niet als je hem alleen bekijkt. Zie remember() in render. */
   /* Een rondleiding laat onderdelen zien op het bord, zonder proberen en testen. */
   const tour = !!L.tour, built = L.steps.length > 0, last = L.steps.length - 1, next = C.lessons[C.lessons.indexOf(L) + 1];
@@ -238,7 +239,7 @@ function renderLesson(id: number, work?: 'real' | 'digital'): void {
 
   document.body.classList.add('lesmodus');
   view.innerHTML =
-    lessonTop('#pad-' + pathOfLesson(L).key, L.title, '') +
+    lessonTop('#pad-' + pathOfLesson(L).key, L.title, '', levelSwitch(level)) +
     '<div id="lesson-modes" class="stack"></div>' +
     '<div class="les-body">' + (built ? '<div class="stage" id="stage" hidden><div class="views"><button type="button" data-view="top">' + icon('grid') + t('Van boven') + '</button><button type="button" data-view="all">' + icon('cube') + t('Hele bord') + '</button></div><span class="hint">' + t('Sleep om te draaien') + '</span></div>' : '') +
     '<section id="card" class="stack"></section></div>';
@@ -269,7 +270,7 @@ function renderLesson(id: number, work?: 'real' | 'digital'): void {
       }
       case 'theorie': {
         const item = theoryItems[th];
-        return item.html + '<div class="row"><button class="btn" type="button" data-go="-1">' + icon('back') + t('Terug') + '</button><button class="btn primary" type="button" data-go="1">' + t('Verder') + icon('next') + '</button></div>' +
+        return item.html + easierButton('ontdekker', item.html, !!buddyUrl) + '<div class="row"><button class="btn" type="button" data-go="-1">' + icon('back') + t('Terug') + '</button><button class="btn primary" type="button" data-go="1">' + t('Verder') + icon('next') + '</button></div>' +
           '<p class="note"><button class="link" type="button" data-jump>' + icon('wrench') + (built && !tour ? t('Sla de theorie over en ga bouwen') : t('Sla de theorie over en ga proberen')) + '</button></p>';
       }
       case 'probeer':
@@ -316,7 +317,7 @@ function renderLesson(id: number, work?: 'real' | 'digital'): void {
             : '<div class="row"><button class="btn" type="button" data-help="no">' + t('Nee') + '</button><button class="btn primary" type="button" data-help="yes">' + t('Ja, dat zit goed') + '</button></div>') + '</div>';
       case 'snap': {
         const extra = (scene ? storyFigure(L) || ioFigure(L) : '') || loopFigure(L);
-        return buildReward + '<h2>' + t('Zo zit het') + '</h2>' + extra + snapSteps(L.snap) +
+        return buildReward + '<h2>' + t('Zo zit het') + '</h2>' + extra + snapSteps(L.snap) + easierButton(level, L.snap, !!buddyUrl) +
           '<h3>' + t('Zo heet het echt') + '</h3><p class="note">' + t('Tik op een kaartje om het echte woord te zien.') + '</p><div class="flips">' +
           L.names.map((n) => { const g = C.glossary[n]; return '<details class="flip"><summary><span>' + (g.kid ?? g.t) + '</span><b aria-hidden="true">?</b></summary><strong>' + g.t + '</strong><span>' + g.s + '</span><button class="link" type="button" data-term="' + n + '">' + icon('info') + t('Meer weten') + '</button></details>'; }).join('') +
           '</div><p class="note">' + t('Deze les heet in vaktaal: ') + L.tech + '.</p><div class="row"><button class="btn" type="button" data-go="-1">' + t('Terug') + '</button><button class="btn primary" type="button" data-done>' + t('Verder') + icon('next') + '</button></div>';
@@ -419,6 +420,7 @@ function renderLesson(id: number, work?: 'real' | 'digital'): void {
     const b = (e.target as HTMLElement).closest<HTMLElement>('button');
     if (!b || b.dataset.term || b.dataset.bit || b.dataset.c || b.closest('#computer') || b.closest('.widget, [data-course-demo], [data-theory-stairs], .course-quiz') || b.closest('#pb-ed') || !b.isConnected) return;
     const d = b.dataset;
+    if (levelClick(b, L.slug, (to) => { level = to; render(); })) return;
     if (d.work) { digital = d.work === 'digital'; helpAt = -1; helpFix = false; render(); return; }
     if ('screen' in d) { editExtra = !!d.screen; render(); return; }
     if ('speak' in d) { b.setAttribute('aria-pressed', String(readAloud(card, lang))); return; }

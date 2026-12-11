@@ -82,9 +82,9 @@ export function phaseBar(groups: PhaseGroup[], at: number, label: string): strin
 }
 
 /** De balk bovenin het lesscherm: sluiten (terug naar het pad), de titel en voorlezen. Het hoofdmenu is in een les weg. */
-export function lessonTop(home: string, title: string, bar: string): string {
+export function lessonTop(home: string, title: string, bar: string, level = ''): string {
   return '<div class="lestop"><div class="lestop-row"><a class="les-close" href="' + home + '" aria-label="' + t('Sluit de les') + '" title="' + t('Sluit de les') + '">' + icon('x') + '</a>' +
-    '<span class="les-title">' + title + '</span>' +
+    '<span class="les-title">' + title + '</span>' + level +
     ('speechSynthesis' in window ? '<button class="speak" type="button" data-speak aria-pressed="false" aria-label="' + t('Lees voor') + '" title="' + t('Lees voor') + '">' + icon('speak') + '</button>' : '') +
     '</div><div id="phase-slot">' + bar + '</div></div>';
 }

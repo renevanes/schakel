@@ -11,7 +11,7 @@ import type { Lesson } from './content/types';
 import { decode, encode } from './transfer';
 import { lang, t } from './i18n';
 import type { Program } from './code-core';
-import { applyLevel, levelOf, type Level } from './levels';
+import { applyLevel, chooseLevel, lessonLevel, levelOf, type Level } from './levels';
 import { niveausNl } from './content/niveaus';
 import { pack } from './lang-pack';
 
@@ -23,7 +23,7 @@ export interface TestLog { steps: boolean[]; result?: 'ok' | 'nok'; note?: strin
 /** done en order gebruiken de vaste naam (slug) van een les, zodat voortgang blijft kloppen als de volgorde verandert. */
 /** Waar je in een les was: de fase, de theoriekaart en de bouwstap, en hoeveel stapjes je van het totaal had. */
 export interface LessonAt { p: string; th: number; step: number; n: number; of: number }
-export interface Store { builder?: BuilderLog; practice?: PracticeLog; kit?: boolean; shopMode?: 'advies' | 'goedkoop' | 'weinig'; orderTouched?: boolean; extra?: Record<string, number>; orders?: Record<string, { status: 'besteld' | 'binnen'; at: string }>; seen?: Record<string, number>; done: Record<string, boolean>; have: Record<string, boolean>; test: Record<string, TestLog>; order: string[]; theory?: Record<string, number>; course?: Record<string, boolean>; pace?: 'rustig' | 'snel'; level?: Level; games?: Record<string, number>; started?: Record<string, number>; at?: Record<string, LessonAt>; code?: Record<string, Program>; robotWorld?: string }
+export interface Store { builder?: BuilderLog; practice?: PracticeLog; kit?: boolean; shopMode?: 'advies' | 'goedkoop' | 'weinig'; orderTouched?: boolean; extra?: Record<string, number>; orders?: Record<string, { status: 'besteld' | 'binnen'; at: string }>; seen?: Record<string, number>; done: Record<string, boolean>; have: Record<string, boolean>; test: Record<string, TestLog>; order: string[]; theory?: Record<string, number>; course?: Record<string, boolean>; pace?: 'rustig' | 'snel'; level?: Level; levels?: Record<string, Level>; games?: Record<string, number>; started?: Record<string, number>; at?: Record<string, LessonAt>; code?: Record<string, Program>; robotWorld?: string }
 
 const KEY = 'schakel.v4';
 export const store: Store = { done: {}, have: {}, test: {}, order: [] };
@@ -42,11 +42,18 @@ export function loadProfile(): void {
 } catch { /* zonder opslag werkt alles ook */ }
   setLevel(levelOf(store.level), false);
 }
-/** Kies een niveau per leeftijd: de lesteksten wisselen meteen mee. */
+/** Kies hoe de uitleg klinkt in alle lessen. Keuzes die je in losse lessen maakte vervallen. De lesteksten wisselen meteen mee. */
 export function setLevel(level: Level, keep = true): void {
-  applyLevel(C, lang === 'en' && pack.niveausEn ? pack.niveausEn : niveausNl, level);
-  if (keep) { store.level = level; save(); }
+  if (keep) { store.level = level; delete store.levels; save(); }
+  applyLevel(C, lang === 'en' && pack.niveausEn ? pack.niveausEn : niveausNl, (slug) => lessonLevel(store, slug));
 }
+/** Kies hoe de uitleg klinkt in één les (of programmeerles). Die les onthoudt het, en een nieuwe les begint ermee. */
+export function setLessonLevel(key: string, level: Level): void {
+  chooseLevel(store, key, level); save();
+  applyLevel(C, lang === 'en' && pack.niveausEn ? pack.niveausEn : niveausNl, (slug) => lessonLevel(store, slug));
+}
+/** Het niveau van een les of programmeerles. */
+export const levelFor = (key: string): Level => lessonLevel(store, key);
 loadProfile();
 /** Wie wil weten dat de voortgang veranderd is, zoals de synchronisatie met een Schakel-account. */
 export const afterSave: (() => void)[] = [];
