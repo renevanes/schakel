@@ -1,0 +1,19 @@
+/* Zo ziet het eruit: bordjes met onderdelen en de robotauto (code-preview.ts). */
+.ta .t-pico { fill: #2f7d4f; } .ta .t-esp { fill: #26313b; }
+.ta .t-led-part { stroke: var(--ink); stroke-width: 1.6; }
+.ta .t-sound { fill: none; stroke: var(--hl); stroke-width: 2.2; stroke-linecap: round; }
+.ta .t-servo-arm { fill: none; stroke: var(--hl); stroke-width: 5; stroke-linecap: round; }
+.ta .t-btn-up { fill: #8fa3b8; } .ta .t-btn-down { fill: var(--hl); }
+.ta .t-drop-wet { fill: #3d8bff; } .ta .t-drop-dry { fill: none; stroke: #8fa3b8; stroke-width: 2; }
+.ta .t-door { fill: var(--surface); stroke: var(--ink); stroke-width: 2; }
+.ta .t-floor { fill: var(--surface); stroke: var(--line, #c9d2da); stroke-width: 2; }
+.ta .t-trackline { fill: none; stroke: #26313b; stroke-width: 9; stroke-linecap: round; stroke-linejoin: round; opacity: .85; }
+.ta .t-flag { fill: #3fbf6b; opacity: .45; }
+.ta .t-wallline { stroke: #8a5a3c; stroke-width: 6; stroke-linecap: round; }
+.ta .t-trail { fill: none; stroke: var(--hl); stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 3 4; }
+.ta .t-car { fill: #ff4d3d; stroke: var(--ink); stroke-width: 1.4; }
+@media (prefers-reduced-motion: no-preference) {
+  .ta .t-trail { stroke-dasharray: 100 100; animation: ta-drive 5s linear infinite; }
+}
+@keyframes ta-drive { 0% { stroke-dashoffset: 100; } 80%, 100% { stroke-dashoffset: 0; } }
+.robot-art svg { max-height: 200px; }

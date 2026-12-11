@@ -3,8 +3,8 @@
  * Werkt zonder slepen, dus ook op een telefoon. De rekenkant staat in code-core.ts; de lessen in content/code-lessen.ts.
  */
 import { CAR, IMAGES, INPUT_PARTS, fillWifi, isEsp32, isMpy, isPico, PIN_SENSORS, ROBOT_SENSORS, type Kit, type PartKind, type Pin, type PinSensor, Runner, CodeError, SLOTS, type World, decodeProgram, emptyProgram, encodeProgram, toPython, type Expr, type ImageName, type Inputs, type Program, type Sensor, type Slot, type Stmt } from './code-core';
-import { type CodeInput, type CodeLessonDef, seen } from './content/code-lessen';
-import { artFigure, turns } from './term-art';
+import { type CodeInput, type CodeLessonDef } from './content/code-lessen';
+import { previewArt } from './code-preview';
 import { codeSet, findCodeLesson } from './paths';
 import { challengeOf, challengeSlug } from './content/uitdagingen';
 import { ROBOT_NOTE, ROBOT_WORLDS, robotWorld } from './content/robot-lessen';
@@ -369,28 +369,6 @@ const CODE_PHASES: CodePhase[] = ['doel', 'uitleg', 'probeer', 'test', 'extra'];
  * Nakijken en Verder (zo zit het, probeer ook, op je echte bordje). Snel slaat de uitleg over.
  * Alle schermen staan tegelijk in de pagina en alleen het huidige is zichtbaar, zodat het bordje blijft lopen en je blokken blijven staan.
  */
-/** Zo ziet het eruit: het voorbeeldprogramma een paar seconden laten lopen en de beelden op het lichtscherm om de beurt tonen. */
-function previewArt(L: CodeLessonDef): string {
-  if (L.world) return '';
-  const frames: string[] = [];
-  try {
-    const r = new Runner(JSON.parse(JSON.stringify(L.solution)) as Program, 1, undefined, L.kit);
-    frames.push(...seen(r, 3000, 50));
-    /* Daarna doen we wat de les vraagt: op de knoppen drukken, schudden, of een meting laag en hoog zetten. */
-    const range: Partial<Record<CodeInput, [number, number]>> = { temperatuur: [5, 30], licht: [10, 240], kompas: [0, 180], kantel: [-60, 60] };
-    for (const inp of L.inputs) {
-      if (inp === 'A' || inp === 'B') for (let i = 0; i < 2; i++) { r.press(inp); frames.push(...seen(r, 600, 50)); }
-      else if (inp === 'schud') { r.shake(); frames.push(...seen(r, 900, 50)); }
-      else for (const v of range[inp] ?? []) { r.set(inp, v); frames.push(...seen(r, 900, 50)); }
-    }
-  } catch { return ''; }
-  const shown = [...new Set(frames.filter((f) => f.includes('9')))].slice(0, 7);
-  if (!shown.length) return '';
-  const grid = (f: string): string => f.split(':').map((row, y) => [...row].map((v, x) => '<circle cx="' + (90 + x * 15) + '" cy="' + (30 + y * 15) + '" r="5" class="' + (v === '0' ? 'led-off' : 'led-on') + '"/>').join('')).join('');
-  const board = '<rect x="70" y="10" width="100" height="100" rx="10" class="mb"/>';
-  return artFigure(t('Zo ziet het eruit als het werkt.'), board + (shown.length > 1 ? turns(shown.map(grid)) : grid(shown[0])), true);
-}
-
 export function renderCodeLesson(slug: string): void {
   const found = findCodeLesson(slug);
   if (!found) { location.replace('#pad-programmeren'); return; }
