@@ -87,6 +87,7 @@ export const AI_LESSONS: PcLesson[] = [
     title: ['Leren van voorbeelden', 'Learning from examples'],
     goal: ['Zie hoe een neuron zijn gewichten zelf bijstelt, tot hij alle voorbeelden goed heeft.', 'See how a neuron adjusts its own weights, until it gets all examples right.'],
     learn: ['Leren is: gewichten een stapje bijstellen bij elke fout.', 'Learning is: nudging the weights a little at every mistake.'],
+    bouw: 'het-neuron-met-stroomremmen',
     cards: [
       { h: ['Niemand stelt het af', 'Nobody tunes it'], p: ['In het vorige proefje stelde jij de gewichten in. Bij een AI met miljarden gewichten kan dat niet met de hand. Daarom laat je het neuron leren van voorbeelden.', 'In the previous experiment you set the weights. For an AI with billions of weights that cannot be done by hand. That is why you let the neuron learn from examples.'] },
       { h: ['Bij elke fout een stapje', 'A small step at every mistake'], p: ['Het neuron doet een gok. Klopt die niet, dan schuift hij de gewichten een stapje: had hij ja moeten zeggen, dan komen de gewichten van de ingangen die aan stonden omhoog. Anders omlaag.', 'The neuron makes a guess. If it is wrong, it nudges the weights: if it should have said yes, the weights of the inputs that were on go up. Otherwise down.'] },

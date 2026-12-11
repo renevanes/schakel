@@ -6,7 +6,7 @@ import { lessonEstimate } from './lesson-guide';
  * Opmaak in teksten: <b>a5</b> markeert een gaatje, [[stroomrem|weerstand]] maakt
  * van het gewone woord een knop die de echte naam en uitleg laat zien.
  */
-import { BTN, BUCKET_TICKS, CAP, CHIP, DIGITS, LDR, LED, NPN, PWR, R, SEG, SEGMENTS, TG, W, num, numState, type State } from '../core';
+import { BTN, BUCKET_TICKS, CAP, CHIP, DIGITS, LDR, LED, NPN, POT, POT_HIGH, POT_LOW, PWR, R, SEG, SEGMENTS, TG, W, num, numState, type State } from '../core';
 import { uitleg } from './nl-uitleg';
 import { workshop } from "./workshop";
 import { calculator } from './rekenmachine';
@@ -70,6 +70,8 @@ const parts: Record<string, PartInfo> = withShops({
   c245: { what: 'Een poortje voor acht draadjes dat open of dicht kan. Dicht laat het de draadjes vrij voor een andere chip.', spec: '20 pootjes, DIP' },
   sram: { what: 'De geheugenchip van de computer van Schakel. Hij onthoudt ruim honderdduizend getallen; de computer gebruikt er 16.', spec: '32 pootjes, breed (600 mil)', note: 'Breder dan de andere blokjes: hij staat met zijn pootjes in kolom c en g.' },
   eeprom: { what: 'Geheugen dat blijft (EEPROM): onthoudt je programma ook als de stroom eraf gaat. Hij past op de plek van de geheugenchip.', spec: '28 pootjes, breed (600 mil)', note: 'Net zo breed als de geheugenchip: hij staat in kolom c en g, twee rijen lager.' },
+  c393: { what: 'Een vergelijker (comparator): kijkt welke van twee spanningen hoger is. Is plus hoger dan min, dan laat zijn uitgang los. Voor de bouwles Het neuron met stroomremmen.', spec: '8 pootjes, DIP' },
+  pot: { what: 'Een draaiknop (potmeter): een stroomrem die je zelf groter of kleiner draait. Het middelste pootje pakt een deel van de spanning, en dat deel kies jij.', spec: '10k, 3 pootjes op een rij', note: 'Knip de twee grote zijlipjes af, dan past hij in je prikbord.' },
   dupont: { what: 'Soepele draadjes met een pinnetje aan beide kanten. Daarmee verbind je prikborden die naast elkaar liggen.', spec: '20 cm, 10 stuks', note: 'Verpakking met 10 draadjes.' },
 });
 
@@ -128,6 +130,8 @@ const glossary: Record<string, Term> = {
 };
 
 const knopHulp = { q: 'Zit de knop over de middengleuf, met twee pootjes links en twee rechts?', fix: 'Trek de knop los, draai hem een kwartslag en druk hem opnieuw vast. Hij past maar op één manier goed.' };
+/** De som van het neuron met stroomremmen als deel van 5 volt: A en B door 10k, C door 4,7k. */
+const neuronSum = (s: State): number => ((s.A ? 1 / 10 : 0) + (s.B ? 1 / 10 : 0) + (s.C ? 1 / 4.7 : 0)) / (2 / 10 + 1 / 4.7);
 const voedingHulp = { q: 'Zit rood van de voeding in de plus-rij en zwart in de min-rij, en staat de voeding aan?', fix: 'Wissel rood en zwart om als ze verkeerd zitten, en zet de voeding aan.' };
 /** De getallen waarmee Rekenen tot 255 wordt nagerekend: de randen, elk bit apart en sommen waarbij de één doorreist. */
 const SOMMEN = [0, 1, 2, 4, 8, 15, 16, 32, 64, 100, 127, 128, 200, 255];
@@ -149,7 +153,7 @@ const raw: RawLesson[] = [
       { text: 'De [[knop|schakelaar]] heeft vier pootjes en past precies over de gleuf in het midden van het bord.', add: [BTN(16, 'T2')] },
       { text: 'Het [[stroomdeurtje|transistor]] is een zwart dopje met een platte kant en drie pootjes.', add: [NPN('h', 12)] },
       { text: 'Een [[zwart blokje|chip]] heeft pootjes aan twee kanten en staat over de middengleuf. Op de bovenkant staat zijn naam, bijvoorbeeld <b>74HC08</b>. Later maakt de 74HC14 van een druk één nette tik. De 74HC4017 telt die tikken en wijst de volgende opdracht aan. Voor de grote rekenmachine komen er nog drie bij: de 74HC32 zegt ja als minstens één ingang ja zegt, en de 74HC193 en de 74HC192 tellen omhoog en omlaag, tot 15 en tot 9. Het kleine schijfje met opschrift 104 is een keramische condensator van 100 nanofarad. Deze houdt de voeding bij een blokje stabiel.', add: [CHIP('74HC08', 22, 'T3')] },
-      { text: 'Voor De computer van Schakel komen er later vier blokjes bij. De <b>74HC157</b> is een kiezer: hij laat het ene of het andere getal door. De <b>74HC138</b> is een vertaler: van drie lampjes maakt hij één lijntje per getal. De <b>74HC245</b> is een poortje voor acht draadjes dat open of dicht kan. En de <b>AS6C1008</b> is de geheugenchip: een breed blokje met 32 pootjes dat heel veel getallen kan onthouden. Voor het toetsenbord komt de <b>74HC148</b> erbij: een toetsenchip die van acht toetsen één getal maakt. En het <b>lettervenster</b> (LCD) laat woorden zien: een plat schermpje met zestien pootjes op één rij. Later vervang je de geheugenchip door de <b>AT28C256</b>, een [[geheugen dat blijft|eeprom]] (EEPROM): die vergeet je programma niet als de stroom eraf gaat.', add: [CHIP('74HC157', 1, 'T5')] },
+      { text: 'Voor De computer van Schakel komen er later vier blokjes bij. De <b>74HC157</b> is een kiezer: hij laat het ene of het andere getal door. De <b>74HC138</b> is een vertaler: van drie lampjes maakt hij één lijntje per getal. De <b>74HC245</b> is een poortje voor acht draadjes dat open of dicht kan. En de <b>AS6C1008</b> is de geheugenchip: een breed blokje met 32 pootjes dat heel veel getallen kan onthouden. Voor het toetsenbord komt de <b>74HC148</b> erbij: een toetsenchip die van acht toetsen één getal maakt. En het <b>lettervenster</b> (LCD) laat woorden zien: een plat schermpje met zestien pootjes op één rij. Later vervang je de geheugenchip door de <b>AT28C256</b>, een [[geheugen dat blijft|eeprom]] (EEPROM): die vergeet je programma niet als de stroom eraf gaat. Voor het neuron met stroomremmen heb je de <b>LM393</b> nodig, een vergelijker (comparator) die kijkt welke van twee spanningen hoger is, en een <b>draaiknop</b> (potmeter): een stroomrem met drie pootjes die je zelf groter of kleiner draait.', add: [CHIP('74HC157', 1, 'T5')] },
       { text: 'Het [[emmertje|condensator]] is een rond busje met twee pootjes. Een lichte streep wijst naar de min-kant.', add: [CAP('a14', 'L-', 100)] },
       { text: 'De [[lichtsensor|ldr]] is een plat schijfje met een kronkellijn.', add: [LDR('j7', 'R-')] },
       { text: 'Het [[cijferschermpje|segment]] heeft zeven streepjes en een puntje. Het staat over de gleuf, met vijf pootjes aan elke kant.', add: [SEG(17, 'T4')] },
@@ -1053,6 +1057,45 @@ const raw: RawLesson[] = [
     simulate: true,
   },
   {
+    chapter: AI_CHAPTER_ID, title: 'Het neuron met stroomremmen', tech: 'Gewichten als stroomremmen, een drempel met een vergelijker',
+    goal: 'Bouw een neuron zonder rekenblok: drie ingangen met elk een gewicht (een stroomrem), opgeteld tot één spanning, en een vergelijker die ja zegt boven de drempel die jij met een draaiknop kiest.',
+    tryText: 'Zet de draaiknop laag. Zet alleen C aan: het lampje gaat aan, want C heeft een zwaar gewicht. Zet alleen A aan: uit. A en B samen: aan. Draai de knop nu hoog en probeer het opnieuw: nu moet C altijd meedoen, plus nog één.',
+    predict: { q: 'De draaiknop staat laag. Alleen A staat aan. Brandt het lampje?', opts: ['Nee, A weegt te licht in zijn eentje', 'Ja, elke ingang is genoeg', 'Alleen als de knop hoog staat'], a: 0, why: 'A gaat door een stroomrem van 10k: een licht gewicht. De som is maar ongeveer 1,2 volt, onder de drempel van 2 volt.', set: { A: true } },
+    steps: [
+      { text: 'Druk het [[blokje|chip]] <b>LM393</b> over de middengleuf met pootje 1 in <b>e10</b>. Inkeping naar rij 1. Dit is een vergelijker (comparator): hij kijkt welke van twee spanningen hoger is.', add: [CHIP('LM393', 10, 'U1')] },
+      { text: 'Geef het blokje stroom. Verbind onderaan de twee <b>plus-rijen</b> en de twee <b>min-rijen</b>. Draadje van <b>j10</b> naar rechts plus, en van <b>a13</b> naar links min. De tweede vergelijker gebruik je niet: zet zijn ingangen <b>j12</b> en <b>j13</b> op rechts min.', add: [W('L+:30', 'R+:30'), W('L-:29', 'R-:29'), W('j10', 'R+'), W('a13', 'L-'), W('j12', 'R-'), W('j13', 'R-')] },
+      { text: 'De drie ingangen zijn schakeldraadjes: A in <b>a2</b>, B in <b>a3</b> en C in <b>a4</b>. Het andere eind steek je in de <b>min-rij</b> (uit) of de <b>plus-rij</b> (aan).', add: [TG('a2', 'A', 'L'), TG('a3', 'B', 'L'), TG('a4', 'C', 'L')] },
+      { text: 'Nu de gewichten. Elke ingang gaat via een stroomrem naar rij 7: daar komen de stromen samen. A: [[stroomrem van 10k|r10k]] van <b>b2</b> naar <b>b7</b>. B: ook 10k, van <b>c3</b> naar <b>c7</b>. C: een kleinere stroomrem van 4,7k, van <b>d4</b> naar <b>d7</b>. Een kleinere stroomrem laat meer stroom door: C weegt dus zwaarder.', add: [R('b2', 'b7', 10000), R('c3', 'c7', 10000), R('d4', 'd7', 4700)] },
+      { text: 'Rij 7 is de som: een spanning tussen 0 en 5 volt. Breng hem naar de plus-ingang van de vergelijker: draadje van <b>a7</b> naar <b>a12</b>.', add: [W('a7', 'a12', 'yellow')] },
+      { text: 'De drempel. Zet de draaiknop (potmeter) met zijn drie pootjes in <b>a15</b>, <b>a16</b> en <b>a17</b>. Draadje van <b>b15</b> naar de <b>plus-rij</b> en van <b>b17</b> naar de <b>min-rij</b>. Het middelste pootje geeft een spanning die jij kiest: draadje van <b>c16</b> naar <b>c11</b>, de min-ingang van de vergelijker.', add: [POT('a', 15, 'T'), W('b15', 'L+'), W('b17', 'L-'), W('c16', 'c11', 'blue')] },
+      { text: 'De uitgang. De vergelijker kan zijn uitgang alleen naar min trekken. Zet daarom een [[stroomrem van 1k|r1k]] van de <b>plus-rij</b> naar <b>a10</b>. Lampje met de <b>lange poot in c10</b>, korte poot in de <b>min-rij</b>.', add: [R('L+', 'a10', 1000), LED('c10', 'L-', 'green', 'D1')] },
+      { text: 'Sluit de voeding aan: rood op plus, zwart op min.', add: [PWR('L')] },
+    ],
+    inputs: [{ id: 'A', label: 'A', kind: 'bit' }, { id: 'B', label: 'B', kind: 'bit' }, { id: 'C', label: 'C', kind: 'bit' }, { id: 'T', label: 'Draaiknop hoog', kind: 'bit' }],
+    logic: (s) => ({ D1: neuronSum(s) > (s.T ? POT_HIGH : POT_LOW) ? 1 : 0 }),
+    say: (s) => { const v = neuronSum(s) * 5, d = (s.T ? POT_HIGH : POT_LOW) * 5; return 'De som is ' + v.toFixed(1).replace('.', ',') + ' volt, de drempel ' + d.toFixed(0) + ' volt. ' + (v > d ? 'Boven de drempel: het neuron zegt ja.' : 'Onder de drempel: het neuron zegt nee.'); },
+    help: [
+      { q: 'Wijst de inkeping van het blokje naar rij 1, en zit pootje 1 in e10?', fix: 'Haal eerst de voeding los. Een omgekeerd blokje wordt heet. Draai het om en sluit de voeding weer aan.' },
+      { q: 'Heeft het blokje stroom: j10 naar plus en a13 naar min? En zijn de plus-rijen en de min-rijen onderaan verbonden?', fix: 'Zonder stroom vergelijkt het blokje niets.' },
+      { q: 'Zitten de drie stroomremmen goed: 10k bij A en B, 4,7k bij C, allemaal met één poot in rij 7?', fix: 'Kijk naar de kleurringen. 10k is bruin, zwart, oranje. 4,7k is geel, violet, rood.' },
+      { q: 'Gaat het middelste pootje van de draaiknop naar c11, en de buitenste pootjes naar plus en min?', fix: 'Zit de loper niet aan de vergelijker, dan is er geen drempel en doet het lampje raar.' },
+      { q: 'Zit de stroomrem van 1k tussen plus en de uitgang (rij 10)?', fix: 'Zonder die stroomrem kan de uitgang nooit hoog worden en blijft het lampje uit.' },
+      voedingHulp,
+    ],
+    snap: 'Elke ingang duwt stroom door zijn stroomrem naar rij 7. Een kleine stroomrem laat meer door: dat is een zwaar gewicht. Rij 6 wordt zo een gewogen gemiddelde van de ingangen: de som van het neuron. De vergelijker zegt ja als die som boven de drempel van de draaiknop komt. Dit is precies een neuron: ingang keer gewicht, optellen, en een drempel. De eerste neuronmachine, de perceptron uit 1958, hield zijn gewichten ook in draaiknoppen.',
+    names: ['weerstand', 'spanning'],
+    deeper: [
+      { level: 1, h: 'Rekenen met de som', p: 'A en B wegen 1 deel, C ruim 2 delen, samen ruim 4. Alleen A aan is ongeveer een kwart van 5 volt: 1,2 volt. A en B samen 2,4 volt. C alleen 2,6 volt. Met de knop laag ligt de drempel op 2 volt, hoog op 3 volt.' },
+      { level: 2, h: 'Waarom een stroomrem naar plus?', p: 'De uitgang van de LM393 is een stroomdeurtje naar min (open collector). Zegt hij nee, dan trekt hij de uitgang naar min en gaat het lampje uit. Zegt hij ja, dan laat hij los en duwt de stroomrem van 1k stroom door het lampje.' },
+      { level: 2, h: 'En leren?', p: 'Dit neuron leert niet zelf: jij kiest de gewichten met stroomremmen en de drempel met de knop. Een computer die leert, verandert die getallen na elke fout een klein beetje. In het pad Van opdracht tot AI zie je hoe.' },
+    ],
+    challenge: 'Maak een neuron dat alleen ja zegt als alle drie aan staan. Welke stand van de draaiknop heb je nodig, of welke stroomrem wissel je?',
+    coach: 'Laat drie mensen stemmen, maar één stem telt dubbel. Wie heeft het meeste te zeggen? Dat is het gewicht.',
+    parts: [['bb', 1], ['c393', 1], ['pot', 1], ['led', 1], ['res', 1], ['wire', 1], ['pwr', 1]],
+    checks: [{ same: [['@U1.3', 'b7'], ['@U1.2', 'b16'], ['@U1.8', 'L+'], ['@U1.4', 'L-'], ['@U1.1', 'c10']], links: [['a2', 'b7', 'res', 10000], ['a3', 'b7', 'res', 10000], ['a4', 'b7', 'res', 4700], ['L+', 'a10', 'res', 1000]], diff: [['L+', 'L-']] }],
+    simulate: true,
+  },
+  {
     chapter: 6, title: 'De bel voor en achter', tech: 'Een OF-poort (OR) uit losse stroomdeurtjes',
     goal: 'Maak een lampje dat aangaat als iemand aanbelt bij de voordeur, bij de achterdeur of bij allebei. Zonder blokje, alleen met stroomdeurtjes.',
     tryText: 'Druk op Voordeur, dan op Achterdeur, dan op allebei. Het lampje gaat aan zodra er minstens één knop is ingedrukt.',
@@ -1767,7 +1810,7 @@ const raw: RawLesson[] = [
  * De lessen zijn genummerd in de volgorde waarin ze hier staan. Lessen die later zijn toegevoegd krijgen een eigen
  * nummer, zodat de adressen (#les-N) van bestaande lessen gelijk blijven.
  */
-const NEW_IDS: Record<string, number> = { 'cijfers-op-een-schermpje': 21, 'de-teller': 22, 'de-computer-op-je-scherm': 23, 'de-omkeerder': 24, 'het-rustlampje': 25, 'het-slot-zonder-chip': 26, 'rekenen-tot-255': 27, 'het-lekkende-emmertje': 40, 'het-neuron': 44, 'de-bel-voor-en-achter': 45, 'de-traplamp-zonder-chip': 46, 'de-traplamp-uit-vier-nen-poorten': 47, 'optellen-zonder-chip': 48, 'onthouden-zonder-chip': 49, 'het-geheugenvakje-zonder-chip': 50, 'een-geheugen-met-twee-plekken': 51, 'de-teller-zonder-chip': 52, 'op-en-af-tellen-zonder-chip': 53, 'de-stappenteller-zonder-chip': 54, 'de-kiezer-zonder-chip': 55, 'de-vertaler-zonder-chip': 56, 'de-toetsenchip-zonder-chip': 57, 'het-cijferblokje-zonder-chip': 58, 'het-poortje-zonder-chip': 59, 'de-volle-opteller-zonder-chip': 61, 'de-tikker-zonder-555': 62, 'het-berichtje-over-de-draad': 60 };
+const NEW_IDS: Record<string, number> = { 'cijfers-op-een-schermpje': 21, 'de-teller': 22, 'de-computer-op-je-scherm': 23, 'de-omkeerder': 24, 'het-rustlampje': 25, 'het-slot-zonder-chip': 26, 'rekenen-tot-255': 27, 'het-lekkende-emmertje': 40, 'het-neuron': 44, 'het-neuron-met-stroomremmen': 63, 'de-bel-voor-en-achter': 45, 'de-traplamp-zonder-chip': 46, 'de-traplamp-uit-vier-nen-poorten': 47, 'optellen-zonder-chip': 48, 'onthouden-zonder-chip': 49, 'het-geheugenvakje-zonder-chip': 50, 'een-geheugen-met-twee-plekken': 51, 'de-teller-zonder-chip': 52, 'op-en-af-tellen-zonder-chip': 53, 'de-stappenteller-zonder-chip': 54, 'de-kiezer-zonder-chip': 55, 'de-vertaler-zonder-chip': 56, 'de-toetsenchip-zonder-chip': 57, 'het-cijferblokje-zonder-chip': 58, 'het-poortje-zonder-chip': 59, 'de-volle-opteller-zonder-chip': 61, 'de-tikker-zonder-555': 62, 'het-berichtje-over-de-draad': 60 };
 let counted = 0;
 const lessons: Lesson[] = raw.map((l) => {
   const u = uitleg[l.title];

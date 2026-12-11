@@ -83,7 +83,7 @@ export const PATHS: PathDef[] = [
   {
     key: 'ai', title: t('Van opdracht tot AI'), sub: t('Van jouw acht opdrachten naar apps, besturingssystemen en kunstmatige intelligentie'), icon: 'brain',
     chapters: [AI_CHAPTER_ID], planned: [],
-    needs: t('Alles kan op het scherm. Voor de bouwles Het neuron gebruik je een prikbord, drie knoppen, een lampje en twee blokjes.'),
+    needs: t('Alles kan op het scherm. Voor de bouwles Het neuron gebruik je een prikbord, drie knoppen, een lampje en twee blokjes. Voor Het neuron met stroomremmen komen er een vergelijker (LM393), een draaiknop en een paar stroomremmen bij.'),
     learn: t('Hoe woorden code worden, hoe je laptop veel programma’s tegelijk draait en hoe AI leert, zodat je AI laat programmeren en zelf controleert.'), after: ['jouw-programma'],
   },
   {

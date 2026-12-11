@@ -658,6 +658,34 @@
           "nagekeken": "2026-12-11"
         }
       ]
+    },
+    "c393": {
+      "naam": "Blokje LM393",
+      "merk": "Texas Instruments",
+      "typenummer": "LM393N",
+      "aanbod": [
+        {
+          "winkel": "TME",
+          "url": "https://www.tme.eu/nl/details/lm393n_nopb/tht-comparators/texas-instruments/",
+          "prijs": 0.75,
+          "bestelnummer": "LM393N/NOPB",
+          "nagekeken": "2026-12-11",
+          "opVoorraad": true
+        }
+      ]
+    },
+    "pot": {
+      "naam": "Draaiknop (potmeter 10k)",
+      "typenummer": "RV09-10K",
+      "aanbod": [
+        {
+          "winkel": "TinyTronics",
+          "url": "https://www.tinytronics.nl/en/components/resistors/potentiometers/10k%CF%89-potmeter-type-rv09",
+          "prijs": 0.35,
+          "bestelnummer": "001720",
+          "nagekeken": "2026-12-11"
+        }
+      ]
     }
   }
 }
