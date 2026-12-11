@@ -1312,3 +1312,12 @@ fieldset.field-group .check { font-weight: 400; }
 .chip-card .kicker .ic { width: 18px; height: 18px; }
 .new-chips { border-color: var(--brand); }
 .overline { text-decoration: overline; }
+/* Een chipnaam zegt altijd wat de chip is: 74HC86 · vier ANDERS-poorten. */
+.chip-kid { font-size: .85em; font-weight: 400; color: var(--muted); }
+.word .chip-kid { color: inherit; }
+.chip-name { font: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; text-align: left; display: inline-flex; flex-wrap: wrap; align-items: baseline; gap: 0 4px; }
+.chip-name b { color: var(--brand); border-bottom: 2px dotted var(--brand); }
+.chip-name small { color: var(--muted); font-size: .85em; }
+.chip-grab { font: inherit; background: none; border: 0; padding: 0; cursor: pointer; max-width: 110px; text-align: center; }
+.chip-grab .chip-kid { font-size: 11px; font-weight: 400; line-height: 1.2; }
+.bench-list summary .chip-kid { margin-left: 6px; }

@@ -198,3 +198,11 @@ export const chipGlossary = (lang: 'nl' | 'en'): Record<string, Term> =>
 /** De schrijfwijzen waaronder een chip in een tekst staat. */
 export const chipWords = (): Record<string, { nl: string[]; en: string[] }> =>
   Object.fromEntries(CHIP_INFO.map((c) => { const w = [c.type, ...(c.also ?? [])]; return [c.id, { nl: w, en: w }]; }));
+
+/** Wat een chip is, in een paar woorden, zonder 'blokje met': 74HC86 → vier ANDERS-poorten. Leeg als de chip onbekend is. */
+export const chipShortOf = (type: string, lang: 'nl' | 'en'): string => chipByType(type)?.[lang].kid.replace(/^(blokje met|block with) /, '') ?? '';
+/** Wat achter een chipnaam in lopende tekst komt, zodat hij meteen zegt wat hij is. Niets als dat er al staat. */
+export const chipNote = (id: string, after: string, lang: 'nl' | 'en'): string => {
+  const c = chipById(id);
+  return c && !/^\s*\(/.test(after) ? ' (' + chipShortOf(c.type, lang) + ')' : '';
+};

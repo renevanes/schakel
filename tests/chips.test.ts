@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'vitest';
+import { readFileSync } from 'node:fs';
 import { nl } from '../src/content/nl';
 import { en } from '../src/content/en';
 import { theoryModules } from '../src/content/theorie';
@@ -59,5 +60,31 @@ describe('geen les noemt een chip zonder uitleg', () => {
     const later = les('het-getal-dat-blijft-staan');
     expect(newChips(map, later).map((c) => c.type).sort()).toEqual(['74HC175', '74HC574']);
     expect(priorTerms(map, later, lessons).map((p) => p.term)).toContain('hc74');
+  });
+});
+
+describe('een chipnaam zegt overal wat de chip is', () => {
+  it('elke chip heeft een korte omschrijving in beide talen', async () => {
+    const { chipShortOf } = await import('../src/content/chips');
+    for (const c of CHIP_INFO) for (const l of ['nl', 'en'] as const) {
+      const s = chipShortOf(c.type, l);
+      expect(s.length, c.type + ' ' + l).toBeGreaterThan(4);
+      expect(s.length, c.type + ' ' + l).toBeLessThanOrEqual(40);
+      expect(s, c.type).not.toMatch(/^(blokje met|block with)/);
+    }
+  });
+  it('in lopende tekst komt de omschrijving achter de naam, tenzij die er al staat', async () => {
+    const { chipNote } = await import('../src/content/chips');
+    expect(chipNote('hc86', ' op het bord', 'nl')).toBe(' (vier ANDERS-poorten)');
+    expect(chipNote('hc86', ' (vier ANDERS-poorten)', 'nl')).toBe('');
+    expect(chipNote('hc86', ' · poot 1 in e2', 'nl')).toBe(' (vier ANDERS-poorten)');
+    expect(chipNote('xor', ' op het bord', 'nl')).toBe('');
+  });
+  it('de bouwstappen noemen bij elke chip wat hij is', () => {
+    for (const L of nl.lessons) for (const s of L.steps) for (const m of s.text.matchAll(/(74HC\d+|NE555) · poot 1/g)) expect(s.text, L.slug).toContain(m[1] + ' (');
+  });
+  it('elke plek die een chip laat zien, gebruikt de omschrijving', () => {
+    const files = ['src/bench.ts', 'src/visuals.ts', 'src/proefbord.ts', 'src/proefbord-core.ts', 'src/board-plan.ts', 'src/shared.ts', 'src/begrippen.ts'];
+    for (const f of files) expect(readFileSync(f, 'utf8'), f).toMatch(/chipShort|chipTag|chipNote/);
   });
 });

@@ -1,4 +1,5 @@
 import { lessonEstimate } from './lesson-guide';
+import { chipShortOf } from './chips';
 import {
   BTN,
   CAP,
@@ -80,7 +81,7 @@ class Layout {
     const text = parts.map((p) => {
       switch (p.t) {
         case 'chip':
-          return p.id + ' · ' + p.type + ' · ' + (en ? 'pin 1 in ' : 'poot 1 in ') + hole('e' + p.row);
+          return p.id + ' · ' + p.type + ' (' + chipShortOf(p.type, en ? 'en' : 'nl') + ') · ' + (en ? 'pin 1 in ' : 'poot 1 in ') + hole('e' + p.row);
         case 'wire':
           return p.toggle
             ? p.toggle +

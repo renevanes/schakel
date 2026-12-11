@@ -2,7 +2,7 @@
  * Hoe een chip eruitziet op zijn eigen scherm, in het uitlegvel en op het kaartje Nieuw blokje:
  * een tekening van de pootjes met hun namen, en de lagen waaruit hij van binnen bestaat.
  */
-import { CHIP_INFO, type ChipInfo } from './content/chips';
+import { CHIP_INFO, chipShortOf, type ChipInfo } from './content/chips';
 import { lang, t } from './i18n';
 import { icon } from './icons';
 
@@ -56,3 +56,47 @@ export function chipLessonCard(c: ChipInfo): string {
 }
 
 export const allChips = (): ChipInfo[] => CHIP_INFO;
+
+/** Wat een chip is, in een paar woorden: 74HC86 → vier ANDERS-poorten. Leeg als de chip onbekend is. */
+export const chipShort = (type: string): string => chipShortOf(type, lang);
+/** Een chipnaam die altijd zegt wat hij is, en die je aantikt voor het chipscherm. */
+export const chipTag = (type: string, prefix = ''): string => {
+  const c = CHIP_INFO.find((x) => x.type === type);
+  return c ? '<button class="chip-name" type="button" data-term="' + c.id + '">' + prefix + '<b>' + c.type + '</b> <small>' + chipShort(type) + '</small></button>' : prefix + type;
+};
+
+/* ---------- Overal op het scherm: een chipnaam zegt wat hij is ---------- */
+const CHIP_RE = new RegExp('(?<![\\w-])(' + CHIP_INFO.map((c) => c.type).join('|') + ')(?![\\w-])');
+const SKIP_CHIPS = 'svg, button, a, textarea, input, select, option, title, script, style, code, .chip-kid, [data-term], .pinout, .chip-card h2, .chip-layers';
+const BLOCK = 'p, li, summary, td, th, label, figcaption, h1, h2, h3, h4, dd, dt, .grab-item, section, div';
+/**
+ * Zoek chipnamen in gewone tekst die niet zeggen wat de chip is, en zet er de omschrijving achter:
+ * 74HC86 (vier ANDERS-poorten). Je tikt hem aan voor het chipscherm. Eén keer per alinea is genoeg.
+ */
+export function annotateChips(root: ParentNode): void {
+  const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
+  const hits: { node: Text; type: string; at: number }[] = [];
+  const seen = new Map<Element, Set<string>>();
+  for (let n = walker.nextNode() as Text | null; n; n = walker.nextNode() as Text | null) {
+    const m = CHIP_RE.exec(n.data);
+    if (!m) continue;
+    const el = n.parentElement;
+    if (!el || el.closest(SKIP_CHIPS)) continue;
+    const block = el.closest(BLOCK) ?? el, short = chipShort(m[1]);
+    if (!short || (block.textContent ?? '').includes(short)) continue;
+    const done = seen.get(block) ?? new Set<string>();
+    if (done.has(m[1])) continue;
+    done.add(m[1]); seen.set(block, done);
+    hits.push({ node: n, type: m[1], at: m.index });
+  }
+  for (const { node, type, at } of hits) {
+    const c = CHIP_INFO.find((x) => x.type === type)!, rest = node.splitText(at), after = rest.splitText(type.length);
+    /* In een label of samenvatting geen knop: daar doet een tik al iets anders. */
+    const plain = !!node.parentElement?.closest('label, summary');
+    const el = document.createElement(plain ? 'span' : 'button');
+    if (!plain) { (el as HTMLButtonElement).type = 'button'; el.className = 'word chip-auto'; el.dataset.term = c.id; }
+    el.innerHTML = type + ' <small class="chip-kid">(' + chipShort(type) + ')</small>';
+    rest.replaceWith(el);
+    void after;
+  }
+}

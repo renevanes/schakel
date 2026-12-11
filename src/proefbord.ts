@@ -14,6 +14,8 @@ const doneStore = () => progress.done;
 import { partArt } from './art';
 import { kindTag, workModes } from './lesson-kind';
 import { icon } from './icons';
+import { chipShort } from './chip-view';
+import { chipByType } from './content/chips';
 import type { Stage } from './stage';
 import { decodeBoard, encodeBoard } from './board-share';
 import { galleryOffer, wireGalleryOffer } from './galerij';
@@ -309,7 +311,7 @@ export function renderProefbord(start: number | { lesson: Lesson; mode: 'bouw' |
     const chips = ['74HC08', '74HC00', '74HC86', ...(lesson ? allParts(lesson).filter((p): p is Extract<Part, { t: 'chip' }> => p.t === 'chip').map((p) => p.type) : [])];
     return [['wire', t('Draadje'), W('a1', 'a4', 'orange')], ['res:220', t('Stroomrem 220'), R('a1', 'a5', 220)], ['res:1000', t('Stroomrem 1k'), R('a1', 'a5', 1000)], ['res:10000', t('Stroomrem 10k'), R('a1', 'a5', 10000)],
       ['led', t('Lampje'), LED('a1', 'a2', 'red', 'D')], ['btn', t('Knop'), BTN(1, 'K')], ['npn', t('Stroomdeurtje'), NPN('a', 1)],
-      ...[...new Set(chips)].map((c): [string, string, Part] => ['chip:' + c, c, CHIP(c as ChipType, 1, 'U')])];
+      ...[...new Set(chips)].map((c): [string, string, Part] => ['chip:' + c, c + (chipShort(c) ? ' · ' + chipShort(c) : ''), CHIP(c as ChipType, 1, 'U')])];
   };
   /** Wat een onderdeel doet en hoe je het neerzet, voor het voorbeeld naast de lijst. */
   const about = (p: Part): string => {
@@ -319,7 +321,7 @@ export function renderProefbord(start: number | { lesson: Lesson; mode: 'bouw' |
       case 'led': return t('Geeft licht als de stroom van het lange pootje (plus) naar het korte pootje (min) loopt. Tik eerst op het gaatje voor het lange pootje.');
       case 'btn': return t('Verbindt zijn bovenste en onderste pootjes zolang je hem indrukt. Hij staat over de gleuf in het midden, in kolom e en f.');
       case 'npn': return t('Een schakelaar zonder knop. Een klein stroompje op de middelste poot laat stroom door van de bovenste naar de onderste poot. Drie pootjes onder elkaar.');
-      case 'chip': return (p.type === '74HC08' ? t('Vier EN-poorten in één blokje. ') : p.type === '74HC00' ? t('Vier NIET-EN-poorten in één blokje. ') : p.type === '74HC86' ? t('Vier ANDERS-poorten (XOR) in één blokje: de uitgang is 1 als precies één ingang 1 is. ') : '') +
+      case 'chip': return (chipByType(p.type) ? chipByType(p.type)![lang].s + ' ' : '') +
         t('Een blokje staat over de gleuf, met pootje 1 bij het kuiltje in kolom e. Het hoogste pootje gaat naar plus, het pootje linksonder naar min.');
       case 'cap': return t('Een emmertje voor stroom: het loopt vol en weer leeg. Bij een groot emmertje gaat het lange pootje naar plus.');
       case 'ldr': return t('Een stroomrem die verandert met het licht. Veel licht: weinig remmen.');

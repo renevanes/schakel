@@ -6,6 +6,7 @@ import changelog from '../changelog.json';
 import { nl } from './content/nl';
 import { thumb } from './art';
 import { caseOk, termMatcher } from './begrippen-core';
+import { chipNote } from './content/chips';
 import type { Lesson } from './content/types';
 import { decode, encode } from './transfer';
 import { lang, t } from './i18n';
@@ -152,11 +153,15 @@ export function linkTerms(html: string, skip: string[] = []): string {
       return part;
     }
     if (!part.trim() || stack.some((tg) => SKIP.has(tg))) return part;
-    return part.replace(re, (found: string) => {
+    return part.replace(re, (...args: unknown[]) => {
+      /* Na de vangroepen komen de plek van de treffer en de hele tekst. */
+      const found = args[0] as string, i = args.map((a) => typeof a).lastIndexOf('number'), at = args[i] as number, whole = args[i + 1] as string;
       const low = found.toLowerCase(), id = key.get(low);
       if (!id || done.has(id) || !caseOk(found, original.get(low) ?? found)) return found;
       done.add(id);
-      return '<button class="word auto" type="button" data-term="' + id + '">' + found + '</button>';
+      /* Een chipnaam zegt meteen wat de chip is: 74HC86 (vier ANDERS-poorten). Tenzij dat er al tussen haakjes achter staat. */
+      const note = chipNote(id, whole.slice(at + found.length), lang), what = note ? ' <small class="chip-kid">' + note.trim() + '</small>' : '';
+      return '<button class="word auto" type="button" data-term="' + id + '">' + found + what + '</button>';
     });
   }).join('');
 }

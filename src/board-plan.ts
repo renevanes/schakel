@@ -1,5 +1,6 @@
 import { CHIPS, chipRows, isSip, isWide, terminals, type Circuit, type Hole, type Leds, type Part, type State } from './core';
 import { t } from './i18n';
+import { chipShort } from './chip-view';
 
 const columns = ['L+', 'L-', 'a', 'b', 'c', 'd', 'e', 'f', 'g', 'h', 'i', 'j', 'R+', 'R-'];
 /** Elk bord is 260 breed; borden liggen naast elkaar. */
@@ -144,7 +145,9 @@ export class BoardPlan {
         ((ax + x(isSip(p.type) ? 'e' : isWide(p.type) ? 'g' : 'f', a.board)) / 2) +
         ' ' +
         (ay + h / 2) +
-        ') rotate(-90)" text-anchor="middle" font-size="7" fill="white">' +
+        ') rotate(-90)" text-anchor="middle" font-size="7" fill="white"><title>' +
+        p.type + (chipShort(p.type) ? ': ' + chipShort(p.type) : '') +
+        '</title>' +
         p.type +
         '</text>'
       );
