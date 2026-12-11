@@ -6,6 +6,7 @@ import { lang, t } from './i18n';
 import { answerButton } from './icons';
 import { save, store } from './shared';
 import { lessonModules, theoryCard } from './theory';
+import { newChipCards } from './begrippen';
 import type { Pace, TheoryItem } from './lesson-kind';
 export { skipped } from './lesson-kind';
 import './course.css';
@@ -30,6 +31,8 @@ export function setPace(to: Pace): void { store.pace = to; save(); }
 
 export function lessonTheory(L: Lesson): TheoryItem[] {
   const items: TheoryItem[] = [], ch = lessonChapter(L), guide = ch && beginner[ch.key];
+  /* Een blokje dat in deze les voor het eerst op het bord komt, krijgt eerst zijn eigen kaartje. */
+  for (const c of newChipCards(L)) items.push({ kind: 'uitleg', label: c.label, html: c.html });
   if (ch && guide) guide.steps.forEach((part, n) => items.push({ kind: 'uitleg', label: word(part.title), html:
     '<section class="card stack"><h2 tabindex="-1">' + copy(part.title) + '</h2>' + stepPicture(ch.key, n) + '<p>' + copy(part.body) +
     '</p>' + (part.term ? '<p class="course-term">' + copy(part.term) + '</p>' : '') + '</section>' }));

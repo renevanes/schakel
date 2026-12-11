@@ -55,7 +55,7 @@ import { renderPuzzle } from './puzzle';
 import { boardExplorer, computerSim, renderAbout, renderCity, renderDiploma, renderWorkshop, renderHome, renderLearn, renderPath, renderLevel, renderMore, renderNews, renderOrder, renderProgress } from './pages';
 import { digitSvg, metaBadges, ioFigure, loopFigure, partStrip, predictFigure, readAloud, screenHero, storyFigure } from './visuals';
 import { lessonGuide, $, C, LED_CSS, VERSION, install, uiIcon, lessonById, linkTerms, partRow, rich, save, store, view } from './shared';
-import { priorKnowledge, renderGlossary, renderSearch, renderTerm, termSheet } from './begrippen';
+import { newChipNote, priorKnowledge, renderGlossary, renderSearch, renderTerm, termSheet } from './begrippen';
 import { lang, setLang, t } from './i18n';
 import { answerButton, icon, watchIcons } from './icons';
 import { rebuilt } from './content/nagebouwd';
@@ -232,7 +232,7 @@ function renderLesson(id: number, work?: 'real' | 'digital'): void {
         const hero = lessonScene(L,st,out,sam.floor,false,false) || ioFigure(L) || storyFigure(L) || screenHero(L) || loopFigure(L);
         return '<div class="les-cover"><div class="cover-text stack"><div class="row pills"><span class="pill">' + t('Les ') + (C.lessons.indexOf(L) + 1) + '</span>' + (L.own ? '<span class="pill own">' + t('Je bouwt hier zelf wat er in een chip zit') + '</span>' : '') + (store.done[L.slug] ? '<span class="pill ok">' + t('Klaar') + '</span>' : '') + '<a class="pill level-pill" href="#niveau">' + levelName(level) + '</a></div>' +
           '<h1>' + L.title + '</h1>' + (level !== 'ontdekker' ? '<p class="tech-name">' + L.tech + '</p>' : '') + '<p class="lead">' + L.goal + '</p>' + (level !== 'ontdekker' ? '<p class="learn-line"><b>' + t('Dit leer je: ') + '</b>' + L.intro.learn + '</p>' : '') +
-          metaBadges(L, true) + priorKnowledge(L) +
+          metaBadges(L, true) + newChipNote(L) + priorKnowledge(L) +
           '<div class="cover-start stack"><button class="btn primary big" type="button" data-go="1">' + icon('play') + (store.done[L.slug] ? t('Doe de les opnieuw') : t('Start de les')) + '</button>' +
           (theoryItems.length ? '<div class="pace-toggle" role="group" aria-label="' + t('Hoe wil je beginnen?') + '">' +
             '<button type="button" data-pace="rustig" aria-pressed="' + (pace() === 'rustig') + '">' + icon('book') + t('Met alle uitleg') + '</button>' +

@@ -1286,3 +1286,29 @@ fieldset.field-group .check { font-weight: 400; }
 #gmore .ic { width: 18px; height: 18px; }
 .term-tabs button { display: inline-flex; align-items: center; gap: 6px; }
 .term-tabs .ic { width: 18px; height: 18px; flex: none; }
+
+/* Chips: pootjes, van binnen en het kaartje Nieuw blokje */
+.pinout { width: 100%; max-width: 300px; height: auto; display: block; margin: 0 auto; font-family: inherit; }
+.pinout.small { max-width: 220px; }
+.pinout.sip { max-width: 520px; }
+.pinout .body { fill: #2b2f36; }
+.pinout .glass { fill: #9fd36b; }
+.pinout .notch { fill: var(--surface, #fff); }
+.pinout .name { fill: #fff; font-size: 13px; font-weight: 700; letter-spacing: .04em; }
+.pinout .sip .name, .pinout.sip .name { fill: #1d3b10; }
+.pinout .leg { fill: #b8bec7; }
+.pinout .leg.plus { fill: var(--plus, #d33c3c); }
+.pinout .leg.min { fill: var(--min, #3c6fd3); }
+.pinout .no { fill: #c9ced6; font-size: 9px; }
+.pinout .pin { fill: var(--ink, #222); font-size: 12px; font-weight: 600; }
+.chip-split { display: grid; gap: 12px; align-items: start; }
+@media (min-width: 700px) { .chip-split { grid-template-columns: 1fr minmax(220px, 300px); } }
+.chip-layers { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 6px; }
+.chip-layers li { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; padding: 8px 10px; border-radius: 10px; background: var(--surface); border: 1px solid var(--line); }
+.chip-layers li:first-child { border-color: var(--brand); }
+.chip-layers li span { color: var(--muted, #666); }
+.chip-layers .ic { width: 16px; height: 16px; color: var(--brand); transform: rotate(90deg); }
+.chip-card .kicker { display: flex; align-items: center; gap: 6px; }
+.chip-card .kicker .ic { width: 18px; height: 18px; }
+.new-chips { border-color: var(--brand); }
+.overline { text-decoration: overline; }

@@ -2,8 +2,11 @@
  * De begrippenlijst, het scherm per begrip, de zoekfunctie en het uitlegvel dat opent als je op een woord tikt.
  * De rekenkern (welke begrippen waar staan, zoeken) staat in begrippen-core.ts.
  */
-import { fold, pathLessons, priorTerms, related, search, searchItems, snippet, termMap, type HitKind, type SearchItem, type TermMap } from './begrippen-core';
+import { fold, newChips, pathLessons, priorTerms, related, search, searchItems, snippet, termMap, type HitKind, type SearchItem, type TermMap } from './begrippen-core';
 import { TERM_MODULE } from './content/term-links';
+import { chipById } from './content/chips';
+import { DIEP_LESSONS } from './content/diep-lessen';
+import { chipLayers, chipLessonCard, chipPinout, pinText } from './chip-view';
 import type { Lesson } from './content/types';
 import { lang, t } from './i18n';
 import { icon } from './icons';
@@ -39,6 +42,7 @@ export function renderGlossary(): void {
   view.innerHTML = '<section class="stack"><h1>' + t('Begrippen') + '</h1><p class="lead">' + t('Elk woord in gewone taal, met waar je het leert en waar het mee samenhangt.') + '</p>' +
     searchBox('', t('Zoek een woord, bijvoorbeeld stroomrem')) +
     '<nav class="letters" aria-label="' + t('Beginletter') + '"><button type="button" data-letter="" aria-pressed="' + (letter === '') + '">' + t('Alle') + '</button>' +
+    '<button type="button" data-letter="chips" aria-pressed="' + (letter === 'chips') + '">' + icon('chip') + t('Blokjes') + '</button>' +
     letters.map((l) => '<button type="button" data-letter="' + l + '" aria-pressed="' + (letter === l) + '">' + l + '</button>').join('') + '</nav>' +
     '<div class="term-grid" id="glist"></div><p class="note" id="gmore"></p></section>';
   const input = $<HTMLInputElement>('#q');
@@ -46,7 +50,7 @@ export function renderGlossary(): void {
     const q = fold(input.value.trim());
     const shown = ids.filter((id) => {
       if (q) { const g = C.glossary[id]; return fold(g.t + ' ' + (g.kid ?? '') + ' ' + g.s).includes(q); }
-      return !letter || letterOf(id) === letter;
+      return !letter || (letter === 'chips' ? !!chipById(id) : letterOf(id) === letter);
     });
     $('#glist').innerHTML = shown.length ? shown.map((id) => termTile(id, !!(q || letter))).join('') : '<p class="note">' + t('Dit woord staat er nog niet in. Probeer een ander woord.') + '</p>';
     $('#gmore').innerHTML = q ? '<a href="#zoeken?q=' + encodeURIComponent(input.value.trim()) + '">' + icon('search') + t('Zoek ook in lessen, theorie en onderdelen') + '</a>' : '';
@@ -63,10 +67,19 @@ export function renderGlossary(): void {
 }
 
 /* ================= Eén begrip ================= */
-type TermTab = 'uitleg' | 'lessen' | 'samen';
+type TermTab = 'uitleg' | 'binnen' | 'lessen' | 'samen';
+
+/** Een les waarin je (een deel van) een chip zelf bouwt: een bouwles of een kijkles uit Nog dieper. */
+function buildLink(slug: string): string {
+  const L = C.lessons.find((l) => l.slug === slug);
+  if (L) return lessonLink(L);
+  const d = DIEP_LESSONS.find((x) => x.slug === slug);
+  return d ? '<a class="term-les" href="#' + d.slug + '">' + icon('eye') + d.title[lang === 'en' ? 1 : 0] + '</a>' : '';
+}
 export function renderTerm(id: string): void {
   const g = C.glossary[id];
   if (!g) { location.replace('#begrippen'); return; }
+  const chip = chipById(id);
   const m = map(), first = m.intro.get(id)?.lesson, seen = (m.seen.get(id) ?? []).filter((L) => L !== first), rel = related(id, C.glossary);
   const mod = TERM_MODULE[id] ? modules().find((x) => x.slug === TERM_MODULE[id]) : undefined;
   const ids = sortedTerms(), at = ids.indexOf(id), prev = ids[at - 1], next = ids[at + 1];
@@ -75,13 +88,18 @@ export function renderTerm(id: string): void {
     if (tab === 'lessen') return (first ? '<h2>' + t('Hier leer je het') + '</h2>' + lessonLink(first, 'term-les main') : '<p class="note">' + t('Dit begrip krijgt nog geen eigen les. De uitleg hiernaast is alles wat je nodig hebt.') + '</p>') +
       (seen.length ? '<h2>' + t('Hier kom je het weer tegen') + '</h2><div class="term-lessons">' + seen.map((L) => lessonLink(L)).join('') + '</div>' : '') +
       (mod ? '<h2>' + t('Theorie met proefjes') + '</h2><a class="term-les" href="#theorie-' + mod.slug + '">' + icon('book') + mod.title + '</a>' : '');
+    if (tab === 'binnen' && chip) return linkTerms('<p class="lead">' + chip[lang].inside + '</p><h2>' + t('Laag voor laag') + '</h2>' + chipLayers(chip) +
+      '<h2>' + t('Bouw hem zelf') + '</h2>' + (chip.build.length ? '<div class="term-lessons">' + chip.build.map(buildLink).join('') + '</div>' : '<p class="note">' + t('De bouwles voor dit blokje komt eraan.') + '</p>') +
+      '<h2>' + t('Hoe een chip gemaakt wordt') + '</h2>' + buildLink('diep-zo-maak-je-een-chip'), [id]);
     if (tab === 'samen') return rel.length ? '<p class="note">' + t('Deze begrippen horen erbij. Tik erop voor hun eigen uitleg.') + '</p><div class="term-grid">' + rel.map((r) => termTile(r, true)).join('') + '</div>' : '<p class="note">' + t('Nog geen verwante begrippen.') + '</p>';
+    if (chip) return linkTerms('<p class="lead">' + g.s + '</p><p>' + g.x + '</p><h2>' + t('De pootjes') + '</h2><div class="chip-split"><p>' + pinText(chip[lang].pins) + '</p>' + chipPinout(chip) + '</div>' +
+      '<button class="btn" type="button" data-tab="binnen">' + icon('cube') + t('Zo zit hij van binnen') + '</button>', [id]);
     return termArt(id) + linkTerms('<p class="lead">' + g.s + '</p><h2>' + t('Hoe het precies zit') + '</h2><p>' + g.x + '</p>' +
       (mod ? '<h2>' + t('Uitgebreide uitleg') + '</h2><ol class="term-cards">' + mod.cards.map((c) => '<li><b>' + c.h + '</b> ' + c.p + '</li>').join('') + '</ol>' +
         '<a class="btn" href="#theorie-' + mod.slug + '">' + icon('book') + t('Probeer het met proefjes') + '</a>' : ''), [id]);
   };
-  const tabs: [TermTab, string][] = [['uitleg', icon('book') + t('Uitleg')], ['lessen', icon('list') + t('In de lessen')], ['samen', icon('share') + t('Hangt samen met')]];
-  view.innerHTML = '<section class="stack term-page"><a class="back" href="#begrippen">' + t('← Begrippen') + '</a><p class="kicker">' + t('Begrip') + '</p><h1>' + g.t + '</h1>' +
+  const tabs: [TermTab, string][] = [['uitleg', icon('book') + t('Uitleg')], ...(chip ? [['binnen', icon('cube') + t('Van binnen')] as [TermTab, string]] : []), ['lessen', icon('list') + t('In de lessen')], ['samen', icon('share') + t('Hangt samen met')]];
+  view.innerHTML = '<section class="stack term-page"><a class="back" href="#begrippen">' + t('← Begrippen') + '</a><p class="kicker">' + (chip ? t('Blokje') : t('Begrip')) + '</p><h1>' + g.t + '</h1>' +
     (g.kid ? '<p class="note">' + t('In de lessen noemen we dit: ') + '<b>' + g.kid + '</b></p>' : '') +
     (first ? '<p class="note">' + t('Eerst uitgelegd in ') + lessonLink(first) + '</p>' : '') +
     '<div class="term-tabs" role="tablist">' + tabs.map(([k, label]) => '<button type="button" role="tab" data-tab="' + k + '" aria-selected="' + (k === tab) + '">' + label + '</button>').join('') + '</div>' +
@@ -89,11 +107,11 @@ export function renderTerm(id: string): void {
     '<nav class="row term-nav">' + (prev ? '<a class="btn" href="#begrip-' + prev + '">' + icon('back') + C.glossary[prev].t + '</a>' : '<span></span>') + (next ? '<a class="btn" href="#begrip-' + next + '">' + C.glossary[next].t + icon('next') + '</a>' : '') + '</nav></section>';
   const draw = (): void => {
     $('#tpanel').innerHTML = panel();
-    view.querySelectorAll<HTMLElement>('[data-tab]').forEach((b) => b.setAttribute('aria-selected', String(b.dataset.tab === tab)));
+    view.querySelectorAll<HTMLElement>('[role="tab"][data-tab]').forEach((b) => b.setAttribute('aria-selected', String(b.dataset.tab === tab)));
   };
   view.onclick = (e) => {
-    const b = (e.target as HTMLElement).closest<HTMLElement>('[role="tab"][data-tab]');
-    if (b) { tab = b.dataset.tab as TermTab; draw(); }
+    const b = (e.target as HTMLElement).closest<HTMLElement>('[data-tab]');
+    if (b) { tab = b.dataset.tab as TermTab; draw(); window.scrollTo({ top: 0 }); }
   };
   draw();
 }
@@ -140,6 +158,19 @@ export function termSheet(id: string): string {
     (first && String(first.id) !== here ? '<p class="note">' + t('Uitgelegd in ') + lessonLink(first) + '</p>' : first ? '<p class="note">' + t('Dit leer je in deze les.') + '</p>' : '') +
     (rel.length ? '<div class="sheet-rel"><b>' + t('Hangt samen met') + '</b><div class="row chips">' + rel.map((r) => '<button class="pill term-chip" type="button" data-term="' + r + '">' + C.glossary[r].t + '</button>').join('') + '</div></div>' : '') +
     '<div class="row"><a class="btn" id="sheet-learn" href="#begrip-' + id + '">' + icon('book') + t('Alles over ') + g.t + '</a><button class="btn primary" id="sheet-close" type="button">' + t('Sluiten') + '</button></div>';
+}
+
+/* ================= Nieuw blokje in de les ================= */
+/** De chips die in deze les voor het eerst voorkomen, als theoriescherm vooraan de les. */
+export const newChipCards = (L: Lesson): { label: string; html: string }[] =>
+  newChips(map(), L).map((c) => ({ label: t('Nieuw blokje: ') + c.type, html: chipLessonCard(c) }));
+
+/** Op het voorblad: welke blokjes in deze les nieuw zijn, aantikbaar voor het uitlegvel. */
+export function newChipNote(L: Lesson): string {
+  const list = newChips(map(), L);
+  if (!list.length) return '';
+  return '<div class="prior new-chips"><b>' + icon('chip') + (list.length > 1 ? t('Nieuwe blokjes in deze les') : t('Nieuw blokje in deze les')) + '</b><div class="row chips">' +
+    list.map((c) => '<button class="pill term-chip" type="button" data-term="' + c.id + '">' + c.type + ' <small>' + c[lang].kid + '</small></button>').join('') + '</div></div>';
 }
 
 /* ================= Voorkennis bij het lesbegin ================= */

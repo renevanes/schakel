@@ -7,6 +7,8 @@
 import { gateShape, gateShort } from './gate-art';
 import type { GateName } from './theory-core';
 import { lang, t } from './i18n';
+import { chipById } from './content/chips';
+import { chipPinout } from './chip-view';
 import './term-art.css';
 
 const tx = (x: number, y: number, s: string, cls = ''): string => '<text x="' + x + '" y="' + y + '" class="tx ' + cls + '">' + s + '</text>';
@@ -249,6 +251,9 @@ let cache: Record<string, Art> | undefined;
 export const hasTermArt = (id: string): boolean => id in (cache ??= arts());
 /** De tekening bij een begrip, met onderschrift. Leeg als er (nog) geen is. */
 export function termArt(id: string, small = false): string {
+  /* Een blokje (chip) heeft als tekening zijn pootjes. */
+  const chip = chipById(id);
+  if (chip) return '<figure class="term-art chip-art' + (small ? ' small' : '') + '">' + chipPinout(chip, true) + '<figcaption>' + t('De pootjes van de ') + chip.type + t(', met pootje 1 bij de inkeping.') + '</figcaption></figure>';
   const a = (cache ??= arts())[id];
   if (!a) return '';
   return '<figure class="term-art' + (small ? ' small' : '') + '"><svg class="ta" viewBox="0 0 240 120" role="img" aria-label="' + a[0].replace(/"/g, '&quot;') + '">' + a[1] + '</svg><figcaption>' + a[0] + '</figcaption></figure>';

@@ -6,6 +6,7 @@
  * - zoeken door begrippen, lessen, theorie en onderdelen.
  */
 import { TERM_INTRO, TERM_MODULE, TERM_RELATED, TERM_WORDS } from './content/term-links';
+import { CHIP_INFO, chipById, chipByType } from './content/chips';
 import type { TheoryModule } from './content/theorie';
 import type { Content, Lesson } from './content/types';
 
@@ -80,22 +81,41 @@ export function termMap(content: Content, modules: TheoryModule[], lang: Lang): 
   };
   for (const L of lessons) for (const id of L.names) offer(id, L.slug);
   for (const [id, slug] of Object.entries(TERM_INTRO)) offer(id, slug);
+  /* Een chip wordt uitgelegd in de eerste les waarin je hem op het bord zet (met het kaartje Nieuw blokje). */
+  for (const L of lessons) for (const c of placedChips(L)) offer(c.id, L.slug);
   for (const [id, mod] of Object.entries(TERM_MODULE)) offer(id, modules.find((m) => m.slug === mod)?.lesson);
   for (const L of lessons) {
     const text = lessonText(L) + '\n' + modules.filter((m) => m.lesson === L.slug).map(moduleText).join('\n');
     const ids = findTerms(text, content.glossary, lang);
     for (const id of L.names) ids.add(id);
     used.set(L.id, ids);
+    /* Een chip die nergens op het bord komt, wordt uitgelegd waar hij voor het eerst genoemd wordt. */
+    for (const id of ids) if (chipById(id) && !intro.has(id)) offer(id, L.slug);
     for (const id of ids) { const list = seen.get(id) ?? []; list.push(L); seen.set(id, list); }
   }
   return { intro, seen, used };
 }
 
-/** Begrippen die in een les voorkomen maar pas in een latere les worden uitgelegd. */
+/** De chips die je in een les op het bord zet, in de volgorde van de stappen. */
+export function placedChips(L: Lesson): typeof CHIP_INFO {
+  const types = L.steps.flatMap((s) => (s.add ?? []).flatMap((p) => (p.t === 'chip' ? [p.type as string] : [])));
+  return [...new Set(types)].map(chipByType).filter((c): c is (typeof CHIP_INFO)[number] => !!c);
+}
+
+/** Chips die in deze les voor het eerst uitgelegd worden: het kaartje Nieuw blokje. */
+export function newChips(map: TermMap, L: Lesson): typeof CHIP_INFO {
+  return CHIP_INFO.filter((c) => map.intro.get(c.id)?.lesson === L);
+}
+
+/**
+ * Begrippen die in een les voorkomen maar pas in een latere les worden uitgelegd.
+ * De rondleiding Je spullen mag chips alvast kort voorstellen: die worden uitgelegd zodra je ze gebruikt.
+ */
 export function usedTooEarly(map: TermMap, lessons: Lesson[]): { lesson: Lesson; term: string; intro?: Lesson }[] {
   const out: { lesson: Lesson; term: string; intro?: Lesson }[] = [];
   lessons.forEach((L, i) => {
     for (const id of map.used.get(L.id) ?? []) {
+      if (L.tour && chipById(id)) continue;
       const first = map.intro.get(id);
       if (!first || first.at > i) out.push({ lesson: L, term: id, intro: first?.lesson });
     }
@@ -117,6 +137,10 @@ export function priorTerms(map: TermMap, L: Lesson, lessons: Lesson[]): { term: 
 export function related(id: string, glossary: Content['glossary']): string[] {
   const out = new Set(TERM_RELATED[id] ?? []);
   for (const [other, list] of Object.entries(TERM_RELATED)) if (list.includes(id)) out.add(other);
+  /* Een chip hangt samen met chip en met waar hij van binnen uit bestaat; een begrip met de chips die er vooral uit bestaan. */
+  const chip = chipById(id);
+  if (chip) { out.add('chip'); for (const l of chip.layers) if (l.term) out.add(l.term); }
+  for (const c of CHIP_INFO) if (c.layers[0]?.term === id) out.add(c.id);
   out.delete(id);
   return [...out].filter((x) => glossary[x]);
 }
@@ -156,7 +180,8 @@ export function search(items: SearchItem[], query: string): Hit[] {
       else if (new RegExp('(^|[^a-z0-9])' + w.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + '([a-z]{0,2})?($|[^a-z0-9])').test(body)) score += 5;
       else { all = false; break; }
     }
-    if (all) hits.push({ ...it, score: score * 10 + rank[it.kind] });
+    /* Een chip komt na het begrip zelf: wie anders zoekt, wil eerst de ANDERS-poort en dan pas het blokje. */
+    if (all) hits.push({ ...it, score: score * 10 + rank[it.kind] - (it.kind === 'begrip' && chipById(it.key) ? 1.5 : 0) });
   }
   return hits.sort((a, b) => b.score - a.score || a.title.localeCompare(b.title));
 }
