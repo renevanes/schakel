@@ -54,6 +54,7 @@ export const GEWOON: string[] = [
   'verboden', 'verdeling', 'vergelijking', 'vergrendelde', 'verkleinde', 'vermenigvuldiger', 'vermijd', 'verschuift', 'versnelt',
   'vertraagd', 'vervanging', 'verzoeken', 'vloeiend', 'vloeit', 'voed', 'voetafdruk', 'volledig', 'volstaat', 'voorganger',
   'voorkomen', 'voorrangsterm', 'vormt', 'vraagteken', 'wachttijd', 'ware', 'warms', 'weerkaatst', 'weggeschoven', 'weghaalt',
+  'afbouwen', 'analyse', 'approximation', 'benaderen', 'benaderingsstelling', 'berglandschap', 'bewerkingen', 'blijkt', 'classes', 'computation', 'dalletjes', 'daarover', 'decrease', 'dips', 'embarrassingly', 'error', 'gebruikelijke', 'getraind', 'grootte', 'klassen', 'krimpt', 'kromme', 'kwadraten', 'landscape', 'landschap', 'lineaire', 'maal', 'men', 'method', 'methode', 'methoden', 'methods', 'minimum', 'niet-lineaire', 'operations', 'optimalisatie', 'optimisation', 'opwarmen', 'overall', 'pass', 'praktijk', 'punishes', 'reasonable', 'redelijke', 'rekeneenheden', 'saddles', 'schedule', 'squared', 'squaring', 'straft', 'theorem', 'trained', 'trainingsstap', 'trapfunctie', 'typical', 'varianten', 'variants', 'voorspelling', 'vuistregel', 'zadels',
   'weglopen', 'wheelbase', 'wielafstand', 'wifichip', 'zelfbouwcomputers', 'zigzags', 'zigzagt',
 ];
 
@@ -67,4 +68,6 @@ export const NAMEN: string[] = [
   'ABCD', 'EFGH', 'JKLM', 'NPQR', 'HOI', 'SOS', 'CarryIn', 'CarryOut', 'DisplayPort', 'HyperText',
   /* Formules van poorten met ingangen A, B en C (AB + BC + AC), en een hexadecimaal getal. */
   'AB', 'AC', 'BC', 'FF',
+  /* Namen bij AI: een leermethode en de makers van terugrekenen. */
+  'Adam', 'Hinton', 'Williams', 'Rumelhart',
 ];
