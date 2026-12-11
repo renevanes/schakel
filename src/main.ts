@@ -1,3 +1,4 @@
+import { lessonActions } from './lesson-actions';
 import { kindTag, lessonTop, phaseBar, workModes, type LessonKind, type PhaseGroup } from './lesson-kind';
 import { renderLesdoelen } from './lesdoelen';
 import { parseCourseHash, parseLessonHash } from './course-route';
@@ -339,7 +340,7 @@ function renderLesson(id: number, work?: 'real' | 'digital'): void {
           (L.parts.length ? '<details class="card fold"><summary>' + t('Dit heb je nodig') + '</summary><ul class="need">' + L.parts.map(([p, n]) => partRow(p, n)).join('') + '</ul><p class="note">' + t('Richtprijzen. De oudste prijs is nagekeken op ') + C.checked + '.</p><div class="row" style="margin-top:10px"><button class="btn" type="button" data-order>' + t('Zet op mijn bestellijst') + '</button></div></details>' : '') +
           (projects.some(p => p.lessons.at(-1) === L.slug) ? '<a class="btn" href="#werktafel-' + projects.find(p => p.lessons.at(-1) === L.slug)!.key + '-1">' + t('Test je bouwwerk met vier proeven') + '</a>' : '') +
           '<details class="card fold"><summary>' + t('Voor de begeleider') + '</summary><p>' + L.coach + '</p></details>' +
-          '<div class="row">' + (next ? '<a class="btn primary" href="#les-' + next.id + '">' + t('Volgende les: ') + next.title + '</a>' : '<a class="btn primary" href="#leren">' + t('Terug naar de lessen') + '</a>') + '</div>';
+          (next ? lessonActions({ href: '#les-' + next.id, title: next.title }, t('Volgende les')) : '<div class="row"><a class="btn primary" href="#leren">' + t('Terug naar de lessen') + '</a></div>');
       }
     }
   }

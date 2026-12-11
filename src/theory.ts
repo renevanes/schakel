@@ -1,3 +1,4 @@
+import { lessonActions } from './lesson-actions';
 import { kindTag } from './lesson-kind';
 import { theoryPicture } from './course-pictures';
 import { theoryArt } from './term-art';
@@ -380,8 +381,8 @@ export function renderModule(slug: string): void {
       (lesson ? '<div class="card stack">' + kindTag('bouw') + '<strong>' + lesson.title + '</strong><div class="row">' +
         '<a class="btn" href="#les-' + lesson.id + '?werk=real">' + t('Met echte onderdelen') + '</a>' +
         '<a class="btn" href="#les-' + lesson.id + '?werk=digital">' + t('Op het scherm') + '</a></div></div>' : '') +
-      '<div class="row">' + (next ? '<a class="btn primary" href="#theorie-' + next.slug + '">' + t('Volgende: ') + next.title +
-        '</a>' : '<a class="btn primary" href="' + home + '">' + t('Terug naar de les') + '</a>') + '</div>';
+      (next ? lessonActions({ href: '#theorie-' + next.slug, title: next.title }, t('Volgende')) :
+        '<div class="row"><a class="btn primary" href="' + home + '">' + t('Terug naar de les') + '</a></div>');
   };
   const draw = () => {
     view.innerHTML = '<div class="lesbar"><a class="back" href="' + home + '">' + (lesson ? '← ' + lesson.title : t('← Lessen')) + '</a><span>' + (at + 1) + t(' van ') + steps + '</span></div><div class="bar" aria-hidden="true"><i style="width:' + ((at + 1) / steps) * 100 + '%"></i></div>' +

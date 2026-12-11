@@ -1,3 +1,4 @@
+import { lessonDestination } from './lesson-actions';
 /**
  * Van jouw computer naar je laptop: het lesscherm van een kijkles (#pc-…, het adres is de slug).
  * Zelfde opbouw als de andere lessen: voorblad, uitleg, een proefje op het scherm, vragen en klaar.
@@ -285,11 +286,11 @@ export function renderKijkLesson(set: KijkSet, slug: string): void {
     at = Math.max(0, Math.min(screens.length - 1, to));
     const s = screens[at];
     /* Elk vakwoord en elke afkorting wordt aantikbaar, met de uitleg uit de begrippenlijst. */
-    card.innerHTML = linkTerms(body(s));
+    card.innerHTML = linkTerms(body(s)) + (s.kind === 'klaar' && next ? lessonDestination(w(next.title)) : '');
     $('#phase-slot').innerHTML = at === 0 ? '' : phaseBar(groups, at - 1, t('In deze les'));
     if (s.kind === 'probeer') set.widgets[L.widget.w].mount(card.querySelector<HTMLElement>('[data-widget]')!, () => { goalDone = true; document.getElementById('goal')?.classList.add('ok'); });
     const back = at > 0 ? '<button class="btn" type="button" data-go="-1">' + t('Terug') + '</button>' : '';
-    const primary = s.kind === 'doel' ? '' : s.kind === 'klaar' ? '<button class="btn primary" type="button" data-go="next">' + (next ? t('Volgende les: ') + w(next.title) : t('Terug naar het pad')) + '</button>' :
+    const primary = s.kind === 'doel' ? '' : s.kind === 'klaar' ? '<button class="btn primary" type="button" data-go="next"' + (next ? ' aria-describedby="next-destination">' + t('Volgende les') : '>' + t('Terug naar het pad')) + '</button>' :
       '<button class="btn primary" type="button" data-go="1">' + (s.kind === 'vraag' && !right[s.n] ? t('Sla over') : t('Verder')) + '</button>';
     navRow.innerHTML = back + primary;
   };
