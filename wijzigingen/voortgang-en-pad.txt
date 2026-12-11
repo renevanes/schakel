@@ -1,0 +1,6 @@
+Een les onthoudt waar je was: op het voorblad zie je Ga verder bij de fase en stap waar je stopte, met Begin de les opnieuw eronder.
+Een les telt als klaar zodra je bij Klaar komt, ook als je de laatste knop niet aantikt. Een les die je alleen bekijkt, komt niet meer op Bezig te staan.
+De pagina van een pad is een inhoudsopgave met Hoofdroute, Extra routes en Oefenen; op een laptop staan de hoofdstukken links en de lessen rechts.
+De voortgang en het diploma van Computer bouwen tellen de hoofdroute; Eigen chips en Nog dieper hebben een eigen teller.
+Bij een les waar je mee bezig bent, zie je in het pad hoeveel stapjes je al gedaan hebt.
+Start de les, Vorige en Volgende staan in een les altijd in een vaste balk onderin, en Dit heb je nodig en Dit ken je al zijn op het voorblad ingeklapt tot één regel.

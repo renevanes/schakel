@@ -38,12 +38,14 @@ export interface PathDef {
   code?: boolean;
   /** Wat je voor het hele pad koopt, als [onderdeel uit de catalogus, aantal]. Bouwpaden rekenen het per les uit. */
   parts?: [string, number][];
+  /** Extra routes: hoofdstukken die je na of naast de hoofdroute doet. Ze tellen niet mee in de voortgang en het diploma van het pad. */
+  extra?: number[];
 }
 
 export const PATHS: PathDef[] = [
   {
     key: 'computer', title: t('Computer bouwen'), sub: t('Van één lampje tot een computer die een programma uitvoert'), icon: 'computer',
-    chapters: [0, 1, 2, 3, 4, 5, 7, 8, PC_CHAPTER_ID, 6, DIEP_CHAPTER_ID], planned: [],
+    chapters: [0, 1, 2, 3, 4, 5, 7, 8, PC_CHAPTER_ID, 6, DIEP_CHAPTER_ID], extra: [6, DIEP_CHAPTER_ID], planned: [],
     needs: t('Een prikbord, draadjes, lampjes, knoppen en blokjes. Bestellen laat zien wat je per les nodig hebt.'),
     learn: t('Hoe stroom, schakelaars en poorten samen kunnen rekenen en onthouden.'), after: [],
   },
@@ -168,14 +170,21 @@ export function lessonStatus(s: ProgressStore, slug: string): LessonStatus {
 export const STATUS_ORDER: LessonStatus[] = ['nieuw', 'bezig', 'klaar', 'gebouwd'];
 export const statusName = (s: LessonStatus): string => ({ nieuw: t('Nog niet begonnen'), bezig: t('Bezig'), klaar: t('Klaar'), gebouwd: t('Echt gebouwd') })[s];
 
-export interface PathProgress { total: number; done: number; built: number; started: number; next?: PathItem; share: number }
-/** Hoe ver je bent in een pad: klaar telt gebouwd mee. next is de eerste les die nog niet klaar is. */
+export interface PathProgress { total: number; done: number; built: number; started: number; next?: PathItem; share: number; extra: { total: number; done: number } }
+/** Hoort dit item bij een extra route van het pad? */
+export const isExtra = (p: PathDef, item: PathItem): boolean => !!p.extra?.includes(+item.chapter.key);
+/**
+ * Hoe ver je bent in een pad: klaar telt gebouwd mee. Alleen de hoofdroute telt; extra routes staan apart in extra.
+ * next is de les waar je mee bezig bent, anders de eerste die nog niet klaar is. Is de hoofdroute af, dan de eerste van een extra route.
+ */
 export function pathProgress(c: Content, s: ProgressStore, p: PathDef): PathProgress {
-  const ls = pathItems(c, p), st = ls.map((l) => lessonStatus(s, l.slug));
-  const done = st.filter((x) => x === 'klaar' || x === 'gebouwd').length;
+  const all = pathItems(c, p), ls = all.filter((l) => !isExtra(p, l)), more = all.filter((l) => isExtra(p, l)), st = ls.map((l) => lessonStatus(s, l.slug));
+  const done = st.filter((x) => x === 'klaar' || x === 'gebouwd').length, open = (x: PathItem) => !s.done[x.slug];
+  const busy = ls.filter((l, i) => st[i] === 'bezig').sort((a, b) => (s.started?.[b.slug] ?? 0) - (s.started?.[a.slug] ?? 0))[0];
   return {
     total: ls.length, done, built: st.filter((x) => x === 'gebouwd').length, started: st.filter((x) => x === 'bezig').length,
-    next: ls.find((l, i) => st[i] === 'bezig') ?? ls.find((l, i) => st[i] === 'nieuw'), share: ls.length ? done / ls.length : 0,
+    next: busy ?? ls.find(open) ?? more.find(open), share: ls.length ? done / ls.length : 0,
+    extra: { total: more.length, done: more.filter((x) => !open(x)).length },
   };
 }
 

@@ -144,3 +144,5 @@
 .ms-kicker .ic { width: 16px; height: 16px; }
 .path li.milestone b { font: 700 16px/1.25 var(--display); }
 .path li.milestone small { color: var(--muted); font-size: 14px; }
+/* Op een telefoon is het plaatje van een pad klein, zodat Ga verder en de hoofdstukken sneller in beeld zijn. */
+@media (max-width: 639px) { .path-top { grid-template-columns: 96px 1fr; gap: 12px; } .path-top .path-card-art { border-radius: 12px; border-bottom-width: 3px; } .path-top .path-art { max-width: 96px; } .path-top h1 { font-size: 26px; } .path-top .lead { font-size: 15px; } }
