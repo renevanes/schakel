@@ -1,5 +1,12 @@
 [
   {
+    "version": "0.141",
+    "date": "2026-12-11",
+    "changes": [
+      "Het AI-pad heeft vijf nieuwe lessen over hoe een taalmodel van binnen werkt: woorden als getallen, aandacht, het transformerblok, kiezen met temperatuur en geheugen en verzinnen."
+    ]
+  },
+  {
     "version": "0.140",
     "date": "2026-12-11",
     "changes": [
