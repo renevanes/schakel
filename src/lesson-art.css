@@ -1,0 +1,58 @@
+/* Tekeningen bij de kijklessen (lesson-art.ts). De basis staat in term-art.css. */
+.ta .pinhead { fill: #c9ced4; stroke: #7d8791; stroke-width: 1.5; }
+.ta .paper { fill: #fbfbf7; stroke: var(--line); stroke-width: 1.5; }
+.ta .cardboard { fill: #d9b98a; stroke: #b08a55; stroke-width: 1.5; }
+.ta .graphite { fill: #4a4f55; }
+.ta .pencil { fill: #f2c230; stroke: #b98d00; stroke-width: 1.5; }
+.ta .wood { fill: #e9c99b; } .ta .lead { fill: #4a4f55; }
+.ta .cut { stroke: var(--surface); stroke-width: 3; }
+.ta .coil { fill: none; stroke: #c87533; stroke-width: 2.2; }
+.ta .field { fill: none; stroke: var(--brand); stroke-width: 1.5; stroke-dasharray: 3 5; opacity: .7; }
+.ta .iron { fill: #9aa3ad; stroke: #6c7681; stroke-width: 1.2; }
+.ta .copper { fill: none; stroke: #c87533; stroke-width: 4; stroke-linecap: round; }
+.ta .clip { fill: none; stroke: #8b98a5; stroke-width: 3; }
+.ta .board { fill: #f4f0e6; stroke: var(--line); stroke-width: 1.5; }
+.ta .rail-line { stroke-width: 3; }
+.ta .w.wrap { stroke: #c87533; stroke-dasharray: 4 3; }
+.ta .si { fill: #c3ccd6; } .ta .oxide { fill: #eef3f7; stroke: #b9c4cf; }
+.ta .fgate { fill: #8fa3b8; } .ta .cgate { fill: #5c6f84; }
+.ta .hole-dot { fill: none; stroke: var(--hl); stroke-width: 2; }
+.ta .sand { fill: #e0c48a; } .ta .ingot { fill: #b8c3cf; stroke: #7d8a98; stroke-width: 1.5; }
+.ta .gold { fill: #e7c041; stroke: #b8901a; stroke-width: 1.2; }
+.ta .layer { stroke: var(--surface); stroke-width: 2; } .ta .layer.n { fill: #9cc3e6; } .ta .layer.p { fill: #f2b8a6; }
+.ta .wafer { fill: #c9d2dc; stroke: #8c99a7; stroke-width: 1.5; }
+.ta .die { fill: #a8b4c1; } .ta .die.hot { fill: var(--hl); }
+.ta .mask { fill: #26313b; } .ta .maskhole { fill: var(--bg); }
+.ta .ray { fill: none; stroke: #b48bf2; stroke-width: 2; stroke-dasharray: 4 4; }
+.ta .layer-si { fill: #c3ccd6; } .ta .layer-oxide { fill: #eef3f7; stroke: #c9d3dc; } .ta .layer-copper { fill: #d38a4a; }
+.ta .filter { fill: var(--surface); stroke: var(--ink); stroke-width: 1.8; } .ta .slat { stroke: var(--muted); stroke-width: 1.6; }
+.ta .wave { fill: none; stroke: #f5c400; stroke-width: 3; stroke-linecap: round; }
+.ta .pixel.on { fill: #f5c400; } .ta .pixel.off { fill: #26313b; }
+.ta .rod { stroke: var(--brand); stroke-width: 4; stroke-linecap: round; }
+.ta .lcd { fill: #9fc23c; stroke: #5d7a16; stroke-width: 3; } .ta .tx.lcdtx { font-size: 24px; fill: #1d2a07; letter-spacing: 2px; }
+.ta .usb { fill: #c9ced4; stroke: #7d8791; stroke-width: 1.5; }
+.ta .relay { fill: var(--surface); stroke: var(--ink); stroke-width: 1.4; }
+.ta .relay.click { fill: var(--hl-soft); stroke: var(--hl); }
+.ta .flow.tunnel { stroke: var(--min); stroke-dasharray: 0 7; stroke-width: 5; }
+@media (prefers-reduced-motion: no-preference) {
+  .ta .coil-live .coil { animation: ta-coil 3s steps(1) infinite; }
+  .ta .ray { animation: ta-flow 1s linear infinite reverse; }
+  .ta .relay.click { animation: ta-click 2s steps(1) infinite; }
+  .ta .flow.tunnel { animation: ta-flow 1s linear infinite reverse; }
+}
+@keyframes ta-coil { 0% { stroke: #b8b8b8; } 50% { stroke: #e0621b; } }
+@keyframes ta-click { 0% { fill: var(--surface); stroke: var(--ink); } 50% { fill: var(--hl-soft); stroke: var(--hl); } }
+
+/* Maak het zelf: elke stap een kleine tekening ernaast. */
+.pc-make ol.make-steps { list-style: none; padding: 0; counter-reset: mk; gap: 10px; }
+.make-steps li { counter-increment: mk; display: grid; grid-template-columns: 140px minmax(0, 1fr); gap: 10px; align-items: center; background: var(--bg); border: 1px solid var(--line); border-radius: 12px; padding: 8px; }
+.make-steps li .ta-thumb { width: 140px; height: auto; display: block; }
+.make-steps li p { margin: 0; }
+.make-steps li p::before { content: counter(mk) ". "; font-weight: 700; color: var(--brand); }
+@media (min-width: 900px) { .pc-make ol.make-steps { grid-template-columns: 1fr 1fr; } }
+/* Uitlegkaart met tekening: op een breed scherm de tekening naast de tekst. */
+@media (min-width: 760px) {
+  .pc-lesson > .card:has(> .term-art) { display: grid; grid-template-columns: minmax(0, 1fr) 320px; column-gap: 24px; align-items: start; }
+  .pc-lesson > .card:has(> .term-art) > * { grid-column: 1; }
+  .pc-lesson > .card:has(> .term-art) > .term-art { grid-column: 2; grid-row: 1 / span 3; }
+}
