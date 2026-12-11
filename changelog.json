@@ -1,5 +1,14 @@
 [
   {
+    "version": "0.117",
+    "date": "2026-12-11",
+    "changes": [
+      "Elk blokje (chip) heeft een eigen scherm bij Begrippen: wat hij doet, een tekening van zijn pootjes, hoe hij van binnen laag voor laag in elkaar zit en in welke lessen je hem tegenkomt of zelf bouwt.",
+      "Een les met een nieuw blokje begint met het kaartje Nieuw blokje, en op het voorblad zie je welke blokjes nieuw zijn.",
+      "Elke chipnaam in een les is aantikbaar, en bij Begrippen staan alle blokjes onder de knop Blokjes."
+    ]
+  },
+  {
     "version": "0.116",
     "date": "2026-12-11",
     "changes": [
