@@ -197,7 +197,7 @@ const WIDGETS: Record<PcWidget, Widget> = {
   },
 };
 
-type Screen = { kind: 'doel' | 'uitleg' | 'probeer' | 'vraag' | 'klaar'; n: number };
+type Screen = { kind: 'doel' | 'uitleg' | 'maak' | 'probeer' | 'vraag' | 'klaar'; n: number };
 
 const PC_SET: KijkSet = {
   lessons: PC_LESSONS, chapter: PC_CHAPTER, home: '#pad-computer', widgets: WIDGETS,
@@ -212,12 +212,13 @@ export function renderKijkLesson(set: KijkSet, slug: string): void {
   (store.started ??= {})[L.slug] = Date.now(); save();
   const i = set.lessons.indexOf(L), next = set.lessons[i + 1], home = set.home;
   const built = L.built ? C.lessons.find((l) => l.slug === L.built!.slug) : undefined;
-  const screens: Screen[] = [{ kind: 'doel', n: 0 }, ...L.cards.map((_, n) => ({ kind: 'uitleg' as const, n })), { kind: 'probeer', n: 0 }, ...L.quiz.map((_, n) => ({ kind: 'vraag' as const, n })), { kind: 'klaar', n: 0 }];
+  const mk = L.make ? 1 : 0;
+  const screens: Screen[] = [{ kind: 'doel', n: 0 }, ...L.cards.map((_, n) => ({ kind: 'uitleg' as const, n })), ...(L.make ? [{ kind: 'maak' as const, n: 0 }] : []), { kind: 'probeer', n: 0 }, ...L.quiz.map((_, n) => ({ kind: 'vraag' as const, n })), { kind: 'klaar', n: 0 }];
   const groups: PhaseGroup[] = [
     { kind: 'uitleg', label: t('Uitleg'), target: 1, units: L.cards.length, start: 0 },
-    { kind: 'probeer', label: t('Proberen'), target: 1 + L.cards.length, units: 1, start: L.cards.length },
-    { kind: 'vraag', label: t('Vragen'), target: 2 + L.cards.length, units: L.quiz.length, start: L.cards.length + 1 },
-    { kind: 'klaar', label: t('Klaar'), target: screens.length - 1, units: 1, start: L.cards.length + 1 + L.quiz.length },
+    { kind: 'probeer', label: L.make ? t('Maken') : t('Proberen'), target: 1 + L.cards.length, units: 1 + mk, start: L.cards.length },
+    { kind: 'vraag', label: t('Vragen'), target: 2 + mk + L.cards.length, units: L.quiz.length, start: L.cards.length + 1 + mk },
+    { kind: 'klaar', label: t('Klaar'), target: screens.length - 1, units: 1, start: L.cards.length + 1 + mk + L.quiz.length },
   ];
   const tried: number[][] = L.quiz.map(() => []), right = L.quiz.map(() => false);
   let at = 0, goalDone = false;
@@ -248,6 +249,12 @@ export function renderKijkLesson(set: KijkSet, slug: string): void {
       case 'uitleg': {
         const c = L.cards[s.n];
         return '<div class="card stack"><h2 tabindex="-1">' + w(c.h) + '</h2><p>' + w(c.p) + '</p></div>' + (s.n === 0 ? builtCard() : '');
+      }
+      case 'maak': {
+        const m = L.make!;
+        return '<div class="card stack pc-make"><h2 tabindex="-1">' + icon('wrench') + t('Maak het zelf') + '</h2><h3>' + t('Dit heb je nodig') + '</h3><ul>' + m.need.map((x) => '<li>' + w(x) + '</li>').join('') + '</ul>' +
+          '<h3>' + t('Zo doe je het') + '</h3><ol>' + m.steps.map((x) => '<li>' + w(x) + '</li>').join('') + '</ol><p class="pc-safe"><b>' + icon('info') + t('Let op') + '</b> ' + w(m.safe) + '</p>' +
+          '<p class="note">' + t('Geen spullen bij de hand? Het proefje op het volgende scherm laat zien wat er gebeurt.') + '</p></div>';
       }
       case 'probeer':
         return '<div class="card stack"><h2 tabindex="-1">' + w(L.widget.h) + '</h2><p>' + w(L.widget.p) + '</p><div class="pc-widget" data-widget>' + set.widgets[L.widget.w].html() + '</div>' +
@@ -284,7 +291,7 @@ export function renderKijkLesson(set: KijkSet, slug: string): void {
     else if (b.dataset.go !== undefined) {
       if (b.dataset.go === 'next') { location.hash = next ? next.slug : home.slice(1); return; }
       let to = at + +b.dataset.go;
-      if (pace() === 'snel' && +b.dataset.go > 0) while (screens[to] && (screens[to].kind === 'uitleg' || screens[to].kind === 'probeer')) to++;
+      if (pace() === 'snel' && +b.dataset.go > 0) while (screens[to] && (screens[to].kind === 'uitleg' || screens[to].kind === 'maak' || screens[to].kind === 'probeer')) to++;
       show(to); window.scrollTo(0, 0); card.querySelector<HTMLElement>('h2')?.focus();
     } else if (b.dataset.answer !== undefined) {
       const s = screens[at], k = +b.dataset.answer;

@@ -13,6 +13,7 @@ import { calculator } from './rekenmachine';
 import { COMPUTER_CHAPTER, computer } from './computer';
 import { PC_CHAPTER_ID } from './pc-lessen';
 import { AI_CHAPTER_ID } from './ai-lessen';
+import { DIEP_CHAPTER_ID } from './diep-lessen';
 import { PCB_CHAPTER_ID } from './pcbouw-lessen';
 import type { Content, Lesson, PartInfo, Step, Term } from './types';
 import { withShops, checkedSince } from './catalogus';
@@ -1280,6 +1281,7 @@ export const nl: Content = {
     { id: AI_CHAPTER_ID, title: 'Van opdracht tot AI', sub: 'Van jouw acht opdrachten naar apps, besturingssystemen en AI', icon: 'brain' },
     { id: PCB_CHAPTER_ID, title: 'Pc samenstellen', sub: 'Zelf een echte pc in elkaar zetten, stap voor stap', icon: 'tools' },
     { id: 6, title: 'Eigen chips', sub: 'Extra route: bouw zelf wat er in een blokje zit', icon: 'npn' },
+    { id: DIEP_CHAPTER_ID, title: 'Nog dieper', sub: 'Extra route: maak zelf een stroomrem, een schakelaar en een relais, en zie hoe een chip ontstaat', icon: 'npn' },
   ],
   lessons,
 };

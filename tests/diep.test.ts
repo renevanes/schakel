@@ -1,0 +1,50 @@
+import { describe, expect, it } from 'vitest';
+import { readFileSync } from 'node:fs';
+import { nl } from '../src/content/nl';
+import { en } from '../src/content/en';
+import { CHIP_YEARS, DIEP_CHAPTER_ID, DIEP_LESSONS } from '../src/content/diep-lessen';
+import { pathItems, pathOf } from '../src/paths';
+import { coil, conducts, glow, isNpn, pencilMilliamp, pencilOhm, relayLamp, wiringGate } from '../src/diep-core';
+
+describe('Nog dieper', () => {
+  it('heeft zes lessen met uitleg, een proefje en vragen, in het Nederlands en het Engels', () => {
+    expect(DIEP_LESSONS).toHaveLength(6);
+    expect(new Set(DIEP_LESSONS.map((l) => l.widget.w)).size).toBe(6);
+    const src = readFileSync('src/diep.ts', 'utf8');
+    for (const l of DIEP_LESSONS) {
+      expect(l.slug).toMatch(/^diep-[a-z0-9-]+$/);
+      expect(src, l.widget.w).toMatch(new RegExp('\\n  ' + l.widget.w + ': '));
+      expect(l.cards.length).toBeGreaterThanOrEqual(3);
+      expect(l.quiz.length).toBeGreaterThanOrEqual(3);
+      const words = [l.title, l.goal, l.learn, l.widget.h, l.widget.p, l.widget.goal, ...l.cards.flatMap((c) => [c.h, c.p]), ...l.quiz.flatMap((q) => [q.q, q.why, ...q.opts]),
+        ...(l.make ? [...l.make.need, ...l.make.steps, l.make.safe] : [])];
+      for (const [a, b] of words) { expect(a.trim(), l.slug).not.toBe(''); expect(b.trim(), l.slug).not.toBe(''); }
+      if (l.built) expect(nl.lessons.some((x) => x.slug === l.built!.slug), l.built.slug).toBe(true);
+    }
+    /* Wat je thuis maakt heeft altijd een veiligheidsregel; de transistor en de chip maak je niet thuis. */
+    expect(DIEP_LESSONS.filter((l) => l.make).map((l) => l.slug)).toEqual(DIEP_LESSONS.slice(0, 3).map((l) => l.slug));
+    expect(JSON.stringify(DIEP_LESSONS)).not.toMatch(/€|euro|prijs|winkel/i);
+  });
+  it('is de laatste route van Computer bouwen', () => {
+    const p = pathOf('computer')!;
+    for (const c of [nl, en]) expect(c.chapters.some((x) => x.id === DIEP_CHAPTER_ID)).toBe(true);
+    expect(pathItems(nl, p).slice(-DIEP_LESSONS.length).map((i) => i.href)).toEqual(DIEP_LESSONS.map((l) => '#' + l.slug));
+    expect(readFileSync('src/main.ts', 'utf8')).toContain('renderDiepLesson(h)');
+  });
+  it('de proefjes rekenen eerlijk', () => {
+    expect(pencilOhm(10, 1)).toBe(2 * pencilOhm(5, 1));
+    expect(pencilOhm(5, 2)).toBe(pencilOhm(5, 1) / 2);
+    expect(glow(pencilMilliamp(5, 1))).not.toBe('goed');
+    expect(glow(pencilMilliamp(1, 6))).toBe('goed');
+    /* De streep is ook de stroomrem: nooit meer dan 20 mA door het lampje. */
+    expect(pencilMilliamp(1, 6)).toBeLessThan(20);
+    expect(coil(60, 3)).toMatchObject({ pulls: true, hot: true });
+    expect(coil(300, 3)).toMatchObject({ pulls: true, hot: false });
+    expect(coil(20, 1).pulls).toBe(false);
+    expect([relayLamp('serie', true, false), relayLamp('naast', true, false), relayLamp('rust', true, false)]).toEqual([false, true, false]);
+    expect(['serie', 'naast', 'rust'].map((x) => wiringGate(x as 'serie'))).toEqual(['EN', 'OF', 'NIET']);
+    expect(isNpn(['N', 'P', 'N'])).toBe(true);
+    expect([conducts(['N', 'P', 'N'], false), conducts(['N', 'P', 'N'], true), conducts(['N', 'N', 'N'], false)]).toEqual([false, true, true]);
+    expect(CHIP_YEARS.map((c) => c.count)).toEqual([...CHIP_YEARS.map((c) => c.count)].sort((a, b) => a - b));
+  });
+});

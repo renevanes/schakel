@@ -1,0 +1,12 @@
+/* Nog dieper: de proefjes op het scherm. */
+.diep-row { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; }
+.diep-paper { width: min(100%, 260px); } .diep-paper > rect:first-child { fill: #fff; stroke: var(--line); } .diep-paper [data-line] { fill: #3a3d42; }
+.diep-lamp { display: inline-block; width: 34px; height: 34px; border-radius: 50%; border: 2px solid #b8860b; background: color-mix(in srgb, #ffd23f calc(var(--glow) * 100%), #e9e4d4); box-shadow: 0 0 calc(var(--glow) * 22px) calc(var(--glow) * 6px) rgb(255 210 63 / .7); flex: none; }
+.diep-switches .btn[aria-pressed="true"] { background: var(--hl-soft); }
+.diep-coil { width: min(100%, 320px); } .diep-coil .nail { fill: #8c939b; } .diep-coil .turn { fill: #c8792f; } .diep-coil .turn.hot { fill: #e0402a; } .diep-coil .clip { fill: none; stroke: #6b7580; stroke-width: 3; transition: transform .3s; }
+.diep-wiring { flex-wrap: wrap; }
+.diep-table { border-collapse: collapse; width: min(100%, 260px); } .diep-table th, .diep-table td { border: 1px solid var(--line); padding: 4px 10px; text-align: center; }
+.diep-layers { display: grid; gap: 6px; max-width: 260px; }
+.diep-layer { display: flex; justify-content: space-between; align-items: center; min-height: 48px; padding: 6px 14px; border-radius: 10px; border: 1px solid var(--line); font: 700 16px/1.2 var(--body); cursor: pointer; color: #1b222b; }
+.diep-layer.is-n { background: #cfe3ff; } .diep-layer.is-p { background: #ffd8c9; } .diep-layer span { font-weight: 400; font-size: 14px; }
+.diep-dots { display: flex; flex-wrap: wrap; gap: 6px; } .diep-dots i { width: 14px; height: 14px; border-radius: 3px; background: var(--brand); }

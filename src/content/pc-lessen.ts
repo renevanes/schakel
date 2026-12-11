@@ -25,6 +25,8 @@ export interface PcLesson {
   /** De bouwles waarin je dit zelf maakte (slug), en wat je toen bouwde. */
   built?: { slug: string; what: Words };
   cards: PcCard[];
+  /** Iets wat je thuis zelf maakt: wat je nodig hebt, de stappen en waar je op let (route Nog dieper). */
+  make?: { need: Words[]; steps: Words[]; safe: Words };
   /** Het proefje, met de opdracht erbij. */
   widget: { w: string; h: Words; p: Words; goal: Words };
   quiz: PcQuestion[];

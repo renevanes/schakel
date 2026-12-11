@@ -47,3 +47,11 @@
 @media (max-width: 380px) { .px { width: 28px; height: 28px; } .bitrow .bit { width: 32px; } }
 .mobo-spot rect.hit { fill: transparent; stroke: none; }
 .mobo-spot.is-hl rect.hit, .mobo-spot.is-seen rect.hit { fill: transparent; stroke: none; }
+/* Nog dieper: maak het zelf. */
+.pc-make h2 { display: flex; gap: 8px; align-items: center; }
+.pc-make h2 svg { width: 24px; height: 24px; flex: none; }
+.pc-make h3 { margin: 6px 0 0; font-size: 16px; }
+.pc-make ul, .pc-make ol { margin: 0; padding-left: 22px; display: grid; gap: 4px; }
+.pc-safe { margin: 4px 0 0; padding: 10px 12px; border-radius: 10px; background: var(--hl-soft); }
+.pc-safe b { display: inline-flex; gap: 6px; align-items: center; }
+.pc-safe svg { width: 18px; height: 18px; }
