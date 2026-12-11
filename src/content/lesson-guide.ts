@@ -32,6 +32,8 @@ const estimates: Record<string, Estimate> = {
   'de-bel-voor-en-achter': [35, 55, 3],
   'de-traplamp-zonder-chip': [50, 80, 3],
   'de-traplamp-uit-vier-nen-poorten': [35, 55, 3],
+  'optellen-zonder-chip': [70, 110, 3],
+  'onthouden-zonder-chip': [30, 45, 2],
   'rekenen-tot-255': [80, 130, 3],
   'de-telmachine': [90, 150, 3],
   'keer-met-de-tikker': [150, 240, 3],

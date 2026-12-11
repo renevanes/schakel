@@ -1121,6 +1121,82 @@ const raw: RawLesson[] = [
     simulate: true,
   },
   {
+    chapter: 6, title: 'Optellen zonder chip', tech: 'Een half adder uit losse stroomdeurtjes',
+    goal: 'Bouw optellen met lampjes opnieuw, maar zonder de blokjes 74HC86 en 74HC08. Je eigen ANDERS-poort (XOR) en EN-poort (AND) rekenen samen 1 + 1 uit.',
+    tryText: 'Zet A en B op 0 of 1. Het lampje van 1 brandt als ze verschillen, het lampje van 2 als ze allebei 1 zijn.',
+    predict: { q: 'A is 1 en B is 1. Welk lampje brandt?', opts: ['Alleen het lampje van 2', 'Alleen het lampje van 1', 'Allebei'], a: 0, why: '1 + 1 = 2, binair 10. Je eigen ANDERS-poort zegt 0, je eigen EN-poort zegt 1.', set: { A: true, B: true } },
+    steps: [
+      { text: 'Bouw eerst de traplamp zonder chip, met het lampje als lampje van 1. Rechts twee [[stroomdeurtjes|transistor|transistors]] in <b>g4, g5, g6</b> en <b>g8, g9, g10</b>, platte kant naar links. Draadje van <b>h4</b> naar <b>h8</b>, en van <b>j6</b> en <b>j10</b> naar de <b>min-rij</b>. [[Stroomrem van 1k|r1k]] van de <b>plus-rij</b> naar <b>j4</b>.', add: [NPN('g', 4), NPN('g', 8), W('h4', 'h8', 'yellow'), W('j6', 'R-'), W('j10', 'R-'), R('R+', 'j4', 1000)] },
+      { text: 'Ingang A is een draadje in <b>j14</b>, ingang B een draadje in <b>j18</b>. Het andere eind steek je in de <b>min-rij</b> rechts voor een 0, of in de <b>plus-rij</b> voor een 1. Twee [[stroomremmen van 10k|r10k|weerstanden]]: van <b>i14</b> naar <b>i5</b> en van <b>h18</b> naar <b>h9</b>.', add: [TG('j14', 'A', 'R'), TG('j18', 'B', 'R'), R('i14', 'i5', 10000), R('h18', 'h9', 10000)] },
+      { text: 'Links: verbind onderaan de twee <b>plus-rijen</b> en de twee <b>min-rijen</b>. Stroomdeurtje in <b>c5, c6, c7</b>, platte kant naar links, en een draadje van <b>a7</b> naar de <b>min-rij</b>. [[Stroomrem van 10k|r10k]] van <b>f4</b> naar <b>b6</b>.', add: [W('L+:30', 'R+:30'), W('L-:29', 'R-:29'), NPN('c', 5), W('a7', 'L-'), R('f4', 'b6', 10000)] },
+      { text: 'Lampje van 1: [[stroomrem van 1k|r1k]] van de <b>plus-rij</b> links naar <b>a5</b>. Lampje met de lange poot in <b>b5</b> en de korte in <b>b3</b>. Draadje van <b>a3</b> naar de <b>min-rij</b>.', add: [R('L+', 'a5', 1000), LED('b5', 'b3', 'green', 'S', '1'), W('a3', 'L-')] },
+      { text: 'Twee stroomdeurtjes achter elkaar in <b>c20, c21, c22</b> en <b>c24, c25, c26</b>, platte kant naar links. Draadjes van <b>d22</b> naar <b>d24</b>, van <b>a26</b> naar de <b>min-rij</b> en van <b>d5</b> naar <b>d20</b>. Dan de ingangen naar links: draadjes van <b>g14</b> naar <b>d14</b> en van <b>g18</b> naar <b>d18</b>, en [[stroomremmen van 10k|r10k|weerstanden]] van <b>a14</b> naar <b>a21</b> en van <b>a18</b> naar <b>a25</b>.', add: [NPN('c', 20), NPN('c', 24), W('d22', 'd24', 'yellow'), W('a26', 'L-'), W('d5', 'd20', 'green'), W('g14', 'd14', 'blue'), W('g18', 'd18', 'purple'), R('a14', 'a21', 10000), R('a18', 'a25', 10000)] },
+      { text: 'Nu je eigen EN-poort (AND), rechts onderaan. Twee stroomdeurtjes achter elkaar in <b>g20, g21, g22</b> en <b>g24, g25, g26</b>, platte kant naar links. Draadjes van <b>f22</b> naar <b>f24</b> en van <b>j26</b> naar de <b>min-rij</b>. [[Stroomrem van 1k|r1k]] van de <b>plus-rij</b> naar <b>j20</b>.', add: [NPN('g', 20), NPN('g', 24), W('f22', 'f24', 'yellow'), W('j26', 'R-'), R('R+', 'j20', 1000)] },
+      { text: 'Stuur ze met A en B: [[stroomremmen van 10k|r10k|weerstanden]] van <b>h14</b> naar <b>h21</b> en van <b>i18</b> naar <b>i25</b>.', add: [R('h14', 'h21', 10000), R('i18', 'i25', 10000)] },
+      { text: 'De omkeerder voor het lampje van 2: stroomdeurtje in <b>g11, g12, g13</b>, platte kant naar links. Draadje van <b>j13</b> naar de <b>min-rij</b>. [[Stroomrem van 10k|r10k]] van <b>h20</b> naar <b>h12</b>. [[Stroomrem van 1k|r1k]] van de <b>plus-rij</b> naar <b>j11</b>, lampje met de lange poot in <b>i11</b> en de korte in de <b>min-rij</b>.', add: [NPN('g', 11), W('j13', 'R-'), R('h20', 'h12', 10000), R('R+', 'j11', 1000), LED('i11', 'R-', 'red', 'C', '2')] },
+      { text: 'Sluit de voeding aan op de rijen rechts: rood op plus, zwart op min.', add: [PWR('R')] },
+    ],
+    inputs: [{ id: 'A', label: 'A', kind: 'bit' }, { id: 'B', label: 'B', kind: 'bit' }],
+    logic: (s) => ({ S: s.A !== s.B ? 1 : 0, C: s.A && s.B ? 1 : 0 }),
+    say: (s) => bit(s.A) + ' + ' + bit(s.B) + ' = ' + (bit(s.A) + bit(s.B)),
+    help: [
+      { q: 'Wijst de platte kant van alle acht de stroomdeurtjes naar links?', fix: 'Draai het deurtje dat verkeerd zit om.' },
+      { q: 'Doet het lampje van 1 iets raars? Loop dan de traplamp zonder chip na: f4 naar b6, d5 naar d20, d22 naar d24 en a26 naar min.', fix: 'Dat deel is precies de traplamp zonder chip. Bouw het eerst los en test het, en zet daarna de EN-poort erbij.' },
+      { q: 'Blijft het lampje van 2 altijd aan? Lopen f22 naar f24, j26 naar min en de stroomrem van h20 naar h12?', fix: 'Zonder deze verbindingen hoort de omkeerder niet dat A en B allebei 1 zijn.' },
+      { q: 'Zitten beide ingangsdraadjes (j14 en j18) met hun andere eind in plus of in min?', fix: 'Een ingangsdraadje mag nooit loshangen.' },
+      voedingHulp,
+    ],
+    snap: 'Je hebt acht stroomdeurtjes laten optellen. Vijf vormen een ANDERS-poort (XOR) voor het lampje van 1, drie een EN-poort (AND) voor het lampje van 2. Dat is precies wat de blokjes 74HC86 en 74HC08 in optellen met lampjes deden.',
+    names: ['halfadder', 'xor', 'and'],
+    deeper: [
+      { level: 1, h: 'Waarom het hierna toch weer blokjes zijn', p: 'Voor één optelling van twee bits had je acht stroomdeurtjes nodig. De rekenmachine telt vier bits op en heeft dan vier keer zoveel nodig, plus het onthouden. Dat past niet meer op een prikbord. In een 74HC283 zitten ze allemaal, piepklein.' },
+      { level: 2, h: 'Delen wat je kunt', p: 'In een chip zouden de ANDERS en de EN de A·B-ketting delen: die rekent in allebei hetzelfde uit. Zo bespaart een ontwerper stroomdeurtjes. Kun je bedenken hoe dat hier zou moeten?' },
+    ],
+    challenge: 'Tel de stroomdeurtjes en stroomremmen. Hoeveel zouden er nodig zijn voor de rekenmachine met vier bits?',
+    coach: 'Bouw in drie delen en test steeds: eerst de traplamp zonder chip (lampje van 1), dan de EN-poort (lampje van 2). Zo vind je een fout veel sneller.',
+    parts: [['bb', 1], ['npn', 8], ['led', 1], ['res', 1], ['wire', 1], ['pwr', 1]],
+    checks: [{ same: [['L+', 'R+'], ['L-', 'R-'], ['g4', 'g8'], ['c5', 'c20'], ['c22', 'c24'], ['g22', 'g24'], ['g26', 'R-'], ['g13', 'R-']], links: [['f4', 'b6', 'res', 10000], ['h20', 'g12', 'res', 10000], ['h14', 'g21', 'res', 10000], ['i18', 'g25', 'res', 10000]] }],
+    simulate: true,
+  },
+  {
+    chapter: 6, title: 'Onthouden zonder chip', tech: 'Een latch uit twee stroomdeurtjes',
+    goal: 'Bouw het lampje dat onthoudt opnieuw, maar zonder blokje: twee stroomdeurtjes die elkaar vasthouden.',
+    tryText: 'Druk op AAN en laat los: het lampje blijft branden. Druk op UIT: het gaat uit en blijft uit.',
+    predict: { q: 'Je drukt op AAN en laat los. Wat doet het lampje?', opts: ['Het blijft branden', 'Het gaat uit zodra je loslaat', 'Het knippert'], a: 0, why: 'De twee stroomdeurtjes houden elkaar vast. Is het linker open, dan houdt het het rechter dicht, en dat houdt het linker open.', set: [{ A: true }, {}] },
+    steps: [
+      { text: 'Twee [[stroomdeurtjes|transistor|transistors]] tegenover elkaar: het eerste in <b>h5, h6, h7</b>, het tweede in <b>c5, c6, c7</b>. Allebei met de platte kant naar links. Draadjes van <b>j7</b> en <b>a7</b> naar de <b>min-rij</b>. Verbind onderaan de twee <b>plus-rijen</b> en de twee <b>min-rijen</b>.', add: [NPN('h', 5), NPN('c', 5), W('j7', 'R-'), W('a7', 'L-'), W('L+:30', 'R+:30'), W('L-:29', 'R-:29')] },
+      { text: 'Elk deurtje krijgt een [[stroomrem van 1k|r1k]] naar plus: van de <b>plus-rij</b> links naar <b>a5</b>, en van de <b>plus-rij</b> rechts naar <b>j5</b>.', add: [R('L+', 'a5', 1000), R('R+', 'j5', 1000)] },
+      { text: 'Knop AAN in <b>e10, f10, e12, f12</b>. Draadje van de <b>plus-rij</b> naar <b>a10</b>. [[Stroomrem van 10k|r10k]] van <b>a12</b> naar <b>a6</b>.', add: [BTN(10, 'A'), W('L+', 'a10'), R('a12', 'a6', 10000)] },
+      { text: 'Knop UIT in <b>e14, f14, e16, f16</b>. Draadje van de <b>plus-rij</b> rechts naar <b>j14</b>. [[Stroomrem van 10k|r10k]] van <b>j16</b> naar <b>j6</b>.', add: [BTN(14, 'B'), W('R+', 'j14'), R('j16', 'j6', 10000)] },
+      { text: 'Nu het geheim: elk deurtje stuurt het andere. Twee [[stroomremmen van 10k|r10k|weerstanden]] over de gleuf: van <b>f5</b> naar <b>b6</b>, en van <b>e5</b> naar <b>g6</b>.', add: [R('f5', 'b6', 10000), R('e5', 'g6', 10000)] },
+      { text: 'Lampje naast het rechter deurtje: lange poot in <b>i5</b>, korte in <b>i3</b>. Draadje van <b>j3</b> naar de <b>min-rij</b>.', add: [LED('i5', 'i3', 'red', 'D1'), W('j3', 'R-')] },
+      { text: 'Sluit de voeding aan op de rijen rechts: rood op plus, zwart op min.', add: [PWR('R')] },
+    ],
+    inputs: [{ id: 'A', label: 'AAN', kind: 'press' }, { id: 'B', label: 'UIT', kind: 'press' }],
+    logic: (s, prev) => ({ D1: s.A ? 1 : s.B ? 0 : prev?.D1 ?? 0 }),
+    sequence: [{}, { A: true }, {}, { B: true }, {}, { A: true }, {}, {}, { B: true }, {}],
+    say: (s) => (s.A ? 'Je drukt op AAN: het linker deurtje gaat open.' : s.B ? 'Je drukt op UIT: het rechter deurtje gaat open.' : 'Je drukt nergens op. De deurtjes houden elkaar vast.'),
+    help: [
+      { q: 'Wijst de platte kant van beide stroomdeurtjes naar links?', fix: 'Draai het deurtje dat verkeerd zit om.' },
+      { q: 'Lopen de twee stroomremmen over de gleuf: van f5 naar b6 en van e5 naar g6?', fix: 'Zonder deze kruisverbinding houden de deurtjes elkaar niet vast en onthoudt het lampje niets.' },
+      { q: 'Gaat het lampje niet aan met AAN? Loopt de stroomrem van a12 naar a6, en het draadje van plus naar a10?', fix: 'Dan krijgt het linker deurtje geen stuurstroom van de knop.' },
+      { q: 'Zitten de knoppen over de middengleuf, met twee pootjes links en twee rechts?', fix: 'Trek de knop los, draai hem een kwartslag en druk hem opnieuw vast.' },
+      voedingHulp,
+    ],
+    snap: 'Elk stroomdeurtje is een omkeerder, en ze sturen elkaar. Staat het linker open, dan krijgt het rechter geen stuurstroom en blijft het dicht: het lampje brandt. Dat houdt het linker weer open. Een knop duwt ze in de andere stand, en daar blijven ze. Zo zit het in de 74HC00 van het lampje dat onthoudt, en in elk geheugen.',
+    names: ['latch', 'not', 'bit'],
+    deeper: [
+      { level: 1, h: 'Twee omkeerders in een kringetje', p: 'Volg het rondje: links open maakt rechts dicht, rechts dicht maakt links open. Het kringetje bevestigt zichzelf. Er zijn maar twee standen waarin dat kan, en dat is precies één bit.' },
+      { level: 1, h: 'Bij het aanzetten', p: 'Zet je de voeding aan, dan wint het deurtje dat net iets sneller is. Welk dat is, verschilt per bord. Druk daarom eerst op UIT of AAN.' },
+      { level: 2, h: 'Zo werkt werkgeheugen ook', p: 'Het snelle geheugen in een processor (SRAM) heeft per bit zes stroomdeurtjes: vier vormen zo’n kringetje en twee zijn de deurtjes om te lezen en schrijven.' },
+    ],
+    challenge: 'Zet een tweede lampje naast het linker deurtje. Wat zie je als je op AAN en UIT drukt?',
+    coach: 'Leg het lampje dat onthoudt uit hoofdstuk 4 ernaast, als je dat nog hebt. Wijs aan welk stroomdeurtje bij welke poort in het blokje hoort.',
+    parts: [['bb', 1], ['npn', 2], ['btn', 2], ['led', 1], ['res', 1], ['wire', 1], ['pwr', 1]],
+    checks: [{ same: [['L+', 'R+'], ['L-', 'R-'], ['a7', 'L-'], ['j7', 'R-']], links: [['f5', 'b6', 'res', 10000], ['e5', 'g6', 'res', 10000], ['a12', 'c6', 'res', 10000], ['j16', 'h6', 'res', 10000]] }],
+    simulate: true,
+  },
+  {
     chapter: 9, title: 'Het lekkende emmertje', tech: 'Dynamisch geheugen (DRAM)',
     goal: 'Bewaar een 1 in een emmertje en kijk hoe hij langzaam weglekt, net als in het werkgeheugen van een laptop.',
     tryText: 'Druk op Ververs: het emmertje loopt vol en het lampje gaat aan. Laat los. Het lampje blijft nog even branden, maar bij elke tik lekt er wat weg. Druk op tijd opnieuw, dan blijft je 1 bewaard.',
@@ -1171,7 +1247,7 @@ const raw: RawLesson[] = [
  * De lessen zijn genummerd in de volgorde waarin ze hier staan. Lessen die later zijn toegevoegd krijgen een eigen
  * nummer, zodat de adressen (#les-N) van bestaande lessen gelijk blijven.
  */
-const NEW_IDS: Record<string, number> = { 'cijfers-op-een-schermpje': 21, 'de-teller': 22, 'de-computer-op-je-scherm': 23, 'de-omkeerder': 24, 'het-rustlampje': 25, 'het-slot-zonder-chip': 26, 'rekenen-tot-255': 27, 'het-lekkende-emmertje': 40, 'het-neuron': 44, 'de-bel-voor-en-achter': 45, 'de-traplamp-zonder-chip': 46, 'de-traplamp-uit-vier-nen-poorten': 47 };
+const NEW_IDS: Record<string, number> = { 'cijfers-op-een-schermpje': 21, 'de-teller': 22, 'de-computer-op-je-scherm': 23, 'de-omkeerder': 24, 'het-rustlampje': 25, 'het-slot-zonder-chip': 26, 'rekenen-tot-255': 27, 'het-lekkende-emmertje': 40, 'het-neuron': 44, 'de-bel-voor-en-achter': 45, 'de-traplamp-zonder-chip': 46, 'de-traplamp-uit-vier-nen-poorten': 47, 'optellen-zonder-chip': 48, 'onthouden-zonder-chip': 49 };
 let counted = 0;
 const lessons: Lesson[] = raw.map((l) => {
   const u = uitleg[l.title];

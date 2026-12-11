@@ -14,3 +14,15 @@ describe('zelf bouwen', () => {
     for (const g of ['and', 'or', 'xor', 'nand']) expect(own, g).toContain(g);
   });
 });
+
+import { INSIDE, twinOf } from '../src/content/zelf-bouwen';
+describe('met blokje of van binnen', () => {
+  it('koppelt elke les met blokje aan een les van binnen in Eigen chips, en terug', () => {
+    for (const [chip, inside] of Object.entries(INSIDE)) {
+      expect(nl.lessons.find((l) => l.slug === chip)?.chapter, chip).not.toBe(6);
+      expect(nl.lessons.find((l) => l.slug === inside)?.chapter, inside).toBe(6);
+      expect(twinOf(inside)).toEqual({ slug: chip, inside: false });
+      expect(twinOf(chip)).toEqual({ slug: inside, inside: true });
+    }
+  });
+});

@@ -10,7 +10,7 @@ export const sceneKeys = {
   'de-traplamp':'stairs', 'je-eerste-lampje':'torch', 'de-seinlamp':'bell',
   'de-onzichtbare-vinger':'valve', 'het-nachtlampje':'night', 'het-alarm':'alarm',
   'het-geheime-slot':'safe', 'het-slot-zonder-chip':'safe', 'de-omkeerder':'fridge',
-  'het-rustlampje':'stop', 'de-bel-voor-en-achter':'stop', 'de-traplamp-zonder-chip':'stairs', 'de-traplamp-uit-vier-nen-poorten':'stairs', 'het-lampje-dat-onthoudt':'printer',
+  'het-rustlampje':'stop', 'de-bel-voor-en-achter':'stop', 'de-traplamp-zonder-chip':'stairs', 'de-traplamp-uit-vier-nen-poorten':'stairs', 'optellen-zonder-chip':'halfadd', 'onthouden-zonder-chip':'printer', 'het-lampje-dat-onthoudt':'printer',
   'het-geheugenvakje':'memory', 'het-getal-dat-blijft-staan':'register',
   'de-tikker':'bike', 'de-teller':'score',
   'optellen-met-lampjes':'halfadd', 'drie-ingangen':'fulladd', 'twee-kolommen':'carry',

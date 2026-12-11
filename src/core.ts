@@ -395,6 +395,13 @@ export function settle(c: Circuit, state: State = {}, mem: Mem = {}): Settled {
   /* Een transistor die openstaat trekt zijn collector naar de emitter. low bevat die collectors. */
   const transistors = parts.filter((p): p is Npn => p.t === 'npn').map((p) => terminals(p).map((t) => N.find(t.net)));
   const low = new Set<string>();
+  /*
+   * Welke transistors openstaan, onthouden tussen twee standen (mem 'npn.<nummer>'). Zo houden twee stroomdeurtjes
+   * die elkaar vasthouden (een latch) hun stand, net als op het echte bord.
+   */
+  const open = transistors.map((_, i) => mem['npn.' + i] === 1);
+  const pullLow = (): void => { low.clear(); transistors.forEach(([c], i) => { if (open[i]) low.add(c); }); };
+  pullLow();
   /** Staat deze uitgang aan? Een gewone uitgang altijd; een poortje of geheugenchip alleen als hij open staat. */
   const active = (d: Driver): boolean => {
     const def = CHIPS[d.chip.type];
@@ -543,12 +550,16 @@ export function settle(c: Circuit, state: State = {}, mem: Mem = {}): Settled {
     for (const n of Object.keys(drivers)) if (drivers[n].some(loose)) driving(n);
   };
   const settleNets = (): void => {
-    for (let i = 0; i < 60; i++) {
+    for (let i = 0; i < 400; i++) {
       let changed = false;
       for (const d of needed) { if (loose(d) && !active(d)) continue; const v = evaluate(d); if (val[key(d)] !== v) { val[key(d)] = v; changed = true; } }
-      /* Meer transistors kunnen dezelfde collector hebben: één open transistor is genoeg. */
-      const pulled = new Set(transistors.filter(([, b, e]) => baseValue(b) === 1 && strong(e) === 0).map(([c]) => c));
-      if (pulled.size !== low.size || [...pulled].some((c) => !low.has(c))) { low.clear(); pulled.forEach((c) => low.add(c)); changed = true; }
+      /*
+       * Meer transistors kunnen dezelfde collector hebben: één open transistor is genoeg. Zet telkens één transistor om
+       * en kijk dan opnieuw, zoals op het echte bord altijd één deurtje net iets eerder is. Anders blijven twee
+       * deurtjes die elkaar vasthouden eeuwig samen omklappen.
+       */
+      const flip = transistors.findIndex(([, b, e], i) => (baseValue(b) === 1 && strong(e) === 0) !== open[i]);
+      if (flip >= 0) { open[flip] = !open[flip]; pullLow(); changed = true; }
       if (changed) continue;
       /*
        * Een geheugenchip schrijft zolang ce en we laag zijn: het getal op de io-pootjes gaat in de aangewezen plek.
@@ -652,6 +663,7 @@ export function settle(c: Circuit, state: State = {}, mem: Mem = {}): Settled {
   const out: Leds = {};
   for (const l of lit) out[l.id] = value(N.find(l.a.net)) === 1 && value(N.find(l.k.net)) === 0 ? 1 : 0;
   for (const c of lcds) Object.assign(out, lcdLeds(c.id, lcdRead(val, c.id)));
+  open.forEach((o, i) => { val['npn.' + i] = o ? 1 : 0; });
   return { leds: out, mem: val };
 }
 export const simulate = (c: Circuit, state: State = {}, mem: Mem = {}): Leds => settle(c, state, mem).leds;
