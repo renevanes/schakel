@@ -20,6 +20,8 @@ export interface PcLesson {
   learn: Words;
   /** Waar dit onderdeel op het moederbord zit. */
   spot: BoardSpot;
+  /** Een bouwles met een proefje op het prikbord bij deze les (slug). Hij staat in het pad direct na deze les. */
+  bouw?: string;
   /** De bouwles waarin je dit zelf maakte (slug), en wat je toen bouwde. */
   built?: { slug: string; what: Words };
   cards: PcCard[];
@@ -28,7 +30,9 @@ export interface PcLesson {
   quiz: PcQuestion[];
 }
 
-export const PC_CHAPTER = { key: 'laptop', title: ['Van jouw computer naar je laptop', 'From your computer to your laptop'] as Words, sub: ['Elk onderdeel van een gewone pc, en wat jij er al van bouwde', 'Every part of an ordinary PC, and what you already built of it'] as Words, icon: 'computer' };
+/** Het hoofdstuk in Computer bouwen, na De computer van Schakel. Bouwlessen met dit hoofdstuk staan tussen de kijklessen in. */
+export const PC_CHAPTER_ID = 9;
+export const PC_CHAPTER = { key: String(PC_CHAPTER_ID), title: ['Van jouw computer naar je laptop', 'From your computer to your laptop'] as Words, sub: ['Elk onderdeel van een gewone pc, en wat jij er al van bouwde', 'Every part of an ordinary PC, and what you already built of it'] as Words, icon: 'computer' };
 
 /** Namen van de plekken op het moederbord, met wat ze doen. */
 export const BOARD_SPOTS: Record<BoardSpot, { name: Words; what: Words }> = {
@@ -66,7 +70,7 @@ export const PC_LESSONS: PcLesson[] = [
     ],
   },
   {
-    slug: 'pc-werkgeheugen', spot: 'ram',
+    slug: 'pc-werkgeheugen', spot: 'ram', bouw: 'het-lekkende-emmertje',
     title: ['Werkgeheugen dat lekt', 'Memory that leaks'],
     goal: ['Ontdek hoe het werkgeheugen (RAM) van een laptop werkt, en waarom het steeds ververst moet worden.', 'Discover how a laptop’s working memory (RAM) works, and why it must be refreshed all the time.'],
     learn: ['Het verschil tussen jouw geheugenchip (SRAM) en het werkgeheugen van een pc (DRAM).', 'The difference between your memory chip (SRAM) and a PC’s working memory (DRAM).'],

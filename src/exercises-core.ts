@@ -130,6 +130,12 @@ const latchSeq: Gen = (level, r) => {
   const word = (s: string) => (s === 'S' ? t('druk S') : s === 'R' ? t('druk R') : t('niets'));
   return mc(r, f(t('Het lampje is uit. Dan: {s}. Brandt het lampje nu?'), { s: steps.map(word).join(', ') }), q ? t('Ja') : t('Nee'), [q ? t('Nee') : t('Ja')], t('S zet aan, R zet uit, niets drukken houdt vast.'));
 };
+/** Lekkend geheugen: blijft een 1 bewaard als je om de zoveel tikken ververst? */
+const leakGen: Gen = (level, r) => {
+  const empty = 2 + Math.floor(r() * (level + 2)), every = 1 + Math.floor(r() * (empty + 1)), kept = every < empty;
+  return mc(r, f(t('Een vol emmertje zakt in {n} tikken onder de helft. Je ververst om de {k} tikken. Blijft de 1 bewaard?'), { n: empty, k: every }), kept ? t('Ja') : t('Nee'), [kept ? t('Nee') : t('Ja')],
+    kept ? f(t('Je ververst na {k} tikken, voordat hij na {n} tikken onder de helft zakt.'), { k: every, n: empty }) : f(t('Na {n} tikken lees je al een 0. Verversen na {k} tikken is te laat.'), { k: every, n: empty }));
+};
 const counterAfter: Gen = (level, r) => {
   const start = Math.floor(r() * 16), ticks = 1 + Math.floor(r() * (level * 3)), end = (start + ticks) % 16;
   return mc(r, f(t('Een teller met 4 lampjes staat op {s}. Wat staat er na {n} tikken?'), { s: b2(toBits(start, 4)), n: ticks }), b2(toBits(end, 4)), near(r, end, 15).map((x) => b2(toBits(x, 4))),
@@ -255,6 +261,7 @@ export const GENERATORS: Record<string, Gen[]> = {
   'binair-optellen': [addMc, carries],
   aftrekken: [flipB],
   flipflop: [latchSeq],
+  'lekkend-geheugen': [leakGen],
   'register-en-teller': [counterAfter, dSeq],
   rekenblok: [aluMc],
   'de-processor': [program, counterAfter],

@@ -9,7 +9,7 @@ import { ROBOT_CHAPTERS, ROBOT_LESSONS } from './content/robot-lessen';
 import { SENSOR_CHAPTERS, SENSOR_LESSONS } from './content/sensor-lessen';
 import { PICO_CHAPTERS, PICO_LESSONS } from './content/pico-lessen';
 import { ESP32_CHAPTERS, ESP32_LESSONS } from './content/esp32-lessen';
-import { PC_CHAPTER, PC_LESSONS } from './content/pc-lessen';
+import { PC_CHAPTER, PC_CHAPTER_ID, PC_LESSONS, findPcLesson } from './content/pc-lessen';
 import { lang, t } from './i18n';
 
 export type PathKey = 'computer' | 'programmeren' | 'robots' | 'sensoren' | 'pico' | 'esp32';
@@ -39,7 +39,7 @@ export interface PathDef {
 export const PATHS: PathDef[] = [
   {
     key: 'computer', title: t('Computer bouwen'), sub: t('Van één lampje tot een computer die een programma uitvoert'), icon: 'computer',
-    chapters: [0, 1, 2, 3, 4, 5, 7, 8, 6], planned: [],
+    chapters: [0, 1, 2, 3, 4, 5, 7, 8, PC_CHAPTER_ID, 6], planned: [],
     needs: t('Een prikbord, draadjes, lampjes, knoppen en blokjes. Bestellen laat zien wat je per les nodig hebt.'),
     learn: t('Hoe stroom, schakelaars en poorten samen kunnen rekenen en onthouden.'), after: [],
   },
@@ -83,8 +83,17 @@ export interface PathItem { slug: string; title: string; goal: string; href: str
 export function pathItems(c: Content, p: PathDef): PathItem[] {
   if (p.code) { const { lessons, chapters } = codeSet(p.key); return lessons.map((l) => { const ch = chapters.find((x) => x.key === l.chapter)!; return { slug: l.slug, title: w(l.title), goal: w(l.goal), href: '#code-' + l.slug, chapter: { key: ch.key, title: w(ch.title), sub: w(ch.sub), icon: p.icon } }; }); }
   const items: PathItem[] = pathLessons(c, p).map((l) => { const ch = c.chapters.find((x) => x.id === l.chapter)!; return { slug: l.slug, title: l.title, goal: l.goal, href: '#les-' + l.id, chapter: { key: String(ch.id), title: ch.title, sub: ch.sub, icon: ch.icon }, lesson: l }; });
-  /* Computer bouwen: na De computer van Schakel komt Van jouw computer naar je laptop, vóór de extra route Eigen chips. */
-  if (p.key === 'computer') { let at = items.length; items.forEach((x, n) => { if (x.chapter.key === String(PC_AFTER)) at = n + 1; }); items.splice(at, 0, ...pcItems()); }
+  /* Computer bouwen: in Van jouw computer naar je laptop staan de kijklessen, met elke bouwles direct na de kijkles die erbij hoort. */
+  if (p.key === 'computer') {
+    const key = String(PC_CHAPTER_ID), builds = items.filter((x) => x.chapter.key === key);
+    let at = items.findIndex((x) => x.chapter.key === key);
+    if (at < 0) { at = items.length; items.forEach((x, n) => { if (x.chapter.key === String(PC_AFTER)) at = n + 1; }); }
+    const merged = pcItems().flatMap((pc) => [pc, ...builds.filter((b) => b.slug === findPcLesson(pc.slug)?.bouw)]);
+    merged.push(...builds.filter((b) => !merged.includes(b)));
+    const rest = items.filter((x) => x.chapter.key !== key);
+    rest.splice(at, 0, ...merged);
+    return rest;
+  }
   return items;
 }
 /** Het hoofdstuk waarna de kijklessen over de pc komen: De computer van Schakel. */

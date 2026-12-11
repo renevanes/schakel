@@ -117,6 +117,22 @@ export const uitleg: Record<string, Uitleg> = {
       VOEDING,
     ],
   },
+  'Het lekkende emmertje': {
+    intro: {
+      what: 'Je bouwt één bit van het werkgeheugen van een laptop: een emmertje (condensator) dat een 1 vasthoudt, met een stroomdeurtje ervoor. Anders dan je geheugenvakje lekt dit emmertje langzaam leeg.',
+      happens: 'Je drukt op Ververs en het lampje gaat aan. Laat je los, dan brandt het nog even na en dooft het langzaam. Druk je op tijd opnieuw, dan blijft het branden.',
+      plan: ['Het stroomdeurtje en zijn weg naar min.', 'Het lampje met zijn stroomrem.', 'De knop Ververs, die het emmertje vult.', 'Het emmertje met een kleine stroomrem ervoor.', 'Het lek: een grote stroomrem naar het stroomdeurtje. Dan de voeding.'],
+      learn: 'Waarom het werkgeheugen van een pc steeds ververst moet worden.',
+    },
+    steps: [
+      ['Het stroomdeurtje (transistor) zet het lampje aan zolang er stroom uit het emmertje komt. Het draadje verbindt zijn onderste poot met min.', 'Zonder deurtje kan het emmertje het lampje niet laten branden: het geeft veel te weinig stroom.'],
+      ['Het lampje (LED) met zijn stroomrem (weerstand), net als in het nachtlampje. Het laat zien of je bit nog een 1 is.', 'Zonder stroomrem gaat het lampje stuk zodra het deurtje opengaat.'],
+      ['De knop (schakelaar) Ververs verbindt plus met het emmertje. In echt geheugen doet een versterker dit, vijftien keer per seconde.', 'Zonder knop kun je het emmertje niet vullen en blijft het lampje uit.'],
+      ['De kleine stroomrem laat het emmertje in een fractie van een seconde vollopen, zonder dat er een vonkje in de knop springt. Het emmertje (condensator) bewaart de lading: dat is je 1.', 'Zonder emmertje gaat het lampje uit zodra je de knop loslaat. Er wordt dan niets bewaard.'],
+      ['Deze grote stroomrem is het lek. Door hem loopt de lading langzaam het stroomdeurtje in en houdt het nog even open.', 'Zonder deze stroomrem komt er geen stroompje bij het deurtje en blijft het lampje altijd uit.'],
+      VOEDING,
+    ],
+  },
   'Het alarm': {
     intro: {
       what: 'Je maakt een inbraakalarm met twee contacten: één op de deur en één op het raam. Het is je eerste schakeling die een vraag beantwoordt: is alles dicht? Zo\'n schakeling heet een poort, en een computer rekent ermee.',

@@ -6,11 +6,12 @@ import { lessonEstimate } from './lesson-guide';
  * Opmaak in teksten: <b>a5</b> markeert een gaatje, [[stroomrem|weerstand]] maakt
  * van het gewone woord een knop die de echte naam en uitleg laat zien.
  */
-import { BTN, CAP, CHIP, DIGITS, LDR, LED, NPN, PWR, R, SEG, SEGMENTS, TG, W, num, numState, type State } from '../core';
+import { BTN, BUCKET_TICKS, CAP, CHIP, DIGITS, LDR, LED, NPN, PWR, R, SEG, SEGMENTS, TG, W, num, numState, type State } from '../core';
 import { uitleg } from './nl-uitleg';
 import { workshop } from "./workshop";
 import { calculator } from './rekenmachine';
 import { COMPUTER_CHAPTER, computer } from './computer';
+import { PC_CHAPTER_ID } from './pc-lessen';
 import type { Content, Lesson, PartInfo, Step, Term } from './types';
 import { withShops, checkedSince } from './catalogus';
 
@@ -960,13 +961,58 @@ const raw: RawLesson[] = [
     checks: [{ same: [['L+', 'R+'], ['L-', 'R-'], ['g6', 'f8']], links: [['f4', 'b6', 'res', 10000], ['i14', 'g5', 'res', 10000], ['h18', 'g9', 'res', 10000]] }],
     simulate: true,
   },
+  {
+    chapter: 9, title: 'Het lekkende emmertje', tech: 'Dynamisch geheugen (DRAM)',
+    goal: 'Bewaar een 1 in een emmertje en kijk hoe hij langzaam weglekt, net als in het werkgeheugen van een laptop.',
+    tryText: 'Druk op Ververs: het emmertje loopt vol en het lampje gaat aan. Laat los. Het lampje blijft nog even branden, maar bij elke tik lekt er wat weg. Druk op tijd opnieuw, dan blijft je 1 bewaard.',
+    predict: { q: 'Je drukt op Ververs en laat los. Wat doet het lampje?', opts: ['Het brandt nog even na en gaat dan uit', 'Het gaat meteen uit', 'Het blijft altijd branden'], a: 0, why: 'Het emmertje (condensator) is vol en houdt het stroomdeurtje nog even open. Maar het lekt leeg via de grote stroomrem. Als het bijna leeg is, gaat het lampje uit.', set: [{ A: true }, {}] },
+    steps: [
+      { text: 'Steek het [[stroomdeurtje|transistor]] in <b>c9, c10 en c11</b>, met de <b>platte kant naar links</b>. Draadje van <b>a11</b> naar de <b>min-rij</b>.', add: [NPN('c', 9), W('a11', 'L-')] },
+      { text: 'Steek de [[stroomrem van 220|r220]] van de <b>plus-rij</b> naar <b>a8</b>. Lampje met de <b>lange poot in d8</b> en de korte in <b>d9</b>.', add: [R('L+:4', 'a8', 220), LED('d8', 'd9', 'yellow', 'D1')] },
+      { text: 'Zet de knop Ververs in <b>e2, f2, e4, f4</b>. Draadje van de <b>plus-rij</b> naar <b>a2</b>.', add: [BTN(2, 'A'), W('L+', 'a2')] },
+      { text: '[[Stroomrem van 1k|r1k]] van <b>b4</b> naar <b>b6</b>. Het [[emmertje|condensator]] van 100: <b>lange poot in a6</b>, korte poot in de <b>min-rij</b>. De lichte streep wijst naar min.', add: [R('b4', 'b6', 1000), CAP('a6', 'L-', 100)] },
+      { text: 'De [[stroomrem van 100k|r100k]] van <b>c6</b> naar <b>b10</b>. Dit is het lek: hierdoor loopt het emmertje langzaam leeg in het stroomdeurtje.', add: [R('c6', 'b10', 100000)] },
+      { text: 'Sluit de voeding aan: rood op plus, zwart op min. Gebruik een USB-voeding van 5 volt.', add: [PWR('L')] },
+    ],
+    inputs: [{ id: 'A', label: 'Ververs', kind: 'press' }, { id: 'tick', label: 'Tijd', kind: 'clock' }],
+    logic: (s, prev, was) => {
+      /* Zo rekent ook de simulatie: vol na Ververs, en bij elke nieuwe tik een stukje leger. Zie BUCKET_TICKS in core.ts. */
+      const lev = s.A ? BUCKET_TICKS : s.tick && !was?.tick ? Math.max(0, (prev?._lev ?? 0) - 1) : prev?._lev ?? 0;
+      return { D1: lev > 0 ? 1 : 0, _lev: lev };
+    },
+    sequence: [{}, { A: true }, {}, { tick: true }, {}, { tick: true }, {}, { tick: true }, {}, { tick: true }, {}, { A: true }, {}, { tick: true }, { A: true }, {}],
+    say: (s, leds) => (s.A ? 'Je drukt op Ververs. Het emmertje loopt vol en het lampje brandt.' : leds?.D1 ? 'Het emmertje lekt. Het lampje brandt nog, maar druk op tijd op Ververs.' : 'Het emmertje is leeg. Je 1 is een 0 geworden.'),
+    expect: 'Na een druk op Ververs brandt het lampje nog ongeveer tien tot twintig seconden na en wordt dan langzaam zwakker tot het uit is.',
+    help: [
+      { q: 'Wijst de platte kant van het stroomdeurtje naar links?', fix: 'Draai het om. Andersom zitten de pootjes verwisseld.' },
+      { q: 'Zit de lange poot van het emmertje in a6 en de korte in de min-rij?', fix: 'Draai het emmertje om. Verkeerd om houdt het de stroom niet vast en kan het warm worden.' },
+      { q: 'Loopt de stroomrem van 100k van c6 naar b10, bij de middelste poot van het deurtje?', fix: 'Zonder dit lek krijgt het deurtje geen stroompje uit het emmertje en blijft het lampje uit.' },
+      knopHulp,
+      voedingHulp,
+    ],
+    snap: 'Het emmertje bewaart je 1 als lading. Via de grote stroomrem lekt het langzaam leeg in het stroomdeurtje. Zo werkt het werkgeheugen van een laptop ook, alleen met miljarden piepkleine emmertjes. Daarom leest het geheugen elk bit vijftien keer per seconde en vult het de volle emmertjes bij: verversen.',
+    names: ['condensator', 'transistor', 'bit'],
+    deeper: [
+      { level: 1, h: 'Waar kom je dit tegen?', p: 'In het werkgeheugen (RAM) van elke laptop, telefoon en spelcomputer. Elk bit is daar een emmertje met één stroomdeurtje ervoor.' },
+      { level: 2, h: 'Hoe lang brandt het na?', p: 'Het emmertje van 100 µF loopt leeg via 100 kΩ in de basis: een tijdconstante van ongeveer 10 seconden. Het lampje wordt zwakker naarmate de spanning op het emmertje zakt, en gaat uit onder ongeveer 0,6 V. Met een stroomrem van 1 MΩ duurt het tien keer zo lang.' },
+      { level: 2, h: 'Een echt geheugen leest ook', p: 'In echte DRAM leest een versterker of het emmertje boven of onder de helft zit, en schrijft dan meteen een volle 1 of een lege 0 terug. Jij doet dat hier met je vinger op Ververs.' },
+    ],
+    challenge: 'Vervang de stroomrem van 100k door een van 1M. Hoe lang blijft het lampje nu branden?',
+    coach: 'Tel samen hoe lang het lampje nabrandt. Bedenk dan dat een laptop dit voor miljarden emmertjes tegelijk moet bijhouden.',
+    parts: [['bb', 1], ['npn', 1], ['cap', 1], ['btn', 1], ['led', 1], ['res', 1], ['wire', 1], ['pwr', 1]],
+    checks: [
+      { same: [['c9', 'd9'], ['a11', 'c11'], ['c11', 'L-'], ['a8', 'd8'], ['b10', 'c10'], ['a2', 'L+'], ['a6', 'c6']], diff: [['L+', 'L-'], ['c9', 'c10'], ['c10', 'c11'], ['a4', 'a6'], ['a6', 'c10']], links: [['a4', 'a6', 'res', 1000], ['a6', 'c10', 'res', 100000], ['L+', 'a8', 'res', 220], ['a6', 'L-', 'cap', 100]] },
+      { p: ['A'], same: [['a2', 'a4']] },
+    ],
+    simulate: true,
+  },
 ];
 
 /**
  * De lessen zijn genummerd in de volgorde waarin ze hier staan. Lessen die later zijn toegevoegd krijgen een eigen
  * nummer, zodat de adressen (#les-N) van bestaande lessen gelijk blijven.
  */
-const NEW_IDS: Record<string, number> = { 'cijfers-op-een-schermpje': 21, 'de-teller': 22, 'de-computer-op-je-scherm': 23, 'de-omkeerder': 24, 'het-rustlampje': 25, 'het-slot-zonder-chip': 26, 'rekenen-tot-255': 27 };
+const NEW_IDS: Record<string, number> = { 'cijfers-op-een-schermpje': 21, 'de-teller': 22, 'de-computer-op-je-scherm': 23, 'de-omkeerder': 24, 'het-rustlampje': 25, 'het-slot-zonder-chip': 26, 'rekenen-tot-255': 27, 'het-lekkende-emmertje': 40 };
 let counted = 0;
 const lessons: Lesson[] = raw.map((l) => {
   const u = uitleg[l.title];
@@ -995,6 +1041,7 @@ export const nl: Content = {
     { id: 5, title: 'Computer', sub: 'Een teller, een register, aftrekken en je eigen programma', icon: 'computer' },
     { id: 7, title: 'De grote rekenmachine', sub: 'Plus, min, keer en delen met getallen tot 255', icon: 'calc' },
     { id: COMPUTER_CHAPTER, title: 'De computer van Schakel', sub: 'Een echte 8-bit computer met een geheugenchip', icon: 'computer' },
+    { id: PC_CHAPTER_ID, title: 'Van jouw computer naar je laptop', sub: 'Elk onderdeel van een gewone pc, en wat jij er al van bouwde', icon: 'computer' },
     { id: 6, title: 'Eigen chips', sub: 'Extra route: bouw zelf wat er in een blokje zit', icon: 'npn' },
   ],
   lessons,

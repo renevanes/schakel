@@ -1,9 +1,47 @@
-/** Engelse tekst van de route De grote rekenmachine. */
+/** Engelse tekst van de route De grote rekenmachine en van Het lekkende emmertje. */
 import { num } from '../core';
 import type { LessonText } from './en';
 import { HELP_POWER, POWER } from './en-lessen-1';
 
 export const lessons4: Record<string, LessonText> = {
+  'het-lekkende-emmertje': {
+    title: 'The leaking bucket', tech: 'Dynamic memory (DRAM)',
+    goal: 'Store a 1 in a bucket and watch it slowly leak away, just like in a laptop’s working memory.',
+    tryText: 'Press Refresh: the bucket fills up and the light comes on. Let go. The light keeps glowing for a while, but with every tick some leaks away. Press again in time and your 1 is kept.',
+    snap: 'The bucket keeps your 1 as charge. Through the big brake it slowly leaks into the valve. A laptop’s working memory works the same way, just with billions of tiny buckets. That is why memory reads every bit fifteen times a second and tops up the full buckets: refreshing.',
+    challenge: 'Replace the 100k brake with a 1M one. How long does the light stay on now?',
+    coach: 'Count together how long the light keeps glowing. Then imagine a laptop keeping track of this for billions of buckets at once.',
+    expect: 'After a press on Refresh the light keeps glowing for about ten to twenty seconds, slowly getting dimmer until it is off.',
+    intro: {
+      what: 'You build one bit of a laptop’s working memory: a bucket (capacitor) that holds a 1, with a valve in front of it. Unlike your memory box, this bucket slowly leaks empty.',
+      happens: 'You press Refresh and the light comes on. Let go and it keeps glowing for a while, then slowly fades. Press again in time and it stays on.',
+      plan: ['The valve and its path to minus.', 'The light with its brake.', 'The Refresh button, which fills the bucket.', 'The bucket with a small brake in front.', 'The leak: a big brake to the valve. Then the power.'],
+      learn: 'Why a PC’s working memory must be refreshed all the time.',
+    },
+    predict: { q: 'You press Refresh and let go. What does the light do?', opts: ['It glows for a while and then goes out', 'It goes out straight away', 'It stays on forever'], why: 'The bucket (capacitor) is full and keeps the valve open for a while. But it leaks empty through the big brake. When it is almost empty, the light goes out.' },
+    steps: [
+      ['Put the [[valve|transistor]] in <b>c9, c10 and c11</b>, with the <b>flat side to the left</b>. A wire from <b>a11</b> to the <b>minus row</b>.', 'The valve (transistor) switches the light on as long as current comes out of the bucket. The wire connects its bottom leg to minus.', 'Without the valve the bucket cannot light the lamp: it gives far too little current.'],
+      ['Put the [[220 brake|r220]] from the <b>plus row</b> to <b>a8</b>. The light goes with the <b>long leg in d8</b> and the short one in <b>d9</b>.', 'The light (LED) with its brake (resistor), as in the night light. It shows whether your bit is still a 1.', 'Without the brake the light breaks as soon as the valve opens.'],
+      ['Put the Refresh button in <b>e2, f2, e4, f4</b>. A wire from the <b>plus row</b> to <b>a2</b>.', 'The button (switch) Refresh connects plus to the bucket. In real memory an amplifier does this, fifteen times a second.', 'Without the button you cannot fill the bucket and the light stays off.'],
+      ['The [[1k brake|r1k]] from <b>b4</b> to <b>b6</b>. The [[bucket|condensator]] of 100: <b>long leg in a6</b>, short leg in the <b>minus row</b>. The light stripe points to minus.', 'The small brake lets the bucket fill in a fraction of a second without a spark in the button. The bucket (capacitor) keeps the charge: that is your 1.', 'Without the bucket the light goes out as soon as you let go of the button. Nothing is kept.'],
+      ['The [[100k brake|r100k]] from <b>c6</b> to <b>b10</b>. This is the leak: through it the bucket slowly drains into the valve.', 'This big brake is the leak. Through it the charge slowly flows into the valve and keeps it open for a while.', 'Without this brake no current reaches the valve and the light always stays off.'],
+      ['Connect the power supply: red to plus, black to minus. Use a 5 volt USB supply.', POWER[1], POWER[2]],
+    ],
+    inputs: { A: ['Refresh'], tick: ['Time'] },
+    say: (s, leds) => (s.A ? 'You press Refresh. The bucket fills up and the light is on.' : leds?.D1 ? 'The bucket is leaking. The light is still on, but press Refresh in time.' : 'The bucket is empty. Your 1 has become a 0.'),
+    help: [
+      ['Does the flat side of the valve point to the left?', 'Turn it around. The other way round, the legs are swapped.'],
+      ['Is the long leg of the bucket in a6 and the short one in the minus row?', 'Turn the bucket around. The wrong way round it does not hold the charge and can get warm.'],
+      ['Does the 100k brake run from c6 to b10, at the middle leg of the valve?', 'Without this leak the valve gets no current from the bucket and the light stays off.'],
+      ['Does the button sit across the center gap, with two legs on the left and two on the right?', 'Pull the button out, give it a quarter turn and press it in again. It only fits one way.'],
+      HELP_POWER,
+    ],
+    deeper: [
+      ['Where do you come across this?', 'In the working memory (RAM) of every laptop, phone and games console. Every bit there is a bucket with one valve in front.'],
+      ['How long does it keep glowing?', 'The 100 µF bucket drains through 100 kΩ into the base: a time constant of about 10 seconds. The light gets dimmer as the voltage on the bucket drops, and goes out below about 0.6 V. With a 1 MΩ brake it takes ten times as long.'],
+      ['Real memory reads too', 'In real DRAM an amplifier reads whether the bucket is above or below half, and immediately writes back a full 1 or an empty 0. Here you do that with your finger on Refresh.'],
+    ],
+  },
   'rekenen-tot-255': {
     title: 'Calculating up to 255', tech: 'The 8-bit adder and subtractor',
     goal: 'Build the calculating heart of your big calculator: it adds and subtracts numbers up to 255.',

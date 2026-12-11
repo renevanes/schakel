@@ -212,6 +212,19 @@ export const theoryEn: Record<string, TheoryText> = {
       ['What makes the flip-flop remember?', ['The gates pass their answer to each other', 'There is a battery inside', 'The bucket stays full'], 'The loop keeps the answer in place.'],
     ],
   },
+  'lekkend-geheugen': {
+    title: 'Leaking memory', sub: 'A bucket as a bit, and why you must refresh',
+    cards: [
+      ['A bit in a bucket', 'You can also keep a 1 as charge in a bucket (capacitor). Full is 1, empty is 0. That costs just one valve per bit.', 'Let the bucket fill up.'],
+      ['It leaks', 'A bucket does not hold its charge forever. Through the valve and the air around it, it slowly drains. After a while you read a 0 where a 1 used to be.'],
+      ['Refreshing', 'That is why working memory reads every bit again and again: if the bucket is above half, it fills it up completely. This is called refreshing, and it happens fifteen times a second.'],
+    ],
+    quiz: [
+      ['What does a full bucket mean?', ['A 1', 'A 0', 'That the memory is broken'], 'Full is 1, empty is 0.'],
+      ['Why must leaking memory be refreshed?', ['Otherwise a 1 turns into a 0 by itself', 'Otherwise it gets too hot', 'Otherwise it goes faster'], 'The bucket drains. Refreshing tops it up in time.'],
+      ['You refresh a bucket that is already below half. What happens?', ['It becomes completely empty: a 0', 'It becomes full again: a 1', 'Nothing happens'], 'Below half you read a 0. Refreshing writes back what it reads.'],
+    ],
+  },
   'register-en-teller': {
     title: 'Register and counter', sub: 'Holding a number and counting',
     cards: [

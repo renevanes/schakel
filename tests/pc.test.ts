@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { readFileSync } from 'node:fs';
 import { nl } from '../src/content/nl';
-import { BOARD_SPOTS, PC_LESSONS } from '../src/content/pc-lessen';
+import { BOARD_SPOTS, PC_CHAPTER_ID, PC_LESSONS } from '../src/content/pc-lessen';
 import { COMPUTER_CHAPTER } from '../src/content/computer';
 import { PATHS, PC_AFTER, currentPath, pathItems } from '../src/paths';
 import { BOOT_START, BOOT_STEPS, PC_OPTIONS, PC_START, bootRight, checkPc, leak, levelsOf, readBit, refresh, valueOf, yearsAtOneTick } from '../src/pc-core';
@@ -23,12 +23,20 @@ describe('Van jouw computer naar je laptop', () => {
       if (l.built) expect(nl.lessons.some((x) => x.slug === l.built!.slug), l.built.slug).toBe(true);
     }
   });
-  it('staat in Computer bouwen na De computer van Schakel en vóór Eigen chips', () => {
+  it('staat in Computer bouwen na De computer van Schakel en vóór Eigen chips, met de bouwles na zijn kijkles', () => {
     expect(PC_AFTER).toBe(COMPUTER_CHAPTER);
+    expect(PATHS[0].chapters).toContain(PC_CHAPTER_ID);
     const items = pathItems(nl, PATHS[0]), first = items.findIndex((i) => i.slug === PC_LESSONS[0].slug);
+    const chapter = items.filter((i) => i.chapter.key === String(PC_CHAPTER_ID));
     expect(items[first - 1].chapter.key).toBe(String(COMPUTER_CHAPTER));
-    expect(items.slice(first, first + 8).map((i) => i.href)).toEqual(PC_LESSONS.map((l) => '#' + l.slug));
-    expect(items[first + 8].chapter.key).toBe('6');
+    expect(items.slice(first, first + chapter.length)).toEqual(chapter);
+    expect(items[first + chapter.length].chapter.key).toBe('6');
+    expect(chapter.filter((i) => !i.lesson).map((i) => i.href)).toEqual(PC_LESSONS.map((l) => '#' + l.slug));
+    for (const pc of PC_LESSONS.filter((l) => l.bouw)) {
+      const at = chapter.findIndex((i) => i.slug === pc.slug);
+      expect(chapter[at + 1].slug, pc.slug).toBe(pc.bouw);
+      expect(chapter[at + 1].lesson?.chapter).toBe(PC_CHAPTER_ID);
+    }
     expect(currentPath(nl, { done: {}, started: { [PC_LESSONS[2].slug]: 99 } }).key).toBe('computer');
   });
   it('heeft een route en lesscherm voor #pc-', () => {
@@ -69,5 +77,18 @@ describe('de proefjes', () => {
     /* Het voorbeeld uit de vragen klopt met de regel van de les. */
     expect(checkPc({ ...good, cpu: 'lga-14', board: 'lga' }).advice).toBeLessThanOrEqual(650);
     for (const slot of Object.keys(PC_OPTIONS) as (keyof typeof PC_OPTIONS)[]) expect(PC_OPTIONS[slot].options.some((o) => o.id === PC_START[slot])).toBe(true);
+  });
+});
+
+describe('het lekkende emmertje', () => {
+  it('rekent na zonder fouten en brandt na tot het emmertje leeg is', async () => {
+    const { checkCircuit, settle, BUCKET_TICKS } = await import('../src/core');
+    const L = nl.lessons.find((l) => l.slug === 'het-lekkende-emmertje')!;
+    expect(checkCircuit(L)).toEqual([]);
+    let mem = {}, on: number[] = [];
+    for (const st of [{ A: true }, {}, ...Array.from({ length: BUCKET_TICKS + 1 }, () => [{ tick: true }, {}]).flat()] as Record<string, boolean>[]) { const r = settle(L, st, mem); mem = r.mem; on.push(r.leds.D1); }
+    expect(on.slice(0, 2)).toEqual([1, 1]);
+    expect(on.at(-1)).toBe(0);
+    expect(on.filter(Boolean).length).toBe(2 + 2 * (BUCKET_TICKS - 1));
   });
 });
