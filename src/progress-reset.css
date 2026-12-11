@@ -19,7 +19,7 @@
   font-weight: 700;
 }
 
-.progress-reset-choice {
+.progress-reset label.progress-reset-choice {
   display: flex;
   align-items: center;
   gap: 12px;
@@ -34,7 +34,7 @@
   cursor: pointer;
 }
 
-.progress-reset-choice input {
+.progress-reset .progress-reset-choice input {
   flex: none;
   width: 19px;
   height: 19px;
@@ -53,7 +53,7 @@
   background: color-mix(in srgb, var(--brand) 7%, var(--surface));
 }
 
-.progress-reset-all {
+.progress-reset label.progress-reset-all {
   margin-bottom: 4px;
   border-color: var(--brand);
   font-weight: 700;
