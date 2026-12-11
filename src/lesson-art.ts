@@ -225,11 +225,17 @@ const animal = (x: number, y: number, r = 16, dog = false, tilt = 0): string => 
   '<circle cx="' + x + '" cy="' + y + '" r="' + r + '" class="case"/><circle cx="' + (x - r * 0.4) + '" cy="' + (y - r * 0.15) + '" r="' + r * 0.14 + '" class="paper"/><circle cx="' + (x + r * 0.4) + '" cy="' + (y - r * 0.15) + '" r="' + r * 0.14 + '" class="paper"/></g>';
 const AI: Record<string, Art[]> = {
   'ai-van-woorden-naar-getallen': [
-    [['Je computer kent alleen getallen. Duizenden regels zo typen kan niemand foutloos.', 'Your computer only knows numbers. Nobody can type thousands of lines like that without mistakes.'],
-      codeLines(20, 14, ['24  8', '17  3', '40  0', '24  9', '11  2']) + tx(170, 70, '?', 'mid big bad')],
+    [['Het geheugen: genummerde plekken, en in elke plek één getal.', 'The memory: numbered places, and one number in each place.'],
+      [20, 37, 80, 0, 30, 12].map((v, i) => tx(28 + i * 37, 34, L('plek ', 'place ') + i, 'mid tiny') + '<rect x="' + (12 + i * 37) + '" y="42" width="32" height="40" rx="4" class="code"/>' + tx(28 + i * 37, 67, String(v), 'mid small codetx')).join('') + tx(120, 106, L('opdrachten · getallen', 'instructions · numbers'), 'mid tiny')],
+    [['Laad van plek 8: twee toetsen, 1 en 8, worden samen het getal 24.', 'Load from place 8: two keys, 1 and 8, together become the number 24.'],
+      '<rect x="14" y="22" width="34" height="34" rx="5" class="code"/>' + tx(31, 45, '1', 'mid codetx') + '<rect x="54" y="22" width="34" height="34" rx="5" class="code"/>' + tx(71, 45, '8', 'mid codetx') +
+      tx(31, 74, L('Laad', 'Load'), 'mid tiny') + tx(71, 74, L('plek', 'place'), 'mid tiny') + '<path d="M94 39h20" class="arrow"/>' + tx(160, 44, '1 × 16 + 8', 'mid small') +
+      '<path d="M160 54v14" class="arrow"/><rect x="136" y="72" width="48" height="32" rx="5" class="code"/>' + tx(160, 94, '24', 'mid codetx')],
+    [['Zie jij wat 37 betekent? Eén verkeerd getal, en de som klopt niet meer.', 'Can you see what 37 means? One wrong number, and the sum is wrong.'],
+      codeLines(20, 10, ['20', '37', '80', '0', '30', '12']) + tx(150, 42, '37 = ?', 'mid small') + tx(150, 80, L('38 → 30, niet 42', '38 → 30, not 42'), 'mid small bad')],
     [['Een compiler vertaalt woorden naar opdrachtgetallen en kiest de plekken in het geheugen.', 'A compiler translates words into instruction numbers and picks the places in memory.'],
-      codeLines(4, 40, [L('toon 30 + 12', 'show 30 + 12')]) + '<path d="M108 56h12" class="arrow"/>' + '<rect x="122" y="38" width="44" height="36" rx="5" class="chip"/>' + tx(144, 60, 'comp.', 'mid tiny chiptx') +
-      '<path d="M168 56h8" class="arrow"/>' + codeLines(178, 26, ['24 30', '11 12', '40 0'])],
+      codeLines(2, 44, [L('toon 30 + 12', 'show 30 + 12')]) + '<path d="M104 60h8" class="arrow"/>' + '<rect x="114" y="42" width="40" height="36" rx="5" class="chip"/>' + tx(134, 64, 'comp.', 'mid tiny chiptx') +
+      '<path d="M155 60h3" class="arrow"/>' + codeLines(160, 10, ['20 ' + L('Laad', 'Load') + ' 4', '37 Plus 5', '80 ' + L('Toon', 'Show'), ' 0 Stop', '30', '12'])],
     [['Python, JavaScript of blokken: uiteindelijk wordt alles opdrachtgetallen voor de processor.', 'Python, JavaScript or blocks: in the end everything becomes instruction numbers for the processor.'],
       ['Python', 'JS', L('blokken', 'blocks')].map((n, i) => '<rect x="14" y="' + (14 + i * 34) + '" width="70" height="26" rx="5" class="code"/>' + tx(49, 31 + i * 34, n, 'mid tiny codetx') + '<path d="M84 ' + (27 + i * 34) + 'L150 60" class="arrow"/>').join('') +
       '<rect x="150" y="34" width="70" height="52" rx="4" class="chip"/>' + tx(185, 64, 'CPU', 'mid small chiptx')],
@@ -240,7 +246,7 @@ const AI: Record<string, Art[]> = {
       [[30, 22], [30, 98], [200, 22], [200, 98], [120, 108], [120, 12]].map(([x, y], i) => '<rect x="' + (x - 18) + '" y="' + (y - 10) + '" width="36" height="20" rx="3" class="app a' + i + '"/>').join('')],
     [['Het besturingssysteem verdeelt de beurten: elk programma een paar duizendste seconde.', 'The operating system hands out turns: each program gets a few thousandths of a second.'],
       Array.from({ length: 12 }, (_, i) => '<rect x="' + (12 + i * 18) + '" y="44" width="18" height="30" class="app a' + (i % 4) + '"/>').join('') + '<path d="M12 36V82" class="cursor"/>' + tx(120, 104, L('tijd →', 'time →'), 'mid small')],
-    [['Bij elke wissel bewaart de processor waar hij was, net als jouw programmateller.', 'At every switch the processor saves where it was, just like your program counter.'],
+    [['Bij elke wissel schrijft de processor op waar het programma was, en later zet hij dat terug.', 'At every switch the processor writes down where the program was, and later puts it back.'],
       '<rect x="20" y="30" width="60" height="60" rx="5" class="app a0"/>' + tx(50, 64, L('plek 5', 'place 5'), 'mid tiny') + '<path d="M86 50h60" class="arrow"/><path d="M146 74h-60" class="arrow"/>' +
       '<rect x="156" y="30" width="60" height="60" rx="5" class="app a1"/>' + tx(186, 64, L('plek 2', 'place 2'), 'mid tiny') + tx(116, 106, L('bewaren · terugzetten', 'save · restore'), 'mid tiny')],
   ],
