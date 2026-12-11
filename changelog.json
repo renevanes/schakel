@@ -1,5 +1,17 @@
 [
   {
+    "version": "0.105",
+    "date": "2026-12-11",
+    "changes": [
+      "Nieuw: zoeken op elke pagina. Het vergrootglas bovenin doorzoekt alle begrippen, lessen, theorie en onderdelen, ook zonder internet.",
+      "De begrippenlijst heeft nu een letterbalk van A tot Z, en elk begrip een eigen scherm met uitgebreide uitleg, de lessen waarin je het tegenkomt en de begrippen die erbij horen.",
+      "Tik je in een les op een woord, dan zie je ook in welke les het is uitgelegd en welke begrippen erbij horen.",
+      "Op het voorblad van een les staat welke begrippen uit eerdere lessen terugkomen, zodat je ze snel kunt opfrissen.",
+      "De poorten heten overal hetzelfde: EN (AND), OF (OR), NIET (NOT), ANDERS (XOR), NEN (NAND) en NOF (NOR). EN, OF, NIET en ANDERS zijn nu ook aantikbaar.",
+      "Het alarm legt zijn poortwachter NEN nu zelf uit, en De traplamp legt ook OF en NIET uit, zodat geen les een poort noemt die je nog niet kent."
+    ]
+  },
+  {
     "version": "0.104",
     "date": "2026-12-11",
     "changes": [
