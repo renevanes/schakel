@@ -55,3 +55,13 @@
 .pc-safe { margin: 4px 0 0; padding: 10px 12px; border-radius: 10px; background: var(--hl-soft); }
 .pc-safe b { display: inline-flex; gap: 6px; align-items: center; }
 .pc-safe svg { width: 18px; height: 18px; }
+
+/* Microcode: per opdracht de stuurdraadjes aan of uit */
+.pc-micro-ops .chip.ok { border-color: #2fb457; }
+.pc-micro-ops .chip.bad { border-color: #d64545; }
+.pc-micro-ops .chip[aria-selected="true"] { background: var(--brand); color: #fff; border-color: var(--brand); }
+.pc-micro { list-style: none; padding: 0; margin: 12px 0; display: grid; gap: 6px; }
+.pc-micro .btn { width: 100%; justify-content: flex-start; gap: 10px; text-align: left; }
+.pc-micro .btn[aria-pressed="true"] { background: var(--hl-soft); }
+.pc-micro-led { width: 14px; height: 14px; border-radius: 50%; border: 2px solid currentColor; flex: none; opacity: .5; }
+.pc-micro-led.on { background: #e8a10c; border-color: #e8a10c; opacity: 1; box-shadow: 0 0 6px #e8a10c; }

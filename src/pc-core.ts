@@ -95,3 +95,32 @@ export function checkPc(p: PcPick): PcVerdict {
   if (disk.kind === 'hdd') warnings.push(['Een harde schijf werkt, maar opstarten en apps openen gaat veel sneller met een SSD.', 'A hard disk works, but starting up and opening apps is much faster with an SSD.']);
   return { problems, warnings, need, advice };
 }
+
+/* ---------- Microcode: per opdracht welke stuurdraadjes bij Doen aan gaan ---------- */
+/** De stuurdraadjes van de computer van Schakel. Bit i van een microcodewoord is draadje i. */
+export const MICRO_LINES: Words[] = [
+  ['Plek uit de opdracht', 'Place from the instruction'],
+  ['Geheugen op de bus', 'Memory on the bus'],
+  ['Werkgetal op de bus', 'Working number on the bus'],
+  ['Schrijven in het geheugen', 'Write to memory'],
+  ['Werkgetal laden', 'Load working number'],
+  ['Som kiezen', 'Choose the sum'],
+  ['Aftrekken', 'Subtract'],
+  ['Uitgang laden', 'Load output'],
+  ['Teller laden (springen)', 'Load counter (jump)'],
+];
+/** De opdrachten met de draadjes die bij Doen aan staan, zoals je ze in De computer van Schakel bedraadde. */
+export const MICRO_OPS: { name: Words; code: number; on: number[] }[] = [
+  { name: ['Laad', 'Load'], code: 1, on: [0, 1, 4] },
+  { name: ['Plus', 'Plus'], code: 2, on: [0, 1, 4, 5] },
+  { name: ['Min', 'Minus'], code: 3, on: [0, 1, 4, 5, 6] },
+  { name: ['Bewaar', 'Store'], code: 4, on: [0, 2, 3] },
+  { name: ['Toon', 'Show'], code: 5, on: [7] },
+  { name: ['Spring', 'Jump'], code: 6, on: [8] },
+];
+/** Het getal dat voor deze opdracht in de microcodechip staat. */
+export const microWord = (on: number[]): number => on.reduce((sum, i) => sum | (1 << i), 0);
+/** Welke opdrachten goed ingevuld zijn. */
+export const microRight = (filled: number[]): boolean[] => MICRO_OPS.map((op, i) => filled[i] === microWord(op.on));
+/** Laad staat al ingevuld als voorbeeld; de rest begint leeg. */
+export const MICRO_START = (): number[] => MICRO_OPS.map((op, i) => (i === 0 ? microWord(op.on) : 0));

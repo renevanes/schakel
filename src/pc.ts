@@ -5,7 +5,7 @@
  */
 import { lessonArt, makeArt } from './lesson-art';
 import { BOARD_SPOTS, PC_CHAPTER, PC_LESSONS, type BoardSpot, type PcLesson, type PcWidget, type Words } from './content/pc-lessen';
-import { BOOT_START, BOOT_STEPS, PC_OPTIONS, PC_START, bootRight, checkPc, leak, levelsOf, readBit, refresh, valueOf, yearsAtOneTick, type PcPick, type PcSlot } from './pc-core';
+import { BOOT_START, BOOT_STEPS, MICRO_LINES, MICRO_OPS, MICRO_START, microRight, PC_OPTIONS, PC_START, bootRight, checkPc, leak, levelsOf, readBit, refresh, valueOf, yearsAtOneTick, type PcPick, type PcSlot } from './pc-core';
 import { answerButton, icon } from './icons';
 import { lang, t } from './i18n';
 import { earn } from './rewards';
@@ -177,6 +177,33 @@ const WIDGETS: Record<PcWidget, Widget> = {
           const right = marks.filter(Boolean).length;
           root.querySelector('[data-boot-say]')!.textContent = right === order.length ? t('Alles staat goed. Zo start elke pc op.') : right + t(' van ') + order.length + t(' staan goed. Schuif de rode nog eens.');
           if (right === order.length) done();
+        }
+      };
+      draw();
+    },
+  },
+  micro: {
+    html: () => '<div class="row pc-micro-ops" data-ops role="tablist"></div><ul class="pc-micro" data-lines></ul><p class="pc-big" data-word></p><div class="row"><button type="button" class="btn primary" data-micro-check>' + icon('check') + t('Kijk na') + '</button></div><p class="say" role="status" data-micro-say></p>',
+    mount: (root, done) => {
+      const filled = MICRO_START();
+      let cur = 1, marks: boolean[] | null = null;
+      const draw = (focus?: string) => {
+        root.querySelector('[data-ops]')!.innerHTML = MICRO_OPS.map((op, i) => '<button type="button" role="tab" class="chip' + (marks ? (marks[i] ? ' ok' : ' bad') : '') + '" data-op="' + i + '" aria-selected="' + (i === cur) + '" aria-pressed="' + (i === cur) + '">' + w(op.name) + (marks ? ' ' + (marks[i] ? '✓' : '✗') : '') + '</button>').join('');
+        root.querySelector('[data-lines]')!.innerHTML = MICRO_LINES.map((line, k) => { const on = !!(filled[cur] >> k & 1); return '<li><button type="button" class="btn" data-line="' + k + '" aria-pressed="' + on + '"><span class="pc-micro-led' + (on ? ' on' : '') + '" aria-hidden="true"></span>' + w(line) + '</button></li>'; }).join('');
+        root.querySelector('[data-word]')!.textContent = w(MICRO_OPS[cur].name) + ' (' + MICRO_OPS[cur].code + '): ' + t('in de chip staat') + ' ' + filled[cur];
+        if (focus) root.querySelector<HTMLElement>(focus)?.focus();
+      };
+      root.onclick = (e) => {
+        const b = (e.target as HTMLElement).closest<HTMLElement>('button');
+        if (!b) return;
+        const say = root.querySelector('[data-micro-say]')!;
+        if (b.dataset.op) { cur = +b.dataset.op; draw('[data-op="' + cur + '"]'); }
+        else if (b.dataset.line) { filled[cur] ^= 1 << +b.dataset.line; marks = null; say.textContent = ''; draw('[data-line="' + b.dataset.line + '"]'); }
+        else if ('microCheck' in b.dataset) {
+          marks = microRight(filled); draw();
+          const right = marks.filter(Boolean).length;
+          say.textContent = right === MICRO_OPS.length ? t('Alles goed. Dit is de microcode van jouw computer.') : right + t(' van ') + MICRO_OPS.length + t(' opdrachten goed. Tik op een rode en kijk welk draadje mist of te veel is.');
+          if (right === MICRO_OPS.length) done();
         }
       };
       draw();
