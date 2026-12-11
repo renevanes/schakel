@@ -47,7 +47,7 @@ export const lessons4: Record<string, LessonText> = {
     title: 'The neuron with brakes', tech: 'Weights as brakes, a threshold with a comparator',
     goal: 'Build a neuron without a calculating block: three inputs each with a weight (a brake), added up to one voltage, and a comparator that says yes above the threshold you choose with a knob.',
     tryText: 'Turn the knob low. Switch only C on: the light comes on, because C has a heavy weight. Only A on: off. A and B together: on. Now turn the knob high and try again: now C always has to take part, plus one more.',
-    snap: 'Each input pushes current through its brake to row 7. A small brake lets more through: that is a heavy weight. Row 6 thus becomes a weighted average of the inputs: the sum of the neuron. The comparator says yes when that sum rises above the threshold of the knob. This is exactly a neuron: input times weight, add up, and a threshold. The first neuron machine, the perceptron from 1958, also kept its weights in knobs.',
+    snap: 'Each input pushes current through its brake to row 7. A small brake lets more through: that is a heavy weight. Row 7 thus becomes a weighted average of the inputs: the sum of the neuron. The comparator says yes when that sum rises above the threshold of the knob. This is exactly a neuron: input times weight, add up, and a threshold. One of the first neuron machines, the Mark I Perceptron (around 1960), also kept its weights in knobs.',
     challenge: 'Make a neuron that only says yes when all three are on. Which knob setting do you need, or which brake do you swap?',
     coach: 'Let three people vote, but one vote counts double. Who has the most say? That is the weight.',
     intro: {
@@ -79,7 +79,7 @@ export const lessons4: Record<string, LessonText> = {
     ],
     deeper: [
       ['Calculating the sum', 'A and B weigh 1 part, C a bit over 2 parts, together a bit over 4. Only A on is about a quarter of 5 volts: 1.2 volts. A and B together 2.4 volts. C alone 2.6 volts. With the knob low the threshold is 2 volts, high 3 volts.'],
-      ['Why a brake to plus?', 'The output of the LM393 is a transistor to minus (open collector). When it says no, it pulls the output to minus and the light goes off. When it says yes, it lets go and the 1k brake pushes current through the light.'],
+      ['Why a brake to plus?', 'The output of the LM393 is a valve to minus (open collector). When it says no, it pulls the output to minus and the light goes off. When it says yes, it lets go and the 1k brake pushes current through the light.'],
       ['And learning?', 'This neuron does not learn by itself: you choose the weights with brakes and the threshold with the knob. A computer that learns changes those numbers a little after each mistake. In the path From instruction to AI you see how.'],
     ],
   },

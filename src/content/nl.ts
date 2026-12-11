@@ -1082,7 +1082,7 @@ const raw: RawLesson[] = [
       { q: 'Zit de stroomrem van 1k tussen plus en de uitgang (rij 10)?', fix: 'Zonder die stroomrem kan de uitgang nooit hoog worden en blijft het lampje uit.' },
       voedingHulp,
     ],
-    snap: 'Elke ingang duwt stroom door zijn stroomrem naar rij 7. Een kleine stroomrem laat meer door: dat is een zwaar gewicht. Rij 6 wordt zo een gewogen gemiddelde van de ingangen: de som van het neuron. De vergelijker zegt ja als die som boven de drempel van de draaiknop komt. Dit is precies een neuron: ingang keer gewicht, optellen, en een drempel. De eerste neuronmachine, de perceptron uit 1958, hield zijn gewichten ook in draaiknoppen.',
+    snap: 'Elke ingang duwt stroom door zijn stroomrem naar rij 7. Een kleine stroomrem laat meer door: dat is een zwaar gewicht. Rij 7 wordt zo een gewogen gemiddelde van de ingangen: de som van het neuron. De vergelijker zegt ja als die som boven de drempel van de draaiknop komt. Dit is precies een neuron: ingang keer gewicht, optellen, en een drempel. Een van de eerste neuronmachines, de Mark I Perceptron (rond 1960), hield zijn gewichten ook in draaiknoppen.',
     names: ['weerstand', 'spanning'],
     deeper: [
       { level: 1, h: 'Rekenen met de som', p: 'A en B wegen 1 deel, C ruim 2 delen, samen ruim 4. Alleen A aan is ongeveer een kwart van 5 volt: 1,2 volt. A en B samen 2,4 volt. C alleen 2,6 volt. Met de knop laag ligt de drempel op 2 volt, hoog op 3 volt.' },
