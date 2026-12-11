@@ -1670,6 +1670,7 @@ export const ui: Record<string, string> = {
   "Kies een pad. Elk pad is een rij lessen die op elkaar voortbouwen. Bij elke les zie je hoe ver je bent: bezig, klaar of echt gebouwd.": "Choose a path. Each path is a row of lessons that build on each other. For every lesson you see how far you are: in progress, done or built for real.",
   "Je pad nu": "Your path now",
   "Alle lessen van dit pad": "All lessons of this path",
+  "Bekijk dit pad": "View path",
   "Alle paden": "All paths",
   "Komt eraan": "Coming soon",
   "Oefenen en proberen": "Practise and try",

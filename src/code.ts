@@ -1,3 +1,4 @@
+import { lessonDestination } from './lesson-actions';
 /**
  * Programmeren op het scherm: een blokkeneditor die je met tikken bedient, een nagebootst bordje en de Python-code ernaast.
  * Werkt zonder slepen, dus ook op een telefoon. De rekenkant staat in code-core.ts; de lessen in content/code-lessen.ts.
@@ -425,6 +426,7 @@ export function renderCodeLesson(slug: string): void {
     solved = true;
     result.innerHTML = award + '<div class="code-msg ok"><b>' + t('Het werkt!') + '</b><p>' + t('Je programma doet wat de opdracht vraagt. Ga verder en lees hoe het zit.') + '</p></div>';
   }
+  const extraHtml = () => linkTerms(verderHtml(L, lv, solved, level)) + (next ? lessonDestination(w(next.title)) : '');
   function show(to: number): void {
     ph = Math.max(0, Math.min(CODE_PHASES.length - 1, to));
     const k = CODE_PHASES[ph];
@@ -432,7 +434,7 @@ export function renderCodeLesson(slug: string): void {
     if (ph > 0 && !store.started?.[L.slug]) { (store.started ??= {})[L.slug] = Date.now(); save(); }
     view.querySelectorAll<HTMLElement>('.code-phase').forEach((x) => { x.hidden = x.dataset.phase !== k; });
     if (k === 'test') check();
-    if (k === 'extra') more.innerHTML = linkTerms(verderHtml(L, lv, solved, level));
+    if (k === 'extra') more.innerHTML = extraHtml();
     if (k !== 'probeer') bench.stop();
     $('#phase-slot').innerHTML = phaseBar(groups, ph - 1, t('In deze les'));
     const back = ph > 0 ? '<button class="btn" type="button" data-go="-1">' + t('Terug') + '</button>' : '';
@@ -441,9 +443,9 @@ export function renderCodeLesson(slug: string): void {
       k === 'uitleg' ? t('Naar de blokken') :
       k === 'probeer' ? t('Klaar? Kijk na') :
       k === 'test' ? (solved ? t('Verder') : t('Kijk opnieuw')) :
-      next ? t('Volgende les: ') + w(next.title) : t('Terug naar het pad');
+      next ? t('Volgende les') : t('Terug naar het pad');
     navRow.innerHTML = (k === 'test' && !solved ? '<button class="btn" type="button" data-go="-1">' + t('Terug naar je blokken') + '</button>' : back) +
-      '<button class="btn primary" type="button" data-go="' + (k === 'extra' ? 'next' : k === 'test' && !solved ? '0' : '1') + '">' + primary + '</button>';
+      '<button class="btn primary" type="button" data-go="' + (k === 'extra' ? 'next' : k === 'test' && !solved ? '0' : '1') + '"' + (k === 'extra' && next ? ' aria-describedby="next-destination"' : '') + '>' + primary + '</button>';
     count();
   }
   show(0);
@@ -454,7 +456,7 @@ export function renderCodeLesson(slug: string): void {
       level = to; lv = lvOf();
       $('[data-lv-doel]').innerHTML = doelLearn(); $('[data-lv-uitleg]').innerHTML = uitlegLearn();
       const pill = view.querySelector('.code-phase .level-pill'); if (pill) pill.outerHTML = levelPill(level);
-      if (CODE_PHASES[ph] === 'extra') more.innerHTML = linkTerms(verderHtml(L, lv, solved, level));
+      if (CODE_PHASES[ph] === 'extra') more.innerHTML = extraHtml();
     })) return;
     if (b.dataset.strip !== undefined) { show(+b.dataset.strip); window.scrollTo(0, 0); }
     else if (b.dataset.go !== undefined) {
