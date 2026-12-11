@@ -158,7 +158,20 @@ export const theoryEn: Record<string, TheoryText> = {
       ['You put 1 into a NOT gate. What comes out?', ['0', '1'], 'NOT flips: 1 becomes 0.'],
       ['A is 1 and B is 1. What does NAND give?', ['0', '1'], 'AND would give 1. NAND flips that: 0.'],
     ],
+  },  'poorten-uit-poorten': {
+    title: 'Gates from gates', sub: 'Every gate from valves or from NAND',
+    cards: [
+      ['In a row or side by side', 'Valves in a row must both be open: that gives NAND. Side by side, one open valve is enough: that gives NOR.'],
+      ['An inverter after it', 'Put an inverter after NAND and you get AND. After NOR you get OR. That is how the 74HC08 and 74HC32 blocks are built inside.'],
+      ['XOR from four NAND gates', 'Gate 1 checks whether A and B are both 1. Gates 2 and 3 each compare A and B with that answer. Gate 4 combines them. Out comes XOR: 1 when A and B differ.'],
+    ],
+    quiz: [
+      ['Which gate do you get with an inverter after a NOR?', ['OR', 'AND', 'XOR'], 'NOR is OR flipped. Flipping it once more gives OR again.'],
+      ['How many NAND gates do you need for one XOR gate?', ['Four', 'Two', 'One'], 'One that looks at A and B together, two that each compare one input, and one that combines everything.'],
+      ['A is 1 and B is 1. What does the first NAND gate say in the XOR made of four NAND gates?', ['0', '1'], 'NAND only says 0 when both inputs are 1. Here they are both 1.'],
+    ],
   },
+
   'binair-tellen': {
     title: 'Counting in binary', sub: 'Numbers made of lights',
     cards: [

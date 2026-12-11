@@ -2660,4 +2660,8 @@ export const ui: Record<string, string> = {
   "Alles staat goed. Je pc is klaar.": "Everything is in order. Your PC is ready.",
   "Je hebt alle stappen gezien. Met de handleiding van je moederbord erbij kun je nu zelf een pc in elkaar zetten.": "You have seen all the steps. With your motherboard’s manual at hand you can now put a PC together yourself.",
   "De Schroevendraaierstraat": "Screwdriver Street",
+  "ANDERS (XOR) uit vier NEN-poorten (NAND). A = {a} en B = {b}. Wat zegt poort {k}?": "XOR from four NAND gates. A = {a} and B = {b}. What does gate {k} say?",
+  "Poort 1 zegt {p1}, poort 2 zegt {p2}, poort 3 zegt {p3} en poort 4 zegt {p4}.": "Gate 1 says {p1}, gate 2 says {p2}, gate 3 says {p3} and gate 4 says {p4}.",
+  "Zelf bouwen, zonder blokje": "Build it yourself, without a block",
+  "In de route Eigen chips bouw je de poorten uit dit blokje zelf, uit stroomdeurtjes of uit andere poorten.": "In the Own chips route you build the gates from this block yourself, from valves or from other gates.",
 };

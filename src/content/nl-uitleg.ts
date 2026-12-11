@@ -464,5 +464,59 @@ export const uitleg: Record<string, Uitleg> = {
       ['Het lampje (LED) zit naast de omkeerder. Het brandt als het derde deurtje dicht is.', 'Zonder stroomrem krijgt het lampje te veel stroom.'],
       ['De voeding gaat er als laatste op, aan de rechterkant.', 'Zonder voeding gebeurt er niets.'],
     ],
+  },  'De bel voor en achter': {
+    intro: {
+      what: 'Je bouwt een OF-poort (OR) zonder blokje: een lampje dat aangaat als iemand aanbelt bij de voordeur, bij de achterdeur of bij allebei. Het is het rustlampje met een omkeerder erachter.',
+      happens: 'Het lampje is uit. Druk je op een van de twee knoppen, of op allebei, dan gaat het aan.',
+      plan: ['Rechts twee stroomdeurtjes naast elkaar, zoals bij het rustlampje.', 'Een stroomrem die hun antwoord op ja houdt.', 'Twee knoppen, elk met een stroomrem naar een deurtje.', 'Links een omkeerder.', 'De twee helften verbinden, het lampje, en de voeding.'],
+      learn: 'Een OF-poort (OR) is een NOF (NOR) met een omkeerder erachter.',
+    },
+    steps: [
+      ['Twee stroomdeurtjes (transistors) naast elkaar: het draadje van h4 naar h8 verbindt hun bovenste poten. Eén open deurtje is genoeg om het antwoord nee te maken.', 'Zonder het draadje tussen de bovenste poten doet het tweede deurtje niets.'],
+      ['Deze stroomrem (weerstand) houdt het antwoord van de twee deurtjes op ja zolang ze allebei dicht zijn.', 'Zonder deze stroomrem heeft het antwoord geen stroom en blijft het lampje altijd aan.'],
+      ['Elke knop (schakelaar) stuurt via een grote stroomrem één deurtje.', 'Zonder deze stroomremmen krijgen de deurtjes te veel stuurstroom.'],
+      ['Het derde deurtje wordt een omkeerder, zoals in de eerste les van deze route. De draadjes onderaan brengen plus en min naar links.', 'Zonder de draadjes onderaan heeft de linkerkant geen stroom.'],
+      ['Deze stroomrem brengt het antwoord van de rechterkant naar de stuurpoot van de omkeerder.', 'Zonder deze verbinding weet de omkeerder niets van de knoppen en blijft het lampje aan.'],
+      ['Het lampje (LED) zit naast de omkeerder. Het brandt als het derde deurtje dicht is.', 'Zonder stroomrem krijgt het lampje te veel stroom.'],
+      ['De voeding gaat er als laatste op, aan de rechterkant.', 'Zonder voeding gebeurt er niets.'],
+    ],
   },
+  'De traplamp zonder chip': {
+    intro: {
+      what: 'Je bouwt de traplamp uit hoofdstuk 2 opnieuw, maar zonder het blokje 74HC86. De ANDERS-poort (XOR) maak je zelf uit vijf stroomdeurtjes.',
+      happens: 'Het lampje brandt als de schakelaars beneden en boven verschillend staan. Staan ze gelijk, dan is het uit.',
+      plan: ['Rechts het rustlampje: twee stroomdeurtjes naast elkaar.', 'De schakelaars beneden en boven.', 'Links een deurtje dat het lampje uitzet als het rustlampje ja zegt.', 'Het lampje met zijn stroomrem.', 'Twee deurtjes achter elkaar die het lampje uitzetten als beide schakelaars aan staan.', 'De voeding op de rijen rechts.'],
+      learn: 'ANDERS (XOR) betekent: lampje uit bij allebei uit en bij allebei aan. Voor elk van die twee bouw je een eigen weg langs het lampje.',
+    },
+    steps: [
+      ['Twee stroomdeurtjes (transistors) naast elkaar, zoals bij het rustlampje. Samen zeggen ze ja als beide schakelaars uit staan.', 'Zonder het draadje van h4 naar h8 let deze kant maar op één schakelaar.'],
+      ['Deze stroomrem (weerstand) houdt het antwoord van het rustlampje op ja zolang beide deurtjes dicht zijn.', 'Zonder deze stroomrem heeft het antwoord geen stroom.'],
+      ['De schakelaardraadjes geven plus of min. Via grote stroomremmen sturen ze de twee deurtjes rechts.', 'Een schakeldraadje dat loshangt geeft geen duidelijk antwoord. Zonder de stroomremmen krijgen de deurtjes te veel stuurstroom.'],
+      ['Het derde deurtje zet het lampje uit als het rustlampje ja zegt. De draadjes onderaan brengen plus en min naar links.', 'Zonder de draadjes onderaan heeft de linkerkant geen stroom.'],
+      ['Deze stroomrem brengt het antwoord van het rustlampje naar de stuurpoot van het derde deurtje.', 'Zonder deze verbinding gaat het lampje niet uit als beide schakelaars uit staan.'],
+      ['Het lampje (LED) zit naast het derde deurtje, met een stroomrem naar plus.', 'Zonder stroomrem krijgt het lampje te veel stroom.'],
+      ['Twee deurtjes achter elkaar, zoals bij het alarm. Het draadje van d5 naar d20 maakt ze tot een tweede weg langs het lampje.', 'Zonder deze twee deurtjes brandt het lampje ook als beide schakelaars aan staan. Dan heb je een OF-poort (OR).'],
+      ['De draadjes over de gleuf brengen de schakelaars naar links. Elk stuurt via een grote stroomrem een van de onderste deurtjes.', 'Zonder deze draadjes gaan de onderste deurtjes nooit open.'],
+      ['De voeding gaat er als laatste op, aan de rechterkant.', 'Zonder voeding gebeurt er niets.'],
+    ],
+  },
+  'De traplamp uit vier NEN-poorten': {
+    intro: {
+      what: 'Je bouwt de traplamp met een 74HC00, het blokje met vier NEN-poorten (NAND) dat je kent van het lampje dat onthoudt. Je laat de vier poorten samen een ANDERS-poort (XOR) zijn.',
+      happens: 'Het lampje brandt als de schakelaars beneden en boven verschillend staan, precies als bij de traplamp met de 74HC86.',
+      plan: ['Het blokje en zijn stroom.', 'De schakelaars naar de eerste poort.', 'De tweede en derde poort, die elk een schakelaar vergelijken met de eerste.', 'De vierde poort, die alles samenvoegt.', 'Het lampje en de voeding.'],
+      learn: 'Met alleen NEN-poorten (NAND) kun je elke andere poort maken, ook ANDERS (XOR).',
+    },
+    steps: [
+      ['In de 74HC00 zitten vier NEN-poorten (NAND). Elke poort zegt ja, behalve als beide ingangen ja zeggen.', 'Zonder blokje zijn er geen poorten.'],
+      ['Pootje 14 krijgt plus en pootje 7 min. De draadjes onderaan verbinden de rijen links en rechts.', 'Zonder stroom doet het blokje niets.'],
+      ['De schakelaardraadjes gaan naar pootje 1 en 2: de eerste poort. Die zegt nee als beide aan staan.', 'Een schakeldraadje dat loshangt geeft geen duidelijk antwoord.'],
+      ['De tweede poort krijgt de schakelaar beneden en het antwoord van de eerste poort.', 'Zonder deze draadjes weet de tweede poort niets en doet het lampje raar.'],
+      ['De derde poort krijgt de schakelaar boven en ook het antwoord van de eerste poort.', 'Zonder deze draadjes let de lamp niet op de schakelaar boven.'],
+      ['De antwoorden van de tweede en derde poort gaan naar de vierde poort, pootje 12 en 13.', 'Zonder deze draadjes zweven de ingangen van de vierde poort.'],
+      ['Het antwoord van de vierde poort komt uit pootje 11 en gaat via een stroomrem (weerstand) naar het lampje (LED).', 'Zonder stroomrem krijgt het lampje te veel stroom.'],
+      VOEDING,
+    ],
+  },
+
 };
