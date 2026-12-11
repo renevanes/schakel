@@ -9,6 +9,7 @@ import { ROBOT_CHAPTERS, ROBOT_LESSONS } from './content/robot-lessen';
 import { SENSOR_CHAPTERS, SENSOR_LESSONS } from './content/sensor-lessen';
 import { PICO_CHAPTERS, PICO_LESSONS } from './content/pico-lessen';
 import { ESP32_CHAPTERS, ESP32_LESSONS } from './content/esp32-lessen';
+import { PC_CHAPTER, PC_LESSONS } from './content/pc-lessen';
 import { lang, t } from './i18n';
 
 export type PathKey = 'computer' | 'programmeren' | 'robots' | 'sensoren' | 'pico' | 'esp32';
@@ -81,8 +82,15 @@ const w = (x: [string, string]): string => x[lang === 'en' ? 1 : 0];
 export interface PathItem { slug: string; title: string; goal: string; href: string; chapter: { key: string; title: string; sub: string; icon: string }; lesson?: Lesson }
 export function pathItems(c: Content, p: PathDef): PathItem[] {
   if (p.code) { const { lessons, chapters } = codeSet(p.key); return lessons.map((l) => { const ch = chapters.find((x) => x.key === l.chapter)!; return { slug: l.slug, title: w(l.title), goal: w(l.goal), href: '#code-' + l.slug, chapter: { key: ch.key, title: w(ch.title), sub: w(ch.sub), icon: p.icon } }; }); }
-  return pathLessons(c, p).map((l) => { const ch = c.chapters.find((x) => x.id === l.chapter)!; return { slug: l.slug, title: l.title, goal: l.goal, href: '#les-' + l.id, chapter: { key: String(ch.id), title: ch.title, sub: ch.sub, icon: ch.icon }, lesson: l }; });
+  const items: PathItem[] = pathLessons(c, p).map((l) => { const ch = c.chapters.find((x) => x.id === l.chapter)!; return { slug: l.slug, title: l.title, goal: l.goal, href: '#les-' + l.id, chapter: { key: String(ch.id), title: ch.title, sub: ch.sub, icon: ch.icon }, lesson: l }; });
+  /* Computer bouwen: na De computer van Schakel komt Van jouw computer naar je laptop, vóór de extra route Eigen chips. */
+  if (p.key === 'computer') { let at = items.length; items.forEach((x, n) => { if (x.chapter.key === String(PC_AFTER)) at = n + 1; }); items.splice(at, 0, ...pcItems()); }
+  return items;
 }
+/** Het hoofdstuk waarna de kijklessen over de pc komen: De computer van Schakel. */
+export const PC_AFTER = 8;
+/** De kijklessen Van jouw computer naar je laptop als lessen in het pad. */
+export const pcItems = (): PathItem[] => PC_LESSONS.map((l) => ({ slug: l.slug, title: w(l.title), goal: w(l.goal), href: '#' + l.slug, chapter: { key: PC_CHAPTER.key, title: w(PC_CHAPTER.title), sub: w(PC_CHAPTER.sub), icon: PC_CHAPTER.icon } }));
 export const pathLessons = (c: Content, p: PathDef): Lesson[] => p.chapters.flatMap((ch) => c.lessons.filter((l) => l.chapter === ch));
 export const pathOfLesson = (l: Lesson): PathDef => PATHS.find((p) => p.chapters.includes(l.chapter)) ?? PATHS[0];
 /** De programmeerlessen van een pad: Robots heeft eigen lessen met een speelveld, Programmeren de gewone. */
@@ -130,6 +138,8 @@ export function pathProgress(c: Content, s: ProgressStore, p: PathDef): PathProg
 export function currentPath(c: Content, s: ProgressStore): PathDef {
   let best: PathDef | undefined, at = 0;
   for (const l of c.lessons) { const when = s.started?.[l.slug] ?? 0; if (when > at) { at = when; best = pathOfLesson(l); } }
+  for (const l of PC_LESSONS) { const when = s.started?.[l.slug] ?? 0; if (when > at) { at = when; best = PATHS[0]; } }
+  for (const l of PC_LESSONS) { const when = s.started?.[l.slug] ?? 0; if (when > at) { at = when; best = PATHS[0]; } }
   for (const p of PATHS) if (p.code) for (const l of codeSet(p.key).lessons) { const when = s.started?.[l.slug] ?? 0; if (when > at) { at = when; best = p; } }
   return best ?? PATHS[0];
 }

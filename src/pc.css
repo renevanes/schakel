@@ -1,0 +1,49 @@
+/* Van jouw computer naar je laptop: de plaat van het moederbord en de proefjes op het scherm. */
+.mobo { width: 100%; max-width: 420px; display: block; margin: 0 auto; }
+.mobo-board { fill: #1f5c45; stroke: #143d2e; stroke-width: 3; }
+.mobo-lines path { stroke: #d9b45a; stroke-width: 1.5; fill: none; opacity: .55; }
+.mobo-spot rect { fill: #2b3640; stroke: #9aa7b3; stroke-width: 1.5; }
+.mobo-spot text { fill: #fff; font: 700 9px var(--body); text-anchor: middle; pointer-events: none; }
+.mobo-spot.is-seen rect { stroke: var(--ok); }
+.mobo-spot.is-hl rect { fill: var(--hl); stroke: #fff; stroke-width: 2.5; }
+.mobo-spot.is-hl text { fill: #14202b; }
+.mobo-spot[role="button"] { cursor: pointer; }
+.mobo-spot[role="button"]:focus-visible rect { stroke: var(--hl); stroke-width: 3.5; }
+.mobo-spot[role="button"]:focus { outline: none; }
+.pc-spot h3 { margin: 0; }
+.pc-built p { margin: 0; }
+.pc-built b { display: flex; gap: 6px; align-items: center; }
+.pc-built svg, .pc-spot .note svg { width: 18px; height: 18px; vertical-align: -3px; }
+.pc-big { font-size: 20px; margin: 4px 0; }
+.pc-range input { width: 100%; accent-color: var(--brand); }
+.pc-widget { display: flex; flex-direction: column; gap: 10px; }
+.pc-dram { display: grid; grid-template-columns: repeat(8, 1fr); gap: 6px; max-width: 420px; }
+.pc-dram .pc-bucket { position: relative; height: 90px; border: 3px solid var(--ink); border-top: 0; border-radius: 0 0 10px 10px; display: flex; align-items: flex-end; }
+.pc-dram .pc-bucket i { display: block; width: 100%; background: #3b8fd9; border-radius: 0 0 6px 6px; transition: height .4s linear; }
+.pc-dram .pc-bucket::after { content: ''; position: absolute; left: -3px; right: -3px; top: 50%; border-top: 2px dashed var(--muted); }
+.pc-dram .pc-bucket b { position: absolute; bottom: -24px; left: 0; right: 0; text-align: center; }
+.pc-dram + .pc-big { margin-top: 26px; }
+.pc-flash { display: flex; flex-direction: column; gap: 10px; }
+.bitrow { display: flex; flex-wrap: wrap; gap: 4px; align-items: center; margin-top: 4px; }
+.bitrow .bit { width: 38px; height: 44px; border-radius: 8px; border: 2px solid var(--line); background: var(--surface); color: var(--ink); font: 800 18px var(--mono); cursor: pointer; }
+.bitrow .bit.on { background: #ffc233; border-color: #c98f00; color: #14202b; }
+.bitval { font-weight: 800; margin-left: 6px; }
+.pc-watt { display: grid; gap: 10px; grid-template-columns: minmax(110px, auto) 1fr; align-items: end; }
+.pc-pixels { display: flex; flex-direction: column; gap: 3px; }
+.pxrow { display: flex; gap: 3px; align-items: center; }
+.px { width: 32px; height: 32px; border-radius: 4px; border: 1px solid var(--line); background: #10161c; cursor: pointer; padding: 0; }
+.px.on { background: #ffc233; }
+.pxval { font: 700 15px var(--mono); margin-left: 8px; min-width: 3ch; }
+.pc-boot { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 6px; counter-reset: boot; }
+.pc-boot li { display: flex; gap: 6px; align-items: center; padding: 6px 8px; border-radius: 10px; background: var(--surface); border: 2px solid var(--line); counter-increment: boot; }
+.pc-boot li::before { content: counter(boot); font-weight: 800; min-width: 1.4em; }
+.pc-boot li span { flex: 1; }
+.pc-boot li.ok { border-color: var(--ok); }
+.pc-boot li.bad { border-color: #d64545; }
+.pc-boot .ib { background: var(--bg); color: var(--ink); }
+.pc-boot .ib:disabled { opacity: .3; }
+.pc-build { display: grid; gap: 8px; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); }
+.pc-build select, .pc-watt select { width: 100%; min-height: 44px; font: inherit; border-radius: 10px; border: 1px solid var(--line); padding: 6px; background: var(--surface); color: var(--ink); }
+@media (max-width: 380px) { .px { width: 28px; height: 28px; } .bitrow .bit { width: 32px; } }
+.mobo-spot rect.hit { fill: transparent; stroke: none; }
+.mobo-spot.is-hl rect.hit, .mobo-spot.is-seen rect.hit { fill: transparent; stroke: none; }

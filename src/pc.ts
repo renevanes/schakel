@@ -1,0 +1,288 @@
+/**
+ * Van jouw computer naar je laptop: het lesscherm van een kijkles (#pc-…, het adres is de slug).
+ * Zelfde opbouw als de andere lessen: voorblad, uitleg, een proefje op het scherm, vragen en klaar.
+ * De teksten staan in content/pc-lessen.ts, de rekenregels van de proefjes in pc-core.ts.
+ */
+import { BOARD_SPOTS, PC_CHAPTER, PC_LESSONS, findPcLesson, type BoardSpot, type PcLesson, type PcWidget, type Words } from './content/pc-lessen';
+import { BOOT_START, BOOT_STEPS, PC_OPTIONS, PC_START, bootRight, checkPc, leak, levelsOf, readBit, refresh, valueOf, yearsAtOneTick, type PcPick, type PcSlot } from './pc-core';
+import { answerButton, icon } from './icons';
+import { lang, t } from './i18n';
+import { earn } from './rewards';
+import { lessonTop, phaseBar, type PhaseGroup } from './lesson-kind';
+import { pace, setPace } from './lesson-theory';
+import { readAloud } from './visuals';
+import { $, C, save, store, view } from './shared';
+import './pc.css';
+
+const w = (x: Words): string => x[lang === 'en' ? 1 : 0];
+const num = (n: number, digits = 0): string => n.toLocaleString(lang === 'en' ? 'en-GB' : 'nl-NL', { maximumFractionDigits: digits });
+
+/** De plaat van een moederbord. hl licht één plek op; met live zijn de plekken aan te tikken. */
+const SPOT_BOXES: Record<BoardSpot, [number, number, number, number, string]> = {
+  io: [8, 18, 34, 96, 'I/O'], cpu: [120, 34, 62, 62, 'CPU'], ram: [204, 22, 30, 100, 'RAM'], power: [262, 30, 22, 84, '24-pin'],
+  ssd: [58, 128, 112, 16, 'M.2 SSD'], pcie: [30, 168, 170, 16, 'PCIe'], chipset: [218, 148, 40, 34, 'chipset'], bios: [262, 190, 30, 24, 'BIOS'],
+};
+export function boardSvg(hl?: BoardSpot, live = false, seen: Set<BoardSpot> = new Set()): string {
+  const spot = (k: BoardSpot) => {
+    const [x, y, wd, h, label] = SPOT_BOXES[k], name = w(BOARD_SPOTS[k].name);
+    const shape = k === 'ram' ? '<rect class="hit" x="' + x + '" y="' + y + '" width="' + wd + '" height="' + h + '"/><rect x="' + x + '" y="' + y + '" width="11" height="' + h + '" rx="2"/><rect x="' + (x + 18) + '" y="' + y + '" width="11" height="' + h + '" rx="2"/>' :
+      '<rect x="' + x + '" y="' + y + '" width="' + wd + '" height="' + h + '" rx="3"/>';
+    const text = '<text x="' + (x + wd / 2) + '" y="' + (k === 'ram' || k === 'io' || k === 'power' ? y + h + 11 : y + h / 2 + 4) + '">' + label + '</text>';
+    return '<g class="mobo-spot' + (k === hl ? ' is-hl' : '') + (seen.has(k) ? ' is-seen' : '') + '" data-spot="' + k + '"' + (live ? ' role="button" tabindex="0" aria-label="' + name + '"' : '') + '><title>' + name + '</title>' + shape + text + '</g>';
+  };
+  return '<svg class="mobo" viewBox="0 0 300 230" role="img" aria-label="' + t('Een moederbord van bovenaf') + '"><rect class="mobo-board" x="2" y="2" width="296" height="226" rx="10"/>' +
+    '<g class="mobo-lines">' + [40, 60, 80].map((y) => '<path d="M182 ' + y + ' H204"/>').join('') + '<path d="M150 96 V128"/><path d="M182 70 C200 110 210 140 222 148"/><path d="M170 136 H218"/><path d="M200 176 H218"/><path d="M42 60 H120"/></g>' +
+    (Object.keys(SPOT_BOXES) as BoardSpot[]).map(spot).join('') + '</svg>';
+}
+
+/** Een proefje: html om neer te zetten en mount om het te laten werken. done wordt aangeroepen als het doel gehaald is. */
+type Mount = (root: HTMLElement, done: () => void) => void;
+const WIDGETS: Record<PcWidget, { html: () => string; mount: Mount }> = {
+  speed: {
+    html: () => '<label class="field pc-range"><span>' + t('Een laptop tikt met') + ' <b data-ghz>3</b> GHz</span><input type="range" min="1" max="5" step="0.5" value="3" data-speed></label><p class="pc-big" data-years></p>',
+    mount: (root, done) => {
+      const input = root.querySelector<HTMLInputElement>('[data-speed]')!, show = () => {
+        const ghz = +input.value, years = yearsAtOneTick(ghz);
+        root.querySelector('[data-ghz]')!.textContent = num(ghz, 1);
+        root.querySelector('[data-years]')!.innerHTML = t('Jouw computer is bezig: ') + '<b>' + num(years) + ' ' + t('jaar') + '</b>';
+        if (years > 100) done();
+      };
+      input.oninput = show; show();
+    },
+  },
+  dram: {
+    html: () => '<div class="pc-dram" data-dram></div><p class="pc-big" data-read></p><div class="row"><button type="button" class="btn primary" data-refresh>' + icon('again') + t('Ververs') + '</button><button type="button" class="btn" data-restart>' + icon('undo') + t('Begin opnieuw') + '</button></div><p class="say" role="status" data-dram-say></p>',
+    mount: (root, done) => {
+      const target = 181, box = root.querySelector<HTMLElement>('[data-dram]')!, say = root.querySelector<HTMLElement>('[data-dram-say]')!;
+      let levels = levelsOf(target), held = 0, broken = false, ticks = 0;
+      const draw = () => {
+        box.innerHTML = levels.map((x) => '<span class="pc-bucket' + (readBit(x) ? ' one' : '') + '"><i style="height:' + Math.round(x * 100) + '%"></i><b>' + (readBit(x) ? 1 : 0) + '</b></span>').join('');
+        const now = valueOf(levels.map(readBit));
+        root.querySelector('[data-read]')!.innerHTML = t('Bewaard: ') + target + ' · ' + t('Gelezen: ') + '<b>' + now + '</b>';
+        if (broken) say.textContent = t('Te laat: een emmertje zakte onder de helft en een 1 werd een 0. Begin opnieuw.');
+        else say.textContent = t('Al ') + held + t(' seconden goed.');
+      };
+      const timer = setInterval(() => {
+        if (!box.isConnected) { clearInterval(timer); return; }
+        if (broken) return;
+        levels = leak(levels);
+        if (valueOf(levels.map(readBit)) !== target) broken = true;
+        else if (++ticks % 2 === 0 && ++held >= 20) done();
+        draw();
+      }, 500);
+      root.querySelector<HTMLButtonElement>('[data-refresh]')!.onclick = () => { if (!broken) { levels = refresh(levels); draw(); } };
+      root.querySelector<HTMLButtonElement>('[data-restart]')!.onclick = () => { levels = levelsOf(target); held = 0; ticks = 0; broken = false; draw(); };
+      draw();
+    },
+  },
+  flash: {
+    html: () => '<div class="pc-flash"><div><b>' + t('Werkgeheugen (RAM)') + '</b><div class="bitrow" data-row="ram"></div></div><div><b>' + t('Opslag (SSD)') + '</b><div class="bitrow" data-row="ssd"></div></div></div>' +
+      '<div class="row"><button type="button" class="btn primary" data-power>' + icon('power') + t('Stroom uit en weer aan') + '</button></div><p class="say" role="status" data-flash-say></p>',
+    mount: (root, done) => {
+      const bits: Record<'ram' | 'ssd', boolean[]> = { ram: Array(8).fill(false), ssd: Array(8).fill(false) };
+      const draw = () => (['ram', 'ssd'] as const).forEach((row) => {
+        root.querySelector<HTMLElement>('[data-row="' + row + '"]')!.innerHTML = bits[row].map((b, i) => '<button type="button" class="bit' + (b ? ' on' : '') + '" data-bit="' + row + ':' + i + '" aria-pressed="' + b + '">' + (b ? 1 : 0) + '</button>').join('') + '<span class="bitval">= ' + valueOf(bits[row]) + '</span>';
+      });
+      root.onclick = (e) => {
+        const b = (e.target as HTMLElement).closest<HTMLElement>('button');
+        if (!b) return;
+        if (b.dataset.bit) { const [row, i] = b.dataset.bit.split(':') as ['ram' | 'ssd', string]; bits[row][+i] = !bits[row][+i]; draw(); }
+        else if ('power' in b.dataset) {
+          const had = valueOf(bits.ram);
+          bits.ram.fill(false); draw();
+          const kept = valueOf(bits.ssd);
+          root.querySelector('[data-flash-say]')!.textContent = (had ? t('Het werkgeheugen is leeg: de emmertjes liepen leeg. ') : t('Het werkgeheugen was al leeg. ')) +
+            (kept ? t('De opslag weet nog ') + kept + t(': de elektronen zaten opgesloten.') : t('In de opslag stond niets.'));
+          if (kept) done();
+        }
+      };
+      draw();
+    },
+  },
+  mobo: {
+    html: () => '<div class="pc-mobo" data-mobo></div><div class="card stack pc-spot" data-spot-info aria-live="polite"><p class="note">' + t('Tik op een onderdeel.') + '</p></div>',
+    mount: (root, done) => {
+      const seen = new Set<BoardSpot>(), box = root.querySelector<HTMLElement>('[data-mobo]')!;
+      const own: Partial<Record<BoardSpot, string>> = { cpu: 'jouw-programma', ram: 'de-geheugenchip', chipset: 'halen-en-doen', power: 'je-eerste-lampje', bios: 'de-programmateller', pcie: 'cijfers-op-een-schermpje' };
+      const show = (k: BoardSpot) => {
+        seen.add(k);
+        box.innerHTML = boardSvg(k, true, seen);
+        const L = own[k] ? C.lessons.find((l) => l.slug === own[k]) : undefined;
+        root.querySelector('[data-spot-info]')!.innerHTML = '<h3>' + w(BOARD_SPOTS[k].name) + '</h3><p>' + w(BOARD_SPOTS[k].what) + '</p>' +
+          (L ? '<p class="note">' + icon('wrench') + t('Zelf gebouwd in: ') + '<a href="#les-' + L.id + '">' + L.title + '</a></p>' : '') + '<p class="note">' + seen.size + t(' van ') + '8' + t(' bekeken') + '</p>';
+        box.querySelector<HTMLElement>('[data-spot="' + k + '"]')?.focus();
+        if (seen.size === 8) done();
+      };
+      box.innerHTML = boardSvg(undefined, true);
+      box.onclick = (e) => { const g = (e.target as Element).closest<SVGGElement>('[data-spot]'); if (g) show(g.dataset.spot as BoardSpot); };
+      box.onkeydown = (e) => { const g = (e.target as Element).closest<SVGGElement>('[data-spot]'); if (g && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); show(g.dataset.spot as BoardSpot); } };
+    },
+  },
+  watt: {
+    html: () => '<div class="pc-watt"><label class="field"><span>' + t('Spanning') + '</span><select data-volt><option value="3.3">3,3 V</option><option value="5" selected>5 V</option><option value="12">12 V</option></select></label>' +
+      '<label class="field pc-range"><span>' + t('Stroom') + ': <b data-amp></b></span><input type="range" min="0.1" max="15" step="0.1" value="0.2" data-ampere></label></div><p class="pc-big" data-watt></p><p data-cool></p>' +
+      '<p class="note">' + t('Jouw computer van Schakel: 5 V × ongeveer 0,2 A = ongeveer 1 W.') + '</p>',
+    mount: (root, done) => {
+      const volt = root.querySelector<HTMLSelectElement>('[data-volt]')!, amp = root.querySelector<HTMLInputElement>('[data-ampere]')!;
+      const show = () => {
+        const p = +volt.value * +amp.value;
+        root.querySelector('[data-amp]')!.textContent = num(+amp.value, 1) + ' A';
+        root.querySelector('[data-watt]')!.innerHTML = num(+volt.value, 1) + ' V × ' + num(+amp.value, 1) + ' A = <b>' + num(p, 1) + ' W</b>';
+        root.querySelector('[data-cool]')!.textContent = p < 2 ? t('Geen koeling nodig: het wordt hooguit lauw.') : p < 15 ? t('Een klein koelplaatje is genoeg, zoals op een telefoonchip.') :
+          p < 95 ? t('Een kleine koeler met ventilator, zoals op een gewone processor.') : p <= 220 ? t('Een grote koeler met veel vinnen, of waterkoeling.') : t('Zoveel warmte: denk aan een videokaart met drie ventilatoren.');
+        if (p >= 90 && p <= 110) done();
+      };
+      volt.onchange = show; amp.oninput = show; show();
+    },
+  },
+  pixels: {
+    html: () => '<div class="pc-pixels" data-pixels></div>',
+    mount: (root, done) => {
+      const px = Array.from({ length: 8 }, () => Array(8).fill(false) as boolean[]), box = root.querySelector<HTMLElement>('[data-pixels]')!;
+      const draw = () => {
+        box.innerHTML = px.map((row, r) => '<div class="pxrow">' + row.map((on, c) => '<button type="button" class="px' + (on ? ' on' : '') + '" data-px="' + r + ':' + c + '" aria-pressed="' + on + '" aria-label="' + t('Rij ') + (r + 1) + t(', pixel ') + (c + 1) + '"></button>').join('') + '<span class="pxval">' + valueOf(row) + '</span></div>').join('');
+        if (px.flat().filter(Boolean).length >= 8) done();
+      };
+      box.onclick = (e) => { const b = (e.target as HTMLElement).closest<HTMLElement>('[data-px]'); if (!b) return; const [r, c] = b.dataset.px!.split(':').map(Number); px[r][c] = !px[r][c]; draw(); box.querySelector<HTMLElement>('[data-px="' + r + ':' + c + '"]')?.focus(); };
+      draw();
+    },
+  },
+  boot: {
+    html: () => '<ol class="pc-boot" data-boot></ol><div class="row"><button type="button" class="btn primary" data-boot-check>' + icon('check') + t('Kijk na') + '</button></div><p class="say" role="status" data-boot-say></p>',
+    mount: (root, done) => {
+      const order = [...BOOT_START], list = root.querySelector<HTMLElement>('[data-boot]')!;
+      let marks: boolean[] | null = null;
+      const draw = (focus?: string) => {
+        list.innerHTML = order.map((s, i) => '<li class="' + (marks ? (marks[i] ? 'ok' : 'bad') : '') + '"><span>' + w(BOOT_STEPS[s]) + '</span>' +
+          '<button type="button" class="ib" data-move="' + i + ':-1" aria-label="' + t('Omhoog') + '"' + (i === 0 ? ' disabled' : '') + '>' + icon('up') + '</button>' +
+          '<button type="button" class="ib" data-move="' + i + ':1" aria-label="' + t('Omlaag') + '"' + (i === order.length - 1 ? ' disabled' : '') + '>' + icon('down') + '</button></li>').join('');
+        if (focus) list.querySelector<HTMLElement>('[data-move="' + focus + '"]')?.focus();
+      };
+      root.onclick = (e) => {
+        const b = (e.target as HTMLElement).closest<HTMLElement>('button');
+        if (!b) return;
+        if (b.dataset.move) {
+          const [i, d] = b.dataset.move.split(':').map(Number), j = i + d;
+          [order[i], order[j]] = [order[j], order[i]]; marks = null; root.querySelector('[data-boot-say]')!.textContent = '';
+          draw(j + ':' + d);
+        } else if ('bootCheck' in b.dataset) {
+          marks = bootRight(order); draw();
+          const right = marks.filter(Boolean).length;
+          root.querySelector('[data-boot-say]')!.textContent = right === order.length ? t('Alles staat goed. Zo start elke pc op.') : right + t(' van ') + order.length + t(' staan goed. Schuif de rode nog eens.');
+          if (right === order.length) done();
+        }
+      };
+      draw();
+    },
+  },
+  builder: {
+    html: () => '<div class="pc-build">' + (Object.keys(PC_OPTIONS) as PcSlot[]).map((slot) => '<label class="field"><span>' + w(PC_OPTIONS[slot].name) + '</span><select data-slot="' + slot + '">' +
+      PC_OPTIONS[slot].options.map((o) => '<option value="' + o.id + '"' + (PC_START[slot] === o.id ? ' selected' : '') + '>' + w(o.name) + '</option>').join('') + '</select></label>').join('') + '</div><div data-verdict aria-live="polite"></div>',
+    mount: (root, done) => {
+      const pick: PcPick = { ...PC_START };
+      const show = () => {
+        const v = checkPc(pick);
+        root.querySelector('[data-verdict]')!.innerHTML = '<p>' + t('Nodig: ongeveer ') + '<b>' + v.need + ' W</b> · ' + t('advies: een voeding van ') + v.advice + t(' W of meer') + '</p>' +
+          (v.problems.length ? '<div class="code-msg warn"><b>' + t('Deze pc werkt nog niet') + '</b><ul>' + v.problems.map((x) => '<li>' + w(x) + '</li>').join('') + '</ul></div>' :
+            '<div class="code-msg ok"><b>' + t('Deze pc werkt!') + '</b></div>') +
+          (v.warnings.length ? '<ul class="note">' + v.warnings.map((x) => '<li>' + w(x) + '</li>').join('') + '</ul>' : '');
+        if (!v.problems.length && pick.gpu !== 'none') done();
+      };
+      root.onchange = (e) => { const s = (e.target as HTMLElement).closest<HTMLSelectElement>('[data-slot]'); if (s) { pick[s.dataset.slot as PcSlot] = s.value; show(); } };
+      show();
+    },
+  },
+};
+
+type Screen = { kind: 'doel' | 'uitleg' | 'probeer' | 'vraag' | 'klaar'; n: number };
+
+export function renderPcLesson(slug: string): void {
+  const L = findPcLesson(slug);
+  if (!L) { location.replace('#pad-computer'); return; }
+  (store.started ??= {})[L.slug] = Date.now(); save();
+  const i = PC_LESSONS.indexOf(L), next = PC_LESSONS[i + 1], home = '#pad-computer';
+  const built = L.built ? C.lessons.find((l) => l.slug === L.built!.slug) : undefined;
+  const screens: Screen[] = [{ kind: 'doel', n: 0 }, ...L.cards.map((_, n) => ({ kind: 'uitleg' as const, n })), { kind: 'probeer', n: 0 }, ...L.quiz.map((_, n) => ({ kind: 'vraag' as const, n })), { kind: 'klaar', n: 0 }];
+  const groups: PhaseGroup[] = [
+    { kind: 'uitleg', label: t('Uitleg'), target: 1, units: L.cards.length, start: 0 },
+    { kind: 'probeer', label: t('Proberen'), target: 1 + L.cards.length, units: 1, start: L.cards.length },
+    { kind: 'vraag', label: t('Vragen'), target: 2 + L.cards.length, units: L.quiz.length, start: L.cards.length + 1 },
+    { kind: 'klaar', label: t('Klaar'), target: screens.length - 1, units: 1, start: L.cards.length + 1 + L.quiz.length },
+  ];
+  const tried: number[][] = L.quiz.map(() => []), right = L.quiz.map(() => false);
+  let at = 0, goalDone = false;
+  document.body.classList.add('lesmodus');
+  view.classList.add('les');
+  view.innerHTML = lessonTop(home, w(L.title), '') + '<section id="card" class="stack pc-lesson"></section><div class="row code-nav"></div>';
+  const card = $('#card'), navRow = $('.code-nav');
+
+  const paceCard = () => '<div class="pace-toggle" role="group" aria-label="' + t('Hoe wil je beginnen?') + '">' +
+    '<button type="button" data-pace="rustig" aria-pressed="' + (pace() === 'rustig') + '">' + icon('book') + t('Met alle uitleg') + '</button>' +
+    '<button type="button" data-pace="snel" aria-pressed="' + (pace() === 'snel') + '">' + icon('next') + t('Meteen naar de vragen') + '</button></div>';
+  const builtCard = () => built && L.built ? '<div class="card stack pc-built">' + '<b>' + icon('wrench') + t('Dit bouwde je al') + '</b><p>' + w(L.built.what) + '</p><a href="#les-' + built.id + '">' + built.title + '</a></div>' : '';
+  const answers = (n: number) => {
+    const qq = L.quiz[n];
+    /* Het goede antwoord staat in de lesinhoud steeds eerst; op het scherm schuift het per vraag een plekje op. */
+    const order = qq.opts.map((_, k) => (k + n + i + 1) % qq.opts.length);
+    return order.map((k, pos) => answerButton(pos, w(qq.opts[k]), 'data-answer="' + k + '"', right[n] && k === qq.a ? 'right' : tried[n].includes(k) ? 'wrong' : '', right[n] || tried[n].includes(k))).join('');
+  };
+  const body = (s: Screen): string => {
+    switch (s.kind) {
+      case 'doel':
+        return '<div class="les-cover"><div class="cover-text stack"><div class="row pills"><span class="pill">' + w(PC_CHAPTER.title) + '</span><span class="pill">' + t('Les ') + (i + 1) + t(' van ') + PC_LESSONS.length + '</span>' + (store.done[L.slug] ? '<span class="pill ok">' + t('Klaar') + '</span>' : '') + '</div>' +
+          '<h1>' + w(L.title) + '</h1><p class="lead">' + w(L.goal) + '</p><p class="learn-line"><b>' + t('Dit leer je: ') + '</b>' + w(L.learn) + '</p>' +
+          '<div class="cover-start stack"><button class="btn primary big" type="button" data-go="1">' + icon('play') + (store.done[L.slug] ? t('Doe de les opnieuw') : t('Start de les')) + '</button><div class="pace-slot">' + paceCard() + '</div></div></div>' +
+          '<div class="cover-media">' + boardSvg(L.spot) + '<p class="note">' + w(BOARD_SPOTS[L.spot].name) + '</p></div></div>' + builtCard();
+      case 'uitleg': {
+        const c = L.cards[s.n];
+        return '<div class="card stack"><h2 tabindex="-1">' + w(c.h) + '</h2><p>' + w(c.p) + '</p></div>' + (s.n === 0 ? builtCard() : '');
+      }
+      case 'probeer':
+        return '<div class="card stack"><h2 tabindex="-1">' + w(L.widget.h) + '</h2><p>' + w(L.widget.p) + '</p><div class="pc-widget" data-widget>' + WIDGETS[L.widget.w].html() + '</div>' +
+          '<p class="goal' + (goalDone ? ' ok' : '') + '" id="goal"><span aria-hidden="true">🎯</span> ' + w(L.widget.goal) + '</p></div>';
+      case 'vraag': {
+        const qq = L.quiz[s.n];
+        return '<div class="card stack quiz"><h2 tabindex="-1">' + t('Vraag ') + (s.n + 1) + t(' van ') + L.quiz.length + '</h2><p class="q">' + w(qq.q) + '</p><div class="opts" data-opts>' + answers(s.n) + '</div>' +
+          '<p class="say" role="status" tabindex="-1">' + (right[s.n] ? t('Goed!') + ' ' + w(qq.why) : tried[s.n].length ? t('Nog niet. Lees de uitleg nog eens en kies opnieuw.') : '') + '</p></div>';
+      }
+      case 'klaar': {
+        const open = right.filter((x) => !x).length;
+        const award = !open && !store.done[L.slug] ? earn('lesson', L.slug) : '';
+        return award + (open ? '<div class="card stack"><h2 tabindex="-1">' + t('Bijna klaar') + '</h2><p>' + t('Beantwoord nog ') + open + (open === 1 ? t(' vraag goed') : t(' vragen goed')) + t(', dan is de les klaar.') + '</p></div>' :
+          '<div class="card stack win"><h2 tabindex="-1">' + t('Les klaar!') + '</h2><p>' + w(L.learn) + '</p></div>') + builtCard() +
+          (next ? '' : '<div class="card stack"><p>' + t('Je hebt nu elk onderdeel van een pc gezien. Wil je verder bouwen? In het pad Computer bouwen staan nog de extra lessen Eigen chips.') + '</p></div>');
+      }
+    }
+  };
+  const show = (to: number) => {
+    at = Math.max(0, Math.min(screens.length - 1, to));
+    const s = screens[at];
+    card.innerHTML = body(s);
+    $('#phase-slot').innerHTML = at === 0 ? '' : phaseBar(groups, at - 1, t('In deze les'));
+    if (s.kind === 'probeer') WIDGETS[L.widget.w].mount(card.querySelector<HTMLElement>('[data-widget]')!, () => { goalDone = true; document.getElementById('goal')?.classList.add('ok'); });
+    const back = at > 0 ? '<button class="btn" type="button" data-go="-1">' + t('Terug') + '</button>' : '';
+    const primary = s.kind === 'doel' ? '' : s.kind === 'klaar' ? '<button class="btn primary" type="button" data-go="next">' + (next ? t('Volgende les: ') + w(next.title) : t('Terug naar het pad')) + '</button>' :
+      '<button class="btn primary" type="button" data-go="1">' + (s.kind === 'vraag' && !right[s.n] ? t('Sla over') : t('Verder')) + '</button>';
+    navRow.innerHTML = back + primary;
+  };
+  view.onclick = (e) => {
+    const b = (e.target as HTMLElement).closest<HTMLElement>('button');
+    if (!b || b.closest('[data-widget]')) return;
+    if (b.dataset.strip !== undefined) { show(+b.dataset.strip); window.scrollTo(0, 0); }
+    else if (b.dataset.go !== undefined) {
+      if (b.dataset.go === 'next') { location.hash = next ? next.slug : home.slice(1); return; }
+      let to = at + +b.dataset.go;
+      if (pace() === 'snel' && +b.dataset.go > 0) while (screens[to] && (screens[to].kind === 'uitleg' || screens[to].kind === 'probeer')) to++;
+      show(to); window.scrollTo(0, 0); card.querySelector<HTMLElement>('h2')?.focus();
+    } else if (b.dataset.answer !== undefined) {
+      const s = screens[at], k = +b.dataset.answer;
+      if (s.kind !== 'vraag' || right[s.n]) return;
+      tried[s.n].push(k);
+      if (k === L.quiz[s.n].a) right[s.n] = true;
+      const y = window.scrollY; show(at); window.scrollTo(0, y);
+      card.querySelector<HTMLElement>(right[s.n] ? '.say' : '[data-opts] button:not([disabled])')?.focus();
+    } else if (b.dataset.pace) { setPace(b.dataset.pace === 'snel' ? 'snel' : 'rustig'); card.querySelector('.pace-slot')!.innerHTML = paceCard(); }
+    else if (b.dataset.speak !== undefined) b.setAttribute('aria-pressed', String(readAloud(card, lang)));
+  };
+  show(0);
+}
