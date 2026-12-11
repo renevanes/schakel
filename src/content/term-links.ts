@@ -3,7 +3,10 @@
  * dat nergens wordt uitgelegd. Per begrip de schrijfwijzen in het Nederlands en het Engels.
  * Gewone lesnamen (lampje, knop) staan er bewust niet in: die zijn al bekend.
  */
+import { chipWords } from './chips';
+
 export const TERM_WORDS: Record<string, { nl: string[]; en: string[] }> = {
+  ...chipWords(),
   nor: { nl: ['NOR-poort', 'NOF-poort', 'NOR', 'NOF'], en: ['NOR gate', 'NOR'] },
   nand: { nl: ['NAND-poort', 'NEN-poort', 'NAND', 'NEN'], en: ['NAND gate', 'NAND'] },
   xor: { nl: ['XOR-poort', 'ANDERS-poort', 'XOR', 'ANDERS'], en: ['XOR gate', 'XOR'] },

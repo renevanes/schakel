@@ -14,6 +14,7 @@ import { lessons4 } from './en-lessen-4';
 import { nl } from './nl';
 import type { Content, Intro } from './types';
 import { checkedSince } from './catalogus';
+import { chipGlossary } from './chips';
 
 export type Triple = [text: string, why: string, without: string];
 export type Pair = [q: string, fix: string];
@@ -166,6 +167,8 @@ export const en: Content = {
     return [id, { ...p, name, what, spec, note }];
   })),
   glossary: Object.fromEntries(Object.entries(nl.glossary).map(([id]) => {
+    const chip = chipGlossary('en')[id];
+    if (chip) return [id, chip];
     const [t, kid, inline, s, x] = need(glossary[id], 'begrip ' + id);
     return [id, { t, s, x, ...(kid ? { kid } : {}), ...(inline ? { inline } : {}) }];
   })),

@@ -18,6 +18,7 @@ import { PCB_CHAPTER_ID } from './pcbouw-lessen';
 import { NET_CHAPTER_ID } from './netwerk-lessen';
 import type { Content, Lesson, PartInfo, Step, Term } from './types';
 import { withShops, checkedSince } from './catalogus';
+import { chipGlossary } from './chips';
 
 const bit = (v: boolean | undefined) => (v ? 1 : 0);
 
@@ -120,6 +121,7 @@ const glossary: Record<string, Term> = {
   nor: { t: 'NOF-poort (NOR)', s: 'Zegt alleen ja als geen van de ingangen ja zegt.', x: 'NOR komt van NOT-OR: niet-of. De uitgang is 1 alleen als alle ingangen 0 zijn. Net als met NEN kun je met alleen NOF-poorten elke andere poort bouwen.' },
   programma: { t: 'Programma', s: 'Een lijst opdrachten die een computer stap voor stap uitvoert.', x: 'De programmateller wijst steeds de volgende opdracht aan. Een sprongopdracht zet de teller terug, zodat een stuk van het programma zich herhaalt. Dat heet een lus.' },
   datasheet: { t: 'Datasheet', s: 'De handleiding van een onderdeel, gemaakt door de fabriek.', x: 'Bevat de pinbezetting en de maximale spanning en stroom. Zoek op het typenummer plus het woord datasheet.' },
+  ...chipGlossary('nl'),
 };
 
 const knopHulp = { q: 'Zit de knop over de middengleuf, met twee pootjes links en twee rechts?', fix: 'Trek de knop los, draai hem een kwartslag en druk hem opnieuw vast. Hij past maar op één manier goed.' };
