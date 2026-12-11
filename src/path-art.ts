@@ -77,6 +77,12 @@ const ART: Record<PathKey, string> = {
     '<rect x="44" y="74" width="68" height="10" rx="2" fill="#22262b"/><rect x="50" y="90" width="40" height="5" rx="2" fill="#e6c25a"/>' +
     '<path d="M140 104l34-34" stroke="#c4501b" stroke-width="9" stroke-linecap="round"/><path d="M174 70l14-14" stroke="#9aa7b3" stroke-width="4" stroke-linecap="round"/>' +
     leds([108], 98, ['#2fb457']),
+  /* Twee computers met pakketjes over een lijn, en een slotje. */
+  netwerk:
+    '<rect x="10" y="40" width="50" height="36" rx="4" fill="#2b3640"/><rect x="15" y="45" width="40" height="24" rx="2" fill="#7fb8ef"/><rect x="26" y="78" width="18" height="6" fill="#2b3640"/>' +
+    '<rect x="140" y="40" width="50" height="36" rx="4" fill="#2b3640"/><rect x="145" y="45" width="40" height="24" rx="2" fill="#7fb8ef"/><rect x="156" y="78" width="18" height="6" fill="#2b3640"/>' +
+    '<path d="M60 58H140" stroke="#9aa7b3" stroke-width="2" stroke-dasharray="4 4"/>' + [74, 96, 118].map((x) => '<rect x="' + (x - 6) + '" y="52" width="12" height="12" rx="2" fill="#e8a10c"/>').join('') +
+    '<rect x="88" y="16" width="24" height="18" rx="3" fill="#2f9e57"/><path d="M93 16v-5a7 7 0 0 1 14 0v5" fill="none" stroke="#2f9e57" stroke-width="3"/>' + leds([165], 100, ['#2fb457']),
 };
 
 /** Het plaatje van een pad, als losse SVG. Het is versiering: de naam van het pad staat er altijd naast. */
