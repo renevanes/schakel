@@ -368,6 +368,19 @@ export const theory: TheoryPart[] = [
         ],
       },
       {
+        slug: 'schuifregister', title: 'Het schuifregister', sub: 'Bits na elkaar worden bits naast elkaar', icon: 'register', lesson: 'het-berichtje-over-de-draad',
+        cards: [
+          { h: 'Na elkaar en naast elkaar', p: 'Over een netwerk komen bits na elkaar, over één draad. In de computer staan ze naast elkaar, op acht draadjes. Een schuifregister zet het ene om in het andere.' },
+          { h: 'Een ketting van vakjes', p: 'Een schuifregister is een rij geheugenvakjes. Bij elke tik neemt elk vakje de bit van zijn buurman over, en het eerste vakje leest de draad.' },
+          { h: 'Overal', p: 'USB, wifi, je netwerkkabel en de draadjes naar een schermpje: allemaal sturen ze bits na elkaar, en aan de andere kant zit een schuifregister.' },
+        ],
+        quiz: [
+          { q: 'Je stuurt 1, 1, 0 met drie tikken in een leeg schuifregister van vier vakjes. Wat staat er dan in het eerste vakje?', opts: ['0', '1', 'Niets'], a: 0, why: 'Het eerste vakje heeft altijd de laatst gestuurde bit.' },
+          { q: 'Hoeveel tikken heb je nodig om een getal van 8 bits binnen te halen?', opts: ['8', '1', '4'], a: 0, why: 'Elke tik brengt één bit binnen.' },
+          { q: 'Waarom krijgen alle vakjes dezelfde tik?', opts: ['Zodat alles precies één plek opschuift', 'Om stroom te sparen', 'Dat hoeft niet'], a: 0, why: 'Ze kijken allemaal op hetzelfde moment naar hun buurman.' },
+        ],
+      },
+      {
         slug: 'een-neuron', title: 'Een neuron', sub: 'Tellen met gewichten en een drempel', icon: 'gates', lesson: 'het-neuron',
         cards: [
           { h: 'Tellen in plaats van eisen', p: 'Een EN-poort (AND) eist dat alle ingangen aan staan. Een neuron is losser: het telt hoeveel ingangen aan staan en zegt ja als het genoeg is. Genoeg heet de drempel.' },

@@ -2738,4 +2738,6 @@ export const ui: Record<string, string> = {
   "Alles kan op het scherm. Voor de bouwles gebruik je een prikbord, twee blokjes, een schakelaar, een knop en vier lampjes.": "Everything works on screen. For the build lesson you use a board, two blocks, a switch, a button and four lights.",
   "Hoe bits over één draad gaan, hoe pakketjes hun weg vinden en hoe je jezelf beschermt met sterke wachtwoorden en een scherp oog voor nepberichten.": "How bits travel over one wire, how packets find their way and how you protect yourself with strong passwords and a sharp eye for fake messages.",
   "Het Knooppunt": "The Junction",
+  "Een leeg schuifregister van vier vakjes. Je stuurt {s}, met elke keer een tik. Wat staat er in vakje 1 tot 4?": "An empty shift register of four boxes. You send {s}, with a tick each time. What is in boxes 1 to 4?",
+  "Bij elke tik schuift alles een vakje op en komt de nieuwe bit in vakje 1.": "At every tick everything moves up one box and the new bit goes into box 1.",
 };

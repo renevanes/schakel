@@ -971,6 +971,45 @@ const raw: RawLesson[] = [
     simulate: true,
   },
   {
+    chapter: NET_CHAPTER_ID, title: 'Het berichtje over de draad', tech: 'Het schuifregister: van na elkaar naar naast elkaar',
+    goal: 'Stuur vier bits over één draad, na elkaar, en zie ze aan de andere kant naast elkaar verschijnen.',
+    tryText: 'Zet de Draad op 1 en druk op Tik: het eerste lampje gaat aan. Zet de Draad op 0 en tik weer: je 1 schuift een lampje op. Na vier tikken staan alle vier je bits naast elkaar.',
+    predict: { q: 'Je stuurt 1, dan 0, dan 0, dan 0, met steeds een tik. Waar staat je 1 nu?', opts: ['Bij het vierde lampje', 'Bij het eerste lampje', 'Hij is weg'], a: 0, why: 'Bij elke tik schuift alles een vakje op. Na vier tikken is de eerste bit bij het laatste vakje.', set: [{ D: true }, { D: true, S: true }, {}, { S: true }, {}, { S: true }, {}, { S: true }, {}] },
+    steps: [
+      { text: 'Druk twee [[blokjes|chip]] <b>74HC74</b> over de middengleuf: het eerste met pootje 1 in <b>e10</b>, het tweede met pootje 1 in <b>e20</b>. Inkepingen naar rij 1.', add: [CHIP('74HC74', 10, 'U1'), CHIP('74HC74', 20, 'U2')] },
+      { text: 'Geef de blokjes stroom. Verbind onderaan de twee <b>plus-rijen</b> en de twee <b>min-rijen</b>. Draadjes van rechts plus naar <b>j10</b> en <b>j20</b>, en van <b>a16</b> en <b>a26</b> naar de <b>min-rij</b>.', add: [W('L+:30', 'R+:30'), W('L-:29', 'R-:29'), W('R+', 'j10'), W('R+', 'j20'), W('a16', 'L-'), W('a26', 'L-')] },
+      { text: 'Wissen en zetten moeten rustig op plus staan. Draadjes van <b>a10</b>, <b>a13</b>, <b>a20</b> en <b>a23</b> naar de linker <b>plus-rij</b>, en van <b>j11</b>, <b>j14</b>, <b>j21</b> en <b>j24</b> naar de rechter.', add: [W('a10', 'L+', 'red'), W('a13', 'L+', 'red'), W('a20', 'L+', 'red'), W('a23', 'L+', 'red'), W('j11', 'R+', 'red'), W('j14', 'R+', 'red'), W('j21', 'R+', 'red'), W('j24', 'R+', 'red')] },
+      { text: 'Het schakeldraadje in <b>a11</b> is de Draad: hierover komen de bits binnen. In de <b>plus-rij</b> is het een 1, in de <b>min-rij</b> een 0.', add: [TG('a11', 'D', 'L')] },
+      { text: 'Maak de ketting: elk vakje geeft zijn bit door aan het volgende. Draadjes van <b>c14</b> naar <b>h12</b>, van <b>h15</b> naar <b>c21</b> en van <b>c24</b> naar <b>h22</b>.', add: [W('c14', 'h12', 'yellow'), W('h15', 'c21', 'yellow'), W('c24', 'h22', 'yellow')] },
+      { text: 'Zet de knop Tik in <b>e2, f2, e4, f4</b>. Draadje van rechts <b>plus</b> naar <b>j2</b>. [[Stroomrem van 10k|r10k]] van <b>a4</b> naar de <b>min-rij</b>. De tik gaat naar alle vier de vakjes: draadjes van <b>c4</b> naar <b>c12</b>, van <b>b4</b> naar <b>b22</b>, van <b>h4</b> naar <b>h13</b> en van <b>i4</b> naar <b>i23</b>.', add: [BTN(2, 'S'), W('R+', 'j2'), R('a4', 'L-:8', 10000), W('c4', 'c12', 'blue'), W('b4', 'b22', 'blue'), W('h4', 'h13', 'blue'), W('i4', 'i23', 'blue')] },
+      { text: 'Vier lampjes laten de vakjes zien, elk met een [[stroomrem van 1k|r1k]]. Links: van <b>b14</b> naar <b>b18</b> met het lampje in <b>a18</b>, en van <b>b24</b> naar <b>b28</b> met het lampje in <b>a28</b>. Rechts: van <b>i15</b> naar <b>i18</b> met het lampje in <b>j18</b>, en van <b>i25</b> naar <b>i28</b> met het lampje in <b>j28</b>. Korte poten in de <b>min-rij</b>.', add: [R('b14', 'b18', 1000), LED('a18', 'L-', 'green', 'D1'), R('i15', 'i18', 1000), LED('j18', 'R-', 'green', 'D2'), R('b24', 'b28', 1000), LED('a28', 'L-', 'green', 'D3'), R('i25', 'i28', 1000), LED('j28', 'R-', 'green', 'D4')] },
+      { text: 'Sluit de voeding aan: rood op plus, zwart op min.', add: [PWR('L')] },
+    ],
+    inputs: [{ id: 'D', label: 'Draad', kind: 'bit' }, { id: 'S', label: 'Tik', kind: 'press' }],
+    logic: (s, prev, was) => (s.S && !was?.S ? { D1: bit(s.D), D2: prev?.D1 ?? 0, D3: prev?.D2 ?? 0, D4: prev?.D3 ?? 0 } : { D1: prev?.D1 ?? 0, D2: prev?.D2 ?? 0, D3: prev?.D3 ?? 0, D4: prev?.D4 ?? 0 }),
+    sequence: [{}, { D: true }, { D: true, S: true }, {}, { S: true }, { D: true }, { D: true, S: true }, { D: true }, { D: true, S: true }, {}, { S: true }, {}, { S: true }, {}],
+    say: (s) => 'De Draad staat op ' + bit(s.D) + (s.S ? '. Tik: alles schuift een vakje op.' : '.'),
+    help: [
+      { q: 'Hebben beide blokjes stroom: j10 en j20 naar plus, a16 en a26 naar min?', fix: 'Sluit de ontbrekende draadjes aan. Controleer ook de draadjes die onderaan de plus-rijen en de min-rijen verbinden.' },
+      { q: 'Staan wissen en zetten van alle vier de vakjes op plus (a10, a13, a20, a23, j11, j14, j21 en j24)?', fix: 'Een los pootje wist of zet het vakje zomaar, en dan doen de lampjes raar.' },
+      { q: 'Gaat de tik naar alle vier de vakjes: c12, b22, h13 en i23?', fix: 'Een vakje zonder tik schuift niet mee. Dan blijft zijn lampje staan.' },
+      { q: 'Lopen de kettingdraadjes van c14 naar h12, van h15 naar c21 en van c24 naar h22?', fix: 'Zonder ketting krijgt het volgende vakje niets door.' },
+      voedingHulp,
+    ],
+    snap: 'Vier geheugenvakjes in een ketting heten een schuifregister. Bij elke tik neemt elk vakje de bit van zijn buurman over. Zo komen bits die na elkaar over één draad komen naast elkaar te staan, klaar om als getal te lezen. Elke netwerkkaart, USB-poort en wifi-chip doet dit, miljoenen keren per seconde.',
+    names: ['flipflop', 'bit', 'klok'],
+    deeper: [
+      { level: 1, h: 'Wie bepaalt de tik?', p: 'Hier druk jij op Tik. Bij een echt netwerk spreken zender en ontvanger een snelheid af, of de zender stuurt zijn eigen tik mee over een tweede draad. Dat laatste heet een klokdraad.' },
+      { level: 2, h: 'Andersom kan ook', p: 'Een schuifregister kan ook naast elkaar inlezen en na elkaar uitsturen. Zo maakt de zender van een getal een rijtje bits voor de draad.' },
+      { level: 2, h: 'Waarom alle tikken tegelijk?', p: 'Alle vakjes krijgen dezelfde tik en kijken op hetzelfde moment naar hun buurman. Daardoor schuift alles precies één plek op, en niet in één keer helemaal door.' },
+    ],
+    challenge: 'Stuur je eigen getal van vier bits. Welke bit moet je als eerste sturen, zodat hij bij het vierde lampje eindigt?',
+    coach: 'Speel het eerst na met vier mensen op een rij: bij elke tik geeft iedereen zijn briefje door aan de buurman.',
+    parts: [['bb', 1], ['c74', 2], ['btn', 1], ['led', 4], ['res', 1], ['wire', 1], ['pwr', 1]],
+    checks: [{ same: [['@U1.2', 'a11'], ['@U1.3', 'c4'], ['@U1.5', 'h12'], ['@U1.9', 'c21'], ['@U2.5', 'h22']], diff: [['L+', 'L-']] }],
+    simulate: true,
+  },
+  {
     chapter: AI_CHAPTER_ID, title: 'Het neuron', tech: 'Een meerderheidspoort, het bouwsteentje van AI',
     goal: 'Bouw een neuron dat ja zegt als minstens twee van de drie ingangen aan staan.',
     tryText: 'Zet één schakelaar aan: het lampje blijft uit. Zet er een tweede bij: nu gaat het aan. Probeer alle acht standen. Het neuron telt hoeveel ingangen aan staan en zegt ja vanaf twee.',
@@ -1249,7 +1288,7 @@ const raw: RawLesson[] = [
  * De lessen zijn genummerd in de volgorde waarin ze hier staan. Lessen die later zijn toegevoegd krijgen een eigen
  * nummer, zodat de adressen (#les-N) van bestaande lessen gelijk blijven.
  */
-const NEW_IDS: Record<string, number> = { 'cijfers-op-een-schermpje': 21, 'de-teller': 22, 'de-computer-op-je-scherm': 23, 'de-omkeerder': 24, 'het-rustlampje': 25, 'het-slot-zonder-chip': 26, 'rekenen-tot-255': 27, 'het-lekkende-emmertje': 40, 'het-neuron': 44, 'de-bel-voor-en-achter': 45, 'de-traplamp-zonder-chip': 46, 'de-traplamp-uit-vier-nen-poorten': 47, 'optellen-zonder-chip': 48, 'onthouden-zonder-chip': 49 };
+const NEW_IDS: Record<string, number> = { 'cijfers-op-een-schermpje': 21, 'de-teller': 22, 'de-computer-op-je-scherm': 23, 'de-omkeerder': 24, 'het-rustlampje': 25, 'het-slot-zonder-chip': 26, 'rekenen-tot-255': 27, 'het-lekkende-emmertje': 40, 'het-neuron': 44, 'de-bel-voor-en-achter': 45, 'de-traplamp-zonder-chip': 46, 'de-traplamp-uit-vier-nen-poorten': 47, 'optellen-zonder-chip': 48, 'onthouden-zonder-chip': 49, 'het-berichtje-over-de-draad': 60 };
 let counted = 0;
 const lessons: Lesson[] = raw.map((l) => {
   const u = uitleg[l.title];

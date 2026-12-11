@@ -253,6 +253,19 @@ export const theoryEn: Record<string, TheoryText> = {
       ['You refresh a bucket that is already below half. What happens?', ['It becomes completely empty: a 0', 'It becomes full again: a 1', 'Nothing happens'], 'Below half you read a 0. Refreshing writes back what it reads.'],
     ],
   },
+  'schuifregister': {
+    title: 'The shift register', sub: 'Bits one after another become bits side by side',
+    cards: [
+      ['One after another and side by side', 'Over a network bits arrive one after another, over one wire. Inside the computer they stand side by side, on eight wires. A shift register turns one into the other.'],
+      ['A chain of boxes', 'A shift register is a row of memory boxes. At every tick each box takes over the bit of its neighbour, and the first box reads the wire.'],
+      ['Everywhere', 'USB, wifi, your network cable and the wires to a small screen: all of them send bits one after another, and at the other end sits a shift register.'],
+    ],
+    quiz: [
+      ['You send 1, 1, 0 with three ticks into an empty four-box shift register. What is in the first box then?', ['0', '1', 'Nothing'], 'The first box always has the last bit sent.'],
+      ['How many ticks do you need to bring in an 8-bit number?', ['8', '1', '4'], 'Every tick brings in one bit.'],
+      ['Why do all boxes get the same tick?', ['So everything moves exactly one place', 'To save power', 'It is not needed'], 'They all look at their neighbour at the same moment.'],
+    ],
+  },
   'een-neuron': {
     title: 'A neuron', sub: 'Counting with weights and a threshold',
     cards: [
