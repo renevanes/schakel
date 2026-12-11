@@ -553,6 +553,19 @@ export const theory: TheoryPart[] = [
           { q: 'Waarom bewaart het programma het tussenantwoord op een plek?', opts: ['Er is maar één werkgetal, en dat heeft de teller ook nodig', 'Om stroom te sparen', 'Dat hoeft niet'], a: 0, why: 'Het werkgetal wordt ook gebruikt om de teller af te tellen. Daarom gaat het antwoord even naar plek 13.' },
         ],
       },
+      {
+        slug: 'geheugen-zonder-stroom', title: 'Geheugen zonder stroom', sub: 'Werkgeheugen en EEPROM', icon: 'chip', lesson: 'geheugen-dat-blijft',
+        cards: [
+          { h: 'Vergeten zonder stroom', p: 'Werkgeheugen (RAM) en registers houden elke bit vast met stroom. Haal je de stroom eraf, dan is alles weg.' },
+          { h: 'Lading achter een laagje', p: 'Een EEPROM sluit elke bit op als een beetje lading achter een isolerend laagje. Dat blijft jarenlang zitten, ook zonder stroom. Schrijven duurt wel langer: ongeveer een honderdste seconde per getal.' },
+          { h: 'Allebei nodig', p: 'Een computer rekent in snel werkgeheugen en bewaart in geheugen dat blijft. Je laptop haalt bij het opstarten alles uit de SSD naar het werkgeheugen.' },
+        ],
+        quiz: [
+          { q: 'Je haalt de stroom eraf en zet hem weer aan. Wat staat er nog?', opts: ['Wat in de EEPROM staat', 'Wat in de registers stond', 'Niets'], a: 0, why: 'Alleen geheugen dat blijft onthoudt zonder stroom. Registers beginnen weer bij 0.' },
+          { q: 'Waarom rekent een computer niet gewoon in de EEPROM?', opts: ['Schrijven is te langzaam en slijt de chip', 'Hij kan geen getallen onthouden', 'Hij is te groot'], a: 0, why: 'Een EEPROM schrijft ongeveer een honderdste seconde per getal, en elke plek kan maar zo’n honderdduizend keer beschreven worden.' },
+          { q: 'Welk geheugen in je laptop lijkt het meest op een EEPROM?', opts: ['De SSD', 'Het werkgeheugen', 'De registers in de processor'], a: 0, why: 'Een SSD is flashgeheugen: een snel familielid van de EEPROM.' },
+        ],
+      },
     ],
   },
 ];

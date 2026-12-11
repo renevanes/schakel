@@ -69,7 +69,7 @@ describe('de bestellijst', () => {
   });
   it('filtert op soort, winkel, les, prijs en wat je al hebt', () => {
     const plan = planOrder(nl, everything());
-    expect(filterPlan(nl, plan, { kind: 'blok' }).every((l) => l.id.startsWith('c') || l.id === 'sram')).toBe(true);
+    expect(filterPlan(nl, plan, { kind: 'blok' }).every((l) => l.id.startsWith('c') || l.id === 'sram' || l.id === 'eeprom')).toBe(true);
     expect(filterPlan(nl, plan, { shop: 'TinyTronics' }).every((l) => l.pick.shop === 'TinyTronics')).toBe(true);
     const first = nl.lessons.find((l) => l.parts.length)!;
     expect(filterPlan(nl, plan, { lesson: first.slug }).map((l) => l.id).sort()).toEqual([...new Set(first.parts.map(([id]) => id))].sort());

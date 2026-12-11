@@ -2534,6 +2534,12 @@ export const ui: Record<string, string> = {
   "Je hebt nu elk onderdeel van een pc gezien. Wil je verder bouwen? In het pad Computer bouwen staan nog de extra lessen Eigen chips.": "You have now seen every part of a PC. Want to keep building? The Build a computer path still has the extra lessons Own chips.",
   "Een vol emmertje zakt in {n} tikken onder de helft. Je ververst om de {k} tikken. Blijft de 1 bewaard?": "A full bucket drops below half in {n} ticks. You refresh every {k} ticks. Is the 1 kept?",
   "Je ververst na {k} tikken, voordat hij na {n} tikken onder de helft zakt.": "You refresh after {k} ticks, before it drops below half after {n} ticks.",
+  "geheugen dat blijft (EEPROM)": "memory that lasts (EEPROM)",
+  "werkgeheugen (RAM)": "working memory (RAM)",
+  "Niets meer: het is weg": "Nothing any more: it is gone",
+  "Op plek {p} van het {k} staat {v}. Je haalt de stroom eraf en zet hem weer aan. Wat staat er op plek {p}?": "Place {p} of the {k} holds {v}. You take the power off and switch it on again. What is at place {p}?",
+  "Een EEPROM houdt zijn lading vast, ook zonder stroom.": "An EEPROM holds on to its charge, even without power.",
+  "Werkgeheugen houdt zijn bits alleen vast zolang er stroom is.": "Working memory only holds its bits as long as there is power.",
   "Na {n} tikken lees je al een 0. Verversen na {k} tikken is te laat.": "After {n} ticks you already read a 0. Refreshing after {k} ticks is too late.",
   "Bouw het echt op je prikbord": "Build it for real on your board",
 };

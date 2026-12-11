@@ -136,6 +136,13 @@ const leakGen: Gen = (level, r) => {
   return mc(r, f(t('Een vol emmertje zakt in {n} tikken onder de helft. Je ververst om de {k} tikken. Blijft de 1 bewaard?'), { n: empty, k: every }), kept ? t('Ja') : t('Nee'), [kept ? t('Nee') : t('Ja')],
     kept ? f(t('Je ververst na {k} tikken, voordat hij na {n} tikken onder de helft zakt.'), { k: every, n: empty }) : f(t('Na {n} tikken lees je al een 0. Verversen na {k} tikken is te laat.'), { k: every, n: empty }));
 };
+/** Geheugen zonder stroom: wat staat er nog na stroom eraf, in werkgeheugen of in een EEPROM? */
+const keepGen: Gen = (level, r) => {
+  const value = 1 + Math.floor(r() * 255), place = Math.floor(r() * 16), lasting = r() < 0.5;
+  const kind = lasting ? t('geheugen dat blijft (EEPROM)') : t('werkgeheugen (RAM)'), answer = lasting ? String(value) : t('Niets meer: het is weg');
+  return mc(r, f(t('Op plek {p} van het {k} staat {v}. Je haalt de stroom eraf en zet hem weer aan. Wat staat er op plek {p}?'), { p: place, k: kind, v: value }), answer, [lasting ? t('Niets meer: het is weg') : String(value), String(255 - value === value ? 0 : 255 - value)],
+    lasting ? t('Een EEPROM houdt zijn lading vast, ook zonder stroom.') : t('Werkgeheugen houdt zijn bits alleen vast zolang er stroom is.'));
+};
 const counterAfter: Gen = (level, r) => {
   const start = Math.floor(r() * 16), ticks = 1 + Math.floor(r() * (level * 3)), end = (start + ticks) % 16;
   return mc(r, f(t('Een teller met 4 lampjes staat op {s}. Wat staat er na {n} tikken?'), { s: b2(toBits(start, 4)), n: ticks }), b2(toBits(end, 4)), near(r, end, 15).map((x) => b2(toBits(x, 4))),
@@ -284,6 +291,7 @@ export const GENERATORS: Record<string, Gen[]> = {
   'het-rekenhart-van-de-computer': [addMc, aluMc, flipB],
   'herhalen-en-beslissen': [program, counterAfter],
   'keer-zonder-keer': [addMc, program],
+  'geheugen-zonder-stroom': [keepGen],
 };
 
 export function makeExercise(slug: string, level: number, seed: number): Exercise {

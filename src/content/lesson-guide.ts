@@ -41,6 +41,7 @@ const estimates: Record<string, Estimate> = {
   'rekenen-uit-het-geheugen': [150, 240, 3],
   'springen-bewaren-en-stoppen': [150, 240, 3],
   'jouw-programma': [60, 120, 3],
+  'geheugen-dat-blijft': [45, 90, 3],
 };
 
 export function lessonEstimate(slug: string): Estimate {

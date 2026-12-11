@@ -499,6 +499,19 @@ export const theoryEn: Record<string, TheoryText> = {
       ['Why does the program keep the answer so far at a place?', ['There is only one working number, and the counter needs it too', 'To save power', 'It does not need to'], 'The working number is also used to count the counter down. That is why the answer goes to place 13 for a while.'],
     ],
   },
+  'geheugen-zonder-stroom': {
+    title: 'Memory without power', sub: 'Working memory and EEPROM',
+    cards: [
+      ['Forgetting without power', 'Working memory (RAM) and registers hold every bit with power. Take the power off, and everything is gone.'],
+      ['Charge behind a layer', 'An EEPROM locks every bit in as a bit of charge behind an insulating layer. It stays there for years, even without power. Writing does take longer: about a hundredth of a second per number.'],
+      ['Both are needed', 'A computer calculates in fast working memory and keeps things in memory that lasts. When your laptop starts up, it copies everything from the SSD into working memory.'],
+    ],
+    quiz: [
+      ['You take the power off and switch it on again. What is still there?', ['What is in the EEPROM', 'What was in the registers', 'Nothing'], 'Only memory that lasts remembers without power. Registers start at 0 again.'],
+      ['Why does a computer not just calculate in the EEPROM?', ['Writing is too slow and wears the chip out', 'It cannot remember numbers', 'It is too big'], 'An EEPROM writes about a hundredth of a second per number, and each place can only be written about a hundred thousand times.'],
+      ['Which memory in your laptop is most like an EEPROM?', ['The SSD', 'The working memory', 'The registers in the processor'], 'An SSD is flash memory: a fast relative of the EEPROM.'],
+    ],
+  },
   'een-opdracht-onthouden': {
     title: 'Remembering an instruction', sub: 'Four buttons, two bits',
     cards: [

@@ -153,6 +153,10 @@ export const niveausNl: LevelTexts = {
     bouwer: { learn: 'Met een klok loopt je computer vanzelf. Met een lus maak je keer uit plus en een teller.', snap: 'Een NE555 geeft de tikken, het draadje Vanzelf kiest tussen tikker en knop. Het programma telt zeven keer 6 op, bewaart het tussenantwoord op plek 13 en telt een teller op plek 12 af tot Spring als over niet meer springt.' },
     maker: { learn: 'Een astabiele 555 als systeemklok en een vermenigvuldiging in software met een lus.', snap: 'Het programma gebruikt geheugenvariabelen voor product en lusteller, omdat er maar één register is. De lus draait n + 1 keer omdat JC na SUB springt zolang er geen borrow is (teller ≥ 1 vóór de aftrekking). Ongeveer 14 klokken per iteratie: CPI 2, zeven instructies.' },
   },
+  'geheugen-dat-blijft': {
+    bouwer: { learn: 'Werkgeheugen vergeet alles zonder stroom, een EEPROM niet. Je zet je programma erin en het blijft staan.', snap: 'De AT28C256 past twee rijen lager in de voetafdruk van de oude chip. Hij schrijft alleen als pootje 22 hoog is: de 74HC14 draait het schrijfdraadje om voor pootje 22 en weer terug voor pootje 27. Zonder stroom vergeten de registers alles, het geheugen niet.' },
+    maker: { learn: 'Een parallelle EEPROM (AT28C256) als programmageheugen in de JEDEC-voetafdruk van de SRAM.', snap: 'Byte-write via /WE met /OE hoog (anders write inhibit). /OE = NOT /WE via één inverter, /WE vertraagd via een tweede, zodat /OE stijgt vóór /WE daalt. Write cycle tWC max 10 ms; tijdens het schrijven geeft lezen bit 7 omgekeerd (data polling). Bij een klok van rond 1 Hz is dat ruim op tijd klaar.' },
+  },
 
 
 
