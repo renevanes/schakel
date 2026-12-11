@@ -12,7 +12,7 @@ import { earn } from './rewards';
 import { lessonTop, phaseBar, type PhaseGroup } from './lesson-kind';
 import { pace, setPace } from './lesson-theory';
 import { readAloud } from './visuals';
-import { $, C, levelFor, save, store, view } from './shared';
+import { $, C, levelFor, linkTerms, save, store, view } from './shared';
 import { easierButton, levelPill, levelSwitch, type Level } from './levels';
 import { levelClick } from './level-switch';
 import { buddyUrl } from './buddy';
@@ -284,7 +284,8 @@ export function renderKijkLesson(set: KijkSet, slug: string): void {
   const show = (to: number) => {
     at = Math.max(0, Math.min(screens.length - 1, to));
     const s = screens[at];
-    card.innerHTML = body(s);
+    /* Elk vakwoord en elke afkorting wordt aantikbaar, met de uitleg uit de begrippenlijst. */
+    card.innerHTML = linkTerms(body(s));
     $('#phase-slot').innerHTML = at === 0 ? '' : phaseBar(groups, at - 1, t('In deze les'));
     if (s.kind === 'probeer') set.widgets[L.widget.w].mount(card.querySelector<HTMLElement>('[data-widget]')!, () => { goalDone = true; document.getElementById('goal')?.classList.add('ok'); });
     const back = at > 0 ? '<button class="btn" type="button" data-go="-1">' + t('Terug') + '</button>' : '';

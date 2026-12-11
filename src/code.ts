@@ -24,7 +24,7 @@ import { earn } from './rewards';
 import { lessonTop, phaseBar, type PhaseGroup } from './lesson-kind';
 import { pace, setPace } from './lesson-theory';
 import { readAloud } from './visuals';
-import { $, levelFor, save, store, view } from './shared';
+import { $, levelFor, linkTerms, save, store, view } from './shared';
 import './code.css';
 
 const w = (x: [string, string]): string => x[lang === 'en' ? 1 : 0];
@@ -380,8 +380,8 @@ export function renderCodeLesson(slug: string): void {
   let level: Level = levelFor(L.slug);
   const lvOf = () => level === 'ontdekker' ? null : L.levels[level];
   let lv = lvOf();
-  const doelLearn = () => lv ? '<p class="learn-line"><b>' + t('Dit leer je: ') + '</b>' + w(lv.learn) + '</p>' : '';
-  const uitlegLearn = () => lv ? '' : '<p><b>' + t('Dit leer je: ') + '</b>' + w(L.learn) + '</p>';
+  const doelLearn = () => lv ? linkTerms('<p class="learn-line"><b>' + t('Dit leer je: ') + '</b>' + w(lv.learn) + '</p>') : '';
+  const uitlegLearn = () => lv ? '' : linkTerms('<p><b>' + t('Dit leer je: ') + '</b>' + w(L.learn) + '</p>');
   const program = saved(L.slug); store.code![L.slug] = program;
   const done = ticked.get(L.slug) ?? new Set<number>(); ticked.set(L.slug, done);
   const names: Record<CodePhase, string> = { doel: t('Lesdoel'), uitleg: t('Uitleg en opdracht'), probeer: t('Programmeren'), test: t('Nakijken'), extra: t('Verder') };
@@ -402,7 +402,7 @@ export function renderCodeLesson(slug: string): void {
       '<h1>' + w(L.title) + '</h1><p class="lead">' + w(L.goal) + '</p><div data-lv-doel>' + doelLearn() + '</div>' +
       '<div class="code-hero">' + (L.world ? arenaSvg(L.world) : isEsp32(L.kit) ? esp32Svg() : isPico(L.kit) ? picoSvg() : boardSvg()) + '</div>' +
       (L.world ? '<p class="note">' + w(ROBOT_NOTE) + '</p>' : L.kit ? '<p class="note">' + w(isEsp32(L.kit) ? ESP32_NOTE : isPico(L.kit) ? PICO_NOTE : SENSOR_NOTE) + '</p>' : '') + '<div class="pace-slot">' + paceCard() + '</div></div>' +
-    '<div class="stack code-phase" data-phase="uitleg" hidden><h2>' + t('Wat je maakt') + '</h2><p>' + w(L.what) + '</p><div data-lv-uitleg>' + uitlegLearn() + '</div>' +
+    '<div class="stack code-phase" data-phase="uitleg" hidden><h2>' + t('Wat je maakt') + '</h2>' + linkTerms('<p>' + w(L.what) + '</p>') + '<div data-lv-uitleg>' + uitlegLearn() + '</div>' +
       previewArt(L) + '<div class="card stack"><h2>' + icon('wrench') + t('De opdracht') + '</h2>' + stepList(false, true) + '</div></div>' +
     '<div class="stack code-phase" data-phase="probeer" hidden>' +
       '<details class="card fold opdracht" open><summary>' + t('Opdracht') + ' <span class="step-count"></span></summary>' + stepList(true, false) + '</details><div id="bench"></div></div>' +
@@ -432,7 +432,7 @@ export function renderCodeLesson(slug: string): void {
     if (ph > 0 && !store.started?.[L.slug]) { (store.started ??= {})[L.slug] = Date.now(); save(); }
     view.querySelectorAll<HTMLElement>('.code-phase').forEach((x) => { x.hidden = x.dataset.phase !== k; });
     if (k === 'test') check();
-    if (k === 'extra') more.innerHTML = verderHtml(L, lv, solved, level);
+    if (k === 'extra') more.innerHTML = linkTerms(verderHtml(L, lv, solved, level));
     if (k !== 'probeer') bench.stop();
     $('#phase-slot').innerHTML = phaseBar(groups, ph - 1, t('In deze les'));
     const back = ph > 0 ? '<button class="btn" type="button" data-go="-1">' + t('Terug') + '</button>' : '';
@@ -454,7 +454,7 @@ export function renderCodeLesson(slug: string): void {
       level = to; lv = lvOf();
       $('[data-lv-doel]').innerHTML = doelLearn(); $('[data-lv-uitleg]').innerHTML = uitlegLearn();
       const pill = view.querySelector('.code-phase .level-pill'); if (pill) pill.outerHTML = levelPill(level);
-      if (CODE_PHASES[ph] === 'extra') more.innerHTML = verderHtml(L, lv, solved, level);
+      if (CODE_PHASES[ph] === 'extra') more.innerHTML = linkTerms(verderHtml(L, lv, solved, level));
     })) return;
     if (b.dataset.strip !== undefined) { show(+b.dataset.strip); window.scrollTo(0, 0); }
     else if (b.dataset.go !== undefined) {

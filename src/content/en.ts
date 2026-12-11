@@ -15,6 +15,10 @@ import { nl } from './nl';
 import type { Content, Intro } from './types';
 import { checkedSince } from './catalogus';
 import { chipGlossary } from './chips';
+import { vaktermGlossary } from './vaktermen';
+import { vaktermenEn } from './en-vaktermen';
+
+const enVaktermen = vaktermGlossary(vaktermenEn);
 
 export type Triple = [text: string, why: string, without: string];
 export type Pair = [q: string, fix: string];
@@ -170,6 +174,8 @@ export const en: Content = {
   glossary: Object.fromEntries(Object.entries(nl.glossary).map(([id]) => {
     const chip = chipGlossary('en')[id];
     if (chip) return [id, chip];
+    const vak = enVaktermen[id];
+    if (vak) return [id, vak];
     const [t, kid, inline, s, x] = need(glossary[id], 'begrip ' + id);
     return [id, { t, s, x, ...(kid ? { kid } : {}), ...(inline ? { inline } : {}) }];
   })),
