@@ -16,7 +16,7 @@ const graphite = (x1: number, x2: number, y: number, h: number): string => '<rec
 const paper = (x: number, y: number, w: number, h: number): string => '<rect x="' + x + '" y="' + y + '" width="' + w + '" height="' + h + '" rx="3" class="paper"/>';
 
 /** Twee schakelaars in een kring, achter elkaar (EN) of naast elkaar (OF), in één stand. */
-function twoSwitches(parallel: boolean, a: boolean, b: boolean): string {
+export function twoSwitches(parallel: boolean, a: boolean, b: boolean): string {
   const on = parallel ? a || b : a && b;
   const path = parallel ? 'M30 60V28H210V92H30Z M60 28V62H180V28' : LOOP;
   return wire(path) + (on ? flow(parallel ? (a ? LOOP : 'M30 60V28H60V62H180V28H210V92H30Z') : LOOP) : '') + battery(30, 60) + lamp(210, 60, on) +
@@ -522,7 +522,56 @@ const MAKE: Record<string, string[]> = {
 };
 
 /** De tekening bij uitlegkaart n van een kijkles, met onderschrift. Leeg als er geen is. */
-const CARDS: Record<string, Art[]> = { ...DIEP, ...NET, ...AI, ...PC };
+/* ---------- Rekenen met lampjes ---------- */
+const R_COL: Record<string, string> = { a: '#e23b3b', b: '#2f7fd8', s: '#f5c400', c: '#2fa65a' };
+/** Een rij lampjes in een som: x is het midden van het rechter lampje, de rest staat links ervan. */
+function bitRow(xr: number, y: number, bits: number[], c: keyof typeof R_COL, label = '', values = false): string {
+  const n = bits.length;
+  return bits.map((b, i) => { const x = xr - (n - 1 - i) * 30; return '<circle cx="' + x + '" cy="' + y + '" r="9" class="rk-l" style="fill:' + (b ? R_COL[c] : 'var(--surface)') + ';stroke:' + R_COL[c] + '"/>' + (values ? tx(x, y - 15, String(2 ** (n - 1 - i)), 'mid tiny') : ''); }).join('') +
+    (label ? tx(xr - n * 30 - 4, y + 5, label, 'small') : '');
+}
+const bar = (x1: number, x2: number, y: number): string => wire('M' + x1 + ' ' + y + 'H' + x2);
+const gateBox = (x: number, y: number, name: string): string => '<rect x="' + x + '" y="' + y + '" width="64" height="30" rx="6" class="part"/>' + tx(x + 32, y + 20, name, 'mid small');
+const REKEN: Record<string, Art[]> = {
+  'reken-schakelaar-en-lampje': [
+    [['De stroom gaat van plus, door het lampje, terug naar min.', 'The current goes from plus, through the light, back to minus.'], wire(LOOP) + flow(LOOP) + battery(30, 60) + lamp(210, 60, true)],
+    [['Schakelaar open: lampje uit, 0. Schakelaar dicht: lampje aan, 1.', 'Switch open: light off, 0. Switch closed: light on, 1.'],
+      turns([false, true].map((on) => wire('M30 60V28H105M135 28H210V92H30Z') + (on ? flow(LOOP) : '') + battery(30, 60) + lamp(210, 60, on) + toggle(105, 28, on ? 'dicht' : 'open') + tx(120, 112, on ? '1' : '0', 'mid big')))],
+    [['Na elkaar moeten ze allebei dicht (EN). Naast elkaar is één genoeg (OF).', 'One after the other both must be closed (AND). Side by side one is enough (OR).'],
+      turns([twoSwitches(false, true, true) + tx(120, 112, L('na elkaar: EN', 'one after the other: AND'), 'mid small'), twoSwitches(true, true, false) + tx(120, 112, L('naast elkaar: OF', 'side by side: OR'), 'mid small')])],
+  ],
+  'reken-lampjes-zijn-getallen': [
+    [['Eén lampje kan alleen 0 of 1 zeggen.', 'One light can only say 0 or 1.'], turns([0, 1].map((b) => bitRow(120, 60, [b], 's') + tx(120, 100, String(b), 'mid big')))],
+    [['Van rechts naar links: 1, 2, 4, 8. Steeds dubbel zoveel.', 'From right to left: 1, 2, 4, 8. Always twice as much.'], bitRow(180, 66, [1, 1, 1, 1], 's', '', true) + tx(120, 104, '8  4  2  1', 'mid small')],
+    [['4 en 1 branden: 4 + 1 = 5.', '4 and 1 are lit: 4 + 1 = 5.'], bitRow(165, 60, [0, 1, 0, 1], 's', '', true) + tx(120, 100, '4 + 1 = 5', 'mid')],
+  ],
+  'reken-optellen': [
+    [['Per kolom: 0 + 1 = 1.', 'Per column: 0 + 1 = 1.'], bitRow(150, 30, [0], 'a', '') + bitRow(150, 60, [1], 'b', '+') + bar(120, 170, 78) + bitRow(150, 96, [1], 's', '=')],
+    [['1 + 1 past niet: dit lampje uit, 1 naar de buurman.', '1 + 1 does not fit: this light off, 1 to the neighbour.'],
+      bitRow(150, 14, [1, 0], 'c') + bitRow(150, 40, [0, 1], 'a') + bitRow(150, 64, [0, 1], 'b', '+') + bar(100, 170, 80) + bitRow(150, 98, [1, 0], 's', '=') + '<path d="M150 22Q136 4 122 14" class="w fine"/>' + tx(200, 102, '= 2', 'small')],
+    [['ANDERS (XOR) geeft het cijfer, EN (AND) wat je doorgeeft.', 'XOR gives the digit, AND what you carry.'],
+      tx(18, 42, 'A', 'small') + tx(18, 88, 'B', 'small') + wire('M30 38H60V30H90M60 38V80H90M30 84H50V44H90M50 84V94H90') + gateBox(90, 18, 'XOR') + gateBox(90, 72, 'AND') +
+      wire('M154 33H180M154 87H180') + lamp(194, 33, true, 9) + lamp(194, 87, false, 9) + tx(212, 37, L('cijfer', 'digit'), 'tiny') + tx(212, 91, L('door', 'carry'), 'tiny')],
+  ],
+  'reken-aftrekken': [
+    [['Per kolom: 1 − 1 = 0 en 1 − 0 = 1.', 'Per column: 1 − 1 = 0 and 1 − 0 = 1.'], bitRow(150, 30, [1, 1], 'a') + bitRow(150, 60, [1, 0], 'b', '−') + bar(100, 170, 78) + bitRow(150, 96, [0, 1], 's', '=')],
+    [['0 − 1: leen 1 van de buurman, die hier 2 waard is.', '0 − 1: borrow 1 from the neighbour, worth 2 here.'],
+      bitRow(150, 14, [1, 0], 'c') + bitRow(150, 40, [1, 0], 'a') + bitRow(150, 64, [0, 1], 'b', '−') + bar(100, 170, 80) + bitRow(150, 98, [0, 1], 's', '=') + '<path d="M120 22Q136 4 150 14" class="w fine"/>' + tx(200, 102, '2 − 1', 'small')],
+    [['De chip draait B om en telt er 1 bij.', 'The chip flips B and adds 1.'], turns([bitRow(170, 50, [0, 1, 0, 1], 'b', 'B') + tx(120, 96, 'B = 5', 'mid small'), bitRow(170, 50, [1, 0, 1, 0], 'b', L('om', 'flip')) + tx(120, 96, L('omgedraaid, + 1', 'flipped, + 1'), 'mid small')])],
+  ],
+  'reken-keer': [
+    [['3 × 5 = 5 + 5 + 5 = 15.', '3 × 5 = 5 + 5 + 5 = 15.'], bitRow(170, 16, [0, 1, 0, 1], 'b') + bitRow(170, 40, [0, 1, 0, 1], 'b', '+') + bitRow(170, 64, [0, 1, 0, 1], 'b', '+') + bar(70, 190, 80) + bitRow(170, 98, [1, 1, 1, 1], 's', '=') + tx(210, 102, '15', 'small')],
+    [['De teller telt af: 3, 2, 1, 0. Dan stopt de machine.', 'The counter counts down: 3, 2, 1, 0. Then the machine stops.'], turns([3, 2, 1, 0].map((n) => bitRow(150, 50, [n >> 1 & 1, n & 1], 'c', L('teller', 'counter')) + tx(120, 100, String(n), 'mid big')), 4)],
+    [['Schuif één plek naar links: 5 wordt 10.', 'Shift one place to the left: 5 becomes 10.'], turns([bitRow(170, 54, [0, 1, 0, 1], 's') + tx(120, 100, '5', 'mid big'), bitRow(170, 54, [1, 0, 1, 0], 's') + tx(120, 100, '10', 'mid big')])],
+  ],
+  'reken-delen': [
+    [['13, 9, 5, 1: drie keer paste 4 erin.', '13, 9, 5, 1: 4 fitted three times.'], turns([13, 9, 5, 1].map((n) => bitRow(170, 50, [n >> 3 & 1, n >> 2 & 1, n >> 1 & 1, n & 1], 's') + tx(120, 100, String(n), 'mid big')), 4)],
+    [['De teller staat op 3, er blijft 1 over: 3 rest 1.', 'The counter is at 3, 1 is left: 3 remainder 1.'], bitRow(170, 36, [0, 0, 1, 1], 'c', L('teller', 'counter')) + bitRow(170, 76, [0, 0, 0, 1], 's', L('rest', 'rest')) + tx(120, 112, '13 ÷ 4 = 3 r 1', 'mid small')],
+    [['Schuif naar rechts: 7 wordt 3, het lampje van 1 valt eraf.', 'Shift right: 7 becomes 3, the light for 1 falls off.'], turns([bitRow(170, 54, [0, 1, 1, 1], 's') + tx(120, 100, '7', 'mid big'), bitRow(170, 54, [0, 0, 1, 1], 's') + bitRow(210, 54, [1], 'c') + tx(120, 100, '3  r 1', 'mid big')])],
+  ],
+};
+
+const CARDS: Record<string, Art[]> = { ...DIEP, ...NET, ...AI, ...PC, ...REKEN };
 export function lessonArt(slug: string, n: number): string {
   const a = CARDS[slug]?.[n];
   return a ? artFigure(lang === 'en' ? a[0][1] : a[0][0], a[1]) : '';

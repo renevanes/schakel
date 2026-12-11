@@ -874,11 +874,11 @@ label.check input { width: 22px; height: 22px; accent-color: var(--ok); flex: no
 }
 
 /* ---------- Paden: elk pad een eigen kleur, een ring voor de voortgang en een status per les ---------- */
-:root { --pad-computer: var(--brand); --pad-programmeren: #7a3fb8; --pad-robots: #c4501b; --pad-sensoren: #2f8a3c; --pad-pico: #b8285c; --pad-ai: #0f7c86; --pad-samenstellen: #6b4fa0; --pad-netwerk: #1d6fb8; --pad-esp32: #8a6100; }
-@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --pad-programmeren: #c39bf0; --pad-robots: #ff9a6b; --pad-sensoren: #7fd88c; --pad-pico: #ff8fb5; --pad-ai: #6fd3dc; --pad-samenstellen: #b9a2e6; --pad-netwerk: #7fb8ef; --pad-esp32: #f0c35a; } }
-:root[data-theme="dark"] { --pad-programmeren: #c39bf0; --pad-robots: #ff9a6b; --pad-sensoren: #7fd88c; --pad-pico: #ff8fb5; --pad-ai: #6fd3dc; --pad-samenstellen: #b9a2e6; --pad-netwerk: #7fb8ef; --pad-esp32: #f0c35a; }
+:root { --pad-computer: var(--brand); --pad-programmeren: #7a3fb8; --pad-robots: #c4501b; --pad-sensoren: #2f8a3c; --pad-pico: #b8285c; --pad-ai: #0f7c86; --pad-samenstellen: #6b4fa0; --pad-netwerk: #1d6fb8; --pad-esp32: #8a6100; --pad-rekenen: #5e7d12; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --pad-programmeren: #c39bf0; --pad-robots: #ff9a6b; --pad-sensoren: #7fd88c; --pad-pico: #ff8fb5; --pad-ai: #6fd3dc; --pad-samenstellen: #b9a2e6; --pad-netwerk: #7fb8ef; --pad-esp32: #f0c35a; --pad-rekenen: #b5d66a; } }
+:root[data-theme="dark"] { --pad-programmeren: #c39bf0; --pad-robots: #ff9a6b; --pad-sensoren: #7fd88c; --pad-pico: #ff8fb5; --pad-ai: #6fd3dc; --pad-samenstellen: #b9a2e6; --pad-netwerk: #7fb8ef; --pad-esp32: #f0c35a; --pad-rekenen: #b5d66a; }
 .pad-computer { --pad: var(--pad-computer); } .pad-programmeren { --pad: var(--pad-programmeren); }
-.pad-robots { --pad: var(--pad-robots); } .pad-sensoren { --pad: var(--pad-sensoren); } .pad-pico { --pad: var(--pad-pico); } .pad-ai { --pad: var(--pad-ai); } .pad-samenstellen { --pad: var(--pad-samenstellen); } .pad-netwerk { --pad: var(--pad-netwerk); } .pad-esp32 { --pad: var(--pad-esp32); }
+.pad-robots { --pad: var(--pad-robots); } .pad-sensoren { --pad: var(--pad-sensoren); } .pad-pico { --pad: var(--pad-pico); } .pad-ai { --pad: var(--pad-ai); } .pad-samenstellen { --pad: var(--pad-samenstellen); } .pad-netwerk { --pad: var(--pad-netwerk); } .pad-esp32 { --pad: var(--pad-esp32); } .pad-rekenen { --pad: var(--pad-rekenen); }
 .kicker { margin: 0; font: 700 13px var(--body); letter-spacing: .06em; text-transform: uppercase; color: var(--pad, var(--brand)); }
 .ring { width: 56px; height: 56px; flex: none; }
 .ring circle { fill: none; stroke-width: 6; }
@@ -908,7 +908,7 @@ label.check input { width: 22px; height: 22px; accent-color: var(--ok); flex: no
 .path .st { display: flex; }
 @media (prefers-reduced-motion: reduce) { .ring .ring-fg { transition: none; } }
 
-/* ---------- Niveaus per leeftijd ---------- */
+/* ---------- Hoe klinkt de uitleg (niveaus) ---------- */
 .level-row { display: flex; gap: 10px; align-items: center; background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 10px 14px; text-decoration: none; color: inherit; min-height: 48px; }
 .level-row > span:first-of-type { flex: 1; }
 .level-row svg { width: 22px; height: 22px; color: var(--brand); }
@@ -918,12 +918,30 @@ label.check input { width: 22px; height: 22px; accent-color: var(--ok); flex: no
 .level-card svg { width: 28px; height: 28px; flex: none; color: var(--brand); }
 .level-card b { display: block; font: 700 19px var(--display); }
 .level-card small { display: block; color: var(--muted); font-size: 14px; }
-.level-card .age { color: var(--ink); font-weight: 700; }
 .level-card[aria-checked="true"] { border-color: var(--brand); background: var(--hl-soft); }
 .level-sample { margin: 0; padding: 10px 14px; border-left: 4px solid var(--brand); background: var(--bg); border-radius: 8px; }
 .tech-name { margin: -6px 0 0; font: 700 15px var(--mono); color: var(--muted); }
 .learn-line { margin: 0; padding: 10px 14px; background: var(--hl-soft); border-radius: 12px; }
 .level-pill { text-decoration: none; color: inherit; }
+/* Het knopje Uitleg bovenaan elke les, met een menu van drie standen */
+.level-switch { position: relative; flex: none; margin-left: auto; }
+.lestop .level-switch + .speak { margin-left: 0; }
+.level-btn { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; padding: 0 12px; border-radius: 99px; border: 1px solid var(--line); background: var(--surface); color: var(--ink); font: 700 14px var(--body); cursor: pointer; }
+.level-btn .aa { font: 700 17px/1 var(--display); color: var(--brand); }
+.level-btn[aria-expanded="true"] { border-color: var(--brand); background: var(--hl-soft); }
+.level-menu { position: absolute; right: 0; top: calc(100% + 6px); z-index: 20; width: min(320px, calc(100vw - 24px)); display: grid; gap: 6px; padding: 10px; background: var(--surface); border: 1px solid var(--line); border-radius: 14px; box-shadow: 0 8px 24px rgb(0 0 0 / .18); }
+.level-menu[hidden] { display: none; }
+.level-menu-head { margin: 0 4px 2px; font-weight: 700; }
+.level-menu .note { margin: 2px 4px 0; font-size: 13px; }
+.level-menu button { display: flex; gap: 10px; align-items: flex-start; text-align: start; font: inherit; color: var(--ink); background: var(--bg); border: 2px solid var(--line); border-radius: 12px; padding: 8px 10px; cursor: pointer; min-height: 48px; }
+.level-menu button .ic { width: 22px; height: 22px; flex: none; color: var(--brand); margin: 2px 0 0; }
+.level-menu button b { display: block; }
+.level-menu button small { display: block; color: var(--muted); font-size: 13px; }
+.level-menu button[aria-checked="true"] { border-color: var(--brand); background: var(--hl-soft); }
+@media (max-width: 600px) { .level-menu { position: fixed; left: 12px; right: 12px; top: 58px; width: auto; max-height: calc(100vh - 80px); overflow: auto; } }
+@media (max-width: 420px) { .level-btn span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); } .level-btn { width: 44px; padding: 0; justify-content: center; } }
+.easier-row { margin: 4px 0 0; }
+.easier .ic { width: 18px; height: 18px; vertical-align: -4px; margin-right: 4px; }
 
 /* Wat je voor een programmeerpad koopt */
 .path-parts li { display: flex; gap: 12px; justify-content: space-between; align-items: flex-start; padding: 8px 0; border-bottom: 1px solid var(--line); }

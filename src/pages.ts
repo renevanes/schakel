@@ -64,7 +64,7 @@ export function renderHome(): void {
         '<li><span class="how2-n">' + (i + 1) + '</span>' + btnIcon(ic) + '<b>' + h + '</b><span>' + p + '</span></li>').join('') + '</ol></section>' +
     monthCard() +
     '<section class="grid2">' +
-      '<div class="card stack"><h2>' + btnIcon('user') + t('Voor ouders en leraren') + '</h2><ul class="plain ticks"><li>' + t('Elke les in gewone woorden, met het vakwoord erbij. Kies het niveau dat past: 8 tot 11, 12 tot 15 of volwassen.') + '</li><li>' + t('Je kind kan als gast beginnen. Voortgang blijft op dit toestel.') + '</li><li>' + t('Met een groep volg je samen de voortgang, zonder accounts.') + '</li><li>' + t('Per kerndoel digitale geletterdheid zie je welk pad erbij past.') + '</li></ul>' +
+      '<div class="card stack"><h2>' + btnIcon('user') + t('Voor ouders en leraren') + '</h2><ul class="plain ticks"><li>' + t('Elke les in gewone woorden, met het vakwoord erbij. In elke les kies je zelf hoe de uitleg klinkt, en je wisselt zo vaak als je wilt.') + '</li><li>' + t('Je kind kan als gast beginnen. Voortgang blijft op dit toestel.') + '</li><li>' + t('Met een groep volg je samen de voortgang, zonder accounts.') + '</li><li>' + t('Per kerndoel digitale geletterdheid zie je welk pad erbij past.') + '</li></ul>' +
         '<div class="row"><a class="btn" href="#groep">' + btnIcon('user') + t('Start een groep') + '</a><a class="btn" href="#lesdoelen">' + btnIcon('check') + t('Lesdoelen') + '</a><a class="btn" href="#over">' + btnIcon('info') + t('Over Schakel') + '</a></div></div>' +
       '<div class="card stack"><h2>' + btnIcon('cart') + t('Wat heb je nodig?') + '</h2><p>' + t('Niets om te beginnen: alles kun je eerst op je scherm proberen. Wil je echt bouwen, dan zie je bij Bestellen per les wat je nodig hebt en wat het kost.') + '</p><p class="note">' + t('Gebruik alleen batterijen of een USB-voeding van 5 volt. Nooit het stopcontact. Ben je jonger dan 12? Bouw dan samen met een volwassene.') + '</p>' +
         '<div class="row"><a class="btn" href="#bestellen">' + btnIcon('cart') + t('Bekijk de spullen') + '</a></div></div></section>';
@@ -99,7 +99,7 @@ export function pathCard(p: PathDef): string {
   const pr = pathProgress(C, store, p), started = pr.done + pr.started > 0;
   return '<li><a href="#pad-' + p.key + '" class="path-card pad-' + p.key + '"><span class="path-card-art">' + pathArt(p.key) + (p.key === 'computer' ? '<span class="pill tip">' + t('Begin hier') + '</span>' : '') + '</span>' +
     '<span class="path-card-body"><b>' + p.title + '</b><small>' + p.sub + '</small>' +
-    '<span class="path-card-meta">' + (started ? ring(pr.share, progressLine(pr), p.key) + '<span>' + progressLine(pr) + '</span>' : '<span>' + pr.total + t(' lessen') + ' · ' + (p.code ? t('met blokken en Python') : p.key === 'ai' || p.key === 'samenstellen' || p.key === 'netwerk' ? t('met proefjes op het scherm') : t('met prikbord en lampjes')) + '</span>') + '</span></span>' +
+    '<span class="path-card-meta">' + (started ? ring(pr.share, progressLine(pr), p.key) + '<span>' + progressLine(pr) + '</span>' : '<span>' + pr.total + t(' lessen') + ' · ' + (p.code ? t('met blokken en Python') : p.key === 'ai' || p.key === 'samenstellen' || p.key === 'netwerk' || p.key === 'rekenen' ? t('met proefjes op het scherm') : t('met prikbord en lampjes')) + '</span>') + '</span></span>' +
     '<span class="path-card-go" aria-hidden="true">' + btnIcon('next') + '</span></a></li>';
 }
 
@@ -123,7 +123,7 @@ export function renderLearn(): void {
   const now = currentPath(C, store), np = pathProgress(C, store, now), next = np.next ?? { href: '#les-' + nextLesson().id, title: nextLesson().title };
   view.innerHTML =
     '<section class="stack"><h1>' + t('Lessen') + '</h1><p class="lead">' + t('Kies een pad. Elk pad is een rij lessen die op elkaar voortbouwen. Bij elke les zie je hoe ver je bent: bezig, klaar of echt gebouwd.') + '</p></section>' +
-    '<a class="level-row" href="#niveau">' + btnIcon(LEVELS.find((x) => x.key === levelOf(store.level))!.icon) + '<span>' + t('Jouw niveau: ') + '<b>' + levelName(levelOf(store.level)) + '</b> · ' + LEVELS.find((x) => x.key === levelOf(store.level))!.age + '</span><span class="level-change">' + t('Wijzig') + '</span></a>' +
+    '<a class="level-row" href="#niveau">' + btnIcon(LEVELS.find((x) => x.key === levelOf(store.level))!.icon) + '<span>' + t('Uitleg: ') + '<b>' + levelName(levelOf(store.level)) + '</b> · ' + t('wissel in elke les') + '</span><span class="level-change">' + t('Wijzig') + '</span></a>' +
     '<section class="card stack path-now pad-' + now.key + '"><p class="kicker">' + t('Je pad nu') + '</p><div class="path-head">' + ring(np.share, progressLine(np), now.key) + '<span><b>' + now.title + '</b><small>' + progressLine(np) + '</small></span></div>' +
     '<div class="row"><a class="btn primary" href="' + next.href + '">' + btnIcon('play') + (np.done || np.started ? t('Ga verder: ') : t('Begin: ')) + next.title + '</a><a class="btn" href="#pad-' + now.key + '">' + btnIcon('list') + t('Alle lessen van dit pad') + '</a></div></section>' +
     '<section class="stack"><h2>' + t('Alle paden') + '</h2><ul class="path-cards">' + PATHS.map((p) => pathCard(p)).join('') + '</ul></section>' +
@@ -305,6 +305,7 @@ export function renderPath(key: string, selected?: number): void {
     '<section class="path-toc" id="hoofdstukken">' + toc() + '<div id="chapter-panel" class="stack">' + panel(tabs.find((x) => x.id === open)!) + '</div></section>' +
     (fresh ? '' : programmeCard(p)) +
     (p.key === 'computer' ? '<p class="note"><a href="#stad">' + t('Jouw voortgang als stad: bekijk Schakelstad') + '</a></p>' : '') +
+    (p.key === 'rekenen' ? '<section class="card stack"><h2>' + t('Rekenspeelplaats') + '</h2><p>' + t('Zet twee getallen met lampjes en kies plus, min, keer of delen. Je ziet meteen het antwoord en hoe het tot stand komt.') + '</p><div class="row"><a class="btn" href="#reken-speelplaats">' + btnIcon('play') + t('Open de rekenspeelplaats') + '</a></div></section>' : '') +
     (p.key === 'robots' ? '<section class="card stack"><h2>' + t('Robotlab') + '</h2><p>' + t('Programmeer de robotauto zonder opdracht, in een speelveld naar keuze. Bewaar het en deel het met een link.') + '</p><div class="row"><a class="btn" href="#robotlab">' + btnIcon('pencil') + t('Open het robotlab') + '</a></div></section>' :
       p.code && p.key !== 'pico' && p.key !== 'esp32' ? '<section class="card stack"><h2>' + t('Programmeerlab') + '</h2><p>' + t('Maak je eigen programma, zonder opdracht. Bewaar het en deel het met een link.') + '</p><div class="row"><a class="btn" href="#code">' + btnIcon('pencil') + t('Open het programmeerlab') + '</a></div></section>' : '');
   if (p.parts) {
@@ -356,11 +357,12 @@ function programmeCard(p: PathDef): string {
 }
 
 /* ================= Niveau ================= */
-/** Kies je niveau per leeftijd. Je ziet meteen hoe dezelfde les dan klinkt. */
+/** Kies hoe de uitleg klinkt in alle lessen. Je ziet meteen hoe dezelfde les dan klinkt. In een les wissel je met het knopje Uitleg. */
 export function renderLevel(): void {
   const now = levelOf(store.level), sample = C.lessons.find((l) => l.slug === 'je-eerste-lampje')!;
-  view.innerHTML = '<a class="back" href="#leren">' + t('← Lessen') + '</a><section class="stack"><h1>' + t('Jouw niveau') + '</h1><p class="lead">' + t('Kies hoe Schakel tegen je praat. De lessen, het bouwen en het nakijken blijven hetzelfde; de uitleg past zich aan. Je kunt altijd wisselen.') + '</p>' +
-    '<div class="levels" role="radiogroup" aria-label="' + t('Jouw niveau') + '">' + LEVELS.map((l) => '<button type="button" role="radio" class="level-card" data-level="' + l.key + '" aria-checked="' + (l.key === now) + '">' + btnIcon(l.icon) + '<span><b>' + l.name + '</b><small class="age">' + l.age + '</small><small>' + l.sub + '</small></span></button>').join('') + '</div></section>' +
+  view.innerHTML = '<a class="back" href="#leren">' + t('← Lessen') + '</a><section class="stack"><h1>' + t('Hoe klinkt de uitleg?') + '</h1><p class="lead">' + t('Kies hoe Schakel tegen je praat. De lessen, het bouwen en het nakijken blijven hetzelfde; alleen de uitleg verandert. Er is geen goed of fout: kies wat prettig leest.') + '</p>' +
+    '<p>' + t('In elke les wissel je bovenaan met het knopje Uitleg, zo vaak als je wilt. Is iets lastig? Tik op Zeg het makkelijker. Wat je hier kiest geldt voor alle lessen.') + '</p>' +
+    '<div class="levels" role="radiogroup" aria-label="' + t('Hoe klinkt de uitleg?') + '">' + LEVELS.map((l) => '<button type="button" role="radio" class="level-card" data-level="' + l.key + '" aria-checked="' + (l.key === now) + '">' + btnIcon(l.icon) + '<span><b>' + l.name + '</b><small>' + l.sub + '</small></span></button>').join('') + '</div></section>' +
     '<section class="card stack"><h2>' + t('Zo klinkt het') + '</h2><p class="note">' + t('Uit de les ') + sample.title + ':</p><blockquote class="level-sample">' + sample.snap + '</blockquote></section>';
   view.onclick = (e) => {
     const b = (e.target as HTMLElement).closest<HTMLElement>('[data-level]');

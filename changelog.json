@@ -1,5 +1,14 @@
 [
   {
+    "version": "0.133",
+    "date": "2026-12-11",
+    "changes": [
+      "Geen leeftijden meer bij de niveaus: je kiest hoe de uitleg klinkt, in Gewone woorden, Met vakwoorden of Technisch.",
+      "In elke les wissel je bovenaan met het knopje Uitleg, zo vaak als je wilt. Elke les onthoudt je keuze.",
+      "Nieuwe knop Zeg het makkelijker bij de uitleg. Op Gewone woorden vraag je Sam om het nog eenvoudiger te zeggen."
+    ]
+  },
+  {
     "version": "0.132",
     "date": "2026-12-11",
     "changes": [
