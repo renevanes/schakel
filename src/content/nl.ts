@@ -1324,6 +1324,135 @@ const raw: RawLesson[] = [
     simulate: true,
   },
   {
+    chapter: 6, title: 'De teller zonder chip', tech: 'Een teller van twee bits uit geheugenvakjes en een ANDERS-poort',
+    goal: 'Bouw de 74HC161 na in het klein: twee geheugenvakjes die bij elke tik samen één verder tellen.',
+    tryText: 'Druk op TEL en kijk naar de twee lampjes: 0, 1, 2, 3 en dan weer 0. Het rechter lampje is 1 waard, het linker 2.',
+    predict: { q: 'De teller staat op 3: beide lampjes branden. Je drukt op TEL. Wat zie je?', opts: ['Beide lampjes uit: de teller begint weer bij 0', 'Er gaat een derde lampje aan', 'Er verandert niets'], a: 0, why: 'Met twee bits kun je tot 3 tellen. Bij de volgende tik klappen beide vakjes om en sta je weer op 0, net als de 74HC161 na 15.', set: [{ S: true }, {}, { S: true }, {}, { S: true }, {}, { S: true }] },
+    steps: [
+      { text: 'Twee [[blokjes|chip|chips]]: de <b>74HC74</b> met pootje 1 in <b>e2</b> en de <b>74HC86</b> met pootje 1 in <b>e11</b>. Inkepingen naar rij 1.', add: [CHIP('74HC74', 2, 'U1'), CHIP('74HC86', 11, 'U2')] },
+      { text: 'Stroom voor de blokjes. Verbind onderaan de twee <b>plus-rijen</b> en de twee <b>min-rijen</b>. Draadjes van rechts plus naar <b>j2</b> en <b>j11</b>, en van <b>a8</b> en <b>a17</b> naar de <b>min-rij</b>.', add: [W('L+:30', 'R+:30'), W('L-:29', 'R-:29'), W('R+', 'j2'), W('R+', 'j11'), W('a8', 'L-'), W('a17', 'L-')] },
+      { text: 'Wissen en zetten staan vast op plus: draadjes van <b>a2</b> en <b>a5</b> naar de <b>plus-rij</b> links, en van <b>j3</b> en <b>j6</b> naar de <b>plus-rij</b> rechts. De ANDERS-poorten die je niet gebruikt gaan naar min: draadjes van <b>a14</b> en <b>a15</b> naar de <b>min-rij</b> links, en van <b>j12</b>, <b>j13</b>, <b>j15</b> en <b>j16</b> naar de <b>min-rij</b> rechts.', add: [W('a2', 'L+', 'red'), W('a5', 'L+', 'red'), W('j3', 'R+', 'red'), W('j6', 'R+', 'red'), W('a14', 'L-', 'black'), W('a15', 'L-', 'black'), W('j12', 'R-', 'black'), W('j13', 'R-', 'black'), W('j15', 'R-', 'black'), W('j16', 'R-', 'black')] },
+      { text: 'Het eerste vakje (de 1) klapt bij elke tik om: het krijgt zijn eigen omgekeerde terug. Draadje van <b>d7</b> naar <b>d3</b>.', add: [W('d7', 'd3', 'green')] },
+      { text: 'Het tweede vakje (de 2) klapt om als het eerste op 1 staat. Dat regelt de ANDERS-poort. Draadjes van <b>g7</b> naar <b>d11</b>, van <b>c6</b> naar <b>c12</b> en van <b>d13</b> naar <b>g4</b>.', add: [W('g7', 'd11', 'blue'), W('c6', 'c12', 'blue'), W('d13', 'g4', 'green')] },
+      { text: 'De knop TEL in <b>e20, f20, e22, f22</b>. Draadje van rechts <b>plus</b> naar <b>j20</b>. [[Stroomrem van 10k|r10k]] van <b>a22</b> naar de <b>min-rij</b>. De tik gaat naar beide vakjes: draadjes van <b>b22</b> naar <b>b4</b> en van <b>d4</b> naar <b>g5</b>.', add: [BTN(20, 'S'), W('R+', 'j20'), R('a22', 'L-', 10000), W('b22', 'b4', 'yellow'), W('d4', 'g5', 'yellow')] },
+      { text: 'Twee lampjes, elk met een [[stroomrem van 1k|r1k]]. De 1: stroomrem van <b>b6</b> naar <b>b9</b>, lampje van <b>a9</b> naar de <b>min-rij</b> links. De 2: stroomrem van <b>h7</b> naar <b>h9</b>, lampje van <b>i9</b> naar de <b>min-rij</b> rechts.', add: [R('b6', 'b9', 1000), LED('a9', 'L-', 'red', 'D1'), R('h7', 'h9', 1000), LED('i9', 'R-', 'red', 'D2')] },
+      { text: 'Sluit de voeding aan: rood op plus, zwart op min.', add: [PWR('L')] },
+    ],
+    inputs: [{ id: 'S', label: 'TEL', kind: 'press' }],
+    logic: (s, prev, was) => {
+      let n = (prev?.D1 ?? 0) + 2 * (prev?.D2 ?? 0);
+      if (s.S && !was?.S) n = (n + 1) & 3;
+      return { D1: n & 1, D2: n >> 1 };
+    },
+    sequence: [{}, { S: true }, {}, { S: true }, {}, { S: true }, {}, { S: true }, {}, { S: true }, {}],
+    say: (s) => (s.S ? 'Tik! De teller telt één verder.' : 'De teller wacht op de volgende tik.'),
+    help: [
+      { q: 'Hebben beide blokjes stroom: plus naar j2 en j11, min naar a8 en a17?', fix: 'Sluit de ontbrekende draadjes aan, en verbind onderaan de plus-rijen en de min-rijen.' },
+      { q: 'Klapt het rechter lampje niet om bij elke tik? Kijk het draadje van d7 naar d3 na.', fix: 'Dat draadje geeft het eerste vakje zijn eigen omgekeerde terug.' },
+      { q: 'Telt het linker lampje niet mee? Kijk de draadjes van g7 naar d11, van c6 naar c12 en van d13 naar g4 na.', fix: 'Die gaan langs de ANDERS-poort, die beslist of het tweede vakje omklapt.' },
+      { q: 'Gaat de tik naar beide vakjes: b22 naar b4 en d4 naar g5?', fix: 'Krijgt één vakje geen tik, dan telt de teller niet goed.' },
+      voedingHulp,
+    ],
+    snap: 'Een teller is een rij geheugenvakjes die op dezelfde tik letten. Het eerste vakje klapt altijd om. Het tweede klapt alleen om als het eerste op 1 staat. Zo tel je binair: 00, 01, 10, 11. In de 74HC161 zitten vier vakjes, en voor het derde en vierde vakje zorgen EN-poorten dat ze alleen omklappen als alle vakjes ervoor op 1 staan.',
+    names: ['teller', 'binair'],
+    deeper: [
+      { level: 1, h: 'Waarom ANDERS?', p: 'Het tweede vakje moet omklappen als het eerste 1 is, en blijven als het eerste 0 is. Nieuw = oud ANDERS eerste. Dat is precies wat een ANDERS-poort doet.' },
+      { level: 2, h: 'Een derde vakje', p: 'Het derde vakje klapt om als het eerste én het tweede op 1 staan: nieuw = oud ANDERS (eerste EN tweede). Met een EN-poort erbij tel je tot 7.' },
+      { level: 2, h: 'Laden en wissen', p: 'De 74HC161 kan ook een getal overnemen (laden) in plaats van tellen. Daarvoor zit voor elk vakje een kiezer: tellen of laden. Zo springt de programmateller.' },
+    ],
+    challenge: 'Hoeveel keer moet je drukken voordat de teller weer bij 0 is? En met drie vakjes?',
+    coach: 'Tel hardop mee in gewone getallen terwijl je drukt: 0, 1, 2, 3, 0. Klopt het met de lampjes?',
+    parts: [['bb', 1], ['c74', 1], ['c86', 1], ['btn', 1], ['led', 2], ['res', 1], ['wire', 1], ['pwr', 1]],
+    checks: [{ same: [['L+', 'R+'], ['L-', 'R-'], ['d3', 'e7'], ['b4', 'g5']], links: [['a22', 'L-', 'res', 10000]] }],
+    simulate: true,
+  },
+  {
+    chapter: 6, title: 'Op en af tellen zonder chip', tech: 'Een teller die omhoog en omlaag telt, uit geheugenvakjes en ANDERS-poorten',
+    goal: 'Bouw de 74HC193 na in het klein: een teller van twee bits die met één draadje omhoog of omlaag telt.',
+    tryText: 'Zet Richting op min en druk op TEL: de teller gaat omhoog. Zet Richting op plus: nu telt hij bij elke druk omlaag, van 0 naar 3, 2, 1.',
+    predict: { q: 'De teller staat op 0 en Richting staat op omlaag. Je drukt op TEL. Wat zie je?', opts: ['3: beide lampjes aan', '1: alleen het rechter lampje', 'Er verandert niets'], a: 0, why: 'Onder 0 is er geen getal, dus de teller gaat rond naar het hoogste: 3. De 74HC193 gaat zo van 0 naar 15.', set: [{ R: true }, { R: true, S: true }] },
+    steps: [
+      { text: 'Twee [[blokjes|chip|chips]]: de <b>74HC74</b> met pootje 1 in <b>e2</b> en de <b>74HC86</b> met pootje 1 in <b>e11</b>. Inkepingen naar rij 1.', add: [CHIP('74HC74', 2, 'U1'), CHIP('74HC86', 11, 'U2')] },
+      { text: 'Stroom voor de blokjes. Verbind onderaan de twee <b>plus-rijen</b> en de twee <b>min-rijen</b>. Draadjes van rechts plus naar <b>j2</b> en <b>j11</b>, en van <b>a8</b> en <b>a17</b> naar de <b>min-rij</b>.', add: [W('L+:30', 'R+:30'), W('L-:29', 'R-:29'), W('R+', 'j2'), W('R+', 'j11'), W('a8', 'L-'), W('a17', 'L-')] },
+      { text: 'Wissen en zetten staan vast op plus: draadjes van <b>a2</b> en <b>a5</b> naar de <b>plus-rij</b> links, en van <b>j3</b> en <b>j6</b> naar de <b>plus-rij</b> rechts. De twee ANDERS-poorten rechts gebruik je niet: draadjes van <b>j12</b>, <b>j13</b>, <b>j15</b> en <b>j16</b> naar de <b>min-rij</b> rechts.', add: [W('a2', 'L+', 'red'), W('a5', 'L+', 'red'), W('j3', 'R+', 'red'), W('j6', 'R+', 'red'), W('j12', 'R-', 'black'), W('j13', 'R-', 'black'), W('j15', 'R-', 'black'), W('j16', 'R-', 'black')] },
+      { text: 'Het eerste vakje (de 1) klapt bij elke tik om, omhoog en omlaag: draadje van <b>d7</b> naar <b>d3</b>.', add: [W('d7', 'd3', 'green')] },
+      { text: 'Het draadje in <b>a12</b> is de Richting: min is omhoog, plus is omlaag. De eerste ANDERS-poort vergelijkt de 1 met de richting: draadje van <b>c6</b> naar <b>c11</b>.', add: [TG('a12', 'R', 'L'), W('c6', 'c11', 'blue')] },
+      { text: 'De tweede ANDERS-poort beslist of de 2 omklapt. Draadjes van <b>d13</b> naar <b>d14</b>, van <b>g7</b> naar <b>d15</b> en van <b>d16</b> naar <b>g4</b>.', add: [W('d13', 'd14'), W('g7', 'd15', 'blue'), W('d16', 'g4', 'green')] },
+      { text: 'De knop TEL in <b>e20, f20, e22, f22</b>. Draadje van rechts <b>plus</b> naar <b>j20</b>. [[Stroomrem van 10k|r10k]] van <b>a22</b> naar de <b>min-rij</b>. De tik gaat naar beide vakjes: draadjes van <b>b22</b> naar <b>b4</b> en van <b>d4</b> naar <b>g5</b>.', add: [BTN(20, 'S'), W('R+', 'j20'), R('a22', 'L-', 10000), W('b22', 'b4', 'yellow'), W('d4', 'g5', 'yellow')] },
+      { text: 'Twee lampjes, elk met een [[stroomrem van 1k|r1k]]. De 1: stroomrem van <b>b6</b> naar <b>b9</b>, lampje van <b>a9</b> naar de <b>min-rij</b> links. De 2: stroomrem van <b>h7</b> naar <b>h9</b>, lampje van <b>i9</b> naar de <b>min-rij</b> rechts.', add: [R('b6', 'b9', 1000), LED('a9', 'L-', 'red', 'D1'), R('h7', 'h9', 1000), LED('i9', 'R-', 'red', 'D2')] },
+      { text: 'Sluit de voeding aan: rood op plus, zwart op min.', add: [PWR('L')] },
+    ],
+    inputs: [{ id: 'R', label: 'Richting', kind: 'bit', on: 'omlaag', off: 'omhoog' }, { id: 'S', label: 'TEL', kind: 'press' }],
+    logic: (s, prev, was) => {
+      let n = (prev?.D1 ?? 0) + 2 * (prev?.D2 ?? 0);
+      if (s.S && !was?.S) n = (n + (s.R ? 3 : 1)) & 3;
+      return { D1: n & 1, D2: n >> 1 };
+    },
+    sequence: [{}, { S: true }, {}, { S: true }, {}, { R: true }, { R: true, S: true }, { R: true }, { R: true, S: true }, { R: true }, { R: true, S: true }, { R: true }, { R: true, S: true }, { R: true }, {}, { S: true }, {}],
+    say: (s) => 'Richting ' + (s.R ? 'omlaag' : 'omhoog') + (s.S ? '. Tik!' : '.'),
+    help: [
+      { q: 'Hebben beide blokjes stroom: plus naar j2 en j11, min naar a8 en a17?', fix: 'Sluit de ontbrekende draadjes aan, en verbind onderaan de plus-rijen en de min-rijen.' },
+      { q: 'Telt de teller altijd omhoog, ook met Richting op plus? Kijk het draadje van c6 naar c11 en de richting in a12 na.', fix: 'De eerste ANDERS-poort moet de 1 en de richting allebei zien.' },
+      { q: 'Telt het linker lampje niet mee? Kijk de draadjes van d13 naar d14, van g7 naar d15 en van d16 naar g4 na.', fix: 'Die gaan langs de tweede ANDERS-poort, die beslist of de 2 omklapt.' },
+      { q: 'Gaat de tik naar beide vakjes: b22 naar b4 en d4 naar g5?', fix: 'Krijgt één vakje geen tik, dan telt de teller niet goed.' },
+      voedingHulp,
+    ],
+    snap: 'Omhoog klapt de 2 om als de 1 op 1 staat. Omlaag klapt de 2 om als de 1 op 0 staat. Eén ANDERS-poort draait de 1 om als je omlaag telt, de tweede doet de rest. Zo zit het ook in de 74HC193, met twee sets poorten voor vier bits. De 74HC192 heeft er nog een poort bij die na 9 weer bij 0 begint.',
+    names: ['teller', 'xor'],
+    deeper: [
+      { level: 1, h: 'Omlaag is omhoog in spiegelbeeld', p: 'Omhoog: een vakje klapt om als alle vakjes ervoor 1 zijn. Omlaag: als alle vakjes ervoor 0 zijn. Draai je de vakjes om, dan is omlaag tellen gewoon omhoog tellen.' },
+      { level: 2, h: 'Tot 9 in plaats van 15', p: 'De 74HC192 telt in gewone cijfers. Na 9 (1001) zet een extra poort de teller op 0 en geeft een seintje door, net als bij tientallen.' },
+      { level: 2, h: 'Twee knoppen in de echte chip', p: 'De 74HC193 heeft geen richtingdraadje maar twee kloppootjes: UP en DOWN. Van binnen maakt hij er hetzelfde van: een tik en een richting.' },
+    ],
+    challenge: 'Tel omhoog naar 2 en dan twee keer omlaag. Waar kom je uit, en klopt dat met rekenen?',
+    coach: 'Zeg voor elke druk hardop wat je verwacht. Zet daarna Richting om en doe het opnieuw.',
+    parts: [['bb', 1], ['c74', 1], ['c86', 1], ['btn', 1], ['led', 2], ['res', 1], ['wire', 1], ['pwr', 1]],
+    checks: [{ same: [['L+', 'R+'], ['L-', 'R-'], ['d3', 'e7'], ['b4', 'g5'], ['c6', 'e11']], links: [['a22', 'L-', 'res', 10000]] }],
+    simulate: true,
+  },
+  {
+    chapter: 6, title: 'De stappenteller zonder chip', tech: 'Een ringteller met vier stappen, uit geheugenvakjes en EN-poorten',
+    goal: 'Bouw de 74HC4017 na in het klein: bij elke tik schuift het lichtje één stap op, langs vier lampjes.',
+    tryText: 'Druk op STAP en kijk hoe het lichtje rondloopt: stap 0, 1, 2, 3 en weer 0. Er brandt altijd precies één lampje.',
+    predict: { q: 'Het lichtje staat op stap 3. Je drukt op STAP. Waar gaat het heen?', opts: ['Terug naar stap 0', 'Naar stap 4', 'Het gaat uit'], a: 0, why: 'De twee vakjes staan in een kring. Na vier tikken zijn ze terug waar ze begonnen.', set: [{ S: true }, {}, { S: true }, {}, { S: true }, {}, { S: true }] },
+    steps: [
+      { text: 'Twee [[blokjes|chip|chips]]: de <b>74HC74</b> met pootje 1 in <b>e2</b> en de <b>74HC08</b> met pootje 1 in <b>e11</b>. Inkepingen naar rij 1.', add: [CHIP('74HC74', 2, 'U1'), CHIP('74HC08', 11, 'U2')] },
+      { text: 'Stroom voor de blokjes. Verbind onderaan de twee <b>plus-rijen</b> en de twee <b>min-rijen</b>. Draadjes van rechts plus naar <b>j2</b> en <b>j11</b>, en van <b>a8</b> en <b>a17</b> naar de <b>min-rij</b>. Wissen en zetten vast op plus: draadjes van <b>a2</b> en <b>a5</b> naar de <b>plus-rij</b> links, en van <b>j3</b> en <b>j6</b> naar de <b>plus-rij</b> rechts.', add: [W('L+:30', 'R+:30'), W('L-:29', 'R-:29'), W('R+', 'j2'), W('R+', 'j11'), W('a8', 'L-'), W('a17', 'L-'), W('a2', 'L+', 'red'), W('a5', 'L+', 'red'), W('j3', 'R+', 'red'), W('j6', 'R+', 'red')] },
+      { text: 'De kring: het eerste vakje krijgt het omgekeerde van het tweede, en het tweede krijgt wat het eerste had. Draadjes van <b>g8</b> naar <b>d3</b> en van <b>c6</b> naar <b>h4</b>.', add: [W('g8', 'd3', 'green'), W('c6', 'h4', 'green')] },
+      { text: 'De knop STAP in <b>e26, f26, e28, f28</b>. Draadje van rechts <b>plus</b> naar <b>j26</b>. [[Stroomrem van 10k|r10k]] van <b>a28</b> naar de <b>min-rij</b>. De tik gaat naar beide vakjes: draadjes van <b>b28</b> naar <b>b4</b> en van <b>d4</b> naar <b>g5</b>.', add: [BTN(26, 'S'), W('R+', 'j26'), R('a28', 'L-', 10000), W('b28', 'b4', 'yellow'), W('d4', 'g5', 'yellow')] },
+      { text: 'Vier EN-poorten kijken elk naar één stand van de vakjes. Draadjes van <b>d7</b> naar <b>d11</b>, van <b>c7</b> naar <b>g12</b>, van <b>h8</b> naar <b>d12</b>, van <b>i8</b> naar <b>d15</b>, van <b>d6</b> naar <b>d14</b>, van <b>b6</b> naar <b>g16</b>, van <b>g7</b> naar <b>g15</b> en van <b>h7</b> naar <b>h13</b>.', add: [W('d7', 'd11', 'blue'), W('c7', 'g12', 'blue'), W('h8', 'd12', 'blue'), W('i8', 'd15', 'blue'), W('d6', 'd14', 'blue'), W('b6', 'g16', 'blue'), W('g7', 'g15', 'blue'), W('h7', 'h13', 'blue')] },
+      { text: 'Vier lampjes, elk met een [[stroomrem van 1k|r1k]]. Stap 0: stroomrem van <b>b13</b> naar <b>b19</b>, lampje van <b>a19</b> naar de <b>min-rij</b>. Stap 1: stroomrem van <b>b16</b> naar <b>b21</b>, lampje van <b>a21</b> naar de <b>min-rij</b>. Stap 2: stroomrem van <b>h17</b> naar <b>h19</b>, lampje van <b>i19</b> naar de <b>min-rij</b> rechts. Stap 3: stroomrem van <b>g14</b> naar <b>g21</b>, lampje van <b>h21</b> naar de <b>min-rij</b> rechts.', add: [R('b13', 'b19', 1000), LED('a19', 'L-', 'green', 'D1'), R('b16', 'b21', 1000), LED('a21', 'L-', 'green', 'D2'), R('h17', 'h19', 1000), LED('i19', 'R-', 'green', 'D3'), R('g14', 'g21', 1000), LED('h21', 'R-', 'green', 'D4')] },
+      { text: 'Sluit de voeding aan: rood op plus, zwart op min.', add: [PWR('L')] },
+    ],
+    inputs: [{ id: 'S', label: 'STAP', kind: 'press' }],
+    logic: (s, prev, was) => {
+      let k = [1, 2, 3].find((i) => prev?.['D' + (i + 1)]) ?? 0;
+      if (s.S && !was?.S) k = (k + 1) % 4;
+      return { D1: +(k === 0), D2: +(k === 1), D3: +(k === 2), D4: +(k === 3) };
+    },
+    sequence: [{}, { S: true }, {}, { S: true }, {}, { S: true }, {}, { S: true }, {}, { S: true }, {}],
+    say: (s) => (s.S ? 'Tik! Het lichtje schuift één stap op.' : 'Het lichtje wacht op de volgende tik.'),
+    help: [
+      { q: 'Hebben beide blokjes stroom, en staan wissen en zetten (a2, a5, j3, j6) op plus?', fix: 'Sluit de ontbrekende draadjes aan, en verbind onderaan de plus-rijen en de min-rijen.' },
+      { q: 'Loopt het lichtje niet rond? Kijk de kring na: g8 naar d3 en c6 naar h4.', fix: 'Zonder kring geven de vakjes niets aan elkaar door.' },
+      { q: 'Branden er twee lampjes tegelijk, of geen? Kijk de acht draadjes naar de EN-poorten na.', fix: 'Elke EN-poort moet precies één stand van de twee vakjes zien.' },
+      { q: 'Gaat de tik naar beide vakjes: b28 naar b4 en d4 naar g5?', fix: 'Krijgt één vakje geen tik, dan loopt de kring niet goed rond.' },
+      voedingHulp,
+    ],
+    snap: 'Twee vakjes in een kring gaan langs vier standen: 00, 10, 11, 01. Elke EN-poort herkent één stand en laat zijn lampje branden. De 74HC4017 heeft vijf vakjes in zo’n kring en tien standen, met tien poorten die elk één stand herkennen.',
+    names: ['flipflop', 'and'],
+    deeper: [
+      { level: 1, h: 'Een kring met een draai', p: 'Het laatste vakje komt omgekeerd terug bij het eerste. Daardoor gaan de vakjes eerst één voor één aan en daarna één voor één uit. Zo’n kring heet een Johnson-teller.' },
+      { level: 2, h: 'Waarom niet gewoon tellen?', p: 'Bij een gewone teller klappen soms twee vakjes tegelijk om, en dan kan heel even een verkeerd lampje oplichten. In deze kring verandert er per tik maar één vakje. Daarom is de 74HC4017 zo rustig.' },
+      { level: 2, h: 'Vijf vakjes, tien stappen', p: 'Met n vakjes in een kring krijg je 2n standen. De 74HC4017 heeft er vijf, dus tien stappen. Elke poort kijkt naar maar twee vakjes.' },
+    ],
+    challenge: 'Hoeveel vakjes heb je nodig voor zes stappen? En hoeveel EN-poorten?',
+    coach: 'Schrijf bij elke stap op welke vakjes aan staan. Zie je dat er per tik maar één verandert?',
+    parts: [['bb', 1], ['c74', 1], ['c08', 1], ['btn', 1], ['led', 4], ['res', 1], ['wire', 1], ['pwr', 1]],
+    checks: [{ same: [['L+', 'R+'], ['L-', 'R-'], ['d3', 'f8'], ['c6', 'h4'], ['b4', 'g5']], links: [['a28', 'L-', 'res', 10000]] }],
+    simulate: true,
+  },
+  {
     chapter: 9, title: 'Het lekkende emmertje', tech: 'Dynamisch geheugen (DRAM)',
     goal: 'Bewaar een 1 in een emmertje en kijk hoe hij langzaam weglekt, net als in het werkgeheugen van een laptop.',
     tryText: 'Druk op Ververs: het emmertje loopt vol en het lampje gaat aan. Laat los. Het lampje blijft nog even branden, maar bij elke tik lekt er wat weg. Druk op tijd opnieuw, dan blijft je 1 bewaard.',
@@ -1374,7 +1503,7 @@ const raw: RawLesson[] = [
  * De lessen zijn genummerd in de volgorde waarin ze hier staan. Lessen die later zijn toegevoegd krijgen een eigen
  * nummer, zodat de adressen (#les-N) van bestaande lessen gelijk blijven.
  */
-const NEW_IDS: Record<string, number> = { 'cijfers-op-een-schermpje': 21, 'de-teller': 22, 'de-computer-op-je-scherm': 23, 'de-omkeerder': 24, 'het-rustlampje': 25, 'het-slot-zonder-chip': 26, 'rekenen-tot-255': 27, 'het-lekkende-emmertje': 40, 'het-neuron': 44, 'de-bel-voor-en-achter': 45, 'de-traplamp-zonder-chip': 46, 'de-traplamp-uit-vier-nen-poorten': 47, 'optellen-zonder-chip': 48, 'onthouden-zonder-chip': 49, 'het-geheugenvakje-zonder-chip': 50, 'een-geheugen-met-twee-plekken': 51, 'het-berichtje-over-de-draad': 60 };
+const NEW_IDS: Record<string, number> = { 'cijfers-op-een-schermpje': 21, 'de-teller': 22, 'de-computer-op-je-scherm': 23, 'de-omkeerder': 24, 'het-rustlampje': 25, 'het-slot-zonder-chip': 26, 'rekenen-tot-255': 27, 'het-lekkende-emmertje': 40, 'het-neuron': 44, 'de-bel-voor-en-achter': 45, 'de-traplamp-zonder-chip': 46, 'de-traplamp-uit-vier-nen-poorten': 47, 'optellen-zonder-chip': 48, 'onthouden-zonder-chip': 49, 'het-geheugenvakje-zonder-chip': 50, 'een-geheugen-met-twee-plekken': 51, 'de-teller-zonder-chip': 52, 'op-en-af-tellen-zonder-chip': 53, 'de-stappenteller-zonder-chip': 54, 'het-berichtje-over-de-draad': 60 };
 let counted = 0;
 const lessons: Lesson[] = raw.map((l) => {
   const u = uitleg[l.title];

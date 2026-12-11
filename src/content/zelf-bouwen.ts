@@ -10,6 +10,9 @@ export const SELF_BUILD: Readonly<Record<string, readonly string[]>> = {
   'optellen-met-lampjes': ['optellen-zonder-chip', 'de-traplamp-zonder-chip', 'de-traplamp-uit-vier-nen-poorten'],
   'het-lampje-dat-onthoudt': ['onthouden-zonder-chip'],
   'het-geheugenvakje': ['het-geheugenvakje-zonder-chip'],
+  'de-teller': ['de-teller-zonder-chip'],
+  'plus-en-min': ['op-en-af-tellen-zonder-chip'],
+  'eerste-programma': ['de-stappenteller-zonder-chip'],
 };
 
 export const INSIDE: Readonly<Record<string, string>> = {

@@ -209,5 +209,17 @@ export const niveausEn: LevelTexts = {
     bouwer: { learn: 'A 2 × 1 bit RAM: address decoding for writing and a multiplexer for reading.', snap: 'The clock of place n is WRITE · (address = n). The output is a 2-to-1 multiplexer from three NAND gates. A real RAM is this, but in a grid.' },
     maker: { learn: 'A minimal SRAM model: write-enable decoded per word, read-out through a mux of NAND gates.', snap: 'In a real SRAM the cell is a 6T latch on a word line and bit-line pairs with sense amplifiers. Here they are D flip-flops with a gated clock; avoid that in real designs (clock gating causes skew).' },
   },
+  'de-teller-zonder-chip': {
+    bouwer: { learn: 'A 2-bit synchronous binary counter: T flip-flop behaviour from D flip-flops.', snap: 'D0 = NOT Q0 and D1 = Q1 XOR Q0. Both boxes get the same clock (synchronous). For bit n, Dn = Qn XOR (Q0 · Q1 · … · Qn−1).' },
+    maker: { learn: 'A 2-bit synchronous counter with next-state logic D1 = Q1 ⊕ Q0, D0 = ¬Q0.', snap: 'The 74HC161 has a T function per bit with carry enable (ENP·ENT) and a mux for parallel load. Synchronous counting avoids the ripple delay of an asynchronous counter.' },
+  },
+  'op-en-af-tellen-zonder-chip': {
+    bouwer: { learn: 'A 2-bit synchronous up/down counter: D1 = Q1 XOR (Q0 XOR direction).', snap: 'Up: T1 = Q0. Down: T1 = NOT Q0. With direction R that is T1 = Q0 XOR R. For more bits: Tn = AND of all (Qi XOR R) below it.' },
+    maker: { learn: 'A synchronous up/down counter: next-state D1 = Q1 ⊕ Q0 ⊕ R, D0 = ¬Q0.', snap: 'The 74HC192/193 use separate clock inputs CPU/CPD and asynchronous load and reset. The 192 decodes 1001 and forces 0000 for BCD.' },
+  },
+  'de-stappenteller-zonder-chip': {
+    bouwer: { learn: 'A 2-bit Johnson counter (ring counter with inverted feedback) with decoding.', snap: 'D0 = NOT Q1 and D1 = Q0 give the sequence 00, 10, 11, 01. Each state is recognised by an AND of two outputs. Only one bit changes per tick (Gray-like), so the decoding gives no glitches.' },
+    maker: { learn: 'A 2-bit Johnson counter with 2-input AND decoding, the principle of the CD4017/74HC4017.', snap: 'An n-stage Johnson counter has 2n states; decoding each state only needs two adjacent bits. The 4017 has extra logic that corrects invalid states.' },
+  },
 
 };

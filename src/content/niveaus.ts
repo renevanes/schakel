@@ -215,5 +215,17 @@ export const niveausNl: LevelTexts = {
     bouwer: { learn: 'Een RAM van 2 × 1 bit: adresdecodering voor schrijven en een multiplexer voor lezen.', snap: 'De klok van plek n is SCHRIJF · (adres = n). De uitgang is een 2-naar-1-multiplexer uit drie NEN-poorten. Een echt RAM is dit, maar dan in een raster.' },
     maker: { learn: 'Een minimaal SRAM-model: write-enable gedecodeerd per woord, uitlezen via een mux uit NAND-poorten.', snap: 'In een echte SRAM is de cel een 6T-latch op een woordlijn en bitlijnparen met sense amplifiers. Hier zijn het D-flipflops met gegate klok; dat is in een echt ontwerp af te raden (clock gating geeft scheefheid).' },
   },
+  'de-teller-zonder-chip': {
+    bouwer: { learn: 'Een synchrone binaire teller van 2 bits: T-flipflopgedrag uit D-flipflops.', snap: 'D0 = NIET Q0 en D1 = Q1 ANDERS Q0. Beide vakjes krijgen dezelfde klok (synchroon). Voor bit n geldt Dn = Qn ANDERS (Q0 · Q1 · … · Qn−1).' },
+    maker: { learn: 'Een synchrone 2-bit teller met de next-state-logica D1 = Q1 ⊕ Q0, D0 = ¬Q0.', snap: 'De 74HC161 heeft per bit een T-functie met carry-enable (ENP·ENT) en een mux voor parallel laden. Synchroon tellen voorkomt de rimpelvertraging van een asynchrone teller.' },
+  },
+  'op-en-af-tellen-zonder-chip': {
+    bouwer: { learn: 'Een synchrone op/af-teller van 2 bits: D1 = Q1 ANDERS (Q0 ANDERS richting).', snap: 'Omhoog: T1 = Q0. Omlaag: T1 = NIET Q0. Met de richting R is dat T1 = Q0 ANDERS R. Voor meer bits: Tn = EN van alle (Qi ANDERS R) eronder.' },
+    maker: { learn: 'Een synchrone up/down-teller: next-state D1 = Q1 ⊕ Q0 ⊕ R, D0 = ¬Q0.', snap: 'De 74HC192/193 gebruiken aparte klokingangen CPU/CPD en asynchroon laden en resetten. De 192 decodeert 1001 en forceert 0000 voor BCD.' },
+  },
+  'de-stappenteller-zonder-chip': {
+    bouwer: { learn: 'Een Johnson-teller (ringteller met omgekeerde terugkoppeling) van 2 bits met decodering.', snap: 'D0 = NIET Q1 en D1 = Q0 geeft de reeks 00, 10, 11, 01. Elke stand wordt herkend door een EN van twee uitgangen. Er verandert per tik maar één bit (Gray-achtig), dus de decodering geeft geen glitches.' },
+    maker: { learn: 'Een 2-bit Johnson-teller met 2-input AND-decodering, het principe van de CD4017/74HC4017.', snap: 'Een n-traps Johnson-teller heeft 2n toestanden; decodering per toestand vraagt alleen twee aangrenzende bits. De 4017 heeft extra logica die ongeldige toestanden corrigeert.' },
+  },
 
 };
