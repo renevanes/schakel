@@ -147,6 +147,7 @@ const chapters: Record<number, [string, string, string[]?]> = {
   11: ['Building a PC', 'Put a real PC together yourself, step by step'],
   10: ['From instruction to AI', 'From your eight instructions to apps, operating systems and AI'],
   6: ['Own chips', 'Extra route: build what is inside a block yourself'],
+  12: ['Even deeper', 'Extra route: make your own brake, switch and relay, and see how a chip is made'],
 };
 
 function need<T>(value: T | undefined, what: string): T {

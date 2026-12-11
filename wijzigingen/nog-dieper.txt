@@ -1,0 +1,2 @@
+Nieuwe route Nog dieper in Computer bouwen: maak zelf een stroomrem van potlood, een schakelaar van een paperclip en een relais van een spijker, met een proefje op het scherm als je de spullen niet hebt.
+In Nog dieper zie je ook hoe je met relais poorten maakt, hoe een stroomdeurtje (transistor) van zand wordt gemaakt en hoe er miljarden op één chip passen.

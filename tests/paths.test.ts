@@ -1,3 +1,4 @@
+import { DIEP_LESSONS } from '../src/content/diep-lessen';
 import { PC_LESSONS } from '../src/content/pc-lessen';
 import { describe, expect, it } from 'vitest';
 import { nl } from '../src/content/nl';
@@ -33,7 +34,7 @@ describe('de leerpaden', () => {
     expect(empty.next?.slug).toBe(ls[0].slug);
     const s = { done: { [ls[0].slug]: true }, started: { [ls[3].slug]: 5 }, builder: { builds: [ls[1].slug] } };
     const p = pathProgress(nl, s, computer);
-    expect(p).toMatchObject({ done: 2, built: 1, started: 1, total: ls.length + PC_LESSONS.length });
+    expect(p).toMatchObject({ done: 2, built: 1, started: 1, total: ls.length + PC_LESSONS.length + DIEP_LESSONS.length });
     /* Een les waar je mee bezig bent, gaat voor op een nieuwe. */
     expect(p.next?.slug).toBe(ls[3].slug);
   });
