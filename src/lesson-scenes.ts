@@ -10,7 +10,7 @@ export const sceneKeys = {
   'de-traplamp':'stairs', 'je-eerste-lampje':'torch', 'de-seinlamp':'bell',
   'de-onzichtbare-vinger':'valve', 'het-nachtlampje':'night', 'het-alarm':'alarm',
   'het-geheime-slot':'safe', 'het-slot-zonder-chip':'safe', 'de-omkeerder':'fridge',
-  'het-rustlampje':'stop', 'de-bel-voor-en-achter':'stop', 'de-traplamp-zonder-chip':'stairs', 'de-traplamp-uit-vier-nen-poorten':'stairs', 'optellen-zonder-chip':'halfadd', 'onthouden-zonder-chip':'printer', 'de-stappenteller-zonder-chip':'program', 'op-en-af-tellen-zonder-chip':'score', 'de-teller-zonder-chip':'score', 'een-geheugen-met-twee-plekken':'memory', 'het-geheugenvakje-zonder-chip':'memory', 'het-lampje-dat-onthoudt':'printer',
+  'het-rustlampje':'stop', 'de-bel-voor-en-achter':'stop', 'de-traplamp-zonder-chip':'stairs', 'de-traplamp-uit-vier-nen-poorten':'stairs', 'optellen-zonder-chip':'halfadd', 'onthouden-zonder-chip':'printer', 'het-poortje-zonder-chip':'valve', 'het-cijferblokje-zonder-chip':'segments', 'de-toetsenchip-zonder-chip':'calc', 'de-vertaler-zonder-chip':'program', 'de-kiezer-zonder-chip':'stairs', 'de-stappenteller-zonder-chip':'program', 'op-en-af-tellen-zonder-chip':'score', 'de-teller-zonder-chip':'score', 'een-geheugen-met-twee-plekken':'memory', 'het-geheugenvakje-zonder-chip':'memory', 'het-lampje-dat-onthoudt':'printer',
   'het-geheugenvakje':'memory', 'het-getal-dat-blijft-staan':'register',
   'de-tikker':'bike', 'de-teller':'score',
   'optellen-met-lampjes':'halfadd', 'drie-ingangen':'fulladd', 'twee-kolommen':'carry',
