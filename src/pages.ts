@@ -282,7 +282,7 @@ export function renderPath(key: string, selected?: number): void {
     const step = (to: Tab | undefined, label: string, cls: string) => to ? '<button type="button" class="link ' + cls + '" data-tab="' + to.id + '">' + label + to.title + '</button>' : '<span></span>';
     return (tab.id === 'opdrachten' ? goalsSection() :
       '<div class="chapter-panel stack"><h2>' + (tab.group ? '' : number(tab) + ' · ') + tab.title + '</h2><p class="chapter-sub">' + tab.sub + (tab.total ? ' · ' + tab.done + t(' van ') + tab.total + t(' klaar') : '') + '</p>' +
-      (tab.soon ? '<p class="note">' + t('Dit hoofdstuk volgt nog.') + '</p>' : '') + '<ol class="path">' + tab.rows + '</ol></div>') +
+      (tab.soon ? '<p class="note">' + t('Dit hoofdstuk volgt nog.') + '</p>' : '') + (p.key === 'computer' && tab.id === '5' ? machineTeaser() : '') + '<ol class="path">' + tab.rows + '</ol></div>') +
       '<div class="chapter-steps">' + step(prev, '← ', 'prev') + step(after, t('Volgend hoofdstuk: '), 'next') + '</div>';
   };
   const item = (tab: Tab) => {
@@ -299,7 +299,7 @@ export function renderPath(key: string, selected?: number): void {
     '<div class="card stack path-next pad-' + p.key + '"><div class="path-head">' + ring(pr.share, progressLine(pr), p.key) + '<span><b>' + progressLine(pr) + '</b><small class="st-counts">' + (pr.extra.total ? t('Hoofdroute') + (counts.some(([s, n]) => n && s !== 'nieuw') ? ' · ' : '') : '') + counts.filter(([s, n]) => n && s !== 'nieuw').map(([s, n]) => n + ' ' + statusName(s).toLowerCase()).join(' · ') + (pr.extra.total ? '<br>' + t('Extra routes: ') + pr.extra.done + t(' van ') + pr.extra.total + t(' klaar') : '') + '</small>' + rankLine(p) + '</span></div>' +
     '<a class="btn primary big next-lesson" href="' + next.href + '">' + btnIcon('play') + '<span><small>' + (store.at?.[next.slug] && !store.done[next.slug] ? t('Ga verder waar je was') : pr.done || pr.started ? t('Ga verder') : t('Begin')) + '</small>' + next.title + '</span>' + (store.at?.[next.slug] && !store.done[next.slug] ? '<span class="next-at">' + store.at[next.slug].n + t(' van ') + store.at[next.slug].of + '</span>' : '') + '</a></div>' +
     '<section class="path-toc" id="hoofdstukken">' + toc() + '<div id="chapter-panel" class="stack">' + panel(tabs.find((x) => x.id === open)!) + '</div></section>' +
-    (p.key === 'computer' ? machineTeaser() + '<p class="note"><a href="#stad">' + t('Jouw voortgang als stad: bekijk Schakelstad') + '</a></p>' : '') +
+    (p.key === 'computer' ? '<p class="note"><a href="#stad">' + t('Jouw voortgang als stad: bekijk Schakelstad') + '</a></p>' : '') +
     (p.key === 'robots' ? '<section class="card stack"><h2>' + t('Robotlab') + '</h2><p>' + t('Programmeer de robotauto zonder opdracht, in een speelveld naar keuze. Bewaar het en deel het met een link.') + '</p><div class="row"><a class="btn" href="#robotlab">' + btnIcon('pencil') + t('Open het robotlab') + '</a></div></section>' :
       p.code && p.key !== 'pico' && p.key !== 'esp32' ? '<section class="card stack"><h2>' + t('Programmeerlab') + '</h2><p>' + t('Maak je eigen programma, zonder opdracht. Bewaar het en deel het met een link.') + '</p><div class="row"><a class="btn" href="#code">' + btnIcon('pencil') + t('Open het programmeerlab') + '</a></div></section>' : '');
   if (p.parts) {
@@ -311,7 +311,6 @@ export function renderPath(key: string, selected?: number): void {
       (e.currentTarget as HTMLElement).insertAdjacentHTML('afterend', '<p class="say" role="status">' + t('Staat op je bestellijst. ') + '<a href="#bestellen">' + t('Naar Bestellen') + '</a></p>');
     };
   }
-  if (p.key === 'computer') prepareMachineTeaser();
   /* Op een breed scherm staat de inhoudsopgave links en het hoofdstuk rechts. Op een telefoon klapt het hoofdstuk open onder zijn regel. */
   const wide = window.matchMedia('(min-width: 900px)'), box = $('#chapter-panel'), tocEl = view.querySelector<HTMLElement>('.toc')!;
   const place = () => {
@@ -325,6 +324,7 @@ export function renderPath(key: string, selected?: number): void {
     const tab = tabs.find((x) => x.id === open);
     if (tab) box.innerHTML = panel(tab);
     place();
+    prepareMachineTeaser();
     if (scroll && tab) (wide.matches ? box : tocEl.querySelector<HTMLElement>('[data-li="' + open + '"]'))?.scrollIntoView({ block: 'nearest' });
   };
   view.querySelector<HTMLElement>('.path-toc')!.onclick = (e) => {
@@ -333,6 +333,7 @@ export function renderPath(key: string, selected?: number): void {
   };
   wide.onchange = () => { if (!box.isConnected) return; if (!open) pick(tabs[0].id); else place(); };
   place();
+  prepareMachineTeaser();
 }
 
 /* ================= Niveau ================= */

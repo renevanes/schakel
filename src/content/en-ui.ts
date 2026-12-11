@@ -2882,4 +2882,6 @@ export const ui: Record<string, string> = {
   "Zoveel stappen heeft het bouwen. Je ziet steeds één stap tegelijk.": "This is how many building steps there are. You see one step at a time.",
   "Zoveel verschillende onderdelen gebruik je. Welke precies staat onder Dit heb je nodig.": "This is how many different parts you use. Which ones is listed under What you need.",
   "Tik nog een keer om je niveau te wisselen.": "Tap again to change your level.",
+  "Opwarmer: een machine met vier opdrachten": "Warm-up: a machine with four instructions",
+  "Kijk wat er gebeurt als je dezelfde machine een andere volgorde geeft. In dit hoofdstuk bouw je hem zelf.": "See what happens when you give the same machine a different order. In this chapter you build it yourself.",
 };
