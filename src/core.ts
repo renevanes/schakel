@@ -8,7 +8,7 @@
  */
 
 export type Side = 'L' | 'R';
-export type ChipType = '74HC00' | '74HC08' | '74HC32' | '74HC86' | '74HC283' | '74HC74' | '74HC161' | '74HC192' | '74HC193' | '74HC4511' | 'NE555' | '74HC14' | '74HC4017' | '74HC157' | '74HC138' | '74HC245' | 'AS6C1008' | 'AT28C256' | '74HC148' | 'LCD1602';
+export type ChipType = '74HC00' | '74HC08' | '74HC32' | '74HC86' | '74HC283' | '74HC74' | '74HC161' | '74HC192' | '74HC193' | '74HC4511' | 'NE555' | '74HC14' | '74HC4017' | '74HC157' | '74HC138' | '74HC245' | 'AS6C1008' | 'AT28C256' | '74HC148' | 'LCD1602' | 'LM393';
 export type LedColor = 'red' | 'green' | 'yellow';
 
 /**
@@ -32,7 +32,12 @@ export interface Ldr { t: 'ldr'; from: string; to: string }
  * kolom c (pin 1 tot 5, van boven naar beneden) en kolom g (pin 10 tot 6). Pin 3 en 8 zijn allebei min (COM).
  */
 export interface Seg { t: 'seg'; row: number; id: string; board?: number }
-export type Part = Wire | Res | Led | Btn | Npn | Chip | Power | Cap | Ldr | Seg;
+/**
+ * Draaiknop (potmeter) van 10k: drie pootjes onder elkaar, het middelste is de loper. id is de ingang die de stand
+ * kiest: uit is laag (de loper op 40% van de weg van het onderste naar het bovenste pootje), aan is hoog (60%).
+ */
+export interface Pot { t: 'pot'; col: string; row: number; id: string; board?: number }
+export type Part = Wire | Res | Led | Btn | Npn | Chip | Power | Cap | Ldr | Seg | Pot;
 
 /** Stand van knoppen en ingangsdraadjes: true is ingedrukt of op plus. */
 export type State = Record<string, boolean>;
@@ -79,6 +84,8 @@ interface FlopDef { pins: 14; vcc: 14; gnd: 7; flops: { clr: number; d: number; 
  * De tikker: de uitgang volgt state.tick zolang reset hoog is. Met een keramisch condensatortje (minder dan 1 µF)
  * op de drempel tikt hij honderden keren per seconde; dan volgt hij state.fast. De timing zelf wordt niet nagerekend.
  */
+/** Vergelijker (LM393): de uitgang is hoog als de spanning op plus hoger is dan op min. Rekent met spanningen. */
+interface CmpDef { pins: 8; vcc: 8; gnd: 4; cmp: { plus: number; minus: number; out: number }[] }
 interface TimerDef { pins: 8; vcc: 8; gnd: 1; timer: { out: number; reset: number; threshold: number } }
 /**
  * Teller: telt één op als de klok van 0 naar 1 gaat en beide enable-ingangen hoog zijn. clr laag zet hem meteen op 0,
@@ -124,7 +131,7 @@ interface EncDef { pins: 16; vcc: 16; gnd: 8; enc: { i: number[]; ei: number; a:
  * rs laag een commando. Bij de daling van e leest het scherm d (8 bits). Pootje 5 (lezen of schrijven) hoort op min.
  */
 interface LcdDef { pins: 16; vcc: 2; gnd: 1; sip: true; lcd: { rs: number; e: number; d: number[] } }
-type ChipDef = LcdDef | EncDef | QuadDef | AdderDef | FlopDef | TimerDef | BinCounterDef | UpDownDef | DecoderDef | CounterDef | MuxDef | Dec3Def | BusDef | SramDef;
+type ChipDef = CmpDef | LcdDef | EncDef | QuadDef | AdderDef | FlopDef | TimerDef | BinCounterDef | UpDownDef | DecoderDef | CounterDef | MuxDef | Dec3Def | BusDef | SramDef;
 
 /** Welke segmenten branden per cijfer. De 74HC4511 laat 6 en 9 zonder staartje zien, en 10 tot en met 15 als leeg. */
 export const DIGITS: Record<number, string> = { 0: 'abcdef', 1: 'bc', 2: 'abdeg', 3: 'abcdg', 4: 'bcfg', 5: 'acdfg', 6: 'cdefg', 7: 'abc', 8: 'abcdefg', 9: 'abcfg' };
@@ -155,6 +162,7 @@ export const CHIPS: Record<ChipType, ChipDef> = {
   AS6C1008: { pins: 32, vcc: 32, gnd: 16, wide: true, sram: { a: [12, 11, 10, 9, 8, 7, 6, 5, 27, 26, 23, 25, 4, 28, 3, 31, 2], io: [13, 14, 15, 17, 18, 19, 20, 21], ce: 22, ce2: 30, oe: 24, we: 29 } },
   '74HC148': { pins: 16, vcc: 16, gnd: 8, enc: { i: [10, 11, 12, 13, 1, 2, 3, 4], ei: 5, a: [9, 7, 6], gs: 14, eo: 15 } },
   LCD1602: { pins: 16, vcc: 2, gnd: 1, sip: true, lcd: { rs: 4, e: 6, d: [7, 8, 9, 10, 11, 12, 13, 14] } },
+  LM393: { pins: 8, vcc: 8, gnd: 4, cmp: [{ plus: 3, minus: 2, out: 1 }, { plus: 5, minus: 6, out: 7 }] },
   AT28C256: { pins: 28, vcc: 28, gnd: 14, wide: true, sram: { a: [10, 9, 8, 7, 6, 5, 4, 3, 25, 24, 21, 23, 2, 26, 1], io: [11, 12, 13, 15, 16, 17, 18, 19], ce: 20, oe: 22, we: 27, keeps: true } },
 };
 
@@ -219,6 +227,7 @@ export function outPins(type: ChipType): number[] {
   if ('dec3' in def) return def.dec3.y;
   if ('enc' in def) return [...def.enc.a, def.enc.gs, def.enc.eo];
   if ('lcd' in def) return [];
+  if ('cmp' in def) return def.cmp.map((c) => c.out);
   if ('bus' in def || 'sram' in def) return busPins(type);
   return [def.timer.out];
 }
@@ -231,6 +240,9 @@ export const R = (from: string, to: string, ohm: number): Res => ({ t: 'res', fr
 export const LED = (a: string, k: string, color: LedColor, id: string, label?: string): Led => ({ t: 'led', a, k, color, id, label });
 export const BTN = (row: number, id: string): Btn => ({ t: 'btn', row, id });
 export const NPN = (col: string, row: number): Npn => ({ t: 'npn', col, row });
+export const POT = (col: string, row: number, id: string): Pot => ({ t: 'pot', col, row, id });
+/** De draaiknop: 10k, en de loper op 40% (laag) of 60% (hoog) van onder naar boven. */
+export const POT_OHM = 10_000, POT_LOW = 0.4, POT_HIGH = 0.6;
 export const CHIP = (type: ChipType, row: number, id: string, board?: number): Chip => ({ t: 'chip', type, row, id, ...(board && board > 1 ? { board } : {}) });
 export const PWR = (side: Side): Power => ({ t: 'power', side });
 export const CAP = (plus: string, min: string, uf: number): Cap => ({ t: 'cap', plus, min, uf });
@@ -282,7 +294,7 @@ export function terminals(p: Part, state: State = {}): Hole[] {
     case 'res': { const b = parseHole(p.to); const a = parseHole(p.from, b.row); return [a, parseHole(p.to, a.row)]; }
     case 'led': { const a = parseHole(p.a); return [a, parseHole(p.k, a.row)]; }
     case 'btn': return ['e' + p.row, 'f' + p.row, 'e' + (p.row + 2), 'f' + (p.row + 2)].map((h) => parseHole(onBoard(p.board, h)));
-    case 'npn': return [0, 1, 2].map((i) => parseHole(onBoard(p.board, p.col + (p.row + i))));
+    case 'npn': case 'pot': return [0, 1, 2].map((i) => parseHole(onBoard(p.board, p.col + (p.row + i))));
     case 'chip': { const out: Hole[] = []; for (let n = 1; n <= CHIPS[p.type].pins; n++) out.push(parseHole(pinHole(p, n))); return out; }
     case 'power': return [parseHole(p.side + '+:1'), parseHole(p.side + '-:1')];
     case 'cap': { const a = parseHole(p.plus); return [a, parseHole(p.min, a.row)]; }
@@ -391,6 +403,25 @@ export function settle(c: Circuit, state: State = {}, mem: Mem = {}): Settled {
     if (p.t === 'res') { behindMap.set(x, [...(behindMap.get(x) ?? []), y]); behindMap.set(y, [...(behindMap.get(y) ?? []), x]); }
   }
   const behind = (n: string): string[] => behindMap.get(n) ?? [];
+  /* Spanningen voor de vergelijker: stroomremmen, lichtsensors en de twee helften van een draaiknop als geleiders. */
+  const ohmEdges = new Map<string, { to: string; g: number }[]>();
+  const addOhm = (a: string, b: string, ohms: number): void => { if (a === b) return; for (const [x, y] of [[a, b], [b, a]]) ohmEdges.set(x, [...(ohmEdges.get(x) ?? []), { to: y, g: 1 / ohms }]); };
+  for (const p of parts) {
+    if (p.t === 'res' || p.t === 'ldr') { const [x, y] = terminals(p).map((t) => N.find(t.net)); addOhm(x, y, p.t === 'res' ? p.ohm : state.N ? 1_000_000 : 5_000); }
+    if (p.t === 'pot') { const [top, w, bottom] = terminals(p).map((t) => N.find(t.net)), f = state[p.id] ? POT_HIGH : POT_LOW; addOhm(top, w, POT_OHM * (1 - f)); addOhm(w, bottom, POT_OHM * f); }
+  }
+  /** De spanning op een net (0 tot 5 volt): vast als er een sterk signaal op staat, anders uitgerekend over de weerstanden. */
+  const netVolt = (n: string): number | null => {
+    const fixed = (m: string): number | null => { const v = strong(m); return v === null ? null : v * 5; };
+    if (fixed(n) !== null) return fixed(n);
+    const free = [n], idx = new Map([[n, 0]]);
+    for (let i = 0; i < free.length; i++) for (const e of ohmEdges.get(free[i]) ?? []) if (fixed(e.to) === null && !idx.has(e.to)) { idx.set(e.to, free.length); free.push(e.to); }
+    const v = free.map(() => 0);
+    if (!free.some((m) => (ohmEdges.get(m) ?? []).some((e) => fixed(e.to) !== null))) return null;
+    for (let it = 0; it < 400; it++) free.forEach((m, i) => { let g = 0, gv = 0; for (const e of ohmEdges.get(m) ?? []) { const f = fixed(e.to); g += e.g; gv += e.g * (f ?? v[idx.get(e.to)!]); } v[i] = g ? gv / g : 0; });
+    return v[0];
+  };
+  const volt = (chip: Chip, p: number): number => { const v = netVolt(netOf(chip, p)); if (v === null) { if (!strict) return 0; throw new Error(chip.id + ' pin ' + p + ' zweeft'); } return v; };
   const val: Mem = { ...mem }, key = (d: Driver) => d.chip.id + '.' + d.pin;
   /* Een transistor die openstaat trekt zijn collector naar de emitter. low bevat die collectors. */
   const transistors = parts.filter((p): p is Npn => p.t === 'npn').map((p) => terminals(p).map((t) => N.find(t.net)));
@@ -487,7 +518,7 @@ export function settle(c: Circuit, state: State = {}, mem: Mem = {}): Settled {
     if ('enc' in def) return [...def.enc.i, def.enc.ei];
     if ('bus' in def) { const b = def.bus, i = b.b.indexOf(d.pin); return [b.dir, b.oe, i >= 0 ? b.a[i] : b.b[b.a.indexOf(d.pin)]]; }
     if ('sram' in def) { const m = def.sram; return [...m.a, m.ce, ...(m.ce2 === undefined ? [] : [m.ce2]), m.oe, m.we]; }
-    if ('lcd' in def) return [];
+    if ('lcd' in def || 'cmp' in def) return [];
     return [def.timer.reset];
   };
   /* Alleen de uitgangen die een lampje beïnvloeden doen mee. Ongebruikte poorten mogen zweven. */
@@ -553,6 +584,7 @@ export function settle(c: Circuit, state: State = {}, mem: Mem = {}): Settled {
       return (DIGITS[n] ?? '').includes(seg) ? 1 : 0;
     }
     if ('lcd' in def) return 0;
+    if ('cmp' in def) { const c = def.cmp.find((x) => x.out === d.pin)!; return volt(d.chip, c.plus) > volt(d.chip, c.minus) ? 1 : 0; }
     const f = def.flops.find((x) => x.q === d.pin || x.nq === d.pin)!;
     return val[key(d)] ?? (d.pin === f.q ? 0 : 1);
   };
@@ -705,6 +737,7 @@ export function flowPaths(c: Circuit, state: State, leds: Leds): FlowPath[] {
     if (p.t === 'wire' || p.t === 'res') link(t[0], t[1], p);
     if (p.t === 'btn') { link(t[0], t[1], p); link(t[2], t[3], p); if (state[p.id]) { link(t[0], t[2], p); link(t[1], t[3], p); } }
     if (p.t === 'npn') link(t[0], t[2], p);
+    if (p.t === 'pot') { link(t[0], t[1], p); link(t[1], t[2], p); }
     if (p.t === 'seg') { for (const l of lamps([p])) link(l.a, l.k, p); link(t[2], t[7], p); }
     if (p.t === 'chip') {
       for (const pin of outPins(p.type)) link(t[CHIPS[p.type].vcc - 1], t[pin - 1], p);

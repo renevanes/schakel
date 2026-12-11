@@ -13,6 +13,7 @@ export const realWorld: Record<string, RealWorld> = {
   'het-nachtlampje': { icon: 'streetlamp', nl: 'Lantaarnpalen gaan zo vanzelf aan als het donker wordt.', en: 'Streetlights switch on by themselves like this when it gets dark.' },
   'het-berichtje-over-de-draad': { icon: 'phone', nl: 'Je USB-poort en wifi-chip schuiven zo miljoenen bits per seconde binnen.', en: 'Your USB port and wifi chip shift in millions of bits a second like this.' },
   'het-neuron': { icon: 'phone', nl: 'Je telefoon herkent je gezicht met miljoenen van zulke neuronen, die hun gewichten zelf geleerd hebben.', en: 'Your phone recognises your face with millions of neurons like this, which learned their weights themselves.' },
+  'het-neuron-met-stroomremmen': { icon: 'phone', nl: 'Sommige nieuwe AI-chips rekenen zo: stroompjes door piepkleine stroomremmen. Dat kost veel minder energie.', en: 'Some new AI chips work like this: currents through tiny brakes. That uses much less energy.' },
   'het-lekkende-emmertje': { icon: 'ram', nl: 'In je laptop zitten miljarden van deze emmertjes, en ze worden steeds ververst.', en: 'Your laptop holds billions of these buckets, and they are refreshed all the time.' },
   'het-alarm': { icon: 'house', nl: 'Een inbraakalarm let zo op alle deuren en ramen tegelijk.', en: 'A burglar alarm watches all doors and windows at once like this.' },
   'het-geheime-slot': { icon: 'safe', nl: 'Een bankkluis die twee sleutels tegelijk nodig heeft, werkt zo.', en: 'A bank vault that needs two keys at once works like this.' },

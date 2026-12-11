@@ -82,6 +82,8 @@ const parts: Record<string, [string, string, string, string?]> = {
   c245: ['Block 74HC245', 'A little gate for eight wires that can open or close. Closed, it leaves the wires free for another chip.', '20 legs, DIP'],
   sram: ['Memory chip AS6C1008', 'The memory chip of the computer of Schakel. It remembers over a hundred thousand numbers; the computer uses 16.', '32 legs, wide (600 mil)', 'Wider than the other blocks: its legs go in columns c and g.'],
   eeprom: ['Lasting memory AT28C256', 'Memory that lasts (EEPROM): keeps your program even when the power goes off. It fits in the place of the memory chip.', '28 legs, wide (600 mil)', 'Just as wide as the memory chip: it sits in columns c and g, two rows lower.'],
+  c393: ['Comparator LM393', 'A comparator: checks which of two voltages is higher. If plus is higher than minus, its output lets go. For the build lesson The neuron with brakes.', '8 legs, DIP'],
+  pot: ['Knob (potentiometer) 10k', 'A knob (potentiometer): a brake you turn bigger or smaller yourself. The middle leg takes a part of the voltage, and you choose that part.', '10k, 3 legs in a row', 'Cut off the two big side tabs, then it fits in your board.'],
   dupont: ['Long wires (20 cm)', 'Flexible wires with a pin at each end. They connect boards that lie side by side.', '20 cm, 10 pieces', 'One pack contains 10 wires.'],
 };
 

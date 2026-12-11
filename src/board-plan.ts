@@ -164,6 +164,8 @@ export class BoardPlan {
         '" height="32" rx="3" fill="#56616c"/>' +
         dot(mx, ay + 13, this.state[p.id] ? '#80c79a' : '#80a3ce', 7)
       );
+    if (p.t === 'pot')
+      return '<path d="M' + ax + ' ' + ay + 'v26" stroke="#2d6fd6" stroke-width="10"/>' + label(ax + 9, ay + 16, p.id);
     if (p.t === 'npn')
       return (
         '<path d="M' +

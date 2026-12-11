@@ -60,10 +60,10 @@ export function movePart(part: Part, dc: number, dr: number, rows = 30, db = 0):
     const rec = p as unknown as Record<string, string>, a = shiftHole(rec[ends[0]], dc, dr, rows, db), b = shiftHole(rec[ends[1]], dc, dr, rows, db);
     return a && b ? ({ ...p, [ends[0]]: a, [ends[1]]: b } as Part) : null;
   }
-  if (p.t !== 'npn' && p.t !== 'btn' && p.t !== 'chip' && p.t !== 'seg') return null;
+  if (p.t !== 'npn' && p.t !== 'pot' && p.t !== 'btn' && p.t !== 'chip' && p.t !== 'seg') return null;
   const board = p.board === undefined && !db ? undefined : (p.board ?? 1) + db;
   if (board !== undefined && board < 1) return null;
-  if (p.t === 'npn') {
+  if (p.t === 'npn' || p.t === 'pot') {
     const c = COLS.indexOf(p.col) + dc;
     if (c < 2 || c > 11) return null;
     return { ...p, col: COLS[c], row: p.row + dr, board };
@@ -120,6 +120,7 @@ export function partName(p: Part): string {
     case 'cap': return t('emmertje');
     case 'ldr': return t('lichtsensor');
     case 'seg': return t('cijferschermpje');
+    case 'pot': return t('draaiknop');
   }
 }
 const cap = (s: string): string => s.charAt(0).toUpperCase() + s.slice(1);
@@ -232,6 +233,7 @@ export function signature(p: Part): string {
     case 'seg': return 'seg:' + (p.board ?? 1) + ':' + p.row;
     case 'npn': return 'npn:' + nets(p).join('|');
     case 'power': return 'power:' + p.side;
+    case 'pot': return 'pot:' + nets(p).join('|');
   }
 }
 

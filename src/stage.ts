@@ -191,6 +191,7 @@ export class Stage {
       case 'cap': this.drawCap(part); break;
       case 'ldr': this.drawLdr(part); break;
       case 'seg': this.drawSeg(part); break;
+      case 'pot': this.drawPot(part); break;
     }
     return { part, step, group: this.group, mats: this.mats, hl: false };
   }
@@ -235,6 +236,16 @@ export class Stage {
     for (const x of [6.5, 9.5]) for (const r of [p.row, p.row + 2]) this.mesh(new T.BoxGeometry(0.22, 0.6, 0.22), this.mat(COL.metal), x + o, 0.12, r - 1);
     this.btnObjs[p.id] = this.mesh(new T.CylinderGeometry(0.75, 0.75, 0.5, 24), this.mat(p.id === 'B' ? COL.red : COL.blue), 8 + o, 1.05, p.row);
     if (this.edit) { const s = this.sprite(p.id, 1.25); s.position.set(8 + o, 2.4, p.row); this.group.add(s); }
+  }
+  /** De draaiknop: een blauw blokje over drie rijen met een witte knop erop. De streep wijst naar de stand. */
+  private drawPot(p: Extract<Part, { t: 'pot' }>): void {
+    const x = X[p.col] + ox(p.board), z = p.row + 1;
+    for (let i = 0; i < 3; i++) this.mesh(new T.CylinderGeometry(0.05, 0.05, 1.1, 8), this.mat(COL.metal), x, 0.33, p.row + i);
+    this.mesh(new T.BoxGeometry(2.2, 1.0, 3.0), this.mat(0x2d6fd6), x - 0.4, 1.3, z);
+    this.mesh(new T.CylinderGeometry(0.75, 0.75, 0.6, 24), this.mat(0xf2f2ef), x - 0.4, 2.1, z);
+    const turn = this.state[p.id] ? 0.6 : -0.6;
+    this.mesh(new T.BoxGeometry(0.16, 0.1, 1.2).rotateY(turn), this.mat(0x23272c), x - 0.4, 2.42, z);
+    if (this.edit) { const sp = this.sprite(p.id, 1.1); sp.position.set(x - 0.4, 3.2, z); this.group.add(sp); }
   }
   private drawNpn(p: Extract<Part, { t: 'npn' }>): void {
     const x = X[p.col] + ox(p.board), z = p.row;
@@ -547,7 +558,7 @@ export class Stage {
       case 'res': return [A, up(A, 0.8), up(B, 0.8), B];
       case 'led': { const c = A.clone().lerp(B, 0.5); return [A, A.clone().lerp(c, 0.55).setY(0.95), up(c, 1.7), B.clone().lerp(c, 0.55).setY(0.95), B]; }
       case 'chip': return [A, up(A, 1.2), up(B, 1.2), B];
-      case 'npn': return [A, up(A, 1.0), up(B, 1.0), B];
+      case 'npn': case 'pot': return [A, up(A, 1.0), up(B, 1.0), B];
       default: return [A, up(A, 0.5), up(B, 0.5), B];
     }
   }

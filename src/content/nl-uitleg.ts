@@ -135,6 +135,24 @@ export const uitleg: Record<string, Uitleg> = {
       VOEDING,
     ],
   },
+  'Het neuron met stroomremmen': {
+    intro: {
+      what: 'Je bouwt een neuron met stroomremmen in plaats van poortjes: elke ingang heeft zijn eigen gewicht, en een draaiknop kiest de drempel.',
+      happens: 'Met de knop laag is C alleen genoeg, of A en B samen. Met de knop hoog moet C meedoen, plus nog één ingang.',
+      plan: ['De vergelijker en zijn stroom.', 'Drie schakeldraadjes als ingangen.', 'Drie stroomremmen als gewichten naar rij 7.', 'De som naar de plus-ingang.', 'De draaiknop als drempel.', 'De uitgang, het lampje en de voeding.'],
+      learn: 'Hoe gewichten, een som en een drempel samen een neuron maken, zonder rekenblok.',
+    },
+    steps: [
+      ['In de LM393 zitten twee vergelijkers (comparators). Je gebruikt er één: die kijkt of de som hoger is dan de drempel.', 'Zonder vergelijker is er niemand die ja of nee zegt.'],
+      ['De LM393 krijgt plus op pootje 8 en min op pootje 4. De ingangen van de tweede vergelijker zet je vast op min.', 'Zonder stroom doet het blokje niets. Losse ingangen vangen storing op.'],
+      ['De schakeldraadjes zijn de ingangen van je neuron. In plus is de ingang 1, in min is hij 0.', 'Zonder ingangen heeft het neuron niets om op te tellen.'],
+      ['Elke ingang duwt stroom door zijn stroomrem naar rij 7. Hoe kleiner de stroomrem, hoe meer stroom: dat is het gewicht.', 'Zonder stroomremmen zou een ingang op plus en een op min kortsluiting maken.'],
+      ['Rij 7 is het gewogen gemiddelde van de ingangen: de som van het neuron, als spanning.', 'Zonder dit draadje weet de vergelijker niet wat de som is.'],
+      ['De draaiknop verdeelt de 5 volt: het middelste pootje geeft een spanning die jij kiest. Dat is de drempel.', 'Zonder drempel vergelijkt de vergelijker de som met niets, en doet het lampje raar.'],
+      ['De uitgang van de LM393 kan alleen naar min trekken. De stroomrem van 1k naar plus geeft het lampje stroom als de vergelijker loslaat.', 'Zonder die stroomrem blijft het lampje altijd uit.'],
+      VOEDING,
+    ],
+  },
   'Het neuron': {
     intro: {
       what: 'Je bouwt een neuron: het bouwsteentje van AI. Het heeft drie ingangen en zegt ja als er minstens twee aan staan. Zo\'n schakeling heet ook een meerderheidspoort.',

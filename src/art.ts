@@ -1,8 +1,8 @@
 /** Tekeningen van de echte onderdelen, zodat je ze herkent als je ze in je hand hebt. */
 import { t } from './i18n';
 
-const CHIP: Record<string, [label: string, legs: number]> = { c161: ['74HC161', 8], c4511: ['74HC4511', 8], c14: ['74HC14', 7], c4017: ['74HC4017', 8], c00: ['74HC00', 7], c08: ['74HC08', 7], c86: ['74HC86', 7], c74: ['74HC74', 7], c283: ['74HC283', 8], c555: ['NE555', 4], c32: ['74HC32', 7], c192: ['74HC192', 8], c193: ['74HC193', 8], c157: ['74HC157', 8], c138: ['74HC138', 8], c148: ['74HC148', 8], lcd: ['LCD 16×2', 8], c245: ['74HC245', 10], sram: ['AS6C1008', 16], eeprom: ['AT28C256', 14] };
-const KIND: Record<string, string> = { wire: 'wire', led: 'led', res: 'res', btn: 'btn', npn: 'npn', chip: 'chip', power: 'pwr', cap: 'cap', ldr: 'ldr', seg: 'seg' }
+const CHIP: Record<string, [label: string, legs: number]> = { c161: ['74HC161', 8], c4511: ['74HC4511', 8], c14: ['74HC14', 7], c4017: ['74HC4017', 8], c00: ['74HC00', 7], c08: ['74HC08', 7], c86: ['74HC86', 7], c74: ['74HC74', 7], c283: ['74HC283', 8], c555: ['NE555', 4], c32: ['74HC32', 7], c192: ['74HC192', 8], c193: ['74HC193', 8], c157: ['74HC157', 8], c138: ['74HC138', 8], c148: ['74HC148', 8], lcd: ['LCD 16×2', 8], c245: ['74HC245', 10], sram: ['AS6C1008', 16], eeprom: ['AT28C256', 14], c393: ['LM393', 4] };
+const KIND: Record<string, string> = { wire: 'wire', led: 'led', res: 'res', btn: 'btn', npn: 'npn', chip: 'chip', power: 'pwr', cap: 'cap', ldr: 'ldr', seg: 'seg', pot: 'pot' }
 
 const INK = 'var(--ink)', METAL = '#9aa1a9';
 const leg = (d: string) => '<path d="' + d + '" fill="none" stroke="' + METAL + '" stroke-width="3" stroke-linecap="round"/>';
@@ -33,6 +33,7 @@ const DRAW: Record<string, () => string> = {
   btn: () => leg('M40 30h-10v-8M80 30h10v-8M40 60h-10v8M80 60h10v8') + '<rect x="38" y="23" width="44" height="44" rx="4" fill="#20252b"/><circle cx="60" cy="45" r="13" fill="#3b7de2"/><circle cx="60" cy="45" r="13" fill="none" stroke="#1b4fa0" stroke-width="2"/>',
   npn: () => leg('M48 50v32M60 50v32M72 50v32') + '<path d="M40 52V30a20 20 0 0 1 40 0v22z" fill="#20252b"/><rect x="43" y="22" width="34" height="30" fill="#2f363e"/>' +
     '<text x="60" y="41" font-size="8" font-weight="700" fill="#e9eff4" text-anchor="middle" style="font-family:var(--mono)">BC547</text>',
+  pot: () => leg('M48 56v26M60 56v26M72 56v26') + '<rect x="38" y="30" width="44" height="28" rx="3" fill="#2d6fd6"/><circle cx="60" cy="32" r="14" fill="#f2f2ef" stroke="#c9ccd1" stroke-width="2"/><path d="M60 32l7-9" stroke="#20252b" stroke-width="3" stroke-linecap="round"/>',
   cer: () => leg('M52 45v38M68 45v38') + '<circle cx="60" cy="35" r="18" fill="#b97a3a"/><text x="60" y="39" text-anchor="middle">104</text>',
   cap: () => leg('M52 56v28M68 56v16') + '<rect x="42" y="10" width="36" height="48" rx="5" fill="#27425f"/><rect x="66" y="10" width="12" height="48" rx="3" fill="#c9d3dd"/>' +
     '<path d="M70 20h4M70 32h4M70 44h4" stroke="#27425f" stroke-width="2"/>' + sign(40, 84, '+') + sign(80, 76, '−'),

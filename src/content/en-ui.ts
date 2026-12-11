@@ -3138,4 +3138,5 @@ export const ui: Record<string, string> = {
   "Teken eerst iets.": "Draw something first.",
   "Mijn eigen netwerk in Schakel": "My own network in Schakel",
   "Teken eerst een paar voorbeelden.": "Draw a few examples first.",
+  "Alles kan op het scherm. Voor de bouwles Het neuron gebruik je een prikbord, drie knoppen, een lampje en twee blokjes. Voor Het neuron met stroomremmen komen er een vergelijker (LM393), een draaiknop en een paar stroomremmen bij.": "Everything works on screen. For the build lesson The neuron you use a board, three buttons, a light and two blocks. For The neuron with brakes you add a comparator (LM393), a knob and a few brakes.",
 };

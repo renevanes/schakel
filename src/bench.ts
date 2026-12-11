@@ -26,6 +26,7 @@ const chips: Record<string, string> = {
   '74HC245': 'c245',
   AS6C1008: 'sram',
   AT28C256: 'eeprom',
+  LM393: 'c393',
   '74HC148': 'c148',
   LCD1602: 'lcd',
 };
