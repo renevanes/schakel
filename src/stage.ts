@@ -1,3 +1,4 @@
+import { reducedMotion } from './display-settings';
 /**
  * De 3D-bouwweergave: een draaibaar prikbord met onderdelen.
  * Tekent wat core.ts beschrijft; hier staat geen kennis over de schakeling zelf.
@@ -14,7 +15,6 @@ const AMBER = 0xffb000;
 /** Borden liggen naast elkaar; elk bord is 19 breed, inclusief de rand. */
 const BOARD_W = 19;
 const ox = (board = 1) => (board - 1) * BOARD_W;
-const reduced = typeof matchMedia === 'function' && matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 interface Built { part: Part; step: number; group: T.Group; mats: T.MeshStandardMaterial[]; hl: boolean; ghost?: boolean }
 /** Wat het proefbord wil weten als je op het bord tikt of iets versleept. */
@@ -568,7 +568,7 @@ export class Stage {
     for (const f of this.flows) {
       if (f.total <= 0) continue;
       f.dots.forEach((d, i) => {
-        const at = ((reduced ? 0 : t * 0.006) + (i * f.total) / f.dots.length) % f.total;
+        const at = ((reducedMotion() ? 0 : t * 0.006) + (i * f.total) / f.dots.length) % f.total;
         let k = 1;
         while (k < f.cum.length - 1 && f.cum[k] < at) k++;
         const seg = f.cum[k] - f.cum[k - 1];
@@ -675,6 +675,7 @@ export class Stage {
   }
   private tick = (t: number): void => {
     this.raf = requestAnimationFrame(this.tick);
+    const reduced = reducedMotion();
     const c = this.cur, g = this.goal, k = reduced ? 1 : 0.14;
     for (const key of ['th', 'ph', 'r', 'x', 'z'] as const) c[key] += (g[key] - c[key]) * k;
     this.cam.position.set(c.x + c.r * Math.sin(c.ph) * Math.sin(c.th), c.r * Math.cos(c.ph), c.z + c.r * Math.sin(c.ph) * Math.cos(c.th));
