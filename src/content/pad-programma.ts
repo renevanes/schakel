@@ -145,7 +145,7 @@ export const PAD_PROGRAMMA: Record<string, PadProgramma> = {
       ['Een neuron bouwen dat met gewichten en een drempel ja of nee zegt, en uitleggen hoe lagen van neuronen samen meer kunnen, zoals plaatjes herkennen.', 'Build a neuron that says yes or no with weights and a threshold, and explain how layers of neurons can do more together, like recognising pictures.'],
       ['Zelf narekenen hoe een netwerk leert: de fout meten, bergafwaarts lopen met de juiste stapgrootte en terugrekenen naar elk gewicht.', 'Work out yourself how a network learns: measure the mistake, walk downhill with the right step size and work backwards to every weight.'],
       ['Uitleggen waarom je een AI toetst met voorbeelden die hij nooit zag, en wat overleren (overfitting) is.', 'Explain why you test an AI with examples it never saw, and what overfitting is.'],
-      ['Uitleggen hoe een taalmodel het volgende woord raadt, hoe een chatbot gemaakt wordt, en waarom hij soms dingen verzint.', 'Explain how a language model guesses the next word, how a chatbot is made, and why it sometimes makes things up.'],
+      ['Uitleggen hoe een taalmodel van binnen werkt: woorden als getallen, aandacht, blokken die je stapelt en kiezen met temperatuur, en waarom het soms dingen verzint.', 'Explain how a language model works inside: words as numbers, attention, stacked blocks and choosing with temperature, and why it sometimes makes things up.'],
       ['AI een programma laten schrijven en testen, en meepraten over privacy, nepbeelden, vooroordelen en stroomverbruik van AI.', 'Let AI write and test a program, and join the conversation about privacy, fakes, bias and the power use of AI.'],
     ],
     zo: [

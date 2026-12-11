@@ -55,6 +55,7 @@ export const GEWOON: string[] = [
   'vertraagd', 'vervanging', 'verzoeken', 'vloeiend', 'vloeit', 'voed', 'voetafdruk', 'volledig', 'volstaat', 'voorganger',
   'voorkomen', 'voorrangsterm', 'vormt', 'vraagteken', 'wachttijd', 'ware', 'warms', 'weerkaatst', 'weggeschoven', 'weghaalt',
   'afbouwen', 'analyse', 'approximation', 'benaderen', 'benaderingsstelling', 'berglandschap', 'bewerkingen', 'blijkt', 'classes', 'computation', 'dalletjes', 'daarover', 'decrease', 'dips', 'embarrassingly', 'error', 'gebruikelijke', 'getraind', 'grootte', 'klassen', 'krimpt', 'kromme', 'kwadraten', 'landscape', 'landschap', 'lineaire', 'maal', 'men', 'method', 'methode', 'methoden', 'methods', 'minimum', 'niet-lineaire', 'operations', 'optimalisatie', 'optimisation', 'opwarmen', 'overall', 'pass', 'praktijk', 'punishes', 'reasonable', 'redelijke', 'rekeneenheden', 'saddles', 'schedule', 'squared', 'squaring', 'straft', 'theorem', 'trained', 'trainingsstap', 'trapfunctie', 'typical', 'varianten', 'variants', 'voorspelling', 'vuistregel', 'zadels',
+  'arises', 'begrensd', 'beloont', 'berekeningen', 'beroemd', 'breedte', 'cite', 'citeren', 'computations', 'concatenated', 'connection', 'correct', 'decoding', 'dimensies', 'dimensions', 'documenten', 'documents', 'dull', 'geleerde', 'generation', 'geometry', 'gewogen', 'herhalende', 'herkenbaars', 'kapt', 'knowledge', 'leidt', 'limited', 'meegroeit', 'meetkunde', 'ongehinderd', 'picking', 'plattere', 'probability', 'recognisable', 'reduce', 'repetitive', 'research', 'rewards', 'saaie', 'samengevoegd', 'similarity', 'summarise', 'tidy', 'toegang', 'unhindered', 'verminderen', 'waarheid', 'waarschijnlijke', 'waarschijnlijkheid', 'weighted', 'woordparenmodel',
   'weglopen', 'wheelbase', 'wielafstand', 'wifichip', 'zelfbouwcomputers', 'zigzags', 'zigzagt',
 ];
 
@@ -69,5 +70,5 @@ export const NAMEN: string[] = [
   /* Formules van poorten met ingangen A, B en C (AB + BC + AC), en een hexadecimaal getal. */
   'AB', 'AC', 'BC', 'FF',
   /* Namen bij AI: een leermethode en de makers van terugrekenen. */
-  'Adam', 'Hinton', 'Williams', 'Rumelhart',
+  'Adam', 'Hinton', 'Williams', 'Rumelhart', 'Vaswani', 'ChatGPT', 'GPT',
 ];

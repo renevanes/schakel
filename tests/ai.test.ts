@@ -8,11 +8,11 @@ import { CHATBOT_START, CHATBOT_STEPS, FIT_TEST, FIT_TRAIN, LAYER_START, RULE_OR
 import { AI_PROGRAM, BIKE, CORPUS, INPUTS3, LEARN_START, MUSIC_WAIT, SORT_TASKS, bestQuantum, bigrams, compile, firstWords, followers, isMajority, learnStep, learnedRight, osStats, runLines, runProgram, schedule, setCode } from '../src/ai-core';
 
 describe('Van opdracht tot AI', () => {
-  it('heeft negentien kijklessen met uitleg, een proefje en vragen, in het Nederlands en het Engels', () => {
-    expect(AI_LESSONS).toHaveLength(19);
-    expect(new Set(AI_LESSONS.map((l) => l.slug)).size).toBe(19);
-    expect(new Set(AI_LESSONS.map((l) => l.widget.w)).size).toBe(19);
-    const src = readFileSync('src/ai.ts', 'utf8') + readFileSync('src/ai-motor.ts', 'utf8');
+  it('heeft vierentwintig kijklessen met uitleg, een proefje en vragen, in het Nederlands en het Engels', () => {
+    expect(AI_LESSONS).toHaveLength(24);
+    expect(new Set(AI_LESSONS.map((l) => l.slug)).size).toBe(24);
+    expect(new Set(AI_LESSONS.map((l) => l.widget.w)).size).toBe(24);
+    const src = readFileSync('src/ai.ts', 'utf8') + readFileSync('src/ai-motor.ts', 'utf8') + readFileSync('src/ai-taal.ts', 'utf8');
     for (const l of AI_LESSONS) {
       expect(l.slug).toMatch(/^ai-[a-z0-9-]+$/);
       expect(src, l.widget.w).toContain('\n  ' + l.widget.w + ': ');
@@ -159,5 +159,44 @@ describe('AI onder de motorkap: de proefjes', () => {
     const hits: number[][] = [];
     for (let a = 0; a <= MAT_MAX; a++) for (let b = 0; b <= MAT_MAX; b++) for (let c = 0; c <= MAT_MAX; c++) { const x = [a, b, c]; if (MAT_W.every((r, j) => r.reduce((s, w, i) => s + w * x[i], 0) === MAT_GOAL[j])) hits.push(x); }
     expect(hits).toEqual([[2, 1, 2]]);
+  });
+});
+
+describe('AI onder de motorkap: netwerken die praten', () => {
+  it('rekent met woorden: koning − man + vrouw is koningin, en meer', async () => {
+    const { WORD_VECS, wordSum, WORD_SUM_START, WORD_SUM_GOAL } = await import('../src/ai-core');
+    const ix = (s: string) => WORD_VECS.findIndex((x) => x.w[0] === s);
+    expect(wordSum(ix('koning'), ix('man'), ix('vrouw'))).toBe(ix('koningin'));
+    expect(wordSum(ix('prins'), ix('jongen'), ix('meisje'))).toBe(ix('prinses'));
+    expect(wordSum(ix('kitten'), ix('kat'), ix('hond'))).toBe(ix('puppy'));
+    expect(wordSum(...WORD_SUM_START)).not.toBe(WORD_SUM_GOAL);
+    expect(WORD_SUM_GOAL).toBe(ix('koningin'));
+  });
+  it('aandacht telt op tot 1 en hij kijkt het meest naar kat', async () => {
+    const { attention, ATTN_WORDS, ATTN_GOAL } = await import('../src/ai-core');
+    for (let i = 0; i < ATTN_WORDS.length; i++) expect(attention(i).reduce((a, b) => a + b, 0)).toBeCloseTo(1);
+    const a = attention(ATTN_GOAL).slice(0, ATTN_GOAL);
+    expect(a.indexOf(Math.max(...a))).toBe(1);
+    expect(ATTN_WORDS[1]).toEqual(['kat', 'cat']);
+    expect(ATTN_WORDS[ATTN_GOAL]).toEqual(['hij', 'it']);
+  });
+  it('de blokken maken de kansen steeds scherper, en tellen op tot 100', async () => {
+    const { BLOCK_STAGES } = await import('../src/ai-core');
+    for (const s of BLOCK_STAGES) expect(s.p.reduce((a, b) => a + b, 0)).toBe(100);
+    BLOCK_STAGES.forEach((s, i) => { if (i) expect(s.p[0]).toBeGreaterThan(BLOCK_STAGES[i - 1].p[0]); });
+  });
+  it('lage temperatuur kiest vijf keer hetzelfde, hoge temperatuur minstens drie woorden', async () => {
+    const { sampleWords, TEMPS } = await import('../src/ai-core');
+    expect(new Set(sampleWords(TEMPS[0], 1)).size).toBe(1);
+    const rounds = [1, 2, 3, 4, 5].map((r) => new Set(sampleWords(TEMPS[TEMPS.length - 1], r)).size);
+    expect(rounds.some((n) => n >= 3)).toBe(true);
+  });
+  it('het venster vindt de naam alleen als hij erin past, in beide talen', async () => {
+    const { windowAnswer, STORY, STORY_QUESTION, WINDOWS, STORY_NAME } = await import('../src/ai-core');
+    for (const k of [0, 1]) {
+      const r = WINDOWS.map((n) => windowAnswer(STORY[k], STORY_QUESTION[k], n));
+      expect(r[0].right).toBe(false);
+      expect(r[r.length - 1].answer).toBe(STORY_NAME);
+    }
   });
 });

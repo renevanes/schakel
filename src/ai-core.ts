@@ -248,3 +248,83 @@ export const CHAIN_DONE = 0.01;
 export const MAT_W = [[1, 2, 0], [0, 1, 3]];
 export const MAT_GOAL = [4, 7];
 export const MAT_MAX = 3;
+
+/* ---------- Woorden als getallen ---------- */
+/** Elk woord een rij van zes getallen: mens, koninklijk, vrouw, dier, jong, blaft. Op de kaart staat het op pos. */
+export interface WordVec { w: Words; v: number[]; pos: [number, number] }
+export const WORD_VECS: WordVec[] = [
+  { w: ['man', 'man'], v: [1, 0, 0, 0, 0, 0], pos: [30, 96] },
+  { w: ['vrouw', 'woman'], v: [1, 0, 1, 0, 0, 0], pos: [30, 40] },
+  { w: ['jongen', 'boy'], v: [1, 0, 0, 0, 1, 0], pos: [70, 106] },
+  { w: ['meisje', 'girl'], v: [1, 0, 1, 0, 1, 0], pos: [70, 50] },
+  { w: ['koning', 'king'], v: [1, 1, 0, 0, 0, 0], pos: [110, 86] },
+  { w: ['koningin', 'queen'], v: [1, 1, 1, 0, 0, 0], pos: [110, 30] },
+  { w: ['prins', 'prince'], v: [1, 1, 0, 0, 1, 0], pos: [150, 96] },
+  { w: ['prinses', 'princess'], v: [1, 1, 1, 0, 1, 0], pos: [150, 40] },
+  { w: ['kat', 'cat'], v: [0, 0, 0, 1, 0, 0], pos: [196, 40] },
+  { w: ['kitten', 'kitten'], v: [0, 0, 0, 1, 1, 0], pos: [222, 56] },
+  { w: ['hond', 'dog'], v: [0, 0, 0, 1, 0, 1], pos: [196, 96] },
+  { w: ['puppy', 'puppy'], v: [0, 0, 0, 1, 1, 1], pos: [222, 112] },
+];
+export const vecDist = (a: number[], b: number[]): number => Math.sqrt(a.reduce((s, v, i) => s + (v - b[i]) ** 2, 0));
+/** De woorden die het dichtst bij v liggen, zonder de woorden in skip. */
+export const nearestWords = (v: number[], skip: number[] = []): number[] => WORD_VECS.map((_, i) => i).filter((i) => !skip.includes(i)).sort((a, b) => vecDist(WORD_VECS[a].v, v) - vecDist(WORD_VECS[b].v, v) || a - b);
+/** a − b + c, en het woord dat daar het dichtst bij ligt. */
+export function wordSum(a: number, b: number, c: number): number {
+  const v = WORD_VECS[a].v.map((x, i) => x - WORD_VECS[b].v[i] + WORD_VECS[c].v[i]);
+  return nearestWords(v, [a, b, c])[0];
+}
+export const WORD_SUM_START: [number, number, number] = [4, 1, 0];
+export const WORD_SUM_GOAL = 5;
+
+/* ---------- Aandacht ---------- */
+/** Tien woorden, in beide talen op dezelfde plek: kat/cat op 1, mat op 5, hij/it op 7, moe/tired op 9. */
+export const ATTN_WORDS: Words[] = [['De', 'The'], ['kat', 'cat'], ['zat', 'sat'], ['op', 'on'], ['de', 'the'], ['mat', 'mat'], ['want', 'because'], ['hij', 'it'], ['was', 'was'], ['moe', 'tired']];
+/** Hoe goed woord i past bij een eerder woord j (de score vóór softmax). */
+const ATTN_SCORE: Record<number, Record<number, number>> = {
+  1: { 0: 1.5 }, 2: { 1: 3 }, 3: { 2: 2 }, 4: { 3: 1 }, 5: { 3: 2.5, 4: 1 }, 6: { 2: 1.5 },
+  7: { 1: 4, 5: 1.5 }, 8: { 7: 3 }, 9: { 7: 3, 1: 2.5 },
+};
+export const softmax = (xs: number[], temp = 1): number[] => { const m = Math.max(...xs), e = xs.map((x) => Math.exp((x - m) / temp)), s = e.reduce((a, b) => a + b, 0); return e.map((x) => x / s); };
+/** Hoeveel aandacht woord i geeft aan elk woord tot en met zichzelf. Samen 1. */
+export const attention = (i: number): number[] => softmax(Array.from({ length: i + 1 }, (_, j) => (j === i ? 1 : ATTN_SCORE[i]?.[j] ?? 0)));
+export const ATTN_GOAL = 7;
+
+/* ---------- Het transformerblok ---------- */
+/** De zin tot nu toe, en na elk blok de kansen op het volgende woord (in procenten). */
+export const BLOCK_CONTEXT: Words = ['De kat zat op de …', 'The cat sat on the …'];
+export const BLOCK_WORDS: Words[] = [['mat', 'mat'], ['bank', 'sofa'], ['stoel', 'chair'], ['kat', 'cat'], ['maan', 'moon']];
+export const BLOCK_STAGES: { name: Words; sees: Words; p: number[] }[] = [
+  { name: ['Alleen het laatste woord', 'Only the last word'], sees: ['de', 'the'], p: [20, 20, 20, 20, 20] },
+  { name: ['Na blok 1', 'After block 1'], sees: ['op de: een plek', 'on the: a place'], p: [30, 30, 25, 10, 5] },
+  { name: ['Na blok 2', 'After block 2'], sees: ['zat op de: iets om op te zitten', 'sat on the: something to sit on'], p: [40, 28, 27, 3, 2] },
+  { name: ['Na blok 3', 'After block 3'], sees: ['de kat zat op de: waar katten graag zitten', 'the cat sat on the: where cats like to sit'], p: [62, 20, 16, 1, 1] },
+];
+
+/* ---------- Kiezen met temperatuur ---------- */
+export const TEMP_CONTEXT: Words = BLOCK_CONTEXT;
+export const TEMP_WORDS: Words[] = [['mat', 'mat'], ['bank', 'sofa'], ['stoel', 'chair'], ['vensterbank', 'windowsill'], ['maan', 'moon']];
+/** De ruwe scores van het model (logits). */
+export const TEMP_LOGITS = [3, 2, 1.5, 1, -1];
+export const TEMPS = [0.1, 0.5, 1, 1.5, 2.5];
+/** Vijf keer kiezen met temperatuur t, met een vaste rij toevalsgetallen per ronde. */
+export function sampleWords(t: number, round: number, n = 5): number[] {
+  const p = softmax(TEMP_LOGITS, t);
+  let a = (round * 2654435761 + Math.round(t * 1000)) >>> 0;
+  const r = (): number => { a = (Math.imul(a ^ (a >>> 15), 2246822519) + 0x9e3779b9) >>> 0; return a / 4294967296; };
+  return Array.from({ length: n }, () => { let x = r(), k = 0; while (k < p.length - 1 && x >= p[k]) { x -= p[k]; k++; } return k; });
+}
+
+/* ---------- Geheugen en verzinnen ---------- */
+/** Een kort verhaal; daarna de vraag. Het model ziet alleen de laatste woorden die in zijn venster passen. */
+export const STORY: Words = ['Mijn kat heet Bram. Hij is oranje en slaapt graag. Gisteren lag hij de hele dag in de zon op het dak van de schuur.', 'My cat is called Bram. He is orange and likes to sleep. Yesterday he lay in the sun on the roof of the shed all day.'];
+export const STORY_QUESTION: Words = ['Hoe heet de kat?', 'What is the cat called?'];
+export const STORY_NAME = 'Bram', STORY_GUESS = 'Pluis';
+export const storyWords = (s: string): string[] => s.split(/\s+/).filter(Boolean);
+/** Wat het model antwoordt met een venster van n woorden (verhaal plus vraag). */
+export function windowAnswer(story: string, question: string, n: number): { seen: number; answer: string; right: boolean } {
+  const all = [...storyWords(story), ...storyWords(question)], seen = Math.max(0, all.length - n);
+  const right = all.slice(seen).some((x) => x.replace(/[.,]/g, '') === STORY_NAME);
+  return { seen, answer: right ? STORY_NAME : STORY_GUESS, right };
+}
+export const WINDOWS = [8, 16, 24, 32];
