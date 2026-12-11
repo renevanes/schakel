@@ -6,7 +6,7 @@ import { fold, newChips, pathLessons, priorTerms, related, search, searchItems, 
 import { TERM_MODULE } from './content/term-links';
 import { chipById } from './content/chips';
 import { DIEP_LESSONS } from './content/diep-lessen';
-import { chipLayers, chipLessonCard, chipPinout, pinText } from './chip-view';
+import { chipLayers, chipLessonCard, chipPinout, chipShort, pinText } from './chip-view';
 import type { Lesson } from './content/types';
 import { lang, t } from './i18n';
 import { icon } from './icons';
@@ -181,6 +181,6 @@ export function priorKnowledge(L: Lesson): string {
     .sort((a, b) => Number(L.names.includes(b.term)) - Number(L.names.includes(a.term))).slice(0, 4);
   if (!list.length) return '';
   return '<div class="prior"><b>' + icon('book') + t('Dit ken je al') + '</b><div class="row chips">' +
-    list.map(({ term, lesson }) => '<button class="pill term-chip" type="button" data-term="' + term + '">' + C.glossary[term].t + ' <small>' + t('les ') + lessonNo(lesson) + '</small></button>').join('') +
+    list.map(({ term, lesson }) => '<button class="pill term-chip" type="button" data-term="' + term + '">' + C.glossary[term].t + ' <small>' + (chipById(term) ? chipShort(chipById(term)!.type) + ' · ' : '') + t('les ') + lessonNo(lesson) + '</small></button>').join('') +
     '</div></div>';
 }

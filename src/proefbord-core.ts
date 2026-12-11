@@ -4,7 +4,8 @@
  * en hoe ver je bent met het nabouwen van een les.
  */
 import { CHIPS, PWR, W, allParts, buildNets, flowPaths, hidden, onBoard, parseHole, settle, terminals, type Circuit, type Hole, type Leds, type Mem, type Part, type State } from './core';
-import { t } from './i18n';
+import { lang, t } from './i18n';
+import { chipShortOf } from './content/chips';
 
 /** De voeding zit er al op, en plus en min zijn links en rechts onderaan verbonden. */
 export const BASE: Part[] = [PWR('L'), W('L+:30', 'R+:30'), W('L-:29', 'R-:29')];
@@ -114,7 +115,7 @@ export function partName(p: Part): string {
     case 'led': return t('lampje ') + (p.label ?? p.id);
     case 'btn': return t('knop ') + p.id;
     case 'npn': return t('stroomdeurtje');
-    case 'chip': return t('blokje ') + p.type;
+    case 'chip': return t('blokje ') + p.type + (chipShortOf(p.type, lang) ? ' (' + chipShortOf(p.type, lang) + ')' : '');
     case 'power': return t('voeding');
     case 'cap': return t('emmertje');
     case 'ldr': return t('lichtsensor');

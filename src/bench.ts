@@ -2,7 +2,10 @@ import type { Lesson } from './content/types';
 import { terminals, type Part } from './core';
 import { thumb } from './art';
 import { C } from './shared';
-import { t } from './i18n';
+import { lang, t } from './i18n';
+import { chipShort, chipTag } from './chip-view';
+import { chipByType } from './content/chips';
+import { icon } from './icons';
 
 const chips: Record<string, string> = {
   '74HC00': 'c00',
@@ -72,7 +75,9 @@ export function benchList(lesson: Lesson, compact = false): string {
   const had = Math.max(0, ...lesson.steps.filter((s) => s.kept).flatMap((s) => s.add.flatMap((p) => terminals(p).map((h) => h.board))));
   for (let b = had; b < (lesson.boards ?? 1); b++) count('bb', C.parts.bb.name, 0, C.parts.bb.what);
   lesson.steps.forEach((s, i) => { if (!s.kept) s.add.forEach((p) => add(p, i + 1, s.why)); });
-  if (compact) return '<ul class="bench-chips">' + [...rows.values()].map((row) => '<li title="' + C.parts[row.id].what.replace(/"/g, '&quot;') + '">' + row.image + '<span>' + row.qty + ' × ' + row.label + '</span></li>').join('') + '</ul>';
+  /* Een blokje zegt altijd wat het is, en je tikt het aan voor zijn chipscherm. */
+  const chip = (row: { label: string }) => chipByType(row.label);
+  if (compact) return '<ul class="bench-chips">' + [...rows.values()].map((row) => '<li title="' + C.parts[row.id].what.replace(/"/g, '&quot;') + '">' + row.image + (chip(row) ? chipTag(row.label, row.qty + ' × ') : '<span>' + row.qty + ' × ' + row.label + '</span>') + '</li>').join('') + '</ul>';
   return (
     '<ul class="bench-list">' +
     [...rows.values()]
@@ -84,13 +89,16 @@ export function benchList(lesson: Lesson, compact = false): string {
           row.qty +
           ' × ' +
           row.label +
-          '</b></summary><figure>' +
+          '</b>' +
+          (chip(row) ? ' <small class="chip-kid">' + chipShort(row.label) + '</small>' : '') +
+          '</summary><figure>' +
           row.image +
           '<figcaption>' +
           row.label +
           '</figcaption></figure><p>' +
-          C.parts[row.id].what +
+          (chip(row) ? chip(row)![lang].s : C.parts[row.id].what) +
           '</p>' +
+          (chip(row) ? '<p><button class="btn small" type="button" data-term="' + chip(row)!.id + '">' + icon('book') + t('Alles over de ') + row.label + t(', ook van binnen') + '</button></p>' : '') +
           (C.parts[row.id].url
             ? '<p><a href="' +
               C.parts[row.id].url +

@@ -8,6 +8,8 @@ import { realWorldIcon } from './real-world';
 import type { Lesson } from './content/types';
 import { SEGMENTS, terminals, type Leds, type Part } from './core';
 import { t } from './i18n';
+import { chipShort } from './chip-view';
+import { chipByType } from './content/chips';
 import { C, LED_CSS } from './shared';
 import { CHIP_PART, TERM_OF, ioRows, predictRows, stops, storyRows, type IoRow, type PCell } from './visuals-core';
 
@@ -63,7 +65,11 @@ export function partStrip(parts: Part[]): string {
     item.n++; items.set(key, item);
   }
   if (!items.size) return '';
-  return '<div class="grab"><span class="grab-title">' + t('Pak') + '</span>' + [...items.values()].map((i) => '<span class="grab-item">' + i.html + '<small>' + (i.n > 1 ? i.n + ' × ' : '') + i.label + '</small></span>').join('') + '</div>';
+  /* Een blokje zegt eronder wat het is, en is aan te tikken voor zijn chipscherm. */
+  return '<div class="grab"><span class="grab-title">' + t('Pak') + '</span>' + [...items.values()].map((i) => {
+    const chip = chipByType(i.label), body = i.html + '<small>' + (i.n > 1 ? i.n + ' × ' : '') + i.label + '</small>';
+    return chip ? '<button type="button" class="grab-item chip-grab" data-term="' + chip.id + '">' + body + '<small class="chip-kid">' + chipShort(i.label) + '</small></button>' : '<span class="grab-item">' + body + '</span>';
+  }).join('') + '</div>';
 }
 
 /** Voorlezen: de tekst van de kaart, zonder de knoppen. Werkt met de stem van het toestel, ook zonder internet. */

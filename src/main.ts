@@ -60,6 +60,7 @@ import { lessonGuide, $, C, LED_CSS, VERSION, install, uiIcon, lessonById, linkT
 import { newChipNote, priorKnowledge, renderGlossary, renderSearch, renderTerm, termSheet } from './begrippen';
 import { lang, setLang, t } from './i18n';
 import { answerButton, icon, watchIcons } from './icons';
+import { annotateChips } from './chip-view';
 import { rebuilt } from './content/nagebouwd';
 
 /** Eerlijk over de les: echt nagebouwd, of alleen op het scherm nagerekend. */
@@ -621,6 +622,9 @@ langButton.onclick = () => setLang(lang === 'nl' ? 'en' : 'nl');
 if ('serviceWorker' in navigator && import.meta.env.PROD && !/SchakelApp\//.test(navigator.userAgent)) navigator.serviceWorker.register('./sw.js').catch(() => { /* geen melding nodig */ });
 window.addEventListener('beforeinstallprompt', (e) => { e.preventDefault(); install.event = e as unknown as { prompt(): Promise<unknown> }; if (location.hash === '#meer') route(); });
 window.addEventListener('hashchange', route);
+/* Waar ook een chipnaam op het scherm komt: zet erachter wat de chip is (chip-view.ts). Eén keer per beeld, na de wijzigingen. */
+let chipFrame = 0;
+new MutationObserver(() => { if (!chipFrame) chipFrame = requestAnimationFrame(() => { chipFrame = 0; annotateChips(document.body); }); }).observe(document.body, { childList: true, subtree: true, characterData: true });
 void restoreGoogle().then(route);
 /* Met een Schakel-account: voortgang bijwerken. Kwam er iets bij van een ander toestel, dan tekenen overzichtspagina's opnieuw. */
 startSync(() => { if (['', '#start', '#voortgang', '#account', '#leren'].includes(location.hash)) route(); });
