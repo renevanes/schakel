@@ -1282,10 +1282,11 @@ fieldset.field-group .check { font-weight: 400; }
 .search-box > .ic { position: absolute; left: 12px; top: 50%; transform: translateY(-50%); width: 20px; height: 20px; color: var(--muted); pointer-events: none; }
 .search-box .search { padding-left: 42px; }
 .letters { display: flex; flex-wrap: wrap; gap: 4px; }
-.letters button { min-width: 36px; min-height: 36px; border-radius: 10px; border: 1px solid var(--line); background: var(--surface); font-weight: 700; padding: 0 8px; }
+.letters button { display: inline-flex; align-items: center; justify-content: center; gap: 6px; min-width: 36px; min-height: 44px; border-radius: 10px; border: 1px solid var(--line); background: var(--surface); font-weight: 700; padding: 0 8px; }
+.letters button > .ic { width: 18px; height: 18px; flex: none; }
 .letters button[aria-pressed="true"] { background: var(--brand); border-color: var(--brand); color: #fff; }
-.term-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 6px; }
-.term-grid .term-tile { padding: 8px 10px; }
+.term-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(150px, 100%), 1fr)); gap: 6px; }
+.term-grid .term-tile { min-width: 0; overflow-wrap: anywhere; padding: 8px 10px; }
 .term-tile { display: flex; flex-direction: column; gap: 2px; padding: 10px 12px; border-radius: 12px; border: 1px solid var(--line); background: var(--surface); color: var(--ink); text-decoration: none; min-height: 44px; }
 .term-tile:hover { border-color: var(--brand); }
 .term-tile small { color: var(--muted); }
