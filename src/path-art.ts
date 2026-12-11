@@ -69,6 +69,14 @@ const ART: Record<PathKey, string> = {
     '<g stroke="#9aa7b3" stroke-width="1.6" opacity=".8">' + [40, 70, 100].flatMap((y1) => [52, 88].map((y2) => '<path d="M30 ' + y1 + 'L80 ' + y2 + '"/>')).join('') + [52, 88].map((y) => '<path d="M80 ' + y + 'L130 70"/>').join('') + '</g>' +
     [40, 70, 100].map((y) => '<circle cx="30" cy="' + y + '" r="9" fill="#2b3640"/>').join('') + [52, 88].map((y) => '<circle cx="80" cy="' + y + '" r="10" fill="#0f7c86"/>').join('') +
     leds([130], 70, ['#ffc23a']),
+  /* Een open pc-kast met moederbord, geheugenlatjes, een koeler en een schroevendraaier. */
+  samenstellen:
+    '<rect x="30" y="12" width="96" height="100" rx="6" fill="#2b3640"/><rect x="38" y="20" width="80" height="84" rx="3" fill="#1f5c45"/>' +
+    '<circle cx="66" cy="44" r="14" fill="#8c939b"/><circle cx="66" cy="44" r="6" fill="#c9ccd1"/>' +
+    '<rect x="90" y="28" width="5" height="34" rx="1" fill="#2f9e57"/><rect x="100" y="28" width="5" height="34" rx="1" fill="#2f9e57"/>' +
+    '<rect x="44" y="74" width="68" height="10" rx="2" fill="#22262b"/><rect x="50" y="90" width="40" height="5" rx="2" fill="#e6c25a"/>' +
+    '<path d="M140 104l34-34" stroke="#c4501b" stroke-width="9" stroke-linecap="round"/><path d="M174 70l14-14" stroke="#9aa7b3" stroke-width="4" stroke-linecap="round"/>' +
+    leds([108], 98, ['#2fb457']),
 };
 
 /** Het plaatje van een pad, als losse SVG. Het is versiering: de naam van het pad staat er altijd naast. */

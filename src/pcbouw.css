@@ -1,0 +1,23 @@
+/* Pc samenstellen: de proefjes op het scherm. */
+.pcb-sort, .pcb-match { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+.pcb-sort li, .pcb-match li { display: flex; flex-direction: column; gap: 6px; padding: 8px; border: 1px solid var(--line); border-radius: 10px; }
+.pcb-sort li.ok, .pcb-match li.ok { border-color: var(--ok); } .pcb-sort li.bad, .pcb-match li.bad { border-color: var(--plus); }
+.pcb-match label { display: flex; flex-direction: column; gap: 6px; }
+.pcb-match li, .pcb-match label { min-width: 0; }
+.pcb-match select { min-height: 44px; font: inherit; width: 100%; max-width: 100%; text-overflow: ellipsis; }
+.pcb-bins { display: grid; grid-template-columns: 1fr 1fr; gap: 4px; }
+.pcb-bins .chip { display: flex; align-items: center; justify-content: center; gap: 6px; border-radius: 12px; }
+.pcb-bins .chip svg { width: 16px; height: 16px; }
+@media (min-width: 700px) { .pcb-sort li { flex-direction: row; align-items: center; justify-content: space-between; } .pcb-bins { flex: 0 0 260px; } }
+.pcb-socket svg { width: 100%; max-width: 220px; display: block; }
+.pcb-socket .sock { fill: #2b3640; stroke: #9aa7b3; stroke-width: 2; }
+.pcb-socket .cpu { fill: #1f5c45; stroke: #143d2e; stroke-width: 2; }
+.pcb-socket .ihs { fill: #c9ccd1; }
+.pcb-socket .tri { fill: #e6c25a; }
+.pcb-socket .paste { fill: #8c939b; opacity: .9; }
+.pcb-slots { display: flex; gap: 10px; align-items: stretch; }
+.pcb-cpu { display: grid; place-items: center; width: 64px; border-radius: 8px; background: #2b3640; color: #fff; font-weight: 700; }
+.pcb-slot { display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 6px; border: 1.5px solid var(--line); border-radius: 8px; background: var(--surface); color: var(--ink); cursor: pointer; min-width: 44px; }
+.pcb-slot i { display: block; width: 14px; height: 120px; border-radius: 3px; background: var(--line); }
+.pcb-slot.on i { background: #2f9e57; }
+.pcb-slot.on { border-color: var(--brand); }

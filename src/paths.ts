@@ -11,9 +11,10 @@ import { PICO_CHAPTERS, PICO_LESSONS } from './content/pico-lessen';
 import { ESP32_CHAPTERS, ESP32_LESSONS } from './content/esp32-lessen';
 import { PC_CHAPTER, PC_CHAPTER_ID, PC_LESSONS, type PcLesson, type Words } from './content/pc-lessen';
 import { AI_CHAPTER, AI_CHAPTER_ID, AI_LESSONS } from './content/ai-lessen';
+import { PCB_CHAPTER, PCB_CHAPTER_ID, PCB_LESSONS } from './content/pcbouw-lessen';
 import { lang, t } from './i18n';
 
-export type PathKey = 'computer' | 'programmeren' | 'robots' | 'sensoren' | 'pico' | 'esp32' | 'ai';
+export type PathKey = 'computer' | 'programmeren' | 'robots' | 'sensoren' | 'pico' | 'esp32' | 'ai' | 'samenstellen';
 
 export interface PathDef {
   key: PathKey;
@@ -80,6 +81,12 @@ export const PATHS: PathDef[] = [
     needs: t('Alles kan op het scherm. Voor de bouwles Het neuron gebruik je een prikbord, drie knoppen, een lampje en twee blokjes.'),
     learn: t('Hoe woorden code worden, hoe je laptop veel programma’s tegelijk draait en hoe AI leert, zodat je AI laat programmeren en zelf controleert.'), after: ['jouw-programma'],
   },
+  {
+    key: 'samenstellen', title: t('Pc samenstellen'), sub: t('Zelf een echte pc in elkaar zetten, stap voor stap'), icon: 'tools',
+    chapters: [PCB_CHAPTER_ID], planned: [],
+    needs: t('Alles kan eerst op het scherm. Om echt te bouwen heb je de onderdelen van een pc nodig, een kruiskopschroevendraaier en de handleiding van je moederbord.'),
+    learn: t('Hoe je veilig een processor, geheugen, SSD en voeding in een kast zet, de eerste keer opstart en het besturingssysteem installeert.'), after: [],
+  },
 ];
 
 export const pathOf = (key: string): PathDef | undefined => PATHS.find((p) => p.key === key);
@@ -112,6 +119,7 @@ export interface KijkChapter { id: number; chapter: { key: string; title: Words;
 export const KIJK: KijkChapter[] = [
   { id: PC_CHAPTER_ID, chapter: PC_CHAPTER, lessons: PC_LESSONS },
   { id: AI_CHAPTER_ID, chapter: AI_CHAPTER, lessons: AI_LESSONS },
+  { id: PCB_CHAPTER_ID, chapter: PCB_CHAPTER, lessons: PCB_LESSONS },
 ];
 export const kijkItems = (k: KijkChapter): PathItem[] => k.lessons.map((l) => ({ slug: l.slug, title: w(l.title), goal: w(l.goal), href: '#' + l.slug, chapter: { key: k.chapter.key, title: w(k.chapter.title), sub: w(k.chapter.sub), icon: k.chapter.icon } }));
 /** De kijklessen Van jouw computer naar je laptop als lessen in het pad. */
