@@ -1424,4 +1424,11 @@ button.badge:focus-visible { outline: 3px solid var(--brand); outline-offset: 2p
 
 /* Navigatielabels blijven bij grotere tekst leesbaar op een smal scherm. */
 :root:is([data-text-size="large"], [data-text-size="largest"]) .tabs a { min-width: 0; overflow-wrap: anywhere; }
-@media (max-width: 360px) { :root:is([data-text-size="large"], [data-text-size="largest"]) .tabs a { font-size: min(.8125rem, 13px); padding-inline: 1px; } }
+@media (max-width: 360px) {
+  :root:is([data-text-size="large"], [data-text-size="largest"]) .tabs a {
+    flex-basis: 0; font-size: min(.8125rem, 13px); padding-inline: 1px;
+  }
+  /* Geef de langere labels meer plaats, zonder de tikhoogte te verkleinen. */
+  :root:is([data-text-size="large"], [data-text-size="largest"]) .tabs a[data-tab="bestellen"] { flex-grow: 1.12; }
+  :root:is([data-text-size="large"], [data-text-size="largest"]) .tabs a[data-tab="begrippen"] { flex-grow: 1.25; }
+}
