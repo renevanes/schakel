@@ -75,7 +75,7 @@ export const niveausEn: LevelTexts = {
     maker: { learn: 'The 74HC283 4-bit binary full adder with fast carry, and how to cascade it.', snap: 'The 74HC283 has internal carry-lookahead, so it is faster than four separate full adders. C4 is carry-out; connect it to C0 of a second chip for 8 bits.' },
   },
   'cijfers-op-een-schermpje': {
-    bouwer: { learn: 'A decoder translates a binary number into the seven segments of a digit.', snap: 'The 74HC4511 takes a four-bit number (0 to 9) and switches on the right segments a to g. Each segment is an LED with its own resistor.' },
+    bouwer: { learn: 'A decoder translates a binary number into the seven segments of a digit.', snap: 'The 74HC4511 takes a four-bit number (0 to 9) and switches on the right segments a to g. Each segment is an LED. Here all segments share one resistor, in their common minus connection.' },
     maker: { learn: 'The 74HC4511 BCD-to-7-segment latch/decoder/driver on a common-cathode display.', snap: 'The 4511 only shows BCD 0 to 9; codes 10 to 15 blank the display. LE latches the input, BI blanks the display and LT lights all segments for testing.' },
   },
   'het-lampje-dat-onthoudt': {
@@ -126,7 +126,7 @@ export const niveausEn: LevelTexts = {
     maker: { learn: 'Dividing whole numbers with remainder by repeated subtraction, using the ALU carry-out as a comparator.', snap: 'For A − B in two’s complement, C4 = 1 exactly when A ≥ B (no borrow). That is the stop condition. The number of cycles is the quotient, so O(n); real processors divide by shifting and subtracting, like long division, in O(bits) steps.' },
   },  'drie-cijfers-op-een-rij': {
     bouwer: { learn: 'You turn a binary number into decimal by counting: a copy counts down, three decade counters count up.', snap: 'The copy (two 74HC193) takes over the counter and counts down on a fast clock. At every step three 74HC192 count up, and after 9 they give their neighbour a tick. At 0 the 74HC4511s take over the digit and hold it.' },
-    maker: { learn: 'Binary-to-BCD conversion by counting down, with a cascade of 74HC192 decade counters and latched 74HC4511 decoders.', snap: 'The conversion takes n clock cycles plus three for loading and clearing, so at most 258 on a 555 of a few kHz. LE on the borrow output keeps you from seeing the intermediate states.' },
+    maker: { learn: 'Binary-to-BCD conversion by counting down, with a cascade of 74HC192 decade counters and latched 74HC4511 decoders.', snap: 'The conversion takes n clock cycles plus three for loading and clearing, so at most 258 on a 555 of about 700 Hz: roughly 0.4 s at most. LE on the borrow output keeps you from seeing the intermediate states.' },
   },  'de-rekenmachine-van-255': {
     bouwer: { learn: 'An instruction register remembers which operation you chose: two bits for +, −, × and ÷.', snap: 'Four buttons go through OR gates to two bits: Subtract and Multiply. A 74HC74 clocks those bits in as soon as you press a button. The control reads the register instead of the old switch leads.' },
     maker: { learn: 'A 2-bit instruction register with an encoder, replacing manual mode lines.', snap: 'The OR encoder supplies the opcode and a strobe (any key) that clocks both D flip-flops; the opcode is stable before the clock edge, and bounce keeps clocking in the same value. 00 = ADD, 10 = SUB, 01 = MUL, 11 = DIV: the control decodes the opcode into control signals.' },

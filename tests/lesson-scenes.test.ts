@@ -36,6 +36,9 @@ describe('visuele lessen',()=>{
     expect(sceneReading('de-teller',{tick:true},{Q4:1,Q1:1})).toMatchObject({output:9});
     expect(sceneReading('de-rekenmachine',{A4:true,B4:true},{C4:1})).toMatchObject({output:16});
     expect(sceneReading('eerste-programma',{},{A0:1,A1:1,D1:1})).toMatchObject({input:3,output:2});
+    expect(sceneReading('de-teller-zonder-chip',{S:true},{D1:1,D2:1})).toMatchObject({input:1,output:3});
+    expect(sceneReading('de-volle-opteller-zonder-chip',{A:true,B:true,C:true},{D1:1,D2:1})).toMatchObject({output:3});
+    expect(sceneReading('een-geheugen-met-twee-plekken',{A:true},{D1:1,D2:0,D3:0})).toMatchObject({output:0});
   });
   it('geeft alle acht hoofdstukken elk drie beelden met een tekstalternatief',()=>{
     for(const ch of course) for(let i=0;i<3;i++) expect(stepPicture(ch.key,i)).toContain('<figcaption>');

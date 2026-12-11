@@ -210,7 +210,7 @@ export const lessons4: Record<string, LessonText> = {
     ],
     deeper: [
       ['Why exactly 255?', 'With eight lights you make 256 different numbers. The smallest is 0, so the biggest is 255. Eight bits together are called a byte.'],
-      ['What comes next?', 'This becomes the calculating heart of your big calculator. Later it gets a memory for the answer, digits on displays and a ticker for multiplying and dividing. Multiplying is adding again and again, dividing is subtracting again and again. Those lessons are still to come.'],
+      ['What comes next?', 'This becomes the calculating heart of your big calculator. Later it gets a memory for the answer, digits on displays and a ticker for multiplying and dividing. Multiplying is adding again and again, dividing is subtracting again and again. You build that in the next lessons.'],
       ['Two blocks, one adder', 'Pin 9 of the first 74HC283 is the carry output, pin 7 of the second is the carry input. The wire from g20 to d49 connects them. Pin 7 of the first is connected to the Subtract wire, so it adds 1 when you subtract. That 1 only belongs there once, so the second adder does not get it.'],
       ['The red light', 'The light of 256 hangs on pin 9 of the second adder. When adding it means: the answer is bigger than 255. When subtracting it is on if B fits in A, and off if the answer drops below zero. That is how a calculator can tell when to stop dividing.'],
       ['A long board', 'This lesson uses 57 rows. A board with 830 holes has 63. On some boards the plus and minus rows are split halfway. The two long wires on the left from row 26 to row 36 bridge that split.'],

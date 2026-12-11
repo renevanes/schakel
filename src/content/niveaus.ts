@@ -81,7 +81,7 @@ export const niveausNl: LevelTexts = {
     maker: { learn: 'De 74HC283 4-bit binary full adder met fast carry, en hoe je hem cascadeert.', snap: 'De 74HC283 heeft intern carry-lookahead, dus hij is sneller dan vier losse full adders. C4 is de carry-out; die koppel je aan C0 van een tweede chip voor 8 bits.' },
   },
   'cijfers-op-een-schermpje': {
-    bouwer: { learn: 'Een decoder vertaalt een binair getal naar de zeven segmenten van een cijfer.', snap: 'De 74HC4511 krijgt een getal van vier bits (0 tot 9) en zet de juiste segmenten a tot g aan. Elk segment is een LED met een eigen weerstand.' },
+    bouwer: { learn: 'Een decoder vertaalt een binair getal naar de zeven segmenten van een cijfer.', snap: 'De 74HC4511 krijgt een getal van vier bits (0 tot 9) en zet de juiste segmenten a tot g aan. Elk segment is een LED. Hier delen alle segmenten één weerstand, in hun gezamenlijke min-aansluiting.' },
     maker: { learn: 'De 74HC4511 BCD-naar-7-segment-decoder/driver met latch en een ingang om alles te doven, op een display met gemeenschappelijke kathode.', snap: 'De 4511 toont alleen BCD 0 tot 9; codes 10 tot 15 geven een leeg display. Met LE kun je de ingang vastzetten, met BI het display doven en met LT alle segmenten testen.' },
   },
   'het-lampje-dat-onthoudt': {
@@ -132,7 +132,7 @@ export const niveausNl: LevelTexts = {
     maker: { learn: 'Delen van hele getallen met rest via herhaald aftrekken, met de carry-out van de ALU als vergelijker.', snap: 'Bij A − B via tweecomplement is C4 = 1 precies als A ≥ B (geen borrow). Dat is de stopconditie. Het aantal cycli is het quotiënt, dus O(n); echte processors delen door te schuiven en af te trekken, zoals een staartdeling, in O(bits) stappen.' },
   },  'drie-cijfers-op-een-rij': {
     bouwer: { learn: 'Een binair getal maak je decimaal door te tellen: een kopie telt af, drie tientellers tellen op.', snap: 'De kopie (twee 74HC193) neemt de teller over en telt af op een snelle klok. Bij elke stap tellen drie 74HC192 op, die na 9 hun buurman een tik geven. Op 0 nemen de 74HC4511’s het cijfer over en houden het vast.' },
-    maker: { learn: 'Binair-naar-BCD-conversie door af te tellen, met een cascade van 74HC192 decadetellers en gelatchte 74HC4511-decoders.', snap: 'De conversie kost n klokcycli plus drie voor laden en wissen, dus maximaal 258 op een 555 van een paar kHz. LE op de borrow-uitgang voorkomt dat je de tussenstanden ziet.' },
+    maker: { learn: 'Binair-naar-BCD-conversie door af te tellen, met een cascade van 74HC192 decadetellers en gelatchte 74HC4511-decoders.', snap: 'De conversie kost n klokcycli plus drie voor laden en wissen, dus maximaal 258 op een 555 van ongeveer 700 Hz: hooguit zo’n 0,4 s. LE op de borrow-uitgang voorkomt dat je de tussenstanden ziet.' },
   },  'de-rekenmachine-van-255': {
     bouwer: { learn: 'Een opdrachtregister onthoudt welke bewerking je koos: twee bits voor +, −, × en ÷.', snap: 'Vier knoppen gaan via OF-poorten (OR) naar twee bits: Aftrekken en Keer. Een 74HC74 klokt die bits in zodra je een knop indrukt. De besturing leest het register in plaats van de oude schakeldraadjes.' },
     maker: { learn: 'Een 2-bit instructieregister met encoder, als vervanging van handmatige mode-lijnen.', snap: 'De OR-encoder levert de opcode en een strobe (any-key) die beide D-flipflops klokt; de opcode is stabiel vóór de klokflank, en dender klokt steeds dezelfde waarde in. 00 = ADD, 10 = SUB, 01 = MUL, 11 = DIV: de besturing decodeert de opcode tot stuursignalen.' },
