@@ -52,3 +52,23 @@ describe('de leerpaden', () => {
     expect(currentPath(nl, { done: {} }).key).toBe('computer');
   });
 });
+
+describe('het opleidingsprogramma per pad', () => {
+  it('geeft elk pad een uitgebreide omschrijving in twee talen, zonder leeftijden', async () => {
+    const { PAD_PROGRAMMA } = await import('../src/content/pad-programma');
+    for (const p of PATHS) {
+      const g = PAD_PROGRAMMA[p.key];
+      expect(g, p.key).toBeTruthy();
+      expect(g.kun.length, p.key).toBeGreaterThanOrEqual(4);
+      const all = [g.intro, g.zo, g.voorkennis, ...g.kun];
+      for (const [nl, en] of all) {
+        expect(nl.length, p.key).toBeGreaterThan(20);
+        expect(en.length, p.key).toBeGreaterThan(20);
+        expect(nl + ' ' + en, p.key).not.toMatch(/\d+\s*(jaar|years?)\b|vanaf \d|from age/i);
+        expect(nl.trim(), p.key).toMatch(/[.?!]$/);
+      }
+      expect(g.intro[0].length, p.key).toBeGreaterThan(200);
+      for (const k of g.verder) { expect(PATHS.some((x) => x.key === k), k).toBe(true); expect(k).not.toBe(p.key); }
+    }
+  });
+});

@@ -2884,4 +2884,9 @@ export const ui: Record<string, string> = {
   "Tik nog een keer om je niveau te wisselen.": "Tap again to change your level.",
   "Opwarmer: een machine met vier opdrachten": "Warm-up: a machine with four instructions",
   "Kijk wat er gebeurt als je dezelfde machine een andere volgorde geeft. In dit hoofdstuk bouw je hem zelf.": "See what happens when you give the same machine a different order. In this chapter you build it yourself.",
+  "Wat je leert": "What you learn",
+  "Na dit pad kun je": "After this path you can",
+  "Zo leer je": "How you learn",
+  "Voorkennis": "What you need to know first",
+  "Daarna verder": "Where to go next",
 };
