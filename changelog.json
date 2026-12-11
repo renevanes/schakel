@@ -1,5 +1,12 @@
 [
   {
+    "version": "0.142",
+    "date": "2026-12-11",
+    "changes": [
+      "Rekenen met lampjes is geen apart pad meer, maar een extra route in Computer bouwen, met de Rekenspeelplaats erbij."
+    ]
+  },
+  {
     "version": "0.141",
     "date": "2026-12-11",
     "changes": [
