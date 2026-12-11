@@ -112,6 +112,7 @@ const glossary: Record<string, [string, string | null, string | null, string, st
   poort: ['Logic gate', 'gatekeeper', null, 'A circuit that answers a yes-or-no question.', 'A gate has inputs and an output that are 0 or 1. All the calculating in a computer is built from gates.'],
   nand: ['NAND gate', null, null, 'Says yes, except when both inputs say yes.', 'NOT-AND. The output is 0 only when all inputs are 1. With nothing but NAND gates you can make every other gate.'],
   and: ['AND gate', null, null, 'Only says yes when both inputs say yes.', 'The output is 1 only when all inputs are 1. Inside a chip it is a NAND followed by an inverter.'],
+  or: ['OR gate', null, null, 'Says yes when at least one of the inputs says yes.', 'The output is 0 only when all inputs are 0. An OR gate is a NOR gate with an inverter behind it. The 74HC32 chip has four of them.'],
   xor: ['XOR gate', null, null, 'Says yes when exactly one of the two inputs says yes.', 'Exclusive OR. The output is 1 when the inputs differ. When adding, XOR gives the digit of the sum.'],
   chip: ['Chip', 'black block', 'chip', 'A block with legs. Inside there are lots and lots of tiny valves.', 'Officially: integrated circuit (IC). The 74HC series contains ready-made gates and works on 2 to 6 V.'],
   pin: ['Pin', 'leg', 'pin', 'Every leg of a block has a number and a job.', 'Count from the notch: pin 1 is at the top left, then go counterclockwise. So the highest pin is at the top right, opposite pin 1.'],

@@ -1,0 +1,175 @@
+/**
+ * De rekenkern van de begrippenlijst en de zoekfunctie, zonder pagina erbij zodat de tests hem kunnen nalopen.
+ * - welke begrippen er in een stuk tekst staan,
+ * - in welke les een begrip voor het eerst wordt uitgelegd, en in welke lessen je het daarna tegenkomt,
+ * - welke begrippen samenhangen,
+ * - zoeken door begrippen, lessen, theorie en onderdelen.
+ */
+import { TERM_INTRO, TERM_MODULE, TERM_RELATED, TERM_WORDS } from './content/term-links';
+import type { TheoryModule } from './content/theorie';
+import type { Content, Lesson } from './content/types';
+
+export type Lang = 'nl' | 'en';
+
+/* ---------- Begrippen in een tekst ---------- */
+const matchers = new Map<string, { re: RegExp; key: Map<string, string>; original: Map<string, string> }>();
+/** Hoofdletterwoorden (NOR, EN, LED) tellen alleen in hoofdletters, zodat het Nederlandse "en" of "of" in een zin niet meedoet. */
+export const caseOk = (found: string, form: string): boolean => (form === form.toUpperCase() && /\p{Lu}/u.test(form) ? found === form : true);
+
+export function termMatcher(glossary: Content['glossary'], lang: Lang): { re: RegExp; key: Map<string, string>; original: Map<string, string> } {
+  const cacheKey = lang + Object.keys(glossary).length;
+  const hit = matchers.get(cacheKey);
+  if (hit) return hit;
+  const key = new Map<string, string>(), original = new Map<string, string>();
+  for (const [id, w] of Object.entries(TERM_WORDS)) if (glossary[id]) for (const form of w[lang]) { key.set(form.toLowerCase(), id); original.set(form.toLowerCase(), form); }
+  const forms = [...key.keys()].sort((a, b) => b.length - a.length).map((f) => f.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'));
+  const made = { re: new RegExp('(?<![\\p{L}\\p{N}-])(' + forms.join('|') + ')(?![\\p{L}\\p{N}-])', 'giu'), key, original };
+  matchers.set(cacheKey, made);
+  return made;
+}
+
+/** Alle begrippen in een tekst: aantikbare woorden ([[woord|begrip]]) en losse woorden uit het woordenboek. */
+export function findTerms(text: string, glossary: Content['glossary'], lang: Lang): Set<string> {
+  const found = new Set<string>();
+  for (const m of text.matchAll(/\[\[[^|\]]+\|([^|\]]+)/g)) if (glossary[m[1]]) found.add(m[1]);
+  for (const m of text.matchAll(/data-term="([^"]+)"/g)) if (glossary[m[1]]) found.add(m[1]);
+  const plain = text.replace(/\[\[([^|\]]+)\|[^\]]+\]\]/g, '$1').replace(/<[^>]+>/g, ' ');
+  const { re, key, original } = termMatcher(glossary, lang);
+  for (const m of plain.matchAll(re)) {
+    const low = m[0].toLowerCase(), id = key.get(low);
+    if (id && caseOk(m[0], original.get(low) ?? m[0])) found.add(id);
+  }
+  return found;
+}
+
+/* ---------- Lessen in de volgorde van het pad ---------- */
+/** De lessen zoals je ze op het pad tegenkomt: hoofdstuk voor hoofdstuk, binnen een hoofdstuk in de volgorde van de lijst. */
+export function pathLessons(content: Content): Lesson[] {
+  return content.chapters.flatMap((ch) => content.lessons.filter((l) => l.chapter === ch.id));
+}
+
+/** Alle tekst die je in een les leest, zonder de theoriekaarten. */
+export function lessonText(L: Lesson): string {
+  return [L.title, L.goal, L.tryText, L.snap, L.predict.q, L.predict.why, ...L.predict.opts, ...L.steps.flatMap((s) => [s.text, s.why ?? '']),
+    L.intro?.what ?? '', L.intro?.happens ?? '', L.intro?.learn ?? '', ...(L.intro?.plan ?? []), ...L.deeper.flatMap((d) => [d.h, d.p])].join('\n');
+}
+export const moduleText = (m: TheoryModule): string => [m.title, m.sub, ...m.cards.flatMap((c) => [c.h, c.p]), ...m.quiz.flatMap((q) => [q.q, q.why])].join('\n');
+
+export interface TermPlace { lesson: Lesson; at: number }
+export interface TermMap {
+  /** De les waarin een begrip voor het eerst wordt uitgelegd. */
+  intro: Map<string, TermPlace>;
+  /** Per begrip de lessen waarin je het tegenkomt, in de volgorde van het pad. */
+  seen: Map<string, Lesson[]>;
+  /** Per les de begrippen die erin voorkomen. */
+  used: Map<number, Set<string>>;
+}
+
+/**
+ * Waar elk begrip voor het eerst wordt uitgelegd: de eerste les op het pad die het als nieuw begrip noemt (names),
+ * waar de theoriemodule bij hoort, of die in TERM_INTRO staat.
+ */
+export function termMap(content: Content, modules: TheoryModule[], lang: Lang): TermMap {
+  const lessons = pathLessons(content), at = new Map(lessons.map((l, i) => [l.slug, i]));
+  const intro = new Map<string, TermPlace>(), seen = new Map<string, Lesson[]>(), used = new Map<number, Set<string>>();
+  const offer = (id: string, slug: string | undefined): void => {
+    const i = slug === undefined ? undefined : at.get(slug);
+    if (i === undefined || !content.glossary[id]) return;
+    const now = intro.get(id);
+    if (!now || i < now.at) intro.set(id, { lesson: lessons[i], at: i });
+  };
+  for (const L of lessons) for (const id of L.names) offer(id, L.slug);
+  for (const [id, slug] of Object.entries(TERM_INTRO)) offer(id, slug);
+  for (const [id, mod] of Object.entries(TERM_MODULE)) offer(id, modules.find((m) => m.slug === mod)?.lesson);
+  for (const L of lessons) {
+    const text = lessonText(L) + '\n' + modules.filter((m) => m.lesson === L.slug).map(moduleText).join('\n');
+    const ids = findTerms(text, content.glossary, lang);
+    for (const id of L.names) ids.add(id);
+    used.set(L.id, ids);
+    for (const id of ids) { const list = seen.get(id) ?? []; list.push(L); seen.set(id, list); }
+  }
+  return { intro, seen, used };
+}
+
+/** Begrippen die in een les voorkomen maar pas in een latere les worden uitgelegd. */
+export function usedTooEarly(map: TermMap, lessons: Lesson[]): { lesson: Lesson; term: string; intro?: Lesson }[] {
+  const out: { lesson: Lesson; term: string; intro?: Lesson }[] = [];
+  lessons.forEach((L, i) => {
+    for (const id of map.used.get(L.id) ?? []) {
+      const first = map.intro.get(id);
+      if (!first || first.at > i) out.push({ lesson: L, term: id, intro: first?.lesson });
+    }
+  });
+  return out;
+}
+
+/** Begrippen uit eerdere lessen die in deze les terugkomen: de voorkennis voor het lesbegin. */
+export function priorTerms(map: TermMap, L: Lesson, lessons: Lesson[]): { term: string; lesson: Lesson }[] {
+  const here = lessons.indexOf(L);
+  return [...(map.used.get(L.id) ?? [])]
+    .map((id) => ({ id, first: map.intro.get(id) }))
+    .filter((x): x is { id: string; first: TermPlace } => !!x.first && x.first.at < here)
+    .sort((a, b) => b.first.at - a.first.at)
+    .map((x) => ({ term: x.id, lesson: x.first.lesson }));
+}
+
+/** Begrippen die samenhangen, in beide richtingen. */
+export function related(id: string, glossary: Content['glossary']): string[] {
+  const out = new Set(TERM_RELATED[id] ?? []);
+  for (const [other, list] of Object.entries(TERM_RELATED)) if (list.includes(id)) out.add(other);
+  out.delete(id);
+  return [...out].filter((x) => glossary[x]);
+}
+
+/* ---------- Zoeken ---------- */
+export type HitKind = 'begrip' | 'les' | 'theorie' | 'onderdeel';
+export interface SearchItem { kind: HitKind; key: string; title: string; sub: string; href: string; words: string; body: string }
+export interface Hit extends SearchItem { score: number }
+
+/** Kleine letters, zonder accenten, zodat "bèta" ook "beta" vindt. */
+export const fold = (s: string): string => s.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/<[^>]+>/g, ' ').replace(/\[\[([^|\]]+)\|[^\]]+\]\]/g, '$1');
+
+export function searchItems(content: Content, modules: TheoryModule[], lang: Lang): SearchItem[] {
+  const items: SearchItem[] = [];
+  for (const [id, g] of Object.entries(content.glossary)) items.push({ kind: 'begrip', key: id, title: g.t, sub: g.kid ?? '', href: '#begrip-' + id, words: [g.t, g.kid ?? '', ...(TERM_WORDS[id]?.[lang] ?? [])].join(' '), body: g.s + ' ' + g.x });
+  for (const L of pathLessons(content)) items.push({ kind: 'les', key: L.slug, title: L.title, sub: L.tech, href: '#les-' + L.id, words: L.title + ' ' + L.tech, body: lessonText(L) });
+  for (const m of modules) items.push({ kind: 'theorie', key: m.slug, title: m.title, sub: m.sub, href: '#theorie-' + m.slug, words: m.title + ' ' + m.sub, body: moduleText(m) });
+  for (const [id, p] of Object.entries(content.parts)) items.push({ kind: 'onderdeel', key: id, title: p.name, sub: p.spec ?? '', href: '#bestellen-' + id, words: p.name, body: p.what + ' ' + (p.note ?? '') });
+  return items;
+}
+
+/** Elk zoekwoord moet ergens staan. Treffers in de naam tellen zwaarder dan in de tekst; begrippen komen bij gelijke stand eerst. */
+export function search(items: SearchItem[], query: string): Hit[] {
+  const words = fold(query).split(/\s+/).filter((w) => w.length > 0);
+  if (!words.length) return [];
+  const rank: Record<HitKind, number> = { begrip: 3, les: 2, theorie: 1, onderdeel: 0 };
+  const hits: Hit[] = [];
+  for (const it of items) {
+    /* Bij een begrip telt het gewone woord (stroomrem) even zwaar als de echte naam (weerstand). */
+    const titles = [it.title, ...(it.kind === 'begrip' && it.sub ? [it.sub] : [])].map(fold), name = fold(it.words + ' ' + it.sub), body = fold(it.body);
+    let score = 0, all = true;
+    for (const w of words) {
+      const start = new RegExp('(^|[^a-z0-9])' + w.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'));
+      if (titles.some((x) => x === w)) score += 100;
+      else if (titles.some((x) => start.test(x))) score += 40;
+      else if (name.includes(w)) score += 20;
+      else if (new RegExp('(^|[^a-z0-9])' + w.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + '([a-z]{0,2})?($|[^a-z0-9])').test(body)) score += 5;
+      else { all = false; break; }
+    }
+    if (all) hits.push({ ...it, score: score * 10 + rank[it.kind] });
+  }
+  return hits.sort((a, b) => b.score - a.score || a.title.localeCompare(b.title));
+}
+
+/** Een stukje tekst rond het eerste zoekwoord, voor onder een treffer. */
+export function snippet(body: string, query: string, size = 110): string {
+  const plain = body.replace(/\[\[([^|\]]+)\|[^\]]+\]\]/g, '$1').replace(/<[^>]+>/g, '').replace(/\s+/g, ' ').trim();
+  const w = fold(query).split(/\s+/).find(Boolean) ?? '';
+  const i = w ? fold(plain).indexOf(w) : -1;
+  if (i < 0) return plain.length > size ? plain.slice(0, size).replace(/\s\S*$/, '') + ' …' : plain;
+  const from = Math.max(0, i - 40);
+  let part = plain.slice(from, from + size);
+  if (from > 0) part = '… ' + part.replace(/^\S*\s/, '');
+  if (from + size < plain.length) part = part.replace(/\s\S*$/, '') + ' …';
+  return part;
+}

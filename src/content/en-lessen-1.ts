@@ -258,7 +258,7 @@ export const lessons1: Record<string, LessonText> = {
     deeper: [
       ['This is inside a chip', 'A chip is a block with lots of these gatekeepers inside, made of valves you can only see under a microscope. In the next lesson you use one.'],
       ['Why does the light go out?', 'Two open transistors in a row form a path to minus with only 0.2 to 0.4 V across it. An LED needs 2 V to glow, so it gets nothing anymore.'],
-      ['Further along the Make your own chips route', 'With one transistor you make a NOT. Put two transistors side by side instead of in a row and you get a NOR. With nothing but NAND gates you can build every other gate, and so a whole computer.'],
+      ['Further along the Make your own chips route', 'With one transistor you make an inverter. Put two transistors side by side instead of in a row and you get yet another gatekeeper. With nothing but NAND gates you can build every other gate, and so a whole computer.'],
     ],
   },
   'het-geheime-slot': {

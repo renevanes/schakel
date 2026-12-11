@@ -319,7 +319,7 @@ export function renderProefbord(start: number | { lesson: Lesson; mode: 'bouw' |
       case 'led': return t('Geeft licht als de stroom van het lange pootje (plus) naar het korte pootje (min) loopt. Tik eerst op het gaatje voor het lange pootje.');
       case 'btn': return t('Verbindt zijn bovenste en onderste pootjes zolang je hem indrukt. Hij staat over de gleuf in het midden, in kolom e en f.');
       case 'npn': return t('Een schakelaar zonder knop. Een klein stroompje op de middelste poot laat stroom door van de bovenste naar de onderste poot. Drie pootjes onder elkaar.');
-      case 'chip': return (p.type === '74HC08' ? t('Vier EN-poorten in één blokje. ') : p.type === '74HC00' ? t('Vier NIET-EN-poorten in één blokje. ') : p.type === '74HC86' ? t('Vier XOR-poorten in één blokje: de uitgang is 1 als precies één ingang 1 is. ') : '') +
+      case 'chip': return (p.type === '74HC08' ? t('Vier EN-poorten in één blokje. ') : p.type === '74HC00' ? t('Vier NIET-EN-poorten in één blokje. ') : p.type === '74HC86' ? t('Vier ANDERS-poorten (XOR) in één blokje: de uitgang is 1 als precies één ingang 1 is. ') : '') +
         t('Een blokje staat over de gleuf, met pootje 1 bij het kuiltje in kolom e. Het hoogste pootje gaat naar plus, het pootje linksonder naar min.');
       case 'cap': return t('Een emmertje voor stroom: het loopt vol en weer leeg. Bij een groot emmertje gaat het lange pootje naar plus.');
       case 'ldr': return t('Een stroomrem die verandert met het licht. Veel licht: weinig remmen.');

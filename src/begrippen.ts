@@ -1,0 +1,154 @@
+/**
+ * De begrippenlijst, het scherm per begrip, de zoekfunctie en het uitlegvel dat opent als je op een woord tikt.
+ * De rekenkern (welke begrippen waar staan, zoeken) staat in begrippen-core.ts.
+ */
+import { fold, pathLessons, priorTerms, related, search, searchItems, snippet, termMap, type HitKind, type SearchItem, type TermMap } from './begrippen-core';
+import { TERM_MODULE } from './content/term-links';
+import type { Lesson } from './content/types';
+import { lang, t } from './i18n';
+import { icon } from './icons';
+import { $, C, linkTerms, view } from './shared';
+import { theoryParts } from './theory';
+
+const modules = () => theoryParts().flatMap((p) => p.modules);
+let mapCache: TermMap | null = null, itemCache: SearchItem[] | null = null;
+const map = (): TermMap => (mapCache ??= termMap(C, modules(), lang));
+const items = (): SearchItem[] => (itemCache ??= searchItems(C, modules(), lang));
+const esc = (s: string): string => s.replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]!);
+
+/** Het nummer van een les zoals het op het voorblad staat. */
+const lessonNo = (L: Lesson): number => C.lessons.indexOf(L) + 1;
+const lessonLink = (L: Lesson, cls = 'term-les'): string => '<a class="' + cls + '" href="#les-' + L.id + '"><span class="pill">' + t('Les ') + lessonNo(L) + '</span> ' + L.title + '</a>';
+/** De beginletter voor de index. Begint een begrip met een cijfer, dan staat het onder #. */
+const letterOf = (id: string): string => { const c = fold(C.glossary[id].t).charAt(0).toUpperCase(); return /[A-Z]/.test(c) ? c : '#'; };
+const sortedTerms = (): string[] => Object.keys(C.glossary).sort((a, b) => fold(C.glossary[a].t).localeCompare(fold(C.glossary[b].t), lang));
+
+function termTile(id: string, withText = false): string {
+  const g = C.glossary[id];
+  return '<a class="term-tile" href="#begrip-' + id + '"><b>' + g.t + '</b>' + (g.kid ? '<small>' + g.kid + '</small>' : '') + (withText ? '<span>' + g.s + '</span>' : '') + '</a>';
+}
+function searchBox(value: string, placeholder: string): string {
+  return '<form class="search-box" role="search" data-search>' + icon('search') + '<label class="sr" for="q">' + t('Zoeken') + '</label><input class="search" id="q" type="search" enterkeyhint="search" placeholder="' + placeholder + '" autocomplete="off" value="' + esc(value) + '"></form>';
+}
+
+/* ================= De index: A tot Z ================= */
+let letter = '';
+export function renderGlossary(): void {
+  const ids = sortedTerms(), letters = [...new Set(ids.map(letterOf))];
+  view.innerHTML = '<section class="stack"><h1>' + t('Begrippen') + '</h1><p class="lead">' + t('Elk woord in gewone taal, met waar je het leert en waar het mee samenhangt.') + '</p>' +
+    searchBox('', t('Zoek een woord, bijvoorbeeld stroomrem')) +
+    '<nav class="letters" aria-label="' + t('Beginletter') + '"><button type="button" data-letter="" aria-pressed="' + (letter === '') + '">' + t('Alle') + '</button>' +
+    letters.map((l) => '<button type="button" data-letter="' + l + '" aria-pressed="' + (letter === l) + '">' + l + '</button>').join('') + '</nav>' +
+    '<div class="term-grid" id="glist"></div><p class="note" id="gmore"></p></section>';
+  const input = $<HTMLInputElement>('#q');
+  const draw = (): void => {
+    const q = fold(input.value.trim());
+    const shown = ids.filter((id) => {
+      if (q) { const g = C.glossary[id]; return fold(g.t + ' ' + (g.kid ?? '') + ' ' + g.s).includes(q); }
+      return !letter || letterOf(id) === letter;
+    });
+    $('#glist').innerHTML = shown.length ? shown.map((id) => termTile(id, !!(q || letter))).join('') : '<p class="note">' + t('Dit woord staat er nog niet in. Probeer een ander woord.') + '</p>';
+    $('#gmore').innerHTML = q ? '<a href="#zoeken?q=' + encodeURIComponent(input.value.trim()) + '">' + icon('search') + t('Zoek ook in lessen, theorie en onderdelen') + '</a>' : '';
+    view.querySelectorAll<HTMLElement>('[data-letter]').forEach((b) => b.setAttribute('aria-pressed', String(!q && b.dataset.letter === letter)));
+  };
+  input.oninput = draw;
+  $<HTMLFormElement>('[data-search]').onsubmit = (e) => { e.preventDefault(); if (input.value.trim()) location.hash = '#zoeken?q=' + encodeURIComponent(input.value.trim()); };
+  view.onclick = (e) => {
+    const b = (e.target as HTMLElement).closest<HTMLElement>('[data-letter]');
+    if (!b) return;
+    letter = b.dataset.letter!; input.value = ''; draw();
+  };
+  draw();
+}
+
+/* ================= Eén begrip ================= */
+type TermTab = 'uitleg' | 'lessen' | 'samen';
+export function renderTerm(id: string): void {
+  const g = C.glossary[id];
+  if (!g) { location.replace('#begrippen'); return; }
+  const m = map(), first = m.intro.get(id)?.lesson, seen = (m.seen.get(id) ?? []).filter((L) => L !== first), rel = related(id, C.glossary);
+  const mod = TERM_MODULE[id] ? modules().find((x) => x.slug === TERM_MODULE[id]) : undefined;
+  const ids = sortedTerms(), at = ids.indexOf(id), prev = ids[at - 1], next = ids[at + 1];
+  let tab: TermTab = 'uitleg';
+  const panel = (): string => {
+    if (tab === 'lessen') return (first ? '<h2>' + t('Hier leer je het') + '</h2>' + lessonLink(first, 'term-les main') : '<p class="note">' + t('Dit begrip krijgt nog geen eigen les. De uitleg hiernaast is alles wat je nodig hebt.') + '</p>') +
+      (seen.length ? '<h2>' + t('Hier kom je het weer tegen') + '</h2><div class="term-lessons">' + seen.map((L) => lessonLink(L)).join('') + '</div>' : '') +
+      (mod ? '<h2>' + t('Theorie met proefjes') + '</h2><a class="term-les" href="#theorie-' + mod.slug + '">' + icon('book') + mod.title + '</a>' : '');
+    if (tab === 'samen') return rel.length ? '<p class="note">' + t('Deze begrippen horen erbij. Tik erop voor hun eigen uitleg.') + '</p><div class="term-grid">' + rel.map((r) => termTile(r, true)).join('') + '</div>' : '<p class="note">' + t('Nog geen verwante begrippen.') + '</p>';
+    return linkTerms('<p class="lead">' + g.s + '</p><h2>' + t('Hoe het precies zit') + '</h2><p>' + g.x + '</p>' +
+      (mod ? '<h2>' + t('Uitgebreide uitleg') + '</h2><ol class="term-cards">' + mod.cards.map((c) => '<li><b>' + c.h + '</b> ' + c.p + '</li>').join('') + '</ol>' +
+        '<a class="btn" href="#theorie-' + mod.slug + '">' + icon('book') + t('Probeer het met proefjes') + '</a>' : ''), [id]);
+  };
+  const tabs: [TermTab, string][] = [['uitleg', icon('book') + t('Uitleg')], ['lessen', icon('list') + t('In de lessen')], ['samen', icon('share') + t('Hangt samen met')]];
+  view.innerHTML = '<section class="stack term-page"><a class="back" href="#begrippen">' + t('← Begrippen') + '</a><p class="kicker">' + t('Begrip') + '</p><h1>' + g.t + '</h1>' +
+    (g.kid ? '<p class="note">' + t('In de lessen noemen we dit: ') + '<b>' + g.kid + '</b></p>' : '') +
+    (first ? '<p class="note">' + t('Eerst uitgelegd in ') + lessonLink(first) + '</p>' : '') +
+    '<div class="term-tabs" role="tablist">' + tabs.map(([k, label]) => '<button type="button" role="tab" data-tab="' + k + '" aria-selected="' + (k === tab) + '">' + label + '</button>').join('') + '</div>' +
+    '<div class="card stack" id="tpanel" role="tabpanel"></div>' +
+    '<nav class="row term-nav">' + (prev ? '<a class="btn" href="#begrip-' + prev + '">' + icon('back') + C.glossary[prev].t + '</a>' : '<span></span>') + (next ? '<a class="btn" href="#begrip-' + next + '">' + C.glossary[next].t + icon('next') + '</a>' : '') + '</nav></section>';
+  const draw = (): void => {
+    $('#tpanel').innerHTML = panel();
+    view.querySelectorAll<HTMLElement>('[data-tab]').forEach((b) => b.setAttribute('aria-selected', String(b.dataset.tab === tab)));
+  };
+  view.onclick = (e) => {
+    const b = (e.target as HTMLElement).closest<HTMLElement>('[role="tab"][data-tab]');
+    if (b) { tab = b.dataset.tab as TermTab; draw(); }
+  };
+  draw();
+}
+
+/* ================= Zoeken ================= */
+const GROUPS: [HitKind, () => string][] = [['begrip', () => t('Begrippen')], ['les', () => t('Lessen')], ['theorie', () => t('Theorie')], ['onderdeel', () => t('Onderdelen')]];
+const PER_GROUP = 6;
+export function renderSearch(): void {
+  const q0 = decodeURIComponent(/[?&]q=([^&]*)/.exec(location.hash)?.[1] ?? '');
+  const open = new Set<HitKind>();
+  view.innerHTML = '<section class="stack"><h1>' + t('Zoeken') + '</h1>' + searchBox(q0, t('Zoek een woord, les of onderdeel')) + '<div id="sresults" class="stack" aria-live="polite"></div></section>';
+  const input = $<HTMLInputElement>('#q');
+  const draw = (): void => {
+    const q = input.value.trim(), hits = search(items(), q);
+    if (!q) { $('#sresults').innerHTML = '<p class="note">' + t('Zoek in alle begrippen, lessen, theorie en onderdelen. Alles staat in de site zelf, dus het werkt ook zonder internet.') + '</p>'; return; }
+    if (!hits.length) { $('#sresults').innerHTML = '<p class="note">' + t('Niets gevonden. Probeer een ander of korter woord.') + '</p><a class="btn" href="#begrippen">' + t('Bekijk alle begrippen') + '</a>'; return; }
+    $('#sresults').innerHTML = GROUPS.map(([kind, name]) => {
+      const list = hits.filter((h) => h.kind === kind);
+      if (!list.length) return '';
+      const show = open.has(kind) ? list : list.slice(0, PER_GROUP);
+      return '<section class="card stack search-group"><h2>' + name() + ' <span class="pill">' + list.length + '</span></h2>' +
+        show.map((h) => '<a class="hit" href="' + h.href + '"><b>' + (h.kind === 'les' ? t('Les ') + lessonNo(C.lessons.find((l) => l.slug === h.key)!) + ' · ' : '') + h.title + '</b>' + (h.sub ? '<small>' + h.sub + '</small>' : '') + '<span>' + esc(snippet(h.kind === 'begrip' ? C.glossary[h.key].s : h.body, q)) + '</span></a>').join('') +
+        (list.length > show.length ? '<button class="link" type="button" data-all="' + kind + '">' + t('Toon alle ') + list.length + '</button>' : '') + '</section>';
+    }).join('');
+  };
+  input.oninput = () => { open.clear(); history.replaceState(null, '', '#zoeken' + (input.value.trim() ? '?q=' + encodeURIComponent(input.value.trim()) : '')); draw(); };
+  $<HTMLFormElement>('[data-search]').onsubmit = (e) => { e.preventDefault(); input.blur(); };
+  view.onclick = (e) => {
+    const b = (e.target as HTMLElement).closest<HTMLElement>('[data-all]');
+    if (b) { open.add(b.dataset.all as HitKind); draw(); }
+  };
+  draw();
+  if (!q0) input.focus();
+}
+
+/* ================= Het uitlegvel ================= */
+/** Vult het uitlegvel voor een begrip: uitleg, waar je het leerde, verwante begrippen en de weg naar het hele verhaal. */
+export function termSheet(id: string): string {
+  const g = C.glossary[id], first = map().intro.get(id)?.lesson, here = /^#les-(\d+)/.exec(location.hash)?.[1];
+  const rel = related(id, C.glossary).slice(0, 6);
+  return '<p class="note">' + t('Zo heet het echt') + '</p><h2 id="sheet-title">' + g.t + '</h2>' +
+    (g.kid ? '<p class="note">' + t('In de lessen noemen we dit: ') + g.kid + '.</p>' : '') +
+    '<p>' + g.s + '</p><p class="x">' + g.x + '</p>' +
+    (first && String(first.id) !== here ? '<p class="note">' + t('Uitgelegd in ') + lessonLink(first) + '</p>' : first ? '<p class="note">' + t('Dit leer je in deze les.') + '</p>' : '') +
+    (rel.length ? '<div class="sheet-rel"><b>' + t('Hangt samen met') + '</b><div class="row chips">' + rel.map((r) => '<button class="pill term-chip" type="button" data-term="' + r + '">' + C.glossary[r].t + '</button>').join('') + '</div></div>' : '') +
+    '<div class="row"><a class="btn" id="sheet-learn" href="#begrip-' + id + '">' + icon('book') + t('Alles over ') + g.t + '</a><button class="btn primary" id="sheet-close" type="button">' + t('Sluiten') + '</button></div>';
+}
+
+/* ================= Voorkennis bij het lesbegin ================= */
+/** De begrippen uit eerdere lessen die in deze les terugkomen, als aantikbare kaartjes. */
+export function priorKnowledge(L: Lesson): string {
+  /* Eerst wat deze les verder uitbouwt (names), daarna de rest. De waarden van stroomremmen laten we weg: die staan in de bouwstappen. */
+  const list = priorTerms(map(), L, pathLessons(C)).filter((p) => !/^r\d/.test(p.term))
+    .sort((a, b) => Number(L.names.includes(b.term)) - Number(L.names.includes(a.term))).slice(0, 4);
+  if (!list.length) return '';
+  return '<div class="prior"><b>' + icon('book') + t('Dit ken je al') + '</b><div class="row chips">' +
+    list.map(({ term, lesson }) => '<button class="pill term-chip" type="button" data-term="' + term + '">' + C.glossary[term].t + ' <small>' + t('les ') + lessonNo(lesson) + '</small></button>').join('') +
+    '</div></div>';
+}
