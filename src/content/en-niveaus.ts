@@ -221,5 +221,25 @@ export const niveausEn: LevelTexts = {
     bouwer: { learn: 'A 2-bit Johnson counter (ring counter with inverted feedback) with decoding.', snap: 'D0 = NOT Q1 and D1 = Q0 give the sequence 00, 10, 11, 01. Each state is recognised by an AND of two outputs. Only one bit changes per tick (Gray-like), so the decoding gives no glitches.' },
     maker: { learn: 'A 2-bit Johnson counter with 2-input AND decoding, the principle of the CD4017/74HC4017.', snap: 'An n-stage Johnson counter has 2n states; decoding each state only needs two adjacent bits. The 4017 has extra logic that corrects invalid states.' },
   },
+  'de-kiezer-zonder-chip': {
+    bouwer: { learn: 'A 2-to-1 multiplexer from NAND gates: Y = NAND(NAND(A, NOT S), NAND(B, S)).', snap: 'The NAND-NAND form equals AND-OR: (A · ¬S) + (B · S). The inverter is a NAND with both inputs joined.' },
+    maker: { learn: 'A 2:1 mux in NAND-NAND logic, one bit of the 74HC157.', snap: 'Four gates, two gate delays from data to output and three from S. Mux trees are the basis of register files and ALU operand selection.' },
+  },
+  'de-vertaler-zonder-chip': {
+    bouwer: { learn: 'A 2-to-4 decoder: each output is an AND of the inputs or their inverses.', snap: 'Y0 = ¬A·¬B, Y1 = A·¬B, Y2 = ¬A·B, Y3 = A·B. Each output is one minterm; exactly one is true.' },
+    maker: { learn: 'A 2:4 decoder with active-high outputs, a scaled-down 74HC138.', snap: 'The 74HC138 is a 3:8 decoder with active-low outputs and three enable inputs (¬E1, ¬E2, E3), so you can cascade decoders up to 1-of-32.' },
+  },
+  'de-toetsenchip-zonder-chip': {
+    bouwer: { learn: 'A 4-to-2 priority encoder: A1 = K2 + K3, A0 = K3 + K1·¬K2.', snap: 'You make the priority term K1·¬K2 with three NAND gates (inverter, NAND, inverter). Without priority, K1+K2 would give the invalid number 3.' },
+    maker: { learn: 'A priority encoder with NAND priority and OR outputs, a scaled-down 74HC148.', snap: 'The 74HC148 has active-low inputs and outputs, plus GS (group select) and EO (enable out) for cascading. Here K0 is implicit: no key gives 00, which you would tell apart with GS.' },
+  },
+  'het-cijferblokje-zonder-chip': {
+    bouwer: { learn: 'A BCD-to-7-segment decoder for 0 to 3, with its own formula per segment.', snap: 'a = d = B ∨ ¬A, b = 1, c = A ∨ ¬B, e = ¬A, f = ¬(A ∨ B), g = B (A is the 1, B the 2). Each formula follows from a truth table per segment.' },
+    maker: { learn: 'Segment decoding with minimal logic per segment, a scaled-down 74HC4511.', snap: 'With Karnaugh maps you minimise each segment. The 4511 also has a latch (LE), lamp test (¬LT), blanking (¬BI) and NPN emitter followers that deliver ~25 mA per segment.' },
+  },
+  'het-poortje-zonder-chip': {
+    bouwer: { learn: 'An open-collector bus with pull-up: two senders with enable, one receiver.', snap: 'Each sender pulls the bus low with an NPN when Bit · Open = 1. The pull-up makes the bus high at rest. That is a wired-OR of the senders (active low), and the 74HC14 inverts it.' },
+    maker: { learn: 'Open-collector wired-OR as a model for tri-state bus sharing (74HC245).', snap: 'A real tri-state output has a PMOS and NMOS that can both be off (high impedance). The 245 has DIR and ¬OE; bus contention (two drivers active) causes short-circuit current. I²C uses open drain precisely for safe multi-master.' },
+  },
 
 };

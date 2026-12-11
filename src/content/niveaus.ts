@@ -227,5 +227,25 @@ export const niveausNl: LevelTexts = {
     bouwer: { learn: 'Een Johnson-teller (ringteller met omgekeerde terugkoppeling) van 2 bits met decodering.', snap: 'D0 = NIET Q1 en D1 = Q0 geeft de reeks 00, 10, 11, 01. Elke stand wordt herkend door een EN van twee uitgangen. Er verandert per tik maar één bit (Gray-achtig), dus de decodering geeft geen glitches.' },
     maker: { learn: 'Een 2-bit Johnson-teller met 2-input AND-decodering, het principe van de CD4017/74HC4017.', snap: 'Een n-traps Johnson-teller heeft 2n toestanden; decodering per toestand vraagt alleen twee aangrenzende bits. De 4017 heeft extra logica die ongeldige toestanden corrigeert.' },
   },
+  'de-kiezer-zonder-chip': {
+    bouwer: { learn: 'Een 2-naar-1-multiplexer uit NEN-poorten: Y = NEN(NEN(A, NIET S), NEN(B, S)).', snap: 'De NEN-NEN-vorm is gelijk aan EN-OF: (A · ¬S) + (B · S). De omkeerder is een NEN met beide ingangen samen.' },
+    maker: { learn: 'Een 2:1-mux in NAND-NAND-logica, één bit van de 74HC157.', snap: 'Vier poorten, twee poortvertragingen van data naar uitgang en drie van S. Mux-bomen vormen de basis van registerbestanden en ALU-operandselectie.' },
+  },
+  'de-vertaler-zonder-chip': {
+    bouwer: { learn: 'Een 2-naar-4-decoder: elke uitgang is een EN van de ingangen of hun omgekeerde.', snap: 'Y0 = ¬A·¬B, Y1 = A·¬B, Y2 = ¬A·B, Y3 = A·B. Elke uitgang is één minterm; precies één is waar.' },
+    maker: { learn: 'Een 2:4-decoder met actief-hoge uitgangen, een verkleinde 74HC138.', snap: 'De 74HC138 is een 3:8-decoder met actief-lage uitgangen en drie enable-ingangen (¬E1, ¬E2, E3), zodat je decoders kunt cascaderen tot 1-uit-32.' },
+  },
+  'de-toetsenchip-zonder-chip': {
+    bouwer: { learn: 'Een 4-naar-2-priority-encoder: A1 = K2 + K3, A0 = K3 + K1·¬K2.', snap: 'De voorrangsterm K1·¬K2 maak je met drie NEN-poorten (omkeerder, NEN, omkeerder). Zonder voorrang zou K1+K2 het ongeldige getal 3 geven.' },
+    maker: { learn: 'Een priority encoder met NAND-voorrang en OR-uitgangen, een verkleinde 74HC148.', snap: 'De 74HC148 heeft actief-lage in- en uitgangen, plus GS (group select) en EO (enable out) voor cascadering. Hier is K0 impliciet: geen toets geeft 00, wat je met GS zou onderscheiden.' },
+  },
+  'het-cijferblokje-zonder-chip': {
+    bouwer: { learn: 'Een BCD-naar-7-segmentdecoder voor 0 tot 3, per segment een eigen formule.', snap: 'a = d = B ∨ ¬A, b = 1, c = A ∨ ¬B, e = ¬A, f = ¬(A ∨ B), g = B (A is de 1, B de 2). Elke formule volgt uit een waarheidstabel per segment.' },
+    maker: { learn: 'Segmentdecodering met minimale logica per segment, een verkleinde 74HC4511.', snap: 'Met Karnaugh-kaarten minimaliseer je elk segment. De 4511 heeft daarnaast een latch (LE), lamp-test (¬LT), blanking (¬BI) en NPN-emittervolgers die per segment ~25 mA leveren.' },
+  },
+  'het-poortje-zonder-chip': {
+    bouwer: { learn: 'Een open-collectorbus met pull-up: twee zenders met enable, één ontvanger.', snap: 'Elke zender trekt de bus laag met een NPN als Bit · Open = 1. De pull-up maakt de bus hoog in rust. Dat is een wired-OR van de zenders (actief laag), en de 74HC14 draait het om.' },
+    maker: { learn: 'Wired-OR met open collector als model voor tri-state busdeling (74HC245).', snap: 'Een echte tri-state uitgang heeft een PMOS en NMOS die allebei uit kunnen (hoogohmig). De 245 heeft DIR en ¬OE; busconflict (twee drivers actief) geeft kortsluitstroom. I²C gebruikt juist open drain voor veilige multi-master.' },
+  },
 
 };
