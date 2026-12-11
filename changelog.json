@@ -1,5 +1,16 @@
 [
   {
+    "version": "0.106",
+    "date": "2026-12-11",
+    "changes": [
+      "Nieuwe bouwles Het lettervenster: de computer van Schakel krijgt een scherm van 16 × 2 letters en schrijft HOI.",
+      "Nieuwe opdracht Commando (208) stuurt het scherm aan: aanzetten, leegmaken of naar de tweede regel.",
+      "Het lettervenster is te zien op het 3D-bord en op het proefbord.",
+      "Nieuwe theorie Letters zijn getallen, met oefenvragen.",
+      "Het lettervenster (LCD 16×2) staat in Bestellen en in Je spullen."
+    ]
+  },
+  {
     "version": "0.105",
     "date": "2026-12-11",
     "changes": [
