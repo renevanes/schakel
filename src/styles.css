@@ -1381,3 +1381,9 @@ fieldset.field-group .check { font-weight: 400; }
 .btn .resume small { font: 400 13px/1.2 var(--body); opacity: .85; }
 .les-bar .restart { align-self: center; display: inline-flex; align-items: center; gap: 6px; font-size: 15px; min-height: 32px; }
 @media (max-width: 360px) { .head-me .head-name { display: none; } }
+/* Een chipnaam met uitleg erachter mag in een bouwstap afbreken; gaatjes zoals a11 blijven heel. */
+:is(.step p, .checks .tstep) b:has(.chip-kid) { white-space: normal; }
+/* Een rij met veel lampjes (acht bits) breekt op een smalle telefoon af in plaats van uit beeld te lopen. */
+.io li { flex-wrap: wrap; }
+.io-out { flex-wrap: wrap; min-width: 0; }
+@media (max-width: 400px) { .io-cell { min-width: 34px; } .io li { gap: 6px; } }
