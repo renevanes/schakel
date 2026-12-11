@@ -1,2 +1,0 @@
-Nieuwe bouwles Het berichtje over de draad: vier geheugenvakjes in een ketting zetten bits die na elkaar over één draad komen naast elkaar, net als in een netwerkkaart.
-Nieuwe theorie Het schuifregister, met oefenvragen.
