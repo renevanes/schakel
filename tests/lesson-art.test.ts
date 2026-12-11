@@ -1,8 +1,10 @@
 import { describe, expect, it } from 'vitest';
+import { AI_LESSONS } from '../src/content/ai-lessen';
 import { DIEP_LESSONS } from '../src/content/diep-lessen';
+import { NET_LESSONS } from '../src/content/netwerk-lessen';
 import { lessonArt, lessonArtKeys, makeArt } from '../src/lesson-art';
 
-const ALL = [...DIEP_LESSONS];
+const ALL = [...DIEP_LESSONS, ...NET_LESSONS, ...AI_LESSONS];
 
 describe('de tekeningen bij de kijklessen', () => {
   it('horen bij bestaande lessen en hebben precies één tekening per uitlegkaart en per maakstap', () => {
@@ -13,8 +15,8 @@ describe('de tekeningen bij de kijklessen', () => {
       if (k.make) expect(k.make, k.slug).toBe(L!.make?.steps.length);
     }
   });
-  it('geven elke les van Nog dieper tekeningen, ook bij Maak het zelf', () => {
-    for (const L of DIEP_LESSONS) {
+  it('geven elke les van Nog dieper, Netwerk en AI tekeningen, ook bij Maak het zelf', () => {
+    for (const L of ALL) {
       L.cards.forEach((_, n) => expect(lessonArt(L.slug, n), L.slug + ' kaart ' + n).toMatch(/<svg[\s\S]*<figcaption>.{10,}<\/figcaption>/));
       L.make?.steps.forEach((_, n) => expect(makeArt(L.slug, n), L.slug + ' stap ' + n).toContain('<svg'));
     }

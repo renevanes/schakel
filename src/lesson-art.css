@@ -56,3 +56,50 @@
   .pc-lesson > .card:has(> .term-art) > * { grid-column: 1; }
   .pc-lesson > .card:has(> .term-art) > .term-art { grid-column: 2; grid-row: 1 / span 3; }
 }
+/* Netwerk en AI */
+.ta .globe { fill: #cfe6f3; stroke: var(--brand); stroke-width: 2; }
+.ta .screen { fill: var(--surface); stroke: var(--ink); stroke-width: 2; }
+.ta .bubble { fill: var(--surface); stroke: var(--ink); stroke-width: 1.8; }
+.ta .lockbody { fill: var(--hl); stroke: var(--ink); stroke-width: 1.5; }
+.ta .packet { fill: var(--hl-soft); stroke: var(--hl); stroke-width: 1.5; }
+.ta .packet.missing { fill: none; stroke: var(--plus); stroke-dasharray: 3 3; }
+.ta .packet.new { fill: #d9f2e2; stroke: var(--ok); }
+.ta .fiber { fill: none; stroke: #9fd8f0; stroke-width: 12; stroke-linecap: round; opacity: .6; }
+.ta .flow.fast { stroke: #fff; stroke-width: 4; stroke-dasharray: 0 10; }
+.ta .photo { fill: #cfe6f3; stroke: var(--ink); stroke-width: 1.5; } .ta .mountain { fill: #7fb06c; }
+.ta .cutline { stroke: var(--plus); stroke-width: 2; stroke-dasharray: 4 3; }
+.ta .node { fill: var(--surface); stroke: var(--brand); stroke-width: 2; }
+.ta .house { fill: none; stroke: var(--ink); stroke-width: 2; stroke-linejoin: round; }
+.ta .router { fill: #26313b; }
+.ta .book { fill: var(--brand); } .ta .book.b1 { fill: var(--hl); } .ta .book.b2 { fill: var(--ok); }
+.ta .bar.weak { fill: var(--plus); } .ta .bar.strong { fill: var(--ok); }
+.ta .key { fill: none; stroke-width: 3; } .ta .key-line { stroke-width: 3; }
+.ta .k0 { stroke: var(--plus); } .ta .k1 { stroke: var(--ok); } .ta .k2 { stroke: var(--brand); }
+.ta .tunnel { stroke: var(--ok); stroke-width: 10; stroke-linecap: round; opacity: .35; }
+.ta .hook { fill: none; stroke: var(--muted); stroke-width: 3; stroke-linecap: round; }
+.ta .redflag { stroke: var(--plus); stroke-width: 2.5; }
+.ta .warn { fill: var(--plus); } .ta .stop { fill: var(--plus); }
+.ta .appicon { fill: var(--brand); }
+.ta .code { fill: #1e2a35; } .ta .tx.codetx { fill: #b9f0c7; }
+.ta .app { stroke: var(--surface); stroke-width: 1.5; }
+.ta .app.a0 { fill: #4f9bd0; } .ta .app.a1 { fill: #e7a33e; } .ta .app.a2 { fill: #6cbf84; } .ta .app.a3 { fill: #c77dd1; } .ta .app.a4 { fill: #e2665c; } .ta .app.a5 { fill: #8fa3b8; }
+.ta .cursor { stroke: var(--ink); stroke-width: 3; }
+.ta .dial { fill: var(--surface); stroke: var(--line); stroke-width: 2; }
+.ta .card-ex { fill: #f2b8a6; stroke: var(--ink); stroke-width: 1.2; } .ta .card-ex.same { fill: #9cc3e6; }
+.ta .lens-ring { fill: none; stroke: var(--ink); stroke-width: 4; }
+.ta .playbtn { fill: var(--ok); }
+.ta .synapse { stroke: var(--line); stroke-width: 1.2; }
+.ta .neuron { fill: var(--surface); stroke: var(--brand); stroke-width: 2; }
+@media (prefers-reduced-motion: no-preference) {
+  .ta .hop.a { animation: ta-hop 3s ease-in-out infinite; }
+  .ta .hop.b { animation: ta-hop 3s ease-in-out infinite .8s; }
+  .ta .hop.c { animation: ta-hop 3s ease-in-out infinite 1.6s; }
+  .ta .flow.fast { animation-duration: .35s; }
+  .ta .cursor { animation: ta-cursor 4s linear infinite; }
+  .ta .neuron.fire { animation: ta-fire 1.6s steps(1) infinite; }
+  .ta .bar.grow { animation: ta-grow 4s ease-out infinite; transform-box: fill-box; transform-origin: bottom; }
+}
+@keyframes ta-hop { 0%, 100% { transform: translateX(-6px); } 50% { transform: translateX(6px); } }
+@keyframes ta-cursor { to { transform: translateX(216px); } }
+@keyframes ta-fire { 0% { fill: var(--surface); } 50% { fill: var(--hl); } }
+@keyframes ta-grow { 0% { transform: scaleY(.2); } 60%, 100% { transform: scaleY(1); } }
