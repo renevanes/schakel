@@ -98,7 +98,7 @@ export function pathCard(p: PathDef): string {
   const pr = pathProgress(C, store, p), started = pr.done + pr.started > 0;
   return '<li><a href="#pad-' + p.key + '" class="path-card pad-' + p.key + '"><span class="path-card-art">' + pathArt(p.key) + (p.key === 'computer' ? '<span class="pill tip">' + t('Begin hier') + '</span>' : '') + '</span>' +
     '<span class="path-card-body"><b>' + p.title + '</b><small>' + p.sub + '</small>' +
-    '<span class="path-card-meta">' + (started ? ring(pr.share, progressLine(pr), p.key) + '<span>' + progressLine(pr) + '</span>' : '<span>' + pr.total + t(' lessen') + ' · ' + (p.code ? t('met blokken en Python') : p.key === 'ai' || p.key === 'samenstellen' || p.key === 'netwerk' ? t('met proefjes op het scherm') : t('met prikbord en lampjes')) + '</span>') + '</span></span>' +
+    '<span class="path-card-meta">' + (started ? ring(pr.share, progressLine(pr), p.key) + '<span>' + progressLine(pr) + '</span>' : '<span>' + pr.total + t(' lessen') + ' · ' + (p.code ? t('met blokken en Python') : p.key === 'ai' || p.key === 'samenstellen' || p.key === 'netwerk' || p.key === 'rekenen' ? t('met proefjes op het scherm') : t('met prikbord en lampjes')) + '</span>') + '</span></span>' +
     '<span class="path-card-go" aria-hidden="true">' + btnIcon('next') + '</span></a></li>';
 }
 
@@ -300,6 +300,7 @@ export function renderPath(key: string, selected?: number): void {
     '<a class="btn primary big next-lesson" href="' + next.href + '">' + btnIcon('play') + '<span><small>' + (store.at?.[next.slug] && !store.done[next.slug] ? t('Ga verder waar je was') : pr.done || pr.started ? t('Ga verder') : t('Begin')) + '</small>' + next.title + '</span>' + (store.at?.[next.slug] && !store.done[next.slug] ? '<span class="next-at">' + store.at[next.slug].n + t(' van ') + store.at[next.slug].of + '</span>' : '') + '</a></div>' +
     '<section class="path-toc" id="hoofdstukken">' + toc() + '<div id="chapter-panel" class="stack">' + panel(tabs.find((x) => x.id === open)!) + '</div></section>' +
     (p.key === 'computer' ? '<p class="note"><a href="#stad">' + t('Jouw voortgang als stad: bekijk Schakelstad') + '</a></p>' : '') +
+    (p.key === 'rekenen' ? '<section class="card stack"><h2>' + t('Rekenspeelplaats') + '</h2><p>' + t('Zet twee getallen met lampjes en kies plus, min, keer of delen. Je ziet meteen het antwoord en hoe het tot stand komt.') + '</p><div class="row"><a class="btn" href="#reken-speelplaats">' + btnIcon('play') + t('Open de rekenspeelplaats') + '</a></div></section>' : '') +
     (p.key === 'robots' ? '<section class="card stack"><h2>' + t('Robotlab') + '</h2><p>' + t('Programmeer de robotauto zonder opdracht, in een speelveld naar keuze. Bewaar het en deel het met een link.') + '</p><div class="row"><a class="btn" href="#robotlab">' + btnIcon('pencil') + t('Open het robotlab') + '</a></div></section>' :
       p.code && p.key !== 'pico' && p.key !== 'esp32' ? '<section class="card stack"><h2>' + t('Programmeerlab') + '</h2><p>' + t('Maak je eigen programma, zonder opdracht. Bewaar het en deel het met een link.') + '</p><div class="row"><a class="btn" href="#code">' + btnIcon('pencil') + t('Open het programmeerlab') + '</a></div></section>' : '');
   if (p.parts) {

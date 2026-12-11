@@ -9,6 +9,8 @@ import { renderAiLesson } from './ai';
 import { renderDiepLesson } from './diep';
 import { renderPcbLesson } from './pcbouw';
 import { renderNetLesson } from './netwerk';
+import { renderRekenLesson } from './reken';
+import { REKEN_LESSONS, REKEN_LINKS } from './content/reken-lessen';
 import { renderProjects } from './projects';
 import { renderAdmin } from './admin';
 import { renderAccount } from './account';
@@ -326,7 +328,7 @@ function renderLesson(id: number, work?: 'real' | 'digital'): void {
         const chapter = C.chapters.find((c) => c.id === L.chapter)!, inChapter = C.lessons.filter((l) => l.chapter === L.chapter);
         return lessonReward + '<h2>' + t('Verder, als je wilt') + '</h2><p class="note">' + t('Je bent klaar met deze les. Alles hieronder is extra.') + '</p>' +
           (inChapter.every((l) => store.done[l.slug]) ? '<div class="card stack safe"><h3>' + t('Hoofdstuk ') + chapter.title + t(' is klaar') + '</h3><p>' + t('Je hebt alle ') + inChapter.length + t(' lessen van dit hoofdstuk gedaan. Bij ') + '<a href="#voortgang">' + t('Mijn voortgang') + '</a>' + t(' zie je wat je al kunt.') + '</p></div>' : '') +
-          '<a class="btn" href="#oefenen-' + L.id + '">' + icon('chat') + t('Oefen deze les in drie vragen') + '</a>' + practiceCard(L) + selfBuildCard(L) +
+          '<a class="btn" href="#oefenen-' + L.id + '">' + icon('chat') + t('Oefen deze les in drie vragen') + '</a>' + practiceCard(L) + selfBuildCard(L) + rekenCard(L) +
           (onProefbord(L) ? '<div class="card stack"><h3>' + t('Wat als je iets verandert?') + '</h3><p class="note">' + t('Open deze schakeling op het proefbord. Verschuif een draadje, draai een lampje om of haal een stroomrem weg. Schakel laat zien wat er dan gebeurt en waarom.') + '</p>' +
             (editExtra ? '<div id="pb-slot"></div><div class="row"><button class="btn" type="button" data-screen="">' + icon('x') + t('Sluit het proefbord') + '</button></div>' : '<div class="row"><button class="btn primary" type="button" data-screen="bewerk">' + icon('pencil') + t('Probeer het hier') + '</button></div>') + '</div>' : '') +
           (VARIANTS[L.slug] ? '<div class="card stack"><h3>' + t('Nog een keer, maar anders') + '</h3><p class="note">' + t('Bouw een variant op het proefbord. Schakel kijkt na of hij werkt.') + '</p><div class="row">' + VARIANTS[L.slug].map((n) => '<a class="btn" href="#proefbord-' + n + '">' + PROEF_TITLES()[n] + '</a>').join('') + '</div></div>' : '') +
@@ -586,11 +588,11 @@ function route(): void {
   view.classList.toggle('wide', /^#(les-|code|robot|uitdaging-)/.test(location.hash));
   /* Start, Lessen en de padpagina's zijn op een groot scherm breder, met de padkaarten naast elkaar. */
   view.classList.toggle('broad', /^#?(start|leren|stad|pad-.*)?$/.test(location.hash));
-  const h = (location.hash || '#start').slice(1), m = parseLessonHash(h), page = (h.startsWith('proefbord-') ? PAGES.proefbord : h.startsWith('theorie-') || h.startsWith('spel-') || h.startsWith('meer-oefenen-') ? PAGES.theorie : h.startsWith('werktafel-') ? PAGES.werktafel : h.startsWith('project-') ? PAGES.projecten : h.startsWith('pad-') || h.startsWith('pc-') || h.startsWith('ai-') || h.startsWith('pcb-') || h.startsWith('net-') || h.startsWith('diep-') || h === 'code' || h.startsWith('code-') || h.startsWith('robot') || h.startsWith('uitdaging-') || h === 'samen' || h.startsWith('groep') ? PAGES.leren : h.startsWith('bestellen-') ? PAGES.bestellen : h.startsWith('werkplaats-') ? PAGES.werkplaats : h.startsWith('diploma-') ? PAGES.diploma : h.startsWith('begrip-') ? PAGES.begrippen : h.startsWith('zoeken') ? PAGES.zoeken : PAGES[h]) ?? PAGES.start;
+  const h = (location.hash || '#start').slice(1), m = parseLessonHash(h), page = (h.startsWith('proefbord-') ? PAGES.proefbord : h.startsWith('theorie-') || h.startsWith('spel-') || h.startsWith('meer-oefenen-') ? PAGES.theorie : h.startsWith('werktafel-') ? PAGES.werktafel : h.startsWith('project-') ? PAGES.projecten : h.startsWith('pad-') || h.startsWith('pc-') || h.startsWith('ai-') || h.startsWith('pcb-') || h.startsWith('net-') || h.startsWith('reken-') || h.startsWith('diep-') || h === 'code' || h.startsWith('code-') || h.startsWith('robot') || h.startsWith('uitdaging-') || h === 'samen' || h.startsWith('groep') ? PAGES.leren : h.startsWith('bestellen-') ? PAGES.bestellen : h.startsWith('werkplaats-') ? PAGES.werkplaats : h.startsWith('diploma-') ? PAGES.diploma : h.startsWith('begrip-') ? PAGES.begrippen : h.startsWith('zoeken') ? PAGES.zoeken : PAGES[h]) ?? PAGES.start;
   const chapter = /^hoofdstuk-(\d+)$/.exec(h);
   const practice = /^oefenen-(\d+)$/.exec(h);
   const board = /^proefbord-(les|bewerk)-(.+)$/.exec(h), boardLesson = board ? C.lessons.find((l) => l.slug === board[2]) : undefined;
-  if (boardLesson && onProefbord(boardLesson)) renderProefbord({ lesson: boardLesson, mode: board![1] === 'les' ? 'bouw' : 'bewerk' }); else if (/^proefbord-\d+$/.test(h)) renderProefbord(+h.slice(10)); else if (h.startsWith('meer-oefenen-')) renderExercises(h.slice(13)); else if (h.startsWith('theorie-')) renderModule(h.slice(8)); else if (h.startsWith('spel-')) renderGame(h.slice(5)); else if (practice) renderPractice(lessonById(+practice[1])); else if (chapter) renderPath('computer', +chapter[1]); else if (h.startsWith('pad-')) renderPath(h.slice(4)); else if (h === 'code') renderCodeLab(); else if (h.startsWith('code-deel-')) renderCodeLab({ shared: h.slice(10) }); else if (h === 'robotlab') renderCodeLab({ robot: true }); else if (h.startsWith('robot-deel-')) { const x = h.slice(11), i = x.indexOf('-'); renderCodeLab({ robot: true, worldKey: x.slice(0, i), shared: x.slice(i + 1) }); } else if (h.startsWith('uitdaging-')) renderCodeLab({ challenge: h.slice(10) }); else if (h === 'samen') renderSamen(); else if (h === 'groep' || h.startsWith('groep-')) renderGroups(h); else if (h.startsWith('code-')) renderCodeLesson(h.slice(5)); else if (h.startsWith('pc-')) renderPcLesson(h); else if (h.startsWith('ai-')) renderAiLesson(h); else if (h.startsWith('pcb-')) renderPcbLesson(h); else if (h.startsWith('net-')) renderNetLesson(h); else if (h.startsWith('diep-')) renderDiepLesson(h); else if (h.startsWith('begrip-')) renderTerm(h.slice(7)); else if (m) renderLesson(m.id, m.work); else page.render();
+  if (boardLesson && onProefbord(boardLesson)) renderProefbord({ lesson: boardLesson, mode: board![1] === 'les' ? 'bouw' : 'bewerk' }); else if (/^proefbord-\d+$/.test(h)) renderProefbord(+h.slice(10)); else if (h.startsWith('meer-oefenen-')) renderExercises(h.slice(13)); else if (h.startsWith('theorie-')) renderModule(h.slice(8)); else if (h.startsWith('spel-')) renderGame(h.slice(5)); else if (practice) renderPractice(lessonById(+practice[1])); else if (chapter) renderPath('computer', +chapter[1]); else if (h.startsWith('pad-')) renderPath(h.slice(4)); else if (h === 'code') renderCodeLab(); else if (h.startsWith('code-deel-')) renderCodeLab({ shared: h.slice(10) }); else if (h === 'robotlab') renderCodeLab({ robot: true }); else if (h.startsWith('robot-deel-')) { const x = h.slice(11), i = x.indexOf('-'); renderCodeLab({ robot: true, worldKey: x.slice(0, i), shared: x.slice(i + 1) }); } else if (h.startsWith('uitdaging-')) renderCodeLab({ challenge: h.slice(10) }); else if (h === 'samen') renderSamen(); else if (h === 'groep' || h.startsWith('groep-')) renderGroups(h); else if (h.startsWith('code-')) renderCodeLesson(h.slice(5)); else if (h.startsWith('pc-')) renderPcLesson(h); else if (h.startsWith('ai-')) renderAiLesson(h); else if (h.startsWith('pcb-')) renderPcbLesson(h); else if (h.startsWith('net-')) renderNetLesson(h); else if (h.startsWith('reken-')) renderRekenLesson(h); else if (h.startsWith('diep-')) renderDiepLesson(h); else if (h.startsWith('begrip-')) renderTerm(h.slice(7)); else if (m) renderLesson(m.id, m.work); else page.render();
   headAccount(me, uiIcon('profiel'));
   if (!m && page.sub) view.insertAdjacentHTML('afterbegin', '<a class="back" href="#meer">' + t('← Meer') + '</a>');
   const tab = m || chapter || practice ? 'leren' : page.tab;
@@ -658,6 +660,14 @@ startSync(() => { if (['', '#start', '#voortgang', '#account', '#leren'].include
 mountBuddy();
 /* Knoppen krijgen waar het kan een icoon, ook knoppen die later op de pagina komen. */
 watchIcons(document.body);
+
+/** Uitstapje naar Rekenen met lampjes: dezelfde som eenvoudig op het scherm, en de speelplaats. */
+function rekenCard(L: Lesson): string {
+  const r = REKEN_LESSONS.find((x) => x.slug === REKEN_LINKS[L.slug]);
+  if (!r) return '';
+  return '<div class="card stack"><h3>' + t('Eerst zien hoe het rekent?') + '</h3><p class="note">' + t('In Rekenen met lampjes zie je dit zo eenvoudig mogelijk, met lampjes op het scherm.') + '</p><div class="row">' +
+    '<a class="btn" href="#' + r.slug + '">' + (lang === 'en' ? r.title[1] : r.title[0]) + '</a><a class="btn" href="#reken-speelplaats">' + t('Rekenspeelplaats') + '</a></div></div>';
+}
 
 /** Verwijzing naar de lessen in Eigen chips waarin je de poorten uit dit blokje zelf bouwt. */
 function selfBuildCard(L: Lesson): string {

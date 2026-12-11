@@ -77,6 +77,12 @@ const ART: Record<PathKey, string> = {
     '<rect x="44" y="74" width="68" height="10" rx="2" fill="#22262b"/><rect x="50" y="90" width="40" height="5" rx="2" fill="#e6c25a"/>' +
     '<path d="M140 104l34-34" stroke="#c4501b" stroke-width="9" stroke-linecap="round"/><path d="M174 70l14-14" stroke="#9aa7b3" stroke-width="4" stroke-linecap="round"/>' +
     leds([108], 98, ['#2fb457']),
+  /* Een som met lampjes: twee rijen van vier, een streep en het antwoord. */
+  rekenen:
+    '<rect x="30" y="14" width="140" height="96" rx="8" fill="#efe9dc" stroke="#cfc6b3"/>' +
+    '<text x="44" y="64" font-size="18" font-weight="700" fill="#2b3640">+</text><path d="M60 76H160" stroke="#2b3640" stroke-width="2.5"/>' +
+    [[34, [0, 1, 1, 0], '#e23b3b'], [58, [0, 1, 1, 1], '#2f7fd8']].map(([y, bits, c]) => (bits as number[]).map((b, i) => '<circle cx="' + (76 + i * 24) + '" cy="' + y + '" r="7" fill="' + (b ? c : '#fff') + '" stroke="' + c + '" stroke-width="2"/>').join('')).join('') +
+    [0, 1, 1, 0, 1].map((b, i) => '<circle cx="' + (52 + i * 24) + '" cy="94" r="7" fill="' + (b ? '#f5c400' : '#fff') + '" stroke="#c99a00" stroke-width="2"/>').join('') + leds([180], 94, ['#f5c400']),
   /* Twee computers met pakketjes over een lijn, en een slotje. */
   netwerk:
     '<rect x="10" y="40" width="50" height="36" rx="4" fill="#2b3640"/><rect x="15" y="45" width="40" height="24" rx="2" fill="#7fb8ef"/><rect x="26" y="78" width="18" height="6" fill="#2b3640"/>' +

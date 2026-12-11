@@ -1,0 +1,27 @@
+/* Rekenen met lampjes: rijen lampjes die rechts gelijk staan, zoals een som op papier. */
+.rk-sum { display: grid; gap: 6px; overflow-x: auto; padding-bottom: 2px; }
+.rk-sum hr { border: 0; border-top: 2px solid var(--ink); margin: 2px 0; }
+.rk-row { display: grid; grid-template-columns: 4.6em 1fr 3.2em; align-items: center; gap: 6px; }
+.rk-label { font: 700 14px var(--body); color: var(--muted); text-align: right; }
+.rk-num { font: 700 16px var(--mono); white-space: nowrap; }
+.rk-cells { display: flex; gap: 4px; justify-content: flex-end; }
+.rk-lamp { flex: 0 1 44px; min-width: 30px; display: flex; flex-direction: column; align-items: center; gap: 2px; padding: 4px 0; border-radius: 10px; border: 2px solid transparent; background: none; font: 600 12px var(--mono); color: var(--muted); }
+button.rk-lamp { border-color: var(--line); background: var(--surface); cursor: pointer; min-height: 52px; }
+button.rk-lamp:focus-visible { outline: 3px solid var(--brand); outline-offset: 2px; }
+.rk-lamp i { width: 24px; height: 24px; border-radius: 50%; border: 2px solid var(--line); background: var(--bg); }
+.rk-lamp.on i { background: var(--c); border-color: var(--c); box-shadow: 0 0 12px var(--c); }
+.rk-lamp.small i { width: 14px; height: 14px; }
+.rk-lamp.blank { visibility: hidden; }
+.rk-kring svg { width: 100%; max-width: 360px; display: block; margin: 0 auto; }
+.rk-switch[aria-pressed="true"] { border-color: var(--ok); }
+.rk-ops .chip b { font-size: 18px; }
+.rk-how { margin: 0; padding-left: 0; list-style: none; display: grid; gap: 6px; }
+.rk-how b { display: inline-block; width: 1.4em; font-size: 18px; color: var(--pad, var(--brand)); }
+@media (max-width: 420px) {
+  .rk-row { grid-template-columns: 3.4em 1fr 2.8em; gap: 3px; }
+  .rk-cells { gap: 2px; }
+  .rk-lamp { min-width: 24px; }
+  .rk-lamp i { width: 18px; height: 18px; }
+  .rk-label { font-size: 12px; }
+  .rk-num { font-size: 14px; }
+}
