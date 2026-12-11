@@ -29,6 +29,8 @@ export const sceneExamples: Readonly<Record<string, readonly State[]>> = {
   'de-toetsenchip-zonder-chip': [{A:true}, {B:true}, {A:true,B:true}, {C:true}],
   'het-cijferblokje-zonder-chip': [{}, {A:true}, {B:true}, {A:true,B:true}],
   'het-poortje-zonder-chip': [{}, {A:true,E:true}, {B:true,F:true}, {A:true}],
+  'de-volle-opteller-zonder-chip': [{A:true}, {A:true,B:true}, {A:true,B:true,C:true}, {C:true}],
+  'de-tikker-zonder-555': [{}, {tick:true}, {}, {tick:true}],
   'onthouden-zonder-chip': [{}, {A:true}, {}, {B:true}, {}],
   'optellen-met-lampjes': [{}, {A:true}, {A:true,B:true}],
   'drie-ingangen': [{}, {A:true}, {A:true,B:true}, {A:true,B:true,C:true}],

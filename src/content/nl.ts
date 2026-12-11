@@ -1640,6 +1640,80 @@ const raw: RawLesson[] = [
     simulate: true,
   },
   {
+    chapter: 6, title: 'De volle opteller zonder chip', tech: 'Eén bit van de 74HC283: ANDERS, EN en OF met een binnenkomende 1',
+    goal: 'Bouw één bit van de 74HC283 na: een opteller die ook de 1 meeneemt die van rechts binnenkomt.',
+    tryText: 'Zet A, B en Erbij op 0 of 1. Het lampje Som laat het cijfer zien, het lampje Door de 1 die naar links doorschuift.',
+    predict: { q: 'A, B en Erbij staan alle drie op 1. Wat zie je?', opts: ['Som 1 en Door 1: samen 3', 'Som 0 en Door 1: samen 2', 'Som 1 en Door 0: samen 1'], a: 0, why: '1 + 1 + 1 = 3, en 3 is binair 11. Het cijfer is 1 en er schuift een 1 door.', set: [{ A: true }, { A: true, B: true }, { A: true, B: true, C: true }] },
+    steps: [
+      { text: 'Drie [[blokjes|chip|chips]]: de <b>74HC86</b> met pootje 1 in <b>e2</b>, de <b>74HC08</b> met pootje 1 in <b>e11</b> en de <b>74HC32</b> met pootje 1 in <b>e20</b>. Inkepingen naar rij 1.', add: [CHIP('74HC86', 2, 'U1'), CHIP('74HC08', 11, 'U2'), CHIP('74HC32', 20, 'U3')] },
+      { text: 'Stroom: verbind onderaan de twee <b>plus-rijen</b> en de twee <b>min-rijen</b>. Draadjes van rechts plus naar <b>j2</b>, <b>j11</b> en <b>j20</b>, en van <b>a8</b>, <b>a17</b> en <b>a26</b> naar de <b>min-rij</b>.', add: [W('L+:30', 'R+:30'), W('L-:29', 'R-:29'), W('R+', 'j2'), W('R+', 'j11'), W('R+', 'j20'), W('a8', 'L-'), W('a17', 'L-'), W('a26', 'L-')] },
+      { text: 'De poorten die je niet gebruikt gaan naar min: draadjes van <b>a23</b> en <b>a24</b> naar de <b>min-rij</b> links, en van <b>j3</b>, <b>j4</b>, <b>j6</b>, <b>j7</b>, <b>j12</b>, <b>j13</b>, <b>j15</b>, <b>j16</b>, <b>j21</b>, <b>j22</b>, <b>j24</b> en <b>j25</b> naar de <b>min-rij</b> rechts.', add: [W('a23', 'L-', 'black'), W('a24', 'L-', 'black'), ...['j3', 'j4', 'j6', 'j7', 'j12', 'j13', 'j15', 'j16', 'j21', 'j22', 'j24', 'j25'].map((h) => W(h, 'R-', 'black'))] },
+      { text: 'De drie ingangen: het draadje in <b>a2</b> is A, in <b>a3</b> is B, en in <b>a6</b> is Erbij, de 1 die van rechts binnenkomt. Breng A en B ook naar de eerste EN-poort: draadjes van <b>d2</b> naar <b>d11</b> en van <b>d3</b> naar <b>d12</b>.', add: [TG('a2', 'A', 'L'), TG('a3', 'B', 'L'), TG('a6', 'C', 'L'), W('d2', 'd11', 'blue'), W('d3', 'd12', 'blue')] },
+      { text: 'Het cijfer: A ANDERS B, en dat nog eens ANDERS Erbij. Draadjes van <b>d4</b> naar <b>d5</b> en van <b>c4</b> naar <b>c14</b>, en van <b>d6</b> naar <b>d15</b>.', add: [W('d4', 'd5', 'green'), W('c4', 'c14', 'green'), W('d6', 'd15', 'blue')] },
+      { text: 'Doorschuiven: A EN B, OF (A ANDERS B) EN Erbij. Draadjes van <b>d13</b> naar <b>d20</b> en van <b>d16</b> naar <b>d21</b>.', add: [W('d13', 'd20', 'yellow'), W('d16', 'd21', 'yellow')] },
+      { text: 'Twee lampjes, elk met een [[stroomrem van 1k|r1k]]. Som: stroomrem van <b>d7</b> naar <b>d9</b>, lampje van <b>c9</b> naar de <b>min-rij</b>. Door: stroomrem van <b>d22</b> naar <b>d27</b>, lampje van <b>c27</b> naar de <b>min-rij</b>.', add: [R('d7', 'd9', 1000), LED('c9', 'L-', 'yellow', 'D1'), R('d22', 'd27', 1000), LED('c27', 'L-', 'red', 'D2')] },
+      { text: 'Sluit de voeding aan: rood op plus, zwart op min.', add: [PWR('L')] },
+    ],
+    inputs: [{ id: 'A', label: 'A', kind: 'bit' }, { id: 'B', label: 'B', kind: 'bit' }, { id: 'C', label: 'Erbij', kind: 'bit' }],
+    logic: (s) => { const n = bit(s.A) + bit(s.B) + bit(s.C); return { D1: n & 1, D2: n >> 1 }; },
+    say: (s) => bit(s.A) + ' + ' + bit(s.B) + ' + ' + bit(s.C) + ' = ' + (bit(s.A) + bit(s.B) + bit(s.C)) + '.',
+    help: [
+      { q: 'Hebben alle drie de blokjes stroom, en staan de ongebruikte ingangen vast op min?', fix: 'Sluit de ontbrekende draadjes aan.' },
+      { q: 'Klopt de Som niet als Erbij op 1 staat? Kijk de draadjes van d4 naar d5 en van a6 na.', fix: 'De tweede ANDERS-poort moet A ANDERS B en Erbij allebei zien.' },
+      { q: 'Gaat Door niet aan bij 1 + 1? Kijk de draadjes van d2 naar d11, van d3 naar d12 en van d13 naar d20 na.', fix: 'Die brengen A EN B naar de OF-poort.' },
+      { q: 'Gaat Door niet aan bij 1 + 0 + 1? Kijk de draadjes van c4 naar c14, van d6 naar d15 en van d16 naar d21 na.', fix: 'Die maken de tweede weg naar de OF-poort.' },
+      voedingHulp,
+    ],
+    snap: 'Een volle opteller telt drie bits op: A, B en de 1 die van rechts binnenkomt. Twee ANDERS-poorten maken het cijfer. Twee EN-poorten en een OF-poort zien of er een 1 doorschuift. De 74HC283 heeft er vier van naast elkaar: de Door van de ene is de Erbij van de volgende.',
+    names: ['carry', 'halfadder', 'xor'],
+    deeper: [
+      { level: 1, h: 'Twee halve optellers', p: 'Een volle opteller is twee halve optellers achter elkaar: eerst A + B, dan de uitkomst + Erbij. Schuift er bij een van de twee een 1 door, dan schuift hij door: daarvoor is de OF-poort.' },
+      { level: 2, h: 'Vier op een rij', p: 'Zet je vier van deze optellers naast elkaar en verbind je elke Door met de volgende Erbij, dan tel je getallen tot 15 op. Dat is de 74HC283.' },
+      { level: 2, h: 'Vooruitkijken', p: 'Bij vier op een rij moet de 1 soms van rechts helemaal naar links schuiven, en dat kost tijd. De echte 74HC283 rekent daarom vooruit uit of er iets doorschuift (carry lookahead).' },
+    ],
+    challenge: 'Hoeveel blokjes heb je nodig voor een opteller van vier bits als je deze les vier keer bouwt? Waarom is één 74HC283 dan handig?',
+    coach: 'Tel met lucifers of muntjes mee: leg A, B en Erbij neer en tel ze. Is het 2 of 3, dan schuift er een 1 door.',
+    parts: [['bb', 1], ['c86', 1], ['c08', 1], ['c32', 1], ['led', 2], ['res', 1], ['wire', 1], ['pwr', 1]],
+    checks: [{ same: [['L+', 'R+'], ['L-', 'R-'], ['a2', 'd11'], ['a3', 'd12'], ['d13', 'd20'], ['d16', 'd21']] }],
+    simulate: true,
+  },
+  {
+    chapter: 6, title: 'De tikker zonder 555', tech: 'Een klok uit één omkeerder met drempel, een emmertje en een stroomrem',
+    goal: 'Maak een tikker zonder NE555: een omkeerder met drempel die steeds omklapt terwijl een emmertje vol- en leegloopt.',
+    tryText: 'Kijk naar het lampje: het knippert vanzelf, net als bij De tikker. Alleen zit er nu geen NE555 in, maar één omkeerder uit de 74HC14.',
+    predict: { q: 'Je vervangt de stroomrem van 10k door een van 100k. Wat doet het lampje?', opts: ['Het knippert veel langzamer', 'Het knippert veel sneller', 'Het blijft aan'], a: 0, why: 'Door een grotere stroomrem loopt het emmertje langzamer vol en leeg. Elke tik duurt dan langer, ongeveer tien keer zo lang.' },
+    steps: [
+      { text: 'Druk het [[blokje|chip]] <b>74HC14</b> over de middengleuf met pootje 1 in <b>e10</b>. Inkeping naar rij 1. Je gebruikt één van de zes omkeerders.', add: [CHIP('74HC14', 10, 'U1')] },
+      { text: 'Stroom: verbind onderaan de twee <b>plus-rijen</b> en de twee <b>min-rijen</b>. Draadje van rechts plus naar <b>j10</b> en van <b>a16</b> naar de <b>min-rij</b>. De andere vijf omkeerders gaan naar min: draadjes van <b>a12</b> en <b>a14</b> naar de <b>min-rij</b> links, en van <b>j11</b>, <b>j13</b> en <b>j15</b> naar de <b>min-rij</b> rechts.', add: [W('L+:30', 'R+:30'), W('L-:29', 'R-:29'), W('R+', 'j10'), W('a16', 'L-'), W('a12', 'L-', 'black'), W('a14', 'L-', 'black'), W('j11', 'R-', 'black'), W('j13', 'R-', 'black'), W('j15', 'R-', 'black')] },
+      { text: 'Het [[emmertje|condensator]] van 100 op de ingang: <b>lange poot in a10</b>, korte poot in de <b>min-rij</b>. De lichte streep wijst naar min.', add: [CAP('a10', 'L-', 100)] },
+      { text: 'Het geheim: een [[stroomrem van 10k|r10k]] van de uitgang terug naar de ingang, van <b>c11</b> naar <b>c10</b>.', add: [R('c11', 'c10', 10000)] },
+      { text: '[[Stroomrem van 1k|r1k]] van <b>b11</b> naar <b>b18</b>. Lampje met de lange poot in <b>a18</b> en de korte in de <b>min-rij</b>.', add: [R('b11', 'b18', 1000), LED('a18', 'L-', 'green', 'D1')] },
+      { text: 'Sluit de voeding aan: rood op plus, zwart op min.', add: [PWR('L')] },
+    ],
+    inputs: [{ id: 'tick', label: 'Tik', kind: 'clock' }],
+    logic: (s) => ({ D1: bit(s.tick) }),
+    say: () => 'Tik, tak. Het emmertje loopt vol en leeg, en de omkeerder klapt telkens om.',
+    expect: 'Het lampje knippert vanzelf, ongeveer één keer per seconde.',
+    help: [
+      { q: 'Zit de lange poot van het emmertje in a10 en wijst de streep naar de min-rij?', fix: 'Haal de voeding los en draai het emmertje om.' },
+      { q: 'Loopt de stroomrem van 10k van c11 terug naar c10?', fix: 'Zonder die stroomrem loopt het emmertje nooit vol of leeg en blijft het lampje aan.' },
+      { q: 'Staan de andere vijf omkeerders met hun ingang op min?', fix: 'Een losse ingang vangt storing op, en dan doen de andere omkeerders vreemde dingen.' },
+      voedingHulp,
+    ],
+    snap: 'Is de ingang laag, dan is de uitgang hoog en loopt het emmertje via de stroomrem vol. Is het vol genoeg, dan klapt de omkeerder om: de uitgang wordt laag en het emmertje loopt leeg. Is het leeg genoeg, dan klapt hij terug. De drempel zorgt dat hij niet twijfelt. De NE555 werkt net zo, met twee vergelijkers als drempels en een geheugenvakje.',
+    names: ['condensator', 'klok', 'not'],
+    deeper: [
+      { level: 1, h: 'Twee drempels', p: 'De 74HC14 klapt bij het vollopen om bij ongeveer drie vijfde van de spanning, en bij het leeglopen pas bij twee vijfde. Daartussen doet hij niets. Zonder dat verschil zou hij heel snel heen en weer trillen.' },
+      { level: 2, h: 'Zo doet de NE555 het', p: 'De NE555 kijkt met twee vergelijkers of het emmertje twee derde of een derde vol is. Een geheugenvakje (latch) onthoudt of hij moet vullen of legen. Dat is hetzelfde idee als jouw omkeerder met drempel.' },
+      { level: 2, h: 'Op het scherm', p: 'Schakel rekent het vol- en leeglopen niet stap voor stap na. Het scherm laat de tik zien zoals bij De tikker. Op het echte bord bepalen de stroomrem en het emmertje het tempo.' },
+    ],
+    challenge: 'Leg De tikker met de NE555 ernaast als je die nog hebt. Welke van de twee heeft minder onderdelen nodig?',
+    coach: 'Vergelijk het met een wip: aan de ene kant loopt een emmer vol tot hij omslaat, dan loopt hij leeg tot hij terugslaat.',
+    parts: [['bb', 1], ['c14', 1], ['cap', 1], ['led', 1], ['res', 1], ['wire', 1], ['pwr', 1]],
+    checks: [{ same: [['L+', 'R+'], ['L-', 'R-'], ['a10', 'e10'], ['b11', 'e11']], links: [['c11', 'c10', 'res', 10000], ['a10', 'L-', 'cap', 100]] }],
+    simulate: true,
+  },
+  {
     chapter: 9, title: 'Het lekkende emmertje', tech: 'Dynamisch geheugen (DRAM)',
     goal: 'Bewaar een 1 in een emmertje en kijk hoe hij langzaam weglekt, net als in het werkgeheugen van een laptop.',
     tryText: 'Druk op Ververs: het emmertje loopt vol en het lampje gaat aan. Laat los. Het lampje blijft nog even branden, maar bij elke tik lekt er wat weg. Druk op tijd opnieuw, dan blijft je 1 bewaard.',
@@ -1690,7 +1764,7 @@ const raw: RawLesson[] = [
  * De lessen zijn genummerd in de volgorde waarin ze hier staan. Lessen die later zijn toegevoegd krijgen een eigen
  * nummer, zodat de adressen (#les-N) van bestaande lessen gelijk blijven.
  */
-const NEW_IDS: Record<string, number> = { 'cijfers-op-een-schermpje': 21, 'de-teller': 22, 'de-computer-op-je-scherm': 23, 'de-omkeerder': 24, 'het-rustlampje': 25, 'het-slot-zonder-chip': 26, 'rekenen-tot-255': 27, 'het-lekkende-emmertje': 40, 'het-neuron': 44, 'de-bel-voor-en-achter': 45, 'de-traplamp-zonder-chip': 46, 'de-traplamp-uit-vier-nen-poorten': 47, 'optellen-zonder-chip': 48, 'onthouden-zonder-chip': 49, 'het-geheugenvakje-zonder-chip': 50, 'een-geheugen-met-twee-plekken': 51, 'de-teller-zonder-chip': 52, 'op-en-af-tellen-zonder-chip': 53, 'de-stappenteller-zonder-chip': 54, 'de-kiezer-zonder-chip': 55, 'de-vertaler-zonder-chip': 56, 'de-toetsenchip-zonder-chip': 57, 'het-cijferblokje-zonder-chip': 58, 'het-poortje-zonder-chip': 59, 'het-berichtje-over-de-draad': 60 };
+const NEW_IDS: Record<string, number> = { 'cijfers-op-een-schermpje': 21, 'de-teller': 22, 'de-computer-op-je-scherm': 23, 'de-omkeerder': 24, 'het-rustlampje': 25, 'het-slot-zonder-chip': 26, 'rekenen-tot-255': 27, 'het-lekkende-emmertje': 40, 'het-neuron': 44, 'de-bel-voor-en-achter': 45, 'de-traplamp-zonder-chip': 46, 'de-traplamp-uit-vier-nen-poorten': 47, 'optellen-zonder-chip': 48, 'onthouden-zonder-chip': 49, 'het-geheugenvakje-zonder-chip': 50, 'een-geheugen-met-twee-plekken': 51, 'de-teller-zonder-chip': 52, 'op-en-af-tellen-zonder-chip': 53, 'de-stappenteller-zonder-chip': 54, 'de-kiezer-zonder-chip': 55, 'de-vertaler-zonder-chip': 56, 'de-toetsenchip-zonder-chip': 57, 'het-cijferblokje-zonder-chip': 58, 'het-poortje-zonder-chip': 59, 'de-volle-opteller-zonder-chip': 61, 'de-tikker-zonder-555': 62, 'het-berichtje-over-de-draad': 60 };
 let counted = 0;
 const lessons: Lesson[] = raw.map((l) => {
   const u = uitleg[l.title];

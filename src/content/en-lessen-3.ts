@@ -809,5 +809,83 @@ export const lessons3: Record<string, LessonText> = {
     ],
   },
 
+  'de-volle-opteller-zonder-chip': {
+    title: 'The full adder without a chip', tech: 'One bit of the 74HC283: XOR, AND and OR with an incoming 1',
+    goal: 'Rebuild one bit of the 74HC283: an adder that also takes the 1 coming in from the right.',
+    tryText: 'Set A, B and Carry-in to 0 or 1. The Sum light shows the digit, the Carry light the 1 that moves on to the left.',
+    snap: 'A full adder adds three bits: A, B and the 1 coming in from the right. Two XOR gates make the digit. Two AND gates and an OR gate see whether a 1 carries. The 74HC283 has four of them side by side: the Carry of one is the Carry-in of the next.',
+    challenge: 'How many blocks do you need for a four-bit adder if you build this lesson four times? Why is one 74HC283 handy then?',
+    coach: 'Count along with matches or coins: lay down A, B and Carry-in and count them. If it is 2 or 3, a 1 carries.',
+    intro: {
+      what: 'You build a full adder: it adds A, B and an incoming 1. That is one bit of the 74HC283.',
+      happens: 'You set three wires to 0 or 1. The lights show the digit and the 1 that carries.',
+      plan: ['Three blocks with power.', 'Tie the unused gates.', 'The three inputs A, B and Carry-in.', 'The digit with two XOR gates.', 'Carrying with AND and OR, the lights and the power.'],
+      learn: 'A full adder is two half adders with an OR gate. Four in a row count to 15.',
+    },
+    predict: { q: 'A, B and Carry-in are all 1. What do you see?', opts: ['Sum 1 and Carry 1: together 3', 'Sum 0 and Carry 1: together 2', 'Sum 1 and Carry 0: together 1'], why: '1 + 1 + 1 = 3, and 3 is 11 in binary. The digit is 1 and a 1 carries.' },
+    steps: [
+      ['Three [[blocks|chip|chips]]: the <b>74HC86</b> with leg 1 in <b>e2</b>, the <b>74HC08</b> with leg 1 in <b>e11</b> and the <b>74HC32</b> with leg 1 in <b>e20</b>. Notches toward row 1.', 'XOR gates make the digit, AND gates and an OR gate the 1 that carries.', 'Without blocks there is nothing to calculate with.'],
+      ['Power: at the bottom, connect the two <b>plus rows</b> and the two <b>minus rows</b>. Wires from plus on the right to <b>j2</b>, <b>j11</b> and <b>j20</b>, and from <b>a8</b>, <b>a17</b> and <b>a26</b> to the <b>minus row</b>.', 'Each block needs its own power: plus top right, minus bottom left.', 'Without power the blocks give no answer.'],
+      ['The gates you do not use go to minus: wires from <b>a23</b> and <b>a24</b> to the <b>minus row</b> on the left, and from <b>j3</b>, <b>j4</b>, <b>j6</b>, <b>j7</b>, <b>j12</b>, <b>j13</b>, <b>j15</b>, <b>j16</b>, <b>j21</b>, <b>j22</b>, <b>j24</b> and <b>j25</b> to the <b>minus row</b> on the right.', 'Unused inputs must not dangle.', 'A loose input picks up noise and then the block gets warm.'],
+      ['The three inputs: the wire in <b>a2</b> is A, in <b>a3</b> is B, and in <b>a6</b> is Carry-in, the 1 coming in from the right. Take A and B to the first AND gate too: wires from <b>d2</b> to <b>d11</b> and from <b>d3</b> to <b>d12</b>.', 'Three wires are the three bits you add. A and B also go to an AND gate.', 'Without inputs there is nothing to add.'],
+      ['The digit: A XOR B, and that XOR Carry-in once more. Wires from <b>d4</b> to <b>d5</b> and from <b>c4</b> to <b>c14</b>, and from <b>d6</b> to <b>d15</b>.', 'The first XOR gate makes A XOR B, the second adds Carry-in to it.', 'Without these wires the digit is wrong.'],
+      ['Carrying: A AND B, OR (A XOR B) AND Carry-in. Wires from <b>d13</b> to <b>d20</b> and from <b>d16</b> to <b>d21</b>.', 'A 1 carries if A AND B, or if (A XOR B) AND Carry-in. The OR gate joins those two.', 'Without these wires a 1 never carries.'],
+      ['Two lights, each with a [[1k brake|r1k]]. Sum: brake from <b>d7</b> to <b>d9</b>, light from <b>c9</b> to the <b>minus row</b>. Carry: brake from <b>d22</b> to <b>d27</b>, light from <b>c27</b> to the <b>minus row</b>.', 'The lights (LED) show the Sum and the Carry.', 'Without lights you cannot see the result.'],
+      POWER,
+    ],
+    inputs: { A: ['A'], B: ['B'], C: ['Carry-in'] },
+    say: (s) => (s.A ? 1 : 0) + ' + ' + (s.B ? 1 : 0) + ' + ' + (s.C ? 1 : 0) + ' = ' + ((s.A ? 1 : 0) + (s.B ? 1 : 0) + (s.C ? 1 : 0)) + '.',
+    help: [
+      ['Do all three blocks have power, and are the unused inputs tied to minus?', 'Connect the missing wires.'],
+      ['Is the Sum wrong when Carry-in is 1? Check the wires from d4 to d5 and in a6.', 'The second XOR gate must see both A XOR B and Carry-in.'],
+      ['Does Carry not light for 1 + 1? Check the wires from d2 to d11, from d3 to d12 and from d13 to d20.', 'They take A AND B to the OR gate.'],
+      ['Does Carry not light for 1 + 0 + 1? Check the wires from c4 to c14, from d6 to d15 and from d16 to d21.', 'They make the second path to the OR gate.'],
+      HELP_POWER,
+    ],
+    deeper: [
+      ['Two half adders', 'A full adder is two half adders in a row: first A + B, then the result + Carry-in. If either of the two carries a 1, it carries on: that is what the OR gate is for.'],
+      ['Four in a row', 'Put four of these adders side by side and join each Carry to the next Carry-in, and you add numbers up to 15. That is the 74HC283.'],
+      ['Looking ahead', 'With four in a row the 1 sometimes has to move from the far right to the far left, and that takes time. So the real 74HC283 works out in advance whether something carries (carry lookahead).'],
+    ],
+  },
+
+  'de-tikker-zonder-555': {
+    title: 'The ticker without a 555', tech: 'A clock from one inverter with a threshold, a bucket and a brake',
+    goal: 'Make a ticker without an NE555: an inverter with a threshold that keeps flipping while a bucket fills and empties.',
+    tryText: 'Look at the light: it blinks by itself, just like in The ticker. Only now there is no NE555 inside, but one inverter from the 74HC14.',
+    snap: 'When the input is low, the output is high and the bucket fills through the brake. When it is full enough, the inverter flips: the output goes low and the bucket empties. When it is empty enough, it flips back. The threshold makes sure it never hesitates. The NE555 works the same way, with two comparators as thresholds and a memory box.',
+    challenge: 'Put The ticker with the NE555 next to it if you still have it. Which of the two needs fewer parts?',
+    coach: 'Compare it with a seesaw: on one side a bucket fills until it tips, then it empties until it tips back.',
+    intro: {
+      what: 'You make a ticker without an NE555. One inverter with a threshold from the 74HC14, a bucket and a brake are enough.',
+      happens: 'The light blinks by itself, while the bucket keeps filling and emptying.',
+      plan: ['One 74HC14 block with power, unused inverters tied.', 'The bucket on the input.', 'A brake from the output back to the input.', 'The light on the output.', 'The power supply last of all.'],
+      learn: 'A clock is something that keeps switching itself. A bucket and a threshold set the pace.',
+    },
+    predict: { q: 'You replace the 10k brake with a 100k one. What does the light do?', opts: ['It blinks much more slowly', 'It blinks much faster', 'It stays on'], why: 'Through a bigger brake the bucket fills and empties more slowly. Each tick then takes longer, about ten times as long.' },
+    steps: [
+      ['Press the [[block|chip]] <b>74HC14</b> across the center gap with leg 1 in <b>e10</b>. Notch toward row 1. You use one of the six inverters.', 'The 74HC14 has six inverters (NOT) with a threshold. You need one.', 'Without an inverter nothing flips.'],
+      ['Power: at the bottom, connect the two <b>plus rows</b> and the two <b>minus rows</b>. A wire from plus on the right to <b>j10</b> and from <b>a16</b> to the <b>minus row</b>. The other five inverters go to minus: wires from <b>a12</b> and <b>a14</b> to the <b>minus row</b> on the left, and from <b>j11</b>, <b>j13</b> and <b>j15</b> to the <b>minus row</b> on the right.', 'The block needs power. The inverters you do not use must not dangle.', 'A loose input picks up noise.'],
+      ['The 100 [[bucket|condensator]] on the input: <b>long leg in a10</b>, short leg in the <b>minus row</b>. The light stripe points to minus.', 'The bucket (capacitor) on the input slowly fills and empties. That sets how long a tick lasts.', 'Without a bucket the inverter flips so fast that you see no blinking.'],
+      ['The secret: a [[10k brake|r10k]] from the output back to the input, from <b>c11</b> to <b>c10</b>.', 'The brake (resistor) from output to input fills and empties the bucket, each time the other way.', 'Without this brake nothing happens to the bucket and the ticker stands still.'],
+      ['[[1k brake|r1k]] from <b>b11</b> to <b>b18</b>. A light with the long leg in <b>a18</b> and the short one in the <b>minus row</b>.', 'The light (LED) on the output shows the tick.', 'Without a light you cannot see the tick.'],
+      POWER,
+    ],
+    inputs: { tick: ['Tick'] },
+    say: () => 'Tick, tock. The bucket fills and empties, and the inverter flips each time.',
+    expect: 'The light blinks by itself, about once a second.',
+    help: [
+      ['Is the long leg of the bucket in a10, and does the stripe point to the minus row?', 'Disconnect the power and turn the bucket around.'],
+      ['Does the 10k brake run from c11 back to c10?', 'Without that brake the bucket never fills or empties and the light stays on.'],
+      ['Are the other five inverters tied with their input to minus?', 'A loose input picks up noise, and then the other inverters do strange things.'],
+      HELP_POWER,
+    ],
+    deeper: [
+      ['Two thresholds', 'When filling, the 74HC14 flips at about three fifths of the voltage, and when emptying only at two fifths. In between it does nothing. Without that difference it would shake back and forth very fast.'],
+      ['How the NE555 does it', 'The NE555 uses two comparators to check whether the bucket is two thirds or one third full. A memory box (latch) remembers whether it should fill or empty. That is the same idea as your inverter with a threshold.'],
+      ['On the screen', 'Schakel does not work out the filling and emptying step by step. The screen shows the tick as in The ticker. On the real board the brake and the bucket set the pace.'],
+    ],
+  },
+
 };
 void BLOCK_POWER;

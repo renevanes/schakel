@@ -247,5 +247,13 @@ export const niveausNl: LevelTexts = {
     bouwer: { learn: 'Een open-collectorbus met pull-up: twee zenders met enable, één ontvanger.', snap: 'Elke zender trekt de bus laag met een NPN als Bit · Open = 1. De pull-up maakt de bus hoog in rust. Dat is een wired-OR van de zenders (actief laag), en de 74HC14 draait het om.' },
     maker: { learn: 'Wired-OR met open collector als model voor tri-state busdeling (74HC245).', snap: 'Een echte tri-state uitgang heeft een PMOS en NMOS die allebei uit kunnen (hoogohmig). De 245 heeft DIR en ¬OE; busconflict (twee drivers actief) geeft kortsluitstroom. I²C gebruikt juist open drain voor veilige multi-master.' },
   },
+  'de-volle-opteller-zonder-chip': {
+    bouwer: { learn: 'Een volle opteller (full adder): S = A ⊕ B ⊕ Cin, Cout = A·B + Cin·(A ⊕ B).', snap: 'Twee halve optellers in serie plus een OF-poort voor de carry. Vier van deze in een rij vormen een ripple-carry-opteller van 4 bits.' },
+    maker: { learn: 'De standaard full adder uit 2 XOR, 2 AND en 1 OR, één bitslice van de 74HC283.', snap: 'Generate G = A·B en propagate P = A ⊕ B; Cout = G + P·Cin. De 74HC283 berekent C1..C4 rechtstreeks uit G en P (carry lookahead) zodat de vertraging niet lineair groeit.' },
+  },
+  'de-tikker-zonder-555': {
+    bouwer: { learn: 'Een relaxatieoscillator uit één Schmitt-trigger-inverter, een RC-netwerk en terugkoppeling.', snap: 'De condensator laadt via R op tot de bovenste drempel (~0,6 Vcc), de uitgang klapt laag en ontlaadt tot de onderste drempel (~0,4 Vcc). Periode ≈ 0,8 · R · C bij 5 V, hier ongeveer 0,8 s.' },
+    maker: { learn: 'Een Schmitt-trigger-oscillator (74HC14) als eenvoudig alternatief voor de 555 astabiele schakeling.', snap: 'Periode T = RC · ln(((Vcc − VT−)/(Vcc − VT+)) · (VT+/VT−)); de hysterese VT+ − VT− varieert per chip, dus de frequentie is minder nauwkeurig dan bij de 555 met zijn vaste 1/3 en 2/3 Vcc-drempels.' },
+  },
 
 };

@@ -455,6 +455,20 @@ export function settle(c: Circuit, state: State = {}, mem: Mem = {}): Settled {
    * en bij elke tik van de tikker lekt er een stukje weg. Zo rekent Schakel na dat het lampje even blijft nabranden.
    */
   const buckets = new Set(caps.filter((k) => k.uf >= 10 && k.nets.includes(loNet)).map((k) => k.nets.find((x) => x !== loNet)).filter((x): x is string => !!x && x !== hiNet && !drivers[x]));
+  /*
+   * Een omkeerder met drempel (74HC14) met een groot emmertje op zijn ingang en een stroomrem van zijn uitgang terug
+   * naar die ingang is ook een tikker: het emmertje loopt vol en leeg en de omkeerder klapt telkens om. Net als bij de
+   * NE555 rekent Schakel de tik niet stap voor stap na, maar volgt de uitgang de tikker.
+   */
+  const resNets = parts.filter((p): p is Res => p.t === 'res').map((r) => terminals(r).map((t) => N.find(t.net)));
+  const rcTicker = new Set(Object.values(N.chips).flatMap((chip) => {
+    const def = CHIPS[chip.type];
+    if (chip.type !== '74HC14' || !('outs' in def)) return [];
+    return Object.entries(def.outs).filter(([out, [inp]]) => {
+      const i = netOf(chip, inp), o = netOf(chip, +out);
+      return caps.some((k) => k.uf >= 10 && k.nets.includes(i) && k.nets.includes(loNet)) && resNets.some((r) => r.includes(i) && r.includes(o));
+    }).map(([out]) => chip.id + '.' + out);
+  }));
   const fastTimer = new Set(Object.values(N.chips).filter((chip) => {
     const def = CHIPS[chip.type];
     return 'timer' in def && caps.some((k) => k.uf < 1 && k.nets.includes(netOf(chip, def.timer.threshold)));
@@ -514,7 +528,7 @@ export function settle(c: Circuit, state: State = {}, mem: Mem = {}): Settled {
     if ('dec3' in def) { const m = def.dec3, on = !pin(d.chip, m.e[0]) && !pin(d.chip, m.e[1]) && pin(d.chip, m.e[2]); return on && m.y[bits(m.a, (p) => pin(d.chip, p))] === d.pin ? 0 : 1; }
     if ('bus' in def) { const b = def.bus, i = b.b.indexOf(d.pin); return pin(d.chip, i >= 0 ? b.a[i] : b.b[b.a.indexOf(d.pin)]); }
     if ('sram' in def) { const m = def.sram; return ((val[d.chip.id + '.m' + address(d.chip, m)] ?? 0) >> m.io.indexOf(d.pin)) & 1; }
-    if ('outs' in def) { const ins = def.outs[d.pin]; return def.fn(pin(d.chip, ins[0]), pin(d.chip, ins[1])); }
+    if ('outs' in def) { if (rcTicker.has(key(d))) return state.tick ? 1 : 0; const ins = def.outs[d.pin]; return def.fn(pin(d.chip, ins[0]), pin(d.chip, ins[1])); }
     if ('adder' in def) {
       const ad = def.adder; let a = 0, b = 0;
       ad.a.forEach((p, i) => { a += pin(d.chip, p) << i; }); ad.b.forEach((p, i) => { b += pin(d.chip, p) << i; });
