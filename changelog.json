@@ -1,5 +1,16 @@
 [
   {
+    "version": "0.110",
+    "date": "2026-12-11",
+    "changes": [
+      "Nieuwe bouwles De bel voor en achter in Eigen chips: bouw een OF-poort (OR) uit drie stroomdeurtjes.",
+      "Nieuwe bouwles De traplamp zonder chip: bouw de ANDERS-poort (XOR) uit de 74HC86 zelf, met vijf stroomdeurtjes.",
+      "Nieuwe bouwles De traplamp uit vier NEN-poorten: maak ANDERS (XOR) met de vier NEN-poorten (NAND) van één 74HC00.",
+      "Het geheime slot, De traplamp en Optellen met lampjes wijzen nu naar de lessen waarin je hun poorten zelf bouwt.",
+      "Nieuwe theoriemodule Poorten uit poorten, met oefenopgaven."
+    ]
+  },
+  {
     "version": "0.109",
     "date": "2026-12-11",
     "changes": [
