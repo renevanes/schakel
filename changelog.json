@@ -1,5 +1,13 @@
 [
   {
+    "version": "0.127",
+    "date": "2026-12-11",
+    "changes": [
+      "Bij de Uitleg van elke Pico-, ESP32- en sensorles zie je nu een tekening van het bordje met de onderdelen die aan- en uitgaan zoals in het voorbeeldprogramma.",
+      "Bij de Uitleg van elke robotles zie je nu het spoor dat de robotauto rijdt als je programma klopt."
+    ]
+  },
+  {
     "version": "0.126",
     "date": "2026-12-11",
     "changes": [
