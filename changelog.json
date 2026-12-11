@@ -1,5 +1,13 @@
 [
   {
+    "version": "0.134",
+    "date": "2026-12-11",
+    "changes": [
+      "Nieuw pad Rekenen met lampjes: zes korte lessen van een schakelaar en een lampje tot plus, min, keer en delen, met een Rekenspeelplaats om zelf sommen te maken.",
+      "Bij de rekenlessen in Computer bouwen staat nu een uitstapje naar Rekenen met lampjes en de Rekenspeelplaats."
+    ]
+  },
+  {
     "version": "0.133",
     "date": "2026-12-11",
     "changes": [
