@@ -8,33 +8,10 @@ import { PASTE_RIGHT, cpuRight, orderRight, slotVerdict } from './pcbouw-core';
 import { icon } from './icons';
 import { lang, t } from './i18n';
 import { renderKijkLesson, type KijkSet, type Widget } from './pc';
+import { matchWidget } from './kijk-widgets';
 import './pcbouw.css';
 
 const w = (x: Words): string => x[lang === 'en' ? 1 : 0];
-
-/** Kies bij elke regel een plek uit een lijst, en kijk na. */
-function matchWidget(rows: { what: Words; right: number }[], options: () => string[]): Widget {
-  return {
-    html: () => '<ul class="pcb-match" data-rows></ul><div class="row"><button type="button" class="btn primary" data-check>' + icon('check') + t('Kijk na') + '</button></div><p data-say role="status"></p>',
-    mount: (root, done) => {
-      const pick: number[] = rows.map(() => -1);
-      let marked = false;
-      const draw = () => {
-        root.querySelector('[data-rows]')!.innerHTML = rows.map((r, i) => '<li class="' + (marked ? (pick[i] === r.right ? 'ok' : 'bad') : '') + '"><label><span>' + w(r.what) + '</span><select data-row="' + i + '"><option value="-1">' + t('Kies…') + '</option>' +
-          options().map((o, k) => '<option value="' + k + '"' + (pick[i] === k ? ' selected' : '') + '>' + o + '</option>').join('') + '</select></label></li>').join('');
-      };
-      root.onchange = (e) => { const s = (e.target as HTMLElement).closest<HTMLSelectElement>('[data-row]'); if (s) { pick[+s.dataset.row!] = +s.value; marked = false; root.querySelector('[data-say]')!.textContent = ''; draw(); root.querySelector<HTMLElement>('[data-row="' + s.dataset.row + '"]')?.focus(); } };
-      root.onclick = (e) => {
-        if (!(e.target as HTMLElement).closest('[data-check]')) return;
-        marked = true; draw();
-        const right = rows.filter((r, i) => pick[i] === r.right).length;
-        root.querySelector('[data-say]')!.textContent = right === rows.length ? t('Alles goed.') : right + t(' van ') + rows.length + t(' goed. Kijk nog eens naar de rode.');
-        if (right === rows.length) done();
-      };
-      draw();
-    },
-  };
-}
 
 const WIDGETS: Record<string, Widget> = {
   veilig: {

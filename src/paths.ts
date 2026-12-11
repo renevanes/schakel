@@ -13,9 +13,10 @@ import { PC_CHAPTER, PC_CHAPTER_ID, PC_LESSONS, type PcLesson, type Words } from
 import { AI_CHAPTER, AI_CHAPTER_ID, AI_LESSONS } from './content/ai-lessen';
 import { DIEP_CHAPTER, DIEP_CHAPTER_ID, DIEP_LESSONS } from './content/diep-lessen';
 import { PCB_CHAPTER, PCB_CHAPTER_ID, PCB_LESSONS } from './content/pcbouw-lessen';
+import { NET_CHAPTER, NET_CHAPTER_ID, NET_LESSONS } from './content/netwerk-lessen';
 import { lang, t } from './i18n';
 
-export type PathKey = 'computer' | 'programmeren' | 'robots' | 'sensoren' | 'pico' | 'esp32' | 'ai' | 'samenstellen';
+export type PathKey = 'computer' | 'programmeren' | 'robots' | 'sensoren' | 'pico' | 'esp32' | 'ai' | 'samenstellen' | 'netwerk';
 
 export interface PathDef {
   key: PathKey;
@@ -88,6 +89,12 @@ export const PATHS: PathDef[] = [
     needs: t('Alles kan eerst op het scherm. Om echt te bouwen heb je de onderdelen van een pc nodig, een kruiskopschroevendraaier en de handleiding van je moederbord.'),
     learn: t('Hoe je veilig een processor, geheugen, SSD en voeding in een kast zet, de eerste keer opstart en het besturingssysteem installeert.'), after: [],
   },
+  {
+    key: 'netwerk', title: t('Netwerk en veiligheid'), sub: t('Hoe computers met elkaar praten, en hoe je dat veilig houdt'), icon: 'wifi',
+    chapters: [NET_CHAPTER_ID], planned: [],
+    needs: t('Alles kan op het scherm. Voor de bouwles gebruik je een prikbord, twee blokjes, een schakelaar, een knop en vier lampjes.'),
+    learn: t('Hoe bits over één draad gaan, hoe pakketjes hun weg vinden en hoe je jezelf beschermt met sterke wachtwoorden en een scherp oog voor nepberichten.'), after: [],
+  },
 ];
 
 export const pathOf = (key: string): PathDef | undefined => PATHS.find((p) => p.key === key);
@@ -121,6 +128,7 @@ export const KIJK: KijkChapter[] = [
   { id: PC_CHAPTER_ID, chapter: PC_CHAPTER, lessons: PC_LESSONS },
   { id: AI_CHAPTER_ID, chapter: AI_CHAPTER, lessons: AI_LESSONS },
   { id: PCB_CHAPTER_ID, chapter: PCB_CHAPTER, lessons: PCB_LESSONS },
+  { id: NET_CHAPTER_ID, chapter: NET_CHAPTER, lessons: NET_LESSONS },
   { id: DIEP_CHAPTER_ID, chapter: DIEP_CHAPTER, lessons: DIEP_LESSONS },
 ];
 export const kijkItems = (k: KijkChapter): PathItem[] => k.lessons.map((l) => ({ slug: l.slug, title: w(l.title), goal: w(l.goal), href: '#' + l.slug, chapter: { key: k.chapter.key, title: w(k.chapter.title), sub: w(k.chapter.sub), icon: k.chapter.icon } }));

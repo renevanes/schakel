@@ -1,0 +1,6 @@
+/* Netwerk en veiligheid: de proefjes op het scherm. */
+.net-wave svg { width: 100%; max-width: 420px; display: block; }
+.net-wave .sig { fill: none; stroke: var(--brand); stroke-width: 3; }
+.net-wave .tick { stroke: var(--line); stroke-dasharray: 3 3; }
+.net-word, .net-secret, .net-plain { font-family: var(--mono); letter-spacing: .08em; }
+.net-bits { flex-wrap: nowrap; gap: 3px; } .net-bits .bit { width: 34px; flex: 0 1 34px; min-width: 0; }
