@@ -10,7 +10,7 @@ import { SENSOR_CHAPTERS, SENSOR_LESSONS } from './content/sensor-lessen';
 import { PICO_CHAPTERS, PICO_LESSONS } from './content/pico-lessen';
 import { ESP32_CHAPTERS, ESP32_LESSONS } from './content/esp32-lessen';
 import { PC_CHAPTER, PC_CHAPTER_ID, PC_LESSONS, type PcLesson, type Words } from './content/pc-lessen';
-import { AI_CHAPTER, AI_CHAPTER_ID, AI_LESSONS } from './content/ai-lessen';
+import { AI_CHAPTER, AI_CHAPTER_ID, AI_LESSONS, AI_PARTS } from './content/ai-lessen';
 import { DIEP_CHAPTER, DIEP_CHAPTER_ID, DIEP_LESSONS } from './content/diep-lessen';
 import { PCB_CHAPTER, PCB_CHAPTER_ID, PCB_LESSONS } from './content/pcbouw-lessen';
 import { NET_CHAPTER, NET_CHAPTER_ID, NET_LESSONS } from './content/netwerk-lessen';
@@ -126,10 +126,11 @@ export function pathItems(c: Content, p: PathDef): PathItem[] {
 /** Het hoofdstuk waarna de kijklessen over de pc komen: De computer van Schakel. */
 export const PC_AFTER = 8;
 /** Een hoofdstuk met kijklessen: uitleg, een proefje op het scherm en vragen, zonder prikbord. */
-export interface KijkChapter { id: number; chapter: { key: string; title: Words; sub: Words; icon: string }; lessons: PcLesson[] }
+/** parts: een hoofdstuk dat als opleiding in delen (tabs) staat; elk deel begint bij de les first. */
+export interface KijkChapter { id: number; chapter: { key: string; title: Words; sub: Words; icon: string }; lessons: PcLesson[]; parts?: { title: Words; sub: Words; first: string }[] }
 export const KIJK: KijkChapter[] = [
   { id: PC_CHAPTER_ID, chapter: PC_CHAPTER, lessons: PC_LESSONS },
-  { id: AI_CHAPTER_ID, chapter: AI_CHAPTER, lessons: AI_LESSONS },
+  { id: AI_CHAPTER_ID, chapter: AI_CHAPTER, lessons: AI_LESSONS, parts: AI_PARTS },
   { id: PCB_CHAPTER_ID, chapter: PCB_CHAPTER, lessons: PCB_LESSONS },
   { id: NET_CHAPTER_ID, chapter: NET_CHAPTER, lessons: NET_LESSONS },
   { id: REKEN_CHAPTER_ID, chapter: REKEN_CHAPTER, lessons: REKEN_LESSONS },

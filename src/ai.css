@@ -113,3 +113,13 @@
 .ai-facts { display: grid; grid-template-columns: auto 1fr; gap: 4px 12px; margin: 10px 0; }
 .ai-facts dt { color: var(--muted); } .ai-facts dd { margin: 0; font-weight: 700; }
 .ai-guess { flex: 1 1 220px; min-width: 200px; } .ai-guess .pc-big { margin-top: 0; }
+/* Eindproject */
+.ai-names { display: grid; grid-template-columns: repeat(auto-fit, minmax(120px, 1fr)); gap: 8px; }
+.ai-sets { display: grid; gap: 8px; margin: 10px 0; }
+.ai-set small { color: var(--muted); }
+.ai-thumbs { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 4px; }
+.ai-thumb { width: 44px; height: 44px; padding: 4px; border: 2px solid var(--line); border-radius: 6px; background: #26313b; cursor: pointer; }
+.ai-thumb.test { border-color: var(--hl); border-style: dashed; }
+.ai-thumb svg { width: 100%; height: 100%; display: block; fill: #f5c400; }
+.ai-settings { display: grid; grid-template-columns: repeat(auto-fit, minmax(110px, 1fr)); gap: 8px; }
+.ai-names input, .ai-settings select { width: 100%; box-sizing: border-box; min-height: 40px; font: inherit; }
