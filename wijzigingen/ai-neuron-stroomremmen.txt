@@ -1,2 +1,0 @@
-Nieuwe bouwles in het AI-pad: Het neuron met stroomremmen, met gewichten als stroomremmen en een drempel die je met een draaiknop kiest.
-Nieuwe onderdelen in Je spullen en de bestellijst: de vergelijker LM393 en een draaiknop (potmeter).
