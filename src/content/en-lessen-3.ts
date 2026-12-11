@@ -113,7 +113,7 @@ export const lessons3: Record<string, LessonText> = {
   'de-omkeerder': {
     title: 'The inverter', tech: 'The NOT gate',
     goal: 'Build a light that goes out when you press, and comes on when you let go.',
-    tryText: 'Tap Button to close the fridge door. The closed door presses the button and the light goes out. Tap again: the door opens and the light comes on.',
+    tryText: 'Think of the light in a fridge: the closed door presses a little button and the light goes out. Tap Button to close the door. Tap again: the door opens and the light comes on.',
     snap: 'When the valve is closed, the current goes through the light. Press, and the valve opens: the current takes the easy path, past the light. So 1 becomes 0 and 0 becomes 1.',
     challenge: 'Can you make an ordinary switch again with two inverters in a row?',
     coach: 'Ask: what is the opposite of on? And of pressed? Let your child put the rule into words before you start building.',
@@ -140,7 +140,7 @@ export const lessons3: Record<string, LessonText> = {
       HELP_POWER,
     ],
     deeper: [
-      ['Where is this used?', 'A NAND is an AND with an inverter after it. So in the 74HC00 block of the light that remembers, there is an inverter like this after every gate.'],
+      ['Where is this used?', 'In a chip, an AND gate is a NAND gate with an inverter after it. So in the 74HC08 block of the secret lock, there is an inverter like this after every gate.'],
       ['An input without a button', 'When you are not pressing, the control leg is not connected to anything. With a single valve that is enough to stay closed. A chip always has something that keeps the input calm.'],
     ],
   },
@@ -298,7 +298,7 @@ export const lessons3: Record<string, LessonText> = {
     goal: 'Make the stair light with the 74HC00 block, which only holds NAND gates. You see that one kind of gate can also make XOR.',
     tryText: 'Flip the switches downstairs and upstairs. The light glows when they are in different positions, just like the stair light with the 74HC86.',
     snap: 'The first NAND gate says no when both switches are on. The second and third each compare one switch with that answer. The fourth says yes as soon as one of those two says no. Together that is XOR. So with NAND gates alone you can make every gate, and with that a whole computer.',
-    challenge: 'Can you also make an OR gate with the same 74HC00? Tip: first turn two gates into inverters.',
+    challenge: 'Can you also make an OR gate with the same 74HC00? Tip: first turn two gates into an inverter each.',
     coach: 'Draw the four gates as four boxes on paper and write down what each box says for every position. Only then build, wire by wire.',
     intro: {
       what: 'You build the stair light with a 74HC00, the block with four NAND gates you know from the light that remembers. You make the four gates work together as an XOR gate.',
@@ -313,7 +313,7 @@ export const lessons3: Record<string, LessonText> = {
       ['The switch downstairs is a wire in <b>a3</b>, the one upstairs a wire in <b>a4</b>. The other end goes in the <b>minus row</b> or the <b>plus row</b>. They go to the first gate.', 'The switch wires go to legs 1 and 2: the first gate. It says no when both are on.', 'A switch wire that dangles loose gives no clear answer.'],
       ['The second gate: a wire from <b>b3</b> to <b>b6</b> (downstairs) and from <b>c5</b> to <b>c7</b> (the answer of the first gate).', 'The second gate gets the switch downstairs and the answer of the first gate.', 'Without these wires the second gate knows nothing and the light acts strangely.'],
       ['The third gate: a wire across the gap from <b>d4</b> to <b>g8</b> (upstairs) and from <b>d5</b> to <b>h7</b> (again the answer of the first gate).', 'The third gate gets the switch upstairs and also the answer of the first gate.', 'Without these wires the lamp ignores the switch upstairs.'],
-      ['The fourth gate: a wire across the gap from <b>d8</b> to <b>g5</b>, and from <b>h9</b> to <b>h4</b>.', 'The answers of the second and third gate go to the fourth gate, legs 12 and 13.', 'Without these wires the inputs of the fourth gate float.'],
+      ['The fourth gate: a wire across the gap from <b>d8</b> to <b>g5</b>, and from <b>h9</b> to <b>h4</b>.', 'The answers of the second and third gate go to the fourth gate, legs 12 and 13.', 'Without these wires the inputs of the fourth gate dangle loose.'],
       ['[[1k brake|r1k]] from <b>i6</b> to <b>i12</b>. The light goes with the long leg in <b>j12</b> and the short one in the <b>minus row</b> on the right.', 'The answer of the fourth gate comes out of leg 11 and goes through a brake (resistor) to the light (LED).', 'Without a brake the light gets too much current.'],
       POWER,
     ],
@@ -367,7 +367,7 @@ export const lessons3: Record<string, LessonText> = {
     ],
     deeper: [
       ['Why it is blocks again after this', 'For one addition of two bits you needed eight valves. The calculator adds four bits and then needs four times as many, plus the carrying. That no longer fits on a board. A 74HC283 holds them all, tiny.'],
-      ['Sharing what you can', 'In a chip the XOR and the AND would share the A·B chain: it works out the same thing in both. That is how a designer saves valves. Can you think how that would work here?'],
+      ['Sharing what you can', 'In a chip the XOR gate and the AND gate would share the two valves in a row: they work out A AND B in both. That is how a designer saves valves. Can you think how that would work here?'],
     ],
   },
   'onthouden-zonder-chip': {
@@ -405,7 +405,7 @@ export const lessons3: Record<string, LessonText> = {
     deeper: [
       ['Two inverters in a loop', 'Follow the loop: left open makes right closed, right closed makes left open. The loop confirms itself. There are only two positions where that works, and that is exactly one bit.'],
       ['When you switch on', 'When you connect the power, the valve that is just a little faster wins. Which one that is differs per board. So press OFF or ON first.'],
-      ['Working memory works like this too', 'The fast memory in a processor (SRAM) has six valves per bit: four form a loop like this and two are the doors for reading and writing.'],
+      ['Fast memory works like this too', 'The fast memory in a processor (SRAM) has six valves per bit: four form a loop like this and two are the doors for reading and writing.'],
     ],
   },
 
@@ -445,7 +445,7 @@ export const lessons3: Record<string, LessonText> = {
     ],
     deeper: [
       ['Three loops', 'The last loop is the light that remembers: two gates that hold each other. The two other loops are the doormen: they only let your choice through at the moment the clock goes up.'],
-      ['Why eight gates?', 'In the textbook this box has six NAND gates, one of them with three inputs. A 74HC00 only has gates with two inputs. So you make that one gate from three ordinary ones: a NAND, a NAND as an inverter, and another NAND.'],
+      ['Why eight gates?', 'On paper, builders usually draw this box with six NAND gates, one of them with three inputs. A 74HC00 only has gates with two inputs. So you make that one gate from three ordinary ones: a NAND, a NAND as an inverter, and another NAND.'],
       ['How it is in the real block', 'The real 74HC74 does not contain NAND gates but clever little switches of two valves (transmission gates). They do the same with fewer valves.'],
     ],
   },
@@ -454,7 +454,7 @@ export const lessons3: Record<string, LessonText> = {
     title: 'A memory with two places', tech: 'How the memory chip (SRAM) works inside',
     goal: 'Build a tiny working memory: two places of one bit, with an address to choose the place.',
     tryText: 'Choose place 0 or 1 with the address. Choose what you want to store and press WRITE. Then switch places: the Read light shows what is in the chosen place.',
-    snap: 'A memory chip is lots of places with an address. The address chooses which place you read, and on WRITE also which place gets the new bit. Your memory has two places of one bit. The AS6C1008 has over a million, but works exactly the same.',
+    snap: 'A memory chip is lots of places with an address. The address chooses which place you read, and on WRITE also which place gets the new bit. Your memory has two places of one bit. The AS6C1008 has 131,072, of eight bits each, but works exactly the same.',
     challenge: 'Write a 1 in place 0 and a 0 in place 1. Switch the power off and on again. What is left?',
     coach: 'Say out loud what you do: address, store, write. That is how a processor talks to its memory too.',
     intro: {
@@ -495,7 +495,7 @@ export const lessons3: Record<string, LessonText> = {
   'de-teller-zonder-chip': {
     title: 'The counter without a chip', tech: 'A two-bit counter from memory boxes and an XOR gate',
     goal: 'Rebuild the 74HC161 in small: two memory boxes that count one further together on every tick.',
-    tryText: 'Press COUNT and watch the two lights: 0, 1, 2, 3 and then 0 again. The right light is worth 1, the left one 2.',
+    tryText: 'Press COUNT and watch the two lights: 0, 1, 2, 3 and then 0 again. The left light is worth 1, the right one 2.',
     snap: 'A counter is a row of memory boxes that watch the same tick. The first box always flips. The second only flips when the first is 1. That is how you count in binary: 00, 01, 10, 11. The 74HC161 holds four boxes, and for the third and fourth box AND gates make sure they only flip when all boxes before them are 1.',
     challenge: 'How many times do you have to press before the counter is back at 0? And with three boxes?',
     coach: 'Count out loud in ordinary numbers while you press: 0, 1, 2, 3, 0. Does it match the lights?',
@@ -513,15 +513,15 @@ export const lessons3: Record<string, LessonText> = {
       ['The first box (the 1) flips on every tick: it gets its own opposite back. A wire from <b>d7</b> to <b>d3</b>.', 'The box gets its own opposite as its new value. So it flips on every tick: 0, 1, 0, 1.', 'Without this wire the first box does not know what to store.'],
       ['The second box (the 2) flips when the first is 1. The XOR gate takes care of that. Wires from <b>g7</b> to <b>d11</b>, from <b>c6</b> to <b>c12</b> and from <b>d13</b> to <b>g4</b>.', 'New = old XOR first: the second box only flips when the first is 1.', 'Without the XOR gate the second box does not count along and you never get past 1.'],
       ['The COUNT button in <b>e20, f20, e22, f22</b>. A wire from <b>plus</b> on the right to <b>j20</b>. [[10k brake|r10k]] from <b>a22</b> to the <b>minus row</b>. The tick goes to both boxes: wires from <b>b22</b> to <b>b4</b> and from <b>d4</b> to <b>g5</b>.', 'The COUNT button is the clock for both boxes at once. The brake (resistor) keeps it at 0 at rest.', 'Without a clock the boxes never look and the counter stands still.'],
-      ['Two lights, each with a [[1k brake|r1k]]. The 1: brake from <b>b6</b> to <b>b9</b>, light from <b>a9</b> to the <b>minus row</b> on the left. The 2: brake from <b>h7</b> to <b>h9</b>, light from <b>i9</b> to the <b>minus row</b> on the right.', 'The lights (LED) show the number: right is worth 1, left 2.', 'Without lights you cannot see how far you have counted.'],
+      ['Two lights, each with a [[1k brake|r1k]]. The 1: brake from <b>b6</b> to <b>b9</b>, light from <b>a9</b> to the <b>minus row</b> on the left. The 2: brake from <b>h7</b> to <b>h9</b>, light from <b>i9</b> to the <b>minus row</b> on the right.', 'The lights (LED) show the number: left is worth 1, right 2.', 'Without lights you cannot see how far you have counted.'],
       POWER,
     ],
     inputs: { S: ['COUNT'] },
     say: (s) => (s.S ? 'Tick! The counter counts one further.' : 'The counter waits for the next tick.'),
     help: [
       ['Do both blocks have power: plus to j2 and j11, minus to a8 and a17?', 'Connect the missing wires, and join the plus rows and the minus rows at the bottom.'],
-      ['Does the right light not flip on every tick? Check the wire from d7 to d3.', 'That wire gives the first box its own opposite back.'],
-      ['Does the left light not count along? Check the wires from g7 to d11, from c6 to c12 and from d13 to g4.', 'They go through the XOR gate, which decides whether the second box flips.'],
+      ['Does the left light not flip on every tick? Check the wire from d7 to d3.', 'That wire gives the first box its own opposite back.'],
+      ['Does the right light not count along? Check the wires from g7 to d11, from c6 to c12 and from d13 to g4.', 'They go through the XOR gate, which decides whether the second box flips.'],
       ['Does the tick go to both boxes: b22 to b4 and d4 to g5?', 'If one box gets no tick, the counter does not count properly.'],
       HELP_POWER,
     ],
@@ -545,7 +545,7 @@ export const lessons3: Record<string, LessonText> = {
       plan: ['Two blocks with power.', 'Tie clear, set and unused gates.', 'The first box flips on every tick.', 'The direction and two XOR gates.', 'The COUNT button, the lights and the power.'],
       learn: 'Counting down is counting up with the boxes inverted. One XOR gate with the direction does that inverting.',
     },
-    predict: { q: 'The counter is at 0 and Direction is set to down. You press COUNT. What do you see?', opts: ['3: both lights on', '1: only the right light', 'Nothing changes'], why: 'There is no number below 0, so the counter wraps round to the highest: 3. The 74HC193 goes from 0 to 15 like this.' },
+    predict: { q: 'The counter is at 0 and Direction is set to down. You press COUNT. What do you see?', opts: ['3: both lights on', '1: only the left light', 'Nothing changes'], why: 'There is no number below 0, so the counter wraps round to the highest: 3. The 74HC193 goes from 0 to 15 like this.' },
     steps: [
       ['Two [[blocks|chip|chips]]: the <b>74HC74</b> with leg 1 in <b>e2</b> and the <b>74HC86</b> with leg 1 in <b>e11</b>. Notches toward row 1.', 'The 74HC74 has the two boxes of your number. The 74HC86 has the XOR gates that decide what flips.', 'Without memory boxes there is nothing to count.'],
       ['Power for the blocks. At the bottom, connect the two <b>plus rows</b> and the two <b>minus rows</b>. Wires from plus on the right to <b>j2</b> and <b>j11</b>, and from <b>a8</b> and <b>a17</b> to the <b>minus row</b>.', 'Each block needs its own power: plus top right, minus bottom left.', 'Without power the blocks give no answer.'],
@@ -554,7 +554,7 @@ export const lessons3: Record<string, LessonText> = {
       ['The wire in <b>a12</b> is the Direction: minus is up, plus is down. The first XOR gate compares the 1 with the direction: a wire from <b>c6</b> to <b>c11</b>.', 'The first XOR gate inverts the 1 when you count down.', 'Without a direction the counter only counts up.'],
       ['The second XOR gate decides whether the 2 flips. Wires from <b>d13</b> to <b>d14</b>, from <b>g7</b> to <b>d15</b> and from <b>d16</b> to <b>g4</b>.', 'The second XOR gate: the 2 flips when the (possibly inverted) 1 is 1.', 'Without this gate the 2 does not count along.'],
       ['The COUNT button in <b>e20, f20, e22, f22</b>. A wire from <b>plus</b> on the right to <b>j20</b>. [[10k brake|r10k]] from <b>a22</b> to the <b>minus row</b>. The tick goes to both boxes: wires from <b>b22</b> to <b>b4</b> and from <b>d4</b> to <b>g5</b>.', 'The COUNT button is the clock for both boxes at once. The brake (resistor) keeps it at 0 at rest.', 'Without a clock the counter stands still.'],
-      ['Two lights, each with a [[1k brake|r1k]]. The 1: brake from <b>b6</b> to <b>b9</b>, light from <b>a9</b> to the <b>minus row</b> on the left. The 2: brake from <b>h7</b> to <b>h9</b>, light from <b>i9</b> to the <b>minus row</b> on the right.', 'The lights (LED) show the number: right is worth 1, left 2.', 'Without lights you cannot see where the counter is.'],
+      ['Two lights, each with a [[1k brake|r1k]]. The 1: brake from <b>b6</b> to <b>b9</b>, light from <b>a9</b> to the <b>minus row</b> on the left. The 2: brake from <b>h7</b> to <b>h9</b>, light from <b>i9</b> to the <b>minus row</b> on the right.', 'The lights (LED) show the number: left is worth 1, right 2.', 'Without lights you cannot see where the counter is.'],
       POWER,
     ],
     inputs: { R: ['Direction', 'down', 'up'], S: ['COUNT'] },
@@ -562,14 +562,14 @@ export const lessons3: Record<string, LessonText> = {
     help: [
       ['Do both blocks have power: plus to j2 and j11, minus to a8 and a17?', 'Connect the missing wires, and join the plus rows and the minus rows at the bottom.'],
       ['Does the counter always count up, even with Direction on plus? Check the wire from c6 to c11 and the direction in a12.', 'The first XOR gate must see both the 1 and the direction.'],
-      ['Does the left light not count along? Check the wires from d13 to d14, from g7 to d15 and from d16 to g4.', 'They go through the second XOR gate, which decides whether the 2 flips.'],
+      ['Does the right light not count along? Check the wires from d13 to d14, from g7 to d15 and from d16 to g4.', 'They go through the second XOR gate, which decides whether the 2 flips.'],
       ['Does the tick go to both boxes: b22 to b4 and d4 to g5?', 'If one box gets no tick, the counter does not count properly.'],
       HELP_POWER,
     ],
     deeper: [
       ['Down is up in a mirror', 'Up: a box flips when all boxes before it are 1. Down: when all boxes before it are 0. Invert the boxes and counting down is just counting up.'],
       ['To 9 instead of 15', 'The 74HC192 counts in ordinary digits. After 9 (1001) an extra gate sets the counter to 0 and passes a signal on, just like with tens.'],
-      ['Two buttons in the real chip', 'The 74HC193 has no direction wire but two clock legs: UP and DOWN. Inside it turns them into the same thing: a tick and a direction.'],
+      ['Two clock legs in the real chip', 'The 74HC193 has no direction wire but two clock legs: UP and DOWN. Inside it turns them into the same thing: a tick and a direction.'],
     ],
   },
 
@@ -843,7 +843,7 @@ export const lessons3: Record<string, LessonText> = {
       HELP_POWER,
     ],
     deeper: [
-      ['Two half adders', 'A full adder is two half adders in a row: first A + B, then the result + Carry-in. If either of the two carries a 1, it carries on: that is what the OR gate is for.'],
+      ['Two half adders', 'A full adder is two half adders in a row: first A + B, then the result + Carry-in. If either of the two carries a 1, the full adder carries a 1 too: that is what the OR gate is for.'],
       ['Four in a row', 'Put four of these adders side by side and join each Carry to the next Carry-in, and you add numbers up to 15. That is the 74HC283.'],
       ['Looking ahead', 'With four in a row the 1 sometimes has to move from the far right to the far left, and that takes time. So the real 74HC283 works out in advance whether something carries (carry lookahead).'],
     ],

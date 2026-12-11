@@ -185,7 +185,7 @@ export function workshop(id: number, lang: Language): Lesson {
       ];
   step(
     [
-      'Leg de voeding los. Zet de inkepingen naar rij 1.',
+      'Haal de voeding los. Zet de inkepingen naar rij 1.',
       'Disconnect power. Point every notch towards row 1.',
     ],
     [
@@ -199,8 +199,8 @@ export function workshop(id: number, lang: Language): Lesson {
     step(
       [chips[i / 3][0] + ' van stroom voorzien', 'Power ' + chips[i / 3][0]],
       [
-        'De keramische condensator tussen de voedingspootjes vangt korte schommelingen op. Beide richtingen zijn goed.',
-        'The ceramic capacitor between the supply pins smooths brief changes. Either orientation works.',
+        'Het kleine emmertje (condensator) tussen de voedingspootjes vangt korte schommelingen op. Beide richtingen zijn goed.',
+        'The small bucket (capacitor) between the supply pins smooths brief changes. Either orientation works.',
       ],
       supply.slice(i, i + 3),
     );
@@ -294,8 +294,8 @@ export function workshop(id: number, lang: Language): Lesson {
     step(
       ['Maak de stapknop.', 'Build the step button.'],
       [
-        'De knop trekt de ingang naar min. De stroomrem en condensator zorgen voor een rustig signaal als het metaal even natrilt.',
-        'The button pulls the input low. The resistor and capacitor smooth out contact bounce.',
+        'De knop trekt de ingang naar min. De stroomrem en het emmertje (condensator) zorgen voor een rustig signaal als het metaal even natrilt.',
+        'The button pulls the input low. The brake (resistor) and the bucket (capacitor) smooth out contact bounce.',
       ],
       [
         BTN(48, 'K'),

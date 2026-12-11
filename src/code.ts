@@ -241,7 +241,7 @@ export function mountBench(host: HTMLElement, bench: Bench): { stop: () => void;
       else if (!INPUT_PARTS.includes(part.kind)) { const on = !!b?.out[part.pin]; el.classList.toggle('on', on); el.querySelector('output')!.textContent = on ? t('aan') : t('uit'); if (part.gp === 25) host.querySelector('[data-onboard]')?.classList.toggle('on', on); }
     }
     const vals = host.querySelector('.phone-vals');
-    if (vals) { const v = Object.entries(b?.vars ?? {}), text = v.length ? v.map(([k, n]) => k + ': ' + n).join(' · ') : (runner ? t('Nog geen waarden.') : t('Druk eerst op Start.')); if (vals.textContent !== text) vals.textContent = text; }
+    if (vals) { const v = Object.entries(b?.vars ?? {}), text = v.length ? v.map(([k, n]) => k + ': ' + n).join(' · ') : (runner ? t('Nog geen waarden.') : t('Druk eerst op Starten.')); if (vals.textContent !== text) vals.textContent = text; }
     const sh = host.querySelector('.shell');
     if (sh) { const text = (b?.shell ?? []).join('\n'); if (sh.textContent !== text) { sh.textContent = text; sh.scrollTop = sh.scrollHeight; } }
   }
@@ -276,7 +276,7 @@ export function mountBench(host: HTMLElement, bench: Bench): { stop: () => void;
       values[k] = open ? 1023 : 0; runner?.set(k, values[k]);
       b.setAttribute('aria-pressed', String(open)); b.querySelector('output')!.textContent = open ? t('open') : t('dicht');
     }
-    else if (b.dataset.shake !== undefined) { runner?.shake(); if (!runner) say.textContent = t('Druk eerst op Start.'); }
+    else if (b.dataset.shake !== undefined) { runner?.shake(); if (!runner) say.textContent = t('Druk eerst op Starten.'); }
     else if (b.dataset.copy !== undefined) { void navigator.clipboard?.writeText(withWifi(toPython(p, kit))).then(() => { say.textContent = t('De Python-code staat op je klembord.'); }); }
     else if (b.dataset.flash) void runFlash(b as HTMLButtonElement, withWifi(toPython(p, kit)));
     else if (b.dataset.add) { target = b.dataset.add; sheet.hidden = false; sheet.querySelector<HTMLElement>('button')?.focus(); }
@@ -309,12 +309,12 @@ export function mountBench(host: HTMLElement, bench: Bench): { stop: () => void;
     else if (el.dataset.kpin !== undefined) { const k = ('pin' + el.dataset.kpin) as PinSensor; values[k] = +el.value; runner?.set(k, values[k]); el.closest('.kp')!.querySelector('output')!.textContent = el.value; }
   };
   /* Knop A en B op de webpagina: één keer indrukken, zoals een verzoek van je telefoon. */
-  host.querySelectorAll<HTMLButtonElement>('[data-web]').forEach((x) => x.addEventListener('click', () => { if (runner) runner.press(x.dataset.web as 'A' | 'B'); else say.textContent = t('Druk eerst op Start.'); }));
+  host.querySelectorAll<HTMLButtonElement>('[data-web]').forEach((x) => x.addEventListener('click', () => { if (runner) runner.press(x.dataset.web as 'A' | 'B'); else say.textContent = t('Druk eerst op Starten.'); }));
   /* De knoppen A en B: indrukken en loslaten, met muis, vinger of toetsenbord. */
   host.querySelectorAll<HTMLElement>('.mb-btn, [data-key]').forEach((g) => {
     const k = (g.dataset.btn ?? g.dataset.key) as 'A' | 'B';
     if (!g.dataset.key) { g.setAttribute('tabindex', '0'); g.setAttribute('role', 'button'); g.setAttribute('aria-label', t('Knop ') + k); }
-    const down = (ev: Event) => { ev.preventDefault(); g.classList.add('down'); if (runner) runner.hold(k, true); else say.textContent = t('Druk eerst op Start.'); };
+    const down = (ev: Event) => { ev.preventDefault(); g.classList.add('down'); if (runner) runner.hold(k, true); else say.textContent = t('Druk eerst op Starten.'); };
     const up = () => { g.classList.remove('down'); runner?.hold(k, false); };
     g.addEventListener('pointerdown', down); g.addEventListener('pointerup', up); g.addEventListener('pointerleave', up);
     g.addEventListener('keydown', (ev) => { if (ev.key === ' ' || ev.key === 'Enter') down(ev); });
