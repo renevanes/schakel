@@ -1,5 +1,14 @@
 [
   {
+    "version": "0.120",
+    "date": "2026-12-11",
+    "changes": [
+      "Nieuwe les De teller zonder chip: zo werkt de 74HC161 van binnen, met twee geheugenvakjes en een ANDERS-poort.",
+      "Nieuwe les Op en af tellen zonder chip: zo werken de 74HC192 en 74HC193 van binnen.",
+      "Nieuwe les De stappenteller zonder chip: zo werkt de 74HC4017 van binnen, een lichtje dat rondloopt langs vier lampjes."
+    ]
+  },
+  {
     "version": "0.119",
     "date": "2026-12-11",
     "changes": [
