@@ -1,5 +1,12 @@
 [
   {
+    "version": "0.143",
+    "date": "2026-12-11",
+    "changes": [
+      "Op een aanraakscherm opent het toetsenbord niet meer automatisch bij Zoeken, Inloggen en andere invoerschermen; tik zelf op een veld om te typen."
+    ]
+  },
+  {
     "version": "0.142",
     "date": "2026-12-11",
     "changes": [
