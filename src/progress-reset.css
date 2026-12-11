@@ -68,3 +68,21 @@
   cursor: default;
   opacity: .7;
 }
+
+/* Laat uitleg en bevestiging vrij van een zwevende knop zolang de reset open is. */
+body:has(.progress-reset[open]) .buddy-open {
+  display: none;
+}
+
+.progress-reset #reset-progress-confirm {
+  margin-top: 10px;
+  padding: 12px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--surface);
+}
+
+.progress-reset #reset-progress-confirm ul {
+  padding-inline-start: 20px;
+  list-style: disc;
+}
