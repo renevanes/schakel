@@ -609,8 +609,13 @@ p.q { font: 600 18px var(--display); margin: 0; }
 .buddy-form .btn { flex: 0 0 auto; }
 .buddy-note { margin: 0; padding: 2px 12px 10px; font-size: 13px; color: var(--muted); }
 @media (max-width: 700px) {
-  .buddy { inset: 0; width: auto; height: auto; border-radius: 0; border: 0; }
+  /* Op een telefoon het hele scherm; met het toetsenbord open alleen het stuk erboven (zie fit in buddy.ts). */
+  .buddy, body.lesmodus .buddy { inset: var(--buddy-top, 0px) 0 auto 0; width: auto; height: var(--buddy-h, 100dvh); border-radius: 0; border: 0; }
+  .buddy.typing .buddy-note { display: none; }
+  .buddy.typing header { padding-block: 4px; }
+  .buddy.typing .buddy-form { padding-bottom: 8px; }
 }
+.buddy-form textarea { font-size: max(16px, 1em); }
 
 @media print { .buddy { display: none; } }
 
