@@ -59,7 +59,7 @@ export const PC_OPTIONS: Record<PcSlot, { name: Words; options: Option[] }> = {
   gpu: { name: ['Videokaart', 'Graphics card'], options: [
     { id: 'none', name: ['Geen: beeld uit de processor', 'None: graphics from the processor'], watt: 0 },
     { id: 'mid', name: ['Middenklasse, 220 W', 'Mid-range, 220 W'], watt: 220 },
-    { id: 'top', name: ['Topmodel, 450 W', 'Top model, 450 W'], watt: 450 },
+    { id: 'top', name: ['Topmodel, 575 W', 'Top model, 575 W'], watt: 575 },
   ] },
   cooler: { name: ['Koeler', 'Cooler'], options: [
     { id: 'none', name: ['Geen', 'None'], max: 0 },
@@ -71,6 +71,7 @@ export const PC_OPTIONS: Record<PcSlot, { name: Words; options: Option[] }> = {
     { id: '650', name: ['650 W', '650 W'], watt: 650 },
     { id: '850', name: ['850 W', '850 W'], watt: 850 },
     { id: '1000', name: ['1000 W', '1000 W'], watt: 1000 },
+    { id: '1200', name: ['1200 W', '1200 W'], watt: 1200 },
   ] },
 };
 export const PC_START: PcPick = { cpu: 'am5-6', board: 'am4', ram: 'ddr4-16', disk: 'none', gpu: 'mid', cooler: 'none', psu: '450' };

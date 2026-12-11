@@ -103,7 +103,7 @@ function arts(): Record<string, Art> {
     stroom: [t('Stroom loopt rond: van plus, door het lampje, terug naar min.'), loop(true)],
     spanning: [t('Spanning is het duwen tussen twee punten. Een meter laat zien hoe hard.'),
       wire('M60 30V90') + battery(60, 60) + wire('M60 30H150M60 90H150') + '<circle cx="150" cy="60" r="20" class="part"/>' + tx(150, 67, 'V', 'mid big') +
-      wire('M150 30V40M150 80V90') + tx(200, 64, '4,5 V', 'mid')],
+      wire('M150 30V40M150 80V90') + tx(200, 64, lang === 'en' ? '4.5 V' : '4,5 V', 'mid')],
     kring: [t('Open: geen rondje, geen licht. Dicht: de stroom loopt rond.'), wire(LOOP) + '<g class="sync-flow">' + flow(LOOP) + '</g>' + battery(30, 60) + lamp(210, 60, 'blink') + toggle(105, 28, 'tik')],
     weerstand: [t('Een stroomrem knijpt de stroom af: minder stroom erachter.'),
       wire('M10 60H230') + flow('M10 60H100', 'big') + flow('M140 60H230', 'thin') + resistor(120, 60, ['#d02a2a', '#d02a2a', '#7a4a21', '#c9a227'], 40) + tx(120, 96, 'Ω', 'mid big')],
@@ -139,7 +139,7 @@ function arts(): Record<string, Art> {
     halfgeleider: [t('Een halfgeleider zit tussen isolator en geleider in.'),
       '<rect x="20" y="50" width="200" height="16" rx="8" class="scale"/>' + tx(30, 40, t('isolator'), 'small') + tx(210, 40, t('geleider'), 'small end') +
       '<circle cx="120" cy="58" r="11" class="marker"/>' + tx(120, 92, 'Si', 'mid big')],
-    silicium: [t('Siliciumatomen houden elkaar vast in een net. Een extra stofje maakt het N of P.'),
+    silicium: [t('Siliciumatomen houden elkaar vast in een net. Een fosforatoom (P) ertussen geeft een los elektron: zo wordt het N.'),
       Array.from({ length: 3 }, (_, r) => Array.from({ length: 5 }, (_, c) => {
         const x = 40 + c * 40, y = 26 + r * 34;
         return (c < 4 ? '<path d="M' + (x + 11) + ' ' + y + 'H' + (x + 29) + '" class="bond"/>' : '') + (r < 2 ? '<path d="M' + x + ' ' + (y + 11) + 'V' + (y + 23) + '" class="bond"/>' : '') +
@@ -159,7 +159,7 @@ function arts(): Record<string, Art> {
     nand: [t('NEN: precies andersom dan EN. Alleen twee enen geven een nul.'), gate('NAND')],
     nor: [t('NOF: precies andersom dan OF. Alleen twee nullen geven een één.'), gate('NOR')],
     not: [t('NIET draait om: 1 wordt 0 en 0 wordt 1.'), gate('NOT')],
-    chip: [t('Een chip heeft een inkeping. Links daarvan, onderaan, zit pootje 1.'), chip(56, 38, '74HC08', 7, 1) + tx(64, 112, '1', 'small hot') + tx(166, 26, '14', 'small')],
+    chip: [t('Een chip heeft een inkeping. Pootje 1 zit ernaast, linksonder.'), chip(56, 38, '74HC08', 7, 1) + tx(64, 112, '1', 'small hot') + tx(64, 26, '14', 'small')],
     pin: [t('Elk pootje heeft een nummer. Je telt tegen de klok in, vanaf de inkeping.'), chip(56, 38, '', 7, 1) +
       turns(Array.from({ length: 7 }, (_, i) => '<rect x="' + (63 + i * 16) + '" y="77" width="8" height="12" class="pin-glow"/>' + tx(66 + i * 16, 104, String(i + 1), 'small mid')))],
     pulldown: [t('Een rem naar min houdt de ingang op 0 zolang de knop los is.'),
@@ -193,7 +193,7 @@ function arts(): Record<string, Art> {
     teller: [t('Een teller telt bij elke tik één verder, in binaire cijfers.'),
       turns([0, 1, 2, 3].map((n) => [8, 4, 2, 1].map((v, i) => lamp(55 + i * 44, 50, (n & v) > 0, 13)).join('') + tx(120, 100, String(n), 'big mid')), 4)],
     programma: [t('Een programma is een rijtje opdrachten. De computer doet ze één voor één.'),
-      ['HAAL 2', 'TEL 1', 'TOON'].map((s, i) => '<rect x="70" y="' + (16 + i * 32) + '" width="130" height="26" rx="6" class="cell"/>' + tx(84, 34 + i * 32, (i + 1) + '. ' + s, 'small')).join('') +
+      [t('Laad') + ' 2', t('Plus') + ' 1', t('Toon')].map((s, i) => '<rect x="70" y="' + (16 + i * 32) + '" width="130" height="26" rx="6" class="cell"/>' + tx(84, 34 + i * 32, (i + 1) + '. ' + s, 'small')).join('') +
       turns([0, 1, 2].map((i) => '<path d="M40 ' + (29 + i * 32) + 'h20m-8-6 8 6-8 6" class="arrow"/>'), 3)],
     datasheet: [t('Het gegevensblad (datasheet) vertelt welk pootje wat doet en hoeveel stroom mag.'),
       '<rect x="60" y="6" width="120" height="108" rx="4" class="part"/>' + chip(86, 24, '', 4, 1) +
