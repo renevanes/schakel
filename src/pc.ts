@@ -12,7 +12,10 @@ import { earn } from './rewards';
 import { lessonTop, phaseBar, type PhaseGroup } from './lesson-kind';
 import { pace, setPace } from './lesson-theory';
 import { readAloud } from './visuals';
-import { $, C, save, store, view } from './shared';
+import { $, C, levelFor, save, store, view } from './shared';
+import { easierButton, levelPill, levelSwitch, type Level } from './levels';
+import { levelClick } from './level-switch';
+import { buddyUrl } from './buddy';
 import './pc.css';
 
 const w = (x: Words): string => x[lang === 'en' ? 1 : 0];
@@ -223,9 +226,13 @@ export function renderKijkLesson(set: KijkSet, slug: string): void {
   ];
   const tried: number[][] = L.quiz.map(() => []), right = L.quiz.map(() => false);
   let at = 0, goalDone = false;
+  /* Kaarten met teksten per niveau krijgen bovenaan het knopje Uitleg en onder de tekst Zeg het makkelijker. */
+  const leveled = L.cards.some((c) => c.levels);
+  let level: Level = levelFor(L.slug);
+  const cardText = (c: PcLesson['cards'][number]): string => w(level === 'maker' ? c.levels?.maker ?? c.levels?.bouwer ?? c.p : level === 'bouwer' ? c.levels?.bouwer ?? c.p : c.p);
   document.body.classList.add('lesmodus');
   view.classList.add('les');
-  view.innerHTML = lessonTop(home, w(L.title), '') + '<section id="card" class="stack pc-lesson"></section><div class="row code-nav"></div>';
+  view.innerHTML = lessonTop(home, w(L.title), '', leveled ? levelSwitch(level) : '') + '<section id="card" class="stack pc-lesson"></section><div class="row code-nav"></div>';
   const card = $('#card'), navRow = $('.code-nav');
 
   const paceCard = () => '<div class="pace-toggle" role="group" aria-label="' + t('Hoe wil je beginnen?') + '">' +
@@ -243,13 +250,13 @@ export function renderKijkLesson(set: KijkSet, slug: string): void {
   const body = (s: Screen): string => {
     switch (s.kind) {
       case 'doel':
-        return '<div class="les-cover"><div class="cover-text stack"><div class="row pills"><span class="pill">' + w(set.chapter.title) + '</span><span class="pill">' + t('Les ') + (i + 1) + t(' van ') + set.lessons.length + '</span>' + (store.done[L.slug] ? '<span class="pill ok">' + t('Klaar') + '</span>' : '') + '</div>' +
+        return '<div class="les-cover"><div class="cover-text stack"><div class="row pills"><span class="pill">' + w(set.chapter.title) + '</span><span class="pill">' + t('Les ') + (i + 1) + t(' van ') + set.lessons.length + '</span>' + (store.done[L.slug] ? '<span class="pill ok">' + t('Klaar') + '</span>' : '') + (leveled ? levelPill(level) : '') + '</div>' +
           '<h1>' + w(L.title) + '</h1><p class="lead">' + w(L.goal) + '</p><p class="learn-line"><b>' + t('Dit leer je: ') + '</b>' + w(L.learn) + '</p>' +
           '<div class="cover-start stack"><button class="btn primary big" type="button" data-go="1">' + icon('play') + (store.done[L.slug] ? t('Doe de les opnieuw') : t('Start de les')) + '</button><div class="pace-slot">' + paceCard() + '</div></div></div>' +
           '<div class="cover-media">' + set.cover(L) + '</div></div>' + builtCard();
       case 'uitleg': {
         const c = L.cards[s.n];
-        return '<div class="card stack"><h2 tabindex="-1">' + w(c.h) + '</h2>' + lessonArt(L.slug, s.n) + '<p>' + w(c.p) + '</p></div>' + (s.n === 0 ? builtCard() : '');
+        return '<div class="card stack"><h2 tabindex="-1">' + w(c.h) + '</h2>' + lessonArt(L.slug, s.n) + '<p>' + cardText(c) + '</p>' + (leveled ? easierButton(level, cardText(c), !!buddyUrl) : '') + '</div>' + (s.n === 0 ? builtCard() : '');
       }
       case 'maak': {
         const m = L.make!;
@@ -288,6 +295,7 @@ export function renderKijkLesson(set: KijkSet, slug: string): void {
   view.onclick = (e) => {
     const b = (e.target as HTMLElement).closest<HTMLElement>('button');
     if (!b || b.closest('[data-widget]')) return;
+    if (leveled && levelClick(b, L.slug, (to) => { level = to; show(at); })) return;
     if (b.dataset.strip !== undefined) { show(+b.dataset.strip); window.scrollTo(0, 0); }
     else if (b.dataset.go !== undefined) {
       if (b.dataset.go === 'next') { location.hash = next ? next.slug : home.slice(1); return; }
