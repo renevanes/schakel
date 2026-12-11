@@ -968,6 +968,44 @@ const raw: RawLesson[] = [
     simulate: true,
   },
   {
+    chapter: AI_CHAPTER_ID, title: 'Het neuron', tech: 'Een meerderheidspoort, het bouwsteentje van AI',
+    goal: 'Bouw een neuron dat ja zegt als minstens twee van de drie ingangen aan staan.',
+    tryText: 'Zet één schakelaar aan: het lampje blijft uit. Zet er een tweede bij: nu gaat het aan. Probeer alle acht standen. Het neuron telt hoeveel ingangen aan staan en zegt ja vanaf twee.',
+    predict: { q: 'A en C staan aan, B staat uit. Brandt het lampje?', opts: ['Ja, want twee van de drie staan aan', 'Nee, want B staat uit', 'Alleen als A en B aan staan'], a: 0, why: 'Het neuron telt: 1 + 0 + 1 = 2. Dat is de drempel, dus het zegt ja.', set: { A: true, C: true } },
+    steps: [
+      { text: 'Druk het [[blokje|chip]] <b>74HC08</b> over de middengleuf met pootje 1 in <b>e3</b>, en het blokje <b>74HC32</b> met pootje 1 in <b>e13</b>. Inkepingen naar rij 1.', add: [CHIP('74HC08', 3, 'U1'), CHIP('74HC32', 13, 'U2')] },
+      { text: 'Geef de blokjes stroom. Verbind onderaan de twee <b>plus-rijen</b>. Draadjes van rechts plus naar <b>j3</b> en <b>j13</b>, en van <b>a9</b> en <b>a19</b> naar de <b>min-rij</b>.', add: [W('L+:30', 'R+:30'), W('R+', 'j3'), W('R+', 'j13'), W('a9', 'L-'), W('a19', 'L-')] },
+      { text: 'De drie ingangen zijn schakeldraadjes: A in <b>a3</b>, B in <b>a4</b> en C in <b>a7</b>. Het andere eind steek je in de <b>min-rij</b> (uit) of de <b>plus-rij</b> (aan).', add: [TG('a3', 'A', 'L'), TG('a4', 'B', 'L'), TG('a7', 'C', 'L')] },
+      { text: 'Elke ingang gaat naar twee [[EN-poortjes|and]]. Draadjes van <b>c3</b> naar <b>h8</b> (A), van <b>b4</b> naar <b>b6</b> (B) en van <b>c7</b> naar <b>h7</b> (C). Nu kijkt één poortje naar A en B, één naar B en C en één naar A en C.', add: [W('c3', 'h8', 'yellow'), W('b4', 'b6', 'green'), W('c7', 'h7', 'blue')] },
+      { text: 'Breng de drie antwoorden naar de [[OF-poortjes|or]]. Draadjes van <b>d5</b> naar <b>d13</b>, van <b>c8</b> naar <b>c14</b>, van <b>c15</b> naar <b>c16</b> en van <b>i9</b> naar <b>d17</b>.', add: [W('d5', 'd13', 'orange'), W('c8', 'c14', 'orange'), W('c15', 'c16', 'orange'), W('i9', 'd17', 'orange')] },
+      { text: 'Het antwoord komt uit pootje 6 van de 74HC32. [[Stroomrem van 1k|r1k]] van <b>b18</b> naar <b>b22</b>. Lampje met de <b>lange poot in a22</b>, korte poot in de <b>min-rij</b>.', add: [R('b18', 'b22', 1000), LED('a22', 'L-', 'green', 'D1')] },
+      { text: 'Zet de pootjes vast die je niet gebruikt. Korte draadjes van <b>j4</b>, <b>j5</b>, <b>j14</b>, <b>j15</b>, <b>j17</b> en <b>j18</b> naar de <b>plus-rij</b> rechts.', add: [W('j4', 'R+', 'red'), W('j5', 'R+', 'red'), W('j14', 'R+', 'red'), W('j15', 'R+', 'red'), W('j17', 'R+', 'red'), W('j18', 'R+', 'red')] },
+      { text: 'Sluit de voeding aan: rood op plus, zwart op min.', add: [PWR('L')] },
+    ],
+    inputs: [{ id: 'A', label: 'A', kind: 'bit' }, { id: 'B', label: 'B', kind: 'bit' }, { id: 'C', label: 'C', kind: 'bit' }],
+    logic: (s) => ({ D1: (s.A ? 1 : 0) + (s.B ? 1 : 0) + (s.C ? 1 : 0) >= 2 ? 1 : 0 }),
+    say: (s) => { const n = (s.A ? 1 : 0) + (s.B ? 1 : 0) + (s.C ? 1 : 0); return n + (n === 1 ? ' ingang staat aan. ' : ' ingangen staan aan. ') + (n >= 2 ? 'Genoeg: het neuron zegt ja.' : 'Te weinig: het neuron zegt nee.'); },
+    help: [
+      { q: 'Wijzen de inkepingen van beide blokjes naar rij 1?', fix: 'Haal eerst de voeding los. Een omgekeerd blokje wordt heet. Draai het om en sluit de voeding weer aan.' },
+      { q: 'Hebben beide blokjes stroom: j3 en j13 naar plus, a9 en a19 naar min?', fix: 'Zonder stroom doet een blokje niets. Controleer ook het draadje dat de twee plus-rijen onderaan verbindt.' },
+      { q: 'Gaan de draadjes over de middengleuf naar de goede rij: c3 naar h8, c7 naar h7 en i9 naar d17?', fix: 'Tel de rijen nog eens. Eén rij verschoven en het neuron kijkt naar de verkeerde ingang.' },
+      { q: 'Zit elk schakeldraadje met zijn andere eind in plus of in min?', fix: 'Een schakeldraadje mag nooit loshangen.' },
+      voedingHulp,
+    ],
+    snap: 'Je neuron telt zijn ingangen, met elk gewicht 1, en zegt ja vanaf de drempel 2. Drie EN-poortjes kijken naar elk paar ingangen, twee OF-poortjes zeggen ja als één paar compleet is. Een AI rekent zulke sommetjes, maar dan met gewichten die hij zelf leert en met miljarden neuronen tegelijk.',
+    names: ['and', 'or', 'chip'],
+    deeper: [
+      { level: 1, h: 'De waarheidstabel', p: 'Geen of één ingang aan: nee. Twee of drie ingangen aan: ja. Van de acht standen zeggen er vier ja.' },
+      { level: 2, h: 'Waarom zo veel poortjes?', p: 'Een echt neuron rekent met getallen: ingang keer gewicht, opgeteld. Met poortjes kan dat alleen als je alle gevallen uitschrijft: A en B, of B en C, of A en C. Voor drie ingangen gaat dat nog, voor een miljoen niet. Daarom rekent een AI met optellers, net als jouw rekenblok.' },
+      { level: 2, h: 'Waar kom je dit tegen?', p: 'Een meerderheidspoort zit in vliegtuigen en ruimtevaart: drie computers rekenen hetzelfde, en het antwoord dat er twee geven wint. Zo maakt één kapotte computer geen fout.' },
+    ],
+    challenge: 'Maak een neuron dat alleen ja zegt als alle drie aan staan. Welke draadjes heb je dan nog nodig?',
+    coach: 'Laat drie mensen elk een schakelaar bedienen en stemmen. Het lampje is de uitslag: de meerderheid wint.',
+    parts: [['bb', 1], ['c08', 1], ['c32', 1], ['led', 1], ['res', 1], ['wire', 1], ['pwr', 1]],
+    checks: [{ same: [['@U1.1', 'a3'], ['@U1.9', 'a3'], ['@U1.2', 'a4'], ['@U1.4', 'a4'], ['@U1.5', 'a7'], ['@U1.10', 'a7'], ['@U2.6', 'b18'], ['b22', 'a22']], diff: [['L+', 'L-']] }],
+    simulate: true,
+  },
+  {
     chapter: 9, title: 'Het lekkende emmertje', tech: 'Dynamisch geheugen (DRAM)',
     goal: 'Bewaar een 1 in een emmertje en kijk hoe hij langzaam weglekt, net als in het werkgeheugen van een laptop.',
     tryText: 'Druk op Ververs: het emmertje loopt vol en het lampje gaat aan. Laat los. Het lampje blijft nog even branden, maar bij elke tik lekt er wat weg. Druk op tijd opnieuw, dan blijft je 1 bewaard.',
@@ -1018,7 +1056,7 @@ const raw: RawLesson[] = [
  * De lessen zijn genummerd in de volgorde waarin ze hier staan. Lessen die later zijn toegevoegd krijgen een eigen
  * nummer, zodat de adressen (#les-N) van bestaande lessen gelijk blijven.
  */
-const NEW_IDS: Record<string, number> = { 'cijfers-op-een-schermpje': 21, 'de-teller': 22, 'de-computer-op-je-scherm': 23, 'de-omkeerder': 24, 'het-rustlampje': 25, 'het-slot-zonder-chip': 26, 'rekenen-tot-255': 27, 'het-lekkende-emmertje': 40 };
+const NEW_IDS: Record<string, number> = { 'cijfers-op-een-schermpje': 21, 'de-teller': 22, 'de-computer-op-je-scherm': 23, 'de-omkeerder': 24, 'het-rustlampje': 25, 'het-slot-zonder-chip': 26, 'rekenen-tot-255': 27, 'het-lekkende-emmertje': 40, 'het-neuron': 44 };
 let counted = 0;
 const lessons: Lesson[] = raw.map((l) => {
   const u = uitleg[l.title];

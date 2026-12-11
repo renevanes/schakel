@@ -355,6 +355,19 @@ export const theory: TheoryPart[] = [
         ],
       },
       {
+        slug: 'een-neuron', title: 'Een neuron', sub: 'Tellen met gewichten en een drempel', icon: 'gates', lesson: 'het-neuron',
+        cards: [
+          { h: 'Tellen in plaats van eisen', p: 'Een EN-poort (AND) eist dat alle ingangen aan staan. Een neuron is losser: het telt hoeveel ingangen aan staan en zegt ja als het genoeg is. Genoeg heet de drempel.' },
+          { h: 'Gewichten', p: 'Elke ingang heeft een gewicht. Het neuron rekent ingang keer gewicht en telt alles op. Een gewicht van 2 telt dubbel, 0 telt niet mee.' },
+          { h: 'Van neuron naar AI', p: 'Een AI bestaat uit heel veel neuronen in lagen. De gewichten stelt niemand met de hand in: die leert de AI zelf van voorbeelden.' },
+        ],
+        quiz: [
+          { q: 'Drie ingangen met gewicht 1 en drempel 2. Twee ingangen staan aan. Wat zegt het neuron?', opts: ['Ja', 'Nee', 'Dat hangt van de derde af'], a: 0, why: 'De som is 2, en dat is de drempel.' },
+          { q: 'Met welke drempel is een neuron met drie gewichten 1 een EN-poort?', opts: ['3', '1', '2'], a: 0, why: 'Alleen met alle drie aan wordt de som 3.' },
+          { q: 'Wie stelt de gewichten van een AI in?', opts: ['De AI leert ze zelf van voorbeelden', 'Een programmeur, één voor één', 'Ze staan vast in de chip'], a: 0, why: 'Met miljarden gewichten kan niemand dat met de hand.' },
+        ],
+      },
+      {
         slug: 'register-en-teller', title: 'Register en teller', sub: 'Een getal vasthouden en tellen', icon: 'register', lesson: 'de-teller',
         cards: [
           { h: 'Kijken op de tik', p: 'Dit vakje (D-flipflop) kijkt alleen naar D op het moment van de tik. Daarna mag D veranderen.', w: { t: 'dff' }, goal: 'Bewaar een 1 en zet D daarna op 0.' },
