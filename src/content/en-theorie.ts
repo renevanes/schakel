@@ -579,6 +579,19 @@ export const theoryEn: Record<string, TheoryText> = {
       ['What does the instruction Command (208) do differently from Show (80)?', ['The screen reads the working number as a command', 'The working number gets bigger', 'The computer stops'], 'Bit 7 makes RS low: the screen sees a command instead of a letter.'],
     ],
   },
+  'beslissen-op-nul': {
+    title: 'Deciding on zero', sub: 'Jump if zero',
+    cards: [
+      ['A question for the working number', 'Jump if zero looks at the working number. If it is 0, the computer jumps to the place in the instruction. If it is anything else, it just carries on with the next place.'],
+      ['Eight bits, one answer', 'OR gates check two by two whether there is a 1 in the working number. After three rounds one answer is left. If that is 0, the whole number is 0. That signal is called the zero flag.'],
+      ['A loop that stops in time', 'Count a counter down and jump out of the loop as soon as it is 0: almost every loop in a computer works like that. Going round zero times is right too.'],
+    ],
+    quiz: [
+      ['The working number is 0. What does Jump if zero to place 9 do?', ['It jumps to place 9', 'It carries on with the next place', 'It stops'], 'At 0 it jumps. At any other number it just carries on.'],
+      ['How does the computer see that the working number is 0?', ['The OR gates find no 1 anywhere', 'The flag goes on', 'The working number turns red'], 'Only when all eight bits are 0 does a 0 come out of the OR gates.'],
+      ['Which number is the instruction Jump if zero to place 9?', ['249', '121', '9'], 'Jump if zero is instruction 15: 15 × 16 + 9 = 249. 121 is Jump if over to place 9.'],
+    ],
+  },
   'geheugen-zonder-stroom': {
     title: 'Memory without power', sub: 'Working memory and EEPROM',
     cards: [

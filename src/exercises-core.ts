@@ -149,6 +149,13 @@ const keysGen: Gen = (level, r) => {
   return mc(r, f(t('Je typt {a} en daarna {b}. Welk getal laten de groene lampjes zien?'), { a, b }), String(v), [...new Set([String(b * 16 + a), String(a + b), String(a * 10 + b), String(v + 16)])].filter((x) => x !== String(v)).slice(0, 2),
     f(t('De eerste toets schuift op: {a} × 16 = {x}. Daar komt {b} bij: {v}.'), { a, b, x: a * 16, v }));
 };
+/** Spring als nul: welke plek is daarna aan de beurt? */
+const zeroGen: Gen = (level, r) => {
+  const a = r() < 0.4 ? 0 : 1 + Math.floor(r() * (level >= 2 ? 255 : 9)), here = Math.floor(r() * 14), to = (here + 2 + Math.floor(r() * 12)) % 16;
+  const right = a === 0 ? to : here + 1, wrong = [a === 0 ? here + 1 : to, 0, here].filter((x) => x !== right).map(String);
+  return mc(r, f(t('Op plek {h} staat Spring als nul naar plek {p}. Het werkgetal is {a}. Welke plek is daarna aan de beurt?'), { h: here, p: to, a }), String(right), wrong,
+    a === 0 ? f(t('Het werkgetal is 0, dus de computer springt naar plek {p}.'), { p: to }) : f(t('Het werkgetal is niet 0, dus de computer gaat door met plek {n}.'), { n: here + 1 }));
+};
 /** Letters zijn getallen: welke letter hoort bij een code, of andersom. */
 const asciiGen: Gen = (level, r) => {
   const n = Math.floor(r() * 26), code = 65 + n, letter = String.fromCharCode(code), toLetter = level < 2 || r() < 0.5;
@@ -334,6 +341,7 @@ export const GENERATORS: Record<string, Gen[]> = {
   'geheugen-zonder-stroom': [keepGen],
   'toetsen-worden-getallen': [keysGen],
   'letters-zijn-getallen': [asciiGen],
+  'beslissen-op-nul': [zeroGen, program],
 };
 
 export function makeExercise(slug: string, level: number, seed: number): Exercise {

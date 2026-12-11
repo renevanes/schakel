@@ -634,6 +634,19 @@ export const theory: TheoryPart[] = [
         ],
       },
       {
+        slug: 'beslissen-op-nul', title: 'Beslissen op nul', sub: 'Spring als nul', icon: 'cpu', lesson: 'spring-als-nul',
+        cards: [
+          { h: 'Een vraag aan het werkgetal', p: 'Spring als nul kijkt naar het werkgetal. Is het 0, dan springt de computer naar de plek uit de opdracht. Is het iets anders, dan gaat hij gewoon door met de volgende plek.' },
+          { h: 'Acht bits, één antwoord', p: 'OF-poorten (OR) kijken twee aan twee of er een 1 in het werkgetal staat. Na drie rondes is er één antwoord over. Is dat 0, dan is het hele getal 0. Dat seintje heet de nul-vlag.' },
+          { h: 'Een lus die op tijd stopt', p: 'Tel een teller af en spring uit de lus zodra hij 0 is: zo werkt bijna elke lus in een computer. Ook nul keer rond klopt dan.' },
+        ],
+        quiz: [
+          { q: 'Het werkgetal is 0. Wat doet Spring als nul naar plek 9?', opts: ['Hij springt naar plek 9', 'Hij gaat door met de volgende plek', 'Hij stopt'], a: 0, why: 'Bij 0 springt hij. Bij elk ander getal gaat hij gewoon door.' },
+          { q: 'Hoe ziet de computer dat het werkgetal 0 is?', opts: ['De OF-poorten vinden nergens een 1', 'Het vlaggetje gaat aan', 'Het werkgetal wordt rood'], a: 0, why: 'Alleen als alle acht bits 0 zijn, komt er uit de OF-poorten een 0.' },
+          { q: 'Welk getal is de opdracht Spring als nul naar plek 9?', opts: ['249', '121', '9'], a: 0, why: 'Spring als nul is opdracht 15: 15 × 16 + 9 = 249. 121 is Spring als over naar plek 9.' },
+        ],
+      },
+      {
         slug: 'geheugen-zonder-stroom', title: 'Geheugen zonder stroom', sub: 'Werkgeheugen en EEPROM', icon: 'chip', lesson: 'geheugen-dat-blijft',
         cards: [
           { h: 'Vergeten zonder stroom', p: 'Werkgeheugen (RAM) en registers houden elke bit vast met stroom. Haal je de stroom eraf, dan is alles weg.' },

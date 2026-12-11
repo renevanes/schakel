@@ -58,7 +58,7 @@ function cpuLogic(level: number): Lesson['logic'] {
           const r = code === 2 ? a + bus : a + 256 - bus;
           if (level >= 6) flag = r >> 8;
           a = r & 255;
-        } else if (level >= 6 && (code === 6 || (code === 7 && flag))) pc = k;
+        } else if (level >= 6 && (code === 6 || (code === 7 && (level >= 11 && ir & 128 ? a === 0 : flag)))) pc = k;
       }
       f = f ? 0 : 1;
     }
@@ -105,8 +105,8 @@ function keyboardLogic(run = lasting()): Lesson['logic'] {
  * zonder bit 7 als letter, met bit 7 (Commando, 208) als commando.
  */
 export const LCD_ID = 'U34';
-function screenLogic(): Lesson['logic'] {
-  const run = keyboardLogic(lasting(cpuLogic(10)));
+function screenLogic(level = 10): Lesson['logic'] {
+  const run = keyboardLogic(lasting(cpuLogic(level)));
   const e = (l: Leds) => l._f === 1 && ((l._ir ?? 0) >> 4 & 7) === 5;
   const read = (l: Leds): LcdState => ({ chars: Array.from({ length: 32 }, (_, i) => l['~' + LCD_ID + '.' + i] ?? 32), cur: l._lcur ?? 0, on: l['~' + LCD_ID + '.on'] ?? 0 });
   return (s, prev = {}, was = {}) => {
@@ -496,7 +496,7 @@ export function computer(): Built {
       why: ['Ze beslissen of de teller springt, en of de tik door mag naar het vakje Fase.', 'They decide whether the counter jumps, and whether the tick may pass to the Phase box.'],
       without: ['Zonder stroom doen de blokjes niets.', 'Without power the blocks do nothing.'] });
     specs.push({ title: ['Spring als over: uitgang 7 van de vertaler (pootje 7) naar beide ingangen van de eerste NEN (NAND). Zijn antwoord en het vlaggetje naar de tweede NEN.', 'Jump if over: output 7 of the translator (pin 7) to both inputs of the first NAND. Its answer and the flag to the second NAND.'],
-      add: [k.wire('U13.7', 'U25.1', 'orange'), k.wire('U25.1', 'U25.2', 'orange'), k.wire('U25.3', 'U25.4', 'orange'), k.wire('U23.14', 'U25.5', 'yellow')],
+      add: [k.wire('U13.7', 'U25.1', 'orange'), k.wire('U25.1', 'U25.2', 'orange'), k.wire('U25.3', 'U25.4', 'orange'), ...(later.flagj = [k.wire('U23.14', 'U25.5', 'yellow')])],
       why: ['De tweede NEN (NAND) wordt laag als het Spring als over is én het vlaggetje aan staat. Dan moet de teller springen.', 'The second NAND goes low when it is Jump if over and the flag is on. Then the counter must jump.'],
       without: ['Dan springt de computer nooit, of altijd.', 'Then the computer never jumps, or always.'] });
     specs.push({ title: ['Op bord 2: Spring (pootje 9 van de vertaler) en de tweede NEN (NAND) naar de eerste EN (AND), en zijn antwoord naar pootje 9 van de teller.', 'On board 2: Jump (pin 9 of the translator) and the second NAND to the first AND, and its answer to pin 9 of the counter.'],
@@ -638,7 +638,7 @@ export function computer(): Built {
       why: ['Nu kijkt de vertaler alleen naar bit 4, 5 en 6. Opdracht 13 (208) doet dan hetzelfde als Toon (80), maar met bit 7 aan.', 'Now the translator only looks at bits 4, 5 and 6. Instruction 13 (208) then does the same as Show (80), but with bit 7 on.'],
       without: ['Zweeft pootje 4, dan doet de vertaler soms niets.', 'If pin 4 floats, the translator sometimes does nothing.'] });
     const U33 = k.chip('74HC00', 41, 'U33', 6);
-    specs.push({ title: ['Een 74HC00 (NAND) op bord 6, rij 41, met stroom en een schijfje. Pootjes 9, 10, 12 en 13 naar min.', 'A 74HC00 (NAND) on board 6, row 41, with power and a disc. Pins 9, 10, 12 and 13 to minus.'], add: [U33, ...k.supply('U33'), ...k.ties(['U33.9', 'U33.10', 'U33.12', 'U33.13'], '-')],
+    specs.push({ title: ['Een 74HC00 (NAND) op bord 6, rij 41, met stroom en een schijfje. Pootjes 9, 10, 12 en 13 naar min.', 'A 74HC00 (NAND) on board 6, row 41, with power and a disc. Pins 9, 10, 12 and 13 to minus.'], add: [U33, ...k.supply('U33'), ...(later.u33free = k.ties(['U33.9', 'U33.10', 'U33.12', 'U33.13'], '-'))],
       why: ['Twee poortwachters draaien straks een seintje om: één voor het moment van schrijven, één voor letter of commando.', 'Two gatekeepers will turn a signal around: one for the moment of writing, one for letter or command.'],
       without: ['Zonder deze blokjes krijgt het scherm zijn seintjes verkeerd om.', 'Without these blocks the screen gets its signals the wrong way round.'] });
     specs.push({ title: ['Uitgang 5 van de vertaler (pootje 10 op bord 3) naar pootje 1 en 2 van de 74HC00. Bit 7 (pootje 11 van het tweede opdrachtvakje) naar pootje 4 en 5.', 'Output 5 of the translator (pin 10 on board 3) to pins 1 and 2 of the 74HC00. Bit 7 (pin 11 of the second instruction box) to pins 4 and 5.'],
@@ -662,6 +662,40 @@ export function computer(): Built {
       why: ['Eerst zet een commando het scherm aan, daarna schrijft Toon drie letters.', 'First a command switches the screen on, then Show writes three letters.'],
       without: ['Zonder voeding gebeurt er niets.', 'Without power nothing happens.'] });
     finish(hetLettervenster(), specs, 7, screenLogic());
+  }
+
+  /* ----- Les: Spring als nul ----- */
+  {
+    const specs: Spec[] = [];
+    specs.push(carry([...later.flagj, ...later.u33free],
+      ['Je computer van de vorige les. Haal het gele draadje van het vlaggetje (pootje 14 op bord 6) naar de NEN (NAND) op bord 4 eruit, en de vier draadjes naar min bij de 74HC00 op bord 6.', 'Your computer from the previous lesson. Take out the yellow lead from the flag (pin 14 on board 6) to the NAND on board 4, and the four leads to minus at the 74HC00 on board 6.'],
+      ['Spring als over kijkt straks niet meer altijd naar het vlaggetje. Met bit 7 aan kijkt hij of het werkgetal 0 is. De twee vrije NEN-poorten (NAND) van de 74HC00 maken die keuze.', 'Jump if over will no longer always look at the flag. With bit 7 on it checks whether the working number is 0. The two free NAND gates of the 74HC00 make that choice.'],
+      ['Blijven ze zitten, dan duwen ze tegen de nieuwe draadjes in.', 'If they stay in, they push against the new leads.']));
+    const U35 = k.chip('74HC32', 49, 'U35', 7), U36 = k.chip('74HC32', 57, 'U36', 7);
+    specs.push({ title: ['Twee 74HC32 (OF) onderaan bord 7, op rij 49 en rij 57, inkepingen naar rij 1. Geef ze stroom, elk met een schijfje.', 'Two 74HC32 (OR) at the bottom of board 7, at row 49 and row 57, notches towards row 1. Power them, each with a disc.'], add: [U35, U36, ...k.supply('U35'), ...k.supply('U36')],
+      why: ['Samen hebben ze acht OF-poortwachters (OR). Zeven ervan kijken of er ergens in het werkgetal een 1 staat.', 'Together they have eight OR gatekeepers. Seven of them check whether there is a 1 anywhere in the working number.'],
+      without: ['Zonder stroom doen de blokjes niets.', 'Without power the blocks do nothing.'] });
+    const aOut = ['U11.3', 'U11.4', 'U11.5', 'U11.6', 'U12.3', 'U12.4', 'U12.5', 'U12.6'], ins = ['U35.1', 'U35.2', 'U35.4', 'U35.5', 'U35.9', 'U35.10', 'U35.12', 'U35.13'];
+    specs.push({ title: ['Lange rode draadjes van het werkgetal naar de acht ingangen van de bovenste 74HC32. Tap het af bij pootje 3 tot en met 6 van de twee uitgangsvakjes op bord 4.', 'Long red leads from the working number to the eight inputs of the upper 74HC32. Tap it off at pins 3 to 6 of the two output boxes on board 4.'],
+      add: aOut.map((q, i) => name(k.wire(q, ins[i], 'red'), ['Werkgetal ' + (1 << i), 'Working number ' + (1 << i)])),
+      why: ['Elke poortwachter kijkt naar twee bits: 1 en 2, 4 en 8, 16 en 32, 64 en 128. Hij geeft 1 als er minstens één aan staat.', 'Each gatekeeper looks at two bits: 1 and 2, 4 and 8, 16 and 32, 64 and 128. It gives 1 if at least one of them is on.'],
+      without: ['Mist er één, dan denkt de computer dat het werkgetal 0 is terwijl dat bit nog aan staat.', 'If one is missing, the computer thinks the working number is 0 while that bit is still on.'] });
+    specs.push({ title: ['De vier antwoorden gaan naar de onderste 74HC32: pootje 3 en 6 naar pootje 1 en 2, pootje 8 en 11 naar pootje 4 en 5. Pootje 3 en 6 van de onderste naar zijn pootje 9 en 10.', 'The four answers go to the lower 74HC32: pins 3 and 6 to pins 1 and 2, pins 8 and 11 to pins 4 and 5. Pins 3 and 6 of the lower one to its pins 9 and 10.'],
+      add: [k.wire('U35.3', 'U36.1', 'orange'), k.wire('U35.6', 'U36.2', 'orange'), k.wire('U35.8', 'U36.4', 'orange'), k.wire('U35.11', 'U36.5', 'orange'), k.wire('U36.3', 'U36.9', 'orange'), k.wire('U36.6', 'U36.10', 'orange')],
+      why: ['Zo worden acht bits vier antwoorden, dan twee, dan één. Pootje 8 van de onderste is 1 als er ergens een 1 in het werkgetal staat, en 0 als het werkgetal 0 is. Dat is de nul-vlag, omgekeerd.', 'That way eight bits become four answers, then two, then one. Pin 8 of the lower one is 1 if there is a 1 anywhere in the working number, and 0 if the working number is 0. That is the zero flag, the other way round.'],
+      without: ['Dan kijkt de computer maar naar een deel van het werkgetal.', 'Then the computer only looks at part of the working number.'] });
+    specs.push({ title: ['Het laatste OF-poortje (pootje 12 en 13 van de onderste 74HC32): pootje 6 van de 74HC00 op bord 6 naar pootje 12, pootje 8 naar pootje 13.', 'The last OR gate (pins 12 and 13 of the lower 74HC32): pin 6 of the 74HC00 on board 6 to pin 12, pin 8 to pin 13.'],
+      add: [k.wire('U33.6', 'U36.12', 'green'), k.wire('U36.8', 'U36.13', 'orange')],
+      why: ['Pootje 6 van de 74HC00 is bit 7 omgedraaid. Pootje 11 van de 74HC32 wordt alleen 0 als bit 7 aan staat én het werkgetal 0 is.', 'Pin 6 of the 74HC00 is bit 7 turned around. Pin 11 of the 74HC32 only becomes 0 when bit 7 is on and the working number is 0.'],
+      without: ['Dan springt Spring als nul nooit.', 'Then Jump if zero never jumps.'] });
+    specs.push({ title: ['De twee vrije NEN-poorten (NAND) van de 74HC00 op bord 6: pootje 6 en het vlaggetje (pootje 14 van de 74HC161) naar pootje 9 en 10. Pootje 8 en pootje 11 van de onderste 74HC32 naar pootje 12 en 13. Pootje 11 naar de NEN op bord 4, waar het vlaggetje zat.', 'The two free NAND gates of the 74HC00 on board 6: pin 6 and the flag (pin 14 of the 74HC161) to pins 9 and 10. Pin 8 and pin 11 of the lower 74HC32 to pins 12 and 13. Pin 11 to the NAND on board 4, where the flag was.'],
+      add: [k.wire('U33.6', 'U33.9', 'green'), k.wire('U23.14', 'U33.10', 'yellow'), k.wire('U33.8', 'U33.12', 'orange'), k.wire('U36.11', 'U33.13', 'orange'), k.wire('U33.11', 'U25.5', 'yellow')],
+      why: ['Pootje 11 is nu het seintje Springen mag. Zonder bit 7 is dat het vlaggetje, zoals altijd. Met bit 7 is het 1 als het werkgetal 0 is. Zo kiest bit 7 tussen Spring als over (112) en Spring als nul (240).', 'Pin 11 is now the signal Jumping allowed. Without bit 7 that is the flag, as always. With bit 7 it is 1 when the working number is 0. That way bit 7 chooses between Jump if over (112) and Jump if zero (240).'],
+      without: ['Dan springt de computer nooit meer bij Spring als over en Spring als nul.', 'Then the computer never jumps at Jump if over and Jump if zero any more.'] });
+    specs.push({ title: ['Sluit de voeding aan. Typ het programma voor 6 × 7 in en laat het lopen.', 'Connect the power. Type in the program for 6 × 7 and let it run.'], add: [PWR('L')],
+      why: ['De lus telt plek 12 af en springt eruit zodra die 0 is.', 'The loop counts place 12 down and jumps out as soon as it is 0.'],
+      without: ['Zonder voeding gebeurt er niets.', 'Without power nothing happens.'] });
+    finish(springAlsNul(), specs, 7, screenLogic(11));
   }
 
   const nl = lessons.map((l) => lessonOf(l.meta, l.specs, l.boards, 0, names, { chapter: COMPUTER_CHAPTER, logic: l.logic }));
@@ -1192,6 +1226,59 @@ function hetLettervenster(): Meta {
     coach: ['Vraag welk getal bij de letter A hoort, en laat het opzoeken in de lijst bij Verder. Laat daarna één letter in het programma veranderen en vooraf zeggen wat er op het scherm komt.', 'Ask which number belongs to the letter A, and have it looked up in the list under Next. Then have one letter in the program changed and ask beforehand what will appear on the screen.'],
     sequence: [
       { W: true }, {}, ...program(HOI), { H: true, W: true }, { H: true }, ...step(18), { H: true, OFF: true }, { H: true },
+    ],
+    numbers: base.numbers,
+  };
+}
+
+/**
+ * 6 × 7 met Spring als nul: tel plek 12 af en spring eruit zodra het werkgetal 0 is. Plek 8 blijft leeg.
+ * Laad 12, Spring als nul 9, Min 15, Bewaar 12, Laad 13, Plus 14, Bewaar 13, Spring 0 · Laad 13, Toon, Stop.
+ */
+export const NUL_KEER = (times: number, n: number): [number, number][] => [[0, 28], [1, 249], [2, 63], [3, 76], [4, 29], [5, 46], [6, 77], [7, 96], [9, 29], [10, 80], [11, 0], [12, times], [13, 0], [14, n], [15, 1]];
+
+function springAlsNul(): Meta {
+  const base = hetLettervenster();
+  const place = (p: number, extra: State = {}): State => ({ ...numState('P', p, 4), ...extra });
+  const type = (p: number, v: number): State[] => [...press(place(p), 'K' + (v >> 4)), ...press(place(p), 'K' + (v & 15)), ...press(place(p), 'S')];
+  const program = (list: [number, number][]): State[] => list.flatMap(([p, v]) => type(p, v));
+  const step = (n: number): State[] => Array.from({ length: n }, () => press({ H: true }, 'T')).flat();
+  return {
+    ...base,
+    slug: 'spring-als-nul', id: 64, level: 11,
+    title: ['Spring als nul', 'Jump if zero'], tech: ['Een nul-vlag uit OF-poorten', 'A zero flag from OR gates'],
+    goal: ['Leer je computer een negende opdracht: Spring als nul. Dan kan hij zien of een getal 0 is, en precies op tijd uit een lus springen.', 'Teach your computer a ninth instruction: Jump if zero. Then it can see whether a number is 0, and jump out of a loop at exactly the right time.'],
+    intro: {
+      what: ['Twee 74HC32 (OF) op bord 7, de twee vrije NEN-poorten (NAND) van de 74HC00 op bord 6 en zestien draadjes. Verder blijft je computer zoals hij was.', 'Two 74HC32 (OR) on board 7, the two free NAND gates of the 74HC00 on board 6 and sixteen leads. Apart from that your computer stays as it was.'],
+      happens: ['Spring als nul is Spring als over met bit 7 aan: 240 plus de plek. De computer springt alleen als het werkgetal 0 is. Een nieuw programma voor 6 × 7 telt plek 12 af en springt eruit zodra die 0 is. Op de uitgang komt 42.', 'Jump if zero is Jump if over with bit 7 on: 240 plus the place. The computer only jumps when the working number is 0. A new program for 6 × 7 counts place 12 down and jumps out as soon as it is 0. The output shows 42.'],
+      plan: [['Maak plek bij het vlaggetje.', 'Make room at the flag.'], ['Laat zeven OF-poorten (OR) zien of het werkgetal 0 is.', 'Let seven OR gates show whether the working number is 0.'], ['Laat bit 7 kiezen tussen het vlaggetje en de nul-vlag.', 'Let bit 7 choose between the flag and the zero flag.'], ['Typ het programma voor 6 × 7 in en laat het lopen.', 'Type in the program for 6 × 7 and let it run.']],
+      learn: ['Je ziet hoe een computer een vraag stelt over een getal: is het 0? Met dat ene antwoord kan hij een lus precies vaak genoeg doen. Elke processor heeft zo’n nul-vlag.', 'You see how a computer asks a question about a number: is it 0? With that one answer it can run a loop exactly often enough. Every processor has a zero flag like this.'],
+    },
+    tryText: ['Typ het programma in: plek 0: 1 en 12, plek 1: 15 en 9, plek 2: 3 en 15, plek 3: 4 en 12, plek 4: 1 en 13, plek 5: 2 en 14, plek 6: 4 en 13, plek 7: 6 en 0. Plek 9: 1 en 13, plek 10: 5 en 0, plek 11: 0 en 0. Getallen: plek 12: 0 en 6, plek 13: 0 en 0, plek 14: 0 en 7, plek 15: 0 en 1. Zet Teller op 1, druk op Terug en laat hem lopen.', 'Type in the program: place 0: 1 and 12, place 1: 15 and 9, place 2: 3 and 15, place 3: 4 and 12, place 4: 1 and 13, place 5: 2 and 14, place 6: 4 and 13, place 7: 6 and 0. Place 9: 1 and 13, place 10: 5 and 0, place 11: 0 and 0. Numbers: place 12: 0 and 6, place 13: 0 and 0, place 14: 0 and 7, place 15: 0 and 1. Set Counter to 1, press Back and let it run.'],
+    predict: {
+      q: ['Op plek 12 zet je 0 in plaats van 6. Wat komt er op de uitgang?', 'At place 12 you put 0 instead of 6. What comes out on the output?'],
+      opts: [['0', '0'], ['7', '7'], ['42', '42']], a: 0,
+      why: ['Laad 12 maakt het werkgetal meteen 0. Spring als nul springt dan direct naar plek 9, en daar staat nog 0. Nul keer 7 is 0: de lus gaat geen enkele keer rond.', 'Load 12 makes the working number 0 straight away. Jump if zero then jumps right to place 9, which still holds 0. Zero times 7 is 0: the loop does not go round even once.'],
+      set: [{ W: true }, {}, ...program(NUL_KEER(0, 7)), { H: true, W: true }, { H: true }, ...step(10)],
+    },
+    help: [
+      [['Gaat de lus eindeloos door?', 'Does the loop go on forever?'], ['De computer ziet niet dat het werkgetal 0 is. Volg de acht rode draadjes naar de bovenste 74HC32, en kijk of pootje 8 van de onderste 0 wordt als alle rode lampjes van het werkgetal uit zijn.', 'The computer does not see that the working number is 0. Follow the eight red leads to the upper 74HC32, and check whether pin 8 of the lower one becomes 0 when all red lights of the working number are off.']],
+      [['Springt hij meteen naar plek 9, ook met 6 op plek 12?', 'Does it jump straight to place 9, even with 6 at place 12?'], ['Kijk of pootje 13 van de onderste 74HC32 aan pootje 8 zit, en pootje 12 aan pootje 6 van de 74HC00. Kijk ook of plek 1 echt 249 is.', 'Check that pin 13 of the lower 74HC32 is connected to pin 8, and pin 12 to pin 6 of the 74HC00. Also check that place 1 really is 249.']],
+      [['Werkt Spring als over niet meer?', 'Does Jump if over no longer work?'], ['Het vlaggetje gaat nu via pootje 10 van de 74HC00 op bord 6. Kijk of het gele draadje van pootje 14 van de 74HC161 daar zit, en pootje 11 aan de NEN op bord 4.', 'The flag now goes through pin 10 of the 74HC00 on board 6. Check that the yellow lead from pin 14 of the 74HC161 is there, and pin 11 at the NAND on board 4.']],
+      base.help[3],
+    ],
+    snap: ['Zeven OF-poorten (OR) kijken samen naar alle acht bits van het werkgetal. Staat er nergens een 1, dan is het werkgetal 0: de nul-vlag. Spring als nul is Spring als over met bit 7 aan. Bit 7 kiest welke vraag telt: ging het over de rand, of is het 0? Met Spring als nul telt een lus af tot 0 en springt er dan precies op tijd uit, ook als hij nul keer rond moet.', 'Seven OR gates look together at all eight bits of the working number. If there is no 1 anywhere, the working number is 0: the zero flag. Jump if zero is Jump if over with bit 7 on. Bit 7 chooses which question counts: did it go over the edge, or is it 0? With Jump if zero a loop counts down to 0 and then jumps out at exactly the right time, even when it has to go round zero times.'],
+    names: ['register', 'bit', 'programma'],
+    deeper: [
+      { level: 1, h: ['Waarom niet Spring als over?', 'Why not Jump if over?'], p: ['Het programma voor 6 × 7 uit Jouw programma telt af met Spring als over. Dat gaat één keer te vaak rond als plek 12 met 0 begint: dan krijg je 7 in plaats van 0. Met Spring als nul klopt het altijd.', 'The program for 6 × 7 from Your program counts down with Jump if over. That goes round once too often when place 12 starts at 0: then you get 7 instead of 0. With Jump if zero it is always right.'] },
+      { level: 1, h: ['Is het gelijk?', 'Is it equal?'], p: ['Wil je weten of het werkgetal 5 is? Doe Min met een plek waar 5 staat. Is het antwoord 0, dan was het 5. Zo vergelijkt elke computer twee getallen.', 'Want to know whether the working number is 5? Do Minus with a place that holds 5. If the answer is 0, it was 5. That is how every computer compares two numbers.'] },
+      { level: 2, h: ['De nul-vlag', 'The zero flag'], p: ['Echte processors bewaren de nul-vlag in een vakje, naast de carry-vlag, op het moment dat ze rekenen. Jouw computer kijkt steeds naar het werkgetal zelf. Dat scheelt een vakje en geeft hetzelfde antwoord, omdat alleen Laad, Plus en Min het werkgetal veranderen.', 'Real processors store the zero flag in a box, next to the carry flag, at the moment they calculate. Your computer keeps looking at the working number itself. That saves a box and gives the same answer, because only Load, Plus and Minus change the working number.'] },
+      { level: 2, h: ['Een kiezer uit NEN-poorten', 'A chooser from NAND gates'], p: ['Springen mag = NEN(NEN(niet bit 7, vlag), OF(bit 7, niet nul)). Met bit 7 op 0 is dat de vlag, met bit 7 op 1 is het nul. Zo maak je een kiezer (multiplexer) zonder 74HC157, met poorten die toch al op je bord zaten.', 'Jump allowed = NAND(NAND(not bit 7, flag), OR(bit 7, not zero)). With bit 7 at 0 that is the flag, with bit 7 at 1 it is zero. That way you make a chooser (multiplexer) without a 74HC157, from gates that were on your board anyway.'] },
+    ],
+    challenge: ['Schrijf een programma dat Spring als nul gebruikt om te kijken of plek 14 gelijk is aan plek 15. Laat het 1 tonen als ze gelijk zijn, en 0 als ze verschillen.', 'Write a program that uses Jump if zero to check whether place 14 equals place 15. Make it show 1 when they are equal, and 0 when they differ.'],
+    coach: ['Vraag eerst wat er gebeurt als plek 12 met 0 begint, met Spring als over en met Spring als nul. Laat het daarna echt proberen. Vraag ook hoe je met Min en Spring als nul kunt kijken of twee getallen gelijk zijn.', 'Ask first what happens when place 12 starts at 0, with Jump if over and with Jump if zero. Then have it tried for real. Also ask how you could use Minus and Jump if zero to check whether two numbers are equal.'],
+    sequence: [
+      { W: true }, {}, ...program(NUL_KEER(2, 3)), { H: true, W: true }, { H: true }, ...step(42), { H: true, OFF: true }, { H: true },
     ],
     numbers: base.numbers,
   };

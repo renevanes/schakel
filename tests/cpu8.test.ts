@@ -39,3 +39,14 @@ describe('de computer van Schakel op je scherm', () => {
     expect(run(Array<number>(16).fill(0)).ticks).toBe(1);
   });
 });
+
+describe('spring als nul op je scherm', () => {
+  it('rekent 6 × 7 met hetzelfde programma als de les Spring als nul, en 0 × 7 = 0', () => {
+    const i = EXAMPLES.findIndex(([label]) => label.includes('Spring als nul'));
+    expect(run(memory(i)).out).toBe(42);
+    const zero = memory(i); zero[12] = 0;
+    const c = run(zero);
+    expect(c.halted).toBe(true);
+    expect(c.out).toBe(0);
+  });
+});
