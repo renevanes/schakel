@@ -1,3 +1,4 @@
+import { reducedMotion } from './display-settings';
 /** Lesmodellen, geen bedradingsschema’s: echte lesuitgangen sturen de getekende wereld. */
 import type { Lesson } from './content/types';
 import { num, type Leds, type State } from './core';
@@ -63,7 +64,7 @@ export function samStairAction(host: HTMLElement, draw: () => void, flip: (key: 
       if (busy) return;
       from = floor; floor = floorFor(key); arrived = false;
       const toggle = () => { flip(key); arrived = true; };
-      if (typeof matchMedia !== 'undefined' && matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      if (reducedMotion()) {
         toggle(); show(); return;
       }
       busy = true;

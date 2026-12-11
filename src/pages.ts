@@ -1,3 +1,4 @@
+import { reducedMotion } from './display-settings';
 import { lessonActions } from './lesson-actions';
 import { selectTextField } from './text-focus';
 import { canResetLocalProgress, progressReset } from './progress-reset';
@@ -267,27 +268,33 @@ export function renderPath(key: string, selected?: number): void {
   const fresh = !pr.done && !pr.started;
   const items = pathItems(C, p), next = pr.next ?? items[0], counts = STATUS_ORDER.map((s) => [s, items.filter((l) => lessonStatus(store, l.slug) === s).length] as const);
   /* De hoofdstukken als inhoudsopgave: Hoofdroute, Extra routes en Oefenen. Je ziet de lessen van één hoofdstuk tegelijk. */
-  type Tab = { id: string; icon: string; title: string; sub: string; done: number; total: number; rows: string; soon?: boolean; group?: 'extra' | 'oefen' };
+  type Tab = { id: string; icon: string; title: string; sub: string; done: number; total: number; rows: string; soon?: boolean; group?: 'extra' | 'oefen'; slugs?: string[] };
   const tabs: Tab[] = p.code ? [...new Map(items.map((i) => [i.chapter.key, i.chapter])).values()].map((ch) => {
     const ls = items.filter((i) => i.chapter.key === ch.key);
     return { id: ch.key, icon: ch.icon, title: ch.title, sub: ch.sub, done: ls.filter((l) => store.done[l.slug]).length, total: ls.length,
       rows: ls.map((l) => '<li><a href="' + l.href + '" class="' + (store.done[l.slug] ? 'done' : '') + (l === next ? ' is-next' : '') + '"><span class="n">' + (store.done[l.slug] ? '✓' : items.indexOf(l) + 1) + '</span><span><b>' + l.title + '</b><small>' + l.goal + '</small>' + statusChip(l.slug) + '</span></a></li>').join('') };
-  }) : p.chapters.map((id) => C.chapters.find((c) => c.id === id)!).map((ch) => {
-    if (KIJK.some((k) => k.id === ch.id)) {
-      /* Kijklessen met hun bouwles ertussen. */
+  }) : p.chapters.map((id) => C.chapters.find((c) => c.id === id)!).flatMap((ch): Tab[] => {
+    const kijk = KIJK.find((k) => k.id === ch.id);
+    if (kijk) {
+      /* Kijklessen met hun bouwles ertussen. Een hoofdstuk met delen (zoals Van opdracht tot AI) wordt een tab per deel. */
       const ls = items.filter((l) => l.chapter.key === String(ch.id));
-      return { id: String(ch.id), icon: ch.icon, title: ch.title, sub: ch.sub.replace(/^Extra route: /i, ''), done: ls.filter((l) => store.done[l.slug]).length, total: ls.length, group: p.extra?.includes(ch.id) ? 'extra' as const : undefined,
-        rows: ls.map((l, k) => '<li><a href="' + l.href + '" class="' + (store.done[l.slug] ? 'done' : '') + (l.slug === next.slug ? ' is-next' : '') + '">' + (l.lesson ? lessonThumb(l.lesson) : '<span class="lthumb" aria-hidden="true">' + icon(ch.icon) + '</span>') +
-          '<span class="n">' + (store.done[l.slug] ? '✓' : k + 1) + '</span><span><b>' + l.title + '</b><small>' + l.goal + '</small>' + (l.lesson ? metaBadges(l.lesson) : '') + statusChip(l.slug) + '</span></a></li>').join('') };
+      const tab = (id: string, title: string, sub: string, list: PathItem[]): Tab => ({ id, icon: ch.icon, title, sub, done: list.filter((l) => store.done[l.slug]).length, total: list.length, group: p.extra?.includes(ch.id) ? 'extra' as const : undefined, slugs: list.map((l) => l.slug),
+        rows: list.map((l) => '<li><a href="' + l.href + '" class="' + (store.done[l.slug] ? 'done' : '') + (l.slug === next.slug ? ' is-next' : '') + '">' + (l.lesson ? lessonThumb(l.lesson) : '<span class="lthumb" aria-hidden="true">' + icon(ch.icon) + '</span>') +
+          '<span class="n">' + (store.done[l.slug] ? '✓' : ls.indexOf(l) + 1) + '</span><span><b>' + l.title + '</b><small>' + l.goal + '</small>' + (l.lesson ? metaBadges(l.lesson) : '') + statusChip(l.slug) + '</span></a></li>').join('') });
+      if (!kijk.parts) return [tab(String(ch.id), ch.title, ch.sub.replace(/^Extra route: /i, ''), ls)];
+      const groups = kijk.parts.map(() => [] as PathItem[]);
+      let cur = 0;
+      ls.forEach((l) => { const f = kijk.parts!.findIndex((x) => x.first === l.slug); if (f >= 0) cur = f; groups[cur].push(l); });
+      return kijk.parts.map((x, n) => tab(ch.id + '-' + (n + 1), x.title[lang === 'en' ? 1 : 0], x.sub[lang === 'en' ? 1 : 0], groups[n]));
     }
     const ls = chapterLessons(ch.id);
-    return { id: String(ch.id), icon: ch.icon, title: ch.title, sub: ch.sub.replace(/^Extra route: /i, ''), done: ls.filter((l) => store.done[l.slug]).length, total: ls.length, soon: !ls.length, group: p.extra?.includes(ch.id) ? 'extra' as const : undefined,
+    return [{ id: String(ch.id), icon: ch.icon, title: ch.title, sub: ch.sub.replace(/^Extra route: /i, ''), done: ls.filter((l) => store.done[l.slug]).length, total: ls.length, soon: !ls.length, group: p.extra?.includes(ch.id) ? 'extra' as const : undefined,
       rows: ls.map((l) => '<li><a href="#les-' + l.id + '" class="' + (store.done[l.slug] ? 'done' : '') + (l.slug === next.slug ? ' is-next' : '') + '">' + lessonThumb(l) + '<span class="n">' + (store.done[l.slug] ? '✓' : C.lessons.indexOf(l) + 1) + '</span><span><b>' + l.title + '</b><small>' + l.goal + '</small>' + metaBadges(l) + statusChip(l.slug) + '</span></a></li>' + milestoneRow(l.slug)).join('') +
-        (ch.soon ?? []).map((x) => '<li class="later"><span class="n">…</span><span><b>' + x + '</b><small>' + t('Volgt') + '</small></span></li>').join('') };
+        (ch.soon ?? []).map((x) => '<li class="later"><span class="n">…</span><span><b>' + x + '</b><small>' + t('Volgt') + '</small></span></li>').join('') }];
   });
   if (p.key === 'computer') tabs.push({ id: 'opdrachten', icon: 'grid', title: t('Bouwopdrachten'), sub: t('Zonder stappenplan, op het proefbord'), done: 0, total: 0, rows: '', group: 'oefen' });
   const nextTab = p.code || !next.lesson ? next.chapter.key : String(next.lesson.chapter);
-  let open = selected !== undefined ? String(selected) : tabs.some((x) => x.id === nextTab) ? nextTab : tabs[0].id;
+  let open = selected !== undefined ? String(selected) : tabs.find((x) => x.slugs?.includes(next.slug))?.id ?? (tabs.some((x) => x.id === nextTab) ? nextTab : tabs[0].id);
   const main = tabs.filter((x) => !x.group), number = (tab: Tab) => main.indexOf(tab) + 1;
   const panel = (tab: Tab) => {
     const i = tabs.indexOf(tab), prev = tabs[i - 1], after = tabs[i + 1];
@@ -619,6 +626,7 @@ export function renderMore(): void {
   view.innerHTML = '<section class="stack"><h1>' + t('Meer') + '</h1>' +
     '<h2 class="more-head">' + t('Jij') + '</h2><ul class="tiles">' +
     item('#account', t('Mijn bouwprofiel'), t('Wissel van bouwer of open je account'), 'profiel') +
+    item('#weergave', t('Weergave en leesbaarheid'), t('Licht of donker, grotere tekst en minder beweging'), 'over') +
     item('#voortgang', t('Mijn voortgang'), t('Wat je gedaan hebt, en meenemen naar een ander toestel'), 'voortgang') +
     item('#werkplaats', t('Mijn werkplaats'), t('Wat je echt gebouwd hebt, met foto, en je rangen. Te delen met een link.'), 'bouwen') +
     item('#stad', t('Schakelstad'), t('Je voortgang als kaart: elk pad een wijk, elke les een gebouw'), 'leren') +
@@ -686,7 +694,7 @@ export function boardExplorer(el: HTMLElement): void {
     const b = (e.target as HTMLElement).closest<HTMLElement>('.hole');
     if (!b) return;
     const c = b.dataset.c!, r = b.dataset.r!, rail = c.length === 2, left = 'abcde'.includes(c);
-    const animated = !window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const animated = !reducedMotion();
     el.querySelectorAll<HTMLElement>('.hole').forEach((h) => {
       const hc = h.dataset.c!, same = rail ? hc === c : hc.length === 1 && h.dataset.r === r && 'abcde'.includes(hc) === left;
       h.classList.toggle('on', same);

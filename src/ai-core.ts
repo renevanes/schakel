@@ -475,3 +475,40 @@ export const MODEL_SIZES: { w: Words; params: number; year: number | null }[] = 
 /** Opslag bij 2 bytes per gewicht, en sommen per woord (2 per gewicht). */
 export const modelBytes = (p: number): number => p * 2;
 export const modelSums = (p: number): number => p * 2;
+
+/* ---------- Eindproject: train je eigen netwerk ---------- */
+/** Eén tekening van 5 bij 5 als getal van 25 bits, met de soort en of hij bij de toets hoort. */
+export interface ProjExample { px: number; c: number; test: boolean }
+export interface Project { names: string[]; ex: ProjExample[] }
+export const PROJ_KINDS = 3, PROJ_MIN_TRAIN = 3, PROJ_MIN_TEST = 1;
+export const PROJ_HIDDEN = [0, 4, 8, 16], PROJ_RATES = [0.1, 0.5, 1.5, 5], PROJ_ROUNDS = [50, 200, 800];
+export const PROJ_NAMES: Words[] = [['kruis', 'cross'], ['rondje', 'circle'], ['streep', 'line']];
+export const pxToGrid = (px: number): number[] => Array.from({ length: 25 }, (_, i) => (px >> i) & 1);
+export const gridToPx = (g: number[]): number => g.reduce((s, v, i) => s | ((v ? 1 : 0) << i), 0);
+/** Hoeveel oefen- en toetsvoorbeelden elke soort heeft. */
+export const projCounts = (p: Project): { train: number; test: number }[] => Array.from({ length: PROJ_KINDS }, (_, c) => ({ train: p.ex.filter((e) => e.c === c && !e.test).length, test: p.ex.filter((e) => e.c === c && e.test).length }));
+export const projReady = (p: Project): boolean => projCounts(p).every((n) => n.train >= PROJ_MIN_TRAIN && n.test >= PROJ_MIN_TEST);
+const projSamples = (p: Project, test: boolean): Sample[] => p.ex.filter((e) => e.test === test).map((e) => ({ x: pxToGrid(e.px), t: Array.from({ length: PROJ_KINDS }, (_, i) => (i === e.c ? 1 : 0)) }));
+/** Train een netwerk op de oefenvoorbeelden: zonder verborgen laag (hidden 0) of met één. */
+export function projTrain(p: Project, hidden: number, rate: number, rounds: number): Net {
+  const sizes = hidden ? [25, hidden, PROJ_KINDS] : [25, PROJ_KINDS];
+  return train(makeNet(sizes, sizes.slice(1).map(() => 'sigmoid' as const), 7), projSamples(p, false), rate, rounds);
+}
+export const projGuess = (n: Net, x: number[]): number => { const y = predict(n, x); return y.indexOf(Math.max(...y)); };
+/** Hoeveel voorbeelden het netwerk goed heeft, apart voor oefenen en toetsen. */
+export function projScore(n: Net, p: Project): { train: [number, number]; test: [number, number] } {
+  const score = (test: boolean): [number, number] => { const xs = p.ex.filter((e) => e.test === test); return [xs.filter((e) => projGuess(n, pxToGrid(e.px)) === e.c).length, xs.length]; };
+  return { train: score(false), test: score(true) };
+}
+/** Een project als korte tekst voor in een link, en weer terug. Een kapotte tekst geeft undefined. */
+export const projEncode = (p: Project): string => p.names.map((x) => encodeURIComponent(x.slice(0, 16))).join(',') + '/' + p.ex.map((e) => e.c + (e.test ? 't' : 'o') + e.px.toString(36)).join('.');
+export function projDecode(s: string): Project | undefined {
+  const [n, list = ''] = s.split('/');
+  try {
+    const names = n.split(',').map((x) => decodeURIComponent(x).slice(0, 16));
+    if (names.length !== PROJ_KINDS) return undefined;
+    const ex = list ? list.split('.').map((x) => ({ c: +x[0], test: x[1] === 't', px: parseInt(x.slice(2), 36) })) : [];
+    if (ex.some((e) => !(e.c >= 0 && e.c < PROJ_KINDS) || !(e.px >= 0 && e.px < 2 ** 25))) return undefined;
+    return { names, ex: ex.slice(0, 120) };
+  } catch { return undefined; }
+}
