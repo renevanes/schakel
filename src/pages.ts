@@ -25,7 +25,7 @@ import { applyExtra, priceChanges, readShareCode, seenKey, shareCode, shippingCo
 import { setLevel, lessonGuide, $, C, LOG, VERSION, doneCount, euro, exportCode, icon, importCode, uiIcon, install, nextLesson, save, store, view, type Store } from './shared';
 import { lang, setLang, t } from './i18n';
 import { LEVELS, levelName, levelOf } from './levels';
-import { PATHS, type PathDef, STATUS_ORDER, currentPath, lessonStatus, pathItems, pathOf, pathProgress, statusName, type LessonStatus, type PathItem, type PathProgress } from './paths';
+import { PATHS, PC_AFTER, pcItems, type PathDef, STATUS_ORDER, currentPath, lessonStatus, pathItems, pathOf, pathProgress, statusName, type LessonStatus, type PathItem, type PathProgress } from './paths';
 import { highlightMotion, motionMark, motionSnapshot } from './learning-motion';
 import { accountsOn } from './schakel-account';
 
@@ -264,8 +264,14 @@ export function renderPath(key: string, selected?: number): void {
       rows: ls.map((l) => '<li><a href="#les-' + l.id + '" class="' + (store.done[l.slug] ? 'done' : '') + (l.slug === next.slug ? ' is-next' : '') + '">' + lessonThumb(l) + '<span class="n">' + (store.done[l.slug] ? '✓' : C.lessons.indexOf(l) + 1) + '</span><span><b>' + l.title + '</b><small>' + l.goal + '</small>' + metaBadges(l) + statusChip(l.slug) + '</span></a></li>' + milestoneRow(l.slug)).join('') +
         (ch.soon ?? []).map((x) => '<li class="later"><span class="n">…</span><span><b>' + x + '</b><small>' + t('Volgt') + '</small></span></li>').join('') };
   });
+  if (p.key === 'computer') {
+    /* De kijklessen over de pc: een eigen hoofdstuk na De computer van Schakel. */
+    const ls = pcItems(), ch = ls[0].chapter;
+    tabs.splice(tabs.findIndex((x) => x.id === String(PC_AFTER)) + 1, 0, { id: ch.key, icon: ch.icon, title: ch.title, sub: ch.sub, done: ls.filter((l) => store.done[l.slug]).length, total: ls.length,
+      rows: ls.map((l, k) => '<li><a href="' + l.href + '" class="' + (store.done[l.slug] ? 'done' : '') + (l.slug === next.slug ? ' is-next' : '') + '"><span class="lthumb" aria-hidden="true">' + icon(ch.icon) + '</span><span class="n">' + (store.done[l.slug] ? '✓' : k + 1) + '</span><span><b>' + l.title + '</b><small>' + l.goal + '</small>' + statusChip(l.slug) + '</span></a></li>').join('') });
+  }
   if (p.key === 'computer') tabs.push({ id: 'opdrachten', icon: 'grid', title: t('Bouwopdrachten'), sub: t('Zonder stappenplan, op het proefbord'), done: 0, total: 0, rows: '' });
-  const nextTab = p.code ? next.chapter.key : String(next.lesson?.chapter ?? tabs[0].id);
+  const nextTab = p.code || !next.lesson ? next.chapter.key : String(next.lesson.chapter);
   let open = selected !== undefined ? String(selected) : tabs.some((x) => x.id === nextTab) ? nextTab : tabs[0].id;
   const panel = (tab: Tab) => tab.id === 'opdrachten' ? goalsSection() :
     '<div class="chapter-panel stack"><p class="chapter-sub">' + tab.sub + (tab.total ? ' · ' + tab.done + t(' van ') + tab.total + t(' klaar') : '') + '</p>' +
