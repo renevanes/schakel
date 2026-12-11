@@ -37,28 +37,28 @@ export const niveausNl: LevelTexts = {
     maker: { learn: 'Een DRAM-cel als RC-ontlading: opslag als lading op een condensator, uitgelezen via een NPN-buffer, met verversen als oplossing voor lekstroom.', snap: 'τ = RC = 100 kΩ · 100 µF ≈ 10 s, belast door de basis-emitterdiode. Echte DRAM-cellen zijn femtofarads met één toegangs-FET; lekstroom maakt een refresh-interval van 64 ms nodig, en een sense amplifier herstelt bij elke leesactie de volle lading.' },
   },
   'het-alarm': {
-    bouwer: { learn: 'Met twee transistors maak je een poort: een schakeling die een ja-nee-vraag beantwoordt. Deze heet NAND.', snap: 'Twee transistors in serie geleiden alleen als beide basissen stroom krijgen. Dan wordt de LED kortgesloten en gaat hij uit. In alle andere gevallen brandt hij: dat is NAND, niet-en. Met alleen NAND-poorten kun je elke andere poort maken.' },
-    maker: { learn: 'Een NAND-poort in RTL-stijl met twee NPN-transistors in serie, en waarom NAND universeel is.', snap: 'De seriegeschakelde transistors vormen het pull-down-pad; de LED staat parallel daaraan. Uitgang laag alleen bij A·B. NAND is functioneel compleet: NOT, AND, OR en XOR zijn er allemaal uit op te bouwen.' },
+    bouwer: { learn: 'Met twee transistors maak je een poort: een schakeling die een ja-nee-vraag beantwoordt. Deze heet NEN (NAND).', snap: 'Twee transistors in serie geleiden alleen als beide basissen stroom krijgen. Dan wordt de LED kortgesloten en gaat hij uit. In alle andere gevallen brandt hij: dat is NEN (NAND), niet-en. Met alleen NEN-poorten kun je elke andere poort maken.' },
+    maker: { learn: 'Een NEN-poort (NAND) in RTL-stijl met twee NPN-transistors in serie, en waarom NEN universeel is.', snap: 'De seriegeschakelde transistors vormen het pull-down-pad; de LED staat parallel daaraan. Uitgang laag alleen bij A·B. NEN (NAND) is functioneel compleet: NIET (NOT), EN (AND), OF (OR) en ANDERS (XOR) zijn er allemaal uit op te bouwen.' },
   },
   'het-geheime-slot': {
-    bouwer: { learn: 'Een chip bevat kant-en-klare poorten. De 74HC08 bevat vier AND-poorten: alleen 1 als beide ingangen 1 zijn.', snap: 'De 74HC08 heeft voeding nodig op pen 14 (plus) en pen 7 (min). Elke AND-poort heeft twee ingangen en één uitgang. Binnenin zitten transistors, net als in jouw alarm, maar dan duizend keer kleiner.' },
-    maker: { learn: 'Werken met een 74HC-logicachip: voeding, pinbezetting en de waarheidstabel van AND.', snap: 'De 74HC08 is een quad 2-input AND in CMOS. Ongebruikte ingangen leg je aan een vast niveau, anders kunnen ze zweven en stroom trekken. Een uitgang kan een LED met 1 kΩ serieweerstand prima voeden.' },
+    bouwer: { learn: 'Een chip bevat kant-en-klare poorten. De 74HC08 bevat vier EN-poorten (AND): alleen 1 als beide ingangen 1 zijn.', snap: 'De 74HC08 heeft voeding nodig op pen 14 (plus) en pen 7 (min). Elke EN-poort (AND) heeft twee ingangen en één uitgang. Binnenin zitten transistors, net als in jouw alarm, maar dan duizend keer kleiner.' },
+    maker: { learn: 'Werken met een 74HC-logicachip: voeding, pinbezetting en de waarheidstabel van EN (AND).', snap: 'De 74HC08 is een quad 2-input EN (AND) in CMOS. Ongebruikte ingangen leg je aan een vast niveau, anders kunnen ze zweven en stroom trekken. Een uitgang kan een LED met 1 kΩ serieweerstand prima voeden.' },
   },
   'de-traplamp': {
-    bouwer: { learn: 'De XOR-poort geeft 1 als de ingangen verschillen. Dat is precies hoe een traplicht werkt.', snap: 'XOR betekent exclusief of: één van de twee, maar niet allebei. Zet je één schakelaar om, dan verandert de uitgang altijd. Bij optellen is XOR het cijfer dat onder de streep komt.' },
-    maker: { learn: 'De 74HC86 (quad XOR) en de rol van XOR als som-bit en als programmeerbare inverter.', snap: 'A ⊕ B = 1 als A ≠ B. XOR met een vaste 1 inverteert, met een vaste 0 laat hij door: die eigenschap gebruik je later om met dezelfde opteller af te trekken.' },
+    bouwer: { learn: 'De ANDERS-poort (XOR) geeft 1 als de ingangen verschillen. Dat is precies hoe een traplicht werkt.', snap: 'ANDERS (XOR) betekent exclusief of: één van de twee, maar niet allebei. Zet je één schakelaar om, dan verandert de uitgang altijd. Bij optellen is ANDERS het cijfer dat onder de streep komt.' },
+    maker: { learn: 'De 74HC86 (vier ANDERS-poorten, XOR) en de rol van ANDERS als som-bit en als programmeerbare inverter.', snap: 'A ⊕ B = 1 als A ≠ B. ANDERS (XOR) met een vaste 1 inverteert, met een vaste 0 laat hij door: die eigenschap gebruik je later om met dezelfde opteller af te trekken.' },
   },
   'geheimtaal-van-lampjes': {
     bouwer: { learn: 'Binair tellen: elk bit is twee keer zoveel waard als het bit rechts ervan.', snap: 'Met n bits maak je 2ⁿ verschillende getallen: met 4 bits 0 tot en met 15, met 8 bits 0 tot en met 255. Een computer slaat alles op zo, ook letters, kleuren en geluid.' },
     maker: { learn: 'Positionele notatie in grondtal 2, het bereik van n bits en het verband met hexadecimaal.', snap: 'Waarde = Σ bᵢ · 2ⁱ. Vier bits vormen één hexadecimaal cijfer (0 tot F), daarom schrijven programmeurs bytes als twee hex-cijfers, zoals 0xFF voor 255.' },
   },
   'optellen-met-lampjes': {
-    bouwer: { learn: 'Een halve opteller telt twee bits op met een XOR (de som) en een AND (de overdracht).', snap: 'De XOR geeft de som: 1 als precies één ingang 1 is. De AND geeft de overdracht naar de volgende kolom: 1 als beide 1 zijn. 1 + 1 is binair 10: som 0, overdracht 1.' },
+    bouwer: { learn: 'Een halve opteller telt twee bits op met een ANDERS-poort (XOR) voor de som en een EN-poort (AND) voor de overdracht.', snap: 'De ANDERS (XOR) geeft de som: 1 als precies één ingang 1 is. De EN (AND) geeft de overdracht naar de volgende kolom: 1 als beide 1 zijn. 1 + 1 is binair 10: som 0, overdracht 1.' },
     maker: { learn: 'De half adder: S = A ⊕ B, C = A · B.', snap: 'Een half adder heeft geen carry-ingang, dus je kunt hem alleen voor het minst significante bit gebruiken. Voor de volgende kolommen heb je een full adder nodig.' },
   },
   'drie-ingangen': {
     bouwer: { learn: 'Een volledige opteller telt drie bits op: A, B en de overdracht uit de vorige kolom.', snap: 'Met drie ingangen kan de som 0 tot 3 zijn. Het som-lampje is het eenheden-bit, het overdracht-lampje is twee waard en schuift naar de volgende kolom.' },
-    maker: { learn: 'De full adder: S = A ⊕ B ⊕ Cin, Cout = A·B + Cin·(A ⊕ B), hier opgebouwd met XOR- en NAND-poorten.', snap: 'De carry-uitdrukking is met NAND-poorten te bouwen omdat A·B + C·D gelijk is aan NAND(NAND(A,B), NAND(C,D)). Zo heb je maar twee soorten chips nodig.' },
+    maker: { learn: 'De full adder: S = A ⊕ B ⊕ Cin, Cout = A·B + Cin·(A ⊕ B), hier opgebouwd met ANDERS-poorten (XOR) en NEN-poorten (NAND).', snap: 'De carry-uitdrukking is met NEN-poorten (NAND) te bouwen omdat A·B + C·D gelijk is aan NEN(NEN(A,B), NEN(C,D)). Zo heb je maar twee soorten chips nodig.' },
   },
   'twee-kolommen': {
     bouwer: { learn: 'Twee optellers naast elkaar tellen getallen van twee bits op, doordat de overdracht van de eerste naar de tweede gaat.', snap: 'De overdracht van kolom 1 komt als derde ingang in kolom 2. Daar is hij twee waard. Zo werkt optellen op papier ook: wat niet past, schuift één plek naar links.' },
@@ -74,7 +74,7 @@ export const niveausNl: LevelTexts = {
   },
   'het-lampje-dat-onthoudt': {
     bouwer: { learn: 'Geheugen ontstaat door terugkoppeling: twee NAND-poorten die elkaars uitgang als ingang gebruiken.', snap: 'Dit is een SR-latch. Een kort signaal op SET of RESET zet hem in een stand, en daarna houdt de terugkoppeling die stand vast. Dit is het kleinste geheugen: één bit.' },
-    maker: { learn: 'De SR-latch uit twee kruisgekoppelde NAND-poorten (actief-lage ingangen) en de verboden toestand.', snap: 'Met S̄ = R̄ = 1 houdt de latch zijn toestand. S̄ = R̄ = 0 tegelijk dwingt beide uitgangen hoog; laat je ze daarna gelijktijdig los, dan is de eindtoestand onbepaald.' },
+    maker: { learn: 'De SR-latch uit twee kruisgekoppelde NEN-poorten (NAND) (actief-lage ingangen) en de verboden toestand.', snap: 'Met S̄ = R̄ = 1 houdt de latch zijn toestand. S̄ = R̄ = 0 tegelijk dwingt beide uitgangen hoog; laat je ze daarna gelijktijdig los, dan is de eindtoestand onbepaald.' },
   },
   'de-tikker': {
     bouwer: { learn: 'De NE555 maakt een klok: een condensator laadt op en ontlaadt, steeds opnieuw.', snap: 'De condensator laadt via de weerstanden op tot twee derde van de voeding en ontlaadt dan tot een derde. Bij elke ronde wisselt de uitgang. Hoe groter de condensator of de weerstand, hoe langzamer de klok.' },
@@ -93,8 +93,8 @@ export const niveausNl: LevelTexts = {
     maker: { learn: 'Een parallel register uit D-flipflops met een gedeelde klok.', snap: 'Een register is n D-flipflops met gemeenschappelijke klok. In een echte CPU zit er vaak een enable voor, zodat een register alleen laadt als de besturing dat aangeeft.' },
   },
   'plus-en-min': {
-    bouwer: { learn: 'Aftrekken is optellen met het tweecomplement: alle bits van B omkeren en er 1 bij optellen.', snap: 'De XOR-poorten keren B om als Aftrekken op 1 staat. Datzelfde signaal gaat naar de carry-ingang van de opteller en telt er 1 bij op. A + (niet B) + 1 is precies A − B.' },
-    maker: { learn: 'Een adder/subtractor: tweecomplement via XOR op B en de carry-in van de 74HC283.', snap: 'A − B = A + B̄ + 1. De mode-lijn stuurt zowel de XOR’s als C0. Bij aftrekken betekent C4 = 1 dat er geen lening was, dus A ≥ B.' },
+    bouwer: { learn: 'Aftrekken is optellen met het tweecomplement: alle bits van B omkeren en er 1 bij optellen.', snap: 'De ANDERS-poorten (XOR) keren B om als Aftrekken op 1 staat. Datzelfde signaal gaat naar de carry-ingang van de opteller en telt er 1 bij op. A + (niet B) + 1 is precies A − B.' },
+    maker: { learn: 'Een adder/subtractor: tweecomplement via ANDERS (XOR) op B en de carry-in van de 74HC283.', snap: 'A − B = A + B̄ + 1. De mode-lijn stuurt zowel de ANDERS-poorten (XOR) als C0. Bij aftrekken betekent C4 = 1 dat er geen lening was, dus A ≥ B.' },
   },
   'de-computer-op-je-scherm': {
     bouwer: { learn: 'Een computer bestaat uit een klok, een programmateller, een programmageheugen, een rekeneenheid en registers.', snap: 'De klok tikt, de programmateller wijst een opdracht aan, de besturing voert die uit met de rekeneenheid en de registers. Verander je het programma, dan doet dezelfde hardware iets anders.' },
@@ -105,8 +105,8 @@ export const niveausNl: LevelTexts = {
     maker: { learn: 'Een hardwired programmageheugen: een 74HC4017-ringteller als sequencer, met draden als instructiebits.', snap: 'De 4017 is een one-hot decimale teller: per klok precies één actieve uitgang. Elke draad naar een stuurlijn is één bit microcode. Vervang de draden door een EEPROM en je hebt een echt programmageheugen.' },
   },
   'rekenen-tot-255': {
-    bouwer: { learn: 'Twee 4-bit optellers achter elkaar vormen een 8-bit opteller en aftrekker, voor getallen van 0 tot 255.', snap: 'De overdracht uit de eerste 74HC283 gaat naar de carry-ingang van de tweede. Daar is hij 16 waard. Met de XOR-poorten ervoor kan dezelfde schakeling ook aftrekken.' },
-    maker: { learn: 'Cascaderen van twee 74HC283’s tot een 8-bit ALU-kern met tweecomplement-aftrekken.', snap: 'C4 van de lage nibble gaat naar C0 van de hoge. Voor aftrekken gaat de mode-lijn naar alle acht XOR’s en naar C0 van de lage nibble. Signed overflow herken je als de carry in en uit het tekenbit verschillen.' },
+    bouwer: { learn: 'Twee 4-bit optellers achter elkaar vormen een 8-bit opteller en aftrekker, voor getallen van 0 tot 255.', snap: 'De overdracht uit de eerste 74HC283 gaat naar de carry-ingang van de tweede. Daar is hij 16 waard. Met de ANDERS-poorten (XOR) ervoor kan dezelfde schakeling ook aftrekken.' },
+    maker: { learn: 'Cascaderen van twee 74HC283’s tot een 8-bit ALU-kern met tweecomplement-aftrekken.', snap: 'C4 van de lage nibble gaat naar C0 van de hoge. Voor aftrekken gaat de mode-lijn naar alle acht ANDERS-poorten (XOR) en naar C0 van de lage nibble. Signed overflow herken je als de carry in en uit het tekenbit verschillen.' },
   },
   'de-telmachine': {
     bouwer: { learn: 'Een accumulator is een register dat de uitkomst van de rekeneenheid weer opvangt, zodat je door kunt rekenen.', snap: 'De opteller rekent geheugen plus B. Op de klokpuls van = neemt het register die uitkomst over. Zo bouwt het antwoord zich stap voor stap op, en blijft het tussenresultaat bewaard.' },
@@ -122,7 +122,7 @@ export const niveausNl: LevelTexts = {
     bouwer: { learn: 'Een binair getal maak je decimaal door te tellen: een kopie telt af, drie tientellers tellen op.', snap: 'De kopie (twee 74HC193) neemt de teller over en telt af op een snelle klok. Bij elke stap tellen drie 74HC192 op, die na 9 hun buurman een tik geven. Op 0 nemen de 74HC4511’s het cijfer over en houden het vast.' },
     maker: { learn: 'Binair-naar-BCD-conversie door af te tellen, met een cascade van 74HC192 decadetellers en gelatchte 74HC4511-decoders.', snap: 'De conversie kost n klokcycli plus drie voor laden en wissen, dus maximaal 258 op een 555 van een paar kHz. Sneller gaat met double dabble (shift-and-add-3) in acht stappen. LE op de borrow-uitgang voorkomt dat je de tussenstanden ziet.' },
   },  'de-rekenmachine-van-255': {
-    bouwer: { learn: 'Een opdrachtregister onthoudt welke bewerking je koos: twee bits voor +, −, × en ÷.', snap: 'Vier knoppen gaan via OR-poorten naar twee bits: Aftrekken en Keer. Een 74HC74 klokt die bits in zodra je een knop indrukt. De besturing leest het register in plaats van de oude schakeldraadjes.' },
+    bouwer: { learn: 'Een opdrachtregister onthoudt welke bewerking je koos: twee bits voor +, −, × en ÷.', snap: 'Vier knoppen gaan via OF-poorten (OR) naar twee bits: Aftrekken en Keer. Een 74HC74 klokt die bits in zodra je een knop indrukt. De besturing leest het register in plaats van de oude schakeldraadjes.' },
     maker: { learn: 'Een 2-bit instructieregister met encoder, als vervanging van handmatige mode-lijnen.', snap: 'De OR-encoder levert de opcode en een strobe (any-key) die beide D-flipflops klokt; de opcode is stabiel vóór de klokflank, en dender klokt steeds dezelfde waarde in. 00 = ADD, 10 = SUB, 01 = MUL, 11 = DIV: de besturing decodeert de opcode tot stuursignalen.' },
   },
   'de-geheugenchip': {
@@ -143,11 +143,11 @@ export const niveausNl: LevelTexts = {
   },
   'rekenen-uit-het-geheugen': {
     bouwer: { learn: 'Een rekenhart (ALU) rekent het werkgetal plus of min een getal uit het geheugen.', snap: 'De 74HC86 draaien het getal van de bus om bij Min, de 74HC283 tellen op. Twee 74HC157 laten bij Laad de bus en bij Plus en Min de som door naar het werkgetal. Een 74HC08 laat het werkgetal bij alle drie de opdrachten laden.' },
-    maker: { learn: 'Een 8-bit ALU (add/sub met tweecomplement) in een accumulatorarchitectuur, met een mux voor de bron van de accumulator.', snap: 'Opcode-bit 4 is SUB (XOR-inversie plus carry-in), opcode-bit 5 kiest ALU-uitvoer of bus. /LOAD_A = /Y1 AND /Y2 AND /Y3. De carry-out van de hoge nibble is het overloop- of geen-leen-signaal voor een latere conditionele sprong.' },
+    maker: { learn: 'Een 8-bit ALU (add/sub met tweecomplement) in een accumulatorarchitectuur, met een mux voor de bron van de accumulator.', snap: 'Opcode-bit 4 is SUB (XOR-inversie plus carry-in), opcode-bit 5 kiest ALU-uitvoer of bus. /LOAD_A = /Y1 EN (AND) /Y2 EN /Y3. De carry-out van de hoge nibble is het overloop- of geen-leen-signaal voor een latere conditionele sprong.' },
   },
   'springen-bewaren-en-stoppen': {
     bouwer: { learn: 'Met Bewaar, Spring, Spring als over en Stop kan je computer onthouden, herhalen en beslissen.', snap: 'Een tweede 74HC245 zet bij Bewaar het werkgetal op de bus. Bij Spring laadt de programmateller de plek uit de opdracht. Een vlaggetje onthoudt Over van de laatste Plus of Min, en alleen dan springt Spring als over. Stop houdt de tik van het vakje Fase tegen.' },
-    maker: { learn: 'STA via een tweede tri-state buffer, JMP/JC als synchrone PC-load, een carry-vlag en HLT via clock gating.', snap: 'WE = /Schrijf AND /Y4, OE van de 245 = /Y4. /LOAD_PC = /Y6 AND NAND(NOT /Y7, C). De carry-vlag (een 161 als 1-bit register) laadt alleen bij /Y2 AND /Y3. HLT: CLK_fase = tik AND /Y0, zodat de machine in de execute-fase van opcode 0 bevriest.' },
+    maker: { learn: 'STA via een tweede tri-state buffer, JMP/JC als synchrone PC-load, een carry-vlag en HLT via clock gating.', snap: 'WE = /Schrijf EN /Y4 (AND), OE van de 245 = /Y4. /LOAD_PC = /Y6 EN NEN(NIET /Y7, C). De carry-vlag (een 161 als 1-bit register) laadt alleen bij /Y2 EN /Y3. HLT: CLK_fase = tik EN /Y0, zodat de machine in de execute-fase van opcode 0 bevriest.' },
   },
   'jouw-programma': {
     bouwer: { learn: 'Met een klok loopt je computer vanzelf. Met een lus maak je keer uit plus en een teller.', snap: 'Een NE555 geeft de tikken, het draadje Vanzelf kiest tussen tikker en knop. Het programma telt zeven keer 6 op, bewaart het tussenantwoord op plek 13 en telt een teller op plek 12 af tot Spring als over niet meer springt.' },
@@ -155,25 +155,25 @@ export const niveausNl: LevelTexts = {
   },
   'geheugen-dat-blijft': {
     bouwer: { learn: 'Werkgeheugen vergeet alles zonder stroom, een EEPROM niet. Je zet je programma erin en het blijft staan.', snap: 'De AT28C256 past twee rijen lager in de voetafdruk van de oude chip. Hij schrijft alleen als pootje 22 hoog is: de 74HC14 draait het schrijfdraadje om voor pootje 22 en weer terug voor pootje 27. Zonder stroom vergeten de registers alles, het geheugen niet.' },
-    maker: { learn: 'Een parallelle EEPROM (AT28C256) als programmageheugen in de JEDEC-voetafdruk van de SRAM.', snap: 'Byte-write via /WE met /OE hoog (anders write inhibit). /OE = NOT /WE via één inverter, /WE vertraagd via een tweede, zodat /OE stijgt vóór /WE daalt. Write cycle tWC max 10 ms; tijdens het schrijven geeft lezen bit 7 omgekeerd (data polling). Bij een klok van rond 1 Hz is dat ruim op tijd klaar.' },
+    maker: { learn: 'Een parallelle EEPROM (AT28C256) als programmageheugen in de JEDEC-voetafdruk van de SRAM.', snap: 'Byte-write via /WE met /OE hoog (anders write inhibit). /OE = NIET /WE (NOT) via één inverter, /WE vertraagd via een tweede, zodat /OE stijgt vóór /WE daalt. Write cycle tWC max 10 ms; tijdens het schrijven geeft lezen bit 7 omgekeerd (data polling). Bij een klok van rond 1 Hz is dat ruim op tijd klaar.' },
   },
   'het-toetsenbord': {
-    bouwer: { learn: 'Zestien toetsen worden een nummer van vier bits. Twee toetsen samen vullen een geheugenplek.', snap: 'Twee 74HC148 maken van de toetsen een nummer, een NAND zegt dat er een toets is. Dan schuiven twee 74HC161 het getypte getal vier bits op en zetten de nieuwe toets onderin. Een stroomrem en een schijfje voor de 74HC14 houden het stuiteren tegen.' },
+    bouwer: { learn: 'Zestien toetsen worden een nummer van vier bits. Twee toetsen samen vullen een geheugenplek.', snap: 'Twee 74HC148 maken van de toetsen een nummer, een NEN-poort (NAND) zegt dat er een toets is. Dan schuiven twee 74HC161 het getypte getal vier bits op en zetten de nieuwe toets onderin. Een stroomrem en een schijfje voor de 74HC14 houden het stuiteren tegen.' },
     maker: { learn: 'Een 16-toetsen hex-keypad met twee gecascadeerde 74HC148 priority encoders en een 8-bit nibble-schuifregister uit twee 74HC161.', snap: 'Uitgangen actief laag: bit = NAND(A_hi, A_lo), bit 3 = NOT GS_hi, strobe = NAND(GS_hi, GS_lo). EO_hi → EI_lo geeft voorrang aan 8-15. Strobe via RC 100k/100 nF (10 ms) en twee Schmitt-inverters naar CLK van beide 161s in parallel-load, zodat Q_lo → D_hi een nibble-shift geeft.' },
   },
 
 
 
   'de-omkeerder': {
-    bouwer: { learn: 'Met één transistor maak je een NOT-poort: de uitgang is altijd het omgekeerde van de ingang.', snap: 'Druk je, dan geleidt de transistor en neemt de stroom de kortere weg langs de LED. Laat je los, dan gaat de stroom door de LED. 1 wordt 0 en 0 wordt 1.' },
+    bouwer: { learn: 'Met één transistor maak je een NIET-poort (NOT): de uitgang is altijd het omgekeerde van de ingang.', snap: 'Druk je, dan geleidt de transistor en neemt de stroom de kortere weg langs de LED. Laat je los, dan gaat de stroom door de LED. 1 wordt 0 en 0 wordt 1.' },
     maker: { learn: 'Een RTL-inverter met één NPN-transistor die de LED overbrugt.', snap: 'In verzadiging valt over de transistor maar zo’n 0,2 V, ver onder de drempel van de LED, dus die gaat uit. De weerstand naar plus voorkomt dat de transistor de voeding kortsluit.' },
   },
   'het-rustlampje': {
-    bouwer: { learn: 'Twee transistors parallel maken een NOR-poort: de uitgang is alleen 1 als geen van beide ingangen 1 is.', snap: 'Elke transistor is een eigen weg langs de LED. Eén geleidende transistor is genoeg om de LED te overbruggen. Alleen als niemand drukt, brandt hij: niet-of, NOR. Ook NOR is universeel.' },
-    maker: { learn: 'De RTL NOR-poort met parallelle NPN-transistors, en NOR als universele poort.', snap: 'Parallelle pull-down-paden geven NOR, serie-paden geven NAND. De Apollo Guidance Computer was volledig opgebouwd uit NOR-poorten.' },
+    bouwer: { learn: 'Twee transistors parallel maken een NOF-poort (NOR): de uitgang is alleen 1 als geen van beide ingangen 1 is.', snap: 'Elke transistor is een eigen weg langs de LED. Eén geleidende transistor is genoeg om de LED te overbruggen. Alleen als niemand drukt, brandt hij: niet-of, NOF (NOR). Ook NOF is universeel.' },
+    maker: { learn: 'De RTL NOF-poort (NOR) met parallelle NPN-transistors, en NOF als universele poort.', snap: 'Parallelle pull-down-paden geven NOR, serie-paden geven NAND. De Apollo Guidance Computer was volledig opgebouwd uit NOR-poorten.' },
   },
   'het-slot-zonder-chip': {
-    bouwer: { learn: 'Een AND-poort is een NAND-poort met een NOT-poort erachter, en je bouwt hem hier zelf uit transistors.', snap: 'Rechts maakt een NAND van twee transistors in serie. Links keert één transistor dat om. Samen geeft dat AND, precies wat er in de 74HC08 zit, maar dan van losse onderdelen.' },
-    maker: { learn: 'Een AND-poort uit discrete transistors: NAND gevolgd door een inverter.', snap: 'In CMOS is AND ook altijd NAND plus inverter, omdat een enkele CMOS-trap van nature inverteert. Daarom zijn NAND en NOR de goedkoopste poorten op een chip.' },
+    bouwer: { learn: 'Een EN-poort (AND) is een NEN-poort (NAND) met een NIET-poort (NOT) erachter, en je bouwt hem hier zelf uit transistors.', snap: 'Rechts maakt een NEN (NAND) van twee transistors in serie. Links keert één transistor dat om. Samen geeft dat EN (AND), precies wat er in de 74HC08 zit, maar dan van losse onderdelen.' },
+    maker: { learn: 'Een EN-poort (AND) uit discrete transistors: NEN (NAND) gevolgd door een inverter.', snap: 'In CMOS is EN (AND) ook altijd NEN (NAND) plus inverter, omdat een enkele CMOS-trap van nature inverteert. Daarom zijn NEN en NOF (NOR) de goedkoopste poorten op een chip.' },
   },
 };

@@ -37,7 +37,7 @@ const near = (r: () => number, n: number, max: number): number[] => {
   return [...out];
 };
 const onOff = (v: boolean): string => (v ? t('aan') : t('uit'));
-export const gateNameNl = (g: GateName): string => ({ NOT: 'NIET', AND: 'EN', OR: 'OF', NAND: 'NEN', NOR: 'NOF', XOR: 'XOR', XNOR: 'XNOR' })[g];
+export const gateNameNl = (g: GateName): string => ({ NOT: 'NIET', AND: 'EN', OR: 'OF', NAND: 'NEN', NOR: 'NOF', XOR: 'ANDERS', XNOR: 'XNOR' })[g];
 const gname = (g: GateName): string => (lang === 'en' ? g : gateNameNl(g));
 
 type Gen = (level: number, r: () => number) => Exercise;
@@ -165,7 +165,7 @@ const dSeq: Gen = (level, r) => {
 const aluMc: Gen = (level, r) => {
   const ops: AluOp[] = level === 1 ? ['and', 'or'] : level === 2 ? ['and', 'or', 'xor'] : ['add', 'sub', 'and', 'or', 'xor'];
   const op = ops[Math.floor(r() * ops.length)], a = Math.floor(r() * 16), b = Math.floor(r() * 16), out = alu(op, a, b);
-  const name = { add: '+', sub: '−', and: gname('AND'), or: gname('OR'), xor: 'XOR' }[op];
+  const name = { add: '+', sub: '−', and: gname('AND'), or: gname('OR'), xor: gname('XOR') }[op];
   return mc(r, f(t('Wat is {a} {op} {b}?'), { a: b2(toBits(a, 4)), op: name, b: b2(toBits(b, 4)) }), b2(toBits(out, 4)), near(r, out, 15).map((x) => b2(toBits(x, 4))), f(t('Kolom voor kolom: {o} ({d}).'), { o: b2(toBits(out, 4)), d: out }));
 };
 const program: Gen = (level, r) => {
@@ -268,6 +268,7 @@ export const GENERATORS: Record<string, Gen[]> = {
   niet: [notChain, gateOut(['NOT'])],
   en: [gateOut(['AND']), series, planFault],
   of: [gateOut(['OR']), series],
+  nen: [gateOut(['NAND'])],
   'meer-poorten': [gateOut(['NAND', 'NOR', 'XOR', 'AND', 'OR']), whichGate(['AND', 'OR', 'NAND', 'NOR', 'XOR', 'XNOR'])],
   'binair-tellen': [readBits, makeBits, bitsMc, maxNumber],
   'het-emmertje': [bucket],

@@ -131,17 +131,32 @@ export const theoryEn: Record<string, TheoryText> = {
       ['Which circuit is an OR?', ['Two buttons side by side', 'Two buttons in a row'], 'Side by side gives the current two paths.'],
     ],
   },
-  'meer-poorten': {
-    title: 'NAND, NOR and XOR', sub: 'The whole family',
+  nen: {
+    title: 'NAND: no when both say yes', sub: 'Your first gatekeeper',
     cards: [
+      ['A question with two inputs', 'A gatekeeper (logic gate) looks at its inputs A and B and gives one answer: 1 or 0. Every kind of gatekeeper follows its own rule.'],
+      ['The rule of NAND', 'The NAND gatekeeper says 1, except when A and B are both 1. Then it says 0. In your alarm: only when door and window are both closed is it quiet.'],
+      ['Two valves in a row', 'You build NAND with two valves in a row. Only when both are open does the current skip the light, so it goes out.'],
+      ['You will see it again', 'With only NAND gates you can build every other gatekeeper. In the next lessons you meet more gatekeepers.'],
+    ],
+    quiz: [
+      ['A is 1 and B is 1. What does NAND say?', ['0', '1'], 'Both 1: then NAND says 0. In every other setting it says 1.'],
+      ['A is 1 and B is 0. What does NAND say?', ['1', '0'], 'They are not both 1, so NAND says 1.'],
+      ['Door closed, window open. What does the alarm do?', ['It goes off', 'It stays quiet'], 'The alarm is only quiet when door and window are both closed.'],
+    ],
+  },
+  'meer-poorten': {
+    title: 'OR, NOT and NOR', sub: 'The whole family',
+    cards: [
+      ['OR: one is enough', 'The OR gate gives 1 when A or B is 1, or both. Only 0 and 0 gives 0.'],
+      ['NOT: the inverter', 'The NOT gate has just one input and flips it. Put 1 in and 0 comes out.'],
       ['With a circle added', 'NAND is AND, but flipped. NOR is OR, but flipped. Pick a gate and try it out.'],
-      ['XOR', 'XOR gives 1 when A and B differ. That is how the stair light works: flip one switch and the light always changes.'],
       ['One gate for everything', 'With only NAND gates you can make NOT, AND and OR. That is why many chips are made of thousands of NAND gates.'],
     ],
     quiz: [
+      ['A is 0 and B is 1. What does OR give?', ['1', '0'], 'One 1 is enough for OR.'],
+      ['You put 1 into a NOT gate. What comes out?', ['0', '1'], 'NOT flips: 1 becomes 0.'],
       ['A is 1 and B is 1. What does NAND give?', ['0', '1'], 'AND would give 1. NAND flips that: 0.'],
-      ['When does XOR give 1?', ['When A and B differ', 'When both are 1', 'When both are 0'], 'XOR means: one or the other, but not both.'],
-      ['Which gate is inside the stair light?', ['XOR', 'AND', 'NOT'], 'Every time one switch flips, the answer changes. That is XOR.'],
     ],
   },
   'binair-tellen': {

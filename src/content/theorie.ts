@@ -171,16 +171,17 @@ export const theory: TheoryPart[] = [
         ],
       },
       {
-        slug: 'meer-poorten', title: 'NEN, NOF en ANDERS', sub: 'De hele familie', icon: 'gates', game: 'poortdetective', lesson: 'het-alarm',
+        slug: 'nen', title: 'NEN: nee als ze allebei ja zeggen', sub: 'Je eerste poortwachter', icon: 'gates', lesson: 'het-alarm',
         cards: [
-          { h: 'Met een rondje erbij', p: 'NEN (NAND) is EN, maar omgekeerd. NOF (NOR) is OF, maar omgekeerd. Kies een poort en probeer hem uit.', w: { t: 'gates' } },
-          { h: 'ANDERS (XOR)', p: 'XOR geeft 1 als A en B verschillen. Zo werkt de traplamp: zet je één schakelaar om, dan verandert het lampje altijd.' },
-          { h: 'Eén poort voor alles', p: 'Met alleen NEN-poorten kun je NIET, EN en OF maken. Daarom bestaan veel chips uit duizenden NEN-poorten.', w: { t: 'nand' } },
+          { h: 'Een vraag met twee ingangen', p: 'Een poortwachter (logische poort) kijkt naar zijn ingangen A en B en geeft één antwoord: 1 of 0. Elke soort poortwachter volgt een eigen regel.' },
+          { h: 'De regel van NEN', p: 'De poortwachter NEN (NAND) zegt 1, behalve als A en B allebei 1 zijn. Dan zegt hij 0. In je alarm: alleen als deur en raam allebei dicht zijn, is het stil.' },
+          { h: 'Twee deurtjes achter elkaar', p: 'Je bouwt NEN met twee stroomdeurtjes achter elkaar. Alleen als ze allebei open staan, slaat de stroom het lampje over en gaat het uit.' },
+          { h: 'Je ziet hem straks weer', p: 'Met alleen NEN-poorten kun je elke andere poortwachter bouwen. In de volgende lessen leer je nog meer poortwachters kennen.' },
         ],
         quiz: [
-          { q: 'A is 1 en B is 1. Wat geeft NEN (NAND)?', opts: ['0', '1'], a: 0, why: 'EN zou 1 geven. NEN keert dat om: 0.' },
-          { q: 'Wanneer geeft XOR een 1?', opts: ['Als A en B verschillen', 'Als ze allebei 1 zijn', 'Als ze allebei 0 zijn'], a: 0, why: 'XOR betekent: het een of het ander, maar niet allebei.' },
-          { q: 'Welke poort zit in de traplamp?', opts: ['XOR', 'EN', 'NIET'], a: 0, why: 'Elke keer dat één schakelaar omgaat, verandert het antwoord. Dat is XOR.' },
+          { q: 'A is 1 en B is 1. Wat zegt NEN?', opts: ['0', '1'], a: 0, why: 'Allebei 1: dan zegt NEN 0. In alle andere standen zegt hij 1.' },
+          { q: 'A is 1 en B is 0. Wat zegt NEN?', opts: ['1', '0'], a: 0, why: 'Ze zijn niet allebei 1, dus NEN zegt 1.' },
+          { q: 'Deur dicht, raam open. Wat doet het alarm?', opts: ['Het gaat af', 'Het blijft stil'], a: 0, why: 'Het alarm is alleen stil als deur en raam allebei dicht zijn.' },
         ],
       },
       {
@@ -194,6 +195,20 @@ export const theory: TheoryPart[] = [
           { q: 'A is 1 en B is 1. Wat zegt ANDERS?', opts: ['0', '1'], a: 0, why: 'A en B zijn hetzelfde, dus 0.' },
           { q: 'Je zet één trapschakelaar om. Wat doet de lamp?', opts: ['Hij wisselt altijd', 'Hij gaat altijd aan', 'Er gebeurt niets'], a: 0, why: 'Eén schakelaar om maakt verschillend gelijk, of gelijk verschillend. Dus de lamp wisselt.' },
           { q: 'A is 0 en B is 1. Wat zegt ANDERS?', opts: ['1', '0'], a: 0, why: 'Ze verschillen, dus 1.' },
+        ],
+      },
+      {
+        slug: 'meer-poorten', title: 'OF, NIET en NOF', sub: 'De hele familie', icon: 'gates', game: 'poortdetective', lesson: 'de-traplamp',
+        cards: [
+          { h: 'OF: één is genoeg', p: 'De OF-poort (OR) geeft 1 als A of B 1 is, of allebei. Alleen 0 en 0 geeft 0.', w: { t: 'gate', g: 'OR' } },
+          { h: 'NIET: de omkeerder', p: 'De NIET-poort (NOT) heeft maar één ingang en draait die om. Gaat er 1 in, dan komt er 0 uit.', w: { t: 'gate', g: 'NOT' } },
+          { h: 'Met een rondje erbij', p: 'NEN (NAND) is EN, maar omgekeerd. NOF (NOR) is OF, maar omgekeerd. Kies een poort en probeer hem uit.', w: { t: 'gates' } },
+          { h: 'Eén poort voor alles', p: 'Met alleen NEN-poorten kun je NIET, EN en OF maken. Daarom bestaan veel chips uit duizenden NEN-poorten.', w: { t: 'nand' } },
+        ],
+        quiz: [
+          { q: 'A is 0 en B is 1. Wat geeft OF?', opts: ['1', '0'], a: 0, why: 'Eén 1 is genoeg voor OF.' },
+          { q: 'Er gaat 1 in een NIET-poort. Wat komt eruit?', opts: ['0', '1'], a: 0, why: 'NIET keert om: 1 wordt 0.' },
+          { q: 'A is 1 en B is 1. Wat geeft NEN (NAND)?', opts: ['0', '1'], a: 0, why: 'EN zou 1 geven. NEN keert dat om: 0.' },
         ],
       },
     ],
@@ -234,13 +249,13 @@ export const theory: TheoryPart[] = [
         cards: [
           { h: 'Net als op papier', p: '0 + 0 = 0. 0 + 1 = 1. Maar 1 + 1 = 10: je schrijft 0 en onthoudt 1 voor de volgende kolom.' },
           { h: 'Probeer het', p: 'Zet twee getallen. Bovenaan zie je wat er wordt onthouden, onderaan het antwoord.', w: { t: 'columns' }, goal: 'Maak een som waarbij elke kolom iets onthoudt.' },
-          { h: 'De halve opteller', p: 'XOR geeft het cijfer van de kolom, EN geeft wat je onthoudt. Twee poorten en je kunt optellen.', w: { t: 'halfadder' } },
+          { h: 'De halve opteller', p: 'ANDERS (XOR) geeft het cijfer van de kolom, EN geeft wat je onthoudt. Twee poorten en je kunt optellen.', w: { t: 'halfadder' } },
           { h: 'Kolom na kolom', p: 'Zet vier van die optellers naast elkaar en elke kolom geeft zijn 1 door. Dat is de 74HC283 uit de les De rekenmachine.' },
         ],
         quiz: [
           { q: 'Wat is 1 + 1 in binair?', opts: ['10', '2', '11'], a: 0, why: 'Twee schrijf je als 10: 0 opschrijven, 1 onthouden.' },
           { q: 'Wat is 0011 + 0001?', opts: ['0100', '0012', '0010'], a: 0, why: '3 + 1 = 4. Twee kolommen onthouden een 1.' },
-          { q: 'Welke poort geeft bij de halve opteller wat je onthoudt?', opts: ['EN', 'XOR', 'NIET'], a: 0, why: 'Je onthoudt alleen iets als beide bits 1 zijn: EN.' },
+          { q: 'Welke poort geeft bij de halve opteller wat je onthoudt?', opts: ['EN', 'ANDERS', 'NIET'], a: 0, why: 'Je onthoudt alleen iets als beide bits 1 zijn: EN.' },
         ],
       },
       {
@@ -425,8 +440,8 @@ export const theory: TheoryPart[] = [
       {
         slug: 'rekenblok', title: 'Het rekenblok', sub: 'Eén blok, veel sommen', icon: 'alu', lesson: 'plus-en-min',
         cards: [
-          { h: 'Kies wat het doet', p: 'Het rekenblok (ALU) krijgt twee getallen en een keuze: optellen, aftrekken, EN, OF of XOR.', w: { t: 'alu' }, goal: 'Laat het rekenblok 0 geven met A en B allebei niet 0.' },
-          { h: 'Overal tegelijk', p: 'Bij EN, OF en XOR werkt elke kolom los van de andere. 1100 EN 1010 = 1000.' },
+          { h: 'Kies wat het doet', p: 'Het rekenblok (ALU) krijgt twee getallen en een keuze: optellen, aftrekken, EN, OF of ANDERS (XOR).', w: { t: 'alu' }, goal: 'Laat het rekenblok 0 geven met A en B allebei niet 0.' },
+          { h: 'Overal tegelijk', p: 'Bij EN, OF en ANDERS (XOR) werkt elke kolom los van de andere. 1100 EN 1010 = 1000.' },
           { h: 'Het hart', p: 'In elke processor zit een rekenblok. Het doet het echte rekenwerk, miljarden keren per seconde.' },
         ],
         quiz: [

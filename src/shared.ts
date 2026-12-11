@@ -5,7 +5,7 @@ import type { PracticeLog } from './practice-core';
 import changelog from '../changelog.json';
 import { nl } from './content/nl';
 import { thumb } from './art';
-import { TERM_WORDS } from './content/term-links';
+import { caseOk, termMatcher } from './begrippen-core';
 import type { Lesson } from './content/types';
 import { decode, encode } from './transfer';
 import { lang, t } from './i18n';
@@ -136,26 +136,8 @@ export function lessonGuide(lesson: Lesson): string {
 
 /* ---------- Begrippen vanzelf aantikbaar maken ---------- */
 const SKIP = new Set(['button', 'a', 'summary', 'svg', 'h1', 'h2', 'h3', 'code', 'textarea', 'select', 'option', 'title', 'text', 'caption']);
-let wordRe: { re: RegExp; key: Map<string, string> } | null = null;
-function words(): { re: RegExp; key: Map<string, string> } {
-  if (wordRe) return wordRe;
-  const key = new Map<string, string>();
-  for (const [id, w] of Object.entries(TERM_WORDS)) if (C.glossary[id]) for (const form of w[lang]) key.set(form.toLowerCase(), id);
-  const forms = [...key.keys()].sort((a, b) => b.length - a.length).map((f) => f.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'));
-  wordRe = { re: new RegExp('(?<![\\p{L}\\p{N}-])(' + forms.join('|') + ')(?![\\p{L}\\p{N}-])', 'giu'), key };
-  return wordRe;
-}
-/** Hoofdletterwoorden (NOR, LED) tellen alleen in hoofdletters, zodat het Nederlandse "en" of "not" in een zin niet meedoet. */
-const caseOk = (found: string, form: string): boolean => (form === form.toUpperCase() && /[A-Z]/.test(form) ? found === form : true);
-
-/**
- * Zet bij elk begrip uit het woordenboek dat los in de tekst staat een knop, die de uitleg opent.
- * Elk begrip één keer per stuk tekst, en nooit binnen knoppen, links, koppen of tekeningen.
- */
-export function linkTerms(html: string): string {
-  const { re, key } = words(), done = new Set<string>();
-  const original = new Map<string, string>();
-  for (const [id, w] of Object.entries(TERM_WORDS)) for (const form of w[lang]) original.set(form.toLowerCase(), form);
+export function linkTerms(html: string, skip: string[] = []): string {
+  const { re, key, original } = termMatcher(C.glossary, lang), done = new Set<string>(skip);
   /* Begrippen die al als knop in de tekst staan, krijgen er niet nog een. */
   for (const m of html.matchAll(/class="word" type="button" data-term="([^"]+)"/g)) done.add(m[1]);
   const stack: string[] = [];

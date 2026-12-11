@@ -435,7 +435,7 @@ export const uitleg: Record<string, Uitleg> = {
       what: 'Je bouwt het geheime slot uit hoofdstuk 2 opnieuw, maar zonder blokje. Zo zie je met eigen ogen wat er in zo\'n blokje zit.',
       happens: 'Het lampje gaat alleen aan als je beide knoppen tegelijk indrukt, precies zoals bij het geheime slot.',
       plan: ['Het hart van het alarm: twee stroomdeurtjes achter elkaar.', 'Twee knoppen die elk een deurtje sturen.', 'Een omkeerder aan de linkerkant.', 'De twee helften verbinden, het lampje, en de voeding.'],
-      learn: 'Een AND-poort is een NAND met een omkeerder erachter.',
+      learn: 'Een EN-poort (AND) is een NEN (NAND) met een omkeerder erachter.',
     },
     steps: [
       ['Twee stroomdeurtjes (transistors) achter elkaar: de stroom komt er alleen langs als ze allebei openstaan.', 'Met één deurtje let het slot maar op één knop.'],
