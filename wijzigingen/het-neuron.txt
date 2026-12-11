@@ -1,2 +1,0 @@
-Nieuwe bouwles Het neuron: drie schakelaars, een 74HC08 en een 74HC32 vormen een neuron dat ja zegt als minstens twee ingangen aan staan.
-Nieuwe theorie Een neuron, met oefenvragen over gewichten en een drempel.
