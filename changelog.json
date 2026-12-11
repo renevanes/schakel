@@ -1,5 +1,13 @@
 [
   {
+    "version": "0.102",
+    "date": "2026-12-11",
+    "changes": [
+      "Nieuwe bouwles Het lekkende emmertje: bouw één bit werkgeheugen met een condensator en kijk hoe het lampje langzaam uitgaat, tenzij je op tijd ververst.",
+      "De les Werkgeheugen dat lekt verwijst nu naar die bouwles, en er is een theoriemodule Lekkend geheugen met oefenopgaven."
+    ]
+  },
+  {
     "version": "0.101",
     "date": "2026-12-11",
     "changes": [
