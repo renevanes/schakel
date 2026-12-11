@@ -161,6 +161,10 @@ export const niveausNl: LevelTexts = {
     bouwer: { learn: 'Zestien toetsen worden een nummer van vier bits. Twee toetsen samen vullen een geheugenplek.', snap: 'Twee 74HC148 maken van de toetsen een nummer, een NAND zegt dat er een toets is. Dan schuiven twee 74HC161 het getypte getal vier bits op en zetten de nieuwe toets onderin. Een stroomrem en een schijfje voor de 74HC14 houden het stuiteren tegen.' },
     maker: { learn: 'Een 16-toetsen hex-keypad met twee gecascadeerde 74HC148 priority encoders en een 8-bit nibble-schuifregister uit twee 74HC161.', snap: 'Uitgangen actief laag: bit = NAND(A_hi, A_lo), bit 3 = NOT GS_hi, strobe = NAND(GS_hi, GS_lo). EO_hi → EI_lo geeft voorrang aan 8-15. Strobe via RC 100k/100 nF (10 ms) en twee Schmitt-inverters naar CLK van beide 161s in parallel-load, zodat Q_lo → D_hi een nibble-shift geeft.' },
   },
+  'het-lettervenster': {
+    bouwer: { learn: 'Letters zijn getallen. Een scherm met een eigen chipje tekent bij elk getal een letter.', snap: 'Toon zet het werkgetal als letter op het scherm. Commando (208) is Toon met bit 7: dan leest het scherm het werkgetal als opdracht, zoals 12 voor aan en 1 voor leeg. Een 74HC00 maakt E uit uitgang 5 van de vertaler en RS uit bit 7.' },
+    maker: { learn: 'Een HD44780-LCD in 8-bit modus aan de accumulator, met E uit de decoder en RS uit IR7.', snap: 'E = NOT /Y5, zodat E hoog is tijdens execute van opcode 5/13 en daalt op de klok die execute afsluit; data (A) en RS (NOT IR7) zijn dan stabiel. IR7 gaat niet meer naar /E1 van de 138, dus opcodes 8-15 zijn aliassen van 0-7. Na power-on staat het display uit (0x0C nodig); 1-regelmodus volstaat voor 16 tekens.' },
+  },
 
 
 

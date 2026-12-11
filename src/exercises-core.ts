@@ -149,6 +149,14 @@ const keysGen: Gen = (level, r) => {
   return mc(r, f(t('Je typt {a} en daarna {b}. Welk getal laten de groene lampjes zien?'), { a, b }), String(v), [...new Set([String(b * 16 + a), String(a + b), String(a * 10 + b), String(v + 16)])].filter((x) => x !== String(v)).slice(0, 2),
     f(t('De eerste toets schuift op: {a} × 16 = {x}. Daar komt {b} bij: {v}.'), { a, b, x: a * 16, v }));
 };
+/** Letters zijn getallen: welke letter hoort bij een code, of andersom. */
+const asciiGen: Gen = (level, r) => {
+  const n = Math.floor(r() * 26), code = 65 + n, letter = String.fromCharCode(code), toLetter = level < 2 || r() < 0.5;
+  const near = [n + 1, n - 1, n + 2].filter((x) => x >= 0 && x < 26).slice(0, 2);
+  return toLetter
+    ? mc(r, f(t('Welke letter zet het scherm neer bij het getal {c}?'), { c: code }), letter, near.map((x) => String.fromCharCode(65 + x)), f(t('A is 65. {c} is {k} verder: {l}.'), { c: code, k: n, l: letter }))
+    : mc(r, f(t('Welk getal stuur je naar het scherm voor de letter {l}?'), { l: letter }), String(code), near.map((x) => String(65 + x)), f(t('A is 65. {l} is {k} letters verder: {c}.'), { c: code, k: n, l: letter }));
+};
 const counterAfter: Gen = (level, r) => {
   const start = Math.floor(r() * 16), ticks = 1 + Math.floor(r() * (level * 3)), end = (start + ticks) % 16;
   return mc(r, f(t('Een teller met 4 lampjes staat op {s}. Wat staat er na {n} tikken?'), { s: b2(toBits(start, 4)), n: ticks }), b2(toBits(end, 4)), near(r, end, 15).map((x) => b2(toBits(x, 4))),
@@ -299,6 +307,7 @@ export const GENERATORS: Record<string, Gen[]> = {
   'keer-zonder-keer': [addMc, program],
   'geheugen-zonder-stroom': [keepGen],
   'toetsen-worden-getallen': [keysGen],
+  'letters-zijn-getallen': [asciiGen],
 };
 
 export function makeExercise(slug: string, level: number, seed: number): Exercise {

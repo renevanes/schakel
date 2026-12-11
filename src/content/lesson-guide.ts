@@ -43,6 +43,7 @@ const estimates: Record<string, Estimate> = {
   'jouw-programma': [60, 120, 3],
   'geheugen-dat-blijft': [45, 90, 3],
   'het-toetsenbord': [120, 210, 3],
+  'het-lettervenster': [60, 120, 3],
 };
 
 export function lessonEstimate(slug: string): Estimate {

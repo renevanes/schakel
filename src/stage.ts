@@ -3,7 +3,7 @@
  * Tekent wat core.ts beschrijft; hier staat geen kennis over de schakeling zelf.
  */
 import * as T from 'three';
-import { CHIPS, isWide, flowPaths, onBoard, parseHole, terminals, type Circuit, type FlowPath, type FlowStep, type Hole, type Leds, type Part, type State } from './core';
+import { CHIPS, isSip, isWide, flowPaths, onBoard, parseHole, terminals, type Circuit, type FlowPath, type FlowStep, type Hole, type Leds, type Part, type State } from './core';
 import { COLS, holeName, twoLegged } from './proefbord-core';
 
 const X: Record<string, number> = { 'L+': 0, 'L-': 1, a: 2.5, b: 3.5, c: 4.5, d: 5.5, e: 6.5, f: 9.5, g: 10.5, h: 11.5, i: 12.5, j: 13.5, 'R+': 15, 'R-': 16 };
@@ -50,6 +50,7 @@ export class Stage {
   private state: State = {};
   private ledObjs: Record<string, { lens: T.MeshStandardMaterial; glow: T.Sprite }> = {};
   private segObjs: Record<string, T.MeshStandardMaterial> = {};
+  private lcdObjs: Record<string, { g: CanvasRenderingContext2D; w: number; h: number; tex: T.CanvasTexture }> = {};
   private btnObjs: Record<string, T.Mesh> = {};
   private cur: View = { th: 0.4, ph: 0.82, r: 56, x: 8, z: 13 };
   private goal: View = { ...this.cur };
@@ -242,7 +243,34 @@ export class Stage {
     this.mesh(new T.PlaneGeometry(1.8, 1.15).rotateY(-Math.PI / 2), this.mat(0x3a4047, { side: T.DoubleSide }), x - 0.35, 1.4, z);
     for (let i = 0; i < 3; i++) this.mesh(new T.CylinderGeometry(0.05, 0.05, 1.1, 8), this.mat(COL.metal), x, 0.33, p.row - 1 + i);
   }
+  /** Het lettervenster ligt plat boven de linkerhelft van het bord, op zijn pootjes in kolom a. De letters lopen langs de rijen. */
+  private drawLcd(p: Extract<Part, { t: 'chip' }>): void {
+    const o = ox(p.board), z0 = p.row - 1, rows = CHIPS[p.type].pins, x0 = X.a - 0.6, x1 = X.e + 0.4, mid = (x0 + x1) / 2, len = rows + 4;
+    for (let i = 0; i < rows; i++) this.mesh(new T.CylinderGeometry(0.06, 0.06, 2.4, 6), this.mat(COL.metal), X.a + o, 1, z0 + i);
+    this.mesh(new T.BoxGeometry(x1 - x0, 0.2, len), this.mat(0x1f6b3a), mid + o, 2.3, z0 + (rows - 1) / 2);
+    const w = Math.round((x1 - x0 - 1.2) * 60), h = Math.round((rows + 1) * 60), [c, g] = this.canvas(w, h), tex = this.texture(c);
+    this.lcdObjs[p.id] = { g, w, h, tex };
+    this.paintLcd(p.id, {});
+    const face = this.mat(0xffffff, { map: tex }), side = this.mat(0x1a1d21);
+    this.mesh(new T.BoxGeometry(x1 - x0 - 1.2, 0.35, rows + 1), [side, side, face, side, side, side], mid + 0.3 + o, 2.55, z0 + (rows - 1) / 2);
+  }
+  /** Zet de letters op het lettervenster: twee regels van 16, gedraaid zodat ze langs de rijen lopen. */
+  private paintLcd(id: string, leds: Leds): void {
+    const o = this.lcdObjs[id];
+    if (!o) return;
+    const on = !!leds['~' + id + '.on'], { g, w, h } = o;
+    g.fillStyle = on ? '#2f5bd8' : '#1c2f6b'; g.fillRect(0, 0, w, h);
+    g.save(); g.translate(w, 0); g.rotate(Math.PI / 2);
+    g.fillStyle = '#f4f7ff'; g.font = '700 ' + Math.round(Math.min(w * 0.36, h / 17)) + 'px monospace'; g.textBaseline = 'middle'; g.textAlign = 'center';
+    if (on) for (let line = 0; line < 2; line++) for (let i = 0; i < 16; i++) {
+      const code = leds['~' + id + '.' + (line * 16 + i)] ?? 32;
+      if (code > 32 && code < 127) g.fillText(String.fromCharCode(code), ((i + 1) * h) / 17, w * (line ? 0.7 : 0.3));
+    }
+    g.restore();
+    o.tex.needsUpdate = true;
+  }
   private drawChip(p: Extract<Part, { t: 'chip' }>): void {
+    if (isSip(p.type)) { this.drawLcd(p); return; }
     /* Een brede chip (600 mil) staat met zijn pootjes in kolom c en g, net naast het midden. */
     const wide = isWide(p.type), [xl, xr] = wide ? [X.c, X.g] : [X.e, X.f], bw = wide ? xr - xl - 0.3 : 2.7, mid = (xl + xr) / 2;
     const N = CHIPS[p.type].pins, half = N / 2, z0 = p.row - 1, len = half - 0.1, w = Math.round(270 * bw / 2.7), hgt = Math.round((270 * len) / 2.7), o = ox(p.board);
@@ -335,7 +363,7 @@ export class Stage {
       });
       b.mats.forEach((m) => m.dispose());
     }
-    this.parts = []; this.ledObjs = {}; this.segObjs = {}; this.btnObjs = {};
+    this.parts = []; this.ledObjs = {}; this.segObjs = {}; this.lcdObjs = {}; this.btnObjs = {};
   }
   /**
    * Voor het proefbord: zet deze onderdelen op het bord en laat de camera staan waar hij staat.
@@ -506,6 +534,7 @@ export class Stage {
       o.lens.emissiveIntensity = on ? 2.2 : 0.04; o.lens.opacity = on ? 1 : 0.82; o.glow.visible = on;
     }
     for (const id of Object.keys(this.segObjs)) this.segObjs[id].emissiveIntensity = leds[id] ? 2.4 : 0.02;
+    for (const id of Object.keys(this.lcdObjs)) this.paintLcd(id, leds);
     this.setFlow(this.circuit ? flowPaths(this.circuit, state, leds) : []);
   }
 

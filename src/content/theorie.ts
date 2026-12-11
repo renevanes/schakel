@@ -567,6 +567,19 @@ export const theory: TheoryPart[] = [
         ],
       },
       {
+        slug: 'letters-zijn-getallen', title: 'Letters zijn getallen', sub: 'Het lettervenster', icon: 'cpu', lesson: 'het-lettervenster',
+        cards: [
+          { h: 'Een nummer per letter', p: 'Voor een computer is een letter een getal. A is 65, B is 66, H is 72, een spatie is 32. Die lijst heet ASCII.' },
+          { h: 'Een scherm met een eigen chipje', p: 'Het lettervenster heeft een chipje dat bij elk getal de letter tekent, en onthoudt waar de volgende letter komt.' },
+          { h: 'Letter of commando', p: 'Met RS hoog is het getal een letter. Met RS laag is het een commando voor het scherm: 12 zet het aan, 1 maakt het leeg, 192 springt naar de tweede regel.' },
+        ],
+        quiz: [
+          { q: 'Welke letter is 66?', opts: ['B', 'A', 'C'], a: 0, why: 'A is 65, dus 66 is B.' },
+          { q: 'Waarom zie je niets voordat het commando 12 komt?', opts: ['Het scherm staat na het aanzetten uit', 'Er is nog geen stroom', 'De letters zijn wit op wit'], a: 0, why: 'Na het aanzetten wacht het scherm op het commando om aan te gaan.' },
+          { q: 'Wat doet de opdracht Commando (208) anders dan Toon (80)?', opts: ['Het scherm leest het werkgetal als commando', 'Het werkgetal wordt groter', 'De computer stopt'], a: 0, why: 'Bit 7 maakt RS laag: het scherm ziet een commando in plaats van een letter.' },
+        ],
+      },
+      {
         slug: 'geheugen-zonder-stroom', title: 'Geheugen zonder stroom', sub: 'Werkgeheugen en EEPROM', icon: 'chip', lesson: 'geheugen-dat-blijft',
         cards: [
           { h: 'Vergeten zonder stroom', p: 'Werkgeheugen (RAM) en registers houden elke bit vast met stroom. Haal je de stroom eraf, dan is alles weg.' },
