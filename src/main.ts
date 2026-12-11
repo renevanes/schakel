@@ -149,8 +149,7 @@ function renderLesson(id: number, work?: 'real' | 'digital'): void {
   if (!found) return renderLearn();
   const L: Lesson = found;
   const level = levelOf(store.level);
-  /* Onthoud wanneer je deze les opende: zo staat hij op Bezig en weet de padenkaart waar je bent. */
-  (store.started ??= {})[L.slug] = Date.now(); save();
+  /* Een les staat pas op Bezig als je echt begint (na het voorblad), niet als je hem alleen bekijkt. Zie remember() in render. */
   /* Een rondleiding laat onderdelen zien op het bord, zonder proberen en testen. */
   const tour = !!L.tour, built = L.steps.length > 0, last = L.steps.length - 1, next = C.lessons[C.lessons.indexOf(L) + 1];
   const theoryItems = theoryScreens(lessonTheory(L));
@@ -176,6 +175,25 @@ function renderLesson(id: number, work?: 'real' | 'digital'): void {
     else groups.push({ kind, label, target: n, units: units(n), start: unitStart(n), skip: isSkipped(stop) });
   });
   const position = () => phases[ph] === 'doel' ? -1 : unitStart(here()) + (phases[ph] === 'bouw' ? step : 0);
+  const totalUnits = unitStart(stops.length);
+  /* Waar je de vorige keer was. Op het voorblad kun je daar verder gaan. */
+  const saved = store.at?.[L.slug];
+  const savedStop = saved ? stops.findIndex(stop => phases[stop.ph] === saved.p && stop.th === (saved.p === 'theorie' ? saved.th : 0)) : -1;
+  const canResume = savedStop > 0 && !(store.done[L.slug] && PHASE_GROUP[phases[stops[savedStop].ph]] === 'klaar');
+  const resumeLabel = () => {
+    if (!saved || savedStop < 0) return '';
+    const at = unitStart(savedStop) + (saved.p === 'bouw' ? Math.min(saved.step, last) : 0), g = groups.find(x => at >= x.start && at < x.start + x.units);
+    return g ? g.label + (g.units > 1 ? t(', stap ') + (at - g.start + 1) + t(' van ') + g.units : '') : '';
+  };
+  /** Onthoud waar je bent, zodat de les op Bezig staat en je later verder kunt gaan. */
+  const remember = () => {
+    if (phases[ph] === 'doel') return;
+    const now = { p: phases[ph], th, step, n: position() + 1, of: totalUnits }, old = store.at?.[L.slug];
+    if (old && old.p === now.p && old.th === now.th && old.step === now.step) return;
+    (store.started ??= {})[L.slug] = Date.now(); (store.at ??= {})[L.slug] = now; save();
+  };
+  /** Bij Klaar is de les af, ook als je niet meer op Les klaar tikt. */
+  const finish = () => { if (store.done[L.slug]) return; const tw = twinOf(L.slug); if (tw) store.done[tw.slug] = true; lessonReward = earn('lesson', L.slug); };
   const buildAt = phases.indexOf(built && !tour ? 'bouw' : 'probeer');
   const partNames = L.parts.length ? benchList(L) : "";
   const scene = sceneKind(L.slug);
@@ -236,12 +254,14 @@ function renderLesson(id: number, work?: 'real' | 'digital'): void {
         return '<div class="les-cover"><div class="cover-text stack"><div class="row pills"><span class="pill">' + t('Les ') + (C.lessons.indexOf(L) + 1) + '</span>' + (L.own ? '<span class="pill own">' + t('Je bouwt hier zelf wat er in een chip zit') + '</span>' : '') + (store.done[L.slug] ? '<span class="pill ok">' + t('Klaar') + '</span>' : '') + '<a class="pill level-pill" href="#niveau">' + levelName(level) + '</a></div>' +
           '<h1>' + L.title + '</h1>' + (level !== 'ontdekker' ? '<p class="tech-name">' + L.tech + '</p>' : '') + '<p class="lead">' + L.goal + '</p>' + (level !== 'ontdekker' ? '<p class="learn-line"><b>' + t('Dit leer je: ') + '</b>' + L.intro.learn + '</p>' : '') +
           metaBadges(L, true) + newChipNote(L) + priorKnowledge(L) +
-          '<div class="cover-start stack"><button class="btn primary big" type="button" data-go="1">' + icon('play') + (store.done[L.slug] ? t('Doe de les opnieuw') : t('Start de les')) + '</button>' +
-          (theoryItems.length ? '<div class="pace-toggle" role="group" aria-label="' + t('Hoe wil je beginnen?') + '">' +
+          buildChoice(L) +
+          (L.parts.length && built && !tour ? '<details class="cover-parts cover-fold"><summary>' + icon('parts') + '<span><b>' + t('Dit heb je nodig') + '</b><small>' + partsLine(L) + '</small></span></summary>' + benchList(L, true) + '<button class="link" type="button" data-order>' + icon('cart') + t('Zet op mijn bestellijst') + '</button></details>' : '') +
+          /* Beginnen staat in een vaste balk onderin, net als Vorige en Volgende in de les. */
+          '<div class="row les-bar cover-start">' + (theoryItems.length && !canResume ? '<div class="pace-toggle" role="group" aria-label="' + t('Hoe wil je beginnen?') + '">' +
             '<button type="button" data-pace="rustig" aria-pressed="' + (pace() === 'rustig') + '">' + icon('book') + t('Met alle uitleg') + '</button>' +
             '<button type="button" data-pace="snel" aria-pressed="' + (pace() === 'snel') + '">' + icon('next') + (built && !tour ? t('Meteen bouwen') : t('Meteen proberen')) + '</button></div>' : '') +
-          buildChoice(L) + '</div>' +
-          (L.parts.length && built && !tour ? '<div class="cover-parts"><b>' + icon('parts') + t('Dit heb je nodig') + '</b>' + benchList(L, true) + '<button class="link" type="button" data-order>' + icon('cart') + t('Zet op mijn bestellijst') + '</button></div>' : '') +
+          (canResume ? '<button class="btn primary big" type="button" data-resume>' + icon('play') + '<span class="resume"><small>' + t('Ga verder waar je was') + '</small>' + resumeLabel() + '</span></button><button class="link restart" type="button" data-go="1">' + icon('again') + t('Begin de les opnieuw') + '</button>' :
+            '<button class="btn primary big" type="button" data-go="1">' + icon('play') + (store.done[L.slug] ? t('Doe de les opnieuw') : t('Start de les')) + '</button>') + '</div>' +
           '</div><div class="cover-media">' + hero + '</div></div>' +
           realWorldCard(L) +
           (videos[L.slug] && lang === 'nl' ? '<details class="card fold vid"><summary>' + t('Bekijk de video') + ' · ' + videos[L.slug].seconds + ' s</summary><video controls playsinline preload="none" poster="' + videos[L.slug].poster + '" src="' + videos[L.slug].src + '"></video></details>' : '');
@@ -298,7 +318,7 @@ function renderLesson(id: number, work?: 'real' | 'digital'): void {
         return buildReward + '<h2>' + t('Zo zit het') + '</h2>' + extra + snapSteps(L.snap) +
           '<h3>' + t('Zo heet het echt') + '</h3><p class="note">' + t('Tik op een kaartje om het echte woord te zien.') + '</p><div class="flips">' +
           L.names.map((n) => { const g = C.glossary[n]; return '<details class="flip"><summary><span>' + (g.kid ?? g.t) + '</span><b aria-hidden="true">?</b></summary><strong>' + g.t + '</strong><span>' + g.s + '</span><button class="link" type="button" data-term="' + n + '">' + icon('info') + t('Meer weten') + '</button></details>'; }).join('') +
-          '</div><p class="note">' + t('Deze les heet in vaktaal: ') + L.tech + '.</p><div class="row"><button class="btn" type="button" data-go="-1">' + t('Terug') + '</button><button class="btn primary" type="button" data-done>' + t('Les klaar') + '</button></div>';
+          '</div><p class="note">' + t('Deze les heet in vaktaal: ') + L.tech + '.</p><div class="row"><button class="btn" type="button" data-go="-1">' + t('Terug') + '</button><button class="btn primary" type="button" data-done>' + t('Verder') + icon('next') + '</button></div>';
       }
       case 'verder': {
         const lvl = (n: 1 | 2) => L.deeper.filter((d) => d.level === n).map((d) => '<details><summary>' + d.h + '</summary><p>' + d.p + '</p></details>').join('');
@@ -325,7 +345,9 @@ function renderLesson(id: number, work?: 'real' | 'digital'): void {
     const live = phase !== 'bouw' || step === last;
     const out: Leds = built && live ? leds : {};
     groups.forEach(g => { g.skip = stops.every((stop, n) => n < g.target || unitStart(n) >= g.start + g.units || isSkipped(stop)); });
-    $('#phase-slot').innerHTML = phaseBar(groups, position(), t('In deze les'));
+    if (PHASE_GROUP[phase] === 'klaar') finish();
+    remember();
+    $('#phase-slot').innerHTML = phaseBar(groups, phase === 'doel' && canResume ? unitStart(savedStop) + (saved!.p === 'bouw' ? saved!.step : 0) : position(), t('In deze les'));
     const modesRoot = $('#lesson-modes');
     if (working() && !modesRoot.children.length) {
       modesRoot.innerHTML = workModes(digital) + '<p class="note">' + (editable ? t('Je blijft bij dezelfde stap. Schakel neemt je echte bedrading niet over.') : t('Wissel wanneer je wilt. Je blijft bij dezelfde stap.')) + '</p>';
@@ -431,7 +453,8 @@ function renderLesson(id: number, work?: 'real' | 'digital'): void {
     else if (d.help === 'no') { helpFix = true; render(); }
     else if (d.help === 'retry') { helpAt = -1; helpFix = false; render(); }
     else if ('rebuild' in d) { ph = phases.indexOf('bouw'); step = 0; helpAt = -1; render(); window.scrollTo(0, 0); }
-    else if ('done' in d) { const tw = twinOf(L.slug); if (tw) store.done[tw.slug] = true; lessonReward=earn('lesson',L.slug); go(1); }
+    else if ('done' in d) { finish(); go(1); }
+    else if ('resume' in d && saved && savedStop > 0) { ph = stops[savedStop].ph; th = stops[savedStop].th; step = saved.p === 'bouw' ? Math.min(saved.step, last) : 0; render(); window.scrollTo(0, 0); }
     else if ('order' in d) { if (!store.order.includes(L.slug)) store.order.push(L.slug); save(); location.hash = '#bestellen'; }
   };
 
@@ -641,6 +664,12 @@ function selfBuildCard(L: Lesson): string {
 }
 
 /** Op het voorblad: bouw deze les met een blokje, of van binnen uit losse stroomdeurtjes. */
+/** De onderdelen in één regel: hoeveel, en welke nieuw zijn ten opzichte van de vorige lessen. */
+function partsLine(L: Lesson): string {
+  const count = L.parts.length;
+  return count + ' ' + (count === 1 ? t('onderdeel') : t('onderdelen')) + ' · ' + L.parts.slice(0, 3).map(([p]) => C.parts[p]?.name ?? p).join(', ') + (L.parts.length > 3 ? ' …' : '');
+}
+
 function buildChoice(L: Lesson): string {
   const tw = twinOf(L.slug), other = tw && C.lessons.find((l) => l.slug === tw.slug);
   if (!tw || !other) return '';

@@ -34,7 +34,9 @@ describe('de leerpaden', () => {
     expect(empty.next?.slug).toBe(ls[0].slug);
     const s = { done: { [ls[0].slug]: true }, started: { [ls[3].slug]: 5 }, builder: { builds: [ls[1].slug] } };
     const p = pathProgress(nl, s, computer);
-    expect(p).toMatchObject({ done: 2, built: 1, started: 1, total: ls.length + PC_LESSONS.length + DIEP_LESSONS.length });
+    /* Alleen de hoofdroute telt; Eigen chips en Nog dieper zijn extra routes met een eigen teller. */
+    const eigen = ls.filter((l) => l.chapter === 6).length;
+    expect(p).toMatchObject({ done: 2, built: 1, started: 1, total: ls.length - eigen + PC_LESSONS.length, extra: { total: eigen + DIEP_LESSONS.length, done: 0 } });
     /* Een les waar je mee bezig bent, gaat voor op een nieuwe. */
     expect(p.next?.slug).toBe(ls[3].slug);
   });

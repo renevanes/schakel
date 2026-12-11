@@ -1100,10 +1100,17 @@ body.lesmodus .head, body.lesmodus .dock { display: none; }
 main.les > #lesson-modes:not(:empty) { margin-top: 10px; }
 main.les .les-body { margin-top: 12px; }
 /* Vorige en Volgende staan in een les altijd onderin in beeld, ook op een laag scherm. */
-body.lesmodus #card .row:has(> .btn.primary:is([data-go], [data-step], [data-test], [data-done], [data-help], [data-rebuild])) {
-  position: sticky; bottom: 0; z-index: 4; padding: 14px 0 calc(8px + env(safe-area-inset-bottom, 0px)); margin-top: -6px;
-  background: linear-gradient(to bottom, transparent, var(--bg) 14px);
+/* De knoppen om verder te gaan staan in een les altijd op dezelfde plek: een vaste balk onderin het scherm. */
+body.lesmodus #card .row:has(> .btn.primary:is([data-go], [data-step], [data-test], [data-done], [data-help], [data-rebuild])), body.lesmodus .les-bar {
+  position: fixed; left: 0; right: 0; bottom: 0; z-index: 6; margin: 0;
+  padding: 10px max(16px, calc((100vw - 760px) / 2)) calc(10px + env(safe-area-inset-bottom, 0px));
+  background: var(--surface); border-top: 1px solid var(--line); box-shadow: 0 -4px 14px rgba(0, 0, 0, .06);
+  display: flex; flex-wrap: nowrap; gap: 10px;
 }
+body.lesmodus #card .row:has(> .btn.primary:is([data-go], [data-step], [data-test], [data-done], [data-help], [data-rebuild])) > .btn { flex: 1 1 0; min-width: 0; }
+body.lesmodus #card .row:has(> .btn.primary:is([data-go], [data-step], [data-test], [data-done], [data-help], [data-rebuild])) > .btn.primary { flex-grow: 1.4; }
+body.lesmodus .les-bar.cover-start { flex-direction: column; gap: 8px; max-width: none; }
+body.lesmodus { padding-bottom: calc(150px + env(safe-area-inset-bottom, 0px)); }
 body.lesmodus #card .card .row:has(> .btn.primary) { position: static; padding: 0; margin: 0; background: none; }
 body.lesmodus .buddy { bottom: calc(84px + env(safe-area-inset-bottom, 0px)); }
 /* Werk je met echte onderdelen of op het scherm: een kleine schakelaar, geen twee grote knoppen. */
@@ -1321,3 +1328,56 @@ fieldset.field-group .check { font-weight: 400; }
 .chip-grab { font: inherit; background: none; border: 0; padding: 0; cursor: pointer; max-width: 110px; text-align: center; }
 .chip-grab .chip-kid { font-size: 11px; font-weight: 400; line-height: 1.2; }
 .bench-list summary .chip-kid { margin-left: 6px; }
+
+/* Op het voorblad zijn Dit heb je nodig en Dit ken je al één regel; tik om de onderdelen of begrippen te zien. */
+.cover-fold { padding: 0; border: 1px solid var(--line); border-radius: 12px; background: var(--surface); }
+.cover-fold > summary { display: flex; align-items: center; gap: 10px; min-height: 52px; padding: 8px 12px; cursor: pointer; list-style: none; }
+.cover-fold > summary::-webkit-details-marker { display: none; }
+.cover-fold > summary::after { content: '›'; margin-left: auto; font-size: 22px; color: var(--muted); transition: transform .15s; }
+.cover-fold[open] > summary::after { transform: rotate(90deg); }
+.cover-fold > summary > span { display: flex; flex-direction: column; min-width: 0; }
+.cover-fold > summary small { color: var(--muted); font-size: 13px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.cover-fold > summary .ic { width: 20px; height: 20px; color: var(--brand); flex: none; }
+.cover-fold > :not(summary) { margin: 0 12px 12px; }
+.cover-fold.prior { display: block; }
+.les-cover > *, .cover-text > * { min-width: 0; }
+.cover-fold > summary > span { flex: 1; }
+.cover-fold.cover-parts { display: block; }
+.cover-fold.cover-parts[open] > :not(summary) { display: flex; }
+.cover-fold.cover-parts[open] > .link { margin-top: -4px; }
+
+/* ---------- Een pad als inhoudsopgave ---------- */
+.path-toc { display: grid; gap: 16px; align-items: start; }
+@media (min-width: 900px) { .path-toc { grid-template-columns: 320px minmax(0, 1fr); gap: 24px; } .path-toc .toc { position: sticky; top: 72px; } }
+.toc { display: flex; flex-direction: column; gap: 4px; }
+@media (min-width: 900px) { .toc { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 10px; } }
+.toc-h { margin: 10px 6px 2px; font: 700 12px/1.2 var(--body); letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
+.toc-h:first-child { margin-top: 2px; }
+.toc-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 6px; }
+@media (min-width: 900px) { .toc-list { gap: 2px; } }
+.toc-item { width: 100%; display: grid; grid-template-columns: 28px minmax(0, 1fr) auto; column-gap: 10px; row-gap: 5px; align-items: center; min-height: 48px; padding: 8px 12px; border: 1px solid var(--line); border-radius: 12px; background: var(--surface); color: var(--ink); font: 400 16px/1.25 var(--body); text-align: left; cursor: pointer; }
+@media (min-width: 900px) { .toc-item { border-color: transparent; background: none; min-height: 44px; padding: 6px 8px; font-size: 15px; } }
+.toc-item:hover { border-color: var(--brand); }
+.toc-item:focus-visible { outline: 3px solid var(--hl); outline-offset: 2px; }
+.toc-n { width: 28px; height: 28px; border-radius: 50%; display: grid; place-items: center; background: var(--bg); font-weight: 700; font-size: 13px; }
+.toc-n .ui-ico, .toc-n svg { width: 15px; height: 15px; margin: 0; }
+.toc-c { font-size: 13px; color: var(--muted); }
+.toc-bar { grid-column: 2 / -1; display: block; height: 4px; border-radius: 2px; background: var(--line); overflow: hidden; }
+.toc-bar i { display: block; height: 100%; background: var(--brand); }
+.toc-item.is-done .toc-n { background: var(--hl-soft); }
+.toc-item.is-soon { color: var(--muted); border-style: dashed; }
+.toc-item[aria-expanded="true"] { border: 2px solid var(--brand); font-weight: 700; }
+.toc-item[aria-expanded="true"] .toc-n { background: var(--brand); color: var(--brand-ink); }
+@media (min-width: 900px) { .toc-item[aria-expanded="true"] { border: 0; background: color-mix(in srgb, var(--brand) 12%, var(--surface)); } }
+.toc-list > li > #chapter-panel { margin: 8px 0 6px; padding: 0 0 0 10px; border-left: 3px solid var(--brand); }
+#chapter-panel h2 { margin: 0; }
+.toc-list > li > #chapter-panel h2 { display: none; }
+.chapter-steps { display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+.chapter-steps .link { font-size: 15px; }
+.st-bar { display: inline-block; vertical-align: middle; width: 56px; height: 5px; margin-left: 6px; border-radius: 3px; background: var(--line); overflow: hidden; }
+.st-bar i { display: block; height: 100%; background: currentColor; }
+.path-next .next-lesson .next-at { margin-left: auto; font: 400 14px var(--body); opacity: .9; white-space: nowrap; }
+.btn .resume { display: flex; flex-direction: column; align-items: flex-start; line-height: 1.2; text-align: left; }
+.btn .resume small { font: 400 13px/1.2 var(--body); opacity: .85; }
+.les-bar .restart { align-self: center; display: inline-flex; align-items: center; gap: 6px; font-size: 15px; min-height: 32px; }
+@media (max-width: 360px) { .head-me .head-name { display: none; } }

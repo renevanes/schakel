@@ -180,7 +180,8 @@ export function priorKnowledge(L: Lesson): string {
   const list = priorTerms(map(), L, pathLessons(C)).filter((p) => !/^r\d/.test(p.term))
     .sort((a, b) => Number(L.names.includes(b.term)) - Number(L.names.includes(a.term))).slice(0, 4);
   if (!list.length) return '';
-  return '<div class="prior"><b>' + icon('book') + t('Dit ken je al') + '</b><div class="row chips">' +
+  /* Ingeklapt tot één regel met de namen; openklappen geeft de kaartjes om aan te tikken. */
+  return '<details class="prior cover-fold"><summary>' + icon('book') + '<span><b>' + t('Dit ken je al') + '</b><small>' + list.map(({ term }) => C.glossary[term].t).join(', ') + '</small></span></summary><div class="row chips">' +
     list.map(({ term, lesson }) => '<button class="pill term-chip" type="button" data-term="' + term + '">' + C.glossary[term].t + ' <small>' + (chipById(term) ? chipShort(chipById(term)!.type) + ' · ' : '') + t('les ') + lessonNo(lesson) + '</small></button>').join('') +
-    '</div></div>';
+    '</div></details>';
 }

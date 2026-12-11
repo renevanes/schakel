@@ -373,7 +373,6 @@ export function renderCodeLesson(slug: string): void {
   const found = findCodeLesson(slug);
   if (!found) { location.replace('#pad-programmeren'); return; }
   const L = found.lesson, path = found.path, list = codeSet(path.key).lessons, home = '#pad-' + path.key;
-  (store.started ??= {})[L.slug] = Date.now(); save();
   const level = levelOf(store.level), i = list.indexOf(L), next = list[i + 1];
   const lv = level === 'ontdekker' ? null : L.levels[level];
   const program = saved(L.slug); store.code![L.slug] = program;
@@ -422,6 +421,8 @@ export function renderCodeLesson(slug: string): void {
   function show(to: number): void {
     ph = Math.max(0, Math.min(CODE_PHASES.length - 1, to));
     const k = CODE_PHASES[ph];
+    /* Pas als je echt begint (na het voorblad) staat de les op Bezig. */
+    if (ph > 0 && !store.started?.[L.slug]) { (store.started ??= {})[L.slug] = Date.now(); save(); }
     view.querySelectorAll<HTMLElement>('.code-phase').forEach((x) => { x.hidden = x.dataset.phase !== k; });
     if (k === 'test') check();
     if (k === 'extra') more.innerHTML = verderHtml(L, lv, solved);
@@ -429,7 +430,7 @@ export function renderCodeLesson(slug: string): void {
     $('#phase-slot').innerHTML = phaseBar(groups, ph - 1, t('In deze les'));
     const back = ph > 0 ? '<button class="btn" type="button" data-go="-1">' + t('Terug') + '</button>' : '';
     const primary =
-      k === 'doel' ? t('Start de les') :
+      k === 'doel' ? (store.started?.[L.slug] && !solved ? t('Ga verder') : t('Start de les')) :
       k === 'uitleg' ? t('Naar de blokken') :
       k === 'probeer' ? t('Klaar? Kijk na') :
       k === 'test' ? (solved ? t('Verder') : t('Kijk opnieuw')) :
