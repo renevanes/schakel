@@ -9,6 +9,7 @@ export const SELF_BUILD: Readonly<Record<string, readonly string[]>> = {
   'de-traplamp': ['de-traplamp-zonder-chip', 'de-traplamp-uit-vier-nen-poorten'],
   'optellen-met-lampjes': ['optellen-zonder-chip', 'de-traplamp-zonder-chip', 'de-traplamp-uit-vier-nen-poorten'],
   'het-lampje-dat-onthoudt': ['onthouden-zonder-chip'],
+  'het-geheugenvakje': ['het-geheugenvakje-zonder-chip'],
 };
 
 export const INSIDE: Readonly<Record<string, string>> = {
@@ -16,6 +17,7 @@ export const INSIDE: Readonly<Record<string, string>> = {
   'de-traplamp': 'de-traplamp-zonder-chip',
   'optellen-met-lampjes': 'optellen-zonder-chip',
   'het-lampje-dat-onthoudt': 'onthouden-zonder-chip',
+  'het-geheugenvakje': 'het-geheugenvakje-zonder-chip',
 };
 
 /** De andere versie van een les: met blokje of van binnen. */

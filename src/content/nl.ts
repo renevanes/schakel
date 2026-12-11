@@ -1240,6 +1240,90 @@ const raw: RawLesson[] = [
     simulate: true,
   },
   {
+    chapter: 6, title: 'Het geheugenvakje zonder chip', tech: 'Een D-flipflop uit acht NEN-poorten',
+    goal: 'Bouw de 74HC74 na: een geheugenvakje uit acht NEN-poorten, verdeeld over twee blokjes 74HC00.',
+    tryText: 'Kies 0 of 1 en druk op BEWAAR. Verander daarna je keuze: het lampje blijft bij wat je bewaarde, tot je weer op BEWAAR drukt.',
+    predict: { q: 'Het lampje brandt. Je houdt BEWAAR ingedrukt en zet je keuze op 0. Wat doet het lampje?', opts: ['Het blijft branden', 'Het gaat meteen uit', 'Het knippert'], a: 0, why: 'Het vakje kijkt alleen op het moment dat BEWAAR omhoog gaat. Daarna sluiten de poorten de deur, ook al houd je de knop vast.', set: [{ D: true }, { D: true, S: true }, { S: true }] },
+    steps: [
+      { text: 'Druk twee [[blokjes|chip|chips]] <b>74HC00</b> over de middengleuf: het eerste met pootje 1 in <b>e3</b>, het tweede met pootje 1 in <b>e13</b>. Inkepingen naar rij 1. Samen hebben ze acht NEN-poorten.', add: [CHIP('74HC00', 3, 'U1'), CHIP('74HC00', 13, 'U2')] },
+      { text: 'Geef de blokjes stroom. Verbind onderaan de twee <b>plus-rijen</b> en de twee <b>min-rijen</b>. Draadjes van rechts plus naar <b>j3</b> en <b>j13</b>, en van <b>a9</b> en <b>a19</b> naar de <b>min-rij</b>.', add: [W('L+:30', 'R+:30'), W('L-:29', 'R-:29'), W('R+', 'j3'), W('R+', 'j13'), W('a9', 'L-'), W('a19', 'L-')] },
+      { text: 'De klok gaat naar twee poorten van het eerste blokje: draadje van <b>c4</b> naar <b>h4</b>. Dan de poorten die op de klok letten: draadje van <b>d5</b> naar <b>d6</b>, van <b>d8</b> naar <b>g8</b>, van <b>h8</b> naar <b>h7</b> en van <b>i9</b> naar <b>i5</b>.', add: [W('c4', 'h4', 'yellow'), W('d5', 'd6'), W('d8', 'g8'), W('h8', 'h7'), W('i9', 'i5')] },
+      { text: 'Nu de kringetjes die elkaar vasthouden. Draadjes van <b>j6</b> naar <b>j14</b>, van <b>g14</b> naar <b>d13</b>, van <b>d15</b> naar <b>d16</b>, van <b>c15</b> naar <b>c7</b>, van <b>b5</b> naar <b>b17</b>, van <b>d17</b> naar <b>g17</b> en van <b>a18</b> naar <b>a3</b>.', add: [W('j6', 'j14'), W('g14', 'd13'), W('d15', 'd16'), W('c15', 'c7'), W('b5', 'b17', 'blue'), W('d17', 'g17'), W('a18', 'a3', 'blue')] },
+      { text: 'Het laatste kringetje houdt het bit vast: draadjes van <b>h16</b> naar <b>h18</b> en van <b>i19</b> naar <b>i15</b>.', add: [W('h16', 'h18'), W('i19', 'i15')] },
+      { text: 'Het draadje in <b>a14</b> is jouw keuze (D). Het andere eind steek je in de <b>min-rij</b> voor een 0, of in de <b>plus-rij</b> voor een 1.', add: [TG('a14', 'D', 'L')] },
+      { text: 'Zet de knop BEWAAR in <b>e24, f24, e26, f26</b>. Draadje van rechts <b>plus</b> naar <b>j24</b>. [[Stroomrem van 10k|r10k]] van <b>a26</b> naar de <b>min-rij</b>. Draadje van <b>b26</b> naar <b>b4</b>: dat is de klok.', add: [BTN(24, 'S'), W('R+', 'j24'), R('a26', 'L-:26', 10000), W('b26', 'b4', 'yellow')] },
+      { text: '[[Stroomrem van 1k|r1k]] van <b>j19</b> naar <b>j22</b>. Lampje met de lange poot in <b>h22</b> en de korte in de <b>min-rij</b> rechts.', add: [R('j19', 'j22', 1000), LED('h22', 'R-', 'green', 'D1')] },
+      { text: 'Sluit de voeding aan: rood op plus, zwart op min.', add: [PWR('L')] },
+    ],
+    inputs: [{ id: 'D', label: 'Keuze', kind: 'bit' }, { id: 'S', label: 'BEWAAR', kind: 'press' }],
+    logic: (s, prev, was) => ({ D1: s.S && !was?.S ? bit(s.D) : prev?.D1 ?? 0 }),
+    sequence: [{}, { D: true }, { D: true, S: true }, { D: true }, {}, { S: true }, {}, { D: true }, { D: true, S: true }, { S: true }, {}, { S: true }, {}],
+    say: (s) => 'Je keuze is ' + bit(s.D) + (s.S ? '. Je drukt op BEWAAR.' : '. Het vakje kijkt nu niet.'),
+    help: [
+      { q: 'Hebben beide blokjes stroom: plus naar j3 en j13, min naar a9 en a19?', fix: 'Sluit de ontbrekende draadjes aan, en verbind onderaan de plus-rijen en de min-rijen.' },
+      { q: 'Loopt de klok naar twee pootjes: het draadje van b26 naar b4 en het draadje van c4 naar h4?', fix: 'Zonder klok kijkt het vakje nooit naar je keuze.' },
+      { q: 'Kloppen de lange draadjes van b5 naar b17 en van a18 naar a3?', fix: 'Die verbinden de twee blokjes. Zonder deze draadjes houden de kringetjes elkaar niet vast.' },
+      { q: 'Blijft het lampje altijd aan of altijd uit? Kijk de draadjes van h16 naar h18 en van i19 naar i15 na.', fix: 'Dat is het laatste kringetje, dat het bit vasthoudt.' },
+      voedingHulp,
+    ],
+    snap: 'Acht NEN-poorten maken samen één geheugenvakje, net als één helft van de 74HC74. Twee kringetjes letten op de klok. Op het moment dat BEWAAR omhoog gaat, zetten ze het derde kringetje in de stand van je keuze. Daarna gaat de deur dicht, ook al verander je je keuze of houd je de knop vast.',
+    names: ['flipflop', 'nand'],
+    deeper: [
+      { level: 1, h: 'Drie kringetjes', p: 'Het laatste kringetje is het lampje dat onthoudt: twee poorten die elkaar vasthouden. De twee andere kringetjes zijn de portiers: ze laten je keuze alleen door op het moment dat de klok omhoog gaat.' },
+      { level: 2, h: 'Waarom acht poorten?', p: 'In het boek heeft dit vakje zes NEN-poorten, waarvan één met drie ingangen. Een 74HC00 heeft alleen poorten met twee ingangen. Daarom maak je die ene poort uit drie gewone: een NEN, een NEN als omkeerder, en nog een NEN.' },
+      { level: 2, h: 'Zo zit het in het echte blokje', p: 'In de echte 74HC74 zitten geen NEN-poorten maar slimme schakelaartjes van twee stroomdeurtjes (transmission gates). Die doen hetzelfde met minder deurtjes.' },
+    ],
+    challenge: 'Bouw je de tweede helft na, dan heb je de hele 74HC74. Hoeveel blokjes 74HC00 heb je daarvoor nodig?',
+    coach: 'Leg Het geheugenvakje uit hoofdstuk 4 ernaast als je dat nog hebt. Druk op beide BEWAAR-knoppen: doen ze hetzelfde?',
+    parts: [['bb', 1], ['c00', 2], ['btn', 1], ['led', 1], ['res', 1], ['wire', 1], ['pwr', 1]],
+    checks: [{ same: [['L+', 'R+'], ['L-', 'R-'], ['b4', 'h4'], ['a3', 'e18'], ['b17', 'e5']], links: [['a26', 'L-', 'res', 10000]] }],
+    simulate: true,
+  },
+  {
+    chapter: 6, title: 'Een geheugen met twee plekken', tech: 'Zo werkt de geheugenchip (SRAM) van binnen',
+    goal: 'Bouw een heel klein werkgeheugen: twee plekken van één bit, met een adres om de plek te kiezen.',
+    tryText: 'Kies plek 0 of 1 met het adres. Kies wat je wilt bewaren en druk op SCHRIJF. Wissel daarna van plek: het lampje Lezen laat zien wat op de gekozen plek staat.',
+    predict: { q: 'Op plek 0 staat een 1, op plek 1 een 0. Je zet het adres op 1. Wat laat het lampje Lezen zien?', opts: ['0, wat op plek 1 staat', '1, wat op plek 0 staat', 'Niets, je hebt niet geschreven'], a: 0, why: 'Het adres kiest welke plek je leest. Lezen gaat vanzelf, daarvoor hoef je niet te drukken.', set: [{ D: true }, { D: true, S: true }, {}, { A: true }] },
+    steps: [
+      { text: 'Drie [[blokjes|chip|chips]]: de <b>74HC74</b> met pootje 1 in <b>e2</b>, en twee keer de <b>74HC00</b>: pootje 1 in <b>e11</b> en in <b>e20</b>. Inkepingen naar rij 1. De 74HC74 heeft de twee geheugenplekken, de NEN-poorten kiezen de plek.', add: [CHIP('74HC74', 2, 'U1'), CHIP('74HC00', 11, 'U2'), CHIP('74HC00', 20, 'U3')] },
+      { text: 'Stroom voor de blokjes. Verbind onderaan de twee <b>plus-rijen</b> en de twee <b>min-rijen</b>. Draadjes van rechts plus naar <b>j2</b>, <b>j11</b> en <b>j20</b>, en van <b>a8</b>, <b>a17</b> en <b>a26</b> naar de <b>min-rij</b>.', add: [W('L+:30', 'R+:30'), W('L-:29', 'R-:29'), W('R+', 'j2'), W('R+', 'j11'), W('R+', 'j20'), W('a8', 'L-'), W('a17', 'L-'), W('a26', 'L-')] },
+      { text: 'Wissen en zetten van de geheugenplekken staan vast op plus: draadjes van <b>a2</b> en <b>a5</b> naar de <b>plus-rij</b> links, en van <b>j3</b> en <b>j6</b> naar de <b>plus-rij</b> rechts.', add: [W('a2', 'L+', 'red'), W('a5', 'L+', 'red'), W('j3', 'R+', 'red'), W('j6', 'R+', 'red')] },
+      { text: 'Het adres: het draadje in <b>a11</b> kiest de plek. Min is plek 0, plus is plek 1. Breng het adres rond met draadjes van <b>d11</b> naar <b>d12</b>, van <b>c12</b> naar <b>c15</b> en van <b>b15</b> naar <b>g21</b>. Het omgekeerde adres gaat van <b>d13</b> naar <b>g12</b> en van <b>c13</b> naar <b>c24</b>.', add: [TG('a11', 'A', 'L'), W('d11', 'd12'), W('c12', 'c15'), W('b15', 'g21', 'blue'), W('d13', 'g12'), W('c13', 'c24')] },
+      { text: 'De knop SCHRIJF in <b>e27, f27, e29, f29</b>. Draadje van rechts <b>plus</b> naar <b>j27</b>. [[Stroomrem van 10k|r10k]] van <b>a29</b> naar de <b>min-rij</b>. Draadjes van <b>b29</b> naar <b>b14</b> en van <b>d14</b> naar <b>h13</b>.', add: [BTN(27, 'S'), W('R+', 'j27'), R('a29', 'L-:28', 10000), W('b29', 'b14', 'yellow'), W('d14', 'h13', 'yellow')] },
+      { text: 'SCHRIJF EN adres maakt de klok van elke plek. Draadjes van <b>d16</b> naar <b>g16</b>, van <b>h16</b> naar <b>h15</b>, van <b>i17</b> naar <b>i5</b>, van <b>g14</b> naar <b>d20</b>, van <b>c20</b> naar <b>c21</b> en van <b>d22</b> naar <b>d4</b>.', add: [W('d16', 'g16'), W('h16', 'h15'), W('i17', 'i5', 'yellow'), W('g14', 'd20'), W('c20', 'c21'), W('d22', 'd4', 'yellow')] },
+      { text: 'Wat je wilt bewaren: het draadje in <b>a3</b>. Min is 0, plus is 1. Draadje van <b>b3</b> naar <b>g4</b>, zodat beide plekken het zien.', add: [TG('a3', 'D', 'L'), W('b3', 'g4', 'green')] },
+      { text: 'Lezen: het adres kiest welke plek naar buiten komt. Draadjes van <b>d6</b> naar <b>d23</b>, van <b>g7</b> naar <b>g22</b>, van <b>d25</b> naar <b>g25</b> en van <b>h23</b> naar <b>h24</b>.', add: [W('d6', 'd23', 'green'), W('g7', 'g22', 'green'), W('d25', 'g25'), W('h23', 'h24')] },
+      { text: 'Drie lampjes, elk met een [[stroomrem van 1k|r1k]]. Plek 0: stroomrem van <b>c6</b> naar <b>c9</b>, lampje van <b>b9</b> naar de <b>min-rij</b> links. Plek 1: stroomrem van <b>h7</b> naar <b>h9</b>, lampje van <b>i9</b> naar de <b>min-rij</b> rechts. Lezen: stroomrem van <b>h26</b> naar <b>h28</b>, lampje van <b>i28</b> naar de <b>min-rij</b> rechts.', add: [R('c6', 'c9', 1000), LED('b9', 'L-', 'yellow', 'D1'), R('h7', 'h9', 1000), LED('i9', 'R-', 'yellow', 'D2'), R('h26', 'h28', 1000), LED('i28', 'R-', 'green', 'D3')] },
+      { text: 'Sluit de voeding aan: rood op plus, zwart op min.', add: [PWR('L')] },
+    ],
+    inputs: [{ id: 'A', label: 'Adres', kind: 'bit' }, { id: 'D', label: 'Bewaar', kind: 'bit' }, { id: 'S', label: 'SCHRIJF', kind: 'press' }],
+    logic: (s, prev, was) => {
+      const write = s.S && !was?.S, p0 = write && !s.A ? bit(s.D) : prev?.D1 ?? 0, p1 = write && s.A ? bit(s.D) : prev?.D2 ?? 0;
+      return { D1: p0, D2: p1, D3: s.A ? p1 : p0 };
+    },
+    sequence: [{}, { D: true }, { D: true, S: true }, { D: true }, { A: true }, { A: true, S: true }, { A: true }, {}, { A: true }, { A: true, D: true }, { A: true, D: true, S: true }, { A: true }, {}, { S: true }, {}, { A: true }],
+    say: (s) => 'Adres ' + bit(s.A) + ', bewaar een ' + bit(s.D) + (s.S ? '. Je drukt op SCHRIJF.' : '.'),
+    help: [
+      { q: 'Hebben alle drie de blokjes stroom: plus naar j2, j11 en j20, min naar a8, a17 en a26?', fix: 'Sluit de ontbrekende draadjes aan, en verbind onderaan de plus-rijen en de min-rijen.' },
+      { q: 'Staan wissen en zetten vast op plus: a2, a5, j3 en j6?', fix: 'Anders wordt een plek steeds gewist of gezet, wat je ook schrijft.' },
+      { q: 'Verandert de verkeerde plek als je schrijft? Kijk de draadjes van i17 naar i5 en van d22 naar d4 na.', fix: 'Dat zijn de klokken van plek 1 en plek 0. Zitten ze omgewisseld, dan schrijf je op de andere plek.' },
+      { q: 'Laat Lezen niet de goede plek zien? Kijk de draadjes van d6 naar d23 en van g7 naar g22 na.', fix: 'Die brengen beide plekken naar de poorten die kiezen wat je leest.' },
+      voedingHulp,
+    ],
+    snap: 'Een geheugenchip is een heleboel plekken met een adres. Het adres kiest welke plek je leest, en bij SCHRIJF ook welke plek het nieuwe bit krijgt. Jouw geheugen heeft twee plekken van één bit. De AS6C1008 heeft er ruim een miljoen, maar werkt precies zo.',
+    names: ['register'],
+    deeper: [
+      { level: 1, h: 'Twee keer kiezen', p: 'Bij schrijven kiest het adres welke klok een tik krijgt. Bij lezen kiest het adres welke plek naar buiten komt. Dat is twee keer dezelfde keuze, met andere poorten.' },
+      { level: 2, h: 'Meer plekken', p: 'Met twee adresdraadjes heb je vier plekken, met drie acht. Elk extra draadje verdubbelt het geheugen. De AS6C1008 heeft er zeventien: 131 072 plekken.' },
+      { level: 2, h: 'Zo zit het in de echte chip', p: 'Een echte plek is geen 74HC74 maar een kringetje van zes stroomdeurtjes, zoals in Onthouden zonder chip. En het kiezen doet een grote vertaler zoals de 74HC138.' },
+    ],
+    challenge: 'Schrijf op plek 0 een 1 en op plek 1 een 0. Zet de stroom uit en weer aan. Wat is er nog over?',
+    coach: 'Zeg hardop wat je doet: adres, bewaren, schrijven. Zo praat een processor ook met zijn geheugen.',
+    parts: [['bb', 1], ['c74', 1], ['c00', 2], ['btn', 1], ['led', 3], ['res', 1], ['wire', 1], ['pwr', 1]],
+    checks: [{ same: [['L+', 'R+'], ['L-', 'R-'], ['a11', 'g21'], ['b3', 'g4']], links: [['a29', 'L-', 'res', 10000]] }],
+    simulate: true,
+  },
+  {
     chapter: 9, title: 'Het lekkende emmertje', tech: 'Dynamisch geheugen (DRAM)',
     goal: 'Bewaar een 1 in een emmertje en kijk hoe hij langzaam weglekt, net als in het werkgeheugen van een laptop.',
     tryText: 'Druk op Ververs: het emmertje loopt vol en het lampje gaat aan. Laat los. Het lampje blijft nog even branden, maar bij elke tik lekt er wat weg. Druk op tijd opnieuw, dan blijft je 1 bewaard.',
@@ -1290,7 +1374,7 @@ const raw: RawLesson[] = [
  * De lessen zijn genummerd in de volgorde waarin ze hier staan. Lessen die later zijn toegevoegd krijgen een eigen
  * nummer, zodat de adressen (#les-N) van bestaande lessen gelijk blijven.
  */
-const NEW_IDS: Record<string, number> = { 'cijfers-op-een-schermpje': 21, 'de-teller': 22, 'de-computer-op-je-scherm': 23, 'de-omkeerder': 24, 'het-rustlampje': 25, 'het-slot-zonder-chip': 26, 'rekenen-tot-255': 27, 'het-lekkende-emmertje': 40, 'het-neuron': 44, 'de-bel-voor-en-achter': 45, 'de-traplamp-zonder-chip': 46, 'de-traplamp-uit-vier-nen-poorten': 47, 'optellen-zonder-chip': 48, 'onthouden-zonder-chip': 49, 'het-berichtje-over-de-draad': 60 };
+const NEW_IDS: Record<string, number> = { 'cijfers-op-een-schermpje': 21, 'de-teller': 22, 'de-computer-op-je-scherm': 23, 'de-omkeerder': 24, 'het-rustlampje': 25, 'het-slot-zonder-chip': 26, 'rekenen-tot-255': 27, 'het-lekkende-emmertje': 40, 'het-neuron': 44, 'de-bel-voor-en-achter': 45, 'de-traplamp-zonder-chip': 46, 'de-traplamp-uit-vier-nen-poorten': 47, 'optellen-zonder-chip': 48, 'onthouden-zonder-chip': 49, 'het-geheugenvakje-zonder-chip': 50, 'een-geheugen-met-twee-plekken': 51, 'het-berichtje-over-de-draad': 60 };
 let counted = 0;
 const lessons: Lesson[] = raw.map((l) => {
   const u = uitleg[l.title];

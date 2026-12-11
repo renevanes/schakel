@@ -153,6 +153,45 @@ export const uitleg: Record<string, Uitleg> = {
       VOEDING,
     ],
   },
+  'Het geheugenvakje zonder chip': {
+    intro: {
+      what: 'Je bouwt het geheugenvakje uit de 74HC74 na, met acht NEN-poorten uit twee blokjes 74HC00. Zo zie je wat er in dat blokje zit.',
+      happens: 'Je kiest 0 of 1 en drukt op BEWAAR. Het lampje laat zien wat het vakje bewaart, ook als je daarna je keuze verandert.',
+      plan: ['Twee blokjes 74HC00 met stroom.', 'De poorten die op de klok letten.', 'De kringetjes die elkaar vasthouden.', 'Je keuze, de knop BEWAAR en het lampje.', 'De voeding als laatste.'],
+      learn: 'Een geheugenvakje is drie kringetjes van NEN-poorten: twee portiers die op de klok letten en één kringetje dat het bit vasthoudt.',
+    },
+    steps: [
+      ['Twee blokjes met elk vier NEN-poorten (NAND). Je gebruikt ze alle acht.', 'Met één blokje heb je maar vier poorten, te weinig voor een geheugenvakje dat op de klok let.'],
+      ['Elk blokje heeft eigen stroom nodig: plus rechtsboven, min linksonder.', 'Zonder stroom geven de poorten geen antwoord en blijft het lampje uit.'],
+      ['De klok (BEWAAR) gaat naar twee poorten. Samen met twee hulppoorten letten ze op het moment dat de klok omhoog gaat.', 'Zonder deze draadjes ziet het vakje de klok niet en bewaart het nooit iets.'],
+      ['Deze draadjes maken de kringetjes: de uitgang van een poort gaat terug naar de ingang van een andere. Zo houden ze elkaar vast.', 'Zonder kringetje vergeten de poorten alles zodra je de knop loslaat.'],
+      ['Het laatste kringetje is het lampje dat onthoudt: twee poorten die elkaar vasthouden. Dit is het bit.', 'Zonder dit kringetje volgt het lampje je keuze niet goed of vergeet het meteen.'],
+      ['Je keuze is de D van het vakje: wat er bewaard moet worden.', 'Zonder keuze hangt de ingang los en weet je niet wat er bewaard wordt.'],
+      ['De knop is de klok. In rust houdt de stroomrem (weerstand) hem op 0; drukken maakt hem 1.', 'Zonder stroomrem hangt de klok los in rust, en dan bewaart het vakje op willekeurige momenten.'],
+      ['Het lampje (LED) laat zien wat het vakje bewaart.', 'Zonder lampje zie je niet wat er bewaard is.'],
+      VOEDING,
+    ],
+  },
+  'Een geheugen met twee plekken': {
+    intro: {
+      what: 'Je bouwt het kleinste werkgeheugen dat er is: twee plekken van één bit, en een adres dat kiest welke plek je gebruikt. Zo werkt de geheugenchip van binnen.',
+      happens: 'Je kiest een plek met het adres, schrijft er een bit in en leest het daarna terug, ook als je tussendoor de andere plek gebruikt.',
+      plan: ['Drie blokjes met stroom.', 'Het adres en het omgekeerde adres.', 'De knop SCHRIJF en de klokken per plek.', 'Wat je bewaart en hoe je leest.', 'Drie lampjes en de voeding.'],
+      learn: 'Een geheugen is een rij plekken met een adres. Het adres kiest waar je schrijft en wat je leest.',
+    },
+    steps: [
+      ['Twee geheugenvakjes uit de 74HC74 zijn je twee plekken. Acht NEN-poorten (NAND) kiezen de plek.', 'Zonder geheugenvakjes is er niets om in te bewaren.'],
+      ['Elk blokje heeft eigen stroom nodig: plus rechtsboven, min linksonder.', 'Zonder stroom geven de blokjes geen antwoord.'],
+      ['Wissen en zetten werken op een 0. Op plus doen ze niets, en zo hoort het.', 'Een losse ingang vangt storing op: dan wordt een plek zomaar gewist of gezet.'],
+      ['Het adres en het omgekeerde adres gaan naar alle poorten die kiezen.', 'Zonder adres weet het geheugen niet welke plek je bedoelt.'],
+      ['SCHRIJF is de knop die het bit echt in de plek zet. De stroomrem (weerstand) houdt hem in rust op 0.', 'Zonder knop kun je niets bewaren.'],
+      ['Twee poorten maken samen SCHRIJF EN adres: alleen de gekozen plek krijgt een tik.', 'Zonder deze poorten krijgen beide plekken tegelijk het nieuwe bit.'],
+      ['Wat je wilt bewaren gaat naar beide plekken. Alleen de plek met een tik neemt het over.', 'Zonder dit draadje weet het geheugen niet wat het moet bewaren.'],
+      ['Drie poorten vormen een kiezer: het adres bepaalt welke plek naar het lampje Lezen gaat.', 'Zonder kiezer kun je niet teruglezen wat je schreef.'],
+      ['De lampjes (LED) laten beide plekken zien, en wat je leest.', 'Zonder lampjes zie je niet wat er in het geheugen staat.'],
+      VOEDING,
+    ],
+  },
   'Het lekkende emmertje': {
     intro: {
       what: 'Je bouwt één bit van het werkgeheugen van een laptop: een emmertje (condensator) dat een 1 vasthoudt, met een stroomdeurtje ervoor. Anders dan je geheugenvakje lekt dit emmertje langzaam leeg.',

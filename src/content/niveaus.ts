@@ -207,5 +207,13 @@ export const niveausNl: LevelTexts = {
     maker: { learn: 'Een bistabiele multivibrator: twee kruisgekoppelde RTL-inverters als SR-latch.', snap: 'De lusversterking is groter dan 1, dus de schakeling kiest één van twee stabiele punten. Een SRAM-cel is hetzelfde idee met twee CMOS-inverters (4 transistors) plus 2 toegangstransistors.' },
   },
 
+  'het-geheugenvakje-zonder-chip': {
+    bouwer: { learn: 'Een flankgestuurde D-flipflop uit acht NEN-poorten (NAND).', snap: 'Twee SR-latches letten op de klok en sturen een derde SR-latch die het bit vasthoudt. Alleen op de stijgende flank komt D door.' },
+    maker: { learn: 'De klassieke flankgestuurde D-flipflop uit zes NAND-poorten, met de 3-ingangs-NAND als NAND + inverter + NAND.', snap: 'G3 = NAND(CLK, G2·G4) is hier opgebouwd uit 74HC00-poorten. Omdat G2·G4 niet verandert op de klokflank zelf, ontstaat er geen glitch. De echte 74HC74 gebruikt transmission gates (master-slave).' },
+  },
+  'een-geheugen-met-twee-plekken': {
+    bouwer: { learn: 'Een RAM van 2 × 1 bit: adresdecodering voor schrijven en een multiplexer voor lezen.', snap: 'De klok van plek n is SCHRIJF · (adres = n). De uitgang is een 2-naar-1-multiplexer uit drie NEN-poorten. Een echt RAM is dit, maar dan in een raster.' },
+    maker: { learn: 'Een minimaal SRAM-model: write-enable gedecodeerd per woord, uitlezen via een mux uit NAND-poorten.', snap: 'In een echte SRAM is de cel een 6T-latch op een woordlijn en bitlijnparen met sense amplifiers. Hier zijn het D-flipflops met gegate klok; dat is in een echt ontwerp af te raden (clock gating geeft scheefheid).' },
+  },
 
 };
