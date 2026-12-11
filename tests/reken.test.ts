@@ -28,11 +28,15 @@ describe('Rekenen met lampjes', () => {
     }
     for (const l of REKEN_LESSONS) expect(Object.values(REKEN_LINKS)).toContain(l.slug);
   });
-  it('is een eigen pad met een eigen hoofdstuk en een speelplaats', () => {
-    const p = pathOf('rekenen')!;
+  it('is een extra route in Computer bouwen, met een speelplaats', () => {
+    const p = pathOf('computer')!;
+    expect(pathOf('rekenen')).toBeUndefined();
+    expect(p.chapters).toContain(REKEN_CHAPTER_ID);
+    expect(p.extra).toContain(REKEN_CHAPTER_ID);
     for (const c of [nl, en]) expect(c.chapters.filter((x) => x.id === REKEN_CHAPTER_ID)).toHaveLength(1);
-    expect(pathItems(nl, p).map((i) => i.href)).toEqual(REKEN_LESSONS.map((l) => '#' + l.slug));
-    expect(currentPath(nl, { done: {}, started: { [REKEN_LESSONS[3].slug]: 9 } }).key).toBe('rekenen');
+    const items = pathItems(nl, p).filter((i) => i.chapter.key === String(REKEN_CHAPTER_ID));
+    expect(items.map((i) => i.href)).toEqual(REKEN_LESSONS.map((l) => '#' + l.slug));
+    expect(currentPath(nl, { done: {}, started: { [REKEN_LESSONS[3].slug]: 9 } }).key).toBe('computer');
     expect(readFileSync('src/main.ts', 'utf8')).toContain('renderRekenLesson(h)');
     expect(readFileSync('src/pages.ts', 'utf8')).toContain('#reken-speelplaats');
   });

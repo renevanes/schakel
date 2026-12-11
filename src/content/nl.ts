@@ -1797,7 +1797,7 @@ export const nl: Content = {
     { id: PC_CHAPTER_ID, title: 'Van jouw computer naar je laptop', sub: 'Elk onderdeel van een gewone pc, en wat jij er al van bouwde', icon: 'computer' },
     { id: AI_CHAPTER_ID, title: 'Van opdracht tot AI', sub: 'Van jouw acht opdrachten naar apps, besturingssystemen en AI', icon: 'brain' },
     { id: PCB_CHAPTER_ID, title: 'Pc samenstellen', sub: 'Zelf een echte pc in elkaar zetten, stap voor stap', icon: 'tools' },
-    { id: REKEN_CHAPTER_ID, title: 'Rekenen met lampjes', sub: 'Van een schakelaar en een lampje tot plus, min, keer en delen', icon: 'calc' },
+    { id: REKEN_CHAPTER_ID, title: 'Rekenen met lampjes', sub: 'Extra route: van een schakelaar en een lampje tot plus, min, keer en delen', icon: 'calc' },
     { id: NET_CHAPTER_ID, title: 'Netwerk en veiligheid', sub: 'Hoe computers met elkaar praten, en hoe je dat veilig houdt', icon: 'wifi' },
     { id: 6, title: 'Eigen chips', sub: 'Extra route: bouw zelf wat er in een blokje zit', icon: 'npn' },
     { id: DIEP_CHAPTER_ID, title: 'Nog dieper', sub: 'Extra route: maak zelf een stroomrem, een schakelaar en een relais, en zie hoe een chip ontstaat', icon: 'npn' },

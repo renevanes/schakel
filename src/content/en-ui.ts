@@ -2953,7 +2953,7 @@ export const ui: Record<string, string> = {
   "Geschoven: ": "Shifted: ",
   "Kies een getal om door te delen. Door 0 delen kan niet.": "Choose a number to divide by. Dividing by 0 is not possible.",
   "past er nog in": "still fits",
-  "Je kunt nu met lampjes plus, min, keer en delen. Speel verder op de rekenspeelplaats, of bouw het echt in het pad Computer bouwen.": "You can now do plus, minus, times and divide with lights. Keep playing on the calculation playground, or build it for real in the path Building a computer.",
+  "Je kunt nu met lampjes plus, min, keer en delen. Speel verder op de rekenspeelplaats, of bouw het echt in de hoofdroute van Computer bouwen.": "You can now do plus, minus, times and divide with lights. Keep playing on the calculation playground, or build it for real in the main route of Building a computer.",
   "delen": "divide",
   "Door 0 delen kan niet.": "Dividing by 0 is not possible.",
   "← Rekenen met lampjes": "← Calculating with lights",

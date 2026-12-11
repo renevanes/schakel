@@ -33,8 +33,8 @@ export const PAD_PROGRAMMA: Record<string, PadProgramma> = {
       ['De onderdelen van een gewone pc aanwijzen en zeggen welk stukje je daarvan zelf al gebouwd hebt.', 'Point out the parts of an ordinary PC and say which piece of it you already built yourself.'],
     ],
     zo: [
-      'Bij elke les lees je eerst kort wat je maakt en waarom. Dan bouw je het stap voor stap op het scherm, en als je wilt ook met echte onderdelen. Schakel rekent na of je schakeling klopt. Na een paar lessen haal je een mijlpaal: dan werkt er iets echts. Twee extra routes gaan dieper: Eigen chips, waarin je zelf bouwt wat er in een blokje zit, en Nog dieper, over hoe onderdelen gemaakt worden.',
-      'In every lesson you first read briefly what you make and why. Then you build it step by step on the screen, and if you like with real parts too. Schakel checks whether your circuit works. After a few lessons you reach a milestone: then something real works. Two extra routes go deeper: Own chips, where you build what is inside a block yourself, and Even deeper, about how parts are made.',
+      'Bij elke les lees je eerst kort wat je maakt en waarom. Dan bouw je het stap voor stap op het scherm, en als je wilt ook met echte onderdelen. Schakel rekent na of je schakeling klopt. Na een paar lessen haal je een mijlpaal: dan werkt er iets echts. Drie extra routes: Rekenen met lampjes laat op het scherm zo eenvoudig mogelijk zien hoe lampjes plus, min, keer en delen; Eigen chips, waarin je zelf bouwt wat er in een blokje zit, en Nog dieper, over hoe onderdelen gemaakt worden.',
+      'In every lesson you first read briefly what you make and why. Then you build it step by step on the screen, and if you like with real parts too. Schakel checks whether your circuit works. After a few lessons you reach a milestone: then something real works. Three extra routes: Calculating with lights shows on the screen, as simply as possible, how lights do plus, minus, times and divide; Own chips, where you build what is inside a block yourself, and Even deeper, about how parts are made.',
     ],
     voorkennis: ['Niets. Je begint bij nul, met je spullen en het prikbord.', 'Nothing. You start from zero, with your parts and the board.'],
     verder: ['ai', 'netwerk', 'samenstellen', 'programmeren'],
@@ -192,24 +192,5 @@ export const PAD_PROGRAMMA: Record<string, PadProgramma> = {
     ],
     voorkennis: ['Niets. Het helpt als je Geheimtaal van lampjes en Het geheugenvakje uit Computer bouwen kent.', 'Nothing. It helps if you know The secret language of lights and The memory box from Build a computer.'],
     verder: ['esp32', 'ai'],
-  },
-  rekenen: {
-    intro: [
-      'Een computer heeft alleen aan en uit. Hoe kan hij dan rekenen? In dit pad zie je het zo eenvoudig mogelijk: je begint met één schakelaar en één lampje, maakt getallen met vier lampjes en rekent daarmee plus, min, keer en delen. Alles gebeurt op het scherm, en bij elke les staat de bouwles waarin je het echt maakt.',
-      'A computer only has on and off. So how can it calculate? In this path you see it as simply as possible: you start with one switch and one light, make numbers with four lights and use them for plus, minus, times and divide. Everything happens on the screen, and every lesson links to the building lesson where you make it for real.',
-    ],
-    kun: [
-      ['Uitleggen waarom een lampje een 1 of een 0 is, en wat twee schakelaars na elkaar (EN) of naast elkaar (OF) doen.', 'Explain why a light is a 1 or a 0, and what two switches one after the other (AND) or side by side (OR) do.'],
-      ['Getallen tot 15 maken en lezen met vier lampjes (binair).', 'Make and read numbers up to 15 with four lights (binary).'],
-      ['Twee getallen kolom voor kolom optellen en aftrekken, met doorgeven en lenen.', 'Add and subtract two numbers column by column, with carrying and borrowing.'],
-      ['Uitleggen hoe een machine keer rekent door vaak op te tellen, en waarom schuiven naar links keer 2 is.', 'Explain how a machine multiplies by adding often, and why shifting left is times 2.'],
-      ['Uitleggen hoe een machine deelt door vaak af te trekken, en wat de rest is.', 'Explain how a machine divides by subtracting often, and what the remainder is.'],
-    ],
-    zo: [
-      'Elke les heeft korte uitleg met een tekening, een proefje met lampjes op het scherm en drie vragen. Op de Rekenspeelplaats maak je zelf sommen. Wil je het echt bouwen, dan brengt de knop Bouw het echt je naar de les in Computer bouwen.',
-      'Every lesson has a short explanation with a drawing, an experiment with lights on the screen and three questions. On the calculation playground you make your own sums. If you want to build it for real, the button Build it for real takes you to the lesson in Building a computer.',
-    ],
-    voorkennis: ['Niets. Je hoeft alleen te kunnen optellen en aftrekken op papier.', 'Nothing. You only need to be able to add and subtract on paper.'],
-    verder: ['computer', 'programmeren'],
   },
 };
