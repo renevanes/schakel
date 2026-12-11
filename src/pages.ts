@@ -1,3 +1,4 @@
+import { selectTextField } from './text-focus';
 import { canResetLocalProgress, progressReset } from './progress-reset';
 import { goalsSection } from './bouwopdrachten-view';
 import { machineTeaser, prepareMachineTeaser } from './course';
@@ -12,6 +13,7 @@ import { dailyGoal } from './practice';
 import { thumb } from './art';
 import { badgeLegend, lessonThumb, metaBadges } from './visuals';
 import { icon as btnIcon } from './icons';
+import { REKEN_CHAPTER_ID } from './content/reken-lessen';
 import { cpu8Sim } from './cpu8';
 import { city, cityLegend, district, districtSvg } from './stad';
 import { pathRank, RANK_MEDALS, RANK_NAMES } from './ranks';
@@ -33,7 +35,7 @@ import { accountsOn } from './schakel-account';
 
 const chapterLessons = (id: number) => C.lessons.filter((l) => l.chapter === id);
 const copy = (text: string, msg: HTMLElement, box: HTMLTextAreaElement, ok: string): void => {
-  const fallback = () => { box.hidden = false; box.value = text; box.select(); msg.textContent = t('Kopiëren lukte niet. Selecteer de tekst hieronder en kopieer hem zelf.'); };
+  const fallback = () => { box.hidden = false; box.value = text; selectTextField(box); msg.textContent = t('Kopiëren lukte niet. Selecteer de tekst hieronder en kopieer hem zelf.'); };
   if (navigator.clipboard) navigator.clipboard.writeText(text).then(() => { msg.textContent = ok; }).catch(fallback); else fallback();
 };
 
@@ -100,7 +102,7 @@ export function pathCard(p: PathDef): string {
   const pr = pathProgress(C, store, p), started = pr.done + pr.started > 0;
   return '<li><a href="#pad-' + p.key + '" class="path-card pad-' + p.key + '"><span class="path-card-art">' + pathArt(p.key) + (p.key === 'computer' ? '<span class="pill tip">' + t('Begin hier') + '</span>' : '') + '</span>' +
     '<span class="path-card-body"><b>' + p.title + '</b><small>' + p.sub + '</small>' +
-    '<span class="path-card-meta">' + (started ? ring(pr.share, progressLine(pr), p.key) + '<span>' + progressLine(pr) + '</span>' : '<span>' + pr.total + t(' lessen') + ' · ' + (p.code ? t('met blokken en Python') : p.key === 'ai' || p.key === 'samenstellen' || p.key === 'netwerk' || p.key === 'rekenen' ? t('met proefjes op het scherm') : t('met prikbord en lampjes')) + '</span>') + '</span></span>' +
+    '<span class="path-card-meta">' + (started ? ring(pr.share, progressLine(pr), p.key) + '<span>' + progressLine(pr) + '</span>' : '<span>' + pr.total + t(' lessen') + ' · ' + (p.code ? t('met blokken en Python') : p.key === 'ai' || p.key === 'samenstellen' || p.key === 'netwerk' ? t('met proefjes op het scherm') : t('met prikbord en lampjes')) + '</span>') + '</span></span>' +
     '<span class="path-card-go" aria-hidden="true">' + btnIcon('next') + '</span></a></li>';
 }
 
@@ -241,7 +243,12 @@ function pathParts(parts: [string, number][], needs: string): string {
     parts.map(([id, n]) => { const part = C.parts[id]; return '<li><span><b>' + (n > 1 ? n + ' × ' : '') + part.name + '</b><small>' + part.what + '</small></span><span class="price">' + (part.price === null ? t('zie winkel') : euro(part.price * n)) + '<small>' + part.shop + '</small></span></li>'; }).join('') +
     '</ul><p><b>' + t('Samen ongeveer ') + euro(sum) + '</b> · ' + t('zonder verzendkosten. Op het scherm kun je alles gratis proberen.') + '</p><div class="row"><button type="button" class="btn" data-path-order>' + btnIcon('cart') + t('Zet op mijn bestellijst') + '</button></div></section>';
 }
+/** Bij Rekenen met lampjes: de Rekenspeelplaats. */
+const speelTeaser = (): string => '<div class="card stack"><h3>' + t('Rekenspeelplaats') + '</h3><p>' + t('Zet twee getallen met lampjes en kies plus, min, keer of delen. Je ziet meteen het antwoord en hoe het tot stand komt.') + '</p><div class="row"><a class="btn" href="#reken-speelplaats">' + btnIcon('play') + t('Open de rekenspeelplaats') + '</a></div></div>';
+
 export function renderPath(key: string, selected?: number): void {
+  /* Rekenen met lampjes was eerst een eigen pad; het is nu een extra route in Computer bouwen. */
+  if (key === 'rekenen') { location.replace('#hoofdstuk-' + REKEN_CHAPTER_ID); return; }
   const p = pathOf(key);
   if (!p) { location.replace('#leren'); return; }
   const pr = pathProgress(C, store, p), back = '<a class="back" href="#leren">' + t('← Alle paden') + '</a>';
@@ -286,7 +293,7 @@ export function renderPath(key: string, selected?: number): void {
     const step = (to: Tab | undefined, label: string, cls: string) => to ? '<button type="button" class="link ' + cls + '" data-tab="' + to.id + '">' + label + to.title + '</button>' : '<span></span>';
     return (tab.id === 'opdrachten' ? goalsSection() :
       '<div class="chapter-panel stack"><h2>' + (tab.group ? '' : number(tab) + ' · ') + tab.title + '</h2><p class="chapter-sub">' + tab.sub + (tab.total ? ' · ' + tab.done + t(' van ') + tab.total + t(' klaar') : '') + '</p>' +
-      (tab.soon ? '<p class="note">' + t('Dit hoofdstuk volgt nog.') + '</p>' : '') + (p.key === 'computer' && tab.id === '5' ? machineTeaser() : '') + '<ol class="path">' + tab.rows + '</ol></div>') +
+      (tab.soon ? '<p class="note">' + t('Dit hoofdstuk volgt nog.') + '</p>' : '') + (p.key === 'computer' && tab.id === '5' ? machineTeaser() : '') + (tab.id === String(REKEN_CHAPTER_ID) ? speelTeaser() : '') + '<ol class="path">' + tab.rows + '</ol></div>') +
       '<div class="chapter-steps">' + step(prev, '← ', 'prev') + step(after, t('Volgend hoofdstuk: '), 'next') + '</div>';
   };
   const item = (tab: Tab) => {
@@ -306,7 +313,6 @@ export function renderPath(key: string, selected?: number): void {
     '<section class="path-toc" id="hoofdstukken">' + toc() + '<div id="chapter-panel" class="stack">' + panel(tabs.find((x) => x.id === open)!) + '</div></section>' +
     (fresh ? '' : programmeCard(p)) +
     (p.key === 'computer' ? '<p class="note"><a href="#stad">' + t('Jouw voortgang als stad: bekijk Schakelstad') + '</a></p>' : '') +
-    (p.key === 'rekenen' ? '<section class="card stack"><h2>' + t('Rekenspeelplaats') + '</h2><p>' + t('Zet twee getallen met lampjes en kies plus, min, keer of delen. Je ziet meteen het antwoord en hoe het tot stand komt.') + '</p><div class="row"><a class="btn" href="#reken-speelplaats">' + btnIcon('play') + t('Open de rekenspeelplaats') + '</a></div></section>' : '') +
     (p.key === 'robots' ? '<section class="card stack"><h2>' + t('Robotlab') + '</h2><p>' + t('Programmeer de robotauto zonder opdracht, in een speelveld naar keuze. Bewaar het en deel het met een link.') + '</p><div class="row"><a class="btn" href="#robotlab">' + btnIcon('pencil') + t('Open het robotlab') + '</a></div></section>' :
       p.code && p.key !== 'pico' && p.key !== 'esp32' ? '<section class="card stack"><h2>' + t('Programmeerlab') + '</h2><p>' + t('Maak je eigen programma, zonder opdracht. Bewaar het en deel het met een link.') + '</p><div class="row"><a class="btn" href="#code">' + btnIcon('pencil') + t('Open het programmeerlab') + '</a></div></section>' : '');
   if (p.parts) {

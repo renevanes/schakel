@@ -2,7 +2,7 @@
  * Rekenen met lampjes: de proefjes op het scherm en de Rekenspeelplaats (#reken-speelplaats).
  * Het lesscherm zelf is renderKijkLesson uit pc.ts. Teksten staan in content/reken-lessen.ts, de rekenregels in reken-core.ts.
  */
-import { DELEN_TASK, KEER_TASK, MIN_TASK, NUMBER_TARGETS, PLUS_TASK, REKEN_CHAPTER, REKEN_LESSONS } from './content/reken-lessen';
+import { DELEN_TASK, KEER_TASK, MIN_TASK, NUMBER_TARGETS, PLUS_TASK, REKEN_CHAPTER, REKEN_CHAPTER_ID, REKEN_LESSONS } from './content/reken-lessen';
 import { addColumns, calc, divideSteps, fromLamps, lampOn, lampValues, shiftLeft, shiftRight, subColumns, toLamps, type Op } from './reken-core';
 import { twoSwitches } from './lesson-art';
 import { artThumb } from './term-art';
@@ -209,9 +209,9 @@ const delen: Widget = {
 const WIDGETS: Record<string, Widget> = { kring, getal, plus, min, keer, delen };
 
 const REKEN_SET: KijkSet = {
-  lessons: REKEN_LESSONS, chapter: REKEN_CHAPTER, home: '#pad-rekenen', widgets: WIDGETS,
+  lessons: REKEN_LESSONS, chapter: REKEN_CHAPTER, home: '#hoofdstuk-' + REKEN_CHAPTER_ID, widgets: WIDGETS,
   cover: () => '<a class="btn" href="#reken-speelplaats">' + icon('play') + t('Open de rekenspeelplaats') + '</a>',
-  end: t('Je kunt nu met lampjes plus, min, keer en delen. Speel verder op de rekenspeelplaats, of bouw het echt in het pad Computer bouwen.'),
+  end: t('Je kunt nu met lampjes plus, min, keer en delen. Speel verder op de rekenspeelplaats, of bouw het echt in de hoofdroute van Computer bouwen.'),
 };
 export const renderRekenLesson = (slug: string): void => (slug === 'reken-speelplaats' ? renderSpeelplaats() : renderKijkLesson(REKEN_SET, slug));
 
@@ -236,7 +236,7 @@ export function renderSpeelplaats(): void {
   view.classList.remove('les');
   const draw = (focus?: string) => {
     const r = calc(op, a, b), sign = OPS.find((o) => o.op === op)!.sign;
-    view.innerHTML = '<a class="back" href="#pad-rekenen">' + t('← Rekenen met lampjes') + '</a><section class="stack rk-play pad-rekenen"><h1>' + t('Rekenspeelplaats') + '</h1>' +
+    view.innerHTML = '<a class="back" href="#hoofdstuk-' + REKEN_CHAPTER_ID + '">' + t('← Rekenen met lampjes') + '</a><section class="stack rk-play pad-computer"><h1>' + t('Rekenspeelplaats') + '</h1>' +
       '<p class="lead">' + t('Zet twee getallen met de lampjes en kies wat je ermee doet. Elk lampje is twee keer zoveel waard als zijn buurman rechts.') + '</p>' +
       '<div class="card stack"><div class="row chips rk-ops" role="group" aria-label="' + t('Kies een som') + '">' + OPS.map((o) => '<button type="button" class="chip" data-op="' + o.op + '" aria-pressed="' + (o.op === op) + '"><b>' + o.sign + '</b> ' + o.name + '</button>').join('') + '</div>' +
       '<div class="rk-sum">' + lamps(toLamps(a, 4), { key: 'a', color: RED, label: 'A', pad: 4 }) + lamps(toLamps(b, 4), { key: 'b', color: BLUE, label: sign + ' B', pad: 4 }) + '<hr>' +

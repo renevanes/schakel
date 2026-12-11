@@ -1,3 +1,4 @@
+import { focusTextField } from './text-focus';
 /**
  * Sam schrijft een programma in het programmeer- en robotlab. Jij beschrijft wat het moet doen, Sam zet de blokken neer
  * en legt per plek uit wat ze doen. Jouw eigen blokken kun je altijd terugzetten. Zonder server is het blok er niet.
@@ -45,7 +46,7 @@ export function wireSam(root: HTMLElement, h: SamHooks): void {
     const b = (e.target as HTMLElement).closest<HTMLButtonElement>('button');
     if (!b) return;
     e.stopPropagation();
-    if (b.dataset.samExample !== undefined) { ask.value = b.textContent ?? ''; ask.focus(); return; }
+    if (b.dataset.samExample !== undefined) { ask.value = b.textContent ?? ''; focusTextField(ask); return; }
     if (b.dataset.samUndo !== undefined && undo) {
       for (const k of SLOTS) h.program[k] = undo[k];
       undo = null; h.apply();
@@ -53,7 +54,7 @@ export function wireSam(root: HTMLElement, h: SamHooks): void {
       return;
     }
     if (b.dataset.samGo === undefined) return;
-    if (ask.value.trim().length < 3) { ask.focus(); out.innerHTML = '<p class="say">' + t('Schrijf eerst wat het programma moet doen.') + '</p>'; return; }
+    if (ask.value.trim().length < 3) { focusTextField(ask); out.innerHTML = '<p class="say">' + t('Schrijf eerst wat het programma moet doen.') + '</p>'; return; }
     const keep = box.querySelector<HTMLInputElement>('[data-sam-keep]')!.checked;
     b.disabled = true;
     out.innerHTML = '<p class="say">' + t('Sam schrijft het programma…') + '</p>';

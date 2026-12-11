@@ -1,3 +1,4 @@
+import { focusTextField } from './text-focus';
 import { scoped } from './profiles';
 /**
  * Het proefbord: zelf onderdelen op een prikbord op je scherm zetten, in 3D of plat van boven.
@@ -825,7 +826,7 @@ export function renderProefbord(start: number | { lesson: Lesson; mode: 'bouw' |
     }
     if ('undo' in d) { travel(true); draw(); return; }
     if ('redo' in d) { travel(false); draw(); return; }
-    if ('savepanel' in d) { const panel = $('#pb-save'); panel.hidden = !panel.hidden; b.setAttribute('aria-pressed', String(!panel.hidden)); if (!panel.hidden) $('#pb-name').focus(); return; }
+    if ('savepanel' in d) { const panel = $('#pb-save'); panel.hidden = !panel.hidden; b.setAttribute('aria-pressed', String(!panel.hidden)); if (!panel.hidden) focusTextField($('#pb-name')); return; }
     if (d.open) { const v = readSaves()[+d.open]; if (v) { parts = [...parts.filter(fixed), ...v.parts]; sel = null; extra = []; state = {}; mem = {}; keep(); message = t('Geopend: ') + v.name + t('. Met Terug ga je terug naar je vorige bord.'); } draw(); return; }
     if (d.forget) { const list = readSaves(); list.splice(+d.forget, 1); writeSaves(list); draw(); return; }
     if (d.tool && blocked(d.tool)) { message = t('Dit onderdeel kun je nu niet pakken: ') + blocked(d.tool) + t('. Wil je iets anders proberen? Kies Vrij bouwen.'); }

@@ -1,5 +1,26 @@
 [
   {
+    "version": "0.143",
+    "date": "2026-12-11",
+    "changes": [
+      "Op een aanraakscherm opent het toetsenbord niet meer automatisch bij Zoeken, Inloggen en andere invoerschermen; tik zelf op een veld om te typen."
+    ]
+  },
+  {
+    "version": "0.142",
+    "date": "2026-12-11",
+    "changes": [
+      "Rekenen met lampjes is geen apart pad meer, maar een extra route in Computer bouwen, met de Rekenspeelplaats erbij."
+    ]
+  },
+  {
+    "version": "0.141",
+    "date": "2026-12-11",
+    "changes": [
+      "Het AI-pad heeft vijf nieuwe lessen over hoe een taalmodel van binnen werkt: woorden als getallen, aandacht, het transformerblok, kiezen met temperatuur en geheugen en verzinnen."
+    ]
+  },
+  {
     "version": "0.140",
     "date": "2026-12-11",
     "changes": [
