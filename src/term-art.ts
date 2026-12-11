@@ -249,12 +249,15 @@ function seven(d: string): string {
 let cache: Record<string, Art> | undefined;
 /** Heeft dit begrip een tekening? */
 export const hasTermArt = (id: string): boolean => id in (cache ??= arts());
+/** Klassen van de poorttekeningen (gate-art.ts) houden hun eigen naam; de rest krijgt t- ervoor, zodat geen regel van de site erin lekt. */
+const KEEP = new Set(['gate', 'gbody', 'gbody-line', 'glabel', 'wire']);
+const scope = (svg: string): string => svg.replace(/class="([^"]*)"/g, (_, c: string) => 'class="' + c.split(/\s+/).filter(Boolean).map((k) => (KEEP.has(k) ? k : 't-' + k)).join(' ') + '"');
 /** Een tekening met onderschrift, in dezelfde stijl als de begrippen. */
 export function artFigure(caption: string, svg: string, small = false): string {
-  return '<figure class="term-art' + (small ? ' small' : '') + '"><svg class="ta" viewBox="0 0 240 120" role="img" aria-label="' + caption.replace(/"/g, '&quot;') + '">' + svg + '</svg><figcaption>' + caption + '</figcaption></figure>';
+  return '<figure class="term-art' + (small ? ' small' : '') + '"><svg class="ta" viewBox="0 0 240 120" role="img" aria-label="' + caption.replace(/"/g, '&quot;') + '">' + scope(svg) + '</svg><figcaption>' + caption + '</figcaption></figure>';
 }
 /** Een kleine tekening zonder onderschrift, naast een tekst die hem al uitlegt. */
-export const artThumb = (svg: string): string => '<svg class="ta ta-thumb" viewBox="0 0 240 120" aria-hidden="true" focusable="false">' + svg + '</svg>';
+export const artThumb = (svg: string): string => '<svg class="ta ta-thumb" viewBox="0 0 240 120" aria-hidden="true" focusable="false">' + scope(svg) + '</svg>';
 /** De tekening bij een begrip, met onderschrift. Leeg als er (nog) geen is. */
 export function termArt(id: string, small = false): string {
   /* Een blokje (chip) heeft als tekening zijn pootjes. */

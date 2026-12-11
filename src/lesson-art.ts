@@ -282,6 +282,154 @@ const AI: Record<string, Art[]> = {
   ],
 };
 
+/* ---------- Van jouw computer naar je laptop, en Pc samenstellen ---------- */
+const cpu = (x: number, y: number, s = 40, label = 'CPU'): string => '<rect x="' + (x - s / 2) + '" y="' + (y - s / 2) + '" width="' + s + '" height="' + s + '" rx="4" class="chip"/><path d="M' + (x - s / 2 + 3) + ' ' + (y + s / 2 - 3) + 'l7 0-7-7z" class="gold"/>' + tx(x, y + 4, label, 'mid tiny chiptx');
+const ram = (x: number, y: number, w = 120, chips = 6): string => '<rect x="' + x + '" y="' + y + '" width="' + w + '" height="26" rx="2" class="pcb"/>' +
+  Array.from({ length: chips }, (_, i) => '<rect x="' + (x + 6 + i * ((w - 12) / chips)) + '" y="' + (y + 4) + '" width="' + ((w - 12) / chips - 4) + '" height="12" rx="1" class="chip"/>').join('') +
+  '<rect x="' + x + '" y="' + (y + 20) + '" width="' + w + '" height="6" class="goldpins"/><rect x="' + (x + w * 0.42) + '" y="' + (y + 20) + '" width="4" height="6" class="bg"/>';
+const ssd = (x: number, y: number): string => '<rect x="' + x + '" y="' + y + '" width="100" height="22" rx="2" class="pcb"/><rect x="' + (x + 12) + '" y="' + (y + 4) + '" width="26" height="14" rx="1" class="chip"/><rect x="' + (x + 44) + '" y="' + (y + 4) + '" width="26" height="14" rx="1" class="chip"/><rect x="' + (x + 94) + '" y="' + (y + 2) + '" width="6" height="18" class="goldpins"/>';
+const fan = (x: number, y: number, r = 26): string => '<circle cx="' + x + '" cy="' + y + '" r="' + r + '" class="part"/><g class="spin" style="transform-origin:' + x + 'px ' + y + 'px">' +
+  [0, 72, 144, 216, 288].map((a) => '<path d="M' + x + ' ' + y + 'q' + r * 0.5 + ' ' + -r * 0.2 + ' ' + r * 0.7 + ' ' + -r * 0.65 + 'q' + -r * 0.45 + ' ' + -r * 0.1 + ' ' + -r * 0.7 + ' ' + r * 0.65 + 'z" class="blade" transform="rotate(' + a + ' ' + x + ' ' + y + ')"/>').join('') + '</g><circle cx="' + x + '" cy="' + y + '" r="5" class="chip"/>';
+const mobo = (x: number, y: number, w: number, h: number): string => '<rect x="' + x + '" y="' + y + '" width="' + w + '" height="' + h + '" rx="4" class="mobo"/>' + '<path d="M' + (x + 10) + ' ' + (y + h - 12) + 'H' + (x + w - 10) + 'M' + (x + 10) + ' ' + (y + h - 20) + 'H' + (x + w - 40) + '" class="trace"/>';
+const PC: Record<string, Art[]> = {
+  'pc-processor': [
+    [['Een laptopprocessor doet hetzelfde als jouw computer: opdracht halen, uitvoeren, volgende.', 'A laptop processor does the same as your computer: fetch an instruction, run it, next.'],
+      ['①', '②', '③'].map((c, i) => '<rect x="' + (14 + i * 30) + '" y="44" width="26" height="26" rx="4" class="cell' + (i === 1 ? ' set' : '') + '"/>' + tx(27 + i * 30, 62, c, 'mid small')).join('') +
+      '<path d="M110 57h20m-6-6 6 6-6 6" class="arrow"/>' + cpu(170, 57, 50) + '<path d="M170 20a37 37 0 1 1-1 0" class="cycle-arrow"/>'],
+    [['Jouw tikker tikt één keer per seconde. Een laptop tikt drie tot vijf miljard keer per seconde (GHz).', 'Your ticker ticks once a second. A laptop ticks three to five billion times a second (GHz).'],
+      tx(10, 30, '1 Hz', 'small') + wire('M60 34H90V18H150V34H210') + tx(10, 86, '4 GHz', 'small one') + '<clipPath id="ta-clip-ghz"><rect x="60" y="66" width="176" height="30"/></clipPath><g clip-path="url(#ta-clip-ghz)"><g class="scroll">' +
+      wire('M60 90' + Array.from({ length: 30 }, () => 'h3V72h3V90').join('')) + '</g></g>'],
+    [['Jouw computer rekent met 8 bits tegelijk, een laptop met 64.', 'Your computer calculates with 8 bits at a time, a laptop with 64.'],
+      Array.from({ length: 8 }, (_, i) => '<rect x="' + (14 + i * 12) + '" y="26" width="9" height="14" rx="2" class="cell set"/>').join('') + tx(130, 38, '8 bit: 255', 'small') +
+      Array.from({ length: 64 }, (_, i) => '<rect x="' + (14 + (i % 32) * 6.8) + '" y="' + (62 + Math.floor(i / 32) * 12) + '" width="5" height="9" rx="1" class="cell set"/>').join('') + tx(120, 112, '64 bit: 18.446.744.073.709.551.615', 'mid tiny')],
+    [['In één processorchip zitten vaak 8 of meer kernen: elk een complete processor.', 'One processor chip often holds 8 or more cores: each a complete processor.'],
+      '<rect x="50" y="10" width="140" height="100" rx="6" class="chip"/>' + Array.from({ length: 8 }, (_, i) => '<rect x="' + (60 + (i % 4) * 32) + '" y="' + (22 + Math.floor(i / 4) * 44) + '" width="26" height="34" rx="3" class="core' + (i % 3 === 0 ? ' busy' : '') + '" style="animation-delay:' + i * 0.35 + 's"/>').join('')],
+    [['Een laptopprocessor heeft tientallen miljarden stroomdeurtjes, duizenden keren dunner dan een haar.', 'A laptop processor has tens of billions of valves, thousands of times thinner than a hair.'],
+      termSvg('transistor').replace(/<text[^>]*class="tx note"[^>]*>[^<]*<\/text>/, '') + tx(196, 64, '× 10.000.000.000', 'mid tiny one')],
+  ],
+  'pc-werkgeheugen': [
+    [['Jouw geheugenvakje: poortwachters houden elkaar vast zolang er stroom is (SRAM).', 'Your memory box: gatekeepers hold each other as long as there is power (SRAM).'], termSvg('latch')],
+    [['In een pc is elk bit een piepklein emmertje met één stroomdeurtje ervoor. Vol is 1, leeg is 0.', 'In a PC every bit is a tiny bucket with one valve in front of it. Full is 1, empty is 0.'],
+      [0, 1, 2, 3].map((i) => '<rect x="' + (24 + i * 52) + '" y="30" width="30" height="56" rx="4" class="part"/>' + (i % 2 ? '' : '<rect x="' + (26 + i * 52) + '" y="32" width="26" height="52" class="fill-level"/>') + tx(39 + i * 52, 106, i % 2 ? '0' : '1', 'mid small' + (i % 2 ? '' : ' one'))).join('')],
+    [['De emmertjes lekken. Daarom leest het geheugen ze steeds opnieuw uit en vult ze bij (verversen).', 'The buckets leak. That is why the memory keeps reading them and topping them up (refresh).'], (termSvg('lek') || '')],
+    [['Een reepje werkgeheugen (RAM, DDR5) met acht chips houdt 8, 16 of 32 gigabyte vast.', 'A stick of working memory (RAM, DDR5) with eight chips holds 8, 16 or 32 gigabytes.'],
+      ram(20, 40, 200, 8) + tx(120, 96, '16 GB = 128.000.000.000 bits', 'mid tiny')],
+  ],
+  'pc-opslag': [
+    [['Haal je de stroom weg, dan vergeet jouw computer alles. Opslag onthoudt het wel.', 'Take the power away and your computer forgets everything. Storage remembers.'],
+      turns([termSvg('register'), '<g opacity=".35">' + termSvg('register').replace(/class="cell set"/g, 'class="cell"').replace(/>1</g, '>0<') + '</g>' + tx(120, 30, L('stroom eraf', 'power off'), 'mid small bad')])],
+    [['Flash (SSD): elektronen zitten opgesloten in een ingepakt laagje en blijven daar jaren.', 'Flash (SSD): electrons are locked in a wrapped layer and stay there for years.'], floating(5, tx(222, 96, '0', 'mid big'))],
+    [['Een harde schijf bewaart bits als piepkleine magneetjes op een draaiende schijf.', 'A hard disk stores bits as tiny magnets on a spinning disk.'],
+      '<g class="spin slow" style="transform-origin:100px 60px"><circle cx="100" cy="60" r="50" class="platter"/>' + Array.from({ length: 12 }, (_, i) => '<rect x="96" y="14" width="8" height="5" class="' + (i % 3 ? 'magnet n' : 'magnet s') + '" transform="rotate(' + i * 30 + ' 100 60)"/>').join('') + '</g><circle cx="100" cy="60" r="8" class="chip"/>' +
+      '<path d="M220 100L130 22" class="arm"/><circle cx="220" cy="100" r="8" class="iron"/>'],
+    [['Opslag is honderden keren trager dan werkgeheugen. Daarom kopieert de laptop een programma eerst.', 'Storage is hundreds of times slower than working memory. So the laptop copies a program first.'],
+      ssd(10, 50) + '<path d="M116 61h24" class="arrow"/>' + ram(146, 48, 84, 4) + tx(60, 96, L('traag', 'slow'), 'mid small') + tx(188, 96, L('snel', 'fast'), 'mid small one') + '<g class="slide">' + packet(30, 30, 'app') + '</g>'],
+  ],
+  'pc-moederbord': [
+    [['Het moederbord is één groot prikbord: koperen lijntjes in de plaat zijn de draadjes.', 'The motherboard is one big board: copper lines in the plate are the wires.'],
+      mobo(20, 10, 200, 100) + cpu(80, 48, 36) + '<rect x="130" y="26" width="8" height="60" rx="1" class="slot"/><rect x="144" y="26" width="8" height="60" rx="1" class="slot"/>' + '<path d="M98 48H130M98 56H144" class="trace hot"/>'],
+    [['Processor in een voetje (socket), geheugen in sleuven, de SSD in een plat sleufje.', 'Processor in a socket, memory in slots, the SSD in a flat slot.'],
+      mobo(20, 10, 200, 100) + '<rect x="56" y="24" width="48" height="48" rx="3" class="socket"/>' + tx(80, 86, 'socket', 'mid tiny') +
+      '<rect x="130" y="20" width="8" height="64" rx="1" class="slot"/><rect x="144" y="20" width="8" height="64" rx="1" class="slot"/>' + tx(150, 96, 'RAM', 'mid tiny') + '<rect x="170" y="40" width="40" height="10" rx="2" class="slot"/>' + tx(190, 64, 'M.2', 'mid tiny')],
+    [['Ook hier gaan getallen over een bus: veel lijntjes tegelijk, miljarden keren per seconde.', 'Here too numbers travel over a bus: many lines at once, billions of times a second.'],
+      cpu(40, 60, 44) + Array.from({ length: 8 }, (_, i) => wire('M62 ' + (42 + i * 5) + 'H170', 'fine') + flow('M62 ' + (42 + i * 5) + 'H170', 'thin')).join('') + ram(170, 30, 60, 3)],
+    [['Een processor past alleen in zijn eigen voetje. Daarom staat bij elk onderdeel de socket.', 'A processor only fits its own socket. That is why every part lists its socket.'],
+      cpu(60, 60, 50, 'AM5') + '<rect x="140" y="35" width="56" height="56" rx="3" class="socket"/>' + tx(168, 106, 'LGA1700', 'mid tiny') + tx(120, 66, '✗', 'mid big bad')],
+  ],
+  'pc-voeding-en-warmte': [
+    [['De voeding maakt van 230 volt wisselstroom 12, 5 en 3,3 volt gelijkstroom.', 'The power supply turns 230 volts AC into 12, 5 and 3.3 volts DC.'],
+      tx(10, 40, '230 V ~', 'small') + '<path d="M10 60q10-20 20 0t20 0t20 0" class="w"/>' + '<rect x="84" y="30" width="64" height="60" rx="5" class="chip"/>' + tx(116, 64, 'PSU', 'mid small chiptx') +
+      ['12 V', '5 V', '3,3 V'].map((v, i) => wire('M148 ' + (44 + i * 16) + 'H180') + tx(186, 48 + i * 16, v, 'small')).join('')],
+    [['Spanning × stroom = vermogen (watt). Jouw computer: 1 watt. Een pc voor spelletjes: 500 watt.', 'Voltage × current = power (watts). Your computer: 1 watt. A gaming PC: 500 watts.'],
+      tx(120, 24, 'W = V × A', 'mid') + '<rect x="30" y="94" width="4" height="4" class="bar strong"/>' + tx(32, 112, '1 W', 'mid tiny') + '<rect x="150" y="38" width="40" height="60" rx="3" class="bar weak"/>' + tx(170, 112, '500 W', 'mid tiny')],
+    [['Bijna alle stroom die een chip gebruikt, wordt warmte.', 'Almost all the power a chip uses turns into heat.'],
+      cpu(120, 80, 50) + [0, 1, 2].map((i) => '<path d="M' + (100 + i * 20) + ' 50q-8-10 0-20t0-20" class="heat" style="animation-delay:' + i * 0.4 + 's"/>').join('')],
+    [['Een koeler met vinnen en een ventilator, met een dun laagje koelpasta ertussen.', 'A cooler with fins and a fan, with a thin layer of thermal paste in between.'],
+      cpu(60, 96, 40) + '<rect x="40" y="74" width="40" height="3" class="paste"/>' + Array.from({ length: 8 }, (_, i) => '<rect x="' + (32 + i * 7) + '" y="20" width="4" height="54" class="fin"/>').join('') + fan(170, 50, 34)],
+  ],
+  'pc-scherm-en-videokaart': [
+    [['Een laptopscherm heeft miljoenen puntjes (pixels), elk met een rood, groen en blauw lampje.', 'A laptop screen has millions of dots (pixels), each with a red, green and blue light.'],
+      ['M22 26h30', 'M56 30v26', 'M56 64v26', 'M22 94h30', 'M18 64v26', 'M18 30v26', 'M22 60h30'].map((d) => '<path d="' + d + '" class="seg lit"/>').join('') +
+      '<path d="M86 60h20m-6-6 6 6-6 6" class="arrow"/>' + Array.from({ length: 24 }, (_, i) => '<rect x="' + (120 + (i % 6) * 18) + '" y="' + (24 + Math.floor(i / 6) * 18) + '" width="5" height="14" class="sub r"/><rect x="' + (126 + (i % 6) * 18) + '" y="' + (24 + Math.floor(i / 6) * 18) + '" width="5" height="14" class="sub g"/><rect x="' + (132 + (i % 6) * 18) + '" y="' + (24 + Math.floor(i / 6) * 18) + '" width="5" height="14" class="sub b"/>').join('')],
+    [['Elk pixel is een paar getallen in het schermgeheugen. Het scherm leest dat steeds uit.', 'Every pixel is a few numbers in screen memory. The screen keeps reading it out.'],
+      codeLines(12, 22, ['255   0   0', '  0 255   0', '  0   0 255']) + '<path d="M120 50h20m-6-6 6 6-6 6" class="arrow"/>' + '<rect x="150" y="26" width="20" height="20" class="sub r"/><rect x="172" y="26" width="20" height="20" class="sub g"/><rect x="194" y="26" width="20" height="20" class="sub b"/>' + tx(182, 76, '1920 × 1080 × 3', 'mid tiny')],
+    [['Een processor heeft een paar sterke kernen, een videokaart (GPU) duizenden kleine.', 'A processor has a few strong cores, a graphics card (GPU) thousands of small ones.'],
+      '<rect x="10" y="20" width="80" height="80" rx="5" class="chip"/>' + Array.from({ length: 4 }, (_, i) => '<rect x="' + (18 + (i % 2) * 36) + '" y="' + (28 + Math.floor(i / 2) * 36) + '" width="30" height="30" rx="3" class="core"/>').join('') +
+      '<rect x="120" y="20" width="110" height="80" rx="5" class="chip"/>' + Array.from({ length: 160 }, (_, i) => '<rect x="' + (124 + (i % 16) * 6.6) + '" y="' + (24 + Math.floor(i / 16) * 7.4) + '" width="4.6" height="5.4" class="core busy" style="animation-delay:' + (i % 9) * 0.2 + 's"/>').join('') + tx(50, 114, 'CPU', 'mid tiny') + tx(175, 114, 'GPU', 'mid tiny')],
+    [['AI is een enorme berg keer- en plussommen: precies wat een videokaart goed kan.', 'AI is a huge pile of multiply and add sums: exactly what a graphics card is good at.'],
+      layers([3, 4, 4, 2], 20, 110) + '<path d="M150 60h14m-6-6 6 6-6 6" class="arrow"/>' + '<rect x="172" y="34" width="58" height="52" rx="5" class="chip"/>' + tx(201, 64, 'GPU', 'mid small chiptx')],
+  ],
+  'pc-opstarten': [
+    [['Bij het aanzetten begint de processor altijd op dezelfde vaste plek, net als jouw programmateller op 0.', 'When switched on, the processor always starts at the same fixed place, just like your program counter at 0.'],
+      Array.from({ length: 6 }, (_, i) => '<rect x="' + (20 + i * 34) + '" y="44" width="30" height="30" rx="4" class="cell' + (i === 0 ? ' set' : '') + '"/>' + tx(35 + i * 34, 64, String(i), 'mid small')).join('') + '<path d="M35 20v18m-6-6 6 6 6-6" class="arrow"/>'],
+    [['Op die plek zit de opstartchip (BIOS of UEFI). Hij test eerst of alles werkt.', 'At that place sits the startup chip (BIOS or UEFI). It first tests whether everything works.'],
+      mobo(20, 10, 200, 100) + '<rect x="60" y="40" width="40" height="30" rx="3" class="chip"/>' + tx(80, 59, 'BIOS', 'mid tiny chiptx') + ['CPU', 'RAM', 'SSD'].map((c, i) => tx(150, 40 + i * 20, c + ' ✓', 'small')).join('')],
+    [['De opstartchip laadt het besturingssysteem van de SSD in het werkgeheugen.', 'The startup chip loads the operating system from the SSD into working memory.'],
+      ssd(10, 70) + '<path d="M116 81h20" class="arrow"/>' + ram(140, 68, 90, 4) + '<rect x="70" y="16" width="100" height="34" rx="5" class="screen"/>' + tx(120, 38, 'Windows · macOS · Linux', 'mid tiny')],
+    [['Opstarten is een ketting: een klein programma start een groter, dat weer een groter.', 'Starting up is a chain: a small program starts a bigger one, which starts a bigger one again.'],
+      [[30, 10], [80, 16], [140, 24], [200, 32]].map(([x, h], i) => '<rect x="' + (x - h) + '" y="' + (60 - h) + '" width="' + h * 2 + '" height="' + h * 2 + '" rx="4" class="app a' + i + '"/>').join('')],
+  ],
+  'pc-samenstellen': [
+    [['Processor met koeler, moederbord, geheugen, opslag, voeding en kast. Een videokaart alleen als je hem nodig hebt.', 'Processor with cooler, motherboard, memory, storage, power supply and case. A graphics card only if you need it.'],
+      cpu(30, 34, 34) + fan(84, 34, 18) + mobo(120, 14, 50, 40) + ram(184, 22, 50, 3) + ssd(14, 80) + '<rect x="128" y="74" width="40" height="34" rx="3" class="chip"/>' + tx(148, 95, 'PSU', 'mid tiny chiptx') + '<rect x="186" y="66" width="44" height="50" rx="3" class="case"/>'],
+    [['Drie dingen moeten passen: socket, soort geheugen (DDR4 of DDR5) en de koeler.', 'Three things must fit: socket, type of memory (DDR4 or DDR5) and the cooler.'],
+      ['socket', 'DDR5', L('koeler', 'cooler')].map((c, i) => '<rect x="' + (12 + i * 76) + '" y="34" width="66" height="40" rx="6" class="bubble"/>' + tx(45 + i * 76, 58, c, 'mid tiny') + tx(45 + i * 76, 98, '✓', 'mid ok')).join('')],
+    [['Tel de watt op, plus 75 voor de rest, en kies een voeding die zo’n derde meer kan.', 'Add up the watts, plus 75 for the rest, and choose a power supply that can do about a third more.'],
+      '<rect x="30" y="70" width="40" height="30" class="app a0"/><rect x="30" y="40" width="40" height="30" class="app a1"/><rect x="30" y="28" width="40" height="12" class="app a5"/>' + tx(50, 114, L('nodig', 'needed'), 'mid tiny') +
+      '<rect x="150" y="10" width="40" height="90" class="bar strong"/>' + tx(170, 114, L('voeding', 'supply'), 'mid tiny') + '<path d="M80 28H140" class="w dash"/>' + tx(110, 22, '+⅓', 'mid small')],
+  ],
+  'pcb-veilig-beginnen': [
+    [['Een kruiskopschroevendraaier, een grote tafel, een bakje voor schroefjes en de handleiding.', 'A Phillips screwdriver, a big table, a tray for screws and the manual.'],
+      '<path d="M20 90L110 30" class="tool"/><path d="M20 90L46 72" class="handle"/>' + '<rect x="130" y="70" width="44" height="24" rx="6" class="tray"/>' + [0, 1, 2].map((i) => '<circle cx="' + (140 + i * 12) + '" cy="82" r="3" class="iron"/>').join('') + '<rect x="186" y="24" width="40" height="54" rx="3" class="paper"/>' + tx(206, 54, L('boekje', 'manual'), 'mid tiny')],
+    [['Een vonkje dat je niet voelt, kan een chip kapotmaken. Raak eerst kaal metaal van de kast aan.', 'A spark you can’t even feel can break a chip. First touch bare metal on the case.'],
+      '<rect x="120" y="14" width="100" height="96" rx="4" class="case"/>' + '<path d="M40 70q30-30 74-16" class="arm-skin"/>' + '<path d="M70 40l8 10-6 2 8 12" class="spark"/>'],
+    [['Pak latjes en kaarten aan de randen. De gouden contacten en de pootjes raak je niet aan.', 'Hold sticks and cards by the edges. Don’t touch the gold contacts or the pins.'],
+      ram(40, 50, 160, 6) + '<circle cx="40" cy="62" r="9" class="finger"/><circle cx="200" cy="62" r="9" class="finger"/>' + '<path d="M70 92H170" class="redflag"/>' + tx(120, 110, '✗', 'mid bad')],
+  ],
+  'pcb-processor-en-koeler': [
+    [['Zet de processor erin terwijl het moederbord nog op de doos ligt.', 'Put the processor in while the motherboard is still lying on its box.'],
+      '<rect x="30" y="74" width="180" height="34" rx="3" class="cardboard"/>' + mobo(40, 30, 160, 44) + '<rect x="90" y="36" width="32" height="32" rx="2" class="socket"/>'],
+    [['Leg het gouden driehoekje van de processor op dat van de voet en laat hem zakken, zonder duwen.', 'Line up the gold triangle on the processor with the one on the socket and lower it, without pushing.'],
+      '<rect x="70" y="64" width="100" height="44" rx="3" class="socket"/><path d="M74 104l9 0-9-9z" class="gold"/>' + '<g class="drop-in">' + cpu(120, 30, 44) + '</g>'],
+    [['Koelpasta zo groot als een erwt, in het midden. De koeler drukt het plat.', 'Thermal paste the size of a pea, in the middle. The cooler presses it flat.'],
+      cpu(120, 80, 60) + '<circle cx="120" cy="80" r="6" class="paste"/>' + '<rect x="80" y="14" width="80" height="22" rx="3" class="fin"/><path d="M120 40v14m-6-6 6 6 6-6" class="arrow"/>'],
+  ],
+  'pcb-geheugen-en-ssd': [
+    [['Twee latjes in verschillende kanalen (A en B): de processor haalt twee getallen tegelijk.', 'Two sticks in different channels (A and B): the processor fetches two numbers at once.'],
+      [0, 1, 2, 3].map((i) => '<rect x="' + (60 + i * 30) + '" y="14" width="12" height="90" rx="2" class="slot' + (i % 2 ? ' filled' : '') + '"/>' + tx(66 + i * 30, 116, ['A1', 'A2', 'B1', 'B2'][i], 'mid tiny')).join('')],
+    [['Het latje past maar één kant op: let op het inkepinkje en druk tot het klikt.', 'The stick fits only one way: mind the notch and press until it clicks.'],
+      '<g class="drop-in">' + ram(40, 20, 160, 6) + '</g>' + '<rect x="36" y="84" width="168" height="14" rx="2" class="slot"/><rect x="104" y="84" width="4" height="8" class="iron"/>' + tx(120, 116, L('klik!', 'click!'), 'mid small one')],
+    [['Een M.2-SSD schuif je schuin in zijn sleuf, druk je plat en zet je vast met een schroefje.', 'Slide an M.2 SSD into its slot at an angle, press it flat and fix it with a screw.'],
+      '<rect x="20" y="70" width="14" height="30" rx="2" class="slot"/>' + '<g transform="rotate(-18 34 84)">' + ssd(34, 74) + '</g>' + '<circle cx="146" cy="84" r="5" class="iron"/>'],
+  ],
+  'pcb-alles-in-de-kast': [
+    [['Afstandhouders houden het moederbord een paar millimeter boven het metaal van de kast.', 'Standoffs keep the motherboard a few millimetres above the metal of the case.'],
+      '<rect x="10" y="90" width="220" height="14" class="case"/>' + [40, 120, 200].map((x) => '<rect x="' + (x - 5) + '" y="74" width="10" height="16" class="standoff"/>').join('') + mobo(20, 54, 200, 20)],
+    [['De 24-pins stekker gaat naar het moederbord, de 8-pins naar de processor. Ze passen maar op één plek.', 'The 24-pin plug goes to the motherboard, the 8-pin to the processor. They only fit one way.'],
+      '<rect x="20" y="30" width="120" height="24" rx="3" class="plug"/>' + Array.from({ length: 12 }, (_, i) => '<rect x="' + (26 + i * 9.5) + '" y="34" width="6" height="6" class="pinhole"/><rect x="' + (26 + i * 9.5) + '" y="44" width="6" height="6" class="pinhole"/>').join('') + tx(80, 72, '24-pin', 'mid tiny') +
+      '<rect x="160" y="30" width="50" height="24" rx="3" class="plug"/>' + Array.from({ length: 4 }, (_, i) => '<rect x="' + (166 + i * 10.5) + '" y="34" width="6" height="6" class="pinhole"/><rect x="' + (166 + i * 10.5) + '" y="44" width="6" height="6" class="pinhole"/>').join('') + tx(185, 72, '8-pin', 'mid tiny')],
+    [['De kleine draadjes van de aan-knop en de lampjes gaan op een rijtje pinnetjes, volgens de handleiding.', 'The little wires from the power button and lights go on a row of pins, as the manual says.'],
+      Array.from({ length: 10 }, (_, i) => '<rect x="' + (60 + (i % 5) * 16) + '" y="' + (60 + Math.floor(i / 5) * 14) + '" width="6" height="6" class="goldpins"/>').join('') +
+      ['PWR', 'RST', 'LED'].map((c, i) => wire('M' + (63 + i * 32) + ' 60V' + (20 + i * 6)) + tx(63 + i * 32 + 14, 24 + i * 6, c, 'tiny')).join('')],
+  ],
+  'pcb-de-eerste-keer-aan': [
+    [['Eerst kaal testen: alleen scherm, toetsenbord en stroom. Dan zie je het logo of de BIOS.', 'First a bare test: only screen, keyboard and power. Then you see the logo or the BIOS.'],
+      '<rect x="120" y="14" width="100" height="66" rx="4" class="screen"/>' + tx(170, 52, 'BIOS', 'mid small') + mobo(14, 60, 80, 50) + '<rect x="110" y="92" width="110" height="20" rx="3" class="part"/>'],
+    [['Vier lampjes: CPU, DRAM, VGA en BOOT. Blijft er één branden, dan zit daar het probleem.', 'Four lights: CPU, DRAM, VGA and BOOT. If one stays on, that is where the problem is.'],
+      ['CPU', 'DRAM', 'VGA', 'BOOT'].map((c, i) => lamp(40 + i * 54, 50, i === 1 ? 'blink' : false, 10) + tx(40 + i * 54, 86, c, 'mid tiny')).join('')],
+    [['In de BIOS: kijk of alles gevonden is en zet het geheugenprofiel (XMP of EXPO) aan.', 'In the BIOS: check that everything was found and turn on the memory profile (XMP or EXPO).'],
+      '<rect x="20" y="10" width="200" height="100" rx="4" class="code"/>' + ['CPU     ✓', 'RAM 32GB ✓', 'SSD 1TB ✓', 'XMP  [AAN]'].map((c, i) => tx(36, 34 + i * 20, i === 3 ? L(c, 'XMP  [ON]') : c, 'small codetx')).join('')],
+  ],
+  'pcb-besturingssysteem-erop': [
+    [['Je nieuwe SSD is leeg: de opstartchip vindt niets om te starten.', 'Your new SSD is empty: the startup chip finds nothing to start.'],
+      ssd(30, 50) + tx(80, 40, L('leeg', 'empty'), 'mid small') + lamp(190, 60, true, 12) + tx(190, 92, 'BOOT', 'mid tiny')],
+    [['Op een andere computer maak je een opstart-stick. Daarmee start je de nieuwe pc.', 'On another computer you make a boot stick. You start the new PC with it.'],
+      device(50, 50, '') + '<path d="M80 60h30" class="arrow"/>' + '<rect x="116" y="48" width="50" height="22" rx="5" class="part"/><rect x="166" y="52" width="16" height="14" class="usb"/>' + '<path d="M190 60h14" class="arrow"/>' + '<rect x="206" y="36" width="26" height="50" rx="3" class="case"/>'],
+    [['Daarna updates en drivers: kleine programma’s die vertellen hoe je wifi, geluid en videokaart werken.', 'Then updates and drivers: small programs that explain how your Wi-Fi, sound and graphics card work.'],
+      ['wifi', L('geluid', 'sound'), 'GPU'].map((c, i) => '<rect x="' + (14 + i * 76) + '" y="40" width="64" height="34" rx="6" class="appicon"/>' + tx(46 + i * 76, 61, c, 'mid tiny chiptx') + tx(46 + i * 76, 98, '✓', 'mid ok')).join('')],
+  ],
+};
+
 /** Kleine tekeningen bij de stappen van Maak het zelf. */
 const MAKE: Record<string, string[]> = {
   'diep-een-stroomrem-van-potlood': [
@@ -305,7 +453,7 @@ const MAKE: Record<string, string[]> = {
 };
 
 /** De tekening bij uitlegkaart n van een kijkles, met onderschrift. Leeg als er geen is. */
-const CARDS: Record<string, Art[]> = { ...DIEP, ...NET, ...AI };
+const CARDS: Record<string, Art[]> = { ...DIEP, ...NET, ...AI, ...PC };
 export function lessonArt(slug: string, n: number): string {
   const a = CARDS[slug]?.[n];
   return a ? artFigure(lang === 'en' ? a[0][1] : a[0][0], a[1]) : '';
