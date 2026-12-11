@@ -1,0 +1,190 @@
+/**
+ * Van opdracht tot AI: de proefjes op het scherm. Het lesscherm zelf is renderKijkLesson uit pc.ts.
+ * De teksten staan in content/ai-lessen.ts, de rekenregels in ai-core.ts.
+ */
+import { AI_CHAPTER, AI_LESSONS } from './content/ai-lessen';
+import type { Words } from './content/pc-lessen';
+import { AI_PROGRAM, BIKE, CORPUS, INPUTS3, LEARN_START, MUSIC_WAIT, SORT_TASKS, bestQuantum, bigrams, compile, firstWords, fires, followers, learnStep, learnedRight, majority, neuronSum, osStats, runLines, runProgram, schedule, setCode, type Bin, type Op, type Task } from './ai-core';
+import { CODES } from './cpu8';
+import { icon } from './icons';
+import { lang, t } from './i18n';
+import { renderKijkLesson, type KijkSet, type Widget } from './pc';
+import './ai.css';
+
+const w = (x: Words): string => x[lang === 'en' ? 1 : 0];
+const opName = (code: number, arg: number): string => t(CODES[code]) + ([1, 2, 3, 4, 6, 7].includes(code) ? ' ' + t('plek') + ' ' + arg : '');
+const stepper = (key: string, v: number, label: string): string => '<span class="stepper" role="group" aria-label="' + label + '"><button type="button" data-dn="' + key + '" aria-label="' + t('Minder') + '">' + icon('minus') + '</button><b>' + v + '</b><button type="button" data-up="' + key + '" aria-label="' + t('Meer') + '">' + icon('plus') + '</button></span>';
+const TASK_NAMES = (): Record<Task, string> => ({ muziek: t('Muziek'), browser: t('Browser'), download: t('Download'), wissel: t('Wissel') });
+
+const WIDGETS: Record<string, Widget> = {
+  compile: {
+    html: () => '<div class="ai-sum" data-sum></div><ol class="ai-prog" data-prog></ol><p class="pc-big" data-out></p>',
+    mount: (root, done) => {
+      const nums = [30, 12, 5], ops: Op[] = ['+', '-'];
+      const draw = (focus?: string) => {
+        root.querySelector('[data-sum]')!.innerHTML = '<code>' + t('toon') + '</code> ' + nums.map((n, i) => (i ? '<button type="button" class="chip ai-op" data-op="' + (i - 1) + '" aria-label="' + t('Wissel plus en min') + '">' + (ops[i - 1] === '+' ? '+' : '−') + '</button>' : '') + stepper('n' + i, n, t('Getal ') + (i + 1))).join('');
+        const lines = compile(nums, ops), r = runLines(lines);
+        root.querySelector('[data-prog]')!.innerHTML = lines.map((l) => '<li><span class="n">' + l.place + '</span><span>' + (l.data ? t('Getal') + ' ' + l.value : opName(l.code, l.arg)) + '</span><b>' + l.value + '</b></li>').join('');
+        root.querySelector('[data-out]')!.innerHTML = t('De computer van Schakel laat zien: ') + '<b>' + r.out + '</b>';
+        if (focus) root.querySelector<HTMLElement>('[data-' + focus + ']')?.focus();
+        if (r.out === 42 && nums.every((n) => n > 0)) done();
+      };
+      root.onclick = (e) => {
+        const b = (e.target as HTMLElement).closest<HTMLElement>('button');
+        if (!b) return;
+        const d = b.dataset;
+        if (d.op) { ops[+d.op] = ops[+d.op] === '+' ? '-' : '+'; draw('op="' + d.op + '"'); }
+        else if (d.up || d.dn) { const i = +(d.up ?? d.dn)!.slice(1); nums[i] = Math.max(0, Math.min(99, nums[i] + (d.up ? 1 : -1))); draw((d.up ? 'up' : 'dn') + '="n' + i + '"'); }
+      };
+      draw();
+    },
+  },
+  os: {
+    html: () => '<label class="field pc-range"><span>' + t('Tikken per beurt') + ': <b data-q></b></span><input type="range" min="1" max="6" step="1" value="4" data-quantum></label>' +
+      '<div class="ai-line" data-line aria-hidden="true"></div><p class="ai-legend">' + (['muziek', 'browser', 'download', 'wissel'] as Task[]).map((k) => '<span><i class="t-' + k + '"></i>' + TASK_NAMES()[k] + '</span>').join('') + '</p><p data-os-say role="status"></p>',
+    mount: (root, done) => {
+      const input = root.querySelector<HTMLInputElement>('[data-quantum]')!, best = bestQuantum();
+      const show = () => {
+        const q = +input.value, line = schedule(q), s = osStats(line), names = TASK_NAMES();
+        root.querySelector('[data-q]')!.textContent = String(q);
+        root.querySelector('[data-line]')!.innerHTML = line.map((x) => '<i class="t-' + x + '" title="' + names[x] + '"></i>').join('');
+        root.querySelector('[data-os-say]')!.innerHTML = (s.wait > MUSIC_WAIT ? '<b class="bad">' + t('De muziek hapert') + '</b>: ' + t('hij wacht ') + s.wait + t(' tikken.') : '<b class="ok">' + t('De muziek loopt door') + '</b>: ' + t('hij wacht hooguit ') + s.wait + t(' tikken.')) +
+          ' ' + s.switches + t(' wissels; ') + Math.round(s.useful * 100) + t('% van de tikken is nuttig werk.');
+        if (q === best) done();
+      };
+      input.oninput = show; show();
+    },
+  },
+  neuron: {
+    html: () => '<div class="ai-knobs" data-knobs></div><table class="ai-table" data-table></table><p data-neuron-say role="status"></p>',
+    mount: (root, done) => {
+      const wt = [1, 1, 1], th = { v: 3 };
+      const draw = (focus?: string) => {
+        root.querySelector('[data-knobs]')!.innerHTML = wt.map((v, i) => '<label><span>' + t('Gewicht ') + 'ABC'[i] + '</span>' + stepper('w' + i, v, t('Gewicht ') + 'ABC'[i]) + '</label>').join('') + '<label><span>' + t('Drempel') + '</span>' + stepper('th', th.v, t('Drempel')) + '</label>';
+        let right = 0;
+        root.querySelector('[data-table]')!.innerHTML = '<thead><tr><th>A</th><th>B</th><th>C</th><th>' + t('Som') + '</th><th>' + t('Neuron') + '</th><th>' + t('Doel') + '</th></tr></thead><tbody>' + INPUTS3.map((x) => {
+          const yes = fires(x, wt, th.v), want = majority(x), ok = yes === want;
+          if (ok) right++;
+          return '<tr class="' + (ok ? 'ok' : 'bad') + '"><td>' + x.join('</td><td>') + '</td><td>' + neuronSum(x, wt) + '</td><td>' + (yes ? t('ja') : t('nee')) + '</td><td>' + (want ? t('ja') : t('nee')) + ' ' + (ok ? '✓' : '✗') + '</td></tr>';
+        }).join('') + '</tbody>';
+        root.querySelector('[data-neuron-say]')!.textContent = right + t(' van 8 standen kloppen.');
+        if (focus) root.querySelector<HTMLElement>('[data-' + focus + ']')?.focus();
+        if (right === 8) done();
+      };
+      root.onclick = (e) => {
+        const b = (e.target as HTMLElement).closest<HTMLElement>('button');
+        if (!b || !(b.dataset.up || b.dataset.dn)) return;
+        const key = (b.dataset.up ?? b.dataset.dn)!, d = b.dataset.up ? 1 : -1;
+        if (key === 'th') th.v = Math.max(0, Math.min(6, th.v + d)); else { const i = +key.slice(1); wt[i] = Math.max(-2, Math.min(3, wt[i] + d)); }
+        draw((b.dataset.up ? 'up' : 'dn') + '="' + key + '"');
+      };
+      draw();
+    },
+  },
+  learn: {
+    html: () => '<p class="pc-big" data-weights></p><table class="ai-table" data-table></table><div class="row"><button type="button" class="btn primary" data-step>' + icon('step') + t('Leer één voorbeeld') + '</button><button type="button" class="btn" data-round>' + icon('next') + t('Leer een hele ronde') + '</button><button type="button" class="btn" data-restart>' + icon('undo') + t('Begin opnieuw') + '</button></div><p data-learn-say role="status"></p>',
+    mount: (root, done) => {
+      let l = LEARN_START, last = -1;
+      const yn = (b: boolean) => (b ? t('ja') : t('nee'));
+      const draw = () => {
+        root.querySelector('[data-weights]')!.innerHTML = t('Gewichten') + ': ' + t('zon') + ' <b>' + l.w[0] + '</b>, ' + t('warm') + ' <b>' + l.w[1] + '</b>, ' + t('regen') + ' <b>' + l.w[2] + '</b> · ' + t('drempel') + ' <b>' + l.threshold + '</b>';
+        const ok = learnedRight(l);
+        root.querySelector('[data-table]')!.innerHTML = '<thead><tr><th>' + t('zon') + '</th><th>' + t('warm') + '</th><th>' + t('regen') + '</th><th>' + t('Gok') + '</th><th>' + t('Fietsen?') + '</th></tr></thead><tbody>' +
+          BIKE.map((ex, i) => '<tr class="' + (ok[i] ? 'ok' : 'bad') + (i === last ? ' cur' : '') + '"><td>' + ex.x.join('</td><td>') + '</td><td>' + yn(fires(ex.x, l.w, l.threshold)) + '</td><td>' + yn(ex.yes) + ' ' + (ok[i] ? '✓' : '✗') + '</td></tr>').join('') + '</tbody>';
+        const n = ok.filter(Boolean).length;
+        root.querySelector('[data-learn-say]')!.textContent = n + t(' van 7 voorbeelden kloppen') + (l.steps ? t(', na ') + l.steps + t(' stapjes leren.') : '.');
+        if (n === 7) done();
+      };
+      root.onclick = (e) => {
+        const b = (e.target as HTMLElement).closest<HTMLElement>('button');
+        if (!b) return;
+        if ('step' in b.dataset) { last = l.next; l = learnStep(l); }
+        else if ('round' in b.dataset) for (let k = 0; k < BIKE.length; k++) { last = l.next; l = learnStep(l); }
+        else if ('restart' in b.dataset) { l = LEARN_START; last = -1; }
+        draw();
+      };
+      draw();
+    },
+  },
+  words: {
+    html: () => '<label class="field"><span>' + t('Eerste woord') + '</span><select data-first></select></label><p class="pc-big ai-sentence" data-sentence aria-live="polite"></p><div class="row" data-next></div>' +
+      '<div class="row"><button type="button" class="btn primary" data-pick>' + icon('next') + t('Laat het model kiezen') + '</button><button type="button" class="btn" data-restart>' + icon('undo') + t('Begin opnieuw') + '</button></div><p class="note" data-words-say></p>',
+    mount: (root, done) => {
+      const lines = CORPUS.map(w), model = bigrams(lines), firsts = firstWords(lines), select = root.querySelector<HTMLSelectElement>('[data-first]')!;
+      select.innerHTML = firsts.map((x) => '<option>' + x + '</option>').join('');
+      let words = [firsts[0]];
+      const ended = () => words[words.length - 1] === '.' || words.length >= 14;
+      const draw = () => {
+        root.querySelector('[data-sentence]')!.textContent = words.join(' ').replace(' .', '.');
+        const f = ended() ? [] : followers(model, words[words.length - 1]), total = f.reduce((s, [, n]) => s + n, 0);
+        root.querySelector('[data-next]')!.innerHTML = f.map(([x, n]) => '<button type="button" class="chip" data-word="' + x + '">' + (x === '.' ? t('punt') : x) + ' <small>' + Math.round((n / total) * 100) + '%</small></button>').join('');
+        root.querySelector<HTMLButtonElement>('[data-pick]')!.disabled = ended();
+        const count = words.filter((x) => x !== '.').length;
+        root.querySelector('[data-words-say]')!.textContent = ended() ? count + t(' woorden. Het model las nooit wat waar is, alleen wat vaak na elkaar komt.') : t('Kies zelf een woord, of laat het model het vaakste woord kiezen.');
+        if (ended() && count >= 6) done();
+      };
+      select.onchange = () => { words = [select.value]; draw(); };
+      root.onclick = (e) => {
+        const b = (e.target as HTMLElement).closest<HTMLElement>('button');
+        if (!b) return;
+        if (b.dataset.word) words.push(b.dataset.word);
+        else if ('pick' in b.dataset && !ended()) words.push(followers(model, words[words.length - 1])[0]?.[0] ?? '.');
+        else if ('restart' in b.dataset) words = [select.value];
+        draw();
+      };
+      draw();
+    },
+  },
+  check: {
+    html: () => '<ol class="ai-prog" data-prog></ol><div class="row"><button type="button" class="btn primary" data-run>' + icon('play') + t('Laat lopen') + '</button></div><p class="pc-big" data-out role="status"></p>',
+    mount: (root, done) => {
+      let prog = [...AI_PROGRAM];
+      const draw = () => {
+        root.querySelector('[data-prog]')!.innerHTML = prog.map((v, i) => '<li><span class="n">' + i + '</span>' + (i < 4 ?
+          '<select data-line="' + i + '" aria-label="' + t('Opdracht op plek ') + i + '">' + [1, 2, 3, 5, 0].map((c) => '<option value="' + c + '"' + (v >> 4 === c ? ' selected' : '') + '>' + t(CODES[c]) + '</option>').join('') + '</select><span>' + ([1, 2, 3].includes(v >> 4) ? t('plek') + ' ' + (v & 15) : '') + '</span>' :
+          '<span>' + t('Getal') + '</span><span></span>') + '<b>' + v + '</b></li>').join('');
+      };
+      root.onchange = (e) => { const s = (e.target as HTMLElement).closest<HTMLSelectElement>('[data-line]'); if (s) { prog = setCode(prog, +s.dataset.line!, +s.value); draw(); root.querySelector<HTMLElement>('[data-line="' + s.dataset.line + '"]')?.focus(); root.querySelector('[data-out]')!.textContent = ''; } };
+      root.onclick = (e) => {
+        const b = (e.target as HTMLElement).closest<HTMLElement>('[data-run]');
+        if (!b) return;
+        const r = runProgram(prog);
+        root.querySelector('[data-out]')!.innerHTML = t('Uitgang: ') + '<b>' + r.out + '</b>. ' + (r.out === 42 ? t('Klopt: 30 + 12 = 42.') : t('Je vroeg 30 + 12. Welke regel doet iets anders?'));
+        if (r.out === 42 && r.halted) done();
+      };
+      draw();
+    },
+  },
+  sort: {
+    html: () => '<ul class="ai-sort" data-sort></ul><div class="row"><button type="button" class="btn primary" data-check>' + icon('check') + t('Kijk na') + '</button></div><p data-sort-say role="status"></p>',
+    mount: (root, done) => {
+      const pick: (Bin | undefined)[] = SORT_TASKS.map(() => undefined);
+      let marked = false;
+      const bins = (): [Bin, string, string][] => [['ai', 'star', t('AI doet het')], ['check', 'search', t('Controleer')], ['niet', 'lock', t('Niet delen')]];
+      const draw = (focus?: string) => {
+        root.querySelector('[data-sort]')!.innerHTML = SORT_TASKS.map((task, i) => '<li class="' + (marked && pick[i] ? (pick[i] === task.bin ? 'ok' : 'bad') : '') + '"><span>' + w(task.what) + '</span><span class="ai-bins" role="group" aria-label="' + w(task.what) + '">' +
+          bins().map(([b, ic, label]) => '<button type="button" class="chip" data-bin="' + i + ':' + b + '" aria-pressed="' + (pick[i] === b) + '">' + icon(ic) + label + '</button>').join('') + '</span></li>').join('');
+        if (focus) root.querySelector<HTMLElement>('[data-bin="' + focus + '"]')?.focus();
+      };
+      root.onclick = (e) => {
+        const b = (e.target as HTMLElement).closest<HTMLElement>('button');
+        if (!b) return;
+        if (b.dataset.bin) { const [i, bin] = b.dataset.bin.split(':'); pick[+i] = bin as Bin; marked = false; root.querySelector('[data-sort-say]')!.textContent = ''; draw(b.dataset.bin); }
+        else if ('check' in b.dataset) {
+          marked = true; draw();
+          const right = SORT_TASKS.filter((x, i) => pick[i] === x.bin).length;
+          root.querySelector('[data-sort-say]')!.textContent = right === SORT_TASKS.length ? t('Alles goed. AI helpt, jij blijft opletten.') : right + t(' van ') + SORT_TASKS.length + t(' goed. Kijk nog eens naar de rode.');
+          if (right === SORT_TASKS.length) done();
+        }
+      };
+      draw();
+    },
+  },
+};
+
+const AI_SET: KijkSet = {
+  lessons: AI_LESSONS, chapter: AI_CHAPTER, home: '#pad-ai', widgets: WIDGETS,
+  cover: () => '',
+  end: t('Je hebt het hele pad gedaan. Vraag Sam nu eens om een programma voor je bordje, en test het zelf voordat je het gebruikt.'),
+};
+export const renderAiLesson = (slug: string): void => renderKijkLesson(AI_SET, slug);

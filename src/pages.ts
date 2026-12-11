@@ -22,11 +22,10 @@ import { monthCard } from './samen';
 import { kits } from './kits';
 import { dateText, shops } from './content/catalogus';
 import { applyExtra, priceChanges, readShareCode, seenKey, shareCode, shippingCost, cartLink, choicesOf, filterPlan, groupPlan, orderList, partKind, planOrder, quickOrder, type Kind, type OrderFilter, type PlanLine, type ShopMode } from './order';
-import { PC_CHAPTER_ID } from './content/pc-lessen';
 import { setLevel, lessonGuide, $, C, LOG, VERSION, doneCount, euro, exportCode, icon, importCode, uiIcon, install, nextLesson, save, store, view, type Store } from './shared';
 import { lang, setLang, t } from './i18n';
 import { LEVELS, levelName, levelOf } from './levels';
-import { PATHS, type PathDef, STATUS_ORDER, currentPath, lessonStatus, pathItems, pathOf, pathProgress, statusName, type LessonStatus, type PathItem, type PathProgress } from './paths';
+import { KIJK, PATHS, type PathDef, STATUS_ORDER, currentPath, lessonStatus, pathItems, pathOf, pathProgress, statusName, type LessonStatus, type PathItem, type PathProgress } from './paths';
 import { highlightMotion, motionMark, motionSnapshot } from './learning-motion';
 import { accountsOn } from './schakel-account';
 
@@ -99,7 +98,7 @@ export function pathCard(p: PathDef): string {
   const pr = pathProgress(C, store, p), started = pr.done + pr.started > 0;
   return '<li><a href="#pad-' + p.key + '" class="path-card pad-' + p.key + '"><span class="path-card-art">' + pathArt(p.key) + (p.key === 'computer' ? '<span class="pill tip">' + t('Begin hier') + '</span>' : '') + '</span>' +
     '<span class="path-card-body"><b>' + p.title + '</b><small>' + p.sub + '</small>' +
-    '<span class="path-card-meta">' + (started ? ring(pr.share, progressLine(pr), p.key) + '<span>' + progressLine(pr) + '</span>' : '<span>' + pr.total + t(' lessen') + ' · ' + (p.code ? t('met blokken en Python') : t('met prikbord en lampjes')) + '</span>') + '</span></span>' +
+    '<span class="path-card-meta">' + (started ? ring(pr.share, progressLine(pr), p.key) + '<span>' + progressLine(pr) + '</span>' : '<span>' + pr.total + t(' lessen') + ' · ' + (p.code ? t('met blokken en Python') : p.key === 'ai' ? t('met proefjes op het scherm') : t('met prikbord en lampjes')) + '</span>') + '</span></span>' +
     '<span class="path-card-go" aria-hidden="true">' + btnIcon('next') + '</span></a></li>';
 }
 
@@ -260,8 +259,8 @@ export function renderPath(key: string, selected?: number): void {
     return { id: ch.key, icon: ch.icon, title: ch.title, sub: ch.sub, done: ls.filter((l) => store.done[l.slug]).length, total: ls.length,
       rows: ls.map((l) => '<li><a href="' + l.href + '" class="' + (store.done[l.slug] ? 'done' : '') + (l === next ? ' is-next' : '') + '"><span class="n">' + (store.done[l.slug] ? '✓' : items.indexOf(l) + 1) + '</span><span><b>' + l.title + '</b><small>' + l.goal + '</small>' + statusChip(l.slug) + '</span></a></li>').join('') };
   }) : p.chapters.map((id) => C.chapters.find((c) => c.id === id)!).map((ch) => {
-    if (ch.id === PC_CHAPTER_ID) {
-      /* Van jouw computer naar je laptop: kijklessen met hun bouwles ertussen. */
+    if (KIJK.some((k) => k.id === ch.id)) {
+      /* Kijklessen met hun bouwles ertussen. */
       const ls = items.filter((l) => l.chapter.key === String(ch.id));
       return { id: String(ch.id), icon: ch.icon, title: ch.title, sub: ch.sub, done: ls.filter((l) => store.done[l.slug]).length, total: ls.length,
         rows: ls.map((l, k) => '<li><a href="' + l.href + '" class="' + (store.done[l.slug] ? 'done' : '') + (l.slug === next.slug ? ' is-next' : '') + '">' + (l.lesson ? lessonThumb(l.lesson) : '<span class="lthumb" aria-hidden="true">' + icon(ch.icon) + '</span>') +

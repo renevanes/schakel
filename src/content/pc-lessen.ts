@@ -18,15 +18,15 @@ export interface PcLesson {
   goal: Words;
   /** Wat je hier leert, in één zin. */
   learn: Words;
-  /** Waar dit onderdeel op het moederbord zit. */
-  spot: BoardSpot;
+  /** Waar dit onderdeel op het moederbord zit (alleen bij de pc-lessen). */
+  spot?: BoardSpot;
   /** Een bouwles met een proefje op het prikbord bij deze les (slug). Hij staat in het pad direct na deze les. */
   bouw?: string;
   /** De bouwles waarin je dit zelf maakte (slug), en wat je toen bouwde. */
   built?: { slug: string; what: Words };
   cards: PcCard[];
   /** Het proefje, met de opdracht erbij. */
-  widget: { w: PcWidget; h: Words; p: Words; goal: Words };
+  widget: { w: string; h: Words; p: Words; goal: Words };
   quiz: PcQuestion[];
 }
 

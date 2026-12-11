@@ -3,7 +3,7 @@
  * Zelfde opbouw als de andere lessen: voorblad, uitleg, een proefje op het scherm, vragen en klaar.
  * De teksten staan in content/pc-lessen.ts, de rekenregels van de proefjes in pc-core.ts.
  */
-import { BOARD_SPOTS, PC_CHAPTER, PC_LESSONS, findPcLesson, type BoardSpot, type PcLesson, type PcWidget, type Words } from './content/pc-lessen';
+import { BOARD_SPOTS, PC_CHAPTER, PC_LESSONS, type BoardSpot, type PcLesson, type PcWidget, type Words } from './content/pc-lessen';
 import { BOOT_START, BOOT_STEPS, PC_OPTIONS, PC_START, bootRight, checkPc, leak, levelsOf, readBit, refresh, valueOf, yearsAtOneTick, type PcPick, type PcSlot } from './pc-core';
 import { answerButton, icon } from './icons';
 import { lang, t } from './i18n';
@@ -36,8 +36,11 @@ export function boardSvg(hl?: BoardSpot, live = false, seen: Set<BoardSpot> = ne
 }
 
 /** Een proefje: html om neer te zetten en mount om het te laten werken. done wordt aangeroepen als het doel gehaald is. */
-type Mount = (root: HTMLElement, done: () => void) => void;
-const WIDGETS: Record<PcWidget, { html: () => string; mount: Mount }> = {
+export type Mount = (root: HTMLElement, done: () => void) => void;
+export interface Widget { html: () => string; mount: Mount }
+/** Een reeks kijklessen met eigen proefjes: Van jouw computer naar je laptop, of Van opdracht tot AI. */
+export interface KijkSet { lessons: PcLesson[]; chapter: { title: Words }; home: string; widgets: Record<string, Widget>; cover: (L: PcLesson) => string; end: string }
+const WIDGETS: Record<PcWidget, Widget> = {
   speed: {
     html: () => '<label class="field pc-range"><span>' + t('Een laptop tikt met') + ' <b data-ghz>3</b> GHz</span><input type="range" min="1" max="5" step="0.5" value="3" data-speed></label><p class="pc-big" data-years></p>',
     mount: (root, done) => {
@@ -196,11 +199,18 @@ const WIDGETS: Record<PcWidget, { html: () => string; mount: Mount }> = {
 
 type Screen = { kind: 'doel' | 'uitleg' | 'probeer' | 'vraag' | 'klaar'; n: number };
 
-export function renderPcLesson(slug: string): void {
-  const L = findPcLesson(slug);
-  if (!L) { location.replace('#pad-computer'); return; }
+const PC_SET: KijkSet = {
+  lessons: PC_LESSONS, chapter: PC_CHAPTER, home: '#pad-computer', widgets: WIDGETS,
+  cover: (L) => (L.spot ? boardSvg(L.spot) + '<p class="note">' + w(BOARD_SPOTS[L.spot].name) + '</p>' : ''),
+  end: t('Je hebt nu elk onderdeel van een pc gezien. Wil je verder bouwen? In het pad Computer bouwen staan nog de extra lessen Eigen chips.'),
+};
+export const renderPcLesson = (slug: string): void => renderKijkLesson(PC_SET, slug);
+
+export function renderKijkLesson(set: KijkSet, slug: string): void {
+  const L = set.lessons.find((x) => x.slug === slug);
+  if (!L) { location.replace(set.home); return; }
   (store.started ??= {})[L.slug] = Date.now(); save();
-  const i = PC_LESSONS.indexOf(L), next = PC_LESSONS[i + 1], home = '#pad-computer';
+  const i = set.lessons.indexOf(L), next = set.lessons[i + 1], home = set.home;
   const built = L.built ? C.lessons.find((l) => l.slug === L.built!.slug) : undefined;
   const screens: Screen[] = [{ kind: 'doel', n: 0 }, ...L.cards.map((_, n) => ({ kind: 'uitleg' as const, n })), { kind: 'probeer', n: 0 }, ...L.quiz.map((_, n) => ({ kind: 'vraag' as const, n })), { kind: 'klaar', n: 0 }];
   const groups: PhaseGroup[] = [
@@ -231,16 +241,16 @@ export function renderPcLesson(slug: string): void {
   const body = (s: Screen): string => {
     switch (s.kind) {
       case 'doel':
-        return '<div class="les-cover"><div class="cover-text stack"><div class="row pills"><span class="pill">' + w(PC_CHAPTER.title) + '</span><span class="pill">' + t('Les ') + (i + 1) + t(' van ') + PC_LESSONS.length + '</span>' + (store.done[L.slug] ? '<span class="pill ok">' + t('Klaar') + '</span>' : '') + '</div>' +
+        return '<div class="les-cover"><div class="cover-text stack"><div class="row pills"><span class="pill">' + w(set.chapter.title) + '</span><span class="pill">' + t('Les ') + (i + 1) + t(' van ') + set.lessons.length + '</span>' + (store.done[L.slug] ? '<span class="pill ok">' + t('Klaar') + '</span>' : '') + '</div>' +
           '<h1>' + w(L.title) + '</h1><p class="lead">' + w(L.goal) + '</p><p class="learn-line"><b>' + t('Dit leer je: ') + '</b>' + w(L.learn) + '</p>' +
           '<div class="cover-start stack"><button class="btn primary big" type="button" data-go="1">' + icon('play') + (store.done[L.slug] ? t('Doe de les opnieuw') : t('Start de les')) + '</button><div class="pace-slot">' + paceCard() + '</div></div></div>' +
-          '<div class="cover-media">' + boardSvg(L.spot) + '<p class="note">' + w(BOARD_SPOTS[L.spot].name) + '</p></div></div>' + builtCard();
+          '<div class="cover-media">' + set.cover(L) + '</div></div>' + builtCard();
       case 'uitleg': {
         const c = L.cards[s.n];
         return '<div class="card stack"><h2 tabindex="-1">' + w(c.h) + '</h2><p>' + w(c.p) + '</p></div>' + (s.n === 0 ? builtCard() : '');
       }
       case 'probeer':
-        return '<div class="card stack"><h2 tabindex="-1">' + w(L.widget.h) + '</h2><p>' + w(L.widget.p) + '</p><div class="pc-widget" data-widget>' + WIDGETS[L.widget.w].html() + '</div>' +
+        return '<div class="card stack"><h2 tabindex="-1">' + w(L.widget.h) + '</h2><p>' + w(L.widget.p) + '</p><div class="pc-widget" data-widget>' + set.widgets[L.widget.w].html() + '</div>' +
           '<p class="goal' + (goalDone ? ' ok' : '') + '" id="goal"><span aria-hidden="true">🎯</span> ' + w(L.widget.goal) + '</p></div>' + bouwCard();
       case 'vraag': {
         const qq = L.quiz[s.n];
@@ -252,7 +262,7 @@ export function renderPcLesson(slug: string): void {
         const award = !open && !store.done[L.slug] ? earn('lesson', L.slug) : '';
         return award + (open ? '<div class="card stack"><h2 tabindex="-1">' + t('Bijna klaar') + '</h2><p>' + t('Beantwoord nog ') + open + (open === 1 ? t(' vraag goed') : t(' vragen goed')) + t(', dan is de les klaar.') + '</p></div>' :
           '<div class="card stack win"><h2 tabindex="-1">' + t('Les klaar!') + '</h2><p>' + w(L.learn) + '</p></div>') + bouwCard() + builtCard() +
-          (next ? '' : '<div class="card stack"><p>' + t('Je hebt nu elk onderdeel van een pc gezien. Wil je verder bouwen? In het pad Computer bouwen staan nog de extra lessen Eigen chips.') + '</p></div>');
+          (next ? '' : '<div class="card stack"><p>' + set.end + '</p></div>');
       }
     }
   };
@@ -261,7 +271,7 @@ export function renderPcLesson(slug: string): void {
     const s = screens[at];
     card.innerHTML = body(s);
     $('#phase-slot').innerHTML = at === 0 ? '' : phaseBar(groups, at - 1, t('In deze les'));
-    if (s.kind === 'probeer') WIDGETS[L.widget.w].mount(card.querySelector<HTMLElement>('[data-widget]')!, () => { goalDone = true; document.getElementById('goal')?.classList.add('ok'); });
+    if (s.kind === 'probeer') set.widgets[L.widget.w].mount(card.querySelector<HTMLElement>('[data-widget]')!, () => { goalDone = true; document.getElementById('goal')?.classList.add('ok'); });
     const back = at > 0 ? '<button class="btn" type="button" data-go="-1">' + t('Terug') + '</button>' : '';
     const primary = s.kind === 'doel' ? '' : s.kind === 'klaar' ? '<button class="btn primary" type="button" data-go="next">' + (next ? t('Volgende les: ') + w(next.title) : t('Terug naar het pad')) + '</button>' :
       '<button class="btn primary" type="button" data-go="1">' + (s.kind === 'vraag' && !right[s.n] ? t('Sla over') : t('Verder')) + '</button>';
