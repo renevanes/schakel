@@ -2931,4 +2931,9 @@ export const ui: Record<string, string> = {
   "Delen is vaak aftrekken, zolang het past. De teller telt hoe vaak; wat overblijft is de rest.": "Dividing is subtracting often, as long as it fits. The counter counts how often; what is left is the remainder.",
   "Leer het stap voor stap": "Learn it step by step",
   "Het Telplein": "Counting Square",
+  "Wat je leert": "What you learn",
+  "Na dit pad kun je": "After this path you can",
+  "Zo leer je": "How you learn",
+  "Voorkennis": "What you need to know first",
+  "Daarna verder": "Where to go next",
 };

@@ -21,6 +21,7 @@ import { solvedToday } from './puzzle';
 import { monthCard } from './samen';
 import { kits } from './kits';
 import { dateText, shops } from './content/catalogus';
+import { PAD_PROGRAMMA } from './content/pad-programma';
 import { applyExtra, priceChanges, readShareCode, seenKey, shareCode, shippingCost, cartLink, choicesOf, filterPlan, groupPlan, orderList, partKind, planOrder, quickOrder, type Kind, type OrderFilter, type PlanLine, type ShopMode } from './order';
 import { setLevel, lessonGuide, $, C, LOG, VERSION, doneCount, euro, exportCode, icon, importCode, uiIcon, install, nextLesson, save, store, view, type Store } from './shared';
 import { lang, setLang, t } from './i18n';
@@ -248,11 +249,13 @@ export function renderPath(key: string, selected?: number): void {
     view.innerHTML = back + '<section class="stack path-hero pad-' + p.key + '">' + icon(p.icon) + '<h1>' + p.title + '</h1><span class="pill">' + t('Komt eraan') + '</span><p class="lead">' + p.learn + '</p></section>' +
       '<section class="card stack"><h2>' + t('Wat je gaat bouwen') + '</h2><p>' + t('Dit pad wordt nu gemaakt. De lessen komen er hoofdstuk voor hoofdstuk bij; onder Wat is er nieuw zie je wanneer.') + '</p><ol class="path planned">' +
       p.planned.map((x, i) => '<li class="later"><span class="n">' + (i + 1) + '</span><span><b>' + x + '</b><small>' + t('Komt eraan') + '</small></span></li>').join('') + '</ol></section>' +
-      '<section class="card stack"><h2>' + t('Wat heb je nodig?') + '</h2><p>' + p.needs + '</p></section>' +
+      (PAD_PROGRAMMA[p.key] ? programmeCard(p) : '<section class="card stack"><h2>' + t('Wat heb je nodig?') + '</h2><p>' + p.needs + '</p></section>') +
       (after.length ? '<section class="card stack"><h2>' + t('Alvast beginnen') + '</h2><p>' + t('Deze lessen uit Computer bouwen helpen bij dit pad. Je kunt ze nu al doen.') + '</p><ol class="path">' +
         after.map((l) => '<li><a href="#les-' + l.id + '" class="' + (store.done[l.slug] ? 'done' : '') + '">' + lessonThumb(l) + '<span class="n">' + (store.done[l.slug] ? '✓' : '→') + '</span><span><b>' + l.title + '</b><small>' + l.goal + '</small>' + statusChip(l.slug) + '</span></a></li>').join('') + '</ol></section>' : '');
     return;
   }
+  /* Wie nog niet begonnen is, leest eerst het programma van het pad. Wie al bezig is, ziet eerst de hoofdstukken. */
+  const fresh = !pr.done && !pr.started;
   const items = pathItems(C, p), next = pr.next ?? items[0], counts = STATUS_ORDER.map((s) => [s, items.filter((l) => lessonStatus(store, l.slug) === s).length] as const);
   /* De hoofdstukken als inhoudsopgave: Hoofdroute, Extra routes en Oefenen. Je ziet de lessen van één hoofdstuk tegelijk. */
   type Tab = { id: string; icon: string; title: string; sub: string; done: number; total: number; rows: string; soon?: boolean; group?: 'extra' | 'oefen' };
@@ -298,7 +301,9 @@ export function renderPath(key: string, selected?: number): void {
     '<section class="path-top pad-' + p.key + '"><span class="path-card-art">' + pathArt(p.key) + '</span><div class="stack"><h1>' + p.title + '</h1><p class="lead">' + p.sub + '.</p></div></section>' +
     '<div class="card stack path-next pad-' + p.key + '"><div class="path-head">' + ring(pr.share, progressLine(pr), p.key) + '<span><b>' + progressLine(pr) + '</b><small class="st-counts">' + (pr.extra.total ? t('Hoofdroute') + (counts.some(([s, n]) => n && s !== 'nieuw') ? ' · ' : '') : '') + counts.filter(([s, n]) => n && s !== 'nieuw').map(([s, n]) => n + ' ' + statusName(s).toLowerCase()).join(' · ') + (pr.extra.total ? '<br>' + t('Extra routes: ') + pr.extra.done + t(' van ') + pr.extra.total + t(' klaar') : '') + '</small>' + rankLine(p) + '</span></div>' +
     '<a class="btn primary big next-lesson" href="' + next.href + '">' + btnIcon('play') + '<span><small>' + (store.at?.[next.slug] && !store.done[next.slug] ? t('Ga verder waar je was') : pr.done || pr.started ? t('Ga verder') : t('Begin')) + '</small>' + next.title + '</span>' + (store.at?.[next.slug] && !store.done[next.slug] ? '<span class="next-at">' + store.at[next.slug].n + t(' van ') + store.at[next.slug].of + '</span>' : '') + '</a></div>' +
+    (fresh ? programmeCard(p) : '') +
     '<section class="path-toc" id="hoofdstukken">' + toc() + '<div id="chapter-panel" class="stack">' + panel(tabs.find((x) => x.id === open)!) + '</div></section>' +
+    (fresh ? '' : programmeCard(p)) +
     (p.key === 'computer' ? '<p class="note"><a href="#stad">' + t('Jouw voortgang als stad: bekijk Schakelstad') + '</a></p>' : '') +
     (p.key === 'rekenen' ? '<section class="card stack"><h2>' + t('Rekenspeelplaats') + '</h2><p>' + t('Zet twee getallen met lampjes en kies plus, min, keer of delen. Je ziet meteen het antwoord en hoe het tot stand komt.') + '</p><div class="row"><a class="btn" href="#reken-speelplaats">' + btnIcon('play') + t('Open de rekenspeelplaats') + '</a></div></section>' : '') +
     (p.key === 'robots' ? '<section class="card stack"><h2>' + t('Robotlab') + '</h2><p>' + t('Programmeer de robotauto zonder opdracht, in een speelveld naar keuze. Bewaar het en deel het met een link.') + '</p><div class="row"><a class="btn" href="#robotlab">' + btnIcon('pencil') + t('Open het robotlab') + '</a></div></section>' :
@@ -335,6 +340,20 @@ export function renderPath(key: string, selected?: number): void {
   wide.onchange = () => { if (!box.isConnected) return; if (!open) pick(tabs[0].id); else place(); };
   place();
   prepareMachineTeaser();
+}
+
+/** Het opleidingsprogramma van een pad: wat je leert, wat je daarna kunt, hoe je leert, voorkennis en waar je daarna heen kunt. Alles open, zonder openklapblokken. */
+function programmeCard(p: PathDef): string {
+  const g = PAD_PROGRAMMA[p.key];
+  if (!g) return '';
+  const w = (x: [string, string]): string => x[lang === 'en' ? 1 : 0];
+  const verder = g.verder.map((k) => pathOf(k)).filter((x): x is PathDef => !!x);
+  const fact = (h: string, body: string) => '<div><h3>' + h + '</h3>' + body + '</div>';
+  return '<section class="card stack programme pad-' + p.key + '"><h2>' + t('Wat je leert') + '</h2><p>' + w(g.intro) + '</p>' +
+    '<h3>' + t('Na dit pad kun je') + '</h3><ul class="programme-can">' + g.kun.map((x) => '<li>' + btnIcon('check') + '<span>' + w(x) + '</span></li>').join('') + '</ul>' +
+    '<div class="programme-facts">' + fact(t('Zo leer je'), '<p>' + w(g.zo) + '</p>') + fact(t('Voorkennis'), '<p>' + w(g.voorkennis) + '</p>') +
+    (p.parts ? '' : fact(t('Wat heb je nodig?'), '<p>' + p.needs + '</p>')) +
+    (verder.length ? fact(t('Daarna verder'), '<p class="programme-next">' + verder.map((x) => '<a class="pill pad-' + x.key + '" href="#pad-' + x.key + '">' + x.title + '</a>').join(' ') + '</p>') : '') + '</div></section>';
 }
 
 /* ================= Niveau ================= */

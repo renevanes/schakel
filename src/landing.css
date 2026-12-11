@@ -146,3 +146,16 @@
 .path li.milestone small { color: var(--muted); font-size: 14px; }
 /* Op een telefoon is het plaatje van een pad klein, zodat Ga verder en de hoofdstukken sneller in beeld zijn. */
 @media (max-width: 639px) { .path-top { grid-template-columns: 96px 1fr; gap: 12px; } .path-top .path-card-art { border-radius: 12px; border-bottom-width: 3px; } .path-top .path-art { max-width: 96px; } .path-top h1 { font-size: 26px; } .path-top .lead { font-size: 15px; } }
+
+/* Het opleidingsprogramma op de padpagina: Wat je leert, Na dit pad kun je, en vier korte blokjes. */
+.programme { border-left: 6px solid var(--pad); }
+.programme h3 { margin: 4px 0 0; font: 700 16px var(--display); }
+.programme-can { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+@media (min-width: 760px) { .programme-can { grid-template-columns: 1fr 1fr; column-gap: 20px; } }
+.programme-can li { display: flex; gap: 8px; align-items: flex-start; }
+.programme-can svg { flex: none; width: 18px; height: 18px; margin-top: 3px; stroke: var(--pad); }
+.programme-facts { display: grid; gap: 12px 20px; margin-top: 4px; padding-top: 12px; border-top: 1px solid var(--line); }
+@media (min-width: 760px) { .programme-facts { grid-template-columns: 1fr 1fr; } }
+.programme-facts p { margin: 4px 0 0; color: var(--muted); }
+.programme-next { display: flex; flex-wrap: wrap; gap: 6px; }
+.programme-next .pill { font-size: 14px; padding: 4px 12px; color: var(--ink); border-color: var(--pad); }
