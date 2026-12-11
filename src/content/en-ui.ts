@@ -2631,4 +2631,6 @@ export const ui: Record<string, string> = {
   "Alles kan op het scherm. Voor de bouwles Het neuron gebruik je een prikbord, drie knoppen, een lampje en twee blokjes.": "Everything works on screen. For the build lesson The neuron you use a board, three buttons, a light and two blocks.",
   "Hoe woorden code worden, hoe je laptop veel programma’s tegelijk draait en hoe AI leert, zodat je AI laat programmeren en zelf controleert.": "How words become code, how your laptop runs many programs at once and how AI learns, so you let AI program and check it yourself.",
   "Het Denklab": "The Thinking Lab",
+  "Ingangen {x}, gewichten {w}, drempel {d}. Zegt het neuron ja?": "Inputs {x}, weights {w}, threshold {d}. Does the neuron say yes?",
+  "De som is {s}. Ja als de som minstens {d} is.": "The sum is {s}. Yes when the sum is at least {d}.",
 };

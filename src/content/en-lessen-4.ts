@@ -4,6 +4,45 @@ import type { LessonText } from './en';
 import { HELP_POWER, POWER } from './en-lessen-1';
 
 export const lessons4: Record<string, LessonText> = {
+  'het-neuron': {
+    title: 'The neuron', tech: 'A majority gate, the building block of AI',
+    goal: 'Build a neuron that says yes when at least two of its three inputs are on.',
+    tryText: 'Switch one input on: the light stays off. Add a second one: now it comes on. Try all eight combinations. The neuron counts how many inputs are on and says yes from two.',
+    snap: 'Your neuron counts its inputs, each with weight 1, and says yes from the threshold of 2. Three AND gatekeepers look at each pair of inputs, two OR gatekeepers say yes when one pair is complete. An AI calculates sums like this, but with weights it learns itself and with billions of neurons at once.',
+    challenge: 'Make a neuron that only says yes when all three are on. Which wires do you still need?',
+    coach: 'Let three people each work one switch and vote. The light is the result: the majority wins.',
+    intro: {
+      what: 'You build a neuron: the building block of AI. It has three inputs and says yes when at least two are on. A circuit like this is also called a majority gate.',
+      happens: 'Switch one input on and the light stays off. Add a second one and it comes on. With all three on it keeps glowing.',
+      plan: ['Two blocks and their power.', 'Three switch wires as inputs.', 'Each input to two AND gatekeepers.', 'The answers to the OR gatekeepers.', 'The light, the spare legs and the power.'],
+      learn: 'How a neuron counts its inputs and says yes from a threshold.',
+    },
+    predict: { q: 'A and C are on, B is off. Does the light glow?', opts: ['Yes, because two of the three are on', 'No, because B is off', 'Only when A and B are on'], why: 'The neuron counts: 1 + 0 + 1 = 2. That is the threshold, so it says yes.' },
+    steps: [
+      ['Press the [[block|chip]] <b>74HC08</b> across the center gap with leg 1 in <b>e3</b>, and the block <b>74HC32</b> with leg 1 in <b>e13</b>. Notches towards row 1.', 'The 74HC08 holds four AND gatekeepers, the 74HC32 four OR gatekeepers. Together they work out whether enough inputs are on.', 'Without blocks there is nobody to count.'],
+      ['Give the blocks power. Connect the two <b>plus rows</b> at the bottom. Wires from right plus to <b>j3</b> and <b>j13</b>, and from <b>a9</b> and <b>a19</b> to the <b>minus row</b>.', 'Each block gets plus on leg 14 and minus on leg 7, just like in The secret lock.', 'Without power the blocks do nothing and the light stays off.'],
+      ['The three inputs are switch wires: A in <b>a3</b>, B in <b>a4</b> and C in <b>a7</b>. Put the other end in the <b>minus row</b> (off) or the <b>plus row</b> (on).', 'The switch wires are the inputs of your neuron. In plus the input is 1, in minus it is 0.', 'Without inputs the neuron has nothing to count.'],
+      ['Each input goes to two [[AND gatekeepers|and]]. Wires from <b>c3</b> to <b>h8</b> (A), from <b>b4</b> to <b>b6</b> (B) and from <b>c7</b> to <b>h7</b> (C). Now one gatekeeper looks at A and B, one at B and C and one at A and C.', 'There are three possible pairs: A and B, B and C, A and C. Each AND gatekeeper looks at one pair. That is why every input goes to two gatekeepers.', 'If a wire is missing, one pair does not count and the neuron sometimes wrongly says no.'],
+      ['Bring the three answers to the [[OR gatekeepers|or]]. Wires from <b>d5</b> to <b>d13</b>, from <b>c8</b> to <b>c14</b>, from <b>c15</b> to <b>c16</b> and from <b>i9</b> to <b>d17</b>.', 'The first OR gatekeeper says yes when pair AB or pair BC is complete. The second adds pair AC. If one pair is complete, at least two inputs are on.', 'Without the OR gatekeepers you only see one pair, not all three.'],
+      ['The answer comes out of leg 6 of the 74HC32. [[1k brake|r1k]] from <b>b18</b> to <b>b22</b>. Light with the <b>long leg in a22</b>, short leg in the <b>minus row</b>.', 'The light shows the answer of the neuron. The brake protects the light and the block.', 'Without the brake the light gets too much current.'],
+      ['Tie down the legs you do not use. Short wires from <b>j4</b>, <b>j5</b>, <b>j14</b>, <b>j15</b>, <b>j17</b> and <b>j18</b> to the right <b>plus row</b>.', 'Unused inputs of a block must not hang loose, or they switch on and off by themselves. You tie them to plus.', 'Loose inputs can make the block warm and do strange things.'],
+      ['Connect the power supply: red to plus, black to minus.', POWER[1], POWER[2]],
+    ],
+    inputs: { A: ['A'], B: ['B'], C: ['C'] },
+    say: (s) => { const n = (s.A ? 1 : 0) + (s.B ? 1 : 0) + (s.C ? 1 : 0); return n + (n === 1 ? ' input is on. ' : ' inputs are on. ') + (n >= 2 ? 'Enough: the neuron says yes.' : 'Too few: the neuron says no.'); },
+    help: [
+      ['Do the notches of both blocks point to row 1?', 'First unplug the power. A block the wrong way round gets hot. Turn it around and connect the power again.'],
+      ['Do both blocks have power: j3 and j13 to plus, a9 and a19 to minus?', 'Without power a block does nothing. Also check the wire that connects the two plus rows at the bottom.'],
+      ['Do the wires across the center gap go to the right row: c3 to h8, c7 to h7 and i9 to d17?', 'Count the rows again. One row off and the neuron looks at the wrong input.'],
+      ['Is every switch wire in plus or in minus with its other end?', 'A switch wire must never hang loose.'],
+      HELP_POWER,
+    ],
+    deeper: [
+      ['The truth table', 'No input or one input on: no. Two or three inputs on: yes. Of the eight combinations, four say yes.'],
+      ['Why so many gatekeepers?', 'A real neuron calculates with numbers: input times weight, added up. With gatekeepers you can only do that by writing out every case: A and B, or B and C, or A and C. For three inputs that works, for a million it does not. That is why an AI calculates with adders, just like your calculating block.'],
+      ['Where do you come across this?', 'A majority gate sits in aircraft and spacecraft: three computers calculate the same thing, and the answer two of them give wins. That way one broken computer does not cause a mistake.'],
+    ],
+  },
   'het-lekkende-emmertje': {
     title: 'The leaking bucket', tech: 'Dynamic memory (DRAM)',
     goal: 'Store a 1 in a bucket and watch it slowly leak away, just like in a laptop’s working memory.',

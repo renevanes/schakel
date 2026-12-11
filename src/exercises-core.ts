@@ -157,6 +157,13 @@ const asciiGen: Gen = (level, r) => {
     ? mc(r, f(t('Welke letter zet het scherm neer bij het getal {c}?'), { c: code }), letter, near.map((x) => String.fromCharCode(65 + x)), f(t('A is 65. {c} is {k} verder: {l}.'), { c: code, k: n, l: letter }))
     : mc(r, f(t('Welk getal stuur je naar het scherm voor de letter {l}?'), { l: letter }), String(code), near.map((x) => String(65 + x)), f(t('A is 65. {l} is {k} letters verder: {c}.'), { c: code, k: n, l: letter }));
 };
+/** Een neuron: ingangen keer gewichten opgeteld, ja vanaf de drempel. */
+const neuronGen: Gen = (level, r) => {
+  const n = 2 + Math.min(2, level), x: number[] = Array.from({ length: n }, () => (r() < 0.5 ? 0 : 1)), wt = Array.from({ length: n }, () => Math.floor(r() * (level + 2)));
+  const sum = x.reduce((s: number, v, i) => s + v * wt[i], 0), th = Math.max(1, sum + Math.floor(r() * 3) - 1), yes = sum >= th;
+  return mc(r, f(t('Ingangen {x}, gewichten {w}, drempel {d}. Zegt het neuron ja?'), { x: x.join(', '), w: wt.join(', '), d: th }), yes ? t('Ja') : t('Nee'), [yes ? t('Nee') : t('Ja')],
+    f(t('De som is {s}. Ja als de som minstens {d} is.'), { s: sum, d: th }));
+};
 const counterAfter: Gen = (level, r) => {
   const start = Math.floor(r() * 16), ticks = 1 + Math.floor(r() * (level * 3)), end = (start + ticks) % 16;
   return mc(r, f(t('Een teller met 4 lampjes staat op {s}. Wat staat er na {n} tikken?'), { s: b2(toBits(start, 4)), n: ticks }), b2(toBits(end, 4)), near(r, end, 15).map((x) => b2(toBits(x, 4))),
@@ -284,6 +291,7 @@ export const GENERATORS: Record<string, Gen[]> = {
   aftrekken: [flipB],
   flipflop: [latchSeq],
   'lekkend-geheugen': [leakGen],
+  'een-neuron': [neuronGen],
   'register-en-teller': [counterAfter, dSeq],
   rekenblok: [aluMc],
   'de-processor': [program, counterAfter],

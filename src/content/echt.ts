@@ -11,6 +11,7 @@ export const realWorld: Record<string, RealWorld> = {
   'de-seinlamp': { icon: 'doorbell', nl: 'Een deurbel werkt zo: druk je, dan is het rondje dicht.', en: 'A doorbell works like this: press it and the loop closes.' },
   'de-onzichtbare-vinger': { icon: 'phone', nl: 'Je telefoon zit vol met miljarden van deze stroomdeurtjes.', en: 'Your phone is full of billions of these valves.' },
   'het-nachtlampje': { icon: 'streetlamp', nl: 'Lantaarnpalen gaan zo vanzelf aan als het donker wordt.', en: 'Streetlights switch on by themselves like this when it gets dark.' },
+  'het-neuron': { icon: 'phone', nl: 'Je telefoon herkent je gezicht met miljoenen van zulke neuronen, die hun gewichten zelf geleerd hebben.', en: 'Your phone recognises your face with millions of neurons like this, which learned their weights themselves.' },
   'het-lekkende-emmertje': { icon: 'ram', nl: 'In je laptop zitten miljarden van deze emmertjes, en ze worden steeds ververst.', en: 'Your laptop holds billions of these buckets, and they are refreshed all the time.' },
   'het-alarm': { icon: 'house', nl: 'Een inbraakalarm let zo op alle deuren en ramen tegelijk.', en: 'A burglar alarm watches all doors and windows at once like this.' },
   'het-geheime-slot': { icon: 'safe', nl: 'Een bankkluis die twee sleutels tegelijk nodig heeft, werkt zo.', en: 'A bank vault that needs two keys at once works like this.' },

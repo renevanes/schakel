@@ -240,6 +240,19 @@ export const theoryEn: Record<string, TheoryText> = {
       ['You refresh a bucket that is already below half. What happens?', ['It becomes completely empty: a 0', 'It becomes full again: a 1', 'Nothing happens'], 'Below half you read a 0. Refreshing writes back what it reads.'],
     ],
   },
+  'een-neuron': {
+    title: 'A neuron', sub: 'Counting with weights and a threshold',
+    cards: [
+      ['Counting instead of demanding', 'An AND gatekeeper demands that all inputs are on. A neuron is looser: it counts how many inputs are on and says yes when it is enough. Enough is called the threshold.'],
+      ['Weights', 'Every input has a weight. The neuron calculates input times weight and adds everything up. A weight of 2 counts double, 0 does not count.'],
+      ['From neuron to AI', 'An AI consists of a great many neurons in layers. Nobody sets the weights by hand: the AI learns them itself from examples.'],
+    ],
+    quiz: [
+      ['Three inputs with weight 1 and threshold 2. Two inputs are on. What does the neuron say?', ['Yes', 'No', 'That depends on the third'], 'The sum is 2, and that is the threshold.'],
+      ['With which threshold is a neuron with three weights of 1 an AND gatekeeper?', ['3', '1', '2'], 'Only with all three on does the sum become 3.'],
+      ['Who sets the weights of an AI?', ['The AI learns them itself from examples', 'A programmer, one by one', 'They are fixed in the chip'], 'With billions of weights nobody can do that by hand.'],
+    ],
+  },
   'register-en-teller': {
     title: 'Register and counter', sub: 'Holding a number and counting',
     cards: [

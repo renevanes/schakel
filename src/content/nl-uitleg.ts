@@ -117,6 +117,24 @@ export const uitleg: Record<string, Uitleg> = {
       VOEDING,
     ],
   },
+  'Het neuron': {
+    intro: {
+      what: 'Je bouwt een neuron: het bouwsteentje van AI. Het heeft drie ingangen en zegt ja als er minstens twee aan staan. Zo\'n schakeling heet ook een meerderheidspoort.',
+      happens: 'Zet je één schakelaar aan, dan blijft het lampje uit. Zet je er een tweede bij, dan gaat het aan. Met drie aan blijft het branden.',
+      plan: ['Twee blokjes en hun stroom.', 'Drie schakeldraadjes als ingangen.', 'Elke ingang naar twee EN-poortjes.', 'De antwoorden naar de OF-poortjes.', 'Het lampje, de losse pootjes en de voeding.'],
+      learn: 'Hoe een neuron ingangen telt en ja zegt vanaf een drempel.',
+    },
+    steps: [
+      ['In de 74HC08 zitten vier EN-poortjes (AND), in de 74HC32 vier OF-poortjes (OR). Samen rekenen ze uit of er genoeg ingangen aan staan.', 'Zonder blokjes is er niemand die telt.'],
+      ['Elk blokje krijgt plus op pootje 14 en min op pootje 7, net als in Het geheime slot.', 'Zonder stroom doen de blokjes niets en blijft het lampje uit.'],
+      ['De schakeldraadjes zijn de ingangen van je neuron. In plus is de ingang 1, in min is hij 0.', 'Zonder ingangen heeft het neuron niets om te tellen.'],
+      ['Er zijn drie paren mogelijk: A en B, B en C, A en C. Elk EN-poortje kijkt naar één paar. Daarom gaat elke ingang naar twee poortjes.', 'Mist er een draadje, dan telt één paar niet mee en zegt het neuron soms ten onrechte nee.'],
+      ['Het eerste OF-poortje zegt ja als paar AB of paar BC compleet is. Het tweede voegt paar AC toe. Is één paar compleet, dan zijn er minstens twee ingangen aan.', 'Zonder de OF-poortjes zie je maar één paar, niet alle drie.'],
+      ['Het lampje laat het antwoord van het neuron zien. De stroomrem beschermt het lampje en het blokje.', 'Zonder stroomrem krijgt het lampje te veel stroom.'],
+      ['Ongebruikte ingangen van een blokje mogen niet loshangen, anders gaan ze zomaar aan en uit. Je zet ze vast op plus.', 'Losse ingangen kunnen het blokje warm maken en rare dingen laten doen.'],
+      VOEDING,
+    ],
+  },
   'Het lekkende emmertje': {
     intro: {
       what: 'Je bouwt één bit van het werkgeheugen van een laptop: een emmertje (condensator) dat een 1 vasthoudt, met een stroomdeurtje ervoor. Anders dan je geheugenvakje lekt dit emmertje langzaam leeg.',
