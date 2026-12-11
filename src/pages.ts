@@ -392,7 +392,7 @@ export function renderProgress(reset = false): void {
     '<label class="note" for="ppaste">' + t('Heb je een code van een ander toestel? Plak hem hier.') + '</label><textarea class="search" id="ppaste" rows="3"></textarea>' +
     '<div class="row"><button class="btn" type="button" id="puse">' + t('Zet over') + '</button></div><p class="say" id="pmsg" aria-live="polite"></p></section>';
   const intro = view.firstElementChild!;
-  if (reset) intro.insertAdjacentHTML('beforeend', '<p role="status" tabindex="-1" data-progress-reset-result>' + t('Je lesvoortgang staat weer op nul.') + '</p>');
+  if (reset) intro.insertAdjacentHTML('beforeend', '<p role="status" tabindex="-1" data-progress-reset-result>' + t('De gekozen gegevens zijn gewist.') + '</p>');
   if (canResetLocalProgress()) intro.append(progressReset(() => renderProgress(true)));
   view.onclick = (e) => {
     const id = (e.target as HTMLElement).closest('button')?.id;

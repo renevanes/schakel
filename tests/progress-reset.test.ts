@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { withoutLearningProgress } from '../src/progress-core';
+import { withoutProfileData, resetSections, profilePhotoKey, profileStorageKey } from '../src/progress-core';
 import type { Store } from '../src/shared';
 
 describe('lokale lesvoortgang op nul zetten', () => {
@@ -9,7 +9,7 @@ describe('lokale lesvoortgang op nul zetten', () => {
       theory: { lamp: 1 }, course: { lamp: true }, builder: { days: [1], builds: ['lamp'], rounds: [], recovered: false },
       practice: {}, games: { race: 2 }, have: {}, order: [], test: {},
     };
-    expect(withoutLearningProgress(current)).toStrictEqual({ done: {}, have: {}, order: [], test: {} });
+    expect(withoutProfileData(current, new Set(['learning']))).toStrictEqual({ done: {}, have: {}, order: [], test: {} });
     expect(current.done.lamp).toBe(true);
     expect(current.at?.lamp.step).toBe(2);
   });
@@ -21,6 +21,30 @@ describe('lokale lesvoortgang op nul zetten', () => {
       extra: { bb: 2 }, orders: { bb: { status: 'besteld', at: '2026-12-11' } },
       seen: { bb: 4 }, pace: 'snel',
     };
-    expect(withoutLearningProgress({ ...kept, done: { lamp: true } })).toStrictEqual(kept);
+    expect(withoutProfileData({ ...kept, done: { lamp: true } }, new Set(['learning']))).toStrictEqual(kept);
   });
+});
+
+it('wist alle categorieën van de profielopslag met behoud van het profiel zelf', () => {
+  const current: Store = {
+    done: { lamp: true }, started: { lamp: 1 }, test: { lamp: { steps: [true], note: 'Bord klaar' } },
+    order: ['lamp'], have: { bb: true }, kit: true, extra: { bb: 2 },
+    code: {}, robotWorld: 'baan', pace: 'snel',
+  };
+  expect(withoutProfileData(current, new Set(resetSections))).toStrictEqual({ done: {}, order: [], have: {}, test: {} });
+});
+
+it('scheidt gastbestanden, profielbestanden en algemene browserinstellingen', () => {
+  const all = new Set(resetSections), suffix = '.00000000-0000-4000-8000-000000000043';
+  expect(profileStorageKey('schakel.proefbord.mijn', '', all)).toBe(true);
+  expect(profileStorageKey('schakel.proefbord.bouw.lamp' + suffix + '.mijn', suffix, all)).toBe(true);
+  expect(profileStorageKey('schakel.proefbord.bouw.lamp' + suffix + '.mijn', '', all)).toBe(false);
+  expect(profileStorageKey('schakel.proefbord.plat', '', all)).toBe(false);
+  expect(profileStorageKey('schakel.lang', '', all)).toBe(false);
+  expect(profileStorageKey('schakel.profiles', '', all)).toBe(false);
+  expect(profileStorageKey('schakel.programma' + suffix, suffix, new Set(['learning']))).toBe(false);
+  expect(profilePhotoKey('foto.lamp' + suffix, suffix)).toBe(true);
+  expect(profilePhotoKey('foto.lamp' + suffix, '')).toBe(false);
+  expect(profilePhotoKey('foto.lamp', suffix)).toBe(false);
+  expect(profilePhotoKey('foto.lamp', '')).toBe(true);
 });

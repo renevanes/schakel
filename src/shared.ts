@@ -1,4 +1,4 @@
-import { withoutLearningProgress } from './progress-core';
+import { profileStorageKey, withoutProfileData, type ResetSection } from './progress-core';
 import { scoped } from './profiles';
 import { emptyLog, mergeLog, type BuilderLog } from './reward-core';
 import type { PracticeLog } from './practice-core';
@@ -61,11 +61,16 @@ export const afterSave: (() => void)[] = [];
 export const save = (): void => { try { localStorage.setItem(scoped(KEY), JSON.stringify(store)); } catch { /* idem */ } afterSave.forEach((f) => f()); };
 
 /** Schrijf eerst de reset weg; bij geblokkeerde browseropslag blijft de voortgang intact. */
-export function resetLearningProgress(): boolean {
-  const clean = withoutLearningProgress(store);
-  try { localStorage.setItem(scoped(KEY), JSON.stringify(clean)); } catch { return false; }
+export function resetLocalProfileData(sections: ReadonlySet<ResetSection>): boolean {
+  const clean = withoutProfileData(store, sections);
+  const suffix = scoped('');
+  try {
+    localStorage.setItem(scoped(KEY), JSON.stringify(clean));
+    for (const key of Object.keys(localStorage)) if (profileStorageKey(key, suffix, sections)) localStorage.removeItem(key);
+  } catch { return false; }
   for (const key of Object.keys(store) as (keyof Store)[]) if (!(key in clean)) delete store[key];
   Object.assign(store, clean);
+  if (sections.has('settings')) setLevel(levelOf(store.level), false);
   return true;
 }
 

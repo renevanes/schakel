@@ -1,8 +1,40 @@
 import type { Store } from './shared';
 
-/** Alleen de leervoortgang, niet het gemaakte werk, de bouwtestnotities of de bestellijst. */
-export function withoutLearningProgress(current: Store): Store {
-  const clean = { ...current, done: {} };
-  for (const key of ['started', 'at', 'theory', 'course', 'builder', 'practice', 'games'] as const) delete clean[key];
+export const resetSections = ['learning', 'work', 'tests', 'order', 'settings'] as const;
+export type ResetSection = typeof resetSections[number];
+
+export function withoutProfileData(current: Store, sections: ReadonlySet<ResetSection>): Store {
+  const clean = { ...current };
+  if (sections.has('learning')) {
+    clean.done = {};
+    for (const key of ['started', 'at', 'theory', 'course', 'builder', 'practice', 'games'] as const) delete clean[key];
+  }
+  if (sections.has('work')) { delete clean.code; delete clean.robotWorld; }
+  if (sections.has('tests')) clean.test = {};
+  if (sections.has('order')) {
+    clean.have = {}; clean.order = [];
+    for (const key of ['kit', 'shopMode', 'orderTouched', 'extra', 'orders', 'seen'] as const) delete clean[key];
+  }
+  if (sections.has('settings')) {
+    for (const key of ['level', 'levels', 'pace'] as const) delete clean[key];
+  }
   return clean;
+}
+
+/** suffix komt uit scoped(''): leeg voor Gast, anders inclusief de punt. */
+export function profileStorageKey(key: string, suffix: string, sections: ReadonlySet<ResetSection>): boolean {
+  const matches = (base: string) => key === base + suffix;
+  if (sections.has('work')) {
+    if (['schakel.programma', 'schakel.programma8'].some(matches)) return true;
+    const draft = key.endsWith('.mijn') ? key.slice(0, -5) : key;
+    if (draft.endsWith(suffix)) {
+      const base = draft.slice(0, draft.length - suffix.length);
+      if (/^schakel\.proefbord(?:\.(?:bouw|bewerk|speel)\.[a-z0-9-]+)?$/.test(base)) return true;
+    }
+  }
+  return sections.has('settings') && ['schakel.diplomanaam', 'schakel.computer-soort', 'schakel.galerij-stemmen'].some(matches);
+}
+
+export function profilePhotoKey(key: IDBValidKey, suffix: string): boolean {
+  return typeof key === 'string' && key.endsWith(suffix) && /^foto\.[a-z0-9-]+$/.test(key.slice(0, key.length - suffix.length));
 }

@@ -80,11 +80,11 @@ export function renderAccount(note = ''): void {
   const status = el(box, 'p', typeof note === 'string' ? note : '');
   status.setAttribute('role', 'status');
 
-  if (note === t('Je lesvoortgang staat weer op nul.')) {
+  if (note === t('De gekozen gegevens zijn gewist.')) {
     status.dataset.progressResetResult = '';
     status.tabIndex = -1;
   }
-  if (canResetLocalProgress()) dashboard.append(progressReset(() => renderAccount(t('Je lesvoortgang staat weer op nul.'))));
+  if (canResetLocalProgress()) dashboard.append(progressReset(() => renderAccount(t('De gekozen gegevens zijn gewist.'))));
 
   if (accountsOn) schakelAccount();
   /* Ingelogd: eerst wie je bent, dan je voortgang. */
