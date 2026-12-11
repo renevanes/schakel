@@ -37,7 +37,7 @@ export const CABLES: { what: Words; place: number }[] = [
 export const CAUSES: Words[] = [
   ['De 8-pins processorstekker zit er niet in', 'The 8-pin processor plug is not connected'],
   ['Een geheugenlatje zit niet goed vast', 'A memory stick is not seated properly'],
-  ['Het scherm hangt aan het moederbord in plaats van aan de videokaart', 'The screen is connected to the motherboard instead of the graphics card'],
+  ['De videokaart zit niet goed vast of mist zijn stroomstekker', 'The graphics card is not seated properly or is missing its power plug'],
   ['Er staat nog geen besturingssysteem op de SSD', 'There is no operating system on the SSD yet'],
 ];
 export const LAMPS: { what: Words; cause: number }[] = [
@@ -98,7 +98,7 @@ export const PCB_LESSONS: PcLesson[] = [
     slug: 'pcb-geheugen-en-ssd',
     title: ['Werkgeheugen en SSD', 'Working memory and SSD'],
     goal: ['Klik twee geheugenlatjes in de goede sleuven en schroef de SSD vast.', 'Click two memory sticks into the right slots and screw down the SSD.'],
-    learn: ['Twee latjes in A2 en B2, dan rekenen ze samen sneller.', 'Two sticks in A2 and B2, then they work faster together.'],
+    learn: ['Twee latjes in A2 en B2, dan werken ze samen sneller.', 'Two sticks in A2 and B2, then they work faster together.'],
     built: { slug: 'het-lekkende-emmertje', what: ['In een geheugenlatje zitten miljarden van je lekkende emmertjes.', 'A memory stick holds billions of your leaking buckets.'] },
     cards: [
       { h: ['Twee kanalen', 'Two channels'], p: ['Een moederbord met vier sleuven heeft twee kanalen, A en B. Met twee latjes in verschillende kanalen haalt de processor twee getallen tegelijk op. Bijna elke handleiding zegt: gebruik A2 en B2.', 'A motherboard with four slots has two channels, A and B. With two sticks in different channels, the processor fetches two numbers at once. Almost every manual says: use A2 and B2.'] },
@@ -119,7 +119,7 @@ export const PCB_LESSONS: PcLesson[] = [
     learn: ['Afstandhouders eerst, dan elke stekker op zijn eigen plek.', 'Standoffs first, then every plug in its own place.'],
     built: { slug: 'je-eerste-lampje', what: ['Ook je eerste lampje kreeg pas stroom toen plus en min goed zaten. In een pc zijn het meer stekkers, met hetzelfde idee.', 'Your first light only got power when plus and minus were right too. A PC has more plugs, with the same idea.'] },
     cards: [
-      { h: ['Afstandhouders', 'Standoffs'], p: ['Het moederbord ligt nooit direct op het metaal van de kast. Kleine afstandhouders houden het een paar millimeter omhoog; anders maakt de achterkant kortsluiting. Zet eerst het I/O-plaatje in de achterkant van de kast, als je moederbord dat los heeft.', 'The motherboard never lies directly on the metal of the case. Small standoffs keep it a few millimetres up; otherwise the back shorts out. First fit the I/O shield into the back of the case, if your motherboard has a loose one.'] },
+      { h: ['Afstandhouders', 'Standoffs'], p: ['Het moederbord ligt nooit direct op het metaal van de kast. Kleine afstandhouders houden het een paar millimeter omhoog; anders maakt de achterkant kortsluiting. Zet eerst het plaatje voor de aansluitingen (I/O-plaatje) in de achterkant van de kast, als je moederbord dat los heeft.', 'The motherboard never lies directly on the metal of the case. Small standoffs keep it a few millimetres up; otherwise the back shorts out. First fit the plate for the connectors (I/O shield) into the back of the case, if your motherboard has a loose one.'] },
       { h: ['De stekkers', 'The plugs'], p: ['De voeding heeft verschillende stekkers: de lange 24-pins voor het moederbord, een 8-pins voor de processor, en een stekker voor de videokaart. Ze passen maar op één plek en maar één kant op. Druk tot het klikt.', 'The power supply has different plugs: the long 24-pin for the motherboard, an 8-pin for the processor, and a plug for the graphics card. They fit in one place only and one way round. Press until it clicks.'] },
       { h: ['De kleine draadjes', 'The small wires'], p: ['Van de aan-knop en de lampjes van de kast komen kleine draadjes. Ze gaan op een rijtje pinnetjes rechtsonder op het moederbord. Welk draadje waar gaat, staat in de handleiding: dit is het lastigste stukje.', 'Small wires come from the case’s power button and lights. They go on a row of pins at the bottom right of the motherboard. Which wire goes where is in the manual: this is the fiddliest bit.'] },
     ],
@@ -138,7 +138,7 @@ export const PCB_LESSONS: PcLesson[] = [
     built: { slug: 'de-programmateller', what: ['Jouw computer begon na Terug altijd op plek 0. Een pc begint ook op een vaste plek: in de opstartchip.', 'After Reset your computer always started at place 0. A PC also starts at a fixed place: in the start-up chip.'] },
     cards: [
       { h: ['Eerst kaal testen', 'Test it bare first'], p: ['Sluit alleen een scherm, toetsenbord en de stroom aan. Zet de pc aan. De opstartchip (BIOS of UEFI) test eerst processor, geheugen en videokaart. Gaat alles goed, dan zie je zijn menu op het scherm.', 'Connect only a screen, keyboard and power. Switch the PC on. The start-up chip (BIOS or UEFI) first tests processor, memory and graphics card. If all is well, you see its menu on the screen.'] },
-      { h: ['De lampjes', 'The lights'], p: ['Veel moederborden hebben vier kleine lampjes: CPU, DRAM, VGA en BOOT. Blijft er één branden, dan zit daar het probleem. De eerste keer kan het geheugen even testen: wacht een minuut voordat je iets verandert.', 'Many motherboards have four small lights: CPU, DRAM, VGA and BOOT. If one stays on, that is where the problem is. The first time the memory may take a while to test: wait a minute before you change anything.'] },
+      { h: ['De lampjes', 'The lights'], p: ['Veel moederborden hebben vier kleine lampjes: CPU, DRAM, VGA en BOOT. Blijft er één branden, dan zit daar het probleem. De eerste keer test het moederbord het geheugen grondig. Dat kan een paar minuten duren: wacht even voordat je iets verandert.', 'Many motherboards have four small lights: CPU, DRAM, VGA and BOOT. If one stays on, that is where the problem is. The first time the motherboard tests the memory thoroughly. That can take a few minutes: wait before you change anything.'] },
       { h: ['In de BIOS', 'In the BIOS'], p: ['Kijk of de processor, het geheugen en de SSD gevonden zijn. Zet het profiel van het geheugen aan (XMP of EXPO), anders draait het langzamer dan op de verpakking staat.', 'Check whether the processor, memory and SSD were found. Turn on the memory profile (XMP or EXPO), otherwise it runs slower than the box says.'] },
     ],
     widget: { w: 'lampjes', h: ['Proefje: welk lampje, welk probleem?', 'Try it: which light, which problem?'], p: ['Kies bij elk lampje wat er waarschijnlijk mis is.', 'For each light, choose what is probably wrong.'], goal: ['Koppel alle vier de lampjes aan hun probleem.', 'Match all four lights to their problem.'] },
