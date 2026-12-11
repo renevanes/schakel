@@ -17,7 +17,7 @@ import { NET_CHAPTER, NET_CHAPTER_ID, NET_LESSONS } from './content/netwerk-less
 import { REKEN_CHAPTER, REKEN_CHAPTER_ID, REKEN_LESSONS } from './content/reken-lessen';
 import { lang, t } from './i18n';
 
-export type PathKey = 'computer' | 'programmeren' | 'robots' | 'sensoren' | 'pico' | 'esp32' | 'ai' | 'samenstellen' | 'netwerk' | 'rekenen';
+export type PathKey = 'computer' | 'programmeren' | 'robots' | 'sensoren' | 'pico' | 'esp32' | 'ai' | 'samenstellen' | 'netwerk';
 
 export interface PathDef {
   key: PathKey;
@@ -46,15 +46,9 @@ export interface PathDef {
 export const PATHS: PathDef[] = [
   {
     key: 'computer', title: t('Computer bouwen'), sub: t('Van één lampje tot een computer die een programma uitvoert'), icon: 'computer',
-    chapters: [0, 1, 2, 3, 4, 5, 7, 8, PC_CHAPTER_ID, 6, DIEP_CHAPTER_ID], extra: [6, DIEP_CHAPTER_ID], planned: [],
+    chapters: [0, 1, 2, 3, 4, 5, 7, 8, PC_CHAPTER_ID, REKEN_CHAPTER_ID, 6, DIEP_CHAPTER_ID], extra: [REKEN_CHAPTER_ID, 6, DIEP_CHAPTER_ID], planned: [],
     needs: t('Een prikbord, draadjes, lampjes, knoppen en blokjes. Bestellen laat zien wat je per les nodig hebt.'),
     learn: t('Hoe stroom, schakelaars en poorten samen kunnen rekenen en onthouden.'), after: [],
-  },
-  {
-    key: 'rekenen', title: t('Rekenen met lampjes'), sub: t('Zo rekent een computer met schakelaars en lampjes: plus, min, keer en delen'), icon: 'calc',
-    chapters: [REKEN_CHAPTER_ID], planned: [],
-    needs: t('Niets: alles kan op het scherm. Bij elke les staat een bouwles uit Computer bouwen als je het echt wilt maken.'),
-    learn: t('Hoe een lampje een 1 of een 0 is, hoe lampjes samen een getal maken en hoe je ermee optelt, aftrekt, vermenigvuldigt en deelt.'), after: [],
   },
   {
     key: 'programmeren', title: t('Programmeren'), sub: t('Laat een klein bordje doen wat jij bedenkt, met blokken'), icon: 'board',

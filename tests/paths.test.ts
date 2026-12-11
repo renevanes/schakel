@@ -1,6 +1,7 @@
 import { DIEP_LESSONS } from '../src/content/diep-lessen';
 import { PC_LESSONS } from '../src/content/pc-lessen';
 import { describe, expect, it } from 'vitest';
+import { REKEN_LESSONS } from '../src/content/reken-lessen';
 import { nl } from '../src/content/nl';
 import { en } from '../src/content/en';
 import { PATHS, currentPath, lessonStatus, pathItems, pathLessons, pathOfLesson, pathProgress } from '../src/paths';
@@ -34,9 +35,9 @@ describe('de leerpaden', () => {
     expect(empty.next?.slug).toBe(ls[0].slug);
     const s = { done: { [ls[0].slug]: true }, started: { [ls[3].slug]: 5 }, builder: { builds: [ls[1].slug] } };
     const p = pathProgress(nl, s, computer);
-    /* Alleen de hoofdroute telt; Eigen chips en Nog dieper zijn extra routes met een eigen teller. */
+    /* Alleen de hoofdroute telt; Rekenen met lampjes, Eigen chips en Nog dieper zijn extra routes met een eigen teller. */
     const eigen = ls.filter((l) => l.chapter === 6).length;
-    expect(p).toMatchObject({ done: 2, built: 1, started: 1, total: ls.length - eigen + PC_LESSONS.length, extra: { total: eigen + DIEP_LESSONS.length, done: 0 } });
+    expect(p).toMatchObject({ done: 2, built: 1, started: 1, total: ls.length - eigen + PC_LESSONS.length, extra: { total: eigen + DIEP_LESSONS.length + REKEN_LESSONS.length, done: 0 } });
     /* Een les waar je mee bezig bent, gaat voor op een nieuwe. */
     expect(p.next?.slug).toBe(ls[3].slug);
   });

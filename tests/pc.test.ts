@@ -30,7 +30,9 @@ describe('Van jouw computer naar je laptop', () => {
     const chapter = items.filter((i) => i.chapter.key === String(PC_CHAPTER_ID));
     expect(items[first - 1].chapter.key).toBe(String(COMPUTER_CHAPTER));
     expect(items.slice(first, first + chapter.length)).toEqual(chapter);
-    expect(items[first + chapter.length].chapter.key).toBe('6');
+    /* Daarna komen de extra routes: eerst Rekenen met lampjes (14), dan Eigen chips (6). */
+    expect(items[first + chapter.length].chapter.key).toBe('14');
+    expect(items.findIndex((i) => i.chapter.key === '6')).toBeGreaterThan(first + chapter.length);
     expect(chapter.filter((i) => !i.lesson).map((i) => i.href)).toEqual(PC_LESSONS.map((l) => '#' + l.slug));
     for (const pc of PC_LESSONS.filter((l) => l.bouw)) {
       const at = chapter.findIndex((i) => i.slug === pc.slug);

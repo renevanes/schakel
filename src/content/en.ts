@@ -149,7 +149,7 @@ const chapters: Record<number, [string, string, string[]?]> = {
   7: ['The big calculator', 'Plus, minus, times and divide with numbers up to 255'],
   8: ['The computer of Schakel', 'A real 8-bit computer with a memory chip'],
   9: ['From your computer to your laptop', 'Every part of an ordinary PC, and what you already built of it'],
-  14: ['Calculating with lights', 'From a switch and a light to plus, minus, times and divide'],
+  14: ['Calculating with lights', 'Extra route: from a switch and a light to plus, minus, times and divide'],
   13: ['Networks and security', 'How computers talk to each other, and how to keep that safe'],
   11: ['Building a PC', 'Put a real PC together yourself, step by step'],
   10: ['From instruction to AI', 'From your eight instructions to apps, operating systems and AI'],
