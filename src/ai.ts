@@ -9,6 +9,7 @@ import { CODES } from './cpu8';
 import { icon } from './icons';
 import { lang, t } from './i18n';
 import { MOTOR_WIDGETS } from './ai-motor';
+import { TAAL_WIDGETS } from './ai-taal';
 import { matchWidget, orderWidget, twoWayWidget } from './kijk-widgets';
 import { renderKijkLesson, type KijkSet, type Widget } from './pc';
 import './ai.css';
@@ -20,6 +21,7 @@ const TASK_NAMES = (): Record<Task, string> => ({ muziek: t('Muziek'), browser: 
 
 const WIDGETS: Record<string, Widget> = {
   ...MOTOR_WIDGETS,
+  ...TAAL_WIDGETS,
   compile: {
     html: () => '<div class="ai-sum" data-sum></div><ol class="ai-prog" data-prog></ol><p class="pc-big" data-out></p>',
     mount: (root, done) => {
