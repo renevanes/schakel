@@ -1,3 +1,0 @@
-Bij Het geheime slot, De traplamp, Optellen met lampjes en Het lampje dat onthoudt kies je op het voorblad Met blokje of Van binnen. Maak je de ene versie af, dan telt de andere ook als gedaan.
-Nieuwe bouwles Optellen zonder chip: tel 1 + 1 op met je eigen ANDERS-poort (XOR) en EN-poort (AND), uit acht stroomdeurtjes.
-Nieuwe bouwles Onthouden zonder chip: twee stroomdeurtjes die elkaar vasthouden onthouden één bit.
