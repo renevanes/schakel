@@ -10,7 +10,7 @@ import type { Widget } from './pc';
 
 /** Een getal met hoogstens d cijfers achter de komma, met een komma in het Nederlands. */
 export const fmt = (n: number, d = 2): string => { const s = String(Math.round(n * 10 ** d) / 10 ** d); return lang === 'en' ? s.replace('-', '−') : s.replace('.', ',').replace('-', '−'); };
-const stepper = (key: string, v: string, label: string): string => '<span class="stepper" role="group" aria-label="' + label + '"><button type="button" data-dn="' + key + '" aria-label="' + t('Minder') + '">' + icon('minus') + '</button><b>' + v + '</b><button type="button" data-up="' + key + '" aria-label="' + t('Meer') + '">' + icon('plus') + '</button></span>';
+export const stepper = (key: string, v: string, label: string): string => '<span class="stepper" role="group" aria-label="' + label + '"><button type="button" data-dn="' + key + '" aria-label="' + t('Minder') + '">' + icon('minus') + '</button><b>' + v + '</b><button type="button" data-up="' + key + '" aria-label="' + t('Meer') + '">' + icon('plus') + '</button></span>';
 const svg = (inner: string, h = 160): string => '<svg class="ai-plot" viewBox="0 0 240 ' + h + '" aria-hidden="true" focusable="false">' + inner + '</svg>';
 
 /* Het dal van fouten, getekend van w = −3 tot 9. */

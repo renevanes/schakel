@@ -9,10 +9,10 @@ import { AI_PROGRAM, BIKE, CORPUS, INPUTS3, LEARN_START, MUSIC_WAIT, SORT_TASKS,
 
 describe('Van opdracht tot AI', () => {
   it('heeft vierentwintig kijklessen met uitleg, een proefje en vragen, in het Nederlands en het Engels', () => {
-    expect(AI_LESSONS).toHaveLength(24);
-    expect(new Set(AI_LESSONS.map((l) => l.slug)).size).toBe(24);
-    expect(new Set(AI_LESSONS.map((l) => l.widget.w)).size).toBe(24);
-    const src = readFileSync('src/ai.ts', 'utf8') + readFileSync('src/ai-motor.ts', 'utf8') + readFileSync('src/ai-taal.ts', 'utf8');
+    expect(AI_LESSONS).toHaveLength(31);
+    expect(new Set(AI_LESSONS.map((l) => l.slug)).size).toBe(31);
+    expect(new Set(AI_LESSONS.map((l) => l.widget.w)).size).toBe(31);
+    const src = readFileSync('src/ai.ts', 'utf8') + readFileSync('src/ai-motor.ts', 'utf8') + readFileSync('src/ai-taal.ts', 'utf8') + readFileSync('src/ai-zien.ts', 'utf8');
     for (const l of AI_LESSONS) {
       expect(l.slug).toMatch(/^ai-[a-z0-9-]+$/);
       expect(src, l.widget.w).toContain('\n  ' + l.widget.w + ': ');
@@ -198,5 +198,52 @@ describe('AI onder de motorkap: netwerken die praten', () => {
       expect(r[0].right).toBe(false);
       expect(r[r.length - 1].answer).toBe(STORY_NAME);
     }
+  });
+});
+
+describe('AI onder de motorkap: zien, belonen en maken', () => {
+  it('de buren zijn het soms oneens, maar niet op de startplek', async () => {
+    const { FRUIT_MAX, FRUIT_START, knn, knnDiffers } = await import('../src/ai-core');
+    expect(knnDiffers(...FRUIT_START)).toBe(false);
+    let spots = 0;
+    for (let x = 0; x <= FRUIT_MAX[0]; x++) for (let y = 0; y <= FRUIT_MAX[1]; y++) if (knnDiffers(x, y)) spots++;
+    expect(spots).toBeGreaterThan(2);
+    expect(knn(6, 4, 1).vote).toBe(0);
+    expect(knn(6, 4, 5).vote).toBe(1);
+  });
+  it('een boom met veren en vacht heeft alle dieren goed, de startboom niet', async () => {
+    const { ANIMALS, TREE_START, treeScore } = await import('../src/ai-core');
+    expect(treeScore(TREE_START)).toBeLessThan(ANIMALS.length);
+    expect(treeScore([2, -1, 3])).toBe(ANIMALS.length);
+  });
+  it('het filter vindt de staande randen van het huisje', async () => {
+    const { CONV_SIZE, FILTERS, HOUSE, convMap } = await import('../src/ai-core');
+    const m = convMap(HOUSE, FILTERS[0].k);
+    expect(m).toHaveLength(CONV_SIZE);
+    expect(Math.max(...m.flat())).toBeGreaterThan(1);
+    expect(Math.min(...m.flat())).toBeLessThan(-1);
+  });
+  it('de cijferherkenner herkent alle tien cijfers en leert bij', async () => {
+    const { DIGITS, digitGuess, digitNet, digitTeach } = await import('../src/ai-core');
+    const n = digitNet();
+    DIGITS.forEach((d, k) => expect(digitGuess(n, d).best).toBe(k));
+    const odd = [...DIGITS[7]]; odd[0] = 0; odd[20] = 1; odd[21] = 1;
+    expect(digitGuess(digitTeach(n, odd, 7), odd).best).toBe(7);
+  });
+  it('het robotje leert de kortste weg', async () => {
+    const { Q_START, qEpisode, qPath, mazeShortest } = await import('../src/ai-core');
+    let s = Q_START();
+    for (let i = 0; i < 100; i++) s = qEpisode(s);
+    expect(qPath(s.q).length - 1).toBe(mazeShortest());
+  });
+  it('ruis weghalen eindigt bij het plaatje', async () => {
+    const { NOISE_STEPS, SHAPES_8, denoise } = await import('../src/ai-core');
+    expect(denoise(0, NOISE_STEPS, 3)).toEqual(SHAPES_8[0].img);
+    expect(denoise(0, 0, 3)).not.toEqual(SHAPES_8[0].img);
+  });
+  it('de cijferherkenner heeft 442 gewichten, en modellen groeien', async () => {
+    const { MODEL_SIZES } = await import('../src/ai-core');
+    expect(MODEL_SIZES[1].params).toBe(442);
+    for (let i = 1; i < MODEL_SIZES.length; i++) expect(MODEL_SIZES[i].params).toBeGreaterThan(MODEL_SIZES[i - 1].params);
   });
 });
