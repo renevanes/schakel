@@ -727,6 +727,7 @@ export const ui: Record<string, string> = {
   'Bijvoorbeeld stroomrem': "For example brake",
   'Dit woord staat er nog niet in. Probeer een ander woord.': "This word is not in the list yet. Try another word.",
   'In de lessen noemen we dit: ': "In the lessons we call this: ",
+  'In gewone woorden: ': "In plain words: ",
   '← Meer': "← More",
   'Leer een computer bouwen': "Learn to build a computer",
   ' · Schakel': " · Schakel",

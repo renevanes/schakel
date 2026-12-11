@@ -1,0 +1,3 @@
+Meer dan 150 nieuwe begrippen: elk vakwoord en elke afkorting uit Met vakwoorden en Technisch (zoals CMOS, opcode, hysterese, PWM en SSD) staat nu met uitleg in de begrippenlijst, in het Nederlands en het Engels.
+Vakwoorden zijn nu ook aantikbaar in de kijklessen, in Rekenen met lampjes, Van opdracht tot AI en de programmeer-, robot- en sensorlessen, en in de uitleg van een begrip zelf.
+De Technisch-teksten zijn opgeschoond: weetjes die alleen ruis waren zijn weg of in gewone woorden gezegd.

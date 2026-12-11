@@ -190,8 +190,8 @@ export const ESP32_LESSONS: CodeLessonDef[] = [
     levels: lv(
       ['Een variabele is ook een manier om iets door te geven: Steeds schrijft hem, de webpagina leest hem.', 'A variable is also a way to pass something on: Forever writes it, the web page reads it.'],
       ['pagina() maakt bij elk verzoek de HTML opnieuw, met str(licht) erin. De regel meta refresh laat de browser de pagina elke vijf seconden opnieuw opvragen.', 'pagina() builds the HTML again at every request, with str(licht) in it. The meta refresh line makes the browser request the page again every five seconds.'],
-      ['Server-side rendering van een meetwaarde, met polling via meta refresh.', 'Server-side rendering of a reading, with polling via meta refresh.'],
-      ['Meta refresh is de eenvoudigste vorm van live gegevens. Beter schaalbaar is een klein JSON-adres dat de pagina met fetch() opvraagt, of een push via Server-Sent Events. Voor één telefoon thuis is dit ruim genoeg.', 'Meta refresh is the simplest form of live data. More scalable is a small JSON address that the page requests with fetch(), or a push via Server-Sent Events. For one phone at home this is plenty.'],
+      ['De server maakt de pagina met de meetwaarde erin, en de browser vraagt hem steeds opnieuw op via meta refresh.', 'The server builds the page with the reading in it, and the browser keeps requesting it via meta refresh.'],
+      ['Meta refresh is de eenvoudigste vorm van live gegevens. Beter schaalbaar is een klein JSON-adres dat de pagina met fetch() opvraagt, of een verbinding waarover de ESP32 zelf nieuwe waarden stuurt. Voor één telefoon thuis is dit ruim genoeg.', 'Meta refresh is the simplest form of live data. More scalable is a small JSON address that the page requests with fetch(), or a connection over which the ESP32 pushes new values itself. For one phone at home this is plenty.'],
     ),
     solution: P({ steeds: [set('licht', light), wait(500)] }),
     check: (fresh) => {

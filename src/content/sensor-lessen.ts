@@ -77,7 +77,7 @@ export const SENSOR_LESSONS: CodeLessonDef[] = [
     levels: lv(
       ['Een maximum zoeken: één variabele en één vergelijking per meting.', 'Finding a maximum: one variable and one comparison per measurement.'],
       ['Dit heet een lopend maximum. Je hoeft niet alle metingen te bewaren: één variabele is genoeg. De sensor zit in de processor, dus hij meet eigenlijk hoe warm de chip is, een paar graden boven de lucht.', 'This is called a running maximum. You do not need to keep all measurements: one variable is enough. The sensor is inside the processor, so it actually measures how warm the chip is, a few degrees above the air.'],
-      ['Running max in O(1) geheugen; let op de afwijking van de interne sensor.', 'Running max in O(1) memory; mind the offset of the internal sensor.'],
+      ['Een lopend maximum in O(1) geheugen; let op de afwijking van de interne sensor.', 'A running maximum in O(1) memory; mind the offset of the internal sensor.'],
       ['Een lopend maximum gebruikt O(1) geheugen. temperature() leest de sensor in de nRF52-chip; die meet de chiptemperatuur. Kalibreer met een offset tegen een echte thermometer, of gebruik een externe sensor via I2C.', 'A running maximum uses O(1) memory. temperature() reads the sensor in the nRF52 chip; it measures the chip temperature. Calibrate with an offset against a real thermometer, or use an external sensor over I2C.'],
     ),
     solution: P({ start: [{ k: 'zet', n: 'hoogste', e: { k: 'getal', v: -50 } }], steeds: [{ k: 'als', c: { k: 'vergelijk', op: '>', a: { k: 'sensor', s: 'temperatuur' }, b: { k: 'var', n: 'hoogste' } }, dan: [{ k: 'zet', n: 'hoogste', e: { k: 'sensor', s: 'temperatuur' } }], anders: [] }], knopA: [{ k: 'toongetal', e: { k: 'var', n: 'hoogste' } }] }),

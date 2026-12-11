@@ -3,6 +3,7 @@
  * De rekenkern (welke begrippen waar staan, zoeken) staat in begrippen-core.ts.
  */
 import { fold, newChips, pathLessons, priorTerms, related, search, searchItems, snippet, termMap, type HitKind, type SearchItem, type TermMap } from './begrippen-core';
+import { VAKTERMEN } from './content/vaktermen';
 import { TERM_MODULE } from './content/term-links';
 import { chipById } from './content/chips';
 import { DIEP_LESSONS } from './content/diep-lessen';
@@ -100,7 +101,7 @@ export function renderTerm(id: string): void {
   };
   const tabs: [TermTab, string][] = [['uitleg', icon('book') + t('Uitleg')], ...(chip ? [['binnen', icon('cube') + t('Van binnen')] as [TermTab, string]] : []), ['lessen', icon('list') + t('In de lessen')], ['samen', icon('share') + t('Hangt samen met')]];
   view.innerHTML = '<section class="stack term-page"><a class="back" href="#begrippen">' + t('← Begrippen') + '</a><p class="kicker">' + (chip ? t('Blokje') : t('Begrip')) + '</p><h1>' + g.t + '</h1>' +
-    (g.kid ? '<p class="note">' + t('In de lessen noemen we dit: ') + '<b>' + g.kid + '</b></p>' : '') +
+    (g.kid ? '<p class="note">' + kidLabel(id) + '<b>' + g.kid + '</b></p>' : '') +
     (first ? '<p class="note">' + t('Eerst uitgelegd in ') + lessonLink(first) + '</p>' : '') +
     '<div class="term-tabs" role="tablist">' + tabs.map(([k, label]) => '<button type="button" role="tab" data-tab="' + k + '" aria-selected="' + (k === tab) + '">' + label + '</button>').join('') + '</div>' +
     '<div class="card stack" id="tpanel" role="tabpanel"></div>' +
@@ -147,14 +148,17 @@ export function renderSearch(): void {
   if (!q0) input.focus();
 }
 
+/** Bij een vakterm is het gewone woord een korte omschrijving, geen naam die de lessen gebruiken. */
+const kidLabel = (id: string): string => (VAKTERMEN[id] ? t('In gewone woorden: ') : t('In de lessen noemen we dit: '));
+
 /* ================= Het uitlegvel ================= */
 /** Vult het uitlegvel voor een begrip: uitleg, waar je het leerde, verwante begrippen en de weg naar het hele verhaal. */
 export function termSheet(id: string): string {
   const g = C.glossary[id], first = map().intro.get(id)?.lesson, here = /^#les-(\d+)/.exec(location.hash)?.[1];
   const rel = related(id, C.glossary).slice(0, 6);
   return '<p class="note">' + t('Zo heet het echt') + '</p><h2 id="sheet-title">' + g.t + '</h2>' +
-    (g.kid ? '<p class="note">' + t('In de lessen noemen we dit: ') + g.kid + '.</p>' : '') +
-    termArt(id, true) + '<p>' + g.s + '</p><p class="x">' + g.x + '</p>' +
+    (g.kid ? '<p class="note">' + kidLabel(id) + g.kid + '.</p>' : '') +
+    termArt(id, true) + linkTerms('<p>' + g.s + '</p><p class="x">' + g.x + '</p>', [id]) +
     (first && String(first.id) !== here ? '<p class="note">' + t('Uitgelegd in ') + lessonLink(first) + '</p>' : first ? '<p class="note">' + t('Dit leer je in deze les.') + '</p>' : '') +
     (rel.length ? '<div class="sheet-rel"><b>' + t('Hangt samen met') + '</b><div class="row chips">' + rel.map((r) => '<button class="pill term-chip" type="button" data-term="' + r + '">' + C.glossary[r].t + '</button>').join('') + '</div></div>' : '') +
     '<div class="row"><a class="btn" id="sheet-learn" href="#begrip-' + id + '">' + icon('book') + t('Alles over ') + g.t + '</a><button class="btn primary" id="sheet-close" type="button">' + t('Sluiten') + '</button></div>';

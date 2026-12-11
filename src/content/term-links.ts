@@ -4,15 +4,17 @@
  * Gewone lesnamen (lampje, knop) staan er bewust niet in: die zijn al bekend.
  */
 import { chipWords } from './chips';
+import { vaktermWords } from './vaktermen';
 
 export const TERM_WORDS: Record<string, { nl: string[]; en: string[] }> = {
   ...chipWords(),
+  ...vaktermWords(),
   nor: { nl: ['NOR-poort', 'NOF-poort', 'NOR', 'NOF'], en: ['NOR gate', 'NOR'] },
   nand: { nl: ['NAND-poort', 'NEN-poort', 'NAND', 'NEN'], en: ['NAND gate', 'NAND'] },
-  xor: { nl: ['XOR-poort', 'ANDERS-poort', 'XOR', 'ANDERS'], en: ['XOR gate', 'XOR'] },
+  xor: { nl: ['XOR-poort', 'ANDERS-poort', 'XOR', 'ANDERS'], en: ['XOR gate', 'XOR', 'XORs'] },
   and: { nl: ['AND-poort', 'EN-poort', 'AND', 'EN'], en: ['AND gate', 'AND'] },
   or: { nl: ['OR-poort', 'OF-poort', 'OR', 'OF'], en: ['OR gate', 'OR'] },
-  not: { nl: ['NOT-poort', 'NIET-poort', 'NOT', 'NIET'], en: ['NOT gate', 'NOT'] },
+  not: { nl: ['NOT-poort', 'NIET-poort', 'NOT', 'NIET', 'inverter', 'inverters'], en: ['NOT gate', 'NOT', 'inverter', 'inverters'] },
   poort: { nl: ['logische poort', 'poortwachter', 'poortwachters'], en: ['logic gate', 'gatekeeper', 'gatekeepers'] },
   transistor: { nl: ['transistor', 'transistors', 'stroomdeurtje', 'stroomdeurtjes'], en: ['transistor', 'transistors', 'valve', 'valves'] },
   basis: { nl: ['basis', 'stuurpoot'], en: ['base'] },
@@ -29,7 +31,7 @@ export const TERM_WORDS: Record<string, { nl: string[]; en: string[] }> = {
   condensator: { nl: ['condensator'], en: ['capacitor'] },
   spanning: { nl: ['spanning', 'volt'], en: ['voltage', 'volts'] },
   flipflop: { nl: ['flipflop', 'flip-flop', 'D-flipflop'], en: ['flip-flop', 'D flip-flop'] },
-  latch: { nl: ['latch'], en: ['latch'] },
+  latch: { nl: ['latch', 'latches', 'SR-latch', 'SR-latches'], en: ['latch', 'latches', 'SR latch', 'SR latches', 'SR-latch'] },
   eeprom: { nl: ['EEPROM'], en: ['EEPROM'] },
   register: { nl: ['register', 'registers'], en: ['register', 'registers'] },
   alu: { nl: ['ALU'], en: ['ALU'] },
@@ -37,7 +39,7 @@ export const TERM_WORDS: Record<string, { nl: string[]; en: string[] }> = {
   bit: { nl: ['bit', 'bits', 'byte'], en: ['bit', 'bits', 'byte'] },
   carry: { nl: ['carry'], en: ['carry'] },
   halfadder: { nl: ['halve opteller', 'half adder'], en: ['half adder'] },
-  decoder: { nl: ['decoder'], en: ['decoder'] },
+  decoder: { nl: ['decoder', 'decoders', 'decodering', 'decodeert', 'gedecodeerd', 'decoderen', 'instructiedecodering', 'segmentdecodering'], en: ['decoder', 'decoders', 'decoding', 'decodes', 'decoded', 'instruction decoding'] },
   pulldown: { nl: ['pull-down'], en: ['pull-down'] },
   datasheet: { nl: ['datasheet'], en: ['datasheet'] },
   segment: { nl: ['7-segmentdisplay'], en: ['7-segment display'] },

@@ -2,6 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { nl } from '../src/content/nl';
 import { en } from '../src/content/en';
 import { theoryModules } from '../src/content/theorie';
+import { VAKTERMEN } from '../src/content/vaktermen';
 import { TERM_INTRO, TERM_MODULE, TERM_RELATED, TERM_WORDS } from '../src/content/term-links';
 import { findTerms, pathLessons, priorTerms, related, search, searchItems, snippet, termMap, usedTooEarly } from '../src/begrippen-core';
 
@@ -16,7 +17,7 @@ describe('begrippen in de lessen', () => {
     expect(early).toEqual([]);
   });
   it('legt elk begrip uit het woordenboek ergens uit', () => {
-    for (const id of Object.keys(nl.glossary)) expect(map.intro.get(id), id).toBeTruthy();
+    for (const id of Object.keys(nl.glossary)) if (!VAKTERMEN[id]) expect(map.intro.get(id), id).toBeTruthy();
   });
   it('herkent de Nederlandse poortnamen alleen in hoofdletters', () => {
     expect([...findTerms('ANDERS geeft het cijfer, EN zegt wat je onthoudt.', nl.glossary, 'nl')].sort()).toEqual(['and', 'xor']);
