@@ -196,3 +196,55 @@ export const WORLD_CASES: { what: Words; right: number }[] = [
   { what: ['Een AI tekent in de stijl van een tekenaar, die er niets voor krijgt', 'An AI draws in the style of an illustrator, who gets nothing for it'], right: 4 },
   { what: ['Gezichtsherkenning werkt slechter bij mensen die weinig in de voorbeelden zaten', 'Face recognition works worse for people who were rare in the examples'], right: 0 },
 ];
+
+/* ---------- Rekenen met fouten ---------- */
+/** Hoe fout is fout? Vijf punten; jij legt een lijn y = helling × x + begin. */
+export const LINE_POINTS: [number, number][] = [[1, 2], [2, 4], [3, 5], [4, 8], [5, 9]];
+export const LINE_START = { a: 0, b: 0 };
+export const LINE_STEP = 0.5, LINE_A: [number, number] = [0, 4], LINE_B: [number, number] = [-2, 4];
+export const lineLoss = (a: number, b: number): number => LINE_POINTS.reduce((s, [x, y]) => s + (a * x + b - y) ** 2, 0);
+/** De kleinste fout die je met stapjes van 0,5 kunt halen. */
+export function bestLineLoss(): number {
+  let best = Infinity;
+  for (let a = LINE_A[0]; a <= LINE_A[1]; a += LINE_STEP) for (let b = LINE_B[0]; b <= LINE_B[1]; b += LINE_STEP) best = Math.min(best, lineLoss(a, b));
+  return best;
+}
+
+/** Bergafwaarts lopen: het dal van fouten f(w) = (w − 3)² + 1, met de bodem bij w = 3. */
+export const VALLEY_MIN = 3, VALLEY_START = -1, VALLEY_LR = 0.25;
+export const valley = (w: number): number => (w - VALLEY_MIN) ** 2 + 1;
+export const valleySlope = (w: number): number => 2 * (w - VALLEY_MIN);
+/** Een stapje naar links (−1) of rechts (+1), even groot als leersnelheid × helling. */
+export const valleyStep = (w: number, dir: -1 | 1): number => w + dir * VALLEY_LR * Math.abs(valleySlope(w));
+/** De goede kant: tegen de helling in. */
+export const downhill = (w: number): -1 | 1 => (valleySlope(w) > 0 ? -1 : 1);
+export const atBottom = (w: number): boolean => Math.abs(w - VALLEY_MIN) < 0.1;
+
+/** Hoe groot zijn je stapjes? Acht stapjes met één leersnelheid, vanaf hetzelfde begin. */
+export const LEARN_RATES = [0.05, 0.2, 0.45, 0.9, 1.05];
+export const descend = (lr: number, steps = 8, w0 = VALLEY_START): number[] => { const out = [w0]; for (let i = 0; i < steps; i++) out.push(out[i] - lr * valleySlope(out[i])); return out; };
+export type RateResult = 'traag' | 'goed' | 'schommelt' | 'ontploft';
+export function rateResult(lr: number): RateResult {
+  const path = descend(lr), last = path[path.length - 1];
+  if (Math.abs(1 - 2 * lr) >= 1) return 'ontploft';
+  if (atBottom(last)) return 'goed';
+  return 1 - 2 * lr < 0 ? 'schommelt' : 'traag';
+}
+/** Na hoeveel stapjes je bij de bodem bent, of −1. */
+export const stepsToBottom = (lr: number): number => descend(lr).findIndex(atBottom);
+export const fastestRate = (): number => LEARN_RATES.filter((r) => rateResult(r) === 'goed').sort((a, b) => stepsToBottom(a) - stepsToBottom(b))[0];
+
+/** Terugrekenen stap voor stap: x → h = w1 · x → y = w2 · h, met doel t. */
+export const CHAIN = { x: 1, t: 3, w1: 0.5, w2: 2, lr: 0.05 };
+export interface ChainState { w1: number; w2: number; steps: number }
+export function chainCalc(c: ChainState): { h: number; y: number; loss: number; dy: number; dw2: number; dh: number; dw1: number } {
+  const h = c.w1 * CHAIN.x, y = c.w2 * h, dy = 2 * (y - CHAIN.t);
+  return { h, y, loss: (y - CHAIN.t) ** 2, dy, dw2: dy * h, dh: dy * c.w2, dw1: dy * c.w2 * CHAIN.x };
+}
+export const chainLearn = (c: ChainState): ChainState => { const g = chainCalc(c); return { w1: c.w1 - CHAIN.lr * g.dw1, w2: c.w2 - CHAIN.lr * g.dw2, steps: c.steps + 1 }; };
+export const CHAIN_DONE = 0.01;
+
+/** Rijen getallen: een laag met twee neuronen en drie ingangen. Maak de uitgang [4, 7]. */
+export const MAT_W = [[1, 2, 0], [0, 1, 3]];
+export const MAT_GOAL = [4, 7];
+export const MAT_MAX = 3;

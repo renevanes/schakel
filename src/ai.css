@@ -49,3 +49,22 @@
 .ai-fit span.cur { outline: 2px solid var(--hl); }
 .ai-fit i { display: block; flex: 1; border-radius: 3px 3px 0 0; }
 .t-oefen { background: #2f62c4; } .t-toets { background: #e8a10c; }
+.ai-plot { width: 100%; max-width: 420px; height: auto; display: block; }
+.ai-plot .axis, .ai-bends .axis { stroke: var(--line); stroke-width: 2; fill: none; }
+.ai-plot .curve, .ai-bends .curve { stroke: var(--brand); stroke-width: 3; fill: none; }
+.ai-plot .fitline { stroke: var(--brand); stroke-width: 3; }
+.ai-plot .diff { stroke: var(--plus); stroke-width: 2; stroke-dasharray: 4 3; }
+.ai-plot .pt { fill: var(--hl); stroke: var(--ink); stroke-width: 1.5; }
+.ai-plot .ball, .ai-bends .ball { fill: var(--hl); stroke: var(--ink); stroke-width: 2; }
+.ai-plot .trail { fill: var(--muted); opacity: .6; }
+.ai-plot .hop { stroke: var(--plus); stroke-width: 1.5; fill: none; stroke-dasharray: 4 3; }
+.ai-bends { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 8px; }
+.ai-bends figure { margin: 0; padding: 6px; border: 1px solid var(--line); border-radius: 10px; }
+.ai-bends svg { width: 100%; height: auto; display: block; }
+.ai-bends figcaption { font-size: 14px; text-align: center; }
+.ai-chain { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; font: 600 15px var(--mono); }
+.ai-chain span { padding: 6px 10px; border: 2px solid var(--brand); border-radius: 999px; background: var(--surface); }
+.ai-chain span.goal { border-color: var(--ok); }
+.ai-chain i { font-style: normal; color: var(--muted); font-size: 13px; }
+.ai-calc { margin: 0; padding-left: 1.4em; display: grid; gap: 6px; font-size: 15px; }
+.ai-mat td:nth-child(2) { font-family: var(--mono); font-size: 14px; }

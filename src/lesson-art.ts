@@ -270,6 +270,57 @@ const AI: Record<string, Art[]> = {
     [['Een AI is zo goed als zijn voorbeelden. Eenzijdige voorbeelden geven een eenzijdige AI.', 'An AI is as good as its examples. One-sided examples make a one-sided AI.'],
       Array.from({ length: 10 }, (_, i) => '<rect x="' + (16 + (i % 5) * 30) + '" y="' + (26 + Math.floor(i / 5) * 40) + '" width="24" height="30" rx="3" class="card-ex' + (i < 9 ? ' same' : '') + '"/>').join('') + tx(200, 64, '9 : 1', 'mid small bad')],
   ],
+  'ai-hoe-fout-is-fout': [
+    [['Zegt het 7 en moest het 8 zijn? Bijna goed. Zegt het 2? Ver ernaast.', 'Says 7 and should be 8? Almost right. Says 2? Way off.'],
+      '<path d="M20 100H220" class="w"/>' + [[2, 'bad'], [7, 'ok'], [8, '']].map(([v, c]) => '<path d="M' + (20 + (v as number) * 22) + ' 92V108" class="w"/>' + tx(20 + (v as number) * 22, 86, String(v), 'mid small ' + c)).join('') +
+      '<path d="M64 60H196" class="redflag"/>' + tx(130, 52, L('6 ernaast', '6 off'), 'mid tiny bad') + '<path d="M174 72H196" class="w thick"/>' + tx(185, 36, '1', 'mid tiny ok')],
+    [['In het kwadraat: −2 en +2 worden allebei 4, en 3 wordt 9.', 'Squared: −2 and +2 both become 4, and 3 becomes 9.'],
+      [[1, 1], [2, 4], [3, 9]].map(([d, q], i) => '<rect x="' + (20 + i * 70) + '" y="' + (100 - q * 9) + '" width="' + (d * 18) + '" height="' + (q * 9) + '" class="card-ex' + (i === 2 ? '' : ' same') + '"/>' + tx(20 + i * 70 + d * 9, 114, d + '² = ' + q, 'mid tiny')).join('')],
+    [['De hele fout wordt één getal. Leren is dat getal kleiner maken.', 'The whole mistake becomes one number. Learning is making that number smaller.'],
+      layers([3, 4, 1], 20, 100) + '<path d="M130 60h20m-6-6 6 6-6 6" class="arrow"/>' + '<rect x="158" y="36" width="66" height="48" rx="8" class="code"/>' + tx(191, 66, '0,8', 'mid codetx')],
+  ],
+  'ai-bergafwaarts-lopen': [
+    [['Voor elk gewicht een fout: samen een dal. De bodem is de kleinste fout.', 'A mistake for every weight: together a valley. The bottom is the smallest mistake.'],
+      '<path d="M20 14Q120 190 220 14" class="w thick"/>' + '<circle cx="120" cy="102" r="6" class="pixel on"/>' + tx(120, 118, L('bodem', 'bottom'), 'mid tiny') + tx(26, 112, L('gewicht →', 'weight →'), 'tiny')],
+    [['In de mist voel je met je voeten welke kant het omlaag gaat.', 'In the fog you feel with your feet which way goes down.'],
+      '<path d="M20 20Q120 190 220 20" class="w thick"/><rect x="10" y="10" width="220" height="60" rx="10" class="fog"/>' + '<circle cx="62" cy="68" r="8" class="pixel on"/><path d="M76 74l22 12m-8 0 8 0-2-8" class="arrow"/>'],
+    [['Steil: grote stap. Bijna vlak: klein stapje. Op de bodem: stilstaan.', 'Steep: big step. Almost flat: small step. At the bottom: stand still.'],
+      '<path d="M20 20Q120 190 220 20" class="w thick"/>' + [[40, 46], [74, 82], [100, 98], [116, 102]].map(([x, y]) => '<circle cx="' + x + '" cy="' + y + '" r="5" class="pixel on"/>').join('') + '<path d="M44 50Q60 70 70 78M78 86Q90 94 96 97" class="arrow"/>'],
+  ],
+  'ai-hoe-groot-zijn-je-stapjes': [
+    [['De stap is leersnelheid keer helling. De makers kiezen de leersnelheid.', 'The step is learning rate times slope. The makers choose the learning rate.'],
+      '<rect x="60" y="40" width="120" height="40" rx="20" class="code"/>' + tx(120, 66, L('stap = η × helling', 'step = η × slope'), 'mid tiny codetx')],
+    [['Te klein: eindeloos. Goed: snel beneden. Te groot: heen en weer, of weg.', 'Too small: endless. Right: quickly down. Too big: back and forth, or gone.'],
+      ['', '', ''].map((_, i) => '<path d="M' + (8 + i * 78) + ' 24Q' + (43 + i * 78) + ' 130 ' + (78 + i * 78) + ' 24" class="w"/>').join('') +
+      '<path d="M16 40l4 8 4 7 4 6" class="arrow"/>' + '<path d="M98 44L120 80" class="arrow"/>' + '<path d="M170 34L224 58L176 72L210 86" class="zig"/>' + tx(43, 112, L('traag', 'slow'), 'mid tiny') + tx(121, 112, L('goed', 'good'), 'mid tiny ok') + tx(199, 112, L('te groot', 'too big'), 'mid tiny bad')],
+    [['Eerst grote stappen, later kleinere, als het netwerk al dichtbij is.', 'Big steps first, smaller ones later, when the network is already close.'],
+      [40, 30, 20, 12, 7, 4].map((h, i) => '<rect x="' + (24 + i * 34) + '" y="' + (100 - h * 2) + '" width="22" height="' + h * 2 + '" rx="3" class="bar strong"/>').join('') + tx(120, 116, L('stapgrootte per ronde', 'step size per round'), 'mid tiny')],
+  ],
+  'ai-bochten-in-een-neuron': [
+    [['Een drempel is een trap: vlak, en dan ineens hoog. Daar valt geen helling te voelen.', 'A threshold is a step: flat, then suddenly high. There is no slope to feel.'],
+      '<path d="M20 100H120V30H220" class="w thick"/>' + tx(70, 92, L('vlak', 'flat'), 'mid tiny') + tx(170, 22, L('vlak', 'flat'), 'mid tiny')],
+    [['De sigmoid buigt zacht van 0 naar 1. De ReLU is 0 onder nul en loopt daarna schuin op.', 'The sigmoid bends softly from 0 to 1. The ReLU is 0 below zero and then rises.'],
+      '<path d="M10 100C60 100 70 30 110 30" class="w thick"/>' + tx(60, 116, 'sigmoid', 'mid tiny') + '<path d="M130 100H180L228 40" class="w thick"/>' + tx(180, 116, 'ReLU', 'mid tiny')],
+    [['Zonder bocht zijn twee lagen samen weer één rechte lijn.', 'Without a bend two layers together are again one straight line.'],
+      '<path d="M20 100L80 60" class="w thick"/>' + tx(98, 70, '+', 'mid big') + '<path d="M110 100L170 40" class="w thick"/>' + tx(186, 70, '=', 'mid big') + '<path d="M200 100L230 30" class="w thick"/>'],
+  ],
+  'ai-terugrekenen': [
+    [['De uitgang zegt 1, het moest 3 zijn. Welk gewicht had de schuld?', 'The output says 1, it should have been 3. Which weight was to blame?'],
+      ['x', 'h', 'y'].map((n, i) => '<circle cx="' + (30 + i * 80) + '" cy="60" r="18" class="neuron"/>' + tx(30 + i * 80, 66, n, 'mid small')).join('') + tx(70, 50, 'w1', 'mid tiny') + tx(150, 50, 'w2', 'mid tiny') + '<path d="M48 60H92M128 60H172" class="w"/>' + tx(210, 100, '1 ≠ 3', 'mid tiny bad') + tx(110, 100, '?', 'mid big bad')],
+    [['Terugrekenen loopt van de fout aan de uitgang achteruit, en vermenigvuldigt onderweg.', 'Working backwards runs from the mistake at the output backwards, multiplying along the way.'],
+      ['x', 'h', 'y'].map((n, i) => '<circle cx="' + (30 + i * 80) + '" cy="50" r="18" class="neuron"/>' + tx(30 + i * 80, 56, n, 'mid small')).join('') + '<path d="M48 50H92M128 50H172" class="w"/>' + '<path d="M200 90H40" class="arrow"/>' + tx(150, 106, '× w2', 'mid tiny') + tx(70, 106, '× x', 'mid tiny') + tx(214, 94, '!', 'mid bad')],
+    [['Daarna zet elk gewicht een stapje bergaf, en begint het opnieuw.', 'Then every weight takes a step downhill, and it starts again.'],
+      '<path d="M120 20a40 40 0 1 1-1 0" class="w thick"/><path d="M114 14l8 6-8 6" class="arrow"/>' + tx(120, 46, L('vooruit', 'forward'), 'mid tiny') + tx(120, 64, L('fout', 'mistake'), 'mid tiny') + tx(120, 82, L('terug', 'back'), 'mid tiny') + tx(120, 100, L('stapje', 'step'), 'mid tiny')],
+  ],
+  'ai-rijen-getallen-en-videokaarten': [
+    [['Elke rij gewichten hoort bij één neuron. Rij keer ingangen, opgeteld, is zijn uitgang.', 'Each row of weights belongs to one neuron. Row times inputs, added up, is its output.'],
+      codeLines(16, 34, ['1  2  0', '0  1  3']) + tx(110, 58, '×', 'mid big') + codeLines(126, 20, ['2', '1', '2']) + tx(170, 58, '=', 'mid big') + codeLines(186, 34, ['4', '7'])],
+    [['Een processor heeft een handvol kernen, een videokaart duizenden kleine.', 'A processor has a handful of cores, a graphics card thousands of small ones.'],
+      '<rect x="14" y="30" width="80" height="60" rx="4" class="chip"/>' + [0, 1, 2, 3].map((i) => '<rect x="' + (24 + (i % 2) * 34) + '" y="' + (38 + Math.floor(i / 2) * 26) + '" width="26" height="18" rx="2" class="appicon"/>').join('') +
+      '<rect x="110" y="20" width="120" height="80" rx="4" class="chip"/>' + Array.from({ length: 96 }, (_, i) => '<rect x="' + (116 + (i % 16) * 7) + '" y="' + (26 + Math.floor(i / 16) * 12) + '" width="5" height="9" class="appicon"/>').join('')],
+    [['Per woord twee sommen per gewicht: bij honderd miljard gewichten tweehonderd miljard.', 'Per word two sums per weight: with a hundred billion weights, two hundred billion.'],
+      tx(60, 50, '6', 'mid big') + tx(60, 76, L('jouw laag', 'your layer'), 'mid tiny') + '<path d="M96 56h30m-6-6 6 6-6 6" class="arrow"/>' + tx(180, 50, '2 × 10¹¹', 'mid small') + tx(180, 76, L('per woord', 'per word'), 'mid tiny')],
+  ],
   'ai-lagen-van-neuronen': [
     [['ANDERS (XOR): ja bij precies één. Eén neuron kan de ja’s niet met één streep scheiden.', 'XOR: yes with exactly one. One neuron cannot split the yeses with one line.'],
       '<rect x="40" y="10" width="100" height="100" rx="4" class="screen"/>' + [[0, 0, 0], [1, 0, 1], [0, 1, 1], [1, 1, 0]].map(([a, b, y]) => '<circle cx="' + (60 + a * 60) + '" cy="' + (90 - b * 60) + '" r="9" class="' + (y ? 'pixel on' : 'neuron') + '"/>').join('') +
