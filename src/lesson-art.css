@@ -1,44 +1,44 @@
 /* Tekeningen bij de kijklessen (lesson-art.ts). De basis staat in term-art.css. */
-.ta .pinhead { fill: #c9ced4; stroke: #7d8791; stroke-width: 1.5; }
-.ta .paper { fill: #fbfbf7; stroke: var(--line); stroke-width: 1.5; }
-.ta .cardboard { fill: #d9b98a; stroke: #b08a55; stroke-width: 1.5; }
-.ta .graphite { fill: #4a4f55; }
-.ta .pencil { fill: #f2c230; stroke: #b98d00; stroke-width: 1.5; }
-.ta .wood { fill: #e9c99b; } .ta .lead { fill: #4a4f55; }
-.ta .cut { stroke: var(--surface); stroke-width: 3; }
-.ta .coil { fill: none; stroke: #c87533; stroke-width: 2.2; }
-.ta .field { fill: none; stroke: var(--brand); stroke-width: 1.5; stroke-dasharray: 3 5; opacity: .7; }
-.ta .iron { fill: #9aa3ad; stroke: #6c7681; stroke-width: 1.2; }
-.ta .copper { fill: none; stroke: #c87533; stroke-width: 4; stroke-linecap: round; }
-.ta .clip { fill: none; stroke: #8b98a5; stroke-width: 3; }
-.ta .board { fill: #f4f0e6; stroke: var(--line); stroke-width: 1.5; }
-.ta .rail-line { stroke-width: 3; }
-.ta .w.wrap { stroke: #c87533; stroke-dasharray: 4 3; }
-.ta .si { fill: #c3ccd6; } .ta .oxide { fill: #eef3f7; stroke: #b9c4cf; }
-.ta .fgate { fill: #8fa3b8; } .ta .cgate { fill: #5c6f84; }
-.ta .hole-dot { fill: none; stroke: var(--hl); stroke-width: 2; }
-.ta .sand { fill: #e0c48a; } .ta .ingot { fill: #b8c3cf; stroke: #7d8a98; stroke-width: 1.5; }
-.ta .gold { fill: #e7c041; stroke: #b8901a; stroke-width: 1.2; }
-.ta .layer { stroke: var(--surface); stroke-width: 2; } .ta .layer.n { fill: #9cc3e6; } .ta .layer.p { fill: #f2b8a6; }
-.ta .wafer { fill: #c9d2dc; stroke: #8c99a7; stroke-width: 1.5; }
-.ta .die { fill: #a8b4c1; } .ta .die.hot { fill: var(--hl); }
-.ta .mask { fill: #26313b; } .ta .maskhole { fill: var(--bg); }
-.ta .ray { fill: none; stroke: #b48bf2; stroke-width: 2; stroke-dasharray: 4 4; }
-.ta .layer-si { fill: #c3ccd6; } .ta .layer-oxide { fill: #eef3f7; stroke: #c9d3dc; } .ta .layer-copper { fill: #d38a4a; }
-.ta .filter { fill: var(--surface); stroke: var(--ink); stroke-width: 1.8; } .ta .slat { stroke: var(--muted); stroke-width: 1.6; }
-.ta .wave { fill: none; stroke: #f5c400; stroke-width: 3; stroke-linecap: round; }
-.ta .pixel.on { fill: #f5c400; } .ta .pixel.off { fill: #26313b; }
-.ta .rod { stroke: var(--brand); stroke-width: 4; stroke-linecap: round; }
-.ta .lcd { fill: #9fc23c; stroke: #5d7a16; stroke-width: 3; } .ta .tx.lcdtx { font-size: 24px; fill: #1d2a07; letter-spacing: 2px; }
-.ta .usb { fill: #c9ced4; stroke: #7d8791; stroke-width: 1.5; }
-.ta .relay { fill: var(--surface); stroke: var(--ink); stroke-width: 1.4; }
-.ta .relay.click { fill: var(--hl-soft); stroke: var(--hl); }
-.ta .flow.tunnel { stroke: var(--min); stroke-dasharray: 0 7; stroke-width: 5; }
+.ta .t-pinhead { fill: #c9ced4; stroke: #7d8791; stroke-width: 1.5; }
+.ta .t-paper { fill: #fbfbf7; stroke: var(--line); stroke-width: 1.5; }
+.ta .t-cardboard { fill: #d9b98a; stroke: #b08a55; stroke-width: 1.5; }
+.ta .t-graphite { fill: #4a4f55; }
+.ta .t-pencil { fill: #f2c230; stroke: #b98d00; stroke-width: 1.5; }
+.ta .t-wood { fill: #e9c99b; } .ta .t-lead { fill: #4a4f55; }
+.ta .t-cut { stroke: var(--surface); stroke-width: 3; }
+.ta .t-coil { fill: none; stroke: #c87533; stroke-width: 2.2; }
+.ta .t-field { fill: none; stroke: var(--brand); stroke-width: 1.5; stroke-dasharray: 3 5; opacity: .7; }
+.ta .t-iron { fill: #9aa3ad; stroke: #6c7681; stroke-width: 1.2; }
+.ta .t-copper { fill: none; stroke: #c87533; stroke-width: 4; stroke-linecap: round; }
+.ta .t-clip { fill: none; stroke: #8b98a5; stroke-width: 3; }
+.ta .t-board { fill: #f4f0e6; stroke: var(--line); stroke-width: 1.5; }
+.ta .t-rail-line { stroke-width: 3; }
+.ta .t-w.t-wrap { stroke: #c87533; stroke-dasharray: 4 3; }
+.ta .t-si { fill: #c3ccd6; } .ta .t-oxide { fill: #eef3f7; stroke: #b9c4cf; }
+.ta .t-fgate { fill: #8fa3b8; } .ta .t-cgate { fill: #5c6f84; }
+.ta .t-hole-dot { fill: none; stroke: var(--hl); stroke-width: 2; }
+.ta .t-sand { fill: #e0c48a; } .ta .t-ingot { fill: #b8c3cf; stroke: #7d8a98; stroke-width: 1.5; }
+.ta .t-gold { fill: #e7c041; stroke: #b8901a; stroke-width: 1.2; }
+.ta .t-layer { stroke: var(--surface); stroke-width: 2; } .ta .t-layer.t-n { fill: #9cc3e6; } .ta .t-layer.t-p { fill: #f2b8a6; }
+.ta .t-wafer { fill: #c9d2dc; stroke: #8c99a7; stroke-width: 1.5; }
+.ta .t-die { fill: #a8b4c1; } .ta .t-die.t-hot { fill: var(--hl); }
+.ta .t-mask { fill: #26313b; } .ta .t-maskhole { fill: var(--bg); }
+.ta .t-ray { fill: none; stroke: #b48bf2; stroke-width: 2; stroke-dasharray: 4 4; }
+.ta .t-layer-si { fill: #c3ccd6; } .ta .t-layer-oxide { fill: #eef3f7; stroke: #c9d3dc; } .ta .t-layer-copper { fill: #d38a4a; }
+.ta .t-filter { fill: var(--surface); stroke: var(--ink); stroke-width: 1.8; } .ta .t-slat { stroke: var(--muted); stroke-width: 1.6; }
+.ta .t-wave { fill: none; stroke: #f5c400; stroke-width: 3; stroke-linecap: round; }
+.ta .t-pixel.t-on { fill: #f5c400; } .ta .t-pixel.t-off { fill: #26313b; }
+.ta .t-rod { stroke: var(--brand); stroke-width: 4; stroke-linecap: round; }
+.ta .t-lcd { fill: #9fc23c; stroke: #5d7a16; stroke-width: 3; } .ta .t-tx.t-lcdtx { font-size: 24px; fill: #1d2a07; letter-spacing: 2px; }
+.ta .t-usb { fill: #c9ced4; stroke: #7d8791; stroke-width: 1.5; }
+.ta .t-relay { fill: var(--surface); stroke: var(--ink); stroke-width: 1.4; }
+.ta .t-relay.t-click { fill: var(--hl-soft); stroke: var(--hl); }
+.ta .t-flow.t-tunnel { stroke: var(--min); stroke-dasharray: 0 7; stroke-width: 5; }
 @media (prefers-reduced-motion: no-preference) {
-  .ta .coil-live .coil { animation: ta-coil 3s steps(1) infinite; }
-  .ta .ray { animation: ta-flow 1s linear infinite reverse; }
-  .ta .relay.click { animation: ta-click 2s steps(1) infinite; }
-  .ta .flow.tunnel { animation: ta-flow 1s linear infinite reverse; }
+  .ta .t-coil-live .t-coil { animation: ta-coil 3s steps(1) infinite; }
+  .ta .t-ray { animation: ta-flow 1s linear infinite reverse; }
+  .ta .t-relay.t-click { animation: ta-click 2s steps(1) infinite; }
+  .ta .t-flow.t-tunnel { animation: ta-flow 1s linear infinite reverse; }
 }
 @keyframes ta-coil { 0% { stroke: #b8b8b8; } 50% { stroke: #e0621b; } }
 @keyframes ta-click { 0% { fill: var(--surface); stroke: var(--ink); } 50% { fill: var(--hl-soft); stroke: var(--hl); } }
@@ -57,49 +57,81 @@
   .pc-lesson > .card:has(> .term-art) > .term-art { grid-column: 2; grid-row: 1 / span 3; }
 }
 /* Netwerk en AI */
-.ta .globe { fill: #cfe6f3; stroke: var(--brand); stroke-width: 2; }
-.ta .screen { fill: var(--surface); stroke: var(--ink); stroke-width: 2; }
-.ta .bubble { fill: var(--surface); stroke: var(--ink); stroke-width: 1.8; }
-.ta .lockbody { fill: var(--hl); stroke: var(--ink); stroke-width: 1.5; }
-.ta .packet { fill: var(--hl-soft); stroke: var(--hl); stroke-width: 1.5; }
-.ta .packet.missing { fill: none; stroke: var(--plus); stroke-dasharray: 3 3; }
-.ta .packet.new { fill: #d9f2e2; stroke: var(--ok); }
-.ta .fiber { fill: none; stroke: #9fd8f0; stroke-width: 12; stroke-linecap: round; opacity: .6; }
-.ta .flow.fast { stroke: #fff; stroke-width: 4; stroke-dasharray: 0 10; }
-.ta .photo { fill: #cfe6f3; stroke: var(--ink); stroke-width: 1.5; } .ta .mountain { fill: #7fb06c; }
-.ta .cutline { stroke: var(--plus); stroke-width: 2; stroke-dasharray: 4 3; }
-.ta .node { fill: var(--surface); stroke: var(--brand); stroke-width: 2; }
-.ta .house { fill: none; stroke: var(--ink); stroke-width: 2; stroke-linejoin: round; }
-.ta .router { fill: #26313b; }
-.ta .book { fill: var(--brand); } .ta .book.b1 { fill: var(--hl); } .ta .book.b2 { fill: var(--ok); }
-.ta .bar.weak { fill: var(--plus); } .ta .bar.strong { fill: var(--ok); }
-.ta .key { fill: none; stroke-width: 3; } .ta .key-line { stroke-width: 3; }
-.ta .k0 { stroke: var(--plus); } .ta .k1 { stroke: var(--ok); } .ta .k2 { stroke: var(--brand); }
-.ta .tunnel { stroke: var(--ok); stroke-width: 10; stroke-linecap: round; opacity: .35; }
-.ta .hook { fill: none; stroke: var(--muted); stroke-width: 3; stroke-linecap: round; }
-.ta .redflag { stroke: var(--plus); stroke-width: 2.5; }
-.ta .warn { fill: var(--plus); } .ta .stop { fill: var(--plus); }
-.ta .appicon { fill: var(--brand); }
-.ta .code { fill: #1e2a35; } .ta .tx.codetx { fill: #b9f0c7; }
-.ta .app { stroke: var(--surface); stroke-width: 1.5; }
-.ta .app.a0 { fill: #4f9bd0; } .ta .app.a1 { fill: #e7a33e; } .ta .app.a2 { fill: #6cbf84; } .ta .app.a3 { fill: #c77dd1; } .ta .app.a4 { fill: #e2665c; } .ta .app.a5 { fill: #8fa3b8; }
-.ta .cursor { stroke: var(--ink); stroke-width: 3; }
-.ta .dial { fill: var(--surface); stroke: var(--line); stroke-width: 2; }
-.ta .card-ex { fill: #f2b8a6; stroke: var(--ink); stroke-width: 1.2; } .ta .card-ex.same { fill: #9cc3e6; }
-.ta .lens-ring { fill: none; stroke: var(--ink); stroke-width: 4; }
-.ta .playbtn { fill: var(--ok); }
-.ta .synapse { stroke: var(--line); stroke-width: 1.2; }
-.ta .neuron { fill: var(--surface); stroke: var(--brand); stroke-width: 2; }
+.ta .t-globe { fill: #cfe6f3; stroke: var(--brand); stroke-width: 2; }
+.ta .t-screen { fill: var(--surface); stroke: var(--ink); stroke-width: 2; }
+.ta .t-bubble { fill: var(--surface); stroke: var(--ink); stroke-width: 1.8; }
+.ta .t-lockbody { fill: var(--hl); stroke: var(--ink); stroke-width: 1.5; }
+.ta .t-packet { fill: var(--hl-soft); stroke: var(--hl); stroke-width: 1.5; }
+.ta .t-packet.t-missing { fill: none; stroke: var(--plus); stroke-dasharray: 3 3; }
+.ta .t-packet.t-new { fill: #d9f2e2; stroke: var(--ok); }
+.ta .t-fiber { fill: none; stroke: #9fd8f0; stroke-width: 12; stroke-linecap: round; opacity: .6; }
+.ta .t-flow.t-fast { stroke: #fff; stroke-width: 4; stroke-dasharray: 0 10; }
+.ta .t-photo { fill: #cfe6f3; stroke: var(--ink); stroke-width: 1.5; } .ta .t-mountain { fill: #7fb06c; }
+.ta .t-cutline { stroke: var(--plus); stroke-width: 2; stroke-dasharray: 4 3; }
+.ta .t-node { fill: var(--surface); stroke: var(--brand); stroke-width: 2; }
+.ta .t-house { fill: none; stroke: var(--ink); stroke-width: 2; stroke-linejoin: round; }
+.ta .t-router { fill: #26313b; }
+.ta .t-book { fill: var(--brand); } .ta .t-book.t-b1 { fill: var(--hl); } .ta .t-book.t-b2 { fill: var(--ok); }
+.ta .t-bar.t-weak { fill: var(--plus); } .ta .t-bar.t-strong { fill: var(--ok); }
+.ta .t-key { fill: none; stroke-width: 3; } .ta .t-key-line { stroke-width: 3; }
+.ta .t-k0 { stroke: var(--plus); } .ta .t-k1 { stroke: var(--ok); } .ta .t-k2 { stroke: var(--brand); }
+.ta .t-tunnel { stroke: var(--ok); stroke-width: 10; stroke-linecap: round; opacity: .35; }
+.ta .t-hook { fill: none; stroke: var(--muted); stroke-width: 3; stroke-linecap: round; }
+.ta .t-redflag { stroke: var(--plus); stroke-width: 2.5; }
+.ta .t-warn { fill: var(--plus); } .ta .t-stop { fill: var(--plus); }
+.ta .t-appicon { fill: var(--brand); }
+.ta .t-code { fill: #1e2a35; } .ta .t-tx.t-codetx { fill: #b9f0c7; }
+.ta .t-app { stroke: var(--surface); stroke-width: 1.5; }
+.ta .t-app.t-a0 { fill: #4f9bd0; } .ta .t-app.t-a1 { fill: #e7a33e; } .ta .t-app.t-a2 { fill: #6cbf84; } .ta .t-app.t-a3 { fill: #c77dd1; } .ta .t-app.t-a4 { fill: #e2665c; } .ta .t-app.t-a5 { fill: #8fa3b8; }
+.ta .t-cursor { stroke: var(--ink); stroke-width: 3; }
+.ta .t-dial { fill: var(--surface); stroke: var(--line); stroke-width: 2; }
+.ta .t-card-ex { fill: #f2b8a6; stroke: var(--ink); stroke-width: 1.2; } .ta .t-card-ex.t-same { fill: #9cc3e6; }
+.ta .t-lens-ring { fill: none; stroke: var(--ink); stroke-width: 4; }
+.ta .t-playbtn { fill: var(--ok); }
+.ta .t-synapse { stroke: var(--line); stroke-width: 1.2; }
+.ta .t-neuron { fill: var(--surface); stroke: var(--brand); stroke-width: 2; }
 @media (prefers-reduced-motion: no-preference) {
-  .ta .hop.a { animation: ta-hop 3s ease-in-out infinite; }
-  .ta .hop.b { animation: ta-hop 3s ease-in-out infinite .8s; }
-  .ta .hop.c { animation: ta-hop 3s ease-in-out infinite 1.6s; }
-  .ta .flow.fast { animation-duration: .35s; }
-  .ta .cursor { animation: ta-cursor 4s linear infinite; }
-  .ta .neuron.fire { animation: ta-fire 1.6s steps(1) infinite; }
-  .ta .bar.grow { animation: ta-grow 4s ease-out infinite; transform-box: fill-box; transform-origin: bottom; }
+  .ta .t-hop.t-a { animation: ta-hop 3s ease-in-out infinite; }
+  .ta .t-hop.t-b { animation: ta-hop 3s ease-in-out infinite .8s; }
+  .ta .t-hop.t-c { animation: ta-hop 3s ease-in-out infinite 1.6s; }
+  .ta .t-flow.t-fast { animation-duration: .35s; }
+  .ta .t-cursor { animation: ta-cursor 4s linear infinite; }
+  .ta .t-neuron.t-fire { animation: ta-fire 1.6s steps(1) infinite; }
+  .ta .t-bar.t-grow { animation: ta-grow 4s ease-out infinite; transform-box: fill-box; transform-origin: bottom; }
 }
 @keyframes ta-hop { 0%, 100% { transform: translateX(-6px); } 50% { transform: translateX(6px); } }
 @keyframes ta-cursor { to { transform: translateX(216px); } }
 @keyframes ta-fire { 0% { fill: var(--surface); } 50% { fill: var(--hl); } }
 @keyframes ta-grow { 0% { transform: scaleY(.2); } 60%, 100% { transform: scaleY(1); } }
+/* pc en pc samenstellen */
+.ta .t-pcb { fill: #2f7d4f; } .ta .t-goldpins { fill: #e7c041; }
+.ta .t-mobo { fill: #2b5d46; stroke: #1d3f30; stroke-width: 2; } .ta .t-trace { fill: none; stroke: #c9a24a; stroke-width: 1.5; opacity: .8; } .ta .t-trace.t-hot { stroke: var(--hl); stroke-width: 2.5; opacity: 1; }
+.ta .t-slot { fill: #1e2a35; } .ta .t-slot.t-filled { fill: #2f7d4f; stroke: #e7c041; stroke-width: 1.5; }
+.ta .t-socket { fill: #d7dce1; stroke: #6c7681; stroke-width: 2; }
+.ta .t-blade { fill: #8fa3b8; }
+.ta .t-platter { fill: #dfe4ea; stroke: #8c99a7; stroke-width: 2; } .ta .t-magnet.t-n { fill: var(--plus); } .ta .t-magnet.t-s { fill: var(--min); }
+.ta .t-arm { stroke: #6c7681; stroke-width: 5; stroke-linecap: round; }
+.ta .t-core { fill: #3d4c5a; stroke: #56687a; stroke-width: 1; } .ta .t-core.t-busy { fill: #3d4c5a; }
+.ta .t-cycle-arrow { fill: none; stroke: var(--brand); stroke-width: 2; stroke-dasharray: 5 5; }
+.ta .t-sub.t-r { fill: #e2453c; } .ta .t-sub.t-g { fill: #3fb36b; } .ta .t-sub.t-b { fill: #3c7be2; }
+.ta .t-heat { fill: none; stroke: var(--plus); stroke-width: 2.5; stroke-linecap: round; opacity: .7; }
+.ta .t-paste { fill: #c9ced4; } .ta .t-fin { fill: #b8c3cf; stroke: #7d8a98; stroke-width: 1; }
+.ta .t-case { fill: #3a4550; stroke: #26313b; stroke-width: 2; }
+.ta .t-tool { stroke: #8c99a7; stroke-width: 4; stroke-linecap: round; } .ta .t-handle { stroke: #e2453c; stroke-width: 12; stroke-linecap: round; }
+.ta .t-tray { fill: var(--surface); stroke: var(--ink); stroke-width: 1.5; }
+.ta .t-arm-skin { fill: none; stroke: #e0b48f; stroke-width: 14; stroke-linecap: round; }
+.ta .t-spark { fill: none; stroke: var(--hl); stroke-width: 3; stroke-linejoin: round; }
+.ta .t-finger { fill: #e0b48f; }
+.ta .t-standoff { fill: #e7c041; }
+.ta .t-plug { fill: #26313b; } .ta .t-pinhole { fill: #8c99a7; }
+@media (prefers-reduced-motion: no-preference) {
+  .ta .t-spin { animation: ta-spin 1.2s linear infinite; } .ta .t-spin.t-slow { animation-duration: 4s; }
+  .ta .t-core.t-busy { animation: ta-core 2s steps(1) infinite; }
+  .ta .t-heat { animation: ta-heat 2s ease-out infinite; }
+  .ta .t-drop-in { animation: ta-drop-in 3s ease-in-out infinite; }
+  .ta .t-spark { animation: ta-hide-first 1s steps(1) infinite; }
+}
+@keyframes ta-spin { to { transform: rotate(360deg); } }
+@keyframes ta-core { 0% { fill: #3d4c5a; } 50% { fill: var(--hl); } }
+@keyframes ta-heat { 0% { transform: translateY(6px); opacity: 0; } 40% { opacity: .8; } 100% { transform: translateY(-10px); opacity: 0; } }
+@keyframes ta-drop-in { 0%, 20% { transform: translateY(-14px); } 60%, 100% { transform: none; } }
