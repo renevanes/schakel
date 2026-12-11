@@ -1,5 +1,12 @@
 [
   {
+    "version": "0.140",
+    "date": "2026-12-11",
+    "changes": [
+      "Het AI-pad heeft zes nieuwe lessen over de rekenkant van leren: hoe fout is fout, bergafwaarts lopen, de grootte van je stapjes, bochten in een neuron, terugrekenen stap voor stap en rijen getallen en videokaarten."
+    ]
+  },
+  {
     "version": "0.139",
     "date": "2026-12-11",
     "changes": [
