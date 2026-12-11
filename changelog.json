@@ -1,5 +1,13 @@
 [
   {
+    "version": "0.122",
+    "date": "2026-12-11",
+    "changes": [
+      "Nieuwe bouwles De volle opteller zonder chip: je bouwt de rekenchip 74HC283 na uit poorten.",
+      "Nieuwe bouwles De tikker zonder 555: een knipperlicht uit een omkeerder (74HC14), een emmertje en een stroomrem in plaats van de NE555."
+    ]
+  },
+  {
     "version": "0.121",
     "date": "2026-12-11",
     "changes": [
