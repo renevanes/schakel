@@ -121,7 +121,7 @@ function arts(): Record<string, Art> {
       tx(10, 30, 'CLK', 'small') + wire('M40 34H70V18H100V34H140V18H170V34H230') + tx(14, 64, 'D', 'small') + wire('M40 68H120V52H230') +
       tx(14, 100, 'Q', 'small') + wire('M40 104H140V88H230') + '<path d="M140 14V108" class="w dash hot"/>'],
     klok: [t('De klok tikt steeds: aan, uit, aan, uit. Elke tik zet een stap.'),
-      '<g class="scroll">' + wire('M0 80' + 'H20V40H50V80H80'.repeat(1) + 'V40H110V80H140V40H170V80H200V40H230V80H260V40H290V80H320') + '</g>' + tx(120, 108, '1 Hz', 'mid small') + lamp(220, 20, 'blink', 8)],
+      '<clipPath id="ta-clip-klok"><rect x="0" y="30" width="240" height="60"/></clipPath><g clip-path="url(#ta-clip-klok)"><g class="scroll">' + wire('M0 80' + 'H20V40H50V80H80'.repeat(1) + 'V40H110V80H140V40H170V80H200V40H230V80H260V40H290V80H320') + '</g></g>' + tx(120, 108, '1 Hz', 'mid small') + lamp(220, 20, 'blink', 8)],
     led: [t('Een lampje (LED) geeft licht als de stroom de goede kant op gaat.'), ledLegs('')],
     breadboard: [t('Vijf gaatjes op een rij zijn onder het bord met elkaar verbonden.'),
       Array.from({ length: 5 }, (_, r) => Array.from({ length: 10 }, (_, c) => '<rect x="' + (30 + c * 18) + '" y="' + (18 + r * 18) + '" width="8" height="8" rx="1.5" class="hole' + (c === 4 ? ' hot' : '') + '"/>').join('')).join('') +
@@ -263,5 +263,7 @@ export function termArt(id: string, small = false): string {
   const a = (cache ??= arts())[id];
   return a ? artFigure(a[0], a[1], small) : '';
 }
+/** Alleen de tekening (zonder onderschrift) van een begrip, om in een les te hergebruiken. */
+export const termSvg = (id: string): string => (cache ??= arts())[id]?.[1] ?? '';
 /** Alle begrippen met een tekening, voor de tests. */
 export const termArtIds = (): string[] => Object.keys((cache ??= arts()));
