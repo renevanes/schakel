@@ -1,5 +1,12 @@
 [
   {
+    "version": "0.135",
+    "date": "2026-12-11",
+    "changes": [
+      "Het pad Van opdracht tot AI heeft zes nieuwe lessen: wat AI eigenlijk is, lagen van neuronen, plaatjes herkennen, oefenen en toetsen, hoe een chatbot gemaakt wordt en AI en de wereld, elk met uitleg, tekeningen, een proefje en vragen."
+    ]
+  },
+  {
     "version": "0.134",
     "date": "2026-12-11",
     "changes": [
