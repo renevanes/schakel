@@ -49,7 +49,7 @@ import { renderPuzzle } from './puzzle';
 import { boardExplorer, computerSim, renderAbout, renderCity, renderDiploma, renderWorkshop, renderHome, renderLearn, renderPath, renderLevel, renderMore, renderNews, renderOrder, renderProgress } from './pages';
 import { digitSvg, metaBadges, ioFigure, loopFigure, partStrip, predictFigure, readAloud, screenHero, storyFigure } from './visuals';
 import { lessonGuide, $, C, LED_CSS, VERSION, install, uiIcon, lessonById, linkTerms, partRow, rich, save, store, view } from './shared';
-import { TERM_MODULE } from './content/term-links';
+import { priorKnowledge, renderGlossary, renderSearch, renderTerm, termSheet } from './begrippen';
 import { lang, setLang, t } from './i18n';
 import { answerButton, icon, watchIcons } from './icons';
 import { rebuilt } from './content/nagebouwd';
@@ -226,7 +226,7 @@ function renderLesson(id: number, work?: 'real' | 'digital'): void {
         const hero = lessonScene(L,st,out,sam.floor,false,false) || ioFigure(L) || storyFigure(L) || screenHero(L) || loopFigure(L);
         return '<div class="les-cover"><div class="cover-text stack"><div class="row pills"><span class="pill">' + t('Les ') + (C.lessons.indexOf(L) + 1) + '</span>' + (L.own ? '<span class="pill own">' + t('Je bouwt hier zelf wat er in een chip zit') + '</span>' : '') + (store.done[L.slug] ? '<span class="pill ok">' + t('Klaar') + '</span>' : '') + '<a class="pill level-pill" href="#niveau">' + levelName(level) + '</a></div>' +
           '<h1>' + L.title + '</h1>' + (level !== 'ontdekker' ? '<p class="tech-name">' + L.tech + '</p>' : '') + '<p class="lead">' + L.goal + '</p>' + (level !== 'ontdekker' ? '<p class="learn-line"><b>' + t('Dit leer je: ') + '</b>' + L.intro.learn + '</p>' : '') +
-          metaBadges(L, true) +
+          metaBadges(L, true) + priorKnowledge(L) +
           '<div class="cover-start stack"><button class="btn primary big" type="button" data-go="1">' + icon('play') + (store.done[L.slug] ? t('Doe de les opnieuw') : t('Start de les')) + '</button>' +
           (theoryItems.length ? '<div class="pace-toggle" role="group" aria-label="' + t('Hoe wil je beginnen?') + '">' +
             '<button type="button" data-pace="rustig" aria-pressed="' + (pace() === 'rustig') + '">' + icon('book') + t('Met alle uitleg') + '</button>' +
@@ -496,34 +496,15 @@ function bitsGame(el: HTMLElement): void {
   draw();
 }
 
-/* ================= Begrippen ================= */
-function renderGlossary(): void {
-  view.innerHTML = '<section class="stack"><h1>' + t('Begrippen') + '</h1><p class="lead">' + t('Elk woord in gewone taal. Wil je meer weten, klap dan de uitleg voor bouwers open.') + '</p>' +
-    '<label for="q" class="note">' + t('Zoek een woord') + '</label><input class="search" id="q" type="search" placeholder="' + t('Bijvoorbeeld stroomrem') + '" autocomplete="off"></section><section class="card" id="glist"></section>';
-  const draw = (q: string) => {
-    const ids = Object.keys(C.glossary).filter((id) => { const g = C.glossary[id]; return !q || (g.t + ' ' + (g.kid ?? '') + ' ' + g.s).toLowerCase().includes(q); }).sort((a, b) => C.glossary[a].t.localeCompare(C.glossary[b].t, lang));
-    $('#glist').innerHTML = ids.length ? ids.map((id) => { const g = C.glossary[id]; return '<details><summary>' + g.t + (g.kid ? ' <small>(' + g.kid + ')</small>' : '') + '</summary><p class="plain">' + g.s + '</p><p>' + g.x + '</p></details>'; }).join('') : '<p class="note">' + t('Dit woord staat er nog niet in. Probeer een ander woord.') + '</p>';
-  };
-  $<HTMLInputElement>('#q').oninput = (e) => draw((e.target as HTMLInputElement).value.trim().toLowerCase());
-  draw('');
-}
-
 /* ================= Uitlegvel en navigatie ================= */
-const sheet = $('#sheet');
+const sheet = $('#sheet'), sheetBox = sheet.firstElementChild as HTMLElement;
 document.addEventListener('click', (e) => {
   const target = e.target as HTMLElement, hit = target.closest<HTMLElement>('[data-term]');
-  if (hit) {
-    const g = C.glossary[hit.dataset.term!];
-    $('#sheet-title').textContent = g.t;
-    $('#sheet-kid').textContent = g.kid ? t('In de lessen noemen we dit: ') + g.kid + '.' : '';
-    $('#sheet-s').textContent = g.s;
-    $('#sheet-x').textContent = g.x;
-    const mod = TERM_MODULE[hit.dataset.term!], learn = $<HTMLAnchorElement>('#sheet-learn');
-    learn.hidden = !mod || location.hash === '#theorie-' + mod;
-    if (mod) learn.href = '#theorie-' + mod;
+  if (hit && C.glossary[hit.dataset.term!]) {
+    sheetBox.innerHTML = termSheet(hit.dataset.term!);
     sheet.classList.add('open');
     $('#sheet-close').focus();
-  } else if (target === sheet || target.id === 'sheet-close' || target.id === 'sheet-learn') sheet.classList.remove('open');
+  } else if (target === sheet || target.id === 'sheet-close' || target.closest('#sheet a')) sheet.classList.remove('open');
 });
 document.addEventListener('keydown', (e) => { if (e.key === 'Escape') sheet.classList.remove('open'); });
 
@@ -543,6 +524,7 @@ const PAGES: Record<string, { tab: string; render: () => void; sub?: boolean }> 
   bestellen: { tab: 'bestellen', render: renderOrder },
   onderdelen: { tab: 'bestellen', render: renderOrder },
   begrippen: { tab: 'begrippen', render: renderGlossary },
+  zoeken: { tab: 'begrippen', render: renderSearch },
   admin: { tab: 'meer', render: renderAdmin, sub: true },
   account: { tab: 'meer', render: renderAccount, sub: true },
   inloggen: { tab: 'meer', render: renderAuth },
@@ -568,11 +550,11 @@ function route(): void {
   view.classList.toggle('wide', /^#(les-|code|robot|uitdaging-)/.test(location.hash));
   /* Start, Lessen en de padpagina's zijn op een groot scherm breder, met de padkaarten naast elkaar. */
   view.classList.toggle('broad', /^#?(start|leren|stad|pad-.*)?$/.test(location.hash));
-  const h = (location.hash || '#start').slice(1), m = parseLessonHash(h), page = (h.startsWith('proefbord-') ? PAGES.proefbord : h.startsWith('theorie-') || h.startsWith('spel-') || h.startsWith('meer-oefenen-') ? PAGES.theorie : h.startsWith('werktafel-') ? PAGES.werktafel : h.startsWith('project-') ? PAGES.projecten : h.startsWith('pad-') || h.startsWith('pc-') || h === 'code' || h.startsWith('code-') || h.startsWith('robot') || h.startsWith('uitdaging-') || h === 'samen' || h.startsWith('groep') ? PAGES.leren : h.startsWith('bestellen-') ? PAGES.bestellen : h.startsWith('werkplaats-') ? PAGES.werkplaats : h.startsWith('diploma-') ? PAGES.diploma : PAGES[h]) ?? PAGES.start;
+  const h = (location.hash || '#start').slice(1), m = parseLessonHash(h), page = (h.startsWith('proefbord-') ? PAGES.proefbord : h.startsWith('theorie-') || h.startsWith('spel-') || h.startsWith('meer-oefenen-') ? PAGES.theorie : h.startsWith('werktafel-') ? PAGES.werktafel : h.startsWith('project-') ? PAGES.projecten : h.startsWith('pad-') || h.startsWith('pc-') || h === 'code' || h.startsWith('code-') || h.startsWith('robot') || h.startsWith('uitdaging-') || h === 'samen' || h.startsWith('groep') ? PAGES.leren : h.startsWith('bestellen-') ? PAGES.bestellen : h.startsWith('werkplaats-') ? PAGES.werkplaats : h.startsWith('diploma-') ? PAGES.diploma : h.startsWith('begrip-') ? PAGES.begrippen : h.startsWith('zoeken') ? PAGES.zoeken : PAGES[h]) ?? PAGES.start;
   const chapter = /^hoofdstuk-(\d+)$/.exec(h);
   const practice = /^oefenen-(\d+)$/.exec(h);
   const board = /^proefbord-(les|bewerk)-(.+)$/.exec(h), boardLesson = board ? C.lessons.find((l) => l.slug === board[2]) : undefined;
-  if (boardLesson && onProefbord(boardLesson)) renderProefbord({ lesson: boardLesson, mode: board![1] === 'les' ? 'bouw' : 'bewerk' }); else if (/^proefbord-\d+$/.test(h)) renderProefbord(+h.slice(10)); else if (h.startsWith('meer-oefenen-')) renderExercises(h.slice(13)); else if (h.startsWith('theorie-')) renderModule(h.slice(8)); else if (h.startsWith('spel-')) renderGame(h.slice(5)); else if (practice) renderPractice(lessonById(+practice[1])); else if (chapter) renderPath('computer', +chapter[1]); else if (h.startsWith('pad-')) renderPath(h.slice(4)); else if (h === 'code') renderCodeLab(); else if (h.startsWith('code-deel-')) renderCodeLab({ shared: h.slice(10) }); else if (h === 'robotlab') renderCodeLab({ robot: true }); else if (h.startsWith('robot-deel-')) { const x = h.slice(11), i = x.indexOf('-'); renderCodeLab({ robot: true, worldKey: x.slice(0, i), shared: x.slice(i + 1) }); } else if (h.startsWith('uitdaging-')) renderCodeLab({ challenge: h.slice(10) }); else if (h === 'samen') renderSamen(); else if (h === 'groep' || h.startsWith('groep-')) renderGroups(h); else if (h.startsWith('code-')) renderCodeLesson(h.slice(5)); else if (h.startsWith('pc-')) renderPcLesson(h); else if (m) renderLesson(m.id, m.work); else page.render();
+  if (boardLesson && onProefbord(boardLesson)) renderProefbord({ lesson: boardLesson, mode: board![1] === 'les' ? 'bouw' : 'bewerk' }); else if (/^proefbord-\d+$/.test(h)) renderProefbord(+h.slice(10)); else if (h.startsWith('meer-oefenen-')) renderExercises(h.slice(13)); else if (h.startsWith('theorie-')) renderModule(h.slice(8)); else if (h.startsWith('spel-')) renderGame(h.slice(5)); else if (practice) renderPractice(lessonById(+practice[1])); else if (chapter) renderPath('computer', +chapter[1]); else if (h.startsWith('pad-')) renderPath(h.slice(4)); else if (h === 'code') renderCodeLab(); else if (h.startsWith('code-deel-')) renderCodeLab({ shared: h.slice(10) }); else if (h === 'robotlab') renderCodeLab({ robot: true }); else if (h.startsWith('robot-deel-')) { const x = h.slice(11), i = x.indexOf('-'); renderCodeLab({ robot: true, worldKey: x.slice(0, i), shared: x.slice(i + 1) }); } else if (h.startsWith('uitdaging-')) renderCodeLab({ challenge: h.slice(10) }); else if (h === 'samen') renderSamen(); else if (h === 'groep' || h.startsWith('groep-')) renderGroups(h); else if (h.startsWith('code-')) renderCodeLesson(h.slice(5)); else if (h.startsWith('pc-')) renderPcLesson(h); else if (h.startsWith('begrip-')) renderTerm(h.slice(7)); else if (m) renderLesson(m.id, m.work); else page.render();
   headAccount(me, uiIcon('profiel'));
   if (!m && page.sub) view.insertAdjacentHTML('afterbegin', '<a class="back" href="#meer">' + t('← Meer') + '</a>');
   const tab = m || chapter || practice ? 'leren' : page.tab;
@@ -616,6 +598,10 @@ const me = $<HTMLAnchorElement>('#head-me');
 /* Vaste voettekst onder elke pagina: de versie en de weg naar het nieuws en de uitleg over Schakel. */
 $('#foot').innerHTML = '<a href="#nieuw">' + uiIcon('versie') + t('Schakel bèta ') + VERSION + '</a> · <a href="#nieuw">' + uiIcon('nieuw') + t('Wat is er nieuw') + '</a> · <a href="#over">' + uiIcon('over') + t('Over Schakel') + '</a>';
 document.querySelectorAll<HTMLElement>('.tabs a').forEach((a) => { a.insertAdjacentHTML('afterbegin', uiIcon(({ leren: 'bouwen', theorie: 'leren' } as Record<string, string>)[a.dataset.tab ?? ''] ?? a.dataset.tab ?? '')); });
+const searchButton = $('#head-search');
+searchButton.innerHTML = icon('search');
+searchButton.setAttribute('aria-label', t('Zoeken'));
+searchButton.title = t('Zoeken');
 const langButton = $('#lang');
 langButton.textContent = lang === 'nl' ? 'EN' : 'NL';
 langButton.setAttribute('aria-label', lang === 'nl' ? 'Switch to English' : 'Schakel over naar Nederlands');

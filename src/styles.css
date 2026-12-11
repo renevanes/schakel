@@ -1239,3 +1239,45 @@ fieldset.field-group .check { font-weight: 400; }
 .danger-zone { padding: 12px; border-radius: 10px; border: 1px solid var(--plus); }
 .danger-zone .btn { border-color: var(--plus); color: var(--plus); }
 .auth .btn:disabled { opacity: .5; cursor: default; }
+
+/* ---------- Begrippen, zoeken en het uitlegvel ---------- */
+.head-search { margin-left: auto; display: inline-flex; align-items: center; justify-content: center; min-width: 36px; min-height: 32px; padding: 2px 8px !important; color: var(--brand) !important; }
+.head-search .ic { width: 18px; height: 18px; }
+.search-box { position: relative; }
+.search-box > .ic { position: absolute; left: 12px; top: 50%; transform: translateY(-50%); width: 20px; height: 20px; color: var(--muted); pointer-events: none; }
+.search-box .search { padding-left: 42px; }
+.letters { display: flex; flex-wrap: wrap; gap: 4px; }
+.letters button { min-width: 36px; min-height: 36px; border-radius: 10px; border: 1px solid var(--line); background: var(--surface); font-weight: 700; padding: 0 8px; }
+.letters button[aria-pressed="true"] { background: var(--brand); border-color: var(--brand); color: #fff; }
+.term-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 6px; }
+.term-grid .term-tile { padding: 8px 10px; }
+.term-tile { display: flex; flex-direction: column; gap: 2px; padding: 10px 12px; border-radius: 12px; border: 1px solid var(--line); background: var(--surface); color: var(--ink); text-decoration: none; min-height: 44px; }
+.term-tile:hover { border-color: var(--brand); }
+.term-tile small { color: var(--muted); }
+.term-tile span { font-size: 14px; color: var(--muted); }
+.term-tabs { display: flex; gap: 4px; border-bottom: 1px solid var(--line); overflow-x: auto; }
+.term-tabs button { border: 0; background: none; padding: 10px 12px; min-height: 44px; font-weight: 700; color: var(--muted); border-bottom: 3px solid transparent; white-space: nowrap; }
+.term-tabs button[aria-selected="true"] { color: var(--brand); border-bottom-color: var(--brand); }
+.term-page h2 { font-size: 17px; margin: 6px 0 0; }
+.term-cards { margin: 0; padding-left: 20px; display: flex; flex-direction: column; gap: 6px; }
+.term-les { display: flex; align-items: center; gap: 8px; padding: 8px 10px; border-radius: 10px; border: 1px solid var(--line); text-decoration: none; color: var(--ink); min-height: 44px; box-sizing: border-box; }
+.term-les.main { border-color: var(--brand); font-weight: 700; }
+.term-les .ic { width: 18px; height: 18px; color: var(--brand); }
+.note .term-les { display: inline-flex; padding: 0 4px; border: 0; min-height: 0; color: var(--brand); }
+.term-lessons { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 6px; }
+.term-nav { justify-content: space-between; }
+.term-nav .btn { max-width: 48%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.term-chip { cursor: pointer; background: var(--surface); color: var(--brand); border-color: var(--brand); font-size: 13px; padding: 4px 10px; min-height: 32px; }
+.term-chip small { color: var(--muted); font-weight: 600; }
+.sheet-rel { display: flex; flex-direction: column; gap: 6px; }
+.prior { display: flex; flex-direction: column; gap: 6px; padding: 10px 12px; border-radius: 12px; background: var(--surface); border: 1px solid var(--line); }
+.prior > b { display: flex; align-items: center; gap: 6px; }
+.prior .ic { width: 18px; height: 18px; color: var(--brand); }
+.search-group h2 { font-size: 17px; margin: 0; display: flex; align-items: center; gap: 8px; }
+.hit { display: flex; flex-direction: column; gap: 2px; padding: 8px 0; border-top: 1px solid var(--line); text-decoration: none; color: var(--ink); }
+.hit small { color: var(--muted); }
+.hit span { font-size: 14px; color: var(--muted); }
+#gmore a { display: inline-flex; align-items: center; gap: 6px; }
+#gmore .ic { width: 18px; height: 18px; }
+.term-tabs button { display: inline-flex; align-items: center; gap: 6px; }
+.term-tabs .ic { width: 18px; height: 18px; flex: none; }

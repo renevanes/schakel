@@ -6,7 +6,7 @@ import type { GateName } from './theory-core';
 import { lang } from './i18n';
 
 /** De Nederlandse namen naast de echte: EN (AND). */
-export const GATE_NL: Record<GateName, string> = { NOT: 'NIET', AND: 'EN', OR: 'OF', NAND: 'NEN', NOR: 'NOF', XOR: 'XOR', XNOR: 'XNOR' };
+export const GATE_NL: Record<GateName, string> = { NOT: 'NIET', AND: 'EN', OR: 'OF', NAND: 'NEN', NOR: 'NOF', XOR: 'ANDERS', XNOR: 'XNOR' };
 export const gateLabel = (g: GateName): string => (lang === 'en' || GATE_NL[g] === g ? g : GATE_NL[g] + ' (' + g + ')');
 export const gateShort = (g: GateName): string => (lang === 'en' ? g : GATE_NL[g]);
 
@@ -26,7 +26,7 @@ export function gateShape(g: GateName, x: number, y: number, out: boolean, label
     '<path d="' + BODY[b] + '" class="gbody"/>' +
     (bubble(g) ? '<circle cx="' + bx + '" cy="0" r="5" class="gbody"/>' : '') +
     '<path d="M' + (bubble(g) ? bx + 5 : end) + ' 0H60" class="wire' + (out ? ' on' : '') + '"/>' +
-    (label ? '<text x="' + (b === 'NOT' ? 4 : b === 'AND' ? 4 : 9) + '" y="4" class="glabel">' + gateShort(g) + '</text>' : '') + '</g>';
+    (label ? '<text x="' + (b === 'NOT' ? 4 : b === 'AND' ? 4 : 9) + '" y="4" class="glabel"' + (gateShort(g).length > 4 ? ' textLength="27" lengthAdjust="spacingAndGlyphs"' : '') + '>' + gateShort(g) + '</text>' : '') + '</g>';
 }
 
 /** Eén poort met draadjes, voor de proefjes: ingangen links, lampje rechts. */

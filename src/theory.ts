@@ -295,7 +295,7 @@ function mountWidget(el: HTMLElement, w: Widget, report: (s: State) => void): vo
     }
     case 'alu': {
       s.a = 12; s.b = 10; s.op = 'and';
-      const OPS: [AluOp, string][] = [['add', '+'], ['sub', '−'], ['and', gateShort('AND')], ['or', gateShort('OR')], ['xor', 'XOR']];
+      const OPS: [AluOp, string][] = [['add', '+'], ['sub', '−'], ['and', gateShort('AND')], ['or', gateShort('OR')], ['xor', gateShort('XOR')]];
       draw = () => {
         const a = s.a as number, b = s.b as number, op = s.op as AluOp, out = alu(op, a, b); s.out = out;
         return '<div class="row chips">' + OPS.map(([o, l]) => '<button type="button" class="chip" data-op="' + o + '" aria-pressed="' + (o === op) + '">' + l + '</button>').join('') + '</div>' +
@@ -357,7 +357,7 @@ export function renderModule(slug: string): void {
   const home = lesson ? '#les-' + lesson.id : '#leren';
 
   const stairs = C.lessons.find(l => l.slug === 'de-traplamp');
-  const hasStairs = (k: number) => m.slug === 'meer-poorten' && k === 1 && !!stairs;
+  const hasStairs = (k: number) => m.slug === 'anders' && k === 1 && !!stairs;
   const cardHtml = (c: TheoryCard, k: number) => '<div class="card stack tcard"><h2>' + c.h + '</h2>' +
     (hasStairs(k) ? '<div data-theory-stairs></div>' : c.w ? '' : theoryPicture(m.slug,k)) + '<p class="key">' + c.p + '</p>' + (c.w ? '<div class="widget" id="w' + k + '"></div>' : '') +
     (c.goal ? '<p class="goal" id="goal"><span aria-hidden="true">🎯</span> ' + c.goal + '</p>' : '') + '</div>';
@@ -411,7 +411,7 @@ export function renderModule(slug: string): void {
 export function theoryCard(slug: string, k: number): { title: string; html: string; live: boolean; mount: (root: HTMLElement) => void } | undefined {
   const m = allModules().find((x) => x.slug === slug), c = m?.cards[k];
   if (!m || !c) return;
-  const stairs = C.lessons.find(l => l.slug === 'de-traplamp'), withStairs = slug === 'meer-poorten' && k === 1 && !!stairs;
+  const stairs = C.lessons.find(l => l.slug === 'de-traplamp'), withStairs = slug === 'anders' && k === 1 && !!stairs;
   return {
     title: c.h, live: !!c.w || withStairs,
     html: '<div class="card stack tcard"><h2 tabindex="-1">' + c.h + '</h2>' + (withStairs ? '<div data-theory-stairs></div>' : c.w ? '' : theoryPicture(slug, k)) +

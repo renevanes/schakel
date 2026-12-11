@@ -1,0 +1,75 @@
+import { describe, expect, it } from 'vitest';
+import { nl } from '../src/content/nl';
+import { en } from '../src/content/en';
+import { theoryModules } from '../src/content/theorie';
+import { TERM_INTRO, TERM_MODULE, TERM_RELATED, TERM_WORDS } from '../src/content/term-links';
+import { findTerms, pathLessons, priorTerms, related, search, searchItems, snippet, termMap, usedTooEarly } from '../src/begrippen-core';
+
+const modules = theoryModules();
+const map = termMap(nl, modules, 'nl');
+const lessons = pathLessons(nl);
+const les = (slug: string) => nl.lessons.find((l) => l.slug === slug)!;
+
+describe('begrippen in de lessen', () => {
+  it('gebruikt geen begrip voordat een les het uitlegt', () => {
+    const early = usedTooEarly(map, lessons).map((e) => e.lesson.title + ': ' + e.term + ' (pas in ' + (e.intro?.title ?? 'geen les') + ')');
+    expect(early).toEqual([]);
+  });
+  it('legt elk begrip uit het woordenboek ergens uit', () => {
+    for (const id of Object.keys(nl.glossary)) expect(map.intro.get(id), id).toBeTruthy();
+  });
+  it('herkent de Nederlandse poortnamen alleen in hoofdletters', () => {
+    expect([...findTerms('ANDERS geeft het cijfer, EN zegt wat je onthoudt.', nl.glossary, 'nl')].sort()).toEqual(['and', 'xor']);
+    expect(findTerms('Dit en dat, of anders iets niet.', nl.glossary, 'nl').size).toBe(0);
+  });
+  it('toont bij Optellen met lampjes dat je EN en ANDERS al kent, uit eerdere lessen', () => {
+    const prior = priorTerms(map, les('optellen-met-lampjes'), lessons);
+    const where = Object.fromEntries(prior.map((p) => [p.term, p.lesson.slug]));
+    expect(where.xor).toBe('de-traplamp');
+    expect(where.and).toBe('het-geheime-slot');
+  });
+  it('noemt de poorten in het Nederlands met de chipnaam erbij', () => {
+    expect(nl.glossary.xor.t).toBe('ANDERS-poort (XOR)');
+    expect(nl.glossary.and.t).toBe('EN-poort (AND)');
+    expect(en.glossary.xor.t).toBe('XOR gate');
+    const text = lessons.map((l) => l.steps.map((s) => s.text).join(' ') + l.snap + l.goal).join(' ');
+    expect(text).not.toMatch(/(?<![\w(-])(AND|XOR|NAND|NOR)-poort/);
+  });
+});
+
+describe('de woordenlijst zelf', () => {
+  it('verwijst alleen naar bestaande begrippen, lessen en theorie', () => {
+    for (const id of [...Object.keys(TERM_WORDS), ...Object.keys(TERM_INTRO), ...Object.keys(TERM_RELATED), ...Object.values(TERM_RELATED).flat()]) expect(nl.glossary[id], id).toBeTruthy();
+    for (const slug of Object.values(TERM_INTRO)) expect(nl.lessons.some((l) => l.slug === slug), slug).toBe(true);
+    for (const mod of Object.values(TERM_MODULE)) expect(modules.some((m) => m.slug === mod), mod).toBe(true);
+  });
+  it('heeft bij elk begrip ook een Engelse tekst en verwante begrippen in twee richtingen', () => {
+    for (const id of Object.keys(nl.glossary)) expect(en.glossary[id]?.t, id).toBeTruthy();
+    expect(related('halfadder', nl.glossary)).toContain('xor');
+    expect(related('xor', nl.glossary)).toContain('halfadder');
+  });
+});
+
+describe('zoeken', () => {
+  const items = searchItems(nl, modules, 'nl');
+  it('vindt een begrip ook via het gewone woord, met het begrip bovenaan', () => {
+    expect(search(items, 'stroomrem')[0].key).toBe('weerstand');
+    expect(search(items, 'anders')[0]).toMatchObject({ kind: 'begrip', key: 'xor' });
+  });
+  it('vindt lessen, theorie en onderdelen, ook zonder accenten', () => {
+    const hits = search(items, 'traplamp');
+    expect(hits.some((h) => h.kind === 'les' && h.key === 'de-traplamp')).toBe(true);
+    expect(hits.some((h) => h.kind === 'theorie')).toBe(true);
+    expect(search(items, '74HC08').some((h) => h.kind === 'onderdeel')).toBe(true);
+    expect(search(items, 'creme').length).toBe(search(items, 'crème').length);
+  });
+  it('geeft niets bij een leeg zoekwoord en vraagt elk woord', () => {
+    expect(search(items, '  ')).toEqual([]);
+    expect(search(items, 'traplamp xyzzy')).toEqual([]);
+  });
+  it('knipt een stukje tekst rond het zoekwoord', () => {
+    const s = snippet('Een heel lang verhaal over van alles en nog wat, en dan ergens de traplamp die twee schakelaars heeft en nog veel meer tekst erachter.', 'traplamp', 60);
+    expect(s).toContain('traplamp');
+    expect(s.length).toBeLessThan(70);
+  });
+});
