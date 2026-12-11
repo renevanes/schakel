@@ -77,6 +77,14 @@ const ART: Record<PathKey, string> = {
     '<rect x="44" y="74" width="68" height="10" rx="2" fill="#22262b"/><rect x="50" y="90" width="40" height="5" rx="2" fill="#e6c25a"/>' +
     '<path d="M140 104l34-34" stroke="#c4501b" stroke-width="9" stroke-linecap="round"/><path d="M174 70l14-14" stroke="#9aa7b3" stroke-width="4" stroke-linecap="round"/>' +
     leds([108], 98, ['#2fb457']),
+  /* Een vergrendeld dossier met een tweede kopie. */
+  cyber:
+    '<rect x="17" y="33" width="70" height="62" rx="8" fill="#263741"/><rect x="25" y="43" width="54" height="40" rx="4" fill="#aadbc4"/>' +
+    '<path d="M37 54h30m-30 9h30m-30 9h17" fill="none" stroke="#286653" stroke-width="3" stroke-linecap="round"/>' +
+    '<path d="M91 64h18" stroke="#66827a" stroke-width="3" stroke-dasharray="4 4"/>' +
+    '<path d="M142 19l37 13v25c0 25-16 39-37 47-21-8-37-22-37-47V32z" fill="#197564"/>' +
+    '<path d="M132 55v-7a10 10 0 0 1 20 0v7" fill="none" stroke="#fff4d4" stroke-width="5"/><rect x="128" y="54" width="28" height="22" rx="4" fill="#fff4d4"/>' +
+    '<circle cx="142" cy="64" r="3" fill="#197564"/>' + leds([35, 54, 72], 103, ['#2fb457']),
   /* Twee computers met pakketjes over een lijn, en een slotje. */
   netwerk:
     '<rect x="10" y="40" width="50" height="36" rx="4" fill="#2b3640"/><rect x="15" y="45" width="40" height="24" rx="2" fill="#7fb8ef"/><rect x="26" y="78" width="18" height="6" fill="#2b3640"/>' +

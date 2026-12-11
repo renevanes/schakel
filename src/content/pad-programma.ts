@@ -19,6 +19,18 @@ export interface PadProgramma {
 }
 
 export const PAD_PROGRAMMA: Record<string, PadProgramma> = {
+  cyber: {
+    intro: ['Sam en Noor willen hun klassenboek delen zonder de controle te verliezen. Je helpt hen eerst risico’s op te merken, daarna bescherming te kiezen en ten slotte te herstellen als er toch iets misgaat. Aan het eind maak je zelf een klein verdedigingsplan.', 'Sam and Noor want to share a class book without losing control. First you help them notice risks, then choose protections and finally recover if something goes wrong. At the end you create a small defence plan.'],
+    kun: [
+      ['Uitleggen welke informatie privé, juist en bereikbaar moet blijven.', 'Explain which information must remain private, accurate and accessible.'],
+      ['Een onverwacht bericht of verzoek via een bekende route controleren.', 'Verify an unexpected message or request through a trusted channel.'],
+      ['Unieke wachtwoorden, extra aanmeldcontrole, updates en minimale rechten toepassen op een voorbeeld.', 'Apply unique passwords, extra sign-in checks, updates and least privilege to an example.'],
+      ['Een bruikbare kopie kiezen, herstellen oefenen en uitleggen wanneer je hulp vraagt.', 'Choose a usable backup, practise restoring it and explain when to ask for help.'],
+    ],
+    zo: ['Je leest uitleg op drie niveaus en maakt interactieve keuzes met verzonnen gegevens. Daarna oefen je met vragen en een eindproef op papier of op het scherm.', 'Read explanations at three levels and make interactive choices using invented data. Then practise with questions and a final challenge on paper or on screen.'],
+    voorkennis: ['Geen. De route Netwerk en veiligheid kan helpen, maar is niet nodig.', 'None. Networks and security can help, but is not required.'],
+    verder: ['netwerk', 'sensoren'],
+  },
   computer: {
     intro: [
       'Dit is de kern van Schakel. Je begint met één lampje op een prikbord en eindigt met een echte 8-bit computer die jouw programma uitvoert, met een toetsenbord en een scherm met letters. Elke les bouwt voort op de vorige. Aan het eind weet je wat er in een computer gebeurt, van stroom tot programma, en herken je dat terug in een gewone laptop.',

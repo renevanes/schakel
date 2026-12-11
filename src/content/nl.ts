@@ -16,6 +16,7 @@ import { AI_CHAPTER_ID } from './ai-lessen';
 import { DIEP_CHAPTER_ID } from './diep-lessen';
 import { PCB_CHAPTER_ID } from './pcbouw-lessen';
 import { NET_CHAPTER_ID } from './netwerk-lessen';
+import { CYBER_CHAPTERS } from './cyber-lessen';
 import { REKEN_CHAPTER_ID } from './reken-lessen';
 import type { Content, Lesson, PartInfo, Step, Term } from './types';
 import { withShops, checkedSince } from './catalogus';
@@ -1802,6 +1803,7 @@ export const nl: Content = {
     { id: REKEN_CHAPTER_ID, title: 'Rekenen met lampjes', sub: 'Extra route: van een schakelaar en een lampje tot plus, min, keer en delen', icon: 'calc' },
     { id: NET_CHAPTER_ID, title: 'Netwerk en veiligheid', sub: 'Hoe computers met elkaar praten, en hoe je dat veilig houdt', icon: 'wifi' },
     { id: 6, title: 'Eigen chips', sub: 'Extra route: bouw zelf wat er in een blokje zit', icon: 'npn' },
+    ...CYBER_CHAPTERS.map((c) => ({ id: c.id, title: c.title[0], sub: c.sub[0], icon: c.icon })),
     { id: DIEP_CHAPTER_ID, title: 'Nog dieper', sub: 'Extra route: maak zelf een stroomrem, een schakelaar en een relais, en zie hoe een chip ontstaat', icon: 'npn' },
   ],
   lessons,

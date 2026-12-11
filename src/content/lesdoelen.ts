@@ -41,7 +41,7 @@ export const GOALS: Goal[] = [
   },
   {
     code: '24A', school: 'po', title: ['Veilig omgaan met systemen, data en privacy', 'Safety with systems, data and privacy'], what: ['Risico’s herkennen, data beschermen, afwegen wat je deelt.', 'Recognising risks, protecting data, weighing what you share.'],
-    paths: [['netwerk', 'goed', ['Sterke wachtwoorden, versleutelen en nepberichten.', 'Strong passwords, encryption and fake messages.']], ['ai', 'deels', ['Wat je wel en niet met een chatbot deelt.', 'What you do and do not share with a chatbot.']]],
+    paths: [['cyber', 'goed', ['Gegevens beschermen, verzoeken controleren en een reservekopie terugzetten.', 'Protecting data, verifying requests and restoring a backup.']], ['netwerk', 'goed', ['Sterke wachtwoorden, versleutelen en nepberichten.', 'Strong passwords, encryption and fake messages.']], ['ai', 'deels', ['Wat je wel en niet met een chatbot deelt.', 'What you do and do not share with a chatbot.']]],
   },
   {
     code: '24B', school: 'po', title: ['Weloverwogen keuzes maken', 'Making considered choices'], what: ['Respectvol communiceren, invloed van digitale media, gezondheid, online identiteit.', 'Communicating respectfully, influence of digital media, health, online identity.'],
@@ -77,7 +77,7 @@ export const GOALS: Goal[] = [
   },
   {
     code: '23A', school: 'vo', title: ['Veiligheid, data en privacy', 'Security, data and privacy'], what: ['Rechten op je gegevens, zwakke plekken, schadelijke software.', 'Rights over your data, weak spots, malicious software.'],
-    paths: [['netwerk', 'goed', ['Wachtwoorden, versleutelen en phishing.', 'Passwords, encryption and phishing.']]],
+    paths: [['cyber', 'goed', ['Machtigingen beperken, toegang beschermen en een herstelplan oefenen.', 'Limiting permissions, protecting access and practising a recovery plan.']], ['netwerk', 'goed', ['Wachtwoorden, versleutelen en phishing.', 'Passwords, encryption and phishing.']]],
   },
   {
     code: '23B', school: 'vo', title: ['Weloverwogen keuzes maken', 'Making considered choices'], what: ['Online gedrag, gezondheid, online identiteit, studie en beroep.', 'Online behaviour, health, online identity, study and career.'],

@@ -6,6 +6,32 @@
 
 /** Gewone woorden: gewoon Nederlands of Engels, of een samenstelling van woorden die al uitgelegd zijn. Kleine letters. */
 export const GEWOON: string[] = [
+  /* Gewone woorden bij Cybersecurity; vaktermen zijn apart uitgelegd. */
+  'aankoop', 'aanmeldcode', 'achteraf', 'advert', 'advertentie', 'affected', 'afford', 'afgeschermd', 'afterward',
+  'afwijkingen', 'afzonderlijke', 'anomalies', 'appearing', 'assess', 'asset', 'assign', 'attachments',
+  'attempting', 'authority', 'bedoeling', 'behandel', 'beheerd', 'beheerdersaccounts', 'behouden', 'bescherm',
+  'besmet', 'bestaande', 'beveilig', 'beveiligingsactiviteit', 'beveiligingswaarschuwing', 'bewerken', 'bewerkt',
+  'bewijsmateriaal', 'bewuste', 'bezit', 'beëindig', 'bijlagen', 'caused', 'claiming', 'compromised',
+  'consequences', 'corrigeer', 'credentials', 'dagelijks', 'deliberate', 'deserves', 'determines', 'diagnose',
+  'disappears', 'doorbreken', 'duration', 'editing', 'elevated', 'entering', 'establish', 'established',
+  'evalueer', 'eventuele', 'fixes', 'fluent', 'forwarding', 'foutloze', 'gehandeld', 'gekoppeld', 'getroffen',
+  'gevaar', 'gevoelige', 'gevolgen', 'gezochte', 'guides', 'handelingen', 'helpdesk', 'hergebruik',
+  'herinstalleren', 'herleidbaar', 'high-impact', 'hoofdwachtwoord', 'identifies', 'inbox', 'includes',
+  'independence', 'indringer', 'ingetrokken', 'ingrijpen', 'inlogcodes', 'inlogde', 'insecure', 'inspect',
+  'intent', 'intervene', 'investigate', 'invitations', 'kopieën', 'leestoegang', 'lezers', 'locatie', 'location',
+  'locations', 'magnify', 'mail', 'mailapp', 'managed', 'meldknop', 'meldproces', 'misleading', 'misleidend',
+  'mistakenly', 'mocht', 'namenlijst', 'ná', 'obtain', 'occurred', 'onafhankelijk', 'onafhankelijkheid',
+  'onbetrouwbare', 'onderbreek', 'onderzoeken', 'ongewenste', 'ontbrak', 'ontfutselen', 'onveilige', 'openbare',
+  'openblijft', 'opvallende', 'periodically', 'periodiek', 'plaatsvond', 'possession', 'poster', 'potentially',
+  'presenteert', 'promptly', 'prove', 'purchase', 'readers', 'reasons', 'recent', 'recentere', 'records',
+  'redenen', 'rehearse', 'reinstalling', 'reservebewijs', 'retention', 'reused', 'revoke', 'revoking', 'richt',
+  'risk', 'rooster', 'schade', 'scheid', 'scheiding', 'schoolapparaat', 'scope', 'separation', 'shortens',
+  'spreading', 'suspect', 'telefoonnummer', 'timetable', 'toegangsregel', 'toegankelijk', 'toestel', 'traceable',
+  'treat', 'tweemaal', 'uitnodigingen', 'unauthorised', 'unlocked', 'unsafe', 'untrustworthy', 'unwanted',
+  'urgency', 'variaties', 'variations', 'vastgelegd', 'verdient', 'verdwijnt', 'vergissing', 'vergroten',
+  'verifieer', 'verifies', 'verkeer', 'verkort', 'verkorten', 'vermoedt', 'versies', 'versleutelde', 'verspreiden',
+  'vertrekpunt', 'vertrouwd', 'voorkeur', 'vormgeving', 'waarschuwen', 'weaknesses', 'wegnemen', 'werkaccount',
+  'werkapparaat', 'werkelijk', 'werkte', 'wijzigingsrechten', 'wiping',
   /* AI onder de motorkap, fase 3. */
   'zuiverheid', 'actie', 'afweging', 'belooft', 'benutten', 'beperk', 'bladeren', 'coarse', 'depth', 'diepte', 'eindigen', 'exploiting', 'grof', 'imitate', 'impurity', 'purity', 'kommagetal', 'kwaliteit', 'leertempo', 'map', 'meng', 'nadoen', 'nodes', 'oefenplaatjes', 'oefentokens', 'predicted', 'predicting', 'predicts', 'preferences', 'proces', 'prune', 'pure', 'removing', 'sigmoïde', 'snoei', 'splitsing', 'stemming', 'stijlen', 'styles', 'tabellen', 'tables', 'toetsset', 'trade-off', 'tree', 'max', 'summed', 'uitschietertje', 'verlies', 'verwachtte', 'voorkeuren', 'voorspelde', 'voorspelt', 'voorwaartse', 'widely', 'gradiënten', 'neighbours', 'forest', 'σ',
   'index',

@@ -2,6 +2,22 @@
 import type { VaktermText } from './vaktermen';
 
 export const vaktermenEn: Record<string, VaktermText> = {
+  /* ---------- Cybersecurity ---------- */
+  vertrouwelijkheid: ["Confidentiality", "Who may see it?", "Information stays visible only to people with permission.", "An invitation for selected people is different from a public link. Check who can read."],
+  integriteit: ["Integrity", "Is it still correct?", "Information stays correct and changes only with permission.", "Edit permissions and a history of changes help in different ways."],
+  beschikbaarheid: ["Availability", "Can you access it?", "Someone with permission can use the information when needed.", "An independent copy helps if the normal file or device is unavailable."],
+  webhost: ["Host in a web address", "Name of the destination", "The part of a web address that tells which site your browser connects to.", "The text on a button can differ from the address in the browser’s address bar."],
+  webcertificaat: ["Website certificate", "Proof for an address", "Information your browser uses to check the connection matches the address.", "A valid certificate does not make a site trustworthy; also check where you are and what it asks you to do."],
+  meerfactorauthenticatie: ["Multi-factor authentication", "An additional kind of proof at sign-in", "You use different kinds of evidence that it is you, such as a password and your own phone.", "Approve only requests that match your own sign-in. Entering the same password twice is not an extra factor."],
+  apprecht: ["App permission", "Permission for a task", "A setting that controls what an app may use, such as camera or location.", "Give an app only the permissions it needs. Review granted permissions later in settings."],
+  beveiligingsupdate: ["Security update", "A repair for a weakness", "A new version that fixes a problem affecting security.", "Update through settings or a trusted app store. Sometimes a restart is needed before the patch takes effect."],
+  synchronisatie: ["Sync", "Keeping copies the same", "Pass changes in one location on to another location.", "Deletions may be copied too. Synchronisation is not automatically an independent backup."],
+  herstelpunt: ["Restore point", "Which earlier state can you restore?", "A moment from which you can recover a version of your data.", "Choose a usable version from before the problem and practise restoring it in a separate folder."],
+  hersteltest: ["Recovery test", "Practise restoring", "Check whether you can find, open and use a backup.", "Test in a separate folder so you do not overwrite your current work."],
+  startsessie: ["Sign-in session", "Time spent signed in", "The period during which a service continues using a previously confirmed sign-in.", "If you suspect unwanted access, use a trusted device to review active sign-ins."],
+  toegangssleutel: ["Passkey", "Sign in using your own device", "A key that works for one specific site or app.", "Your device may ask you to unlock locally. You do not need to pass a code to the site or to another person."],
+  cyberincident: ["Cyber incident", "Digital security problem", "An event that may leave a device, account or data unsafe.", "Stop the unsafe activity, report what happened using a trusted route and follow the recovery steps."],
+  herstelmiddel: ["Recovery method", "Safe spare route into an account", "A way to recover access when normal sign-in fails.", "Keep recovery methods separate from the device that could be lost. A recovery code is secret."],
   /* ---------- Units ---------- */
   ampere: ['Ampere (A, mA)', 'unit of current', 'How much current flows. A milliamp (mA) is a thousandth of an ampere.', 'An LED shines well on 5 to 15 mA, a 74HC output delivers about 20 mA, a phone charger 2 A. A microamp (µA) is a millionth of an ampere.'],
   ohm: ['Ohm (Ω, kΩ)', 'unit of braking', 'How hard a brake (resistor) brakes. The symbol is Ω.', 'A kilohm (kΩ) is 1000 ohms, a megohm (MΩ) a million. Ohm’s law: current = voltage ÷ resistance. So 5 V across 1 kΩ gives 5 mA.'],

@@ -1,3 +1,4 @@
+import { CYBER_CHAPTERS } from './cyber-lessen';
 /**
  * De Engelse versie van alle inhoud. Nederlands is de bron: de schakelingen, de volgorde en de
  * prijzen komen uit nl.ts. Hier staat alleen de Engelse tekst, die eroverheen wordt gelegd.
@@ -140,6 +141,7 @@ const glossary: Record<string, [string, string | null, string | null, string, st
 
 /** title, sub, soon */
 const chapters: Record<number, [string, string, string[]?]> = {
+  ...Object.fromEntries(CYBER_CHAPTERS.map((c) => [c.id, [c.title[1], c.sub[1]]])),
   0: ['Before you start', 'Get to know your parts and the board'],
   1: ['Light', 'Lights, buttons and current that switches itself'],
   2: ['Smart circuits', 'Circuits that answer a question'],

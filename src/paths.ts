@@ -15,9 +15,10 @@ import { DIEP_CHAPTER, DIEP_CHAPTER_ID, DIEP_LESSONS } from './content/diep-less
 import { PCB_CHAPTER, PCB_CHAPTER_ID, PCB_LESSONS } from './content/pcbouw-lessen';
 import { NET_CHAPTER, NET_CHAPTER_ID, NET_LESSONS } from './content/netwerk-lessen';
 import { REKEN_CHAPTER, REKEN_CHAPTER_ID, REKEN_LESSONS } from './content/reken-lessen';
+import { CYBER_CHAPTERS, CYBER_LESSONS } from './content/cyber-lessen';
 import { lang, t } from './i18n';
 
-export type PathKey = 'computer' | 'programmeren' | 'robots' | 'sensoren' | 'pico' | 'esp32' | 'ai' | 'samenstellen' | 'netwerk';
+export type PathKey = 'computer' | 'programmeren' | 'robots' | 'sensoren' | 'pico' | 'esp32' | 'ai' | 'samenstellen' | 'netwerk' | 'cyber';
 
 export interface PathDef {
   key: PathKey;
@@ -98,6 +99,12 @@ export const PATHS: PathDef[] = [
     needs: t('Alles kan op het scherm. Voor de bouwles gebruik je een prikbord, twee blokjes, een schakelaar, een knop en vier lampjes.'),
     learn: t('Hoe bits over één draad gaan, hoe pakketjes hun weg vinden en hoe je jezelf beschermt met sterke wachtwoorden en een scherp oog voor nepberichten.'), after: [],
   },
+  {
+    key: 'cyber', title: t('Cybersecurity'), sub: t('Bescherm je gegevens, accounts en apparaten'), icon: 'lock',
+    chapters: CYBER_CHAPTERS.map((c) => c.id), planned: [],
+    needs: t('Alle proefjes werken op je scherm. Voor de eindproef zijn papier en pen genoeg. Gebruik geen echte wachtwoorden of privégegevens.'),
+    learn: t('Hoe je digitale risico’s herkent, je toegang beschermt en veilig herstelt als er iets misgaat.'), after: [],
+  },
 ];
 
 export const pathOf = (key: string): PathDef | undefined => PATHS.find((p) => p.key === key);
@@ -134,6 +141,7 @@ export const KIJK: KijkChapter[] = [
   { id: NET_CHAPTER_ID, chapter: NET_CHAPTER, lessons: NET_LESSONS },
   { id: REKEN_CHAPTER_ID, chapter: REKEN_CHAPTER, lessons: REKEN_LESSONS },
   { id: DIEP_CHAPTER_ID, chapter: DIEP_CHAPTER, lessons: DIEP_LESSONS },
+  ...CYBER_CHAPTERS.map((chapter) => ({ id: chapter.id, chapter, lessons: CYBER_LESSONS.filter((l) => l.chapterId === chapter.id) })),
 ];
 export const kijkItems = (k: KijkChapter): PathItem[] => k.lessons.map((l) => ({ slug: l.slug, title: w(l.title), goal: w(l.goal), href: '#' + l.slug, chapter: { key: k.chapter.key, title: w(k.chapter.title), sub: w(k.chapter.sub), icon: k.chapter.icon } }));
 /** De kijklessen Van jouw computer naar je laptop als lessen in het pad. */

@@ -1,3 +1,4 @@
+import { CYBER_LESSONS } from './content/cyber-lessen';
 /**
  * De rekenkern van de begrippenlijst en de zoekfunctie, zonder pagina erbij zodat de tests hem kunnen nalopen.
  * - welke begrippen er in een stuk tekst staan,
@@ -166,6 +167,9 @@ export function searchItems(content: Content, modules: TheoryModule[], lang: Lan
   for (const [id, g] of Object.entries(content.glossary)) items.push({ kind: 'begrip', key: id, title: g.t, sub: g.kid ?? '', href: '#begrip-' + id, words: [g.t, g.kid ?? '', ...(TERM_WORDS[id]?.[lang] ?? [])].join(' '), body: g.s + ' ' + g.x });
   for (const L of pathLessons(content)) items.push({ kind: 'les', key: L.slug, title: L.title, sub: L.tech, href: '#les-' + L.id, words: L.title + ' ' + L.tech, body: lessonText(L) });
   for (const m of modules) items.push({ kind: 'theorie', key: m.slug, title: m.title, sub: m.sub, href: '#theorie-' + m.slug, words: m.title + ' ' + m.sub, body: moduleText(m) });
+  const col = lang === 'en' ? 1 : 0;
+  for (const L of CYBER_LESSONS) items.push({ kind: 'theorie', key: L.slug, title: L.title[col], sub: 'Cybersecurity', href: '#' + L.slug,
+    words: L.title[col] + ' Cybersecurity', body: [L.goal[col], L.learn[col], ...L.cards.flatMap((c) => [c.p[col], c.levels?.bouwer?.[col] ?? '', c.levels?.maker?.[col] ?? ''])].join(' ') });
   for (const [id, p] of Object.entries(content.parts)) items.push({ kind: 'onderdeel', key: id, title: p.name, sub: p.spec ?? '', href: '#bestellen-' + id, words: p.name, body: p.what + ' ' + (p.note ?? '') });
   return items;
 }
