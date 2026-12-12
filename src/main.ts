@@ -56,7 +56,7 @@ import { GAMES, gameIcon } from './games';
 import { renderGame } from './games';
 import { renderExercises } from './exercises';
 import { leaveProefbord, onProefbord, renderProefbord, VARIANTS, type BoardSession } from './proefbord';
-import { pathOfLesson } from './paths';
+import { lessonLabel, pathOfLesson } from './paths';
 import { leaveCode, renderCodeLab, renderCodeLesson } from './code';
 import { renderSamen } from './samen';
 import { renderGroups } from './groep';
@@ -292,7 +292,7 @@ function renderLesson(id: number, work?: 'real' | 'digital'): void {
           title: L.title, goal: L.goal, learn: L.intro.learn,
           description: computer ? L.intro.cover ?? coverDescription(L.goal, L.intro.learn, L.intro.what, L.intro.happens) : L.intro.cover,
           facts: computer ? metaBadges(L, true, 'essentials') : undefined, showSteps: computer,
-          pills: '<span class="pill">' + path.title + '</span><span class="pill">' + t('Les ') + (C.lessons.indexOf(L) + 1) + '</span>' +
+          pills: '<span class="pill">' + path.title + '</span><span class="pill">' + lessonLabel(C, L.slug, t('Les ') + (C.lessons.indexOf(L) + 1)) + '</span>' +
             (L.own ? '<span class="pill own">' + t('Je bouwt hier zelf wat er in een chip zit') + '</span>' : '') + (store.done[L.slug] ? '<span class="pill ok">' + t('Klaar') + '</span>' : '') + levelPill(level),
           technical: level === 'ontdekker' ? '' : '<p class="tech-name">' + L.tech + '</p>',
           media: hero,

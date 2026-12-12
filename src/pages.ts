@@ -272,6 +272,9 @@ export function renderPath(key: string, selected?: number): void {
     return;
   }
   const items = pathItems(C, p), next = pr.next ?? items[0];
+  /* Het nummer van een les: Les x van y in de hoofdroute, of binnen zijn extra route. Hetzelfde als op het voorblad (lessonNumber). */
+  const mainItems = items.filter((x) => !isExtra(p, x));
+  const numOf = (slug: string): number => { const it = items.find((x) => x.slug === slug); if (!it) return 0; const list = isExtra(p, it) ? items.filter((x) => x.chapter.key === it.chapter.key) : mainItems; return list.indexOf(it) + 1; };
   const g = PAD_PROGRAMMA[p.key], wd = (x: readonly [string, string]): string => x[lang === 'en' ? 1 : 0];
   /* De hoofdstukken als inhoudsopgave: Hoofdroute, Extra routes en Oefenen. Je ziet de lessen van één hoofdstuk tegelijk. */
   type Tab = { id: string; icon: string; title: string; sub: string; done: number; total: number; rows: string; soon?: boolean; group?: 'extra' | 'oefen'; slugs?: string[] };
@@ -286,7 +289,7 @@ export function renderPath(key: string, selected?: number): void {
       const ls = items.filter((l) => l.chapter.key === String(ch.id));
       const tab = (id: string, title: string, sub: string, list: PathItem[]): Tab => ({ id, icon: ch.icon, title, sub, done: list.filter((l) => store.done[l.slug]).length, total: list.length, group: p.extra?.includes(ch.id) ? 'extra' as const : undefined, slugs: list.map((l) => l.slug),
         rows: list.map((l) => '<li><a href="' + l.href + '" class="' + (store.done[l.slug] ? 'done' : '') + (l.slug === next.slug ? ' is-next' : '') + '">' + itemThumb(p, l) +
-          '<span class="n">' + (store.done[l.slug] ? '✓' : ls.indexOf(l) + 1) + '</span><span><b>' + l.title + '</b><small>' + l.goal + '</small>' + (l.lesson ? metaBadges(l.lesson) : '') + statusChip(l.slug) + '</span></a></li>').join('') });
+          '<span class="n">' + (store.done[l.slug] ? '✓' : numOf(l.slug)) + '</span><span><b>' + l.title + '</b><small>' + l.goal + '</small>' + (l.lesson ? metaBadges(l.lesson) : '') + statusChip(l.slug) + '</span></a></li>').join('') });
       if (!kijk.parts) return [tab(String(ch.id), ch.title, ch.sub.replace(/^Extra route: /i, ''), ls)];
       const groups = kijk.parts.map(() => [] as PathItem[]);
       let cur = 0;
@@ -295,7 +298,7 @@ export function renderPath(key: string, selected?: number): void {
     }
     const ls = chapterLessons(ch.id);
     return [{ id: String(ch.id), icon: ch.icon, title: ch.title, sub: ch.sub.replace(/^Extra route: /i, ''), done: ls.filter((l) => store.done[l.slug]).length, total: ls.length, soon: !ls.length, group: p.extra?.includes(ch.id) ? 'extra' as const : undefined,
-      rows: ls.map((l) => '<li><a href="#les-' + l.id + '" class="' + (store.done[l.slug] ? 'done' : '') + (l.slug === next.slug ? ' is-next' : '') + '">' + buildThumb(l) + '<span class="n">' + (store.done[l.slug] ? '✓' : C.lessons.indexOf(l) + 1) + '</span><span><b>' + l.title + '</b><small>' + l.goal + '</small>' + metaBadges(l) + statusChip(l.slug) + '</span></a></li>' + milestoneRow(l.slug)).join('') +
+      rows: ls.map((l) => '<li><a href="#les-' + l.id + '" class="' + (store.done[l.slug] ? 'done' : '') + (l.slug === next.slug ? ' is-next' : '') + '">' + buildThumb(l) + '<span class="n">' + (store.done[l.slug] ? '✓' : numOf(l.slug)) + '</span><span><b>' + l.title + '</b><small>' + l.goal + '</small>' + metaBadges(l) + statusChip(l.slug) + '</span></a></li>' + milestoneRow(l.slug)).join('') +
         (ch.soon ?? []).map((x) => '<li class="later"><span class="n">…</span><span><b>' + x + '</b><small>' + t('Volgt') + '</small></span></li>').join('') }];
   });
   if (p.key === 'computer') tabs.push({ id: 'opdrachten', icon: 'grid', title: t('Bouwopdrachten'), sub: t('Zonder stappenplan, op het proefbord'), done: 0, total: 0, rows: '', group: 'oefen' });

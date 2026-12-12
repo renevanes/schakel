@@ -1,0 +1,1 @@
+Alle lessen hebben nu dezelfde vorm: dezelfde fasen (Uitleg, Proberen, Bouwen of Programmeren, Testen, Klaar), duur en moeilijkheid op het voorblad, en Les x van y zoals in de lijst van het pad.

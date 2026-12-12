@@ -193,6 +193,27 @@ export function pathProgress(c: Content, s: ProgressStore, p: PathDef): PathProg
   };
 }
 
+/**
+ * Het nummer van een les in zijn pad, voor het voorblad en de padpagina: Les x van y.
+ * De hoofdroute telt door van het eerste tot het laatste hoofdstuk; een extra route telt apart, per hoofdstuk.
+ */
+export function lessonNumber(c: Content, slug: string): { n: number; of: number; path: PathDef } | undefined {
+  for (const p of PATHS) {
+    const items = pathItems(c, p), item = items.find((x) => x.slug === slug);
+    if (!item) continue;
+    const list = isExtra(p, item) ? items.filter((x) => x.chapter.key === item.chapter.key) : items.filter((x) => !isExtra(p, x));
+    return { n: list.indexOf(item) + 1, of: list.length, path: p };
+  }
+  return undefined;
+}
+const numberCache = new Map<string, string>();
+/** Het label Les x van y, één keer uitgerekend per les. */
+export function lessonLabel(c: Content, slug: string, fallback: string): string {
+  let s = numberCache.get(slug);
+  if (s === undefined) { const x = lessonNumber(c, slug); s = x ? t('Les ') + x.n + t(' van ') + x.of : fallback; numberCache.set(slug, s); }
+  return s;
+}
+
 /** Het pad waar je nu mee bezig bent: waar je het laatst een les opende, anders het eerste pad met lessen. */
 export function currentPath(c: Content, s: ProgressStore): PathDef {
   let best: PathDef | undefined, at = 0;
