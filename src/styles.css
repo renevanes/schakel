@@ -1472,3 +1472,12 @@ a.step-share.copied { background: var(--hl-soft); border-radius: 8px; }
 .cover-description { display: grid; gap: 8px; max-width: 70ch; }
 @media (min-width: 900px) { .cover-description { grid-column: 1 / -1; } }
 .cover-description p { margin: 0; }
+
+.les-step-total { margin: 0; color: var(--muted); font-size: .9375rem; }
+[data-teaser-auto] { position: relative; }
+[data-teaser-auto] .teaser-pause {
+  position: absolute; inset: 6px 6px auto auto; width: 44px; height: 44px; padding: 0;
+  display: grid; place-items: center; border-radius: 50%; background: var(--surface);
+}
+[data-teaser-auto] .teaser-pause[hidden] { display: none; }
+[data-teaser-auto] .teaser-pause .ic { width: 17px; height: 17px; }

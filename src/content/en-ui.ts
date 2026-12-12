@@ -1,5 +1,11 @@
 /** Engelse schermteksten. De sleutel is de Nederlandse brontekst uit de code; zie src/i18n.ts. */
 export const ui: Record<string, string> = {
+  "Lesoverzicht": "Lesson overview",
+  " lesstap": " lesson step",
+  " lesstappen": " lesson steps",
+  " stap": " step",
+  "Animatie pauzeren": "Pause animation",
+  "Animatie hervatten": "Resume animation",
   "Kopieer staplink": "Copy step link",
   "Staplink gekopieerd": "Step link copied",
   "AAN": "ON",
