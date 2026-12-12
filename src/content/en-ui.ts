@@ -3217,4 +3217,5 @@ export const ui: Record<string, string> = {
   "sommige prijzen staan bij de winkel": "some prices are at the shop",
   "Alles op mijn bestellijst": "Everything on my order list",
   "Alleen nodig als je ook de extra routes bouwt. Samen ongeveer ": "Only needed if you also build the extra routes. Together about ",
+  "Alles voor een pad in één keer?": "Everything for a path at once?",
 };

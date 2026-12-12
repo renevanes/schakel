@@ -625,7 +625,7 @@ export function renderOrder(): void {
     if (fresh) save();
     const tabs: [Tab, string][] = [['lessen', btnIcon('book') + t('1. Lessen')], ['lijst', btnIcon('list') + t('2. Lijst')], ['winkels', btnIcon('cart') + t('3. Bestellen')]];
     view.innerHTML =
-      '<section class="stack"><h1>' + t('Bestellen') + '</h1><div id="osum"></div>' +
+      '<section class="stack"><h1>' + t('Bestellen') + '</h1><p class="order-all">' + btnIcon('cart') + '<span>' + t('Alles voor een pad in één keer?') + ' ' + PATHS.filter((x) => x.parts || chapterKits(C, x.chapters).length).map((x) => '<a href="#spullen-' + x.key + '">' + x.title + '</a>').join(' · ') + '</span></p><div id="osum"></div>' +
       '<div class="otabs" role="tablist">' + tabs.map(([id, label]) => '<button type="button" role="tab" aria-selected="' + (tab === id) + '" data-tab="' + id + '">' + label + '</button>').join('') + '</div>' +
       '<div class="stack" role="tabpanel">' + panel() + '</div></section>';
     if (tab === 'lijst' && document.getElementById('olist')) drawList();
