@@ -1,5 +1,13 @@
 [
   {
+    "version": "0.154",
+    "date": "2026-12-12",
+    "changes": [
+      "Het voorblad van elke les laat zien hoe de les gaat: de fasen met wat erin zit, en tik op een fase om er meteen heen te gaan.",
+      "Kijklessen zonder plaatje (zoals de AI-lessen) en programmeerlessen tonen nu een tekening op het voorblad."
+    ]
+  },
+  {
     "version": "0.153",
     "date": "2026-12-11",
     "changes": [
