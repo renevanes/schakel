@@ -3190,4 +3190,8 @@ export const ui: Record<string, string> = {
   "Zo gaat de les": "How the lesson goes",
   " kaarten: ": " cards: ",
   "Maak het zelf, daarna ": "Make it yourself, then ",
+  "Alles kan eerst op je scherm": "Everything works on your screen first",
+  "De reis": "The journey",
+  "Lees meer over dit pad": "Read more about this path",
+  "Meer bij dit pad": "More with this path",
 };

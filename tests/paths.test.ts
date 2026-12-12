@@ -73,3 +73,20 @@ describe('het opleidingsprogramma per pad', () => {
     }
   });
 });
+
+describe('de blauwdruk van een padpagina', () => {
+  it('geeft Computer bouwen een leerdoel, een korte samenvatting, een reis en een vraag per hoofdstuk', async () => {
+    const { PAD_PROGRAMMA } = await import('../src/content/pad-programma');
+    const p = PATHS.find((x) => x.key === 'computer')!, g = PAD_PROGRAMMA.computer;
+    for (const x of [g.doel!, g.kort!]) for (const s of x) { expect(s.length).toBeGreaterThan(40); expect(s.trim()).toMatch(/[.?!]$/); }
+    expect(g.reis!.length).toBeGreaterThanOrEqual(4);
+    expect(g.reis!.length).toBeLessThanOrEqual(6);
+    for (const r of g.reis!) {
+      const l = nl.lessons.find((x) => x.slug === r.les);
+      expect(l, r.les).toBeTruthy();
+      expect(String(l!.chapter), r.les).toBe(r.hoofdstuk);
+      expect(p.chapters.map(String)).toContain(r.hoofdstuk);
+    }
+    for (const ch of p.chapters) { const v = g.vragen?.[String(ch)]; expect(v, 'hoofdstuk ' + ch).toBeTruthy(); expect(v![0]).toMatch(/\?$/); expect(v![1]).toMatch(/\?$/); }
+  });
+});
