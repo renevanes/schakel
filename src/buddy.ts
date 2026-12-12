@@ -5,6 +5,7 @@ import { answerHtml, forServer, newSession, pageSummary, type Turn } from './bud
 import { lang, t } from './i18n';
 import { samPortrait, samTip } from './sam';
 import { icon } from './icons';
+import './sam-explain.css';
 
 const KEY = 'schakel.maatje';
 const OK_KEY = 'schakel.maatje.ok';
@@ -241,18 +242,50 @@ export function mountBuddy(): void {
       current?.focus({preventScroll:true});
     }
   }
+  let explain: HTMLDialogElement | undefined;
+  function confirmExplanation(opener: HTMLElement) {
+    const question = opener.dataset.askSam?.trim();
+    if (!question || explain?.open) return;
+    const dialog = document.createElement('dialog');
+    explain = dialog;
+    dialog.className = 'card sam-explain-dialog';
+    dialog.setAttribute('aria-labelledby', 'sam-explain-title');
+    dialog.setAttribute('aria-describedby', 'sam-explain-privacy');
+    const title = el(dialog, 'h2', '', t('Wil je meer uitleg?'));
+    title.id = 'sam-explain-title';
+    const privacy = el(dialog, 'p', '', t('Sam kan dit eenvoudiger uitleggen. Als je doorgaat, sturen we de lesuitleg naar de AI (Claude).'));
+    privacy.id = 'sam-explain-privacy';
+    const actions = el(dialog, 'div', 'row');
+    const cancel = el(actions, 'button', 'btn', t('Toch niet')) as HTMLButtonElement;
+    const confirm = el(actions, 'button', 'btn primary', t('Vraag Sam')) as HTMLButtonElement;
+    confirm.type = cancel.type = 'button';
+    const at = location.hash;
+    let confirmed = false;
+    dialog.onclose = () => {
+      dialog.remove();
+      if (explain === dialog) explain = undefined;
+      if (!confirmed && at === location.hash && opener.isConnected) opener.focus({preventScroll:true});
+    };
+    cancel.onclick = () => dialog.close();
+    confirm.onclick = () => {
+      if (at !== location.hash || !opener.isConnected) { dialog.close(); return; }
+      confirmed = true;
+      dialog.close();
+      trigger = opener;
+      toggle(true);
+      /* Zonder eerdere toestemming blijft de vraag een concept. Alleen de leerling kan deze versturen. */
+      if (localStorageOk()) void ask(question); else input.value = question;
+    };
+    document.body.append(dialog);
+    dialog.showModal();
+  }
   document.addEventListener('click',e=>{
     const button=(e.target as Element).closest<HTMLElement>('[data-lesson-help]');
     if (button) { trigger=button; toggle(true); }
-    /* Zeg het makkelijker: Sam krijgt de lastige tekst meteen als vraag. Eerst toestemming? Dan staat de vraag klaar in het invulvak. */
     const easier=(e.target as Element).closest<HTMLElement>('[data-ask-sam]');
-    if (easier && buddyUrl) {
-      trigger=easier; toggle(true);
-      const question = easier.dataset.askSam ?? '';
-      if (localStorageOk()) void ask(question); else input.value = question;
-    }
+    if (easier && buddyUrl) confirmExplanation(easier);
   });
-  window.addEventListener('hashchange',()=> { if (!panel.hidden) toggle(false, false); });
+  window.addEventListener('hashchange',()=> { if (explain?.open) explain.close(); if (!panel.hidden) toggle(false, false); });
   q('.buddy-close').onclick = () => toggle(false);
   q('.buddy-new').onclick = () => { state = { sessie: newSession(), beurten: [] }; save(); draw(); focusInput(); };
   panel.addEventListener('keydown', (e) => { if (e.key === 'Escape') toggle(false); });

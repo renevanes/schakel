@@ -1,0 +1,27 @@
+.sam-explain-btn {
+  display: inline-grid;
+  place-items: center;
+  inline-size: 44px;
+  min-block-size: 44px;
+  padding: 0;
+  color: var(--brand);
+  background: transparent;
+  border: 0;
+  border-radius: 12px;
+  cursor: pointer;
+}
+.sam-explain-btn .ic { width: 20px; height: 20px; }
+.sam-explain-btn:hover { background: color-mix(in srgb, var(--brand) 10%, transparent); }
+.sam-explain-btn:focus-visible { outline: 2px solid var(--brand); outline-offset: -2px; }
+.sam-explain-dialog {
+  width: min(390px, calc(100% - 32px));
+  max-height: calc(100% - 32px);
+  margin: auto;
+  padding: 20px;
+  color: var(--ink);
+  overflow: auto;
+}
+.sam-explain-dialog::backdrop { background: #05131e9c; }
+.sam-explain-dialog p { margin: 10px 0 16px; }
+.sam-explain-dialog .row { margin: 0; }
+.sam-explain-dialog .btn { flex: 1 1 115px; padding-inline: 8px; }
