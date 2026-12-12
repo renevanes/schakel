@@ -26,7 +26,8 @@ export function mountCircuitTeaser(host: HTMLElement, lesson: Lesson): void {
   if (auto) {
     if (reducedMotion()) { frames.forEach(update); paint(); return; }
     draw(frames[0]);
-    playOnceInView(host, frames.slice(1).map(frame => () => draw(frame)));
+    /* De teller krijgt echte tikken en springt na 15 zelf terug naar 0. */
+    loopTeaserInView(host, () => draw({ tick: !previous.tick }));
     return;
   }
   const button = host.querySelector('button')!, status = host.querySelector('[role="status"]')!;
@@ -51,27 +52,45 @@ export function mountCircuitTeaser(host: HTMLElement, lesson: Lesson): void {
   draw(frames[0]); buttonLabel();
 }
 
-/** Speel één korte reeks, pas zodra het plaatje zichtbaar is. Geen lus of extra knop. */
-function playOnceInView(host: HTMLElement, changes: (() => void)[]): void {
-  let index = 0, timer: ReturnType<typeof setTimeout> | undefined, observer: IntersectionObserver | undefined;
-  const cleanup = () => { observer?.disconnect(); removal.disconnect(); clearTimeout(timer); };
-  const next = () => {
+/** Doorlopend zodra het plaatje zichtbaar is, met een kleine pauzeknop. */
+function loopTeaserInView(host: HTMLElement, tick: () => void): void {
+  let paused = false, inView = false, timer: ReturnType<typeof setTimeout> | undefined;
+  const observer = typeof IntersectionObserver === 'undefined' ? undefined :
+    new IntersectionObserver(([entry]) => { inView = entry.isIntersecting && entry.intersectionRatio >= .75; sync(); }, {
+      threshold: .75,
+      rootMargin: '0px 0px -' + Math.ceil(host.closest('.les-cover')?.querySelector('.cover-start')?.getBoundingClientRect().height ?? 0) + 'px 0px',
+    });
+  const button = document.createElement('button');
+  button.type = 'button'; button.className = 'btn teaser-pause';
+  host.append(button);
+  const media = window.matchMedia('(prefers-reduced-motion: reduce)');
+  function sync() {
+    button.hidden = reducedMotion();
+    const label = paused ? t('Animatie hervatten') : t('Animatie pauzeren');
+    if (button.title !== label) {
+      button.setAttribute('aria-label', label); button.title = label;
+      button.innerHTML = icon(paused ? 'play' : 'pause');
+    }
+    if (!host.isConnected || paused || !inView || document.hidden || button.hidden) { clearTimeout(timer); timer = undefined; }
+    else if (!timer) timer = setTimeout(next, 490);
+  }
+  function next() {
     timer = undefined;
-    if (!host.isConnected || reducedMotion()) { cleanup(); return; }
-    changes[index++]?.();
-    if (index >= changes.length) cleanup();
-    else timer = setTimeout(next, 620);
-  };
-  const removal = new MutationObserver(() => { if (!host.isConnected) cleanup(); });
-  removal.observe(document.body, { childList: true, subtree: true });
-  if (typeof IntersectionObserver === 'undefined') { timer = setTimeout(next, 400); return; }
-  const visible = .75;
-  const barHeight = host.closest('.les-cover')?.querySelector('.cover-start')?.getBoundingClientRect().height ?? 0;
-  observer = new IntersectionObserver(([entry]) => {
-    if (!entry.isIntersecting || entry.intersectionRatio < visible) { clearTimeout(timer); timer = undefined; }
-    else if (!timer) timer = setTimeout(next, 400);
-  }, { threshold: visible, rootMargin: '0px 0px -' + Math.ceil(barHeight) + 'px 0px' });
-  observer.observe(host);
+    if (host.isConnected && !reducedMotion() && inView && !document.hidden && !paused) tick();
+    sync();
+  }
+  const removal = new MutationObserver(() => {
+    if (!host.isConnected) {
+      observer?.disconnect(); removal.disconnect(); clearTimeout(timer);
+      document.removeEventListener('visibilitychange', sync); media.removeEventListener('change', sync);
+    }
+  });
+  button.onclick = () => { paused = !paused; sync(); };
+  removal.observe(document.getElementById('view') ?? document.body, { childList: true, subtree: true });
+  observer?.observe(host);
+  inView = !observer; // Ook bruikbaar in een oudere WebView zonder IntersectionObserver.
+  document.addEventListener('visibilitychange', sync); media.addEventListener('change', sync);
+  sync();
 }
 
 /** Zet bestaande bewegende tekeningen pas aan als iemand het voorbeeld wil zien. */

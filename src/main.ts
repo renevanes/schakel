@@ -288,7 +288,7 @@ function renderLesson(id: number, work?: 'real' | 'digital'): void {
           lessonScene(L, {}, L.logic({}, {}, {}), 'down', false, false) || ioFigure(L) || storyFigure(L) || screenHero(L) || loopFigure(L);
         return lessonCover({
           title: L.title, goal: L.goal, learn: L.intro.learn,
-          description: L.intro.cover, thumbnail: pilot ? buildThumb(L) : undefined,
+          description: L.intro.cover, thumbnail: pilot ? buildThumb(L) : undefined, showSteps: pilot,
           pills: '<span class="pill">' + path.title + '</span><span class="pill">' + t('Les ') + (C.lessons.indexOf(L) + 1) + '</span>' +
             (L.own ? '<span class="pill own">' + t('Je bouwt hier zelf wat er in een chip zit') + '</span>' : '') + (store.done[L.slug] ? '<span class="pill ok">' + t('Klaar') + '</span>' : '') + levelPill(level),
           technical: level === 'ontdekker' ? '' : '<p class="tech-name">' + L.tech + '</p>',
