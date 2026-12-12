@@ -3197,7 +3197,7 @@ export const ui: Record<string, string> = {
   "Alle spullen": "All parts",
   "Over dit pad": "About this path",
   "Voor dit pad heb je geen onderdelen nodig: alles kan op je scherm.": "You need no parts for this path: everything works on your screen.",
-  "Alles wat je nodig hebt om dit pad met echte onderdelen te bouwen, per hoofdstuk. Wat al in een eerder hoofdstuk zat, staat er niet nog een keer bij. Op je scherm kun je alles gratis doen.": "Everything you need to build this path with real parts, per chapter. What was already in an earlier chapter is not listed again. On your screen you can do everything for free.",
+  "Alles wat je nodig hebt om dit pad met echte onderdelen te bouwen, per hoofdstuk. Wat al in een eerder hoofdstuk zat, staat er niet nog een keer bij. Wat elk onderdeel doet, lees je bij Bestellen. Op je scherm kun je alles gratis doen.": "Everything you need to build this path with real parts, per chapter. What was already in an earlier chapter is not listed again. What each part does is explained under Order. On your screen you can do everything for free.",
   "Hoofdroute samen ongeveer ": "Main route together about ",
   "zonder verzendkosten": "without shipping costs",
   "sommige prijzen staan bij de winkel": "some prices are at the shop",

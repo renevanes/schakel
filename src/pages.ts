@@ -419,7 +419,7 @@ function programmeBody(p: PathDef): string {
   return '<div class="programme-body stack"><p>' + w(g.intro) + '</p>' +
     '<h3>' + t('Na dit pad kun je') + '</h3><ul class="programme-can">' + g.kun.map((x) => '<li>' + btnIcon('check') + '<span>' + w(x) + '</span></li>').join('') + '</ul>' +
     '<div class="programme-facts">' + fact(t('Zo leer je'), '<p>' + w(g.zo) + '</p>') + fact(t('Voorkennis'), '<p>' + w(g.voorkennis) + '</p>') +
-    (p.parts ? '' : fact(t('Wat heb je nodig?'), '<p>' + p.needs + '</p>')) +
+    (p.parts ? '' : fact(t('Wat heb je nodig?'), '<p>' + p.needs + (!p.code && chapterKits(C, p.chapters).length ? ' <a href="#spullen-' + p.key + '">' + t('Alle spullen voor dit pad') + '</a>' : '') + '</p>')) +
     (verder.length ? fact(t('Daarna verder'), '<p class="programme-next">' + verder.map((x) => '<a class="pill pad-' + x.key + '" href="#pad-' + x.key + '">' + x.title + '</a>').join(' ') + '</p>') : '') + '</div></div>';
 }
 
@@ -448,8 +448,8 @@ export function renderPathInfo(key: string, tab: 'leer' | 'spullen'): void {
   if (!all.length) { view.innerHTML = head + '<div class="card stack"><p>' + t('Voor dit pad heb je geen onderdelen nodig: alles kan op je scherm.') + '</p><p>' + p.needs + '</p></div></section>'; return; }
   const sum = (ks: typeof all) => ks.reduce((x, k) => x + k.cost, 0), open = main.some((k) => k.open);
   const box = (k: (typeof all)[number]) => '<section class="card stack kit-box"><div class="kit-head"><h2>' + k.title + '</h2><span class="price">' + euro(k.cost) + '</span></div>' +
-    '<ul class="kit-items">' + k.items.map((i) => { const part = C.parts[i.part]; return '<li><b>' + (i.n > 1 ? i.n + ' × ' : '') + part.name + '</b><small>' + part.what + '</small></li>'; }).join('') + '</ul></section>';
-  view.innerHTML = head + '<div class="card stack kit-sum"><p>' + t('Alles wat je nodig hebt om dit pad met echte onderdelen te bouwen, per hoofdstuk. Wat al in een eerder hoofdstuk zat, staat er niet nog een keer bij. Op je scherm kun je alles gratis doen.') + '</p>' +
+    '<ul class="kit-items">' + k.items.map((i) => { const part = C.parts[i.part]; return '<li><b>' + i.n + ' ×</b><span>' + part.name + '</span></li>'; }).join('') + '</ul></section>';
+  view.innerHTML = head + '<div class="card stack kit-sum"><p>' + t('Alles wat je nodig hebt om dit pad met echte onderdelen te bouwen, per hoofdstuk. Wat al in een eerder hoofdstuk zat, staat er niet nog een keer bij. Wat elk onderdeel doet, lees je bij Bestellen. Op je scherm kun je alles gratis doen.') + '</p>' +
     '<p class="kit-total"><b>' + t('Hoofdroute samen ongeveer ') + euro(sum(main)) + '</b> · ' + t('zonder verzendkosten') + (open ? ' · ' + t('sommige prijzen staan bij de winkel') : '') + '</p>' +
     '<div class="row"><button type="button" class="btn primary" data-kit-order>' + btnIcon('cart') + t('Alles op mijn bestellijst') + '</button><a class="btn" href="#bestellen">' + btnIcon('next') + t('Naar Bestellen') + '</a></div></div>' +
     main.map(box).join('') + (more.length ? '<h2 class="kit-extra">' + t('Extra routes') + '</h2><p>' + t('Alleen nodig als je ook de extra routes bouwt. Samen ongeveer ') + euro(sum(more)) + '.</p>' + more.map(box).join('') : '') + '</section>';

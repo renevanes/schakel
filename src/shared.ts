@@ -76,7 +76,7 @@ export function resetLocalProfileData(sections: ReadonlySet<ResetSection>): bool
 
 export const $ = <E extends HTMLElement>(sel: string, el: ParentNode = document): E => el.querySelector<E>(sel)!;
 export const view = $('#view');
-export const euro = (n: number): string => (lang === 'en' ? '€' + n.toFixed(2) : '€ ' + n.toFixed(2).replace('.', ','));
+export const euro = (n: number): string => (lang === 'en' ? '€' + n.toFixed(2) : '€\u00a0' + n.toFixed(2).replace('.', ','));
 export const lessonById = (id: number): Lesson | undefined => C.lessons.find((l) => l.id === id);
 export const doneCount = (): number => C.lessons.filter((l) => store.done[l.slug]).length;
 export const nextLesson = (): Lesson => C.lessons.find((l) => !store.done[l.slug]) ?? C.lessons[0];
