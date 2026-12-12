@@ -1,5 +1,12 @@
 [
   {
+    "version": "0.157",
+    "date": "2026-12-12",
+    "changes": [
+      "De teller blijft als voorproef doortellen zolang hij in beeld is; het lesoverzicht toont het aantal stappen zonder extra kop."
+    ]
+  },
+  {
     "version": "0.156",
     "date": "2026-12-12",
     "changes": [

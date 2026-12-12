@@ -1,1 +1,0 @@
-De teller blijft als voorproef doortellen zolang hij in beeld is; het lesoverzicht toont het aantal stappen zonder extra kop.
