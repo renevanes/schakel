@@ -29,7 +29,7 @@ const SAM_REACH_MS = 330, SAM_HOLD_MS = 360;
 const floorFor = (key: 'A' | 'B'): StairFloor => key === 'A' ? 'down' : 'up';
 
 /** Laat beide lesweergaven dezelfde volgorde gebruiken: lopen, reiken, omschakelen. */
-export function samStairAction(host: HTMLElement, draw: () => void, flip: (key: 'A' | 'B') => void) {
+export function samStairAction(host: HTMLElement, draw: () => void, flip: (key: 'A' | 'B') => void, target = '[data-stair-switch]') {
   let floor: StairFloor = 'down', from: StairFloor = floor, start: number | undefined;
   let gesture: Gesture = false, arrived = false, busy = false;
   const show = () => {
@@ -47,9 +47,9 @@ export function samStairAction(host: HTMLElement, draw: () => void, flip: (key: 
   };
   let timer: ReturnType<typeof setTimeout>;
   const inScene = () => {
-    if (!host.isConnected || !host.querySelector('[data-stair-switch]')?.getClientRects().length) {
+    if (!host.isConnected || !host.querySelector(target)?.getClientRects().length) {
       cancel();
-      if (host.isConnected && host.querySelector('[data-stair-switch]')) show();
+      if (host.isConnected && host.querySelector(target)) show();
       return false;
     }
     return true;
@@ -76,7 +76,7 @@ export function samStairAction(host: HTMLElement, draw: () => void, flip: (key: 
           toggle(); gesture = 'clicked'; show();
           timer = setTimeout(() => {
             cancel();
-            if (host.isConnected && host.querySelector('[data-stair-switch]')) show();
+            if (host.isConnected && host.querySelector(target)) show();
           }, SAM_HOLD_MS);
         }, SAM_REACH_MS);
       };
