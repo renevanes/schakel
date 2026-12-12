@@ -106,3 +106,14 @@ describe('alle spullen voor een pad', () => {
     expect(ks[0].chapter).toBe(1);
   });
 });
+
+describe('Les x van y', () => {
+  it('telt de hoofdroute door en een extra route apart', async () => {
+    const { lessonNumber } = await import('../src/paths');
+    expect(lessonNumber(nl, VERHAAL_LESSONS[0].slug)).toMatchObject({ n: 1 });
+    expect(lessonNumber(nl, 'je-spullen')).toMatchObject({ n: 4 });
+    const main = lessonNumber(nl, 'je-eerste-lampje')!, extra = lessonNumber(nl, REKEN_LESSONS[0].slug)!;
+    expect(main.of).toBe(pathProgress(nl, { done: {} }, main.path).total);
+    expect(extra).toMatchObject({ n: 1, of: REKEN_LESSONS.length });
+  });
+});
