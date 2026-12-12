@@ -1,2 +1,0 @@
-De padpagina van Computer bouwen begint nu met het leerdoel, een strook met de mijlpalen van de reis en een korte samenvatting die je kunt uitklappen.
-Elk hoofdstuk van Computer bouwen noemt de vraag die het beantwoordt.
