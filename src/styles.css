@@ -1464,3 +1464,11 @@ a.step-share:has(> .sr) { min-width: 44px; justify-content: center; margin-inlin
 a.step-share > .ic { flex: none; width: 18px; height: 18px; }
 a.step-share.copied { background: var(--hl-soft); border-radius: 8px; }
 [data-lesson-item].is-addressed { outline: 2px solid var(--brand); outline-offset: 3px; border-radius: 5px; }
+
+/* Op het proefvoorblad komt dezelfde rustige illustratie terug als in de padlijst. */
+.cover-heading { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.cover-heading > .lthumb.wide { width: clamp(94px, 30vw, 156px); height: auto; aspect-ratio: 2; }
+.cover-heading > .lthumb .ta, .cover-heading > .lthumb .ta * { animation: none !important; }
+.cover-description { display: grid; gap: 8px; max-width: 70ch; }
+@media (min-width: 900px) { .cover-description { grid-column: 1 / -1; } }
+.cover-description p { margin: 0; }

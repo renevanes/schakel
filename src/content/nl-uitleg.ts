@@ -616,6 +616,10 @@ export const uitleg: Record<string, Uitleg> = {
       happens: 'Het gele lampje knippert. Bij elke tik telt de teller één op, en de vier groene lampjes laten het getal zien: 1, 2, 3 tot 15, en dan weer 0.',
       plan: ['Twee blokjes plaatsen en stroom geven.', 'De tikker bouwen, met het gele lampje.', 'De tik naar de teller brengen.', 'De pootjes van de teller vastzetten.', 'Vier lampjes voor het getal, en de voeding als laatste.'],
       learn: 'Een teller is een geheugen dat bij elke tik zelf één verder gaat.',
+      cover: [
+        'Op één prikbord bouw je een tikker én een teller. Elke keer dat het gele lampje aangaat, krijgt de teller een tik en telt hij er één bij. Tussen twee tikken blijft het getal staan.',
+        'Lees het getal af aan vier groene lampjes met de waarden 8, 4, 2 en 1. Branden 4 en 1? Dan staat de teller op 5. Zo kan een computer ook bijhouden bij welke stap van een programma hij is.',
+      ],
     },
     steps: [
       ['Het kleine blokje (NE555) is de tikker uit hoofdstuk Geheugen. Het grote (74HC161) is de teller.', 'Zonder tikker telt de teller niet, want er komt geen tik.'],
