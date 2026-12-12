@@ -180,7 +180,7 @@ export function sceneReading(slug: string, s: State, out: Leds): { input:number;
     case 'program': return {input:Number(!!out.A0)+2*Number(!!out.A1),output:Number(!!out.D0)+2*Number(!!out.D1),line:''};
   }
 }
-const skin = (slug: string, kind: Kind, s: State, out: Leds, floor: StairFloor, walk: Walk, gesture: Gesture): string => {
+const skin = (slug: string, kind: Kind, s: State, out: Leds, floor: StairFloor, walk: Walk, gesture: Gesture, clockPreview: boolean): string => {
   const d=!!out.D1;
   switch (kind) {
     case 'stairs': return stair(!!s.A,!!s.B,floor,walk,gesture);
@@ -264,6 +264,16 @@ const skin = (slug: string, kind: Kind, s: State, out: Leds, floor: StairFloor, 
         '<text class="scene-caption" x="117" y="199" text-anchor="middle">' + t('Tik') + '</text>' +
         [4, 3, 2, 1].map((n, k) => '<g transform="translate(' + (165 + k * 43) + ' 175)"><circle r="7" class="score-dot score-bit"' + motionMark('score-bit-' + n, !!out['Q' + n]) + '/>' +
           '<text class="scene-caption" x="0" y="24" text-anchor="middle">' + (1 << (n - 1)) + '</text></g>').join('') + '</g>' : '';
+      if (slug === 'de-teller' && clockPreview) {
+        const high = !!out.T;
+        return '<rect x="31" y="30" width="358" height="123" rx="14" class="scene-shell"/>' +
+          '<path class="score-wave-base" d="M57 105h31V79h39v26h31"/>' +
+          '<path class="score-wave-live"' + motionMark('clock-golf', high) + ' d="' + (high ? 'M88 105V79h39' : 'M127 79v26h31') + '"/>' +
+          '<path class="scene-line" d="M169 93h27m-8-7 8 7-8 7"/>' +
+          '<text x="108" y="133" text-anchor="middle" class="scene-caption">' + t('Kloksignaal') + '</text>' +
+          display(211,56,151,String(score).padStart(2,'0')) +
+          '<text x="286" y="137" text-anchor="middle" class="scene-caption">' + t('Tellerstand') + '</text>' + bits;
+      }
       return '<path class="scene-line" d="M95 158v37m230-37v37"/><rect x="69" y="27" width="282" height="135" rx="14" class="scene-shell"/>'+
         display(132,60,156,String(score).padStart(2,'0'))+'<text class="scene-caption" x="210" y="143">'+t('Tellerstand')+'</text>' + bits;
     }
@@ -274,7 +284,7 @@ export function sceneActive(kind: Kind, st: State, out: Leds): boolean {
 }
 
 /** De knoppen buiten het SVG blijven native knoppen; het beeld is aanvullend op de geschreven status. */
-export function lessonScene(L: Lesson, s: State, out: Leds, floor: StairFloor='down', walk: Walk=false,interactive=true,gesture: Gesture=false,arrived=false): string {
+export function lessonScene(L: Lesson, s: State, out: Leds, floor: StairFloor='down', walk: Walk=false,interactive=true,gesture: Gesture=false,arrived=false,clockPreview=false): string {
   const kind=sceneKind(L.slug);
   if (!kind) return '';
   const on=sceneActive(kind,s,out);
@@ -292,7 +302,7 @@ export function lessonScene(L: Lesson, s: State, out: Leds, floor: StairFloor='d
     '<figcaption>'+ (kind==='program' ? t('Werkbakje')+': '+reading.input+' · '+t('Scherm')+': ' :
       kind==='memory'||kind==='register'||kind==='accumulate'||kind==='multiply' ? t('Invoer')+': '+reading.input+' · '+t('Bewaard')+': ' :
       kind==='score' ? t('Tellerstand')+': ' : reading.line+' · '+t('Uitkomst op de lampjes')+': ') +reading.output+'</figcaption>';
-  return '<figure class="lesson-scene lesson-scene-'+kind+(on?' active':'')+'" data-lesson-scene><svg viewBox="0 0 420 218" aria-hidden="true" focusable="false">'+bg+skin(L.slug,kind,s,out,floor,walk,gesture)+'</svg>'+stairKeys+caption+'</figure>';
+  return '<figure class="lesson-scene lesson-scene-'+kind+(on?' active':'')+'" data-lesson-scene><svg viewBox="0 0 420 218" aria-hidden="true" focusable="false">'+bg+skin(L.slug,kind,s,out,floor,walk,gesture,clockPreview)+'</svg>'+stairKeys+caption+'</figure>';
 }
 
 

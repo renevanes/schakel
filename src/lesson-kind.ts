@@ -111,12 +111,11 @@ export function lessonOverview(groups: PhaseGroup[], detail: Partial<Record<Less
 export function lessonCover(o: {
   title: string; goal: string; learn: string; pills: string; media: string;
   start: string; pace: string; groups: PhaseGroup[]; href: (n: number) => string;
-  technical?: string; options?: string; extra?: string; thumbnail?: string; description?: string[];
+  technical?: string; options?: string; extra?: string; facts?: string; description?: string[];
   detail?: Partial<Record<LessonKind, string>>; showSteps?: boolean;
 }): string {
-  const heading = '<h1>' + o.title + '</h1>';
   return '<div class="les-cover"><div class="cover-intro stack"><div class="row pills">' + o.pills + '</div>' +
-    (o.thumbnail ? '<div class="cover-heading">' + heading + o.thumbnail + '</div>' : heading) + (o.technical ?? '') + '<p class="lead">' + o.goal + '</p>' +
+    '<h1>' + o.title + '</h1>' + (o.facts ?? '') + (o.technical ?? '') + '<p class="lead">' + o.goal + '</p>' +
     '<p class="learn-line"><b>' + t('Dit leer je: ') + '</b>' + o.learn + '</p></div>' +
     '<div class="cover-media">' + o.media + '</div>' +
     (o.description?.length ? '<div class="cover-description">' + o.description.map(p => '<p>' + p + '</p>').join('') + '</div>' : '') +

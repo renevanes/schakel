@@ -1,5 +1,4 @@
 import { handleStepCopy, leaveLessonLinks, openInsideLesson, readLessonAddress, stepIndex, stepKey, stepToolbar, useLessonLinks, type LessonAddress } from './lesson-links';
-import { buildThumb } from './item-art';
 import { mountCircuitTeaser } from './lesson-teaser';
 import { reducedMotion } from './display-settings';
 import { renderDisplay } from './display-view';
@@ -288,12 +287,12 @@ function renderLesson(id: number, work?: 'real' | 'digital'): void {
           lessonScene(L, {}, L.logic({}, {}, {}), 'down', false, false) || ioFigure(L) || storyFigure(L) || screenHero(L) || loopFigure(L);
         return lessonCover({
           title: L.title, goal: L.goal, learn: L.intro.learn,
-          description: L.intro.cover, thumbnail: pilot ? buildThumb(L) : undefined, showSteps: pilot,
+          description: L.intro.cover, facts: pilot ? metaBadges(L, true, 'essentials') : undefined, showSteps: pilot,
           pills: '<span class="pill">' + path.title + '</span><span class="pill">' + t('Les ') + (C.lessons.indexOf(L) + 1) + '</span>' +
             (L.own ? '<span class="pill own">' + t('Je bouwt hier zelf wat er in een chip zit') + '</span>' : '') + (store.done[L.slug] ? '<span class="pill ok">' + t('Klaar') + '</span>' : '') + levelPill(level),
           technical: level === 'ontdekker' ? '' : '<p class="tech-name">' + L.tech + '</p>',
           media: hero,
-          options: metaBadges(L, true) + newChipNote(L) + priorKnowledge(L) + buildChoice(L) +
+          options: (pilot ? '' : metaBadges(L, true)) + newChipNote(L) + priorKnowledge(L) + buildChoice(L) +
             (L.parts.length && built && !tour ? '<details class="cover-parts cover-fold"><summary>' + icon('parts') + '<span><b>' + t('Dit heb je nodig') + '</b><small>' + partsLine(L) + '</small></span></summary>' + benchList(L, true) + '<button class="link" type="button" data-order>' + icon('cart') + t('Zet op mijn bestellijst') + '</button></details>' : ''),
           pace: theoryItems.length && !canResume ? '<div class="pace-toggle" role="group" aria-label="' + t('Hoe wil je beginnen?') + '">' +
             '<button type="button" data-pace="rustig" aria-pressed="' + (pace() === 'rustig') + '">' + icon('book') + t('Met alle uitleg') + '</button>' +

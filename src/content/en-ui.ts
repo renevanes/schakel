@@ -1,5 +1,6 @@
 /** Engelse schermteksten. De sleutel is de Nederlandse brontekst uit de code; zie src/i18n.ts. */
 export const ui: Record<string, string> = {
+  "Kloksignaal": "Clock signal",
   "Lesoverzicht": "Lesson overview",
   " lesstap": " lesson step",
   " lesstappen": " lesson steps",

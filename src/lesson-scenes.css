@@ -186,3 +186,8 @@
 .lesson-scene .score-dot { fill: var(--scene-dim, #52677b); stroke: var(--scene-edge, #9fb3c5); stroke-width: 1.5; }
 .lesson-scene .score-clock[data-motion-value="1"] { fill: #ffce58; }
 .lesson-scene .score-bit[data-motion-value="1"] { fill: #66e4a8; }
+
+.lesson-scene :is(.score-wave-base, .score-wave-live) { fill: none; stroke-width: 4; stroke-linecap: round; stroke-linejoin: round; }
+.lesson-scene .score-wave-base { stroke: #667e91; }
+.lesson-scene .score-wave-live { stroke: #b6cad9; }
+.lesson-scene .score-wave-live[data-motion-value="1"] { stroke: #ffce58; }

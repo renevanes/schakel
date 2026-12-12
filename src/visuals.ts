@@ -209,18 +209,20 @@ export function levelBars(level: 1 | 2 | 3): string {
 }
 
 /** Tijd, niveau en soort les als icoontjes. Tik of ga erop staan voor een uitlegvakje; de woorden staan er ook bij voor schermlezers. */
-export function metaBadges(L: Lesson, more = false): string {
+export function metaBadges(L: Lesson, more = false, format: 'full' | 'essentials' = 'full'): string {
   const [min, max, level] = L.estimate, built = L.steps.length > 0 && !L.tour;
   /* Op het voorblad zijn het knoppen; in een rij van het leerpad (die zelf een link is) gewone vakjes die je kunt aantikken. */
   const tag = more ? 'button type="button"' : 'span', end = more ? 'button' : 'span';
   const b = (icon: string, text: string, label: string, body: string, cls = '') =>
     '<li><' + tag + ' class="badge' + cls + '"' + tipAttrs(label, body) + '>' + icon + '<span>' + text + '</span><span class="sr">' + label + '</span></' + end + '></li>';
+  const essentials = format === 'essentials';
   const list = [
-    b(ico('clock'), min + '–' + max + '′', t('Duur: ongeveer ') + min + '–' + max + t(' minuten'), t('Zoveel tijd kost deze les meestal. Je kunt altijd stoppen en later verdergaan waar je was.')),
-    b(levelBars(level), '', t('Moeilijkheid: ') + LEVELS()[level - 1] + ' (' + level + t(' van 3)'), t('Hoe meer streepjes, hoe pittiger: 1 = Instap, 2 = Een stap verder, 3 = Uitdagend.'), ' lv' + level),
+    b(ico('clock'), min + '–' + max + (essentials ? t(' min') : '′'), t('Duur: ongeveer ') + min + '–' + max + t(' minuten'), t('Zoveel tijd kost deze les meestal. Je kunt altijd stoppen en later verdergaan waar je was.')),
+    b(levelBars(level), essentials ? LEVELS()[level - 1] : '', t('Moeilijkheid: ') + LEVELS()[level - 1] + ' (' + level + t(' van 3)'), t('Hoe meer streepjes, hoe pittiger: 1 = Instap, 2 = Een stap verder, 3 = Uitdagend.'), ' lv' + level),
     built ? b(ico('build'), '', t('Bouwen'), t('In deze les bouw je echt iets op je prikbord, met echte onderdelen.'))
       : b(ico('screen'), '', t('Op je scherm'), t('Deze les doe je helemaal op je scherm. Je hebt er geen onderdelen voor nodig.')),
   ];
+  if (essentials) return '<ul class="badges cover-facts">' + list.slice(0, 2).join('') + '</ul>';
   const real = built ? rebuilt(L.slug) : undefined;
   if (real) list.push(b(ico('check'), t('Nagebouwd'), t('Echt nagebouwd op ') + real.date, t('Deze schakeling is met echte onderdelen nagebouwd en werkte.'), ' real'));
   if (more && built) list.push(b(ico('steps'), String(L.steps.length), L.steps.length + t(' bouwstappen'), t('Zoveel stappen heeft het bouwen. Je ziet steeds één stap tegelijk.')));

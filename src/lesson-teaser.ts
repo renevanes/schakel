@@ -19,7 +19,7 @@ export function mountCircuitTeaser(host: HTMLElement, lesson: Lesson): void {
   const update = (state: State) => { leds = lesson.logic(state, leds, previous); previous = state; };
   const paint = () => {
     const before = motionSnapshot(picture);
-    picture.innerHTML = lessonScene(lesson, previous, leds, 'down', false, false);
+    picture.innerHTML = lessonScene(lesson, previous, leds, 'down', false, false, false, false, auto);
     highlightMotion(picture, before);
   };
   const draw = (state: State) => { update(state); paint(); };
