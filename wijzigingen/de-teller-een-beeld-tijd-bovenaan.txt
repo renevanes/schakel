@@ -1,1 +1,0 @@
-Bovenaan De teller zie je tijd en moeilijkheid, en één animatie laat zien hoe een kloktik het getal verandert.

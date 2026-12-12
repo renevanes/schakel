@@ -1,5 +1,12 @@
 [
   {
+    "version": "0.158",
+    "date": "2026-12-12",
+    "changes": [
+      "Bovenaan De teller zie je tijd en moeilijkheid, en één animatie laat zien hoe een kloktik het getal verandert."
+    ]
+  },
+  {
     "version": "0.157",
     "date": "2026-12-12",
     "changes": [
