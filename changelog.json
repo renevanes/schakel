@@ -1,5 +1,13 @@
 [
   {
+    "version": "0.163",
+    "date": "2026-12-12",
+    "changes": [
+      "Alle lessen hebben nu dezelfde vorm: dezelfde fasen (Uitleg, Proberen, Bouwen of Programmeren, Testen, Klaar), duur en moeilijkheid op het voorblad, en Les x van y zoals in de lijst van het pad.",
+      "Bestellen linkt naar Alle spullen voor elk pad."
+    ]
+  },
+  {
     "version": "0.162",
     "date": "2026-12-12",
     "changes": [
