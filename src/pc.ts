@@ -1,3 +1,5 @@
+import { coverDescription } from './computer-cover';
+import { kijkOf, pathOf } from './paths';
 import { jumpToLessonItem, readLessonAddress, stepIndex, stepKey, stepShare, stepToolbar, useLessonLinks } from './lesson-links';
 import { artTeaser, mountArtTeaser } from './lesson-teaser';
 /**
@@ -13,7 +15,7 @@ import { lang, t } from './i18n';
 import { earn } from './rewards';
 import { lessonCover, lessonTop, phaseBar, type PhaseGroup } from './lesson-kind';
 import { pace, setPace } from './lesson-theory';
-import { readAloud } from './visuals';
+import { coverEstimate, readAloud } from './visuals';
 import { $, C, levelFor, linkTerms, save, store, view } from './shared';
 import { easierButton, levelPill, levelSwitch, type Level } from './levels';
 import { levelClick } from './level-switch';
@@ -245,13 +247,18 @@ export function renderKijkLesson(set: KijkSet, slug: string): void {
   const L = found;
   const i = set.lessons.indexOf(L), next = set.lessons[i + 1], home = set.home;
   const built = L.built ? C.lessons.find((l) => l.slug === L.built!.slug) : undefined;
+  const chapter = kijkOf(L.slug);
+  const computer = !!chapter && !!pathOf('computer')?.chapters.includes(chapter.id);
   const mk = L.make ? 1 : 0;
+  const makeUnits = computer && L.make ? Math.max(1, L.make.steps.length) : mk;
+  const min = Math.max(5, 5 * Math.ceil((L.cards.length + L.quiz.length + 2 * makeUnits) / 5));
+  const facts = () => coverEstimate(min, min + (L.make ? 15 : 10), L.make || L.slug.startsWith('diep-') ? 3 : 2);
   const screens: Screen[] = [{ kind: 'doel', n: 0 }, ...L.cards.map((_, n) => ({ kind: 'uitleg' as const, n })), ...(L.make ? [{ kind: 'maak' as const, n: 0 }] : []), { kind: 'probeer', n: 0 }, ...L.quiz.map((_, n) => ({ kind: 'vraag' as const, n })), { kind: 'klaar', n: 0 }];
   const groups: PhaseGroup[] = [
     { kind: 'uitleg', label: t('Uitleg'), target: 1, units: L.cards.length, start: 0 },
-    { kind: 'probeer', label: L.make ? t('Maken') : t('Proberen'), target: 1 + L.cards.length, units: 1 + mk, start: L.cards.length },
-    { kind: 'vraag', label: t('Vragen'), target: 2 + mk + L.cards.length, units: L.quiz.length, start: L.cards.length + 1 + mk },
-    { kind: 'klaar', label: t('Klaar'), target: screens.length - 1, units: 1, start: L.cards.length + 1 + mk + L.quiz.length },
+    { kind: 'probeer', label: L.make ? t('Maken') : t('Proberen'), target: 1 + L.cards.length, units: 1 + makeUnits, start: L.cards.length },
+    { kind: 'vraag', label: t('Vragen'), target: 2 + mk + L.cards.length, units: L.quiz.length, start: L.cards.length + 1 + makeUnits },
+    { kind: 'klaar', label: t('Klaar'), target: screens.length - 1, units: 1, start: L.cards.length + 1 + makeUnits + L.quiz.length },
   ].filter(g => g.units > 0) as PhaseGroup[];
   const keyOf = (s: Screen) => s.kind === 'doel' ? undefined : stepKey(s.kind, s.kind === 'uitleg' || s.kind === 'vraag' ? s.n : undefined);
   const links = useLessonLinks(L.slug, address => open(address.step));
@@ -282,14 +289,18 @@ export function renderKijkLesson(set: KijkSet, slug: string): void {
   const body = (s: Screen): string => {
     switch (s.kind) {
       case 'doel': {
-        const media = set.cover(L) || lessonArt(L.slug, 0);
+        const special = set.cover(L);
+        const extraLink = computer && special.startsWith('<a') ? special : '';
+        const media = (extraLink ? '' : special) || lessonArt(L.slug, 0);
         return lessonCover({
           title: w(L.title), goal: w(L.goal), learn: w(L.learn),
           pills: '<span class="pill">' + w(set.chapter.title) + '</span><span class="pill">' + t('Les ') + (i + 1) + t(' van ') + set.lessons.length + '</span>' +
             (store.done[L.slug] ? '<span class="pill ok">' + t('Klaar') + '</span>' : '') + (leveled ? levelPill(level) : ''),
-          media: media ? artTeaser(media) : '',
+          media: media ? artTeaser(media, computer) : '',
+          facts: computer ? facts() : undefined, showSteps: computer,
+          description: computer ? coverDescription(w(L.goal), w(L.learn), L.cards[0] && w(L.cards[0].p), w(L.widget.p)) : undefined,
           pace: paceCard(), start: '<button class="btn primary" type="button" data-go="1">' + icon('play') + (store.done[L.slug] ? t('Doe de les opnieuw') : t('Start de les')) + '</button>',
-          groups, href: hrefFor, detail: { uitleg: L.cards.length + t(' kaarten: ') + L.cards.slice(0, 3).map((c) => w(c.h)).join(' · ') + (L.cards.length > 3 ? ' …' : ''), probeer: (L.make ? t('Maak het zelf, daarna ') : '') + w(L.widget.h) }, extra: builtCard(),
+          groups, href: hrefFor, detail: computer ? undefined : { uitleg: L.cards.length + t(' kaarten: ') + L.cards.slice(0, 3).map((c) => w(c.h)).join(' · ') + (L.cards.length > 3 ? ' …' : ''), probeer: (L.make ? t('Maak het zelf, daarna ') : '') + w(L.widget.h) }, extra: builtCard() + extraLink,
         });
       }
       case 'uitleg': {
@@ -333,7 +344,8 @@ export function renderKijkLesson(set: KijkSet, slug: string): void {
     card.innerHTML = linkTerms(body(s)) + (at ? stepToolbar(links.href(key)) : '');
     if (!at) mountArtTeaser(card);
     if (item >= 0) card.querySelector('[data-lesson-item="' + key + '"]')?.classList.add('is-addressed');
-    $('#phase-slot').innerHTML = at === 0 ? '' : phaseBar(groups, at - 1, t('In deze les'), hrefFor);
+    const pos = at - 1 + (L.make && at > L.cards.length + 1 ? makeUnits - 1 : s.kind === 'maak' ? Math.max(0, item) : 0);
+    $('#phase-slot').innerHTML = at === 0 ? '' : phaseBar(groups, pos, t('In deze les'), hrefFor);
     if (s.kind === 'probeer') set.widgets[L.widget.w].mount(card.querySelector<HTMLElement>('[data-widget]')!, () => { goalDone = true; document.getElementById('goal')?.classList.add('ok'); });
     const back = at > 0 ? '<button class="btn" type="button" data-go="-1">' + t('Terug') + '</button>' : '';
     const primary = s.kind === 'doel' ? '' : s.kind === 'klaar' ? '<button class="btn primary" type="button" data-go="next">' + (next ? t('Volgende les: ') + w(next.title) : t('Terug naar het pad')) + '</button>' :

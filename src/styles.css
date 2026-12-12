@@ -1457,7 +1457,7 @@ a.phase { text-decoration: none; }
 .teaser-controls { display: flex; flex-wrap: wrap; gap: 6px 10px; align-items: center; margin-top: 6px; }
 .teaser-controls:not(:has(> :not([hidden]))) { display: none; }
 .teaser-controls .btn { min-height: 44px; }
-.art-teaser:not(.teaser-playing) svg * { animation-play-state: paused !important; }
+.art-teaser:not(.teaser-playing) svg *, .art-teaser[data-teaser-auto]:not(.teaser-playing) > div * { animation-play-state: paused !important; }
 .step-tools { display: flex; flex-wrap: wrap; gap: 4px 10px; align-items: center; }
 a.step-share { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; color: var(--brand); }
 a.step-share:has(> .sr) { min-width: 44px; justify-content: center; margin-inline-start: auto; }

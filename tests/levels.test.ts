@@ -3,6 +3,8 @@ import { nl } from '../src/content/nl';
 import { en } from '../src/content/en';
 import { niveausNl } from '../src/content/niveaus';
 import { niveausEn } from '../src/content/en-niveaus';
+import { icon } from '../src/icons';
+import { t } from '../src/i18n';
 import { LEVELS, applyLevel, chooseLevel, easierButton, easierLevel, lessonLevel, levelOf, levelText } from '../src/levels';
 
 describe('de niveaus (hoe de uitleg klinkt)', () => {
@@ -67,6 +69,11 @@ describe('niveau per les kiezen', () => {
     expect(easierButton('ontdekker', '<b>Een "lastige"</b> tekst', true)).toContain('data-ask-sam="');
     expect(easierButton('ontdekker', '<b>Een "lastige"</b> tekst', true)).toContain('&quot;lastige&quot;');
     expect(easierButton('ontdekker', 'x', false)).toBe('');
+    const button = easierButton('ontdekker', 'Lesuitleg', true);
+    expect(button).toContain(icon('question'));
+    expect(button).not.toContain(icon('chat'));
+    expect(button).toContain('aria-label="' + t('Meer uitleg van Sam') + '"');
+    expect(easierButton('bouwer', 'Lesuitleg', false)).toContain(icon('chat'));
   });
   it('noemt nergens een leeftijd bij de niveaus', () => {
     for (const l of LEVELS) expect(l.name + l.sub).not.toMatch(/\d+ (tot|to) \d+|jaar|volwassen|years|adult/i);

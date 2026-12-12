@@ -2,18 +2,37 @@ import { reducedMotion } from './display-settings';
 import { t } from './i18n';
 import { icon } from './icons';
 import { highlightMotion, motionSnapshot } from './learning-motion';
-import { lessonScene, mountStairScene, sceneKind } from './lesson-scenes';
+import { lessonScene, mountStairScene, samStairAction, sceneKind } from './lesson-scenes';
 import { sceneExamples } from './scene-examples';
 import type { Lesson } from './content/types';
 import type { State } from './core';
 
+/** Gebruik dezelfde ingangen als in de les, zonder een tweede rekenmodel. */
+export function circuitTeaserFrames(lesson: Lesson): readonly State[] {
+  return sceneExamples[lesson.slug] ?? lesson.sequence ?? [];
+}
+
+function mountStairTeaser(host: HTMLElement, lesson: Lesson): void {
+  const picture = document.createElement('div'); host.append(picture);
+  let state: State = {};
+  const draw = () => {
+    picture.innerHTML = lessonScene(lesson, state, lesson.logic(state), sam.floor, sam.walk, false, sam.gesture, sam.arrived);
+  };
+  const sam = samStairAction(picture, draw, key => { state = { ...state, [key]: !state[key] }; }, '[data-lesson-scene]');
+  draw();
+  if (reducedMotion()) return;
+  loopTeaserInView(host, () => sam.start(sam.floor === 'down' ? 'B' : 'A'), 3500, running => {
+    if (!running) { sam.cancel(); draw(); }
+  });
+}
+
 /** Korte voorproef zonder gevolgen voor de eigen schakeling of voortgang. */
 export function mountCircuitTeaser(host: HTMLElement, lesson: Lesson): void {
-  if (sceneKind(lesson.slug) === 'stairs') { mountStairScene(host, lesson); return; }
-  const frames = sceneExamples[lesson.slug];
+  const auto = host.hasAttribute('data-teaser-auto'), kind = sceneKind(lesson.slug);
+  if (kind === 'stairs') { if (auto) mountStairTeaser(host, lesson); else mountStairScene(host, lesson); return; }
+  const frames = auto ? circuitTeaserFrames(lesson) : sceneExamples[lesson.slug];
   if (!frames?.length) return;
   let previous: State = {}, leds = lesson.logic(previous, {}, {}), index = 0, timer: ReturnType<typeof setTimeout> | undefined;
-  const auto = host.hasAttribute('data-teaser-auto');
   host.innerHTML = '<div data-teaser-frame></div>' + (auto ? '' : '<div class="teaser-controls"><button type="button" class="btn"></button><span class="note" role="status"></span></div>');
   const picture = host.querySelector<HTMLElement>('[data-teaser-frame]')!;
   const update = (state: State) => { leds = lesson.logic(state, leds, previous); previous = state; };
@@ -26,8 +45,17 @@ export function mountCircuitTeaser(host: HTMLElement, lesson: Lesson): void {
   if (auto) {
     if (reducedMotion()) { frames.forEach(update); paint(); return; }
     draw(frames[0]);
-    /* De teller krijgt echte tikken en springt na 15 zelf terug naar 0. */
-    loopTeaserInView(host, () => draw({ tick: !previous.tick }));
+    if (lesson.slug === 'de-teller') {
+      /* De echte teller springt na 15 zelf terug naar 0. */
+      loopTeaserInView(host, () => draw({ tick: !previous.tick }), 490);
+    } else {
+      index = 1;
+      loopTeaserInView(host, () => {
+        if (!index) { previous = {}; leds = lesson.logic(previous, {}, {}); }
+        draw(frames[index]);
+        index = (index + 1) % frames.length;
+      }, kind === 'night' ? 1350 : 780);
+    }
     return;
   }
   const button = host.querySelector('button')!, status = host.querySelector('[role="status"]')!;
@@ -53,7 +81,8 @@ export function mountCircuitTeaser(host: HTMLElement, lesson: Lesson): void {
 }
 
 /** Doorlopend zodra het plaatje zichtbaar is, met een kleine pauzeknop. */
-function loopTeaserInView(host: HTMLElement, tick: () => void): void {
+function loopTeaserInView(host: HTMLElement, tick?: () => void, interval = 0, onPlay?: (running: boolean) => void): void {
+  let playing = false, first = true;
   let paused = false, inView = false, timer: ReturnType<typeof setTimeout> | undefined;
   const observer = typeof IntersectionObserver === 'undefined' ? undefined :
     new IntersectionObserver(([entry]) => { inView = entry.isIntersecting && entry.intersectionRatio >= .75; sync(); }, {
@@ -71,17 +100,19 @@ function loopTeaserInView(host: HTMLElement, tick: () => void): void {
       button.setAttribute('aria-label', label); button.title = label;
       button.innerHTML = icon(paused ? 'play' : 'pause');
     }
-    if (!host.isConnected || paused || !inView || document.hidden || button.hidden) { clearTimeout(timer); timer = undefined; }
-    else if (!timer) timer = setTimeout(next, 490);
+    const canPlay = host.isConnected && !paused && inView && !document.hidden && !button.hidden;
+    if (canPlay !== playing) { playing = canPlay; onPlay?.(playing); }
+    if (!playing) { clearTimeout(timer); timer = undefined; }
+    else if (tick && !timer) timer = setTimeout(next, first ? Math.min(490, interval) : interval);
   }
   function next() {
     timer = undefined;
-    if (host.isConnected && !reducedMotion() && inView && !document.hidden && !paused) tick();
+    if (host.isConnected && !reducedMotion() && playing) { first = false; tick?.(); }
     sync();
   }
   const removal = new MutationObserver(() => {
     if (!host.isConnected) {
-      observer?.disconnect(); removal.disconnect(); clearTimeout(timer);
+      observer?.disconnect(); removal.disconnect(); clearTimeout(timer); if (playing) onPlay?.(false);
       document.removeEventListener('visibilitychange', sync); media.removeEventListener('change', sync);
     }
   });
@@ -94,16 +125,22 @@ function loopTeaserInView(host: HTMLElement, tick: () => void): void {
 }
 
 /** Zet bestaande bewegende tekeningen pas aan als iemand het voorbeeld wil zien. */
-export function artTeaser(markup: string): string {
-  return '<div class="art-teaser" data-art-teaser><div>' + markup + '</div>' +
-    '<div class="teaser-controls"><button type="button" class="btn" data-play-art hidden></button></div></div>';
+export function artTeaser(markup: string, auto = false): string {
+  if (!markup) return '';
+  return '<div class="art-teaser" data-art-teaser' + (auto ? ' data-teaser-auto' : '') + '><div>' + markup + '</div>' +
+    (auto ? '' : '<div class="teaser-controls"><button type="button" class="btn" data-play-art hidden></button></div>') + '</div>';
 }
 export function mountArtTeaser(root: ParentNode): void {
   root.querySelectorAll<HTMLElement>('[data-art-teaser]').forEach(host => {
-    const button = host.querySelector<HTMLButtonElement>('[data-play-art]')!;
-    if (reducedMotion()) return;
-    const animated = [...host.querySelectorAll('svg *')].some(el => getComputedStyle(el).animationName !== 'none');
+    if (reducedMotion() || host.querySelector('.teaser-pause')) return;
+    const candidates = host.hasAttribute('data-teaser-auto') ? 'div *' : 'svg *';
+    const animated = [...host.querySelectorAll(candidates)].some(el => getComputedStyle(el).animationName !== 'none');
     if (!animated) return;
+    if (host.hasAttribute('data-teaser-auto')) {
+      loopTeaserInView(host, undefined, 0, playing => host.classList.toggle('teaser-playing', playing));
+      return;
+    }
+    const button = host.querySelector<HTMLButtonElement>('[data-play-art]')!;
     button.hidden = false;
     const sync = () => {
       const playing = host.classList.contains('teaser-playing');

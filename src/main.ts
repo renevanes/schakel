@@ -1,5 +1,7 @@
+import { buildThumb } from './item-art';
+import { coverDescription } from './computer-cover';
 import { handleStepCopy, leaveLessonLinks, openInsideLesson, readLessonAddress, stepIndex, stepKey, stepToolbar, useLessonLinks, type LessonAddress } from './lesson-links';
-import { mountCircuitTeaser } from './lesson-teaser';
+import { artTeaser, circuitTeaserFrames, mountArtTeaser, mountCircuitTeaser } from './lesson-teaser';
 import { reducedMotion } from './display-settings';
 import { renderDisplay } from './display-view';
 import { kindTag, lessonCover, lessonTop, phaseBar, workModes, type LessonKind, type PhaseGroup } from './lesson-kind';
@@ -280,19 +282,20 @@ function renderLesson(id: number, work?: 'real' | 'digital'): void {
   function body(phase: Phase, out: Leds): string {
     switch (phase) {
       case 'doel': {
-        const playable = scene === 'stairs' || !!(scene && example);
-        /* Alleen De teller is proefles voor het nieuwe voorblad. */
-        const pilot = L.slug === 'de-teller';
-        const hero = playable ? '<div data-circuit-teaser' + (pilot ? ' data-teaser-auto' : '') + '></div>' :
-          lessonScene(L, {}, L.logic({}, {}, {}), 'down', false, false) || ioFigure(L) || storyFigure(L) || screenHero(L) || loopFigure(L);
+        const computer = path.key === 'computer';
+        const playable = scene === 'stairs' || !!(scene && (computer ? circuitTeaserFrames(L).length > 1 : example));
+        const staticArt = () => lessonScene(L, {}, L.logic({}, {}, {}), 'down', false, false) || ioFigure(L) || storyFigure(L) || screenHero(L) || loopFigure(L) || (computer ? buildThumb(L) : '');
+        const hero = playable ? '<div data-circuit-teaser' + (computer ? ' data-teaser-auto' : '') + '></div>' :
+          computer ? artTeaser(staticArt(), true) : staticArt();
         return lessonCover({
           title: L.title, goal: L.goal, learn: L.intro.learn,
-          description: L.intro.cover, facts: pilot ? metaBadges(L, true, 'essentials') : undefined, showSteps: pilot,
+          description: computer ? L.intro.cover ?? coverDescription(L.goal, L.intro.learn, L.intro.what, L.intro.happens) : L.intro.cover,
+          facts: computer ? metaBadges(L, true, 'essentials') : undefined, showSteps: computer,
           pills: '<span class="pill">' + path.title + '</span><span class="pill">' + t('Les ') + (C.lessons.indexOf(L) + 1) + '</span>' +
             (L.own ? '<span class="pill own">' + t('Je bouwt hier zelf wat er in een chip zit') + '</span>' : '') + (store.done[L.slug] ? '<span class="pill ok">' + t('Klaar') + '</span>' : '') + levelPill(level),
           technical: level === 'ontdekker' ? '' : '<p class="tech-name">' + L.tech + '</p>',
           media: hero,
-          options: (pilot ? '' : metaBadges(L, true)) + newChipNote(L) + priorKnowledge(L) + buildChoice(L) +
+          options: (computer ? '' : metaBadges(L, true)) + newChipNote(L) + priorKnowledge(L) + buildChoice(L) +
             (L.parts.length && built && !tour ? '<details class="cover-parts cover-fold"><summary>' + icon('parts') + '<span><b>' + t('Dit heb je nodig') + '</b><small>' + partsLine(L) + '</small></span></summary>' + benchList(L, true) + '<button class="link" type="button" data-order>' + icon('cart') + t('Zet op mijn bestellijst') + '</button></details>' : ''),
           pace: theoryItems.length && !canResume ? '<div class="pace-toggle" role="group" aria-label="' + t('Hoe wil je beginnen?') + '">' +
             '<button type="button" data-pace="rustig" aria-pressed="' + (pace() === 'rustig') + '">' + icon('book') + t('Met alle uitleg') + '</button>' +
@@ -394,9 +397,12 @@ function renderLesson(id: number, work?: 'real' | 'digital'): void {
     if (detached) pbHost!.remove();
     const before = motionSnapshot(card);
     const oldTeaser = card.querySelector('[data-circuit-teaser]');
+    const oldArt = card.querySelector('[data-art-teaser]');
     card.innerHTML = (phase === 'theorie' && theoryItems[th].kind !== 'uitleg' ? kindTag(theoryItems[th].kind) : '') + linkTerms(body(phase, out)) + (phase === 'doel' ? '' : stepToolbar(links.href(currentKey(), workPref)));
     const teaser = card.querySelector<HTMLElement>('[data-circuit-teaser]');
     if (teaser) { if (oldTeaser) teaser.replaceWith(oldTeaser); else mountCircuitTeaser(teaser, L); }
+    const art = card.querySelector('[data-art-teaser]');
+    if (art) { if (oldArt) art.replaceWith(oldArt); else mountArtTeaser(card); }
     if (phase === 'theorie') theoryItems[th].mount?.(card);
     highlightMotion(card, before);
     if (phase === 'bouw' && !digital) {

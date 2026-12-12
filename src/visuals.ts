@@ -230,6 +230,12 @@ export function metaBadges(L: Lesson, more = false, format: 'full' | 'essentials
   return '<ul class="badges">' + list.join('') + '</ul>';
 }
 
+/** Dezelfde leesbare inschatting voor lessen zonder onderdelenlijst. */
+export function coverEstimate(min: number, max: number, level: 1 | 2 | 3): string {
+  return '<ul class="badges cover-facts"><li><span class="badge">' + ico('clock') + '<span>' + min + '–' + max +
+    t(' min') + '</span></span></li><li><span class="badge lv' + level + '">' + levelBars(level) + '<span>' + LEVELS()[level - 1] + '</span></span></li></ul>';
+}
+
 /** Uitleg bij de icoontjes, voor in het leerpad. */
 export function badgeLegend(): string {
   return '<ul class="legend"><li>' + ico('clock') + t('ongeveer zoveel minuten') + '</li>' + LEVELS().map((l, i) => '<li>' + levelBars((i + 1) as 1 | 2 | 3) + l + '</li>').join('') +
