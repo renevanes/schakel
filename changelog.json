@@ -1,5 +1,13 @@
 [
   {
+    "version": "0.155",
+    "date": "2026-12-12",
+    "changes": [
+      "Alle lessen hebben hetzelfde overzicht met een leerdoel en waar mogelijk een bewegend voorbeeld; elke lesstap heeft een eigen deelbare link.",
+      "Vraag via een klein icoon om extra uitleg van Sam; pas na bevestiging kan de lesuitleg naar de AI."
+    ]
+  },
+  {
     "version": "0.154",
     "date": "2026-12-12",
     "changes": [
