@@ -1,5 +1,13 @@
 [
   {
+    "version": "0.164",
+    "date": "2026-12-12",
+    "changes": [
+      "Rangen heten nu stempels in je bouwpas: Op weg, Alle lessen klaar en Echt gebouwd, in plaats van Brons, Zilver en Goud.",
+      "Het diploma is vervangen door de pagina Wat je geleerd hebt: per hoofdstuk wat je kunt, zonder naam en zonder iets om te printen."
+    ]
+  },
+  {
     "version": "0.163",
     "date": "2026-12-12",
     "changes": [
