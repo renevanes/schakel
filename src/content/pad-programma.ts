@@ -16,6 +16,14 @@ export interface PadProgramma {
   voorkennis: Words;
   /** Waar je daarna verder kunt, als padnamen uit paths.ts. */
   verder: string[];
+  /** Het leerdoel van het pad in één zin: wat je gaat begrijpen, niet alleen wat je bouwt. Staat bovenaan de padpagina. */
+  doel?: Words;
+  /** De korte samenvatting onder Wat je leert, twee zinnen. De rest staat achter Lees meer over dit pad. */
+  kort?: Words;
+  /** De reis: vier tot zes mijlpalen, elk aan het eind van een hoofdstuk. les is de les waarvan het plaatje komt; hoofdstuk is de sleutel van het hoofdstuk in de inhoudsopgave. */
+  reis?: { titel: Words; hoofdstuk: string; les: string }[];
+  /** Per hoofdstuk (sleutel uit de inhoudsopgave) de vraag die het hoofdstuk beantwoordt: het leerdoel van het hoofdstuk. */
+  vragen?: Record<string, Words>;
 }
 
 export const PAD_PROGRAMMA: Record<string, PadProgramma> = {
@@ -38,6 +46,33 @@ export const PAD_PROGRAMMA: Record<string, PadProgramma> = {
     ],
     voorkennis: ['Niets. Je begint bij nul, met je spullen en het prikbord.', 'Nothing. You start from zero, with your parts and the board.'],
     verder: ['ai', 'netwerk', 'samenstellen', 'programmeren'],
+    doel: ['Je begrijpt hoe een computer werkt, van stroom tot programma, omdat je hem stap voor stap zelf bouwt.', 'You understand how a computer works, from current to program, because you build one yourself, step by step.'],
+    kort: [
+      'Je begint met één lampje en eindigt met een 8-bit computer die jouw programma uitvoert. Elk hoofdstuk beantwoordt één vraag, en na elk hoofdstuk werkt er iets echts.',
+      'You start with one light and end with an 8-bit computer that runs your program. Every chapter answers one question, and after every chapter something real works.',
+    ],
+    reis: [
+      { titel: ['Een lampje dat zelf schakelt', 'A light that switches itself'], hoofdstuk: '1', les: 'het-nachtlampje' },
+      { titel: ['Een slot dat beslist', 'A lock that decides'], hoofdstuk: '2', les: 'het-geheime-slot' },
+      { titel: ['Een rekenmachine', 'A calculator'], hoofdstuk: '3', les: 'de-rekenmachine' },
+      { titel: ['Een lampje dat onthoudt', 'A light that remembers'], hoofdstuk: '4', les: 'het-geheugenvakje' },
+      { titel: ['Je eerste programma', 'Your first program'], hoofdstuk: '5', les: 'eerste-programma' },
+      { titel: ['Jouw 8-bit computer', 'Your 8-bit computer'], hoofdstuk: '8', les: 'het-lettervenster' },
+    ],
+    vragen: {
+      '0': ['Wat heb je nodig, en hoe werkt een prikbord?', 'What do you need, and how does a breadboard work?'],
+      '1': ['Hoe stuur je stroom, en hoe kan stroom zelf een schakelaar bedienen?', 'How do you steer current, and how can current work a switch by itself?'],
+      '2': ['Hoe kan een schakeling een vraag beantwoorden?', 'How can a circuit answer a question?'],
+      '3': ['Hoe reken je met alleen aan en uit?', 'How do you calculate with only on and off?'],
+      '4': ['Hoe onthoudt een schakeling iets, ook als je de knop loslaat?', 'How does a circuit remember something, even after you let go of the button?'],
+      '5': ['Hoe volgt een machine stappen na elkaar?', 'How does a machine follow steps one after another?'],
+      '7': ['Hoe reken je met getallen tot 255, ook keer en delen?', 'How do you calculate with numbers up to 255, including times and divide?'],
+      '8': ['Hoe voert een computer jouw programma uit?', 'How does a computer run your program?'],
+      '9': ['Waar zit wat jij bouwde in een gewone laptop?', 'Where is what you built inside an ordinary laptop?'],
+      '14': ['Hoe rekent een rij lampjes plus, min, keer en delen?', 'How does a row of lights do plus, minus, times and divide?'],
+      '6': ['Wat zit er in een blokje, en kun je dat zelf bouwen?', 'What is inside a block, and can you build it yourself?'],
+      '12': ['Hoe worden onderdelen zoals een stroomrem en een chip gemaakt?', 'How are parts like a brake and a chip made?'],
+    },
   },
   programmeren: {
     intro: [

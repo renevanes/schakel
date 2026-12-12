@@ -159,3 +159,54 @@
 .programme-facts p { margin: 4px 0 0; color: var(--muted); }
 .programme-next { display: flex; flex-wrap: wrap; gap: 6px; }
 .programme-next .pill { font-size: 14px; padding: 4px 12px; color: var(--ink); border-color: var(--pad); }
+
+/* De blauwdruk van een padpagina (12 dec 2026): kop met leerdoel, Begin of Ga verder, de reis, Wat je leert kort, inhoudsopgave, extra's. */
+.path-hero2 { display: grid; gap: 14px; align-items: center; margin-bottom: 14px; }
+.path-hero2 .path-card-art { border-radius: 16px; border-bottom: 4px solid var(--pad); padding: 8px 12px 0; width: auto; border-right: 0; }
+.path-hero2 .path-art { max-width: 180px; }
+.path-hero2 h1 { margin: 0 0 4px; }
+.path-hero2 .lead { margin: 0; }
+.ph-main { min-width: 0; }
+.ph-facts { display: flex; flex-wrap: wrap; gap: 6px; margin: 10px 0 0; padding: 0; list-style: none; }
+.ph-facts li { display: inline-flex; align-items: center; gap: 6px; padding: 4px 10px; border-radius: 999px; background: color-mix(in srgb, var(--pad) 10%, var(--surface)); border: 1px solid color-mix(in srgb, var(--pad) 30%, var(--line)); font-size: 0.875rem; }
+.ph-facts .ic { width: 16px; height: 16px; stroke: var(--pad); }
+.ph-go { display: flex; flex-direction: column; gap: 10px; padding: 12px; border-radius: 16px; background: var(--surface); border: 1px solid var(--line); }
+.ph-go .path-head b { font-size: 1.0625rem; }
+.ph-go .next-lesson { justify-content: flex-start; text-align: left; gap: 12px; padding: 10px 14px; }
+.ph-go .next-lesson > span { display: flex; flex-direction: column; min-width: 0; }
+.ph-go .next-lesson small { font: 400 0.8125rem/1.2 var(--body); opacity: .85; }
+.ph-go .next-lesson .next-at { margin-left: auto; font: 400 0.875rem var(--body); opacity: .9; white-space: nowrap; }
+@media (max-width: 599px) { .ph-go .next-lesson { min-height: 64px; } .path-hero2 .path-card-art { display: none; } .path-hero2 h1 { font-size: 28px; } .ph-go .next-lesson .lthumb { display: none; } }
+@media (min-width: 600px) and (max-width: 999px) { .path-hero2 { grid-template-columns: 150px minmax(0, 1fr); } .ph-go { grid-column: 1 / -1; } }
+@media (min-width: 1000px) { .path-hero2 { grid-template-columns: 170px minmax(0, 1fr) 380px; } }
+
+.reis { margin: 0 0 14px; }
+.reis-h, .programme-short h2 { margin: 0 0 8px; font: 700 0.75rem/1.2 var(--body); letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
+.reis-list { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(136px, 1fr); gap: 8px; margin: 0; padding: 2px 2px 6px; list-style: none; overflow-x: auto; scroll-snap-type: x mandatory; }
+.reis-list li { scroll-snap-align: start; }
+.reis-stop { width: 100%; height: 100%; display: flex; flex-direction: column; align-items: flex-start; gap: 4px; padding: 8px; border: 1px solid var(--line); border-radius: 14px; background: var(--surface); color: var(--ink); text-align: left; font: inherit; cursor: pointer; }
+.reis-stop:hover { border-color: var(--pad); }
+.reis-stop:focus-visible { outline: 3px solid var(--hl); outline-offset: 2px; }
+.reis-stop .lthumb.wide { width: 100%; height: 64px; }
+.reis-stop b { font: 700 0.9375rem/1.25 var(--display); }
+.reis-n { display: inline-flex; align-items: center; gap: 4px; font: 700 0.6875rem var(--body); letter-spacing: .05em; text-transform: uppercase; color: var(--muted); }
+.reis-n .ic { width: 14px; height: 14px; }
+.reis-stop.is-now { border: 2px solid var(--pad); }
+.reis-stop.is-now .reis-n { color: var(--pad); }
+.reis-stop.is-done { background: color-mix(in srgb, var(--ok) 8%, var(--surface)); border-color: color-mix(in srgb, var(--ok) 50%, var(--line)); }
+.reis-stop.is-done .reis-n { color: var(--ok); }
+
+.programme-short { margin-bottom: 14px; gap: 8px; }
+.programme-short > p { margin: 0; font-size: 1.0625rem; }
+.programme-more > summary { display: inline-flex; align-items: center; gap: 6px; cursor: pointer; font-weight: 700; color: var(--brand); list-style: none; min-height: 44px; }
+.programme-more > summary::-webkit-details-marker { display: none; }
+.programme-more > summary .ic { width: 18px; height: 18px; transition: transform .15s; }
+.programme-more[open] > summary .ic { transform: rotate(90deg); }
+.programme-more[open] > summary { margin-bottom: 6px; }
+.programme-more .card { box-shadow: none; padding: 0; border: 0; margin-top: 12px; }
+.chapter-goal { display: flex; gap: 8px; align-items: flex-start; margin: 0; font: 700 1.0625rem/1.35 var(--display); color: var(--pad, var(--brand)); }
+.chapter-goal .ic { flex: none; width: 20px; height: 20px; margin-top: 2px; }
+.path-extras { display: flex; flex-wrap: wrap; gap: 8px 12px; align-items: center; margin: 16px 0 0; padding-top: 12px; border-top: 1px solid var(--line); }
+.path-extras .rank-line { font-size: 0.875rem; }
+.path-extras .pill { display: inline-flex; align-items: center; gap: 6px; text-decoration: none; }
+.path-extras .pill .ic { width: 16px; height: 16px; }
