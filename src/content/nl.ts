@@ -677,7 +677,7 @@ const raw: RawLesson[] = [
   },
   {
     chapter: 5, title: 'De teller', tech: 'De binaire teller',
-    goal: 'Maak een schakeling die zelf telt: bij elke tik één verder.',
+    goal: 'Bouw een teller die de tikken van een klok bijhoudt.',
     tryText: 'Kijk naar de groene lampjes. Bij elke tik komt er één bij: 1, 2, 3… tot 15. Dan begint hij weer bij 0.',
     predict: { q: 'De teller staat op 15: alle vier de groene lampjes branden. Wat gebeurt er bij de volgende tik?', opts: ['Alle lampjes gaan uit: hij begint weer bij 0', 'Er gaat een vijfde lampje aan', 'Hij blijft op 15 staan'], a: 0, why: 'Vier lampjes kunnen tot 15 tellen. Daarna loopt de teller rond, net als een kilometerteller die van 9999 naar 0000 springt.' },
     steps: [

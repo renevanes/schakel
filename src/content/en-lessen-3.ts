@@ -47,7 +47,7 @@ export const lessons3: Record<string, LessonText> = {
   },
   'de-teller': {
     title: 'The counter', tech: 'The binary counter',
-    goal: 'Make a circuit that counts by itself: one further at every tick.',
+    goal: 'Build a counter that keeps track of a clock’s ticks.',
     tryText: 'Watch the green lights. Every tick adds one: 1, 2, 3… up to 15. Then it starts at 0 again.',
     snap: 'The counter remembers a number in four boxes. At every tick it adds one by itself. That is how a computer keeps track of which step of its program it is on.',
     challenge: 'How long does it take for the counter to get back to 0? Time it with a stopwatch and work out how long one tick takes.',
@@ -57,10 +57,10 @@ export const lessons3: Record<string, LessonText> = {
       what: 'You make a counter that counts by itself. A computer uses a counter like this to keep track of which step of its program it is on.',
       happens: 'The yellow light blinks. At every tick the counter adds one, and the four green lights show the number: 1, 2, 3 up to 15, and then 0 again.',
       plan: ['Place two blocks and give them power.', 'Build the ticker, with the yellow light.', 'Bring the tick to the counter.', 'Fix the legs of the counter.', 'Four lights for the number, and the power supply last.'],
-      learn: 'A counter is a memory that moves one further by itself at every tick.',
+      learn: 'Learn to read a number from four lights, and see how a computer uses a counter to track the steps of a program.',
       cover: [
-        'Build a ticker and a counter on one board. Every time the yellow light comes on, the counter receives a tick and adds one. Between ticks the number stays the same.',
-        'Read the number from four green lights worth 8, 4, 2 and 1. Are 4 and 1 on? Then the count is 5. A computer can use a counter to keep track of which step of a program it is on.',
+        'The line on the left shows the clock’s ticks. When it rises and the yellow light comes on, the counter adds one. Between ticks the number stays the same.',
+        'The green lights are worth 8, 4, 2 and 1. Are 4 and 1 on? Then the count is 5. In the build steps, make both on your board or on screen.',
       ],
     },
     predict: { q: 'The counter is at 15: all four green lights are on. What happens at the next tick?', opts: ['All lights go out: it starts at 0 again', 'A fifth light comes on', 'It stays at 15'], why: 'Four lights can count to 15. After that the counter rolls over, like an odometer jumping from 9999 to 0000.' },
