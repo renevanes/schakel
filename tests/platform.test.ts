@@ -19,9 +19,10 @@ describe('het leerpad', () => {
     expect(nl.lessons.slice(0, 2).map((l) => l.title)).toEqual(['Je spullen', 'Het prikbord']);
     expect(nl.lessons.slice(0, 2).every((l) => l.parts.length === 0)).toBe(true);
   });
-  it('stelt in de rondleiding elk onderdeel voor dat je later gebruikt', () => {
+  it('stelt in de rondleiding de onderdelen van de eerste hoofdstukken voor; de rest komt bij het hoofdstuk dat ze nodig heeft', () => {
     const shown = new Set(nl.lessons[0].steps.flatMap((s) => s.add.map((p) => p.t)));
-    for (const t of ['wire', 'led', 'res', 'btn', 'npn', 'chip', 'power', 'cap', 'ldr', 'seg']) expect(shown, t).toContain(t);
+    for (const t of ['wire', 'led', 'res', 'btn', 'npn', 'chip', 'power', 'cap', 'ldr']) expect(shown, t).toContain(t);
+    expect(shown).not.toContain('seg');
   });
   it('hoort elke les bij een bestaand hoofdstuk', () => {
     for (const l of nl.lessons) expect(nl.chapters.some((c) => c.id === l.chapter), l.title).toBe(true);
