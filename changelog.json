@@ -1,5 +1,13 @@
 [
   {
+    "version": "0.159",
+    "date": "2026-12-12",
+    "changes": [
+      "Het knopje Meer uitleg van Sam heeft overal een herkenbaar vraagteken.",
+      "Alle lessen in Computer bouwen hebben dezelfde opbouw als De teller, met tijd en moeilijkheid bovenaan, het aantal stappen en waar mogelijk één automatisch voorbeeld."
+    ]
+  },
+  {
     "version": "0.158",
     "date": "2026-12-12",
     "changes": [
