@@ -3,7 +3,7 @@ import { nl } from '../src/content/nl';
 import { decodeShowcase, encodeShowcase, showcase } from '../src/werkplaats';
 
 describe('Mijn werkplaats', () => {
-  it('deelt alleen gebouwde lessen, aantal klaar en rangen, en leest dat weer terug', () => {
+  it('deelt alleen gebouwde lessen, aantal klaar en stempels, en leest dat weer terug', () => {
     const s = { done: { 'je-spullen': true, 'het-prikbord': true }, builder: { builds: ['het-prikbord', 'bestaat-niet'] } };
     const x = showcase(nl, s);
     expect(x.built).toEqual(['het-prikbord']);
@@ -15,6 +15,6 @@ describe('Mijn werkplaats', () => {
     const x = decodeShowcase(code, nl)!;
     expect(x.built).toEqual(['het-prikbord']);
     expect(x.done).toBe(999);
-    expect(x.ranks.slice(0, 2)).toEqual([3, 0]);
+    expect(x.stamps.slice(0, 2)).toEqual([3, 0]);
   });
 });

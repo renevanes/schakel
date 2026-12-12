@@ -40,7 +40,7 @@ export interface PathDef {
   code?: boolean;
   /** Wat je voor het hele pad koopt, als [onderdeel uit de catalogus, aantal]. Bouwpaden rekenen het per les uit. */
   parts?: [string, number][];
-  /** Extra routes: hoofdstukken die je na of naast de hoofdroute doet. Ze tellen niet mee in de voortgang en het diploma van het pad. */
+  /** Extra routes: hoofdstukken die je na of naast de hoofdroute doet. Ze tellen niet mee in de voortgang en de stempels van het pad. */
   extra?: number[];
 }
 

@@ -1,14 +1,14 @@
 /**
- * Mijn werkplaats: een vitrine met wat je echt gebouwd hebt, je rangen en je eigen schakelingen.
+ * Mijn werkplaats: een vitrine met wat je echt gebouwd hebt, je stempels en je eigen schakelingen.
  * Bij een echt gebouwde les kun je een foto zetten. Foto's blijven op dit toestel (IndexedDB) en gaan nooit mee in een link.
- * Delen gaat zonder server: de link bevat alleen welke lessen je bouwde en je rangen.
+ * Delen gaat zonder server: de link bevat alleen welke lessen je bouwde en je stempels.
  */
 import type { Content } from './content/types';
 import { PATHS, pathItems, pathProgress, type PathItem, type ProgressStore } from './paths';
-import { pathRank, RANK_MEDALS, RANK_NAMES } from './ranks';
+import { pathStamps, STAMP_ICONS, STAMP_NAMES } from './stempels';
 import { t } from './i18n';
 
-export interface Showcase { built: string[]; done: number; ranks: number[] }
+export interface Showcase { built: string[]; done: number; stamps: number[] }
 
 const b64 = (s: string): string => btoa(unescape(encodeURIComponent(s))).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
 const unb64 = (s: string): string => decodeURIComponent(escape(atob(s.replace(/-/g, '+').replace(/_/g, '/'))));
@@ -25,11 +25,11 @@ export function showcase(c: Content, s: ProgressStore): Showcase {
   return {
     built: (s.builder?.builds ?? []).filter((x) => items.has(x)),
     done: PATHS.reduce((n, p) => n + pathProgress(c, s, p).done, 0),
-    ranks: PATHS.map((p) => pathRank(c, s, p).rank),
+    stamps: PATHS.map((p) => pathStamps(c, s, p).stamps),
   };
 }
 
-export const encodeShowcase = (x: Showcase): string => b64(JSON.stringify({ b: x.built, d: x.done, r: x.ranks }));
+export const encodeShowcase = (x: Showcase): string => b64(JSON.stringify({ b: x.built, d: x.done, r: x.stamps }));
 
 /** Leest een gedeelde werkplaats. Onbekende lessen vallen weg; een kapotte code geeft null. */
 export function decodeShowcase(code: string, c: Content): Showcase | null {
@@ -40,15 +40,15 @@ export function decodeShowcase(code: string, c: Content): Showcase | null {
     return {
       built: raw.b.filter((x): x is string => typeof x === 'string' && items.has(x)).slice(0, 200),
       done: Number.isInteger(raw.d) ? Math.max(0, Math.min(999, raw.d as number)) : 0,
-      ranks: PATHS.map((_, i) => { const r = (raw.r as unknown[])[i]; return Number.isInteger(r) ? Math.max(0, Math.min(3, r as number)) : 0; }),
+      stamps: PATHS.map((_, i) => { const r = (raw.r as unknown[])[i]; return Number.isInteger(r) ? Math.max(0, Math.min(3, r as number)) : 0; }),
     };
   } catch { return null; }
 }
 
-/** De rangen als rij medailles, voor de vitrine. */
-export function rankRow(ranks: number[], c: Content): string {
-  return '<ul class="rank-list">' + PATHS.map((p, i) => [p, ranks[i] ?? 0] as const).filter(([p]) => pathItems(c, p).length).map(([p, r]) =>
-    '<li class="pad-' + p.key + '"><span class="rank-medals" aria-hidden="true">' + [1, 2, 3].map((k) => '<i class="' + (r >= k ? 'on' : '') + '">' + RANK_MEDALS[k] + '</i>').join('') + '</span><span><b>' + p.title + '</b> · ' + RANK_NAMES()[r] + '</span></li>').join('') + '</ul>';
+/** De stempels als rij, voor de vitrine. */
+export function stampRow(stamps: number[], c: Content): string {
+  return '<ul class="stamp-list">' + PATHS.map((p, i) => [p, stamps[i] ?? 0] as const).filter(([p]) => pathItems(c, p).length).map(([p, r]) =>
+    '<li class="pad-' + p.key + '"><span class="stamp-row" aria-hidden="true">' + [1, 2, 3].map((k) => '<i class="' + (r >= k ? 'on' : '') + '">' + STAMP_ICONS[k] + '</i>').join('') + '</span><span><b>' + p.title + '</b> · ' + STAMP_NAMES()[r] + '</span></li>').join('') + '</ul>';
 }
 
 /* ---------- Foto's op dit toestel ---------- */
