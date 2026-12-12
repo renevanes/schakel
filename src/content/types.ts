@@ -13,7 +13,7 @@ export interface PartInfo { sku?: string; offers?: Offer[]; pack?: number; name:
 export interface Term { t: string; kid?: string; s: string; x: string; inline?: string }
 
 /** Het begin van een les: wat je maakt en waarvoor, wat er gaat gebeuren, het bouwplan en wat je leert. */
-export interface Intro { what: string; happens: string; plan: string[]; learn: string }
+export interface Intro { what: string; happens: string; plan: string[]; learn: string; cover?: string[] }
 
 /** clock is de gewone tikker (state.tick), fast de snelle tikker (state.fast). Beide lopen vanzelf. */
 /** tap: een knop die na één tik vanzelf weer loslaat, zoals = op een rekenmachine. */

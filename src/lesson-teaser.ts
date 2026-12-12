@@ -13,14 +13,23 @@ export function mountCircuitTeaser(host: HTMLElement, lesson: Lesson): void {
   const frames = sceneExamples[lesson.slug];
   if (!frames?.length) return;
   let previous: State = {}, leds = lesson.logic(previous, {}, {}), index = 0, timer: ReturnType<typeof setTimeout> | undefined;
-  host.innerHTML = '<div data-teaser-frame></div><div class="teaser-controls"><button type="button" class="btn"></button><span class="note" role="status"></span></div>';
-  const picture = host.querySelector<HTMLElement>('[data-teaser-frame]')!, button = host.querySelector('button')!, status = host.querySelector('[role="status"]')!;
-  const draw = (state: State) => {
+  const auto = host.hasAttribute('data-teaser-auto');
+  host.innerHTML = '<div data-teaser-frame></div>' + (auto ? '' : '<div class="teaser-controls"><button type="button" class="btn"></button><span class="note" role="status"></span></div>');
+  const picture = host.querySelector<HTMLElement>('[data-teaser-frame]')!;
+  const update = (state: State) => { leds = lesson.logic(state, leds, previous); previous = state; };
+  const paint = () => {
     const before = motionSnapshot(picture);
-    leds = lesson.logic(state, leds, previous); previous = state;
-    picture.innerHTML = lessonScene(lesson, state, leds, 'down', false, false);
+    picture.innerHTML = lessonScene(lesson, previous, leds, 'down', false, false);
     highlightMotion(picture, before);
   };
+  const draw = (state: State) => { update(state); paint(); };
+  if (auto) {
+    if (reducedMotion()) { frames.forEach(update); paint(); return; }
+    draw(frames[0]);
+    playOnceInView(host, frames.slice(1).map(frame => () => draw(frame)));
+    return;
+  }
+  const button = host.querySelector('button')!, status = host.querySelector('[role="status"]')!;
   const buttonLabel = () => {
     button.innerHTML = icon(timer ? 'stop' : 'play') + (timer ? t('Stop het voorbeeld') : reducedMotion() ?
       (index ? t('Volgende voorbeeldstap') : t('Bekijk het voorbeeld stap voor stap')) : t('Speel het voorbeeld af'));
@@ -40,6 +49,29 @@ export function mountCircuitTeaser(host: HTMLElement, lesson: Lesson): void {
     else advance();
   };
   draw(frames[0]); buttonLabel();
+}
+
+/** Speel één korte reeks, pas zodra het plaatje zichtbaar is. Geen lus of extra knop. */
+function playOnceInView(host: HTMLElement, changes: (() => void)[]): void {
+  let index = 0, timer: ReturnType<typeof setTimeout> | undefined, observer: IntersectionObserver | undefined;
+  const cleanup = () => { observer?.disconnect(); removal.disconnect(); clearTimeout(timer); };
+  const next = () => {
+    timer = undefined;
+    if (!host.isConnected || reducedMotion()) { cleanup(); return; }
+    changes[index++]?.();
+    if (index >= changes.length) cleanup();
+    else timer = setTimeout(next, 620);
+  };
+  const removal = new MutationObserver(() => { if (!host.isConnected) cleanup(); });
+  removal.observe(document.body, { childList: true, subtree: true });
+  if (typeof IntersectionObserver === 'undefined') { timer = setTimeout(next, 400); return; }
+  const visible = .75;
+  const barHeight = host.closest('.les-cover')?.querySelector('.cover-start')?.getBoundingClientRect().height ?? 0;
+  observer = new IntersectionObserver(([entry]) => {
+    if (!entry.isIntersecting || entry.intersectionRatio < visible) { clearTimeout(timer); timer = undefined; }
+    else if (!timer) timer = setTimeout(next, 400);
+  }, { threshold: visible, rootMargin: '0px 0px -' + Math.ceil(barHeight) + 'px 0px' });
+  observer.observe(host);
 }
 
 /** Zet bestaande bewegende tekeningen pas aan als iemand het voorbeeld wil zien. */
