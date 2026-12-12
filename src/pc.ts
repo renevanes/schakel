@@ -1,5 +1,5 @@
 import { coverDescription } from './computer-cover';
-import { kijkOf, lessonLabel, pathOf } from './paths';
+import { kijkEstimate, kijkOf, lessonLabel, pathOf } from './paths';
 import { jumpToLessonItem, readLessonAddress, stepIndex, stepKey, stepShare, stepToolbar, useLessonLinks } from './lesson-links';
 import { artTeaser, mountArtTeaser } from './lesson-teaser';
 /**
@@ -251,9 +251,7 @@ export function renderKijkLesson(set: KijkSet, slug: string): void {
   const computer = !!chapter && !!pathOf('computer')?.chapters.includes(chapter.id);
   const mk = L.make ? 1 : 0;
   const makeUnits = computer && L.make ? Math.max(1, L.make.steps.length) : mk;
-  const min = Math.max(5, 5 * Math.ceil((L.cards.length + L.quiz.length + 2 * makeUnits) / 5));
-  const story = L.slug.startsWith('verhaal-');
-  const facts = () => coverEstimate(story ? 5 : min, story ? 10 : min + (L.make ? 15 : 10), L.make || L.slug.startsWith('diep-') ? 3 : L.slug.startsWith('verhaal-') ? 1 : 2);
+  const facts = () => coverEstimate(...kijkEstimate(L));
   const screens: Screen[] = [{ kind: 'doel', n: 0 }, ...L.cards.map((_, n) => ({ kind: 'uitleg' as const, n })), ...(L.make ? [{ kind: 'maak' as const, n: 0 }] : []), { kind: 'probeer', n: 0 }, ...L.quiz.map((_, n) => ({ kind: 'vraag' as const, n })), { kind: 'klaar', n: 0 }];
   const groups: PhaseGroup[] = [
     { kind: 'uitleg', label: t('Uitleg'), target: 1, units: L.cards.length, start: 0 },

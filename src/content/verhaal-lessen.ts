@@ -7,7 +7,7 @@
 import type { PcLesson, Words } from './pc-lessen';
 
 export const VERHAAL_CHAPTER_ID = 15;
-export const VERHAAL_CHAPTER = { key: String(VERHAAL_CHAPTER_ID), title: ['Het verhaal', 'The story'] as Words, sub: ['Wat een computer doet, en hoe jij er zelf één gaat bouwen', 'What a computer does, and how you are going to build one yourself'] as Words, icon: 'story' };
+export const VERHAAL_CHAPTER = { key: String(VERHAAL_CHAPTER_ID), title: ['Het verhaal', 'The story'] as Words, sub: ['Drie korte lessen zonder spullen: eerst snappen, dan bouwen', 'Three short lessons without parts: understand first, then build'] as Words, icon: 'story' };
 
 /** In het proefje van les 1 typ je een woord van minstens zoveel letters. */
 export const LETTERS_MIN = 3;

@@ -116,4 +116,20 @@ describe('Les x van y', () => {
     expect(main.of).toBe(pathProgress(nl, { done: {} }, main.path).total);
     expect(extra).toMatchObject({ n: 1, of: REKEN_LESSONS.length });
   });
+
+  it('geeft elke les in een pad een duur en moeilijkheid, ook kijklessen', async () => {
+    const { kijkEstimate, kijkLesson } = await import('../src/paths');
+    for (const p of PATHS.filter((x) => !x.code)) for (const it of pathItems(nl, p)) {
+      if (it.lesson) continue;
+      const k = kijkLesson(it.slug);
+      expect(k, it.slug).toBeTruthy();
+      const [min, max, level] = kijkEstimate(k!);
+      expect(min > 0 && max > min && level >= 1 && level <= 3, it.slug).toBe(true);
+    }
+  });
+  it('laat een vraagtekst met aantikbare woorden gewoon doorlopen (geen flex op .quiz .q)', async () => {
+    const { readFileSync } = await import('node:fs');
+    const css = readFileSync('src/styles.css', 'utf8');
+    for (const rule of css.match(/[^{}]*\.q\b[^{}]*\{[^}]*\}/g) ?? []) if (/\.quiz \.q\b/.test(rule)) expect(rule, rule).not.toMatch(/display:\s*flex/);
+  });
 });

@@ -230,6 +230,16 @@ export function metaBadges(L: Lesson, more = false, format: 'full' | 'essentials
   return '<ul class="badges">' + list.join('') + '</ul>';
 }
 
+/** Tijd, niveau en "op je scherm" voor een les zonder prikbord (kijkles), net als metaBadges in een rij van het leerpad. */
+export function screenBadges(min: number, max: number, level: 1 | 2 | 3): string {
+  const b = (icon: string, text: string, label: string, body: string, cls = '') =>
+    '<li><span class="badge' + cls + '"' + tipAttrs(label, body) + '>' + icon + '<span>' + text + '</span><span class="sr">' + label + '</span></span></li>';
+  return '<ul class="badges">' +
+    b(ico('clock'), min + '–' + max + '′', t('Duur: ongeveer ') + min + '–' + max + t(' minuten'), t('Zoveel tijd kost deze les meestal. Je kunt altijd stoppen en later verdergaan waar je was.')) +
+    b(levelBars(level), '', t('Moeilijkheid: ') + LEVELS()[level - 1] + ' (' + level + t(' van 3)'), t('Hoe meer streepjes, hoe pittiger: 1 = Instap, 2 = Een stap verder, 3 = Uitdagend.'), ' lv' + level) +
+    b(ico('screen'), '', t('Op je scherm'), t('Deze les doe je helemaal op je scherm. Je hebt er geen onderdelen voor nodig.')) + '</ul>';
+}
+
 /** Dezelfde leesbare inschatting voor lessen zonder onderdelenlijst. */
 export function coverEstimate(min: number, max: number, level: 1 | 2 | 3): string {
   return '<ul class="badges cover-facts"><li><span class="badge">' + ico('clock') + '<span>' + min + '–' + max +

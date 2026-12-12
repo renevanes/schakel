@@ -12,7 +12,7 @@ import { rewardPanel } from './rewards';
 import { dailyGoal } from './practice';
 /** De schermen rond de lessen: start, leerpad, voortgang, bestellen, meer en over. */
 import { thumb } from './art';
-import { badgeLegend, lessonThumb, metaBadges } from './visuals';
+import { badgeLegend, lessonThumb, metaBadges, screenBadges } from './visuals';
 import { buildThumb, codeThumb, kijkThumb } from './item-art';
 import { icon as btnIcon } from './icons';
 import { REKEN_CHAPTER_ID } from './content/reken-lessen';
@@ -31,7 +31,7 @@ import { applyExtra, priceChanges, readShareCode, seenKey, shareCode, shippingCo
 import { setLevel, lessonGuide, $, C, LOG, VERSION, doneCount, euro, exportCode, icon, importCode, uiIcon, install, nextLesson, save, store, view, type Store } from './shared';
 import { lang, setLang, t } from './i18n';
 import { LEVELS, levelName, levelOf } from './levels';
-import { KIJK, PATHS, type PathDef, STATUS_ORDER, isExtra, codeSet, currentPath, lessonStatus, pathItems, pathOf, pathProgress, statusName, type LessonStatus, type PathItem, type PathProgress } from './paths';
+import { KIJK, PATHS, type PathDef, STATUS_ORDER, isExtra, kijkEstimate, kijkLesson, codeSet, currentPath, lessonStatus, pathItems, pathOf, pathProgress, statusName, type LessonStatus, type PathItem, type PathProgress } from './paths';
 import { highlightMotion, motionMark, motionSnapshot } from './learning-motion';
 import { accountsOn } from './schakel-account';
 
@@ -250,6 +250,17 @@ function itemThumb(p: PathDef, item: PathItem): string {
   return kijkThumb(item.slug, icon(item.chapter.icon));
 }
 
+/** Duur, niveau en soort les in een rij van het leerpad: bouwlessen uit de les zelf, kijklessen uit kijkEstimate. */
+function rowBadges(l: PathItem): string {
+  if (l.lesson) return metaBadges(l.lesson);
+  const k = kijkLesson(l.slug);
+  return k ? screenBadges(...kijkEstimate(k)) : '';
+}
+/** Gemiddelde duur van een les in minuten, voor "ongeveer N uur" bovenaan het pad. */
+function itemMinutes(l: PathItem): number {
+  const k = kijkLesson(l.slug), [min, max] = l.lesson ? l.lesson.estimate : k ? kijkEstimate(k) : [10, 10];
+  return (min + max) / 2;
+}
 export function renderPath(key: string, selected?: number): void {
   /* Rekenen met lampjes was eerst een eigen pad; het is nu een extra route in Computer bouwen. */
   if (key === 'rekenen') { location.replace('#hoofdstuk-' + REKEN_CHAPTER_ID); return; }
@@ -284,7 +295,7 @@ export function renderPath(key: string, selected?: number): void {
       const ls = items.filter((l) => l.chapter.key === String(ch.id));
       const tab = (id: string, title: string, sub: string, list: PathItem[]): Tab => ({ id, icon: ch.icon, title, sub, done: list.filter((l) => store.done[l.slug]).length, total: list.length, group: p.extra?.includes(ch.id) ? 'extra' as const : undefined, slugs: list.map((l) => l.slug),
         rows: list.map((l) => '<li><a href="' + l.href + '" class="' + (store.done[l.slug] ? 'done' : '') + (l.slug === next.slug ? ' is-next' : '') + '">' + itemThumb(p, l) +
-          '<span class="n">' + (store.done[l.slug] ? '✓' : numOf(l.slug)) + '</span><span><b>' + l.title + '</b><small>' + l.goal + '</small>' + (l.lesson ? metaBadges(l.lesson) : '') + statusChip(l.slug) + '</span></a></li>').join('') });
+          '<span class="n">' + (store.done[l.slug] ? '✓' : numOf(l.slug)) + '</span><span><b>' + l.title + '</b><small>' + l.goal + '</small>' + rowBadges(l) + statusChip(l.slug) + '</span></a></li>').join('') });
       if (!kijk.parts) return [tab(String(ch.id), ch.title, ch.sub.replace(/^Extra route: /i, ''), ls)];
       const groups = kijk.parts.map(() => [] as PathItem[]);
       let cur = 0;
@@ -324,7 +335,7 @@ export function renderPath(key: string, selected?: number): void {
     group(tabs.some((x) => x.group) ? t('Hoofdroute') : '', main) + group(t('Extra routes'), tabs.filter((x) => x.group === 'extra')) + group(t('Oefenen'), tabs.filter((x) => x.group === 'oefen')) + '</nav>';
   /* De blauwdruk van een padpagina (12 dec 2026): kop met leerdoel en feitjes, Begin of Ga verder, de reis, Wat je leert kort met Lees meer, de inhoudsopgave en één regel extra's. Elk pad dezelfde vorm. */
   const goal = g?.doel ? wd(g.doel) : p.learn, mains = items.filter((x) => !isExtra(p, x));
-  const minutes = mains.reduce((sum, x) => sum + (x.lesson ? (x.lesson.estimate[0] + x.lesson.estimate[1]) / 2 : 10), 0), hours = Math.max(1, Math.round(minutes / 60));
+  const minutes = mains.reduce((sum, x) => sum + itemMinutes(x), 0), hours = Math.max(1, Math.round(minutes / 60));
   const fact = (ic: string, text: string) => '<li>' + btnIcon(ic) + '<span>' + text + '</span></li>';
   const resume = !!store.at?.[next.slug] && !store.done[next.slug];
   /* De spullen per hoofdstuk, in de volgorde van het pad. Op de padpagina alleen het totaal; alles staat op #spullen-<pad>. */

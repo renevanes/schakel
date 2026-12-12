@@ -1,0 +1,4 @@
+Kijklessen tonen op de padpagina nu ook hoe lang ze duren en hoe pittig ze zijn.
+Vragen met aantikbare woorden lopen weer gewoon door op een smal scherm.
+De lampjes van de Rekenspeelplaats passen nu ook op een smalle telefoon.
+Het verhaal heeft een eigen ondertitel die niet meer de leerdoelvraag herhaalt.
