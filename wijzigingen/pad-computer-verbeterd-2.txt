@@ -1,0 +1,4 @@
+Alle spullen voor een pad is nu een korte lijst: per hoofdstuk hoeveel je van elk onderdeel nodig hebt, zonder lange uitleg.
+Op Wat je leert en Alle spullen staat Lessen nu aan in het menu onderin, en de tabbladen breken niet meer af op een smalle telefoon.
+Wat je leert linkt bij Wat heb je nodig? naar Alle spullen voor dit pad.
+Bedragen breken niet meer af tussen het euroteken en het getal.

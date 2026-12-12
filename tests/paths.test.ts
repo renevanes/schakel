@@ -132,4 +132,8 @@ describe('Les x van y', () => {
     const css = readFileSync('src/styles.css', 'utf8');
     for (const rule of css.match(/[^{}]*\.q\b[^{}]*\{[^}]*\}/g) ?? []) if (/\.quiz \.q\b/.test(rule)) expect(rule, rule).not.toMatch(/display:\s*flex/);
   });
+  it('houdt het euroteken en het bedrag bij elkaar', async () => {
+    const { readFileSync } = await import('node:fs');
+    expect(readFileSync('src/shared.ts', 'utf8')).not.toMatch(/'€ '/);
+  });
 });

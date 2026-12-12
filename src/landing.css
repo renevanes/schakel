@@ -207,7 +207,7 @@
 
 /* Over dit pad en Alle spullen: twee tabbladen op één scherm. */
 .info-tabs { display: flex; gap: 6px; border-bottom: 1px solid var(--line); }
-.info-tab { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; padding: 8px 14px; border-bottom: 3px solid transparent; color: var(--muted); font-weight: 700; text-decoration: none; }
+.info-tab { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; padding: 8px 12px; white-space: nowrap; border-bottom: 3px solid transparent; color: var(--muted); font-weight: 700; text-decoration: none; }
 .info-tab .ic { width: 18px; height: 18px; }
 .info-tab.is-on { color: var(--ink); border-bottom-color: var(--pad, var(--brand)); }
 .kit-sum p { margin: 0; }
@@ -216,9 +216,10 @@
 .kit-head { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; }
 .kit-head h2 { margin: 0; font-size: 1.125rem; }
 .kit-head .price { font-weight: 700; white-space: nowrap; }
-.kit-items { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
+.kit-items { list-style: none; margin: 0; padding: 0; display: grid; gap: 4px; font-size: 0.9375rem; }
+.kit-items li b { color: var(--muted); }
 @media (min-width: 760px) { .kit-items { grid-template-columns: 1fr 1fr; column-gap: 20px; } }
-.kit-items li { display: block; }
+.kit-items li { display: grid; grid-template-columns: 2.4em 1fr; }
 .kit-items li > small { color: var(--muted); }
 .kit-extra { margin: 12px 0 0; }
 .chapter-parts { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; padding: 10px 12px; border-radius: 12px; background: color-mix(in srgb, var(--hl) 10%, var(--surface)); border: 1px solid var(--line); font-size: 0.9375rem; }
