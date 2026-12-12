@@ -1,5 +1,5 @@
 import { coverDescription } from './computer-cover';
-import { kijkOf, pathOf } from './paths';
+import { kijkOf, lessonLabel, pathOf } from './paths';
 import { jumpToLessonItem, readLessonAddress, stepIndex, stepKey, stepShare, stepToolbar, useLessonLinks } from './lesson-links';
 import { artTeaser, mountArtTeaser } from './lesson-teaser';
 /**
@@ -258,7 +258,7 @@ export function renderKijkLesson(set: KijkSet, slug: string): void {
   const groups: PhaseGroup[] = [
     { kind: 'uitleg', label: t('Uitleg'), target: 1, units: L.cards.length, start: 0 },
     { kind: 'probeer', label: L.make ? t('Maken') : t('Proberen'), target: 1 + L.cards.length, units: 1 + makeUnits, start: L.cards.length },
-    { kind: 'vraag', label: t('Vragen'), target: 2 + mk + L.cards.length, units: L.quiz.length, start: L.cards.length + 1 + makeUnits },
+    { kind: 'vraag', label: t('Testen'), target: 2 + mk + L.cards.length, units: L.quiz.length, start: L.cards.length + 1 + makeUnits },
     { kind: 'klaar', label: t('Klaar'), target: screens.length - 1, units: 1, start: L.cards.length + 1 + makeUnits + L.quiz.length },
   ].filter(g => g.units > 0) as PhaseGroup[];
   const keyOf = (s: Screen) => s.kind === 'doel' ? undefined : stepKey(s.kind, s.kind === 'uitleg' || s.kind === 'vraag' ? s.n : undefined);
@@ -295,10 +295,10 @@ export function renderKijkLesson(set: KijkSet, slug: string): void {
         const media = (extraLink ? '' : special) || lessonArt(L.slug, 0);
         return lessonCover({
           title: w(L.title), goal: w(L.goal), learn: w(L.learn),
-          pills: '<span class="pill">' + w(set.chapter.title) + '</span><span class="pill">' + t('Les ') + (i + 1) + t(' van ') + set.lessons.length + '</span>' +
+          pills: '<span class="pill">' + w(set.chapter.title) + '</span><span class="pill">' + lessonLabel(C, L.slug, t('Les ') + (i + 1) + t(' van ') + set.lessons.length) + '</span>' +
             (store.done[L.slug] ? '<span class="pill ok">' + t('Klaar') + '</span>' : '') + (leveled ? levelPill(level) : ''),
           media: media ? artTeaser(media, computer) : '',
-          facts: computer ? facts() : undefined, showSteps: computer,
+          facts: facts(), showSteps: computer,
           description: computer ? coverDescription(w(L.goal), w(L.learn), L.cards[0] && w(L.cards[0].p), w(L.widget.p)) : undefined,
           pace: paceCard(), start: '<button class="btn primary" type="button" data-go="1">' + icon('play') + (store.done[L.slug] ? t('Doe de les opnieuw') : t('Start de les')) + '</button>',
           groups, href: hrefFor, detail: computer ? undefined : { uitleg: L.cards.length + t(' kaarten: ') + L.cards.slice(0, 3).map((c) => w(c.h)).join(' · ') + (L.cards.length > 3 ? ' …' : ''), probeer: (L.make ? t('Maak het zelf, daarna ') : '') + w(L.widget.h) }, extra: builtCard() + extraLink,

@@ -62,7 +62,7 @@ export const TERM_MODULE: Record<string, string> = {
  */
 export const TERM_INTRO: Record<string, string> = {
   breadboard: 'je-spullen', led: 'je-spullen', weerstand: 'je-spullen', schakelaar: 'je-spullen', transistor: 'je-spullen', chip: 'je-spullen',
-  condensator: 'je-spullen', ldr: 'je-spullen', segment: 'je-spullen', eeprom: 'je-spullen', rail: 'het-prikbord', pin: 'het-geheime-slot',
+  condensator: 'je-spullen', ldr: 'je-spullen', segment: 'cijfers-op-een-schermpje', eeprom: 'geheugen-dat-blijft', rail: 'het-prikbord', pin: 'het-geheime-slot',
   spanning: 'je-spullen', r220: 'je-eerste-lampje', r1k: 'het-alarm', r10k: 'de-seinlamp', r100k: 'het-nachtlampje', pulldown: 'de-seinlamp',
   datasheet: 'de-onzichtbare-vinger', register: 'het-geheugenvakje', nand: 'het-alarm', poort: 'het-alarm',
 };

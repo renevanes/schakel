@@ -7,7 +7,7 @@ import { artTeaser, mountArtTeaser } from './lesson-teaser';
 import { CAR, IMAGES, INPUT_PARTS, fillWifi, isEsp32, isMpy, isPico, PIN_SENSORS, ROBOT_SENSORS, type Kit, type PartKind, type Pin, type PinSensor, Runner, CodeError, SLOTS, type World, decodeProgram, emptyProgram, encodeProgram, toPython, type Expr, type ImageName, type Inputs, type Program, type Sensor, type Slot, type Stmt } from './code-core';
 import { type CodeInput, type CodeLessonDef } from './content/code-lessen';
 import { previewArt } from './code-preview';
-import { codeSet, findCodeLesson } from './paths';
+import { codeSet, findCodeLesson, lessonLabel } from './paths';
 import { challengeOf, challengeSlug } from './content/uitdagingen';
 import { ROBOT_NOTE, ROBOT_WORLDS, robotWorld } from './content/robot-lessen';
 import { SENSOR_NOTE } from './content/sensor-lessen';
@@ -25,8 +25,8 @@ import { buddyUrl } from './buddy';
 import { earn } from './rewards';
 import { lessonCover, lessonTop, phaseBar, type PhaseGroup } from './lesson-kind';
 import { pace, setPace } from './lesson-theory';
-import { readAloud } from './visuals';
-import { $, levelFor, linkTerms, save, store, view } from './shared';
+import { coverEstimate, readAloud } from './visuals';
+import { $, C, levelFor, linkTerms, save, store, view } from './shared';
 import './code.css';
 
 const w = (x: [string, string]): string => x[lang === 'en' ? 1 : 0];
@@ -388,7 +388,7 @@ export function renderCodeLesson(slug: string): void {
   const done = ticked.get(L.slug) ?? new Set<number>(); ticked.set(L.slug, done);
   const names: Record<CodePhase, string> = { doel: t('Lesdoel'), uitleg: t('Uitleg en opdracht'), probeer: t('Programmeren'), test: t('Nakijken'), extra: t('Verder') };
   /* De fasenbalk: het voorblad (doel) staat er niet in, elke andere fase is één stapje. */
-  const groups: PhaseGroup[] = CODE_PHASES.slice(1).map((k, n) => ({ kind: k === 'extra' ? 'klaar' : k, label: k === 'uitleg' ? t('Uitleg') : k === 'extra' ? t('Klaar') : k === 'probeer' ? t('Blokken') : names[k], target: n + 1, units: 1, start: n }));
+  const groups: PhaseGroup[] = CODE_PHASES.slice(1).map((k, n) => ({ kind: k === 'extra' ? 'klaar' : k, label: k === 'uitleg' ? t('Uitleg') : k === 'extra' ? t('Klaar') : k === 'probeer' ? t('Programmeren') : k === 'test' ? t('Testen') : names[k], target: n + 1, units: 1, start: n }));
   let ph = 0, activeItem = -1, solved = !!store.done[L.slug];
   const keyOf = (n: number) => n === 0 ? undefined : CODE_PHASES[n];
   const links = useLessonLinks('code-' + L.slug, address => open(address.step));
@@ -408,7 +408,9 @@ export function renderCodeLesson(slug: string): void {
     '<section id="card" class="stack code-lesson">' +
     '<div class="stack code-phase" data-phase="doel">' + lessonCover({
       title: w(L.title), goal: w(L.goal), learn: '<span data-lv-doel>' + doelLearn() + '</span>',
-      pills: '<span class="pill">' + path.title + '</span><span class="pill">' + t('Les ') + (i + 1) + t(' van ') + list.length + '</span>' + (solved ? '<span class="pill ok">' + t('Klaar') + '</span>' : '') + levelPill(level),
+      /* Duur en moeilijkheid, net als bij bouw- en kijklessen: langer bij meer stappen, pittiger verderop in het pad. */
+      facts: coverEstimate(L.steps.length > 4 ? 15 : 10, L.steps.length > 4 ? 30 : 20, (Math.min(3, 1 + Math.floor(3 * i / list.length)) as 1 | 2 | 3)),
+      pills: '<span class="pill">' + path.title + '</span><span class="pill">' + lessonLabel(C, L.slug, t('Les ') + (i + 1) + t(' van ') + list.length) + '</span>' + (solved ? '<span class="pill ok">' + t('Klaar') + '</span>' : '') + levelPill(level),
       media: preview ? artTeaser(preview) : '<div class="code-hero">' + (L.world ? arenaSvg(L.world) : isEsp32(L.kit) ? esp32Svg() : isPico(L.kit) ? picoSvg() : boardSvg()) + '</div>',
       options: L.world ? '<p class="note">' + w(ROBOT_NOTE) + '</p>' : L.kit ? '<p class="note">' + w(isEsp32(L.kit) ? ESP32_NOTE : isPico(L.kit) ? PICO_NOTE : SENSOR_NOTE) + '</p>' : '',
       pace: paceCard(), start: '<button class="btn primary" type="button" data-go="1">' + icon('play') + (solved ? t('Doe de les opnieuw') : t('Start de les')) + '</button>',

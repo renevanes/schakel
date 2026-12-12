@@ -9,8 +9,15 @@ import { orderList } from './order';
 export interface Kit { id: string; chapter: number; title: string; lessons: string[]; items: { part: string; n: number }[]; cost: number; open: number }
 
 export function kits(content: Content): Kit[] {
+  return chapterKits(content, content.chapters.map((c) => c.id));
+}
+
+/** Dezelfde dozen, maar voor een rij hoofdstukken in de volgorde van een pad: Alle spullen voor dit pad en Nieuwe spullen in dit hoofdstuk. */
+export function chapterKits(content: Content, chapters: number[]): Kit[] {
   const had = new Map<string, number>(), out: Kit[] = [];
-  for (const ch of content.chapters) {
+  for (const id of chapters) {
+    const ch = content.chapters.find((c) => c.id === id);
+    if (!ch) continue;
     const lessons = content.lessons.filter((l) => l.chapter === ch.id && l.parts.length).map((l) => l.slug);
     if (!lessons.length) continue;
     const items: Kit['items'] = [];

@@ -92,3 +92,28 @@ describe('de blauwdruk van een padpagina', () => {
     for (const ch of p.chapters) { const v = g.vragen?.[String(ch)]; expect(v, 'hoofdstuk ' + ch).toBeTruthy(); expect(v![0]).toMatch(/\?$/); expect(v![1]).toMatch(/\?$/); }
   });
 });
+
+describe('alle spullen voor een pad', () => {
+  it('zet per hoofdstuk alleen wat er nieuw bijkomt, en samen is dat alles wat de lessen nodig hebben', async () => {
+    const { chapterKits } = await import('../src/kits');
+    const { orderList } = await import('../src/order');
+    const p = PATHS.find((x) => x.key === 'computer')!;
+    const ks = chapterKits(nl, p.chapters);
+    expect(ks.length).toBeGreaterThan(5);
+    const lessons = ks.flatMap((k) => k.lessons), need = orderList(nl, lessons);
+    for (const { id, n } of need) expect(ks.reduce((s, k) => s + (k.items.find((i) => i.part === id)?.n ?? 0), 0), id).toBe(n);
+    /* Het verhaal en Je spullen vragen geen spullen; het eerste hoofdstuk met spullen is Licht. */
+    expect(ks[0].chapter).toBe(1);
+  });
+});
+
+describe('Les x van y', () => {
+  it('telt de hoofdroute door en een extra route apart', async () => {
+    const { lessonNumber } = await import('../src/paths');
+    expect(lessonNumber(nl, VERHAAL_LESSONS[0].slug)).toMatchObject({ n: 1 });
+    expect(lessonNumber(nl, 'je-spullen')).toMatchObject({ n: 4 });
+    const main = lessonNumber(nl, 'je-eerste-lampje')!, extra = lessonNumber(nl, REKEN_LESSONS[0].slug)!;
+    expect(main.of).toBe(pathProgress(nl, { done: {} }, main.path).total);
+    expect(extra).toMatchObject({ n: 1, of: REKEN_LESSONS.length });
+  });
+});
