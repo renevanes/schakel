@@ -70,14 +70,15 @@ export type PhaseGroup = { kind: LessonKind; label: string; target: number; unit
  * Onder elke fase een balkje dat laat zien hoe ver je erin bent. Tikken brengt je naar het begin van die fase.
  * at is waar je nu bent, geteld in stapjes over de hele les (een bouwstap telt als één stapje); -1 is het voorblad.
  */
-export function phaseBar(groups: PhaseGroup[], at: number, label: string): string {
+export function phaseBar(groups: PhaseGroup[], at: number, label: string, href?: (n: number) => string): string {
   return '<nav class="phase-bar" aria-label="' + label + '"><ol>' + groups.map((g) => {
     const inside = at - g.start, now = at >= 0 && inside >= 0 && inside < g.units, done = at >= g.start + g.units;
     const fill = done ? 1 : now ? (inside + 1) / g.units : 0;
     const count = now && g.units > 1 ? ' <span class="phase-count">' + (inside + 1) + '/' + g.units + '</span>' : '';
-    return '<li class="' + (done ? 'is-done' : '') + (g.skip ? ' is-skip' : '') + '"><button type="button" class="phase kind-' + g.kind + '" data-strip="' + g.target + '"' + (now ? ' aria-current="step"' : '') + '>' +
+    const link = href?.(g.target), tag = link ? 'a' : 'button';
+    return '<li class="' + (done ? 'is-done' : '') + (g.skip ? ' is-skip' : '') + '"><' + tag + ' class="phase kind-' + g.kind + '" ' + (link ? 'href="' + link.replace(/&/g, '&amp;') + '"' : 'type="button" data-strip="' + g.target + '"') + (now ? ' aria-current="step"' : '') + '>' +
       '<span class="phase-name">' + icon(done ? 'check' : kinds[g.kind][0]) + '<span>' + g.label + '</span>' + count + '</span>' +
-      '<span class="phase-fill" aria-hidden="true"><i style="width:' + Math.round(fill * 100) + '%"></i></span></button></li>';
+      '<span class="phase-fill" aria-hidden="true"><i style="width:' + Math.round(fill * 100) + '%"></i></span></' + tag + '></li>';
   }).join('') + '</ol></nav>';
 }
 
@@ -93,10 +94,27 @@ export function lessonTop(home: string, title: string, bar: string, level = ''):
  * Het overzicht op het voorblad van een les: de fasen op een rij, met wat erin zit (zoveel kaarten, bouwstappen of vragen).
  * Tikken op een fase brengt je meteen naar het begin ervan, net als in de fasenbalk.
  */
-export function lessonOverview(groups: PhaseGroup[], detail: Partial<Record<LessonKind, string>> = {}): string {
+export function lessonOverview(groups: PhaseGroup[], detail: Partial<Record<LessonKind, string>> = {}, href?: (n: number) => string): string {
   const count = (g: PhaseGroup): string => g.kind === 'uitleg' ? g.units + (g.units === 1 ? t(' kaart') : t(' kaarten')) : g.kind === 'vraag' ? g.units + (g.units === 1 ? t(' vraag') : t(' vragen')) :
     g.kind === 'bouw' && g.units > 1 ? g.units + t(' bouwstappen') : g.kind === 'probeer' ? t('Op je scherm') : g.kind === 'test' ? t('Werkt het echt?') : g.kind === 'klaar' ? t('Wat je nu kunt') : '';
-  return '<section class="les-overview" aria-label="' + t('Zo gaat de les') + '"><h2>' + t('Zo gaat de les') + '</h2><ol>' + groups.map((g, n) =>
-    '<li><button type="button" class="kind-' + g.kind + '" data-strip="' + g.target + '"><span class="ov-n">' + (n + 1) + '</span>' + icon(kinds[g.kind][0]) +
-    '<span class="ov-t"><b>' + g.label + '</b><small>' + (detail[g.kind] ?? count(g)) + '</small></span></button></li>').join('') + '</ol></section>';
+  return '<section class="les-overview" aria-label="' + t('Zo gaat de les') + '"><h2>' + t('Zo gaat de les') + '</h2><ol>' + groups.map((g, n) => {
+    const link = href?.(g.target), tag = link ? 'a' : 'button';
+    return '<li><' + tag + ' class="kind-' + g.kind + '" ' + (link ? 'href="' + link.replace(/&/g, '&amp;') + '"' : 'type="button" data-strip="' + g.target + '"') + '><span class="ov-n">' + (n + 1) + '</span>' + icon(kinds[g.kind][0]) +
+      '<span class="ov-t"><b>' + g.label + '</b><small>' + (detail[g.kind] ?? count(g)) + '</small></span></' + tag + '></li>';
+  }).join('') + '</ol></section>';
+}
+
+/** Eén voorblad voor bouw-, programmeer- en kijklessen. Alleen lesinhoud verschilt. */
+export function lessonCover(o: {
+  title: string; goal: string; learn: string; pills: string; media: string;
+  start: string; pace: string; groups: PhaseGroup[]; href: (n: number) => string;
+  technical?: string; options?: string; extra?: string;
+  detail?: Partial<Record<LessonKind, string>>;
+}): string {
+  return '<div class="les-cover"><div class="cover-intro stack"><div class="row pills">' + o.pills + '</div>' +
+    '<h1>' + o.title + '</h1>' + (o.technical ?? '') + '<p class="lead">' + o.goal + '</p>' +
+    '<p class="learn-line"><b>' + t('Dit leer je: ') + '</b>' + o.learn + '</p></div>' +
+    '<div class="cover-media">' + o.media + '</div>' +
+    '<div class="row les-bar cover-start"><div class="pace-slot">' + o.pace + '</div><div class="cover-action">' + o.start + '</div></div></div>' +
+    lessonOverview(o.groups, o.detail, o.href) + (o.options ? '<div class="cover-options stack">' + o.options + '</div>' : '') + (o.extra ?? '');
 }

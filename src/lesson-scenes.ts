@@ -259,8 +259,12 @@ const skin = (slug: string, kind: Kind, s: State, out: Leds, floor: StairFloor, 
     }
     case 'score': {
       const {output:score}=sceneReading(slug,s,out)!;
+      const bits = slug === 'de-teller' ? '<g class="score-bits">' +
+        '<circle cx="117" cy="175" r="7" class="score-dot score-clock"' + motionMark('score-clock', !!out.T) + '/>' +
+        [4, 3, 2, 1].map((n, k) => '<g transform="translate(' + (165 + k * 43) + ' 175)"><circle r="7" class="score-dot score-bit"' + motionMark('score-bit-' + n, !!out['Q' + n]) + '/>' +
+          '<text class="scene-caption" x="0" y="24" text-anchor="middle">' + (1 << (n - 1)) + '</text></g>').join('') + '</g>' : '';
       return '<path class="scene-line" d="M95 158v37m230-37v37"/><rect x="69" y="27" width="282" height="135" rx="14" class="scene-shell"/>'+
-        display(132,60,156,String(score).padStart(2,'0'))+'<text class="scene-caption" x="210" y="143">'+t('Tellerstand')+'</text>';
+        display(132,60,156,String(score).padStart(2,'0'))+'<text class="scene-caption" x="210" y="143">'+t('Tellerstand')+'</text>' + bits;
     }
   }
 };

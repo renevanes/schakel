@@ -1,6 +1,8 @@
+import { handleStepCopy, leaveLessonLinks, openInsideLesson, readLessonAddress, stepIndex, stepKey, stepToolbar, useLessonLinks, type LessonAddress } from './lesson-links';
+import { mountCircuitTeaser } from './lesson-teaser';
 import { reducedMotion } from './display-settings';
 import { renderDisplay } from './display-view';
-import { kindTag, lessonOverview, lessonTop, phaseBar, workModes, type LessonKind, type PhaseGroup } from './lesson-kind';
+import { kindTag, lessonCover, lessonTop, phaseBar, workModes, type LessonKind, type PhaseGroup } from './lesson-kind';
 import { renderLesdoelen } from './lesdoelen';
 import { parseCourseHash, parseLessonHash } from './course-route';
 import { chapterDeeper, lessonTheory, pace, setPace, skipped, theoryScreens } from './lesson-theory';
@@ -154,6 +156,7 @@ function renderLesson(id: number, work?: 'real' | 'digital'): void {
   const found = lessonById(id);
   if (!found) return renderLearn();
   const L: Lesson = found;
+  const path = pathOfLesson(L);
   let level = levelFor(L.slug);
   /* Een les staat pas op Bezig als je echt begint (na het voorblad), niet als je hem alleen bekijkt. Zie remember() in render. */
   /* Een rondleiding laat onderdelen zien op het bord, zonder proberen en testen. */
@@ -232,8 +235,31 @@ function renderLesson(id: number, work?: 'real' | 'digital'): void {
   let buildReward = "", lessonReward = "";
   let ph = 0, th = 0, step = 0, st: State = {}, predicted: number | null = null, helpAt = -1, helpFix = false;
   const editable = onProefbord(L), checks = new Map<number, Set<number>>(), testSeen = new Set<string>();
-  let digital = work === 'digital' || (!work && !built), onlineMode: 'bouw' | 'speel' = 'bouw', editExtra = false, pbHost: HTMLElement | null = null, pbOn = '', session: BoardSession | undefined;
-  if (work) ph = phases.indexOf(built ? 'bouw' : 'probeer');
+  let workPref = work, digital = work === 'digital' || (!work && !built), onlineMode: 'bouw' | 'speel' = 'bouw', editExtra = false, pbHost: HTMLElement | null = null, pbOn = '', session: BoardSession | undefined;
+  const keyOf = (p: Phase, i = 0) => p === 'doel' ? undefined : stepKey(p, p === 'bouw' || p === 'theorie' ? i : undefined);
+  const links = useLessonLinks('les-' + id, address => {
+    clearExample(); sam.cancel(); window.speechSynthesis?.cancel();
+    applyAddress(address); render(undefined, true); window.scrollTo(0, 0);
+    const heading = card.querySelector<HTMLElement>('h1, h2, .count');
+    if (heading) { heading.tabIndex = -1; heading.focus({ preventScroll: true }); }
+  });
+  const hrefFor = (target: number) => links.href(keyOf(phases[stops[target].ph], stops[target].th), workPref);
+  const currentKey = () => phases[ph] === 'test' && helpAt >= 0 ?
+    stepKey('test-hulp', helpAt) + (helpFix ? '-oplossing' : '') : keyOf(phases[ph], phases[ph] === 'theorie' ? th : step);
+  function applyAddress({step: key, work: mode}: LessonAddress): void {
+    workPref = mode;
+    digital = mode === 'digital' || (!mode && !built);
+    th = 0; step = 0; helpAt = -1; helpFix = false;
+    const theory = stepIndex(key, 'theorie', theoryItems.length), build = stepIndex(key, 'bouw', L.steps.length);
+    const help = stepIndex(key?.replace(/-oplossing$/, ''), 'test-hulp', L.help.length + 1);
+    const simple = key ? phases.find(p => p !== 'bouw' && p !== 'theorie' && keyOf(p) === key) : undefined;
+    const to = theory >= 0 ? 'theorie' : build >= 0 ? 'bouw' : help >= 0 ? 'test' : simple ??
+      (!key && mode ? (built ? 'bouw' : 'probeer') : 'doel');
+    ph = Math.max(0, phases.indexOf(to));
+    if (theory >= 0) th = theory;
+    if (build >= 0) step = build;
+    if (phases[ph] === 'test' && !(digital && editable)) { helpAt = help; helpFix = !!key?.endsWith('-oplossing') && help >= 0; }
+  }
   let conceptualDemo: HTMLElement | null = null;
   const working = () => built ? phases[ph] === 'bouw' || phases[ph] === 'test' : phases[ph] === 'probeer';
   /* De lampjes volgen uit de stand van nu en, bij schakelingen met geheugen, uit die van vlak daarvoor. */
@@ -242,7 +268,7 @@ function renderLesson(id: number, work?: 'real' | 'digital'): void {
 
   document.body.classList.add('lesmodus');
   view.innerHTML =
-    lessonTop('#pad-' + pathOfLesson(L).key, L.title, '', levelSwitch(level)) +
+    lessonTop('#pad-' + path.key, L.title, '', levelSwitch(level)) +
     '<div id="lesson-modes" class="stack"></div>' +
     '<div class="les-body">' + (built ? '<div class="stage" id="stage" hidden><div class="views"><button type="button" data-view="top">' + icon('grid') + t('Van boven') + '</button><button type="button" data-view="all">' + icon('cube') + t('Hele bord') + '</button></div><span class="hint">' + t('Sleep om te draaien') + '</span></div>' : '') +
     '<section id="card" class="stack"></section></div>';
@@ -254,22 +280,25 @@ function renderLesson(id: number, work?: 'real' | 'digital'): void {
   function body(phase: Phase, out: Leds): string {
     switch (phase) {
       case 'doel': {
-        /* Het voorblad: waar gaat de les over, wat heb je nodig, en één grote knop om te beginnen. */
-        const hero = lessonScene(L,st,out,sam.floor,false,false) || ioFigure(L) || storyFigure(L) || screenHero(L) || loopFigure(L);
-        return '<div class="les-cover"><div class="cover-text stack"><div class="row pills"><span class="pill">' + t('Les ') + (C.lessons.indexOf(L) + 1) + '</span>' + (L.own ? '<span class="pill own">' + t('Je bouwt hier zelf wat er in een chip zit') + '</span>' : '') + (store.done[L.slug] ? '<span class="pill ok">' + t('Klaar') + '</span>' : '') + levelPill(level) + '</div>' +
-          '<h1>' + L.title + '</h1>' + (level !== 'ontdekker' ? '<p class="tech-name">' + L.tech + '</p>' : '') + '<p class="lead">' + L.goal + '</p>' + (level !== 'ontdekker' ? '<p class="learn-line"><b>' + t('Dit leer je: ') + '</b>' + L.intro.learn + '</p>' : '') +
-          metaBadges(L, true) + newChipNote(L) + priorKnowledge(L) +
-          buildChoice(L) +
-          (L.parts.length && built && !tour ? '<details class="cover-parts cover-fold"><summary>' + icon('parts') + '<span><b>' + t('Dit heb je nodig') + '</b><small>' + partsLine(L) + '</small></span></summary>' + benchList(L, true) + '<button class="link" type="button" data-order>' + icon('cart') + t('Zet op mijn bestellijst') + '</button></details>' : '') +
-          /* Beginnen staat in een vaste balk onderin, net als Vorige en Volgende in de les. */
-          '<div class="row les-bar cover-start">' + (theoryItems.length && !canResume ? '<div class="pace-toggle" role="group" aria-label="' + t('Hoe wil je beginnen?') + '">' +
+        const playable = scene === 'stairs' || !!(scene && example);
+        const hero = playable ? '<div data-circuit-teaser></div>' :
+          lessonScene(L, {}, L.logic({}, {}, {}), 'down', false, false) || ioFigure(L) || storyFigure(L) || screenHero(L) || loopFigure(L);
+        return lessonCover({
+          title: L.title, goal: L.goal, learn: L.intro.learn,
+          pills: '<span class="pill">' + path.title + '</span><span class="pill">' + t('Les ') + (C.lessons.indexOf(L) + 1) + '</span>' +
+            (L.own ? '<span class="pill own">' + t('Je bouwt hier zelf wat er in een chip zit') + '</span>' : '') + (store.done[L.slug] ? '<span class="pill ok">' + t('Klaar') + '</span>' : '') + levelPill(level),
+          technical: level === 'ontdekker' ? '' : '<p class="tech-name">' + L.tech + '</p>',
+          media: hero,
+          options: metaBadges(L, true) + newChipNote(L) + priorKnowledge(L) + buildChoice(L) +
+            (L.parts.length && built && !tour ? '<details class="cover-parts cover-fold"><summary>' + icon('parts') + '<span><b>' + t('Dit heb je nodig') + '</b><small>' + partsLine(L) + '</small></span></summary>' + benchList(L, true) + '<button class="link" type="button" data-order>' + icon('cart') + t('Zet op mijn bestellijst') + '</button></details>' : ''),
+          pace: theoryItems.length && !canResume ? '<div class="pace-toggle" role="group" aria-label="' + t('Hoe wil je beginnen?') + '">' +
             '<button type="button" data-pace="rustig" aria-pressed="' + (pace() === 'rustig') + '">' + icon('book') + t('Met alle uitleg') + '</button>' +
-            '<button type="button" data-pace="snel" aria-pressed="' + (pace() === 'snel') + '">' + icon('next') + (built && !tour ? t('Meteen bouwen') : t('Meteen proberen')) + '</button></div>' : '') +
-          (canResume ? '<button class="btn primary big" type="button" data-resume>' + icon('play') + '<span class="resume"><small>' + t('Ga verder waar je was') + '</small>' + resumeLabel() + '</span></button><button class="link restart" type="button" data-go="1">' + icon('again') + t('Begin de les opnieuw') + '</button>' :
-            '<button class="btn primary big" type="button" data-go="1">' + icon('play') + (store.done[L.slug] ? t('Doe de les opnieuw') : t('Start de les')) + '</button>') + '</div>' +
-          '</div><div class="cover-media">' + hero + '</div></div>' +
-          lessonOverview(groups) + realWorldCard(L) +
-          (videos[L.slug] && lang === 'nl' ? '<details class="card fold vid"><summary>' + t('Bekijk de video') + ' · ' + videos[L.slug].seconds + ' s</summary><video controls playsinline preload="none" poster="' + videos[L.slug].poster + '" src="' + videos[L.slug].src + '"></video></details>' : '');
+            '<button type="button" data-pace="snel" aria-pressed="' + (pace() === 'snel') + '">' + icon('next') + (built && !tour ? t('Meteen bouwen') : t('Meteen proberen')) + '</button></div>' : '',
+          start: canResume ? '<button class="btn primary" type="button" data-resume>' + icon('play') + '<span class="resume"><small>' + t('Ga verder waar je was') + '</small>' + resumeLabel() + '</span></button><button class="link restart" type="button" data-go="1">' + icon('again') + t('Begin de les opnieuw') + '</button>' :
+            '<button class="btn primary" type="button" data-go="1">' + icon('play') + (store.done[L.slug] ? t('Doe de les opnieuw') : t('Start de les')) + '</button>',
+          groups, href: hrefFor, extra: realWorldCard(L) +
+            (videos[L.slug] && lang === 'nl' ? '<details class="card fold vid"><summary>' + t('Bekijk de video') + ' · ' + videos[L.slug].seconds + ' s</summary><video controls playsinline preload="none" poster="' + videos[L.slug].poster + '" src="' + videos[L.slug].src + '"></video></details>' : ''),
+        });
       }
       case 'theorie': {
         const item = theoryItems[th];
@@ -345,14 +374,14 @@ function renderLesson(id: number, work?: 'real' | 'digital'): void {
     }
   }
 
-  function render(focusIn?: string): void {
+  function render(focusIn?: string, replace = false): void {
     const phase = phases[ph];
     const live = phase !== 'bouw' || step === last;
     const out: Leds = built && live ? leds : {};
     groups.forEach(g => { g.skip = stops.every((stop, n) => n < g.target || unitStart(n) >= g.start + g.units || isSkipped(stop)); });
-    if (PHASE_GROUP[phase] === 'klaar') finish();
+    links.update(currentKey() ?? (phase === 'doel' && workPref ? 'voorblad' : undefined), workPref, replace);
     remember();
-    $('#phase-slot').innerHTML = phaseBar(groups, phase === 'doel' && canResume ? unitStart(savedStop) + (saved!.p === 'bouw' ? saved!.step : 0) : position(), t('In deze les'));
+    $('#phase-slot').innerHTML = phase === 'doel' ? '' : phaseBar(groups, position(), t('In deze les'), hrefFor);
     const modesRoot = $('#lesson-modes');
     if (working() && !modesRoot.children.length) {
       modesRoot.innerHTML = workModes(digital) + '<p class="note">' + (editable ? t('Je blijft bij dezelfde stap. Schakel neemt je echte bedrading niet over.') : t('Wissel wanneer je wilt. Je blijft bij dezelfde stap.')) + '</p>';
@@ -361,7 +390,10 @@ function renderLesson(id: number, work?: 'real' | 'digital'): void {
     const detached = pbHost && card.contains(pbHost);
     if (detached) pbHost!.remove();
     const before = motionSnapshot(card);
-    card.innerHTML = (phase === 'theorie' && theoryItems[th].kind !== 'uitleg' ? kindTag(theoryItems[th].kind) : '') + linkTerms(body(phase, out));
+    const oldTeaser = card.querySelector('[data-circuit-teaser]');
+    card.innerHTML = (phase === 'theorie' && theoryItems[th].kind !== 'uitleg' ? kindTag(theoryItems[th].kind) : '') + linkTerms(body(phase, out)) + (phase === 'doel' ? '' : stepToolbar(links.href(currentKey(), workPref)));
+    const teaser = card.querySelector<HTMLElement>('[data-circuit-teaser]');
+    if (teaser) { if (oldTeaser) teaser.replaceWith(oldTeaser); else mountCircuitTeaser(teaser, L); }
     if (phase === 'theorie') theoryItems[th].mount?.(card);
     highlightMotion(card, before);
     if (phase === 'bouw' && !digital) {
@@ -416,7 +448,10 @@ function renderLesson(id: number, work?: 'real' | 'digital'): void {
     let i = here() + d;
     if (!exact) while (d && i > 0 && i < stops.length - 1 && isSkipped(stops[i])) i += Math.sign(d);
     i = Math.max(0, Math.min(stops.length - 1, i));
-    ph = stops[i].ph; th = stops[i].th; helpAt = -1; helpFix = false; render(); window.scrollTo(0, 0);
+    const previousPhase = phases[ph];
+    ph = stops[i].ph; th = stops[i].th; helpAt = -1; helpFix = false;
+    if (d > 0 && !exact && PHASE_GROUP[phases[ph]] === 'klaar' && previousPhase !== 'doel') finish();
+    render(); window.scrollTo(0, 0);
   };
 
   view.onclick = (e) => {
@@ -424,7 +459,7 @@ function renderLesson(id: number, work?: 'real' | 'digital'): void {
     if (!b || b.dataset.term || b.dataset.bit || b.dataset.c || b.closest('#computer') || b.closest('.widget, [data-course-demo], [data-theory-stairs], .course-quiz') || b.closest('#pb-ed') || !b.isConnected) return;
     const d = b.dataset;
     if (levelClick(b, L.slug, (to) => { level = to; render(); })) return;
-    if (d.work) { digital = d.work === 'digital'; helpAt = -1; helpFix = false; render(); return; }
+    if (d.work) { workPref = d.work === 'digital' ? 'digital' : 'real'; digital = workPref === 'digital'; helpAt = -1; helpFix = false; render(); return; }
     if ('screen' in d) { editExtra = !!d.screen; render(); return; }
     if ('speak' in d) { b.setAttribute('aria-pressed', String(readAloud(card, lang))); return; }
     if (d.strip) go(+d.strip - here(), true);
@@ -464,7 +499,7 @@ function renderLesson(id: number, work?: 'real' | 'digital'): void {
     else if ('order' in d) { if (!store.order.includes(L.slug)) store.order.push(L.slug); save(); location.hash = '#bestellen'; }
   };
 
-  render();
+  applyAddress(readLessonAddress(location.hash)); render(undefined, true);
   /* De tikker loopt vanzelf. Alleen de lampjes en de zin eronder worden bijgewerkt, zodat knoppen onder je vinger blijven staan. */
   let shown = '';
   const refresh = () => {
@@ -581,6 +616,7 @@ const PAGES: Record<string, { tab: string; render: () => void; sub?: boolean }> 
 };
 
 function route(): void {
+  leaveLessonLinks();
   /* De hoofdstukken van Leren zitten nu in de les zelf. Oude links gaan naar die les. */
   const old = /^#cursus-/.test(location.hash) ? parseCourseHash(location.hash.slice(1)) : undefined;
   if (old || location.hash.startsWith('#cursus-')) { location.replace('#' + (old ? 'les-' + old.chapter.practice.lesson : 'leren')); return; }
@@ -592,7 +628,8 @@ function route(): void {
   view.classList.toggle('wide', /^#(les-|code|robot|uitdaging-)/.test(location.hash));
   /* Start, Lessen en de padpagina's zijn op een groot scherm breder, met de padkaarten naast elkaar. */
   view.classList.toggle('broad', /^#?(start|leren|stad|pad-.*)?$/.test(location.hash));
-  const h = (location.hash || '#start').slice(1), m = parseLessonHash(h), page = (h.startsWith('proefbord-') ? PAGES.proefbord : h.startsWith('theorie-') || h.startsWith('spel-') || h.startsWith('meer-oefenen-') ? PAGES.theorie : h.startsWith('werktafel-') ? PAGES.werktafel : h.startsWith('project-') ? PAGES.projecten : h.startsWith('pad-') || h.startsWith('pc-') || h.startsWith('ai-') || h.startsWith('pcb-') || h.startsWith('net-') || h.startsWith('reken-') || h.startsWith('diep-') || h === 'code' || h.startsWith('code-') || h.startsWith('robot') || h.startsWith('uitdaging-') || h === 'samen' || h.startsWith('groep') ? PAGES.leren : h.startsWith('bestellen-') ? PAGES.bestellen : h.startsWith('werkplaats-') ? PAGES.werkplaats : h.startsWith('diploma-') ? PAGES.diploma : h.startsWith('begrip-') ? PAGES.begrippen : h.startsWith('zoeken') ? PAGES.zoeken : PAGES[h]) ?? PAGES.start;
+  const raw = (location.hash || '#start').slice(1), addr = readLessonAddress(raw);
+  const h = raw.includes('?') && new URLSearchParams(raw.split('?', 2)[1]).has('stap') && /^(code-|pc-|ai-|pcb-|net-|reken-|diep-)/.test(addr.base) ? addr.base : raw, m = parseLessonHash(h), page = (h.startsWith('proefbord-') ? PAGES.proefbord : h.startsWith('theorie-') || h.startsWith('spel-') || h.startsWith('meer-oefenen-') ? PAGES.theorie : h.startsWith('werktafel-') ? PAGES.werktafel : h.startsWith('project-') ? PAGES.projecten : h.startsWith('pad-') || h.startsWith('pc-') || h.startsWith('ai-') || h.startsWith('pcb-') || h.startsWith('net-') || h.startsWith('reken-') || h.startsWith('diep-') || h === 'code' || h.startsWith('code-') || h.startsWith('robot') || h.startsWith('uitdaging-') || h === 'samen' || h.startsWith('groep') ? PAGES.leren : h.startsWith('bestellen-') ? PAGES.bestellen : h.startsWith('werkplaats-') ? PAGES.werkplaats : h.startsWith('diploma-') ? PAGES.diploma : h.startsWith('begrip-') ? PAGES.begrippen : h.startsWith('zoeken') ? PAGES.zoeken : PAGES[h]) ?? PAGES.start;
   const chapter = /^hoofdstuk-(\d+)$/.exec(h);
   const practice = /^oefenen-(\d+)$/.exec(h);
   const board = /^proefbord-(les|bewerk)-(.+)$/.exec(h), boardLesson = board ? C.lessons.find((l) => l.slug === board[2]) : undefined;
@@ -601,7 +638,7 @@ function route(): void {
   if (!m && page.sub) view.insertAdjacentHTML('afterbegin', '<a class="back" href="#meer">' + t('← Meer') + '</a>');
   const tab = m || chapter || practice ? 'leren' : page.tab;
   document.querySelectorAll<HTMLElement>('.tabs a').forEach((a) => { if (a.dataset.tab === tab) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); });
-  document.title = (view.querySelector('h1')?.textContent ?? t('Leer techniek door te bouwen')) + t(' · Schakel');
+  document.title = (view.querySelector('.les-title, h1')?.textContent ?? t('Leer techniek door te bouwen')) + t(' · Schakel');
   rememberBuddyLesson(location.hash, view, m ? lessonById(m.id)?.title : undefined);
   watchTitle();
   if (chapter) document.getElementById('hoofdstukken')?.scrollIntoView();
@@ -653,7 +690,8 @@ langButton.onclick = () => setLang(lang === 'nl' ? 'en' : 'nl');
 /* In de Android-app zit de site al op het toestel: daar is geen service worker nodig. */
 if ('serviceWorker' in navigator && import.meta.env.PROD && !/SchakelApp\//.test(navigator.userAgent)) navigator.serviceWorker.register('./sw.js').catch(() => { /* geen melding nodig */ });
 window.addEventListener('beforeinstallprompt', (e) => { e.preventDefault(); install.event = e as unknown as { prompt(): Promise<unknown> }; if (location.hash === '#meer') route(); });
-window.addEventListener('hashchange', route);
+window.addEventListener('hashchange', () => { if (!openInsideLesson()) route(); });
+view.addEventListener('click', handleStepCopy);
 wireTips();
 /* Waar ook een chipnaam op het scherm komt: zet erachter wat de chip is (chip-view.ts). Eén keer per beeld, na de wijzigingen. */
 let chipFrame = 0;

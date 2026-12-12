@@ -1,5 +1,7 @@
 /** Engelse schermteksten. De sleutel is de Nederlandse brontekst uit de code; zie src/i18n.ts. */
 export const ui: Record<string, string> = {
+  "Kopieer staplink": "Copy step link",
+  "Staplink gekopieerd": "Step link copied",
   "AAN": "ON",
   "goed": "right",
   "fout": "wrong",

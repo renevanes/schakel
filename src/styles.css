@@ -493,7 +493,7 @@ p.q { font: 600 1.125rem var(--display); margin: 0; }
 .tt tr.now td { background: var(--hl-soft); }
 .nandlist { list-style: none; padding: 0; margin: 0; display: grid; gap: 8px; }
 .nandlist li { display: grid; grid-template-columns: 1fr auto; gap: 2px 10px; align-items: center; background: var(--bg); border-radius: 10px; padding: 8px 10px; }
-.nandlist code { grid-column: 1; font-size: 0.75rem; color: var(--muted); } .nandlist .lamp { grid-row: 1 / span 2; grid-column: 2; }
+.nandlist code { grid-column: 1; font-size: 0.75rem; color: var(--muted); } .nandlist .lamp { grid-row: 1; grid-column: 2; }
 .lamps.big { justify-content: center; gap: 14px; }
 .widget { display: flex; flex-direction: column; gap: 10px; }
 .goal { margin: 0; padding: 8px 12px; border-radius: 10px; border: 2px dashed var(--hl); font-weight: 700; }
@@ -526,7 +526,7 @@ p.q { font: 600 1.125rem var(--display); margin: 0; }
 .stepper button { width: 36px; height: 36px; border-radius: 50%; border: 1px solid var(--line); background: var(--bg); font: 700 1.125rem var(--display); }
 .ha { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; } .ha small { display: block; text-align: center; color: var(--muted); }
 .dff { display: flex; justify-content: center; } .dff .box { display: grid; grid-template-columns: auto auto; gap: 4px 30px; border: 2.5px solid var(--ink); border-radius: 8px; padding: 10px 16px; font: 700 0.875rem var(--mono); }
-.dff .box b { grid-row: 1 / span 2; grid-column: 2; align-self: center; }
+.dff .box b { grid-row: 1; grid-column: 2; align-self: center; }
 .cycle { width: 100%; max-width: 300px; align-self: center; }
 .cycle .ring { fill: none; stroke: var(--line); stroke-width: 4; stroke-dasharray: 8 8; }
 .cycle .cstep circle { fill: var(--surface); stroke: var(--brand); stroke-width: 3; }
@@ -1144,6 +1144,10 @@ main.les #lesson-modes > .note { display: none; }
 /* Het voorblad van een les: tekst en plaatje, en één grote knop. */
 .les-cover { display: grid; gap: 14px; }
 .les-cover h1 { margin: 0; }
+.cover-options:empty, .cover-start .pace-slot:empty { display: none; }
+.cover-action { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 12px; }
+.cover-action > .primary { flex: 1 1 auto; min-height: 44px; }
+.cover-action > .restart { min-height: 40px; }
 .cover-media:empty { display: none; }
 .cover-parts { display: grid; gap: 6px; padding: 10px 12px; border: 1px solid var(--line); border-radius: 12px; background: var(--surface); }
 .cover-parts b { display: flex; align-items: center; gap: 6px; }
@@ -1161,7 +1165,9 @@ main.les #lesson-modes > .note { display: none; }
 .build-choice { display: grid; gap: 4px; }
 .build-choice .note { margin: 0; }
 @media (min-width: 900px) {
-  .les-cover:has(.cover-media:not(:empty)) { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 28px; align-items: center; }
+  .les-cover:has(.cover-media:not(:empty)) { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 14px 28px; align-items: start; }
+  .cover-intro { grid-column: 1; }
+  .cover-media { grid-column: 2; grid-row: 1; align-self: center; }
   main.les:has(.les-cover) { max-width: 1060px; }
   .cover-start { max-width: 520px; }
 }
@@ -1363,7 +1369,7 @@ fieldset.field-group .check { font-weight: 400; }
 .cover-fold > summary .ic { width: 20px; height: 20px; color: var(--brand); flex: none; }
 .cover-fold > :not(summary) { margin: 0 12px 12px; }
 .cover-fold.prior { display: block; }
-.les-cover > *, .cover-text > * { min-width: 0; }
+.les-cover > *, .cover-intro > *, .cover-options > * { min-width: 0; }
 .cover-fold > summary > span { flex: 1; }
 .cover-fold.cover-parts { display: block; }
 .cover-fold.cover-parts[open] > :not(summary) { display: flex; }
@@ -1437,10 +1443,24 @@ button.badge:focus-visible { outline: 3px solid var(--brand); outline-offset: 2p
 .les-overview { display: grid; gap: 8px; }
 .les-overview h2 { margin: 0; font-size: 1.0625rem; }
 .les-overview ol { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); }
-.les-overview button { width: 100%; height: 100%; display: grid; grid-template-columns: auto auto 1fr; align-items: start; gap: 6px; text-align: left; padding: 8px 10px; border-radius: 12px; border: 1px solid var(--line); background: var(--surface); color: var(--ink); font: inherit; cursor: pointer; }
-.les-overview button:hover { border-color: var(--brand); }
+.les-overview :is(button, a) { width: 100%; height: 100%; display: grid; grid-template-columns: auto auto 1fr; align-items: start; gap: 6px; text-align: left; padding: 8px 10px; border-radius: 12px; border: 1px solid var(--line); background: var(--surface); color: var(--ink); font: inherit; cursor: pointer; text-decoration: none; min-height: 44px; }
+.les-overview :is(button, a):hover { border-color: var(--brand); }
 .les-overview .ov-n { width: 20px; height: 20px; border-radius: 50%; display: grid; place-items: center; font: 800 0.6875rem var(--display); background: var(--brand); color: var(--brand-ink); }
-.les-overview button > svg { width: 20px; height: 20px; color: var(--brand); }
+.les-overview :is(button, a) > svg { width: 20px; height: 20px; color: var(--brand); }
 .les-overview .ov-t { display: grid; min-width: 0; }
 .les-overview .ov-t b { font-size: 0.9375rem; line-height: 1.25; }
 .les-overview .ov-t small { color: var(--muted); font-size: 0.8125rem; line-height: 1.3; display: -webkit-box; -webkit-line-clamp: 2; line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+
+/* Deelbare lesstappen en voorproefjes, ook met grote tekst op een smal scherm. */
+a.phase { text-decoration: none; }
+.cover-media img, .cover-media svg { max-width: 100%; }
+.teaser-controls { display: flex; flex-wrap: wrap; gap: 6px 10px; align-items: center; margin-top: 6px; }
+.teaser-controls:not(:has(> :not([hidden]))) { display: none; }
+.teaser-controls .btn { min-height: 44px; }
+.art-teaser:not(.teaser-playing) svg * { animation-play-state: paused !important; }
+.step-tools { display: flex; flex-wrap: wrap; gap: 4px 10px; align-items: center; }
+a.step-share { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; color: var(--brand); }
+a.step-share:has(> .sr) { min-width: 44px; justify-content: center; margin-inline-start: auto; }
+a.step-share > .ic { flex: none; width: 18px; height: 18px; }
+a.step-share.copied { background: var(--hl-soft); border-radius: 8px; }
+[data-lesson-item].is-addressed { outline: 2px solid var(--brand); outline-offset: 3px; border-radius: 5px; }
