@@ -77,7 +77,8 @@ export function easierButton(l: Level, text: string, sam: boolean): string {
   if (easierLevel(l)) return '<p class="easier-row"><button class="link easier" type="button" data-easier>' + icon('chat') + t('Zeg het makkelijker') + '</button></p>';
   const plain = text.replace(/<[^>]*>/g, ' ').replace(/\s+/g, ' ').trim().slice(0, 700);
   if (!sam || !plain) return '';
-  return '<p class="easier-row"><button class="link easier" type="button" data-ask-sam="' + attr(t('Kun je dit nog makkelijker uitleggen, in gewone woorden en met een voorbeeld uit het dagelijks leven? ') + '"' + plain + '"') + '" aria-haspopup="dialog" aria-controls="buddy">' + icon('chat') + t('Nog steeds lastig? Vraag Sam om het makkelijker te zeggen') + '</button></p>';
+  const label = attr(t('Meer uitleg van Sam'));
+  return '<p class="easier-row"><button class="sam-explain-btn" type="button" data-ask-sam="' + attr(t('Kun je dit nog makkelijker uitleggen, in gewone woorden en met een voorbeeld uit het dagelijks leven? ') + '"' + plain + '"') + '" aria-haspopup="dialog" aria-label="' + label + '" title="' + label + '">' + icon('chat') + '</button></p>';
 }
 
 /** Het niveau-labeltje op een voorblad, met een uitlegvakje. */
