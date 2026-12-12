@@ -17,6 +17,7 @@ import { DIEP_CHAPTER_ID } from './diep-lessen';
 import { PCB_CHAPTER_ID } from './pcbouw-lessen';
 import { NET_CHAPTER_ID } from './netwerk-lessen';
 import { REKEN_CHAPTER_ID } from './reken-lessen';
+import { VERHAAL_CHAPTER_ID } from './verhaal-lessen';
 import type { Content, Lesson, PartInfo, Step, Term } from './types';
 import { withShops, checkedSince } from './catalogus';
 import { chipGlossary } from './chips';
@@ -1831,6 +1832,7 @@ export const nl: Content = {
   parts,
   glossary,
   chapters: [
+    { id: VERHAAL_CHAPTER_ID, title: 'Het verhaal', sub: 'Wat een computer doet, en hoe jij er zelf één gaat bouwen', icon: 'story' },
     { id: 0, title: 'Voor je begint', sub: 'Leer je spullen en het prikbord kennen', icon: 'box' },
     { id: 1, title: 'Licht', sub: 'Lampjes, knoppen en stroom die zelf schakelt', icon: 'lamp' },
     { id: 2, title: 'Slimme schakelingen', sub: 'Schakelingen die een vraag beantwoorden', icon: 'lock' },

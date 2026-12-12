@@ -4,7 +4,7 @@
  * met korte animaties die stil staan als het toestel minder beweging vraagt.
  * Onderschriften staan als [Nederlands, Engels], net als de lesteksten.
  */
-import { LOOP, artFigure, artThumb, battery, flow, lamp, termSvg, toggle, turns, tx, wire } from './term-art';
+import { LOOP, artFigure, artThumb, battery, flow, lamp, termSvg, toggle, transistor, turns, tx, wire } from './term-art';
 import { lang } from './i18n';
 import './lesson-art.css';
 
@@ -741,7 +741,33 @@ const REKEN: Record<string, Art[]> = {
   ],
 };
 
-const CARDS: Record<string, Art[]> = { ...DIEP, ...NET, ...AI, ...PC, ...REKEN };
+/* Het verhaal: wat een computer doet, schakelaartjes en de reis. */
+const step = (x: number, y: number, label: string): string => '<rect x="' + (x - 34) + '" y="' + (y - 16) + '" width="68" height="32" rx="8" class="part"/>' + tx(x, y + 5, label, 'mid small');
+const VERHAAL: Record<string, Art[]> = {
+  'verhaal-wat-doet-een-computer': [
+    [['De letter A is voor een computer het getal 65.', 'To a computer the letter A is the number 65.'], tx(40, 52, 'A', 'big') + tx(84, 52, '= 65', 'mid') + bitRow(225, 92, [0, 1, 0, 0, 0, 0, 0, 1], 's')],
+    [['Acht draadjes, elk aan of uit: samen een getal van 0 tot 255.', 'Eight wires, each on or off: together a number from 0 to 255.'],
+      turns([bitRow(225, 52, [0, 0, 0, 0, 0, 0, 0, 0], 's') + tx(120, 100, '0', 'mid big'), bitRow(225, 52, [0, 1, 0, 0, 0, 0, 0, 1], 's') + tx(120, 100, '65', 'mid big'), bitRow(225, 52, [1, 1, 1, 1, 1, 1, 1, 1], 's') + tx(120, 100, '255', 'mid big')])],
+    [['Onthouden, rekenen, laten zien: steeds opnieuw.', 'Remember, calculate, show: over and over.'],
+      step(44, 50, L('onthoud', 'remember')) + step(120, 50, L('reken', 'calculate')) + step(196, 50, L('laat zien', 'show')) + wire('M78 50H86M154 50H162') + '<path d="M196 66V92H44V66" class="w fine"/>' + tx(120, 108, L('miljarden keren per seconde', 'billions of times a second'), 'mid tiny')],
+  ],
+  'verhaal-schakelaartjes': [
+    [['De stroom gaat van plus, door het lampje, terug naar min.', 'The current goes from plus, through the light, back to minus.'], wire(LOOP) + flow(LOOP) + battery(30, 60) + lamp(210, 60, true)],
+    [['Een stroomdeurtje: een klein beetje stroom op B zet de grote stroom aan.', 'A valve: a little current on B switches the big current on.'], transistor('basis')],
+    [['Het lampje van de eerste schakeling bedient de tweede.', 'The light of the first circuit controls the second.'],
+      turns([false, true].map((on) => wire('M20 40H70') + toggle(45, 40, on ? 'dicht' : 'open') + lamp(90, 40, on, 10) + wire('M100 40H150V60') + '<circle cx="150" cy="72" r="12" class="part"/>' + tx(150, 76, 'T', 'mid tiny') + wire('M150 84V96H190') + lamp(205, 96, on, 10) + tx(120, 116, on ? L('allebei aan', 'both on') : L('allebei uit', 'both off'), 'mid tiny')))],
+  ],
+  'verhaal-jouw-reis': [
+    [['Laag voor laag, van stroom tot programma.', 'Layer by layer, from current to program.'],
+      [L('stroom', 'current'), L('beslissen', 'decide'), L('rekenen', 'calculate'), L('onthouden', 'remember'), L('programma', 'program')].map((x, i) => '<rect x="' + (40 + i * 8) + '" y="' + (96 - i * 20) + '" width="' + (160 - i * 16) + '" height="18" rx="4" class="part"/>' + tx(120, 109 - i * 20, x, 'mid tiny')).join('')],
+    [['Elke les kan op je scherm, en echt op een prikbord.', 'Every lesson works on your screen, and for real on a board.'],
+      '<rect x="20" y="24" width="90" height="62" rx="6" class="screen"/>' + lamp(65, 55, true, 10) + wire('M100 96H140') + '<rect x="130" y="34" width="92" height="52" rx="4" class="part"/>' + Array.from({ length: 5 }, (_, i) => '<circle cx="' + (142 + i * 17) + '" cy="48" r="2" class="pinhead"/><circle cx="' + (142 + i * 17) + '" cy="72" r="2" class="pinhead"/>').join('') + lamp(176, 60, true, 8) + tx(65, 106, L('scherm', 'screen'), 'mid tiny') + tx(176, 106, L('prikbord', 'board'), 'mid tiny')],
+    [['Uitleg, proberen, bouwen, testen, klaar.', 'Explain, try, build, test, done.'],
+      [L('uitleg', 'explain'), L('proberen', 'try'), L('bouwen', 'build'), L('testen', 'test'), L('klaar', 'done')].map((x, i) => '<circle cx="' + (28 + i * 46) + '" cy="56" r="14" class="part"/>' + tx(28 + i * 46, 61, String(i + 1), 'mid small') + tx(28 + i * 46, 92, x, 'mid tiny')).join('') + wire('M42 56H60M88 56H106M134 56H152M180 56H198')],
+  ],
+};
+
+const CARDS: Record<string, Art[]> = { ...DIEP, ...NET, ...AI, ...PC, ...REKEN, ...VERHAAL };
 export function lessonArt(slug: string, n: number): string {
   const a = CARDS[slug]?.[n];
   return a ? artFigure(lang === 'en' ? a[0][1] : a[0][0], a[1]) : '';
