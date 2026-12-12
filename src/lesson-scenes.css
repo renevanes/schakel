@@ -181,3 +181,8 @@
 
 .lesson-scene.active .scene-green .scene-bulb { fill: #8fe6ae; stroke: #e5ffe9; }
 .lesson-scene.active .scene-green .scene-halo { fill: #95ecb3; }
+
+/* De gele tik en de vier groene lampjes van het echte tellerbord. */
+.lesson-scene .score-dot { fill: var(--scene-dim, #52677b); stroke: var(--scene-edge, #9fb3c5); stroke-width: 1.5; }
+.lesson-scene .score-clock[data-motion-value="1"] { fill: #ffce58; }
+.lesson-scene .score-bit[data-motion-value="1"] { fill: #66e4a8; }

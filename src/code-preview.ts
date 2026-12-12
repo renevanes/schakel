@@ -83,14 +83,17 @@ function robotPreview(L: CodeLessonDef, w: World): string {
   for (let i = 0; i < 300 && r.robot; i++) { if (i === 2) r.press('A'); r.advance(100); }
   const trail = r.robot?.trail ?? [];
   if (trail.length < 2) return '';
-  const pts = trail.filter((_, i) => i % 3 === 0 || i === trail.length - 1).map(([x, y]) => x.toFixed(1) + ',' + y.toFixed(1)).join(' ');
+  const samples = trail.filter((_, i) => i % 3 === 0 || i === trail.length - 1);
   const [ex, ey] = trail[trail.length - 1], h = ((r.robot?.h ?? 0) * 180) / Math.PI;
+  const path = 'M' + samples.map(([x, y]) => x.toFixed(1) + ' ' + y.toFixed(1)).join(' L');
+  const car = '<rect x="-6" y="-4.5" width="12" height="9" rx="2.5" class="t-car"/>';
   const svg = '<rect width="' + w.w + '" height="' + w.h + '" class="t-floor"/>' +
     (w.line ? '<polyline points="' + w.line.map((p) => p.join(',')).join(' ') + '" class="t-trackline"/>' : '') +
     (w.flag ? '<circle cx="' + w.flag.x + '" cy="' + w.flag.y + '" r="' + w.flag.r + '" class="t-flag"/>' : '') +
     w.walls.map((s) => '<line x1="' + s.x1 + '" y1="' + s.y1 + '" x2="' + s.x2 + '" y2="' + s.y2 + '" class="t-wallline"/>').join('') +
-    '<polyline points="' + pts + '" class="t-trail" pathLength="100"/>' +
-    '<g transform="translate(' + ex.toFixed(1) + ' ' + ey.toFixed(1) + ') rotate(' + h.toFixed(0) + ')"><rect x="-6" y="-5" width="11" height="10" rx="2.5" class="t-car"/></g>';
+    '<path d="' + path + '" class="t-trail" pathLength="100"/>' +
+    '<g class="t-car-static" transform="translate(' + ex.toFixed(1) + ' ' + ey.toFixed(1) + ') rotate(' + h.toFixed(0) + ')">' + car + '</g>' +
+    '<g class="t-car-moving" style="offset-path:path(&apos;' + path + '&apos;);offset-anchor:0 0">' + car + '</g>';
   return '<figure class="term-art small robot-art"><svg class="ta" viewBox="0 0 ' + w.w + ' ' + w.h + '" role="img" aria-label="' + t('Het spoor dat de robotauto rijdt als je programma klopt.') + '">' + svg + '</svg><figcaption>' + t('Het spoor dat de robotauto rijdt als je programma klopt.') + '</figcaption></figure>';
 }
 

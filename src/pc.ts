@@ -1,3 +1,5 @@
+import { jumpToLessonItem, readLessonAddress, stepIndex, stepKey, stepShare, stepToolbar, useLessonLinks } from './lesson-links';
+import { artTeaser, mountArtTeaser } from './lesson-teaser';
 /**
  * Van jouw computer naar je laptop: het lesscherm van een kijkles (#pc-…, het adres is de slug).
  * Zelfde opbouw als de andere lessen: voorblad, uitleg, een proefje op het scherm, vragen en klaar.
@@ -9,7 +11,7 @@ import { BOOT_START, BOOT_STEPS, MICRO_LINES, MICRO_OPS, MICRO_START, microRight
 import { answerButton, icon } from './icons';
 import { lang, t } from './i18n';
 import { earn } from './rewards';
-import { lessonOverview, lessonTop, phaseBar, type PhaseGroup } from './lesson-kind';
+import { lessonCover, lessonTop, phaseBar, type PhaseGroup } from './lesson-kind';
 import { pace, setPace } from './lesson-theory';
 import { readAloud } from './visuals';
 import { $, C, levelFor, linkTerms, save, store, view } from './shared';
@@ -238,9 +240,9 @@ const PC_SET: KijkSet = {
 export const renderPcLesson = (slug: string): void => renderKijkLesson(PC_SET, slug);
 
 export function renderKijkLesson(set: KijkSet, slug: string): void {
-  const L = set.lessons.find((x) => x.slug === slug);
-  if (!L) { location.replace(set.home); return; }
-  (store.started ??= {})[L.slug] = Date.now(); save();
+  const found = set.lessons.find((x) => x.slug === slug);
+  if (!found) { location.replace(set.home); return; }
+  const L = found;
   const i = set.lessons.indexOf(L), next = set.lessons[i + 1], home = set.home;
   const built = L.built ? C.lessons.find((l) => l.slug === L.built!.slug) : undefined;
   const mk = L.make ? 1 : 0;
@@ -250,7 +252,10 @@ export function renderKijkLesson(set: KijkSet, slug: string): void {
     { kind: 'probeer', label: L.make ? t('Maken') : t('Proberen'), target: 1 + L.cards.length, units: 1 + mk, start: L.cards.length },
     { kind: 'vraag', label: t('Vragen'), target: 2 + mk + L.cards.length, units: L.quiz.length, start: L.cards.length + 1 + mk },
     { kind: 'klaar', label: t('Klaar'), target: screens.length - 1, units: 1, start: L.cards.length + 1 + mk + L.quiz.length },
-  ];
+  ].filter(g => g.units > 0) as PhaseGroup[];
+  const keyOf = (s: Screen) => s.kind === 'doel' ? undefined : stepKey(s.kind, s.kind === 'uitleg' || s.kind === 'vraag' ? s.n : undefined);
+  const links = useLessonLinks(L.slug, address => open(address.step));
+  const hrefFor = (n: number) => links.href(keyOf(screens[n]));
   const tried: number[][] = L.quiz.map(() => []), right = L.quiz.map(() => false);
   let at = 0, goalDone = false;
   /* Kaarten met teksten per niveau krijgen bovenaan het knopje Uitleg en onder de tekst Zeg het makkelijker. */
@@ -276,12 +281,17 @@ export function renderKijkLesson(set: KijkSet, slug: string): void {
   };
   const body = (s: Screen): string => {
     switch (s.kind) {
-      case 'doel':
-        return '<div class="les-cover"><div class="cover-text stack"><div class="row pills"><span class="pill">' + w(set.chapter.title) + '</span><span class="pill">' + t('Les ') + (i + 1) + t(' van ') + set.lessons.length + '</span>' + (store.done[L.slug] ? '<span class="pill ok">' + t('Klaar') + '</span>' : '') + (leveled ? levelPill(level) : '') + '</div>' +
-          '<h1>' + w(L.title) + '</h1><p class="lead">' + w(L.goal) + '</p><p class="learn-line"><b>' + t('Dit leer je: ') + '</b>' + w(L.learn) + '</p>' +
-          '<div class="cover-start stack"><button class="btn primary big" type="button" data-go="1">' + icon('play') + (store.done[L.slug] ? t('Doe de les opnieuw') : t('Start de les')) + '</button><div class="pace-slot">' + paceCard() + '</div></div></div>' +
-          '<div class="cover-media">' + (set.cover(L) || lessonArt(L.slug, 0)) + '</div></div>' +
-          lessonOverview(groups, { uitleg: L.cards.length + t(' kaarten: ') + L.cards.slice(0, 3).map((c) => w(c.h)).join(' · ') + (L.cards.length > 3 ? ' …' : ''), probeer: (L.make ? t('Maak het zelf, daarna ') : '') + w(L.widget.h) }) + builtCard();
+      case 'doel': {
+        const media = set.cover(L) || lessonArt(L.slug, 0);
+        return lessonCover({
+          title: w(L.title), goal: w(L.goal), learn: w(L.learn),
+          pills: '<span class="pill">' + w(set.chapter.title) + '</span><span class="pill">' + t('Les ') + (i + 1) + t(' van ') + set.lessons.length + '</span>' +
+            (store.done[L.slug] ? '<span class="pill ok">' + t('Klaar') + '</span>' : '') + (leveled ? levelPill(level) : ''),
+          media: media ? artTeaser(media) : '',
+          pace: paceCard(), start: '<button class="btn primary" type="button" data-go="1">' + icon('play') + (store.done[L.slug] ? t('Doe de les opnieuw') : t('Start de les')) + '</button>',
+          groups, href: hrefFor, detail: { uitleg: L.cards.length + t(' kaarten: ') + L.cards.slice(0, 3).map((c) => w(c.h)).join(' · ') + (L.cards.length > 3 ? ' …' : ''), probeer: (L.make ? t('Maak het zelf, daarna ') : '') + w(L.widget.h) }, extra: builtCard(),
+        });
+      }
       case 'uitleg': {
         const c = L.cards[s.n];
         return '<div class="card stack"><h2 tabindex="-1">' + w(c.h) + '</h2>' + lessonArt(L.slug, s.n) + '<p>' + cardText(c) + '</p>' + (leveled ? easierButton(level, cardText(c), !!buddyUrl) : '') + '</div>' + (s.n === 0 ? builtCard() : '');
@@ -289,7 +299,10 @@ export function renderKijkLesson(set: KijkSet, slug: string): void {
       case 'maak': {
         const m = L.make!;
         return '<div class="card stack pc-make"><h2 tabindex="-1">' + icon('wrench') + t('Maak het zelf') + '</h2><h3>' + t('Dit heb je nodig') + '</h3><ul>' + m.need.map((x) => '<li>' + w(x) + '</li>').join('') + '</ul>' +
-          '<h3>' + t('Zo doe je het') + '</h3>' + (makeArt(L.slug, 0) ? '<ol class="make-steps">' + m.steps.map((x, i) => '<li>' + makeArt(L.slug, i) + '<p>' + w(x) + '</p></li>').join('') + '</ol>' : '<ol>' + m.steps.map((x) => '<li>' + w(x) + '</li>').join('') + '</ol>') + '<p class="pc-safe"><b>' + icon('info') + t('Let op') + '</b> ' + w(m.safe) + '</p>' +
+          '<h3>' + t('Zo doe je het') + '</h3><ol' + (makeArt(L.slug, 0) ? ' class="make-steps"' : '') + '>' + m.steps.map((x, i) => {
+            const key = stepKey('maak', i);
+            return '<li data-lesson-item="' + key + '">' + makeArt(L.slug, i) + '<p>' + w(x) + '</p>' + stepShare(links.href(key), t('Kopieer staplink') + ' ' + (i + 1)) + '</li>';
+          }).join('') + '</ol>' + '<p class="pc-safe"><b>' + icon('info') + t('Let op') + '</b> ' + w(m.safe) + '</p>' +
           '<p class="note">' + t('Geen spullen bij de hand? Het proefje op het volgende scherm laat zien wat er gebeurt.') + '</p></div>';
       }
       case 'probeer':
@@ -309,22 +322,28 @@ export function renderKijkLesson(set: KijkSet, slug: string): void {
       }
     }
   };
-  const show = (to: number) => {
+  let addressed = -1;
+  const show = (to: number, item = -1, replace = false) => {
     at = Math.max(0, Math.min(screens.length - 1, to));
-    const s = screens[at];
+    const s = screens[at]; addressed = item;
+    const key = item >= 0 ? stepKey('maak', item) : keyOf(s);
+    links.update(key, undefined, replace);
+    if (at && !store.started?.[L.slug]) { (store.started ??= {})[L.slug] = Date.now(); save(); }
     /* Elk vakwoord en elke afkorting wordt aantikbaar, met de uitleg uit de begrippenlijst. */
-    card.innerHTML = linkTerms(body(s));
-    $('#phase-slot').innerHTML = at === 0 ? '' : phaseBar(groups, at - 1, t('In deze les'));
+    card.innerHTML = linkTerms(body(s)) + (at ? stepToolbar(links.href(key)) : '');
+    if (!at) mountArtTeaser(card);
+    if (item >= 0) card.querySelector('[data-lesson-item="' + key + '"]')?.classList.add('is-addressed');
+    $('#phase-slot').innerHTML = at === 0 ? '' : phaseBar(groups, at - 1, t('In deze les'), hrefFor);
     if (s.kind === 'probeer') set.widgets[L.widget.w].mount(card.querySelector<HTMLElement>('[data-widget]')!, () => { goalDone = true; document.getElementById('goal')?.classList.add('ok'); });
     const back = at > 0 ? '<button class="btn" type="button" data-go="-1">' + t('Terug') + '</button>' : '';
     const primary = s.kind === 'doel' ? '' : s.kind === 'klaar' ? '<button class="btn primary" type="button" data-go="next">' + (next ? t('Volgende les: ') + w(next.title) : t('Terug naar het pad')) + '</button>' :
       '<button class="btn primary" type="button" data-go="1">' + (s.kind === 'vraag' && !right[s.n] ? t('Sla over') : t('Verder')) + '</button>';
-    navRow.innerHTML = back + primary;
+    navRow.hidden = at === 0; navRow.innerHTML = back + primary;
   };
   view.onclick = (e) => {
     const b = (e.target as HTMLElement).closest<HTMLElement>('button');
     if (!b || b.closest('[data-widget]')) return;
-    if (leveled && levelClick(b, L.slug, (to) => { level = to; show(at); })) return;
+    if (leveled && levelClick(b, L.slug, (to) => { level = to; show(at, addressed); })) return;
     if (b.dataset.strip !== undefined) { show(+b.dataset.strip); window.scrollTo(0, 0); }
     else if (b.dataset.go !== undefined) {
       if (b.dataset.go === 'next') { location.hash = next ? next.slug : home.slice(1); return; }
@@ -341,5 +360,12 @@ export function renderKijkLesson(set: KijkSet, slug: string): void {
     } else if (b.dataset.pace) { setPace(b.dataset.pace === 'snel' ? 'snel' : 'rustig'); card.querySelector('.pace-slot')!.innerHTML = paceCard(); }
     else if (b.dataset.speak !== undefined) b.setAttribute('aria-pressed', String(readAloud(card, lang)));
   };
-  show(0);
+  function open(key?: string) {
+    const item = stepIndex(key, 'maak', L.make?.steps.length ?? 0);
+    const i = screens.findIndex(s => item >= 0 ? s.kind === 'maak' : keyOf(s) === key);
+    show(i, item, true);
+    window.scrollTo(0, 0);
+    if (item >= 0) jumpToLessonItem(card.querySelector('[data-lesson-item="' + key + '"]'));
+  }
+  open(readLessonAddress(location.hash).step);
 }
