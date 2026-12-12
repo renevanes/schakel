@@ -21,7 +21,7 @@ import { easierButton, levelPill, levelOf, levelSwitch, type Level } from './lev
 import { levelClick } from './level-switch';
 import { buddyUrl } from './buddy';
 import { earn } from './rewards';
-import { lessonTop, phaseBar, type PhaseGroup } from './lesson-kind';
+import { lessonOverview, lessonTop, phaseBar, type PhaseGroup } from './lesson-kind';
 import { pace, setPace } from './lesson-theory';
 import { readAloud } from './visuals';
 import { $, levelFor, linkTerms, save, store, view } from './shared';
@@ -400,8 +400,9 @@ export function renderCodeLesson(slug: string): void {
     '<section id="card" class="stack code-lesson">' +
     '<div class="stack code-phase" data-phase="doel"><div class="row pills"><span class="pill">' + t('Les ') + (i + 1) + t(' van ') + list.length + '</span>' + (solved ? '<span class="pill ok">' + t('Klaar') + '</span>' : '') + levelPill(level) + '</div>' +
       '<h1>' + w(L.title) + '</h1><p class="lead">' + w(L.goal) + '</p><div data-lv-doel>' + doelLearn() + '</div>' +
-      '<div class="code-hero">' + (L.world ? arenaSvg(L.world) : isEsp32(L.kit) ? esp32Svg() : isPico(L.kit) ? picoSvg() : boardSvg()) + '</div>' +
-      (L.world ? '<p class="note">' + w(ROBOT_NOTE) + '</p>' : L.kit ? '<p class="note">' + w(isEsp32(L.kit) ? ESP32_NOTE : isPico(L.kit) ? PICO_NOTE : SENSOR_NOTE) + '</p>' : '') + '<div class="pace-slot">' + paceCard() + '</div></div>' +
+      '<div class="code-hero">' + (previewArt(L).replace(/<figcaption>[\s\S]*<\/figcaption>/, '') || (L.world ? arenaSvg(L.world) : isEsp32(L.kit) ? esp32Svg() : isPico(L.kit) ? picoSvg() : boardSvg())) + '</div>' +
+      (L.world ? '<p class="note">' + w(ROBOT_NOTE) + '</p>' : L.kit ? '<p class="note">' + w(isEsp32(L.kit) ? ESP32_NOTE : isPico(L.kit) ? PICO_NOTE : SENSOR_NOTE) + '</p>' : '') + '<div class="pace-slot">' + paceCard() + '</div>' +
+      lessonOverview(groups, { uitleg: t('Wat je maakt en hoe het eruitziet'), probeer: L.steps.length + t(' stappen met blokken'), test: t('Schakel kijkt je programma na') }) + '</div>' +
     '<div class="stack code-phase" data-phase="uitleg" hidden><h2>' + t('Wat je maakt') + '</h2>' + linkTerms('<p>' + w(L.what) + '</p>') + '<div data-lv-uitleg>' + uitlegLearn() + '</div>' +
       previewArt(L) + '<div class="card stack"><h2>' + icon('wrench') + t('De opdracht') + '</h2>' + stepList(false, true) + '</div></div>' +
     '<div class="stack code-phase" data-phase="probeer" hidden>' +

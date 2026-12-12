@@ -1,6 +1,6 @@
 import { reducedMotion } from './display-settings';
 import { renderDisplay } from './display-view';
-import { kindTag, lessonTop, phaseBar, workModes, type LessonKind, type PhaseGroup } from './lesson-kind';
+import { kindTag, lessonOverview, lessonTop, phaseBar, workModes, type LessonKind, type PhaseGroup } from './lesson-kind';
 import { renderLesdoelen } from './lesdoelen';
 import { parseCourseHash, parseLessonHash } from './course-route';
 import { chapterDeeper, lessonTheory, pace, setPace, skipped, theoryScreens } from './lesson-theory';
@@ -268,7 +268,7 @@ function renderLesson(id: number, work?: 'real' | 'digital'): void {
           (canResume ? '<button class="btn primary big" type="button" data-resume>' + icon('play') + '<span class="resume"><small>' + t('Ga verder waar je was') + '</small>' + resumeLabel() + '</span></button><button class="link restart" type="button" data-go="1">' + icon('again') + t('Begin de les opnieuw') + '</button>' :
             '<button class="btn primary big" type="button" data-go="1">' + icon('play') + (store.done[L.slug] ? t('Doe de les opnieuw') : t('Start de les')) + '</button>') + '</div>' +
           '</div><div class="cover-media">' + hero + '</div></div>' +
-          realWorldCard(L) +
+          lessonOverview(groups) + realWorldCard(L) +
           (videos[L.slug] && lang === 'nl' ? '<details class="card fold vid"><summary>' + t('Bekijk de video') + ' · ' + videos[L.slug].seconds + ' s</summary><video controls playsinline preload="none" poster="' + videos[L.slug].poster + '" src="' + videos[L.slug].src + '"></video></details>' : '');
       }
       case 'theorie': {
