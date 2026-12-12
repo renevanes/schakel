@@ -9,7 +9,7 @@ import { BOOT_START, BOOT_STEPS, MICRO_LINES, MICRO_OPS, MICRO_START, microRight
 import { answerButton, icon } from './icons';
 import { lang, t } from './i18n';
 import { earn } from './rewards';
-import { lessonTop, phaseBar, type PhaseGroup } from './lesson-kind';
+import { lessonOverview, lessonTop, phaseBar, type PhaseGroup } from './lesson-kind';
 import { pace, setPace } from './lesson-theory';
 import { readAloud } from './visuals';
 import { $, C, levelFor, linkTerms, save, store, view } from './shared';
@@ -280,7 +280,8 @@ export function renderKijkLesson(set: KijkSet, slug: string): void {
         return '<div class="les-cover"><div class="cover-text stack"><div class="row pills"><span class="pill">' + w(set.chapter.title) + '</span><span class="pill">' + t('Les ') + (i + 1) + t(' van ') + set.lessons.length + '</span>' + (store.done[L.slug] ? '<span class="pill ok">' + t('Klaar') + '</span>' : '') + (leveled ? levelPill(level) : '') + '</div>' +
           '<h1>' + w(L.title) + '</h1><p class="lead">' + w(L.goal) + '</p><p class="learn-line"><b>' + t('Dit leer je: ') + '</b>' + w(L.learn) + '</p>' +
           '<div class="cover-start stack"><button class="btn primary big" type="button" data-go="1">' + icon('play') + (store.done[L.slug] ? t('Doe de les opnieuw') : t('Start de les')) + '</button><div class="pace-slot">' + paceCard() + '</div></div></div>' +
-          '<div class="cover-media">' + set.cover(L) + '</div></div>' + builtCard();
+          '<div class="cover-media">' + (set.cover(L) || lessonArt(L.slug, 0)) + '</div></div>' +
+          lessonOverview(groups, { uitleg: L.cards.length + t(' kaarten: ') + L.cards.slice(0, 3).map((c) => w(c.h)).join(' · ') + (L.cards.length > 3 ? ' …' : ''), probeer: (L.make ? t('Maak het zelf, daarna ') : '') + w(L.widget.h) }) + builtCard();
       case 'uitleg': {
         const c = L.cards[s.n];
         return '<div class="card stack"><h2 tabindex="-1">' + w(c.h) + '</h2>' + lessonArt(L.slug, s.n) + '<p>' + cardText(c) + '</p>' + (leveled ? easierButton(level, cardText(c), !!buddyUrl) : '') + '</div>' + (s.n === 0 ? builtCard() : '');

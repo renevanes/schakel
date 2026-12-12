@@ -1432,3 +1432,15 @@ button.badge:focus-visible { outline: 3px solid var(--brand); outline-offset: 2p
   :root:is([data-text-size="large"], [data-text-size="largest"]) .tabs a[data-tab="bestellen"] { flex-grow: 1.12; }
   :root:is([data-text-size="large"], [data-text-size="largest"]) .tabs a[data-tab="begrippen"] { flex-grow: 1.25; }
 }
+
+/* Zo gaat de les: het overzicht op het voorblad (lessonOverview in lesson-kind.ts). Kort, zonder uitklappen. */
+.les-overview { display: grid; gap: 8px; }
+.les-overview h2 { margin: 0; font-size: 1.0625rem; }
+.les-overview ol { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); }
+.les-overview button { width: 100%; height: 100%; display: grid; grid-template-columns: auto auto 1fr; align-items: start; gap: 6px; text-align: left; padding: 8px 10px; border-radius: 12px; border: 1px solid var(--line); background: var(--surface); color: var(--ink); font: inherit; cursor: pointer; }
+.les-overview button:hover { border-color: var(--brand); }
+.les-overview .ov-n { width: 20px; height: 20px; border-radius: 50%; display: grid; place-items: center; font: 800 0.6875rem var(--display); background: var(--brand); color: var(--brand-ink); }
+.les-overview button > svg { width: 20px; height: 20px; color: var(--brand); }
+.les-overview .ov-t { display: grid; min-width: 0; }
+.les-overview .ov-t b { font-size: 0.9375rem; line-height: 1.25; }
+.les-overview .ov-t small { color: var(--muted); font-size: 0.8125rem; line-height: 1.3; display: -webkit-box; -webkit-line-clamp: 2; line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }

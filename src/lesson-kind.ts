@@ -88,3 +88,15 @@ export function lessonTop(home: string, title: string, bar: string, level = ''):
     ('speechSynthesis' in window ? '<button class="speak" type="button" data-speak aria-pressed="false" aria-label="' + t('Lees voor') + '" title="' + t('Lees voor') + '">' + icon('speak') + '</button>' : '') +
     '</div><div id="phase-slot">' + bar + '</div></div>';
 }
+
+/**
+ * Het overzicht op het voorblad van een les: de fasen op een rij, met wat erin zit (zoveel kaarten, bouwstappen of vragen).
+ * Tikken op een fase brengt je meteen naar het begin ervan, net als in de fasenbalk.
+ */
+export function lessonOverview(groups: PhaseGroup[], detail: Partial<Record<LessonKind, string>> = {}): string {
+  const count = (g: PhaseGroup): string => g.kind === 'uitleg' ? g.units + (g.units === 1 ? t(' kaart') : t(' kaarten')) : g.kind === 'vraag' ? g.units + (g.units === 1 ? t(' vraag') : t(' vragen')) :
+    g.kind === 'bouw' && g.units > 1 ? g.units + t(' bouwstappen') : g.kind === 'probeer' ? t('Op je scherm') : g.kind === 'test' ? t('Werkt het echt?') : g.kind === 'klaar' ? t('Wat je nu kunt') : '';
+  return '<section class="les-overview" aria-label="' + t('Zo gaat de les') + '"><h2>' + t('Zo gaat de les') + '</h2><ol>' + groups.map((g, n) =>
+    '<li><button type="button" class="kind-' + g.kind + '" data-strip="' + g.target + '"><span class="ov-n">' + (n + 1) + '</span>' + icon(kinds[g.kind][0]) +
+    '<span class="ov-t"><b>' + g.label + '</b><small>' + (detail[g.kind] ?? count(g)) + '</small></span></button></li>').join('') + '</ol></section>';
+}
