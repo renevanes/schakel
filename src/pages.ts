@@ -47,7 +47,7 @@ const copy = (text: string, msg: HTMLElement, box: HTMLTextAreaElement, ok: stri
  * de paden als kaarten met een plaatje, en één duidelijke eerste stap. Wie al bezig is, ziet eerst Ga verder.
  */
 export function renderHome(): void {
-  const lamp = C.lessons.find(l => l.slug === 'de-seinlamp')!, first = C.lessons[0];
+  const lamp = C.lessons.find(l => l.slug === 'de-seinlamp')!;
   const busy = Object.keys(store.started ?? {}).length > 0 || doneCount() > 0;
   const now = currentPath(C, store), np = pathProgress(C, store, now), next = np.next ?? pathItems(C, now)[0];
   const welcome = busy ? '<section class="card stack welcome pad-' + now.key + '"><p class="kicker">' + t('Welkom terug') + '</p><div class="path-head">' + ring(np.share, progressLine(np), now.key) + '<span><b>' + now.title + '</b><small>' + progressLine(np) + '</small></span></div>' +
@@ -57,7 +57,7 @@ export function renderHome(): void {
     '<section class="hero2"><div class="hero2-text stack"><p class="landing-kicker">' + t('Schakel · leren door te bouwen') + '</p>' +
       '<h1>' + t('Ontdek hoe techniek werkt, door het zelf te bouwen') + '</h1>' +
       '<p class="hero2-lead">' + t('Lampjes, knoppen, een robotauto, een slim plantje en een echte computer. Je probeert alles eerst op je scherm. Daarna bouw je het echt, stap voor stap.') + '</p>' +
-      '<div class="row hero2-cta"><button type="button" class="btn primary" data-scroll="paden">' + btnIcon('next') + t('Kies wat je wilt maken') + '</button><a class="btn" href="#les-' + first.id + '">' + btnIcon('play') + t('Begin meteen met les 1') + '</a></div>' +
+      '<div class="row hero2-cta"><button type="button" class="btn primary" data-scroll="paden">' + btnIcon('next') + t('Kies wat je wilt maken') + '</button><a class="btn" href="#verhaal-wat-doet-een-computer">' + btnIcon('play') + t('Begin meteen met les 1') + '</a></div>' +
       '<ul class="facts">' + facts.map(([ic, x]) => '<li>' + btnIcon(ic) + x + '</li>').join('') + '</ul></div>' +
       '<figure class="landing-bench hero2-try"><p class="try-label">' + t('Probeer het meteen') + '</p><div id="lamp-preview"></div><figcaption><b>' + lamp.title + '</b><button type="button" class="btn" id="lamp-switch" aria-pressed="false">' + btnIcon('power') + t('Druk op de knop') + '</button><span id="lamp-result" aria-live="polite"></span></figcaption></figure></section>' +
     '<section class="stack" id="paden"><h2 class="sec-title">' + t('Kies je pad') + '</h2><p class="sec-lead">' + t('Zes paden, elk met lessen die op elkaar voortbouwen. Weet je het niet? Begin met Computer bouwen: daar leer je hoe alles werkt.') + '</p>' +

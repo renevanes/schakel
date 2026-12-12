@@ -89,6 +89,7 @@ export const rich = (text: string): string => text.replace(/\[\[([^|\]]+)\|([^|\
 });
 
 const ICONS: Record<string, string> = {
+  story: '<path d="M20 10c-4-3-9-3-14-2v22c5-1 10-1 14 2 4-3 9-3 14-2V8c-5-1-10-1-14 2zM20 10v22"/>',
   box: '<path d="M6 13l14-7 14 7v15l-14 7-14-7zM6 13l14 7 14-7M20 20v15"/>',
   lamp: '<path d="M14 26h12M16 31h8M20 5a9 9 0 0 0-6 15.7c1.3 1.2 2 2.4 2 4.3h8c0-1.9.7-3.1 2-4.3A9 9 0 0 0 20 5z"/>',
   lock: '<rect x="9" y="18" width="22" height="16" rx="3"/><path d="M14 18v-5a6 6 0 0 1 12 0v5M20 24v4"/>',

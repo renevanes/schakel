@@ -44,7 +44,7 @@ export const PAD_PROGRAMMA: Record<string, PadProgramma> = {
       'Bij elke les lees je eerst kort wat je maakt en waarom. Dan bouw je het stap voor stap op het scherm, en als je wilt ook met echte onderdelen. Schakel rekent na of je schakeling klopt. Na een paar lessen haal je een mijlpaal: dan werkt er iets echts. Drie extra routes: Rekenen met lampjes laat op het scherm zo eenvoudig mogelijk zien hoe lampjes plus, min, keer en delen; Eigen chips, waarin je zelf bouwt wat er in een blokje zit, en Nog dieper, over hoe onderdelen gemaakt worden.',
       'In every lesson you first read briefly what you make and why. Then you build it step by step on the screen, and if you like with real parts too. Schakel checks whether your circuit works. After a few lessons you reach a milestone: then something real works. Three extra routes: Calculating with lights shows on the screen, as simply as possible, how lights do plus, minus, times and divide; Own chips, where you build what is inside a block yourself, and Even deeper, about how parts are made.',
     ],
-    voorkennis: ['Niets. Je begint bij nul, met je spullen en het prikbord.', 'Nothing. You start from zero, with your parts and the board.'],
+    voorkennis: ['Niets. Je begint bij nul, met het verhaal van wat een computer doet.', 'Nothing. You start from zero, with the story of what a computer does.'],
     verder: ['ai', 'netwerk', 'samenstellen', 'programmeren'],
     doel: ['Je begrijpt hoe een computer werkt, van stroom tot programma, omdat je hem stap voor stap zelf bouwt.', 'You understand how a computer works, from current to program, because you build one yourself, step by step.'],
     kort: [
@@ -60,6 +60,7 @@ export const PAD_PROGRAMMA: Record<string, PadProgramma> = {
       { titel: ['Jouw 8-bit computer', 'Your 8-bit computer'], hoofdstuk: '8', les: 'het-lettervenster' },
     ],
     vragen: {
+      '15': ['Wat doet een computer, en hoe ga jij er één bouwen?', 'What does a computer do, and how are you going to build one?'],
       '0': ['Wat heb je nodig, en hoe werkt een prikbord?', 'What do you need, and how does a breadboard work?'],
       '1': ['Hoe stuur je stroom, en hoe kan stroom zelf een schakelaar bedienen?', 'How do you steer current, and how can current work a switch by itself?'],
       '2': ['Hoe kan een schakeling een vraag beantwoorden?', 'How can a circuit answer a question?'],
