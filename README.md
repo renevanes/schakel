@@ -19,7 +19,7 @@ Een leerplatform waarmee je ontdekt hoe techniek werkt, door het zelf te bouwen:
 - **Bestellen**: kies één of meer lessen en krijg één bestellijst met aantallen, prijzen en links per winkel, om te kopiëren en te delen.
 - **Mijn voortgang**: wat je gedaan hebt, badges en welke woorden je kent, op je eigen toestel. Met een overzetcode neem je het mee naar een ander toestel. Een Schakel-account voor ouders met kindcodes is gebouwd, maar staat nog uit (zie `docs/accounts.md`).
 - **Samen maken**: een uitdaging per maand, een galerij met voorbeelden, delen via een link of QR-code en leren in een groep, zonder server.
-- **Drie niveaus**: 8 tot 11, 12 tot 15 en volwassenen, met eigen teksten.
+- **Drie niveaus per les**: Gewone woorden, Met vakwoorden en Technisch. Je wisselt per les, zonder leeftijden.
 - **Te installeren en offline te gebruiken**: na één bezoek werken de lessen zonder internet. De site haalt niets op bij andere bedrijven.
 - **Hulp als het niet werkt**: vragen die elk één oorzaak uitsluiten.
 - **Begrippen in lagen**: het gewone woord, de echte naam en de uitleg voor bouwers.

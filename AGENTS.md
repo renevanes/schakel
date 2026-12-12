@@ -17,7 +17,30 @@ Deze afspraken gelden voor iedereen die aan de code werkt, ook voor agents.
 - Zolang niet elke les met echte onderdelen is nagebouwd blijft de versie 0.x en heet Schakel bèta. Versie 1.0 komt daarna, via Run workflow met Hoofdversie omhoog.
 - Controleer na een push of de run Publiceren geslaagd is en meld het nieuwe versienummer.
 
+## Voor wie en hoe het eruitziet
+
+- Schakel is voor iedereen die wil leren, vanaf 8 jaar. Schrijf niet kinderlijk en niet alleen voor kinderen. Zet nergens een leeftijd in beeld: niveaus heten Gewone woorden, Met vakwoorden en Technisch.
+- Programmeren leren is geen hoofddoel. Het gaat om begrijpen hoe iets werkt; programmeren mag uiteindelijk de AI doen.
+- Elke pagina toont eerst een korte samenvatting. Meer lezen gaat met een tik naar een eigen scherm of tab. Geen lange pagina's en geen lijsten met openklapblokken; hooguit één klein uitklapblok voor bijzaken.
+- Eén ding per scherm. Knoppen voor verder en terug staan op een vaste plek en verspringen niet met de inhoud.
+- Knoppen krijgen waar het kan een icoon. Elk icoon zonder tekst legt zichzelf uit als je erop tikt (`tipAttrs` in `src/tips.ts`). Een icoon betekent iets: geen waarschuwingsvorm als het geen waarschuwing is.
+- Gebruik eigen tekeningen en animaties (SVG, in de code), geen foto's of video's van buiten. Toon alleen iets als uitnodiging als het echt overtuigt.
+- Alle paden hebben dezelfde opbouw: dezelfde padpagina, dezelfde lesfasen en dezelfde soort vragen. Alleen de inhoud verschilt. Nieuwe stof komt liever in een bestaand pad, als hoofdstuk of extra route, dan in een nieuw pad.
+- Meerkeuzevragen gebruiken `answerButton` uit `src/icons.ts`.
+- De ontwerpregels en het onderzoek erachter staan in `docs/ontwerpregels.md`.
+
+## Uitleg
+
+- Eerst het verhaal en de theorie, dan de praktijk. Begin bij wat je maakt of begrijpt, niet bij de spullen.
+- Elk begrip, vakwoord, afkorting en chipnummer wordt uitgelegd vóór of bij het eerste gebruik en is aan te tikken. De tests in `tests/begrippen.test.ts` en `tests/vaktermen.test.ts` keuren een woord af dat te vroeg of zonder uitleg voorkomt.
+- Noem een chip nooit kaal: altijd met wat hij doet, zoals "74HC86 · vier ANDERS-poorten".
+- Poortnamen zijn Nederlands met de Engelse naam erbij: EN (AND), OF (OR), NIET (NOT), ANDERS (XOR), NEN (NAND), NOF (NOR).
+
 ## Kwaliteit
+
+- Wie een fout vindt, herstelt hem niet alleen op die plek. Zoek dezelfde fout op de hele site en voeg waar het kan een test toe die hem voortaan tegenhoudt.
+- Bekijk elke schermwijziging zelf op 320, 390, 820 en 1366 pixels breed (Playwright, taal nl-NL), ook in de lesmodus. Op een telefoon gaat het toetsenbord pas open als iemand zelf een invoerveld aantikt.
+- "Alles nakijken" betekent de hele site: Start, padpagina's, lessen, Meer en Bestellen.
 
 - Draai voor elke push `npm test` en `npm run build`. Beide moeten slagen.
 - Elke schakeling wordt nagerekend door `checkCircuit` in `src/core.ts`. Een nieuwe les is pas klaar als hij daar zonder fouten doorheen komt en uitleg heeft bij het lesbegin en bij elke stap.
