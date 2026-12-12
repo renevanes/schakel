@@ -207,6 +207,6 @@
 .chapter-goal { display: flex; gap: 8px; align-items: flex-start; margin: 0; font: 700 1.0625rem/1.35 var(--display); color: var(--pad, var(--brand)); }
 .chapter-goal .ic { flex: none; width: 20px; height: 20px; margin-top: 2px; }
 .path-extras { display: flex; flex-wrap: wrap; gap: 8px 12px; align-items: center; margin: 16px 0 0; padding-top: 12px; border-top: 1px solid var(--line); }
-.path-extras .rank-line { font-size: 0.875rem; }
+.path-extras .stamp-line { font-size: 0.875rem; }
 .path-extras .pill { display: inline-flex; align-items: center; gap: 6px; text-decoration: none; }
 .path-extras .pill .ic { width: 16px; height: 16px; }

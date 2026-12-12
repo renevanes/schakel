@@ -2,7 +2,7 @@ import { C, save, store } from './shared';
 import { localDay } from './practice-core';
 import { emptyLog, rewardStats } from './reward-core';
 import { lang, t } from './i18n';
-import { earnedIds, lessonBadges, pathRank, RANK_MEDALS, RANK_NAMES, type Badge } from './ranks';
+import { earnedIds, lessonBadges, pathStamps, STAMP_ICONS, STAMP_NAMES, type Badge } from './stempels';
 import { PATHS, pathProgress } from './paths';
 
 const badges = [
@@ -48,10 +48,10 @@ export function rewardPanel(collection=false):string {
   }).join('');
   return '<section class="card stack builder"><h2>'+t('Mijn bouwpas')+'</h2><p class="builder-stats"><strong>'+stats.points+' '+t('bouwpunten')+'</strong><span>🔥 '+stats.streak.current+' '+(stats.streak.current===1?t('dag op rij'):t('dagen op rij'))+'</span></p><ol class="builder-week">'+dates+'</ol>'+
     '<p class="note">'+t('Een les afronden, een werkend bord testen of een oefenronde afmaken telt als leerdag.')+'</p>'+
-    (collection?ranksTable()+'<h3>'+t('Mijn badges')+' · '+have+'/'+total+'</h3><ul class="badge-grid">'+badges.map(b=>{
+    (collection?stampsTable()+'<h3>'+t('Mijn badges')+' · '+have+'/'+total+'</h3><ul class="badge-grid">'+badges.map(b=>{
       const n=Math.min(stats.progress[b.id],b.target);
       return '<li class="'+(n===b.target?'earned':'')+'"><span class="medal" aria-hidden="true">'+b.icon+'</span><div><b>'+b.title+'</b><small>'+b.goal+'</small><small>'+(n===b.target?t('Verdiend'):n+' / '+b.target)+'</small></div></li>';
-    }).join('')+extra.filter(b=>b.group!=='rang').map(badgeItem).join('')+'</ul><p class="note">'+t('Een nieuwe les geeft 10 punten, een nieuw werkend bord 15 en de eerste oefenronde van de dag 5.')+' '+t('Langste reeks')+' · '+stats.streak.best+'</p>':
+    }).join('')+extra.filter(b=>b.group!=='stempel').map(badgeItem).join('')+'</ul><p class="note">'+t('Een nieuwe les geeft 10 punten, een nieuw werkend bord 15 en de eerste oefenronde van de dag 5.')+' '+t('Langste reeks')+' · '+stats.streak.best+'</p>':
     (next?'<p>'+t('Volgende badge')+' · <b>'+next.title+'</b><br>'+next.goal+'</p>':'')+'<a href="#voortgang">'+t('Mijn badges')+' ('+have+'/'+total+')</a>')+'</section>';
 }
 
@@ -61,10 +61,10 @@ function badgeItem(b:Badge):string{
   return '<li class="'+(ok?'earned':'')+'"><span class="medal" aria-hidden="true">'+(secret?'❔':b.icon)+'</span><div><b>'+(secret?t('Geheime badge'):b.title)+'</b><small>'+(secret?t('Ontdek zelf hoe je deze verdient.'):b.goal)+'</small><small>'+(ok?t('Verdiend'):secret?'':Math.min(b.n,b.target)+' / '+b.target)+'</small></div></li>';
 }
 
-/** Je rang per pad, met wat je nog moet doen voor de volgende. */
-export function ranksTable():string{
-  return '<h3>'+t('Mijn rangen')+'</h3><ul class="rank-list">'+PATHS.filter(p=>pathProgress(C,store,p).total).map(p=>{
-    const r=pathRank(C,store,p);
-    return '<li class="pad-'+p.key+'"><span class="rank-medals" aria-hidden="true">'+[1,2,3].map(k=>'<i class="'+(r.rank>=k?'on':'')+'">'+RANK_MEDALS[k]+'</i>').join('')+'</span><span><b>'+p.title+'</b> · '+RANK_NAMES()[r.rank]+(r.todo?'<small>'+r.todo+'</small>':'<small>'+t('Hoogste rang gehaald.')+'</small>')+'</span></li>';
-  }).join('')+'</ul><p class="note">'+t('Brons: een derde van de lessen klaar. Zilver: alle lessen klaar. Goud: alles klaar en de helft echt gebouwd.')+'</p>';
+/** Je stempels per pad, met wat je nog moet doen voor de volgende. */
+export function stampsTable():string{
+  return '<h3>'+t('Mijn stempels')+'</h3><ul class="stamp-list">'+PATHS.filter(p=>pathProgress(C,store,p).total).map(p=>{
+    const r=pathStamps(C,store,p);
+    return '<li class="pad-'+p.key+'"><span class="stamp-row" aria-hidden="true">'+[1,2,3].map(k=>'<i class="'+(r.stamps>=k?'on':'')+'">'+STAMP_ICONS[k]+'</i>').join('')+'</span><span><b>'+p.title+'</b> · '+STAMP_NAMES()[r.stamps]+(r.todo?'<small>'+r.todo+'</small>':'<small>'+t('Alle drie de stempels gehaald.')+'</small>')+'</span></li>';
+  }).join('')+'</ul><p class="note">'+t('Op weg: een derde van de lessen klaar. Alle lessen klaar: elke les van het pad af. Echt gebouwd: alles af en de helft met echte onderdelen gebouwd.')+'</p>';
 }

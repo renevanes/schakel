@@ -18,8 +18,8 @@ import { icon as btnIcon } from './icons';
 import { REKEN_CHAPTER_ID } from './content/reken-lessen';
 import { cpu8Sim } from './cpu8';
 import { city, cityLegend, district, districtSvg } from './stad';
-import { pathRank, RANK_MEDALS, RANK_NAMES } from './ranks';
-import { allItems, decodeShowcase, encodeShowcase, photo, rankRow, setPhoto, showcase, shrink, type Showcase } from './werkplaats';
+import { pathStamps, STAMP_ICONS, STAMP_NAMES } from './stempels';
+import { allItems, decodeShowcase, encodeShowcase, photo, setPhoto, showcase, shrink, stampRow, type Showcase } from './werkplaats';
 import { linkTo, sharePanel, wireShare } from './share';
 import { scoped as scopedKey } from './profiles';
 import { solvedToday } from './puzzle';
@@ -141,39 +141,34 @@ export function renderLearn(): void {
     rewardPanel();
 }
 
-/** De rang in een pad, met wat je nog moet doen voor de volgende. */
-function rankLine(p: PathDef): string {
-  const r = pathRank(C, store, p);
-  return '<small class="rank-line"><a href="#voortgang">' + (RANK_MEDALS[r.rank] ? '<span aria-hidden="true">' + RANK_MEDALS[r.rank] + '</span> ' : '') + t('Rang: ') + RANK_NAMES()[r.rank] + '</a>' + (r.todo ? ' · ' + r.todo : '') +
-    ' · <a href="#diploma-' + p.key + '">' + (r.rank >= 2 ? t('Je diploma') : t('Bekijk het diploma')) + '</a></small>';
+/** Je stempels in een pad, met wat je nog moet doen voor de volgende. */
+function stampLine(p: PathDef): string {
+  const r = pathStamps(C, store, p);
+  return '<small class="stamp-line"><a href="#voortgang">' + (STAMP_ICONS[r.stamps] ? '<span aria-hidden="true">' + STAMP_ICONS[r.stamps] + '</span> ' : '') + t('Stempel: ') + STAMP_NAMES()[r.stamps] + '</a>' + (r.todo ? ' · ' + r.todo : '') +
+    ' · <a href="#geleerd-' + p.key + '">' + t('Wat je geleerd hebt') + '</a></small>';
 }
 
-/** Het diploma van een pad: te printen of te laten zien. Pas echt vanaf Zilver (alle lessen klaar); daarvoor een voorbeeld. */
-export function renderDiploma(key: string): void {
+/**
+ * Wat je geleerd hebt in een pad: per hoofdstuk wat je nu kunt. Een gewone pagina (keuze Rene, 12 dec 2026):
+ * geen naamveld, geen officieel ogend papier en niets om te printen. Een oude bewaarde naam gaat weg.
+ */
+export function renderLearned(key: string): void {
   const p = pathOf(key);
   if (!p || !pathItems(C, p).length) { location.replace('#leren'); return; }
-  const pr = pathProgress(C, store, p), r = pathRank(C, store, p), earned = r.rank >= 2, NAME = scopedKey('schakel.diplomanaam');
-  let name = ''; try { name = localStorage.getItem(NAME) ?? ''; } catch { /* geen naam */ }
-  const items = pathItems(C, p), chapters = [...new Map(items.map((i) => [i.chapter.key, i.chapter])).values()];
-  const date = new Date().toLocaleDateString(t('nl-NL'), { day: 'numeric', month: 'long', year: 'numeric' });
-  const esc = (x: string) => x.replace(/[<&"]/g, '');
+  try { localStorage.removeItem(scopedKey('schakel.diplomanaam')); } catch { /* niets bewaard */ }
+  const pr = pathProgress(C, store, p), items = pathItems(C, p);
+  const chapters = [...new Map(items.map((i) => [i.chapter.key, i.chapter])).values()].map((ch) => {
+    const mine = items.filter((i) => i.chapter.key === ch.key);
+    return { ch, total: mine.length, done: mine.filter((i) => store.done[i.slug]).length };
+  });
+  const row = (x: typeof chapters[number]): string => '<li class="' + (x.done === x.total ? 'on' : '') + '"><span class="learned-mark" aria-hidden="true">' + (x.done === x.total ? '✓' : '') + '</span><span><b>' + x.ch.title + '</b><small>' +
+    (x.done === x.total ? x.ch.sub : x.done + t(' van ') + x.total + t(' lessen klaar')) + '</small></span></li>';
   view.innerHTML = '<a class="back" href="#pad-' + p.key + '">' + t('← ') + p.title + '</a>' +
-    '<section class="stack"><h1>' + t('Diploma: ') + p.title + '</h1>' +
-    (earned ? '<p class="lead">' + t('Je hebt alle lessen van dit pad afgerond. Zet je naam erop en print het, of laat het zien op je scherm.') + '</p>' :
-      '<p class="lead">' + t('Dit is een voorbeeld. Je krijgt het diploma als je alle lessen van dit pad hebt afgerond.') + ' ' + (pr.total - pr.done) + t(' lessen te gaan.') + '</p>') +
-    '<label class="field"><span>' + t('Naam op het diploma') + '</span><input type="text" id="dname" maxlength="40" autocomplete="off" value="' + esc(name) + '"></label>' +
-    '<p class="note">' + t('De naam blijft op dit toestel.') + '</p>' +
-    (HAS_PRINT && earned ? '<div class="row"><button type="button" class="btn primary" data-print>' + btnIcon('print') + t('Printen') + '</button></div>' : earned ? '<p class="note">' + t('Printen kan in de browser, niet in de app.') + '</p>' : '') + '</section>' +
-    '<article id="diploma" class="diploma pad-' + p.key + (earned ? '' : ' preview') + '">' + (earned ? '' : '<span class="diploma-stamp">' + t('Voorbeeld') + '</span>') +
-    '<p class="diploma-brand">Schakel</p><h2>' + t('Diploma') + '</h2><p class="diploma-path">' + p.title + '</p>' +
-    '<p class="diploma-name" id="dshow">' + (esc(name) || '&nbsp;') + '</p>' +
-    '<p>' + t('heeft alle ') + pr.total + t(' lessen van dit pad afgerond') + (pr.built ? t(', waarvan ') + pr.built + t(' echt gebouwd') : '') + '.</p>' +
-    '<p class="diploma-rank"><span aria-hidden="true">' + (RANK_MEDALS[Math.max(2, r.rank)]) + '</span> ' + t('Rang: ') + RANK_NAMES()[Math.max(2, r.rank)] + '</p>' +
-    '<h3>' + t('Wat je kunt') + '</h3><ul>' + chapters.map((ch) => '<li><b>' + ch.title + '</b>: ' + ch.sub + '</li>').join('') + '</ul>' +
-    '<p class="diploma-date">' + date + '</p></article>';
-  const input = $<HTMLInputElement>('#dname');
-  input.oninput = () => { $('#dshow').textContent = input.value || '\u00a0'; try { localStorage.setItem(NAME, input.value); } catch { /* alleen nu */ } };
-  view.onclick = (e) => { if ((e.target as HTMLElement).closest('[data-print]')) window.print(); };
+    '<section class="stack"><h1>' + t('Wat je geleerd hebt') + '</h1><p class="lead">' + p.title + ': ' + pr.done + t(' van ') + pr.total + t(' lessen klaar') +
+    (pr.built ? ', ' + pr.built + ' ' + t('echt gebouwd') : '') + '.</p></section>' +
+    '<section class="card stack pad-' + p.key + '"><h2>' + t('Per hoofdstuk') + '</h2><ul class="learned">' + chapters.map(row).join('') + '</ul>' +
+    '<p class="note">' + t('Een vinkje staat bij een hoofdstuk als je alle lessen ervan klaar hebt. Daaronder staat wat je dan kunt.') + '</p></section>' +
+    '<div class="row"><a class="btn" href="#werkplaats">' + btnIcon('bouwen') + t('Mijn werkplaats') + '</a></div>';
 }
 
 /** Mijn werkplaats, of met een code erachter de werkplaats die iemand anders deelde. */
@@ -193,12 +188,12 @@ export function renderWorkshop(): void {
   view.innerHTML = '<section class="stack"><h1>' + (own ? t('Mijn werkplaats') : t('De werkplaats van een bouwer')) + '</h1><p class="lead">' +
     (own ? t('Wat je echt gebouwd hebt, met onderdelen op je tafel of op je eigen bordje. Zet er een foto bij; die blijft op dit toestel.') : t('Iemand deelde een werkplaats met je. Dit is wat deze bouwer echt gebouwd heeft.')) + '</p>' +
     '<p><b>' + x.built.length + ' ' + t('echt gebouwd') + '</b> · ' + x.done + t(' lessen klaar') + '</p></section>' +
-    '<section class="card stack"><h2>' + t('Rangen') + '</h2>' + rankRow(x.ranks, C) + '</section>' +
+    '<section class="card stack"><h2>' + t('Stempels') + '</h2>' + stampRow(x.stamps, C) + '</section>' +
     '<section class="stack"><h2>' + t('Echt gebouwd') + '</h2>' + (x.built.length ? '<ul class="shelf">' + x.built.map(card).join('') + '</ul>' :
       '<p class="note">' + (own ? t('Nog niets. Bouw je een les echt na en werkt hij bij de test, dan komt hij hier te staan.') : t('Nog niets echt gebouwd.')) + '</p>') +
     (own && inApp && x.built.length ? '<p class="note">' + t('Een foto toevoegen kan in de browser, niet in de app.') + '</p>' : '') + '</section>' +
     (boards.length ? '<section class="card stack"><h2>' + t('Je eigen schakelingen') + '</h2><ul class="plain">' + boards.map((b) => '<li><b>' + b.name.replace(/[<&]/g, '') + '</b> <small>' + b.at + '</small></li>').join('') + '</ul><a class="btn" href="#proefbord">' + btnIcon('folder') + t('Open het proefbord') + '</a></section>' : '') +
-    (own ? '<section class="card stack"><h2>' + t('Deel je werkplaats') + '</h2><p class="note">' + t('In de link zit alleen welke lessen je echt bouwde en je rangen. Je naam en je foto’s gaan niet mee.') + '</p><div class="row"><button type="button" class="btn" data-ws-share>' + btnIcon('share') + t('Maak een link') + '</button></div><div id="ws-share"></div></section>' :
+    (own ? '<section class="card stack"><h2>' + t('Deel je werkplaats') + '</h2><p class="note">' + t('In de link zit alleen welke lessen je echt bouwde en je stempels. Je naam en je foto’s gaan niet mee.') + '</p><div class="row"><button type="button" class="btn" data-ws-share>' + btnIcon('share') + t('Maak een link') + '</button></div><div id="ws-share"></div></section>' :
       '<div class="row"><a class="btn primary" href="#start">' + btnIcon('play') + t('Begin zelf met Schakel') + '</a></div>');
   if (!own) return;
   const urls: string[] = [];
@@ -233,7 +228,7 @@ export function renderCity(): void {
   view.innerHTML = '<a class="back" href="#leren">' + t('← Lessen') + '</a>' +
     '<section class="stack"><h1>' + t('Schakelstad') + '</h1><p class="lead">' + t('Je voortgang als kaart. Elk pad is een wijk en elke les een gebouw. Rond je een les af, dan krijgt het gebouw kleur. Bouw je hem echt, met onderdelen op je tafel, dan brandt er een lamp op het dak.') + '</p>' +
     '<p><b>' + done + t(' van ') + total + t(' lessen klaar') + '</b>' + (built ? ' · ' + built + ' ' + t('echt gebouwd') : '') + '</p>' + cityLegend() + '</section>' +
-    '<ul class="city">' + ds.map((d) => '<li class="card stack pad-' + d.key + '"><div class="city-head"><span><b>' + d.name + '</b><small>' + d.title + '</small>' + rankLine(pathOf(d.key)!) + '</span><span class="pill' + (d.done === d.total ? ' ok' : '') + '">' + d.done + t(' van ') + d.total + '</span></div>' +
+    '<ul class="city">' + ds.map((d) => '<li class="card stack pad-' + d.key + '"><div class="city-head"><span><b>' + d.name + '</b><small>' + d.title + '</small>' + stampLine(pathOf(d.key)!) + '</span><span class="pill' + (d.done === d.total ? ' ok' : '') + '">' + d.done + t(' van ') + d.total + '</span></div>' +
       districtSvg(d) + '<a class="btn" href="#pad-' + d.key + '">' + btnIcon('list') + t('Naar het pad') + '</a></li>').join('') + '</ul>';
 }
 
@@ -342,7 +337,7 @@ export function renderPath(key: string, selected?: number): void {
     '<details class="programme-more"><summary>' + btnIcon('next') + t('Lees meer over dit pad') + '</summary>' + programmeBody(p) + (p.parts ? pathParts(p.parts, p.needs) : '') + '</details></section>' :
     (p.parts ? pathParts(p.parts, p.needs) : '');
   const extraLink = (href: string, ic: string, text: string) => '<a class="pill" href="' + href + '">' + btnIcon(ic) + text + '</a>';
-  const extras = '<nav class="path-extras" aria-label="' + t('Meer bij dit pad') + '">' + rankLine(p) +
+  const extras = '<nav class="path-extras" aria-label="' + t('Meer bij dit pad') + '">' + stampLine(p) +
     (p.key === 'computer' ? extraLink('#stad', 'grid', t('Schakelstad')) : '') +
     (p.key === 'robots' ? extraLink('#robotlab', 'pencil', t('Robotlab')) : p.code && p.key !== 'pico' && p.key !== 'esp32' ? extraLink('#code', 'pencil', t('Programmeerlab')) : '') + '</nav>';
   view.innerHTML = back + hero + journey + intro +
@@ -665,7 +660,7 @@ export function renderMore(): void {
     item('#account', t('Mijn bouwprofiel'), t('Wissel van bouwer of open je account'), 'profiel') +
     item('#weergave', t('Weergave en leesbaarheid'), t('Licht of donker, grotere tekst en minder beweging'), 'over') +
     item('#voortgang', t('Mijn voortgang'), t('Wat je gedaan hebt, en meenemen naar een ander toestel'), 'voortgang') +
-    item('#werkplaats', t('Mijn werkplaats'), t('Wat je echt gebouwd hebt, met foto, en je rangen. Te delen met een link.'), 'bouwen') +
+    item('#werkplaats', t('Mijn werkplaats'), t('Wat je echt gebouwd hebt, met foto, en je stempels. Te delen met een link.'), 'bouwen') +
     item('#stad', t('Schakelstad'), t('Je voortgang als kaart: elk pad een wijk, elke les een gebouw'), 'leren') +
     '</ul><h2 class="more-head">' + t('Zelf maken en samen doen') + '</h2><ul class="tiles">' +
     item('#proefbord', t('Proefbord'), t('Bouw zelf een schakeling op je scherm, met opdrachten'), 'bouwen') +

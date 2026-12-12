@@ -62,7 +62,7 @@ import { renderSamen } from './samen';
 import { renderGroups } from './groep';
 import { easierButton, levelPill, levelSwitch } from './levels';
 import { renderPuzzle } from './puzzle';
-import { boardExplorer, computerSim, renderAbout, renderCity, renderDiploma, renderWorkshop, renderHome, renderLearn, renderPath, renderLevel, renderMore, renderNews, renderOrder, renderProgress } from './pages';
+import { boardExplorer, computerSim, renderAbout, renderCity, renderLearned, renderWorkshop, renderHome, renderLearn, renderPath, renderLevel, renderMore, renderNews, renderOrder, renderProgress } from './pages';
 import { stepArts } from './step-art';
 import { termArt } from './term-art';
 import { wireTips } from './tips';
@@ -601,7 +601,7 @@ const PAGES: Record<string, { tab: string; render: () => void; sub?: boolean }> 
   stad: { tab: 'leren', render: renderCity },
   puzzel: { tab: 'leren', render: renderPuzzle },
   werkplaats: { tab: 'meer', render: renderWorkshop, sub: true },
-  diploma: { tab: 'leren', render: () => renderDiploma(location.hash.slice(9)) },
+  geleerd: { tab: 'leren', render: () => renderLearned(location.hash.replace(/^#(geleerd|diploma)-/, '')) },
   niveau: { tab: 'leren', render: renderLevel },
   theorie: { tab: 'leren', render: () => location.replace('#leren') },
   oefenen: { tab: 'leren', render: renderPractice },
@@ -639,7 +639,7 @@ function route(): void {
   /* Start, Lessen en de padpagina's zijn op een groot scherm breder, met de padkaarten naast elkaar. */
   view.classList.toggle('broad', /^#?(start|leren|stad|pad-.*)?$/.test(location.hash));
   const raw = (location.hash || '#start').slice(1), addr = readLessonAddress(raw);
-  const h = raw.includes('?') && new URLSearchParams(raw.split('?', 2)[1]).has('stap') && /^(code-|pc-|ai-|pcb-|net-|reken-|diep-)/.test(addr.base) ? addr.base : raw, m = parseLessonHash(h), page = (h.startsWith('proefbord-') ? PAGES.proefbord : h.startsWith('theorie-') || h.startsWith('spel-') || h.startsWith('meer-oefenen-') ? PAGES.theorie : h.startsWith('werktafel-') ? PAGES.werktafel : h.startsWith('project-') ? PAGES.projecten : h.startsWith('pad-') || h.startsWith('pc-') || h.startsWith('ai-') || h.startsWith('pcb-') || h.startsWith('net-') || h.startsWith('reken-') || h.startsWith('diep-') || h === 'code' || h.startsWith('code-') || h.startsWith('robot') || h.startsWith('uitdaging-') || h === 'samen' || h.startsWith('groep') ? PAGES.leren : h.startsWith('bestellen-') ? PAGES.bestellen : h.startsWith('werkplaats-') ? PAGES.werkplaats : h.startsWith('diploma-') ? PAGES.diploma : h.startsWith('begrip-') ? PAGES.begrippen : h.startsWith('zoeken') ? PAGES.zoeken : PAGES[h]) ?? PAGES.start;
+  const h = raw.includes('?') && new URLSearchParams(raw.split('?', 2)[1]).has('stap') && /^(code-|pc-|ai-|pcb-|net-|reken-|diep-)/.test(addr.base) ? addr.base : raw, m = parseLessonHash(h), page = (h.startsWith('proefbord-') ? PAGES.proefbord : h.startsWith('theorie-') || h.startsWith('spel-') || h.startsWith('meer-oefenen-') ? PAGES.theorie : h.startsWith('werktafel-') ? PAGES.werktafel : h.startsWith('project-') ? PAGES.projecten : h.startsWith('pad-') || h.startsWith('pc-') || h.startsWith('ai-') || h.startsWith('pcb-') || h.startsWith('net-') || h.startsWith('reken-') || h.startsWith('diep-') || h === 'code' || h.startsWith('code-') || h.startsWith('robot') || h.startsWith('uitdaging-') || h === 'samen' || h.startsWith('groep') ? PAGES.leren : h.startsWith('bestellen-') ? PAGES.bestellen : h.startsWith('werkplaats-') ? PAGES.werkplaats : h.startsWith('geleerd-') || h.startsWith('diploma-') ? PAGES.geleerd : h.startsWith('begrip-') ? PAGES.begrippen : h.startsWith('zoeken') ? PAGES.zoeken : PAGES[h]) ?? PAGES.start;
   const chapter = /^hoofdstuk-(\d+)$/.exec(h);
   const practice = /^oefenen-(\d+)$/.exec(h);
   const board = /^proefbord-(les|bewerk)-(.+)$/.exec(h), boardLesson = board ? C.lessons.find((l) => l.slug === board[2]) : undefined;

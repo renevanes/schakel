@@ -1043,13 +1043,13 @@ body.has-buddy { padding-bottom: calc(190px + env(safe-area-inset-bottom, 0px));
   body:has(#card .row > .btn.primary:is([data-go], [data-step], [data-test], [data-done], [data-help], [data-rebuild]), #view > .row > .btn.primary[data-nav], #view .stack > .row > .btn.primary[data-nav]) .buddy-open { bottom: calc(var(--dock-h, 90px) + 92px); }
 }
 @media print { .buddy-open { display: none; } }
-.rank-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 8px; }
-.rank-list li { display: flex; gap: 10px; align-items: flex-start; }
-.rank-list small { display: block; color: var(--muted); }
-.rank-medals { display: flex; gap: 2px; font-size: 1.25rem; line-height: 1.2; flex: none; }
-.rank-medals i { font-style: normal; filter: grayscale(1); opacity: .45; }
-.rank-medals i.on { filter: none; opacity: 1; }
-.rank-line { display: block; }
+.stamp-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 8px; }
+.stamp-list li { display: flex; gap: 10px; align-items: flex-start; }
+.stamp-list small { display: block; color: var(--muted); }
+.stamp-row { display: flex; gap: 2px; font-size: 1.25rem; line-height: 1.2; flex: none; }
+.stamp-row i { font-style: normal; filter: grayscale(1); opacity: .45; }
+.stamp-row i.on { filter: none; opacity: 1; }
+.stamp-line { display: block; }
 /* Mijn werkplaats: een plank met wat je echt bouwde (src/werkplaats.ts). */
 .shelf { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; grid-template-columns: repeat(auto-fill, minmax(min(100%, 260px), 1fr)); }
 .shelf-item { display: flex; gap: 12px; align-items: flex-start; border-top: 4px solid var(--pad); }
@@ -1059,21 +1059,12 @@ body.has-buddy { padding-bottom: calc(190px + env(safe-area-inset-bottom, 0px));
 .shelf-item small { color: var(--muted); }
 .shelf-item .row { gap: 6px; }
 .btn.small { min-height: 36px; padding: 4px 10px; font-size: 0.875rem; }
-/* Diploma per pad: op het scherm een kaart, bij printen alleen het diploma. */
-.diploma { position: relative; background: var(--surface); border: 2px solid var(--pad); outline: 6px double color-mix(in srgb, var(--pad) 35%, transparent); outline-offset: -14px; border-radius: 12px; padding: 36px 28px; text-align: center; display: flex; flex-direction: column; gap: 8px; overflow: hidden; }
-.diploma.preview { opacity: .7; }
-.diploma-stamp { position: absolute; top: 18px; right: -34px; transform: rotate(35deg); background: var(--pad); color: #fff; padding: 4px 40px; font-weight: 700; font-size: 0.8125rem; }
-.diploma-brand { font-family: var(--display); font-weight: 700; color: var(--pad); margin: 0; letter-spacing: .04em; }
-.diploma h2 { font-size: 2.125rem; margin: 0; }
-.diploma-path { font-size: 1.25rem; margin: 0; }
-.diploma-name { font-family: var(--display); font-size: 1.75rem; border-bottom: 1px solid var(--line); margin: 16px auto 4px; min-width: 60%; padding-bottom: 4px; }
-.diploma ul { text-align: left; margin: 0 auto; max-width: 520px; padding-left: 1.2em; }
-.diploma-rank { font-size: 1.125rem; font-weight: 700; }
-.diploma-date { color: var(--muted); margin-top: 12px; }
-@media print {
-  #view:has(#diploma) > :not(#diploma) { display: none !important; }
-  .diploma { border-color: #000; outline-color: #999; opacity: 1; color: #000; }
-}
+/* Wat je geleerd hebt per pad (renderLearned in src/pages.ts). */
+.learned { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 10px; }
+.learned li { display: flex; gap: 10px; align-items: flex-start; }
+.learned small { display: block; color: var(--muted); }
+.learned-mark { flex: none; width: 24px; height: 24px; border-radius: 50%; border: 2px solid var(--line); display: grid; place-items: center; font-weight: 700; font-size: 0.875rem; }
+.learned li.on .learned-mark { border-color: var(--pad); background: var(--pad); color: #fff; }
 /* Puzzel van de dag (src/puzzle.ts). */
 .puzzle .gate-hole { fill: var(--hl-soft); stroke: var(--hl); stroke-width: 2; stroke-dasharray: 5 4; }
 .truth { border-collapse: collapse; margin: 0 auto; font-family: var(--mono); }
