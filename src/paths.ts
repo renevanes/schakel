@@ -143,6 +143,16 @@ export const kijkItems = (k: KijkChapter): PathItem[] => k.lessons.map((l) => ({
 export const pcItems = (): PathItem[] => kijkItems(KIJK[0]);
 /** Het hoofdstuk met kijklessen waar een les bij hoort. */
 export const kijkOf = (slug: string): KijkChapter | undefined => KIJK.find((k) => k.lessons.some((l) => l.slug === slug));
+/** Duur (minuten van–tot) en moeilijkheid (1–3) van een kijkles: hetzelfde op het voorblad en in de rij op de padpagina. */
+export function kijkEstimate(L: PcLesson): [number, number, 1 | 2 | 3] {
+  const chapter = kijkOf(L.slug), computer = !!chapter && !!pathOf('computer')?.chapters.includes(chapter.id);
+  const makeUnits = L.make ? (computer ? Math.max(1, L.make.steps.length) : 1) : 0;
+  const min = Math.max(5, 5 * Math.ceil((L.cards.length + L.quiz.length + 2 * makeUnits) / 5));
+  if (L.slug.startsWith('verhaal-')) return [5, 10, 1];
+  return [min, min + (L.make ? 15 : 10), L.make || L.slug.startsWith('diep-') ? 3 : 2];
+}
+/** De kijkles bij een slug, of undefined. */
+export const kijkLesson = (slug: string): PcLesson | undefined => kijkOf(slug)?.lessons.find((l) => l.slug === slug);
 export const pathLessons = (c: Content, p: PathDef): Lesson[] => p.chapters.flatMap((ch) => c.lessons.filter((l) => l.chapter === ch));
 export const pathOfLesson = (l: Lesson): PathDef => PATHS.find((p) => p.chapters.includes(l.chapter)) ?? PATHS[0];
 /** De programmeerlessen van een pad: Robots heeft eigen lessen met een speelveld, Programmeren de gewone. */

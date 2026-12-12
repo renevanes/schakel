@@ -142,7 +142,7 @@ const glossary: Record<string, [string, string | null, string | null, string, st
 
 /** title, sub, soon */
 const chapters: Record<number, [string, string, string[]?]> = {
-  15: ['The story', 'What a computer does, and how you are going to build one yourself'],
+  15: ['The story', 'Three short lessons without parts: understand first, then build'],
   0: ['Before you start', 'Get to know your parts and the board'],
   1: ['Light', 'Lights, buttons and current that switches itself'],
   2: ['Smart circuits', 'Circuits that answer a question'],

@@ -1830,7 +1830,7 @@ export const nl: Content = {
   parts,
   glossary,
   chapters: [
-    { id: VERHAAL_CHAPTER_ID, title: 'Het verhaal', sub: 'Wat een computer doet, en hoe jij er zelf één gaat bouwen', icon: 'story' },
+    { id: VERHAAL_CHAPTER_ID, title: 'Het verhaal', sub: 'Drie korte lessen zonder spullen: eerst snappen, dan bouwen', icon: 'story' },
     { id: 0, title: 'Voor je begint', sub: 'Leer je spullen en het prikbord kennen', icon: 'box' },
     { id: 1, title: 'Licht', sub: 'Lampjes, knoppen en stroom die zelf schakelt', icon: 'lamp' },
     { id: 2, title: 'Slimme schakelingen', sub: 'Schakelingen die een vraag beantwoorden', icon: 'lock' },

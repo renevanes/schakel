@@ -25,3 +25,8 @@ button.rk-lamp:focus-visible { outline: 3px solid var(--brand); outline-offset: 
   .rk-label { font-size: 12px; }
   .rk-num { font-size: 14px; }
 }
+@media (max-width: 360px) {
+  .rk-row { grid-template-columns: 2.6em 1fr 2.6em; font-size: 13px; }
+  .rk-lamp { min-width: 18px; font-size: 10px; }
+  .rk-lamp i { width: 14px; height: 14px; }
+}
