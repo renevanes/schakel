@@ -8,7 +8,7 @@ import { START_TRAIN, START_TEST, startGuess } from '../src/ai-start';
 import { CHATBOT_START, CHATBOT_STEPS, FIT_TEST, FIT_TRAIN, LAYER_START, RULE_OR_LEARNED, SHAPES, WORLD_CASES, WORLD_ISSUES, bestRound, isXor, oneNeuronXor, pixelFires, shapeGrid } from '../src/ai-core';
 import { AI_PROGRAM, BIKE, CORPUS, INPUTS3, LEARN_START, MUSIC_WAIT, SORT_TASKS, bestQuantum, bigrams, compile, firstWords, followers, isMajority, learnStep, learnedRight, osStats, runLines, runProgram, schedule, setCode } from '../src/ai-core';
 
-describe('Van opdracht tot AI', () => {
+describe('Hoe AI werkt', () => {
   it('behoudt alle kijklessen en voegt één instaples toe met uitleg, een proefje en vragen, in het Nederlands en het Engels', () => {
     expect(AI_LESSONS).toHaveLength(41);
     expect(new Set(AI_LESSONS.map((l) => l.slug)).size).toBe(41);

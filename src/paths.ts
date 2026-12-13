@@ -82,7 +82,7 @@ export const PATHS: PathDef[] = [
     learn: t('Hoe een slim apparaat in je eigen wifi meet, beslist en een webpagina voor je telefoon maakt.'), after: ['het-nachtlampje'],
   },
   {
-    key: 'ai', title: t('Van opdracht tot AI'), sub: t('Van getekende cijfers tot een model dat je zelf traint en toetst'), icon: 'brain',
+    key: 'ai', title: t('Hoe AI werkt'), sub: t('Hoe een computer leert van voorbeelden, van één neuron tot een chatbot'), icon: 'brain',
     chapters: [AI_CHAPTER_ID, AI_TECH_CHAPTER_ID], extra: [AI_TECH_CHAPTER_ID], planned: [],
     needs: t('Alles kan op het scherm. Voor de bouwles Het neuron gebruik je een prikbord, drie knoppen, een lampje en twee blokjes. Voor Het neuron met stroomremmen komen er een vergelijker (LM393), een draaiknop en een paar stroomremmen bij.'),
     learn: t('Hoe een model leert, hoe je het eerlijk toetst en waarom je AI-antwoorden controleert.'), after: [],
@@ -109,7 +109,7 @@ export interface PathItem { slug: string; title: string; goal: string; href: str
 export function pathItems(c: Content, p: PathDef): PathItem[] {
   if (p.code) { const { lessons, chapters } = codeSet(p.key); return lessons.map((l) => { const ch = chapters.find((x) => x.key === l.chapter)!; return { slug: l.slug, title: w(l.title), goal: w(l.goal), href: '#code-' + l.slug, chapter: { key: ch.key, title: w(ch.title), sub: w(ch.sub), icon: p.icon } }; }); }
   const items: PathItem[] = pathLessons(c, p).map((l) => { const ch = c.chapters.find((x) => x.id === l.chapter)!; return { slug: l.slug, title: l.title, goal: l.goal, href: '#les-' + l.id, chapter: { key: String(ch.id), title: ch.title, sub: ch.sub, icon: ch.icon }, lesson: l }; });
-  /* Hoofdstukken met kijklessen (Van jouw computer naar je laptop, Van opdracht tot AI): elke bouwles staat direct na de kijkles die erbij hoort. */
+  /* Hoofdstukken met kijklessen (Van jouw computer naar je laptop, Hoe AI werkt): elke bouwles staat direct na de kijkles die erbij hoort. */
   let out = items;
   for (const k of KIJK) {
     if (!p.chapters.includes(k.id)) continue;

@@ -48,7 +48,7 @@ export function boardSvg(hl?: BoardSpot, live = false, seen: Set<BoardSpot> = ne
 /** Een proefje: html om neer te zetten en mount om het te laten werken. done wordt aangeroepen als het doel gehaald is. */
 export type Mount = (root: HTMLElement, done: () => void) => void;
 export interface Widget { html: () => string; mount: Mount }
-/** Een reeks kijklessen met eigen proefjes: Van jouw computer naar je laptop, of Van opdracht tot AI. */
+/** Een reeks kijklessen met eigen proefjes: Van jouw computer naar je laptop, of Hoe AI werkt. */
 export interface KijkSet { lessons: PcLesson[]; chapter: { title: Words }; home: string; widgets: Record<string, Widget>; cover: (L: PcLesson) => string; end: string; tryFirst?: string }
 const WIDGETS: Record<PcWidget, Widget> = {
   speed: {

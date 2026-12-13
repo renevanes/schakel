@@ -80,7 +80,7 @@ export const lessons4: Record<string, LessonText> = {
     deeper: [
       ['Calculating the sum', 'A and B weigh 1 part, C a bit over 2 parts, together a bit over 4. Only A on is about a quarter of 5 volts: 1.2 volts. A and B together 2.4 volts. C alone 2.6 volts. With the knob low the threshold is 2 volts, high 3 volts.'],
       ['Why a brake to plus?', 'The output of the LM393 is a valve to minus (open collector). When it says no, it pulls the output to minus and the light goes off. When it says yes, it lets go and the 1k brake pushes current through the light.'],
-      ['And learning?', 'This neuron does not learn by itself: you choose the weights with brakes and the threshold with the knob. A computer that learns changes those numbers a little after each mistake. In the path From instruction to AI you see how.'],
+      ['And learning?', 'This neuron does not learn by itself: you choose the weights with brakes and the threshold with the knob. A computer that learns changes those numbers a little after each mistake. In the path How AI works you see how.'],
     ],
   },
   'het-neuron': {

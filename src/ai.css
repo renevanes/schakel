@@ -1,4 +1,4 @@
-/* Van opdracht tot AI: de proefjes op het scherm. */
+/* Hoe AI werkt: de proefjes op het scherm. */
 .ai-sum { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
 .ai-sum code { font: 700 18px var(--mono); }
 .ai-op { min-width: 44px; min-height: 44px; font: 800 20px var(--mono); justify-content: center; }

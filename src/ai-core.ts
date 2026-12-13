@@ -1,5 +1,5 @@
 /**
- * De rekenregels achter de proefjes van Van opdracht tot AI. Geen DOM; draait ook in de tests.
+ * De rekenregels achter de proefjes van Hoe AI werkt. Geen DOM; draait ook in de tests.
  * De compiler en de AI-controle maken echte programma's voor de computer van Schakel (cpu8.ts).
  */
 import type { Words } from './content/pc-lessen';

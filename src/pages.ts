@@ -303,7 +303,7 @@ export function renderPath(key: string, selected?: number): void {
   }) : p.chapters.map((id) => C.chapters.find((c) => c.id === id)!).flatMap((ch): Tab[] => {
     const kijk = KIJK.find((k) => k.id === ch.id);
     if (kijk) {
-      /* Kijklessen met hun bouwles ertussen. Een hoofdstuk met delen (zoals Van opdracht tot AI) wordt een tab per deel. */
+      /* Kijklessen met hun bouwles ertussen. Een hoofdstuk met delen (zoals Hoe AI werkt) wordt een tab per deel. */
       const ls = items.filter((l) => l.chapter.key === String(ch.id));
       const tab = (id: string, title: string, sub: string, list: PathItem[]): Tab => ({ id, icon: ch.icon, title, sub, done: list.filter((l) => store.done[l.slug]).length, total: list.length, group: p.extra?.includes(ch.id) ? 'extra' as const : undefined, slugs: list.map((l) => l.slug),
         rows: list.map((l) => '<li><a href="' + l.href + '" class="' + (store.done[l.slug] ? 'done' : '') + (l.slug === next.slug ? ' is-next' : '') + '">' + itemThumb(p, l) +

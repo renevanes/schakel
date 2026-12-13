@@ -11,7 +11,7 @@ export { AI_START };
 
 /** Het hoofdstuk van het pad. Bouwlessen met dit hoofdstuk (zoals Het neuron) staan tussen de kijklessen in. */
 export const AI_CHAPTER_ID = 10;
-export const AI_CHAPTER = { key: String(AI_CHAPTER_ID), title: ['Van opdracht tot AI', 'From instruction to AI'] as Words, sub: ['Van getekende cijfers tot een model dat je zelf traint en toetst', 'From drawn digits to a model you train and test yourself'] as Words, icon: 'brain' };
+export const AI_CHAPTER = { key: String(AI_CHAPTER_ID), title: ['Hoe AI werkt', 'How AI works'] as Words, sub: ['Hoe een computer leert van voorbeelden, van één neuron tot een chatbot', 'How a computer learns from examples, from one neuron to a chatbot'] as Words, icon: 'brain' };
 
 export const SOFTWARE_CHAPTER_ID = 16;
 export const SOFTWARE_CHAPTER = { key: String(SOFTWARE_CHAPTER_ID), title: ['Van computer tot software', 'From computer to software'] as Words, sub: ['Extra route: hoe een vertaalprogramma en een besturingssysteem werken', 'Extra route: how a translator program and operating system work'] as Words, icon: 'computer' };
