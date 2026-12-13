@@ -6,6 +6,7 @@
 import type { PcLesson, Words } from './pc-lessen';
 import { AI_NIVEAUS } from './ai-niveaus';
 import { AI_START, AI_VERHAAL_LESSONS } from './ai-verhaal';
+import { AI_OMJEHEEN_LESSONS } from './ai-omjeheen';
 export { AI_START };
 
 /** Het hoofdstuk van het pad. Bouwlessen met dit hoofdstuk (zoals Het neuron) staan tussen de kijklessen in. */
@@ -634,11 +635,12 @@ const MAIN = [
   'ai-dichtstbijzijnde-buur', 'ai-een-beslisboom', 'ai-een-neuron', 'ai-leren-van-voorbeelden',
   'ai-lagen-van-neuronen', 'ai-plaatjes-herkennen', 'ai-een-cijferherkenner',
   'ai-een-taalmodel', 'ai-kiezen-met-temperatuur', 'ai-geheugen-en-verzinnen', 'ai-zo-wordt-een-chatbot-gemaakt',
+  'ai-wat-je-hierna-ziet', 'ai-hoe-je-telefoon-je-verstaat', 'ai-eerlijk-voor-iedereen', 'ai-assistenten-die-zelf-doen', 'ai-waar-rekent-ai',
   'ai-ai-en-de-wereld', 'ai-eindproject',
 ];
 /* Teksten per niveau uit ai-niveaus.ts; wat hier al staat, wint. */
 for (const l of AI_CONTENT) for (const [i, lv] of Object.entries(AI_NIVEAUS[l.slug] ?? {})) { const c = l.cards[+i]; if (c) c.levels = { ...lv, ...c.levels }; }
-const ALL = [...AI_VERHAAL_LESSONS, ...AI_CONTENT];
+const ALL = [...AI_VERHAAL_LESSONS, ...AI_CONTENT, ...AI_OMJEHEEN_LESSONS];
 const get = (slugs: string[]): PcLesson[] => slugs.map((slug) => ALL.find((l) => l.slug === slug)!);
 export const AI_MAIN_LESSONS = get(MAIN);
 export const AI_TECH_LESSONS = get(TECH);
@@ -651,6 +653,7 @@ export const AI_PARTS: { title: Words; sub: Words; first: string }[] = [
   { title: ['Van voorbeelden naar neuronen', 'From examples to neurons'], sub: ['Van de dichtstbijzijnde buur naar gewichten en lagen', 'From nearest neighbours to weights and layers'], first: 'ai-dichtstbijzijnde-buur' },
   { title: ['Herkennen', 'Recognising'], sub: ['Herken lijnen en leer een netwerk jouw cijfer lezen', 'Recognise lines and teach a network to read your digit'], first: 'ai-plaatjes-herkennen' },
   { title: ['Taalmodellen en hun fouten', 'Language models and their mistakes'], sub: ['Voorspel tekst en ontdek waarom je antwoorden moet controleren', 'Predict text and find out why you must check answers'], first: 'ai-een-taalmodel' },
+  { title: ['AI om je heen', 'AI around you'], sub: ['Je tijdlijn, je spraakassistent, eerlijke voorbeelden, assistenten die zelf iets doen en waar AI rekent', 'Your feed, your voice assistant, fair examples, assistants that act and where AI calculates'], first: 'ai-wat-je-hierna-ziet' },
   { title: ['Verantwoord gebruiken en zelf maken', 'Use responsibly and make your own'], sub: ['Denk na over gevolgen en toets je eigen model', 'Consider the consequences and test your own model'], first: 'ai-ai-en-de-wereld' },
 ];
 export const AI_TECH_PARTS: typeof AI_PARTS = [

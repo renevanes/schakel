@@ -175,14 +175,15 @@ export const PAD_PROGRAMMA: Record<string, PadProgramma> = {
     doel: ['Je snapt hoe AI patronen leert, waarom het fouten maakt en hoe je een uitkomst eerlijk controleert.', 'You understand how AI learns patterns, why it makes mistakes and how to check a result fairly.'],
     kort: ['Eerst het verhaal: wat AI doet en waar het op draait. Dan voorspel, train en toets je zelf een model, ontdek je hoe beeldherkenning en taalmodellen werken en maak je een eigen herkenner.', 'First the story: what AI does and what it runs on. Then you predict, train and test a model yourself, find out how image recognition and language models work and make your own recogniser.'],
     intro: [
-      'Je begint met het verhaal: waar je AI elke dag tegenkomt, en dat het draait op dezelfde schakelaartjes als elke computer. Kan een computer ook jouw scheve 1 herkennen? Dat probeer je daarna met tekeningen van 0 en 1. Je leert eerst hoe een model voorbeelden gebruikt en waarom je andere tekeningen nodig hebt om het te toetsen. Daarna ontdek je hoe een neuron werkt, hoe netwerken beeld herkennen en hoe een taalmodel tekst aanvult. Je controleert uitkomsten en traint als eindproject een eigen herkenner.',
-      'You start with the story: where you meet AI every day, and that it runs on the same tiny switches as any computer. Can a computer recognise your crooked 1 too? Then you try it with drawings of 0 and 1. First, see how a model uses examples and why you need different drawings to test it. Then find out how a neuron works, how networks recognise images and how a language model continues text. You check results and train your own recogniser as a final project.',
+      'Je begint met het verhaal: waar je AI elke dag tegenkomt, en dat het draait op dezelfde schakelaartjes als elke computer. Kan een computer ook jouw scheve 1 herkennen? Dat probeer je daarna met tekeningen van 0 en 1. Je leert eerst hoe een model voorbeelden gebruikt en waarom je andere tekeningen nodig hebt om het te toetsen. Daarna ontdek je hoe een neuron werkt, hoe netwerken beeld herkennen en hoe een taalmodel tekst aanvult. Je ziet hoe je tijdlijn, je spraakassistent en AI-assistenten werken. Je controleert uitkomsten en traint als eindproject een eigen herkenner.',
+      'You start with the story: where you meet AI every day, and that it runs on the same tiny switches as any computer. Can a computer recognise your crooked 1 too? Then you try it with drawings of 0 and 1. First, see how a model uses examples and why you need different drawings to test it. Then find out how a neuron works, how networks recognise images and how a language model continues text. You see how your feed, your voice assistant and AI assistants work. You check results and train your own recogniser as a final project.',
     ],
     kun: [
       ['Vaste regels vergelijken met patronen die een model uit voorbeelden haalt.', 'Compare fixed rules with patterns a model learns from examples.'],
       ['Een model eerlijk toetsen met nieuwe tekeningen, en fouten verklaren.', 'Test a model fairly with new drawings and explain mistakes.'],
       ['Uitleggen hoe gewichten, neuronen en lagen samen een afbeelding herkennen.', 'Explain how weights, neurons and layers work together to recognise a picture.'],
       ['Uitleggen waarom een taalmodel een geloofwaardig maar fout antwoord kan geven, en het antwoord controleren.', 'Explain why a language model can give a plausible but wrong answer, and check the answer.'],
+      ['Uitleggen hoe je tijdlijn, spraakherkenning en een AI-assistent werken, en meten of een model eerlijk is voor iedereen.', 'Explain how your feed, speech recognition and an AI assistant work, and measure whether a model is fair to everyone.'],
       ['Een eigen herkenner trainen zonder privégegevens te delen, en uitleggen wat je toets wel en niet bewijst.', 'Train your own recogniser without sharing private data, and explain what your test does and does not prove.'],
     ],
     zo: [
@@ -196,7 +197,8 @@ export const PAD_PROGRAMMA: Record<string, PadProgramma> = {
       { titel: ['Een neuron laten leren', 'Train a neuron'], hoofdstuk: '10-3', les: 'ai-leren-van-voorbeelden' },
       { titel: ['Een herkenner', 'A recogniser'], hoofdstuk: '10-4', les: 'ai-een-cijferherkenner' },
       { titel: ['Een taalmodel controleren', 'Check a language model'], hoofdstuk: '10-5', les: 'ai-geheugen-en-verzinnen' },
-      { titel: ['Mijn eigen model', 'My own model'], hoofdstuk: '10-6', les: 'ai-eindproject' },
+      { titel: ['AI om je heen doorzien', 'See through the AI around you'], hoofdstuk: '10-6', les: 'ai-assistenten-die-zelf-doen' },
+      { titel: ['Mijn eigen model', 'My own model'], hoofdstuk: '10-7', les: 'ai-eindproject' },
     ],
     vragen: {
       '10-1': ['Wat doet AI eigenlijk, en waar draait het op?', 'What does AI actually do, and what does it run on?'],
@@ -204,7 +206,8 @@ export const PAD_PROGRAMMA: Record<string, PadProgramma> = {
       '10-3': ['Wat leert een model van voorbeelden?', 'What does a model learn from examples?'],
       '10-4': ['Hoe wordt een tekening een voorspelling?', 'How does a drawing become a prediction?'],
       '10-5': ['Waarom is een vloeiende zin niet altijd een goed antwoord?', 'Why is a fluent sentence not always a good answer?'],
-      '10-6': ['Wat blijkt uit de toets van je eigen model?', 'What does the test of your own model show?'],
+      '10-6': ['Waar kom je AI elke dag tegen, en wie houdt het eerlijk en veilig?', 'Where do you meet AI every day, and who keeps it fair and safe?'],
+      '10-7': ['Wat blijkt uit de toets van je eigen model?', 'What does the test of your own model show?'],
     },
   },
   samenstellen: {
