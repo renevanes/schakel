@@ -2917,7 +2917,6 @@ export const ui: Record<string, string> = {
   "onderdelen": "parts",
   "Volgend hoofdstuk: ": "Next chapter: ",
   "volgt": "coming",
-  "Hoofdroute": "Main route",
   "Extra routes": "Extra routes",
   "Oefenen": "Practice",
   "Extra routes: ": "Extra routes: ",
