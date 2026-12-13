@@ -777,7 +777,6 @@ export const ui: Record<string, string> = {
   'Wat heb ik nodig om te beginnen?': "What do I need to start?",
   'De eerste twee lessen en al het proberen op het scherm kun je doen zonder iets te kopen.': "You can do the first two lessons and all the trying on the screen without buying anything.",
   'Gebruik alleen batterijen of een USB-voeding van 5 volt. Nooit het stopcontact. Ben je jonger dan 12? Bouw dan samen met een volwassene. Sluit de voeding altijd als laatste aan.': "Only use batteries or a 5 volt USB power supply. Never a wall socket. Are you younger than 12? Then build together with a grown-up. Always connect the power supply last.",
-  'Schakel bèta ': "Schakel beta ",
   'Wat is er nieuw': "What is new",
   'Over Schakel': "About Schakel",
   'Knop ingedrukt. Het lampje brandt.': "Button pressed. The light is on.",

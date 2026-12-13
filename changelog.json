@@ -1,5 +1,12 @@
 [
   {
+    "version": "0.167",
+    "date": "2026-12-13",
+    "changes": [
+      "Het versienummer staat nu naast Bèta bovenaan. Onderaan staat alleen het hoofdmenu; Wat is er nieuw en Over Schakel blijven te vinden onder Meer."
+    ]
+  },
+  {
     "version": "0.166",
     "date": "2026-12-12",
     "changes": [
