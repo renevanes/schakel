@@ -685,8 +685,7 @@ document.documentElement.lang = lang;
 document.querySelectorAll<HTMLElement>('[data-t]').forEach((el) => { el.textContent = t(el.textContent ?? ''); });
 $('.tabs').setAttribute('aria-label', t('Hoofdmenu'));
 const me = $<HTMLAnchorElement>('#head-me');
-/* Vaste voettekst onder elke pagina: de versie en de weg naar het nieuws en de uitleg over Schakel. */
-$('#foot').innerHTML = '<a href="#nieuw">' + uiIcon('versie') + t('Schakel bèta ') + VERSION + '</a> · <a href="#nieuw">' + uiIcon('nieuw') + t('Wat is er nieuw') + '</a> · <a href="#over">' + uiIcon('over') + t('Over Schakel') + '</a>';
+$('#head-version').textContent = VERSION;
 document.querySelectorAll<HTMLElement>('.tabs a').forEach((a) => { a.insertAdjacentHTML('afterbegin', uiIcon(({ leren: 'bouwen', theorie: 'leren' } as Record<string, string>)[a.dataset.tab ?? ''] ?? a.dataset.tab ?? '')); });
 const searchButton = $('#head-search');
 searchButton.innerHTML = icon('search');
