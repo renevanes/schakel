@@ -1,1 +1,0 @@
-De onderste navigatiebalk is lager en heeft meer contrast. Je huidige tab is ook te herkennen aan een onderstreept label. Bij grotere tekst blijven de lange labels op smalle schermen op één regel.
