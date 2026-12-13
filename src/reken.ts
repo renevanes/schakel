@@ -143,7 +143,7 @@ const keer: Widget = {
         lamps(toLamps(count, 4), { color: GREEN, label: t('teller'), pad: 4 }) + '<hr>' +
         lamps(toLamps(result, 8), { color: YELLOW, label: '=' });
       root.querySelector('[data-btns]')!.innerHTML = '<button type="button" class="btn primary" data-add' + (count ? '' : ' disabled') + '>' + icon('plus') + t('Tel op') + '</button>' +
-        '<button type="button" class="btn" data-shift' + (result && result < 128 ? '' : ' disabled') + '>' + icon('back') + t('Schuif naar links (× 2)') + '</button>' +
+        '<button type="button" class="btn" data-shift' + (result && result < 128 ? '' : ' disabled') + '>' + icon('back') + t('Links (× 2)') + '</button>' +
         '<button type="button" class="btn" data-reset>' + icon('again') + t('Opnieuw') + '</button>';
       say(root, shifted ? adds[0] + ' = <b>' + result + '</b>' : (adds.length ? adds.join(' + ') + ' = ' : '0 = ') + '<b>' + result + '</b>' + (!count && adds.length ? ' · ' + a + ' × ' + b + ' = ' + result : count ? ' · ' + count + t(' keer nog optellen') : ''));
       focusOn(root, focus);
@@ -180,7 +180,7 @@ const delen: Widget = {
         lamps(toLamps(left, 4), { color: YELLOW, label: t('over') }) +
         lamps(toLamps(count, 4), { color: GREEN, label: t('teller') });
       root.querySelector('[data-btns]')!.innerHTML = '<button type="button" class="btn primary" data-sub' + (fits() ? '' : ' disabled') + '>' + icon('minus') + t('Haal eraf') + '</button>' +
-        '<button type="button" class="btn" data-shift' + (left ? '' : ' disabled') + '>' + icon('next') + t('Schuif naar rechts (÷ 2)') + '</button>' +
+        '<button type="button" class="btn" data-shift' + (left ? '' : ' disabled') + '>' + icon('next') + t('Rechts (÷ 2)') + '</button>' +
         '<button type="button" class="btn" data-reset>' + icon('again') + t('Opnieuw') + '</button>';
       const line = steps.length > 1 ? steps[0] + steps.slice(1).map(() => ' − ' + b).join('') + ' = ' + left : String(left);
       say(root, fell !== null ? t('Geschoven: ') + '<b>' + left + '</b> ' + t('rest') + ' <b>' + fell + '</b>' :

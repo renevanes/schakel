@@ -73,7 +73,7 @@ export const TAAL_WIDGETS: Record<string, Widget> = {
     },
   },
   temperatuur: {
-    html: () => '<label class="field pc-range"><span>' + t('Temperatuur') + ': <b data-tv></b></span><input type="range" min="0" max="' + (TEMPS.length - 1) + '" step="1" value="2" data-temp></label><div data-probs></div><div class="row"><button type="button" class="btn primary" data-roll>' + icon('again') + t('Maak de zin vijf keer af') + '</button></div><ol class="ai-rolls" data-rolls></ol><p data-say role="status"></p>',
+    html: () => '<label class="field pc-range"><span>' + t('Temperatuur') + ': <b data-tv></b></span><input type="range" min="0" max="' + (TEMPS.length - 1) + '" step="1" value="2" data-temp></label><div data-probs></div><div class="row"><button type="button" class="btn primary" data-roll>' + icon('again') + t('Vijf keer afmaken') + '</button></div><ol class="ai-rolls" data-rolls></ol><p data-say role="status"></p>',
     mount: (root, done) => {
       const input = root.querySelector<HTMLInputElement>('[data-temp]')!;
       let round = 0, same = false, varied = false;

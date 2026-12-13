@@ -46,18 +46,22 @@ const copy = (text: string, msg: HTMLElement, box: HTMLTextAreaElement, ok: stri
  * De Startpagina (keuzes Rene, 9 dec 2026): brede boodschap "ontdek hoe techniek werkt door het zelf te bouwen",
  * de paden als kaarten met een plaatje, en één duidelijke eerste stap. Wie al bezig is, ziet eerst Ga verder.
  */
+/** Wat je hierna doet staat als gewone tekst boven de knop; de knop zelf zegt alleen Begin of Ga verder (Rene, 13 dec 2026: geen lange zinnen in knoppen). */
+const nextUp = (title: string, extra = '', thumb = ''): string => '<p class="next-up">' + thumb + '<span><small>' + t('Volgende les') + '</small><b>' + title + '</b>' + extra + '</span></p>';
+const goOn = (href: string, label: string): string => '<a class="btn primary" href="' + href + '">' + btnIcon('play') + label + '</a>';
+
 export function renderHome(): void {
   const lamp = C.lessons.find(l => l.slug === 'de-seinlamp')!;
   const busy = Object.keys(store.started ?? {}).length > 0 || doneCount() > 0;
   const now = currentPath(C, store), np = pathProgress(C, store, now), next = np.next ?? pathItems(C, now)[0];
   const welcome = busy ? '<section class="card stack welcome pad-' + now.key + '"><p class="kicker">' + t('Welkom terug') + '</p><div class="path-head">' + ring(np.share, progressLine(np), now.key) + '<span><b>' + now.title + '</b><small>' + progressLine(np) + '</small></span></div>' +
-    '<div class="row"><a class="btn primary go-on" href="' + next.href + '">' + btnIcon('play') + '<span class="resume"><small>' + t('Ga verder') + '</small>' + next.title + '</span></a><a class="btn" href="#leren">' + btnIcon('list') + t('Alle paden') + '</a></div></section>' : '';
+    nextUp(next.title) + '<div class="row">' + goOn(next.href, t('Ga verder')) + '<a class="btn" href="#leren">' + btnIcon('list') + t('Alle paden') + '</a></div></section>' : '';
   const facts: [string, string][] = [['star', t('Gratis')], ['user', t('Zonder account')], ['save', t('Werkt ook zonder internet')], ['bulb', t('Vanaf 8 jaar')]];
   view.innerHTML = welcome +
     '<section class="hero2"><div class="hero2-text stack"><p class="landing-kicker">' + t('Schakel · leren door te bouwen') + '</p>' +
       '<h1>' + t('Ontdek hoe techniek werkt, door het zelf te bouwen') + '</h1>' +
       '<p class="hero2-lead">' + t('Lampjes, knoppen, een robotauto, een slim plantje en een echte computer. Je probeert alles eerst op je scherm. Daarna bouw je het echt, stap voor stap.') + '</p>' +
-      '<div class="row hero2-cta"><button type="button" class="btn primary" data-scroll="paden">' + btnIcon('next') + t('Kies wat je wilt maken') + '</button><a class="btn" href="#verhaal-wat-doet-een-computer">' + btnIcon('play') + t('Begin meteen met les 1') + '</a></div>' +
+      '<div class="row hero2-cta"><button type="button" class="btn primary" data-scroll="paden">' + btnIcon('next') + t('Kies een pad') + '</button><a class="btn" href="#verhaal-wat-doet-een-computer">' + btnIcon('play') + t('Start les 1') + '</a></div>' +
       '<ul class="facts">' + facts.map(([ic, x]) => '<li>' + btnIcon(ic) + x + '</li>').join('') + '</ul></div>' +
       '<figure class="landing-bench hero2-try"><p class="try-label">' + t('Probeer het meteen') + '</p><div id="lamp-preview"></div><figcaption><b>' + lamp.title + '</b><button type="button" class="btn" id="lamp-switch" aria-pressed="false">' + btnIcon('power') + t('Druk op de knop') + '</button><span id="lamp-result" aria-live="polite"></span></figcaption></figure></section>' +
     '<section class="stack" id="paden"><h2 class="sec-title">' + t('Kies je pad') + '</h2><p class="sec-lead">' + t('Zes paden, elk met lessen die op elkaar voortbouwen. Weet je het niet? Begin met Computer bouwen: daar leer je hoe alles werkt.') + '</p>' +
@@ -130,7 +134,7 @@ export function renderLearn(): void {
     '<section class="stack"><h1>' + t('Lessen') + '</h1><p class="lead">' + t('Kies een pad. Elk pad is een rij lessen die op elkaar voortbouwen. Bij elke les zie je hoe ver je bent: bezig, klaar of echt gebouwd.') + '</p></section>' +
     '<a class="level-row" href="#niveau">' + btnIcon(LEVELS.find((x) => x.key === levelOf(store.level))!.icon) + '<span>' + t('Uitleg: ') + '<b>' + levelName(levelOf(store.level)) + '</b> · ' + t('wissel in elke les') + '</span><span class="level-change">' + t('Wijzig') + '</span></a>' +
     '<section class="card stack path-now pad-' + now.key + '"><p class="kicker">' + t('Je pad nu') + '</p><div class="path-head">' + ring(np.share, progressLine(np), now.key) + '<span><b>' + now.title + '</b><small>' + progressLine(np) + '</small></span></div>' +
-    '<div class="row"><a class="btn primary go-on" href="' + next.href + '">' + btnIcon('play') + '<span class="resume"><small>' + (np.done || np.started ? t('Ga verder') : t('Begin')) + '</small>' + next.title + '</span></a><a class="btn" href="#pad-' + now.key + '">' + btnIcon('list') + t('Alle lessen van dit pad') + '</a></div></section>' +
+    nextUp(next.title) + '<div class="row">' + goOn(next.href, np.done || np.started ? t('Ga verder') : t('Begin')) + '<a class="btn" href="#pad-' + now.key + '">' + btnIcon('list') + t('Alle lessen') + '</a></div></section>' +
     '<section class="stack"><h2>' + t('Alle paden') + '</h2><ul class="path-cards">' + PATHS.map((p) => pathCard(p)).join('') + '</ul></section>' +
     monthCard() +
     '<section class="stack"><h2>' + t('Oefenen en proberen') + '</h2><ul class="tiles">' +
@@ -345,8 +349,8 @@ export function renderPath(key: string, selected?: number): void {
     fact('book', pr.total + t(' lessen')) + fact('clock', t('ongeveer ') + hours + t(' uur')) + fact('screen', t('Alles kan eerst op je scherm')) + (spend ? '<li><a href="#spullen-' + p.key + '">' + btnIcon('cart') + '<span>' + t('Alle spullen: ongeveer ') + euro(Math.round(spend)) + '</span></a></li>' : '') + '</ul></div>' +
     '<div class="ph-go"><div class="path-head">' + ring(pr.share, progressLine(pr), p.key) + '<span><b>' + progressLine(pr) + '</b>' +
     (pr.extra.total ? '<small>' + t('Extra routes: ') + pr.extra.done + t(' van ') + pr.extra.total + t(' klaar') + '</small>' : '') + '</span></div>' +
-    '<a class="btn primary big next-lesson" href="' + next.href + '">' + itemThumb(p, next) + btnIcon('play') + '<span><small>' + (resume ? t('Ga verder waar je was') : pr.done || pr.started ? t('Ga verder') : t('Begin')) + '</small>' + next.title + '</span>' +
-    (resume ? '<span class="next-at">' + store.at![next.slug].n + t(' van ') + store.at![next.slug].of + '</span>' : '') + '</a></div></section>';
+    nextUp(next.title, resume ? '<small>' + t('Stap ') + store.at![next.slug].n + t(' van ') + store.at![next.slug].of + '</small>' : '', itemThumb(p, next)) +
+    goOn(next.href, resume || pr.done || pr.started ? t('Ga verder') : t('Begin')) + '</div></section>';
   /* De reis: de mijlpalen van het pad als strook. Een mijlpaal is gehaald als zijn hoofdstuk af is. Tik erop en dat hoofdstuk gaat open. */
   const stops = (g?.reis ?? []).map((r) => ({ r, tab: tabs.find((x) => x.id === r.hoofdstuk), item: items.find((x) => x.slug === r.les) })).filter((x) => x.tab && x.item);
   const nowStop = stops.findIndex((x) => x.tab!.done < x.tab!.total);
@@ -355,7 +359,7 @@ export function renderPath(key: string, selected?: number): void {
       return '<li><button type="button" class="reis-stop' + (done ? ' is-done' : n === nowStop ? ' is-now' : '') + '" data-reis="' + x.tab!.id + '">' + itemThumb(p, x.item!) +
         '<span class="reis-n">' + btnIcon(done ? 'check' : 'star') + t('Mijlpaal ') + (n + 1) + '</span><b>' + wd(x.r.titel) + '</b></button></li>'; }).join('') + '</ol></section>' : '';
   const intro = g ? '<section class="card stack programme programme-short pad-' + p.key + '"><h2>' + t('Wat je leert') + '</h2><p>' + (g.kort ? wd(g.kort) : wd(g.intro)) + '</p>' +
-    '<div class="row"><a class="btn" href="#over-' + p.key + '">' + btnIcon('book') + t('Lees meer over dit pad') + '</a>' + (spend ? '<a class="btn" href="#spullen-' + p.key + '">' + btnIcon('cart') + t('Alle spullen') + '</a>' : '') + '</div></section>' : '';
+    '<div class="row"><a class="btn" href="#over-' + p.key + '">' + btnIcon('book') + t('Over dit pad') + '</a>' + (spend ? '<a class="btn" href="#spullen-' + p.key + '">' + btnIcon('cart') + t('Alle spullen') + '</a>' : '') + '</div></section>' : '';
   const extraLink = (href: string, ic: string, text: string) => '<a class="pill" href="' + href + '">' + btnIcon(ic) + text + '</a>';
   const extras = '<nav class="path-extras" aria-label="' + t('Meer bij dit pad') + '">' + stampLine(p) +
     (p.key === 'computer' ? extraLink('#stad', 'grid', t('Schakelstad')) : '') +
@@ -451,7 +455,7 @@ export function renderPathInfo(key: string, tab: 'leer' | 'spullen'): void {
     '<ul class="kit-items">' + k.items.map((i) => { const part = C.parts[i.part]; return '<li><b>' + i.n + ' ×</b><span>' + part.name + '</span></li>'; }).join('') + '</ul></section>';
   view.innerHTML = head + '<div class="card stack kit-sum"><p>' + t('Alles wat je nodig hebt om dit pad met echte onderdelen te bouwen, per hoofdstuk. Wat al in een eerder hoofdstuk zat, staat er niet nog een keer bij. Wat elk onderdeel doet, lees je bij Bestellen. Op je scherm kun je alles gratis doen.') + '</p>' +
     '<p class="kit-total"><b>' + t('Hoofdroute samen ongeveer ') + euro(sum(main)) + '</b> · ' + t('zonder verzendkosten') + (open ? ' · ' + t('sommige prijzen staan bij de winkel') : '') + '</p>' +
-    '<div class="row"><button type="button" class="btn primary" data-kit-order>' + btnIcon('cart') + t('Alles op mijn bestellijst') + '</button><a class="btn" href="#bestellen">' + btnIcon('next') + t('Naar Bestellen') + '</a></div></div>' +
+    '<div class="row"><button type="button" class="btn primary" data-kit-order>' + btnIcon('cart') + t('Alles op mijn lijst') + '</button><a class="btn" href="#bestellen">' + btnIcon('next') + t('Naar Bestellen') + '</a></div></div>' +
     main.map(box).join('') + (more.length ? '<h2 class="kit-extra">' + t('Extra routes') + '</h2><p>' + t('Alleen nodig als je ook de extra routes bouwt. Samen ongeveer ') + euro(sum(more)) + '.</p>' + more.map(box).join('') : '') + '</section>';
   view.querySelector<HTMLButtonElement>('[data-kit-order]')!.onclick = (e) => {
     store.order = [...new Set([...store.order, ...main.flatMap((k) => k.lessons)])];
@@ -488,7 +492,7 @@ export function renderProgress(reset = false): void {
     }).join('') + '</ul></section>' +
     '<section class="card stack"><p class="total"><span>' + done.length + t(' van ') + C.lessons.length + t(' lessen klaar') + '</span></p><div class="bar"><i style="width:' + (done.length / C.lessons.length) * 100 + '%"></i></div>' +
     '<ul class="plain">' + C.chapters.filter((c) => chapterLessons(c.id).length).map((ch) => { const ls = chapterLessons(ch.id); return '<li>' + ch.title + ': ' + ls.filter((l) => store.done[l.slug]).length + t(' van ') + ls.length + '</li>'; }).join('') + '</ul>' +
-    '<div class="row"><a class="btn primary" href="#les-' + nextLesson().id + '">' + (done.length ? t('Ga verder: ') : t('Begin: ')) + nextLesson().title + '</a></div></section>' +
+    nextUp(nextLesson().title) + '<div class="row">' + goOn('#les-' + nextLesson().id, done.length ? t('Ga verder') : t('Begin')) + '</div></section>' +
     '<section class="card stack"><h2>' + t('Dit heb je gedaan') + '</h2>' + (done.length ? '<ul class="plain">' + done.map((l) => '<li><a href="#les-' + l.id + '">' + l.title + '</a></li>').join('') + '</ul>' : '<p class="note">' + t('Nog niets. Na je eerste les staat hier wat je gemaakt hebt.') + '</p>') + '</section>' +
     '<section class="card stack"><h2>' + t('Woorden die je kent') + '</h2>' + (words.length ? '<div class="row">' + words.map((w) => '<button class="term" type="button" data-term="' + w + '">' + C.glossary[w].t + '</button>').join('') + '</div>' : '<p class="note">' + t('Na elke les komen hier de woorden bij die je geleerd hebt.') + '</p>') + '</section>' +
     '<section class="card stack"><h2>' + t('Meenemen naar een ander toestel') + '</h2><p class="note">' + t('Maak hier een code en vul die in op je andere toestel. Je voortgang, je bestellijst en wat je al in huis hebt gaan mee.') + '</p>' +
@@ -589,7 +593,7 @@ export function renderOrder(): void {
             : g.shop === noShop ? '' : '<button class="btn" type="button" data-ordered="' + esc(g.shop) + '">' + btnIcon('check') + t('Ik heb hier besteld') + '</button>') + '</div></details>';
       }).join('') +
       (arrived().length ? '<p class="note">' + t('Binnen: ') + arrived().map(([s, o]) => s + ' (' + dateText(o.at, lang, true) + ')').join(', ') + '.</p>' : '') +
-      '<p class="note">' + t('Richtprijzen inclusief btw. Bij elk onderdeel staat wanneer de prijs is nagekeken. Verzendkosten zijn de goedkoopste manier naar een adres in Nederland.') + (open ? ' ' + open + (open === 1 ? t(' onderdeel heeft') : t(' onderdelen hebben')) + t(' nog geen prijs.') : '') + '</p><div class="row"><button class="btn" type="button" id="ocopy">' + btnIcon('copy') + t('Kopieer de hele bestellijst') + '</button></div><p class="say" id="omsg" aria-live="polite"></p><textarea class="search" id="otext" rows="8" readonly hidden></textarea>';
+      '<p class="note">' + t('Richtprijzen inclusief btw. Bij elk onderdeel staat wanneer de prijs is nagekeken. Verzendkosten zijn de goedkoopste manier naar een adres in Nederland.') + (open ? ' ' + open + (open === 1 ? t(' onderdeel heeft') : t(' onderdelen hebben')) + t(' nog geen prijs.') : '') + '</p><div class="row"><button class="btn" type="button" id="ocopy">' + btnIcon('copy') + t('Kopieer de lijst') + '</button></div><p class="say" id="omsg" aria-live="polite"></p><textarea class="search" id="otext" rows="8" readonly hidden></textarea>';
   };
   const arrived = () => Object.entries(store.orders ?? {}).filter(([, o]) => o.status === 'binnen');
   const summary = (): string => {

@@ -28,3 +28,15 @@ describe('knoppen in verhouding', () => {
     expect(css).toMatch(/:is\(\.btn, \.pill, \.chip, \.letters button\) \.icon \{ width: 20px; height: 20px; \}/);
   });
 });
+
+describe('korte knopteksten', () => {
+  const src = readdirSync('src').filter((f) => f.endsWith('.ts')).map((f) => [f, readFileSync('src/' + f, 'utf8')] as const);
+  it('zet in een knop hooguit vier woorden en 24 tekens (Rene, 13 dec 2026)', () => {
+    const re = /class="btn[^"]*"[^>]*>' \+ (?:(?:btnIcon|icon)\('[^']*'\) \+ )?t\('([^']*)'\)\s*\+\s*'<\/(?:a|button)>/g;
+    const long = src.flatMap(([f, s]) => [...s.matchAll(re)].map((m) => m[1]).filter((x) => x.trim().split(/\s+/).length > 4 || x.length > 24).map((x) => f + ': ' + x));
+    expect(long).toEqual([]);
+  });
+  it('zet geen lesnaam of chipnaam in een knop: die staat als tekst erboven', () => {
+    for (const [f, s] of src) expect(s, f).not.toMatch(/t\('(?:Ga verder|Begin): '\)|t\('Alles over de '\)|class="resume"/);
+  });
+});

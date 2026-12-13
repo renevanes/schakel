@@ -7,7 +7,6 @@
 .lthumb .lthumb-real svg { width: 18px; height: 18px; }
 /* In een lijst bewegen de tekeningen alleen bij de les die je nu doet, of als je er met de muis op staat. */
 .path a:not(.is-next):not(:hover) .lthumb .ta, .path a:not(.is-next):not(:hover) .lthumb .ta * { animation: none; }
-.next-lesson .lthumb.wide { flex: none; border-color: transparent; }
 @media (min-width: 900px) {
   .lthumb.wide { width: 120px; height: 60px; }
   .path a:has(> .lthumb.wide) { grid-template-columns: 120px 1fr; }
