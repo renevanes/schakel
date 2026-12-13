@@ -1,3 +1,0 @@
-Knoppen hebben nu een korte tekst, zoals Ga verder of Begin; de naam van de volgende les staat als gewone tekst boven de knop.
-In een les die je al begonnen bent staat boven Ga verder waar je was.
-Lange knopteksten zijn overal ingekort, bijvoorbeeld Over dit pad, Alle lessen, Start les 1 en Meer over dit blokje.
