@@ -5,6 +5,8 @@
  */
 import type { PcLesson, Words } from './pc-lessen';
 import { AI_NIVEAUS } from './ai-niveaus';
+import { AI_START, AI_VERHAAL_LESSONS } from './ai-verhaal';
+export { AI_START };
 
 /** Het hoofdstuk van het pad. Bouwlessen met dit hoofdstuk (zoals Het neuron) staan tussen de kijklessen in. */
 export const AI_CHAPTER_ID = 10;
@@ -627,6 +629,7 @@ const TECH = [
   'ai-leren-met-beloning', 'ai-plaatjes-maken-uit-ruis', 'ai-ai-laat-programmeren',
 ];
 const MAIN = [
+  AI_START, 'ai-verhaal-van-schakelaar-tot-neuron', 'ai-verhaal-jouw-reis',
   AI_FIRST, 'ai-wat-is-ai', 'ai-oefenen-en-toetsen', 'ai-slim-en-veilig',
   'ai-dichtstbijzijnde-buur', 'ai-een-beslisboom', 'ai-een-neuron', 'ai-leren-van-voorbeelden',
   'ai-lagen-van-neuronen', 'ai-plaatjes-herkennen', 'ai-een-cijferherkenner',
@@ -635,13 +638,15 @@ const MAIN = [
 ];
 /* Teksten per niveau uit ai-niveaus.ts; wat hier al staat, wint. */
 for (const l of AI_CONTENT) for (const [i, lv] of Object.entries(AI_NIVEAUS[l.slug] ?? {})) { const c = l.cards[+i]; if (c) c.levels = { ...lv, ...c.levels }; }
-const get = (slugs: string[]): PcLesson[] => slugs.map((slug) => AI_CONTENT.find((l) => l.slug === slug)!);
+const ALL = [...AI_VERHAAL_LESSONS, ...AI_CONTENT];
+const get = (slugs: string[]): PcLesson[] => slugs.map((slug) => ALL.find((l) => l.slug === slug)!);
 export const AI_MAIN_LESSONS = get(MAIN);
 export const AI_TECH_LESSONS = get(TECH);
 /** Ook verplaatste lessen komen via hun ongewijzigde adres tevoorschijn. */
-export const AI_LESSONS = [...AI_CONTENT, ...SOFTWARE_LESSONS];
+export const AI_LESSONS = [...ALL, ...SOFTWARE_LESSONS];
 
 export const AI_PARTS: { title: Words; sub: Words; first: string }[] = [
+  { title: ['Het verhaal', 'The story'], sub: ['Drie korte lessen zonder spullen: wat AI doet, waar het op draait en je reis', 'Three short lessons without parts: what AI does, what it runs on and your journey'], first: AI_START },
   { title: ['Eerst proberen en toetsen', 'Try and test first'], sub: ['Voorspel, train en toets met aparte voorbeelden. Controleer de uitkomst en deel geen privégegevens.', 'Predict, train and test with separate examples. Check the result and do not share private data.'], first: AI_FIRST },
   { title: ['Van voorbeelden naar neuronen', 'From examples to neurons'], sub: ['Van de dichtstbijzijnde buur naar gewichten en lagen', 'From nearest neighbours to weights and layers'], first: 'ai-dichtstbijzijnde-buur' },
   { title: ['Herkennen', 'Recognising'], sub: ['Herken lijnen en leer een netwerk jouw cijfer lezen', 'Recognise lines and teach a network to read your digit'], first: 'ai-plaatjes-herkennen' },

@@ -778,7 +778,43 @@ const VERHAAL: Record<string, Art[]> = {
   ],
 };
 
-const CARDS: Record<string, Art[]> = { ...DIEP, ...NET, ...AI, ...PC, ...REKEN, ...VERHAAL };
+/* Het verhaal van het AI-pad: AI om je heen, van schakelaartje tot neuron, en de reis. */
+const phone = (x: number, y: number, inner: string): string => '<rect x="' + (x - 22) + '" y="' + (y - 38) + '" width="44" height="76" rx="8" class="part"/><rect x="' + (x - 17) + '" y="' + (y - 30) + '" width="34" height="56" rx="3" class="screen"/>' + inner;
+const AI_VERHAAL: Record<string, Art[]> = {
+  'ai-verhaal-overal': [
+    [['Gezicht, ondertitels, de volgende video, vertalen, chatten: overal zit AI.', 'Face, subtitles, the next video, translating, chatting: AI is everywhere.'],
+      phone(40, 60, '<circle cx="40" cy="52" r="9" class="case"/><path d="M33 72q7-8 14 0" class="w fine"/>') +
+      phone(120, 60, '<rect x="105" y="36" width="30" height="20" rx="2" class="code"/><path d="M107 66h26M110 72h20" class="w fine"/>') +
+      phone(200, 60, '<rect x="186" y="38" width="22" height="10" rx="4" class="code"/><rect x="192" y="54" width="22" height="10" rx="4" class="part"/><rect x="186" y="70" width="18" height="8" rx="4" class="code"/>')],
+    [['Iets nieuws erin, het best passende antwoord eruit: AI raadt.', 'Something new in, the best fitting answer out: AI guesses.'],
+      '<circle cx="40" cy="60" r="20" class="case"/><circle cx="34" cy="55" r="3" class="paper"/><circle cx="46" cy="55" r="3" class="paper"/>' + '<path d="M66 60h30" class="arrow"/>' +
+      '<rect x="100" y="38" width="56" height="44" rx="6" class="code"/>' + tx(128, 66, L('model', 'model'), 'mid small codetx') + '<path d="M160 60h22" class="arrow"/>' + tx(212, 56, L('jij?', 'you?'), 'mid small') + tx(212, 74, '93%', 'mid small')],
+    [['Onder de motorkap: getallen keer gewichten, opgeteld.', 'Under the hood: numbers times weights, added up.'],
+      tx(120, 44, L('0,8 × 2 + 0,1 × −1 + 1 × 0,5', '0.8 × 2 + 0.1 × −1 + 1 × 0.5'), 'mid small') + tx(120, 72, L('= 2,0', '= 2.0'), 'mid big') + tx(120, 104, L('miljarden keren per seconde', 'billions of times per second'), 'mid small')],
+  ],
+  'ai-verhaal-van-schakelaar-tot-neuron': [
+    [['Dezelfde stroomdeurtjes als in elke computer, alleen miljarden.', 'The same valves as in any computer, only billions.'],
+      '<rect x="70" y="20" width="100" height="80" rx="6" class="part"/>' + Array.from({ length: 6 }, (_, i) => '<path d="M' + (78 + i * 17) + ' 20V10M' + (78 + i * 17) + ' 100V110" class="w fine"/>').join('') +
+      Array.from({ length: 24 }, (_, i) => '<rect x="' + (80 + (i % 6) * 14) + '" y="' + (32 + Math.floor(i / 6) * 15) + '" width="8" height="8" rx="1" class="pixel' + (i % 3 ? ' on' : '') + '"/>').join('')],
+    [['Een neuron telt de stemmen: twee van de drie is genoeg.', 'A neuron counts the votes: two out of three is enough.'],
+      [1, 1, 0].map((v, i) => wire('M30 ' + (28 + i * 32) + 'L106 60', v ? 'hot' : '') + tx(16, 32 + i * 32, String(v), 'small')).join('') +
+      '<circle cx="128" cy="60" r="22" class="part"/>' + tx(128, 66, '2', 'mid big') + wire('M150 60H186', 'hot') + lamp(200, 60, true, 12) + tx(128, 104, L('som 2 ≥ drempel 2', 'sum 2 ≥ threshold 2'), 'mid small')],
+    [['Na een fout schuift elk gewicht een stukje.', 'After a mistake every weight moves a little.'],
+      turns([0.6, 1.0, 1.4].map((g) => '<path d="M30 60H210" class="w fine"/><circle cx="' + (30 + g * 100) + '" cy="60" r="9" class="code"/>' + tx(30 + g * 100, 90, L('gewicht ', 'weight ') + String(g).replace('.', L(',', '.')), 'mid small') + tx(120, 30, L('fout → schuif', 'mistake → move'), 'mid small')))],
+  ],
+  'ai-verhaal-jouw-reis': [
+    [['Van twee cijfers tot je eigen model.', 'From two digits to your own model.'],
+      [L('0 en 1', '0 and 1'), L('neuron', 'neuron'), L('beeld', 'image'), L('taal', 'language'), L('jouw model', 'your model')].map((x, i) => '<rect x="' + (40 + i * 8) + '" y="' + (96 - i * 20) + '" width="' + (160 - i * 16) + '" height="18" rx="4" class="part"/>' + tx(120, 109 - i * 20, x, 'mid small')).join('')],
+    [['Alle proefjes op je scherm; een prikbord kan erbij.', 'All experiments on your screen; a board is optional.'],
+      '<rect x="20" y="24" width="100" height="66" rx="6" class="screen"/>' +
+      [0, 1, 2].map((i) => '<circle cx="44" cy="' + (38 + i * 18) + '" r="5" class="part"/><path d="M49 ' + (38 + i * 18) + 'L90 56" class="w fine"/>').join('') + '<circle cx="96" cy="56" r="8" class="code"/>' +
+      '<rect x="140" y="40" width="84" height="48" rx="4" class="part"/>' + Array.from({ length: 5 }, (_, i) => '<circle cx="' + (152 + i * 15) + '" cy="64" r="2.5" class="pinhead"/>').join('') + lamp(196, 30, true, 8)],
+    [['Uitleg, proberen, testen, klaar.', 'Explain, try, test, done.'],
+      [L('uitleg', 'explain'), L('proberen', 'try'), L('testen', 'test'), L('klaar', 'done')].map((x, i) => '<circle cx="' + (36 + i * 56) + '" cy="56" r="14" class="part"/>' + tx(36 + i * 56, 61, String(i + 1), 'mid small') + tx(36 + i * 56, i % 2 ? 100 : 86, x, 'mid small')).join('') + '<path d="M50 56h28M106 56h28M162 56h28" class="w fine"/>'],
+  ],
+};
+
+const CARDS: Record<string, Art[]> = { ...DIEP, ...NET, ...AI, ...PC, ...REKEN, ...VERHAAL, ...AI_VERHAAL };
 export function lessonArt(slug: string, n: number): string {
   const a = CARDS[slug]?.[n];
   return a ? artFigure(lang === 'en' ? a[0][1] : a[0][0], a[1]) : '';
