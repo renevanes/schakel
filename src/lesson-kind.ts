@@ -12,6 +12,14 @@ const kinds = {
   klaar: ['next', () => t('Afronding')],
 } as const;
 export type LessonKind = keyof typeof kinds;
+/**
+ * De keuze Met alle uitleg of Meteen proberen aan het lesbegin (Rene, 13 dec 2026): niet als twee grote knoppen in beeld,
+ * maar achter een klein knopje Meer dat uitschuift. Gekozen is gekozen: de lijst klapt daarna weer dicht.
+ */
+export const paceChoice = (now: 'rustig' | 'snel', fast: string): string =>
+  '<details class="pace-more"><summary>' + icon('down', 'ic chev') + t('Meer') + '</summary><div class="pace-toggle" role="group" aria-label="' + t('Hoe wil je beginnen?') + '">' +
+  '<button type="button" data-pace="rustig" aria-pressed="' + (now === 'rustig') + '">' + icon('book') + t('Met alle uitleg') + '</button>' +
+  '<button type="button" data-pace="snel" aria-pressed="' + (now === 'snel') + '">' + icon('next') + fast + '</button></div></details>';
 export const kindName = (kind: LessonKind): string => kinds[kind][1]();
 export const kindTag = (kind: LessonKind, name?: string): string =>
   '<span class="lesson-kind kind-' + kind + '">' + icon(kinds[kind][0]) + (name ?? kindName(kind)) + '</span>';

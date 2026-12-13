@@ -1,5 +1,5 @@
 /**
- * Van opdracht tot AI: kijklessen van jouw computer naar software, besturingssystemen en kunstmatige intelligentie.
+ * Hoe AI leert, van een eerste herkenner tot taalmodellen. De softwarebrug staat apart bij Computer bouwen.
  * Elke les heeft uitleg, één proefje op het scherm en vragen, net als Van jouw computer naar je laptop (pc-lessen.ts).
  * Het doel is snappen hoe het werkt, en AI het programmeren te laten doen terwijl jij controleert.
  */
@@ -7,9 +7,14 @@ import type { PcLesson, Words } from './pc-lessen';
 
 /** Het hoofdstuk van het pad. Bouwlessen met dit hoofdstuk (zoals Het neuron) staan tussen de kijklessen in. */
 export const AI_CHAPTER_ID = 10;
-export const AI_CHAPTER = { key: String(AI_CHAPTER_ID), title: ['Van opdracht tot AI', 'From instruction to AI'] as Words, sub: ['Van jouw acht opdrachten naar apps, besturingssystemen en AI', 'From your eight instructions to apps, operating systems and AI'] as Words, icon: 'brain' };
+export const AI_CHAPTER = { key: String(AI_CHAPTER_ID), title: ['Van opdracht tot AI', 'From instruction to AI'] as Words, sub: ['Van getekende cijfers tot een model dat je zelf traint en toetst', 'From drawn digits to a model you train and test yourself'] as Words, icon: 'brain' };
 
-export const AI_LESSONS: PcLesson[] = [
+export const SOFTWARE_CHAPTER_ID = 16;
+export const SOFTWARE_CHAPTER = { key: String(SOFTWARE_CHAPTER_ID), title: ['Van computer tot software', 'From computer to software'] as Words, sub: ['Extra route: hoe een vertaalprogramma en een besturingssysteem werken', 'Extra route: how a translator program and operating system work'] as Words, icon: 'computer' };
+export const AI_TECH_CHAPTER_ID = 17;
+export const AI_TECH_CHAPTER = { key: String(AI_TECH_CHAPTER_ID), title: ['Onder de motorkap van AI', 'Under the hood of AI'] as Words, sub: ['Extra route: van rekenen met fouten tot aandacht in een taalmodel', 'Extra route: from measuring mistakes to attention in a language model'] as Words, icon: 'brain' };
+
+export const SOFTWARE_LESSONS: PcLesson[] = [
   {
     slug: 'ai-van-woorden-naar-getallen',
     title: ['Van woorden naar getallen', 'From words to numbers'],
@@ -68,23 +73,48 @@ export const AI_LESSONS: PcLesson[] = [
       { q: ['Wat moet de processor bij een wissel onthouden?', 'What must the processor remember at a switch?'], opts: [['Waar het programma was, zoals de programmateller', 'Where the program was, like the program counter'], ['Alleen de naam van het programma', 'Only the name of the program'], ['Niets', 'Nothing']], a: 0, why: ['Anders weet hij bij de volgende beurt niet waar hij verder moet.', 'Otherwise at the next turn it would not know where to carry on.'] },
     ],
   },
+];
+
+export const AI_FIRST = 'ai-leer-een-cijfer';
+const AI_CONTENT: PcLesson[] = [
+  {
+    slug: AI_FIRST,
+    title: ['Leer een model 0 en 1 herkennen', 'Teach a model to recognise 0 and 1'],
+    goal: ['Voorspel het cijfer, laat een model oefenen en toets of het ook nieuwe tekeningen herkent.', 'Predict the digit, train a model and test whether it recognises new drawings.'],
+    learn: ['Een model leert uit voorbeelden, maar pas met nieuwe voorbeelden zie je hoe goed het werkt.', 'A model learns from examples, but new examples show how well it works.'],
+    cards: [
+      { h: ['Wat zie jij?', 'What do you see?'], p: ['Ook als iemand een 1 scheef schrijft, zie jij vaak nog een 1. Een computer ziet alleen lichte en donkere vakjes. Geef hem tekeningen met het antwoord erbij: dit is een 0, dat een 1.', 'Even when someone writes a crooked 1, you can often still recognise it. A computer sees only light and dark squares. Give it drawings with the answer attached: this is a 0, that is a 1.'] },
+      { h: ['Leren en gebruiken zijn twee dingen', 'Training and using are different'], p: ['Ons model bewaart tekeningen met het juiste cijfer. Bij een nieuwe tekening kiest het het voorbeeld dat er het meest op lijkt. Een vraag aan een chatbot is ook een nieuwe invoer, maar die vraag is op zichzelf geen training.', 'Our model keeps drawings with the right digit. Given a new drawing, it picks the most similar example. A question to a chatbot is also new input, but the question itself is not training.'],
+        levels: {
+          bouwer: ['Wij gebruiken de dichtstbijzijnde buur: het model telt hoeveel vakjes per voorbeeld anders zijn. Het label van de kleinste afstand wordt de voorspelling. Een vraag aan een getraind model gebruikt wat het al heeft geleerd.', 'We use the nearest neighbour: the model counts differing squares for each example. The prediction is the label of the example with the smallest distance. A question to a trained model uses what it has already learned.'],
+          maker: ['De tekening is een rij van 25 bits. De afstand is het aantal plekken waar de bits verschillen (Hammingafstand). Dit model bewaart voorbeelden; bij een neuraal netwerk verandert training juist gewichten. Met een getraind model kun je daarna voorspellen.', 'The drawing is a sequence of 25 bits. The distance is how many bits differ (Hamming distance). This model keeps examples; training a neural network instead changes its weights. You can then use the trained model to make predictions.'],
+        } },
+      { h: ['Toets met andere tekeningen', 'Test with different drawings'], p: ['Houd een paar tekeningen apart. Het model mag ze niet gebruiken om te oefenen. Controleer daarna pas zijn antwoorden. Twee goede antwoorden zijn een begin, geen garantie. In dit proefje worden alleen verzonnen tekeningen gebruikt: deel geen namen, foto’s of andere privégegevens.', 'Set some drawings aside. The model cannot practise on them. Only then check its answers. Two correct answers are a start, not a guarantee. This exercise uses only made-up drawings: do not share names, photos or other private information.'] },
+    ],
+    widget: { w: 'cijferstart', h: ['Proefje: leer twee cijfers', 'Try it: learn two digits'], p: ['Jij en het model krijgen dezelfde opdracht: is dit een 0 of een 1?', 'You and the model get the same task: is this a 0 or a 1?'], goal: ['Voorspel, train en vergelijk de score op dezelfde twee aparte toetskaarten.', 'Predict, train and compare scores on the same two held-out test cards.'] },
+    quiz: [
+      { q: ['Welke tekeningen gebruik je om eerlijk te toetsen?', 'Which drawings make for a fair test?'], opts: [['Nieuwe tekeningen die het model nog niet zag', 'New drawings the model has not seen'], ['Dezelfde tekeningen als bij het trainen', 'The same drawings used for training'], ['Alleen tekeningen die het model al goed had', 'Only drawings it already got right'], ['Nieuwe tekeningen, maar zonder de twijfelgevallen', 'New drawings, but with uncertain cases removed']], a: 0, why: ['Je wilt weten of het ook andere tekeningen herkent.', 'You want to know whether it recognises different drawings too.'] },
+      { q: ['Verandert een vraag aan een al getrainde chatbot meteen het model?', 'Does a question immediately change a trained chatbot?'], opts: [['Nee, het getrainde model maakt een antwoord op die invoer', 'No, the trained model produces an answer for that input'], ['Ja, elke vraag traint meteen het model', 'Yes, every question immediately trains it'], ['Ja, alleen als je de vraag twee keer stelt', 'Yes, if you ask twice'], ['Ja, zodra de chatbot om feedback vraagt', 'Yes, as soon as the chatbot asks for feedback']], a: 0, why: ['Een model gebruiken is wat anders dan trainen. Een dienst kan invoer later wel bewaren of gebruiken. Deel daarom geen privégegevens.', 'Using a model is not training. A service may store or use the input later. Do not share private information.'] },
+      { q: ['Een model heeft twee toetskaarten goed. Wat weet je nu?', 'A model got two test cards right. What do you know now?'], opts: [['Deze twee zijn goed. Met meer verschillende voorbeelden weet je meer.', 'These two are right. More varied examples tell you more.'], ['Het kent voortaan alle cijfers', 'It now knows all digits'], ['Je hoeft de voorspelling nooit meer te controleren', 'You never need to check its predictions again'], ['Je weet nu dat het model ook werkt bij andere handschriften', 'You now know it also works with other handwriting styles']], a: 0, why: ['Een kleine toets zegt alleen iets over de voorbeelden die je toetste.', 'A small test tells you only about the examples you tested.'] },
+    ],
+  },
   {
     slug: 'ai-wat-is-ai',
     title: ['Wat is AI eigenlijk?', 'What is AI, really?'],
     goal: ['Ontdek het verschil tussen een programma dat regels volgt en een programma dat leert.', 'Discover the difference between a program that follows rules and a program that learns.'],
-    learn: ['Een gewoon programma volgt regels die een mens bedacht; AI zoekt zijn regels zelf in voorbeelden.', 'An ordinary program follows rules a person thought up; AI finds its own rules in examples.'],
+    learn: ['Een mens kan regels opschrijven. Met machinaal leren laat je een model patronen uit voorbeelden halen.', 'A person can write rules. With machine learning you let a model find patterns in examples.'],
     built: { slug: 'jouw-programma', what: ['Je schreef zelf elke opdracht. Jouw computer doet precies wat jij zei, niets meer en niets minder.', 'You wrote every instruction yourself. Your computer does exactly what you said, nothing more and nothing less.'] },
     cards: [
       { h: ['Regels van een mens', 'Rules from a person'], p: ['Jouw computer van Schakel doet precies wat er in het programma staat, en elke regel heeft een mens bedacht. Zo werken ook een rekenmachine, een wekker en een stoplicht. Dat heet gewoon programmeren: de mens weet de regels, de computer voert ze uit.', 'Your computer of Schakel does exactly what the program says, and every rule was thought up by a person. A calculator, an alarm clock and a traffic light work the same way. That is ordinary programming: the person knows the rules, the computer carries them out.'] },
       { h: ['Regels die niemand kan opschrijven', 'Rules nobody can write down'], p: ['Hoe zie je dat een foto een kat is? Oren, snorharen, een staart… maar er is altijd een kat die net anders is, of half achter een stoel zit. Zulke regels kan niemand helemaal opschrijven. Toch zie jij het in een tel, omdat je al heel veel katten zag.', 'How can you tell a photo shows a cat? Ears, whiskers, a tail… but there is always a cat that looks a bit different, or sits half behind a chair. Nobody can write down rules like that completely. Yet you see it in a second, because you have seen lots of cats.'] },
-      { h: ['Leren uit voorbeelden', 'Learning from examples'], p: ['Kunstmatige intelligentie (AI) draait het om. Je geeft heel veel voorbeelden mét het goede antwoord: dit is een kat, dit niet. Het programma zoekt zelf de regels die erbij passen. Dat heet machinaal leren (machine learning). De mens kiest de voorbeelden, de computer vindt de regels.', 'Artificial intelligence (AI) turns it around. You give lots of examples with the right answer: this is a cat, this is not. The program finds the rules that fit by itself. That is called machine learning. The person picks the examples, the computer finds the rules.'] },
-      { h: ['Slim in één soort ding', 'Smart at one kind of thing'], p: ['Een AI is goed in het soort taak waarvoor hij voorbeelden kreeg. Een schaak-AI kan geen fiets herkennen. Een chatbot kan veel met taal, maar heeft nooit iets geproefd of gevoeld. AI is dus geen denkend wezen, maar een rekenmachine die patronen heeft geleerd.', 'An AI is good at the kind of task it got examples for. A chess AI cannot recognise a bike. A chatbot can do a lot with language, but has never tasted or felt anything. So AI is not a thinking being, but a calculator that has learned patterns.'] },
+      { h: ['Leren uit voorbeelden', 'Learning from examples'], p: ['Veel AI gebruikt machinaal leren (machine learning). Bij deze vorm geef je voorbeelden mét het goede antwoord: dit is een kat, dit niet. Het model leert patronen die erbij passen. Niet alle AI leert: een systeem kan ook zoeken en beslissen met regels die mensen hebben geschreven.', 'Much AI uses machine learning. In this approach you give examples with the correct answer: this is a cat, this is not. The model learns patterns that fit. Not all AI learns: a system can also search and decide using rules people wrote.'] },
+      { h: ['Slim in één soort ding', 'Smart at one kind of thing'], p: ['Een model dat je op een bepaalde taak traint, kan die soms ook met nieuwe voorbeelden uitvoeren. Dat betekent niet dat het elke andere taak kan. Een schaak-AI kan geen fiets herkennen. Een chatbot kan veel met taal, maar heeft nooit iets geproefd of gevoeld.', 'A model trained for a particular task can sometimes do it on new examples too. That does not mean it can do any other task. A chess AI cannot recognise a bike. A chatbot can do a lot with language, but has never tasted or felt anything.'] },
     ],
     widget: { w: 'regels', h: ['Proefje: regels of geleerd?', 'Try it: rules or learned?'], p: ['Kies bij elk apparaat: werkt het met regels die een mens opschreef, of leerde het zijn regels uit voorbeelden?', 'For each device choose: does it work with rules a person wrote down, or did it learn its rules from examples?'], goal: ['Zet alle acht goed.', 'Get all eight right.'] },
     quiz: [
-      { q: ['Wat is het grote verschil tussen een gewoon programma en AI?', 'What is the big difference between an ordinary program and AI?'], opts: [['AI zoekt zijn regels zelf in voorbeelden', 'AI finds its own rules in examples'], ['AI is altijd sneller', 'AI is always faster'], ['AI heeft geen processor nodig', 'AI needs no processor']], a: 0, why: ['Bij gewoon programmeren schrijft een mens de regels. Bij AI komen ze uit de voorbeelden.', 'In ordinary programming a person writes the rules. In AI they come from the examples.'] },
+      { q: ['Wat is het verschil tussen vaste regels en machinaal leren?', 'What is the difference between fixed rules and machine learning?'], opts: [['Het model leert patronen uit voorbeelden', 'The model learns patterns from examples'], ['AI is altijd sneller', 'AI is always faster'], ['AI heeft geen processor nodig', 'AI needs no processor']], a: 0, why: ['Bij vaste regels schrijft een mens de beslisregels. Bij machinaal leren haalt het model patronen uit voorbeelden.', 'With fixed rules a person writes the decision rules. With machine learning the model finds patterns in examples.'] },
       { q: ['Waarom is een kat herkennen lastig met gewone regels?', 'Why is recognising a cat hard with ordinary rules?'], opts: [['Er zijn te veel uitzonderingen om alles op te schrijven', 'There are too many exceptions to write everything down'], ['Computers kunnen geen foto’s bewaren', 'Computers cannot store photos'], ['Katten bewegen te snel', 'Cats move too fast']], a: 0, why: ['Elke kat is anders. Voorbeelden laten zien wat regels niet kunnen vangen.', 'Every cat is different. Examples show what rules cannot capture.'] },
-      { q: ['Een AI kan heel goed schaken. Kan hij ook een fiets herkennen?', 'An AI plays chess very well. Can it also recognise a bike?'], opts: [['Nee, hij leerde alleen schaken', 'No, it only learned chess'], ['Ja, slim is slim', 'Yes, smart is smart'], ['Alleen als je het hem vraagt', 'Only if you ask it']], a: 0, why: ['Een AI kan alleen wat in zijn voorbeelden zat.', 'An AI can only do what was in its examples.'] },
+      { q: ['Een AI kan heel goed schaken. Kan hij ook een fiets herkennen?', 'An AI plays chess very well. Can it also recognise a bike?'], opts: [['Nee, hij is voor schaken gemaakt', 'No, it was designed for chess'], ['Ja, slim is slim', 'Yes, smart is smart'], ['Alleen als je het hem vraagt', 'Only if you ask it']], a: 0, why: ['Kunnen schaken betekent niet dat het systeem fietsen kan herkennen.', 'Being able to play chess does not mean it can recognise bikes.'] },
     ],
   },
   {
@@ -96,7 +126,7 @@ export const AI_LESSONS: PcLesson[] = [
     cards: [
       { h: ['Een poortwachter die telt', 'A gatekeeper that counts'], p: ['Een EN-poort (AND) zegt ja als alle ingangen aan zijn. Een neuron is losser: hij telt hoeveel ingangen aan staan en zegt ja als het genoeg is. Dat genoeg heet de drempel.', 'An AND gatekeeper says yes when all inputs are on. A neuron is looser: it counts how many inputs are on and says yes when it is enough. That enough is called the threshold.'] },
       { h: ['Gewichten', 'Weights'], p: ['Niet elke ingang telt even zwaar. Elke ingang heeft een gewicht: 2 telt dubbel, 0 telt niet, −1 trekt eraf. Het neuron telt ingang × gewicht bij elkaar op.', 'Not every input counts equally. Every input has a weight: 2 counts double, 0 does not count, −1 subtracts. The neuron adds up input × weight.'] },
-      { h: ['Miljarden neuronen', 'Billions of neurons'], p: ['Een AI zoals een chatbot bestaat uit miljarden van deze rekensommetjes, in lagen achter elkaar. Elk neuron is simpel; samen herkennen ze een kat, een stem of een zin.', 'An AI like a chatbot consists of billions of these little sums, in layers one after another. Each neuron is simple; together they recognise a cat, a voice or a sentence.'] },
+      { h: ['Miljarden neuronen', 'Billions of neurons'], p: ['Moderne chatbots gebruiken lagen waarin miljarden getallen bij elkaar worden opgeteld en vermenigvuldigd. Elk neuron is simpel; samen herkennen ze een kat, een stem of een zin.', 'Modern chatbots use layers that add and multiply billions of numbers. Each neuron is simple; together they recognise a cat, a voice or a sentence.'] },
     ],
     widget: { w: 'neuron', h: ['Proefje: stel het neuron af', 'Try it: tune the neuron'], p: ['Drie ingangen, drie gewichten en een drempel. Het neuron zegt ja als de som minstens de drempel is. De tabel laat alle acht standen zien.', 'Three inputs, three weights and a threshold. The neuron says yes when the sum is at least the threshold. The table shows all eight combinations.'], goal: ['Laat het neuron ja zeggen als minstens twee van de drie ingangen aan staan.', 'Make the neuron say yes when at least two of the three inputs are on.'] },
     quiz: [
@@ -588,14 +618,36 @@ export const AI_LESSONS: PcLesson[] = [
 ];
 
 /** Het AI-pad als opleiding in zeven hoofdstukken: elk deel is een tab op de padpagina, met de eerste les van dat deel. */
+/** De hoofdroute blijft concreet. Wiskunde en de werking van grote taalmodellen zijn geen vereiste. */
+const TECH = [
+  'ai-hoe-fout-is-fout', 'ai-bergafwaarts-lopen', 'ai-hoe-groot-zijn-je-stapjes', 'ai-bochten-in-een-neuron',
+  'ai-terugrekenen', 'ai-rijen-getallen-en-videokaarten', 'ai-een-filter-dat-schuift',
+  'ai-woorden-als-getallen', 'ai-aandacht', 'ai-het-transformerblok', 'ai-hoe-groot-is-een-model',
+  'ai-leren-met-beloning', 'ai-plaatjes-maken-uit-ruis', 'ai-ai-laat-programmeren',
+];
+const MAIN = [
+  AI_FIRST, 'ai-wat-is-ai', 'ai-oefenen-en-toetsen', 'ai-slim-en-veilig',
+  'ai-dichtstbijzijnde-buur', 'ai-een-beslisboom', 'ai-een-neuron', 'ai-leren-van-voorbeelden',
+  'ai-lagen-van-neuronen', 'ai-plaatjes-herkennen', 'ai-een-cijferherkenner',
+  'ai-een-taalmodel', 'ai-kiezen-met-temperatuur', 'ai-geheugen-en-verzinnen', 'ai-zo-wordt-een-chatbot-gemaakt',
+  'ai-ai-en-de-wereld', 'ai-eindproject',
+];
+const get = (slugs: string[]): PcLesson[] => slugs.map((slug) => AI_CONTENT.find((l) => l.slug === slug)!);
+export const AI_MAIN_LESSONS = get(MAIN);
+export const AI_TECH_LESSONS = get(TECH);
+/** Ook verplaatste lessen komen via hun ongewijzigde adres tevoorschijn. */
+export const AI_LESSONS = [...AI_CONTENT, ...SOFTWARE_LESSONS];
+
 export const AI_PARTS: { title: Words; sub: Words; first: string }[] = [
-  { title: ['Van computer tot software', 'From computer to software'], sub: ['Vertaalprogramma en besturingssysteem: de brug naar apps', 'Translator program and operating system: the bridge to apps'], first: 'ai-van-woorden-naar-getallen' },
-  { title: ['Wat is leren?', 'What is learning?'], sub: ['Regels tegen voorbeelden, het neuron en andere manieren om te leren', 'Rules versus examples, the neuron and other ways to learn'], first: 'ai-wat-is-ai' },
-  { title: ['Rekenen met fouten', 'Calculating with mistakes'], sub: ['Fout meten, bergafwaarts lopen en terugrekenen', 'Measuring mistakes, walking downhill and calculating back'], first: 'ai-hoe-fout-is-fout' },
-  { title: ['Netwerken die zien', 'Networks that see'], sub: ['Lagen, filters, toetsen en een cijferherkenner', 'Layers, filters, testing and a digit recogniser'], first: 'ai-lagen-van-neuronen' },
-  { title: ['Netwerken die praten', 'Networks that talk'], sub: ['Woorden als getallen, aandacht en hoe een chatbot ontstaat', 'Words as numbers, attention and how a chatbot is made'], first: 'ai-een-taalmodel' },
-  { title: ['Leren door proberen en maken', 'Learning by trying and making'], sub: ['Hoe groot een model is, beloning en plaatjes uit ruis', 'How big a model is, reward and pictures from noise'], first: 'ai-hoe-groot-is-een-model' },
-  { title: ['AI gebruiken en meedenken', 'Using AI and thinking along'], sub: ['AI laten programmeren, veilig gebruiken en je eindproject', 'Letting AI program, using it safely and your final project'], first: 'ai-ai-laat-programmeren' },
+  { title: ['Eerst proberen en toetsen', 'Try and test first'], sub: ['Voorspel, train en toets met aparte voorbeelden. Controleer de uitkomst en deel geen privégegevens.', 'Predict, train and test with separate examples. Check the result and do not share private data.'], first: AI_FIRST },
+  { title: ['Van voorbeelden naar neuronen', 'From examples to neurons'], sub: ['Van de dichtstbijzijnde buur naar gewichten en lagen', 'From nearest neighbours to weights and layers'], first: 'ai-dichtstbijzijnde-buur' },
+  { title: ['Herkennen', 'Recognising'], sub: ['Herken lijnen en leer een netwerk jouw cijfer lezen', 'Recognise lines and teach a network to read your digit'], first: 'ai-plaatjes-herkennen' },
+  { title: ['Taalmodellen en hun fouten', 'Language models and their mistakes'], sub: ['Voorspel tekst en ontdek waarom je antwoorden moet controleren', 'Predict text and find out why you must check answers'], first: 'ai-een-taalmodel' },
+  { title: ['Verantwoord gebruiken en zelf maken', 'Use responsibly and make your own'], sub: ['Denk na over gevolgen en toets je eigen model', 'Consider the consequences and test your own model'], first: 'ai-ai-en-de-wereld' },
+];
+export const AI_TECH_PARTS: typeof AI_PARTS = [
+  { title: ['Hoe een netwerk leert', 'How a network learns'], sub: ['Van fout en leersnelheid naar lagen, filters en terugrekenen', 'From errors and learning rates to layers, filters and backpropagation'], first: 'ai-hoe-fout-is-fout' },
+  { title: ['Grote modellen, andere toepassingen', 'Large models, other applications'], sub: ['Aandacht, blokken, modelgrootte, beloning en beeld', 'Attention, blocks, model size, reward and images'], first: 'ai-woorden-als-getallen' },
 ];
 
 export const findAiLesson = (slug: string): PcLesson | undefined => AI_LESSONS.find((l) => l.slug === slug);

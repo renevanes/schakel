@@ -64,7 +64,7 @@ export function renderHome(): void {
       '<div class="row hero2-cta"><button type="button" class="btn primary" data-scroll="paden">' + btnIcon('next') + t('Kies een pad') + '</button><a class="btn" href="#verhaal-wat-doet-een-computer">' + btnIcon('play') + t('Start les 1') + '</a></div>' +
       '<ul class="facts">' + facts.map(([ic, x]) => '<li>' + btnIcon(ic) + x + '</li>').join('') + '</ul></div>' +
       '<figure class="landing-bench hero2-try"><p class="try-label">' + t('Probeer het meteen') + '</p><div id="lamp-preview"></div><figcaption><b>' + lamp.title + '</b><button type="button" class="btn" id="lamp-switch" aria-pressed="false">' + btnIcon('power') + t('Druk op de knop') + '</button><span id="lamp-result" aria-live="polite"></span></figcaption></figure></section>' +
-    '<section class="stack" id="paden"><h2 class="sec-title">' + t('Kies je pad') + '</h2><p class="sec-lead">' + t('Zes paden, elk met lessen die op elkaar voortbouwen. Weet je het niet? Begin met Computer bouwen: daar leer je hoe alles werkt.') + '</p>' +
+    '<section class="stack" id="paden"><h2 class="sec-title">' + t('Kies je pad') + '</h2><p class="sec-lead">' + t('Elk pad bouwt stap voor stap op. Begin met Computer bouwen om te zien wat er in een computer gebeurt, of kies Van opdracht tot AI om meteen een model te trainen.') + '</p>' +
       '<ul class="path-cards">' + PATHS.map((p) => pathCard(p)).join('') + '</ul></section>' +
     '<section class="stack how2"><h2 class="sec-title">' + t('Zo werkt het') + '</h2><ol class="how2-steps">' +
       ([['list', t('Kies een pad'), t('Lampjes en een computer, programmeren, robots, sensoren of de Pico. Elke les zegt hoe lang hij duurt en wat je leert.')],
@@ -362,7 +362,7 @@ export function renderPath(key: string, selected?: number): void {
     '<div class="row"><a class="btn" href="#over-' + p.key + '">' + btnIcon('book') + t('Over dit pad') + '</a>' + (spend ? '<a class="btn" href="#spullen-' + p.key + '">' + btnIcon('cart') + t('Alle spullen') + '</a>' : '') + '</div></section>' : '';
   const extraLink = (href: string, ic: string, text: string) => '<a class="pill" href="' + href + '">' + btnIcon(ic) + text + '</a>';
   const extras = '<nav class="path-extras" aria-label="' + t('Meer bij dit pad') + '">' + stampLine(p) +
-    (p.key === 'computer' ? extraLink('#stad', 'grid', t('Schakelstad')) : '') +
+    (p.key === 'computer' ? extraLink('#stad', 'grid', t('Schakelstad')) : p.key === 'ai' ? extraLink('#hoofdstuk-16', 'computer', t('Van computer tot software')) : '') +
     (p.key === 'robots' ? extraLink('#robotlab', 'pencil', t('Robotlab')) : p.code && p.key !== 'pico' && p.key !== 'esp32' ? extraLink('#code', 'pencil', t('Programmeerlab')) : '') + '</nav>';
   view.innerHTML = back + hero + journey + intro +
     '<section class="path-toc" id="hoofdstukken">' + toc() + '<div id="chapter-panel" class="stack">' + panel(tabs.find((x) => x.id === open)!) + '</div></section>' + extras;

@@ -4,7 +4,7 @@ import { handleStepCopy, leaveLessonLinks, openInsideLesson, readLessonAddress, 
 import { artTeaser, circuitTeaserFrames, mountArtTeaser, mountCircuitTeaser } from './lesson-teaser';
 import { reducedMotion } from './display-settings';
 import { renderDisplay } from './display-view';
-import { kindTag, lessonCover, lessonTop, phaseBar, workModes, type LessonKind, type PhaseGroup } from './lesson-kind';
+import { kindTag, lessonCover, lessonTop, phaseBar, workModes, type LessonKind, type PhaseGroup, paceChoice } from './lesson-kind';
 import { renderLesdoelen } from './lesdoelen';
 import { parseCourseHash, parseLessonHash } from './course-route';
 import { chapterDeeper, lessonTheory, pace, setPace, skipped, theoryScreens } from './lesson-theory';
@@ -299,9 +299,7 @@ function renderLesson(id: number, work?: 'real' | 'digital'): void {
           options: (computer ? '' : metaBadges(L, true)) + newChipNote(L) + priorKnowledge(L) + buildChoice(L) +
             (tour ? '<p class="cover-all-parts">' + icon('cart') + '<span>' + t('Heb je al ervaring en wil je alles in één keer zien of bestellen?') + ' <a href="#spullen-' + path.key + '">' + t('Alle spullen voor dit pad') + '</a></span></p>' : '') +
             (L.parts.length && built && !tour ? '<details class="cover-parts cover-fold"><summary>' + icon('parts') + '<span><b>' + t('Dit heb je nodig') + '</b><small>' + partsLine(L) + '</small></span></summary>' + benchList(L, true) + '<button class="link" type="button" data-order>' + icon('cart') + t('Zet op mijn bestellijst') + '</button></details>' : ''),
-          pace: theoryItems.length && !canResume ? '<div class="pace-toggle" role="group" aria-label="' + t('Hoe wil je beginnen?') + '">' +
-            '<button type="button" data-pace="rustig" aria-pressed="' + (pace() === 'rustig') + '">' + icon('book') + t('Met alle uitleg') + '</button>' +
-            '<button type="button" data-pace="snel" aria-pressed="' + (pace() === 'snel') + '">' + icon('next') + (built && !tour ? t('Meteen bouwen') : t('Meteen proberen')) + '</button></div>' : '',
+          pace: theoryItems.length && !canResume ? paceChoice(pace(), built && !tour ? t('Meteen bouwen') : t('Meteen proberen')) : '',
           start: canResume ? '<p class="resume-at">' + t('Je was bij: ') + '<b>' + resumeLabel() + '</b></p><button class="btn primary" type="button" data-resume>' + icon('play') + t('Ga verder') + '</button><button class="link restart" type="button" data-go="1">' + icon('again') + t('Begin de les opnieuw') + '</button>' :
             '<button class="btn primary" type="button" data-go="1">' + icon('play') + (store.done[L.slug] ? t('Doe de les opnieuw') : t('Start de les')) + '</button>',
           groups, href: hrefFor, extra: realWorldCard(L) +

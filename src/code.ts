@@ -23,7 +23,7 @@ import { easierButton, levelPill, levelOf, levelSwitch, type Level } from './lev
 import { levelClick } from './level-switch';
 import { buddyUrl } from './buddy';
 import { earn } from './rewards';
-import { lessonCover, lessonTop, phaseBar, type PhaseGroup } from './lesson-kind';
+import { lessonCover, lessonTop, phaseBar, type PhaseGroup, paceChoice } from './lesson-kind';
 import { pace, setPace } from './lesson-theory';
 import { coverEstimate, readAloud } from './visuals';
 import { $, C, levelFor, linkTerms, save, store, view } from './shared';
@@ -397,9 +397,7 @@ export function renderCodeLesson(slug: string): void {
   const stepList = (ticks: boolean, why: boolean) => '<ol class="code-steps">' + L.steps.map((st, n) => '<li data-lesson-item="' + itemKey(ticks, n) + '"' + (ticks && done.has(n) ? ' class="is-done"' : '') + '>' +
     (ticks ? '<button type="button" class="step-tick" data-tick="' + n + '" aria-pressed="' + done.has(n) + '" aria-label="' + t('Stap ') + (n + 1) + t(' gedaan') + '">' + icon('check') + '</button>' : '') +
     '<span>' + w(st.text) + (why ? '<small>' + w(st.why) + '</small>' : '') + '</span>' + '</li>').join('') + '</ol>';
-  const paceCard = () => '<div class="pace-toggle" role="group" aria-label="' + t('Hoe wil je beginnen?') + '">' +
-    '<button type="button" data-pace="rustig" aria-pressed="' + (pace() === 'rustig') + '">' + icon('book') + t('Met alle uitleg') + '</button>' +
-    '<button type="button" data-pace="snel" aria-pressed="' + (pace() === 'snel') + '">' + icon('next') + t('Meteen naar de blokken') + '</button></div>';
+  const paceCard = () => paceChoice(pace(), t('Meteen naar de blokken'));
   const preview = previewArt(L);
   document.body.classList.add('lesmodus');
   view.classList.add('les');

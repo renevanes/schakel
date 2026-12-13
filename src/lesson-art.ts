@@ -224,6 +224,17 @@ const animal = (x: number, y: number, r = 16, dog = false, tilt = 0): string => 
     : '<path d="M' + (x - r) + ' ' + (y - r * 0.3) + 'l' + r * 0.2 + ' ' + -r * 0.9 + 'l' + r * 0.6 + ' ' + r * 0.5 + 'z M' + (x + r) + ' ' + (y - r * 0.3) + 'l' + -r * 0.2 + ' ' + -r * 0.9 + 'l' + -r * 0.6 + ' ' + r * 0.5 + 'z" class="case"/>') +
   '<circle cx="' + x + '" cy="' + y + '" r="' + r + '" class="case"/><circle cx="' + (x - r * 0.4) + '" cy="' + (y - r * 0.15) + '" r="' + r * 0.14 + '" class="paper"/><circle cx="' + (x + r * 0.4) + '" cy="' + (y - r * 0.15) + '" r="' + r * 0.14 + '" class="paper"/></g>';
 const AI: Record<string, Art[]> = {
+  'ai-leer-een-cijfer': [
+    [['Voor jou is dit misschien een 1; de computer krijgt alleen donkere en lichte vakjes.', 'To you it may be a 1; the computer gets only dark and light squares.'],
+      [2, 6, 7, 12, 17, 22].map((i) => '<rect x="' + (26 + (i % 5) * 13) + '" y="' + (24 + Math.floor(i / 5) * 13) + '" width="12" height="12" rx="2" class="pixel on"/>').join('') +
+      '<path d="M108 60h26" class="arrow"/>' + tx(173, 67, '0 · 1 ?', 'mid codetx')],
+    [['Een model oefent met voorbeelden en gebruikt ze daarna om iets nieuws te voorspellen.', 'A model practises with examples and then uses them to predict something new.'],
+      tx(48, 62, '0 · 1', 'mid codetx') + '<path d="M76 58h46" class="arrow"/><rect x="129" y="34" width="79" height="48" rx="6" class="code"/>' + tx(169, 61, L('model', 'model'), 'mid small codetx')],
+    [['Houd de toetskaarten apart: die gebruikt het model niet om te oefenen.', 'Keep the test cards separate: the model does not use them to practise.'],
+      '<rect x="12" y="31" width="103" height="58" rx="7" class="code"/><rect x="126" y="31" width="103" height="58" rx="7" class="code"/>' +
+      tx(64, 62, L('trainen', 'training'), 'mid small codetx') + tx(178, 62, L('toetsen', 'testing'), 'mid small codetx')],
+  ],
+
   'ai-van-woorden-naar-getallen': [
     [['Het geheugen: genummerde plekken, en in elke plek één getal.', 'The memory: numbered places, and one number in each place.'],
       [20, 37, 80, 0, 30, 12].map((v, i) => tx(28 + i * 37, 34, L('plek ', 'place ') + i, 'mid tiny') + '<rect x="' + (12 + i * 37) + '" y="42" width="32" height="40" rx="4" class="code"/>' + tx(28 + i * 37, 67, String(v), 'mid small codetx')).join('') + tx(120, 106, L('opdrachten · getallen', 'instructions · numbers'), 'mid tiny')],
@@ -255,10 +266,10 @@ const AI: Record<string, Art[]> = {
       codeLines(14, 24, [L('als 7 uur:', 'if 7 o’clock:'), L('  zoem', '  buzz')]) + '<path d="M116 52h24m-6-6 6 6-6 6" class="arrow"/>' + '<rect x="150" y="30" width="70" height="52" rx="4" class="chip"/>' + tx(185, 60, 'CPU', 'mid small chiptx')],
     [['Een kat herkennen met regels? Er is altijd een kat die net anders is.', 'Recognising a cat with rules? There is always a cat that is a bit different.'],
       [0, 1, 2].map((i) => '<rect x="' + (14 + i * 74) + '" y="22" width="64" height="64" rx="6" class="photo"/>' + animal(46 + i * 74, 58, [16, 12, 18][i], false, [0, 25, -15][i])).join('') + tx(120, 108, '?', 'mid big bad')],
-    [['AI draait het om: jij geeft voorbeelden met het antwoord, de computer vindt de regels.', 'AI turns it around: you give examples with the answer, the computer finds the rules.'],
+    [['Bij machinaal leren geef je voorbeelden met het antwoord en zoekt het model patronen.', 'In machine learning you give labelled examples and the model finds patterns.'],
       Array.from({ length: 6 }, (_, i) => '<rect x="' + (12 + (i % 3) * 30) + '" y="' + (24 + Math.floor(i / 3) * 40) + '" width="24" height="30" rx="3" class="card-ex' + (i % 2 ? ' same' : '') + '"/>' + tx(24 + (i % 3) * 30, 64 + Math.floor(i / 3) * 40, i % 2 ? '✗' : '✓', 'mid tiny')).join('') +
       '<path d="M108 60h20m-6-6 6 6-6 6" class="arrow"/>' + layers([3, 4, 1], 150, 70)],
-    [['Een AI is goed in het soort taak waarvoor hij voorbeelden kreeg, en verder niet.', 'An AI is good at the kind of task it got examples for, and nothing else.'],
+    [['Een model voor schaken herkent niet zomaar een fiets.', 'A model designed for chess does not automatically recognise a bike.'],
       ['♞', '✎', '◉'].map((c, i) => '<rect x="' + (20 + i * 72) + '" y="26" width="56" height="56" rx="10" class="appicon"/>' + tx(48 + i * 72, 62, c, 'mid chiptx') + tx(48 + i * 72, 104, i === 0 ? '✓' : '✗', 'mid ' + (i === 0 ? 'ok' : 'bad'))).join('')],
   ],
   'ai-een-neuron': [

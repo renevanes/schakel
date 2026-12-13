@@ -1181,6 +1181,14 @@ main.les #lesson-modes > .note { display: none; }
 .les-cover { display: grid; gap: 14px; }
 .les-cover h1 { margin: 0; }
 .cover-options:empty, .cover-start .pace-slot:empty { display: none; }
+/* Keuze uitleg of meteen proberen: een klein knopje Meer onder de startknop, dat uitschuift. */
+.cover-start .pace-slot { order: 2; }
+.pace-more > summary { display: inline-flex; align-items: center; gap: 4px; min-height: 32px; padding: 0 4px; list-style: none; cursor: pointer; color: var(--muted); font-size: 0.875rem; font-weight: 700; }
+.pace-more > summary::-webkit-details-marker { display: none; }
+.pace-more > summary .chev { width: 16px; height: 16px; transition: transform .2s; }
+.pace-more[open] > summary .chev { transform: rotate(180deg); }
+.pace-more > .pace-toggle { margin-top: 4px; }
+@media (prefers-reduced-motion: reduce) { .pace-more > summary .chev { transition: none; } }
 .cover-action { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 12px; }
 .cover-action > .primary { flex: 1 1 auto; min-height: 44px; }
 .cover-action > .restart { min-height: 40px; }
