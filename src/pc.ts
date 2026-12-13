@@ -47,7 +47,7 @@ export function boardSvg(hl?: BoardSpot, live = false, seen: Set<BoardSpot> = ne
 export type Mount = (root: HTMLElement, done: () => void) => void;
 export interface Widget { html: () => string; mount: Mount }
 /** Een reeks kijklessen met eigen proefjes: Van jouw computer naar je laptop, of Van opdracht tot AI. */
-export interface KijkSet { lessons: PcLesson[]; chapter: { title: Words }; home: string; widgets: Record<string, Widget>; cover: (L: PcLesson) => string; end: string }
+export interface KijkSet { lessons: PcLesson[]; chapter: { title: Words }; home: string; widgets: Record<string, Widget>; cover: (L: PcLesson) => string; end: string; tryFirst?: string }
 const WIDGETS: Record<PcWidget, Widget> = {
   speed: {
     html: () => '<label class="field pc-range"><span>' + t('Een laptop tikt met') + ' <b data-ghz>3</b> GHz</span><input type="range" min="1" max="5" step="0.5" value="3" data-speed></label><p class="pc-big" data-years></p>',
@@ -252,10 +252,13 @@ export function renderKijkLesson(set: KijkSet, slug: string): void {
   const mk = L.make ? 1 : 0;
   const makeUnits = computer && L.make ? Math.max(1, L.make.steps.length) : mk;
   const facts = () => coverEstimate(...kijkEstimate(L));
-  const screens: Screen[] = [{ kind: 'doel', n: 0 }, ...L.cards.map((_, n) => ({ kind: 'uitleg' as const, n })), ...(L.make ? [{ kind: 'maak' as const, n: 0 }] : []), { kind: 'probeer', n: 0 }, ...L.quiz.map((_, n) => ({ kind: 'vraag' as const, n })), { kind: 'klaar', n: 0 }];
+  const tryFirst = set.tryFirst === L.slug;
+  const experiment: Screen = { kind: 'probeer', n: 0 };
+  const screens: Screen[] = [{ kind: 'doel', n: 0 }, ...(tryFirst ? [experiment] : []), ...L.cards.map((_, n) => ({ kind: 'uitleg' as const, n })), ...(L.make ? [{ kind: 'maak' as const, n: 0 }] : []), ...(tryFirst ? [] : [experiment]), ...L.quiz.map((_, n) => ({ kind: 'vraag' as const, n })), { kind: 'klaar', n: 0 }];
+  const tryGroup: PhaseGroup = { kind: 'probeer', label: L.make ? t('Maken') : t('Proberen'), target: tryFirst ? 1 : 1 + L.cards.length, units: 1 + makeUnits, start: tryFirst ? 0 : L.cards.length };
+  const explainGroup: PhaseGroup = { kind: 'uitleg', label: t('Uitleg'), target: tryFirst ? 2 : 1, units: L.cards.length, start: tryFirst ? 1 : 0 };
   const groups: PhaseGroup[] = [
-    { kind: 'uitleg', label: t('Uitleg'), target: 1, units: L.cards.length, start: 0 },
-    { kind: 'probeer', label: L.make ? t('Maken') : t('Proberen'), target: 1 + L.cards.length, units: 1 + makeUnits, start: L.cards.length },
+    ...(tryFirst ? [tryGroup, explainGroup] : [explainGroup, tryGroup]),
     { kind: 'vraag', label: t('Testen'), target: 2 + mk + L.cards.length, units: L.quiz.length, start: L.cards.length + 1 + makeUnits },
     { kind: 'klaar', label: t('Klaar'), target: screens.length - 1, units: 1, start: L.cards.length + 1 + makeUnits + L.quiz.length },
   ].filter(g => g.units > 0) as PhaseGroup[];
@@ -298,7 +301,7 @@ export function renderKijkLesson(set: KijkSet, slug: string): void {
           media: media ? artTeaser(media, computer) : '',
           facts: facts(), showSteps: computer,
           description: computer ? coverDescription(w(L.goal), w(L.learn), L.cards[0] && w(L.cards[0].p), w(L.widget.p)) : undefined,
-          pace: paceCard(), start: '<button class="btn primary" type="button" data-go="1">' + icon('play') + (store.done[L.slug] ? t('Doe de les opnieuw') : t('Start de les')) + '</button>',
+          pace: tryFirst ? '' : paceCard(), start: '<button class="btn primary" type="button" data-go="1">' + icon('play') + (store.done[L.slug] ? t('Doe de les opnieuw') : t('Start de les')) + '</button>',
           groups, href: hrefFor, detail: computer ? undefined : { uitleg: L.cards.length + t(' kaarten: ') + L.cards.slice(0, 3).map((c) => w(c.h)).join(' · ') + (L.cards.length > 3 ? ' …' : ''), probeer: (L.make ? t('Maak het zelf, daarna ') : '') + w(L.widget.h) }, extra: builtCard() + extraLink,
         });
       }
@@ -359,7 +362,7 @@ export function renderKijkLesson(set: KijkSet, slug: string): void {
     else if (b.dataset.go !== undefined) {
       if (b.dataset.go === 'next') { location.hash = next ? next.slug : home.slice(1); return; }
       let to = at + +b.dataset.go;
-      if (pace() === 'snel' && +b.dataset.go > 0) while (screens[to] && (screens[to].kind === 'uitleg' || screens[to].kind === 'maak' || screens[to].kind === 'probeer')) to++;
+      if (!tryFirst && pace() === 'snel' && +b.dataset.go > 0) while (screens[to] && (screens[to].kind === 'uitleg' || screens[to].kind === 'maak' || screens[to].kind === 'probeer')) to++;
       show(to); window.scrollTo(0, 0); card.querySelector<HTMLElement>('h2')?.focus();
     } else if (b.dataset.answer !== undefined) {
       const s = screens[at], k = +b.dataset.answer;

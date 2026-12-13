@@ -12,7 +12,7 @@ import { workshop } from "./workshop";
 import { calculator } from './rekenmachine';
 import { COMPUTER_CHAPTER, computer } from './computer';
 import { PC_CHAPTER_ID } from './pc-lessen';
-import { AI_CHAPTER_ID } from './ai-lessen';
+import { AI_CHAPTER_ID, AI_TECH_CHAPTER_ID, SOFTWARE_CHAPTER_ID } from './ai-lessen';
 import { DIEP_CHAPTER_ID } from './diep-lessen';
 import { PCB_CHAPTER_ID } from './pcbouw-lessen';
 import { NET_CHAPTER_ID } from './netwerk-lessen';
@@ -1840,7 +1840,9 @@ export const nl: Content = {
     { id: 7, title: 'De grote rekenmachine', sub: 'Plus, min, keer en delen met getallen tot 255', icon: 'calc' },
     { id: COMPUTER_CHAPTER, title: 'De computer van Schakel', sub: 'Een echte 8-bit computer met een geheugenchip', icon: 'computer' },
     { id: PC_CHAPTER_ID, title: 'Van jouw computer naar je laptop', sub: 'Elk onderdeel van een gewone pc, en wat jij er al van bouwde', icon: 'computer' },
-    { id: AI_CHAPTER_ID, title: 'Van opdracht tot AI', sub: 'Van jouw acht opdrachten naar apps, besturingssystemen en AI', icon: 'brain' },
+    { id: AI_CHAPTER_ID, title: 'Van opdracht tot AI', sub: 'Van getekende cijfers tot een model dat je zelf traint en toetst', icon: 'brain' },
+    { id: AI_TECH_CHAPTER_ID, title: 'Onder de motorkap van AI', sub: 'Extra route: van rekenen met fouten tot aandacht in een taalmodel', icon: 'brain' },
+    { id: SOFTWARE_CHAPTER_ID, title: 'Van computer tot software', sub: 'Extra route: hoe een vertaalprogramma en een besturingssysteem werken', icon: 'computer' },
     { id: PCB_CHAPTER_ID, title: 'Pc samenstellen', sub: 'Zelf een echte pc in elkaar zetten, stap voor stap', icon: 'tools' },
     { id: REKEN_CHAPTER_ID, title: 'Rekenen met lampjes', sub: 'Extra route: van een schakelaar en een lampje tot plus, min, keer en delen', icon: 'calc' },
     { id: NET_CHAPTER_ID, title: 'Netwerk en veiligheid', sub: 'Hoe computers met elkaar praten, en hoe je dat veilig houdt', icon: 'wifi' },

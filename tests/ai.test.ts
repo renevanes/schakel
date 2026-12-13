@@ -2,16 +2,17 @@ import { describe, expect, it } from 'vitest';
 import { readFileSync } from 'node:fs';
 import { nl } from '../src/content/nl';
 import { en } from '../src/content/en';
-import { AI_CHAPTER_ID, AI_LESSONS } from '../src/content/ai-lessen';
-import { currentPath, pathItems, pathOf } from '../src/paths';
+import { AI_CHAPTER_ID, AI_FIRST, AI_LESSONS, AI_MAIN_LESSONS, AI_TECH_CHAPTER_ID, AI_TECH_LESSONS, AI_TECH_PARTS, SOFTWARE_CHAPTER_ID, SOFTWARE_LESSONS } from '../src/content/ai-lessen';
+import { currentPath, isExtra, kijkOf, pathItems, pathOf, pathProgress } from '../src/paths';
+import { START_TRAIN, START_TEST, startGuess } from '../src/ai-start';
 import { CHATBOT_START, CHATBOT_STEPS, FIT_TEST, FIT_TRAIN, LAYER_START, RULE_OR_LEARNED, SHAPES, WORLD_CASES, WORLD_ISSUES, bestRound, isXor, oneNeuronXor, pixelFires, shapeGrid } from '../src/ai-core';
 import { AI_PROGRAM, BIKE, CORPUS, INPUTS3, LEARN_START, MUSIC_WAIT, SORT_TASKS, bestQuantum, bigrams, compile, firstWords, followers, isMajority, learnStep, learnedRight, osStats, runLines, runProgram, schedule, setCode } from '../src/ai-core';
 
 describe('Van opdracht tot AI', () => {
-  it('heeft vierentwintig kijklessen met uitleg, een proefje en vragen, in het Nederlands en het Engels', () => {
-    expect(AI_LESSONS).toHaveLength(32);
-    expect(new Set(AI_LESSONS.map((l) => l.slug)).size).toBe(32);
-    expect(new Set(AI_LESSONS.map((l) => l.widget.w)).size).toBe(32);
+  it('behoudt alle kijklessen en voegt één instaples toe met uitleg, een proefje en vragen, in het Nederlands en het Engels', () => {
+    expect(AI_LESSONS).toHaveLength(33);
+    expect(new Set(AI_LESSONS.map((l) => l.slug)).size).toBe(33);
+    expect(new Set(AI_LESSONS.map((l) => l.widget.w)).size).toBe(33);
     const src = readFileSync('src/ai.ts', 'utf8') + readFileSync('src/ai-motor.ts', 'utf8') + readFileSync('src/ai-taal.ts', 'utf8') + readFileSync('src/ai-zien.ts', 'utf8') + readFileSync('src/ai-eind.ts', 'utf8');
     for (const l of AI_LESSONS) {
       expect(l.slug).toMatch(/^ai-[a-z0-9-]+$/);
@@ -25,16 +26,34 @@ describe('Van opdracht tot AI', () => {
   });
   it('is een eigen pad met hoofdstuk 10, in beide talen', () => {
     const p = pathOf('ai')!;
-    expect(p.chapters).toEqual([AI_CHAPTER_ID]);
+    expect(p.chapters).toEqual([AI_CHAPTER_ID, AI_TECH_CHAPTER_ID]);
     for (const c of [nl, en]) expect(c.chapters.some((x) => x.id === AI_CHAPTER_ID)).toBe(true);
     const items = pathItems(nl, p);
-    expect(items.filter((i) => !i.lesson).map((i) => i.href)).toEqual(AI_LESSONS.map((l) => '#' + l.slug));
+    expect(items.filter((i) => !i.lesson).map((i) => i.href)).toEqual([...AI_MAIN_LESSONS, ...AI_TECH_LESSONS].map((l) => '#' + l.slug));
+    expect(pathProgress(nl, { done: {} }, p).next?.slug).toBe(AI_FIRST);
+    expect(pathProgress(nl, { done: {} }, p).extra.total).toBe(AI_TECH_LESSONS.length);
     for (const ai of AI_LESSONS.filter((l) => l.bouw && nl.lessons.some((x) => x.slug === l.bouw))) {
       const at = items.findIndex((i) => i.slug === ai.slug);
       expect(items[at + 1].slug, ai.slug).toBe(ai.bouw);
     }
     expect(currentPath(nl, { done: {}, started: { [AI_LESSONS[3].slug]: 99 } }).key).toBe('ai');
     expect(readFileSync('src/main.ts', 'utf8')).toContain('renderAiLesson(h)');
+  });
+  it('houdt de compiler en het besturingssysteem in een extra route met hun oude links en voortgang', () => {
+    const p = pathOf('computer')!;
+    const chapters = pathItems(nl, p).filter((l) => l.chapter.key === String(SOFTWARE_CHAPTER_ID));
+    const slugs = ['ai-van-woorden-naar-getallen', 'ai-het-besturingssysteem'];
+    expect(chapters.map((l) => l.href)).toEqual(slugs.map((slug) => '#' + slug));
+    for (const slug of slugs) expect(kijkOf(slug)?.id).toBe(SOFTWARE_CHAPTER_ID);
+    expect(chapters.every((l) => isExtra(p, l))).toBe(true);
+    expect(pathProgress(nl, { done: { [slugs[0]]: true } }, p).extra.done).toBe(1);
+    expect([...AI_MAIN_LESSONS, ...AI_TECH_LESSONS, ...SOFTWARE_LESSONS].map((l) => l.slug).sort()).toEqual(AI_LESSONS.map((l) => l.slug).sort());
+  });
+  it('voorspelt de twee aparte tekeningen echt anders na training met twee extra voorbeelden', () => {
+    expect(START_TEST.some((a) => START_TRAIN.some((b) => b.pixels === a.pixels))).toBe(false);
+    expect(startGuess(START_TEST[0], [])).toBeUndefined();
+    expect(START_TEST.map((a) => startGuess(a, START_TRAIN.slice(0, 2))?.digit)).toEqual([0, 1]);
+    expect(START_TEST.map((a) => startGuess(a, START_TRAIN)?.digit)).toEqual([1, 0]);
   });
   it('de compiler maakt een programma dat de computer van Schakel echt uitrekent', () => {
     const lines = compile([30, 12, 5], ['+', '-']);
@@ -249,13 +268,16 @@ describe('AI onder de motorkap: zien, belonen en maken', () => {
 });
 
 describe('AI onder de motorkap: opleiding en eindproject', () => {
-  it('heeft zeven delen die elk bij een les beginnen, in volgorde', async () => {
+  it('heeft vijf hoofddelen en twee verdiepingsdelen die elk bij een les beginnen, in volgorde', async () => {
     const { AI_PARTS } = await import('../src/content/ai-lessen');
-    expect(AI_PARTS).toHaveLength(7);
-    const at = AI_PARTS.map((x) => AI_LESSONS.findIndex((l) => l.slug === x.first));
-    expect(at[0]).toBe(0);
-    for (let i = 1; i < at.length; i++) expect(at[i]).toBeGreaterThan(at[i - 1]);
-    expect(AI_LESSONS[AI_LESSONS.length - 1].slug).toBe('ai-eindproject');
+    expect(AI_PARTS).toHaveLength(5);
+    expect(AI_TECH_PARTS).toHaveLength(2);
+    for (const [parts, lessons] of [[AI_PARTS, AI_MAIN_LESSONS], [AI_TECH_PARTS, AI_TECH_LESSONS]] as const) {
+      const at = parts.map((x) => lessons.findIndex((l) => l.slug === x.first));
+      expect(at[0]).toBe(0);
+      for (let i = 1; i < at.length; i++) expect(at[i]).toBeGreaterThan(at[i - 1]);
+    }
+    expect(AI_MAIN_LESSONS.at(-1)?.slug).toBe('ai-eindproject');
   });
   it('een eindproject gaat heel door een link en leert eigen tekeningen', async () => {
     const { gridToPx, projDecode, projEncode, projReady, projScore, projTrain } = await import('../src/ai-core');
