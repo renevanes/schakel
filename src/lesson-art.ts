@@ -814,7 +814,58 @@ const AI_VERHAAL: Record<string, Art[]> = {
   ],
 };
 
-const CARDS: Record<string, Art[]> = { ...DIEP, ...NET, ...AI, ...PC, ...REKEN, ...VERHAAL, ...AI_VERHAAL };
+/* AI om je heen: tijdlijn, spraak, eerlijke voorbeelden, assistenten en waar AI rekent. */
+const soundArt = (x: number, y: number, grid: string, size = 9): string => [...grid].map((c, i) => '<rect x="' + (x + (i % 6) * (size + 1)) + '" y="' + (y + Math.floor(i / 6) * (size + 1)) + '" width="' + size + '" height="' + size + '" rx="1.5" class="pixel' + (c === '1' ? ' on' : '') + '"/>').join('');
+const hbar = (x: number, y: number, w: number, label: string, cls = 'code'): string => '<rect x="' + x + '" y="' + y + '" width="' + w + '" height="14" rx="4" class="' + cls + '"/>' + tx(x - 6, y + 11, label, 'small end');
+const AI_OMJEHEEN: Record<string, Art[]> = {
+  'ai-wat-je-hierna-ziet': [
+    [['Wat je keek, voorspelt wat je hierna krijgt.', 'What you watched predicts what you get next.'],
+      [0, 1, 2].map((i) => '<rect x="' + (18 + i * 40) + '" y="34" width="32" height="24" rx="4" class="part"/><path d="M' + (30 + i * 40) + ' 40l9 6-9 6z" class="code"/>').join('') + '<path d="M140 46h22" class="arrow"/>' +
+      '<rect x="168" y="28" width="56" height="36" rx="5" class="code"/><path d="M190 38l12 8-12 8z" class="screen"/>' + tx(120, 96, L('kans dat je kijkt: 87%', 'chance you watch: 87%'), 'mid small')],
+    [['Jouw rij getallen lijkt op die van het filmpje.', 'Your row of numbers resembles that of the video.'],
+      tx(56, 30, L('jij', 'you'), 'mid small') + tx(176, 30, L('filmpje', 'video'), 'mid small') + [0.9, 0.2, 0.6].map((v, i) => '<rect x="26" y="' + (42 + i * 20) + '" width="' + v * 60 + '" height="12" rx="3" class="code"/><rect x="146" y="' + (42 + i * 20) + '" width="' + [0.8, 0.1, 0.7][i] * 60 + '" height="12" rx="3" class="code"/>').join('') + tx(120, 70, '≈', 'mid big')],
+    [['Steeds meer van hetzelfde: een bubbel.', 'More and more of the same: a bubble.'],
+      turns([[0, 1, 2, 3], [0, 0, 1, 2], [0, 0, 0, 1], [0, 0, 0, 0]].map((row) => row.map((c, i) => '<rect x="' + (24 + i * 50) + '" y="40" width="42" height="40" rx="6" class="' + (c === 0 ? 'code' : 'part') + '"/>').join('') + '<ellipse cx="' + (45 + row.filter((c) => c).length * 25) + '" cy="60" rx="' + (30 + row.filter((c) => c).length * 25) + '" ry="32" class="w fine" fill="none"/>'))],
+  ],
+  'ai-hoe-je-telefoon-je-verstaat': [
+    [['Geluid is een golf; de microfoon meet hem duizenden keren per seconde.', 'Sound is a wave; the microphone measures it thousands of times per second.'],
+      '<path d="M16 60' + Array.from({ length: 26 }, (_, i) => 'L' + (16 + (i + 1) * 8) + ' ' + (60 - Math.sin((i + 1) * 0.9) * (14 + (i % 5) * 4)).toFixed(1)).join('') + '" class="w"/>' +
+      Array.from({ length: 26 }, (_, i) => '<circle cx="' + (16 + (i + 1) * 8) + '" cy="' + (60 - Math.sin((i + 1) * 0.9) * (14 + (i % 5) * 4)).toFixed(1) + '" r="2" class="pinhead"/>').join('') + tx(120, 108, L('elke stip is een getal', 'every dot is a number'), 'mid small')],
+    [['Het klankplaatje: tijd naar rechts, toonhoogte naar boven.', 'The sound picture: time to the right, pitch upwards.'],
+      soundArt(80, 22, '110000111000011100001110', 12) + '<path d="M70 24V80H160" class="w fine"/>' + tx(170, 84, L('tijd', 'time'), 'small') + tx(66, 18, L('hoog', 'high'), 'small end') + tx(120, 106, L('“ja”', '“yes”'), 'mid small')],
+    [['Eerst klanken herkennen, dan kiest een taalmodel de woorden.', 'First recognise sounds, then a language model chooses the words.'],
+      soundArt(14, 40, '110000111000011100001110', 7) + '<path d="M66 56h18" class="arrow"/><rect x="88" y="38" width="58" height="36" rx="6" class="code"/>' + tx(117, 61, L('netwerk', 'network'), 'mid small codetx') + '<path d="M150 56h18" class="arrow"/>' + tx(200, 50, L('twee?', 'two?'), 'mid small') + tx(200, 68, L('thee?', 'too?'), 'mid small')],
+  ],
+  'ai-eerlijk-voor-iedereen': [
+    [['Weinig voorbeelden van een groep: meer fouten bij die groep.', 'Few examples of a group: more mistakes for that group.'],
+      Array.from({ length: 18 }, (_, i) => '<circle cx="' + (24 + (i % 9) * 14) + '" cy="' + (40 + Math.floor(i / 9) * 16) + '" r="6" class="code"/>').join('') + [0, 1].map((i) => '<circle cx="' + (172 + i * 16) + '" cy="48" r="6" class="part"/>').join('') +
+      tx(80, 96, 'A', 'mid small') + tx(180, 96, 'B', 'mid small')],
+    [['Het gemiddelde ziet er goed uit, per groep zie je het gat.', 'The average looks good, per group you see the gap.'],
+      hbar(90, 28, 128, L('gemiddeld', 'average')) + hbar(90, 54, 133, L('groep A', 'group A')) + hbar(90, 80, 84, L('groep B', 'group B'), 'part')],
+    [['Vul aan wat ontbrak, en toets per groep.', 'Add what was missing, and test per group.'],
+      turns([2, 9].map((n) => Array.from({ length: 9 }, (_, i) => '<circle cx="' + (24 + i * 14) + '" cy="48" r="6" class="code"/>').join('') + Array.from({ length: n }, (_, i) => '<circle cx="' + (24 + i * 14) + '" cy="72" r="6" class="part"/>').join('') + tx(180, 52, 'A', 'small') + tx(180, 76, 'B', 'small')))],
+  ],
+  'ai-assistenten-die-zelf-doen': [
+    [['Het taalmodel schrijft een opdracht; het hulpmiddel doet het werk.', 'The language model writes an instruction; the tool does the work.'],
+      '<rect x="16" y="38" width="70" height="40" rx="6" class="code"/>' + tx(51, 62, L('model', 'model'), 'mid small codetx') + '<path d="M90 58h26" class="arrow"/>' +
+      [L('zoek', 'search'), L('reken', 'calc'), L('agenda', 'calendar')].map((x, i) => '<rect x="124" y="' + (22 + i * 28) + '" width="96" height="22" rx="5" class="part"/>' + tx(172, 37 + i * 28, x, 'mid small')).join('')],
+    [['Plannen, doen, lezen, opnieuw plannen.', 'Plan, act, read, plan again.'],
+      [L('plan', 'plan'), L('doe', 'act'), L('lees', 'read')].map((x, i) => { const a = -Math.PI / 2 + i * 2 * Math.PI / 3; return '<circle cx="' + (120 + Math.cos(a) * 38).toFixed(1) + '" cy="' + (62 + Math.sin(a) * 38).toFixed(1) + '" r="24" class="part"/>' + tx(120 + Math.cos(a) * 38, 66 + Math.sin(a) * 38, x, 'mid small'); }).join('') + '<circle cx="120" cy="62" r="38" class="w fine" fill="none"/>'],
+    [['Iets wat je niet terugdraait? Eerst vragen.', 'Something you cannot undo? Ask first.'],
+      '<rect x="20" y="34" width="110" height="44" rx="10" class="part"/>' + tx(75, 54, L('Zal ik dit', 'Shall I'), 'mid small') + tx(75, 70, L('boeken?', 'book this?'), 'mid small') +
+      '<rect x="150" y="30" width="34" height="24" rx="6" class="code"/>' + tx(167, 47, L('ja', 'yes'), 'mid small codetx') + '<rect x="150" y="62" width="34" height="24" rx="6" class="part"/>' + tx(167, 79, L('nee', 'no'), 'mid small')],
+  ],
+  'ai-waar-rekent-ai': [
+    [['Een rekencentrum: rijen kasten vol videokaarten.', 'A data centre: rows of cabinets full of graphics cards.'],
+      [0, 1, 2, 3].map((c) => '<rect x="' + (22 + c * 52) + '" y="20" width="40" height="80" rx="3" class="part"/>' + [0, 1, 2, 3, 4].map((r) => '<rect x="' + (27 + c * 52) + '" y="' + (26 + r * 14) + '" width="30" height="9" rx="1" class="code"/>').join('')).join('')],
+    [['Een klein model rekent op je telefoon zelf.', 'A small model calculates on your phone itself.'],
+      '<rect x="96" y="16" width="48" height="88" rx="9" class="part"/><rect x="102" y="26" width="36" height="62" rx="3" class="screen"/><rect x="110" y="44" width="20" height="20" rx="3" class="code"/>' + tx(120, 58, 'AI', 'mid tiny codetx') + tx(190, 60, L('blijft hier', 'stays here'), 'mid small')],
+    [['Trainen: één keer heel veel. Gebruiken: vaak een beetje.', 'Training: once, a lot. Using: often, a little.'],
+      '<rect x="30" y="30" width="60" height="60" rx="4" class="code"/>' + tx(60, 106, L('trainen', 'training'), 'mid small') + Array.from({ length: 24 }, (_, i) => '<rect x="' + (130 + (i % 6) * 14) + '" y="' + (40 + Math.floor(i / 6) * 12) + '" width="9" height="8" rx="1" class="part"/>').join('') + tx(170, 106, L('gebruiken', 'using'), 'mid small')],
+  ],
+};
+
+const CARDS: Record<string, Art[]> = { ...DIEP, ...NET, ...AI, ...PC, ...REKEN, ...VERHAAL, ...AI_VERHAAL, ...AI_OMJEHEEN };
 export function lessonArt(slug: string, n: number): string {
   const a = CARDS[slug]?.[n];
   return a ? artFigure(lang === 'en' ? a[0][1] : a[0][0], a[1]) : '';

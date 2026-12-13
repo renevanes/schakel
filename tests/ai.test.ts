@@ -10,9 +10,9 @@ import { AI_PROGRAM, BIKE, CORPUS, INPUTS3, LEARN_START, MUSIC_WAIT, SORT_TASKS,
 
 describe('Van opdracht tot AI', () => {
   it('behoudt alle kijklessen en voegt één instaples toe met uitleg, een proefje en vragen, in het Nederlands en het Engels', () => {
-    expect(AI_LESSONS).toHaveLength(36);
-    expect(new Set(AI_LESSONS.map((l) => l.slug)).size).toBe(36);
-    expect(new Set(AI_LESSONS.map((l) => l.widget.w)).size).toBe(36);
+    expect(AI_LESSONS).toHaveLength(41);
+    expect(new Set(AI_LESSONS.map((l) => l.slug)).size).toBe(41);
+    expect(new Set(AI_LESSONS.map((l) => l.widget.w)).size).toBe(41);
     const src = readFileSync('src/ai.ts', 'utf8') + readFileSync('src/ai-motor.ts', 'utf8') + readFileSync('src/ai-taal.ts', 'utf8') + readFileSync('src/ai-zien.ts', 'utf8') + readFileSync('src/ai-eind.ts', 'utf8') + readFileSync('src/ai-verhaal.ts', 'utf8');
     for (const l of AI_LESSONS) {
       expect(l.slug).toMatch(/^ai-[a-z0-9-]+$/);
@@ -268,9 +268,9 @@ describe('AI onder de motorkap: zien, belonen en maken', () => {
 });
 
 describe('AI onder de motorkap: opleiding en eindproject', () => {
-  it('heeft zes hoofddelen (Het verhaal voorop) en twee verdiepingsdelen die elk bij een les beginnen, in volgorde', async () => {
+  it('heeft zeven hoofddelen (Het verhaal voorop) en twee verdiepingsdelen die elk bij een les beginnen, in volgorde', async () => {
     const { AI_PARTS } = await import('../src/content/ai-lessen');
-    expect(AI_PARTS).toHaveLength(6);
+    expect(AI_PARTS).toHaveLength(7);
     expect(AI_TECH_PARTS).toHaveLength(2);
     for (const [parts, lessons] of [[AI_PARTS, AI_MAIN_LESSONS], [AI_TECH_PARTS, AI_TECH_LESSONS]] as const) {
       const at = parts.map((x) => lessons.findIndex((l) => l.slug === x.first));
