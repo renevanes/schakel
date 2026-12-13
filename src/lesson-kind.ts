@@ -90,12 +90,22 @@ export function phaseBar(groups: PhaseGroup[], at: number, label: string, href?:
   }).join('') + '</ol></nav>';
 }
 
-/** De balk bovenin het lesscherm: sluiten (terug naar het pad), de titel en voorlezen. Het hoofdmenu is in een les weg. */
+/** Een rond icoon in de vaste rij bovenin een les. De naam staat in aria-label en title. */
+const tool = (name: string, label: string, attrs: string): string =>
+  '<button class="les-tool" type="button" ' + attrs + ' aria-label="' + label + '" title="' + label + '">' + icon(name) + '</button>';
+
+/**
+ * De balk bovenin het lesscherm: sluiten, de titel en een vaste rij icoontjes die in elke les terugkomt:
+ * uitlegniveau (Aa), vraag het Sam (?), voorlezen, begrippen opzoeken en deze stap delen. Het hoofdmenu is in een les weg.
+ */
 export function lessonTop(home: string, title: string, bar: string, level = ''): string {
   return '<div class="lestop"><div class="lestop-row"><a class="les-close" href="' + home + '" aria-label="' + t('Sluit de les') + '" title="' + t('Sluit de les') + '">' + icon('x') + '</a>' +
-    '<span class="les-title">' + title + '</span>' + level +
-    ('speechSynthesis' in window ? '<button class="speak" type="button" data-speak aria-pressed="false" aria-label="' + t('Lees voor') + '" title="' + t('Lees voor') + '">' + icon('speak') + '</button>' : '') +
-    '</div><div id="phase-slot">' + bar + '</div></div>';
+    '<span class="les-title">' + title + '</span><div class="les-tools" role="toolbar" aria-label="' + t('Hulp bij de les') + '">' + level +
+    tool('question', t('Vraag het Sam'), 'data-lesson-help aria-haspopup="dialog" aria-controls="buddy"') +
+    ('speechSynthesis' in window ? tool('speak', t('Lees voor'), 'data-speak aria-pressed="false"') : '') +
+    tool('book', t('Zoek een begrip'), 'data-lesson-terms aria-haspopup="dialog"') +
+    tool('share', t('Deel deze stap'), 'data-share-step') +
+    '</div><span class="les-tool-say" role="status" aria-live="polite"></span></div><div id="phase-slot">' + bar + '</div></div>';
 }
 
 /**

@@ -1,5 +1,4 @@
 /** Lesadressen staan geheel in het fragment, ook op GitHub Pages en in de Android-app. */
-import { icon } from './icons';
 import { t } from './i18n';
 
 export type WorkMode = 'real' | 'digital';
@@ -46,23 +45,25 @@ export function useLessonLinks(base: string, open: (address: LessonAddress) => v
   };
 }
 
-export const stepShare = (href: string, label?: string): string =>
-  '<a class="step-share link" data-copy-step href="' + href.replace(/&/g, '&amp;') + '" aria-label="' + (label ?? t('Kopieer staplink')) + '" title="' + t('Kopieer staplink') + '">' +
-  icon('share') + (label ? '<span class="sr">' + label + '</span>' : '<span>' + t('Kopieer staplink') + '</span>') + '</a>';
-
+/**
+ * Het deel-icoon bovenin een les deelt het adres van de stap waar je nu bent.
+ * Met de deelknop van het toestel als die er is, anders gaat de link naar het klembord. Geen pop-ups of nieuwe vensters.
+ */
 export function handleStepCopy(e: MouseEvent): void {
-  if (e.defaultPrevented || e.button !== 0 || e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return;
-  const a = (e.target as Element | null)?.closest<HTMLAnchorElement>('a[data-copy-step]');
-  if (!a || !navigator.clipboard?.writeText) return; // Blijft een gewone link als delen niet beschikbaar is.
-  e.preventDefault();
-  void navigator.clipboard.writeText(a.href).then(() => {
-    const status = a.parentElement?.querySelector<HTMLElement>('[data-step-status]');
-    if (status) status.textContent = t('Staplink gekopieerd');
-    else { a.classList.add('copied'); a.title = t('Staplink gekopieerd'); }
-  }).catch(() => { location.hash = a.hash; });
+  const b = (e.target as Element | null)?.closest<HTMLElement>('[data-share-step]');
+  if (!b) return;
+  const say = b.closest('.lestop-row')?.querySelector<HTMLElement>('.les-tool-say');
+  const tell = (text: string) => {
+    if (!say) return;
+    say.textContent = text;
+    say.classList.add('show');
+    window.setTimeout(() => { say.classList.remove('show'); }, 2400);
+  };
+  const url = location.href, title = document.querySelector('.les-title')?.textContent ?? document.title;
+  if (navigator.share) { navigator.share({ title, url }).catch(() => { /* afgebroken */ }); return; }
+  if (navigator.clipboard?.writeText) navigator.clipboard.writeText(url).then(() => tell(t('Link naar deze stap gekopieerd')), () => tell(t('Kopiëren lukt hier niet')));
+  else tell(t('Kopiëren lukt hier niet'));
 }
-export const stepToolbar = (href: string): string =>
-  '<div class="step-tools">' + stepShare(href) + '<span role="status" data-step-status></span></div>';
 
 /** In langere opdrachten wijst het adres één handeling aan, zonder een tweede werkbank te openen. */
 export function jumpToLessonItem(item: HTMLElement | null): void {

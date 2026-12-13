@@ -1,6 +1,6 @@
 import { coverDescription } from './computer-cover';
 import { kijkEstimate, kijkOf, lessonLabel, pathOf } from './paths';
-import { jumpToLessonItem, readLessonAddress, stepIndex, stepKey, stepShare, stepToolbar, useLessonLinks } from './lesson-links';
+import { jumpToLessonItem, readLessonAddress, stepIndex, stepKey, useLessonLinks } from './lesson-links';
 import { artTeaser, mountArtTeaser } from './lesson-teaser';
 /**
  * Van jouw computer naar je laptop: het lesscherm van een kijkles (#pc-…, het adres is de slug).
@@ -273,7 +273,7 @@ export function renderKijkLesson(set: KijkSet, slug: string): void {
   const cardText = (c: PcLesson['cards'][number]): string => w(level === 'maker' ? c.levels?.maker ?? c.levels?.bouwer ?? c.p : level === 'bouwer' ? c.levels?.bouwer ?? c.p : c.p);
   document.body.classList.add('lesmodus');
   view.classList.add('les');
-  view.innerHTML = lessonTop(home, w(L.title), '', leveled ? levelSwitch(level) : '') + '<section id="card" class="stack pc-lesson"></section><div class="row code-nav"></div>';
+  view.innerHTML = lessonTop(home, w(L.title), '', levelSwitch(level)) + '<section id="card" class="stack pc-lesson"></section><div class="row code-nav"></div>';
   const card = $('#card'), navRow = $('.code-nav');
 
   const paceCard = () => paceChoice(pace(), t('Meteen naar de vragen'));
@@ -312,7 +312,7 @@ export function renderKijkLesson(set: KijkSet, slug: string): void {
         return '<div class="card stack pc-make"><h2 tabindex="-1">' + icon('wrench') + t('Maak het zelf') + '</h2><h3>' + t('Dit heb je nodig') + '</h3><ul>' + m.need.map((x) => '<li>' + w(x) + '</li>').join('') + '</ul>' +
           '<h3>' + t('Zo doe je het') + '</h3><ol' + (makeArt(L.slug, 0) ? ' class="make-steps"' : '') + '>' + m.steps.map((x, i) => {
             const key = stepKey('maak', i);
-            return '<li data-lesson-item="' + key + '">' + makeArt(L.slug, i) + '<p>' + w(x) + '</p>' + stepShare(links.href(key), t('Kopieer staplink') + ' ' + (i + 1)) + '</li>';
+            return '<li data-lesson-item="' + key + '">' + makeArt(L.slug, i) + '<p>' + w(x) + '</p>' + '</li>';
           }).join('') + '</ol>' + '<p class="pc-safe"><b>' + icon('info') + t('Let op') + '</b> ' + w(m.safe) + '</p>' +
           '<p class="note">' + t('Geen spullen bij de hand? Het proefje op het volgende scherm laat zien wat er gebeurt.') + '</p></div>';
       }
@@ -341,7 +341,7 @@ export function renderKijkLesson(set: KijkSet, slug: string): void {
     links.update(key, undefined, replace);
     if (at && !store.started?.[L.slug]) { (store.started ??= {})[L.slug] = Date.now(); save(); }
     /* Elk vakwoord en elke afkorting wordt aantikbaar, met de uitleg uit de begrippenlijst. */
-    card.innerHTML = linkTerms(body(s)) + (at ? stepToolbar(links.href(key)) : '');
+    card.innerHTML = linkTerms(body(s));
     if (!at) mountArtTeaser(card);
     if (item >= 0) card.querySelector('[data-lesson-item="' + key + '"]')?.classList.add('is-addressed');
     const pos = at - 1 + (L.make && at > L.cards.length + 1 ? makeUnits - 1 : s.kind === 'maak' ? Math.max(0, item) : 0);
@@ -355,7 +355,7 @@ export function renderKijkLesson(set: KijkSet, slug: string): void {
   view.onclick = (e) => {
     const b = (e.target as HTMLElement).closest<HTMLElement>('button');
     if (!b || b.closest('[data-widget]')) return;
-    if (leveled && levelClick(b, L.slug, (to) => { level = to; show(at, addressed); })) return;
+    if (levelClick(b, L.slug, (to) => { level = to; show(at, addressed); })) return;
     if (b.dataset.strip !== undefined) { show(+b.dataset.strip); window.scrollTo(0, 0); }
     else if (b.dataset.go !== undefined) {
       if (b.dataset.go === 'next') { location.hash = next ? next.slug : home.slice(1); return; }

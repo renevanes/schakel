@@ -1,6 +1,6 @@
 import { buildThumb } from './item-art';
 import { coverDescription } from './computer-cover';
-import { handleStepCopy, leaveLessonLinks, openInsideLesson, readLessonAddress, stepIndex, stepKey, stepToolbar, useLessonLinks, type LessonAddress } from './lesson-links';
+import { handleStepCopy, leaveLessonLinks, openInsideLesson, readLessonAddress, stepIndex, stepKey, useLessonLinks, type LessonAddress } from './lesson-links';
 import { artTeaser, circuitTeaserFrames, mountArtTeaser, mountCircuitTeaser } from './lesson-teaser';
 import { reducedMotion } from './display-settings';
 import { renderDisplay } from './display-view';
@@ -68,7 +68,7 @@ import { termArt } from './term-art';
 import { wireTips } from './tips';
 import { digitSvg, metaBadges, ioFigure, loopFigure, partStrip, predictFigure, readAloud, screenHero, storyFigure } from './visuals';
 import { levelFor, lessonGuide, $, C, LED_CSS, VERSION, install, uiIcon, lessonById, linkTerms, partRow, rich, save, store, view } from './shared';
-import { newChipNote, priorKnowledge, renderGlossary, renderSearch, renderTerm, termSheet } from './begrippen';
+import { lessonTermsSheet, newChipNote, priorKnowledge, renderGlossary, renderSearch, renderTerm, showTermHits, termSheet } from './begrippen';
 import { lang, setLang, t } from './i18n';
 import { answerButton, icon, watchIcons } from './icons';
 import { annotateChips } from './chip-view';
@@ -398,7 +398,7 @@ function renderLesson(id: number, work?: 'real' | 'digital'): void {
     const before = motionSnapshot(card);
     const oldTeaser = card.querySelector('[data-circuit-teaser]');
     const oldArt = card.querySelector('[data-art-teaser]');
-    card.innerHTML = (phase === 'theorie' && theoryItems[th].kind !== 'uitleg' ? kindTag(theoryItems[th].kind) : '') + linkTerms(body(phase, out)) + (phase === 'doel' ? '' : stepToolbar(links.href(currentKey(), workPref)));
+    card.innerHTML = (phase === 'theorie' && theoryItems[th].kind !== 'uitleg' ? kindTag(theoryItems[th].kind) : '') + linkTerms(body(phase, out));
     const teaser = card.querySelector<HTMLElement>('[data-circuit-teaser]');
     if (teaser) { if (oldTeaser) teaser.replaceWith(oldTeaser); else mountCircuitTeaser(teaser, L); }
     const art = card.querySelector('[data-art-teaser]');
@@ -582,7 +582,13 @@ function bitsGame(el: HTMLElement): void {
 const sheet = $('#sheet'), sheetBox = sheet.firstElementChild as HTMLElement;
 document.addEventListener('click', (e) => {
   const target = e.target as HTMLElement, hit = target.closest<HTMLElement>('[data-term]');
-  if (hit && C.glossary[hit.dataset.term!]) {
+  if (target.closest('[data-lesson-terms]')) {
+    sheetBox.innerHTML = lessonTermsSheet();
+    sheet.classList.add('open');
+    sheetBox.scrollTop = 0;
+    $('#sheet-title').setAttribute('tabindex', '-1');
+    $('#sheet-title').focus({ preventScroll: true });
+  } else if (hit && C.glossary[hit.dataset.term!]) {
     sheetBox.innerHTML = termSheet(hit.dataset.term!);
     sheet.classList.add('open');
     /* Altijd bovenaan beginnen: de focus op Sluiten (onderaan) mag het vel niet naar beneden schuiven. */
@@ -591,6 +597,7 @@ document.addEventListener('click', (e) => {
   } else if (target === sheet || target.id === 'sheet-close' || target.closest('#sheet a')) sheet.classList.remove('open');
 });
 document.addEventListener('keydown', (e) => { if (e.key === 'Escape') sheet.classList.remove('open'); });
+sheet.addEventListener('input', (e) => { const f = (e.target as HTMLElement).closest<HTMLInputElement>('[data-term-find]'); if (f) showTermHits($('[data-term-hits]', sheet), f.value); });
 
 const PAGES: Record<string, { tab: string; render: () => void; sub?: boolean }> = {
   werktafel: { tab:'leren', render:renderField },
