@@ -2,9 +2,10 @@
  * Van opdracht tot AI: de proefjes op het scherm. Het lesscherm zelf is renderKijkLesson uit pc.ts.
  * De teksten staan in content/ai-lessen.ts, de rekenregels in ai-core.ts.
  */
-import { AI_CHAPTER, AI_LESSONS } from './content/ai-lessen';
+import { AI_CHAPTER, AI_FIRST, AI_MAIN_LESSONS, AI_TECH_CHAPTER, AI_TECH_LESSONS, SOFTWARE_CHAPTER, SOFTWARE_CHAPTER_ID, SOFTWARE_LESSONS } from './content/ai-lessen';
 import type { Words } from './content/pc-lessen';
 import { AI_PROGRAM, BIKE, CHATBOT_START, CHATBOT_STEPS, CORPUS, FIT_TEST, FIT_TRAIN, INPUTS2, INPUTS3, LAYER_MAX, LAYER_MIN, LAYER_START, PIXEL_THRESHOLD, RULE_OR_LEARNED, SHAPES, WORLD_CASES, WORLD_ISSUES, bestRound, isXor, layerNet, pixelFires, pixelSum, pixelWeights, xor, type Shape, LEARN_START, MUSIC_WAIT, SORT_TASKS, bestQuantum, bigrams, compile, firstWords, fires, followers, learnStep, learnedRight, majority, neuronSum, osStats, runLines, runProgram, schedule, setCode, type Bin, type Op, type Task } from './ai-core';
+import { digitCard } from './ai-start';
 import { CODES } from './cpu8';
 import { icon } from './icons';
 import { lang, t } from './i18n';
@@ -26,6 +27,7 @@ const WIDGETS: Record<string, Widget> = {
   ...TAAL_WIDGETS,
   ...ZIEN_WIDGETS,
   ...EIND_WIDGETS,
+  cijferstart: digitCard,
   compile: {
     html: () => '<div class="ai-sum" data-sum></div><ol class="ai-prog" data-prog></ol><p class="pc-big" data-out></p>',
     mount: (root, done) => {
@@ -90,7 +92,7 @@ const WIDGETS: Record<string, Widget> = {
       draw();
     },
   },
-  regels: twoWayWidget(RULE_OR_LEARNED, ['list', () => t('Regels van een mens')], ['bulb', () => t('Geleerd uit voorbeelden')], () => t('Alles goed. Regels schrijft een mens, AI vindt ze in voorbeelden.')),
+  regels: twoWayWidget(RULE_OR_LEARNED, ['list', () => t('Regels van een mens')], ['bulb', () => t('Geleerd uit voorbeelden')], () => t('Alles goed. Bij machinaal leren vindt een model patronen in voorbeelden.')),
   lagen: {
     html: () => '<div class="ai-knobs" data-knobs></div><table class="ai-table" data-table></table><p data-lagen-say role="status"></p>',
     mount: (root, done) => {
@@ -263,13 +265,19 @@ const WIDGETS: Record<string, Widget> = {
 };
 
 const AI_SET: KijkSet = {
-  lessons: AI_LESSONS, chapter: AI_CHAPTER, home: '#pad-ai', widgets: WIDGETS,
+  lessons: AI_MAIN_LESSONS, chapter: AI_CHAPTER, home: '#pad-ai', widgets: WIDGETS, tryFirst: AI_FIRST,
   cover: () => '',
-  end: t('Je hebt het hele pad gedaan. Vraag Sam nu eens om een programma voor je bordje, en test het zelf voordat je het gebruikt.'),
+  end: t('Je hebt de hoofdroute gedaan. Vergelijk je model met nieuwe tekeningen of kies een extra route.'),
 };
+const AI_TECH_SET: KijkSet = { ...AI_SET, lessons: AI_TECH_LESSONS, chapter: AI_TECH_CHAPTER, tryFirst: undefined,
+  end: t('Technische verdieping klaar. Je kunt terug naar de hoofdroute.') };
+const SOFTWARE_SET: KijkSet = { ...AI_SET, lessons: SOFTWARE_LESSONS, chapter: SOFTWARE_CHAPTER,
+  home: '#hoofdstuk-' + SOFTWARE_CHAPTER_ID, tryFirst: undefined, end: t('Je weet nu hoe een programma vertaald wordt en hoe apps de processor delen.') };
+
 /** Een AI-les openen. Een gedeeld eindproject (#ai-eindproject-deel-…) wordt eerst overgenomen. */
 export function renderAiLesson(slug: string): void {
   const shared = slug.match(/^(ai-eindproject)-deel-(.+)$/);
   if (shared) { importProject(shared[2]); history.replaceState(null, '', '#' + shared[1]); slug = shared[1]; }
-  renderKijkLesson(AI_SET, slug);
+  const set = SOFTWARE_LESSONS.some((l) => l.slug === slug) ? SOFTWARE_SET : AI_TECH_LESSONS.some((l) => l.slug === slug) ? AI_TECH_SET : AI_SET;
+  renderKijkLesson(set, slug);
 }

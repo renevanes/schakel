@@ -10,7 +10,7 @@ import { SENSOR_CHAPTERS, SENSOR_LESSONS } from './content/sensor-lessen';
 import { PICO_CHAPTERS, PICO_LESSONS } from './content/pico-lessen';
 import { ESP32_CHAPTERS, ESP32_LESSONS } from './content/esp32-lessen';
 import { PC_CHAPTER, PC_CHAPTER_ID, PC_LESSONS, type PcLesson, type Words } from './content/pc-lessen';
-import { AI_CHAPTER, AI_CHAPTER_ID, AI_LESSONS, AI_PARTS } from './content/ai-lessen';
+import { AI_CHAPTER, AI_CHAPTER_ID, AI_FIRST, AI_MAIN_LESSONS, AI_PARTS, AI_TECH_CHAPTER, AI_TECH_CHAPTER_ID, AI_TECH_LESSONS, AI_TECH_PARTS, SOFTWARE_CHAPTER, SOFTWARE_CHAPTER_ID, SOFTWARE_LESSONS } from './content/ai-lessen';
 import { DIEP_CHAPTER, DIEP_CHAPTER_ID, DIEP_LESSONS } from './content/diep-lessen';
 import { PCB_CHAPTER, PCB_CHAPTER_ID, PCB_LESSONS } from './content/pcbouw-lessen';
 import { NET_CHAPTER, NET_CHAPTER_ID, NET_LESSONS } from './content/netwerk-lessen';
@@ -47,7 +47,7 @@ export interface PathDef {
 export const PATHS: PathDef[] = [
   {
     key: 'computer', title: t('Computer bouwen'), sub: t('Van één lampje tot een computer die een programma uitvoert'), icon: 'computer',
-    chapters: [VERHAAL_CHAPTER_ID, 0, 1, 2, 3, 4, 5, 7, 8, PC_CHAPTER_ID, REKEN_CHAPTER_ID, 6, DIEP_CHAPTER_ID], extra: [REKEN_CHAPTER_ID, 6, DIEP_CHAPTER_ID], planned: [],
+    chapters: [VERHAAL_CHAPTER_ID, 0, 1, 2, 3, 4, 5, 7, 8, PC_CHAPTER_ID, SOFTWARE_CHAPTER_ID, REKEN_CHAPTER_ID, 6, DIEP_CHAPTER_ID], extra: [SOFTWARE_CHAPTER_ID, REKEN_CHAPTER_ID, 6, DIEP_CHAPTER_ID], planned: [],
     needs: t('Een prikbord, draadjes, lampjes, knoppen en blokjes. Bestellen laat zien wat je per les nodig hebt.'),
     learn: t('Hoe stroom, schakelaars en poorten samen kunnen rekenen en onthouden.'), after: [],
   },
@@ -82,10 +82,10 @@ export const PATHS: PathDef[] = [
     learn: t('Hoe een slim apparaat in je eigen wifi meet, beslist en een webpagina voor je telefoon maakt.'), after: ['het-nachtlampje'],
   },
   {
-    key: 'ai', title: t('Van opdracht tot AI'), sub: t('Van jouw acht opdrachten naar apps, besturingssystemen en kunstmatige intelligentie'), icon: 'brain',
-    chapters: [AI_CHAPTER_ID], planned: [],
+    key: 'ai', title: t('Van opdracht tot AI'), sub: t('Van getekende cijfers tot een model dat je zelf traint en toetst'), icon: 'brain',
+    chapters: [AI_CHAPTER_ID, AI_TECH_CHAPTER_ID], extra: [AI_TECH_CHAPTER_ID], planned: [],
     needs: t('Alles kan op het scherm. Voor de bouwles Het neuron gebruik je een prikbord, drie knoppen, een lampje en twee blokjes. Voor Het neuron met stroomremmen komen er een vergelijker (LM393), een draaiknop en een paar stroomremmen bij.'),
-    learn: t('Hoe woorden code worden, hoe je laptop veel programma’s tegelijk draait en hoe AI leert, zodat je AI laat programmeren en zelf controleert.'), after: ['jouw-programma'],
+    learn: t('Hoe een model leert, hoe je het eerlijk toetst en waarom je AI-antwoorden controleert.'), after: [],
   },
   {
     key: 'samenstellen', title: t('Pc samenstellen'), sub: t('Zelf een echte pc in elkaar zetten, stap voor stap'), icon: 'tools',
@@ -131,7 +131,9 @@ export const PC_AFTER = 8;
 export interface KijkChapter { id: number; chapter: { key: string; title: Words; sub: Words; icon: string }; lessons: PcLesson[]; parts?: { title: Words; sub: Words; first: string }[] }
 export const KIJK: KijkChapter[] = [
   { id: PC_CHAPTER_ID, chapter: PC_CHAPTER, lessons: PC_LESSONS },
-  { id: AI_CHAPTER_ID, chapter: AI_CHAPTER, lessons: AI_LESSONS, parts: AI_PARTS },
+  { id: AI_CHAPTER_ID, chapter: AI_CHAPTER, lessons: AI_MAIN_LESSONS, parts: AI_PARTS },
+  { id: AI_TECH_CHAPTER_ID, chapter: AI_TECH_CHAPTER, lessons: AI_TECH_LESSONS, parts: AI_TECH_PARTS },
+  { id: SOFTWARE_CHAPTER_ID, chapter: SOFTWARE_CHAPTER, lessons: SOFTWARE_LESSONS },
   { id: PCB_CHAPTER_ID, chapter: PCB_CHAPTER, lessons: PCB_LESSONS },
   { id: NET_CHAPTER_ID, chapter: NET_CHAPTER, lessons: NET_LESSONS },
   { id: REKEN_CHAPTER_ID, chapter: REKEN_CHAPTER, lessons: REKEN_LESSONS },
@@ -148,7 +150,7 @@ export function kijkEstimate(L: PcLesson): [number, number, 1 | 2 | 3] {
   const chapter = kijkOf(L.slug), computer = !!chapter && !!pathOf('computer')?.chapters.includes(chapter.id);
   const makeUnits = L.make ? (computer ? Math.max(1, L.make.steps.length) : 1) : 0;
   const min = Math.max(5, 5 * Math.ceil((L.cards.length + L.quiz.length + 2 * makeUnits) / 5));
-  if (L.slug.startsWith('verhaal-')) return [5, 10, 1];
+  if (L.slug.startsWith('verhaal-') || L.slug === AI_FIRST) return [5, 10, 1];
   return [min, min + (L.make ? 15 : 10), L.make || L.slug.startsWith('diep-') ? 3 : 2];
 }
 /** De kijkles bij een slug, of undefined. */
