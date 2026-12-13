@@ -6,6 +6,8 @@
 
 /** Gewone woorden: gewoon Nederlands of Engels, of een samenstelling van woorden die al uitgelegd zijn. Kleine letters. */
 export const GEWOON: string[] = [
+  /* Het verhaal, niveauteksten. */
+  'overslaan', 'postzegel',
   /* Van woorden naar getallen. */
   'compilers', 'opdrachtnummer', 'quietly', 'stilletjes', 'translated', 'vertaald',
   /* AI onder de motorkap, fase 3. */
