@@ -1,5 +1,13 @@
 [
   {
+    "version": "0.179",
+    "date": "2026-12-13",
+    "changes": [
+      "Op Start en bij Lessen staan Computer bouwen en het AI-pad nu als twee grote hoofdroutes, met de andere paden eronder bij Meer paden.",
+      "Start en Over Schakel noemen geen leeftijd meer."
+    ]
+  },
+  {
     "version": "0.178",
     "date": "2026-12-13",
     "changes": [
