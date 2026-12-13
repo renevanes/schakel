@@ -8,6 +8,8 @@
 export const GEWOON: string[] = [
   /* Het verhaal, niveauteksten. */
   'overslaan', 'postzegel',
+  /* De computer van Schakel, niveauteksten. */
+  'aankan', 'afvoeren', 'allen', 'bekleed', 'beveiliging', 'billionths', 'buisjes', 'contactjes', 'draadpaar', 'draadparen', 'emptied', 'flashchip', 'geleegd', 'genuine', 'handtekening', 'heter', 'hijzelf', 'hotter', 'langzamere', 'lastige', 'lined', 'metre', 'opgelost', 'signature', 'slowest', 'startadres', 'startprogramma', 'strijkijzer', 'tenths', 'tienden', 'tienduizendste', 'traagste', 'tubes', 'tussengeheugen', 'verspilt', 'vloeistof', 'voedingen', 'wastes', "z'n",
   /* Van woorden naar getallen. */
   'compilers', 'opdrachtnummer', 'quietly', 'stilletjes', 'translated', 'vertaald',
   /* AI onder de motorkap, fase 3. */
