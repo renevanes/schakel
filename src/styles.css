@@ -22,7 +22,7 @@
 }
 * { box-sizing: border-box; }
 html { -webkit-text-size-adjust: 100%; }
-body { margin: 0; background: var(--bg); color: var(--ink); font: 400 1.0625rem/1.5 var(--body); padding-bottom: calc(var(--dock-h, 60px + env(safe-area-inset-bottom, 0px)) + 32px); }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 400 1.0625rem/1.5 var(--body); padding-bottom: calc(var(--dock-h, 47px + env(safe-area-inset-bottom, 0px)) + 32px); }
 h1, h2, h3 { font-family: var(--display); line-height: 1.12; margin: 0; text-wrap: balance; }
 h1 { font-size: 1.875rem; font-weight: 800; letter-spacing: -0.01em; }
 h2 { font-size: 1.375rem; font-weight: 600; }
@@ -171,10 +171,33 @@ ul.plain, ol.plain { margin: 0; padding-left: 22px; display: flex; flex-directio
 
 /* Tabbalk en uitlegvel */
 /* Vast onderaan elke pagina: alleen de tabbalk. */
-.dock { position: fixed; left: 0; right: 0; bottom: 0; z-index: 5; background: var(--surface); padding-bottom: env(safe-area-inset-bottom, 0); }
-.tabs { background: var(--surface); border-top: 1px solid var(--line); display: flex; justify-content: center; }
-.tabs a { flex: 1; max-width: 160px; text-align: center; padding: 8px 2px 7px; font-size: 0.8125rem; line-height: 1.3; text-decoration: none; color: var(--muted); font-weight: 700; border-top: 3px solid transparent; }
-.tabs a[aria-current="page"] { color: var(--brand); border-top-color: var(--brand); }
+.dock {
+  position: fixed; inset: auto 0 0; z-index: 5;
+  background: color-mix(in srgb, var(--surface) 90%, var(--brand));
+  padding: 0 env(safe-area-inset-right, 0px) env(safe-area-inset-bottom, 0px) env(safe-area-inset-left, 0px);
+}
+.tabs { border-top: 1px solid color-mix(in srgb, var(--line) 65%, var(--brand)); display: flex; justify-content: center; }
+.tabs a {
+  flex: 1 1 0; min-width: 44px; max-width: 160px; min-height: 46px; padding: 3px 1px;
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1px;
+  text-align: center; overflow-wrap: anywhere; font-size: .875rem; line-height: 1.15;
+  text-decoration: none; color: var(--ink); font-weight: 700;
+  border-top: 2px solid transparent;
+}
+.tabs a[aria-current="page"] {
+  color: var(--brand); background: color-mix(in srgb, var(--surface) 82%, var(--brand)); border-top-color: currentColor;
+  text-decoration: underline; text-underline-offset: 2px;
+}
+.tabs a:focus-visible { outline-offset: -3px; }
+@media (max-width: 430px) {
+  /* Lange labels kunnen meegroeien, zonder een tweede regel of kleinere letters op de telefoon. */
+  :root:lang(nl) .tabs a[data-tab="bestellen"] { flex-grow: 1.28; }
+  :root:lang(nl) .tabs a[data-tab="begrippen"] { flex-grow: 1.42; }
+}
+@media (max-width: 360px) {
+  /* Op het kleinste scherm krijgt de balk voorrang boven afbreken; de rest blijft op de gekozen tekstgrootte. */
+  .tabs a { font-size: min(.875rem, 15px); }
+}
 .sheet { position: fixed; inset: 0; background: rgba(0, 0, 0, 0.45); display: none; align-items: flex-end; z-index: 10; }
 .sheet.open { display: flex; }
 .sheet > div { background: var(--surface); width: 100%; max-width: 680px; margin: 0 auto; border-radius: 18px 18px 0 0; padding: 18px 16px 24px; display: flex; flex-direction: column; gap: 8px; max-height: 80vh; overflow: auto; }
@@ -230,7 +253,7 @@ button.pill { background: transparent; font-family: inherit; cursor: pointer; }
 .tiles .help-tile { width: 100%; font: inherit; text-align: start; cursor: pointer; }
 .ui-ico { width: 20px; height: 20px; flex: none; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; vertical-align: -4px; }
 .tiles .ui-ico { width: 30px; height: 30px; color: var(--brand); stroke-width: 1.8; }
-.tabs a .ui-ico { display: block; margin: 0 auto 2px; width: 22px; height: 22px; }
+.tabs a .ui-ico { display: block; width: 18px; height: 18px; }
 .tiles small { display: block; color: var(--muted); font-size: 0.875rem; }
 .tiles a.soon { border-style: dashed; opacity: 0.75; }
 .tiles a.soon .icon { stroke: var(--muted); }
@@ -485,7 +508,6 @@ p.q { font: 600 1.125rem var(--display); margin: 0; }
 .real figcaption b { display: block; font: 700 0.75rem var(--display); text-transform: uppercase; letter-spacing: .06em; color: var(--brand); margin-bottom: 2px; }
 
 /* ---------- Theorie en spelletjes ---------- */
-.tabs a { font-size: 0.875rem; }
 .wire { fill: none; stroke: var(--line); stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; transition: stroke .2s; }
 .wire.on { stroke: #e0a800; filter: drop-shadow(0 0 2px #f5c400); }
 .gbody { fill: var(--surface); stroke: var(--ink); stroke-width: 2.2; }
@@ -1431,17 +1453,6 @@ button.badge:focus-visible { outline: 3px solid var(--brand); outline-offset: 2p
 .tip-pop::before { content: ""; position: absolute; left: calc(var(--arrow, 50%) - 6px); width: 12px; height: 12px; background: inherit; transform: rotate(45deg); }
 .tip-pop.below::before { top: -5px; }
 .tip-pop.above::before { bottom: -5px; }
-
-/* Navigatielabels blijven bij grotere tekst leesbaar op een smal scherm. */
-:root:is([data-text-size="large"], [data-text-size="largest"]) .tabs a { min-width: 0; overflow-wrap: anywhere; }
-@media (max-width: 360px) {
-  :root:is([data-text-size="large"], [data-text-size="largest"]) .tabs a {
-    flex-basis: 0; font-size: min(.8125rem, 13px); padding-inline: 1px;
-  }
-  /* Geef de langere labels meer plaats, zonder de tikhoogte te verkleinen. */
-  :root:is([data-text-size="large"], [data-text-size="largest"]) .tabs a[data-tab="bestellen"] { flex-grow: 1.12; }
-  :root:is([data-text-size="large"], [data-text-size="largest"]) .tabs a[data-tab="begrippen"] { flex-grow: 1.25; }
-}
 
 /* Zo gaat de les: het overzicht op het voorblad (lessonOverview in lesson-kind.ts). Kort, zonder uitklappen. */
 .les-overview { display: grid; gap: 8px; }
