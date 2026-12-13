@@ -1,5 +1,12 @@
 [
   {
+    "version": "0.173",
+    "date": "2026-12-13",
+    "changes": [
+      "Vragen krijgen eigen voortgang op je toestel. Aan het eind zie je wat goed ging, wat nog open staat en kun je foute vragen één keer herkansen met de antwoorden op andere plekken."
+    ]
+  },
+  {
     "version": "0.172",
     "date": "2026-12-13",
     "changes": [
