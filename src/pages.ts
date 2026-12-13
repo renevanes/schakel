@@ -51,7 +51,7 @@ export function renderHome(): void {
   const busy = Object.keys(store.started ?? {}).length > 0 || doneCount() > 0;
   const now = currentPath(C, store), np = pathProgress(C, store, now), next = np.next ?? pathItems(C, now)[0];
   const welcome = busy ? '<section class="card stack welcome pad-' + now.key + '"><p class="kicker">' + t('Welkom terug') + '</p><div class="path-head">' + ring(np.share, progressLine(np), now.key) + '<span><b>' + now.title + '</b><small>' + progressLine(np) + '</small></span></div>' +
-    '<div class="row"><a class="btn primary" href="' + next.href + '">' + btnIcon('play') + t('Ga verder: ') + next.title + '</a><a class="btn" href="#leren">' + btnIcon('list') + t('Alle paden') + '</a></div></section>' : '';
+    '<div class="row"><a class="btn primary go-on" href="' + next.href + '">' + btnIcon('play') + '<span class="resume"><small>' + t('Ga verder') + '</small>' + next.title + '</span></a><a class="btn" href="#leren">' + btnIcon('list') + t('Alle paden') + '</a></div></section>' : '';
   const facts: [string, string][] = [['star', t('Gratis')], ['user', t('Zonder account')], ['save', t('Werkt ook zonder internet')], ['bulb', t('Vanaf 8 jaar')]];
   view.innerHTML = welcome +
     '<section class="hero2"><div class="hero2-text stack"><p class="landing-kicker">' + t('Schakel · leren door te bouwen') + '</p>' +
@@ -130,7 +130,7 @@ export function renderLearn(): void {
     '<section class="stack"><h1>' + t('Lessen') + '</h1><p class="lead">' + t('Kies een pad. Elk pad is een rij lessen die op elkaar voortbouwen. Bij elke les zie je hoe ver je bent: bezig, klaar of echt gebouwd.') + '</p></section>' +
     '<a class="level-row" href="#niveau">' + btnIcon(LEVELS.find((x) => x.key === levelOf(store.level))!.icon) + '<span>' + t('Uitleg: ') + '<b>' + levelName(levelOf(store.level)) + '</b> · ' + t('wissel in elke les') + '</span><span class="level-change">' + t('Wijzig') + '</span></a>' +
     '<section class="card stack path-now pad-' + now.key + '"><p class="kicker">' + t('Je pad nu') + '</p><div class="path-head">' + ring(np.share, progressLine(np), now.key) + '<span><b>' + now.title + '</b><small>' + progressLine(np) + '</small></span></div>' +
-    '<div class="row"><a class="btn primary" href="' + next.href + '">' + btnIcon('play') + (np.done || np.started ? t('Ga verder: ') : t('Begin: ')) + next.title + '</a><a class="btn" href="#pad-' + now.key + '">' + btnIcon('list') + t('Alle lessen van dit pad') + '</a></div></section>' +
+    '<div class="row"><a class="btn primary go-on" href="' + next.href + '">' + btnIcon('play') + '<span class="resume"><small>' + (np.done || np.started ? t('Ga verder') : t('Begin')) + '</small>' + next.title + '</span></a><a class="btn" href="#pad-' + now.key + '">' + btnIcon('list') + t('Alle lessen van dit pad') + '</a></div></section>' +
     '<section class="stack"><h2>' + t('Alle paden') + '</h2><ul class="path-cards">' + PATHS.map((p) => pathCard(p)).join('') + '</ul></section>' +
     monthCard() +
     '<section class="stack"><h2>' + t('Oefenen en proberen') + '</h2><ul class="tiles">' +
