@@ -150,7 +150,7 @@ export function kijkEstimate(L: PcLesson): [number, number, 1 | 2 | 3] {
   const chapter = kijkOf(L.slug), computer = !!chapter && !!pathOf('computer')?.chapters.includes(chapter.id);
   const makeUnits = L.make ? (computer ? Math.max(1, L.make.steps.length) : 1) : 0;
   const min = Math.max(5, 5 * Math.ceil((L.cards.length + L.quiz.length + 2 * makeUnits) / 5));
-  if (L.slug.startsWith('verhaal-') || L.slug === AI_FIRST) return [5, 10, 1];
+  if (L.slug.startsWith('verhaal-') || L.slug.startsWith('ai-verhaal-') || L.slug === AI_FIRST) return [5, 10, 1];
   return [min, min + (L.make ? 15 : 10), L.make || L.slug.startsWith('diep-') ? 3 : 2];
 }
 /** De kijkles bij een slug, of undefined. */

@@ -3236,4 +3236,8 @@ export const ui: Record<string, string> = {
   "Begin met de bovenste twee oefenkaarten. Tel voor elke toetskaart hoeveel vakjes anders zijn dan op elk oefenvoorbeeld. Kies het cijfer van het meest lijkende voorbeeld. Noteer je score. Pak ook de twee onderste oefenkaarten erbij en vergelijk opnieuw.": "Start with the top two training cards. For each test card, count the squares that differ from each training card. Pick the digit of the closest example. Record your score. Add the bottom two training cards and compare again.",
   "Oefenkaarten": "Training cards",
   "Toetskaarten": "Test cards",
+  "ja vanaf": "yes from",
+  "Precies. Eén stem is te weinig, twee is genoeg: dit neuron is een meerderheidspoort.": "Exactly. One vote is too few, two is enough: this neuron is a majority gate.",
+  "Ja! Zet nu ingangen uit tot er nog één aan staat.": "Yes! Now switch inputs off until one is still on.",
+  "Zet ingangen aan tot het neuron ja zegt.": "Switch inputs on until the neuron says yes.",
 };

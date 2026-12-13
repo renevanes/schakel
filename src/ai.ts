@@ -13,6 +13,7 @@ import { MOTOR_WIDGETS } from './ai-motor';
 import { TAAL_WIDGETS } from './ai-taal';
 import { ZIEN_WIDGETS } from './ai-zien';
 import { EIND_WIDGETS, importProject } from './ai-eind';
+import { VERHAAL_AI_WIDGETS } from './ai-verhaal';
 import { matchWidget, orderWidget, twoWayWidget } from './kijk-widgets';
 import { renderKijkLesson, type KijkSet, type Widget } from './pc';
 import './ai.css';
@@ -27,6 +28,7 @@ const WIDGETS: Record<string, Widget> = {
   ...TAAL_WIDGETS,
   ...ZIEN_WIDGETS,
   ...EIND_WIDGETS,
+  ...VERHAAL_AI_WIDGETS,
   cijferstart: digitCard,
   compile: {
     html: () => '<div class="ai-sum" data-sum></div><ol class="ai-prog" data-prog></ol><p class="pc-big" data-out></p>',
