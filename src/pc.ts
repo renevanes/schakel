@@ -13,7 +13,7 @@ import { BOOT_START, BOOT_STEPS, MICRO_LINES, MICRO_OPS, MICRO_START, microRight
 import { answerButton, icon } from './icons';
 import { lang, t } from './i18n';
 import { earn } from './rewards';
-import { lessonCover, lessonTop, phaseBar, type PhaseGroup } from './lesson-kind';
+import { lessonCover, lessonTop, phaseBar, type PhaseGroup, paceChoice } from './lesson-kind';
 import { pace, setPace } from './lesson-theory';
 import { coverEstimate, readAloud } from './visuals';
 import { $, C, levelFor, linkTerms, save, store, view } from './shared';
@@ -273,9 +273,7 @@ export function renderKijkLesson(set: KijkSet, slug: string): void {
   view.innerHTML = lessonTop(home, w(L.title), '', leveled ? levelSwitch(level) : '') + '<section id="card" class="stack pc-lesson"></section><div class="row code-nav"></div>';
   const card = $('#card'), navRow = $('.code-nav');
 
-  const paceCard = () => '<div class="pace-toggle" role="group" aria-label="' + t('Hoe wil je beginnen?') + '">' +
-    '<button type="button" data-pace="rustig" aria-pressed="' + (pace() === 'rustig') + '">' + icon('book') + t('Met alle uitleg') + '</button>' +
-    '<button type="button" data-pace="snel" aria-pressed="' + (pace() === 'snel') + '">' + icon('next') + t('Meteen naar de vragen') + '</button></div>';
+  const paceCard = () => paceChoice(pace(), t('Meteen naar de vragen'));
   const bouw = L.bouw ? C.lessons.find((l) => l.slug === L.bouw) : undefined;
   const bouwCard = () => bouw ? '<div class="card stack pc-built"><b>' + icon('wrench') + t('Bouw het echt op je prikbord') + '</b><p>' + bouw.goal + '</p><a class="btn" href="#les-' + bouw.id + '">' + bouw.title + '</a></div>' : '';
   const builtCard = () => built && L.built ? '<div class="card stack pc-built">' + '<b>' + icon('wrench') + t('Dit bouwde je al') + '</b><p>' + w(L.built.what) + '</p><a href="#les-' + built.id + '">' + built.title + '</a></div>' : '';
