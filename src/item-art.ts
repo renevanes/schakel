@@ -37,7 +37,7 @@ export function buildThumb(L: Lesson): string {
   return box(artThumb(svg) + (real ? '<span class="lthumb-real real-thumb">' + real + '</span>' : ''));
 }
 
-/** Het plaatje van een kijkles (Van jouw computer naar je laptop, Van opdracht tot AI, Nog dieper, Netwerk, Pc samenstellen). */
+/** Het plaatje van een kijkles (Van jouw computer naar je laptop, Hoe AI werkt, Nog dieper, Netwerk, Pc samenstellen). */
 export function kijkThumb(slug: string, fallback = ''): string {
   const svg = coverArt(slug) || makeArt(slug, 0);
   return svg ? box(svg) : '<span class="lthumb" aria-hidden="true">' + fallback + '</span>';

@@ -1086,7 +1086,7 @@ const raw: RawLesson[] = [
     deeper: [
       { level: 1, h: 'Rekenen met de som', p: 'A en B wegen 1 deel, C ruim 2 delen, samen ruim 4. Alleen A aan is ongeveer een kwart van 5 volt: 1,2 volt. A en B samen 2,4 volt. C alleen 2,6 volt. Met de knop laag ligt de drempel op 2 volt, hoog op 3 volt.' },
       { level: 2, h: 'Waarom een stroomrem naar plus?', p: 'De uitgang van de LM393 is een stroomdeurtje naar min (open collector). Zegt hij nee, dan trekt hij de uitgang naar min en gaat het lampje uit. Zegt hij ja, dan laat hij los en duwt de stroomrem van 1k stroom door het lampje.' },
-      { level: 2, h: 'En leren?', p: 'Dit neuron leert niet zelf: jij kiest de gewichten met stroomremmen en de drempel met de knop. Een computer die leert, verandert die getallen na elke fout een klein beetje. In het pad Van opdracht tot AI zie je hoe.' },
+      { level: 2, h: 'En leren?', p: 'Dit neuron leert niet zelf: jij kiest de gewichten met stroomremmen en de drempel met de knop. Een computer die leert, verandert die getallen na elke fout een klein beetje. In het pad Hoe AI werkt zie je hoe.' },
     ],
     challenge: 'Maak een neuron dat alleen ja zegt als alle drie aan staan. Welke stand van de draaiknop heb je nodig, of welke stroomrem wissel je?',
     coach: 'Laat drie mensen stemmen, maar één stem telt dubbel. Wie heeft het meeste te zeggen? Dat is het gewicht.',
@@ -1840,7 +1840,7 @@ export const nl: Content = {
     { id: 7, title: 'De grote rekenmachine', sub: 'Plus, min, keer en delen met getallen tot 255', icon: 'calc' },
     { id: COMPUTER_CHAPTER, title: 'De computer van Schakel', sub: 'Een echte 8-bit computer met een geheugenchip', icon: 'computer' },
     { id: PC_CHAPTER_ID, title: 'Van jouw computer naar je laptop', sub: 'Elk onderdeel van een gewone pc, en wat jij er al van bouwde', icon: 'computer' },
-    { id: AI_CHAPTER_ID, title: 'Van opdracht tot AI', sub: 'Van getekende cijfers tot een model dat je zelf traint en toetst', icon: 'brain' },
+    { id: AI_CHAPTER_ID, title: 'Hoe AI werkt', sub: 'Hoe een computer leert van voorbeelden, van één neuron tot een chatbot', icon: 'brain' },
     { id: AI_TECH_CHAPTER_ID, title: 'Onder de motorkap van AI', sub: 'Extra route: van rekenen met fouten tot aandacht in een taalmodel', icon: 'brain' },
     { id: SOFTWARE_CHAPTER_ID, title: 'Van computer tot software', sub: 'Extra route: hoe een vertaalprogramma en een besturingssysteem werken', icon: 'computer' },
     { id: PCB_CHAPTER_ID, title: 'Pc samenstellen', sub: 'Zelf een echte pc in elkaar zetten, stap voor stap', icon: 'tools' },

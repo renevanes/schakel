@@ -155,7 +155,7 @@ const chapters: Record<number, [string, string, string[]?]> = {
   14: ['Calculating with lights', 'Extra route: from a switch and a light to plus, minus, times and divide'],
   13: ['Networks and security', 'How computers talk to each other, and how to keep that safe'],
   11: ['Building a PC', 'Put a real PC together yourself, step by step'],
-  10: ['From instruction to AI', 'From drawn digits to a model you train and test yourself'],
+  10: ['How AI works', 'How a computer learns from examples, from one neuron to a chatbot'],
   16: ['From computer to software', 'Extra route: how a translator program and operating system work'],
   17: ['Under the hood of AI', 'Extra route: from measuring mistakes to attention in a language model'],
   6: ['Own chips', 'Extra route: build what is inside a block yourself'],

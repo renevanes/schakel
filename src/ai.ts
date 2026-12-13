@@ -1,5 +1,5 @@
 /**
- * Van opdracht tot AI: de proefjes op het scherm. Het lesscherm zelf is renderKijkLesson uit pc.ts.
+ * Hoe AI werkt: de proefjes op het scherm. Het lesscherm zelf is renderKijkLesson uit pc.ts.
  * De teksten staan in content/ai-lessen.ts, de rekenregels in ai-core.ts.
  */
 import { AI_CHAPTER, AI_FIRST, AI_MAIN_LESSONS, AI_TECH_CHAPTER, AI_TECH_LESSONS, SOFTWARE_CHAPTER, SOFTWARE_CHAPTER_ID, SOFTWARE_LESSONS } from './content/ai-lessen';

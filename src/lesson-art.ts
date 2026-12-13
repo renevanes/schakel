@@ -211,7 +211,7 @@ const NET: Record<string, Art[]> = {
   ],
 };
 
-/* ---------- Van opdracht tot AI ---------- */
+/* ---------- Hoe AI werkt ---------- */
 const codeLines = (x: number, y: number, lines: string[], cls = ''): string => '<rect x="' + x + '" y="' + y + '" width="' + (Math.max(...lines.map((l) => l.length)) * 7 + 16) + '" height="' + (lines.length * 15 + 10) + '" rx="5" class="code ' + cls + '"/>' + lines.map((l, i) => tx(x + 8, y + 18 + i * 15, l, 'tiny codetx')).join('');
 const layers = (cols: number[], x0 = 30, w = 180): string => {
   const pos = cols.map((n, c) => Array.from({ length: n }, (_, i) => [x0 + (c * w) / (cols.length - 1), 60 + (i - (n - 1) / 2) * 20] as const));
