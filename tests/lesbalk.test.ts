@@ -24,3 +24,13 @@ describe('vaste lesbalk', () => {
     for (const f of readdirSync('src').filter((x) => x.endsWith('.ts'))) expect(src(f), f).not.toMatch(/Kopieer staplink|stepToolbar|stepShare/);
   });
 });
+
+/* De niveauknop staat in elke les (keuze Rene, 13 dec 2026), dus elke kijkles in Computer bouwen heeft teksten per niveau. */
+import { KIJK, PATHS } from '../src/paths';
+describe('niveauteksten in Computer bouwen', () => {
+  it('elke uitlegkaart van een kijkles heeft Met vakwoorden en Technisch', () => {
+    const chapters = PATHS.find((p) => p.key === 'computer')!.chapters;
+    const missing = KIJK.filter((k) => chapters.includes(k.id)).flatMap((k) => k.lessons.flatMap((l) => l.cards.filter((c) => !c.levels?.bouwer || !c.levels?.maker).map((c) => l.slug + ': ' + c.h[0])));
+    expect(missing).toEqual([]);
+  });
+});
