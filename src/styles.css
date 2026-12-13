@@ -30,6 +30,8 @@ h3 { font-size: 1.0625rem; font-weight: 600; }
 p { margin: 0; }
 a { color: var(--brand); }
 button { font: inherit; color: inherit; cursor: pointer; }
+/* Elk lijnicoon (.ic) is standaard zo groot als een regel tekst; een plek die het groter wil, zegt dat zelf. Zonder deze regel vult een icoon de hele knop. */
+.ic { width: 1.25em; height: 1.25em; flex: none; vertical-align: -0.25em; }
 [hidden] { display: none !important; }
 :focus-visible { outline: 3px solid var(--hl); outline-offset: 2px; }
 .wrap { max-width: 680px; margin: 0 auto; padding: 0 16px; }
@@ -43,7 +45,7 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .head.titled .head-title { display: block; }
 .head.titled .tag { display: none; }
 .head-me { padding: 2px 8px !important; color: var(--brand) !important; }
-.head-me .ui-ico { width: 20px; height: 20px; }
+.head-me .ui-ico { width: 18px; height: 18px; }
 @media (max-width: 420px) { .top .tag { display: none; } }
 @media (prefers-reduced-motion: reduce) { .head { transition: none; } }
 .top .tag { color: var(--muted); font-size: 0.875rem; }
@@ -61,8 +63,12 @@ main { display: flex; flex-direction: column; gap: 16px; }
 .bar i { display: block; height: 100%; background: var(--brand); border-radius: 99px; transition: width 0.2s; }
 .row { display: flex; gap: 10px; flex-wrap: wrap; }
 .pills { align-items: center; }
-.btn { flex: 1 1 130px; min-height: 50px; border-radius: 12px; border: 1px solid var(--line); background: var(--surface); font-weight: 700; padding: 12px 14px; text-align: center; text-decoration: none; color: var(--ink); display: inline-flex; align-items: center; justify-content: center; }
+/* Knoppen compact en in verhouding (13 dec 2026): de breedte volgt de tekst, zodat een lange knop een eigen regel krijgt in plaats van een smalle toren met vijf regels. */
+.btn { flex: 1 1 auto; min-height: 44px; border-radius: 12px; border: 1px solid var(--line); background: var(--surface); font-weight: 700; line-height: 1.3; padding: 8px 14px; text-align: center; text-decoration: none; color: var(--ink); display: inline-flex; align-items: center; justify-content: center; }
 .stack > .btn { flex: none; }
+/* Vanaf tabletbreedte groeien knoppen in een rij niet meer tot de hele breedte: ze blijven zo breed als hun tekst. */
+/* Terug en Verder in een les blijven samen de hele breedte vullen, zodat ze op een vaste plek staan. */
+@media (min-width: 600px) { .row:not(:has(> :is([data-go], [data-step], [data-nav], [data-test], [data-done]))) > .btn { flex: 0 1 auto; } }
 .btn.primary { background: var(--brand); color: var(--brand-ink); border-color: var(--brand); }
 .link { background: none; border: 0; padding: 0; color: var(--brand); text-decoration: underline; }
 
@@ -198,7 +204,7 @@ textarea.search { resize: vertical; }
 
 /* ---------- Start, leerpad, bestellen, voortgang ---------- */
 a.pill { text-decoration: none; }
-.top .pill { min-height: 36px; display: inline-flex; align-items: center; padding: 2px 10px; align-self: center; }
+.top .pill { min-height: 32px; display: inline-flex; align-items: center; padding: 2px 10px; align-self: center; }
 .top .head-version { gap: 4px; font-variant-numeric: tabular-nums; }
 @media (max-width: 420px) {
   .top { gap: 6px; padding-inline: 8px; }
@@ -1149,8 +1155,11 @@ main.les #lesson-modes > .note { display: none; }
 .cover-parts .ic { width: 18px; height: 18px; }
 .cover-parts .link { justify-self: start; display: inline-flex; align-items: center; gap: 6px; }
 .cover-start { margin-top: 4px; }
-.btn.big { min-height: 58px; font-size: 1.1875rem; gap: 10px; }
-.btn.big .ic { width: 22px; height: 22px; }
+.btn.big { min-height: 48px; font-size: 1.0625rem; gap: 10px; }
+.btn.big .ic { width: 20px; height: 20px; }
+/* Tekeningen-iconen (40 px) horen niet in een knop: daar zijn ze net zo groot als een gewoon knopicoon. */
+:is(.btn, .pill, .chip, .letters button) .icon { width: 20px; height: 20px; }
+.btn.go-on { justify-content: flex-start; text-align: left; }
 .pace-toggle { display: flex; padding: 3px; gap: 3px; border: 1px solid var(--line); border-radius: 12px; background: var(--surface); }
 .pace-toggle button { flex: 1 1 0; display: inline-flex; align-items: center; justify-content: center; gap: 6px; min-height: 40px; border: 0; border-radius: 9px; background: none; color: var(--muted); font: 700 0.875rem/1.2 var(--body); cursor: pointer; padding: 4px 8px; }
 .pace-toggle button[aria-pressed="true"] { background: var(--hl-soft); color: var(--ink); }
@@ -1277,13 +1286,13 @@ fieldset.field-group .check { font-weight: 400; }
 .auth .btn:disabled { opacity: .5; cursor: default; }
 
 /* ---------- Begrippen, zoeken en het uitlegvel ---------- */
-.head-search { margin-left: auto; display: inline-flex; align-items: center; justify-content: center; min-width: 36px; min-height: 32px; padding: 2px 8px !important; color: var(--brand) !important; }
+.head-search { margin-left: auto; display: inline-flex; align-items: center; justify-content: center; min-width: 32px; min-height: 32px; padding: 2px 8px !important; color: var(--brand) !important; }
 .head-search .ic { width: 18px; height: 18px; }
 .search-box { position: relative; }
 .search-box > .ic { position: absolute; left: 12px; top: 50%; transform: translateY(-50%); width: 20px; height: 20px; color: var(--muted); pointer-events: none; }
 .search-box .search { padding-left: 42px; }
 .letters { display: flex; flex-wrap: wrap; gap: 4px; }
-.letters button { min-width: 36px; min-height: 36px; border-radius: 10px; border: 1px solid var(--line); background: var(--surface); font-weight: 700; padding: 0 8px; }
+.letters button { display: inline-flex; align-items: center; justify-content: center; gap: 6px; min-width: 36px; min-height: 36px; border-radius: 10px; border: 1px solid var(--line); background: var(--surface); font-weight: 700; padding: 0 8px; }
 .letters button[aria-pressed="true"] { background: var(--brand); border-color: var(--brand); color: #fff; }
 .term-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 6px; }
 .term-grid .term-tile { padding: 8px 10px; }

@@ -1,0 +1,30 @@
+import { describe, expect, it } from 'vitest';
+import { readFileSync, readdirSync } from 'node:fs';
+
+/*
+ * Knoppen blijven compact en in verhouding (13 dec 2026). Rene zag op zijn telefoon knoppen als torens:
+ * twee knoppen naast elkaar met een vaste smalle breedte, zodat de tekst over vijf regels liep, en iconen
+ * die de hele knop vulden. Deze tests houden die fouten tegen.
+ */
+const css = readdirSync('src').filter((f) => f.endsWith('.css')).map((f) => readFileSync('src/' + f, 'utf8')).join('\n').replace(/\/\*[^]*?\*\//g, '');
+const rules = (sel: RegExp): string[] => (css.match(/[^{}]*\{[^{}]*\}/g) ?? []).filter((r) => sel.test(r.split('{')[0]));
+const px = (rule: string, prop: string): number[] => [...rule.matchAll(new RegExp('(?:^|[;{\\s])' + prop + ':\\s*(\\d+)px', 'g'))].map((m) => +m[1]);
+
+describe('knoppen in verhouding', () => {
+  it('geeft elk lijnicoon (.ic) een standaardmaat, zodat het nooit de hele knop vult', () => {
+    expect(rules(/^\s*\.ic\s*$/).join(' ')).toMatch(/width:\s*1\.25em/);
+  });
+  it('laat een gewone knop met zijn tekst meegroeien in plaats van een vaste smalle breedte', () => {
+    const base = rules(/^\s*\.btn\s*$/)[0];
+    expect(base).toMatch(/flex:\s*1 1 auto/);
+  });
+  it('houdt knoppen laag: geen knop hoger dan 48 px als minimum', () => {
+    for (const r of rules(/\.btn\b|\.pill\b/)) for (const h of px(r, 'min-height')) expect(h, r.trim().slice(0, 120)).toBeLessThanOrEqual(48);
+  });
+  it('maakt de knoppen in de kop niet groter dan 32 px', () => {
+    for (const r of rules(/\.top \.pill|\.head-search/)) for (const h of px(r, 'min-height')) expect(h, r).toBeLessThanOrEqual(32);
+  });
+  it('zet geen groot tekening-icoon (.icon, 40 px) op ware grootte in een knop', () => {
+    expect(css).toMatch(/:is\(\.btn, \.pill, \.chip, \.letters button\) \.icon \{ width: 20px; height: 20px; \}/);
+  });
+});
