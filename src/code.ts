@@ -1,4 +1,4 @@
-import { jumpToLessonItem, readLessonAddress, stepIndex, stepKey, stepShare, stepToolbar, useLessonLinks } from './lesson-links';
+import { jumpToLessonItem, readLessonAddress, stepIndex, stepKey, useLessonLinks } from './lesson-links';
 import { artTeaser, mountArtTeaser } from './lesson-teaser';
 /**
  * Programmeren op het scherm: een blokkeneditor die je met tikken bedient, een nagebootst bordje en de Python-code ernaast.
@@ -396,7 +396,7 @@ export function renderCodeLesson(slug: string): void {
   const itemKey = (ticks: boolean, n: number) => stepKey(ticks ? 'opdracht' : 'uitleg-opdracht', n);
   const stepList = (ticks: boolean, why: boolean) => '<ol class="code-steps">' + L.steps.map((st, n) => '<li data-lesson-item="' + itemKey(ticks, n) + '"' + (ticks && done.has(n) ? ' class="is-done"' : '') + '>' +
     (ticks ? '<button type="button" class="step-tick" data-tick="' + n + '" aria-pressed="' + done.has(n) + '" aria-label="' + t('Stap ') + (n + 1) + t(' gedaan') + '">' + icon('check') + '</button>' : '') +
-    '<span>' + w(st.text) + (why ? '<small>' + w(st.why) + '</small>' : '') + '</span>' + stepShare(links.href(itemKey(ticks, n)), t('Kopieer staplink') + ' ' + (n + 1)) + '</li>').join('') + '</ol>';
+    '<span>' + w(st.text) + (why ? '<small>' + w(st.why) + '</small>' : '') + '</span>' + '</li>').join('') + '</ol>';
   const paceCard = () => '<div class="pace-toggle" role="group" aria-label="' + t('Hoe wil je beginnen?') + '">' +
     '<button type="button" data-pace="rustig" aria-pressed="' + (pace() === 'rustig') + '">' + icon('book') + t('Met alle uitleg') + '</button>' +
     '<button type="button" data-pace="snel" aria-pressed="' + (pace() === 'snel') + '">' + icon('next') + t('Meteen naar de blokken') + '</button></div>';
@@ -422,7 +422,7 @@ export function renderCodeLesson(slug: string): void {
       '<details class="card fold opdracht" open><summary>' + t('Opdracht') + ' <span class="step-count"></span></summary>' + stepList(true, false) + '</details><div id="bench"></div></div>' +
     '<div class="stack code-phase" data-phase="test" hidden><h2>' + t('Doet je programma wat de opdracht vraagt?') + '</h2><div id="code-result" aria-live="polite"></div></div>' +
     '<div class="stack code-phase" data-phase="extra" hidden><div id="code-more"></div></div>' +
-    '<div data-step-tools></div><div class="row code-nav"></div></section>';
+    '<div class="row code-nav"></div></section>';
   const bench = mountBench($('#bench'), { program, inputs: L.inputs, onChange: () => save(), world: L.world, kit: L.kit, focus: SLOTS.filter((s) => s === 'start' || L.solution[s].length > 0) });
   current = bench;
   const result = $('#code-result'), more = $('#code-more'), navRow = $('.code-nav');
@@ -444,7 +444,6 @@ export function renderCodeLesson(slug: string): void {
     const k = CODE_PHASES[ph]; activeItem = item;
     const key = item >= 0 ? itemKey(k === 'probeer', item) : keyOf(ph);
     links.update(key, undefined, replace);
-    $('[data-step-tools]').innerHTML = ph ? stepToolbar(links.href(key)) : '';
     /* Pas als je echt begint (na het voorblad) staat de les op Bezig. */
     if (ph > 0 && !store.started?.[L.slug]) { (store.started ??= {})[L.slug] = Date.now(); save(); }
     view.querySelectorAll<HTMLElement>('.code-phase').forEach((x) => { x.hidden = x.dataset.phase !== k; });

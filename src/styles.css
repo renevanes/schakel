@@ -964,7 +964,6 @@ label.check input { width: 22px; height: 22px; accent-color: var(--ok); flex: no
 .level-pill { text-decoration: none; color: inherit; }
 /* Het knopje Uitleg bovenaan elke les, met een menu van drie standen */
 .level-switch { position: relative; flex: none; margin-left: auto; }
-.lestop .level-switch + .speak { margin-left: 0; }
 .level-btn { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; padding: 0 12px; border-radius: 99px; border: 1px solid var(--line); background: var(--surface); color: var(--ink); font: 700 0.875rem var(--body); cursor: pointer; }
 .level-btn .aa { font: 700 1.0625rem/1 var(--display); color: var(--brand); }
 .level-btn[aria-expanded="true"] { border-color: var(--brand); background: var(--hl-soft); }
@@ -1122,9 +1121,23 @@ body.lesmodus { --dock-h: 0px; padding-bottom: calc(96px + env(safe-area-inset-b
 body.lesmodus .head, body.lesmodus .dock { display: none; }
 .lestop { position: sticky; top: 0; z-index: 7; background: var(--bg); margin: 0 -16px; padding: 6px 16px 8px; border-bottom: 1px solid var(--line); }
 .lestop-row { display: flex; align-items: center; gap: 10px; min-height: 44px; }
-.les-close, .lestop .speak { flex: none; display: grid; place-items: center; width: 44px; height: 44px; padding: 0; border-radius: 50%; border: 1px solid var(--line); background: var(--surface); color: var(--ink); cursor: pointer; }
-.les-close .ic, .lestop .speak .ic { width: 20px; height: 20px; margin: 0; }
-.lestop .speak[aria-pressed="true"] { background: var(--brand); color: var(--brand-ink); border-color: var(--brand); }
+.les-close { flex: none; display: grid; place-items: center; width: 38px; height: 38px; padding: 0; border-radius: 50%; border: 1px solid var(--line); background: var(--surface); color: var(--ink); cursor: pointer; }
+.les-close .ic { width: 20px; height: 20px; margin: 0; }
+/* De vaste rij icoontjes in elke les: niveau, Sam, voorlezen, begrippen, delen. Klein en altijd op dezelfde plek. */
+.lestop-row { position: relative; }
+.les-tools { flex: none; display: flex; align-items: center; gap: 6px; margin-left: auto; }
+.les-tool, .les-tools .level-btn { flex: none; display: grid; place-items: center; width: 38px; height: 38px; min-height: 0; padding: 0; border-radius: 50%; border: 1px solid var(--line); background: var(--surface); color: var(--brand); cursor: pointer; }
+.les-tool .ic { width: 19px; height: 19px; margin: 0; }
+.les-tool[aria-pressed="true"] { background: var(--brand); color: var(--brand-ink); border-color: var(--brand); }
+.les-tool:focus-visible, .les-tools .level-btn:focus-visible { outline: 3px solid var(--hl); outline-offset: 2px; }
+.les-tools .level-switch { margin-left: 0; }
+.les-tools .level-btn span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+.les-tools .level-btn .aa { font-size: 0.9375rem; }
+.les-tool-say { position: absolute; right: 0; top: calc(100% + 4px); z-index: 9; padding: 6px 10px; border-radius: 8px; background: var(--ink); color: var(--bg); font: 700 0.8125rem var(--body); opacity: 0; pointer-events: none; transition: opacity .2s; }
+.les-tool-say:empty { display: none; }
+.les-tool-say.show { opacity: 1; }
+@media (max-width: 400px) { .lestop-row { gap: 6px; } .les-tools { gap: 4px; } .les-tool, .les-tools .level-btn, .les-close { width: 34px; height: 34px; } .les-tool .ic { width: 17px; height: 17px; } }
+@media (max-width: 360px) { .les-title { display: none; } }
 .les-title { flex: 1; min-width: 0; font: 700 1rem/1.25 var(--display); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .phase-bar ol { list-style: none; margin: 6px 0 0; padding: 0; display: flex; gap: 4px; }
 .phase-bar li { flex: 1 1 0; min-width: 0; }
@@ -1251,9 +1264,8 @@ main.les .les-body > #stage:not([hidden]) + #card { margin-top: 10px; }
 /* Acht lampjes naast elkaar passen ook op een smalle telefoon. */
 .bits button { min-width: 0; }
 @media (max-width: 400px) { .bits:has(> :nth-child(6)) { gap: 4px; } .bits:has(> :nth-child(6)) button { padding: 0; font-size: 0.75rem; min-height: 64px; } .bits:has(> :nth-child(6)) button i { width: 20px; height: 20px; } }
-/* Sam staat in een les rechtsboven, zodat hij niet over Vorige en Volgende valt. */
-body.lesmodus .buddy-open { top: 8px; bottom: auto; right: 12px; width: 44px; height: 44px; z-index: 8; }
-@media (max-width: 1000px) { body.lesmodus .lestop-row { padding-right: 52px; } }
+/* In een les zit Sam in de vaste rij bovenin (het vraagteken), dus het losse gezichtje is weg. */
+body.lesmodus .buddy-open { display: none; }
 @media (max-width: 360px) { .phase:not([aria-current]) .phase-name > span:not(.phase-count) { display: none; } .phase:not([aria-current]) .phase-name .ic { display: inline; } }
 /* Inloggen en registreren: één rustige kaart in het midden. */
 .auth { max-width: 460px; margin: 8px auto 0; display: flex; flex-direction: column; gap: 12px; }
@@ -1473,11 +1485,6 @@ a.phase { text-decoration: none; }
 .teaser-controls:not(:has(> :not([hidden]))) { display: none; }
 .teaser-controls .btn { min-height: 44px; }
 .art-teaser:not(.teaser-playing) svg *, .art-teaser[data-teaser-auto]:not(.teaser-playing) > div * { animation-play-state: paused !important; }
-.step-tools { display: flex; flex-wrap: wrap; gap: 4px 10px; align-items: center; }
-a.step-share { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; color: var(--brand); }
-a.step-share:has(> .sr) { min-width: 44px; justify-content: center; margin-inline-start: auto; }
-a.step-share > .ic { flex: none; width: 18px; height: 18px; }
-a.step-share.copied { background: var(--hl-soft); border-radius: 8px; }
 [data-lesson-item].is-addressed { outline: 2px solid var(--brand); outline-offset: 3px; border-radius: 5px; }
 
 .cover-intro .cover-facts { margin: 0; gap: 6px; }

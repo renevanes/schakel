@@ -165,6 +165,37 @@ export function termSheet(id: string): string {
     '<div class="row"><a class="btn" id="sheet-learn" href="#begrip-' + id + '">' + icon('book') + t('Alles over ') + g.t + '</a><button class="btn primary" id="sheet-close" type="button">' + t('Sluiten') + '</button></div>';
 }
 
+/* ================= Begrip opzoeken in de les ================= */
+/** Begrippen als knopjes: tik er een aan voor het uitlegvel. */
+const termChips = (ids: string[]): string => '<div class="row chips">' + ids.map((id) => '<button class="pill term-chip" type="button" data-term="' + id + '">' + C.glossary[id].t + '</button>').join('') + '</div>';
+
+/** Wat bij een zoekwoord past: eerst begrippen die ermee beginnen, dan begrippen waar het in staat. Hooguit twaalf. */
+export function matchTerms(query: string): string[] {
+  const q = fold(query.trim());
+  if (!q) return [];
+  const all = sortedTerms(), name = (id: string) => fold(C.glossary[id].t + ' ' + (C.glossary[id].kid ?? ''));
+  return [...all.filter((id) => fold(C.glossary[id].t).startsWith(q)), ...all.filter((id) => !fold(C.glossary[id].t).startsWith(q) && name(id).includes(q))].slice(0, 12);
+}
+
+/**
+ * Het boekje bovenin een les: de begrippen op dit scherm en een zoekveld voor elk ander begrip.
+ * Je blijft in de les; een begrip opent het gewone uitlegvel.
+ */
+export function lessonTermsSheet(): string {
+  const here = [...new Set([...view.querySelectorAll<HTMLElement>('[data-term]')].map((b) => b.dataset.term!).filter((id) => C.glossary[id]))].slice(0, 16);
+  return '<h2 id="sheet-title">' + t('Zoek een begrip') + '</h2>' +
+    (here.length ? '<p class="note">' + t('Op dit scherm') + '</p>' + termChips(here) : '') +
+    '<label class="search-box">' + icon('search') + '<span class="sr">' + t('Zoek een begrip') + '</span><input class="search" type="search" data-term-find enterkeyhint="search" autocomplete="off" placeholder="' + t('Typ een woord, zoals stroom') + '"></label>' +
+    '<div data-term-hits aria-live="polite"></div>' +
+    '<div class="row"><a class="btn" href="#begrippen">' + icon('book') + t('Alle begrippen') + '</a><button class="btn primary" id="sheet-close" type="button">' + t('Sluiten') + '</button></div>';
+}
+
+/** Vult de zoekresultaten onder het zoekveld. */
+export function showTermHits(box: HTMLElement, query: string): void {
+  const hits = matchTerms(query);
+  box.innerHTML = !query.trim() ? '' : hits.length ? termChips(hits) : '<p class="note">' + t('Geen begrip gevonden.') + '</p>';
+}
+
 /* ================= Nieuw blokje in de les ================= */
 /** De chips die in deze les voor het eerst voorkomen, als theoriescherm vooraan de les. */
 export const newChipCards = (L: Lesson): { label: string; html: string }[] =>
