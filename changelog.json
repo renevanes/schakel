@@ -1,5 +1,12 @@
 [
   {
+    "version": "0.181",
+    "date": "2026-12-13",
+    "changes": [
+      "Het AI-pad heet nu Hoe AI werkt."
+    ]
+  },
+  {
     "version": "0.180",
     "date": "2026-12-13",
     "changes": [
