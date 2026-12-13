@@ -27,9 +27,9 @@ describe('vaste lesbalk', () => {
 
 /* De niveauknop staat in elke les (keuze Rene, 13 dec 2026), dus elke kijkles in Computer bouwen heeft teksten per niveau. */
 import { KIJK, PATHS } from '../src/paths';
-describe('niveauteksten in Computer bouwen', () => {
+describe('niveauteksten in Computer bouwen en het AI-pad', () => {
   it('elke uitlegkaart van een kijkles heeft Met vakwoorden en Technisch', () => {
-    const chapters = PATHS.find((p) => p.key === 'computer')!.chapters;
+    const chapters = PATHS.filter((p) => p.key === 'computer' || p.key === 'ai').flatMap((p) => p.chapters);
     const missing = KIJK.filter((k) => chapters.includes(k.id)).flatMap((k) => k.lessons.flatMap((l) => l.cards.filter((c) => !c.levels?.bouwer || !c.levels?.maker).map((c) => l.slug + ': ' + c.h[0])));
     expect(missing).toEqual([]);
   });

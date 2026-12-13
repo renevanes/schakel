@@ -4,6 +4,7 @@
  * Het doel is snappen hoe het werkt, en AI het programmeren te laten doen terwijl jij controleert.
  */
 import type { PcLesson, Words } from './pc-lessen';
+import { AI_NIVEAUS } from './ai-niveaus';
 
 /** Het hoofdstuk van het pad. Bouwlessen met dit hoofdstuk (zoals Het neuron) staan tussen de kijklessen in. */
 export const AI_CHAPTER_ID = 10;
@@ -632,6 +633,8 @@ const MAIN = [
   'ai-een-taalmodel', 'ai-kiezen-met-temperatuur', 'ai-geheugen-en-verzinnen', 'ai-zo-wordt-een-chatbot-gemaakt',
   'ai-ai-en-de-wereld', 'ai-eindproject',
 ];
+/* Teksten per niveau uit ai-niveaus.ts; wat hier al staat, wint. */
+for (const l of AI_CONTENT) for (const [i, lv] of Object.entries(AI_NIVEAUS[l.slug] ?? {})) { const c = l.cards[+i]; if (c) c.levels = { ...lv, ...c.levels }; }
 const get = (slugs: string[]): PcLesson[] => slugs.map((slug) => AI_CONTENT.find((l) => l.slug === slug)!);
 export const AI_MAIN_LESSONS = get(MAIN);
 export const AI_TECH_LESSONS = get(TECH);
