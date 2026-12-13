@@ -1,5 +1,16 @@
 [
   {
+    "version": "0.168",
+    "date": "2026-12-13",
+    "changes": [
+      "Knoppen zijn op de hele site compacter en lager, en een knop met een lange tekst krijgt nu een eigen regel in plaats van een smalle toren.",
+      "Ga verder op Start en bij Lessen toont kort waar je bent, met de lesnaam eronder.",
+      "De knoppen bovenaan (zoeken, taal, Bèta en je profiel) zijn kleiner.",
+      "Iconen in knoppen zijn overal even groot als de tekst, ook bij Blokjes in Begrippen.",
+      "Op tablet en computer zijn knoppen zo breed als hun tekst; Terug en Verder in een les blijven op hun vaste plek."
+    ]
+  },
+  {
     "version": "0.167",
     "date": "2026-12-13",
     "changes": [
