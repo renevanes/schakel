@@ -145,7 +145,7 @@ const raw: RawLesson[] = [
     chapter: 0, title: 'Je spullen', tech: 'De onderdelen', tour: true,
     goal: 'Leer de onderdelen kennen waarmee je alles gaat bouwen.',
     tryText: '',
-    predict: { q: 'Welke poot van een lampje gaat naar de kant van plus?', opts: ['De lange poot', 'De korte poot', 'Dat maakt niet uit'], a: 0, why: 'Een lampje laat stroom maar in één richting door. De lange poot is de kant van plus.' },
+    predict: { q: 'Welke poot van een lampje gaat naar de kant van plus?', opts: ['De lange poot', 'De korte poot', 'Dat maakt niet uit', "De poot aan de platte kant van het lampje"], a: 0, why: 'Een lampje laat stroom maar in één richting door. De lange poot is de kant van plus.' },
     steps: [
       { text: 'Dit is het [[prikbord|breadboard]]. Hierop bouw je alles, zonder lijm of soldeer. Elk gaatje heeft een letter en een rijnummer. Het gaatje <b>a5</b> zit in kolom a, rij 5.', add: [] },
       { text: 'Een <b>draadje</b> heeft aan elke kant een stevig pinnetje. Je steekt het recht in een gaatje tot het vastzit.', add: [W('b4', 'b9', 'yellow')] },
@@ -174,7 +174,7 @@ const raw: RawLesson[] = [
     chapter: 0, title: 'Het prikbord', tech: 'Het breadboard', play: 'board',
     goal: 'Ontdek welke gaatjes van het prikbord aan elkaar vastzitten.',
     tryText: 'Tik op een gaatje. Alles wat eraan vastzit, licht op. Probeer de rand, links en rechts van de gleuf.',
-    predict: { q: 'Je steekt een lampje in a5 en een draadje in c5. Zitten die aan elkaar vast?', opts: ['Ja, ze zitten in dezelfde rij aan dezelfde kant', 'Nee, daar is nog een draadje voor nodig', 'Alleen als de voeding aan staat'], a: 0, why: 'De gaatjes a tot en met e van één rij zitten onder het bord aan elkaar vast.' },
+    predict: { q: 'Je steekt een lampje in a5 en een draadje in c5. Zitten die aan elkaar vast?', opts: ['Ja, ze zitten in dezelfde rij aan dezelfde kant', 'Nee, daar is nog een draadje voor nodig', 'Alleen als de voeding aan staat', "Nee, beide gaatjes liggen aan een andere kant van de middengleuf"], a: 0, why: 'De gaatjes a tot en met e van één rij zitten onder het bord aan elkaar vast.' },
     steps: [], inputs: [], logic: () => ({}), say: () => '',
     help: [],
     snap: 'Onder het bord zitten metalen strips. In het midden zitten vijf gaatjes in een rij aan elkaar vast. De gleuf verbindt niets. De plus-rij en de min-rij lopen helemaal door.',
@@ -191,7 +191,7 @@ const raw: RawLesson[] = [
     chapter: 1, title: 'Je eerste lampje', tech: 'De stroomkring',
     goal: 'Laat een lampje branden op je eigen prikbord.',
     tryText: 'De zaklamp brandt al. Kies Bekijk ook het prikbord om de stroomkring te volgen: van plus, door het lampje, terug naar min.',
-    predict: { q: 'Wat gebeurt er als je het zwarte draadje lostrekt?', opts: ['Het lampje gaat feller branden', 'Het lampje gaat uit', 'Er verandert niets'], a: 1, why: 'De stroom moet een rondje kunnen lopen. Is het rondje ergens open, dan stopt alles.' },
+    predict: { q: 'Wat gebeurt er als je het zwarte draadje lostrekt?', opts: ['Het lampje gaat feller branden', 'Het lampje gaat uit', 'Er verandert niets', "Hij gaat pas uit als je ook plus losmaakt"], a: 1, why: 'De stroom moet een rondje kunnen lopen. Is het rondje ergens open, dan stopt alles.' },
     steps: [
       { text: 'Pak de [[stroomrem van 220|r220]]. Steek één poot in de rode <b>plus-rij</b> en de andere in gat <b>a5</b>.', add: [R('L+:2', 'a5', 220)] },
       { text: 'Pak een [[lampje|led]]. Steek de <b>lange poot in c5</b> en de korte poot in <b>c6</b>.', add: [LED('c5', 'c6', 'red', 'D1')] },
@@ -220,7 +220,7 @@ const raw: RawLesson[] = [
     chapter: 1, title: 'De seinlamp', tech: 'De schakelaar',
     goal: 'Maak een lamp waarmee je geheime berichten kunt seinen.',
     tryText: 'Tik op Knop om de seinlamp aan of uit te zetten. Op je eigen bord kun je seinen: kort indrukken is een punt, lang is een streep. Drie kort, drie lang, drie kort betekent SOS.',
-    predict: { q: 'De knop zit midden in het rondje. Wat gebeurt er als je hem loslaat?', opts: ['Het lampje blijft nog even branden', 'Het lampje gaat meteen uit', 'Het lampje gaat knipperen'], a: 1, why: 'Loslaten opent het rondje. Zonder rondje loopt er geen stroom.', set: { S: false } },
+    predict: { q: 'De knop zit midden in het rondje. Wat gebeurt er als je hem loslaat?', opts: ['Het lampje blijft nog even branden', 'Het lampje gaat meteen uit', 'Het lampje gaat knipperen', "Hij gaat pas uit als je de voeding uitzet"], a: 1, why: 'Loslaten opent het rondje. Zonder rondje loopt er geen stroom.', set: { S: false } },
     steps: [
       { text: 'Steek een draadje van de <b>plus-rij</b> naar <b>a3</b>.', add: [W('L+', 'a3')] },
       { text: 'Druk de [[knop|schakelaar]] over de middengleuf. De pootjes komen in <b>e3, f3, e5 en f5</b>.', add: [BTN(3, 'S')] },
@@ -252,7 +252,7 @@ const raw: RawLesson[] = [
     chapter: 1, title: 'De onzichtbare vinger', tech: 'De transistor',
     goal: 'Bouw een schakelaar die niet op je vinger reageert, maar op een heel klein beetje stroom.',
     tryText: 'Druk op de knop. Door jouw knop loopt maar een piepklein stroompje. Het stroomdeurtje merkt dat en zet de grote stroom voor het lampje open.',
-    predict: { q: 'Door de knop loopt maar heel weinig stroom. Is dat genoeg om het lampje te laten branden?', opts: ['Nee, het lampje blijft uit', 'Ja, want het stroomdeurtje helpt', 'Alleen heel zwak'], a: 1, why: 'Het kleine stroompje duwt het deurtje open. De stroom voor het lampje komt langs een andere weg, rechtstreeks van plus.', set: { S: true } },
+    predict: { q: 'Door de knop loopt maar heel weinig stroom. Is dat genoeg om het lampje te laten branden?', opts: ['Nee, het lampje blijft uit', 'Ja, want het stroomdeurtje helpt', 'Alleen heel zwak', "Ja, want de knop voert zelf alle stroom voor het lampje"], a: 1, why: 'Het kleine stroompje duwt het deurtje open. De stroom voor het lampje komt langs een andere weg, rechtstreeks van plus.', set: { S: true } },
     steps: [
       { text: 'Steek het [[stroomdeurtje|transistor]] in <b>c9, c10 en c11</b>. De <b>platte kant wijst naar links</b>.', add: [NPN('c', 9)] },
       { text: 'Steek een draadje van <b>a11</b> naar de <b>min-rij</b>.', add: [W('a11', 'L-')] },
@@ -287,7 +287,7 @@ const raw: RawLesson[] = [
     chapter: 1, title: 'Het nachtlampje', tech: 'De lichtsensor als stuurstroom',
     goal: 'Maak een lampje dat vanzelf aangaat als het donker wordt.',
     tryText: 'Tik op Buiten is het om de zon te laten zakken. Zodra het donker wordt, merkt de lichtsensor dat en gaat de straatlamp vanzelf aan. Op je eigen prikbord maak je dezelfde proef door de sensor met je hand af te dekken.',
-    predict: { q: 'De zon zakt en er valt minder licht op de sensor. Wat doet de straatlamp?', opts: ['Hij gaat aan', 'Hij gaat uit', 'Er verandert niets'], a: 0, why: 'In het donker houdt de sensor de stroom tegen. Het stuurstroompje kan dan alleen nog naar het stroomdeurtje, en dat gaat open.', set: { N: true } },
+    predict: { q: 'De zon zakt en er valt minder licht op de sensor. Wat doet de straatlamp?', opts: ['Hij gaat aan', 'Hij gaat uit', 'Er verandert niets', "Hij gaat alleen aan als iemand daarnaast op een knop drukt"], a: 0, why: 'In het donker houdt de sensor de stroom tegen. Het stuurstroompje kan dan alleen nog naar het stroomdeurtje, en dat gaat open.', set: { N: true } },
     steps: [
       { text: 'Steek het [[stroomdeurtje|transistor]] in <b>c9, c10 en c11</b>, met de <b>platte kant naar links</b>. Draadje van <b>a11</b> naar de <b>min-rij</b>.', add: [NPN('c', 9), W('a11', 'L-')] },
       { text: 'Steek de [[stroomrem van 220|r220]] van de <b>plus-rij</b> naar <b>a8</b>. Lampje met de <b>lange poot in d8</b> en de korte in <b>d9</b>.', add: [R('L+:4', 'a8', 220), LED('d8', 'd9', 'yellow', 'D1')] },
@@ -321,7 +321,7 @@ const raw: RawLesson[] = [
     chapter: 2, title: 'Het alarm', tech: 'Je eigen NEN-poort (NAND)', own: true,
     goal: 'Maak een alarm dat afgaat zodra de deur of het raam opengaat.',
     tryText: 'Tik op Deur en Raam om ze allebei te sluiten. Open er daarna één. Zodra de deur of het raam openstaat, zie je het alarm afgaan.',
-    predict: { q: 'De deur is dicht, maar het raam staat open. Wat doet het alarm?', opts: ['Het lampje brandt: alarm', 'Het lampje is uit: alles veilig'], a: 0, why: 'Het alarm is pas stil als deur en raam allebei dicht zijn.', set: { A: true, B: false } },
+    predict: { q: 'De deur is dicht, maar het raam staat open. Wat doet het alarm?', opts: ["Aan: één opening is genoeg.","Uit: beide moeten tegelijk open zijn.","Aan: de gesloten deur activeert het alarm.","Uit: de gesloten deur blokkeert het alarm."], a: 0, why: 'Het alarm is pas stil als deur en raam allebei dicht zijn.', set: { A: true, B: false } },
     steps: [
       { text: 'Steek twee [[stroomdeurtjes|transistor|transistors]] in kolom g: het eerste in <b>g4, g5, g6</b>, het tweede in <b>g8, g9, g10</b>. Platte kant naar links.', add: [NPN('g', 4), NPN('g', 8)] },
       { text: 'Verbind ze: draadje van <b>f6</b> naar <b>f8</b>. En een draadje van <b>j10</b> naar de <b>min-rij</b>.', add: [W('f6', 'f8', 'yellow'), W('j10', 'R-')] },
@@ -360,7 +360,7 @@ const raw: RawLesson[] = [
     chapter: 2, title: 'Het geheime slot', tech: 'De EN-poort (AND) uit een chip',
     goal: 'Maak een slot dat alleen opengaat als twee mensen tegelijk hun knop indrukken.',
     tryText: 'Tik eerst op één knop en kijk naar de kluis. Zet daarna beide knoppen aan. Op het prikbord vertelt het groene lampje of de kluis open mag.',
-    predict: { q: 'Eén persoon drukt op zijn knop. Gaat het slot open?', opts: ['Ja', 'Nee', 'Alleen als je lang drukt'], a: 1, why: 'De poortwachter in het blokje zegt pas ja als beide knoppen ja zeggen.', set: { A: true, B: false } },
+    predict: { q: 'Eén persoon drukt op zijn knop. Gaat het slot open?', opts: ['Ja', 'Nee', 'Alleen als je lang drukt', "Alleen als de andere knop vlak daarvoor even is ingedrukt"], a: 1, why: 'De poortwachter in het blokje zegt pas ja als beide knoppen ja zeggen.', set: { A: true, B: false } },
     steps: [
       { text: 'Druk het [[zwarte blokje|chip]] waar <b>74HC08</b> op staat over de middengleuf. De inkeping wijst naar rij 1. [[Pootje|pin]] 1 komt in <b>e10</b>.', add: [CHIP('74HC08', 10, 'U1')] },
       { text: 'Geef het blokje stroom. Verbind onderaan de linker en rechter <b>plus-rij</b>. Draadje van rechts plus naar <b>j10</b>, en van <b>a16</b> naar de <b>min-rij</b>.', add: [W('L+:30', 'R+:30'), W('R+', 'j10'), W('a16', 'L-')] },
@@ -398,7 +398,7 @@ const raw: RawLesson[] = [
     chapter: 2, title: 'De traplamp', tech: 'De ANDERS-poort (XOR)',
     goal: 'Maak een lamp die je boven én beneden aan de trap kunt aan- en uitzetten.',
     tryText: 'Tik op Schakelaar beneden. Sam zet de lamp aan. Tik daarna op Schakelaar boven. Wat doet de lamp zodra Sam boven de schakelaar omzet?',
-    predict: { q: 'De lamp is aan. Boven aan de trap zet je de schakelaar om. Wat gebeurt er?', opts: ['De lamp gaat uit', 'De lamp blijft aan', 'Dat kan alleen beneden'], a: 0, why: 'Elke keer dat je één schakelaar omzet, verandert de lamp. De poortwachter kijkt alleen of de twee schakelaars verschillend staan.', set: [{ A: true }, { A: true, B: true }] },
+    predict: { q: 'De lamp is aan. Boven aan de trap zet je de schakelaar om. Wat gebeurt er?', opts: ['De lamp gaat uit', 'De lamp blijft aan', 'Dat kan alleen beneden', "De lamp knippert even en blijft daarna aan"], a: 0, why: 'Elke keer dat je één schakelaar omzet, verandert de lamp. De poortwachter kijkt alleen of de twee schakelaars verschillend staan.', set: [{ A: true }, { A: true, B: true }] },
     steps: [
       { text: 'Druk het [[blokje|chip]] <b>74HC86</b> over de middengleuf met pootje 1 in <b>e3</b>. Inkeping naar rij 1.', add: [CHIP('74HC86', 3, 'U1')] },
       { text: 'Geef het blokje stroom. Verbind onderaan de twee <b>plus-rijen</b>. Draadje van rechts plus naar <b>j3</b> en van <b>a9</b> naar de <b>min-rij</b>.', add: [W('L+:30', 'R+:30'), W('R+', 'j3'), W('a9', 'L-')] },
@@ -433,7 +433,7 @@ const raw: RawLesson[] = [
     chapter: 3, title: 'Geheimtaal van lampjes', tech: 'Binair tellen', play: 'bits',
     goal: 'Leer tellen zoals een computer: met alleen aan en uit.',
     tryText: 'Elk lampje is een getal waard. Zet lampjes aan en kijk welk getal je maakt.',
-    predict: { q: 'Welke lampjes zet je aan voor het getal 5?', opts: ['Het lampje van 4 en het lampje van 1', 'Vijf lampjes', 'Het lampje van 2, twee keer, en het lampje van 1'], a: 0, why: '4 + 1 = 5. Elk lampje mag maar één keer meedoen: aan of uit.' },
+    predict: { q: 'Welke lampjes zet je aan voor het getal 5?', opts: ['Het lampje van 4 en het lampje van 1', 'Vijf lampjes', 'Het lampje van 2, twee keer, en het lampje van 1', "De lampjes van 4 en 2"], a: 0, why: '4 + 1 = 5. Elk lampje mag maar één keer meedoen: aan of uit.' },
     steps: [], inputs: [], logic: () => ({}), say: () => '',
     help: [],
     snap: 'Een computer heeft alleen aan en uit. Elk lampje is twee keer zoveel waard als zijn buurman: 1, 2, 4, 8, 16. Tel de lampjes die aan zijn op en je hebt het getal.',
@@ -450,7 +450,7 @@ const raw: RawLesson[] = [
     chapter: 3, title: 'Optellen met lampjes', tech: 'De half adder',
     goal: 'Laat twee blokjes samen een som uitrekenen.',
     tryText: 'Zet A en B op 0 of 1. Lees de uitkomst: het lampje van 1 is één waard, het lampje van 2 is twee waard.',
-    predict: { q: 'A is 1 en B is 1. Welk lampje brandt?', opts: ['Alleen het lampje van 1', 'Alleen het lampje van 2', 'Allebei'], a: 1, why: '1 + 1 = 2. Dat past niet in het lampje van 1, dus het lampje van 2 gaat aan.', set: { A: true, B: true } },
+    predict: { q: 'A is 1 en B is 1. Welk lampje brandt?', opts: ['Alleen het lampje van 1', 'Alleen het lampje van 2', 'Allebei', "Geen van beide"], a: 1, why: '1 + 1 = 2. Dat past niet in het lampje van 1, dus het lampje van 2 gaat aan.', set: { A: true, B: true } },
     steps: [
       { text: 'Druk het [[blokje|chip]] <b>74HC86</b> in met pootje 1 in <b>e3</b>, en het blokje <b>74HC08</b> met pootje 1 in <b>e13</b>. Inkepingen naar rij 1.', add: [CHIP('74HC86', 3, 'U1'), CHIP('74HC08', 13, 'U2')] },
       { text: 'Stroom voor beide blokjes. Verbind onderaan de twee <b>plus-rijen</b>. Draadjes van rechts plus naar <b>j3</b> en <b>j13</b>. Draadjes van <b>a9</b> en <b>a19</b> naar de <b>min-rij</b>.', add: [W('L+:30', 'R+:30'), W('R+', 'j3'), W('R+', 'j13'), W('a9', 'L-'), W('a19', 'L-')] },
@@ -486,7 +486,7 @@ const raw: RawLesson[] = [
     chapter: 3, title: 'De rekenmachine', tech: 'De 4-bit opteller',
     goal: 'Bouw een rekenmachine die twee getallen tot 15 bij elkaar optelt.',
     tryText: 'Stel twee getallen in door de vakjes aan te tikken. Tel daarna de waarden van de brandende lampjes bij elkaar op.',
-    predict: { q: 'Je stelt A in op 5 en B op 6. Welke lampjes branden?', opts: ['De lampjes van 8, 2 en 1', 'De lampjes van 4 en 1', 'Alleen het lampje van 16'], a: 0, why: '5 + 6 = 11, en 11 = 8 + 2 + 1.', set: { A1: true, A3: true, B2: true, B3: true } },
+    predict: { q: 'Je stelt A in op 5 en B op 6. Welke lampjes branden?', opts: ['De lampjes van 8, 2 en 1', 'De lampjes van 4 en 1', 'Alleen het lampje van 16', "De lampjes van 4 en 2: alleen B telt mee"], a: 0, why: '5 + 6 = 11, en 11 = 8 + 2 + 1.', set: { A1: true, A3: true, B2: true, B3: true } },
     steps: [
       { text: 'Druk het [[blokje|chip]] <b>74HC283</b> over de middengleuf met pootje 1 in <b>e8</b>. Inkeping naar rij 1.', add: [CHIP('74HC283', 8, 'U1')] },
       { text: 'Verbind onderaan de linker en rechter <b>plus-rij</b> en de linker en rechter <b>min-rij</b>. Draadje van rechts plus naar <b>j8</b>. Draadjes van <b>a15</b> en <b>a14</b> naar links min.', add: [W('L+:30', 'R+:30'), W('L-:29', 'R-:29'), W('R+', 'j8'), W('a15', 'L-'), W('a14', 'L-')] },
@@ -522,7 +522,7 @@ const raw: RawLesson[] = [
     chapter: 3, title: 'Cijfers op een schermpje', tech: 'De 7-segmentdecoder',
     goal: 'Laat een getal zien als echt cijfer, zoals op een wekker.',
     tryText: 'Stel met de vier vakjes een getal in. Het schermpje laat het als cijfer zien. Probeer ook eens 12.',
-    predict: { q: 'Je stelt 1 + 2 + 4 in: het getal 7. Hoeveel streepjes van het schermpje gaan er aan?', opts: ['Drie', 'Zeven', 'Eén'], a: 0, why: 'Een 7 maak je met drie streepjes: bovenaan en de twee rechts. Het blokje weet voor elk cijfer welke streepjes aan moeten.', set: { A1: true, A2: true, A3: true } },
+    predict: { q: 'Je stelt 1 + 2 + 4 in: het getal 7. Hoeveel streepjes van het schermpje gaan er aan?', opts: ['Drie', 'Zeven', 'Eén', "Vijf"], a: 0, why: 'Een 7 maak je met drie streepjes: bovenaan en de twee rechts. Het blokje weet voor elk cijfer welke streepjes aan moeten.', set: { A1: true, A2: true, A3: true } },
     steps: [
       { text: 'Druk het [[blokje|chip]] <b>74HC4511</b> over de middengleuf met pootje 1 in <b>e2</b>. Inkeping naar rij 1.', add: [CHIP('74HC4511', 2, 'U1')] },
       { text: 'Geef het blokje stroom. Verbind onderaan de twee <b>plus-rijen</b>. Draadje van rechts plus naar <b>j2</b> en van <b>a9</b> naar de <b>min-rij</b>.', add: [W('L+:30', 'R+:30'), W('R+', 'j2'), W('a9', 'L-')] },
@@ -561,7 +561,7 @@ const raw: RawLesson[] = [
     chapter: 4, title: 'Het lampje dat onthoudt', tech: 'De latch',
     goal: 'Maak een lampje dat blijft branden nadat je de knop hebt losgelaten.',
     tryText: 'Tik op AAN en tik nog eens om die knop los te laten. Het lampje op de printer blijft aan. Tik daarna op UIT: alleen die knop wist wat het lampje onthield.',
-    predict: { q: 'Je drukt op AAN en laat weer los. Wat doet het lampje?', opts: ['Het gaat uit zodra je loslaat', 'Het blijft branden', 'Het gaat knipperen'], a: 1, why: 'De twee poortwachters houden elkaar vast. Samen onthouden ze dat jij op AAN hebt gedrukt.', set: [{ A: true }, {}] },
+    predict: { q: 'Je drukt op AAN en laat weer los. Wat doet het lampje?', opts: ['Het gaat uit zodra je loslaat', 'Het blijft branden', 'Het gaat knipperen', "Het gaat uit na de volgende tik, ook zonder UIT-knop"], a: 1, why: 'De twee poortwachters houden elkaar vast. Samen onthouden ze dat jij op AAN hebt gedrukt.', set: [{ A: true }, {}] },
     steps: [
       { text: 'Druk het [[blokje|chip]] <b>74HC00</b> over de middengleuf met pootje 1 in <b>e10</b>. Inkeping naar rij 1.', add: [CHIP('74HC00', 10, 'U1')] },
       { text: 'Geef het blokje stroom. Verbind onderaan de twee <b>plus-rijen</b>. Draadje van rechts plus naar <b>j10</b> en van <b>a16</b> naar de <b>min-rij</b>.', add: [W('L+:30', 'R+:30'), W('R+', 'j10'), W('a16', 'L-')] },
@@ -600,7 +600,7 @@ const raw: RawLesson[] = [
     chapter: 4, title: 'De tikker', tech: 'De klok met een NE555',
     goal: 'Maak een lampje dat vanzelf blijft knipperen, zonder dat iemand drukt.',
     tryText: 'Kijk naar het fietslampje. De fiets staat stil, maar het lampje blijft knipperen. De tikker bepaalt het ritme.',
-    predict: { q: 'Je vervangt het emmertje door een emmertje dat twee keer zo groot is. Wat doet het lampje?', opts: ['Het knippert twee keer zo langzaam', 'Het knippert twee keer zo snel', 'Er verandert niets'], a: 0, why: 'Een groter emmertje doet er langer over om vol te lopen en weer leeg te lopen. Elke tik duurt dus langer.' },
+    predict: { q: 'Je vervangt het emmertje door een emmertje dat twee keer zo groot is. Wat doet het lampje?', opts: ['Het knippert twee keer zo langzaam', 'Het knippert twee keer zo snel', 'Er verandert niets', "Het knippert eerst sneller en daarna weer zoals vroeger"], a: 0, why: 'Een groter emmertje doet er langer over om vol te lopen en weer leeg te lopen. Elke tik duurt dus langer.' },
     steps: [
       { text: 'Druk het kleine [[blokje|chip]] <b>NE555</b> over de middengleuf met pootje 1 in <b>e10</b>. Inkeping naar rij 1.', add: [CHIP('NE555', 10, 'U1')] },
       { text: 'Verbind onderaan de twee <b>plus-rijen</b>. Draadje van rechts plus naar <b>j10</b>, van <b>a10</b> naar de <b>min-rij</b> en van <b>a13</b> naar de <b>plus-rij</b>.', add: [W('L+:30', 'R+:30'), W('R+', 'j10'), W('a10', 'L-'), W('a13', 'L+')] },
@@ -639,7 +639,7 @@ const raw: RawLesson[] = [
     chapter: 4, title: 'Het geheugenvakje', tech: 'De D-flipflop',
     goal: 'Bewaar een 0 of een 1 met één druk op de knop.',
     tryText: 'Kies wat je wilt bewaren: 0 of 1. Druk dan op BEWAAR. Verander daarna je keuze en kijk of het lampje meegaat.',
-    predict: { q: 'Het lampje brandt. Je zet je keuze op 0, maar je drukt niet op BEWAAR. Wat doet het lampje?', opts: ['Het gaat meteen uit', 'Het blijft branden', 'Het gaat knipperen'], a: 1, why: 'Het vakje kijkt alleen naar je keuze op het moment dat je op BEWAAR drukt. Daarna onthoudt het wat het toen zag.', set: [{ D: true }, { D: true, S: true }, { D: true }, {}] },
+    predict: { q: 'Het lampje brandt. Je zet je keuze op 0, maar je drukt niet op BEWAAR. Wat doet het lampje?', opts: ['Het gaat meteen uit', 'Het blijft branden', 'Het gaat knipperen', "Het volgt de keuze pas wanneer je BEWAAR loslaat, ook zonder erop te drukken"], a: 1, why: 'Het vakje kijkt alleen naar je keuze op het moment dat je op BEWAAR drukt. Daarna onthoudt het wat het toen zag.', set: [{ D: true }, { D: true, S: true }, { D: true }, {}] },
     steps: [
       { text: 'Druk het [[blokje|chip]] <b>74HC74</b> over de middengleuf met pootje 1 in <b>e10</b>. Inkeping naar rij 1.', add: [CHIP('74HC74', 10, 'U1')] },
       { text: 'Geef het blokje stroom. Verbind onderaan de twee <b>plus-rijen</b>. Draadje van rechts plus naar <b>j10</b> en van <b>a16</b> naar de <b>min-rij</b>.', add: [W('L+:30', 'R+:30'), W('R+', 'j10'), W('a16', 'L-')] },
@@ -678,7 +678,7 @@ const raw: RawLesson[] = [
     chapter: 5, title: 'De teller', tech: 'De binaire teller',
     goal: 'Bouw een teller die de tikken van een klok bijhoudt.',
     tryText: 'Kijk naar de groene lampjes. Bij elke tik komt er één bij: 1, 2, 3… tot 15. Dan begint hij weer bij 0.',
-    predict: { q: 'De teller staat op 15: alle vier de groene lampjes branden. Wat gebeurt er bij de volgende tik?', opts: ['Alle lampjes gaan uit: hij begint weer bij 0', 'Er gaat een vijfde lampje aan', 'Hij blijft op 15 staan'], a: 0, why: 'Vier lampjes kunnen tot 15 tellen. Daarna loopt de teller rond, net als een kilometerteller die van 9999 naar 0000 springt.' },
+    predict: { q: 'De teller staat op 15: alle vier de groene lampjes branden. Wat gebeurt er bij de volgende tik?', opts: ['Alle lampjes gaan uit: hij begint weer bij 0', 'Er gaat een vijfde lampje aan', 'Hij blijft op 15 staan', "Alleen het lampje van 1 brandt: hij telt verder vanaf 1"], a: 0, why: 'Vier lampjes kunnen tot 15 tellen. Daarna loopt de teller rond, net als een kilometerteller die van 9999 naar 0000 springt.' },
     steps: [
       { text: 'Druk het kleine [[blokje|chip]] <b>NE555</b> in met pootje 1 in <b>e2</b>, en het blokje <b>74HC161</b> met pootje 1 in <b>e12</b>. Inkepingen naar rij 1.', add: [CHIP('NE555', 2, 'U1'), CHIP('74HC161', 12, 'U2')] },
       { text: 'Stroom voor beide blokjes. Verbind onderaan de twee <b>plus-rijen</b>. Draadjes van rechts plus naar <b>j2</b> en <b>j12</b>. Draadjes van <b>a2</b> en <b>a19</b> naar de <b>min-rij</b>.', add: [W('L+:30', 'R+:30'), W('R+', 'j2'), W('R+', 'j12'), W('a2', 'L-'), W('a19', 'L-')] },
@@ -723,7 +723,7 @@ const raw: RawLesson[] = [
     chapter: 5, title: 'Het getal dat blijft staan', tech: 'Het register',
     goal: 'Bewaar een heel getal met één druk op de knop.',
     tryText: 'Stel een getal in met de vier vakjes. Druk op BEWAAR. Verander daarna het getal en kijk wat de lampjes doen.',
-    predict: { q: 'De lampjes laten 5 zien. Je stelt 9 in, maar je drukt niet op BEWAAR. Wat laten de lampjes zien?', opts: ['Nog steeds 5', 'Meteen 9', 'Niets meer'], a: 0, why: 'De vier vakjes kijken alleen op het moment dat je op BEWAAR drukt. Tot die tijd houden ze 5 vast.', set: [{ A1: true, A3: true }, { A1: true, A3: true, S: true }, { A1: true, A3: true }, { A1: true, A4: true }] },
+    predict: { q: 'De lampjes laten 5 zien. Je stelt 9 in, maar je drukt niet op BEWAAR. Wat laten de lampjes zien?', opts: ['Nog steeds 5', 'Meteen 9', 'Niets meer', "Hij toont 4: de twee standen worden van elkaar afgetrokken"], a: 0, why: 'De vier vakjes kijken alleen op het moment dat je op BEWAAR drukt. Tot die tijd houden ze 5 vast.', set: [{ A1: true, A3: true }, { A1: true, A3: true, S: true }, { A1: true, A3: true }, { A1: true, A4: true }] },
     steps: [
       { text: 'Druk twee [[blokjes|chip|chips]] <b>74HC74</b> over de middengleuf: het eerste met pootje 1 in <b>e7</b>, het tweede met pootje 1 in <b>e17</b>. Inkepingen naar rij 1.', add: [CHIP('74HC74', 7, 'U1'), CHIP('74HC74', 17, 'U2')] },
       { text: 'Stroom voor beide blokjes. Verbind onderaan de twee <b>plus-rijen</b> en de twee <b>min-rijen</b>. Draadjes van rechts plus naar <b>j7</b> en <b>j17</b>. Draadjes van <b>a13</b> en <b>a23</b> naar de <b>min-rij</b>.', add: [W('L+:30', 'R+:30'), W('L-:29', 'R-:29'), W('R+', 'j7'), W('R+', 'j17'), W('a13', 'L-'), W('a23', 'L-')] },
@@ -762,7 +762,7 @@ const raw: RawLesson[] = [
     chapter: 5, title: 'Plus en min', tech: 'Optellen en aftrekken met één schakeling',
     goal: 'Bouw een rekenmachine die ook kan aftrekken.',
     tryText: 'Stel A en B in. Met het draadje Aftrekken kies je: 0 is optellen, 1 is aftrekken. Probeer 7 − 5.',
-    predict: { q: 'A is 7 en B is 5. Je zet Aftrekken op 1. Welke lampjes branden?', opts: ['Alleen het lampje van 2', 'De lampjes van 8 en 4', 'Geen enkel lampje'], a: 0, why: '7 − 5 = 2. De schakeling keert B om en telt er 1 bij op. Voor de opteller is dat hetzelfde als B eraf halen.', set: { A1: true, A2: true, A3: true, B1: true, B3: true, M: true } },
+    predict: { q: 'A is 7 en B is 5. Je zet Aftrekken op 1. Welke lampjes branden?', opts: ['Alleen het lampje van 2', 'De lampjes van 8 en 4', 'Geen enkel lampje', "De lampjes van 4 en 1"], a: 0, why: '7 − 5 = 2. De schakeling keert B om en telt er 1 bij op. Voor de opteller is dat hetzelfde als B eraf halen.', set: { A1: true, A2: true, A3: true, B1: true, B3: true, M: true } },
     steps: [
       { text: 'Druk het [[blokje|chip]] <b>74HC86</b> in met pootje 1 in <b>e2</b>, en het blokje <b>74HC283</b> met pootje 1 in <b>e13</b>. Inkepingen naar rij 1.', add: [CHIP('74HC86', 2, 'U1'), CHIP('74HC283', 13, 'U2')] },
       { text: 'Stroom voor beide blokjes. Verbind onderaan de twee <b>plus-rijen</b> en de twee <b>min-rijen</b>. Draadjes van rechts plus naar <b>j2</b> en <b>j13</b>. Draadjes van <b>a8</b> en <b>a20</b> naar de <b>min-rij</b>.', add: [W('L+:30', 'R+:30'), W('L-:29', 'R-:29'), W('R+', 'j2'), W('R+', 'j13'), W('a8', 'L-'), W('a20', 'L-')] },
@@ -802,7 +802,7 @@ const raw: RawLesson[] = [
     chapter: 5, title: 'De computer op je scherm', tech: 'De programmeerbare computer', play: 'computer',
     goal: 'Schrijf een programma en kijk hoe de computer het stap voor stap uitvoert.',
     tryText: 'Dit is een kleine computer, gemaakt van alles wat je al bouwde. Zet opdrachten in het geheugen en druk op Start.',
-    predict: { q: 'Het programma is: tel 3 op, tel 3 op, ga terug naar stap 1. Wat laat het schermpje zien na vier tikken?', opts: ['9', '12', '6'], a: 0, why: 'Na twee opdrachten staat er 6. Opdracht 3 springt terug naar stap 1. Tik vier telt er weer 3 bij: 9.' },
+    predict: { q: 'Het programma is: tel 3 op, tel 3 op, ga terug naar stap 1. Wat laat het schermpje zien na vier tikken?', opts: ['9', '12', '6', "3"], a: 0, why: 'Na twee opdrachten staat er 6. Opdracht 3 springt terug naar stap 1. Tik vier telt er weer 3 bij: 9.' },
     steps: [], inputs: [], logic: () => ({}), say: () => '',
     help: [],
     snap: 'Een computer is wat jij al gebouwd hebt: een tikker, een teller, een geheugen met opdrachten, een rekenblok en een register. Het programma is de lijst opdrachten. Ander programma, ander werk.',
@@ -820,7 +820,7 @@ const raw: RawLesson[] = [
     chapter: 7, title: 'Rekenen tot 255', tech: 'De 8-bit opteller en aftrekker', rows: 60,
     goal: 'Bouw het rekenhart van je grote rekenmachine: het telt op en trekt af met getallen tot 255.',
     tryText: 'Stel A en B in met de vakjes. Elk getal heeft nu acht vakjes, dus je kunt tot 255. Met het draadje Aftrekken kies je tussen plus en min. Probeer 100 + 55 en daarna 100 − 55.',
-    predict: { q: 'A is 15 en B is 1. Je telt op. Welk lampje gaat aan?', opts: ['Alleen het lampje van 16', 'De lampjes van 1 tot en met 8', 'Geen enkel lampje'], a: 0, why: '15 + 1 = 16. De eerste opteller is vol en geeft de één door aan de tweede. Daar is hij 16 waard.', set: { ...numState('A', 15), ...numState('B', 1) } },
+    predict: { q: 'A is 15 en B is 1. Je telt op. Welk lampje gaat aan?', opts: ['Alleen het lampje van 16', 'De lampjes van 1 tot en met 8', 'Geen enkel lampje', "De lampjes van 16 en 1"], a: 0, why: '15 + 1 = 16. De eerste opteller is vol en geeft de één door aan de tweede. Daar is hij 16 waard.', set: { ...numState('A', 15), ...numState('B', 1) } },
     steps: [
       { text: 'Druk de vier [[blokjes|chip]] in, met de inkepingen naar rij 1. De twee <b>74HC86</b>: pootje 1 in <b>e2</b> en in <b>e32</b>. De twee <b>74HC283</b>: pootje 1 in <b>e13</b> en in <b>e43</b>.', add: [CHIP('74HC86', 2, 'U1'), CHIP('74HC283', 13, 'U2'), CHIP('74HC86', 32, 'U3'), CHIP('74HC283', 43, 'U4')] },
       { text: 'Dit bord is lang, dus de stroom moet overal komen. Verbind de linker en rechter <b>plus-rij</b> bij rij 30 en bij rij 60, en de linker en rechter <b>min-rij</b> bij rij 29 en bij rij 59. Leg links twee lange draadjes van rij 26 naar rij 36: één in de plus-rij en één in de min-rij.', add: [W('L+:30', 'R+:30'), W('L-:29', 'R-:29'), W('L+:60', 'R+:60'), W('L-:59', 'R-:59'), W('L+:26', 'L+:36'), W('L-:26', 'L-:36')] },
@@ -879,7 +879,7 @@ const raw: RawLesson[] = [
     chapter: 6, title: 'De omkeerder', tech: 'De NOT-poort',
     goal: 'Bouw een lampje dat uitgaat als je drukt, en aangaat als je loslaat.',
     tryText: 'Denk aan het lampje in een koelkast: de dichte deur drukt een knopje in en het lampje gaat uit. Tik op Knop om de deur te sluiten. Tik nog eens: de deur gaat open en het lampje gaat aan.',
-    predict: { q: 'Wat doet het lampje als je de knop loslaat?', opts: ['Het gaat aan', 'Het gaat uit', 'Het blijft uit'], a: 0, why: 'De omkeerder doet het omgekeerde van de knop: knop los betekent lampje aan.', set: { S: false } },
+    predict: { q: 'Wat doet het lampje als je de knop loslaat?', opts: ['Het gaat aan', 'Het gaat uit', 'Het blijft uit', "Het lampje wacht op een tik voordat het aan gaat"], a: 0, why: 'De omkeerder doet het omgekeerde van de knop: knop los betekent lampje aan.', set: { S: false } },
     steps: [
       { text: 'Steek het [[stroomdeurtje|transistor]] in <b>c9, c10 en c11</b>, met de <b>platte kant naar links</b>. Draadje van <b>a11</b> naar de <b>min-rij</b>.', add: [NPN('c', 9), W('a11', 'L-')] },
       { text: '[[Stroomrem van 1k|r1k]] van de <b>plus-rij</b> naar <b>a9</b>. Lampje met de lange poot in <b>b9</b> en de korte in <b>b7</b>. Draadje van <b>a7</b> naar de <b>min-rij</b>.', add: [R('L+', 'a9', 1000), LED('b9', 'b7', 'yellow', 'D1'), W('a7', 'L-')] },
@@ -912,7 +912,7 @@ const raw: RawLesson[] = [
     chapter: 6, title: 'Het rustlampje', tech: 'De NOR-poort',
     goal: 'Maak een lampje dat alleen brandt als niemand op een knop drukt.',
     tryText: 'Er zijn twee knoppen. Het lampje brandt alleen als je ze allebei loslaat. Druk op de ene, dan op de andere, dan op allebei.',
-    predict: { q: 'Je drukt alleen op knop B. Brandt het lampje?', opts: ['Nee', 'Ja', 'Alleen heel even'], a: 0, why: 'Eén ingedrukte knop is genoeg om een stroomdeurtje te openen. Dan gaat de stroom langs het lampje.', set: { B: true } },
+    predict: { q: 'Je drukt alleen op knop B. Brandt het lampje?', opts: ['Nee', 'Ja', 'Alleen heel even', "Ja, maar alleen nadat je B weer loslaat"], a: 0, why: 'Eén ingedrukte knop is genoeg om een stroomdeurtje te openen. Dan gaat de stroom langs het lampje.', set: { B: true } },
     steps: [
       { text: 'Twee [[stroomdeurtjes|transistor|transistors]] naast elkaar: het eerste in <b>c9, c10, c11</b>, het tweede in <b>h9, h10, h11</b>. Allebei met de platte kant naar links.', add: [NPN('c', 9), NPN('h', 9)] },
       { text: 'Verbind onderaan de twee <b>plus-rijen</b> en de twee <b>min-rijen</b>. Draadjes van <b>a11</b> naar de <b>min-rij</b> links en van <b>j11</b> naar de <b>min-rij</b> rechts. Een draadje over de gleuf van <b>d9</b> naar <b>g9</b>.', add: [W('L+:30', 'R+:30'), W('L-:29', 'R-:29'), W('a11', 'L-'), W('j11', 'R-'), W('d9', 'g9', 'yellow')] },
@@ -946,7 +946,7 @@ const raw: RawLesson[] = [
     chapter: 6, title: 'Het slot zonder chip', tech: 'Een AND-poort uit losse stroomdeurtjes',
     goal: 'Bouw het geheime slot opnieuw, maar nu met je eigen stroomdeurtjes in plaats van een blokje.',
     tryText: 'Net als bij het geheime slot gaat het lampje alleen aan als je beide knoppen indrukt. Maar er zit geen blokje in: alleen stroomdeurtjes.',
-    predict: { q: 'Hoeveel stroomdeurtjes heb je nodig voor deze EN-poort?', opts: ['Drie', 'Eén', 'Twee'], a: 0, why: 'Twee achter elkaar maken een NEN (NAND), net als bij het alarm. Een derde keert het antwoord om. NEN en dan omgekeerd is EN (AND).' },
+    predict: { q: 'Hoeveel stroomdeurtjes heb je nodig voor deze EN-poort?', opts: ['Drie', 'Eén', 'Twee', "Vier"], a: 0, why: 'Twee achter elkaar maken een NEN (NAND), net als bij het alarm. Een derde keert het antwoord om. NEN en dan omgekeerd is EN (AND).' },
     steps: [
       { text: 'Bouw eerst het hart van het alarm: twee [[stroomdeurtjes|transistor|transistors]] in kolom g, in <b>g4, g5, g6</b> en <b>g8, g9, g10</b>, platte kant naar links. Draadje van <b>f6</b> naar <b>f8</b> en van <b>j10</b> naar de <b>min-rij</b>.', add: [NPN('g', 4), NPN('g', 8), W('f6', 'f8', 'yellow'), W('j10', 'R-')] },
       { text: '[[Stroomrem van 1k|r1k]] van de <b>plus-rij</b> rechts naar <b>j4</b>.', add: [R('R+', 'j4', 1000)] },
@@ -982,7 +982,7 @@ const raw: RawLesson[] = [
     chapter: NET_CHAPTER_ID, title: 'Het berichtje over de draad', tech: 'Het schuifregister: van na elkaar naar naast elkaar',
     goal: 'Stuur vier bits over één draad, na elkaar, en zie ze aan de andere kant naast elkaar verschijnen.',
     tryText: 'Zet de Draad op 1 en druk op Tik: het eerste lampje gaat aan. Zet de Draad op 0 en tik weer: je 1 schuift een lampje op. Na vier tikken staan alle vier je bits naast elkaar.',
-    predict: { q: 'Je stuurt 1, dan 0, dan 0, dan 0, met steeds een tik. Waar staat je 1 nu?', opts: ['Bij het vierde lampje', 'Bij het eerste lampje', 'Hij is weg'], a: 0, why: 'Bij elke tik schuift alles een vakje op. Na vier tikken is de eerste bit bij het laatste vakje.', set: [{ D: true }, { D: true, S: true }, {}, { S: true }, {}, { S: true }, {}, { S: true }, {}] },
+    predict: { q: 'Je stuurt 1, dan 0, dan 0, dan 0, met steeds een tik. Waar staat je 1 nu?', opts: ['Bij het vierde lampje', 'Bij het eerste lampje', 'Hij is weg', "Bij het derde lampje"], a: 0, why: 'Bij elke tik schuift alles een vakje op. Na vier tikken is de eerste bit bij het laatste vakje.', set: [{ D: true }, { D: true, S: true }, {}, { S: true }, {}, { S: true }, {}, { S: true }, {}] },
     steps: [
       { text: 'Druk twee [[blokjes|chip]] <b>74HC74</b> over de middengleuf: het eerste met pootje 1 in <b>e10</b>, het tweede met pootje 1 in <b>e20</b>. Inkepingen naar rij 1.', add: [CHIP('74HC74', 10, 'U1'), CHIP('74HC74', 20, 'U2')] },
       { text: 'Geef de blokjes stroom. Verbind onderaan de twee <b>plus-rijen</b> en de twee <b>min-rijen</b>. Draadjes van rechts plus naar <b>j10</b> en <b>j20</b>, en van <b>a16</b> en <b>a26</b> naar de <b>min-rij</b>.', add: [W('L+:30', 'R+:30'), W('L-:29', 'R-:29'), W('R+', 'j10'), W('R+', 'j20'), W('a16', 'L-'), W('a26', 'L-')] },
@@ -1021,7 +1021,7 @@ const raw: RawLesson[] = [
     chapter: AI_CHAPTER_ID, title: 'Het neuron', tech: 'Een meerderheidspoort, het bouwsteentje van AI',
     goal: 'Bouw een neuron dat ja zegt als minstens twee van de drie ingangen aan staan.',
     tryText: 'Zet één schakelaar aan: het lampje blijft uit. Zet er een tweede bij: nu gaat het aan. Probeer alle acht standen. Het neuron telt hoeveel ingangen aan staan en zegt ja vanaf twee.',
-    predict: { q: 'A en C staan aan, B staat uit. Brandt het lampje?', opts: ['Ja, want twee van de drie staan aan', 'Nee, want B staat uit', 'Alleen als A en B aan staan'], a: 0, why: 'Het neuron telt: 1 + 0 + 1 = 2. Dat is de drempel, dus het zegt ja.', set: { A: true, C: true } },
+    predict: { q: 'A en C staan aan, B staat uit. Brandt het lampje?', opts: ['Ja, want twee van de drie staan aan', 'Nee, want B staat uit', 'Alleen als A en B aan staan', "Ja, maar alleen omdat C als laatste werd aangezet"], a: 0, why: 'Het neuron telt: 1 + 0 + 1 = 2. Dat is de drempel, dus het zegt ja.', set: { A: true, C: true } },
     steps: [
       { text: 'Druk het [[blokje|chip]] <b>74HC08</b> over de middengleuf met pootje 1 in <b>e3</b>, en het blokje <b>74HC32</b> met pootje 1 in <b>e13</b>. Inkepingen naar rij 1.', add: [CHIP('74HC08', 3, 'U1'), CHIP('74HC32', 13, 'U2')] },
       { text: 'Geef de blokjes stroom. Verbind onderaan de twee <b>plus-rijen</b>. Draadjes van rechts plus naar <b>j3</b> en <b>j13</b>, en van <b>a9</b> en <b>a19</b> naar de <b>min-rij</b>.', add: [W('L+:30', 'R+:30'), W('R+', 'j3'), W('R+', 'j13'), W('a9', 'L-'), W('a19', 'L-')] },
@@ -1059,7 +1059,7 @@ const raw: RawLesson[] = [
     chapter: AI_CHAPTER_ID, title: 'Het neuron met stroomremmen', tech: 'Gewichten als stroomremmen, een drempel met een vergelijker',
     goal: 'Bouw een neuron zonder rekenblok: drie ingangen met elk een gewicht (een stroomrem), opgeteld tot één spanning, en een vergelijker die ja zegt boven de drempel die jij met een draaiknop kiest.',
     tryText: 'Zet de draaiknop laag. Zet alleen C aan: het lampje gaat aan, want C heeft een zwaar gewicht. Zet alleen A aan: uit. A en B samen: aan. Draai de knop nu hoog en probeer het opnieuw: nu moet C altijd meedoen, plus nog één.',
-    predict: { q: 'De draaiknop staat laag. Alleen A staat aan. Brandt het lampje?', opts: ['Nee, A weegt te licht in zijn eentje', 'Ja, elke ingang is genoeg', 'Alleen als de knop hoog staat'], a: 0, why: 'A gaat door een stroomrem van 10k: een licht gewicht. De som is maar ongeveer 1,2 volt, onder de drempel van 2 volt.', set: { A: true } },
+    predict: { q: 'De draaiknop staat laag. Alleen A staat aan. Brandt het lampje?', opts: ['Nee, A weegt te licht in zijn eentje', 'Ja, elke ingang is genoeg', 'Alleen als de knop hoog staat', "Nee, want één ingang telt alleen mee als alle andere aan staan"], a: 0, why: 'A gaat door een stroomrem van 10k: een licht gewicht. De som is maar ongeveer 1,2 volt, onder de drempel van 2 volt.', set: { A: true } },
     steps: [
       { text: 'Druk het [[blokje|chip]] <b>LM393</b> over de middengleuf met pootje 1 in <b>e10</b>. Inkeping naar rij 1. Dit is een vergelijker (comparator): hij kijkt welke van twee spanningen hoger is.', add: [CHIP('LM393', 10, 'U1')] },
       { text: 'Geef het blokje stroom. Verbind onderaan de twee <b>plus-rijen</b> en de twee <b>min-rijen</b>. Draadje van <b>j10</b> naar rechts plus, en van <b>a13</b> naar links min. De tweede vergelijker gebruik je niet: zet zijn ingangen <b>j12</b> en <b>j13</b> op rechts min.', add: [W('L+:30', 'R+:30'), W('L-:29', 'R-:29'), W('j10', 'R+'), W('a13', 'L-'), W('j12', 'R-'), W('j13', 'R-')] },
@@ -1098,7 +1098,7 @@ const raw: RawLesson[] = [
     chapter: 6, title: 'De bel voor en achter', tech: 'Een OF-poort (OR) uit losse stroomdeurtjes',
     goal: 'Maak een lampje dat aangaat als iemand aanbelt bij de voordeur, bij de achterdeur of bij allebei. Zonder blokje, alleen met stroomdeurtjes.',
     tryText: 'Druk op Voordeur, dan op Achterdeur, dan op allebei. Het lampje gaat aan zodra er minstens één knop is ingedrukt.',
-    predict: { q: 'Niemand drukt. Wat doet het lampje?', opts: ['Het is uit', 'Het brandt', 'Het knippert'], a: 0, why: 'Rechts staat een NOF (NOR): die zegt ja als niemand drukt. Links keert een omkeerder dat om. Dus niemand drukt betekent lampje uit.' },
+    predict: { q: 'Niemand drukt. Wat doet het lampje?', opts: ['Het is uit', 'Het brandt', 'Het knippert', "Het brandt pas als je allebei de knoppen loslaat nadat je ze ingedrukt hebt"], a: 0, why: 'Rechts staat een NOF (NOR): die zegt ja als niemand drukt. Links keert een omkeerder dat om. Dus niemand drukt betekent lampje uit.' },
     steps: [
       { text: 'Twee [[stroomdeurtjes|transistor|transistors]] in kolom g: het eerste in <b>g4, g5, g6</b>, het tweede in <b>g8, g9, g10</b>. Platte kant naar links. Draadje van <b>h4</b> naar <b>h8</b>, en draadjes van <b>j6</b> en <b>j10</b> naar de <b>min-rij</b>.', add: [NPN('g', 4), NPN('g', 8), W('h4', 'h8', 'yellow'), W('j6', 'R-'), W('j10', 'R-')] },
       { text: '[[Stroomrem van 1k|r1k]] van de <b>plus-rij</b> rechts naar <b>j4</b>.', add: [R('R+', 'j4', 1000)] },
@@ -1135,7 +1135,7 @@ const raw: RawLesson[] = [
     chapter: 6, title: 'De traplamp zonder chip', tech: 'Een ANDERS-poort (XOR) uit losse stroomdeurtjes',
     goal: 'Bouw de traplamp opnieuw, maar nu zonder het blokje 74HC86. Je maakt de ANDERS-poort (XOR) zelf uit vijf stroomdeurtjes.',
     tryText: 'Net als bij de traplamp gaat het lampje aan als de schakelaars beneden en boven verschillend staan. Zet ze om de beurt om.',
-    predict: { q: 'Beide schakelaars staan aan. Brandt het lampje?', opts: ['Nee', 'Ja', 'Half'], a: 0, why: 'Allebei aan is gelijk, en bij gelijk is het lampje uit. Hier zorgen de twee stroomdeurtjes achter elkaar daarvoor: die gaan allebei open en zetten het lampje uit.', set: { A: true, B: true } },
+    predict: { q: 'Beide schakelaars staan aan. Brandt het lampje?', opts: ['Nee', 'Ja', 'Half', "Alleen als je de tweede schakelaar vóór de eerste hebt omgezet"], a: 0, why: 'Allebei aan is gelijk, en bij gelijk is het lampje uit. Hier zorgen de twee stroomdeurtjes achter elkaar daarvoor: die gaan allebei open en zetten het lampje uit.', set: { A: true, B: true } },
     steps: [
       { text: 'Begin rechts met het rustlampje: twee [[stroomdeurtjes|transistor|transistors]] in <b>g4, g5, g6</b> en <b>g8, g9, g10</b>, platte kant naar links. Draadje van <b>h4</b> naar <b>h8</b>, en van <b>j6</b> en <b>j10</b> naar de <b>min-rij</b>.', add: [NPN('g', 4), NPN('g', 8), W('h4', 'h8', 'yellow'), W('j6', 'R-'), W('j10', 'R-')] },
       { text: '[[Stroomrem van 1k|r1k]] van de <b>plus-rij</b> rechts naar <b>j4</b>.', add: [R('R+', 'j4', 1000)] },
@@ -1174,7 +1174,7 @@ const raw: RawLesson[] = [
     chapter: 6, title: 'De traplamp uit vier NEN-poorten', tech: 'Een ANDERS-poort (XOR) uit vier NEN-poorten (NAND)',
     goal: 'Maak de traplamp met het blokje 74HC00, waar alleen NEN-poorten (NAND) in zitten. Je ziet dat je met één soort poort ook ANDERS (XOR) kunt maken.',
     tryText: 'Zet de schakelaars beneden en boven om. Het lampje brandt als ze verschillend staan, net als bij de traplamp met de 74HC86.',
-    predict: { q: 'Hoeveel NEN-poorten (NAND) heb je nodig voor één ANDERS-poort (XOR)?', opts: ['Vier', 'Eén', 'Twee'], a: 0, why: 'De eerste kijkt of beide aan staan. De tweede en derde vergelijken elk één schakelaar met dat antwoord. De vierde voegt ze samen. Dat zijn precies de vier poorten in één 74HC00.' },
+    predict: { q: 'Hoeveel NEN-poorten (NAND) heb je nodig voor één ANDERS-poort (XOR)?', opts: ['Vier', 'Eén', 'Twee', "Drie"], a: 0, why: 'De eerste kijkt of beide aan staan. De tweede en derde vergelijken elk één schakelaar met dat antwoord. De vierde voegt ze samen. Dat zijn precies de vier poorten in één 74HC00.' },
     steps: [
       { text: 'Druk het [[blokje|chip]] <b>74HC00</b> over de middengleuf met pootje 1 in <b>e3</b>. Inkeping naar rij 1.', add: [CHIP('74HC00', 3, 'U1')] },
       { text: 'Geef het blokje stroom. Verbind onderaan de twee <b>plus-rijen</b> en de twee <b>min-rijen</b>. Draadje van rechts plus naar <b>j3</b> en van <b>a9</b> naar de <b>min-rij</b>.', add: [W('L+:30', 'R+:30'), W('L-:29', 'R-:29'), W('R+', 'j3'), W('a9', 'L-')] },
@@ -1212,7 +1212,7 @@ const raw: RawLesson[] = [
     chapter: 6, title: 'Optellen zonder chip', tech: 'Een half adder uit losse stroomdeurtjes',
     goal: 'Bouw optellen met lampjes opnieuw, maar zonder de blokjes 74HC86 en 74HC08. Je eigen ANDERS-poort (XOR) en EN-poort (AND) rekenen samen 1 + 1 uit.',
     tryText: 'Zet A en B op 0 of 1. Het lampje van 1 brandt als ze verschillen, het lampje van 2 als ze allebei 1 zijn.',
-    predict: { q: 'A is 1 en B is 1. Welk lampje brandt?', opts: ['Alleen het lampje van 2', 'Alleen het lampje van 1', 'Allebei'], a: 0, why: '1 + 1 = 2, binair 10. Je eigen ANDERS-poort zegt 0, je eigen EN-poort zegt 1.', set: { A: true, B: true } },
+    predict: { q: 'A is 1 en B is 1. Welk lampje brandt?', opts: ['Alleen het lampje van 2', 'Alleen het lampje van 1', 'Allebei', "Geen van beide"], a: 0, why: '1 + 1 = 2, binair 10. Je eigen ANDERS-poort zegt 0, je eigen EN-poort zegt 1.', set: { A: true, B: true } },
     steps: [
       { text: 'Bouw eerst de traplamp zonder chip, met het lampje als lampje van 1. Rechts twee [[stroomdeurtjes|transistor|transistors]] in <b>g4, g5, g6</b> en <b>g8, g9, g10</b>, platte kant naar links. Draadje van <b>h4</b> naar <b>h8</b>, en van <b>j6</b> en <b>j10</b> naar de <b>min-rij</b>. [[Stroomrem van 1k|r1k]] van de <b>plus-rij</b> naar <b>j4</b>.', add: [NPN('g', 4), NPN('g', 8), W('h4', 'h8', 'yellow'), W('j6', 'R-'), W('j10', 'R-'), R('R+', 'j4', 1000)] },
       { text: 'Ingang A is een draadje in <b>j14</b>, ingang B een draadje in <b>j18</b>. Het andere eind steek je in de <b>min-rij</b> rechts voor een 0, of in de <b>plus-rij</b> voor een 1. Twee [[stroomremmen van 10k|r10k|weerstanden]]: van <b>i14</b> naar <b>i5</b> en van <b>h18</b> naar <b>h9</b>.', add: [TG('j14', 'A', 'R'), TG('j18', 'B', 'R'), R('i14', 'i5', 10000), R('h18', 'h9', 10000)] },
@@ -1250,7 +1250,7 @@ const raw: RawLesson[] = [
     chapter: 6, title: 'Onthouden zonder chip', tech: 'Een latch uit twee stroomdeurtjes',
     goal: 'Bouw het lampje dat onthoudt opnieuw, maar zonder blokje: twee stroomdeurtjes die elkaar vasthouden.',
     tryText: 'Druk op AAN en laat los: het lampje blijft branden. Druk op UIT: het gaat uit en blijft uit.',
-    predict: { q: 'Je drukt op AAN en laat los. Wat doet het lampje?', opts: ['Het blijft branden', 'Het gaat uit zodra je loslaat', 'Het knippert'], a: 0, why: 'De twee stroomdeurtjes houden elkaar vast. Is het linker open, dan houdt het het rechter dicht, en dat houdt het linker open.', set: [{ A: true }, {}] },
+    predict: { q: 'Je drukt op AAN en laat los. Wat doet het lampje?', opts: ['Het blijft branden', 'Het gaat uit zodra je loslaat', 'Het knippert', "Het blijft aan tot de volgende tik van een klok"], a: 0, why: 'De twee stroomdeurtjes houden elkaar vast. Is het linker open, dan houdt het het rechter dicht, en dat houdt het linker open.', set: [{ A: true }, {}] },
     steps: [
       { text: 'Twee [[stroomdeurtjes|transistor|transistors]] tegenover elkaar: het eerste in <b>h5, h6, h7</b>, het tweede in <b>c5, c6, c7</b>. Allebei met de platte kant naar links. Draadjes van <b>j7</b> en <b>a7</b> naar de <b>min-rij</b>. Verbind onderaan de twee <b>plus-rijen</b> en de twee <b>min-rijen</b>.', add: [NPN('h', 5), NPN('c', 5), W('j7', 'R-'), W('a7', 'L-'), W('L+:30', 'R+:30'), W('L-:29', 'R-:29')] },
       { text: 'Elk deurtje krijgt een [[stroomrem van 1k|r1k]] naar plus: van de <b>plus-rij</b> links naar <b>a5</b>, en van de <b>plus-rij</b> rechts naar <b>j5</b>.', add: [R('L+', 'a5', 1000), R('R+', 'j5', 1000)] },
@@ -1288,7 +1288,7 @@ const raw: RawLesson[] = [
     chapter: 6, title: 'Het geheugenvakje zonder chip', tech: 'Een D-flipflop uit acht NEN-poorten',
     goal: 'Bouw de 74HC74 na: een geheugenvakje uit acht NEN-poorten, verdeeld over twee blokjes 74HC00.',
     tryText: 'Kies 0 of 1 en druk op BEWAAR. Verander daarna je keuze: het lampje blijft bij wat je bewaarde, tot je weer op BEWAAR drukt.',
-    predict: { q: 'Het lampje brandt. Je houdt BEWAAR ingedrukt en zet je keuze op 0. Wat doet het lampje?', opts: ['Het blijft branden', 'Het gaat meteen uit', 'Het knippert'], a: 0, why: 'Het vakje kijkt alleen op het moment dat BEWAAR omhoog gaat. Daarna sluiten de poorten de deur, ook al houd je de knop vast.', set: [{ D: true }, { D: true, S: true }, { S: true }] },
+    predict: { q: 'Het lampje brandt. Je houdt BEWAAR ingedrukt en zet je keuze op 0. Wat doet het lampje?', opts: ['Het blijft branden', 'Het gaat meteen uit', 'Het knippert', "Het blijft aan zolang je BEWAAR vasthoudt en gaat pas uit bij loslaten"], a: 0, why: 'Het vakje kijkt alleen op het moment dat BEWAAR omhoog gaat. Daarna sluiten de poorten de deur, ook al houd je de knop vast.', set: [{ D: true }, { D: true, S: true }, { S: true }] },
     steps: [
       { text: 'Druk twee [[blokjes|chip|chips]] <b>74HC00</b> over de middengleuf: het eerste met pootje 1 in <b>e3</b>, het tweede met pootje 1 in <b>e13</b>. Inkepingen naar rij 1. Samen hebben ze acht NEN-poorten.', add: [CHIP('74HC00', 3, 'U1'), CHIP('74HC00', 13, 'U2')] },
       { text: 'Geef de blokjes stroom. Verbind onderaan de twee <b>plus-rijen</b> en de twee <b>min-rijen</b>. Draadjes van rechts plus naar <b>j3</b> en <b>j13</b>, en van <b>a9</b> en <b>a19</b> naar de <b>min-rij</b>.', add: [W('L+:30', 'R+:30'), W('L-:29', 'R-:29'), W('R+', 'j3'), W('R+', 'j13'), W('a9', 'L-'), W('a19', 'L-')] },
@@ -1328,7 +1328,7 @@ const raw: RawLesson[] = [
     chapter: 6, title: 'Een geheugen met twee plekken', tech: 'Zo werkt de geheugenchip (SRAM) van binnen',
     goal: 'Bouw een heel klein werkgeheugen: twee plekken van één bit, met een adres om de plek te kiezen.',
     tryText: 'Kies plek 0 of 1 met het adres. Kies wat je wilt bewaren en druk op SCHRIJF. Wissel daarna van plek: het lampje Lezen laat zien wat op de gekozen plek staat.',
-    predict: { q: 'Op plek 0 staat een 1, op plek 1 een 0. Je zet het adres op 1. Wat laat het lampje Lezen zien?', opts: ['0, wat op plek 1 staat', '1, wat op plek 0 staat', 'Niets, je hebt niet geschreven'], a: 0, why: 'Het adres kiest welke plek je leest. Lezen gaat vanzelf, daarvoor hoef je niet te drukken.', set: [{ D: true }, { D: true, S: true }, {}, { A: true }] },
+    predict: { q: 'Op plek 0 staat een 1, op plek 1 een 0. Je zet het adres op 1. Wat laat het lampje Lezen zien?', opts: ['0, wat op plek 1 staat', '1, wat op plek 0 staat', 'Niets, je hebt niet geschreven', "2, de twee plekken samen"], a: 0, why: 'Het adres kiest welke plek je leest. Lezen gaat vanzelf, daarvoor hoef je niet te drukken.', set: [{ D: true }, { D: true, S: true }, {}, { A: true }] },
     steps: [
       { text: 'Drie [[blokjes|chip|chips]]: de <b>74HC74</b> met pootje 1 in <b>e2</b>, en twee keer de <b>74HC00</b>: pootje 1 in <b>e11</b> en in <b>e20</b>. Inkepingen naar rij 1. De 74HC74 heeft de twee geheugenplekken, de NEN-poorten kiezen de plek.', add: [CHIP('74HC74', 2, 'U1'), CHIP('74HC00', 11, 'U2'), CHIP('74HC00', 20, 'U3')] },
       { text: 'Stroom voor de blokjes. Verbind onderaan de twee <b>plus-rijen</b> en de twee <b>min-rijen</b>. Draadjes van rechts plus naar <b>j2</b>, <b>j11</b> en <b>j20</b>, en van <b>a8</b>, <b>a17</b> en <b>a26</b> naar de <b>min-rij</b>.', add: [W('L+:30', 'R+:30'), W('L-:29', 'R-:29'), W('R+', 'j2'), W('R+', 'j11'), W('R+', 'j20'), W('a8', 'L-'), W('a17', 'L-'), W('a26', 'L-')] },
@@ -1372,7 +1372,7 @@ const raw: RawLesson[] = [
     chapter: 6, title: 'De teller zonder chip', tech: 'Een teller van twee bits uit geheugenvakjes en een ANDERS-poort',
     goal: 'Bouw de 74HC161 na in het klein: twee geheugenvakjes die bij elke tik samen één verder tellen.',
     tryText: 'Druk op TEL en kijk naar de twee lampjes: 0, 1, 2, 3 en dan weer 0. Het linker lampje is 1 waard, het rechter 2.',
-    predict: { q: 'De teller staat op 3: beide lampjes branden. Je drukt op TEL. Wat zie je?', opts: ['Beide lampjes uit: de teller begint weer bij 0', 'Er gaat een derde lampje aan', 'Er verandert niets'], a: 0, why: 'Met twee bits kun je tot 3 tellen. Bij de volgende tik klappen beide vakjes om en sta je weer op 0, net als de 74HC161 na 15.', set: [{ S: true }, {}, { S: true }, {}, { S: true }, {}, { S: true }] },
+    predict: { q: 'De teller staat op 3: beide lampjes branden. Je drukt op TEL. Wat zie je?', opts: ['Beide lampjes uit: de teller begint weer bij 0', 'Er gaat een derde lampje aan', 'Er verandert niets', "Alleen het lampje van 1 gaat uit, zodat er 2 overblijft"], a: 0, why: 'Met twee bits kun je tot 3 tellen. Bij de volgende tik klappen beide vakjes om en sta je weer op 0, net als de 74HC161 na 15.', set: [{ S: true }, {}, { S: true }, {}, { S: true }, {}, { S: true }] },
     steps: [
       { text: 'Twee [[blokjes|chip|chips]]: de <b>74HC74</b> met pootje 1 in <b>e2</b> en de <b>74HC86</b> met pootje 1 in <b>e11</b>. Inkepingen naar rij 1.', add: [CHIP('74HC74', 2, 'U1'), CHIP('74HC86', 11, 'U2')] },
       { text: 'Stroom voor de blokjes. Verbind onderaan de twee <b>plus-rijen</b> en de twee <b>min-rijen</b>. Draadjes van rechts plus naar <b>j2</b> en <b>j11</b>, en van <b>a8</b> en <b>a17</b> naar de <b>min-rij</b>.', add: [W('L+:30', 'R+:30'), W('L-:29', 'R-:29'), W('R+', 'j2'), W('R+', 'j11'), W('a8', 'L-'), W('a17', 'L-')] },
@@ -1415,7 +1415,7 @@ const raw: RawLesson[] = [
     chapter: 6, title: 'Op en af tellen zonder chip', tech: 'Een teller die omhoog en omlaag telt, uit geheugenvakjes en ANDERS-poorten',
     goal: 'Bouw de 74HC193 na in het klein: een teller van twee bits die met één draadje omhoog of omlaag telt.',
     tryText: 'Zet Richting op min en druk op TEL: de teller gaat omhoog. Zet Richting op plus: nu telt hij bij elke druk omlaag, van 0 naar 3, 2, 1.',
-    predict: { q: 'De teller staat op 0 en Richting staat op omlaag. Je drukt op TEL. Wat zie je?', opts: ['3: beide lampjes aan', '1: alleen het linker lampje', 'Er verandert niets'], a: 0, why: 'Onder 0 is er geen getal, dus de teller gaat rond naar het hoogste: 3. De 74HC193 gaat zo van 0 naar 15.', set: [{ R: true }, { R: true, S: true }] },
+    predict: { q: 'De teller staat op 0 en Richting staat op omlaag. Je drukt op TEL. Wat zie je?', opts: ['3: beide lampjes aan', '1: alleen het linker lampje', 'Er verandert niets', "2: alleen het lampje van 2 brandt"], a: 0, why: 'Onder 0 is er geen getal, dus de teller gaat rond naar het hoogste: 3. De 74HC193 gaat zo van 0 naar 15.', set: [{ R: true }, { R: true, S: true }] },
     steps: [
       { text: 'Twee [[blokjes|chip|chips]]: de <b>74HC74</b> met pootje 1 in <b>e2</b> en de <b>74HC86</b> met pootje 1 in <b>e11</b>. Inkepingen naar rij 1.', add: [CHIP('74HC74', 2, 'U1'), CHIP('74HC86', 11, 'U2')] },
       { text: 'Stroom voor de blokjes. Verbind onderaan de twee <b>plus-rijen</b> en de twee <b>min-rijen</b>. Draadjes van rechts plus naar <b>j2</b> en <b>j11</b>, en van <b>a8</b> en <b>a17</b> naar de <b>min-rij</b>.', add: [W('L+:30', 'R+:30'), W('L-:29', 'R-:29'), W('R+', 'j2'), W('R+', 'j11'), W('a8', 'L-'), W('a17', 'L-')] },
@@ -1459,7 +1459,7 @@ const raw: RawLesson[] = [
     chapter: 6, title: 'De stappenteller zonder chip', tech: 'Een ringteller met vier stappen, uit geheugenvakjes en EN-poorten',
     goal: 'Bouw de 74HC4017 na in het klein: bij elke tik schuift het lichtje één stap op, langs vier lampjes.',
     tryText: 'Druk op STAP en kijk hoe het lichtje rondloopt: stap 0, 1, 2, 3 en weer 0. Er brandt altijd precies één lampje.',
-    predict: { q: 'Het lichtje staat op stap 3. Je drukt op STAP. Waar gaat het heen?', opts: ['Terug naar stap 0', 'Naar stap 4', 'Het gaat uit'], a: 0, why: 'De twee vakjes staan in een kring. Na vier tikken zijn ze terug waar ze begonnen.', set: [{ S: true }, {}, { S: true }, {}, { S: true }, {}, { S: true }] },
+    predict: { q: 'Het lichtje staat op stap 3. Je drukt op STAP. Waar gaat het heen?', opts: ['Terug naar stap 0', 'Naar stap 4', 'Het gaat uit', "Nog een tik op stap 3, daarna naar stap 0"], a: 0, why: 'De twee vakjes staan in een kring. Na vier tikken zijn ze terug waar ze begonnen.', set: [{ S: true }, {}, { S: true }, {}, { S: true }, {}, { S: true }] },
     steps: [
       { text: 'Twee [[blokjes|chip|chips]]: de <b>74HC74</b> met pootje 1 in <b>e2</b> en de <b>74HC08</b> met pootje 1 in <b>e11</b>. Inkepingen naar rij 1.', add: [CHIP('74HC74', 2, 'U1'), CHIP('74HC08', 11, 'U2')] },
       { text: 'Stroom voor de blokjes. Verbind onderaan de twee <b>plus-rijen</b> en de twee <b>min-rijen</b>. Draadjes van rechts plus naar <b>j2</b> en <b>j11</b>, en van <b>a8</b> en <b>a17</b> naar de <b>min-rij</b>. Wissen en zetten vast op plus: draadjes van <b>a2</b> en <b>a5</b> naar de <b>plus-rij</b> links, en van <b>j3</b> en <b>j6</b> naar de <b>plus-rij</b> rechts.', add: [W('L+:30', 'R+:30'), W('L-:29', 'R-:29'), W('R+', 'j2'), W('R+', 'j11'), W('a8', 'L-'), W('a17', 'L-'), W('a2', 'L+', 'red'), W('a5', 'L+', 'red'), W('j3', 'R+', 'red'), W('j6', 'R+', 'red')] },
@@ -1501,7 +1501,7 @@ const raw: RawLesson[] = [
     chapter: 6, title: 'De kiezer zonder chip', tech: 'Een kiezer (multiplexer) uit vier NEN-poorten',
     goal: 'Bouw één kiezer uit de 74HC157 na: met één draadje kies je of A of B naar het lampje gaat.',
     tryText: 'Zet A en B verschillend. Zet Kies op min: het lampje volgt A. Zet Kies op plus: nu volgt het B.',
-    predict: { q: 'A staat op 1 en B op 0. Kies staat op plus. Wat doet het lampje?', opts: ['Uit: het volgt B', 'Aan: het volgt A', 'Het knippert'], a: 0, why: 'Met Kies op plus laat de kiezer B door. A doet dan niet mee, wat het ook is.', set: [{ A: true }, { A: true, S: true }] },
+    predict: { q: 'A staat op 1 en B op 0. Kies staat op plus. Wat doet het lampje?', opts: ['Uit: het volgt B', 'Aan: het volgt A', 'Het knippert', "Aan: de kiezer telt A en B bij elkaar op"], a: 0, why: 'Met Kies op plus laat de kiezer B door. A doet dan niet mee, wat het ook is.', set: [{ A: true }, { A: true, S: true }] },
     steps: [
       { text: 'Druk het [[blokje|chip]] <b>74HC00</b> over de middengleuf met pootje 1 in <b>e3</b>. Inkeping naar rij 1. Je gebruikt alle vier de NEN-poorten.', add: [CHIP('74HC00', 3, 'U1')] },
       { text: 'Stroom: verbind onderaan de twee <b>plus-rijen</b> en de twee <b>min-rijen</b>. Draadje van rechts plus naar <b>j3</b> en van <b>a9</b> naar de <b>min-rij</b>.', add: [W('L+:30', 'R+:30'), W('L-:29', 'R-:29'), W('R+', 'j3'), W('a9', 'L-')] },
@@ -1538,7 +1538,7 @@ const raw: RawLesson[] = [
     chapter: 6, title: 'De vertaler zonder chip', tech: 'Een vertaler (decoder) van twee naar vier, uit omkeerders en EN-poorten',
     goal: 'Bouw de 74HC138 na in het klein: van een getal van twee bits maak je één draadje per getal.',
     tryText: 'Stel met de twee draadjes een getal in: 0, 1, 2 of 3. Precies één van de vier lampjes gaat aan: het lampje van dat getal.',
-    predict: { q: 'Je zet de 1 op plus en de 2 op plus. Welk lampje brandt?', opts: ['Lampje 3', 'Lampje 1 en lampje 2', 'Geen enkel lampje'], a: 0, why: '1 + 2 = 3. De vertaler maakt van het getal één draadje: alleen lampje 3 gaat aan.', set: [{ A: true }, { A: true, B: true }] },
+    predict: { q: 'Je zet de 1 op plus en de 2 op plus. Welk lampje brandt?', opts: ['Lampje 3', 'Lampje 1 en lampje 2', 'Geen enkel lampje', "Lampje 2: alleen de hoogste ingang telt"], a: 0, why: '1 + 2 = 3. De vertaler maakt van het getal één draadje: alleen lampje 3 gaat aan.', set: [{ A: true }, { A: true, B: true }] },
     steps: [
       { text: 'Twee [[blokjes|chip|chips]]: de <b>74HC14</b> met pootje 1 in <b>e2</b> en de <b>74HC08</b> met pootje 1 in <b>e11</b>. Inkepingen naar rij 1.', add: [CHIP('74HC14', 2, 'U1'), CHIP('74HC08', 11, 'U2')] },
       { text: 'Stroom: verbind onderaan de twee <b>plus-rijen</b> en de twee <b>min-rijen</b>. Draadjes van rechts plus naar <b>j2</b> en <b>j11</b>, en van <b>a8</b> en <b>a17</b> naar de <b>min-rij</b>. Vier omkeerders gebruik je niet: draadje van <b>a6</b> naar de <b>min-rij</b> links, en van <b>j3</b>, <b>j5</b> en <b>j7</b> naar de <b>min-rij</b> rechts.', add: [W('L+:30', 'R+:30'), W('L-:29', 'R-:29'), W('R+', 'j2'), W('R+', 'j11'), W('a8', 'L-'), W('a17', 'L-'), W('a6', 'L-', 'black'), W('j3', 'R-', 'black'), W('j5', 'R-', 'black'), W('j7', 'R-', 'black')] },
@@ -1574,7 +1574,7 @@ const raw: RawLesson[] = [
     chapter: 6, title: 'De toetsenchip zonder chip', tech: 'Een toetsenvertaler met voorrang (priority encoder), uit NEN- en OF-poorten',
     goal: 'Bouw de 74HC148 na in het klein: drie toetsen worden één getal van twee bits, en de hoogste toets wint.',
     tryText: 'Druk op toets 1, 2 of 3: de twee lampjes laten het nummer zien. Druk er twee tegelijk: het hoogste nummer wint.',
-    predict: { q: 'Je drukt toets 1 en toets 2 tegelijk in. Welk getal zie je?', opts: ['2: de hoogste toets wint', '3: ze worden opgeteld', '1: de eerste toets wint'], a: 0, why: 'De poorten geven voorrang aan de hoogste toets. Toets 1 telt alleen als toets 2 niet is ingedrukt.', set: [{ A: true }, { A: true, B: true }] },
+    predict: { q: 'Je drukt toets 1 en toets 2 tegelijk in. Welk getal zie je?', opts: ['2: de hoogste toets wint', '3: ze worden opgeteld', '1: de eerste toets wint', "0: tegelijk drukken telt niet als een invoer"], a: 0, why: 'De poorten geven voorrang aan de hoogste toets. Toets 1 telt alleen als toets 2 niet is ingedrukt.', set: [{ A: true }, { A: true, B: true }] },
     steps: [
       { text: 'Twee [[blokjes|chip|chips]]: de <b>74HC00</b> met pootje 1 in <b>e2</b> en de <b>74HC32</b> met pootje 1 in <b>e11</b>. Inkepingen naar rij 1.', add: [CHIP('74HC00', 2, 'U1'), CHIP('74HC32', 11, 'U2')] },
       { text: 'Stroom: verbind onderaan de twee <b>plus-rijen</b> en de twee <b>min-rijen</b>. Draadjes van rechts plus naar <b>j2</b> en <b>j11</b>, en van <b>a8</b> en <b>a17</b> naar de <b>min-rij</b>. De poorten die je niet gebruikt: draadjes van <b>j3</b>, <b>j4</b>, <b>j12</b>, <b>j13</b>, <b>j15</b> en <b>j16</b> naar de <b>min-rij</b> rechts.', add: [W('L+:30', 'R+:30'), W('L-:30', 'R-:30'), W('R+', 'j2'), W('R+', 'j11'), W('a8', 'L-'), W('a17', 'L-'), W('j3', 'R-', 'black'), W('j4', 'R-', 'black'), W('j12', 'R-', 'black'), W('j13', 'R-', 'black'), W('j15', 'R-', 'black'), W('j16', 'R-', 'black')] },
@@ -1611,7 +1611,7 @@ const raw: RawLesson[] = [
     chapter: 6, title: 'Het cijferblokje zonder chip', tech: 'Een cijfervertaler voor 0 tot 3, uit omkeerders, OF-poorten en draadjes',
     goal: 'Bouw de 74HC4511 na in het klein: een getal van twee bits wordt een cijfer van 0 tot 3 op het schermpje.',
     tryText: 'Stel met de twee draadjes een getal in. Het schermpje laat het cijfer zien: 0, 1, 2 of 3.',
-    predict: { q: 'Welk streepje brandt bij alle vier de cijfers 0, 1, 2 en 3?', opts: ['Het streepje rechtsboven (b)', 'Het middelste streepje (g)', 'Het onderste streepje (d)'], a: 0, why: 'Rechtsboven zit in 0, 1, 2 en 3. Dat streepje hoeft dus niets te vertalen: het zit gewoon vast op plus.', set: [{}, { A: true }, { B: true }, { A: true, B: true }] },
+    predict: { q: 'Welk streepje brandt bij alle vier de cijfers 0, 1, 2 en 3?', opts: ['Het streepje rechtsboven (b)', 'Het middelste streepje (g)', 'Het onderste streepje (d)', "Het streepje rechtsonder (c)"], a: 0, why: 'Rechtsboven zit in 0, 1, 2 en 3. Dat streepje hoeft dus niets te vertalen: het zit gewoon vast op plus.', set: [{}, { A: true }, { B: true }, { A: true, B: true }] },
     steps: [
       { text: 'Twee [[blokjes|chip|chips]]: de <b>74HC14</b> met pootje 1 in <b>e2</b> en de <b>74HC32</b> met pootje 1 in <b>e11</b>. Inkepingen naar rij 1.', add: [CHIP('74HC14', 2, 'U1'), CHIP('74HC32', 11, 'U2')] },
       { text: 'Stroom: verbind onderaan de twee <b>plus-rijen</b> en de twee <b>min-rijen</b>. Draadjes van rechts plus naar <b>j2</b> en <b>j11</b>, en van <b>a8</b> en <b>a17</b> naar de <b>min-rij</b>. Wat je niet gebruikt: draadjes van <b>j3</b>, <b>j5</b>, <b>j7</b>, <b>j12</b> en <b>j13</b> naar de <b>min-rij</b> rechts.', add: [W('L+:30', 'R+:30'), W('L-:29', 'R-:29'), W('R+', 'j2'), W('R+', 'j11'), W('a8', 'L-'), W('a17', 'L-'), W('j3', 'R-', 'black'), W('j5', 'R-', 'black'), W('j7', 'R-', 'black'), W('j12', 'R-', 'black'), W('j13', 'R-', 'black')] },
@@ -1650,7 +1650,7 @@ const raw: RawLesson[] = [
     chapter: 6, title: 'Het poortje zonder chip', tech: 'Twee zenders op één draadje (een bus), met stroomdeurtjes die loslaten',
     goal: 'Bouw na wat de 74HC245 doet: zenders die om de beurt op hetzelfde draadje praten, en loslaten als ze niets te zeggen hebben.',
     tryText: 'Zet Open 1 aan: het lampje volgt Bit 1. Zet Open 1 uit en Open 2 aan: nu volgt het Bit 2. Met beide dicht praat niemand en blijft het lampje uit.',
-    predict: { q: 'Bit 1 staat op 1, maar Open 1 staat dicht. Open 2 is ook dicht. Wat doet het lampje?', opts: ['Uit: geen zender praat op het draadje', 'Aan: Bit 1 is toch 1', 'Het knippert'], a: 0, why: 'Een dicht poortje laat het draadje helemaal los. Wat de zender wil zeggen, komt dan niet op het draadje.', set: [{ A: true }, { A: true, E: true }, { A: true }] },
+    predict: { q: 'Bit 1 staat op 1, maar Open 1 staat dicht. Open 2 is ook dicht. Wat doet het lampje?', opts: ['Uit: geen zender praat op het draadje', 'Aan: Bit 1 is toch 1', 'Het knippert', "Aan: het houdt zijn vorige stand vast"], a: 0, why: 'Een dicht poortje laat het draadje helemaal los. Wat de zender wil zeggen, komt dan niet op het draadje.', set: [{ A: true }, { A: true, E: true }, { A: true }] },
     steps: [
       { text: 'Twee [[blokjes|chip|chips]]: de <b>74HC08</b> met pootje 1 in <b>e2</b> en de <b>74HC14</b> met pootje 1 in <b>e11</b>. Inkepingen naar rij 1.', add: [CHIP('74HC08', 2, 'U1'), CHIP('74HC14', 11, 'U2')] },
       { text: 'Stroom: verbind onderaan de twee <b>plus-rijen</b> en de twee <b>min-rijen</b>. Draadjes van rechts plus naar <b>j2</b> en <b>j11</b>, en van <b>a8</b> en <b>a17</b> naar de <b>min-rij</b>. Wat je niet gebruikt: draadjes van <b>a13</b> en <b>a15</b> naar de <b>min-rij</b> links, en van <b>j3</b>, <b>j4</b>, <b>j6</b>, <b>j7</b>, <b>j12</b>, <b>j14</b> en <b>j16</b> naar de <b>min-rij</b> rechts.', add: [W('L+:30', 'R+:30'), W('L-:29', 'R-:29'), W('R+', 'j2'), W('R+', 'j11'), W('a8', 'L-'), W('a17', 'L-'), W('a13', 'L-', 'black'), W('a15', 'L-', 'black'), W('j3', 'R-', 'black'), W('j4', 'R-', 'black'), W('j6', 'R-', 'black'), W('j7', 'R-', 'black'), W('j12', 'R-', 'black'), W('j14', 'R-', 'black'), W('j16', 'R-', 'black')] },
@@ -1688,7 +1688,7 @@ const raw: RawLesson[] = [
     chapter: 6, title: 'De volle opteller zonder chip', tech: 'Eén bit van de 74HC283: ANDERS, EN en OF met een binnenkomende 1',
     goal: 'Bouw één bit van de 74HC283 na: een opteller die ook de 1 meeneemt die van rechts binnenkomt.',
     tryText: 'Zet A, B en Erbij op 0 of 1. Het lampje Som laat het cijfer zien, het lampje Door de 1 die naar links doorschuift.',
-    predict: { q: 'A, B en Erbij staan alle drie op 1. Wat zie je?', opts: ['Som 1 en Door 1: samen 3', 'Som 0 en Door 1: samen 2', 'Som 1 en Door 0: samen 1'], a: 0, why: '1 + 1 + 1 = 3, en 3 is binair 11. Het cijfer is 1 en er schuift een 1 door.', set: [{ A: true }, { A: true, B: true }, { A: true, B: true, C: true }] },
+    predict: { q: 'A, B en Erbij staan alle drie op 1. Wat zie je?', opts: ['Som 1 en Door 1: samen 3', 'Som 0 en Door 1: samen 2', 'Som 1 en Door 0: samen 1', "Som 0 en Door 0: samen 0"], a: 0, why: '1 + 1 + 1 = 3, en 3 is binair 11. Het cijfer is 1 en er schuift een 1 door.', set: [{ A: true }, { A: true, B: true }, { A: true, B: true, C: true }] },
     steps: [
       { text: 'Drie [[blokjes|chip|chips]]: de <b>74HC86</b> met pootje 1 in <b>e2</b>, de <b>74HC08</b> met pootje 1 in <b>e11</b> en de <b>74HC32</b> met pootje 1 in <b>e20</b>. Inkepingen naar rij 1.', add: [CHIP('74HC86', 2, 'U1'), CHIP('74HC08', 11, 'U2'), CHIP('74HC32', 20, 'U3')] },
       { text: 'Stroom: verbind onderaan de twee <b>plus-rijen</b> en de twee <b>min-rijen</b>. Draadjes van rechts plus naar <b>j2</b>, <b>j11</b> en <b>j20</b>, en van <b>a8</b>, <b>a17</b> en <b>a26</b> naar de <b>min-rij</b>.', add: [W('L+:30', 'R+:30'), W('L-:29', 'R-:29'), W('R+', 'j2'), W('R+', 'j11'), W('R+', 'j20'), W('a8', 'L-'), W('a17', 'L-'), W('a26', 'L-')] },
@@ -1726,7 +1726,7 @@ const raw: RawLesson[] = [
     chapter: 6, title: 'De tikker zonder 555', tech: 'Een klok uit één omkeerder met drempel, een emmertje en een stroomrem',
     goal: 'Maak een tikker zonder NE555: een omkeerder met drempel die steeds omklapt terwijl een emmertje vol- en leegloopt.',
     tryText: 'Kijk naar het lampje: het knippert vanzelf, net als bij De tikker. Alleen zit er nu geen NE555 in, maar één omkeerder uit de 74HC14.',
-    predict: { q: 'Je vervangt de stroomrem van 10k door een van 100k. Wat doet het lampje?', opts: ['Het knippert veel langzamer', 'Het knippert veel sneller', 'Het blijft aan'], a: 0, why: 'Door een grotere stroomrem loopt het emmertje langzamer vol en leeg. Elke tik duurt dan langer, ongeveer tien keer zo lang.' },
+    predict: { q: 'Je vervangt de stroomrem van 10k door een van 100k. Wat doet het lampje?', opts: ['Het knippert veel langzamer', 'Het knippert veel sneller', 'Het blijft aan', "Het knippert in hetzelfde tempo"], a: 0, why: 'Door een grotere stroomrem loopt het emmertje langzamer vol en leeg. Elke tik duurt dan langer, ongeveer tien keer zo lang.' },
     steps: [
       { text: 'Druk het [[blokje|chip]] <b>74HC14</b> over de middengleuf met pootje 1 in <b>e10</b>. Inkeping naar rij 1. Je gebruikt één van de zes omkeerders.', add: [CHIP('74HC14', 10, 'U1')] },
       { text: 'Stroom: verbind onderaan de twee <b>plus-rijen</b> en de twee <b>min-rijen</b>. Draadje van rechts plus naar <b>j10</b> en van <b>a16</b> naar de <b>min-rij</b>. De andere vijf omkeerders gaan naar min: draadjes van <b>a12</b> en <b>a14</b> naar de <b>min-rij</b> links, en van <b>j11</b>, <b>j13</b> en <b>j15</b> naar de <b>min-rij</b> rechts.', add: [W('L+:30', 'R+:30'), W('L-:29', 'R-:29'), W('R+', 'j10'), W('a16', 'L-'), W('a12', 'L-', 'black'), W('a14', 'L-', 'black'), W('j11', 'R-', 'black'), W('j13', 'R-', 'black'), W('j15', 'R-', 'black')] },
@@ -1762,7 +1762,7 @@ const raw: RawLesson[] = [
     chapter: 9, title: 'Het lekkende emmertje', tech: 'Dynamisch geheugen (DRAM)',
     goal: 'Bewaar een 1 in een emmertje en kijk hoe hij langzaam weglekt, net als in het werkgeheugen van een laptop.',
     tryText: 'Druk op Ververs: het emmertje loopt vol en het lampje gaat aan. Laat los. Het lampje blijft nog even branden, maar bij elke tik lekt er wat weg. Druk op tijd opnieuw, dan blijft je 1 bewaard.',
-    predict: { q: 'Je drukt op Ververs en laat los. Wat doet het lampje?', opts: ['Het brandt nog even na en gaat dan uit', 'Het gaat meteen uit', 'Het blijft altijd branden'], a: 0, why: 'Het emmertje (condensator) is vol en houdt het stroomdeurtje nog even open. Maar het lekt leeg via de grote stroomrem. Als het bijna leeg is, gaat het lampje uit.', set: [{ A: true }, {}] },
+    predict: { q: 'Je drukt op Ververs en laat los. Wat doet het lampje?', opts: ['Het brandt nog even na en gaat dan uit', 'Het gaat meteen uit', 'Het blijft altijd branden', "Het gaat na een tijdje weer aan zonder te verversen"], a: 0, why: 'Het emmertje (condensator) is vol en houdt het stroomdeurtje nog even open. Maar het lekt leeg via de grote stroomrem. Als het bijna leeg is, gaat het lampje uit.', set: [{ A: true }, {}] },
     steps: [
       { text: 'Steek het [[stroomdeurtje|transistor]] in <b>c9, c10 en c11</b>, met de <b>platte kant naar links</b>. Draadje van <b>a11</b> naar de <b>min-rij</b>.', add: [NPN('c', 9), W('a11', 'L-')] },
       { text: 'Steek de [[stroomrem van 220|r220]] van de <b>plus-rij</b> naar <b>a8</b>. Lampje met de <b>lange poot in d8</b> en de korte in <b>d9</b>.', add: [R('L+:4', 'a8', 220), LED('d8', 'd9', 'yellow', 'D1')] },

@@ -1,7 +1,7 @@
 import { describe, it, expect } from 'vitest';
 import { en } from '../src/content/en';
 import { nl } from '../src/content/nl';
-import { dailyCards, dailyWins, lessonCards, recordAnswer } from '../src/practice-core';
+import { dailyCards, dailyWins, lessonCards, practiceRetry, recordAnswer } from '../src/practice-core';
 
 describe('oefenrondes',()=>{
   it('geeft voor elke les drie verschillende oefeningen met een geldig antwoord in beide talen',()=>{
@@ -12,6 +12,10 @@ describe('oefenrondes',()=>{
         expect(c.options[c.answer]).toBeTruthy();
         expect(c.why.length).toBeGreaterThan(0);
         expect(new Set(c.options).size).toBe(c.options.length);
+        if (c.kind !== 'predict') expect(c.options).toHaveLength(4); // De voorspelling neemt de lesinhoud ongewijzigd over.
+        const retry = practiceRetry(c);
+        expect(retry.options[retry.answer]).toBe(c.options[c.answer]);
+        expect(retry.options.every((option, i) => option !== c.options[i])).toBe(true);
       }
     }
   });

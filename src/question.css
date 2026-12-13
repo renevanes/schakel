@@ -1,0 +1,12 @@
+.lesson-question { min-width: 0; overflow-wrap: anywhere; }
+.lesson-question .opts button { min-height: 48px; }
+.q-multi { display: grid; gap: 8px; border: 0; padding: 0; margin: 0; min-width: 0; }
+.q-multi legend { margin-bottom: 8px; }
+.q-multi label { display: flex; min-height: 48px; align-items: center; gap: 10px; padding: 8px 10px; border: 2px solid var(--line); border-radius: 12px; }
+.q-multi label:focus-within { border-color: var(--brand); }
+.q-multi input { width: 21px; height: 21px; flex: none; accent-color: var(--brand); }
+.q-ordered { margin: 0; padding-inline-start: 27px; }
+.q-ordered li { padding-block: 4px; border-bottom: 1px solid var(--line); }
+.q-moves { display: flex; gap: 6px; margin-block: 3px; }
+.q-moves .btn { flex: 0 0 44px; min-height: 44px; padding-inline: 8px; }
+.q-totals { display: flex; flex-wrap: wrap; gap: 4px 14px; padding: 0; margin: 0; list-style: none; }

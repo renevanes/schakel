@@ -711,7 +711,7 @@ function telmachine(): Meta {
     tryText: ['Druk eerst op Wis. Zet B op 5 en druk een paar keer op =. Kijk hoe het geheugen groeit. Zet daarna het draadje Aftrekken op 1 en druk weer op =.', 'First press Clear. Set B to 5 and press = a few times. Watch the memory grow. Then set the Subtract lead to 1 and press = again.'],
     predict: {
       q: ['Het geheugen staat op 0 en B is 5. Je drukt drie keer op =. Wat staat er dan in het geheugen?', 'The memory is 0 and B is 5. You press = three times. What is in the memory then?'],
-      opts: [['15', '15'], ['5', '5'], ['555', '555']], a: 0,
+      opts: [['15', '15'], ['5', '5'], ['555', '555'], ["8","8"]], a: 0,
       why: ['Elke druk telt B er één keer bij op: 5, 10, 15. Drie keer 5 erbij is hetzelfde als 3 × 5. Zo is keer niets anders dan vaak optellen.', 'Every press adds B once: 5, 10, 15. Adding 5 three times is the same as 3 × 5. So multiplying is nothing more than adding many times.'],
       set: [{ W: true }, {}, ...[0, 1, 2].flatMap(() => press(B(5))), B(5)],
     },
@@ -760,7 +760,7 @@ function keermachine(): Meta {
     tryText: ['Druk op Wis. Zet B op 3, Keer op 0 en druk op =: na een paar tikken staat 3 in het geheugen. Zet nu B op 5 en Keer op 1, en druk op =. Kijk hoe de teller aftelt en het geheugen groeit tot 15.', 'Press Clear. Set B to 3, Multiply to 0 and press =: after a few ticks the memory holds 3. Now set B to 5 and Multiply to 1, and press =. Watch the counter count down and the memory grow to 15.'],
     predict: {
       q: ['In het geheugen staat 4. Je zet B op 3, Keer op 1 en drukt op =. Wat staat er in het geheugen als het groene lampje uitgaat?', 'The memory holds 4. You set B to 3, Multiply to 1 and press =. What is in the memory when the green light goes off?'],
-      opts: [['12', '12'], ['7', '7'], ['3', '3']], a: 0,
+      opts: [['12', '12'], ['7', '7'], ['3', '3'], ["16","16"]], a: 0,
       why: ['De teller neemt de 4 over en het geheugen begint bij 0. Vier tikken lang komt er 3 bij: 3, 6, 9, 12. Dan staat de teller op 0 en stopt de machine. 4 × 3 = 12.', 'The counter takes over the 4 and the memory starts at 0. For four ticks 3 is added: 3, 6, 9, 12. Then the counter is at 0 and the machine stops. 4 × 3 = 12.'],
       set: [{ W: true }, {}, ...press(B(4)), ...tick(B(4), 2), B(3, X)],
     },
@@ -821,7 +821,7 @@ function delen(): Meta {
     tryText: ['Druk op Wis. Zet B op 17 en druk op =: 17 staat in het geheugen. Zet nu B op 5, Keer en Aftrekken op 1, en druk op =. Kijk hoe het geheugen kleiner wordt en de teller groeit, tot de machine stopt.', 'Press Clear. Set B to 17 and press =: the memory holds 17. Now set B to 5, Multiply and Subtract to 1, and press =. Watch the memory shrink and the counter grow, until the machine stops.'],
     predict: {
       q: ['In het geheugen staat 14. Je zet B op 4, Keer en Aftrekken op 1 en drukt op =. Wat zeggen de teller en het geheugen als het groene lampje uitgaat?', 'The memory holds 14. You set B to 4, Multiply and Subtract to 1 and press =. What do the counter and the memory say when the green light goes off?'],
-      opts: [['Teller 3, geheugen 2', 'Counter 3, memory 2'], ['Teller 4, geheugen 0', 'Counter 4, memory 0'], ['Teller 2, geheugen 6', 'Counter 2, memory 6']], a: 0,
+      opts: [['Teller 3, geheugen 2', 'Counter 3, memory 2'], ['Teller 4, geheugen 0', 'Counter 4, memory 0'], ['Teller 2, geheugen 6', 'Counter 2, memory 6'], ["Teller 3, geheugen 0","Counter 3, memory 0"]], a: 0,
       why: ['Er gaat steeds 4 af: 10, 6, 2. Dat lukt drie keer, dus de teller zegt 3. Van 2 kan geen 4 meer af: de rest is 2. 14 gedeeld door 4 is 3, rest 2.', 'Each time 4 is taken off: 10, 6, 2. That works three times, so the counter says 3. You cannot take 4 off 2: the remainder is 2. 14 divided by 4 is 3, remainder 2.'],
       set: [{ W: true }, {}, ...press(B(14)), ...tick(B(14), 2), B(4, Dv)],
     },
@@ -877,7 +877,7 @@ function cijfers(): Meta {
     tryText: ['Druk op Wis: de schermpjes laten 000 zien. Zet B op 200 en druk op =. Kijk hoe de lampjes 128 en 64 en 8 branden, en de schermpjes gewoon 200 zeggen. Deel daarna door 7.', 'Press Clear: the displays show 000. Set B to 200 and press =. See how the lights 128, 64 and 8 are on, while the displays simply say 200. Then divide by 7.'],
     predict: {
       q: ['De lampjes van het geheugen 64, 32 en 4 branden. Wat zeggen de drie schermpjes?', 'The memory lights 64, 32 and 4 are on. What do the three displays say?'],
-      opts: [['100', '100'], ['643', '643'], ['064', '064']], a: 0,
+      opts: [['100', '100'], ['643', '643'], ['064', '064'], ["001","001"]], a: 0,
       why: ['64 + 32 + 4 = 100. De kopie telt 100 stappen af, en de cijfers tellen 100 stappen op, tot 1 honderdtal, 0 tientallen en 0 eenheden.', '64 + 32 + 4 = 100. The copy counts down 100 steps, and the digits count up 100 steps: until 1 hundred, 0 tens and 0 units.'],
       set: [{ W: true }, {}, ...press(B(100)), ...tick(B(100), 2), ...fast(B(100), 110), B(0)],
     },
@@ -934,7 +934,7 @@ function rekenmachine(): Meta {
     tryText: ['Druk op Wis. Zet B op 12, druk op + en op =. Zet B op 5, druk op × en op =. Kijk hoe de schermpjes 060 laten zien als het groene lampje uitgaat. Probeer daarna ÷.', 'Press Clear. Set B to 12, press + and =. Set B to 5, press × and =. See the displays show 060 when the green light goes off. Then try ÷.'],
     predict: {
       q: ['Het lampje − brandt en het lampje × ook. Je zet B op 4 en drukt op =. Wat doet de machine?', 'The − light is on and the × light too. You set B to 4 and press =. What does the machine do?'],
-      opts: [['Hij deelt door 4', 'It divides by 4'], ['Hij trekt 4 af', 'It subtracts 4'], ['Hij doet keer 4', 'It multiplies by 4']], a: 0,
+      opts: [['Hij deelt door 4', 'It divides by 4'], ['Hij trekt 4 af', 'It subtracts 4'], ['Hij doet keer 4', 'It multiplies by 4'], ["Hij telt 4 erbij","It adds 4"]], a: 0,
       why: ['− en × samen is ÷. Het vakje onthoudt dat je op ÷ drukte, ook al heb je de knop allang losgelaten.', '− and × together is ÷. The box remembers that you pressed ÷, even though you let go of the button long ago.'],
       set: [{ W: true }, {}, ...op('D'), B(4)],
     },

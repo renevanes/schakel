@@ -23,6 +23,7 @@ import { easierButton, levelPill, levelOf, levelSwitch, type Level } from './lev
 import { levelClick } from './level-switch';
 import { buddyUrl } from './buddy';
 import { earn } from './rewards';
+import { extraQuestions, mountReview, reviewSlot } from './question-view';
 import { lessonCover, lessonTop, phaseBar, type PhaseGroup, paceChoice } from './lesson-kind';
 import { pace, setPace } from './lesson-theory';
 import { coverEstimate, readAloud } from './visuals';
@@ -378,6 +379,7 @@ export function renderCodeLesson(slug: string): void {
   if (!found) { location.replace('#pad-programmeren'); return; }
   const L = found.lesson, path = found.path, list = codeSet(path.key).lessons, home = '#pad-' + path.key;
   const i = list.indexOf(L), next = list[i + 1];
+  const questionBank = 'code-' + L.slug, quiz = extraQuestions(questionBank);
   /* Hoe de uitleg klinkt kies je per les, bovenaan met het knopje Uitleg. */
   let level: Level = levelFor(L.slug);
   const lvOf = () => level === 'ontdekker' ? null : L.levels[level];
@@ -446,7 +448,10 @@ export function renderCodeLesson(slug: string): void {
     if (ph > 0 && !store.started?.[L.slug]) { (store.started ??= {})[L.slug] = Date.now(); save(); }
     view.querySelectorAll<HTMLElement>('.code-phase').forEach((x) => { x.hidden = x.dataset.phase !== k; });
     if (k === 'test') check();
-    if (k === 'extra') more.innerHTML = linkTerms(verderHtml(L, lv, solved, level));
+    if (k === 'extra') {
+      more.innerHTML = (quiz.length ? reviewSlot() : '') + linkTerms(verderHtml(L, lv, solved, level));
+      if (quiz.length) mountReview(more.querySelector<HTMLElement>('[data-lesson-review]')!, questionBank, quiz, { offerFirst: true, autoRetry: true });
+    }
     if (k !== 'probeer') bench.stop();
     $('#phase-slot').innerHTML = ph ? phaseBar(groups, ph - 1, t('In deze les'), hrefFor) : '';
     view.querySelectorAll<HTMLElement>('[data-lesson-item]').forEach(el => { el.classList.toggle('is-addressed', item >= 0 && el.dataset.lessonItem === key); });
@@ -482,7 +487,7 @@ export function renderCodeLesson(slug: string): void {
       level = to; lv = lvOf();
       $('[data-lv-doel]').innerHTML = doelLearn(); $('[data-lv-uitleg]').innerHTML = uitlegLearn();
       const pill = view.querySelector('.code-phase .level-pill'); if (pill) pill.outerHTML = levelPill(level);
-      if (CODE_PHASES[ph] === 'extra') more.innerHTML = linkTerms(verderHtml(L, lv, solved, level));
+      if (CODE_PHASES[ph] === 'extra') show(ph, activeItem);
     })) return;
     if (b.dataset.strip !== undefined) { show(+b.dataset.strip); window.scrollTo(0, 0); }
     else if (b.dataset.go !== undefined) {

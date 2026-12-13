@@ -1,7 +1,7 @@
 import type { Words } from './course';
 
 type Step = { title: Words; body: Words; term?: Words };
-type Check = { question: Words; options: readonly [Words, Words]; answer: 0 | 1; why: Words };
+type Check = { question: Words; options: readonly [Words, Words, Words, Words]; answer: 0 | 1 | 2 | 3; why: Words };
 type Chapter = { hook: Words; steps: readonly Step[]; tryIt: Words; check: Check };
 const w = (nl: string, en: string): Words => [nl, en];
 const s = (title: Words, body: Words, term?: Words): Step => ({ title, body, term });
@@ -15,7 +15,7 @@ export const beginner: Record<string, Chapter> = {
       s(w('Geef aan en uit een naam', 'Give on and off a name'), w('Spreek af: lampje uit schrijven we als 0, lampje aan als 1. Eén zo’n plek, die 0 óf 1 kan zijn, is de kleinste eenheid waarmee de computer informatie voorstelt.', 'Agree to write 0 for light off and 1 for light on. A single place that can hold 0 or 1 is the smallest unit a computer uses to represent information.'), w('Bit = één plek met de waarde 0 of 1.', 'Bit = one place with the value 0 or 1.')),
     ],
     tryIt:w('Sluit de schakelaar en open hem daarna weer. Volg het pad van de batterij via het lampje terug.', 'Close the switch, then open it again. Follow the path from the battery through the light and back.'),
-    check:{ question:w('De schakelaar staat open. Waarom is het lampje uit?', 'The switch is open. Why is the light off?'), options:[w('De stroomkring is onderbroken.', 'The circuit is broken.'),w('De batterij is meteen leeg.', 'The battery immediately runs flat.')], answer:0, why:w('De batterij is er nog. Het ontbrekende stukje in de weg houdt de stroom tegen.', 'The battery is still there. The gap in the path stops current flowing.') },
+    check:{ question:w('De schakelaar staat open. Waarom is het lampje uit?', 'The switch is open. Why is the light off?'), options:[w('De stroomkring is onderbroken.', 'The circuit is broken.'),w('De batterij is meteen leeg.', 'The battery immediately runs flat.'), ["De schakelaar stuurt stroom langs het lampje heen.","The switch diverts current around the light."], ["De schakelaar laat stroom maar één kant op gaan.","The switch lets current flow in only one direction."]], answer:0, why:w('De batterij is er nog. Het ontbrekende stukje in de weg houdt de stroom tegen.', 'The battery is still there. The gap in the path stops current flowing.') },
   },
   poorten: {
     hook:w('Kun je een lamp laten beslissen of twee knoppen tegelijk aanstaan?', 'Can you make a light detect whether two switches are on together?'),
@@ -25,7 +25,7 @@ export const beginner: Record<string, Chapter> = {
       s(w('Vervang je vinger door een signaal', 'Replace your finger with a signal'), w('Binnen een computer zet een 0 of 1 van de ene schakeling iets aan of uit in de volgende. Daarvoor gebruikt een computer elektronische schakelaars. Zo kunnen simpele regels samen iets groters doen.', 'Inside a computer, a 0 or 1 from one circuit can switch something in the next circuit on or off. A computer uses electronic switches for this. Simple rules can then work together to do something harder.'), w('Transistor = een onderdeel dat hier als elektrisch bediende schakelaar werkt.', 'Transistor = a component that acts here as an electrically controlled switch.')),
     ],
     tryIt:w('Zet eerst alleen A aan, dan alleen B, dan allebei. Bij welke stand verschijnt 1?', 'Turn on A alone, then B alone, then both. Which setting produces 1?'),
-    check:{question:w('A is 1, B is 0. Wat geeft EN?', 'A is 1 and B is 0. What does AND give?'), options:[w('1, want A is aan.', '1, because A is on.'),w('0, want B staat uit.', '0, because B is off.')], answer:1, why:w('Bij EN moeten beide ingangen aan. Voor “minstens één” heb je een andere regel: OF.', 'AND needs both inputs on. “At least one” is a different rule: OR.')},
+    check:{question:["Welke regel klopt voor EN bij A = 1 en B = 0?","Which rule for AND is correct when A = 1 and B = 0?"], options:[["1, want één ingang aan is genoeg.","1, because one input on is enough."],["0, want beide ingangen moeten aan.","0, because both inputs must be on."],["1, want de twee ingangen verschillen.","1, because the two inputs differ."],["0, want alleen B bestuurt het lampje.","0, because only B controls the light."]], answer:1, why:w('Bij EN moeten beide ingangen aan. Voor “minstens één” heb je een andere regel: OF.', 'AND needs both inputs on. “At least one” is a different rule: OR.')},
   },
   getallen:{
     hook:w('Hoe laat je elf zien als je alleen 0 en 1 mag gebruiken?', 'How do you show eleven when all you have is 0 and 1?'),
@@ -35,7 +35,7 @@ export const beginner: Record<string, Chapter> = {
       s(w('Lees een rijtje', 'Read a row'), w('Bij 1011 staat alleen het lampje van 4 uit: 8 + 2 + 1 = 11. Dezelfde plek telt steeds even zwaar, ook als het lampje uit is. Schrijf dus gerust de nul op om de plek te bewaren.', 'In 1011, only the 4 light is off: 8 + 2 + 1 = 11. Each place keeps its value even when its light is off. Keep the zero as a placeholder.')),
     ],
     tryIt:w('Maak 7 met 4 + 2 + 1. Maak daarna 8 met één lampje. Hoeveel lampjes veranderen van stand?', 'Make 7 with 4 + 2 + 1. Then make 8 with one light. How many lights change?'),
-    check:{question:w('Welke twee lampjes maken samen 9?', 'Which two lights make 9 together?'), options:[w('4 en 2', '4 and 2'),w('8 en 1', '8 and 1')], answer:1, why:w('8 + 1 is 9. De 4 en de 2 zijn uit, dus je schrijft 1001.', '8 + 1 is 9. The 4 and 2 are off, so you write 1001.')},
+    check:{question:w('Welke twee lampjes maken samen 9?', 'Which two lights make 9 together?'), options:[w('4 en 2', '4 and 2'),w('8 en 1', '8 and 1'), ["8 en 2","8 and 2"], ["8 en 4","8 and 4"]], answer:1, why:w('8 + 1 is 9. De 4 en de 2 zijn uit, dus je schrijft 1001.', '8 + 1 is 9. The 4 and 2 are off, so you write 1001.')},
   },
   opteller:{
     hook:w('Wat doet de computer met 1 + 1 als er geen cijfer 2 is?', 'What does the computer do with 1 + 1 when there is no digit 2?'),
@@ -45,7 +45,7 @@ export const beginner: Record<string, Chapter> = {
       s(w('Geef het extra cijfer door', 'Pass the extra digit on'), w('Bij een som met meer cijfers wordt dat extra lampje een 1 voor de volgende plek. Een ketting van zulke rekenblokjes kan daardoor grotere getallen optellen.', 'In a sum with more digits, that extra light becomes a 1 for the next place. A chain of such blocks can add larger numbers.'), w('Overdracht = de 1 die doorgaat naar de volgende kolom.', 'Carry = the 1 passed to the next column.')),
     ],
     tryIt:w('Zet A en daarna B op 1. Kijk hoe de uitkomst van 01 naar 10 gaat.', 'Set A to 1, then B to 1. Watch the result go from 01 to 10.'),
-    check:{question:w('Bij 1 + 1 brandt alleen het linkerlampje. Hoeveel is dat?', 'In 1 + 1 only the left light shines. How much is that?'), options:[w('Twee', 'Two'),w('Tien', 'Ten')], answer:0, why:w('10 lees je hier binair: één keer twee en nul keer één.', 'Read 10 in binary here: one two and zero ones.')},
+    check:{question:w('Bij 1 + 1 brandt alleen het linkerlampje. Hoeveel is dat?', 'In 1 + 1 only the left light shines. How much is that?'), options:[w('Twee', 'Two'),w('Tien', 'Ten'), ["Eén","One"], ["Drie","Three"]], answer:0, why:w('10 lees je hier binair: één keer twee en nul keer één.', 'Read 10 in binary here: one two and zero ones.')},
   },
   geheugen:{
     hook:w('Kan de machine iets onthouden als jij de knop weer omzet?', 'Can the machine remember something after you flip the switch back?'),
@@ -55,7 +55,7 @@ export const beginner: Record<string, Chapter> = {
       s(w('Bewaar een heel getal', 'Store a whole number'), w('Met vier geheugencellen naast elkaar bewaar je vier bits tegelijk. Dat is genoeg voor de getallen van 0 tot en met 15. Zo kan je machine een rekenuitkomst bewaren voor de volgende opdracht.', 'With four memory cells side by side, you can store four bits together. That is enough for numbers from 0 to 15. Your machine can keep a calculation result for its next instruction.'), w('Register = een groep plekken die samen een waarde bewaren.', 'Register = a group of places that store a value together.')),
     ],
     tryIt:w('Zet Invoer op 1, tik Bewaar en zet Invoer terug naar 0. Kijk naar het bewaarde lampje.', 'Set Input to 1, tap Store, then set Input back to 0. Look at the stored light.'),
-    check:{question:w('Je bewaart 1, zet Invoer op 0 en drukt niet op Bewaar. Wat blijft staan?', 'You store 1, set Input to 0, and do not press Store. What stays stored?'), options:[w('0, net als de invoer.', '0, just like the input.'),w('1, de vorige bewaarde waarde.', '1, the last stored value.')], answer:1, why:w('Invoer en geheugen zijn twee verschillende plekken. Pas met Bewaar kopieer je de nieuwe stand.', 'Input and memory are separate places. Store is what copies the new setting.')},
+    check:{question:["Je bewaart 1, zet Invoer op 0 en drukt niet op Bewaar. Wat staat er bij Invoer en Geheugen?","You store 1, set Input to 0 and do not press Store. What are Input and Memory?"], options:[["Invoer 0 · geheugen 0","Input 0 · memory 0"],["Invoer 0 · geheugen 1","Input 0 · memory 1"],["Invoer 1 · geheugen 0","Input 1 · memory 0"],["Invoer 1 · geheugen 1","Input 1 · memory 1"]], answer:1, why:w('Invoer en geheugen zijn twee verschillende plekken. Pas met Bewaar kopieer je de nieuwe stand.', 'Input and memory are separate places. Store is what copies the new setting.')},
   },
   klok:{
     hook:w('Wie zegt “nu” tegen de onderdelen van een computer?', 'What tells the parts of a computer “now”?'),
@@ -65,7 +65,7 @@ export const beginner: Record<string, Chapter> = {
       s(w('Wijs de volgende opdracht aan', 'Point to the next instruction'), w('Onze machine kan de telstand gebruiken om een vakje met een opdracht te kiezen. Een tik naar de volgende stand wijst dan het volgende vakje aan. In grotere computers kunnen er meerdere tikken voor één opdracht nodig zijn.', 'Our machine can use the count to select a slot with an instruction. A tick to the next state then points at the next slot. Larger computers may need multiple ticks to carry out one instruction.')),
     ],
     tryIt:w('Geef drie tikken. Wacht even zonder te tikken. Op welke stand blijft deze teller?', 'Give three ticks. Wait without ticking. What number does the counter keep?'),
-    check:{question:w('Wat doet de teller tussen twee tikken?', 'What does the counter do between ticks?'), options:[w('Hij bewaart het huidige getal.', 'It keeps the current number.'),w('Hij telt vanzelf verder.', 'It keeps counting by itself.')], answer:0, why:w('De tik vertelt wanneer de teller verder mag. Zonder tik blijft de waarde staan.', 'The tick says when the counter may move on. Without a tick its value stays put.')},
+    check:{question:w('Wat doet de teller tussen twee tikken?', 'What does the counter do between ticks?'), options:[w('Hij bewaart het huidige getal.', 'It keeps the current number.'),w('Hij telt vanzelf verder.', 'It keeps counting by itself.'), ["Hij springt terug naar nul.","It jumps back to zero."], ["Hij telt één terug.","It counts back by one."]], answer:0, why:w('De tik vertelt wanneer de teller verder mag. Zonder tik blijft de waarde staan.', 'The tick says when the counter may move on. Without a tick its value stays put.')},
   },
   processor:{
     hook:w('Een opteller kan rekenen. Wat zorgt dat hij precies op het goede moment rekent?', 'An adder can calculate. What makes it calculate at the right moment?'),
@@ -75,7 +75,7 @@ export const beginner: Record<string, Chapter> = {
       s(w('Bepaal waar het antwoord heen gaat', 'Choose where the answer goes'), w('TONEN kopieert het antwoord uit het werkbakje naar het scherm. Het apparaat dat de opdrachten laat uitvoeren heet de processor. De besturing daarin zorgt dat de juiste onderdelen samenwerken.', 'SHOW copies the answer from the working slot to the display. The part that carries out instructions is the processor. Its control circuitry makes the right parts work together.'), w('Instructie = één opdracht. Besturing = het deel dat de onderdelen aanstuurt.', 'Instruction = one command. Control = the part that directs the other blocks.')),
     ],
     tryIt:w('Tik twee keer. Vergelijk werkbakje en scherm. Tik dan een derde keer om TONEN uit te voeren.', 'Tap twice. Compare the working slot and display. Tap a third time to run SHOW.'),
-    check:{question:w('Waardoor komt de 3 op het scherm?', 'What makes 3 appear on the display?'), options:[w('Door ERBIJ.', 'ADD.'),w('Door TONEN.', 'SHOW.')], answer:1, why:w('ERBIJ verandert het werkgetal. TONEN kopieert dat getal naar het scherm.', 'ADD changes the working value. SHOW copies it to the display.')},
+    check:{question:w('Waardoor komt de 3 op het scherm?', 'What makes 3 appear on the display?'), options:[w('Door ERBIJ.', 'ADD.'),w('Door TONEN.', 'SHOW.'), ["Door LADEN.","LOAD."], ["Door STOP.","STOP."]], answer:1, why:w('ERBIJ verandert het werkgetal. TONEN kopieert dat getal naar het scherm.', 'ADD changes the working value. SHOW copies it to the display.')},
   },
   programma:{
     hook:w('Dezelfde machine. Dezelfde vier opdrachten. Kun je toch een ander antwoord op het scherm krijgen?', 'Same machine. Same four instructions. Can you still get a different answer on the display?'),
@@ -85,6 +85,6 @@ export const beginner: Record<string, Chapter> = {
       s(w('Wissel twee opdrachten om', 'Swap two instructions'), w('Kies in het proefje de andere volgorde. De machine toont nu 2 voordat ze optelt. Er staat uiteindelijk 3 in het werkbakje, maar het scherm toont nog 2. De machine is hetzelfde; alleen het programma is anders.', 'Select the other order in the demo. The machine now displays 2 before adding. The working slot ends at 3, but the display still shows 2. The machine is the same; only its program changed.')),
     ],
     tryIt:w('Doorloop beide programma’s. Vergelijk na STOP het scherm en het werkbakje. Tik daarna nog eens.', 'Step through both programs. After STOP, compare the display and working slot. Then tap once more.'),
-    check:{question:w('Wat blijft op het scherm als je vóór ERBIJ al TONEN uitvoert?', 'What stays on the display if you run SHOW before ADD?'), options:[w('2', '2'),w('3', '3')], answer:0, why:w('TONEN kopieert de 2. ERBIJ verandert daarna het werkgetal in 3, maar schrijft niet naar het scherm.', 'SHOW copies 2. ADD then changes the working value to 3, but it does not write to the display.')},
+    check:{question:w('Wat blijft op het scherm als je vóór ERBIJ al TONEN uitvoert?', 'What stays on the display if you run SHOW before ADD?'), options:[w('2', '2'),w('3', '3'), ["0","0"], ["5","5"]], answer:0, why:w('TONEN kopieert de 2. ERBIJ verandert daarna het werkgetal in 3, maar schrijft niet naar het scherm.', 'SHOW copies 2. ADD then changes the working value to 3, but it does not write to the display.')},
   },
 };

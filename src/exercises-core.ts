@@ -16,7 +16,7 @@ import { addColumns, alu, gate, inputsOf, latch, rng, subtract, toBits, truthTab
 
 export type Fig = { tableOf: GateName } | { gate: GateName; a: boolean; b: boolean } | { bits: boolean[] } | { gates: [GateName, GateName]; a: boolean; b: boolean; c: boolean };
 export type Exercise =
-  | { kind: 'mc'; q: string; opts: string[]; a: number; why: string; fig?: Fig }
+  | { kind: 'mc'; q: string; opts: string[]; a: number; why: string; fig?: Fig; cases?: readonly [{ q: string; fig?: Fig }, { q: string; fig?: Fig }] }
   | { kind: 'table'; q: string; gate: GateName; why: string }
   | { kind: 'tobits'; q: string; n: number; width: number; why: string }
   | { kind: 'number'; q: string; bits: boolean[]; answer: number; opts: number[]; why: string }
@@ -111,12 +111,12 @@ const addMc: Gen = (level, r) => {
     f(t('{a} + {b} = {s}. Onthouden in {c} kolom(men).'), { a, b, s, c: addColumns(a, b, w).carries.filter(Boolean).length + +addColumns(a, b, w).overflow }));
 };
 const carries: Gen = (level, r) => {
-  const w = level + 1, a = Math.floor(r() * 2 ** w), b = Math.floor(r() * 2 ** w), res = addColumns(a, b, w), n = res.carries.filter(Boolean).length + +res.overflow;
+  const w = Math.max(3, level + 1), a = Math.floor(r() * 2 ** w), b = Math.floor(r() * 2 ** w), res = addColumns(a, b, w), n = res.carries.filter(Boolean).length + +res.overflow;
   return mc(r, f(t('Bij {a} + {b}: in hoeveel kolommen onthoud je een 1?'), { a: b2(toBits(a, w)), b: b2(toBits(b, w)) }), String(n), near(r, n, w).map(String), f(t('{a} + {b} = {s}.'), { a, b, s: a + b }));
 };
 const flipB: Gen = (level, r) => {
   const w = 4, bv = Math.floor(r() * 16);
-  if (level === 1) return mc(r, f(t('B is {b}. Wat is B omgekeerd?'), { b: b2(toBits(bv, w)) }), b2(toBits(~bv & 15, w)), [b2(toBits(bv, w)), b2(toBits((bv + 1) & 15, w)), b2(toBits(15, w))], t('Elke 1 wordt 0 en elke 0 wordt 1.'));
+  if (level === 1) return mc(r, f(t('B is {b}. Wat is B omgekeerd?'), { b: b2(toBits(bv, w)) }), b2(toBits(~bv & 15, w)), [bv, (bv + 1) & 15, 15, 0, bv ^ 8, bv ^ 1].map(n => b2(toBits(n, w))), t('Elke 1 wordt 0 en elke 0 wordt 1.'));
   const a = Math.floor(r() * 16), b = level === 2 ? Math.floor(r() * (a + 1)) : Math.floor(r() * 16), s = subtract(a, b, w);
   return mc(r, f(t('Reken met 4 bits: {a} − {b}. Wat geeft het rekenblok?'), { a, b }), b2(toBits(s.result, w)), near(r, s.result, 15).map((x) => b2(toBits(x, w))),
     f(t('B omgekeerd is {f}, plus 1, plus A: {r} = {d}.'), { f: b2(toBits(s.flipped, w)), r: b2(toBits(s.result, w)), d: s.result }));
@@ -146,20 +146,20 @@ const keepGen: Gen = (level, r) => {
 /** Het toetsenbord: twee toetsen maken samen één getal. */
 const keysGen: Gen = (level, r) => {
   const a = Math.floor(r() * (level >= 2 ? 16 : 8)), b = Math.floor(r() * 16), v = a * 16 + b;
-  return mc(r, f(t('Je typt {a} en daarna {b}. Welk getal laten de groene lampjes zien?'), { a, b }), String(v), [...new Set([String(b * 16 + a), String(a + b), String(a * 10 + b), String(v + 16)])].filter((x) => x !== String(v)).slice(0, 2),
+  return mc(r, f(t('Je typt {a} en daarna {b}. Welk getal laten de groene lampjes zien?'), { a, b }), String(v), [...new Set([String(b * 16 + a), String(a + b), String(a * 10 + b), String((v + 16) % 256), String(a * 16), String((v + 1) % 256)])].filter((x) => x !== String(v)),
     f(t('De eerste toets schuift op: {a} × 16 = {x}. Daar komt {b} bij: {v}.'), { a, b, x: a * 16, v }));
 };
 /** Spring als nul: welke plek is daarna aan de beurt? */
 const zeroGen: Gen = (level, r) => {
   const a = r() < 0.4 ? 0 : 1 + Math.floor(r() * (level >= 2 ? 255 : 9)), here = Math.floor(r() * 14), to = (here + 2 + Math.floor(r() * 12)) % 16;
-  const right = a === 0 ? to : here + 1, wrong = [a === 0 ? here + 1 : to, 0, here].filter((x) => x !== right).map(String);
+  const right = a === 0 ? to : here + 1, wrong = [a === 0 ? here + 1 : to, 0, here, (here + 2) % 16, (here + 3) % 16].filter((x) => x !== right).map(String);
   return mc(r, f(t('Op plek {h} staat Spring als nul naar plek {p}. Het werkgetal is {a}. Welke plek is daarna aan de beurt?'), { h: here, p: to, a }), String(right), wrong,
     a === 0 ? f(t('Het werkgetal is 0, dus de computer springt naar plek {p}.'), { p: to }) : f(t('Het werkgetal is niet 0, dus de computer gaat door met plek {n}.'), { n: here + 1 }));
 };
 /** Letters zijn getallen: welke letter hoort bij een code, of andersom. */
 const asciiGen: Gen = (level, r) => {
   const n = Math.floor(r() * 26), code = 65 + n, letter = String.fromCharCode(code), toLetter = level < 2 || r() < 0.5;
-  const near = [n + 1, n - 1, n + 2].filter((x) => x >= 0 && x < 26).slice(0, 2);
+  const near = [n + 1, n - 1, n + 2, n - 2, n + 3, n - 3].filter((x) => x >= 0 && x < 26).slice(0, 3);
   return toLetter
     ? mc(r, f(t('Welke letter zet het scherm neer bij het getal {c}?'), { c: code }), letter, near.map((x) => String.fromCharCode(65 + x)), f(t('A is 65. {c} is {k} verder: {l}.'), { c: code, k: n, l: letter }))
     : mc(r, f(t('Welk getal stuur je naar het scherm voor de letter {l}?'), { l: letter }), String(code), near.map((x) => String(65 + x)), f(t('A is 65. {l} is {k} letters verder: {c}.'), { c: code, k: n, l: letter }));
@@ -168,7 +168,7 @@ const asciiGen: Gen = (level, r) => {
 const shiftGen: Gen = (level, r) => {
   const n = 2 + Math.min(3, level), sent = Array.from({ length: n }, () => (r() < 0.5 ? 0 : 1)), boxes = [0, 0, 0, 0];
   for (const b of sent) { boxes.pop(); boxes.unshift(b); }
-  const right = boxes.join(''), flip = (k: number) => boxes.map((b, i) => (i === k ? 1 - b : b)).join(''), wrong = [...new Set([[...boxes].reverse().join(''), flip(0), flip(3)])].filter((x) => x !== right);
+  const right = boxes.join(''), flip = (k: number) => boxes.map((b, i) => (i === k ? 1 - b : b)).join(''), wrong = [...new Set([[...boxes].reverse().join(''), flip(0), flip(3), flip(1)])].filter((x) => x !== right);
   return mc(r, f(t('Een leeg schuifregister van vier vakjes. Je stuurt {s}, met elke keer een tik. Wat staat er in vakje 1 tot 4?'), { s: sent.join(', ') }), right, wrong,
     t('Bij elke tik schuift alles een vakje op en komt de nieuwe bit in vakje 1.'));
 };
@@ -344,9 +344,29 @@ export const GENERATORS: Record<string, Gen[]> = {
   'beslissen-op-nul': [zeroGen, program],
 };
 
+type Choice = Extract<Exercise, { kind: 'mc' }>;
+/** Twee echte situaties maken vier combinaties als een afzonderlijke situatie maar twee of drie
+ * mogelijke uitkomsten heeft. Geen verzonnen toestanden, getallen of opvulantwoorden. */
+function pairCases(first: Choice, second: Choice, r: () => number): Exercise {
+  const a = first.opts[first.a], b = second.opts[second.a];
+  const format = (x: string, y: string) => '1: ' + x + ' · 2: ' + y;
+  const options = first.opts.flatMap(x => second.opts.map(y => format(x, y)));
+  const right = format(a, b);
+  const instruction = lang === 'en' ? 'Choose the answer to both situations.' : 'Kies het antwoord voor beide situaties.';
+  const result = mc(r, instruction, right, shuffle(r, options.filter(x => x !== right)), format(first.why, second.why)) as Choice;
+  return { ...result, cases: [{ q: first.q, fig: first.fig }, { q: second.q, fig: second.fig }] };
+}
+
 export function makeExercise(slug: string, level: number, seed: number): Exercise {
   const list = GENERATORS[slug] ?? GENERATORS['aan-en-uit'], r = rng(seed * 7 + level * 101 + slug.length);
-  return list[Math.floor(r() * list.length)](Math.max(1, Math.min(3, level)), r);
+  const at = Math.max(1, Math.min(3, level)), generate = list[Math.floor(r() * list.length)], exercise = generate(at, r);
+  if (exercise.kind !== 'mc' || exercise.opts.length >= 4) return exercise;
+  for (let i = 0; i < 64; i++) {
+    const second = generate(at, r);
+    if (second.kind === 'mc' && second.q !== exercise.q && exercise.opts.length * second.opts.length >= 4) return pairCases(exercise, second, r);
+  }
+  // Bij een toekomstige generator met maar één situatie houden we wel vier geldige antwoorden.
+  return readBits(at, r);
 }
 
 /** Het juiste antwoord van een opgave, voor de tests en om na te kijken. */

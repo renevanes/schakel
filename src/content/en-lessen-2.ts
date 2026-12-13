@@ -21,7 +21,7 @@ export const lessons2: Record<string, LessonText> = {
       plan: ['Place the block and give it power.', 'Two wires that are each a switch.', 'The lamp on the output.', 'The power supply last.'],
       learn: 'This gatekeeper says yes when the two inputs are different.',
     },
-    predict: { q: 'The lamp is on. At the top of the stairs you flip the switch. What happens?', opts: ['The lamp goes out', 'The lamp stays on', 'That only works downstairs'], why: 'Every time you flip one switch, the lamp changes. The gatekeeper only looks at whether the two switches are in different positions.' },
+    predict: { q: 'The lamp is on. At the top of the stairs you flip the switch. What happens?', opts: ['The lamp goes out', 'The lamp stays on', 'That only works downstairs', "The light blinks briefly and then stays on"], why: 'Every time you flip one switch, the lamp changes. The gatekeeper only looks at whether the two switches are in different positions.' },
     steps: [
       ['Press the [[block|chip]] <b>74HC86</b> across the center gap with leg 1 in <b>e3</b>. Notch toward row 1.', 'This block (chip) holds four gatekeepers that check whether two inputs differ from each other.', 'With the block from the previous lesson the lamp is only on when both switches are on. Then you cannot switch it off upstairs anymore.'],
       ['Give the block power. At the bottom, connect the two <b>plus rows</b>. A wire from plus on the right to <b>j3</b> and from <b>a9</b> to the <b>minus row</b>.', ...BLOCK_POWER],
@@ -57,7 +57,7 @@ export const lessons2: Record<string, LessonText> = {
       plan: ['Discover what each light is worth.', 'Make the numbers from the challenges.', 'Then read a number yourself.'],
       learn: 'With enough lights you can make any number.',
     },
-    predict: { q: 'Which lights do you switch on for the number 5?', opts: ['The light of 4 and the light of 1', 'Five lights', 'The light of 2, twice, and the light of 1'], why: '4 + 1 = 5. Each light can only take part once: on or off.' },
+    predict: { q: 'Which lights do you switch on for the number 5?', opts: ['The light of 4 and the light of 1', 'Five lights', 'The light of 2, twice, and the light of 1', "The lights for 4 and 2"], why: '4 + 1 = 5. Each light can only take part once: on or off.' },
     steps: [],
     say: () => '',
     help: [],
@@ -79,7 +79,7 @@ export const lessons2: Record<string, LessonText> = {
       plan: ['Place two blocks and give them power.', 'Two wires for A and B.', 'Pass A and B on to the second block.', 'Two lights for the answer, and then the power supply.'],
       learn: 'Adding is nothing more than two gatekeepers working together.',
     },
-    predict: { q: 'A is 1 and B is 1. Which light is on?', opts: ['Only the light of 1', 'Only the light of 2', 'Both'], why: '1 + 1 = 2. That does not fit in the light of 1, so the light of 2 comes on.' },
+    predict: { q: 'A is 1 and B is 1. Which light is on?', opts: ['Only the light of 1', 'Only the light of 2', 'Both', "Neither one"], why: '1 + 1 = 2. That does not fit in the light of 1, so the light of 2 comes on.' },
     steps: [
       ['Press in the [[block|chip]] <b>74HC86</b> with leg 1 in <b>e3</b>, and the block <b>74HC08</b> with leg 1 in <b>e13</b>. Notches toward row 1.', 'You need two kinds of gatekeepers. The top block (chip 74HC86) checks whether A and B differ, the bottom one (74HC08) whether they are both 1.', 'With only one block you only have the light of 1, or only the light of 2. Adding does not work then.'],
       ['Power for both blocks. At the bottom, connect the two <b>plus rows</b>. Wires from plus on the right to <b>j3</b> and <b>j13</b>. Wires from <b>a9</b> and <b>a19</b> to the <b>minus row</b>.', 'Both blocks get their own plus and minus.', 'A block without power gives no answer, and its light stays off.'],
@@ -115,7 +115,7 @@ export const lessons2: Record<string, LessonText> = {
       plan: ['Place the block and give it power.', 'Eight wires for the two numbers.', 'Five lights for the answer.', 'The power supply last.'],
       learn: 'A calculator is a row of adders that pass on to each other what they carry.',
     },
-    predict: { q: 'You set A to 5 and B to 6. Which lights are on?', opts: ['The lights of 8, 2 and 1', 'The lights of 4 and 1', 'Only the light of 16'], why: '5 + 6 = 11, and 11 = 8 + 2 + 1.' },
+    predict: { q: 'You set A to 5 and B to 6. Which lights are on?', opts: ['The lights of 8, 2 and 1', 'The lights of 4 and 1', 'Only the light of 16', "The lights for 4 and 2: only B counts"], why: '5 + 6 = 11, and 11 = 8 + 2 + 1.' },
     steps: [
       ['Press the [[block|chip]] <b>74HC283</b> across the center gap with leg 1 in <b>e8</b>. Notch toward row 1.', 'This block (chip) holds four adders side by side. Each one adds two bits, like in the previous lesson, and also takes along what its neighbor carried.', 'Without this block you would need at least five separate blocks and dozens of wires.'],
       ['At the bottom, connect the left and right <b>plus row</b> and the left and right <b>minus row</b>. A wire from plus on the right to <b>j8</b>. Wires from <b>a15</b> and <b>a14</b> to minus on the left.', 'The block gets power on both sides. The wire on a14 says: nothing to carry beforehand.', 'Without the wire on a14 the calculator sometimes just adds 1 extra.'],
@@ -151,7 +151,7 @@ export const lessons2: Record<string, LessonText> = {
       plan: ['Place the block and give it power.', 'Two buttons that rest at plus.', 'Connect the buttons to the block.', 'Two crossing wires: that is where the memory is. Then the light and the power supply.'],
       learn: 'Memory appears when two gatekeepers listen to each other\'s answer.',
     },
-    predict: { q: 'You press ON and let go again. What does the light do?', opts: ['It goes out as soon as you let go', 'It stays on', 'It starts blinking'], why: 'The two gatekeepers hold each other in place. Together they remember that you pressed ON.' },
+    predict: { q: 'You press ON and let go again. What does the light do?', opts: ['It goes out as soon as you let go', 'It stays on', 'It starts blinking', "It turns off on the next tick, even without the OFF button"], why: 'The two gatekeepers hold each other in place. Together they remember that you pressed ON.' },
     steps: [
       ['Press the [[block|chip]] <b>74HC00</b> across the center gap with leg 1 in <b>e10</b>. Notch toward row 1.', 'This block (chip) holds four gatekeepers. You will make two of them listen to each other.', 'Without the block you would have to build the memory from separate valves. That is possible, but it takes four.'],
       ['Give the block power. At the bottom, connect the two <b>plus rows</b>. A wire from plus on the right to <b>j10</b> and from <b>a16</b> to the <b>minus row</b>.', ...BLOCK_POWER],
@@ -191,7 +191,7 @@ export const lessons2: Record<string, LessonText> = {
       plan: ['Place the block and give it power.', 'Two brakes that set the pace.', 'The bucket that fills and drains.', 'The light on the output, and the power supply last.'],
       learn: 'You make time with a bucket that fills up and drains again.',
     },
-    predict: { q: 'You replace the bucket with one that is twice as big. What does the light do?', opts: ['It blinks twice as slowly', 'It blinks twice as fast', 'Nothing changes'], why: 'A bigger bucket takes longer to fill up and to drain again. So every tick takes longer.' },
+    predict: { q: 'You replace the bucket with one that is twice as big. What does the light do?', opts: ['It blinks twice as slowly', 'It blinks twice as fast', 'Nothing changes', "It blinks faster at first and then returns to its old speed"], why: 'A bigger bucket takes longer to fill up and to drain again. So every tick takes longer.' },
     steps: [
       ['Press the small [[block|chip]] <b>NE555</b> across the center gap with leg 1 in <b>e10</b>. Notch toward row 1.', 'This block (chip) is a ready-made ticker. It watches how full the bucket is and switches its output on and off.', 'Without this block you would have to build the ticker from separate valves.'],
       ['At the bottom, connect the two <b>plus rows</b>. A wire from plus on the right to <b>j10</b>, from <b>a10</b> to the <b>minus row</b> and from <b>a13</b> to the <b>plus row</b>.', 'Plus on leg 8, minus on leg 1. The wire on a13 switches off the pause button of the block.', 'Without the wire on a13 the block can stop at any moment.'],
@@ -230,7 +230,7 @@ export const lessons2: Record<string, LessonText> = {
       plan: ['Place the block and give it power.', 'Fix two legs you are not using now.', 'A wire for your choice and a button for SAVE.', 'The light on the output, and the power supply last.'],
       learn: 'A memory box captures what it sees at the moment of the signal.',
     },
-    predict: { q: 'The light is on. You set your choice to 0, but you do not press SAVE. What does the light do?', opts: ['It goes out right away', 'It stays on', 'It starts blinking'], why: 'The box only looks at your choice at the moment you press SAVE. After that it remembers what it saw then.' },
+    predict: { q: 'The light is on. You set your choice to 0, but you do not press SAVE. What does the light do?', opts: ['It goes out right away', 'It stays on', 'It starts blinking', "It only follows the choice when you release STORE, even if you never pressed it"], why: 'The box only looks at your choice at the moment you press SAVE. After that it remembers what it saw then.' },
     steps: [
       ['Press the [[block|chip]] <b>74HC74</b> across the center gap with leg 1 in <b>e10</b>. Notch toward row 1.', 'This block (chip) holds two memory boxes. You use one of them.', 'Without this block you would have to build the box from six gatekeepers.'],
       ['Give the block power. At the bottom, connect the two <b>plus rows</b>. A wire from plus on the right to <b>j10</b> and from <b>a16</b> to the <b>minus row</b>.', ...BLOCK_POWER],
@@ -269,7 +269,7 @@ export const lessons2: Record<string, LessonText> = {
       plan: ['Place two blocks and give them power.', 'Fix the legs that have to stay calm.', 'Four wires for the number and one button for SAVE.', 'Bring the signal to all four boxes.', 'Four lights, and the power supply last.'],
       learn: 'A row of boxes with one shared signal stores a whole number.',
     },
-    predict: { q: 'The lights show 5. You set 9, but you do not press SAVE. What do the lights show?', opts: ['Still 5', '9 right away', 'Nothing anymore'], why: 'The four boxes only look at the moment you press SAVE. Until then they hold on to 5.' },
+    predict: { q: 'The lights show 5. You set 9, but you do not press SAVE. What do the lights show?', opts: ['Still 5', '9 right away', 'Nothing anymore', "It shows 4: the two settings are subtracted"], why: 'The four boxes only look at the moment you press SAVE. Until then they hold on to 5.' },
     steps: [
       ['Press two [[blocks|chip|chips]] <b>74HC74</b> across the center gap: the first with leg 1 in <b>e7</b>, the second with leg 1 in <b>e17</b>. Notches toward row 1.', 'Each block (chip) holds two memory boxes. With two blocks you have four: enough for a number up to 15.', 'With one block you only store two bits: a number up to 3.'],
       ['Power for both blocks. At the bottom, connect the two <b>plus rows</b> and the two <b>minus rows</b>. Wires from plus on the right to <b>j7</b> and <b>j17</b>. Wires from <b>a13</b> and <b>a23</b> to the <b>minus row</b>.', 'Both blocks get their own plus and minus, also on the right side of the board.', 'A block without power stores nothing, and its lights stay off.'],
@@ -308,7 +308,7 @@ export const lessons2: Record<string, LessonText> = {
       plan: ['Place two blocks and give them power.', 'Number A to the adder, number B to the top block.', 'The Subtract wire to all four gatekeepers.', 'Pass the answers on to the adder.', 'Four lights for the answer, and then the power supply.'],
       learn: 'Subtracting is adding with flipped bits and 1 extra.',
     },
-    predict: { q: 'A is 7 and B is 5. You set Subtract to 1. Which lights are on?', opts: ['Only the light of 2', 'The lights of 8 and 4', 'No light at all'], why: '7 − 5 = 2. The circuit flips B and adds 1. For the adder that is the same as taking B away.' },
+    predict: { q: 'A is 7 and B is 5. You set Subtract to 1. Which lights are on?', opts: ['Only the light of 2', 'The lights of 8 and 4', 'No light at all', "The lights for 4 and 1"], why: '7 − 5 = 2. The circuit flips B and adds 1. For the adder that is the same as taking B away.' },
     steps: [
       ['Press in the [[block|chip]] <b>74HC86</b> with leg 1 in <b>e2</b>, and the block <b>74HC283</b> with leg 1 in <b>e13</b>. Notches toward row 1.', 'The bottom block (chip 74HC283) is the adder from the Calculator chapter. The top one (74HC86) can flip every bit of B.', 'Without the top block your calculator can only add.'],
       ['Power for both blocks. At the bottom, connect the two <b>plus rows</b> and the two <b>minus rows</b>. Wires from plus on the right to <b>j2</b> and <b>j13</b>. Wires from <b>a8</b> and <b>a20</b> to the <b>minus row</b>.', 'Both blocks get their own plus and minus, also on the right side of the board.', 'A block without power gives no answer.'],

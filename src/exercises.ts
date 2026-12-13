@@ -9,7 +9,7 @@ import { chainQuestion, gateQuestion } from './gate-art';
 import { t } from './i18n';
 import { answerButton } from './icons';
 import { save, store, view } from './shared';
-import { makeExercise, type Exercise } from './exercises-core';
+import { makeExercise, type Exercise, type Fig } from './exercises-core';
 import { toBits, truthTable, weights } from './theory-core';
 
 const lampRow = (bits: boolean[]): string => '<div class="lamps big">' + bits.map((b, i) => '<span class="lamp' + (b ? ' on' : '') + '" style="--c:#e0b000"><i></i>' + weights(bits.length)[i] + '</span>').join('') + '</div>';
@@ -29,11 +29,15 @@ export function renderExercises(slug: string): void {
     else { streak = 0; inRow = 0; level = Math.max(1, level - 1); }
   };
 
+  const figure = (fig?: Fig): string => !fig ? '' : 'tableOf' in fig ? '<table class="tt"><tr><th>A</th><th>B</th><th>' + t('uit') + '</th></tr>' +
+    truthTable(fig.tableOf).map((r) => '<tr><td>' + +r.a + '</td><td>' + +r.b + '</td><td><b>' + +r.out + '</b></td></tr>').join('') + '</table>' :
+    'bits' in fig ? lampRow(fig.bits) : 'gates' in fig ? chainQuestion(fig.gates[0], fig.gates[1], fig.a, fig.b, fig.c) : gateQuestion(fig.gate, fig.a, fig.b);
+
   const body = (): string => {
     const e = ex, done = answered !== null;
     switch (e.kind) {
       case 'mc': {
-        const fig = !e.fig ? '' : 'tableOf' in e.fig ? '<table class="tt"><tr><th>A</th><th>B</th><th>' + t('uit') + '</th></tr>' + truthTable(e.fig.tableOf).map((r) => '<tr><td>' + +r.a + '</td><td>' + +r.b + '</td><td><b>' + +r.out + '</b></td></tr>').join('') + '</table>' : 'bits' in e.fig ? lampRow(e.fig.bits) : 'gates' in e.fig ? chainQuestion(e.fig.gates[0], e.fig.gates[1], e.fig.a, e.fig.b, e.fig.c) : gateQuestion(e.fig.gate, e.fig.a, e.fig.b);
+        const fig = e.cases ? '<ol class="plain">' + e.cases.map(item => '<li>' + item.q + figure(item.fig) + '</li>').join('') + '</ol>' : figure(e.fig);
         return fig + '<p class="q">' + e.q + '</p><div class="opts">' + e.opts.map((o, i) => answerButton(i, o, 'data-o="' + i + '"', done && i === e.a ? 'right' : done && i === pickedOpt ? 'wrong' : '', done)).join('') + '</div>';
       }
       case 'number':
