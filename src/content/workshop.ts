@@ -538,16 +538,23 @@ export function workshop(id: number, lang: Language): Lesson {
         ),
     predict: {
       q: cpu
-        ? w('Wat doet een vijfde druk na STOP?', 'What does a fifth press after STOP do?')
+        ? w('Na STOP druk je nog een vijfde keer. Wat staat er op het scherm en gaat het programma verder?', 'After STOP you press a fifth time. What is on the display, and does the program continue?')
         : w(
-            'Wat gebeurt er als een kolom twee enen krijgt?',
-            'What happens when a column gets two ones?',
+            'Een kolom krijgt precies twee enen. Wat doet het eigen lampje en gaat er een één door?',
+            'A column gets exactly two ones. What does its own light do, and does it carry a one?',
           ),
       opts: cpu
-        ? [w('Drie blijft staan', 'Three stays on display'), w('Hij begint opnieuw', 'It restarts')]
+        ? [
+            w('3 · het programma blijft gestopt', '3 · the program stays stopped'),
+            w('3 · het programma begint opnieuw', '3 · the program restarts'),
+            w('0 · het programma blijft gestopt', '0 · the program stays stopped'),
+            w('0 · het programma begint opnieuw', '0 · the program restarts'),
+          ]
         : [
-            w('Een één gaat naar de volgende kolom', 'A one goes to the next column'),
-            w('Alle lampjes gaan uit', 'All lights turn off'),
+            w('Eigen lampje uit · één door', 'Own light off · carry a one'),
+            w('Eigen lampje uit · niets door', 'Own light off · no carry'),
+            w('Eigen lampje aan · één door', 'Own light on · carry a one'),
+            w('Eigen lampje aan · niets door', 'Own light on · no carry'),
           ],
       a: 0,
       why: test,

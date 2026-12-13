@@ -3,7 +3,8 @@ import { mountCourseDemo } from './course-demo';
 import { course, type CourseChapter, type Words } from './content/course';
 import { beginner } from './content/course-beginner';
 import { lang, t } from './i18n';
-import { answerButton } from './icons';
+import { indexedQuestion, type Question } from './question-core';
+import { mountQuestion, questionSlot } from './question-view';
 import { save, store } from './shared';
 import { lessonModules, theoryCard } from './theory';
 import { newChipCards } from './begrippen';
@@ -29,6 +30,18 @@ export const lessonChapter = (L: Lesson): CourseChapter | undefined => course.fi
 export const pace = (): Pace => store.pace === 'snel' ? 'snel' : 'rustig';
 export function setPace(to: Pace): void { store.pace = to; save(); }
 
+export function courseCheck(L: Lesson): Question | undefined {
+  const ch = lessonChapter(L), guide = ch && beginner[ch.key];
+  if (!guide) return;
+  return indexedQuestion('course-check', word(guide.check.question), guide.check.options.map(word), guide.check.answer, word(guide.check.why));
+}
+
+export function recordCourseCheck(L: Lesson, correct: boolean): void {
+  const ch = lessonChapter(L);
+  if (!ch || !correct || store.course?.[ch.key]) return;
+  (store.course ??= {})[ch.key] = true; save();
+}
+
 export function lessonTheory(L: Lesson): TheoryItem[] {
   const items: TheoryItem[] = [], ch = lessonChapter(L), guide = ch && beginner[ch.key];
   /* Een blokje dat in deze les voor het eerst op het bord komt, krijgt eerst zijn eigen kaartje. */
@@ -44,29 +57,11 @@ export function lessonTheory(L: Lesson): TheoryItem[] {
     items.push({ kind: 'probeer', label: t('Probeer het op je scherm'), html:
       '<section class="course-lab card stack"><h2 tabindex="-1">' + t('Probeer het op je scherm') + '</h2><p>' + copy(guide.tryIt) +
       '</p><div data-course-demo></div></section>', mount: root => mountCourseDemo(root.querySelector<HTMLElement>('[data-course-demo]')!, ch.key) });
-    items.push({ kind: 'vraag', label: word(guide.check.question), html:
-      '<section class="course-quiz card stack"><h2 tabindex="-1">' + copy(guide.check.question) + '</h2><div class="opts" data-course-answers>' + courseAnswers(guide.check.options.map(copy), []) +
-      '</div><p class="course-feedback" role="status" hidden></p></section>', mount: root => {
-        const box = root.querySelector<HTMLElement>('[data-course-answers]')!, tried: number[] = [];
-        box.onclick = (e) => {
-          const option = (e.target as HTMLElement).closest<HTMLButtonElement>('[data-course-answer]');
-          if (!option || option.disabled) return;
-          const pick = Number(option.dataset.courseAnswer), right = pick === guide.check.answer, feedback = root.querySelector<HTMLElement>('.course-feedback')!;
-          tried.push(pick);
-          box.innerHTML = courseAnswers(guide.check.options.map(copy), tried, right ? guide.check.answer : undefined);
-          if (!right) box.querySelector<HTMLButtonElement>('button:not([disabled])')?.focus();
-          feedback.hidden = false;
-          feedback.textContent = right ? t('Precies!') + ' ' + word(guide.check.why) : t('Nog niet. Lees de uitleg nog eens en kies opnieuw.');
-          if (right) { (store.course ??= {})[ch.key] = true; save(); }
-        };
-      } });
+    const q = courseCheck(L)!;
+    items.push({ kind: 'vraag', label: q.prompt, html: questionSlot(), mount: root =>
+      mountQuestion(root.querySelector<HTMLElement>('[data-lesson-question]')!, L.slug, q, { onAnswer: correct => recordCourseCheck(L, correct) }) });
   }
   return items;
-}
-
-/** Antwoorden van de checkvraag: een fout antwoord krijgt een kruisje en je kiest opnieuw; bij het goede antwoord staat alles vast. */
-function courseAnswers(options: string[], tried: number[], right?: number): string {
-  return options.map((option, n) => answerButton(n, option, 'data-course-answer="' + n + '"', n === right ? 'right' : tried.includes(n) ? 'wrong' : '', right !== undefined || tried.includes(n))).join('');
 }
 
 /** Extra uitleg uit de leerlijn voor wie dieper wil: verklaren, ontwerpen en bronnen. Komt in de fase Verder. */

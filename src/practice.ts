@@ -4,7 +4,7 @@ import { C, save, store, view } from './shared';
 import { t } from './i18n';
 import { answerButton } from './icons';
 import { thumb } from './art';
-import { dailyCards, dailyWins, lessonCards, localDay, recordAnswer, type Card } from './practice-core';
+import { dailyCards, dailyWins, lessonCards, localDay, practiceRetry, recordAnswer, type Card } from './practice-core';
 import type { Lesson } from './content/types';
 
 export function dailyGoal(): string {
@@ -55,7 +55,7 @@ export function renderPractice(target?:Lesson): void {
       const right=choice===card.answer;
       if(index>=cards.length && right) recovered=true;
       if(index<cards.length && right) firstWins++;
-      if(!right && !missed.has(card.id)){missed.add(card.id);queue.push(card);}
+      if(!right && !missed.has(card.id)){missed.add(card.id);queue.push(practiceRetry(card));}
       log[card.id]=recordAnswer(log[card.id],localDay(),right);
       save();draw();
     } else if ('next' in button.dataset && choice!==null) {

@@ -26,19 +26,29 @@ export function lessonCards(content: Content, lesson: Lesson): Card[] {
   const partId = featured[lesson.id-1] ?? 'bb';
   const part = content.parts[partId];
   const word = content.glossary[lesson.names[0]];
-  function choices(key:string, others:string[]) {
-    const wrong = shuffle([...new Set(others)].filter(name=>name!==key)).slice(0,2);
+  function choices(key: string, related: string[], others: string[]) {
+    const wrong = [...new Set([...shuffle(related), ...shuffle(others)])].filter(name => name !== key).slice(0, 3);
     const options = shuffle([key,...wrong]);
     return {options,answer:options.indexOf(key)};
   }
   // With chip questions the printed part number is the clue; use the actual shop names.
-  const partNames=Object.values(content.parts).map(p=>p.name);
+  const partNames = Object.values(content.parts).map(p => p.name);
+  const partRelated = Object.entries(content.parts).filter(([id, p]) => id !== partId && (p.spec === part.spec || p.spec.includes('DIP') && part.spec.includes('DIP'))).map(([, p]) => p.name);
+  const wordRelated = lesson.names.filter(name => name !== lesson.names[0]).flatMap(name => content.glossary[name]?.t ?? []);
   const pred=lesson.predict, indexes=shuffle(pred.opts.map((_,i)=>i));
   return [
     {id:lesson.slug+'/prediction',lesson,kind:'predict',question:pred.q,options:indexes.map(i=>pred.opts[i]),answer:indexes.indexOf(pred.a),why:pred.why},
-    {id:lesson.slug+'/part',lesson,kind:'part',question:'',image:partId,...choices(part.name,partNames),why:part.what},
-    {id:lesson.slug+'/word',lesson,kind:'word',question:word.s,...choices(word.t,Object.values(content.glossary).map(term=>term.t)),why:word.s},
+    {id:lesson.slug+'/part',lesson,kind:'part',question:'',image:partId,...choices(part.name, partRelated, partNames),why:part.what},
+    {id:lesson.slug+'/word',lesson,kind:'word',question:word.s,...choices(word.t, wordRelated, Object.values(content.glossary).map(term => term.t)),why:word.s},
   ];
+}
+
+/** De oefenronde is los van de les, maar ook hier mag de plek van het antwoord niets verklappen. */
+export function practiceRetry(card: Card): Card {
+  if (card.options.length < 2) return card;
+  const shift = 1 + Math.floor(Math.random() * (card.options.length - 1));
+  const options = card.options.slice(shift).concat(card.options.slice(0, shift));
+  return { ...card, options, answer: (card.answer - shift + options.length) % options.length };
 }
 
 export function dailyCards(cards: Card[], log: PracticeLog, today: number): Card[] {

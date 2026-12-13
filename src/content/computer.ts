@@ -726,7 +726,7 @@ function geheugenchip(): Meta {
     tryText: ['Kies plek 3, maak het getal 5 en druk op Schrijf. Kies plek 9, maak 200 en druk weer op Schrijf. Ga terug naar plek 3: wat zie je?', 'Choose place 3, make the number 5 and press Write. Choose place 9, make 200 and press Write again. Go back to place 3: what do you see?'],
     predict: {
       q: ['Op plek 3 staat 5. Je maakt met de draadjes het getal 77, maar je drukt niet op Schrijf. Wat laten de lampjes zien?', 'Place 3 holds 5. You make the number 77 with the leads, but you do not press Write. What do the lights show?'],
-      opts: [['5', '5'], ['77', '77'], ['82', '82']], a: 0,
+      opts: [['5', '5'], ['77', '77'], ['82', '82'], ["3","3"]], a: 0,
       why: ['Zonder Schrijf blijft het poortje dicht. De lampjes laten zien wat de chip op plek 3 onthoudt: 5. Pas als je op Schrijf drukt, komt 77 erin.', 'Without Write the gate stays closed. The lights show what the chip remembers in place 3: 5. Only when you press Write does 77 go in.'],
       set: [...write(3, 5), at(3, 77)],
     },
@@ -781,7 +781,7 @@ function programmateller(): Meta {
     tryText: ['Zet Teller op 0. Schrijf 1 op plek 0, 2 op plek 1, 4 op plek 2 en 8 op plek 3. Zet Teller op 1, druk op Terug en dan een paar keer op Stap. Wat doen de rode lampjes?', 'Set Counter to 0. Write 1 to place 0, 2 to place 1, 4 to place 2 and 8 to place 3. Set Counter to 1, press Back and then press Step a few times. What do the red lights do?'],
     predict: {
       q: ['De teller staat op 3 en het draadje Teller staat op 1. Je drukt één keer op Stap. Welke plek leest de chip nu?', 'The counter is at 3 and the Counter lead is on 1. You press Step once. Which place does the chip read now?'],
-      opts: [['4', '4'], ['3', '3'], ['0', '0']], a: 0,
+      opts: [['4', '4'], ['3', '3'], ['0', '0'], ["5","5"]], a: 0,
       why: ['Bij elke tik telt de teller één verder: van 3 naar 4. Omdat Teller op 1 staat, laat de kiezer de teller door naar de chip.', 'At every tick the counter moves one on: from 3 to 4. Because Counter is on 1, the chooser lets the counter through to the chip.'],
       set: [{ W: true }, {}, ...[0, 1, 2].flatMap(() => press(run, 'T')), ...press(run, 'T'), run],
     },
@@ -837,7 +837,7 @@ function halenEnDoen(): Meta {
     tryText: ['Zet Teller op 0 en schrijf 17 op plek 0 en 34 op plek 1. Zet Teller op 1 en druk op Terug. Druk vier keer op Stap en kijk naar de groene lampjes en naar Halen en Doen.', 'Set Counter to 0 and write 17 to place 0 and 34 to place 1. Set Counter to 1 and press Back. Press Step four times and watch the green lights and Fetch and Do.'],
     predict: {
       q: ['Het lampje Halen brandt en de teller staat op 2. Je drukt één keer op Stap. Waar staat de teller daarna?', 'The Fetch light is on and the counter is at 2. You press Step once. Where is the counter after that?'],
-      opts: [['Op 3, en Doen brandt', 'At 3, and Do is on'], ['Op 2, en Doen brandt', 'At 2, and Do is on'], ['Op 4, en Halen brandt', 'At 4, and Fetch is on']], a: 0,
+      opts: [['Op 3, en Doen brandt', 'At 3, and Do is on'], ['Op 2, en Doen brandt', 'At 2, and Do is on'], ['Op 4, en Halen brandt', 'At 4, and Fetch is on'], ["Op 2, en Halen brandt nog","At 2, and Fetch is still on"]], a: 0,
       why: ['Bij Halen haalt de computer de opdracht van plek 2 en telt de teller één verder. Daarna is het tijd voor Doen.', 'At Fetch the computer fetches the instruction from place 2 and the counter moves one on. After that it is time for Do.'],
       set: [{ ...run, W: true }, run, ...press(run, 'T'), ...press(run, 'T'), ...press(run, 'T'), ...press(run, 'T'), ...press(run, 'T'), run],
     },
@@ -890,7 +890,7 @@ function vertaler(): Meta {
     tryText: ['Zet Teller op 0. Schrijf 20 op plek 0, 80 op plek 1 en 42 op plek 4. Zet Teller op 1, druk op Terug en tik vier keer met Stap. Kijk naar het werkgetal en de uitgang.', 'Set Counter to 0. Write 20 to place 0, 80 to place 1 and 42 to place 4. Set Counter to 1, press Back and tick four times with Step. Watch the working number and the output.'],
     predict: {
       q: ['In het opdrachtregister staat 23 en het is tijd voor Doen. Wat doet de computer bij de volgende tik?', 'The instruction register holds 23 and it is time for Do. What does the computer do at the next tick?'],
-      opts: [['Hij laadt het getal van plek 7 in het werkgetal', 'It loads the number from place 7 into the working number'], ['Hij laat 23 zien op de uitgang', 'It shows 23 on the output'], ['Hij springt naar plek 7', 'It jumps to place 7']], a: 0,
+      opts: [['Hij laadt het getal van plek 7 in het werkgetal', 'It loads the number from place 7 into the working number'], ['Hij laat 23 zien op de uitgang', 'It shows 23 on the output'], ['Hij springt naar plek 7', 'It jumps to place 7'], ["Hij schrijft 23 op plek 7","It writes 23 into place 7"]], a: 0,
       why: ['23 = 16 + 7. De grote helft is 1: Laad. De kleine helft is 7: de plek. Dus het getal van plek 7 komt in het werkgetal.', '23 = 16 + 7. The big half is 1: Load. The small half is 7: the place. So the number from place 7 goes into the working number.'],
       set: [{ W: true }, {}, ...press(st(0, 23), 'S'), ...press(st(7, 9), 'S'), { ...run, W: true }, run, ...press(run, 'T'), run],
     },
@@ -943,7 +943,7 @@ function rekenen(): Meta {
     tryText: ['Typ het programma in: 24 op plek 0, 41 op plek 1, 80 op plek 2, 30 op plek 8 en 12 op plek 9. Zet Teller op 1, druk op Terug en tik zes keer. Maak er daarna Min van: Min is opdracht 3, dus zet 16 × 3 + 9 = 57 op plek 1.', 'Type in the program: 24 at place 0, 41 at place 1, 80 at place 2, 30 at place 8 and 12 at place 9. Set Counter to 1, press Back and tick six times. Then make it Minus: Minus is instruction 3, so put 16 × 3 + 9 = 57 at place 1.'],
     predict: {
       q: ['Het werkgetal is 30. De opdracht is 57 en op plek 9 staat 12. Wat is het werkgetal na Doen?', 'The working number is 30. The instruction is 57 and place 9 holds 12. What is the working number after Do?'],
-      opts: [['18', '18'], ['42', '42'], ['12', '12']], a: 0,
+      opts: [['18', '18'], ['42', '42'], ['12', '12'], ["30","30"]], a: 0,
       why: ['57 = 48 + 9: opdracht 3 (Min) met plek 9. 30 − 12 = 18.', '57 = 48 + 9: instruction 3 (Minus) with place 9. 30 − 12 = 18.'],
       set: [{ W: true }, {}, ...program([[0, 24], [1, 57], [8, 30], [9, 12]]), { ...run, W: true }, run, ...steps(4), run],
     },
@@ -993,7 +993,7 @@ function springen(): Meta {
     tryText: ['Typ het aftelprogramma in: 30, 80, 63, 113 en 0 op plek 0 tot en met 4, en 3 en 1 op plek 14 en 15. Zet Teller op 1, druk op Terug en tik tot de computer stopt. Wat zie je op de uitgang?', 'Type in the countdown program: 30, 80, 63, 113 and 0 at places 0 to 4, and 3 and 1 at places 14 and 15. Set Counter to 1, press Back and tick until the computer stops. What do you see on the output?'],
     predict: {
       q: ['Het werkgetal is 0 en de computer doet Min plek 15 (daar staat 1). Springt hij daarna bij Spring als over?', 'The working number is 0 and the computer does Minus place 15 (it holds 1). Does it jump after that at Jump if over?'],
-      opts: [['Nee, 1 past niet in 0: hij stopt', 'No, 1 does not fit in 0: it stops'], ['Ja, hij springt terug', 'Yes, it jumps back'], ['Hij laat 255 zien', 'It shows 255']], a: 0,
+      opts: [['Nee, 1 past niet in 0: hij stopt', 'No, 1 does not fit in 0: it stops'], ['Ja, hij springt terug', 'Yes, it jumps back'], ['Hij laat 255 zien', 'It shows 255'], ["Hij blijft wachten tot plek 15 op 0 gezet wordt","It keeps waiting until place 15 is set to 0"]], a: 0,
       why: ['Bij Min gaat het vlaggetje aan als het getal erin paste. 0 − 1 past niet, dus het vlaggetje blijft uit en de computer gaat door naar Stop.', 'At Minus the flag comes on when the number fitted. 0 − 1 does not fit, so the flag stays off and the computer carries on to Stop.'],
       set: [{ W: true }, {}, ...program(COUNTDOWN), { ...run, W: true }, run, ...steps(30), run],
     },
@@ -1050,7 +1050,7 @@ function jouwProgramma(): Meta {
     tryText: ['Typ het programma in (zie de tabel bij Verder). Zet Teller op 1 en Vanzelf op 1, druk op Terug en kijk hoe het werkgetal groeit: 6, 12, 18 … tot 42 op de uitgang staat.', 'Type in the program (see the table under Next). Set Counter to 1 and Auto to 1, press Back and watch the working number grow: 6, 12, 18 … until 42 is on the output.'],
     predict: {
       q: ['Op plek 12 zet je 2 in plaats van 6. Wat staat er aan het eind op de uitgang?', 'At place 12 you put 2 instead of 6. What is on the output at the end?'],
-      opts: [['18', '18'], ['12', '12'], ['42', '42']], a: 0,
+      opts: [['18', '18'], ['12', '12'], ['42', '42'], ["6","6"]], a: 0,
       why: ['De lus loopt één keer meer dan het getal op plek 12: bij 2, 1 en 0 paste er nog 1 af. Dus drie keer 6: 18.', 'The loop runs once more than the number at place 12: at 2, 1 and 0 one more could still be taken off. So three times 6: 18.'],
       set: [{ W: true }, {}, ...program([...TIMES.filter(([p]) => p !== 12), [12, 2]]), { ...auto, W: true }, auto, ...ticks(60), auto],
     },
@@ -1101,7 +1101,7 @@ function geheugenDatBlijft(): Meta {
     tryText: ['Typ het programma in: 24, 41, 80 en 0 op plek 0 tot en met 3, en 30 en 12 op plek 8 en 9. Druk op Stroom eruit en laat weer los. Zet Teller op 1, druk op Terug en tik acht keer.', 'Type in the program: 24, 41, 80 and 0 at places 0 to 3, and 30 and 12 at places 8 and 9. Press Power off and let go again. Set Counter to 1, press Back and tick eight times.'],
     predict: {
       q: ['Je programma staat erin en de computer heeft net 42 laten zien. Je haalt de stroom eraf en zet hem weer aan. Wat staat er dan op de uitgang?', 'Your program is in and the computer has just shown 42. You take the power off and switch it on again. What is on the output then?'],
-      opts: [['0, tot je het programma weer laat lopen', '0, until you run the program again'], ['Nog steeds 42', 'Still 42'], ['Een willekeurig getal', 'A random number']], a: 0,
+      opts: [['0, tot je het programma weer laat lopen', '0, until you run the program again'], ['Nog steeds 42', 'Still 42'], ['Een willekeurig getal', 'A random number'], ["18: hij begint meteen halverwege het programma","18: it immediately starts halfway through the program"]], a: 0,
       why: ['De uitgang is een register: dat vergeet alles zonder stroom. Alleen het geheugen onthoudt het programma. Laat je het opnieuw lopen, dan komt er weer 42 uit.', 'The output is a register: it forgets everything without power. Only the memory keeps the program. If you run it again, 42 comes out again.'],
       set: [{ W: true }, {}, ...program(LASTING), { H: true, W: true }, { H: true }, ...step(8), { OFF: true }, {}],
     },
@@ -1152,7 +1152,7 @@ function hetToetsenbord(): Meta {
     tryText: ['Kies plek 0 en typ 1 en 8, dan Schrijf. Plek 1: 2 en 9. Plek 2: 5 en 0. Plek 3: 0 en 0. Plek 8: 1 en 14 (30). Plek 9: 0 en 12 (12). Zet Teller op 1, druk op Terug en tik acht keer.', 'Choose place 0 and type 1 and 8, then Write. Place 1: 2 and 9. Place 2: 5 and 0. Place 3: 0 and 0. Place 8: 1 and 14 (30). Place 9: 0 and 12 (12). Set Counter to 1, press Back and tick eight times.'],
     predict: {
       q: ['Je typt 2 en daarna 10. Welk getal laten de groene lampjes zien?', 'You type 2 and then 10. Which number do the green lights show?'],
-      opts: [['42', '42'], ['12', '12'], ['210', '210']], a: 0,
+      opts: [['42', '42'], ['12', '12'], ['210', '210'], ["10: alleen de laatste toets telt","10: only the last key counts"]], a: 0,
       why: ['De eerste toets schuift naar boven: 2 × 16 = 32. De tweede komt onderin: 32 + 10 = 42.', 'The first key shifts up: 2 × 16 = 32. The second comes in at the bottom: 32 + 10 = 42.'],
       set: [{ W: true }, {}, ...press({}, 'K2'), ...press({}, 'K10')],
     },
@@ -1204,7 +1204,7 @@ function hetLettervenster(): Meta {
     tryText: ['Typ het programma in: plek 0: 1 en 12, plek 1: 13 en 0, plek 2: 1 en 13, plek 3: 5 en 0, plek 4: 1 en 14, plek 5: 5 en 0, plek 6: 1 en 15, plek 7: 5 en 0, plek 8: 0 en 0. Daarna plek 12: 0 en 12, plek 13: 4 en 8, plek 14: 4 en 15, plek 15: 4 en 9. Zet Teller op 1, druk op Terug en tik.', 'Type in the program: place 0: 1 and 12, place 1: 13 and 0, place 2: 1 and 13, place 3: 5 and 0, place 4: 1 and 14, place 5: 5 and 0, place 6: 1 and 15, place 7: 5 and 0, place 8: 0 and 0. Then place 12: 0 and 12, place 13: 4 and 8, place 14: 4 and 15, place 15: 4 and 9. Set Counter to 1, press Back and tick.'],
     predict: {
       q: ['Op plek 13 zet je 65 in plaats van 72. Wat staat er op het scherm?', 'At place 13 you put 65 instead of 72. What is on the screen?'],
-      opts: [['AOI', 'AOI'], ['HOI', 'HOI'], ['65OI', '65OI']], a: 0,
+      opts: [['AOI', 'AOI'], ['HOI', 'HOI'], ['65OI', '65OI'], ["A72","A72"]], a: 0,
       why: ['65 is de letter A. Het scherm tekent bij elk getal de letter met dat nummer.', '65 is the letter A. The screen draws the letter with that number for every number.'],
       set: [{ W: true }, {}, ...program(HOI.map(([p, v]): [number, number] => [p, p === 13 ? 65 : v])), { H: true, W: true }, { H: true }, ...step(18)],
     },
@@ -1257,7 +1257,7 @@ function springAlsNul(): Meta {
     tryText: ['Typ het programma in: plek 0: 1 en 12, plek 1: 15 en 9, plek 2: 3 en 15, plek 3: 4 en 12, plek 4: 1 en 13, plek 5: 2 en 14, plek 6: 4 en 13, plek 7: 6 en 0. Plek 9: 1 en 13, plek 10: 5 en 0, plek 11: 0 en 0. Getallen: plek 12: 0 en 6, plek 13: 0 en 0, plek 14: 0 en 7, plek 15: 0 en 1. Zet Teller op 1, druk op Terug en laat hem lopen.', 'Type in the program: place 0: 1 and 12, place 1: 15 and 9, place 2: 3 and 15, place 3: 4 and 12, place 4: 1 and 13, place 5: 2 and 14, place 6: 4 and 13, place 7: 6 and 0. Place 9: 1 and 13, place 10: 5 and 0, place 11: 0 and 0. Numbers: place 12: 0 and 6, place 13: 0 and 0, place 14: 0 and 7, place 15: 0 and 1. Set Counter to 1, press Back and let it run.'],
     predict: {
       q: ['Op plek 12 zet je 0 in plaats van 6. Wat komt er op de uitgang?', 'At place 12 you put 0 instead of 6. What comes out on the output?'],
-      opts: [['0', '0'], ['7', '7'], ['42', '42']], a: 0,
+      opts: [['0', '0'], ['7', '7'], ['42', '42'], ["6","6"]], a: 0,
       why: ['Laad 12 maakt het werkgetal meteen 0. Spring als nul springt dan direct naar plek 9, en daar staat nog 0. Nul keer 7 is 0: de lus gaat geen enkele keer rond.', 'Load 12 makes the working number 0 straight away. Jump if zero then jumps right to place 9, which still holds 0. Zero times 7 is 0: the loop does not go round even once.'],
       set: [{ W: true }, {}, ...program(NUL_KEER(0, 7)), { H: true, W: true }, { H: true }, ...step(10)],
     },

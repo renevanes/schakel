@@ -2,6 +2,7 @@ import { profileStorageKey, withoutProfileData, type ResetSection } from './prog
 import { scoped } from './profiles';
 import { emptyLog, mergeLog, type BuilderLog } from './reward-core';
 import type { PracticeLog } from './practice-core';
+import type { AttemptBook } from './question-core';
 /** Wat alle schermen delen: de inhoud, de opgeslagen voortgang en kleine hulpjes voor opmaak. */
 import changelog from '../changelog.json';
 import { nl } from './content/nl';
@@ -24,7 +25,7 @@ export interface TestLog { steps: boolean[]; result?: 'ok' | 'nok'; note?: strin
 /** done en order gebruiken de vaste naam (slug) van een les, zodat voortgang blijft kloppen als de volgorde verandert. */
 /** Waar je in een les was: de fase, de theoriekaart en de bouwstap, en hoeveel stapjes je van het totaal had. */
 export interface LessonAt { p: string; th: number; step: number; n: number; of: number }
-export interface Store { builder?: BuilderLog; practice?: PracticeLog; kit?: boolean; shopMode?: 'advies' | 'goedkoop' | 'weinig'; orderTouched?: boolean; extra?: Record<string, number>; orders?: Record<string, { status: 'besteld' | 'binnen'; at: string }>; seen?: Record<string, number>; done: Record<string, boolean>; have: Record<string, boolean>; test: Record<string, TestLog>; order: string[]; theory?: Record<string, number>; course?: Record<string, boolean>; pace?: 'rustig' | 'snel'; level?: Level; levels?: Record<string, Level>; games?: Record<string, number>; started?: Record<string, number>; at?: Record<string, LessonAt>; code?: Record<string, Program>; robotWorld?: string; aiProject?: string }
+export interface Store { questionAttempts?: AttemptBook; builder?: BuilderLog; practice?: PracticeLog; kit?: boolean; shopMode?: 'advies' | 'goedkoop' | 'weinig'; orderTouched?: boolean; extra?: Record<string, number>; orders?: Record<string, { status: 'besteld' | 'binnen'; at: string }>; seen?: Record<string, number>; done: Record<string, boolean>; have: Record<string, boolean>; test: Record<string, TestLog>; order: string[]; theory?: Record<string, number>; course?: Record<string, boolean>; pace?: 'rustig' | 'snel'; level?: Level; levels?: Record<string, Level>; games?: Record<string, number>; started?: Record<string, number>; at?: Record<string, LessonAt>; code?: Record<string, Program>; robotWorld?: string; aiProject?: string }
 
 const KEY = 'schakel.v4';
 export const store: Store = { done: {}, have: {}, test: {}, order: [] };
@@ -58,7 +59,7 @@ export const levelFor = (key: string): Level => lessonLevel(store, key);
 loadProfile();
 /** Wie wil weten dat de voortgang veranderd is, zoals de synchronisatie met een Schakel-account. */
 export const afterSave: (() => void)[] = [];
-export const save = (): void => { try { localStorage.setItem(scoped(KEY), JSON.stringify(store)); } catch { /* idem */ } afterSave.forEach((f) => f()); };
+export const save = (notify = true): void => { try { localStorage.setItem(scoped(KEY), JSON.stringify(store)); } catch { /* idem */ } if (notify) afterSave.forEach((f) => f()); };
 
 /** Schrijf eerst de reset weg; bij geblokkeerde browseropslag blijft de voortgang intact. */
 export function resetLocalProfileData(sections: ReadonlySet<ResetSection>): boolean {

@@ -12,8 +12,10 @@ import { gateFigure, gateLabel, gateShort } from './gate-art';
 import { lang, t } from './i18n';
 import { computerSim } from './pages';
 import { $, C, linkTerms, save, store, view } from './shared';
-import { answerButton, icon } from './icons';
-import { addColumns, alu, fromBits, gate, latch, rng, subtract, toBits, truthTable, weights, type AluOp, type GateName } from './theory-core';
+import { icon } from './icons';
+import { indexedQuestion, questionStatus } from './question-core';
+import { attemptFor, extraQuestions, mountQuestion, mountReview, questionSlot, quizSummary, reviewSlot } from './question-view';
+import { addColumns, alu, fromBits, gate, latch, subtract, toBits, truthTable, weights, type AluOp, type GateName } from './theory-core';
 import { GAMES, gameIcon } from './games';
 
 /* ---------- Tekst in de gekozen taal ---------- */
@@ -349,10 +351,16 @@ const GOALS: Record<string, (s: State) => boolean> = {
 export function renderModule(slug: string): void {
   const mods = allModules(), m = mods.find((x) => x.slug === slug);
   if (!m) { location.replace('#leren'); return; }
-  const idx = mods.indexOf(m), next = mods[idx + 1], steps = m.cards.length + m.quiz.length + 1;
+  const bank = 'theory-' + m.slug;
+  const questions = m.quiz.map((q, n) => indexedQuestion('quiz-' + n, q.q, q.opts, q.a, q.why)).concat(extraQuestions(bank));
+  const idx = mods.indexOf(m), next = mods[idx + 1], steps = m.cards.length + questions.length + 1;
   let at = 0;
-  const answers: (number | null)[] = m.quiz.map(() => null);
-  const order = m.quiz.map((q, qi) => { const r = rng(qi * 97 + idx * 13 + 5); return q.opts.map((_, i) => i).sort(() => r() - 0.5); });
+  const remember = () => {
+    const {correct, improved, unanswered} = quizSummary(bank, questions);
+    if (unanswered) return;
+    const log = theoryLog(), got = correct + improved;
+    if ((log[m.slug] ?? -1) < got) { log[m.slug] = got; save(); }
+  };
   const lesson = m.lesson ? C.lessons.find((l) => l.slug === m.lesson) : undefined;
   const game = m.game ? GAMES().find((g) => g.key === m.game) : undefined;
   const home = lesson ? '#les-' + lesson.id : '#leren';
@@ -363,18 +371,13 @@ export function renderModule(slug: string): void {
     (hasStairs(k) ? '<div data-theory-stairs></div>' : c.w ? '' : (theoryPicture(m.slug,k) || theoryArt(m.slug,k))) + '<p class="key">' + c.p + '</p>' + (c.w ? '<div class="widget" id="w' + k + '"></div>' : '') +
     (c.goal ? '<p class="goal" id="goal"><span aria-hidden="true">🎯</span> ' + c.goal + '</p>' : '') + '</div>';
   const quizHtml = () => {
-    const qi = at - m.cards.length, q = m.quiz[qi], ans = answers[qi];
-    if (q) return kindTag('vraag') + '<div class="card stack quiz"><h2>' + t('Vraag ') + (qi + 1) + t(' van ') + m.quiz.length +
-      '</h2><p class="q">' + q.q + '</p><div class="opts">' + order[qi].map((oi, n) => answerButton(n, q.opts[oi], 'data-q="' + qi + '" data-o="' + oi + '"',
-      ans !== null && oi === q.a ? 'right' : ans === oi ? 'wrong' : '', ans !== null)).join('') +
-      '</div>' + (ans !== null ? '<p class="say" role="status">' + (ans === q.a ? t('Goed!') : t('Net niet.')) + ' ' + q.why + '</p>' : '') +
-      '</div><div class="row"><button class="btn" type="button" data-nav="-1">' + t('Terug') + '</button>' +
-      '<button class="btn primary" type="button" data-nav="1">' + (ans === null ? t('Sla over') :
-      qi + 1 < m.quiz.length ? t('Volgende vraag') : t('Verder')) + '</button></div>';
-    const got = answers.filter((a, i) => a === m.quiz[i].a).length;
-    return kindTag('klaar') + '<div class="card stack win"><h2>' + got + t(' van ') + m.quiz.length + t(' goed') + '</h2>' +
+    const qi = at - m.cards.length, q = questions[qi];
+    if (q) return kindTag('vraag') + questionSlot() +
       '<div class="row"><button class="btn" type="button" data-nav="-1">' + t('Terug') + '</button>' +
-      '<button class="btn" type="button" data-retry>' + t('Probeer opnieuw') + '</button></div></div>' +
+      '<button class="btn primary" type="button" data-nav="1">' + (questionStatus(q, attemptFor(bank, q)) === 'unanswered' ? t('Sla over') :
+      qi + 1 < questions.length ? t('Volgende vraag') : t('Verder')) + '</button></div>';
+    return kindTag('klaar') + reviewSlot() +
+      '<div class="row"><button class="btn" type="button" data-nav="-1">' + t('Terug') + '</button></div>' +
       '<a class="btn" href="#meer-oefenen-' + m.slug + '">' + t('Oefen meer') + '</a>' +
       (game ? '<a class="btn" href="#spel-' + game.key + '">' + gameIcon(game.key) + ' ' + t('Speel: ') + game.title + '</a>' : '') +
       (lesson ? '<div class="card stack">' + kindTag('bouw') + '<strong>' + lesson.title + '</strong><div class="row">' +
@@ -387,6 +390,12 @@ export function renderModule(slug: string): void {
     view.innerHTML = '<div class="lesbar"><a class="back" href="' + home + '">' + (lesson ? '← ' + lesson.title : t('← Lessen')) + '</a><span>' + (at + 1) + t(' van ') + steps + '</span></div><div class="bar" aria-hidden="true"><i style="width:' + ((at + 1) / steps) * 100 + '%"></i></div>' +
       (at === 0 ? '<div class="row pills"><span class="pill">' + t('Module ') + (idx + 1) + '</span></div><h1>' + m.title + '</h1>' : '') +
       '<section class="stack" id="tbody">' + linkTerms(at < m.cards.length ? kindTag(m.cards[at].w || hasStairs(at) ? 'probeer' : 'uitleg') + cardHtml(m.cards[at], at) + '<div class="row">' + (at > 0 ? '<button class="btn" type="button" data-nav="-1">' + t('Terug') + '</button>' : '') + '<button class="btn primary" type="button" data-nav="1">' + (at === m.cards.length - 1 ? t('Naar de opdrachten') : t('Volgende')) + '</button></div>' : quizHtml()) + '</section>';
+    const qi = at - m.cards.length, q = questions[qi];
+    if (q) mountQuestion($('[data-lesson-question]'), bank, q, {
+      title: t('Vraag ') + (qi + 1) + t(' van ') + questions.length,
+      onAnswer: () => { $('[data-nav="1"]').textContent = qi + 1 < questions.length ? t('Volgende vraag') : t('Verder'); remember(); },
+    });
+    if (at >= m.cards.length + questions.length) mountReview($('[data-lesson-review]'), bank, questions, { offerFirst: true, autoRetry: true, onAnswer: remember });
     const c = m.cards[at];
     if (c && hasStairs(at) && stairs) mountStairScene($('[data-theory-stairs]'),stairs);
     if (c?.w) {
@@ -399,11 +408,7 @@ export function renderModule(slug: string): void {
     if (!b || b.closest('.widget')) return;
     const d = b.dataset;
     if (d.nav) { at = Math.max(0, Math.min(steps - 1, at + +d.nav)); draw(); window.scrollTo(0, 0); }
-    else if (d.q !== undefined && d.o !== undefined) {
-      answers[+d.q] = +d.o;
-      if (answers.every((a) => a !== null)) { const got = answers.filter((a, i) => a === m.quiz[i].a).length; const log = theoryLog(); log[m.slug] = Math.max(log[m.slug] ?? 0, got); save(); }
-      const y = window.scrollY; draw(); window.scrollTo(0, y);
-    } else if ('retry' in d) { answers.fill(null); at = m.cards.length; draw(); window.scrollTo(0, 0); }
+
   };
   draw();
 }

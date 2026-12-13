@@ -19,7 +19,7 @@ export const lessons3: Record<string, LessonText> = {
       plan: ['Place the translator block and give it power.', 'Fix the legs that have to stay calm.', 'Four wires for the number.', 'The display with its brake.', 'Seven wires: one for every bar. Then the power supply.'],
       learn: 'A block can translate a number into the bars of a digit.',
     },
-    predict: { q: 'You set 1 + 2 + 4: the number 7. How many bars of the display light up?', opts: ['Three', 'Seven', 'One'], why: 'You make a 7 with three bars: the top one and the two on the right. The block knows for every digit which bars have to light up.' },
+    predict: { q: 'You set 1 + 2 + 4: the number 7. How many bars of the display light up?', opts: ['Three', 'Seven', 'One', "Five"], why: 'You make a 7 with three bars: the top one and the two on the right. The block knows for every digit which bars have to light up.' },
     steps: [
       ['Press the [[block|chip]] <b>74HC4511</b> across the center gap with leg 1 in <b>e2</b>. Notch toward row 1.', 'This block (chip 74HC4511) holds a translator. It knows for every digit which bars have to light up.', 'Without this block you would have to build a circuit of gatekeepers for every bar yourself.'],
       ['Give the block power. At the bottom, connect the two <b>plus rows</b>. A wire from plus on the right to <b>j2</b> and from <b>a9</b> to the <b>minus row</b>.', 'A block only works with its own power: plus on the top right leg, minus on the bottom left leg.', 'Without power the block gives no answer and the display stays dark.'],
@@ -63,7 +63,7 @@ export const lessons3: Record<string, LessonText> = {
         'The green lights are worth 8, 4, 2 and 1. Are 4 and 1 on? Then the count is 5. In the build steps, make both on your board or on screen.',
       ],
     },
-    predict: { q: 'The counter is at 15: all four green lights are on. What happens at the next tick?', opts: ['All lights go out: it starts at 0 again', 'A fifth light comes on', 'It stays at 15'], why: 'Four lights can count to 15. After that the counter rolls over, like an odometer jumping from 9999 to 0000.' },
+    predict: { q: 'The counter is at 15: all four green lights are on. What happens at the next tick?', opts: ['All lights go out: it starts at 0 again', 'A fifth light comes on', 'It stays at 15', "Only the light for 1 stays on: it continues from 1"], why: 'Four lights can count to 15. After that the counter rolls over, like an odometer jumping from 9999 to 0000.' },
     steps: [
       ['Press in the small [[block|chip]] <b>NE555</b> with leg 1 in <b>e2</b>, and the block <b>74HC161</b> with leg 1 in <b>e12</b>. Notches toward row 1.', 'The small block (NE555) is the ticker from the Memory chapter. The big one (74HC161) is the counter.', 'Without the ticker the counter does not count, because no tick arrives.'],
       ['Power for both blocks. At the bottom, connect the two <b>plus rows</b>. Wires from plus on the right to <b>j2</b> and <b>j12</b>. Wires from <b>a2</b> and <b>a19</b> to the <b>minus row</b>.', 'Both blocks get their own plus and minus. The wire at the bottom brings plus to the right.', 'A block without power does nothing.'],
@@ -104,7 +104,7 @@ export const lessons3: Record<string, LessonText> = {
       plan: ['Look at the computer and its parts.', 'Try an example program.', 'Write a program yourself and solve the challenges.'],
       learn: 'A program is a list of instructions, and the same computer does something else when you change the program.',
     },
-    predict: { q: 'The program is: add 3, add 3, go back to step 1. What does the display show after four ticks?', opts: ['9', '12', '6'], why: 'After two instructions it shows 6. Instruction 3 jumps back to step 1. Tick four adds 3 again: 9.' },
+    predict: { q: 'The program is: add 3, add 3, go back to step 1. What does the display show after four ticks?', opts: ['9', '12', '6', "3"], why: 'After two instructions it shows 6. Instruction 3 jumps back to step 1. Tick four adds 3 again: 9.' },
     steps: [],
     say: () => '',
     help: [],
@@ -127,7 +127,7 @@ export const lessons3: Record<string, LessonText> = {
       plan: ['The valve and its path to minus.', 'The light beside the valve, with a brake.', 'The button that will work the valve.', 'A big brake to the control leg, and the power supply.'],
       learn: 'With one valve you make a circuit that does the opposite of the button.',
     },
-    predict: { q: 'What does the light do when you let go of the button?', opts: ['It comes on', 'It goes out', 'It stays off'], why: 'The inverter does the opposite of the button: button released means light on.' },
+    predict: { q: 'What does the light do when you let go of the button?', opts: ['It comes on', 'It goes out', 'It stays off', "The light waits for a tick before it comes on"], why: 'The inverter does the opposite of the button: button released means light on.' },
     steps: [
       ['Put the [[valve|transistor]] in <b>c9, c10 and c11</b>, with the <b>flat side to the left</b>. A wire from <b>a11</b> to the <b>minus row</b>.', 'The valve (transistor) is the switch that will turn the light off.', 'Without a valve the button cannot turn the light off.'],
       ['[[1k brake|r1k]] from the <b>plus row</b> to <b>a9</b>. The light goes with the long leg in <b>b9</b> and the short one in <b>b7</b>. A wire from <b>a7</b> to the <b>minus row</b>.', 'The light (LED) sits beside the valve, not after it. When the valve is closed, the current goes through the light.', 'Without the brake (resistor) the light gets too much current as soon as it is on.'],
@@ -161,7 +161,7 @@ export const lessons3: Record<string, LessonText> = {
       plan: ['Two valves side by side.', 'The wires to minus and between the valves.', 'The light with its brake.', 'Two buttons, each with a brake to a valve. Then the power supply.'],
       learn: 'Valves side by side give the current more paths. Then one open valve is enough.',
     },
-    predict: { q: 'You only press button B. Does the light glow?', opts: ['No', 'Yes', 'Only for a moment'], why: 'One pressed button is enough to open a valve. Then the current goes around the light.' },
+    predict: { q: 'You only press button B. Does the light glow?', opts: ['No', 'Yes', 'Only for a moment', "Yes, but only after you release B again"], why: 'One pressed button is enough to open a valve. Then the current goes around the light.' },
     steps: [
       ['Two [[valves|transistor|transistors]] side by side: the first in <b>c9, c10, c11</b>, the second in <b>h9, h10, h11</b>. Both with the flat side to the left.', 'Two valves (transistors) side by side. Either one can turn the light off.', 'With one valve the light only watches one button.'],
       ['At the bottom, connect the two <b>plus rows</b> and the two <b>minus rows</b>. Wires from <b>a11</b> to the <b>minus row</b> on the left and from <b>j11</b> to the <b>minus row</b> on the right. A wire across the gap from <b>d9</b> to <b>g9</b>.', 'The wire across the gap connects the top legs of the valves. That way both can lead the current around the light.', 'Without this wire the second valve does nothing to the light.'],
@@ -196,7 +196,7 @@ export const lessons3: Record<string, LessonText> = {
       plan: ['The heart of the alarm: two valves in a row.', 'Two buttons that each work a valve.', 'An inverter on the left side.', 'Connect the two halves, the light, and the power supply.'],
       learn: 'An AND gate is a NAND with an inverter after it.',
     },
-    predict: { q: 'How many valves do you need for this AND gate?', opts: ['Three', 'One', 'Two'], why: 'Two in a row make a NAND, just like in the alarm. A third flips the answer. NAND and then flipped is AND.' },
+    predict: { q: 'How many valves do you need for this AND gate?', opts: ['Three', 'One', 'Two', "Four"], why: 'Two in a row make a NAND, just like in the alarm. A third flips the answer. NAND and then flipped is AND.' },
     steps: [
       ['First build the heart of the alarm: two [[valves|transistor|transistors]] in column g, in <b>g4, g5, g6</b> and <b>g8, g9, g10</b>, flat side to the left. A wire from <b>f6</b> to <b>f8</b> and from <b>j10</b> to the <b>minus row</b>.', 'Two valves (transistors) in a row: the current only gets past when both are open.', 'With one valve the lock only watches one button.'],
       ['[[1k brake|r1k]] from the <b>plus row</b> on the right to <b>j4</b>.', 'This brake (resistor) holds the answer of the two valves at yes as long as they are not both open.', 'Without this brake the answer has no current and the light always stays on.'],
@@ -232,7 +232,7 @@ export const lessons3: Record<string, LessonText> = {
       plan: ['On the right, two valves side by side, like in the quiet light.', 'A brake that holds their answer at yes.', 'Two buttons, each with a brake to a valve.', 'On the left, an inverter.', 'Connect the two halves, the light, and the power supply.'],
       learn: 'An OR gate is a NOR with an inverter after it.',
     },
-    predict: { q: 'Nobody presses. What does the light do?', opts: ['It is off', 'It glows', 'It blinks'], why: 'On the right there is a NOR: it says yes when nobody presses. On the left an inverter flips that. So nobody pressing means light off.' },
+    predict: { q: 'Nobody presses. What does the light do?', opts: ['It is off', 'It glows', 'It blinks', "It turns on only after you press and release both buttons"], why: 'On the right there is a NOR: it says yes when nobody presses. On the left an inverter flips that. So nobody pressing means light off.' },
     steps: [
       ['Two [[valves|transistor|transistors]] in column g: the first in <b>g4, g5, g6</b>, the second in <b>g8, g9, g10</b>. Flat side to the left. A wire from <b>h4</b> to <b>h8</b>, and wires from <b>j6</b> and <b>j10</b> to the <b>minus row</b>.', 'Two valves (transistors) side by side: the wire from h4 to h8 connects their top legs. One open valve is enough to make the answer no.', 'Without the wire between the top legs the second valve does nothing.'],
       ['[[1k brake|r1k]] from the <b>plus row</b> on the right to <b>j4</b>.', 'This brake (resistor) holds the answer of the two valves at yes as long as both are closed.', 'Without this brake the answer has no current and the light always stays on.'],
@@ -270,7 +270,7 @@ export const lessons3: Record<string, LessonText> = {
       plan: ['On the right, the quiet light: two valves side by side.', 'The switches downstairs and upstairs.', 'On the left, a valve that turns the light off when the quiet light says yes.', 'The light with its brake.', 'Two valves in a row that turn the light off when both switches are on.', 'The power supply on the right rows.'],
       learn: 'XOR means: light off when both are off and when both are on. For each of those two you build your own path around the light.',
     },
-    predict: { q: 'Both switches are on. Does the light glow?', opts: ['No', 'Yes', 'Half'], why: 'Both on is the same, and when they are the same the light is off. Here the two valves in a row take care of that: they both open and turn the light off.' },
+    predict: { q: 'Both switches are on. Does the light glow?', opts: ['No', 'Yes', 'Half', "Only if you flipped the second switch before the first"], why: 'Both on is the same, and when they are the same the light is off. Here the two valves in a row take care of that: they both open and turn the light off.' },
     steps: [
       ['Start on the right with the quiet light: two [[valves|transistor|transistors]] in <b>g4, g5, g6</b> and <b>g8, g9, g10</b>, flat side to the left. A wire from <b>h4</b> to <b>h8</b>, and from <b>j6</b> and <b>j10</b> to the <b>minus row</b>.', 'Two valves (transistors) side by side, like in the quiet light. Together they say yes when both switches are off.', 'Without the wire from h4 to h8 this side only watches one switch.'],
       ['[[1k brake|r1k]] from the <b>plus row</b> on the right to <b>j4</b>.', 'This brake (resistor) holds the answer of the quiet light at yes as long as both valves are closed.', 'Without this brake the answer has no current.'],
@@ -310,7 +310,7 @@ export const lessons3: Record<string, LessonText> = {
       plan: ['The block and its power.', 'The switches to the first gate.', 'The second and third gate, which each compare a switch with the first.', 'The fourth gate, which combines everything.', 'The light and the power supply.'],
       learn: 'With NAND gates alone you can make every other gate, XOR too.',
     },
-    predict: { q: 'How many NAND gates do you need for one XOR gate?', opts: ['Four', 'One', 'Two'], why: 'The first checks whether both are on. The second and third each compare one switch with that answer. The fourth combines them. That is exactly the four gates in one 74HC00.' },
+    predict: { q: 'How many NAND gates do you need for one XOR gate?', opts: ['Four', 'One', 'Two', "Three"], why: 'The first checks whether both are on. The second and third each compare one switch with that answer. The fourth combines them. That is exactly the four gates in one 74HC00.' },
     steps: [
       ['Press the [[block|chip]] <b>74HC00</b> across the center gap with leg 1 in <b>e3</b>. Notch toward row 1.', 'The 74HC00 holds four NAND gates. Each gate says yes, unless both inputs say yes.', 'Without the block there are no gates.'],
       ['Give the block power. At the bottom, connect the two <b>plus rows</b> and the two <b>minus rows</b>. A wire from plus on the right to <b>j3</b> and from <b>a9</b> to the <b>minus row</b>.', 'Leg 14 gets plus and leg 7 minus. The wires at the bottom connect the rows on the left and right.', 'Without power the block does nothing.'],
@@ -348,7 +348,7 @@ export const lessons3: Record<string, LessonText> = {
       plan: ['The stair light without a chip, with its light as the light worth 1.', 'The inputs A and B.', 'Your own AND gate: two valves in a row.', 'An inverter with the light worth 2.', 'The power supply on the right rows.'],
       learn: 'A half adder is an XOR gate and an AND gate side by side, and you can make it entirely from valves.',
     },
-    predict: { q: 'A is 1 and B is 1. Which light glows?', opts: ['Only the light worth 2', 'Only the light worth 1', 'Both'], why: '1 + 1 = 2, binary 10. Your own XOR gate says 0, your own AND gate says 1.' },
+    predict: { q: 'A is 1 and B is 1. Which light glows?', opts: ['Only the light worth 2', 'Only the light worth 1', 'Both', "Neither one"], why: '1 + 1 = 2, binary 10. Your own XOR gate says 0, your own AND gate says 1.' },
     steps: [
       ['First build the stair light without a chip, with its light as the light worth 1. On the right, two [[valves|transistor|transistors]] in <b>g4, g5, g6</b> and <b>g8, g9, g10</b>, flat side to the left. A wire from <b>h4</b> to <b>h8</b>, and from <b>j6</b> and <b>j10</b> to the <b>minus row</b>. [[1k brake|r1k]] from the <b>plus row</b> to <b>j4</b>.', 'Two valves (transistors) side by side with a brake (resistor) to plus. They say yes when A and B are both 0.', 'Without these two valves the light worth 1 does not go out at 0 + 0.'],
       ['Input A is a wire in <b>j14</b>, input B a wire in <b>j18</b>. The other end goes in the <b>minus row</b> on the right for a 0, or in the <b>plus row</b> for a 1. Two [[10k brakes|r10k|resistors]]: from <b>i14</b> to <b>i5</b> and from <b>h18</b> to <b>h9</b>.', 'The input wires give plus or minus. Through big brakes they work the two valves.', 'An input wire that dangles loose gives no clear answer.'],
@@ -387,7 +387,7 @@ export const lessons3: Record<string, LessonText> = {
       plan: ['Two valves facing each other.', 'A brake to plus for each valve.', 'The ON and OFF buttons.', 'The cross connection: each valve works the other.', 'The light and the power supply.'],
       learn: 'Two inverters that work each other remember one bit. That is the heart of every memory.',
     },
-    predict: { q: 'You press ON and let go. What does the light do?', opts: ['It keeps glowing', 'It goes out as soon as you let go', 'It blinks'], why: 'The two valves hold each other. When the left one is open, it keeps the right one closed, and that keeps the left one open.' },
+    predict: { q: 'You press ON and let go. What does the light do?', opts: ['It keeps glowing', 'It goes out as soon as you let go', 'It blinks', "It stays on until the next clock tick"], why: 'The two valves hold each other. When the left one is open, it keeps the right one closed, and that keeps the left one open.' },
     steps: [
       ['Two [[valves|transistor|transistors]] facing each other: the first in <b>h5, h6, h7</b>, the second in <b>c5, c6, c7</b>. Both with the flat side to the left. Wires from <b>j7</b> and <b>a7</b> to the <b>minus row</b>. At the bottom, connect the two <b>plus rows</b> and the two <b>minus rows</b>.', 'Two valves (transistors), each with a path to minus. Soon exactly one of them is always open.', 'With one valve there is nothing to hold each other.'],
       ['Each valve gets a [[1k brake|r1k]] to plus: from the <b>plus row</b> on the left to <b>a5</b>, and from the <b>plus row</b> on the right to <b>j5</b>.', 'Each brake (resistor) holds the top leg of a valve at plus as long as that valve is closed.', 'Without these brakes a closed valve cannot open the other one.'],
@@ -426,7 +426,7 @@ export const lessons3: Record<string, LessonText> = {
       plan: ['Two 74HC00 blocks with power.', 'The gates that watch the clock.', 'The loops that hold each other.', 'Your choice, the STORE button and the light.', 'The power supply last of all.'],
       learn: 'A memory box is three loops of NAND gates: two doormen that watch the clock and one loop that holds the bit.',
     },
-    predict: { q: 'The light is on. You keep STORE pressed and set your choice to 0. What does the light do?', opts: ['It stays on', 'It goes out at once', 'It blinks'], why: 'The box only looks at the moment STORE goes up. After that the gates close the door, even if you keep holding the button.' },
+    predict: { q: 'The light is on. You keep STORE pressed and set your choice to 0. What does the light do?', opts: ['It stays on', 'It goes out at once', 'It blinks', "It stays on while you hold STORE and switches off when you release it"], why: 'The box only looks at the moment STORE goes up. After that the gates close the door, even if you keep holding the button.' },
     steps: [
       ['Press two [[blocks|chip|chips]] <b>74HC00</b> across the center gap: the first with leg 1 in <b>e3</b>, the second with leg 1 in <b>e13</b>. Notches toward row 1. Together they have eight NAND gates.', 'Two blocks with four NAND gates each. You use all eight.', 'With one block you only have four gates, too few for a memory box that watches the clock.'],
       ['Give the blocks power. At the bottom, connect the two <b>plus rows</b> and the two <b>minus rows</b>. Wires from plus on the right to <b>j3</b> and <b>j13</b>, and from <b>a9</b> and <b>a19</b> to the <b>minus row</b>.', 'Each block needs its own power: plus top right, minus bottom left.', 'Without power the gates give no answer and the light stays off.'],
@@ -467,7 +467,7 @@ export const lessons3: Record<string, LessonText> = {
       plan: ['Three blocks with power.', 'The address and the inverted address.', 'The WRITE button and the clocks per place.', 'What you store and how you read.', 'Three lights and the power supply.'],
       learn: 'A memory is a row of places with an address. The address chooses where you write and what you read.',
     },
-    predict: { q: 'Place 0 holds a 1, place 1 holds a 0. You set the address to 1. What does the Read light show?', opts: ['0, what is in place 1', '1, what is in place 0', 'Nothing, you did not write'], why: 'The address chooses which place you read. Reading happens by itself, you do not need to press anything.' },
+    predict: { q: 'Place 0 holds a 1, place 1 holds a 0. You set the address to 1. What does the Read light show?', opts: ['0, what is in place 1', '1, what is in place 0', 'Nothing, you did not write', "2, the two locations combined"], why: 'The address chooses which place you read. Reading happens by itself, you do not need to press anything.' },
     steps: [
       ['Three [[blocks|chip|chips]]: the <b>74HC74</b> with leg 1 in <b>e2</b>, and two <b>74HC00</b>: leg 1 in <b>e11</b> and in <b>e20</b>. Notches toward row 1. The 74HC74 has the two memory places, the NAND gates choose the place.', 'Two memory boxes from the 74HC74 are your two places. Eight NAND gates choose the place.', 'Without memory boxes there is nothing to store in.'],
       ['Power for the blocks. At the bottom, connect the two <b>plus rows</b> and the two <b>minus rows</b>. Wires from plus on the right to <b>j2</b>, <b>j11</b> and <b>j20</b>, and from <b>a8</b>, <b>a17</b> and <b>a26</b> to the <b>minus row</b>.', 'Each block needs its own power: plus top right, minus bottom left.', 'Without power the blocks give no answer.'],
@@ -509,7 +509,7 @@ export const lessons3: Record<string, LessonText> = {
       plan: ['Two blocks with power.', 'Tie clear, set and unused gates.', 'The first box flips on every tick.', 'The second box through the XOR gate.', 'The COUNT button, the lights and the power.'],
       learn: 'A counter is a row of memory boxes that watch one tick together and flip by a fixed rule.',
     },
-    predict: { q: 'The counter is at 3: both lights are on. You press COUNT. What do you see?', opts: ['Both lights off: the counter starts at 0 again', 'A third light turns on', 'Nothing changes'], why: 'With two bits you can count to 3. On the next tick both boxes flip and you are back at 0, just like the 74HC161 after 15.' },
+    predict: { q: 'The counter is at 3: both lights are on. You press COUNT. What do you see?', opts: ['Both lights off: the counter starts at 0 again', 'A third light turns on', 'Nothing changes', "Only the light for 1 turns off, leaving 2"], why: 'With two bits you can count to 3. On the next tick both boxes flip and you are back at 0, just like the 74HC161 after 15.' },
     steps: [
       ['Two [[blocks|chip|chips]]: the <b>74HC74</b> with leg 1 in <b>e2</b> and the <b>74HC86</b> with leg 1 in <b>e11</b>. Notches toward row 1.', 'The 74HC74 has two memory boxes: the 1 and the 2 of your number. The XOR gate decides when the 2 flips.', 'Without memory boxes there is nothing to count.'],
       ['Power for the blocks. At the bottom, connect the two <b>plus rows</b> and the two <b>minus rows</b>. Wires from plus on the right to <b>j2</b> and <b>j11</b>, and from <b>a8</b> and <b>a17</b> to the <b>minus row</b>.', 'Each block needs its own power: plus top right, minus bottom left.', 'Without power the blocks give no answer.'],
@@ -549,7 +549,7 @@ export const lessons3: Record<string, LessonText> = {
       plan: ['Two blocks with power.', 'Tie clear, set and unused gates.', 'The first box flips on every tick.', 'The direction and two XOR gates.', 'The COUNT button, the lights and the power.'],
       learn: 'Counting down is counting up with the boxes inverted. One XOR gate with the direction does that inverting.',
     },
-    predict: { q: 'The counter is at 0 and Direction is set to down. You press COUNT. What do you see?', opts: ['3: both lights on', '1: only the left light', 'Nothing changes'], why: 'There is no number below 0, so the counter wraps round to the highest: 3. The 74HC193 goes from 0 to 15 like this.' },
+    predict: { q: 'The counter is at 0 and Direction is set to down. You press COUNT. What do you see?', opts: ['3: both lights on', '1: only the left light', 'Nothing changes', "2: only the light for 2 stays on"], why: 'There is no number below 0, so the counter wraps round to the highest: 3. The 74HC193 goes from 0 to 15 like this.' },
     steps: [
       ['Two [[blocks|chip|chips]]: the <b>74HC74</b> with leg 1 in <b>e2</b> and the <b>74HC86</b> with leg 1 in <b>e11</b>. Notches toward row 1.', 'The 74HC74 has the two boxes of your number. The 74HC86 has the XOR gates that decide what flips.', 'Without memory boxes there is nothing to count.'],
       ['Power for the blocks. At the bottom, connect the two <b>plus rows</b> and the two <b>minus rows</b>. Wires from plus on the right to <b>j2</b> and <b>j11</b>, and from <b>a8</b> and <b>a17</b> to the <b>minus row</b>.', 'Each block needs its own power: plus top right, minus bottom left.', 'Without power the blocks give no answer.'],
@@ -590,7 +590,7 @@ export const lessons3: Record<string, LessonText> = {
       plan: ['Two blocks with power, clear and set tied.', 'The ring between the two boxes.', 'The STEP button for both boxes.', 'Four AND gates that each recognise one state.', 'Four lights and the power.'],
       learn: 'Memory boxes in a ring go through fixed states. Gates recognise each state and so point at one step.',
     },
-    predict: { q: 'The light is at step 3. You press STEP. Where does it go?', opts: ['Back to step 0', 'To step 4', 'It goes out'], why: 'The two boxes are in a ring. After four ticks they are back where they started.' },
+    predict: { q: 'The light is at step 3. You press STEP. Where does it go?', opts: ['Back to step 0', 'To step 4', 'It goes out', "Another tick at step 3, then to step 0"], why: 'The two boxes are in a ring. After four ticks they are back where they started.' },
     steps: [
       ['Two [[blocks|chip|chips]]: the <b>74HC74</b> with leg 1 in <b>e2</b> and the <b>74HC08</b> with leg 1 in <b>e11</b>. Notches toward row 1.', 'The 74HC74 has the two boxes of the ring. The 74HC08 has four AND gates: one per step.', 'Without boxes nobody remembers which step you are at.'],
       ['Power for the blocks. At the bottom, connect the two <b>plus rows</b> and the two <b>minus rows</b>. Wires from plus on the right to <b>j2</b> and <b>j11</b>, and from <b>a8</b> and <b>a17</b> to the <b>minus row</b>. Clear and set on plus: wires from <b>a2</b> and <b>a5</b> to the <b>plus row</b> on the left, and from <b>j3</b> and <b>j6</b> to the <b>plus row</b> on the right.', 'Each block needs its own power. Clear and set work on a 0, so on plus they do nothing.', 'A loose input picks up noise and then the light jumps at random.'],
@@ -629,7 +629,7 @@ export const lessons3: Record<string, LessonText> = {
       plan: ['One 74HC00 block with power.', 'Choose and the inverse of Choose.', 'The inputs A and B.', 'The gate that joins the two paths.', 'The light and the power supply.'],
       learn: 'A selector has two paths that are open in turn. Choose decides which path is open.',
     },
-    predict: { q: 'A is 1 and B is 0. Choose is on plus. What does the light do?', opts: ['Off: it follows B', 'On: it follows A', 'It blinks'], why: 'With Choose on plus the selector lets B through. A does not take part then, whatever it is.' },
+    predict: { q: 'A is 1 and B is 0. Choose is on plus. What does the light do?', opts: ['Off: it follows B', 'On: it follows A', 'It blinks', "On: the selector adds A and B together"], why: 'With Choose on plus the selector lets B through. A does not take part then, whatever it is.' },
     steps: [
       ['Press the [[block|chip]] <b>74HC00</b> across the center gap with leg 1 in <b>e3</b>. Notch toward row 1. You use all four NAND gates.', 'Four NAND gates are enough for one selector.', 'Without a block there are no gates to choose with.'],
       ['Power: at the bottom, connect the two <b>plus rows</b> and the two <b>minus rows</b>. A wire from plus on the right to <b>j3</b> and from <b>a9</b> to the <b>minus row</b>.', 'The block needs power: plus top right, minus bottom left.', 'Without power the block gives no answer.'],
@@ -668,7 +668,7 @@ export const lessons3: Record<string, LessonText> = {
       plan: ['Two blocks with power, unused inverters tied.', 'The two wires of the number.', 'The 1 and its inverse to the gates.', 'The 2 and its inverse to the gates.', 'Four lights and the power supply.'],
       learn: 'A translator has one AND gate for each number that looks at exactly that combination.',
     },
-    predict: { q: 'You set the 1 to plus and the 2 to plus. Which light is on?', opts: ['Light 3', 'Light 1 and light 2', 'No light at all'], why: '1 + 2 = 3. The translator turns the number into one wire: only light 3 turns on.' },
+    predict: { q: 'You set the 1 to plus and the 2 to plus. Which light is on?', opts: ['Light 3', 'Light 1 and light 2', 'No light at all', "Light 2: only the highest input counts"], why: '1 + 2 = 3. The translator turns the number into one wire: only light 3 turns on.' },
     steps: [
       ['Two [[blocks|chip|chips]]: the <b>74HC14</b> with leg 1 in <b>e2</b> and the <b>74HC08</b> with leg 1 in <b>e11</b>. Notches toward row 1.', 'The inverters (NOT) also make the inverse of each wire. The four AND gates each recognise one number.', 'Without blocks there is nothing to translate.'],
       ['Power: at the bottom, connect the two <b>plus rows</b> and the two <b>minus rows</b>. Wires from plus on the right to <b>j2</b> and <b>j11</b>, and from <b>a8</b> and <b>a17</b> to the <b>minus row</b>. You do not use four inverters: a wire from <b>a6</b> to the <b>minus row</b> on the left, and from <b>j3</b>, <b>j5</b> and <b>j7</b> to the <b>minus row</b> on the right.', 'Each block needs its own power. Unused inputs must not dangle.', 'A loose input picks up noise and then the block does strange things.'],
@@ -706,7 +706,7 @@ export const lessons3: Record<string, LessonText> = {
       plan: ['Two blocks with power, unused gates tied.', 'Three keys, each with a brake.', 'The priority for key 1.', 'Two OR gates make the number.', 'Two lights and the power supply.'],
       learn: 'A key translator first gives priority to the highest key and then makes the number with OR gates.',
     },
-    predict: { q: 'You press key 1 and key 2 at once. Which number do you see?', opts: ['2: the highest key wins', '3: they are added', '1: the first key wins'], why: 'The gates give priority to the highest key. Key 1 only counts if key 2 is not pressed.' },
+    predict: { q: 'You press key 1 and key 2 at once. Which number do you see?', opts: ['2: the highest key wins', '3: they are added', '1: the first key wins', "0: pressing together does not count as input"], why: 'The gates give priority to the highest key. Key 1 only counts if key 2 is not pressed.' },
     steps: [
       ['Two [[blocks|chip|chips]]: the <b>74HC00</b> with leg 1 in <b>e2</b> and the <b>74HC32</b> with leg 1 in <b>e11</b>. Notches toward row 1.', 'The NAND gates take care of priority, the OR gates make the number.', 'Without blocks there is nothing to translate.'],
       ['Power: at the bottom, connect the two <b>plus rows</b> and the two <b>minus rows</b>. Wires from plus on the right to <b>j2</b> and <b>j11</b>, and from <b>a8</b> and <b>a17</b> to the <b>minus row</b>. The gates you do not use: wires from <b>j3</b>, <b>j4</b>, <b>j12</b>, <b>j13</b>, <b>j15</b> and <b>j16</b> to the <b>minus row</b> on the right.', 'Each block needs its own power. Unused inputs must not dangle.', 'A loose input picks up noise.'],
@@ -745,7 +745,7 @@ export const lessons3: Record<string, LessonText> = {
       plan: ['Two blocks with power, unused inputs tied.', 'The digit display with its brake.', 'The two wires of the number.', 'Per segment a wire, inverter or OR gate.', 'The power supply last of all.'],
       learn: 'For each segment you find for which digits it lights, and you make a little gate for that.',
     },
-    predict: { q: 'Which segment lights for all four digits 0, 1, 2 and 3?', opts: ['The top right segment (b)', 'The middle segment (g)', 'The bottom segment (d)'], why: 'Top right is in 0, 1, 2 and 3. So that segment needs no translating: it is simply tied to plus.' },
+    predict: { q: 'Which segment lights for all four digits 0, 1, 2 and 3?', opts: ['The top right segment (b)', 'The middle segment (g)', 'The bottom segment (d)', "The lower-right segment (c)"], why: 'Top right is in 0, 1, 2 and 3. So that segment needs no translating: it is simply tied to plus.' },
     steps: [
       ['Two [[blocks|chip|chips]]: the <b>74HC14</b> with leg 1 in <b>e2</b> and the <b>74HC32</b> with leg 1 in <b>e11</b>. Notches toward row 1.', 'The inverters (NOT) and OR gates translate the number into segments.', 'Without blocks there is nothing to translate.'],
       ['Power: at the bottom, connect the two <b>plus rows</b> and the two <b>minus rows</b>. Wires from plus on the right to <b>j2</b> and <b>j11</b>, and from <b>a8</b> and <b>a17</b> to the <b>minus row</b>. What you do not use: wires from <b>j3</b>, <b>j5</b>, <b>j7</b>, <b>j12</b> and <b>j13</b> to the <b>minus row</b> on the right.', 'Each block needs its own power. Unused inputs must not dangle.', 'A loose input picks up noise.'],
@@ -786,7 +786,7 @@ export const lessons3: Record<string, LessonText> = {
       plan: ['Two blocks with power, unused inputs tied.', 'The bus with a brake to plus.', 'Two valves that can pull the bus.', 'Two senders, each with a gate.', 'The receiver with a light, and the power.'],
       learn: 'On a bus one talks at a time. Whoever has nothing to say lets go of the wire completely.',
     },
-    predict: { q: 'Bit 1 is 1, but Open 1 is closed. Open 2 is closed too. What does the light do?', opts: ['Off: no sender is talking on the wire', 'On: Bit 1 is 1 after all', 'It blinks'], why: 'A closed gate lets go of the wire completely. What the sender wants to say does not reach the wire.' },
+    predict: { q: 'Bit 1 is 1, but Open 1 is closed. Open 2 is closed too. What does the light do?', opts: ['Off: no sender is talking on the wire', 'On: Bit 1 is 1 after all', 'It blinks', "On: it holds its previous state"], why: 'A closed gate lets go of the wire completely. What the sender wants to say does not reach the wire.' },
     steps: [
       ['Two [[blocks|chip|chips]]: the <b>74HC08</b> with leg 1 in <b>e2</b> and the <b>74HC14</b> with leg 1 in <b>e11</b>. Notches toward row 1.', 'The AND gates are the gates of the senders. The inverter (NOT) is the receiver.', 'Without blocks there are no gates.'],
       ['Power: at the bottom, connect the two <b>plus rows</b> and the two <b>minus rows</b>. Wires from plus on the right to <b>j2</b> and <b>j11</b>, and from <b>a8</b> and <b>a17</b> to the <b>minus row</b>. What you do not use: wires from <b>a13</b> and <b>a15</b> to the <b>minus row</b> on the left, and from <b>j3</b>, <b>j4</b>, <b>j6</b>, <b>j7</b>, <b>j12</b>, <b>j14</b> and <b>j16</b> to the <b>minus row</b> on the right.', 'Each block needs its own power. Unused inputs must not dangle.', 'A loose input picks up noise.'],
@@ -826,7 +826,7 @@ export const lessons3: Record<string, LessonText> = {
       plan: ['Three blocks with power.', 'Tie the unused gates.', 'The three inputs A, B and Carry-in.', 'The digit with two XOR gates.', 'Carrying with AND and OR, the lights and the power.'],
       learn: 'A full adder is two half adders with an OR gate. Four in a row count to 15.',
     },
-    predict: { q: 'A, B and Carry-in are all 1. What do you see?', opts: ['Sum 1 and Carry 1: together 3', 'Sum 0 and Carry 1: together 2', 'Sum 1 and Carry 0: together 1'], why: '1 + 1 + 1 = 3, and 3 is 11 in binary. The digit is 1 and a 1 carries.' },
+    predict: { q: 'A, B and Carry-in are all 1. What do you see?', opts: ['Sum 1 and Carry 1: together 3', 'Sum 0 and Carry 1: together 2', 'Sum 1 and Carry 0: together 1', "Sum 0 and Carry 0: together 0"], why: '1 + 1 + 1 = 3, and 3 is 11 in binary. The digit is 1 and a 1 carries.' },
     steps: [
       ['Three [[blocks|chip|chips]]: the <b>74HC86</b> with leg 1 in <b>e2</b>, the <b>74HC08</b> with leg 1 in <b>e11</b> and the <b>74HC32</b> with leg 1 in <b>e20</b>. Notches toward row 1.', 'XOR gates make the digit, AND gates and an OR gate the 1 that carries.', 'Without blocks there is nothing to calculate with.'],
       ['Power: at the bottom, connect the two <b>plus rows</b> and the two <b>minus rows</b>. Wires from plus on the right to <b>j2</b>, <b>j11</b> and <b>j20</b>, and from <b>a8</b>, <b>a17</b> and <b>a26</b> to the <b>minus row</b>.', 'Each block needs its own power: plus top right, minus bottom left.', 'Without power the blocks give no answer.'],
@@ -866,7 +866,7 @@ export const lessons3: Record<string, LessonText> = {
       plan: ['One 74HC14 block with power, unused inverters tied.', 'The bucket on the input.', 'A brake from the output back to the input.', 'The light on the output.', 'The power supply last of all.'],
       learn: 'A clock is something that keeps switching itself. A bucket and a threshold set the pace.',
     },
-    predict: { q: 'You replace the 10k brake with a 100k one. What does the light do?', opts: ['It blinks much more slowly', 'It blinks much faster', 'It stays on'], why: 'Through a bigger brake the bucket fills and empties more slowly. Each tick then takes longer, about ten times as long.' },
+    predict: { q: 'You replace the 10k brake with a 100k one. What does the light do?', opts: ['It blinks much more slowly', 'It blinks much faster', 'It stays on', "It blinks at the same speed"], why: 'Through a bigger brake the bucket fills and empties more slowly. Each tick then takes longer, about ten times as long.' },
     steps: [
       ['Press the [[block|chip]] <b>74HC14</b> across the center gap with leg 1 in <b>e10</b>. Notch toward row 1. You use one of the six inverters.', 'The 74HC14 has six inverters (NOT) with a threshold. You need one.', 'Without an inverter nothing flips.'],
       ['Power: at the bottom, connect the two <b>plus rows</b> and the two <b>minus rows</b>. A wire from plus on the right to <b>j10</b> and from <b>a16</b> to the <b>minus row</b>. The other five inverters go to minus: wires from <b>a12</b> and <b>a14</b> to the <b>minus row</b> on the left, and from <b>j11</b>, <b>j13</b> and <b>j15</b> to the <b>minus row</b> on the right.', 'The block needs power. The inverters you do not use must not dangle.', 'A loose input picks up noise.'],
