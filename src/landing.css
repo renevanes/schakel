@@ -114,6 +114,12 @@
 .ticks li { padding-left: 26px; position: relative; margin: 6px 0; }
 .ticks li::before { content: "✓"; position: absolute; left: 0; color: var(--ok); font-weight: 700; }
 .ticks { list-style: none; padding: 0; }
+/* De twee hoofdroutes staan groter dan de andere paden. */
+.main-routes { grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr)); }
+.main-routes .path-card-body b { font-size: 24px; }
+.more-title { margin: 18px 0 0; font: 700 20px/1.2 var(--display); }
+.more-paths { grid-template-columns: repeat(auto-fill, minmax(min(100%, 220px), 1fr)); }
+.more-paths .path-card-body b { font-size: 18px; }
 /* Op een telefoon staan plaatje en tekst naast elkaar, zodat je de vijf paden snel overziet. */
 @media (max-width: 560px) {
   .path-card { flex-direction: row; }
@@ -124,6 +130,10 @@
   .path-card-body small { font-size: 14px; }
   .path-card-go { width: 30px; height: 30px; right: 8px; bottom: 8px; }
   .path-card-meta { font-size: 13px; }
+  .main-routes .path-card { flex-direction: column; }
+  .main-routes .path-card-art { width: auto; display: block; padding: 8px 12px 0; border-right: 0; border-bottom: 4px solid var(--pad); }
+  .main-routes .path-card-art .path-art { max-height: 140px; }
+  .main-routes .path-card-body b { font-size: 21px; }
 }
 /* Bovenaan een padpagina: het plaatje van het pad naast de titel, net als op de kaart. */
 .path-top { display: grid; gap: 14px; align-items: center; }
