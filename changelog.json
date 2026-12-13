@@ -1,5 +1,14 @@
 [
   {
+    "version": "0.171",
+    "date": "2026-12-13",
+    "changes": [
+      "Het AI-pad begint met een proefje: voorspel, train en toets een cijferherkenner met aparte tekeningen. Daarna ga je van voorbeelden naar neuronen, beeld, taal en een eigen model.",
+      "De lessen over de compiler en het besturingssysteem staan nu als extra route bij Computer bouwen. De technische AI-lessen blijven beschikbaar als verdieping.",
+      "Aan het begin van een les staat de keuze Met alle uitleg of Meteen proberen niet meer als twee grote knoppen in beeld, maar achter een klein knopje Meer onder Start de les."
+    ]
+  },
+  {
     "version": "0.170",
     "date": "2026-12-13",
     "changes": [

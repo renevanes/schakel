@@ -1,2 +1,0 @@
-Het AI-pad begint met een proefje: voorspel, train en toets een cijferherkenner met aparte tekeningen. Daarna ga je van voorbeelden naar neuronen, beeld, taal en een eigen model.
-De lessen over de compiler en het besturingssysteem staan nu als extra route bij Computer bouwen. De technische AI-lessen blijven beschikbaar als verdieping.
