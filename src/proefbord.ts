@@ -353,7 +353,7 @@ export function renderProefbord(start: number | { lesson: Lesson; mode: 'bouw' |
       const diff = compareLesson(lesson, parts);
       return modes + '<p>' + t('De hele schakeling van de les staat op het bord. Verander iets en kijk wat er gebeurt: verschuif een draadje, draai een lampje om of haal een stroomrem weg.') + '</p>' +
         (diff.length ? '<div class="pb-diff"><p class="say">' + t('Je versie doet iets anders dan de les:') + '</p><ul>' + diff.slice(0, 4).map((d) => '<li>' + d + '</li>').join('') + '</ul></div>' : '<p class="say good">' + t('Je versie doet nog precies wat de les vraagt.') + '</p>') +
-        '<div class="row"><button class="btn" type="button" data-reset>' + icon('again') + t('Zet terug zoals in de les') + '</button></div>';
+        '<div class="row"><button class="btn" type="button" data-reset>' + icon('again') + t('Zet terug') + '</button></div>';
     }
     const L = lesson, missing = progress().missing, s = L.steps[step], ok = missing[step].length === 0 && !leftToRemove(step).length, last = step === L.steps.length - 1;
     const wrong = wrongNotes();

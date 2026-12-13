@@ -52,7 +52,7 @@ export function chipLayers(c: ChipInfo): string {
 export function chipLessonCard(c: ChipInfo): string {
   return '<section class="card stack chip-card"><p class="kicker">' + icon('chip') + t('Nieuw blokje') + '</p><h2 tabindex="-1">' + c[lang].t + ': ' + c[lang].kid + '</h2>' +
     '<div class="chip-split"><div class="stack"><p>' + c[lang].s + '</p><p>' + pinText(c[lang].pins) + '</p></div>' + chipPinout(c) + '</div>' +
-    '<button class="btn" type="button" data-term="' + c.id + '">' + icon('book') + t('Alles over de ') + c.type + t(', ook van binnen') + '</button></section>';
+    '<button class="btn" type="button" data-term="' + c.id + '">' + icon('book') + t('Meer over dit blokje') + '</button></section>';
 }
 
 export const allChips = (): ChipInfo[] => CHIP_INFO;

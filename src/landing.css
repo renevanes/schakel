@@ -172,12 +172,7 @@
 .ph-facts .ic { width: 16px; height: 16px; stroke: var(--pad); }
 .ph-go { display: flex; flex-direction: column; gap: 10px; padding: 12px; border-radius: 16px; background: var(--surface); border: 1px solid var(--line); }
 .ph-go .path-head b { font-size: 1.0625rem; }
-.ph-go .next-lesson { justify-content: flex-start; text-align: left; gap: 12px; padding: 10px 14px; }
-.ph-go .next-lesson > span { display: flex; flex-direction: column; min-width: 0; }
-.ph-go .next-lesson small { font: 400 0.8125rem/1.2 var(--body); opacity: .85; }
-.ph-go .next-lesson .next-at { margin-left: auto; font: 400 0.875rem var(--body); opacity: .9; white-space: nowrap; }
-@media (min-width: 900px) { .ph-go .next-lesson .lthumb { display: none; } }
-@media (max-width: 599px) { .ph-go .next-lesson { min-height: 64px; } .path-hero2 .path-card-art { display: none; } .path-hero2 h1 { font-size: 28px; } .ph-go .next-lesson .lthumb { display: none; } }
+@media (max-width: 599px) { .path-hero2 .path-card-art { display: none; } .path-hero2 h1 { font-size: 28px; } }
 @media (min-width: 600px) and (max-width: 999px) { .path-hero2 { grid-template-columns: 150px minmax(0, 1fr); } .ph-go { grid-column: 1 / -1; } }
 @media (min-width: 1000px) { .path-hero2 { grid-template-columns: 170px minmax(0, 1fr) 380px; } }
 

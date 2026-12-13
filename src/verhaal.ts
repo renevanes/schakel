@@ -34,7 +34,7 @@ const letters: Widget = {
 
 /** Les 2: een schakelaar zet lampje 1 aan; die stroom zet een stroomdeurtje om dat lampje 2 bedient. Het deurtje kun je omdraaien. */
 const deurtje: Widget = {
-  html: () => '<div class="vh-chain" data-chain></div><div class="row"><button type="button" class="btn" data-flip>' + icon('flip') + t('Draai het stroomdeurtje om') + '</button></div>',
+  html: () => '<div class="vh-chain" data-chain></div><div class="row"><button type="button" class="btn" data-flip>' + icon('flip') + t('Draai het deurtje om') + '</button></div>',
   mount: (root, done) => {
     let sw = false, inv = false, both = false, split = false;
     const box = root.querySelector<HTMLElement>('[data-chain]')!, flip = root.querySelector<HTMLButtonElement>('[data-flip]')!;

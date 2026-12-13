@@ -73,7 +73,7 @@ export function wireSam(root: HTMLElement, h: SamHooks): void {
         (places.length ? '<ul class="plain stack">' + places.map((p) => '<li><b>' + esc(h.name(p.plek as Slot)) + ':</b> ' + esc(p.uitleg) + '</li>').join('') + '</ul>' : '') +
         (answer.kan_niet ? '<p class="note">' + esc(answer.kan_niet) + '</p>' : '') +
         '<p class="note">' + t('Probeer het hieronder uit. Snap je een blok niet, vraag het dan aan Sam in de chat.') + '</p>' +
-        '<div class="row"><button type="button" class="btn" data-sam-undo>' + icon('undo') + t('Terug naar mijn eigen blokken') + '</button></div></div>';
+        '<div class="row"><button type="button" class="btn" data-sam-undo>' + icon('undo') + t('Mijn blokken') + '</button></div></div>';
     }).catch((err: Error) => {
       out.innerHTML = '<p class="say">' + (err.message === 'te-snel' ? t('Even wachten: probeer het over een minuut opnieuw.') : t('Dit is niet gelukt. Controleer je verbinding en probeer het opnieuw.')) + '</p>';
     }).finally(() => { b.disabled = false; });

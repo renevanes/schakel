@@ -99,7 +99,7 @@ export function benchList(lesson: Lesson, compact = false): string {
           '</figcaption></figure><p>' +
           (chip(row) ? chip(row)![lang].s : C.parts[row.id].what) +
           '</p>' +
-          (chip(row) ? '<p><button class="btn small" type="button" data-term="' + chip(row)!.id + '">' + icon('book') + t('Alles over de ') + row.label + t(', ook van binnen') + '</button></p>' : '') +
+          (chip(row) ? '<p><button class="btn small" type="button" data-term="' + chip(row)!.id + '">' + icon('book') + t('Meer over dit blokje') + '</button></p>' : '') +
           (C.parts[row.id].url
             ? '<p><a href="' +
               C.parts[row.id].url +

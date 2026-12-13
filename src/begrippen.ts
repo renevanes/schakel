@@ -95,7 +95,7 @@ export function renderTerm(id: string): void {
       '<h2>' + t('Hoe een chip gemaakt wordt') + '</h2>' + buildLink('diep-zo-maak-je-een-chip'), [id]);
     if (tab === 'samen') return rel.length ? '<p class="note">' + t('Deze begrippen horen erbij. Tik erop voor hun eigen uitleg.') + '</p><div class="term-grid">' + rel.map((r) => termTile(r, true)).join('') + '</div>' : '<p class="note">' + t('Nog geen verwante begrippen.') + '</p>';
     if (chip) return linkTerms('<p class="lead">' + g.s + '</p><p>' + g.x + '</p><h2>' + t('De pootjes') + '</h2><div class="chip-split"><p>' + pinText(chip[lang].pins) + '</p>' + chipPinout(chip) + '</div>' +
-      '<button class="btn" type="button" data-tab="binnen">' + icon('cube') + t('Zo zit hij van binnen') + '</button>', [id]);
+      '<button class="btn" type="button" data-tab="binnen">' + icon('cube') + t('Van binnen') + '</button>', [id]);
     return termArt(id) + linkTerms('<p class="lead">' + g.s + '</p><h2>' + t('Hoe het precies zit') + '</h2><p>' + g.x + '</p>' +
       (mod ? '<h2>' + t('Uitgebreide uitleg') + '</h2><ol class="term-cards">' + mod.cards.map((c) => '<li><b>' + c.h + '</b> ' + c.p + '</li>').join('') + '</ol>' +
         '<a class="btn" href="#theorie-' + mod.slug + '">' + icon('book') + t('Probeer het met proefjes') + '</a>' : ''), [id]);

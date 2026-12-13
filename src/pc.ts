@@ -88,7 +88,7 @@ const WIDGETS: Record<PcWidget, Widget> = {
   },
   flash: {
     html: () => '<div class="pc-flash"><div><b>' + t('Werkgeheugen (RAM)') + '</b><div class="bitrow" data-row="ram"></div></div><div><b>' + t('Opslag (SSD)') + '</b><div class="bitrow" data-row="ssd"></div></div></div>' +
-      '<div class="row"><button type="button" class="btn primary" data-power>' + icon('power') + t('Stroom uit en weer aan') + '</button></div><p class="say" role="status" data-flash-say></p>',
+      '<div class="row"><button type="button" class="btn primary" data-power>' + icon('power') + t('Uit en aan') + '</button></div><p class="say" role="status" data-flash-say></p>',
     mount: (root, done) => {
       const bits: Record<'ram' | 'ssd', boolean[]> = { ram: Array(8).fill(false), ssd: Array(8).fill(false) };
       const draw = () => (['ram', 'ssd'] as const).forEach((row) => {

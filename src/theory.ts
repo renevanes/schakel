@@ -375,7 +375,7 @@ export function renderModule(slug: string): void {
     return kindTag('klaar') + '<div class="card stack win"><h2>' + got + t(' van ') + m.quiz.length + t(' goed') + '</h2>' +
       '<div class="row"><button class="btn" type="button" data-nav="-1">' + t('Terug') + '</button>' +
       '<button class="btn" type="button" data-retry>' + t('Probeer opnieuw') + '</button></div></div>' +
-      '<a class="btn" href="#meer-oefenen-' + m.slug + '">' + t('Oefen meer, met steeds andere opgaven') + '</a>' +
+      '<a class="btn" href="#meer-oefenen-' + m.slug + '">' + t('Oefen meer') + '</a>' +
       (game ? '<a class="btn" href="#spel-' + game.key + '">' + gameIcon(game.key) + ' ' + t('Speel: ') + game.title + '</a>' : '') +
       (lesson ? '<div class="card stack">' + kindTag('bouw') + '<strong>' + lesson.title + '</strong><div class="row">' +
         '<a class="btn" href="#les-' + lesson.id + '?werk=real">' + t('Met echte onderdelen') + '</a>' +

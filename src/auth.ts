@@ -69,7 +69,7 @@ export function renderAuth(): void {
   const tabs = mode === 'inloggen' || mode === 'registreren';
   const titles = {
     inloggen: t('Inloggen bij Schakel'), registreren: t('Account maken'),
-    'wachtwoord-vergeten': t('Wachtwoord vergeten'), inlogcode: t('Inloggen met een inlogcode'),
+    'wachtwoord-vergeten': t('Wachtwoord vergeten'), inlogcode: t('Met inlogcode'),
   };
   const intro = {
     inloggen: t('Log in om je voortgang op al je apparaten te hebben.'),
@@ -98,7 +98,7 @@ export function renderAuth(): void {
       fieldHtml({ name: 'naam', label: t('Gebruikersnaam'), auto: 'username', max: 30 }) +
       fieldHtml({ name: 'herstelcode', label: t('Herstelcode'), auto: 'off', max: 24, placeholder: 'ABCD-EFGH-JKLM-NPQR' }) +
       fieldHtml({ name: 'wachtwoord', label: t('Nieuw wachtwoord'), type: 'password', auto: 'new-password' }) +
-      '<button class="btn primary" type="submit">' + icon('lock') + t('Nieuw wachtwoord instellen') + '</button>' +
+      '<button class="btn primary" type="submit">' + icon('lock') + t('Nieuw wachtwoord') + '</button>' +
       '<p class="hint">' + t('Herstelcode kwijt? Dan kan Schakel je wachtwoord niet herstellen, want Schakel kent je e-mailadres niet. Maak in dat geval een nieuw account.') + '</p>',
     inlogcode:
       fieldHtml({ name: 'code', label: t('Inlogcode'), auto: 'one-time-code', max: 12, placeholder: 'ABCD-EFGH' }) + carryHtml() +
@@ -108,7 +108,7 @@ export function renderAuth(): void {
     '<div class="auth-card card stack"><div class="auth-head">' + icon('user', 'ic auth-ico') + '<h1>' + titles[mode] + '</h1><p class="muted">' + intro[mode] + '</p></div>' +
     (tabs ? '<div class="seg" role="tablist"><a role="tab" href="#inloggen" data-noicon aria-selected="' + (mode === 'inloggen') + '">' + t('Inloggen') + '</a><a role="tab" href="#registreren" data-noicon aria-selected="' + (mode === 'registreren') + '">' + t('Account maken') + '</a></div>' : '') +
     '<form class="stack auth-form" novalidate>' + forms[mode] + '<p class="form-msg" role="alert"></p></form>' +
-    (mode === 'inloggen' ? '<div class="or"><span>' + t('of') + '</span></div><a class="btn" href="#inlogcode">' + icon('swap') + t('Inloggen met een inlogcode') + '</a>' +
+    (mode === 'inloggen' ? '<div class="or"><span>' + t('of') + '</span></div><a class="btn" href="#inlogcode">' + icon('swap') + t('Met inlogcode') + '</a>' +
       (googleOn ? '<a class="btn" href="#account">' + icon('user') + t('Inloggen met Google') + '</a>' : '') : '') +
     (!tabs ? '<a class="auth-link" href="#inloggen">' + icon('back') + t('Terug naar inloggen') + '</a>' : '') +
     '</div><p class="hint auth-foot">' + t('Je hebt geen account nodig om Schakel te gebruiken. Zonder account blijft je voortgang op dit toestel.') + '</p></section>';
