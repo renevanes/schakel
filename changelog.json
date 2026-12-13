@@ -1,5 +1,12 @@
 [
   {
+    "version": "0.177",
+    "date": "2026-12-13",
+    "changes": [
+      "Elke uitlegkaart in het AI-pad heeft nu ook een tekst Met vakwoorden en een tekst Technisch."
+    ]
+  },
+  {
     "version": "0.176",
     "date": "2026-12-13",
     "changes": [
