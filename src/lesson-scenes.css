@@ -191,3 +191,14 @@
 .lesson-scene .score-wave-base { stroke: #667e91; }
 .lesson-scene .score-wave-live { stroke: #b6cad9; }
 .lesson-scene .score-wave-live[data-motion-value="1"] { stroke: #ffce58; }
+/* De som onder elkaar bij de optellessen. */
+.sum-w { text-anchor: middle; font: 700 12px var(--body); fill: #9dc2ce; }
+.sum-d { text-anchor: middle; font: 800 24px var(--mono); fill: #f4fbfd; }
+.sum-d.sum-r { fill: #ffde8a; }
+.sum-l { font: 700 18px var(--body); fill: #d6f7ef; }
+.sum-l.small { font-size: 12px; }
+.sum-v { text-anchor: end; font: 700 18px var(--mono); fill: #d6f7ef; }
+.sum-v.sum-r { fill: #ffde8a; }
+.sum-c circle { fill: #ffd77a; }
+.sum-c text { text-anchor: middle; font: 800 13px var(--mono); fill: #252b2a; }
+.sum-line { stroke: #d6f7ef; stroke-width: 2.5; }

@@ -1,0 +1,24 @@
+/* De proeven in de fase Proberen: één proef tegelijk, met Doe, Wat je ziet en Waarom. */
+.proef { gap: 10px; border-left: 4px solid var(--brand); }
+.proef-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
+.proef-kop { margin: 0; display: flex; align-items: center; gap: 6px; font-weight: 700; color: var(--brand); }
+.proef-dots { display: flex; gap: 6px; list-style: none; margin: 0; padding: 0; }
+.proef-dot { width: 28px; height: 28px; border-radius: 50%; border: 2px solid var(--line); background: var(--surface); color: var(--muted); font: 700 0.8125rem var(--body); display: grid; place-items: center; padding: 0; }
+.proef-dot .ic { width: 16px; height: 16px; }
+.proef-dot[aria-current="step"] { border-color: var(--brand); color: var(--brand); }
+.proef-dot.done { border-color: var(--ok); background: var(--ok); color: var(--surface); }
+.proef-dot:disabled { opacity: 1; cursor: default; }
+.proef-part { margin: 0; line-height: 1.45; }
+.proef-label { display: inline-flex; align-items: center; gap: 4px; margin-right: 6px; font-weight: 700; }
+.proef-label .ic { width: 18px; height: 18px; }
+.proef-doe .proef-label { color: var(--brand); }
+.proef-result { display: grid; gap: 8px; padding-top: 8px; border-top: 1px solid var(--line); }
+.proef-ok { margin: 0; display: flex; align-items: center; gap: 6px; color: var(--ok); }
+.proef-actions { margin: 0; }
+.proef-wait, .proef-end { margin: 0; }
+/* De knop die je voor deze proef moet omzetten, krijgt een ring. */
+.proef-hint { outline: 3px solid var(--hl); outline-offset: 2px; }
+@media (prefers-reduced-motion: no-preference) {
+  .proef-hint { animation: proef-ring 1.6s ease-in-out infinite; }
+  @keyframes proef-ring { 50% { outline-color: transparent; } }
+}
