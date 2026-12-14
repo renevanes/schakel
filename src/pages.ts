@@ -314,7 +314,7 @@ export function renderPath(arg: string, selected?: number): void {
   const sub = selected !== undefined ? String(selected) : sub0, chosen = sub ? tabs.find((x) => x.id === sub) : undefined;
   /* Een les als rij: hetzelfde op de padpagina (uitgeklapt hoofdstuk) en op het scherm van een hoofdstuk. */
   const stopItemOf = (tab: Tab) => { const stop = stopOf(tab); return stop ? tab.list.find((x) => x.slug === stop.les) : undefined; };
-  const lessonRow = (l: PathItem, stopItem?: PathItem) => '<li><a href="' + l.href + '" class="lesson-row' + (store.done[l.slug] ? ' done' : '') + (l.slug === next.slug ? ' is-next' : '') + (l === stopItem ? ' is-ms' : '') + '"><span class="n">' + (store.done[l.slug] ? '✓' : numOf(l.slug)) + '</span>' +
+  const lessonRow = (l: PathItem, stopItem?: PathItem) => '<li><a href="' + l.href + '" class="lesson-row has-thumb' + (store.done[l.slug] ? ' done' : '') + (l.slug === next.slug ? ' is-next' : '') + (l === stopItem ? ' is-ms' : '') + '">' + itemThumb(p, l) + '<span class="n">' + (store.done[l.slug] ? '✓' : numOf(l.slug)) + '</span>' +
     '<span class="lr-t"><b>' + l.title + '</b><small>' + l.goal + '</small>' + rowBadges(l) + statusChip(l.slug) + '</span>' + (l === stopItem ? '<span class="lr-star"' + tipAttrs(t('Mijlpaal'), t('Na deze les werkt de mijlpaal van dit hoofdstuk.')) + '>' + btnIcon('star') + '</span>' : '') + '</a></li>';
   if (chosen) { renderChapterScreen(chosen); return; }
 
@@ -334,43 +334,53 @@ export function renderPath(arg: string, selected?: number): void {
     nextUp(next.title, '<small>' + (nextTab && !nextTab.group && main.length > 1 ? t('Hoofdstuk ') + number(nextTab) + ' · ' + nextTab.title : next.chapter.title) + (resume ? ' · ' + t('Stap ') + store.at![next.slug].n + t(' van ') + store.at![next.slug].of : '') + '</small>', itemThumb(p, next)) +
     goOn(next.href, resume || pr.done || pr.started ? t('Ga verder') : t('Begin')) + '</div></section>';
   const extraTabs = tabs.filter((x) => x.group === 'extra'), oefenTabs = tabs.filter((x) => x.group === 'oefen');
-  const tabLink = (id: typeof section, href: string, label: string) => '<a class="route-tab' + (section === id ? ' is-on' : '') + '" href="' + href + '"' + (section === id ? ' aria-current="page"' : '') + '>' + label + '</a>';
-  const routeTabs = extraTabs.length || oefenTabs.length ? '<nav class="route-tabs" aria-label="' + t('Routes') + '">' + tabLink('main', '#pad-' + p.key, t('Hoofdroute')) +
-    (extraTabs.length ? tabLink('extra', '#pad-' + p.key + '/extra', t('Extra routes') + ' (' + extraTabs.length + ')') : '') + (oefenTabs.length ? tabLink('oefen', '#pad-' + p.key + '/oefenen', t('Oefenen')) : '') + '</nav>' : '';
-  const shown = section === 'extra' ? extraTabs : section === 'oefen' ? oefenTabs : main;
-  /* Wens Rene (14 dec 2026): op de padpagina alle lessen kunnen zien. Elk hoofdstuk klapt open met zijn lessen; het hoofdstuk waar je nu bent staat open. */
-  const routeRow = (tab: Tab) => {
-    const done = doneOf(tab), total = tab.list.length, full = total > 0 && done === total, now = tab === nextTab, stop = stopOf(tab);
-    const dot = full ? btnIcon('check') : tab.group ? btnIcon(tab.group === 'oefen' ? 'grid' : 'chip') : String(number(tab));
-    const head = '<span class="route-dot">' + dot + '</span><span class="route-t"><span class="route-top"><b>' + tab.title + '</b>' +
-      (total ? '<small>' + done + '/' + total + '</small>' : '') + '</span>' +
+  /*
+   * Keuze Rene (14 dec 2026, variant A): links (op een telefoon als veegstrook) alle hoofdstukken van Hoofdroute, Extra routes en Oefenen, elk met zijn mijlpaal
+   * en voortgang. Ernaast (op een telefoon eronder) het gekozen hoofdstuk met leerdoelvraag, mijlpaal en al zijn lessen met plaatje. Begin: het hoofdstuk waar je nu bent.
+   */
+  const groups = ([[t('Hoofdroute'), main], [t('Extra routes'), extraTabs], [t('Oefenen'), oefenTabs]] as [string, Tab[]][]).filter((x) => x[1].length);
+  const dotOf = (tab: Tab) => { const total = tab.list.length; return total > 0 && doneOf(tab) === total ? btnIcon('check') : tab.group ? btnIcon(tab.group === 'oefen' ? 'grid' : 'chip') : String(number(tab)); };
+  const vraagOf = (tab: Tab) => g?.vragen?.[tab.id] ?? (tab.id.includes('-') ? g?.vragen?.[tab.id.split('-')[0]] : undefined);
+  const remembered = (() => { try { return sessionStorage.getItem('pad-hoofdstuk-' + p.key) ?? ''; } catch { return ''; } })();
+  const first = (section === 'extra' ? extraTabs[0] : section === 'oefen' ? oefenTabs[0] : undefined) ?? tabs.find((x) => x.id === remembered) ?? nextTab ?? main[0];
+  const navRow = (tab: Tab) => {
+    const done = doneOf(tab), total = tab.list.length, full = total > 0 && done === total, stop = stopOf(tab);
+    return '<li><button type="button" class="route-row' + (full ? ' is-done' : '') + (tab === nextTab ? ' is-now' : '') + (tab === first ? ' is-on' : '') + '" data-chapter="' + tab.id + '" aria-pressed="' + (tab === first) + '">' +
+      '<span class="route-dot">' + dotOf(tab) + '</span><span class="route-t"><span class="route-top"><b>' + tab.title + '</b>' + (total ? '<small>' + done + '/' + total + '</small>' : '') + '</span>' +
       (stop ? '<span class="route-ms">' + btnIcon(full ? 'check' : 'star') + '<span>' + t('Mijlpaal ') + stopNo(tab) + ': ' + wd(stop.titel) + '</span></span>' : '<span class="route-sub">' + tab.sub + '</span>') +
-      (total ? '<span class="route-bar" aria-hidden="true"><i style="width:' + Math.round(done / total * 100) + '%"></i></span>' : '') + '</span>';
-    const cls = 'route-row' + (full ? ' is-done' : '') + (now ? ' is-now' : '');
-    const href = '#pad-' + p.key + '/' + tab.id;
-    if (!total) return '<li><a class="' + cls + '" href="' + href + '">' + head + '</a></li>';
-    return '<li><details class="route-fold"' + (now ? ' open' : '') + '><summary class="' + cls + '">' + head + '<span class="route-chev" aria-hidden="true">' + btnIcon('down') + '</span></summary>' +
-      '<div class="route-lessons"><ol class="lesson-rows">' + tab.list.map((l) => lessonRow(l, stopItemOf(tab))).join('') + '</ol>' +
-      '<a class="link route-open" href="' + href + '">' + t('Open dit hoofdstuk') + ' →</a></div></details></li>';
+      (total ? '<span class="route-bar" aria-hidden="true"><i style="width:' + Math.round(done / total * 100) + '%"></i></span>' : '') + '</span></button></li>';
   };
-  const foldable = shown.some((x) => x.list.length);
-  const route = (foldable ? '<div class="route-tools"><button type="button" class="btn small" data-fold-all>' + btnIcon('list') + '<span>' + t('Alles openklappen') + '</span></button></div>' : '') +
-    '<ol class="pad-route">' + shown.map(routeRow).join('') + '</ol>' +
-    (section === 'main' && g?.reis?.length ? '<p class="route-hint">' + t('Elk hoofdstuk eindigt met een mijlpaal: iets dat daarna echt werkt. Tik op een hoofdstuk om de lessen te zien.') + '</p>' :
-      section === 'extra' ? '<p class="route-hint">' + t('Extra routes zijn niet nodig voor de hoofdroute. Ze gaan dieper in op wat je leert.') + '</p>' : '');
+  const panel = (tab: Tab) => {
+    const stop = stopOf(tab), si = stopItemOf(tab), vraag = vraagOf(tab), href = '#pad-' + p.key + '/' + tab.id;
+    const kicker = tab.group === 'extra' ? t('Extra route') : tab.group ? t('Oefenen') : t('Hoofdstuk ') + number(tab) + t(' van ') + main.length;
+    const ms = stop ? '<div class="chapter-ms' + (tab.list.length && doneOf(tab) === tab.list.length ? ' is-done' : '') + '">' + (si ? '<span class="ms-pic">' + itemThumb(p, si) + '</span>' : '') + '<span class="ms-body"><small>' + btnIcon('star') + t('Mijlpaal ') + stopNo(tab) + ' · ' + t('hier werk je naartoe') + '</small><b>' + wd(stop.titel) + '</b>' +
+      (si ? '<span class="ms-note">' + t('Na les ') + numOf(si.slug) + t(' werkt het.') + '</span>' : '') + '</span></div>' : '';
+    return '<p class="cs-kicker">' + kicker + '</p><h2 class="chapter-h">' + tab.title + '</h2>' +
+      (vraag ? '<p class="chapter-goal">' + btnIcon('question') + '<span>' + wd(vraag) + '</span></p>' : '') + '<p class="chapter-sub">' + tab.sub + '</p>' + ms +
+      (tab.list.length ? '<ol class="lesson-rows">' + tab.list.map((l) => lessonRow(l, si)).join('') + '</ol>' : '') +
+      '<a class="link route-open" href="' + href + '">' + t('Open dit hoofdstuk') + ' →</a>';
+  };
+  const route = '<p class="route-swipe">' + btnIcon('next') + t('Veeg voor alle hoofdstukken') + '</p><div class="route-nav">' + groups.map(([h, list]) => '<h2 class="reis-h">' + h + '</h2><ol class="pad-route">' + list.map(navRow).join('') + '</ol>').join('') +
+    (g?.reis?.length ? '<p class="route-hint">' + t('Elk hoofdstuk eindigt met een mijlpaal: iets dat daarna echt werkt.') + '</p>' : '') + '</div>' +
+    '<div class="route-panel stack" id="route-panel" aria-live="polite">' + panel(first) + '</div>';
   const extraLink = (href: string, ic: string, text: string) => '<a class="pill" href="' + href + '">' + btnIcon(ic) + text + '</a>';
   const extras = '<nav class="path-extras" aria-label="' + t('Meer bij dit pad') + '">' + stampLine(p) +
     (p.key === 'computer' ? extraLink('#stad', 'grid', t('Schakelstad')) : p.key === 'ai' ? extraLink('#hoofdstuk-16', 'computer', t('Van computer tot software')) : '') +
     (p.key === 'robots' ? extraLink('#robotlab', 'pencil', t('Robotlab')) : p.code && p.key !== 'pico' && p.key !== 'esp32' ? extraLink('#code', 'pencil', t('Programmeerlab')) : '') + '</nav>';
-  view.innerHTML = back + hero + '<section class="path-route pad-' + p.key + '" id="hoofdstukken">' + routeTabs + route + '</section>' + extras;
-  const foldAll = view.querySelector<HTMLButtonElement>('[data-fold-all]');
-  if (foldAll) {
-    const folds = [...view.querySelectorAll<HTMLDetailsElement>('.route-fold')];
-    const label = () => { const open = folds.every((d) => d.open); foldAll.querySelector('span')!.textContent = open ? t('Alles dichtklappen') : t('Alles openklappen'); foldAll.setAttribute('aria-expanded', String(open)); };
-    foldAll.onclick = () => { const open = !folds.every((d) => d.open); folds.forEach((d) => (d.open = open)); label(); };
-    folds.forEach((d) => d.addEventListener('toggle', label));
-    label();
-  }
+  view.innerHTML = back + hero + '<section class="path-route pad-' + p.key + '" id="hoofdstukken">' + route + '</section>' + extras;
+  const box = view.querySelector<HTMLElement>('#route-panel')!, buttons = [...view.querySelectorAll<HTMLButtonElement>('[data-chapter]')];
+  const wide = window.matchMedia('(min-width: 900px)');
+  const showOn = (b: HTMLButtonElement) => { const nav = b.closest<HTMLElement>('.route-nav')!; if (!wide.matches) nav.scrollLeft += b.getBoundingClientRect().left - nav.getBoundingClientRect().left - 16; };
+  buttons.forEach((b) => (b.onclick = () => {
+    const tab = tabs.find((x) => x.id === b.dataset.chapter)!;
+    buttons.forEach((x) => { x.classList.toggle('is-on', x === b); x.setAttribute('aria-pressed', String(x === b)); });
+    box.innerHTML = panel(tab);
+    try { sessionStorage.setItem('pad-hoofdstuk-' + p.key, tab.id); } catch { /* geen opslag */ }
+    showOn(b);
+    if (box.getBoundingClientRect().top < 0 || box.getBoundingClientRect().top > innerHeight * 0.6) box.scrollIntoView({ block: 'start', behavior: 'smooth' });
+  }));
+  const on = buttons.find((x) => x.classList.contains('is-on'));
+  if (on) showOn(on);
 
   /* ---------- Het scherm van één hoofdstuk ---------- */
   function renderChapterScreen(tab: Tab): void {
