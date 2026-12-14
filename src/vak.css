@@ -13,3 +13,12 @@
 .vak-time { display: flex; gap: 2px; margin: 10px 0; max-width: 520px; }
 .vak-time span { display: block; min-width: 0; padding: 6px 0; border-radius: 4px; text-align: center; font: 600 12px/1 var(--body); color: #1b222b; overflow: hidden; }
 .vak-time .q { background: #cfe3ff; } .vak-time .g { background: #ffe1a6; } .vak-time .s { background: #d8f0d2; }
+.vak-cmos { width: min(100%, 240px); font: 600 14px/1 var(--body); }
+.vak-cmos text { fill: var(--ink, #1b222b); }
+.vak-cmos .vak-out { font-size: 22px; fill: var(--brand); }
+.vak-fet { fill: #e9ecef; stroke: #6b7580; stroke-width: 2; }
+.vak-fet.on { fill: #9ed49a; stroke: #2e7d32; }
+.vak-fet.p { stroke-dasharray: 4 3; }
+.vak-prog { display: grid; gap: 6px; padding-left: 1.4em; }
+.vak-prog li span { display: block; margin-bottom: 2px; }
+.vak-prog li .vak-bit { margin-right: 6px; }

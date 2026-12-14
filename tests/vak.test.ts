@@ -3,7 +3,7 @@ import { readFileSync } from 'node:fs';
 import { VAK_CHAPTER_ID, VAK_LESSONS } from '../src/content/vak-lessen';
 import { nl } from '../src/content/nl';
 import { en } from '../src/content/en';
-import { MAJORITY, clockNs, divider, dividerOk, formula, gateCount, mhz, parallel, timingOk } from '../src/vak-core';
+import { COUNTDOWN, MAJORITY, bandwidth, decode, encode, hcReads, memBytes, nandCmos, places, clockNs, divider, dividerOk, formula, gateCount, mhz, parallel, timingOk } from '../src/vak-core';
 
 describe('vakroute Computer bouwen', () => {
   it('heeft lessen met genoeg uitleg, een eigen proefje en vragen', () => {
@@ -39,5 +39,14 @@ describe('vakroute Computer bouwen', () => {
     expect(clockNs(5, true)).toBe(70);
     expect(timingOk(8, false)).toBe(false);
     expect(timingOk(8, true)).toBe(true);
+    expect([[0, 0], [0, 1], [1, 0], [1, 1]].map(([a, b]) => nandCmos(a, b).out)).toEqual([1, 1, 1, 0]);
+    expect(hcReads(3.3)).toBeUndefined();
+    expect(hcReads(4.9)).toBe(1);
+    expect(COUNTDOWN.map(([o, p]) => encode(o, p))).toEqual([30, 80, 63, 113, 0]);
+    expect(encode(2, 9)).toBe(41);
+    expect(decode(99)).toEqual({ op: 6, place: 3 });
+    expect(places(10)).toBe(1024);
+    expect(memBytes(16, 8)).toBe(65536);
+    expect(bandwidth(16, 100)).toBe(200e6);
   });
 });

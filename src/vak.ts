@@ -3,7 +3,7 @@
  * De teksten staan in content/vak-lessen.ts, de rekenregels in vak-core.ts.
  */
 import { VAK_CHAPTER, VAK_LESSONS } from './content/vak-lessen';
-import { DIVIDER_GOAL, MAJORITY, TIMING_GATES, clockNs, divider, dividerOk, formula, gateCount, mhz, rowBits, timingOk, CLK_Q_NS, SETUP_NS, GATE_NS } from './vak-core';
+import { BUS_GOAL, COUNTDOWN, DIVIDER_GOAL, MAJORITY, OPS, TIMING_GATES, bandwidth, clockNs, divider, dividerOk, encode, formula, gateCount, memBytes, mhz, nandCmos, places, rowBits, timingOk, CLK_Q_NS, SETUP_NS, GATE_NS } from './vak-core';
 import { lang, t } from './i18n';
 import { renderKijkLesson, type KijkSet, type Widget } from './pc';
 import './vak.css';
@@ -77,6 +77,73 @@ const WIDGETS: Record<string, Widget> = {
       };
       g.oninput = show;
       root.onclick = (e) => { const b = (e.target as HTMLElement).closest<HTMLElement>('[data-split]'); if (b) { split = b.dataset.split === '1'; show(); } };
+      show();
+    },
+  },
+  cmos: {
+    html: () => '<div class="row diep-switches"><button type="button" class="btn" data-in="0" aria-pressed="false"></button><button type="button" class="btn" data-in="1" aria-pressed="false"></button></div><span data-svg></span><p class="pc-big" data-out role="status"></p>',
+    mount: (root, done) => {
+      const x = [0, 0], seen = new Set<string>();
+      const sw = (cx: number, cy: number, open: boolean, p: boolean, label: string) => '<rect x="' + (cx - 18) + '" y="' + (cy - 14) + '" width="36" height="28" rx="5" class="vak-fet' + (open ? ' on' : '') + (p ? ' p' : '') + '"/><text x="' + cx + '" y="' + (cy + 5) + '" text-anchor="middle">' + label + '</text>';
+      const show = (focus?: number) => {
+        const r = nandCmos(x[0], x[1]);
+        seen.add(x.join(''));
+        root.querySelectorAll<HTMLElement>('[data-in]').forEach((b, i) => { b.setAttribute('aria-pressed', String(x[i] === 1)); b.textContent = (i ? 'B' : 'A') + ': ' + x[i]; });
+        root.querySelector('[data-svg]')!.innerHTML = '<svg class="vak-cmos" viewBox="0 0 220 200" aria-hidden="true"><path d="M40 14H180M70 14V30M150 14V30M70 58V80H150V58M110 80V96M110 124V140M110 168V186M40 186H180M110 88H196" class="vak-wire"/>' +
+          '<text x="12" y="18">+</text><text x="12" y="190">−</text>' + sw(70, 44, r.pA, true, 'A') + sw(150, 44, r.pB, true, 'B') + sw(110, 110, r.nA, false, 'A') + sw(110, 154, r.nB, false, 'B') +
+          '<circle cx="110" cy="88" r="4" class="vak-dot"/><text x="200" y="80" class="vak-out">' + r.out + '</text></svg>';
+        root.querySelector('[data-out]')!.innerHTML = t('Uitgang: ') + '<b>' + r.out + '</b> · ' + (r.out ? t('er staat een weg naar de plus open.') : t('beide deurtjes naar de min staan open.')) + '<br>' + t('Geprobeerd: ') + seen.size + t(' van 4 standen.');
+        if (focus !== undefined) root.querySelector<HTMLElement>('[data-in="' + focus + '"]')?.focus();
+        if (seen.size === 4) done();
+      };
+      root.onclick = (e) => { const b = (e.target as HTMLElement).closest<HTMLElement>('[data-in]'); if (b) { const i = +b.dataset.in!; x[i] ^= 1; show(i); } };
+      show();
+    },
+  },
+  codeer: {
+    html: () => '<p class="pc-big" data-out role="status"></p><ol class="vak-prog" data-prog></ol>',
+    mount: (root, done) => {
+      const picked: (number | undefined)[] = COUNTDOWN.map(() => undefined);
+      const opName = (op: number) => t(OPS[op]);
+      const line = ([op, place]: [number, number]) => opName(op) + (op === 0 || op === 5 ? '' : (op === 6 || op === 7 ? t(' naar plek ') : t(' plek ')) + place);
+      /* Drie keuzes per regel: het goede getal en twee bekende vergissingen (opdracht en plek omgedraaid, of plek vergeten). */
+      const options = ([op, place]: [number, number]): number[] => {
+        const right = encode(op, place), wrong = [16 * place + op, op * 10 + place, right + 16, op + place].filter((v) => v !== right && v >= 0 && v < 256);
+        const opts = [right, ...[...new Set(wrong)].slice(0, 2)];
+        return opts.sort((a, b) => ((a * 7) % 5) - ((b * 7) % 5) || a - b);
+      };
+      const show = (focus?: string) => {
+        root.querySelector('[data-prog]')!.innerHTML = COUNTDOWN.map((c, i) => '<li><span>' + line(c) + '</span> ' + options(c).map((v) =>
+          '<button type="button" class="btn vak-bit" data-line="' + i + '" data-v="' + v + '" aria-pressed="' + (picked[i] === v) + '">' + v + '</button>').join('') +
+          (picked[i] === undefined ? '' : picked[i] === encode(...c) ? ' ✓' : ' ✗') + '</li>').join('');
+        const good = picked.filter((v, i) => v === encode(...COUNTDOWN[i])).length;
+        root.querySelector('[data-out]')!.innerHTML = t('Goed vertaald: ') + good + t(' van ') + COUNTDOWN.length + (good === COUNTDOWN.length ? '<br>' + t('Gelukt: 30, 80, 63, 113, 0. Dit typte je ook in je computer op het scherm.') : '');
+        if (focus) root.querySelector<HTMLElement>(focus)?.focus();
+        if (good === COUNTDOWN.length) done();
+      };
+      root.onclick = (e) => { const b = (e.target as HTMLElement).closest<HTMLElement>('[data-line]'); if (b) { picked[+b.dataset.line!] = +b.dataset.v!; show('[data-line="' + b.dataset.line + '"][data-v="' + b.dataset.v + '"]'); } };
+      show();
+    },
+  },
+  bus: {
+    html: () => range('lines', t('Adresdraden:'), 4, 32, 8) +
+      '<div class="pace-toggle" role="group" aria-label="' + t('Datadraden') + '">' + [8, 16, 32, 64].map((v) => '<button type="button" data-width="' + v + '" aria-pressed="' + (v === 8) + '">' + v + '</button>').join('') + '</div>' +
+      '<p class="note">' + t('Kies het aantal datadraden.') + '</p><p class="pc-big" data-out role="status"></p>',
+    mount: (root, done) => {
+      const lines = root.querySelector<HTMLInputElement>('[data-lines]')!;
+      let width = 8;
+      const bytes = (b: number) => (b >= 2 ** 30 ? num(b / 2 ** 30) + ' GiB' : b >= 2 ** 20 ? num(b / 2 ** 20) + ' MiB' : b >= 1024 ? num(b / 1024) + ' KiB' : num(b) + ' bytes');
+      const show = () => {
+        const n = +lines.value, size = memBytes(n, width);
+        root.querySelector('[data-show="lines"]')!.textContent = String(n);
+        root.querySelectorAll<HTMLElement>('[data-width]').forEach((b) => b.setAttribute('aria-pressed', String(+b.dataset.width! === width)));
+        const ok = size === BUS_GOAL;
+        root.querySelector('[data-out]')!.innerHTML = t('Plekken: ') + '2<sup>' + n + '</sup> = <b>' + num(places(n)) + '</b><br>' + t('Geheugen: ') + num(places(n)) + ' × ' + width / 8 + ' bytes = <b>' + bytes(size) + '</b><br>' +
+          t('Per seconde bij 10 MHz: ') + num(bandwidth(width, 10) / 1e6) + t(' miljoen bytes') + (ok ? '<br>' + t('Gelukt: precies 65 536 bytes.') : '');
+        if (ok) done();
+      };
+      lines.oninput = show;
+      root.onclick = (e) => { const b = (e.target as HTMLElement).closest<HTMLElement>('[data-width]'); if (b) { width = +b.dataset.width!; show(); } };
       show();
     },
   },
