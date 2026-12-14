@@ -89,7 +89,7 @@ export const AI_STAP_ART: Record<string, Art[]> = {
       tx(140, 64, '=', 'mid big') + '<rect x="160" y="24" width="56" height="56" rx="6" class="pixel on"/>'],
     [['Schuift de kat één pixel op, dan veranderen bijna alle getallen.', 'If the cat shifts one pixel, almost all numbers change.'],
       grid(14, 30, ['01010', '01110', '01110', '00100', '00000'], 11) + tx(42, 100, '0 1 0 1 0 …', 'mid tiny') + arrow(80, 56, 110, 56) +
-      grid(124, 30, ['00101', '00111', '00111', '00010', '00000'], 11) + tx(152, 100, '0 0 1 0 1 …', 'mid tiny bad')],
+      grid(124, 30, ['00101', '00111', '00111', '00010', '00000'], 11) + tx(152, 100, '0 0 1 0 1 …', 'mid tiny')],
   ],
   'ai-tekst-in-stukjes': [
     [['Met letters kun je niet rekenen. Tekst moet eerst getallen worden.', 'You cannot calculate with letters. Text first has to become numbers.'],
