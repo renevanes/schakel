@@ -6,6 +6,7 @@
  */
 import { LOOP, artFigure, artThumb, battery, flow, lamp, termSvg, toggle, transistor, turns, tx, wire } from './term-art';
 import { lang } from './i18n';
+import { AI_STAP_ART } from './lesson-art-stap';
 import './lesson-art.css';
 
 type Words = readonly [nl: string, en: string];
@@ -865,7 +866,7 @@ const AI_OMJEHEEN: Record<string, Art[]> = {
   ],
 };
 
-const CARDS: Record<string, Art[]> = { ...DIEP, ...NET, ...AI, ...PC, ...REKEN, ...VERHAAL, ...AI_VERHAAL, ...AI_OMJEHEEN };
+const CARDS: Record<string, Art[]> = { ...DIEP, ...NET, ...AI, ...PC, ...REKEN, ...VERHAAL, ...AI_VERHAAL, ...AI_OMJEHEEN, ...AI_STAP_ART };
 export function lessonArt(slug: string, n: number): string {
   const a = CARDS[slug]?.[n];
   return a ? artFigure(lang === 'en' ? a[0][1] : a[0][0], a[1]) : '';

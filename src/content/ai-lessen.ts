@@ -7,6 +7,7 @@ import type { PcLesson, Words } from './pc-lessen';
 import { AI_NIVEAUS } from './ai-niveaus';
 import { AI_START, AI_VERHAAL_LESSONS } from './ai-verhaal';
 import { AI_OMJEHEEN_LESSONS } from './ai-omjeheen';
+import { AI_STAP_LESSONS } from './ai-stap-lessen';
 export { AI_START };
 
 /** Het hoofdstuk van het pad. Bouwlessen met dit hoofdstuk (zoals Het neuron) staan tussen de kijklessen in. */
@@ -631,16 +632,17 @@ const TECH = [
 ];
 const MAIN = [
   AI_START, 'ai-verhaal-van-schakelaar-tot-neuron', 'ai-verhaal-jouw-reis',
-  AI_FIRST, 'ai-wat-is-ai', 'ai-oefenen-en-toetsen', 'ai-slim-en-veilig',
-  'ai-dichtstbijzijnde-buur', 'ai-een-beslisboom', 'ai-een-neuron', 'ai-leren-van-voorbeelden',
-  'ai-lagen-van-neuronen', 'ai-plaatjes-herkennen', 'ai-een-cijferherkenner',
-  'ai-een-taalmodel', 'ai-kiezen-met-temperatuur', 'ai-geheugen-en-verzinnen', 'ai-zo-wordt-een-chatbot-gemaakt',
+  AI_FIRST, 'ai-wat-is-ai', 'ai-wat-is-een-model', 'ai-oefenen-en-toetsen', 'ai-slim-en-veilig',
+  'ai-dichtstbijzijnde-buur', 'ai-een-beslisboom', 'ai-een-neuron', 'ai-reken-een-neuron-na', 'ai-leren-van-voorbeelden', 'ai-een-leerstap-van-dichtbij',
+  'ai-lagen-van-neuronen', 'ai-een-netwerk-narekenen', 'ai-een-plaatje-is-getallen', 'ai-plaatjes-herkennen', 'ai-een-cijferherkenner',
+  'ai-tekst-in-stukjes', 'ai-een-taalmodel', 'ai-woorden-als-plekken', 'ai-van-scores-naar-kansen', 'ai-kiezen-met-temperatuur', 'ai-een-antwoord-woord-voor-woord',
+  'ai-geheugen-en-verzinnen', 'ai-een-antwoord-controleren', 'ai-zo-wordt-een-chatbot-gemaakt',
   'ai-wat-je-hierna-ziet', 'ai-hoe-je-telefoon-je-verstaat', 'ai-eerlijk-voor-iedereen', 'ai-assistenten-die-zelf-doen', 'ai-waar-rekent-ai',
   'ai-ai-en-de-wereld', 'ai-eindproject',
 ];
 /* Teksten per niveau uit ai-niveaus.ts; wat hier al staat, wint. */
 for (const l of AI_CONTENT) for (const [i, lv] of Object.entries(AI_NIVEAUS[l.slug] ?? {})) { const c = l.cards[+i]; if (c) c.levels = { ...lv, ...c.levels }; }
-const ALL = [...AI_VERHAAL_LESSONS, ...AI_CONTENT, ...AI_OMJEHEEN_LESSONS];
+const ALL = [...AI_VERHAAL_LESSONS, ...AI_CONTENT, ...AI_STAP_LESSONS, ...AI_OMJEHEEN_LESSONS];
 const get = (slugs: string[]): PcLesson[] => slugs.map((slug) => ALL.find((l) => l.slug === slug)!);
 export const AI_MAIN_LESSONS = get(MAIN);
 export const AI_TECH_LESSONS = get(TECH);
@@ -651,8 +653,8 @@ export const AI_PARTS: { title: Words; sub: Words; first: string }[] = [
   { title: ['Het verhaal', 'The story'], sub: ['Drie korte lessen zonder spullen: wat AI doet, waar het op draait en je reis', 'Three short lessons without parts: what AI does, what it runs on and your journey'], first: AI_START },
   { title: ['Eerst proberen en toetsen', 'Try and test first'], sub: ['Voorspel, train en toets met aparte voorbeelden. Controleer de uitkomst en deel geen privégegevens.', 'Predict, train and test with separate examples. Check the result and do not share private data.'], first: AI_FIRST },
   { title: ['Van voorbeelden naar neuronen', 'From examples to neurons'], sub: ['Van de dichtstbijzijnde buur naar gewichten en lagen', 'From nearest neighbours to weights and layers'], first: 'ai-dichtstbijzijnde-buur' },
-  { title: ['Herkennen', 'Recognising'], sub: ['Herken lijnen en leer een netwerk jouw cijfer lezen', 'Recognise lines and teach a network to read your digit'], first: 'ai-plaatjes-herkennen' },
-  { title: ['Taalmodellen en hun fouten', 'Language models and their mistakes'], sub: ['Voorspel tekst en ontdek waarom je antwoorden moet controleren', 'Predict text and find out why you must check answers'], first: 'ai-een-taalmodel' },
+  { title: ['Herkennen', 'Recognising'], sub: ['Van puntjes en getallen naar lijnen, en leer een netwerk jouw cijfer lezen', 'From dots and numbers to lines, and teach a network to read your digit'], first: 'ai-een-plaatje-is-getallen' },
+  { title: ['Taalmodellen en hun fouten', 'Language models and their mistakes'], sub: ['Voorspel tekst en ontdek waarom je antwoorden moet controleren', 'Predict text and find out why you must check answers'], first: 'ai-tekst-in-stukjes' },
   { title: ['AI om je heen', 'AI around you'], sub: ['Je tijdlijn, je spraakassistent, eerlijke voorbeelden, assistenten die zelf iets doen en waar AI rekent', 'Your feed, your voice assistant, fair examples, assistants that act and where AI calculates'], first: 'ai-wat-je-hierna-ziet' },
   { title: ['Verantwoord gebruiken en zelf maken', 'Use responsibly and make your own'], sub: ['Denk na over gevolgen en toets je eigen model', 'Consider the consequences and test your own model'], first: 'ai-ai-en-de-wereld' },
 ];
