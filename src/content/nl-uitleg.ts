@@ -29,7 +29,7 @@ export const uitleg: Record<string, Uitleg> = {
     intro: {
       what: 'Voordat je gaat bouwen, maak je kennis met de spullen voor de eerste hoofdstukken. Je ziet elk onderdeel op het bord verschijnen en leest wat het is en waar het voor dient. Wat je later nodig hebt, zie je aan het begin van elk hoofdstuk, of in één keer bij Alle spullen voor dit pad.',
       happens: 'Je tikt van onderdeel naar onderdeel. Het bord op je scherm kun je draaien om alles van dichtbij te bekijken.',
-      plan: ['Eerst het prikbord, waarop je alles bouwt.', 'Dan draadjes, lampjes, stroomremmen en knoppen.', 'Dan de slimmere onderdelen: het stroomdeurtje, het blokje, het emmertje en de lichtsensor.', 'Als laatste de voeding.'],
+      plan: ['Eerst het prikbord, waarop je alles bouwt.', 'Daarna leer je de draadjes, lampjes, stroomremmen en knoppen kennen.', 'Dan de slimmere onderdelen: het stroomdeurtje, het blokje, het emmertje en de lichtsensor.', 'Als laatste de voeding.'],
       learn: 'Je herkent elk onderdeel en weet waar het voor is.',
     },
     steps: [

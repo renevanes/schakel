@@ -52,7 +52,7 @@ export const MOTOR_WIDGETS: Record<string, Widget> = {
         root.querySelector('[data-plot]')!.innerHTML = svg(valleyPath() + trail.map((v, i) => '<circle cx="' + VX(v).toFixed(1) + '" cy="' + VY(valley(v)).toFixed(1) + '" r="' + (i === trail.length - 1 ? 8 : 3) + '" class="' + (i === trail.length - 1 ? 'ball' : 'trail') + '"/>').join(''));
         const s = valleySlope(w);
         root.querySelector('[data-slope]')!.innerHTML = t('Helling: ') + '<b>' + fmt(s) + '</b> · ' + t('fout: ') + '<b>' + fmt(valley(w)) + '</b>';
-        root.querySelector('[data-say]')!.textContent = atBottom(w) ? t('Op de bodem. Hier is het vlak: de helling is bijna nul.') : wrong ? t('Dat ging bergop. Kijk naar het teken van de helling.') : t('Positief: rechts gaat omhoog. Negatief: links gaat omhoog.');
+        root.querySelector('[data-say]')!.textContent = atBottom(w) ? t('Op de bodem. Hier is het vlak: de helling is bijna nul.') : wrong ? t('Dat ging bergop. Kijk naar het teken van de helling.') : t('Is de helling positief, dan gaat het rechts omhoog. Is hij negatief, dan gaat het links omhoog.');
         if (atBottom(w)) done();
       };
       root.onclick = (e) => {

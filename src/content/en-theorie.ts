@@ -74,7 +74,7 @@ export const theoryEn: Record<string, TheoryText> = {
       ['From valve to chip', 'A chip holds exactly these valves, but tiny. Your phone has billions of them on a piece of silicon the size of a fingernail. They switch billions of times per second.'],
     ],
     quiz: [
-      ['How many layers does an NPN transistor have?', ['Three', 'Two', 'One', "Four"], 'N, P and N: three layers.'],
+      ['How many layers does an NPN transistor have?', ['Three', 'Two', 'One', "Four"], 'An NPN transistor has three layers: N, P and N.'],
       ['Which leg works the valve?', ['The base', 'The collector', 'The emitter', "The light on the output"], 'A small current into the base opens the valve.'],
       ['Why is there a 10k brake in front of the base?', ['A small current is enough to open the valve', 'Otherwise the light does not glow', 'Only for the colour', "The 10k resistor supplies the lamp current itself"], 'Small controls big. Too much current into the base is wasted, or breaks the transistor.'],
     ],
@@ -82,7 +82,7 @@ export const theoryEn: Record<string, TheoryText> = {
   'aan-en-uit': {
     title: 'On and off', sub: 'One switch, two states',
     cards: [
-      ['Two states', 'A switch is closed or open. Closed: current flows and the light glows. Open: everything stops.', 'Switch the light on.'],
+      ['Two states', 'A switch is closed or open. When it is closed, current flows and the light glows. When it is open, everything stops.', 'Switch the light on.'],
       ['1 and 0', 'A computer calls closed 1 and open 0. That is all it knows. One such 1 or 0 is called a bit.'],
       ['Why only two?', 'On or off is easy to tell apart, even when the current wobbles a little. That is why a computer hardly ever makes a mistake.'],
     ],
@@ -191,7 +191,7 @@ export const theoryEn: Record<string, TheoryText> = {
     title: 'The bucket and the tick', sub: 'Making time with current',
     cards: [
       ['A bucket for current', 'A bucket (capacitor) fills up with current and can drain again. A bigger brake makes it fill more slowly.', 'Make the filling twice as slow.'],
-      ['Full, empty, full', 'A block watches how full the bucket is. Full: light off and drain. Empty: light on and fill again. That makes a tick.'],
+      ['Full, empty, full', 'A block watches how full the bucket is. When it is full, the light goes off and the bucket drains. When it is empty, the light goes on and it fills again. That makes a tick.'],
       ['The beat of the computer', 'At every tick a computer does one step. Your laptop ticks billions of times per second. That number is the clock speed. One gigahertz is a billion ticks per second.'],
     ],
     quiz: [
@@ -311,10 +311,10 @@ export const theoryEn: Record<string, TheoryText> = {
       ['Three steps, again and again', 'At every tick: fetch the instruction the counter points at. Understand what it asks. Do it. Then the next one.'],
       ['Everything you already know', 'The tick, the counter, the memory with instructions, the calculating block and a register. Together that is a processor.'],
       ['Try it yourself', 'Put a few instructions in the memory and press Start. Watch the counter move on step by step.'],
-      ['A program', 'A program is simply a list of instructions. Another program, another job, the same processor.'],
+      ['A program', 'A program is simply a list of instructions. With another program the same processor does another job.'],
     ],
     quiz: [
-      ['What does a processor do at every tick?', ['Fetch, understand, do', 'Only calculate', 'Draw the screen', "It remembers the instruction without ever carrying it out"], 'Fetch, understand and execute: again and again.'],
+      ['What does a processor do at every tick?', ['Fetch, understand, do', 'Only calculate', 'Draw the screen', "It remembers the instruction without ever carrying it out"], 'At every tick the processor fetches an instruction, understands it and carries it out. It does that again and again.'],
       ['What keeps track of which instruction is next?', ['The counter', 'The calculating block', 'The bucket', "The output lights"], 'The program counter points at the next instruction.'],
       ['What is a program?', ['A list of instructions', 'A chip', 'A kind of current', "A number at the output that never changes"], 'The processor carries out the list step by step.'],
     ],
@@ -493,7 +493,7 @@ export const theoryEn: Record<string, TheoryText> = {
     cards: [
       ['Fetch', 'The computer fetches the instruction from the place the counter points at, and puts it in the instruction register. Then the counter moves one on.'],
       ['Do', 'The control looks at the instruction in the register and carries it out. The instruction is one number: the big half (the sixteens) says what, the small half (0 to 15) which place.'],
-      ['Again and again', 'Fetch, do, fetch, do. A memory box remembers which of the two is next. Every computer works like this, including the one in your phone.'],
+      ['Again and again', 'A computer fetches an instruction, does it, fetches the next one and does that too. A memory box remembers which of the two is next. Every computer works like this, including the one in your phone.'],
     ],
     quiz: [
       ['How many ticks does one instruction take in your computer?', ['2', '1', '8', "4"], 'One tick to fetch and one to do.'],
@@ -610,10 +610,10 @@ export const theoryEn: Record<string, TheoryText> = {
     cards: [
       ['Four buttons, two bits', 'For +, −, × and ÷ you only need two bits: Subtract and Multiply, in that order. 00 is +, 10 is −, 01 is × and 11 is ÷.'],
       ['The box remembers it', 'A button puts the two bits in a memory box. When you let go of the button, the machine still knows what you wanted. That box is called the instruction register.'],
-      ['A computer in miniature', 'Remembering an instruction, calculating, counting and showing digits: every processor does that. It just has many more instructions and ticks billions of times per second.'],
+      ['A computer in miniature', 'Every processor remembers instructions, calculates, counts and shows digits. It just has many more instructions and ticks billions of times per second.'],
     ],
     quiz: [
-      ['How many choices fit in two bits?', ['4', '2', '8', "16"], '00, 01, 10 and 11: four choices.'],
+      ['How many choices fit in two bits?', ['4', '2', '8', "16"], 'Two bits can be 00, 01, 10 and 11. That makes four choices.'],
       ['Where does the machine remember which button you pressed?', ['In a memory box', 'In the calculating heart', 'In the displays', "In the power supply until you disconnect it"], 'The instruction register holds on to the two bits.'],
       ['Which two bits belong to ÷?', ['11', '00', '10', "01"], 'Subtract and Multiply: subtracting many times is dividing.'],
     ],

@@ -39,7 +39,7 @@ export const lessons2: Record<string, LessonText> = {
       HELP_POWER,
     ],
     deeper: [
-      ['The truth table', 'Both off: lamp off. Only downstairs: lamp on. Only upstairs: lamp on. Both on: lamp off.'],
+      ['The truth table', 'When both switches are off, the lamp is off. When only the one downstairs is on, or only the one upstairs, the lamp is on. When both are on, the lamp is off again.'],
       ['How an electrician does it', 'At home this is done without a chip, with two two-way switches and two wires between them. The logic is the same: the lamp is on when the switches are in different positions.'],
       ['Why this comes back later', 'When adding, XOR gives the digit of the sum: 1 + 0 = 1, but 1 + 1 gives 0 and carry 1. You build that in the Calculator chapter.'],
     ],

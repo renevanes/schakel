@@ -104,7 +104,7 @@ function arts(): Record<string, Art> {
     spanning: [t('Spanning is het duwen tussen twee punten. Een meter laat zien hoe hard.'),
       wire('M60 30V90') + battery(60, 60) + wire('M60 30H150M60 90H150') + '<circle cx="150" cy="60" r="20" class="part"/>' + tx(150, 67, 'V', 'mid big') +
       wire('M150 30V40M150 80V90') + tx(200, 64, lang === 'en' ? '4.5 V' : '4,5 V', 'mid')],
-    kring: [t('Open: geen rondje, geen licht. Dicht: de stroom loopt rond.'), wire(LOOP) + '<g class="sync-flow">' + flow(LOOP) + '</g>' + battery(30, 60) + lamp(210, 60, 'blink') + toggle(105, 28, 'tik')],
+    kring: [t('Staat de schakelaar open, dan is er geen rondje en geen licht. Is hij dicht, dan loopt de stroom rond.'), wire(LOOP) + '<g class="sync-flow">' + flow(LOOP) + '</g>' + battery(30, 60) + lamp(210, 60, 'blink') + toggle(105, 28, 'tik')],
     weerstand: [t('Een stroomrem knijpt de stroom af: minder stroom erachter.'),
       wire('M10 60H230') + flow('M10 60H100', 'big') + flow('M140 60H230', 'thin') + resistor(120, 60, ['#d02a2a', '#d02a2a', '#7a4a21', '#c9a227'], 40) + tx(120, 96, 'Ω', 'mid big')],
     r220: ohms('r220', '220 Ω'), r1k: ohms('r1k', '1 kΩ = 1000 Ω'), r10k: ohms('r10k', '10 kΩ'), r100k: ohms('r100k', '100 kΩ'),
@@ -156,8 +156,8 @@ function arts(): Record<string, Art> {
     and: [t('EN: het lampje gaat alleen aan als A én B aan zijn.'), gate('AND')],
     or: [t('OF: het lampje gaat aan als A of B aan is, of allebei.'), gate('OR')],
     xor: [t('ANDERS: het lampje gaat aan als A en B verschillend zijn.'), gate('XOR')],
-    nand: [t('NEN: precies andersom dan EN. Alleen twee enen geven een nul.'), gate('NAND')],
-    nor: [t('NOF: precies andersom dan OF. Alleen twee nullen geven een één.'), gate('NOR')],
+    nand: [t('NEN doet precies het omgekeerde van EN. Alleen twee enen geven een nul.'), gate('NAND')],
+    nor: [t('NOF doet precies het omgekeerde van OF. Alleen twee nullen geven een één.'), gate('NOR')],
     not: [t('NIET draait om: 1 wordt 0 en 0 wordt 1.'), gate('NOT')],
     chip: [t('Een chip heeft een inkeping. Pootje 1 zit ernaast, linksonder.'), chip(56, 38, '74HC08', 7, 1) + tx(64, 112, '1', 'small hot') + tx(64, 26, '14', 'small')],
     pin: [t('Elk pootje heeft een nummer. Je telt tegen de klok in, vanaf de inkeping.'), chip(56, 38, '', 7, 1) +

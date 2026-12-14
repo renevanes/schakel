@@ -39,7 +39,7 @@ export const lessons1: Record<string, LessonText> = {
     intro: {
       what: 'Before you start building, you get to know the parts for the first chapters. You see each part appear on the board and read what it is and what it is for. What you need later is shown at the start of each chapter, or all at once under All parts for this path.',
       happens: 'You tap from part to part. You can turn the board on your screen to look at everything up close.',
-      plan: ['First the board you build everything on.', 'Then wires, lights, brakes and buttons.', 'Then the smarter parts: the valve, the block, the bucket and the light sensor.', 'The power supply comes last.'],
+      plan: ['First the board you build everything on.', 'Then you get to know the wires, lights, brakes and buttons.', 'Then the smarter parts: the valve, the block, the bucket and the light sensor.', 'The power supply comes last.'],
       learn: 'You recognize every part and know what it is for.',
     },
     predict: { q: 'Which leg of a light goes toward plus?', opts: ['The long leg', 'The short leg', 'It does not matter', "The leg beside the flat side of the light"], why: 'A light only lets current through in one direction. The long leg is the plus side.' },

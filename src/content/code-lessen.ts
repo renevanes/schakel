@@ -319,7 +319,7 @@ export const CODE_LESSONS: CodeLessonDef[] = [
       { text: ['Voeg nog een Als toe voor 2 met Alles aan (papier), en een voor 3 met Nee (schaar, een kruis).', 'Add another If for 2 with All on (paper), and one for 3 with No (scissors, a cross).'], why: ['Drie vragen, drie plaatjes. Altijd is er precies één waar.', 'Three questions, three pictures. Exactly one is always true.'] },
     ],
     snap: ['Het bordje kiest een getal en vertaalt het met als-blokken naar een plaatje. Zo maken veel spellen keuzes: een getal, en regels die zeggen wat dat getal betekent.', 'The board picks a number and translates it to a picture with if blocks. Many games make choices like this: a number, and rules that say what that number means.'],
-    challenge: ['Maak er steen, papier, schaar, hagedis, Spock van, met vijf plaatjes.', 'Turn it into rock, paper, scissors, lizard, Spock, with five pictures.'],
+    challenge: ['Maak er een spel met vijf plaatjes van: steen, papier, schaar, hagedis en Spock.', 'Turn it into a game with five pictures: rock, paper, scissors, lizard and Spock.'],
     real: ['Tel samen tot drie, schud je bordjes en kijk wie er wint.', 'Count to three together, shake your boards and see who wins.'],
     levels: {
       bouwer: { learn: ['Een willekeurige waarde coderen als keuze, met meerdere if-takken.', 'Encoding a random value as a choice, with several if branches.'], snap: ['In Python zou je hier if, elif en else gebruiken. Dan wordt na een ware vraag de rest overgeslagen. Met drie losse if’s werkt het ook, omdat er altijd precies één waar is.', 'In Python you would use if, elif and else here. Then after a true question the rest is skipped. With three separate ifs it works too, because exactly one is always true.'] },

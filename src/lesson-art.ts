@@ -50,18 +50,18 @@ const DIEP: Record<string, Art[]> = {
     [['Grafiet in de potloodpunt geleidt stroom, maar remt hem ook af.', 'The graphite in the pencil tip conducts current, but also slows it down.'],
       paper(20, 50, 170, 50) + graphite(40, 160, 75, 10) + flow('M40 75H160', 'thin') +
       '<g transform="rotate(-28 190 40)"><rect x="168" y="33" width="70" height="14" rx="2" class="pencil"/><path d="M168 33L150 40L168 47Z" class="wood"/><path d="M156 38L150 40L156 42Z" class="lead"/></g>'],
-    [['Een lange dunne streep remt veel: zwak licht. Een korte dikke streep remt weinig: fel licht.', 'A long thin line brakes a lot: faint light. A short thick line brakes little: bright light.'],
+    [['Een lange, dunne streep remt de stroom veel af, dus het lampje brandt zwak. Een korte, dikke streep remt weinig, dus het lampje brandt fel.', 'A long, thin line brakes the current a lot, so the light is faint. A short, thick line brakes little, so the light is bright.'],
       wire('M10 32H30M170 32H198') + graphite(30, 170, 32, 4) + lamp(210, 32, 'dim', 10) + tx(100, 18, L('lang en dun', 'long and thin'), 'mid small') +
       wire('M10 88H40M90 88H198') + graphite(40, 90, 88, 16) + lamp(210, 88, true, 10) + tx(65, 114, L('kort en dik', 'short and thick'), 'mid small')],
-    [['Binnenin een stroomrem: een laagje koolstof met een spiraal erin gesneden.', 'Inside a brake: a layer of carbon with a spiral cut into it.'],
+    [['Binnen in een stroomrem zit een laagje koolstof met een spiraal erin gesneden.', 'Inside a brake is a layer of carbon with a spiral cut into it.'],
       wire('M6 60H40M200 60H234') + '<rect x="40" y="34" width="160" height="52" rx="14" class="part"/><rect x="56" y="42" width="128" height="36" rx="4" class="graphite"/>' +
       [0, 1, 2, 3, 4, 5, 6].map((i) => '<path d="M' + (66 + i * 17) + ' 42l10 36" class="cut"/>').join('') + tx(120, 110, L('langere spiraal = meer ohm', 'longer spiral = more ohms'), 'mid small')],
   ],
   'diep-een-schakelaar-van-een-paperclip': [
     [['Raakt de paperclip de andere punaise, dan is het rondje dicht en brandt het lampje.', 'When the paperclip touches the other pin, the loop is closed and the light is on.'],
       wire(LOOP) + '<g class="sync-flow">' + flow(LOOP) + '</g>' + battery(30, 60) + lamp(210, 60, 'blink') + toggle(105, 28, 'tik') + pin(105, 28) + pin(135, 28)],
-    [['Achter elkaar: alleen als A én B dicht zijn, brandt het lampje. Dat is EN (AND).', 'In a row: the light only turns on when A and B are both closed. That is AND.'], fourStates(false)],
-    [['Naast elkaar: één dichte schakelaar is genoeg. Dat is OF (OR).', 'Side by side: one closed switch is enough. That is OR.'], fourStates(true)],
+    [['Staan de schakelaars achter elkaar, dan brandt het lampje alleen als A én B dicht zijn. Dat is EN (AND).', 'When the switches are in a row, the light only turns on when A and B are both closed. That is AND.'], fourStates(false)],
+    [['Staan de schakelaars naast elkaar, dan is één dichte schakelaar genoeg. Dat is OF (OR).', 'When the switches are side by side, one closed switch is enough. That is OR.'], fourStates(true)],
   ],
   'diep-een-relais-van-een-spijker': [
     [['Stroom door de windingen maakt van de spijker een magneet.', 'Current through the windings turns the nail into a magnet.'],
@@ -76,7 +76,7 @@ const DIEP: Record<string, Art[]> = {
     [['De spoel is de ingang, het contact de uitgang. Stroom op de spoel zet het contact dicht.', 'The coil is the input, the contact the output. Current on the coil closes the contact.'],
       tx(40, 66, L('ingang', 'input'), 'small') + nail(30, 92, 90, 7, false, true) + '<path d="M150 40h30" class="w lever tik pull" style="transform-origin:150px 40px"/>' + pin(150, 40) + pin(180, 40) +
       wire('M120 40H150M180 40H200') + lamp(212, 40, 'blink', 9) + tx(180, 72, L('uitgang', 'output'), 'mid small')],
-    [['Het rustcontact is dicht zonder stroom op de spoel. Stroom erop zet het lampje uit: NIET (NOT).', 'The resting contact is closed without current on the coil. Current on it turns the light off: NOT.'],
+    [['Het rustcontact is dicht zolang er geen stroom op de spoel staat. Zet je er stroom op, dan gaat het lampje uit. Dat is NIET (NOT).', 'The resting contact is closed as long as there is no current on the coil. Put current on it and the light goes off. That is NOT.'],
       turns([
         nail(30, 92, 90, 7) + '<path d="M150 40l30-12" class="w"/>' + pin(150, 40) + pin(180, 28) + wire('M180 28H200') + lamp(212, 28, true, 9) + tx(70, 66, '0', 'mid big') + tx(212, 60, '1', 'mid big one'),
         nail(30, 92, 90, 7, true) + '<path d="M150 40l30 12" class="w"/>' + pin(150, 40) + pin(180, 28) + wire('M180 28H200') + lamp(212, 28, false, 9) + tx(70, 66, '1', 'mid big one') + tx(212, 60, '0', 'mid big'),
@@ -94,22 +94,22 @@ const DIEP: Record<string, Art[]> = {
         return (c < 4 ? '<path d="M' + (x + 10) + ' ' + y + 'H' + (x + 34) + '" class="bond"/>' : '') + (r < 2 ? '<path d="M' + x + ' ' + (y + 10) + 'V' + (y + 28) + '" class="bond"/>' : '') +
           '<circle cx="' + x + '" cy="' + y + '" r="10" class="atom' + (k !== 'Si' ? ' dope' : '') + '"/>' + tx(x, y + 4, k, 'mid tiny'); }).join('')).join('') +
       '<circle cx="90" cy="48" r="3.5" class="electron free"/><circle cx="162" cy="50" r="4" class="hole-dot"/>' + tx(74, 116, 'N', 'mid') + tx(162, 116, 'P', 'mid')],
-    [['N, P en N tegen elkaar: een klein stroompje op de P-laag (basis) opent de weg.', 'N, P and N together: a small current into the P layer (base) opens the way.'],
+    [['Een transistor is een laagje P tussen twee laagjes N. Een klein stroompje op de P-laag (basis) opent de weg.', 'A transistor is a P layer between two N layers. A small current into the P layer (base) opens the way.'],
       '<rect x="30" y="40" width="60" height="44" class="layer n"/><rect x="90" y="40" width="40" height="44" class="layer p"/><rect x="130" y="40" width="60" height="44" class="layer n"/>' +
       tx(60, 67, 'N', 'mid big') + tx(110, 67, 'P', 'mid big') + tx(160, 67, 'N', 'mid big') + wire('M10 62H30M190 62H230M110 40V14') + flow('M10 62H230') + flow('M110 14V40', 'thin') +
       tx(14, 54, 'C', 'small') + tx(118, 16, 'B', 'small') + tx(222, 54, 'E', 'small')],
-    [['De eerste transistor (1947): germanium met twee gouden puntjes. Een fabriek werkt in superschone lucht.', 'The first transistor (1947): germanium with two gold points. A factory works in super-clean air.'],
+    [['De eerste transistor (1947) was een stukje germanium met twee gouden puntjes. Chips worden nu gemaakt in fabrieken met superschone lucht.', 'The first transistor (1947) was a piece of germanium with two gold points. Chips are now made in factories with super-clean air.'],
       '<rect x="60" y="74" width="120" height="30" rx="3" class="ingot"/>' + tx(120, 94, 'Ge', 'mid small') + '<path d="M104 74L92 30H112ZM136 74L128 30H148Z" class="gold"/>' +
       tx(120, 16, '1947', 'mid')],
   ],
   'diep-zo-maak-je-een-chip': [
-    [['Een plak silicium (wafer) met honderden chips naast elkaar.', 'A slice of silicon (wafer) with hundreds of chips side by side.'],
+    [['Op één plak silicium (wafer) liggen honderden chips naast elkaar.', 'One slice of silicon (wafer) holds hundreds of chips side by side.'],
       '<circle cx="120" cy="60" r="52" class="wafer"/>' + Array.from({ length: 81 }, (_, i) => { const x = 80 + (i % 9) * 10 - 0, y = 20 + Math.floor(i / 9) * 10; return Math.hypot(x + 4 - 120, y + 4 - 60) < 46 ? '<rect x="' + (x - 5) + '" y="' + y + '" width="8" height="8" class="die' + (i === 40 ? ' hot' : '') + '"/>' : ''; }).join('')],
     [['Licht schijnt door een masker als een stempel: zo komt de tekening van één laag op de plak.', 'Light shines through a mask like a stamp: that puts the drawing of one layer onto the slice.'],
       '<rect x="100" y="4" width="40" height="12" rx="3" class="part"/>' + '<rect x="60" y="34" width="120" height="8" class="mask"/>' + [0, 1, 2, 3, 4].map((i) => '<rect x="' + (68 + i * 24) + '" y="34" width="10" height="8" class="maskhole"/>').join('') +
       [0, 1, 2, 3, 4].map((i) => '<path d="M120 16L' + (73 + i * 24) + ' 34M' + (73 + i * 24) + ' 42V92" class="ray"/>').join('') +
       '<rect x="40" y="92" width="160" height="10" rx="3" class="wafer"/>' + [0, 1, 2, 3, 4].map((i) => '<rect x="' + (68 + i * 24) + '" y="92" width="10" height="4" class="die hot"/>').join('') + tx(204, 40, L('masker', 'mask'), 'small')],
-    [['Laag op laag: eerst de stroomdeurtjes, daarna koperen draadjes ertussen.', 'Layer on layer: first the valves, then copper wires between them.'],
+    [['De chip wordt laag op laag gemaakt: eerst de stroomdeurtjes, daarna de koperen draadjes ertussen.', 'The chip is made layer on layer: first the valves, then the copper wires between them.'],
       ['si', 'oxide', 'copper', 'oxide', 'copper', 'oxide', 'copper'].map((k, i) => '<rect x="' + (30 + i * 4) + '" y="' + (98 - i * 12) + '" width="' + (180 - i * 8) + '" height="10" rx="2" class="layer-' + k + '"/>').join('') +
       tx(120, 14, L('honderden stappen', 'hundreds of steps'), 'mid small')],
   ],
@@ -127,11 +127,11 @@ const DIEP: Record<string, Art[]> = {
       '<rect x="20" y="16" width="200" height="56" rx="6" class="lcd"/>' + tx(36, 50, 'SCHAKEL', 'lcdtx') + '<rect x="80" y="86" width="80" height="26" rx="3" class="chip"/>' + tx(120, 104, 'HD44780', 'mid tiny chiptx') + wire('M120 72V86')],
   ],
   'diep-zo-onthoudt-een-eeprom': [
-    [['Elk vakje is een stroomdeurtje met een extra plaatje: de zwevende poort, helemaal ingepakt.', 'Every box is a valve with an extra plate: the floating gate, fully wrapped up.'],
+    [['Elk vakje is een stroomdeurtje met een extra plaatje erin. Dat plaatje heet de zwevende poort en is helemaal ingepakt.', 'Every box is a valve with an extra plate inside. That plate is called the floating gate and is fully wrapped up.'],
       floating(0, tx(200, 30, L('knop', 'gate'), 'small') + tx(200, 58, L('zwevend', 'floating'), 'small'))],
-    [['Schrijven: een hoge spanning duwt elektronen door het dunne laagje op de zwevende poort.', 'Writing: a high voltage pushes electrons through the thin layer onto the floating gate.'],
+    [['Bij het schrijven duwt een hoge spanning elektronen door het dunne laagje naar de zwevende poort.', 'When writing, a high voltage pushes electrons through the thin layer onto the floating gate.'],
       floating(0, '<path d="M120 74V56" class="flow tunnel"/>' + tx(200, 30, '12 V', 'small plus'))],
-    [['Lezen: elektronen op de poort houden het deurtje dicht (0). Een lege poort laat het open (1).', 'Reading: electrons on the gate keep the valve closed (0). An empty gate lets it open (1).'],
+    [['Bij het lezen houden elektronen op de poort het deurtje dicht (0). Een lege poort laat het open (1).', 'When reading, electrons on the gate keep the valve closed (0). An empty gate lets it open (1).'],
       turns([floating(5, tx(222, 96, '0', 'mid big')), floating(0, flow('M30 90H210', 'thin') + tx(222, 96, '1', 'mid big one'))])],
     [['Je usb-stick en de opslag in je telefoon (flash) werken precies zo.', 'Your USB stick and the storage in your phone (flash) work exactly like this.'],
       '<rect x="40" y="40" width="120" height="44" rx="10" class="part"/><rect x="160" y="48" width="40" height="28" rx="2" class="usb"/>' + '<rect x="70" y="50" width="50" height="24" rx="2" class="chip"/>' + tx(95, 66, 'flash', 'mid tiny chiptx')],
@@ -149,7 +149,7 @@ const NET: Record<string, Art[]> = {
     [['In de computer gaan bits over acht draadjes tegelijk. Naar ver weg is er maar één draad.', 'Inside the computer bits travel over eight wires at once. Far away there is only one wire.'],
       '<rect x="14" y="18" width="40" height="84" rx="4" class="chip"/>' + Array.from({ length: 8 }, (_, i) => wire('M54 ' + (24 + i * 10) + 'H96', i % 3 ? '' : 'hot')).join('') +
       '<path d="M110 60h18m-6-6 6 6-6 6" class="arrow"/>' + wire('M140 60H196') + flow('M140 60H196', 'thin') + globe(214, 60)],
-    [['Bits na elkaar over één draad. Bij elke tik leest de ontvanger één bit.', 'Bits one after another over one wire. On every tick the receiver reads one bit.'],
+    [['De bits gaan na elkaar over één draad. Bij elke tik leest de ontvanger één bit.', 'The bits travel one after another over one wire. On every tick the receiver reads one bit.'],
       tx(6, 30, L('tik', 'tick'), 'small') + '<clipPath id="ta-clip-tik"><rect x="40" y="10" width="196" height="30"/></clipPath><g clip-path="url(#ta-clip-tik)"><g class="scroll">' + wire('M40 34' + 'H50V18H64V34H78'.repeat(1) + 'V18H92V34H106V18H120V34H134V18H148V34H162V18H176V34H190V18H204V34H218V18H232V34H246V18H260V34H274') + '</g></g>' +
       tx(6, 86, 'data', 'small') + wire('M40 92V62H68V92H96V62H152V92H180V62H208V92H236') + ['1', '0', '1', '1', '0', '1', '0'].map((b, i) => tx(54 + i * 28, 112, b, 'mid small' + (b === '1' ? ' one' : ''))).join('')],
     [['Wifi en glasvezel sturen honderden miljoenen bits per seconde, maar nog steeds na elkaar.', 'Wi-Fi and fibre send hundreds of millions of bits per second, but still one after another.'],
@@ -178,7 +178,7 @@ const NET: Record<string, Art[]> = {
       '<rect x="116" y="30" width="40" height="56" rx="3" class="book"/>' + tx(136, 62, 'DNS', 'mid tiny chiptx') + '<path d="M162 58h16m-6-6 6 6-6 6" class="arrow"/>' + tx(208, 62, '203.0.113.7', 'mid tiny')],
   ],
   'net-wachtwoorden': [
-    [['Een computer probeert gewoon alle wachtwoorden: tien miljard per seconde.', 'A computer simply tries every password: ten billion per second.'],
+    [['Een computer kan gewoon alle wachtwoorden proberen, wel tien miljard per seconde.', 'A computer can simply try every password, as many as ten billion per second.'],
       lock(60, 56) + turns(['aaaa', 'aaab', 'aaac', 'kat1'].map((w, i) => tx(150, 56, w, 'mid big' + (i === 3 ? ' bad' : ''))), 4) + tx(120, 108, '10.000.000.000 / s', 'mid small')],
     [['Elke letter extra maakt het aantal mogelijkheden veel groter. Lang wint.', 'Every extra letter makes the number of possibilities much bigger. Length wins.'],
       tx(10, 30, 'Kat!2', 'small') + '<rect x="90" y="20" width="24" height="14" rx="3" class="bar weak"/>' + tx(124, 31, L('seconden', 'seconds'), 'tiny') +
@@ -194,7 +194,7 @@ const NET: Record<string, Art[]> = {
     [['25 sleutels probeert een computer zo. Een sleutel van 256 bits heeft meer mogelijkheden dan er atomen zijn.', 'A computer tries 25 keys in no time. A 256-bit key has more possibilities than there are atoms.'],
       Array.from({ length: 25 }, (_, i) => '<rect x="' + (12 + (i % 13) * 9) + '" y="' + (30 + Math.floor(i / 13) * 14) + '" width="6" height="10" rx="1" class="die"/>').join('') + tx(66, 82, '25', 'mid') +
       tx(186, 56, '2²⁵⁶', 'mid big one') + tx(186, 82, '10⁷⁷', 'mid small')],
-    [['Het slotje (https): onderweg kan niemand meelezen. Of de website te vertrouwen is, zegt het niet.', 'The padlock (https): nobody can read along on the way. It says nothing about whether the website can be trusted.'],
+    [['Het slotje (https) betekent dat niemand onderweg kan meelezen. Of je de website kunt vertrouwen, zegt het niet.', 'The padlock (https) means nobody can read along on the way. It says nothing about whether you can trust the website.'],
       '<rect x="20" y="10" width="200" height="22" rx="11" class="bubble"/>' + lock(38, 16) + tx(56, 26, 'https://…', 'small') +
       device(40, 78, '') + '<rect x="170" y="56" width="50" height="50" rx="4" class="screen"/>' + '<path d="M68 76H164" class="tunnel"/>' + tx(116, 70, 'x7#q@', 'mid tiny')],
   ],
@@ -202,7 +202,7 @@ const NET: Record<string, Art[]> = {
     [['Een nepbericht (phishing) probeert jóu je wachtwoord of geld te laten geven.', 'A fake message (phishing) tries to get you to hand over your password or money.'],
       '<rect x="40" y="8" width="70" height="106" rx="10" class="screen"/>' + bubble(48, 26, 54, 34) + tx(75, 46, L('Klik!', 'Click!'), 'mid tiny') +
       '<path d="M170 10V70a16 16 0 0 1-32 0v-6" class="hook"/><path d="M138 64l-6 8M138 64l6 6" class="hook"/>'],
-    [['Kenmerken: haast, geld, een inloglink, een nieuw nummer. Een bank vraagt nooit je pincode.', 'Signs: urgency, money, a login link, a new number. A bank never asks for your PIN.'],
+    [['Je herkent nep aan haast, een vraag om geld, een inloglink of een nieuw nummer. Een bank vraagt nooit je pincode.', 'You can spot a fake by urgency, a request for money, a login link or a new number. A bank never asks for your PIN.'],
       bubble(14, 12, 212, 80) + tx(28, 36, L('Binnen 1 uur betalen!', 'Pay within 1 hour!'), 'small') + tx(28, 58, L('€ 49,95 via deze link:', '€ 49.95 via this link:'), 'small') + tx(28, 80, 'bank-1ogin.xyz', 'small') +
       '<path d="M28 40H122M28 84H128" class="redflag"/><circle cx="214" cy="20" r="10" class="warn"/>' + tx(214, 25, '!', 'mid small chiptx')],
     [['Twijfel je? Klik niet. Ga zelf naar de app, of bel het nummer dat je al had.', 'In doubt? Don’t click. Go to the app yourself, or call the number you already had.'],
@@ -236,9 +236,9 @@ const AI: Record<string, Art[]> = {
   ],
 
   'ai-van-woorden-naar-getallen': [
-    [['Het geheugen: genummerde plekken, en in elke plek één getal.', 'The memory: numbered places, and one number in each place.'],
+    [['Het geheugen bestaat uit genummerde plekken, met in elke plek één getal.', 'The memory is made of numbered places, with one number in each place.'],
       [20, 37, 80, 0, 30, 12].map((v, i) => tx(28 + i * 37, 34, L('plek ', 'place ') + i, 'mid tiny') + '<rect x="' + (12 + i * 37) + '" y="42" width="32" height="40" rx="4" class="code"/>' + tx(28 + i * 37, 67, String(v), 'mid small codetx')).join('') + tx(120, 106, L('opdrachten · getallen', 'instructions · numbers'), 'mid tiny')],
-    [['Laad van plek 8: twee toetsen, 1 en 8, worden samen het getal 24.', 'Load from place 8: two keys, 1 and 8, together become the number 24.'],
+    [['Laad van plek 8 is één opdracht. De twee toetsen 1 en 8 worden samen het getal 24.', 'Load from place 8 is one instruction. The two keys 1 and 8 together become the number 24.'],
       '<rect x="14" y="22" width="34" height="34" rx="5" class="code"/>' + tx(31, 45, '1', 'mid codetx') + '<rect x="54" y="22" width="34" height="34" rx="5" class="code"/>' + tx(71, 45, '8', 'mid codetx') +
       tx(31, 74, L('Laad', 'Load'), 'mid tiny') + tx(71, 74, L('plek', 'place'), 'mid tiny') + '<path d="M94 39h20" class="arrow"/>' + tx(160, 44, '1 × 16 + 8', 'mid small') +
       '<path d="M160 54v14" class="arrow"/><rect x="136" y="72" width="48" height="32" rx="5" class="code"/>' + tx(160, 94, '24', 'mid codetx')],
@@ -247,7 +247,7 @@ const AI: Record<string, Art[]> = {
     [['Een compiler vertaalt woorden naar opdrachtgetallen en kiest de plekken in het geheugen.', 'A compiler translates words into instruction numbers and picks the places in memory.'],
       codeLines(2, 44, [L('toon 30 + 12', 'show 30 + 12')]) + '<path d="M104 60h8" class="arrow"/>' + '<rect x="114" y="42" width="40" height="36" rx="5" class="chip"/>' + tx(134, 64, 'comp.', 'mid tiny chiptx') +
       '<path d="M155 60h3" class="arrow"/>' + codeLines(160, 10, ['20 ' + L('Laad', 'Load') + ' 4', '37 Plus 5', '80 ' + L('Toon', 'Show'), ' 0 Stop', '30', '12'])],
-    [['Python, JavaScript of blokken: uiteindelijk wordt alles opdrachtgetallen voor de processor.', 'Python, JavaScript or blocks: in the end everything becomes instruction numbers for the processor.'],
+    [['Of je nu Python, JavaScript of blokken gebruikt, uiteindelijk wordt alles opdrachtgetallen voor de processor.', 'Whether you use Python, JavaScript or blocks, in the end everything becomes instruction numbers for the processor.'],
       ['Python', 'JS', L('blokken', 'blocks')].map((n, i) => '<rect x="14" y="' + (14 + i * 34) + '" width="70" height="26" rx="5" class="code"/>' + tx(49, 31 + i * 34, n, 'mid tiny codetx') + '<path d="M84 ' + (27 + i * 34) + 'L150 60" class="arrow"/>').join('') +
       '<rect x="150" y="34" width="70" height="52" rx="4" class="chip"/>' + tx(185, 64, 'CPU', 'mid small chiptx')],
   ],
@@ -255,14 +255,14 @@ const AI: Record<string, Art[]> = {
     [['Je laptop lijkt honderd dingen tegelijk te doen, maar elke kern doet er maar één tegelijk.', 'Your laptop seems to do a hundred things at once, but each core only does one at a time.'],
       '<rect x="96" y="40" width="48" height="40" rx="4" class="chip"/>' + tx(120, 64, '1', 'mid chiptx') +
       [[30, 22], [30, 98], [200, 22], [200, 98], [120, 108], [120, 12]].map(([x, y], i) => '<rect x="' + (x - 18) + '" y="' + (y - 10) + '" width="36" height="20" rx="3" class="app a' + i + '"/>').join('')],
-    [['Het besturingssysteem verdeelt de beurten: elk programma een paar duizendste seconde.', 'The operating system hands out turns: each program gets a few thousandths of a second.'],
+    [['Het besturingssysteem verdeelt de beurten. Elk programma krijgt een paar duizendste seconde.', 'The operating system hands out turns. Each program gets a few thousandths of a second.'],
       Array.from({ length: 12 }, (_, i) => '<rect x="' + (12 + i * 18) + '" y="44" width="18" height="30" class="app a' + (i % 4) + '"/>').join('') + '<path d="M12 36V82" class="cursor"/>' + tx(120, 104, L('tijd →', 'time →'), 'mid small')],
     [['Bij elke wissel schrijft de processor op waar het programma was, en later zet hij dat terug.', 'At every switch the processor writes down where the program was, and later puts it back.'],
       '<rect x="20" y="30" width="60" height="60" rx="5" class="app a0"/>' + tx(50, 64, L('plek 5', 'place 5'), 'mid tiny') + '<path d="M86 50h60" class="arrow"/><path d="M146 74h-60" class="arrow"/>' +
       '<rect x="156" y="30" width="60" height="60" rx="5" class="app a1"/>' + tx(186, 64, L('plek 2', 'place 2'), 'mid tiny') + tx(116, 106, L('bewaren · terugzetten', 'save · restore'), 'mid tiny')],
   ],
   'ai-wat-is-ai': [
-    [['Gewoon programmeren: een mens schrijft de regels, de computer voert ze uit.', 'Ordinary programming: a person writes the rules, the computer carries them out.'],
+    [['Bij gewoon programmeren schrijft een mens de regels, en de computer voert ze uit.', 'In ordinary programming a person writes the rules, and the computer carries them out.'],
       codeLines(14, 24, [L('als 7 uur:', 'if 7 o’clock:'), L('  zoem', '  buzz')]) + '<path d="M116 52h24m-6-6 6 6-6 6" class="arrow"/>' + '<rect x="150" y="30" width="70" height="52" rx="4" class="chip"/>' + tx(185, 60, 'CPU', 'mid small chiptx')],
     [['Een kat herkennen met regels? Er is altijd een kat die net anders is.', 'Recognising a cat with rules? There is always a cat that is a bit different.'],
       [0, 1, 2].map((i) => '<rect x="' + (14 + i * 74) + '" y="22" width="64" height="64" rx="6" class="photo"/>' + animal(46 + i * 74, 58, [16, 12, 18][i], false, [0, 25, -15][i])).join('') + tx(120, 108, '?', 'mid big bad')],
@@ -273,7 +273,7 @@ const AI: Record<string, Art[]> = {
       ['♞', '✎', '◉'].map((c, i) => '<rect x="' + (20 + i * 72) + '" y="26" width="56" height="56" rx="10" class="appicon"/>' + tx(48 + i * 72, 62, c, 'mid chiptx') + tx(48 + i * 72, 104, i === 0 ? '✓' : '✗', 'mid ' + (i === 0 ? 'ok' : 'bad'))).join('')],
   ],
   'ai-een-neuron': [
-    [['Een neuron telt hoeveel ingangen aan staan en zegt ja als het genoeg is: de drempel.', 'A neuron counts how many inputs are on and says yes when it is enough: the threshold.'], termSvg('neuron')],
+    [['Een neuron telt hoeveel ingangen aan staan en zegt ja als het genoeg is. Dat aantal heet de drempel.', 'A neuron counts how many inputs are on and says yes when it is enough. That number is called the threshold.'], termSvg('neuron')],
     [['Elke ingang heeft een gewicht: 2 telt dubbel, 0 telt niet, −1 trekt eraf.', 'Every input has a weight: 2 counts double, 0 does not count, −1 subtracts.'],
       [['1', '×2'], ['1', '×0'], ['1', '×−1']].map(([v, w], i) => wire('M24 ' + (24 + i * 36) + 'L108 60', 'hot') + tx(10, 28 + i * 36, v, 'small one') + tx(60, 26 + i * 30, w, 'small')).join('') +
       '<circle cx="130" cy="60" r="22" class="part"/>' + tx(130, 66, 'Σ', 'mid big') + tx(130, 104, '2 + 0 − 1 = 1', 'mid small')],
@@ -291,30 +291,30 @@ const AI: Record<string, Art[]> = {
     [['Zegt het 7 en moest het 8 zijn? Bijna goed. Zegt het 2? Ver ernaast.', 'Says 7 and should be 8? Almost right. Says 2? Way off.'],
       '<path d="M20 100H220" class="w"/>' + [[2, 'bad'], [7, 'ok'], [8, '']].map(([v, c]) => '<path d="M' + (20 + (v as number) * 22) + ' 92V108" class="w"/>' + tx(20 + (v as number) * 22, 86, String(v), 'mid small ' + c)).join('') +
       '<path d="M64 60H196" class="redflag"/>' + tx(130, 52, L('6 ernaast', '6 off'), 'mid tiny bad') + '<path d="M174 72H196" class="w thick"/>' + tx(185, 36, '1', 'mid tiny ok')],
-    [['In het kwadraat: −2 en +2 worden allebei 4, en 3 wordt 9.', 'Squared: −2 and +2 both become 4, and 3 becomes 9.'],
+    [['In het kwadraat worden −2 en +2 allebei 4, en 3 wordt 9.', 'Squared, −2 and +2 both become 4, and 3 becomes 9.'],
       [[1, 1], [2, 4], [3, 9]].map(([d, q], i) => '<rect x="' + (20 + i * 70) + '" y="' + (100 - q * 9) + '" width="' + (d * 18) + '" height="' + (q * 9) + '" class="card-ex' + (i === 2 ? '' : ' same') + '"/>' + tx(20 + i * 70 + d * 9, 114, d + '² = ' + q, 'mid tiny')).join('')],
     [['De hele fout wordt één getal. Leren is dat getal kleiner maken.', 'The whole mistake becomes one number. Learning is making that number smaller.'],
       layers([3, 4, 1], 20, 100) + '<path d="M130 60h20m-6-6 6 6-6 6" class="arrow"/>' + '<rect x="158" y="36" width="66" height="48" rx="8" class="code"/>' + tx(191, 66, '0,8', 'mid codetx')],
   ],
   'ai-bergafwaarts-lopen': [
-    [['Voor elk gewicht een fout: samen een dal. De bodem is de kleinste fout.', 'A mistake for every weight: together a valley. The bottom is the smallest mistake.'],
+    [['Elke stand van de gewichten geeft een fout. Samen vormen die fouten een dal, en de bodem is de kleinste fout.', 'Every setting of the weights gives a mistake. Together those mistakes form a valley, and the bottom is the smallest mistake.'],
       '<path d="M20 14Q120 190 220 14" class="w thick"/>' + '<circle cx="120" cy="102" r="6" class="pixel on"/>' + tx(120, 118, L('bodem', 'bottom'), 'mid tiny') + tx(26, 112, L('gewicht →', 'weight →'), 'tiny')],
     [['In de mist voel je met je voeten welke kant het omlaag gaat.', 'In the fog you feel with your feet which way goes down.'],
       '<path d="M20 20Q120 190 220 20" class="w thick"/><rect x="10" y="10" width="220" height="60" rx="10" class="fog"/>' + '<circle cx="62" cy="68" r="8" class="pixel on"/><path d="M76 74l22 12m-8 0 8 0-2-8" class="arrow"/>'],
-    [['Steil: grote stap. Bijna vlak: klein stapje. Op de bodem: stilstaan.', 'Steep: big step. Almost flat: small step. At the bottom: stand still.'],
+    [['Is de helling steil, dan zet je een grote stap. Is hij bijna vlak, dan een klein stapje. Op de bodem blijf je staan.', 'If the slope is steep, you take a big step. If it is almost flat, a small step. At the bottom you stand still.'],
       '<path d="M20 20Q120 190 220 20" class="w thick"/>' + [[40, 46], [74, 82], [100, 98], [116, 102]].map(([x, y]) => '<circle cx="' + x + '" cy="' + y + '" r="5" class="pixel on"/>').join('') + '<path d="M44 50Q60 70 70 78M78 86Q90 94 96 97" class="arrow"/>'],
   ],
   'ai-hoe-groot-zijn-je-stapjes': [
     [['De stap is leersnelheid keer helling. De makers kiezen de leersnelheid.', 'The step is learning rate times slope. The makers choose the learning rate.'],
       '<rect x="60" y="40" width="120" height="40" rx="20" class="code"/>' + tx(120, 66, L('stap = η × helling', 'step = η × slope'), 'mid tiny codetx')],
-    [['Te klein: eindeloos. Goed: snel beneden. Te groot: heen en weer, of weg.', 'Too small: endless. Right: quickly down. Too big: back and forth, or gone.'],
+    [['Is de leersnelheid te klein, dan duurt het eindeloos. Is hij goed, dan ben je snel beneden. Is hij te groot, dan schiet je heen en weer of vlieg je weg.', 'If the learning rate is too small, it takes forever. If it is right, you are down quickly. If it is too big, you bounce back and forth or fly off.'],
       ['', '', ''].map((_, i) => '<path d="M' + (8 + i * 78) + ' 24Q' + (43 + i * 78) + ' 130 ' + (78 + i * 78) + ' 24" class="w"/>').join('') +
       '<path d="M16 40l4 8 4 7 4 6" class="arrow"/>' + '<path d="M98 44L120 80" class="arrow"/>' + '<path d="M170 34L224 58L176 72L210 86" class="zig"/>' + tx(43, 112, L('traag', 'slow'), 'mid tiny') + tx(121, 112, L('goed', 'good'), 'mid tiny ok') + tx(199, 112, L('te groot', 'too big'), 'mid tiny bad')],
     [['Eerst grote stappen, later kleinere, als het netwerk al dichtbij is.', 'Big steps first, smaller ones later, when the network is already close.'],
       [40, 30, 20, 12, 7, 4].map((h, i) => '<rect x="' + (24 + i * 34) + '" y="' + (100 - h * 2) + '" width="22" height="' + h * 2 + '" rx="3" class="bar strong"/>').join('') + tx(120, 116, L('stapgrootte per ronde', 'step size per round'), 'mid tiny')],
   ],
   'ai-bochten-in-een-neuron': [
-    [['Een drempel is een trap: vlak, en dan ineens hoog. Daar valt geen helling te voelen.', 'A threshold is a step: flat, then suddenly high. There is no slope to feel.'],
+    [['Een drempel is als een trap: eerst vlak en dan ineens hoog. Op zo\'n trap valt geen helling te voelen.', 'A threshold is like a step: flat at first, then suddenly high. On a step like that there is no slope to feel.'],
       '<path d="M20 100H120V30H220" class="w thick"/>' + tx(70, 92, L('vlak', 'flat'), 'mid tiny') + tx(170, 22, L('vlak', 'flat'), 'mid tiny')],
     [['De sigmoid buigt zacht van 0 naar 1. De ReLU is 0 onder nul en loopt daarna schuin op.', 'The sigmoid bends softly from 0 to 1. The ReLU is 0 below zero and then rises.'],
       '<path d="M10 100C60 100 70 30 110 30" class="w thick"/>' + tx(60, 116, 'sigmoid', 'mid tiny') + '<path d="M130 100H180L228 40" class="w thick"/>' + tx(180, 116, 'ReLU', 'mid tiny')],
@@ -335,36 +335,36 @@ const AI: Record<string, Art[]> = {
     [['Een processor heeft een handvol kernen, een videokaart duizenden kleine.', 'A processor has a handful of cores, a graphics card thousands of small ones.'],
       '<rect x="14" y="30" width="80" height="60" rx="4" class="chip"/>' + [0, 1, 2, 3].map((i) => '<rect x="' + (24 + (i % 2) * 34) + '" y="' + (38 + Math.floor(i / 2) * 26) + '" width="26" height="18" rx="2" class="appicon"/>').join('') +
       '<rect x="110" y="20" width="120" height="80" rx="4" class="chip"/>' + Array.from({ length: 96 }, (_, i) => '<rect x="' + (116 + (i % 16) * 7) + '" y="' + (26 + Math.floor(i / 16) * 12) + '" width="5" height="9" class="appicon"/>').join('')],
-    [['Per woord twee sommen per gewicht: bij honderd miljard gewichten tweehonderd miljard.', 'Per word two sums per weight: with a hundred billion weights, two hundred billion.'],
+    [['Per woord rekent het model twee sommen per gewicht. Bij honderd miljard gewichten zijn dat er tweehonderd miljard.', 'For each word the model does two sums per weight. With a hundred billion weights that makes two hundred billion.'],
       tx(60, 50, '6', 'mid big') + tx(60, 76, L('jouw laag', 'your layer'), 'mid tiny') + '<path d="M96 56h30m-6-6 6 6-6 6" class="arrow"/>' + tx(180, 50, '2 × 10¹¹', 'mid small') + tx(180, 76, L('per woord', 'per word'), 'mid tiny')],
   ],
   'ai-lagen-van-neuronen': [
-    [['ANDERS (XOR): ja bij precies één. Eén neuron kan de ja’s niet met één streep scheiden.', 'XOR: yes with exactly one. One neuron cannot split the yeses with one line.'],
+    [['ANDERS (XOR) zegt ja als precies één ingang aan staat. Eén neuron kan die ja’s niet met één streep van de nee’s scheiden.', 'XOR says yes when exactly one input is on. One neuron cannot separate those yeses from the noes with one line.'],
       '<rect x="40" y="10" width="100" height="100" rx="4" class="screen"/>' + [[0, 0, 0], [1, 0, 1], [0, 1, 1], [1, 1, 0]].map(([a, b, y]) => '<circle cx="' + (60 + a * 60) + '" cy="' + (90 - b * 60) + '" r="9" class="' + (y ? 'pixel on' : 'neuron') + '"/>').join('') +
       '<path d="M30 40L150 110" class="redflag"/>' + tx(196, 64, '?', 'mid big bad')],
-    [['OF en NEN naast elkaar, een EN erachter: samen een ANDERS.', 'OR and NAND side by side, an AND behind: together an XOR.'],
+    [['Zet je OF en NEN naast elkaar en een EN erachter, dan krijg je samen een ANDERS.', 'Put OR and NAND side by side with an AND behind them, and together you get an XOR.'],
       wire('M20 36H70M20 84H70M20 36L70 84M20 84L70 36') + '<rect x="70" y="20" width="56" height="30" rx="6" class="chip"/>' + tx(98, 40, L('OF', 'OR'), 'mid tiny chiptx') + '<rect x="70" y="70" width="56" height="30" rx="6" class="chip"/>' + tx(98, 90, L('NEN', 'NAND'), 'mid tiny chiptx') +
       wire('M126 35L156 60M126 85L156 60') + '<rect x="156" y="45" width="48" height="30" rx="6" class="chip"/>' + tx(180, 65, L('EN', 'AND'), 'mid tiny chiptx') + wire('M204 60H220') + tx(10, 40, 'A', 'small') + tx(10, 88, 'B', 'small')],
-    [['Een neuraal netwerk: ingangen, verborgen lagen en een uitgang.', 'A neural network: inputs, hidden layers and an output.'],
+    [['Een neuraal netwerk heeft ingangen, verborgen lagen en een uitgang.', 'A neural network has inputs, hidden layers and an output.'],
       layers([4, 6, 6, 3]) + tx(30, 116, L('in', 'in'), 'mid tiny') + tx(120, 116, L('verborgen', 'hidden'), 'mid tiny') + tx(210, 116, L('uit', 'out'), 'mid tiny')],
-    [['Terugrekenen: van de fout aan de uitgang terug naar elk gewicht.', 'Working backwards: from the mistake at the output back to every weight.'],
+    [['Terugrekenen gaat van de fout aan de uitgang terug naar elk gewicht.', 'Working backwards goes from the mistake at the output back to every weight.'],
       layers([3, 4, 2]) + '<path d="M214 16H26" class="arrow"/>' + tx(120, 12, L('← schuld terug', '← blame back'), 'mid tiny') + tx(226, 64, '✗', 'mid bad')],
   ],
   'ai-plaatjes-herkennen': [
-    [['Een plaatje is een rij getallen: één per puntje, hoe licht het is.', 'A picture is a row of numbers: one per dot, how bright it is.'],
+    [['Een plaatje is een rij getallen. Elk puntje krijgt één getal dat zegt hoe licht het is.', 'A picture is a row of numbers. Every dot gets one number that says how bright it is.'],
       Array.from({ length: 25 }, (_, i) => { const on = [2, 6, 7, 8, 12, 16, 17, 18, 22].includes(i); return '<rect x="' + (14 + (i % 5) * 18) + '" y="' + (14 + Math.floor(i / 5) * 18) + '" width="16" height="16" class="pixel ' + (on ? 'on' : 'off') + '"/>'; }).join('') +
       '<path d="M112 60h18m-6-6 6 6-6 6" class="arrow"/>' + codeLines(136, 30, ['0 0 9 0 0', '0 9 9 9 0', '0 0 9 0 0'])],
-    [['Een streepzoeker: plus op de streep, min ernaast. Een streep geeft een hoge som.', 'A line finder: plus on the line, minus next to it. A line gives a high sum.'],
+    [['Een streepzoeker telt plus op de streep en min ernaast. Ligt er een streep, dan wordt de som hoog.', 'A line finder counts plus on the line and minus next to it. If there is a line, the sum gets high.'],
       Array.from({ length: 9 }, (_, i) => '<rect x="' + (20 + (i % 3) * 26) + '" y="' + (20 + Math.floor(i / 3) * 26) + '" width="24" height="24" rx="3" class="pixel ' + (i % 3 === 1 ? 'on' : 'off') + '"/>').join('') + tx(120, 64, '×', 'mid big') +
       Array.from({ length: 9 }, (_, i) => '<rect x="' + (140 + (i % 3) * 26) + '" y="' + (20 + Math.floor(i / 3) * 26) + '" width="24" height="24" rx="3" class="card-ex' + (i % 3 === 1 ? ' same' : '') + '"/>' + tx(152 + (i % 3) * 26, 37 + Math.floor(i / 3) * 26, i % 3 === 1 ? '+' : '−', 'mid tiny')).join('') + tx(120, 114, L('som 3: ja', 'sum 3: yes'), 'mid small')],
-    [['Laag voor laag: streepjes, dan vormen, dan oren en ogen, dan een kat.', 'Layer by layer: lines, then shapes, then ears and eyes, then a cat.'],
+    [['Laag voor laag herkent het netwerk meer: eerst streepjes, dan vormen, dan oren en ogen en ten slotte een kat.', 'Layer by layer the network recognises more: first lines, then shapes, then ears and eyes and finally a cat.'],
       ['|  —', '○  △', '◉ ◉', ''].map((c, i) => '<rect x="' + (8 + i * 58) + '" y="34" width="50" height="44" rx="6" class="paper"/>' + (c ? tx(33 + i * 58, 62, c, 'mid small') : animal(207, 60, 13)) + (i < 3 ? '<path d="M' + (58 + i * 58) + ' 56h8" class="arrow"/>' : '')).join('')],
   ],
   'ai-oefenen-en-toetsen': [
-    [['Twee stapels: oefenvoorbeelden om van te leren, toetsvoorbeelden om eerlijk te toetsen.', 'Two piles: practice examples to learn from, test examples to test fairly.'],
+    [['Je maakt twee stapels: oefenvoorbeelden om van te leren en toetsvoorbeelden om eerlijk te toetsen.', 'You make two piles: practice examples to learn from and test examples to test fairly.'],
       Array.from({ length: 8 }, (_, i) => '<rect x="' + (20 + i * 4) + '" y="' + (80 - i * 7) + '" width="80" height="12" rx="2" class="book b0"/>').join('') + tx(70, 112, L('oefenen', 'practice'), 'mid tiny') +
       Array.from({ length: 2 }, (_, i) => '<rect x="' + (150 + i * 4) + '" y="' + (80 - i * 7) + '" width="70" height="12" rx="2" class="book b1"/>').join('') + tx(186, 112, L('toetsen', 'test'), 'mid tiny')],
-    [['Uit je hoofd geleerd: alle hondjes stonden op gras, dus gras is hond.', 'Learned by heart: all the dogs stood on grass, so grass means dog.'],
+    [['Dit model heeft alleen uit zijn hoofd geleerd. Alle hondjes stonden op gras, dus denkt het dat gras een hond betekent.', 'This model only learned by heart. All the dogs stood on grass, so it thinks grass means dog.'],
       [0, 1, 2].map((i) => '<rect x="' + (12 + i * 50) + '" y="24" width="44" height="56" rx="5" class="photo"/><rect x="' + (12 + i * 50) + '" y="64" width="44" height="16" class="mountain"/>' + animal(34 + i * 50, 48, 10, true)).join('') +
       '<path d="M164 52h14m-6-6 6 6-6 6" class="arrow"/>' + tx(206, 58, L('gras?', 'grass?'), 'mid small bad')],
     [['Oefenscore blijft stijgen, toetsscore niet. Stop als de toets niet meer beter wordt.', 'The practice score keeps rising, the test score does not. Stop when the test stops improving.'],
@@ -393,23 +393,23 @@ const AI: Record<string, Art[]> = {
       tx(10, 60, L('De kat zat op de mat, want hij was moe.', 'The cat sat on the mat, because it was tired.'), 'small') + '<path d="' + (lang === 'en' ? 'M150 66Q90 104 40 66' : 'M152 66Q90 104 40 66') + '" class="arrow"/>'],
     [['Elk woord heeft een vraag, elk eerder woord een etiket. Past het, dan veel aandacht.', 'Every word has a question, every earlier word a label. If it fits, lots of attention.'],
       bubble(20, 20, 90, 36) + tx(65, 43, L('wie ben ik?', 'who am I?'), 'mid tiny') + '<rect x="140" y="64" width="80" height="30" rx="6" class="code"/>' + tx(180, 84, L('ik: dier', 'I: animal'), 'mid tiny codetx') + '<path d="M110 50L140 70" class="arrow"/>' + tx(120, 112, '70%', 'mid small ok')],
-    [['Tientallen aandachtskoppen tegelijk, elk lettend op iets anders.', 'Dozens of attention heads at once, each watching something else.'],
+    [['Tientallen aandachtskoppen werken tegelijk, en elke kop let op iets anders.', 'Dozens of attention heads work at once, and each head looks at something else.'],
       [0, 1, 2, 3, 4, 5].map((i) => '<rect x="' + (14 + i * 37) + '" y="40" width="30" height="40" rx="6" class="app a' + (i % 5) + '"/>').join('') + tx(120, 104, L('koppen', 'heads'), 'mid tiny')],
   ],
   'ai-het-transformerblok': [
-    [['Een blok: eerst aandacht, dan een gewone laag neuronen.', 'A block: first attention, then an ordinary layer of neurons.'],
+    [['Een blok doet eerst aandacht en daarna een gewone laag neuronen.', 'A block first does attention and then an ordinary layer of neurons.'],
       '<rect x="40" y="16" width="160" height="88" rx="10" class="paper"/><rect x="56" y="26" width="128" height="30" rx="6" class="app a1"/>' + tx(120, 46, L('aandacht', 'attention'), 'mid tiny') + '<rect x="56" y="64" width="128" height="30" rx="6" class="app a0"/>' + tx(120, 84, L('laag', 'layer'), 'mid tiny')],
-    [['Tientallen blokken op elkaar: elk blok begrijpt de zin iets beter.', 'Dozens of blocks stacked: each block understands the sentence a little better.'],
+    [['Er liggen tientallen blokken op elkaar, en elk blok begrijpt de zin iets beter.', 'Dozens of blocks are stacked, and each block understands the sentence a little better.'],
       [0, 1, 2, 3, 4].map((i) => '<rect x="' + (60 + i * 4) + '" y="' + (96 - i * 20) + '" width="120" height="16" rx="4" class="app a' + (i % 2) + '"/>').join('') + '<path d="M210 104V24" class="arrow"/>'],
-    [['Na het laatste blok: een kans voor elk woord, samen 100%.', 'After the last block: a chance for every word, together 100%.'],
+    [['Na het laatste blok krijgt elk woord een kans. Samen zijn die kansen 100%.', 'After the last block every word gets a chance. Together those chances add up to 100%.'],
       [[L('mat', 'mat'), 120], [L('bank', 'sofa'), 40], [L('stoel', 'chair'), 30], [L('maan', 'moon'), 3]].map(([w, n], i) => tx(14, 30 + i * 24, String(w), 'small') + '<rect x="70" y="' + (19 + i * 24) + '" width="' + n + '" height="14" rx="3" class="bar strong"/>').join('')],
   ],
   'ai-kiezen-met-temperatuur': [
     [['Het model gooit een dobbelsteen waarop waarschijnlijke woorden meer vlakjes hebben.', 'The model throws a die on which likely words have more faces.'],
       '<rect x="80" y="20" width="80" height="80" rx="14" class="paper"/>' + [[100, 40], [140, 40], [120, 60], [100, 80], [140, 80]].map(([x, y]) => '<circle cx="' + x + '" cy="' + y + '" r="6" class="pixel on"/>').join('')],
-    [['Laag: één woord wint bijna altijd. Hoog: de kansen komen dichter bij elkaar.', 'Low: one word nearly always wins. High: the chances move closer together.'],
+    [['Staat de temperatuur laag, dan wint bijna altijd één woord. Staat hij hoog, dan komen de kansen dichter bij elkaar.', 'With a low temperature one word nearly always wins. With a high one the chances move closer together.'],
       [96, 3, 1].map((n, i) => '<rect x="' + (20 + i * 26) + '" y="' + (100 - n * 0.8) + '" width="20" height="' + n * 0.8 + '" class="bar strong"/>').join('') + [40, 32, 28].map((n, i) => '<rect x="' + (150 + i * 26) + '" y="' + (100 - n * 0.8) + '" width="20" height="' + n * 0.8 + '" class="bar weak"/>').join('') + tx(46, 116, L('laag', 'low'), 'mid tiny') + tx(176, 116, L('hoog', 'high'), 'mid tiny')],
-    [['Voor een som laag, voor een verhaal wat hoger.', 'Low for a sum, a bit higher for a story.'],
+    [['Voor een som zet je de temperatuur laag, voor een verhaal wat hoger.', 'For a sum you set the temperature low, for a story a bit higher.'],
       '<rect x="30" y="20" width="16" height="80" rx="8" class="paper"/><rect x="34" y="60" width="8" height="38" rx="4" class="bar weak"/>' + tx(120, 46, '12 × 13 = 156', 'mid small') + tx(120, 84, L('Er was eens…', 'Once upon a time…'), 'mid small')],
   ],
   'ai-geheugen-en-verzinnen': [
@@ -423,7 +423,7 @@ const AI: Record<string, Art[]> = {
   'ai-zo-wordt-een-chatbot-gemaakt': [
     [['Tekst wordt stukjes (tokens), en elk stukje wordt een rij getallen.', 'Text becomes pieces (tokens), and each piece becomes a row of numbers.'],
       ['kat', 'poes', 'fiets'].map((c, i) => '<rect x="14" y="' + (18 + i * 32) + '" width="60" height="24" rx="5" class="code"/>' + tx(44, 34 + i * 32, L(c, ['cat', 'kitty', 'bike'][i]), 'mid tiny codetx') + '<path d="M78 ' + (30 + i * 32) + 'h16" class="arrow"/>' + tx(100, 34 + i * 32, ['0.8 0.1 0.6', '0.7 0.2 0.6', '0.1 0.9 0.2'][i], 'tiny')).join('')],
-    [['Voortrainen: een enorme stapel tekst lezen en steeds het volgende stukje raden.', 'Pre-training: reading an enormous pile of text and guessing the next piece each time.'],
+    [['Bij voortrainen leest het model een enorme stapel tekst en raadt het steeds het volgende stukje.', 'In pre-training the model reads an enormous pile of text and keeps guessing the next piece.'],
       Array.from({ length: 7 }, (_, i) => '<rect x="' + (20 + (i % 2) * 6) + '" y="' + (96 - i * 12) + '" width="90" height="10" rx="2" class="book b' + (i % 3) + '"/>').join('') + '<path d="M124 56h16m-6-6 6 6-6 6" class="arrow"/>' +
       [0, 1, 2, 3].map((i) => '<rect x="' + (150 + (i % 2) * 38) + '" y="' + (30 + Math.floor(i / 2) * 34) + '" width="32" height="26" rx="3" class="chip"/>').join('')],
     [['Mensen kiezen het betere van twee antwoorden. Het model krijgt daar een beloning voor.', 'People choose the better of two answers. The model gets a reward for that.'],
@@ -436,19 +436,19 @@ const AI: Record<string, Art[]> = {
       bubble(8, 20, 100, 36) + tx(58, 42, L('Laat het knipperen', 'Make it blink'), 'mid tiny') + '<path d="M112 56h16m-6-6 6 6-6 6" class="arrow"/>' + codeLines(134, 26, ['aan  1', 'wacht', 'uit  1', 'terug'])],
     [['Code van een AI ziet er goed uit, maar test hem altijd eerst.', 'Code from an AI looks good, but always test it first.'],
       codeLines(10, 24, ['tel  +1', 'tel  −1']) + '<path d="M28 48H86" class="redflag"/>' + '<path d="M112 46l20 12-20 12z" class="playbtn"/>' + turns([lamp(190, 56, false, 14) + tx(190, 100, '✗', 'mid bad'), lamp(190, 56, true, 14) + tx(190, 100, '✓', 'mid ok')])],
-    [['Je hoeft code niet zelf te schrijven, wel te snappen: opdracht, plek, getal.', 'You don’t have to write code yourself, but you do need to understand it: instruction, place, number.'],
+    [['Je hoeft code niet zelf te schrijven, maar je moet hem wel snappen. Elke regel is een opdracht met een plek en een getal.', 'You don’t have to write code yourself, but you do need to understand it. Every line is an instruction with a place and a number.'],
       codeLines(40, 30, ['LAAD  8  12']) + tx(62, 88, L('opdracht', 'instruction'), 'mid tiny') + tx(112, 88, L('plek', 'place'), 'mid tiny') + tx(140, 88, L('getal', 'number'), 'mid tiny') + '<path d="M62 76V60M112 76V60M140 76V60" class="arrow"/>'],
   ],
   'ai-slim-en-veilig': [
     [['AI is goed in samenvatten, ideeën bedenken, code schrijven en foto’s beschrijven.', 'AI is good at summarising, coming up with ideas, writing code and describing photos.'],
       ['≡', '✦', '&lt;/&gt;', '▣'].map((c, i) => '<rect x="' + (14 + i * 56) + '" y="30" width="44" height="44" rx="8" class="appicon"/>' + tx(36 + i * 56, 58, c, 'mid chiptx') + tx(36 + i * 56, 96, '✓', 'mid ok')).join('')],
-    [['Bij feiten, rekenwerk, nieuws of advies: controleer het bij een tweede bron.', 'With facts, sums, news or advice: check it with a second source.'],
+    [['Gaat het om feiten, rekenwerk, nieuws of advies? Controleer het dan bij een tweede bron.', 'Is it about facts, sums, news or advice? Then check it with a second source.'],
       ['12 × 13', L('nieuws', 'news'), L('advies', 'advice')].map((c, i) => '<rect x="' + (12 + i * 62) + '" y="30" width="54" height="40" rx="6" class="bubble"/>' + tx(39 + i * 62, 55, c, 'mid tiny') + '<circle cx="' + (60 + i * 62) + '" cy="30" r="8" class="warn"/>' + tx(60 + i * 62, 34, '!', 'mid tiny chiptx')).join('') + tx(210, 56, L('2e bron', '2nd source'), 'mid tiny')],
     [['Deel geen wachtwoorden, adressen of dingen die alleen van jou of anderen zijn.', 'Don’t share passwords, addresses or things that belong only to you or others.'],
       bubble(120, 20, 104, 60) + ['••••••', L('Dorpsstraat 1', 'High Street 1')].map((c, i) => tx(16, 40 + i * 30, c, 'small') + '<path d="M12 ' + (36 + i * 30) + 'H108" class="redflag"/>').join('') + tx(172, 54, L('chat', 'chat'), 'mid small')],
   ],
   'ai-dichtstbijzijnde-buur': [
-    [['Elk stuk fruit wordt een stip: zwaar naar rechts, langwerpig naar boven.', 'Each piece of fruit becomes a dot: heavy to the right, long upward.'],
+    [['Elk stuk fruit wordt een stip. Hoe zwaarder het is, hoe verder naar rechts. Hoe langwerpiger, hoe hoger.', 'Each piece of fruit becomes a dot. The heavier it is, the further right. The longer it is, the higher.'],
       '<path d="M30 104H222M30 104V14" class="trace"/>' + [[50, 90], [62, 80], [46, 74], [72, 94]].map(([x, y]) => '<circle cx="' + x + '" cy="' + y + '" r="6" class="dot on"/>').join('') + [[170, 40], [186, 30], [196, 48], [176, 24]].map(([x, y]) => '<circle cx="' + x + '" cy="' + y + '" r="6" class="dot"/>').join('') + tx(60, 116, L('appels', 'apples'), 'mid tiny') + tx(186, 66, L('peren', 'pears'), 'mid tiny')],
     [['Het nieuwe fruit krijgt het antwoord van de stip die het dichtst bij ligt.', 'The new fruit gets the answer of the dot that lies closest.'],
       '<path d="M30 104H222M30 104V14" class="trace"/>' + [[50, 90], [62, 80], [46, 74]].map(([x, y]) => '<circle cx="' + x + '" cy="' + y + '" r="6" class="dot on"/>').join('') + [[170, 40], [186, 30], [196, 48]].map(([x, y]) => '<circle cx="' + x + '" cy="' + y + '" r="6" class="dot"/>').join('') + '<path d="M96 70L62 80" class="hop"/><circle cx="96" cy="70" r="9" class="marker"/>' + tx(96, 74, '?', 'mid tiny')],
@@ -456,7 +456,7 @@ const AI: Record<string, Art[]> = {
       '<path d="M30 104H222M30 104V14" class="trace"/>' + [[160, 50], [180, 36], [192, 56], [150, 70]].map(([x, y]) => '<circle cx="' + x + '" cy="' + y + '" r="6" class="dot"/>').join('') + '<circle cx="146" cy="52" r="6" class="dot on"/>' + [[160, 50], [180, 36], [192, 56], [150, 70], [146, 52]].map(([x, y]) => '<path d="M164 62L' + x + ' ' + y + '" class="hop"/>').join('') + '<circle cx="164" cy="62" r="9" class="marker"/>' + tx(76, 50, L('4 tegen 1', '4 against 1'), 'mid small')],
   ],
   'ai-een-beslisboom': [
-    [['Een boom van ja-of-nee-vragen; elk blad geeft een antwoord.', 'A tree of yes-or-no questions; each leaf gives an answer.'],
+    [['Een boom stelt ja-of-nee-vragen, en elk blad aan het eind geeft een antwoord.', 'A tree asks yes-or-no questions, and every leaf at the end gives an answer.'],
       '<rect x="80" y="8" width="80" height="24" rx="6" class="paper"/>' + tx(120, 24, L('veren?', 'feathers?'), 'mid tiny') + '<path d="M100 32L56 54M140 32L176 54" class="trace"/><rect x="20" y="54" width="72" height="22" rx="11" class="card-ex same"/>' + tx(56, 69, L('vogel', 'bird'), 'mid tiny') + '<rect x="140" y="54" width="72" height="24" rx="6" class="paper"/>' + tx(176, 70, L('vacht?', 'fur?'), 'mid tiny') + '<path d="M160 78L136 98M192 78L210 98" class="trace"/><rect x="100" y="96" width="70" height="22" rx="11" class="card-ex same"/>' + tx(135, 111, L('zoogdier', 'mammal'), 'mid tiny') + '<rect x="186" y="96" width="50" height="22" rx="11" class="card-ex same"/>' + tx(211, 111, L('vis', 'fish'), 'mid tiny')],
     [['Een goede vraag maakt zuivere groepjes, een slechte gooit alles door elkaar.', 'A good question makes pure groups, a bad one mixes everything up.'],
       tx(60, 18, L('vliegen?', 'fly?'), 'mid small') + tx(180, 18, L('veren?', 'feathers?'), 'mid small') + '<path d="M120 8V116" class="dash"/>' + [0, 1, 0, 2, 1].map((k, i) => '<circle cx="' + (24 + i * 18) + '" cy="' + (60 + (i % 2) * 30) + '" r="7" class="dot ' + ['on', '', 'lit'][k] + '"/>').join('') + [0, 0, 0, 1, 2].map((k, i) => '<circle cx="' + (140 + i * 18 + (i > 2 ? 16 : 0)) + '" cy="' + (i > 2 ? 90 : 60) + '" r="7" class="dot ' + ['on', '', 'lit'][k] + '"/>').join('')],
@@ -468,35 +468,35 @@ const AI: Record<string, Art[]> = {
       Array.from({ length: 36 }, (_, i) => '<rect x="' + (60 + (i % 6) * 18) + '" y="' + (8 + Math.floor(i / 6) * 18) + '" width="16" height="16" class="pixel ' + ([2, 3, 7, 8, 9, 10, 13, 16, 19, 22, 25, 26, 27, 28].includes(i) ? 'on' : 'off') + '"/>').join('') + '<rect x="77" y="25" width="54" height="54" rx="3" class="marker" style="fill:none;stroke-width:3"/><path d="M134 52h20" class="arrow"/>'],
     [['Waar het filter een rand vindt, komt een hoog getal.', 'Where the filter finds an edge, a high number appears.'],
       Array.from({ length: 16 }, (_, i) => { const v = [0, 2, -2, 0][i % 4]; return '<rect x="' + (70 + (i % 4) * 24) + '" y="' + (12 + Math.floor(i / 4) * 24) + '" width="22" height="22" rx="3" class="' + (v > 0 ? 'bar strong' : v < 0 ? 'bar weak' : 'paper') + '"/>' + tx(81 + (i % 4) * 24, 27 + Math.floor(i / 4) * 24, String(v).replace('-', '−'), 'mid tiny'); }).join('')],
-    [['Laag op laag: streepjes, dan vormen, dan dingen.', 'Layer on layer: lines, then shapes, then things.'],
+    [['Laag op laag herkent het netwerk meer: eerst streepjes, dan vormen en dan dingen.', 'Layer on layer the network recognises more: first lines, then shapes and then things.'],
       [0, 1, 2].map((i) => '<rect x="' + (20 + i * 74) + '" y="' + (30 - i * 6) + '" width="56" height="' + (56 + i * 12) + '" rx="5" class="paper"/>' + '<path d="M' + (78 + i * 74) + ' 60h12" class="arrow"/>').join('') + tx(48, 62, '| —', 'mid small') + tx(122, 62, '○ △', 'mid small') + animal(196, 58, 14)],
   ],
   'ai-een-cijferherkenner': [
-    [['25 puntjes erin, 10 kansen eruit: het grootste wint.', '25 dots in, 10 chances out: the biggest wins.'],
+    [['Er gaan 25 puntjes in en er komen 10 kansen uit. Het cijfer met de grootste kans wint.', '25 dots go in and 10 chances come out. The digit with the biggest chance wins.'],
       Array.from({ length: 25 }, (_, i) => '<rect x="' + (10 + (i % 5) * 14) + '" y="' + (26 + Math.floor(i / 5) * 14) + '" width="12" height="12" class="pixel ' + ([0, 1, 2, 3, 9, 11, 12, 13, 19, 20, 21, 22, 23].includes(i) ? 'on' : 'off') + '"/>').join('') + '<path d="M84 60h10" class="arrow"/>' + layers([4, 3, 4], 104, 72) + [3, 1, 2, 9, 2].map((n, i) => '<rect x="196" y="' + (24 + i * 16) + '" width="' + n * 3.4 + '" height="10" class="bar ' + (n > 5 ? 'strong' : 'weak') + '"/>').join('') + tx(232, 52, '3', 'mid small')],
     [['Het oefent ook met rommelige cijfers, met een puntje verkeerd.', 'It also practises with messy digits, with one dot wrong.'],
       [0, 1, 2].map((k) => Array.from({ length: 25 }, (_, i) => '<rect x="' + (20 + k * 74 + (i % 5) * 11) + '" y="' + (32 + Math.floor(i / 5) * 11) + '" width="10" height="10" class="pixel ' + ([0, 1, 2, 3, 9, 11, 12, 13, 19, 20, 21, 22, 23].includes(i) !== (k === 1 && i === 6) !== (k === 2 && i === 13) ? 'on' : 'off') + '"/>').join('')).join('') + tx(120, 106, L('allemaal een 3', 'all a 3'), 'mid small')],
-    [['Jouw tekening en het goede antwoord: het netwerk leert bij.', 'Your drawing and the right answer: the network learns more.'],
+    [['Je geeft je tekening en het goede antwoord, en daarvan leert het netwerk bij.', 'You give your drawing and the right answer, and the network learns from that.'],
       '<rect x="30" y="30" width="60" height="60" rx="6" class="paper"/><path d="M42 42h36l-22 40" class="trace" style="fill:none;stroke-width:6"/><path d="M100 60h20" class="arrow"/>' + tx(170, 50, L('Dit is een 7', 'This is a 7'), 'mid small') + tx(170, 80, '✓', 'mid big')],
   ],
   'ai-hoe-groot-is-een-model': [
-    [['Drie gewichten, 442, honderden miljarden: steeds hetzelfde idee.', 'Three weights, 442, hundreds of billions: always the same idea.'],
+    [['Of het nu drie gewichten zijn, 442 of honderden miljarden: het idee is steeds hetzelfde.', 'Whether it is three weights, 442 or hundreds of billions: the idea is always the same.'],
       [6, 14, 34].map((r, i) => '<circle cx="' + [30, 80, 172][i] + '" cy="' + (100 - r) + '" r="' + r + '" class="neuron"/>').join('') + tx(30, 116, '3', 'mid tiny') + tx(80, 116, '442', 'mid tiny') + tx(172, 116, L('405 miljard', '405 billion'), 'mid tiny')],
-    [['Elk woord: één keer keer en één keer plus voor elk gewicht.', 'Every word: one times and one plus for every weight.'],
+    [['Voor elk woord doet het model per gewicht één keersom en één plussom.', 'For every word the model does one multiplication and one addition per weight.'],
       bubble(20, 20, 70, 30) + tx(55, 40, L('woord', 'word'), 'mid small') + '<path d="M100 40h16" class="arrow"/>' + tx(176, 40, '× + × + × + …', 'mid small') + tx(120, 90, L('810 miljard sommen', '810 billion sums'), 'mid small')],
-    [['Ruim 800 gigabyte: meer dan tien laptops vol.', 'Over 800 gigabytes: more than ten laptops full.'],
+    [['Al die gewichten samen zijn ruim 800 gigabyte. Daarmee vul je meer dan tien laptops.', 'All those weights together are over 800 gigabytes. That would fill more than ten laptops.'],
       Array.from({ length: 10 }, (_, i) => '<rect x="' + (14 + (i % 5) * 44) + '" y="' + (20 + Math.floor(i / 5) * 46) + '" width="38" height="26" rx="3" class="screen"/><rect x="' + (10 + (i % 5) * 44) + '" y="' + (46 + Math.floor(i / 5) * 46) + '" width="46" height="5" rx="2" class="case"/>').join('')],
   ],
   'ai-leren-met-beloning': [
-    [['Proberen: een stap kost een beetje, de batterij geeft veel.', 'Trying: a step costs a little, the battery gives a lot.'],
+    [['Het robotje probeert dingen. Elke stap kost een beetje, en de batterij levert veel op.', 'The robot tries things. Every step costs a little, and the battery is worth a lot.'],
       Array.from({ length: 15 }, (_, i) => '<rect x="' + (50 + (i % 5) * 28) + '" y="' + (16 + Math.floor(i / 5) * 28) + '" width="26" height="26" rx="3" class="' + ([3, 6, 8].includes(i) ? 'case' : 'paper') + '"/>').join('') + '<circle cx="63" cy="29" r="8" class="marker"/><rect x="166" y="76" width="18" height="12" rx="2" class="lit"/>' + tx(120, 116, L('−0,1 per stap · +10 bij de batterij', '−0.1 per step · +10 at the battery'), 'mid tiny')],
     [['Het goede nieuws loopt terug, vakje voor vakje.', 'The good news runs back, square by square.'],
       [2, 3.6, 5.3, 7.3, 10].map((v, i) => '<rect x="' + (20 + i * 42) + '" y="44" width="38" height="32" rx="4" class="paper"/>' + tx(39 + i * 42, 64, String(v).replace('.', L(',', '.')), 'mid tiny') + (i < 4 ? '<path d="M' + (59 + i * 42) + ' 60h2" class="arrow"/>' : '')).join('') + '<path d="M200 90H40" class="hop"/>' + tx(120, 106, L('terug naar de start', 'back to the start'), 'mid tiny')],
-    [['Af en toe gokken: misschien is er een kortere weg.', 'Gambling now and then: maybe there is a shorter way.'],
+    [['Af en toe gokt het robotje, want misschien is er een kortere weg.', 'Now and then the robot takes a gamble, because there may be a shorter way.'],
       '<path d="M30 90C60 30 120 30 210 60" class="trace" style="fill:none"/><path d="M30 90C90 90 150 80 210 60" class="hop"/><circle cx="30" cy="90" r="8" class="marker"/><rect x="204" y="52" width="18" height="14" rx="2" class="lit"/>' + tx(120, 108, '?', 'mid big')],
   ],
   'ai-plaatjes-maken-uit-ruis': [
-    [['Ruis erbij is makkelijk; de knappe kant is terug.', 'Adding noise is easy; the clever part is going back.'],
+    [['Ruis toevoegen is makkelijk. Het knappe is de weg terug: ruis weer weghalen.', 'Adding noise is easy. The clever part is the way back: removing the noise again.'],
       [1, 0.6, 0.25].map((a, k) => Array.from({ length: 36 }, (_, i) => { const on = [7, 10, 12, 13, 14, 15, 16, 17, 19, 20, 21, 22, 26, 27].includes(i); const n = ((i * 37 + k * 11) % 10) / 10; return '<rect x="' + (14 + k * 78 + (i % 6) * 10) + '" y="' + (30 + Math.floor(i / 6) * 10) + '" width="9" height="9" class="pixel on" style="opacity:' + (0.15 + 0.85 * (a * (on ? 1 : 0) + (1 - a) * n)).toFixed(2) + '"/>'; }).join('')).join('') + '<path d="M78 60h10M156 60h10" class="arrow"/>'],
     [['Het netwerk wijst de ruis aan en haalt een stukje weg.', 'The network points out the noise and removes a bit.'],
       layers([3, 4, 3], 70, 100) + tx(120, 112, L('welke ruis zit erop?', 'which noise is on it?'), 'mid tiny')],
@@ -504,17 +504,17 @@ const AI: Record<string, Art[]> = {
       bubble(14, 14, 100, 30) + tx(64, 34, L('kat op de maan', 'cat on the moon'), 'mid tiny') + '<circle cx="190" cy="44" r="26" class="paper"/>' + animal(184, 80, 14)],
   ],
   'ai-eindproject': [
-    [['Drie soorten, elk een paar keer getekend, steeds een beetje anders.', 'Three kinds, each drawn a few times, each a bit different.'],
+    [['Je tekent drie soorten, elk een paar keer en steeds een beetje anders.', 'You draw three kinds, each a few times and always a little differently.'],
       [[0, 4, 6, 12, 18, 20, 24, 8, 16], [1, 2, 3, 5, 9, 10, 14, 15, 19, 21, 22, 23], [2, 7, 12, 17, 22]].map((on, k) => [0, 1].map((v) => Array.from({ length: 25 }, (_, i) => '<rect x="' + (14 + k * 76 + v * 34 + (i % 5) * 6) + '" y="' + (30 + v * 30 + Math.floor(i / 5) * 6) + '" width="5" height="5" class="pixel ' + (on.includes(v && k === 2 ? i - 1 : i) ? 'on' : 'off') + '"/>').join('')).join('')).join('')],
-    [['Een stapel om te oefenen, en een paar apart voor de toets.', 'A pile for practising, and a few kept apart for the test.'],
+    [['Een stapel gebruik je om te oefenen, en een paar houd je apart voor de toets.', 'You use one pile to practise, and you keep a few apart for the test.'],
       [0, 1, 2, 3].map((i) => '<rect x="' + (30 + i * 6) + '" y="' + (30 + i * 6) + '" width="60" height="44" rx="5" class="paper"/>').join('') + tx(78, 108, L('oefenen', 'practise'), 'mid small') + '<path d="M120 20V110" class="dash"/>' + '<rect x="160" y="40" width="50" height="40" rx="5" class="card-ex same"/>' + tx(185, 108, L('toetsen', 'test'), 'mid small')],
-    [['Twee getallen: oefenen en toetsen. Samen vertellen ze wat het netwerk leerde.', 'Two numbers: practice and test. Together they tell what the network learned.'],
+    [['Je krijgt twee getallen: een oefenscore en een toetsscore. Samen vertellen ze wat het netwerk heeft geleerd.', 'You get two numbers: a practice score and a test score. Together they tell what the network has learned.'],
       '<rect x="40" y="' + (100 - 80) + '" width="40" height="80" class="bar strong"/><rect x="140" y="' + (100 - 70) + '" width="40" height="70" class="bar strong"/>' + tx(60, 114, '12/12', 'mid tiny') + tx(160, 114, '5/6', 'mid tiny')],
   ],
   'ai-ai-en-de-wereld': [
     [['Een AI neemt de vooroordelen uit zijn voorbeelden over. Controleer of hij eerlijk is.', 'An AI takes over the biases in its examples. Check whether it is fair.'],
       Array.from({ length: 10 }, (_, i) => '<rect x="' + (16 + (i % 5) * 30) + '" y="' + (26 + Math.floor(i / 5) * 40) + '" width="24" height="30" rx="3" class="card-ex' + (i < 8 ? ' same' : '') + '"/>').join('') + '<path d="M176 60h16" class="arrow"/>' + tx(214, 66, '⚖', 'mid big bad')],
-    [['Nep dat echt lijkt: check waar het vandaan komt voordat je het doorstuurt.', 'Fake that looks real: check where it comes from before you pass it on.'],
+    [['Nep kan er echt uitzien. Kijk waar iets vandaan komt voordat je het doorstuurt.', 'A fake can look real. Check where something comes from before you pass it on.'],
       '<rect x="20" y="18" width="110" height="80" rx="6" class="screen"/><path d="M64 44l26 14-26 14z" class="playbtn"/>' + tx(75, 112, L('echt?', 'real?'), 'mid tiny') + '<circle cx="180" cy="54" r="22" class="lens-ring"/><path d="M196 70l18 18" class="w thick"/>'],
     [['AI-computers gebruiken veel stroom, en water om koel te blijven.', 'AI computers use a lot of power, and water to stay cool.'],
       '<rect x="20" y="24" width="90" height="76" rx="4" class="case"/>' + [0, 1, 2, 3].map((i) => '<rect x="30" y="' + (32 + i * 16) + '" width="70" height="10" rx="2" class="chip"/>').join('') + tx(150, 56, '⚡', 'mid big') + '<path d="M196 36c-10 14-14 22-14 30a14 14 0 0 0 28 0c0-8-4-16-14-30z" class="drop"/>'],
@@ -534,7 +534,7 @@ const fan = (x: number, y: number, r = 26): string => '<circle cx="' + x + '" cy
 const mobo = (x: number, y: number, w: number, h: number): string => '<rect x="' + x + '" y="' + y + '" width="' + w + '" height="' + h + '" rx="4" class="mobo"/>' + '<path d="M' + (x + 10) + ' ' + (y + h - 12) + 'H' + (x + w - 10) + 'M' + (x + 10) + ' ' + (y + h - 20) + 'H' + (x + w - 40) + '" class="trace"/>';
 const PC: Record<string, Art[]> = {
   'pc-processor': [
-    [['Een laptopprocessor doet hetzelfde als jouw computer: opdracht halen, uitvoeren, volgende.', 'A laptop processor does the same as your computer: fetch an instruction, run it, next.'],
+    [['Een laptopprocessor doet hetzelfde als jouw computer: een opdracht halen, uitvoeren en dan de volgende.', 'A laptop processor does the same as your computer: fetch an instruction, carry it out and then the next.'],
       ['①', '②', '③'].map((c, i) => '<rect x="' + (14 + i * 30) + '" y="44" width="26" height="26" rx="4" class="cell' + (i === 1 ? ' set' : '') + '"/>' + tx(27 + i * 30, 62, c, 'mid small')).join('') +
       '<path d="M110 57h20m-6-6 6 6-6 6" class="arrow"/>' + cpu(170, 57, 50) + '<path d="M170 20a37 37 0 1 1-1 0" class="cycle-arrow"/>'],
     [['Jouw tikker tikt één keer per seconde. Een laptop tikt drie tot vijf miljard keer per seconde (GHz).', 'Your ticker ticks once a second. A laptop ticks three to five billion times a second (GHz).'],
@@ -543,7 +543,7 @@ const PC: Record<string, Art[]> = {
     [['Jouw computer rekent met 8 bits tegelijk, een laptop met 64.', 'Your computer calculates with 8 bits at a time, a laptop with 64.'],
       Array.from({ length: 8 }, (_, i) => '<rect x="' + (14 + i * 12) + '" y="26" width="9" height="14" rx="2" class="cell set"/>').join('') + tx(130, 38, '8 bit: 255', 'small') +
       Array.from({ length: 64 }, (_, i) => '<rect x="' + (14 + (i % 32) * 6.8) + '" y="' + (62 + Math.floor(i / 32) * 12) + '" width="5" height="9" rx="1" class="cell set"/>').join('') + tx(120, 112, '64 bit: 18.446.744.073.709.551.615', 'mid tiny')],
-    [['In één processorchip zitten vaak 8 of meer kernen: elk een complete processor.', 'One processor chip often holds 8 or more cores: each a complete processor.'],
+    [['In één processorchip zitten vaak 8 of meer kernen, en elke kern is een complete processor.', 'One processor chip often holds 8 or more cores, and each core is a complete processor.'],
       '<rect x="50" y="10" width="140" height="100" rx="6" class="chip"/>' + Array.from({ length: 8 }, (_, i) => '<rect x="' + (60 + (i % 4) * 32) + '" y="' + (22 + Math.floor(i / 4) * 44) + '" width="26" height="34" rx="3" class="core' + (i % 3 === 0 ? ' busy' : '') + '" style="animation-delay:' + i * 0.35 + 's"/>').join('')],
     [['Een laptopprocessor heeft tientallen miljarden stroomdeurtjes, duizenden keren dunner dan een haar.', 'A laptop processor has tens of billions of valves, thousands of times thinner than a hair.'],
       termSvg('transistor').replace(/<text[^>]*class="tx note"[^>]*>[^<]*<\/text>/, '') + tx(196, 64, '× 10.000.000.000', 'mid tiny one')],
@@ -558,7 +558,7 @@ const PC: Record<string, Art[]> = {
       cpu(70, 60, 56) + '<path d="M104 60h26m-6-6 6 6-6 6" class="arrow"/>' + [0, 1, 2].map((i) => '<rect x="' + (140 + i * 26) + '" y="48" width="20" height="24" rx="3" class="core"/>').join('') + tx(170, 96, 'µops', 'mid tiny')],
   ],
   'pc-werkgeheugen': [
-    [['Jouw geheugenvakje: poortwachters houden elkaar vast zolang er stroom is (SRAM).', 'Your memory box: gatekeepers hold each other as long as there is power (SRAM).'], termSvg('latch')],
+    [['In jouw geheugenvakje houden poortwachters elkaar vast zolang er stroom is (SRAM).', 'In your memory box, gatekeepers hold each other as long as there is power (SRAM).'], termSvg('latch')],
     [['In een pc is elk bit een piepklein emmertje met één stroomdeurtje ervoor. Vol is 1, leeg is 0.', 'In a PC every bit is a tiny bucket with one valve in front of it. Full is 1, empty is 0.'],
       [0, 1, 2, 3].map((i) => '<rect x="' + (24 + i * 52) + '" y="30" width="30" height="56" rx="4" class="part"/>' + (i % 2 ? '' : '<rect x="' + (26 + i * 52) + '" y="32" width="26" height="52" class="fill-level"/>') + tx(39 + i * 52, 106, i % 2 ? '0' : '1', 'mid small' + (i % 2 ? '' : ' one'))).join('')],
     [['De emmertjes lekken. Daarom leest het geheugen ze steeds opnieuw uit en vult ze bij (verversen).', 'The buckets leak. That is why the memory keeps reading them and topping them up (refresh).'], (termSvg('lek') || '')],
@@ -568,7 +568,7 @@ const PC: Record<string, Art[]> = {
   'pc-opslag': [
     [['Haal je de stroom weg, dan vergeet jouw computer alles. Opslag onthoudt het wel.', 'Take the power away and your computer forgets everything. Storage remembers.'],
       turns([termSvg('register'), '<g opacity=".35">' + termSvg('register').replace(/class="cell set"/g, 'class="cell"').replace(/>1</g, '>0<') + '</g>' + tx(120, 30, L('stroom eraf', 'power off'), 'mid small bad')])],
-    [['Flash (SSD): elektronen zitten opgesloten in een ingepakt laagje en blijven daar jaren.', 'Flash (SSD): electrons are locked in a wrapped layer and stay there for years.'], floating(5, tx(222, 96, '0', 'mid big'))],
+    [['In flash (SSD) zitten elektronen opgesloten in een ingepakt laagje, en daar blijven ze jaren.', 'In flash (SSD), electrons are locked in a wrapped layer, and they stay there for years.'], floating(5, tx(222, 96, '0', 'mid big'))],
     [['Een harde schijf bewaart bits als piepkleine magneetjes op een draaiende schijf.', 'A hard disk stores bits as tiny magnets on a spinning disk.'],
       '<g class="spin slow" style="transform-origin:100px 60px"><circle cx="100" cy="60" r="50" class="platter"/>' + Array.from({ length: 12 }, (_, i) => '<rect x="96" y="14" width="8" height="5" class="' + (i % 3 ? 'magnet n' : 'magnet s') + '" transform="rotate(' + i * 30 + ' 100 60)"/>').join('') + '</g><circle cx="100" cy="60" r="8" class="chip"/>' +
       '<path d="M220 100L130 22" class="arm"/><circle cx="220" cy="100" r="8" class="iron"/>'],
@@ -576,12 +576,12 @@ const PC: Record<string, Art[]> = {
       ssd(10, 50) + '<path d="M116 61h24" class="arrow"/>' + ram(146, 48, 84, 4) + tx(60, 96, L('traag', 'slow'), 'mid small') + tx(188, 96, L('snel', 'fast'), 'mid small one') + '<g class="slide">' + packet(30, 30, 'app') + '</g>'],
   ],
   'pc-moederbord': [
-    [['Het moederbord is één groot prikbord: koperen lijntjes in de plaat zijn de draadjes.', 'The motherboard is one big board: copper lines in the plate are the wires.'],
+    [['Het moederbord is één groot prikbord. De koperen lijntjes in de plaat zijn de draadjes.', 'The motherboard is one big board. The copper lines in the plate are the wires.'],
       mobo(20, 10, 200, 100) + cpu(80, 48, 36) + '<rect x="130" y="26" width="8" height="60" rx="1" class="slot"/><rect x="144" y="26" width="8" height="60" rx="1" class="slot"/>' + '<path d="M98 48H130M98 56H144" class="trace hot"/>'],
-    [['Processor in een voetje (socket), geheugen in sleuven, de SSD in een plat sleufje.', 'Processor in a socket, memory in slots, the SSD in a flat slot.'],
+    [['De processor zit in een voetje (socket), het geheugen in sleuven en de SSD in een plat sleufje.', 'The processor sits in a socket, the memory in slots and the SSD in a flat slot.'],
       mobo(20, 10, 200, 100) + '<rect x="56" y="24" width="48" height="48" rx="3" class="socket"/>' + tx(80, 86, 'socket', 'mid tiny') +
       '<rect x="130" y="20" width="8" height="64" rx="1" class="slot"/><rect x="144" y="20" width="8" height="64" rx="1" class="slot"/>' + tx(150, 96, 'RAM', 'mid tiny') + '<rect x="170" y="40" width="40" height="10" rx="2" class="slot"/>' + tx(190, 64, 'M.2', 'mid tiny')],
-    [['Ook hier gaan getallen over een bus: veel lijntjes tegelijk, miljarden keren per seconde.', 'Here too numbers travel over a bus: many lines at once, billions of times a second.'],
+    [['Ook hier gaan getallen over een bus, met veel lijntjes tegelijk en miljarden keren per seconde.', 'Here too numbers travel over a bus, over many lines at once and billions of times a second.'],
       cpu(40, 60, 44) + Array.from({ length: 8 }, (_, i) => wire('M62 ' + (42 + i * 5) + 'H170', 'fine') + flow('M62 ' + (42 + i * 5) + 'H170', 'thin')).join('') + ram(170, 30, 60, 3)],
     [['Een processor past alleen in zijn eigen voetje. Daarom staat bij elk onderdeel de socket.', 'A processor only fits its own socket. That is why every part lists its socket.'],
       cpu(60, 60, 50, 'AM5') + '<rect x="140" y="35" width="56" height="56" rx="3" class="socket"/>' + tx(168, 106, 'LGA1700', 'mid tiny') + tx(120, 66, '✗', 'mid big bad')],
@@ -590,7 +590,7 @@ const PC: Record<string, Art[]> = {
     [['De voeding maakt van 230 volt wisselstroom 12, 5 en 3,3 volt gelijkstroom.', 'The power supply turns 230 volts AC into 12, 5 and 3.3 volts DC.'],
       tx(10, 40, '230 V ~', 'small') + '<path d="M10 60q10-20 20 0t20 0t20 0" class="w"/>' + '<rect x="84" y="30" width="64" height="60" rx="5" class="chip"/>' + tx(116, 64, 'PSU', 'mid small chiptx') +
       ['12 V', '5 V', '3,3 V'].map((v, i) => wire('M148 ' + (44 + i * 16) + 'H180') + tx(186, 48 + i * 16, v, 'small')).join('')],
-    [['Spanning × stroom = vermogen (watt). Jouw computer: 1 watt. Een pc voor spelletjes: 500 watt.', 'Voltage × current = power (watts). Your computer: 1 watt. A gaming PC: 500 watts.'],
+    [['Spanning × stroom = vermogen (watt). Jouw computer gebruikt 1 watt, een pc voor spelletjes zo\'n 500 watt.', 'Voltage × current = power (watts). Your computer uses 1 watt, a gaming PC about 500 watts.'],
       tx(120, 24, 'W = V × A', 'mid') + '<rect x="30" y="94" width="4" height="4" class="bar strong"/>' + tx(32, 112, '1 W', 'mid tiny') + '<rect x="150" y="38" width="40" height="60" rx="3" class="bar weak"/>' + tx(170, 112, '500 W', 'mid tiny')],
     [['Bijna alle stroom die een chip gebruikt, wordt warmte.', 'Almost all the power a chip uses turns into heat.'],
       cpu(120, 80, 50) + [0, 1, 2].map((i) => '<path d="M' + (100 + i * 20) + ' 50q-8-10 0-20t0-20" class="heat" style="animation-delay:' + i * 0.4 + 's"/>').join('')],
@@ -606,7 +606,7 @@ const PC: Record<string, Art[]> = {
     [['Een processor heeft een paar sterke kernen, een videokaart (GPU) duizenden kleine.', 'A processor has a few strong cores, a graphics card (GPU) thousands of small ones.'],
       '<rect x="10" y="20" width="80" height="80" rx="5" class="chip"/>' + Array.from({ length: 4 }, (_, i) => '<rect x="' + (18 + (i % 2) * 36) + '" y="' + (28 + Math.floor(i / 2) * 36) + '" width="30" height="30" rx="3" class="core"/>').join('') +
       '<rect x="120" y="20" width="110" height="80" rx="5" class="chip"/>' + Array.from({ length: 160 }, (_, i) => '<rect x="' + (124 + (i % 16) * 6.6) + '" y="' + (24 + Math.floor(i / 16) * 7.4) + '" width="4.6" height="5.4" class="core busy" style="animation-delay:' + (i % 9) * 0.2 + 's"/>').join('') + tx(50, 114, 'CPU', 'mid tiny') + tx(175, 114, 'GPU', 'mid tiny')],
-    [['AI is een enorme berg keer- en plussommen: precies wat een videokaart goed kan.', 'AI is a huge pile of multiply and add sums: exactly what a graphics card is good at.'],
+    [['AI is een enorme berg keer- en plussommen, en dat is precies wat een videokaart goed kan.', 'AI is a huge pile of multiply and add sums, and that is exactly what a graphics card is good at.'],
       layers([3, 4, 4, 2], 20, 110) + '<path d="M150 60h14m-6-6 6 6-6 6" class="arrow"/>' + '<rect x="172" y="34" width="58" height="52" rx="5" class="chip"/>' + tx(201, 64, 'GPU', 'mid small chiptx')],
   ],
   'pc-opstarten': [
@@ -616,20 +616,20 @@ const PC: Record<string, Art[]> = {
       mobo(20, 10, 200, 100) + '<rect x="60" y="40" width="40" height="30" rx="3" class="chip"/>' + tx(80, 59, 'BIOS', 'mid tiny chiptx') + ['CPU', 'RAM', 'SSD'].map((c, i) => tx(150, 40 + i * 20, c + ' ✓', 'small')).join('')],
     [['De opstartchip laadt het besturingssysteem van de SSD in het werkgeheugen.', 'The startup chip loads the operating system from the SSD into working memory.'],
       ssd(10, 70) + '<path d="M116 81h20" class="arrow"/>' + ram(140, 68, 90, 4) + '<rect x="70" y="16" width="100" height="34" rx="5" class="screen"/>' + tx(120, 38, 'Windows · macOS · Linux', 'mid tiny')],
-    [['Opstarten is een ketting: een klein programma start een groter, dat weer een groter.', 'Starting up is a chain: a small program starts a bigger one, which starts a bigger one again.'],
+    [['Opstarten is een ketting: een klein programma start een groter, en dat start weer een groter.', 'Starting up is a chain: a small program starts a bigger one, and that one starts a bigger one again.'],
       [[30, 10], [80, 16], [140, 24], [200, 32]].map(([x, h], i) => '<rect x="' + (x - h) + '" y="' + (60 - h) + '" width="' + h * 2 + '" height="' + h * 2 + '" rx="4" class="app a' + i + '"/>').join('')],
   ],
   'pc-samenstellen': [
-    [['Processor met koeler, moederbord, geheugen, opslag, voeding en kast. Een videokaart alleen als je hem nodig hebt.', 'Processor with cooler, motherboard, memory, storage, power supply and case. A graphics card only if you need it.'],
+    [['Een pc bestaat uit een processor met koeler, een moederbord, geheugen, opslag, een voeding en een kast. Een videokaart heb je alleen soms nodig.', 'A PC is made of a processor with a cooler, a motherboard, memory, storage, a power supply and a case. You only sometimes need a graphics card.'],
       cpu(30, 34, 34) + fan(84, 34, 18) + mobo(120, 14, 50, 40) + ram(184, 22, 50, 3) + ssd(14, 80) + '<rect x="128" y="74" width="40" height="34" rx="3" class="chip"/>' + tx(148, 95, 'PSU', 'mid tiny chiptx') + '<rect x="186" y="66" width="44" height="50" rx="3" class="case"/>'],
-    [['Drie dingen moeten passen: socket, soort geheugen (DDR4 of DDR5) en de koeler.', 'Three things must fit: socket, type of memory (DDR4 or DDR5) and the cooler.'],
+    [['Drie dingen moeten bij elkaar passen: de socket, de soort geheugen (DDR4 of DDR5) en de koeler.', 'Three things must fit together: the socket, the type of memory (DDR4 or DDR5) and the cooler.'],
       ['socket', 'DDR5', L('koeler', 'cooler')].map((c, i) => '<rect x="' + (12 + i * 76) + '" y="34" width="66" height="40" rx="6" class="bubble"/>' + tx(45 + i * 76, 58, c, 'mid tiny') + tx(45 + i * 76, 98, '✓', 'mid ok')).join('')],
     [['Tel de watt op, plus 75 voor de rest, en kies een voeding die zo’n derde meer kan.', 'Add up the watts, plus 75 for the rest, and choose a power supply that can do about a third more.'],
       '<rect x="30" y="70" width="40" height="30" class="app a0"/><rect x="30" y="40" width="40" height="30" class="app a1"/><rect x="30" y="28" width="40" height="12" class="app a5"/>' + tx(50, 114, L('nodig', 'needed'), 'mid tiny') +
       '<rect x="150" y="10" width="40" height="90" class="bar strong"/>' + tx(170, 114, L('voeding', 'supply'), 'mid tiny') + '<path d="M80 28H140" class="w dash"/>' + tx(110, 22, '+⅓', 'mid small')],
   ],
   'pcb-veilig-beginnen': [
-    [['Een kruiskopschroevendraaier, een grote tafel, een bakje voor schroefjes en de handleiding.', 'A Phillips screwdriver, a big table, a tray for screws and the manual.'],
+    [['Je hebt een kruiskopschroevendraaier, een grote tafel, een bakje voor schroefjes en de handleiding nodig.', 'You need a Phillips screwdriver, a big table, a tray for screws and the manual.'],
       '<path d="M20 90L110 30" class="tool"/><path d="M20 90L46 72" class="handle"/>' + '<rect x="130" y="70" width="44" height="24" rx="6" class="tray"/>' + [0, 1, 2].map((i) => '<circle cx="' + (140 + i * 12) + '" cy="82" r="3" class="iron"/>').join('') + '<rect x="186" y="24" width="40" height="54" rx="3" class="paper"/>' + tx(206, 54, L('boekje', 'manual'), 'mid tiny')],
     [['Een vonkje dat je niet voelt, kan een chip kapotmaken. Raak eerst kaal metaal van de kast aan.', 'A spark you can’t even feel can break a chip. First touch bare metal on the case.'],
       '<rect x="120" y="14" width="100" height="96" rx="4" class="case"/>' + '<path d="M40 70q30-30 74-16" class="arm-skin"/>' + '<path d="M70 40l8 10-6 2 8 12" class="spark"/>'],
@@ -641,11 +641,11 @@ const PC: Record<string, Art[]> = {
       '<rect x="30" y="74" width="180" height="34" rx="3" class="cardboard"/>' + mobo(40, 30, 160, 44) + '<rect x="90" y="36" width="32" height="32" rx="2" class="socket"/>'],
     [['Leg het gouden driehoekje van de processor op dat van de voet en laat hem zakken, zonder duwen.', 'Line up the gold triangle on the processor with the one on the socket and lower it, without pushing.'],
       '<rect x="70" y="64" width="100" height="44" rx="3" class="socket"/><path d="M74 104l9 0-9-9z" class="gold"/>' + '<g class="drop-in">' + cpu(120, 30, 44) + '</g>'],
-    [['Koelpasta zo groot als een erwt, in het midden. De koeler drukt het plat.', 'Thermal paste the size of a pea, in the middle. The cooler presses it flat.'],
+    [['Leg een klodder koelpasta zo groot als een erwt in het midden. De koeler drukt hem plat.', 'Put a blob of thermal paste the size of a pea in the middle. The cooler presses it flat.'],
       cpu(120, 80, 60) + '<circle cx="120" cy="80" r="6" class="paste"/>' + '<rect x="80" y="14" width="80" height="22" rx="3" class="fin"/><path d="M120 40v14m-6-6 6 6 6-6" class="arrow"/>'],
   ],
   'pcb-geheugen-en-ssd': [
-    [['Twee latjes in verschillende kanalen (A en B): de processor haalt twee getallen tegelijk.', 'Two sticks in different channels (A and B): the processor fetches two numbers at once.'],
+    [['Zet twee latjes in verschillende kanalen (A en B). Dan haalt de processor twee getallen tegelijk.', 'Put two sticks in different channels (A and B). Then the processor fetches two numbers at once.'],
       [0, 1, 2, 3].map((i) => '<rect x="' + (60 + i * 30) + '" y="14" width="12" height="90" rx="2" class="slot' + (i % 2 ? ' filled' : '') + '"/>' + tx(66 + i * 30, 116, ['A1', 'A2', 'B1', 'B2'][i], 'mid tiny')).join('')],
     [['Het latje past maar één kant op: let op het inkepinkje en druk tot het klikt.', 'The stick fits only one way: mind the notch and press until it clicks.'],
       '<g class="drop-in">' + ram(40, 20, 160, 6) + '</g>' + '<rect x="36" y="84" width="168" height="14" rx="2" class="slot"/><rect x="104" y="84" width="4" height="8" class="iron"/>' + tx(120, 116, L('klik!', 'click!'), 'mid small one')],
@@ -663,19 +663,19 @@ const PC: Record<string, Art[]> = {
       ['PWR', 'RST', 'LED'].map((c, i) => wire('M' + (63 + i * 32) + ' 60V' + (20 + i * 6)) + tx(63 + i * 32 + 14, 24 + i * 6, c, 'tiny')).join('')],
   ],
   'pcb-de-eerste-keer-aan': [
-    [['Eerst kaal testen: alleen scherm, toetsenbord en stroom. Dan zie je het logo of de BIOS.', 'First a bare test: only screen, keyboard and power. Then you see the logo or the BIOS.'],
+    [['Test eerst kaal, met alleen een scherm, een toetsenbord en stroom. Dan zie je het logo of de BIOS.', 'First test bare, with only a screen, a keyboard and power. Then you see the logo or the BIOS.'],
       '<rect x="120" y="14" width="100" height="66" rx="4" class="screen"/>' + tx(170, 52, 'BIOS', 'mid small') + mobo(14, 60, 80, 50) + '<rect x="110" y="92" width="110" height="20" rx="3" class="part"/>'],
-    [['Vier lampjes: CPU, DRAM, VGA en BOOT. Blijft er één branden, dan zit daar het probleem.', 'Four lights: CPU, DRAM, VGA and BOOT. If one stays on, that is where the problem is.'],
+    [['Er zitten vier lampjes op: CPU, DRAM, VGA en BOOT. Blijft er één branden, dan zit daar het probleem.', 'There are four lights: CPU, DRAM, VGA and BOOT. If one stays on, that is where the problem is.'],
       ['CPU', 'DRAM', 'VGA', 'BOOT'].map((c, i) => lamp(40 + i * 54, 50, i === 1 ? 'blink' : false, 10) + tx(40 + i * 54, 86, c, 'mid tiny')).join('')],
-    [['In de BIOS: kijk of alles gevonden is en zet het geheugenprofiel (XMP of EXPO) aan.', 'In the BIOS: check that everything was found and turn on the memory profile (XMP or EXPO).'],
+    [['Kijk in de BIOS of alles gevonden is en zet het geheugenprofiel (XMP of EXPO) aan.', 'Check in the BIOS that everything was found and turn on the memory profile (XMP or EXPO).'],
       '<rect x="20" y="10" width="200" height="100" rx="4" class="code"/>' + ['CPU     ✓', 'RAM 32GB ✓', 'SSD 1TB ✓', 'XMP  [AAN]'].map((c, i) => tx(36, 34 + i * 20, i === 3 ? L(c, 'XMP  [ON]') : c, 'small codetx')).join('')],
   ],
   'pcb-besturingssysteem-erop': [
-    [['Je nieuwe SSD is leeg: de opstartchip vindt niets om te starten.', 'Your new SSD is empty: the startup chip finds nothing to start.'],
+    [['Je nieuwe SSD is nog leeg, dus de opstartchip vindt niets om te starten.', 'Your new SSD is still empty, so the startup chip finds nothing to start.'],
       ssd(30, 50) + tx(80, 40, L('leeg', 'empty'), 'mid small') + lamp(190, 60, true, 12) + tx(190, 92, 'BOOT', 'mid tiny')],
     [['Op een andere computer maak je een opstart-stick. Daarmee start je de nieuwe pc.', 'On another computer you make a boot stick. You start the new PC with it.'],
       device(50, 50, '') + '<path d="M80 60h30" class="arrow"/>' + '<rect x="116" y="48" width="50" height="22" rx="5" class="part"/><rect x="166" y="52" width="16" height="14" class="usb"/>' + '<path d="M190 60h14" class="arrow"/>' + '<rect x="206" y="36" width="26" height="50" rx="3" class="case"/>'],
-    [['Daarna updates en drivers: kleine programma’s die vertellen hoe je wifi, geluid en videokaart werken.', 'Then updates and drivers: small programs that explain how your Wi-Fi, sound and graphics card work.'],
+    [['Daarna komen updates en drivers. Drivers zijn kleine programma’s die vertellen hoe je wifi, geluid en videokaart werken.', 'Then come updates and drivers. Drivers are small programs that explain how your Wi-Fi, sound and graphics card work.'],
       ['wifi', L('geluid', 'sound'), 'GPU'].map((c, i) => '<rect x="' + (14 + i * 76) + '" y="40" width="64" height="34" rx="6" class="appicon"/>' + tx(46 + i * 76, 61, c, 'mid tiny chiptx') + tx(46 + i * 76, 98, '✓', 'mid ok')).join('')],
   ],
 };
@@ -716,39 +716,39 @@ const gateBox = (x: number, y: number, name: string): string => '<rect x="' + x 
 const REKEN: Record<string, Art[]> = {
   'reken-schakelaar-en-lampje': [
     [['De stroom gaat van plus, door het lampje, terug naar min.', 'The current goes from plus, through the light, back to minus.'], wire(LOOP) + flow(LOOP) + battery(30, 60) + lamp(210, 60, true)],
-    [['Schakelaar open: lampje uit, 0. Schakelaar dicht: lampje aan, 1.', 'Switch open: light off, 0. Switch closed: light on, 1.'],
+    [['Is de schakelaar open, dan is het lampje uit: 0. Is hij dicht, dan is het lampje aan: 1.', 'When the switch is open, the light is off: 0. When it is closed, the light is on: 1.'],
       turns([false, true].map((on) => wire('M30 60V28H105M135 28H210V92H30Z') + (on ? flow(LOOP) : '') + battery(30, 60) + lamp(210, 60, on) + toggle(105, 28, on ? 'dicht' : 'open') + tx(120, 112, on ? '1' : '0', 'mid big')))],
     [['Na elkaar moeten ze allebei dicht (EN). Naast elkaar is één genoeg (OF).', 'One after the other both must be closed (AND). Side by side one is enough (OR).'],
       turns([twoSwitches(false, true, true) + tx(120, 112, L('na elkaar: EN', 'one after the other: AND'), 'mid small'), twoSwitches(true, true, false) + tx(120, 112, L('naast elkaar: OF', 'side by side: OR'), 'mid small')])],
   ],
   'reken-lampjes-zijn-getallen': [
     [['Eén lampje kan alleen 0 of 1 zeggen.', 'One light can only say 0 or 1.'], turns([0, 1].map((b) => bitRow(120, 60, [b], 's') + tx(120, 100, String(b), 'mid big')))],
-    [['Van rechts naar links: 1, 2, 4, 8. Steeds dubbel zoveel.', 'From right to left: 1, 2, 4, 8. Always twice as much.'], bitRow(180, 66, [1, 1, 1, 1], 's', '', true) + tx(120, 104, '8  4  2  1', 'mid small')],
-    [['4 en 1 branden: 4 + 1 = 5.', '4 and 1 are lit: 4 + 1 = 5.'], bitRow(165, 60, [0, 1, 0, 1], 's', '', true) + tx(120, 100, '4 + 1 = 5', 'mid')],
+    [['Van rechts naar links zijn de lampjes 1, 2, 4 en 8 waard. Elk lampje is dubbel zoveel waard als zijn buurman.', 'From right to left the lights are worth 1, 2, 4 and 8. Each light is worth twice as much as its neighbour.'], bitRow(180, 66, [1, 1, 1, 1], 's', '', true) + tx(120, 104, '8  4  2  1', 'mid small')],
+    [['De lampjes 4 en 1 branden, dus het getal is 4 + 1 = 5.', 'The lights 4 and 1 are on, so the number is 4 + 1 = 5.'], bitRow(165, 60, [0, 1, 0, 1], 's', '', true) + tx(120, 100, '4 + 1 = 5', 'mid')],
   ],
   'reken-optellen': [
-    [['Per kolom: 0 + 1 = 1.', 'Per column: 0 + 1 = 1.'], bitRow(150, 30, [0], 'a', '') + bitRow(150, 60, [1], 'b', '+') + bar(120, 170, 78) + bitRow(150, 96, [1], 's', '=')],
-    [['1 + 1 past niet: dit lampje uit, 1 naar de buurman.', '1 + 1 does not fit: this light off, 1 to the neighbour.'],
+    [['Je rekent per kolom, bijvoorbeeld 0 + 1 = 1.', 'You work per column, for example 0 + 1 = 1.'], bitRow(150, 30, [0], 'a', '') + bitRow(150, 60, [1], 'b', '+') + bar(120, 170, 78) + bitRow(150, 96, [1], 's', '=')],
+    [['1 + 1 past niet in één lampje. Dit lampje gaat uit en je geeft 1 door aan de buurman.', '1 + 1 does not fit in one light. This light goes off and you pass 1 on to the neighbour.'],
       bitRow(150, 14, [1, 0], 'c') + bitRow(150, 40, [0, 1], 'a') + bitRow(150, 64, [0, 1], 'b', '+') + bar(100, 170, 80) + bitRow(150, 98, [1, 0], 's', '=') + '<path d="M150 22Q136 4 122 14" class="w fine"/>' + tx(200, 102, '= 2', 'small')],
     [['ANDERS (XOR) geeft het cijfer, EN (AND) wat je doorgeeft.', 'XOR gives the digit, AND what you carry.'],
       tx(18, 42, 'A', 'small') + tx(18, 88, 'B', 'small') + wire('M30 38H60V30H90M60 38V80H90M30 84H50V44H90M50 84V94H90') + gateBox(90, 18, 'XOR') + gateBox(90, 72, 'AND') +
       wire('M154 33H180M154 87H180') + lamp(194, 33, true, 9) + lamp(194, 87, false, 9) + tx(212, 37, L('cijfer', 'digit'), 'tiny') + tx(212, 91, L('door', 'carry'), 'tiny')],
   ],
   'reken-aftrekken': [
-    [['Per kolom: 1 − 1 = 0 en 1 − 0 = 1.', 'Per column: 1 − 1 = 0 and 1 − 0 = 1.'], bitRow(150, 30, [1, 1], 'a') + bitRow(150, 60, [1, 0], 'b', '−') + bar(100, 170, 78) + bitRow(150, 96, [0, 1], 's', '=')],
-    [['0 − 1: leen 1 van de buurman, die hier 2 waard is.', '0 − 1: borrow 1 from the neighbour, worth 2 here.'],
+    [['Je rekent per kolom: 1 − 1 = 0 en 1 − 0 = 1.', 'You work per column: 1 − 1 = 0 and 1 − 0 = 1.'], bitRow(150, 30, [1, 1], 'a') + bitRow(150, 60, [1, 0], 'b', '−') + bar(100, 170, 78) + bitRow(150, 96, [0, 1], 's', '=')],
+    [['Bij 0 − 1 leen je 1 van de buurman. Die 1 is hier 2 waard.', 'For 0 − 1 you borrow 1 from the neighbour. That 1 is worth 2 here.'],
       bitRow(150, 14, [1, 0], 'c') + bitRow(150, 40, [1, 0], 'a') + bitRow(150, 64, [0, 1], 'b', '−') + bar(100, 170, 80) + bitRow(150, 98, [0, 1], 's', '=') + '<path d="M120 22Q136 4 150 14" class="w fine"/>' + tx(200, 102, '2 − 1', 'small')],
     [['De chip draait B om en telt er 1 bij.', 'The chip flips B and adds 1.'], turns([bitRow(170, 50, [0, 1, 0, 1], 'b', 'B') + tx(120, 96, 'B = 5', 'mid small'), bitRow(170, 50, [1, 0, 1, 0], 'b', L('om', 'flip')) + tx(120, 96, L('omgedraaid, + 1', 'flipped, + 1'), 'mid small')])],
   ],
   'reken-keer': [
     [['3 × 5 = 5 + 5 + 5 = 15.', '3 × 5 = 5 + 5 + 5 = 15.'], bitRow(170, 16, [0, 1, 0, 1], 'b') + bitRow(170, 40, [0, 1, 0, 1], 'b', '+') + bitRow(170, 64, [0, 1, 0, 1], 'b', '+') + bar(70, 190, 80) + bitRow(170, 98, [1, 1, 1, 1], 's', '=') + tx(210, 102, '15', 'small')],
     [['De teller telt af: 3, 2, 1, 0. Dan stopt de machine.', 'The counter counts down: 3, 2, 1, 0. Then the machine stops.'], turns([3, 2, 1, 0].map((n) => bitRow(150, 50, [n >> 1 & 1, n & 1], 'c', L('teller', 'counter')) + tx(120, 100, String(n), 'mid big')), 4)],
-    [['Schuif één plek naar links: 5 wordt 10.', 'Shift one place to the left: 5 becomes 10.'], turns([bitRow(170, 54, [0, 1, 0, 1], 's') + tx(120, 100, '5', 'mid big'), bitRow(170, 54, [1, 0, 1, 0], 's') + tx(120, 100, '10', 'mid big')])],
+    [['Schuif je alles één plek naar links, dan wordt 5 het getal 10.', 'Shift everything one place to the left, and 5 becomes 10.'], turns([bitRow(170, 54, [0, 1, 0, 1], 's') + tx(120, 100, '5', 'mid big'), bitRow(170, 54, [1, 0, 1, 0], 's') + tx(120, 100, '10', 'mid big')])],
   ],
   'reken-delen': [
-    [['13, 9, 5, 1: drie keer paste 4 erin.', '13, 9, 5, 1: 4 fitted three times.'], turns([13, 9, 5, 1].map((n) => bitRow(170, 50, [n >> 3 & 1, n >> 2 & 1, n >> 1 & 1, n & 1], 's') + tx(120, 100, String(n), 'mid big')), 4)],
-    [['De teller staat op 3, er blijft 1 over: 3 rest 1.', 'The counter is at 3, 1 is left: 3 remainder 1.'], bitRow(170, 36, [0, 0, 1, 1], 'c', L('teller', 'counter')) + bitRow(170, 76, [0, 0, 0, 1], 's', L('rest', 'rest')) + tx(120, 112, '13 ÷ 4 = 3 r 1', 'mid small')],
-    [['Schuif naar rechts: 7 wordt 3, het lampje van 1 valt eraf.', 'Shift right: 7 becomes 3, the light for 1 falls off.'], turns([bitRow(170, 54, [0, 1, 1, 1], 's') + tx(120, 100, '7', 'mid big'), bitRow(170, 54, [0, 0, 1, 1], 's') + bitRow(210, 54, [1], 'c') + tx(120, 100, '3  r 1', 'mid big')])],
+    [['Van 13 haal je steeds 4 af: 9, 5, 1. Er paste dus drie keer 4 in.', 'Take 4 away from 13 again and again: 9, 5, 1. So 4 fitted three times.'], turns([13, 9, 5, 1].map((n) => bitRow(170, 50, [n >> 3 & 1, n >> 2 & 1, n >> 1 & 1, n & 1], 's') + tx(120, 100, String(n), 'mid big')), 4)],
+    [['De teller staat op 3 en er blijft 1 over. 13 gedeeld door 4 is dus 3 rest 1.', 'The counter is at 3 and 1 is left over. So 13 divided by 4 is 3 remainder 1.'], bitRow(170, 36, [0, 0, 1, 1], 'c', L('teller', 'counter')) + bitRow(170, 76, [0, 0, 0, 1], 's', L('rest', 'rest')) + tx(120, 112, '13 ÷ 4 = 3 r 1', 'mid small')],
+    [['Schuif je naar rechts, dan wordt 7 het getal 3. Het lampje van 1 valt eraf.', 'Shift to the right, and 7 becomes 3. The light for 1 falls off.'], turns([bitRow(170, 54, [0, 1, 1, 1], 's') + tx(120, 100, '7', 'mid big'), bitRow(170, 54, [0, 0, 1, 1], 's') + bitRow(210, 54, [1], 'c') + tx(120, 100, '3  r 1', 'mid big')])],
   ],
 };
 
@@ -757,23 +757,23 @@ const step = (x: number, y: number, label: string): string => '<rect x="' + (x -
 const VERHAAL: Record<string, Art[]> = {
   'verhaal-wat-doet-een-computer': [
     [['De letter A is voor een computer het getal 65.', 'To a computer the letter A is the number 65.'], tx(40, 52, 'A', 'big') + tx(84, 52, '= 65', 'mid') + bitRow(225, 92, [0, 1, 0, 0, 0, 0, 0, 1], 's')],
-    [['Acht draadjes, elk aan of uit: samen een getal van 0 tot 255.', 'Eight wires, each on or off: together a number from 0 to 255.'],
+    [['Acht draadjes, elk aan of uit, maken samen een getal van 0 tot 255.', 'Eight wires, each on or off, together make a number from 0 to 255.'],
       turns([bitRow(225, 52, [0, 0, 0, 0, 0, 0, 0, 0], 's') + tx(120, 100, '0', 'mid big'), bitRow(225, 52, [0, 1, 0, 0, 0, 0, 0, 1], 's') + tx(120, 100, '65', 'mid big'), bitRow(225, 52, [1, 1, 1, 1, 1, 1, 1, 1], 's') + tx(120, 100, '255', 'mid big')])],
-    [['Onthouden, rekenen, laten zien: steeds opnieuw.', 'Remember, calculate, show: over and over.'],
+    [['Een computer onthoudt, rekent en laat zien, steeds opnieuw.', 'A computer remembers, calculates and shows, over and over.'],
       step(44, 50, L('onthoud', 'remember')) + step(120, 50, L('reken', 'calculate')) + step(196, 50, L('laat zien', 'show')) + wire('M78 50H86M154 50H162') + '<path d="M196 66V92H44V66" class="w fine"/>' + tx(120, 108, L('miljarden keren per seconde', 'billions of times a second'), 'mid tiny')],
   ],
   'verhaal-schakelaartjes': [
     [['De stroom gaat van plus, door het lampje, terug naar min.', 'The current goes from plus, through the light, back to minus.'], wire(LOOP) + flow(LOOP) + battery(30, 60) + lamp(210, 60, true)],
-    [['Een stroomdeurtje: een klein beetje stroom op B zet de grote stroom aan.', 'A valve: a little current on B switches the big current on.'], transistor('basis')],
+    [['Bij een stroomdeurtje zet een klein beetje stroom op B de grote stroom aan.', 'In a valve, a little current on B switches the big current on.'], transistor('basis')],
     [['Het lampje van de eerste schakeling bedient de tweede.', 'The light of the first circuit controls the second.'],
       turns([false, true].map((on) => wire('M20 40H70') + toggle(45, 40, on ? 'dicht' : 'open') + lamp(90, 40, on, 10) + wire('M100 40H150V60') + '<circle cx="150" cy="72" r="12" class="part"/>' + tx(150, 76, 'T', 'mid tiny') + wire('M150 84V96H190') + lamp(205, 96, on, 10) + tx(120, 116, on ? L('allebei aan', 'both on') : L('allebei uit', 'both off'), 'mid tiny')))],
   ],
   'verhaal-jouw-reis': [
-    [['Laag voor laag, van stroom tot programma.', 'Layer by layer, from current to program.'],
+    [['Je leert laag voor laag, van stroom tot programma.', 'You learn layer by layer, from current to program.'],
       [L('stroom', 'current'), L('beslissen', 'decide'), L('rekenen', 'calculate'), L('onthouden', 'remember'), L('programma', 'program')].map((x, i) => '<rect x="' + (40 + i * 8) + '" y="' + (96 - i * 20) + '" width="' + (160 - i * 16) + '" height="18" rx="4" class="part"/>' + tx(120, 109 - i * 20, x, 'mid tiny')).join('')],
     [['Elke les kan op je scherm, en echt op een prikbord.', 'Every lesson works on your screen, and for real on a board.'],
       '<rect x="20" y="24" width="90" height="62" rx="6" class="screen"/>' + lamp(65, 55, true, 10) + wire('M100 96H140') + '<rect x="130" y="34" width="92" height="52" rx="4" class="part"/>' + Array.from({ length: 5 }, (_, i) => '<circle cx="' + (142 + i * 17) + '" cy="48" r="2" class="pinhead"/><circle cx="' + (142 + i * 17) + '" cy="72" r="2" class="pinhead"/>').join('') + lamp(176, 60, true, 8) + tx(65, 106, L('scherm', 'screen'), 'mid tiny') + tx(176, 106, L('prikbord', 'board'), 'mid tiny')],
-    [['Uitleg, proberen, bouwen, testen, klaar.', 'Explain, try, build, test, done.'],
+    [['Elke les gaat zo: uitleg, proberen, bouwen en testen. Dan ben je klaar.', 'Every lesson goes like this: explain, try, build and test. Then you are done.'],
       [L('uitleg', 'explain'), L('proberen', 'try'), L('bouwen', 'build'), L('testen', 'test'), L('klaar', 'done')].map((x, i) => '<circle cx="' + (28 + i * 46) + '" cy="56" r="14" class="part"/>' + tx(28 + i * 46, 61, String(i + 1), 'mid small') + tx(28 + i * 46, 92, x, 'mid tiny')).join('') + wire('M42 56H60M88 56H106M134 56H152M180 56H198')],
   ],
 };
@@ -782,34 +782,34 @@ const VERHAAL: Record<string, Art[]> = {
 const phone = (x: number, y: number, inner: string): string => '<rect x="' + (x - 22) + '" y="' + (y - 38) + '" width="44" height="76" rx="8" class="part"/><rect x="' + (x - 17) + '" y="' + (y - 30) + '" width="34" height="56" rx="3" class="screen"/>' + inner;
 const AI_VERHAAL: Record<string, Art[]> = {
   'ai-verhaal-overal': [
-    [['Gezicht, ondertitels, de volgende video, vertalen, chatten: overal zit AI.', 'Face, subtitles, the next video, translating, chatting: AI is everywhere.'],
+    [['AI herkent je gezicht als je je telefoon opent, zet ondertitels onder filmpjes, kiest welke video je hierna te zien krijgt, vertaalt teksten en chat met je. Overal om je heen zit AI.', 'AI recognises your face when you unlock your phone, adds subtitles to videos, picks which video you see next, translates texts and chats with you. AI is all around you.'],
       phone(40, 60, '<circle cx="40" cy="52" r="9" class="case"/><path d="M33 72q7-8 14 0" class="w fine"/>') +
       phone(120, 60, '<rect x="105" y="36" width="30" height="20" rx="2" class="code"/><path d="M107 66h26M110 72h20" class="w fine"/>') +
       phone(200, 60, '<rect x="186" y="38" width="22" height="10" rx="4" class="code"/><rect x="192" y="54" width="22" height="10" rx="4" class="part"/><rect x="186" y="70" width="18" height="8" rx="4" class="code"/>')],
-    [['Iets nieuws erin, het best passende antwoord eruit: AI raadt.', 'Something new in, the best fitting answer out: AI guesses.'],
+    [['Je stopt er iets nieuws in en AI geeft het antwoord dat het best past. AI raadt dus.', 'You put something new in and AI gives the answer that fits best. So AI guesses.'],
       '<circle cx="40" cy="60" r="20" class="case"/><circle cx="34" cy="55" r="3" class="paper"/><circle cx="46" cy="55" r="3" class="paper"/>' + '<path d="M66 60h30" class="arrow"/>' +
       '<rect x="100" y="38" width="56" height="44" rx="6" class="code"/>' + tx(128, 66, L('model', 'model'), 'mid small codetx') + '<path d="M160 60h22" class="arrow"/>' + tx(212, 56, L('jij?', 'you?'), 'mid small') + tx(212, 74, '93%', 'mid small')],
-    [['Onder de motorkap: getallen keer gewichten, opgeteld.', 'Under the hood: numbers times weights, added up.'],
+    [['Onder de motorkap rekent AI getallen keer gewichten en telt die op.', 'Under the hood AI multiplies numbers by weights and adds them up.'],
       tx(120, 44, L('0,8 × 2 + 0,1 × −1 + 1 × 0,5', '0.8 × 2 + 0.1 × −1 + 1 × 0.5'), 'mid small') + tx(120, 72, L('= 2,0', '= 2.0'), 'mid big') + tx(120, 104, L('miljarden keren per seconde', 'billions of times per second'), 'mid small')],
   ],
   'ai-verhaal-van-schakelaar-tot-neuron': [
-    [['Dezelfde stroomdeurtjes als in elke computer, alleen miljarden.', 'The same valves as in any computer, only billions.'],
+    [['AI gebruikt dezelfde stroomdeurtjes als elke computer, alleen miljarden keren meer.', 'AI uses the same valves as any computer, only billions more of them.'],
       '<rect x="70" y="20" width="100" height="80" rx="6" class="part"/>' + Array.from({ length: 6 }, (_, i) => '<path d="M' + (78 + i * 17) + ' 20V10M' + (78 + i * 17) + ' 100V110" class="w fine"/>').join('') +
       Array.from({ length: 24 }, (_, i) => '<rect x="' + (80 + (i % 6) * 14) + '" y="' + (32 + Math.floor(i / 6) * 15) + '" width="8" height="8" rx="1" class="pixel' + (i % 3 ? ' on' : '') + '"/>').join('')],
-    [['Een neuron telt de stemmen: twee van de drie is genoeg.', 'A neuron counts the votes: two out of three is enough.'],
+    [['Een neuron telt de stemmen. Hier is twee van de drie genoeg.', 'A neuron counts the votes. Here two out of three is enough.'],
       [1, 1, 0].map((v, i) => wire('M30 ' + (28 + i * 32) + 'L106 60', v ? 'hot' : '') + tx(16, 32 + i * 32, String(v), 'small')).join('') +
       '<circle cx="128" cy="60" r="22" class="part"/>' + tx(128, 66, '2', 'mid big') + wire('M150 60H186', 'hot') + lamp(200, 60, true, 12) + tx(128, 104, L('som 2 ≥ drempel 2', 'sum 2 ≥ threshold 2'), 'mid small')],
     [['Na een fout schuift elk gewicht een stukje.', 'After a mistake every weight moves a little.'],
       turns([0.6, 1.0, 1.4].map((g) => '<path d="M30 60H210" class="w fine"/><circle cx="' + (30 + g * 100) + '" cy="60" r="9" class="code"/>' + tx(30 + g * 100, 90, L('gewicht ', 'weight ') + String(g).replace('.', L(',', '.')), 'mid small') + tx(120, 30, L('fout → schuif', 'mistake → move'), 'mid small')))],
   ],
   'ai-verhaal-jouw-reis': [
-    [['Van twee cijfers tot je eigen model.', 'From two digits to your own model.'],
+    [['Je begint met twee cijfers en eindigt met je eigen model.', 'You start with two digits and end with your own model.'],
       [L('0 en 1', '0 and 1'), L('neuron', 'neuron'), L('beeld', 'image'), L('taal', 'language'), L('jouw model', 'your model')].map((x, i) => '<rect x="' + (40 + i * 8) + '" y="' + (96 - i * 20) + '" width="' + (160 - i * 16) + '" height="18" rx="4" class="part"/>' + tx(120, 109 - i * 20, x, 'mid small')).join('')],
-    [['Alle proefjes op je scherm; een prikbord kan erbij.', 'All experiments on your screen; a board is optional.'],
+    [['Alle proefjes kun je op je scherm doen. Een prikbord kan erbij.', 'You can do all the experiments on your screen. A board can be added.'],
       '<rect x="20" y="24" width="100" height="66" rx="6" class="screen"/>' +
       [0, 1, 2].map((i) => '<circle cx="44" cy="' + (38 + i * 18) + '" r="5" class="part"/><path d="M49 ' + (38 + i * 18) + 'L90 56" class="w fine"/>').join('') + '<circle cx="96" cy="56" r="8" class="code"/>' +
       '<rect x="140" y="40" width="84" height="48" rx="4" class="part"/>' + Array.from({ length: 5 }, (_, i) => '<circle cx="' + (152 + i * 15) + '" cy="64" r="2.5" class="pinhead"/>').join('') + lamp(196, 30, true, 8)],
-    [['Uitleg, proberen, testen, klaar.', 'Explain, try, test, done.'],
+    [['Elke les gaat zo: uitleg, proberen en testen. Dan ben je klaar.', 'Every lesson goes like this: explain, try and test. Then you are done.'],
       [L('uitleg', 'explain'), L('proberen', 'try'), L('testen', 'test'), L('klaar', 'done')].map((x, i) => '<circle cx="' + (36 + i * 56) + '" cy="56" r="14" class="part"/>' + tx(36 + i * 56, 61, String(i + 1), 'mid small') + tx(36 + i * 56, i % 2 ? 100 : 86, x, 'mid small')).join('') + '<path d="M50 56h28M106 56h28M162 56h28" class="w fine"/>'],
   ],
 };
@@ -819,25 +819,25 @@ const soundArt = (x: number, y: number, grid: string, size = 9): string => [...g
 const hbar = (x: number, y: number, w: number, label: string, cls = 'code'): string => '<rect x="' + x + '" y="' + y + '" width="' + w + '" height="14" rx="4" class="' + cls + '"/>' + tx(x - 6, y + 11, label, 'small end');
 const AI_OMJEHEEN: Record<string, Art[]> = {
   'ai-wat-je-hierna-ziet': [
-    [['Wat je keek, voorspelt wat je hierna krijgt.', 'What you watched predicts what you get next.'],
+    [['Wat je hebt gekeken, bepaalt wat je hierna te zien krijgt.', 'What you have watched decides what you get to see next.'],
       [0, 1, 2].map((i) => '<rect x="' + (18 + i * 40) + '" y="34" width="32" height="24" rx="4" class="part"/><path d="M' + (30 + i * 40) + ' 40l9 6-9 6z" class="code"/>').join('') + '<path d="M140 46h22" class="arrow"/>' +
       '<rect x="168" y="28" width="56" height="36" rx="5" class="code"/><path d="M190 38l12 8-12 8z" class="screen"/>' + tx(120, 96, L('kans dat je kijkt: 87%', 'chance you watch: 87%'), 'mid small')],
     [['Jouw rij getallen lijkt op die van het filmpje.', 'Your row of numbers resembles that of the video.'],
       tx(56, 30, L('jij', 'you'), 'mid small') + tx(176, 30, L('filmpje', 'video'), 'mid small') + [0.9, 0.2, 0.6].map((v, i) => '<rect x="26" y="' + (42 + i * 20) + '" width="' + v * 60 + '" height="12" rx="3" class="code"/><rect x="146" y="' + (42 + i * 20) + '" width="' + [0.8, 0.1, 0.7][i] * 60 + '" height="12" rx="3" class="code"/>').join('') + tx(120, 70, '≈', 'mid big')],
-    [['Steeds meer van hetzelfde: een bubbel.', 'More and more of the same: a bubble.'],
+    [['Je krijgt steeds meer van hetzelfde te zien. Dat heet een bubbel.', 'You keep seeing more of the same. That is called a bubble.'],
       turns([[0, 1, 2, 3], [0, 0, 1, 2], [0, 0, 0, 1], [0, 0, 0, 0]].map((row) => row.map((c, i) => '<rect x="' + (24 + i * 50) + '" y="40" width="42" height="40" rx="6" class="' + (c === 0 ? 'code' : 'part') + '"/>').join('') + '<ellipse cx="' + (45 + row.filter((c) => c).length * 25) + '" cy="60" rx="' + (30 + row.filter((c) => c).length * 25) + '" ry="32" class="w fine" fill="none"/>'))],
   ],
   'ai-hoe-je-telefoon-je-verstaat': [
     [['Geluid is een golf; de microfoon meet hem duizenden keren per seconde.', 'Sound is a wave; the microphone measures it thousands of times per second.'],
       '<path d="M16 60' + Array.from({ length: 26 }, (_, i) => 'L' + (16 + (i + 1) * 8) + ' ' + (60 - Math.sin((i + 1) * 0.9) * (14 + (i % 5) * 4)).toFixed(1)).join('') + '" class="w"/>' +
       Array.from({ length: 26 }, (_, i) => '<circle cx="' + (16 + (i + 1) * 8) + '" cy="' + (60 - Math.sin((i + 1) * 0.9) * (14 + (i % 5) * 4)).toFixed(1) + '" r="2" class="pinhead"/>').join('') + tx(120, 108, L('elke stip is een getal', 'every dot is a number'), 'mid small')],
-    [['Het klankplaatje: tijd naar rechts, toonhoogte naar boven.', 'The sound picture: time to the right, pitch upwards.'],
+    [['In het klankplaatje loopt de tijd naar rechts en de toonhoogte naar boven.', 'In the sound picture time runs to the right and pitch goes upwards.'],
       soundArt(80, 22, '110000111000011100001110', 12) + '<path d="M70 24V80H160" class="w fine"/>' + tx(170, 84, L('tijd', 'time'), 'small') + tx(66, 18, L('hoog', 'high'), 'small end') + tx(120, 106, L('“ja”', '“yes”'), 'mid small')],
     [['Eerst klanken herkennen, dan kiest een taalmodel de woorden.', 'First recognise sounds, then a language model chooses the words.'],
       soundArt(14, 40, '110000111000011100001110', 7) + '<path d="M66 56h18" class="arrow"/><rect x="88" y="38" width="58" height="36" rx="6" class="code"/>' + tx(117, 61, L('netwerk', 'network'), 'mid small codetx') + '<path d="M150 56h18" class="arrow"/>' + tx(200, 50, L('twee?', 'two?'), 'mid small') + tx(200, 68, L('thee?', 'too?'), 'mid small')],
   ],
   'ai-eerlijk-voor-iedereen': [
-    [['Weinig voorbeelden van een groep: meer fouten bij die groep.', 'Few examples of a group: more mistakes for that group.'],
+    [['Zijn er weinig voorbeelden van een groep, dan maakt de AI meer fouten bij die groep.', 'If there are few examples of a group, the AI makes more mistakes for that group.'],
       Array.from({ length: 18 }, (_, i) => '<circle cx="' + (24 + (i % 9) * 14) + '" cy="' + (40 + Math.floor(i / 9) * 16) + '" r="6" class="code"/>').join('') + [0, 1].map((i) => '<circle cx="' + (172 + i * 16) + '" cy="48" r="6" class="part"/>').join('') +
       tx(80, 96, 'A', 'mid small') + tx(180, 96, 'B', 'mid small')],
     [['Het gemiddelde ziet er goed uit, per groep zie je het gat.', 'The average looks good, per group you see the gap.'],
@@ -849,18 +849,18 @@ const AI_OMJEHEEN: Record<string, Art[]> = {
     [['Het taalmodel schrijft een opdracht; het hulpmiddel doet het werk.', 'The language model writes an instruction; the tool does the work.'],
       '<rect x="16" y="38" width="70" height="40" rx="6" class="code"/>' + tx(51, 62, L('model', 'model'), 'mid small codetx') + '<path d="M90 58h26" class="arrow"/>' +
       [L('zoek', 'search'), L('reken', 'calc'), L('agenda', 'calendar')].map((x, i) => '<rect x="124" y="' + (22 + i * 28) + '" width="96" height="22" rx="5" class="part"/>' + tx(172, 37 + i * 28, x, 'mid small')).join('')],
-    [['Plannen, doen, lezen, opnieuw plannen.', 'Plan, act, read, plan again.'],
+    [['Het model plant, doet iets, leest wat er gebeurde en plant dan opnieuw.', 'The model plans, does something, reads what happened and then plans again.'],
       [L('plan', 'plan'), L('doe', 'act'), L('lees', 'read')].map((x, i) => { const a = -Math.PI / 2 + i * 2 * Math.PI / 3; return '<circle cx="' + (120 + Math.cos(a) * 38).toFixed(1) + '" cy="' + (62 + Math.sin(a) * 38).toFixed(1) + '" r="24" class="part"/>' + tx(120 + Math.cos(a) * 38, 66 + Math.sin(a) * 38, x, 'mid small'); }).join('') + '<circle cx="120" cy="62" r="38" class="w fine" fill="none"/>'],
-    [['Iets wat je niet terugdraait? Eerst vragen.', 'Something you cannot undo? Ask first.'],
+    [['Kun je iets niet meer terugdraaien? Dan vraagt de AI het eerst aan jou.', 'Is something impossible to undo? Then the AI asks you first.'],
       '<rect x="20" y="34" width="110" height="44" rx="10" class="part"/>' + tx(75, 54, L('Zal ik dit', 'Shall I'), 'mid small') + tx(75, 70, L('boeken?', 'book this?'), 'mid small') +
       '<rect x="150" y="30" width="34" height="24" rx="6" class="code"/>' + tx(167, 47, L('ja', 'yes'), 'mid small codetx') + '<rect x="150" y="62" width="34" height="24" rx="6" class="part"/>' + tx(167, 79, L('nee', 'no'), 'mid small')],
   ],
   'ai-waar-rekent-ai': [
-    [['Een rekencentrum: rijen kasten vol videokaarten.', 'A data centre: rows of cabinets full of graphics cards.'],
+    [['Een rekencentrum heeft rijen kasten vol videokaarten.', 'A data centre has rows of cabinets full of graphics cards.'],
       [0, 1, 2, 3].map((c) => '<rect x="' + (22 + c * 52) + '" y="20" width="40" height="80" rx="3" class="part"/>' + [0, 1, 2, 3, 4].map((r) => '<rect x="' + (27 + c * 52) + '" y="' + (26 + r * 14) + '" width="30" height="9" rx="1" class="code"/>').join('')).join('')],
     [['Een klein model rekent op je telefoon zelf.', 'A small model calculates on your phone itself.'],
       '<rect x="96" y="16" width="48" height="88" rx="9" class="part"/><rect x="102" y="26" width="36" height="62" rx="3" class="screen"/><rect x="110" y="44" width="20" height="20" rx="3" class="code"/>' + tx(120, 58, 'AI', 'mid tiny codetx') + tx(190, 60, L('blijft hier', 'stays here'), 'mid small')],
-    [['Trainen: één keer heel veel. Gebruiken: vaak een beetje.', 'Training: once, a lot. Using: often, a little.'],
+    [['Trainen kost één keer heel veel stroom. Gebruiken kost vaak een beetje.', 'Training costs a lot of power once. Using it costs a little, often.'],
       '<rect x="30" y="30" width="60" height="60" rx="4" class="code"/>' + tx(60, 106, L('trainen', 'training'), 'mid small') + Array.from({ length: 24 }, (_, i) => '<rect x="' + (130 + (i % 6) * 14) + '" y="' + (40 + Math.floor(i / 6) * 12) + '" width="9" height="8" rx="1" class="part"/>').join('') + tx(170, 106, L('gebruiken', 'using'), 'mid small')],
   ],
 };

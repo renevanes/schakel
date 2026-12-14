@@ -82,7 +82,7 @@ export const TAAL_WIDGETS: Record<string, Widget> = {
         root.querySelector('[data-tv]')!.textContent = fmt(tt, 1);
         root.querySelector('[data-probs]')!.innerHTML = bars(TEMP_WORDS.map((x, i) => [w(x), softmax(TEMP_LOGITS, tt)[i]] as [string, number]), 0);
       };
-      const say = () => { root.querySelector('[data-say]')!.textContent = same && varied ? t('Laag: steeds hetzelfde. Hoog: verrassend, en soms vreemd.') : same ? t('Vijf keer hetzelfde. Probeer nu een hoge temperatuur.') : varied ? t('Veel verschillende woorden. Probeer nu een lage temperatuur.') : ''; if (same && varied) done(); };
+      const say = () => { root.querySelector('[data-say]')!.textContent = same && varied ? t('Bij een lage temperatuur komt er steeds hetzelfde uit. Bij een hoge wordt het verrassend, en soms vreemd.') : same ? t('Vijf keer hetzelfde. Probeer nu een hoge temperatuur.') : varied ? t('Veel verschillende woorden. Probeer nu een lage temperatuur.') : ''; if (same && varied) done(); };
       input.oninput = () => { show(); root.querySelector('[data-rolls]')!.innerHTML = ''; };
       root.onclick = (e) => {
         if (!(e.target as HTMLElement).closest('[data-roll]')) return;

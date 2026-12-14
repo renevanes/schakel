@@ -152,7 +152,7 @@ function mountWidget(el: HTMLElement, w: Widget, report: (s: State) => void): vo
     }
     case 'tick':
       draw = () => '<div class="ticker"><svg class="bucket small" viewBox="0 0 120 120" aria-hidden="true"><path d="M30 20h60l-8 90H38z" class="pail"/><clipPath id="bk2"><path d="M30 20h60l-8 90H38z"/></clipPath><rect x="20" y="20" width="80" height="90" class="water loopfill" clip-path="url(#bk2)"/></svg>' +
-        '<span class="lamp on blink" style="--c:#e0b000"><i></i>' + t('lampje') + '</span></div><p class="note">' + t('Vollopen: lampje aan. Leeglopen: lampje uit.') + '</p>';
+        '<span class="lamp on blink" style="--c:#e0b000"><i></i>' + t('lampje') + '</span></div><p class="note">' + t('Loopt het emmertje vol, dan gaat het lampje aan. Loopt het leeg, dan gaat het uit.') + '</p>';
       break;
     case 'electrons':
       draw = () => {

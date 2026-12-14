@@ -67,7 +67,7 @@ export function renderHome(): void {
     '<section class="stack" id="paden"><h2 class="sec-title">' + t('Kies je pad') + '</h2><p class="sec-lead">' + t('Er zijn twee hoofdroutes. Snap hoe een computer werkt door hem zelf te bouwen, of snap hoe AI leert door het zelf te proberen. Daarna kun je verder met de andere paden.') + '</p>' +
       pathGroups('h3') + '</section>' +
     '<section class="stack how2"><h2 class="sec-title">' + t('Zo werkt het') + '</h2><ol class="how2-steps">' +
-      ([['list', t('Kies een pad'), t('Begin met een hoofdroute: Computer bouwen of AI. Daarna programmeren, robots, sensoren of de Pico. Elke les zegt hoe lang hij duurt en wat je leert.')],
+      ([['list', t('Kies een pad'), t('Begin met een hoofdroute: Computer bouwen of AI. Daarna kun je verder met programmeren, robots, sensoren of de Pico. Elke les zegt hoe lang hij duurt en wat je leert.')],
         ['play', t('Probeer het op je scherm'), t('Bouw de schakeling of het programma eerst op je scherm. Schakel kijkt meteen na en legt uit wat er gebeurt.')],
         ['wrench', t('Bouw het echt'), t('Met een prikbord en losse onderdelen, zonder solderen. Bestellen zet per les op een rij wat je nodig hebt.')]] as [string, string, string][]).map(([ic, h, p], i) =>
         '<li><span class="how2-n">' + (i + 1) + '</span>' + btnIcon(ic) + '<b>' + h + '</b><span>' + p + '</span></li>').join('') + '</ol></section>' +

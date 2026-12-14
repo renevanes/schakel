@@ -95,7 +95,7 @@ export const theory: TheoryPart[] = [
           { h: 'Van deurtje tot chip', p: 'In een chip zitten precies zulke deurtjes, maar piepklein. In je telefoon zitten er miljarden op een stukje silicium zo groot als een vingernagel. Ze schakelen miljarden keren per seconde.' },
         ],
         quiz: [
-          { q: 'Hoeveel laagjes heeft een NPN-transistor?', opts: ['Drie', 'Twee', 'Eén', "Vier"], a: 0, why: 'N, P en N: drie laagjes.' },
+          { q: 'Hoeveel laagjes heeft een NPN-transistor?', opts: ['Drie', 'Twee', 'Eén', "Vier"], a: 0, why: 'Een NPN-transistor heeft drie laagjes: N, P en N.' },
           { q: 'Welk pootje bedient het deurtje?', opts: ['De basis', 'De collector', 'De emitter', "Het lampje aan de uitgang"], a: 0, why: 'Een stroompje in de basis opent het deurtje.' },
           { q: 'Waarom staat er een stroomrem van 10k voor de basis?', opts: ['Een klein stroompje is genoeg om het deurtje te openen', 'Anders brandt het lampje niet', 'Alleen voor de kleur', "De 10k-stroomrem levert zelf de stroom voor het lampje"], a: 0, why: 'Klein stuurt groot. Te veel stroom in de basis is zonde, of maakt de transistor stuk.' },
         ],
@@ -121,7 +121,7 @@ export const theory: TheoryPart[] = [
       {
         slug: 'aan-en-uit', title: 'Aan en uit', sub: 'Eén schakelaar, twee standen', icon: 'switch', lesson: 'de-seinlamp',
         cards: [
-          { h: 'Twee standen', p: 'Een schakelaar is dicht of open. Dicht: de stroom loopt en het lampje brandt. Open: alles stopt.', w: { t: 'switch' }, goal: 'Zet het lampje aan.' },
+          { h: 'Twee standen', p: 'Een schakelaar is dicht of open. Is hij dicht, dan loopt de stroom en brandt het lampje. Is hij open, dan stopt alles.', w: { t: 'switch' }, goal: 'Zet het lampje aan.' },
           { h: '1 en 0', p: 'Een computer noemt dicht 1 en open 0. Meer kent hij niet. Eén zo’n 1 of 0 heet een bit.', w: { t: 'bits', width: 1 } },
           { h: 'Waarom maar twee?', p: 'Aan of uit is makkelijk te zien, ook als de stroom een beetje schommelt. Daardoor maakt een computer bijna nooit een fout.' },
         ],
@@ -248,7 +248,7 @@ export const theory: TheoryPart[] = [
         slug: 'het-emmertje', title: 'Het emmertje en de tik', sub: 'Tijd maken met stroom', icon: 'bucket', lesson: 'de-tikker',
         cards: [
           { h: 'Een emmertje voor stroom', p: 'Een emmertje (condensator) loopt vol met stroom en kan weer leeglopen. Een grotere stroomrem laat hem langzamer vollopen.', w: { t: 'bucket' }, goal: 'Maak het vollopen twee keer zo langzaam.' },
-          { h: 'Vol, leeg, vol', p: 'Een blokje kijkt hoe vol het emmertje is. Vol: lampje uit en leeglopen. Leeg: lampje aan en weer vullen. Zo ontstaat een tik.', w: { t: 'tick' } },
+          { h: 'Vol, leeg, vol', p: 'Een blokje kijkt hoe vol het emmertje is. Is het vol, dan gaat het lampje uit en loopt het emmertje leeg. Is het leeg, dan gaat het lampje aan en vult het zich weer. Zo ontstaat een tik.', w: { t: 'tick' } },
           { h: 'De maat van de computer', p: 'Bij elke tik doet een computer één stap. Je laptop tikt miljarden keren per seconde. Dat getal heet de kloksnelheid. Eén gigahertz is een miljard tikken per seconde.' },
         ],
         quiz: [
@@ -276,7 +276,7 @@ export const theory: TheoryPart[] = [
         cards: [
           { h: 'Geen aparte min', p: 'Een computer trekt niet echt af. Hij keert B om, telt er 1 bij en telt dan op. Het antwoord klopt precies.', w: { t: 'sub' }, goal: 'Reken 7 − 5 uit.' },
           { h: 'Waarom het werkt', p: 'Met 4 bits loopt het getal rond na 15, net als een klok na 12. B omkeren plus 1 is precies 16 − B. En 16 valt weer weg.' },
-          { h: 'Eén draadje kiest', p: 'Daardoor kan dezelfde opteller ook aftrekken. Eén draadje kiest: plus of min.' },
+          { h: 'Eén draadje kiest', p: 'Daardoor kan dezelfde opteller ook aftrekken. Eén draadje kiest tussen plus en min.' },
         ],
         quiz: [
           { q: 'Wat doet de computer eerst bij A − B?', opts: ['B omkeren', 'A omkeren', 'A en B wisselen', "De uitkomst één plek opschuiven"], a: 0, why: 'B wordt omgekeerd en daarna komt er 1 bij.' },
@@ -318,7 +318,7 @@ export const theory: TheoryPart[] = [
           { h: 'Overal om je heen', p: 'Wekkers, magnetrons en weegschalen gebruiken dezelfde zeven streepjes. Kijk maar eens goed in de keuken.' },
         ],
         quiz: [
-          { q: 'Hoeveel streepjes heeft een cijferschermpje?', opts: ['7', '8', '10', "6"], a: 0, why: 'Zeven streepjes in de vorm van een 8.' },
+          { q: 'Hoeveel streepjes heeft een cijferschermpje?', opts: ['7', '8', '10', "6"], a: 0, why: 'Het cijferscherm heeft zeven streepjes in de vorm van een 8.' },
           { q: 'Wat doet de vertaler?', opts: ['Hij kiest welke streepjes aan moeten', 'Hij telt twee getallen op', 'Hij onthoudt een getal', "Hij maakt van elk streepje een extra geheugenbit"], a: 0, why: 'Hij vertaalt lampjestaal naar streepjes.' },
           { q: 'Bij welk cijfer zijn alle zeven streepjes aan?', opts: ['8', '0', '1', "9"], a: 0, why: 'De 8 gebruikt ze allemaal.' },
         ],
@@ -440,7 +440,7 @@ export const theory: TheoryPart[] = [
           { h: 'Klaar is klaar', p: 'Staat de teller op 0, dan zet het geheugenvakje BEZIG de machine stil. Zo weet de machine zelf wanneer hij klaar is.' },
         ],
         quiz: [
-          { q: 'Hoe reken je 5 × 2 met optellen?', opts: ['2 + 2 + 2 + 2 + 2', '5 + 2', '5 + 5 + 5', "5 + 2 + 2"], a: 0, why: 'Vijf keer twee: vijf keer een 2 erbij.' },
+          { q: 'Hoe reken je 5 × 2 met optellen?', opts: ['2 + 2 + 2 + 2 + 2', '5 + 2', '5 + 5 + 5', "5 + 2 + 2"], a: 0, why: 'Vijf keer twee betekent vijf keer een 2 erbij tellen.' },
           { q: 'Wat zet de machine stil?', opts: ['Het vakje BEZIG, als de teller op 0 staat', 'De batterij', 'Het schermpje', "De knop Aftrekken, zodra de som groter wordt"], a: 0, why: 'Bij 0 is het klaar. Dan gaat BEZIG uit.' },
           { q: 'De teller staat op 3. Hoeveel tikken nog tot de machine stopt?', opts: ['3', '0', '6', "2"], a: 0, why: 'Bij elke tik één minder: 2, 1, 0.' },
         ],
@@ -495,10 +495,10 @@ export const theory: TheoryPart[] = [
           { h: 'Drie stappen, steeds weer', p: 'Bij elke tik: haal de opdracht op waar de teller wijst. Begrijp wat hij vraagt. Doe het. Dan de volgende.', w: { t: 'cycle' } },
           { h: 'Alles wat je al kent', p: 'De tik, de teller, het geheugen met opdrachten, het rekenblok en een register. Samen is dat een processor.' },
           { h: 'Probeer zelf', p: 'Zet een paar opdrachten in het geheugen en druk op Start. Kijk hoe de teller stap voor stap verder gaat.', w: { t: 'computer' } },
-          { h: 'Een programma', p: 'Een programma is gewoon een lijst opdrachten. Ander programma, ander werk, dezelfde processor.' },
+          { h: 'Een programma', p: 'Een programma is gewoon een lijst opdrachten. Met een ander programma doet dezelfde processor ander werk.' },
         ],
         quiz: [
-          { q: 'Wat doet een processor bij elke tik?', opts: ['Ophalen, begrijpen, doen', 'Alleen rekenen', 'Het scherm tekenen', "Hij onthoudt de opdracht, zonder ze ooit uit te voeren"], a: 0, why: 'Ophalen, begrijpen en uitvoeren: steeds weer.' },
+          { q: 'Wat doet een processor bij elke tik?', opts: ['Ophalen, begrijpen, doen', 'Alleen rekenen', 'Het scherm tekenen', "Hij onthoudt de opdracht, zonder ze ooit uit te voeren"], a: 0, why: 'Bij elke tik haalt de processor een opdracht op, begrijpt hem en voert hem uit. Dat doet hij steeds weer.' },
           { q: 'Wat houdt bij welke opdracht de volgende is?', opts: ['De teller', 'Het rekenblok', 'Het emmertje', "De lampjes van de uitgang"], a: 0, why: 'De programmateller wijst naar de volgende opdracht.' },
           { q: 'Wat is een programma?', opts: ['Een lijst opdrachten', 'Een chip', 'Een soort stroom', "Een getal op de uitgang dat nooit verandert"], a: 0, why: 'De processor voert de lijst stap voor stap uit.' },
         ],
@@ -508,10 +508,10 @@ export const theory: TheoryPart[] = [
         cards: [
           { h: 'Vier knoppen, twee bits', p: 'Voor +, −, × en ÷ heb je maar twee bits nodig: Aftrekken en Keer, in die volgorde. 00 is +, 10 is −, 01 is × en 11 is ÷.' },
           { h: 'Het vakje onthoudt het', p: 'Een knop zet de twee bits in een geheugenvakje. Laat je de knop los, dan weet de machine nog steeds wat je wilde. Dat vakje heet het opdrachtregister.' },
-          { h: 'Een computer in het klein', p: 'Een opdracht onthouden, rekenen, tellen en cijfers tonen: dat doet elke processor. Alleen heeft die veel meer opdrachten en tikt hij miljarden keren per seconde.' },
+          { h: 'Een computer in het klein', p: 'Elke processor onthoudt opdrachten, rekent, telt en toont cijfers. Alleen heeft die veel meer opdrachten en tikt hij miljarden keren per seconde.' },
         ],
         quiz: [
-          { q: 'Hoeveel keuzes passen in twee bits?', opts: ['4', '2', '8', "16"], a: 0, why: '00, 01, 10 en 11: vier keuzes.' },
+          { q: 'Hoeveel keuzes passen in twee bits?', opts: ['4', '2', '8', "16"], a: 0, why: 'Twee bits kunnen 00, 01, 10 en 11 zijn. Dat zijn vier keuzes.' },
           { q: 'Waar onthoudt de machine welke knop je indrukte?', opts: ['In een geheugenvakje', 'In het rekenhart', 'In de schermpjes', "In de voeding, tot je de stekker eruit haalt"], a: 0, why: 'Het opdrachtregister houdt de twee bits vast.' },
           { q: 'Welke twee bits horen bij ÷?', opts: ['11', '00', '10', "01"], a: 0, why: 'Aftrekken én Keer: vaak aftrekken is delen.' },
         ],
@@ -547,7 +547,7 @@ export const theory: TheoryPart[] = [
         cards: [
           { h: 'Halen', p: 'De computer haalt de opdracht van de plek waar de teller staat, en zet hem in het opdrachtregister. Daarna telt de teller één verder.' },
           { h: 'Doen', p: 'De besturing kijkt naar de opdracht in het register en voert hem uit. De opdracht is één getal: de grote helft (de zestientallen) zegt wat, de kleine helft (0 tot en met 15) met welke plek.' },
-          { h: 'Steeds opnieuw', p: 'Halen, doen, halen, doen. Een geheugenvakje onthoudt welke van de twee aan de beurt is. Zo werkt elke computer, ook die in je telefoon.' },
+          { h: 'Steeds opnieuw', p: 'Een computer haalt een opdracht, doet hem, haalt de volgende en doet die ook. Een geheugenvakje onthoudt welke van de twee aan de beurt is. Zo werkt elke computer, ook die in je telefoon.' },
         ],
         quiz: [
           { q: 'Hoeveel tikken kost één opdracht in jouw computer?', opts: ['2', '1', '8', "4"], a: 0, why: 'Eén tik om te halen en één om te doen.' },
