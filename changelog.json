@@ -1,5 +1,12 @@
 [
   {
+    "version": "0.187",
+    "date": "2026-12-14",
+    "changes": [
+      "Open je Sam met het vraagteken in een les, dan stelt Sam meteen voor om die les of de stap waar je bent uit te leggen."
+    ]
+  },
+  {
     "version": "0.186",
     "date": "2026-12-14",
     "changes": [
