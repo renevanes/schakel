@@ -104,7 +104,7 @@ export const AI_VERHAAL_LESSONS: PcLesson[] = [
   {
     slug: 'ai-verhaal-jouw-reis',
     title: ['Jouw reis: van tekening tot taalmodel', 'Your journey: from drawing to language model'],
-    goal: ['Bekijk de mijlpalen van dit pad en welke vraag je bij elke mijlpaal kunt beantwoorden.', 'Look at the milestones of this path and which question you can answer at each one.'],
+    goal: ['Bekijk wat je in elk hoofdstuk van dit pad maakt en welke vraag je daarna kunt beantwoorden.', 'See what you make in each chapter of this path and which question you can answer afterwards.'],
     learn: ['Je gaat van een model dat twee cijfers leert, via neuronen en beeldherkenning, naar taalmodellen en je eigen getrainde netwerk.', 'You go from a model that learns two digits, through neurons and image recognition, to language models and your own trained network.'],
     cards: [
       {
@@ -132,7 +132,7 @@ export const AI_VERHAAL_LESSONS: PcLesson[] = [
         },
       },
     ],
-    widget: { w: 'aireis', h: ['De mijlpalen', 'The milestones'], p: ['Tik op een mijlpaal. Je ziet wat je dan kunt en welke vraag je daarna kunt beantwoorden.', 'Tap a milestone. You see what you can do then and which question you can answer afterwards.'], goal: ['Bekijk alle mijlpalen.', 'Look at all the milestones.'] },
+    widget: { w: 'aireis', h: ['Wat je per hoofdstuk maakt', 'What you make in each chapter'], p: ['Tik op een hoofdstuk. Je ziet wat je dan kunt en welke vraag je daarna kunt beantwoorden.', 'Tap a chapter. You see what you can do then and which question you can answer afterwards.'], goal: ['Bekijk alle hoofdstukken.', 'Look at all the chapters.'] },
     quiz: [
       q(['Een model leert een 0 en een 1 uit elkaar houden. Waar leert het dat van?', 'A model learns to tell a 0 from a 1. What does it learn that from?'], [['Van voorbeelden: tekeningen waarbij het goede antwoord staat', 'From examples: drawings that come with the right answer'], ['Van regels die iemand voor elk cijfer opschreef', 'From rules someone wrote down for each digit'], ['Het weet het al voordat het iets ziet', 'It already knows before it sees anything'], ['Van een videokaart die cijfers kent', 'From a graphics card that knows digits']], ['Een model zoekt zelf het patroon in voorbeelden met het goede antwoord erbij. Dat heet trainen.', 'A model finds the pattern itself in examples that come with the right answer. That is called training.']),
       q(['Hoe zie je eerlijk of een getraind model het echt kan?', 'How do you fairly see whether a trained model can really do it?'], [['Je toetst het met tekeningen die het bij het trainen niet zag', 'You test it with drawings it did not see during training'], ['Je toetst het met dezelfde tekeningen als bij het trainen', 'You test it with the same drawings as in training'], ['Je vraagt het model of het zeker is', 'You ask the model whether it is sure'], ['Je kijkt hoe snel het rekent', 'You look at how fast it calculates']], ['Tekeningen die het al kent, kan het uit het hoofd hebben geleerd. Alleen nieuwe tekeningen laten zien of het echt het patroon snapt.', 'Drawings it already knows it may have learned by heart. Only new drawings show whether it really gets the pattern.']),

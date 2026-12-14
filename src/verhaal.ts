@@ -82,7 +82,7 @@ const reisOf = (pad: string): Widget => ({
       const n = +b.dataset.stop!, r = stops[n], name = chapterName(pad, r.hoofdstuk), vraag = g.vragen?.[r.hoofdstuk];
       seen.add(n);
       root.querySelectorAll<HTMLElement>('[data-stop]').forEach((x) => { x.classList.toggle('seen', seen.has(+x.dataset.stop!)); x.setAttribute('aria-pressed', String(x === b)); });
-      detail.innerHTML = '<small class="vh-kicker">' + t('Mijlpaal ') + (n + 1) + (name ? ' · ' + esc(name) : '') + '</small><h3>' + w(r.titel) + '</h3>' + (vraag ? '<p>' + t('Daarna kun je deze vraag beantwoorden:') + ' <b>' + w(vraag) + '</b></p>' : '') +
+      detail.innerHTML = '<small class="vh-kicker">' + t('Hoofdstuk ') + (n + 1) + (name ? ' · ' + esc(name) : '') + '</small><h3>' + w(r.titel) + '</h3>' + (vraag ? '<p>' + t('Daarna kun je deze vraag beantwoorden:') + ' <b>' + w(vraag) + '</b></p>' : '') +
         '<p class="note">' + seen.size + t(' van ') + stops.length + t(' bekeken') + '</p>';
       if (seen.size === stops.length) done();
     };

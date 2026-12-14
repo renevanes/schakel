@@ -41,8 +41,8 @@ export const PAD_PROGRAMMA: Record<string, PadProgramma> = {
       ['De onderdelen van een gewone pc aanwijzen en zeggen welk stukje je daarvan zelf al gebouwd hebt.', 'Point out the parts of an ordinary PC and say which piece of it you already built yourself.'],
     ],
     zo: [
-      'Bij elke les lees je eerst kort wat je maakt en waarom. Dan bouw je het stap voor stap op het scherm, en als je wilt ook met echte onderdelen. Schakel rekent na of je schakeling klopt. Na een paar lessen haal je een mijlpaal: dan werkt er iets echts. Bij de extra routes laat Van computer tot software zien hoe woorden opdrachten worden en je laptop apps tegelijk draait. Rekenen met lampjes laat op het scherm zien hoe lampjes plus, min, keer en delen. Bij Eigen chips bouw je wat er in een blokje zit; Nog dieper laat zien hoe onderdelen gemaakt worden. De Vakroute rekent op Technisch niveau na wat je bouwde, zoals een vakopleiding elektronica dat doet.',
-      'In every lesson you first read briefly what you make and why. Then you build it step by step on the screen, and if you like with real parts too. Schakel checks whether your circuit works. After a few lessons you reach a milestone: then something real works. In the extensions, From computer to software shows how words become instructions and your laptop runs apps side by side. Calculating with lights shows how lights add, subtract, multiply and divide. In Own chips you build what is inside a block; Even deeper explains how parts are made. The Specialist route works out at Technical level what you built, the way a vocational electronics course does.',
+      'Bij elke les lees je eerst kort wat je maakt en waarom. Dan bouw je het stap voor stap op het scherm, en als je wilt ook met echte onderdelen. Schakel rekent na of je schakeling klopt. Na een paar lessen werkt er iets echts. Bij de extra routes laat Van computer tot software zien hoe woorden opdrachten worden en je laptop apps tegelijk draait. Rekenen met lampjes laat op het scherm zien hoe lampjes plus, min, keer en delen. Bij Eigen chips bouw je wat er in een blokje zit; Nog dieper laat zien hoe onderdelen gemaakt worden. De Vakroute rekent op Technisch niveau na wat je bouwde, zoals een vakopleiding elektronica dat doet.',
+      'In every lesson you first read briefly what you make and why. Then you build it step by step on the screen, and if you like with real parts too. Schakel checks whether your circuit works. After a few lessons something real works. In the extensions, From computer to software shows how words become instructions and your laptop runs apps side by side. Calculating with lights shows how lights add, subtract, multiply and divide. In Own chips you build what is inside a block; Even deeper explains how parts are made. The Specialist route works out at Technical level what you built, the way a vocational electronics course does.',
     ],
     voorkennis: ['Niets. Je begint bij nul, met het verhaal van wat een computer doet.', 'Nothing. You start from zero, with the story of what a computer does.'],
     verder: ['ai', 'netwerk', 'samenstellen', 'programmeren'],
@@ -53,7 +53,7 @@ export const PAD_PROGRAMMA: Record<string, PadProgramma> = {
     ],
     reis: [
       { titel: ['Je weet wat een computer doet', 'You know what a computer does'], hoofdstuk: '15', les: 'verhaal-jouw-reis' },
-      { titel: ['Je spullen en je prikbord zijn klaar', 'Your parts and your board are ready'], hoofdstuk: '0', les: 'het-prikbord' },
+      { titel: ['Je weet hoe stroom door het prikbord loopt', 'You know how current runs through the board'], hoofdstuk: '0', les: 'het-prikbord' },
       { titel: ['Een lampje dat vanzelf aangaat in het donker', 'A light that turns on by itself in the dark'], hoofdstuk: '1', les: 'het-nachtlampje' },
       { titel: ['Een slot dat beslist', 'A lock that decides'], hoofdstuk: '2', les: 'het-geheime-slot' },
       { titel: ['Een rekenmachine van lampjes', 'A calculator made of lights'], hoofdstuk: '3', les: 'de-rekenmachine' },
@@ -147,7 +147,7 @@ export const PAD_PROGRAMMA: Record<string, PadProgramma> = {
       { titel: ['Op tijd stoppen voor een muur', 'Stopping in time before a wall'], hoofdstuk: 'afstand', les: 'stop-voor-de-muur' },
       { titel: ['Een lijn volgen', 'Following a line'], hoofdstuk: 'lijn', les: 'volg-de-lijn' },
       { titel: ['Zelf de weg uit een doolhof', 'Finding the way out of a maze'], hoofdstuk: 'beslissen', les: 'uit-het-doolhof' },
-      { titel: ['Een bezorgrobot', 'A delivery robot'], hoofdstuk: 'eindproject', les: 'bezorgrobot' },
+      { titel: ['Een robot die zelf een pakje bezorgt', 'A robot that delivers a parcel by itself'], hoofdstuk: 'eindproject', les: 'bezorgrobot' },
     ],
     vragen: {
       '20': ['Wat maakt iets een robot, en hoe stuurt een auto met twee wielen?', 'What makes something a robot, and how does a car with two wheels steer?'],
@@ -250,7 +250,7 @@ export const PAD_PROGRAMMA: Record<string, PadProgramma> = {
     reis: [
       { titel: ['Je weet hoe een bordje op je wifi komt', 'You know how a board joins your wifi'], hoofdstuk: '23', les: 'verhaal-esp32-jouw-reis' },
       { titel: ['Een lampje met een aan-uitknop', 'A light with an on-off button'], hoofdstuk: 'kennen', les: 'schakelaar-esp32' },
-      { titel: ['Een lichtmeter', 'A light meter'], hoofdstuk: 'meten', les: 'lichtmeter-esp32' },
+      { titel: ['Een bordje dat meet hoeveel licht er is', 'A board that measures how much light there is'], hoofdstuk: 'meten', les: 'lichtmeter-esp32' },
       { titel: ['Een slim nachtlampje op je telefoon', 'A smart night light on your phone'], hoofdstuk: 'slimhuis', les: 'slim-nachtlampje' },
     ],
     vragen: {
@@ -283,12 +283,12 @@ export const PAD_PROGRAMMA: Record<string, PadProgramma> = {
     verder: ['computer', 'netwerk'],
     reis: [
       { titel: ['Je weet wat AI doet en waar het op draait', 'You know what AI does and what it runs on'], hoofdstuk: '10-1', les: 'ai-verhaal-jouw-reis' },
-      { titel: ['Mijn eerste toets', 'My first test'], hoofdstuk: '10-2', les: 'ai-leer-een-cijfer' },
+      { titel: ['Een computer die 0 en 1 leert herkennen', 'A computer that learns to tell 0 from 1'], hoofdstuk: '10-2', les: 'ai-leer-een-cijfer' },
       { titel: ['Een neuron laten leren', 'Train a neuron'], hoofdstuk: '10-3', les: 'ai-leren-van-voorbeelden' },
-      { titel: ['Een herkenner', 'A recogniser'], hoofdstuk: '10-4', les: 'ai-een-cijferherkenner' },
-      { titel: ['Een taalmodel controleren', 'Check a language model'], hoofdstuk: '10-5', les: 'ai-geheugen-en-verzinnen' },
-      { titel: ['AI om je heen doorzien', 'See through the AI around you'], hoofdstuk: '10-6', les: 'ai-assistenten-die-zelf-doen' },
-      { titel: ['Mijn eigen model', 'My own model'], hoofdstuk: '10-7', les: 'ai-eindproject' },
+      { titel: ['Een netwerk dat getekende cijfers herkent', 'A network that recognises drawn digits'], hoofdstuk: '10-4', les: 'ai-een-cijferherkenner' },
+      { titel: ['Je snapt hoe een chatbot antwoordt en waarom hij soms verzint', 'You understand how a chatbot answers and why it sometimes makes things up'], hoofdstuk: '10-5', les: 'ai-geheugen-en-verzinnen' },
+      { titel: ['Je ziet hoe AI om je heen voor jou kiest en werkt', 'You see how the AI around you chooses and works for you'], hoofdstuk: '10-6', les: 'ai-assistenten-die-zelf-doen' },
+      { titel: ['Een eigen herkenner die jij hebt getraind', 'Your own recogniser that you trained'], hoofdstuk: '10-7', les: 'ai-eindproject' },
     ],
     vragen: {
       '10-1': ['Wat doet AI eigenlijk, en waar draait het op?', 'What does AI actually do, and what does it run on?'],

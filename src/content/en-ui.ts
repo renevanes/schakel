@@ -3639,8 +3639,6 @@ export const ui: Record<string, string> = {
   "Test je eigen bord": "Test your own board",
   " nieuw onderdeel": " new part",
   " nieuwe onderdelen": " new parts",
-  "Mijlpaal": "Milestone",
-  "Na deze les werkt de mijlpaal van dit hoofdstuk.": "After this lesson the milestone of this chapter works.",
   "Zo gaat het": "How it works",
   "Eerst begrijpen": "First understand",
   "Elk hoofdstuk begint met een vraag. Elke les legt eerst uit wat je maakt en waarom.": "Every chapter starts with a question. Every lesson first explains what you make and why.",
@@ -3685,5 +3683,5 @@ export const ui: Record<string, string> = {
   "Het programma leest: ": "The program reads: ",
   "Open dit hoofdstuk": "Open this chapter",
   "Veeg voor alle hoofdstukken": "Swipe for all chapters",
-  "Elk hoofdstuk eindigt met een mijlpaal: iets dat daarna echt werkt.": "Every chapter ends with a milestone: something that really works afterwards.",
+  "Aan het eind": "By the end",
 };

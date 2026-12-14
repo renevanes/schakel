@@ -262,8 +262,6 @@
 .route-top { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; }
 .route-top b { font: 700 1.0625rem/1.25 var(--display); }
 .route-top small { color: var(--muted); white-space: nowrap; }
-.route-ms { display: flex; gap: 6px; align-items: flex-start; font-size: 0.875rem; line-height: 1.35; color: color-mix(in srgb, var(--hl) 70%, var(--ink)); }
-.route-ms .ic { flex: none; width: 16px; height: 16px; margin-top: 1px; }
 .route-sub { font-size: 0.875rem; color: var(--muted); line-height: 1.35; }
 .route-bar { display: block; height: 4px; border-radius: 2px; background: var(--line); overflow: hidden; }
 .route-bar i { display: block; height: 100%; background: var(--pad, var(--brand)); }
@@ -272,14 +270,6 @@
 @media (min-width: 900px) { .chapter-screen { grid-template-columns: minmax(280px, 380px) minmax(0, 1fr); gap: 32px; align-items: start; } }
 .cs-kicker { margin: 0; font-size: 0.8125rem; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
 .cs-main h2 { margin: 0; font-size: 1.25rem; }
-.chapter-ms { display: flex; gap: 12px; align-items: center; padding: 12px; border-radius: 14px; background: var(--hl-soft); border: 2px solid color-mix(in srgb, var(--hl) 55%, transparent); }
-.chapter-ms .ms-pic { flex: none; width: 84px; }
-.chapter-ms .ms-pic > * { width: 100%; height: auto; }
-.ms-body { display: flex; flex-direction: column; gap: 3px; }
-.ms-body small { display: flex; align-items: center; gap: 4px; font-weight: 700; color: color-mix(in srgb, var(--hl) 70%, var(--ink)); }
-.ms-body small .ic { width: 14px; height: 14px; }
-.ms-body b { font: 700 1.0625rem/1.25 var(--display); }
-.ms-note { font-size: 0.875rem; color: var(--muted); }
 .chapter-kit { display: flex; align-items: center; gap: 10px; padding: 12px; border-radius: 12px; background: var(--surface); border: 1px solid var(--line); color: var(--ink); text-decoration: none; }
 .chapter-kit .ic { flex: none; width: 22px; height: 22px; }
 .chapter-kit span:not(.go) { flex: 1; }
@@ -287,15 +277,12 @@
 .lesson-rows { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
 .lesson-row { display: flex; gap: 12px; align-items: flex-start; padding: 12px; border-radius: 12px; background: var(--surface); border: 1px solid var(--line); color: var(--ink); text-decoration: none; }
 .lesson-row.is-next { border: 2px solid var(--pad, var(--brand)); }
-.lesson-row.is-ms:not(.is-next) { border-color: color-mix(in srgb, var(--hl) 55%, transparent); }
 .lesson-row .n { flex: none; width: 34px; height: 34px; border-radius: 50%; background: var(--bg); display: flex; align-items: center; justify-content: center; font: 700 14px var(--display); }
 .lesson-row.done .n { background: var(--ok, #1f7a4d); color: #fff; }
 .lr-t { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 4px; }
 .lr-t b { font-size: 1rem; }
 .lr-t small { color: var(--muted); font-size: 0.875rem; line-height: 1.35; }
 .lr-t .badges { margin: 2px 0 0; }
-.lr-star { flex: none; color: var(--hl); }
-.lr-star .ic { width: 20px; height: 20px; fill: #f5c400; }
 .lesson-rows .later { display: flex; gap: 12px; padding: 12px; color: var(--muted); }
 .chapter-screen .chapter-steps { display: flex; justify-content: space-between; gap: 8px; padding-top: 12px; border-top: 1px solid var(--line); }
 .chapter-screen .chapter-steps a { display: inline-flex; align-items: center; min-height: 44px; }
@@ -350,7 +337,7 @@
   .route-swipe .ic { width: 16px; height: 16px; }
   .route-nav .pad-route { display: flex; gap: 8px; margin: 0; align-items: flex-start; }
   .route-nav .route-row { height: auto; }
-  .route-nav .route-top b, .route-nav .route-ms > span, .route-nav .route-sub { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; }
+  .route-nav .route-top b, .route-nav .route-sub { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; }
   .route-nav li { flex: none; width: min(240px, 72vw); scroll-snap-align: start; }
 }
 @media (min-width: 900px) {
@@ -358,3 +345,7 @@
   .route-nav { position: sticky; top: 70px; max-height: calc(100vh - 90px); overflow: auto; padding: 2px; }
   .lesson-row.has-thumb .lthumb.wide { width: 132px; height: 80px; }
 }
+/* Wat je aan het eind van een hoofdstuk kunt: rustig, geen doel op zich (Rene, 14 dec 2026). */
+.chapter-end { margin: 0; display: flex; flex-wrap: wrap; gap: 2px 8px; align-items: baseline; color: var(--muted); }
+.chapter-end small { font-weight: 700; text-transform: uppercase; letter-spacing: .05em; font-size: 0.6875rem; }
+.chapter-end span { color: var(--ink); }
