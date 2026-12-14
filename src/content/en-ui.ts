@@ -12,6 +12,7 @@ export const ui: Record<string, string> = {
   "Ik zie het": "I see it",
   "Schakel ziet vanzelf wanneer het gelukt is.": "Schakel notices by itself when it has worked.",
   "Doe": "Do",
+  "poort ": "gate ",
   "dier": "animal",
   "neuron": "neuron",
   "geen kat": "not a cat",
