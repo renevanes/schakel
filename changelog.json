@@ -1,5 +1,14 @@
 [
   {
+    "version": "0.189",
+    "date": "2026-12-14",
+    "changes": [
+      "Bijschriften bij de tekeningen in de lessen zijn nu gewone, volledige zinnen in plaats van losse woorden op een rij.",
+      "Ook tientallen korte uitlegzinnen op de padpagina's, in de theorie en bij de vragen zijn herschreven tot heldere zinnen.",
+      "Een nieuwe controle houdt opsommingen van losse kreten voortaan tegen."
+    ]
+  },
+  {
     "version": "0.188",
     "date": "2026-12-14",
     "changes": [
