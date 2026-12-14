@@ -1,5 +1,12 @@
 [
   {
+    "version": "0.209",
+    "date": "2026-12-14",
+    "changes": [
+      "Bij Over Schakel zie je hoeveel bezoeken Schakel de afgelopen week kreeg; onder Beheer staan de cijfers per dag, land, toestel en herkomst."
+    ]
+  },
+  {
     "version": "0.208",
     "date": "2026-12-14",
     "changes": [
