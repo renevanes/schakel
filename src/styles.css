@@ -1561,3 +1561,7 @@ a.phase { text-decoration: none; }
 .tour.still .tour-spot, .tour.still .tour-card { transition: none; }
 /* Voorlezen: de zin die je hoort, in een zachte kleur (speech.ts). */
 ::highlight(schakel-voorlezen) { background-color: color-mix(in srgb, var(--brand) 24%, transparent); color: inherit; }
+
+/* Reacties via giscus (src/reacties.ts): het iframe komt pas na een tik. */
+.giscus-box:empty { display: none; }
+.giscus-frame { display: block; width: 100%; min-height: 150px; border: 0; color-scheme: normal; }

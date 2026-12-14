@@ -60,4 +60,21 @@ function data(): Plugin {
 
 /** Is de Android-app al uitgebracht? Dan toont de site onder Meer de downloadknop. */
 const HAS_APP = existsSync('app/Schakel.apk');
-export default defineConfig({ base: './', build: { target: 'es2022' }, define: { __HAS_APP__: JSON.stringify(HAS_APP) }, plugins: [data(), offline()] });
+/**
+ * Reacties via giscus (zie src/reacties-core.ts). De workflow Publiceren vraagt de categorieën van GitHub Discussions op
+ * en zet het antwoord in het bestand GISCUS_CATEGORIEEN. Zonder dat bestand, of zonder de categorieën, staat reageren uit.
+ * Voor de lessen: Reacties op lessen of anders Announcements; voor ideeën: Ideeën of anders Ideas.
+ */
+function giscus(): { repo: string; repoId: string; les?: { name: string; id: string }; idee?: { name: string; id: string } } | null {
+  const file = process.env.GISCUS_CATEGORIEEN;
+  if (!file || !existsSync(file)) return null;
+  try {
+    const repo = JSON.parse(readFileSync(file, 'utf8')).data?.repository;
+    const cats: { id: string; slug: string; name: string }[] = repo?.hasDiscussionsEnabled ? repo.discussionCategories?.nodes ?? [] : [];
+    const pick = (...slugs: string[]) => { const c = slugs.map((s) => cats.find((x) => x.slug === s)).find(Boolean); return c ? { name: c.name, id: c.id } : undefined; };
+    const les = pick('reacties-op-lessen', 'announcements'), idee = pick('ideeen', 'ideas');
+    return les || idee ? { repo: 'renevanes/schakel', repoId: repo.id, les, idee } : null;
+  } catch { return null; }
+}
+
+export default defineConfig({ base: './', build: { target: 'es2022' }, define: { __HAS_APP__: JSON.stringify(HAS_APP), __GISCUS__: JSON.stringify(giscus()) }, plugins: [data(), offline()] });

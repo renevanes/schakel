@@ -1,0 +1,1 @@
+Je kunt nu reageren op een les (knopje Reageer op deze les, op een telefoon achter ⋯) en ideeën delen onder Meer bij Reacties en ideeën. Het reactievak van giscus komt via GitHub en laadt pas als je op Toon reacties tikt.

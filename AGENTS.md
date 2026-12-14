@@ -46,7 +46,7 @@ Deze afspraken gelden voor iedereen die aan de code werkt, ook voor agents.
 - Draai voor elke push `npm test` en `npm run build`. Beide moeten slagen.
 - Elke schakeling wordt nagerekend door `checkCircuit` in `src/core.ts`. Een nieuwe les is pas klaar als hij daar zonder fouten doorheen komt en uitleg heeft bij het lesbegin en bij elke stap.
 - Gebruik altijd de nieuwste versies van bibliotheken, tools en Actions.
-- De site moet volledig werken op een telefoon, ook zonder internet. Haal niets op bij andere bedrijven: geen lettertypes, scripts of statistieken van buiten.
+- De site moet volledig werken op een telefoon, ook zonder internet. Haal niets op bij andere bedrijven: geen lettertypes, scripts of statistieken van buiten. Enige uitzondering: het reactievak van giscus (`src/reacties.ts`), en alleen na een tik op Toon reacties.
 
 ## Android-app
 
