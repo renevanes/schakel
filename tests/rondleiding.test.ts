@@ -21,8 +21,6 @@ describe('rondleiding in de les', () => {
     for (const s of TOUR) {
       const hooks = [...s.sel.matchAll(/\[(data-[a-z-]+)|\.([a-z][a-z-]+)/g)].map((m) => m[1] ?? m[2]).filter((h) => h !== 'lestop');
       expect(hooks.length, s.sel).toBeGreaterThan(0);
-      /* Knoppen die de nieuwe werkbalk nog toevoegt (zoeken, profiel, ⋯) mogen ontbreken: die stop slaat de rondleiding dan over. */
-      if (/les-search|les-me|data-les-more/.test(s.sel)) continue;
       for (const h of hooks) expect(all, s.sel).toContain(h);
     }
   });
@@ -30,7 +28,8 @@ describe('rondleiding in de les', () => {
     const top = readFileSync('src/lesson-kind.ts', 'utf8');
     const body = top.slice(top.indexOf('export function lessonTop'), top.indexOf('export function lessonOverview'));
     const sels = TOUR.map((s) => s.sel).join(' ');
-    for (const attr of new Set([...body.matchAll(/'(data-[a-z-]+)/g)].map((m) => m[1]))) expect(sels, attr).toContain(attr);
+    for (const attr of new Set([...body.matchAll(/'(data-[a-z-]+)|(data-les-more)\b|class="les-tool (les-[a-z]+)/g)].map((m) => m[1] ?? m[2] ?? m[3]))) expect(sels, attr).toContain(attr);
+    for (const hook of ['les-close', 'les-me']) expect(sels).toContain(hook);
     expect(sels).toContain('data-level-open');
     expect(sels).toContain('data-display-open');
   });
