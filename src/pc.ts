@@ -21,7 +21,6 @@ import { coverEstimate, readAloud } from './visuals';
 import { $, C, levelFor, linkTerms, save, store, view } from './shared';
 import { easierButton, levelPill, levelSwitch, type Level } from './levels';
 import { levelClick } from './level-switch';
-import { buddyUrl } from './buddy';
 import './pc.css';
 
 const w = (x: Words): string => x[lang === 'en' ? 1 : 0];
@@ -306,7 +305,7 @@ export function renderKijkLesson(set: KijkSet, slug: string): void {
       }
       case 'uitleg': {
         const c = L.cards[s.n];
-        return '<div class="card stack"><h2 tabindex="-1">' + w(c.h) + '</h2>' + lessonArt(L.slug, s.n) + '<p>' + cardText(c) + '</p>' + (leveled ? easierButton(level, cardText(c), !!buddyUrl) : '') + '</div>' + (s.n === 0 ? builtCard() : '');
+        return '<div class="card stack"><h2 tabindex="-1">' + w(c.h) + '</h2>' + lessonArt(L.slug, s.n) + '<p>' + cardText(c) + '</p>' + (leveled ? easierButton(level) : '') + '</div>' + (s.n === 0 ? builtCard() : '');
       }
       case 'maak': {
         const m = L.make!;

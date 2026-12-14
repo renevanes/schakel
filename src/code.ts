@@ -21,7 +21,6 @@ import { icon } from './icons';
 import { lang, t } from './i18n';
 import { easierButton, levelPill, levelOf, levelSwitch, type Level } from './levels';
 import { levelClick } from './level-switch';
-import { buddyUrl } from './buddy';
 import { earn } from './rewards';
 import { extraQuestions, mountReview, reviewSlot } from './question-view';
 import { lessonCover, lessonTop, phaseBar, type PhaseGroup, paceChoice } from './lesson-kind';
@@ -523,7 +522,7 @@ function checkWhy(L: CodeLessonDef, program: Program): [string, string] | null {
 /** Het scherm Verder: zo zit het, probeer ook, en hoe je het op je echte bordje zet. */
 function verderHtml(L: CodeLessonDef, lv: { snap: [string, string] } | null, solved: boolean, level: Level): string {
   return (solved ? '' : '<p class="note">' + t('Je hebt deze les nog niet nagekeken. Lees gerust verder, of ga terug naar Nakijken.') + '</p>') +
-    '<div class="card stack"><h2>' + icon('bulb') + t('Zo zit het') + '</h2><p>' + w(lv ? lv.snap : L.snap) + '</p>' + easierButton(level, w(lv ? lv.snap : L.snap), !!buddyUrl) + '</div>' +
+    '<div class="card stack"><h2>' + icon('bulb') + t('Zo zit het') + '</h2><p>' + w(lv ? lv.snap : L.snap) + '</p>' + easierButton(level) + '</div>' +
     '<div class="card stack"><h2>' + icon('star') + t('Probeer ook') + '</h2><p>' + w(L.challenge) + '</p></div>' +
     (isEsp32(L.kit) ? esp32Real(L) : isPico(L.kit) ? picoReal(L) :
     '<div class="card stack real"><h3>' + icon('wrench') + t('Op je echte bordje') + '</h3><ol class="plain"><li>' + t('Kopieer de Python-code met de knop hieronder.') + '</li><li>' + t('Open op een computer de Python-editor van micro:bit en plak de code erin.') + '</li><li>' + t('Sluit je bordje aan met een USB-kabel en kies Send to micro:bit.') + '</li></ol>' +

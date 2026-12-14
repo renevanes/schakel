@@ -61,19 +61,14 @@ describe('niveau per les kiezen', () => {
     expect(b.snap).not.toBe(niveausNl[b.slug].maker.snap);
     applyLevel(nl, niveausNl, 'ontdekker');
   });
-  it('Zeg het makkelijker gaat een stand omlaag, en vraagt Sam pas op Gewone woorden', () => {
+  it('Zeg het makkelijker gaat een stand omlaag, en staat niet op Gewone woorden', () => {
     expect(easierLevel('maker')).toBe('bouwer');
     expect(easierLevel('bouwer')).toBe('ontdekker');
     expect(easierLevel('ontdekker')).toBeUndefined();
-    expect(easierButton('bouwer', 'x', true)).toContain('data-easier');
-    expect(easierButton('ontdekker', '<b>Een "lastige"</b> tekst', true)).toContain('data-ask-sam="');
-    expect(easierButton('ontdekker', '<b>Een "lastige"</b> tekst', true)).toContain('&quot;lastige&quot;');
-    expect(easierButton('ontdekker', 'x', false)).toBe('');
-    const button = easierButton('ontdekker', 'Lesuitleg', true);
-    expect(button).toContain(icon('question'));
-    expect(button).not.toContain(icon('chat'));
-    expect(button).toContain('aria-label="' + t('Meer uitleg van Sam') + '"');
-    expect(easierButton('bouwer', 'Lesuitleg', false)).toContain(icon('chat'));
+    expect(easierButton('bouwer')).toContain('data-easier');
+    expect(easierButton('bouwer')).toContain(icon('chat'));
+    /* Op Gewone woorden geen losse vraagknop: Sam zit al in de rij knopjes bovenin de les. */
+    expect(easierButton('ontdekker')).toBe('');
   });
   it('noemt nergens een leeftijd bij de niveaus', () => {
     for (const l of LEVELS) expect(l.name + l.sub).not.toMatch(/\d+ (tot|to) \d+|jaar|volwassen|years|adult/i);
