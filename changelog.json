@@ -1,5 +1,13 @@
 [
   {
+    "version": "0.212",
+    "date": "2026-12-14",
+    "changes": [
+      "Alle paden hebben nu een leerdoel, een korte samenvatting en per hoofdstuk een vraag en één mijlpaal.",
+      "Netwerk en veiligheid en Pc samenstellen zijn verdeeld in twee hoofdstukken, elk met een eigen mijlpaal."
+    ]
+  },
+  {
     "version": "0.211",
     "date": "2026-12-14",
     "changes": [
