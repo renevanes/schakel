@@ -36,7 +36,8 @@ describe('vaste lesbalk', () => {
   });
   it('het weergaveknopje biedt elke weergave-instelling', async () => {
     const { DISPLAY_CHOICES } = await import('../src/display-settings');
-    for (const key of Object.keys(DISPLAY_CHOICES)) expect(src('display-menu.ts')).toContain("key: '" + key + "'");
+    /* Sams uiterlijk heeft een eigen rij met plaatjes (samLookRow), de rest een rij met woorden. */
+    for (const key of Object.keys(DISPLAY_CHOICES)) expect(src('display-menu.ts')).toContain(key === 'sam' ? 'samLookRow()' : "key: '" + key + "'");
   });
   it('geen tekstlink "Kopieer staplink" meer op de lesschermen', () => {
     for (const f of readdirSync('src').filter((x) => x.endsWith('.ts'))) expect(src(f), f).not.toMatch(/Kopieer staplink|stepToolbar|stepShare/);

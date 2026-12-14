@@ -1,6 +1,13 @@
 .sam-buddy-name { display: flex; gap: .5rem; align-items: center; flex: 1; min-width: 0; line-height: 1.18; }
 .sam-buddy-name h2 { margin: 0; }
-.sam-buddy-name .sam-portrait { width: 2.45rem; height: 2.45rem; }
+.sam-buddy-name .sam-portrait { width: 2.45rem; height: 2.45rem; display: block; }
+.buddy header .sam-kies { padding: 0; min-height: 0; border: 0; background: none; border-radius: 50%; cursor: pointer; flex: none; line-height: 0; }
+.buddy header .sam-kies:focus-visible { outline: 3px solid var(--hl); outline-offset: 2px; }
+.sam-kies-rij { padding: 4px 12px 8px; border-bottom: 1px solid var(--line); }
+.sam-looks .display-seg { display: flex; gap: 4px; }
+.sam-looks button[data-sam-look] { flex: 1 1 0; min-width: 0; display: flex; flex-direction: column; align-items: center; gap: 2px; padding: 6px 2px; border: 2px solid var(--line); border-radius: 10px; background: var(--surface); color: var(--ink); font: inherit; font-size: .8125rem; cursor: pointer; }
+.sam-looks button[data-sam-look][aria-checked="true"] { border-color: var(--brand); box-shadow: inset 0 0 0 1px var(--brand); font-weight: 700; }
+.sam-looks button[data-sam-look] .sam-portrait { width: 34px; height: 34px; display: block; }
 .sam-buddy-name small { color: var(--muted); font-size: .76rem; }
 .buddy .sam-tip { align-self: stretch; max-width: 100%; }
 .buddy .sam-tip ul { padding-inline-start: 1.2rem; }
@@ -12,3 +19,11 @@
 @keyframes sam-leg { 0%, 100% { transform: rotate(0deg); } 25% { transform: rotate(-24deg); } 75% { transform: rotate(24deg); } }
 @keyframes sam-arm { 0%, 100% { transform: rotate(0deg); } 25% { transform: rotate(18deg); } 75% { transform: rotate(-18deg); } }
 @media (prefers-reduced-motion: reduce) { .scene-walker.walking .sam-limb { animation: none; } }
+/* Sam leeft een beetje: de ogen knipperen af en toe en het licht gloeit zacht. Met minder beweging staat alles stil. */
+.sam-portrait .sam-ogen { transform-box: fill-box; transform-origin: center; animation: sam-knipper 5.5s infinite; }
+@keyframes sam-knipper { 0%, 93%, 100% { transform: scaleY(1); } 95.5% { transform: scaleY(.1); } }
+.sam-portrait .sam-gloed { animation: sam-gloed 3s ease-in-out infinite; }
+@keyframes sam-gloed { 0%, 100% { opacity: .55; } 50% { opacity: 1; } }
+@media (prefers-reduced-motion: reduce) { .sam-portrait .sam-ogen, .sam-portrait .sam-gloed { animation: none; } }
+/* Op een smal scherm passen portret, naam en twee knoppen niet naast elkaar: dan gaan de knoppen een regel omlaag. */
+@media (max-width: 359px) { .sam-looks button[data-sam-look] { font-size: .7rem; } .buddy header { flex-wrap: wrap; } .buddy header .sam-buddy-name { flex-basis: 100%; } }
