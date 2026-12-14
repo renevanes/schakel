@@ -195,4 +195,41 @@ export const VAK_ART: Record<string, Art[]> = {
       state(60, 50, L('halen', 'fetch'), true) + state(180, 50, L('doen', 'exec')) + '<path d="M76 42Q120 20 164 42" class="arrow" fill="none"/><path d="M164 58Q120 80 76 58" class="arrow" fill="none"/>' +
       tx(120, 108, L('lift · automaat · wasmachine', 'lift · vending · washer'), 'mid tiny')],
   ],
+  'vak-printplaten': [
+    [['Een printplaat is glasvezel met dunne banen koper, waarop de onderdelen gesoldeerd zitten.', 'A circuit board is fibreglass with thin copper tracks, with the parts soldered on.'],
+      '<rect x="14" y="14" width="212" height="92" rx="6" fill="#2e6b3a"/>' + '<path d="M40 40H100V80H170M60 90H120V30H200" stroke="#d9a441" stroke-width="4" fill="none"/>' + chipBox(120, 50, 50, 24, 'chip') +
+      [[40, 40], [170, 80], [60, 90], [200, 30]].map(([x, y]) => '<circle cx="' + x + '" cy="' + y + '" r="5" fill="#d9a441"/>').join('') + tx(200, 100, n('0,035 mm'), 'mid tiny')],
+    [['Een spoor van 1 millimeter breed en 20 centimeter lang heeft ongeveer 0,1 ohm.', 'A track 1 millimetre wide and 20 centimetres long has about 0.1 ohms.'],
+      '<rect x="20" y="34" width="200" height="12" rx="2" fill="#d9a441"/><rect x="20" y="78" width="200" height="3" fill="#d9a441"/>' + tx(120, 26, n('1 mm · 20 cm → 0,1 Ω'), 'mid tiny') + tx(120, 70, n('0,2 mm · 20 cm → 0,5 Ω'), 'mid tiny hot') + tx(120, 104, n('R = ρ × l ÷ (b × d)'), 'mid tiny')],
+    [['Een spoor van 0,5 ohm met 1 ampère maakt een halve watt warmte.', 'A track of 0.5 ohms with 1 ampere makes half a watt of heat.'],
+      '<rect x="20" y="58" width="200" height="4" fill="#d9a441"/>' + '<path d="M70 50q4-6 0-12t0-12M120 50q4-6 0-12t0-12M170 50q4-6 0-12t0-12" class="heat"/>' + tx(120, 84, n('P = I² × R = 1 × 1 × 0,5 = 0,5 W'), 'mid tiny') + tx(120, 106, L('voeding breed, signaal smal', 'power wide, signal narrow'), 'mid tiny')],
+    [['Met een massavlak loopt de stroom vlak onder zijn spoor terug, in een kleine lus.', 'With a ground plane the current returns right under its track, in a small loop.'],
+      '<rect x="14" y="70" width="212" height="30" rx="3" fill="' + BLUE + '"/>' + tx(120, 90, L('massavlak (min)', 'ground plane (minus)'), 'mid tiny') + chipBox(20, 30, 44, 24, 'A') + chipBox(176, 30, 44, 24, 'B') +
+      '<path d="M64 42H176" stroke="#d9a441" stroke-width="4"/><path d="M176 62H64" class="arrow" stroke-dasharray="4 3"/>' + tx(120, 34, L('heen', 'there'), 'mid tiny') + tx(120, 58, L('terug', 'back'), 'mid tiny')],
+    [['Vier lagen: signalen, massa, voeding en weer signalen, verbonden door gaatjes.', 'Four layers: signals, ground, power and signals again, connected by holes.'],
+      [[L('signalen', 'signals'), '#d9a441'], [L('massa', 'ground'), BLUE], [L('voeding', 'power'), YELLOW], [L('signalen', 'signals'), '#d9a441']].map(([l, c], i) =>
+        '<rect x="20" y="' + (14 + i * 24) + '" width="150" height="10" fill="' + c + '"/>' + tx(176, 23 + i * 24, l, 'tiny')).join('') + '<rect x="90" y="14" width="8" height="82" fill="#8a6d3b"/>' + tx(94, 112, 'via', 'mid tiny')],
+    [['Van schema via voetafdrukken, plaatsen, sporen en controle naar de fabriek.', 'From schematic via footprints, placing, tracks and checking to the factory.'],
+      [L('schema', 'schematic'), L('voet', 'footprint'), L('plaats', 'place'), L('sporen', 'tracks'), 'DRC', L('fabriek', 'factory')].map((l, i) =>
+        paperBox(6 + i * 39, 44, 34, 30, l, i === 5 ? 'lamp on' : 'paper') + (i < 5 ? arr(40 + i * 39, 59, 45 + i * 39, 59) : '')).join('') + tx(120, 100, 'KiCad', 'mid small')],
+  ],
+  'vak-chips-die-met-elkaar-praten': [
+    [['Parallel gaan acht bits tegelijk over acht draden, serieel na elkaar over één draad.', 'In parallel eight bits go at once over eight wires, in serial one after another over one wire.'],
+      [0, 1, 2, 3, 4, 5, 6, 7].map((i) => '<path d="M20 ' + (14 + i * 6) + 'H100" class="w fine"/>').join('') + tx(60, 74, L('8 draden', '8 wires'), 'mid tiny') +
+      '<path d="M130 34H226" class="w"/>' + [0, 1, 0, 1, 0, 0, 1, 1].map((b, i) => tx(140 + i * 11, 28, String(b), 'mid tiny')).join('') + tx(178, 74, L('1 draad', '1 wire'), 'mid tiny') + tx(120, 104, L('parallel en serieel', 'parallel and serial'), 'mid tiny')],
+    [['De letter S gaat als startbit 0, dan 1 1 0 0 1 0 1 0 en een stopbit 1 over de draad.', 'The letter S goes over the wire as start bit 0, then 1 1 0 0 1 0 1 0 and a stop bit 1.'],
+      '<path d="M8 30H20' + [0, 1, 1, 0, 0, 1, 0, 1, 0, 1].map((b, i) => 'V' + (b ? 30 : 70) + 'H' + (20 + (i + 1) * 20)).join('') + 'V30H232" class="w hot"/>' +
+      [0, 1, 1, 0, 0, 1, 0, 1, 0, 1].map((b, i) => tx(30 + i * 20, 90, String(b), 'mid tiny')).join('') + tx(30, 108, 'start', 'mid tiny') + tx(210, 108, 'stop', 'mid tiny') + tx(120, 108, 'S = 83', 'mid tiny')],
+    [['Twee draden naar veel chips: de baas noemt eerst het adres.', 'Two wires to many chips: the boss names the address first.'],
+      '<path d="M10 70H230M10 90H230" class="w"/>' + tx(14, 64, 'SDA', 'tiny') + tx(14, 104, 'SCL', 'tiny') + chipBox(50, 20, 50, 26, L('baas', 'boss')) +
+      [[120, '72'], [180, '80']].map(([x, a]) => paperBox(+x, 20, 44, 26, String(a)) + wire('M' + (+x + 16) + ' 46V70M' + (+x + 28) + ' 46V90')).join('') + wire('M66 46V70M84 46V90')],
+    [['Vier draden: klok, heen, terug en een kiesdraad per chip.', 'Four wires: clock, there, back and a select wire per chip.'],
+      chipBox(14, 30, 60, 60, L('baas', 'boss')) + chipBox(166, 30, 60, 60, L('kaart', 'card')) +
+      [[L('klok', 'clock'), 38], [L('heen', 'there'), 52], [L('terug', 'back'), 66], ['CS', 80]].map(([l, y]) => '<path d="M74 ' + y + 'H166" class="w' + (y === 80 ? ' hot' : '') + '"/>' + tx(120, +y - 3, String(l), 'mid tiny')).join('')],
+    [['S heeft vier enen, dus het pariteitsbit is 0. Komen er vijf enen binnen, dan is er iets mis.', 'S has four ones, so the parity bit is 0. If five ones arrive, something is wrong.'],
+      ['0', '1', '0', '1', '0', '0', '1', '1'].map((b, i) => paperBox(8 + i * 25, 22, 22, 26, b, b === '1' ? 'lamp on' : 'paper')).join('') + paperBox(212, 22, 22, 26, '0') + tx(223, 64, L('pariteit', 'parity'), 'mid tiny') +
+      tx(110, 90, L('4 enen: even', '4 ones: even'), 'mid small') + tx(110, 110, L('5 enen: opnieuw sturen', '5 ones: send again'), 'mid tiny hot')],
+    [['Bij een differentieel paar gaat de ene draad omhoog en de andere omlaag; storing raakt beide.', 'With a differential pair one wire goes up and the other down; interference hits both.'],
+      '<path d="M10 40H60V20H120V40H180V20H230" class="w hot"/><path d="M10 60H60V80H120V60H180V80H230" class="w"/>' + tx(120, 106, 'USB · ' + L('netwerk', 'network'), 'mid tiny') + tx(30, 32, '+', 'mid small') + tx(30, 76, '−', 'mid small')],
+  ],
 };

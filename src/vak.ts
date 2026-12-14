@@ -3,7 +3,7 @@
  * De teksten staan in content/vak-lessen.ts, de rekenregels in vak-core.ts.
  */
 import { VAK_CHAPTER, VAK_LESSONS } from './content/vak-lessen';
-import { BUS_GOAL, CAPS, charge, halfTime, lockStep, rcOk, tau, COUNTDOWN, DIVIDER_GOAL, MAJORITY, OPS, TIMING_GATES, bandwidth, clockNs, divider, dividerOk, encode, formula, gateCount, memBytes, mhz, nandCmos, places, rowBits, timingOk, CLK_Q_NS, SETUP_NS, GATE_NS } from './vak-core';
+import { BUS_GOAL, CAPS, UART_GOAL, WIDTHS, bitsToCode, traceOhm, traceOk, uartBytes, charge, halfTime, lockStep, rcOk, tau, COUNTDOWN, DIVIDER_GOAL, MAJORITY, OPS, TIMING_GATES, bandwidth, clockNs, divider, dividerOk, encode, formula, gateCount, memBytes, mhz, nandCmos, places, rowBits, timingOk, CLK_Q_NS, SETUP_NS, GATE_NS } from './vak-core';
 import { lang, t } from './i18n';
 import { renderKijkLesson, type KijkSet, type Widget } from './pc';
 import './vak.css';
@@ -203,6 +203,49 @@ const WIDGETS: Record<string, Widget> = {
         state = to;
         show('[data-knock="' + bit + '"]');
       };
+      show();
+    },
+  },
+  spoor: {
+    html: () => '<div class="pace-toggle vak-caps vak-wid" role="group" aria-label="' + t('Breedte in mm') + '">' + WIDTHS.map((v) => '<button type="button" data-wid="' + v + '" aria-pressed="' + (v === 0.3) + '">' + num(v, v < 1 ? 2 : 0).replace(/0$/, '') + '</button>').join('') + '</div>' +
+      '<p class="note">' + t('Kies de breedte van het spoor in millimeter.') + '</p>' + range('len', t('Lengte in cm:'), 5, 40, 10) + '<span data-svg></span><p class="pc-big" data-out role="status"></p>',
+    mount: (root, done) => {
+      const len = root.querySelector<HTMLInputElement>('[data-len]')!;
+      let wid = 0.3;
+      const show = () => {
+        const l = +len.value, r = traceOhm(wid, l), drop = r * 1, h = Math.max(3, Math.min(24, wid * 12));
+        root.querySelector('[data-show="len"]')!.textContent = String(l);
+        root.querySelectorAll<HTMLElement>('[data-wid]').forEach((b) => b.setAttribute('aria-pressed', String(+b.dataset.wid! === wid)));
+        root.querySelector('[data-svg]')!.innerHTML = '<svg class="vak-rc" viewBox="0 0 300 70" aria-hidden="true"><rect x="0" y="4" width="300" height="56" rx="6" fill="#2e6b3a"/>' +
+          '<rect x="14" y="' + (32 - h / 2) + '" width="' + (20 + (l / 40) * 250) + '" height="' + h + '" rx="2" fill="#d9a441"/><circle cx="14" cy="32" r="9" fill="#d9a441"/><circle cx="' + (34 + (l / 40) * 250) + '" cy="32" r="9" fill="#d9a441"/></svg>';
+        const ok = traceOk(wid, l);
+        root.querySelector('[data-out]')!.innerHTML = t('Weerstand: ') + '<b>' + num(r, 3) + ' Ω</b><br>' + t('Bij 1 ampère valt weg: ') + '<b>' + num(drop, 3) + ' V</b> · ' + t('warmte: ') + num(drop * 1000) + ' mW<br>' +
+          (ok ? t('Gelukt: een lang spoor met weinig verlies.') : l < 20 ? t('Maak het spoor minstens 20 cm lang.') : t('Te veel verlies: maak het spoor breder.'));
+        if (ok) done();
+      };
+      len.oninput = show;
+      root.onclick = (e) => { const b = (e.target as HTMLElement).closest<HTMLElement>('[data-wid]'); if (b) { wid = +b.dataset.wid!; show(); } };
+      show();
+    },
+  },
+  uart: {
+    html: () => '<div class="vak-uart" data-bits></div><span data-svg></span><p class="pc-big" data-out role="status"></p>',
+    mount: (root, done) => {
+      const bits = [0, 0, 0, 0, 0, 0, 0, 0];
+      const show = (focus?: number) => {
+        const frame = [0, ...bits, 1], code = bitsToCode(bits), ch = code >= 32 && code < 127 ? String.fromCharCode(code) : '';
+        root.querySelector('[data-bits]')!.innerHTML = '<span class="vak-fixed">' + t('start') + '<b>0</b></span>' +
+          bits.map((b, i) => '<button type="button" class="btn vak-bit" data-bit="' + i + '" aria-pressed="' + (b === 1) + '" aria-label="' + t('Databit ') + (i + 1) + ', ' + t('waarde ') + 2 ** i + ': ' + b + '"><small>' + 2 ** i + '</small>' + b + '</button>').join('') +
+          '<span class="vak-fixed">' + t('stop') + '<b>1</b></span>';
+        const y = (b: number) => (b ? 14 : 44), x = (i: number) => 10 + i * 28;
+        root.querySelector('[data-svg]')!.innerHTML = '<svg class="vak-rc" viewBox="0 0 320 56" aria-hidden="true"><path d="M0 14H10' + frame.map((b, i) => 'V' + y(b) + 'H' + x(i + 1)).join('') + 'V14H320" class="vak-curve"/></svg>';
+        root.querySelector('[data-out]')!.innerHTML = t('Getal: ') + bits.map((b, i) => (b ? 2 ** i : 0)).filter(Boolean).join(' + ') + (bits.some(Boolean) ? ' = ' : '') + '<b>' + code + '</b>' +
+          (ch ? ' · ' + t('letter: ') + '<b>' + ch + '</b>' : '') + '<br>' + t('Bij 9600 bits per seconde: ') + num(uartBytes(9600)) + t(' letters per seconde') +
+          (ch === UART_GOAL ? '<br>' + t('Gelukt: de ontvanger leest een S.') : '');
+        if (focus !== undefined) root.querySelector<HTMLElement>('[data-bit="' + focus + '"]')?.focus();
+        if (ch === UART_GOAL) done();
+      };
+      root.onclick = (e) => { const b = (e.target as HTMLElement).closest<HTMLElement>('[data-bit]'); if (b) { const i = +b.dataset.bit!; bits[i] ^= 1; show(i); } };
       show();
     },
   },

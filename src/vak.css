@@ -35,3 +35,10 @@
 .vak-state.on { fill: #ffe1a6; stroke: #b26a00; }
 .vak-arrow { stroke: #6b7580; stroke-width: 2; fill: none; marker-end: url(#vak-pijl); }
 .vak-arrow.back { stroke-dasharray: 4 3; }
+.vak-uart { display: flex; flex-wrap: wrap; gap: 4px; align-items: stretch; }
+.vak-uart .vak-bit { display: grid; min-width: 34px; padding: 2px 4px; line-height: 1.1; }
+.vak-uart small { font-size: 10px; color: var(--muted); }
+.vak-fixed { display: grid; place-items: center; min-width: 34px; padding: 2px 4px; border: 1px dashed var(--line); border-radius: 8px; font-size: 10px; color: var(--muted); }
+.vak-fixed b { font-size: 16px; color: var(--ink); }
+.pace-toggle.vak-wid { grid-template-columns: repeat(3, 1fr); }
+.vak-uart { display: grid; grid-template-columns: repeat(5, 1fr); max-width: 360px; }
