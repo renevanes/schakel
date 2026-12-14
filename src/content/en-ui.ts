@@ -1,5 +1,7 @@
 /** Engelse schermteksten. De sleutel is de Nederlandse brontekst uit de code; zie src/i18n.ts. */
 export const ui: Record<string, string> = {
+  "Goed zo. Eerst de vraag en één neuron, toen regels met rekenkracht, daarna leren van miljoenen voorbeelden.": "Well done. First the question and one neuron, then rules with computing power, then learning from millions of examples.",
+  "Je weet nu wat een computer doet, dat hij vol schakelaartjes zit en hoe die steeds kleiner werden. In het volgende hoofdstuk maak je kennis met je spullen en het prikbord.": "You now know what a computer does, that it is full of tiny switches and how they kept getting smaller. In the next chapter you get to know your parts and the breadboard.",
   "Proeven": "Experiments",
   "Proef ": "Experiment ",
   "Gelukt": "It worked",

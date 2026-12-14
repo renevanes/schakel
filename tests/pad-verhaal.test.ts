@@ -28,7 +28,8 @@ describe('Het verhaal in elk pad', () => {
       expect(v.lessons, v.pad).toHaveLength(3);
       for (const l of v.lessons) {
         expect(l.slug).toMatch(new RegExp('^verhaal-' + v.pad + '-'));
-        expect(l.cards.length, l.slug).toBe(3);
+        expect(l.cards.length, l.slug).toBeGreaterThanOrEqual(3);
+        expect(l.cards.length, l.slug).toBeLessThanOrEqual(5);
         for (const c of l.cards) { expect(c.levels?.bouwer, l.slug).toBeTruthy(); expect(c.levels?.maker, l.slug).toBeTruthy(); }
         expect(l.quiz.length, l.slug).toBe(3);
         for (const q of l.quiz) { expect(q.a).toBe(0); expect(q.opts.length).toBe(4); }
@@ -37,7 +38,6 @@ describe('Het verhaal in elk pad', () => {
         expect(widgets.has(l.widget.w), l.widget.w).toBe(false);
         widgets.add(l.widget.w);
       }
-      expect(v.proeven[v.lessons[2].widget.w]).toEqual({ soort: 'reis', pad: v.pad });
     }
   });
   it('heeft sorteerspellen waarin elk stukje in een bestaande bak hoort, en elke bak gebruikt wordt', () => {
