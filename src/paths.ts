@@ -12,6 +12,7 @@ import { ESP32_CHAPTERS, ESP32_LESSONS } from './content/esp32-lessen';
 import { PC_CHAPTER, PC_CHAPTER_ID, PC_LESSONS, type PcLesson, type Words } from './content/pc-lessen';
 import { AI_CHAPTER, AI_CHAPTER_ID, AI_FIRST, AI_MAIN_LESSONS, AI_PARTS, AI_TECH_CHAPTER, AI_TECH_CHAPTER_ID, AI_TECH_LESSONS, AI_TECH_PARTS, SOFTWARE_CHAPTER, SOFTWARE_CHAPTER_ID, SOFTWARE_LESSONS } from './content/ai-lessen';
 import { DIEP_CHAPTER, DIEP_CHAPTER_ID, DIEP_LESSONS } from './content/diep-lessen';
+import { VAK_CHAPTER, VAK_CHAPTER_ID, VAK_LESSONS } from './content/vak-lessen';
 import { PCB_CHAPTER, PCB_CHAPTER_ID, PCB_LESSONS } from './content/pcbouw-lessen';
 import { NET_CHAPTER, NET_CHAPTER_ID, NET_LESSONS } from './content/netwerk-lessen';
 import { REKEN_CHAPTER, REKEN_CHAPTER_ID, REKEN_LESSONS } from './content/reken-lessen';
@@ -47,7 +48,7 @@ export interface PathDef {
 export const PATHS: PathDef[] = [
   {
     key: 'computer', title: t('Computer bouwen'), sub: t('Van één lampje tot een computer die een programma uitvoert'), icon: 'computer',
-    chapters: [VERHAAL_CHAPTER_ID, 0, 1, 2, 3, 4, 5, 7, 8, PC_CHAPTER_ID, SOFTWARE_CHAPTER_ID, REKEN_CHAPTER_ID, 6, DIEP_CHAPTER_ID], extra: [SOFTWARE_CHAPTER_ID, REKEN_CHAPTER_ID, 6, DIEP_CHAPTER_ID], planned: [],
+    chapters: [VERHAAL_CHAPTER_ID, 0, 1, 2, 3, 4, 5, 7, 8, PC_CHAPTER_ID, SOFTWARE_CHAPTER_ID, REKEN_CHAPTER_ID, 6, DIEP_CHAPTER_ID, VAK_CHAPTER_ID], extra: [SOFTWARE_CHAPTER_ID, REKEN_CHAPTER_ID, 6, DIEP_CHAPTER_ID, VAK_CHAPTER_ID], planned: [],
     needs: t('Je hebt een prikbord, draadjes, lampjes, knoppen en blokjes nodig. Bestellen laat zien wat je per les nodig hebt.'),
     learn: t('Hoe stroom, schakelaars en poorten samen kunnen rekenen en onthouden.'), after: [],
   },
@@ -139,6 +140,7 @@ export const KIJK: KijkChapter[] = [
   { id: REKEN_CHAPTER_ID, chapter: REKEN_CHAPTER, lessons: REKEN_LESSONS },
   { id: VERHAAL_CHAPTER_ID, chapter: VERHAAL_CHAPTER, lessons: VERHAAL_LESSONS },
   { id: DIEP_CHAPTER_ID, chapter: DIEP_CHAPTER, lessons: DIEP_LESSONS },
+  { id: VAK_CHAPTER_ID, chapter: VAK_CHAPTER, lessons: VAK_LESSONS },
 ];
 export const kijkItems = (k: KijkChapter): PathItem[] => k.lessons.map((l) => ({ slug: l.slug, title: w(l.title), goal: w(l.goal), href: '#' + l.slug, chapter: { key: k.chapter.key, title: w(k.chapter.title), sub: w(k.chapter.sub), icon: k.chapter.icon } }));
 /** De kijklessen Van jouw computer naar je laptop als lessen in het pad. */
@@ -151,7 +153,7 @@ export function kijkEstimate(L: PcLesson): [number, number, 1 | 2 | 3] {
   const makeUnits = L.make ? (computer ? Math.max(1, L.make.steps.length) : 1) : 0;
   const min = Math.max(5, 5 * Math.ceil((L.cards.length + L.quiz.length + 2 * makeUnits) / 5));
   if (L.slug.startsWith('verhaal-') || L.slug.startsWith('ai-verhaal-') || L.slug === AI_FIRST) return [5, 10, 1];
-  return [min, min + (L.make ? 15 : 10), L.make || L.slug.startsWith('diep-') ? 3 : 2];
+  return [min, min + (L.make ? 15 : 10), L.make || /^(diep|vak|ai-vak)-/.test(L.slug) ? 3 : 2];
 }
 /** De kijkles bij een slug, of undefined. */
 export const kijkLesson = (slug: string): PcLesson | undefined => kijkOf(slug)?.lessons.find((l) => l.slug === slug);

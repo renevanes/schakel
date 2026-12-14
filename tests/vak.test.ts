@@ -1,0 +1,43 @@
+import { describe, expect, it } from 'vitest';
+import { readFileSync } from 'node:fs';
+import { VAK_CHAPTER_ID, VAK_LESSONS } from '../src/content/vak-lessen';
+import { nl } from '../src/content/nl';
+import { en } from '../src/content/en';
+import { MAJORITY, clockNs, divider, dividerOk, formula, gateCount, mhz, parallel, timingOk } from '../src/vak-core';
+
+describe('vakroute Computer bouwen', () => {
+  it('heeft lessen met genoeg uitleg, een eigen proefje en vragen', () => {
+    expect(new Set(VAK_LESSONS.map((l) => l.widget.w)).size).toBe(VAK_LESSONS.length);
+    const src = readFileSync('src/vak.ts', 'utf8');
+    for (const l of VAK_LESSONS) {
+      expect(l.slug).toMatch(/^vak-/);
+      expect(l.cards.length, l.slug).toBeGreaterThanOrEqual(5);
+      expect(l.quiz.length, l.slug).toBeGreaterThanOrEqual(3);
+      for (const c of l.cards) expect(c.levels?.bouwer && c.levels?.maker, l.slug + ' ' + c.h[0]).toBeTruthy();
+      expect(src, l.widget.w).toContain('\n  ' + l.widget.w + ': ');
+    }
+  });
+  it('staat als extra route in Computer bouwen, met route en leerdoelvraag', () => {
+    for (const c of [nl, en]) expect(c.chapters.some((x) => x.id === VAK_CHAPTER_ID)).toBe(true);
+    expect(readFileSync('src/main.ts', 'utf8')).toContain('renderVakLesson(h)');
+    expect(readFileSync('src/content/pad-programma.ts', 'utf8')).toContain("'" + VAK_CHAPTER_ID + "': [");
+  });
+  it('rekent de voorbeelden uit de kaarten goed uit', () => {
+    expect(divider(10, 10).out).toBe(2.5);
+    expect(divider(30, 10).out).toBe(1.25);
+    expect(divider(20, 10).out).toBeCloseTo(1.67, 2);
+    expect(parallel(4, 4)).toBe(2);
+    expect(dividerOk(10, 10)).toBe(false);
+    expect(dividerOk(10, 20)).toBe(true);
+    expect(formula(MAJORITY)).toBe('A·B + A·C + B·C');
+    expect(gateCount(MAJORITY)).toBe(4);
+    expect(formula([0, 0, 0, 0, 0, 0, 1, 1])).toBe('A·B');
+    expect(formula([1, 1, 1, 1, 0, 0, 0, 0])).toBe('¬A');
+    expect(formula([0, 0, 0, 0, 0, 0, 0, 0])).toBe('0');
+    expect(clockNs(5, false)).toBe(90);
+    expect(Math.round(mhz(90))).toBe(11);
+    expect(clockNs(5, true)).toBe(70);
+    expect(timingOk(8, false)).toBe(false);
+    expect(timingOk(8, true)).toBe(true);
+  });
+});

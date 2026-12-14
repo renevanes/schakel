@@ -3,6 +3,7 @@ import { readFileSync } from 'node:fs';
 import { nl } from '../src/content/nl';
 import { en } from '../src/content/en';
 import { CHIP_YEARS, DIEP_CHAPTER_ID, DIEP_LESSONS } from '../src/content/diep-lessen';
+import { VAK_LESSONS } from '../src/content/vak-lessen';
 import { pathItems, pathOf } from '../src/paths';
 import { coil, conducts, glow, isNpn, pencilMilliamp, pencilOhm, relayLamp, wiringGate } from '../src/diep-core';
 
@@ -25,10 +26,10 @@ describe('Nog dieper', () => {
     expect(DIEP_LESSONS.filter((l) => l.make).map((l) => l.slug)).toEqual(DIEP_LESSONS.slice(0, 3).map((l) => l.slug));
     expect(JSON.stringify(DIEP_LESSONS)).not.toMatch(/€|euro|prijs|winkel/i);
   });
-  it('is de laatste route van Computer bouwen', () => {
+  it('staat in Computer bouwen vlak voor de vakroute', () => {
     const p = pathOf('computer')!;
     for (const c of [nl, en]) expect(c.chapters.some((x) => x.id === DIEP_CHAPTER_ID)).toBe(true);
-    expect(pathItems(nl, p).slice(-DIEP_LESSONS.length).map((i) => i.href)).toEqual(DIEP_LESSONS.map((l) => '#' + l.slug));
+    expect(pathItems(nl, p).slice(-DIEP_LESSONS.length - VAK_LESSONS.length, -VAK_LESSONS.length).map((i) => i.href)).toEqual(DIEP_LESSONS.map((l) => '#' + l.slug));
     expect(readFileSync('src/main.ts', 'utf8')).toContain('renderDiepLesson(h)');
   });
   it('de proefjes rekenen eerlijk', () => {
