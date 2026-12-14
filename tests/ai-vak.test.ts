@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { AI_VAK_LESSONS } from '../src/content/ai-vak-lessen';
 import { AI_TECH_LESSONS } from '../src/content/ai-lessen';
-import { MATRIX_START, MATRIX_W, VALLEY_START, chainSlope, crossEntropy, descend, dot, layerParams, lossOk, matVec, matrixOk, mse, relu, scoreSlopes, softmax, valleyLoss, valleyOk } from '../src/ai-vak-core';
+import { ATT_Q, LINE_IMG, TINY_START, attOk, attend, convParams, convSize, convolve, kernelOk, tinyPass, tinyStep, MATRIX_START, MATRIX_W, VALLEY_START, chainSlope, crossEntropy, descend, dot, layerParams, lossOk, matVec, matrixOk, mse, relu, scoreSlopes, softmax, valleyLoss, valleyOk } from '../src/ai-vak-core';
 
 describe('vakroute Hoe AI werkt', () => {
   it('staat achteraan in Onder de motorkap, met niveauteksten op elke kaart', () => {
@@ -33,5 +33,21 @@ describe('vakroute Hoe AI werkt', () => {
     expect(mse([18], [20])).toBe(4);
     expect(lossOk([2, 1, 0])).toBe(false);
     expect(lossOk([5, 1, 0])).toBe(true);
+    const p0 = tinyPass(TINY_START);
+    expect([p0.y, p0.loss, p0.dw2, p0.dw1]).toEqual([6, 4, 8, 12]);
+    const s1 = tinyStep(TINY_START);
+    expect(s1.w1).toBeCloseTo(1.4); expect(s1.w2).toBeCloseTo(2.6);
+    expect(tinyPass(s1).loss).toBeCloseTo(0.1296);
+    expect(tinyPass({ w1: -1, w2: 3 }).dw1).toBe(0);
+    expect(convolve([[0, 0, 1, 1, 1]], [[-1, 1]])).toEqual([[0, 1, 0, 0]]);
+    expect(convSize(28, 5)).toBe(24); expect(convSize(28, 5, 2)).toBe(28);
+    expect(convParams(3, 1, 32)).toBe(320); expect(convParams(3, 64, 64)).toBe(36928);
+    expect(kernelOk([[0, 1, 0], [0, 1, 0], [0, 1, 0]])).toBe(true);
+    expect(kernelOk([[0, 0, 0], [0, 0, 0], [0, 0, 0]])).toBe(false);
+    expect(LINE_IMG).toHaveLength(5);
+    const a = attend(ATT_Q);
+    expect(a.weights.map((x) => +x.toFixed(2))).toEqual([0.14, 0.58, 0.28]);
+    expect(a.out.map((x) => +x.toFixed(2))).toEqual([2.87, 0.71]);
+    expect(attOk(ATT_Q)).toBe(false); expect(attOk([2, -1])).toBe(true);
   });
 });
