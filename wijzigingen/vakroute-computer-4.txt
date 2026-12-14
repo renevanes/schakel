@@ -1,1 +1,0 @@
-Vakroute Computer bouwen: twee nieuwe lessen op Technisch niveau, over een printplaat ontwerpen en over hoe chips met elkaar praten (UART, I2C en SPI), met rekenvoorbeelden, tekeningen, een proefje en vragen.

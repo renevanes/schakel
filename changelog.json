@@ -1,5 +1,12 @@
 [
   {
+    "version": "0.215",
+    "date": "2026-12-14",
+    "changes": [
+      "Vakroute Computer bouwen: twee nieuwe lessen op Technisch niveau, over een printplaat ontwerpen en over hoe chips met elkaar praten (UART, I2C en SPI), met rekenvoorbeelden, tekeningen, een proefje en vragen."
+    ]
+  },
+  {
     "version": "0.214",
     "date": "2026-12-14",
     "changes": [
