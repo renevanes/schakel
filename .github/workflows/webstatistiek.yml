@@ -31,11 +31,12 @@ jobs:
           if [ "$(echo "$list" | jq -r '.success')" != "true" ]; then
             echo "::error::Lijst ophalen lukt niet: $(echo "$list" | jq -c '.errors')"; exit 1
           fi
+          echo "Sites bij Cloudflare: $(echo "$list" | jq -c '[.result[] | {host, zone: .ruleset.zone_name}]')"
           site=$(echo "$list" | jq -c --arg h "$HOST" '[.result[] | select(.ruleset.zone_name == $h or .host == $h)][0] // empty')
           if [ -z "$site" ]; then
             made=$(curl -sS -X POST -H "$auth" -H 'Content-Type: application/json' "$api" --data "{\"host\":\"$HOST\",\"auto_install\":false}")
             if [ "$(echo "$made" | jq -r '.success')" != "true" ]; then
-              echo "::error::Aanmaken lukt niet: $(echo "$made" | jq -c '.errors')"; exit 1
+              echo "::warning::Aanmaken lukt niet ($(echo "$made" | jq -c '.errors')). Maak de site aan in het dashboard: Web Analytics, Add a site, $HOST."; exit 0
             fi
             site=$(echo "$made" | jq -c '.result')
             echo "::notice::Site $HOST aangemaakt."

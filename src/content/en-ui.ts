@@ -3328,4 +3328,6 @@ export const ui: Record<string, string> = {
   "Een ander toestel": "Another device",
   "Vlaams": "Flemish",
   "met internet": "needs internet",
+  "Schakel telt bezoeken met Cloudflare Web Analytics. Dat werkt zonder cookies en zonder iets op je toestel te bewaren. Het telt alleen hoeveel mensen een pagina openen, uit welk land en met wat voor toestel. Niet wie je bent.": "Schakel counts visits with Cloudflare Web Analytics. It works without cookies and without storing anything on your device. It only counts how many people open a page, from which country and with what kind of device. Not who you are.",
+  "Tel mijn bezoeken op dit toestel niet mee": "Do not count my visits on this device",
 };
