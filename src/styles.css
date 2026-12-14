@@ -1495,21 +1495,12 @@ button.badge:hover, button.badge[aria-expanded="true"] { border-color: var(--bra
 button.badge:focus-visible { outline: 3px solid var(--brand); outline-offset: 2px; }
 .tip-pop { position: absolute; z-index: 60; pointer-events: none; max-width: min(280px, calc(100vw - 16px)); background: var(--ink); color: var(--bg, #fff); border-radius: 10px; padding: 9px 12px; font-size: 0.875rem; line-height: 1.4; box-shadow: 0 6px 20px rgba(0,0,0,.25); display: grid; gap: 3px; }
 .tip-pop b { font-family: var(--display); }
+.tip-pop span { white-space: pre-line; }
 .tip-pop::before { content: ""; position: absolute; left: calc(var(--arrow, 50%) - 6px); width: 12px; height: 12px; background: inherit; transform: rotate(45deg); }
 .tip-pop.below::before { top: -5px; }
 .tip-pop.above::before { bottom: -5px; }
 
 /* Zo gaat de les: het overzicht op het voorblad (lessonOverview in lesson-kind.ts). Kort, zonder uitklappen. */
-.les-overview { display: grid; gap: 8px; }
-.les-overview h2 { margin: 0; font-size: 1.0625rem; }
-.les-overview ol { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); }
-.les-overview :is(button, a) { width: 100%; height: 100%; display: grid; grid-template-columns: auto auto 1fr; align-items: start; gap: 6px; text-align: left; padding: 8px 10px; border-radius: 12px; border: 1px solid var(--line); background: var(--surface); color: var(--ink); font: inherit; cursor: pointer; text-decoration: none; min-height: 44px; }
-.les-overview :is(button, a):hover { border-color: var(--brand); }
-.les-overview .ov-n { width: 20px; height: 20px; border-radius: 50%; display: grid; place-items: center; font: 800 0.6875rem var(--display); background: var(--brand); color: var(--brand-ink); }
-.les-overview :is(button, a) > svg { width: 20px; height: 20px; color: var(--brand); }
-.les-overview .ov-t { display: grid; min-width: 0; }
-.les-overview .ov-t b { font-size: 0.9375rem; line-height: 1.25; }
-.les-overview .ov-t small { color: var(--muted); font-size: 0.8125rem; line-height: 1.3; display: -webkit-box; -webkit-line-clamp: 2; line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
 
 /* Deelbare lesstappen en voorproefjes, ook met grote tekst op een smal scherm. */
 a.phase { text-decoration: none; }
@@ -1526,7 +1517,6 @@ a.phase { text-decoration: none; }
 @media (min-width: 900px) { .cover-description { grid-column: 1 / -1; } }
 .cover-description p { margin: 0; }
 
-.les-step-total { margin: 0; color: var(--muted); font-size: .9375rem; }
 [data-teaser-auto] { position: relative; }
 [data-teaser-auto] .teaser-pause {
   position: absolute; inset: 6px 6px auto auto; width: 44px; height: 44px; padding: 0;

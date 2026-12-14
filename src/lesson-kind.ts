@@ -1,5 +1,6 @@
 import { displaySwitch } from './display-menu';
 import { icon } from './icons';
+import { tipAttrs } from './tips';
 import { t } from './i18n';
 
 const kinds = {
@@ -110,20 +111,18 @@ export function lessonTop(home: string, title: string, bar: string, level = ''):
 }
 
 /**
- * Het overzicht op het voorblad van een les: de fasen op een rij, met wat erin zit (zoveel kaarten, bouwstappen of vragen).
- * Tikken op een fase brengt je meteen naar het begin ervan, net als in de fasenbalk.
+ * Hoe de les gaat, als één knopje naast duur en moeilijkheid op het voorblad (keuze Rene, 14 dec 2026).
+ * Het grote blok met vier tegels was in bijna elke les hetzelfde; de fasebalk in de les laat al zien waar je bent.
+ * Tik erop en je ziet de delen op een rij, met wat erin zit (zoveel kaarten, stappen of vragen).
  */
-export function lessonOverview(groups: PhaseGroup[], detail: Partial<Record<LessonKind, string>> = {}, href?: (n: number) => string, showSteps = false): string {
-  const count = (g: PhaseGroup): string => g.kind === 'uitleg' ? g.units + (g.units === 1 ? t(' kaart') : t(' kaarten')) : g.kind === 'vraag' ? g.units + (g.units === 1 ? t(' vraag') : t(' vragen')) :
-    g.kind === 'bouw' && g.units > 1 ? g.units + t(' bouwstappen') : g.kind === 'probeer' ? t('Op je scherm') : g.kind === 'test' ? t('Werkt het echt?') : g.kind === 'klaar' ? t('Wat je nu kunt') : '';
-  const total = groups.reduce((sum, group) => sum + group.units, 0);
-  const title = showSteps ? t('Lesoverzicht') : t('Zo gaat de les');
-  const top = showSteps ? '<p class="les-step-total"><b>' + total + (total === 1 ? t(' lesstap') : t(' lesstappen')) + '</b></p>' : '<h2>' + title + '</h2>';
-  return '<section class="les-overview" aria-label="' + title + '">' + top + '<ol>' + groups.map((g, n) => {
-    const link = href?.(g.target), tag = link ? 'a' : 'button';
-    return '<li><' + tag + ' class="kind-' + g.kind + '" ' + (link ? 'href="' + link.replace(/&/g, '&amp;') + '"' : 'type="button" data-strip="' + g.target + '"') + '><span class="ov-n">' + (n + 1) + '</span>' + icon(kinds[g.kind][0]) +
-      '<span class="ov-t"><b>' + g.label + '</b><small>' + (detail[g.kind] ?? (showSteps ? g.units + (g.units === 1 ? t(' stap') : t(' stappen')) : count(g))) + '</small></span></' + tag + '></li>';
-  }).join('') + '</ol></section>';
+export function lessonOverview(groups: PhaseGroup[], detail: Partial<Record<LessonKind, string>> = {}, showSteps = false): string {
+  const count = (g: PhaseGroup): string => showSteps ? g.units + (g.units === 1 ? t(' stap') : t(' stappen')) :
+    g.kind === 'uitleg' ? g.units + (g.units === 1 ? t(' kaart') : t(' kaarten')) : g.kind === 'vraag' ? g.units + (g.units === 1 ? t(' vraag') : t(' vragen')) :
+    g.kind === 'bouw' && g.units > 1 ? g.units + t(' bouwstappen') : g.kind === 'probeer' ? t('op je scherm') : g.kind === 'test' ? t('werkt het echt?') : g.kind === 'klaar' ? t('wat je nu kunt') : '';
+  const parts = groups.length === 1 ? t(' deel') : t(' delen');
+  const head = t('Zo gaat de les: ') + groups.length + parts;
+  const body = groups.map((g, n) => (n + 1) + '. ' + g.label + ' (' + (detail[g.kind] ?? count(g)) + ')').join('\n');
+  return '<li><button type="button" class="badge les-parts"' + tipAttrs(head, body) + '>' + icon('list') + '<span>' + groups.length + parts + '</span><span class="sr">' + head + '</span></button></li>';
 }
 
 /** Eén voorblad voor bouw-, programmeer- en kijklessen. Alleen lesinhoud verschilt. */
@@ -133,11 +132,14 @@ export function lessonCover(o: {
   technical?: string; options?: string; extra?: string; facts?: string; description?: string[];
   detail?: Partial<Record<LessonKind, string>>; showSteps?: boolean;
 }): string {
+  /* Duur, moeilijkheid en hoe de les gaat staan samen op één rij knopjes. */
+  const parts = lessonOverview(o.groups, o.detail, o.showSteps);
+  const facts = o.facts ? o.facts.replace(/<\/ul>$/, parts + '</ul>') : '<ul class="badges cover-facts">' + parts + '</ul>';
   return '<div class="les-cover"><div class="cover-intro stack"><div class="row pills">' + o.pills + '</div>' +
-    '<h1>' + o.title + '</h1>' + (o.facts ?? '') + (o.technical ?? '') + '<p class="lead">' + o.goal + '</p>' +
+    '<h1>' + o.title + '</h1>' + facts + (o.technical ?? '') + '<p class="lead">' + o.goal + '</p>' +
     '<p class="learn-line"><b>' + t('Dit leer je: ') + '</b>' + o.learn + '</p></div>' +
     '<div class="cover-media">' + o.media + '</div>' +
     (o.description?.length ? '<div class="cover-description">' + o.description.map(p => '<p>' + p + '</p>').join('') + '</div>' : '') +
     '<div class="row les-bar cover-start"><div class="pace-slot">' + o.pace + '</div><div class="cover-action">' + o.start + '</div></div></div>' +
-    lessonOverview(o.groups, o.detail, o.href, o.showSteps) + (o.options ? '<div class="cover-options stack">' + o.options + '</div>' : '') + (o.extra ?? '');
+    (o.options ? '<div class="cover-options stack">' + o.options + '</div>' : '') + (o.extra ?? '');
 }
