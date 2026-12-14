@@ -180,6 +180,41 @@ export function sceneReading(slug: string, s: State, out: Leds): { input:number;
     case 'program': return {input:Number(!!out.A0)+2*Number(!!out.A1),output:Number(!!out.D0)+2*Number(!!out.D1),line:''};
   }
 }
+/**
+ * Optellen als een som onder elkaar, zoals op papier (wens Rene, 14 dec 2026: het plaatje bij Proberen was te kaal).
+ * Bovenaan de waarde van elke kolom, dan A en B in enen en nullen, daarboven de één die doorschuift, en onder de streep de uitkomst.
+ * De uitkomst komt van de echte lampjes; de doorschuivende enen worden alleen getekend als ze met die uitkomst kloppen.
+ */
+export function sumColumns(slug: string, s: State, out: Leds): { width: number; a: number; b: number; carryIn: number; sub: boolean; result: number; carries: number[] } {
+  const kind = sceneKind(slug);
+  const width = kind === 'halfadd' || kind === 'fulladd' ? 1 : kind === 'carry' ? 2 : slug === 'rekenen-tot-255' ? 8 : 4;
+  const a = width === 1 ? Number(!!s.A) : num(s, 'A'), b = width === 1 ? Number(!!s.B) : num(s, 'B');
+  const carryIn = kind === 'fulladd' ? Number(!!s.C) : 0, sub = kind === 'calc' && !!s.M;
+  const result = sceneReading(slug, s, out)!.output;
+  const carries: number[] = [];
+  let c = carryIn;
+  for (let i = 0; i < width; i++) { carries.push(c); c = ((a >> i) & 1) + ((b >> i) & 1) + c > 1 ? 1 : 0; }
+  carries.push(c);
+  return { width, a, b, carryIn, sub, result, carries: sub || a + b + carryIn !== result ? [] : carries };
+}
+function columnSum(slug: string, kind: Kind, s: State, out: Leds): string {
+  const { width, a, b, sub, result, carries } = sumColumns(slug, s, out);
+  const cols = width + (sub ? 0 : 1), cw = Math.min(46, 268 / cols), right = 332, x = (i: number) => right - cw * (i + 0.5);
+  const row = (y: number, v: number, n: number, cls: string, key: string) => Array.from({ length: n }, (_, i) =>
+    '<text x="' + x(i) + '" y="' + y + '" class="' + cls + '"' + motionMark(key + i, (v >> i) & 1) + '>' + ((v >> i) & 1) + '</text>').join('');
+  const weights = Array.from({ length: cols }, (_, i) => '<text x="' + x(i) + '" y="38" class="sum-w">' + (1 << i) + '</text>').join('');
+  const carry = carries.map((c, i) => c && i < width ? '<g class="sum-c"' + motionMark('carry' + i, 1) + '><circle cx="' + x(i) + '" cy="58" r="9"/><text x="' + x(i) + '" y="63">1</text></g>' : '').join('');
+  const label = (y: number, text: string) => '<text x="20" y="' + y + '" class="sum-l">' + text + '</text>';
+  const value = (y: number, v: number, cls = 'sum-v') => '<text x="404" y="' + y + '" class="' + cls + '">' + v + '</text>';
+  const shown = sub ? result % (1 << width) : result;
+  return '<rect class="scene-shell" x="8" y="10" width="404" height="196" rx="15"/>' + weights +
+    (carry ? '<text x="20" y="63" class="sum-l small">' + t('onthoud') + '</text>' + carry : '') +
+    label(96, 'A') + row(96, a, width, 'sum-d', 'a') + value(96, a) +
+    label(128, (sub ? '− ' : '+ ') + 'B') + row(128, b, width, 'sum-d', 'b') + value(128, b) +
+    (kind === 'fulladd' && s.C ? '<text x="' + (x(0) + 22) + '" y="66" class="sum-l small">C</text>' : '') +
+    '<path class="sum-line" d="M' + (right - cw * cols - 4) + ' 142H' + (right + 4) + '"/>' +
+    label(176, '=') + row(176, shown, cols, 'sum-d sum-r', 'r') + value(176, shown, 'sum-v sum-r');
+}
 const skin = (slug: string, kind: Kind, s: State, out: Leds, floor: StairFloor, walk: Walk, gesture: Gesture, clockPreview: boolean): string => {
   const d=!!out.D1;
   switch (kind) {
@@ -230,15 +265,7 @@ const skin = (slug: string, kind: Kind, s: State, out: Leds, floor: StairFloor, 
         display(43,102,135,String(reading.input),'work')+display(241,102,135,String(reading.output),'screen')+
         '<text x="110.5" y="182" class="scene-caption">'+t('Werkbakje')+'</text><text x="308.5" y="182" class="scene-caption">'+t('Scherm')+'</text>';
     }
-    case 'halfadd': case 'fulladd': case 'carry': case 'calc': {
-      const {line,output}=sceneReading(slug,s,out)!;
-      const carrying=!!(out.K||out.H||out.C||out.C4||(!s.M&&out.C8));
-      return '<rect class="scene-shell" x="48" y="26" width="324" height="159" rx="15"/>'+
-        '<text x="210" y="57" class="scene-caption">'+line+'</text>'+
-        display(135,72,150,String(output))+
-        '<text x="210" y="163" class="scene-caption">'+t('Uitkomst op de lampjes')+'</text>'+
-        '<g class="carry-motion '+(carrying?'carrying':'')+'"'+motionMark('carry',carrying)+'><path class="scene-line" d="M103 94h-28m0 0 11-9m-11 9 11 9"/><circle cx="103" cy="94" r="13" class="scene-litFixed"/><text x="103" y="99" class="scene-caption scene-selected">1</text></g>';
-    }
+    case 'halfadd': case 'fulladd': case 'carry': case 'calc': return columnSum(slug,kind,s,out);
     case 'segments': {
       const shown = slug==='het-cijferblokje-zonder-chip' ? Number(!!s.A)+2*Number(!!s.B) : num(s,'A');
       return '<rect x="151" y="36" width="118" height="160" rx="18" class="scene-screen"/>'+

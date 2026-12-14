@@ -62,6 +62,7 @@ import { renderGame } from './games';
 import { renderExercises } from './exercises';
 import { leaveProefbord, onProefbord, renderProefbord, VARIANTS, type BoardSession } from './proefbord';
 import { lessonLabel, pathOfLesson } from './paths';
+import { markViewed, nextLessonAfter, nextUpNote, questionCounts, viewSummary } from './lesson-progress';
 import { leaveCode, renderCodeLab, renderCodeLesson } from './code';
 import { renderSamen } from './samen';
 import { renderGroups } from './groep';
@@ -73,6 +74,8 @@ import { termArt } from './term-art';
 import { wireTips } from './tips';
 import { stopSpeaking } from './speech';
 import { digitSvg, metaBadges, ioFigure, loopFigure, partStrip, predictFigure, readAloud, screenHero, storyFigure } from './visuals';
+import { proefCard } from './proberen';
+import { lampOrder, proefDone, proefHints, proevenFor, stepState } from './proberen-core';
 import { levelFor, lessonGuide, $, C, LED_CSS, VERSION, install, uiIcon, lessonById, linkTerms, partRow, rich, save, store, view } from './shared';
 import { lessonTermsSheet, newChipNote, priorKnowledge, renderGlossary, renderSearch, renderTerm, showTermHits, termSheet } from './begrippen';
 import { lang, setLang, t } from './i18n';
@@ -141,7 +144,7 @@ function controls(L: Lesson, st: State, out: Leds): string {
     return g.length ? '<div class="lampset"><span>' + name + ' = <b data-sum="' + k + '">' + lampSum(L, k, out) + '</b></span><div class="lamps">' + g.map(lamp).join('') + '</div></div>' : '';
   }).join('');
   return (inputs ? '<div class="inputs' + (press ? ' row' : '') + '">' + inputs + '</div>' : '') + sets +
-    '<div class="lamps">' + segs.map((p) => digitSvg(p.id, out)).join('') + leds.filter((p) => !numberOf(L, p.id)).map(lamp).join('') + '</div>' +
+    '<div class="lamps">' + segs.map((p) => digitSvg(p.id, out)).join('') + lampOrder(leds.filter((p) => !numberOf(L, p.id))).map(lamp).join('') + '</div>' +
     '<p class="say" aria-live="polite">' + L.say(st, out) + '</p>';
 }
 
@@ -215,6 +218,22 @@ function renderLesson(id: number, work?: 'real' | 'digital'): void {
   };
   /** Bij Klaar is de les af, ook als je niet meer op Les klaar tikt. */
   const finish = () => { if (store.done[L.slug]) return; const tw = twinOf(L.slug); if (tw) store.done[tw.slug] = true; lessonReward = earn('lesson', L.slug); };
+  /* De volgende les volgt het pad: na de laatste les van een hoofdstuk komt de eerste van het volgende. */
+  const after = nextLessonAfter(L.slug) ?? (next ? { href: '#les-' + next.id, title: next.title } : undefined);
+  /** Zo ver ben je: per fase welke schermen je al hebt gezien, en hoeveel vragen je hebt beantwoord. */
+  const progressCard = () => {
+    const parts = new Map<string, string[]>();
+    stops.forEach(stop => {
+      const phase = phases[stop.ph], name = PHASE_GROUP[phase];
+      if (!name || name === 'klaar') return;
+      const label = name === 'bouwen' && tour ? t('Bekijken') : PHASE_GROUP_NAME()[name], keys = parts.get(label) ?? [];
+      if (phase === 'bouw') L.steps.forEach((_, i) => keys.push(keyOf('bouw', i)!)); else keys.push(keyOf(phase, stop.th)!);
+      parts.set(label, keys);
+    });
+    const counts = questionCounts(L.slug, lessonQuestions);
+    if (store.done[L.slug] && counts.answered === counts.total) return '';
+    return viewSummary(L.slug, [...parts].map(([label, keys]) => ({ label, keys })), counts, hrefFor(stops.findIndex(stop => phases[stop.ph] === 'verder')));
+  };
   const buildAt = phases.indexOf(built && !tour ? 'bouw' : 'probeer');
   const partNames = L.parts.length ? benchList(L) : "";
   const scene = sceneKind(L.slug);
@@ -240,6 +259,33 @@ function renderLesson(id: number, work?: 'real' | 'digital'): void {
       reducedMotion() ? t('Volgende voorbeeldstap') : t('Stop het voorbeeld')) + '</button>' +
     (exampleIndex >= 0 ? '<span role="status" class="note">'+t('Stap ')+(exampleIndex+1)+t(' van ')+example.length+'</span>' : '') + '</div>' : '';
 
+  /* De proeven in de fase Proberen: één tegelijk, met Doe, Wat je ziet en Waarom. */
+  const proeven = proevenFor(L.slug), proefOpen = new Set<number>();
+  let proefAt = 0, proefTimer: ReturnType<typeof setTimeout> | undefined, proefJust = false, proefRest: State[] = [];
+  /** Stop met afspelen. De standen die nog kwamen, gaan meteen: zo blijft er geen knop half ingedrukt staan. */
+  const stopProef = () => {
+    clearTimeout(proefTimer); proefTimer = undefined;
+    for (const step of proefRest.splice(0)) setState(stepState(L, step, st));
+  };
+  /** Is de proef van nu gelukt? Dan komen Wat je ziet en Waarom erbij. */
+  const checkProef = (): boolean => {
+    if (phases[ph] !== 'probeer' || !proeven.length || proefOpen.has(proefAt) || !proefDone(L, proeven[proefAt], st, leds)) return false;
+    proefOpen.add(proefAt); proefJust = true; return true;
+  };
+  /** Laat het zien: de standen van de proef om de beurt, zodat je ziet wat er verandert. */
+  const playProef = () => {
+    stopProef(); clearExample();
+    proefRest = [...proeven[proefAt]?.zet ?? []];
+    const wait = Math.max(60, Math.min(650, 4000 / Math.max(1, proefRest.length)));
+    /* Speel de proef helemaal af, ook als hij halverwege al gelukt is: een knop die even ingedrukt wordt, moet ook weer los. */
+    const next = () => {
+      const step = proefRest.shift();
+      if (!step || !card.isConnected || phases[ph] !== 'probeer') { proefTimer = undefined; proefRest = []; return; }
+      setState(stepState(L, step, st)); render('[data-proef-show]');
+      proefTimer = proefRest.length ? setTimeout(next, reducedMotion() ? 0 : wait) : undefined;
+    };
+    next();
+  };
   const scenePanel = (out: Leds) => lessonScene(L,st,out,sam.floor,sam.walk,true,sam.gesture,sam.arrived);
   const sceneControls = (out: Leds) => scene === 'stairs' ?
     scenePanel(out) :
@@ -255,7 +301,7 @@ function renderLesson(id: number, work?: 'real' | 'digital'): void {
   let workPref = work, digital = work === 'digital' || (!work && !built), onlineMode: 'bouw' | 'speel' = 'bouw', editExtra = false, pbHost: HTMLElement | null = null, pbOn = '', session: BoardSession | undefined;
   const keyOf = (p: Phase, i = 0) => p === 'doel' ? undefined : stepKey(p, p === 'bouw' || p === 'theorie' ? i : undefined);
   const links = useLessonLinks('les-' + id, address => {
-    clearExample(); sam.cancel(); stopSpeaking();
+    clearExample(); stopProef(); sam.cancel(); stopSpeaking();
     applyAddress(address); render(undefined, true); window.scrollTo(0, 0);
     const heading = card.querySelector<HTMLElement>('h1, h2, .count');
     if (heading) { heading.tabIndex = -1; heading.focus({ preventScroll: true }); }
@@ -316,7 +362,7 @@ function renderLesson(id: number, work?: 'real' | 'digital'): void {
           pace: theoryItems.length && !canResume ? paceChoice(pace(), built && !tour ? t('Meteen bouwen') : t('Meteen proberen')) : '',
           start: canResume ? '<p class="resume-at">' + t('Je was bij: ') + '<b>' + resumeLabel() + '</b></p><button class="btn primary" type="button" data-resume>' + icon('play') + t('Ga verder') + '</button><button class="link restart" type="button" data-go="1">' + icon('again') + t('Begin de les opnieuw') + '</button>' :
             '<button class="btn primary" type="button" data-go="1">' + icon('play') + (store.done[L.slug] ? t('Doe de les opnieuw') : t('Start de les')) + '</button>',
-          groups, href: hrefFor, extra: realWorldCard(L) +
+          groups, href: hrefFor, extra: progressCard() + realWorldCard(L) +
             (videos[L.slug] && lang === 'nl' ? '<details class="card fold vid"><summary>' + t('Bekijk de video') + ' · ' + videos[L.slug].seconds + ' s</summary><video controls playsinline preload="none" poster="' + videos[L.slug].poster + '" src="' + videos[L.slug].src + '"></video></details>' : ''),
         });
       }
@@ -336,10 +382,10 @@ function renderLesson(id: number, work?: 'real' | 'digital'): void {
           return '<h2>' + t('Doe het naast je scherm') + '</h2><p>' + (physical[L.play ?? ''] ?? L.tryText) +
             '</p>' + (L.play === 'computer' && real ? '<a class="btn" href="#les-' + real.id + '?werk=real">' + real.title + '</a>' : '') + nav(t('Verder'));
         }
-        return '<h2>' + t('Probeer het eerst') + '</h2>' + (scene ?
-          sceneControls(out) + exampleControls() + '<p>' + rich(L.tryText) + '</p><button class="link scene-board-link" type="button" aria-expanded="' + sceneBoard +
+        return '<h2>' + t('Probeer het eerst') + '</h2>' + (proeven.length ? proefCard(L, proeven, proefAt, proefOpen, rich) : '') + (scene ?
+          sceneControls(out) + (proeven.length ? '' : exampleControls() + '<p>' + rich(L.tryText) + '</p>') + '<button class="link scene-board-link" type="button" aria-expanded="' + sceneBoard +
           '" aria-controls="stage" data-scene-board>' + (sceneBoard ? t('Verberg het prikbord') : t('Bekijk ook het prikbord')) + '</button>' :
-          '<p>' + rich(L.tryText) + '</p>' + (L.play === 'bits' ? '<div class="card stack" id="bits"></div>' : L.play === 'board' ? '<div class="card stack" id="board"></div>' : L.play === 'computer' ? '<div class="card stack" id="computer"></div>' : '<div class="card stack">' + controls(L, st, out) + '</div>')) + nav(t('Verder'));
+          (proeven.length ? '' : '<p>' + rich(L.tryText) + '</p>') + (L.play === 'bits' ? '<div class="card stack" id="bits"></div>' : L.play === 'board' ? '<div class="card stack" id="board"></div>' : L.play === 'computer' ? '<div class="card stack" id="computer"></div>' : '<div class="card stack">' + controls(L, st, out) + '</div>')) + nav(t('Verder'));
       case 'voorspel': {
         const p = L.predict, answered = predicted !== null;
         return '<h2>' + t('Wat denk jij?') + '</h2>' + predictFigure(L, answered) + questionSlot() +
@@ -378,7 +424,7 @@ function renderLesson(id: number, work?: 'real' | 'digital'): void {
       case 'verder': {
         const lvl = (n: 1 | 2) => L.deeper.filter((d) => d.level === n).map((d) => '<details><summary>' + d.h + '</summary><p>' + d.p + '</p></details>').join('');
         const chapter = C.chapters.find((c) => c.id === L.chapter)!, inChapter = C.lessons.filter((l) => l.chapter === L.chapter);
-        return lessonReward + reviewSlot() + '<h2>' + t('Verder, als je wilt') + '</h2><p class="note">' + t('Je bent klaar met deze les. Alles hieronder is extra.') + '</p>' +
+        return lessonReward + nextUpNote(after) + reviewSlot() + '<h2>' + t('Verder, als je wilt') + '</h2><p class="note">' + t('Je bent klaar met deze les. Alles hieronder is extra.') + '</p>' +
           (inChapter.every((l) => store.done[l.slug]) ? '<div class="card stack safe"><h3>' + t('Hoofdstuk ') + chapter.title + t(' is klaar') + '</h3><p>' + t('Je hebt alle ') + inChapter.length + t(' lessen van dit hoofdstuk gedaan. Bij ') + '<a href="#voortgang">' + t('Mijn voortgang') + '</a>' + t(' zie je wat je al kunt.') + '</p></div>' : '') +
           '<a class="btn" href="#oefenen-' + L.id + '">' + icon('chat') + t('Oefen 3 vragen') + '</a>' + practiceCard(L) + selfBuildCard(L) + rekenCard(L) +
           (onProefbord(L) ? '<div class="card stack"><h3>' + t('Wat als je iets verandert?') + '</h3><p class="note">' + t('Open deze schakeling op het proefbord. Verschuif een draadje, draai een lampje om of haal een stroomrem weg. Schakel laat zien wat er dan gebeurt en waarom.') + '</p>' +
@@ -390,7 +436,8 @@ function renderLesson(id: number, work?: 'real' | 'digital'): void {
           (L.parts.length ? '<details class="card fold"><summary>' + t('Dit heb je nodig') + '</summary><ul class="need">' + L.parts.map(([p, n]) => partRow(p, n)).join('') + '</ul><p class="note">' + t('Richtprijzen. De oudste prijs is nagekeken op ') + C.checked + '.</p><div class="row" style="margin-top:10px"><button class="btn" type="button" data-order>' + t('Zet op mijn bestellijst') + '</button></div></details>' : '') +
           (projects.some(p => p.lessons.at(-1) === L.slug) ? '<a class="btn" href="#werktafel-' + projects.find(p => p.lessons.at(-1) === L.slug)!.key + '-1">' + t('Test je bouwwerk met vier proeven') + '</a>' : '') +
           '<details class="card fold"><summary>' + t('Voor de begeleider') + '</summary><p>' + L.coach + '</p></details>' +
-          '<div class="row">' + (next ? '<a class="btn primary" href="#les-' + next.id + '">' + t('Volgende les: ') + next.title + '</a>' : '<a class="btn primary" href="#leren">' + t('Terug naar de lessen') + '</a>') + '</div>';
+          /* Meteen door naar de volgende les, met Terug ernaast, in de vaste balk onderin (wens Rene, 14 dec 2026). */
+          '<div class="row"><button class="btn" type="button" data-go="-1">' + icon('back') + t('Terug') + '</button><button class="btn primary" type="button" data-go="next">' + icon('next') + (after ? t('Volgende les') : t('Terug naar het pad')) + '</button></div>';
       }
     }
   }
@@ -402,11 +449,13 @@ function renderLesson(id: number, work?: 'real' | 'digital'): void {
       const set = L.predict.set;
       for (const x of set ? (Array.isArray(set) ? set : [set]) : []) setState({ ...x });
     }
+    checkProef();
     const live = phase !== 'bouw' || step === last;
     const out: Leds = built && live ? leds : {};
     groups.forEach(g => { g.skip = stops.every((stop, n) => n < g.target || unitStart(n) >= g.start + g.units || isSkipped(stop)); });
     links.update(currentKey() ?? (phase === 'doel' && workPref ? 'voorblad' : undefined), workPref, replace);
     remember();
+    { const key = keyOf(phase, phase === 'theorie' ? th : step); if (key) markViewed(L.slug, key); }
     $('#phase-slot').innerHTML = phase === 'doel' ? '' : phaseBar(groups, position(), t('In deze les'), hrefFor);
     const modesRoot = $('#lesson-modes');
     if (working() && !modesRoot.children.length) {
@@ -442,6 +491,8 @@ function renderLesson(id: number, work?: 'real' | 'digital'): void {
       },
     });
     highlightMotion(card, before);
+    if (phase === 'probeer' && proeven.length && !proefOpen.has(proefAt)) for (const id of proefHints(L, proeven[proefAt], st)) card.querySelectorAll('[data-in="' + id + '"]').forEach(el => el.classList.add('proef-hint'));
+    if (proefJust) { proefJust = false; card.querySelector('[data-proef]')?.scrollIntoView({ block: 'nearest', behavior: reducedMotion() ? 'auto' : 'smooth' }); }
     if (phase === 'bouw' && !digital) {
       card.querySelectorAll<HTMLInputElement>('.todo input').forEach((input, n) => {
         input.checked = !!checks.get(step)?.has(n);
@@ -490,7 +541,7 @@ function renderLesson(id: number, work?: 'real' | 'digital'): void {
   let lastMode: Phase | null = null;
   /** Ga d stops verder in de strook. Bij Snel sla je overgeslagen uitleg over, tenzij je zelf in de strook tikt. */
   const go = (d: number, exact = false) => {
-    clearExample(); sam.cancel(); stopSpeaking();
+    clearExample(); stopProef(); sam.cancel(); stopSpeaking();
     let i = here() + d;
     if (!exact) while (d && i > 0 && i < stops.length - 1 && isSkipped(stops[i])) i += Math.sign(d);
     i = Math.max(0, Math.min(stops.length - 1, i));
@@ -511,8 +562,16 @@ function renderLesson(id: number, work?: 'real' | 'digital'): void {
     if (d.strip) go(+d.strip - here(), true);
     else if (d.pace) { setPace(d.pace === 'snel' ? 'snel' : 'rustig'); render(); }
     else if ('jump' in d) { go(stops.findIndex(stop => stop.ph === buildAt) - here(), true); }
+    else if (d.go === 'next') location.hash = after ? after.href : '#pad-' + path.key;
     else if (d.go) go(+d.go);
     else if (d.view && stage) { if (d.view === 'top') stage.viewTop(); else stage.viewAll(); }
+    else if ('proefShow' in d) playProef();
+    else if ('proefSeen' in d) { proefOpen.add(proefAt); proefJust = true; render(); }
+    else if ('proefNext' in d || d.proefGo) {
+      stopProef(); proefAt = d.proefGo ? +d.proefGo : Math.min(proeven.length - 1, proefAt + 1); render();
+      card.querySelector<HTMLElement>('[data-proef]')?.scrollIntoView({ block: 'nearest' });
+      card.querySelector<HTMLElement>('.proef-kop')?.setAttribute('tabindex', '-1'); card.querySelector<HTMLElement>('.proef-kop')?.focus({ preventScroll: true });
+    }
     else if ('scenePlay' in d) {
       if (exampleIndex >= 0 && !reducedMotion()) { clearExample(); render('[data-scene-play]'); }
       else showExample();
@@ -531,7 +590,7 @@ function renderLesson(id: number, work?: 'real' | 'digital'): void {
       setState({ ...st, [k]: true }); render(k);
       tapTimer = window.setTimeout(() => { setState({ ...st, [k]: false }); render(k); }, 300);
     }
-    else if (d.in) { clearExample(); setState({ ...st, [d.in]: !st[d.in] }); render(d.in); }
+    else if (d.in) { clearExample(); stopProef(); setState({ ...st, [d.in]: !st[d.in] }); render(d.in); }
     else if (d.step) { const n = step + +d.step; if (n < 0) go(-1); else if (n > last) go(1); else { step = n; render(); card.querySelector<HTMLElement>('.count')?.scrollIntoView({block:'nearest'}); card.querySelector<HTMLButtonElement>('[data-step="1"]')?.focus({preventScroll:true}); } }
     else if (d.test === 'yes') { buildReward=earn('build',L.slug); go(1); }
     else if (d.test === 'no') { helpAt = 0; render(); }
@@ -560,6 +619,7 @@ function renderLesson(id: number, work?: 'real' | 'digital'): void {
         if (after) highlightMotion(after, before);
       }
     }
+    if (checkProef()) { render(); return; }
     if (lit === shown) return;
     shown = lit;
     card.querySelectorAll<HTMLElement>('[data-led]:not(#pb-ed [data-led])').forEach((el) => el.classList.toggle('on', !!out[el.dataset.led!]));

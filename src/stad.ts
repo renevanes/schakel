@@ -89,8 +89,8 @@ export function districtSvg(d: District): string {
     poly([pt(u0, v0, -6), pt(u1, v0, -6), pt(u1, v1, -6), pt(u0, v1, -6)], 'ground-edge') + poly(corners, 'ground') + streets + order.map(building).join('') + d.plots.filter((p) => p.next).map(pin).join('') + '</svg>';
 }
 
-/** Uitleg bij de kaart: wat de vier soorten gebouwen betekenen. */
+/** Uitleg bij de kaart: wat de soorten gebouwen betekenen. */
 export function cityLegend(): string {
   const item = (cls: string, label: string): string => '<li><span class="legend-sw ' + cls + '" aria-hidden="true"></span>' + label + '</li>';
-  return '<ul class="city-legend">' + item('st-nieuw', statusName('nieuw')) + item('st-bezig', statusName('bezig')) + item('st-klaar', statusName('klaar')) + item('st-gebouwd', statusName('gebouwd') + t(' (lamp op het dak)')) + item('is-next', t('Volgende les')) + '</ul>';
+  return '<ul class="city-legend">' + item('st-nieuw', statusName('nieuw')) + item('st-bezig', statusName('bezig')) + item('st-bekeken', statusName('bekeken')) + item('st-klaar', statusName('klaar')) + item('st-gebouwd', statusName('gebouwd') + t(' (lamp op het dak)')) + item('is-next', t('Volgende les')) + '</ul>';
 }

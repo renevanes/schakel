@@ -1,5 +1,26 @@
 [
   {
+    "version": "0.224",
+    "date": "2026-12-14",
+    "changes": [
+      "Aan het eind van elke les ga je met Volgende les meteen door naar de les die in het pad hierna komt, met Terug ernaast.",
+      "De vragen in een les kun je overslaan. De les staat dan op Bekeken, met hoeveel vragen nog open staan, en je maakt ze later.",
+      "Op het voorblad van een les zie je onder Zo ver ben je welke delen je al hebt bekeken en hoeveel vragen je hebt beantwoord.",
+      "Bij Mijn voortgang staat onder Nog af te maken welke lessen je hebt bekeken maar nog niet af hebt.",
+      "In een programmeerles kun je na het nakijken toch verder als het nog niet lukt."
+    ]
+  },
+  {
+    "version": "0.223",
+    "date": "2026-12-14",
+    "changes": [
+      "Proberen gaat nu stap voor stap: elke les heeft twee tot vier kleine proeven, met wat je doet, wat je ziet en waarom het zo werkt.",
+      "Bij elke proef laat Laat het zien de proef voor je zien, en de knop die je moet omzetten licht op.",
+      "Bij de optellessen toont de tekening de som onder elkaar, zoals op papier, met de enen die doorschuiven.",
+      "De uitkomstlampjes staan nu in dezelfde volgorde als de vakjes, met de grootste waarde links."
+    ]
+  },
+  {
     "version": "0.222",
     "date": "2026-12-14",
     "changes": [
