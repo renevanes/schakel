@@ -168,3 +168,5 @@ ul.ai-calc { list-style: none; padding-left: 0; }
 .ai-tokens .tok.t1 { background: color-mix(in srgb, var(--brand) 25%, transparent); }
 .ai-tokens .tok.t2 { background: color-mix(in srgb, var(--hl) 35%, transparent); }
 .ai-tokens .tok.t3 { background: color-mix(in srgb, var(--ok) 25%, transparent); }
+/* Op een smal scherm passen tabellen met veel kolommen (Lagen van neuronen) zonder zijwaarts te schuiven. */
+@media (max-width: 400px) { .ai-table { font-size: 13px; } .ai-table th, .ai-table td { padding: 3px 2px; } }

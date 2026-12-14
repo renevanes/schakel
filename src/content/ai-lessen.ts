@@ -8,6 +8,7 @@ import { AI_NIVEAUS } from './ai-niveaus';
 import { AI_START, AI_VERHAAL_LESSONS } from './ai-verhaal';
 import { AI_OMJEHEEN_LESSONS } from './ai-omjeheen';
 import { AI_STAP_LESSONS } from './ai-stap-lessen';
+import { AI_VERDIEPING } from './ai-verdieping';
 export { AI_START };
 
 /** Het hoofdstuk van het pad. Bouwlessen met dit hoofdstuk (zoals Het neuron) staan tussen de kijklessen in. */
@@ -318,7 +319,7 @@ const AI_CONTENT: PcLesson[] = [
     goal: ['Zie hoe een AI een plaatje leest als getallen, en met gewichten een patroon zoekt.', 'See how an AI reads a picture as numbers, and looks for a pattern with weights.'],
     learn: ['Een plaatje is een rij getallen; een neuron met een gewicht per puntje zoekt een patroon.', 'A picture is a row of numbers; a neuron with a weight per dot looks for a pattern.'],
     cards: [
-      { h: ['Een plaatje is getallen', 'A picture is numbers'], p: ['Een foto bestaat uit puntjes (pixels). Elk puntje is een getal: hoe licht het is. Een foto van je telefoon heeft miljoenen puntjes, elk met drie getallen voor rood, groen en blauw. Een AI ziet geen kat, hij ziet een enorme rij getallen.', 'A photo is made of dots (pixels). Each dot is a number: how bright it is. A photo from your phone has millions of dots, each with three numbers for red, green and blue. An AI does not see a cat, it sees a huge row of numbers.'] },
+      { h: ['Van getallen naar vormen', 'From numbers to shapes'], p: ['In de vorige les zag je dat een plaatje voor een computer een rij getallen is: één per puntje (pixel), of drie bij kleur. Een AI ziet dus geen kat, maar een enorme rij getallen. De vraag in deze les is: hoe vindt een neuron in die getallen een vorm, zoals een streep?', 'In the previous lesson you saw that for a computer a picture is a row of numbers: one per dot (pixel), or three for colour. So an AI does not see a cat, but a huge row of numbers. The question in this lesson is: how does a neuron find a shape in those numbers, like a line?'] },
       { h: ['Een gewicht per puntje', 'A weight per dot'], p: ['Een neuron dat een staande streep zoekt, geeft de puntjes in het midden een plus en de puntjes ernaast een min. Staat er een staande streep, dan is de som hoog en zegt hij ja. Staan er puntjes naast, dan trekken die de som omlaag. Zo’n patroon van gewichten heet een filter.', 'A neuron that looks for an upright line gives the dots in the middle a plus and the dots next to them a minus. If there is an upright line, the sum is high and it says yes. Dots next to it pull the sum down. A pattern of weights like this is called a filter.'] },
       { h: ['Van streepje tot kat', 'From line to cat'], p: ['De eerste laag van een beeldherkenner vindt streepjes en randjes. De volgende laag zet streepjes samen tot vormen, zoals een rondje of een punt. Nog een laag verder worden dat ogen, oren en een snuit, en daarna een kat. Niemand vertelde welke patronen: het netwerk leerde ze zelf uit duizenden foto’s.', 'The first layer of an image recogniser finds lines and edges. The next layer combines lines into shapes, like a circle or a point. A layer further those become eyes, ears and a snout, and then a cat. Nobody said which patterns: the network learned them itself from thousands of photos.'] },
     ],
@@ -643,6 +644,8 @@ const MAIN = [
 /* Teksten per niveau uit ai-niveaus.ts; wat hier al staat, wint. */
 for (const l of AI_CONTENT) for (const [i, lv] of Object.entries(AI_NIVEAUS[l.slug] ?? {})) { const c = l.cards[+i]; if (c) c.levels = { ...lv, ...c.levels }; }
 const ALL = [...AI_VERHAAL_LESSONS, ...AI_CONTENT, ...AI_STAP_LESSONS, ...AI_OMJEHEEN_LESSONS];
+/* Extra uitlegkaarten (keuze Rene, 14 dec 2026): achter de kaarten die er al waren. */
+for (const l of ALL) l.cards.push(...(AI_VERDIEPING[l.slug] ?? []));
 const get = (slugs: string[]): PcLesson[] => slugs.map((slug) => ALL.find((l) => l.slug === slug)!);
 export const AI_MAIN_LESSONS = get(MAIN);
 export const AI_TECH_LESSONS = get(TECH);

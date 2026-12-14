@@ -1,0 +1,112 @@
+/**
+ * Tekeningen bij de extra uitlegkaarten van Hoe AI werkt (content/ai-verdieping.ts). Ze komen achter de tekeningen
+ * die de les al had, net als de kaarten zelf.
+ */
+import { tx } from './term-art';
+import { lang } from './i18n';
+
+type Words = readonly [nl: string, en: string];
+type Art = readonly [caption: Words, svg: string];
+const L = (nl: string, en: string): string => (lang === 'en' ? en : nl);
+const box = (x: number, y: number, w: number, h: number, cls = 'code'): string => '<rect x="' + x + '" y="' + y + '" width="' + w + '" height="' + h + '" rx="5" class="' + cls + '"/>';
+const arrow = (x1: number, y1: number, x2: number, y2: number): string => '<path d="M' + x1 + ' ' + y1 + 'L' + x2 + ' ' + y2 + '" class="arrow"/>';
+const line = (x1: number, y1: number, x2: number, y2: number, cls = 'synapse'): string => '<path d="M' + x1 + ' ' + y1 + 'L' + x2 + ' ' + y2 + '" class="' + cls + '"/>';
+const code = (x: number, y: number, s: string, cls = 'small'): string => tx(x, y, s, 'mid codetx ' + cls);
+const dot = (x: number, y: number, cls = 'hot', r = 5): string => '<circle cx="' + x + '" cy="' + y + '" r="' + r + '" class="' + cls + '"/>';
+const bar = (x: number, h: number, label: string, hl = false, w = 26): string => '<rect x="' + x + '" y="' + (98 - h) + '" width="' + w + '" height="' + h + '" rx="3" class="bar ' + (hl ? 'strong' : 'weak') + '"/>' + tx(x + w / 2, 112, label, 'mid tiny');
+const grid = (x: number, y: number, rows: string[], s = 12): string => rows.map((r, i) => [...r].map((c, j) => '<rect x="' + (x + j * s) + '" y="' + (y + i * s) + '" width="' + (s - 1) + '" height="' + (s - 1) + '" rx="1.5" class="pixel ' + (c === '1' ? 'on' : 'off') + '"/>').join('')).join('');
+const face = (x: number, y: number, r = 22): string => '<circle cx="' + x + '" cy="' + y + '" r="' + r + '" class="w"/>' + dot(x - r * 0.35, y - r * 0.2, 'hot', 2.5) + dot(x + r * 0.35, y - r * 0.2, 'hot', 2.5) + '<path d="M' + (x - r * 0.4) + ' ' + (y + r * 0.35) + 'q' + r * 0.4 + ' ' + r * 0.3 + ' ' + r * 0.8 + ' 0" class="w"/>';
+const tree = (x: number, y: number): string => '<path d="M' + x + ' ' + (y + 30) + 'V' + (y + 10) + '" class="w"/><circle cx="' + x + '" cy="' + y + '" r="14" class="part"/>';
+
+export const AI_VERDIEPING_ART: Record<string, Art[]> = {
+  'ai-verhaal-overal': [
+    [['Je gezicht wordt een rij getallen. Lijkt de nieuwe rij genoeg op de bewaarde, dan gaat de telefoon open.', 'Your face becomes a row of numbers. If the new row is close enough to the stored one, the phone unlocks.'],
+      face(36, 60) + arrow(64, 60, 84, 60) + box(88, 44, 96, 32) + code(136, 64, '0,3 1,2 −0,7 …', 'tiny') + arrow(188, 60, 204, 60) + '<rect x="208" y="40" width="24" height="40" rx="5" class="screen"/>' + tx(220, 66, '✓', 'mid tiny ok')],
+    [['Een vergissing bij een filmpje maakt weinig uit, bij een medicijn wel.', 'A mistake with a video hardly matters, with a medicine it does.'],
+      '<rect x="20" y="30" width="80" height="54" rx="6" class="screen"/>' + tx(60, 62, L('ondertitel', 'subtitle'), 'mid tiny') + tx(60, 104, L('klein', 'small'), 'mid tiny') +
+      '<rect x="150" y="40" width="64" height="30" rx="15" class="part"/><path d="M182 40V70" class="w"/>' + tx(182, 104, L('groot', 'big'), 'mid tiny bad')],
+  ],
+  'ai-verhaal-van-schakelaar-tot-neuron': [
+    [['Koud 1, regen 0, wind 1: samen 2. Dat is genoeg, dus jas aan.', 'Cold 1, rain 0, wind 1: together 2. That is enough, so coat on.'],
+      [[L('koud', 'cold'), '1'], [L('regen', 'rain'), '0'], [L('wind', 'wind'), '1']].map(([n, v], i) => tx(10, 30 + i * 30, n + ' ' + v, 'tiny') + line(70, 26 + i * 30, 146, 60, v === '1' ? 'w hot' : 'w fine')).join('') +
+      '<circle cx="164" cy="60" r="20" class="part"/>' + tx(164, 65, '2 ≥ 2', 'mid tiny') + arrow(186, 60, 202, 60) + tx(220, 65, L('jas', 'coat'), 'mid tiny ok')],
+    [['Een chatbot is hetzelfde sommetje, maar dan miljoenen keren in lagen achter elkaar.', 'A chatbot is the same little sum, but millions of times in layers one after another.'],
+      Array.from({ length: 5 }, (_, c) => Array.from({ length: 5 }, (_, r) => dot(30 + c * 45, 20 + r * 20, c % 2 ? 'neuron' : 'neuron fire', 6)).join('')).join('')],
+  ],
+  'ai-verhaal-jouw-reis': [
+    [['Van één neuron, via een netwerk en een chatbot, naar je eigen getrainde netwerk.', 'From one neuron, via a network and a chatbot, to your own trained network.'],
+      '<path d="M20 90 C70 90 70 30 120 30 S170 90 220 60" class="w dash"/>' + [[20, 90, '1'], [86, 52, '2'], [152, 52, '3'], [220, 60, '★']].map(([x, y, s]) => dot(x as number, y as number, 'neuron fire', 12) + tx(x as number, (y as number) + 4, s as string, 'mid tiny')).join('')],
+    [['Elk scherm één stap: wat het is, een voorbeeld en wat het betekent.', 'Each screen one step: what it is, an example and what it means.'],
+      ['?', '2 + 1', '→'].map((s, i) => box(18 + i * 74, 34, 60, 52, i === 1 ? 'code' : 'chip') + tx(48 + i * 74, 66, s, 'mid small ' + (i === 1 ? 'codetx' : 'chiptx'))).join('')],
+  ],
+  'ai-leer-een-cijfer': [
+    [['Tel de vakjes die verschillen. Het voorbeeld met de minste verschillen wint.', 'Count the squares that differ. The example with the fewest differences wins.'],
+      grid(14, 30, ['00100', '01100', '00100', '00100', '01110'], 11) + tx(130, 50, '≠ 2', 'mid small ok') + grid(160, 30, ['00100', '00100', '00100', '00100', '00100'], 11) + tx(130, 90, L('2 vakjes', '2 squares'), 'mid tiny')],
+    [['Alle enen staan rechtop. Een schuine 1 lijkt dan op losse vakjes meer op een 0.', 'All ones stand upright. A slanted 1 then looks more like a 0 square by square.'],
+      grid(14, 30, ['00001', '00010', '00100', '01000', '10000'], 11) + tx(110, 66, '→ 0 ?', 'mid small bad') + grid(160, 30, ['01110', '10001', '10001', '10001', '01110'], 11)],
+  ],
+  'ai-wat-is-ai': [
+    [['Een regel vangt gr4tis niet, een geleerd model wel.', 'A rule misses fr3e, a learned model catches it.'],
+      '<rect x="14" y="26" width="90" height="60" rx="6" class="paper"/>' + tx(59, 50, L('gr4tis!', 'fr3e!'), 'mid small') + tx(59, 72, L('klik hier', 'click here'), 'mid tiny') + arrow(110, 56, 136, 56) +
+      box(140, 34, 86, 44, 'chip') + tx(183, 61, L('spam 97%', 'spam 97%'), 'mid tiny chiptx')],
+    [['Een model leert met het antwoord erbij, zonder antwoord, of door te proberen en punten te krijgen.', 'A model learns with the answer attached, without an answer, or by trying and getting points.'],
+      tx(40, 26, L('met label', 'labelled'), 'mid tiny') + dot(26, 60, 'hot') + tx(46, 64, '✓', 'tiny ok') + dot(30, 84, 'neuron') + tx(50, 88, '✗', 'tiny bad') +
+      tx(120, 26, L('groepjes', 'groups'), 'mid tiny') + '<circle cx="104" cy="66" r="16" class="w dash"/><circle cx="138" cy="74" r="14" class="w dash"/>' + dot(100, 62) + dot(108, 70) + dot(136, 72, 'neuron') + dot(142, 78, 'neuron') +
+      tx(200, 26, L('beloning', 'reward'), 'mid tiny') + tx(200, 72, '+1 ★', 'mid small ok')],
+  ],
+  'ai-oefenen-en-toetsen': [
+    [['De oefenscore stijgt door, de toetsscore zakt na een tijd. Daar had je moeten stoppen.', 'The practice score keeps rising, the test score drops after a while. That is where you should have stopped.'],
+      '<path d="M20 104H226M20 104V10" class="w fine"/><path d="M24 70 C60 30 120 18 220 12" class="w hot"/><path d="M24 80 C60 44 90 36 110 38 S180 54 220 60" class="w"/>' + '<path d="M104 104V30" class="redflag"/>' + tx(104, 24, L('stop', 'stop'), 'mid tiny')],
+    [['Oefenen alleen overdag, en ’s avonds gaat het mis.', 'Practising only by day, and in the evening it goes wrong.'],
+      '<circle cx="60" cy="50" r="18" class="hot"/>' + tx(60, 100, L('oefenen', 'practice'), 'mid tiny') + '<path d="M176 34a20 20 0 1 0 16 30a16 16 0 1 1-16-30Z" class="part"/>' + tx(180, 100, L('echt', 'real'), 'mid tiny') + tx(120, 60, '≠', 'mid big bad')],
+  ],
+  'ai-slim-en-veilig': [
+    [['AI helpt met de indeling. Feiten zoek je op, de tekst schrijf je zelf.', 'AI helps with the outline. You look up the facts and write the text yourself.'],
+      box(14, 20, 90, 80) + ['1.', '2.', '3.'].map((s, i) => tx(26, 44 + i * 20, s + ' …', 'tiny codetx')).join('') + arrow(108, 60, 130, 60) + '<path d="M136 20h80v80h-80Z" class="paper"/><path d="M146 44h60M146 60h60M146 76h40" class="w fine"/>'],
+    [['Wat je typt, gaat naar de computers van het bedrijf.', 'What you type goes to the company’s computers.'],
+      '<rect x="20" y="30" width="44" height="70" rx="8" class="screen"/>' + arrow(70, 64, 140, 64) + '<rect x="150" y="22" width="70" height="80" rx="4" class="chip"/><path d="M158 42h54M158 62h54M158 82h54" class="w fine"/>'],
+  ],
+  'ai-dichtstbijzijnde-buur': [
+    [['Verschil 1 en 3: de afstand is de schuine kant, de wortel van 10, ongeveer 3,2.', 'Difference 1 and 3: the distance is the slanted side, the square root of 10, about 3.2.'],
+      dot(60, 90, 'neuron fire', 7) + dot(90, 30) + '<path d="M60 90H90V30" class="w dash"/><path d="M60 90L90 30" class="w hot"/>' + tx(76, 104, '1', 'mid tiny') + tx(100, 64, '3', 'tiny') + tx(170, 64, '√10 ≈ 3,2', 'mid small')],
+    [['Wie dit kocht, kocht ook dat: de winkel zoekt klanten die dicht bij jou liggen.', 'People who bought this also bought that: the shop looks for customers close to you.'],
+      dot(120, 60, 'neuron fire', 9) + [[90, 40], [150, 46], [110, 90], [146, 82]].map(([x, y]) => line(120, 60, x, y, 'w fine') + dot(x, y, 'hot', 6)).join('') + [[30, 20], [210, 20], [30, 100], [214, 100]].map(([x, y]) => dot(x, y, 'neuron', 5)).join('')],
+  ],
+  'ai-een-beslisboom': [
+    [['Heeft het veren? Links alleen vogels: helemaal zuiver. Rechts nog gemengd.', 'Does it have feathers? Left only birds: completely pure. Right still mixed.'],
+      box(80, 8, 80, 26, 'chip') + tx(120, 26, L('veren?', 'feathers?'), 'mid tiny chiptx') + '<path d="M100 34L50 64M140 34L190 64" class="w"/>' +
+      [0, 1, 2, 3].map((i) => dot(26 + i * 16, 82, 'hot', 6)).join('') + [0, 1, 2].map((i) => dot(150 + i * 14, 76, 'neuron fire', 5) + dot(150 + i * 14, 94, 'neuron', 5)).join('')],
+    [['Honderd bomen stemmen samen. De meerderheid wint.', 'A hundred trees vote together. The majority wins.'],
+      [0, 1, 2, 3, 4].map((i) => tree(30 + i * 40, 40) + tx(30 + i * 40, 98, i === 2 ? '✗' : '✓', 'mid tiny ' + (i === 2 ? 'bad' : 'ok'))).join('')],
+  ],
+  'ai-een-neuron': [
+    [['Drempel 1 is OF, 2 is meerderheid, 3 is EN.', 'Threshold 1 is OR, 2 is majority, 3 is AND.'],
+      [['≥ 1', L('OF', 'OR')], ['≥ 2', L('meeste', 'most')], ['≥ 3', L('EN', 'AND')]].map(([d, s], i) => '<circle cx="' + (40 + i * 80) + '" cy="56" r="26" class="part"/>' + tx(40 + i * 80, 52, d, 'mid tiny') + tx(40 + i * 80, 68, s, 'mid tiny')).join('')],
+    [['Een zenuwcel krijgt signalen via veel uitlopers en stuurt zelf één signaal door.', 'A nerve cell receives signals through many branches and sends one signal on itself.'],
+      '<circle cx="90" cy="60" r="18" class="part"/>' + [[40, 20], [30, 60], [44, 100], [80, 14], [70, 104]].map(([x, y]) => '<path d="M90 60L' + x + ' ' + y + '" class="w"/>').join('') + '<path d="M108 60H214" class="w thick"/>' + '<path d="M214 60l10-8M214 60l10 8" class="w"/>' + tx(160, 50, L('signaal', 'signal'), 'mid tiny')],
+  ],
+  'ai-leren-van-voorbeelden': [
+    [['Ronde na ronde: het aantal fouten zakt tot 0.', 'Round after round: the number of mistakes drops to 0.'],
+      [4, 3, 1, 0].map((f, i) => bar(30 + i * 50, f * 18 + 2, L('ronde ', 'round ') + (i + 1), f === 0)).join('')],
+    [['Alleen zomerdagen als voorbeeld: over kou leert het neuron niets.', 'Only summer days as examples: the neuron learns nothing about cold.'],
+      Array.from({ length: 7 }, (_, i) => '<circle cx="' + (22 + i * 24) + '" cy="44" r="9" class="hot"/>').join('') + tx(96, 80, L('7 × zomer', '7 × summer'), 'mid tiny') + '<path d="M210 30v40M196 44l28 12M196 56l28-12" class="w"/>' + tx(210, 92, '?', 'mid small bad')],
+  ],
+  'ai-lagen-van-neuronen': [
+    [['25 ingangen, 12 verborgen neuronen en 10 uitgangen: samen 442 getallen.', '25 inputs, 12 hidden neurons and 10 outputs: together 442 numbers.'],
+      [[30, 7], [120, 5], [210, 4]].map(([x, n]) => Array.from({ length: n }, (_, i) => dot(x, 60 + (i - (n - 1) / 2) * 13, 'neuron', 5)).join('')).join('') + tx(30, 112, '25', 'mid tiny') + tx(120, 112, '12', 'mid tiny') + tx(210, 112, '10', 'mid tiny') + tx(75, 20, '300', 'mid tiny') + tx(165, 20, '120', 'mid tiny')],
+    [['Een harde drempel springt, een zachte drempel loopt geleidelijk op.', 'A hard threshold jumps, a soft threshold rises gradually.'],
+      '<path d="M14 96H220" class="w fine"/><path d="M14 92H100V30H220" class="w"/><path d="M14 92C80 92 90 30 220 30" class="w hot"/>' + tx(60, 20, L('hard', 'hard'), 'mid tiny') + tx(170, 20, L('zacht', 'soft'), 'mid tiny')],
+  ],
+  'ai-plaatjes-herkennen': [
+    [['Staande streep: 3 × (+1) = 3, dus ja. Liggende streep: 1 − 2 = −1, dus nee.', 'Standing line: 3 × (+1) = 3, so yes. Lying line: 1 − 2 = −1, so no.'],
+      grid(16, 30, ['010', '010', '010'], 16) + tx(40, 96, '3 ✓', 'mid tiny ok') + ['−+−', '−+−', '−+−'].map((r, i) => tx(120, 44 + i * 16, [...r].join(' '), 'mid small')).join('') + grid(176, 30, ['000', '111', '000'], 16) + tx(200, 96, '−1 ✗', 'mid tiny bad')],
+    [['Een netwerk dat wolven moest herkennen, keek vooral naar sneeuw.', 'A network that had to recognise wolves mostly looked at snow.'],
+      '<rect x="20" y="20" width="120" height="84" rx="6" class="photo"/><path d="M20 80q30-16 60 0t60 0V104H20Z" class="paper"/>' + '<circle cx="60" cy="54" r="12" class="part"/>' + '<rect x="20" y="78" width="120" height="26" rx="2" class="w hot" style="fill:none"/>' + tx(192, 56, L('sneeuw', 'snow'), 'mid small') + tx(192, 76, L('= wolf?', '= wolf?'), 'mid small')],
+  ],
+  'ai-een-cijferherkenner': [
+    [['Tien getallen: de 3 wint met 0,8, de 8 krijgt 0,3 omdat hij erop lijkt.', 'Ten numbers: the 3 wins with 0.8, the 8 gets 0.3 because it looks alike.'],
+      [1, 0, 0, 8, 0, 0, 0, 0, 3, 0].map((v, i) => '<rect x="' + (14 + i * 22) + '" y="' + (96 - v * 9 - 2) + '" width="16" height="' + (v * 9 + 2) + '" rx="2" class="bar ' + (i === 3 ? 'strong' : 'weak') + '"/>' + tx(22 + i * 22, 112, String(i), 'mid tiny')).join('')],
+    [['Postsorteermachines lezen handgeschreven postcodes met een netwerk.', 'Mail sorting machines read handwritten postcodes with a network.'],
+      '<rect x="20" y="26" width="120" height="70" rx="4" class="paper"/><path d="M110 34h22v26h-22Z" class="w fine"/>' + tx(80, 82, '1234 AB', 'mid small') + arrow(146, 60, 170, 60) + box(176, 40, 50, 40, 'chip') + tx(201, 64, '99%', 'mid tiny chiptx')],
+  ],
+};
