@@ -22,7 +22,7 @@ export const TOUR: TourStop[] = [
   { part: 'voorblad', sel: '.lestop [data-level-open]', head: 'Hoe de uitleg klinkt', body: 'Kies Gewone woorden, Met vakwoorden of Technisch. Wissel zo vaak als je wilt.' },
   { part: 'voorblad', sel: '.lestop [data-display-open]', head: 'Weergave en taal', body: 'Hier kies je hoe Schakel eruitziet, zoals licht of donker en de grootte van de letters, en in welke taal.' },
   { part: 'voorblad', sel: '.lestop [data-lesson-help]', head: 'Vraag het Sam', body: 'Sam legt de les of de stap uit. Hier vind je deze rondleiding ook terug.' },
-  { part: 'voorblad', sel: '.lestop [data-speak]', head: 'Voorlezen', body: 'Laat de tekst voorlezen. Tik nog eens om te stoppen.' },
+  { part: 'voorblad', sel: '.lestop [data-speak-open]', head: 'Voorlezen', body: 'Laat de tekst voorlezen en kies hoe snel en met welke stem.' },
   { part: 'voorblad', sel: '.lestop [data-lesson-terms]', head: 'Zoeken', body: 'Zoek een begrip op zonder de les te verlaten, of een les, theorie of onderdeel.' },
   { part: 'voorblad', sel: '.lestop [data-share-step]', head: 'Delen', body: 'Kopieer een link naar precies deze stap.' },
   { part: 'voorblad', sel: '.lestop .les-lang', head: 'Taal', body: 'Wissel tussen Nederlands en Engels.' },

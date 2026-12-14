@@ -1,6 +1,5 @@
 import { DISPLAY_CHOICES, getDisplay, saveDisplay, type DisplaySetting } from './display-settings';
 import { lang, setLang, t } from './i18n';
-import { refreshVoices, speechMenuRows } from './speech-view';
 import changelog from '../changelog.json';
 
 const VERSION = (changelog as { version: string }[])[0].version;
@@ -32,7 +31,7 @@ function menuBody(): string {
   return '<p class="level-menu-head">' + t('Hoe wil je het zien?') + '</p>' + language + rows().map((r) =>
     '<div class="display-row" role="radiogroup" aria-label="' + attr(r.name) + '"><span>' + r.name + '</span><div class="display-seg">' +
     DISPLAY_CHOICES[r.key].map((c, n) => '<button type="button" role="radio" data-display-set="' + r.key + ':' + c + '" aria-checked="' + (now[r.key] === c) + '">' + r.labels[n] + '</button>').join('') +
-    '</div></div>').join('') + speechMenuRows() + '<p class="note">' + t('Geldt voor heel Schakel in deze browser.') + '</p>' +
+    '</div></div>').join('') + '<p class="note">' + t('Geldt voor heel Schakel in deze browser.') + '</p>' +
     '<p class="display-version"><span>' + t('Schakel bèta') + ' ' + VERSION + '</span> · <a href="#nieuw">' + t('Wat is er nieuw') + '</a></p>';
 }
 
@@ -62,7 +61,7 @@ if (typeof document !== 'undefined') document.addEventListener('click', (e) => {
     const menu = sw.querySelector<HTMLElement>('.display-menu')!, open = menu.hidden;
     menu.hidden = !open;
     b.setAttribute('aria-expanded', String(open));
-    if (open) { refreshVoices(menu); menu.querySelector<HTMLElement>('[aria-checked="true"]')?.focus({ preventScroll: true }); }
+    if (open) menu.querySelector<HTMLElement>('[aria-checked="true"]')?.focus({ preventScroll: true });
   } else if (b.dataset.displayLang === 'nl' || b.dataset.displayLang === 'en') {
     if (b.dataset.displayLang !== lang) setLang(b.dataset.displayLang);
   } else if (b.dataset.displaySet) {

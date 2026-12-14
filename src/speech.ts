@@ -39,7 +39,7 @@ export function voicesFor<V extends VoiceLike>(voices: readonly V[], lang: strin
 /** Een stuk tekst om voor te lezen, met zijn plek in de hele tekst. */
 export interface Span { text: string; start: number; end: number }
 
-/** Knipt tekst in zinnen van hooguit ongeveer 200 tekens; sommige browsers stoppen bij lange stukken. */
+/** Knipt tekst in zinnen (lange zinnen in stukken van hooguit ongeveer 200 tekens; sommige browsers stoppen bij lange stukken). */
 export function speechSpans(text: string, max = 200): Span[] {
   const out: Span[] = [];
   let start = -1, end = -1;
@@ -51,7 +51,8 @@ export function speechSpans(text: string, max = 200): Span[] {
   };
   for (const m of text.matchAll(/[^.!?…:;]+[.!?…:;]*\s*/g)) {
     const s = m.index, e = s + m[0].length;
-    if (e - s <= max) { add(s, e); continue; }
+    /* Elke zin een eigen stuk, zodat precies die zin meelicht; heel korte stukjes (een kop) gaan mee met de volgende. */
+    if (e - s <= max) { add(s, e); if (/[.!?…]\s*$/.test(m[0]) && end - start >= 40) flush(); continue; }
     for (const w of m[0].matchAll(/\S+\s*/g)) add(s + w.index, s + w.index + w[0].length);
   }
   flush();

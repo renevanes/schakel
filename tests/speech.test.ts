@@ -54,3 +54,13 @@ describe('voorlezen', () => {
     for (const d of Object.values(voiceSteps())) expect(d.steps.length).toBeGreaterThan(1);
   });
 });
+
+import { readFileSync } from 'node:fs';
+describe('voorleesinstellingen bij het luidsprekertje', () => {
+  it('het menu van het luidsprekertje heeft Lees voor, tempo en stem; Weergave niet', () => {
+    const view = readFileSync('src/speech-view.ts', 'utf8');
+    const sw = view.slice(view.indexOf('export function speakSwitch'), view.indexOf('function closeSpeak'));
+    for (const x of ['data-speak-open', 'data-speak aria-pressed', 'data-speech-rate', 'data-speech-voice', '#betere-stem']) expect(sw).toContain(x);
+    expect(readFileSync('src/display-menu.ts', 'utf8')).not.toMatch(/speech/i);
+  });
+});
