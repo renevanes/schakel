@@ -1,5 +1,12 @@
 [
   {
+    "version": "0.205",
+    "date": "2026-12-14",
+    "changes": [
+      "Computer bouwen heeft een nieuwe Vakroute op Technisch niveau, met drie lessen: de wetten van stroom, rekenen met poorten en hoe snel een schakeling kan."
+    ]
+  },
+  {
     "version": "0.204",
     "date": "2026-12-14",
     "changes": [
