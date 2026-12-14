@@ -1,7 +1,7 @@
 /**
  * Bezoekcijfers van de site uit Cloudflare Web Analytics (GraphQL Analytics API).
  * De sleutel blijft op de server; de site krijgt alleen de getallen.
- * Openbaar: het aantal bezoeken van de laatste zeven dagen. Beheer: per dag, pagina, land, toestel en herkomst.
+ * Openbaar: het aantal bezoeken van de laatste zeven dagen. Beheer: per dag, land, toestel en herkomst. Welke pagina telt Cloudflare niet: Schakel wisselt van scherm na het #-teken.
  */
 
 export interface StatsConfig {
@@ -19,7 +19,6 @@ export interface Detail {
   bezoeken: number;
   weergaven: number;
   perDag: { datum: string; bezoeken: number; weergaven: number }[];
-  paginas: Count[];
   landen: Count[];
   toestellen: Count[];
   herkomst: Count[];
@@ -35,7 +34,14 @@ export const statsReady = (c: StatsConfig) => !!(c.token && c.accountId && c.sit
 
 /** Zet een groep van Cloudflare om in naam, bezoeken en weergaven. Lege namen worden 'onbekend'. */
 export function counts(groups: Group[], dim: string, empty = 'onbekend'): Count[] {
-  return groups.map((g) => ({ naam: g.dimensions[dim] || empty, bezoeken: g.sum.visits, weergaven: g.count }))
+  const by = new Map<string, Count>();
+  for (const g of groups) {
+    const naam = g.dimensions[dim] || empty, c = by.get(naam) ?? { naam, bezoeken: 0, weergaven: 0 };
+    c.bezoeken += g.sum.visits;
+    c.weergaven += g.count;
+    by.set(naam, c);
+  }
+  return [...by.values()]
     .sort((a, b) => b.bezoeken - a.bezoeken || b.weergaven - a.weergaven);
 }
 
@@ -85,24 +91,28 @@ export function createStats(cfg: StatsConfig, get: typeof fetch = fetch, clock =
       const nu = total(r.nu);
       return { ...nu, vorigeWeek: total(r.voor).bezoeken };
     }),
-    /** Beheer: alles voor een periode van 1 tot 30 dagen. */
+    /** Beheer: alles voor een periode van 1 tot 31 dagen. Cloudflare geeft per vraag hooguit zeven dagen, dus de periode gaat in stukken. */
     detail: (days: number) => cached('detail-' + days, async (): Promise<Detail> => {
       const now = clock(), d = Math.min(31, Math.max(1, Math.round(days)));
-      const r = await query(wrap([
-        group('dag', 'date', 100, 'date_ASC'),
-        group('pagina', 'requestPath', 15),
-        group('land', 'countryName', 15),
-        group('toestel', 'deviceType', 10),
-        group('herkomst', 'refererHost', 15),
-      ].join(' ')), { s: new Date(now - d * DAY).toISOString(), e: new Date(now).toISOString() });
+      const parts = Math.ceil(d / 7), vars: Record<string, string> = {}, fields: string[] = [];
+      for (let k = 0; k < parts; k++) {
+        const from = Math.max(now - d * DAY, now - (k + 1) * 7 * DAY), to = now - k * 7 * DAY;
+        vars['s' + k] = new Date(from).toISOString();
+        vars['e' + k] = new Date(to).toISOString();
+        const range = ['$s' + k, '$e' + k] as const;
+        fields.push(group('dag' + k, 'date', 10, 'date_ASC', ...range), group('land' + k, 'countryName', 50, undefined, ...range),
+          group('toestel' + k, 'deviceType', 10, undefined, ...range), group('herkomst' + k, 'refererHost', 50, undefined, ...range));
+      }
+      const extra = Object.keys(vars).map((v) => ',$' + v + ':Time!').join('');
+      const r = await query(wrap(fields.join(' '), extra).replace(',$s:Time!,$e:Time!', ''), vars);
+      const all = (name: string) => Array.from({ length: parts }, (_, k) => r[name + k] ?? []).flat();
       return {
         dagen: d,
-        ...total(r.dag),
-        perDag: fillDays(r.dag ?? [], d, now),
-        paginas: counts(r.pagina ?? [], 'requestPath'),
-        landen: counts(r.land ?? [], 'countryName'),
-        toestellen: counts(r.toestel ?? [], 'deviceType'),
-        herkomst: counts(r.herkomst ?? [], 'refererHost', 'direct'),
+        ...total(all('dag')),
+        perDag: fillDays(all('dag'), d, now),
+        landen: counts(all('land'), 'countryName').slice(0, 15),
+        toestellen: counts(all('toestel'), 'deviceType'),
+        herkomst: counts(all('herkomst'), 'refererHost', 'direct').slice(0, 15),
       };
     }),
   };
