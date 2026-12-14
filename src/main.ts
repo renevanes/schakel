@@ -66,6 +66,7 @@ import { boardExplorer, computerSim, renderAbout, renderCity, renderLearned, ren
 import { stepArts } from './step-art';
 import { termArt } from './term-art';
 import { wireTips } from './tips';
+import { stopSpeaking } from './speech';
 import { digitSvg, metaBadges, ioFigure, loopFigure, partStrip, predictFigure, readAloud, screenHero, storyFigure } from './visuals';
 import { levelFor, lessonGuide, $, C, LED_CSS, VERSION, install, uiIcon, lessonById, linkTerms, partRow, rich, save, store, view } from './shared';
 import { lessonTermsSheet, newChipNote, priorKnowledge, renderGlossary, renderSearch, renderTerm, showTermHits, termSheet } from './begrippen';
@@ -248,7 +249,7 @@ function renderLesson(id: number, work?: 'real' | 'digital'): void {
   let workPref = work, digital = work === 'digital' || (!work && !built), onlineMode: 'bouw' | 'speel' = 'bouw', editExtra = false, pbHost: HTMLElement | null = null, pbOn = '', session: BoardSession | undefined;
   const keyOf = (p: Phase, i = 0) => p === 'doel' ? undefined : stepKey(p, p === 'bouw' || p === 'theorie' ? i : undefined);
   const links = useLessonLinks('les-' + id, address => {
-    clearExample(); sam.cancel(); window.speechSynthesis?.cancel();
+    clearExample(); sam.cancel(); stopSpeaking();
     applyAddress(address); render(undefined, true); window.scrollTo(0, 0);
     const heading = card.querySelector<HTMLElement>('h1, h2, .count');
     if (heading) { heading.tabIndex = -1; heading.focus({ preventScroll: true }); }
@@ -483,7 +484,7 @@ function renderLesson(id: number, work?: 'real' | 'digital'): void {
   let lastMode: Phase | null = null;
   /** Ga d stops verder in de strook. Bij Snel sla je overgeslagen uitleg over, tenzij je zelf in de strook tikt. */
   const go = (d: number, exact = false) => {
-    clearExample(); sam.cancel(); window.speechSynthesis?.cancel();
+    clearExample(); sam.cancel(); stopSpeaking();
     let i = here() + d;
     if (!exact) while (d && i > 0 && i < stops.length - 1 && isSkipped(stops[i])) i += Math.sign(d);
     i = Math.max(0, Math.min(stops.length - 1, i));
@@ -500,7 +501,7 @@ function renderLesson(id: number, work?: 'real' | 'digital'): void {
     if (levelClick(b, L.slug, (to) => { level = to; render(); })) return;
     if (d.work) { workPref = d.work === 'digital' ? 'digital' : 'real'; digital = workPref === 'digital'; helpAt = -1; helpFix = false; render(); return; }
     if ('screen' in d) { editExtra = !!d.screen; render(); return; }
-    if ('speak' in d) { b.setAttribute('aria-pressed', String(readAloud(card, lang))); return; }
+    if ('speak' in d) { b.setAttribute('aria-pressed', String(readAloud(card, lang, b))); return; }
     if (d.strip) go(+d.strip - here(), true);
     else if (d.pace) { setPace(d.pace === 'snel' ? 'snel' : 'rustig'); render(); }
     else if ('jump' in d) { go(stops.findIndex(stop => stop.ph === buildAt) - here(), true); }

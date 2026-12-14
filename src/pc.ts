@@ -379,7 +379,7 @@ export function renderKijkLesson(set: KijkSet, slug: string): void {
       if (!tryFirst && pace() === 'snel' && +b.dataset.go > 0) while (screens[to] && (screens[to].kind === 'uitleg' || screens[to].kind === 'maak' || screens[to].kind === 'probeer')) to++;
       show(to); window.scrollTo(0, 0); card.querySelector<HTMLElement>('h2')?.focus();
     } else if (b.dataset.pace) { setPace(b.dataset.pace === 'snel' ? 'snel' : 'rustig'); card.querySelector('.pace-slot')!.innerHTML = paceCard(); }
-    else if (b.dataset.speak !== undefined) b.setAttribute('aria-pressed', String(readAloud(card, lang)));
+    else if (b.dataset.speak !== undefined) b.setAttribute('aria-pressed', String(readAloud(card, lang, b)));
   };
   function open(key?: string) {
     const item = stepIndex(key, 'maak', L.make?.steps.length ?? 0);
