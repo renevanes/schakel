@@ -1,5 +1,14 @@
 [
   {
+    "version": "0.220",
+    "date": "2026-12-14",
+    "changes": [
+      "De padpagina toont alle hoofdstukken met hun mijlpaal naast het gekozen hoofdstuk, met al zijn lessen en een plaatje bij elke les.",
+      "Op de telefoon veeg je door de hoofdstukken en zie je het gekozen hoofdstuk eronder.",
+      "Het eerste hoofdstuk van elk pad heet niet meer Het verhaal maar zegt waar het over gaat, zoals Wat een computer doet."
+    ]
+  },
+  {
     "version": "0.219",
     "date": "2026-12-14",
     "changes": [
