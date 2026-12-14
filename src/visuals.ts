@@ -203,24 +203,43 @@ const ICO: Record<string, string> = {
 const ico = (k: string): string => '<svg viewBox="0 0 24 24" aria-hidden="true">' + ICO[k] + '</svg>';
 const LEVELS = () => [t('Instap'), t('Een stap verder'), t('Uitdagend')];
 
-/** Niveau als drie streepjes: hoe meer gevuld, hoe pittiger. */
-export function levelBars(level: 1 | 2 | 3): string {
-  return '<span class="lvl" aria-hidden="true">' + [1, 2, 3].map((n) => '<i class="' + (n <= level ? 'on' : '') + '" style="height:' + (5 + n * 3) + 'px"></i>').join('') + '</span>';
+/**
+ * Moeilijkheid als een meter met drie vakjes: hoe verder de wijzer, hoe pittiger.
+ * Bewust geen streepjes: die trap is het knopje Uitleg bovenin een les (welke woorden je leest), iets anders dan hoe moeilijk de les is.
+ */
+export function levelGauge(level: 1 | 2 | 3): string {
+  const seg = ['M4 16A8 8 0 0 1 7.6 9.3', 'M9.6 8.3A8 8 0 0 1 14.4 8.3', 'M16.4 9.3A8 8 0 0 1 20 16'];
+  const tip = [[7, 13.1], [12, 10], [17, 13.1]][level - 1];
+  return '<svg class="gauge" viewBox="2.5 6 19 12" aria-hidden="true">' + seg.map((d, n) => '<path class="' + (n < level ? 'on' : '') + '" d="' + d + '"/>').join('') +
+    '<path class="needle" d="M12 16L' + tip[0] + ' ' + tip[1] + '"/><circle cx="12" cy="16" r="1.6"/></svg>';
 }
+
+/**
+ * Eén icoontje met uitlegvakje. Op een voorblad een knop; in een rij van het leerpad (die zelf een link is) een gewoon vakje dat je kunt aantikken.
+ * Zonder tipAttrs kun je er niet op tikken: gebruik daarom altijd deze functie voor een badge.
+ */
+const badge = (button: boolean, icon: string, text: string, label: string, body: string, cls = ''): string => {
+  const tag = button ? 'button type="button"' : 'span', end = button ? 'button' : 'span';
+  return '<li><' + tag + ' class="badge' + cls + '"' + tipAttrs(label, body) + '>' + icon + '<span>' + text + '</span><span class="sr">' + label + '</span></' + end + '></li>';
+};
+const durationBadge = (min: number, max: number, button: boolean, long = false): string =>
+  badge(button, ico('clock'), min + '–' + max + (long ? t(' min') : '′'), t('Duur: ongeveer ') + min + '–' + max + t(' minuten'),
+    t('Zoveel tijd kost deze les meestal. Je kunt altijd stoppen en later verdergaan waar je was.'));
+const difficultyBadge = (level: 1 | 2 | 3, button: boolean, named = false): string =>
+  badge(button, levelGauge(level), named ? LEVELS()[level - 1] : '', t('Moeilijkheid: ') + LEVELS()[level - 1] + ' (' + level + t(' van 3)'),
+    t('Hoe verder de wijzer op de meter, hoe pittiger de les: 1 = Instap, 2 = Een stap verder, 3 = Uitdagend. Dit zegt iets over de les, niet over jou.'), ' lv' + level);
+const screenBadge = (button: boolean): string =>
+  badge(button, ico('screen'), '', t('Op je scherm'), t('Deze les doe je helemaal op je scherm. Je hebt er geen onderdelen voor nodig.'));
 
 /** Tijd, niveau en soort les als icoontjes. Tik of ga erop staan voor een uitlegvakje; de woorden staan er ook bij voor schermlezers. */
 export function metaBadges(L: Lesson, more = false, format: 'full' | 'essentials' = 'full'): string {
   const [min, max, level] = L.estimate, built = L.steps.length > 0 && !L.tour;
-  /* Op het voorblad zijn het knoppen; in een rij van het leerpad (die zelf een link is) gewone vakjes die je kunt aantikken. */
-  const tag = more ? 'button type="button"' : 'span', end = more ? 'button' : 'span';
-  const b = (icon: string, text: string, label: string, body: string, cls = '') =>
-    '<li><' + tag + ' class="badge' + cls + '"' + tipAttrs(label, body) + '>' + icon + '<span>' + text + '</span><span class="sr">' + label + '</span></' + end + '></li>';
   const essentials = format === 'essentials';
+  const b = (icon: string, text: string, label: string, body: string, cls = '') => badge(more, icon, text, label, body, cls);
   const list = [
-    b(ico('clock'), min + '–' + max + (essentials ? t(' min') : '′'), t('Duur: ongeveer ') + min + '–' + max + t(' minuten'), t('Zoveel tijd kost deze les meestal. Je kunt altijd stoppen en later verdergaan waar je was.')),
-    b(levelBars(level), essentials ? LEVELS()[level - 1] : '', t('Moeilijkheid: ') + LEVELS()[level - 1] + ' (' + level + t(' van 3)'), t('Hoe meer streepjes, hoe pittiger: 1 = Instap, 2 = Een stap verder, 3 = Uitdagend.'), ' lv' + level),
-    built ? b(ico('build'), '', t('Bouwen'), t('In deze les bouw je echt iets op je prikbord, met echte onderdelen.'))
-      : b(ico('screen'), '', t('Op je scherm'), t('Deze les doe je helemaal op je scherm. Je hebt er geen onderdelen voor nodig.')),
+    durationBadge(min, max, more, essentials),
+    difficultyBadge(level, more, essentials),
+    built ? b(ico('build'), '', t('Bouwen'), t('In deze les bouw je echt iets op je prikbord, met echte onderdelen.')) : screenBadge(more),
   ];
   if (essentials) return '<ul class="badges cover-facts">' + list.slice(0, 2).join('') + '</ul>';
   const real = built ? rebuilt(L.slug) : undefined;
@@ -232,22 +251,16 @@ export function metaBadges(L: Lesson, more = false, format: 'full' | 'essentials
 
 /** Tijd, niveau en "op je scherm" voor een les zonder prikbord (kijkles), net als metaBadges in een rij van het leerpad. */
 export function screenBadges(min: number, max: number, level: 1 | 2 | 3): string {
-  const b = (icon: string, text: string, label: string, body: string, cls = '') =>
-    '<li><span class="badge' + cls + '"' + tipAttrs(label, body) + '>' + icon + '<span>' + text + '</span><span class="sr">' + label + '</span></span></li>';
-  return '<ul class="badges">' +
-    b(ico('clock'), min + '–' + max + '′', t('Duur: ongeveer ') + min + '–' + max + t(' minuten'), t('Zoveel tijd kost deze les meestal. Je kunt altijd stoppen en later verdergaan waar je was.')) +
-    b(levelBars(level), '', t('Moeilijkheid: ') + LEVELS()[level - 1] + ' (' + level + t(' van 3)'), t('Hoe meer streepjes, hoe pittiger: 1 = Instap, 2 = Een stap verder, 3 = Uitdagend.'), ' lv' + level) +
-    b(ico('screen'), '', t('Op je scherm'), t('Deze les doe je helemaal op je scherm. Je hebt er geen onderdelen voor nodig.')) + '</ul>';
+  return '<ul class="badges">' + durationBadge(min, max, false) + difficultyBadge(level, false) + screenBadge(false) + '</ul>';
 }
 
-/** Dezelfde leesbare inschatting voor lessen zonder onderdelenlijst. */
+/** Duur en moeilijkheid op een voorblad, als knopjes met uitlegvakje (net als metaBadges in de les). */
 export function coverEstimate(min: number, max: number, level: 1 | 2 | 3): string {
-  return '<ul class="badges cover-facts"><li><span class="badge">' + ico('clock') + '<span>' + min + '–' + max +
-    t(' min') + '</span></span></li><li><span class="badge lv' + level + '">' + levelBars(level) + '<span>' + LEVELS()[level - 1] + '</span></span></li></ul>';
+  return '<ul class="badges cover-facts">' + durationBadge(min, max, true, true) + difficultyBadge(level, true, true) + '</ul>';
 }
 
 /** Uitleg bij de icoontjes, voor in het leerpad. */
 export function badgeLegend(): string {
-  return '<ul class="legend"><li>' + ico('clock') + t('ongeveer zoveel minuten') + '</li>' + LEVELS().map((l, i) => '<li>' + levelBars((i + 1) as 1 | 2 | 3) + l + '</li>').join('') +
+  return '<ul class="legend"><li>' + ico('clock') + t('ongeveer zoveel minuten') + '</li>' + LEVELS().map((l, i) => '<li>' + levelGauge((i + 1) as 1 | 2 | 3) + l + '</li>').join('') +
     '<li>' + ico('build') + t('je bouwt op je prikbord') + '</li><li>' + ico('screen') + t('je doet het op je scherm') + '</li></ul>';
 }

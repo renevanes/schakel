@@ -84,8 +84,8 @@ export function easierButton(l: Level): string {
   return easierLevel(l) ? '<p class="easier-row"><button class="link easier" type="button" data-easier>' + icon('chat') + t('Zeg het makkelijker') + '</button></p>' : '';
 }
 
-/** Het niveau-labeltje op een voorblad, met een uitlegvakje. */
+/** Het niveau-labeltje op een voorblad: hetzelfde trapje als het knopje bovenaan, met een uitlegvakje. */
 export function levelPill(l: Level): string {
   const d = LEVELS.find((x) => x.key === l)!;
-  return '<span class="pill level-pill"' + tipAttrs(t('Uitleg: ') + d.name, d.sub + ' ' + t('Wissel bovenaan met het knopje Uitleg, zo vaak als je wilt.')) + '>' + d.name + '</span>';
+  return '<button type="button" class="pill level-pill"' + tipAttrs(t('Uitleg: ') + d.name, d.sub + ' ' + t('Wissel met het trapje bovenaan, zo vaak als je wilt.')) + '>' + levelBars(l) + d.name + '</button>';
 }
