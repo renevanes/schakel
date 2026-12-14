@@ -102,9 +102,9 @@
         {
           "winkel": "DigiKey",
           "url": "https://www.digikey.nl/nl/products/detail/texas-instruments/CD74HC4017E/480317",
-          "prijs": 1.31,
+          "prijs": 1.36,
           "bestelnummer": "296-25989-5-ND",
-          "nagekeken": "2026-12-09",
+          "nagekeken": "2026-12-14",
           "opVoorraad": true
         }
       ]
@@ -306,9 +306,9 @@
         {
           "winkel": "DigiKey",
           "url": "https://www.digikey.nl/en/products/detail/texas-instruments/CD74HC4511E/555825",
-          "prijs": 1.4,
+          "prijs": 1.45,
           "bestelnummer": "296-14537-5-ND",
-          "nagekeken": "2026-12-09",
+          "nagekeken": "2026-12-14",
           "opVoorraad": true
         }
       ]
@@ -362,7 +362,7 @@
           "url": "https://www.tme.eu/nl/details/cd74hc192e/tellers-delers/texas-instruments/",
           "prijs": 1.13,
           "bestelnummer": "CD74HC192E",
-          "nagekeken": "2026-12-09",
+          "nagekeken": "2026-12-14",
           "opVoorraad": true
         }
       ]
@@ -383,7 +383,7 @@
           "url": "https://www.tme.eu/nl/details/sn74hc32n/poorten-inverters/texas-instruments/",
           "prijs": 0.72,
           "bestelnummer": "SN74HC32N",
-          "nagekeken": "2026-12-09",
+          "nagekeken": "2026-12-14",
           "opVoorraad": false
         }
       ]
@@ -445,7 +445,7 @@
           "url": "https://www.digikey.nl/nl/products/detail/espressif-systems/ESP32-C3-DEVKITM-1-N4X/25587617",
           "prijs": 8.89,
           "bestelnummer": "1965-ESP32-C3-DEVKITM-1-N4X-ND",
-          "nagekeken": "2026-12-10",
+          "nagekeken": "2026-12-14",
           "opVoorraad": true
         }
       ]
@@ -614,7 +614,8 @@
           "url": "https://www.digikey.nl/en/products/detail/alliance-memory-inc/AS6C1008-55PCN/4234576",
           "prijs": 10.42,
           "bestelnummer": "1450-1017-ND",
-          "nagekeken": "2026-12-10"
+          "nagekeken": "2026-12-14",
+          "opVoorraad": true
         }
       ]
     },
@@ -628,7 +629,8 @@
           "url": "https://www.digikey.nl/en/products/detail/texas-instruments/SN74HC148N/376979",
           "prijs": 1.09,
           "bestelnummer": "296-8233-5-ND",
-          "nagekeken": "2026-12-11"
+          "nagekeken": "2026-12-14",
+          "opVoorraad": true
         }
       ]
     },
@@ -655,7 +657,8 @@
           "url": "https://www.digikey.nl/en/products/detail/microchip-technology/AT28C256-15PU/1008506",
           "prijs": 12.92,
           "bestelnummer": "AT28C256-15PU-ND",
-          "nagekeken": "2026-12-11"
+          "nagekeken": "2026-12-14",
+          "opVoorraad": true
         }
       ]
     },
@@ -667,9 +670,9 @@
         {
           "winkel": "TME",
           "url": "https://www.tme.eu/nl/details/lm393n_nopb/tht-comparators/texas-instruments/",
-          "prijs": 0.75,
+          "prijs": 0.8,
           "bestelnummer": "LM393N/NOPB",
-          "nagekeken": "2026-12-11",
+          "nagekeken": "2026-12-14",
           "opVoorraad": true
         }
       ]
