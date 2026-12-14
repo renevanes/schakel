@@ -3,6 +3,7 @@
  * Je bouwt hier niets op het prikbord. Elke les heeft uitleg, één proefje op het scherm en vragen.
  * Teksten staan als [Nederlands, Engels], net als in code-lessen.ts.
  */
+import { KIJK_VERDIEPING } from './kijk-verdieping';
 export type Words = [string, string];
 
 /** Het proefje op het scherm. Zie src/pc.ts. */
@@ -223,5 +224,7 @@ export const PC_LESSONS: PcLesson[] = [
     ],
   },
 ];
+
+for (const l of PC_LESSONS) l.cards.push(...(KIJK_VERDIEPING[l.slug] ?? []));
 
 export const findPcLesson = (slug: string): PcLesson | undefined => PC_LESSONS.find((l) => l.slug === slug);
