@@ -1,5 +1,12 @@
 [
   {
+    "version": "0.218",
+    "date": "2026-12-14",
+    "changes": [
+      "Op de padpagina klapt elk hoofdstuk open met al zijn lessen, en met Alles openklappen zie je alle lessen van het pad in één keer."
+    ]
+  },
+  {
     "version": "0.217",
     "date": "2026-12-14",
     "changes": [
