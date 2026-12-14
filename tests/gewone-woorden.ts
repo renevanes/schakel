@@ -7,7 +7,7 @@
 /** Gewone woorden: gewoon Nederlands of Engels, of een samenstelling van woorden die al uitgelegd zijn. Kleine letters. */
 export const GEWOON: string[] = [
   /* Het verhaal, niveauteksten. */
-  'overslaan', 'postzegel',
+  'overslaan', 'postzegel', 'proefjes', 'bouwlessen',
   /* De computer van Schakel, niveauteksten. */
   'aankan', 'afvoeren', 'allen', 'bekleed', 'beveiliging', 'billionths', 'buisjes', 'contactjes', 'draadpaar', 'draadparen', 'emptied', 'flashchip', 'geleegd', 'genuine', 'handtekening', 'heter', 'hijzelf', 'hotter', 'langzamere', 'lastige', 'lined', 'metre', 'opgelost', 'signature', 'slowest', 'startadres', 'startprogramma', 'strijkijzer', 'tenths', 'tienden', 'tienduizendste', 'traagste', 'tubes', 'tussengeheugen', 'verspilt', 'vloeistof', 'voedingen', 'wastes', "z'n",
   /* Dieper en Het besturingssysteem, niveauteksten. */

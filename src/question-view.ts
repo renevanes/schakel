@@ -16,6 +16,10 @@ export const attemptFor = (lesson: string, q: Question): Attempt | undefined => 
 export const quizSummary = (lesson: string, qs: readonly Question[]) => questionSummary(qs, q => attemptFor(lesson, q));
 const placeholder = '<div class="question-slot" data-lesson-question></div>';
 export const questionSlot = () => placeholder;
+/** De zin vóór de eerste vraag van een rij: hoeveel vragen er komen en waarover ze gaan. */
+export const questionsIntro = (count: number): string => count === 1 ?
+  word('Nu komt een vraag over hoe het werkt.', 'Now comes a question about how it works.') :
+  word('Nu komen ' + count + ' vragen over hoe het werkt.', 'Now come ' + count + ' questions about how it works.');
 export const reviewSlot = () => '<div class="question-review" data-lesson-review></div>';
 
 const stateName = (status: ReturnType<typeof questionStatus>) => ({
@@ -24,7 +28,7 @@ const stateName = (status: ReturnType<typeof questionStatus>) => ({
 })[status];
 
 export function mountQuestion(root: HTMLElement, lesson: string, q: Question, config: {
-  round?: QuestionRound; title?: string; onAnswer?: (correct: boolean, selection: readonly string[], round: QuestionRound) => void;
+  round?: QuestionRound; title?: string; intro?: string; onAnswer?: (correct: boolean, selection: readonly string[], round: QuestionRound) => void;
 } = {}): void {
   const round = config.round ?? 'first', order = questionOrder(q, questionKey(lesson, q), round, readAttempt(q, attemptFor(lesson, q)).rotation);
   const items = new Map(q.options.map(o => [o.id, o.text]));
@@ -33,7 +37,9 @@ export function mountQuestion(root: HTMLElement, lesson: string, q: Question, co
     const attempt = readAttempt(q, attemptFor(lesson, q)), pick = attempt[round], status = questionStatus(q, attempt), answered = !!pick;
     const ids = q.kind === 'order' ? pick ?? arranged : order;
     const prompt = escape(q.prompt);
-    const heading = config.title ? '<h2 tabindex="-1">' + escape(config.title) + '</h2><p class="q">' + prompt + '</p>' : '<h2 tabindex="-1">' + prompt + '</h2>';
+    /* Elke vraag begint met hetzelfde paarse label met icoon, zodat je meteen ziet: nu komt een vraag (keuze Rene, 14 dec 2026). */
+    const heading = '<p class="q-label lesson-kind kind-vraag">' + icon('quiz') + escape(config.title ?? word('Vraag', 'Question')) + '</p>' +
+      (config.intro && !answered ? '<p class="note q-intro">' + escape(config.intro) + '</p>' : '') + '<h2 class="q" tabindex="-1">' + prompt + '</h2>';
     const optionText = (id: string) => escape(items.get(id) ?? '');
     const check = '<button class="btn primary" type="button" data-q-confirm' + (q.kind === 'multiple' && !selected.size ? ' disabled' : '') + '>' + word('Kijk mijn antwoord na', 'Check my answer') + '</button>';
     let body: string;

@@ -14,7 +14,7 @@ import { computerSim } from './pages';
 import { $, C, linkTerms, save, store, view } from './shared';
 import { icon } from './icons';
 import { indexedQuestion, questionStatus } from './question-core';
-import { attemptFor, extraQuestions, mountQuestion, mountReview, questionSlot, quizSummary, reviewSlot } from './question-view';
+import { attemptFor, extraQuestions, mountQuestion, mountReview, questionSlot, questionsIntro, quizSummary, reviewSlot } from './question-view';
 import { addColumns, alu, fromBits, gate, latch, subtract, toBits, truthTable, weights, type AluOp, type GateName } from './theory-core';
 import { GAMES, gameIcon } from './games';
 
@@ -372,7 +372,7 @@ export function renderModule(slug: string): void {
     (c.goal ? '<p class="goal" id="goal"><span aria-hidden="true">🎯</span> ' + c.goal + '</p>' : '') + '</div>';
   const quizHtml = () => {
     const qi = at - m.cards.length, q = questions[qi];
-    if (q) return kindTag('vraag') + questionSlot() +
+    if (q) return questionSlot() +
       '<div class="row"><button class="btn" type="button" data-nav="-1">' + t('Terug') + '</button>' +
       '<button class="btn primary" type="button" data-nav="1">' + (questionStatus(q, attemptFor(bank, q)) === 'unanswered' ? t('Sla over') :
       qi + 1 < questions.length ? t('Volgende vraag') : t('Verder')) + '</button></div>';
@@ -389,10 +389,10 @@ export function renderModule(slug: string): void {
   const draw = () => {
     view.innerHTML = '<div class="lesbar"><a class="back" href="' + home + '">' + (lesson ? '← ' + lesson.title : t('← Lessen')) + '</a><span>' + (at + 1) + t(' van ') + steps + '</span></div><div class="bar" aria-hidden="true"><i style="width:' + ((at + 1) / steps) * 100 + '%"></i></div>' +
       (at === 0 ? '<div class="row pills"><span class="pill">' + t('Module ') + (idx + 1) + '</span></div><h1>' + m.title + '</h1>' : '') +
-      '<section class="stack" id="tbody">' + linkTerms(at < m.cards.length ? kindTag(m.cards[at].w || hasStairs(at) ? 'probeer' : 'uitleg') + cardHtml(m.cards[at], at) + '<div class="row">' + (at > 0 ? '<button class="btn" type="button" data-nav="-1">' + t('Terug') + '</button>' : '') + '<button class="btn primary" type="button" data-nav="1">' + (at === m.cards.length - 1 ? t('Naar de opdrachten') : t('Volgende')) + '</button></div>' : quizHtml()) + '</section>';
+      '<section class="stack" id="tbody">' + linkTerms(at < m.cards.length ? kindTag(m.cards[at].w || hasStairs(at) ? 'probeer' : 'uitleg') + cardHtml(m.cards[at], at) + '<div class="row">' + (at > 0 ? '<button class="btn" type="button" data-nav="-1">' + t('Terug') + '</button>' : '') + '<button class="btn primary" type="button" data-nav="1">' + (at === m.cards.length - 1 ? t('Naar de vragen') : t('Volgende')) + '</button></div>' : quizHtml()) + '</section>';
     const qi = at - m.cards.length, q = questions[qi];
     if (q) mountQuestion($('[data-lesson-question]'), bank, q, {
-      title: t('Vraag ') + (qi + 1) + t(' van ') + questions.length,
+      title: t('Vraag ') + (qi + 1) + t(' van ') + questions.length, intro: qi === 0 ? questionsIntro(questions.length) : undefined,
       onAnswer: () => { $('[data-nav="1"]').textContent = qi + 1 < questions.length ? t('Volgende vraag') : t('Verder'); remember(); },
     });
     if (at >= m.cards.length + questions.length) mountReview($('[data-lesson-review]'), bank, questions, { offerFirst: true, autoRetry: true, onAnswer: remember });

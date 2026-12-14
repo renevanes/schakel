@@ -1,0 +1,3 @@
+Elke vraag in een les heeft nu een eigen paars label met een vraagicoon, en vóór de eerste vraag staat hoeveel vragen er komen.
+De fase met vragen heet nu Vragen in plaats van Testen, en de knop ervoor heet Naar de vragen.
+Vragen in Jouw reis gaan nu over hoe een computer en AI werken, niet meer over de lessen zelf.

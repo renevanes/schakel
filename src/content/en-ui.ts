@@ -73,6 +73,8 @@ export const ui: Record<string, string> = {
   "Uitleg": "Explanation",
   "Zelf proberen": "Try it yourself",
   "Checkvraag": "Check question",
+  "Vraag": "Question",
+  "Naar de vragen": "To the questions",
   "Bouwopdracht": "Build challenge",
   "Test je bouwsel": "Test your build",
   "Weetjes en verdieping": "Facts and deeper reading",

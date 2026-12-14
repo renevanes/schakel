@@ -72,7 +72,7 @@ export const extraLessonQuestions: Readonly<Record<string, readonly BilingualQue
   'net-pakketjes': [{
     id: 'pakketjes-brief-herstel',
     kind: 'order',
-    prompt: ['Zet de stappen van het pakketjesproefje in volgorde: één deel raakt onderweg kwijt.', 'Put the steps of the packet experiment in order: one part is lost on the way.'],
+    prompt: ['Een bericht gaat in pakketjes over het internet en één pakketje raakt kwijt. Zet in volgorde wat er gebeurt.', 'A message travels over the internet in packets and one packet gets lost. Put what happens in order.'],
     explain: ['De afzender verdeelt en nummert de delen. Als de ontvanger één nummer mist, kan dat deel opnieuw komen. Daarna is het bericht compleet.', 'The sender splits and numbers the parts. If the receiver notices a missing number, that part can be sent again. Then the message is complete.'],
     options: [
       opt('split', 'De afzender verdeelt en nummert het bericht', 'The sender splits and numbers the message'),

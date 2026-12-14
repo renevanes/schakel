@@ -417,7 +417,7 @@ function renderLesson(id: number, work?: 'real' | 'digital'): void {
     const before = motionSnapshot(card);
     const oldTeaser = card.querySelector('[data-circuit-teaser]');
     const oldArt = card.querySelector('[data-art-teaser]');
-    card.innerHTML = (phase === 'theorie' && theoryItems[th].kind !== 'uitleg' ? kindTag(theoryItems[th].kind) : '') + linkTerms(body(phase, out));
+    card.innerHTML = (phase === 'theorie' && theoryItems[th].kind !== 'uitleg' && theoryItems[th].kind !== 'vraag' ? kindTag(theoryItems[th].kind) : '') + linkTerms(body(phase, out));
     const teaser = card.querySelector<HTMLElement>('[data-circuit-teaser]');
     if (teaser) { if (oldTeaser) teaser.replaceWith(oldTeaser); else mountCircuitTeaser(teaser, L); }
     const art = card.querySelector('[data-art-teaser]');
