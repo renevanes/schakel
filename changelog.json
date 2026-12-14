@@ -1,5 +1,14 @@
 [
   {
+    "version": "0.188",
+    "date": "2026-12-14",
+    "changes": [
+      "Het knopje Weergave (half licht, half donker) staat nu op elk scherm bovenin, niet alleen in de les.",
+      "Taal kiezen en de versie met Wat is er nieuw staan in het menu Weergave en taal; de losse knoppen EN en Bèta zijn weg.",
+      "In de les staan zoeken en inloggen nu ook in de balk bovenin; op een telefoon zitten delen, zoeken en inloggen achter het knopje ⋯."
+    ]
+  },
+  {
     "version": "0.187",
     "date": "2026-12-14",
     "changes": [
