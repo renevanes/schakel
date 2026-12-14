@@ -1,4 +1,3 @@
-import { tipAttrs } from './tips';
 import { reducedMotion } from './display-settings';
 import { selectTextField } from './text-focus';
 import { canResetLocalProgress, progressReset } from './progress-reset';
@@ -309,13 +308,13 @@ export function renderPath(arg: string, selected?: number): void {
   const main = tabs.filter((x) => !x.group), number = (tab: Tab) => main.indexOf(tab) + 1;
   const doneOf = (tab: Tab) => tab.list.filter((l) => store.done[l.slug]).length;
   const stopOf = (tab: Tab) => tab.group ? undefined : g?.reis?.find((r) => r.hoofdstuk === tab.id);
-  const stopNo = (tab: Tab) => (g?.reis ?? []).filter((r) => main.some((m) => m.id === r.hoofdstuk)).findIndex((r) => r.hoofdstuk === tab.id) + 1;
   const pKits = p.code ? [] : chapterKits(C, p.chapters), spend = p.parts ? p.parts.reduce((x, [id, n]) => x + (C.parts[id].price ?? 0) * n, 0) : pKits.filter((k) => !p.extra?.includes(k.chapter)).reduce((x, k) => x + k.cost, 0);
   const sub = selected !== undefined ? String(selected) : sub0, chosen = sub ? tabs.find((x) => x.id === sub) : undefined;
   /* Een les als rij: hetzelfde op de padpagina (uitgeklapt hoofdstuk) en op het scherm van een hoofdstuk. */
-  const stopItemOf = (tab: Tab) => { const stop = stopOf(tab); return stop ? tab.list.find((x) => x.slug === stop.les) : undefined; };
-  const lessonRow = (l: PathItem, stopItem?: PathItem) => '<li><a href="' + l.href + '" class="lesson-row has-thumb' + (store.done[l.slug] ? ' done' : '') + (l.slug === next.slug ? ' is-next' : '') + (l === stopItem ? ' is-ms' : '') + '">' + itemThumb(p, l) + '<span class="n">' + (store.done[l.slug] ? '✓' : numOf(l.slug)) + '</span>' +
-    '<span class="lr-t"><b>' + l.title + '</b><small>' + l.goal + '</small>' + rowBadges(l) + statusChip(l.slug) + '</span>' + (l === stopItem ? '<span class="lr-star"' + tipAttrs(t('Mijlpaal'), t('Na deze les werkt de mijlpaal van dit hoofdstuk.')) + '>' + btnIcon('star') + '</span>' : '') + '</a></li>';
+  const lessonRow = (l: PathItem) => '<li><a href="' + l.href + '" class="lesson-row has-thumb' + (store.done[l.slug] ? ' done' : '') + (l.slug === next.slug ? ' is-next' : '') + '">' + itemThumb(p, l) + '<span class="n">' + (store.done[l.slug] ? '✓' : numOf(l.slug)) + '</span>' +
+    '<span class="lr-t"><b>' + l.title + '</b><small>' + l.goal + '</small>' + rowBadges(l) + statusChip(l.slug) + '</span>' + '</a></li>';
+  /* Wat je aan het eind van een hoofdstuk kunt (PAD_PROGRAMMA.reis). Bewust rustig: geen doel op zich (Rene, 14 dec 2026). */
+  const endLine = (tab: Tab, extra = '') => { const stop = stopOf(tab); return stop ? '<p class="chapter-end"><small>' + t('Aan het eind') + '</small><span>' + wd(stop.titel) + '</span>' + extra + '</p>' : ''; };
   if (chosen) { renderChapterScreen(chosen); return; }
 
   /* ---------- Het overzicht ---------- */
@@ -344,24 +343,23 @@ export function renderPath(arg: string, selected?: number): void {
   const remembered = (() => { try { return sessionStorage.getItem('pad-hoofdstuk-' + p.key) ?? ''; } catch { return ''; } })();
   const first = (section === 'extra' ? extraTabs[0] : section === 'oefen' ? oefenTabs[0] : undefined) ?? tabs.find((x) => x.id === remembered) ?? nextTab ?? main[0];
   const navRow = (tab: Tab) => {
-    const done = doneOf(tab), total = tab.list.length, full = total > 0 && done === total, stop = stopOf(tab);
+    const done = doneOf(tab), total = tab.list.length, full = total > 0 && done === total;
     return '<li><button type="button" class="route-row' + (full ? ' is-done' : '') + (tab === nextTab ? ' is-now' : '') + (tab === first ? ' is-on' : '') + '" data-chapter="' + tab.id + '" aria-pressed="' + (tab === first) + '">' +
       '<span class="route-dot">' + dotOf(tab) + '</span><span class="route-t"><span class="route-top"><b>' + tab.title + '</b>' + (total ? '<small>' + done + '/' + total + '</small>' : '') + '</span>' +
-      (stop ? '<span class="route-ms">' + btnIcon(full ? 'check' : 'star') + '<span>' + t('Mijlpaal ') + stopNo(tab) + ': ' + wd(stop.titel) + '</span></span>' : '<span class="route-sub">' + tab.sub + '</span>') +
+      '<span class="route-sub">' + tab.sub + '</span>' +
       (total ? '<span class="route-bar" aria-hidden="true"><i style="width:' + Math.round(done / total * 100) + '%"></i></span>' : '') + '</span></button></li>';
   };
   const panel = (tab: Tab) => {
-    const stop = stopOf(tab), si = stopItemOf(tab), vraag = vraagOf(tab), href = '#pad-' + p.key + '/' + tab.id;
+    const vraag = vraagOf(tab), href = '#pad-' + p.key + '/' + tab.id;
     const kicker = tab.group === 'extra' ? t('Extra route') : tab.group ? t('Oefenen') : t('Hoofdstuk ') + number(tab) + t(' van ') + main.length;
-    const ms = stop ? '<div class="chapter-ms' + (tab.list.length && doneOf(tab) === tab.list.length ? ' is-done' : '') + '">' + (si ? '<span class="ms-pic">' + itemThumb(p, si) + '</span>' : '') + '<span class="ms-body"><small>' + btnIcon('star') + t('Mijlpaal ') + stopNo(tab) + ' · ' + t('hier werk je naartoe') + '</small><b>' + wd(stop.titel) + '</b>' +
-      (si ? '<span class="ms-note">' + t('Na les ') + numOf(si.slug) + t(' werkt het.') + '</span>' : '') + '</span></div>' : '';
+    const ms = endLine(tab);
     return '<p class="cs-kicker">' + kicker + '</p><h2 class="chapter-h">' + tab.title + '</h2>' +
-      (vraag ? '<p class="chapter-goal">' + btnIcon('question') + '<span>' + wd(vraag) + '</span></p>' : '') + '<p class="chapter-sub">' + tab.sub + '</p>' + ms +
-      (tab.list.length ? '<ol class="lesson-rows">' + tab.list.map((l) => lessonRow(l, si)).join('') + '</ol>' : '') +
+      (vraag ? '<p class="chapter-goal">' + btnIcon('question') + '<span>' + wd(vraag) + '</span></p>' : '') + ms +
+      (tab.list.length ? '<ol class="lesson-rows">' + tab.list.map(lessonRow).join('') + '</ol>' : '') +
       '<a class="link route-open" href="' + href + '">' + t('Open dit hoofdstuk') + ' →</a>';
   };
   const route = '<p class="route-swipe">' + btnIcon('next') + t('Veeg voor alle hoofdstukken') + '</p><div class="route-nav">' + groups.map(([h, list]) => '<h2 class="reis-h">' + h + '</h2><ol class="pad-route">' + list.map(navRow).join('') + '</ol>').join('') +
-    (g?.reis?.length ? '<p class="route-hint">' + t('Elk hoofdstuk eindigt met een mijlpaal: iets dat daarna echt werkt.') + '</p>' : '') + '</div>' +
+    '</div>' +
     '<div class="route-panel stack" id="route-panel" aria-live="polite">' + panel(first) + '</div>';
   const extraLink = (href: string, ic: string, text: string) => '<a class="pill" href="' + href + '">' + btnIcon(ic) + text + '</a>';
   const extras = '<nav class="path-extras" aria-label="' + t('Meer bij dit pad') + '">' + stampLine(p) +
@@ -389,20 +387,18 @@ export function renderPath(arg: string, selected?: number): void {
     const step = (to: Tab | undefined, label: string, cls: string, end = '') => to ? '<a class="link ' + cls + '" href="#pad-' + p!.key + '/' + to.id + '">' + label + to.title + end + '</a>' : '<span></span>';
     const steps = '<nav class="chapter-steps" aria-label="' + t('Hoofdstukken') + '">' + step(prev, '← ', 'prev') + step(after, '', 'next', ' →') + '</nav>';
     if (tab.id === 'opdrachten') { view.innerHTML = top + goalsSection() + steps; return; }
-    const done = doneOf(tab), stop = stopOf(tab), stopItem = stop ? tab.list.find((x) => x.slug === stop.les) : undefined;
+    const done = doneOf(tab);
     const kicker = tab.group === 'extra' ? t('Extra route') : t('Hoofdstuk ') + number(tab) + t(' van ') + main.length;
     const vraag = g?.vragen?.[tab.id] ?? (tab.id.includes('-') ? g?.vragen?.[tab.id.split('-')[0]] : undefined);
     const project = projects.find((pj) => tab.list.some((x) => x.slug === pj.lessons[pj.lessons.length - 1]));
-    const ms = stop ? '<section class="chapter-ms' + (done === tab.list.length && done ? ' is-done' : '') + '">' + (stopItem ? '<span class="ms-pic">' + itemThumb(p!, stopItem) + '</span>' : '') + '<span class="ms-body"><small>' + btnIcon('star') + t('Mijlpaal ') + stopNo(tab) + ' · ' + t('hier werk je naartoe') + '</small><b>' + wd(stop.titel) + '</b>' +
-      (stopItem ? '<span class="ms-note">' + t('Na les ') + numOf(stopItem.slug) + t(' werkt het.') + '</span>' : '') + (project ? '<a href="#project-' + project.key + '">' + t('Test je eigen bord') + '</a>' : '') + '</span></section>' : '';
+    const ms = endLine(tab, project ? ' <a href="#project-' + project.key + '">' + t('Test je eigen bord') + '</a>' : '');
     const k = pKits.find((x) => String(x.chapter) === tab.id);
     const parts = k ? '<a class="chapter-kit" href="#spullen-' + p!.key + '">' + btnIcon('cart') + '<span><b>' + k.items.length + (k.items.length === 1 ? t(' nieuw onderdeel') : t(' nieuwe onderdelen')) + '</b> · ' + t('ongeveer ') + euro(k.cost) + '</span><span class="go">' + t('Bekijk') + '</span></a>' : '';
-    const row = (l: PathItem) => lessonRow(l, stopItem);
     const soon = (tab.soon ?? []).map((x) => '<li class="later"><span class="n">…</span><span><b>' + x + '</b><small>' + t('Volgt') + '</small></span></li>').join('');
     view.innerHTML = top + '<section class="chapter-screen pad-' + p!.key + '"><div class="cs-side stack"><p class="cs-kicker">' + kicker + '</p><h1>' + tab.title + '</h1>' +
       (vraag ? '<p class="chapter-goal">' + btnIcon('question') + '<span>' + wd(vraag) + '</span></p>' : '') + '<p class="chapter-sub">' + tab.sub + (tab.list.length ? ' · ' + done + t(' van ') + tab.list.length + t(' klaar') : '') + '</p>' + ms + parts + '</div>' +
       '<div class="cs-main stack">' + (p!.key === 'computer' && tab.id === '5' ? machineTeaser() : '') + (tab.id === String(REKEN_CHAPTER_ID) ? speelTeaser() : '') +
-      '<h2>' + tab.list.length + (tab.list.length === 1 ? t(' les') : t(' lessen')) + '</h2><ol class="lesson-rows">' + tab.list.map(row).join('') + soon + '</ol>' + steps + '</div></section>';
+      '<h2>' + tab.list.length + (tab.list.length === 1 ? t(' les') : t(' lessen')) + '</h2><ol class="lesson-rows">' + tab.list.map(lessonRow).join('') + soon + '</ol>' + steps + '</div></section>';
     prepareMachineTeaser();
   }
 }
