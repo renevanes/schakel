@@ -1,5 +1,12 @@
 [
   {
+    "version": "0.207",
+    "date": "2026-12-14",
+    "changes": [
+      "Computer bouwen: de Vakroute heeft drie nieuwe lessen: poorten van binnen, van woorden naar opdrachtgetallen, en geheugen en bussen."
+    ]
+  },
+  {
     "version": "0.206",
     "date": "2026-12-14",
     "changes": [
