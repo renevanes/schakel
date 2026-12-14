@@ -87,7 +87,7 @@ export function createStats(cfg: StatsConfig, get: typeof fetch = fetch, clock =
     }),
     /** Beheer: alles voor een periode van 1 tot 30 dagen. */
     detail: (days: number) => cached('detail-' + days, async (): Promise<Detail> => {
-      const now = clock(), d = Math.min(30, Math.max(1, Math.round(days)));
+      const now = clock(), d = Math.min(31, Math.max(1, Math.round(days)));
       const r = await query(wrap([
         group('dag', 'date', 100, 'date_ASC'),
         group('pagina', 'requestPath', 15),
