@@ -721,6 +721,7 @@ export function renderMore(): void {
     '<h2 class="more-head">' + t('Jij') + '</h2><ul class="tiles">' +
     item('#account', t('Mijn bouwprofiel'), t('Wissel van bouwer of open je account'), 'profiel') +
     item('#weergave', t('Weergave en leesbaarheid'), t('Licht of donker, meer contrast, grotere tekst en minder beweging'), 'over') +
+    item('#sam', t('Sam en voorlezen'), t('Hoe Sam eruitziet, en tempo en stem bij voorlezen'), 'profiel') +
     item('#voortgang', t('Mijn voortgang'), t('Wat je gedaan hebt, en meenemen naar een ander toestel'), 'voortgang') +
     item('#werkplaats', t('Mijn werkplaats'), t('Wat je echt gebouwd hebt, met foto, en je stempels. Te delen met een link.'), 'bouwen') +
     item('#stad', t('Schakelstad'), t('Je voortgang als kaart: elk pad een wijk, elke les een gebouw'), 'leren') +

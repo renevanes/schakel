@@ -69,7 +69,7 @@ if (typeof document !== 'undefined') {
   document.addEventListener('keydown', (e) => { if (e.key === 'Escape') document.querySelectorAll('.speak-switch').forEach(closeSpeak); });
 }
 
-/** Een deel voor op Meer > Weergave en leesbaarheid. */
+/** Een deel voor op Meer > Sam en voorlezen. */
 export function speechSettingsCard(): string {
   if (!canSpeak()) return '<div class="card stack"><h2>' + t('Voorlezen') + '</h2><p>' + t('Dit toestel kan niet voorlezen.') + '</p></div>';
   const now = getSpeech();
@@ -167,7 +167,7 @@ export function renderVoiceHelp(): void {
   document.querySelector<HTMLElement>('#view')!.innerHTML = '<section class="stack voice-help"><h1>' + t('Een mooiere stem') + '</h1><p class="lead">' +
     t('Schakel leest voor met een stem die op je toestel staat. Zo werkt het ook zonder internet en blijft wat je leest op je toestel. Veel toestellen hebben een mooiere stem die je er gratis bij kunt zetten.') + '</p>' +
     '<div class="card stack"><h2>' + mine.name + '</h2>' + list(mine) +
-    (canSpeak() ? '<div class="row"><button type="button" class="btn" data-speech-try>' + icon('speak') + t('Probeer') + '</button><a class="btn" href="#weergave">' + icon('back') + t('Naar Weergave') + '</a></div>' : '') +
+    (canSpeak() ? '<div class="row"><button type="button" class="btn" data-speech-try>' + icon('speak') + t('Probeer') + '</button><a class="btn" href="#sam">' + icon('back') + t('Terug') + '</a></div>' : '') +
     '</div><details class="card"><summary>' + t('Een ander toestel') + '</summary>' +
     others.map((d) => '<h3>' + all[d].name + '</h3>' + list(all[d])).join('') + '</details></section>';
 }

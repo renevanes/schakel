@@ -4,7 +4,7 @@ import { handleStepCopy, leaveLessonLinks, openInsideLesson, readLessonAddress, 
 import { artTeaser, circuitTeaserFrames, mountArtTeaser, mountCircuitTeaser } from './lesson-teaser';
 import { reducedMotion } from './display-settings';
 import { autoTour } from './rondleiding';
-import { renderDisplay } from './display-view';
+import { renderDisplay, renderSamSettings } from './display-view';
 import { renderVoiceHelp } from './speech-view';
 import { displaySwitch } from './display-menu';
 import { kindTag, lessonCover, lessonTop, phaseBar, workModes, type LessonKind, type PhaseGroup, paceChoice } from './lesson-kind';
@@ -660,6 +660,7 @@ const PAGES: Record<string, { tab: string; render: () => void; sub?: boolean }> 
   inlogcode: { tab: 'meer', render: renderAuth },
   meer: { tab: 'meer', render: renderMore },
   weergave: { tab: 'meer', render: renderDisplay, sub: true },
+  sam: { tab: 'meer', render: renderSamSettings, sub: true },
   'betere-stem': { tab: 'meer', render: renderVoiceHelp, sub: true },
   voortgang: { tab: 'meer', render: renderProgress, sub: true },
   nieuw: { tab: 'meer', render: renderNews, sub: true },
@@ -733,7 +734,7 @@ const searchButton = $('#head-search');
 searchButton.innerHTML = icon('search');
 searchButton.setAttribute('aria-label', t('Zoeken'));
 searchButton.title = t('Zoeken');
-/* Weergave en taal: hetzelfde knopje als in de lesbalk. Taal en versie staan in zijn menu (keuze Rene, 14 dec 2026). */
+/* Weergave: hetzelfde knopje als in de lesbalk, alleen voor het beeld (Rene, 14 dec 2026). */
 $('#head-display').innerHTML = displaySwitch();
 /* Taal en versie staan ook los in de kop (Rene, 14 dec 2026). */
 const langButton = $('#lang');

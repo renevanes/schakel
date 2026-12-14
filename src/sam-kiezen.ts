@@ -10,7 +10,8 @@ export function samLookName(look: SamLook): string {
 
 /**
  * Vier knopjes om te kiezen hoe Sam eruitziet, elk met een plaatje en een naam.
- * Staat in Weergave en taal en in de chat, onder een tik op Sams portret (keuze Rene, 14 dec 2026).
+ * Staat op Meer > Sam en voorlezen en in de chat, onder een tik op Sams portret (keuze Rene, 14 dec 2026).
+ * Niet in het menu Weergave: dat is alleen voor het beeld.
  */
 export function samLookRow(): string {
   const now = getDisplay().sam;

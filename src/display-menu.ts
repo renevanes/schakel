@@ -1,21 +1,18 @@
 import { DISPLAY_CHOICES, getDisplay, saveDisplay, type DisplaySetting } from './display-settings';
-import { lang, setLang, t } from './i18n';
-import changelog from '../changelog.json';
-import { samLookRow } from './sam-kiezen';
-
-const VERSION = (changelog as { version: string }[])[0].version;
+import { t } from './i18n';
 
 /**
- * Het knopje Weergave en taal, in de kop van elk scherm en in de vaste lesbalk: taal, licht of donker, contrast,
- * tekstgrootte, leesletter, beweging en hoe Sam eruitziet, zonder de les te verlaten. Dezelfde keuzes als op Meer > Weergave en leesbaarheid (#weergave).
- * Onderaan staat de versie met Wat is er nieuw (keuze Rene, 14 dec 2026: taal en versie in dit menu, niet als losse knoppen).
+ * Het knopje Weergave, in de kop van elk scherm en in de vaste lesbalk: alleen hoe het beeld eruitziet. Licht of donker, contrast,
+ * tekstgrootte, leesletter en beweging, zonder de les te verlaten. Dezelfde keuzes als op Meer > Weergave en leesbaarheid (#weergave).
+ * Taal, Sams uiterlijk en voorlezen staan hier bewust niet in (Rene, 14 dec 2026): taal heeft een eigen knop,
+ * Sam kies je met een tik op Sams portret in de chat of op Meer > Sam en voorlezen (#sam).
  */
 const attr = (s: string) => s.replace(/&/g, '&amp;').replace(/"/g, '&quot;');
 
 /** Half licht, half donker: het teken voor weergave en contrast. */
 export const displayIcon = '<svg class="ic" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor" stroke="none"/></svg>';
 
-function rows(): { key: DisplaySetting; name: string; labels: string[] }[] {
+function rows(): { key: Exclude<DisplaySetting, 'sam'>; name: string; labels: string[] }[] {
   return [
     { key: 'theme', name: t('Kleuren'), labels: [t('Toestel'), t('Licht'), t('Donker')] },
     { key: 'contrast', name: t('Contrast'), labels: [t('Gewoon'), t('Meer')] },
@@ -27,18 +24,15 @@ function rows(): { key: DisplaySetting; name: string; labels: string[] }[] {
 
 function menuBody(): string {
   const now = getDisplay();
-  const language = '<div class="display-row" role="radiogroup" aria-label="' + attr(t('Taal')) + ' · Language"><span>' + t('Taal') + ' · Language</span><div class="display-seg">' +
-    (['nl', 'en'] as const).map((l) => '<button type="button" role="radio" lang="' + l + '" data-display-lang="' + l + '" aria-checked="' + (lang === l) + '">' + (l === 'nl' ? 'Nederlands' : 'English') + '</button>').join('') + '</div></div>';
-  return '<p class="level-menu-head">' + t('Hoe wil je het zien?') + '</p>' + language + rows().map((r) =>
+  return '<p class="level-menu-head">' + t('Hoe wil je het zien?') + '</p>' + rows().map((r) =>
     '<div class="display-row" role="radiogroup" aria-label="' + attr(r.name) + '"><span>' + r.name + '</span><div class="display-seg">' +
     DISPLAY_CHOICES[r.key].map((c, n) => '<button type="button" role="radio" data-display-set="' + r.key + ':' + c + '" aria-checked="' + (now[r.key] === c) + '">' + r.labels[n] + '</button>').join('') +
-    '</div></div>').join('') + samLookRow() + '<p class="note">' + t('Geldt voor heel Schakel in deze browser.') + '</p>' +
-    '<p class="display-version"><span>' + t('Schakel bèta') + ' ' + VERSION + '</span> · <a href="#nieuw">' + t('Wat is er nieuw') + '</a></p>';
+    '</div></div>').join('') + '<p class="note">' + t('Geldt voor heel Schakel in deze browser.') + '</p>';
 }
 
 /** Het knopje met zijn menu, voor in .les-tools en in de kop. */
 export function displaySwitch(): string {
-  const label = t('Weergave en taal');
+  const label = t('Weergave');
   return '<div class="display-switch"><button type="button" class="les-tool" data-display-open aria-expanded="false" aria-haspopup="true" aria-label="' + attr(label) + '" title="' + attr(label) + '">' + displayIcon + '</button>' +
     '<div class="level-menu display-menu" hidden>' + menuBody() + '</div></div>';
 }
@@ -63,8 +57,6 @@ if (typeof document !== 'undefined') document.addEventListener('click', (e) => {
     menu.hidden = !open;
     b.setAttribute('aria-expanded', String(open));
     if (open) menu.querySelector<HTMLElement>('[aria-checked="true"]')?.focus({ preventScroll: true });
-  } else if (b.dataset.displayLang === 'nl' || b.dataset.displayLang === 'en') {
-    if (b.dataset.displayLang !== lang) setLang(b.dataset.displayLang);
   } else if (b.dataset.displaySet) {
     const [key, value] = b.dataset.displaySet.split(':');
     saveDisplay({ ...getDisplay(), [key]: value });

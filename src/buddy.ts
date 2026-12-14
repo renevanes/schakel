@@ -88,7 +88,7 @@ export function mountBuddy(): void {
   q('.sam-buddy-name small').textContent = buddyUrl ? t('AI-assistent') : t('Leshulp');
   q('.buddy-new').innerHTML = icon('plus') + t('Nieuw gesprek');
   q('.buddy-new').hidden = !buddyUrl;
-  /* Een tik op Sams portret laat de vier uiterlijken zien; kiezen kan ook in Weergave en taal. */
+  /* Een tik op Sams portret laat de vier uiterlijken zien; kiezen kan ook op Meer > Sam en voorlezen. */
   const kies = q<HTMLButtonElement>('.sam-kies'), rij = q('.sam-kies-rij');
   kies.setAttribute('aria-label', t('Kies hoe Sam eruitziet'));
   kies.title = t('Kies hoe Sam eruitziet');

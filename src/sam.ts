@@ -52,7 +52,7 @@ export function samWalker(down: boolean, gesture: false | 'reach' | 'clicked' = 
     '<g transform="translate(1 -68) scale(.52)">'+face()+'</g></g></g>';
 }
 
-/** Het portret dat iemand gekozen heeft (Weergave en taal, of in de chat). */
+/** Het portret dat iemand gekozen heeft (Meer > Sam en voorlezen, of in de chat). */
 export function samPortrait(): string { return samAvatar(getDisplay().sam); }
 
 /** Na een andere keuze krijgt elk portret op het scherm meteen het nieuwe uiterlijk; de keuzeknopjes zelf blijven staan. */
