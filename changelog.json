@@ -1,5 +1,12 @@
 [
   {
+    "version": "0.185",
+    "date": "2026-12-14",
+    "changes": [
+      "Zo gaat de les op het voorblad is nu één knopje naast duur en moeilijkheid: tik erop en je ziet de delen van de les op een rij."
+    ]
+  },
+  {
     "version": "0.184",
     "date": "2026-12-14",
     "changes": [
