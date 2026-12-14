@@ -1,5 +1,13 @@
 [
   {
+    "version": "0.196",
+    "date": "2026-12-14",
+    "changes": [
+      "Tempo en stem voor voorlezen staan nu onder het luidsprekertje in de les, met bovenaan Lees voor.",
+      "Tijdens voorlezen licht nu precies de zin op die je hoort."
+    ]
+  },
+  {
     "version": "0.195",
     "date": "2026-12-14",
     "changes": [
