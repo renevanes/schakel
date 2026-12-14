@@ -43,11 +43,12 @@ const q = (qq: Words, opts: Words[], why: Words) => ({ q: qq, opts, a: 0, why })
 type Card = PcLesson['cards'][number];
 const card = (h: Words, p: Words, bouwer: Words, maker: Words): Card => ({ h, p, levels: { bouwer, maker } });
 
-export interface PadVerhaal { pad: VerhaalPad; id: number; sub: Words; lessons: PcLesson[]; proeven: Record<string, Proef>; end: Words }
+/** titel: wat het eerste hoofdstuk uitlegt (Rene, 14 dec 2026: "Het verhaal" is een rare titel). */
+export interface PadVerhaal { pad: VerhaalPad; id: number; titel: Words; sub: Words; lessons: PcLesson[]; proeven: Record<string, Proef>; end: Words }
 
 /* ---------------------------------------------------------------- Programmeren */
 const PROGRAMMEREN: PadVerhaal = {
-  pad: 'programmeren', id: PAD_VERHAAL_IDS.programmeren,
+  pad: 'programmeren', id: PAD_VERHAAL_IDS.programmeren, titel: ['Wat een programma doet', 'What a program does'],
   sub: ['Drie korte lessen zonder spullen: wat een programma is en wat een bordje kan', 'Three short lessons without parts: what a program is and what a board can do'],
   end: ['Je weet nu wat een programma is en wat een bordje kan meten en laten zien. In het volgende hoofdstuk zet je je eerste programma op een micro:bit.', 'You now know what a program is and what a board can measure and show. In the next chapter you put your first program on a micro:bit.'],
   proeven: {
@@ -143,7 +144,7 @@ const PROGRAMMEREN: PadVerhaal = {
 
 /* ---------------------------------------------------------------- Robots */
 const ROBOTS: PadVerhaal = {
-  pad: 'robots', id: PAD_VERHAAL_IDS.robots,
+  pad: 'robots', id: PAD_VERHAAL_IDS.robots, titel: ['Wat een robot is', 'What a robot is'],
   sub: ['Drie korte lessen zonder spullen: wat een robot is en hoe hij beweegt', 'Three short lessons without parts: what a robot is and how it moves'],
   end: ['Je weet nu dat een robot meet, beslist en beweegt, en hoe twee wielen hem laten sturen. In het volgende hoofdstuk laat je je robotauto rijden.', 'You now know that a robot measures, decides and moves, and how two wheels let it steer. In the next chapter you make your robot car drive.'],
   proeven: {
@@ -233,7 +234,7 @@ const ROBOTS: PadVerhaal = {
 
 /* ---------------------------------------------------------------- Sensoren */
 const SENSOREN: PadVerhaal = {
-  pad: 'sensoren', id: PAD_VERHAAL_IDS.sensoren,
+  pad: 'sensoren', id: PAD_VERHAAL_IDS.sensoren, titel: ['Meten en zelf regelen', 'Measuring and controlling'],
   sub: ['Drie korte lessen zonder spullen: hoe een apparaat meet en zelf iets regelt', 'Three short lessons without parts: how a device measures and controls something by itself'],
   end: ['Je weet nu hoe een apparaat meet en zelf iets aan- en uitzet. In het volgende hoofdstuk lees je je eerste sensor uit.', 'You now know how a device measures and switches something on and off by itself. In the next chapter you read your first sensor.'],
   proeven: {
@@ -331,7 +332,7 @@ const SENSOREN: PadVerhaal = {
 
 /* ---------------------------------------------------------------- Pico */
 const PICO: PadVerhaal = {
-  pad: 'pico', id: PAD_VERHAAL_IDS.pico,
+  pad: 'pico', id: PAD_VERHAAL_IDS.pico, titel: ['Een computer op één chip', 'A computer on one chip'],
   sub: ['Drie korte lessen zonder spullen: een computertje op één chip en Python', 'Three short lessons without parts: a tiny computer on one chip and Python'],
   end: ['Je weet nu wat een Pico is, wat een pin doet en hoe Python er opdrachten aan geeft. In het volgende hoofdstuk zet je hem op je prikbord.', 'You now know what a Pico is, what a pin does and how Python gives it instructions. In the next chapter you put it on your breadboard.'],
   proeven: {
@@ -421,7 +422,7 @@ const PICO: PadVerhaal = {
 
 /* ---------------------------------------------------------------- ESP32 */
 const ESP32: PadVerhaal = {
-  pad: 'esp32', id: PAD_VERHAAL_IDS.esp32,
+  pad: 'esp32', id: PAD_VERHAAL_IDS.esp32, titel: ['Een bordje op je wifi', 'A board on your wifi'],
   sub: ['Drie korte lessen zonder spullen: hoe een bordje op je wifi komt, en waarom zonder cloud', 'Three short lessons without parts: how a board joins your wifi, and why without a cloud'],
   end: ['Je weet nu hoe een bordje op je wifi komt en waarom je het zonder cloud bouwt. In het volgende hoofdstuk zet je je eerste programma op de ESP32.', 'You now know how a board joins your wifi and why you build it without a cloud. In the next chapter you put your first program on the ESP32.'],
   proeven: {
@@ -518,7 +519,7 @@ const ESP32: PadVerhaal = {
 
 /* ---------------------------------------------------------------- Pc samenstellen */
 const SAMENSTELLEN: PadVerhaal = {
-  pad: 'samenstellen', id: PAD_VERHAAL_IDS.samenstellen,
+  pad: 'samenstellen', id: PAD_VERHAAL_IDS.samenstellen, titel: ['Wat er in een pc zit', 'What is inside a PC'],
   sub: ['Drie korte lessen zonder spullen: wat er in een pc zit en waarom niet alles past', 'Three short lessons without parts: what is inside a PC and why not everything fits'],
   end: ['Je weet nu wat elk onderdeel van een pc doet en waarom onderdelen bij elkaar moeten passen. In het volgende hoofdstuk zet je de pc in elkaar.', 'You now know what every part of a PC does and why parts have to fit together. In the next chapter you put the PC together.'],
   proeven: {
@@ -615,7 +616,7 @@ const SAMENSTELLEN: PadVerhaal = {
 
 /* ---------------------------------------------------------------- Netwerk */
 const NETWERK: PadVerhaal = {
-  pad: 'netwerk', id: PAD_VERHAAL_IDS.netwerk,
+  pad: 'netwerk', id: PAD_VERHAAL_IDS.netwerk, titel: ['Hoe een bericht reist', 'How a message travels'],
   sub: ['Drie korte lessen zonder spullen: hoe een bericht reist en wie er mee kan kijken', 'Three short lessons without parts: how a message travels and who can look along'],
   end: ['Je weet nu hoe een bericht in stukjes over het internet reist en waar het onderweg kwetsbaar is. In het volgende hoofdstuk stuur je zelf bits over een draad.', 'You now know how a message travels across the internet in pieces and where it is vulnerable on the way. In the next chapter you send bits over a wire yourself.'],
   proeven: {
@@ -711,5 +712,5 @@ const NETWERK: PadVerhaal = {
 
 export const PAD_VERHALEN: PadVerhaal[] = [PROGRAMMEREN, ROBOTS, SENSOREN, PICO, ESP32, SAMENSTELLEN, NETWERK];
 /** Het hoofdstuk Het verhaal van een pad, voor nl.ts, en.ts en paths.ts. */
-export const padVerhaalChapter = (v: PadVerhaal) => ({ key: String(v.id), title: ['Het verhaal', 'The story'] as Words, sub: v.sub, icon: 'story' });
+export const padVerhaalChapter = (v: PadVerhaal) => ({ key: String(v.id), title: v.titel, sub: v.sub, icon: 'story' });
 export const padVerhaalOf = (slug: string): PadVerhaal | undefined => PAD_VERHALEN.find((v) => v.lessons.some((l) => l.slug === slug));
