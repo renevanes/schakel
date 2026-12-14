@@ -22,6 +22,14 @@ const chipBox = (x: number, y: number, w: number, h: number, label: string): str
 const paperBox = (x: number, y: number, w: number, h: number, label: string, cls = 'paper'): string => '<rect x="' + x + '" y="' + y + '" width="' + w + '" height="' + h + '" rx="4" class="' + cls + '"/>' + tx(x + w / 2, y + h / 2 + 4, label, 'mid tiny');
 const arr = (x1: number, y1: number, x2: number, y2: number): string => '<path d="M' + x1 + ' ' + y1 + 'L' + x2 + ' ' + y2 + '" class="arrow"/>';
 
+/** Condensator: twee platen met aansluitdraden, verticaal of horizontaal. */
+const capV = (x: number, y: number): string => '<path d="M' + (x - 12) + ' ' + y + 'H' + (x + 12) + 'M' + (x - 12) + ' ' + (y + 7) + 'H' + (x + 12) + '" class="w thick"/>';
+const capH = (x: number, y: number): string => '<path d="M' + x + ' ' + (y - 12) + 'V' + (y + 12) + 'M' + (x + 7) + ' ' + (y - 12) + 'V' + (y + 12) + '" class="w thick"/>';
+/** Oplaadkromme van x0 tot x1, van y0 (leeg) naar y1 (vol), met tijdconstante k (deel van de breedte). */
+const rcCurve = (x0: number, x1: number, y0: number, y1: number, k = 0.25): string =>
+  '<path d="M' + Array.from({ length: 41 }, (_, i) => { const f = i / 40; return (x0 + f * (x1 - x0)).toFixed(1) + ' ' + (y0 + (y1 - y0) * (1 - Math.exp(-f / k))).toFixed(1); }).join('L') + '" class="w hot"/>';
+const state = (x: number, y: number, label: string, on = false, end = false): string => '<circle cx="' + x + '" cy="' + y + '" r="15" class="' + (on ? 'lamp on' : 'paper') + '"' + (end ? ' stroke-width="4"' : '') + '/>' + tx(x, y + 4, label, 'mid tiny');
+
 export const VAK_ART: Record<string, Art[]> = {
   'vak-de-wetten-van-stroom': [
     [['Met 5 volt over 1000 ohm loopt er 5 milliampère.', 'With 5 volts across 1000 ohms, 5 milliamps flows.'],
@@ -144,5 +152,47 @@ export const VAK_ART: Record<string, Art[]> = {
     [['Hoe verder van de kern, hoe groter en hoe trager: het tussengeheugen kost een paar tikken, het werkgeheugen honderden.', 'The further from the core, the bigger and the slower: the in-between memory costs a few ticks, working memory hundreds.'],
       [[L('kern', 'core'), '', 30], ['L1', '4', 50], ['L2', '15', 70], ['L3', '50', 90], ['RAM', '300', 110]].map(([l, ticks, w], i) =>
         '<rect x="' + (120 - +w) + '" y="' + (6 + i * 22) + '" width="' + +w * 2 + '" height="18" rx="3" class="' + (i ? 'bar weak' : 'chip') + '"/>' + tx(120, 19 + i * 22, String(l), 'mid tiny' + (i ? '' : ' chiptx')) + (ticks ? tx(120 + +w + 14, 19 + i * 22, String(ticks), 'tiny') : '')).join('')],
+  ],
+  'vak-condensatoren-en-tijd': [
+    [['Een condensator van 100 microfarad bevat bij 5 volt 0,0005 coulomb lading.', 'A capacitor of 100 microfarads holds 0.0005 coulombs of charge at 5 volts.'],
+      '<path d="M70 30V90H150V30" class="w thick"/><rect x="72" y="52" width="76" height="36" fill="' + BLUE + '"/>' + tx(110, 74, '+ + + +', 'mid small') + tx(110, 18, '100 µF', 'mid small') +
+      tx(196, 50, 'Q = C × U', 'mid small') + tx(196, 72, n('5 × 0,0001'), 'mid tiny') + tx(196, 90, n('= 0,0005 C'), 'mid tiny hot') + tx(40, 74, '5 V', 'mid small')],
+    [['Na één tijdconstante, 10 000 ohm keer 100 microfarad is 1 seconde, is de condensator voor 63 procent vol.', 'After one time constant, 10,000 ohms times 100 microfarads is 1 second, the capacitor is 63 percent full.'],
+      '<path d="M30 14V100H226" class="w"/>' + rcCurve(30, 226, 100, 24, 0.25) + '<path d="M79 100V52H30" class="arrow" fill="none" stroke-dasharray="4 3"/>' +
+      tx(79, 114, '1 s', 'mid tiny') + tx(2, 56, '63%', 'tiny') + tx(150, 50, n('τ = R × C'), 'mid small') + tx(150, 70, n('10 kΩ × 100 µF = 1 s'), 'mid tiny')],
+    [['Met 10 000 ohm en 68 microfarad ziet de chip na 0,47 seconde een 1.', 'With 10,000 ohms and 68 microfarads the chip sees a 1 after 0.47 seconds.'],
+      '<path d="M30 14V100H226" class="w"/>' + rcCurve(30, 226, 100, 24, 0.3) + '<path d="M30 62H226" class="w" stroke-dasharray="4 3"/>' + dot(71, 62) + '<path d="M71 62V100" class="arrow"/>' +
+      tx(71, 114, n('0,47 s'), 'mid tiny hot') + tx(150, 56, L('chip ziet 1', 'chip sees 1'), 'mid tiny') + tx(150, 80, n('0,69 × 0,68 s'), 'mid tiny') + tx(4, 58, n('2,5'), 'tiny')],
+    [['De klokchip laat de condensator heen en weer lopen tussen een derde en twee derde van de voeding.', 'The clock chip lets the capacitor go back and forth between a third and two thirds of the supply.'],
+      '<path d="M20 40H226M20 80H226" class="w" stroke-dasharray="4 3"/>' + tx(4, 44, '⅔', 'tiny') + tx(4, 84, '⅓', 'tiny') +
+      '<path d="M20 80Q40 44 56 40Q72 76 88 80Q104 44 120 40Q136 76 152 80Q168 44 184 40Q200 76 216 80" class="w hot"/>' +
+      '<path d="M20 112V100H56V112H88V100H120V112H152V100H184V112H216" class="w thick"/>' + tx(120, 24, L('klokchip 555', 'clock chip 555'), 'mid tiny')],
+    [['Een condensator van 100 nanofarad vlak naast de chip vangt het stootje stroom op.', 'A capacitor of 100 nanofarads right next to the chip catches the burst of current.'],
+      wire('M10 24H230', 'hot') + wire('M10 100H230') + tx(14, 18, '+', 'small') + tx(14, 116, '−', 'small') + chipBox(120, 44, 80, 34, L('chip', 'chip')) +
+      wire('M160 24V44M160 78V100') + wire('M90 24V56M90 63V100') + capV(90, 56) + tx(54, 64, '100 nF', 'mid tiny') + '<path d="M98 50Q120 40 120 56" class="arrow" fill="none"/>'],
+    [['Een stroomrem en een condensator maken van een hobbelig signaal een gelijkmatig signaal.', 'A brake and a capacitor turn a bumpy signal into a smooth one.'],
+      '<path d="M8 70V40H22V70H36V40H50V70H64V40H78V70" class="w"/>' + resistor(108, 56, [], 28) + wire('M78 56H94M122 56H150M150 56V68M150 76V100') + capV(150, 68) + wire('M150 56H170') +
+      '<path d="M174 60Q190 52 206 58T236 56" class="w hot"/>' + tx(43, 92, L('hobbelig', 'bumpy'), 'mid tiny') + tx(205, 84, L('glad', 'smooth'), 'mid tiny') + tx(150, 114, n('f = 1 ÷ (2π × R × C)'), 'mid tiny')],
+  ],
+  'vak-toestandsmachines': [
+    [['Een verkeerslicht gaat van toestand naar toestand: groen, oranje, rood en weer groen.', 'A traffic light goes from state to state: green, amber, red and green again.'],
+      [['#9ed49a', L('groen', 'green')], ['#ffd27a', L('oranje', 'amber')], ['#f4a3a3', L('rood', 'red')]].map(([c, l], i) =>
+        '<circle cx="' + (50 + i * 70) + '" cy="50" r="20" fill="' + c + '" stroke="#6b7580" stroke-width="2"/>' + tx(50 + i * 70, 88, l, 'mid tiny')).join('') +
+      arr(72, 50, 96, 50) + arr(142, 50, 166, 50) + '<path d="M190 66Q120 120 50 72" class="arrow" fill="none"/>'],
+    [['Vier rondjes voor het slot: 0 niets goed, 1 goed, 1 0 goed en open.', 'Four circles for the lock: 0 nothing right, 1 right, 1 0 right and open.'],
+      state(30, 50, '0') + state(90, 50, '1') + state(150, 50, '10') + state(210, 50, L('open', 'open'), true, true) +
+      arr(46, 50, 74, 50) + arr(106, 50, 134, 50) + arr(166, 50, 194, 50) + tx(60, 42, '1', 'mid tiny') + tx(120, 42, '0', 'mid tiny') + tx(180, 42, '1', 'mid tiny') +
+      '<path d="M146 66Q90 110 34 68" class="arrow" fill="none"/>' + tx(90, 104, '0', 'mid tiny')],
+    [['De tabel zegt per toestand en klopje waar je heen gaat: vanuit 2 gaat een 1 naar open.', 'The table says per state and knock where you go: from 2 a 1 goes to open.'],
+      [['', L('klop 0', 'knock 0'), L('klop 1', 'knock 1')], ['0', '0', '1'], ['1', '2', '1'], ['2', '0', '3']].map((row, r) =>
+        row.map((c, k) => '<rect x="' + (40 + k * 54) + '" y="' + (8 + r * 26) + '" width="52" height="24" rx="2" class="' + (r === 3 && k === 2 ? 'lamp on' : 'paper') + '"/>' + tx(66 + k * 54, 24 + r * 26, c, 'mid tiny')).join('')).join('')],
+    [['Twee geheugenvakjes geven vier codes: 00, 01, 10 en 11, genoeg voor vier toestanden.', 'Two memory cells give four codes: 00, 01, 10 and 11, enough for four states.'],
+      ['00', '01', '10', '11'].map((c, i) => cell(30 + i * 48, 20, c, i === 3)).join('') + tx(120, 78, '2 × 2 = 4', 'mid small hot') + tx(120, 102, n('⌈log₂ 4⌉ = 2'), 'mid tiny')],
+    [['Links hangt het lampje alleen van de toestand af, rechts ook van het klopje dat binnenkomt.', 'On the left the light depends only on the state, on the right also on the knock coming in.'],
+      state(50, 46, L('open', 'open'), true, true) + lamp(50, 92, true, 9) + wire('M50 61V83') + tx(50, 116, 'Moore', 'mid tiny') +
+      state(170, 46, '10') + arr(120, 46, 154, 46) + tx(130, 38, '1', 'mid tiny') + lamp(190, 92, 'blink', 9) + wire('M176 60L188 83') + tx(170, 116, 'Mealy', 'mid tiny')],
+    [['De stappenteller van je computer is een toestandsmachine: halen, uitvoeren en weer halen.', "Your computer's step counter is a state machine: fetch, execute and fetch again."],
+      state(60, 50, L('halen', 'fetch'), true) + state(180, 50, L('doen', 'exec')) + '<path d="M76 42Q120 20 164 42" class="arrow" fill="none"/><path d="M164 58Q120 80 76 58" class="arrow" fill="none"/>' +
+      tx(120, 108, L('lift · automaat · wasmachine', 'lift · vending · washer'), 'mid tiny')],
   ],
 };

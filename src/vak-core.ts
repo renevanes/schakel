@@ -94,3 +94,29 @@ export const memBytes = (lines: number, width: number): number => places(lines) 
 /** Bandbreedte in bytes per seconde: breedte in bytes keer overdrachten per seconde. */
 export const bandwidth = (width: number, mhzClock: number): number => (width / 8) * mhzClock * 1e6;
 export const BUS_GOAL = 65536;
+
+/** RC: tijdconstante in seconden (R in kΩ, C in µF) en de spanning na t seconden bij opladen vanaf 0. */
+export const tau = (rk: number, cu: number): number => (rk * 1e3 * cu * 1e-6);
+export const charge = (t: number, rk: number, cu: number, u = 5): number => u * (1 - Math.exp(-t / tau(rk, cu)));
+/** Tijd tot de helft van de spanning: τ × ln 2. */
+export const halfTime = (rk: number, cu: number): number => tau(rk, cu) * Math.LN2;
+export const CAPS = [1, 2.2, 4.7, 10, 22, 47, 68, 100];
+export const rcOk = (rk: number, cu: number): boolean => { const h = halfTime(rk, cu); return h >= 0.45 && h <= 0.55; };
+
+/** Toestandsmachine die het geheime klopje 1, 0, 1 herkent (Moore): toestand 3 is open. */
+export const LOCK_NEXT: number[][] = [[0, 1], [2, 1], [0, 3], [2, 1]];
+export const lockStep = (state: number, bit: number): number => LOCK_NEXT[state][bit];
+/** Aantal geheugenvakjes voor n toestanden, binair gecodeerd. */
+export const flipflopsFor = (states: number): number => Math.ceil(Math.log2(states));
+
+/** Koperspoor: weerstand in ohm (35 µm koper, ρ = 1,7 × 10⁻⁸ Ωm), breedte in mm, lengte in cm. */
+export const traceOhm = (widthMm: number, lengthCm: number): number => (1.7e-8 * lengthCm * 1e-2) / (widthMm * 1e-3 * 35e-6);
+export const WIDTHS = [0.15, 0.2, 0.3, 0.5, 1, 2];
+export const traceOk = (widthMm: number, lengthCm: number, amp = 1): boolean => lengthCm >= 20 && traceOhm(widthMm, lengthCm) * amp < 0.1;
+
+/** Een seriële zending (UART): startbit 0, acht databits met de kleinste eerst, stopbit 1. */
+export const uartFrame = (code: number): number[] => [0, ...Array.from({ length: 8 }, (_, i) => (code >> i) & 1), 1];
+export const bitsToCode = (bits: number[]): number => bits.reduce((s, b, i) => s + (b << i), 0);
+/** Bytes per seconde bij een snelheid in bits per seconde: tien bits per byte. */
+export const uartBytes = (baud: number): number => baud / 10;
+export const UART_GOAL = 'S';

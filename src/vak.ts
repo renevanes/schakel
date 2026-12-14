@@ -3,7 +3,7 @@
  * De teksten staan in content/vak-lessen.ts, de rekenregels in vak-core.ts.
  */
 import { VAK_CHAPTER, VAK_LESSONS } from './content/vak-lessen';
-import { BUS_GOAL, COUNTDOWN, DIVIDER_GOAL, MAJORITY, OPS, TIMING_GATES, bandwidth, clockNs, divider, dividerOk, encode, formula, gateCount, memBytes, mhz, nandCmos, places, rowBits, timingOk, CLK_Q_NS, SETUP_NS, GATE_NS } from './vak-core';
+import { BUS_GOAL, CAPS, charge, halfTime, lockStep, rcOk, tau, COUNTDOWN, DIVIDER_GOAL, MAJORITY, OPS, TIMING_GATES, bandwidth, clockNs, divider, dividerOk, encode, formula, gateCount, memBytes, mhz, nandCmos, places, rowBits, timingOk, CLK_Q_NS, SETUP_NS, GATE_NS } from './vak-core';
 import { lang, t } from './i18n';
 import { renderKijkLesson, type KijkSet, type Widget } from './pc';
 import './vak.css';
@@ -144,6 +144,65 @@ const WIDGETS: Record<string, Widget> = {
       };
       lines.oninput = show;
       root.onclick = (e) => { const b = (e.target as HTMLElement).closest<HTMLElement>('[data-width]'); if (b) { width = +b.dataset.width!; show(); } };
+      show();
+    },
+  },
+  rc: {
+    html: () => range('rk', t('Stroomrem in kΩ:'), 1, 100, 47) +
+      '<div class="pace-toggle vak-caps" role="group" aria-label="' + t('Condensator in µF') + '">' + CAPS.map((c) => '<button type="button" data-cap="' + c + '" aria-pressed="' + (c === 22) + '">' + num(c, c % 1 ? 1 : 0) + '</button>').join('') + '</div>' +
+      '<p class="note">' + t('Kies de condensator in microfarad (µF).') + '</p><span data-svg></span><p class="pc-big" data-out role="status"></p>',
+    mount: (root, done) => {
+      const r = root.querySelector<HTMLInputElement>('[data-rk]')!;
+      let cap = 22;
+      const show = () => {
+        const rk = +r.value, h = halfTime(rk, cap), T = 2, x = (s: number) => 30 + (s / T) * 180, y = (v: number) => 110 - v * 18;
+        root.querySelector('[data-show="rk"]')!.textContent = String(rk);
+        root.querySelectorAll<HTMLElement>('[data-cap]').forEach((b) => b.setAttribute('aria-pressed', String(+b.dataset.cap! === cap)));
+        const pts = Array.from({ length: 61 }, (_, i) => { const s = (i / 60) * T; return x(s).toFixed(1) + ' ' + y(charge(s, rk, cap)).toFixed(1); }).join('L');
+        const hx = x(Math.min(h, T));
+        root.querySelector('[data-svg]')!.innerHTML = '<svg class="vak-rc" viewBox="0 0 220 130" aria-hidden="true"><path d="M30 20V110H212" class="vak-wire thin"/>' +
+          '<path d="M30 ' + y(2.5) + 'H212" class="vak-half"/><path d="M' + x(0.45) + ' 20H' + x(0.55) + 'V110H' + x(0.45) + 'Z" class="vak-goal"/>' +
+          '<path d="M' + pts + '" class="vak-curve"/>' + (h <= T ? '<circle cx="' + hx + '" cy="' + y(2.5) + '" r="4" class="vak-dot"/>' : '') +
+          '<text x="4" y="24">5 V</text><text x="4" y="' + (y(2.5) + 4) + '">' + num(2.5, 1) + '</text><text x="30" y="124">0 s</text><text x="' + x(1) + '" y="124" text-anchor="middle">1 s</text><text x="212" y="124" text-anchor="end">2 s</text></svg>';
+        const ok = rcOk(rk, cap);
+        root.querySelector('[data-out]')!.innerHTML = t('Tijdconstante: ') + num(rk) + ' kΩ × ' + num(cap, cap % 1 ? 1 : 0) + ' µF = <b>' + num(tau(rk, cap), 2) + ' s</b><br>' +
+          t('Half vol na 0,69 × ') + num(tau(rk, cap), 2) + ' = <b>' + num(h, 2) + ' s</b><br>' +
+          (ok ? t('Gelukt: de chip ziet na ongeveer een halve seconde een 1.') : h < 0.45 ? t('Te snel: kies een grotere stroomrem of condensator.') : t('Te langzaam: kies een kleinere stroomrem of condensator.'));
+        if (ok) done();
+      };
+      r.oninput = show;
+      root.onclick = (e) => { const b = (e.target as HTMLElement).closest<HTMLElement>('[data-cap]'); if (b) { cap = +b.dataset.cap!; show(); } };
+      show();
+    },
+  },
+  toestand: {
+    html: () => '<div class="row diep-switches"><button type="button" class="btn" data-knock="1">' + t('Klop 1') + '</button><button type="button" class="btn" data-knock="0">' + t('Klop 0') + '</button><button type="button" class="btn ghost" data-reset>' + t('Opnieuw') + '</button></div>' +
+      '<span data-svg></span><p class="pc-big" data-out role="status"></p>',
+    mount: (root, done) => {
+      const names = [t('niets goed'), t('1 goed'), t('1 0 goed'), t('open')];
+      let state = 0, wrong = false, last = '', finished = false;
+      const show = (focus?: string) => {
+        const pos = [[34, 50], [92, 50], [150, 50], [204, 50]];
+        root.querySelector('[data-svg]')!.innerHTML = '<svg class="vak-fsm" viewBox="0 0 240 100" aria-hidden="true"><defs><marker id="vak-pijl" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L8 4L0 8Z" fill="#6b7580"/></marker></defs>' +
+          '<path d="M52 50H72M110 50H130M168 50H184" class="vak-arrow"/><path d="M140 66Q92 96 42 68" class="vak-arrow back"/>' +
+          pos.map(([x, yy], i) => '<circle cx="' + x + '" cy="' + yy + '" r="18" class="vak-state' + (i === state ? ' on' : '') + (i === 3 ? ' end' : '') + '"/><text x="' + x + '" y="' + (yy + 5) + '" text-anchor="middle">' + i + '</text>').join('') +
+          '<text x="62" y="42" text-anchor="middle">1</text><text x="120" y="42" text-anchor="middle">0</text><text x="176" y="42" text-anchor="middle">1</text><text x="92" y="96" text-anchor="middle">0</text></svg>';
+        root.querySelector('[data-out]')!.innerHTML = t('Toestand: ') + '<b>' + state + ' · ' + names[state] + '</b>' + (last ? '<br>' + last : '') +
+          (state === 3 ? '<br>' + (wrong ? t('Gelukt: het slot is open, ook na een fout klopje.') : t('Open. Probeer het nog eens met een fout klopje onderweg.')) : '');
+        if (focus) root.querySelector<HTMLElement>(focus)?.focus();
+        if (state === 3 && wrong && !finished) { finished = true; done(); }
+      };
+      root.onclick = (e) => {
+        const el = e.target as HTMLElement;
+        if (el.closest('[data-reset]')) { state = 0; last = ''; show('[data-reset]'); return; }
+        const b = el.closest<HTMLElement>('[data-knock]');
+        if (!b) return;
+        const bit = +b.dataset.knock!, from = state === 3 ? 0 : state, to = lockStep(from, bit);
+        if (to !== from + 1) wrong = true;
+        last = t('Regel uit de tabel: ') + from + ' + ' + bit + ' → ' + to;
+        state = to;
+        show('[data-knock="' + bit + '"]');
+      };
       show();
     },
   },

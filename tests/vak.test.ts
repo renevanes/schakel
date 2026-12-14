@@ -3,7 +3,7 @@ import { readFileSync } from 'node:fs';
 import { VAK_CHAPTER_ID, VAK_LESSONS } from '../src/content/vak-lessen';
 import { nl } from '../src/content/nl';
 import { en } from '../src/content/en';
-import { COUNTDOWN, MAJORITY, bandwidth, decode, encode, hcReads, memBytes, nandCmos, places, clockNs, divider, dividerOk, formula, gateCount, mhz, parallel, timingOk } from '../src/vak-core';
+import { bitsToCode, charge, flipflopsFor, halfTime, lockStep, rcOk, tau, traceOhm, traceOk, uartBytes, uartFrame, COUNTDOWN, MAJORITY, bandwidth, decode, encode, hcReads, memBytes, nandCmos, places, clockNs, divider, dividerOk, formula, gateCount, mhz, parallel, timingOk } from '../src/vak-core';
 
 describe('vakroute Computer bouwen', () => {
   it('heeft lessen met genoeg uitleg, een eigen proefje en vragen', () => {
@@ -48,5 +48,22 @@ describe('vakroute Computer bouwen', () => {
     expect(places(10)).toBe(1024);
     expect(memBytes(16, 8)).toBe(65536);
     expect(bandwidth(16, 100)).toBe(200e6);
+    expect(tau(10, 100)).toBeCloseTo(1, 6);
+    expect(charge(1, 10, 100) / 5).toBeCloseTo(0.63, 2);
+    expect(halfTime(10, 68)).toBeCloseTo(0.47, 2);
+    expect(rcOk(10, 68)).toBe(true);
+    expect(rcOk(47, 22)).toBe(false);
+    expect([1, 0, 1].reduce(lockStep, 0)).toBe(3);
+    expect([1, 1, 0, 0, 1, 0, 1].reduce(lockStep, 0)).toBe(3);
+    expect([1, 0, 0].reduce(lockStep, 0)).toBe(0);
+    expect(flipflopsFor(4)).toBe(2);
+    expect(flipflopsFor(3)).toBe(2);
+    expect(flipflopsFor(5)).toBe(3);
+    expect(traceOhm(1, 20)).toBeCloseTo(0.097, 3);
+    expect(traceOk(1, 20)).toBe(true);
+    expect(traceOk(0.3, 20)).toBe(false);
+    expect(uartFrame(83)).toEqual([0, 1, 1, 0, 0, 1, 0, 1, 0, 1]);
+    expect(bitsToCode(uartFrame(83).slice(1, 9))).toBe(83);
+    expect(uartBytes(9600)).toBe(960);
   });
 });
