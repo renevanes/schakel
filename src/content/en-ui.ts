@@ -1,9 +1,6 @@
 /** Engelse schermteksten. De sleutel is de Nederlandse brontekst uit de code; zie src/i18n.ts. */
 export const ui: Record<string, string> = {
   "Kloksignaal": "Clock signal",
-  "Lesoverzicht": "Lesson overview",
-  " lesstap": " lesson step",
-  " lesstappen": " lesson steps",
   " stap": " step",
   "Animatie pauzeren": "Pause animation",
   "Animatie hervatten": "Resume animation",
@@ -3181,7 +3178,12 @@ export const ui: Record<string, string> = {
   " vraag": " question",
   "Werkt het echt?": "Does it really work?",
   "Wat je nu kunt": "What you can do now",
-  "Zo gaat de les": "How the lesson goes",
+  "Zo gaat de les: ": "How the lesson goes: ",
+  " deel": " part",
+  " delen": " parts",
+  "op je scherm": "on your screen",
+  "werkt het echt?": "does it really work?",
+  "wat je nu kunt": "what you can do now",
   " kaarten: ": " cards: ",
   "Maak het zelf, daarna ": "Make it yourself, then ",
   "Alles kan eerst op je scherm": "Everything works on your screen first",
