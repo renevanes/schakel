@@ -1,5 +1,5 @@
 /**
- * Tekeningen bij Het verhaal van de andere paden (content/pad-verhaal.ts): één per uitlegkaart.
+ * Tekeningen bij Het verhaal van de andere paden (content/pad-verhaal.ts) en bij de derde verhaalles van Computer bouwen en AI: één per uitlegkaart.
  * Zelfgetekende SVG in de stijl van de andere lestekeningen (viewBox 240 × 120).
  */
 import { lamp, tx, wire } from './term-art';
@@ -27,6 +27,15 @@ const packet = (x: number, y: number, n: string): string => box(x, y, 26, 18, 'p
 const router = (x: number, y: number): string => '<circle cx="' + x + '" cy="' + y + '" r="11" class="router"/>' + tx(x, y + 4, 'R', 'mid tiny');
 const pico = (x: number, y: number): string => box(x, y, 120, 44, 'board') + box(x + 46, y + 10, 26, 24, 'chip') + Array.from({ length: 10 }, (_, i) => dot(x + 8 + i * 11.5, y + 4, 'pinhead', 2.5) + dot(x + 8 + i * 11.5, y + 40, 'pinhead', 2.5)).join('');
 
+/** Een radiobuis: glas met een gloeidraadje. */
+const tube = (x: number, y: number, s = 1): string => '<rect x="' + (x - 6 * s) + '" y="' + (y - 14 * s) + '" width="' + 12 * s + '" height="' + 24 * s + '" rx="' + 6 * s + '" class="paper"/>' + '<path d="M' + (x - 3 * s) + ' ' + (y + 4 * s) + 'v' + -10 * s + 'h' + 6 * s + 'v' + 10 * s + '" class="w hot"/>' + '<rect x="' + (x - 7 * s) + '" y="' + (y + 10 * s) + '" width="' + 14 * s + '" height="' + 5 * s + '" rx="1" class="chip"/>';
+/** Een transistor: zwart lijfje met drie pootjes. */
+const transistor = (x: number, y: number): string => '<path d="M' + (x - 10) + ' ' + (y + 6) + 'V' + (y - 6) + 'a10 10 0 0 1 20 0V' + (y + 6) + 'Z" class="chip"/><path d="M' + (x - 6) + ' ' + (y + 6) + 'v18M' + x + ' ' + (y + 6) + 'v18M' + (x + 6) + ' ' + (y + 6) + 'v18" class="w"/>';
+/** Een tandwiel. */
+const gear = (x: number, y: number, r: number): string => '<circle cx="' + x + '" cy="' + y + '" r="' + r + '" class="part"/>' + Array.from({ length: 8 }, (_, i) => { const a = (i * Math.PI) / 4; return '<rect x="' + (x + Math.cos(a) * (r + 2) - 3) + '" y="' + (y + Math.sin(a) * (r + 2) - 3) + '" width="6" height="6" class="part"/>'; }).join('') + dot(x, y, 'chip', r / 3);
+/** Een blokgolf: aan en uit, met een deel aan van duty (0 tot 1). */
+const pwm = (x: number, y: number, w: number, duty: number, n = 4): string => { const p = w / n, on = p * duty; let d = 'M' + x + ' ' + (y + 20); for (let i = 0; i < n; i++) { const x0 = x + i * p; d += 'H' + x0 + 'V' + y + 'H' + (x0 + on) + 'V' + (y + 20); } return '<path d="' + d + 'H' + (x + w) + '" class="w hot"/>'; };
+
 export const PAD_VERHAAL_ART: Record<string, Art[]> = {
   /* ---------- Programmeren ---------- */
   'verhaal-programmeren-opdrachten': [
@@ -45,14 +54,6 @@ export const PAD_VERHAAL_ART: Record<string, Art[]> = {
     [['Met als-dan, herhalen en onthouden maak je bijna elk programma.', 'With if-then, repeating and remembering you make almost every program.'],
       box(8, 36, 68, 44, 'code') + tx(42, 62, L('als … dan', 'if … then'), 'mid tiny codetx') + box(86, 36, 68, 44, 'code') + '<path d="M104 70a14 14 0 1 1 28 0" class="arrow"/>' + tx(120, 52, L('herhaal', 'repeat'), 'mid tiny codetx') + box(164, 36, 68, 44, 'code') + tx(198, 54, 'score', 'mid tiny codetx') + tx(198, 72, '7', 'mid small codetx')],
   ],
-  'verhaal-programmeren-jouw-reis': [
-    [['Van een hartje naar een spel: elke stap gebruikt de vorige.', 'From a heart to a game: every step uses the one before.'],
-      [L('hartje', 'heart'), L('knoppen', 'buttons'), L('herhalen', 'repeat'), L('meten', 'measure'), L('spel', 'game')].map((x, i) => '<rect x="' + (40 + i * 8) + '" y="' + (96 - i * 20) + '" width="' + (160 - i * 16) + '" height="18" rx="4" class="part"/>' + tx(120, 109 - i * 20, x, 'mid tiny')).join('')],
-    [['Hetzelfde programma op het scherm en op een echte micro:bit.', 'The same program on the screen and on a real micro:bit.'],
-      '<rect x="10" y="20" width="100" height="76" rx="6" class="screen"/>' + microbit(18, 30) + wire('M112 60H130') + microbit(132, 22) + tx(60, 112, L('scherm', 'screen'), 'mid tiny') + tx(180, 112, L('echt', 'real'), 'mid tiny')],
-    [['Uitleg, programmeren en testen. Dan ben je klaar.', 'Explanation, programming and testing. Then you are done.'],
-      [L('uitleg', 'explain'), L('programma', 'program'), L('testen', 'test'), L('klaar', 'done')].map((x, i) => '<circle cx="' + (36 + i * 56) + '" cy="56" r="14" class="part"/>' + tx(36 + i * 56, 61, String(i + 1), 'mid small') + tx(36 + i * 56, i % 2 ? 100 : 86, x, 'mid tiny')).join('') + '<path d="M50 56h28M106 56h28M162 56h28" class="w fine"/>'],
-  ],
   /* ---------- Robots ---------- */
   'verhaal-robots-wat-is-een-robot': [
     [['Een robot meet, beslist en beweegt.', 'A robot measures, decides and moves.'], three(L('meten', 'measure'), L('beslissen', 'decide'), L('bewegen', 'move'))],
@@ -67,14 +68,6 @@ export const PAD_VERHAAL_ART: Record<string, Art[]> = {
       car(40, 70) + arrow(40, 40, 40, 14) + car(120, 70, -20) + '<path d="M120 42C118 26 104 18 90 16" class="arrow"/>' + car(200, 70) + '<path d="M226 70a26 26 0 1 1-8-18" class="arrow"/>' + tx(40, 114, L('rechtdoor', 'straight'), 'mid tiny') + tx(120, 114, L('bocht', 'turn'), 'mid tiny') + tx(200, 114, L('draaien', 'spin'), 'mid tiny')],
     [['Zonder meten loopt de robot langzaam scheef weg van de lijn.', 'Without measuring the robot slowly drifts away from the line.'],
       '<path d="M20 100H220" class="w dash"/>' + '<path d="M20 100Q120 96 220 40" class="arrow"/>' + car(212, 44, 60) + tx(120, 116, L('steeds verder ernaast', 'further and further off'), 'mid tiny')],
-  ],
-  'verhaal-robots-jouw-reis': [
-    [['Eerst bewegen, dan meten, dan zelf beslissen.', 'First move, then measure, then decide by yourself.'],
-      [L('rijden', 'drive'), L('bochten', 'turns'), L('afstand', 'distance'), L('lijn', 'line'), L('doolhof', 'maze'), L('bezorgen', 'deliver')].map((x, i) => '<rect x="' + (36 + i * 7) + '" y="' + (100 - i * 17) + '" width="' + (168 - i * 14) + '" height="15" rx="4" class="part"/>' + tx(120, 111 - i * 17, x, 'mid tiny')).join('')],
-    [['Een speelveld met muren, een lijn en een vlag.', 'A playing field with walls, a line and a flag.'],
-      '<rect x="14" y="10" width="212" height="100" rx="6" class="paper"/>' + '<path d="M80 10V70M160 50V110" class="w thick"/>' + '<path d="M30 96C60 96 60 30 120 30S200 90 206 30" class="w dash"/>' + car(36, 90) + '<path d="M206 16V40" class="w"/><path d="M206 16h14l-4 6 4 6h-14" class="hot"/>'],
-    [['Lukt het net niet, kijk dan naar de remafstand.', 'If it just fails, look at the braking distance.'],
-      '<rect x="200" y="20" width="12" height="80" rx="3" class="wood"/>' + car(150, 60, 90) + '<path d="M172 86H200" class="arrow"/>' + tx(186, 106, '3 cm', 'mid tiny') + tx(80, 62, L('te laat geremd', 'braked too late'), 'mid tiny')],
   ],
   /* ---------- Sensoren ---------- */
   'verhaal-sensoren-meten': [
@@ -91,14 +84,6 @@ export const PAD_VERHAAL_ART: Record<string, Art[]> = {
     [['Het apparaat meet, vergelijkt en schakelt, en meet dan opnieuw.', 'The device measures, compares and switches, and then measures again.'], loop3(L('meten', 'measure'), L('vergelijk', 'compare'), L('schakel', 'switch'))],
     [['Twee grenzen: aan boven 26, pas uit onder 24.', 'Two limits: on above 26, only off below 24.'],
       '<path d="M20 40H220M20 70H220" class="w dash"/>' + tx(226, 44, '26', 'tiny') + tx(226, 74, '24', 'tiny') + '<path d="M20 90L70 36L110 64L150 74L200 38" class="arrow"/>' + tx(70, 28, L('aan', 'on'), 'mid tiny hot') + tx(150, 92, L('uit', 'off'), 'mid tiny')],
-  ],
-  'verhaal-sensoren-jouw-reis': [
-    [['Je leert eerst meten en schakelen, daarna regelen en bewaken.', 'You first learn to measure and switch, then to control and guard.'],
-      [L('meten', 'measure'), L('schakelen', 'switch'), L('regelen', 'control'), L('bewaken', 'guard')].map((x, i) => '<rect x="' + (40 + i * 10) + '" y="' + (94 - i * 24) + '" width="' + (160 - i * 20) + '" height="20" rx="4" class="part"/>' + tx(120, 108 - i * 24, x, 'mid tiny')).join('')],
-    [['Op het scherm droogt de grond en geeft het pompje water.', 'On the screen the soil dries and the pump gives water.'],
-      '<rect x="20" y="70" width="80" height="36" rx="4" class="sand"/>' + '<path d="M60 70V40" class="w"/><circle cx="60" cy="34" r="10" class="part"/>' + box(140, 64, 60, 40, 'part') + tx(170, 88, L('pomp', 'pump'), 'mid tiny') + '<path d="M140 80C110 80 110 50 80 50" class="w dash"/>' + dot(90, 56, 'hot', 3) + dot(98, 62, 'hot', 3)],
-    [['Een paar volt van een batterij is veilig, ook bij water.', 'A few volts from a battery is safe, even near water.'],
-      '<rect x="40" y="40" width="50" height="40" rx="5" class="part"/>' + tx(65, 66, '4,5 V', 'mid tiny') + tx(65, 100, '✓', 'mid ok') + '<rect x="150" y="34" width="50" height="52" rx="8" class="part"/><circle cx="166" cy="60" r="4" class="chip"/><circle cx="184" cy="60" r="4" class="chip"/>' + tx(175, 100, '✗ 230 V', 'mid bad')],
   ],
   /* ---------- Pico ---------- */
   'verhaal-pico-computer-op-een-chip': [
@@ -117,13 +102,6 @@ export const PAD_VERHAAL_ART: Record<string, Art[]> = {
     [['Een herhaalblok wordt while True, een als-danblok wordt if.', 'A repeat block becomes while True, an if-then block becomes if.'],
       box(12, 30, 100, 28, 'part') + tx(62, 48, L('herhaal altijd', 'repeat forever'), 'mid tiny') + box(12, 66, 100, 28, 'part') + tx(62, 84, L('als … dan', 'if … then'), 'mid tiny') + arrow(116, 44, 128, 44) + arrow(116, 80, 128, 80) + box(130, 30, 100, 28, 'code') + tx(180, 48, 'while True:', 'mid tiny codetx') + box(130, 66, 100, 28, 'code') + tx(180, 84, 'if …:', 'mid tiny codetx')],
   ],
-  'verhaal-pico-jouw-reis': [
-    [['Een pin kan iets aanzetten, een knop lezen en spanning meten.', 'A pin can switch something on, read a button and measure voltage.'], three(L('uitgang', 'output'), L('ingang', 'input'), L('meten', 'measure'))],
-    [['De Pico past in hetzelfde prikbord als je andere spullen.', 'The Pico fits in the same breadboard as your other parts.'],
-      '<rect x="10" y="20" width="220" height="86" rx="6" class="paper"/>' + Array.from({ length: 4 }, (_, r) => Array.from({ length: 18 }, (_, c) => dot(22 + c * 12, 30 + r * 22, 'hole-dot', 1.6)).join('')).join('') + pico(40, 40) + lamp(196, 62, true, 9)],
-    [['3,3 volt op een pin is goed, 5 volt kan hem kapotmaken.', '3.3 volts on a pin is fine, 5 volts can break it.'],
-      pico(60, 38) + tx(60, 24, '3,3 V ✓', 'small ok') + tx(170, 24, '5 V ✗', 'small bad')],
-  ],
   /* ---------- ESP32 ---------- */
   'verhaal-esp32-wifi': [
     [['Elk apparaat praat via de radio met de router.', 'Every device talks to the router by radio.'],
@@ -141,13 +119,6 @@ export const PAD_VERHAAL_ART: Record<string, Art[]> = {
     [['In je eigen wifi blijft alles in huis.', 'In your own wifi everything stays at home.'],
       house(120, 66) + phone(96, 76) + box(126, 70, 26, 20, 'board') + '<path d="M116 76H126" class="w"/>' + tx(120, 114, L('blijft thuis', 'stays home'), 'mid tiny')],
   ],
-  'verhaal-esp32-jouw-reis': [
-    [['Eerst een lampje, dan meten, en daarna de wifi.', 'First a light, then measuring, and after that the wifi.'], three(L('lampje', 'light'), L('meten', 'measure'), L('wifi', 'wifi'))],
-    [['De telefoon op het scherm doet net als een echte.', 'The phone on the screen behaves just like a real one.'],
-      '<rect x="10" y="16" width="220" height="90" rx="6" class="screen"/>' + box(24, 40, 64, 44, 'board') + box(42, 52, 28, 20, 'chip') + '<path d="M92 62H150" class="w dash"/>' + phone(180, 62, box(168, 42, 24, 10, 'code'))],
-    [['Bij testen drukt Schakel op knoppen en vraagt het de pagina op.', 'While testing, Schakel presses buttons and asks for the page.'],
-      [L('knop', 'button'), L('licht', 'light'), L('pagina', 'page')].map((x, i) => box(16 + i * 76, 40, 60, 36, 'part') + tx(46 + i * 76, 62, x, 'mid tiny') + tx(46 + i * 76, 98, '✓', 'mid ok')).join('')],
-  ],
   /* ---------- Pc samenstellen ---------- */
   'verhaal-samenstellen-wat-zit-erin': [
     [['De kok werkt, het aanrecht houdt even vast, de kast bewaart.', 'The cook works, the counter holds things for a while, the pantry keeps them.'],
@@ -164,13 +135,6 @@ export const PAD_VERHAAL_ART: Record<string, Art[]> = {
       '<path d="M16 40H100V60H96V66H90V60H16Z" class="pcb"/>' + tx(58, 90, 'DDR4', 'mid tiny') + '<path d="M130 40H224V60H184V66H178V60H130Z" class="pcb"/>' + tx(177, 90, 'DDR5', 'mid tiny')],
     [['Een voeding met ruimte over, en een kast met plek genoeg.', 'A power supply with room to spare, and a case with enough space.'],
       box(14, 30, 90, 60, 'part') + '<rect x="24" y="70" width="70" height="10" rx="3" class="bar strong"/><rect x="24" y="70" width="44" height="10" rx="3" class="hot"/>' + tx(59, 104, '450 / 650 W', 'mid tiny') + box(130, 20, 96, 80, 'case') + '<rect x="138" y="70" width="80" height="12" rx="3" class="chip"/>' + tx(178, 112, L('30 cm plek', '30 cm room'), 'mid tiny')],
-  ],
-  'verhaal-samenstellen-jouw-reis': [
-    [['Eerst in elkaar zetten, dan aanzetten en installeren.', 'First put together, then switch on and install.'], three(L('in elkaar', 'assemble'), L('aanzetten', 'switch on'), L('installeren', 'install'))],
-    [['De handleiding zegt waar elk stekkertje komt.', 'The manual says where every little plug goes.'],
-      box(30, 20, 76, 84, 'book') + ['', '', '', ''].map((_, i) => '<path d="M40 ' + (36 + i * 16) + 'H96" class="w fine"/>').join('') + '<rect x="130" y="20" width="96" height="84" rx="6" class="mobo"/>' + box(196, 84, 22, 12, 'slot') + '<path d="M106 60C150 60 170 90 196 90" class="w dash"/>'],
-    [['Druk een processor nooit, hij valt er zonder kracht in.', 'Never press a processor, it drops in without force.'],
-      box(70, 50, 100, 60, 'socket') + box(90, 14, 60, 30, 'chip') + '<path d="M90 44L96 38" class="w hot"/>' + arrow(120, 46, 120, 60) + tx(200, 40, L('geen kracht', 'no force'), 'mid tiny')],
   ],
   /* ---------- Netwerk ---------- */
   'verhaal-netwerk-reis-van-een-bericht': [
@@ -190,12 +154,98 @@ export const PAD_VERHAAL_ART: Record<string, Art[]> = {
     [['Een nepbericht maakt je bang en wil dat je snel klikt.', 'A fake message scares you and wants you to click quickly.'],
       phone(60, 60, box(48, 38, 24, 14, 'redflag') + box(48, 58, 24, 8, 'part')) + tx(160, 44, L('Vandaag geblokkeerd!', 'Blocked today!'), 'mid tiny bad') + tx(160, 70, L('Klik snel hier', 'Click here fast'), 'mid tiny') + tx(160, 100, L('rustig blijven', 'stay calm'), 'mid tiny ok')],
   ],
-  'verhaal-netwerk-jouw-reis': [
-    [['Eerst hoe berichten reizen, daarna hoe je veilig blijft.', 'First how messages travel, then how you stay safe.'],
-      [L('bits', 'bits'), L('pakketjes', 'packets'), L('adressen', 'addresses'), L('wachtwoorden', 'passwords'), L('versleutelen', 'encrypt'), L('echt of nep', 'real or fake')].map((x, i) => '<rect x="' + (36 + i * 7) + '" y="' + (100 - i * 17) + '" width="' + (168 - i * 14) + '" height="15" rx="4" class="part"/>' + tx(120, 111 - i * 17, x, 'mid tiny')).join('')],
-    [['Twee blokjes sturen bits over één draadje.', 'Two blocks send bits over one wire.'],
-      box(20, 40, 60, 40, 'chip') + tx(50, 64, '74HC595', 'mid tiny chiptx') + '<path d="M80 60H160" class="w hot"/>' + tx(120, 52, '1 0 1 1', 'mid tiny') + box(160, 40, 60, 40, 'chip') + [0, 1, 2, 3].map((i) => lamp(172 + i * 13, 98, i !== 1, 5)).join('')],
-    [['Wifi traag? Kijk stap voor stap: huis, router, internet.', 'Wifi slow? Check step by step: house, router, internet.'],
-      phone(30, 60) + '<path d="M52 60H96" class="w dash"/>' + router(110, 60) + '<path d="M122 60H170" class="w"/>' + '<circle cx="200" cy="60" r="24" class="globe"/>' + tx(74, 96, '1', 'mid small') + tx(146, 96, '2', 'mid small') + tx(200, 102, '3', 'mid small')],
+
+  /* ---------- Inhoudslessen in plaats van Jouw reis (Rene, 14 dec 2026) ---------- */
+  'verhaal-van-rekenkamer-tot-telefoon': [
+    [['De ENIAC uit 1945 vulde een zaal met bijna 18 000 radiobuizen.', 'The ENIAC of 1945 filled a hall with almost 18,000 radio tubes.'],
+      Array.from({ length: 30 }, (_, i) => tube(22 + (i % 10) * 20, 26 + Math.floor(i / 10) * 32, 0.8)).join('') + tx(120, 116, L('18 000 buizen · 27 000 kilo', '18,000 tubes · 27,000 kilos'), 'mid tiny')],
+    [['Een transistor schakelt net als een buis, maar zonder glas en gloeidraad.', 'A transistor switches just like a tube, but without glass and a glowing wire.'],
+      tube(70, 54, 2.4) + tx(70, 110, L('buis', 'tube'), 'mid tiny') + arrow(108, 58, 140, 58) + transistor(180, 50) + tx(180, 110, 'transistor (1947)', 'mid tiny')],
+    [['In 1971 paste een hele processor op één chip: 2300 transistors.', 'In 1971 a whole processor fitted on one chip: 2300 transistors.'],
+      '<rect x="80" y="20" width="80" height="70" rx="4" class="chip"/>' + Array.from({ length: 8 }, (_, i) => '<path d="M' + (86 + i * 10) + ' 20v-8M' + (86 + i * 10) + ' 90v8" class="w"/>').join('') + grid(92, 30, ['101101', '011010', '110111', '010110'], 9) + tx(120, 114, 'Intel 4004 · 2300 transistors', 'mid tiny')],
+    [['Een telefoonchip heeft miljarden transistors op een plaatje als een vingernagel.', 'A phone chip has billions of transistors on a slice like a fingernail.'],
+      phone(60, 60, '<rect x="50" y="48" width="20" height="20" rx="2" class="chip"/>') + '<path d="M72 58L120 40M72 58L120 96" class="w fine"/>' + box(120, 30, 100, 76, 'paper') + grid(128, 38, ['10110110', '01101011', '11011010', '01101101', '10110110'], 11.5) + tx(170, 22, L('≈ 20 miljard', '≈ 20 billion'), 'mid tiny')],
+  ],
+  'ai-verhaal-van-schaakcomputer-tot-chatbot': [
+    [['Turing vroeg: merk je via een scherm of je met een mens of een machine praat?', 'Turing asked: can you tell through a screen whether you are chatting with a person or a machine?'],
+      box(14, 30, 64, 50, 'screen') + tx(46, 60, L('hallo?', 'hello?'), 'mid tiny') + '<path d="M86 55H148" class="w dash"/>' + box(156, 14, 70, 36, 'part') + tx(191, 36, L('mens', 'person'), 'mid tiny') + box(156, 62, 70, 36, 'part') + tx(191, 84, L('machine', 'machine'), 'mid tiny') + tx(120, 48, '?', 'mid big') + tx(120, 114, '1950', 'mid tiny')],
+    [['Deep Blue rekende 200 miljoen stellingen per seconde door, met regels van mensen.', 'Deep Blue calculated 200 million positions per second, with rules made by people.'],
+      Array.from({ length: 16 }, (_, i) => '<rect x="' + (14 + (i % 4) * 20) + '" y="' + (20 + Math.floor(i / 4) * 20) + '" width="20" height="20" class="' + (((i % 4) + Math.floor(i / 4)) % 2 ? 'chip' : 'paper') + '"/>').join('') +
+      dot(150, 24, 'hot', 5) + '<path d="M150 29L124 60M150 29L150 60M150 29L176 60M124 65L112 96M124 65L136 96M176 65L164 96M176 65L188 96" class="w fine"/>' + [124, 150, 176].map((x) => dot(x, 62, 'part', 4)).join('') + [112, 136, 164, 188].map((x) => dot(x, 98, 'part', 3)).join('') + tx(150, 116, L('zetten vooruit rekenen', 'calculating moves ahead'), 'mid tiny')],
+    [['Een netwerk leerde van 1,2 miljoen foto’s met het goede antwoord erbij.', 'A network learned from 1.2 million photos with the right answer.'],
+      Array.from({ length: 12 }, (_, i) => box(10 + (i % 4) * 18, 24 + Math.floor(i / 4) * 22, 15, 18, 'paper')).join('') + arrow(86, 58, 104, 58) + [0, 1, 2].map((c) => [0, 1, 2].map((r) => dot(116 + c * 22, 36 + r * 22, 'part', 6)).join('')).join('') + arrow(170, 58, 186, 58) + box(188, 44, 44, 28, 'part') + tx(210, 62, L('kat', 'cat'), 'mid tiny') + tx(120, 114, '2012', 'mid tiny')],
+    [['Een taalmodel voorspelt welk woord waarschijnlijk volgt.', 'A language model predicts which word is likely to follow.'],
+      tx(12, 30, L('De kat zit op de …', 'The cat sits on the …'), 'tiny') + [[L('mat', 'mat'), 62], [L('bank', 'sofa'), 21], [L('stoep', 'step'), 9], [L('maan', 'moon'), 1]].map(([w, p], i) => tx(14, 56 + i * 18, String(w), 'tiny') + '<rect x="70" y="' + (47 + i * 18) + '" width="' + (+p * 2) + '" height="11" rx="2" class="' + (i ? 'part' : 'hot') + '"/>' + tx(76 + +p * 2, 56 + i * 18, p + '%', 'tiny')).join('')],
+  ],
+  'verhaal-programmeren-van-ponskaart-tot-blokken': [
+    [['Ada Lovelace schreef stappen voor een machine van tandwielen.', 'Ada Lovelace wrote steps for a machine of gears.'],
+      gear(50, 50, 22) + gear(92, 76, 16) + box(130, 16, 98, 88, 'paper') + [L('1 neem a', '1 take a'), L('2 tel b op', '2 add b'), L('3 herhaal', '3 repeat'), L('4 schrijf op', '4 write down')].map((t2, i) => tx(140, 38 + i * 18, t2, 'tiny')).join('') + tx(60, 112, '1843', 'mid tiny')],
+    [['Op een ponskaart is een gaatje een 1 en een dichte plek een 0.', 'On a punched card a hole is a 1 and a closed spot a 0.'],
+      '<path d="M20 20H210L226 36V100H20Z" class="paper"/>' + ['1011001', '0110110', '1100101'].map((r, i) => [...r].map((c, j) => c === '1' ? '<rect x="' + (36 + j * 24) + '" y="' + (34 + i * 22) + '" width="10" height="14" rx="2" class="chip"/>' : '').join('')).join('') + tx(120, 114, L('gaatje = 1', 'hole = 1'), 'mid tiny')],
+    [['Een vertaalprogramma (compiler) maakt van een formule opdrachtgetallen.', 'A translating program (compiler) turns a formula into instruction numbers.'],
+      box(8, 42, 70, 32, 'paper') + tx(43, 62, 'y = a + b', 'mid tiny') + arrow(80, 58, 92, 58) + box(94, 38, 56, 40, 'part') + tx(122, 62, 'compiler', 'mid tiny') + arrow(152, 58, 164, 58) + box(166, 30, 66, 56, 'paper') + ['0001 0100', '0010 0101', '0011 0110'].map((t2, i) => tx(199, 48 + i * 14, t2, 'mid tiny')).join('')],
+    [['Of je nu blokken, tekst of AI-code gebruikt, testen blijft nodig.', 'Whether you use blocks, text or AI code, testing is still needed.'],
+      '<path d="M14 30h26l4 5h8l4-5h40v24H14Z" class="part"/>' + tx(54, 46, L('toon hartje', 'show heart'), 'mid tiny') + tx(54, 76, '=', 'mid') + box(14, 84, 82, 24, 'paper') + tx(55, 100, 'show(HEART)', 'mid tiny') + arrow(104, 60, 130, 60) + box(134, 36, 60, 48, 'paper') + tx(164, 56, 'AI', 'mid small') + tx(164, 74, L('schrijft', 'writes'), 'mid tiny') + tx(216, 66, '✓?', 'mid ok')],
+  ],
+  'verhaal-robots-waar-ben-ik': [
+    [['Tien keer rond met een omtrek van 20 cm is 2 meter.', 'Ten turns with a circumference of 20 cm is 2 metres.'],
+      '<circle cx="50" cy="56" r="30" class="part"/>' + Array.from({ length: 12 }, (_, i) => { const a = (i * Math.PI) / 6; return '<path d="M' + (50 + Math.cos(a) * 22) + ' ' + (56 + Math.sin(a) * 22) + 'L' + (50 + Math.cos(a) * 30) + ' ' + (56 + Math.sin(a) * 30) + '" class="w"/>'; }).join('') + dot(50, 56, 'chip', 6) +
+      '<path d="M100 96H226" class="w"/>' + Array.from({ length: 11 }, (_, i) => '<path d="M' + (104 + i * 12) + ' 92v8" class="w fine"/>').join('') + tx(166, 80, '10 × 20 cm = 2 m', 'mid tiny')],
+    [['Een kleine fout in de richting wordt groter hoe verder je rijdt.', 'A small error in direction grows the further you drive.'],
+      car(26, 60, 90) + '<path d="M44 60H226" class="w dash"/>' + '<path d="M44 60L226 98" class="w hot"/>' + tx(140, 50, L('bedoeld', 'intended'), 'mid tiny') + tx(200, 112, L('echt', 'actual'), 'mid tiny hot')],
+    [['Bij een herkenningspunt zet de robot zijn telling weer goed.', 'At a landmark the robot corrects its count again.'],
+      '<path d="M14 100H226" class="w"/>' + '<rect x="196" y="20" width="12" height="80" rx="2" class="wood"/>' + car(70, 70, 90) + '<path d="M90 70H192" class="w dash"/>' + tx(140, 62, '40 cm', 'mid tiny') + tx(202, 114, L('muur', 'wall'), 'mid tiny')],
+    [['Uit de afstand tot minstens vier satellieten volgt je plek.', 'Your position follows from the distance to at least four satellites.'],
+      [[30, 22], [90, 12], [160, 14], [214, 26]].map(([x, y]) => '<rect x="' + (x - 8) + '" y="' + (y - 5) + '" width="16" height="10" rx="2" class="chip"/><path d="M' + (x - 16) + ' ' + y + 'h6m20 0h6" class="w"/>' + '<path d="M' + x + ' ' + (y + 6) + 'L120 98" class="w dash"/>').join('') + dot(120, 100, 'hot', 6)],
+  ],
+  'verhaal-sensoren-van-meting-tot-getal': [
+    [['Twee stroomremmen in een rij: de spanning in het midden volgt de warmte.', 'Two resistors in a row: the voltage in the middle follows the heat.'],
+      '<path d="M60 12V30M60 54V66M60 90V108" class="w"/><rect x="50" y="30" width="20" height="24" rx="3" class="hot"/><rect x="50" y="66" width="20" height="24" rx="3" class="part"/>' + tx(60, 10, '3,3 V', 'mid tiny') + tx(60, 118, '0 V', 'mid tiny') + '<path d="M60 60H130" class="w"/>' + tx(84, 44, L('warmte', 'heat'), 'tiny') + box(134, 44, 90, 32, 'paper') + tx(179, 64, L('spanning', 'voltage'), 'mid tiny')],
+    [['De omzetter verdeelt 0 tot 3,3 volt in 1024 stapjes.', 'The converter divides 0 to 3.3 volts into 1024 steps.'],
+      '<path d="M20 100' + Array.from({ length: 10 }, (_, i) => 'H' + (20 + (i + 1) * 20) + 'V' + (100 - (i + 1) * 8)).join('') + '" class="w hot"/>' + '<path d="M20 100H224M20 100V12" class="w fine"/>' + tx(120, 116, L('spanning →', 'voltage →'), 'mid tiny') + tx(26, 12, L('getal', 'number'), 'tiny') + tx(190, 26, '1023', 'mid tiny')],
+    [['Tien metingen wiebelen; hun gemiddelde wiebelt veel minder.', 'Ten readings wobble; their average wobbles much less.'],
+      '<path d="M16 60' + [-8, 6, -4, 10, -10, 4, -6, 8, -2, 5].map((d, i) => 'L' + (26 + i * 20) + ' ' + (60 + d)).join('') + '" class="w"/>' + '<path d="M16 60H220" class="w hot"/>' + tx(120, 100, L('gemiddeld 512', 'average 512'), 'mid tiny hot')],
+    [['Twee bekende punten geven een rechte lijn van getal naar graden.', 'Two known points give a straight line from number to degrees.'],
+      '<path d="M24 104H226M24 104V10" class="w fine"/>' + '<path d="M40 92L210 22" class="w hot"/>' + dot(60, 84, 'part', 5) + dot(190, 30, 'part', 5) + tx(64, 104, L('0 °C', '0 °C'), 'tiny') + tx(150, 20, '35 °C', 'tiny') + tx(120, 118, L('getal →', 'number →'), 'mid tiny')],
+  ],
+  'verhaal-pico-half-aan': [
+    [['Een pin staat aan op 3,3 volt of uit op 0 volt; daartussen kan niet.', 'A pin is on at 3.3 volts or off at 0 volts; nothing in between.'],
+      pico(10, 40) + '<path d="M130 62H160" class="w"/>' + lamp(176, 40, true, 9) + lamp(176, 86, false, 9) + tx(206, 44, '3,3 V', 'tiny') + tx(206, 90, '0 V', 'tiny')],
+    [['Snel aan en uit: je ogen zien alleen het gemiddelde.', 'Quickly on and off: your eyes only see the average.'],
+      tx(14, 30, '25%', 'tiny') + pwm(44, 16, 130, 0.25) + lamp(208, 26, 'dim', 9) + tx(14, 84, '75%', 'tiny') + pwm(44, 70, 130, 0.75) + lamp(208, 80, true, 9)],
+    [['De helft van de tijd aan geeft gemiddeld 1,65 volt.', 'On half of the time gives 1.65 volts on average.'],
+      pwm(20, 30, 200, 0.5) + '<path d="M20 40H220" class="w dash"/>' + tx(120, 86, '3,3 × 0,5 = 1,65 V', 'mid small') + tx(230, 44, '', 'tiny')],
+    [['Twee keer zo vaak aan en uit klinkt een octaaf hoger.', 'Twice as often on and off sounds an octave higher.'],
+      tx(14, 30, '440', 'tiny') + pwm(44, 16, 140, 0.5, 4) + tx(14, 84, '880', 'tiny') + pwm(44, 70, 140, 0.5, 8) + '<path d="M200 50l14-10v30zM218 44q6 6 0 12" class="w"/>'],
+  ],
+  'verhaal-esp32-zuinig-met-stroom': [
+    [['Zenden over wifi kost zo’n 150 milliampère.', 'Sending over wifi takes about 150 milliamperes.'],
+      box(20, 40, 70, 44, 'board') + box(34, 50, 30, 24, 'chip') + '<path d="M96 50a16 16 0 0 1 0 24M104 42a28 28 0 0 1 0 40M112 34a40 40 0 0 1 0 56" class="w hot"/>' + '<rect x="160" y="' + (104 - 75) + '" width="40" height="75" rx="3" class="hot"/>' + tx(180, 116, '150 mA', 'mid tiny')],
+    [['In diepe slaap blijft alleen een klein klokje aan.', 'In deep sleep only a small clock stays on.'],
+      box(20, 30, 110, 66, 'board') + box(36, 42, 40, 40, 'part') + tx(56, 66, 'zZ', 'mid small') + '<circle cx="104" cy="62" r="14" class="paper"/><path d="M104 52V62L112 66" class="w"/>' + '<rect x="160" y="101" width="40" height="3" rx="1" class="part"/>' + tx(180, 116, '0,01 mA', 'mid tiny')],
+    [['2 seconden wakker per 10 minuten maakt het gemiddelde klein.', '2 seconds awake per 10 minutes makes the average small.'],
+      '<path d="M14 96H40V30H46V96H120V30H126V96H200V30H206V96H228" class="w hot"/>' + tx(120, 18, L('elke 10 minuten 2 s wakker', 'every 10 minutes 2 s awake'), 'mid tiny') + tx(120, 114, L('gemiddeld ≈ 0,5 mA', 'average ≈ 0.5 mA'), 'mid tiny')],
+    [['Alleen zenden als de meting echt verandert.', 'Only send when the reading really changes.'],
+      '<path d="M14 70H90L110 40H226" class="w"/>' + [30, 60, 90, 140, 180, 220].map((x) => dot(x, x < 100 ? 70 : 40, 'part', 4)).join('') + '<path d="M110 30a10 10 0 0 1 0 -14M118 32a18 18 0 0 1 0 -22" class="w hot"/>' + tx(110, 100, L('alleen hier zenden', 'only send here'), 'mid tiny hot')],
+  ],
+  'verhaal-samenstellen-opstarten': [
+    [['De voeding maakt van 230 volt lage spanningen en meldt dan dat alles goed is.', 'The power supply turns 230 volts into low voltages and then reports all is well.'],
+      box(14, 34, 76, 52, 'part') + tx(52, 56, L('voeding', 'PSU'), 'mid tiny') + tx(52, 72, '230 V', 'mid tiny') + ['12 V', '5 V', '3,3 V'].map((v, i) => '<path d="M92 ' + (44 + i * 16) + 'H150" class="w"/>' + tx(160, 48 + i * 16, v, 'tiny')).join('') + tx(180, 104, 'power good', 'mid tiny') + tx(226, 106, '✓', 'mid ok')],
+    [['Bij de zelftest wijzen lampjes aan welk onderdeel niet werkt.', 'During the self-test, lights point to the part that does not work.'],
+      ['CPU', 'DRAM', 'VGA', 'BOOT'].map((n, i) => lamp(40 + i * 54, 50, i === 1, 9) + tx(40 + i * 54, 84, n, 'mid tiny')).join('') + tx(120, 110, L('DRAM brandt: kijk naar het geheugen', 'DRAM is lit: check the memory'), 'mid tiny')],
+    [['De UEFI zoekt een schijf met een opstartprogramma.', 'The UEFI looks for a drive with a start-up program.'],
+      box(14, 40, 60, 36, 'chip') + tx(44, 62, 'UEFI', 'mid tiny chiptx') + arrow(76, 58, 100, 40) + arrow(76, 58, 100, 80) + box(102, 24, 60, 30, 'paper') + tx(132, 43, 'USB', 'mid tiny') + box(102, 64, 60, 30, 'paper') + tx(132, 83, 'SSD', 'mid tiny') + tx(202, 70, 'bootloader', 'mid tiny') + tx(202, 98, '✓', 'mid ok')],
+    [['Het besturingssysteem laadt zijn kern en de stuurprogramma’s.', 'The operating system loads its kernel and the drivers.'],
+      box(80, 14, 80, 30, 'part') + tx(120, 33, L('kern', 'kernel'), 'mid tiny') + [[L('beeld', 'display'), 30], [L('schijf', 'drive'), 120], [L('netwerk', 'network'), 210]].map(([n, x]) => '<path d="M120 44L' + x + ' 70" class="w fine"/>' + box(+x - 30, 70, 60, 26, 'paper') + tx(+x, 87, String(n), 'mid tiny')).join('')],
+  ],
+  'verhaal-netwerk-koper-glas-radio': [
+    [['In koper is een bit een spanning; gedraaide paren houden storing buiten.', 'In copper a bit is a voltage; twisted pairs keep interference out.'],
+      '<path d="M14 50' + Array.from({ length: 12 }, (_, i) => 'Q' + (24 + i * 18) + ' ' + (i % 2 ? 66 : 34) + ' ' + (32 + i * 18) + ' 50').join('') + '" class="w copper"/>' + '<path d="M14 50' + Array.from({ length: 12 }, (_, i) => 'Q' + (24 + i * 18) + ' ' + (i % 2 ? 34 : 66) + ' ' + (32 + i * 18) + ' 50').join('') + '" class="w"/>' + tx(120, 100, L('tot 100 m · 1 Gbit/s', 'up to 100 m · 1 Gbit/s'), 'mid tiny')],
+    [['In glasvezel kaatst licht heen en weer en gaat het tientallen kilometers ver.', 'In optical fibre light bounces back and forth and travels tens of kilometres.'],
+      '<rect x="10" y="36" width="220" height="40" rx="20" class="paper"/>' + '<path d="M20 56L50 40L90 72L130 40L170 72L210 40L226 50" class="w hot"/>' + tx(120, 100, L('licht aan = 1, uit = 0', 'light on = 1, off = 0'), 'mid tiny')],
+    [['Wifi gaat als radiogolven door de lucht; muren maken het zwakker.', 'Wifi travels as radio waves through the air; walls make it weaker.'],
+      router(36, 60) + '<path d="M54 44a22 22 0 0 1 0 32M64 34a36 36 0 0 1 0 52M74 24a50 50 0 0 1 0 72" class="w hot"/>' + '<rect x="120" y="14" width="10" height="92" class="wood"/>' + '<path d="M140 46a18 18 0 0 1 0 28" class="w fine"/>' + phone(200, 60)],
+    [['Amsterdam–New York kost licht in glas minstens 30 milliseconden.', 'Amsterdam–New York takes light in glass at least 30 milliseconds.'],
+      dot(30, 60, 'hot', 6) + tx(30, 86, 'AMS', 'mid tiny') + '<path d="M36 60Q120 10 204 60" class="w dash"/>' + dot(210, 60, 'hot', 6) + tx(210, 86, 'NY', 'mid tiny') + tx(120, 30, '5900 km', 'mid tiny') + tx(120, 108, '≈ 30 ms', 'mid small')],
   ],
 };

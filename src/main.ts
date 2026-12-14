@@ -730,8 +730,23 @@ const PAGES: Record<string, { tab: string; render: () => void; sub?: boolean }> 
   reacties: { tab: 'meer', render: renderReactions },
 };
 
+/** De lessen Jouw reis zijn vervangen door lessen over de inhoud (Rene, 14 dec 2026). Oude links gaan naar de nieuwe les. */
+const RENAMED: Record<string, string> = {
+  'verhaal-jouw-reis': 'verhaal-van-rekenkamer-tot-telefoon',
+  'ai-verhaal-jouw-reis': 'ai-verhaal-van-schaakcomputer-tot-chatbot',
+  'verhaal-programmeren-jouw-reis': 'verhaal-programmeren-van-ponskaart-tot-blokken',
+  'verhaal-robots-jouw-reis': 'verhaal-robots-waar-ben-ik',
+  'verhaal-sensoren-jouw-reis': 'verhaal-sensoren-van-meting-tot-getal',
+  'verhaal-pico-jouw-reis': 'verhaal-pico-half-aan',
+  'verhaal-esp32-jouw-reis': 'verhaal-esp32-zuinig-met-stroom',
+  'verhaal-samenstellen-jouw-reis': 'verhaal-samenstellen-opstarten',
+  'verhaal-netwerk-jouw-reis': 'verhaal-netwerk-koper-glas-radio',
+};
+
 function route(): void {
   leaveLessonLinks();
+  const renamed = RENAMED[location.hash.slice(1)];
+  if (renamed) { location.replace('#' + renamed); return; }
   /* De hoofdstukken van Leren zitten nu in de les zelf. Oude links gaan naar die les. */
   const old = /^#cursus-/.test(location.hash) ? parseCourseHash(location.hash.slice(1)) : undefined;
   if (old || location.hash.startsWith('#cursus-')) { location.replace('#' + (old ? 'les-' + old.chapter.practice.lesson : 'leren')); return; }

@@ -2,9 +2,7 @@
  * Het verhaal van het AI-pad (#ai-verhaal-*) en het deel AI om je heen: de proefjes.
  * Teksten en rekenregels staan in content/ai-verhaal.ts en content/ai-omjeheen.ts; het lesscherm is renderKijkLesson uit pc.ts.
  */
-import { GUESS_CASES, GUESS_KINDS, STEM_THRESHOLD, stemSum, stemYes } from './content/ai-verhaal';
-import { AI_PARTS } from './content/ai-lessen';
-import { PAD_PROGRAMMA } from './content/pad-programma';
+import { AI_TIJDLIJN, AI_TIJDLIJN_START, GUESS_CASES, GUESS_KINDS, STEM_THRESHOLD, stemSum, stemYes } from './content/ai-verhaal';
 import type { Words } from './content/pc-lessen';
 import { AGENT_START, AGENT_STEPS, FAIR_TOTAL, FEED_TOPICS, SOUND_HEARD, SOUND_WORDS, WHERE_CASES, fairScores, feed, feedShare, soundDiff, soundGuess } from './content/ai-omjeheen';
 import { matchWidget, orderWidget, twoWayWidget } from './kijk-widgets';
@@ -37,22 +35,7 @@ export const VERHAAL_AI_WIDGETS: Record<string, Widget> = {
       draw();
     },
   },
-  aireis: {
-    html: () => '<ol class="vh-reis">' + (PAD_PROGRAMMA.ai.reis ?? []).map((r, n) => '<li><button type="button" data-stop="' + n + '"><span class="vh-n">' + (n + 1) + '</span>' + w(r.titel) + '</button></li>').join('') + '</ol><div class="vh-stop card stack" data-detail aria-live="polite"><p>' + t('Tik op een mijlpaal.') + '</p></div>',
-    mount: (root, done) => {
-      const g = PAD_PROGRAMMA.ai, stops = g.reis ?? [], seen = new Set<number>(), detail = root.querySelector<HTMLElement>('[data-detail]')!;
-      root.querySelector<HTMLElement>('.vh-reis')!.onclick = (e) => {
-        const b = (e.target as HTMLElement).closest<HTMLElement>('[data-stop]');
-        if (!b) return;
-        const n = +b.dataset.stop!, r = stops[n], part = AI_PARTS[+r.hoofdstuk.split('-')[1] - 1], vraag = g.vragen?.[r.hoofdstuk];
-        seen.add(n);
-        root.querySelectorAll<HTMLElement>('[data-stop]').forEach((x) => { x.classList.toggle('seen', seen.has(+x.dataset.stop!)); x.setAttribute('aria-pressed', String(x === b)); });
-        detail.innerHTML = '<small class="vh-kicker">' + t('Hoofdstuk ') + (n + 1) + (part ? ' · ' + w(part.title) : '') + '</small><h3>' + w(r.titel) + '</h3>' + (vraag ? '<p>' + t('Daarna kun je deze vraag beantwoorden:') + ' <b>' + w(vraag) + '</b></p>' : '') +
-          '<p class="note">' + seen.size + t(' van ') + stops.length + t(' bekeken') + '</p>';
-        if (seen.size === stops.length) done();
-      };
-    },
-  },
+  aigeschiedenis: orderWidget(AI_TIJDLIJN, AI_TIJDLIJN_START, () => t('Goed zo. Eerst de vraag en één neuron, toen regels met rekenkracht, daarna leren van miljoenen voorbeelden.')),
 };
 
 /** Een klankplaatje van 4 bij 6 vakjes; met other kleuren de vakjes die anders zijn rood. */

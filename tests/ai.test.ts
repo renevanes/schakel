@@ -270,7 +270,7 @@ describe('AI onder de motorkap: zien, belonen en maken', () => {
 describe('AI onder de motorkap: opleiding en eindproject', () => {
   it('heeft zeven hoofddelen (Het verhaal voorop) en twee verdiepingsdelen die elk bij een les beginnen, in volgorde', async () => {
     const { AI_PARTS } = await import('../src/content/ai-lessen');
-    expect(AI_PARTS).toHaveLength(7);
+    expect(AI_PARTS).toHaveLength(9);
     expect(AI_TECH_PARTS).toHaveLength(3);
     for (const [parts, lessons] of [[AI_PARTS, AI_MAIN_LESSONS], [AI_TECH_PARTS, AI_TECH_LESSONS]] as const) {
       const at = parts.map((x) => lessons.findIndex((l) => l.slug === x.first));
