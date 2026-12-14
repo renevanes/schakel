@@ -52,3 +52,5 @@ jobs:
         env:
           SITE_TAG: 1124f506eb9641b1b6eef54b70ac67d5
         run: node --experimental-strip-types scripts/bezoek-proef.ts
+      - name: Geeft de chatserver de cijfers?
+        run: echo "::notice title=chatserver::$(curl -sS -m 20 -H 'Origin: https://renevanes.github.io' https://schakel-maatje.rene-van-es.workers.dev/bezoek)"
