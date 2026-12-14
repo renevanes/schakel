@@ -1,3 +1,7 @@
+/* Meer contrast: donkerdere tekst en randen op licht, zwart met witte tekst op donker. */
+:root[data-contrast="more"] { --ink: #0b141c; --muted: #2f3c49; --line: #7c8996; --brand: #08475b; --hl: #7a5200; }
+:root[data-theme="dark"][data-contrast="more"] { --bg: #000; --surface: #0b1116; --ink: #ffffff; --muted: #d3dce4; --line: #6f8293; --brand: #8fdcf2; --hl: #ffd45c; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"])[data-contrast="more"] { --bg: #000; --surface: #0b1116; --ink: #ffffff; --muted: #d3dce4; --line: #6f8293; --brand: #8fdcf2; --hl: #ffd45c; } }
 :root[data-text-size="large"] { font-size: 112.5%; }
 :root[data-text-size="largest"] { font-size: 125%; }
 :root[data-reading-font="clear"] { --display: var(--body); }

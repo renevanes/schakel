@@ -61,9 +61,16 @@ const attr = (s: string) => s.replace(/<[^>]*>/g, '').replace(/&/g, '&amp;').rep
  * Het knopje bovenaan elk lesscherm: hoe klinkt de uitleg? Tik om de drie standen te zien en te wisselen.
  * Werkt met data-level-open en data-lesson-level; zie levelClick in lesson-kind.ts.
  */
+/** Drie streepjes als een trap: hoe meer gevuld, hoe technischer de uitleg. Leest niet als lettergrootte, zoals Aa deed. */
+export function levelBars(l: Level): string {
+  const n = LEVELS.findIndex((x) => x.key === l);
+  return '<svg class="ic level-bars" viewBox="0 0 24 24" aria-hidden="true" stroke="currentColor" stroke-width="2" stroke-linejoin="round">' +
+    [[4, 14, 6], [10, 9, 11], [16, 4, 16]].map(([x, y, h], i) => '<rect x="' + x + '" y="' + y + '" width="4" height="' + h + '" rx="1" fill="' + (i <= n ? 'currentColor' : 'none') + '"/>').join('') + '</svg>';
+}
+
 export function levelSwitch(l: Level): string {
   const d = LEVELS.find((x) => x.key === l)!;
-  return '<div class="level-switch"><button type="button" class="level-btn" data-level-open aria-expanded="false" aria-haspopup="true" aria-label="' + attr(t('Uitleg: ') + d.name + '. ' + t('Tik om te wisselen.')) + '" title="' + attr(t('Uitleg: ') + d.name) + '"><b class="aa" aria-hidden="true">Aa</b><span>' + d.short + '</span></button>' +
+  return '<div class="level-switch"><button type="button" class="level-btn" data-level-open aria-expanded="false" aria-haspopup="true" aria-label="' + attr(t('Uitleg: ') + d.name + '. ' + t('Tik om te wisselen.')) + '" title="' + attr(t('Uitleg: ') + d.name) + '">' + levelBars(l) + '<span>' + d.short + '</span></button>' +
     '<div class="level-menu" role="radiogroup" aria-label="' + attr(t('Hoe wil je de uitleg?')) + '" hidden><p class="level-menu-head">' + t('Hoe wil je de uitleg?') + '</p>' +
     LEVELS.map((x) => '<button type="button" role="radio" data-lesson-level="' + x.key + '" aria-checked="' + (x.key === l) + '">' + icon(x.icon) + '<span><b>' + x.name + '</b><small>' + x.sub + '</small></span></button>').join('') +
     '<p class="note">' + t('Wissel zo vaak als je wilt. Deze les onthoudt je keuze.') + '</p></div></div>';

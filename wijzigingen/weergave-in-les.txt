@@ -1,0 +1,3 @@
+Het knopje voor de uitleg bovenin een les is nu een trapje in plaats van Aa: hoe meer streepjes gevuld, hoe technischer de uitleg.
+Nieuw knopje Weergave bovenin elke les: kies licht of donker, meer contrast, tekstgrootte, leesletter en minder beweging zonder de les te verlaten.
+Nieuwe instelling Meer contrast, ook op Meer > Weergave en leesbaarheid.
