@@ -9,6 +9,7 @@ import { lang } from './i18n';
 import { AI_STAP_ART } from './lesson-art-stap';
 import { AI_VERDIEPING_ART } from './lesson-art-verdieping';
 import { VAK_ART } from './lesson-art-vak';
+import { AI_VAK_ART } from './lesson-art-ai-vak';
 import './lesson-art.css';
 
 type Words = readonly [nl: string, en: string];
@@ -868,7 +869,7 @@ const AI_OMJEHEEN: Record<string, Art[]> = {
   ],
 };
 
-const CARDS: Record<string, Art[]> = { ...DIEP, ...NET, ...AI, ...PC, ...REKEN, ...VERHAAL, ...AI_VERHAAL, ...AI_OMJEHEEN, ...AI_STAP_ART, ...VAK_ART };
+const CARDS: Record<string, Art[]> = { ...DIEP, ...NET, ...AI, ...PC, ...REKEN, ...VERHAAL, ...AI_VERHAAL, ...AI_OMJEHEEN, ...AI_STAP_ART, ...VAK_ART, ...AI_VAK_ART };
 /* Tekeningen bij de extra uitlegkaarten komen achter de tekeningen die de les al had. */
 for (const [slug, extra] of Object.entries(AI_VERDIEPING_ART)) CARDS[slug] = [...(CARDS[slug] ?? []), ...extra];
 export function lessonArt(slug: string, n: number): string {

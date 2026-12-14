@@ -1842,7 +1842,7 @@ export const nl: Content = {
     { id: COMPUTER_CHAPTER, title: 'De computer van Schakel', sub: 'Een echte 8-bit computer met een geheugenchip', icon: 'computer' },
     { id: PC_CHAPTER_ID, title: 'Van jouw computer naar je laptop', sub: 'Elk onderdeel van een gewone pc, en wat jij er al van bouwde', icon: 'computer' },
     { id: AI_CHAPTER_ID, title: 'Hoe AI werkt', sub: 'Hoe een computer leert van voorbeelden, van één neuron tot een chatbot', icon: 'brain' },
-    { id: AI_TECH_CHAPTER_ID, title: 'Onder de motorkap van AI', sub: 'Extra route: van rekenen met fouten tot aandacht in een taalmodel', icon: 'brain' },
+    { id: AI_TECH_CHAPTER_ID, title: 'Onder de motorkap van AI', sub: 'Extra route: van rekenen met fouten tot aandacht in een taalmodel, met een vakroute door de wiskunde onder AI', icon: 'brain' },
     { id: SOFTWARE_CHAPTER_ID, title: 'Van computer tot software', sub: 'Extra route: hoe een vertaalprogramma en een besturingssysteem werken', icon: 'computer' },
     { id: PCB_CHAPTER_ID, title: 'Pc samenstellen', sub: 'Zelf een echte pc in elkaar zetten, stap voor stap', icon: 'tools' },
     { id: REKEN_CHAPTER_ID, title: 'Rekenen met lampjes', sub: 'Extra route: van een schakelaar en een lampje tot plus, min, keer en delen', icon: 'calc' },
