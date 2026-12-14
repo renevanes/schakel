@@ -5,6 +5,7 @@ import { artTeaser, circuitTeaserFrames, mountArtTeaser, mountCircuitTeaser } fr
 import { reducedMotion } from './display-settings';
 import { autoTour } from './rondleiding';
 import { renderDisplay } from './display-view';
+import { renderVoiceHelp } from './speech-view';
 import { displaySwitch } from './display-menu';
 import { kindTag, lessonCover, lessonTop, phaseBar, workModes, type LessonKind, type PhaseGroup, paceChoice } from './lesson-kind';
 import { renderLesdoelen } from './lesdoelen';
@@ -656,6 +657,7 @@ const PAGES: Record<string, { tab: string; render: () => void; sub?: boolean }> 
   inlogcode: { tab: 'meer', render: renderAuth },
   meer: { tab: 'meer', render: renderMore },
   weergave: { tab: 'meer', render: renderDisplay, sub: true },
+  'betere-stem': { tab: 'meer', render: renderVoiceHelp, sub: true },
   voortgang: { tab: 'meer', render: renderProgress, sub: true },
   nieuw: { tab: 'meer', render: renderNews, sub: true },
   over: { tab: 'meer', render: renderAbout, sub: true },

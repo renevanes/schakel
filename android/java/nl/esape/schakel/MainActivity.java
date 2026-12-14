@@ -262,6 +262,8 @@ public class MainActivity extends Activity implements Updater.Listener {
         @JavascriptInterface public String version() { return act.updater.currentName(); }
         @JavascriptInterface public String appVersion() { return act.updater.installedName(); }
         @JavascriptInterface public void speak(String text, String lang) { if (text != null && text.length() <= 20000) act.speaker.say(text, lang); }
+        @JavascriptInterface public void speakParts(String json, String lang, float rate, String voice) { if (json != null && json.length() <= 40000) act.speaker.sayJson(json, lang, rate, voice); }
+        @JavascriptInterface public String voices(String lang) { return act.speaker.voices(lang); }
         @JavascriptInterface public void stopSpeaking() { act.speaker.stop(); }
         @JavascriptInterface public boolean isSpeaking() { return act.speaker.speaking(); }
         @JavascriptInterface public void checkUpdates() { act.toast(act.tr("Zoeken naar updates…", "Checking for updates…")); act.updater.check(true); }

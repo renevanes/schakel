@@ -1,5 +1,6 @@
 import { DEFAULT_DISPLAY, DISPLAY_CHOICES, getDisplay, saveDisplay, type DisplaySetting } from './display-settings';
 import { t } from './i18n';
+import { speechSettingsCard } from './speech-view';
 import { view } from './shared';
 import './display.css';
 
@@ -21,7 +22,7 @@ export function renderDisplay(): void {
   view.innerHTML = '<section class="stack display-settings"><h1>' + t('Weergave en leesbaarheid') + '</h1><p class="lead">' +
     t('Kies hoe Schakel eruitziet. Je keuzes gelden voor deze browser, ook zonder account.') + '</p>' +
     '<form class="card stack" aria-label="' + t('Weergave en leesbaarheid') + '">' + keys.map(setting).join('') +
-    '<button type="reset" class="btn">' + t('Zet weergave terug') + '</button></form>' +
+    '<button type="reset" class="btn">' + t('Zet weergave terug') + '</button></form>' + speechSettingsCard() +
     '<div class="card stack display-example"><h2>' + t('Zo ziet je les eruit') + '</h2><p>' +
     t('Een schakelaar opent of sluit de stroomkring. Is de kring dicht, dan kan het lampje branden.') +
     '</p><p class="note">' + t('Je kunt je keuze altijd aanpassen.') + '</p></div></section>';

@@ -1,20 +1,21 @@
 /**
- * Voorlezen met de stem van het toestel (Web Speech API), ook zonder internet.
- * Kiest de beste stem die het toestel heeft en leest per zin, zodat lange kaarten niet halverwege stoppen.
+ * Voorlezen met de stem van het toestel, ook zonder internet.
+ * In de browser met de Web Speech API (speechSynthesis), in de Android-app met de stem van Android (SchakelApp).
+ * Kiest de beste stem die het toestel heeft, of de stem die je zelf koos, leest per zin en laat die zin meelichten.
  */
 
 type VoiceLike = Pick<SpeechSynthesisVoice, 'name' | 'lang' | 'localService' | 'default'>;
 
 /** Woorden in een stemnaam die op een betere (natuurlijke) stem wijzen. */
-const GOOD = /natural|neural|enhanced|premium|online|wavenet|siri/i;
+const GOOD = /natural|neural|enhanced|premium|verbeterd|online|wavenet|siri/i;
 /** Oude of robotachtige stemmen die we liever niet kiezen. */
 const POOR = /espeak|compact|novelty|whisper|bad news|bells|bubbles|cellos|zarvox|trinoids|albert|jester|organ|superstar|boing|deranged/i;
 
-/** Een score per stem: eerst de juiste taal en regio, dan de kwaliteit. Hoger is beter, -1 is de verkeerde taal. */
+/** Een score per stem: eerst de juiste taal en regio, dan de kwaliteit. Hoger is beter, -Infinity is de verkeerde taal. */
 export function voiceScore(v: VoiceLike, lang: string): number {
   const want = lang.toLowerCase(), base = want.split('-')[0];
   const has = v.lang.toLowerCase().replace('_', '-');
-  if (has.split('-')[0] !== base) return -1;
+  if (has.split('-')[0] !== base) return -Infinity;
   let s = has === want ? 20 : 10;
   if (GOOD.test(v.name)) s += 8;
   if (/google/i.test(v.name)) s += 4;
@@ -25,89 +26,244 @@ export function voiceScore(v: VoiceLike, lang: string): number {
 
 /** De beste stem voor deze taal, of niets als het toestel er geen heeft. */
 export function bestVoice<V extends VoiceLike>(voices: readonly V[], lang: string): V | undefined {
-  let best: V | undefined, top = -1;
+  let best: V | undefined, top = -Infinity;
   for (const v of voices) { const s = voiceScore(v, lang); if (s > top) { top = s; best = v; } }
   return best;
 }
 
+/** Alle stemmen in deze taal, de beste eerst. */
+export function voicesFor<V extends VoiceLike>(voices: readonly V[], lang: string): V[] {
+  return voices.filter((v) => voiceScore(v, lang) > -Infinity).sort((a, b) => voiceScore(b, lang) - voiceScore(a, lang) || a.name.localeCompare(b.name));
+}
+
+/** Een stuk tekst om voor te lezen, met zijn plek in de hele tekst. */
+export interface Span { text: string; start: number; end: number }
+
 /** Knipt tekst in zinnen van hooguit ongeveer 200 tekens; sommige browsers stoppen bij lange stukken. */
-export function speechChunks(text: string, max = 200): string[] {
-  const parts = text.replace(/\s+/g, ' ').trim().match(/[^.!?…:;]+[.!?…:;]*\s*/g) ?? [];
-  const out: string[] = [];
-  let cur = '';
-  for (const p of parts) {
-    if (cur && (cur + p).length > max) { out.push(cur.trim()); cur = ''; }
-    if (p.length > max) {
-      for (const w of p.split(' ')) {
-        if (cur && (cur + ' ' + w).length > max) { out.push(cur.trim()); cur = ''; }
-        cur += (cur ? ' ' : '') + w;
-      }
-    } else cur += p;
+export function speechSpans(text: string, max = 200): Span[] {
+  const out: Span[] = [];
+  let start = -1, end = -1;
+  const flush = () => { if (start >= 0 && text.slice(start, end).trim()) out.push(trim(text, start, end)); start = -1; };
+  const add = (s: number, e: number) => {
+    if (start >= 0 && e - start > max) flush();
+    if (start < 0) start = s;
+    end = e;
+  };
+  for (const m of text.matchAll(/[^.!?…:;]+[.!?…:;]*\s*/g)) {
+    const s = m.index, e = s + m[0].length;
+    if (e - s <= max) { add(s, e); continue; }
+    for (const w of m[0].matchAll(/\S+\s*/g)) add(s + w.index, s + w.index + w[0].length);
   }
-  if (cur.trim()) out.push(cur.trim());
+  flush();
   return out;
 }
-
-let voices: SpeechSynthesisVoice[] = [];
-let pressed: HTMLElement | undefined;
-let appBusy = false;
-function loadVoices(): void { voices = window.speechSynthesis?.getVoices() ?? []; }
-if (typeof window !== 'undefined' && window.speechSynthesis) {
-  loadVoices();
-  window.speechSynthesis.addEventListener?.('voiceschanged', loadVoices);
+function trim(text: string, s: number, e: number): Span {
+  while (s < e && /\s/.test(text[s])) s++;
+  while (e > s && /\s/.test(text[e - 1])) e--;
+  return { text: text.slice(s, e).replace(/\s+/g, ' '), start: s, end: e };
 }
 
-function release(): void { pressed?.setAttribute('aria-pressed', 'false'); pressed = undefined; appBusy = false; }
+/** Alleen de tekst van de stukken, voor wie geen plek nodig heeft. */
+export function speechChunks(text: string, max = 200): string[] { return speechSpans(text, max).map((s) => s.text); }
+
+/* ---------- Jouw keuzes: tempo en stem ---------- */
+
+export const SPEECH_KEY = 'schakel.voorlezen';
+export const SPEECH_RATES = ['slow', 'normal', 'fast'] as const;
+export type SpeechRate = typeof SPEECH_RATES[number];
+export interface SpeechSettings { rate: SpeechRate; voice: { nl: string; en: string } }
+export const DEFAULT_SPEECH: Readonly<SpeechSettings> = { rate: 'normal', voice: { nl: '', en: '' } };
+const RATE: Record<SpeechRate, number> = { slow: 0.75, normal: 0.95, fast: 1.2 };
+
+export function cleanSpeech(value: unknown): SpeechSettings {
+  const v = (value && typeof value === 'object' ? value : {}) as Record<string, unknown>;
+  const voice = (v.voice && typeof v.voice === 'object' ? v.voice : {}) as Record<string, unknown>;
+  const name = (x: unknown) => typeof x === 'string' && x.length <= 200 ? x : '';
+  return {
+    rate: (SPEECH_RATES as readonly unknown[]).includes(v.rate) ? v.rate as SpeechRate : 'normal',
+    voice: { nl: name(voice.nl), en: name(voice.en) },
+  };
+}
+let settings: SpeechSettings = (() => {
+  try { return cleanSpeech(JSON.parse(localStorage.getItem(SPEECH_KEY) ?? 'null')); } catch { return cleanSpeech(null); }
+})();
+export function getSpeech(): Readonly<SpeechSettings> { return settings; }
+export function saveSpeech(value: unknown): void {
+  settings = cleanSpeech(value);
+  try { localStorage.setItem(SPEECH_KEY, JSON.stringify(settings)); } catch { /* geldt dan alleen voor dit bezoek */ }
+}
+
+/* ---------- De stem van het toestel ---------- */
 
 /** De Android-app leest zelf voor: de WebView van Android kent geen speechSynthesis. */
-type AppSpeech = { speak(text: string, lang: string): void; stopSpeaking(): void; isSpeaking(): boolean };
+type AppSpeech = {
+  speak(text: string, lang: string): void; stopSpeaking(): void; isSpeaking(): boolean;
+  speakParts?(parts: string, lang: string, rate: number, voice: string): void; voices?(lang: string): string;
+};
 function appSpeech(): AppSpeech | undefined {
   const app = typeof window === 'undefined' ? undefined : (window as unknown as { SchakelApp?: Partial<AppSpeech> }).SchakelApp;
   return app && typeof app.speak === 'function' && typeof app.stopSpeaking === 'function' ? app as AppSpeech : undefined;
 }
-if (typeof window !== 'undefined') (window as unknown as { schakelSpeechDone?: () => void }).schakelSpeechDone = release;
+const browserSpeech = (): SpeechSynthesis | undefined => typeof window === 'undefined' ? undefined : window.speechSynthesis ?? undefined;
 
-/** Kan dit toestel voorlezen? In de browser met speechSynthesis, in de app met de stem van Android. */
-export function canSpeak(): boolean {
-  return typeof window !== 'undefined' && ('speechSynthesis' in window || !!appSpeech());
+let voices: SpeechSynthesisVoice[] = [];
+const listeners = new Set<() => void>();
+function loadVoices(): void { voices = browserSpeech()?.getVoices() ?? []; listeners.forEach((f) => f()); }
+if (browserSpeech()) {
+  loadVoices();
+  browserSpeech()!.addEventListener?.('voiceschanged', loadVoices);
+}
+/** Laat weten als het toestel zijn stemmen later geeft (Chrome doet dat). */
+export function onVoices(f: () => void): void { listeners.add(f); }
+
+/** Kan dit toestel voorlezen? */
+export function canSpeak(): boolean { return !!browserSpeech() || !!appSpeech(); }
+
+/** Een stem om uit te kiezen: id is wat we bewaren, label wat je ziet. */
+export interface VoiceChoice { id: string; label: string }
+
+/** Maakt van een Android-stemnaam (nl-nl-x-tfb-local) iets leesbaars. */
+export function appVoiceLabel(id: string, n: number, t: (s: string) => string): string {
+  const region = /-be-|_be|-be$/i.test(id) ? ' · ' + t('Vlaams') : '';
+  return t('Stem') + ' ' + (n + 1) + region + (/network|online/i.test(id) ? ' · ' + t('met internet') : '');
+}
+
+/** De stemmen die je kunt kiezen in deze taal ('nl' of 'en'), de beste eerst. */
+export function voiceChoices(lang: string, t: (s: string) => string): VoiceChoice[] {
+  const app = appSpeech();
+  if (app && !browserSpeech()) {
+    if (typeof app.voices !== 'function') return [];
+    let ids: string[] = [];
+    try { ids = JSON.parse(app.voices(lang)) as string[]; } catch { ids = []; }
+    return ids.filter((x) => typeof x === 'string').map((id, n) => ({ id, label: appVoiceLabel(id, n, t) }));
+  }
+  return voicesFor(voices, lang === 'en' ? 'en-GB' : 'nl-NL').map((v) => ({
+    id: v.name, label: v.name.replace(/^(Microsoft|Google|Apple)\s+/i, '').replace(/\s+-\s+.*$/, '') + (v.localService ? '' : ' · ' + t('met internet')),
+  }));
+}
+
+/* ---------- Voorlezen en meelichten ---------- */
+
+let pressed: HTMLElement | undefined;
+let busy = false;
+/** Elke voorleesbeurt een eigen nummer: een late melding van een gestopte beurt doet niets meer. */
+let session = 0;
+let lit: { ranges: Range[]; el: HTMLElement } | undefined;
+const HIGHLIGHT = 'schakel-voorlezen';
+
+function light(n: number): void {
+  if (!lit || typeof CSS === 'undefined' || !('highlights' in CSS) || typeof Highlight === 'undefined') return;
+  const r = lit.ranges[n];
+  if (!r) { CSS.highlights.delete(HIGHLIGHT); return; }
+  CSS.highlights.set(HIGHLIGHT, new Highlight(r));
+  const box = r.getBoundingClientRect(), top = 72, bottom = window.innerHeight - 88;
+  if (box.height && (box.top < top || box.bottom > bottom)) {
+    const smooth = !document.documentElement.matches('[data-motion="reduce"]') && !matchMedia('(prefers-reduced-motion: reduce)').matches;
+    window.scrollBy({ top: box.top - top - 24, behavior: smooth ? 'smooth' : 'auto' });
+  }
+}
+
+function release(): void {
+  pressed?.setAttribute('aria-pressed', 'false');
+  pressed = undefined; busy = false; lit = undefined;
+  if (typeof CSS !== 'undefined' && 'highlights' in CSS) CSS.highlights.delete(HIGHLIGHT);
+}
+if (typeof window !== 'undefined') {
+  const w = window as unknown as { schakelSpeechDone?: () => void; schakelSpeechAt?: (n: number) => void };
+  w.schakelSpeechDone = release;
+  w.schakelSpeechAt = (n) => { if (busy) light(n); };
 }
 
 /** Stopt het voorlezen en zet de knop weer uit. */
 export function stopSpeaking(): void {
-  if (appBusy) appSpeech()?.stopSpeaking();
-  window.speechSynthesis?.cancel();
+  if (busy) appSpeech()?.stopSpeaking();
+  browserSpeech()?.cancel();
   release();
 }
 
-/** Leest tekst voor. Geeft false als er niets te lezen is of als het voorlezen juist stopt. */
-export function speak(text: string, lang: string, button?: HTMLElement): boolean {
+/** Leest stukken tekst voor en laat bij elk stuk zijn plek in de kaart meelichten. */
+function speakSpans(spans: Span[], ranges: Range[] | undefined, el: HTMLElement | undefined, lang: string, button?: HTMLElement): boolean {
+  /* Nog een tik op dezelfde knop stopt; een andere knop stopt het oude en begint opnieuw. */
+  if (busy && pressed === button) { stopSpeaking(); return false; }
+  if (busy) stopSpeaking();
+  const browser = browserSpeech();
+  if (browser?.speaking || browser?.pending) browser.cancel();
+  if (!spans.length) return false;
+  release();
+  const me = ++session;
+  pressed = button; busy = true;
+  if (ranges && el) lit = { ranges, el };
+  const rate = RATE[settings.rate], code = lang === 'en' ? 'en' : 'nl', chosen = settings.voice[code];
   const app = appSpeech();
-  if (app && !window.speechSynthesis) {
-    if (appBusy) { stopSpeaking(); return false; }
-    const clean = text.replace(/\s+/g, ' ').trim();
-    if (!clean) return false;
-    release();
-    pressed = button; appBusy = true;
-    app.speak(clean, lang === 'en' ? 'en' : 'nl');
+  if (app && !browser) {
+    if (typeof app.speakParts === 'function') app.speakParts(JSON.stringify(spans.map((s) => s.text)), code, rate, chosen);
+    else app.speak(spans.map((s) => s.text).join(' '), code);
     return true;
   }
-  const speech = window.speechSynthesis;
-  if (!speech) return false;
-  if (speech.speaking || speech.pending) { stopSpeaking(); return false; }
-  const chunks = speechChunks(text);
-  if (!chunks.length) return false;
+  if (!browser) { release(); return false; }
   if (!voices.length) loadVoices();
-  const tag = lang === 'en' ? 'en-GB' : 'nl-NL';
-  const voice = bestVoice(voices, tag) ?? bestVoice(voices, lang === 'en' ? 'en-US' : 'nl-BE');
-  release();
-  pressed = button;
-  chunks.forEach((c, n) => {
-    const u = new SpeechSynthesisUtterance(c);
+  const tag = code === 'en' ? 'en-GB' : 'nl-NL';
+  const voice = voices.find((v) => v.name === chosen && voiceScore(v, tag) > -Infinity) ?? bestVoice(voices, tag);
+  spans.forEach((s, n) => {
+    const u = new SpeechSynthesisUtterance(s.text);
     u.lang = voice?.lang ?? tag;
     if (voice) u.voice = voice;
-    u.rate = 0.95;
-    if (n === chunks.length - 1) { u.onend = release; u.onerror = release; }
-    speech.speak(u);
+    u.rate = rate;
+    u.onstart = () => { if (busy && me === session) light(n); };
+    if (n === spans.length - 1) u.onend = u.onerror = () => { if (me === session) release(); };
+    browser.speak(u);
   });
   return true;
 }
+
+/** Leest losse tekst voor (zonder meelichten). Geeft false als er niets te lezen is of als het voorlezen juist stopt. */
+export function speak(text: string, lang: string, button?: HTMLElement): boolean {
+  return speakSpans(speechSpans(text), undefined, undefined, lang, button);
+}
+
+/** Wat niet voorgelezen wordt: knoppen, tekeningen en dichte uitklapblokken. */
+const SKIP = 'button:not(.word), .row, svg, .grab, figure, details:not([open]) > :not(summary), [hidden], script, style';
+const BLOCK = /^(H[1-6]|P|LI|DT|DD|DIV|SUMMARY|FIGCAPTION|TD|TH|SECTION|ARTICLE|HEADER|FOOTER|UL|OL|TABLE|TR|BLOCKQUOTE)$/;
+
+/** De voorleestekst van een stuk scherm, met bij elk teken de plek in de pagina. */
+export function readableText(el: HTMLElement): { text: string; at: (i: number) => [Text, number] } {
+  const nodes: { node: Text; start: number }[] = [];
+  let text = '', lastBlock: Element | null = null;
+  const blockOf = (n: Node) => { let e = n.parentElement; while (e && e !== el && !BLOCK.test(e.tagName)) e = e.parentElement; return e; };
+  const walker = document.createTreeWalker(el, NodeFilter.SHOW_TEXT);
+  for (let n = walker.nextNode(); n; n = walker.nextNode()) {
+    const p = n.parentElement;
+    if (!p || (p !== el && p.closest(SKIP) && el.contains(p.closest(SKIP)))) continue;
+    if (!n.nodeValue?.trim()) { if (n.nodeValue) { nodes.push({ node: n as Text, start: text.length }); text += n.nodeValue; } continue; }
+    const block = blockOf(n);
+    if (lastBlock && block !== lastBlock) {
+      const head = /^(H[1-6]|SUMMARY|DT)$/.test(lastBlock.tagName) && !/[.!?:…]\s*$/.test(text);
+      text += head ? '. ' : ' ';
+    }
+    lastBlock = block;
+    nodes.push({ node: n as Text, start: text.length });
+    text += n.nodeValue;
+  }
+  const at = (i: number): [Text, number] => {
+    let k = 0;
+    while (k + 1 < nodes.length && nodes[k + 1].start <= i) k++;
+    const { node, start } = nodes[k];
+    return [node, Math.max(0, Math.min(node.length, i - start))];
+  };
+  return { text, at };
+}
+
+/** Leest een stuk scherm voor en laat de zin die je hoort meelichten. */
+export function speakElement(el: HTMLElement, lang: string, button?: HTMLElement): boolean {
+  if (busy && pressed === button) { stopSpeaking(); return false; }
+  const { text, at } = readableText(el);
+  const spans = speechSpans(text);
+  let ranges: Range[] | undefined;
+  try {
+    ranges = spans.map((s) => { const r = document.createRange(); r.setStart(...at(s.start)); r.setEnd(...at(s.end)); return r; });
+  } catch { ranges = undefined; }
+  return speakSpans(spans, ranges, el, lang, button);
+}
+
+/** Een voorbeeldzin met de stem en het tempo die je nu kiest. */
+export function speakSample(lang: string, text: string): void { stopSpeaking(); speak(text, lang); }

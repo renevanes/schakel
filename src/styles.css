@@ -1556,3 +1556,5 @@ a.phase { text-decoration: none; }
 .tour-buttons { display: flex; gap: 6px; margin-top: 10px; }
 .tour-buttons .tour-skip { margin-right: auto; background: none; border-color: transparent; color: var(--muted); padding-inline: 4px; }
 .tour.still .tour-spot, .tour.still .tour-card { transition: none; }
+/* Voorlezen: de zin die je hoort, in een zachte kleur (speech.ts). */
+::highlight(schakel-voorlezen) { background-color: color-mix(in srgb, var(--brand) 24%, transparent); color: inherit; }

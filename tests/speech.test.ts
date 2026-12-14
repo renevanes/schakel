@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
-import { bestVoice, speechChunks, voiceScore } from '../src/speech';
+import { appVoiceLabel, bestVoice, cleanSpeech, DEFAULT_SPEECH, speechChunks, speechSpans, voicesFor, voiceScore } from '../src/speech';
+import { deviceKind, voiceSteps } from '../src/speech-view';
 
 const v = (name: string, lang: string, def = false) => ({ name, lang, localService: true, default: def });
 
@@ -7,7 +8,7 @@ describe('voorlezen', () => {
   it('kiest een Nederlandse stem, de natuurlijke boven de oude', () => {
     const voices = [v('English', 'en-US', true), v('eSpeak Dutch', 'nl'), v('Xander', 'nl-NL'), v('Microsoft Fenna Online (Natural) - Dutch', 'nl-NL')];
     expect(bestVoice(voices, 'nl-NL')?.name).toMatch(/Fenna/);
-    expect(voiceScore(voices[0], 'nl-NL')).toBe(-1);
+    expect(voiceScore(voices[0], 'nl-NL')).toBe(-Infinity);
   });
   it('neemt een Vlaamse stem als er geen Nederlandse is', () => {
     expect(bestVoice([v('Ellen', 'nl_BE'), v('Daniel', 'en-GB')], 'nl-NL')?.name).toBe('Ellen');
@@ -23,5 +24,33 @@ describe('voorlezen', () => {
   });
   it('leest niets bij lege tekst', () => {
     expect(speechChunks('   ')).toEqual([]);
+  });
+
+  it('weet bij elk stuk waar het in de tekst staat, zodat die zin kan meelichten', () => {
+    const text = 'Je spullen. Leer   de onderdelen kennen!  Klaar?';
+    for (const sp of speechSpans(text, 20)) expect(text.slice(sp.start, sp.end).replace(/\s+/g, ' ')).toBe(sp.text);
+  });
+  it('zet de beste stem bovenaan de keuzelijst en laat andere talen weg', () => {
+    const list = voicesFor([v('Daniel', 'en-GB'), v('eSpeak Dutch', 'nl'), v('Google Nederlands', 'nl-NL')], 'nl-NL').map((x) => x.name);
+    expect(list).toEqual(['Google Nederlands', 'eSpeak Dutch']);
+  });
+  it('bewaart alleen geldige keuzes voor tempo en stem', () => {
+    expect(cleanSpeech(null)).toEqual(DEFAULT_SPEECH);
+    expect(cleanSpeech({ rate: 'fast', voice: { nl: 'Xander', en: 5 } })).toEqual({ rate: 'fast', voice: { nl: 'Xander', en: '' } });
+    expect(cleanSpeech({ rate: 3 }).rate).toBe('normal');
+  });
+  it('geeft Android-stemmen een leesbare naam', () => {
+    const t = (s: string) => s;
+    expect(appVoiceLabel('nl-nl-x-tfb-local', 0, t)).toBe('Stem 1');
+    expect(appVoiceLabel('nl-be-x-bec-network', 1, t)).toBe('Stem 2 · Vlaams · met internet');
+  });
+  it('herkent het toestel voor het scherm Betere stem', () => {
+    expect(deviceKind('Mozilla/5.0 (Linux; Android 14) SchakelApp/0.186')).toBe('android');
+    expect(deviceKind('Mozilla/5.0 (iPhone; CPU iPhone OS 18_0 like Mac OS X)')).toBe('ios');
+    expect(deviceKind('Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7)', 5)).toBe('ios');
+    expect(deviceKind('Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7)')).toBe('mac');
+    expect(deviceKind('Mozilla/5.0 (Windows NT 10.0; Win64; x64)')).toBe('windows');
+    expect(deviceKind('Mozilla/5.0 (X11; CrOS x86_64 14541.0.0)')).toBe('chromebook');
+    for (const d of Object.values(voiceSteps())) expect(d.steps.length).toBeGreaterThan(1);
   });
 });
