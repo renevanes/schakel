@@ -1,1 +1,0 @@
-Hoe AI werkt heeft tien nieuwe lessen die stap voor stap uitrekenen hoe AI werkt: wat een model is, een neuron en een leerstap narekenen, een klein netwerk, plaatjes als getallen, tekst in stukjes, woorden als plekken, van scores naar kansen, een antwoord stukje voor stukje en een antwoord controleren.
