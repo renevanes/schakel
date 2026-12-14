@@ -1,5 +1,12 @@
 [
   {
+    "version": "0.191",
+    "date": "2026-12-14",
+    "changes": [
+      "De knop Bèta met het versienummer staat weer bovenin op de gewone schermen."
+    ]
+  },
+  {
     "version": "0.190",
     "date": "2026-12-14",
     "changes": [
