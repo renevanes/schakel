@@ -1,5 +1,12 @@
 [
   {
+    "version": "0.216",
+    "date": "2026-12-14",
+    "changes": [
+      "Vakroute Hoe AI werkt: twee nieuwe lessen op Technisch niveau, over een model bijschaven (LoRA, instructies, voorkeuren) en over zuinig rekenen (minder bits, distillatie, snoeien, raden en controleren), met tekeningen, een proefje en vragen."
+    ]
+  },
+  {
     "version": "0.215",
     "date": "2026-12-14",
     "changes": [
