@@ -22,3 +22,14 @@
   .proef-hint { animation: proef-ring 1.6s ease-in-out infinite; }
   @keyframes proef-ring { 50% { outline-color: transparent; } }
 }
+/* Van binnen: de poorten van de schakeling. */
+.dia { margin: 0; display: grid; gap: 6px; }
+.dia-svg { width: 100%; max-width: 520px; display: block; margin: 0 auto; }
+.dia-val { font: 800 13px var(--mono); fill: var(--muted); text-anchor: middle; }
+.dia-val.on { fill: #b58400; }
+.dia-num circle { fill: var(--brand); }
+.dia-num text { font: 700 11px var(--body); fill: var(--brand-ink); text-anchor: middle; }
+.dia-num.hint circle { fill: var(--hl); }
+.dia figcaption { font-size: 0.875rem; color: var(--muted); text-align: center; }
+.dia-title { margin: 0; font-weight: 700; display: flex; align-items: center; gap: 6px; }
+.dia-dot { fill: var(--line); } .dia-dot.on { fill: #e0a800; }

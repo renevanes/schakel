@@ -577,7 +577,22 @@ export function workshop(id: number, lang: Language): Lesson {
           {},
         ]
       : undefined,
-    say: () => test,
+    /* Wat er nu gebeurt, met de getallen van nu. Eerder stond hier de opdracht, en die veranderde niet als je iets omzette. */
+    say: cpu
+      ? (_s, leds = {}) => {
+          const step = leds.P4 ? 4 : leds.P3 ? 3 : leds.P2 ? 2 : leds.P1 ? 1 : 0;
+          const a = (leds.A0 || 0) + 2 * (leds.A1 || 0), d = (leds.D0 || 0) + 2 * (leds.D1 || 0);
+          return w('Stap ', 'Step ') + step + ': A = ' + a + ', D = ' + d + '.';
+        }
+      : pair
+        ? (s) => {
+            const a = +!!s.A1 + 2 * +!!s.A2, b = +!!s.B1 + 2 * +!!s.B2;
+            return a + ' + ' + b + ' = ' + (a + b) + (s.A1 && s.B1 ? w(': de één reist via K naar de volgende kolom.', ': the one travels through K to the next column.') : '.');
+          }
+        : (s) => {
+            const n = +!!s.A + +!!s.B + +!!s.C;
+            return +!!s.A + ' + ' + +!!s.B + ' + ' + +!!s.C + ' = ' + n + (n > 1 ? w(': er schuift een één door naar het lampje van 2.', ': a one carries to the light worth 2.') : '.');
+          },
     help: [
       {
         q: w(

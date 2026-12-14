@@ -7,11 +7,12 @@ import type { State } from '../core';
  *
  * zet: wat Laat het zien voor je doet, als een rij standen van de knoppen. Een stand noemt alleen de knoppen die aan staan;
  * de rest gaat uit (behalve de tikker). Zonder klopt is de proef gelukt zodra de knoppen staan zoals in de laatste stand.
+ * kijk: de nummers van de poorten in de tekening Van binnen waar deze proef naar wijst (src/poorten.ts).
  * klopt: wanneer de proef gelukt is. in noemt knoppen, uit noemt lampjes. Zonder zet en klopt tik je zelf op Ik zie het.
  * tests/proberen.test.ts speelt alle proeven af en controleert dat elke proef pas na jouw handeling lukt.
  */
 export type Words = [string, string];
-export interface Proef { doe: Words; ziet: Words; waarom: Words; zet?: State[]; klopt?: { in?: State; uit?: Record<string, boolean | number> } }
+export interface Proef { doe: Words; ziet: Words; waarom: Words; zet?: State[]; kijk?: string[]; klopt?: { in?: State; uit?: Record<string, boolean | number> } }
 
 /** Een getal als lampjes of vakjes: bits('A', 5, 4) geeft A1 en A3 aan, A2 en A4 uit. */
 export const bits = (prefix: string, value: number, width: number): Record<string, boolean> =>
@@ -147,15 +148,15 @@ export const PROEVEN: Record<string, Proef[]> = {
       waarom: ['Optellen met lampjes gaat met twee poortwachters. ANDERS (XOR) maakt het cijfer, EN (AND) maakt de één die je doorschuift. Samen heten ze een halve opteller.', 'Adding with lights takes two gatekeepers. XOR makes the digit, AND makes the one you carry. Together they are called a half adder.'] },
   ],
   'drie-ingangen': [
-    { doe: ['Zet A en B aan.', 'Switch A and B on.'], zet: [{ A: true, B: true }],
-      ziet: ['Het lampje van 2 brandt: 1 + 1 = 2.', 'The light worth 2 is on: 1 + 1 = 2.'],
-      waarom: ['Twee enen maken samen 2. Het cijfer wordt 0 en er schuift een één door naar het lampje van 2.', 'Two ones make 2. The digit becomes 0 and a one carries over to the light worth 2.'] },
-    { doe: ['Zet nu ook C aan.', 'Now switch C on too.'], zet: [{ A: true, B: true, C: true }],
-      ziet: ['Beide lampjes branden: 1 + 1 + 1 = 3, en 3 = 2 + 1.', 'Both lights are on: 1 + 1 + 1 = 3, and 3 = 2 + 1.'],
-      waarom: ['C is de één die van rechts binnenkomt, zoals bij optellen op papier. Drie enen geven cijfer 1 en er schuift één door.', 'C is the one coming in from the right, as when you add on paper. Three ones give digit 1, and one carries over.'] },
-    { doe: ['Zet A en B uit, zodat alleen C aan staat.', 'Switch A and B off, so only C is on.'], zet: [{ C: true }],
-      ziet: ['Alleen het lampje van 1 brandt: 0 + 0 + 1 = 1.', 'Only the light worth 1 is on: 0 + 0 + 1 = 1.'],
-      waarom: ['C telt gewoon mee als derde getal. Zo kan elke kolom ook optellen wat hij van zijn rechterbuur krijgt. Dat heet een volle opteller.', 'C simply counts as a third number. This way every column can also add what it gets from its right-hand neighbour. That is called a full adder.'] },
+    { doe: ['Zet A en B aan. Kijk in de tekening Van binnen naar poort 1 en poort 3.', 'Switch A and B on. In the drawing Inside, look at gate 1 and gate 3.'], zet: [{ A: true, B: true }], kijk: ['1', '3'],
+      ziet: ['Poort 1 zegt 0 en poort 3 zegt 0. Daardoor zegt poort 5 een 1, en het lampje van 2 brandt: 1 + 1 = 2.', 'Gate 1 says 0 and gate 3 says 0. Because of that gate 5 says 1, and the light worth 2 is on: 1 + 1 = 2.'],
+      waarom: ['Poort 1 is een ANDERS-poort (XOR): A en B zijn gelijk, dus hij zegt 0. Poort 3 is een NEN-poort (NAND): die zegt alleen 0 als allebei zijn ingangen 1 zijn. Poort 5 is ook een NEN-poort. Hij krijgt een 0 binnen en zegt dus 1: er schuift een één door.', 'Gate 1 is an XOR gate: A and B are the same, so it says 0. Gate 3 is a NAND gate: it only says 0 when both its inputs are 1. Gate 5 is a NAND gate too. It gets a 0 and so says 1: a one carries over.'] },
+    { doe: ['Zet nu ook C aan. Kijk naar poort 2.', 'Now switch C on too. Look at gate 2.'], zet: [{ A: true, B: true, C: true }], kijk: ['2', '4'],
+      ziet: ['Poort 2 zegt nu 1, dus het lampje van 1 gaat aan. Het lampje van 2 blijft branden: 1 + 1 + 1 = 3.', 'Gate 2 now says 1, so the light worth 1 comes on. The light worth 2 stays on: 1 + 1 + 1 = 3.'],
+      waarom: ['Poort 2 is de tweede ANDERS-poort. Hij vergelijkt het antwoord van poort 1 (0) met C (1). Die verschillen, dus hij zegt 1. Poort 4 kijkt naar dezelfde twee draden, maar ziet niet twee enen en blijft 1. Poort 3 zegt nog steeds 0, dus de één blijft doorschuiven.', 'Gate 2 is the second XOR gate. It compares the answer of gate 1 (0) with C (1). They differ, so it says 1. Gate 4 looks at the same two wires, but does not see two ones and stays at 1. Gate 3 still says 0, so the one keeps carrying.'] },
+    { doe: ['Zet A uit, zodat alleen B en C aan staan. Kijk naar poort 3 en poort 4.', 'Switch A off, so only B and C are on. Look at gate 3 and gate 4.'], zet: [{ B: true, C: true }], kijk: ['3', '4'],
+      ziet: ['Poort 3 zegt nu 1, maar poort 4 zegt 0. Het lampje van 2 blijft toch aan: 0 + 1 + 1 = 2.', 'Gate 3 now says 1, but gate 4 says 0. The light worth 2 stays on anyway: 0 + 1 + 1 = 2.'],
+      waarom: ['Er zijn twee wegen naar de één die doorschuift. Poort 3 kijkt of A en B allebei 1 zijn. Poort 4 kijkt of het antwoord van poort 1 en C allebei 1 zijn. Poort 5 zegt 1 zodra één van die twee een 0 zegt. Zo werkt elke kolom van een rekenmachine. In de les De rekenmachine zitten er vier in één blokje.', 'There are two ways to the carried one. Gate 3 checks whether A and B are both 1. Gate 4 checks whether the answer of gate 1 and C are both 1. Gate 5 says 1 as soon as one of those two says 0. Every column of a calculator works like this. In the lesson The calculator one block holds four of them.'] },
   ],
   'twee-kolommen': [
     { doe: ['Zet A op 1 en B op 1: tik op A1 en B1.', 'Set A to 1 and B to 1: tap A1 and B1.'], zet: [{ A1: true, B1: true }],

@@ -75,6 +75,7 @@ import { wireTips } from './tips';
 import { stopSpeaking } from './speech';
 import { digitSvg, metaBadges, ioFigure, loopFigure, partStrip, predictFigure, readAloud, screenHero, storyFigure } from './visuals';
 import { proefCard } from './proberen';
+import { diagramFor, diagramLegend, diagramSvg } from './poorten';
 import { lampOrder, proefDone, proefHints, proevenFor, stepState } from './proberen-core';
 import { levelFor, lessonGuide, $, C, LED_CSS, VERSION, install, uiIcon, lessonById, linkTerms, partRow, rich, save, store, view } from './shared';
 import { lessonTermsSheet, newChipNote, priorKnowledge, renderGlossary, renderSearch, renderTerm, showTermHits, termSheet } from './begrippen';
@@ -129,7 +130,7 @@ function todo(text: string): string {
 function controls(L: Lesson, st: State, out: Leds): string {
   const groups: Record<string, Lesson['inputs']> = {};
   for (const i of L.inputs) { if (i.kind === 'clock' || i.kind === 'fast') continue; const k = i.kind === 'bit' && i.id.length > 1 ? i.id[0] : '_' + i.id; (groups[k] ??= []).push(i); }
-  const press = L.inputs.some((i) => i.kind === 'press');
+  const press = L.inputs.some((i) => i.kind === 'press'), single = Object.keys(groups).every((k) => k[0] === '_');
   const inputs = Object.entries(groups).map(([k, g]) => {
     if (k[0] !== '_') return '<div class="group"><span>' + (L.numbers?.[k] ?? k) + ' = ' + num(st, k) + '</span>' + g.map((i) => '<button class="tog" type="button" aria-pressed="' + !!st[i.id] + '" data-in="' + i.id + '"><span>' + (st[i.id] ? 1 : 0) + '</span><small>' + (1 << (+i.id[1] - 1)) + '</small></button>').join('') + '</div>';
     const i = g[0], on = !!st[i.id];
@@ -143,7 +144,7 @@ function controls(L: Lesson, st: State, out: Leds): string {
     const g = leds.filter((p) => numberOf(L, p.id) === k).sort((a, b) => +b.id.slice(1) - +a.id.slice(1));
     return g.length ? '<div class="lampset"><span>' + name + ' = <b data-sum="' + k + '">' + lampSum(L, k, out) + '</b></span><div class="lamps">' + g.map(lamp).join('') + '</div></div>' : '';
   }).join('');
-  return (inputs ? '<div class="inputs' + (press ? ' row' : '') + '">' + inputs + '</div>' : '') + sets +
+  return (inputs ? '<div class="inputs' + (press || single ? ' row' : '') + (single ? ' bits' : '') + '">' + inputs + '</div>' : '') + sets +
     '<div class="lamps">' + segs.map((p) => digitSvg(p.id, out)).join('') + lampOrder(leds.filter((p) => !numberOf(L, p.id))).map(lamp).join('') + '</div>' +
     '<p class="say" aria-live="polite">' + L.say(st, out) + '</p>';
 }
@@ -286,7 +287,11 @@ function renderLesson(id: number, work?: 'real' | 'digital'): void {
     };
     next();
   };
-  const scenePanel = (out: Leds) => lessonScene(L,st,out,sam.floor,sam.walk,true,sam.gesture,sam.arrived);
+  /* Bij Proberen vervangt de tekening Van binnen het plaatje, als de les er een heeft: daar zie je wat elke poort doet. */
+  const diagram = diagramFor(L.slug);
+  const diagramFigure = () => diagram ? '<figure class="card dia" data-dia><p class="dia-title">' + icon('chip') + t('Van binnen') + '</p>' +
+    diagramSvg(diagram, st, proeven[proefAt]?.kijk ?? []) + '<figcaption>' + diagramLegend(diagram) + '</figcaption></figure>' : '';
+  const scenePanel = (out: Leds) => diagram && phases[ph] === 'probeer' ? diagramFigure() : lessonScene(L,st,out,sam.floor,sam.walk,true,sam.gesture,sam.arrived);
   const sceneControls = (out: Leds) => scene === 'stairs' ?
     scenePanel(out) :
     scenePanel(out) + '<div class="card stack">' + controls(L,st,out) + '</div>';
