@@ -2,6 +2,7 @@
 export const DISPLAY_KEY = 'schakel.weergave';
 export const DISPLAY_CHOICES = {
   theme: ['system', 'light', 'dark'],
+  contrast: ['normal', 'more'],
   size: ['normal', 'large', 'largest'],
   font: ['standard', 'clear'],
   motion: ['system', 'reduce'],
@@ -9,7 +10,7 @@ export const DISPLAY_CHOICES = {
 export type DisplaySetting = keyof typeof DISPLAY_CHOICES;
 export type DisplaySettings = { [K in DisplaySetting]: typeof DISPLAY_CHOICES[K][number] };
 export const DEFAULT_DISPLAY: Readonly<DisplaySettings> = {
-  theme: 'system', size: 'normal', font: 'standard', motion: 'system',
+  theme: 'system', contrast: 'normal', size: 'normal', font: 'standard', motion: 'system',
 };
 
 export function cleanDisplay(value: unknown): DisplaySettings {
@@ -34,6 +35,7 @@ export function getDisplay(): Readonly<DisplaySettings> { return display; }
 export function applyDisplay(root: HTMLElement = document.documentElement): void {
   if (display.theme === 'system') delete root.dataset.theme;
   else root.dataset.theme = display.theme;
+  root.dataset.contrast = display.contrast;
   root.dataset.textSize = display.size;
   root.dataset.readingFont = display.font;
   root.dataset.motion = display.motion;

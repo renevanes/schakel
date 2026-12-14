@@ -5,10 +5,11 @@ import './display.css';
 
 export function renderDisplay(): void {
   const fields: Record<DisplaySetting, string> = {
-    theme: t('Kleuren'), size: t('Tekstgrootte'), font: t('Lettertype kiezen'), motion: t('Beweging'),
+    theme: t('Kleuren'), contrast: t('Contrast'), size: t('Tekstgrootte'), font: t('Lettertype kiezen'), motion: t('Beweging'),
   };
   const labels = {
     theme: [t('Volg het toestel'), t('Licht thema'), t('Donker thema')],
+    contrast: [t('Gewoon contrast'), t('Meer contrast')],
     size: [t('Normale tekst'), t('Grote tekst'), t('Extra grote tekst')],
     font: [t('Schakel-stijl'), t('Atkinson leesletter')],
     motion: [t('Volg het toestel'), t('Minder beweging')],

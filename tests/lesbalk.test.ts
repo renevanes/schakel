@@ -12,13 +12,21 @@ describe('vaste lesbalk', () => {
   it('lessonTop heeft de vijf icoontjes', () => {
     const top = src('lesson-kind.ts');
     const body = top.slice(top.indexOf('export function lessonTop'), top.indexOf('export function lessonOverview'));
-    for (const attr of ['level', 'data-lesson-help', 'data-speak', 'data-lesson-terms', 'data-share-step']) expect(body).toContain(attr);
+    for (const attr of ['level', 'displaySwitch()', 'data-lesson-help', 'data-speak', 'data-lesson-terms', 'data-share-step']) expect(body).toContain(attr);
   });
   it('elk lesscherm toont de niveauknop', () => {
     const calls = readdirSync('src').filter((f) => f.endsWith('.ts')).flatMap((f) => [...src(f).matchAll(/lessonTop\(([^\n]*)/g)].map((m) => f + ': ' + m[1]))
       .filter((c) => !c.startsWith('lesson-kind.ts'));
     expect(calls.length).toBeGreaterThan(2);
     for (const c of calls) expect(c, c).toMatch(/, levelSwitch\(level\)\)/);
+  });
+  it('het niveauknopje is een trapje, geen Aa (leest als lettergrootte, Rene 14 dec)', () => {
+    expect(src('levels.ts')).toContain('levelBars(l)');
+    expect(src('levels.ts')).not.toMatch(/>Aa</);
+  });
+  it('het weergaveknopje biedt elke weergave-instelling', async () => {
+    const { DISPLAY_CHOICES } = await import('../src/display-settings');
+    for (const key of Object.keys(DISPLAY_CHOICES)) expect(src('display-menu.ts')).toContain("key: '" + key + "'");
   });
   it('geen tekstlink "Kopieer staplink" meer op de lesschermen', () => {
     for (const f of readdirSync('src').filter((x) => x.endsWith('.ts'))) expect(src(f), f).not.toMatch(/Kopieer staplink|stepToolbar|stepShare/);
