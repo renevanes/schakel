@@ -1,4 +1,5 @@
 import { displaySwitch } from './display-menu';
+import { accountTool } from './account-tool';
 import { icon } from './icons';
 import { tipAttrs } from './tips';
 import { t } from './i18n';
@@ -93,22 +94,48 @@ export function phaseBar(groups: PhaseGroup[], at: number, label: string, href?:
   }).join('') + '</ol></nav>';
 }
 
-/** Een rond icoon in de vaste rij bovenin een les. De naam staat in aria-label en title. */
+/** Een rond icoon in de vaste rij bovenin een les. De naam staat in aria-label en title, en in het Meer-menu ook als tekst. */
 const tool = (name: string, label: string, attrs: string): string =>
-  '<button class="les-tool" type="button" ' + attrs + ' aria-label="' + label + '" title="' + label + '">' + icon(name) + '</button>';
+  '<button class="les-tool" type="button" ' + attrs + ' aria-label="' + label + '" title="' + label + '">' + icon(name) + '<span class="les-more-label">' + label + '</span></button>';
 
 /**
  * De balk bovenin het lesscherm: sluiten, de titel en een vaste rij icoontjes die in elke les terugkomt:
- * uitlegniveau (trapje), weergave (half licht, half donker), vraag het Sam (?), voorlezen, begrippen opzoeken en deze stap delen. Het hoofdmenu is in een les weg.
+ * uitlegniveau (trapje), weergave en taal (half licht, half donker), vraag het Sam (?), voorlezen, begrippen opzoeken,
+ * en dan deze stap delen, zoeken en je account, zoals in de kop van de andere schermen. Het hoofdmenu is in een les weg.
+ * Onder 600 px breed staan delen, zoeken en account achter een Meer-knopje (⋯), zodat de rij op 320 px past (keuze Rene, 14 dec 2026).
  */
 export function lessonTop(home: string, title: string, bar: string, level = ''): string {
+  const more = t('Meer knoppen');
   return '<div class="lestop"><div class="lestop-row"><a class="les-close" href="' + home + '" aria-label="' + t('Sluit de les') + '" title="' + t('Sluit de les') + '">' + icon('x') + '</a>' +
     '<span class="les-title">' + title + '</span><div class="les-tools" role="toolbar" aria-label="' + t('Hulp bij de les') + '">' + level + displaySwitch() +
     tool('question', t('Vraag het Sam'), 'data-lesson-help aria-haspopup="dialog" aria-controls="buddy"') +
     (canSpeak() ? tool('speak', t('Lees voor'), 'data-speak aria-pressed="false"') : '') +
     tool('book', t('Zoek een begrip'), 'data-lesson-terms aria-haspopup="dialog"') +
+    '<div class="les-more"><button class="les-tool les-more-btn" type="button" data-les-more aria-expanded="false" aria-haspopup="true" aria-label="' + more + '" title="' + more + '">' + icon('more') + '</button>' +
+    '<div class="les-more-list">' +
     tool('share', t('Deel deze stap'), 'data-share-step') +
+    '<a class="les-tool les-search" href="#zoeken" aria-label="' + t('Zoeken') + '" title="' + t('Zoeken') + '">' + icon('search') + '<span class="les-more-label">' + t('Zoeken') + '</span></a>' +
+    accountTool() + '</div></div>' +
     '</div><span class="les-tool-say" role="status" aria-live="polite"></span></div><div id="phase-slot">' + bar + '</div></div>';
+}
+
+/** Het Meer-knopje in de lesbalk opent en sluit zijn lijstje; elders tikken, een keuze of Escape doet het dicht. */
+if (typeof document !== 'undefined') {
+  const closeMore = (keep?: Element | null) => document.querySelectorAll('.les-more.open').forEach((m) => {
+    if (m === keep) return;
+    m.classList.remove('open'); m.querySelector('[data-les-more]')?.setAttribute('aria-expanded', 'false');
+  });
+  document.addEventListener('click', (e) => {
+    const target = e.target as Element | null;
+    const btn = target?.closest?.('[data-les-more]');
+    const box = btn?.closest('.les-more');
+    closeMore(box);
+    if (!box) return;
+    const open = box.classList.toggle('open');
+    btn!.setAttribute('aria-expanded', String(open));
+    if (open) box.querySelector<HTMLElement>('.les-more-list > *')?.focus({ preventScroll: true });
+  });
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeMore(); });
 }
 
 /**

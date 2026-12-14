@@ -7,11 +7,16 @@ describe('Versie en informatie in de navigatie', () => {
   const pages = readFileSync('src/pages.ts', 'utf8');
   const css = readFileSync('src/styles.css', 'utf8');
 
-  it('toont het actuele versienummer naast Bèta, niet in de vaste tabbalk', () => {
+  it('toont versie en taal in het menu Weergave en taal in de kop, niet in de vaste tabbalk (keuze Rene, 14 dec 2026)', () => {
     const header = html.match(/<header\b[^>]*>([\s\S]*?)<\/header>/)?.[1];
     const dock = html.match(/<div class="dock">([\s\S]*?)<\/div>/)?.[1];
-    expect(header).toMatch(/href="#nieuw"><span data-t>Bèta<\/span> <span id="head-version">/);
-    expect(app).toContain("$('#head-version').textContent = VERSION");
+    expect(header).toContain('id="head-display"');
+    expect(header).not.toMatch(/id="lang"|head-version/);
+    expect(app).toContain("$('#head-display').innerHTML = displaySwitch()");
+    const menu = readFileSync('src/display-menu.ts', 'utf8');
+    expect(menu).toContain('VERSION');
+    expect(menu).toContain('href="#nieuw"');
+    expect(menu).toContain('data-display-lang');
     expect(dock).toContain('data-tab="meer"');
     expect(dock).not.toMatch(/<footer|#nieuw|#over/);
   });
