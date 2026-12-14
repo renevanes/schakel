@@ -1,5 +1,16 @@
 [
   {
+    "version": "0.224",
+    "date": "2026-12-14",
+    "changes": [
+      "Aan het eind van elke les ga je met Volgende les meteen door naar de les die in het pad hierna komt, met Terug ernaast.",
+      "De vragen in een les kun je overslaan. De les staat dan op Bekeken, met hoeveel vragen nog open staan, en je maakt ze later.",
+      "Op het voorblad van een les zie je onder Zo ver ben je welke delen je al hebt bekeken en hoeveel vragen je hebt beantwoord.",
+      "Bij Mijn voortgang staat onder Nog af te maken welke lessen je hebt bekeken maar nog niet af hebt.",
+      "In een programmeerles kun je na het nakijken toch verder als het nog niet lukt."
+    ]
+  },
+  {
     "version": "0.223",
     "date": "2026-12-14",
     "changes": [
