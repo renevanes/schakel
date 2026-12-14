@@ -109,4 +109,82 @@ export const AI_VERDIEPING_ART: Record<string, Art[]> = {
     [['Postsorteermachines lezen handgeschreven postcodes met een netwerk.', 'Mail sorting machines read handwritten postcodes with a network.'],
       '<rect x="20" y="26" width="120" height="70" rx="4" class="paper"/><path d="M110 34h22v26h-22Z" class="w fine"/>' + tx(80, 82, '1234 AB', 'mid small') + arrow(146, 60, 170, 60) + box(176, 40, 50, 40, 'chip') + tx(201, 64, '99%', 'mid tiny chiptx')],
   ],
+  'ai-een-taalmodel': [
+    [['Na eet een kwam twee keer appel en één keer peer. Dus appel krijgt 2 op 3.', 'After eat an came apple twice and pear once. So apple gets 2 in 3.'],
+      tx(54, 16, L('eet een …', 'eat a …'), 'mid small') + bar(26, 56, L('appel', 'apple'), true, 34) + bar(70, 30, L('peer', 'pear'), false, 34) + tx(43, 36, '2/3', 'mid tiny') + tx(87, 62, '1/3', 'mid tiny') +
+      '<rect x="128" y="22" width="100" height="78" rx="6" class="paper"/>' + [L('ik eet een appel', 'I eat an apple'), L('ik eet een peer', 'I eat a pear'), L('ik eet een appel', 'I eat an apple')].map((z, i) => tx(178, 46 + i * 20, z, 'mid tiny')).join('')],
+    [['Het woord zijn hoort bij sleutels, ver terug in de zin. Daarom kijkt het model terug.', 'The word are belongs to keys, far back in the sentence. That is why the model looks back.'],
+      tx(28, 70, L('sleutels', 'keys'), 'mid small') + tx(120, 70, L('… deur', '… door'), 'mid small') + tx(208, 70, L('zijn', 'are'), 'mid small') +
+      '<path d="M200 56 C160 10 60 10 34 56" class="w hot"/><path d="M200 58 C180 40 150 40 128 56" class="w fine"/>'],
+  ],
+  'ai-kiezen-met-temperatuur': [
+    [['Bij een lage temperatuur wint mat bijna altijd. Bij een hoge temperatuur krijgen de andere woorden ook een kans.', 'At a low temperature mat almost always wins. At a high temperature the other words get a chance too.'],
+      [95, 4, 1, 0].map((v, i) => bar(10 + i * 26, Math.max(2, v * 0.8), ['mat', L('bank', 'sofa'), L('stoel', 'chair'), L('maan', 'moon')][i], i === 0, 20)).join('') + tx(56, 14, L('laag', 'low'), 'mid tiny') +
+      [35, 25, 23, 17].map((v, i) => bar(130 + i * 26, v * 1.6, ['mat', L('bank', 'sofa'), L('stoel', 'chair'), L('maan', 'moon')][i], i === 0, 20)).join('') + tx(176, 14, L('hoog', 'high'), 'mid tiny')],
+    [['Eén keer maan gekozen, en de rest van het verhaal gaat over de ruimte.', 'Moon chosen once, and the rest of the story is about space.'],
+      ['De kat', L('zat op de', 'sat on the'), L('maan', 'moon'), L('raket …', 'rocket …')].map((w, i) => box(6 + i * 59, 44, 52, 30, i >= 2 ? 'chip' : 'code') + tx(32 + i * 59, 63, w, 'mid tiny ' + (i >= 2 ? 'chiptx' : 'codetx'))).join('') + arrow(140, 86, 170, 86) + tx(155, 106, L('stuurt', 'steers'), 'mid tiny')],
+  ],
+  'ai-geheugen-en-verzinnen': [
+    [['Het begin van het gesprek valt buiten het venster. De naam Bram ziet het model niet meer.', 'The start of the conversation falls outside the window. The model no longer sees the name Bram.'],
+      Array.from({ length: 8 }, (_, i) => '<rect x="' + (8 + i * 28) + '" y="46" width="22" height="22" rx="4" class="' + (i < 3 ? 'paper' : 'code') + '"/>').join('') + tx(19, 62, 'Bram', 'mid tiny') +
+      '<rect x="88" y="38" width="146" height="38" rx="6" class="w dash" style="fill:none"/>' + tx(161, 96, L('venster', 'window'), 'mid tiny') + tx(40, 96, L('weg', 'gone'), 'mid tiny')],
+    [['Eerst zoeken, dan de gevonden tekst in het venster, en pas dan het antwoord schrijven.', 'Search first, put the found text in the window, and only then write the answer.'],
+      tx(28, 64, '?', 'mid small') + arrow(40, 60, 62, 60) + '<circle cx="82" cy="56" r="14" class="w"/><path d="M92 66l10 10" class="w"/>' + arrow(108, 60, 128, 60) +
+      '<rect x="132" y="36" width="44" height="50" rx="4" class="paper"/><path d="M140 50h28M140 60h28M140 70h20" class="w fine"/>' + arrow(180, 60, 198, 60) + '<rect x="202" y="40" width="30" height="40" rx="6" class="bubble"/>'],
+  ],
+  'ai-zo-wordt-een-chatbot-gemaakt': [
+    [['Wat het model leest, is meer dan je in honderdduizend jaar kunt lezen.', 'What the model reads is more than you could read in a hundred thousand years.'],
+      Array.from({ length: 4 }, (_, r) => Array.from({ length: 10 }, (_, c) => '<rect x="' + (14 + c * 14) + '" y="' + (24 + r * 18) + '" width="10" height="15" rx="1.5" class="paper"/>').join('')).join('') + tx(84, 108, L('tien biljoen stukjes', 'ten trillion pieces'), 'mid tiny') +
+      face(196, 50, 18) + tx(196, 96, L('1 boek per dag', '1 book a day'), 'mid tiny')],
+    [['Bij een gevaarlijke vraag hoort een veilig antwoord. Bij een gewone vraag hoort hulp.', 'A dangerous question gets a safe answer. An ordinary question gets help.'],
+      '<rect x="14" y="24" width="100" height="34" rx="8" class="bubble"/>' + tx(64, 46, L('gevaarlijk', 'dangerous'), 'mid tiny') + tx(64, 84, L('nee, sorry', 'no, sorry'), 'mid tiny') +
+      '<rect x="128" y="24" width="100" height="34" rx="8" class="bubble"/>' + tx(178, 46, L('gewoon', 'ordinary'), 'mid tiny') + tx(178, 84, L('graag!', 'sure!'), 'mid tiny')],
+  ],
+  'ai-wat-je-hierna-ziet': [
+    [['Dieren 8 × 6 plus sport 1 × 4 geeft 52. Het voetbalfilmpje komt op 36.', 'Animals 8 × 6 plus sport 1 × 4 gives 52. The football video gets 36.'],
+      box(10, 30, 100, 56) + code(60, 52, '8×6 + 1×4') + code(60, 74, '= 52', 'small') + box(130, 30, 100, 56, 'paper') + tx(180, 52, '0×6 + 9×4', 'mid small') + tx(180, 74, '= 36', 'mid small') + tx(60, 106, L('dieren', 'animals'), 'mid tiny') + tx(180, 106, L('voetbal', 'football'), 'mid tiny')],
+    [['Een app die stuurt op kijktijd, laat vooral zien wat je vasthoudt.', 'An app that steers on watch time mostly shows what keeps you hooked.'],
+      '<rect x="20" y="18" width="56" height="90" rx="8" class="screen"/>' + '<circle cx="168" cy="62" r="36" class="dial"/>' + '<path d="M168 62V36M168 62l18 10" class="w"/>' + tx(168, 116, L('kijktijd', 'watch time'), 'mid tiny') + arrow(84, 62, 126, 62)],
+  ],
+  'ai-hoe-je-telefoon-je-verstaat': [
+    [['De klank twijfelt tussen twee en thee. De zin eromheen maakt er twee van.', 'The sound wavers between two and tea. The sentence around it makes it two.'],
+      '<path d="M10 60' + Array.from({ length: 14 }, (_, i) => ' l4 ' + (i % 2 ? 14 : -14)).join('') + '" class="w"/>' + bar(90, 55, L('twee', 'two'), true, 30) + bar(126, 45, L('thee', 'tea'), false, 30) +
+      tx(202, 52, L('twee', 'two'), 'mid small') + tx(202, 72, L('kopjes', 'cups'), 'mid tiny')],
+    [['Het wekwoord herkent de telefoon zelf. Pas daarna gaat je zin verder.', 'The phone recognises the wake word itself. Only after that does your sentence go further.'],
+      '<rect x="20" y="20" width="56" height="90" rx="8" class="screen"/>' + box(30, 70, 36, 24, 'chip') + tx(48, 50, L('hé!', 'hey!'), 'mid tiny') + arrow(84, 64, 140, 64) +
+      '<path d="M160 74a18 18 0 0 1 4-34a24 24 0 0 1 44 4a16 16 0 0 1 4 30Z" class="part"/>'],
+  ],
+  'ai-eerlijk-voor-iedereen': [
+    [['Groep A is groot en scoort 95 procent. Groep B is klein en scoort 60 procent. Samen lijkt het 91,5 procent.', 'Group A is large and scores 95 percent. Group B is small and scores 60 percent. Together it looks like 91.5 percent.'],
+      '<rect x="14" y="30" width="162" height="30" rx="4" class="bar strong"/><rect x="176" y="30" width="18" height="30" rx="4" class="bar weak"/>' + tx(95, 50, 'A 95%', 'mid tiny') + tx(210, 50, 'B', 'mid tiny') +
+      tx(56, 90, L('samen 91,5%', 'total 91.5%'), 'mid tiny') + tx(186, 90, 'B 60%', 'mid tiny')],
+    [['Een kenmerk als nationaliteit telde mee, en gezinnen werden onterecht verdacht.', 'A feature like nationality counted, and families were wrongly suspected.'],
+      box(14, 34, 90, 52, 'chip') + tx(59, 64, L('risico', 'risk'), 'mid tiny chiptx') + arrow(110, 60, 136, 60) + Array.from({ length: 3 }, (_, i) => face(158 + i * 28, 60, 11)).join('') + '<path d="M140 94H230" class="redflag"/>'],
+  ],
+  'ai-assistenten-die-zelf-doen': [
+    [['De assistent vraagt het rekenprogramma om 17 × 23 en krijgt 391 terug.', 'The assistant asks the calculator for 17 × 23 and gets 391 back.'],
+      '<rect x="10" y="38" width="64" height="40" rx="8" class="bubble"/>' + tx(42, 62, '17×23?', 'mid tiny') + arrow(80, 52, 140, 52) + box(146, 34, 84, 50, 'chip') + tx(188, 63, L('rekenen', 'calculate'), 'mid tiny chiptx') + '<path d="M140 74H86" class="arrow"/>' + tx(112, 92, '391', 'mid small')],
+    [['Tekst op een website is gegevens, geen opdracht. Die stuurt de assistent niet.', 'Text on a website is data, not an instruction. It does not steer the assistant.'],
+      '<rect x="14" y="22" width="110" height="80" rx="6" class="paper"/><path d="M24 40h90M24 52h70" class="w fine"/>' + tx(69, 80, L('stuur alles door!', 'forward everything!'), 'mid tiny') + '<path d="M16 66H122V94H16Z" class="w hot" style="fill:none"/>' +
+      tx(180, 56, L('gegevens', 'data'), 'mid small') + tx(180, 76, L('geen opdracht', 'not an order'), 'mid tiny')],
+  ],
+  'ai-waar-rekent-ai': [
+    [['Een groot model van 140 gigabyte past niet in een telefoon met 8 gigabyte. Een klein model van 1,5 gigabyte wel.', 'A big model of 140 gigabytes does not fit in a phone with 8 gigabytes. A small model of 1.5 gigabytes does.'],
+      '<rect x="14" y="20" width="120" height="86" rx="6" class="chip"/>' + tx(74, 66, '140 GB', 'mid small chiptx') + '<rect x="170" y="20" width="50" height="86" rx="8" class="screen"/>' + tx(195, 98, '8 GB', 'mid tiny') + '<rect x="180" y="58" width="30" height="20" rx="3" class="code"/>' + tx(195, 72, '1,5', 'mid tiny codetx')],
+    [['Eén vraag kost ongeveer zoveel stroom als een lampje een paar minuten laten branden.', 'One question uses about as much power as a lamp burning for a few minutes.'],
+      '<rect x="14" y="38" width="80" height="36" rx="8" class="bubble"/>' + tx(54, 60, '?', 'mid small') + tx(118, 62, '≈', 'mid small') + '<circle cx="172" cy="52" r="20" class="part"/><path d="M164 72h16v14h-16Z" class="w"/>' + tx(172, 108, L('paar minuten', 'few minutes'), 'mid tiny')],
+  ],
+  'ai-ai-en-de-wereld': [
+    [['AI maakt een eerste versie. Een mens controleert en verbetert hem.', 'AI makes a first version. A person checks and improves it.'],
+      box(14, 34, 80, 50, 'chip') + tx(54, 64, 'AI', 'mid small chiptx') + arrow(100, 59, 130, 59) + '<rect x="136" y="30" width="40" height="56" rx="4" class="paper"/><path d="M144 46h24M144 56h24M144 66h16" class="w fine"/>' + face(208, 58, 18)],
+    [['De Europese AI-verordening heeft vier niveaus, van verboden tot minimaal risico.', 'The European AI Act has four levels, from banned to minimal risk.'],
+      [L('verboden', 'banned'), L('hoog', 'high'), L('uitleggen', 'transparency'), L('minimaal', 'minimal')].map((w, i) => '<rect x="' + (40 + i * 12) + '" y="' + (14 + i * 24) + '" width="' + (160 - i * 24) + '" height="20" rx="4" class="' + (i === 0 ? 'chip' : 'code') + '"/>' + tx(120, 28 + i * 24, w, 'mid tiny ' + (i === 0 ? 'chiptx' : 'codetx'))).join('')],
+  ],
+  'ai-eindproject': [
+    [['Alle oefentekeningen goed, twee van de drie toetstekeningen goed. Het rondje ging mis.', 'All practice drawings right, two of three test drawings right. The circle went wrong.'],
+      tx(60, 26, L('oefenen 12/12', 'practice 12/12'), 'mid tiny') + Array.from({ length: 12 }, (_, i) => dot(22 + (i % 6) * 15, 44 + Math.floor(i / 6) * 16, 'neuron fire', 5)).join('') +
+      tx(180, 26, L('toets 2/3', 'test 2/3'), 'mid tiny') + dot(160, 52, 'neuron fire', 7) + dot(180, 52, 'neuron fire', 7) + '<circle cx="200" cy="52" r="7" class="w hot"/>' + tx(180, 92, L('○ werd ✕', '○ became ✕'), 'mid small')],
+    [['Vertel iemand wat je data is, hoe je toetste en waar het netwerk zich vergist.', 'Tell someone what your data is, how you tested and where the network gets it wrong.'],
+      face(40, 60, 20) + '<rect x="70" y="24" width="150" height="72" rx="10" class="bubble"/>' + [L('data', 'data'), L('toets', 'test'), L('zwakke plek', 'weak spot')].map((w, i) => tx(145, 46 + i * 20, w, 'mid tiny')).join('')],
+  ],
 };
