@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { AI_LESSONS } from '../src/content/ai-lessen';
 import { DIEP_LESSONS } from '../src/content/diep-lessen';
+import { VAK_LESSONS } from '../src/content/vak-lessen';
 import { NET_LESSONS } from '../src/content/netwerk-lessen';
 import { PC_LESSONS } from '../src/content/pc-lessen';
 import { PCB_LESSONS } from '../src/content/pcbouw-lessen';
@@ -8,7 +9,7 @@ import { REKEN_LESSONS } from '../src/content/reken-lessen';
 import { VERHAAL_LESSONS } from '../src/content/verhaal-lessen';
 import { lessonArt, lessonArtKeys, makeArt } from '../src/lesson-art';
 
-const ALL = [...DIEP_LESSONS, ...NET_LESSONS, ...AI_LESSONS, ...PC_LESSONS, ...PCB_LESSONS, ...REKEN_LESSONS, ...VERHAAL_LESSONS];
+const ALL = [...DIEP_LESSONS, ...VAK_LESSONS, ...NET_LESSONS, ...AI_LESSONS, ...PC_LESSONS, ...PCB_LESSONS, ...REKEN_LESSONS, ...VERHAAL_LESSONS];
 
 describe('de tekeningen bij de kijklessen', () => {
   it('horen bij bestaande lessen en hebben precies één tekening per uitlegkaart en per maakstap', () => {

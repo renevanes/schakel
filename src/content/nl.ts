@@ -14,6 +14,7 @@ import { COMPUTER_CHAPTER, computer } from './computer';
 import { PC_CHAPTER_ID } from './pc-lessen';
 import { AI_CHAPTER_ID, AI_TECH_CHAPTER_ID, SOFTWARE_CHAPTER_ID } from './ai-lessen';
 import { DIEP_CHAPTER_ID } from './diep-lessen';
+import { VAK_CHAPTER_ID } from './vak-lessen';
 import { PCB_CHAPTER_ID } from './pcbouw-lessen';
 import { NET_CHAPTER_ID } from './netwerk-lessen';
 import { REKEN_CHAPTER_ID } from './reken-lessen';
@@ -1848,6 +1849,7 @@ export const nl: Content = {
     { id: NET_CHAPTER_ID, title: 'Netwerk en veiligheid', sub: 'Hoe computers met elkaar praten, en hoe je dat veilig houdt', icon: 'wifi' },
     { id: 6, title: 'Eigen chips', sub: 'Extra route: bouw zelf wat er in een blokje zit', icon: 'npn' },
     { id: DIEP_CHAPTER_ID, title: 'Nog dieper', sub: 'Extra route: maak zelf een stroomrem, een schakelaar en een relais, en zie hoe een chip ontstaat', icon: 'npn' },
+    { id: VAK_CHAPTER_ID, title: 'Vakroute: elektronica en digitale techniek', sub: 'Extra route op Technisch niveau: reken zelf na wat je bouwde, zoals een vakopleiding het leert', icon: 'chip' },
   ],
   lessons,
 };

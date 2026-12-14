@@ -1,0 +1,15 @@
+/* Vakroute Computer bouwen: de proefjes op het scherm. */
+.vak-row { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; }
+.vak-divider { width: min(100%, 220px); font: 600 13px/1 var(--body); }
+.vak-divider text { fill: var(--ink, #1b222b); }
+.vak-divider .vak-out { font-size: 18px; font-weight: 700; fill: var(--brand); }
+.vak-wire { stroke: #6b7580; stroke-width: 3; fill: none; }
+.vak-r { fill: #e8d3a8; stroke: #8a6d3b; stroke-width: 2; }
+.vak-dot { fill: #6b7580; }
+.vak-table { border-collapse: collapse; width: min(100%, 300px); }
+.vak-table th, .vak-table td { border: 1px solid var(--line); padding: 2px 10px; text-align: center; }
+.vak-bit { min-width: 44px; min-height: 32px; padding: 2px 10px; }
+.vak-bit[aria-pressed="true"] { background: var(--hl-soft); font-weight: 700; }
+.vak-time { display: flex; gap: 2px; margin: 10px 0; max-width: 520px; }
+.vak-time span { display: block; min-width: 0; padding: 6px 0; border-radius: 4px; text-align: center; font: 600 12px/1 var(--body); color: #1b222b; overflow: hidden; }
+.vak-time .q { background: #cfe3ff; } .vak-time .g { background: #ffe1a6; } .vak-time .s { background: #d8f0d2; }
