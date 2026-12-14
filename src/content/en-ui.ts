@@ -3623,7 +3623,7 @@ export const ui: Record<string, string> = {
   "Afgelopen week: ": "Last week: ",
   " hoofdstukken": " chapters",
   "Routes": "Routes",
-  "Elk hoofdstuk eindigt met een mijlpaal: iets dat daarna echt werkt. Tik op een hoofdstuk voor de lessen.": "Every chapter ends with a milestone: something that really works afterwards. Tap a chapter for its lessons.",
+  "Elk hoofdstuk eindigt met een mijlpaal: iets dat daarna echt werkt. Tik op een hoofdstuk om de lessen te zien.": "Every chapter ends with a milestone: something that really works afterwards. Tap a chapter to see its lessons.",
   "Extra routes zijn niet nodig voor de hoofdroute. Ze gaan dieper in op wat je leert.": "Extensions are not needed for the main route. They go deeper into what you learn.",
   "Extra route": "Extension",
   "hier werk je naartoe": "this is what you work towards",
@@ -3676,4 +3676,7 @@ export const ui: Record<string, string> = {
   "Ingang GP14": "Input GP14",
   "Houd ingedrukt": "Hold down",
   "Het programma leest: ": "The program reads: ",
+  "Open dit hoofdstuk": "Open this chapter",
+  "Alles openklappen": "Open all",
+  "Alles dichtklappen": "Close all",
 };
