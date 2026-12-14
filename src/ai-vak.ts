@@ -2,7 +2,7 @@
  * Hoe AI werkt, vakroute: de proefjes van de wiskunde onder AI (keuze Rene, 14 dec 2026).
  * De rekenregels staan in ai-vak-core.ts, de teksten in content/ai-vak-lessen.ts.
  */
-import { MAILS, confusion, evalOk, ATT_K, ATT_Q, ATT_WORDS, LINE_IMG, LOSS_GOAL, LOSS_START, MATRIX_START, MATRIX_W, TINY_GOAL, TINY_RATE, VALLEY_START, attOk, attend, convolve, kernelOk, tinyPass, tinyStep, type Tiny, crossEntropy, descend, lossOk, matVec, matrixOk, relu, scoreSlopes, softmax, valleyLoss, valleyOk, valleySlope } from './ai-vak-core';
+import { QUANT_WEIGHTS, loraOk, loraParams, loraShare, modelGB, quantOk, quantize, MAILS, confusion, evalOk, ATT_K, ATT_Q, ATT_WORDS, LINE_IMG, LOSS_GOAL, LOSS_START, MATRIX_START, MATRIX_W, TINY_GOAL, TINY_RATE, VALLEY_START, attOk, attend, convolve, kernelOk, tinyPass, tinyStep, type Tiny, crossEntropy, descend, lossOk, matVec, matrixOk, relu, scoreSlopes, softmax, valleyLoss, valleyOk, valleySlope } from './ai-vak-core';
 import { icon } from './icons';
 import { lang, t } from './i18n';
 import type { Widget } from './pc';
@@ -183,6 +183,45 @@ export const AI_VAK_WIDGETS: Record<string, Widget> = {
         if (ok) done();
       };
       th.oninput = show; show();
+    },
+  },
+  lora: {
+    html: () => '<div class="pace-toggle" role="group" aria-label="' + t('Smalle maat') + '">' + [1, 2, 4, 8, 16, 32, 64].map((r) => '<button type="button" data-r="' + r + '" aria-pressed="' + (r === 2) + '">' + r + '</button>').join('') + '</div>' +
+      '<p class="note">' + t('Kies de smalle maat r.') + '</p><div class="aivak-bars" data-bars aria-hidden="true"></div><p class="pc-big" data-out role="status"></p>',
+    mount: (root, done) => {
+      const d = 4096;
+      let r = 2;
+      const show = () => {
+        const extra = loraParams(d, r), share = loraShare(d, r);
+        root.querySelectorAll<HTMLElement>('[data-r]').forEach((b) => b.setAttribute('aria-pressed', String(+b.dataset.r! === r)));
+        root.querySelector('[data-bars]')!.innerHTML = '<span class="aivak-bar"><i style="width:100%"></i><b>' + t('hele tabel ') + num(d * d, 0) + '</b></span>' +
+          '<span class="aivak-bar right"><i style="width:' + Math.max(1, share * 100).toFixed(1) + '%"></i><b>' + t('smalle tabellen ') + num(extra, 0) + '</b></span>';
+        const ok = loraOk(d, r);
+        root.querySelector('[data-out]')!.innerHTML = '2 × 4096 × ' + r + ' = <b>' + num(extra, 0) + '</b> ' + t('getallen') + '<br>' + t('Deel van de hele tabel: ') + '<b>' + num(share * 100, 2) + '%</b><br>' +
+          (ok ? t('Gelukt: genoeg ruimte om te leren, voor minder dan 1 procent.') : r < 8 ? t('Erg smal: daarin past weinig nieuws. Kies een grotere maat.') : t('Meer dan 1 procent: kies een kleinere maat.'));
+        if (ok) done();
+      };
+      root.onclick = (e) => { const b = (e.target as HTMLElement).closest<HTMLElement>('[data-r]'); if (b) { r = +b.dataset.r!; show(); } };
+      show();
+    },
+  },
+  kwant: {
+    html: () => '<div class="pace-toggle" role="group" aria-label="' + t('Bits per getal') + '">' + [16, 8, 4, 2].map((b) => '<button type="button" data-bits="' + b + '" aria-pressed="' + (b === 16) + '">' + b + ' bits</button>').join('') + '</div>' +
+      '<div class="aivak-bars" data-bars aria-hidden="true"></div><table class="aivak-conf"><thead><tr><th>' + t('gewicht') + '</th><th>' + t('afgerond') + '</th><th>' + t('fout') + '</th></tr></thead><tbody data-rows></tbody></table><p class="pc-big" data-out role="status"></p>',
+    mount: (root, done) => {
+      let bits = 16;
+      const show = () => {
+        const gb = modelGB(7, bits);
+        root.querySelectorAll<HTMLElement>('[data-bits]').forEach((b) => b.setAttribute('aria-pressed', String(+b.dataset.bits! === bits)));
+        root.querySelector('[data-bars]')!.innerHTML = '<span class="aivak-bar' + (gb <= 6 ? ' right' : '') + '"><i style="width:' + ((gb / 14) * 100).toFixed(1) + '%"></i><b>' + num(gb, 1) + ' GB · ' + t('past in 6 GB: ') + (gb <= 6 ? t('ja') : t('nee')) + '</b></span>';
+        root.querySelector('[data-rows]')!.innerHTML = QUANT_WEIGHTS.map((w) => { const q = quantize(w, bits); return '<tr><td>' + num(w, 3) + '</td><td>' + num(q, 3) + '</td><td>' + num(Math.abs(q - w), 3) + '</td></tr>'; }).join('');
+        const ok = quantOk(7, bits);
+        root.querySelector('[data-out]')!.innerHTML = '7 ' + t('miljard') + ' × ' + bits + ' bits ÷ 8 = <b>' + num(gb, 1) + ' GB</b><br>' + t('Stappen tussen −1 en 1: ') + num(2 ** bits, 0) + '<br>' +
+          (ok ? t('Gelukt: het model past, en de afrondfouten blijven klein.') : gb > 6 ? t('Te groot: neem minder bits per getal.') : t('Het past, maar de afrondfouten zijn te groot.'));
+        if (ok) done();
+      };
+      root.onclick = (e) => { const b = (e.target as HTMLElement).closest<HTMLElement>('[data-bits]'); if (b) { bits = +b.dataset.bits!; show(); } };
+      show();
     },
   },
 };
