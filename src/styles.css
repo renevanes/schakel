@@ -1159,6 +1159,8 @@ body.lesmodus .head, body.lesmodus .dock { display: none; }
 /* Delen, zoeken en account in de lesbalk: vanaf 600 px los in de rij, daaronder achter het Meer-knopje (⋯). */
 a.les-tool { text-decoration: none; }
 .les-tool .avatar { width: 24px; height: 24px; font-size: 0.8125rem; }
+.les-lang-code { font: 700 0.8125rem/1 var(--body); }
+.les-more-list .les-lang-code { width: 19px; text-align: center; color: var(--brand); }
 .les-more-label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 .les-more, .les-more-list { display: contents; }
 .les-more-btn { display: none; }
@@ -1501,7 +1503,7 @@ fieldset.field-group .check { font-weight: 400; }
 .st-bar { display: inline-block; vertical-align: middle; width: 56px; height: 5px; margin-left: 6px; border-radius: 3px; background: var(--line); overflow: hidden; }
 .st-bar i { display: block; height: 100%; background: currentColor; }
 .les-bar .restart { align-self: center; display: inline-flex; align-items: center; gap: 6px; font-size: 0.9375rem; min-height: 32px; }
-@media (max-width: 360px) { .head-me .head-name { display: none; } }
+@media (max-width: 460px) { .head-me .head-name { display: none; } }
 /* Een chipnaam met uitleg erachter mag in een bouwstap afbreken; gaatjes zoals a11 blijven heel. */
 :is(.step p, .checks .tstep) b:has(.chip-kid) { white-space: normal; }
 /* Een rij met veel lampjes (acht bits) breekt op een smalle telefoon af in plaats van uit beeld te lopen. */

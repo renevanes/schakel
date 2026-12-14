@@ -11,7 +11,7 @@ describe('Versie en informatie in de navigatie', () => {
     const header = html.match(/<header\b[^>]*>([\s\S]*?)<\/header>/)?.[1];
     const dock = html.match(/<div class="dock">([\s\S]*?)<\/div>/)?.[1];
     expect(header).toContain('id="head-display"');
-    expect(header).not.toMatch(/id="lang"/);
+    expect(header).toContain('id="lang"');
     expect(header).toMatch(/href="#nieuw"><span data-t>Bèta<\/span> <span id="head-version">/);
     expect(app).toContain("$('#head-version').textContent = VERSION");
     expect(app).toContain("$('#head-display').innerHTML = displaySwitch()");

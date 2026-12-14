@@ -17,7 +17,10 @@ describe('vaste lesbalk', () => {
   it('de lesbalk heeft ook zoeken en account, zoals de kop; onder 600 px achter het Meer-knopje (keuze Rene, 14 dec 2026)', () => {
     const top = src('lesson-kind.ts');
     const body = top.slice(top.indexOf('export function lessonTop'), top.indexOf('export function lessonOverview'));
-    for (const attr of ['data-les-more', 'href="#zoeken"', 'accountTool()']) expect(body).toContain(attr);
+    for (const attr of ['data-les-more', 'data-lang-switch', 'accountTool()']) expect(body).toContain(attr);
+    /* Eén zoekknop: het vergrootglas opent het zoekvel in de les, geen los boekje ernaast (Rene, 14 dec 2026). */
+    expect(body).toContain("tool('search', t('Zoeken'), 'data-lesson-terms");
+    expect(body).not.toMatch(/tool\('book'|href="#zoeken"/);
     const css = readFileSync('src/styles.css', 'utf8');
     expect(css).toMatch(/@media \(max-width: 599px\) \{\s*\.les-more \{/);
   });
