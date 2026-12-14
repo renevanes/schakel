@@ -1156,8 +1156,6 @@ body.lesmodus .head, body.lesmodus .dock { display: none; }
 .les-tool-say.show { opacity: 1; }
 @media (max-width: 400px) { .lestop-row { gap: 6px; } .les-tools { gap: 4px; } .les-tool, .les-tools .level-btn, .les-close { width: 34px; height: 34px; } .les-tool .ic, .les-tools .level-btn .level-bars { width: 17px; height: 17px; } }
 @media (max-width: 360px) { .les-title { display: none; } }
-/* Weergave en taal: onderaan het menu de versie met Wat is er nieuw. */
-.display-version { margin: 2px 4px 0; padding-top: 8px; border-top: 1px solid var(--line); font-size: 0.875rem; color: var(--muted); font-variant-numeric: tabular-nums; }
 /* Delen, zoeken en account in de lesbalk: vanaf 600 px los in de rij, daaronder achter het Meer-knopje (⋯). */
 a.les-tool { text-decoration: none; }
 .les-tool .avatar { width: 24px; height: 24px; font-size: 0.8125rem; }

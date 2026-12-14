@@ -34,10 +34,15 @@ describe('vaste lesbalk', () => {
     expect(src('levels.ts')).toContain('levelBars(l)');
     expect(src('levels.ts')).not.toMatch(/>Aa</);
   });
-  it('het weergaveknopje biedt elke weergave-instelling', async () => {
+  it('het weergaveknopje biedt elke beeldinstelling, en Sam staat op een eigen scherm', async () => {
     const { DISPLAY_CHOICES } = await import('../src/display-settings');
-    /* Sams uiterlijk heeft een eigen rij met plaatjes (samLookRow), de rest een rij met woorden. */
-    for (const key of Object.keys(DISPLAY_CHOICES)) expect(src('display-menu.ts')).toContain(key === 'sam' ? 'samLookRow()' : "key: '" + key + "'");
+    /* Alleen het beeld in het menu (Rene, 14 dec 2026). Sams uiterlijk kies je in de chat of op Meer > Sam en voorlezen. */
+    for (const key of Object.keys(DISPLAY_CHOICES)) {
+      if (key === 'sam') expect(src('display-menu.ts')).not.toContain('samLookRow');
+      else expect(src('display-menu.ts')).toContain("key: '" + key + "'");
+    }
+    expect(src('display-view.ts')).toMatch(/renderSamSettings[\s\S]*samLookRow\(\)[\s\S]*speechSettingsCard\(\)/);
+    expect(src('pages.ts')).toContain("item('#sam', t('Sam en voorlezen')");
   });
   it('geen tekstlink "Kopieer staplink" meer op de lesschermen', () => {
     for (const f of readdirSync('src').filter((x) => x.endsWith('.ts'))) expect(src(f), f).not.toMatch(/Kopieer staplink|stepToolbar|stepShare/);

@@ -7,7 +7,7 @@ describe('Versie en informatie in de navigatie', () => {
   const pages = readFileSync('src/pages.ts', 'utf8');
   const css = readFileSync('src/styles.css', 'utf8');
 
-  it('toont versie en taal in het menu Weergave en taal in de kop, niet in de vaste tabbalk (keuze Rene, 14 dec 2026)', () => {
+  it('toont weergave, taal en versie als eigen knoppen in de kop, niet in de vaste tabbalk (keuze Rene, 14 dec 2026)', () => {
     const header = html.match(/<header\b[^>]*>([\s\S]*?)<\/header>/)?.[1];
     const dock = html.match(/<div class="dock">([\s\S]*?)<\/div>/)?.[1];
     expect(header).toContain('id="head-display"');
@@ -15,10 +15,9 @@ describe('Versie en informatie in de navigatie', () => {
     expect(header).toMatch(/href="#nieuw"><span data-t>Bèta<\/span> <span id="head-version">/);
     expect(app).toContain("$('#head-version').textContent = VERSION");
     expect(app).toContain("$('#head-display').innerHTML = displaySwitch()");
-    const menu = readFileSync('src/display-menu.ts', 'utf8');
-    expect(menu).toContain('VERSION');
-    expect(menu).toContain('href="#nieuw"');
-    expect(menu).toContain('data-display-lang');
+    /* Het menu Weergave is alleen voor het beeld: geen taal, versie, Sam of voorlezen (Rene, 14 dec 2026). */
+    const menu = readFileSync('src/display-menu.ts', 'utf8').replace(/\/\*[\s\S]*?\*\//g, '');
+    expect(menu).not.toMatch(/VERSION|#nieuw|data-display-lang|setLang|samLookRow|data-sam-look|speak|speech/);
     expect(dock).toContain('data-tab="meer"');
     expect(dock).not.toMatch(/<footer|#nieuw|#over/);
   });
