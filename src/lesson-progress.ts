@@ -1,0 +1,75 @@
+/**
+ * Hoe ver je in één les bent: welke schermen je al hebt gezien, en of je de les tot het eind hebt bekeken
+ * terwijl er nog vragen open staan (wens Rene, 14 dec 2026). Zo kun je de vragen overslaan, meteen door naar
+ * de volgende les, en later zien wat je nog moet doen.
+ */
+import { C, save, store } from './shared';
+import { t } from './i18n';
+import { icon } from './icons';
+import { nextInPath, type PathItem } from './paths';
+import { questionStatus, type Question } from './question-core';
+import { attemptFor } from './question-view';
+
+/** Onthoud dat je dit scherm van de les hebt gezien. */
+export function markViewed(slug: string, key: string): void {
+  const list = ((store.viewed ??= {})[slug] ??= []);
+  if (list.includes(key)) return;
+  list.push(key); save(false);
+}
+
+/** De les is tot het eind bekeken, maar nog niet af: open is het aantal vragen dat nog open staat, of -1 als het nakijken nog moet. */
+export function markLooked(slug: string, open: number): void {
+  if (store.done[slug]) { if (store.looked?.[slug] !== undefined) { delete store.looked[slug]; save(false); } return; }
+  if (store.looked?.[slug] === open) return;
+  (store.looked ??= {})[slug] = open === 0 ? 1 : open; save();
+}
+
+/** Alleen bijwerken als de les al op Bekeken staat: na elke vraag die je later alsnog beantwoordt. */
+export function updateLooked(slug: string, open: number): void {
+  if (store.looked?.[slug] !== undefined) { if (open <= 0 || store.done[slug]) { delete store.looked[slug]; save(false); } else markLooked(slug, open); }
+}
+
+/** Hoe de vragen van een les ervoor staan. */
+export function questionCounts(bank: string, qs: readonly Question[]): { total: number; answered: number; correct: number } {
+  const st = qs.map(q => questionStatus(q, attemptFor(bank, q)));
+  return { total: qs.length, answered: st.filter(s => s !== 'unanswered').length, correct: st.filter(s => s === 'correct' || s === 'improved').length };
+}
+
+/** De les die in het pad na deze komt, met zijn link. */
+export const nextLessonAfter = (slug: string): PathItem | undefined => nextInPath(C, slug);
+
+/**
+ * Het blok Zo ver ben je op het voorblad: per deel hoeveel schermen je hebt gezien, en hoeveel vragen je hebt beantwoord.
+ * Alleen als je al begonnen bent en de les nog niet helemaal af is.
+ */
+export function viewSummary(slug: string, parts: { label: string; keys: string[] }[], questions?: { total: number; answered: number; correct: number }, questionsHref?: string): string {
+  const seen = new Set(store.viewed?.[slug] ?? []);
+  if (!seen.size && !questions?.answered) return '';
+  const rows = parts.filter(p => p.keys.length).map(p => {
+    const n = p.keys.filter(k => seen.has(k)).length, all = n === p.keys.length;
+    return '<li class="' + (all ? 'is-seen' : n ? 'is-part' : 'is-open') + '">' + icon(all ? 'check' : n ? 'eye' : 'next') + '<span><b>' + p.label + '</b> · ' +
+      (p.keys.length === 1 ? (all ? t('bekeken') : t('nog niet bekeken')) : n + t(' van ') + p.keys.length + ' ' + t('bekeken')) + '</span></li>';
+  });
+  if (questions?.total) {
+    const all = questions.answered === questions.total;
+    rows.push('<li class="' + (all ? 'is-seen' : questions.answered ? 'is-part' : 'is-open') + '">' + icon('quiz') + '<span><b>' + t('Vragen') + '</b> · ' +
+      questions.answered + t(' van ') + questions.total + ' ' + t('beantwoord') + (questions.answered ? ', ' + questions.correct + ' ' + t('goed') : '') + '</span></li>');
+  }
+  const open = questions && questions.total > questions.answered;
+  return '<div class="card stack view-summary"><h2>' + t('Zo ver ben je') + '</h2><ul class="plain view-parts">' + rows.join('') + '</ul>' +
+    (open && questionsHref ? '<a class="btn" href="' + questionsHref + '">' + icon('quiz') + t('Maak de vragen') + '</a>' : '') + '</div>';
+}
+
+/** Het einde van een les: wat er nog open staat en welke les hierna komt. De knoppen staan in de balk onderin. */
+export function nextUpNote(next: { title: string } | undefined, open = ''): string {
+  return '<div class="card stack next-up">' + (open ? '<p>' + open + '</p>' : '') +
+    (next ? '<p class="next-up-title">' + icon('next') + '<span>' + t('Hierna: ') + '<b>' + next.title + '</b></span></p>' : '<p class="note">' + t('Dit was de laatste les van dit pad.') + '</p>') + '</div>';
+}
+
+/** Kort label bij een bekeken les: wat er nog open staat. */
+export const lookedOpen = (open: number): string => open < 0 ? t('nog nakijken') : open === 1 ? t('1 vraag open') : open + t(' vragen open');
+
+/** De zin op het eindscherm: wat er nog open staat en waar je het later terugvindt. */
+export const lookedOpenText = (open: number): string =>
+  (open === 1 ? t('Eén vraag is nog niet beantwoord of nog niet goed.') : open + t(' vragen zijn nog niet beantwoord of nog niet goed.')) + ' ' +
+  t('Maak ze hieronder, of later: op het voorblad van de les zie je wat nog open staat.');

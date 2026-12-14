@@ -176,36 +176,39 @@ export function findCodeLesson(slug: string): { lesson: CodeLessonDef; path: Pat
  * De status van een les, van nieuw naar echt gebouwd.
  * - nieuw: nog niet geopend;
  * - bezig: geopend, nog niet afgerond;
+ * - bekeken: tot het eind bekeken, maar de vragen (of het nakijken) staan nog open; die kun je later doen;
  * - klaar: afgerond (op het scherm, of met echte onderdelen zonder test);
  * - gebouwd: bij de test bevestigd dat je echte bord werkt.
  */
-export type LessonStatus = 'nieuw' | 'bezig' | 'klaar' | 'gebouwd';
-export interface ProgressStore { done: Record<string, boolean>; started?: Record<string, number>; builder?: { builds: string[] } }
+export type LessonStatus = 'nieuw' | 'bezig' | 'bekeken' | 'klaar' | 'gebouwd';
+export interface ProgressStore { done: Record<string, boolean>; started?: Record<string, number>; looked?: Record<string, number>; builder?: { builds: string[] } }
 
 export function lessonStatus(s: ProgressStore, slug: string): LessonStatus {
   if (s.builder?.builds.includes(slug)) return 'gebouwd';
   if (s.done[slug]) return 'klaar';
+  if (s.looked?.[slug] !== undefined) return 'bekeken';
   if (s.started?.[slug]) return 'bezig';
   return 'nieuw';
 }
 
-export const STATUS_ORDER: LessonStatus[] = ['nieuw', 'bezig', 'klaar', 'gebouwd'];
-export const statusName = (s: LessonStatus): string => ({ nieuw: t('Nog niet begonnen'), bezig: t('Bezig'), klaar: t('Klaar'), gebouwd: t('Echt gebouwd') })[s];
+export const STATUS_ORDER: LessonStatus[] = ['nieuw', 'bezig', 'bekeken', 'klaar', 'gebouwd'];
+export const statusName = (s: LessonStatus): string => ({ nieuw: t('Nog niet begonnen'), bezig: t('Bezig'), bekeken: t('Bekeken'), klaar: t('Klaar'), gebouwd: t('Echt gebouwd') })[s];
 
 export interface PathProgress { total: number; done: number; built: number; started: number; next?: PathItem; share: number; extra: { total: number; done: number } }
 /** Hoort dit item bij een extra route van het pad? */
 export const isExtra = (p: PathDef, item: PathItem): boolean => !!p.extra?.includes(+item.chapter.key);
 /**
  * Hoe ver je bent in een pad: klaar telt gebouwd mee. Alleen de hoofdroute telt; extra routes staan apart in extra.
- * next is de les waar je mee bezig bent, anders de eerste die nog niet klaar is. Is de hoofdroute af, dan de eerste van een extra route.
+ * next is de les waar je mee bezig bent, anders de eerste die je nog niet hebt bekeken. Is de hoofdroute af, dan de eerste van een extra route.
+ * Een les die je hebt bekeken met de vragen nog open, telt niet als klaar; Ga verder slaat hem wel over.
  */
 export function pathProgress(c: Content, s: ProgressStore, p: PathDef): PathProgress {
   const all = pathItems(c, p), ls = all.filter((l) => !isExtra(p, l)), more = all.filter((l) => isExtra(p, l)), st = ls.map((l) => lessonStatus(s, l.slug));
-  const done = st.filter((x) => x === 'klaar' || x === 'gebouwd').length, open = (x: PathItem) => !s.done[x.slug];
+  const done = st.filter((x) => x === 'klaar' || x === 'gebouwd').length, open = (x: PathItem) => !s.done[x.slug], fresh = (x: PathItem) => open(x) && s.looked?.[x.slug] === undefined;
   const busy = ls.filter((l, i) => st[i] === 'bezig').sort((a, b) => (s.started?.[b.slug] ?? 0) - (s.started?.[a.slug] ?? 0))[0];
   return {
     total: ls.length, done, built: st.filter((x) => x === 'gebouwd').length, started: st.filter((x) => x === 'bezig').length,
-    next: busy ?? ls.find(open) ?? more.find(open), share: ls.length ? done / ls.length : 0,
+    next: busy ?? ls.find(fresh) ?? more.find(fresh) ?? ls.find(open) ?? more.find(open), share: ls.length ? done / ls.length : 0,
     extra: { total: more.length, done: more.filter((x) => !open(x)).length },
   };
 }
@@ -220,6 +223,16 @@ export function lessonNumber(c: Content, slug: string): { n: number; of: number;
     if (!item) continue;
     const list = isExtra(p, item) ? items.filter((x) => x.chapter.key === item.chapter.key) : items.filter((x) => !isExtra(p, x));
     return { n: list.indexOf(item) + 1, of: list.length, path: p };
+  }
+  return undefined;
+}
+/** De les die in het pad na deze komt: op de hoofdroute de volgende van de hoofdroute, in een extra route de volgende van dat hoofdstuk. */
+export function nextInPath(c: Content, slug: string): PathItem | undefined {
+  for (const p of PATHS) {
+    const items = pathItems(c, p), item = items.find((x) => x.slug === slug);
+    if (!item) continue;
+    const list = isExtra(p, item) ? items.filter((x) => x.chapter.key === item.chapter.key) : items.filter((x) => !isExtra(p, x));
+    return list[list.indexOf(item) + 1];
   }
   return undefined;
 }

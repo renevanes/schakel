@@ -1,4 +1,5 @@
 import { jumpToLessonItem, readLessonAddress, stepIndex, stepKey, useLessonLinks } from './lesson-links';
+import { markLooked, markViewed, nextLessonAfter, nextUpNote, questionCounts, viewSummary } from './lesson-progress';
 import { artTeaser, mountArtTeaser } from './lesson-teaser';
 /**
  * Programmeren op het scherm: een blokkeneditor die je met tikken bedient, een nagebootst bordje en de Python-code ernaast.
@@ -378,6 +379,8 @@ export function renderCodeLesson(slug: string): void {
   if (!found) { location.replace('#pad-programmeren'); return; }
   const L = found.lesson, path = found.path, list = codeSet(path.key).lessons, home = '#pad-' + path.key;
   const i = list.indexOf(L), next = list[i + 1];
+  /* De volgende les volgt het pad (wens Rene, 14 dec 2026: aan het eind meteen door). */
+  const after = nextLessonAfter(L.slug) ?? (next ? { href: '#code-' + next.slug, title: w(next.title) } : undefined);
   const questionBank = 'code-' + L.slug, quiz = extraQuestions(questionBank);
   /* Hoe de uitleg klinkt kies je per les, bovenaan met het knopje Uitleg. */
   let level: Level = levelFor(L.slug);
@@ -414,6 +417,10 @@ export function renderCodeLesson(slug: string): void {
       options: L.world ? '<p class="note">' + w(ROBOT_NOTE) + '</p>' : L.kit ? '<p class="note">' + w(isEsp32(L.kit) ? ESP32_NOTE : isPico(L.kit) ? PICO_NOTE : SENSOR_NOTE) + '</p>' : '',
       pace: paceCard(), start: '<button class="btn primary" type="button" data-go="1">' + icon('play') + (solved ? t('Doe de les opnieuw') : t('Start de les')) + '</button>',
       groups, href: hrefFor, detail: { uitleg: t('Wat je maakt en hoe het eruitziet'), probeer: L.steps.length + t(' stappen met blokken'), test: t('Schakel kijkt je programma na') },
+      extra: solved && !quiz.length ? '' : viewSummary(L.slug, [
+        { label: t('Uitleg'), keys: ['uitleg'] }, { label: t('Programmeren'), keys: ['probeer'] },
+        { label: t('Klaar'), keys: ['extra'] },
+      ], quiz.length ? questionCounts(questionBank, quiz) : undefined, hrefFor(CODE_PHASES.indexOf('extra'))),
     }) + '</div>' +
     '<div class="stack code-phase" data-phase="uitleg" hidden><h2>' + t('Wat je maakt') + '</h2>' + linkTerms('<p>' + w(L.what) + '</p>') + '<div data-lv-uitleg>' + uitlegLearn() + '</div>' +
       preview + '<div class="card stack"><h2>' + icon('wrench') + t('De opdracht') + '</h2>' + stepList(false, true) + '</div></div>' +
@@ -445,10 +452,13 @@ export function renderCodeLesson(slug: string): void {
     links.update(key, undefined, replace);
     /* Pas als je echt begint (na het voorblad) staat de les op Bezig. */
     if (ph > 0 && !store.started?.[L.slug]) { (store.started ??= {})[L.slug] = Date.now(); save(); }
+    if (ph > 0) markViewed(L.slug, k);
+    /* Tot het eind gekeken zonder dat het programma is nagekeken: de les staat op Bekeken, het nakijken kan later. */
+    if (k === 'extra' && !solved) markLooked(L.slug, -1);
     view.querySelectorAll<HTMLElement>('.code-phase').forEach((x) => { x.hidden = x.dataset.phase !== k; });
     if (k === 'test') check();
     if (k === 'extra') {
-      more.innerHTML = (quiz.length ? reviewSlot() : '') + linkTerms(verderHtml(L, lv, solved, level));
+      more.innerHTML = nextUpNote(after) + (quiz.length ? reviewSlot() : '') + linkTerms(verderHtml(L, lv, solved, level));
       if (quiz.length) mountReview(more.querySelector<HTMLElement>('[data-lesson-review]')!, questionBank, quiz, { offerFirst: true, autoRetry: true });
     }
     if (k !== 'probeer') bench.stop();
@@ -462,9 +472,12 @@ export function renderCodeLesson(slug: string): void {
       k === 'uitleg' ? t('Naar de blokken') :
       k === 'probeer' ? t('Klaar? Kijk na') :
       k === 'test' ? (solved ? t('Verder') : t('Kijk opnieuw')) :
-      next ? t('Volgende les: ') + w(next.title) : t('Terug naar het pad');
+      after ? icon('next') + t('Volgende les') : t('Terug naar het pad');
     navRow.innerHTML = (k === 'test' && !solved ? '<button class="btn" type="button" data-go="-1">' + t('Terug naar je blokken') + '</button>' : back) +
       '<button class="btn primary" type="button" data-go="' + (k === 'extra' ? 'next' : k === 'test' && !solved ? '0' : '1') + '">' + primary + '</button>';
+    /* Lukt het nakijken nog niet? Dan mag je toch verder; de les staat dan op Bekeken en je kijkt later na. */
+    const skip = result.querySelector('[data-skip-check]');
+    if (k === 'test' && !solved && !skip) result.insertAdjacentHTML('beforeend', '<p class="note"><button class="link" type="button" data-skip-check>' + icon('next') + t('Ga toch verder') + '</button></p>');
     count();
   }
   function open(key?: string) {
@@ -491,13 +504,14 @@ export function renderCodeLesson(slug: string): void {
     if (b.dataset.strip !== undefined) { show(+b.dataset.strip); window.scrollTo(0, 0); }
     else if (b.dataset.go !== undefined) {
       const go = b.dataset.go;
-      if (go === 'next') { location.hash = next ? 'code-' + next.slug : home.slice(1); return; }
+      if (go === 'next') { location.hash = after ? after.href.slice(1) : home.slice(1); return; }
       if (go === '0') { show(ph, activeItem); return; }
       let to = ph + +go;
       if (pace() === 'snel' && CODE_PHASES[to] === 'uitleg') to += +go;
       show(to); window.scrollTo(0, 0);
     } else if (b.dataset.speak !== undefined) b.setAttribute('aria-pressed', String(readAloud(view.querySelector<HTMLElement>('.code-phase:not([hidden])')!, lang, b)));
     else if (b.dataset.pace) { setPace(b.dataset.pace === 'snel' ? 'snel' : 'rustig'); $('.pace-slot').innerHTML = paceCard(); }
+    else if (b.dataset.skipCheck !== undefined) { show(CODE_PHASES.indexOf('extra')); window.scrollTo(0, 0); }
     else if (b.dataset.tick !== undefined) {
       const n = +b.dataset.tick;
       if (done.has(n)) done.delete(n); else done.add(n);

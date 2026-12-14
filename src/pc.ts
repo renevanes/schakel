@@ -21,6 +21,7 @@ import { coverEstimate, readAloud } from './visuals';
 import { $, C, levelFor, linkTerms, save, store, view } from './shared';
 import { easierButton, levelPill, levelSwitch, type Level } from './levels';
 import { levelClick } from './level-switch';
+import { lookedOpenText, markLooked, markViewed, nextLessonAfter, nextUpNote, questionCounts, updateLooked, viewSummary } from './lesson-progress';
 import './pc.css';
 
 const w = (x: Words): string => x[lang === 'en' ? 1 : 0];
@@ -258,6 +259,8 @@ export function renderKijkLesson(set: KijkSet, slug: string): void {
   const questionsLeft = () => { const result = quizSummary(L.slug, questions); return result.unanswered + result.wrong; };
   const ready = () => !!store.done[L.slug] || questionsLeft() === 0;
   const finish = () => !questionsLeft() && !store.done[L.slug] ? earn('lesson', L.slug) : '';
+  /* De volgende les volgt het pad, ook als die in een ander hoofdstuk of een bouwles is. */
+  const after = nextLessonAfter(L.slug) ?? (next ? { href: '#' + next.slug, title: w(next.title) } : undefined);
   const tryFirst = set.tryFirst === L.slug;
   const experiment: Screen = { kind: 'probeer', n: 0 };
   const screens: Screen[] = [{ kind: 'doel', n: 0 }, ...(tryFirst ? [experiment] : []), ...L.cards.map((_, n) => ({ kind: 'uitleg' as const, n })), ...(L.make ? [{ kind: 'maak' as const, n: 0 }] : []), ...(tryFirst ? [] : [experiment]), ...questions.map((_, n) => ({ kind: 'vraag' as const, n })), { kind: 'klaar', n: 0 }];
@@ -299,8 +302,10 @@ export function renderKijkLesson(set: KijkSet, slug: string): void {
           facts: facts(), showSteps: computer,
           description: computer ? coverDescription(w(L.goal), w(L.learn), L.cards[0] && w(L.cards[0].p), w(L.widget.p)) : undefined,
           pace: tryFirst ? '' : paceCard(), start: '<button class="btn primary" type="button" data-go="1">' + icon('play') + (store.done[L.slug] ? t('Doe de les opnieuw') : t('Start de les')) + '</button>',
-          groups, href: hrefFor, detail: computer ? undefined : { uitleg: L.cards.length + t(' kaarten: ') + L.cards.slice(0, 3).map((c) => w(c.h)).join(' · ') + (L.cards.length > 3 ? ' …' : ''), probeer: (L.make ? t('Maak het zelf, daarna ') : '') + w(L.widget.h) }, extra: builtCard() + extraLink + (questionsLeft() && questions.some((_, n) => !unanswered(n)) ?
-            '<a class="btn" href="' + hrefFor(screens.length - 1) + '">' + (lang === 'en' ? 'Continue with your questions' : 'Ga verder met je vragen') + '</a>' : ''),
+          groups, href: hrefFor, detail: computer ? undefined : { uitleg: L.cards.length + t(' kaarten: ') + L.cards.slice(0, 3).map((c) => w(c.h)).join(' · ') + (L.cards.length > 3 ? ' …' : ''), probeer: (L.make ? t('Maak het zelf, daarna ') : '') + w(L.widget.h) }, extra: (store.done[L.slug] ? '' : viewSummary(L.slug, [
+            { label: t('Uitleg'), keys: screens.filter(x => x.kind === 'uitleg').map(x => keyOf(x)!) },
+            { label: L.make ? t('Maken') : t('Proberen'), keys: screens.filter(x => x.kind === 'maak' || x.kind === 'probeer').map(x => keyOf(x)!) },
+          ], questionCounts(L.slug, questions), questionsHref())) + builtCard() + extraLink,
         });
       }
       case 'uitleg': {
@@ -320,17 +325,25 @@ export function renderKijkLesson(set: KijkSet, slug: string): void {
         return '<div class="card stack"><h2 tabindex="-1">' + w(L.widget.h) + '</h2><p>' + w(L.widget.p) + '</p><div class="pc-widget" data-widget>' + set.widgets[L.widget.w].html() + '</div>' +
           '<p class="goal' + (goalDone ? ' ok' : '') + '" id="goal">' + icon('flag') + ' ' + w(L.widget.goal) + '</p></div>' + bouwCard();
       case 'vraag':
-        return questionSlot();
+        /* De vragen kun je overslaan: de les staat dan op Bekeken en je maakt ze later (wens Rene, 14 dec 2026). */
+        return questionSlot() + '<p class="note skip-questions"><button class="link" type="button" data-skip-questions>' + icon('next') + t('Sla de vragen over') + '</button></p>';
       case 'klaar': {
         const open = !ready();
         const award = finish();
-        return '<div data-question-finish>' + award + (open ? '<div class="card stack"><h2 tabindex="-1">' + (lang === 'en' ? 'Keep practising' : 'Nog oefenen') + '</h2><p>' + (lang === 'en' ?
-          'You have finished the first round, but not every answer is correct yet.' : 'Je bent aan het eind van de eerste ronde. Nog niet alle antwoorden zijn goed.') + '</p></div>' :
-          '<div class="card stack win"><h2 tabindex="-1">' + t('Les klaar!') + '</h2><p>' + w(L.learn) + '</p></div>') + '</div>' + reviewSlot() + bouwCard() + builtCard() +
+        if (open) markLooked(L.slug, questionsLeft());
+        return '<div data-question-finish>' + award + (open ? lookedCard() :
+          '<div class="card stack win"><h2 tabindex="-1">' + t('Les klaar!') + '</h2><p>' + w(L.learn) + '</p></div>') + '</div>' + nextUpNote(after) + reviewSlot() + bouwCard() + builtCard() +
           (next ? '' : '<div class="card stack"><p>' + set.end + '</p></div>');
       }
     }
   };
+  /** Je bent aan het eind, maar er staan nog vragen open: de les is bekeken, nog niet af. */
+  const lookedCard = () => '<div class="card stack looked-card"><h2 tabindex="-1">' + icon('eye') + t('Les bekeken') + '</h2><p>' + t('Je hebt de les tot het eind gezien.') + ' ' + lookedOpenText(questionsLeft()) + '</p></div>';
+  /** Naar de eerste vraag die nog open staat, anders naar het eind. */
+  function questionsHref(): string {
+    const n = questions.findIndex((_, k) => unanswered(k));
+    return hrefFor(n >= 0 ? screens.findIndex(x => x.kind === 'vraag' && x.n === n) : screens.length - 1);
+  }
   let addressed = -1;
   const show = (to: number, item = -1, replace = false) => {
     at = Math.max(0, Math.min(screens.length - 1, to));
@@ -338,6 +351,7 @@ export function renderKijkLesson(set: KijkSet, slug: string): void {
     const key = item >= 0 ? stepKey('maak', item) : keyOf(s);
     links.update(key, undefined, replace);
     if (at && !store.started?.[L.slug]) { (store.started ??= {})[L.slug] = Date.now(); save(); }
+    if (at) markViewed(L.slug, keyOf(s) ?? 'klaar');
     /* Elk vakwoord en elke afkorting wordt aantikbaar, met de uitleg uit de begrippenlijst. */
     card.innerHTML = linkTerms(body(s));
     if (!at) mountArtTeaser(card);
@@ -346,8 +360,8 @@ export function renderKijkLesson(set: KijkSet, slug: string): void {
     $('#phase-slot').innerHTML = at === 0 ? '' : phaseBar(groups, pos, t('In deze les'), hrefFor);
     if (s.kind === 'probeer') set.widgets[L.widget.w].mount(card.querySelector<HTMLElement>('[data-widget]')!, () => { goalDone = true; document.getElementById('goal')?.classList.add('ok'); });
     const back = at > 0 ? '<button class="btn" type="button" data-go="-1">' + t('Terug') + '</button>' : '';
-    const primary = s.kind === 'doel' ? '' : s.kind === 'klaar' ? (!ready() ? '<button class="btn" type="button" data-go="later">' + (lang === 'en' ? 'Continue later' : 'Later verder') + '</button>' :
-      '<button class="btn primary" type="button" data-go="next">' + (next ? t('Volgende les: ') + w(next.title) : t('Terug naar het pad')) + '</button>') :
+    /* Aan het eind altijd meteen door naar de volgende les, ook als er nog vragen open staan. Terug staat ernaast. */
+    const primary = s.kind === 'doel' ? '' : s.kind === 'klaar' ? '<button class="btn primary" type="button" data-go="next">' + icon('next') + (after ? t('Volgende les') : t('Terug naar het pad')) + '</button>' :
       '<button class="btn primary" type="button" data-go="1">' + (s.kind === 'vraag' && unanswered(s.n) ? t('Sla over') : s.kind !== 'vraag' && screens[at + 1]?.kind === 'vraag' ? icon('quiz') + t('Naar de vragen') : t('Verder')) + '</button>';
     navRow.hidden = at === 0; navRow.innerHTML = back + primary;
     if (s.kind === 'vraag') mountQuestion(card.querySelector<HTMLElement>('[data-lesson-question]')!, L.slug, questions[s.n], {
@@ -357,14 +371,9 @@ export function renderKijkLesson(set: KijkSet, slug: string): void {
     if (s.kind === 'klaar') mountReview(card.querySelector<HTMLElement>('[data-lesson-review]')!, L.slug, questions, {
       offerFirst: true, autoRetry: true,
       onAnswer: () => {
-        if (questionsLeft()) return;
-        const award = finish();
-        card.querySelector('[data-question-finish]')!.innerHTML = award + '<div class="card stack win"><h2>' + t('Les klaar!') + '</h2><p>' + w(L.learn) + '</p></div>';
-        const later = navRow.querySelector<HTMLButtonElement>('[data-go="later"]');
-        if (later) {
-          later.dataset.go = 'next'; later.classList.add('primary');
-          later.textContent = next ? t('Volgende les: ') + w(next.title) : t('Terug naar het pad');
-        }
+        const left = questionsLeft(), award = left ? '' : finish();
+        updateLooked(L.slug, left);
+        card.querySelector('[data-question-finish]')!.innerHTML = award + (left ? lookedCard() : '<div class="card stack win"><h2>' + t('Les klaar!') + '</h2><p>' + w(L.learn) + '</p></div>');
       },
     });
   };
@@ -374,12 +383,13 @@ export function renderKijkLesson(set: KijkSet, slug: string): void {
     if (levelClick(b, L.slug, (to) => { level = to; show(at, addressed); })) return;
     if (b.dataset.strip !== undefined) { show(+b.dataset.strip); window.scrollTo(0, 0); }
     else if (b.dataset.go !== undefined) {
-      if (b.dataset.go === 'next' || b.dataset.go === 'later') { location.hash = b.dataset.go === 'next' && next ? next.slug : home.slice(1); return; }
+      if (b.dataset.go === 'next') { location.hash = after ? after.href.slice(1) : home.slice(1); return; }
       let to = at + +b.dataset.go;
       if (!tryFirst && pace() === 'snel' && +b.dataset.go > 0) while (screens[to] && (screens[to].kind === 'uitleg' || screens[to].kind === 'maak' || screens[to].kind === 'probeer')) to++;
       show(to); window.scrollTo(0, 0); card.querySelector<HTMLElement>('h2')?.focus();
     } else if (b.dataset.pace) { setPace(b.dataset.pace === 'snel' ? 'snel' : 'rustig'); card.querySelector('.pace-slot')!.innerHTML = paceCard(); }
     else if (b.dataset.speak !== undefined) b.setAttribute('aria-pressed', String(readAloud(card, lang, b)));
+    else if (b.dataset.skipQuestions !== undefined) { show(screens.length - 1); window.scrollTo(0, 0); card.querySelector<HTMLElement>('h2')?.focus(); }
   };
   function open(key?: string) {
     const item = stepIndex(key, 'maak', L.make?.steps.length ?? 0);

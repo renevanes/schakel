@@ -31,6 +31,7 @@ import { applyExtra, priceChanges, readShareCode, seenKey, shareCode, shippingCo
 import { setLevel, lessonGuide, $, C, LOG, VERSION, doneCount, euro, exportCode, icon, importCode, uiIcon, install, nextLesson, save, store, view, type Store } from './shared';
 import { lang, setLang, t } from './i18n';
 import { LEVELS, levelName, levelOf } from './levels';
+import { lookedOpen } from './lesson-progress';
 import { KIJK, PATHS, type PathDef, STATUS_ORDER, isExtra, kijkEstimate, kijkLesson, codeSet, currentPath, lessonStatus, pathItems, pathOf, pathProgress, statusName, type LessonStatus, type PathItem, type PathProgress } from './paths';
 import { highlightMotion, motionMark, motionSnapshot } from './learning-motion';
 import { accountsOn } from './schakel-account';
@@ -118,12 +119,13 @@ export function ring(share: number, label: string, key = 'computer'): string {
   const r = 21, len = 2 * Math.PI * r, fill = Math.max(0, Math.min(1, share)) * len;
   return '<svg class="ring pad-' + key + '" viewBox="0 0 52 52" role="img" aria-label="' + label + '"><circle cx="26" cy="26" r="' + r + '" class="ring-bg"/><circle cx="26" cy="26" r="' + r + '" class="ring-fg" stroke-dasharray="' + fill.toFixed(1) + ' ' + len.toFixed(1) + '" transform="rotate(-90 26 26)"/><text x="26" y="31" text-anchor="middle">' + Math.round(share * 100) + '%</text></svg>';
 }
-const STATUS_ICON: Record<LessonStatus, string> = { nieuw: '', bezig: 'play', klaar: 'check', gebouwd: 'wrench' };
+const STATUS_ICON: Record<LessonStatus, string> = { nieuw: '', bezig: 'play', bekeken: 'eye', klaar: 'check', gebouwd: 'wrench' };
 /** Een klein label met de status van een les. Nieuw krijgt geen label, zodat de lijst rustig blijft. */
 export function statusChip(slug: string): string {
   const s = lessonStatus(store, slug), at = store.at?.[slug];
   /* Bij een les waar je mee bezig bent: hoeveel stapjes je al hebt gedaan, met een balkje. */
   if (s === 'bezig' && at && at.of > 0) return '<span class="st st-bezig">' + btnIcon(STATUS_ICON[s]) + statusName(s) + ' · ' + at.n + t(' van ') + at.of + '<i class="st-bar" aria-hidden="true"><i style="width:' + Math.round(at.n / at.of * 100) + '%"></i></i></span>';
+  if (s === 'bekeken') return '<span class="st st-bekeken">' + btnIcon(STATUS_ICON[s]) + statusName(s) + ' · ' + lookedOpen(store.looked?.[slug] ?? 1) + '</span>';
   return s === 'nieuw' ? '' : '<span class="st st-' + s + '">' + btnIcon(STATUS_ICON[s]) + statusName(s) + '</span>';
 }
 const progressLine = (p: PathProgress): string => p.done + t(' van ') + p.total + t(' lessen klaar') + (p.built ? ' · ' + p.built + ' ' + t('echt gebouwd') : '');
@@ -506,6 +508,14 @@ export function renderLevel(): void {
 }
 
 /* ================= Mijn voortgang ================= */
+/** Lessen die je hebt bekeken maar nog niet af zijn: de vragen (of het nakijken) kun je hier later alsnog doen. */
+function lookedSection(): string {
+  const seen = new Set<string>();
+  const items = PATHS.flatMap((p) => pathItems(C, p)).filter((it) => !seen.has(it.slug) && seen.add(it.slug) && lessonStatus(store, it.slug) === 'bekeken');
+  if (!items.length) return '';
+  return '<section class="card stack looked-section"><h2>' + btnIcon('eye') + t('Nog af te maken') + '</h2><p class="note">' + t('Deze lessen heb je bekeken, maar er staat nog iets open. Op het voorblad van de les zie je wat.') + '</p>' +
+    '<ul class="plain looked-list">' + items.map((it) => '<li><a href="' + it.href + '">' + it.title + '</a> <small>' + lookedOpen(store.looked?.[it.slug] ?? 1) + '</small></li>').join('') + '</ul></section>';
+}
 export function renderProgress(reset = false): void {
   const done = C.lessons.filter((l) => store.done[l.slug]);
   const words = [...new Set(done.flatMap((l) => l.names))];
@@ -515,7 +525,7 @@ export function renderProgress(reset = false): void {
     '<section class="stack"><h2>' + t('Mijn paden') + '</h2><ul class="paths">' + PATHS.map((p) => {
       const pr = pathProgress(C, store, p);
       return '<li><a href="#pad-' + p.key + '" class="pad-' + p.key + (pr.total ? '' : ' soon') + '">' + icon(p.icon) + '<span><b>' + p.title + '</b>' + (pr.total ? '<small class="path-count">' + progressLine(pr) + '</small>' : '<span class="pill">' + t('Komt eraan') + '</span>') + '</span>' + (pr.total ? ring(pr.share, progressLine(pr), p.key) : '') + '</a></li>';
-    }).join('') + '</ul></section>' +
+    }).join('') + '</ul></section>' + lookedSection() +
     '<section class="card stack"><p class="total"><span>' + done.length + t(' van ') + C.lessons.length + t(' lessen klaar') + '</span></p><div class="bar"><i style="width:' + (done.length / C.lessons.length) * 100 + '%"></i></div>' +
     '<ul class="plain">' + C.chapters.filter((c) => chapterLessons(c.id).length).map((ch) => { const ls = chapterLessons(ch.id); return '<li>' + ch.title + ': ' + ls.filter((l) => store.done[l.slug]).length + t(' van ') + ls.length + '</li>'; }).join('') + '</ul>' +
     nextUp(nextLesson().title) + '<div class="row">' + goOn('#les-' + nextLesson().id, done.length ? t('Ga verder') : t('Begin')) + '</div></section>' +
