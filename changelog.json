@@ -1,5 +1,12 @@
 [
   {
+    "version": "0.194",
+    "date": "2026-12-14",
+    "changes": [
+      "Schakel telt bezoeken met Cloudflare Web Analytics, zonder cookies; bij Over Schakel zet je dat uit voor je eigen toestel."
+    ]
+  },
+  {
     "version": "0.193",
     "date": "2026-12-14",
     "changes": [

@@ -1,1 +1,0 @@
-Schakel telt bezoeken met Cloudflare Web Analytics, zonder cookies; bij Over Schakel zet je dat uit voor je eigen toestel.
