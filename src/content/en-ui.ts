@@ -3290,7 +3290,7 @@ export const ui: Record<string, string> = {
   "Met het kruisje ga je terug. Schakel onthoudt waar je was.": "The cross takes you back. Schakel remembers where you were.",
   "Hoe de uitleg klinkt": "How the explanation sounds",
   "Kies Gewone woorden, Met vakwoorden of Technisch. Wissel zo vaak als je wilt.": "Choose Plain words, With technical words or Technical. Switch as often as you like.",
-  "Licht of donker, meer contrast, grotere letters, minder beweging of een andere taal.": "Light or dark, more contrast, bigger letters, less motion or another language.",
+  "Hier kies je hoe Schakel eruitziet, zoals licht of donker en de grootte van de letters, en in welke taal.": "Here you choose how Schakel looks, such as light or dark and the size of the letters, and which language.",
   "Sam legt de les of de stap uit. Hier vind je deze rondleiding ook terug.": "Sam explains the lesson or the step. You can also find this tour here again.",
   "Voorlezen": "Read aloud",
   "Laat de tekst voorlezen. Tik nog eens om te stoppen.": "Have the text read aloud. Tap again to stop.",
