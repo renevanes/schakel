@@ -5,6 +5,7 @@ import { answerHtml, forServer, lessonOffer, newSession, pageSummary, type Lesso
 import { lang, t } from './i18n';
 import { samPortrait, samTip } from './sam';
 import { icon } from './icons';
+import { startTour } from './rondleiding';
 
 const KEY = 'schakel.maatje';
 const OK_KEY = 'schakel.maatje.ok';
@@ -152,6 +153,14 @@ export function mountBuddy(): void {
     }
   }
 
+  /* In een les: de rondleiding langs de knoppen. Werkt ook zonder internet en zonder AI. */
+  function tourChip(parent: HTMLElement) {
+    if (!document.querySelector('#view .lestop')) return;
+    const c = el(parent, 'button', 'chip', t('Wat doen de knoppen?')) as HTMLButtonElement;
+    c.type = 'button';
+    c.onclick = () => { toggle(false, false); startTour(); };
+  }
+
   function draw() {
     log.replaceChildren();
     if (!buddyUrl) {
@@ -168,6 +177,7 @@ export function mountBuddy(): void {
         const link=el(el(list,'li',''),'a','',label) as HTMLAnchorElement;
         link.href=href;
       }
+      tourChip(el(box, 'div', 'buddy-chips'));
       return;
     }
     if (!localStorageOk()) {
@@ -177,6 +187,7 @@ export function mountBuddy(): void {
       const ok = el(box, 'button', 'btn primary', t('Begrepen')) as HTMLButtonElement;
       ok.type = 'button';
       ok.onclick = () => { try { localStorage.setItem(OK_KEY, '1'); } catch { /* dan vraagt hij het volgende keer weer */ } accepted = true; draw(); focusInput(); };
+      tourChip(el(box, 'div', 'buddy-chips'));
       form.hidden = true;
       return;
     }
@@ -204,6 +215,7 @@ export function mountBuddy(): void {
       const o = lessonOffer(offer), box = el(log, 'div', 'buddy-msg buddy-maatje buddy-offer');
       el(box, 'p', '', o.intro);
       chipRow(box, o.chips);
+      tourChip(box.querySelector<HTMLElement>('.buddy-chips') ?? box);
       if (!state.beurten.length) el(box, 'p', 'buddy-or', t('Of vraag iets anders:'));
     }
     if (busy) el(log, 'div', 'buddy-msg buddy-maatje buddy-busy', t('Even denken…'));

@@ -1,5 +1,12 @@
 [
   {
+    "version": "0.192",
+    "date": "2026-12-14",
+    "changes": [
+      "Een korte rondleiding licht de eerste keer in een les de knoppen één voor één op; terughalen kan via het vraagteken."
+    ]
+  },
+  {
     "version": "0.191",
     "date": "2026-12-14",
     "changes": [

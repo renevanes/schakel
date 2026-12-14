@@ -3,6 +3,7 @@ import { coverDescription } from './computer-cover';
 import { handleStepCopy, leaveLessonLinks, openInsideLesson, readLessonAddress, stepIndex, stepKey, useLessonLinks, type LessonAddress } from './lesson-links';
 import { artTeaser, circuitTeaserFrames, mountArtTeaser, mountCircuitTeaser } from './lesson-teaser';
 import { reducedMotion } from './display-settings';
+import { autoTour } from './rondleiding';
 import { renderDisplay } from './display-view';
 import { renderVoiceHelp } from './speech-view';
 import { displaySwitch } from './display-menu';
@@ -745,7 +746,7 @@ view.addEventListener('click', handleStepCopy);
 wireTips();
 /* Waar ook een chipnaam op het scherm komt: zet erachter wat de chip is (chip-view.ts). Eén keer per beeld, na de wijzigingen. */
 let chipFrame = 0;
-new MutationObserver(() => { if (!chipFrame) chipFrame = requestAnimationFrame(() => { chipFrame = 0; annotateChips(document.body); }); }).observe(document.body, { childList: true, subtree: true, characterData: true });
+new MutationObserver(() => { if (!chipFrame) chipFrame = requestAnimationFrame(() => { chipFrame = 0; annotateChips(document.body); autoTour(); }); }).observe(document.body, { childList: true, subtree: true, characterData: true });
 void restoreGoogle().then(route);
 /* Met een Schakel-account: voortgang bijwerken. Kwam er iets bij van een ander toestel, dan tekenen overzichtspagina's opnieuw. */
 startSync(() => { if (['', '#start', '#voortgang', '#account', '#leren'].includes(location.hash)) route(); });
