@@ -183,17 +183,27 @@ export function matchTerms(query: string): string[] {
  */
 export function lessonTermsSheet(): string {
   const here = [...new Set([...view.querySelectorAll<HTMLElement>('[data-term]')].map((b) => b.dataset.term!).filter((id) => C.glossary[id]))].slice(0, 16);
-  return '<h2 id="sheet-title">' + t('Zoek een begrip') + '</h2>' +
-    (here.length ? '<p class="note">' + t('Op dit scherm') + '</p>' + termChips(here) : '') +
-    '<label class="search-box">' + icon('search') + '<span class="sr">' + t('Zoek een begrip') + '</span><input class="search" type="search" data-term-find enterkeyhint="search" autocomplete="off" placeholder="' + t('Typ een woord, zoals stroom') + '"></label>' +
-    '<div data-term-hits aria-live="polite"></div>' +
+  /* Eén zoekknop in de les (Rene, 14 dec 2026): begrippen eerst en zonder de les te verlaten, daaronder ook lessen, theorie en onderdelen. */
+  return '<h2 id="sheet-title">' + t('Zoeken') + '</h2>' +
+    (here.length ? '<p class="note">' + t('Begrippen op dit scherm') + '</p>' + termChips(here) : '') +
+    '<label class="search-box">' + icon('search') + '<span class="sr">' + t('Zoeken') + '</span><input class="search" type="search" data-term-find enterkeyhint="search" autocomplete="off" placeholder="' + t('Zoek een woord, les of onderdeel') + '"></label>' +
+    '<div data-term-hits class="stack" aria-live="polite"></div>' +
     '<div class="row"><a class="btn" href="#begrippen">' + icon('book') + t('Alle begrippen') + '</a><button class="btn primary" id="sheet-close" type="button">' + t('Sluiten') + '</button></div>';
 }
 
-/** Vult de zoekresultaten onder het zoekveld. */
+/** Vult de zoekresultaten onder het zoekveld: begrippen als knopjes (uitleg in de les), de rest als links. */
 export function showTermHits(box: HTMLElement, query: string): void {
-  const hits = matchTerms(query);
-  box.innerHTML = !query.trim() ? '' : hits.length ? termChips(hits) : '<p class="note">' + t('Geen begrip gevonden.') + '</p>';
+  const q = query.trim();
+  if (!q) { box.innerHTML = ''; return; }
+  const terms = matchTerms(query), hits = search(items(), q).filter((h) => h.kind !== 'begrip');
+  const groups = GROUPS.filter(([kind]) => kind !== 'begrip').map(([kind, name]) => {
+    const list = hits.filter((h) => h.kind === kind).slice(0, 4);
+    return list.length ? '<div class="stack search-group"><p class="note">' + name() + '</p>' +
+      list.map((h) => '<a class="hit" href="' + h.href + '"><b>' + h.title + '</b>' + (h.sub ? '<small>' + h.sub + '</small>' : '') + '</a>').join('') + '</div>' : '';
+  }).join('');
+  box.innerHTML = !terms.length && !groups ? '<p class="note">' + t('Niets gevonden. Probeer een ander of korter woord.') + '</p>' :
+    (terms.length ? '<p class="note">' + t('Begrippen') + '</p>' + termChips(terms) : '') + groups +
+    '<a class="link" href="#zoeken?q=' + encodeURIComponent(q) + '">' + t('Alle resultaten') + '</a>';
 }
 
 /* ================= Nieuw blokje in de les ================= */

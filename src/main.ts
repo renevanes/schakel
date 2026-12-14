@@ -74,11 +74,12 @@ import { stopSpeaking } from './speech';
 import { digitSvg, metaBadges, ioFigure, loopFigure, partStrip, predictFigure, readAloud, screenHero, storyFigure } from './visuals';
 import { levelFor, lessonGuide, $, C, LED_CSS, VERSION, install, uiIcon, lessonById, linkTerms, partRow, rich, save, store, view } from './shared';
 import { lessonTermsSheet, newChipNote, priorKnowledge, renderGlossary, renderSearch, renderTerm, showTermHits, termSheet } from './begrippen';
-import { lang, t } from './i18n';
+import { lang, setLang, t } from './i18n';
 import { icon, watchIcons } from './icons';
 import { indexedQuestion, readAttempt } from './question-core';
 import { attemptFor, extraQuestions, mountQuestion, mountReview, questionSlot, reviewSlot } from './question-view';
 import { annotateChips } from './chip-view';
+import { startStats } from './statistiek';
 import { rebuilt } from './content/nagebouwd';
 
 /** Eerlijk over de les: echt nagebouwd, of alleen op het scherm nagerekend. */
@@ -733,12 +734,18 @@ searchButton.setAttribute('aria-label', t('Zoeken'));
 searchButton.title = t('Zoeken');
 /* Weergave en taal: hetzelfde knopje als in de lesbalk. Taal en versie staan in zijn menu (keuze Rene, 14 dec 2026). */
 $('#head-display').innerHTML = displaySwitch();
-/* De versie blijft ook los in de kop te zien (Rene, 14 dec 2026). */
+/* Taal en versie staan ook los in de kop (Rene, 14 dec 2026). */
+const langButton = $('#lang');
+langButton.textContent = lang === 'nl' ? 'EN' : 'NL';
+langButton.setAttribute('aria-label', lang === 'nl' ? 'Switch to English' : 'Schakel over naar Nederlands');
+langButton.onclick = () => setLang(lang === 'nl' ? 'en' : 'nl');
 $('#head-version').textContent = VERSION;
 
 /* Offline: de service worker bewaart de site op het toestel. Zonder werkt alles ook, alleen niet zonder internet. */
 /* In de Android-app zit de site al op het toestel: daar is geen service worker nodig. */
 if ('serviceWorker' in navigator && import.meta.env.PROD && !/SchakelApp\//.test(navigator.userAgent)) navigator.serviceWorker.register('./sw.js').catch(() => { /* geen melding nodig */ });
+/* Bezoekers tellen zonder cookies (statistiek.ts). Niet in de ontwikkelversie. */
+if (import.meta.env.PROD) startStats();
 window.addEventListener('beforeinstallprompt', (e) => { e.preventDefault(); install.event = e as unknown as { prompt(): Promise<unknown> }; if (location.hash === '#meer') route(); });
 window.addEventListener('hashchange', () => { if (!openInsideLesson()) route(); });
 view.addEventListener('click', handleStepCopy);

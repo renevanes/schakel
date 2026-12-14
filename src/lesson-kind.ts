@@ -2,7 +2,7 @@ import { displaySwitch } from './display-menu';
 import { accountTool } from './account-tool';
 import { icon } from './icons';
 import { tipAttrs } from './tips';
-import { t } from './i18n';
+import { lang, setLang, t } from './i18n';
 import { canSpeak } from './speech';
 import { reactTool } from './reacties-tool';
 
@@ -101,21 +101,21 @@ const tool = (name: string, label: string, attrs: string): string =>
 
 /**
  * De balk bovenin het lesscherm: sluiten, de titel en een vaste rij icoontjes die in elke les terugkomt:
- * uitlegniveau (trapje), weergave en taal (half licht, half donker), vraag het Sam (?), voorlezen, begrippen opzoeken,
- * en dan deze stap delen, zoeken en je account, zoals in de kop van de andere schermen. Het hoofdmenu is in een les weg.
- * Onder 600 px breed staan delen, zoeken en account achter een Meer-knopje (⋯), zodat de rij op 320 px past (keuze Rene, 14 dec 2026).
+ * uitlegniveau (trapje), weergave en taal (half licht, half donker), vraag het Sam (?), voorlezen,
+ * zoeken (begrippen in de les, en lessen, theorie en onderdelen), en dan deze stap delen, taal en je account, zoals in de kop.
+ * Het hoofdmenu is in een les weg. Onder 600 px breed staan delen, taal en account achter een Meer-knopje (⋯), zodat de rij op 320 px past (keuzes Rene, 14 dec 2026).
  */
 export function lessonTop(home: string, title: string, bar: string, level = ''): string {
-  const more = t('Meer knoppen');
+  const more = t('Meer knoppen'), other = lang === 'nl' ? 'English' : 'Nederlands';
   return '<div class="lestop"><div class="lestop-row"><a class="les-close" href="' + home + '" aria-label="' + t('Sluit de les') + '" title="' + t('Sluit de les') + '">' + icon('x') + '</a>' +
     '<span class="les-title">' + title + '</span><div class="les-tools" role="toolbar" aria-label="' + t('Hulp bij de les') + '">' + level + displaySwitch() +
     tool('question', t('Vraag het Sam'), 'data-lesson-help aria-haspopup="dialog" aria-controls="buddy"') +
     (canSpeak() ? tool('speak', t('Lees voor'), 'data-speak aria-pressed="false"') : '') +
-    tool('book', t('Zoek een begrip'), 'data-lesson-terms aria-haspopup="dialog"') +
+    tool('search', t('Zoeken'), 'data-lesson-terms aria-haspopup="dialog"') +
     '<div class="les-more"><button class="les-tool les-more-btn" type="button" data-les-more aria-expanded="false" aria-haspopup="true" aria-label="' + more + '" title="' + more + '">' + icon('more') + '</button>' +
     '<div class="les-more-list">' +
     tool('share', t('Deel deze stap'), 'data-share-step') + reactTool() +
-    '<a class="les-tool les-search" href="#zoeken" aria-label="' + t('Zoeken') + '" title="' + t('Zoeken') + '">' + icon('search') + '<span class="les-more-label">' + t('Zoeken') + '</span></a>' +
+    '<button class="les-tool les-lang" type="button" data-lang-switch lang="' + (lang === 'nl' ? 'en' : 'nl') + '" aria-label="' + other + '" title="' + other + '"><span class="les-lang-code" aria-hidden="true">' + (lang === 'nl' ? 'EN' : 'NL') + '</span><span class="les-more-label">' + other + '</span></button>' +
     accountTool() + '</div></div>' +
     '</div><span class="les-tool-say" role="status" aria-live="polite"></span></div><div id="phase-slot">' + bar + '</div></div>';
 }
@@ -137,6 +137,7 @@ if (typeof document !== 'undefined') {
     if (open) box.querySelector<HTMLElement>('.les-more-list > *')?.focus({ preventScroll: true });
   });
   document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeMore(); });
+  document.addEventListener('click', (e) => { if ((e.target as Element | null)?.closest?.('[data-lang-switch]')) setLang(lang === 'nl' ? 'en' : 'nl'); });
 }
 
 /**

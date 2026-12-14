@@ -1445,6 +1445,11 @@ export const ui: Record<string, string> = {
   'Taal': "Language",
   'Schakel bèta': "Schakel beta",
   'Meer knoppen': "More buttons",
+  'Begrippen op dit scherm': "Terms on this screen",
+  'Alle resultaten': "All results",
+  'Zoek een begrip op zonder de les te verlaten, of een les, theorie of onderdeel.': "Look up a term without leaving the lesson, or find a lesson, theory or part.",
+  'Wissel tussen Nederlands en Engels.': "Switch between Dutch and English.",
+  'Op een smal scherm staan delen, taal en je account hierachter.': "On a narrow screen, sharing, language and your account are behind this button.",
   'Licht of donker, meer contrast, grotere tekst en minder beweging': "Light or dark, more contrast, larger text and less motion",
   'Minder beweging': "Reduce motion",
   'Zet weergave terug': "Reset display settings",
@@ -3368,4 +3373,6 @@ export const ui: Record<string, string> = {
   "Een ander toestel": "Another device",
   "Vlaams": "Flemish",
   "met internet": "needs internet",
+  "Schakel telt bezoeken met Cloudflare Web Analytics. Dat werkt zonder cookies en zonder iets op je toestel te bewaren. Het telt alleen hoeveel mensen een pagina openen, uit welk land en met wat voor toestel. Niet wie je bent.": "Schakel counts visits with Cloudflare Web Analytics. It works without cookies and without storing anything on your device. It only counts how many people open a page, from which country and with what kind of device. Not who you are.",
+  "Tel mijn bezoeken op dit toestel niet mee": "Do not count my visits on this device",
 };
