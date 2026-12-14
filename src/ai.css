@@ -170,3 +170,8 @@ ul.ai-calc { list-style: none; padding-left: 0; }
 .ai-tokens .tok.t3 { background: color-mix(in srgb, var(--ok) 25%, transparent); }
 /* Op een smal scherm passen tabellen met veel kolommen (Lagen van neuronen) zonder zijwaarts te schuiven. */
 @media (max-width: 400px) { .ai-table { font-size: 13px; } .ai-table th, .ai-table td { padding: 3px 2px; } }
+/* Waarom neuronen / Wat is een gewicht: kleine tabellen met de uitkomst per voorbeeld. */
+.ai-weigh { border-collapse: collapse; margin: 8px 0; font-size: 14px; }
+.ai-weigh th, .ai-weigh td { border: 1px solid var(--line); padding: 3px 8px; text-align: center; }
+.ai-weigh tr.wrong td { background: #fdecea; }
+@media (max-width: 400px) { .ai-weigh { font-size: 13px; } .ai-weigh th, .ai-weigh td { padding: 3px 4px; } }

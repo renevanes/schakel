@@ -1,5 +1,13 @@
 /** Engelse schermteksten. De sleutel is de Nederlandse brontekst uit de code; zie src/i18n.ts. */
 export const ui: Record<string, string> = {
+  "dier": "animal",
+  "neuron": "neuron",
+  "geen kat": "not a cat",
+  "Goed: ": "Right: ",
+  "Kat vanaf een som van ": "Cat from a sum of ",
+  "Gelukt: snorharen tellen mee en blaffen telt tegen.": "Done: whiskers count for and barking counts against.",
+  " van 8 dagen. Ja vanaf een som van ": " of 8 days. Yes from a sum of ",
+  "Gelukt: zon en warm tellen mee, en regen remt zo hard dat hij alles tegenhoudt.": "Done: sun and warm count for, and rain holds back so hard that it stops everything.",
   "Smalle maat": "Narrow size",
   "Kies de smalle maat r.": "Choose the narrow size r.",
   "hele tabel ": "whole table ",
