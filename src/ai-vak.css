@@ -9,3 +9,11 @@
 .aivak-bar i { position: absolute; inset: 0 auto 0 0; background: #c9d6e6; }
 .aivak-bar.right i { background: #9ed49a; }
 .aivak-bar b { position: relative; padding-left: 10px; font: 600 14px/28px var(--body); color: #1b222b; }
+.aivak-conv { display: flex; flex-wrap: wrap; gap: 14px; align-items: flex-start; }
+.aivak-conv > div { display: grid; gap: 4px; }
+.aivak-grid { display: grid; gap: 3px; }
+.aivak-grid.g5 { grid-template-columns: repeat(5, 30px); }
+.aivak-grid.g3 { grid-template-columns: repeat(3, 44px); }
+.aivak-cell { display: grid; place-items: center; height: 30px; border: 1px solid var(--line); border-radius: 4px; font: 600 14px/1 var(--body); background: #fff; color: #1b222b; }
+.aivak-grid.g3 .aivak-cell { height: 44px; padding: 0; min-height: 0; }
+.aivak-cell.on { background: #ffe1a6; } .aivak-cell.neg { background: #cfe3ff; }

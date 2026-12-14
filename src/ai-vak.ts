@@ -2,14 +2,14 @@
  * Hoe AI werkt, vakroute: de proefjes van de wiskunde onder AI (keuze Rene, 14 dec 2026).
  * De rekenregels staan in ai-vak-core.ts, de teksten in content/ai-vak-lessen.ts.
  */
-import { LOSS_GOAL, LOSS_START, MATRIX_START, MATRIX_W, VALLEY_START, crossEntropy, descend, lossOk, matVec, matrixOk, relu, scoreSlopes, softmax, valleyLoss, valleyOk, valleySlope } from './ai-vak-core';
+import { ATT_K, ATT_Q, ATT_WORDS, LINE_IMG, LOSS_GOAL, LOSS_START, MATRIX_START, MATRIX_W, TINY_GOAL, TINY_RATE, VALLEY_START, attOk, attend, convolve, kernelOk, tinyPass, tinyStep, type Tiny, crossEntropy, descend, lossOk, matVec, matrixOk, relu, scoreSlopes, softmax, valleyLoss, valleyOk, valleySlope } from './ai-vak-core';
 import { icon } from './icons';
 import { lang, t } from './i18n';
 import type { Widget } from './pc';
 import './ai-vak.css';
 
 const num = (n: number, digits = 2): string => {
-  const s = (Math.round(n * 10 ** digits) / 10 ** digits).toLocaleString(lang === 'en' ? 'en-GB' : 'nl-NL', { maximumFractionDigits: digits });
+  const s = ((Math.round(n * 10 ** digits) / 10 ** digits) || 0).toLocaleString(lang === 'en' ? 'en-GB' : 'nl-NL', { maximumFractionDigits: digits });
   return s.replace(/^-/, '−');
 };
 const range = (key: string, label: string, min: number, max: number, value: number, step = 1): string =>
@@ -83,6 +83,81 @@ export const AI_VAK_WIDGETS: Record<string, Widget> = {
         const ok = lossOk(s);
         root.querySelector('[data-out]')!.innerHTML = t('Verlies: ') + '−ln ' + num(p[0]) + ' = <b>' + num(loss) + '</b><br>' + t('Helling naar de scores: ') + g.map((v, i) => names()[i] + ' ' + num(v)).join(' · ') +
           (ok ? '<br>' + t('Gelukt: het verlies is kleiner dan ') + num(LOSS_GOAL) + '.' : '');
+        if (ok) done();
+      };
+      ins.forEach((e) => { e.oninput = show; }); show();
+    },
+  },
+  terugdiep: {
+    html: () => '<div class="pace-toggle" role="group" aria-label="' + t('Startgewichten') + '"><button type="button" data-start="2" aria-pressed="true">w₁ = 2</button><button type="button" data-start="-1" aria-pressed="false">w₁ = −1</button></div>' +
+      '<ol class="ai-calc" data-calc></ol><div class="row"><button type="button" class="btn primary" data-step>' + icon('step') + t('Leerstap') + '</button></div><p class="pc-big" data-out role="status"></p>',
+    mount: (root, done) => {
+      let start = 2, n: Tiny = { w1: 2, w2: 3 }, steps = 0, stuck = false, solved = false;
+      const show = () => {
+        const p = tinyPass(n);
+        root.querySelectorAll<HTMLElement>('[data-start]').forEach((b) => b.setAttribute('aria-pressed', String(+b.dataset.start! === start)));
+        root.querySelector('[data-calc]')!.innerHTML =
+          '<li>' + t('Vooruit: ') + 'z = ' + num(n.w1) + ' × 1 = ' + num(p.z) + ', h = ' + num(p.h) + ', y = ' + num(n.w2) + ' × ' + num(p.h) + ' = <b>' + num(p.y) + '</b></li>' +
+          '<li>' + t('Fout: ') + '(' + num(p.y) + ' − 4)² = <b>' + num(p.loss, 4) + '</b></li>' +
+          '<li>' + t('Terug: ') + 'dy = ' + num(p.dy) + ', dw₂ = ' + num(p.dy) + ' × ' + num(p.h) + ' = <b>' + num(p.dw2) + '</b></li>' +
+          '<li>' + 'dh = ' + num(p.dy) + ' × ' + num(n.w2) + ' = ' + num(p.dh) + (p.z > 0 ? '' : t(' (de knik geeft 0 door)')) + ', dw₁ = <b>' + num(p.dw1) + '</b></li>';
+        if (p.loss < TINY_GOAL && start === 2) solved = true;
+        if (start === -1 && steps > 0 && p.dw1 === 0) stuck = true;
+        root.querySelector('[data-out]')!.innerHTML = t('Stappen: ') + steps + ' · w₁ = ' + num(n.w1) + ' · w₂ = ' + num(n.w2) +
+          (start === -1 && stuck ? '<br>' + t('Vast: z is negatief, de knik geeft 0 door, dus w₁ krijgt nooit een helling.') : '') +
+          (solved && start === 2 ? '<br>' + t('Gelukt: de fout is kleiner dan 0,01.') : '') +
+          (solved && stuck ? '<br>' + t('Je zag allebei: een levend neuron leert, een dood neuron niet.') : '');
+        if (solved && stuck) done();
+      };
+      root.onclick = (e) => {
+        const b = (e.target as HTMLElement).closest<HTMLElement>('button');
+        if (!b) return;
+        if (b.dataset.start) { start = +b.dataset.start; n = { w1: start, w2: 3 }; steps = 0; }
+        else if ('step' in b.dataset) { n = tinyStep(n, TINY_RATE); steps++; }
+        show();
+      };
+      show();
+    },
+  },
+  kern: {
+    html: () => '<div class="aivak-conv"><div><b>' + t('Plaatje') + '</b><div class="aivak-grid g5" data-img aria-hidden="true"></div></div><div><b>' + t('Filter') + '</b><div class="aivak-grid g3" data-k role="group" aria-label="' + t('Filter') + '"></div></div><div><b>' + t('Uitkomst') + '</b><div class="aivak-grid g3" data-res aria-hidden="true"></div></div></div><p class="pc-big" data-out role="status"></p>',
+    mount: (root, done) => {
+      const k = [[0, 0, 0], [0, 0, 0], [0, 0, 0]];
+      const cell = (v: number, cls = '') => '<span class="aivak-cell' + cls + '">' + num(v) + '</span>';
+      root.querySelector('[data-img]')!.innerHTML = LINE_IMG.flat().map((v) => cell(v, v ? ' on' : '')).join('');
+      const show = (focus?: number) => {
+        root.querySelector('[data-k]')!.innerHTML = k.flat().map((v, i) => '<button type="button" class="aivak-cell btn" data-c="' + i + '" aria-label="' + t('Vakje ') + (i + 1) + ': ' + num(v) + '">' + num(v) + '</button>').join('');
+        const out = convolve(LINE_IMG, k);
+        root.querySelector('[data-res]')!.innerHTML = out.flat().map((v) => cell(v, v > 0 ? ' on' : v < 0 ? ' neg' : '')).join('');
+        const ok = kernelOk(k);
+        root.querySelector('[data-out]')!.innerHTML = t('Middelste kolom: ') + out.map((r) => num(r[1])).join(', ') + (ok ? '<br>' + t('Gelukt: dit filter vindt de staande streep.') : '');
+        if (focus !== undefined) root.querySelector<HTMLElement>('[data-c="' + focus + '"]')?.focus();
+        if (ok) done();
+      };
+      root.onclick = (e) => {
+        const b = (e.target as HTMLElement).closest<HTMLElement>('[data-c]');
+        if (!b) return;
+        const i = +b.dataset.c!, r = Math.floor(i / 3), c = i % 3;
+        k[r][c] = k[r][c] === 0 ? 1 : k[r][c] === 1 ? -1 : 0;
+        show(i);
+      };
+      show();
+    },
+  },
+  qkv: {
+    html: () => range('q0', t('Vraag, getal 1:'), -2, 2, ATT_Q[0], 0.5) + range('q1', t('Vraag, getal 2:'), -2, 2, ATT_Q[1], 0.5) +
+      '<div class="aivak-bars" data-bars aria-hidden="true"></div><ol class="ai-calc" data-calc></ol><p class="pc-big" data-out role="status"></p>',
+    mount: (root, done) => {
+      const ins = [0, 1].map((i) => root.querySelector<HTMLInputElement>('[data-q' + i + ']')!);
+      const word = (i: number) => ATT_WORDS[i][lang === 'en' ? 1 : 0];
+      const vec = (v: number[]) => '(' + v.map((x) => num(x)).join('; ') + ')';
+      const show = () => {
+        const q = ins.map((e) => +e.value), a = attend(q);
+        ins.forEach((e, i) => { root.querySelector('[data-show="q' + i + '"]')!.textContent = num(q[i]); });
+        root.querySelector('[data-bars]')!.innerHTML = a.weights.map((v, i) => '<span class="aivak-bar' + (i === 1 ? ' right' : '') + '"><i style="width:' + (v * 100).toFixed(1) + '%"></i><b>' + word(i) + ' ' + num(v) + '</b></span>').join('');
+        root.querySelector('[data-calc]')!.innerHTML = ATT_K.map((k, i) => '<li>' + word(i) + ': ' + vec(q) + ' · ' + vec(k) + ' ÷ 1,41 = ' + num(a.scores[i]) + '</li>').join('').replace(/1,41/g, lang === 'en' ? '1.41' : '1,41');
+        const ok = attOk(q);
+        root.querySelector('[data-out]')!.innerHTML = t('Gemengde waarde: ') + '<b>' + vec(a.out) + '</b>' + (ok ? '<br>' + t('Gelukt: sliep kijkt nu vooral naar kat.') : '');
         if (ok) done();
       };
       ins.forEach((e) => { e.oninput = show; }); show();

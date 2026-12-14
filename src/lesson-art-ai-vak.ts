@@ -24,6 +24,13 @@ const valley = (extra: string): string => {
 };
 const bar = (x: number, p: number, label: string, right = false): string => '<rect x="' + x + '" y="' + (96 - p * 80) + '" width="34" height="' + p * 80 + '" rx="3" class="bar ' + (right ? 'strong' : 'weak') + '"/>' + tx(x + 17, 110, label, 'mid tiny') + tx(x + 17, 90 - p * 80, n(p.toFixed(2).replace('.', ',')), 'mid tiny');
 
+const nd = (x: number, y: number, label: string, cls = 'neuron', r = 16): string => '<circle cx="' + x + '" cy="' + y + '" r="' + r + '" class="' + cls + '"/>' + tx(x, y + 4, label, 'mid tiny');
+const edge = (x1: number, x2: number, y: number, label: string, hot = false): string => '<path d="M' + x1 + ' ' + y + 'H' + x2 + '" class="w' + (hot ? ' hot' : '') + '"/>' + tx((x1 + x2) / 2, y - 8, label, 'mid tiny' + (hot ? ' hot' : ''));
+const net = (w1: string, w2: string, h: string, y: string, hot1 = false, hot2 = false): string =>
+  nd(24, 50, 'x=1') + edge(40, 92, 50, w1, hot1) + nd(108, 50, h) + edge(124, 176, 50, w2, hot2) + nd(192, 50, y) + tx(108, 82, 'ReLU', 'mid tiny');
+const back = (x1: number, x2: number, label: string): string => '<path d="M' + x1 + ' 96H' + x2 + '" class="arrow"/>' + tx((x1 + x2) / 2, 112, label, 'mid tiny hot');
+const g = (x: number, y: number, rows: number[][], s = 16, hl?: (v: number) => string): string => rows.map((r, i) => r.map((v, j) => box(x + j * s, y + i * s, s - 2, s - 2, hl ? hl(v) : v ? 'lamp on' : 'paper') + tx(x + j * s + (s - 2) / 2, y + i * s + s / 2 + 2, n(String(v).replace('-', '−').replace('.', ',')), 'mid tiny')).join('')).join('');
+
 export const AI_VAK_ART: Record<string, Art[]> = {
   'ai-vak-rekenen-met-rijen-en-tabellen': [
     [['Een dag wordt de rij (18, 3, 0) en een plaatje van 28 bij 28 puntjes een rij van 784 getallen.', 'A day becomes the row (18, 3, 0) and a picture of 28 by 28 dots a row of 784 numbers.'],
@@ -80,5 +87,57 @@ export const AI_VAK_ART: Record<string, Art[]> = {
     [['Een goed afgesteld model zit op de schuine lijn: 80 procent zeker is 80 procent goed. Een te zeker model zit eronder.', 'A well-calibrated model sits on the diagonal: 80 percent sure is 80 percent right. An overconfident model sits below it.'],
       '<path d="M40 104H210M40 104V14" class="w fine"/><path d="M40 104L210 14" class="w dash"/>' + curve((v) => v, 0, 1, (p) => 40 + p * 170, (p) => 104 - (p * 0.8 + p * p * 0.05) * 90) +
       tx(124, 116, L('zekerheid', 'confidence'), 'mid tiny') + tx(16, 60, L('goed', 'right'), 'mid tiny') + tx(170, 70, L('te zeker', 'too sure'), 'mid tiny hot')],
+  ],
+  'ai-vak-terugrekenen-door-lagen': [
+    [['Vooruit: 1 keer 2 is 2, de knik laat 2 staan, en 3 keer 2 is 6. Het doel was 4.', 'Forward: 1 times 2 is 2, the bend leaves 2, and 3 times 2 is 6. The target was 4.'],
+      net('×2', '×3', 'h=2', 'y=6') + tx(226, 54, '≠ 4', 'mid tiny bad')],
+    [['Het foutsignaal aan de uitgang is 2 keer (6 − 4) = 4.', 'The error signal at the output is 2 times (6 − 4) = 4.'],
+      net('×2', '×3', 'h=2', 'y=6') + back(214, 176, '2 × (6 − 4) = 4')],
+    [['De helling voor het laatste gewicht is het foutsignaal keer h: 4 × 2 = 8.', 'The slope for the last weight is the error signal times h: 4 × 2 = 8.'],
+      net('×2', '×3', 'h=2', 'y=6', false, true) + back(196, 124, '4 × 2 = 8')],
+    [['Terug naar het verborgen neuron: 4 × 3 = 12. De knik laat het door, dus het eerste gewicht krijgt 12.', 'Back to the hidden neuron: 4 × 3 = 12. The bend lets it through, so the first weight gets 12.'],
+      net('×2', '×3', 'h=2', 'y=6', true, false) + back(196, 40, '4 × 3 = 12 → 12 × 1 = 12')],
+    [['Na één stap is w₁ 1,4 en w₂ 2,6, en zakt de fout van 4 naar 0,13.', 'After one step w₁ is 1.4 and w₂ is 2.6, and the error drops from 4 to 0.13.'],
+      tx(60, 40, n('w₁: 2 → 1,4'), 'mid small') + tx(60, 70, n('w₂: 3 → 2,6'), 'mid small') + bar(140, 0.8, L('fout 4', 'error 4')) + bar(190, 0.03, n(L('fout 0,13', 'error 0,13')), true)],
+    [['In een diep netwerk wordt het signaal laag voor laag zwakker. Een verbinding die een laag overslaat, brengt het direct terug.', 'In a deep network the signal gets weaker layer by layer. A connection that skips a layer brings it straight back.'],
+      [0, 1, 2, 3, 4, 5].map((i) => '<circle cx="' + (24 + i * 38) + '" cy="70" r="' + (14 - i * 2) + '" class="neuron"/>' + (i < 5 ? '<path d="M' + (38 + i * 38 - i * 2) + ' 70H' + (48 + i * 38) + '" class="w fine"/>' : '')).join('') +
+      '<path d="M24 54Q119 -10 214 60" class="w hot" fill="none"/>' + tx(119, 112, L('signaal wordt zwakker', 'signal gets weaker'), 'mid tiny') + tx(119, 20, L('overslaan', 'skip'), 'mid tiny hot')],
+  ],
+  'ai-vak-filters-uitgerekend': [
+    [['Het filter −1, 1 schuift over 0, 0, 1, 1, 1 en geeft alleen een 1 bij de rand.', 'The filter −1, 1 slides over 0, 0, 1, 1, 1 and only gives a 1 at the edge.'],
+      cells(40, 14, ['0', '0', '1', '1', '1'], false, 28, [2, 3, 4]) + cells(68, 50, ['−1', '1'], false, 28) + tx(30, 68, L('filter', 'filter'), 'mid tiny') +
+      cells(54, 86, ['0', '1', '0', '0'], false, 28, [1]) + tx(30, 104, '=', 'mid small')],
+    [['Een filter met in elke rij −1, 0, 1 geeft een groot getal waar links donker en rechts licht is.', 'A filter with −1, 0, 1 in every row gives a big number where the left is dark and the right is light.'],
+      g(20, 20, [[0, 0, 1, 1], [0, 0, 1, 1], [0, 0, 1, 1], [0, 0, 1, 1]], 20) + tx(118, 64, '×', 'mid big') + g(140, 34, [[-1, 0, 1], [-1, 0, 1], [-1, 0, 1]], 22, (v) => (v > 0 ? 'lamp on' : v < 0 ? 'bar weak' : 'paper')) + tx(60, 112, L('plaatje', 'picture'), 'mid tiny') + tx(172, 112, L('filter', 'filter'), 'mid tiny')],
+    [['Een filter van 3 past op 5 puntjes op 3 plekken. Een plaatje van 28 met een filter van 5 geeft 24.', 'A filter of 3 fits on 5 dots in 3 places. A picture of 28 with a filter of 5 gives 24.'],
+      g(14, 14, [[0, 0, 0, 0, 0], [0, 0, 0, 0, 0], [0, 0, 0, 0, 0], [0, 0, 0, 0, 0], [0, 0, 0, 0, 0]], 16) + '<rect x="14" y="14" width="46" height="46" rx="3" class="w hot" fill="none"/>' + tx(104, 58, '→', 'mid big') +
+      g(130, 30, [[0, 0, 0], [0, 0, 0], [0, 0, 0]], 16) + tx(54, 108, '5 − 3 + 1 = 3', 'mid tiny') + tx(170, 108, '28 − 5 + 1 = 24', 'mid tiny')],
+    [['Een gewone laag van 784 naar 784 heeft ongeveer 615 000 gewichten, een filterlaag met 32 filters maar 320.', 'An ordinary layer from 784 to 784 has about 615,000 weights, a filter layer with 32 filters only 320.'],
+      '<rect x="20" y="12" width="96" height="88" rx="3" class="bar weak"/><rect x="160" y="90" width="12" height="10" rx="2" class="bar strong"/>' + tx(68, 60, n('615 000'), 'mid small') + tx(166, 82, '320', 'mid small') +
+      tx(68, 114, L('gewone laag', 'ordinary layer'), 'mid tiny') + tx(166, 114, L('filters', 'filters'), 'mid tiny')],
+    [['De eerste laag vindt randen, de volgende hoeken en rondjes, en verderop ontstaan ogen en gezichten.', 'The first layer finds edges, the next corners and circles, and further on eyes and faces appear.'],
+      '<path d="M20 40H50M20 60L50 30M35 75V105" class="w"/>' + arrow(60, 64, 80, 64) + '<path d="M92 40H112V60M92 90a12 12 0 1 0 24 0a12 12 0 1 0-24 0" class="w"/>' + arrow(126, 64, 146, 64) +
+      '<circle cx="192" cy="64" r="30" class="w" fill="none"/><circle cx="182" cy="56" r="4" class="hot"/><circle cx="202" cy="56" r="4" class="hot"/><path d="M180 76Q192 86 204 76" class="w" fill="none"/>' +
+      tx(35, 116, L('randen', 'edges'), 'mid tiny') + tx(104, 116, L('vormen', 'shapes'), 'mid tiny') + tx(192, 116, L('dingen', 'things'), 'mid tiny')],
+    [['Een herkenner die koeien alleen in het gras zag, mist een koe op het strand.', 'A recogniser that only saw cows on grass misses a cow on the beach.'],
+      '<rect x="10" y="66" width="100" height="40" rx="3" class="bar strong"/><rect x="130" y="66" width="100" height="40" fill="#ffe1a6"/>' +
+      '<ellipse cx="60" cy="58" rx="26" ry="14" class="part"/><ellipse cx="180" cy="58" rx="26" ry="14" class="part"/>' + tx(60, 26, '✓ ' + L('koe', 'cow'), 'mid small ok') + tx(180, 26, '✗ ' + L('geen koe?', 'no cow?'), 'mid small bad')],
+  ],
+  'ai-vak-aandacht-uitgerekend': [
+    [['Elk woord krijgt een vraag, een sleutel en een waarde.', 'Every word gets a query, a key and a value.'],
+      [L('de', 'the'), L('kat', 'cat'), L('sliep', 'slept')].map((w, i) => tx(40 + i * 80, 22, w, 'mid small') + ['q', 'k', 'v'].map((r, j) => box(22 + i * 80, 32 + j * 26, 36, 22, j === 0 ? 'lamp on' : 'paper') + tx(40 + i * 80, 47 + j * 26, r, 'mid tiny')).join('')).join('')],
+    [['De vraag van sliep is (1, 0). Met de sleutels geeft dat de scores 0, 2 en 1.', 'The query of slept is (1, 0). With the keys that gives the scores 0, 2 and 1.'],
+      box(10, 46, 46, 26, 'lamp on') + tx(33, 63, '(1; 0)', 'mid tiny') + [[L('de', 'the'), '(0; 1)', '0'], [L('kat', 'cat'), '(2; 0)', '2'], [L('sliep', 'slept'), '(1; 1)', '1']].map(([w, k, sc], i) =>
+        arrow(58, 59, 96, 22 + i * 36) + tx(124, 26 + i * 36, w, 'mid tiny') + box(150, 12 + i * 36, 44, 24) + tx(172, 28 + i * 36, n(k), 'mid tiny') + tx(216, 28 + i * 36, sc, 'mid small' + (i === 1 ? ' hot' : ''))).join('')],
+    [['Na delen door 1,41 en softmax: de 0,14, kat 0,58 en sliep 0,28.', 'After dividing by 1.41 and softmax: the 0.14, cat 0.58 and slept 0.28.'],
+      bar(40, 0.14, L('de', 'the')) + bar(100, 0.58, L('kat', 'cat'), true) + bar(160, 0.28, L('sliep', 'slept')) + '<path d="M20 96H220" class="w fine"/>'],
+    [['De gemengde waarde is 0,14 × (0, 1) + 0,58 × (4, 0) + 0,28 × (2, 2) ≈ (2,87, 0,71).', 'The mixed value is 0.14 × (0, 1) + 0.58 × (4, 0) + 0.28 × (2, 2) ≈ (2.87, 0.71).'],
+      [['0,14', '(0; 1)'], ['0,58', '(4; 0)'], ['0,28', '(2; 2)']].map(([wt, v], i) => tx(40, 30 + i * 26, n(wt) + ' ×', 'mid tiny') + box(64, 16 + i * 26, 50, 22) + tx(89, 31 + i * 26, n(v), 'mid tiny')).join('') +
+      '<path d="M122 20V90" class="w fine"/>' + arrow(130, 56, 152, 56) + box(156, 42, 74, 28, 'lamp on') + tx(193, 60, n('(2,87; 0,71)'), 'mid tiny')],
+    [['Bij 3 woorden zijn er 9 scores, bij 6 woorden al 36: twee keer zo lang is vier keer zoveel werk.', 'With 3 words there are 9 scores, with 6 words already 36: twice as long is four times the work.'],
+      g(20, 30, [[1, 1, 1], [1, 1, 1], [1, 1, 1]], 16, () => 'lamp on').replace(/>1</g, '><') + tx(44, 100, '3 × 3 = 9', 'mid tiny') +
+      g(120, 12, [0, 1, 2, 3, 4, 5].map(() => [1, 1, 1, 1, 1, 1]), 14, () => 'lamp on').replace(/>1</g, '><') + tx(162, 112, '6 × 6 = 36', 'mid tiny hot')],
+    [['De kat beet de hond en de hond beet de kat hebben dezelfde woorden. Alleen de plek maakt het verschil.', 'The cat bit the dog and the dog bit the cat have the same words. Only the position makes the difference.'],
+      [[L('kat', 'cat'), L('beet', 'bit'), L('hond', 'dog')], [L('hond', 'dog'), L('beet', 'bit'), L('kat', 'cat')]].map((ws, r) => ws.map((w, i) => box(30 + i * 64, 22 + r * 46, 54, 26) + tx(57 + i * 64, 39 + r * 46, w, 'mid tiny') + tx(57 + i * 64, 60 + r * 46, String(i + 1), 'mid tiny hot')).join('')).join('')],
   ],
 };
