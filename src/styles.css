@@ -229,6 +229,9 @@ textarea.search { resize: vertical; }
 a.pill { text-decoration: none; }
 .top .pill { min-height: 32px; display: inline-flex; align-items: center; padding: 2px 10px; align-self: center; }
 .head-display { display: inline-flex; align-self: center; }
+.top .head-version { gap: 4px; font-variant-numeric: tabular-nums; }
+@media (max-width: 420px) { .top .head-version { padding-inline: 7px; } }
+@media (max-width: 360px) { .top .head-version { padding-inline: 6px; } }
 .top .les-tool { width: 34px; height: 34px; background: transparent; }
 .top .les-tool .ic { width: 18px; height: 18px; }
 @media (max-width: 420px) { .top { gap: 6px; padding-inline: 8px; } }

@@ -69,7 +69,7 @@ import { termArt } from './term-art';
 import { wireTips } from './tips';
 import { stopSpeaking } from './speech';
 import { digitSvg, metaBadges, ioFigure, loopFigure, partStrip, predictFigure, readAloud, screenHero, storyFigure } from './visuals';
-import { levelFor, lessonGuide, $, C, LED_CSS, install, uiIcon, lessonById, linkTerms, partRow, rich, save, store, view } from './shared';
+import { levelFor, lessonGuide, $, C, LED_CSS, VERSION, install, uiIcon, lessonById, linkTerms, partRow, rich, save, store, view } from './shared';
 import { lessonTermsSheet, newChipNote, priorKnowledge, renderGlossary, renderSearch, renderTerm, showTermHits, termSheet } from './begrippen';
 import { lang, t } from './i18n';
 import { icon, watchIcons } from './icons';
@@ -728,6 +728,8 @@ searchButton.setAttribute('aria-label', t('Zoeken'));
 searchButton.title = t('Zoeken');
 /* Weergave en taal: hetzelfde knopje als in de lesbalk. Taal en versie staan in zijn menu (keuze Rene, 14 dec 2026). */
 $('#head-display').innerHTML = displaySwitch();
+/* De versie blijft ook los in de kop te zien (Rene, 14 dec 2026). */
+$('#head-version').textContent = VERSION;
 
 /* Offline: de service worker bewaart de site op het toestel. Zonder werkt alles ook, alleen niet zonder internet. */
 /* In de Android-app zit de site al op het toestel: daar is geen service worker nodig. */
