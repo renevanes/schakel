@@ -14,6 +14,7 @@ import { chipByType } from './content/chips';
 import { C, LED_CSS } from './shared';
 import { CHIP_PART, TERM_OF, ioRows, predictRows, stops, storyRows, type IoRow, type PCell } from './visuals-core';
 import { speakElement } from './speech';
+import { icon } from './icons';
 
 const kid = (kind: string): string => { const g = C.glossary[TERM_OF[kind] ?? '']; return g ? g.kid ?? g.t : kind; };
 
@@ -152,7 +153,7 @@ function predictSpecial(L: Lesson, answered: boolean): string {
     }
     case 'je-eerste-lampje': {
       const fig = loopFigure(L);
-      return fig.replace('class="loop"', 'class="loop cut' + (answered ? ' off' : '') + '"').replace('<ol class="loop-stops">', '<span class="cut-mark" aria-hidden="true">✂</span><ol class="loop-stops">').replace(/<figcaption>.*?<\/figcaption>/, '<figcaption>' + t('Het zwarte draadje gaat los: het rondje is open.') + '</figcaption>');
+      return fig.replace('class="loop"', 'class="loop cut' + (answered ? ' off' : '') + '"').replace('<ol class="loop-stops">', '<span class="cut-mark" aria-hidden="true">' + icon('scissors') + '</span><ol class="loop-stops">').replace(/<figcaption>.*?<\/figcaption>/, '<figcaption>' + t('Het zwarte draadje gaat los: het rondje is open.') + '</figcaption>');
     }
     case 'geheimtaal-van-lampjes':
       return '<figure class="io predict"><figcaption>' + t('Maak 5 met deze lampjes') + '</figcaption>' + lampRow([8, 4, 2, 1], answered ? [false, true, false, true] : [false, false, false, false], '#e0b000') + (answered ? '<p class="note">4 + 1 = 5</p>' : '') + '</figure>';

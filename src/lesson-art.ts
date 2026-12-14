@@ -518,11 +518,11 @@ const AI: Record<string, Art[]> = {
   ],
   'ai-ai-en-de-wereld': [
     [['Een AI neemt de vooroordelen uit zijn voorbeelden over. Controleer of hij eerlijk is.', 'An AI takes over the biases in its examples. Check whether it is fair.'],
-      Array.from({ length: 10 }, (_, i) => '<rect x="' + (16 + (i % 5) * 30) + '" y="' + (26 + Math.floor(i / 5) * 40) + '" width="24" height="30" rx="3" class="card-ex' + (i < 8 ? ' same' : '') + '"/>').join('') + '<path d="M176 60h16" class="arrow"/>' + tx(214, 66, '⚖', 'mid big bad')],
+      Array.from({ length: 10 }, (_, i) => '<rect x="' + (16 + (i % 5) * 30) + '" y="' + (26 + Math.floor(i / 5) * 40) + '" width="24" height="30" rx="3" class="card-ex' + (i < 8 ? ' same' : '') + '"/>').join('') + '<path d="M176 60h16" class="arrow"/>' + tx(214, 66, '{scales}', 'mid big bad')],
     [['Nep kan er echt uitzien. Kijk waar iets vandaan komt voordat je het doorstuurt.', 'A fake can look real. Check where something comes from before you pass it on.'],
       '<rect x="20" y="18" width="110" height="80" rx="6" class="screen"/><path d="M64 44l26 14-26 14z" class="playbtn"/>' + tx(75, 112, L('echt?', 'real?'), 'mid tiny') + '<circle cx="180" cy="54" r="22" class="lens-ring"/><path d="M196 70l18 18" class="w thick"/>'],
     [['AI-computers gebruiken veel stroom, en water om koel te blijven.', 'AI computers use a lot of power, and water to stay cool.'],
-      '<rect x="20" y="24" width="90" height="76" rx="4" class="case"/>' + [0, 1, 2, 3].map((i) => '<rect x="30" y="' + (32 + i * 16) + '" width="70" height="10" rx="2" class="chip"/>').join('') + tx(150, 56, '⚡', 'mid big') + '<path d="M196 36c-10 14-14 22-14 30a14 14 0 0 0 28 0c0-8-4-16-14-30z" class="drop"/>'],
+      '<rect x="20" y="24" width="90" height="76" rx="4" class="case"/>' + [0, 1, 2, 3].map((i) => '<rect x="30" y="' + (32 + i * 16) + '" width="70" height="10" rx="2" class="chip"/>').join('') + tx(150, 56, '{bolt}', 'mid big') + '<path d="M196 36c-10 14-14 22-14 30a14 14 0 0 0 28 0c0-8-4-16-14-30z" class="drop"/>'],
     [['AI leerde van werk van echte mensen. Gebruik je AI, zeg het er eerlijk bij.', 'AI learned from the work of real people. If you use AI, say so honestly.'],
       '<rect x="16" y="20" width="70" height="80" rx="4" class="paper"/>' + '<path d="M28 80l14-20 10 12 8-8 14 16" class="w"/>' + tx(51, 44, '✎', 'mid') + '<path d="M96 60h20m-6-6 6 6-6 6" class="arrow"/>' + layers([2, 3, 1], 132, 50) + tx(206, 64, '©?', 'mid small')],
   ],

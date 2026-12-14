@@ -56,9 +56,9 @@ export const THEORIE_VERDIEPING_ART: Record<string, Art[]> = {
   ],
   'de-lichtsensor': [
     [['In het licht 1000 ohm, in het donker een miljoen ohm.', 'In the light 1000 ohms, in the dark a million ohms.'],
-      tx(60, 28, '☀', 'mid big') + resistor(60, 64) + tx(60, 100, '1000 Ω', 'mid small') + tx(180, 28, '☾', 'mid big') + resistor(180, 64, [], 60) + tx(180, 100, '1 000 000 Ω', 'mid small')],
+      tx(60, 28, '{sun}', 'mid big') + resistor(60, 64) + tx(60, 100, '1000 Ω', 'mid small') + tx(180, 28, '{moon}', 'mid big') + resistor(180, 64, [], 60) + tx(180, 100, '1 000 000 Ω', 'mid small')],
     [['Een tuinlampje gaat vanzelf aan als het donker wordt.', 'A garden light switches on by itself when it gets dark.'],
-      '<path d="M120 100V50" class="w thick"/>' + lamp(120, 40, true, 14) + tx(200, 40, '☾', 'mid big') + '<path d="M20 100H220" class="w fine"/>'],
+      '<path d="M120 100V50" class="w thick"/>' + lamp(120, 40, true, 14) + tx(200, 40, '{moon}', 'mid big') + '<path d="M20 100H220" class="w fine"/>'],
   ],
   'aan-en-uit': [
     [['Drie lampjes geven acht standen: van 000 tot en met 111.', 'Three lights give eight states: from 000 to 111.'],
@@ -69,7 +69,7 @@ export const THEORIE_VERDIEPING_ART: Record<string, Art[]> = {
   ],
   niet: [
     [['Licht is 1, dan is het lampje 0. Donker is 0, dan is het lampje 1.', 'Light is 1, then the light is 0. Dark is 0, then the light is 1.'],
-      tx(30, 40, '☀ 1', 'mid small') + gateShape('NOT', 70, 36, false, false) + lamp(180, 36, false, 9) + tx(30, 92, '☾ 0', 'mid small') + gateShape('NOT', 70, 88, true, false) + lamp(180, 88, true, 9)],
+      tx(30, 40, '{sun} 1', 'mid small') + gateShape('NOT', 70, 36, false, false) + lamp(180, 36, false, 9) + tx(30, 92, '{moon} 0', 'mid small') + gateShape('NOT', 70, 88, true, false) + lamp(180, 88, true, 9)],
     [['Twee omkeerders achter elkaar geven terug wat je erin stopte.', 'Two inverters in a row give back what you put in.'],
       tx(16, 64, '1', 'mid small') + gateShape('NOT', 30, 60, false, false) + tx(100, 52, '0', 'mid small') + gateShape('NOT', 116, 60, true, false) + tx(222, 64, '1', 'mid small')],
   ],
@@ -296,7 +296,7 @@ export const THEORIE_VERDIEPING_ART: Record<string, Art[]> = {
     [lang === 'en' ? ['', 'H is 72, I is 73 and ! is 33.'] : ['H is 72, O is 79 en I is 73.', ''],
       (lang === 'en' ? [['H', '72'], ['I', '73'], ['!', '33']] : [['H', '72'], ['O', '79'], ['I', '73']]).map(([c, n], i) => box(30 + i * 64, 24, 50, 44, 'screen') + tx(55 + i * 64, 54, c, 'mid big') + tx(55 + i * 64, 94, n, 'mid small')).join('')],
     [['Unicode heeft plek voor meer dan honderdvijftigduizend tekens, ook emoji en Chinees.', 'Unicode has room for more than a hundred and fifty thousand characters, including emoji and Chinese.'],
-      ['A', 'é', '中', '☺', 'ß', 'λ'].map((c, i) => box(16 + i * 36, 40, 30, 36, 'screen') + tx(31 + i * 36, 64, c, 'mid small')).join('') + tx(120, 104, '150 000+', 'mid small')],
+      ['A', 'é', '中', '€', 'ß', 'λ'].map((c, i) => box(16 + i * 36, 40, 30, 36, 'screen') + tx(31 + i * 36, 64, c, 'mid small')).join('') + tx(120, 104, '150 000+', 'mid small')],
   ],
   'beslissen-op-nul': [
     [['Drie rondes OF-poorten: er zit een 1 in, dus het getal is niet 0.', 'Three rounds of OR gates: there is a 1 in it, so the number is not 0.'],

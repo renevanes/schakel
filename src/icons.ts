@@ -70,6 +70,16 @@ const P: Record<string, string> = {
   map: 'M3 6l6-2 6 2 6-2v14l-6 2-6-2-6 2zM9 4v14M15 6v14',
   phone: 'M7 3h10v18H7zM11 18h2',
   server: 'M4 4h16v6H4zM4 14h16v6H4zM8 7h.01M8 17h.01',
+  flag: 'M5 21V4M5 4h12l-2.5 4 2.5 4H5',
+  route: 'M6 19m-2 0a2 2 0 1 0 4 0a2 2 0 1 0-4 0M18 5m-2 0a2 2 0 1 0 4 0a2 2 0 1 0-4 0M8 19h8a3 3 0 0 0 0-6H8a3 3 0 0 1 0-6h8',
+  sprout: 'M12 21v-9M12 12C12 8 9 6 5 6c0 4 3 6 7 6zM12 15c0-3 2.5-5 6-5 0 3-2.5 5-6 5z',
+  calendar: 'M4 6h16v14H4zM4 10h16M8 3v4M16 3v4M8 14h.01M12 14h.01M16 14h.01M8 17h.01M12 17h.01',
+  sun: 'M12 12m-4 0a4 4 0 1 0 8 0a4 4 0 1 0-8 0M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8',
+  moon: 'M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z',
+  rain: 'M3 12a9 9 0 0 1 18 0zM12 12v6.5a2 2 0 0 1-4 0M12 2v1',
+  bolt: 'M13 2L4 14h7l-1 8 9-12h-7z',
+  scales: 'M12 4v16M8 20h8M5 7h14M5 7l-3 7a3 3 0 0 0 6 0zM19 7l-3 7a3 3 0 0 0 6 0z',
+  scissors: 'M6 6m-3 0a3 3 0 1 0 6 0a3 3 0 1 0-6 0M6 18m-3 0a3 3 0 1 0 6 0a3 3 0 1 0-6 0M8.5 7.5L20 18M8.5 16.5L20 6',
   chip: 'M7 7h10v10H7zM9 3v4M12 3v4M15 3v4M9 17v4M12 17v4M15 17v4M3 9h4M3 12h4M3 15h4M17 9h4M17 12h4M17 15h4',
 };
 
@@ -77,6 +87,15 @@ const P: Record<string, string> = {
 export function icon(name: keyof typeof P | string, cls = 'ic'): string {
   const d = P[name];
   return d ? '<svg class="' + cls + '" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="' + d + '"/></svg>' : '';
+}
+
+/**
+ * Een icoon als los stuk in een grotere SVG-tekening, met het midden op (cx, cy) en `size` breed.
+ * Zo staat in tekeningen een getekende zon of regen in plaats van een emoji.
+ */
+export function symbol(name: string, cx: number, cy: number, size: number, cls = ''): string {
+  const d = P[name], k = size / 24;
+  return d ? '<path d="' + d + '" class="sym ' + name + (cls ? ' ' + cls : '') + '" transform="translate(' + +(cx - size / 2).toFixed(2) + ' ' + +(cy - size / 2).toFixed(2) + ') scale(' + +k.toFixed(3) + ')"/>' : '';
 }
 
 /** Welk icoon bij een knoptekst past, in het Nederlands en in het Engels. De eerste die past wint. */

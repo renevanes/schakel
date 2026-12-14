@@ -149,7 +149,7 @@ export function renderLearn(): void {
 /** Je stempels in een pad, met wat je nog moet doen voor de volgende. */
 function stampLine(p: PathDef): string {
   const r = pathStamps(C, store, p);
-  return '<small class="stamp-line"><a href="#voortgang">' + (STAMP_ICONS[r.stamps] ? '<span aria-hidden="true">' + STAMP_ICONS[r.stamps] + '</span> ' : '') + t('Stempel: ') + STAMP_NAMES()[r.stamps] + '</a>' + (r.todo ? ' · ' + r.todo : '') +
+  return '<small class="stamp-line"><a href="#voortgang">' + (STAMP_ICONS[r.stamps] ? btnIcon(STAMP_ICONS[r.stamps]) + ' ' : '') + t('Stempel: ') + STAMP_NAMES()[r.stamps] + '</a>' + (r.todo ? ' · ' + r.todo : '') +
     ' · <a href="#geleerd-' + p.key + '">' + t('Wat je geleerd hebt') + '</a></small>';
 }
 

@@ -318,7 +318,7 @@ export function renderKijkLesson(set: KijkSet, slug: string): void {
       }
       case 'probeer':
         return '<div class="card stack"><h2 tabindex="-1">' + w(L.widget.h) + '</h2><p>' + w(L.widget.p) + '</p><div class="pc-widget" data-widget>' + set.widgets[L.widget.w].html() + '</div>' +
-          '<p class="goal' + (goalDone ? ' ok' : '') + '" id="goal"><span aria-hidden="true">🎯</span> ' + w(L.widget.goal) + '</p></div>' + bouwCard();
+          '<p class="goal' + (goalDone ? ' ok' : '') + '" id="goal">' + icon('flag') + ' ' + w(L.widget.goal) + '</p></div>' + bouwCard();
       case 'vraag':
         return questionSlot();
       case 'klaar': {
