@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { nl } from '../src/content/nl';
 import { allParts, type State } from '../src/core';
 import { PROEVEN } from '../src/content/proberen';
-import { DIAGRAMS, diagramSvg, diagramValues } from '../src/poorten';
+import { DIAGRAMS, diagramSimple, diagramSvg, diagramValues } from '../src/poorten';
 
 /*
  * Van binnen (wens Rene, 14 dec 2026): bij Proberen zie je de poorten van de schakeling, die meeleven met de knoppen.
@@ -29,6 +29,28 @@ describe('de tekening Van binnen', () => {
       const gates = d.gates.map((g) => g.id);
       for (const p of PROEVEN[slug] ?? []) for (const k of p.kijk ?? []) expect(gates).toContain(k);
       expect(diagramSvg(d, {})).toContain('<svg');
+    });
+    it(slug + ': zet geen poorten over elkaar heen', () => {
+      for (const g of d.gates) for (const h of d.gates) if (g !== h && Math.abs(g.x - h.x) < 70) expect(Math.abs(g.y - h.y), slug + ' ' + g.id + '/' + h.id).toBeGreaterThanOrEqual(60);
+    });
+    it(slug + ': laat geen draad door een poort lopen', () => {
+      for (const w of d.wires) {
+        const segs = [...w.d.matchAll(/M(-?[\d.]+) (-?[\d.]+)([HV])(-?[\d.]+)/g)].map((m) => ({ x: +m[1], y: +m[2], dir: m[3], to: +m[4] }));
+        for (const sg of segs) for (const g of d.gates) {
+          if (g.id === w.from) continue;
+          const top = g.y - 22, bottom = g.y + 22, left = g.x + 4, right = g.x + 58;
+          const hit = sg.dir === 'H' ? sg.y > top && sg.y < bottom && Math.max(sg.x, sg.to) > left && Math.min(sg.x, sg.to) < right
+            : sg.x > left && sg.x < right && Math.max(sg.y, sg.to) > top && Math.min(sg.y, sg.to) < bottom;
+          expect(hit, slug + ': draad van ' + w.from + ' door poort ' + g.id).toBe(false);
+        }
+      }
+    });
+    it(slug + ': heeft een eenvoudige weergave met wat erin gaat en eruit komt', () => {
+      const html = diagramSimple(d, {}, L.inputs.map((i) => ({ id: i.id, label: i.label })));
+      expect(html.includes(d.naam[0]) || html.includes(d.naam[1])).toBe(true);
+      expect(d.regel[0]).toMatch(/\.$/);
+      expect(d.regel[1]).toMatch(/\.$/);
+      if (L.inputs.length <= 3) expect(html.match(/<tr/g)?.length).toBe((1 << L.inputs.length) + 1);
     });
   }
 });

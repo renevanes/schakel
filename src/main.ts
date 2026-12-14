@@ -75,7 +75,7 @@ import { wireTips } from './tips';
 import { stopSpeaking } from './speech';
 import { digitSvg, metaBadges, ioFigure, loopFigure, partStrip, predictFigure, readAloud, screenHero, storyFigure } from './visuals';
 import { proefCard } from './proberen';
-import { diagramFor, diagramLegend, diagramSvg } from './poorten';
+import { diagramFor, diagramLegend, diagramSimple, diagramSvg } from './poorten';
 import { lampOrder, proefDone, proefHints, proevenFor, stepState } from './proberen-core';
 import { levelFor, lessonGuide, $, C, LED_CSS, VERSION, install, uiIcon, lessonById, linkTerms, partRow, rich, save, store, view } from './shared';
 import { lessonTermsSheet, newChipNote, priorKnowledge, renderGlossary, renderSearch, renderTerm, showTermHits, termSheet } from './begrippen';
@@ -287,12 +287,25 @@ function renderLesson(id: number, work?: 'real' | 'digital'): void {
     };
     next();
   };
-  /* Bij Proberen vervangt de tekening Van binnen het plaatje, als de les er een heeft: daar zie je wat elke poort doet. */
+  /* Bij Proberen kun je wisselen tussen twee weergaven (wens Rene, 14 dec 2026: "ook iets simpelers ernaast?").
+   * Simpel: het plaatje van de les, of zonder plaatje het geheel als één doos met een tabel. Van binnen: elke poort, met wat hij nu zegt.
+   * Standaard Van binnen als de proeven naar poorten wijzen, anders Simpel. De keuze blijft per les bewaard. */
   const diagram = diagramFor(L.slug);
-  const diagramFigure = () => diagram ? '<figure class="card dia" data-dia><p class="dia-title">' + icon('chip') + t('Van binnen') + '</p>' +
-    diagramSvg(diagram, st, proeven[proefAt]?.kijk ?? []) + '<figcaption>' + diagramLegend(diagram) + '</figcaption></figure>' : '';
-  const scenePanel = (out: Leds) => diagram && phases[ph] === 'probeer' ? diagramFigure() : lessonScene(L,st,out,sam.floor,sam.walk,true,sam.gesture,sam.arrived);
-  const sceneControls = (out: Leds) => scene === 'stairs' ?
+  const diaView = (): 'simpel' | 'binnen' => store.diaViews?.[L.slug] ?? (proeven.some(p => p.kijk?.length) ? 'binnen' : 'simpel');
+  const showDiagram = () => !!diagram && phases[ph] === 'probeer';
+  const inside = () => showDiagram() && diaView() === 'binnen';
+  const diagramFigure = (out: Leds = {}) => {
+    if (!diagram) return '';
+    const simple = diaView() === 'simpel';
+    const ins = L.inputs.map(i => ({ id: i.id, label: i.label }));
+    const tab = (view: 'simpel' | 'binnen', ic: string, label: string) => '<button type="button" class="dia-tab" data-dia-view="' + view + '" aria-pressed="' + ((view === 'simpel') === simple) + '">' + icon(ic) + t(label) + '</button>';
+    const body = !simple ? '<figure class="card dia">' + diagramSvg(diagram, st, proeven[proefAt]?.kijk ?? [], Object.fromEntries(L.inputs.map(i => [i.id, i.label]))) + '<figcaption>' + diagramLegend(diagram) + '</figcaption></figure>' :
+      scene && !diagram.box ? lessonScene(L,st,out,sam.floor,sam.walk,true,sam.gesture,sam.arrived) : '<div class="card dia">' + diagramSimple(diagram, st, ins) + '</div>';
+    return '<div class="dia-wrap" data-dia><div class="dia-tabs" role="group" aria-label="' + t('Kies hoe je de schakeling bekijkt') + '">' +
+      tab('simpel', 'eye', 'Simpel') + tab('binnen', 'chip', 'Van binnen') + '</div>' + body + '</div>';
+  };
+  const scenePanel = (out: Leds) => showDiagram() ? diagramFigure(out) : lessonScene(L,st,out,sam.floor,sam.walk,true,sam.gesture,sam.arrived);
+  const sceneControls = (out: Leds) => scene === 'stairs' && !inside() && !(showDiagram() && diagram?.box) ?
     scenePanel(out) :
     scenePanel(out) + '<div class="card stack">' + controls(L,st,out) + '</div>';
   let buildReward = "", lessonReward = "";
@@ -390,7 +403,7 @@ function renderLesson(id: number, work?: 'real' | 'digital'): void {
         return '<h2>' + t('Probeer het eerst') + '</h2>' + (proeven.length ? proefCard(L, proeven, proefAt, proefOpen, rich) : '') + (scene ?
           sceneControls(out) + (proeven.length ? '' : exampleControls() + '<p>' + rich(L.tryText) + '</p>') + '<button class="link scene-board-link" type="button" aria-expanded="' + sceneBoard +
           '" aria-controls="stage" data-scene-board>' + (sceneBoard ? t('Verberg het prikbord') : t('Bekijk ook het prikbord')) + '</button>' :
-          (proeven.length ? '' : '<p>' + rich(L.tryText) + '</p>') + (L.play === 'bits' ? '<div class="card stack" id="bits"></div>' : L.play === 'board' ? '<div class="card stack" id="board"></div>' : L.play === 'computer' ? '<div class="card stack" id="computer"></div>' : '<div class="card stack">' + controls(L, st, out) + '</div>')) + nav(t('Verder'));
+          (proeven.length ? '' : '<p>' + rich(L.tryText) + '</p>') + (L.play === 'bits' ? '<div class="card stack" id="bits"></div>' : L.play === 'board' ? '<div class="card stack" id="board"></div>' : L.play === 'computer' ? '<div class="card stack" id="computer"></div>' : diagramFigure() + '<div class="card stack">' + controls(L, st, out) + '</div>')) + nav(t('Verder'));
       case 'voorspel': {
         const p = L.predict, answered = predicted !== null;
         return '<h2>' + t('Wat denk jij?') + '</h2>' + predictFigure(L, answered) + questionSlot() +
@@ -535,7 +548,7 @@ function renderLesson(id: number, work?: 'real' | 'digital'): void {
         if (L.play === 'computer') computerSim(current);
       }
     }
-    if (focusIn) card.querySelector<HTMLElement>(focusIn === '[data-scene-play]' ? focusIn : '[data-in="' + focusIn + '"]')?.focus({ preventScroll:true });
+    if (focusIn) card.querySelector<HTMLElement>(focusIn.startsWith('[') ? focusIn : '[data-in="' + focusIn + '"]')?.focus({ preventScroll:true });
     if (!built) return;
     const el = $('#stage');
     /* Bij de voorspelvraag staat het plaatje van de vraag bovenaan, zonder bord ertussen: eerst denken, dan kijken. */
@@ -569,6 +582,7 @@ function renderLesson(id: number, work?: 'real' | 'digital'): void {
     else if ('jump' in d) { go(stops.findIndex(stop => stop.ph === buildAt) - here(), true); }
     else if (d.go === 'next') location.hash = after ? after.href : '#pad-' + path.key;
     else if (d.go) go(+d.go);
+    else if (d.diaView) { const to = d.diaView === 'simpel' ? 'simpel' : 'binnen'; store.diaViews = { ...store.diaViews, [L.slug]: to }; save(); render('[data-dia-view="' + to + '"]'); }
     else if (d.view && stage) { if (d.view === 'top') stage.viewTop(); else stage.viewAll(); }
     else if ('proefShow' in d) playProef();
     else if ('proefSeen' in d) { proefOpen.add(proefAt); proefJust = true; render(); }
