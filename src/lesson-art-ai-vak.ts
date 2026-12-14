@@ -165,4 +165,40 @@ export const AI_VAK_ART: Record<string, Art[]> = {
       box(14, 30, 80, 50) + tx(54, 52, L('internet', 'internet'), 'mid tiny') + tx(54, 68, '? ? ?', 'mid tiny') + arrow(96, 55, 130, 55) + box(132, 30, 94, 50, 'chip') + tx(179, 59, L('model', 'model'), 'mid tiny chiptx') +
       tx(120, 104, L('nieuwe, geheime vragen', 'new, secret questions'), 'mid tiny hot')],
   ],
+  'ai-vak-finetunen': [
+    [['Eerst maanden leren van biljoenen woorden, dan uren bijschaven met duizenden voorbeelden.', 'First months of learning from trillions of words, then hours of fine-tuning with thousands of examples.'],
+      box(14, 40, 150, 34, 'bar weak') + tx(89, 61, L('voortrainen: maanden', 'pretraining: months'), 'mid tiny') + box(170, 40, 56, 34, 'lamp on') + tx(198, 55, L('bijschaven', 'fine-tune'), 'mid tiny') + tx(198, 68, L('uren', 'hours'), 'mid tiny') +
+      tx(89, 92, L('biljoenen woorden', 'trillions of words'), 'mid tiny') + tx(198, 92, '2000', 'mid tiny')],
+    [['Grote stappen duwen het model weg van wat het wist; kleine stappen houden het dichtbij.', 'Big steps push the model away from what it knew; small steps keep it close.'],
+      valley('<circle cx="{X2.6}" cy="{Y2.6}" r="6" class="dot"/>' + '<path d="M{X2.6} {Y2.6}L{X5.6} {Y5.6}" class="arrow"/>' + '<path d="M{X2.6} {Y2.6}L{X2.9} {Y2.9}" class="arrow"/>') + tx(196, 30, L('te groot', 'too big'), 'mid tiny hot') + tx(60, 30, L('klein', 'small'), 'mid tiny')],
+    [['Naast de tabel van 4096 bij 4096 leer je twee smalle tabellen van 4096 bij 8.', 'Next to the table of 4096 by 4096 you learn two narrow tables of 4096 by 8.'],
+      box(14, 14, 84, 84, 'bar weak') + tx(56, 60, '4096²', 'mid small') + tx(110, 60, '+', 'mid small') + box(124, 14, 10, 84, 'lamp on') + tx(146, 60, '×', 'mid small') + box(158, 50, 70, 10, 'lamp on') +
+      tx(56, 112, n('16,8 mln'), 'mid tiny') + tx(180, 112, n('65 536 = 0,4%'), 'mid tiny hot')],
+    [['Na bijschaven volgt op een vraag een antwoord, in plaats van nog een vraag.', 'After fine-tuning a question is followed by an answer, instead of another question.'],
+      box(14, 14, 212, 26) + tx(120, 31, L('Wat is de hoofdstad van Frankrijk?', 'What is the capital of France?'), 'mid tiny') +
+      box(14, 52, 100, 40) + tx(64, 70, L('En van Spanje?', 'And of Spain?'), 'mid tiny') + tx(64, 104, L('aanvuller', 'completer'), 'mid tiny') +
+      box(126, 52, 100, 40, 'lamp on') + tx(176, 70, 'Parijs.', 'mid tiny') + tx(176, 104, L('helper', 'helper'), 'mid tiny')],
+    [['Een mens kiest het betere van twee antwoorden, en het model leert van duizenden keuzes.', 'A person picks the better of two answers, and the model learns from thousands of choices.'],
+      box(20, 24, 90, 50, 'lamp on') + tx(65, 44, 'A', 'mid small') + tx(65, 62, '✓', 'mid small') + box(130, 24, 90, 50) + tx(175, 44, 'B', 'mid small') + tx(120, 100, L('A beter dan B', 'A better than B'), 'mid tiny hot')],
+    [['De oefenfout blijft dalen, maar de fout op apart gehouden voorbeelden gaat weer stijgen: daar stop je.', 'The practice error keeps falling, but the error on held-apart examples starts rising: that is where you stop.'],
+      '<path d="M24 14V100H226" class="w fine"/>' + curve((v) => v, 0, 10, (v) => 24 + v * 20, (v) => 96 - 70 * (1 - Math.exp(-v / 2.5))) + curve((v) => v, 0, 10, (v) => 24 + v * 20, (v) => 96 - 62 * (1 - Math.exp(-v / 2.5)) + 2.2 * Math.max(0, v - 4) ** 1.5, 'w') +
+      '<path d="M104 14V100" class="arrow" stroke-dasharray="4 3"/>' + tx(104, 114, L('stop', 'stop'), 'mid tiny hot') + tx(196, 104 - 70, L('apart', 'held out'), 'mid tiny') + tx(196, 92, L('oefen', 'practice'), 'mid tiny')],
+  ],
+  'ai-vak-zuinig-rekenen': [
+    [['7 miljard getallen van 2 bytes zijn 14 gigabyte: te veel voor een kaart van 8 gigabyte.', '7 billion numbers of 2 bytes are 14 gigabytes: too much for an 8-gigabyte card.'],
+      box(20, 30, 196, 30, 'bar weak') + tx(118, 50, '7 × 2 = 14 GB', 'mid small') + box(20, 72, 112, 24, 'lamp on') + tx(76, 88, L('kaart 8 GB', 'card 8 GB'), 'mid tiny') + tx(176, 88, L('past niet', 'does not fit'), 'mid tiny hot')],
+    [['Met 4 bits heb je 16 stappen tussen −1 en 1, en wordt 0,37 afgerond op 0,33.', 'With 4 bits you have 16 steps between −1 and 1, and 0.37 is rounded to 0.33.'],
+      '<path d="M20 60H220" class="w fine"/>' + Array.from({ length: 16 }, (_, i) => '<path d="M' + (20 + i * (200 / 15)).toFixed(1) + ' 54V66" class="w fine"/>').join('') +
+      '<circle cx="' + (20 + 1.37 * 100).toFixed(1) + '" cy="44" r="4" class="dot"/>' + tx(20 + 137, 34, n('0,37'), 'mid tiny') + '<circle cx="' + (20 + (1 + 1 / 3) * 100).toFixed(1) + '" cy="60" r="5" fill="#e0a100"/>' + tx(153, 84, n('0,33'), 'mid tiny hot') +
+      tx(20, 84, '−1', 'mid tiny') + tx(220, 84, '1', 'mid tiny') + tx(120, 108, n('16 → 8 → 4 bits: 14 → 7 → 3,5 GB'), 'mid tiny')],
+    [['De leerling leert de hele kansverdeling van de leraar: kat 70, hond 20 en muis 10 procent.', 'The student learns the teacher’s whole probability distribution: cat 70, dog 20 and mouse 10 percent.'],
+      bar(30, 0.7, L('kat', 'cat'), true) + bar(76, 0.2, L('hond', 'dog')) + bar(122, 0.1, L('muis', 'mouse')) + box(176, 40, 50, 30, 'lamp on') + tx(201, 59, L('leerling', 'student'), 'mid tiny') + arrow(160, 55, 174, 55)],
+    [['Gewichten die bijna 0 zijn, worden 0 en overgeslagen.', 'Weights that are almost 0 become 0 and are skipped.'],
+      cells(20, 8, [n('0,8'), '0', n('−0,6'), '0'], false, 48, [0, 2]) + cells(20, 56, ['0', n('0,9'), '0', n('0,4')], false, 48, [1, 3]) + tx(120, 116, L('helft weg', 'half gone'), 'mid tiny hot')],
+    [['Eén keer de gewichten ophalen en gebruiken voor 32 vragen tegelijk.', 'Fetch the weights once and use them for 32 questions at once.'],
+      box(14, 40, 70, 40, 'chip') + tx(49, 64, L('gewichten', 'weights'), 'mid tiny chiptx') + Array.from({ length: 6 }, (_, i) => arrow(86, 60, 150, 16 + i * 18) + box(152, 8 + i * 18, 60, 14) + tx(182, 19 + i * 18, '?', 'mid tiny')).join('') + tx(196, 118, '× 32', 'mid tiny hot')],
+    [['Het kleine model raadt vier woorden, het grote controleert ze in één keer: drie kloppen.', 'The small model guesses four words, the big one checks them in one go: three are right.'],
+      [[L('de', 'the'), true], [L('kat', 'cat'), true], [L('sliep', 'slept'), true], [L('blij', 'happy'), false]].map(([w, ok], i) => box(14 + i * 54, 40, 48, 28, ok ? 'lamp on' : 'paper') + tx(38 + i * 54, 58, String(w), 'mid tiny') + tx(38 + i * 54, 86, ok ? '✓' : '✗', 'mid small')).join('') +
+      tx(120, 24, L('klein raadt', 'small guesses'), 'mid tiny') + tx(120, 110, L('groot controleert', 'big checks'), 'mid tiny hot')],
+  ],
 };
