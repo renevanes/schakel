@@ -3,6 +3,8 @@ import { Runner, emptyProgram, toPython, type Kit, type Program } from '../src/c
 import { SENSOR_CHAPTERS, SENSOR_LESSONS } from '../src/content/sensor-lessen';
 import { PATHS, findCodeLesson, pathItems } from '../src/paths';
 import { nl } from '../src/content/nl';
+import { PAD_VERHALEN } from '../src/content/pad-verhaal';
+const verhaal = (k: string): string[] => PAD_VERHALEN.find((v) => v.pad === k)!.lessons.map((l) => l.slug);
 
 describe('de aansluitingen', () => {
   it('zet een aansluiting aan en uit en draait een servo', () => {
@@ -36,7 +38,7 @@ describe('de sensorlessen', () => {
   it('heeft geldige hoofdstukken en staat in het pad Sensoren', () => {
     for (const l of SENSOR_LESSONS) expect(SENSOR_CHAPTERS.some((c) => c.key === l.chapter), l.slug).toBe(true);
     const items = pathItems(nl, PATHS.find((p) => p.key === 'sensoren')!);
-    expect(items.map((i) => i.slug)).toEqual(SENSOR_LESSONS.map((l) => l.slug));
+    expect(items.map((i) => i.slug)).toEqual([...verhaal('sensoren'), ...SENSOR_LESSONS.map((l) => l.slug)]);
     expect(findCodeLesson('plantenwachter')?.path.key).toBe('sensoren');
   });
 });

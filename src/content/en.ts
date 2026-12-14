@@ -4,6 +4,7 @@
  * Ontbreekt er iets of klopt een aantal niet, dan geeft het bouwen van `en` een fout.
  */
 import { workshop } from './workshop';
+import { PAD_VERHALEN } from './pad-verhaal';
 import { calculator } from './rekenmachine';
 import { computer } from './computer';
 import type { Leds, State } from '../core';
@@ -161,6 +162,7 @@ const chapters: Record<number, [string, string, string[]?]> = {
   6: ['Own chips', 'Extra route: build what is inside a block yourself'],
   12: ['Even deeper', 'Extra route: make your own brake, switch and relay, and see how a chip is made'],
   18: ['Specialist route: electronics and digital engineering', 'Extra route at Technical level: work out what you built yourself, the way a vocational course teaches it'],
+  ...Object.fromEntries(PAD_VERHALEN.map((v): [number, [string, string]] => [v.id, ['The story', v.sub[1]]])),
 };
 
 function need<T>(value: T | undefined, what: string): T {

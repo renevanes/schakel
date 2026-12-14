@@ -3,6 +3,8 @@ import { Runner, emptyProgram, fillWifi, toPython } from '../src/code-core';
 import { ESP32_CHAPTERS, ESP32_LESSONS } from '../src/content/esp32-lessen';
 import { PATHS, findCodeLesson, pathItems } from '../src/paths';
 import { nl } from '../src/content/nl';
+import { PAD_VERHALEN } from '../src/content/pad-verhaal';
+const verhaal = (k: string): string[] => PAD_VERHALEN.find((v) => v.pad === k)!.lessons.map((l) => l.slug);
 
 const lesson = (slug: string) => ESP32_LESSONS.find((l) => l.slug === slug)!;
 const py = (slug: string) => toPython(lesson(slug).solution, lesson(slug).kit);
@@ -55,7 +57,7 @@ describe('de ESP32-lessen', () => {
   it('heeft geldige hoofdstukken en staat in het pad ESP32', () => {
     for (const l of ESP32_LESSONS) expect(ESP32_CHAPTERS.some((c) => c.key === l.chapter), l.slug).toBe(true);
     const items = pathItems(nl, PATHS.find((p) => p.key === 'esp32')!);
-    expect(items.map((i) => i.slug)).toEqual(ESP32_LESSONS.map((l) => l.slug));
+    expect(items.map((i) => i.slug)).toEqual([...verhaal('esp32'), ...ESP32_LESSONS.map((l) => l.slug)]);
     expect(findCodeLesson('slim-nachtlampje')?.path.key).toBe('esp32');
   });
 });

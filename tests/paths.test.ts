@@ -8,6 +8,8 @@ import { VERHAAL_LESSONS } from '../src/content/verhaal-lessen';
 import { nl } from '../src/content/nl';
 import { en } from '../src/content/en';
 import { PATHS, currentPath, lessonStatus, pathItems, pathLessons, pathOfLesson, pathProgress } from '../src/paths';
+import { PAD_VERHALEN } from '../src/content/pad-verhaal';
+const verhaal = (k: string): string[] => PAD_VERHALEN.find((v) => v.pad === k)!.lessons.map((l) => l.slug);
 
 describe('de leerpaden', () => {
   it('zet elke les in precies één pad en elk hoofdstuk in een pad', () => {
@@ -48,8 +50,11 @@ describe('de leerpaden', () => {
   it('zet de programmeerlessen in het pad Programmeren, met een eigen adres', () => {
     const items = pathItems(nl, PATHS.find((p) => p.key === 'programmeren')!);
     expect(items.length).toBeGreaterThanOrEqual(10);
-    for (const i of items) expect(i.href).toBe('#code-' + i.slug);
-    expect(currentPath(nl, { done: {}, started: { [items[2].slug]: 99 } }).key).toBe('programmeren');
+    /* Het pad begint met Het verhaal (kijklessen), daarna de programmeerlessen met een eigen adres. */
+    expect(items.slice(0, 3).map((i) => i.slug)).toEqual(verhaal('programmeren'));
+    for (const i of items.slice(3)) expect(i.href).toBe('#code-' + i.slug);
+    expect(currentPath(nl, { done: {}, started: { [items[5].slug]: 99 } }).key).toBe('programmeren');
+    expect(currentPath(nl, { done: {}, started: { [items[1].slug]: 99 } }).key).toBe('programmeren');
   });
   it('weet in welk pad je het laatst bezig was', () => {
     const l = nl.lessons[5];

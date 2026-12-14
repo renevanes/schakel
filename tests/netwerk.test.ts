@@ -5,6 +5,8 @@ import { en } from '../src/content/en';
 import { DEVICES, MESSAGES, NET_CHAPTER_ID, NET_LESSONS, PACKET_START, PACKETS, ROUTE_PACKETS, SECRET, SECRET_SHIFT } from '../src/content/netwerk-lessen';
 import { currentPath, pathItems, pathOf } from '../src/paths';
 import { WIRE_WORD, YEAR, bitsOf, guessSeconds, numberOf, shift } from '../src/netwerk-core';
+import { PAD_VERHALEN } from '../src/content/pad-verhaal';
+const verhaal = (k: string): string[] => PAD_VERHALEN.find((v) => v.pad === k)!.lessons.map((l) => l.slug);
 
 describe('Netwerk en veiligheid', () => {
   it('heeft zes lessen met uitleg, een proefje en vragen, in het Nederlands en het Engels', () => {
@@ -24,7 +26,7 @@ describe('Netwerk en veiligheid', () => {
   it('is een eigen pad met een eigen hoofdstuk', () => {
     const p = pathOf('netwerk')!;
     for (const c of [nl, en]) expect(c.chapters.filter((x) => x.id === NET_CHAPTER_ID)).toHaveLength(1);
-    expect(pathItems(nl, p).filter((i) => !i.lesson).map((i) => i.href)).toEqual(NET_LESSONS.map((l) => '#' + l.slug));
+    expect(pathItems(nl, p).filter((i) => !i.lesson).map((i) => i.href)).toEqual([...verhaal('netwerk'), ...NET_LESSONS.map((l) => l.slug)].map((s) => '#' + s));
     expect(currentPath(nl, { done: {}, started: { [NET_LESSONS[2].slug]: 9 } }).key).toBe('netwerk');
     expect(readFileSync('src/main.ts', 'utf8')).toContain('renderNetLesson(h)');
   });
