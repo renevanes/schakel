@@ -496,7 +496,7 @@ export function renderCodeLesson(slug: string): void {
       let to = ph + +go;
       if (pace() === 'snel' && CODE_PHASES[to] === 'uitleg') to += +go;
       show(to); window.scrollTo(0, 0);
-    } else if (b.dataset.speak !== undefined) b.setAttribute('aria-pressed', String(readAloud(view.querySelector<HTMLElement>('.code-phase:not([hidden])')!, lang)));
+    } else if (b.dataset.speak !== undefined) b.setAttribute('aria-pressed', String(readAloud(view.querySelector<HTMLElement>('.code-phase:not([hidden])')!, lang, b)));
     else if (b.dataset.pace) { setPace(b.dataset.pace === 'snel' ? 'snel' : 'rustig'); $('.pace-slot').innerHTML = paceCard(); }
     else if (b.dataset.tick !== undefined) {
       const n = +b.dataset.tick;

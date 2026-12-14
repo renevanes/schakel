@@ -49,6 +49,7 @@ public class MainActivity extends Activity implements Updater.Listener {
     private OnBackInvokedCallback backCallback;
     private File served;            // de map waaruit de site komt, of null voor de ingebouwde versie
     Updater updater;
+    final Speaker speaker = new Speaker(this);
     private final boolean dutch = !"en".equals(Locale.getDefault().getLanguage());
     private String tr(String nl, String en) { return dutch ? nl : en; }
 
@@ -238,7 +239,7 @@ public class MainActivity extends Activity implements Updater.Listener {
     @Override @SuppressWarnings("deprecation") public void onBackPressed() { handleBack(); }
 
     @Override
-    protected void onPause() { super.onPause(); web.onPause(); }
+    protected void onPause() { super.onPause(); speaker.stop(); web.onPause(); }
 
     @Override
     protected void onResume() {
@@ -250,6 +251,7 @@ public class MainActivity extends Activity implements Updater.Listener {
     @Override
     protected void onDestroy() {
         if (Build.VERSION.SDK_INT >= 33 && backCallback != null) getOnBackInvokedDispatcher().unregisterOnBackInvokedCallback(backCallback);
+        speaker.shutdown();
         super.onDestroy();
     }
 
@@ -259,6 +261,9 @@ public class MainActivity extends Activity implements Updater.Listener {
         Bridge(MainActivity a) { act = a; }
         @JavascriptInterface public String version() { return act.updater.currentName(); }
         @JavascriptInterface public String appVersion() { return act.updater.installedName(); }
+        @JavascriptInterface public void speak(String text, String lang) { if (text != null && text.length() <= 20000) act.speaker.say(text, lang); }
+        @JavascriptInterface public void stopSpeaking() { act.speaker.stop(); }
+        @JavascriptInterface public boolean isSpeaking() { return act.speaker.speaking(); }
         @JavascriptInterface public void checkUpdates() { act.toast(act.tr("Zoeken naar updates…", "Checking for updates…")); act.updater.check(true); }
     }
 }

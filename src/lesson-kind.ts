@@ -2,6 +2,7 @@ import { displaySwitch } from './display-menu';
 import { icon } from './icons';
 import { tipAttrs } from './tips';
 import { t } from './i18n';
+import { canSpeak } from './speech';
 
 const kinds = {
   doel: ['target', () => t('Lesdoel')],
@@ -104,7 +105,7 @@ export function lessonTop(home: string, title: string, bar: string, level = ''):
   return '<div class="lestop"><div class="lestop-row"><a class="les-close" href="' + home + '" aria-label="' + t('Sluit de les') + '" title="' + t('Sluit de les') + '">' + icon('x') + '</a>' +
     '<span class="les-title">' + title + '</span><div class="les-tools" role="toolbar" aria-label="' + t('Hulp bij de les') + '">' + level + displaySwitch() +
     tool('question', t('Vraag het Sam'), 'data-lesson-help aria-haspopup="dialog" aria-controls="buddy"') +
-    ('speechSynthesis' in window ? tool('speak', t('Lees voor'), 'data-speak aria-pressed="false"') : '') +
+    (canSpeak() ? tool('speak', t('Lees voor'), 'data-speak aria-pressed="false"') : '') +
     tool('book', t('Zoek een begrip'), 'data-lesson-terms aria-haspopup="dialog"') +
     tool('share', t('Deel deze stap'), 'data-share-step') +
     '</div><span class="les-tool-say" role="status" aria-live="polite"></span></div><div id="phase-slot">' + bar + '</div></div>';
