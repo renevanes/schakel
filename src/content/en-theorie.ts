@@ -1,3 +1,5 @@
+import { THEORIE_VERDIEPING } from './theorie-verdieping';
+
 /** English text for the theory, in the same order as theorie.ts. The structure (widgets, answers, links) comes from the Dutch file. */
 export interface TheoryText { title: string; sub: string; cards: [string, string, string?][]; quiz: [string, string[], string][] }
 
@@ -619,3 +621,5 @@ export const theoryEn: Record<string, TheoryText> = {
     ],
   },
 };
+
+for (const [slug, extra] of Object.entries(THEORIE_VERDIEPING)) theoryEn[slug]?.cards.push(...extra.map((c): [string, string] => [c.h[1], c.p[1]]));

@@ -4,6 +4,8 @@
  * De Engelse tekst staat in en-theorie.ts, in dezelfde volgorde.
  */
 
+import { THEORIE_VERDIEPING } from './theorie-verdieping';
+
 /** w: het proefje op de kaart. Zie theory.ts voor wat elk proefje doet. */
 export type Widget =
   | { t: 'switch' } | { t: 'gate'; g: 'NOT' | 'AND' | 'OR' } | { t: 'gates' } | { t: 'series' } | { t: 'parallel' } | { t: 'nand' }
@@ -662,5 +664,13 @@ export const theory: TheoryPart[] = [
     ],
   },
 ];
+
+/* Extra uitlegkaarten met voorbeelden komen achter de kaarten die een module al had (content/theorie-verdieping.ts). */
+/** Hoeveel kaarten een module had vóór de extra kaarten: daarna begint de tekening uit theory-art-verdieping.ts. */
+export const THEORY_BASE: Record<string, number> = {};
+for (const part of theory) for (const m of part.modules) {
+  THEORY_BASE[m.slug] = m.cards.length;
+  for (const c of THEORIE_VERDIEPING[m.slug] ?? []) m.cards.push({ h: c.h[0], p: c.p[0] });
+}
 
 export const theoryModules = (): TheoryModule[] => theory.flatMap((p) => p.modules);
