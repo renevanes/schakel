@@ -16,7 +16,7 @@ export function withoutProfileData(current: Store, sections: ReadonlySet<ResetSe
     for (const key of ['kit', 'shopMode', 'orderTouched', 'extra', 'orders', 'seen'] as const) delete clean[key];
   }
   if (sections.has('settings')) {
-    for (const key of ['level', 'levels', 'pace'] as const) delete clean[key];
+    for (const key of ['level', 'levels', 'pace', 'tour'] as const) delete clean[key];
   }
   return clean;
 }
