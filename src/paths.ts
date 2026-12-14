@@ -13,8 +13,8 @@ import { PC_CHAPTER, PC_CHAPTER_ID, PC_LESSONS, type PcLesson, type Words } from
 import { AI_CHAPTER, AI_CHAPTER_ID, AI_FIRST, AI_MAIN_LESSONS, AI_PARTS, AI_TECH_CHAPTER, AI_TECH_CHAPTER_ID, AI_TECH_LESSONS, AI_TECH_PARTS, SOFTWARE_CHAPTER, SOFTWARE_CHAPTER_ID, SOFTWARE_LESSONS } from './content/ai-lessen';
 import { DIEP_CHAPTER, DIEP_CHAPTER_ID, DIEP_LESSONS } from './content/diep-lessen';
 import { VAK_CHAPTER, VAK_CHAPTER_ID, VAK_LESSONS } from './content/vak-lessen';
-import { PCB_CHAPTER, PCB_CHAPTER_ID, PCB_LESSONS } from './content/pcbouw-lessen';
-import { NET_CHAPTER, NET_CHAPTER_ID, NET_LESSONS } from './content/netwerk-lessen';
+import { PCB_CHAPTER, PCB_CHAPTER_ID, PCB_LESSONS, PCB_PARTS } from './content/pcbouw-lessen';
+import { NET_CHAPTER, NET_CHAPTER_ID, NET_LESSONS, NET_PARTS } from './content/netwerk-lessen';
 import { REKEN_CHAPTER, REKEN_CHAPTER_ID, REKEN_LESSONS } from './content/reken-lessen';
 import { VERHAAL_CHAPTER, VERHAAL_CHAPTER_ID, VERHAAL_LESSONS } from './content/verhaal-lessen';
 import { lang, t } from './i18n';
@@ -135,8 +135,8 @@ export const KIJK: KijkChapter[] = [
   { id: AI_CHAPTER_ID, chapter: AI_CHAPTER, lessons: AI_MAIN_LESSONS, parts: AI_PARTS },
   { id: AI_TECH_CHAPTER_ID, chapter: AI_TECH_CHAPTER, lessons: AI_TECH_LESSONS, parts: AI_TECH_PARTS },
   { id: SOFTWARE_CHAPTER_ID, chapter: SOFTWARE_CHAPTER, lessons: SOFTWARE_LESSONS },
-  { id: PCB_CHAPTER_ID, chapter: PCB_CHAPTER, lessons: PCB_LESSONS },
-  { id: NET_CHAPTER_ID, chapter: NET_CHAPTER, lessons: NET_LESSONS },
+  { id: PCB_CHAPTER_ID, chapter: PCB_CHAPTER, lessons: PCB_LESSONS, parts: PCB_PARTS },
+  { id: NET_CHAPTER_ID, chapter: NET_CHAPTER, lessons: NET_LESSONS, parts: NET_PARTS },
   { id: REKEN_CHAPTER_ID, chapter: REKEN_CHAPTER, lessons: REKEN_LESSONS },
   { id: VERHAAL_CHAPTER_ID, chapter: VERHAAL_CHAPTER, lessons: VERHAAL_LESSONS },
   { id: DIEP_CHAPTER_ID, chapter: DIEP_CHAPTER, lessons: DIEP_LESSONS },

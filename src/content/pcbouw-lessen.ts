@@ -7,6 +7,11 @@ import type { PcLesson, Words } from './pc-lessen';
 
 export const PCB_CHAPTER_ID = 11;
 export const PCB_CHAPTER = { key: String(PCB_CHAPTER_ID), title: ['Pc samenstellen', 'Building a PC'] as Words, sub: ['Zelf een echte pc in elkaar zetten, stap voor stap', 'Put a real PC together yourself, step by step'] as Words, icon: 'tools' };
+/** Twee delen, elk met één mijlpaal (blauwdruk, 14 dec 2026): eerst in elkaar zetten, dan aanzetten en installeren. */
+export const PCB_PARTS: { title: Words; sub: Words; first: string }[] = [
+  { title: ['In elkaar zetten', 'Putting it together'], sub: ['Veilig werken, processor, geheugen, SSD en alles in de kast', 'Working safely, processor, memory, SSD and everything into the case'], first: 'pcb-veilig-beginnen' },
+  { title: ['Aanzetten en installeren', 'Switching on and installing'], sub: ['De eerste keer aan en het besturingssysteem erop', 'The first start and installing the operating system'], first: 'pcb-de-eerste-keer-aan' },
+];
 
 /* ---------- De gegevens van de proefjes ---------- */
 /** Veilig werken: goed of niet doen. */
