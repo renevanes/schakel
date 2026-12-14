@@ -3,6 +3,7 @@
  * met kleine getallen uitrekenen, zodat je elke stap zelf kunt volgen. De rekenregels staan in ai-stap-core.ts.
  */
 import {
+  ANIMALS, CLUES, CLUE_STEPS, CLUE_TH, DAYS, WEIGHT_TH, clueSays, cluesOk, noorCycles, weightRight, weightSays,
   BIKE_INPUTS, BIKE_MODEL, CHANCE_CONTEXT, CHANCE_MAX, CHANCE_START, CHANCE_WORDS, CHECK_CLAIMS, CHECK_SOURCE, FILM_CASES, FILM_GOAL, FILM_INPUTS, FILM_THRESHOLD, FILM_W,
   PIX_SIZE, PIX_TARGET, PLACES, STEP_EXAMPLES, STEP_START, TOKEN_SENTENCES, WFW_START, WFW_STEPS,
   bikeModel, chanceGoal, filmSteps, learnOnce, nearestPlace, net2, pixRows, pixSame, placeDist, shares, sunnyNo, wfwText, type StepState,
@@ -10,6 +11,7 @@ import {
 import type { Words } from './content/pc-lessen';
 import { bars } from './ai-taal';
 import { fmt, stepper } from './ai-motor';
+import { neuronSum } from './ai-core';
 import { icon } from './icons';
 import { lang, t } from './i18n';
 import type { Widget } from './pc';
@@ -251,6 +253,43 @@ export const STAP_WIDGETS: Record<string, Widget> = {
         }
       };
       draw();
+    },
+  },
+  aanwijzingen: {
+    html: () => '<p class="ai-words" role="group" data-clues></p><table class="ai-weigh"><thead><tr><th>' + t('dier') + '</th><th>' + t('som') + '</th><th>' + t('neuron') + '</th><th></th></tr></thead><tbody data-rows></tbody></table><p class="pc-big" data-out role="status"></p>',
+    mount: (root, done) => {
+      const wt = [0, 0, 0, 0];
+      const draw = (focus?: number) => {
+        root.querySelector('[data-clues]')!.innerHTML = CLUES.map((c, i) => '<button type="button" class="chip" data-clue="' + i + '" aria-label="' + w(c) + ', ' + t('gewicht ') + num(wt[i]) + '">' + w(c) + ' <b>' + (wt[i] > 0 ? '+' : '') + num(wt[i]) + '</b></button>').join('');
+        let right = 0;
+        root.querySelector('[data-rows]')!.innerHTML = ANIMALS.map((a) => {
+          const yes = clueSays(wt, a.x), ok = yes === a.cat; if (ok) right++;
+          const parts = a.x.map((v, i) => (v ? num(wt[i]) : '')).filter(Boolean);
+          return '<tr><td>' + w(a.w) + '</td><td>' + (parts.length ? parts.join(' + ').replace(/\+ −/g, '− ') + ' = ' : '') + num(neuronSum(a.x, wt)) + '</td><td>' + (yes ? t('kat') : t('geen kat')) + '</td><td>' + (ok ? '✓' : '✗') + '</td></tr>';
+        }).join('');
+        root.querySelector('[data-out]')!.innerHTML = t('Goed: ') + right + t(' van ') + ANIMALS.length + '. ' + t('Kat vanaf een som van ') + CLUE_TH + '.' + (cluesOk(wt) ? '<br>' + t('Gelukt: snorharen tellen mee en blaffen telt tegen.') : '');
+        if (focus !== undefined) root.querySelector<HTMLElement>('[data-clue="' + focus + '"]')?.focus();
+        if (cluesOk(wt)) done();
+      };
+      root.onclick = (e) => { const b = (e.target as HTMLElement).closest<HTMLElement>('[data-clue]'); if (b) { const i = +b.dataset.clue!; wt[i] = CLUE_STEPS[(CLUE_STEPS.indexOf(wt[i]) + 1) % CLUE_STEPS.length]; draw(i); } };
+      draw();
+    },
+  },
+  weegschaal: {
+    html: () => BIKE_INPUTS.map((n, i) => '<label class="field pc-range"><span>' + t('Gewicht ') + w(n) + ': <b data-show="' + i + '">0</b></span><input type="range" min="-3" max="3" step="1" value="0" data-wt="' + i + '"></label>').join('') +
+      '<table class="ai-weigh"><thead><tr>' + BIKE_INPUTS.map((n) => '<th>' + w(n) + '</th>').join('') + '<th>' + t('som') + '</th><th>Noor</th><th>' + t('neuron') + '</th></tr></thead><tbody data-rows></tbody></table><p class="pc-big" data-out role="status"></p>',
+    mount: (root, done) => {
+      const ins = [0, 1, 2].map((i) => root.querySelector<HTMLInputElement>('[data-wt="' + i + '"]')!);
+      const draw = () => {
+        const wt = ins.map((e) => +e.value);
+        wt.forEach((v, i) => { root.querySelector('[data-show="' + i + '"]')!.textContent = num(v); });
+        root.querySelector('[data-rows]')!.innerHTML = DAYS.map((x) => { const yes = weightSays(wt, x), ok = yes === noorCycles(x);
+          return '<tr class="' + (ok ? '' : 'wrong') + '">' + x.map((v) => '<td>' + v + '</td>').join('') + '<td>' + num(neuronSum(x, wt)) + '</td><td>' + yesNo(noorCycles(x)) + '</td><td>' + yesNo(yes) + (ok ? ' ✓' : ' ✗') + '</td></tr>'; }).join('');
+        const right = weightRight(wt);
+        root.querySelector('[data-out]')!.innerHTML = t('Goed: ') + right + t(' van 8 dagen. Ja vanaf een som van ') + WEIGHT_TH + '.' + (right === 8 ? '<br>' + t('Gelukt: zon en warm tellen mee, en regen remt zo hard dat hij alles tegenhoudt.') : '');
+        if (right === 8) done();
+      };
+      ins.forEach((e) => { e.oninput = draw; }); draw();
     },
   },
 };

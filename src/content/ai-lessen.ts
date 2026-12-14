@@ -637,7 +637,7 @@ const TECH = [
 const MAIN = [
   AI_START, 'ai-verhaal-van-schakelaar-tot-neuron', 'ai-verhaal-jouw-reis',
   AI_FIRST, 'ai-wat-is-ai', 'ai-wat-is-een-model', 'ai-oefenen-en-toetsen', 'ai-slim-en-veilig',
-  'ai-dichtstbijzijnde-buur', 'ai-een-beslisboom', 'ai-een-neuron', 'ai-reken-een-neuron-na', 'ai-leren-van-voorbeelden', 'ai-een-leerstap-van-dichtbij',
+  'ai-dichtstbijzijnde-buur', 'ai-een-beslisboom', 'ai-waarom-neuronen', 'ai-wat-is-een-gewicht', 'ai-een-neuron', 'ai-reken-een-neuron-na', 'ai-leren-van-voorbeelden', 'ai-een-leerstap-van-dichtbij',
   'ai-lagen-van-neuronen', 'ai-een-netwerk-narekenen', 'ai-een-plaatje-is-getallen', 'ai-plaatjes-herkennen', 'ai-een-cijferherkenner',
   'ai-tekst-in-stukjes', 'ai-een-taalmodel', 'ai-woorden-als-plekken', 'ai-van-scores-naar-kansen', 'ai-kiezen-met-temperatuur', 'ai-een-antwoord-woord-voor-woord',
   'ai-geheugen-en-verzinnen', 'ai-een-antwoord-controleren', 'ai-zo-wordt-een-chatbot-gemaakt',
@@ -656,7 +656,7 @@ export const AI_TECH_LESSONS = get(TECH);
 export const AI_LESSONS = [...ALL, ...SOFTWARE_LESSONS];
 
 export const AI_PARTS: { title: Words; sub: Words; first: string }[] = [
-  { title: ['Het verhaal', 'The story'], sub: ['Drie korte lessen zonder spullen: wat AI doet, waar het op draait en je reis', 'Three short lessons without parts: what AI does, what it runs on and your journey'], first: AI_START },
+  { title: ['Wat AI doet', 'What AI does'], sub: ['Drie korte lessen zonder spullen: wat AI doet, waar het op draait en je reis', 'Three short lessons without parts: what AI does, what it runs on and your journey'], first: AI_START },
   { title: ['Eerst proberen en toetsen', 'Try and test first'], sub: ['Voorspel, train en toets met aparte voorbeelden. Controleer de uitkomst en deel geen privégegevens.', 'Predict, train and test with separate examples. Check the result and do not share private data.'], first: AI_FIRST },
   { title: ['Van voorbeelden naar neuronen', 'From examples to neurons'], sub: ['Van de dichtstbijzijnde buur naar gewichten en lagen', 'From nearest neighbours to weights and layers'], first: 'ai-dichtstbijzijnde-buur' },
   { title: ['Herkennen', 'Recognising'], sub: ['Van puntjes en getallen naar lijnen, en leer een netwerk jouw cijfer lezen', 'From dots and numbers to lines, and teach a network to read your digit'], first: 'ai-een-plaatje-is-getallen' },

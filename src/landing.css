@@ -250,20 +250,7 @@
 .route-tab.is-on { color: var(--ink); border-bottom-color: var(--pad, var(--brand)); }
 .pad-route { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
 /* Een hoofdstuk klapt open met zijn lessen (wens Rene, 14 dec 2026). */
-.route-tools { display: flex; justify-content: flex-end; margin: 0 0 8px; }
-.route-fold { border: 0; padding: 0; border-radius: 14px; }
-.route-fold > summary::before { content: none; }
-.route-fold > summary { list-style: none; cursor: pointer; }
-.route-fold > summary::-webkit-details-marker { display: none; }
-.route-fold > summary:focus-visible { outline: 3px solid var(--hl); outline-offset: 2px; }
-.route-fold[open] > summary { border-bottom-left-radius: 0; border-bottom-right-radius: 0; }
-.route-chev { flex: none; align-self: center; display: flex; color: var(--muted); transition: transform .15s; }
-.route-chev .ic { width: 20px; height: 20px; }
-.route-fold[open] .route-chev { transform: rotate(180deg); }
-.route-lessons { padding: 10px; border: 1px solid var(--line); border-top: 0; border-radius: 0 0 14px 14px; background: var(--bg); display: flex; flex-direction: column; gap: 8px; }
-.route-fold > summary.is-now + .route-lessons { border: 2px solid var(--pad, var(--brand)); border-top: 0; }
 .route-open { align-self: flex-start; padding: 4px 2px; font-weight: 600; }
-@media (min-width: 900px) { .route-lessons .lesson-rows { grid-template-columns: 1fr 1fr; } }
 @media (prefers-reduced-motion: reduce) { .route-chev { transition: none; } }
 .route-row { display: flex; gap: 12px; align-items: flex-start; padding: 12px 14px; border-radius: 14px; background: var(--surface); border: 1px solid var(--line); color: var(--ink); text-decoration: none; height: 100%; box-sizing: border-box; }
 .route-row.is-now { border: 2px solid var(--pad, var(--brand)); }
@@ -275,8 +262,6 @@
 .route-top { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; }
 .route-top b { font: 700 1.0625rem/1.25 var(--display); }
 .route-top small { color: var(--muted); white-space: nowrap; }
-.route-ms { display: flex; gap: 6px; align-items: flex-start; font-size: 0.875rem; line-height: 1.35; color: color-mix(in srgb, var(--hl) 70%, var(--ink)); }
-.route-ms .ic { flex: none; width: 16px; height: 16px; margin-top: 1px; }
 .route-sub { font-size: 0.875rem; color: var(--muted); line-height: 1.35; }
 .route-bar { display: block; height: 4px; border-radius: 2px; background: var(--line); overflow: hidden; }
 .route-bar i { display: block; height: 100%; background: var(--pad, var(--brand)); }
@@ -285,14 +270,6 @@
 @media (min-width: 900px) { .chapter-screen { grid-template-columns: minmax(280px, 380px) minmax(0, 1fr); gap: 32px; align-items: start; } }
 .cs-kicker { margin: 0; font-size: 0.8125rem; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
 .cs-main h2 { margin: 0; font-size: 1.25rem; }
-.chapter-ms { display: flex; gap: 12px; align-items: center; padding: 12px; border-radius: 14px; background: var(--hl-soft); border: 2px solid color-mix(in srgb, var(--hl) 55%, transparent); }
-.chapter-ms .ms-pic { flex: none; width: 84px; }
-.chapter-ms .ms-pic > * { width: 100%; height: auto; }
-.ms-body { display: flex; flex-direction: column; gap: 3px; }
-.ms-body small { display: flex; align-items: center; gap: 4px; font-weight: 700; color: color-mix(in srgb, var(--hl) 70%, var(--ink)); }
-.ms-body small .ic { width: 14px; height: 14px; }
-.ms-body b { font: 700 1.0625rem/1.25 var(--display); }
-.ms-note { font-size: 0.875rem; color: var(--muted); }
 .chapter-kit { display: flex; align-items: center; gap: 10px; padding: 12px; border-radius: 12px; background: var(--surface); border: 1px solid var(--line); color: var(--ink); text-decoration: none; }
 .chapter-kit .ic { flex: none; width: 22px; height: 22px; }
 .chapter-kit span:not(.go) { flex: 1; }
@@ -300,15 +277,12 @@
 .lesson-rows { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
 .lesson-row { display: flex; gap: 12px; align-items: flex-start; padding: 12px; border-radius: 12px; background: var(--surface); border: 1px solid var(--line); color: var(--ink); text-decoration: none; }
 .lesson-row.is-next { border: 2px solid var(--pad, var(--brand)); }
-.lesson-row.is-ms:not(.is-next) { border-color: color-mix(in srgb, var(--hl) 55%, transparent); }
 .lesson-row .n { flex: none; width: 34px; height: 34px; border-radius: 50%; background: var(--bg); display: flex; align-items: center; justify-content: center; font: 700 14px var(--display); }
 .lesson-row.done .n { background: var(--ok, #1f7a4d); color: #fff; }
 .lr-t { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 4px; }
 .lr-t b { font-size: 1rem; }
 .lr-t small { color: var(--muted); font-size: 0.875rem; line-height: 1.35; }
 .lr-t .badges { margin: 2px 0 0; }
-.lr-star { flex: none; color: var(--hl); }
-.lr-star .ic { width: 20px; height: 20px; fill: #f5c400; }
 .lesson-rows .later { display: flex; gap: 12px; padding: 12px; color: var(--muted); }
 .chapter-screen .chapter-steps { display: flex; justify-content: space-between; gap: 8px; padding-top: 12px; border-top: 1px solid var(--line); }
 .chapter-screen .chapter-steps a { display: inline-flex; align-items: center; min-height: 44px; }
@@ -340,3 +314,38 @@
 .seg button[aria-pressed="true"] { background: var(--surface); color: var(--ink); box-shadow: 0 1px 2px rgb(0 0 0 / .08); }
 .info-grid .programme-can { grid-template-columns: 1fr; }
 @media (min-width: 900px) { .info-grid { grid-template-columns: 1.3fr 1fr 1fr; } }
+/* Padpagina (keuze Rene, 14 dec 2026, variant A): hoofdstukken links, het gekozen hoofdstuk rechts. Op een telefoon een veegstrook met het hoofdstuk eronder. */
+.path-route { display: grid; gap: 10px; margin-top: 16px; }
+.route-nav .pad-route { margin-bottom: 12px; }
+.route-nav .route-row { width: 100%; text-align: left; font: inherit; cursor: pointer; }
+.route-nav .route-row:focus-visible { outline: 3px solid var(--hl); outline-offset: 2px; }
+.route-nav .route-row.is-on { background: color-mix(in srgb, var(--pad, var(--brand)) 12%, var(--surface)); border: 2px solid var(--pad, var(--brand)); }
+.route-swipe { display: none; margin: 0; font-size: 0.875rem; color: var(--muted); }
+.route-panel { background: var(--bg); border-radius: 16px; padding: 14px; border: 1px solid var(--line); scroll-margin-top: 70px; min-width: 0; }
+.route-panel .chapter-h { margin: 0; }
+.route-panel .cs-kicker { margin: 0; }
+.route-open { align-self: flex-start; padding: 4px 2px; font-weight: 600; }
+.lesson-row.has-thumb { position: relative; }
+.lesson-row.has-thumb .lthumb.wide { width: 96px; height: 60px; }
+.lesson-row.has-thumb .lthumb + .n { position: absolute; left: 6px; top: 6px; width: 22px; height: 22px; font-size: 11px; box-shadow: 0 0 0 2px var(--surface); }
+.lesson-row:not(.is-next):not(:hover) .lthumb .ta, .lesson-row:not(.is-next):not(:hover) .lthumb .ta * { animation: none; }
+@media (max-width: 359px) { .lesson-row.has-thumb .lthumb.wide { width: 72px; height: 48px; } }
+@media (max-width: 899px) {
+  .route-nav { display: flex; gap: 8px; overflow-x: auto; padding: 2px 2px 8px; scroll-snap-type: x mandatory; scroll-behavior: smooth; }
+  .route-nav > h2, .route-nav > .route-hint { display: none; }
+  .route-swipe { display: flex; align-items: center; gap: 4px; }
+  .route-swipe .ic { width: 16px; height: 16px; }
+  .route-nav .pad-route { display: flex; gap: 8px; margin: 0; align-items: flex-start; }
+  .route-nav .route-row { height: auto; }
+  .route-nav .route-top b, .route-nav .route-sub { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; }
+  .route-nav li { flex: none; width: min(240px, 72vw); scroll-snap-align: start; }
+}
+@media (min-width: 900px) {
+  .path-route { grid-template-columns: minmax(300px, 380px) 1fr; align-items: start; }
+  .route-nav { position: sticky; top: 70px; max-height: calc(100vh - 90px); overflow: auto; padding: 2px; }
+  .lesson-row.has-thumb .lthumb.wide { width: 132px; height: 80px; }
+}
+/* Wat je aan het eind van een hoofdstuk kunt: rustig, geen doel op zich (Rene, 14 dec 2026). */
+.chapter-end { margin: 0; display: flex; flex-wrap: wrap; gap: 2px 8px; align-items: baseline; color: var(--muted); }
+.chapter-end small { font-weight: 700; text-transform: uppercase; letter-spacing: .05em; font-size: 0.6875rem; }
+.chapter-end span { color: var(--ink); }

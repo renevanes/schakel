@@ -1832,7 +1832,7 @@ export const nl: Content = {
   parts,
   glossary,
   chapters: [
-    { id: VERHAAL_CHAPTER_ID, title: 'Het verhaal', sub: 'Drie korte lessen zonder spullen: eerst snappen, dan bouwen', icon: 'story' },
+    { id: VERHAAL_CHAPTER_ID, title: 'Wat een computer doet', sub: 'Drie korte lessen zonder spullen: eerst snappen, dan bouwen', icon: 'story' },
     { id: 0, title: 'Voor je begint', sub: 'Leer je spullen en het prikbord kennen', icon: 'box' },
     { id: 1, title: 'Licht', sub: 'Lampjes, knoppen en stroom die zelf schakelt', icon: 'lamp' },
     { id: 2, title: 'Slimme schakelingen', sub: 'Schakelingen die een vraag beantwoorden', icon: 'lock' },
@@ -1851,7 +1851,7 @@ export const nl: Content = {
     { id: 6, title: 'Eigen chips', sub: 'Extra route: bouw zelf wat er in een blokje zit', icon: 'npn' },
     { id: DIEP_CHAPTER_ID, title: 'Nog dieper', sub: 'Extra route: maak zelf een stroomrem, een schakelaar en een relais, en zie hoe een chip ontstaat', icon: 'npn' },
     { id: VAK_CHAPTER_ID, title: 'Vakroute: elektronica en digitale techniek', sub: 'Extra route op Technisch niveau: reken zelf na wat je bouwde, zoals een vakopleiding het leert', icon: 'chip' },
-    ...PAD_VERHALEN.map((v) => ({ id: v.id, title: 'Het verhaal', sub: v.sub[0], icon: 'story' })),
+    ...PAD_VERHALEN.map((v) => ({ id: v.id, title: v.titel[0], sub: v.sub[0], icon: 'story' })),
   ],
   lessons,
 };

@@ -139,6 +139,15 @@ describe('Les x van y', () => {
     const { readFileSync } = await import('node:fs');
     expect(readFileSync('src/shared.ts', 'utf8')).not.toMatch(/'€ '/);
   });
+  /* Rene (14 dec 2026): een mijlpaal is geen doel op zich en geen toets, maar iets moois dat je maakt of begrijpt. */
+  it('maakt van een mijlpaal nooit een toets of examen', async () => {
+    const { PAD_PROGRAMMA } = await import('../src/content/pad-programma');
+    for (const g of Object.values(PAD_PROGRAMMA)) for (const r of g.reis ?? []) {
+      expect(r.titel[0], r.titel[0]).not.toMatch(/\b(toets|toetsen|examen|test|quiz|overhoring)\b/i);
+      expect(r.titel[1], r.titel[1]).not.toMatch(/\b(test|exam|quiz)\b/i);
+      expect(r.titel[0].split(' ').length, r.titel[0] + ' zegt te weinig over wat je maakt').toBeGreaterThan(2);
+    }
+  });
   it('geeft elk pad de blauwdruk: leerdoel, samenvatting, en per hoofdstuk een vraag en één mijlpaal', async () => {
     const { PAD_PROGRAMMA } = await import('../src/content/pad-programma');
     const { KIJK } = await import('../src/paths');

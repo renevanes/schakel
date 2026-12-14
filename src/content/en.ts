@@ -143,7 +143,7 @@ const glossary: Record<string, [string, string | null, string | null, string, st
 
 /** title, sub, soon */
 const chapters: Record<number, [string, string, string[]?]> = {
-  15: ['The story', 'Three short lessons without parts: understand first, then build'],
+  15: ['What a computer does', 'Three short lessons without parts: understand first, then build'],
   0: ['Before you start', 'Get to know your parts and the board'],
   1: ['Light', 'Lights, buttons and current that switches itself'],
   2: ['Smart circuits', 'Circuits that answer a question'],
@@ -162,7 +162,7 @@ const chapters: Record<number, [string, string, string[]?]> = {
   6: ['Own chips', 'Extra route: build what is inside a block yourself'],
   12: ['Even deeper', 'Extra route: make your own brake, switch and relay, and see how a chip is made'],
   18: ['Specialist route: electronics and digital engineering', 'Extra route at Technical level: work out what you built yourself, the way a vocational course teaches it'],
-  ...Object.fromEntries(PAD_VERHALEN.map((v): [number, [string, string]] => [v.id, ['The story', v.sub[1]]])),
+  ...Object.fromEntries(PAD_VERHALEN.map((v): [number, [string, string]] => [v.id, [v.titel[1], v.sub[1]]])),
 };
 
 function need<T>(value: T | undefined, what: string): T {

@@ -1,5 +1,29 @@
 [
   {
+    "version": "0.222",
+    "date": "2026-12-14",
+    "changes": [
+      "Op de padpagina staat bij elk hoofdstuk weer waar het over gaat; wat je aan het eind kunt staat rustig onder Aan het eind, zonder sterren en gele kaart.",
+      "Elke mijlpaal is nu iets dat je maakt of begrijpt, zoals Een computer die 0 en 1 leert herkennen in plaats van Mijn eerste toets."
+    ]
+  },
+  {
+    "version": "0.221",
+    "date": "2026-12-14",
+    "changes": [
+      "Hoe AI werkt: twee nieuwe lessen vóór Een neuron, Waarom neuronen? en Wat is een gewicht?, die stap voor stap uitleggen wat neuronen en gewichten zijn en waarvoor ze dienen, met voorbeelden, tekeningen en een proefje."
+    ]
+  },
+  {
+    "version": "0.220",
+    "date": "2026-12-14",
+    "changes": [
+      "De padpagina toont alle hoofdstukken met hun mijlpaal naast het gekozen hoofdstuk, met al zijn lessen en een plaatje bij elke les.",
+      "Op de telefoon veeg je door de hoofdstukken en zie je het gekozen hoofdstuk eronder.",
+      "Het eerste hoofdstuk van elk pad heet niet meer Het verhaal maar zegt waar het over gaat, zoals Wat een computer doet."
+    ]
+  },
+  {
     "version": "0.219",
     "date": "2026-12-14",
     "changes": [
