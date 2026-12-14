@@ -1542,3 +1542,5 @@ a.phase { text-decoration: none; }
 }
 [data-teaser-auto] .teaser-pause[hidden] { display: none; }
 [data-teaser-auto] .teaser-pause .ic { width: 17px; height: 17px; }
+/* Voorlezen: de zin die je hoort, in een zachte kleur (speech.ts). */
+::highlight(schakel-voorlezen) { background-color: color-mix(in srgb, var(--brand) 24%, transparent); color: inherit; }
