@@ -3,7 +3,7 @@ import { createStats } from '../buddy/src/bezoek.ts';
 
 const s = createStats({ token: process.env.CLOUDFLARE_API_TOKEN ?? '', accountId: process.env.CLOUDFLARE_ACCOUNT_ID ?? '', siteTag: process.env.SITE_TAG ?? '' });
 console.log(`::notice title=week::${JSON.stringify(await s.week())}`);
-for (const d of [1, 7, 14, 31]) {
+for (const d of [7, 31]) {
   try {
     const detail = await s.detail(d);
     console.log(`::notice title=detail ${d}::${JSON.stringify({ ...detail, perDag: detail.perDag.filter((x) => x.bezoeken) })}`);
