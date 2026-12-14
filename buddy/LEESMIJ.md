@@ -37,6 +37,9 @@ Alle platforms gebruiken dezelfde namen.
 | --- | --- | --- |
 | `ANTHROPIC_API_KEY` | geheim | Sleutel van de Claude API (console.anthropic.com → API keys). |
 | `BEHEER_SLEUTEL` | geheim | Zelfgekozen lange sleutel voor de chatanalyse in Beheer. |
+| `CF_ANALYSE_SLEUTEL` | geheim | Cloudflare-sleutel die Account Analytics mag lezen, voor de bezoekcijfers (`/bezoek` en `/beheer/bezoek`). Maatje uitrollen zet hier `CLOUDFLARE_API_TOKEN` in. |
+| `CF_ACCOUNT_ID` | geheim | Account-id bij Cloudflare. Maatje uitrollen zet hier `CLOUDFLARE_ACCOUNT_ID` in. |
+| `SITE_TAG` | instelling | Site-tag van Schakel in Web Analytics. Zonder deze drie geeft de server geen bezoekcijfers. |
 | `SITE_URL` | instelling | Adres van de site, standaard `https://renevanes.github.io/schakel/`. |
 | `HERKOMSTEN` | instelling | Sites die de chat mogen gebruiken, met komma's. Standaard de site en de Android-app. |
 | `MODEL` | instelling | Model voor de chat, standaard `claude-opus-5-5`. Goedkoper: `claude-sonnet-5-5` of `claude-haiku-5-5`. |

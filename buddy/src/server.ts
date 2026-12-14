@@ -9,6 +9,7 @@ import {
   readReport, sameSecret, scrub, systemPrompt, type ChatRow, type Lang,
 } from './logic.ts';
 import { createAccounts } from './accounts.ts';
+import { createStats, statsReady, type StatsConfig } from './bezoek.ts';
 import { PROGRAM_SCHEMA, programMessage, programPrompt, readProgramAnswer, readProgramRequest } from './program.ts';
 import { MODERATION_PROMPT, MODERATION_SCHEMA, createGallery, readVerdict, type Moderate } from './gallery.ts';
 
@@ -30,6 +31,8 @@ export interface Config {
   keepDays: number;
   maxPerDay: number;
   perMinute: number;
+  /** Bezoekcijfers uit Cloudflare Web Analytics (bezoek.ts). Leeg: geen cijfers. */
+  stats: StatsConfig;
 }
 
 /** Leest de instellingen uit omgevingsvariabelen. Elk platform geeft ze zo door, met dezelfde namen. */
@@ -47,6 +50,7 @@ export function configFrom(env: Record<string, unknown>): Config {
     keepDays: n('BEWAARDAGEN', 90),
     maxPerDay: n('MAX_PER_DAG', 2000),
     perMinute: n('PER_MINUUT', 8),
+    stats: { token: s('CF_ANALYSE_SLEUTEL'), accountId: s('CF_ACCOUNT_ID'), siteTag: s('SITE_TAG') },
   };
 }
 
@@ -70,6 +74,7 @@ export function createServer(p: Platform) {
   const knowledge = new Map<Lang, { text: string; at: number }>();
   const hits = new Map<string, number[]>();
   let client: Anthropic | undefined;
+  const stats = createStats(config.stats, get);
   const claude = () => (client ??= new Anthropic({ apiKey: config.apiKey, fetch: get }));
 
   async function siteKnowledge(lang: Lang): Promise<string> {
@@ -226,6 +231,10 @@ export function createServer(p: Platform) {
       await db.run('INSERT INTO analyses (id, tijd, dagen, aantal, rapport) VALUES (?, ?, ?, ?, ?)', [id, tijd, d, worries.length, JSON.stringify(report)]);
       return json({ id, tijd, dagen: d, aantal: worries.length, rapport: report }, 200, origin);
     }
+    if (url.pathname === '/beheer/bezoek' && req.method === 'GET') {
+      if (!statsReady(config.stats)) return json({ fout: 'geen-statistiek' }, 503, origin);
+      return json(await stats.detail(days(url)), 200, origin);
+    }
     if (url.pathname === '/beheer/galerij' && req.method === 'GET') return json({ inzendingen: await gallery(origin).overview() }, 200, origin);
     const pick = url.pathname.match(/^\/beheer\/galerij\/([0-9a-f-]{36})\/(publiceren|verwijderen)$/);
     if (pick && req.method === 'POST') {
@@ -252,6 +261,10 @@ export function createServer(p: Platform) {
         if (url.pathname === '/' && req.method === 'GET') return json({ naam: 'schakel-maatje', ok: true }, 200, origin);
         if (url.pathname === '/chat' && req.method === 'POST') return await chat(req, origin, sender);
         if (url.pathname === '/programma' && req.method === 'POST') return await program(req, origin, sender);
+        if (url.pathname === '/bezoek' && req.method === 'GET') {
+          if (!statsReady(config.stats)) return json({ fout: 'geen-statistiek' }, 503, origin);
+          return json(await stats.week(), 200, origin);
+        }
         if (url.pathname === '/oordeel' && req.method === 'POST') return await verdict(req, origin);
         if (url.pathname.startsWith('/beheer/')) return await admin(req, url, origin);
         if (url.pathname === '/account' || url.pathname.startsWith('/account/')) {

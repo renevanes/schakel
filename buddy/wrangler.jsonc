@@ -22,6 +22,8 @@
     "MODEL": "claude-opus-5-5",
     "ANALYSE_MODEL": "claude-opus-5-5",
     "BEWAARDAGEN": "90",
-    "MAX_PER_DAG": "2000"
+    "MAX_PER_DAG": "2000",
+    // Web Analytics van renevanes.github.io (niet geheim). De sleutel staat als geheim CF_ANALYSE_SLEUTEL.
+    "SITE_TAG": "1124f506eb9641b1b6eef54b70ac67d5"
   }
 }
