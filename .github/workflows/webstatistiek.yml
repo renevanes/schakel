@@ -1,0 +1,44 @@
+# Zet Cloudflare Web Analytics (bezoekers tellen zonder cookies) aan voor renevanes.github.io.
+# Maakt de site aan als die er nog niet is en meldt de token voor src/statistiek-config.json.
+# Draait met de hand via Run workflow, en als dit bestand verandert.
+name: Webstatistiek aanzetten
+
+on:
+  push:
+    paths: ['.github/workflows/webstatistiek.yml']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  aanzetten:
+    name: Site bij Cloudflare
+    runs-on: ubuntu-latest
+    env:
+      CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+      CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+      HOST: renevanes.github.io
+    steps:
+      - name: Site zoeken of aanmaken
+        run: |
+          if [ -z "$CLOUDFLARE_API_TOKEN" ] || [ -z "$CLOUDFLARE_ACCOUNT_ID" ]; then
+            echo "::warning::Geheimen CLOUDFLARE_API_TOKEN en CLOUDFLARE_ACCOUNT_ID ontbreken."; exit 0
+          fi
+          api="https://api.cloudflare.com/client/v4/accounts/$CLOUDFLARE_ACCOUNT_ID/rum/site_info"
+          auth="Authorization: Bearer $CLOUDFLARE_API_TOKEN"
+          list=$(curl -sS -H "$auth" "$api/list?per_page=100")
+          if [ "$(echo "$list" | jq -r '.success')" != "true" ]; then
+            echo "::error::Lijst ophalen lukt niet: $(echo "$list" | jq -c '.errors')"; exit 1
+          fi
+          site=$(echo "$list" | jq -c --arg h "$HOST" '[.result[] | select(.ruleset.zone_name == $h or .host == $h)][0] // empty')
+          if [ -z "$site" ]; then
+            made=$(curl -sS -X POST -H "$auth" -H 'Content-Type: application/json' "$api" --data "{\"host\":\"$HOST\",\"auto_install\":false}")
+            if [ "$(echo "$made" | jq -r '.success')" != "true" ]; then
+              echo "::error::Aanmaken lukt niet: $(echo "$made" | jq -c '.errors')"; exit 1
+            fi
+            site=$(echo "$made" | jq -c '.result')
+            echo "::notice::Site $HOST aangemaakt."
+          fi
+          echo "::notice title=token::$(echo "$site" | jq -r '.site_token')"
+          echo "::notice title=site_tag::$(echo "$site" | jq -r '.site_tag')"
