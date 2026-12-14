@@ -36,6 +36,7 @@ import { highlightMotion, motionMark, motionSnapshot } from './learning-motion';
 import { accountsOn } from './schakel-account';
 import { reactionsTile } from './reacties';
 import { countMe, setCountMe, statsOn } from './statistiek';
+import { weekLine } from './admin-bezoek';
 
 const chapterLessons = (id: number) => C.lessons.filter((l) => l.chapter === id);
 const copy = (text: string, msg: HTMLElement, box: HTMLTextAreaElement, ok: string): void => {
@@ -768,7 +769,7 @@ export function renderMore(): void {
 
 export function renderAbout(): void {
   const first = orderList(C, chapterLessons(1).map((l) => l.slug)).reduce((s, l) => s + (C.parts[l.id].price ?? 0) * l.n, 0);
-  view.innerHTML = '<section class="stack"><h1>' + t('Over Schakel') + '</h1><p class="lead">' + t('Schakel is een leerplatform waarmee je zelf een computer leert bouwen, vanaf het allereerste lampje.') + '</p></section>' +
+  view.innerHTML = '<section class="stack"><h1>' + t('Over Schakel') + '</h1><p class="lead">' + t('Schakel is een leerplatform waarmee je zelf een computer leert bouwen, vanaf het allereerste lampje.') + '</p><p class="note" id="visits-week" hidden></p></section>' +
     '<section class="card stack"><h2>' + t('Voor wie') + '</h2><p>' + t('Voor iedereen die wil weten wat er in een computer gebeurt en hoe AI leert. Je kiest zelf hoeveel uitleg je wilt, van gewone woorden tot formules. De eerste hoofdstukken lukken met een beetje hulp; voor de complete computer is geduld nodig.') + '</p></section>' +
     '<section class="card stack"><h2>' + t('Hoe lessen gecontroleerd worden') + '</h2><p>' + t('Elke schakeling wordt automatisch nagerekend: of alles goed verbonden is, of er geen kortsluiting in zit en of de lampjes doen wat de les belooft. De lessen zijn nog niet allemaal met echte onderdelen nagebouwd. Daarom heet deze versie bèta. Versie 1.0 komt als elke les echt gebouwd en getest is.') + '</p></section>' +
     '<section class="card stack"><h2>' + t('Je gegevens') + '</h2><p>' + t('Gastprofielen en bouwprofielen op dit toestel bewaren je werk in deze browser. Kies je Google-login, dan verzorgt Google de aanmelding. Met een reservekopie bewaar je zelf geselecteerde voortgang bij je account.') + '</p><p>' + t('Reageren gaat via GitHub Discussions. Het reactievak van giscus laadt pas als je op Toon reacties tikt; daarna gelden de regels van GitHub en giscus.') + '</p>' + (accountsOn ? '<p>' + t('Met een Schakel-account bewaart de server van Schakel alleen een gebruikersnaam, de bijnamen van de bouwers en hun voortgang. Geen e-mail en geen echte namen. Wachtwoorden en codes staan er alleen onleesbaar gemaakt in (als hash). Je kunt alles downloaden en het account zelf verwijderen. Een account dat twee jaar niet gebruikt is, gaat vanzelf weg.') + '</p>' : '') +
@@ -785,6 +786,7 @@ export function renderAbout(): void {
     ] as const).map(([q, a]) => '<details><summary>' + q + '</summary><p>' + a + '</p></details>').join('') + '</section>' +
     '<section class="card stack"><h2>' + t('Open broncode') + '</h2><p>' + t('De code en alle lessen zijn openbaar onder de MIT-licentie, copyright ESAPE Holding BV. Zie je een fout of heb je een idee? Meld het op ') + '<a href="https://github.com/renevanes/schakel/issues" target="_blank" rel="noopener">' + t('GitHub') + '</a>.</p><p class="note">' + t('Versie ') + VERSION + ' · <a href="#nieuw">' + t('Wat is er nieuw') + '</a></p></section>';
   view.onchange = (e) => { const el = e.target as HTMLInputElement; if (el.id === 'stats-off') setCountMe(!el.checked); };
+  void weekLine(document.getElementById('visits-week')!);
 }
 
 export function renderNews(): void {

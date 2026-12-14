@@ -54,10 +54,9 @@ jobs:
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
           BEHEER_SLEUTEL: ${{ secrets.MAATJE_BEHEER_SLEUTEL }}
         run: |
-          if [ -n "$ANTHROPIC_API_KEY" ] && [ -n "$BEHEER_SLEUTEL" ]; then
-            jq -n --arg a "$ANTHROPIC_API_KEY" --arg b "$BEHEER_SLEUTEL" '{ANTHROPIC_API_KEY: $a, BEHEER_SLEUTEL: $b}' > "$RUNNER_TEMP/geheimen.json"
-            npx wrangler secret bulk "$RUNNER_TEMP/geheimen.json"
-            rm "$RUNNER_TEMP/geheimen.json"
-          else
-            echo "::notice::Geheimen ANTHROPIC_API_KEY of MAATJE_BEHEER_SLEUTEL staan niet in GitHub; de Worker houdt de geheimen die hij al had."
-          fi
+          # Alleen geheimen die in GitHub staan; de rest houdt de Worker zoals hij was.
+          # CF_ANALYSE_SLEUTEL en CF_ACCOUNT_ID laten de Worker de bezoekcijfers lezen (src/bezoek.ts).
+          jq -n --arg a "$ANTHROPIC_API_KEY" --arg b "$BEHEER_SLEUTEL" --arg c "$CLOUDFLARE_API_TOKEN" --arg d "$CLOUDFLARE_ACCOUNT_ID" \
+            '{ANTHROPIC_API_KEY: $a, BEHEER_SLEUTEL: $b, CF_ANALYSE_SLEUTEL: $c, CF_ACCOUNT_ID: $d} | with_entries(select(.value != ""))' > "$RUNNER_TEMP/geheimen.json"
+          npx wrangler secret bulk "$RUNNER_TEMP/geheimen.json"
+          rm "$RUNNER_TEMP/geheimen.json"
