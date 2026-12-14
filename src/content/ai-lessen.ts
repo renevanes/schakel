@@ -8,6 +8,7 @@ import { AI_NIVEAUS } from './ai-niveaus';
 import { AI_START, AI_VERHAAL_LESSONS } from './ai-verhaal';
 import { AI_OMJEHEEN_LESSONS } from './ai-omjeheen';
 import { AI_STAP_LESSONS } from './ai-stap-lessen';
+import { AI_VAK_LESSONS } from './ai-vak-lessen';
 import { AI_VERDIEPING } from './ai-verdieping';
 export { AI_START };
 
@@ -18,7 +19,7 @@ export const AI_CHAPTER = { key: String(AI_CHAPTER_ID), title: ['Hoe AI werkt', 
 export const SOFTWARE_CHAPTER_ID = 16;
 export const SOFTWARE_CHAPTER = { key: String(SOFTWARE_CHAPTER_ID), title: ['Van computer tot software', 'From computer to software'] as Words, sub: ['Extra route: hoe een vertaalprogramma en een besturingssysteem werken', 'Extra route: how a translator program and operating system work'] as Words, icon: 'computer' };
 export const AI_TECH_CHAPTER_ID = 17;
-export const AI_TECH_CHAPTER = { key: String(AI_TECH_CHAPTER_ID), title: ['Onder de motorkap van AI', 'Under the hood of AI'] as Words, sub: ['Extra route: van rekenen met fouten tot aandacht in een taalmodel', 'Extra route: from measuring mistakes to attention in a language model'] as Words, icon: 'brain' };
+export const AI_TECH_CHAPTER = { key: String(AI_TECH_CHAPTER_ID), title: ['Onder de motorkap van AI', 'Under the hood of AI'] as Words, sub: ['Extra route: van rekenen met fouten tot aandacht in een taalmodel, met een vakroute door de wiskunde onder AI', 'Extra route: from measuring mistakes to attention in a language model, with a specialist route through the maths under AI'] as Words, icon: 'brain' };
 
 export const SOFTWARE_LESSONS: PcLesson[] = [
   {
@@ -630,6 +631,7 @@ const TECH = [
   'ai-terugrekenen', 'ai-rijen-getallen-en-videokaarten', 'ai-een-filter-dat-schuift',
   'ai-woorden-als-getallen', 'ai-aandacht', 'ai-het-transformerblok', 'ai-hoe-groot-is-een-model',
   'ai-leren-met-beloning', 'ai-plaatjes-maken-uit-ruis', 'ai-ai-laat-programmeren',
+  'ai-vak-rekenen-met-rijen-en-tabellen', 'ai-vak-helling-en-leren', 'ai-vak-kansen-en-verlies',
 ];
 const MAIN = [
   AI_START, 'ai-verhaal-van-schakelaar-tot-neuron', 'ai-verhaal-jouw-reis',
@@ -643,7 +645,7 @@ const MAIN = [
 ];
 /* Teksten per niveau uit ai-niveaus.ts; wat hier al staat, wint. */
 for (const l of AI_CONTENT) for (const [i, lv] of Object.entries(AI_NIVEAUS[l.slug] ?? {})) { const c = l.cards[+i]; if (c) c.levels = { ...lv, ...c.levels }; }
-const ALL = [...AI_VERHAAL_LESSONS, ...AI_CONTENT, ...AI_STAP_LESSONS, ...AI_OMJEHEEN_LESSONS];
+const ALL = [...AI_VERHAAL_LESSONS, ...AI_CONTENT, ...AI_STAP_LESSONS, ...AI_OMJEHEEN_LESSONS, ...AI_VAK_LESSONS];
 /* Extra uitlegkaarten (keuze Rene, 14 dec 2026): achter de kaarten die er al waren. */
 for (const l of ALL) l.cards.push(...(AI_VERDIEPING[l.slug] ?? []));
 const get = (slugs: string[]): PcLesson[] => slugs.map((slug) => ALL.find((l) => l.slug === slug)!);
@@ -664,6 +666,7 @@ export const AI_PARTS: { title: Words; sub: Words; first: string }[] = [
 export const AI_TECH_PARTS: typeof AI_PARTS = [
   { title: ['Hoe een netwerk leert', 'How a network learns'], sub: ['Van fout en leersnelheid naar lagen, filters en terugrekenen', 'From errors and learning rates to layers, filters and backpropagation'], first: 'ai-hoe-fout-is-fout' },
   { title: ['Grote modellen, andere toepassingen', 'Large models, other applications'], sub: ['Aandacht, blokken, modelgrootte, beloning en beeld', 'Attention, blocks, model size, reward and images'], first: 'ai-woorden-als-getallen' },
+  { title: ['Vakroute: de wiskunde onder AI', 'Specialist route: the maths under AI'], sub: ['Op Technisch niveau: rijen en tabellen, hellingen, kansen en verlies, zoals een opleiding het geeft', 'At Technical level: rows and tables, slopes, probabilities and loss, the way a course teaches it'], first: 'ai-vak-rekenen-met-rijen-en-tabellen' },
 ];
 
 export const findAiLesson = (slug: string): PcLesson | undefined => AI_LESSONS.find((l) => l.slug === slug);

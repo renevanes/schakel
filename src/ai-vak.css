@@ -1,0 +1,11 @@
+/* Hoe AI werkt, vakroute: de proefjes. */
+.aivak-valley { display: block; width: min(100%, 320px); margin: 6px 0; }
+.aivak-valley .curve { fill: none; stroke: var(--brand); stroke-width: 3; }
+.aivak-valley .ball { fill: #e0a100; stroke: #6b4e00; stroke-width: 2; }
+.aivak-valley .tick { stroke: #6b7580; stroke-width: 2; }
+.aivak-valley .lbl { font: 600 11px/1 var(--body); text-anchor: middle; fill: currentColor; }
+.aivak-bars { display: grid; gap: 6px; max-width: 420px; margin: 8px 0; }
+.aivak-bar { position: relative; display: block; height: 28px; border-radius: 6px; background: var(--hl-soft, #eef2f6); overflow: hidden; }
+.aivak-bar i { position: absolute; inset: 0 auto 0 0; background: #c9d6e6; }
+.aivak-bar.right i { background: #9ed49a; }
+.aivak-bar b { position: relative; padding-left: 10px; font: 600 14px/28px var(--body); color: #1b222b; }
