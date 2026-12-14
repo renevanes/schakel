@@ -17,3 +17,12 @@
 .aivak-cell { display: grid; place-items: center; height: 30px; border: 1px solid var(--line); border-radius: 4px; font: 600 14px/1 var(--body); background: #fff; color: #1b222b; }
 .aivak-grid.g3 .aivak-cell { height: 44px; padding: 0; min-height: 0; }
 .aivak-cell.on { background: #ffe1a6; } .aivak-cell.neg { background: #cfe3ff; }
+.aivak-mails { display: block; width: min(100%, 360px); margin: 6px 0; }
+.aivak-mails .spam { fill: #e57373; stroke: #8e2a2a; stroke-width: 1.5; }
+.aivak-mails .ham { fill: #cfd6de; stroke: #6b7580; stroke-width: 1.5; }
+.aivak-mails .zone { fill: #ffe1a6; opacity: .45; }
+.aivak-mails .cut { stroke: #1b222b; stroke-width: 2; }
+.aivak-mails .tick { stroke: #6b7580; stroke-width: 1; }
+.aivak-mails .lbl { font: 600 11px/1 var(--body); text-anchor: middle; fill: currentColor; }
+.aivak-conf { border-collapse: collapse; margin: 6px 0; }
+.aivak-conf th, .aivak-conf td { border: 1px solid var(--line); padding: 4px 12px; text-align: center; }

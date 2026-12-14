@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { AI_VAK_LESSONS } from '../src/content/ai-vak-lessen';
 import { AI_TECH_LESSONS } from '../src/content/ai-lessen';
-import { ATT_Q, LINE_IMG, TINY_START, attOk, attend, convParams, convSize, convolve, kernelOk, tinyPass, tinyStep, MATRIX_START, MATRIX_W, VALLEY_START, chainSlope, crossEntropy, descend, dot, layerParams, lossOk, matVec, matrixOk, mse, relu, scoreSlopes, softmax, valleyLoss, valleyOk } from '../src/ai-vak-core';
+import { confusion, evalOk, stdErr, ATT_Q, LINE_IMG, TINY_START, attOk, attend, convParams, convSize, convolve, kernelOk, tinyPass, tinyStep, MATRIX_START, MATRIX_W, VALLEY_START, chainSlope, crossEntropy, descend, dot, layerParams, lossOk, matVec, matrixOk, mse, relu, scoreSlopes, softmax, valleyLoss, valleyOk } from '../src/ai-vak-core';
 
 describe('vakroute Hoe AI werkt', () => {
   it('staat achteraan in Onder de motorkap, met niveauteksten op elke kaart', () => {
@@ -13,6 +13,16 @@ describe('vakroute Hoe AI werkt', () => {
   });
   it('rekent de voorbeelden uit de kaarten goed uit', () => {
     expect(dot([2, 0, 1], [1, 3, 2])).toBe(4);
+    const c = confusion(0.5);
+    expect([c.tp, c.fp, c.fn, c.tn]).toEqual([8, 3, 1, 8]);
+    expect(c.precision).toBeCloseTo(0.73, 2);
+    expect(c.recall).toBeCloseTo(0.89, 2);
+    expect(c.f1).toBeCloseTo(0.8, 2);
+    expect(evalOk(0.5)).toBe(true);
+    expect(evalOk(0.8)).toBe(false);
+    expect(evalOk(0.3)).toBe(false);
+    expect(stdErr(0.9, 100)).toBeCloseTo(0.03, 3);
+    expect(2 * stdErr(0.9, 10000)).toBeCloseTo(0.006, 3);
     expect(matVec(MATRIX_W, MATRIX_START)).toEqual([7, -1]);
     expect(relu([7, -1])).toEqual([7, 0]);
     expect(matrixOk(MATRIX_START)).toBe(false);

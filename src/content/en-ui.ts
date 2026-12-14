@@ -1,5 +1,17 @@
 /** Engelse schermteksten. De sleutel is de Nederlandse brontekst uit de code; zie src/i18n.ts. */
 export const ui: Record<string, string> = {
+  "Drempel:": "Threshold:",
+  "echt spam": "real spam",
+  "gewoon": "ordinary",
+  "spam vanaf hier": "spam from here",
+  "gemeld": "flagged",
+  "doorgelaten": "let through",
+  "Vangst: ": "Recall: ",
+  "precisie: ": "precision: ",
+  "Procent goed: ": "Percent right: ",
+  "Gelukt: bijna alle spam gevangen, met weinig vals alarm.": "Done: almost all spam caught, with few false alarms.",
+  "Je mist te veel spam: zet de drempel lager.": "You miss too much spam: set the threshold lower.",
+  "Te veel vals alarm: zet de drempel hoger.": "Too many false alarms: set the threshold higher.",
   "Stroomrem in kΩ:": "Brake in kΩ:",
   "Condensator in µF": "Capacitor in µF",
   "Kies de condensator in microfarad (µF).": "Choose the capacitor in microfarads (µF).",
