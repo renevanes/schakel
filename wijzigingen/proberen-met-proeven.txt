@@ -1,4 +1,0 @@
-Proberen gaat nu stap voor stap: elke les heeft twee tot vier kleine proeven, met wat je doet, wat je ziet en waarom het zo werkt.
-Bij elke proef laat Laat het zien de proef voor je zien, en de knop die je moet omzetten licht op.
-Bij de optellessen toont de tekening de som onder elkaar, zoals op papier, met de enen die doorschuiven.
-De uitkomstlampjes staan nu in dezelfde volgorde als de vakjes, met de grootste waarde links.
