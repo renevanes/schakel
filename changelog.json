@@ -1,5 +1,12 @@
 [
   {
+    "version": "0.214",
+    "date": "2026-12-14",
+    "changes": [
+      "Vakroute Hoe AI werkt: nieuwe les op Technisch niveau over een model eerlijk meten, met precisie, vangst, drempel en foutmarge, tekeningen, een proefje en vragen."
+    ]
+  },
+  {
     "version": "0.213",
     "date": "2026-12-14",
     "changes": [
