@@ -5,7 +5,7 @@ name: Webstatistiek aanzetten
 
 on:
   push:
-    paths: ['.github/workflows/webstatistiek.yml']
+    paths: ['.github/workflows/webstatistiek.yml', 'buddy/src/bezoek.ts', 'scripts/bezoek-proef.ts']
   workflow_dispatch:
 
 permissions:
@@ -43,11 +43,12 @@ jobs:
           fi
           echo "::notice title=token::$(echo "$site" | jq -r '.site_token')"
           echo "::notice title=site_tag::$(echo "$site" | jq -r '.site_tag')"
-      - name: Mag de sleutel de cijfers lezen?
-        run: |
-          [ -z "$CLOUDFLARE_API_TOKEN" ] && exit 0
-          since=$(date -u -d '7 days ago' +%Y-%m-%dT%H:%M:%SZ)
-          q='query($a:String!,$s:Time!){viewer{accounts(filter:{accountTag:$a}){rumPageloadEventsAdaptiveGroups(limit:10,filter:{datetime_geq:$s},orderBy:[count_DESC]){count sum{visits} dimensions{requestHost}}}}}'
-          body=$(jq -n --arg q "$q" --arg a "$CLOUDFLARE_ACCOUNT_ID" --arg s "$since" '{query:$q,variables:{a:$a,s:$s}}')
-          res=$(curl -sS -X POST -H "Authorization: Bearer $CLOUDFLARE_API_TOKEN" -H 'Content-Type: application/json' https://api.cloudflare.com/client/v4/graphql --data "$body")
-          echo "::notice title=graphql::$(echo "$res" | jq -c '{errors: (.errors // [] | map(.message)), data: .data.viewer.accounts[0].rumPageloadEventsAdaptiveGroups}')"
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: lts/*
+      - name: Bezoekcijfers ophalen zoals de chatserver
+        if: env.CLOUDFLARE_API_TOKEN != ''
+        env:
+          SITE_TAG: 1124f506eb9641b1b6eef54b70ac67d5
+        run: node --experimental-strip-types scripts/bezoek-proef.ts
