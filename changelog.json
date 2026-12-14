@@ -1,5 +1,12 @@
 [
   {
+    "version": "0.221",
+    "date": "2026-12-14",
+    "changes": [
+      "Hoe AI werkt: twee nieuwe lessen vóór Een neuron, Waarom neuronen? en Wat is een gewicht?, die stap voor stap uitleggen wat neuronen en gewichten zijn en waarvoor ze dienen, met voorbeelden, tekeningen en een proefje."
+    ]
+  },
+  {
     "version": "0.220",
     "date": "2026-12-14",
     "changes": [
