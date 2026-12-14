@@ -5,6 +5,7 @@
  * Teksten staan als [Nederlands, Engels], net als in pc-lessen.ts.
  */
 import type { PcLesson, Words } from './pc-lessen';
+import { KIJK_VERDIEPING } from './kijk-verdieping';
 
 export const VERHAAL_CHAPTER_ID = 15;
 export const VERHAAL_CHAPTER = { key: String(VERHAAL_CHAPTER_ID), title: ['Het verhaal', 'The story'] as Words, sub: ['Drie korte lessen zonder spullen: eerst snappen, dan bouwen', 'Three short lessons without parts: understand first, then build'] as Words, icon: 'story' };
@@ -74,3 +75,5 @@ export const VERHAAL_LESSONS: PcLesson[] = [
     ],
   },
 ];
+
+for (const l of VERHAAL_LESSONS) l.cards.push(...(KIJK_VERDIEPING[l.slug] ?? []));

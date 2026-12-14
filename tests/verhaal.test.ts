@@ -18,7 +18,8 @@ describe('Het verhaal: het begin van Computer bouwen', () => {
     expect(VERHAAL_LESSONS).toHaveLength(3);
     for (const l of VERHAAL_LESSONS) {
       expect(l.slug).toMatch(/^verhaal-/);
-      expect(l.cards.length).toBe(3);
+      expect(l.cards.length).toBeGreaterThanOrEqual(3);
+      expect(l.cards.length).toBeLessThanOrEqual(5);
       expect(l.quiz.length).toBeGreaterThanOrEqual(3);
       expect(l.make).toBeUndefined();
       for (const qq of l.quiz) expect(qq.a).toBe(0);

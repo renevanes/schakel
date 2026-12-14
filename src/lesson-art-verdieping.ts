@@ -1,5 +1,5 @@
 /**
- * Tekeningen bij de extra uitlegkaarten van Hoe AI werkt (content/ai-verdieping.ts). Ze komen achter de tekeningen
+ * Tekeningen bij de extra uitlegkaarten van Hoe AI werkt (content/ai-verdieping.ts) en van de kijklessen van Computer bouwen (content/kijk-verdieping.ts). Ze komen achter de tekeningen
  * die de les al had, net als de kaarten zelf.
  */
 import { tx } from './term-art';
@@ -186,5 +186,62 @@ export const AI_VERDIEPING_ART: Record<string, Art[]> = {
       tx(180, 26, L('toets 2/3', 'test 2/3'), 'mid tiny') + dot(160, 52, 'neuron fire', 7) + dot(180, 52, 'neuron fire', 7) + '<circle cx="200" cy="52" r="7" class="w hot"/>' + tx(180, 92, L('○ werd ✕', '○ became ✕'), 'mid small')],
     [['Vertel iemand wat je data is, hoe je toetste en waar het netwerk zich vergist.', 'Tell someone what your data is, how you tested and where the network gets it wrong.'],
       face(40, 60, 20) + '<rect x="70" y="24" width="150" height="72" rx="10" class="bubble"/>' + [L('data', 'data'), L('toets', 'test'), L('zwakke plek', 'weak spot')].map((w, i) => tx(145, 46 + i * 20, w, 'mid tiny')).join('')],
+  ],
+  /* ---------- Computer bouwen: Het verhaal en Van jouw computer naar je laptop (content/kijk-verdieping.ts) ---------- */
+  'verhaal-wat-doet-een-computer': [
+    [['J is 74 en A is 65: twee rijen van acht lampjes.', 'H is 72 and i is 105: two rows of eight lights.'],
+      (lang === 'en' ? [['H', '72', '01001000'], ['i', '105', '01101001']] : [['J', '74', '01001010'], ['A', '65', '01000001']]).map(([c, n, b], i) =>
+        tx(20, 50 + i * 40, c, 'mid small') + tx(50, 50 + i * 40, n, 'mid tiny') + [...b].map((x, j) => dot(80 + j * 20, 46 + i * 40, x === '1' ? 'hot' : 'neuron', 7)).join('')).join('')],
+    [['Geel is 255 rood, 255 groen en 0 blauw.', 'Yellow is 255 red, 255 green and 0 blue.'],
+      grid(14, 24, ['1111', '1101', '1111', '1011'], 18) + arrow(96, 58, 118, 58) + bar(126, 70, '255', true, 26) + bar(162, 70, '255', true, 26) + bar(198, 2, '0', false, 26) + tx(139, 22, L('rood', 'red'), 'mid tiny') + tx(175, 22, L('groen', 'green'), 'mid tiny') + tx(211, 22, L('blauw', 'blue'), 'mid tiny')],
+  ],
+  'verhaal-schakelaartjes': [
+    [['Knop aan: het rondje is dicht en het lampje brandt.', 'Button on: the loop is closed and the light shines.'],
+      '<rect x="20" y="40" width="150" height="40" rx="12" class="part"/><path d="M170 46h30l20-10v48l-20-10h-30Z" class="paper"/>' + '<rect x="40" y="48" width="40" height="24" rx="4" class="chip"/>' + '<rect x="100" y="34" width="24" height="10" rx="3" class="hot"/>' + dot(214, 60, 'hot', 8)],
+    [['Twee schakelaars achter elkaar: het lampje brandt alleen als ze allebei aan staan.', 'Two switches in a row: the light only shines if both are on.'],
+      line(20, 60, 60, 60, 'w') + line(60, 60, 88, 46, 'w') + line(92, 60, 132, 60, 'w') + line(132, 60, 160, 60, 'w') + line(160, 60, 190, 60, 'w') + dot(60, 60, 'neuron', 3) + dot(92, 60, 'neuron', 3) + dot(132, 60, 'neuron', 3) + dot(160, 60, 'neuron', 3) +
+      '<circle cx="206" cy="60" r="14" class="part"/>' + tx(76, 92, L('uit', 'off'), 'mid tiny') + tx(146, 92, L('aan', 'on'), 'mid tiny') + tx(206, 92, L('uit', 'off'), 'mid tiny')],
+  ],
+  'verhaal-jouw-reis': [
+    [['Eerst één lampje, dan een slot en daarna optellen. Elke stap bouwt op de vorige.', 'First one light, then a lock and after that adding. Every step builds on the previous one.'],
+      [[L('lampje', 'light'), 20], [L('slot', 'lock'), 95], ['1 + 1', 170]].map(([s2, x], i) => box(x as number, 70 - i * 22, 54, 34, i === 2 ? 'chip' : 'code') + tx((x as number) + 27, 92 - i * 22, s2 as string, 'mid tiny ' + (i === 2 ? 'chiptx' : 'codetx'))).join('') + arrow(76, 80, 93, 70) + arrow(151, 58, 168, 48)],
+    [['Een draadje op de verkeerde plek: zoeken, snappen en verbeteren.', 'One wire in the wrong place: search, understand and fix.'],
+      '<rect x="20" y="24" width="200" height="72" rx="6" class="paper"/>' + Array.from({ length: 4 }, (_, r) => Array.from({ length: 16 }, (_, c) => dot(32 + c * 12, 40 + r * 14, 'neuron', 2)).join('')).join('') + '<path d="M56 40C80 20 110 20 128 68" class="w hot"/>' + '<circle cx="128" cy="68" r="10" class="w hot" style="fill:none"/>'],
+  ],
+  'pc-processor': [
+    [['Eén opdracht per twee seconden tegenover miljarden per seconde.', 'One instruction every two seconds versus billions per second.'],
+      box(14, 40, 80, 40, 'code') + tx(54, 64, L('0,5 per s', '0.5 per s'), 'mid tiny codetx') + tx(120, 66, '×', 'mid big') + box(146, 40, 80, 40, 'chip') + tx(186, 64, L('10 miljard ×', '10 billion ×'), 'mid tiny chiptx') + tx(54, 100, L('jouw computer', 'your computer'), 'mid tiny') + tx(186, 100, 'laptop', 'mid tiny')],
+  ],
+  'pc-microcode': [
+    [['Op het adres van Plus staat 011011: elk bit zet één stuurdraadje aan.', 'At the address of Add is 011011: each bit switches one control wire on.'],
+      box(14, 40, 70, 34, 'chip') + tx(49, 62, 'Plus', 'mid small chiptx') + arrow(88, 57, 108, 57) + [...'011011'].map((b, i) => dot(124 + i * 20, 57, b === '1' ? 'hot' : 'neuron', 7) + line(124 + i * 20, 66, 124 + i * 20, 100, b === '1' ? 'w hot' : 'w fine')).join('')],
+  ],
+  'pc-werkgeheugen': [
+    [['128 bits tegenover 128 miljard bits: een miljard keer zoveel.', '128 bits versus 128 billion bits: a billion times as many.'],
+      grid(20, 30, ['1111', '1111', '1111', '1111'], 10) + tx(40, 92, '128', 'mid small') + '<rect x="100" y="20" width="126" height="76" rx="4" class="chip"/>' + Array.from({ length: 6 }, (_, i) => '<rect x="' + (108 + i * 20) + '" y="30" width="14" height="56" rx="2" class="code"/>').join('') + tx(163, 112, L('128 miljard', '128 billion'), 'mid small')],
+  ],
+  'pc-opslag': [
+    [['Een film kopiëren: ruim een seconde van een SSD, bijna een halve minuut van een harde schijf.', 'Copying a film: just over a second from an SSD, almost half a minute from a hard disk.'],
+      '<rect x="60" y="28" width="8" height="24" rx="2" class="bar strong"/><rect x="60" y="72" width="160" height="24" rx="2" class="bar weak"/>' + tx(30, 44, 'SSD', 'mid tiny') + tx(30, 88, 'HDD', 'mid tiny') + tx(100, 44, '1,3 s', 'mid tiny') + tx(140, 112, '27 s', 'mid tiny')],
+  ],
+  'pc-moederbord': [
+    [['Acht draadjes bij jou, 64 voor de getallen naar één reepje werkgeheugen.', 'Eight wires for you, 64 for the numbers to one memory stick.'],
+      Array.from({ length: 8 }, (_, i) => line(20, 30 + i * 8, 80, 30 + i * 8, 'w fine')).join('') + tx(50, 104, '8', 'mid small') + Array.from({ length: 32 }, (_, i) => line(110, 22 + i * 2.6, 226, 22 + i * 2.6, 'w fine')).join('') + tx(168, 116, '64', 'mid small')],
+  ],
+  'pc-voeding-en-warmte': [
+    [['300 watt, vier uur per dag: 1,2 kilowattuur, ongeveer 36 cent.', '300 watts, four hours a day: 1.2 kilowatt-hours, about 36 cents.'],
+      code(56, 40, '300 W × 4 h') + code(56, 64, '= 1,2 kWh') + box(14, 22, 84, 56) + arrow(104, 50, 130, 50) + '<circle cx="176" cy="54" r="30" class="paper"/>' + tx(176, 60, '€ 0,36', 'mid small') + tx(176, 104, L('per dag', 'per day'), 'mid tiny')],
+  ],
+  'pc-scherm-en-videokaart': [
+    [['Zestig beelden per seconde van elk ruim 6 miljoen getallen.', 'Sixty images per second of over 6 million numbers each.'],
+      Array.from({ length: 5 }, (_, i) => '<rect x="' + (20 + i * 14) + '" y="' + (20 + i * 10) + '" width="90" height="56" rx="4" class="screen"/>').join('') + tx(180, 48, '60 ×', 'mid small') + tx(180, 72, L('6 miljoen', '6 million'), 'mid tiny') + tx(180, 100, L('370 miljoen/s', '370 million/s'), 'mid tiny')],
+  ],
+  'pc-opstarten': [
+    [['Na de aanknop start het ene programma het volgende, tot en met je apps.', 'After the power button one program starts the next, all the way up to your apps.'],
+      [L('aan', 'on'), 'BIOS', L('start', 'boot'), 'OS', 'apps'].map((w, i) => box(6 + i * 47, 44, 40, 30, i === 0 ? 'chip' : 'code') + tx(26 + i * 47, 63, w, 'mid tiny ' + (i === 0 ? 'chiptx' : 'codetx')) + (i < 4 ? arrow(46 + i * 47, 59, 53 + i * 47, 59) : '')).join('')],
+  ],
+  'pc-samenstellen': [
+    [['125 + 220 + 75 = 420 watt. Met een derde extra kies je 600 watt.', '125 + 220 + 75 = 420 watts. With a third extra you choose 600 watts.'],
+      bar(20, 25, '125', false, 34) + bar(60, 44, '220', false, 34) + bar(100, 15, '75', false, 34) + arrow(140, 70, 156, 70) + bar(166, 84, '600', true, 40) + '<path d="M162 ' + (98 - 59) + 'H210" class="w dash"/>' + tx(226, 40, '420', 'tiny')],
   ],
 };
