@@ -27,14 +27,46 @@ if (typeof document !== 'undefined') onVoices(() => refreshVoices());
 
 const sample = () => t('Hallo! Zo klinkt voorlezen in Schakel. Een schakelaar opent of sluit de stroomkring.');
 
-/** Twee rijen voor in het menu Weergave van de les: tempo en stem. Leeg als het toestel niet kan voorlezen. */
-export function speechMenuRows(): string {
+/**
+ * Het luidsprekertje in de vaste lesbalk (keuze Rene, 14 dec 2026: instellingen bij het luidsprekertje).
+ * Een tik opent een klein menu: bovenaan Lees voor (of Stop), daaronder tempo en stem.
+ * De knop Lees voor heeft data-speak; de les zelf weet welke kaart hij voorleest.
+ */
+export function speakSwitch(): string {
   if (!canSpeak()) return '';
-  const now = getSpeech();
-  return '<div class="display-row speech-row" role="radiogroup" aria-label="' + attr(t('Tempo van voorlezen')) + '"><span>' + t('Voorlezen') + '</span><div class="display-seg">' +
+  const now = getSpeech(), label = t('Voorlezen: tik voor tempo en stem');
+  return '<div class="speak-switch"><button type="button" class="les-tool" data-speak-open aria-expanded="false" aria-haspopup="true" aria-label="' + attr(label) + '" title="' + attr(label) + '">' + icon('speak') + '</button>' +
+    '<div class="level-menu speak-menu" hidden>' +
+    '<button type="button" class="btn primary speak-go" data-speak aria-pressed="false">' + icon('play') + '<span class="speak-start">' + t('Lees voor') + '</span>' + icon('stop') + '<span class="speak-stop">' + t('Stop') + '</span></button>' +
+    '<div class="display-row" role="radiogroup" aria-label="' + attr(t('Tempo van voorlezen')) + '"><span>' + t('Tempo') + '</span><div class="display-seg">' +
     SPEECH_RATES.map((r) => '<button type="button" role="radio" data-speech-rate="' + r + '" aria-checked="' + (now.rate === r) + '">' + rateLabels()[r] + '</button>').join('') +
-    '</div></div><label class="display-row speech-row"><span>' + t('Stem') + '</span><select class="search speech-voice" data-speech-voice>' + voiceOptions() + '</select></label>' +
-    '<p class="note"><a href="#betere-stem">' + t('Een mooiere stem?') + '</a></p>';
+    '</div></div><label class="display-row"><span>' + t('Stem') + '</span><select class="search speech-voice" data-speech-voice>' + voiceOptions() + '</select></label>' +
+    '<p class="note"><a href="#betere-stem">' + t('Een mooiere stem?') + '</a></p></div></div>';
+}
+
+function closeSpeak(sw: Element): void {
+  const menu = sw.querySelector<HTMLElement>('.speak-menu');
+  if (menu && !menu.hidden) { menu.hidden = true; sw.querySelector('[data-speak-open]')?.setAttribute('aria-expanded', 'false'); }
+}
+
+/* Het menu open en dicht. Lees voor doet het menu dicht, zodat je de zin ziet meelichten. */
+if (typeof document !== 'undefined') {
+  document.addEventListener('click', (e) => {
+    const target = e.target as Element | null;
+    if (!target) return;
+    const sw = target.closest('.speak-switch');
+    document.querySelectorAll('.speak-switch').forEach((x) => { if (x !== sw) closeSpeak(x); });
+    if (!sw) return;
+    if (target.closest('a[href]') || target.closest('[data-speak]')) { closeSpeak(sw); return; }
+    const b = target.closest<HTMLElement>('[data-speak-open]');
+    if (!b) return;
+    const menu = sw.querySelector<HTMLElement>('.speak-menu')!, open = menu.hidden;
+    menu.hidden = !open;
+    b.setAttribute('aria-expanded', String(open));
+    if (open) { refreshVoices(menu); menu.querySelector<HTMLElement>('[data-speak]')?.focus({ preventScroll: true }); }
+    e.stopPropagation();
+  }, true);
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape') document.querySelectorAll('.speak-switch').forEach(closeSpeak); });
 }
 
 /** Een deel voor op Meer > Weergave en leesbaarheid. */

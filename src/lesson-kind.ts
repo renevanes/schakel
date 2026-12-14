@@ -3,7 +3,7 @@ import { accountTool } from './account-tool';
 import { icon } from './icons';
 import { tipAttrs } from './tips';
 import { lang, setLang, t } from './i18n';
-import { canSpeak } from './speech';
+import { speakSwitch } from './speech-view';
 import { reactTool } from './reacties-tool';
 
 const kinds = {
@@ -110,7 +110,7 @@ export function lessonTop(home: string, title: string, bar: string, level = ''):
   return '<div class="lestop"><div class="lestop-row"><a class="les-close" href="' + home + '" aria-label="' + t('Sluit de les') + '" title="' + t('Sluit de les') + '">' + icon('x') + '</a>' +
     '<span class="les-title">' + title + '</span><div class="les-tools" role="toolbar" aria-label="' + t('Hulp bij de les') + '">' + level + displaySwitch() +
     tool('question', t('Vraag het Sam'), 'data-lesson-help aria-haspopup="dialog" aria-controls="buddy"') +
-    (canSpeak() ? tool('speak', t('Lees voor'), 'data-speak aria-pressed="false"') : '') +
+    speakSwitch() +
     tool('search', t('Zoeken'), 'data-lesson-terms aria-haspopup="dialog"') +
     '<div class="les-more"><button class="les-tool les-more-btn" type="button" data-les-more aria-expanded="false" aria-haspopup="true" aria-label="' + more + '" title="' + more + '">' + icon('more') + '</button>' +
     '<div class="les-more-list">' +

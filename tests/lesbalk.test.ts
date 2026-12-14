@@ -12,7 +12,7 @@ describe('vaste lesbalk', () => {
   it('lessonTop heeft de vijf icoontjes', () => {
     const top = src('lesson-kind.ts');
     const body = top.slice(top.indexOf('export function lessonTop'), top.indexOf('export function lessonOverview'));
-    for (const attr of ['level', 'displaySwitch()', 'data-lesson-help', 'data-speak', 'data-lesson-terms', 'data-share-step']) expect(body).toContain(attr);
+    for (const attr of ['level', 'displaySwitch()', 'data-lesson-help', 'speakSwitch()', 'data-lesson-terms', 'data-share-step']) expect(body).toContain(attr);
   });
   it('de lesbalk heeft ook zoeken en account, zoals de kop; onder 600 px achter het Meer-knopje (keuze Rene, 14 dec 2026)', () => {
     const top = src('lesson-kind.ts');

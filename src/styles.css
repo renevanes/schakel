@@ -1563,6 +1563,13 @@ a.phase { text-decoration: none; }
 .tour.still .tour-spot, .tour.still .tour-card { transition: none; }
 /* Voorlezen: de zin die je hoort, in een zachte kleur (speech.ts). */
 ::highlight(schakel-voorlezen) { background-color: color-mix(in srgb, var(--brand) 24%, transparent); color: inherit; }
+/* Het luidsprekertje met zijn menu: Lees voor of Stop, tempo en stem (speech-view.ts). */
+.speak-switch { position: relative; flex: none; }
+.speak-switch:has([data-speak][aria-pressed="true"]) > .les-tool { background: var(--brand); color: var(--brand-ink); border-color: var(--brand); }
+.level-menu .speak-go { justify-content: center; align-items: center; }
+.speak-go .ic:nth-of-type(2), .speak-go .speak-stop, .speak-go[aria-pressed="true"] .ic:nth-of-type(1), .speak-go[aria-pressed="true"] .speak-start { display: none; }
+.speak-go[aria-pressed="true"] .ic:nth-of-type(2), .speak-go[aria-pressed="true"] .speak-stop { display: inline; }
+.level-menu .speak-go .ic { color: inherit; margin: 0; }
 
 /* Reacties via giscus (src/reacties.ts): het iframe komt pas na een tik. */
 .giscus-box:empty { display: none; }
