@@ -956,6 +956,8 @@ label.check input { width: 22px; height: 22px; accent-color: var(--ok); flex: no
 .st svg { width: 15px; height: 15px; }
 .st-bezig { background: var(--hl-soft); border-color: var(--hl); }
 .st-klaar { color: var(--ok); border-color: var(--ok); }
+/* Bekeken: de les is tot het eind gezien, de vragen staan nog open (14 dec 2026). Gestippelde rand: nog niet helemaal af. */
+.st-bekeken { color: var(--ok); border-color: var(--ok); border-style: dashed; }
 .st-gebouwd { background: var(--ok); border-color: var(--ok); color: #fff; }
 .path .st { display: flex; }
 @media (prefers-reduced-motion: reduce) { .ring .ring-fg { transition: none; } }
@@ -1061,6 +1063,7 @@ label.check input { width: 22px; height: 22px; accent-color: var(--ok); flex: no
 .city-map .plot:focus-visible .b-top { stroke: var(--ink); stroke-width: 2; }
 .st-nieuw .b-top, .st-nieuw .b-l, .st-nieuw .b-r { fill: var(--bg); stroke-dasharray: 2 2; }
 .st-nieuw .b-l { fill: color-mix(in srgb, var(--ink) 6%, var(--bg)); } .st-nieuw .b-r { fill: color-mix(in srgb, var(--ink) 10%, var(--bg)); }
+.st-bekeken .b-top { fill: color-mix(in srgb, var(--pad) 42%, var(--bg)); } .st-bekeken .b-l { fill: color-mix(in srgb, var(--pad) 36%, var(--bg)); } .st-bekeken .b-r { fill: color-mix(in srgb, var(--pad) 48%, var(--bg)); }
 .st-bezig .b-top { fill: color-mix(in srgb, var(--pad) 30%, var(--bg)); } .st-bezig .b-l { fill: color-mix(in srgb, var(--pad) 22%, var(--bg)); } .st-bezig .b-r { fill: color-mix(in srgb, var(--pad) 32%, var(--bg)); }
 .st-klaar .b-top, .st-gebouwd .b-top { fill: color-mix(in srgb, var(--pad) 55%, #fff); }
 .st-klaar .b-l, .st-gebouwd .b-l { fill: var(--pad); }
@@ -1076,7 +1079,7 @@ label.check input { width: 22px; height: 22px; accent-color: var(--ok); flex: no
 .city-legend li { display: flex; align-items: center; gap: 6px; }
 .legend-sw { width: 14px; height: 14px; border-radius: 3px; border: 1px solid var(--line); --pad: var(--pad-computer); }
 .legend-sw.st-nieuw { background: var(--bg); border-style: dashed; } .legend-sw.st-bezig { background: color-mix(in srgb, var(--pad) 30%, var(--bg)); border-color: #e08a1e; }
-.legend-sw.st-klaar { background: var(--pad); } .legend-sw.st-gebouwd { background: var(--pad); box-shadow: 0 0 0 3px #ffc23a66; }
+.legend-sw.st-bekeken { background: color-mix(in srgb, var(--pad) 45%, var(--bg)); border-style: dashed; } .legend-sw.st-klaar { background: var(--pad); } .legend-sw.st-gebouwd { background: var(--pad); box-shadow: 0 0 0 3px #ffc23a66; }
 .legend-sw.is-next { background: var(--pad); border-radius: 50% 50% 50% 0; transform: rotate(-45deg); }
 /* Sam op elke pagina: een ronde knop rechtsonder, boven het menu. In een les schuift hij boven de knoppen Terug en Verder. */
 .buddy-open { position: fixed; right: 12px; bottom: calc(var(--dock-h, 90px) + 12px); z-index: 6; width: 58px; height: 58px; padding: 0; border-radius: 50%; border: 2px solid var(--brand); background: var(--surface); box-shadow: 0 4px 14px rgba(0, 0, 0, 0.22); cursor: pointer; }
@@ -1577,3 +1580,17 @@ a.phase { text-decoration: none; }
 /* Reacties via giscus (src/reacties.ts): het iframe komt pas na een tik. */
 .giscus-box:empty { display: none; }
 .giscus-frame { display: block; width: 100%; min-height: 150px; border: 0; color-scheme: normal; }
+
+/* Zo ver ben je (voorblad) en Hierna (einde van een les). */
+.view-summary h2 { font-size: 1.0625rem; margin: 0; }
+.view-parts { display: grid; gap: 6px; margin: 0; }
+.view-parts li { display: flex; align-items: center; gap: 8px; }
+.view-parts li .ic { flex: none; }
+.view-parts .is-seen .ic { color: var(--ok); }
+.view-parts .is-open { color: var(--muted); }
+.view-summary .btn { align-self: flex-start; }
+.next-up p { margin: 0; }
+.next-up-title { display: flex; align-items: center; gap: 8px; }
+.next-up-title .ic { flex: none; color: var(--hl); }
+.looked-card h2, .looked-section h2 { display: flex; align-items: center; gap: 8px; }
+.looked-list small { color: var(--muted); }

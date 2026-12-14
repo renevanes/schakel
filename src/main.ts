@@ -62,6 +62,7 @@ import { renderGame } from './games';
 import { renderExercises } from './exercises';
 import { leaveProefbord, onProefbord, renderProefbord, VARIANTS, type BoardSession } from './proefbord';
 import { lessonLabel, pathOfLesson } from './paths';
+import { markViewed, nextLessonAfter, nextUpNote, questionCounts, viewSummary } from './lesson-progress';
 import { leaveCode, renderCodeLab, renderCodeLesson } from './code';
 import { renderSamen } from './samen';
 import { renderGroups } from './groep';
@@ -217,6 +218,22 @@ function renderLesson(id: number, work?: 'real' | 'digital'): void {
   };
   /** Bij Klaar is de les af, ook als je niet meer op Les klaar tikt. */
   const finish = () => { if (store.done[L.slug]) return; const tw = twinOf(L.slug); if (tw) store.done[tw.slug] = true; lessonReward = earn('lesson', L.slug); };
+  /* De volgende les volgt het pad: na de laatste les van een hoofdstuk komt de eerste van het volgende. */
+  const after = nextLessonAfter(L.slug) ?? (next ? { href: '#les-' + next.id, title: next.title } : undefined);
+  /** Zo ver ben je: per fase welke schermen je al hebt gezien, en hoeveel vragen je hebt beantwoord. */
+  const progressCard = () => {
+    const parts = new Map<string, string[]>();
+    stops.forEach(stop => {
+      const phase = phases[stop.ph], name = PHASE_GROUP[phase];
+      if (!name || name === 'klaar') return;
+      const label = name === 'bouwen' && tour ? t('Bekijken') : PHASE_GROUP_NAME()[name], keys = parts.get(label) ?? [];
+      if (phase === 'bouw') L.steps.forEach((_, i) => keys.push(keyOf('bouw', i)!)); else keys.push(keyOf(phase, stop.th)!);
+      parts.set(label, keys);
+    });
+    const counts = questionCounts(L.slug, lessonQuestions);
+    if (store.done[L.slug] && counts.answered === counts.total) return '';
+    return viewSummary(L.slug, [...parts].map(([label, keys]) => ({ label, keys })), counts, hrefFor(stops.findIndex(stop => phases[stop.ph] === 'verder')));
+  };
   const buildAt = phases.indexOf(built && !tour ? 'bouw' : 'probeer');
   const partNames = L.parts.length ? benchList(L) : "";
   const scene = sceneKind(L.slug);
@@ -345,7 +362,7 @@ function renderLesson(id: number, work?: 'real' | 'digital'): void {
           pace: theoryItems.length && !canResume ? paceChoice(pace(), built && !tour ? t('Meteen bouwen') : t('Meteen proberen')) : '',
           start: canResume ? '<p class="resume-at">' + t('Je was bij: ') + '<b>' + resumeLabel() + '</b></p><button class="btn primary" type="button" data-resume>' + icon('play') + t('Ga verder') + '</button><button class="link restart" type="button" data-go="1">' + icon('again') + t('Begin de les opnieuw') + '</button>' :
             '<button class="btn primary" type="button" data-go="1">' + icon('play') + (store.done[L.slug] ? t('Doe de les opnieuw') : t('Start de les')) + '</button>',
-          groups, href: hrefFor, extra: realWorldCard(L) +
+          groups, href: hrefFor, extra: progressCard() + realWorldCard(L) +
             (videos[L.slug] && lang === 'nl' ? '<details class="card fold vid"><summary>' + t('Bekijk de video') + ' · ' + videos[L.slug].seconds + ' s</summary><video controls playsinline preload="none" poster="' + videos[L.slug].poster + '" src="' + videos[L.slug].src + '"></video></details>' : ''),
         });
       }
@@ -407,7 +424,7 @@ function renderLesson(id: number, work?: 'real' | 'digital'): void {
       case 'verder': {
         const lvl = (n: 1 | 2) => L.deeper.filter((d) => d.level === n).map((d) => '<details><summary>' + d.h + '</summary><p>' + d.p + '</p></details>').join('');
         const chapter = C.chapters.find((c) => c.id === L.chapter)!, inChapter = C.lessons.filter((l) => l.chapter === L.chapter);
-        return lessonReward + reviewSlot() + '<h2>' + t('Verder, als je wilt') + '</h2><p class="note">' + t('Je bent klaar met deze les. Alles hieronder is extra.') + '</p>' +
+        return lessonReward + nextUpNote(after) + reviewSlot() + '<h2>' + t('Verder, als je wilt') + '</h2><p class="note">' + t('Je bent klaar met deze les. Alles hieronder is extra.') + '</p>' +
           (inChapter.every((l) => store.done[l.slug]) ? '<div class="card stack safe"><h3>' + t('Hoofdstuk ') + chapter.title + t(' is klaar') + '</h3><p>' + t('Je hebt alle ') + inChapter.length + t(' lessen van dit hoofdstuk gedaan. Bij ') + '<a href="#voortgang">' + t('Mijn voortgang') + '</a>' + t(' zie je wat je al kunt.') + '</p></div>' : '') +
           '<a class="btn" href="#oefenen-' + L.id + '">' + icon('chat') + t('Oefen 3 vragen') + '</a>' + practiceCard(L) + selfBuildCard(L) + rekenCard(L) +
           (onProefbord(L) ? '<div class="card stack"><h3>' + t('Wat als je iets verandert?') + '</h3><p class="note">' + t('Open deze schakeling op het proefbord. Verschuif een draadje, draai een lampje om of haal een stroomrem weg. Schakel laat zien wat er dan gebeurt en waarom.') + '</p>' +
@@ -419,7 +436,8 @@ function renderLesson(id: number, work?: 'real' | 'digital'): void {
           (L.parts.length ? '<details class="card fold"><summary>' + t('Dit heb je nodig') + '</summary><ul class="need">' + L.parts.map(([p, n]) => partRow(p, n)).join('') + '</ul><p class="note">' + t('Richtprijzen. De oudste prijs is nagekeken op ') + C.checked + '.</p><div class="row" style="margin-top:10px"><button class="btn" type="button" data-order>' + t('Zet op mijn bestellijst') + '</button></div></details>' : '') +
           (projects.some(p => p.lessons.at(-1) === L.slug) ? '<a class="btn" href="#werktafel-' + projects.find(p => p.lessons.at(-1) === L.slug)!.key + '-1">' + t('Test je bouwwerk met vier proeven') + '</a>' : '') +
           '<details class="card fold"><summary>' + t('Voor de begeleider') + '</summary><p>' + L.coach + '</p></details>' +
-          '<div class="row">' + (next ? '<a class="btn primary" href="#les-' + next.id + '">' + t('Volgende les: ') + next.title + '</a>' : '<a class="btn primary" href="#leren">' + t('Terug naar de lessen') + '</a>') + '</div>';
+          /* Meteen door naar de volgende les, met Terug ernaast, in de vaste balk onderin (wens Rene, 14 dec 2026). */
+          '<div class="row"><button class="btn" type="button" data-go="-1">' + icon('back') + t('Terug') + '</button><button class="btn primary" type="button" data-go="next">' + icon('next') + (after ? t('Volgende les') : t('Terug naar het pad')) + '</button></div>';
       }
     }
   }
@@ -437,6 +455,7 @@ function renderLesson(id: number, work?: 'real' | 'digital'): void {
     groups.forEach(g => { g.skip = stops.every((stop, n) => n < g.target || unitStart(n) >= g.start + g.units || isSkipped(stop)); });
     links.update(currentKey() ?? (phase === 'doel' && workPref ? 'voorblad' : undefined), workPref, replace);
     remember();
+    { const key = keyOf(phase, phase === 'theorie' ? th : step); if (key) markViewed(L.slug, key); }
     $('#phase-slot').innerHTML = phase === 'doel' ? '' : phaseBar(groups, position(), t('In deze les'), hrefFor);
     const modesRoot = $('#lesson-modes');
     if (working() && !modesRoot.children.length) {
@@ -543,6 +562,7 @@ function renderLesson(id: number, work?: 'real' | 'digital'): void {
     if (d.strip) go(+d.strip - here(), true);
     else if (d.pace) { setPace(d.pace === 'snel' ? 'snel' : 'rustig'); render(); }
     else if ('jump' in d) { go(stops.findIndex(stop => stop.ph === buildAt) - here(), true); }
+    else if (d.go === 'next') location.hash = after ? after.href : '#pad-' + path.key;
     else if (d.go) go(+d.go);
     else if (d.view && stage) { if (d.view === 'top') stage.viewTop(); else stage.viewAll(); }
     else if ('proefShow' in d) playProef();

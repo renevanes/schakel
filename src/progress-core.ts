@@ -7,7 +7,7 @@ export function withoutProfileData(current: Store, sections: ReadonlySet<ResetSe
   const clean = { ...current };
   if (sections.has('learning')) {
     clean.done = {};
-    for (const key of ['started', 'at', 'theory', 'course', 'questionAttempts', 'builder', 'practice', 'games'] as const) delete clean[key];
+    for (const key of ['started', 'at', 'viewed', 'looked', 'theory', 'course', 'questionAttempts', 'builder', 'practice', 'games'] as const) delete clean[key];
   }
   if (sections.has('work')) { delete clean.code; delete clean.robotWorld; }
   if (sections.has('tests')) clean.test = {};
