@@ -34,3 +34,19 @@ export function chapterKits(content: Content, chapters: number[]): Kit[] {
   }
   return out;
 }
+
+/** De soort van een onderdeel, voor Alle spullen: bord en stroom, lampjes en schermpjes, kleine onderdelen of blokjes (chips). */
+export type PartGroup = 'bord' | 'licht' | 'klein' | 'chip';
+export function partGroup(id: string): PartGroup {
+  if (['bb', 'wire', 'dupont', 'pwr'].includes(id)) return 'bord';
+  if (['led', 'seg', 'lcd'].includes(id)) return 'licht';
+  if (/^c\d/.test(id) || id === 'sram' || id === 'eeprom') return 'chip';
+  return 'klein';
+}
+/** Alle onderdelen van een rij hoofdstukken bij elkaar opgeteld, per soort, in de volgorde waarin ze voor het eerst nodig zijn. */
+export function mergedKit(kitsIn: Kit[]): { group: PartGroup; items: { part: string; n: number }[] }[] {
+  const total = new Map<string, number>();
+  for (const k of kitsIn) for (const i of k.items) total.set(i.part, (total.get(i.part) ?? 0) + i.n);
+  const order: PartGroup[] = ['bord', 'licht', 'klein', 'chip'];
+  return order.map((group) => ({ group, items: [...total].filter(([id]) => partGroup(id) === group).map(([part, n]) => ({ part, n })) })).filter((x) => x.items.length);
+}

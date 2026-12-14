@@ -20,7 +20,7 @@ export interface PadProgramma {
   doel?: Words;
   /** De korte samenvatting onder Wat je leert, twee zinnen. De rest staat achter Lees meer over dit pad. */
   kort?: Words;
-  /** De reis: vier tot zes mijlpalen, elk aan het eind van een hoofdstuk. les is de les waarvan het plaatje komt; hoofdstuk is de sleutel van het hoofdstuk in de inhoudsopgave. */
+  /** De mijlpalen (keuze Rene, 14 dec 2026): elk hoofdstuk van de hoofdroute eindigt met één mijlpaal, iets dat daarna werkt. hoofdstuk is de sleutel van het hoofdstuk; les is de les waarna het werkt. */
   reis?: { titel: Words; hoofdstuk: string; les: string }[];
   /** Per hoofdstuk (sleutel uit de inhoudsopgave) de vraag die het hoofdstuk beantwoordt: het leerdoel van het hoofdstuk. */
   vragen?: Record<string, Words>;
@@ -52,12 +52,16 @@ export const PAD_PROGRAMMA: Record<string, PadProgramma> = {
       'You start with one light and end with an 8-bit computer that runs your program. Every chapter answers one question, and after every chapter something real works.',
     ],
     reis: [
-      { titel: ['Een lampje dat zelf schakelt', 'A light that switches itself'], hoofdstuk: '1', les: 'het-nachtlampje' },
+      { titel: ['Je weet wat een computer doet', 'You know what a computer does'], hoofdstuk: '15', les: 'verhaal-jouw-reis' },
+      { titel: ['Je spullen en je prikbord zijn klaar', 'Your parts and your board are ready'], hoofdstuk: '0', les: 'het-prikbord' },
+      { titel: ['Een lampje dat vanzelf aangaat in het donker', 'A light that turns on by itself in the dark'], hoofdstuk: '1', les: 'het-nachtlampje' },
       { titel: ['Een slot dat beslist', 'A lock that decides'], hoofdstuk: '2', les: 'het-geheime-slot' },
-      { titel: ['Een rekenmachine', 'A calculator'], hoofdstuk: '3', les: 'de-rekenmachine' },
+      { titel: ['Een rekenmachine van lampjes', 'A calculator made of lights'], hoofdstuk: '3', les: 'de-rekenmachine' },
       { titel: ['Een lampje dat onthoudt', 'A light that remembers'], hoofdstuk: '4', les: 'het-geheugenvakje' },
       { titel: ['Je eerste programma', 'Your first program'], hoofdstuk: '5', les: 'eerste-programma' },
+      { titel: ['Plus, min, keer en delen tot 255', 'Plus, minus, times and divide up to 255'], hoofdstuk: '7', les: 'de-rekenmachine-van-255' },
       { titel: ['Jouw 8-bit computer', 'Your 8-bit computer'], hoofdstuk: '8', les: 'het-lettervenster' },
+      { titel: ['Je herkent alles in een laptop', 'You recognise everything in a laptop'], hoofdstuk: '9', les: 'pc-samenstellen' },
     ],
     vragen: {
       '16': ['Hoe worden woorden opdrachten en hoe laat je één processor apps delen?', 'How do words become instructions and how do apps share one processor?'],
