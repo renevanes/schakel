@@ -1,5 +1,15 @@
 /** Engelse schermteksten. De sleutel is de Nederlandse brontekst uit de code; zie src/i18n.ts. */
 export const ui: Record<string, string> = {
+  "Proeven": "Experiments",
+  "Proef ": "Experiment ",
+  "Gelukt": "It worked",
+  "Wat je ziet": "What you see",
+  "Waarom": "Why",
+  "Alle proeven gedaan. Tik op Verder.": "All experiments done. Tap Next.",
+  "Laat het zien": "Show me",
+  "Ik zie het": "I see it",
+  "Schakel ziet vanzelf wanneer het gelukt is.": "Schakel notices by itself when it has worked.",
+  "Doe": "Do",
   "Smalle maat": "Narrow size",
   "Kies de smalle maat r.": "Choose the narrow size r.",
   "hele tabel ": "whole table ",

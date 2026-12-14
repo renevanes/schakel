@@ -8,6 +8,7 @@
 import { TERM_INTRO, TERM_MODULE, TERM_RELATED, TERM_WORDS } from './content/term-links';
 import { CHIP_INFO, chipById, chipByType } from './content/chips';
 import { VAKTERMEN } from './content/vaktermen';
+import { PROEVEN } from './content/proberen';
 import type { TheoryModule } from './content/theorie';
 import type { Content, Lesson } from './content/types';
 
@@ -57,10 +58,13 @@ export function pathLessons(content: Content): Lesson[] {
   return content.chapters.flatMap((ch) => content.lessons.filter((l) => l.chapter === ch.id));
 }
 
+/** De Nederlandse tekst van de proeven in de fase Proberen. */
+const proefText = (slug: string, lang: Lang): string[] => (PROEVEN[slug] ?? []).flatMap((p) => [p.doe, p.ziet, p.waarom].map((w) => w[lang === 'en' ? 1 : 0]));
+
 /** Alle tekst die je in een les leest, zonder de theoriekaarten. */
-export function lessonText(L: Lesson): string {
+export function lessonText(L: Lesson, lang: Lang = 'nl'): string {
   return [L.title, L.goal, L.tryText, L.snap, L.predict.q, L.predict.why, ...L.predict.opts, ...L.steps.flatMap((s) => [s.text, s.why ?? '']),
-    L.intro?.what ?? '', L.intro?.happens ?? '', L.intro?.learn ?? '', ...(L.intro?.plan ?? []), ...L.deeper.flatMap((d) => [d.h, d.p])].join('\n');
+    L.intro?.what ?? '', L.intro?.happens ?? '', L.intro?.learn ?? '', ...(L.intro?.plan ?? []), ...proefText(L.slug, lang), ...L.deeper.flatMap((d) => [d.h, d.p])].join('\n');
 }
 export const moduleText = (m: TheoryModule): string => [m.title, m.sub, ...m.cards.flatMap((c) => [c.h, c.p]), ...m.quiz.flatMap((q) => [q.q, q.why])].join('\n');
 
@@ -93,7 +97,7 @@ export function termMap(content: Content, modules: TheoryModule[], lang: Lang): 
   for (const L of lessons) for (const c of placedChips(L)) offer(c.id, L.slug);
   for (const [id, mod] of Object.entries(TERM_MODULE)) offer(id, modules.find((m) => m.slug === mod)?.lesson);
   for (const L of lessons) {
-    const text = lessonText(L) + '\n' + modules.filter((m) => m.lesson === L.slug).map(moduleText).join('\n');
+    const text = lessonText(L, lang) + '\n' + modules.filter((m) => m.lesson === L.slug).map(moduleText).join('\n');
     const ids = findTerms(text, content.glossary, lang);
     for (const id of L.names) ids.add(id);
     used.set(L.id, ids);
@@ -164,7 +168,7 @@ export const fold = (s: string): string => s.toLowerCase().normalize('NFD').repl
 export function searchItems(content: Content, modules: TheoryModule[], lang: Lang): SearchItem[] {
   const items: SearchItem[] = [];
   for (const [id, g] of Object.entries(content.glossary)) items.push({ kind: 'begrip', key: id, title: g.t, sub: g.kid ?? '', href: '#begrip-' + id, words: [g.t, g.kid ?? '', ...(TERM_WORDS[id]?.[lang] ?? [])].join(' '), body: g.s + ' ' + g.x });
-  for (const L of pathLessons(content)) items.push({ kind: 'les', key: L.slug, title: L.title, sub: L.tech, href: '#les-' + L.id, words: L.title + ' ' + L.tech, body: lessonText(L) });
+  for (const L of pathLessons(content)) items.push({ kind: 'les', key: L.slug, title: L.title, sub: L.tech, href: '#les-' + L.id, words: L.title + ' ' + L.tech, body: lessonText(L, lang) });
   for (const m of modules) items.push({ kind: 'theorie', key: m.slug, title: m.title, sub: m.sub, href: '#theorie-' + m.slug, words: m.title + ' ' + m.sub, body: moduleText(m) });
   for (const [id, p] of Object.entries(content.parts)) items.push({ kind: 'onderdeel', key: id, title: p.name, sub: p.spec ?? '', href: '#bestellen-' + id, words: p.name, body: p.what + ' ' + (p.note ?? '') });
   return items;

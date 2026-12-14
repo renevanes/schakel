@@ -42,7 +42,7 @@ describe('elke chip heeft een eigen scherm', () => {
 
 describe('geen les noemt een chip zonder uitleg', () => {
   it('kent elke chipnaam die in een les of theoriekaart staat', () => {
-    const text = lessons.map(lessonText).join('\n') + modules.map((m) => m.cards.map((k) => k.p).join('\n')).join('\n');
+    const text = lessons.map((L) => lessonText(L)).join('\n') + modules.map((m) => m.cards.map((k) => k.p).join('\n')).join('\n');
     for (const m of text.matchAll(CHIP_NAME)) expect(chipByType(m[1]) ?? CHIP_INFO.find((c) => c.also?.includes(m[1])), m[1]).toBeTruthy();
   });
   it('legt een chip uit in de eerste les waarin je hem op het bord zet, met het kaartje Nieuw blokje', () => {
