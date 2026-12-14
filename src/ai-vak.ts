@@ -2,7 +2,7 @@
  * Hoe AI werkt, vakroute: de proefjes van de wiskunde onder AI (keuze Rene, 14 dec 2026).
  * De rekenregels staan in ai-vak-core.ts, de teksten in content/ai-vak-lessen.ts.
  */
-import { ATT_K, ATT_Q, ATT_WORDS, LINE_IMG, LOSS_GOAL, LOSS_START, MATRIX_START, MATRIX_W, TINY_GOAL, TINY_RATE, VALLEY_START, attOk, attend, convolve, kernelOk, tinyPass, tinyStep, type Tiny, crossEntropy, descend, lossOk, matVec, matrixOk, relu, scoreSlopes, softmax, valleyLoss, valleyOk, valleySlope } from './ai-vak-core';
+import { MAILS, confusion, evalOk, ATT_K, ATT_Q, ATT_WORDS, LINE_IMG, LOSS_GOAL, LOSS_START, MATRIX_START, MATRIX_W, TINY_GOAL, TINY_RATE, VALLEY_START, attOk, attend, convolve, kernelOk, tinyPass, tinyStep, type Tiny, crossEntropy, descend, lossOk, matVec, matrixOk, relu, scoreSlopes, softmax, valleyLoss, valleyOk, valleySlope } from './ai-vak-core';
 import { icon } from './icons';
 import { lang, t } from './i18n';
 import type { Widget } from './pc';
@@ -161,6 +161,28 @@ export const AI_VAK_WIDGETS: Record<string, Widget> = {
         if (ok) done();
       };
       ins.forEach((e) => { e.oninput = show; }); show();
+    },
+  },
+  drempel: {
+    html: () => range('th', t('Drempel:'), 0.05, 0.95, 0.8, 0.05) + '<span data-svg></span>' +
+      '<table class="aivak-conf"><thead><tr><th></th><th>' + t('echt spam') + '</th><th>' + t('gewoon') + '</th></tr></thead><tbody data-conf></tbody></table><p class="pc-big" data-out role="status"></p>',
+    mount: (root, done) => {
+      const th = root.querySelector<HTMLInputElement>('[data-th]')!;
+      const show = () => {
+        const v = +th.value, c = confusion(v), X = (s: number) => 14 + s * 292;
+        root.querySelector('[data-show="th"]')!.textContent = num(v);
+        root.querySelector('[data-svg]')!.innerHTML = '<svg class="aivak-mails" viewBox="0 0 320 82" aria-hidden="true"><path d="M14 40H306" class="tick"/>' +
+          '<rect x="' + X(v) + '" y="8" width="' + (306 - X(v)) + '" height="46" class="zone"/>' +
+          MAILS.map((m, i) => '<circle cx="' + X(m.score).toFixed(1) + '" cy="' + (i % 2 ? 26 : 40) + '" r="6" class="' + (m.spam ? 'spam' : 'ham') + '"/>').join('') +
+          '<path d="M' + X(v) + ' 4V58" class="cut"/><text x="14" y="66" class="lbl">0</text><text x="306" y="66" class="lbl">1</text><text x="' + Math.min(Math.max(X(v), 60), 250) + '" y="80" class="lbl">' + t('spam vanaf hier') + ' →</text></svg>';
+        root.querySelector('[data-conf]')!.innerHTML = '<tr><th>' + t('gemeld') + '</th><td>' + c.tp + '</td><td>' + c.fp + '</td></tr><tr><th>' + t('doorgelaten') + '</th><td>' + c.fn + '</td><td>' + c.tn + '</td></tr>';
+        const ok = evalOk(v);
+        root.querySelector('[data-out]')!.innerHTML = t('Vangst: ') + c.tp + ' ÷ ' + (c.tp + c.fn) + ' = <b>' + num(c.recall) + '</b> · ' + t('precisie: ') + c.tp + ' ÷ ' + (c.tp + c.fp) + ' = <b>' + num(c.precision) + '</b><br>' +
+          t('Procent goed: ') + Math.round(c.accuracy * 100) + '%<br>' +
+          (ok ? t('Gelukt: bijna alle spam gevangen, met weinig vals alarm.') : c.recall < 0.85 ? t('Je mist te veel spam: zet de drempel lager.') : t('Te veel vals alarm: zet de drempel hoger.'));
+        if (ok) done();
+      };
+      th.oninput = show; show();
     },
   },
 };

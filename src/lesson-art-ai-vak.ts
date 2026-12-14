@@ -140,4 +140,29 @@ export const AI_VAK_ART: Record<string, Art[]> = {
     [['De kat beet de hond en de hond beet de kat hebben dezelfde woorden. Alleen de plek maakt het verschil.', 'The cat bit the dog and the dog bit the cat have the same words. Only the position makes the difference.'],
       [[L('kat', 'cat'), L('beet', 'bit'), L('hond', 'dog')], [L('hond', 'dog'), L('beet', 'bit'), L('kat', 'cat')]].map((ws, r) => ws.map((w, i) => box(30 + i * 64, 22 + r * 46, 54, 26) + tx(57 + i * 64, 39 + r * 46, w, 'mid tiny') + tx(57 + i * 64, 60 + r * 46, String(i + 1), 'mid tiny hot')).join('')).join('')],
   ],
+  'ai-vak-evalueren': [
+    [['Van 10 000 mails gaan er 8000 naar leren, 1000 naar kiezen en 1000 naar de eindtoets.', 'Of 10,000 emails, 8000 go to learning, 1000 to choosing and 1000 to the final test.'],
+      '<rect x="20" y="40" width="160" height="34" rx="3" fill="#cfe3ff"/><rect x="180" y="40" width="20" height="34" fill="#ffe1a6"/><rect x="200" y="40" width="20" height="34" rx="3" fill="#d8f0d2"/>' +
+      tx(100, 61, L('leren 8000', 'learn 8000'), 'mid small') + tx(190, 30, L('kiezen', 'choose'), 'mid tiny') + tx(212, 92, L('toets', 'test'), 'mid tiny') + tx(190, 61, '1k', 'mid tiny') + tx(210, 61, '1k', 'mid tiny') + tx(100, 108, L('de toets pas aan het eind', 'the test only at the end'), 'mid tiny')],
+    [['Bij drempel 0,5: 8 gevangen, 3 vals alarm, 1 gemist en 8 terecht doorgelaten.', 'At threshold 0.5: 8 caught, 3 false alarms, 1 missed and 8 rightly let through.'],
+      box(70, 14, 70, 44, 'lamp on') + box(144, 14, 70, 44) + box(70, 62, 70, 44) + box(144, 62, 70, 44, 'lamp on') +
+      tx(105, 34, '8', 'mid small') + tx(105, 50, L('gevangen', 'caught'), 'mid tiny') + tx(179, 34, '3', 'mid small') + tx(179, 50, L('vals alarm', 'false alarm'), 'mid tiny') +
+      tx(105, 82, '1', 'mid small') + tx(105, 98, L('gemist', 'missed'), 'mid tiny') + tx(179, 82, '8', 'mid small') + tx(179, 98, L('terecht door', 'rightly through'), 'mid tiny') +
+      tx(36, 40, L('gemeld', 'flagged'), 'mid tiny') + tx(36, 88, L('door', 'through'), 'mid tiny')],
+    [['Precisie is 8 van de 11 meldingen, vangst is 8 van de 9 spammails.', 'Precision is 8 of the 11 reports, recall is 8 of the 9 spam emails.'],
+      bar(50, 0.73, L('precisie', 'precision'), true) + bar(150, 0.89, L('vangst', 'recall'), true)],
+    [['Een model dat altijd geen spam zegt, heeft 95 procent goed en vangt toch niets.', 'A model that always says not spam gets 95 percent right and still catches nothing.'],
+      Array.from({ length: 20 }, (_, i) => '<circle cx="' + (22 + (i % 10) * 20) + '" cy="' + (30 + Math.floor(i / 10) * 22) + '" r="7" fill="' + (i === 7 ? '#e57373' : '#cfd6de') + '" stroke="#6b7580"/>').join('') +
+      tx(120, 94, L('95% goed', '95% right'), 'mid small') + tx(120, 112, L('vangst 0', 'recall 0'), 'mid small hot')],
+    [['Een hogere drempel geeft minder vals alarm maar meer gemiste spam.', 'A higher threshold gives fewer false alarms but more missed spam.'],
+      '<path d="M20 70H226" class="w fine"/>' + [[0.97, 1], [0.88, 1], [0.84, 0], [0.76, 1], [0.71, 0], [0.6, 1], [0.55, 0], [0.5, 1], [0.4, 0], [0.35, 1], [0.24, 0], [0.12, 0]].map(([v, sp], i) =>
+        '<circle cx="' + (20 + v * 206).toFixed(1) + '" cy="' + (i % 2 ? 60 : 72) + '" r="6" fill="' + (sp ? '#e57373' : '#cfd6de') + '" stroke="#6b7580"/>').join('') +
+      '<path d="M123 30V96" class="w thick"/>' + tx(123, 22, n('0,5'), 'mid tiny') + arrow(130, 106, 170, 106) + tx(196, 110, L('spam', 'spam'), 'mid tiny') + tx(60, 110, L('gewoon', 'ordinary'), 'mid tiny')],
+    [['Bij 90 procent op 100 voorbeelden ligt de echte waarde ongeveer tussen 84 en 96 procent.', 'At 90 percent on 100 examples the real value lies roughly between 84 and 96 percent.'],
+      '<path d="M20 70H226" class="w fine"/>' + [80, 85, 90, 95, 100].map((v) => '<path d="M' + (20 + (v - 80) * 10.3) + ' 66V74" class="w fine"/>' + tx(20 + (v - 80) * 10.3, 88, v + '%', 'mid tiny')).join('') +
+      '<path d="M' + (20 + 4 * 10.3) + ' 50H' + (20 + 16 * 10.3) + '" class="w thick hot"/><circle cx="' + (20 + 10 * 10.3) + '" cy="50" r="5" class="dot"/>' + tx(123, 34, n('90 ± 6'), 'mid small') + tx(123, 108, n('√(0,9 × 0,1 ÷ 100) = 0,03'), 'mid tiny')],
+    [['Als de toetsvragen al op internet stonden, meet je geheugen en geen begrip.', 'If the test questions were already on the internet, you measure memory and not understanding.'],
+      box(14, 30, 80, 50) + tx(54, 52, L('internet', 'internet'), 'mid tiny') + tx(54, 68, '? ? ?', 'mid tiny') + arrow(96, 55, 130, 55) + box(132, 30, 94, 50, 'chip') + tx(179, 59, L('model', 'model'), 'mid tiny chiptx') +
+      tx(120, 104, L('nieuwe, geheime vragen', 'new, secret questions'), 'mid tiny hot')],
+  ],
 };

@@ -632,7 +632,7 @@ const TECH = [
   'ai-woorden-als-getallen', 'ai-aandacht', 'ai-het-transformerblok', 'ai-hoe-groot-is-een-model',
   'ai-leren-met-beloning', 'ai-plaatjes-maken-uit-ruis', 'ai-ai-laat-programmeren',
   'ai-vak-rekenen-met-rijen-en-tabellen', 'ai-vak-helling-en-leren', 'ai-vak-kansen-en-verlies',
-  'ai-vak-terugrekenen-door-lagen', 'ai-vak-filters-uitgerekend', 'ai-vak-aandacht-uitgerekend',
+  'ai-vak-terugrekenen-door-lagen', 'ai-vak-filters-uitgerekend', 'ai-vak-aandacht-uitgerekend', 'ai-vak-evalueren',
 ];
 const MAIN = [
   AI_START, 'ai-verhaal-van-schakelaar-tot-neuron', 'ai-verhaal-jouw-reis',
