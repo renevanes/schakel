@@ -71,3 +71,26 @@ export const mhz = (ns: number): number => 1000 / ns;
 /** Het doel van het proefje: acht poorten achter elkaar, en toch minstens 12 MHz. */
 export const TIMING_GATES = 8, TIMING_GOAL_MHZ = 12;
 export const timingOk = (gates: number, split: boolean): boolean => gates === TIMING_GATES && mhz(clockNs(gates, split)) >= TIMING_GOAL_MHZ;
+
+/** Een NEN-poort van vier stroomdeurtjes: twee p-type naast elkaar naar plus, twee n-type achter elkaar naar min. */
+export function nandCmos(a: number, b: number): { pA: boolean; pB: boolean; nA: boolean; nB: boolean; out: number } {
+  const pA = a === 0, pB = b === 0, nA = a === 1, nB = b === 1;
+  return { pA, pB, nA, nB, out: pA || pB ? 1 : 0 };
+}
+/** Spanningsgrenzen van de 74HC-reeks bij 5 volt: vanaf 3,5 V een 1, tot 1,5 V een 0. */
+export const HC_HIGH = 3.5, HC_LOW = 1.5;
+export const hcReads = (volt: number): 0 | 1 | undefined => (volt >= HC_HIGH ? 1 : volt <= HC_LOW ? 0 : undefined);
+
+/** De opdrachten van de computer van Schakel: opdrachtgetal = 16 × nummer + plek. */
+export const OPS = ['Stop', 'Laad', 'Plus', 'Min', 'Bewaar', 'Toon', 'Spring', 'Spring als over'] as const;
+export const encode = (op: number, place: number): number => 16 * op + place;
+export const decode = (code: number): { op: number; place: number } => ({ op: code >> 4, place: code & 15 });
+/** Het aftelprogramma van het proefje: [opdracht, plek]. */
+export const COUNTDOWN: [number, number][] = [[1, 14], [5, 0], [3, 15], [7, 1], [0, 0]];
+
+/** Hoeveel plekken een bus met n adresdraden kan aanwijzen, en hoeveel bytes dat is bij een breedte in bits. */
+export const places = (lines: number): number => 2 ** lines;
+export const memBytes = (lines: number, width: number): number => places(lines) * (width / 8);
+/** Bandbreedte in bytes per seconde: breedte in bytes keer overdrachten per seconde. */
+export const bandwidth = (width: number, mhzClock: number): number => (width / 8) * mhzClock * 1e6;
+export const BUS_GOAL = 65536;

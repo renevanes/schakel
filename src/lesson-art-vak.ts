@@ -17,6 +17,11 @@ const seg = (x: number, w: number, fill: string, label: string, y = 40, h = 24):
 const BLUE = '#cfe3ff', YELLOW = '#ffe1a6', GREEN = '#d8f0d2';
 const cell = (x: number, y: number, s: string, on = false): string => '<rect x="' + x + '" y="' + y + '" width="30" height="30" rx="3" class="' + (on ? 'lamp on' : 'paper') + '"/>' + tx(x + 15, y + 20, s, 'mid small');
 
+const fet = (x: number, y: number, open: boolean, label: string, p = false): string => '<rect x="' + (x - 16) + '" y="' + (y - 11) + '" width="32" height="22" rx="4" class="' + (open ? 'lamp on' : 'paper') + '"' + (p ? ' stroke-dasharray="4 3"' : '') + '/>' + tx(x, y + 4, label, 'mid tiny');
+const chipBox = (x: number, y: number, w: number, h: number, label: string): string => '<rect x="' + x + '" y="' + y + '" width="' + w + '" height="' + h + '" rx="4" class="chip"/>' + tx(x + w / 2, y + h / 2 + 4, label, 'mid tiny chiptx');
+const paperBox = (x: number, y: number, w: number, h: number, label: string, cls = 'paper'): string => '<rect x="' + x + '" y="' + y + '" width="' + w + '" height="' + h + '" rx="4" class="' + cls + '"/>' + tx(x + w / 2, y + h / 2 + 4, label, 'mid tiny');
+const arr = (x1: number, y1: number, x2: number, y2: number): string => '<path d="M' + x1 + ' ' + y1 + 'L' + x2 + ' ' + y2 + '" class="arrow"/>';
+
 export const VAK_ART: Record<string, Art[]> = {
   'vak-de-wetten-van-stroom': [
     [['Met 5 volt over 1000 ohm loopt er 5 milliampère.', 'With 5 volts across 1000 ohms, 5 milliamps flows.'],
@@ -78,5 +83,66 @@ export const VAK_ART: Record<string, Art[]> = {
       wire('M24 100H226M24 100V12') + '<polyline points="30,96 60,90 90,70 120,30 150,28 180,26 210,24" class="w hot" fill="none"/>' +
       [1, 2, 4, 8, 16].map((c, i) => '<rect x="' + (128 + i * 18) + '" y="' + (98 - c * 3) + '" width="10" height="' + c * 3 + '" rx="2" class="bar strong"/>').join('') +
       tx(30, 114, '1990', 'tiny') + tx(110, 114, '2005', 'tiny') + tx(196, 114, '2025', 'tiny') + tx(46, 24, L('klok', 'clock'), 'tiny hot') + tx(150, 60, L('kernen', 'cores'), 'tiny')],
+  ],
+  'vak-poorten-van-binnen': [
+    [['Het deurtje aan de min-kant gaat open bij een 1, het deurtje aan de plus-kant bij een 0.', 'The valve on the minus side opens with a 1, the valve on the plus side with a 0.'],
+      tx(60, 20, L('min-kant', 'minus side'), 'mid tiny') + fet(60, 50, true, '1') + tx(60, 84, L('open bij 1', 'open at 1'), 'mid tiny ok') + tx(60, 104, 'n', 'mid small') +
+      tx(180, 20, L('plus-kant', 'plus side'), 'mid tiny') + fet(180, 50, true, '0', true) + tx(180, 84, L('open bij 0', 'open at 0'), 'mid tiny ok') + tx(180, 104, 'p', 'mid small')],
+    [['Ingang 1: het onderste deurtje is open en het bovenste dicht, dus de uitgang is 0.', 'Input 1: the bottom valve is open and the top one closed, so the output is 0.'],
+      wire('M120 8V26M120 48V72M120 94V112M120 60H200M40 60H80M80 37V83M80 37H104M80 83H104') + fet(120, 37, false, 'p', true) + fet(120, 83, true, 'n') + tx(112, 12, '+', 'small') + tx(110, 118, '−', 'small') +
+      tx(30, 64, '1', 'mid small hot') + tx(210, 64, '0', 'mid small hot') + dot(120, 60)],
+    [['Alleen als A en B allebei 1 zijn, is de weg naar de min open en wordt de uitgang 0.', 'Only when A and B are both 1 is the path to minus open, and the output becomes 0.'],
+      wire('M60 8H180M80 8V18M160 8V18M80 40V52H160V40M120 52V62M120 84V88M120 110V118M120 56H210') + fet(80, 29, false, 'A', true) + fet(160, 29, false, 'B', true) + fet(120, 73, true, 'A') + fet(120, 99, true, 'B') +
+      tx(50, 12, '+', 'small') + tx(108, 118, '−', 'small') + tx(220, 60, '0', 'mid small hot') + tx(30, 80, 'A = 1', 'tiny') + tx(30, 100, 'B = 1', 'tiny') + dot(120, 56)],
+    [['Een EN-poort is een NEN-poort met een NIET-poort erachter: 4 plus 2 is 6 deurtjes.', 'An AND gate is a NAND gate with a NOT gate behind it: 4 plus 2 is 6 valves.'],
+      gateShape('NAND', 20, 50, true) + gateShape('NOT', 90, 50, false) + tx(48, 96, '4', 'mid small') + tx(110, 96, '2', 'mid small') + tx(190, 54, '= EN', 'mid small') + tx(120, 116, L('4 + 2 = 6 deurtjes', '4 + 2 = 6 valves'), 'mid small hot')],
+    [['Vanaf 3,5 volt is het een 1, tot 1,5 volt een 0. Een uitgang van 3,3 volt valt in het onzekere stuk.', 'From 3.5 volts it is a 1, up to 1.5 volts a 0. An output of 3.3 volts falls in the uncertain zone.'],
+      '<rect x="80" y="10" width="50" height="30" fill="' + GREEN + '"/><rect x="80" y="40" width="50" height="40" fill="' + YELLOW + '"/><rect x="80" y="80" width="50" height="30" fill="' + BLUE + '"/>' +
+      tx(105, 30, '1', 'mid small') + tx(105, 64, '?', 'mid small') + tx(105, 100, '0', 'mid small') + tx(74, 14, '5 V', 'tiny') + tx(66, 44, n('3,5 V'), 'tiny') + tx(66, 84, n('1,5 V'), 'tiny') + tx(74, 112, '0 V', 'tiny') +
+      '<path d="M136 47H160" class="arrow"/>' + tx(166, 51, n('3,3 V'), 'small hot')],
+    [['Een losse ingang zweeft. Met een stroomrem naar de min staat hij vast op 0.', 'A loose input floats. With a brake to minus it is held firmly at 0.'],
+      wire('M20 34H70') + gateShape('NOT', 70, 34, false, false) + tx(16, 30, '?', 'mid small bad') + tx(200, 38, L('zweeft', 'floats'), 'mid tiny bad') +
+      wire('M20 84H70M40 84V92M40 116V118') + vres(40, 92, 22) + gateShape('NOT', 70, 84, true, false) + tx(56, 104, '10 kΩ', 'tiny') + tx(200, 88, L('vast op 0', 'held at 0'), 'mid tiny ok')],
+  ],
+  'vak-van-woorden-naar-opdrachtgetallen': [
+    [['Laad plek 14 is 0001 1110: opdracht 1 in de bovenste vier bits en plek 14 in de onderste vier. Samen is dat 30.', 'Load place 14 is 0001 1110: instruction 1 in the top four bits and place 14 in the bottom four. Together that is 30.'],
+      '0,0,0,1,1,1,1,0'.split(',').map((b, i) => paperBox(16 + i * 26 + (i > 3 ? 8 : 0), 30, 24, 28, b, i < 4 ? 'lamp on' : 'paper')).join('') +
+      tx(66, 22, L('Laad (1)', 'Load (1)'), 'mid tiny') + tx(176, 22, L('plek 14', 'place 14'), 'mid tiny') + tx(120, 92, '16 × 1 + 14 = 30', 'mid small hot')],
+    [['De bovenste vier draadjes gaan naar de vertaler, de onderste vier naar de adresdraden van het geheugen.', 'The top four wires go to the decoder, the bottom four to the address wires of the memory.'],
+      paperBox(14, 44, 60, 30, '30') + wire('M74 52H120V30H140M74 66H120V90H140') + chipBox(140, 14, 86, 32, L('vertaler', 'decoder')) + chipBox(140, 74, 86, 32, L('geheugen', 'memory')) +
+      tx(100, 24, '0001', 'mid tiny') + tx(100, 104, '1110', 'mid tiny')],
+    [['Je schrijft Laad teller, de assembler zoekt op dat teller op plek 14 staat en schrijft 30.', 'You write Load counter, the assembler looks up that counter is at place 14 and writes 30.'],
+      paperBox(8, 40, 74, 30, L('Laad teller', 'Load counter')) + arr(84, 55, 100, 55) + chipBox(102, 38, 72, 34, 'assembler') + arr(176, 55, 192, 55) + paperBox(194, 40, 38, 30, '30', 'lamp on') +
+      tx(138, 100, L('teller = plek 14', 'counter = place 14'), 'mid tiny')],
+    [['Het aftelprogramma in getallen: 30, 80, 63, 113 en 0. De sprong gaat terug naar plek 1.', 'The countdown program in numbers: 30, 80, 63, 113 and 0. The jump goes back to place 1.'],
+      [[L('Laad 14', 'Load 14'), '30'], [L('Toon', 'Show'), '80'], [L('Min 15', 'Minus 15'), '63'], [L('Spring als over 1', 'Jump if over 1'), '113'], ['Stop', '0']].map(([w, c], i) =>
+        tx(20, 20 + i * 21, String(i), 'tiny') + tx(36, 20 + i * 21, w, 'tiny') + tx(190, 20 + i * 21, c, 'mid small' + (i === 3 ? ' hot' : ''))).join('') +
+      '<path d="M150 79H164V37H150" class="arrow" fill="none"/>'],
+    [['Een opdracht van 32 bits heeft vijf vakjes: een getal, twee kastjes, een functie en het soort opdracht.', 'A 32-bit instruction has five fields: a number, two boxes, a function and the kind of instruction.'],
+      [[12, L('getal', 'number'), '5'], [5, L('bron', 'src'), 'x0'], [3, L('functie', 'func'), '000'], [5, L('doel', 'dest'), 'x1'], [7, 'opcode', '0010011']].reduce((acc: { x: number; out: string; k: number }, [w, name, v]) => {
+        const width = +w * 6.6;
+        return { k: acc.k + 1, x: acc.x + width, out: acc.out + paperBox(acc.x, 40, width - 2, 30, String(v)) + tx(acc.x + width / 2, acc.k % 2 ? 20 : 32, String(name), 'mid tiny') + tx(acc.x + width / 2, 86, String(w), 'mid tiny') };
+      }, { x: 14, out: '', k: 0 }).out + tx(120, 110, 'addi x1, x0, 5', 'mid small')],
+    [['Van programmeertaal tot getallen: de compiler maakt er woorden van, de assembler getallen.', 'From programming language to numbers: the compiler turns it into words, the assembler into numbers.'],
+      paperBox(4, 44, 50, 30, L('taal', 'code')) + arr(56, 59, 66, 59) + chipBox(68, 44, 50, 30, 'compiler') + arr(120, 59, 130, 59) + paperBox(132, 44, 40, 30, L('Laad', 'Load')) + arr(174, 59, 184, 59) + paperBox(186, 44, 50, 30, '30 80', 'lamp on') +
+      tx(28, 30, 'AI', 'mid tiny') + arr(28, 34, 28, 42)],
+  ],
+  'vak-geheugen-en-bussen': [
+    [['Alle onderdelen hangen aan dezelfde draden: de databus en de adresbus.', 'All parts hang on the same wires: the data bus and the address bus.'],
+      '<path d="M10 70H230" class="w thick"/><path d="M10 92H230" class="w"/>' + tx(16, 64, 'data', 'tiny') + tx(16, 106, L('adres', 'address'), 'tiny') +
+      [[20, L('rekenaar', 'calculator')], [92, L('geheugen', 'memory')], [164, L('scherm', 'screen')]].map(([x, l]) => chipBox(+x, 14, 60, 30, String(l)) + wire('M' + (+x + 22) + ' 44V70M' + (+x + 38) + ' 44V92')).join('')],
+    [['Elke adresdraad verdubbelt het aantal plekken: 1, 2, 4, 8 en 16 plekken bij 0 tot 4 draden.', 'Every address wire doubles the number of places: 1, 2, 4, 8 and 16 places with 0 to 4 wires.'],
+      [1, 2, 4, 8, 16].map((v, i) => '<rect x="' + (24 + i * 40) + '" y="' + (98 - v * 5) + '" width="28" height="' + v * 5 + '" rx="3" class="bar strong"/>' + tx(38 + i * 40, 110, String(i), 'mid tiny') + tx(38 + i * 40, 92 - v * 5, String(v), 'mid tiny')).join('') + tx(80, 20, '2ⁿ', 'mid small hot')],
+    [['Twee uitgangen op één draad: alleen de uitgang die aan de beurt is staat aan, de andere staat los.', 'Two outputs on one wire: only the output whose turn it is is on, the other is loose.'],
+      '<path d="M20 100H220" class="w thick"/>' + tx(120, 116, 'bus', 'mid tiny') + chipBox(30, 14, 64, 30, L('aan', 'on')) + chipBox(146, 14, 64, 30, L('los', 'loose')) +
+      wire('M62 44V100', 'hot') + wire('M178 44V62M178 84V100') + '<path d="M178 62L190 80" class="w"/>' + tx(120, 70, L('maar één praat', 'only one talks'), 'mid tiny')],
+    [['De bovenste adresdraad kiest: 0 is het werkgeheugen, 1 is het vaste geheugen.', 'The top address wire chooses: 0 is working memory, 1 is fixed memory.'],
+      '<rect x="70" y="10" width="70" height="50" rx="3" fill="' + BLUE + '"/><rect x="70" y="60" width="70" height="50" rx="3" fill="' + GREEN + '"/>' + tx(105, 40, 'RAM', 'mid small') + tx(105, 90, 'ROM', 'mid small') +
+      tx(146, 18, '0', 'tiny') + tx(146, 64, n('32 768'), 'tiny') + tx(146, 108, n('65 535'), 'tiny') + tx(36, 40, L('bit 15 = 0', 'bit 15 = 0'), 'mid tiny') + tx(36, 90, L('bit 15 = 1', 'bit 15 = 1'), 'mid tiny')],
+    [['8 draden die 10 miljoen keer per seconde iets doorgeven, verplaatsen 10 miljoen bytes per seconde.', '8 wires that pass something on 10 million times per second move 10 million bytes per second.'],
+      [0, 1, 2, 3, 4, 5, 6, 7].map((i) => '<path d="M20 ' + (20 + i * 9) + 'H150" class="w"/>').join('') + arr(150, 52, 176, 52) + tx(206, 56, '10 MB/s', 'mid small hot') + tx(84, 104, '8 bit × 10 MHz', 'mid small')],
+    [['Hoe verder van de kern, hoe groter en hoe trager: het tussengeheugen kost een paar tikken, het werkgeheugen honderden.', 'The further from the core, the bigger and the slower: the in-between memory costs a few ticks, working memory hundreds.'],
+      [[L('kern', 'core'), '', 30], ['L1', '4', 50], ['L2', '15', 70], ['L3', '50', 90], ['RAM', '300', 110]].map(([l, ticks, w], i) =>
+        '<rect x="' + (120 - +w) + '" y="' + (6 + i * 22) + '" width="' + +w * 2 + '" height="18" rx="3" class="' + (i ? 'bar weak' : 'chip') + '"/>' + tx(120, 19 + i * 22, String(l), 'mid tiny' + (i ? '' : ' chiptx')) + (ticks ? tx(120 + +w + 14, 19 + i * 22, String(ticks), 'tiny') : '')).join('')],
   ],
 };
