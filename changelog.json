@@ -1,5 +1,14 @@
 [
   {
+    "version": "0.217",
+    "date": "2026-12-14",
+    "changes": [
+      "Programmeren, Robots, Sensoren, Pico, ESP32, Pc samenstellen en Netwerk beginnen nu met Het verhaal: drie korte lessen zonder spullen over de grote ideeën van het pad.",
+      "Elk verhaal heeft eigen proefjes: sorteren, stappen op volgorde zetten, twee robotwielen besturen en een pin aan- en uitzetten.",
+      "De laatste les van elk verhaal toont alle mijlpalen van het pad en de vraag die je daarna kunt beantwoorden."
+    ]
+  },
+  {
     "version": "0.216",
     "date": "2026-12-14",
     "changes": [
