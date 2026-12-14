@@ -39,4 +39,14 @@ describe('korte knopteksten', () => {
   it('zet geen lesnaam of chipnaam in een knop: die staat als tekst erboven', () => {
     for (const [f, s] of src) expect(s, f).not.toMatch(/t\('(?:Ga verder|Begin): '\)|t\('Alles over de '\)|class="resume"/);
   });
+  /* 14 dec 2026: in de kijklessen (AI, pc, netwerk, verhaal) stonden Terug en Verder los onder de kaart, met een lege strook eronder. */
+  it('zet Terug en Verder in elke lessoort in de vaste balk onderin', () => {
+    const bar = rules(/body\.lesmodus \.les-bar/).find((r) => /position:\s*fixed/.test(r)) ?? '';
+    expect(bar.split('{')[0]).toContain('.code-nav');
+  });
+  it('laat onder een les niet meer ruimte dan de balk onderin nodig heeft', () => {
+    const pads = rules(/^\s*body\.lesmodus\s*$/).flatMap((r) => [...r.matchAll(/padding-bottom:\s*calc\((\d+)px/g)].map((m) => +m[1]));
+    expect(pads.length).toBeGreaterThan(0);
+    for (const h of pads) expect(h).toBeLessThanOrEqual(96);
+  });
 });

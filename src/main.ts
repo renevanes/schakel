@@ -28,7 +28,7 @@ import { earn } from './rewards';
 import { renderPractice } from './practice';
 import { BoardPlan } from './board-plan';
 import { benchList } from './bench';
-import { buddyUrl, mountBuddy, rememberBuddyLesson } from './buddy';
+import { mountBuddy, rememberBuddyLesson } from './buddy';
 import { levelClick } from './level-switch';
 /**
  * Schakel: de lessen, het woordenboek en de navigatie. De andere schermen staan in pages.ts.
@@ -315,7 +315,7 @@ function renderLesson(id: number, work?: 'real' | 'digital'): void {
       }
       case 'theorie': {
         const item = theoryItems[th];
-        return item.html + easierButton('ontdekker', item.html, !!buddyUrl) + '<div class="row"><button class="btn" type="button" data-go="-1">' + icon('back') + t('Terug') + '</button><button class="btn primary" type="button" data-go="1">' + t('Verder') + icon('next') + '</button></div>' +
+        return item.html + '<div class="row"><button class="btn" type="button" data-go="-1">' + icon('back') + t('Terug') + '</button><button class="btn primary" type="button" data-go="1">' + icon('next') + t('Verder') + '</button></div>' +
           '<p class="note"><button class="link" type="button" data-jump>' + icon('wrench') + (built && !tour ? t('Sla de theorie over en ga bouwen') : t('Sla de theorie over en ga proberen')) + '</button></p>';
       }
       case 'probeer':
@@ -363,10 +363,10 @@ function renderLesson(id: number, work?: 'real' | 'digital'): void {
             : '<div class="row"><button class="btn" type="button" data-help="no">' + t('Nee') + '</button><button class="btn primary" type="button" data-help="yes">' + t('Ja, dat zit goed') + '</button></div>') + '</div>';
       case 'snap': {
         const extra = (scene ? storyFigure(L) || ioFigure(L) : '') || loopFigure(L);
-        return buildReward + '<h2>' + t('Zo zit het') + '</h2>' + extra + snapSteps(L.snap) + easierButton(level, L.snap, !!buddyUrl) +
+        return buildReward + '<h2>' + t('Zo zit het') + '</h2>' + extra + snapSteps(L.snap) + easierButton(level) +
           '<h3>' + t('Zo heet het echt') + '</h3><p class="note">' + t('Tik op een kaartje om het echte woord te zien.') + '</p><div class="flips">' +
           L.names.map((n) => { const g = C.glossary[n]; return '<details class="flip"><summary><span>' + (g.kid ?? g.t) + '</span><b aria-hidden="true">?</b></summary><strong>' + g.t + '</strong><span>' + g.s + '</span><button class="link" type="button" data-term="' + n + '">' + icon('info') + t('Meer weten') + '</button></details>'; }).join('') +
-          '</div><p class="note">' + t('Deze les heet in vaktaal: ') + L.tech + '.</p><div class="row"><button class="btn" type="button" data-go="-1">' + t('Terug') + '</button><button class="btn primary" type="button" data-done>' + t('Verder') + icon('next') + '</button></div>';
+          '</div><p class="note">' + t('Deze les heet in vaktaal: ') + L.tech + '.</p><div class="row"><button class="btn" type="button" data-go="-1">' + t('Terug') + '</button><button class="btn primary" type="button" data-done>' + icon('next') + t('Verder') + '</button></div>';
       }
       case 'verder': {
         const lvl = (n: 1 | 2) => L.deeper.filter((d) => d.level === n).map((d) => '<details><summary>' + d.h + '</summary><p>' + d.p + '</p></details>').join('');

@@ -73,12 +73,8 @@ export function levelSwitch(l: Level): string {
  * Zeg het makkelijker: op een hoger niveau zet de knop de les een stand lager.
  * Op Gewone woorden vraag je Sam (AI) om het nog eenvoudiger te zeggen, als Sam aan staat.
  */
-export function easierButton(l: Level, text: string, sam: boolean): string {
-  if (easierLevel(l)) return '<p class="easier-row"><button class="link easier" type="button" data-easier>' + icon('chat') + t('Zeg het makkelijker') + '</button></p>';
-  const plain = text.replace(/<[^>]*>/g, ' ').replace(/\s+/g, ' ').trim().slice(0, 700);
-  if (!sam || !plain) return '';
-  const label = attr(t('Meer uitleg van Sam'));
-  return '<p class="easier-row"><button class="sam-explain-btn" type="button" data-ask-sam="' + attr(t('Kun je dit nog makkelijker uitleggen, in gewone woorden en met een voorbeeld uit het dagelijks leven? ') + '"' + plain + '"') + '" aria-haspopup="dialog" aria-label="' + label + '" title="' + label + '">' + icon('question') + '</button></p>';
+export function easierButton(l: Level): string {
+  return easierLevel(l) ? '<p class="easier-row"><button class="link easier" type="button" data-easier>' + icon('chat') + t('Zeg het makkelijker') + '</button></p>' : '';
 }
 
 /** Het niveau-labeltje op een voorblad, met een uitlegvakje. */
