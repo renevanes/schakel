@@ -43,3 +43,11 @@ jobs:
           fi
           echo "::notice title=token::$(echo "$site" | jq -r '.site_token')"
           echo "::notice title=site_tag::$(echo "$site" | jq -r '.site_tag')"
+      - name: Mag de sleutel de cijfers lezen?
+        run: |
+          [ -z "$CLOUDFLARE_API_TOKEN" ] && exit 0
+          since=$(date -u -d '7 days ago' +%Y-%m-%dT%H:%M:%SZ)
+          q='query($a:String!,$s:Time!){viewer{accounts(filter:{accountTag:$a}){rumPageloadEventsAdaptiveGroups(limit:10,filter:{datetime_geq:$s},orderBy:[count_DESC]){count sum{visits} dimensions{requestHost}}}}}'
+          body=$(jq -n --arg q "$q" --arg a "$CLOUDFLARE_ACCOUNT_ID" --arg s "$since" '{query:$q,variables:{a:$a,s:$s}}')
+          res=$(curl -sS -X POST -H "Authorization: Bearer $CLOUDFLARE_API_TOKEN" -H 'Content-Type: application/json' https://api.cloudflare.com/client/v4/graphql --data "$body")
+          echo "::notice title=graphql::$(echo "$res" | jq -c '{errors: (.errors // [] | map(.message)), data: .data.viewer.accounts[0].rumPageloadEventsAdaptiveGroups}')"
