@@ -642,6 +642,7 @@ p.q { font: 600 1.125rem var(--display); margin: 0; }
 .buddy-error { border: 1px solid var(--hl); background: var(--hl-soft); }
 .buddy-busy { color: var(--muted); font-style: italic; }
 .buddy-chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+.buddy-or { margin: 10px 0 0; font-size: 0.875rem; color: var(--muted); }
 .buddy-verdict { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin-top: 8px; font-size: 0.875rem; color: var(--muted); }
 .buddy-verdict .chip { min-height: 36px; padding: 4px 12px; }
 .buddy-form { display: flex; gap: 8px; padding: 10px 12px 4px; border-top: 1px solid var(--line); }

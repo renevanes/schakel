@@ -1,7 +1,7 @@
 import { focusTextField, textFocusTarget } from './text-focus';
 /** Sam biedt ingebouwde lestips. De AI-chat verschijnt pas met een ingestelde chatserver. */
 import config from './buddy-config.json';
-import { answerHtml, forServer, newSession, pageSummary, type Turn } from './buddy-core';
+import { answerHtml, forServer, lessonOffer, newSession, pageSummary, type LessonSpot, type Turn } from './buddy-core';
 import { lang, t } from './i18n';
 import { samPortrait, samTip } from './sam';
 import { icon } from './icons';
@@ -14,8 +14,10 @@ let lastLesson: { hash: string; title: string; summary: string } | undefined;
 
 /** Vanuit Meer blijft de hulp over de laatst geopende les gaan, alleen tijdens dit bezoek. */
 export function rememberBuddyLesson(hash: string, view: HTMLElement, lessonTitle?: string): void {
-  if (!/^#(?:les-\d+(?:\?|$)|cursus-|theorie-|proefbord-|werktafel-)/.test(hash)) return;
-  const title = lessonTitle ?? view.querySelector('h1')?.textContent;
+  /* Elke les met de vaste balk bovenin telt mee, in welk pad ook. */
+  const top = view.querySelector('.lestop .les-title')?.textContent;
+  if (!top && !/^#(?:les-\d+(?:\?|$)|cursus-|theorie-|proefbord-|werktafel-|code-(?!deel-))/.test(hash)) return;
+  const title = lessonTitle ?? top ?? view.querySelector('h1')?.textContent;
   if (title) lastLesson = { hash, title, summary: buddyUrl ? pageSummary(view.innerText) : '' };
 }
 
@@ -24,6 +26,24 @@ function pageContext(): { pagina: string; paginatekst: string } {
   const hash = location.hash || '#start';
   if (lastLesson && /^#meer/.test(hash)) return { pagina: lastLesson.hash.slice(1), paginatekst: lastLesson.summary };
   return { pagina: hash.slice(1), paginatekst: pageSummary(document.getElementById('view')?.innerText ?? '') };
+}
+
+/**
+ * De les waar je Sam opent: de titel bovenin de les en de kop van de kaart die je nu ziet.
+ * Op het voorblad is er nog geen stap. Vanuit Meer is het de laatst geopende les, zonder stap.
+ */
+function lessonSpot(): LessonSpot | undefined {
+  const view = document.getElementById('view');
+  const top = view?.querySelector('.lestop .les-title')?.textContent?.trim();
+  /* Lessen zonder de balk bovenin: de theorie en de programmeerlessen. Het proefbord en de werktafel zijn geen les met een eigen naam. */
+  const title = top || (lastLesson?.hash === location.hash && /^#(?:theorie|code)-/.test(location.hash) ? lastLesson.title : undefined);
+  if (view && title) {
+    /* Een stap is de kop van de kaart die je ziet: in een les met de balk bovenin en in de theorie. Op het proefbord zijn koppen alleen vakken. */
+    const head = !top && !/^#theorie-/.test(location.hash) ? undefined : [...view.querySelectorAll<HTMLElement>('h2')].find((h) => !h.closest('.lestop, [hidden]') && h.offsetParent !== null)?.textContent?.trim();
+    return { title, ...(head && head !== title ? { step: head } : {}) };
+  }
+  if (lastLesson && /^#meer/.test(location.hash)) return { title: lastLesson.title, earlier: true };
+  return undefined;
 }
 
 interface Saved { sessie: string; beurten: Turn[] }
@@ -161,25 +181,37 @@ export function mountBuddy(): void {
       return;
     }
     form.hidden = false;
-    if (!state.beurten.length) {
+    const chipRow = (box: HTMLElement, items: { label: string; question: string }[]) => {
+      const chips = el(box, 'div', 'buddy-chips');
+      for (const s of items) {
+        const c = el(chips, 'button', 'chip', s.label) as HTMLButtonElement;
+        c.type = 'button';
+        c.onclick = () => { void ask(s.question); };
+      }
+    };
+    if (!state.beurten.length && !offer) {
       const box = el(log, 'div', 'buddy-msg buddy-maatje');
       el(box, 'p', '', t('Waar kan ik je mee helpen?'));
-      const chips = el(box, 'div', 'buddy-chips');
-      for (const s of [t('Mijn lampje gaat niet aan'), t('Wat is een stroomrem?'), t('Welke spullen heb ik nodig?'), t('Hoe werkt een poortwachter?')]) {
-        const c = el(chips, 'button', 'chip', s) as HTMLButtonElement;
-        c.type = 'button';
-        c.onclick = () => { void ask(s); };
-      }
+      chipRow(box, [t('Mijn lampje gaat niet aan'), t('Wat is een stroomrem?'), t('Welke spullen heb ik nodig?'), t('Hoe werkt een poortwachter?')].map((s) => ({ label: s, question: s })));
     }
     for (const turn of state.beurten) {
       const box = el(log, 'div', 'buddy-msg buddy-' + turn.rol);
       if (turn.rol === 'kind') box.textContent = turn.tekst;
       else { const body = el(box, 'div', ''); body.innerHTML = answerHtml(turn.tekst); verdict(turn, box); }
     }
+    /* Geopend in een les: Sam stelt eerst voor die les (of de stap waar je bent) uit te leggen. Ook na een eerder gesprek. */
+    if (offer && !busy) {
+      const o = lessonOffer(offer), box = el(log, 'div', 'buddy-msg buddy-maatje buddy-offer');
+      el(box, 'p', '', o.intro);
+      chipRow(box, o.chips);
+      if (!state.beurten.length) el(box, 'p', 'buddy-or', t('Of vraag iets anders:'));
+    }
     if (busy) el(log, 'div', 'buddy-msg buddy-maatje buddy-busy', t('Even denken…'));
     log.scrollTop = log.scrollHeight;
   }
 
+  /* De les waarover Sam uitleg aanbiedt. Hij geldt tot je een vraag stelt of het venster sluit. */
+  let offer: LessonSpot | undefined;
   let accepted = false;
   const localStorageOk = () => { if (accepted) return true; try { accepted = localStorage.getItem(OK_KEY) === '1'; } catch { /* nog niet */ } return accepted; };
 
@@ -194,6 +226,7 @@ export function mountBuddy(): void {
     if (!buddyUrl || !question || busy || !localStorageOk()) return;
     if (!navigator.onLine) { say(t('Sam werkt alleen met internet. De lessen zelf werken ook zonder.')); return; }
     state.beurten.push({ rol: 'kind', tekst: question });
+    offer = undefined;
     busy = true;
     send.disabled = true;
     input.value = '';
@@ -232,6 +265,7 @@ export function mountBuddy(): void {
     open.hidden = to;
     open.setAttribute('aria-expanded', String(to));
     if (to) {
+      offer = lessonSpot();
       draw();
       fit();
       const target = !buddyUrl ? q('h2') : form.hidden ? panel.querySelector<HTMLElement>('.buddy-log .btn') : textFocusTarget(input, q('h2'));
