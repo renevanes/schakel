@@ -34,7 +34,7 @@ const g = (x: number, y: number, rows: number[][], s = 16, hl?: (v: number) => s
 export const AI_VAK_ART: Record<string, Art[]> = {
   'ai-vak-rekenen-met-rijen-en-tabellen': [
     [['Een dag wordt de rij (18, 3, 0) en een plaatje van 28 bij 28 puntjes een rij van 784 getallen.', 'A day becomes the row (18, 3, 0) and a picture of 28 by 28 dots a row of 784 numbers.'],
-      tx(30, 30, '☀ ' + L('dag', 'day'), 'mid small') + arrow(60, 26, 84, 26) + cells(90, 12, ['18', '3', '0']) +
+      tx(30, 30, '{sun} ' + L('dag', 'day'), 'mid small') + arrow(60, 26, 84, 26) + cells(90, 12, ['18', '3', '0']) +
       [0, 1, 2, 3].map((i) => [0, 1, 2, 3].map((j) => '<rect x="' + (14 + j * 9) + '" y="' + (62 + i * 9) + '" width="8" height="8" class="pixel ' + ((i + j) % 3 ? 'off' : 'on') + '"/>').join('')).join('') +
       arrow(60, 80, 84, 80) + cells(90, 66, ['0', '0,2', '0,9', '…'], false, 34) + tx(160, 112, L('784 getallen', '784 numbers'), 'mid tiny')],
     [['2 × 1 + 0 × 3 + 1 × 2 = 4: elk paar keer elkaar, en dan alles bij elkaar.', '2 × 1 + 0 × 3 + 1 × 2 = 4: each pair multiplied, then everything added.'],

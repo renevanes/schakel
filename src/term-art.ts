@@ -9,9 +9,23 @@ import type { GateName } from './theory-core';
 import { lang, t } from './i18n';
 import { chipById } from './content/chips';
 import { chipPinout } from './chip-view';
+import { symbol } from './icons';
 import './term-art.css';
 
-export const tx = (x: number, y: number, s: string, cls = ''): string => '<text x="' + x + '" y="' + y + '" class="tx ' + cls + '">' + s + '</text>';
+const text = (x: number, y: number, s: string, cls = ''): string => '<text x="' + x + '" y="' + y + '" class="tx ' + cls + '">' + s + '</text>';
+/**
+ * Tekst in een tekening. Begint de tekst met {sun}, {moon}, {rain}, {bolt} of {scales}, dan wordt dat teken getekend
+ * met een icoon uit icons.ts. Zo staat er nooit een emoji in een tekening (tests/emoji.test.ts).
+ */
+export const tx = (x: number, y: number, s: string, cls = ''): string => {
+  const m = /^\{(\w+)\}/.exec(s), name = m?.[1];
+  if (!m || !name) return text(x, y, s, cls);
+  const cl = cls.split(/\s+/), fs = cl.includes('big') ? 20 : cl.includes('tiny') ? 8 : cl.includes('small') ? 11 : 13;
+  const size = Math.max(12, Math.round(fs * 1.15)), rest = s.slice(m[0].length).trim(), gap = rest ? fs * 0.35 : 0, w = size + gap + rest.length * fs * 0.6;
+  const x0 = cl.includes('mid') ? x - w / 2 : cl.includes('end') ? x - w : x;
+  const keep = cl.filter((c) => c && c !== 'mid' && c !== 'end').join(' ');
+  return symbol(name, +(x0 + size / 2).toFixed(1), +(y - fs * 0.36).toFixed(1), size, keep) + (rest ? text(+(x0 + size + gap).toFixed(1), y, rest, keep) : '');
+};
 export const wire = (d: string, cls = ''): string => '<path d="' + d + '" class="w ' + cls + '"/>';
 export const flow = (d: string, cls = ''): string => '<path d="' + d + '" class="flow ' + cls + '"/>';
 
@@ -109,8 +123,8 @@ function arts(): Record<string, Art> {
       wire('M10 60H230') + flow('M10 60H100', 'big') + flow('M140 60H230', 'thin') + resistor(120, 60, ['#d02a2a', '#d02a2a', '#7a4a21', '#c9a227'], 40) + tx(120, 96, 'Ω', 'mid big')],
     r220: ohms('r220', '220 Ω'), r1k: ohms('r1k', '1 kΩ = 1000 Ω'), r10k: ohms('r10k', '10 kΩ'), r100k: ohms('r100k', '100 kΩ'),
     ldr: [t('Licht maakt de rem kleiner. In het donker remt hij veel meer.'),
-      turns([tx(60, 40, '☀', 'big sun') + resistor(120, 70, [], 60) + '<path d="M96 40l10 14m6-18l10 14" class="arrow"/>' + tx(200, 76, t('weinig'), 'mid'),
-        tx(60, 40, '☾', 'big') + resistor(120, 70, [], 60) + tx(200, 76, t('veel'), 'mid')]) + wire('M10 70H90M150 70H170')],
+      turns([tx(60, 40, '{sun}', 'big sun') + resistor(120, 70, [], 60) + '<path d="M96 40l10 14m6-18l10 14" class="arrow"/>' + tx(200, 76, t('weinig'), 'mid'),
+        tx(60, 40, '{moon}', 'big') + resistor(120, 70, [], 60) + tx(200, 76, t('veel'), 'mid')]) + wire('M10 70H90M150 70H170')],
     condensator: [t('Het emmertje (condensator) loopt vol met lading en geeft die daarna weer af.'),
       wire('M10 60H108M132 60H230') + '<path d="M110 36V84M130 36V84" class="w thick"/>' +
       '<rect x="170" y="28" width="40" height="64" rx="4" class="part"/><rect x="172" y="30" width="36" height="60" class="fill-level"/>' + tx(120, 108, 'µF', 'mid small')],

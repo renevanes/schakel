@@ -108,7 +108,7 @@ function bitsGame(): void {
     const width = target.width, bits = toBits(n, width);
     view.innerHTML = head('bits-op-tijd', t('Tik lampjes aan tot je het getal hebt. Hoeveel lukt er in een minuut?')) +
       '<div class="row chips">' + [1, 2, 3].map((l) => '<button type="button" class="chip" data-level="' + l + '" aria-pressed="' + (l === level) + '"' + (running ? ' disabled' : '') + '>' + [4, 6, 8][l - 1] + t(' lampjes') + '</button>').join('') + '</div>' +
-      '<div class="card stack"><div class="row between"><span class="timer' + (left <= 10 && running ? ' low' : '') + '">⏱ ' + left + 's</span><span class="pill">' + t('Score: ') + score + '</span>' + (store.games?.[key()] ? '<span class="pill">' + t('Beste: ') + store.games[key()] + '</span>' : '') + '</div>' +
+      '<div class="card stack"><div class="row between"><span class="timer' + (left <= 10 && running ? ' low' : '') + '">' + icon('clock') + '<b>' + left + 's</b></span><span class="pill">' + t('Score: ') + score + '</span>' + (store.games?.[key()] ? '<span class="pill">' + t('Beste: ') + store.games[key()] + '</span>' : '') + '</div>' +
       (running ? '<p class="target">' + t('Maak ') + '<b>' + target.n + '</b></p><div class="bits' + (width > 6 ? ' tight' : '') + '">' + weights(width).map((v, i) => '<button type="button" data-bit="' + i + '" aria-pressed="' + bits[i] + '"><i></i>' + v + '</button>').join('') + '</div><p class="note">' + t('Nu: ') + n + '</p>'
         : '<p>' + (left === 0 ? t('Tijd om! Je maakte ') + score + t(' getallen.') : t('Klaar? De klok loopt zodra je start.')) + '</p><button class="btn primary" type="button" data-start>' + (left === 0 ? t('Nog een keer') : t('Starten')) + '</button>') + '</div></section>';
   };
@@ -120,7 +120,7 @@ function bitsGame(): void {
     if (d.level) { level = +d.level; target = bitsTarget(level, seed()); }
     else if ('start' in d) {
       running = true; left = 60; score = 0; n = 0; target = bitsTarget(level, seed());
-      timer = window.setInterval(() => { if (!view.querySelector('.timer')) { clearInterval(timer); return; } left--; if (left <= 0) { left = 0; stop(); } else { const el = view.querySelector('.timer'); if (el) { el.textContent = '⏱ ' + left + 's'; el.classList.toggle('low', left <= 10); } } }, 1000);
+      timer = window.setInterval(() => { if (!view.querySelector('.timer')) { clearInterval(timer); return; } left--; if (left <= 0) { left = 0; stop(); } else { const el = view.querySelector('.timer'); if (el) { el.lastElementChild!.textContent = left + 's'; el.classList.toggle('low', left <= 10); } } }, 1000);
     } else if (d.bit && running) {
       n ^= 1 << (target.width - 1 - +d.bit);
       if (n === target.n) { score++; n = 0; target = bitsTarget(level, seed()); }
@@ -140,7 +140,7 @@ function sumGame(): void {
     const cells = (bits: boolean[], cls = '', data = '') => '<span class="bitrow ' + cls + '">' + bits.map((b, i) => data ? '<button type="button" data-' + data + '="' + i + '" class="' + (b ? 'on' : '') + '">' + (b ? 1 : 0) + '</button>' : '<i class="' + (b ? 'on' : '') + '">' + (b ? 1 : 0) + '</i>').join('') + '</span>';
     view.innerHTML = head('optelrace', t('Tel de twee getallen op. Tik op de vakjes onderaan om het antwoord te maken.')) +
       '<div class="row chips">' + [1, 2].map((l) => '<button type="button" class="chip" data-level="' + l + '" aria-pressed="' + (l === level) + '"' + (running ? ' disabled' : '') + '>' + [3, 4][l - 1] + ' bits</button>').join('') + '</div>' +
-      '<div class="card stack"><div class="row between"><span class="timer">⏱ ' + left + 's</span><span class="pill">' + t('Score: ') + score + '</span>' + (store.games?.optelrace ? '<span class="pill">' + t('Beste: ') + store.games.optelrace + '</span>' : '') + '</div>' +
+      '<div class="card stack"><div class="row between"><span class="timer">' + icon('clock') + '<b>' + left + 's</b></span><span class="pill">' + t('Score: ') + score + '</span>' + (store.games?.optelrace ? '<span class="pill">' + t('Beste: ') + store.games.optelrace + '</span>' : '') + '</div>' +
       (running ? '<div class="paper race">' + (showCarry ? '<div class="pr carry"><span>' + t('onthoud') + '</span>' + cells([r.overflow, ...r.carries], 'c') + '</div>' : '') +
         '<div class="pr"><span></span>' + cells([false, ...toBits(task.a, w)], 'ghost-first') + '</div><div class="pr"><span>+</span>' + cells([false, ...toBits(task.b, w)], 'ghost-first') + '</div>' +
         '<div class="pr sum"><span>=</span>' + cells(ans, 'tap', 'a') + '</div></div>' + (feedback ? '<p class="say">' + feedback + '</p>' : '') +
@@ -155,7 +155,7 @@ function sumGame(): void {
     if (d.level) { level = +d.level; reset(); }
     else if ('start' in d) {
       running = true; left = 90; score = 0; feedback = ''; reset();
-      timer = window.setInterval(() => { if (!view.querySelector('.timer')) { clearInterval(timer); return; } left--; if (left <= 0) { left = 0; stop(); } else { const el = view.querySelector('.timer'); if (el) el.textContent = '⏱ ' + left + 's'; } }, 1000);
+      timer = window.setInterval(() => { if (!view.querySelector('.timer')) { clearInterval(timer); return; } left--; if (left <= 0) { left = 0; stop(); } else { const el = view.querySelector('.timer b'); if (el) el.textContent = left + 's'; } }, 1000);
     } else if (d.a !== undefined) ans[+d.a] = !ans[+d.a];
     else if ('hint' in d) showCarry = true;
     else if ('check' in d) {

@@ -6,6 +6,7 @@
 import { Runner, type Kit, type KitPart, type Program, type World } from './code-core';
 import { seen, type CodeInput, type CodeLessonDef } from './content/code-lessen';
 import { artFigure, turns } from './term-art';
+import { symbol } from './icons';
 import { t } from './i18n';
 import './lesson-art.css';
 import './code-preview.css';
@@ -43,7 +44,7 @@ function partSvg(p: KitPart, s: Snap, x: number, y: number): string {
     case 'zoemer': return '<circle cx="' + x + '" cy="' + y + '" r="10" class="chip"/>' + (on ? '<path d="M' + (x + 14) + ' ' + (y - 8) + 'q6 8 0 16M' + (x + 19) + ' ' + (y - 12) + 'q9 12 0 24" class="sound"/>' : '');
     case 'servo': { const a = s.servo[p.pin] ?? 0; return '<rect x="' + (x - 12) + '" y="' + (y - 4) + '" width="24" height="16" rx="3" class="part"/><path d="M' + x + ' ' + y + 'l' + Math.round(-20 * Math.cos((a * Math.PI) / 180)) + ' ' + Math.round(-20 * Math.sin((a * Math.PI) / 180)) + '" class="servo-arm"/>'; }
     case 'knop': { const down = s.held[p.key ?? 'A']; return '<rect x="' + (x - 11) + '" y="' + (y - 11) + '" width="22" height="22" rx="4" class="part"/><circle cx="' + x + '" cy="' + y + '" r="6" class="' + (down ? 'btn-down' : 'btn-up') + '"/>'; }
-    case 'ldr': return '<text x="' + x + '" y="' + (y + 6) + '" class="tx mid big ' + (v >= 500 ? 'sun' : '') + '">' + (v >= 500 ? '☀' : '☾') + '</text>';
+    case 'ldr': return symbol(v >= 500 ? 'sun' : 'moon', x, y, 24);
     case 'vocht': return '<path d="M' + x + ' ' + (y - 13) + 'q11 14 0 24q-11-10 0-24z" class="' + (v >= 500 ? 'drop-wet' : 'drop-dry') + '"/>';
     case 'draaiknop': return '<circle cx="' + x + '" cy="' + y + '" r="12" class="part"/><path d="M' + x + ' ' + y + 'l' + Math.round(10 * Math.cos(Math.PI * (1 - v / 1023))) + ' ' + Math.round(-10 * Math.sin(Math.PI * (1 - v / 1023))) + '" class="w"/>';
     case 'schakelaar': return '<rect x="' + (x - 13) + '" y="' + (y - 14) + '" width="18" height="28" class="door"/><path d="M' + (x + 5) + ' ' + (y - 14) + 'v28" class="' + (v > 0 ? 'w' : 'w dash') + '"/>';

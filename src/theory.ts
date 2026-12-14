@@ -370,7 +370,7 @@ export function renderModule(slug: string): void {
   const hasStairs = (k: number) => m.slug === 'anders' && k === 1 && !!stairs;
   const cardHtml = (c: TheoryCard, k: number) => '<div class="card stack tcard"><h2>' + c.h + '</h2>' +
     (hasStairs(k) ? '<div data-theory-stairs></div>' : c.w ? '' : (theoryPicture(m.slug,k) || theoryArt(m.slug,k) || extraTheoryArt(m.slug,k))) + '<p class="key">' + c.p + '</p>' + (c.w ? '<div class="widget" id="w' + k + '"></div>' : '') +
-    (c.goal ? '<p class="goal" id="goal"><span aria-hidden="true">🎯</span> ' + c.goal + '</p>' : '') + '</div>';
+    (c.goal ? '<p class="goal" id="goal">' + icon('flag') + ' ' + c.goal + '</p>' : '') + '</div>';
   const quizHtml = () => {
     const qi = at - m.cards.length, q = questions[qi];
     if (q) return questionSlot() +
@@ -423,7 +423,7 @@ export function theoryCard(slug: string, k: number): { title: string; html: stri
     title: c.h, live: !!c.w || withStairs,
     html: '<div class="card stack tcard"><h2 tabindex="-1">' + c.h + '</h2>' + (withStairs ? '<div data-theory-stairs></div>' : c.w ? '' : (theoryPicture(slug, k) || theoryArt(slug, k) || extraTheoryArt(slug, k))) +
       '<p class="key">' + c.p + '</p>' + (c.w ? '<div class="widget" data-widget></div>' : '') +
-      (c.goal ? '<p class="goal" data-goal><span aria-hidden="true">🎯</span> ' + c.goal + '</p>' : '') + '</div>',
+      (c.goal ? '<p class="goal" data-goal>' + icon('flag') + ' ' + c.goal + '</p>' : '') + '</div>',
     mount: (root) => {
       const at = root.querySelector<HTMLElement>('[data-theory-stairs]');
       if (at && stairs) mountStairScene(at, stairs);

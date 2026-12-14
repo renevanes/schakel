@@ -13,7 +13,8 @@ import { t } from './i18n';
 export type Stamps = 0 | 1 | 2 | 3;
 /** Hoeveel stempels je in een pad hebt (0 tot 3), en de naam van de laatste. */
 export const STAMP_NAMES = (): string[] => [t('Nog geen stempel'), t('Op weg'), t('Alle lessen klaar'), t('Echt gebouwd')];
-export const STAMP_ICONS = ['', '🚶', '✅', '🔧'];
+/** Namen van iconen uit icons.ts, geen emoji. */
+export const STAMP_ICONS = ['', 'route', 'check', 'wrench'];
 
 export interface StampInfo { stamps: Stamps; /** Wat je nog moet doen voor de volgende stempel, of leeg als je ze alle drie hebt. */ todo: string }
 
@@ -27,9 +28,7 @@ export function pathStamps(c: Content, s: ProgressStore, p: PathDef): StampInfo 
   return { stamps: 3, todo: '' };
 }
 
-export interface Badge { id: string; icon: string; title: string; goal: string; n: number; target: number; hidden?: boolean; group: 'stempel' | 'hoofdstuk' | 'geheim' }
-
-const CHAPTER_ICONS: Record<number, string> = { 0: '📦', 1: '💡', 2: '🧠', 3: '➕', 4: '⏱️', 5: '🖥️', 6: '🔬', 7: '🧮', 8: '💾' };
+export interface Badge { id: string; /** Naam van een icoon uit icons.ts. */ icon: string; title: string; goal: string; n: number; target: number; hidden?: boolean; group: 'stempel' | 'hoofdstuk' | 'geheim' }
 
 /** Alle badges die bij de lessen horen: stempels per pad, hoofdstukken en geheime badges. */
 export function lessonBadges(c: Content, s: ProgressStore): Badge[] {
@@ -48,14 +47,14 @@ export function lessonBadges(c: Content, s: ProgressStore): Badge[] {
   for (const id of computer.chapters) {
     const ch = c.chapters.find((x) => x.id === id), ls = c.lessons.filter((l) => l.chapter === id);
     if (!ch || !ls.length) continue;
-    out.push({ id: 'hoofdstuk-' + id, icon: CHAPTER_ICONS[id] ?? '⭐', title: ch.title, goal: t('Maak alle lessen van dit hoofdstuk klaar.'), group: 'hoofdstuk', n: ls.filter((l) => s.done[l.slug]).length, target: ls.length });
+    out.push({ id: 'hoofdstuk-' + id, icon: ch.icon || 'star', title: ch.title, goal: t('Maak alle lessen van dit hoofdstuk klaar.'), group: 'hoofdstuk', n: ls.filter((l) => s.done[l.slug]).length, target: ls.length });
   }
   const built = (slug: string): number => +!!s.builder?.builds.includes(slug);
   const begun = PATHS.filter((p) => pathItems(c, p).length).map((p) => pathStamps(c, s, p).stamps >= 1);
   out.push(
-    { id: 'geheim-255', icon: '🔢', title: t('Tot 255'), goal: t('Bouw de rekenmachine van 255 echt na.'), group: 'geheim', hidden: true, n: built('de-rekenmachine-van-255'), target: 1 },
-    { id: 'geheim-computer', icon: '🧑‍💻', title: t('Je eigen computer draait'), goal: t('Bouw de computer van Schakel echt na en laat je eigen programma lopen.'), group: 'geheim', hidden: true, n: built('jouw-programma'), target: 1 },
-    { id: 'geheim-alle-paden', icon: '🗺️', title: t('Overal geweest'), goal: t('Haal de stempel Op weg in elk pad.'), group: 'geheim', hidden: true, n: begun.filter(Boolean).length, target: begun.length },
+    { id: 'geheim-255', icon: 'chip', title: t('Tot 255'), goal: t('Bouw de rekenmachine van 255 echt na.'), group: 'geheim', hidden: true, n: built('de-rekenmachine-van-255'), target: 1 },
+    { id: 'geheim-computer', icon: 'screen', title: t('Je eigen computer draait'), goal: t('Bouw de computer van Schakel echt na en laat je eigen programma lopen.'), group: 'geheim', hidden: true, n: built('jouw-programma'), target: 1 },
+    { id: 'geheim-alle-paden', icon: 'map', title: t('Overal geweest'), goal: t('Haal de stempel Op weg in elk pad.'), group: 'geheim', hidden: true, n: begun.filter(Boolean).length, target: begun.length },
   );
   return out;
 }

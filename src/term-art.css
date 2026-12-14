@@ -129,3 +129,10 @@
 @keyframes ta-turn5 { 0% { opacity: 1; } 20% { opacity: 0; } }
 @keyframes ta-turn6 { 0% { opacity: 1; } 16.66% { opacity: 0; } }
 .ta .t-mb { fill: #26313b; } .ta .t-led-on { fill: #ff4d3d; } .ta .t-led-off { fill: #3a4550; }
+/* Getekende tekens in plaats van emoji (symbol in icons.ts). */
+.ta .t-sym { fill: none; stroke: var(--ink); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.ta .t-sym.t-sun { stroke: var(--hl); }
+.ta .t-sym.t-rain { stroke: #3d8bff; }
+.ta .t-sym.t-bad { stroke: var(--plus); }
+.ta .t-sym.t-ok { stroke: var(--ok); }
+.ta .t-sym.t-chiptx { stroke: #e9eff4; }

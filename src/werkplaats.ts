@@ -7,6 +7,7 @@ import type { Content } from './content/types';
 import { PATHS, pathItems, pathProgress, type PathItem, type ProgressStore } from './paths';
 import { pathStamps, STAMP_ICONS, STAMP_NAMES } from './stempels';
 import { t } from './i18n';
+import { icon as btnIcon } from './icons';
 
 export interface Showcase { built: string[]; done: number; stamps: number[] }
 
@@ -48,7 +49,7 @@ export function decodeShowcase(code: string, c: Content): Showcase | null {
 /** De stempels als rij, voor de vitrine. */
 export function stampRow(stamps: number[], c: Content): string {
   return '<ul class="stamp-list">' + PATHS.map((p, i) => [p, stamps[i] ?? 0] as const).filter(([p]) => pathItems(c, p).length).map(([p, r]) =>
-    '<li class="pad-' + p.key + '"><span class="stamp-row" aria-hidden="true">' + [1, 2, 3].map((k) => '<i class="' + (r >= k ? 'on' : '') + '">' + STAMP_ICONS[k] + '</i>').join('') + '</span><span><b>' + p.title + '</b> · ' + STAMP_NAMES()[r] + '</span></li>').join('') + '</ul>';
+    '<li class="pad-' + p.key + '"><span class="stamp-row" aria-hidden="true">' + [1, 2, 3].map((k) => '<i class="' + (r >= k ? 'on' : '') + '">' + btnIcon(STAMP_ICONS[k]) + '</i>').join('') + '</span><span><b>' + p.title + '</b> · ' + STAMP_NAMES()[r] + '</span></li>').join('') + '</ul>';
 }
 
 /* ---------- Foto's op dit toestel ---------- */
