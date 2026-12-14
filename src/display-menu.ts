@@ -1,5 +1,6 @@
 import { DISPLAY_CHOICES, getDisplay, saveDisplay, type DisplaySetting } from './display-settings';
 import { t } from './i18n';
+import { refreshVoices, speechMenuRows } from './speech-view';
 
 /**
  * Het knopje Weergave in de vaste lesbalk: licht of donker, contrast, tekstgrootte, leesletter en beweging,
@@ -25,7 +26,7 @@ function menuBody(): string {
   return '<p class="level-menu-head">' + t('Hoe wil je het zien?') + '</p>' + rows().map((r) =>
     '<div class="display-row" role="radiogroup" aria-label="' + attr(r.name) + '"><span>' + r.name + '</span><div class="display-seg">' +
     DISPLAY_CHOICES[r.key].map((c, n) => '<button type="button" role="radio" data-display-set="' + r.key + ':' + c + '" aria-checked="' + (now[r.key] === c) + '">' + r.labels[n] + '</button>').join('') +
-    '</div></div>').join('') + '<p class="note">' + t('Geldt voor heel Schakel in deze browser.') + '</p>';
+    '</div></div>').join('') + speechMenuRows() + '<p class="note">' + t('Geldt voor heel Schakel in deze browser.') + '</p>';
 }
 
 /** Het knopje met zijn menu, voor in .les-tools. */
@@ -52,7 +53,7 @@ if (typeof document !== 'undefined') document.addEventListener('click', (e) => {
     const menu = sw.querySelector<HTMLElement>('.display-menu')!, open = menu.hidden;
     menu.hidden = !open;
     b.setAttribute('aria-expanded', String(open));
-    if (open) menu.querySelector<HTMLElement>('[aria-checked="true"]')?.focus({ preventScroll: true });
+    if (open) { refreshVoices(menu); menu.querySelector<HTMLElement>('[aria-checked="true"]')?.focus({ preventScroll: true }); }
   } else if (b.dataset.displaySet) {
     const [key, value] = b.dataset.displaySet.split(':');
     saveDisplay({ ...getDisplay(), [key]: value });

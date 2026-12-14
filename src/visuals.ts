@@ -13,7 +13,7 @@ import { chipShort } from './chip-view';
 import { chipByType } from './content/chips';
 import { C, LED_CSS } from './shared';
 import { CHIP_PART, TERM_OF, ioRows, predictRows, stops, storyRows, type IoRow, type PCell } from './visuals-core';
-import { speak } from './speech';
+import { speakElement } from './speech';
 
 const kid = (kind: string): string => { const g = C.glossary[TERM_OF[kind] ?? '']; return g ? g.kid ?? g.t : kind; };
 
@@ -74,16 +74,9 @@ export function partStrip(parts: Part[]): string {
   }).join('') + '</div>';
 }
 
-/** Voorlezen: de tekst van de kaart, zonder de knoppen. Werkt met de stem van het toestel, ook zonder internet. */
+/** Voorlezen: de tekst van de kaart, zonder de knoppen, met de zin die je hoort in een zachte kleur. Werkt met de stem van het toestel, ook zonder internet. */
 export function readAloud(el: HTMLElement, lang: string, button?: HTMLElement): boolean {
-  const copy = el.cloneNode(true) as HTMLElement;
-  copy.querySelectorAll('button:not(.word), .row, svg, .grab, figure, details:not([open]) > :not(summary)').forEach((x) => x.remove());
-  /* Een losse kopie heeft geen opmaak, dus zet zelf een pauze na een kop en een spatie tussen blokken. */
-  copy.querySelectorAll('h1, h2, h3, h4, h5, h6, p, li, dt, dd, div, summary, figcaption, td, th, br').forEach((x) => {
-    const end = /^H\d$|^SUMMARY$|^DT$/.test(x.tagName) && !/[.!?:…]\s*$/.test(x.textContent ?? '') ? '. ' : ' ';
-    x.append(end);
-  });
-  return speak(copy.textContent || '', lang, button);
+  return speakElement(el, lang, button);
 }
 
 /** Een plaatje voor de lessen die je op het scherm doet, zonder schakeling om te tekenen. */
