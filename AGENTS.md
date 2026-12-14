@@ -28,6 +28,8 @@ Deze afspraken gelden voor iedereen die aan de code werkt, ook voor agents.
 - Gebruik eigen tekeningen en animaties (SVG, in de code), geen foto's of video's van buiten. Toon alleen iets als uitnodiging als het echt overtuigt.
 - Alle paden hebben dezelfde opbouw: dezelfde padpagina, dezelfde lesfasen en dezelfde soort vragen. Alleen de inhoud verschilt. Nieuwe stof komt liever in een bestaand pad, als hoofdstuk of extra route, dan in een nieuw pad.
 - Meerkeuzevragen gebruiken `answerButton` uit `src/icons.ts`.
+- Vragen gaan altijd over de inhoud: hoe iets werkt, waarom, en voorbeelden. Nooit over de les, het pad of de lesstructuur zelf (geen "Wat leer je in les 8?", "Waarmee begin je in dit pad?" of de volgorde van de fasen). `tests/vragen-inhoud.test.ts` bewaakt dit voor alle lesvragen, theorievragen, oefeningen en leerdoelvragen, ook in het Engels.
+- Een vraag is altijd herkenbaar: `mountQuestion` zet er het paarse label met het vraagicoon boven (Vraag 1 van 3), de fase heet Vragen en vóór de eerste vraag staat hoeveel vragen er komen.
 - De ontwerpregels en het onderzoek erachter staan in `docs/ontwerpregels.md`.
 
 ## Uitleg

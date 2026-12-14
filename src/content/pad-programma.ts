@@ -61,7 +61,7 @@ export const PAD_PROGRAMMA: Record<string, PadProgramma> = {
     ],
     vragen: {
       '16': ['Hoe worden woorden opdrachten en hoe laat je één processor apps delen?', 'How do words become instructions and how do apps share one processor?'],
-      '15': ['Wat doet een computer, en hoe ga jij er één bouwen?', 'What does a computer do, and how are you going to build one?'],
+      '15': ['Wat doet een computer, en uit welke lagen is hij opgebouwd?', 'What does a computer do, and which layers is it built from?'],
       '0': ['Wat heb je nodig, en hoe werkt een prikbord?', 'What do you need, and how does a breadboard work?'],
       '1': ['Hoe stuur je stroom, en hoe kan stroom zelf een schakelaar bedienen?', 'How do you steer current, and how can current work a switch by itself?'],
       '2': ['Hoe kan een schakeling een vraag beantwoorden?', 'How can a circuit answer a question?'],

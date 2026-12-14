@@ -12,7 +12,7 @@ import { BOARD_SPOTS, PC_CHAPTER, PC_LESSONS, type BoardSpot, type PcLesson, typ
 import { BOOT_START, BOOT_STEPS, MICRO_LINES, MICRO_OPS, MICRO_START, microRight, PC_OPTIONS, PC_START, bootRight, checkPc, leak, levelsOf, readBit, refresh, valueOf, yearsAtOneTick, type PcPick, type PcSlot } from './pc-core';
 import { icon } from './icons';
 import { indexedQuestion, questionStatus } from './question-core';
-import { attemptFor, extraQuestions, mountQuestion, mountReview, questionSlot, quizSummary, reviewSlot } from './question-view';
+import { attemptFor, extraQuestions, mountQuestion, mountReview, questionSlot, questionsIntro, quizSummary, reviewSlot } from './question-view';
 import { lang, t } from './i18n';
 import { earn } from './rewards';
 import { lessonCover, lessonTop, phaseBar, type PhaseGroup, paceChoice } from './lesson-kind';
@@ -265,7 +265,7 @@ export function renderKijkLesson(set: KijkSet, slug: string): void {
   const explainGroup: PhaseGroup = { kind: 'uitleg', label: t('Uitleg'), target: tryFirst ? 2 : 1, units: L.cards.length, start: tryFirst ? 1 : 0 };
   const groups: PhaseGroup[] = [
     ...(tryFirst ? [tryGroup, explainGroup] : [explainGroup, tryGroup]),
-    { kind: 'vraag', label: t('Testen'), target: 2 + mk + L.cards.length, units: questions.length, start: L.cards.length + 1 + makeUnits },
+    { kind: 'vraag', label: t('Vragen'), target: 2 + mk + L.cards.length, units: questions.length, start: L.cards.length + 1 + makeUnits },
     { kind: 'klaar', label: t('Klaar'), target: screens.length - 1, units: 1, start: L.cards.length + 1 + makeUnits + questions.length },
   ].filter(g => g.units > 0) as PhaseGroup[];
   const keyOf = (s: Screen) => s.kind === 'doel' ? undefined : stepKey(s.kind, s.kind === 'uitleg' || s.kind === 'vraag' ? s.n : undefined);
@@ -348,10 +348,10 @@ export function renderKijkLesson(set: KijkSet, slug: string): void {
     const back = at > 0 ? '<button class="btn" type="button" data-go="-1">' + t('Terug') + '</button>' : '';
     const primary = s.kind === 'doel' ? '' : s.kind === 'klaar' ? (!ready() ? '<button class="btn" type="button" data-go="later">' + (lang === 'en' ? 'Continue later' : 'Later verder') + '</button>' :
       '<button class="btn primary" type="button" data-go="next">' + (next ? t('Volgende les: ') + w(next.title) : t('Terug naar het pad')) + '</button>') :
-      '<button class="btn primary" type="button" data-go="1">' + (s.kind === 'vraag' && unanswered(s.n) ? t('Sla over') : t('Verder')) + '</button>';
+      '<button class="btn primary" type="button" data-go="1">' + (s.kind === 'vraag' && unanswered(s.n) ? t('Sla over') : s.kind !== 'vraag' && screens[at + 1]?.kind === 'vraag' ? icon('quiz') + t('Naar de vragen') : t('Verder')) + '</button>';
     navRow.hidden = at === 0; navRow.innerHTML = back + primary;
     if (s.kind === 'vraag') mountQuestion(card.querySelector<HTMLElement>('[data-lesson-question]')!, L.slug, questions[s.n], {
-      title: t('Vraag ') + (s.n + 1) + t(' van ') + questions.length,
+      title: t('Vraag ') + (s.n + 1) + t(' van ') + questions.length, intro: s.n === 0 ? questionsIntro(questions.length) : undefined,
       onAnswer: () => { const next = navRow.querySelector('[data-go="1"]'); if (next) next.textContent = t('Verder'); },
     });
     if (s.kind === 'klaar') mountReview(card.querySelector<HTMLElement>('[data-lesson-review]')!, L.slug, questions, {
