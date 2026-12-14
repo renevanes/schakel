@@ -56,7 +56,7 @@ if (typeof document !== 'undefined') {
     if (!b) return;
     if (b.dataset.speechRate) {
       saveSpeech({ ...getSpeech(), rate: b.dataset.speechRate });
-      b.parentElement!.querySelectorAll('[role="radio"]').forEach((x) => x.setAttribute('aria-checked', String(x === b)));
+      document.querySelectorAll('[data-speech-rate]').forEach((x) => x.setAttribute('aria-checked', String((x as HTMLElement).dataset.speechRate === b.dataset.speechRate)));
       speakSample(code(), t('Zo snel lees ik voor.'));
     } else speakSample(code(), sample());
     e.stopPropagation();
@@ -65,6 +65,7 @@ if (typeof document !== 'undefined') {
     const s = e.target as HTMLSelectElement | null;
     if (!s || s.tagName !== 'SELECT') return;
     if ('speechVoice' in s.dataset) {
+      document.querySelectorAll<HTMLSelectElement>('select[data-speech-voice]').forEach((x) => { if (x !== s) x.value = s.value; });
       saveSpeech({ ...getSpeech(), voice: { ...getSpeech().voice, [code()]: s.value } });
       speakSample(code(), sample());
     } else if ('speechRateSelect' in s.dataset) saveSpeech({ ...getSpeech(), rate: s.value });

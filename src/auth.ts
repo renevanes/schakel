@@ -6,6 +6,7 @@ import { focusTextField } from './text-focus';
  */
 import { t } from './i18n';
 import { icon } from './icons';
+import { setAccountLink } from './account-tool';
 import { accountState } from './profiles';
 import { doneCount, view } from './shared';
 import { AccountError, accountsOn, childLogin, login, recover, register, type Age } from './schakel-account';
@@ -230,4 +231,9 @@ export function headAccount(me: HTMLAnchorElement, profileIcon: string): void {
     me.setAttribute('aria-label', t('Mijn bouwprofiel'));
   }
   me.onclick = () => rememberReturn();
+  /* Hetzelfde knopje in de vaste lesbalk (keuze Rene, 14 dec 2026). */
+  const avatar = me.querySelector('.avatar');
+  setAccountLink({ href: me.getAttribute('href') ?? '#account', label: s ? name || t('Mijn account') : accountsOn ? t('Inloggen') : t('Mijn bouwprofiel'), inner: avatar ? avatar.outerHTML : profileIcon });
 }
+
+if (typeof document !== 'undefined') document.addEventListener('click', (e) => { if ((e.target as Element | null)?.closest?.('.les-me')) rememberReturn(); });

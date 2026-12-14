@@ -1,10 +1,14 @@
 import { DISPLAY_CHOICES, getDisplay, saveDisplay, type DisplaySetting } from './display-settings';
-import { t } from './i18n';
+import { lang, setLang, t } from './i18n';
 import { refreshVoices, speechMenuRows } from './speech-view';
+import changelog from '../changelog.json';
+
+const VERSION = (changelog as { version: string }[])[0].version;
 
 /**
- * Het knopje Weergave in de vaste lesbalk: licht of donker, contrast, tekstgrootte, leesletter en beweging,
- * zonder de les te verlaten. Dezelfde keuzes als op Meer > Weergave en leesbaarheid (#weergave).
+ * Het knopje Weergave en taal, in de kop van elk scherm en in de vaste lesbalk: taal, licht of donker, contrast,
+ * tekstgrootte, leesletter en beweging, zonder de les te verlaten. Dezelfde keuzes als op Meer > Weergave en leesbaarheid (#weergave).
+ * Onderaan staat de versie met Wat is er nieuw (keuze Rene, 14 dec 2026: taal en versie in dit menu, niet als losse knoppen).
  */
 const attr = (s: string) => s.replace(/&/g, '&amp;').replace(/"/g, '&quot;');
 
@@ -23,15 +27,18 @@ function rows(): { key: DisplaySetting; name: string; labels: string[] }[] {
 
 function menuBody(): string {
   const now = getDisplay();
-  return '<p class="level-menu-head">' + t('Hoe wil je het zien?') + '</p>' + rows().map((r) =>
+  const language = '<div class="display-row" role="radiogroup" aria-label="' + attr(t('Taal')) + ' · Language"><span>' + t('Taal') + ' · Language</span><div class="display-seg">' +
+    (['nl', 'en'] as const).map((l) => '<button type="button" role="radio" lang="' + l + '" data-display-lang="' + l + '" aria-checked="' + (lang === l) + '">' + (l === 'nl' ? 'Nederlands' : 'English') + '</button>').join('') + '</div></div>';
+  return '<p class="level-menu-head">' + t('Hoe wil je het zien?') + '</p>' + language + rows().map((r) =>
     '<div class="display-row" role="radiogroup" aria-label="' + attr(r.name) + '"><span>' + r.name + '</span><div class="display-seg">' +
     DISPLAY_CHOICES[r.key].map((c, n) => '<button type="button" role="radio" data-display-set="' + r.key + ':' + c + '" aria-checked="' + (now[r.key] === c) + '">' + r.labels[n] + '</button>').join('') +
-    '</div></div>').join('') + speechMenuRows() + '<p class="note">' + t('Geldt voor heel Schakel in deze browser.') + '</p>';
+    '</div></div>').join('') + speechMenuRows() + '<p class="note">' + t('Geldt voor heel Schakel in deze browser.') + '</p>' +
+    '<p class="display-version"><span>' + t('Schakel bèta') + ' ' + VERSION + '</span> · <a href="#nieuw">' + t('Wat is er nieuw') + '</a></p>';
 }
 
-/** Het knopje met zijn menu, voor in .les-tools. */
+/** Het knopje met zijn menu, voor in .les-tools en in de kop. */
 export function displaySwitch(): string {
-  const label = t('Weergave: kleuren, contrast en tekst');
+  const label = t('Weergave en taal');
   return '<div class="display-switch"><button type="button" class="les-tool" data-display-open aria-expanded="false" aria-haspopup="true" aria-label="' + attr(label) + '" title="' + attr(label) + '">' + displayIcon + '</button>' +
     '<div class="level-menu display-menu" hidden>' + menuBody() + '</div></div>';
 }
@@ -44,9 +51,11 @@ function close(sw: Element): void {
 /** Een tik op het knopje of een keuze in het menu. Elders tikken of Escape doet het menu dicht. */
 if (typeof document !== 'undefined') document.addEventListener('click', (e) => {
   const target = e.target as Element | null;
-  const sw = document.querySelector('.display-switch');
-  if (!sw || !target) return;
-  if (!sw.contains(target)) { close(sw); return; }
+  if (!target) return;
+  const sw = target.closest('.display-switch');
+  document.querySelectorAll('.display-switch').forEach((x) => { if (x !== sw) close(x); });
+  if (!sw) return;
+  if (target.closest('a[href]')) { close(sw); return; }
   const b = target.closest<HTMLElement>('button');
   if (!b) return;
   if ('displayOpen' in b.dataset) {
@@ -54,6 +63,8 @@ if (typeof document !== 'undefined') document.addEventListener('click', (e) => {
     menu.hidden = !open;
     b.setAttribute('aria-expanded', String(open));
     if (open) { refreshVoices(menu); menu.querySelector<HTMLElement>('[aria-checked="true"]')?.focus({ preventScroll: true }); }
+  } else if (b.dataset.displayLang === 'nl' || b.dataset.displayLang === 'en') {
+    if (b.dataset.displayLang !== lang) setLang(b.dataset.displayLang);
   } else if (b.dataset.displaySet) {
     const [key, value] = b.dataset.displaySet.split(':');
     saveDisplay({ ...getDisplay(), [key]: value });
@@ -62,6 +73,5 @@ if (typeof document !== 'undefined') document.addEventListener('click', (e) => {
   e.stopPropagation();
 });
 if (typeof document !== 'undefined') document.addEventListener('keydown', (e) => {
-  const sw = document.querySelector('.display-switch');
-  if (sw && e.key === 'Escape') close(sw);
+  if (e.key === 'Escape') document.querySelectorAll('.display-switch').forEach(close);
 });

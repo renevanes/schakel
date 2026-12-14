@@ -5,6 +5,7 @@ import { artTeaser, circuitTeaserFrames, mountArtTeaser, mountCircuitTeaser } fr
 import { reducedMotion } from './display-settings';
 import { renderDisplay } from './display-view';
 import { renderVoiceHelp } from './speech-view';
+import { displaySwitch } from './display-menu';
 import { kindTag, lessonCover, lessonTop, phaseBar, workModes, type LessonKind, type PhaseGroup, paceChoice } from './lesson-kind';
 import { renderLesdoelen } from './lesdoelen';
 import { parseCourseHash, parseLessonHash } from './course-route';
@@ -69,9 +70,9 @@ import { termArt } from './term-art';
 import { wireTips } from './tips';
 import { stopSpeaking } from './speech';
 import { digitSvg, metaBadges, ioFigure, loopFigure, partStrip, predictFigure, readAloud, screenHero, storyFigure } from './visuals';
-import { levelFor, lessonGuide, $, C, LED_CSS, VERSION, install, uiIcon, lessonById, linkTerms, partRow, rich, save, store, view } from './shared';
+import { levelFor, lessonGuide, $, C, LED_CSS, install, uiIcon, lessonById, linkTerms, partRow, rich, save, store, view } from './shared';
 import { lessonTermsSheet, newChipNote, priorKnowledge, renderGlossary, renderSearch, renderTerm, showTermHits, termSheet } from './begrippen';
-import { lang, setLang, t } from './i18n';
+import { lang, t } from './i18n';
 import { icon, watchIcons } from './icons';
 import { indexedQuestion, readAttempt } from './question-core';
 import { attemptFor, extraQuestions, mountQuestion, mountReview, questionSlot, reviewSlot } from './question-view';
@@ -722,16 +723,13 @@ document.documentElement.lang = lang;
 document.querySelectorAll<HTMLElement>('[data-t]').forEach((el) => { el.textContent = t(el.textContent ?? ''); });
 $('.tabs').setAttribute('aria-label', t('Hoofdmenu'));
 const me = $<HTMLAnchorElement>('#head-me');
-$('#head-version').textContent = VERSION;
 document.querySelectorAll<HTMLElement>('.tabs a').forEach((a) => { a.insertAdjacentHTML('afterbegin', uiIcon(({ leren: 'bouwen', theorie: 'leren' } as Record<string, string>)[a.dataset.tab ?? ''] ?? a.dataset.tab ?? '')); });
 const searchButton = $('#head-search');
 searchButton.innerHTML = icon('search');
 searchButton.setAttribute('aria-label', t('Zoeken'));
 searchButton.title = t('Zoeken');
-const langButton = $('#lang');
-langButton.textContent = lang === 'nl' ? 'EN' : 'NL';
-langButton.setAttribute('aria-label', lang === 'nl' ? 'Switch to English' : 'Schakel over naar Nederlands');
-langButton.onclick = () => setLang(lang === 'nl' ? 'en' : 'nl');
+/* Weergave en taal: hetzelfde knopje als in de lesbalk. Taal en versie staan in zijn menu (keuze Rene, 14 dec 2026). */
+$('#head-display').innerHTML = displaySwitch();
 
 /* Offline: de service worker bewaart de site op het toestel. Zonder werkt alles ook, alleen niet zonder internet. */
 /* In de Android-app zit de site al op het toestel: daar is geen service worker nodig. */

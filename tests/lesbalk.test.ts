@@ -14,6 +14,13 @@ describe('vaste lesbalk', () => {
     const body = top.slice(top.indexOf('export function lessonTop'), top.indexOf('export function lessonOverview'));
     for (const attr of ['level', 'displaySwitch()', 'data-lesson-help', 'data-speak', 'data-lesson-terms', 'data-share-step']) expect(body).toContain(attr);
   });
+  it('de lesbalk heeft ook zoeken en account, zoals de kop; onder 600 px achter het Meer-knopje (keuze Rene, 14 dec 2026)', () => {
+    const top = src('lesson-kind.ts');
+    const body = top.slice(top.indexOf('export function lessonTop'), top.indexOf('export function lessonOverview'));
+    for (const attr of ['data-les-more', 'href="#zoeken"', 'accountTool()']) expect(body).toContain(attr);
+    const css = readFileSync('src/styles.css', 'utf8');
+    expect(css).toMatch(/@media \(max-width: 599px\) \{\s*\.les-more \{/);
+  });
   it('elk lesscherm toont de niveauknop', () => {
     const calls = readdirSync('src').filter((f) => f.endsWith('.ts')).flatMap((f) => [...src(f).matchAll(/lessonTop\(([^\n]*)/g)].map((m) => f + ': ' + m[1]))
       .filter((c) => !c.startsWith('lesson-kind.ts'));

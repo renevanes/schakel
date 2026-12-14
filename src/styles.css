@@ -228,15 +228,13 @@ textarea.search { resize: vertical; }
 /* ---------- Start, leerpad, bestellen, voortgang ---------- */
 a.pill { text-decoration: none; }
 .top .pill { min-height: 32px; display: inline-flex; align-items: center; padding: 2px 10px; align-self: center; }
-.top .head-version { gap: 4px; font-variant-numeric: tabular-nums; }
-@media (max-width: 420px) {
-  .top { gap: 6px; padding-inline: 8px; }
-  .top .head-version { padding-inline: 7px; }
-}
+.head-display { display: inline-flex; align-self: center; }
+.top .les-tool { width: 34px; height: 34px; background: transparent; }
+.top .les-tool .ic { width: 18px; height: 18px; }
+@media (max-width: 420px) { .top { gap: 6px; padding-inline: 8px; } }
 @media (max-width: 360px) {
   .top { gap: 4px; padding-inline: 6px; }
   .top .logo { font-size: 1.125rem; }
-  .top .head-version { padding-inline: 6px; }
 }
 button.pill { background: transparent; font-family: inherit; cursor: pointer; }
 .top .tag { min-width: 0; }
@@ -1153,6 +1151,25 @@ body.lesmodus .head, body.lesmodus .dock { display: none; }
 .les-tool-say.show { opacity: 1; }
 @media (max-width: 400px) { .lestop-row { gap: 6px; } .les-tools { gap: 4px; } .les-tool, .les-tools .level-btn, .les-close { width: 34px; height: 34px; } .les-tool .ic, .les-tools .level-btn .level-bars { width: 17px; height: 17px; } }
 @media (max-width: 360px) { .les-title { display: none; } }
+/* Weergave en taal: onderaan het menu de versie met Wat is er nieuw. */
+.display-version { margin: 2px 4px 0; padding-top: 8px; border-top: 1px solid var(--line); font-size: 0.875rem; color: var(--muted); font-variant-numeric: tabular-nums; }
+/* Delen, zoeken en account in de lesbalk: vanaf 600 px los in de rij, daaronder achter het Meer-knopje (⋯). */
+a.les-tool { text-decoration: none; }
+.les-tool .avatar { width: 24px; height: 24px; font-size: 0.8125rem; }
+.les-more-label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.les-more, .les-more-list { display: contents; }
+.les-more-btn { display: none; }
+@media (max-width: 599px) {
+  .les-more { display: block; position: relative; flex: none; }
+  .les-more-btn { display: grid; }
+  .les-more.open .les-more-btn { border-color: var(--brand); background: var(--hl-soft); }
+  .les-more-list { display: none; }
+  .les-more.open .les-more-list { display: grid; position: absolute; right: 0; top: calc(100% + 6px); z-index: 20; min-width: 200px; gap: 2px; padding: 6px; background: var(--surface); border: 1px solid var(--line); border-radius: 14px; box-shadow: 0 8px 24px rgb(0 0 0 / .18); }
+  .les-more-list .les-tool { width: auto; height: 44px; display: flex; align-items: center; justify-content: flex-start; gap: 10px; padding: 0 10px; border: 0; border-radius: 10px; background: none; color: var(--ink); font: 700 0.9375rem var(--body); }
+  .les-more-list .les-tool:hover { background: var(--hl-soft); }
+  .les-more-list .les-tool .ic { color: var(--brand); }
+  .les-more-list .les-more-label { position: static; width: auto; height: auto; overflow: visible; clip: auto; }
+}
 .les-title { flex: 1; min-width: 0; font: 700 1rem/1.25 var(--display); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .phase-bar ol { list-style: none; margin: 6px 0 0; padding: 0; display: flex; gap: 4px; }
 .phase-bar li { flex: 1 1 0; min-width: 0; }
