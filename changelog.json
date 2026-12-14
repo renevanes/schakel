@@ -1,5 +1,12 @@
 [
   {
+    "version": "0.208",
+    "date": "2026-12-14",
+    "changes": [
+      "Hoe AI werkt: de Vakroute heeft drie nieuwe lessen: terugrekenen door lagen, filters uitgerekend en aandacht uitgerekend."
+    ]
+  },
+  {
     "version": "0.207",
     "date": "2026-12-14",
     "changes": [
