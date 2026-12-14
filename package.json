@@ -1,6 +1,6 @@
 {
   "name": "schakel",
-  "version": "0.226.0",
+  "version": "0.227.0",
   "private": true,
   "license": "MIT",
   "description": "Schakel: leer zelf een computer bouwen, van lampje tot rekenmachine (prototype)",

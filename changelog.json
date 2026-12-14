@@ -1,5 +1,12 @@
 [
   {
+    "version": "0.227",
+    "date": "2026-12-14",
+    "changes": [
+      "Bij Proberen kies je nu tussen Simpel en Van binnen: Simpel toont wat erin gaat en wat eruit komt, Van binnen elke poort. Van binnen staat nu bij achttien poortlessen."
+    ]
+  },
+  {
     "version": "0.226",
     "date": "2026-12-14",
     "changes": [
