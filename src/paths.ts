@@ -48,7 +48,7 @@ export const PATHS: PathDef[] = [
   {
     key: 'computer', title: t('Computer bouwen'), sub: t('Van één lampje tot een computer die een programma uitvoert'), icon: 'computer',
     chapters: [VERHAAL_CHAPTER_ID, 0, 1, 2, 3, 4, 5, 7, 8, PC_CHAPTER_ID, SOFTWARE_CHAPTER_ID, REKEN_CHAPTER_ID, 6, DIEP_CHAPTER_ID], extra: [SOFTWARE_CHAPTER_ID, REKEN_CHAPTER_ID, 6, DIEP_CHAPTER_ID], planned: [],
-    needs: t('Een prikbord, draadjes, lampjes, knoppen en blokjes. Bestellen laat zien wat je per les nodig hebt.'),
+    needs: t('Je hebt een prikbord, draadjes, lampjes, knoppen en blokjes nodig. Bestellen laat zien wat je per les nodig hebt.'),
     learn: t('Hoe stroom, schakelaars en poorten samen kunnen rekenen en onthouden.'), after: [],
   },
   {

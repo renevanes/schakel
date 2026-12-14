@@ -445,7 +445,7 @@ export function workshop(id: number, lang: Language): Lesson {
         );
   const challenge = cpu
     ? w(
-        'Zet de voeding uit. Verwissel alleen de teller-uiteinden van de programmadraadjes ERBIJ en TONEN. Herstart. Welk getal blijft nu op D staan? Voorspel, bouw en controleer: D toont 2 en het werkgetal wordt later 3.',
+        'Zet de voeding uit. Verwissel alleen de teller-uiteinden van de programmadraadjes ERBIJ en TONEN. Herstart. Welk getal blijft nu op D staan? Voorspel het eerst, bouw het en controleer het dan. D toont 2 en het werkgetal wordt later 3.',
         'Power down. Swap only the counter ends of the ADD and SHOW program leads. Reset. Predict and test: D now holds 2 while the working number later becomes 3.',
       )
     : pair

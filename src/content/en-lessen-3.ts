@@ -95,7 +95,7 @@ export const lessons3: Record<string, LessonText> = {
     title: 'The computer on your screen', tech: 'The programmable computer',
     goal: 'Write a program and watch the computer carry it out step by step.',
     tryText: 'This is a small computer, made of everything you have built. Put instructions in the memory and press Start.',
-    snap: 'A computer is what you have already built: a ticker, a counter, a memory with instructions, a calculating block and a register. The program is the list of instructions. Another program, another job.',
+    snap: 'A computer is what you have already built: a ticker, a counter, a memory with instructions, a calculating block and a register. The program is the list of instructions. Give it another program and it does another job.',
     challenge: 'Write a program that counts down from 9 to 0 and then stops.',
     coach: 'Have your child predict on paper what the program will do first, and then run it. The difference between the plan and what the computer does is exactly how programmers find mistakes.',
     intro: {

@@ -77,8 +77,8 @@ export function mountCourseDemo(root: HTMLElement, key: string): void {
     } else if (key === 'schakelaar' || key === 'poorten') {
       const on = a && (key === 'schakelaar' || b);
       stage.innerHTML = diagram(key === 'schakelaar' ? 'switch' : 'and',a,b) + '<p class="lab-legend">' +
-        (key === 'schakelaar' ? t('Batterij links, schakelaar bovenaan en lampje rechts.') :
-          t('Batterij links, schakelaars A en B bovenaan en lampje rechts.')) + '</p>';
+        (key === 'schakelaar' ? t('Links staat de batterij, bovenaan de schakelaar en rechts het lampje.') :
+          t('Links staat de batterij, bovenaan staan schakelaars A en B en rechts staat het lampje.')) + '</p>';
       line = key === 'schakelaar' ? (a ? t('Dicht: lampje aan (1).') : t('Open: lampje uit (0).')) : 'A = ' + Number(a) + ' · B = ' + Number(b) + ' → ' + t('Uitkomst') + ' = ' + Number(on);
     } else if (key === 'getallen') {
       stage.innerHTML = bitLamps(value,4,[8,4,2,1]);

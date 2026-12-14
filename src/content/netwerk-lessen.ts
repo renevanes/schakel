@@ -56,7 +56,7 @@ export const NET_LESSONS: PcLesson[] = [
     cards: [
       { h: ['Acht draden is te veel', 'Eight wires is too many'], p: ['In je computer gaan getallen over acht draadjes tegelijk. Naar de buren of naar de andere kant van de wereld kan dat niet: daar heb je maar één draad, één glasvezel of één radiogolf.', 'Inside your computer numbers travel over eight wires at once. To the neighbours or the other side of the world that does not work: there you have just one wire, one fibre or one radio wave.'] },
       { h: ['Na elkaar', 'One after another'], p: ['Dus stuur je de bits na elkaar: aan is 1, uit is 0. Zender en ontvanger spreken een ritme af, zoals jouw tikker. Bij elke tik leest de ontvanger één bit.', 'So you send the bits one after another: on is 1, off is 0. Sender and receiver agree a rhythm, like your ticker. At every tick the receiver reads one bit.'] },
-      { h: ['Heel snel', 'Very fast'], p: ['Thuis-wifi doet honderden miljoenen bits per seconde. Een glasvezel nog veel meer. Het idee blijft hetzelfde: bits na elkaar.', 'Home wifi does hundreds of millions of bits per second. A fibre far more. The idea stays the same: bits one after another.'] },
+      { h: ['Heel snel', 'Very fast'], p: ['Thuis-wifi stuurt honderden miljoenen bits per seconde. Een glasvezel stuurt er nog veel meer. Het idee blijft hetzelfde: bits na elkaar.', 'Home wifi does hundreds of millions of bits per second. A fibre far more. The idea stays the same: bits one after another.'] },
     ],
     widget: { w: 'serieel', h: ['Proefje: lees de draad', 'Try it: read the wire'], p: ['Hieronder zie je wat er over de draad ging: acht tikken, hoog is 1 en laag is 0. Zet de acht bits goed en zie welke letter het is.', 'Below you see what went over the wire: eight ticks, high is 1 and low is 0. Set the eight bits and see which letter it is.'], goal: ['Lees alle drie de letters van het bericht.', 'Read all three letters of the message.'] },
     quiz: [
@@ -138,7 +138,7 @@ export const NET_LESSONS: PcLesson[] = [
     slug: 'net-echt-of-nep',
     title: ['Echt of nep?', 'Real or fake?'],
     goal: ['Herken oplichting in berichten, voordat je klikt.', 'Recognise scams in messages, before you click.'],
-    learn: ['Haast, geld en gegevens vragen: dan is het bijna altijd nep.', 'Hurry, money and asking for details: then it is almost always fake.'],
+    learn: ['Heeft een bericht haast en vraagt het om geld of gegevens, dan is het bijna altijd nep.', 'If a message is in a hurry and asks for money or details, it is almost always fake.'],
     cards: [
       { h: ['De slimste aanval', 'The smartest attack'], p: ['De meeste inbraken gaan niet via de computer, maar via de mens. Een nepbericht (phishing) probeert je zelf je wachtwoord of geld te laten geven.', 'Most break-ins do not go through the computer, but through the person. A fake message (phishing) tries to make you hand over your password or money yourself.'] },
       { h: ['De kenmerken', 'The signs'], p: ['Haast (“binnen 1 uur”), geld, een link naar een inlogpagina, een nieuw nummer van een bekende, of iets wat te mooi is om waar te zijn. Een echte bank vraagt nooit om je pincode.', 'Hurry (“within 1 hour”), money, a link to a login page, a new number from someone you know, or something too good to be true. A real bank never asks for your PIN.'] },

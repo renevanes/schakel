@@ -80,7 +80,7 @@ export const PCB_LESSONS: PcLesson[] = [
     slug: 'pcb-processor-en-koeler',
     title: ['Processor en koeler', 'Processor and cooler'],
     goal: ['Zet de processor de goede kant op in de voet, met precies genoeg koelpasta.', 'Put the processor the right way round in the socket, with just enough thermal paste.'],
-    learn: ['Driehoekje op driehoekje, en een erwtje koelpasta.', 'Triangle on triangle, and a pea of thermal paste.'],
+    learn: ['Je legt het driehoekje van de processor op dat van de voet, en je gebruikt een erwtje koelpasta.', 'You line up the triangle on the processor with the one on the socket, and you use a pea of thermal paste.'],
     built: { slug: 'het-geheime-slot', what: ['Bij je blokjes wees de inkeping naar rij 1. Bij een processor wijst een driehoekje de goede kant aan.', 'With your blocks, the notch pointed to row 1. On a processor, a little triangle shows the right way.'] },
     cards: [
       { h: ['Eerst op het moederbord', 'Motherboard first'], p: ['Zet de processor erin terwijl het moederbord nog op de doos ligt, niet in de kast. Dan zie je alles en kun je goed drukken.', 'Fit the processor while the motherboard is still lying on its box, not in the case. Then you can see everything and press properly.'] },
@@ -152,7 +152,7 @@ export const PCB_LESSONS: PcLesson[] = [
     slug: 'pcb-besturingssysteem-erop',
     title: ['Het besturingssysteem erop', 'Installing the operating system'],
     goal: ['Zet een besturingssysteem op je nieuwe pc, in de goede volgorde.', 'Put an operating system on your new PC, in the right order.'],
-    learn: ['Stick maken, ervan opstarten, installeren, dan updates en drivers.', 'Make a stick, boot from it, install, then updates and drivers.'],
+    learn: ['Je maakt een stick, start daarvan op en installeert het besturingssysteem. Daarna komen de updates en drivers.', 'You make a stick, boot from it and install the operating system. Then come the updates and drivers.'],
     cards: [
       { h: ['Een lege SSD', 'An empty SSD'], p: ['Je nieuwe SSD is leeg. De opstartchip vindt dus niets om te starten (het lampje BOOT). Je zet het besturingssysteem er zelf op, vanaf een USB-stick.', 'Your new SSD is empty. So the start-up chip finds nothing to start (the BOOT light). You put the operating system on it yourself, from a USB stick.'] },
       { h: ['De stick', 'The stick'], p: ['Op een andere computer maak je met het hulpprogramma van de maker (Windows) of een programma als balenaEtcher (Linux) een opstart-stick. Op de nieuwe pc kies je in het opstartmenu, vaak met F11 of F12, die stick.', 'On another computer you make a boot stick with the maker’s tool (Windows) or a program like balenaEtcher (Linux). On the new PC you choose that stick in the boot menu, often with F11 or F12.'] },

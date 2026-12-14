@@ -326,7 +326,7 @@ export function renderProefbord(start: number | { lesson: Lesson; mode: 'bouw' |
       case 'chip': return (chipByType(p.type) ? chipByType(p.type)![lang].s + ' ' : '') +
         t('Een blokje staat over de gleuf, met pootje 1 bij het kuiltje in kolom e. Het hoogste pootje gaat naar plus, het pootje linksonder naar min.');
       case 'cap': return t('Een emmertje voor stroom: het loopt vol en weer leeg. Bij een groot emmertje gaat het lange pootje naar plus.');
-      case 'ldr': return t('Een stroomrem die verandert met het licht. Veel licht: weinig remmen.');
+      case 'ldr': return t('Een stroomrem die verandert met het licht. Bij veel licht remt hij weinig.');
       case 'seg': return t('Zeven lampjes in de vorm van een 8. Het schermpje staat over de gleuf.');
       default: return '';
     }
