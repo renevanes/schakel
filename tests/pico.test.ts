@@ -3,6 +3,8 @@ import { Runner, emptyProgram, toPython, type Program } from '../src/code-core';
 import { PICO_CHAPTERS, PICO_LESSONS } from '../src/content/pico-lessen';
 import { PATHS, findCodeLesson, pathItems } from '../src/paths';
 import { nl } from '../src/content/nl';
+import { PAD_VERHALEN } from '../src/content/pad-verhaal';
+const verhaal = (k: string): string[] => PAD_VERHALEN.find((v) => v.pad === k)!.lessons.map((l) => l.slug);
 
 const lesson = (slug: string) => PICO_LESSONS.find((l) => l.slug === slug)!;
 
@@ -46,7 +48,7 @@ describe('de Pico-lessen', () => {
   it('heeft geldige hoofdstukken en staat in het pad Pico', () => {
     for (const l of PICO_LESSONS) expect(PICO_CHAPTERS.some((c) => c.key === l.chapter), l.slug).toBe(true);
     const items = pathItems(nl, PATHS.find((p) => p.key === 'pico')!);
-    expect(items.map((i) => i.slug)).toEqual(PICO_LESSONS.map((l) => l.slug));
+    expect(items.map((i) => i.slug)).toEqual([...verhaal('pico'), ...PICO_LESSONS.map((l) => l.slug)]);
     expect(findCodeLesson('stoplicht-pico')?.path.key).toBe('pico');
   });
 });

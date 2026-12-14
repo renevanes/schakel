@@ -7,9 +7,10 @@ import { PC_LESSONS } from '../src/content/pc-lessen';
 import { PCB_LESSONS } from '../src/content/pcbouw-lessen';
 import { REKEN_LESSONS } from '../src/content/reken-lessen';
 import { VERHAAL_LESSONS } from '../src/content/verhaal-lessen';
+import { PAD_VERHALEN } from '../src/content/pad-verhaal';
 import { lessonArt, lessonArtKeys, makeArt } from '../src/lesson-art';
 
-const ALL = [...DIEP_LESSONS, ...VAK_LESSONS, ...NET_LESSONS, ...AI_LESSONS, ...PC_LESSONS, ...PCB_LESSONS, ...REKEN_LESSONS, ...VERHAAL_LESSONS];
+const ALL = [...DIEP_LESSONS, ...VAK_LESSONS, ...NET_LESSONS, ...AI_LESSONS, ...PC_LESSONS, ...PCB_LESSONS, ...REKEN_LESSONS, ...VERHAAL_LESSONS, ...PAD_VERHALEN.flatMap((v) => v.lessons)];
 
 describe('de tekeningen bij de kijklessen', () => {
   it('horen bij bestaande lessen en hebben precies één tekening per uitlegkaart en per maakstap', () => {

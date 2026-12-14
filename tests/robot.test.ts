@@ -3,6 +3,8 @@ import { Robot, Runner, emptyProgram, toPython, box, type World } from '../src/c
 import { ROBOT_CHAPTERS, ROBOT_LESSONS } from '../src/content/robot-lessen';
 import { PATHS, findCodeLesson, pathItems } from '../src/paths';
 import { nl } from '../src/content/nl';
+import { PAD_VERHALEN } from '../src/content/pad-verhaal';
+const verhaal = (k: string): string[] => PAD_VERHALEN.find((v) => v.pad === k)!.lessons.map((l) => l.slug);
 
 const open: World = { w: 200, h: 200, walls: box(0, 0, 200, 200), start: { x: 100, y: 100, h: 0 } };
 
@@ -54,8 +56,8 @@ describe('de robotlessen', () => {
   it('staan in het pad Robots en zijn te vinden', () => {
     const robots = PATHS.find((p) => p.key === 'robots')!;
     const items = pathItems(nl, robots);
-    expect(items.map((i) => i.slug)).toEqual(ROBOT_LESSONS.map((l) => l.slug));
-    expect(items.every((i) => i.href === '#code-' + i.slug)).toBe(true);
+    expect(items.map((i) => i.slug)).toEqual([...verhaal('robots'), ...ROBOT_LESSONS.map((l) => l.slug)]);
+    expect(items.every((i) => i.href === (i.slug.startsWith('verhaal-') ? '#' : '#code-') + i.slug)).toBe(true);
     expect(findCodeLesson('volg-de-lijn')?.path.key).toBe('robots');
     expect(findCodeLesson('hallo-bordje')?.path.key).toBe('programmeren');
   });

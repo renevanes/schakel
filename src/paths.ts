@@ -17,6 +17,7 @@ import { PCB_CHAPTER, PCB_CHAPTER_ID, PCB_LESSONS, PCB_PARTS } from './content/p
 import { NET_CHAPTER, NET_CHAPTER_ID, NET_LESSONS, NET_PARTS } from './content/netwerk-lessen';
 import { REKEN_CHAPTER, REKEN_CHAPTER_ID, REKEN_LESSONS } from './content/reken-lessen';
 import { VERHAAL_CHAPTER, VERHAAL_CHAPTER_ID, VERHAAL_LESSONS } from './content/verhaal-lessen';
+import { PAD_VERHAAL_IDS as PV, PAD_VERHALEN, padVerhaalChapter } from './content/pad-verhaal';
 import { lang, t } from './i18n';
 
 export type PathKey = 'computer' | 'programmeren' | 'robots' | 'sensoren' | 'pico' | 'esp32' | 'ai' | 'samenstellen' | 'netwerk';
@@ -54,31 +55,31 @@ export const PATHS: PathDef[] = [
   },
   {
     key: 'programmeren', title: t('Programmeren'), sub: t('Laat een klein bordje doen wat jij bedenkt, met blokken'), icon: 'board',
-    chapters: [], planned: [], code: true, parts: [['mb', 1]],
+    chapters: [PV.programmeren], planned: [], code: true, parts: [['mb', 1]],
     needs: t('Een micro:bit, ongeveer 20 euro. Alles kun je eerst op het scherm proberen.'),
     learn: t('Hoe je een computer opdrachten geeft: als-dan, herhalen, tellen en meten.'), after: ['het-geheime-slot', 'geheimtaal-van-lampjes'],
   },
   {
     key: 'robots', title: t('Robots'), sub: t('Een robotauto die rijdt, ziet en zelf beslist'), icon: 'robot',
-    chapters: [], planned: [], code: true, parts: [['mb', 1], ['cutebot', 1]],
+    chapters: [PV.robots], planned: [], code: true, parts: [['mb', 1], ['cutebot', 1]],
     needs: t('Een micro:bit en een robotauto, samen vanaf ongeveer 50 euro. Op het scherm rijdt een robotauto die net zo werkt.'),
     learn: t('Hoe een robot meet, beslist en beweegt, en waarom hij soms toch botst.'), after: [],
   },
   {
     key: 'sensoren', title: t('Sensoren en slim huis'), sub: t('Meet licht, warmte en vocht en laat je huis slim reageren'), icon: 'plant',
-    chapters: [], planned: [], code: true, parts: [['mb', 1], ['clips', 1], ['vocht', 1], ['fan', 1], ['mosfet', 1], ['servo', 1], ['pomp', 1], ['zoemer', 1], ['reed', 1], ['bat4', 1]],
+    chapters: [PV.sensoren], planned: [], code: true, parts: [['mb', 1], ['clips', 1], ['vocht', 1], ['fan', 1], ['mosfet', 1], ['servo', 1], ['pomp', 1], ['zoemer', 1], ['reed', 1], ['bat4', 1]],
     needs: t('Een micro:bit met een paar losse onderdelen: een vochtsensor, een servo, een ventilatortje of pompje met schakelmodule, een zoemer en een deurcontact. Alles kun je eerst op het scherm proberen.'),
     learn: t('Hoe apparaten in huis meten en zelf iets aanzetten.'), after: ['het-nachtlampje', 'het-alarm'],
   },
   {
     key: 'pico', title: t('Pico op het prikbord'), sub: t('Een computertje van een paar euro, met de spullen die je al hebt'), icon: 'pico',
-    chapters: [], planned: [], code: true, parts: [['pico', 1], ['bb', 1], ['led', 1], ['res', 1], ['btn', 1], ['ldr', 1], ['wire', 1]],
+    chapters: [PV.pico], planned: [], code: true, parts: [['pico', 1], ['bb', 1], ['led', 1], ['res', 1], ['btn', 1], ['ldr', 1], ['wire', 1]],
     needs: t('Een Raspberry Pi Pico H van ongeveer 6 euro, een USB-kabel en spullen die je al hebt: een prikbord, lampjes, stroomremmen, knoppen en een lichtsensor.'),
     learn: t('Hoe je met Python lampjes, knoppen en een sensor op een prikbord bestuurt.'), after: ['het-nachtlampje', 'eerste-programma'],
   },
   {
     key: 'esp32', title: t('ESP32: je huis echt slim'), sub: t('Een bordje met wifi dat je met je telefoon bedient, zonder cloud'), icon: 'wifi',
-    chapters: [], planned: [], code: true, parts: [['esp32', 1], ['bb', 1], ['led', 1], ['res', 1], ['btn', 1], ['ldr', 1], ['wire', 1]],
+    chapters: [PV.esp32], planned: [], code: true, parts: [['esp32', 1], ['bb', 1], ['led', 1], ['res', 1], ['btn', 1], ['ldr', 1], ['wire', 1]],
     needs: t('Een ESP32-C3 DevKit van ongeveer 9 euro, een USB-kabel, thuis-wifi en spullen die je al hebt: een prikbord, een lampje, stroomremmen, een knop en een lichtsensor.'),
     learn: t('Hoe een slim apparaat in je eigen wifi meet, beslist en een webpagina voor je telefoon maakt.'), after: ['het-nachtlampje'],
   },
@@ -90,13 +91,13 @@ export const PATHS: PathDef[] = [
   },
   {
     key: 'samenstellen', title: t('Pc samenstellen'), sub: t('Zelf een echte pc in elkaar zetten, stap voor stap'), icon: 'tools',
-    chapters: [PCB_CHAPTER_ID], planned: [],
+    chapters: [PV.samenstellen, PCB_CHAPTER_ID], planned: [],
     needs: t('Alles kan eerst op het scherm. Om echt te bouwen heb je de onderdelen van een pc nodig, een kruiskopschroevendraaier en de handleiding van je moederbord.'),
     learn: t('Hoe je veilig een processor, geheugen, SSD en voeding in een kast zet, de eerste keer opstart en het besturingssysteem installeert.'), after: [],
   },
   {
     key: 'netwerk', title: t('Netwerk en veiligheid'), sub: t('Hoe computers met elkaar praten, en hoe je dat veilig houdt'), icon: 'wifi',
-    chapters: [NET_CHAPTER_ID], planned: [],
+    chapters: [PV.netwerk, NET_CHAPTER_ID], planned: [],
     needs: t('Alles kan op het scherm. Voor de bouwles gebruik je een prikbord, twee blokjes, een schakelaar, een knop en vier lampjes.'),
     learn: t('Hoe bits over één draad gaan, hoe pakketjes hun weg vinden en hoe je jezelf beschermt met sterke wachtwoorden en een scherp oog voor nepberichten.'), after: [],
   },
@@ -108,7 +109,8 @@ const w = (x: [string, string]): string => x[lang === 'en' ? 1 : 0];
 /** Eén les in een pad, of het nu een bouwles of een programmeerles is. */
 export interface PathItem { slug: string; title: string; goal: string; href: string; chapter: { key: string; title: string; sub: string; icon: string }; lesson?: Lesson }
 export function pathItems(c: Content, p: PathDef): PathItem[] {
-  if (p.code) { const { lessons, chapters } = codeSet(p.key); return lessons.map((l) => { const ch = chapters.find((x) => x.key === l.chapter)!; return { slug: l.slug, title: w(l.title), goal: w(l.goal), href: '#code-' + l.slug, chapter: { key: ch.key, title: w(ch.title), sub: w(ch.sub), icon: p.icon } }; }); }
+  /* Een programmeerpad begint met de kijklessen van Het verhaal, daarna de programmeerlessen. */
+  if (p.code) { const { lessons, chapters } = codeSet(p.key); return [...KIJK.filter((k) => p.chapters.includes(k.id)).flatMap(kijkItems), ...lessons.map((l) => { const ch = chapters.find((x) => x.key === l.chapter)!; return { slug: l.slug, title: w(l.title), goal: w(l.goal), href: '#code-' + l.slug, chapter: { key: ch.key, title: w(ch.title), sub: w(ch.sub), icon: p.icon } }; })]; }
   const items: PathItem[] = pathLessons(c, p).map((l) => { const ch = c.chapters.find((x) => x.id === l.chapter)!; return { slug: l.slug, title: l.title, goal: l.goal, href: '#les-' + l.id, chapter: { key: String(ch.id), title: ch.title, sub: ch.sub, icon: ch.icon }, lesson: l }; });
   /* Hoofdstukken met kijklessen (Van jouw computer naar je laptop, Hoe AI werkt): elke bouwles staat direct na de kijkles die erbij hoort. */
   let out = items;
@@ -141,6 +143,7 @@ export const KIJK: KijkChapter[] = [
   { id: VERHAAL_CHAPTER_ID, chapter: VERHAAL_CHAPTER, lessons: VERHAAL_LESSONS },
   { id: DIEP_CHAPTER_ID, chapter: DIEP_CHAPTER, lessons: DIEP_LESSONS },
   { id: VAK_CHAPTER_ID, chapter: VAK_CHAPTER, lessons: VAK_LESSONS },
+  ...PAD_VERHALEN.map((v) => ({ id: v.id, chapter: padVerhaalChapter(v), lessons: v.lessons })),
 ];
 export const kijkItems = (k: KijkChapter): PathItem[] => k.lessons.map((l) => ({ slug: l.slug, title: w(l.title), goal: w(l.goal), href: '#' + l.slug, chapter: { key: k.chapter.key, title: w(k.chapter.title), sub: w(k.chapter.sub), icon: k.chapter.icon } }));
 /** De kijklessen Van jouw computer naar je laptop als lessen in het pad. */

@@ -19,6 +19,7 @@ import { PCB_CHAPTER_ID } from './pcbouw-lessen';
 import { NET_CHAPTER_ID } from './netwerk-lessen';
 import { REKEN_CHAPTER_ID } from './reken-lessen';
 import { VERHAAL_CHAPTER_ID } from './verhaal-lessen';
+import { PAD_VERHALEN } from './pad-verhaal';
 import type { Content, Lesson, PartInfo, Step, Term } from './types';
 import { withShops, checkedSince } from './catalogus';
 import { chipGlossary } from './chips';
@@ -1850,6 +1851,7 @@ export const nl: Content = {
     { id: 6, title: 'Eigen chips', sub: 'Extra route: bouw zelf wat er in een blokje zit', icon: 'npn' },
     { id: DIEP_CHAPTER_ID, title: 'Nog dieper', sub: 'Extra route: maak zelf een stroomrem, een schakelaar en een relais, en zie hoe een chip ontstaat', icon: 'npn' },
     { id: VAK_CHAPTER_ID, title: 'Vakroute: elektronica en digitale techniek', sub: 'Extra route op Technisch niveau: reken zelf na wat je bouwde, zoals een vakopleiding het leert', icon: 'chip' },
+    ...PAD_VERHALEN.map((v) => ({ id: v.id, title: 'Het verhaal', sub: v.sub[0], icon: 'story' })),
   ],
   lessons,
 };

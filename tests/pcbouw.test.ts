@@ -5,6 +5,8 @@ import { en } from '../src/content/en';
 import { CABLES, CAUSES, INSTALL_START, INSTALL_STEPS, LAMPS, PCB_CHAPTER_ID, PCB_LESSONS, PLACES, SAFE_TASKS } from '../src/content/pcbouw-lessen';
 import { currentPath, pathItems, pathOf } from '../src/paths';
 import { PASTE_RIGHT, cpuRight, orderRight, slotVerdict } from '../src/pcbouw-core';
+import { PAD_VERHALEN } from '../src/content/pad-verhaal';
+const verhaal = (k: string): string[] => PAD_VERHALEN.find((v) => v.pad === k)!.lessons.map((l) => l.slug);
 
 describe('Pc samenstellen', () => {
   it('heeft zes lessen met uitleg, een proefje en vragen, in het Nederlands en het Engels', () => {
@@ -25,7 +27,7 @@ describe('Pc samenstellen', () => {
   it('is een eigen pad met hoofdstuk 11', () => {
     const p = pathOf('samenstellen')!;
     for (const c of [nl, en]) expect(c.chapters.some((x) => x.id === PCB_CHAPTER_ID)).toBe(true);
-    expect(pathItems(nl, p).map((i) => i.href)).toEqual(PCB_LESSONS.map((l) => '#' + l.slug));
+    expect(pathItems(nl, p).map((i) => i.href)).toEqual([...verhaal('samenstellen'), ...PCB_LESSONS.map((l) => l.slug)].map((s) => '#' + s));
     expect(currentPath(nl, { done: {}, started: { [PCB_LESSONS[1].slug]: 9 } }).key).toBe('samenstellen');
     expect(readFileSync('src/main.ts', 'utf8')).toContain('renderPcbLesson(h)');
   });
