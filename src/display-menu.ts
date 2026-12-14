@@ -1,12 +1,13 @@
 import { DISPLAY_CHOICES, getDisplay, saveDisplay, type DisplaySetting } from './display-settings';
 import { lang, setLang, t } from './i18n';
 import changelog from '../changelog.json';
+import { samLookRow } from './sam-kiezen';
 
 const VERSION = (changelog as { version: string }[])[0].version;
 
 /**
  * Het knopje Weergave en taal, in de kop van elk scherm en in de vaste lesbalk: taal, licht of donker, contrast,
- * tekstgrootte, leesletter en beweging, zonder de les te verlaten. Dezelfde keuzes als op Meer > Weergave en leesbaarheid (#weergave).
+ * tekstgrootte, leesletter, beweging en hoe Sam eruitziet, zonder de les te verlaten. Dezelfde keuzes als op Meer > Weergave en leesbaarheid (#weergave).
  * Onderaan staat de versie met Wat is er nieuw (keuze Rene, 14 dec 2026: taal en versie in dit menu, niet als losse knoppen).
  */
 const attr = (s: string) => s.replace(/&/g, '&amp;').replace(/"/g, '&quot;');
@@ -31,7 +32,7 @@ function menuBody(): string {
   return '<p class="level-menu-head">' + t('Hoe wil je het zien?') + '</p>' + language + rows().map((r) =>
     '<div class="display-row" role="radiogroup" aria-label="' + attr(r.name) + '"><span>' + r.name + '</span><div class="display-seg">' +
     DISPLAY_CHOICES[r.key].map((c, n) => '<button type="button" role="radio" data-display-set="' + r.key + ':' + c + '" aria-checked="' + (now[r.key] === c) + '">' + r.labels[n] + '</button>').join('') +
-    '</div></div>').join('') + '<p class="note">' + t('Geldt voor heel Schakel in deze browser.') + '</p>' +
+    '</div></div>').join('') + samLookRow() + '<p class="note">' + t('Geldt voor heel Schakel in deze browser.') + '</p>' +
     '<p class="display-version"><span>' + t('Schakel bèta') + ' ' + VERSION + '</span> · <a href="#nieuw">' + t('Wat is er nieuw') + '</a></p>';
 }
 

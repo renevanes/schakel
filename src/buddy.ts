@@ -4,6 +4,7 @@ import config from './buddy-config.json';
 import { answerHtml, forServer, lessonOffer, newSession, pageSummary, type LessonSpot, type Turn } from './buddy-core';
 import { lang, t } from './i18n';
 import { samPortrait, samTip } from './sam';
+import { samLookRow } from './sam-kiezen';
 import { icon } from './icons';
 import { startTour } from './rondleiding';
 
@@ -78,7 +79,8 @@ export function mountBuddy(): void {
   panel.setAttribute('role', 'dialog');
   panel.setAttribute('aria-labelledby', 'sam-buddy-title');
   panel.innerHTML =
-    '<header><div class="sam-buddy-name">'+samPortrait()+'<div><h2 id="sam-buddy-title" tabindex="-1">Sam</h2><small></small></div></div><button type="button" class="buddy-new"></button><button type="button" class="buddy-close"></button></header>' +
+    '<header><div class="sam-buddy-name"><button type="button" class="sam-kies" aria-expanded="false" aria-controls="sam-kies-rij">'+samPortrait()+'</button><div><h2 id="sam-buddy-title" tabindex="-1">Sam</h2><small></small></div></div><button type="button" class="buddy-new"></button><button type="button" class="buddy-close"></button></header>' +
+    '<div class="sam-kies-rij" id="sam-kies-rij" hidden>'+samLookRow()+'</div>' +
     '<div class="buddy-log" aria-live="polite"></div>' +
     '<form class="buddy-form"><textarea rows="2" maxlength="1000" required></textarea><button class="btn primary" type="submit"></button></form>' +
     '<p class="buddy-note"></p>';
@@ -86,6 +88,11 @@ export function mountBuddy(): void {
   q('.sam-buddy-name small').textContent = buddyUrl ? t('AI-assistent') : t('Leshulp');
   q('.buddy-new').innerHTML = icon('plus') + t('Nieuw gesprek');
   q('.buddy-new').hidden = !buddyUrl;
+  /* Een tik op Sams portret laat de vier uiterlijken zien; kiezen kan ook in Weergave en taal. */
+  const kies = q<HTMLButtonElement>('.sam-kies'), rij = q('.sam-kies-rij');
+  kies.setAttribute('aria-label', t('Kies hoe Sam eruitziet'));
+  kies.title = t('Kies hoe Sam eruitziet');
+  kies.addEventListener('click', () => { rij.hidden = !rij.hidden; kies.setAttribute('aria-expanded', String(!rij.hidden)); });
   q('.buddy-close').innerHTML = icon('x') + t('Sluiten');
   q('.buddy-close').setAttribute('aria-label', t('Hulp van Sam sluiten'));
   const log = q('.buddy-log'), form = q<HTMLFormElement>('form'), input = q<HTMLTextAreaElement>('textarea'), send = q<HTMLButtonElement>('form button');

@@ -6,11 +6,13 @@ export const DISPLAY_CHOICES = {
   size: ['normal', 'large', 'largest'],
   font: ['standard', 'clear'],
   motion: ['system', 'reduce'],
+  /** Hoe Sam eruitziet: iedereen kiest zelf (keuze Rene, 14 dec 2026). */
+  sam: ['bol', 'hoodie', 'lichtje', 'scherm'],
 } as const;
 export type DisplaySetting = keyof typeof DISPLAY_CHOICES;
 export type DisplaySettings = { [K in DisplaySetting]: typeof DISPLAY_CHOICES[K][number] };
 export const DEFAULT_DISPLAY: Readonly<DisplaySettings> = {
-  theme: 'system', contrast: 'normal', size: 'normal', font: 'standard', motion: 'system',
+  theme: 'system', contrast: 'normal', size: 'normal', font: 'standard', motion: 'system', sam: 'bol',
 };
 
 export function cleanDisplay(value: unknown): DisplaySettings {

@@ -1,45 +1,32 @@
 import { course } from './content/course';
-/** Sam: dezelfde volwassen maker met bril en werkjas in les, portret en chat. */
+/** Sam: een portret dat je zelf kiest in chat en knop, en een lopende maker in hoodie in de traplampscène. */
 import { t } from './i18n';
 import './sam.css';
+import { getDisplay } from './display-settings';
+import { samAvatar } from './sam-avatars';
 
-/* Sam is een volwassen maker: rustige kleuren, gewone verhoudingen, een bril en een werkjas. Geen stripfiguur. */
+/* De lopende Sam is een gewone, moderne maker in een hoodie, net als het portret Hoodie. Geen bril, geen stripfiguur. */
 const palette = {
-  hair:'#2e2a30', skin:'#d8a07f', shadow:'#a8705a', jacket:'#4d7f91', jacketBack:'#3d6676',
-  shirt:'#e9eef2', accent:'#c99a3d', trousers:'#3b414d', trousersBack:'#4d5462', shoe:'#24272d', edge:'#16242f', lens:'#5f6b75',
+  hair:'#1d1716', skin:'#c98e6b', shadow:'#b07656', jacket:'#ff7a59', jacketBack:'#e85f3e',
+  shirt:'#ffffff', accent:'#ffffff', trousers:'#3b414d', trousersBack:'#4d5462', shoe:'#24272d', edge:'#16242f',
 };
 
-function face(profile: boolean): string {
-  const {hair,skin,shadow,lens}=palette;
-  if (profile) return '<path fill="'+skin+'" d="M-4 8h8l1 8H-5z"/>'+
+/** Het hoofd van opzij, met de neus naar rechts. */
+function face(): string {
+  const {hair,skin,shadow}=palette;
+  return '<path fill="'+skin+'" d="M-4 8h8l1 8H-5z"/>'+
     '<path fill="'+skin+'" d="M-10-4Q-10-17 1-17q11 0 11 11l2 5-2 1q0 8-3 11-3 3-7 3-12-1-12-18Z"/>'+
-    '<path fill="'+hair+'" d="M-11 2q-3-6-1-12 3-9 13-9 10 0 12 7-8-1-15 3-3 4-5 12z"/>'+
-    '<path d="M3-3h8m-8 0q0 4 4 4t4-4" fill="none" stroke="'+lens+'" stroke-width="1.1"/>'+
-    '<circle cx="7.5" cy="-2" r="1" fill="'+hair+'"/><path d="M6 7q2 1 4 0" stroke="'+shadow+'" fill="none" stroke-width="1" stroke-linecap="round"/>';
-  return '<path fill="'+skin+'" d="M-5 9h10l1 9H-6z"/>'+
-    '<ellipse cx="-11.5" cy="-1" rx="2.2" ry="3.2" fill="'+skin+'"/><ellipse cx="11.5" cy="-1" rx="2.2" ry="3.2" fill="'+skin+'"/>'+
-    '<path fill="'+skin+'" d="M-11-6Q-11-18 0-18q11 0 11 12v4q-1 9-5 13-3 3-6 3t-6-3q-4-4-5-13Z"/>'+
-    '<path fill="'+hair+'" d="M-11.6-3q-1.5-16 11.6-16 13 0 11.6 15-2-7-8-9-7 3-15 3z"/>'+
-    '<g fill="none" stroke="'+lens+'" stroke-width="1"><rect x="-9" y="-5" width="7.4" height="5.2" rx="1.8"/><rect x="1.6" y="-5" width="7.4" height="5.2" rx="1.8"/><path d="M-1.6-3.2h3.2"/></g>'+
-    '<circle cx="-5.3" cy="-2.4" r="1" fill="'+hair+'"/><circle cx="5.3" cy="-2.4" r="1" fill="'+hair+'"/>'+
-    '<path d="M-6.5-7.5h4m5 0h4" stroke="'+hair+'" stroke-width="1" stroke-linecap="round"/>'+
-    '<path d="M-3 6.5q3 1.3 6 0" stroke="'+shadow+'" fill="none" stroke-width="1.1" stroke-linecap="round"/>';
-}
-
-/** Schouders en borst voor het portret: werkjas over een licht overhemd, een pen in het borstzakje. */
-function shoulders(): string {
-  const c=palette;
-  return '<path d="M-21 6q0-14 11-17l6-2h8l6 2q11 3 11 17z" fill="'+c.jacket+'" stroke="'+c.edge+'" stroke-width="1.2" stroke-linejoin="round"/>'+
-    '<path d="M-5-13 0-4l5-9z" fill="'+c.shirt+'"/><path d="M-5-13-2-3M5-13 2-3" stroke="'+c.edge+'" stroke-width=".9"/>'+
-    '<rect x="6" y="-5" width="7" height="6" rx="1" fill="none" stroke="'+c.edge+'" stroke-width=".8"/><path d="M8-8v5" stroke="'+c.accent+'" stroke-width="1.6" stroke-linecap="round"/>';
+    '<path fill="'+hair+'" d="M-11 3q-3-8-1-14 3-9 14-9 9 0 11 6-9-2-15 1-4 5-6 15z"/>'+
+    '<circle cx="7.5" cy="-2" r="1.2" fill="'+hair+'"/><path d="M5-6q2.5-1 4.5 0" stroke="'+hair+'" stroke-width="1.2" fill="none" stroke-linecap="round"/>'+
+    '<path d="M5.5 7q2.5 1.4 5-.3" stroke="'+shadow+'" fill="none" stroke-width="1.2" stroke-linecap="round"/>';
 }
 
 /** Het lijf van de lopende Sam, met de voeten op hoogte 0. */
 function torso(): string {
   const c=palette;
   return '<path d="M-8-58q8-3 16 0l2 27q-10 2-20 0z" fill="'+c.jacket+'" stroke="'+c.edge+'" stroke-width="1.2" stroke-linejoin="round"/>'+
-    '<path d="M-3-58 0-53l3-5z" fill="'+c.shirt+'"/><path d="M0-53v20" stroke="'+c.edge+'" stroke-width=".8"/>'+
-    '<path d="M3-50v4" stroke="'+c.accent+'" stroke-width="1.4" stroke-linecap="round"/>';
+    '<path d="M-7-46h14" stroke="'+c.jacketBack+'" stroke-width="1"/>'+
+    '<path d="M-2-56v7M2-56v7" stroke="'+c.accent+'" stroke-width="1" stroke-linecap="round"/>';
 }
 
 function strideLeg(name: string, dx: number, back: boolean): string {
@@ -62,13 +49,15 @@ export function samWalker(down: boolean, gesture: false | 'reach' | 'clicked' = 
   return '<g data-sam-walker-art transform="scale('+(down?-1:1)+' 1)"><g class="sam-walk-art" transform="scale(.86)">'+
     strideLeg('sam-back',3,true)+strideArm('sam-back',5,-55,true)+strideLeg('sam-front',-3,false)+
     torso()+arm+
-    '<g transform="translate(1 -68) scale(.52)">'+face(true)+'</g></g></g>';
+    '<g transform="translate(1 -68) scale(.52)">'+face()+'</g></g></g>';
 }
 
-export function samPortrait(): string {
-  return '<svg class="sam-portrait" viewBox="0 0 72 72" aria-hidden="true" focusable="false"><defs><clipPath id="sam-rond"><circle cx="36" cy="36" r="34"/></clipPath></defs>'+
-    '<g clip-path="url(#sam-rond)"><circle cx="36" cy="36" r="34" fill="#e3e9ee"/>'+
-    '<g transform="translate(36 62)">'+shoulders()+'</g><g transform="translate(36 33)">'+face(false)+'</g></g></svg>';
+/** Het portret dat iemand gekozen heeft (Weergave en taal, of in de chat). */
+export function samPortrait(): string { return samAvatar(getDisplay().sam); }
+
+/** Na een andere keuze krijgt elk portret op het scherm meteen het nieuwe uiterlijk; de keuzeknopjes zelf blijven staan. */
+export function refreshSam(): void {
+  document.querySelectorAll('.sam-portrait').forEach(svg => { if (!svg.closest('[data-sam-look]')) svg.outerHTML = samPortrait(); });
 }
 
 /** De les waar de theorie van een hoofdstuk uit de leerlijn in staat. */
