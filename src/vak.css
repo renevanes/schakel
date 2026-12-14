@@ -22,3 +22,16 @@
 .vak-prog { display: grid; gap: 6px; padding-left: 1.4em; }
 .vak-prog li span { display: block; margin-bottom: 2px; }
 .vak-prog li .vak-bit { margin-right: 6px; }
+.vak-rc, .vak-fsm { width: min(100%, 300px); font: 600 11px/1 var(--body); }
+.vak-rc text, .vak-fsm text { fill: var(--ink, #1b222b); }
+.vak-wire.thin { stroke-width: 1.5; }
+.vak-half { stroke: #6b7580; stroke-dasharray: 4 3; fill: none; }
+.vak-goal { fill: #d8f0d2; opacity: .8; }
+.vak-curve { stroke: var(--brand); stroke-width: 3; fill: none; }
+.pace-toggle.vak-caps { display: grid; grid-template-columns: repeat(4, 1fr); max-width: 320px; }
+.pace-toggle.vak-caps button { min-width: 0; }
+.vak-state { fill: #e9ecef; stroke: #6b7580; stroke-width: 2; }
+.vak-state.end { stroke-width: 4; }
+.vak-state.on { fill: #ffe1a6; stroke: #b26a00; }
+.vak-arrow { stroke: #6b7580; stroke-width: 2; fill: none; marker-end: url(#vak-pijl); }
+.vak-arrow.back { stroke-dasharray: 4 3; }

@@ -74,3 +74,30 @@ export function attend(q: number[], K = ATT_K, V = ATT_V): { scores: number[]; w
 }
 export const ATT_GOAL = 0.8;
 export const attOk = (q: number[]): boolean => attend(q).weights[1] > ATT_GOAL;
+
+/** Evalueren: twintig mails met de score van het model en of het echt spam is. */
+export const MAILS: { score: number; spam: boolean }[] = [
+  [0.97, 1], [0.91, 1], [0.88, 1], [0.84, 0], [0.8, 1], [0.76, 1], [0.71, 0], [0.66, 1], [0.6, 1], [0.55, 0],
+  [0.5, 1], [0.44, 0], [0.4, 0], [0.35, 1], [0.3, 0], [0.24, 0], [0.18, 0], [0.12, 0], [0.08, 0], [0.03, 0],
+].map(([score, spam]) => ({ score, spam: spam === 1 }));
+export function confusion(threshold: number, data = MAILS) {
+  let tp = 0, fp = 0, fn = 0, tn = 0;
+  for (const m of data) { const flag = m.score >= threshold; if (flag && m.spam) tp++; else if (flag) fp++; else if (m.spam) fn++; else tn++; }
+  const precision = tp + fp ? tp / (tp + fp) : 1, recall = tp + fn ? tp / (tp + fn) : 0;
+  return { tp, fp, fn, tn, precision, recall, accuracy: (tp + tn) / data.length, f1: precision + recall ? (2 * precision * recall) / (precision + recall) : 0 };
+}
+export const evalOk = (threshold: number): boolean => { const c = confusion(threshold); return c.recall >= 0.85 && c.precision >= 0.7; };
+/** Hoe ver een gemeten nauwkeurigheid p op n voorbeelden ongeveer kan afwijken (één standaardfout). */
+export const stdErr = (p: number, n: number): number => Math.sqrt((p * (1 - p)) / n);
+
+/** LoRA: extra getallen voor een matrix van d × d met een smalle tussenmaat r, tegenover de hele matrix. */
+export const loraParams = (d: number, r: number): number => 2 * d * r;
+export const loraShare = (d: number, r: number): number => loraParams(d, r) / (d * d);
+export const loraOk = (d: number, r: number): boolean => d === 4096 && r >= 8 && loraShare(d, r) < 0.01;
+
+/** Zuinig rekenen: geheugen in GB voor miljarden getallen met b bits per getal. */
+export const modelGB = (billions: number, bits: number): number => (billions * bits) / 8;
+/** Afronden op een raster van 2^bits stappen tussen −1 en 1. */
+export const quantize = (w: number, bits: number): number => { const step = 2 / (2 ** bits - 1); return Math.round((w + 1) / step) * step - 1; };
+export const QUANT_WEIGHTS = [0.37, -0.82, 0.05];
+export const quantOk = (billions: number, bits: number): boolean => billions === 7 && bits >= 4 && modelGB(billions, bits) <= 6;
