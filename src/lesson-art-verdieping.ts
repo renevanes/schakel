@@ -33,12 +33,6 @@ export const AI_VERDIEPING_ART: Record<string, Art[]> = {
     [['Een chatbot is hetzelfde sommetje, maar dan miljoenen keren in lagen achter elkaar.', 'A chatbot is the same little sum, but millions of times in layers one after another.'],
       Array.from({ length: 5 }, (_, c) => Array.from({ length: 5 }, (_, r) => dot(30 + c * 45, 20 + r * 20, c % 2 ? 'neuron' : 'neuron fire', 6)).join('')).join('')],
   ],
-  'ai-verhaal-jouw-reis': [
-    [['Van één neuron, via een netwerk en een chatbot, naar je eigen getrainde netwerk.', 'From one neuron, via a network and a chatbot, to your own trained network.'],
-      '<path d="M20 90 C70 90 70 30 120 30 S170 90 220 60" class="w dash"/>' + [[20, 90, '1'], [86, 52, '2'], [152, 52, '3'], [220, 60, '★']].map(([x, y, s]) => dot(x as number, y as number, 'neuron fire', 12) + tx(x as number, (y as number) + 4, s as string, 'mid tiny')).join('')],
-    [['Elk scherm één stap: wat het is, een voorbeeld en wat het betekent.', 'Each screen one step: what it is, an example and what it means.'],
-      ['?', '2 + 1', '→'].map((s, i) => box(18 + i * 74, 34, 60, 52, i === 1 ? 'code' : 'chip') + tx(48 + i * 74, 66, s, 'mid small ' + (i === 1 ? 'codetx' : 'chiptx'))).join('')],
-  ],
   'ai-leer-een-cijfer': [
     [['Tel de vakjes die verschillen. Het voorbeeld met de minste verschillen wint.', 'Count the squares that differ. The example with the fewest differences wins.'],
       grid(14, 30, ['00100', '01100', '00100', '00100', '01110'], 11) + tx(130, 50, '≠ 2', 'mid small ok') + grid(160, 30, ['00100', '00100', '00100', '00100', '00100'], 11) + tx(130, 90, L('2 vakjes', '2 squares'), 'mid tiny')],
@@ -201,12 +195,6 @@ export const AI_VERDIEPING_ART: Record<string, Art[]> = {
     [['Twee schakelaars achter elkaar: het lampje brandt alleen als ze allebei aan staan.', 'Two switches in a row: the light only shines if both are on.'],
       line(20, 60, 60, 60, 'w') + line(60, 60, 88, 46, 'w') + line(92, 60, 132, 60, 'w') + line(132, 60, 160, 60, 'w') + line(160, 60, 190, 60, 'w') + dot(60, 60, 'neuron', 3) + dot(92, 60, 'neuron', 3) + dot(132, 60, 'neuron', 3) + dot(160, 60, 'neuron', 3) +
       '<circle cx="206" cy="60" r="14" class="part"/>' + tx(76, 92, L('uit', 'off'), 'mid tiny') + tx(146, 92, L('aan', 'on'), 'mid tiny') + tx(206, 92, L('uit', 'off'), 'mid tiny')],
-  ],
-  'verhaal-jouw-reis': [
-    [['Eerst één lampje, dan een slot en daarna optellen. Elke stap bouwt op de vorige.', 'First one light, then a lock and after that adding. Every step builds on the previous one.'],
-      [[L('lampje', 'light'), 20], [L('slot', 'lock'), 95], ['1 + 1', 170]].map(([s2, x], i) => box(x as number, 70 - i * 22, 54, 34, i === 2 ? 'chip' : 'code') + tx((x as number) + 27, 92 - i * 22, s2 as string, 'mid tiny ' + (i === 2 ? 'chiptx' : 'codetx'))).join('') + arrow(76, 80, 93, 70) + arrow(151, 58, 168, 48)],
-    [['Een draadje op de verkeerde plek: zoeken, snappen en verbeteren.', 'One wire in the wrong place: search, understand and fix.'],
-      '<rect x="20" y="24" width="200" height="72" rx="6" class="paper"/>' + Array.from({ length: 4 }, (_, r) => Array.from({ length: 16 }, (_, c) => dot(32 + c * 12, 40 + r * 14, 'neuron', 2)).join('')).join('') + '<path d="M56 40C80 20 110 20 128 68" class="w hot"/>' + '<circle cx="128" cy="68" r="10" class="w hot" style="fill:none"/>'],
   ],
   'pc-processor': [
     [['Eén opdracht per twee seconden tegenover miljarden per seconde.', 'One instruction every two seconds versus billions per second.'],

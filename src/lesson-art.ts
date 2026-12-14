@@ -773,14 +773,6 @@ const VERHAAL: Record<string, Art[]> = {
     [['Het lampje van de eerste schakeling bedient de tweede.', 'The light of the first circuit controls the second.'],
       turns([false, true].map((on) => wire('M20 40H70') + toggle(45, 40, on ? 'dicht' : 'open') + lamp(90, 40, on, 10) + wire('M100 40H150V60') + '<circle cx="150" cy="72" r="12" class="part"/>' + tx(150, 76, 'T', 'mid tiny') + wire('M150 84V96H190') + lamp(205, 96, on, 10) + tx(120, 116, on ? L('allebei aan', 'both on') : L('allebei uit', 'both off'), 'mid tiny')))],
   ],
-  'verhaal-jouw-reis': [
-    [['Je leert laag voor laag, van stroom tot programma.', 'You learn layer by layer, from current to program.'],
-      [L('stroom', 'current'), L('beslissen', 'decide'), L('rekenen', 'calculate'), L('onthouden', 'remember'), L('programma', 'program')].map((x, i) => '<rect x="' + (40 + i * 8) + '" y="' + (96 - i * 20) + '" width="' + (160 - i * 16) + '" height="18" rx="4" class="part"/>' + tx(120, 109 - i * 20, x, 'mid tiny')).join('')],
-    [['Elke les kan op je scherm, en echt op een prikbord.', 'Every lesson works on your screen, and for real on a board.'],
-      '<rect x="20" y="24" width="90" height="62" rx="6" class="screen"/>' + lamp(65, 55, true, 10) + wire('M100 96H140') + '<rect x="130" y="34" width="92" height="52" rx="4" class="part"/>' + Array.from({ length: 5 }, (_, i) => '<circle cx="' + (142 + i * 17) + '" cy="48" r="2" class="pinhead"/><circle cx="' + (142 + i * 17) + '" cy="72" r="2" class="pinhead"/>').join('') + lamp(176, 60, true, 8) + tx(65, 106, L('scherm', 'screen'), 'mid tiny') + tx(176, 106, L('prikbord', 'board'), 'mid tiny')],
-    [['Elke les gaat zo: uitleg, proberen, bouwen en testen. Dan ben je klaar.', 'Every lesson goes like this: explain, try, build and test. Then you are done.'],
-      [L('uitleg', 'explain'), L('proberen', 'try'), L('bouwen', 'build'), L('testen', 'test'), L('klaar', 'done')].map((x, i) => '<circle cx="' + (28 + i * 46) + '" cy="56" r="14" class="part"/>' + tx(28 + i * 46, 61, String(i + 1), 'mid small') + tx(28 + i * 46, 92, x, 'mid tiny')).join('') + wire('M42 56H60M88 56H106M134 56H152M180 56H198')],
-  ],
 };
 
 /* Het verhaal van het AI-pad: AI om je heen, van schakelaartje tot neuron, en de reis. */
@@ -806,16 +798,6 @@ const AI_VERHAAL: Record<string, Art[]> = {
       '<circle cx="128" cy="60" r="22" class="part"/>' + tx(128, 66, '2', 'mid big') + wire('M150 60H186', 'hot') + lamp(200, 60, true, 12) + tx(128, 104, L('som 2 ≥ drempel 2', 'sum 2 ≥ threshold 2'), 'mid small')],
     [['Na een fout schuift elk gewicht een stukje.', 'After a mistake every weight moves a little.'],
       turns([0.6, 1.0, 1.4].map((g) => '<path d="M30 60H210" class="w fine"/><circle cx="' + (30 + g * 100) + '" cy="60" r="9" class="code"/>' + tx(30 + g * 100, 90, L('gewicht ', 'weight ') + String(g).replace('.', L(',', '.')), 'mid small') + tx(120, 30, L('fout → schuif', 'mistake → move'), 'mid small')))],
-  ],
-  'ai-verhaal-jouw-reis': [
-    [['Je begint met twee cijfers en eindigt met je eigen model.', 'You start with two digits and end with your own model.'],
-      [L('0 en 1', '0 and 1'), L('neuron', 'neuron'), L('beeld', 'image'), L('taal', 'language'), L('jouw model', 'your model')].map((x, i) => '<rect x="' + (40 + i * 8) + '" y="' + (96 - i * 20) + '" width="' + (160 - i * 16) + '" height="18" rx="4" class="part"/>' + tx(120, 109 - i * 20, x, 'mid small')).join('')],
-    [['Alle proefjes kun je op je scherm doen. Een prikbord kan erbij.', 'You can do all the experiments on your screen. A board can be added.'],
-      '<rect x="20" y="24" width="100" height="66" rx="6" class="screen"/>' +
-      [0, 1, 2].map((i) => '<circle cx="44" cy="' + (38 + i * 18) + '" r="5" class="part"/><path d="M49 ' + (38 + i * 18) + 'L90 56" class="w fine"/>').join('') + '<circle cx="96" cy="56" r="8" class="code"/>' +
-      '<rect x="140" y="40" width="84" height="48" rx="4" class="part"/>' + Array.from({ length: 5 }, (_, i) => '<circle cx="' + (152 + i * 15) + '" cy="64" r="2.5" class="pinhead"/>').join('') + lamp(196, 30, true, 8)],
-    [['Elke les gaat zo: uitleg, proberen en testen. Dan ben je klaar.', 'Every lesson goes like this: explain, try and test. Then you are done.'],
-      [L('uitleg', 'explain'), L('proberen', 'try'), L('testen', 'test'), L('klaar', 'done')].map((x, i) => '<circle cx="' + (36 + i * 56) + '" cy="56" r="14" class="part"/>' + tx(36 + i * 56, 61, String(i + 1), 'mid small') + tx(36 + i * 56, i % 2 ? 100 : 86, x, 'mid small')).join('') + '<path d="M50 56h28M106 56h28M162 56h28" class="w fine"/>'],
   ],
 };
 

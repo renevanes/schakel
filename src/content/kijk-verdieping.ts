@@ -32,18 +32,6 @@ export const KIJK_VERDIEPING: Record<string, PcCard[]> = {
         maker: ['Rekenen met alleen waar en niet waar heet Booleaanse logica, naar George Boole (rond 1850). Claude Shannon liet in 1937 zien dat je die logica precies met schakelaars kunt bouwen.', 'Calculating with only true and false is called Boolean logic, after George Boole (around 1850). Claude Shannon showed in 1937 that you can build that logic exactly with switches.'],
       } },
   ],
-  'verhaal-jouw-reis': [
-    { h: ['Een voorbeeld: van lampje tot optellen', 'An example: from a light to adding'], p: ['Eerst laat je één lampje branden. Daarna zet je twee knoppen achter elkaar en heb je een slot. Weer later combineer je zulke schakelingen en telt je bord 1 + 1 op. Elke stap is klein, maar samen komen ze ver.', 'First you make one light shine. Then you put two buttons in a row and you have a lock. Later still you combine such circuits and your board adds 1 + 1. Every step is small, but together they go far.'],
-      levels: {
-        bouwer: ['Dit heet abstractie: als iets werkt, maak je er een blokje van en kijk je er niet meer in. Een opteller is dan gewoon een blok, al zitten er tientallen stroomdeurtjes in.', 'This is called abstraction: once something works, you make it into a block and stop looking inside. An adder is then just a block, even though it holds dozens of valves.'],
-        maker: ['De lagen van een computer: stroomdeurtjes, poorten, rekenblokken en geheugen, de processor, machinecode, het besturingssysteem en apps. Dit pad loopt van de onderste laag tot en met machinecode.', 'The layers of a computer: valves, gates, arithmetic blocks and memory, the processor, machine code, the operating system and apps. This path runs from the bottom layer up to machine code.'],
-      } },
-    { h: ['Waarom zelf bouwen?', 'Why build it yourself?'], p: ['Je kunt lezen hoe een computer werkt, maar je snapt het pas echt als je het zelf maakt en ziet misgaan. Een draadje op de verkeerde plek leert je meer dan tien plaatjes. Daarom doe je in elke les zelf iets.', 'You can read how a computer works, but you only really understand it when you make it yourself and see it go wrong. One wire in the wrong place teaches you more than ten pictures. That is why you do something yourself in every lesson.'],
-      levels: {
-        bouwer: ['Leren door te maken heet constructionisme, een idee van Seymour Papert. Je onthoudt beter wat je zelf hebt geprobeerd, ook als het eerst misging.', 'Learning by making is called constructionism, an idea of Seymour Papert. You remember better what you tried yourself, even if it went wrong at first.'],
-        maker: ['Ook universiteiten laten studenten een computer bouwen uit poorten, bijvoorbeeld in de cursus Nand2Tetris. Schakel volgt dezelfde weg, met echte chips op een prikbord.', 'Universities also have students build a computer from gates, for example in the Nand2Tetris course. Schakel follows the same route, with real chips on a breadboard.'],
-      } },
-  ],
   /* ---------- Van jouw computer naar je laptop ---------- */
   'pc-processor': [
     { h: ['Reken mee: hoeveel sneller?', 'Work it out: how much faster?'], p: ['Jouw computer tikt ongeveer één keer per seconde en doet een opdracht in twee tikken. Een laptop van 4 gigahertz doet per kern vaak een paar opdrachten per tik. Dat is ruim tien miljard keer zo snel als jouw computer.', 'Your computer ticks about once per second and does an instruction in two ticks. A 4 gigahertz laptop often does a few instructions per tick per core. That is more than ten billion times as fast as your computer.'],

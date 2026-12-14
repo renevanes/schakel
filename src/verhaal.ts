@@ -2,14 +2,11 @@
  * Het verhaal: de proefjes van het eerste deel van Computer bouwen (#verhaal-*).
  * Het lesscherm zelf is renderKijkLesson uit pc.ts. Teksten staan in content/verhaal-lessen.ts.
  */
-import { LETTERS_MIN, VERHAAL_CHAPTER, VERHAAL_LESSONS, bitsOf, codeOf } from './content/verhaal-lessen';
-import { PAD_PROGRAMMA } from './content/pad-programma';
+import { LETTERS_MIN, TIJDLIJN, VERHAAL_CHAPTER, VERHAAL_LESSONS, bitsOf, codeOf } from './content/verhaal-lessen';
 import { PAD_VERHALEN, beweging, padVerhaalChapter, padVerhaalOf, shuffled, type Proef, type Wiel } from './content/pad-verhaal';
-import { KIJK, codeSet } from './paths';
 import { renderKijkLesson, type KijkSet, type Widget } from './pc';
 import { icon } from './icons';
 import { lang, t } from './i18n';
-import { C } from './shared';
 import './verhaal.css';
 
 const w = (x: readonly [string, string]): string => x[lang === 'en' ? 1 : 0];
@@ -58,37 +55,6 @@ const deurtje: Widget = {
   },
 };
 
-/** De naam van een hoofdstuk van een pad: een programmeerhoofdstuk, een deel van een kijkhoofdstuk (11-2) of een gewoon hoofdstuk. */
-function chapterName(pad: string, key: string): string {
-  const code = codeSet(pad).chapters.find((c) => c.key === key);
-  if (code && pad !== 'computer' && pad !== 'ai' && pad !== 'samenstellen' && pad !== 'netwerk') return w(code.title);
-  const [id, part] = key.split('-');
-  const kijk = KIJK.find((k) => String(k.id) === id);
-  if (part && kijk?.parts?.[+part - 1]) return w(kijk.parts[+part - 1].title);
-  return C.chapters.find((c) => String(c.id) === id)?.title ?? '';
-}
-
-/** Les 3: de mijlpalen van een pad, één per hoofdstuk, met de vraag die je daarna kunt beantwoorden. */
-const reisOf = (pad: string): Widget => ({
-  html: () => {
-    const g = PAD_PROGRAMMA[pad];
-    return '<ol class="vh-reis">' + (g.reis ?? []).map((r, n) => '<li><button type="button" data-stop="' + n + '"><span class="vh-n">' + (n + 1) + '</span>' + w(r.titel) + '</button></li>').join('') + '</ol><div class="vh-stop card stack" data-detail aria-live="polite"><p>' + t('Tik op een mijlpaal.') + '</p></div>';
-  },
-  mount: (root, done) => {
-    const g = PAD_PROGRAMMA[pad], stops = g.reis ?? [], seen = new Set<number>(), detail = root.querySelector<HTMLElement>('[data-detail]')!;
-    root.querySelector<HTMLElement>('.vh-reis')!.onclick = (e) => {
-      const b = (e.target as HTMLElement).closest<HTMLElement>('[data-stop]');
-      if (!b) return;
-      const n = +b.dataset.stop!, r = stops[n], name = chapterName(pad, r.hoofdstuk), vraag = g.vragen?.[r.hoofdstuk];
-      seen.add(n);
-      root.querySelectorAll<HTMLElement>('[data-stop]').forEach((x) => { x.classList.toggle('seen', seen.has(+x.dataset.stop!)); x.setAttribute('aria-pressed', String(x === b)); });
-      detail.innerHTML = '<small class="vh-kicker">' + t('Hoofdstuk ') + (n + 1) + (name ? ' · ' + esc(name) : '') + '</small><h3>' + w(r.titel) + '</h3>' + (vraag ? '<p>' + t('Daarna kun je deze vraag beantwoorden:') + ' <b>' + w(vraag) + '</b></p>' : '') +
-        '<p class="note">' + seen.size + t(' van ') + stops.length + t(' bekeken') + '</p>';
-      if (seen.size === stops.length) done();
-    };
-  },
-});
-const reis = reisOf('computer');
 
 /** Sorteerspel: elk stukje hoort in één bak. Eén stukje tegelijk; een goede keuze schuift het in de bak. */
 const sorteer = (p: Extract<Proef, { soort: 'sorteer' }>): Widget => ({
@@ -120,7 +86,7 @@ const sorteer = (p: Extract<Proef, { soort: 'sorteer' }>): Widget => ({
 });
 
 /** Volgordespel: tik de stappen aan in de goede volgorde. */
-const volgorde = (p: Extract<Proef, { soort: 'volgorde' }>): Widget => ({
+export const volgorde = (p: Extract<Proef, { soort: 'volgorde' }>): Widget => ({
   html: () => '<ol class="vh-order" data-done></ol><div class="vh-pick" data-pick>' + shuffled(p.stappen.length).map((i) => '<button type="button" class="btn" data-step="' + i + '">' + w(p.stappen[i]) + '</button>').join('') + '</div><p class="say" role="status" data-say></p>',
   mount: (root, done) => {
     let next = 0;
@@ -189,12 +155,12 @@ const pin: Widget = {
 };
 
 /** Het proefje bij een proef uit content/pad-verhaal.ts. */
-const proefWidget = (p: Proef): Widget => (p.soort === 'sorteer' ? sorteer(p) : p.soort === 'volgorde' ? volgorde(p) : p.soort === 'reis' ? reisOf(p.pad) : p.soort === 'wielen' ? wielen : pin);
+const proefWidget = (p: Proef): Widget => (p.soort === 'sorteer' ? sorteer(p) : p.soort === 'volgorde' ? volgorde(p) : p.soort === 'wielen' ? wielen : pin);
 
 const VERHAAL_SET: KijkSet = {
-  lessons: VERHAAL_LESSONS, chapter: VERHAAL_CHAPTER, home: '#pad-computer', widgets: { letters, deurtje, reis },
+  lessons: VERHAAL_LESSONS, chapter: VERHAAL_CHAPTER, home: '#pad-computer', widgets: { letters, deurtje, tijdlijn: volgorde({ soort: 'volgorde', stappen: TIJDLIJN }) },
   cover: () => '',
-  end: t('Je weet nu wat een computer doet en hoe je hem gaat bouwen. In het volgende hoofdstuk maak je kennis met je spullen en het prikbord.'),
+  end: t('Je weet nu wat een computer doet, dat hij vol schakelaartjes zit en hoe die steeds kleiner werden. In het volgende hoofdstuk maak je kennis met je spullen en het prikbord.'),
 };
 /** Het verhaal van de andere paden: dezelfde lesvorm, met de proefjes uit content/pad-verhaal.ts. */
 const PAD_SETS: Record<string, KijkSet> = Object.fromEntries(PAD_VERHALEN.map((v) => [v.pad, {
