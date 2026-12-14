@@ -11,6 +11,7 @@ import { icon } from './icons';
 import { lang, t } from './i18n';
 import { MOTOR_WIDGETS } from './ai-motor';
 import { TAAL_WIDGETS } from './ai-taal';
+import { STAP_WIDGETS } from './ai-stap';
 import { ZIEN_WIDGETS } from './ai-zien';
 import { EIND_WIDGETS, importProject } from './ai-eind';
 import { OMJEHEEN_WIDGETS, VERHAAL_AI_WIDGETS } from './ai-verhaal';
@@ -26,6 +27,7 @@ const TASK_NAMES = (): Record<Task, string> => ({ muziek: t('Muziek'), browser: 
 const WIDGETS: Record<string, Widget> = {
   ...MOTOR_WIDGETS,
   ...TAAL_WIDGETS,
+  ...STAP_WIDGETS,
   ...ZIEN_WIDGETS,
   ...EIND_WIDGETS,
   ...VERHAAL_AI_WIDGETS,

@@ -159,3 +159,12 @@
 .ai-bar { height: 16px; border-radius: 8px; background: var(--bg); overflow: hidden; }
 .ai-bar i { display: block; height: 100%; border-radius: 8px; background: #e23b3b; }
 .ai-bar i.ok { background: var(--ok); }
+/* Stap-voor-staplessen (ai-stap.ts): rekenstappen, getallenraster en tekststukjes. */
+.ai-calc { margin: 0; padding-left: 1.4em; display: grid; gap: 4px; font-size: 15px; }
+ul.ai-calc { list-style: none; padding-left: 0; }
+.ai-numgrid { margin: 0; font: 600 15px/1.5 var(--mono); white-space: pre-wrap; word-break: break-word; }
+.ai-tokens { display: flex; flex-wrap: wrap; gap: 3px; margin: 0; font: 600 17px var(--mono); }
+.ai-tokens .tok { padding: 4px 6px; border-radius: 6px; background: var(--line); }
+.ai-tokens .tok.t1 { background: color-mix(in srgb, var(--brand) 25%, transparent); }
+.ai-tokens .tok.t2 { background: color-mix(in srgb, var(--hl) 35%, transparent); }
+.ai-tokens .tok.t3 { background: color-mix(in srgb, var(--ok) 25%, transparent); }
