@@ -637,7 +637,7 @@ const TECH = [
 const MAIN = [
   AI_START, 'ai-verhaal-van-schakelaar-tot-neuron', 'ai-verhaal-jouw-reis',
   AI_FIRST, 'ai-wat-is-ai', 'ai-wat-is-een-model', 'ai-oefenen-en-toetsen', 'ai-slim-en-veilig',
-  'ai-dichtstbijzijnde-buur', 'ai-een-beslisboom', 'ai-een-neuron', 'ai-reken-een-neuron-na', 'ai-leren-van-voorbeelden', 'ai-een-leerstap-van-dichtbij',
+  'ai-dichtstbijzijnde-buur', 'ai-een-beslisboom', 'ai-waarom-neuronen', 'ai-wat-is-een-gewicht', 'ai-een-neuron', 'ai-reken-een-neuron-na', 'ai-leren-van-voorbeelden', 'ai-een-leerstap-van-dichtbij',
   'ai-lagen-van-neuronen', 'ai-een-netwerk-narekenen', 'ai-een-plaatje-is-getallen', 'ai-plaatjes-herkennen', 'ai-een-cijferherkenner',
   'ai-tekst-in-stukjes', 'ai-een-taalmodel', 'ai-woorden-als-plekken', 'ai-van-scores-naar-kansen', 'ai-kiezen-met-temperatuur', 'ai-een-antwoord-woord-voor-woord',
   'ai-geheugen-en-verzinnen', 'ai-een-antwoord-controleren', 'ai-zo-wordt-een-chatbot-gemaakt',

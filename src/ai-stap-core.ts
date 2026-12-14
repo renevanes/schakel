@@ -117,3 +117,27 @@ export const CHECK_CLAIMS: { w: Words; ok: boolean }[] = [
   { w: ['Er werkten 5000 mensen tegelijk aan de dijk.', '5,000 people worked on the dyke at the same time.'], ok: false },
   { w: ['De dijk is de langste dijk ter wereld.', 'The dyke is the longest dyke in the world.'], ok: false },
 ];
+
+/* ---------- Waarom neuronen? ---------- */
+/** Kat of geen kat: vier aanwijzingen, vier dieren. Het neuron zegt kat vanaf 1. */
+export const CLUES: Words[] = [['puntoren', 'pointy ears'], ['snorharen', 'whiskers'], ['blaft', 'barks'], ['veren', 'feathers']];
+export const ANIMALS: { w: Words; x: number[]; cat: boolean }[] = [
+  { w: ['kat', 'cat'], x: [1, 1, 0, 0], cat: true },
+  { w: ['hond', 'dog'], x: [1, 1, 1, 0], cat: false },
+  { w: ['vogel', 'bird'], x: [0, 0, 0, 1], cat: false },
+  { w: ['kat met hangoren', 'cat with folded ears'], x: [0, 1, 0, 0], cat: true },
+];
+export const CLUE_TH = 1;
+export const CLUE_STEPS = [0, 1, 2, -2, -1];
+export const clueSays = (w: number[], x: number[]): boolean => neuronSum(x, w) >= CLUE_TH;
+export const cluesOk = (w: number[]): boolean => ANIMALS.every((a) => clueSays(w, a.x) === a.cat);
+
+/* ---------- Wat is een gewicht? ---------- */
+/** Gemiddeld cijfer met gewichten: een proefwerk telt drie keer. */
+export const weighted = (marks: number[], ws: number[]): number => marks.reduce((s, m, i) => s + m * ws[i], 0) / ws.reduce((a, b) => a + b, 0);
+/** Alle acht dagen van zon, warm en regen. Noor fietst als het niet regent en de zon schijnt of het warm is. */
+export const DAYS: number[][] = Array.from({ length: 8 }, (_, i) => [(i >> 2) & 1, (i >> 1) & 1, i & 1]);
+export const noorCycles = (x: number[]): boolean => x[2] === 0 && (x[0] === 1 || x[1] === 1);
+export const WEIGHT_TH = 1;
+export const weightSays = (w: number[], x: number[]): boolean => neuronSum(x, w) >= WEIGHT_TH;
+export const weightRight = (w: number[]): number => DAYS.filter((x) => weightSays(w, x) === noorCycles(x)).length;

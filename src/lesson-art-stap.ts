@@ -8,6 +8,7 @@ import { lang } from './i18n';
 type Words = readonly [nl: string, en: string];
 type Art = readonly [caption: Words, svg: string];
 const L = (nl: string, en: string): string => (lang === 'en' ? en : nl);
+const n = (s: string): string => (lang === 'en' ? s.replace(/(\d),(\d)/g, '$1.$2').replace(/ miljard/, ' billion') : s);
 const box = (x: number, y: number, w: number, h: number, cls = 'code'): string => '<rect x="' + x + '" y="' + y + '" width="' + w + '" height="' + h + '" rx="5" class="' + cls + '"/>';
 const arrow = (x1: number, y1: number, x2: number, y2: number): string => '<path d="M' + x1 + ' ' + y1 + 'L' + x2 + ' ' + y2 + '" class="arrow"/>';
 const line = (x1: number, y1: number, x2: number, y2: number, cls = 'synapse'): string => '<path d="M' + x1 + ' ' + y1 + 'L' + x2 + ' ' + y2 + '" class="' + cls + '"/>';
@@ -156,5 +157,44 @@ export const AI_STAP_ART: Record<string, Art[]> = {
       box(10, 30, 100, 60) + tx(60, 54, '32 km', 'mid tiny codetx') + tx(60, 74, L('langste', 'longest'), 'mid tiny codetx') + '<path d="M130 30h96v60h-96Z" class="paper"/>' + tx(178, 54, '32 km ✓', 'mid tiny ok') + tx(178, 76, '— ?', 'mid tiny bad')],
     [['Hoe meer ervan afhangt, hoe beter je controleert.', 'The more depends on it, the more carefully you check.'],
       [[L('gedicht', 'poem'), 14], [L('werkstuk', 'project'), 40], [L('gezondheid', 'health'), 72]].map(([n, h], i) => bar(34 + i * 66, h as number, n as string, i === 2)).join('')],
+  ],
+  'ai-waarom-neuronen': [
+    [['Een foto heeft heel veel puntjes. Geen enkel puntje zegt alleen of er een kat op staat.', 'A photo has very many dots. No single dot says on its own whether there is a cat in it.'],
+      grid(20, 14, ['01000010', '01100110', '01111110', '01011010', '01111110', '00111100', '00011000'], 11) + '<rect x="42" y="47" width="11" height="11" fill="none" stroke="#e0a100" stroke-width="3"/>' +
+      arrow(116, 52, 140, 52) + tx(188, 48, L('één puntje:', 'one dot:'), 'mid tiny') + tx(188, 64, L('kat? hond?', 'cat? dog?'), 'mid tiny')],
+    [['Puntoren en snorharen tellen voor kat, blaffen telt tegen. Samen beslissen ze.', 'Pointy ears and whiskers count for cat, barking counts against. Together they decide.'],
+      neuron3([L('oren', 'ears'), L('snor', 'whisk.'), L('blaft', 'barks')], ['+1', '+1', '−2'], '2', L('kat', 'cat'), [true, true, false])],
+    [['Een zenuwcel krijgt signalen via sterke en zwakke verbindingen en geeft er zelf een door als het genoeg is.', 'A nerve cell receives signals through strong and weak connections and passes one on itself when it is enough.'],
+      '<path d="M20 30L90 58M20 60H90M20 92L90 64" class="w"/><path d="M20 30L90 58" class="w hot" stroke-width="4"/>' + '<circle cx="108" cy="60" r="20" class="neuron fire"/>' + '<path d="M128 60H220" class="w hot"/>' +
+      tx(40, 24, L('sterk', 'strong'), 'tiny') + tx(40, 108, L('remt', 'inhibits'), 'tiny') + tx(176, 50, L('signaal', 'signal'), 'mid tiny') + tx(108, 100, n('86 miljard'), 'mid tiny')],
+    [['Van 1943 tot nu: van een rekenversie van een zenuwcel tot netwerken op videokaarten.', 'From 1943 to now: from a calculating version of a nerve cell to networks on graphics cards.'],
+      '<path d="M14 64H226" class="w"/>' + [[20, '1943'], [70, '1958'], [120, '1969'], [165, '1986'], [212, '2012']].map(([x, y], i) => '<circle cx="' + x + '" cy="64" r="5" class="' + (i === 2 ? 'neuron' : 'neuron fire') + '"/>' + tx(+x, i % 2 ? 90 : 50, String(y), 'mid tiny')).join('') +
+      tx(70, 108, 'perceptron', 'mid tiny') + tx(212, 108, 'AlexNet', 'mid tiny')],
+    [['Ingangen keer gewicht, optellen en vergelijken met de drempel: de kat krijgt 2 en dat is genoeg.', 'Inputs times weight, add up and compare with the threshold: the cat gets 2 and that is enough.'],
+      tx(120, 30, '1 × 1 + 1 × 1 + 0 × −2 = 2', 'mid small') + tx(120, 62, L('2 ≥ 1 → kat', '2 ≥ 1 → cat'), 'mid small hot') + tx(120, 96, L('keer · optellen · vergelijken', 'times · add · compare'), 'mid tiny')],
+    [['Randjes worden oren en snorharen, en die worden samen een kat.', 'Edges become ears and whiskers, and together those become a cat.'],
+      [0, 1, 2, 3].map((i) => node(30, 20 + i * 26, '')).join('') + [0, 1, 2].map((i) => node(120, 33 + i * 26, '')).join('') + node(206, 60, '', true) +
+      [0, 1, 2, 3].map((i) => [0, 1, 2].map((j) => line(44, 20 + i * 26, 106, 33 + j * 26)).join('')).join('') + [0, 1, 2].map((j) => line(134, 33 + j * 26, 192, 60)).join('') +
+      tx(30, 118, L('randjes', 'edges'), 'mid tiny') + tx(120, 118, L('oren, snor', 'ears, whiskers'), 'mid tiny') + tx(206, 92, L('kat', 'cat'), 'mid tiny')],
+    [['Steeds dezelfde som: een videokaart rekent duizenden neuronen tegelijk, en de gewichten stellen zichzelf bij.', 'Always the same sum: a graphics card calculates thousands of neurons at once, and the weights adjust themselves.'],
+      Array.from({ length: 24 }, (_, i) => box(14 + (i % 8) * 26, 16 + Math.floor(i / 8) * 26, 20, 20, 'chip')).join('') + tx(120, 108, L('duizenden tegelijk', 'thousands at once'), 'mid tiny hot')],
+  ],
+  'ai-wat-is-een-gewicht': [
+    [['Een proefwerk telt drie keer: (6 + 3 × 8) ÷ 4 = 7,5.', 'A test counts three times: (6 + 3 × 8) ÷ 4 = 7.5.'],
+      '<path d="M120 20V40M50 40H190" class="w thick"/><path d="M120 40L120 100M100 100H140" class="w"/>' + box(30, 48, 40, 26, 'paper') + tx(50, 66, '6', 'mid small') + box(150, 48, 60, 26, 'chip') + tx(180, 66, '8 × 3', 'mid small chiptx') +
+      tx(120, 116, n('(6 + 24) ÷ 4 = 7,5'), 'mid tiny')],
+    [['Gewicht 3 telt zwaar, 0,5 telt half en 0 telt niet.', 'Weight 3 counts heavily, 0.5 counts half and 0 does not count.'],
+      bar(40, 72, '3', true) + bar(106, 12, n('0,5')) + bar(172, 1, '0') + tx(53, 18, L('zwaar', 'heavy'), 'mid tiny') + tx(119, 78, L('half', 'half'), 'mid tiny') + tx(185, 88, L('niet', 'none'), 'mid tiny')],
+    [['Zon 2 en warm 1, maar regen −3: samen 0, dus nee.', 'Sun 2 and warm 1, but rain −3: together 0, so no.'],
+      neuron3(['{sun}', L('warm', 'warm'), '{rain}'], ['×2', '×1', '×−3'], '0', L('nee', 'no'), [true, true, true])],
+    [['Met drempel 1 is één ingang genoeg, met drempel 3 moeten ze alle drie aan.', 'With threshold 1 one input is enough, with threshold 3 all three must be on.'],
+      node(40, 40, '1', true) + node(40, 80, '0') + tx(120, 44, L('drempel 1 → ja', 'threshold 1 → yes'), 'mid tiny') + tx(120, 84, L('drempel 3 → nee', 'threshold 3 → no'), 'mid tiny hot') +
+      tx(206, 44, L('makkelijk', 'easy'), 'mid tiny') + tx(206, 84, L('streng', 'strict'), 'mid tiny')],
+    [['In de gewichten van het fietsmodel kun je lezen wat het weet: regen geeft de doorslag.', 'In the weights of the cycling model you can read what it knows: rain is decisive.'],
+      box(30, 24, 180, 64, 'chip') + tx(120, 50, L('zon 2 · warm 1', 'sun 2 · warm 1'), 'mid small chiptx') + tx(120, 74, L('regen −3', 'rain −3'), 'mid small chiptx') + tx(120, 108, L('dit is de kennis', 'this is the knowledge'), 'mid tiny hot')],
+    [['Zei het neuron nee op een fietsdag met zon, dan schuift het gewicht van zon van 0 naar 1.', 'If the neuron said no on a cycling day with sun, the weight of sun moves from 0 to 1.'],
+      box(30, 40, 60, 36, 'paper') + tx(60, 63, L('zon 0', 'sun 0'), 'mid small') + arrow(96, 58, 140, 58) + box(146, 40, 60, 36, 'chip') + tx(176, 63, L('zon 1', 'sun 1'), 'mid small chiptx') + tx(118, 30, L('fout', 'mistake'), 'mid tiny hot') + tx(118, 100, L('één klein stapje', 'one small step'), 'mid tiny')],
+    [['3 gewichten, 250 gewichten, miljarden gewichten.', '3 weights, 250 weights, billions of weights.'],
+      bar(30, 6, '3') + bar(100, 30, '250') + bar(170, 86, L('miljarden', 'billions'), true) + tx(43, 84, L('fiets', 'bike'), 'mid tiny') + tx(113, 60, L('cijfers', 'digits'), 'mid tiny') + tx(183, 8, 'chatbot', 'mid tiny')],
   ],
 };

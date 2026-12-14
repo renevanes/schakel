@@ -1,18 +1,30 @@
 import { describe, expect, it } from 'vitest';
-import { BIKE_MODEL, CHANCE_START, CHECK_CLAIMS, FILM_CASES, FILM_GOAL, PIX_TARGET, PLACES, STEP_EXAMPLES, STEP_START, TOKEN_SENTENCES, WFW_STEPS, bikeModel, chanceGoal, filmSteps, learnOnce, nearestPlace, net2, pixSame, placeDist, shares, sunnyNo, wfwText } from '../src/ai-stap-core';
+import { ANIMALS, DAYS, clueSays, cluesOk, noorCycles, weightRight, weighted, BIKE_MODEL, CHANCE_START, CHECK_CLAIMS, FILM_CASES, FILM_GOAL, PIX_TARGET, PLACES, STEP_EXAMPLES, STEP_START, TOKEN_SENTENCES, WFW_STEPS, bikeModel, chanceGoal, filmSteps, learnOnce, nearestPlace, net2, pixSame, placeDist, shares, sunnyNo, wfwText } from '../src/ai-stap-core';
 import { AI_STAP_LESSONS } from '../src/content/ai-stap-lessen';
 import { AI_MAIN_LESSONS } from '../src/content/ai-lessen';
 
 /* De getallen in de uitlegkaarten moeten kloppen met wat de proefjes uitrekenen (keuze Rene, 14 dec 2026). */
 describe('stap-voor-staplessen van Hoe AI werkt', () => {
   it('staan alle tien in de hoofdroute, met vijf uitlegkaarten met niveauteksten en vier vragen', () => {
-    expect(AI_STAP_LESSONS).toHaveLength(10);
+    expect(AI_STAP_LESSONS).toHaveLength(12);
     for (const l of AI_STAP_LESSONS) {
       expect(AI_MAIN_LESSONS.some((m) => m.slug === l.slug), l.slug).toBe(true);
       expect(l.cards.length, l.slug).toBeGreaterThanOrEqual(5);
       for (const c of l.cards) expect(c.levels?.bouwer && c.levels?.maker, l.slug + ' ' + c.h[0]).toBeTruthy();
       expect(l.quiz.length, l.slug).toBeGreaterThanOrEqual(4);
     }
+  });
+  it('kat of geen kat en de gewichten van Noor rekenen zoals de kaarten', () => {
+    expect(clueSays([1, 1, -2, 0], ANIMALS[0].x)).toBe(true);
+    expect(cluesOk([0, 0, 0, 0])).toBe(false);
+    expect(cluesOk([0, 1, -1, 0])).toBe(true);
+    expect(cluesOk([1, 1, -1, 0])).toBe(false);
+    expect(weighted([6, 8], [1, 3])).toBe(7.5);
+    expect(DAYS).toHaveLength(8);
+    expect(DAYS.filter(noorCycles)).toHaveLength(3);
+    expect(weightRight([1, 1, -2])).toBe(8);
+    expect(weightRight([2, 1, -3])).toBe(8);
+    expect(weightRight([0, 0, 0])).toBe(5);
   });
   it('het fietsmodel rekent zoals de kaart: vandaag 3 (ja), morgen −2 (nee)', () => {
     expect(BIKE_MODEL.threshold).toBe(2);
