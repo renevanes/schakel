@@ -25,6 +25,7 @@ export const TOUR: TourStop[] = [
   { part: 'voorblad', sel: '.lestop [data-speak]', head: 'Voorlezen', body: 'Laat de tekst voorlezen. Tik nog eens om te stoppen.' },
   { part: 'voorblad', sel: '.lestop [data-lesson-terms]', head: 'Zoeken', body: 'Zoek een begrip op zonder de les te verlaten, of een les, theorie of onderdeel.' },
   { part: 'voorblad', sel: '.lestop [data-share-step]', head: 'Delen', body: 'Kopieer een link naar precies deze stap.' },
+  { part: 'voorblad', sel: '.lestop [data-react]', head: 'Reageren', body: 'Laat weten wat je van de les vond, of meld een fout.' },
   { part: 'voorblad', sel: '.lestop .les-lang', head: 'Taal', body: 'Wissel tussen Nederlands en Engels.' },
   { part: 'voorblad', sel: '.lestop .les-me', head: 'Jouw account', body: 'Log in of wissel van profiel, zodat je voortgang bewaard blijft.' },
   { part: 'voorblad', sel: '.lestop [data-les-more]', head: 'Meer knoppen', body: 'Op een smal scherm staan delen, taal en je account hierachter.' },

@@ -20,10 +20,11 @@ Een leerplatform waarmee je ontdekt hoe techniek werkt, door het zelf te bouwen:
 - **Mijn voortgang**: wat je gedaan hebt, badges en welke woorden je kent, op je eigen toestel. Met een overzetcode neem je het mee naar een ander toestel. Een Schakel-account voor ouders met kindcodes is gebouwd, maar staat nog uit (zie `docs/accounts.md`).
 - **Samen maken**: een uitdaging per maand, een galerij met voorbeelden, delen via een link of QR-code en leren in een groep, zonder server.
 - **Drie niveaus per les**: Gewone woorden, Met vakwoorden en Technisch. Je wisselt per les, zonder leeftijden.
-- **Te installeren en offline te gebruiken**: na één bezoek werken de lessen zonder internet. De site haalt niets op bij andere bedrijven.
+- **Te installeren en offline te gebruiken**: na één bezoek werken de lessen zonder internet. De site haalt niets op bij andere bedrijven, behalve het reactievak als je daar zelf om vraagt.
 - **Hulp als het niet werkt**: vragen die elk één oorzaak uitsluiten.
 - **Begrippen in lagen**: het gewone woord, de echte naam en de uitleg voor bouwers.
 - **Nederlands en Engels**: alle lessen en schermen in twee talen, met een knop om te wisselen. De taal volgt het toestel.
+- **Reacties en ideeën**: per les en algemeen, via GitHub Discussions en giscus. Zie [CONTRIBUTING.md](CONTRIBUTING.md).
 - **Wat is er nieuw**: elke versie met zijn wijzigingen, ook in de app.
 - **Een bouwtest voor testers** (`#bouwtest`): per les een afvinklijst, wat er hoort te gebeuren, de uitslag en een verslag om te kopiëren.
 

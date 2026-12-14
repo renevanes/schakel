@@ -4,6 +4,7 @@ import { icon } from './icons';
 import { tipAttrs } from './tips';
 import { lang, setLang, t } from './i18n';
 import { canSpeak } from './speech';
+import { reactTool } from './reacties-tool';
 
 const kinds = {
   doel: ['target', () => t('Lesdoel')],
@@ -113,7 +114,7 @@ export function lessonTop(home: string, title: string, bar: string, level = ''):
     tool('search', t('Zoeken'), 'data-lesson-terms aria-haspopup="dialog"') +
     '<div class="les-more"><button class="les-tool les-more-btn" type="button" data-les-more aria-expanded="false" aria-haspopup="true" aria-label="' + more + '" title="' + more + '">' + icon('more') + '</button>' +
     '<div class="les-more-list">' +
-    tool('share', t('Deel deze stap'), 'data-share-step') +
+    tool('share', t('Deel deze stap'), 'data-share-step') + reactTool() +
     '<button class="les-tool les-lang" type="button" data-lang-switch lang="' + (lang === 'nl' ? 'en' : 'nl') + '" aria-label="' + other + '" title="' + other + '"><span class="les-lang-code" aria-hidden="true">' + (lang === 'nl' ? 'EN' : 'NL') + '</span><span class="les-more-label">' + other + '</span></button>' +
     accountTool() + '</div></div>' +
     '</div><span class="les-tool-say" role="status" aria-live="polite"></span></div><div id="phase-slot">' + bar + '</div></div>';
