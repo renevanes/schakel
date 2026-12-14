@@ -99,6 +99,24 @@ export const PAD_PROGRAMMA: Record<string, PadProgramma> = {
     ],
     voorkennis: ['Niets. Het helpt als je de lessen Het geheime slot en Geheimtaal van lampjes uit Computer bouwen al kent.', 'Nothing. It helps if you already know the lessons The secret lock and The secret language of lights from Build a computer.'],
     verder: ['robots', 'sensoren', 'pico'],
+    doel: ['Je begrijpt hoe een programma een bordje laat reageren op knoppen, beweging en sensoren, omdat je het stap voor stap zelf maakt.', 'You understand how a program makes a board react to buttons, movement and sensors, because you make it yourself, step by step.'],
+    kort: ['Je begint met een hartje op een micro:bit en eindigt met een spel dat je tegen een vriend speelt. Elk hoofdstuk beantwoordt één vraag, en na elk hoofdstuk doet je bordje iets nieuws.', 'You start with a heart on a micro:bit and end with a game you play against a friend. Every chapter answers one question, and after every chapter your board does something new.'],
+    reis: [
+      { titel: ['Een hartje op je bordje', 'A heart on your board'], hoofdstuk: 'kennen', les: 'hallo-bordje' },
+      { titel: ['Je naam in lichtjes', 'Your name in lights'], hoofdstuk: 'lichtjes', les: 'je-naam' },
+      { titel: ['Een dobbelsteen die je schudt', 'A dice you shake'], hoofdstuk: 'knoppen', les: 'dobbelsteen' },
+      { titel: ['Aftellen tot de lancering', 'A countdown to launch'], hoofdstuk: 'herhalen', les: 'aftellen' },
+      { titel: ['Een nachtlicht dat zelf aangaat', 'A night light that switches on by itself'], hoofdstuk: 'sensoren', les: 'nachtlicht-code' },
+      { titel: ['Steen, papier, schaar tegen een vriend', 'Rock, paper, scissors against a friend'], hoofdstuk: 'spelletjes', les: 'steen-papier-schaar' },
+    ],
+    vragen: {
+      'kennen': ['Hoe komt een programma op een bordje, en wanneer begint het?', 'How does a program get onto a board, and when does it start?'],
+      'lichtjes': ['Hoe maak je een plaatje of een woord van 25 lampjes?', 'How do you make a picture or a word out of 25 lights?'],
+      'knoppen': ['Hoe kiest een programma wat het doet als je op een knop drukt of schudt?', 'How does a program choose what to do when you press a button or shake?'],
+      'herhalen': ['Hoe laat je een computer tellen en iets herhalen?', 'How do you make a computer count and repeat something?'],
+      'sensoren': ['Hoe meet een bordje warmte en licht, en wat doet het met die meting?', 'How does a board measure warmth and light, and what does it do with that reading?'],
+      'spelletjes': ['Hoe maak je van toeval en regels een eerlijk spel?', 'How do you turn chance and rules into a fair game?'],
+    },
   },
   robots: {
     intro: [
@@ -118,6 +136,24 @@ export const PAD_PROGRAMMA: Record<string, PadProgramma> = {
     ],
     voorkennis: ['Handig: de eerste lessen van Programmeren, zodat je weet hoe blokken, herhalen en als-dan werken.', 'Useful: the first lessons of Programming, so you know how blocks, repeating and if-then work.'],
     verder: ['sensoren', 'esp32'],
+    doel: ['Je begrijpt hoe een robot meet, beslist en beweegt, en waarom hij soms toch ergens tegenaan rijdt.', 'You understand how a robot measures, decides and moves, and why it still bumps into things sometimes.'],
+    kort: ['Je begint met een robotauto die rechtdoor rijdt en eindigt met een bezorgrobot die zelf zijn weg vindt. Elk hoofdstuk beantwoordt één vraag, en na elk hoofdstuk kan je robot iets meer.', 'You start with a robot car that drives straight ahead and end with a delivery robot that finds its own way. Every chapter answers one question, and after every chapter your robot can do a little more.'],
+    reis: [
+      { titel: ['Rechtdoor naar de vlag', 'Straight to the flag'], hoofdstuk: 'rijden', les: 'rij-naar-de-vlag' },
+      { titel: ['Een vierkant rijden', 'Driving a square'], hoofdstuk: 'bochten', les: 'rij-een-vierkant' },
+      { titel: ['Op tijd stoppen voor een muur', 'Stopping in time before a wall'], hoofdstuk: 'afstand', les: 'stop-voor-de-muur' },
+      { titel: ['Een lijn volgen', 'Following a line'], hoofdstuk: 'lijn', les: 'volg-de-lijn' },
+      { titel: ['Zelf de weg uit een doolhof', 'Finding the way out of a maze'], hoofdstuk: 'beslissen', les: 'uit-het-doolhof' },
+      { titel: ['Een bezorgrobot', 'A delivery robot'], hoofdstuk: 'eindproject', les: 'bezorgrobot' },
+    ],
+    vragen: {
+      'rijden': ['Hoe weet een robot hoe ver hij gereden heeft?', 'How does a robot know how far it has driven?'],
+      'bochten': ['Hoe maakt een auto met twee wielen een bocht?', 'How does a car with two wheels make a turn?'],
+      'afstand': ['Hoe meet een robot de afstand tot een muur?', 'How does a robot measure the distance to a wall?'],
+      'lijn': ['Hoe ziet een robot een zwarte lijn, en hoe blijft hij erop?', 'How does a robot see a black line, and how does it stay on it?'],
+      'beslissen': ['Hoe kiest een robot zelf welke kant hij op gaat?', 'How does a robot choose by itself which way to go?'],
+      'eindproject': ['Hoe werken meten, beslissen en bewegen samen in één robot?', 'How do measuring, deciding and moving work together in one robot?'],
+    },
   },
   sensoren: {
     intro: [
@@ -137,6 +173,20 @@ export const PAD_PROGRAMMA: Record<string, PadProgramma> = {
     ],
     voorkennis: ['Handig: Programmeren, en de lessen Het nachtlampje en Het alarm uit Computer bouwen.', 'Useful: Programming, and the lessons The night light and The alarm from Build a computer.'],
     verder: ['esp32', 'pico'],
+    doel: ['Je begrijpt hoe apparaten in huis meten en zelf iets aan- of uitzetten, omdat je zulke apparaten zelf maakt.', 'You understand how devices at home measure and switch something on or off by themselves, because you make such devices yourself.'],
+    kort: ['Je begint met een vochtmeter en eindigt met een codeslot en een alarm. Elk hoofdstuk beantwoordt één vraag, en na elk hoofdstuk werkt er een slim apparaatje.', 'You start with a moisture meter and end with a code lock and an alarm. Every chapter answers one question, and after every chapter a smart little device works.'],
+    reis: [
+      { titel: ['Een weerstation dat de hoogste temperatuur onthoudt', 'A weather station that remembers the highest temperature'], hoofdstuk: 'meten', les: 'hoogste-temperatuur' },
+      { titel: ['Een ventilator en een slagboom die zelf schakelen', 'A fan and a barrier that switch by themselves'], hoofdstuk: 'schakelen', les: 'slagboom' },
+      { titel: ['Een plant die zichzelf water geeft', 'A plant that waters itself'], hoofdstuk: 'plant', les: 'plantenwachter' },
+      { titel: ['Een alarm en een codeslot', 'An alarm and a code lock'], hoofdstuk: 'alarm', les: 'codeslot' },
+    ],
+    vragen: {
+      'meten': ['Hoe wordt vocht of warmte een getal dat een bordje kan lezen?', 'How does moisture or warmth become a number a board can read?'],
+      'schakelen': ['Hoe zet een klein bordje een grote motor of ventilator aan?', 'How does a small board switch on a big motor or fan?'],
+      'plant': ['Hoe houdt een apparaat iets vanzelf op de goede waarde?', 'How does a device keep something at the right level by itself?'],
+      'alarm': ['Hoe merkt een apparaat dat er iets verandert, en hoe controleert het een code?', 'How does a device notice that something changes, and how does it check a code?'],
+    },
   },
   pico: {
     intro: [
@@ -156,6 +206,18 @@ export const PAD_PROGRAMMA: Record<string, PadProgramma> = {
     ],
     voorkennis: ['Handig: Het nachtlampje uit Computer bouwen en het begin van Programmeren.', 'Useful: The night light from Build a computer and the start of Programming.'],
     verder: ['esp32'],
+    doel: ['Je begrijpt hoe een programma in Python lampjes, knoppen en een sensor op een prikbord bestuurt.', 'You understand how a program in Python controls lights, buttons and a sensor on a breadboard.'],
+    kort: ['Je begint met een knipperend lampje op een Raspberry Pi Pico en eindigt met een nachtlampje dat zelf aangaat. Elk hoofdstuk beantwoordt één vraag, en na elk hoofdstuk werkt er iets op je prikbord.', 'You start with a blinking light on a Raspberry Pi Pico and end with a night light that switches on by itself. Every chapter answers one question, and after every chapter something works on your breadboard.'],
+    reis: [
+      { titel: ['Een stoplicht op je prikbord', 'A traffic light on your breadboard'], hoofdstuk: 'kennen', les: 'stoplicht-pico' },
+      { titel: ['Een teller met twee knoppen', 'A counter with two buttons'], hoofdstuk: 'knoppen', les: 'teller-in-de-shell' },
+      { titel: ['Een nachtlampje dat zelf aangaat', 'A night light that switches on by itself'], hoofdstuk: 'meten', les: 'nachtlampje-pico' },
+    ],
+    vragen: {
+      'kennen': ['Hoe zet een programma een pin aan en uit, en hoe zie je wat de Pico doet?', 'How does a program switch a pin on and off, and how do you see what the Pico is doing?'],
+      'knoppen': ['Hoe leest een programma of een knop is ingedrukt?', 'How does a program read whether a button is pressed?'],
+      'meten': ['Hoe wordt licht een getal, en hoe beslist een programma daarmee?', 'How does light become a number, and how does a program decide with it?'],
+    },
   },
   esp32: {
     intro: [
@@ -175,6 +237,18 @@ export const PAD_PROGRAMMA: Record<string, PadProgramma> = {
     ],
     voorkennis: ['Handig: Het nachtlampje uit Computer bouwen. Heb je Pico op het prikbord gedaan, dan herken je veel.', 'Useful: The night light from Build a computer. If you did Pico on the board, you will recognise a lot.'],
     verder: ['netwerk'],
+    doel: ['Je begrijpt hoe een slim apparaat op je eigen wifi meet, beslist en een webpagina voor je telefoon maakt.', 'You understand how a smart device on your own wifi measures, decides and makes a web page for your phone.'],
+    kort: ['Je begint met een knipperend lampje op een ESP32 en eindigt met een slim nachtlampje dat je met je telefoon bedient. Elk hoofdstuk beantwoordt één vraag, en na elk hoofdstuk werkt er iets in huis.', 'You start with a blinking light on an ESP32 and end with a smart night light you control with your phone. Every chapter answers one question, and after every chapter something works at home.'],
+    reis: [
+      { titel: ['Een lampje met een aan-uitknop', 'A light with an on-off button'], hoofdstuk: 'kennen', les: 'schakelaar-esp32' },
+      { titel: ['Een lichtmeter', 'A light meter'], hoofdstuk: 'meten', les: 'lichtmeter-esp32' },
+      { titel: ['Een slim nachtlampje op je telefoon', 'A smart night light on your phone'], hoofdstuk: 'slimhuis', les: 'slim-nachtlampje' },
+    ],
+    vragen: {
+      'kennen': ['Hoe onthoudt een programma of een lampje aan of uit staat?', 'How does a program remember whether a light is on or off?'],
+      'meten': ['Hoe meet een ESP32 licht, en hoe vaak moet hij meten?', 'How does an ESP32 measure light, and how often should it measure?'],
+      'slimhuis': ['Hoe maakt een klein bordje een webpagina die je telefoon kan openen?', 'How does a small board make a web page your phone can open?'],
+    },
   },
   ai: {
     doel: ['Je snapt hoe AI patronen leert, waarom het fouten maakt en hoe je een uitkomst eerlijk controleert.', 'You understand how AI learns patterns, why it makes mistakes and how to check a result fairly.'],
@@ -198,6 +272,7 @@ export const PAD_PROGRAMMA: Record<string, PadProgramma> = {
     voorkennis: ['Geen programmeerervaring, account of onderdelen nodig. Heb je Computer bouwen gedaan, dan herken je de poorten en getallen.', 'No coding experience, account or parts needed. If you did Build a computer, you will recognise the gates and numbers.'],
     verder: ['computer', 'netwerk'],
     reis: [
+      { titel: ['Je weet wat AI doet en waar het op draait', 'You know what AI does and what it runs on'], hoofdstuk: '10-1', les: 'ai-verhaal-jouw-reis' },
       { titel: ['Mijn eerste toets', 'My first test'], hoofdstuk: '10-2', les: 'ai-leer-een-cijfer' },
       { titel: ['Een neuron laten leren', 'Train a neuron'], hoofdstuk: '10-3', les: 'ai-leren-van-voorbeelden' },
       { titel: ['Een herkenner', 'A recogniser'], hoofdstuk: '10-4', les: 'ai-een-cijferherkenner' },
@@ -233,6 +308,16 @@ export const PAD_PROGRAMMA: Record<string, PadProgramma> = {
     ],
     voorkennis: ['Niets. Het helpt als je het hoofdstuk Van jouw computer naar je laptop uit Computer bouwen kent: daar leer je wat elk onderdeel doet.', 'Nothing. It helps if you know the chapter From your computer to your laptop from Build a computer: there you learn what each part does.'],
     verder: ['netwerk', 'ai'],
+    doel: ['Je begrijpt welk onderdeel van een pc wat doet, omdat je er zelf veilig een in elkaar zet en opstart.', 'You understand which part of a PC does what, because you safely put one together and start it yourself.'],
+    kort: ['Je begint met een veilige werkplek en eindigt met een pc die opstart en een besturingssysteem heeft. Je oefent alles eerst op het scherm.', 'You start with a safe workspace and end with a PC that starts and has an operating system. You practise everything on the screen first.'],
+    reis: [
+      { titel: ['Alle onderdelen zitten in de kast', 'All parts are in the case'], hoofdstuk: '11-1', les: 'pcb-alles-in-de-kast' },
+      { titel: ['Je pc start en is klaar voor gebruik', 'Your PC starts and is ready to use'], hoofdstuk: '11-2', les: 'pcb-besturingssysteem-erop' },
+    ],
+    vragen: {
+      '11-1': ['Waar komt elk onderdeel in een pc, en hoe voorkom je schade?', 'Where does each part go in a PC, and how do you avoid damage?'],
+      '11-2': ['Wat gebeurt er als een pc voor het eerst aangaat, en waarom heeft hij een besturingssysteem nodig?', 'What happens when a PC switches on for the first time, and why does it need an operating system?'],
+    },
   },
   netwerk: {
     intro: [
@@ -253,5 +338,15 @@ export const PAD_PROGRAMMA: Record<string, PadProgramma> = {
     ],
     voorkennis: ['Niets. Het helpt als je Geheimtaal van lampjes en Het geheugenvakje uit Computer bouwen kent.', 'Nothing. It helps if you know The secret language of lights and The memory box from Build a computer.'],
     verder: ['esp32', 'ai'],
+    doel: ['Je begrijpt hoe berichten over een draad en over het internet reizen, en hoe je jezelf online beschermt.', 'You understand how messages travel over a wire and over the internet, and how you protect yourself online.'],
+    kort: ['Je begint met bits over één draad en eindigt met nepberichten herkennen. Elk hoofdstuk beantwoordt één vraag, en na elk hoofdstuk kun je iets nieuws.', 'You start with bits over one wire and end with spotting fake messages. Every chapter answers one question, and after every chapter you can do something new.'],
+    reis: [
+      { titel: ['Je volgt een berichtje van jou naar een ander', 'You follow a message from you to someone else'], hoofdstuk: '13-1', les: 'net-adressen' },
+      { titel: ['Je herkent een nepbericht en kiest een sterk wachtwoord', 'You spot a fake message and pick a strong password'], hoofdstuk: '13-2', les: 'net-echt-of-nep' },
+    ],
+    vragen: {
+      '13-1': ['Hoe reist een bericht over een draad en over het internet naar het goede apparaat?', 'How does a message travel over a wire and over the internet to the right device?'],
+      '13-2': ['Hoe houd je je berichten en je account veilig?', 'How do you keep your messages and your account safe?'],
+    },
   },
 };

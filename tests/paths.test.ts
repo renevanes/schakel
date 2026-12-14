@@ -134,4 +134,19 @@ describe('Les x van y', () => {
     const { readFileSync } = await import('node:fs');
     expect(readFileSync('src/shared.ts', 'utf8')).not.toMatch(/'€ '/);
   });
+  it('geeft elk pad de blauwdruk: leerdoel, samenvatting, en per hoofdstuk een vraag en één mijlpaal', async () => {
+    const { PAD_PROGRAMMA } = await import('../src/content/pad-programma');
+    const { KIJK } = await import('../src/paths');
+    for (const p of PATHS) {
+      const its = pathItems(nl, p);
+      if (!its.length) continue;
+      const g = PAD_PROGRAMMA[p.key];
+      expect(g?.doel, p.key).toBeTruthy();
+      expect(g?.kort, p.key).toBeTruthy();
+      const main = p.code ? [...new Set(its.map((i) => i.chapter.key))] : p.chapters.filter((c) => !p.extra?.includes(c)).flatMap((c) => { const k = KIJK.find((x) => x.id === c); return k?.parts ? k.parts.map((_, n) => c + '-' + (n + 1)) : [String(c)]; });
+      expect(g!.reis!.map((r) => r.hoofdstuk), p.key).toEqual(main);
+      for (const r of g!.reis!) expect(its.some((i) => i.slug === r.les), p.key + ' ' + r.les).toBe(true);
+      for (const id of main) { const v = g!.vragen?.[id]; expect(v, p.key + ' ' + id).toBeTruthy(); expect(v![0]).toMatch(/\?$/); expect(v![1]).toMatch(/\?$/); }
+    }
+  });
 });

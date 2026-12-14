@@ -7,6 +7,11 @@ import type { PcLesson, Words } from './pc-lessen';
 
 export const NET_CHAPTER_ID = 13;
 export const NET_CHAPTER = { key: String(NET_CHAPTER_ID), title: ['Netwerk en veiligheid', 'Networks and security'] as Words, sub: ['Hoe computers met elkaar praten, en hoe je dat veilig houdt', 'How computers talk to each other, and how to keep that safe'] as Words, icon: 'wifi' };
+/** Twee delen, elk met één mijlpaal (blauwdruk, 14 dec 2026): eerst hoe berichten reizen, dan hoe je ze veilig houdt. */
+export const NET_PARTS: { title: Words; sub: Words; first: string }[] = [
+  { title: ['Hoe berichten reizen', 'How messages travel'], sub: ['Bits over een draad, pakketjes en adressen', 'Bits over a wire, packets and addresses'], first: 'net-bits-over-een-draad' },
+  { title: ['Veilig online', 'Safe online'], sub: ['Sterke wachtwoorden, versleutelen en nepberichten herkennen', 'Strong passwords, encryption and spotting fake messages'], first: 'net-wachtwoorden' },
+];
 
 /* ---------- De gegevens van de proefjes ---------- */
 /** Het bericht dat in pakketjes aankomt, in de goede volgorde. */
