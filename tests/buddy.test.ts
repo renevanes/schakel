@@ -84,3 +84,21 @@ describe('de chatserver', () => {
     expect(concerns(rows).map((r) => r.onderwerp)).toEqual(['b']);
   });
 });
+
+describe('Sam in een les', () => {
+  it('stelt uitleg over de les voor, en over de stap als je in een stap zit', async () => {
+    const { lessonOffer } = await import('../src/buddy-core');
+    const cover = lessonOffer({ title: 'Je eerste lampje' });
+    expect(cover.chips.map((c) => c.label)).toEqual(['Explain this lesson']);
+    expect(cover.intro).toContain('Je eerste lampje');
+    expect(cover.chips[0].question).toContain('"Je eerste lampje"');
+    const step = lessonOffer({ title: 'Je eerste lampje', step: 'Piepkleine deeltjes' });
+    expect(step.chips).toHaveLength(2);
+    expect(step.chips[1].question).toContain('"Piepkleine deeltjes"');
+    expect(step.chips[1].question).toContain('"Je eerste lampje"');
+  });
+  it('zet een les met $ of een aanhalingsteken in de naam letterlijk in de vraag', async () => {
+    const { lessonOffer } = await import('../src/buddy-core');
+    expect(lessonOffer({ title: '$& les' }).chips[0].question).toContain('"$& les"');
+  });
+});

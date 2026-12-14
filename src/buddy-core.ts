@@ -1,4 +1,5 @@
 /** Het chatmaatje zonder scherm: het gesprek bijhouden en een antwoord veilig opmaken. buddy.ts tekent het. */
+import { t } from './i18n';
 
 export interface Turn { rol: 'kind' | 'maatje'; tekst: string; id?: string; oordeel?: boolean }
 
@@ -49,4 +50,20 @@ export function newSession(): string {
 export function pageSummary(text: string, max = 3000): string {
   const clean = text.replace(/\s+/g, ' ').trim();
   return clean.length > max ? clean.slice(0, max) + '…' : clean;
+}
+
+/** De les (en de stap daarin) waar je Sam vandaan opent. */
+/** earlier: je bent niet meer in de les (Sam geopend vanuit Meer). */
+export interface LessonSpot { title: string; step?: string; earlier?: boolean }
+
+/**
+ * Open je Sam in een les, dan stelt Sam eerst voor om die les uit te leggen (wens Rene, 14 dec 2026).
+ * Ben je al in een stap, dan kan Sam ook precies die stap uitleggen. De knop blijft kort; de vraag zelf noemt les en stap.
+ */
+export function lessonOffer(spot: LessonSpot): { intro: string; chips: { label: string; question: string }[] } {
+  const les = spot.title.trim(), step = spot.step?.trim();
+  const fill = (s: string) => s.replace('{les}', () => les).replace('{stap}', () => step ?? '');
+  const chips = [{ label: spot.earlier ? t('Leg die les uit') : t('Leg deze les uit'), question: fill(t('Leg de les "{les}" uit. Waar gaat hij over en wat leer ik erin?')) }];
+  if (step) chips.push({ label: t('Leg deze stap uit'), question: fill(t('Leg de stap "{stap}" uit, uit de les "{les}".')) });
+  return { intro: fill(spot.earlier ? t('Je laatste les was "{les}". Zal ik hem uitleggen?') : t('Je bent in de les "{les}". Zal ik hem uitleggen?')), chips };
 }
