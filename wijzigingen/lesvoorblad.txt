@@ -1,0 +1,4 @@
+Op het voorblad van een les staan Start de les en Meer nu naast elkaar in één lage balk onderin.
+Tik op de duur of de moeilijkheid van een les en je ziet weer een korte uitleg, ook in de AI-lessen en andere kijklessen.
+Moeilijkheid heeft een eigen icoon, een meter, zodat hij niet meer lijkt op het trapje waarmee je de uitleg kiest.
+Het labeltje met je uitlegniveau op het voorblad heeft nu hetzelfde trapje als het knopje bovenin.

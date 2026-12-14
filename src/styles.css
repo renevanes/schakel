@@ -485,10 +485,17 @@ p.q { font: 600 1.125rem var(--display); margin: 0; }
 .badge svg { width: 18px; height: 18px; fill: none; stroke: var(--brand); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
 .badge span:empty { display: none; }
 .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
-.lvl { display: inline-flex; align-items: flex-end; gap: 2px; height: 14px; }
-.lvl i { width: 5px; border-radius: 2px; background: var(--line); }
-.lvl i.on { background: var(--hl); }
-.lv3 .lvl i.on { background: #d0562b; }
+/* Moeilijkheid als meter (levelGauge): bewust anders dan het trapje van het knopje Uitleg. */
+.gauge { flex: none; }
+.badge svg.gauge, .legend svg.gauge { width: 22px; height: 14px; }
+.badge .gauge path, .pill .gauge path, .legend .gauge path { stroke: var(--line); stroke-width: 3.4; stroke-linecap: round; fill: none; }
+.badge .gauge path.on, .pill .gauge path.on, .legend .gauge path.on { stroke: var(--hl); }
+.lv3 .gauge path.on { stroke: #d0562b; }
+.badge .gauge path.needle, .pill .gauge path.needle, .legend .gauge path.needle { stroke: var(--ink); stroke-width: 2; }
+.gauge circle { fill: var(--ink); stroke: none; }
+.pill .gauge { width: 18px; height: 12px; vertical-align: -1px; }
+.level-pill { display: inline-flex; align-items: center; gap: 4px; min-height: 28px; }
+.level-pill .level-bars { width: 14px; height: 14px; color: var(--brand); }
 .path .badges { margin-top: 4px; }
 .path .badge { padding: 2px 8px; font-size: 0.75rem; background: var(--surface); }
 .path .badge svg { width: 15px; height: 15px; }
@@ -1176,10 +1183,13 @@ body.lesmodus #card .row:has(> .btn.primary:is([data-go], [data-step], [data-tes
 body.lesmodus #card .row:has(> .btn.primary:is([data-go], [data-step], [data-test], [data-done], [data-help], [data-rebuild])) > .btn, body.lesmodus .code-nav > .btn { flex: 1 1 0; min-width: 0; }
 body.lesmodus #card .row:has(> .btn.primary:is([data-go], [data-step], [data-test], [data-done], [data-help], [data-rebuild])) > .btn.primary, body.lesmodus .code-nav > .btn.primary { flex-grow: 1.4; }
 body.lesmodus .code-nav[hidden] { display: none; }
-body.lesmodus .les-bar.cover-start { flex-direction: column; gap: 8px; max-width: none; }
+/* Het voorblad: Start de les en het kleine knopje Meer naast elkaar in één lage balk. */
+body.lesmodus .les-bar.cover-start { flex-direction: row; align-items: center; gap: 8px; max-width: none; }
+body.lesmodus .les-bar.cover-start > .cover-action { flex: 1 1 auto; min-width: 0; }
 /* Onder de inhoud alleen zoveel ruimte als de balk onderin hoog is: geen lege strook onderaan. Het voorblad heeft een hogere balk. */
 body.lesmodus { padding-bottom: calc(80px + env(safe-area-inset-bottom, 0px)); }
-body.lesmodus:has(.les-bar.cover-start:not([hidden] *)) { padding-bottom: calc(140px + env(safe-area-inset-bottom, 0px)); }
+/* Alleen met Je was bij en Begin opnieuw is de balk van het voorblad hoger. */
+body.lesmodus:has(.les-bar.cover-start .resume-at:not([hidden] *)) { padding-bottom: calc(150px + env(safe-area-inset-bottom, 0px)); }
 body.lesmodus #card .card .row:has(> .btn.primary) { position: static; padding: 0; margin: 0; background: none; }
 body.lesmodus .buddy { bottom: calc(84px + env(safe-area-inset-bottom, 0px)); }
 /* Werk je met echte onderdelen of op het scherm: een kleine schakelaar, geen twee grote knoppen. */
@@ -1198,6 +1208,11 @@ main.les #lesson-modes > .note { display: none; }
 .pace-more > summary .chev { width: 16px; height: 16px; transition: transform .2s; }
 .pace-more[open] > summary .chev { transform: rotate(180deg); }
 .pace-more > .pace-toggle { margin-top: 4px; }
+/* In de balk onderin schuift de keuze omhoog uit, boven de balk, zodat Start de les op zijn plek blijft. */
+.les-bar .pace-more { border: 0; padding: 0; }
+.les-bar .pace-more > summary { min-height: 44px; padding: 0 6px; }
+.les-bar .pace-more > .pace-toggle { position: absolute; left: max(16px, calc((100vw - 760px) / 2)); right: max(16px, calc((100vw - 760px) / 2)); bottom: calc(100% + 8px); margin: 0; box-shadow: 0 -4px 14px rgba(0, 0, 0, .1); }
+@media (min-width: 900px) { .les-bar .pace-more > .pace-toggle { right: auto; width: 520px; } }
 @media (prefers-reduced-motion: reduce) { .pace-more > summary .chev { transition: none; } }
 .cover-action { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 12px; }
 .cover-action > .primary { flex: 1 1 auto; min-height: 44px; }

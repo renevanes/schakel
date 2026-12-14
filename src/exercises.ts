@@ -8,12 +8,12 @@ import { theoryParts } from './theory';
 import { chainQuestion, gateQuestion } from './gate-art';
 import { t } from './i18n';
 import { answerButton } from './icons';
+import { levelGauge } from './visuals';
 import { save, store, view } from './shared';
 import { makeExercise, type Exercise, type Fig } from './exercises-core';
 import { toBits, truthTable, weights } from './theory-core';
 
 const lampRow = (bits: boolean[]): string => '<div class="lamps big">' + bits.map((b, i) => '<span class="lamp' + (b ? ' on' : '') + '" style="--c:#e0b000"><i></i>' + weights(bits.length)[i] + '</span>').join('') + '</div>';
-const levelBars = (n: number): string => '<span class="lvl" aria-hidden="true">' + [1, 2, 3].map((k) => '<i class="' + (k <= n ? 'on' : '') + '" style="height:' + (5 + k * 3) + 'px"></i>').join('') + '</span>';
 
 export function renderExercises(slug: string): void {
   const mod = theoryParts().flatMap((p) => p.modules).find((m) => m.slug === slug);
@@ -60,7 +60,7 @@ export function renderExercises(slug: string): void {
   };
   const draw = () => {
     view.innerHTML = '<a class="back" href="#theorie-' + slug + '">' + t('← ') + mod.title + '</a><section class="stack"><h1>' + t('Oefen meer') + '</h1><p class="note">' + mod.title + ' · ' + t('steeds een nieuwe opgave. Twee goed op rij maakt het moeilijker, fout maakt het makkelijker.') + '</p>' +
-      '<div class="row pills"><span class="pill">' + levelBars(level) + ' ' + t('Niveau ') + level + '</span><span class="pill">' + t('Goed op rij: ') + streak + '</span>' + (games[key] ? '<span class="pill">' + t('Beste reeks: ') + games[key] + '</span>' : '') + '</div>' +
+      '<div class="row pills"><span class="pill">' + levelGauge(Math.min(3, Math.max(1, level)) as 1 | 2 | 3) + ' ' + t('Niveau ') + level + '</span><span class="pill">' + t('Goed op rij: ') + streak + '</span>' + (games[key] ? '<span class="pill">' + t('Beste reeks: ') + games[key] + '</span>' : '') + '</div>' +
       '<div class="card stack">' + kindTag('vraag') + body() + '</div>' +
       (answered !== null ? '<div class="card stack ' + (answered ? 'win' : 'safe') + '"><p class="say">' + (answered ? t('Goed!') : t('Net niet.')) + ' ' + ex.why + '</p><button class="btn primary" type="button" data-next>' + t('Volgende opgave') + '</button></div>' : '') + '</section>';
   };
