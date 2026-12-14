@@ -56,7 +56,7 @@ const deurtje: Widget = {
   },
 };
 
-/** Les 3: de zes mijlpalen van Computer bouwen, met de vraag die je daarna kunt beantwoorden. */
+/** Les 3: de mijlpalen van Computer bouwen, één per hoofdstuk, met de vraag die je daarna kunt beantwoorden. */
 const reis: Widget = {
   html: () => {
     const g = PAD_PROGRAMMA.computer;

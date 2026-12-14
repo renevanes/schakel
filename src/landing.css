@@ -240,3 +240,88 @@
 .cover-all-parts > svg { flex: none; width: 20px; height: 20px; margin-top: 3px; }
 .order-all { display: flex; gap: 8px; align-items: flex-start; margin: 0; }
 .order-all > svg { flex: none; width: 20px; height: 20px; margin-top: 3px; }
+
+/* Padpagina als route (keuze Rene, 14 dec 2026): hoofdstukken met hun mijlpaal, lessen op een eigen hoofdstukscherm. */
+.path-links { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 4px; }
+.path-links .btn { flex: 1 1 150px; gap: 8px; }
+@media (min-width: 600px) { .path-links .btn { flex: 0 1 auto; } }
+.route-tabs { display: flex; flex-wrap: wrap; border-bottom: 1px solid var(--line); margin-bottom: 12px; }
+.route-tab { display: inline-flex; align-items: center; min-height: 44px; padding: 8px 10px; border-bottom: 3px solid transparent; color: var(--muted); font-weight: 700; text-decoration: none; white-space: nowrap; }
+.route-tab.is-on { color: var(--ink); border-bottom-color: var(--pad, var(--brand)); }
+.pad-route { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+@media (min-width: 900px) { .pad-route { grid-template-columns: 1fr 1fr; grid-auto-flow: column; grid-template-rows: repeat(var(--rows), auto); column-gap: 20px; } }
+.route-row { display: flex; gap: 12px; align-items: flex-start; padding: 12px 14px; border-radius: 14px; background: var(--surface); border: 1px solid var(--line); color: var(--ink); text-decoration: none; height: 100%; box-sizing: border-box; }
+.route-row.is-now { border: 2px solid var(--pad, var(--brand)); }
+.route-dot { flex: none; width: 36px; height: 36px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font: 700 15px var(--display); border: 2px solid var(--line); box-sizing: border-box; }
+.route-dot .ic { width: 18px; height: 18px; }
+.route-row.is-now .route-dot { background: var(--pad, var(--brand)); border-color: var(--pad, var(--brand)); color: var(--brand-ink); }
+.route-row.is-done .route-dot { background: var(--ok, #1f7a4d); border-color: var(--ok, #1f7a4d); color: #fff; }
+.route-t { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 4px; }
+.route-top { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; }
+.route-top b { font: 700 1.0625rem/1.25 var(--display); }
+.route-top small { color: var(--muted); white-space: nowrap; }
+.route-ms { display: flex; gap: 6px; align-items: flex-start; font-size: 0.875rem; line-height: 1.35; color: color-mix(in srgb, var(--hl) 70%, var(--ink)); }
+.route-ms .ic { flex: none; width: 16px; height: 16px; margin-top: 1px; }
+.route-sub { font-size: 0.875rem; color: var(--muted); line-height: 1.35; }
+.route-bar { display: block; height: 4px; border-radius: 2px; background: var(--line); overflow: hidden; }
+.route-bar i { display: block; height: 100%; background: var(--pad, var(--brand)); }
+.route-hint { margin: 10px 0 0; font-size: 0.875rem; color: var(--muted); }
+.chapter-screen { display: grid; gap: 16px; }
+@media (min-width: 900px) { .chapter-screen { grid-template-columns: minmax(280px, 380px) minmax(0, 1fr); gap: 32px; align-items: start; } }
+.cs-kicker { margin: 0; font-size: 0.8125rem; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
+.cs-main h2 { margin: 0; font-size: 1.25rem; }
+.chapter-ms { display: flex; gap: 12px; align-items: center; padding: 12px; border-radius: 14px; background: var(--hl-soft); border: 2px solid color-mix(in srgb, var(--hl) 55%, transparent); }
+.chapter-ms .ms-pic { flex: none; width: 84px; }
+.chapter-ms .ms-pic > * { width: 100%; height: auto; }
+.ms-body { display: flex; flex-direction: column; gap: 3px; }
+.ms-body small { display: flex; align-items: center; gap: 4px; font-weight: 700; color: color-mix(in srgb, var(--hl) 70%, var(--ink)); }
+.ms-body small .ic { width: 14px; height: 14px; }
+.ms-body b { font: 700 1.0625rem/1.25 var(--display); }
+.ms-note { font-size: 0.875rem; color: var(--muted); }
+.chapter-kit { display: flex; align-items: center; gap: 10px; padding: 12px; border-radius: 12px; background: var(--surface); border: 1px solid var(--line); color: var(--ink); text-decoration: none; }
+.chapter-kit .ic { flex: none; width: 22px; height: 22px; }
+.chapter-kit span:not(.go) { flex: 1; }
+.chapter-kit .go { font-weight: 700; color: var(--brand); }
+.lesson-rows { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+.lesson-row { display: flex; gap: 12px; align-items: flex-start; padding: 12px; border-radius: 12px; background: var(--surface); border: 1px solid var(--line); color: var(--ink); text-decoration: none; }
+.lesson-row.is-next { border: 2px solid var(--pad, var(--brand)); }
+.lesson-row.is-ms:not(.is-next) { border-color: color-mix(in srgb, var(--hl) 55%, transparent); }
+.lesson-row .n { flex: none; width: 34px; height: 34px; border-radius: 50%; background: var(--bg); display: flex; align-items: center; justify-content: center; font: 700 14px var(--display); }
+.lesson-row.done .n { background: var(--ok, #1f7a4d); color: #fff; }
+.lr-t { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 4px; }
+.lr-t b { font-size: 1rem; }
+.lr-t small { color: var(--muted); font-size: 0.875rem; line-height: 1.35; }
+.lr-t .badges { margin: 2px 0 0; }
+.lr-star { flex: none; color: var(--hl); }
+.lr-star .ic { width: 20px; height: 20px; fill: #f5c400; }
+.lesson-rows .later { display: flex; gap: 12px; padding: 12px; color: var(--muted); }
+.chapter-screen .chapter-steps { display: flex; justify-content: space-between; gap: 8px; padding-top: 12px; border-top: 1px solid var(--line); }
+.chapter-screen .chapter-steps a { display: inline-flex; align-items: center; min-height: 44px; }
+.chapter-screen .chapter-steps .next { font-weight: 700; text-align: right; }
+/* Over dit pad en Alle spullen: eigen schermen zonder tabbladen. */
+.info-grid { display: grid; gap: 14px; align-items: start; }
+@media (min-width: 900px) { .info-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+.info-grid h2 { margin: 0; font-size: 1.1875rem; }
+.info-steps { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; }
+.info-steps li { display: flex; gap: 12px; align-items: flex-start; }
+.info-steps b { display: block; }
+.info-steps small { color: var(--muted); font-size: 0.9375rem; line-height: 1.4; }
+.step-n { flex: none; width: 32px; height: 32px; border-radius: 50%; background: var(--pad, var(--brand)); color: var(--brand-ink); display: flex; align-items: center; justify-content: center; font: 700 15px var(--display); }
+.info-facts { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.info-fact { display: flex; flex-direction: column; gap: 2px; padding: 12px; border-radius: 12px; background: var(--surface); border: 1px solid var(--line); }
+.info-fact small { color: var(--muted); font-size: 0.8125rem; }
+.info-fact b { font-size: 0.9375rem; line-height: 1.3; }
+.info-h { margin: 6px 0 0; font-size: 0.8125rem !important; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
+.kit-layout { display: grid; gap: 14px; align-items: start; }
+@media (min-width: 900px) { .kit-layout { grid-template-columns: 340px minmax(0, 1fr); gap: 28px; } .kit-groups { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; align-items: start; } .kit-groups[hidden] { display: none; } }
+.kit-groups { display: grid; gap: 12px; }
+.kit-sum .kit-total { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; margin: 0; }
+.kit-sum .kit-total b { font: 700 1.5rem var(--display); white-space: nowrap; }
+.kit-sum .btn { width: 100%; box-sizing: border-box; gap: 8px; }
+.kit-box h2 { font-size: 1.0625rem; margin: 0; }
+@media (min-width: 900px) { .kit-items { grid-template-columns: 1fr; } }
+.seg { display: grid; grid-template-columns: 1fr 1fr; padding: 4px; border-radius: 12px; background: color-mix(in srgb, var(--line) 60%, var(--bg)); }
+.seg button { min-height: 44px; border: 0; border-radius: 9px; background: transparent; color: var(--muted); font: 700 0.9375rem var(--body); cursor: pointer; }
+.seg button[aria-pressed="true"] { background: var(--surface); color: var(--ink); box-shadow: 0 1px 2px rgb(0 0 0 / .08); }
+.info-grid .programme-can { grid-template-columns: 1fr; }
+@media (min-width: 900px) { .info-grid { grid-template-columns: 1.3fr 1fr 1fr; } }

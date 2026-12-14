@@ -1,0 +1,5 @@
+De padpagina toont nu alleen de hoofdstukken als route, met tabs voor Hoofdroute, Extra routes en Oefenen.
+Elk hoofdstuk eindigt met één mijlpaal: iets dat daarna echt werkt. De strook De reis en de losse mijlpalen tussen de lessen zijn weg.
+Tik op een hoofdstuk en je ziet op een eigen scherm de vraag, de mijlpaal, de nieuwe spullen en de lessen.
+Over dit pad is een kort eigen scherm: wat je daarna kunt, hoe het gaat en vier feitjes.
+Alle spullen zet alles opgeteld per soort op één lijst; met Per hoofdstuk zie je wat er per hoofdstuk bijkomt.
