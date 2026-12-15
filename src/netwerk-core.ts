@@ -40,3 +40,11 @@ export function powMod(base: number, exp: number, mod: number): number {
   for (let i = 0; i < exp; i++) r = (r * base) % mod;
   return r;
 }
+
+/* Het internet van binnen */
+/** Seconden om een aantal megabit binnen te halen over een verbinding van zoveel megabit per seconde. */
+export const downloadSec = (megabit: number, mbitPerSec: number): number => megabit / mbitPerSec;
+/** Milliseconden die licht in glas over een kabel doet (200 kilometer per milliseconde). */
+export const glasMs = (km: number): number => km / 200;
+/** Heen en terug via een satelliet: vier keer de hoogte, radio 300 kilometer per milliseconde, afgerond. */
+export const satMs = (km: number): number => Math.round((4 * km) / 300);
