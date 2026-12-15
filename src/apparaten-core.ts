@@ -56,3 +56,48 @@ export function versterkerPad(inV: number, versterking: number, voeding: number,
   for (let i = 0; i <= 200; i++) { const v = Math.max(-voeding, Math.min(voeding, inV * versterking * Math.sin((2 * Math.PI * 2 * i) / 200))); pts.push((i ? 'L' : 'M') + ((i / 200) * w).toFixed(1) + ' ' + (h / 2 - (v / (voeding * 1.2)) * (h / 2)).toFixed(1)); }
   return pts.join('');
 }
+
+/* ---------------------------------------------------------------- Deel 2: Geluid als getallen */
+/** Meten op vaste tijden: een toon wordt goed bewaard als je meer dan twee keer per trilling meet. */
+export const vangtToon = (metingenPerSec: number, f: number): boolean => metingenPerSec > 2 * f;
+/** De laagste meetsnelheid uit de keuzes die de toon nog vangt. */
+export const laagsteMeetsnelheid = (f: number, keuzes: number[]): number => Math.min(...keuzes.filter((m) => vangtToon(m, f)));
+/** Afronden op een vast aantal stapjes: een waarde tussen -1 en 1 met b bits. */
+export function afronden(x: number, bits: number): number {
+  const n = 2 ** bits - 1;
+  return (Math.round(((x + 1) / 2) * n) / n) * 2 - 1;
+}
+/** De grootste fout door afronden met b bits, als deel van de hele hoogte (van -1 tot 1 is 2). */
+export const grootsteFout = (bits: number): number => 1 / (2 ** bits - 1);
+/** Het kleinste aantal bits waarbij de fout onder de grens blijft. */
+export function kleinsteBits(grens: number): number {
+  let b = 1;
+  while (grootsteFout(b) >= grens) b++;
+  return b;
+}
+/** Een golf met afgeronde stapjes, als pad voor een tekening. */
+export function stapjesPad(bits: number, w = 300, h = 100, keer = 2): string {
+  const n = 48;
+  let d = '';
+  for (let i = 0; i < n; i++) {
+    const y = h / 2 - afronden(Math.sin((i / n) * keer * 2 * Math.PI), bits) * (h / 2 - 8), x0 = (i / n) * w, x1 = ((i + 1) / n) * w;
+    d += (i ? 'L' : 'M') + x0.toFixed(1) + ' ' + y.toFixed(1) + 'H' + x1.toFixed(1);
+  }
+  return d;
+}
+/** Getallen terug naar geluid: vier schakelaars met de waarden 8, 4, 2 en 1. */
+export const DAC_WAARDEN = [8, 4, 2, 1];
+export const dacGetal = (aan: boolean[]): number => aan.reduce((s, a, i) => s + (a ? DAC_WAARDEN[i] : 0), 0);
+export const dacVolt = (getal: number, voeding = 5): number => (getal / 15) * voeding;
+/** Muziek streamen: elke seconde komt er zoveel seconden muziek binnen; je speelt er één af. Hoe vaak valt het stil? */
+export function haperingen(aanvoer: number[], voorraad: number): number {
+  let v = voorraad, stil = 0;
+  for (const a of aanvoer) { v += a; if (v >= 1) v -= 1; else stil++; }
+  return stil;
+}
+/** De kleinste voorraad waarmee het nooit stilvalt. */
+export function kleinsteVoorraad(aanvoer: number[]): number {
+  let v = 0;
+  while (haperingen(aanvoer, v) > 0) v++;
+  return v;
+}

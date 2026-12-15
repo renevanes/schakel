@@ -56,6 +56,31 @@ export const KERNPUNTEN: Record<string, Point[]> = {
     ["Verder dan de voeding kan niet: dan worden de toppen afgeplat en kraakt het.", "Beyond the supply is impossible: then the peaks get flattened and it crackles."],
     ["Een schakelende versterker gaat snel aan en uit en verliest bijna geen warmte.", "A switching amplifier goes on and off fast and loses almost no heat."],
   ],
+  'app-meten-op-vaste-tijden': [
+    ["Een computer bewaart een golf als een rij metingen op vaste tijden.", "A computer stores a wave as a row of measurements at fixed times."],
+    ["Je moet meer dan twee keer per trilling meten, anders gaat de toon verloren.", "You have to measure more than twice per vibration, or the tone gets lost."],
+    ["Een cd meet 44 100 keer per seconde en bewaart zo tonen tot ruim 20 000 hertz.", "A CD measures 44,100 times per second and so stores tones up to just over 20,000 hertz."],
+  ],
+  'app-bits-per-meting': [
+    ["Elke meting wordt afgerond op een vast aantal stapjes; elk bit verdubbelt dat aantal.", "Each measurement is rounded to a fixed number of steps; each bit doubles that number."],
+    ["De afrondfout hoor je als zacht gesis, en die wordt kleiner met meer bits.", "You hear the rounding error as a soft hiss, and it gets smaller with more bits."],
+    ["Getallen kun je eindeloos kopiëren zonder dat het slechter klinkt.", "Numbers can be copied endlessly without sounding worse."],
+  ],
+  'app-getallen-terug-naar-geluid': [
+    ["Een DAC maakt van elk getal een spanning; elke schakelaar telt een eigen deel mee.", "A DAC turns each number into a voltage; each switch adds its own part."],
+    ["Uit de DAC komt eerst een trapje, dat een filter gladstrijkt tot een golf.", "What comes out of the DAC is first a staircase, which a filter smooths into a wave."],
+    ["Snel aan en uit schakelen (PWM) geeft gemiddeld ook de goede spanning.", "Switching on and off fast (PWM) also gives the right voltage on average."],
+  ],
+  'app-weglaten-wat-je-niet-hoort': [
+    ["Een MP3 laat weg wat je oor toch niet hoort.", "An MP3 leaves out what your ear cannot hear anyway."],
+    ["Een harde toon verbergt zachte tonen vlak ernaast: dat heet maskeren.", "A loud tone hides soft tones right next to it: that is called masking."],
+    ["Compressie met verlies maakt een liedje tien keer kleiner, maar wat weg is komt niet terug.", "Lossy compression makes a song ten times smaller, but what is gone does not come back."],
+  ],
+  'app-muziek-streamen': [
+    ["Bij streamen komt een liedje in kleine pakketjes binnen en wordt het daarna vergeten.", "When streaming, a song arrives in small packets and is forgotten afterwards."],
+    ["Een voorraadje vooruit, de buffer, houdt de muziek gaande als het internet hapert.", "A little stock ahead, the buffer, keeps the music going when the internet stutters."],
+    ["Bij een trage verbinding kiest de app een kleinere versie in plaats van stilte.", "With a slow connection the app picks a smaller version instead of silence."],
+  ],
   'verhaal-wat-doet-een-computer': [
     ["Een computer doet steeds drie dingen: onthouden, rekenen en laten zien.", "A computer always does three things: remember, calculate and show."],
     ["Alles in een computer is een getal: een letter, een foto en een liedje ook.", "Everything in a computer is a number: a letter, a photo and a song too."],

@@ -63,6 +63,28 @@ const coil = (x: number, y: number, n = 6): string => box(x - 4, y - 8, n * 7 + 
 /** Een telefoon. */
 const phone = (x: number, y: number, inner = ''): string => '<rect x="' + (x - 18) + '" y="' + (y - 32) + '" width="36" height="64" rx="6" class="part"/><rect x="' + (x - 14) + '" y="' + (y - 25) + '" width="28" height="46" rx="2" class="screen"/>' + inner;
 
+/** Meetpunten op een sinus: n stippen over w breed, met stokjes naar het midden. */
+function samples(x: number, y: number, w: number, a: number, p: number, n: number): string {
+  let s = '';
+  for (let k = 0; k <= n; k++) { const u = k / n, px = x + u * w, py = y - a * Math.sin(u * p * 2 * Math.PI); s += '<path d="M' + f1(px) + ' ' + y + 'V' + f1(py) + '" class="w fine"/>' + dot(f1(px) as unknown as number, f1(py) as unknown as number, 3, 'hot'); }
+  return s;
+}
+/** Een trapje: de sinus afgerond op 2^bits stapjes. */
+function stairs(x: number, y: number, w: number, a: number, p: number, bits: number, n = 24, cls = 'sig'): string {
+  const m = 2 ** bits - 1;
+  let d = '';
+  for (let k = 0; k < n; k++) { const v = Math.round(((Math.sin((k / n) * p * 2 * Math.PI) + 1) / 2) * m) / m * 2 - 1; d += (k ? 'L' : 'M') + f1(x + (k / n) * w) + ' ' + f1(y - a * v) + 'H' + f1(x + ((k + 1) / n) * w); }
+  return '<path d="' + d + '" class="' + cls + '"/>';
+}
+/** Een rijtje bits als vakjes met 0 en 1. */
+const bitRow = (x: number, y: number, bits: string, size = 16): string => [...bits].map((b, i) => box(x + i * (size + 2), y, size, size, b === '1' ? 'code' : 'paper') + tx(x + i * (size + 2) + size / 2, y + size - 4, b, 'mid tiny')).join('');
+/** Een wiel met spaken. */
+const wheel = (x: number, y: number, r: number, spokes: number, turn = 0): string => '<circle cx="' + x + '" cy="' + y + '" r="' + r + '" class="part"/>' + Array.from({ length: spokes }, (_, i) => { const a = turn + (i / spokes) * 2 * Math.PI; return '<path d="M' + x + ' ' + y + 'L' + f1(x + r * Math.cos(a)) + ' ' + f1(y + r * Math.sin(a)) + '" class="w"/>'; }).join('');
+/** Een telefoon met een scherm. */
+const phoneBox = (x: number, y: number): string => box(x, y, 34, 60, 'chip') + box(x + 4, y + 6, 26, 44, 'screen');
+/** Een schakelaar die aan of uit staat, met zijn waarde eronder. */
+const sw = (x: number, y: number, on: boolean, v: string): string => box(x, y, 22, 34, 'paper') + box(x + 4, on ? y + 4 : y + 18, 14, 12, on ? 'code' : 'part') + tx(x + 11, y + 48, v, 'mid tiny');
+
 export const APPARATEN_ART: Record<string, Art[]> = {
   /* ---------- Het verhaal ---------- */
   'verhaal-apparaten-wat-een-signaal-is': [
@@ -176,5 +198,66 @@ export const APPARATEN_ART: Record<string, Art[]> = {
       '<path d="M70 30V90L140 60Z" class="chip"/>' + wire('M20 46H70M140 60H220') + '<path d="M180 60V104H50V74H70" class="arrow"/>' + tx(115, 116, L('terug', 'back'), 'mid tiny')],
     [['Een schakelende versterker: hoe lang de puls aan is, volgt de golf.', 'A switching amplifier: how long the pulse is on follows the wave.'],
       sine(20, 34, 200, 16, 1, 'sig dash') + '<path d="M20 100' + Array.from({ length: 16 }, (_, i) => { const d = 0.5 + 0.45 * Math.sin(((i + 0.5) / 16) * 2 * Math.PI), x = 20 + i * 12.5; return 'H' + f1(x) + 'V76H' + f1(x + d * 12.5) + 'V100'; }).join('') + 'H220" class="sig"/>'],
+  ],
+  'app-meten-op-vaste-tijden': [
+    [['Op vaste tijden meten: elke stip is één getal.', 'Measuring at fixed times: each dot is one number.'],
+      sine(20, 60, 200, 36, 1, 'sig dash') + samples(20, 60, 200, 36, 1, 12)],
+    [['Een stem: 16 000 metingen per seconde. Een cd: 44 100.', 'A voice: 16,000 measurements per second. A CD: 44,100.'],
+      samples(20, 36, 200, 18, 2, 10) + samples(20, 92, 200, 18, 2, 28) + tx(228, 20, '16 000', 'end tiny') + tx(228, 76, '44 100', 'end tiny')],
+    [['Twee keer per trilling meten is net te weinig; iets vaker vangt de toon.', 'Measuring twice per vibration is just too little; a bit more often catches the tone.'],
+      sine(20, 34, 200, 18, 4, 'sig dash') + samples(20, 34, 200, 18, 4, 4) + sine(20, 92, 200, 18, 4, 'sig dash') + samples(20, 92, 200, 18, 4, 12)],
+    [['Een wiel tussen twee beelden: elke spaak staat net iets eerder.', 'A wheel between two pictures: each spoke is just a little earlier.'],
+      box(14, 20, 92, 82, 'screen') + wheel(60, 61, 32, 6) + box(134, 20, 92, 82, 'screen') + wheel(180, 61, 32, 6, -0.12) + arrow(108, 61, 132, 61)],
+    [['Een thermometer meet langzaam, een hartslagmeter snel.', 'A thermometer measures slowly, a heart rate monitor fast.'],
+      '<path d="M30 40Q70 30 110 46" class="sig"/>' + [0, 1, 2, 3].map((i) => dot(30 + i * 26.6, 40 - 4 * Math.sin(i), 3, 'hot')).join('') +
+      '<path d="M130 60H150L156 40L164 84L170 60H190L196 40L204 84L210 60H226" class="sig"/>'],
+  ],
+  'app-bits-per-meting': [
+    [['Met 2 bits zijn er maar vier stapjes: de golf wordt een trapje.', 'With 2 bits there are only four steps: the wave becomes a staircase.'],
+      sine(20, 60, 200, 40, 1, 'sig dash') + stairs(20, 60, 200, 40, 1, 2) + ['00', '01', '10', '11'].map((b, i) => tx(232, f1(102 - i * 26.7) as unknown as number, b, 'end tiny')).join('')],
+    [['Het verschil tussen golf en trapje is een rommelig signaal: ruis.', 'The difference between wave and staircase is a messy signal: noise.'],
+      sine(20, 36, 200, 24, 1, 'sig dash') + stairs(20, 36, 200, 24, 1, 2) + '<path d="M20 96' + Array.from({ length: 40 }, (_, i) => 'L' + f1(20 + i * 5) + ' ' + f1(96 + 8 * Math.sin(i * 7.3) * Math.cos(i * 2.1))).join('') + '" class="sig hot"/>'],
+    [['Hoe meer bits, hoe fijner het trapje: 2, 4 en 8 bits.', 'The more bits, the finer the staircase: 2, 4 and 8 bits.'],
+      stairs(10, 60, 66, 30, 1, 2, 16) + stairs(87, 60, 66, 30, 1, 4, 24) + stairs(164, 60, 66, 30, 1, 8, 48) + tx(43, 112, '2', 'mid tiny') + tx(120, 112, '4', 'mid tiny') + tx(197, 112, '8', 'mid tiny')],
+    [['Elke seconde: 44 100 metingen van 16 bits, voor links en rechts.', 'Every second: 44,100 measurements of 16 bits, for left and right.'],
+      bitRow(20, 30, '0110100111010010', 11) + bitRow(20, 62, '1001011000101101', 11) + tx(20, 104, L('links en rechts', 'left and right'), 'tiny')],
+    [['Een kopie van een kopie: het bandje ruist, de getallen blijven gelijk.', 'A copy of a copy: the tape hisses, the numbers stay the same.'],
+      sine(20, 30, 90, 14, 2) + sine(130, 30, 90, 14, 2, 'sig dash') + bitRow(20, 74, '10110', 14) + bitRow(130, 74, '10110', 14) + arrow(112, 30, 128, 30) + arrow(112, 82, 128, 82)],
+  ],
+  'app-getallen-terug-naar-geluid': [
+    [['Getallen gaan erin, een spanning komt eruit.', 'Numbers go in, a voltage comes out.'],
+      bitRow(10, 52, '1101', 14) + arrow(78, 60, 96, 60) + box(98, 40, 50, 40, 'chip') + tx(123, 64, 'DAC', 'mid tiny') + arrow(150, 60, 166, 60) + stairs(168, 60, 62, 30, 1, 3, 10)],
+    [['Vier schakelaars van 8, 4, 2 en 1: hier staan 8 en 2 aan, samen 10.', 'Four switches of 8, 4, 2 and 1: here 8 and 2 are on, together 10.'],
+      sw(30, 30, true, '8') + sw(70, 30, false, '4') + sw(110, 30, true, '2') + sw(150, 30, false, '1') + tx(204, 54, '= 10', 'mid small')],
+    [['Uit de DAC komt een trapje met scherpe hoekjes.', 'What comes out of the DAC is a staircase with sharp corners.'],
+      stairs(20, 60, 200, 40, 1, 4, 14)],
+    [['Een filter strijkt het trapje glad tot een golf.', 'A filter smooths the staircase into a wave.'],
+      stairs(10, 60, 80, 30, 1, 3, 8) + arrow(94, 60, 110, 60) + box(112, 44, 36, 32, 'chip') + '<path d="M118 66H128Q134 50 142 50" class="w"/>' + arrow(150, 60, 160, 60) + sine(162, 60, 68, 30, 1)],
+    [['Pulsen die korter en langer aan zijn, geven gemiddeld een golf.', 'Pulses that are on shorter and longer give a wave on average.'],
+      sine(20, 34, 200, 16, 1, 'sig dash') + '<path d="M20 100' + Array.from({ length: 16 }, (_, i) => { const d = 0.5 + 0.45 * Math.sin(((i + 0.5) / 16) * 2 * Math.PI), x = 20 + i * 12.5; return 'H' + f1(x) + 'V76H' + f1(x + d * 12.5) + 'V100'; }).join('') + 'H220" class="sig"/>'],
+  ],
+  'app-weglaten-wat-je-niet-hoort': [
+    [['Een minuut cd-geluid tegen dezelfde minuut als MP3.', 'A minute of CD sound against the same minute as MP3.'],
+      box(30, 20, 70, 80, 'code') + tx(65, 66, '10 MB', 'mid tiny') + arrow(108, 60, 132, 60) + box(140, 76, 24, 24, 'code') + tx(152, 114, '1 MB', 'mid tiny')],
+    [['Staafjes onder de gehoorgrens gaan weg.', 'Bars below the hearing threshold are removed.'],
+      bars(30, 100, [20, 60, 8, 74, 40, 6, 30, 10], 22) + '<path d="M26 86Q90 100 140 92T206 78" class="sig dash"/>'],
+    [['Een harde toon verbergt de zachte tonen vlak ernaast.', 'A loud tone hides the soft tones right next to it.'],
+      bars(40, 100, [12, 16, 84, 20, 14, 10], 26) + '<path d="M40 100Q80 96 98 22Q120 60 200 94" class="sig dash"/>'],
+    [['Veel bits voor de harde toon, weinig voor wat bijna verborgen is.', 'Many bits for the loud tone, few for what is almost hidden.'],
+      bars(40, 80, [20, 70, 30, 10], 44) + tx(58, 100, '4', 'mid tiny') + tx(102, 100, '12', 'mid tiny') + tx(146, 100, '6', 'mid tiny') + tx(190, 100, '0', 'mid tiny') + tx(120, 116, L('bits per toon', 'bits per tone'), 'mid tiny')],
+    [['Bij videobellen worden beeld en stem in stukjes ingepakt.', 'In a video call, picture and voice are packed in pieces.'],
+      phoneBox(30, 30) + '<circle cx="47" cy="54" r="7" class="skin"/>' + [0, 1, 2, 3].map((i) => box(88 + i * 22, 52, 16, 16, 'code')).join('') + arrow(176, 60, 192, 60) + phoneBox(196, 30)],
+  ],
+  'app-muziek-streamen': [
+    [['Het liedje komt in kleine pakketjes van de muziekdienst naar je telefoon.', 'The song comes in small packets from the music service to your phone.'],
+      box(14, 30, 50, 60, 'chip') + [0, 1, 2].map((i) => box(20, 38 + i * 16, 38, 10, 'paper')).join('') + [0, 1, 2, 3].map((i) => box(80 + i * 26, 54, 18, 14, 'code') + tx(89 + i * 26, 65, String(i + 1), 'mid tiny')).join('') + phoneBox(190, 30)],
+    [['De voorraad loopt vol als het internet snel is, en leeg in de tunnel.', 'The stock fills up when the internet is fast, and empties in the tunnel.'],
+      bars(30, 100, [20, 40, 60, 50, 40, 30, 20, 30, 50], 20) + '<path d="M100 20H170V100H100Z" class="sig dash"/>' + tx(135, 16, L('tunnel', 'tunnel'), 'mid tiny')],
+    [['Snel internet: de grote versie. Traag: de kleine.', 'Fast internet: the big version. Slow: the small one.'],
+      box(30, 24, 70, 30, 'code') + tx(65, 44, '320', 'mid tiny') + box(30, 70, 30, 30, 'code') + tx(45, 90, '96', 'mid tiny') + arrow(110, 40, 160, 56) + arrow(70, 86, 160, 66) + phoneBox(170, 30)],
+    [['Een uur muziek tegen een uur video.', 'An hour of music against an hour of video.'],
+      box(40, 88, 40, 12, 'code') + tx(60, 114, L('muziek', 'music'), 'mid tiny') + box(140, 16, 70, 84, 'code') + tx(175, 114, 'video', 'mid tiny')],
+    [['Van zanger tot oor: microfoon, getallen, internet, DAC, oortje.', 'From singer to ear: microphone, numbers, internet, DAC, earbud.'],
+      mic(24, 60) + arrow(40, 60, 54, 60) + bitRow(56, 52, '10', 12) + arrow(86, 60, 100, 60) + box(102, 48, 30, 24, 'paper') + arrow(134, 60, 148, 60) + box(150, 48, 30, 24, 'chip') + tx(165, 64, 'DAC', 'mid tiny') + arrow(182, 60, 196, 60) + ear(204, 60)],
   ],
 };
