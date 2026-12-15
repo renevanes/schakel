@@ -6,15 +6,17 @@
 import type { PcLesson, Words } from './pc-lessen';
 import { SEC_LESSONS } from './beveiliging-lessen';
 import { INT_LESSONS, WEB_LESSON } from './internet-lessen';
+import { ALT_LESSONS } from './altijd-aan-lessen';
 
 export const NET_CHAPTER_ID = 13;
 export const NET_CHAPTER = { key: String(NET_CHAPTER_ID), title: ['Netwerk en veiligheid', 'Networks and security'] as Words, sub: ['Hoe computers met elkaar praten, en hoe je dat veilig houdt', 'How computers talk to each other, and how to keep that safe'] as Words, icon: 'wifi' };
-/** Vier delen, elk met één mijlpaal (blauwdruk, 14 dec 2026): eerst hoe berichten reizen, dan hoe je ze veilig houdt en beveiligt, en hoe het internet van binnen werkt. */
+/** Vijf delen, elk met één mijlpaal (blauwdruk, 14 dec 2026): eerst hoe berichten reizen, dan hoe je ze veilig houdt en beveiligt, hoe het internet van binnen werkt en hoe een datacenter altijd aan blijft. */
 export const NET_PARTS: { title: Words; sub: Words; first: string }[] = [
   { title: ['Hoe berichten reizen', 'How messages travel'], sub: ['Bits over een draad, pakketjes, adressen en hoe een website werkt', 'Bits over a wire, packets, addresses and how a website works'], first: 'net-bits-over-een-draad' },
   { title: ['Veilig online', 'Safe online'], sub: ['Sterke wachtwoorden, versleutelen en nepberichten herkennen', 'Strong passwords, encryption and spotting fake messages'], first: 'net-wachtwoorden' },
   { title: ['Beveiligen', 'Securing'], sub: ['Aanvallen, sleutels, de poortwachter, updates en reservekopieën', 'Attacks, keys, the gatekeeper, updates and backups'], first: 'net-wat-is-een-aanval' },
   { title: ['Het internet van binnen', 'Inside the internet'], sub: ['Koper en glasvezel, zeekabels, zendmasten, bellen, satellieten en datacenters', 'Copper and fibre, sea cables, phone masts, calling, satellites and data centres'], first: 'net-koper-en-glasvezel' },
+  { title: ['Altijd aan', 'Always on'], sub: ['Dubbel bewaren, uitvallen en overnemen, verdelen en kopieën dichtbij', 'Storing twice, failing and taking over, spreading out and copies close by'], first: 'net-dubbel-bewaren' },
 ];
 
 /* ---------- De gegevens van de proefjes ---------- */
@@ -161,4 +163,5 @@ export const NET_LESSONS: PcLesson[] = [
   },
   ...SEC_LESSONS,
   ...INT_LESSONS,
+  ...ALT_LESSONS,
 ];

@@ -48,3 +48,11 @@ export const downloadSec = (megabit: number, mbitPerSec: number): number => mega
 export const glasMs = (km: number): number => km / 200;
 /** Heen en terug via een satelliet: vier keer de hoogte, radio 300 kilometer per milliseconde, afgerond. */
 export const satMs = (km: number): number => Math.round((4 * km) / 300);
+
+/* Altijd aan */
+/** De controleschijf: op elke plek een 1 als het aantal enen oneven is (ANDERS van de bits). */
+export const pariteit = (a: string, b: string): string => [...a].map((x, i) => (x === b[i] ? '0' : '1')).join('');
+/** Uren dat iets uit is, van zoveel uren, bij zoveel procent aan. Twee die elkaar overnemen: allebei tegelijk uit. */
+export const uitUren = (uren: number, pct: number, twee = false): number => Math.round(uren * ((100 - pct) / 100) ** (twee ? 2 : 1) * 1000) / 1000;
+/** Hoeveel servers je nodig hebt voor zoveel vragen per seconde, plus reserve. */
+export const serversNodig = (vragen: number, perServer: number, reserve = 0): number => Math.ceil(vragen / perServer) + reserve;

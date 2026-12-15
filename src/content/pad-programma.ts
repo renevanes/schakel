@@ -369,6 +369,7 @@ export const PAD_PROGRAMMA: Record<string, PadProgramma> = {
       { titel: ['Je herkent een nepbericht en kiest een sterk wachtwoord', 'You spot a fake message and pick a strong password'], hoofdstuk: '13-2', les: 'net-echt-of-nep' },
       { titel: ['Je weet hoe sleutels, de poortwachter, updates en reservekopieën je apparaten beschermen', 'You know how keys, the gatekeeper, updates and backups protect your devices'], hoofdstuk: '13-3', les: 'net-ai-om-de-tuin' },
       { titel: ['Je legt uit hoe het internet via glasvezel, zeekabels, masten en satellieten reist, en wat er in een datacenter gebeurt', 'You explain how the internet travels through fibre, sea cables, masts and satellites, and what happens in a data centre'], hoofdstuk: '13-4', les: 'net-de-cloud' },
+      { titel: ['Je legt uit hoe een datacenter blijft werken als er een schijf of server kapotgaat', 'You explain how a data centre keeps working when a disk or server breaks'], hoofdstuk: '13-5', les: 'net-een-kopie-dichtbij' },
     ],
     vragen: {
       '25': ['Hoe reist een bericht over het internet, en wie kan er onderweg meekijken?', 'How does a message travel across the internet, and who can look along on the way?'],
@@ -376,6 +377,7 @@ export const PAD_PROGRAMMA: Record<string, PadProgramma> = {
       '13-2': ['Hoe houd je je berichten en je account veilig?', 'How do you keep your messages and your account safe?'],
       '13-3': ['Hoe beschermen computers zich tegen knoeien, inbreken en lekken?', 'How do computers protect themselves against tampering, break-ins and holes?'],
       '13-4': ['Hoe komt het internet bij je thuis, en waar draait het eigenlijk?', 'How does the internet reach your home, and where does it actually run?'],
+      '13-5': ['Hoe blijft een datacenter werken als er iets kapotgaat?', 'How does a data centre keep working when something breaks?'],
     },
   },
   apparaten: {

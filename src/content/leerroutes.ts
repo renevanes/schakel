@@ -194,6 +194,56 @@ export const LEER_ROUTES: LeerRoute[] = [
     ],
   },
   {
+    key: 'datacenters', icon: 'server', kleur: 'netwerk',
+    title: ['Datacenters', 'Data centres'],
+    vraag: ['Waar woont het internet eigenlijk?', 'Where does the internet actually live?'],
+    doel: ['Je begrijpt wat er gebeurt in de grote hallen waar websites, de cloud en AI draaien, hoe ze altijd aan blijven en wat dat kost aan stroom.', 'You understand what happens in the big halls where websites, the cloud and AI run, how they stay on all the time and what that costs in power.'],
+    chapters: [
+      {
+        id: 'verhaal', title: ['Het verhaal', 'The story'], sub: ['Van schakelaar tot hal vol computers', 'From switch to hall full of computers'],
+        vraag: ['Hoe werd een kamer vol rekenmachines een wereldwijd net van datacenters?', 'How did a room full of calculating machines become a worldwide web of data centres?'],
+        eind: ['Je weet dat elk antwoord van internet uit een computer ergens anders komt.', 'You know that every answer from the internet comes from a computer somewhere else.'],
+        lessen: [['verhaal-schakelaartjes', 'kort'], ['verhaal-netwerk-reis-van-een-bericht', 'kort'], ['geschiedenis-computers-gaan-praten', 'volledig']],
+      },
+      {
+        id: 'server', title: ['De server', 'The server'], sub: ['Een computer zonder scherm in een rek', 'A computer without a screen in a rack'],
+        vraag: ['Wat zit er in een server, en hoe start hij op?', 'What is inside a server, and how does it start up?'],
+        eind: ['Je herkent processor, geheugen en opslag, en weet waarom een server geen scherm heeft.', 'You recognise processor, memory and storage, and know why a server has no screen.'],
+        lessen: [['verhaal-samenstellen-wat-zit-erin', 'kort'], ['pc-processor', 'volledig'], ['pc-werkgeheugen', 'volledig'], ['pc-opslag', 'volledig'], ['pc-moederbord', 'volledig'], ['pc-opstarten', 'volledig'], ['ai-het-besturingssysteem', 'volledig'], ['net-wat-er-in-een-datacenter-staat', 'kort']],
+      },
+      {
+        id: 'verbonden', title: ['Verbonden', 'Connected'], sub: ['Pakketjes, glasvezel en kopieën dichtbij', 'Packets, fibre and copies close by'],
+        vraag: ['Hoe komt een vraag van jouw scherm bij een server aan de andere kant van de wereld?', 'How does a question from your screen reach a server on the other side of the world?'],
+        eind: ['Je volgt een vraag van je browser via glasvezel en zeekabel naar de server, en terug.', 'You follow a question from your browser via fibre and sea cable to the server, and back.'],
+        lessen: [['net-pakketjes', 'volledig'], ['net-adressen', 'volledig'], ['net-hoe-een-website-werkt', 'kort'], ['net-koper-en-glasvezel', 'kort'], ['net-kabels-onder-de-zee', 'kort'], ['net-internet-via-satellieten', 'volledig'], ['net-een-kopie-dichtbij', 'volledig']],
+      },
+      {
+        id: 'nooit-uit', title: ['Nooit uit', 'Never off'], sub: ['Dubbel bewaren en overnemen', 'Storing twice and taking over'],
+        vraag: ['Hoe blijft een datacenter werken als er een schijf of server kapotgaat?', 'How does a data centre keep working when a disk or server breaks?'],
+        eind: ['Je legt uit hoe dubbel bewaren, een hartslag en reserves een storing onzichtbaar maken.', 'You explain how storing twice, a heartbeat and spares make an outage invisible.'],
+        lessen: [['net-dubbel-bewaren', 'kort'], ['net-als-een-server-uitvalt', 'kort'], ['net-hoeveel-procent-altijd-aan', 'volledig'], ['net-gijzelsoftware', 'volledig']],
+      },
+      {
+        id: 'cloud', title: ['Eén computer wordt er tien', 'One computer becomes ten'], sub: ['De cloud en het werk verdelen', 'The cloud and sharing out the work'],
+        vraag: ['Hoe kan één website miljoenen mensen tegelijk helpen?', 'How can one website help millions of people at once?'],
+        eind: ['Je weet hoe servers gehuurd, nagebootst en verdeeld worden.', 'You know how servers are rented, imitated and shared out.'],
+        lessen: [['net-de-cloud', 'kort'], ['net-verdelen-over-veel-servers', 'kort']],
+      },
+      {
+        id: 'stroom', title: ['Stroom en warmte', 'Power and heat'], sub: ['Wat rekenen kost', 'What computing costs'],
+        vraag: ['Waar blijft alle stroom van een datacenter, en kan het zuiniger?', 'Where does all the power of a data centre go, and can it be more efficient?'],
+        eind: ['Je rekent uit hoeveel stroom een datacenter gebruikt en waar de warmte heen kan.', 'You work out how much power a data centre uses and where the heat can go.'],
+        lessen: [['net-koelen-en-stroom', 'kort'], ['ai-waar-rekent-ai', 'kort'], ['pc-voeding-en-warmte', 'volledig'], ['app-watt-en-kilowattuur', 'volledig'], ['app-het-stroomnet', 'volledig'], ['toekomst-de-grens-van-kleiner', 'volledig'], ['toekomst-open-en-zuinig', 'volledig']],
+      },
+      {
+        id: 'vak', title: ['Rekenkracht voor AI', 'Computing power for AI'], sub: ['Grafische kaarten, chips en geheugen', 'Graphics cards, chips and memory'],
+        vraag: ['Waarom heeft AI zoveel rekenkracht en geheugen nodig?', 'Why does AI need so much computing power and memory?'],
+        eind: ['Je rekent uit hoe groot een model is en waarom AI-chips sommen tegelijk doen.', 'You work out how big a model is and why AI chips do sums at the same time.'],
+        lessen: [['toekomst-chips-voor-ai', 'vak'], ['ai-rijen-getallen-en-videokaarten', 'vak'], ['ai-hoe-groot-is-een-model', 'vak'], ['ai-vak-zuinig-rekenen', 'vak'], ['app-lading-als-buffer', 'vak']],
+      },
+    ],
+  },
+  {
     key: 'hoe-software-werkt', icon: 'board', kleur: 'programmeren',
     title: ['Hoe software werkt', 'How software works'],
     vraag: ['Hoe wordt een idee een programma?', 'How does an idea become a program?'],
