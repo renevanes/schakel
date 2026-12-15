@@ -296,6 +296,31 @@ export const KERNPUNTEN: Record<string, Point[]> = {
     ["Korte en lange pauzes tussen de flitsjes zijn nullen en enen.", "Short and long pauses between the flashes are zeros and ones."],
     ["Elke knop heeft een eigen code, die de tv herkent.", "Each button has its own code, which the TV recognises."],
   ],
+  'app-gps-en-satellieten': [
+    ["Satellieten zenden steeds uit waar ze zijn en hoe laat het is.", "Satellites keep broadcasting where they are and what time it is."],
+    ["Reistijd maal de snelheid van licht is de afstand tot een satelliet.", "Travel time times the speed of light is the distance to a satellite."],
+    ["Vier satellieten geven je plek en de fout van je eigen klok.", "Four satellites give your place and the error of your own clock."],
+  ],
+  'app-echo-sonar-en-radar': [
+    ["Een echo is een signaal dat terugkaatst.", "An echo is a signal that bounces back."],
+    ["De afstand is snelheid maal tijd, gedeeld door twee.", "The distance is speed times time, divided by two."],
+    ["Sonar gebruikt geluid, radar radiogolven, een laser licht.", "Sonar uses sound, radar radio waves, a laser light."],
+  ],
+  'app-kompas-en-bewegingsmeter': [
+    ["Een kompaschip meet het magneetveld van de aarde.", "A compass chip measures the magnetic field of the earth."],
+    ["Een gewichtje aan veertjes voelt versnelling en zwaartekracht.", "A weight on springs feels acceleration and gravity."],
+    ["Een gyroscoop voelt draaien; samen weten ze hoe de telefoon staat.", "A gyroscope feels turning; together they know how the phone sits."],
+  ],
+  'app-alles-in-je-zak': [
+    ["Een telefoon is veel apparaten in één, met één chip en één accu.", "A phone is many devices in one, with one chip and one battery."],
+    ["Eén systeemchip doet het rekenwerk, beeld, AI en geheugen.", "One system on a chip does the computing, images, AI and memory."],
+    ["Een telefoon heeft vijf radio’s met antennes in de rand.", "A phone has five radios with antennas in the edge."],
+  ],
+  'app-van-foto-tot-galerij': [
+    ["De sensor telt licht per puntje, achter een kleurfiltertje.", "The sensor counts light per dot, behind a colour filter."],
+    ["De chip voegt foto’s samen tegen ruis en maakt ze kleiner.", "The chip merges photos against noise and makes them smaller."],
+    ["De cloud is de computer van iemand anders, ver weg.", "The cloud is someone else’s computer, far away."],
+  ],
   'verhaal-wat-doet-een-computer': [
     ["Een computer doet steeds drie dingen: onthouden, rekenen en laten zien.", "A computer always does three things: remember, calculate and show."],
     ["Alles in een computer is een getal: een letter, een foto en een liedje ook.", "Everything in a computer is a number: a letter, a photo and a song too."],

@@ -198,3 +198,9 @@ export const volgendeStand = (overgangen: { van: number; naar: number }[], stand
 export const pauzesNaarBits = (pauzes: number[], drempel = 1000): string => pauzes.map((p) => (p > drempel ? '1' : '0')).join('');
 /** Pauzes voor een code in microseconden: 560 is kort (0), 1690 is lang (1). */
 export const bitsNaarPauzes = (code: string): number[] => [...code].map((b) => (b === '1' ? 1690 : 560));
+
+/* Delen Waar ben je? en Je telefoon van binnen */
+/** Afstand in kilometer die een radiosignaal in een aantal seconden aflegt (300 000 km/s). */
+export const gpsKm = (sec: number): number => Math.round(sec * 300000);
+/** Afstand tot iets dat een echo geeft: snelheid maal tijd, gedeeld door twee (heen en terug). */
+export const echoAfstand = (v: number, t: number): number => Math.round(((v * t) / 2) * 10) / 10;

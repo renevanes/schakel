@@ -6,6 +6,8 @@
 
 /** Gewone woorden: gewoon Nederlands of Engels, of een samenstelling van woorden die al uitgelegd zijn. Kleine letters. */
 export const GEWOON: string[] = [
+  /* Hoe apparaten werken, delen Waar ben je? en Je telefoon van binnen (15 dec 2026). */
+  'Coriolis', 'Landmeters', 'Russian', 'Russische', 'Scherpstellen', 'Surveyors', 'achtje', 'bayerpatroon', 'bewegingen', 'buienradar', 'bundels', 'charts', 'clouds', 'condenseert', 'condenses', 'corioliskracht', 'correctie', 'databundel', 'deforms', 'disturbs', 'dorp', 'dorpen', 'draaimolen', 'driehoeksmeting', 'east-west', 'filterpatroon', 'flying', 'gissen', 'guards', 'halfrond', 'halleffect', 'hemisphere', 'kerbs', 'laadpunt', 'laserscanner', 'lezer', 'lijsten', 'meetstation', 'movements', 'noordelijk', 'northern', 'onbekend', 'oost-west', 'paal', 'paaltjes', 'parkeren', 'pedestrians', 'planten', 'relativiteitstheorie', 'relativity', 'relies', 'roundabout', 'ruisen', 'scherpste', 'seabed', 'sharpest', 'sluiter', 'stoepranden', 'stormen', 'storms', 'telefoonfoto', 'tractors', 'trekkers', 'triangulation', 'trilateratie', 'trilateration', 'ultrasoon', 'unknowns', 'veert', 'verstoort', 'vervormt', 'village', 'villages', 'vliegt', 'voetgangers', 'waaier', 'wolken', 'zeebodem', 'zeekaarten',
   /* Hoe apparaten werken, deel Apparaten in huis (15 dec 2026). */
   'Afstandsbedieningen', 'Slapend', 'afgeeft', 'afkoelt', 'afzuigkap', 'amp', 'automaten', 'binnendeel', 'blikje', 'bottle', 'buitendeel', 'cams', 'cavities', 'cheese', 'china', 'combustion', 'concentrates', 'condensor', 'damp', 'defrost', 'evaporator', 'extractor', 'fles', 'forged', 'freezer', 'gaas', 'geknikt', 'gekoppeld', 'gentler', 'geschikte', 'gesmeed', 'grease', 'herhaalsignaal', 'holtes', 'indoor', 'isobutaan', 'isobutane', 'kaas', 'kastdeurtje', 'kinked', 'klep', 'koudemiddelen', 'koudere', 'magnetron', 'meetrilt', 'melted', 'nokje', 'nokjes', 'ontdooistand', 'ontving', 'ozone', 'ozonlaag', 'pausing', 'plastics', 'porselein', 'programmakeuze', 'refrigerants', 'smeltplekken', 'tastten', 'time-out', 'underfloor', 'underside', 'uneven', 'verbrandingsgassen', 'verdamper', 'vet', 'vloerverwarming', 'vonkt', 'vorst', 'vriezer', 'whistles',
   /* Hoe apparaten werken, deel Magneten en motoren (15 dec 2026). */
@@ -135,6 +137,7 @@ export const GEWOON: string[] = [
  * Die leggen niets uit en hoeven dus geen begrip te zijn.
  */
 export const NAMEN: string[] = [
+  'BeiDou', 'GLONASS',
   'Hans', 'Christian', 'Ørsted', 'Lorentz',
   'AAs', 'Alessandro', 'Delivery', 'Duits', 'Dunkelflaute', 'Edison', 'Faraday', 'Portugal', 'Tesla', 'Turkey', 'Turkije', 'Volta', 'Westinghouse',
   'CSIRAC', 'Geoff', 'Hill',
