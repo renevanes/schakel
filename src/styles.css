@@ -1691,3 +1691,12 @@ a.next-up.is-next:hover { background: color-mix(in srgb, var(--brand) 14%, var(-
 .next-up-go, .next-up-ic { flex: none; display: grid; place-items: center; width: 36px; height: 36px; border-radius: 50%; background: var(--brand); color: var(--surface); }
 .next-up-go .ic, .next-up-ic .ic { width: 20px; height: 20px; margin: 0; }
 @media (max-width: 360px) { .next-up.is-next { gap: 10px; padding: 10px; } .next-up.is-next .lthumb.wide { width: 80px; height: 40px; } .next-up-go { width: 30px; height: 30px; } }
+
+/* ---------- Lesteksten (leesbaar.ts) ---------- */
+/* Een label boven een kop, zoals Een voorbeeld of Reken het na. */
+.kop-label { display: block; width: fit-content; margin-bottom: 6px; padding: 2px 9px; border-radius: 999px; background: color-mix(in srgb, var(--brand) 12%, transparent); color: var(--brand); font: 700 0.8125rem/1.4 var(--body); letter-spacing: 0.01em; }
+/* Een lange uitleg in alinea's met wat lucht ertussen. */
+.lees { display: flex; flex-direction: column; gap: 0.7em; }
+.card :is(p, .lees p) { text-wrap: pretty; }
+/* Een som in vaste letters, die nooit halverwege de regel afbreekt. */
+.som { font-family: var(--mono); font-size: 0.92em; white-space: nowrap; padding: 0 4px; border-radius: 6px; background: color-mix(in srgb, var(--brand) 8%, transparent); }

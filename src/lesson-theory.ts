@@ -10,6 +10,7 @@ import { lessonModules, theoryCard } from './theory';
 import { newChipCards } from './begrippen';
 import type { Pace, TheoryItem } from './lesson-kind';
 export { skipped } from './lesson-kind';
+import { leesKop, leesTekst } from './leesbaar';
 import './course.css';
 import type { Lesson } from './content/types';
 
@@ -47,8 +48,7 @@ export function lessonTheory(L: Lesson): TheoryItem[] {
   /* Een blokje dat in deze les voor het eerst op het bord komt, krijgt eerst zijn eigen kaartje. */
   for (const c of newChipCards(L)) items.push({ kind: 'uitleg', label: c.label, html: c.html });
   if (ch && guide) guide.steps.forEach((part, n) => items.push({ kind: 'uitleg', label: word(part.title), html:
-    '<section class="card stack"><h2 tabindex="-1">' + copy(part.title) + '</h2>' + stepPicture(ch.key, n) + '<p>' + copy(part.body) +
-    '</p>' + (part.term ? '<p class="course-term">' + copy(part.term) + '</p>' : '') + '</section>' }));
+    '<section class="card stack"><h2 tabindex="-1">' + leesKop(copy(part.title)) + '</h2>' + stepPicture(ch.key, n) + leesTekst(copy(part.body)) + (part.term ? '<p class="course-term">' + copy(part.term) + '</p>' : '') + '</section>' }));
   for (const m of lessonModules(L.slug)) m.cards.forEach((_, k) => {
     const card = theoryCard(m.slug, k);
     if (card) items.push({ kind: card.live ? 'probeer' : 'uitleg', label: card.title, html: card.html, mount: card.mount });

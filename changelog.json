@@ -1,5 +1,21 @@
 [
   {
+    "version": "0.241",
+    "date": "2026-12-15",
+    "changes": [
+      "Lange uitleg in een les staat nu in korte alinea's, zodat je hem rustiger leest.",
+      "Een voorbeeld, een rekensom of een stap heeft een klein label boven de kop, zoals Een voorbeeld of Reken het na.",
+      "Sommen in de uitleg, zoals 855 + 60 = 915, staan in vaste letters en breken niet meer halverwege een regel af."
+    ]
+  },
+  {
+    "version": "0.240",
+    "date": "2026-12-15",
+    "changes": [
+      "Nieuwe extra route Hoe de computer ontstond in Computer bouwen: vier lessen zonder spullen over tandwielen, ponskaarten, waar en niet waar, en relais, elk met een proefje en een tijdlijn."
+    ]
+  },
+  {
     "version": "0.239",
     "date": "2026-12-15",
     "changes": [
