@@ -1,5 +1,12 @@
 [
   {
+    "version": "0.239",
+    "date": "2026-12-15",
+    "changes": [
+      "Het Klaar-scherm is compacter en de volgende les staat er nu als grote tegel direct onder de samenvatting."
+    ]
+  },
+  {
     "version": "0.238",
     "date": "2026-12-15",
     "changes": [
