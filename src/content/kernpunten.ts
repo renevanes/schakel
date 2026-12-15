@@ -21,6 +21,26 @@ export const KERNPUNTEN: Record<string, Point[]> = {
     ["De transistor (1947) was kleiner, zuiniger en ging bijna nooit kapot.", "The transistor (1947) was smaller, used less power and hardly ever broke."],
     ["Op één chip passen nu miljarden transistors: kleiner betekent sneller, zuiniger en goedkoper.", "Billions of transistors now fit on one chip: smaller means faster, more efficient and cheaper."],
   ],
+  'geschiedenis-kralen-en-tandwielen': [
+    ["Een telraam en de machine van Pascal schrijven getallen met plekken: enen, tientallen, honderdtallen.", "An abacus and Pascal’s machine write numbers with places: ones, tens, hundreds."],
+    ["Het lastige van optellen is doorschuiven: van 9 naar 0 duwt het volgende wiel één verder.", "The tricky part of adding is carrying: from 9 to 0 pushes the next wheel on by one."],
+    ["Een computer telt met twee standen, omdat aan of uit altijd duidelijk is.", "A computer counts with two positions, because on or off is always clear."],
+  ],
+  'geschiedenis-gaatjes-die-sturen': [
+    ["Bij het getouw van Jacquard was een gaatje een 1 en geen gaatje een 0.", "On Jacquard’s loom a hole was a 1 and no hole a 0."],
+    ["Met andere kaarten doet dezelfde machine ander werk: dat is een programma.", "With other cards the same machine does other work: that is a program."],
+    ["Babbage ontwierp al een rekendeel en een geheugen, gestuurd door kaarten.", "Babbage already designed a calculating part and a memory, steered by cards."],
+  ],
+  'geschiedenis-waar-en-niet-waar': [
+    ["Boole rekende met waar en niet waar, met EN, OF en NIET.", "Boole calculated with true and false, with AND, OR and NOT."],
+    ["Twee schakelaars achter elkaar zijn EN, naast elkaar zijn ze OF.", "Two switches in a row are AND, side by side they are OR."],
+    ["Daarom kun je elke regel van waar en niet waar bouwen met schakelaars.", "That is why you can build any rule of true and false with switches."],
+  ],
+  'geschiedenis-klikkende-relais': [
+    ["Een Turingmachine leest, schrijft en schuift een vakje, en kan daarmee alles uitrekenen.", "A Turing machine reads, writes and moves one square, and with that it can work out anything."],
+    ["Eén machine kan elk programma uitvoeren, omdat een programma ook gegevens is.", "One machine can run any program, because a program is data too."],
+    ["In een relais, een buis en een stroomdeurtje bedient stroom telkens stroom, elke keer sneller.", "In a relay, a tube and a valve current always controls current, faster each time."],
+  ],
   'je-spullen': [
     ["Elk onderdeel heeft één taak: het prikbord verbindt, de stroomrem remt, het lampje licht op.", "Every part has one job: the board connects, the brake slows current, the light lights up."],
     ["Een blokje (chip) heeft pootjes met elk een eigen taak.", "A block (chip) has legs that each have their own job."],
