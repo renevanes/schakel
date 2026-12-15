@@ -1,8 +1,8 @@
 import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
-import { CAMERA_STAPPEN, RGB_DOELEN, SCHERP_KEUZES, SCHERP_SCHERM, STAAF_KEGEL, VIDEO_PAREN, AFSTEM_SPOEL, AFSTEM_ZENDERS, ANTENNE_GOLVEN, ANTENNE_KEUZES, HOOG_LAAG, KLIF_KM, LUCHT_GOLVEN, ONTVANGER_BLOKKEN, APP_CHAPTER_ID, APP_LESSONS, APP_PARTS, BITS_GRENS, DAC_RIJ, MEET_KEUZES, MEET_TONEN, MP3_DELEN, STREAM_AANVOER, KLANK_DOELEN, OOR_GELUIDEN, ONWEER_SECONDEN, TOON_DOELEN, VERSTERKER } from '../src/content/apparaten-lessen';
+import { AANRAAK_DOELEN, KABEL_BEELDEN, KABEL_FPS, KABEL_GBIT, LCD_DOELEN, LIJN_BEELD, OLED_LCD, SIGNAAL_RONDES, TV_STAPPEN, CAMERA_STAPPEN, RGB_DOELEN, SCHERP_KEUZES, SCHERP_SCHERM, STAAF_KEGEL, VIDEO_PAREN, AFSTEM_SPOEL, AFSTEM_ZENDERS, ANTENNE_GOLVEN, ANTENNE_KEUZES, HOOG_LAAG, KLIF_KM, LUCHT_GOLVEN, ONTVANGER_BLOKKEN, APP_CHAPTER_ID, APP_LESSONS, APP_PARTS, BITS_GRENS, DAC_RIJ, MEET_KEUZES, MEET_TONEN, MP3_DELEN, STREAM_AANVOER, KLANK_DOELEN, OOR_GELUIDEN, ONWEER_SECONDEN, TOON_DOELEN, VERSTERKER } from '../src/content/apparaten-lessen';
 import { PAD_VERHAAL_IDS } from '../src/content/pad-verhaal';
-import { beeldje, nodigePixels, oogPuntje, scherpKeuze, verschil, afstemFreq, antenneLengte, digitaalKwaliteit, fmKwaliteit, gevonden, golflengte, DAC_WAARDEN, dacGetal, dacVolt, grootsteFout, haperingen, kleinsteBits, kleinsteVoorraad, laagsteMeetsnelheid, vangtToon, afronden, besteVersterking, afgeplat, isToon, onweerKm, oorVeilig, schuifNaarHz, uitTop, veiligeUren, zelfdeKlank, zelfdeToon } from '../src/apparaten-core';
+import { kabelBeste, kabelGbit, lcdDoor, signaalNiveaus, beeldje, nodigePixels, oogPuntje, scherpKeuze, verschil, afstemFreq, antenneLengte, digitaalKwaliteit, fmKwaliteit, gevonden, golflengte, DAC_WAARDEN, dacGetal, dacVolt, grootsteFout, haperingen, kleinsteBits, kleinsteVoorraad, laagsteMeetsnelheid, vangtToon, afronden, besteVersterking, afgeplat, isToon, onweerKm, oorVeilig, schuifNaarHz, uitTop, veiligeUren, zelfdeKlank, zelfdeToon } from '../src/apparaten-core';
 import { PATHS } from '../src/paths';
 
 describe('pad Hoe apparaten werken', () => {
@@ -108,5 +108,23 @@ describe('pad Hoe apparaten werken', () => {
     expect(VIDEO_PAREN.map((p) => verschil(beeldje(p.a), beeldje(p.b)))).toEqual([8, 0, 4, 64]);
     expect(CAMERA_STAPPEN).toHaveLength(6);
     expect(STAAF_KEGEL.some((x) => x.staaf) && STAAF_KEGEL.some((x) => !x.staaf)).toBe(true);
+  });
+  it('rekent televisie en schermen goed uit', () => {
+    for (const r of LIJN_BEELD) expect(r).toMatch(/^[01]{6}$/);
+    expect(LIJN_BEELD.every((r) => r.includes('1'))).toBe(true);
+    for (const r of SIGNAAL_RONDES) {
+      expect(new Set(r.lijnen).size).toBe(r.lijnen.length);
+      expect(r.goed).toBeLessThan(r.lijnen.length);
+      expect(signaalNiveaus(r.lijnen[r.goed])[0]).toBe(0);
+    }
+    // Elk doel van het LCD-proefje is te halen met de schuif van 0 tot 90 graden in stappen van 5, en de schuif begint niet op een doel.
+    for (const d of LCD_DOELEN) expect(Array.from({ length: 19 }, (_, i) => lcdDoor(i * 5)).includes(d), String(d)).toBe(true);
+    expect(LCD_DOELEN.includes(lcdDoor(30))).toBe(false);
+    expect(OLED_LCD.some((x) => x.oled) && OLED_LCD.some((x) => !x.oled)).toBe(true);
+    expect(kabelGbit(1920, 1080, 60)).toBeCloseTo(2.99, 2);
+    expect(kabelBeste(KABEL_BEELDEN, KABEL_FPS, KABEL_GBIT)).toEqual([2, 1]);
+    expect(kabelGbit(3840, 2160, 120)).toBeGreaterThan(KABEL_GBIT);
+    expect(TV_STAPPEN).toHaveLength(6);
+    for (const [r, k] of AANRAAK_DOELEN) { expect(r).toBeLessThan(6); expect(k).toBeLessThan(6); }
   });
 });

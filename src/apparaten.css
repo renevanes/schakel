@@ -52,3 +52,31 @@
 .app-swatch { display: flex; gap: 8px; max-width: 460px; }
 .app-swatch span { flex: 1; height: 64px; border-radius: 8px; border: 1px solid var(--line); }
 .app-scope .pijl { fill: none; stroke-linecap: round; stroke-linejoin: round; }
+/* Televisie en schermen */
+.app-tv { display: flex; gap: 16px; align-items: flex-start; flex-wrap: wrap; }
+.app-tv figure { margin: 0; text-align: center; font-size: 13px; color: var(--muted); }
+.app-mini { width: 72px; display: block; background: var(--stage); border-radius: 6px; padding: 4px; }
+.app-mini .aan { fill: var(--hl); }
+.app-mini .uit { fill: #1b2430; }
+.app-raster { display: grid; grid-template-columns: repeat(6, 38px); gap: 4px; background: #1b2430; padding: 6px; border-radius: 8px; }
+.app-pt { width: 38px; height: 38px; border-radius: 50%; border: 2px solid #3a4656; background: #26313f; padding: 0; cursor: pointer; }
+.app-pt:disabled { cursor: default; opacity: .9; }
+.app-pt.nu { border-color: var(--muted); }
+.app-pt[aria-pressed="true"], .app-pt.licht { background: var(--hl); border-color: var(--hl); box-shadow: 0 0 8px var(--hl); }
+.app-strook { width: 120px; height: 18px; display: block; border-radius: 3px; border: 1px solid var(--line); }
+.app-keuzes { display: flex; flex-wrap: wrap; gap: 8px; }
+.app-keuzes .chip { display: flex; align-items: center; gap: 8px; min-height: 44px; }
+.app-scope .lamp { fill: #ffd24d; }
+.app-scope .filter { fill: var(--line); }
+.app-scope .spijl { stroke: var(--ink); stroke-width: 2; }
+.app-scope .pixel { fill: #fff6d6; stroke: var(--ink); stroke-width: 1; }
+.app-scope .teveel { fill: #e5484d; }
+.app-touch { display: grid; grid-template-columns: 14px repeat(6, 38px); grid-template-rows: 14px repeat(6, 38px); gap: 4px; align-items: center; justify-items: center; }
+.app-touch .app-pt { background: var(--stage); border-color: var(--line); border-radius: 6px; }
+.app-lading { width: 100%; height: 100%; display: flex; align-items: flex-end; justify-content: center; }
+.app-lading i { display: block; width: 26px; height: 10px; background: var(--brand); border-radius: 2px; }
+.app-lading.rij { align-items: center; }
+.app-lading.rij i { width: 10px; height: 26px; }
+.app-lading.laag i { background: var(--plus); opacity: .45; }
+.app-lading.laag i { height: 4px; }
+.app-lading.rij.laag i { width: 4px; height: 26px; }

@@ -3,8 +3,8 @@
  * Teksten en gegevens staan in content/apparaten-lessen.ts, de rekenregels in apparaten-core.ts.
  * Geluid maken gebeurt met de geluidskaart van de browser zelf (Web Audio): niets van buiten, werkt ook zonder internet.
  */
-import { CAMERA_STAPPEN, RGB_DOELEN, SCHERP_KEUZES, SCHERP_SCHERM, STAAF_KEGEL, VIDEO_PAREN, AFSTEM_SPOEL, AFSTEM_ZENDERS, AMFM_RONDES, ANTENNE_GOLVEN, ANTENNE_KEUZES, HOOG_LAAG, KLIF_KM, LUCHT_GOLVEN, ONTVANGER_BLOKKEN, APP_CHAPTER, APP_LESSONS, BITS_GRENS, DAC_RIJ, KLANK_DOELEN, MEET_KEUZES, MEET_TONEN, MP3_DELEN, ONWEER_SECONDEN, OOR_GELUIDEN, STREAM_AANVOER, TOON_DOELEN, VERSTERKER } from './content/apparaten-lessen';
-import { beeldje, oogPuntje, scherpKeuze, verschil, zelfdeKleur, DAC_WAARDEN, afstemFreq, antenneLengte, digitaalKwaliteit, fmKwaliteit, gevonden, modulatiePad, ontvangst, afgeplat, afronden, besteVersterking, dacGetal, dacVolt, golfPad, grootsteFout, haperingen, heenEnWeer, isToon, klankPad, kleinsteBits, kleinsteVoorraad, laagsteMeetsnelheid, onweerKm, oorVeilig, schuifNaarHz, stapjesPad, uitTop, vangtToon, versterkerPad, zelfdeKlank, zelfdeToon } from './apparaten-core';
+import { AANRAAK_DOELEN, KABEL_BEELDEN, KABEL_FPS, KABEL_GBIT, LCD_DOELEN, LIJN_BEELD, OLED_LCD, SIGNAAL_RONDES, TV_STAPPEN, CAMERA_STAPPEN, RGB_DOELEN, SCHERP_KEUZES, SCHERP_SCHERM, STAAF_KEGEL, VIDEO_PAREN, AFSTEM_SPOEL, AFSTEM_ZENDERS, AMFM_RONDES, ANTENNE_GOLVEN, ANTENNE_KEUZES, HOOG_LAAG, KLIF_KM, LUCHT_GOLVEN, ONTVANGER_BLOKKEN, APP_CHAPTER, APP_LESSONS, BITS_GRENS, DAC_RIJ, KLANK_DOELEN, MEET_KEUZES, MEET_TONEN, MP3_DELEN, ONWEER_SECONDEN, OOR_GELUIDEN, STREAM_AANVOER, TOON_DOELEN, VERSTERKER } from './content/apparaten-lessen';
+import { kabelBeste, kabelGbit, lcdDoor, signaalNiveaus, beeldje, oogPuntje, scherpKeuze, verschil, zelfdeKleur, DAC_WAARDEN, afstemFreq, antenneLengte, digitaalKwaliteit, fmKwaliteit, gevonden, modulatiePad, ontvangst, afgeplat, afronden, besteVersterking, dacGetal, dacVolt, golfPad, grootsteFout, haperingen, heenEnWeer, isToon, klankPad, kleinsteBits, kleinsteVoorraad, laagsteMeetsnelheid, onweerKm, oorVeilig, schuifNaarHz, stapjesPad, uitTop, vangtToon, versterkerPad, zelfdeKlank, zelfdeToon } from './apparaten-core';
 import { renderKijkLesson, type KijkSet, type Widget } from './pc';
 import { orderWidget, twoWayWidget } from './kijk-widgets';
 import { icon } from './icons';
@@ -516,9 +516,162 @@ const videoVerschil: Widget = {
   },
 };
 
+/* ---------------------------------------------------------------- Deel 5: Televisie en schermen */
+/** Les Lijn voor lijn: jij bent het straaltje en tekent het beeld rij voor rij. */
+const lijnVoorLijn: Widget = {
+  html: () => '<div class="app-tv"><figure><svg class="app-mini" viewBox="0 0 60 60" aria-hidden="true">' + LIJN_BEELD.map((r, y) => [...r].map((c, x) => '<rect x="' + x * 10 + '" y="' + y * 10 + '" width="9.4" height="9.4" class="' + (c === '1' ? 'aan' : 'uit') + '"/>').join('')).join('') + '</svg><figcaption>' + t('Wat de camera ziet') + '</figcaption></figure><div class="app-raster" data-r role="group" aria-label="' + t('Het scherm') + '"></div></div><p class="pc-big" data-q role="status"></p><div class="row"><button type="button" class="btn primary" data-teken>' + icon('pencil') + t('Teken de lijn') + '</button></div><p data-say role="status"></p>',
+  mount: (root, done) => {
+    let lijn = 0;
+    const aan = LIJN_BEELD.map(() => [false, false, false, false, false, false]), r = root.querySelector<HTMLElement>('[data-r]')!;
+    const draw = () => {
+      r.innerHTML = LIJN_BEELD.map((rij, y) => [...rij].map((c, x) => {
+        const klaar = y < lijn, nu = y === lijn;
+        return '<button type="button" class="app-pt' + (klaar && c === '1' ? ' licht' : '') + (nu ? ' nu' : '') + '" data-x="' + x + '" data-y="' + y + '"' + (nu ? ' aria-pressed="' + aan[y][x] + '"' : ' disabled') + ' aria-label="' + t('Lijn ') + (y + 1) + t(', puntje ') + (x + 1) + '"></button>';
+      }).join('')).join('');
+      root.querySelector('[data-q]')!.textContent = lijn >= LIJN_BEELD.length ? t('Het beeld staat er.') : t('Lijn ') + (lijn + 1) + t(' van ') + LIJN_BEELD.length;
+      root.querySelector<HTMLButtonElement>('[data-teken]')!.disabled = lijn >= LIJN_BEELD.length;
+    };
+    r.onclick = (e) => {
+      const b = (e.target as HTMLElement).closest<HTMLButtonElement>('[data-x]');
+      if (!b || b.disabled) return;
+      const x = +b.dataset.x!, y = +b.dataset.y!;
+      aan[y][x] = !aan[y][x]; b.setAttribute('aria-pressed', String(aan[y][x]));
+    };
+    root.querySelector<HTMLElement>('[data-teken]')!.onclick = () => {
+      const say = root.querySelector('[data-say]')!, doel = LIJN_BEELD[lijn];
+      if (aan[lijn].some((v, x) => v !== (doel[x] === '1'))) { say.textContent = t('Vergelijk met de camera: welke puntjes zijn op deze lijn licht?'); return; }
+      lijn++;
+      if (lijn >= LIJN_BEELD.length) { say.textContent = t('Klaar. Een echte tv doet dit met 625 lijnen, 25 keer per seconde.'); done(); }
+      else say.textContent = t('Goed. Het straaltje springt terug naar links, een lijn lager.');
+      draw();
+    };
+    draw();
+  },
+};
+
+const GRIJS = ['#1b2430', '#7d8a99', '#f4f7fb'];
+const lijnStrook = (lijn: string): string => '<svg class="app-strook" viewBox="0 0 80 12" aria-hidden="true">' + [...lijn].map((c, i) => '<rect x="' + i * 10 + '" y="0" width="10" height="12" fill="' + GRIJS[+c] + '"/>').join('') + '</svg>';
+
+/** Les Het beeldsignaal: kies de lijn die bij het signaal hoort. */
+const beeldsignaal: Widget = {
+  html: () => '<div data-scope></div><p class="pc-big" data-q role="status"></p><div class="app-keuzes" data-opts role="group" aria-label="' + t('Lijnen') + '"></div><p data-say role="status"></p>',
+  mount: (root, done) => {
+    let ronde = 0;
+    const draw = () => {
+      const k = SIGNAAL_RONDES[Math.min(ronde, SIGNAAL_RONDES.length - 1)], n = signaalNiveaus(k.lijnen[k.goed]);
+      const y = (v: number) => 100 - v * 26, stap = 280 / n.length;
+      let d = '';
+      n.forEach((v, i) => { d += (i ? 'L' : 'M') + (10 + i * stap).toFixed(1) + ' ' + y(v) + 'L' + (10 + (i + 1) * stap).toFixed(1) + ' ' + y(v); });
+      root.querySelector('[data-scope]')!.innerHTML = '<svg class="app-scope" viewBox="0 0 300 120" aria-hidden="true"><path d="M10 ' + y(1) + 'H290" class="as"/><path d="' + d + '" class="mijn"/><text x="12" y="116" class="lab">' + t('tik') + '</text><text x="244" y="' + (y(1) - 4) + '" class="lab">' + t('zwart') + '</text><text x="244" y="' + (y(3) - 4) + '" class="lab">' + t('wit') + '</text></svg>';
+      root.querySelector('[data-q]')!.textContent = ronde >= SIGNAAL_RONDES.length ? '' : t('Signaal ') + (ronde + 1) + t(' van ') + SIGNAAL_RONDES.length;
+      root.querySelector('[data-opts]')!.innerHTML = ronde >= SIGNAAL_RONDES.length ? '' : k.lijnen.map((l, i) => '<button type="button" class="chip" data-i="' + i + '" aria-label="' + t('Lijn ') + String.fromCharCode(65 + i) + '"><b>' + String.fromCharCode(65 + i) + '</b>' + lijnStrook(l) + '</button>').join('');
+    };
+    root.querySelector<HTMLElement>('[data-opts]')!.onclick = (e) => {
+      const b = (e.target as HTMLElement).closest<HTMLElement>('[data-i]');
+      if (!b) return;
+      const say = root.querySelector('[data-say]')!;
+      if (+b.dataset.i! !== SIGNAAL_RONDES[ronde].goed) { say.textContent = t('Kijk na de tik van links naar rechts: hoog is licht, laag is donker.'); return; }
+      ronde++;
+      if (ronde >= SIGNAAL_RONDES.length) { say.textContent = t('Alle drie goed. Zo leest een tv het beeld uit één draad.'); done(); }
+      else say.textContent = t('Goed. Hier is het volgende signaal.');
+      draw();
+    };
+    draw();
+  },
+};
+
+/** Les Het LCD-scherm: draai het licht tussen twee dwarse filters. */
+const lcdLaag: Widget = {
+  html: () => '<div data-scope></div><label class="field pc-range"><span>' + t('Draai van de kristallen') + ' <b data-hv></b>°</span><input type="range" min="0" max="90" step="5" value="30" data-h></label><p class="pc-big" data-q role="status"></p><p data-say role="status"></p>',
+  mount: (root, done) => {
+    let doel = 0;
+    const h = root.querySelector<HTMLInputElement>('[data-h]')!, naam = (v: number) => (v === 1 ? t('licht') : v === 0 ? t('donker') : t('half licht'));
+    const draw = () => {
+      const hoek = +h.value, door = lcdDoor(hoek), r = (hoek * Math.PI) / 180;
+      root.querySelector('[data-scope]')!.innerHTML = '<svg class="app-scope" viewBox="0 0 300 120" aria-hidden="true">' +
+        '<rect x="14" y="30" width="40" height="60" rx="4" class="lamp"/><text x="34" y="106" class="lab" text-anchor="middle">' + t('lamp') + '</text>' +
+        '<rect x="74" y="24" width="10" height="72" class="filter"/><path d="M79 34V86" class="spijl"/>' +
+        '<path d="M150 60L' + (150 + 26 * Math.sin(r)).toFixed(1) + ' ' + (60 - 26 * Math.cos(r)).toFixed(1) + '" class="mijn"/><circle cx="150" cy="60" r="30" class="as" fill="none"/><text x="150" y="106" class="lab" text-anchor="middle">' + t('kristallen') + '</text>' +
+        '<rect x="206" y="24" width="10" height="72" class="filter"/><path d="M190 60H232" class="spijl"/>' +
+        '<rect x="244" y="36" width="44" height="48" rx="4" class="pixel" style="opacity:' + (0.08 + door * 0.92).toFixed(2) + '"/><text x="266" y="106" class="lab" text-anchor="middle">' + t('pixel') + '</text></svg>';
+      root.querySelector('[data-hv]')!.textContent = String(hoek);
+      const say = root.querySelector('[data-say]')!;
+      if (doel >= LCD_DOELEN.length) { say.textContent = t('Alle drie gelukt. Een halve draai laat de helft door: zo maakt een LCD grijs.'); return; }
+      root.querySelector('[data-q]')!.textContent = t('Maak het pixel ') + naam(LCD_DOELEN[doel]) + '.';
+      say.textContent = t('Er komt ') + Math.round(door * 100) + t('% van het licht door.');
+      if (door === LCD_DOELEN[doel]) {
+        doel++;
+        if (doel >= LCD_DOELEN.length) { root.querySelector('[data-q]')!.textContent = ''; done(); draw(); }
+        else say.textContent = t('Gelukt. ') + t('Maak het pixel ') + naam(LCD_DOELEN[doel]) + '.';
+      }
+    };
+    h.oninput = draw; draw();
+  },
+};
+
+/** Les OLED en ledschermen: OLED of LCD? */
+const oledLcd = twoWayWidget(OLED_LCD.map((x) => ({ what: x.what, yes: x.oled })), ['bulb', () => t('OLED')], ['screen', () => t('LCD')], () => t('Alles goed. OLED maakt zelf licht per pixel, LCD laat het licht van een lamp door.'));
+
+/** Les Beeld over een draad: kies resolutie en beelden per seconde, en kijk of het door de kabel past. */
+const kabel: Widget = {
+  html: () => '<p class="pc-big">' + t('Resolutie') + '</p><div class="row" data-res role="group" aria-label="' + t('Resolutie') + '">' + KABEL_BEELDEN.map((r, i) => '<button type="button" class="chip" data-i="' + i + '">' + r.naam + '</button>').join('') + '</div><p class="pc-big">' + t('Beelden per seconde') + '</p><div class="row" data-fps role="group" aria-label="' + t('Beelden per seconde') + '">' + KABEL_FPS.map((f, i) => '<button type="button" class="chip" data-i="' + i + '">' + f + '</button>').join('') + '</div><div data-scope></div><p data-say role="status"></p>',
+  mount: (root, done) => {
+    let res = 0, fps = 0;
+    const beste = kabelBeste(KABEL_BEELDEN, KABEL_FPS, KABEL_GBIT), max = 30;
+    const draw = () => {
+      root.querySelectorAll<HTMLElement>('[data-res] [data-i]').forEach((b) => b.setAttribute('aria-pressed', String(+b.dataset.i! === res)));
+      root.querySelectorAll<HTMLElement>('[data-fps] [data-i]').forEach((b) => b.setAttribute('aria-pressed', String(+b.dataset.i! === fps)));
+      const r = KABEL_BEELDEN[res], g = kabelGbit(r.b, r.h, KABEL_FPS[fps]), past = g <= KABEL_GBIT, x = (v: number) => (10 + (Math.min(v, max) / max) * 280).toFixed(1);
+      root.querySelector('[data-scope]')!.innerHTML = '<svg class="app-scope" viewBox="0 0 300 60" aria-hidden="true"><rect x="10" y="20" width="280" height="20" rx="4" class="as" fill="none"/><rect x="10" y="20" width="' + (+x(g) - 10).toFixed(1) + '" height="20" rx="4" class="' + (past ? 'sterkte' : 'teveel') + '"/><path d="M' + x(KABEL_GBIT) + ' 12V48" class="naald"/><text x="' + (+x(KABEL_GBIT) - 4) + '" y="10" class="lab" text-anchor="end">' + t('kabel') + ' ' + KABEL_GBIT + ' Gbit/s</text></svg>';
+      const say = root.querySelector('[data-say]')!;
+      say.textContent = r.naam + ', ' + KABEL_FPS[fps] + t(' beelden per seconde: ') + num(g, 1) + t(' gigabit per seconde. ') + (!past ? t('Dat past niet door de kabel.') : res === beste[0] && fps === beste[1] ? t('Het mooiste beeld dat nog past.') : t('Dat past. Kan het nog mooier?'));
+      if (res === beste[0] && fps === beste[1]) done();
+    };
+    root.querySelector<HTMLElement>('[data-res]')!.onclick = (e) => { const b = (e.target as HTMLElement).closest<HTMLElement>('[data-i]'); if (b) { res = +b.dataset.i!; draw(); } };
+    root.querySelector<HTMLElement>('[data-fps]')!.onclick = (e) => { const b = (e.target as HTMLElement).closest<HTMLElement>('[data-i]'); if (b) { fps = +b.dataset.i!; draw(); } };
+    draw();
+  },
+};
+
+/** Les Van uitzending tot stream: zet de stappen op volgorde. */
+const tvKeten = orderWidget(TV_STAPPEN, [3, 0, 5, 2, 4, 1], () => t('Goed: zo gaat een programma van de camera naar je scherm.'));
+
+/** Les Het aanraakscherm: raak het gevraagde kruispunt; de balkjes tonen welke rij en kolom lading verliezen. */
+const aanraak: Widget = {
+  html: () => '<div class="app-touch" data-r role="group" aria-label="' + t('Het aanraakscherm') + '"></div><p class="pc-big" data-q role="status"></p><p data-say role="status"></p>',
+  mount: (root, done) => {
+    let ronde = 0, raak: [number, number] | null = null;
+    const r = root.querySelector<HTMLElement>('[data-r]')!, n = 6;
+    const draw = () => {
+      let html = '<span></span>';
+      for (let x = 0; x < n; x++) html += '<span class="app-lading' + (raak && raak[1] === x ? ' laag' : '') + '" aria-hidden="true"><i></i></span>';
+      for (let y = 0; y < n; y++) {
+        html += '<span class="app-lading rij' + (raak && raak[0] === y ? ' laag' : '') + '" aria-hidden="true"><i></i></span>';
+        for (let x = 0; x < n; x++) html += '<button type="button" class="app-pt' + (raak && raak[0] === y && raak[1] === x ? ' licht' : '') + '" data-x="' + x + '" data-y="' + y + '" aria-label="' + t('Rij ') + (y + 1) + t(', kolom ') + (x + 1) + '"></button>';
+      }
+      r.innerHTML = html;
+      const d = AANRAAK_DOELEN[ronde];
+      root.querySelector('[data-q]')!.textContent = ronde >= AANRAAK_DOELEN.length ? t('Alle drie geraakt.') : t('Raak rij ') + (d[0] + 1) + t(', kolom ') + (d[1] + 1) + '.';
+    };
+    r.onclick = (e) => {
+      const b = (e.target as HTMLElement).closest<HTMLElement>('[data-x]');
+      if (!b || ronde >= AANRAAK_DOELEN.length) return;
+      raak = [+b.dataset.y!, +b.dataset.x!];
+      const d = AANRAAK_DOELEN[ronde], say = root.querySelector('[data-say]')!;
+      if (raak[0] === d[0] && raak[1] === d[1]) {
+        ronde++;
+        if (ronde >= AANRAAK_DOELEN.length) { say.textContent = t('Goed. Het scherm vindt je vinger op het kruispunt van de rij en de kolom die lading verliezen.'); done(); }
+        else say.textContent = t('Goed: rij en kolom verliezen lading, en waar ze kruisen zit je vinger.');
+      } else say.textContent = t('Het scherm meet rij ') + (raak[0] + 1) + t(' en kolom ') + (raak[1] + 1) + t('. Dat is een ander kruispunt.');
+      draw();
+    };
+    draw();
+  },
+};
+
 const APP_SET: KijkSet = {
-  lessons: APP_LESSONS, chapter: APP_CHAPTER, home: '#pad-apparaten', widgets: { onweer, toon, oorVeilig: oorVeiligW, spreekspoel, knipperToon, klankkleur, versterker, meetsnelheid, bitsPerMeting, dacTrap, mp3, buffer, luchtNodig, antenne, amFm, afstemmen, ontvangerKeten, klif, hoogLaag, staafKegel, scherpGenoeg, rgbMengen, beeldjes, cameraKeten, videoVerschil },
+  lessons: APP_LESSONS, chapter: APP_CHAPTER, home: '#pad-apparaten', widgets: { onweer, toon, oorVeilig: oorVeiligW, spreekspoel, knipperToon, klankkleur, versterker, meetsnelheid, bitsPerMeting, dacTrap, mp3, buffer, luchtNodig, antenne, amFm, afstemmen, ontvangerKeten, klif, hoogLaag, staafKegel, scherpGenoeg, rgbMengen, beeldjes, cameraKeten, videoVerschil, lijnVoorLijn, beeldsignaal, lcdLaag, oledLcd, kabel, tvKeten, aanraak },
   cover: () => '',
-  end: t('Je weet nu hoe geluid en beeld getallen worden en hoe ze als radiogolf door de lucht reizen.'),
+  end: t('Je weet nu hoe geluid en beeld getallen worden, hoe ze door de lucht reizen en hoe een scherm ze laat zien.'),
 };
 export const renderAppLesson = (slug: string): void => renderKijkLesson(APP_SET, slug);

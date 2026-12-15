@@ -145,3 +145,17 @@ export function beeldje(bal: [number, number, boolean]): string[] {
 }
 /** Hoeveel vakjes verschillen tussen twee beeldjes: die moeten opnieuw verstuurd worden. */
 export const verschil = (a: string[], b: string[]): number => a.filter((v, i) => v !== b[i]).length;
+
+/* ---------------------------------------------------------------- Deel 5: Televisie en schermen */
+/** Hoeveel licht (0 tot 1) door twee dwarse filters komt als de kristallen het licht hoek graden draaien. */
+export const lcdDoor = (hoek: number): number => Math.round(Math.sin((hoek * Math.PI) / 180) ** 2 * 1000) / 1000;
+/** Gigabit per seconde voor een beeld zonder inpakken, met 24 bits per pixel. */
+export const kabelGbit = (b: number, h: number, fps: number): number => (b * h * 24 * fps) / 1e9;
+/** Het beeld met de meeste bits dat nog door de kabel past: [plek in beelden, plek in fps]. */
+export function kabelBeste(beelden: { b: number; h: number }[], fps: number[], grens: number): [number, number] {
+  let beste: [number, number] = [0, 0], max = -1;
+  beelden.forEach((r, i) => fps.forEach((f, j) => { const g = kabelGbit(r.b, r.h, f); if (g <= grens && g > max) { max = g; beste = [i, j]; } }));
+  return beste;
+}
+/** Hoe een signaal van één lijn loopt: eerst de tik onder zwart, dan per stukje de helderheid (0, 1 of 2). Hoogte 0 = tik, 1 = zwart, 3 = wit. */
+export const signaalNiveaus = (lijn: string): number[] => [0, 1, ...[...lijn].map((c) => 1 + +c)];

@@ -382,6 +382,7 @@ export const PAD_PROGRAMMA: Record<string, PadProgramma> = {
       ['Uitrekenen hoeveel getallen een liedje is, en uitleggen hoe een MP3 en streamen werken.', 'Work out how many numbers a song is, and explain how an MP3 and streaming work.'],
       ['Uitleggen hoe een zender, AM en FM, afstemmen en een ontvanger werken, en waarom wifi en 5G andere frequenties kiezen.', 'Explain how a transmitter, AM and FM, tuning and a receiver work, and why wifi and 5G choose different frequencies.'],
       ['Uitleggen hoe je oog, pixels, kleur uit drie lampjes, een camera en video-inpakken werken.', 'Explain how your eye, pixels, colour from three lights, a camera and video packing work.'],
+      ['Uitleggen hoe een tv lijn voor lijn tekent, hoe een LCD- en een OLED-scherm licht maken en hoe een aanraakscherm je vinger vindt.', 'Explain how a TV draws line by line, how an LCD and an OLED screen make light and how a touchscreen finds your finger.'],
     ],
     zo: [
       'Elke les heeft korte uitleg op drie niveaus en een proefje op het scherm: je rekent uit hoe ver het onweer is, maakt een golf na, laat een luidspreker trillen, bouwt een klank uit boventonen en hoort hoe te weinig bits gaan sissen. Bij een paar proefjes hoor je de toon die je maakt.',
@@ -397,6 +398,7 @@ export const PAD_PROGRAMMA: Record<string, PadProgramma> = {
       { titel: ['Je legt uit hoe een liedje als getallen naar je oor komt', 'You explain how a song reaches your ear as numbers'], hoofdstuk: '29-2', les: 'app-muziek-streamen' },
       { titel: ['Je legt uit hoe je radio één zender uit duizenden golven haalt', 'You explain how your radio picks one station out of thousands of waves'], hoofdstuk: '29-3', les: 'app-wifi-bluetooth-en-5g' },
       { titel: ['Je legt uit hoe wat je ziet een rij getallen wordt', 'You explain how what you see becomes a row of numbers'], hoofdstuk: '29-4', les: 'app-beeld-kleiner-maken' },
+      { titel: ['Je legt uit hoe een uitzending als bewegend beeld op je scherm komt', 'You explain how a broadcast reaches your screen as a moving picture'], hoofdstuk: '29-5', les: 'app-het-aanraakscherm' },
     ],
     vragen: {
       '28': ['Wat hebben een radio, een telefoon en een tv gemeen?', 'What do a radio, a phone and a TV have in common?'],
@@ -404,6 +406,7 @@ export const PAD_PROGRAMMA: Record<string, PadProgramma> = {
       '29-2': ['Hoe past een liedje in een rij nullen en enen?', 'How does a song fit into a row of zeros and ones?'],
       '29-3': ['Hoe kiest je radio één zender uit duizenden golven?', 'How does your radio pick one station out of thousands of waves?'],
       '29-4': ['Hoe wordt wat je ziet een rij getallen?', 'How does what you see become a row of numbers?'],
+      '29-5': ['Hoe komt een uitzending als bewegend beeld op je scherm?', 'How does a broadcast reach your screen as a moving picture?'],
     },
   },
 };
