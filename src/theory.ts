@@ -1,3 +1,4 @@
+import { leesKop, leesTekst } from './leesbaar';
 import { kindTag } from './lesson-kind';
 import { klaarHead, klaarScreen } from './klaar';
 import { theoryPicture } from './course-pictures';
@@ -373,8 +374,8 @@ export function renderModule(slug: string): void {
 
   const stairs = C.lessons.find(l => l.slug === 'de-traplamp');
   const hasStairs = (k: number) => m.slug === 'anders' && k === 1 && !!stairs;
-  const cardHtml = (c: TheoryCard, k: number) => '<div class="card stack tcard"><h2>' + c.h + '</h2>' +
-    (hasStairs(k) ? '<div data-theory-stairs></div>' : c.w ? '' : (theoryPicture(m.slug,k) || theoryArt(m.slug,k) || extraTheoryArt(m.slug,k))) + '<p class="key">' + c.p + '</p>' + (c.goal ? '<p class="goal" id="goal">' + icon('flag') + ' ' + c.goal + '</p>' : '') +
+  const cardHtml = (c: TheoryCard, k: number) => '<div class="card stack tcard"><h2>' + leesKop(c.h) + '</h2>' +
+    (hasStairs(k) ? '<div data-theory-stairs></div>' : c.w ? '' : (theoryPicture(m.slug,k) || theoryArt(m.slug,k) || extraTheoryArt(m.slug,k))) + leesTekst(c.p, 'key') + (c.goal ? '<p class="goal" id="goal">' + icon('flag') + ' ' + c.goal + '</p>' : '') +
     (c.w ? '<div class="widget" id="w' + k + '"></div>' : '') + '</div>';
   const quizHtml = () => {
     const qi = at - m.cards.length, q = questions[qi];
@@ -427,8 +428,8 @@ export function theoryCard(slug: string, k: number): { title: string; html: stri
   const stairs = C.lessons.find(l => l.slug === 'de-traplamp'), withStairs = slug === 'anders' && k === 1 && !!stairs;
   return {
     title: c.h, live: !!c.w || withStairs,
-    html: '<div class="card stack tcard"><h2 tabindex="-1">' + c.h + '</h2>' + (withStairs ? '<div data-theory-stairs></div>' : c.w ? '' : (theoryPicture(slug, k) || theoryArt(slug, k) || extraTheoryArt(slug, k))) +
-      '<p class="key">' + c.p + '</p>' + (c.goal ? '<p class="goal" data-goal>' + icon('flag') + ' ' + c.goal + '</p>' : '') +
+    html: '<div class="card stack tcard"><h2 tabindex="-1">' + leesKop(c.h) + '</h2>' + (withStairs ? '<div data-theory-stairs></div>' : c.w ? '' : (theoryPicture(slug, k) || theoryArt(slug, k) || extraTheoryArt(slug, k))) +
+      leesTekst(c.p, 'key') + (c.goal ? '<p class="goal" data-goal>' + icon('flag') + ' ' + c.goal + '</p>' : '') +
       (c.w ? '<div class="widget" data-widget></div>' : '') + '</div>',
     mount: (root) => {
       const at = root.querySelector<HTMLElement>('[data-theory-stairs]');
