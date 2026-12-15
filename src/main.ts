@@ -1,4 +1,5 @@
 import { buildThumb } from './item-art';
+import { mountVenster, vensterBalk } from './venster';
 import { coverDescription } from './computer-cover';
 import { handleStepCopy, leaveLessonLinks, openInsideLesson, readLessonAddress, stepIndex, stepKey, useLessonLinks, type LessonAddress } from './lesson-links';
 import { artTeaser, circuitTeaserFrames, mountArtTeaser, mountCircuitTeaser } from './lesson-teaser';
@@ -725,7 +726,10 @@ function bitsGame(el: HTMLElement): void {
 }
 
 /* ================= Uitlegvel en navigatie ================= */
-const sheet = $('#sheet'), sheetBox = sheet.firstElementChild as HTMLElement;
+const sheet = $('#sheet'), sheetWin = sheet.firstElementChild as HTMLElement;
+sheetWin.innerHTML = vensterBalk() + '<div class="sheet-body"></div><span class="win-resize" data-win-resize aria-hidden="true"></span>';
+const sheetBox = $('.sheet-body', sheetWin);
+mountVenster(sheet);
 document.addEventListener('click', (e) => {
   const target = e.target as HTMLElement, hit = target.closest<HTMLElement>('[data-term]');
   if (target.closest('[data-lesson-terms]')) {
