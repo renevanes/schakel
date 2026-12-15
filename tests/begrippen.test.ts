@@ -3,7 +3,8 @@ import { nl } from '../src/content/nl';
 import { en } from '../src/content/en';
 import { theoryModules } from '../src/content/theorie';
 import { VAKTERMEN } from '../src/content/vaktermen';
-import { TERM_INTRO, TERM_MODULE, TERM_RELATED, TERM_WORDS } from '../src/content/term-links';
+import { TERM_INTRO, TERM_LESSON, TERM_MODULE, TERM_RELATED, TERM_WORDS } from '../src/content/term-links';
+import { termSpots } from '../src/begrippen-plekken';
 import { findTerms, pathLessons, priorTerms, related, search, searchItems, snippet, termMap, usedTooEarly } from '../src/begrippen-core';
 
 const modules = theoryModules();
@@ -35,6 +36,32 @@ describe('begrippen in de lessen', () => {
     expect(en.glossary.xor.t).toBe('XOR gate');
     const text = lessons.map((l) => l.steps.map((s) => s.text).join(' ') + l.snap + l.goal).join(' ');
     expect(text).not.toMatch(/(?<![\w(-])(AND|XOR|NAND|NOR)-poort/);
+  });
+});
+
+describe('elk begrip staat in een les', () => {
+  /* De begrippenlijst rekent Schakel uit de lessen zelf uit. Verandert een les, dan verandert de lijst vanzelf mee;
+     verdwijnt een begrip uit alle lessen, dan keurt deze test dat af. */
+  const spotsNl = termSpots(nl, modules, 'nl', map);
+  const spotsEn = termSpots(en, modules, 'en', termMap(en, modules, 'en'));
+  it('heeft bij elk begrip een les waar je het leert, in het Nederlands en het Engels', () => {
+    expect(Object.keys(nl.glossary).filter((id) => !spotsNl.home.has(id))).toEqual([]);
+    expect(Object.keys(en.glossary).filter((id) => !spotsEn.home.has(id))).toEqual([]);
+  });
+  it('legt de begrippen uit TERM_LESSON uit in de gewone tekst van die les', () => {
+    for (const [id, slug] of Object.entries(TERM_LESSON)) {
+      expect(nl.glossary[id], id).toBeTruthy();
+      expect(spotsNl.all.get(id)?.find((s) => s.slug === slug && !s.level), id + ' in ' + slug).toBeTruthy();
+      expect(spotsEn.all.get(id)?.find((s) => s.slug === slug && !s.level), id + ' in ' + slug + ' (en)').toBeTruthy();
+    }
+  });
+  it('wijst bij een AI-begrip de les aan die erover gaat, ook zonder bouwles', () => {
+    expect(spotsNl.home.get('transformer')?.slug).toBe('ai-het-transformerblok');
+    expect(spotsNl.home.get('embedding')?.slug).toBe('ai-woorden-als-getallen');
+    expect(spotsNl.all.get('transformer')!.length).toBeGreaterThan(2);
+  });
+  it('houdt de eerste les van een begrip met een bouwles gelijk aan de begrippen per les', () => {
+    for (const [id, place] of map.intro) expect(spotsNl.home.get(id)?.slug, id).toBe(place.lesson.slug);
   });
 });
 

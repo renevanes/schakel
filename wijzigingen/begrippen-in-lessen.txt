@@ -1,0 +1,3 @@
+Elk begrip in de begrippenlijst wijst nu een les aan waar je het leert, ook de begrippen uit Hoe AI werkt, de verhalen en de programmeerlessen.
+Zevenentwintig begrippen, zoals embedding, contextvenster, gradiënt en promptinjectie, staan nu in de gewone uitleg van de les die erover gaat.
+Bij een begrip dat alleen in de uitleg Met vakwoorden of Technisch staat, zie je welk niveau je kiest om het te lezen.

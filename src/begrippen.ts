@@ -4,6 +4,8 @@ import { focusTextField } from './text-focus';
  * De rekenkern (welke begrippen waar staan, zoeken) staat in begrippen-core.ts.
  */
 import { fold, newChips, pathLessons, priorTerms, related, search, searchItems, snippet, termMap, type HitKind, type SearchItem, type TermMap } from './begrippen-core';
+import { termSpots, type TermSpot, type TermSpots } from './begrippen-plekken';
+import { levelName } from './levels';
 import { VAKTERMEN } from './content/vaktermen';
 import { TERM_MODULE } from './content/term-links';
 import { chipById } from './content/chips';
@@ -20,11 +22,19 @@ const modules = () => theoryParts().flatMap((p) => p.modules);
 let mapCache: TermMap | null = null, itemCache: SearchItem[] | null = null;
 const map = (): TermMap => (mapCache ??= termMap(C, modules(), lang));
 const items = (): SearchItem[] => (itemCache ??= searchItems(C, modules(), lang));
+let spotCache: TermSpots | null = null;
+/** Waar elk begrip staat in alle lessen, ook de kijk- en programmeerlessen. Rekent Schakel uit de lessen zelf uit. */
+const spots = (): TermSpots => (spotCache ??= termSpots(C, modules(), lang, map()));
 const esc = (s: string): string => s.replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]!);
 
 /** Het nummer van een les zoals het op het voorblad staat. */
 const lessonNo = (L: Lesson): number => C.lessons.indexOf(L) + 1;
 const lessonLink = (L: Lesson, cls = 'term-les'): string => '<a class="' + cls + '" href="#les-' + L.id + '"><span class="pill">' + t('Les ') + lessonNo(L) + '</span> ' + L.title + '</a>';
+/** Een les waarin een begrip staat. Staat het alleen in de tekst Met vakwoorden of Technisch, dan zegt het label dat. */
+const spotLink = (S: TermSpot, cls = 'term-les'): string => (S.lesson ? lessonLink(S.lesson, cls).replace('</a>', '') : '<a class="' + cls + '" href="' + S.href + '">' + icon(S.href.startsWith('#code-') ? 'board' : 'eye') + S.title) +
+  (S.level ? ' <span class="pill">' + levelName(S.level) + '</span>' : '') + '</a>';
+/** Hooguit zoveel lessen onder Hier kom je het weer tegen, zodat de pagina kort blijft. */
+const MAX_SEEN = 12;
 /** De beginletter voor de index. Begint een begrip met een cijfer, dan staat het onder #. */
 const letterOf = (id: string): string => { const c = fold(C.glossary[id].t).charAt(0).toUpperCase(); return /[A-Z]/.test(c) ? c : '#'; };
 const sortedTerms = (): string[] => Object.keys(C.glossary).sort((a, b) => fold(C.glossary[a].t).localeCompare(fold(C.glossary[b].t), lang));
@@ -82,13 +92,15 @@ export function renderTerm(id: string): void {
   const g = C.glossary[id];
   if (!g) { location.replace('#begrippen'); return; }
   const chip = chipById(id);
-  const m = map(), first = m.intro.get(id)?.lesson, seen = (m.seen.get(id) ?? []).filter((L) => L !== first), rel = related(id, C.glossary);
+  const sp = spots(), home = sp.home.get(id), seen = (sp.all.get(id) ?? []).filter((S) => S.slug !== home?.slug), rel = related(id, C.glossary);
   const mod = TERM_MODULE[id] ? modules().find((x) => x.slug === TERM_MODULE[id]) : undefined;
   const ids = sortedTerms(), at = ids.indexOf(id), prev = ids[at - 1], next = ids[at + 1];
   let tab: TermTab = 'uitleg';
   const panel = (): string => {
-    if (tab === 'lessen') return (first ? '<h2>' + t('Hier leer je het') + '</h2>' + lessonLink(first, 'term-les main') : '<p class="note">' + t('Dit begrip krijgt nog geen eigen les. De uitleg hiernaast is alles wat je nodig hebt.') + '</p>') +
-      (seen.length ? '<h2>' + t('Hier kom je het weer tegen') + '</h2><div class="term-lessons">' + seen.map((L) => lessonLink(L)).join('') + '</div>' : '') +
+    if (tab === 'lessen') return (home ? '<h2>' + t('Hier leer je het') + '</h2>' + spotLink(home, 'term-les main') +
+      (home.level ? '<p class="note">' + t('Het staat in de uitleg bij dit niveau. Kies het bovenin de les.') + '</p>' : '') : '') +
+      (seen.length ? '<h2>' + t('Hier kom je het weer tegen') + '</h2><div class="term-lessons">' + seen.slice(0, MAX_SEEN).map((S) => spotLink(S)).join('') + '</div>' +
+        (seen.length > MAX_SEEN ? '<p class="note">' + t('En nog in ') + (seen.length - MAX_SEEN) + t(' andere lessen.') + '</p>' : '') : '') +
       (mod ? '<h2>' + t('Theorie met proefjes') + '</h2><a class="term-les" href="#theorie-' + mod.slug + '">' + icon('book') + mod.title + '</a>' : '');
     if (tab === 'binnen' && chip) return linkTerms('<p class="lead">' + chip[lang].inside + '</p><h2>' + t('Laag voor laag') + '</h2>' + chipLayers(chip) +
       '<h2>' + t('Bouw hem zelf') + '</h2>' + (chip.build.length ? '<div class="term-lessons">' + chip.build.map(buildLink).join('') + '</div>' : '<p class="note">' + t('De bouwles voor dit blokje komt eraan.') + '</p>') +
@@ -103,7 +115,7 @@ export function renderTerm(id: string): void {
   const tabs: [TermTab, string][] = [['uitleg', icon('book') + t('Uitleg')], ...(chip ? [['binnen', icon('cube') + t('Van binnen')] as [TermTab, string]] : []), ['lessen', icon('list') + t('In de lessen')], ['samen', icon('share') + t('Hangt samen met')]];
   view.innerHTML = '<section class="stack term-page"><a class="back" href="#begrippen">' + t('← Begrippen') + '</a><p class="kicker">' + (chip ? t('Blokje') : t('Begrip')) + '</p><h1>' + g.t + '</h1>' +
     (g.kid ? '<p class="note">' + kidLabel(id) + '<b>' + g.kid + '</b></p>' : '') +
-    (first ? '<p class="note">' + t('Eerst uitgelegd in ') + lessonLink(first) + '</p>' : '') +
+    (home ? '<p class="note">' + t('Eerst uitgelegd in ') + spotLink(home) + '</p>' : '') +
     '<div class="term-tabs" role="tablist">' + tabs.map(([k, label]) => '<button type="button" role="tab" data-tab="' + k + '" aria-selected="' + (k === tab) + '">' + label + '</button>').join('') + '</div>' +
     '<div class="card stack" id="tpanel" role="tabpanel"></div>' +
     '<nav class="row term-nav">' + (prev ? '<a class="btn" href="#begrip-' + prev + '">' + icon('back') + C.glossary[prev].t + '</a>' : '<span></span>') + (next ? '<a class="btn" href="#begrip-' + next + '">' + C.glossary[next].t + icon('next') + '</a>' : '') + '</nav></section>';
@@ -155,12 +167,12 @@ const kidLabel = (id: string): string => (VAKTERMEN[id] ? t('In gewone woorden: 
 /* ================= Het uitlegvel ================= */
 /** Vult het uitlegvel voor een begrip: uitleg, waar je het leerde, verwante begrippen en de weg naar het hele verhaal. */
 export function termSheet(id: string): string {
-  const g = C.glossary[id], first = map().intro.get(id)?.lesson, here = /^#les-(\d+)/.exec(location.hash)?.[1];
+  const g = C.glossary[id], home = spots().home.get(id), here = home?.href === location.hash || (!!home && location.hash.startsWith(home.href + '/'));
   const rel = related(id, C.glossary).slice(0, 6);
   return '<p class="note">' + t('Zo heet het echt') + '</p><h2 id="sheet-title">' + g.t + '</h2>' +
     (g.kid ? '<p class="note">' + kidLabel(id) + g.kid + '.</p>' : '') +
     termArt(id, true) + linkTerms('<p>' + g.s + '</p><p class="x">' + g.x + '</p>', [id]) +
-    (first && String(first.id) !== here ? '<p class="note">' + t('Uitgelegd in ') + lessonLink(first) + '</p>' : first ? '<p class="note">' + t('Dit leer je in deze les.') + '</p>' : '') +
+    (home && !here ? '<p class="note">' + t('Uitgelegd in ') + spotLink(home) + '</p>' : home ? '<p class="note">' + t('Dit leer je in deze les.') + '</p>' : '') +
     (rel.length ? '<div class="sheet-rel"><b>' + t('Hangt samen met') + '</b><div class="row chips">' + rel.map((r) => '<button class="pill term-chip" type="button" data-term="' + r + '">' + C.glossary[r].t + '</button>').join('') + '</div></div>' : '') +
     '<div class="row"><a class="btn" id="sheet-learn" href="#begrip-' + id + '">' + icon('book') + t('Alles over ') + g.t + '</a><button class="btn primary" id="sheet-close" type="button">' + t('Sluiten') + '</button></div>';
 }
