@@ -100,6 +100,56 @@ export const LEER_ROUTES: LeerRoute[] = [
     ],
   },
   {
+    key: 'beveiliging', icon: 'lock', kleur: 'netwerk',
+    title: ['Beveiliging', 'Security'],
+    vraag: ['Hoe breekt iemand in, en hoe hou je hem buiten?', 'How does someone break in, and how do you keep them out?'],
+    doel: ['Je begrijpt hoe aanvallen werken en hoe computers, netwerken en mensen zich beschermen. Alles vanuit wie beschermt.', 'You understand how attacks work and how computers, networks and people protect themselves. All from the side of the defender.'],
+    chapters: [
+      {
+        id: 'verhaal', title: ['Het verhaal', 'The story'], sub: ['Wie kijkt er mee?', 'Who is looking along?'],
+        vraag: ['Waar onderweg kan iemand je bericht zien of veranderen?', 'Where along the way can someone see or change your message?'],
+        eind: ['Je weet langs welke plekken een bericht reist en wie daar kan meekijken.', 'You know which places a message passes and who can look along there.'],
+        lessen: [['verhaal-netwerk-reis-van-een-bericht', 'kort'], ['verhaal-netwerk-wie-kijkt-mee', 'kort'], ['verhaal-esp32-zonder-cloud', 'volledig']],
+      },
+      {
+        id: 'geheimen', title: ['Bits en geheimen', 'Bits and secrets'], sub: ['Versleutelen met nullen en enen', 'Encrypting with zeros and ones'],
+        vraag: ['Hoe maak je een bericht onleesbaar voor iedereen behalve de ontvanger?', 'How do you make a message unreadable for everyone except the receiver?'],
+        eind: ['Je versleutelt een bericht met een sleutel en ziet waarom dezelfde sleutel het weer opent.', 'You encrypt a message with a key and see why the same key opens it again.'],
+        lessen: [['geheimtaal-van-lampjes', 'volledig'], ['net-versleutelen', 'kort'], ['het-geheime-slot', 'volledig']],
+      },
+      {
+        id: 'wie', title: ['Wie ben jij?', 'Who are you?'], sub: ['Wachtwoorden en codes', 'Passwords and codes'],
+        vraag: ['Hoe weet een computer dat jij het echt bent?', 'How does a computer know it is really you?'],
+        eind: ['Je weet wat een wachtwoord sterk maakt en hoe een codeslot een code controleert.', 'You know what makes a password strong and how a code lock checks a code.'],
+        lessen: [['net-wachtwoorden', 'kort'], ['codeslot', 'volledig']],
+      },
+      {
+        id: 'netwerk', title: ['Het netwerk', 'The network'], sub: ['Pakketjes, adressen en wifi', 'Packets, addresses and wifi'],
+        vraag: ['Hoe vindt een pakketje zijn weg, en waar kan het misgaan?', 'How does a packet find its way, and where can it go wrong?'],
+        eind: ['Je volgt een pakketje van adres tot adres en weet wat een router doet.', 'You follow a packet from address to address and know what a router does.'],
+        lessen: [['net-bits-over-een-draad', 'volledig'], ['net-pakketjes', 'kort'], ['net-adressen', 'kort'], ['verhaal-esp32-wifi', 'volledig']],
+      },
+      {
+        id: 'software', title: ['Waar software zwak is', 'Where software is weak'], sub: ['Programma, geheugen en opstarten', 'Program, memory and starting up'],
+        vraag: ['Waarom kan een programma dingen doen die de maker niet bedoelde?', 'Why can a program do things its maker did not intend?'],
+        eind: ['Je begrijpt dat programma en gegevens in hetzelfde geheugen staan, en waarom dat soms gevaarlijk is.', 'You understand that program and data sit in the same memory, and why that is sometimes dangerous.'],
+        lessen: [['geschiedenis-een-programma-in-het-geheugen', 'volledig'], ['ai-het-besturingssysteem', 'volledig'], ['pc-opstarten', 'volledig'], ['diep-zo-onthoudt-een-eeprom', 'vak']],
+      },
+      {
+        id: 'mensen', title: ['Mensen en AI', 'People and AI'], sub: ['Nepberichten en slimme assistenten', 'Fake messages and smart assistants'],
+        vraag: ['Hoe herken je een bericht dat je wil misleiden?', 'How do you recognise a message that wants to mislead you?'],
+        eind: ['Je herkent nepberichten en weet wanneer je een AI-antwoord controleert.', 'You recognise fake messages and know when to check an AI answer.'],
+        lessen: [['net-echt-of-nep', 'kort'], ['ai-slim-en-veilig', 'kort'], ['ai-geheugen-en-verzinnen', 'volledig'], ['ai-assistenten-die-zelf-doen', 'volledig']],
+      },
+      {
+        id: 'vak', title: ['Onder de motorkap', 'Under the hood'], sub: ['Op Technisch niveau', 'At Technical level'],
+        vraag: ['Hoe reken je een geheimschrift uit, en hoe praten chips met elkaar?', 'How do you work out a cipher, and how do chips talk to each other?'],
+        eind: ['Je rekent met ANDERS (XOR) en weet welke signalen tussen chips af te luisteren zijn.', 'You calculate with XOR and know which signals between chips can be tapped.'],
+        lessen: [['vak-rekenen-met-poorten', 'vak'], ['vak-chips-die-met-elkaar-praten', 'vak']],
+      },
+    ],
+  },
+  {
     key: 'computerwetenschap', icon: 'computer', kleur: 'computer',
     title: ['Computerwetenschap', 'Computer science'],
     vraag: ['Wat kan een computer uitrekenen, en wat niet?', 'What can a computer work out, and what not?'],

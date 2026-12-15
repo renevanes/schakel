@@ -1,3 +1,4 @@
+import { LEER_ROUTES } from '../src/content/leerroutes';
 import { describe, expect, it } from 'vitest';
 import { nl } from '../src/content/nl';
 import { PATHS, pathItems } from '../src/paths';
@@ -11,6 +12,7 @@ describe('losse pagina\'s per pad, les en begrip', () => {
 
   it('elk pad, elke les en elk begrip heeft een eigen pagina', () => {
     for (const p of PATHS) expect(dirs.has('pad/' + p.key)).toBe(true);
+    for (const r of LEER_ROUTES) expect(dirs.has('route/' + r.key)).toBe(true);
     for (const p of PATHS) for (const it of pathItems(nl, p)) expect(dirs.has('les/' + it.slug), it.slug).toBe(true);
     for (const id of Object.keys(nl.glossary)) expect(dirs.has('begrip/' + id), id).toBe(true);
     expect(dirs.has('lessen')).toBe(true);
