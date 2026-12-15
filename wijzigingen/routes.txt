@@ -1,4 +1,0 @@
-Nieuw: routes. Een route zet lessen uit alle paden op een rij, vanuit één vraag. Kies je route op Start of bij Lessen.
-De eerste twee routes zijn AI van chip tot chatbot en Computerwetenschap, elk in de maat Kennismaken, Volledig of Vak.
-In een route volgen Les x van y, Volgende les en Terug de route, en bij elke les zie je uit welk pad hij komt. Wat je in een pad al deed, telt mee.
-Lessen noemen voortaan de les waar ze op voortbouwen bij naam, in plaats van "de vorige les".
