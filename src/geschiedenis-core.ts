@@ -37,3 +37,31 @@ export function turingStep(m: Turing): Turing {
 }
 /** Het getal op de strook. */
 export const tapeValue = (tape: number[]): number => tape.reduce((n, b) => n * 2 + b, 0);
+
+/** Een computer met het programma in zijn geheugen: vier plekken, elk met één opdracht. */
+export type Opdracht = 'laad5' | 'plus3' | 'min3' | 'keer2' | 'toon' | 'stop';
+export const OPDRACHTEN: Opdracht[] = ['laad5', 'plus3', 'min3', 'keer2', 'toon', 'stop'];
+export const PROGRAMMA_START: Opdracht[] = ['laad5', 'plus3', 'toon', 'stop'];
+export interface Machine { pc: number; acc: number; out: number[]; stopped: boolean }
+export const machineStart = (): Machine => ({ pc: 0, acc: 0, out: [], stopped: false });
+/** Halen en doen: de opdracht op plek pc uitvoeren en de teller één verder zetten. */
+export function machineStep(prog: Opdracht[], m: Machine): Machine {
+  if (m.stopped) return m;
+  const op = prog[m.pc] ?? 'stop', next = { ...m, out: [...m.out], pc: m.pc + 1 };
+  if (op === 'laad5') next.acc = 5;
+  else if (op === 'plus3') next.acc = m.acc + 3;
+  else if (op === 'min3') next.acc = m.acc - 3;
+  else if (op === 'keer2') next.acc = m.acc * 2;
+  else if (op === 'toon') next.out.push(m.acc);
+  else return { ...m, stopped: true };
+  if (next.pc >= prog.length) next.stopped = true;
+  return next;
+}
+
+/** Ringkerngeheugen: acht ringetjes, de linkse is 128 waard. Lezen geeft het getal en zet alle ringetjes op 0. */
+export const coresValue = (cores: number[]): number => cores.reduce((n, b) => n * 2 + b, 0);
+export const readCores = (cores: number[]): { value: number; cores: number[] } => ({ value: coresValue(cores), cores: cores.map(() => 0) });
+export const writeCores = (value: number): number[] => Array.from({ length: 8 }, (_, i) => (value >> (7 - i)) & 1);
+
+/** De wet van Moore: 2300 transistors in 1971, elke twee jaar twee keer zoveel. */
+export const mooreCount = (jaar: number): number => 2300 * 2 ** ((jaar - 1971) / 2);

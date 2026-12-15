@@ -44,3 +44,36 @@
 .gs-cell:focus-visible { outline: 3px solid var(--hl); outline-offset: 2px; }
 .gs-rules { margin: 8px 0; }
 .gs-rules tr.now td { background: var(--hl-soft); font-weight: 700; }
+
+.gs-mem { display: grid; gap: 4px; margin: 0 0 8px; padding: 0; list-style: none; }
+.gs-mem li { display: flex; align-items: center; gap: 8px; padding: 2px 6px; border-left: 4px solid transparent; border-radius: 4px; }
+.gs-mem li > span { min-width: 3.6em; font-size: 0.8rem; color: var(--muted); }
+.gs-mem li .btn { flex: 1; justify-content: flex-start; min-width: 0; }
+.gs-mem li.now { border-left-color: var(--brand); background: var(--hl-soft); }
+.gs-mem.small li b { font-size: 1.1rem; }
+.gs-mem.small li[data-ok] b { color: var(--brand); }
+
+.gs-cores { display: grid; grid-template-columns: repeat(8, minmax(0, 1fr)); gap: 3px; max-width: 420px; margin-bottom: 8px; }
+.gs-core { display: grid; justify-items: center; gap: 1px; padding: 4px 0; border: 2px solid var(--line); border-radius: 8px; background: var(--surface); color: var(--ink); font: inherit; cursor: pointer; }
+.gs-core svg { width: 100%; max-width: 36px; height: 30px; }
+.gs-core ellipse { fill: none; stroke: #6b7580; stroke-width: 5; }
+.gs-core path { fill: none; stroke: #9aa4ae; stroke-width: 2; }
+.gs-core.on { border-color: var(--brand); }
+.gs-core.on ellipse { stroke: #b26a00; }
+.gs-core.on path { stroke: var(--brand); }
+.gs-core small { font-size: 0.68rem; color: var(--muted); }
+.gs-core:focus-visible { outline: 3px solid var(--hl); outline-offset: 2px; }
+
+.gs-moore { display: grid; gap: 6px; margin: 8px 0; max-width: 520px; }
+.gs-moore span { display: block; height: 18px; border-radius: 4px; transition: width .2s; }
+.gs-moore .gs-rule { background: var(--brand); }
+.gs-moore .gs-real { background: #e0a43a; }
+
+.gs-panel { display: grid; grid-template-columns: repeat(8, minmax(0, 1fr)); gap: 3px; max-width: 520px; margin-bottom: 8px; }
+.gs-panel .vh-switch { min-width: 0; min-height: 56px; padding: 6px 2px; }
+.gs-panel .vh-knob { width: 24px; height: 14px; border-radius: 7px; }
+.gs-panel .vh-knob::after { width: 10px; height: 10px; }
+.gs-panel .vh-switch.on .vh-knob::after { left: 12px; }
+.gs-key { display: inline-block; width: 12px; height: 12px; margin-right: 6px; border-radius: 3px; vertical-align: -1px; }
+.gs-key.gs-rule { background: var(--brand); }
+.gs-key.gs-real { background: #e0a43a; }

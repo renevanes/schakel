@@ -41,6 +41,26 @@ export const KERNPUNTEN: Record<string, Point[]> = {
     ["Eén machine kan elk programma uitvoeren, omdat een programma ook gegevens is.", "One machine can run any program, because a program is data too."],
     ["In een relais, een buis en een stroomdeurtje bedient stroom telkens stroom, elke keer sneller.", "In a relay, a tube and a valve current always controls current, faster each time."],
   ],
+  'geschiedenis-een-programma-in-het-geheugen': [
+    ["De ENIAC moest je voor elk nieuw programma opnieuw bedraden.", "The ENIAC had to be rewired for every new program."],
+    ["Sinds 1948 staat het programma als getallen in hetzelfde geheugen als de gegevens.", "Since 1948 the program has been stored as numbers in the same memory as the data."],
+    ["Een computer haalt steeds een opdracht op, voert hem uit en zet de teller één verder.", "A computer keeps fetching an instruction, carrying it out and moving the counter on by one."],
+  ],
+  'geschiedenis-hoe-computers-onthouden': [
+    ["Een bit bewaren kan op veel manieren: als geluid, als magneetje of als lading.", "You can keep a bit in many ways: as sound, as a tiny magnet or as charge."],
+    ["Een ringkern lezen wiste de bit, dus de computer schreef hem meteen terug.", "Reading a core erased the bit, so the computer wrote it straight back."],
+    ["Werkgeheugen is snel maar vergeet zonder stroom; opslag zoals flash onthoudt ook zonder stroom.", "Working memory is fast but forgets without current; storage such as flash remembers without current."],
+  ],
+  'geschiedenis-van-transistor-tot-chip': [
+    ["De transistor werd in 1947 uitgevonden, als schakelaar zonder glas en gloeidraad.", "The transistor was invented in 1947, as a switch without glass or glowing wire."],
+    ["Een chip maakt transistors en verbindingen in één keer op een plaatje silicium.", "A chip makes transistors and connections in one go on a slice of silicon."],
+    ["Het aantal transistors op een chip verdubbelde ongeveer elke twee jaar.", "The number of transistors on a chip doubled about every two years."],
+  ],
+  'geschiedenis-een-processor-op-een-chip': [
+    ["Losse poortchips uit de 74-reeks waren lang de bouwstenen van computers.", "Separate gate chips from the 74 series were the building blocks of computers for a long time."],
+    ["In 1971 paste een hele processor op één chip: de Intel 4004.", "In 1971 a whole processor fitted on one chip: the Intel 4004."],
+    ["De eerste thuiscomputers programmeerde je met schakelaars en lampjes, getal voor getal.", "You programmed the first home computers with switches and lights, number by number."],
+  ],
   'je-spullen': [
     ["Elk onderdeel heeft één taak: het prikbord verbindt, de stroomrem remt, het lampje licht op.", "Every part has one job: the board connects, the brake slows current, the light lights up."],
     ["Een blokje (chip) heeft pootjes met elk een eigen taak.", "A block (chip) has legs that each have their own job."],
