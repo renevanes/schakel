@@ -11,9 +11,9 @@ import { PAD_VERHALEN } from '../src/content/pad-verhaal';
 const verhaal = (k: string): string[] => PAD_VERHALEN.find((v) => v.pad === k)!.lessons.map((l) => l.slug);
 
 describe('Netwerk en veiligheid', () => {
-  it('heeft zesentwintig lessen met uitleg, een proefje en vragen, in het Nederlands en het Engels', () => {
-    expect(NET_LESSONS).toHaveLength(26);
-    expect(new Set(NET_LESSONS.map((l) => l.widget.w)).size).toBe(26);
+  it('heeft eenendertig lessen met uitleg, een proefje en vragen, in het Nederlands en het Engels', () => {
+    expect(NET_LESSONS).toHaveLength(31);
+    expect(new Set(NET_LESSONS.map((l) => l.widget.w)).size).toBe(31);
     const src = readFileSync('src/netwerk.ts', 'utf8');
     for (const l of NET_LESSONS) {
       expect(l.slug).toMatch(/^net-[a-z0-9-]+$/);

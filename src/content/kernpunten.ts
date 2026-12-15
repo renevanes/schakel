@@ -361,6 +361,31 @@ export const KERNPUNTEN: Record<string, Point[]> = {
     ["Koelen met buitenlucht maakt een datacenter zuiniger.", "Cooling with outside air makes a data centre more efficient."],
     ["De warmte kan huizen en kassen in de buurt verwarmen.", "The heat can warm homes and greenhouses nearby."],
   ],
+  'net-dubbel-bewaren': [
+    ["Een datacenter bewaart alles minstens twee keer, want schijven gaan kapot.", "A data centre stores everything at least twice, because disks break."],
+    ["Met een controleschijf reken je een kapotte schijf terug.", "With a check disk you work out a broken disk again."],
+    ["Een kopie ergens anders beschermt tegen brand en per ongeluk wissen.", "A copy somewhere else protects against fire and deleting by accident."],
+  ],
+  'net-als-een-server-uitvalt': [
+    ["Een server geeft elke paar seconden een hartslag.", "A server gives a heartbeat every few seconds."],
+    ["Blijft die weg, dan nemen de andere servers het werk over.", "If it stops, the other servers take over the work."],
+    ["Servers stemmen met een oneven aantal, zodat er maar één baas is.", "Servers vote with an odd number, so there is only one boss."],
+  ],
+  'net-hoeveel-procent-altijd-aan': [
+    ["Elke negen erbij maakt de storing tien keer korter.", "Every extra nine makes the outage ten times shorter."],
+    ["Onderdelen die allemaal moeten werken, maken het geheel zwakker.", "Parts that all have to work make the whole weaker."],
+    ["Twee die elkaar overnemen, zijn samen veel betrouwbaarder.", "Two that take over from each other are much more reliable together."],
+  ],
+  'net-verdelen-over-veel-servers': [
+    ["Een verdeler stuurt elke vraag naar een server die tijd heeft.", "A distributor sends every question to a server that has time."],
+    ["Een datacenter groeit met meer gewone servers, niet met één reus.", "A data centre grows with more ordinary servers, not with one giant."],
+    ["Ook gegevens worden in stukken over servers verdeeld.", "Data is also split into pieces across servers."],
+  ],
+  'net-een-kopie-dichtbij': [
+    ["Ver weg is traag, ook met het snelste licht.", "Far away is slow, even with the fastest light."],
+    ["Populaire dingen staan als kopie dicht bij de mensen.", "Popular things sit as copies close to people."],
+    ["Wat persoonlijk is of steeds verandert, komt van de bron.", "What is personal or keeps changing comes from the source."],
+  ],
   'net-de-cloud': [
     ["De cloud is computers in datacenters van bedrijven.", "The cloud is computers in companies’ data centres."],
     ["Eén server doet zich voor als veel losse computers.", "One server pretends to be many separate computers."],

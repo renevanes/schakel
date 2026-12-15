@@ -4,13 +4,14 @@
  */
 import { DEVICES, MESSAGES, NET_CHAPTER, NET_LESSONS, PACKETS, PACKET_START, ROUTE_PACKETS, SECRET, SECRET_SHIFT } from './content/netwerk-lessen';
 import type { Words } from './content/pc-lessen';
-import { downloadSec, glasMs, satMs, WIRE_WORD, YEAR, bitsOf, charset, fingerprint, guessSeconds, numberOf, powMod, shift } from './netwerk-core';
+import { downloadSec, glasMs, satMs, pariteit, serversNodig, uitUren, WIRE_WORD, YEAR, bitsOf, charset, fingerprint, guessSeconds, numberOf, powMod, shift } from './netwerk-core';
 import { FACTORS, FACTOR_KINDS, FINGER_CHANGED, FINGER_ORIGINAL, KEY_MOD, KEY_OPEN, KEY_SECRET, KEY_TRY, AGENT_STEPS, ATTACKS, ATTACK_GOALS, BACKUPS, NAME_BOX, KNOCKS, PATCH_START, PATCH_STEPS, SITES, WIFI } from './content/beveiliging-lessen';
 import { icon } from './icons';
 import { lang, t } from './i18n';
 import { renderKijkLesson, type KijkSet, type Widget } from './pc';
 import { keuzeRondes, matchWidget, orderWidget, twoWayWidget } from './kijk-widgets';
 import { BEL_STAPPEN, CEL_KEUZES, CEL_MBIT, CEL_RONDES, CLOUD_DINGEN, DC_DINGEN, DC_KEUZES, DC_RONDES, DOWNLOAD_KEUZES, DOWNLOAD_MBIT, DOWNLOAD_RONDES, KABEL_KEUZES, KABEL_RONDES, SAT_KEUZES, SAT_RONDES, WEB_STAPPEN } from './content/internet-lessen';
+import { DICHTBIJ_DINGEN, NEGEN_KEUZES, NEGEN_RONDES, NEGEN_UREN, PER_SERVER, RAID_RONDES, UITVAL_STAPPEN, UITVAL_START, VERDEEL_KEUZES, VERDEEL_RONDES } from './content/altijd-aan-lessen';
 import './netwerk.css';
 
 const w = (x: Words): string => x[lang === 'en' ? 1 : 0];
@@ -172,6 +173,41 @@ const WIDGETS: Record<string, Widget> = {
   datacenter: twoWayWidget(DC_DINGEN, ['check', () => t('Staat erin')], ['x', () => t('Staat er niet')], () => t('Alles goed. Een datacenter heeft servers zonder scherm, koeling, noodstroom en glasvezel.')),
   dcStroom: keuzeRondes(DC_RONDES.length, (i) => w(DC_RONDES[i].wat), (i) => DC_RONDES[i].goed, DC_KEUZES, (v) => v + t(' megawatt'), t('Tel de stroom op, en bedenk waar die uiteindelijk blijft.'), (i) => t('Goed: ') + DC_RONDES[i].goed + t(' megawatt.'), t('Alle stroom wordt warmte: die kun je beter gebruiken dan wegblazen.')),
   cloud: twoWayWidget(CLOUD_DINGEN, ['check', () => t('Datacenter')], ['x', () => t('Eigen apparaat')], () => t('Alles goed. Wat zonder internet niet werkt, gebeurt meestal ver weg.')),
+  raid: {
+    html: () => '<div class="net-raid" data-disks></div><p data-say role="status"></p>',
+    mount: (root, done) => {
+      let ronde = 0, mijn = '0000';
+      const namen = [t('Schijf 1'), t('Schijf 2'), t('Controle')];
+      const draw = (focus?: number) => {
+        const r = RAID_RONDES[Math.min(ronde, RAID_RONDES.length - 1)], disks = [r.a, r.b, pariteit(r.a, r.b)];
+        root.querySelector('[data-disks]')!.innerHTML = disks.map((d, n) => {
+          const kapot = n === r.kapot && ronde < RAID_RONDES.length;
+          const bits = kapot ? [...mijn].map((b, i) => '<button type="button" class="bit' + (b === '1' ? ' on' : '') + '" data-bit="' + i + '" aria-pressed="' + (b === '1') + '" aria-label="' + t('Bit ') + (i + 1) + '">' + b + '</button>').join('') : [...d].map((b) => '<span class="bit' + (b === '1' ? ' on' : '') + '">' + b + '</span>').join('');
+          return '<div class="net-disk' + (kapot ? ' kapot' : '') + '"><span class="naam">' + namen[n] + (kapot ? ' · ' + t('kapot') : '') + '</span><div class="bitrow">' + bits + '</div></div>';
+        }).join('');
+        if (focus !== undefined) root.querySelector<HTMLElement>('[data-bit="' + focus + '"]')?.focus();
+      };
+      root.querySelector<HTMLElement>('[data-disks]')!.onclick = (e) => {
+        const b = (e.target as HTMLElement).closest<HTMLElement>('[data-bit]');
+        if (!b || ronde >= RAID_RONDES.length) return;
+        const i = +b.dataset.bit!; mijn = mijn.slice(0, i) + (mijn[i] === '1' ? '0' : '1') + mijn.slice(i + 1);
+        const r = RAID_RONDES[ronde], goed = [r.a, r.b, pariteit(r.a, r.b)][r.kapot], say = root.querySelector('[data-say]')!;
+        if (mijn === goed) {
+          ronde++; mijn = '0000';
+          say.textContent = ronde >= RAID_RONDES.length ? t('Alle drie hersteld. Met één controleschijf overleef je elke kapotte schijf.') : t('Hersteld. Nu is een andere schijf kapot.');
+          if (ronde >= RAID_RONDES.length) done();
+          draw(); return;
+        }
+        say.textContent = t('Op elke plek moet het aantal enen even zijn.');
+        draw(i);
+      };
+      draw();
+    },
+  },
+  uitval: orderWidget(UITVAL_STAPPEN, UITVAL_START, () => t('Goed: zo merkt niemand dat er een server kapotging.')),
+  negens: keuzeRondes(NEGEN_RONDES.length, (i) => w(NEGEN_RONDES[i].wat), (i) => uitUren(NEGEN_UREN, NEGEN_RONDES[i].pct, NEGEN_RONDES[i].twee), NEGEN_KEUZES, (v) => num(v) + t(' uur'), t('Reken het deel uit dat hij niet werkt, van 10 000 uur.'), (i) => t('Goed: ') + num(uitUren(NEGEN_UREN, NEGEN_RONDES[i].pct, NEGEN_RONDES[i].twee)) + t(' uur.'), t('Twee servers van twee negens halen samen vier negens.')),
+  verdelen: keuzeRondes(VERDEEL_RONDES.length, (i) => w(VERDEEL_RONDES[i].wat), (i) => serversNodig(VERDEEL_RONDES[i].vragen, PER_SERVER, VERDEEL_RONDES[i].reserve), VERDEEL_KEUZES, (v) => num(v), t('Deel het aantal vragen door 300.'), (i) => t('Goed: ') + serversNodig(VERDEEL_RONDES[i].vragen, PER_SERVER, VERDEEL_RONDES[i].reserve) + t(' servers.'), t('Met één extra kan er altijd een uitvallen.')),
+  dichtbij: twoWayWidget(DICHTBIJ_DINGEN, ['check', () => t('Kopie dichtbij')], ['x', () => t('Van de bron')], () => t('Alles goed. Wat voor iedereen hetzelfde is, kan dichtbij staan.')),
   nep: twoWayWidget(MESSAGES.map((m) => ({ what: m.what, yes: !m.fake })), ['check', () => t('Vertrouw ik')], ['x', () => t('Nep')], () => t('Alles goed. Bij twijfel: niet klikken.')),
 };
 

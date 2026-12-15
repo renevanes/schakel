@@ -1059,7 +1059,42 @@ const INT: Record<string, Art[]> = {
   ],
 };
 
-const CARDS: Record<string, Art[]> = { ...DIEP, ...NET, ...SEC, ...INT, ...AI, ...PC, ...REKEN, ...VERHAAL, ...AI_VERHAAL, ...AI_OMJEHEEN, ...AI_STAP_ART, ...VAK_ART, ...AI_VAK_ART, ...PAD_VERHAAL_ART, ...GESCHIEDENIS_ART, ...APPARATEN_ART, ...IDEEEN_ART, ...SOFTWARE_ART };
+/* Altijd aan (vijfde deel van Netwerk). */
+const schijf = (x: number, y: number, cls = 'part'): string => '<rect x="' + x + '" y="' + y + '" width="40" height="50" rx="4" class="' + cls + '"/><circle cx="' + (x + 20) + '" cy="' + (y + 22) + '" r="12" class="w fine"/><circle cx="' + (x + 20) + '" cy="' + (y + 22) + '" r="2" class="dot"/>';
+const bitjes = (x: number, y: number, bits: string): string => [...bits].map((b, i) => '<rect x="' + (x + i * 16) + '" y="' + y + '" width="13" height="16" rx="2" class="' + (b === '1' ? 'code' : 'paper') + '"/>').join('');
+const ALT: Record<string, Art[]> = {
+  'net-dubbel-bewaren': [
+    [['Elke dag gaat er wel een schijf kapot.', 'Every day some disk breaks.'], schijf(30, 34) + schijf(100, 34) + schijf(170, 34) + '<path d="M180 40l20 40M200 40l-20 40" class="sig hot"/>'],
+    [['Alles op twee schijven tegelijk.', 'Everything on two disks at once.'], doc(20, 30, 4) + '<path d="M72 50L110 36M72 70L110 84" class="arrow"/>' + schijf(120, 6) + schijf(120, 64)],
+    [['Het aantal enen is op elke plek even.', 'The number of ones is even at every position.'], bitjes(70, 20, '1011') + bitjes(70, 46, '0110') + bitjes(70, 72, '1101') + tx(40, 34, '1', 'mid small') + tx(40, 60, '2', 'mid small') + tx(40, 86, 'C', 'mid small')],
+    [['Eén kopie ergens anders.', 'One copy somewhere else.'], schijf(20, 34) + schijf(70, 34) + '<path d="M120 60H170" class="arrow dash"/>' + '<path d="M180 90V60L200 42L220 60V90Z" class="paper"/>'],
+  ],
+  'net-als-een-server-uitvalt': [
+    [['Elke paar seconden: ik leef nog.', 'Every few seconds: I am still alive.'], rek(30, 20) + '<path d="M80 60h20l8-20 10 40 8-20h30" class="sig"/>' + rek(170, 30, 5)],
+    [['De andere servers nemen het over.', 'The other servers take over.'], rek(20, 20) + '<path d="M30 30l20 50M50 30l-20 50" class="sig hot"/>' + '<path d="M70 60H110" class="arrow"/>' + rek(120, 20) + rek(170, 20)],
+    [['Met drie is er maar één meerderheid.', 'With three there is only one majority.'], rek(30, 30, 5) + rek(100, 30, 5) + rek(170, 30, 5) + '<path d="M70 50H100" class="sig"/><path d="M140 50H170" class="sig dash"/>'],
+    [['Oefenen met uitvallen.', 'Practising failures.'], rek(40, 20) + rek(100, 20) + rek(160, 20) + '<circle cx="120" cy="60" r="18" class="paper"/><path d="M120 48V60L128 66" class="w"/>'],
+  ],
+  'net-hoeveel-procent-altijd-aan': [
+    [['Elke negen erbij: tien keer korter uit.', 'Every extra nine: ten times shorter down.'], tx(60, 40, '99%', 'mid') + tx(60, 80, '99,99%', 'mid') + '<rect x="130" y="30" width="90" height="14" class="hot"/><rect x="130" y="70" width="9" height="14" class="hot"/>'],
+    [['Achter elkaar: alles moet werken.', 'In a row: everything has to work.'], rek(20, 30, 5) + '<path d="M60 60H90" class="w"/>' + rek(90, 30, 5) + '<path d="M130 60H160" class="w"/>' + rek(160, 30, 5)],
+    [['Naast elkaar: één is genoeg.', 'Side by side: one is enough.'], '<path d="M20 60H60M60 30V90M180 30V90M180 60H220" class="w"/>' + rek(100, 6, 3) + rek(100, 70, 3) + '<path d="M60 30H100M60 90H100M140 30H180M140 90H180" class="w"/>'],
+    [['Een belofte in een contract.', 'A promise in a contract.'], doc(90, 26, 5) + tx(170, 66, '99,9%', 'mid small')],
+  ],
+  'net-verdelen-over-veel-servers': [
+    [['De verdeler stuurt elke vraag door.', 'The distributor passes on every question.'], '<rect x="20" y="44" width="50" height="32" rx="6" class="code"/><path d="M70 60L150 24M70 60H150M70 60L150 96" class="arrow"/>' + rek(160, 4, 2) + rek(160, 46, 2) + rek(160, 88, 2)],
+    [['Breed in plaats van groot.', 'Wide instead of big.'], '<rect x="20" y="10" width="70" height="100" rx="4" class="part"/>' + rek(110, 40, 5) + rek(150, 40, 5) + rek(190, 40, 5)],
+    [['Drukte overdag, rustig ’s nachts.', 'Busy by day, quiet at night.'], '<path d="M20 100L60 80L100 40L140 30L180 70L220 95" class="sig"/><path d="M20 105H220" class="w fine"/>'],
+    [['Namen A tot M hier, N tot Z daar.', 'Names A to M here, N to Z there.'], rek(50, 30, 5) + rek(150, 30, 5) + tx(70, 104, 'A–M', 'mid small') + tx(170, 104, 'N–Z', 'mid small')],
+  ],
+  'net-een-kopie-dichtbij': [
+    [['Ver weg: elke vraag wacht.', 'Far away: every question waits.'], globe(40, 60, 22) + '<path d="M62 60Q120 20 178 60" class="sig dash"/>' + globe(200, 60, 22)],
+    [['Een kopie in een stad bij jou.', 'A copy in a city near you.'], rek(20, 30, 5) + '<path d="M70 60H120" class="sig dash"/>' + rek(130, 40, 3) + '<path d="M176 60H200" class="arrow"/>' + phone(214, 60, '')],
+    [['Je saldo komt van de bron.', 'Your balance comes from the source.'], phone(40, 60, '') + '<path d="M70 60H170" class="arrow"/>' + lock(190, 56)],
+    [['Eén keer over de zee, vaak dichtbij.', 'Once over the sea, often nearby.'], golfjes(0, 90) + '<path d="M30 70H110" class="sig"/>' + rek(120, 20, 5) + '<path d="M164 40L210 20M164 60H210M164 80L210 100" class="arrow"/>'],
+  ],
+};
+const CARDS: Record<string, Art[]> = { ...DIEP, ...NET, ...SEC, ...INT, ...ALT, ...AI, ...PC, ...REKEN, ...VERHAAL, ...AI_VERHAAL, ...AI_OMJEHEEN, ...AI_STAP_ART, ...VAK_ART, ...AI_VAK_ART, ...PAD_VERHAAL_ART, ...GESCHIEDENIS_ART, ...APPARATEN_ART, ...IDEEEN_ART, ...SOFTWARE_ART };
 /* Tekeningen bij de extra uitlegkaarten komen achter de tekeningen die de les al had. */
 for (const [slug, extra] of Object.entries(AI_VERDIEPING_ART)) CARDS[slug] = [...(CARDS[slug] ?? []), ...extra];
 export function lessonArt(slug: string, n: number): string {

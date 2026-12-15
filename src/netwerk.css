@@ -11,3 +11,10 @@
 .net-mem .cell { width: clamp(1.2rem, 6.5vw, 2rem); height: 2.2rem; display: grid; place-items: center; border: 2px solid var(--line, #ccd); border-radius: 6px; font-family: ui-monospace, monospace; font-weight: 700; }
 .net-mem .cell.admin { width: auto; min-width: 2.6rem; padding: 0 .25rem; border-style: dashed; margin-left: .4rem; font-size: .85em; }
 .net-mem .cell.admin.hit { border-color: #c0392b; color: #c0392b; border-style: solid; }
+.net-raid { display: grid; gap: .5rem; margin: .5rem 0; }
+.net-disk { display: flex; align-items: center; gap: .6rem; flex-wrap: wrap; padding: .4rem .5rem; border: 2px solid var(--line, #ccd); border-radius: 10px; }
+.net-disk.kapot { border-style: dashed; border-color: #c0392b; }
+.net-disk .naam { min-width: 6.5rem; font-weight: 700; font-size: .9em; }
+.net-disk .bitrow { flex-wrap: nowrap; gap: 4px; }
+.net-disk span.bit { display: inline-grid; place-items: center; width: 34px; height: 34px; border-radius: 6px; border: 2px solid var(--line, #ccd); font-family: ui-monospace, monospace; font-weight: 700; }
+.net-disk span.bit.on { background: var(--accent-soft, #fde68a); }
