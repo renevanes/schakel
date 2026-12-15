@@ -6,6 +6,9 @@
 
 /** Gewone woorden: gewoon Nederlands of Engels, of een samenstelling van woorden die al uitgelegd zijn. Kleine letters. */
 export const GEWOON: string[] = [
+  /* Hoe apparaten werken, deel Beeld (15 dec 2026). */
+  'dimmed',
+  'Krantenfoto’s', 'Newspaper', 'Tussenkleuren', 'adjustment', 'afdruk', 'afstelling', 'aftrekkende', 'aligns', 'areas', 'blindness', 'blurs', 'boogminuut', 'chequered', 'chroma', 'cornea', 'cosinustransformatie', 'cyaan', 'cyan', 'distinguishes', 'doffer', 'duller', 'egaal', 'expressed', 'fibres', 'focus', 'fotodiode', 'fovea', 'fringes', 'geblokt', 'gedimd', 'gek', 'glasses', 'grijze', 'halftoning', 'haren', 'headache', 'hoofdpijn', 'hoornvlies', 'in-betweens', 'inkjet', 'inks', 'inkten', 'inktprinter', 'interpolating', 'interpoleren', 'irregular', 'kleurenblindheid', 'kleurentelevisie', 'kleurgetallen', 'kleurmenging', 'kleurrandjes', 'kleursubsampling', 'kolomnummer', 'korrel', 'lastigst', 'lays', 'leesbril', 'magenta', 'merkten', 'nagebouwde', 'omrekening', 'ongerekend', 'ooghoek', 'oogzenuw', 'overlaps', 'overlapt', 'photodiode', 'picture', 'player', 'portretstand', 'rasteren', 'repairs', 'samensmelten', 'samentrekking', 'scheur', 'sluggish', 'smeared', 'speler', 'stilstaand', 'strepen', 'stroperig', 'subsampling', 'subtractive', 'tear', 'tegeltjes', 'tekenwerk', 'telefoonafstand', 'telefoonschermen', 'tiles', 'toevoegde', 'tussenbeelden', 'tussenbeeldjes', 'uitgedrukt', 'uitgesmeerd', 'unpacked', 'verlaat', 'vervaagt', 'vlek', 'wijde', 'zestientallig', 'zwart-witsignaal', 'zwart-wittoestellen',
   /* Hoe apparaten werken, deel Radio (15 dec 2026). */
   'trickier', 'tussenfrequentie', 'verbranden', 'verdraagt', 'verdrinkt', 'vergunning', 'versterkingsregeling', 'wanting', 'weerkaatsing', 'weersatellieten', 'weggedrukt', 'wereldwijd', 'worldwide', 'zendamateurs', 'zendantenne', 'zendkracht', 'zendmasten', 'zijband', 'zijbanden',
   'Verkeersinformatie', 'aanlevert', 'aantrekken', 'afterglow', 'aim', 'amateurs', 'aviation', 'batterijradio', 'beurshandelaren', 'borders', 'charged', 'collapses', 'constellatie', 'constellation', 'dampens', 'decimeter', 'decimetres', 'disaster', 'draadring', 'draaggolfjes', 'draaicondensator', 'drowns', 'drukke', 'extremely', 'fijn', 'filtert', 'fishing', 'gevoeliger', 'heen-en-weerstroom', 'heuvels', 'hills', 'him', 'hulpdiensten', 'hulpdraaggolf', 'inzakt', 'ionosfeer', 'ionosphere', 'klotsen', 'kwaliteitsfactor', 'ladingsruimte', 'lampposts', 'listener', 'listeners', 'logarithmic', 'logaritmische', 'luchtvaart', 'luisteraar', 'luisteraars', 'magneetveld', 'malen', 'masten', 'masts', 'meedraagt', 'molecule', 'molecuul', 'mono', 'monoradio', 'nagloeien', 'navigatiesysteem', 'noodverkeer', 'oerknal', 'ontvangstantenne', 'opneemt', 'overlap', 'plots', 'prefers', 'quietest', 'radiosignaal', 'rampen', 'richten', 'robotwagen', 'rustigste', 'sideband', 'sidebands', 'signaal-ruisverhouding', 'sloshing', 'stereoradio', 'terugspeelt', 'tienduizend', 'tientjes', 'tolerates', 'traders', 'transmitting',
@@ -124,6 +127,7 @@ export const GEWOON: string[] = [
  * Die leggen niets uit en hoeven dus geen begrip te zijn.
  */
 export const NAMEN: string[] = [
+  'Bayer', 'Bayer-patroon', 'TVs', 'AV1',
   'Maxwell', 'Clerk', 'James', 'Heinrich', 'Noorwegen', 'Norway',
   'QuTech', 'TNO', 'Hadamard', 'Hadamard-poort', 'Nvidia', 'Peter', 'Shor', 'Trumpf', 'Zeiss', 'Duitsland', 'Germany',
   'CD',

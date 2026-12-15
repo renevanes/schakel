@@ -3,14 +3,15 @@
  * Teksten en gegevens staan in content/apparaten-lessen.ts, de rekenregels in apparaten-core.ts.
  * Geluid maken gebeurt met de geluidskaart van de browser zelf (Web Audio): niets van buiten, werkt ook zonder internet.
  */
-import { AFSTEM_SPOEL, AFSTEM_ZENDERS, AMFM_RONDES, ANTENNE_GOLVEN, ANTENNE_KEUZES, HOOG_LAAG, KLIF_KM, LUCHT_GOLVEN, ONTVANGER_BLOKKEN, APP_CHAPTER, APP_LESSONS, BITS_GRENS, DAC_RIJ, KLANK_DOELEN, MEET_KEUZES, MEET_TONEN, MP3_DELEN, ONWEER_SECONDEN, OOR_GELUIDEN, STREAM_AANVOER, TOON_DOELEN, VERSTERKER } from './content/apparaten-lessen';
-import { DAC_WAARDEN, afstemFreq, antenneLengte, digitaalKwaliteit, fmKwaliteit, gevonden, modulatiePad, ontvangst, afgeplat, afronden, besteVersterking, dacGetal, dacVolt, golfPad, grootsteFout, haperingen, heenEnWeer, isToon, klankPad, kleinsteBits, kleinsteVoorraad, laagsteMeetsnelheid, onweerKm, oorVeilig, schuifNaarHz, stapjesPad, uitTop, vangtToon, versterkerPad, zelfdeKlank, zelfdeToon } from './apparaten-core';
+import { CAMERA_STAPPEN, RGB_DOELEN, SCHERP_KEUZES, SCHERP_SCHERM, STAAF_KEGEL, VIDEO_PAREN, AFSTEM_SPOEL, AFSTEM_ZENDERS, AMFM_RONDES, ANTENNE_GOLVEN, ANTENNE_KEUZES, HOOG_LAAG, KLIF_KM, LUCHT_GOLVEN, ONTVANGER_BLOKKEN, APP_CHAPTER, APP_LESSONS, BITS_GRENS, DAC_RIJ, KLANK_DOELEN, MEET_KEUZES, MEET_TONEN, MP3_DELEN, ONWEER_SECONDEN, OOR_GELUIDEN, STREAM_AANVOER, TOON_DOELEN, VERSTERKER } from './content/apparaten-lessen';
+import { beeldje, oogPuntje, scherpKeuze, verschil, zelfdeKleur, DAC_WAARDEN, afstemFreq, antenneLengte, digitaalKwaliteit, fmKwaliteit, gevonden, modulatiePad, ontvangst, afgeplat, afronden, besteVersterking, dacGetal, dacVolt, golfPad, grootsteFout, haperingen, heenEnWeer, isToon, klankPad, kleinsteBits, kleinsteVoorraad, laagsteMeetsnelheid, onweerKm, oorVeilig, schuifNaarHz, stapjesPad, uitTop, vangtToon, versterkerPad, zelfdeKlank, zelfdeToon } from './apparaten-core';
 import { renderKijkLesson, type KijkSet, type Widget } from './pc';
 import { orderWidget, twoWayWidget } from './kijk-widgets';
 import { icon } from './icons';
 import { lang, t } from './i18n';
 import './apparaten.css';
 
+const w = (x: readonly [string, string]): string => (lang === 'en' ? x[1] : x[0]);
 const num = (n: number, d = 0): string => n.toLocaleString(lang === 'en' ? 'en-GB' : 'nl-NL', { maximumFractionDigits: d, minimumFractionDigits: d });
 
 /** Speel een korte toon af. sterktes zijn de grondtoon en de boventonen; vorm 'square' geeft een blokgolf. */
@@ -412,9 +413,112 @@ const klif: Widget = {
 /** Les Wifi, bluetooth en 5G: hoog of laag? */
 const hoogLaag = twoWayWidget(HOOG_LAAG.map((x) => ({ what: x.what, yes: x.hoog })), ['up', () => t('Hoog')], ['down', () => t('Laag')], () => t('Alles goed. Laag gaat ver en door muren, hoog draagt veel bits dichtbij.'));
 
+/** Les Hoe je oog ziet: staafjes of kegeltjes? */
+const staafKegel = twoWayWidget(STAAF_KEGEL.map((x) => ({ what: x.what, yes: x.staaf })), ['moon', () => t('Staafjes')], ['eye', () => t('Kegeltjes')], () => t('Alles goed. Staafjes voor donker en de ooghoek, kegeltjes voor kleur en scherpe details.'));
+
+/** Les Pixels en scherpte: kies het kleinste aantal pixels dat scherp genoeg is. */
+const scherpGenoeg: Widget = {
+  html: () => '<div data-scope></div><label class="field pc-range"><span>' + t('Pixels in de breedte') + ' <b data-nv></b></span><input type="range" min="0" max="' + (SCHERP_KEUZES.length - 1) + '" step="1" value="0" data-n></label><p class="pc-big" data-say role="status"></p>',
+  mount: (root, done) => {
+    const n = root.querySelector<HTMLInputElement>('[data-n]')!, { breedte, afstand } = SCHERP_SCHERM, beste = scherpKeuze(breedte, afstand, SCHERP_KEUZES), oog = oogPuntje(afstand);
+    const draw = () => {
+      const px = SCHERP_KEUZES[+n.value], maat = breedte / px, cel = Math.max(2, 120 * (90 / px) / 4);
+      // Een cirkel, getekend met vakjes zo groot als de pixels ten opzichte van wat je oog nog ziet.
+      let vakjes = '';
+      for (let y = 0; y < 120; y += cel) for (let x = 0; x < 300; x += cel) { const cx = x + cel / 2 - 150, cy = y + cel / 2 - 60; if (cx * cx + cy * cy < 55 * 55) vakjes += '<rect x="' + x.toFixed(1) + '" y="' + y.toFixed(1) + '" width="' + (cel + 0.3).toFixed(1) + '" height="' + (cel + 0.3).toFixed(1) + '" class="pix"/>'; }
+      root.querySelector('[data-scope]')!.innerHTML = '<svg class="app-scope" viewBox="0 0 300 120" aria-hidden="true">' + vakjes + '</svg>';
+      root.querySelector('[data-nv]')!.textContent = num(px);
+      const say = root.querySelector('[data-say]')!;
+      say.textContent = t('Eén pixel is ') + num(maat, 2) + t(' mm; je oog ziet op 30 cm puntjes van ') + num(oog, 2) + t(' mm los.') + ' ' + (maat > oog ? t('Je ziet de puntjes nog.') : px === beste ? t('Scherp genoeg, met zo weinig mogelijk pixels.') : t('Scherp, maar het kan met minder.'));
+      if (px === beste) done();
+    };
+    n.oninput = draw; draw();
+  },
+};
+
+/** Les Kleur uit rood, groen en blauw: meng de gevraagde kleur. */
+const rgbMengen: Widget = {
+  html: () => '<div class="app-swatch" aria-hidden="true"><span data-doel></span><span data-mijn></span></div><p class="pc-big" data-q role="status"></p>' + [t('Rood'), t('Groen'), t('Blauw')].map((n, i) => '<label class="field pc-range"><span>' + n + ' <b data-kv="' + i + '"></b></span><input type="range" min="0" max="255" step="51" value="0" data-k="' + i + '"></label>').join('') + '<p data-say role="status"></p>',
+  mount: (root, done) => {
+    let doel = 0;
+    const inputs = [...root.querySelectorAll<HTMLInputElement>('[data-k]')], waarden = () => inputs.map((x) => +x.value);
+    const draw = () => {
+      const d = RGB_DOELEN[Math.min(doel, RGB_DOELEN.length - 1)], m = waarden();
+      root.querySelector<HTMLElement>('[data-doel]')!.style.background = 'rgb(' + d.rgb.join(',') + ')';
+      root.querySelector<HTMLElement>('[data-mijn]')!.style.background = 'rgb(' + m.join(',') + ')';
+      inputs.forEach((x, i) => { root.querySelector('[data-kv="' + i + '"]')!.textContent = x.value; });
+      root.querySelector('[data-q]')!.textContent = doel >= RGB_DOELEN.length ? '' : t('Kleur ') + (doel + 1) + t(' van ') + RGB_DOELEN.length + ': ' + w(d.naam);
+      const say = root.querySelector('[data-say]')!;
+      if (doel >= RGB_DOELEN.length) { say.textContent = t('Alle drie gemengd. Drie lampjes, drie getallen, elke kleur.'); return; }
+      if (zelfdeKleur(m, d.rgb)) {
+        doel++;
+        if (doel >= RGB_DOELEN.length) { done(); draw(); return; }
+        say.textContent = t('Precies. Hier is de volgende kleur.'); draw();
+      } else say.textContent = t('Links de gevraagde kleur, rechts jouw mengsel.');
+    };
+    inputs.forEach((x) => { x.oninput = draw; });
+    draw();
+  },
+};
+
+/** Les Beweging uit beeldjes: een stuiterende bal met een instelbaar aantal beeldjes per seconde. */
+const beeldjes: Widget = {
+  html: () => '<div data-scope></div><label class="field pc-range"><span>' + t('Beeldjes per seconde') + ' <b data-fv></b></span><input type="range" min="2" max="60" step="1" value="4" data-f></label><p class="pc-big" data-say role="status"></p>',
+  mount: (root, done) => {
+    const f = root.querySelector<HTMLInputElement>('[data-f]')!, scope = root.querySelector('[data-scope]')!;
+    scope.innerHTML = '<svg class="app-scope" viewBox="0 0 300 120" aria-hidden="true"><path d="M0 110H300" class="as"/><circle r="10" cx="20" cy="100" class="bal" data-bal/></svg>';
+    const bal = scope.querySelector('[data-bal]')!, start = performance.now();
+    let traag = false, vlot = false, timer = 0;
+    const zet = () => {
+      if (!root.isConnected) { clearInterval(timer); return; }
+      const tt = ((performance.now() - start) / 1000) % 2, x = 20 + tt * 130, y = 100 - 80 * Math.abs(Math.sin(tt * Math.PI * 1.5));
+      bal.setAttribute('cx', x.toFixed(1)); bal.setAttribute('cy', y.toFixed(1));
+    };
+    const draw = () => {
+      const fps = +f.value;
+      clearInterval(timer); timer = window.setInterval(zet, 1000 / fps); zet();
+      root.querySelector('[data-fv]')!.textContent = String(fps);
+      if (fps < 10) traag = true;
+      if (fps >= 24) vlot = true;
+      root.querySelector('[data-say]')!.textContent = fps < 10 ? t('Je ziet losse plaatjes: de bal springt.') : fps < 24 ? t('Beweging, maar schokkerig.') : t('Vloeiend: je hersenen vullen de beweging in.');
+      if (traag && vlot) done();
+    };
+    f.oninput = draw; draw();
+  },
+};
+
+/** Les Een camera van binnen: zet de stappen op volgorde. */
+const cameraKeten = orderWidget(CAMERA_STAPPEN, [2, 4, 0, 5, 1, 3], () => t('Goed: van licht via lading en getallen tot een foto.'));
+
+/** Les Beeld kleiner maken: tel de vakjes die veranderen. */
+const videoVerschil: Widget = {
+  html: () => '<div data-scope></div><p class="pc-big" data-q role="status"></p><div class="row" data-opts role="group" aria-label="' + t('Aantal veranderde vakjes') + '"></div><p data-say role="status"></p>',
+  mount: (root, done) => {
+    let ronde = 0;
+    const raster = (cellen: string[], x0: number) => cellen.map((c, i) => '<rect x="' + (x0 + (i % 8) * 14) + '" y="' + (4 + Math.floor(i / 8) * 14) + '" width="13" height="13" class="v-' + c + '"/>').join('');
+    const draw = () => {
+      const p = VIDEO_PAREN[Math.min(ronde, VIDEO_PAREN.length - 1)];
+      root.querySelector('[data-scope]')!.innerHTML = '<svg class="app-scope" viewBox="0 0 300 120" aria-hidden="true">' + raster(beeldje(p.a), 14) + '<path d="M134 60H164M157 53L165 60L157 67" class="pijl"/>' + raster(beeldje(p.b), 174) + '</svg>';
+      root.querySelector('[data-q]')!.textContent = ronde >= VIDEO_PAREN.length ? '' : t('Paar ') + (ronde + 1) + t(' van ') + VIDEO_PAREN.length;
+      root.querySelector('[data-opts]')!.innerHTML = ronde >= VIDEO_PAREN.length ? '' : [0, 4, 8, 64].map((n) => '<button type="button" class="chip" data-n="' + n + '">' + n + '</button>').join('');
+    };
+    root.querySelector<HTMLElement>('[data-opts]')!.onclick = (e) => {
+      const b = (e.target as HTMLElement).closest<HTMLElement>('[data-n]');
+      if (!b) return;
+      const p = VIDEO_PAREN[ronde], goed = verschil(beeldje(p.a), beeldje(p.b)), say = root.querySelector('[data-say]')!;
+      if (+b.dataset.n! !== goed) { say.textContent = t('Tel nog eens: een vakje telt als het in het tweede beeldje anders is dan in het eerste.'); return; }
+      ronde++;
+      if (ronde >= VIDEO_PAREN.length) { say.textContent = t('Alle vier goed. Hoe minder er verandert, hoe minder de video hoeft te sturen.'); done(); }
+      else say.textContent = goed === 0 ? t('Goed: niets veranderd, dus niets te sturen.') : t('Goed: alleen die vakjes gaan opnieuw.');
+      draw();
+    };
+    draw();
+  },
+};
+
 const APP_SET: KijkSet = {
-  lessons: APP_LESSONS, chapter: APP_CHAPTER, home: '#pad-apparaten', widgets: { onweer, toon, oorVeilig: oorVeiligW, spreekspoel, knipperToon, klankkleur, versterker, meetsnelheid, bitsPerMeting, dacTrap, mp3, buffer, luchtNodig, antenne, amFm, afstemmen, ontvangerKeten, klif, hoogLaag },
+  lessons: APP_LESSONS, chapter: APP_CHAPTER, home: '#pad-apparaten', widgets: { onweer, toon, oorVeilig: oorVeiligW, spreekspoel, knipperToon, klankkleur, versterker, meetsnelheid, bitsPerMeting, dacTrap, mp3, buffer, luchtNodig, antenne, amFm, afstemmen, ontvangerKeten, klif, hoogLaag, staafKegel, scherpGenoeg, rgbMengen, beeldjes, cameraKeten, videoVerschil },
   cover: () => '',
-  end: t('Je weet nu hoe geluid ontstaat, hoe het getallen wordt en hoe het als radiogolf door de lucht reist.'),
+  end: t('Je weet nu hoe geluid en beeld getallen worden en hoe ze als radiogolf door de lucht reizen.'),
 };
 export const renderAppLesson = (slug: string): void => renderKijkLesson(APP_SET, slug);

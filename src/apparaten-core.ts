@@ -128,3 +128,20 @@ export function modulatiePad(soort: 'AM' | 'FM', w = 300, h = 100, draag = 24, g
 /** Digitale radio tegen FM: hoe goed klinkt het (0 tot 1) op km kilometer van de zender. */
 export const fmKwaliteit = (km: number): number => Math.max(0, 1 - km / 60);
 export const digitaalKwaliteit = (km: number, klif: number): number => (km < klif ? 1 : 0);
+
+/* ---------------------------------------------------------------- Deel 4: Beeld */
+/** Het kleinste puntje (mm) dat je oog op een afstand (mm) nog los ziet: één boogminuut. */
+export const oogPuntje = (afstand: number): number => afstand * Math.tan(Math.PI / 180 / 60);
+/** Hoeveel pixels er in de breedte nodig zijn voordat je oog de puntjes niet meer los ziet. */
+export const nodigePixels = (breedte: number, afstand: number): number => Math.ceil(breedte / oogPuntje(afstand));
+/** Het kleinste aantal uit de keuzes dat scherp genoeg is. */
+export const scherpKeuze = (breedte: number, afstand: number, keuzes: number[]): number => Math.min(...keuzes.filter((n) => n >= nodigePixels(breedte, afstand)));
+export const zelfdeKleur = (a: number[], b: number[]): boolean => a.every((x, i) => x === b[i]);
+/** Een beeldje van 8 bij 8: elk vakje is 'bal' of achtergrond, en alles is lichter als de lamp aan is. */
+export function beeldje(bal: [number, number, boolean]): string[] {
+  const [k, r, lamp] = bal, uit: string[] = [];
+  for (let y = 0; y < 8; y++) for (let x = 0; x < 8; x++) uit.push((x >= k && x < k + 2 && y >= r && y < r + 2 ? 'bal' : 'grond') + (lamp ? '-licht' : ''));
+  return uit;
+}
+/** Hoeveel vakjes verschillen tussen twee beeldjes: die moeten opnieuw verstuurd worden. */
+export const verschil = (a: string[], b: string[]): number => a.filter((v, i) => v !== b[i]).length;

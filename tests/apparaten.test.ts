@@ -1,8 +1,8 @@
 import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
-import { AFSTEM_SPOEL, AFSTEM_ZENDERS, ANTENNE_GOLVEN, ANTENNE_KEUZES, HOOG_LAAG, KLIF_KM, LUCHT_GOLVEN, ONTVANGER_BLOKKEN, APP_CHAPTER_ID, APP_LESSONS, APP_PARTS, BITS_GRENS, DAC_RIJ, MEET_KEUZES, MEET_TONEN, MP3_DELEN, STREAM_AANVOER, KLANK_DOELEN, OOR_GELUIDEN, ONWEER_SECONDEN, TOON_DOELEN, VERSTERKER } from '../src/content/apparaten-lessen';
+import { CAMERA_STAPPEN, RGB_DOELEN, SCHERP_KEUZES, SCHERP_SCHERM, STAAF_KEGEL, VIDEO_PAREN, AFSTEM_SPOEL, AFSTEM_ZENDERS, ANTENNE_GOLVEN, ANTENNE_KEUZES, HOOG_LAAG, KLIF_KM, LUCHT_GOLVEN, ONTVANGER_BLOKKEN, APP_CHAPTER_ID, APP_LESSONS, APP_PARTS, BITS_GRENS, DAC_RIJ, MEET_KEUZES, MEET_TONEN, MP3_DELEN, STREAM_AANVOER, KLANK_DOELEN, OOR_GELUIDEN, ONWEER_SECONDEN, TOON_DOELEN, VERSTERKER } from '../src/content/apparaten-lessen';
 import { PAD_VERHAAL_IDS } from '../src/content/pad-verhaal';
-import { afstemFreq, antenneLengte, digitaalKwaliteit, fmKwaliteit, gevonden, golflengte, DAC_WAARDEN, dacGetal, dacVolt, grootsteFout, haperingen, kleinsteBits, kleinsteVoorraad, laagsteMeetsnelheid, vangtToon, afronden, besteVersterking, afgeplat, isToon, onweerKm, oorVeilig, schuifNaarHz, uitTop, veiligeUren, zelfdeKlank, zelfdeToon } from '../src/apparaten-core';
+import { beeldje, nodigePixels, oogPuntje, scherpKeuze, verschil, afstemFreq, antenneLengte, digitaalKwaliteit, fmKwaliteit, gevonden, golflengte, DAC_WAARDEN, dacGetal, dacVolt, grootsteFout, haperingen, kleinsteBits, kleinsteVoorraad, laagsteMeetsnelheid, vangtToon, afronden, besteVersterking, afgeplat, isToon, onweerKm, oorVeilig, schuifNaarHz, uitTop, veiligeUren, zelfdeKlank, zelfdeToon } from '../src/apparaten-core';
 import { PATHS } from '../src/paths';
 
 describe('pad Hoe apparaten werken', () => {
@@ -98,5 +98,15 @@ describe('pad Hoe apparaten werken', () => {
     expect(fmKwaliteit(KLIF_KM)).toBeGreaterThan(0);
     expect(ONTVANGER_BLOKKEN).toHaveLength(6);
     for (const lijst of [LUCHT_GOLVEN.map((g) => g.lucht), HOOG_LAAG.map((g) => g.hoog)]) expect(lijst.includes(true) && lijst.includes(false)).toBe(true);
+  });
+
+  it('rekent beeld goed uit', () => {
+    expect(oogPuntje(300)).toBeCloseTo(0.0873, 3);
+    expect(nodigePixels(70, 300)).toBe(803);
+    expect(scherpKeuze(SCHERP_SCHERM.breedte, SCHERP_SCHERM.afstand, SCHERP_KEUZES)).toBe(1440);
+    for (const d of RGB_DOELEN) for (const v of d.rgb) expect(v % 51).toBe(0);
+    expect(VIDEO_PAREN.map((p) => verschil(beeldje(p.a), beeldje(p.b)))).toEqual([8, 0, 4, 64]);
+    expect(CAMERA_STAPPEN).toHaveLength(6);
+    expect(STAAF_KEGEL.some((x) => x.staaf) && STAAF_KEGEL.some((x) => !x.staaf)).toBe(true);
   });
 });
