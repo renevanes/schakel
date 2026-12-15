@@ -669,7 +669,7 @@ const raw: RawLesson[] = [
     names: ['flipflop', 'bit', 'klok'],
     deeper: [
       { level: 1, h: 'Vakjes naast elkaar', p: 'In dit blokje zitten twee vakjes; je gebruikt er één. Een rij vakjes die samen een getal bewaren heet een register. Het geheugen van je telefoon bestaat uit miljarden vakjes.' },
-      { level: 2, h: 'Op de flank', p: 'Het vakje neemt D over op de stijgende flank van de klok: de overgang van 0 naar 1. Sluit je de tikker uit de vorige les aan op pin 3 in plaats van de knop, dan bewaart het vakje bij elke tik opnieuw.' },
+      { level: 2, h: 'Op de flank', p: 'Het vakje neemt D over op de stijgende flank van de klok: de overgang van 0 naar 1. Sluit je de tikker uit De tikker aan op pin 3 in plaats van de knop, dan bewaart het vakje bij elke tik opnieuw.' },
       { level: 2, h: 'Pinbezetting 74HC74', p: 'Links van boven naar beneden: 1 wissen, 2 D, 3 klok, 4 zetten, 5 Q, 6 Q omgekeerd, 7 min. Rechts zit het tweede vakje, met plus op pin 14. Wissen en zetten werken op een 0; daarom staan ze hier vast op plus.' },
       { level: 2, h: 'Voor de echte bouwer', p: 'Een drukknop dendert: hij maakt in een paar milliseconden meerdere keren contact. Hier is dat onschadelijk, want het vakje bewaart dan een paar keer dezelfde keuze.' },
     ],
@@ -941,7 +941,7 @@ const raw: RawLesson[] = [
       { level: 1, h: 'Naast elkaar of achter elkaar', p: 'Bij het alarm stonden de stroomdeurtjes achter elkaar: ze moesten allebei open zijn. Hier staan ze naast elkaar: één open deurtje is genoeg. Dat kleine verschil maakt een andere poort.' },
       { level: 2, h: 'Ook met NOF (NOR) kun je alles bouwen', p: 'Net als met NEN (NAND) kun je met alleen NOF-poorten (NOR) elke andere poort maken. De computer van de eerste maanlanding was helemaal van NOF-poorten gebouwd.' },
     ],
-    challenge: 'Zet de omkeerder uit de vorige les achter dit lampje. Wat voor poort heb je dan?',
+    challenge: 'Zet de omkeerder uit De omkeerder achter dit lampje. Wat voor poort heb je dan?',
     coach: 'Maak een tabel met vier regels: niemand, alleen A, alleen B, allebei. Laat je kind elke regel testen en invullen.',
     parts: [['bb', 1], ['npn', 2], ['btn', 2], ['led', 1], ['res', 1], ['wire', 1], ['pwr', 1]],
     checks: [{ same: [['c9', 'h9']], links: [['b4', 'c10', 'res', 10000], ['i15', 'h10', 'res', 10000]] }],

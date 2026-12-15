@@ -1,0 +1,148 @@
+/**
+ * Routes (plan invalshoeken, keuzes Rene 15 dec 2026): een route zet lessen uit alle paden op een rij, vanuit één invalshoek.
+ * Een les heeft één thuis (het pad waar hij staat); een route verwijst er alleen naar. Voortgang hoort bij de les, dus telt overal mee.
+ *
+ * Elke les in een route heeft een maat: kort (Kennismaken), volledig of vak. Kies je Volledig, dan zie je ook alle lessen van Kennismaken;
+ * kies je Vak, dan alles. Een hoofdstuk zonder lessen in de gekozen maat valt weg.
+ *
+ * Teksten in het Nederlands met de Engelse vertaling erbij, zoals in pad-programma.ts. tests/leerroutes.test.ts kijkt na dat elke les bestaat,
+ * dat elk hoofdstuk lessen heeft in Kennismaken of Volledig, en dat een les in een route niet naar een eerdere les verwijst zonder hem te noemen.
+ */
+import type { PathKey } from '../paths';
+
+export type Maat = 'kort' | 'volledig' | 'vak';
+export const MATEN: Maat[] = ['kort', 'volledig', 'vak'];
+type Words = readonly [nl: string, en: string];
+
+export interface RouteChapter {
+  id: string;
+  title: Words;
+  sub: Words;
+  /** De leerdoelvraag: waar dit hoofdstuk een antwoord op geeft. Over de inhoud, nooit over de route zelf. */
+  vraag: Words;
+  /** Wat je aan het eind begrijpt. Rustig, geen toets. */
+  eind: Words;
+  lessen: (readonly [slug: string, maat: Maat])[];
+}
+
+export interface LeerRoute {
+  key: string;
+  title: Words;
+  /** De vraag waar de route mee begint, op Start. */
+  vraag: Words;
+  /** Het leerdoel bovenaan de routepagina. */
+  doel: Words;
+  icon: string;
+  /** Kleur en plaatje: die van het pad waar de route het dichtst bij ligt. */
+  kleur: PathKey;
+  chapters: RouteChapter[];
+}
+
+export const LEER_ROUTES: LeerRoute[] = [
+  {
+    key: 'ai-van-chip-tot-chatbot', icon: 'brain', kleur: 'ai',
+    title: ['AI van chip tot chatbot', 'AI from chip to chatbot'],
+    vraag: ['Waarop rekent een AI, en hoe leert hij?', 'What does an AI calculate on, and how does it learn?'],
+    doel: ['Je begrijpt hoe AI leert én waar hij op rekent: van één schakelaar tot een hal vol grafische kaarten.', 'You understand how AI learns and what it calculates on: from one switch to a hall full of graphics cards.'],
+    chapters: [
+      {
+        id: 'verhaal', title: ['Het verhaal', 'The story'], sub: ['Van schakelaar tot slimme machine', 'From switch to smart machine'],
+        vraag: ['Hoe kan een machine van alleen aan en uit iets leren?', 'How can a machine made of only on and off learn something?'],
+        eind: ['Je weet dat AI rekent met heel veel kleine schakelaars.', 'You know that AI calculates with a great many tiny switches.'],
+        lessen: [['ai-verhaal-overal', 'kort'], ['verhaal-schakelaartjes', 'kort'], ['ai-verhaal-van-schakelaar-tot-neuron', 'kort'], ['ai-verhaal-van-schaakcomputer-tot-chatbot', 'volledig']],
+      },
+      {
+        id: 'rekenen', title: ['Rekenen met schakelaars', 'Calculating with switches'], sub: ['Getallen, plus en keer met lampjes', 'Numbers, plus and times with lights'],
+        vraag: ['Hoe telt en vermenigvuldigt een computer met aan en uit?', 'How does a computer add and multiply with on and off?'],
+        eind: ['Je ziet hoe een rij lampjes een getal is en hoe keer uit optellen bestaat.', 'You see how a row of lights is a number and how times is made of adding.'],
+        lessen: [['reken-schakelaar-en-lampje', 'volledig'], ['reken-lampjes-zijn-getallen', 'kort'], ['reken-optellen', 'volledig'], ['reken-keer', 'kort']],
+      },
+      {
+        id: 'leren', title: ['Leren van voorbeelden', 'Learning from examples'], sub: ['Van model tot neuron', 'From model to neuron'],
+        vraag: ['Hoe leert een neuron van voorbeelden?', 'How does a neuron learn from examples?'],
+        eind: ['Je rekent een neuron na en ziet hoe gewichten bij elke fout een beetje verschuiven.', 'You work out a neuron and see how weights shift a little with every mistake.'],
+        lessen: [['ai-wat-is-ai', 'volledig'], ['ai-wat-is-een-model', 'kort'], ['ai-oefenen-en-toetsen', 'volledig'], ['ai-dichtstbijzijnde-buur', 'volledig'], ['ai-waarom-neuronen', 'volledig'],
+          ['ai-wat-is-een-gewicht', 'kort'], ['ai-een-neuron', 'kort'], ['het-neuron', 'volledig'], ['ai-reken-een-neuron-na', 'volledig'], ['ai-leren-van-voorbeelden', 'kort'], ['ai-een-leerstap-van-dichtbij', 'volledig'], ['het-neuron-met-stroomremmen', 'vak']],
+      },
+      {
+        id: 'beelden', title: ['Netwerken, beeld en geluid', 'Networks, pictures and sound'], sub: ['Lagen van neuronen die zien en horen', 'Layers of neurons that see and hear'],
+        vraag: ['Hoe herkent een netwerk een plaatje of een stem?', 'How does a network recognise a picture or a voice?'],
+        eind: ['Je begrijpt dat beeld en geluid voor een AI rijen getallen zijn.', 'You understand that pictures and sound are rows of numbers to an AI.'],
+        lessen: [['ai-lagen-van-neuronen', 'kort'], ['ai-een-plaatje-is-getallen', 'kort'], ['ai-plaatjes-herkennen', 'volledig'], ['ai-een-cijferherkenner', 'volledig'], ['verhaal-apparaten-van-golf-naar-getallen', 'volledig'], ['ai-hoe-je-telefoon-je-verstaat', 'volledig'],
+          ['ai-een-filter-dat-schuift', 'vak']],
+      },
+      {
+        id: 'taal', title: ['Taal', 'Language'], sub: ['Van stukjes tekst tot een antwoord', 'From pieces of text to an answer'],
+        vraag: ['Hoe kiest een chatbot zijn volgende woord?', 'How does a chatbot choose its next word?'],
+        eind: ['Je weet waarom een chatbot soms iets verzint en hoe je een antwoord controleert.', 'You know why a chatbot sometimes makes things up and how to check an answer.'],
+        lessen: [['ai-tekst-in-stukjes', 'volledig'], ['ai-woorden-als-plekken', 'volledig'], ['ai-een-taalmodel', 'kort'], ['ai-een-antwoord-woord-voor-woord', 'kort'], ['ai-geheugen-en-verzinnen', 'volledig'], ['ai-een-antwoord-controleren', 'volledig'],
+          ['ai-aandacht', 'vak'], ['ai-het-transformerblok', 'vak']],
+      },
+      {
+        id: 'hardware', title: ['Waar AI rekent', 'Where AI calculates'], sub: ['Grafische kaarten, AI-chips en stroom', 'Graphics cards, AI chips and power'],
+        vraag: ['Waarom rekent AI op grafische kaarten, en wat kost dat aan stroom?', 'Why does AI calculate on graphics cards, and what does that cost in power?'],
+        eind: ['Je begrijpt waarom AI zoveel chips, stroom en koeling nodig heeft.', 'You understand why AI needs so many chips, so much power and cooling.'],
+        lessen: [['pc-scherm-en-videokaart', 'volledig'], ['ai-rijen-getallen-en-videokaarten', 'volledig'], ['toekomst-chips-voor-ai', 'kort'], ['ai-waar-rekent-ai', 'kort'], ['ai-hoe-groot-is-een-model', 'volledig'], ['pc-voeding-en-warmte', 'volledig'],
+          ['ai-vak-zuinig-rekenen', 'vak']],
+      },
+      {
+        id: 'veilig', title: ['Eerlijk en veilig', 'Fair and safe'], sub: ['Wat AI goed en fout kan doen', 'What AI can do well and wrong'],
+        vraag: ['Wanneer kun je een AI vertrouwen?', 'When can you trust an AI?'],
+        eind: ['Je kijkt kritisch naar wat een AI zegt en doet.', 'You look critically at what an AI says and does.'],
+        lessen: [['ai-eerlijk-voor-iedereen', 'volledig'], ['ai-assistenten-die-zelf-doen', 'volledig'], ['ai-slim-en-veilig', 'kort']],
+      },
+      {
+        id: 'vak', title: ['De wiskunde eronder', 'The maths underneath'], sub: ['Op Technisch niveau', 'At Technical level'],
+        vraag: ['Hoe reken je leren en aandacht precies uit?', 'How do you work out learning and attention exactly?'],
+        eind: ['Je rekent zelf een leerstap en aandacht uit.', 'You work out a learning step and attention yourself.'],
+        lessen: [['ai-vak-rekenen-met-rijen-en-tabellen', 'vak'], ['ai-vak-helling-en-leren', 'vak'], ['ai-vak-kansen-en-verlies', 'vak'], ['ai-vak-terugrekenen-door-lagen', 'vak'], ['ai-vak-aandacht-uitgerekend', 'vak'], ['ai-vak-evalueren', 'vak']],
+      },
+    ],
+  },
+  {
+    key: 'computerwetenschap', icon: 'computer', kleur: 'computer',
+    title: ['Computerwetenschap', 'Computer science'],
+    vraag: ['Wat kan een computer uitrekenen, en wat niet?', 'What can a computer work out, and what not?'],
+    doel: ['Je begrijpt de ideeën onder elke computer: informatie in bits, logica, een machine die stappen volgt en de grens van wat uit te rekenen is.', 'You understand the ideas under every computer: information in bits, logic, a machine that follows steps and the limit of what can be worked out.'],
+    chapters: [
+      {
+        id: 'verhaal', title: ['Het verhaal', 'The story'], sub: ['Van waar en niet waar tot programma', 'From true and false to program'],
+        vraag: ['Hoe werd rekenen met waar en niet waar een computer?', 'How did calculating with true and false become a computer?'],
+        eind: ['Je weet welke ideeën samen de computer maakten.', 'You know which ideas together made the computer.'],
+        lessen: [['verhaal-wat-doet-een-computer', 'kort'], ['geschiedenis-waar-en-niet-waar', 'kort'], ['geschiedenis-een-programma-in-het-geheugen', 'kort'], ['geschiedenis-klikkende-relais', 'volledig']],
+      },
+      {
+        id: 'informatie', title: ['Informatie in bits', 'Information in bits'], sub: ['Alles wordt getallen', 'Everything becomes numbers'],
+        vraag: ['Hoe worden letters, getallen en geluid nullen en enen?', 'How do letters, numbers and sound become zeros and ones?'],
+        eind: ['Je kunt een getal in lampjes lezen en ziet dat alles op een computer getallen zijn.', 'You can read a number in lights and see that everything on a computer is numbers.'],
+        lessen: [['reken-lampjes-zijn-getallen', 'kort'], ['ai-van-woorden-naar-getallen', 'kort'], ['verhaal-apparaten-van-golf-naar-getallen', 'volledig'], ['ai-een-plaatje-is-getallen', 'volledig']],
+      },
+      {
+        id: 'logica', title: ['Logica', 'Logic'], sub: ['Poortwachters die rekenen', 'Gatekeepers that calculate'],
+        vraag: ['Hoe kan een schakeling beslissen en optellen?', 'How can a circuit decide and add?'],
+        eind: ['Je ziet hoe EN (AND), OF (OR) en NIET (NOT) samen kunnen optellen.', 'You see how AND, OR and NOT together can add.'],
+        lessen: [['reken-schakelaar-en-lampje', 'kort'], ['reken-optellen', 'kort'], ['reken-aftrekken', 'volledig'], ['diep-een-poort-van-relais', 'volledig'], ['vak-rekenen-met-poorten', 'vak'], ['vak-poorten-van-binnen', 'vak']],
+      },
+      {
+        id: 'machine', title: ['De machine', 'The machine'], sub: ['Onthouden en stap voor stap werken', 'Remembering and working step by step'],
+        vraag: ['Hoe volgt een machine een programma, stap voor stap?', 'How does a machine follow a program, step by step?'],
+        eind: ['Je begrijpt hoe een processor opdrachten haalt en uitvoert.', 'You understand how a processor fetches and carries out instructions.'],
+        lessen: [['pc-processor', 'kort'], ['geschiedenis-hoe-computers-onthouden', 'volledig'], ['pc-microcode', 'volledig'], ['ai-het-besturingssysteem', 'volledig'], ['vak-toestandsmachines', 'vak'], ['vak-van-woorden-naar-opdrachtgetallen', 'vak']],
+      },
+      {
+        id: 'algoritmes', title: ['Algoritmes', 'Algorithms'], sub: ['Stappenplannen die een antwoord vinden', 'Step-by-step plans that find an answer'],
+        vraag: ['Hoe vindt een stappenplan een antwoord?', 'How does a step-by-step plan find an answer?'],
+        eind: ['Je volgt een stappenplan dat deelt, vergelijkt of kiest.', 'You follow a step-by-step plan that divides, compares or chooses.'],
+        lessen: [['reken-delen', 'volledig'], ['ai-dichtstbijzijnde-buur', 'kort'], ['ai-een-beslisboom', 'kort'], ['ai-leren-van-voorbeelden', 'volledig']],
+      },
+      {
+        id: 'grenzen', title: ['Grenzen', 'Limits'], sub: ['Hoe snel, hoe klein, en wat daarna', 'How fast, how small, and what next'],
+        vraag: ['Waar houdt rekenen op, en wat komt daarna?', 'Where does calculating stop, and what comes next?'],
+        eind: ['Je weet waarom chips niet eindeloos kleiner en sneller kunnen.', 'You know why chips cannot keep getting smaller and faster forever.'],
+        lessen: [['toekomst-de-grens-van-kleiner', 'volledig'], ['toekomst-de-quantumcomputer', 'kort'], ['vak-hoe-snel-kan-een-schakeling', 'vak']],
+      },
+    ],
+  },
+];
+
+export const routeOf = (key: string): LeerRoute | undefined => LEER_ROUTES.find((r) => r.key === key);

@@ -1,0 +1,80 @@
+import { afterEach, describe, expect, it } from 'vitest';
+import { readFileSync, readdirSync } from 'fs';
+import { nl } from '../src/content/nl';
+import { LEER_ROUTES, MATEN } from '../src/content/leerroutes';
+import { enterRoute, homeOf, kijkLesson, lessonHome, lessonNumber, nextInPath, routeItems, routesWith, setRouteMaat } from '../src/paths';
+
+/* Routes (plan invalshoeken, 15 dec 2026): lessen uit alle paden op een rij. */
+describe('routes', () => {
+  afterEach(() => enterRoute(undefined));
+
+  it('noemen alleen lessen die bestaan, elk één keer', () => {
+    for (const r of LEER_ROUTES) {
+      const slugs = r.chapters.flatMap((ch) => ch.lessen.map(([s]) => s));
+      expect(slugs.filter((s) => !homeOf(nl, s)), r.key).toEqual([]);
+      expect(slugs.filter((s, i) => slugs.indexOf(s) !== i), r.key).toEqual([]);
+    }
+  });
+
+  it('hebben in elke maat genoeg lessen, en elk hoofdstuk lessen buiten Vak', () => {
+    for (const r of LEER_ROUTES) {
+      const sizes = MATEN.map((m) => routeItems(nl, r, m).length);
+      expect(sizes[0], r.key + ' Kennismaken').toBeGreaterThanOrEqual(8);
+      expect(sizes[0], r.key + ' Kennismaken').toBeLessThanOrEqual(20);
+      expect(sizes[1]).toBeGreaterThan(sizes[0]);
+      expect(sizes[2]).toBeGreaterThan(sizes[1]);
+      for (const ch of r.chapters) if (ch.id !== 'vak') expect(ch.lessen.some(([, m]) => m !== 'vak'), r.key + '/' + ch.id).toBe(true);
+    }
+  });
+
+  it('hebben Nederlandse en Engelse teksten, over de inhoud', () => {
+    const about = /\b(les|lessen|lesson|lessons|pad|path|route|hoofdstuk|chapter)\b/i;
+    for (const r of LEER_ROUTES) {
+      for (const x of [r.title, r.vraag, r.doel, ...r.chapters.flatMap((ch) => [ch.title, ch.sub, ch.vraag, ch.eind])]) {
+        expect(x[0].trim().length && x[1].trim().length, r.key).toBeTruthy();
+        expect(x[0] === x[1] && !/^[A-Z]/.test(x[0]) ? 'zelfde tekst: ' + x[0] : '', r.key).toBe('');
+      }
+      for (const ch of r.chapters) for (const x of [ch.vraag, ch.eind]) { expect(x[0], r.key).not.toMatch(about); expect(x[1], r.key).not.toMatch(about); }
+    }
+  });
+
+  it('volgen de route voor Les x van y, Volgende les en Terug, zolang je erin zit', () => {
+    const r = LEER_ROUTES[0];
+    setRouteMaat(r.key, 'kort');
+    const list = routeItems(nl, r, 'kort'), second = list[1], last = list[list.length - 1];
+    expect(nextInPath(nl, list[0].slug)?.slug).not.toBe(second.slug);
+    enterRoute(r.key);
+    expect(nextInPath(nl, list[0].slug)?.slug).toBe(second.slug);
+    expect(lessonNumber(nl, second.slug)).toMatchObject({ n: 2, of: list.length });
+    expect(nextInPath(nl, last.slug)?.href).toBe('#route-' + r.key);
+    expect(lessonHome(nl, second.slug, '#pad-x')).toBe('#route-' + r.key);
+    /* Een les buiten de route volgt gewoon zijn pad. */
+    expect(lessonHome(nl, 'je-spullen', '#pad-computer')).toBe('#pad-computer');
+    enterRoute(undefined);
+    expect(lessonHome(nl, second.slug, '#pad-x')).toBe('#pad-x');
+  });
+
+  it('weten in welke routes een les staat', () => {
+    expect(routesWith('ai-een-neuron').map((r) => r.key)).toContain('ai-van-chip-tot-chatbot');
+  });
+
+  it('bevatten geen les die naar "de vorige les" verwijst', () => {
+    const bad = /vorige les|previous lesson/i;
+    for (const r of LEER_ROUTES) for (const ch of r.chapters) for (const [slug] of ch.lessen) {
+      const k = kijkLesson(slug), b = nl.lessons.find((l) => l.slug === slug);
+      const text = JSON.stringify(k ?? '') + JSON.stringify(b ?? '', (_, v) => typeof v === 'function' ? undefined : v);
+      expect(bad.test(text) ? slug : '', r.key).toBe('');
+    }
+  });
+});
+
+/* Een les kan in meerdere routes staan, dus verwijst hij niet naar "de vorige les" maar noemt hij die les. Alleen de doorlopende bouwreeksen
+ * (De computer van Schakel en De grote rekenmachine) bouwen steeds op hetzelfde bord verder en mogen het zo zeggen. */
+describe('lesteksten', () => {
+  it('zeggen niet "vorige les", behalve in de doorlopende bouwreeksen', () => {
+    const allowed = ['computer.ts', 'rekenmachine.ts', 'types.ts'];
+    const hits = readdirSync('src/content').filter((f) => f.endsWith('.ts') && !allowed.includes(f))
+      .flatMap((f) => readFileSync('src/content/' + f, 'utf8').split('\n').map((line, i) => /vorige les|previous lesson|earlier lessons/i.test(line) ? f + ':' + (i + 1) : '').filter(Boolean));
+    expect(hits).toEqual([]);
+  });
+});

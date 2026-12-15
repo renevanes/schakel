@@ -22,6 +22,7 @@ import { REKEN_CHAPTER, REKEN_CHAPTER_ID, REKEN_LESSONS } from './content/reken-
 import { VERHAAL_CHAPTER, VERHAAL_CHAPTER_ID, VERHAAL_LESSONS } from './content/verhaal-lessen';
 import { PAD_VERHAAL_IDS as PV, PAD_VERHALEN, padVerhaalChapter } from './content/pad-verhaal';
 import { lang, t } from './i18n';
+import { LEER_ROUTES, MATEN, routeOf, type LeerRoute, type Maat } from './content/leerroutes';
 
 export type PathKey = 'computer' | 'programmeren' | 'robots' | 'sensoren' | 'pico' | 'esp32' | 'ai' | 'samenstellen' | 'netwerk' | 'apparaten';
 
@@ -230,6 +231,8 @@ export function pathProgress(c: Content, s: ProgressStore, p: PathDef): PathProg
  * De hoofdroute telt door van het eerste tot het laatste hoofdstuk; een extra route telt apart, per hoofdstuk.
  */
 export function lessonNumber(c: Content, slug: string): { n: number; of: number; path: PathDef } | undefined {
+  const r = activeRoute(c, slug);
+  if (r) { const home = homeOf(c, slug); if (home) return { n: r.list.findIndex((x) => x.slug === slug) + 1, of: r.list.length, path: home.path }; }
   for (const p of PATHS) {
     const items = pathItems(c, p), item = items.find((x) => x.slug === slug);
     if (!item) continue;
@@ -240,6 +243,12 @@ export function lessonNumber(c: Content, slug: string): { n: number; of: number;
 }
 /** De les die in het pad na deze komt: op de hoofdroute de volgende van de hoofdroute, in een extra route de volgende van dat hoofdstuk. */
 export function nextInPath(c: Content, slug: string): PathItem | undefined {
+  /* In een route volgt de volgende les de route; na de laatste les ga je terug naar de routepagina. */
+  const r = activeRoute(c, slug);
+  if (r) {
+    const after = r.list[r.list.findIndex((x) => x.slug === slug) + 1];
+    return after ?? { slug: '', title: t('Terug naar de route ') + rw(r.route.title), goal: '', href: '#route-' + r.route.key, chapter: { key: r.route.key, title: rw(r.route.title), sub: '', icon: r.route.icon } };
+  }
   for (const p of PATHS) {
     const items = pathItems(c, p), item = items.find((x) => x.slug === slug);
     if (!item) continue;
@@ -251,8 +260,9 @@ export function nextInPath(c: Content, slug: string): PathItem | undefined {
 const numberCache = new Map<string, string>();
 /** Het label Les x van y, één keer uitgerekend per les. */
 export function lessonLabel(c: Content, slug: string, fallback: string): string {
-  let s = numberCache.get(slug);
-  if (s === undefined) { const x = lessonNumber(c, slug); s = x ? t('Les ') + x.n + t(' van ') + x.of : fallback; numberCache.set(slug, s); }
+  const key = (routeContext()?.key ?? '') + '|' + (routeContext()?.maat ?? '') + '|' + slug;
+  let s = numberCache.get(key);
+  if (s === undefined) { const x = lessonNumber(c, slug); s = x ? t('Les ') + x.n + t(' van ') + x.of : fallback; numberCache.set(key, s); }
   return s;
 }
 
@@ -263,4 +273,68 @@ export function currentPath(c: Content, s: ProgressStore): PathDef {
   for (const k of KIJK) for (const l of k.lessons) { const when = s.started?.[l.slug] ?? 0; if (when > at) { at = when; best = PATHS.find((p) => p.chapters.includes(k.id)) ?? PATHS[0]; } }
   for (const p of PATHS) if (p.code) for (const l of codeSet(p.key).lessons) { const when = s.started?.[l.slug] ?? 0; if (when > at) { at = when; best = p; } }
   return best ?? PATHS[0];
+}
+
+/* ================= Routes ================= */
+/**
+ * Een route (plan invalshoeken, keuzes Rene 15 dec 2026) zet lessen uit alle paden op een rij. Je zit in een route zodra je
+ * zijn pagina opent (#route-<key>); open je een pad, dan ben je er weer uit. Zolang je erin zit, volgen Les x van y,
+ * Volgende les en Terug de route, maar alleen voor lessen die in de route staan. Voortgang hoort bij de les en telt overal.
+ */
+const rw = (x: readonly [string, string]): string => x[lang === 'en' ? 1 : 0];
+export const MAAT_NAMES: Record<Maat, string> = { kort: t('Kennismaken'), volledig: t('Volledig'), vak: t('Vak') };
+const ROUTE_KEY = 'schakel-route', MAAT_KEY = 'schakel-route-maat.';
+let memRoute: string | undefined;
+const memMaat: Record<string, Maat> = {};
+const read = (k: string): string | null => { try { return localStorage.getItem(k); } catch { return null; } };
+const write = (k: string, v: string | null): void => { try { if (v === null) localStorage.removeItem(k); else localStorage.setItem(k, v); } catch { /* geen opslag */ } };
+/** De maat die je voor een route koos; eerst Kennismaken. */
+export function routeMaat(key: string): Maat {
+  const m = memMaat[key] ?? read(MAAT_KEY + key);
+  return MATEN.includes(m as Maat) ? m as Maat : 'kort';
+}
+export function setRouteMaat(key: string, m: Maat): void { memMaat[key] = m; write(MAAT_KEY + key, m); }
+/** Je zit nu in deze route (of in geen enkele, met undefined). */
+export function enterRoute(key: string | undefined): void { memRoute = key ?? ''; write(ROUTE_KEY, key ?? null); }
+/** De route waar je in zit, met de gekozen maat. */
+export function routeContext(): { key: string; maat: Maat } | undefined {
+  const key = memRoute ?? read(ROUTE_KEY) ?? '';
+  return key && routeOf(key) ? { key, maat: routeMaat(key) } : undefined;
+}
+
+/** Waar een les thuishoort: zijn pad en zijn rij in dat pad. */
+let homeIndex: Map<string, { path: PathDef; item: PathItem }> | undefined;
+export function homeOf(c: Content, slug: string): { path: PathDef; item: PathItem } | undefined {
+  if (!homeIndex) { homeIndex = new Map(); for (const p of PATHS) for (const it of pathItems(c, p)) if (!homeIndex.has(it.slug)) homeIndex.set(it.slug, { path: p, item: it }); }
+  return homeIndex.get(slug);
+}
+/** Alle paden waar een les in staat buiten zijn thuis: nu alleen de routes. */
+export const routesWith = (slug: string): LeerRoute[] => LEER_ROUTES.filter((r) => r.chapters.some((ch) => ch.lessen.some(([s]) => s === slug)));
+
+export interface RouteItem extends PathItem { home: PathDef; maat: Maat }
+const rank = (m: Maat): number => MATEN.indexOf(m);
+/** De lessen van een route in een maat: elke les met het hoofdstuk van de route en zijn thuispad. */
+export function routeItems(c: Content, r: LeerRoute, maat: Maat): RouteItem[] {
+  return r.chapters.flatMap((ch) => ch.lessen.filter(([, m]) => rank(m) <= rank(maat)).flatMap(([slug, m]) => {
+    const h = homeOf(c, slug);
+    return h ? [{ ...h.item, chapter: { key: ch.id, title: rw(ch.title), sub: rw(ch.sub), icon: r.icon }, home: h.path, maat: m }] : [];
+  }));
+}
+/** De route waar je in zit, als deze les erin staat. */
+function activeRoute(c: Content, slug: string): { route: LeerRoute; list: RouteItem[] } | undefined {
+  const ctx = routeContext(), route = ctx && routeOf(ctx.key);
+  if (!route) return undefined;
+  const list = routeItems(c, route, ctx!.maat);
+  return list.some((x) => x.slug === slug) ? { route, list } : undefined;
+}
+/** Waar de knop Terug in een les heen gaat: naar je route als de les erin staat, anders naar het pad. */
+export function lessonHome(c: Content, slug: string, fallback: string): string {
+  const ctx = routeContext();
+  return ctx && activeRoute(c, slug) ? '#route-' + ctx.key : fallback;
+}
+/** Hoe ver je bent in een route. */
+export function routeProgress(c: Content, s: ProgressStore, r: LeerRoute, maat: Maat): { total: number; done: number; next?: RouteItem; share: number; paths: number } {
+  const list = routeItems(c, r, maat), done = list.filter((x) => s.done[x.slug]).length;
+  const busy = list.filter((x) => lessonStatus(s, x.slug) === 'bezig').sort((a, b) => (s.started?.[b.slug] ?? 0) - (s.started?.[a.slug] ?? 0))[0];
+  return { total: list.length, done, next: busy ?? list.find((x) => !s.done[x.slug]), share: list.length ? done / list.length : 0, paths: new Set(list.map((x) => x.home.key)).size };
 }

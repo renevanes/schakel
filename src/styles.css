@@ -1700,3 +1700,9 @@ a.next-up.is-next:hover { background: color-mix(in srgb, var(--brand) 14%, var(-
 .card :is(p, .lees p) { text-wrap: pretty; }
 /* Een som in vaste letters, die nooit halverwege de regel afbreekt. */
 .som { font-family: var(--mono); font-size: 0.92em; white-space: nowrap; padding: 0 4px; border-radius: 6px; background: color-mix(in srgb, var(--brand) 8%, transparent); }
+
+/* Routes (plan invalshoeken, 15 dec 2026): maatkeuze op de routepagina en het pad waar een les vandaan komt. */
+.route-maat { margin-top: 12px; max-width: 460px; }
+.route-maat .note { margin: 0; }
+.route-from { display: inline-flex; align-items: center; gap: 4px; margin-top: 2px; color: var(--muted); font-size: 0.8125rem; }
+.route-from .ic { width: 14px; height: 14px; flex: none; }
