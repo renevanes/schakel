@@ -3,8 +3,8 @@
  * Teksten en gegevens staan in content/apparaten-lessen.ts, de rekenregels in apparaten-core.ts.
  * Geluid maken gebeurt met de geluidskaart van de browser zelf (Web Audio): niets van buiten, werkt ook zonder internet.
  */
-import { IR_KNOPPEN, IR_RONDES, KOEL_STAPPEN, MAGNETRON_KEUZES, MAGNETRON_RONDES, PANNEN, WAS_OVERGANGEN, WAS_STANDEN, CLIP_DOELEN, DYNAMO_DOEL, MOTOR_HALVE_SLAGEN, STAPPEN_RONDJE, STAP_HOEKEN, STAP_KEUZES, ACCU_GEBRUIK, ACCU_KEUZES, ACCU_MAH, BATTERIJ_DOELEN, CEL_VOLT, KWH_APPARATEN, KWH_KEUZES, NET_RONDES, NET_STAPPEN, OPSLAG_DUUR, TRAFO, TRAFO_DOELEN, WIND, WISSEL_DOELEN, WISSEL_TOP, ZON_HOOGTES, AANRAAK_DOELEN, KABEL_BEELDEN, KABEL_FPS, KABEL_GBIT, LCD_DOELEN, LIJN_BEELD, OLED_LCD, SIGNAAL_RONDES, TV_STAPPEN, CAMERA_STAPPEN, RGB_DOELEN, SCHERP_KEUZES, SCHERP_SCHERM, STAAF_KEGEL, VIDEO_PAREN, AFSTEM_SPOEL, AFSTEM_ZENDERS, AMFM_RONDES, ANTENNE_GOLVEN, ANTENNE_KEUZES, HOOG_LAAG, KLIF_KM, LUCHT_GOLVEN, ONTVANGER_BLOKKEN, APP_CHAPTER, APP_LESSONS, BITS_GRENS, DAC_RIJ, KLANK_DOELEN, MEET_KEUZES, MEET_TONEN, MP3_DELEN, ONWEER_SECONDEN, OOR_GELUIDEN, STREAM_AANVOER, TOON_DOELEN, VERSTERKER } from './content/apparaten-lessen';
-import { bitsNaarPauzes, magnetronSec, pauzesNaarBits, motorRichting, paperclips, stappenVoor, accuUren, kwh, netFreq, netSpanning, serieVolt, trafoVolt, windDeel, zonDeel, kabelBeste, kabelGbit, lcdDoor, signaalNiveaus, beeldje, oogPuntje, scherpKeuze, verschil, zelfdeKleur, DAC_WAARDEN, afstemFreq, antenneLengte, digitaalKwaliteit, fmKwaliteit, gevonden, modulatiePad, ontvangst, afgeplat, afronden, besteVersterking, dacGetal, dacVolt, golfPad, grootsteFout, haperingen, heenEnWeer, isToon, klankPad, kleinsteBits, kleinsteVoorraad, laagsteMeetsnelheid, onweerKm, oorVeilig, schuifNaarHz, stapjesPad, uitTop, vangtToon, versterkerPad, zelfdeKlank, zelfdeToon } from './apparaten-core';
+import { ECHO_KEUZES, ECHO_RONDES, FOTO_STAPPEN, GPS_KEUZES, GPS_RONDES, SENSOREN, SENSOR_RONDES, TELEFOON_DELEN, TELEFOON_RONDES, IR_KNOPPEN, IR_RONDES, KOEL_STAPPEN, MAGNETRON_KEUZES, MAGNETRON_RONDES, PANNEN, WAS_OVERGANGEN, WAS_STANDEN, CLIP_DOELEN, DYNAMO_DOEL, MOTOR_HALVE_SLAGEN, STAPPEN_RONDJE, STAP_HOEKEN, STAP_KEUZES, ACCU_GEBRUIK, ACCU_KEUZES, ACCU_MAH, BATTERIJ_DOELEN, CEL_VOLT, KWH_APPARATEN, KWH_KEUZES, NET_RONDES, NET_STAPPEN, OPSLAG_DUUR, TRAFO, TRAFO_DOELEN, WIND, WISSEL_DOELEN, WISSEL_TOP, ZON_HOOGTES, AANRAAK_DOELEN, KABEL_BEELDEN, KABEL_FPS, KABEL_GBIT, LCD_DOELEN, LIJN_BEELD, OLED_LCD, SIGNAAL_RONDES, TV_STAPPEN, CAMERA_STAPPEN, RGB_DOELEN, SCHERP_KEUZES, SCHERP_SCHERM, STAAF_KEGEL, VIDEO_PAREN, AFSTEM_SPOEL, AFSTEM_ZENDERS, AMFM_RONDES, ANTENNE_GOLVEN, ANTENNE_KEUZES, HOOG_LAAG, KLIF_KM, LUCHT_GOLVEN, ONTVANGER_BLOKKEN, APP_CHAPTER, APP_LESSONS, BITS_GRENS, DAC_RIJ, KLANK_DOELEN, MEET_KEUZES, MEET_TONEN, MP3_DELEN, ONWEER_SECONDEN, OOR_GELUIDEN, STREAM_AANVOER, TOON_DOELEN, VERSTERKER } from './content/apparaten-lessen';
+import { echoAfstand, gpsKm, bitsNaarPauzes, magnetronSec, pauzesNaarBits, motorRichting, paperclips, stappenVoor, accuUren, kwh, netFreq, netSpanning, serieVolt, trafoVolt, windDeel, zonDeel, kabelBeste, kabelGbit, lcdDoor, signaalNiveaus, beeldje, oogPuntje, scherpKeuze, verschil, zelfdeKleur, DAC_WAARDEN, afstemFreq, antenneLengte, digitaalKwaliteit, fmKwaliteit, gevonden, modulatiePad, ontvangst, afgeplat, afronden, besteVersterking, dacGetal, dacVolt, golfPad, grootsteFout, haperingen, heenEnWeer, isToon, klankPad, kleinsteBits, kleinsteVoorraad, laagsteMeetsnelheid, onweerKm, oorVeilig, schuifNaarHz, stapjesPad, uitTop, vangtToon, versterkerPad, zelfdeKlank, zelfdeToon } from './apparaten-core';
 import { renderKijkLesson, type KijkSet, type Widget } from './pc';
 import { orderWidget, twoWayWidget } from './kijk-widgets';
 import { icon } from './icons';
@@ -975,8 +975,24 @@ const irCode: Widget = {
   },
 };
 
+/* Delen Waar ben je? en Je telefoon van binnen */
+/** Les Hoe GPS weet waar je bent: reistijd maal de snelheid van licht. */
+const gpsAfstand = keuzeRondes(GPS_RONDES.length, (i) => t('Het signaal was ') + num(GPS_RONDES[i], 3) + t(' seconde onderweg. Hoe ver?'), (i) => gpsKm(GPS_RONDES[i]), GPS_KEUZES, (v) => num(v) + ' km', t('Reken de tijd maal 300 000 kilometer per seconde.'), (i) => t('Goed: ') + num(gpsKm(GPS_RONDES[i])) + ' km.', t('Een duizendste seconde is al 300 kilometer: daarom moet de klok zo precies zijn.'));
+
+/** Les Echo: sonar en radar. Snelheid maal tijd, gedeeld door twee. */
+const echoAfstandW = keuzeRondes(ECHO_RONDES.length, (i) => w(ECHO_RONDES[i].wat), (i) => echoAfstand(ECHO_RONDES[i].v, ECHO_RONDES[i].t), ECHO_KEUZES, (v) => num(v, v < 10 ? 1 : 0) + ' m', t('Snelheid maal tijd, en vergeet niet te delen door twee.'), (i) => t('Goed: ') + num(echoAfstand(ECHO_RONDES[i].v, ECHO_RONDES[i].t), i === 0 ? 1 : 0) + t(' meter.'), t('Het is steeds dezelfde som, alleen met een andere snelheid.'));
+
+/** Les Kompas en bewegingsmeter: welke meter merkt het? */
+const welkeSensor = keuzeRondes(SENSOR_RONDES.length, (i) => w(SENSOR_RONDES[i].wat), (i) => SENSOR_RONDES[i].s, SENSOREN.map((_, i) => i), (v) => w(SENSOREN[v]), t('Denk aan wat elke meter voelt: magneetveld, duwen en zwaartekracht, of draaien.'), (i) => t('Goed: ') + w(SENSOREN[SENSOR_RONDES[i].s]).toLowerCase() + '.', t('Samen weten ze hoe je telefoon staat.'));
+
+/** Les Alles in je zak: welk onderdeel doet dit? */
+const telefoonDelen = keuzeRondes(TELEFOON_RONDES.length, (i) => w(TELEFOON_RONDES[i].wat), (i) => TELEFOON_RONDES[i].d, TELEFOON_DELEN.map((_, i) => i), (v) => w(TELEFOON_DELEN[v]), t('Welk onderdeel voelt, hoort, bewaart, rekent of beweegt hier?'), (i) => t('Goed: ') + w(TELEFOON_DELEN[TELEFOON_RONDES[i].d]).toLowerCase() + '.', t('Allemaal op één kleine printplaat.'));
+
+/** Les Van foto tot galerij: de stappen in volgorde. */
+const fotoKeten = orderWidget(FOTO_STAPPEN, [3, 0, 5, 2, 4, 1], () => t('Goed: zo komt licht als foto in je galerij, en een kopie in de cloud.'));
+
 const APP_SET: KijkSet = {
-  lessons: APP_LESSONS, chapter: APP_CHAPTER, home: '#pad-apparaten', widgets: { ...VOEDING_WIDGETS, onweer, toon, oorVeilig: oorVeiligW, spreekspoel, knipperToon, klankkleur, versterker, meetsnelheid, bitsPerMeting, dacTrap, mp3, buffer, luchtNodig, antenne, amFm, afstemmen, ontvangerKeten, klif, hoogLaag, staafKegel, scherpGenoeg, rgbMengen, beeldjes, cameraKeten, videoVerschil, lijnVoorLijn, beeldsignaal, lcdLaag, oledLcd, kabel, tvKeten, aanraak, batterijSerie, accuDuur, kwhRekenen, wisselspanning, trafo, netKeten, zonHoek, windkracht, opslagDuur, netBalans, elektromagneet, motor, dynamo, stappen, magnetronTijd, panTest, koelRondje, wasStanden, irCode },
+  lessons: APP_LESSONS, chapter: APP_CHAPTER, home: '#pad-apparaten', widgets: { ...VOEDING_WIDGETS, onweer, toon, oorVeilig: oorVeiligW, spreekspoel, knipperToon, klankkleur, versterker, meetsnelheid, bitsPerMeting, dacTrap, mp3, buffer, luchtNodig, antenne, amFm, afstemmen, ontvangerKeten, klif, hoogLaag, staafKegel, scherpGenoeg, rgbMengen, beeldjes, cameraKeten, videoVerschil, lijnVoorLijn, beeldsignaal, lcdLaag, oledLcd, kabel, tvKeten, aanraak, batterijSerie, accuDuur, kwhRekenen, wisselspanning, trafo, netKeten, zonHoek, windkracht, opslagDuur, netBalans, elektromagneet, motor, dynamo, stappen, magnetronTijd, panTest, koelRondje, wasStanden, irCode, gpsAfstand, echoAfstand: echoAfstandW, welkeSensor, telefoonDelen, fotoKeten },
   cover: () => '',
   related: (lesson) => {
     const links: Record<string, { href: string; title: readonly [string, string] }> = {
@@ -988,6 +1004,6 @@ const APP_SET: KijkSet = {
     const link = links[lesson.slug];
     return link ? [{ href: link.href, title: w(link.title) }] : [];
   },
-  end: t('Je weet nu hoe geluid en beeld getallen worden, hoe een scherm ze laat zien, waar de stroom vandaan komt, hoe een motor draait en hoe de apparaten in huis werken.'),
+  end: t('Je weet nu hoe geluid en beeld getallen worden, hoe een scherm ze laat zien, waar de stroom vandaan komt, hoe een motor draait, hoe apparaten in huis werken en wat er in je telefoon zit.'),
 };
 export const renderAppLesson = (slug: string): void => renderKijkLesson(APP_SET, slug);

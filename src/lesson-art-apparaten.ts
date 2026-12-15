@@ -149,6 +149,14 @@ const remote = (x: number, y: number): string => box(x, y, 30, 80, 'chip') + dot
 /** Een rij flitsjes met korte en lange pauzes voor een code. */
 const flitsen = (x: number, y: number, code: string): string => { let px = x, r = box(px, y, 6, 20, 'hot'); for (const b of code) { px += (b === '1' ? 22 : 10) + 6; r += box(px, y, 6, 20, 'hot'); } return r; };
 
+/* Delen Waar ben je? en Je telefoon van binnen */
+/** Een cirkel als omtrek. */
+const ring = (x: number, y: number, r: number, cls = 'sig'): string => '<circle cx="' + x + '" cy="' + y + '" r="' + r + '" class="' + cls + '" fill="none"/>';
+/** Een schip van opzij op de waterlijn y. */
+const schip = (x: number, y: number): string => '<path d="M' + x + ' ' + (y - 10) + 'H' + (x + 60) + 'L' + (x + 50) + ' ' + y + 'H' + (x + 8) + 'Z" class="paper"/>' + box(x + 20, y - 22, 18, 12, 'part');
+/** Een gewichtje tussen twee veertjes in een kader. */
+const veer = (x: number, y: number, dx = 0): string => box(x, y, 100, 40, 'paper') + '<path d="M' + (x + 4) + ' ' + (y + 20) + 'l6 -8 6 16 6 -16 6 16 6 -8" class="w"/>' + box(x + 40 + dx, y + 10, 20, 20, 'chip') + '<path d="M' + (x + 60 + dx) + ' ' + (y + 20) + 'l6 -8 6 16 6 -16 6 16 6 -8" class="w"/>';
+
 export const APPARATEN_ART: Record<string, Art[]> = {
   'app-watt-en-wattuur': [
     [['Het lampje gebruikt 2 joule per seconde.', 'The light uses 2 joules per second.'],
@@ -831,5 +839,65 @@ export const APPARATEN_ART: Record<string, Art[]> = {
       remote(20, 30) + '<path d="M50 40L120 12L190 50" class="sig dash"/>' + '<path d="M10 8H230" class="w thick"/>' + box(170, 50, 60, 44, 'screen')],
     [['Slapen tot je een knop indrukt.', 'Sleeping until you press a button.'],
       remote(40, 20) + cel(120, 50) + cel(156, 50)],
+  ],
+  'app-gps-en-satellieten': [
+    [['Satellieten met een precieze klok.', 'Satellites with a precise clock.'],
+      sat(60, 30) + sat(180, 40) + '<path d="M0 110Q120 70 240 110" class="w thick"/>'],
+    [['Reistijd maal de snelheid van licht.', 'Travel time times the speed of light.'],
+      sat(50, 30) + '<path d="M70 40L170 90" class="sig dash"/>' + phoneBox(170, 56)],
+    [['Drie cirkels snijden in één punt.', 'Three circles cross at one point.'],
+      ring(90, 56, 40) + ring(150, 56, 40) + ring(120, 96, 40) + dot(120, 62, 5, 'hot')],
+    [['De vierde rekent de klokfout uit.', 'The fourth works out the clock error.'],
+      [40, 100, 160, 210].map((x, i) => sat(x, 24 + (i % 2) * 14)).join('') + phoneBox(104, 60)],
+    [['Signalen kaatsen tussen gebouwen.', 'Signals bounce between buildings.'],
+      box(40, 30, 40, 90, 'paper') + box(160, 20, 40, 100, 'paper') + '<path d="M120 0L160 50L110 100" class="sig dash"/>' + dot(110, 104, 5, 'hot')],
+  ],
+  'app-echo-sonar-en-radar': [
+    [['Heen en terug: deel door twee.', 'There and back: divide by two.'],
+      box(196, 20, 16, 90, 'paper') + arrow(40, 50, 190, 50) + arrow(190, 80, 40, 80)],
+    [['Een tik naar de bodem, en de echo terug.', 'A click to the bottom, and the echo back.'],
+      '<path d="M0 40H240" class="sig"/>' + schip(90, 40) + bows(112, 56, 3) + '<path d="M0 110Q120 96 240 110" class="w thick"/>'],
+    [['Een draaiende antenne en een stip.', 'A rotating antenna and a dot.'],
+      ring(120, 60, 50, 'w') + ring(120, 60, 28, 'w fine') + '<path d="M120 60L160 30" class="sig thick"/>' + dot(150, 40, 4, 'hot')],
+    [['Piepen te hoog om te horen.', 'Beeping too high to hear.'],
+      box(20, 60, 70, 30, 'part') + dot(86, 70, 4, 'chip') + bows(96, 64, 3) + box(200, 30, 12, 70, 'paper')],
+    [['Een flitsje licht, heen en terug.', 'A flash of light, there and back.'],
+      box(20, 50, 30, 20, 'chip') + '<path d="M50 60H200" class="sig hot"/>' + box(200, 20, 16, 80, 'paper')],
+  ],
+  'app-kompas-en-bewegingsmeter': [
+    [['Een chipje meet het magneetveld.', 'A little chip measures the magnetic field.'],
+      ring(80, 60, 40, 'w') + '<path d="M80 60L80 26" class="sig thick hot"/><path d="M80 60L80 94" class="w thick"/>' + tx(80, 18, L('N', 'N'), 'mid tiny') + box(160, 40, 40, 40, 'chip')],
+    [['Een gewichtje aan veertjes blijft achter.', 'A weight on springs lags behind.'],
+      veer(30, 40, -12) + arrow(160, 60, 210, 60)],
+    [['De zwaartekracht trekt het gewichtje naar onder.', 'Gravity pulls the weight down.'],
+      phoneBox(60, 30) + arrow(77, 96, 77, 116) + phoneBox(150, 30) + '<path d="M140 100L210 100" class="w"/>'],
+    [['Draaien geeft een duw opzij.', 'Turning gives a push sideways.'],
+      ring(120, 60, 44, 'w') + '<path d="M164 60a44 44 0 0 1 -10 28" class="arrow"/>' + arrow(100, 60, 140, 60) + arrow(140, 60, 140, 40)],
+    [['Drie meters samen.', 'Three meters together.'],
+      blok(14, 46, 64, L('Kompas', 'Compass')) + blok(88, 46, 64, L('Veertje', 'Spring')) + blok(162, 46, 64, L('Draaien', 'Turning'))],
+  ],
+  'app-alles-in-je-zak': [
+    [['Veel apparaten in één.', 'Many devices in one.'],
+      phoneBox(103, 30) + [[40, 30], [40, 80], [190, 30], [190, 80]].map(([x, y]) => box(x - 14, y - 10, 28, 20, 'paper')).join('')],
+    [['Eén chip met alles erin.', 'One chip with everything in it.'],
+      box(70, 20, 100, 80, 'chip') + box(80, 30, 36, 28, 'code') + box(124, 30, 36, 28, 'code') + box(80, 64, 80, 26, 'part')],
+    [['De rand is in stukjes gezaagd: antennes.', 'The edge is cut into pieces: antennas.'],
+      box(90, 10, 60, 100, 'paper') + '<path d="M90 40H96M144 40H150M90 80H96M144 80H150" class="w thick hot"/>' + bows(156, 30, 2)],
+    [['Microfoons, trilmotor en meters.', 'Microphones, vibration motor and meters.'],
+      phoneBox(103, 30) + mic(50, 70) + box(176, 60, 30, 16, 'part')],
+    [['Geen ventilator: warmte via de behuizing.', 'No fan: heat through the casing.'],
+      box(80, 30, 80, 60, 'paper') + box(105, 45, 30, 30, 'hot') + arrow(120, 40, 120, 12) + arrow(160, 60, 200, 60)],
+  ],
+  'app-van-foto-tot-galerij': [
+    [['De camera filmt al voor je drukt.', 'The camera is filming before you press.'],
+      phoneBox(103, 30) + '<circle cx="120" cy="60" r="8" class="screen"/>' + arrow(60, 60, 96, 60)],
+    [['Een filtertje per puntje.', 'One filter per dot.'],
+      [0, 1, 2, 3].map((i) => [0, 1, 2, 3].map((j) => '<rect x="' + (72 + i * 24) + '" y="' + (12 + j * 24) + '" width="22" height="22" fill="' + ((i + j) % 2 ? '#30a46c' : i % 2 ? '#3e63dd' : '#e5484d') + '"/>').join('')).join('')],
+    [['Een rijtje foto’s wordt er één.', 'A row of photos becomes one.'],
+      [0, 1, 2].map((i) => box(20 + i * 10, 30 + i * 10, 60, 44, 'paper')).join('') + arrow(110, 60, 150, 60) + box(160, 38, 60, 44, 'screen')],
+    [['Zo’n tien keer kleiner.', 'About ten times smaller.'],
+      box(20, 20, 80, 80, 'paper') + arrow(110, 60, 150, 60) + box(170, 47, 26, 26, 'paper')],
+    [['Een kopie naar de cloud.', 'A copy to the cloud.'],
+      phoneBox(30, 40) + '<path d="M80 70Q120 40 150 50" class="sig dash"/>' + storm(150, 40)],
   ],
 };
