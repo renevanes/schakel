@@ -68,6 +68,76 @@
   .sim-table th, .sim-table td { padding: 2px 4px; }
   .sim-table th { width: 1%; }
 }
-.proef-near { display: flex; align-items: center; flex-wrap: wrap; gap: 6px 10px; margin: 0; padding: 8px 12px; border-radius: 10px; background: color-mix(in srgb, #2e9e5b 16%, var(--surface)); color: var(--ink); font-weight: 700; }
-.proef-near svg { width: 18px; height: 18px; }
-.proef-near .link { display: inline-flex; align-items: center; gap: 4px; color: inherit; }
+
+/* ---------- Proef en opdracht in één scherm (keuze Rene, 15 dec 2026, voorstel A) ----------
+ * Telefoon en tablet: de opdracht staat vast bovenin onder de lesbalk, de tekening en de knoppen eronder.
+ * Na het lukken schuift de uitleg als paneel van onder omhoog, boven de balk met Terug en Verder.
+ * Breed scherm: tekening en knoppen links, de opdracht met uitleg rechts ernaast. */
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.probeer-a { display: grid; gap: 10px; }
+.pa-work { display: grid; gap: 10px; align-content: start; }
+.pa-work > .card { margin: 0; }
+.probeer-a .proef { gap: 6px; padding: 10px 12px; }
+.probeer-a .proef-doe { margin: 0; }
+.probeer-a .proef-wait { display: none; }
+.probeer-a .proef-actions { gap: 8px; }
+.probeer-a .proef-actions .btn { min-height: 38px; padding: 6px 12px; font-size: 0.9375rem; }
+.proef-sheet-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.proef-sheet-top .proef-ok { margin: 0; }
+.proef-hide { min-height: 36px; padding: 4px 10px; font-size: 0.875rem; }
+.probeer-a .dia-svg { max-height: min(42vh, 360px); }
+.probeer-a [data-lesson-scene] svg { max-height: min(40vh, 340px); }
+@media (max-width: 1099px) {
+  .pa-proef { position: sticky; top: var(--lestop-h, 0px); z-index: 5; margin: 0 -16px; padding: 6px 16px 8px; background: var(--bg); }
+  .probeer-a .proef-result {
+    position: fixed; left: 0; right: 0; bottom: var(--lesbar-h, 80px); z-index: 6;
+    max-height: 52vh; overflow-y: auto; margin: 0; padding: 12px max(16px, calc((100vw - 760px) / 2)) 14px;
+    background: var(--surface); border-top: 3px solid var(--ok); border-radius: 18px 18px 0 0; box-shadow: 0 -8px 24px rgba(0, 0, 0, .16);
+  }
+  .probeer-a .proef-result:not(.is-open) .proef-waarom { display: none; }
+  @media (prefers-reduced-motion: no-preference) { .probeer-a .proef-result { animation: proef-up .25s ease-out; } }
+}
+@keyframes proef-up { from { transform: translateY(40px); opacity: 0; } to { transform: none; opacity: 1; } }
+@media (min-width: 1100px) {
+  main.les:has(.probeer-a):not(:has(#stage:not([hidden]))) { max-width: 1180px; }
+  body:has(main.les .probeer-a):not(:has(#stage:not([hidden]))) .top { max-width: 1180px; }
+  main.les:not(:has(#stage:not([hidden]))) .probeer-a { grid-template-columns: minmax(0, 1.25fr) minmax(320px, 1fr); gap: 24px; align-items: start; }
+  main.les:not(:has(#stage:not([hidden]))) .pa-proef { order: 2; position: sticky; top: calc(var(--lestop-h, 0px) + 12px); }
+  main.les:not(:has(#stage:not([hidden]))) .pa-work { order: 1; }
+  .probeer-a .proef-hide { display: none; }
+  .probeer-a .proef-result:not(.is-open) .proef-waarom { display: block; }
+}
+/* De tekening laat de lampjes al zien: in het knoppenvak alleen de knoppen en de zin. */
+.no-lamps > .lamps { display: none; }
+.probeer-a .card.stack { gap: 8px; }
+.probeer-a .say { margin: 0; }
+.probeer-a .dia figcaption { font-size: 0.8125rem; line-height: 1.35; }
+main.les .les-body:has(.probeer-a) { margin-top: 4px; }
+@media (max-width: 1099px) {
+  /* Zonder plaatje of tekening is het bord het werkvlak: opdracht erboven, knoppen eronder. */
+  main.les .les-body:has(.probeer-a):has(> #stage:not([hidden])) { display: flex; flex-direction: column; gap: 10px; }
+  main.les .les-body:has(.probeer-a):has(> #stage:not([hidden])) > #card,
+  main.les .les-body:has(.probeer-a):has(> #stage:not([hidden])) .probeer-a { display: contents; }
+  main.les .les-body:has(.probeer-a):has(> #stage:not([hidden])) .pa-proef { order: 1; }
+  main.les .les-body:has(.probeer-a):has(> #stage:not([hidden])) > #stage { order: 2; height: 34vh; min-height: 200px; margin: 0; }
+  main.les .les-body:has(.probeer-a):has(> #stage:not([hidden])) .pa-work { order: 3; }
+  main.les .les-body:has(.probeer-a):has(> #stage:not([hidden])) > #card > :not(.probeer-a) { order: 4; }
+}
+.proef-sheet-top .proef-hide { flex: none; width: auto; }
+.no-lamps > .lampset { display: none; }
+.probeer-a .proef-actions .btn { flex: 0 0 auto; width: auto; }
+.probeer-a .inputs .tog { min-height: 44px; }
+.probeer-a .proef-ziet { margin: 0; padding-top: 6px; border-top: 1px solid var(--line); }
+@media (max-width: 1099px) {
+  /* Met het paneel open kun je nog naar beneden schuiven: niets blijft eronder verstopt. */
+  body.lesmodus:has(.probeer-a .proef-result) { padding-bottom: calc(var(--lesbar-h, 80px) + var(--sheet-h, 0px)); }
+  .probeer-a .proef-result { max-height: 44vh; }
+}
+@media (max-width: 1099px) {
+  /* Klein paneel: één regel met Waarom en Volgende proef; het vinkje bij de proef zegt al dat het gelukt is. */
+  .probeer-a .proef-result:not(.is-open) { display: flex; align-items: center; gap: 10px; padding-top: 10px; padding-bottom: 10px; }
+  .probeer-a .proef-result:not(.is-open) .proef-ok { display: none; }
+  .probeer-a .proef-result:not(.is-open) > .row, .probeer-a .proef-result:not(.is-open) > .proef-end { flex: 1; margin: 0; }
+  .probeer-a .proef-result:not(.is-open) > .row .btn { width: 100%; }
+  .probeer-a .proef-result:not(.is-open) .proef-hide { min-height: 48px; }
+}

@@ -12,16 +12,20 @@ import './proberen.css';
  */
 const word = (w: Words): string => w[lang === 'en' ? 1 : 0];
 
-export function proefCard(L: Lesson, list: Proef[], at: number, open: ReadonlySet<number>, rich: (s: string) => string): string {
+/** sheet: op een telefoon staat de uitleg na het lukken in een paneel onderin. false = klein paneel (Gelukt, Waarom, Volgende proef), true = met Waarom erbij. */
+export function proefCard(L: Lesson, list: Proef[], at: number, open: ReadonlySet<number>, rich: (s: string) => string, sheet = false): string {
   const p = list[at], done = open.has(at), checked = !!proefCheck(p), last = at === list.length - 1;
   const dots = '<ol class="proef-dots" aria-label="' + t('Proeven') + '">' + list.map((_, n) =>
     '<li><button type="button" class="proef-dot' + (open.has(n) ? ' done' : '') + '"' + (n === at ? ' aria-current="step"' : '') +
     ' aria-label="' + t('Proef ') + (n + 1) + '"' + (n !== at && (open.has(n) || open.has(n - 1)) ? ' data-proef-go="' + n + '"' : ' disabled') + '>' +
     (open.has(n) ? icon('check') : String(n + 1)) + '</button></li>').join('') + '</ol>';
-  const result = done ? '<div class="proef-result">' +
-    (checked ? '<p class="proef-ok">' + icon('check') + '<b>' + t('Gelukt') + '</b></p>' : '') +
-    '<p class="proef-part"><span class="proef-label">' + icon('eye') + t('Wat je ziet') + '</span>' + rich(word(p.ziet)) + '</p>' +
-    '<p class="proef-part"><span class="proef-label">' + icon('bulb') + t('Waarom') + '</span>' + rich(word(p.waarom)) + '</p>' +
+  /* Wat je ziet staat bovenin bij de opdracht, Waarom in het paneel onderin: de tekening ertussen blijft in beeld. */
+  const result = done ? '<p class="proef-part proef-ziet"><span class="proef-label">' + icon('eye') + t('Wat je ziet') + '</span>' + rich(word(p.ziet)) + '</p>' +
+    '<div class="proef-result' + (sheet ? ' is-open' : '') + '" data-proef-sheet>' +
+    '<div class="proef-sheet-top">' + (checked ? '<p class="proef-ok">' + icon('check') + '<b>' + t('Gelukt') + '</b></p>' : '<span></span>') +
+    (sheet ? '<button type="button" class="btn proef-hide" data-proef-hide>' + icon('down') + t('Kleiner') + '</button>' :
+      '<button type="button" class="btn proef-hide" data-proef-read>' + icon('bulb') + t('Waarom') + '</button>') + '</div>' +
+    '<p class="proef-part proef-waarom"><span class="proef-label">' + icon('bulb') + t('Waarom') + '</span>' + rich(word(p.waarom)) + '</p>' +
     (last ? '<p class="note proef-end">' + t('Alle proeven gedaan. Tik op Verder.') + '</p>' :
       '<div class="row"><button type="button" class="btn primary" data-proef-next>' + icon('next') + t('Volgende proef') + '</button></div>') + '</div>' :
     '<div class="row proef-actions">' +
