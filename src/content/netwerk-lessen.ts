@@ -12,7 +12,7 @@ export const NET_CHAPTER = { key: String(NET_CHAPTER_ID), title: ['Netwerk en ve
 export const NET_PARTS: { title: Words; sub: Words; first: string }[] = [
   { title: ['Hoe berichten reizen', 'How messages travel'], sub: ['Bits over een draad, pakketjes en adressen', 'Bits over a wire, packets and addresses'], first: 'net-bits-over-een-draad' },
   { title: ['Veilig online', 'Safe online'], sub: ['Sterke wachtwoorden, versleutelen en nepberichten herkennen', 'Strong passwords, encryption and spotting fake messages'], first: 'net-wachtwoorden' },
-  { title: ['Beveiligen', 'Securing'], sub: ['Vingerafdrukken, sleutels, de poortwachter en updates', 'Fingerprints, keys, the gatekeeper and updates'], first: 'net-vingerafdruk' },
+  { title: ['Beveiligen', 'Securing'], sub: ['Aanvallen, sleutels, de poortwachter, updates en reservekopieën', 'Attacks, keys, the gatekeeper, updates and backups'], first: 'net-wat-is-een-aanval' },
 ];
 
 /* ---------- De gegevens van de proefjes ---------- */

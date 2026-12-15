@@ -7,3 +7,7 @@
 /* Vingerafdruk: vaste breedte zodat je ziet hoe elk teken verandert. */
 .net-hash { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; letter-spacing: .06em; }
 .net-hash.ok { color: var(--ok, #1b7a3d); }
+.net-mem { display: flex; flex-wrap: wrap; gap: 3px; margin: .5rem 0; }
+.net-mem .cell { width: clamp(1.2rem, 6.5vw, 2rem); height: 2.2rem; display: grid; place-items: center; border: 2px solid var(--line, #ccd); border-radius: 6px; font-family: ui-monospace, monospace; font-weight: 700; }
+.net-mem .cell.admin { width: auto; min-width: 2.6rem; padding: 0 .25rem; border-style: dashed; margin-left: .4rem; font-size: .85em; }
+.net-mem .cell.admin.hit { border-color: #c0392b; color: #c0392b; border-style: solid; }

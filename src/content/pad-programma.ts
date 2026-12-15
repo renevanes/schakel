@@ -364,7 +364,7 @@ export const PAD_PROGRAMMA: Record<string, PadProgramma> = {
       { titel: ['Je weet hoe een bericht reist en waar het kwetsbaar is', 'You know how a message travels and where it is vulnerable'], hoofdstuk: '25', les: 'verhaal-netwerk-koper-glas-radio' },
       { titel: ['Je volgt een berichtje van jou naar een ander', 'You follow a message from you to someone else'], hoofdstuk: '13-1', les: 'net-adressen' },
       { titel: ['Je herkent een nepbericht en kiest een sterk wachtwoord', 'You spot a fake message and pick a strong password'], hoofdstuk: '13-2', les: 'net-echt-of-nep' },
-      { titel: ['Je weet hoe sleutels, de poortwachter en updates je apparaten beschermen', 'You know how keys, the gatekeeper and updates protect your devices'], hoofdstuk: '13-3', les: 'net-updates' },
+      { titel: ['Je weet hoe sleutels, de poortwachter, updates en reservekopieën je apparaten beschermen', 'You know how keys, the gatekeeper, updates and backups protect your devices'], hoofdstuk: '13-3', les: 'net-ai-om-de-tuin' },
     ],
     vragen: {
       '25': ['Hoe reist een bericht over het internet, en wie kan er onderweg meekijken?', 'How does a message travel across the internet, and who can look along on the way?'],
