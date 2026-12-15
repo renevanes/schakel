@@ -1,4 +1,0 @@
-Tekst in tekeningen loopt niet meer uit het plaatje, zoals de zin bij Aandacht op een breed scherm; groene en rode tekst in tekeningen heeft weer de bedoelde grootte.
-Bij een begrip staan Vorige en Volgende als korte knoppen, met de naam van het begrip erboven, zodat een lange naam niet meer uit de knop loopt.
-Links naar lessen, proefjes en spelletjes met een lange naam staan in een lijstje waarin de naam mag doorlopen, in plaats van in een knop.
-Op een smalle telefoon past Met echte onderdelen weer in de knop.
