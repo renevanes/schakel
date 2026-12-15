@@ -4,12 +4,13 @@
  */
 import { DEVICES, MESSAGES, NET_CHAPTER, NET_LESSONS, PACKETS, PACKET_START, ROUTE_PACKETS, SECRET, SECRET_SHIFT } from './content/netwerk-lessen';
 import type { Words } from './content/pc-lessen';
-import { WIRE_WORD, YEAR, bitsOf, charset, fingerprint, guessSeconds, numberOf, powMod, shift } from './netwerk-core';
+import { downloadSec, glasMs, satMs, WIRE_WORD, YEAR, bitsOf, charset, fingerprint, guessSeconds, numberOf, powMod, shift } from './netwerk-core';
 import { FACTORS, FACTOR_KINDS, FINGER_CHANGED, FINGER_ORIGINAL, KEY_MOD, KEY_OPEN, KEY_SECRET, KEY_TRY, AGENT_STEPS, ATTACKS, ATTACK_GOALS, BACKUPS, NAME_BOX, KNOCKS, PATCH_START, PATCH_STEPS, SITES, WIFI } from './content/beveiliging-lessen';
 import { icon } from './icons';
 import { lang, t } from './i18n';
 import { renderKijkLesson, type KijkSet, type Widget } from './pc';
-import { matchWidget, orderWidget, twoWayWidget } from './kijk-widgets';
+import { keuzeRondes, matchWidget, orderWidget, twoWayWidget } from './kijk-widgets';
+import { BEL_STAPPEN, CEL_KEUZES, CEL_MBIT, CEL_RONDES, CLOUD_DINGEN, DC_DINGEN, DC_KEUZES, DC_RONDES, DOWNLOAD_KEUZES, DOWNLOAD_MBIT, DOWNLOAD_RONDES, KABEL_KEUZES, KABEL_RONDES, SAT_KEUZES, SAT_RONDES, WEB_STAPPEN } from './content/internet-lessen';
 import './netwerk.css';
 
 const w = (x: Words): string => x[lang === 'en' ? 1 : 0];
@@ -162,6 +163,15 @@ const WIDGETS: Record<string, Widget> = {
   },
   gijzel: twoWayWidget(BACKUPS.map((x) => ({ what: x.what, yes: x.saved })), ['check', () => t('Gered')], ['x', () => t('Kwijt')], () => t('Alles goed. Alleen een kopie die los staat, redt je.')),
   aituin: twoWayWidget(AGENT_STEPS.map((x) => ({ what: x.what, yes: !x.ask })), ['check', () => t('Zelf doen')], ['x', () => t('Vraag eerst')], () => t('Alles goed. Wat je niet terugdraait, vraagt hij eerst.')),
+  website: orderWidget(WEB_STAPPEN, [2, 4, 0, 5, 1, 3], () => t('Goed: zo komt een website van een server ergens anders op je scherm.')),
+  download: keuzeRondes(DOWNLOAD_RONDES.length, (i) => w(DOWNLOAD_RONDES[i].wat) + '?', (i) => downloadSec(DOWNLOAD_MBIT, DOWNLOAD_RONDES[i].mbit), DOWNLOAD_KEUZES, (v) => v + t(' seconden'), t('Deel de 8000 megabit door de snelheid.'), (i) => t('Goed: ') + downloadSec(DOWNLOAD_MBIT, DOWNLOAD_RONDES[i].mbit) + t(' seconden.'), t('Glasvezel is twintig keer zo snel als de oude telefoondraad.')),
+  zeekabel: keuzeRondes(KABEL_RONDES.length, (i) => w(KABEL_RONDES[i].wat) + '.', (i) => glasMs(KABEL_RONDES[i].km), KABEL_KEUZES, (v) => v + t(' milliseconden'), t('Deel de afstand door 200 kilometer per milliseconde.'), (i) => t('Goed: ') + glasMs(KABEL_RONDES[i].km) + t(' milliseconden.'), t('Heen en terug duurt twee keer zo lang.')),
+  celDelen: keuzeRondes(CEL_RONDES.length, (i) => num(CEL_RONDES[i]) + t(' mensen in de cel. Hoeveel megabit per seconde krijgt ieder?'), (i) => CEL_MBIT / CEL_RONDES[i], CEL_KEUZES, (v) => num(v), t('Deel de 1000 megabit door het aantal mensen.'), (i) => t('Goed: ') + num(CEL_MBIT / CEL_RONDES[i]) + t(' megabit per seconde.'), t('Bij duizend mensen krijgt ieder nog maar één megabit: daarom zet een provider dan een extra mast neer.')),
+  bellen: orderWidget(BEL_STAPPEN, [3, 0, 5, 2, 4, 1], () => t('Goed: zo is je stem binnen een vijfde seconde bij de ander.')),
+  satelliet: keuzeRondes(SAT_RONDES.length, (i) => w(SAT_RONDES[i].wat) + '.', (i) => satMs(SAT_RONDES[i].km), SAT_KEUZES, (v) => v + t(' milliseconden'), t('Reken vier keer de hoogte, gedeeld door 300 kilometer per milliseconde.'), (i) => t('Goed: ') + satMs(SAT_RONDES[i].km) + t(' milliseconden.'), t('Hoe lager de satelliet, hoe sneller het antwoord.')),
+  datacenter: twoWayWidget(DC_DINGEN, ['check', () => t('Staat erin')], ['x', () => t('Staat er niet')], () => t('Alles goed. Een datacenter heeft servers zonder scherm, koeling, noodstroom en glasvezel.')),
+  dcStroom: keuzeRondes(DC_RONDES.length, (i) => w(DC_RONDES[i].wat), (i) => DC_RONDES[i].goed, DC_KEUZES, (v) => v + t(' megawatt'), t('Tel de stroom op, en bedenk waar die uiteindelijk blijft.'), (i) => t('Goed: ') + DC_RONDES[i].goed + t(' megawatt.'), t('Alle stroom wordt warmte: die kun je beter gebruiken dan wegblazen.')),
+  cloud: twoWayWidget(CLOUD_DINGEN, ['check', () => t('Datacenter')], ['x', () => t('Eigen apparaat')], () => t('Alles goed. Wat zonder internet niet werkt, gebeurt meestal ver weg.')),
   nep: twoWayWidget(MESSAGES.map((m) => ({ what: m.what, yes: !m.fake })), ['check', () => t('Vertrouw ik')], ['x', () => t('Nep')], () => t('Alles goed. Bij twijfel: niet klikken.')),
 };
 

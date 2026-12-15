@@ -984,7 +984,70 @@ const SEC: Record<string, Art[]> = {
       '<rect x="150" y="30" width="34" height="24" rx="6" class="code"/>' + tx(167, 47, L('ja', 'yes'), 'mid small codetx') + '<rect x="150" y="62" width="34" height="24" rx="6" class="part"/>' + tx(167, 79, L('nee', 'no'), 'mid small')],
   ],
 };
-const CARDS: Record<string, Art[]> = { ...DIEP, ...NET, ...SEC, ...AI, ...PC, ...REKEN, ...VERHAAL, ...AI_VERHAAL, ...AI_OMJEHEEN, ...AI_STAP_ART, ...VAK_ART, ...AI_VAK_ART, ...PAD_VERHAAL_ART, ...GESCHIEDENIS_ART, ...APPARATEN_ART, ...IDEEEN_ART, ...SOFTWARE_ART };
+/* Het internet van binnen (vierde deel van Netwerk) en Hoe een website werkt. */
+const vezel = (x1: number, x2: number, y: number, cls = 'sig'): string => '<path d="M' + x1 + ' ' + y + 'H' + x2 + '" class="w thick"/><path d="M' + x1 + ' ' + y + 'H' + x2 + '" class="' + cls + '"/>';
+const rek = (x: number, y: number, n = 6): string => '<rect x="' + x + '" y="' + y + '" width="40" height="' + (n * 12 + 6) + '" rx="2" class="part"/>' + Array.from({ length: n }, (_, i) => '<rect x="' + (x + 4) + '" y="' + (y + 4 + i * 12) + '" width="32" height="9" rx="1" class="chip"/>').join('');
+const mast2 = (x: number, y: number): string => '<path d="M' + x + ' ' + (y - 60) + 'L' + (x - 12) + ' ' + y + 'M' + x + ' ' + (y - 60) + 'L' + (x + 12) + ' ' + y + 'M' + (x - 8) + ' ' + (y - 20) + 'H' + (x + 8) + '" class="w"/><path d="M' + (x + 6) + ' ' + (y - 66) + 'a10 10 0 0 1 0 14M' + (x + 10) + ' ' + (y - 70) + 'a16 16 0 0 1 0 22" class="w fine"/>';
+const satje = (x: number, y: number): string => '<rect x="' + (x - 7) + '" y="' + (y - 7) + '" width="14" height="14" rx="2" class="chip"/><rect x="' + (x - 30) + '" y="' + (y - 4) + '" width="20" height="8" class="code"/><rect x="' + (x + 10) + '" y="' + (y - 4) + '" width="20" height="8" class="code"/>';
+const golfjes = (x: number, y: number): string => '<path d="M0 ' + y + 'q15 -6 30 0t30 0t30 0t30 0t30 0t30 0t30 0t30 0" class="w fine" transform="translate(' + x + ' 0)"/>';
+const INT: Record<string, Art[]> = {
+  'net-hoe-een-website-werkt': [
+    [['Je browser vraagt, de server antwoordt.', 'Your browser asks, the server answers.'], device(50, 60, L('browser', 'browser')) + '<path d="M80 52H150M150 70H80" class="arrow"/>' + rek(170, 20)],
+    [['Eerst de naam opzoeken in het adresboek.', 'First look up the name in the address book.'], urlBar(10, 30, 'schakel.nl') + '<path d="M120 60V80" class="arrow"/>' + tx(120, 100, '185.199.108.153', 'mid small')],
+    [['De tekst, daarna plaatjes en opmaak.', 'The text, then pictures and layout.'], doc(30, 30, 5) + packet(120, 50, '1') + packet(150, 70, '2') + packet(180, 50, '3')],
+    [['De browser tekent de pagina.', 'The browser draws the page.'], '<rect x="40" y="16" width="160" height="90" rx="6" class="screen"/><rect x="52" y="28" width="80" height="10" class="code"/><rect x="52" y="46" width="136" height="40" class="paper"/>'],
+  ],
+  'net-koper-en-glasvezel': [
+    [['Hoe verder het kastje, hoe trager.', 'The further the box, the slower.'], '<rect x="20" y="40" width="30" height="50" rx="3" class="part"/>' + wire('M50 70C90 40 130 100 170 70H200') + device(210, 60, '')],
+    [['Licht kaatst door de glasdraad.', 'Light bounces through the glass thread.'], '<rect x="10" y="44" width="220" height="32" rx="16" class="paper"/><path d="M14 60L50 48L90 72L130 48L170 72L210 48" class="sig hot"/>'],
+    [['Veel kleuren licht in één vezel.', 'Many colours of light in one fibre.'], ['#e5484d', '#30a46c', '#3e63dd'].map((c, i) => '<path d="M10 ' + (36 + i * 24) + 'L90 60" stroke="' + c + '" stroke-width="3"/>').join('') + vezel(90, 160, 60) + ['#e5484d', '#30a46c', '#3e63dd'].map((c, i) => '<path d="M160 60L230 ' + (36 + i * 24) + '" stroke="' + c + '" stroke-width="3"/>').join('')],
+    [['Eén vezel gesplitst over de huizen.', 'One fibre split over the homes.'], vezel(10, 90, 60) + [30, 60, 90].map((y) => '<path d="M90 60L170 ' + y + '" class="sig"/>' + '<rect x="172" y="' + (y - 10) + '" width="40" height="20" rx="3" class="paper"/>').join('')],
+  ],
+  'net-kabels-onder-de-zee': [
+    [['Glas in het midden, staal en plastic eromheen.', 'Glass in the middle, steel and plastic around it.'], '<circle cx="120" cy="60" r="44" class="chip"/><circle cx="120" cy="60" r="34" class="part"/><circle cx="120" cy="60" r="22" class="paper"/>' + [0, 1, 2, 3].map((i) => '<circle cx="' + (112 + (i % 2) * 16) + '" cy="' + (52 + Math.floor(i / 2) * 16) + '" r="4" class="screen"/>').join('')],
+    [['Om de 70 kilometer een versterker.', 'An amplifier every 70 kilometres.'], golfjes(0, 20) + wire('M0 96H240') + [50, 120, 190].map((x) => '<rect x="' + (x - 10) + '" y="88" width="20" height="16" rx="4" class="chip"/>').join('')],
+    [['6000 kilometer in 30 milliseconden.', '6000 kilometres in 30 milliseconds.'], globe(40, 60, 22) + '<path d="M62 60Q120 20 178 60" class="sig dash"/>' + globe(200, 60, 22)],
+    [['Een web van kabels: altijd een andere weg.', 'A web of cables: always another way.'], [[40, 30], [120, 20], [200, 40], [60, 95], [180, 95]].map(([x, y]) => '<circle cx="' + x + '" cy="' + y + '" r="8" class="router"/>').join('') + '<path d="M40 30L120 20L200 40L180 95L60 95L40 30M120 20L60 95M120 20L180 95" class="w fine"/>'],
+  ],
+  'net-zendmasten-en-cellen': [
+    [['Het land in cellen, elk met een mast.', 'The country in cells, each with a mast.'], [[60, 40], [120, 40], [180, 40], [90, 90], [150, 90]].map(([x, y]) => '<path d="M' + (x - 30) + ' ' + y + 'l15 -26h30l15 26l-15 26h-30z" class="paper"/>' + '<circle cx="' + x + '" cy="' + y + '" r="3" class="hot"/>').join('')],
+    [['Veel mensen delen één mast.', 'Many people share one mast.'], mast2(60, 110) + Array.from({ length: 12 }, (_, i) => '<circle cx="' + (110 + (i % 6) * 20) + '" cy="' + (50 + Math.floor(i / 6) * 30) + '" r="6" class="skin"/>').join('')],
+    [['Doorgegeven aan de volgende mast.', 'Handed over to the next mast.'], mast2(40, 110) + mast2(200, 110) + '<rect x="100" y="80" width="40" height="18" rx="6" class="part"/><path d="M110 70H150" class="arrow"/>'],
+    [['Onder de mast: glasvezel.', 'Under the mast: fibre.'], mast2(60, 100) + vezel(60, 230, 106)],
+  ],
+  'net-wat-er-gebeurt-als-je-belt': [
+    [['Je stem wordt een golf en dan getallen.', 'Your voice becomes a wave and then numbers.'], '<path d="M20 60q10 -30 20 0t20 0t20 0t20 0" class="sig"/>' + '<path d="M110 60H140" class="arrow"/>' + tx(190, 64, '12 40 33 7', 'mid small')],
+    [['Klein gemaakt: een beschrijving van je stem.', 'Made small: a description of your voice.'], '<rect x="20" y="30" width="80" height="60" rx="4" class="paper"/><path d="M110 60H140" class="arrow"/><rect x="150" y="48" width="40" height="24" rx="4" class="paper"/>'],
+    [['Het netwerk zoekt de mast van de ander.', 'The network looks for the other person’s mast.'], mast2(40, 110) + '<path d="M60 40Q120 0 180 40" class="sig dash"/>' + mast2(200, 110)],
+    [['Binnen een vijfde seconde.', 'Within a fifth of a second.'], '<circle cx="120" cy="60" r="40" class="paper"/><path d="M120 60V26M120 60L140 48" class="w thick"/><path d="M120 20A40 40 0 0 1 158 48" class="sig thick hot" fill="none"/>'],
+  ],
+  'net-internet-via-satellieten': [
+    [['Een schotel op een schip.', 'A dish on a ship.'], satje(160, 24) + '<path d="M150 30L80 80" class="sig dash"/>' + '<path d="M40 90H120L110 104H50Z" class="part"/><path d="M80 90V76a10 10 0 0 1 10 -10" class="w"/>' + golfjes(0, 108)],
+    [['Hoog: heen en terug een halve seconde.', 'High: there and back half a second.'], globe(60, 90, 26) + satje(190, 16) + '<path d="M80 74L178 22M184 26L86 80" class="sig dash"/>'],
+    [['Laag: duizenden satellieten rond de aarde.', 'Low: thousands of satellites around the earth.'], '<circle cx="120" cy="60" r="30" class="globe"/>' + Array.from({ length: 10 }, (_, i) => { const a = (i / 10) * 2 * Math.PI; return '<circle cx="' + Math.round(120 + 46 * Math.cos(a)) + '" cy="' + Math.round(60 + 46 * Math.sin(a)) + '" r="3" class="hot"/>'; }).join('')],
+    [['Eén satelliet voor een heel gebied.', 'One satellite for a whole area.'], satje(120, 20) + '<path d="M120 28L40 100H200Z" class="sig dash" fill="none"/>'],
+  ],
+  'net-wat-er-in-een-datacenter-staat': [
+    [['Rekken vol servers.', 'Racks full of servers.'], rek(20, 20) + rek(70, 20) + rek(120, 20) + rek(170, 20)],
+    [['Bovenin elk rek een switch.', 'A switch at the top of each rack.'], rek(30, 40, 5) + rek(170, 40, 5) + '<rect x="90" y="10" width="60" height="16" rx="3" class="code"/><path d="M50 40V26H90M190 40V26H150" class="w"/>'],
+    [['Accu’s en een dieselmotor voor noodstroom.', 'Batteries and a diesel engine for emergency power.'], battery(60, 60) + '<rect x="130" y="40" width="80" height="50" rx="6" class="part"/><circle cx="150" cy="90" r="8" class="chip"/><circle cx="190" cy="90" r="8" class="chip"/>'],
+    [['Hekken, pasjes en sloten.', 'Fences, passes and locks.'], lock(120, 56) + '<path d="M20 100V40M40 100V40M200 100V40M220 100V40M10 50H50M190 50H230" class="w"/>'],
+  ],
+  'net-koelen-en-stroom': [
+    [['Stroom erin, warmte eruit.', 'Power in, heat out.'], '<path d="M20 60H70" class="arrow"/>' + rek(90, 20) + '<path d="M140 50q10 -10 0 -20M156 50q10 -10 0 -20M172 50q10 -10 0 -20" class="sig hot"/>'],
+    [['Koud voor, warm achter.', 'Cold in front, warm behind.'], rek(50, 20) + rek(150, 20) + '<path d="M120 100V30" class="sig"/><path d="M30 30V100M210 30V100" class="sig hot"/>'],
+    [['Alle stroom gedeeld door die voor de computers.', 'All the power divided by that for the computers.'], tx(120, 50, '15 : 10 = 1,5', 'mid')],
+    [['Warmte naar de huizen in de buurt.', 'Heat to the homes nearby.'], rek(20, 30, 5) + '<path d="M70 70H150" class="sig hot"/>' + '<path d="M160 90V60L185 40L210 60V90Z" class="paper"/>'],
+  ],
+  'net-de-cloud': [
+    [['Huren: meer servers als het druk wordt.', 'Renting: more servers when it gets busy.'], rek(30, 30, 5) + '<path d="M90 60H130" class="arrow"/>' + rek(140, 30, 5) + rek(186, 30, 5)],
+    [['Eén server doet zich voor als veel computers.', 'One server pretends to be many computers.'], '<rect x="40" y="20" width="160" height="80" rx="6" class="part"/>' + [0, 1, 2, 3].map((i) => '<rect x="' + (50 + i * 37) + '" y="34" width="30" height="52" rx="3" class="screen"/>').join('')],
+    [['Je telefoon stuurt de vraag.', 'Your phone sends the question.'], phone(50, 60, '') + '<path d="M80 50H160M160 70H80" class="arrow"/>' + rek(176, 24)],
+    [['Een eigen kopie met je eigen sleutel.', 'Your own copy with your own key.'], doc(40, 30, 4) + lock(150, 56) + doc(180, 30, 4)],
+  ],
+};
+
+const CARDS: Record<string, Art[]> = { ...DIEP, ...NET, ...SEC, ...INT, ...AI, ...PC, ...REKEN, ...VERHAAL, ...AI_VERHAAL, ...AI_OMJEHEEN, ...AI_STAP_ART, ...VAK_ART, ...AI_VAK_ART, ...PAD_VERHAAL_ART, ...GESCHIEDENIS_ART, ...APPARATEN_ART, ...IDEEEN_ART, ...SOFTWARE_ART };
 /* Tekeningen bij de extra uitlegkaarten komen achter de tekeningen die de les al had. */
 for (const [slug, extra] of Object.entries(AI_VERDIEPING_ART)) CARDS[slug] = [...(CARDS[slug] ?? []), ...extra];
 export function lessonArt(slug: string, n: number): string {

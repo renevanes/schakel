@@ -6,7 +6,7 @@
 import { ECHO_KEUZES, ECHO_RONDES, FOTO_STAPPEN, GPS_KEUZES, GPS_RONDES, SENSOREN, SENSOR_RONDES, TELEFOON_DELEN, TELEFOON_RONDES, IR_KNOPPEN, IR_RONDES, KOEL_STAPPEN, MAGNETRON_KEUZES, MAGNETRON_RONDES, PANNEN, WAS_OVERGANGEN, WAS_STANDEN, CLIP_DOELEN, DYNAMO_DOEL, MOTOR_HALVE_SLAGEN, STAPPEN_RONDJE, STAP_HOEKEN, STAP_KEUZES, ACCU_GEBRUIK, ACCU_KEUZES, ACCU_MAH, BATTERIJ_DOELEN, CEL_VOLT, KWH_APPARATEN, KWH_KEUZES, NET_RONDES, NET_STAPPEN, OPSLAG_DUUR, TRAFO, TRAFO_DOELEN, WIND, WISSEL_DOELEN, WISSEL_TOP, ZON_HOOGTES, AANRAAK_DOELEN, KABEL_BEELDEN, KABEL_FPS, KABEL_GBIT, LCD_DOELEN, LIJN_BEELD, OLED_LCD, SIGNAAL_RONDES, TV_STAPPEN, CAMERA_STAPPEN, RGB_DOELEN, SCHERP_KEUZES, SCHERP_SCHERM, STAAF_KEGEL, VIDEO_PAREN, AFSTEM_SPOEL, AFSTEM_ZENDERS, AMFM_RONDES, ANTENNE_GOLVEN, ANTENNE_KEUZES, HOOG_LAAG, KLIF_KM, LUCHT_GOLVEN, ONTVANGER_BLOKKEN, APP_CHAPTER, APP_LESSONS, BITS_GRENS, DAC_RIJ, KLANK_DOELEN, MEET_KEUZES, MEET_TONEN, MP3_DELEN, ONWEER_SECONDEN, OOR_GELUIDEN, STREAM_AANVOER, TOON_DOELEN, VERSTERKER } from './content/apparaten-lessen';
 import { echoAfstand, gpsKm, bitsNaarPauzes, magnetronSec, pauzesNaarBits, motorRichting, paperclips, stappenVoor, accuUren, kwh, netFreq, netSpanning, serieVolt, trafoVolt, windDeel, zonDeel, kabelBeste, kabelGbit, lcdDoor, signaalNiveaus, beeldje, oogPuntje, scherpKeuze, verschil, zelfdeKleur, DAC_WAARDEN, afstemFreq, antenneLengte, digitaalKwaliteit, fmKwaliteit, gevonden, modulatiePad, ontvangst, afgeplat, afronden, besteVersterking, dacGetal, dacVolt, golfPad, grootsteFout, haperingen, heenEnWeer, isToon, klankPad, kleinsteBits, kleinsteVoorraad, laagsteMeetsnelheid, onweerKm, oorVeilig, schuifNaarHz, stapjesPad, uitTop, vangtToon, versterkerPad, zelfdeKlank, zelfdeToon } from './apparaten-core';
 import { renderKijkLesson, type KijkSet, type Widget } from './pc';
-import { orderWidget, twoWayWidget } from './kijk-widgets';
+import { keuzeRondes, orderWidget, twoWayWidget } from './kijk-widgets';
 import { icon } from './icons';
 import { lang, t } from './i18n';
 import './apparaten.css';
@@ -671,30 +671,6 @@ const aanraak: Widget = {
 };
 
 /* ---------------------------------------------------------------- Deel 6: Energie */
-/** Rondes waarin je steeds één getal uit vaste keuzes kiest. */
-function keuzeRondes(n: number, vraag: (i: number) => string, goed: (i: number) => number, keuzes: number[], toon: (v: number) => string, fout: string, goedTekst: (i: number) => string, klaar: string): Widget {
-  return {
-    html: () => '<p class="pc-big" data-q role="status"></p><div class="row" data-opts role="group" aria-label="' + t('Keuzes') + '"></div><p data-say role="status"></p>',
-    mount: (root, done) => {
-      let ronde = 0;
-      const draw = () => {
-        root.querySelector('[data-q]')!.textContent = ronde >= n ? '' : vraag(ronde);
-        root.querySelector('[data-opts]')!.innerHTML = ronde >= n ? '' : keuzes.map((k) => '<button type="button" class="chip" data-v="' + k + '">' + toon(k) + '</button>').join('');
-      };
-      root.querySelector<HTMLElement>('[data-opts]')!.onclick = (e) => {
-        const b = (e.target as HTMLElement).closest<HTMLElement>('[data-v]');
-        if (!b) return;
-        const say = root.querySelector('[data-say]')!;
-        if (Math.abs(+b.dataset.v! - goed(ronde)) > 1e-9) { say.textContent = fout; return; }
-        say.textContent = goedTekst(ronde);
-        ronde++;
-        if (ronde >= n) { say.textContent += ' ' + klaar; done(); }
-        draw();
-      };
-      draw();
-    },
-  };
-}
 
 /** Les Wat er in een batterij gebeurt: zet cellen achter elkaar tot de spanning klopt. */
 const batterijSerie: Widget = {

@@ -5,14 +5,16 @@
  */
 import type { PcLesson, Words } from './pc-lessen';
 import { SEC_LESSONS } from './beveiliging-lessen';
+import { INT_LESSONS, WEB_LESSON } from './internet-lessen';
 
 export const NET_CHAPTER_ID = 13;
 export const NET_CHAPTER = { key: String(NET_CHAPTER_ID), title: ['Netwerk en veiligheid', 'Networks and security'] as Words, sub: ['Hoe computers met elkaar praten, en hoe je dat veilig houdt', 'How computers talk to each other, and how to keep that safe'] as Words, icon: 'wifi' };
-/** Twee delen, elk met één mijlpaal (blauwdruk, 14 dec 2026): eerst hoe berichten reizen, dan hoe je ze veilig houdt. */
+/** Vier delen, elk met één mijlpaal (blauwdruk, 14 dec 2026): eerst hoe berichten reizen, dan hoe je ze veilig houdt en beveiligt, en hoe het internet van binnen werkt. */
 export const NET_PARTS: { title: Words; sub: Words; first: string }[] = [
-  { title: ['Hoe berichten reizen', 'How messages travel'], sub: ['Bits over een draad, pakketjes en adressen', 'Bits over a wire, packets and addresses'], first: 'net-bits-over-een-draad' },
+  { title: ['Hoe berichten reizen', 'How messages travel'], sub: ['Bits over een draad, pakketjes, adressen en hoe een website werkt', 'Bits over a wire, packets, addresses and how a website works'], first: 'net-bits-over-een-draad' },
   { title: ['Veilig online', 'Safe online'], sub: ['Sterke wachtwoorden, versleutelen en nepberichten herkennen', 'Strong passwords, encryption and spotting fake messages'], first: 'net-wachtwoorden' },
   { title: ['Beveiligen', 'Securing'], sub: ['Aanvallen, sleutels, de poortwachter, updates en reservekopieën', 'Attacks, keys, the gatekeeper, updates and backups'], first: 'net-wat-is-een-aanval' },
+  { title: ['Het internet van binnen', 'Inside the internet'], sub: ['Koper en glasvezel, zeekabels, zendmasten, bellen, satellieten en datacenters', 'Copper and fibre, sea cables, phone masts, calling, satellites and data centres'], first: 'net-koper-en-glasvezel' },
 ];
 
 /* ---------- De gegevens van de proefjes ---------- */
@@ -105,6 +107,7 @@ export const NET_LESSONS: PcLesson[] = [
       { q: ['Hoe lijkt een IP-adres op je geheugenchip?', 'How is an IP address like your memory chip?'], opts: [['Allebei zijn het nummers die een plek aanwijzen', 'Both are numbers that point to a place'], ['Allebei onthouden ze getallen', 'Both remember numbers'], ['Ze lijken er niet op', 'They are not alike'], ["Allebei vertellen ze wat er in een ontvangen bericht staat","They both tell you what is inside a received message"]], a: 0, why: ['Een adres wijst aan waar iets heen moet.', 'An address points to where something must go.'] },
     ],
   },
+  WEB_LESSON,
   {
     slug: 'net-wachtwoorden',
     title: ['Sterke wachtwoorden', 'Strong passwords'],
@@ -157,4 +160,5 @@ export const NET_LESSONS: PcLesson[] = [
     ],
   },
   ...SEC_LESSONS,
+  ...INT_LESSONS,
 ];

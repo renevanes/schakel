@@ -95,3 +95,28 @@ export function twoWayWidget(rows: { what: Words; yes: boolean }[], yes: [string
     },
   };
 }
+
+/** Rondes waarin je steeds één getal uit vaste keuzes kiest. */
+export function keuzeRondes(n: number, vraag: (i: number) => string, goed: (i: number) => number, keuzes: number[], toon: (v: number) => string, fout: string, goedTekst: (i: number) => string, klaar: string): Widget {
+  return {
+    html: () => '<p class="pc-big" data-q role="status"></p><div class="row" data-opts role="group" aria-label="' + t('Keuzes') + '"></div><p data-say role="status"></p>',
+    mount: (root, done) => {
+      let ronde = 0;
+      const draw = () => {
+        root.querySelector('[data-q]')!.textContent = ronde >= n ? '' : vraag(ronde);
+        root.querySelector('[data-opts]')!.innerHTML = ronde >= n ? '' : keuzes.map((k) => '<button type="button" class="chip" data-v="' + k + '">' + toon(k) + '</button>').join('');
+      };
+      root.querySelector<HTMLElement>('[data-opts]')!.onclick = (e) => {
+        const b = (e.target as HTMLElement).closest<HTMLElement>('[data-v]');
+        if (!b) return;
+        const say = root.querySelector('[data-say]')!;
+        if (Math.abs(+b.dataset.v! - goed(ronde)) > 1e-9) { say.textContent = fout; return; }
+        say.textContent = goedTekst(ronde);
+        ronde++;
+        if (ronde >= n) { say.textContent += ' ' + klaar; done(); }
+        draw();
+      };
+      draw();
+    },
+  };
+}

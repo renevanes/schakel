@@ -4,15 +4,16 @@ import { nl } from '../src/content/nl';
 import { en } from '../src/content/en';
 import { DEVICES, MESSAGES, NET_CHAPTER_ID, NET_LESSONS, PACKET_START, PACKETS, ROUTE_PACKETS, SECRET, SECRET_SHIFT } from '../src/content/netwerk-lessen';
 import { currentPath, pathItems, pathOf } from '../src/paths';
-import { WIRE_WORD, YEAR, bitsOf, fingerprint, guessSeconds, numberOf, powMod, shift } from '../src/netwerk-core';
+import { downloadSec, glasMs, satMs, WIRE_WORD, YEAR, bitsOf, fingerprint, guessSeconds, numberOf, powMod, shift } from '../src/netwerk-core';
 import { FACTORS, FACTOR_KINDS, FINGER_CHANGED, FINGER_ORIGINAL, KEY_MOD, KEY_OPEN, KEY_SECRET, KEY_TRY, PATCH_START, PATCH_STEPS } from '../src/content/beveiliging-lessen';
+import { CEL_KEUZES, CEL_MBIT, CEL_RONDES, DC_KEUZES, DC_RONDES, DOWNLOAD_KEUZES, DOWNLOAD_MBIT, DOWNLOAD_RONDES, KABEL_KEUZES, KABEL_RONDES, SAT_KEUZES, SAT_RONDES } from '../src/content/internet-lessen';
 import { PAD_VERHALEN } from '../src/content/pad-verhaal';
 const verhaal = (k: string): string[] => PAD_VERHALEN.find((v) => v.pad === k)!.lessons.map((l) => l.slug);
 
 describe('Netwerk en veiligheid', () => {
-  it('heeft zeventien lessen met uitleg, een proefje en vragen, in het Nederlands en het Engels', () => {
-    expect(NET_LESSONS).toHaveLength(17);
-    expect(new Set(NET_LESSONS.map((l) => l.widget.w)).size).toBe(17);
+  it('heeft zesentwintig lessen met uitleg, een proefje en vragen, in het Nederlands en het Engels', () => {
+    expect(NET_LESSONS).toHaveLength(26);
+    expect(new Set(NET_LESSONS.map((l) => l.widget.w)).size).toBe(26);
     const src = readFileSync('src/netwerk.ts', 'utf8');
     for (const l of NET_LESSONS) {
       expect(l.slug).toMatch(/^net-[a-z0-9-]+$/);
@@ -53,5 +54,14 @@ describe('Netwerk en veiligheid', () => {
     }
     expect(FACTORS.every((f) => f.kind < FACTOR_KINDS.length)).toBe(true);
     expect([...PATCH_START].sort()).toEqual(PATCH_STEPS.map((_, i) => i));
+  });
+  it('het internet van binnen rekent goed', () => {
+    expect(DOWNLOAD_RONDES.map((r) => downloadSec(DOWNLOAD_MBIT, r.mbit))).toEqual([160, 8, 80]);
+    expect(KABEL_RONDES.map((r) => glasMs(r.km))).toEqual([2, 30, 100]);
+    expect(SAT_RONDES.map((r) => satMs(r.km))).toEqual([480, 7, 16]);
+    expect(CEL_RONDES.map((n) => CEL_MBIT / n)).toEqual([100, 10, 1]);
+    // Elk goed antwoord staat precies één keer tussen de keuzes.
+    for (const [goed, keuzes] of [[DOWNLOAD_RONDES.map((r) => downloadSec(DOWNLOAD_MBIT, r.mbit)), DOWNLOAD_KEUZES], [KABEL_RONDES.map((r) => glasMs(r.km)), KABEL_KEUZES], [SAT_RONDES.map((r) => satMs(r.km)), SAT_KEUZES], [CEL_RONDES.map((n) => CEL_MBIT / n), CEL_KEUZES], [DC_RONDES.map((r) => r.goed), DC_KEUZES]] as const)
+      for (const g of goed) expect(keuzes.filter((k) => k === g)).toHaveLength(1);
   });
 });

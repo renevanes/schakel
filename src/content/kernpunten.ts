@@ -321,6 +321,51 @@ export const KERNPUNTEN: Record<string, Point[]> = {
     ["De chip voegt foto’s samen tegen ruis en maakt ze kleiner.", "The chip merges photos against noise and makes them smaller."],
     ["De cloud is de computer van iemand anders, ver weg.", "The cloud is someone else’s computer, far away."],
   ],
+  'net-hoe-een-website-werkt': [
+    ["Een website staat op een server die op vragen wacht.", "A website lives on a server that waits for questions."],
+    ["Je browser zoekt eerst het nummer bij de naam op.", "Your browser first looks up the number for the name."],
+    ["De server stuurt tekst, plaatjes en opmaak; je browser tekent de pagina.", "The server sends text, pictures and layout; your browser draws the page."],
+  ],
+  'net-koper-en-glasvezel': [
+    ["Door koper gaan elektrische signalen die verzwakken met de afstand.", "Electrical signals that weaken with distance go through copper."],
+    ["Door glasvezel gaan flitsjes licht die ver komen.", "Flashes of light that travel far go through fibre."],
+    ["Veel kleuren licht tegelijk maken één vezel nog sneller.", "Many colours of light at once make one fibre even faster."],
+  ],
+  'net-kabels-onder-de-zee': [
+    ["Bijna al het internet tussen werelddelen gaat door zeekabels.", "Almost all the internet between continents goes through sea cables."],
+    ["Om de 70 kilometer maakt een versterker het licht weer fel.", "Every 70 kilometres an amplifier makes the light bright again."],
+    ["Licht in glas gaat 200 kilometer per milliseconde.", "Light in glass travels 200 kilometres per millisecond."],
+  ],
+  'net-zendmasten-en-cellen': [
+    ["Het land is verdeeld in cellen, elk met een mast.", "The country is divided into cells, each with a mast."],
+    ["Iedereen in een cel deelt de snelheid van de mast.", "Everyone in a cell shares the speed of the mast."],
+    ["Achter de mast gaat je bericht gewoon door glasvezel.", "Behind the mast your message simply goes through fibre."],
+  ],
+  'net-wat-er-gebeurt-als-je-belt': [
+    ["Je stem wordt gemeten en klein gemaakt in getallen.", "Your voice is measured and made small in numbers."],
+    ["Het netwerk weet bij welke masten de ander is.", "The network knows which masts the other person is near."],
+    ["Alles moet binnen een vijfde seconde, anders praat je door elkaar.", "Everything has to happen within a fifth of a second, or you talk over each other."],
+  ],
+  'net-internet-via-satellieten': [
+    ["Satellieten brengen internet waar geen kabel of mast is.", "Satellites bring internet where there is no cable or mast."],
+    ["Heen en terug is vier keer de hoogte van de satelliet.", "There and back is four times the height of the satellite."],
+    ["Lage satellieten zijn snel, maar je hebt er duizenden nodig.", "Low satellites are fast, but you need thousands of them."],
+  ],
+  'net-wat-er-in-een-datacenter-staat': [
+    ["Een datacenter is een hal vol rekken met servers.", "A data centre is a hall full of racks of servers."],
+    ["Switches verbinden de servers met elkaar en met de buitenwereld.", "Switches connect the servers to each other and to the outside world."],
+    ["Alles is dubbel uitgevoerd, met accu’s en noodstroom.", "Everything is doubled up, with batteries and emergency power."],
+  ],
+  'net-koelen-en-stroom': [
+    ["Bijna alle stroom van een datacenter wordt warmte.", "Almost all the power of a data centre becomes heat."],
+    ["Koelen met buitenlucht maakt een datacenter zuiniger.", "Cooling with outside air makes a data centre more efficient."],
+    ["De warmte kan huizen en kassen in de buurt verwarmen.", "The heat can warm homes and greenhouses nearby."],
+  ],
+  'net-de-cloud': [
+    ["De cloud is computers in datacenters van bedrijven.", "The cloud is computers in companies’ data centres."],
+    ["Eén server doet zich voor als veel losse computers.", "One server pretends to be many separate computers."],
+    ["Wat ver weg staat, kan een bedrijf lezen; houd ook een eigen kopie.", "What is far away, a company can read; keep your own copy too."],
+  ],
   'verhaal-wat-doet-een-computer': [
     ["Een computer doet steeds drie dingen: onthouden, rekenen en laten zien.", "A computer always does three things: remember, calculate and show."],
     ["Alles in een computer is een getal: een letter, een foto en een liedje ook.", "Everything in a computer is a number: a letter, a photo and a song too."],
