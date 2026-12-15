@@ -8,7 +8,6 @@ import { KERNPUNTEN } from './content/kernpunten';
 import { learnedTerms } from './begrippen';
 import { lang, t } from './i18n';
 import { icon } from './icons';
-import { lookedOpenText } from './lesson-progress';
 
 /** De kernpunten van een les in de gekozen taal. Zonder kernpunten: de zin Dit leer je van de les. */
 export function klaarPoints(slug: string, learn = ''): string[] {
@@ -24,9 +23,9 @@ export function klaarPoints(slug: string, learn = ''): string[] {
 export function klaarHead(title: string, open = 0, cover = true): string {
   const done = open === 0;
   /* Theorie heeft geen voorblad: daar staan de open vragen alleen hieronder. */
-  const sub = done ? title : open < 0 ? t('Je hebt je programma nog niet nagekeken. Dat kan later ook, via het voorblad van de les.') : cover ? lookedOpenText(open) : (open === 1 ? t('Eén vraag is nog niet beantwoord of nog niet goed.') : open + t(' vragen zijn nog niet beantwoord of nog niet goed.')) + ' ' + t('Maak ze hieronder.');
+  const sub = done ? title : open < 0 ? t('Je programma is nog niet nagekeken. Dat kan later ook.') : (open === 1 ? t('1 vraag nog open.') : open + t(' vragen nog open.')) + ' ' + (cover ? t('Maak ze hieronder of later.') : t('Maak ze hieronder.'));
   return '<section class="klaar-head' + (done ? '' : ' is-open') + '" data-klaar-head><span class="klaar-mark" aria-hidden="true">' + icon(done ? 'check' : 'flag') + '</span>' +
-    '<div class="klaar-text"><p class="klaar-kicker">' + t('Klaar') + '</p><h2 tabindex="-1">' + (done ? t('Les klaar!') : t('Einde van de les')) + '</h2><p>' + sub + '</p></div></section>';
+    '<div class="klaar-text"><h2 tabindex="-1">' + (done ? t('Les klaar!') : t('Einde van de les')) + '</h2><p>' + sub + '</p></div></section>';
 }
 
 /** De samenvatting: wat je nu weet, en de nieuwe begrippen om aan te tikken. */

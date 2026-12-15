@@ -382,14 +382,15 @@ export function renderModule(slug: string): void {
       '<div class="row"><button class="btn" type="button" data-nav="-1">' + t('Terug') + '</button>' +
       '<button class="btn primary" type="button" data-nav="1">' + (questionStatus(q, attemptFor(bank, q)) === 'unanswered' ? t('Sla over') :
       qi + 1 < questions.length ? t('Volgende vraag') : t('Verder')) + '</button></div>';
-    return klaarScreen(m.slug, m.title, '', openCount(), false) + reviewSlot() +
+    return klaarScreen(m.slug, m.title, '', openCount(), false) +
+      (next ? nextUpNote({ title: next.title, href: '#theorie-' + next.slug, art: next.lesson ? lessonThumb(next.lesson) : undefined }) : '') +
+      reviewSlot() +
       '<div class="row"><button class="btn" type="button" data-nav="-1">' + t('Terug') + '</button></div>' +
       '<a class="btn" href="#meer-oefenen-' + m.slug + '">' + t('Oefen meer') + '</a>' +
       (game ? nameLinks([{ href: '#spel-' + game.key, ic: gameIcon(game.key), title: t('Speel: ') + game.title }]) : '') +
       (lesson ? '<div class="card stack">' + kindTag('bouw') + '<strong>' + lesson.title + '</strong><div class="row">' +
         '<a class="btn" href="#les-' + lesson.id + '?werk=real">' + t('Met echte onderdelen') + '</a>' +
         '<a class="btn" href="#les-' + lesson.id + '?werk=digital">' + t('Op het scherm') + '</a></div></div>' : '') +
-      (next ? nextUpNote({ title: next.title, art: next.lesson ? lessonThumb(next.lesson) : undefined }) : '') +
       '<div class="row">' + (next ? '<a class="btn primary" href="#theorie-' + next.slug + '">' + t('Volgende') + icon('next') + '</a>' : '<a class="btn primary" href="' + home + '">' + t('Terug naar de les') + '</a>') + '</div>';
   };
   const draw = () => {

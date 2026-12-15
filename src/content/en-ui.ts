@@ -3752,7 +3752,9 @@ export const ui: Record<string, string> = {
   "Meer bij deze les": "More on this lesson",
   "Je bent klaar met deze les. Alles hier is extra.": "You have finished this lesson. Everything here is extra.",
   "Een uitdaging, oefenvragen, het proefbord en hoe het echt werkt.": "A challenge, practice questions, the test board and how it really works.",
-  "Je hebt je programma nog niet nagekeken. Dat kan later ook, via het voorblad van de les.": "You have not checked your program yet. You can do that later, from the lesson's cover page.",
   "Maak ze hieronder.": "Answer them below.",
-  "Hierna": "Up next",
+  "1 vraag nog open.": "1 question still open.",
+  " vragen nog open.": " questions still open.",
+  "Maak ze hieronder of later.": "Answer them below or later.",
+  "Je programma is nog niet nagekeken. Dat kan later ook.": "Your program has not been checked yet. You can do that later.",
 };
