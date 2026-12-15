@@ -1,0 +1,3 @@
+Lange uitleg in een les staat nu in korte alinea's, zodat je hem rustiger leest.
+Een voorbeeld, een rekensom of een stap heeft een klein label boven de kop, zoals Een voorbeeld of Reken het na.
+Sommen in de uitleg, zoals 855 + 60 = 915, staan in vaste letters en breken niet meer halverwege een regel af.
