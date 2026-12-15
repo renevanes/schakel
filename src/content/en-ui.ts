@@ -14,6 +14,7 @@ export const ui: Record<string, string> = {
   "Doe": "Do",
   "poort ": "gate ",
   "poorten ": "gates ",
+  "Lees waarom": "Read why",
   "van losse stroomdeurtjes (transistors)": "made from separate valves (transistors)",
   "Simpel": "Simple",
   "Kies hoe je de schakeling bekijkt": "Choose how to view the circuit",

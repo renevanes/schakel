@@ -68,3 +68,6 @@
   .sim-table th, .sim-table td { padding: 2px 4px; }
   .sim-table th { width: 1%; }
 }
+.proef-near { display: flex; align-items: center; flex-wrap: wrap; gap: 6px 10px; margin: 0; padding: 8px 12px; border-radius: 10px; background: color-mix(in srgb, #2e9e5b 16%, var(--surface)); color: var(--ink); font-weight: 700; }
+.proef-near svg { width: 18px; height: 18px; }
+.proef-near .link { display: inline-flex; align-items: center; gap: 4px; color: inherit; }
