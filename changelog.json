@@ -1,5 +1,14 @@
 [
   {
+    "version": "0.238",
+    "date": "2026-12-15",
+    "changes": [
+      "Schakel heeft een nieuwe belofte bovenaan: Snap hoe techniek werkt.",
+      "Op Start staat Begin bij een vraag: acht vragen die meteen de les met het antwoord openen, uit alle paden.",
+      "Elk pad, elke les en elk begrip heeft nu ook een eigen gewone webpagina met een korte samenvatting, zodat je Schakel via een zoekmachine kunt vinden."
+    ]
+  },
+  {
     "version": "0.237",
     "date": "2026-12-15",
     "changes": [
