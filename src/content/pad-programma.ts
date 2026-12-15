@@ -320,7 +320,7 @@ export const PAD_PROGRAMMA: Record<string, PadProgramma> = {
       'Elke les is een praktische klus. Op het scherm pak je het onderdeel en zet je het op de goede plek; Schakel zegt wat er goed gaat en wat mis kan gaan. Bij het echte werk houd je de handleiding van je moederbord erbij. Dit pad noemt geen winkels of prijzen.',
       'Every lesson is a practical job. On the screen you pick up the part and put it in the right place; Schakel tells you what goes well and what can go wrong. For the real work you keep the manual of your motherboard at hand. This path names no shops or prices.',
     ],
-    voorkennis: ['Niets. Het helpt als je het hoofdstuk Van jouw computer naar je laptop uit Computer bouwen kent: daar leer je wat elk onderdeel doet.', 'Nothing. It helps if you know the chapter From your computer to your laptop from Build a computer: there you learn what each part does.'],
+    voorkennis: ['Niets. Je leert hier wat elk onderdeel van een pc doet en hoe je hem veilig in elkaar zet.', 'Nothing. Here you learn what each part of a PC does and how to put it together safely.'],
     verder: ['netwerk', 'ai'],
     doel: ['Je begrijpt welk onderdeel van een pc wat doet, omdat je er zelf veilig een in elkaar zet en opstart.', 'You understand which part of a PC does what, because you safely put one together and start it yourself.'],
     kort: ['Je begint met een veilige werkplek en eindigt met een pc die opstart en een besturingssysteem heeft. Je oefent alles eerst op het scherm.', 'You start with a safe workspace and end with a PC that starts and has an operating system. You practise everything on the screen first.'],

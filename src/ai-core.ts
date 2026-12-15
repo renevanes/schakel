@@ -134,7 +134,7 @@ export const RULE_OR_LEARNED: { what: Words; yes: boolean }[] = [
   { what: ['Je telefoon herkent je gezicht', 'Your phone recognises your face'], yes: false },
   { what: ['Een wekker gaat om 7 uur af', 'An alarm clock goes off at 7 o’clock'], yes: true },
   { what: ['Een app zegt welke vogel je hoort zingen', 'An app tells you which bird you hear singing'], yes: false },
-  { what: ['Jouw computer van Schakel voert je programma uit', 'Your computer of Schakel runs your program'], yes: true },
+  { what: ['Een computer voert een programma uit dat iemand schreef', 'A computer runs a program that someone wrote'], yes: true },
   { what: ['Een spamfilter leert van mails die jij als spam aanwijst', 'A spam filter learns from emails you mark as spam'], yes: false },
   { what: ['Een stoplicht springt elke 30 seconden op groen', 'A traffic light turns green every 30 seconds'], yes: true },
   { what: ['Een chatbot schrijft een gedichtje over je kat', 'A chatbot writes a little poem about your cat'], yes: false },

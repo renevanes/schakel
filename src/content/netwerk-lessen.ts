@@ -56,10 +56,9 @@ export const NET_LESSONS: PcLesson[] = [
     title: ['Bits over één draad', 'Bits over one wire'],
     goal: ['Ontdek hoe een letter als een rijtje bits over één draad gaat, na elkaar.', 'Discover how a letter travels over one wire as a row of bits, one after another.'],
     learn: ['Een netwerk stuurt bits na elkaar, in een vast ritme.', 'A network sends bits one after another, at a fixed rhythm.'],
-    built: { slug: 'het-lettervenster', what: ['Je lettervenster kreeg elke letter als getal over acht draadjes tegelijk. Over een netwerk gaan dezelfde getallen over één draad, bit voor bit.', 'Your character display got each letter as a number over eight wires at once. Over a network the same numbers go over one wire, bit by bit.'] },
     bouw: 'het-berichtje-over-de-draad',
     cards: [
-      { h: ['Acht draden is te veel', 'Eight wires is too many'], p: ['In je computer gaan getallen over acht draadjes tegelijk. Naar de buren of naar de andere kant van de wereld kan dat niet: daar heb je maar één draad, één glasvezel of één radiogolf.', 'Inside your computer numbers travel over eight wires at once. To the neighbours or the other side of the world that does not work: there you have just one wire, one fibre or one radio wave.'] },
+      { h: ['Acht draden is te veel', 'Eight wires is too many'], p: ['Binnen in een computer gaan getallen vaak over acht of meer draadjes tegelijk. Naar de buren of naar de andere kant van de wereld kan dat niet: daar heb je maar één draad, één glasvezel of één radiogolf.', 'Inside a computer numbers often travel over eight or more wires at once. To the neighbours or the other side of the world that does not work: there you have just one wire, one fibre or one radio wave.'] },
       { h: ['Na elkaar', 'One after another'], p: ['Dus stuur je de bits na elkaar: aan is 1, uit is 0. Zender en ontvanger spreken een ritme af, zoals jouw tikker. Bij elke tik leest de ontvanger één bit.', 'So you send the bits one after another: on is 1, off is 0. Sender and receiver agree a rhythm, like your ticker. At every tick the receiver reads one bit.'] },
       { h: ['Heel snel', 'Very fast'], p: ['Thuis-wifi stuurt honderden miljoenen bits per seconde. Een glasvezel stuurt er nog veel meer. Het idee blijft hetzelfde: bits na elkaar.', 'Home wifi does hundreds of millions of bits per second. A fibre far more. The idea stays the same: bits one after another.'] },
     ],
@@ -92,7 +91,6 @@ export const NET_LESSONS: PcLesson[] = [
     title: ['Adressen en de router', 'Addresses and the router'],
     goal: ['Ontdek hoe een pakketje bij het goede apparaat komt, thuis en op internet.', 'Discover how a packet reaches the right device, at home and on the internet.'],
     learn: ['Elk apparaat heeft een adres; de router stuurt alles wat niet thuis is naar internet.', 'Every device has an address; the router sends everything that is not at home to the internet.'],
-    built: { slug: 'de-geheugenchip', what: ['Je geheugenchip had plekken met een nummer: het adres. Op een netwerk heeft elk apparaat zo’n nummer.', 'Your memory chip had places with a number: the address. On a network every device has such a number.'] },
     cards: [
       { h: ['Een IP-adres', 'An IP address'], p: ['Elk apparaat in een netwerk heeft een adres, zoals 192.168.1.23. Dat heet een IP-adres. Thuis beginnen ze vaak met 192.168.', 'Every device on a network has an address, like 192.168.1.23. It is called an IP address. At home they often start with 192.168.'] },
       { h: ['De router', 'The router'], p: ['Het kastje van je internet is de router. Hij kent de adressen in huis. Een pakketje voor een adres in huis stuurt hij naar dat apparaat; al het andere gaat naar internet.', 'Your internet box is the router. It knows the addresses in the house. It sends a packet for a home address to that device; everything else goes to the internet.'] },
