@@ -1,1 +1,0 @@
-Het pad Hoe apparaten werken heeft een vakroute Signalen uitgerekend: decibel, golven uit elkaar halen, filters, modulatie, hoeveel bits erdoor passen en beeld in blokjes.

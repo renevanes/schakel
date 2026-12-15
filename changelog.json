@@ -1,5 +1,12 @@
 [
   {
+    "version": "0.263",
+    "date": "2026-12-15",
+    "changes": [
+      "Het pad Hoe apparaten werken heeft een vakroute Signalen uitgerekend: decibel, golven uit elkaar halen, filters, modulatie, hoeveel bits erdoor passen en beeld in blokjes."
+    ]
+  },
+  {
     "version": "0.262",
     "date": "2026-12-15",
     "changes": [
