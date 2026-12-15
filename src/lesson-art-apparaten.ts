@@ -131,6 +131,24 @@ const paneel = (x: number, y: number): string => '<path d="M' + x + ' ' + y + 'L
 /** Een stopcontact. */
 const contact = (x: number, y: number): string => '<circle cx="' + x + '" cy="' + y + '" r="24" class="paper"/>' + dot(x - 9, y, 4, 'part') + dot(x + 9, y, 4, 'part') + box(x - 3, y - 24, 6, 6, 'part') + box(x - 3, y + 18, 6, 6, 'part');
 
+/* Deel Apparaten in huis */
+/** Een magnetron van voren: kast, deur met gaas en bediening. */
+const oven = (x: number, y: number): string => box(x, y, 110, 70, 'paper') + box(x + 6, y + 8, 72, 54, 'screen') + rooster(x + 10, y + 12, 6, 12) + box(x + 86, y + 10, 18, 10, 'code') + '<circle cx="' + (x + 95) + '" cy="' + (y + 44) + '" r="8" class="part"/>';
+/** Een watermolecuul: zuurstof met twee waterstofjes, min- en pluskant. */
+const water = (x: number, y: number, turn = 0): string => '<g transform="rotate(' + turn + ' ' + x + ' ' + y + ')">' + dot(x, y, 10, 'hot') + dot(x - 10, y + 10, 6, 'part') + dot(x + 10, y + 10, 6, 'part') + tx(x, y + 4, '−', 'mid tiny') + '</g>';
+/** Een pan van opzij met handvat. */
+const pan = (x: number, y: number, cls = 'part'): string => box(x, y, 70, 24, cls) + '<path d="M' + (x + 70) + ' ' + (y + 6) + 'H' + (x + 100) + '" class="w thick"/>';
+/** Een platte spoel van bovenaf. */
+const spiraal = (x: number, y: number): string => [8, 16, 24, 32].map((r) => '<ellipse cx="' + x + '" cy="' + y + '" rx="' + r + '" ry="' + (r / 4) + '" class="coil" fill="none"/>').join('');
+/** Een koelkast met deur en buizen achterop. */
+const koelkast = (x: number, y: number): string => box(x, y, 50, 96, 'paper') + '<path d="M' + x + ' ' + (y + 34) + 'H' + (x + 50) + '" class="w"/>' + '<path d="M' + (x + 56) + ' ' + (y + 8) + Array.from({ length: 5 }, (_, i) => 'H' + (x + (i % 2 ? 56 : 70)) + 'V' + (y + 8 + (i + 1) * 16)).join('') + '" class="w thick hot"/>';
+/** Een wasmachine van voren. */
+const wasser = (x: number, y: number): string => box(x, y, 80, 90, 'paper') + box(x + 6, y + 6, 40, 12, 'code') + '<circle cx="' + (x + 40) + '" cy="' + (y + 54) + '" r="26" class="screen"/><circle cx="' + (x + 40) + '" cy="' + (y + 54) + '" r="18" class="w" fill="none"/>';
+/** Een afstandsbediening met knopjes en lampje voorop. */
+const remote = (x: number, y: number): string => box(x, y, 30, 80, 'chip') + dot(x + 15, y + 6, 4, 'hot') + [0, 1, 2, 3].map((i) => box(x + 7, y + 18 + i * 14, 16, 9, 'part')).join('');
+/** Een rij flitsjes met korte en lange pauzes voor een code. */
+const flitsen = (x: number, y: number, code: string): string => { let px = x, r = box(px, y, 6, 20, 'hot'); for (const b of code) { px += (b === '1' ? 22 : 10) + 6; r += box(px, y, 6, 20, 'hot'); } return r; };
+
 export const APPARATEN_ART: Record<string, Art[]> = {
   'app-watt-en-wattuur': [
     [['Het lampje gebruikt 2 joule per seconde.', 'The light uses 2 joules per second.'],
@@ -753,5 +771,65 @@ export const APPARATEN_ART: Record<string, Art[]> = {
       '<path d="M20 100C80 100 100 30 200 30" class="sig"/><path d="M20 30H220" class="w dash"/>'],
     [['Een robotarm met een meter in elk gewricht.', 'A robot arm with a meter in every joint.'],
       '<path d="M40 100L90 60L150 70L190 30" class="w thick"/>' + dot(90, 60, 6, 'hot') + dot(150, 70, 6, 'hot') + box(20, 100, 40, 10, 'part')],
+  ],
+  'app-de-magnetron': [
+    [['Golven van 2,45 gigahertz in een metalen kast.', 'Waves at 2.45 gigahertz in a metal box.'],
+      oven(20, 24) + sine(150, 60, 80, 14, 4)],
+    [['Het veld wisselt en het water draait mee.', 'The field alternates and the water turns along.'],
+      water(60, 56, -30) + water(120, 56, 30) + water(180, 56, -30) + arrow(40, 100, 200, 100)],
+    [['Warme en koude plekken zo’n 6 centimeter uit elkaar.', 'Hot and cold spots about 6 centimetres apart.'],
+      box(20, 30, 200, 60, 'paper') + [50, 110, 170].map((x) => dot(x, 60, 14, 'hot')).join('') + tx(80, 112, '6 cm', 'mid tiny')],
+    [['Een vork heeft punten waar vonken overspringen.', 'A fork has points where sparks jump across.'],
+      '<path d="M60 100V50M50 50V20M60 50V20M70 50V20M50 50H70" class="w thick"/>' + '<path d="M80 22l12 -6 -4 10 12 -6" class="sig hot"/>' + oven(120, 24)],
+    [['Energie gedeeld door vermogen is de tijd.', 'Energy divided by power is the time.'],
+      blok(20, 46, 70, '84 000 J') + tx(104, 64, ':', 'mid') + blok(116, 46, 50, '800 W') + tx(180, 64, '=', 'mid') + blok(192, 46, 40, '105 s')],
+  ],
+  'app-inductiekoken': [
+    [['Een platte spoel onder het glas.', 'A flat coil under the glass.'],
+      '<path d="M20 80H220" class="w thick"/>' + spiraal(120, 96) + pan(70, 50)],
+    [['Het veld duwt rondjes stroom door de bodem.', 'The field pushes loops of current through the bottom.'],
+      pan(60, 40, 'hot') + '<ellipse cx="95" cy="70" rx="30" ry="6" class="sig" fill="none"/>' + spiraal(95, 100)],
+    [['Plakt een magneet, dan werkt de pan.', 'If a magnet sticks, the pan works.'],
+      pan(30, 60) + magnet(50, 40, 30) + pan(140, 60, 'paper') + magnet(160, 20, 30)],
+    [['Pan eraf, spoel uit.', 'Pan off, coil off.'],
+      pan(70, 20) + arrow(105, 60, 105, 46) + '<path d="M20 90H220" class="w thick"/>' + spiraal(120, 104)],
+    [['Een eigen groep in de meterkast.', 'Its own circuit in the meter cupboard.'],
+      box(20, 30, 60, 70, 'paper') + [0, 1, 2].map((i) => sw(26 + i * 18, 50, true, '')).join('') + wire('M80 64H140') + box(140, 44, 80, 40, 'screen')],
+  ],
+  'app-koelkast-en-warmtepomp': [
+    [['Warmte gaat van binnen naar achterop.', 'Heat goes from inside to the back.'],
+      koelkast(60, 12) + arrow(80, 70, 150, 70)],
+    [['Samenpersen maakt het gas heet.', 'Compressing makes the gas hot.'],
+      box(40, 40, 60, 40, 'chip') + arrow(110, 60, 150, 60) + dot(176, 60, 16, 'hot')],
+    [['Verdampen haalt warmte uit de kast.', 'Evaporating takes heat from the cabinet.'],
+      box(20, 30, 80, 60, 'paper') + '<path d="M30 80H90" class="w thick"/>' + arrow(60, 46, 60, 72) + tx(160, 64, '−20 °C', 'mid')],
+    [['Warmte uit de buitenlucht naar binnen.', 'Heat from the outside air to inside.'],
+      box(20, 50, 40, 40, 'chip') + arrow(66, 70, 130, 70) + huis(140, 100)],
+    [['Een klep draait het rondje om.', 'A valve reverses the round.'],
+      '<circle cx="120" cy="60" r="36" class="sig" fill="none"/>' + arrow(156, 60, 156, 50) + arrow(84, 60, 84, 70)],
+  ],
+  'app-de-wasmachine': [
+    [['Steeds één stand tegelijk.', 'Always one state at a time.'],
+      wasser(20, 16) + blok(120, 30, 90, L('Vullen', 'Filling')) + blok(120, 70, 90, L('Wassen', 'Washing'), 'paper')],
+    [['Een drukmeter voelt hoe hoog het water staat.', 'A pressure meter feels how high the water is.'],
+      wasser(20, 16) + wire('M100 90H140V40') + box(130, 20, 40, 20, 'code')],
+    [['Tijd om is ook een gebeurtenis.', 'Time up is also an event.'],
+      '<circle cx="80" cy="60" r="34" class="paper"/><path d="M80 60V34M80 60L98 70" class="w thick"/>' + arrow(124, 60, 170, 60) + blok(174, 47, 56, L('Pompen', 'Pumping'))],
+    [['Bij iets onverwachts naar een veilige stand.', 'On something unexpected to a safe state.'],
+      blok(20, 47, 80, L('Wassen', 'Washing'), 'paper') + arrow(106, 60, 140, 60) + blok(146, 47, 80, L('Stop', 'Stop'), 'hot')],
+    [['Snel draaien slingert het water naar buiten.', 'Fast spinning flings the water outwards.'],
+      wheel(90, 60, 40, 8, 15) + [0, 1, 2, 3, 4, 5].map((i) => { const a = (i * Math.PI) / 3; return dot(Math.round(90 + 52 * Math.cos(a)), Math.round(60 + 52 * Math.sin(a)), 3, 'sig'); }).join('') + arrow(150, 60, 200, 60)],
+  ],
+  'app-de-afstandsbediening': [
+    [['Een lampje dat licht geeft dat je niet ziet.', 'A light that gives light you cannot see.'],
+      remote(30, 20) + bows(70, 26, 3) + box(150, 30, 70, 50, 'screen')],
+    [['Korte en lange pauzes zijn nullen en enen.', 'Short and long pauses are zeros and ones.'],
+      flitsen(20, 40, '0110') + bitRow(40, 80, '0110')],
+    [['Het lampje knippert 38 000 keer per seconde.', 'The light blinks 38,000 times per second.'],
+      square(20, 60, 200, 16, 14)],
+    [['Licht gaat rechtdoor, of kaatst tegen een muur.', 'Light goes straight, or bounces off a wall.'],
+      remote(20, 30) + '<path d="M50 40L120 12L190 50" class="sig dash"/>' + '<path d="M10 8H230" class="w thick"/>' + box(170, 50, 60, 44, 'screen')],
+    [['Slapen tot je een knop indrukt.', 'Sleeping until you press a button.'],
+      remote(40, 20) + cel(120, 50) + cel(156, 50)],
   ],
 };

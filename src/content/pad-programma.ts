@@ -389,6 +389,7 @@ export const PAD_PROGRAMMA: Record<string, PadProgramma> = {
       ['Uitleggen hoe een tv lijn voor lijn tekent, hoe een LCD- en een OLED-scherm licht maken en hoe een aanraakscherm je vinger vindt.', 'Explain how a TV draws line by line, how an LCD and an OLED screen make light and how a touchscreen finds your finger.'],
       ['Uitleggen hoe een batterij en een accu werken, wat een kilowattuur is en hoe stroom van zon en wind via het net naar je stopcontact komt.', 'Explain how a battery and a rechargeable battery work, what a kilowatt-hour is and how electricity from sun and wind reaches your socket through the grid.'],
       ['Uitleggen hoe stroom een magneet maakt, hoe een motor en een dynamo werken en hoe een stappenmotor en een servo precies naar een stand gaan.', 'Explain how current makes a magnet, how a motor and a dynamo work and how a stepper motor and a servo go exactly to a position.'],
+      ['Uitleggen hoe een magnetron, een inductieplaat, een koelkast, een wasmachine en een afstandsbediening werken.', 'Explain how a microwave, an induction hob, a fridge, a washing machine and a remote control work.'],
     ],
     zo: [
       'Elke les heeft korte uitleg op drie niveaus en een proefje op het scherm: je rekent uit hoe ver het onweer is, maakt een golf na, laat een luidspreker trillen, bouwt een klank uit boventonen en hoort hoe te weinig bits gaan sissen. Bij een paar proefjes hoor je de toon die je maakt.',
@@ -407,7 +408,8 @@ export const PAD_PROGRAMMA: Record<string, PadProgramma> = {
       { titel: ['Je legt uit hoe een uitzending als bewegend beeld op je scherm komt', 'You explain how a broadcast reaches your screen as a moving picture'], hoofdstuk: '29-5', les: 'app-het-aanraakscherm' },
       { titel: ['Je legt uit waar je stroom vandaan komt en hoe het net in balans blijft', 'You explain where your electricity comes from and how the grid stays in balance'], hoofdstuk: '29-6', les: 'app-vraag-en-aanbod' },
       { titel: ['Je legt uit hoe stroom beweging wordt, en beweging weer stroom', 'You explain how current becomes movement, and movement current again'], hoofdstuk: '29-7', les: 'app-stappenmotor-en-servo' },
-      { titel: ['Je verklaart wat er gebeurt met energie en spanning als een apparaat hard werkt', 'You explain what happens to energy and voltage when a device works harder'], hoofdstuk: '29-8', les: 'app-het-lampje-dimmen' },
+      { titel: ['Je legt uit hoe apparaten in huis golven, magneten en standen gebruiken', 'You explain how appliances at home use waves, magnets and states'], hoofdstuk: '29-8', les: 'app-de-afstandsbediening' },
+      { titel: ['Je verklaart wat er gebeurt met energie en spanning als een apparaat hard werkt', 'You explain what happens to energy and voltage when a device works harder'], hoofdstuk: '29-9', les: 'app-het-lampje-dimmen' },
     ],
     vragen: {
       '28': ['Wat hebben een radio, een telefoon en een tv gemeen?', 'What do a radio, a phone and a TV have in common?'],
@@ -418,7 +420,8 @@ export const PAD_PROGRAMMA: Record<string, PadProgramma> = {
       '29-5': ['Hoe komt een uitzending als bewegend beeld op je scherm?', 'How does a broadcast reach your screen as a moving picture?'],
       '29-6': ['Waar komt de stroom uit het stopcontact vandaan, en hoe bewaar je hem?', 'Where does the electricity from the socket come from, and how do you store it?'],
       '29-7': ['Hoe laat stroom iets bewegen, en hoe maakt beweging stroom?', 'How does current make something move, and how does movement make current?'],
-      '29-8': ['Hoe komt een apparaat aan genoeg energie en spanning?', 'How does a device get enough energy and voltage?'],
+      '29-8': ['Hoe gebruiken apparaten in huis golven, magneten en standen?', 'How do appliances at home use waves, magnets and states?'],
+      '29-9': ['Hoe komt een apparaat aan genoeg energie en spanning?', 'How does a device get enough energy and voltage?'],
     },
   },
 };

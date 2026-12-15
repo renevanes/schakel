@@ -98,3 +98,4 @@
 
 .energie-meter .doel { fill: var(--surface-2, transparent); stroke: currentColor; }
 .energie-meter .mijn { fill: currentColor; }
+.app-scope .flits { fill: #e5484d; }

@@ -271,6 +271,31 @@ export const KERNPUNTEN: Record<string, Point[]> = {
     ["Een servo meet zijn stand en draait tot die klopt.", "A servo measures its position and turns until it matches."],
     ["Meten en bijsturen heet terugkoppeling.", "Measuring and correcting is called feedback."],
   ],
+  'app-de-magnetron': [
+    ["Radiogolven laten watermoleculen meedraaien, en dat schudden is warmte.", "Radio waves make water molecules turn along, and that shaking is heat."],
+    ["Het draaiplateau schuift het eten langs warme en koude plekken.", "The turntable moves the food past hot and cold spots."],
+    ["De tijd is de energie gedeeld door het vermogen.", "The time is the energy divided by the power."],
+  ],
+  'app-inductiekoken': [
+    ["Een spoel onder het glas maakt een snel wisselend magneetveld.", "A coil under the glass makes a fast-alternating magnetic field."],
+    ["Dat veld duwt stroom door de bodem van de pan, en die wordt heet.", "That field pushes current through the bottom of the pan, and it gets hot."],
+    ["Alleen een pan met ijzer in de bodem werkt.", "Only a pan with iron in the bottom works."],
+  ],
+  'app-koelkast-en-warmtepomp': [
+    ["Een koelkast pompt warmte van binnen naar buiten.", "A fridge pumps heat from inside to outside."],
+    ["Samenpersen maakt het gas heet, verdampen maakt het koud.", "Compressing makes the gas hot, evaporating makes it cold."],
+    ["Een warmtepomp doet hetzelfde, met je huis als de warme kant.", "A heat pump does the same, with your house as the warm side."],
+  ],
+  'app-de-wasmachine': [
+    ["Een wasmachine is steeds in één stand.", "A washing machine is always in one state."],
+    ["Een gebeurtenis, van een sensor of de klok, brengt hem naar de volgende stand.", "An event, from a sensor or the clock, takes it to the next state."],
+    ["Standen met overgangen heten een toestandsmachine.", "States with transitions are called a state machine."],
+  ],
+  'app-de-afstandsbediening': [
+    ["Een afstandsbediening flitst onzichtbaar licht.", "A remote control flashes invisible light."],
+    ["Korte en lange pauzes tussen de flitsjes zijn nullen en enen.", "Short and long pauses between the flashes are zeros and ones."],
+    ["Elke knop heeft een eigen code, die de tv herkent.", "Each button has its own code, which the TV recognises."],
+  ],
   'verhaal-wat-doet-een-computer': [
     ["Een computer doet steeds drie dingen: onthouden, rekenen en laten zien.", "A computer always does three things: remember, calculate and show."],
     ["Alles in een computer is een getal: een letter, een foto en een liedje ook.", "Everything in a computer is a number: a letter, a photo and a song too."],
