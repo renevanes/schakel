@@ -1,5 +1,28 @@
 [
   {
+    "version": "0.239",
+    "date": "2026-12-15",
+    "changes": [
+      "Het Klaar-scherm is compacter en de volgende les staat er nu als grote tegel direct onder de samenvatting."
+    ]
+  },
+  {
+    "version": "0.238",
+    "date": "2026-12-15",
+    "changes": [
+      "Schakel heeft een nieuwe belofte bovenaan: Snap hoe techniek werkt.",
+      "Op Start staat Begin bij een vraag: acht vragen die meteen de les met het antwoord openen, uit alle paden.",
+      "Elk pad, elke les en elk begrip heeft nu ook een eigen gewone webpagina met een korte samenvatting, zodat je Schakel via een zoekmachine kunt vinden."
+    ]
+  },
+  {
+    "version": "0.237",
+    "date": "2026-12-15",
+    "changes": [
+      "Met de speld in het uitlegvenster pin je een begrip vast als notitie: het venster blijft staan terwijl je verder gaat, je schrijft er je eigen aantekening bij, en met de knop Notities haal je het terug. Maak de speld los om het weer weg te halen."
+    ]
+  },
+  {
     "version": "0.236",
     "date": "2026-12-15",
     "changes": [

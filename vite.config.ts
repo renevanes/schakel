@@ -5,6 +5,7 @@ import { en } from './src/content/en';
 import { nl } from './src/content/nl';
 import { knowledge } from './src/buddy-knowledge';
 import { kits } from './src/kits';
+import { sitemap, staticPages, SITE } from './src/vindbaar';
 
 /**
  * Schrijft sw.js met de lijst van alle bestanden van deze build. De service worker zet ze bij het
@@ -16,7 +17,7 @@ function offline(): Plugin {
     name: 'schakel-offline',
     apply: 'build',
     generateBundle(_, bundle) {
-      const built = Object.keys(bundle).filter((f) => f !== 'index.html' && !f.startsWith('kennis-') && (!/\.woff2?$/.test(f) || /-latin-(?!ext)[^/]*\.woff2$/.test(f)));
+      const built = Object.keys(bundle).filter((f) => !f.endsWith('index.html') && !/^(les|pad|begrip|lessen)\//.test(f) && !/^(sitemap\.xml|robots\.txt)$/.test(f) && !f.startsWith('kennis-') && (!/\.woff2?$/.test(f) || /-latin-(?!ext)[^/]*\.woff2$/.test(f)));
       const files = ['./', 'manifest.webmanifest', 'favicon.svg', 'icons/icon-192.png', 'icons/icon-512.png', ...built.sort()];
       const version = (JSON.parse(readFileSync('changelog.json', 'utf8')) as { version: string }[])[0].version;
       const id = createHash('sha1').update(version + '|' + files.join('|')).digest('hex').slice(0, 10);
@@ -29,8 +30,12 @@ self.addEventListener('fetch', (e) => {
   const req = e.request;
   /* Video's komen altijd van het net: ze worden in stukjes opgehaald, en dat past niet in de opslag. */
   if (req.method !== 'GET' || new URL(req.url).origin !== location.origin || new URL(req.url).pathname.includes('/video/')) return;
-  e.respondWith(req.mode === 'navigate'
+  /* Alleen de startpagina zelf is de app. De losse pagina's per les (les/, pad/, begrip/) bewaart hij onder hun eigen adres. */
+  const app = req.mode === 'navigate' && new URL(req.url).pathname === new URL('./', location).pathname;
+  e.respondWith(app
     ? fetch(req).then((res) => keep('./', res)).catch(() => caches.match('./').then((hit) => hit ?? Response.error()))
+    : req.mode === 'navigate'
+    ? fetch(req).then((res) => keep(req, res)).catch(() => caches.match(req).then((hit) => hit ?? caches.match('./')).then((hit) => hit ?? Response.error()))
     : caches.match(req).then((hit) => hit ?? fetch(req).then((res) => keep(req, res))));
 });
 `;
@@ -58,6 +63,23 @@ function data(): Plugin {
   };
 }
 
+/**
+ * Vindbaar (src/vindbaar.ts): een gewone pagina per pad, les en begrip, het overzicht lessen/, sitemap.xml en robots.txt.
+ * Zo kan een zoekmachine elke les vinden; de app zelf blijft op #-adressen.
+ */
+function vindbaar(): Plugin {
+  return {
+    name: 'schakel-vindbaar',
+    apply: 'build',
+    generateBundle() {
+      const pages = staticPages(nl);
+      for (const p of pages) this.emitFile({ type: 'asset', fileName: p.dir + '/index.html', source: p.html });
+      this.emitFile({ type: 'asset', fileName: 'sitemap.xml', source: sitemap(pages, new Date().toISOString().slice(0, 10)) });
+      this.emitFile({ type: 'asset', fileName: 'robots.txt', source: 'User-agent: *\nAllow: /\nSitemap: ' + SITE + 'sitemap.xml\n' });
+    },
+  };
+}
+
 /** Is de Android-app al uitgebracht? Dan toont de site onder Meer de downloadknop. */
 const HAS_APP = existsSync('app/Schakel.apk');
 /**
@@ -77,4 +99,4 @@ function giscus(): { repo: string; repoId: string; les?: { name: string; id: str
   } catch { return null; }
 }
 
-export default defineConfig({ base: './', build: { target: 'es2022' }, define: { __HAS_APP__: JSON.stringify(HAS_APP), __GISCUS__: JSON.stringify(giscus()) }, plugins: [data(), offline()] });
+export default defineConfig({ base: './', build: { target: 'es2022' }, define: { __HAS_APP__: JSON.stringify(HAS_APP), __GISCUS__: JSON.stringify(giscus()) }, plugins: [data(), vindbaar(), offline()] });

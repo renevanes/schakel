@@ -61,12 +61,15 @@ export function viewSummary(slug: string, parts: { label: string; keys: string[]
     (open && questionsHref ? '<a class="btn" href="' + questionsHref + '">' + icon('quiz') + t('Maak de vragen') + '</a>' : '') + '</div>';
 }
 
-/** Het einde van een les: wat er nog open staat en welke les hierna komt. De knoppen staan in de balk onderin. */
-export function nextUpNote(next: { title: string; slug?: string; art?: string } | undefined, open = ''): string {
-  /* Het plaatje van de volgende les, hetzelfde als op de padpagina (wens Rene, 15 dec 2026). */
-  const art = next ? next.art ?? (next.slug ? lessonThumb(next.slug) : '') : '';
-  return '<div class="card stack next-up">' + (open ? '<p>' + open + '</p>' : '') +
-    (next ? '<p class="next-up-title">' + (art || icon('next')) + '<span>' + (art ? '<small>' + t('Hierna') + '</small><b>' + next.title + '</b>' : t('Hierna: ') + '<b>' + next.title + '</b>') + '</span></p>' : '<p class="note">' + t('Dit was de laatste les van dit pad.') + '</p>') + '</div>';
+/**
+ * Het einde van een les: welke les hierna komt, als grote tegel met het plaatje van die les (wensen Rene, 15 dec 2026).
+ * Met een adres is de hele tegel een link; de knop Volgende les staat daarnaast in de balk onderin.
+ */
+export function nextUpNote(next: { title: string; slug?: string; art?: string; href?: string } | undefined, open = ''): string {
+  if (!next) return '<div class="card stack next-up">' + (open ? '<p>' + open + '</p>' : '') + '<p class="note">' + t('Dit was de laatste les van dit pad.') + '</p></div>';
+  const art = next.art ?? (next.slug ? lessonThumb(next.slug) : '');
+  const inner = (art || '<span class="next-up-ic">' + icon('next') + '</span>') + '<span class="next-up-text"><small>' + t('Volgende les') + '</small><b>' + next.title + '</b></span>' + (next.href ? '<span class="next-up-go" aria-hidden="true">' + icon('next') + '</span>' : '');
+  return (open ? '<p class="note">' + open + '</p>' : '') + (next.href ? '<a class="card next-up is-next" href="' + next.href + '">' + inner + '</a>' : '<div class="card next-up is-next">' + inner + '</div>');
 }
 
 /** Het plaatje van een les, waar hij ook staat: bouwles, programmeerles of kijkles. */

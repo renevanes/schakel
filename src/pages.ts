@@ -30,6 +30,7 @@ import { PAD_PROGRAMMA } from './content/pad-programma';
 import { applyExtra, priceChanges, readShareCode, seenKey, shareCode, shippingCost, cartLink, choicesOf, filterPlan, groupPlan, orderList, partKind, planOrder, quickOrder, type Kind, type OrderFilter, type PlanLine, type ShopMode } from './order';
 import { setLevel, lessonGuide, $, C, LOG, VERSION, doneCount, euro, exportCode, icon, importCode, uiIcon, install, nextLesson, save, store, view, type Store } from './shared';
 import { lang, setLang, t } from './i18n';
+import { START_QUESTIONS } from './content/startvragen';
 import { LEVELS, levelName, levelOf } from './levels';
 import { lookedOpen } from './lesson-progress';
 import { KIJK, PATHS, type PathDef, STATUS_ORDER, isExtra, kijkEstimate, kijkLesson, codeSet, currentPath, lessonStatus, pathItems, pathOf, pathProgress, statusName, type LessonStatus, type PathItem, type PathProgress } from './paths';
@@ -47,7 +48,7 @@ const copy = (text: string, msg: HTMLElement, box: HTMLTextAreaElement, ok: stri
 
 /* ================= Start ================= */
 /**
- * De Startpagina (keuzes Rene, 9 dec 2026): brede boodschap "ontdek hoe techniek werkt door het zelf te bouwen",
+ * De Startpagina (keuzes Rene, 9 dec 2026; belofte 15 dec 2026): boodschap "Snap hoe techniek werkt",
  * de paden als kaarten met een plaatje, en één duidelijke eerste stap. Wie al bezig is, ziet eerst Ga verder.
  */
 /** Wat je hierna doet staat als gewone tekst boven de knop; de knop zelf zegt alleen Begin of Ga verder (Rene, 13 dec 2026: geen lange zinnen in knoppen). */
@@ -62,18 +63,19 @@ export function renderHome(): void {
     nextUp(next.title) + '<div class="row">' + goOn(next.href, t('Ga verder')) + '<a class="btn" href="#leren">' + btnIcon('list') + t('Alle paden') + '</a></div></section>' : '';
   const facts: [string, string][] = [['star', t('Gratis')], ['user', t('Zonder account')], ['save', t('Werkt ook zonder internet')], ['bulb', t('Voor iedereen')]];
   view.innerHTML = welcome +
-    '<section class="hero2"><div class="hero2-text stack"><p class="landing-kicker">' + t('Schakel · leren door te bouwen') + '</p>' +
-      '<h1>' + t('Ontdek hoe techniek werkt, door het zelf te bouwen') + '</h1>' +
-      '<p class="hero2-lead">' + t('Lampjes, knoppen, een echte computer en AI die leert van voorbeelden. Je probeert alles eerst op je scherm. Daarna bouw je het echt, stap voor stap.') + '</p>' +
+    '<section class="hero2"><div class="hero2-text stack"><p class="landing-kicker">' + t('Schakel · proberen, bouwen, snappen') + '</p>' +
+      '<h1>' + t('Snap hoe techniek werkt') + '</h1>' +
+      '<p class="hero2-lead">' + t('Van één lampje tot een computer, van één neuron tot een chatbot, van wifi tot je eigen pc. Je probeert alles eerst op je scherm. Waar het kan, bouw je het daarna echt.') + '</p>' +
       '<div class="row hero2-cta"><button type="button" class="btn primary" data-scroll="paden">' + btnIcon('next') + t('Kies een pad') + '</button><a class="btn" href="#verhaal-wat-doet-een-computer">' + btnIcon('play') + t('Start les 1') + '</a></div>' +
       '<ul class="facts">' + facts.map(([ic, x]) => '<li>' + btnIcon(ic) + x + '</li>').join('') + '</ul></div>' +
       '<figure class="landing-bench hero2-try"><p class="try-label">' + t('Probeer het meteen') + '</p><div id="lamp-preview"></div><figcaption><b>' + lamp.title + '</b><button type="button" class="btn" id="lamp-switch" aria-pressed="false">' + btnIcon('power') + t('Druk op de knop') + '</button><span id="lamp-result" aria-live="polite"></span></figcaption></figure></section>' +
+    startQuestions() +
     '<section class="stack" id="paden"><h2 class="sec-title">' + t('Kies je pad') + '</h2><p class="sec-lead">' + t('Er zijn twee hoofdroutes. Snap hoe een computer werkt door hem zelf te bouwen, of snap hoe AI leert door het zelf te proberen. Daarna kun je verder met de andere paden.') + '</p>' +
       pathGroups('h3') + '</section>' +
     '<section class="stack how2"><h2 class="sec-title">' + t('Zo werkt het') + '</h2><ol class="how2-steps">' +
       ([['list', t('Kies een pad'), t('Begin met een hoofdroute: Computer bouwen of AI. Daarna kun je verder met programmeren, robots, sensoren of de Pico. Elke les zegt hoe lang hij duurt en wat je leert.')],
         ['play', t('Probeer het op je scherm'), t('Bouw de schakeling of het programma eerst op je scherm. Schakel kijkt meteen na en legt uit wat er gebeurt.')],
-        ['wrench', t('Bouw het echt'), t('Met een prikbord en losse onderdelen, zonder solderen. Bestellen zet per les op een rij wat je nodig hebt.')]] as [string, string, string][]).map(([ic, h, p], i) =>
+        ['wrench', t('Bouw het echt'), t('Waar het kan, maak je het echt: op een prikbord zonder solderen, met een klein bordje of met een echte pc. Bestellen zet per les op een rij wat je nodig hebt.')]] as [string, string, string][]).map(([ic, h, p], i) =>
         '<li><span class="how2-n">' + (i + 1) + '</span>' + btnIcon(ic) + '<b>' + h + '</b><span>' + p + '</span></li>').join('') + '</ol></section>' +
     monthCard() +
     '<section class="grid2">' +
@@ -95,6 +97,19 @@ export function renderHome(): void {
   show(false);
 }
 
+
+/**
+ * Begin bij een vraag (groeiplan, keuze Rene 15 dec 2026): wie met een vraag komt, hoeft niet eerst een pad te kiezen.
+ * Elke vraag opent de les die hem beantwoordt, met het pad erbij in de kleur van dat pad. Op een telefoon veeg je erdoor.
+ */
+function startQuestions(): string {
+  const items = START_QUESTIONS.flatMap((sq) => {
+    for (const p of PATHS) { const it = pathItems(C, p).find((x) => x.slug === sq.slug); if (it) return [{ sq, p, it }]; }
+    return [];
+  });
+  return '<section class="stack" id="vragen"><h2 class="sec-title">' + t('Begin bij een vraag') + '</h2><p class="sec-lead">' + t('Waar ben je benieuwd naar? Elke vraag opent de les met het antwoord.') + '</p>' +
+    '<ul class="start-qs">' + items.map(({ sq, p, it }) => '<li><a class="start-q pad-' + p.key + '" href="' + it.href + '">' + btnIcon('question') + '<span><b>' + sq.q[lang === 'en' ? 1 : 0] + '</b><small>' + p.title + '</small></span></a></li>').join('') + '</ul></section>';
+}
 
 /** De twee hoofdroutes (keuze Rene, 13 dec 2026): Computer bouwen en het AI-pad staan groot bovenaan, de andere paden eronder. */
 export const MAIN_ROUTES: string[] = ['computer', 'ai'];
@@ -795,7 +810,7 @@ export function renderMore(): void {
 
 export function renderAbout(): void {
   const first = orderList(C, chapterLessons(1).map((l) => l.slug)).reduce((s, l) => s + (C.parts[l.id].price ?? 0) * l.n, 0);
-  view.innerHTML = '<section class="stack"><h1>' + t('Over Schakel') + '</h1><p class="lead">' + t('Schakel is een leerplatform waarmee je zelf een computer leert bouwen, vanaf het allereerste lampje.') + '</p><p class="note" id="visits-week" hidden></p></section>' +
+  view.innerHTML = '<section class="stack"><h1>' + t('Over Schakel') + '</h1><p class="lead">' + t('Schakel is een leerplatform waarmee je snapt hoe techniek werkt: hoe een computer rekent, hoe AI leert, hoe een netwerk werkt en hoe je zelf iets maakt.') + '</p><p class="note" id="visits-week" hidden></p></section>' +
     '<section class="card stack"><h2>' + t('Voor wie') + '</h2><p>' + t('Voor iedereen die wil weten wat er in een computer gebeurt en hoe AI leert. Je kiest zelf hoeveel uitleg je wilt, van gewone woorden tot formules. De eerste hoofdstukken lukken met een beetje hulp; voor de complete computer is geduld nodig.') + '</p></section>' +
     '<section class="card stack"><h2>' + t('Hoe lessen gecontroleerd worden') + '</h2><p>' + t('Elke schakeling wordt automatisch nagerekend: of alles goed verbonden is, of er geen kortsluiting in zit en of de lampjes doen wat de les belooft. De lessen zijn nog niet allemaal met echte onderdelen nagebouwd. Daarom heet deze versie bèta. Versie 1.0 komt als elke les echt gebouwd en getest is.') + '</p></section>' +
     '<section class="card stack"><h2>' + t('Je gegevens') + '</h2><p>' + t('Gastprofielen en bouwprofielen op dit toestel bewaren je werk in deze browser. Kies je Google-login, dan verzorgt Google de aanmelding. Met een reservekopie bewaar je zelf geselecteerde voortgang bij je account.') + '</p><p>' + t('Reageren gaat via GitHub Discussions. Het reactievak van giscus laadt pas als je op Toon reacties tikt; daarna gelden de regels van GitHub en giscus.') + '</p>' + (accountsOn ? '<p>' + t('Met een Schakel-account bewaart de server van Schakel alleen een gebruikersnaam, de bijnamen van de bouwers en hun voortgang. Geen e-mail en geen echte namen. Wachtwoorden en codes staan er alleen onleesbaar gemaakt in (als hash). Je kunt alles downloaden en het account zelf verwijderen. Een account dat twee jaar niet gebruikt is, gaat vanzelf weg.') + '</p>' : '') +
