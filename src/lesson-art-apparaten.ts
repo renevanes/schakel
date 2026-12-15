@@ -107,6 +107,17 @@ const pixGrid = (x: number, y: number, n: number, size: number, vul: (i: number,
 /** Drie gekleurde rondjes die overlappen. */
 const rgbCircles = (x: number, y: number): string => ['#e5484d', '#30a46c', '#3e63dd'].map((c, i) => '<circle cx="' + (x + [0, 24, 12][i]) + '" cy="' + (y + [0, 0, 20][i]) + '" r="22" style="fill:' + c + ';mix-blend-mode:screen;opacity:.85"/>').join('');
 
+/** Een beeldbuis van opzij: hals met spoelen en een glazen voorkant. */
+const buis = (x: number, y: number): string => '<path d="M' + x + ' ' + (y - 8) + 'H' + (x + 40) + 'L' + (x + 90) + ' ' + (y - 44) + 'V' + (y + 44) + 'L' + (x + 40) + ' ' + (y + 8) + 'H' + x + 'Z" class="paper"/><ellipse cx="' + (x + 46) + '" cy="' + y + '" rx="5" ry="14" class="coil"/>';
+/** Lijnen die van links naar rechts over een scherm lopen. */
+const lijnen = (x: number, y: number, w: number, n: number, gap = 8, cls = 'sig'): string => Array.from({ length: n }, (_, i) => '<path d="M' + x + ' ' + (y + i * gap) + 'H' + (x + w) + '" class="' + cls + '"/>').join('');
+/** Een filter met spijlen: staand of liggend. */
+const filt = (x: number, y: number, staand: boolean): string => box(x, y, 30, 60, 'paper') + Array.from({ length: 4 }, (_, i) => staand ? '<path d="M' + (x + 6 + i * 6) + ' ' + (y + 6) + 'V' + (y + 54) + '" class="w fine"/>' : '<path d="M' + (x + 4) + ' ' + (y + 12 + i * 12) + 'H' + (x + 26) + '" class="w fine"/>').join('');
+/** Een satelliet: kastje met twee panelen. */
+const sat = (x: number, y: number): string => box(x - 8, y - 8, 16, 16, 'chip') + box(x - 34, y - 5, 24, 10, 'code') + box(x + 10, y - 5, 24, 10, 'code');
+/** Een rooster van draadjes onder het glas. */
+const rooster = (x: number, y: number, n: number, gap: number): string => Array.from({ length: n }, (_, i) => '<path d="M' + (x + i * gap) + ' ' + y + 'V' + (y + (n - 1) * gap) + 'M' + x + ' ' + (y + i * gap) + 'H' + (x + (n - 1) * gap) + '" class="w fine"/>').join('');
+
 export const APPARATEN_ART: Record<string, Art[]> = {
   /* ---------- Het verhaal ---------- */
   'verhaal-apparaten-wat-een-signaal-is': [
@@ -437,5 +448,89 @@ export const APPARATEN_ART: Record<string, Art[]> = {
       box(20, 30, 90, 60, 'screen') + '<circle cx="50" cy="60" r="9" class="hot"/>' + box(130, 30, 90, 60, 'screen') + '<circle cx="174" cy="60" r="9" class="hot"/><circle cx="160" cy="60" r="9" class="sig dash"/>'],
     [['Confetti: bijna elk pixel verandert, dus de video moet veel sturen.', 'Confetti: almost every pixel changes, so the video has to send a lot.'],
       box(30, 20, 180, 80, 'screen') + Array.from({ length: 40 }, (_, i) => dot(40 + ((i * 37) % 160), 28 + ((i * 53) % 64), 3, i % 3 ? 'hot' : 'code')).join('')],
+  ],
+  'app-lijn-voor-lijn': [
+    [['Eén straaltje tekent het hele beeld, puntje voor puntje.', 'One beam draws the whole picture, dot by dot.'],
+      buis(20, 60) + '<path d="M66 60L110 34" class="sig hot"/>' + dot(110, 34, 4, 'hot')],
+    [['625 lijnen onder elkaar, 25 keer per seconde.', '625 lines one below the other, 25 times per second.'],
+      box(40, 14, 160, 92, 'screen') + lijnen(50, 24, 140, 10, 8)],
+    [['Eerst de oneven lijnen, dan de even lijnen ertussen.', 'First the odd lines, then the even lines in between.'],
+      box(40, 14, 160, 92, 'screen') + lijnen(50, 24, 140, 5, 16) + lijnen(50, 32, 140, 5, 16, 'sig dash')],
+    [['Drie straaltjes vallen door hetzelfde gaatje op hun eigen kleur.', 'Three beams fall through the same hole onto their own colour.'],
+      '<path d="M30 40L150 60M30 60L150 60M30 80L150 60" class="sig"/>' + box(150, 30, 6, 60, 'part') + '<circle cx="190" cy="48" r="7" style="fill:#e5484d"/><circle cx="190" cy="62" r="7" style="fill:#30a46c"/><circle cx="190" cy="76" r="7" style="fill:#3e63dd"/>'],
+    [['Een plat scherm zet steeds één rij aan en stuurt alle kolommen tegelijk.', 'A flat screen switches on one row at a time and drives all columns at once.'],
+      pixGrid(60, 16, 6, 15, (i, j) => j === 2) + arrow(30, 55, 54, 55) + tx(30, 48, L('rij', 'row'), 'mid tiny')],
+  ],
+  'app-het-beeldsignaal': [
+    [['Hoog waar het licht is, laag waar het donker is.', 'High where it is light, low where it is dark.'],
+      box(20, 20, 90, 20, 'screen') + box(50, 20, 30, 20, 'paper') + '<path d="M130 90H160V50H190V90H220" class="sig"/>'],
+    [['Vóór elke lijn een tik onder zwart.', 'Before each line a tick below black.'],
+      '<path d="M20 70H40V96H54V70H70L80 40L100 60L120 30L140 70H160V96H174V70H190L200 50L220 70" class="sig"/><path d="M20 70H230" class="w fine dash"/>'],
+    [['De kleur trilt snel bovenop het zwart-witsignaal.', 'The colour vibrates quickly on top of the black-and-white signal.'],
+      sine(20, 70, 200, 30, 1) + sine(20, 70, 200, 6, 22, 'sig hot')],
+    [['Elk puntje is nu een getal.', 'Each dot is now a number.'],
+      bitRow(20, 50, '10110010')],
+    [['De gele tulp droeg het hele beeld door één draad.', 'The yellow phono connector carried the whole picture through one wire.'],
+      '<circle cx="80" cy="60" r="22" style="fill:#e0a800"/><circle cx="80" cy="60" r="6" class="part"/>' + wire('M102 60L210 60')],
+  ],
+  'app-lcd': [
+    [['Een lamp achterin en een luikje per pixel.', 'A lamp at the back and a shutter per pixel.'],
+      box(20, 30, 40, 60, 'hot') + arrow(64, 60, 100, 60) + box(110, 30, 20, 60, 'part') + arrow(134, 60, 170, 60) + box(176, 40, 40, 40, 'paper')],
+    [['Twee filters dwars op elkaar houden alles tegen.', 'Two crossed filters block everything.'],
+      arrow(20, 60, 50, 60) + filt(56, 30, true) + arrow(90, 60, 120, 60) + filt(126, 30, false) + tx(196, 64, '0', 'mid')],
+    [['De kristallen draaien het licht een kwartslag mee.', 'The crystals twist the light a quarter turn along.'],
+      filt(20, 30, true) + Array.from({ length: 5 }, (_, i) => { const a = (i / 4) * Math.PI / 2, cx = 80 + i * 20, dx = 14 * Math.sin(a), dy = 14 * Math.cos(a); return '<path d="M' + f1(cx - dx) + ' ' + f1(60 - dy) + 'L' + f1(cx + dx) + ' ' + f1(60 + dy) + '" class="sig thick"/>'; }).join('') + filt(180, 30, false)],
+    [['Zeven streepjes per cijfer, en een spiegel achterin.', 'Seven bars per digit, and a mirror at the back.'],
+      box(60, 20, 120, 80, 'screen') + '<path d="M95 35H125M95 35V60M125 35V60M95 60H125M95 60V85M125 60V85M95 85H125" class="sig thick"/>'],
+    [['Van opzij gaat het licht schuin door de kristallen.', 'From the side the light passes through the crystals at an angle.'],
+      box(100, 20, 40, 80, 'screen') + eyeSide(200, 60, 16) + '<path d="M140 50L184 64" class="sig dash"/>'],
+  ],
+  'app-oled-en-led': [
+    [['Elk subpixel is een lampje dat zelf licht geeft.', 'Each subpixel is a little light that gives off light itself.'],
+      lamp(70, 60, true) + lamp(120, 60, true) + lamp(170, 60, false)],
+    [['Een zwart pixel is gewoon uit.', 'A black pixel is simply off.'],
+      box(40, 20, 160, 80, 'screen') + '<circle cx="120" cy="60" r="20" class="hot"/>'],
+    [['Een donker beeld kost minder stroom.', 'A dark picture uses less power.'],
+      box(30, 30, 70, 60, 'paper') + box(140, 30, 70, 60, 'screen') + dot(175, 50, 5, 'hot')],
+    [['Geen lamp en geen glas nodig, dus het scherm kan buigen.', 'No lamp and no glass needed, so the screen can bend.'],
+      '<path d="M40 90Q120 10 200 90" class="sig thick"/>'],
+    [['Een groot scherm uit losse ledjes in tegels.', 'A big screen made of separate LEDs in tiles.'],
+      pixGrid(40, 16, 6, 15, (i, j) => (i * j) % 3 === 0) + pixGrid(140, 16, 6, 15, (i, j) => (i + j) % 2 === 1)],
+  ],
+  'app-beeld-over-een-draad': [
+    [['Tussen computer en scherm gaat elk pixel van elk beeld.', 'Between computer and screen every pixel of every picture goes.'],
+      box(20, 40, 50, 40, 'chip') + wire('M70 60L170 60') + box(170, 30, 50, 60, 'screen')],
+    [['Een paar draadparen, elk miljarden bits per seconde.', 'A few pairs of wires, each billions of bits per second.'],
+      wire('M20 40L220 40') + wire('M20 56L220 56') + wire('M20 72L220 72') + wire('M20 88L220 88')],
+    [['Twee keer zo breed en twee keer zo hoog: vier keer zoveel pixels.', 'Twice as wide and twice as high: four times as many pixels.'],
+      box(30, 40, 40, 24, 'code') + box(110, 20, 80, 48, 'code') + '<path d="M150 20V68M110 44H190" class="w fine"/>'],
+    [['Geluid reist mee in de pauzes tussen de lijnen.', 'Sound travels along in the pauses between the lines.'],
+      bitRow(20, 50, '1101') + box(100, 50, 30, 16, 'hot') + bitRow(140, 50, '0110')],
+    [['Hoe langer de kabel, hoe zwakker de snelle bits.', 'The longer the cable, the weaker the fast bits.'],
+      square(20, 60, 90, 20, 4) + arrow(116, 60, 136, 60) + sine(140, 60, 90, 8, 4)],
+  ],
+  'app-van-uitzending-tot-stream': [
+    [['In de studio kiest de regie het beeld.', 'In the studio the control room chooses the picture.'],
+      box(20, 40, 40, 30, 'chip') + box(70, 40, 40, 30, 'chip') + arrow(110, 55, 140, 55) + box(146, 30, 70, 50, 'screen')],
+    [['Een mast zendt het beeld door de lucht.', 'A mast sends the picture through the air.'],
+      mast(60, 100) + bows(76, 40, 3) + box(170, 60, 50, 36, 'screen')],
+    [['Een satelliet hoog boven de evenaar stuurt het naar heel Europa.', 'A satellite high above the equator sends it to all of Europe.'],
+      sat(120, 26) + '<path d="M40 100L120 30L200 100" class="sig dash"/>'],
+    [['Uitzenden: één signaal voor iedereen. Streamen: ieder een eigen stroom.', 'Broadcasting: one signal for everyone. Streaming: everyone their own stream.'],
+      mast(40, 100) + arrow(60, 60, 100, 40) + arrow(60, 60, 100, 80) + box(140, 20, 30, 80, 'chip') + arrow(170, 40, 210, 40) + arrow(170, 60, 210, 60) + arrow(170, 80, 210, 80)],
+    [['Inpakken, versturen en bufferen kosten seconden.', 'Packing, sending and buffering take seconds.'],
+      '<circle cx="120" cy="60" r="34" class="paper"/><path d="M120 60V36M120 60L138 70" class="w thick"/>'],
+  ],
+  'app-het-aanraakscherm': [
+    [['Onder het glas ligt een rooster van doorzichtige draadjes.', 'Under the glass lies a grid of transparent wires.'],
+      rooster(70, 16, 6, 18)],
+    [['Je vinger trekt een beetje lading weg.', 'Your finger draws away a little charge.'],
+      rooster(70, 16, 6, 18) + '<ellipse cx="124" cy="52" rx="14" ry="18" class="skin"/>'],
+    [['Uit twee kruispunten rekent het scherm de plek tussen de draadjes.', 'From two crossings the screen works out the spot between the wires.'],
+      rooster(70, 16, 6, 18) + dot(106, 52, 5, 'hot') + dot(124, 52, 4, 'code') + dot(115, 52, 3, 'sig')],
+    [['Elk kruispunt wordt honderden keren per seconde gemeten.', 'Every crossing is measured hundreds of times per second.'],
+      phone(120, 60, rooster(108, 40, 4, 8))],
+    [['Een drukscherm buigt twee laagjes tegen elkaar.', 'A pressure screen bends two layers against each other.'],
+      '<path d="M30 50H210" class="w thick"/><path d="M30 70H110L120 54L130 70H210" class="w thick"/>' + arrow(120, 20, 120, 46)],
   ],
 };

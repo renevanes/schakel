@@ -146,6 +146,41 @@ export const KERNPUNTEN: Record<string, Point[]> = {
     ["Kleur wordt minder fijn bewaard dan helderheid.", "Colour is stored less finely than brightness."],
     ["Een video stuurt af en toe een heel beeld en daartussen alleen wat verandert.", "A video sends a whole picture now and then and in between only what changes."],
   ],
+  'app-lijn-voor-lijn': [
+    ["Een tv tekent het beeld lijn voor lijn, sneller dan je oog kan volgen.", "A TV draws the picture line by line, faster than your eye can follow."],
+    ["Oude tv's tekenden eerst de oneven en dan de even lijnen, tegen het flikkeren.", "Old TVs drew the odd lines first and then the even ones, against flicker."],
+    ["Een plat scherm zet steeds één rij aan en stuurt alle kolommen tegelijk.", "A flat screen switches on one row at a time and drives all columns at once."],
+  ],
+  'app-het-beeldsignaal': [
+    ["Een beeldsignaal is de helderheid van lijn na lijn, achter elkaar.", "A video signal is the brightness of line after line, one after another."],
+    ["Een tik onder zwart vertelt de tv waar een lijn begint.", "A tick below black tells the TV where a line begins."],
+    ["Kleur werd als extraatje bovenop het zwart-witsignaal gezet.", "Colour was added as an extra on top of the black-and-white signal."],
+  ],
+  'app-lcd': [
+    ["Een LCD maakt geen licht: pixels laten het licht van een lamp door of houden het tegen.", "An LCD makes no light: pixels let the light of a lamp through or block it."],
+    ["Twee dwarse filters houden licht tegen; de kristallen draaien het licht er toch doorheen.", "Two crossed filters block light; the crystals twist the light through after all."],
+    ["Spanning zet de kristallen rechtop en maakt het pixel donker.", "Voltage stands the crystals upright and makes the pixel dark."],
+  ],
+  'app-oled-en-led': [
+    ["In een OLED-scherm geeft elk subpixel zelf licht.", "In an OLED screen each subpixel gives off light itself."],
+    ["Een zwart pixel is uit, dus zwart is echt zwart en kost geen stroom.", "A black pixel is off, so black is really black and uses no power."],
+    ["Grote ledschermen doen hetzelfde met losse ledjes in tegels.", "Big LED screens do the same with separate LEDs in tiles."],
+  ],
+  'app-beeld-over-een-draad': [
+    ["Naar een scherm gaat elk pixel van elk beeld, niet ingepakt.", "Every pixel of every picture goes to a screen, unpacked."],
+    ["Dat zijn miljarden bits per seconde over een paar draadparen.", "That is billions of bits per second over a few pairs of wires."],
+    ["Wat de kabel haalt, bepaalt welke resolutie en hoeveel beelden per seconde passen.", "What the cable manages decides which resolution and how many pictures per second fit."],
+  ],
+  'app-van-uitzending-tot-stream': [
+    ["Een programma wordt opgenomen, ingepakt en verspreid.", "A programme is recorded, packed and distributed."],
+    ["Uitzenden stuurt één signaal naar iedereen; streamen stuurt ieder een eigen stroom.", "Broadcasting sends one signal to everyone; streaming sends everyone their own stream."],
+    ["Inpakken en bufferen maken live een paar seconden later.", "Packing and buffering make live a few seconds later."],
+  ],
+  'app-het-aanraakscherm': [
+    ["Onder het glas ligt een rooster van doorzichtige draadjes.", "Under the glass lies a grid of transparent wires."],
+    ["Je vinger trekt lading weg bij het kruispunt waar je raakt.", "Your finger draws away charge at the crossing you touch."],
+    ["Het scherm meet elk kruispunt apart en ziet zo ook twee vingers.", "The screen measures each crossing separately and so also sees two fingers."],
+  ],
   'verhaal-wat-doet-een-computer': [
     ["Een computer doet steeds drie dingen: onthouden, rekenen en laten zien.", "A computer always does three things: remember, calculate and show."],
     ["Alles in een computer is een getal: een letter, een foto en een liedje ook.", "Everything in a computer is a number: a letter, a photo and a song too."],
