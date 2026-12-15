@@ -20,7 +20,7 @@ export const AI_NIVEAUS: Record<string, Record<number, Lv>> = {
   },
   'ai-wat-is-ai': {
     0: {
-      bouwer: ['Jouw computer van Schakel voert een programma uit: opdracht na opdracht, door een mens bedacht. Zo werken ook een rekenmachine en een stoplicht. De mens kent de regels (het algoritme), de computer voert ze uit.', 'Your Schakel computer runs a program: instruction after instruction, thought up by a person. A calculator and a traffic light work the same way. The person knows the rules (the algorithm), the computer carries them out.'],
+      bouwer: ['Een gewoon computerprogramma voert opdracht na opdracht uit, door een mens bedacht. Zo werken een rekenmachine en een stoplicht. De mens kent de regels (het algoritme), de computer voert ze uit.', 'An ordinary computer program carries out instruction after instruction, thought up by a person. That is how a calculator and a traffic light work. The person knows the rules (the algorithm), the computer carries them out.'],
       maker: ['Bij klassiek programmeren schrijft een mens de functie f zelf: invoer gaat erin, f rekent, uitvoer komt eruit. Elke stap is na te lopen. Dit heet ook regelgebaseerd: als dit, dan dat.', 'In classic programming a person writes the function f: input goes in, f calculates, output comes out. Every step can be traced. This is also called rule-based: if this, then that.'],
     },
     1: {
