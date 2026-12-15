@@ -857,7 +857,91 @@ const AI_OMJEHEEN: Record<string, Art[]> = {
   ],
 };
 
-const CARDS: Record<string, Art[]> = { ...DIEP, ...NET, ...AI, ...PC, ...REKEN, ...VERHAAL, ...AI_VERHAAL, ...AI_OMJEHEEN, ...AI_STAP_ART, ...VAK_ART, ...AI_VAK_ART, ...PAD_VERHAAL_ART, ...GESCHIEDENIS_ART, ...APPARATEN_ART };
+/* Beveiligen (derde deel van Netwerk, route Beveiliging): vingerafdrukken, sleutels, certificaten, de poortwachter, wifi en updates. */
+const hashTx = (x: number, y: number, h: string, cls = ''): string => tx(x, y, h, 'mid small ' + cls);
+const doc = (x: number, y: number, lines: number): string => '<rect x="' + x + '" y="' + y + '" width="46" height="60" rx="3" class="paper"/>' + Array.from({ length: lines }, (_, i) => '<path d="M' + (x + 8) + ' ' + (y + 14 + i * 9) + 'h30" class="w"/>').join('');
+const urlBar = (x: number, y: number, label: string, cls = ''): string => '<rect x="' + x + '" y="' + y + '" width="200" height="22" rx="11" class="bubble ' + cls + '"/>' + tx(x + 34, y + 15, label, 'small');
+const secRouter = (x: number, y: number): string => '<circle cx="' + x + '" cy="' + y + '" r="11" class="router"/>' + tx(x, y + 4, 'R', 'mid tiny');
+const door = (x: number, y: number, n: string, open = false): string => '<rect x="' + x + '" y="' + y + '" width="26" height="40" rx="2" class="' + (open ? 'paper' : 'chip') + '"/>' + tx(x + 13, y + 54, n, 'mid tiny');
+const SEC: Record<string, Art[]> = {
+  'net-vingerafdruk': [
+    [['Van elk bestand, groot of klein, rekent de computer een kort getal uit: de vingerafdruk.', 'From any file, big or small, the computer works out a short number: the fingerprint.'],
+      doc(14, 20, 5) + doc(24, 30, 5) + '<path d="M84 60h40m-6-6 6 6-6 6" class="arrow"/>' + '<rect x="136" y="44" width="94" height="32" rx="6" class="screen"/>' + hashTx(183, 65, 'C0EABB5F')],
+    [['Eén teken anders, en de hele vingerafdruk is anders.', 'One character different, and the whole fingerprint is different.'],
+      tx(14, 36, L('Betaal 10 euro', 'Pay 10 euro'), 'small') + hashTx(190, 36, 'C0EABB5F') + tx(14, 86, L('Betaal 90 euro', 'Pay 90 euro'), 'small') + hashTx(190, 86, 'E8E1DD37', 'one') + '<path d="M70 44V74" class="redflag"/>'],
+    [['Je computer rekent de vingerafdruk van een download na en vergelijkt hem met die van de maker.', 'Your computer works out the fingerprint of a download and compares it with the maker’s.'],
+      device(50, 50, L('download', 'download')) + hashTx(50, 110, '7CE0…') + tx(120, 56, '=', 'mid big') + '<rect x="160" y="30" width="66" height="44" rx="4" class="screen"/>' + tx(193, 22, L('maker', 'maker'), 'mid tiny') + hashTx(193, 56, '7CE0…')],
+    [['Een website bewaart niet je wachtwoord, alleen de vingerafdruk ervan.', 'A website stores not your password, only its fingerprint.'],
+      bubble(10, 30, 70, 30) + tx(45, 50, '••••••', 'mid') + '<path d="M90 50h30m-6-6 6 6-6 6" class="arrow"/>' +
+      [0, 1, 2].map((i) => '<rect x="134" y="' + (20 + i * 26) + '" width="96" height="20" rx="3" class="paper"/>' + hashTx(182, 34 + i * 26, ['3F09A1C2', 'C0EABB5F', '91D4E07B'][i], i === 1 ? 'one' : '')).join('')],
+  ],
+  'net-sleutelpaar': [
+    [['Hoe geef je een sleutel door aan iemand ver weg, zonder dat iemand meekijkt?', 'How do you pass a key to someone far away without anyone watching?'],
+      device(40, 54, L('jij', 'you')) + device(200, 54, L('website', 'website')) + '<path d="M70 54H170" class="w" stroke-dasharray="4 4"/>' + tx(120, 46, '?', 'mid big') + '<circle cx="120" cy="86" r="9" class="warn"/>' + tx(120, 90, '!', 'mid small chiptx')],
+    [['Open hangsloten mag iedereen hebben. Het sleuteltje heeft alleen de eigenaar.', 'Anyone may have open padlocks. Only the owner has the little key.'],
+      lock(30, 50, true) + lock(70, 50, true) + lock(110, 50, true) + tx(70, 94, L('open sleutel: voor iedereen', 'open key: for everyone'), 'mid tiny') +
+      '<circle cx="190" cy="54" r="10" class="key k0"/><path d="M200 54h22v8" class="w key-line k0"/>' + tx(196, 94, L('geheime sleutel', 'secret key'), 'mid tiny')],
+    [['Afsluiten en openen is rekenen: keer zichzelf, en de rest na delen door 33.', 'Locking and opening is calculating: times itself, and the remainder after dividing by 33.'],
+      tx(120, 30, '4 × 4 × 4 = 64 → 31', 'mid small') + tx(120, 52, L('(rest na delen door 33)', '(remainder after dividing by 33)'), 'mid tiny') + '<path d="M120 60v14m-5-5 5 5 5-5" class="arrow"/>' + tx(120, 98, L('31 met sleutel 7 → 4', '31 with key 7 → 4'), 'mid small one')],
+    [['Met het sleutelpaar spreken telefoon en website een gewone sleutel af. Daarna gaat alles snel versleuteld.', 'With the key pair phone and website agree an ordinary key. After that everything goes quickly, encrypted.'],
+      device(36, 56, '') + '<rect x="176" y="34" width="50" height="46" rx="4" class="screen"/>' + '<path d="M64 56H170" class="tunnel"/>' + lock(117, 30) + tx(117, 96, L('daarna: gewone sleutel', 'then: ordinary key'), 'mid tiny')],
+  ],
+  'net-slotje': [
+    [['Een open sleutel kan iedereen maken. Van wie is dit slot echt?', 'Anyone can make an open key. Whose lock is this really?'],
+      lock(60, 56) + tx(60, 100, L('van de bank?', 'the bank’s?'), 'mid tiny') + lock(180, 56) + tx(180, 100, L('of van een oplichter?', 'or a crook’s?'), 'mid tiny') + tx(120, 66, '?', 'mid big')],
+    [['Een certificaat is een getekend bewijs: dit adres hoort bij deze open sleutel.', 'A certificate is a signed proof: this address belongs to this open key.'],
+      '<rect x="40" y="10" width="160" height="100" rx="4" class="paper"/>' + tx(120, 32, L('Certificaat', 'Certificate'), 'mid small') + tx(120, 54, 'mijnbank.nl', 'mid small one') + tx(120, 72, L('geldig tot 2027', 'valid until 2027'), 'mid tiny') +
+      '<circle cx="172" cy="90" r="12" class="warn"/>' + tx(172, 94, '✓', 'mid small chiptx')],
+    [['Je browser controleert uitgever, datum en naam. Klopt alles, dan zie je het slotje.', 'Your browser checks issuer, date and name. If everything matches, you see the padlock.'],
+      urlBar(20, 20, 'https://mijnbank.nl') + lock(38, 26) + [L('uitgever', 'issuer'), L('datum', 'date'), L('naam', 'name')].map((x, i) => tx(70 + i * 60, 74, '✓', 'mid big one') + tx(70 + i * 60, 98, x, 'mid tiny')).join('')],
+    [['Ook een nepsite kan een slotje hebben. Kijk altijd naar het adres zelf.', 'A fake site can have a padlock too. Always look at the address itself.'],
+      urlBar(20, 40, 'mijnbank-inloggen.xyz') + lock(38, 46) + '<path d="M54 70H200" class="redflag"/>' + tx(120, 100, L('slotje ≠ betrouwbaar', 'padlock ≠ trustworthy'), 'mid small')],
+  ],
+  'net-tweestaps': [
+    [['Wat je weet, kan uitlekken: via een nepbericht, een gelekte lijst of iemand die meekijkt.', 'What you know can leak: through a fake message, a leaked list or someone looking along.'],
+      bubble(20, 24, 80, 34) + tx(60, 46, '••••••', 'mid') + '<path d="M110 50h40m-6-6 6 6-6 6" class="arrow"/>' + '<circle cx="190" cy="44" r="14" class="screen"/><path d="M168 94a22 22 0 0 1 44 0" class="w"/>'],
+    [['Drie soorten bewijs: iets wat je weet, hebt of bent.', 'Three kinds of proof: something you know, have or are.'],
+      bubble(14, 26, 56, 30) + tx(42, 46, '••••', 'mid small') + tx(42, 100, L('weet', 'know'), 'mid small') +
+      '<rect x="102" y="18" width="36" height="58" rx="6" class="screen"/>' + tx(120, 100, L('hebt', 'have'), 'mid small') +
+      '<path d="M184 30c14 0 22 10 22 26s-8 26-22 26-22-10-22-26 8-26 22-26zM176 46c4-4 12-4 16 0M174 58c6-4 14-4 20 0M176 70c4-3 12-3 16 0" class="w"/>' + tx(184, 100, L('bent', 'are'), 'mid small')],
+    [['Een app op je telefoon rekent elke 30 seconden een nieuwe code uit.', 'An app on your phone works out a new code every 30 seconds.'],
+      '<rect x="80" y="8" width="80" height="104" rx="10" class="screen"/>' + tx(120, 56, '482 913', 'mid one') + '<circle cx="120" cy="84" r="10" class="w"/><path d="M120 78v6l4 3" class="w"/>' + tx(190, 88, '30 s', 'mid small')],
+    [['Een echte bank vraagt nooit om je code. Wie erom vraagt, wil inloggen als jou.', 'A real bank never asks for your code. Whoever asks wants to log in as you.'],
+      bubble(14, 14, 212, 50) + tx(120, 44, L('“Geef me even je code”', '“Just give me your code”'), 'mid small') + '<path d="M40 52H200" class="redflag"/>' + '<circle cx="120" cy="96" r="12" class="warn"/>' + tx(120, 101, '!', 'mid small chiptx')],
+  ],
+  'net-firewall': [
+    [['Een computer heeft duizenden genummerde deuren (poorten).', 'A computer has thousands of numbered doors (ports).'],
+      door(20, 20, '22') + door(64, 20, '80') + door(108, 20, '443', true) + door(152, 20, '631') + tx(214, 44, '…', 'mid big')],
+    [['De poortwachter (firewall) staat tussen internet en je huis en kijkt naar elk pakketje.', 'The gatekeeper (firewall) stands between the internet and your home and looks at every packet.'],
+      globe(36, 60, 22) + '<rect x="112" y="14" width="16" height="92" rx="2" class="chip"/>' + packet(90, 60, '?') + '<path d="M190 84V60l22-18 22 18v24z" class="paper"/>'],
+    [['Vroeg jij iets, dan mag het antwoord erin. Een vreemde van buiten blijft buiten.', 'If you asked for something, the answer may come in. A stranger from outside stays outside.'],
+      '<rect x="112" y="10" width="16" height="100" rx="2" class="chip"/>' + packet(60, 34, '✓') + '<path d="M76 34h90m-6-6 6 6-6 6" class="arrow"/>' + packet(60, 84, '✗', 'missing') + '<path d="M76 84h28" class="redflag"/>'],
+    [['Aanvallers kloppen de hele dag op alle deuren, op zoek naar één die openstaat.', 'Attackers knock on every door all day, looking for one that is open.'],
+      [0, 1, 2, 3, 4].map((i) => door(20 + i * 42, 40, String([21, 22, 23, 80, 443][i]))).join('') + [0, 1, 2, 3, 4].map((i) => packet(33 + i * 42, 22, '?')).join('')],
+  ],
+  'net-wifi-veilig': [
+    [['Wifi is radio: de golven gaan door muren, tot op straat.', 'Wifi is radio: the waves go through walls, onto the street.'],
+      secRouter(40, 60) + [18, 32, 46].map((r) => '<path d="M' + (40 + r) + ' ' + (60 - r) + 'a' + r + ' ' + r + ' 0 0 1 0 ' + 2 * r + '" class="wave"/>').join('') + '<rect x="120" y="14" width="10" height="92" class="chip"/>' + '<circle cx="190" cy="50" r="12" class="screen"/><path d="M174 96a16 16 0 0 1 32 0" class="w"/>'],
+    [['WPA3 versleutelt alles tussen je apparaat en de router.', 'WPA3 encrypts everything between your device and the router.'],
+      secRouter(40, 60) + '<path d="M58 60H166" class="tunnel"/>' + device(196, 60, '') + lock(112, 34) + tx(112, 96, 'WPA3', 'mid small one')],
+    [['Je router heeft twee wachtwoorden: voor wifi en om hem in te stellen. Laat dat tweede nooit op admin staan.', 'Your router has two passwords: for wifi and for setting it up. Never leave that second one as admin.'],
+      secRouter(40, 60) + bubble(80, 14, 146, 30) + tx(153, 34, L('wifi: ••••••••••', 'wifi: ••••••••••'), 'mid small') + bubble(80, 66, 146, 30, '') + tx(153, 86, L('beheer: admin', 'admin: admin'), 'mid small') + '<path d="M100 92H210" class="redflag"/>'],
+    [['Een gastennetwerk houdt bezoek en slimme lampjes weg bij je eigen apparaten.', 'A guest network keeps visitors and smart lights away from your own devices.'],
+      secRouter(120, 20) + '<path d="M120 31V50M60 50H180M60 50v10M180 50v10" class="w"/>' + '<rect x="14" y="62" width="96" height="50" rx="6" class="paper"/>' + tx(62, 92, L('jouw apparaten', 'your devices'), 'mid tiny') +
+      '<rect x="130" y="62" width="96" height="50" rx="6" class="paper"/>' + tx(178, 92, L('gasten en lampjes', 'guests and lights'), 'mid tiny')],
+  ],
+  'net-updates': [
+    [['In miljoenen regels programma zit altijd ergens een foutje: soms een lek.', 'In millions of lines of program there is always a small mistake somewhere: sometimes a hole.'],
+      '<rect x="40" y="10" width="160" height="100" rx="4" class="screen"/>' + [0, 1, 2, 3, 4, 5, 6].map((i) => '<path d="M54 ' + (24 + i * 12) + 'h' + [90, 120, 70, 110, 100, 60, 96][i] + '" class="' + (i === 4 ? 'redflag' : 'w') + '"/>').join('')],
+    [['Na de update weten ook aanvallers waar het lek zat. Wie is eerder?', 'After the update attackers also know where the hole was. Who is first?'],
+      '<path d="M20 40h170m-6-6 6 6-6 6" class="arrow"/>' + tx(100, 30, L('jij installeert', 'you install'), 'mid small one') + '<path d="M20 84h120m-6-6 6 6-6 6" class="redflag"/>' + tx(80, 104, L('aanvaller', 'attacker'), 'mid small') + tx(216, 46, '✓', 'mid big one')],
+    [['Automatische updates, en herstarten als erom gevraagd wordt.', 'Automatic updates, and restart when asked.'],
+      '<rect x="80" y="8" width="80" height="104" rx="10" class="screen"/>' + '<rect x="92" y="62" width="56" height="8" rx="4" class="paper"/><rect x="92" y="62" width="40" height="8" rx="4" class="bar strong"/>' + tx(120, 48, 'update', 'mid small')],
+    [['Krijgt een apparaat geen updates meer, dan blijven nieuwe lekken voor altijd open.', 'When a device gets no more updates, new holes stay open forever.'],
+      '<rect x="30" y="20" width="100" height="80" rx="8" class="screen"/>' + tx(80, 64, '2019', 'mid') + '<path d="M150 30l60 60M210 30l-60 60" class="redflag"/>' + tx(180, 110, L('geen updates', 'no updates'), 'mid tiny')],
+  ],
+};
+const CARDS: Record<string, Art[]> = { ...DIEP, ...NET, ...SEC, ...AI, ...PC, ...REKEN, ...VERHAAL, ...AI_VERHAAL, ...AI_OMJEHEEN, ...AI_STAP_ART, ...VAK_ART, ...AI_VAK_ART, ...PAD_VERHAAL_ART, ...GESCHIEDENIS_ART, ...APPARATEN_ART };
 /* Tekeningen bij de extra uitlegkaarten komen achter de tekeningen die de les al had. */
 for (const [slug, extra] of Object.entries(AI_VERDIEPING_ART)) CARDS[slug] = [...(CARDS[slug] ?? []), ...extra];
 export function lessonArt(slug: string, n: number): string {

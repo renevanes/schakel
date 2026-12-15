@@ -4,7 +4,8 @@
  */
 import { DEVICES, MESSAGES, NET_CHAPTER, NET_LESSONS, PACKETS, PACKET_START, ROUTE_PACKETS, SECRET, SECRET_SHIFT } from './content/netwerk-lessen';
 import type { Words } from './content/pc-lessen';
-import { WIRE_WORD, YEAR, bitsOf, charset, guessSeconds, numberOf, shift } from './netwerk-core';
+import { WIRE_WORD, YEAR, bitsOf, charset, fingerprint, guessSeconds, numberOf, powMod, shift } from './netwerk-core';
+import { FACTORS, FACTOR_KINDS, FINGER_CHANGED, FINGER_ORIGINAL, KEY_MOD, KEY_OPEN, KEY_SECRET, KEY_TRY, KNOCKS, PATCH_START, PATCH_STEPS, SITES, WIFI } from './content/beveiliging-lessen';
 import { icon } from './icons';
 import { lang, t } from './i18n';
 import { renderKijkLesson, type KijkSet, type Widget } from './pc';
@@ -85,6 +86,52 @@ const WIDGETS: Record<string, Widget> = {
       draw();
     },
   },
+  vingerafdruk: {
+    html: () => '<p class="note">' + t('Vingerafdruk van het origineel: ') + '<b class="net-hash">' + fingerprint(w(FINGER_ORIGINAL)) + '</b></p>' +
+      '<label class="field"><span>' + t('Het bericht dat binnenkwam') + '</span><input type="text" autocomplete="off" autocapitalize="off" spellcheck="false" data-msg></label>' +
+      '<p class="pc-big" data-hash aria-live="polite"></p><p data-say role="status"></p>',
+    mount: (root, done) => {
+      const input = root.querySelector<HTMLInputElement>('[data-msg]')!, want = fingerprint(w(FINGER_ORIGINAL));
+      input.value = w(FINGER_CHANGED);
+      const show = () => {
+        const got = fingerprint(input.value), ok = got === want;
+        root.querySelector('[data-hash]')!.innerHTML = t('Vingerafdruk nu: ') + '<b class="net-hash' + (ok ? ' ok' : '') + '">' + got + '</b>';
+        root.querySelector('[data-say]')!.textContent = ok ? t('Klopt weer: dit is precies het origineel.') : t('Klopt niet: er is iets veranderd. Kijk naar het bedrag.');
+        if (ok) done();
+      };
+      input.oninput = show; show();
+    },
+  },
+  sleutelpaar: {
+    html: () => '<div class="row"><span>' + t('Geheim getal') + '</span><span class="stepper"><button type="button" data-dn aria-label="' + t('Minder') + '">' + icon('minus') + '</button><b data-m>4</b><button type="button" data-up aria-label="' + t('Meer') + '">' + icon('plus') + '</button></span></div>' +
+      '<p class="pc-big" data-lock></p><p>' + t('Open met de geheime sleutel:') + '</p><div class="row">' + KEY_TRY.map((k) => '<button type="button" class="chip" data-key="' + k + '" aria-pressed="false">' + icon('lock') + k + '</button>').join('') + '</div>' +
+      '<p class="pc-big" data-open aria-live="polite"></p>',
+    mount: (root, done) => {
+      let m = 4, key = 0;
+      const draw = () => {
+        const c = powMod(m, KEY_OPEN, KEY_MOD);
+        root.querySelector('[data-m]')!.textContent = String(m);
+        root.querySelector('[data-lock]')!.innerHTML = t('Afgesloten: ') + m + ' × ' + m + ' × ' + m + ' = ' + m ** 3 + t(', rest na delen door ') + KEY_MOD + ' = <b>' + c + '</b>';
+        root.querySelectorAll<HTMLElement>('[data-key]').forEach((b) => b.setAttribute('aria-pressed', String(+b.dataset.key! === key)));
+        const back = key ? powMod(c, key, KEY_MOD) : 0;
+        root.querySelector('[data-open]')!.innerHTML = key ? t('Met sleutel ') + key + t(' komt er uit: ') + '<b>' + back + '</b>' + (back === m ? ' · ' + t('dat is je geheime getal!') : ' · ' + t('dat is het niet.')) : '';
+        if (key === KEY_SECRET) done();
+      };
+      root.onclick = (e) => {
+        const b = (e.target as HTMLElement).closest<HTMLElement>('button');
+        if (!b) return;
+        if (b.dataset.key) key = +b.dataset.key;
+        else { m = 'up' in b.dataset ? Math.min(9, m + 1) : Math.max(2, m - 1); }
+        draw(); b.focus();
+      };
+      draw();
+    },
+  },
+  slotje: twoWayWidget(SITES.map((x) => ({ what: x.what, yes: x.trust })), ['check', () => t('Vertrouw ik')], ['x', () => t('Niet')], () => t('Alles goed. Kijk altijd naar het adres zelf.')),
+  tweestaps: matchWidget(FACTORS.map((x) => ({ what: x.what, right: x.kind })), () => FACTOR_KINDS.map(w)),
+  firewall: twoWayWidget(KNOCKS.map((x) => ({ what: x.what, yes: x.pass })), ['check', () => t('Doorlaten')], ['x', () => t('Weigeren')], () => t('Alles goed. Antwoorden mogen erin, vreemden blijven buiten.')),
+  wifiveilig: twoWayWidget(WIFI.map((x) => ({ what: x.what, yes: x.safe })), ['check', () => t('Veilig')], ['x', () => t('Onveilig')], () => t('Alles goed. Zo blijft je netwerk dicht.')),
+  lekdicht: orderWidget(PATCH_STEPS, PATCH_START, () => t('Goed. Het lek is pas dicht als jij de update installeert.')),
   nep: twoWayWidget(MESSAGES.map((m) => ({ what: m.what, yes: !m.fake })), ['check', () => t('Vertrouw ik')], ['x', () => t('Nep')], () => t('Alles goed. Bij twijfel: niet klikken.')),
 };
 

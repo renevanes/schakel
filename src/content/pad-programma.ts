@@ -349,6 +349,8 @@ export const PAD_PROGRAMMA: Record<string, PadProgramma> = {
       ['Uitrekenen hoe sterk een wachtwoord is, en een sterk wachtwoord kiezen.', 'Work out how strong a password is, and choose a strong password.'],
       ['Uitleggen wat versleuteling is en waarom goede versleuteling niet te kraken is.', 'Explain what encryption is and why good encryption cannot be cracked.'],
       ['Nepberichten herkennen voordat je klikt.', 'Recognise fake messages before you click.'],
+      ['Uitleggen hoe een vingerafdruk (hash), een sleutelpaar en een certificaat knoeien en meekijken tegenhouden.', 'Explain how a fingerprint (hash), a key pair and a certificate stop tampering and eavesdropping.'],
+      ['Je router, wifi en apparaten beschermen met een poortwachter (firewall), tweestapsverificatie en updates.', 'Protect your router, wifi and devices with a gatekeeper (firewall), two-step verification and updates.'],
     ],
     zo: [
       'Elke les heeft korte uitleg en een proefje op het scherm: je stuurt bits, knipt een bericht in pakketjes, zoekt de weg langs routers, kraakt een geheim bericht. In de bouwles Het berichtje over de draad bouw je met twee blokjes op het prikbord hoe bits na elkaar over één draad gaan.',
@@ -362,11 +364,13 @@ export const PAD_PROGRAMMA: Record<string, PadProgramma> = {
       { titel: ['Je weet hoe een bericht reist en waar het kwetsbaar is', 'You know how a message travels and where it is vulnerable'], hoofdstuk: '25', les: 'verhaal-netwerk-koper-glas-radio' },
       { titel: ['Je volgt een berichtje van jou naar een ander', 'You follow a message from you to someone else'], hoofdstuk: '13-1', les: 'net-adressen' },
       { titel: ['Je herkent een nepbericht en kiest een sterk wachtwoord', 'You spot a fake message and pick a strong password'], hoofdstuk: '13-2', les: 'net-echt-of-nep' },
+      { titel: ['Je weet hoe sleutels, de poortwachter en updates je apparaten beschermen', 'You know how keys, the gatekeeper and updates protect your devices'], hoofdstuk: '13-3', les: 'net-updates' },
     ],
     vragen: {
       '25': ['Hoe reist een bericht over het internet, en wie kan er onderweg meekijken?', 'How does a message travel across the internet, and who can look along on the way?'],
       '13-1': ['Hoe reist een bericht over een draad en over het internet naar het goede apparaat?', 'How does a message travel over a wire and over the internet to the right device?'],
       '13-2': ['Hoe houd je je berichten en je account veilig?', 'How do you keep your messages and your account safe?'],
+      '13-3': ['Hoe beschermen computers zich tegen knoeien, inbreken en lekken?', 'How do computers protect themselves against tampering, break-ins and holes?'],
     },
   },
   apparaten: {

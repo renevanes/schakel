@@ -24,3 +24,19 @@ export const YEAR = 365.25 * 24 * 3600;
 
 /** Letters verschuiven: Caesar. Een negatieve sleutel schuift terug. */
 export const shift = (text: string, key: number): string => text.replace(/[A-Z]/g, (c) => String.fromCharCode(((c.charCodeAt(0) - 65 + key) % 26 + 26) % 26 + 65));
+
+/**
+ * De vingerafdruk (hash) van een tekst: FNV-1a met 32 bits, als 8 tekens. Een speelgoedversie: echte vingerafdrukken (SHA-256)
+ * zijn 256 bits lang, maar ook hier verandert één letter de hele uitkomst.
+ */
+export function fingerprint(text: string): string {
+  let h = 0x811c9dc5;
+  for (const b of new TextEncoder().encode(text)) { h ^= b; h = Math.imul(h, 0x01000193) >>> 0; }
+  return h.toString(16).toUpperCase().padStart(8, '0');
+}
+/** Machtsverheffen en alleen de rest na delen houden: het rekenwerk van een sleutelpaar, met kleine getallen. */
+export function powMod(base: number, exp: number, mod: number): number {
+  let r = 1;
+  for (let i = 0; i < exp; i++) r = (r * base) % mod;
+  return r;
+}
