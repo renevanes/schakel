@@ -86,3 +86,25 @@ export function postAsk(p: Post, total: number): { post: Post; asked: number[] }
 /** De accu: verbruik in watt bij een kloksnelheid in gigahertz (0,3 W rust, de rest groeit met de snelheid tot de derde macht). */
 export const phoneWatt = (ghz: number): number => 0.3 + 1.2 * (ghz / 3) ** 3;
 export const batteryHours = (ghz: number, wh: number): number => wh / phoneWatt(ghz);
+
+/** Waar de computer heen gaat. Licht tekent lijnen tot ongeveer de helft van zijn golflengte. */
+export const smalsteLijn = (nm: number): number => nm / 2;
+export const lichtScherp = (nm: number, lijn: number): boolean => smalsteLijn(nm) <= lijn;
+/** Hoeveel tikken van de snelle klok een chip nodig heeft voor alle sommen. */
+export const rekenTijd = (sommen: number, kernen: number, tik: number): number => Math.ceil(sommen / kernen) * tik;
+
+/** Een qubit als twee hoeveelheden: voor 0 en voor 1. De kans is de hoeveelheid in het kwadraat. */
+export type Qubit = [number, number];
+const R2 = Math.SQRT1_2;
+const schoon = (x: number): number => (Math.abs(x) < 1e-9 ? 0 : Math.abs(Math.abs(x) - 1) < 1e-9 ? Math.sign(x) : x);
+export const halveDraai = ([a, b]: Qubit): Qubit => [schoon((a + b) * R2), schoon((a - b) * R2)];
+export const omdraaien = ([a, b]: Qubit): Qubit => [b, a];
+export const kansen = ([a, b]: Qubit): [number, number] => [a * a, b * b];
+/** Meten: met toeval r (0 tot 1) kiest de qubit 0 of 1 en blijft dat. */
+export const meet = (q: Qubit, r: number): { uitkomst: 0 | 1; q: Qubit } => (r < kansen(q)[0] ? { uitkomst: 0, q: [1, 0] } : { uitkomst: 1, q: [0, 1] });
+export const isZeker = (q: Qubit, bit: 0 | 1): boolean => Math.abs(kansen(q)[bit] - 1) < 1e-9;
+
+/** Blokken van RISC-V: wat ontbreekt en wat te veel is voor een apparaat. */
+export function blokkenKeuze(gekozen: string[], nodig: string[]): { mist: string[]; teVeel: string[] } {
+  return { mist: nodig.filter((b) => !gekozen.includes(b)), teVeel: gekozen.filter((b) => !nodig.includes(b)) };
+}

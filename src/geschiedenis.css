@@ -91,3 +91,25 @@
 .gs-packet small { font-size: 0.75rem; color: var(--muted); }
 .gs-packet:focus-visible { outline: 3px solid var(--hl); outline-offset: 2px; }
 .gs-msg { min-height: 1.6em; padding: 8px 12px; border-radius: 10px; background: var(--bg); font: 700 1.25rem var(--mono, monospace); letter-spacing: .05em; white-space: pre-wrap; }
+
+.gs-litho { display: block; width: 100%; max-width: 440px; margin: 8px 0; }
+.gs-litho .gs-wafer { fill: #8a94a6; }
+.gs-litho .gs-line { fill: #e0a43a; }
+.gs-litho .gs-target-line { fill: none; stroke: var(--ink); stroke-width: 1; stroke-dasharray: 3 3; }
+.gs-grid { display: grid; grid-template-columns: repeat(8, 1fr); gap: 3px; max-width: 280px; margin: 8px 0; }
+.gs-grid i { aspect-ratio: 1; border-radius: 3px; background: var(--line); }
+.gs-grid i.on { background: var(--brand); }
+.gs-qubit { display: grid; gap: 8px; margin: 8px 0; max-width: 520px; }
+.gs-qrow { display: grid; grid-template-columns: 1.5em 1fr; gap: 4px 8px; align-items: center; }
+.gs-qrow b { font: 700 1.25rem var(--mono); }
+.gs-qrow small { grid-column: 2; color: var(--muted); }
+.gs-qbar { position: relative; height: 22px; border-radius: 6px; background: var(--bg); border: 1px solid var(--line); }
+.gs-qbar::after { content: ''; position: absolute; left: 50%; top: -3px; bottom: -3px; border-left: 2px solid var(--ink); }
+.gs-qbar i { position: absolute; top: 0; bottom: 0; border-radius: 5px; transition: width .2s; }
+.gs-qbar i.pos { left: 50%; background: var(--brand); }
+.gs-qbar i.neg { right: 50%; background: #e0a43a; }
+.gs-blok { display: flex; flex-direction: column; align-items: flex-start; gap: 2px; flex: 1 1 120px; min-height: 64px; padding: 8px 10px; border: 2px solid var(--line); border-radius: 10px; background: var(--surface); color: var(--ink); font: inherit; text-align: left; cursor: pointer; }
+.gs-blok b { font: 700 1.25rem var(--mono); }
+.gs-blok small { font-size: 0.8125rem; color: var(--muted); }
+.gs-blok.on { border-color: var(--brand); background: var(--hl-soft); }
+.gs-blok:focus-visible { outline: 3px solid var(--hl); outline-offset: 2px; }

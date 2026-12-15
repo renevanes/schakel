@@ -14,6 +14,7 @@ import { AI_CHAPTER, AI_CHAPTER_ID, AI_FIRST, AI_MAIN_LESSONS, AI_PARTS, AI_TECH
 import { DIEP_CHAPTER, DIEP_CHAPTER_ID, DIEP_LESSONS } from './content/diep-lessen';
 import { VAK_CHAPTER, VAK_CHAPTER_ID, VAK_LESSONS } from './content/vak-lessen';
 import { GESCHIEDENIS_CHAPTER, GESCHIEDENIS_CHAPTER_ID, GESCHIEDENIS_LESSONS } from './content/geschiedenis-lessen';
+import { TOEKOMST_CHAPTER, TOEKOMST_CHAPTER_ID, TOEKOMST_LESSONS } from './content/toekomst-lessen';
 import { PCB_CHAPTER, PCB_CHAPTER_ID, PCB_LESSONS, PCB_PARTS } from './content/pcbouw-lessen';
 import { NET_CHAPTER, NET_CHAPTER_ID, NET_LESSONS, NET_PARTS } from './content/netwerk-lessen';
 import { APP_CHAPTER, APP_CHAPTER_ID, APP_LESSONS, APP_PARTS } from './content/apparaten-lessen';
@@ -51,7 +52,7 @@ export interface PathDef {
 export const PATHS: PathDef[] = [
   {
     key: 'computer', title: t('Computer bouwen'), sub: t('Van één lampje tot een computer die een programma uitvoert'), icon: 'computer',
-    chapters: [VERHAAL_CHAPTER_ID, 0, 1, 2, 3, 4, 5, 7, 8, PC_CHAPTER_ID, SOFTWARE_CHAPTER_ID, REKEN_CHAPTER_ID, 6, DIEP_CHAPTER_ID, VAK_CHAPTER_ID, GESCHIEDENIS_CHAPTER_ID], extra: [SOFTWARE_CHAPTER_ID, REKEN_CHAPTER_ID, 6, DIEP_CHAPTER_ID, VAK_CHAPTER_ID, GESCHIEDENIS_CHAPTER_ID], planned: [],
+    chapters: [VERHAAL_CHAPTER_ID, 0, 1, 2, 3, 4, 5, 7, 8, PC_CHAPTER_ID, SOFTWARE_CHAPTER_ID, REKEN_CHAPTER_ID, 6, DIEP_CHAPTER_ID, VAK_CHAPTER_ID, GESCHIEDENIS_CHAPTER_ID, TOEKOMST_CHAPTER_ID], extra: [SOFTWARE_CHAPTER_ID, REKEN_CHAPTER_ID, 6, DIEP_CHAPTER_ID, VAK_CHAPTER_ID, GESCHIEDENIS_CHAPTER_ID, TOEKOMST_CHAPTER_ID], planned: [],
     needs: t('Je hebt een prikbord, draadjes, lampjes, knoppen en blokjes nodig. Bestellen laat zien wat je per les nodig hebt.'),
     learn: t('Hoe stroom, schakelaars en poorten samen kunnen rekenen en onthouden.'), after: [],
   },
@@ -153,6 +154,7 @@ export const KIJK: KijkChapter[] = [
   { id: DIEP_CHAPTER_ID, chapter: DIEP_CHAPTER, lessons: DIEP_LESSONS },
   { id: VAK_CHAPTER_ID, chapter: VAK_CHAPTER, lessons: VAK_LESSONS },
   { id: GESCHIEDENIS_CHAPTER_ID, chapter: GESCHIEDENIS_CHAPTER, lessons: GESCHIEDENIS_LESSONS },
+  { id: TOEKOMST_CHAPTER_ID, chapter: TOEKOMST_CHAPTER, lessons: TOEKOMST_LESSONS },
   ...PAD_VERHALEN.map((v) => ({ id: v.id, chapter: padVerhaalChapter(v), lessons: v.lessons })),
 ];
 export const kijkItems = (k: KijkChapter): PathItem[] => k.lessons.map((l) => ({ slug: l.slug, title: w(l.title), goal: w(l.goal), href: '#' + l.slug, chapter: { key: k.chapter.key, title: w(k.chapter.title), sub: w(k.chapter.sub), icon: k.chapter.icon } }));

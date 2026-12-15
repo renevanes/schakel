@@ -4,7 +4,8 @@ import { AANKOMST, ACCU_WH, DAG_UUR, GESCHIEDENIS_CHAPTER_ID, GESCHIEDENIS_LESSO
 import { nl } from '../src/content/nl';
 import { en } from '../src/content/en';
 import { PATHS } from '../src/paths';
-import { batteryHours, booleLamp, plusOne, postAsk, postStart, postTap, rowValue, sameCard, tapeValue, turingStart, turingStep, turnWheel, type Turing } from '../src/geschiedenis-core';
+import { APPARATEN, KERNEN, LICHT, LIJN_NM, SOMMEN, TOEKOMST_CHAPTER_ID, TOEKOMST_LESSONS } from '../src/content/toekomst-lessen';
+import { blokkenKeuze, halveDraai, isZeker, kansen, lichtScherp, meet, omdraaien, rekenTijd, batteryHours, booleLamp, plusOne, postAsk, postStart, postTap, rowValue, sameCard, tapeValue, turingStart, turingStep, turnWheel, type Turing } from '../src/geschiedenis-core';
 
 describe('route Hoe de computer ontstond', () => {
   it('heeft lessen met genoeg uitleg op elk niveau, een eigen proefje en vragen', () => {
@@ -74,5 +75,42 @@ describe('route Hoe de computer ontstond', () => {
     const ok = Array.from({ length: 26 }, (_, i) => Math.round((0.5 + i * 0.1) * 10) / 10).filter((g) => batteryHours(g, ACCU_WH) >= DAG_UUR);
     expect(Math.max(...ok)).toBe(2.4);
     expect(batteryHours(0.5, ACCU_WH)).toBeGreaterThan(DAG_UUR * 2);
+  });
+});
+
+describe('route Waar de computer heen gaat', () => {
+  it('heeft lessen met uitleg op elk niveau, een eigen proefje, vragen en een bouwles', () => {
+    const src = readFileSync('src/geschiedenis.ts', 'utf8');
+    expect(TOEKOMST_LESSONS.length).toBe(4);
+    for (const l of TOEKOMST_LESSONS) {
+      expect(l.slug).toMatch(/^toekomst-[a-z0-9-]+$/);
+      expect(l.cards.length, l.slug).toBeGreaterThanOrEqual(5);
+      expect(l.quiz.length, l.slug).toBeGreaterThanOrEqual(3);
+      for (const c of l.cards) expect(c.levels?.bouwer && c.levels?.maker, l.slug + ' ' + c.h[0]).toBeTruthy();
+      expect(src, l.widget.w).toMatch(new RegExp('\\b' + l.widget.w + '[,:]'));
+      expect(nl.lessons.some((x) => x.slug === l.built!.slug), l.slug).toBe(true);
+    }
+  });
+  it('staat als extra route in Computer bouwen, met route en leerdoelvraag', () => {
+    for (const c of [nl, en]) expect(c.chapters.some((x) => x.id === TOEKOMST_CHAPTER_ID)).toBe(true);
+    const p = PATHS.find((x) => x.key === 'computer')!;
+    expect(p.extra).toContain(TOEKOMST_CHAPTER_ID);
+    expect(readFileSync('src/main.ts', 'utf8')).toContain('renderToekomstLesson(h)');
+    expect(readFileSync('src/content/pad-programma.ts', 'utf8')).toContain("'" + TOEKOMST_CHAPTER_ID + "': [");
+  });
+  it('rekent de proefjes goed uit', () => {
+    expect(LICHT.filter((l) => lichtScherp(l.nm, LIJN_NM)).map((l) => l.key)).toEqual(['euv']);
+    const [cpu, ai] = KERNEN.map((k) => rekenTijd(SOMMEN, k.kernen, k.tik));
+    expect(cpu).toBe(16);
+    expect(ai).toBe(2);
+    const mix = halveDraai([1, 0]);
+    expect(kansen(mix)[0]).toBeCloseTo(0.5);
+    expect(isZeker(halveDraai(mix), 0)).toBe(true);
+    expect(isZeker(halveDraai(halveDraai(omdraaien([1, 0]))), 1)).toBe(true);
+    expect(halveDraai(omdraaien([1, 0]))[1]).toBeLessThan(0);
+    expect(meet(mix, 0.2).uitkomst).toBe(0);
+    expect(meet(mix, 0.8)).toEqual({ uitkomst: 1, q: [0, 1] });
+    for (const a of APPARATEN) expect(blokkenKeuze(a.nodig, a.nodig)).toEqual({ mist: [], teVeel: [] });
+    expect(blokkenKeuze(['I', 'F'], ['I', 'M'])).toEqual({ mist: ['M'], teVeel: ['F'] });
   });
 });
