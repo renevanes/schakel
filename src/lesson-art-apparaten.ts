@@ -85,6 +85,21 @@ const phoneBox = (x: number, y: number): string => box(x, y, 34, 60, 'chip') + b
 /** Een schakelaar die aan of uit staat, met zijn waarde eronder. */
 const sw = (x: number, y: number, on: boolean, v: string): string => box(x, y, 22, 34, 'paper') + box(x + 4, on ? y + 4 : y + 18, 14, 12, on ? 'code' : 'part') + tx(x + 11, y + 48, v, 'mid tiny');
 
+/** Een zendmast: driehoek met golven. */
+const mast = (x: number, y: number, h = 70): string => '<path d="M' + x + ' ' + (y - h) + 'L' + (x - 14) + ' ' + y + 'M' + x + ' ' + (y - h) + 'L' + (x + 14) + ' ' + y + 'M' + (x - 9) + ' ' + (y - h / 3) + 'H' + (x + 9) + '" class="w thick"/>' + dot(x, y - h, 4, 'hot');
+/** Een radio-ontvanger: kastje met luidspreker en antenne. */
+const radio = (x: number, y: number): string => box(x, y, 60, 38, 'paper') + '<circle cx="' + (x + 18) + '" cy="' + (y + 19) + '" r="11" class="part"/>' + box(x + 36, y + 10, 18, 8, 'screen') + '<path d="M' + (x + 50) + ' ' + y + 'L' + (x + 62) + ' ' + (y - 26) + '" class="w"/>';
+/** Een AM- of FM-golf als pad. */
+function mod(x: number, y: number, w: number, a: number, soort: 'AM' | 'FM', draag = 18, cls = 'sig'): string {
+  let d = '', fase = 0;
+  for (let i = 0; i <= 300; i++) { const u = i / 300, g = Math.sin(2 * Math.PI * 1.5 * u), f = soort === 'FM' ? draag * (1 + 0.45 * g) : draag; fase += (2 * Math.PI * f) / 300; const amp = soort === 'AM' ? 0.55 + 0.4 * g : 0.9; d += (i ? 'L' : 'M') + f1(x + u * w) + ' ' + f1(y - a * amp * Math.sin(fase)); }
+  return '<path d="' + d + '" class="' + cls + '"/>';
+}
+/** Een resonantiepiek. */
+const piek = (x: number, y: number, w: number, h: number, mid: number, br = 0.06): string => '<path d="' + Array.from({ length: 101 }, (_, i) => { const u = i / 100; return (i ? 'L' : 'M') + f1(x + u * w) + ' ' + f1(y - h / (1 + ((u - mid) / br) ** 2)); }).join('') + '" class="sig"/>';
+/** Een blokje met een kort woord. */
+const blok = (x: number, y: number, w: number, label: string, cls = 'chip'): string => box(x, y, w, 26, cls) + tx(x + w / 2, y + 17, label, 'mid tiny');
+
 export const APPARATEN_ART: Record<string, Art[]> = {
   /* ---------- Het verhaal ---------- */
   'verhaal-apparaten-wat-een-signaal-is': [
@@ -259,5 +274,89 @@ export const APPARATEN_ART: Record<string, Art[]> = {
       box(40, 88, 40, 12, 'code') + tx(60, 114, L('muziek', 'music'), 'mid tiny') + box(140, 16, 70, 84, 'code') + tx(175, 114, 'video', 'mid tiny')],
     [['Van zanger tot oor: microfoon, getallen, internet, DAC, oortje.', 'From singer to ear: microphone, numbers, internet, DAC, earbud.'],
       mic(24, 60) + arrow(40, 60, 54, 60) + bitRow(56, 52, '10', 12) + arrow(86, 60, 100, 60) + box(102, 48, 30, 24, 'paper') + arrow(134, 60, 148, 60) + box(150, 48, 30, 24, 'chip') + tx(165, 64, 'DAC', 'mid tiny') + arrow(182, 60, 196, 60) + ear(204, 60)],
+  ],
+  'app-golven-zonder-lucht': [
+    [['In de ruimte is geen lucht: geluid komt niet over, een radiogolf wel.', 'In space there is no air: sound does not get across, a radio wave does.'],
+      box(10, 10, 220, 100, 'screen') + [30, 70, 120, 170, 200].map((x, i) => dot(x, 20 + (i * 37) % 80, 1.5, 'hot')).join('') + '<circle cx="50" cy="70" r="16" class="paper"/>' + sine(72, 70, 100, 10, 4) + '<circle cx="190" cy="70" r="16" class="paper"/>'],
+    [['Stroom die snel heen en weer gaat, laat de antenne golven uitzenden.', 'Current going back and forth fast makes the antenna send out waves.'],
+      '<path d="M40 20V100" class="w thick"/>' + bows(50, 60, 4) + '<path d="M200 30V100" class="w thick"/>' + '<path d="M30 60h20M30 50l-8 10 8 10" class="arrow"/>' + tx(40, 114, L('zender', 'transmitter'), 'mid tiny') + tx(200, 114, L('ontvanger', 'receiver'), 'mid tiny')],
+    [['In één seconde gaat een radiogolf zeven keer rond de aarde.', 'In one second a radio wave goes round the Earth seven times.'],
+      '<circle cx="120" cy="60" r="34" class="paper"/>' + [0, 1, 2].map((i) => '<circle cx="120" cy="60" r="' + (42 + i * 8) + '" class="sig dash"/>').join('') + tx(120, 64, '1 s', 'mid small')],
+    [['Hoe verder naar rechts, hoe sneller de golf trilt, van radio tot röntgen.', 'The further to the right, the faster the wave vibrates, from radio to X-ray.'],
+      [1, 2, 4, 7, 11, 16].map((p, i) => sine(10 + i * 38, 60, 34, 14, p, i === 3 ? 'sig hot' : 'sig')).join('') + tx(27, 100, 'radio', 'mid tiny') + tx(141, 100, L('licht', 'light'), 'mid tiny') + tx(217, 100, L('röntgen', 'X-ray'), 'mid tiny')],
+    [['Van top tot top: FM-radio 3 meter, wifi 12 centimeter.', 'From peak to peak: FM radio 3 metres, wifi 12 centimetres.'],
+      sine(20, 40, 200, 16, 2) + '<path d="M45 64H145" class="arrow"/>' + tx(95, 78, '3 m', 'mid tiny') + sine(20, 100, 200, 8, 12) + tx(228, 104, '12 cm', 'end tiny')],
+  ],
+  'app-zender-en-draaggolf': [
+    [['Voor een toon van 1000 hertz zou de antenne 150 kilometer moeten zijn.', 'For a tone of 1000 hertz the antenna would have to be 150 kilometres.'],
+      '<path d="M10 90H230" class="w thick"/>' + '<path d="M20 86V20M220 86V20" class="w fine"/>' + '<path d="M20 30H220" class="arrow"/>' + tx(120, 24, '150 km', 'mid tiny') + mast(120, 86, 30)],
+    [['Het geluid lift mee op de snelle draaggolf.', 'The sound rides along on the fast carrier wave.'],
+      sine(10, 30, 70, 14, 1) + tx(92, 34, '+', 'mid') + sine(104, 30, 126, 12, 12) + mod(20, 90, 200, 24, 'AM', 30)],
+    [['Elke zender een eigen frequentie, zoals huisnummers in een straat.', 'Each station its own frequency, like house numbers in a street.'],
+      '<path d="M10 90H230" class="w"/>' + [40, 100, 160, 210].map((x, i) => piek(x - 25, 90, 50, 50 + (i % 2) * 14, 0.5, 0.1)).join('') + tx(40, 110, '88', 'mid tiny') + tx(100, 110, '94', 'mid tiny') + tx(160, 110, '100', 'mid tiny') + tx(210, 110, '106', 'mid tiny')],
+    [['De zender: trillertje, geluid erbij, grote versterker, antenne.', 'The transmitter: oscillator, add the sound, big amplifier, antenna.'],
+      blok(6, 50, 46, '~') + arrow(54, 63, 64, 63) + blok(66, 50, 46, '+') + arrow(114, 63, 124, 63) + '<path d="M128 44V82L170 63Z" class="chip"/>' + arrow(172, 63, 186, 63) + mast(204, 90, 56)],
+    [['Een telefoon zendt zwak, maar de mast hoort hem toch.', 'A phone transmits weakly, but the mast still hears it.'],
+      phoneBox(20, 40) + bows(60, 70, 3, 'sig dash') + mast(196, 100, 80)],
+  ],
+  'app-am-en-fm': [
+    [['AM: de grootte van de draaggolf volgt het geluid.', 'AM: the size of the carrier follows the sound.'],
+      mod(20, 60, 200, 46, 'AM', 30) + sine(20, 60, 200, 46, 1.5, 'sig dash')],
+    [['FM: de toppen schuiven dichter op elkaar en weer uit elkaar.', 'FM: the peaks squeeze together and spread out again.'],
+      mod(20, 60, 200, 40, 'FM', 22)],
+    [['Een stroomstootje maakt de golf even groter: bij AM kraakt dat.', 'A current surge makes the wave bigger for a moment: with AM that crackles.'],
+      mod(20, 60, 200, 30, 'AM', 30) + '<path d="M120 60L124 8L128 110L132 60" class="sig hot"/>' + storm(170, 8)],
+    [['AM-golven kaatsen ’s nachts terug van de lucht hoog boven de aarde.', 'At night AM waves bounce back off the air high above the Earth.'],
+      '<path d="M10 100Q120 80 230 100" class="part"/>' + '<path d="M10 24Q120 4 230 24" class="sig dash"/>' + mast(40, 96, 30) + '<path d="M40 66L120 16L200 90" class="arrow"/>' + radio(170, 70)],
+    [['Twee piloten tegelijk: bij AM hoor je ze allebei.', 'Two pilots at once: with AM you hear both.'],
+      '<path d="M30 40h30l10-8 4 8h12l-8 6h-48z" class="part"/>' + '<path d="M30 90h30l10-8 4 8h12l-8 6h-48z" class="part"/>' + bows(92, 46, 2) + bows(92, 92, 2) + box(170, 50, 50, 50, 'paper') + tx(195, 80, 'AM', 'mid small')],
+  ],
+  'app-afstemmen': [
+    [['De antenne vangt alles tegelijk: radio, wifi, telefoons.', 'The antenna picks up everything at once: radio, wifi, phones.'],
+      sum(20, 60, 200, 40, [1, 0.6, 0.3, 0.7, 0.4, 0.5], 3)],
+    [['Een spoel en een condensator: de stroom klotst heen en weer.', 'A coil and a capacitor: the current sloshes back and forth.'],
+      '<path d="M60 30C70 30 70 44 80 44C90 44 90 30 100 30C110 30 110 44 120 44C130 44 130 30 140 30" class="w"/>' + '<path d="M40 37H60M140 37H180V54M40 37V86H180V66" class="w"/>' + '<path d="M168 54H192M168 66H192" class="w thick"/>' + '<path d="M70 80Q110 100 150 80" class="arrow"/>'],
+    [['Alleen de goede frequentie bouwt een hoge piek op.', 'Only the right frequency builds a high peak.'],
+      '<path d="M20 100H220" class="w"/>' + piek(20, 100, 200, 80, 0.5, 0.05) + bars(30, 100, [8, 6, 0, 0, 0, 7, 9], 28, 'bar')],
+    [['Platen die in elkaar draaien: meer overlap, lagere zender.', 'Plates turning into each other: more overlap, lower station.'],
+      [0, 1, 2].map((i) => box(40, 30 + i * 22, 60, 8, 'iron')).join('') + [0, 1].map((i) => '<path d="M70 ' + (45 + i * 22) + 'h70" class="w thick"/>').join('') + '<circle cx="180" cy="60" r="22" class="part"/><path d="M180 60L192 44" class="w thick"/>'],
+    [['Wifi kiest het rustigste kanaal.', 'Wifi picks the quietest channel.'],
+      bars(30, 100, [60, 70, 66, 10, 12, 58, 64], 26) + '<path d="M108 24V70" class="arrow"/>'],
+  ],
+  'app-de-ontvanger': [
+    [['Uit de antenne komt minder dan een miljoenste volt.', 'Less than a millionth of a volt comes from the antenna.'],
+      '<path d="M40 20V90" class="w thick"/>' + sine(50, 60, 60, 3, 6) + arrow(114, 60, 130, 60) + '<path d="M134 40V80L170 60Z" class="chip"/>' + sine(176, 60, 50, 22, 5)],
+    [['Een diode laat de toppen door, een emmertje strijkt de rest glad.', 'A diode lets the peaks through, a bucket smooths the rest.'],
+      mod(10, 40, 100, 22, 'AM', 14) + arrow(114, 40, 130, 40) + '<path d="M134 32L150 40L134 48ZM150 32V48" class="w"/>' + arrow(156, 40, 170, 40) + sine(172, 40, 58, 14, 1.5) + mod(10, 96, 220, 18, 'AM', 30, 'sig dash')],
+    [['De keten: antenne, afstemmen, versterken, eraf halen, versterken, luidspreker.', 'The chain: antenna, tuning, amplifying, taking off, amplifying, loudspeaker.'],
+      ['1', '2', '3', '4', '5', '6'].map((n, i) => blok(4 + i * 39, 46, 32, n, i === 0 || i === 5 ? 'paper' : 'chip')).join('') + [0, 1, 2, 3, 4].map((i) => arrow(37 + i * 39, 59, 42 + i * 39, 59)).join('')],
+    [['Tussen twee zenders hoor je ruis.', 'Between two stations you hear noise.'],
+      '<path d="M20 60' + Array.from({ length: 60 }, (_, i) => 'L' + f1(20 + i * 3.4) + ' ' + f1(60 + 22 * Math.sin(i * 12.9) * Math.cos(i * 5.3))).join('') + '" class="sig"/>' + radio(170, 84)],
+    [['Een hele radio op een chipje, met alleen een antenne en een kristal ernaast.', 'A whole radio on a chip, with only an antenna and a crystal beside it.'],
+      box(80, 40, 60, 40, 'chip') + tx(110, 64, 'radio', 'mid tiny') + '<path d="M140 60H180V20" class="w"/>' + box(40, 52, 24, 16, 'iron')],
+  ],
+  'app-digitale-radio': [
+    [['Digitale radio zendt het ingepakte geluid als bits.', 'Digital radio broadcasts the packed sound as bits.'],
+      mic(24, 60) + arrow(40, 60, 54, 60) + bitRow(58, 52, '1011', 12) + arrow(116, 60, 130, 60) + mast(150, 96, 60) + bows(164, 40, 2) + radio(170, 76)],
+    [['FM wordt langzaam slechter, digitaal valt ineens weg.', 'FM gets worse slowly, digital drops out suddenly.'],
+      '<path d="M20 100H220" class="w"/><path d="M20 30L220 100" class="sig dash"/><path d="M20 30H160V100H220" class="sig"/>' + tx(170, 24, L('klif', 'cliff'), 'mid tiny')],
+    [['Eén band met vijftien zenders in plaats van één.', 'One band with fifteen stations instead of one.'],
+      box(20, 40, 200, 40, 'paper') + Array.from({ length: 15 }, (_, i) => box(24 + i * 13, 46, 10, 28, i % 3 ? 'code' : 'chip')).join('')],
+    [['Op het schermpje: de naam van het liedje en de hoes.', 'On the screen: the name of the song and the cover.'],
+      box(40, 26, 160, 70, 'chip') + box(50, 36, 140, 50, 'screen') + box(56, 42, 36, 36, 'code') + '<path d="M100 50H180M100 62H160M100 74H170" class="w fine"/>'],
+    [['FM, digitaal en internet: dezelfde zender, drie wegen.', 'FM, digital and internet: the same station, three ways.'],
+      mast(40, 100, 70) + [30, 60, 90].map((y) => arrow(60, 60, 150, y)).join('') + tx(196, 34, 'FM', 'end tiny') + tx(196, 64, 'DAB+', 'end tiny') + tx(196, 94, L('internet', 'internet'), 'end tiny')],
+  ],
+  'app-wifi-bluetooth-en-5g': [
+    [['In je telefoon zitten vijf radio’s.', 'Your phone has five radios inside.'],
+      box(80, 10, 80, 100, 'chip') + [0, 1, 2, 3, 4].map((i) => box(90, 18 + i * 18, 60, 12, 'code')).join('')],
+    [['Lange golven gaan door de muur, korte niet.', 'Long waves go through the wall, short ones do not.'],
+      box(116, 10, 14, 100, 'iron') + sine(10, 36, 200, 14, 2) + sine(10, 86, 104, 8, 10)],
+    [['Een brede band draagt meer bits dan een smalle.', 'A wide band carries more bits than a narrow one.'],
+      '<path d="M20 100H220" class="w"/>' + box(30, 80, 14, 20, 'code') + box(80, 30, 130, 70, 'code') + tx(37, 114, 'FM', 'mid tiny') + tx(145, 114, 'wifi', 'mid tiny')],
+    [['Een rooster van punten: elk punt is een ander getal.', 'A grid of points: each point is a different number.'],
+      Array.from({ length: 36 }, (_, i) => dot(70 + (i % 6) * 20, 15 + Math.floor(i / 6) * 18, 3, 'hot')).join('') + '<path d="M60 60H190M125 8V112" class="w fine"/>'],
+    [['Een smalle bundel van de mast naar jouw telefoon.', 'A narrow beam from the mast to your phone.'],
+      mast(40, 100, 70) + '<path d="M44 34L190 60L44 46Z" class="sig dash"/>' + phoneBox(190, 40)],
   ],
 };

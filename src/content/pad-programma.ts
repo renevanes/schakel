@@ -371,8 +371,8 @@ export const PAD_PROGRAMMA: Record<string, PadProgramma> = {
   },
   apparaten: {
     intro: [
-      'Een radio, een telefoon en een tv lijken heel verschillend, maar ze doen hetzelfde: ze zetten een trilling, een golf of licht om in een signaal, sturen het verder en maken er weer geluid of beeld van. In dit pad volg je die weg stap voor stap. Je begint bij geluid: wat het is, hoe je oor het hoort en hoe een luidspreker, een toon en een versterker werken. Daarna zie je hoe geluid getallen wordt, en hoe een liedje via het internet in je oor komt.',
-      'A radio, a phone and a TV look very different, but they do the same thing: they turn a vibration, a wave or light into a signal, send it on and turn it back into sound or pictures. In this path you follow that route step by step. You start with sound: what it is, how your ear hears it and how a loudspeaker, a tone and an amplifier work. Then you see how sound becomes numbers, and how a song reaches your ear over the internet.',
+      'Een radio, een telefoon en een tv lijken heel verschillend, maar ze doen hetzelfde: ze zetten een trilling, een golf of licht om in een signaal, sturen het verder en maken er weer geluid of beeld van. In dit pad volg je die weg stap voor stap. Je begint bij geluid: wat het is, hoe je oor het hoort en hoe een luidspreker, een toon en een versterker werken. Daarna zie je hoe geluid getallen wordt, hoe een liedje via het internet in je oor komt en hoe radio, wifi en 5G door de lucht reizen.',
+      'A radio, a phone and a TV look very different, but they do the same thing: they turn a vibration, a wave or light into a signal, send it on and turn it back into sound or pictures. In this path you follow that route step by step. You start with sound: what it is, how your ear hears it and how a loudspeaker, a tone and an amplifier work. Then you see how sound becomes numbers, how a song reaches your ear over the internet and how radio, wifi and 5G travel through the air.',
     ],
     kun: [
       ['Uitleggen wat een signaal is en waarom apparaten golven omzetten in getallen.', 'Explain what a signal is and why devices turn waves into numbers.'],
@@ -380,6 +380,7 @@ export const PAD_PROGRAMMA: Record<string, PadProgramma> = {
       ['Een geluidsgolf volgen door je oor, en zeggen hoe je je oren beschermt.', 'Follow a sound wave through your ear, and say how you protect your ears.'],
       ['Uitleggen hoe een luidspreker, een microfoon, een oscillator en een versterker werken.', 'Explain how a loudspeaker, a microphone, an oscillator and an amplifier work.'],
       ['Uitrekenen hoeveel getallen een liedje is, en uitleggen hoe een MP3 en streamen werken.', 'Work out how many numbers a song is, and explain how an MP3 and streaming work.'],
+      ['Uitleggen hoe een zender, AM en FM, afstemmen en een ontvanger werken, en waarom wifi en 5G andere frequenties kiezen.', 'Explain how a transmitter, AM and FM, tuning and a receiver work, and why wifi and 5G choose different frequencies.'],
     ],
     zo: [
       'Elke les heeft korte uitleg op drie niveaus en een proefje op het scherm: je rekent uit hoe ver het onweer is, maakt een golf na, laat een luidspreker trillen, bouwt een klank uit boventonen en hoort hoe te weinig bits gaan sissen. Bij een paar proefjes hoor je de toon die je maakt.',
@@ -393,11 +394,13 @@ export const PAD_PROGRAMMA: Record<string, PadProgramma> = {
       { titel: ['Je weet wat een signaal is en waarom apparaten met getallen werken', 'You know what a signal is and why devices work with numbers'], hoofdstuk: '28', les: 'verhaal-apparaten-van-golf-naar-getallen' },
       { titel: ['Je legt uit hoe je stem uit een luidspreker komt', 'You explain how your voice comes out of a loudspeaker'], hoofdstuk: '29-1', les: 'app-versterker' },
       { titel: ['Je legt uit hoe een liedje als getallen naar je oor komt', 'You explain how a song reaches your ear as numbers'], hoofdstuk: '29-2', les: 'app-muziek-streamen' },
+      { titel: ['Je legt uit hoe je radio één zender uit duizenden golven haalt', 'You explain how your radio picks one station out of thousands of waves'], hoofdstuk: '29-3', les: 'app-wifi-bluetooth-en-5g' },
     ],
     vragen: {
       '28': ['Wat hebben een radio, een telefoon en een tv gemeen?', 'What do a radio, a phone and a TV have in common?'],
       '29-1': ['Hoe wordt een trilling in de lucht een stroom in een draad, en weer terug?', 'How does a vibration in the air become a current in a wire, and back again?'],
       '29-2': ['Hoe past een liedje in een rij nullen en enen?', 'How does a song fit into a row of zeros and ones?'],
+      '29-3': ['Hoe kiest je radio één zender uit duizenden golven?', 'How does your radio pick one station out of thousands of waves?'],
     },
   },
 };

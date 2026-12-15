@@ -37,3 +37,7 @@
 .app-scope .lab { fill: var(--muted); font: 600 11px var(--body); }
 .app-sw .app-knop { display: inline-block; width: 12px; height: 12px; border-radius: 50%; border: 2px solid var(--muted); margin-right: 6px; vertical-align: -1px; }
 .app-sw[aria-pressed="true"] .app-knop { background: var(--hl); border-color: var(--ink); box-shadow: 0 0 6px var(--hl); }
+/* Radio */
+.app-scope .naald { stroke: var(--plus); stroke-width: 2; }
+.app-scope .sterkte { fill: var(--brand); }
+.app-band { max-width: 460px; }

@@ -81,6 +81,41 @@ export const KERNPUNTEN: Record<string, Point[]> = {
     ["Een voorraadje vooruit, de buffer, houdt de muziek gaande als het internet hapert.", "A little stock ahead, the buffer, keeps the music going when the internet stutters."],
     ["Bij een trage verbinding kiest de app een kleinere versie in plaats van stilte.", "With a slow connection the app picks a smaller version instead of silence."],
   ],
+  'app-golven-zonder-lucht': [
+    ["Radiogolven hebben geen lucht nodig: ze duwen zichzelf vooruit, ook door de lege ruimte.", "Radio waves need no air: they push themselves along, even through empty space."],
+    ["Radio, warmte, licht en röntgen zijn dezelfde soort golf, alleen anders snel trillend.", "Radio, heat, light and X-rays are the same kind of wave, only vibrating at different speeds."],
+    ["Hoe hoger de frequentie, hoe korter de golf.", "The higher the frequency, the shorter the wave."],
+  ],
+  'app-zender-en-draaggolf': [
+    ["Een antenne werkt het best als hij een halve golf lang is.", "An antenna works best when it is half a wave long."],
+    ["Het geluid lift mee op een snelle draaggolf; dat heet moduleren.", "The sound rides on a fast carrier wave; that is called modulating."],
+    ["Elke zender krijgt een eigen frequentie, zodat je radio er één kan kiezen.", "Each station gets its own frequency, so your radio can choose one."],
+  ],
+  'app-am-en-fm': [
+    ["Bij AM volgt de grootte van de draaggolf het geluid.", "With AM the size of the carrier follows the sound."],
+    ["Bij FM volgt het tempo van de draaggolf het geluid.", "With FM the pace of the carrier follows the sound."],
+    ["Storing maakt vooral de grootte rommelig, daarom kraakt AM meer dan FM.", "Interference mostly makes the size messy, which is why AM crackles more than FM."],
+  ],
+  'app-afstemmen': [
+    ["Een spoel en een condensator samen trillen het liefst op één frequentie.", "A coil and a capacitor together prefer to vibrate at one frequency."],
+    ["Alleen de zender op die frequentie bouwt zich op; de rest doet bijna niets.", "Only the station at that frequency builds up; the rest does almost nothing."],
+    ["Een grotere condensator geeft een lagere frequentie.", "A bigger capacitor gives a lower frequency."],
+  ],
+  'app-de-ontvanger': [
+    ["Een ontvanger stemt af, versterkt, haalt het geluid eraf en versterkt het opnieuw.", "A receiver tunes, amplifies, takes the sound off and amplifies it again."],
+    ["Bij AM halen een diode en een emmertje het geluid van de draaggolf.", "With AM a diode and a bucket take the sound off the carrier."],
+    ["Ruis komt van bliksems, de zon, apparaten en de radio zelf.", "Noise comes from lightning, the sun, appliances and the radio itself."],
+  ],
+  'app-digitale-radio': [
+    ["Digitale radio zendt ingepakt geluid als bits op een draaggolf.", "Digital radio broadcasts packed sound as bits on a carrier."],
+    ["Hij blijft helder tot de ruis te groot wordt, en valt dan in één keer weg.", "It stays clear until the noise gets too big, and then drops out all at once."],
+    ["In één band passen zo’n vijftien zenders, omdat ze de bits delen.", "About fifteen stations fit in one band, because they share the bits."],
+  ],
+  'app-wifi-bluetooth-en-5g': [
+    ["Wifi, bluetooth, 5G en plaatsbepaling zijn allemaal radio met bits.", "Wifi, Bluetooth, 5G and positioning are all radio with bits."],
+    ["Lage frequenties gaan ver en door muren.", "Low frequencies travel far and through walls."],
+    ["Hoge frequenties en brede banden dragen meer bits, maar komen minder ver.", "High frequencies and wide bands carry more bits, but get less far."],
+  ],
   'verhaal-wat-doet-een-computer': [
     ["Een computer doet steeds drie dingen: onthouden, rekenen en laten zien.", "A computer always does three things: remember, calculate and show."],
     ["Alles in een computer is een getal: een letter, een foto en een liedje ook.", "Everything in a computer is a number: a letter, a photo and a song too."],
