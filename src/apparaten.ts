@@ -3,8 +3,8 @@
  * Teksten en gegevens staan in content/apparaten-lessen.ts, de rekenregels in apparaten-core.ts.
  * Geluid maken gebeurt met de geluidskaart van de browser zelf (Web Audio): niets van buiten, werkt ook zonder internet.
  */
-import { CLIP_DOELEN, DYNAMO_DOEL, MOTOR_HALVE_SLAGEN, STAPPEN_RONDJE, STAP_HOEKEN, STAP_KEUZES, ACCU_GEBRUIK, ACCU_KEUZES, ACCU_MAH, BATTERIJ_DOELEN, CEL_VOLT, KWH_APPARATEN, KWH_KEUZES, NET_RONDES, NET_STAPPEN, OPSLAG_DUUR, TRAFO, TRAFO_DOELEN, WIND, WISSEL_DOELEN, WISSEL_TOP, ZON_HOOGTES, AANRAAK_DOELEN, KABEL_BEELDEN, KABEL_FPS, KABEL_GBIT, LCD_DOELEN, LIJN_BEELD, OLED_LCD, SIGNAAL_RONDES, TV_STAPPEN, CAMERA_STAPPEN, RGB_DOELEN, SCHERP_KEUZES, SCHERP_SCHERM, STAAF_KEGEL, VIDEO_PAREN, AFSTEM_SPOEL, AFSTEM_ZENDERS, AMFM_RONDES, ANTENNE_GOLVEN, ANTENNE_KEUZES, HOOG_LAAG, KLIF_KM, LUCHT_GOLVEN, ONTVANGER_BLOKKEN, APP_CHAPTER, APP_LESSONS, BITS_GRENS, DAC_RIJ, KLANK_DOELEN, MEET_KEUZES, MEET_TONEN, MP3_DELEN, ONWEER_SECONDEN, OOR_GELUIDEN, STREAM_AANVOER, TOON_DOELEN, VERSTERKER } from './content/apparaten-lessen';
-import { motorRichting, paperclips, stappenVoor, accuUren, kwh, netFreq, netSpanning, serieVolt, trafoVolt, windDeel, zonDeel, kabelBeste, kabelGbit, lcdDoor, signaalNiveaus, beeldje, oogPuntje, scherpKeuze, verschil, zelfdeKleur, DAC_WAARDEN, afstemFreq, antenneLengte, digitaalKwaliteit, fmKwaliteit, gevonden, modulatiePad, ontvangst, afgeplat, afronden, besteVersterking, dacGetal, dacVolt, golfPad, grootsteFout, haperingen, heenEnWeer, isToon, klankPad, kleinsteBits, kleinsteVoorraad, laagsteMeetsnelheid, onweerKm, oorVeilig, schuifNaarHz, stapjesPad, uitTop, vangtToon, versterkerPad, zelfdeKlank, zelfdeToon } from './apparaten-core';
+import { IR_KNOPPEN, IR_RONDES, KOEL_STAPPEN, MAGNETRON_KEUZES, MAGNETRON_RONDES, PANNEN, WAS_OVERGANGEN, WAS_STANDEN, CLIP_DOELEN, DYNAMO_DOEL, MOTOR_HALVE_SLAGEN, STAPPEN_RONDJE, STAP_HOEKEN, STAP_KEUZES, ACCU_GEBRUIK, ACCU_KEUZES, ACCU_MAH, BATTERIJ_DOELEN, CEL_VOLT, KWH_APPARATEN, KWH_KEUZES, NET_RONDES, NET_STAPPEN, OPSLAG_DUUR, TRAFO, TRAFO_DOELEN, WIND, WISSEL_DOELEN, WISSEL_TOP, ZON_HOOGTES, AANRAAK_DOELEN, KABEL_BEELDEN, KABEL_FPS, KABEL_GBIT, LCD_DOELEN, LIJN_BEELD, OLED_LCD, SIGNAAL_RONDES, TV_STAPPEN, CAMERA_STAPPEN, RGB_DOELEN, SCHERP_KEUZES, SCHERP_SCHERM, STAAF_KEGEL, VIDEO_PAREN, AFSTEM_SPOEL, AFSTEM_ZENDERS, AMFM_RONDES, ANTENNE_GOLVEN, ANTENNE_KEUZES, HOOG_LAAG, KLIF_KM, LUCHT_GOLVEN, ONTVANGER_BLOKKEN, APP_CHAPTER, APP_LESSONS, BITS_GRENS, DAC_RIJ, KLANK_DOELEN, MEET_KEUZES, MEET_TONEN, MP3_DELEN, ONWEER_SECONDEN, OOR_GELUIDEN, STREAM_AANVOER, TOON_DOELEN, VERSTERKER } from './content/apparaten-lessen';
+import { bitsNaarPauzes, magnetronSec, pauzesNaarBits, motorRichting, paperclips, stappenVoor, accuUren, kwh, netFreq, netSpanning, serieVolt, trafoVolt, windDeel, zonDeel, kabelBeste, kabelGbit, lcdDoor, signaalNiveaus, beeldje, oogPuntje, scherpKeuze, verschil, zelfdeKleur, DAC_WAARDEN, afstemFreq, antenneLengte, digitaalKwaliteit, fmKwaliteit, gevonden, modulatiePad, ontvangst, afgeplat, afronden, besteVersterking, dacGetal, dacVolt, golfPad, grootsteFout, haperingen, heenEnWeer, isToon, klankPad, kleinsteBits, kleinsteVoorraad, laagsteMeetsnelheid, onweerKm, oorVeilig, schuifNaarHz, stapjesPad, uitTop, vangtToon, versterkerPad, zelfdeKlank, zelfdeToon } from './apparaten-core';
 import { renderKijkLesson, type KijkSet, type Widget } from './pc';
 import { orderWidget, twoWayWidget } from './kijk-widgets';
 import { icon } from './icons';
@@ -932,8 +932,51 @@ const dynamo: Widget = {
 /** Les Stappenmotor en servo: hoeveel pulsjes voor een hoek? */
 const stappen = keuzeRondes(STAP_HOEKEN.length, (i) => t('Draai ') + STAP_HOEKEN[i] + t(' graden.'), (i) => stappenVoor(STAP_HOEKEN[i], STAPPEN_RONDJE), STAP_KEUZES, (v) => v + t(' pulsjes'), t('Een heel rondje is 360 graden en 200 stappen.'), (i) => t('Goed: ') + stappenVoor(STAP_HOEKEN[i], STAPPEN_RONDJE) + t(' stappen van 1,8 graad is ') + STAP_HOEKEN[i] + t(' graden.'), t('Tel de pulsjes, en je weet precies waar hij staat.'));
 
+/* Deel Apparaten in huis */
+/** Les De magnetron: hoeveel seconden om een glas water heet te maken. */
+const magnetronTijd = keuzeRondes(MAGNETRON_RONDES.length, (i) => MAGNETRON_RONDES[i].ml + t(' ml water op ') + MAGNETRON_RONDES[i].watt + t(' watt: hoe lang?'), (i) => magnetronSec(MAGNETRON_RONDES[i].ml, MAGNETRON_RONDES[i].watt), MAGNETRON_KEUZES, (v) => v + t(' seconden'), t('Twee keer zoveel water kost twee keer zo lang, een kwart van het vermogen vier keer zo lang.'), (i) => t('Goed: ') + magnetronSec(MAGNETRON_RONDES[i].ml, MAGNETRON_RONDES[i].watt) + t(' seconden.'), t('Energie gedeeld door vermogen is de tijd.'));
+
+/** Les Inductiekoken: welke pan wordt warm? */
+const panTest = twoWayWidget(PANNEN, ['check', () => t('Wordt warm')], ['x', () => t('Blijft koud')], () => t('Alles goed. Waar een magneet aan plakt, zit ijzer, en dat wordt warm.'));
+
+/** Les Koelkast en warmtepomp: het rondje van het koudemiddel. */
+const koelRondje = orderWidget(KOEL_STAPPEN, [2, 4, 0, 5, 1, 3], () => t('Goed: zo pompt een koelkast warmte van binnen naar buiten, steeds opnieuw.'));
+
+/** Les De wasmachine: bij welke gebeurtenis gaat hij naar welke stand? */
+const wasStanden = keuzeRondes(WAS_OVERGANGEN.length, (i) => t('Stand: ') + w(WAS_STANDEN[WAS_OVERGANGEN[i].van]) + '. ' + w(WAS_OVERGANGEN[i].bij) + '.', (i) => WAS_OVERGANGEN[i].naar, WAS_STANDEN.map((_, i) => i), (v) => w(WAS_STANDEN[v]), t('Kijk wat de machine in deze stand doet, en wat er daarna moet gebeuren.'), (i) => t('Goed: nu ') + w(WAS_STANDEN[WAS_OVERGANGEN[i].naar]).toLowerCase() + '.', t('Het hele programma is rond.'));
+
+/** Les De afstandsbediening: lees de pauzes tussen de flitsjes als bits. */
+const irCode: Widget = {
+  html: () => '<div data-scope></div><p class="pc-big" data-bits role="status"></p><div class="row" data-opts role="group" aria-label="' + t('Knoppen') + '">' + IR_KNOPPEN.map((k, i) => '<button type="button" class="chip" data-v="' + i + '">' + w(k.naam) + '</button>').join('') + '</div><p data-say role="status"></p>',
+  mount: (root, done) => {
+    let ronde = 0;
+    const draw = () => {
+      const code = IR_KNOPPEN[IR_RONDES[Math.min(ronde, IR_RONDES.length - 1)]].code, pauzes = bitsNaarPauzes(code);
+      let x = 14, svg = '';
+      for (const p of [0, ...pauzes]) {
+        x += p / 30;
+        svg += '<rect x="' + x.toFixed(1) + '" y="14" width="9" height="30" rx="2" class="flits"/>';
+        x += 9;
+      }
+      root.querySelector('[data-scope]')!.innerHTML = '<svg class="app-scope" viewBox="0 0 300 60" aria-hidden="true"><path d="M8 44H292" class="as"/>' + svg + '</svg>';
+      root.querySelector('[data-bits]')!.textContent = ronde >= IR_RONDES.length ? '' : t('Pauzes: ') + pauzes.map((p) => (p > 1000 ? t('lang') : t('kort'))).join(', ');
+    };
+    root.querySelector<HTMLElement>('[data-opts]')!.onclick = (e) => {
+      const b = (e.target as HTMLElement).closest<HTMLElement>('[data-v]');
+      if (!b || ronde >= IR_RONDES.length) return;
+      const say = root.querySelector('[data-say]')!, goed = IR_RONDES[ronde], bits = pauzesNaarBits(bitsNaarPauzes(IR_KNOPPEN[goed].code));
+      if (+b.dataset.v! !== goed) { say.textContent = t('Lees de pauzes als 0 en 1, en zoek de knop met die code.'); return; }
+      say.textContent = t('Goed: ') + bits + t(' is ') + w(IR_KNOPPEN[goed].naam) + '.';
+      ronde++;
+      if (ronde >= IR_RONDES.length) { say.textContent += ' ' + t('De tv leest dezelfde pauzes, en weet zo wat je wilt.'); done(); }
+      else draw();
+    };
+    draw();
+  },
+};
+
 const APP_SET: KijkSet = {
-  lessons: APP_LESSONS, chapter: APP_CHAPTER, home: '#pad-apparaten', widgets: { ...VOEDING_WIDGETS, onweer, toon, oorVeilig: oorVeiligW, spreekspoel, knipperToon, klankkleur, versterker, meetsnelheid, bitsPerMeting, dacTrap, mp3, buffer, luchtNodig, antenne, amFm, afstemmen, ontvangerKeten, klif, hoogLaag, staafKegel, scherpGenoeg, rgbMengen, beeldjes, cameraKeten, videoVerschil, lijnVoorLijn, beeldsignaal, lcdLaag, oledLcd, kabel, tvKeten, aanraak, batterijSerie, accuDuur, kwhRekenen, wisselspanning, trafo, netKeten, zonHoek, windkracht, opslagDuur, netBalans, elektromagneet, motor, dynamo, stappen },
+  lessons: APP_LESSONS, chapter: APP_CHAPTER, home: '#pad-apparaten', widgets: { ...VOEDING_WIDGETS, onweer, toon, oorVeilig: oorVeiligW, spreekspoel, knipperToon, klankkleur, versterker, meetsnelheid, bitsPerMeting, dacTrap, mp3, buffer, luchtNodig, antenne, amFm, afstemmen, ontvangerKeten, klif, hoogLaag, staafKegel, scherpGenoeg, rgbMengen, beeldjes, cameraKeten, videoVerschil, lijnVoorLijn, beeldsignaal, lcdLaag, oledLcd, kabel, tvKeten, aanraak, batterijSerie, accuDuur, kwhRekenen, wisselspanning, trafo, netKeten, zonHoek, windkracht, opslagDuur, netBalans, elektromagneet, motor, dynamo, stappen, magnetronTijd, panTest, koelRondje, wasStanden, irCode },
   cover: () => '',
   related: (lesson) => {
     const links: Record<string, { href: string; title: readonly [string, string] }> = {
@@ -945,6 +988,6 @@ const APP_SET: KijkSet = {
     const link = links[lesson.slug];
     return link ? [{ href: link.href, title: w(link.title) }] : [];
   },
-  end: t('Je weet nu hoe geluid en beeld getallen worden, hoe een scherm ze laat zien, waar de stroom vandaan komt en hoe een motor draait.'),
+  end: t('Je weet nu hoe geluid en beeld getallen worden, hoe een scherm ze laat zien, waar de stroom vandaan komt, hoe een motor draait en hoe de apparaten in huis werken.'),
 };
 export const renderAppLesson = (slug: string): void => renderKijkLesson(APP_SET, slug);
