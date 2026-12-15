@@ -1,5 +1,13 @@
 [
   {
+    "version": "0.258",
+    "date": "2026-12-15",
+    "changes": [
+      "Nieuwe extra route in Computer bouwen: Ideeën achter de computer, met negen lessen over algoritmes, sorteren, slim zoeken, de kortste route, inpakken zonder verlies, fouten zelf herstellen, hoe snel werk groeit, een opdracht die zichzelf aanroept en wat een computer nooit kan uitrekenen.",
+      "De route Computerwetenschap heeft in de maat Volledig nu ook deze negen lessen."
+    ]
+  },
+  {
     "version": "0.257",
     "date": "2026-12-15",
     "changes": [
