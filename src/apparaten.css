@@ -80,6 +80,21 @@
 .app-lading.laag i { background: var(--plus); opacity: .45; }
 .app-lading.laag i { height: 4px; }
 .app-lading.rij.laag i { width: 4px; height: 26px; }
+/* Energie */
+.app-scope .cel { fill: #e0a800; stroke: var(--ink); stroke-width: 1.5; }
+.app-scope .pool { fill: var(--ink); }
+.app-scope .ijzer { fill: #8a96a3; }
+.app-scope .gat { fill: var(--stage); }
+.app-scope .coil { fill: none; stroke: #b87333; stroke-width: 3; }
+.app-scope .zon { fill: #ffc233; stroke: #e0a800; stroke-width: 2; }
+.app-scope .paneel { stroke: #3e63dd; stroke-width: 6; stroke-linecap: round; }
+.app-scope .gas { fill: var(--muted); }
+/* Magneten en motoren */
+.app-scope .clip { fill: none; stroke: #8a96a3; stroke-width: 2; }
+.app-scope .magn { fill: #e5484d; }
+.app-scope .mags { fill: #3e63dd; }
+.app-scope .rotor { stroke: #b87333; stroke-width: 8; stroke-linecap: round; transition: d .3s; }
+.app-scope .lampje { fill: #ffc233; }
 
 .energie-meter .doel { fill: var(--surface-2, transparent); stroke: currentColor; }
 .energie-meter .mijn { fill: currentColor; }

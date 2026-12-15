@@ -201,6 +201,76 @@ export const KERNPUNTEN: Record<string, Point[]> = {
     ["Je vinger trekt lading weg bij het kruispunt waar je raakt.", "Your finger draws away charge at the crossing you touch."],
     ["Het scherm meet elk kruispunt apart en ziet zo ook twee vingers.", "The screen measures each crossing separately and so also sees two fingers."],
   ],
+  'app-wat-er-in-een-batterij-gebeurt': [
+    ["In een batterij wil de ene stof elektronen kwijt en de andere ze hebben.", "In a battery one material wants to get rid of electrons and the other wants to have them."],
+    ["De elektronen kunnen alleen buitenom, door je apparaat.", "The electrons can only go round the outside, through your device."],
+    ["Achter elkaar tellen de spanningen van cellen op.", "In a row the voltages of cells add up."],
+  ],
+  'app-de-accu': [
+    ["Opladen draait het ruilen in een accu terug.", "Charging winds back the swapping in a rechargeable battery."],
+    ["Milliampère-uur gedeeld door de stroom geeft hoe lang hij het volhoudt.", "Milliamp-hours divided by the current give how long it lasts."],
+    ["Hitte en steeds helemaal vol laden laten een accu sneller slijten.", "Heat and always charging completely full make a battery wear faster."],
+  ],
+  'app-watt-en-kilowattuur': [
+    ["Watt zegt hoe snel een apparaat energie gebruikt.", "Watts say how fast a device uses energy."],
+    ["Kilowattuur is watt maal uren, gedeeld door duizend.", "Kilowatt-hours are watts times hours, divided by a thousand."],
+    ["Apparaten die warmte maken gebruiken het meest.", "Devices that make heat use the most."],
+  ],
+  'app-stroom-uit-het-stopcontact': [
+    ["Het stopcontact geeft wisselstroom: 50 keer per seconde heen en weer.", "The socket gives alternating current: back and forth 50 times per second."],
+    ["Wisselstroom komt vanzelf uit een generator en is makkelijk om te zetten.", "Alternating current comes naturally from a generator and is easy to convert."],
+    ["De aarde voert stroom veilig weg als er iets kapot is.", "The earth carries current away safely if something is broken."],
+  ],
+  'app-transformator-en-oplader': [
+    ["Een transformator heeft twee spoelen om één ijzeren kern.", "A transformer has two coils around one iron core."],
+    ["De spanning volgt het aantal wikkelingen.", "The voltage follows the number of turns."],
+    ["Een lader van nu hakt de stroom heel snel, zodat hij klein en licht kan zijn.", "A charger today chops the current very fast, so it can be small and light."],
+  ],
+  'app-het-stroomnet': [
+    ["Over lange afstand gaat stroom op heel hoge spanning, zodat er weinig verloren gaat.", "Over long distances electricity travels at very high voltage, so little is lost."],
+    ["Transformatoren zetten de spanning stap voor stap omlaag tot 230 volt.", "Transformers step the voltage down step by step to 230 volts."],
+    ["Een vol net kan niet meer stroom aan tot er dikkere kabels liggen.", "A full grid cannot handle more current until thicker cables are laid."],
+  ],
+  'app-het-zonnepaneel': [
+    ["Licht slaat in silicium elektronen los, en een grens duwt ze één kant op.", "Light knocks electrons loose in silicon, and a boundary pushes them one way."],
+    ["Een paneel vangt het meest als de zon er recht op schijnt.", "A panel catches the most when the sun shines straight onto it."],
+    ["Een omvormer maakt van de gelijkstroom wisselstroom voor het huis.", "An inverter turns the direct current into alternating current for the house."],
+  ],
+  'app-de-windmolen': [
+    ["De wind draait de wieken, en de as draait een generator.", "The wind turns the blades, and the shaft turns a generator."],
+    ["Twee keer zo hard waaien geeft acht keer zoveel vermogen.", "Wind twice as hard gives eight times as much power."],
+    ["Langere wieken en hogere masten vangen meer wind.", "Longer blades and taller towers catch more wind."],
+  ],
+  'app-energie-opslaan': [
+    ["Stroom bewaar je door hem om te zetten in iets anders.", "You keep electricity by converting it into something else."],
+    ["Accu’s zijn goed voor uren, stuwmeren en waterstof voor weken.", "Batteries are good for hours, reservoirs and hydrogen for weeks."],
+    ["Bij elke omzetting gaat een stukje verloren.", "With every conversion a bit is lost."],
+  ],
+  'app-vraag-en-aanbod': [
+    ["Het net moet elke seconde evenveel maken als er gebruikt wordt.", "The grid must make as much as is used every second."],
+    ["Aan de frequentie zie je of vraag en aanbod in balans zijn.", "The frequency shows whether supply and demand are in balance."],
+    ["Gebruik verschuiven naar momenten met veel stroom helpt het net.", "Shifting use to moments with lots of electricity helps the grid."],
+  ],
+  'app-stroom-maakt-een-magneet': [
+    ["Rond een draad met stroom ontstaat een magneetveld.", "A magnetic field forms around a wire carrying current."],
+    ["Meer wikkelingen, meer stroom en een ijzeren kern maken de magneet sterker.", "More turns, more current and an iron core make the magnet stronger."],
+    ["Een relais schakelt met een klein stroompje een grote stroom.", "A relay switches a large current with a small current."],
+  ],
+  'app-de-elektromotor': [
+    ["In een motor duwen magneten een spoel met stroom rond.", "In a motor magnets push a coil with current round."],
+    ["De stroom keert bij elke halve slag om, zodat hij blijft draaien.", "The current reverses at every half turn, so it keeps turning."],
+    ["Een elektromotor zet ruim 90 procent van de stroom om in beweging.", "An electric motor turns over 90 percent of the current into movement."],
+  ],
+  'app-de-dynamo': [
+    ["Een magneet die langs een spoel beweegt, duwt stroom door de draad.", "A magnet moving past a coil pushes current through the wire."],
+    ["Een ronddraaiende magneet geeft wisselstroom: één rondje is één golf.", "A turning magnet gives alternating current: one turn is one wave."],
+    ["De stroom die je maakt, kost beweging.", "The electricity you make costs movement."],
+  ],
+  'app-stappenmotor-en-servo': [
+    ["Een stappenmotor zet bij elk pulsje één stap.", "A stepper motor takes one step with every pulse."],
+    ["Een servo meet zijn stand en draait tot die klopt.", "A servo measures its position and turns until it matches."],
+    ["Meten en bijsturen heet terugkoppeling.", "Measuring and correcting is called feedback."],
+  ],
   'verhaal-wat-doet-een-computer': [
     ["Een computer doet steeds drie dingen: onthouden, rekenen en laten zien.", "A computer always does three things: remember, calculate and show."],
     ["Alles in een computer is een getal: een letter, een foto en een liedje ook.", "Everything in a computer is a number: a letter, a photo and a song too."],
