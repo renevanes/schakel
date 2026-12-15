@@ -36,6 +36,7 @@ Deze afspraken gelden voor iedereen die aan de code werkt, ook voor agents.
 
 - Eerst het verhaal en de theorie, dan de praktijk. Begin bij wat je maakt of begrijpt, niet bij de spullen.
 - Elk begrip, vakwoord, afkorting en chipnummer wordt uitgelegd vóór of bij het eerste gebruik en is aan te tikken. De tests in `tests/begrippen.test.ts` en `tests/vaktermen.test.ts` keuren een woord af dat te vroeg of zonder uitleg voorkomt.
+- Elk begrip in de begrippenlijst staat in een les. Waar een begrip staat rekent Schakel uit de lessen zelf uit (`src/begrippen-plekken.ts`), dus de begrippenlijst verandert vanzelf mee met de lesinhoud. Verandert een les, kijk dan of het begrip nog in de les staat die het uitlegt; `tests/begrippen.test.ts` keurt een begrip af dat in geen enkele les meer staat. Wijs bij een nieuw begrip zonder bouwles de les aan in `TERM_LESSON` (`src/content/term-links.ts`) en zet het woord in de gewone tekst van die les.
 - Noem een chip nooit kaal: altijd met wat hij doet, zoals "74HC86 · vier ANDERS-poorten".
 - Poortnamen zijn Nederlands met de Engelse naam erbij: EN (AND), OF (OR), NIET (NOT), ANDERS (XOR), NEN (NAND), NOF (NOR).
 

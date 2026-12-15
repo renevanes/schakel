@@ -1,0 +1,99 @@
+/**
+ * Waar je een begrip tegenkomt in álle lessen: bouwlessen, kijklessen (Hoe AI werkt, Van jouw computer naar je laptop,
+ * Nog dieper, vakroutes, de verhalen) en programmeerlessen. Ook de teksten Met vakwoorden en Technisch tellen mee.
+ * Alles wordt uit de lesinhoud zelf uitgerekend, dus de begrippenlijst is altijd bij: verandert een les, dan
+ * verandert vanzelf waar een begrip staat. tests/begrippen.test.ts keurt een begrip af dat in geen enkele les staat.
+ * Geen DOM.
+ */
+import { findTerms, fold, moduleText, type Lang, type TermMap } from './begrippen-core';
+import { TERM_LESSON, TERM_WORDS } from './content/term-links';
+import { niveausNl } from './content/niveaus';
+import { niveausEn } from './content/en-niveaus';
+import type { TheoryModule } from './content/theorie';
+import type { Content, Lesson } from './content/types';
+import { PATHS, codeSet, kijkLesson, pathItems } from './paths';
+
+/** Een les waarin een begrip staat. level: het begrip staat er alleen in de tekst Met vakwoorden (bouwer) of Technisch (maker). */
+export interface TermSpot { slug: string; title: string; href: string; lesson?: Lesson; level?: 'bouwer' | 'maker' }
+export interface TermSpots {
+  /** De les waar je het begrip leert: Hier leer je het. */
+  home: Map<string, TermSpot>;
+  /** Alle lessen waarin het begrip staat, in de volgorde van de paden. */
+  all: Map<string, TermSpot[]>;
+}
+
+type Texts = { main: string[]; bouwer: string[]; maker: string[] };
+/** Alle tekst in een kijk- of programmeerles, gesplitst in de gewone tekst en de teksten per niveau. */
+function collect(o: unknown, lang: Lang, out: Texts, into: keyof Texts = 'main'): Texts {
+  if (typeof o === 'string') out[into].push(o);
+  else if (Array.isArray(o)) {
+    if (o.length === 2 && o.every((x) => typeof x === 'string')) out[into].push(o[lang === 'en' ? 1 : 0]);
+    else for (const x of o) collect(x, lang, out, into);
+  } else if (o && typeof o === 'object') {
+    for (const [k, v] of Object.entries(o)) {
+      /* Het programma, het speelveld en de aansluitingen zijn geen lestekst. */
+      if (k === 'solution' || k === 'world' || k === 'kit' || k === 'inputs' || k === 'slug' || k === 'bouw' || k === 'built' || k === 'spot') continue;
+      if (k === 'levels' && v && typeof v === 'object') {
+        for (const [lv, x] of Object.entries(v)) collect(x, lang, out, lv === 'maker' ? 'maker' : 'bouwer');
+        continue;
+      }
+      collect(v, lang, out, into);
+    }
+  }
+  return out;
+}
+
+/** Staat een vorm van het begrip aan het begin van een woord in de lestitel? Dan gaat de les over dat begrip. */
+function inTitle(id: string, title: string, content: Content, lang: Lang): boolean {
+  const name = content.glossary[id].t.replace(/\s*\(.*\)\s*/g, ' ').trim();
+  const forms = [name, ...(TERM_WORDS[id]?.[lang] ?? [])].filter((f) => f.length >= 3);
+  return forms.some((f) => {
+    const upper = f === f.toUpperCase() && /\p{Lu}/u.test(f);
+    const re = new RegExp('(^|[^\\p{L}\\p{N}])' + (upper ? f : fold(f)).replace(/[.*+?^${}()|[\]\\]/g, '\\$&'), 'u');
+    return re.test(upper ? title : fold(title));
+  });
+}
+
+export function termSpots(content: Content, modules: TheoryModule[], lang: Lang, map: TermMap): TermSpots {
+  const all = new Map<string, TermSpot[]>(), done = new Set<string>();
+  const levels = lang === 'en' ? niveausEn : niveausNl;
+  const add = (spot: Omit<TermSpot, 'level'>, texts: Texts, extra: Set<string> = new Set()): void => {
+    const main = findTerms(texts.main.join('\n'), content.glossary, lang);
+    for (const id of extra) main.add(id);
+    const bouwer = findTerms(texts.bouwer.join('\n'), content.glossary, lang), maker = findTerms(texts.maker.join('\n'), content.glossary, lang);
+    for (const id of new Set([...main, ...bouwer, ...maker])) {
+      const level = main.has(id) ? undefined : bouwer.has(id) ? 'bouwer' : 'maker';
+      const list = all.get(id) ?? [];
+      list.push({ ...spot, ...(level ? { level } : {}) });
+      all.set(id, list);
+    }
+  };
+  for (const p of PATHS) {
+    const code = p.code ? codeSet(p.key).lessons : [];
+    for (const it of pathItems(content, p)) {
+      if (done.has(it.slug)) continue;
+      done.add(it.slug);
+      const spot = { slug: it.slug, title: it.title, href: it.href };
+      if (it.lesson) {
+        const L = it.lesson, lv = levels[L.slug];
+        const texts: Texts = { main: modules.filter((m) => m.lesson === L.slug).map(moduleText), bouwer: lv ? [lv.bouwer.learn, lv.bouwer.snap] : [], maker: lv ? [lv.maker.learn, lv.maker.snap] : [] };
+        add({ ...spot, lesson: L }, texts, map.used.get(L.id));
+        continue;
+      }
+      const lesson = kijkLesson(it.slug) ?? code.find((l) => l.slug === it.slug);
+      if (lesson) add(spot, collect(lesson, lang, { main: [], bouwer: [], maker: [] }));
+    }
+  }
+  const home = new Map<string, TermSpot>();
+  for (const id of Object.keys(content.glossary)) {
+    const spots = all.get(id) ?? [];
+    const first = map.intro.get(id)?.lesson;
+    if (first) { home.set(id, spots.find((s) => s.lesson === first) ?? { slug: first.slug, title: first.title, href: '#les-' + first.id, lesson: first }); continue; }
+    const chosen = spots.find((s) => s.slug === TERM_LESSON[id]);
+    if (chosen) { home.set(id, chosen); continue; }
+    const plain = spots.filter((s) => !s.level), titled = (list: TermSpot[]) => list.find((s) => inTitle(id, s.title, content, lang));
+    const best = titled(plain) ?? plain[0] ?? titled(spots) ?? spots.find((s) => s.level === 'bouwer') ?? spots[0];
+    if (best) home.set(id, best);
+  }
+  return { home, all };
+}
