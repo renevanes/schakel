@@ -535,8 +535,6 @@ function renderLesson(id: number, work?: 'real' | 'digital'): void {
     if (phase === 'probeer' && proeven.length && !proefOpen.has(proefAt)) for (const id of proefHints(L, proeven[proefAt], st)) card.querySelectorAll('[data-in="' + id + '"]').forEach(el => el.classList.add('proef-hint'));
     /* De opdracht staat vast bovenin en de uitleg komt onderin: het scherm hoeft niet te verspringen. */
     if (proefJust) proefJust = false;
-    const lestop = document.querySelector<HTMLElement>('.lestop');
-    if (lestop) document.documentElement.style.setProperty('--lestop-h', lestop.offsetHeight + 'px');
     const bar = [...card.querySelectorAll<HTMLElement>('.row')].find(r => getComputedStyle(r).position === 'fixed');
     if (bar) document.documentElement.style.setProperty('--lesbar-h', bar.offsetHeight + 'px');
     const sheetEl = card.querySelector<HTMLElement>('.probeer-a .proef-result');
@@ -877,6 +875,12 @@ if ('serviceWorker' in navigator && import.meta.env.PROD && !/SchakelApp\//.test
 if (import.meta.env.PROD) startStats();
 window.addEventListener('beforeinstallprompt', (e) => { e.preventDefault(); install.event = e as unknown as { prompt(): Promise<unknown> }; if (location.hash === '#meer') route(); });
 window.addEventListener('hashchange', () => { if (!openInsideLesson()) route(); });
+/* De hoogte van de lesbalk bovenin, voor alles wat er vast onder blijft staan (de opdracht bij Proberen). */
+{
+  let seen: Element | null = null;
+  const ro = new ResizeObserver(([e]) => document.documentElement.style.setProperty('--lestop-h', Math.round((e.target as HTMLElement).offsetHeight) + 'px'));
+  new MutationObserver(() => { const el = document.querySelector('.lestop'); if (el && el !== seen) { if (seen) ro.unobserve(seen); seen = el; ro.observe(el); } }).observe(document.body, { childList: true, subtree: true });
+}
 view.addEventListener('click', handleStepCopy);
 wireTips();
 /* Waar ook een chipnaam op het scherm komt: zet erachter wat de chip is (chip-view.ts). Eén keer per beeld, na de wijzigingen. */

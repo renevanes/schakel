@@ -1595,3 +1595,5 @@ a.phase { text-decoration: none; }
 .next-up-title .ic { flex: none; color: var(--hl); }
 .looked-card h2, .looked-section h2 { display: flex; align-items: center; gap: 8px; }
 .looked-list small { color: var(--muted); }
+/* In een les blijft de opdracht bij een proefje in beeld als je naar beneden schuift (keuze Rene, 15 dec 2026). */
+body.lesmodus .card > .goal { position: sticky; top: calc(var(--lestop-h, 100px) + 6px); z-index: 4; background: var(--surface); box-shadow: 0 6px 12px -8px rgba(0, 0, 0, .25); }

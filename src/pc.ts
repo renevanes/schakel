@@ -322,8 +322,10 @@ export function renderKijkLesson(set: KijkSet, slug: string): void {
           '<p class="note">' + t('Geen spullen bij de hand? Het proefje op het volgende scherm laat zien wat er gebeurt.') + '</p></div>';
       }
       case 'probeer':
-        return '<div class="card stack"><h2 tabindex="-1">' + w(L.widget.h) + '</h2><p>' + w(L.widget.p) + '</p><div class="pc-widget" data-widget>' + set.widgets[L.widget.w].html() + '</div>' +
-          '<p class="goal' + (goalDone ? ' ok' : '') + '" id="goal">' + icon('flag') + ' ' + w(L.widget.goal) + '</p></div>' + bouwCard();
+        /* De opdracht staat boven het proefje, zodat je hem ziet terwijl je het doet (keuze Rene, 15 dec 2026). */
+        return '<div class="card stack"><h2 tabindex="-1">' + w(L.widget.h) + '</h2><p>' + w(L.widget.p) + '</p>' +
+          '<p class="goal' + (goalDone ? ' ok' : '') + '" id="goal">' + icon('flag') + ' ' + w(L.widget.goal) + '</p>' +
+          '<div class="pc-widget" data-widget>' + set.widgets[L.widget.w].html() + '</div></div>' + bouwCard();
       case 'vraag':
         /* De vragen kun je overslaan: de les staat dan op Bekeken en je maakt ze later (wens Rene, 14 dec 2026). */
         return questionSlot() + '<p class="note skip-questions"><button class="link" type="button" data-skip-questions>' + icon('next') + t('Sla de vragen over') + '</button></p>';
