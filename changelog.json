@@ -1,5 +1,13 @@
 [
   {
+    "version": "0.230",
+    "date": "2026-12-15",
+    "changes": [
+      "Bij Proberen staat de opdracht vast bovenin en schuift de uitleg na het lukken van onder omhoog; op een breed scherm staan opdracht en tekening naast elkaar. Bij de poortlessen open je de schakeling in lagen: Doos (welke vraag elk lampje stelt), Delen en Poorten, in dezelfde kleuren.",
+      "In kijklessen staat de opdracht nu boven het proefje en blijft hij in beeld als je naar beneden schuift."
+    ]
+  },
+  {
     "version": "0.229",
     "date": "2026-12-15",
     "changes": [
