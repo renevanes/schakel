@@ -216,6 +216,26 @@ export const KERNPUNTEN: Record<string, Point[]> = {
     ["De transistor (1947) was kleiner, zuiniger en ging bijna nooit kapot.", "The transistor (1947) was smaller, used less power and hardly ever broke."],
     ["Op één chip passen nu miljarden transistors: kleiner betekent sneller, zuiniger en goedkoper.", "Billions of transistors now fit on one chip: smaller means faster, more efficient and cheaper."],
   ],
+  'geschiedenis-magnetische-trommel': [
+    ['Een magnetische laag op een trommel kan gegevens vasthouden.', 'A magnetic coating on a drum can retain data.'],
+    ['De kop leest alleen het vak dat voorbij draait.', 'The head only reads the slot passing it.'],
+    ['Wie zijn vak net mist, wacht bijna een hele ronde.', 'Missing the slot means waiting almost a whole turn.'],
+  ],
+  'geschiedenis-computer-speelt-muziek': [
+    ['De Australische computer maakte muziek door tikken naar een luidspreker te sturen.', 'The Australian computer made music by sending pulses to a speaker.'],
+    ['Kortere tijd tussen de tikken geeft een hogere toon.', 'Less time between pulses produces a higher pitch.'],
+    ['Meer tikken met dezelfde tussenruimte maakt dezelfde noot langer.', 'More pulses at the same spacing make the same note longer.'],
+  ],
+  'geschiedenis-rekenen-met-golven': [
+    ['De parametron koos tussen twee tegengestelde golven.', 'The parametron chose between two opposite waves.'],
+    ['Met drie even sterke stemmen wint de meerderheid.', 'With three equally strong votes the majority wins.'],
+    ['Een vaste nul maakt van de andere twee stemmen een EN-poort.', 'A fixed zero makes the other two votes act as an AND gate.'],
+  ],
+  'geschiedenis-flash-opslag': [
+    ['Flash onthoudt lading als de stroom uit is.', 'Flash retains charge when the power is off.'],
+    ['Lezen en schrijven kan per pagina; wissen gaat per blok.', 'Reading and writing work by page; erasing works by block.'],
+    ['Kopieer gegevens die je nog nodig hebt voordat je hun blok wist.', 'Copy data you still need before erasing its block.'],
+  ],
   'geschiedenis-kralen-en-tandwielen': [
     ["Een telraam en de machine van Pascal schrijven getallen met plekken: enen, tientallen, honderdtallen.", "An abacus and Pascal’s machine write numbers with places: ones, tens, hundreds."],
     ["Het lastige van optellen is doorschuiven: van 9 naar 0 duwt het volgende wiel één verder.", "The tricky part of adding is carrying: from 9 to 0 pushes the next wheel on by one."],

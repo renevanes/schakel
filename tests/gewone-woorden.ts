@@ -129,6 +129,7 @@ export const GEWOON: string[] = [
  * Die leggen niets uit en hoeven dus geen begrip te zijn.
  */
 export const NAMEN: string[] = [
+  'CSIRAC', 'Geoff', 'Hill',
   'Bayer', 'Bayer-patroon', 'TVs', 'AV1',
   'Maxwell', 'Clerk', 'James', 'Heinrich', 'Noorwegen', 'Norway',
   'QuTech', 'TNO', 'Hadamard', 'Hadamard-poort', 'Nvidia', 'Peter', 'Shor', 'Trumpf', 'Zeiss', 'Duitsland', 'Germany',
