@@ -1,6 +1,7 @@
 import { buildThumb } from './item-art';
 import { klaarScreen } from './klaar';
 import { mountVenster, vensterBalk } from './venster';
+import { isPinned, loadNotes, saveNotes, togglePin } from './notities';
 import { coverDescription } from './computer-cover';
 import { handleStepCopy, leaveLessonLinks, openInsideLesson, readLessonAddress, stepIndex, stepKey, useLessonLinks, type LessonAddress } from './lesson-links';
 import { artTeaser, circuitTeaserFrames, mountArtTeaser, mountCircuitTeaser } from './lesson-teaser';
@@ -80,7 +81,7 @@ import { proefCard } from './proberen';
 import { diagramDelen, diagramDoos, diagramFor, diagramLegend, diagramSvg, groupLegend } from './poorten';
 import { lampOrder, proefDone, proefHints, proevenFor, stepState } from './proberen-core';
 import { levelFor, lessonGuide, $, C, LED_CSS, VERSION, install, uiIcon, lessonById, linkTerms, partRow, rich, save, store, view } from './shared';
-import { lessonTermsSheet, newChipNote, priorKnowledge, renderGlossary, renderSearch, renderTerm, showTermHits, termSheet } from './begrippen';
+import { lessonTermsSheet, newChipNote, noteBox, notesBar, priorKnowledge, renderGlossary, renderSearch, renderTerm, showTermHits, termSheet } from './begrippen';
 import { lang, setLang, t } from './i18n';
 import { icon, nameLinks, watchIcons } from './icons';
 import { indexedQuestion, readAttempt } from './question-core';
@@ -737,23 +738,68 @@ const sheet = $('#sheet'), sheetWin = sheet.firstElementChild as HTMLElement;
 sheetWin.innerHTML = vensterBalk() + '<div class="sheet-body"></div><span class="win-resize" data-win-resize aria-hidden="true"></span>';
 const sheetBox = $('.sheet-body', sheetWin);
 mountVenster(sheet);
+/* Mijn notities: een vastgepind begrip houdt het venster open, ook als je verder gaat of herlaadt. */
+let notes = loadNotes((id) => !!C.glossary[id]), current: string | undefined;
+const pinBtn = $<HTMLButtonElement>('[data-win-pin]', sheetWin);
+const notesTab = document.createElement('button');
+notesTab.type = 'button'; notesTab.className = 'notes-tab'; notesTab.hidden = true;
+notesTab.setAttribute('aria-label', t('Open je notities'));
+document.body.append(notesTab);
+const pinned = (): boolean => isPinned(notes, current);
+function syncNotes(): void {
+  const on = pinned(), open = sheet.classList.contains('open');
+  pinBtn.hidden = !current;
+  pinBtn.setAttribute('aria-pressed', String(on));
+  pinBtn.setAttribute('aria-label', on ? t('Losmaken') : t('Vastpinnen'));
+  pinBtn.title = on ? t('Losmaken') : t('Vastpinnen');
+  sheet.classList.toggle('pinned', open && on);
+  notesTab.hidden = open || !notes.ids.length;
+  notesTab.innerHTML = icon('pin') + t('Notities') + ' <span class="pill">' + notes.ids.length + '</span>';
+  notes = { ...notes, open: open && on, cur: on ? current : notes.cur };
+  saveNotes(notes);
+}
+function showTerm(id: string): void {
+  current = id;
+  sheetBox.innerHTML = (notes.ids.length ? notesBar(notes.ids, id) : '') + termSheet(id) + (isPinned(notes, id) ? noteBox(id, notes.text[id] ?? '') : '');
+  sheet.classList.add('open');
+  sheetBox.scrollTop = 0;
+  syncNotes();
+}
+function closeSheet(): void { sheet.classList.remove('open'); syncNotes(); }
+notesTab.onclick = () => { if (notes.cur) { showTerm(notes.cur); } };
 document.addEventListener('click', (e) => {
   const target = e.target as HTMLElement, hit = target.closest<HTMLElement>('[data-term]');
+  const show = target.closest<HTMLElement>('[data-note-show]');
+  if (show) { showTerm(show.dataset.noteShow!); return; }
+  if (target.closest('[data-win-pin]')) {
+    if (!current) return;
+    notes = togglePin(notes, current);
+    showTerm(current);
+    return;
+  }
   if (target.closest('[data-lesson-terms]')) {
+    current = undefined;
     sheetBox.innerHTML = lessonTermsSheet();
     sheet.classList.add('open');
     sheetBox.scrollTop = 0;
+    syncNotes();
     $('#sheet-title').setAttribute('tabindex', '-1');
     $('#sheet-title').focus({ preventScroll: true });
   } else if (hit && C.glossary[hit.dataset.term!]) {
-    sheetBox.innerHTML = termSheet(hit.dataset.term!);
-    sheet.classList.add('open');
+    showTerm(hit.dataset.term!);
     /* Altijd bovenaan beginnen: de focus op Sluiten (onderaan) mag het vel niet naar beneden schuiven. */
     $('#sheet-close').focus({ preventScroll: true });
     sheetBox.scrollTop = 0;
-  } else if (target === sheet || target.id === 'sheet-close' || target.closest('#sheet a')) sheet.classList.remove('open');
+  } else if (target.id === 'sheet-close' || target.closest('[data-win-close]')) closeSheet();
+  /* Een vastgepind venster blijft staan als je naast het venster tikt of een link volgt. */
+  else if ((target === sheet || target.closest('#sheet a')) && !pinned()) closeSheet();
 });
-document.addEventListener('keydown', (e) => { if (e.key === 'Escape') sheet.classList.remove('open'); });
+document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && sheet.classList.contains('open') && !pinned()) closeSheet(); });
+sheet.addEventListener('input', (e) => {
+  const box = (e.target as HTMLElement).closest<HTMLTextAreaElement>('[data-note-text]');
+  if (box) { notes = { ...notes, text: { ...notes.text, [box.dataset.noteText!]: box.value } }; saveNotes(notes); }
+});
+if (notes.open && notes.cur) showTerm(notes.cur); else syncNotes();
 sheet.addEventListener('input', (e) => { const f = (e.target as HTMLElement).closest<HTMLInputElement>('[data-term-find]'); if (f) showTermHits($('[data-term-hits]', sheet), f.value); });
 
 const PAGES: Record<string, { tab: string; render: () => void; sub?: boolean }> = {

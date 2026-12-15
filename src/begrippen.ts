@@ -266,3 +266,15 @@ export function priorKnowledge(L: Lesson): string {
     list.map(({ term, lesson }) => '<button class="pill term-chip" type="button" data-term="' + term + '">' + C.glossary[term].t + ' <small>' + (chipById(term) ? chipShort(chipById(term)!.type) + ' · ' : '') + t('les ') + lessonNo(lesson) + '</small></button>').join('') +
     '</div></details>';
 }
+
+/* ================= Mijn notities ================= */
+/** Bovenin een vastgepind venster: al je vastgepinde begrippen, tik er een aan om het te lezen. */
+export function notesBar(ids: string[], cur: string | undefined): string {
+  return '<div class="notes-bar"><b>' + icon('pin') + t('Mijn notities') + '</b><div class="row chips">' +
+    ids.filter((id) => C.glossary[id]).map((id) => '<button type="button" class="pill term-chip' + (id === cur ? ' on' : '') + '" data-note-show="' + id + '" aria-pressed="' + (id === cur) + '">' + C.glossary[id].t + '</button>').join('') + '</div></div>';
+}
+/** Onder een vastgepind begrip: ruimte voor je eigen aantekening. Het toetsenbord gaat pas open als je erin tikt. */
+export function noteBox(id: string, text: string): string {
+  return '<div class="note-box"><label for="note-text">' + t('Mijn aantekening') + '</label><textarea id="note-text" data-note-text="' + id + '" rows="3" maxlength="4000" placeholder="' + esc(t('Schrijf hier wat je wilt onthouden.')) + '">' + esc(text) + '</textarea>' +
+    '<p class="note">' + t('Je notities blijven op dit apparaat. Maak de speld los om dit begrip uit je notities te halen.') + '</p></div>';
+}

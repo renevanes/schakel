@@ -3,7 +3,7 @@
  * - Op een breed scherm is het een los venster naast de les. Je sleept het aan de balk bovenin en maakt het
  *   groter of kleiner met het hoekje rechtsonder. De les blijft zichtbaar en bruikbaar.
  * - Op een telefoon schuift het van onderen in beeld. Sleep de balk omhoog of omlaag voor een hoger of lager vel.
- * Met het knopje in de balk wissel je tussen klein en groot. Schakel onthoudt de maat en de plek.
+ * Met het knopje in de balk wissel je tussen klein en groot. Met de speld pin je een begrip vast als notitie (notities.ts). Schakel onthoudt de maat en de plek.
  * De rekenregels (vensterInBeeld) hebben geen DOM, zodat de tests ze kunnen nalopen.
  */
 import { icon } from './icons';
@@ -33,6 +33,7 @@ const keep = (s: Saved): void => { try { localStorage.setItem(KEY, JSON.stringif
 /** De balk bovenin het venster: een greep om te slepen, groter of kleiner, en sluiten. */
 export function vensterBalk(): string {
   return '<div class="win-bar" data-win-drag><span class="win-grip" aria-hidden="true"></span><b>' + t('Uitleg') + '</b>' +
+    '<button type="button" class="win-btn" data-win-pin aria-pressed="false" aria-label="' + t('Vastpinnen') + '" title="' + t('Vastpinnen') + '" hidden>' + icon('pin') + '</button>' +
     '<button type="button" class="win-btn" data-win-size aria-label="' + t('Groter of kleiner') + '" title="' + t('Groter of kleiner') + '">' + icon('expand') + '</button>' +
     '<button type="button" class="win-btn" data-win-close aria-label="' + t('Sluiten') + '" title="' + t('Sluiten') + '">' + icon('x') + '</button></div>';
 }
