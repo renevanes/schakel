@@ -81,7 +81,7 @@ import { lampOrder, proefDone, proefHints, proevenFor, stepState } from './probe
 import { levelFor, lessonGuide, $, C, LED_CSS, VERSION, install, uiIcon, lessonById, linkTerms, partRow, rich, save, store, view } from './shared';
 import { lessonTermsSheet, newChipNote, priorKnowledge, renderGlossary, renderSearch, renderTerm, showTermHits, termSheet } from './begrippen';
 import { lang, setLang, t } from './i18n';
-import { icon, watchIcons } from './icons';
+import { icon, nameLinks, watchIcons } from './icons';
 import { indexedQuestion, readAttempt } from './question-core';
 import { attemptFor, extraQuestions, mountQuestion, mountReview, questionSlot, reviewSlot } from './question-view';
 import { annotateChips } from './chip-view';
@@ -163,10 +163,10 @@ function lampSum(L: Lesson, k: string, out: Leds): number {
 function practiceCard(L: Lesson): string {
   const mods = lessonModules(L.slug), games = GAMES().filter(g => mods.some(m => m.game === g.key));
   if (!mods.length) return '';
-  return '<div class="card stack"><h3>' + t('Oefen en speel') + '</h3><div class="row">' +
-    mods.map(m => '<a class="btn" href="#theorie-' + m.slug + '">' + icon('book') + t('Kaarten en vragen: ') + m.title + '</a>').join('') +
-    mods.map(m => '<a class="btn" href="#meer-oefenen-' + m.slug + '">' + icon('again') + t('Oefen meer: ') + m.title + '</a>').join('') +
-    games.map(g => '<a class="btn" href="#spel-' + g.key + '">' + gameIcon(g.key) + t('Speel: ') + g.title + '</a>').join('') + '</div></div>';
+  return '<div class="card stack"><h3>' + t('Oefen en speel') + '</h3>' + nameLinks([
+    ...mods.map(m => ({ href: '#theorie-' + m.slug, ic: icon('book'), title: t('Kaarten en vragen: ') + m.title })),
+    ...mods.map(m => ({ href: '#meer-oefenen-' + m.slug, ic: icon('again'), title: t('Oefen meer: ') + m.title })),
+    ...games.map(g => ({ href: '#spel-' + g.key, ic: gameIcon(g.key), title: t('Speel: ') + g.title }))]) + '</div>';
 }
 
 function renderLesson(id: number, work?: 'real' | 'digital'): void {
@@ -409,7 +409,7 @@ function renderLesson(id: number, work?: 'real' | 'digital'): void {
           };
           const real = C.lessons.find(l => l.slug === 'eerste-programma');
           return '<h2>' + t('Doe het naast je scherm') + '</h2><p>' + (physical[L.play ?? ''] ?? L.tryText) +
-            '</p>' + (L.play === 'computer' && real ? '<a class="btn" href="#les-' + real.id + '?werk=real">' + real.title + '</a>' : '') + nav(t('Verder'));
+            '</p>' + (L.play === 'computer' && real ? nameLinks([{ href: '#les-' + real.id + '?werk=real', ic: icon('wrench'), title: real.title }]) : '') + nav(t('Verder'));
         }
         {
           const boardLink = '<button class="link scene-board-link" type="button" aria-expanded="' + sceneBoard +
@@ -466,7 +466,7 @@ function renderLesson(id: number, work?: 'real' | 'digital'): void {
           '<a class="btn" href="#oefenen-' + L.id + '">' + icon('chat') + t('Oefen 3 vragen') + '</a>' + practiceCard(L) + selfBuildCard(L) + rekenCard(L) +
           (onProefbord(L) ? '<div class="card stack"><h3>' + t('Wat als je iets verandert?') + '</h3><p class="note">' + t('Open deze schakeling op het proefbord. Verschuif een draadje, draai een lampje om of haal een stroomrem weg. Schakel laat zien wat er dan gebeurt en waarom.') + '</p>' +
             (editExtra ? '<div id="pb-slot"></div><div class="row"><button class="btn" type="button" data-screen="">' + icon('x') + t('Sluit het proefbord') + '</button></div>' : '<div class="row"><button class="btn primary" type="button" data-screen="bewerk">' + icon('pencil') + t('Probeer het hier') + '</button></div>') + '</div>' : '') +
-          (VARIANTS[L.slug] ? '<div class="card stack"><h3>' + t('Nog een keer, maar anders') + '</h3><p class="note">' + t('Bouw een variant op het proefbord. Schakel kijkt na of hij werkt.') + '</p><div class="row">' + VARIANTS[L.slug].map((n) => '<a class="btn" href="#proefbord-' + n + '">' + PROEF_TITLES()[n] + '</a>').join('') + '</div></div>' : '') +
+          (VARIANTS[L.slug] ? '<div class="card stack"><h3>' + t('Nog een keer, maar anders') + '</h3><p class="note">' + t('Bouw een variant op het proefbord. Schakel kijkt na of hij werkt.') + '</p>' + nameLinks(VARIANTS[L.slug].map((n) => ({ href: '#proefbord-' + n, title: PROEF_TITLES()[n] }))) + '</div>' : '') +
           '<div class="card stack"><h3>' + t('Uitdaging') + '</h3><p>' + L.challenge + '</p>' + (L.slug === 'de-rekenmachine' ? '<details><summary>' + t('Controleer je antwoord') + '</summary><p>' + t('15 + 15 = 30. De lampjes 16, 8, 4 en 2 branden. Het lampje van 1 is uit. Met alle vijf aan zou je 31 lezen.') + '</p></details>' : '') + '</div>' +
           '<details class="card fold"' + (level !== 'ontdekker' ? ' open' : '') + '><summary>' + t('Hoe werkt dit echt?') + '</summary>' + lvl(1) + '</details>' + chapterDeeper(L) +
           (lvl(2) ? '<details class="card fold"' + (level === 'maker' ? ' open' : '') + '><summary>' + t('Voor de echte bouwer') + '</summary>' + lvl(2) + '</details>' : '') +
@@ -901,16 +901,16 @@ watchIcons(document.body);
 function rekenCard(L: Lesson): string {
   const r = REKEN_LESSONS.find((x) => x.slug === REKEN_LINKS[L.slug]);
   if (!r) return '';
-  return '<div class="card stack"><h3>' + t('Eerst zien hoe het rekent?') + '</h3><p class="note">' + t('In Rekenen met lampjes zie je dit zo eenvoudig mogelijk, met lampjes op het scherm.') + '</p><div class="row">' +
-    '<a class="btn" href="#' + r.slug + '">' + (lang === 'en' ? r.title[1] : r.title[0]) + '</a><a class="btn" href="#reken-speelplaats">' + t('Rekenspeelplaats') + '</a></div></div>';
+  return '<div class="card stack"><h3>' + t('Eerst zien hoe het rekent?') + '</h3><p class="note">' + t('In Rekenen met lampjes zie je dit zo eenvoudig mogelijk, met lampjes op het scherm.') + '</p>' +
+    nameLinks([{ href: '#' + r.slug, title: lang === 'en' ? r.title[1] : r.title[0] }, { href: '#reken-speelplaats', title: t('Rekenspeelplaats') }]) + '</div>';
 }
 
 /** Verwijzing naar de lessen in Eigen chips waarin je de poorten uit dit blokje zelf bouwt. */
 function selfBuildCard(L: Lesson): string {
   const own = (SELF_BUILD[L.slug] ?? []).map((slug) => C.lessons.find((l) => l.slug === slug)).filter((l): l is Lesson => !!l);
   if (!own.length) return '';
-  return '<div class="card stack"><h3>' + t('Zelf bouwen, zonder blokje') + '</h3><p class="note">' + t('In de route Eigen chips bouw je de poorten uit dit blokje zelf, uit stroomdeurtjes of uit andere poorten.') + '</p><div class="row">' +
-    own.map((l) => '<a class="btn" href="#les-' + l.id + '">' + l.title + '</a>').join('') + '</div></div>';
+  return '<div class="card stack"><h3>' + t('Zelf bouwen, zonder blokje') + '</h3><p class="note">' + t('In de route Eigen chips bouw je de poorten uit dit blokje zelf, uit stroomdeurtjes of uit andere poorten.') + '</p>' +
+    nameLinks(own.map((l) => ({ href: '#les-' + l.id, title: l.title }))) + '</div>';
 }
 
 /** Op het voorblad: bouw deze les met een blokje, of van binnen uit losse stroomdeurtjes. */

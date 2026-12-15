@@ -852,6 +852,7 @@ export const ui: Record<string, string> = {
   'Klaar': "Done",
   'Bekijk de video': "Watch the video",
   'Begin': "Start",
+  'Eerste les: ': "First lesson: ",
   'Laat zien': "Show me",
   'Meer over deze les': "More about this lesson",
   'Wat je maakt': "What you make",

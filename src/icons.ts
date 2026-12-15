@@ -183,3 +183,11 @@ export function answerButton(i: number, html: string, attrs: string, state: Answ
   return '<button type="button" ' + attrs + (disabled ? ' disabled' : '') + (state ? ' class="' + state + '"' : '') + '>' + answerMark(i, state) +
     '<span class="ans-text">' + html + (state ? '<span class="sr"> (' + (state === 'right' ? t('goed') : t('fout')) + ')</span>' : '') + '</span></button>';
 }
+
+/**
+ * Een lijstje links naar lessen, proefjes of spelletjes met hun naam. Een naam hoort niet in een knop
+ * (AGENTS.md): in een knop past een lange naam niet altijd. Hier staat de naam als gewone tekst die
+ * mag doorlopen op een volgende regel, met een pijl erachter.
+ */
+export const nameLinks = (items: readonly { href: string; title: string; ic?: string }[]): string =>
+  '<ul class="name-links">' + items.map((x) => '<li><a href="' + x.href + '">' + (x.ic ?? '') + '<span>' + x.title + '</span>' + icon('next') + '</a></li>').join('') + '</ul>';

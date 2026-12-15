@@ -20,15 +20,16 @@
 .ta .t-tx { font: 700 13px var(--mono); fill: var(--ink); }
 .ta .t-tx.t-mid { text-anchor: middle; }
 .ta .t-tx.t-end { text-anchor: end; }
-.ta .t-tx.t-big { font-size: 20px; }
-.ta .t-tx.small { font-size: 11px; }
-.ta .t-tx.t-tiny { font-size: 8px; }
 .ta .t-tx.t-note { font: 700 12px var(--body); fill: var(--muted); }
 .ta .t-tx.t-plus { fill: var(--plus); } .ta .t-tx.t-min { fill: var(--min); }
 
 .ta .t-tx.t-chiptx { fill: #e9eff4; }
-.ta .t-tx.t-one, .ta .t-tx.t-hot { fill: var(--hl); }
+.ta .t-tx.t-one, .ta .t-tx.t-hot, .ta .t-tx .t-hot { fill: var(--hl); }
 .ta .t-tx.t-ok { fill: var(--ok); font-size: 16px; } .ta .t-tx.t-bad { fill: var(--plus); font-size: 16px; }
+/* De maten staan na ok en bad, zodat een kleine groene of rode tekst ook echt klein blijft. */
+.ta .t-tx.t-big { font-size: 20px; }
+.ta .t-tx.t-small { font-size: 11px; }
+.ta .t-tx.t-tiny { font-size: 8px; }
 .ta .t-tx.t-sun { fill: var(--hl); }
 .ta .t-flow { fill: none; stroke: #f5c400; stroke-width: 5; stroke-linecap: round; stroke-dasharray: 0 12; }
 .ta .t-flow.t-big { stroke-width: 7; stroke-dasharray: 0 9; }

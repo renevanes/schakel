@@ -1307,7 +1307,8 @@ main.les #lesson-modes > .note { display: none; }
 .bench-chips svg, .bench-chips img { width: 28px; height: 22px; flex: none; }
 @media (min-width: 1100px) { main.les.les:has(#card .les-cover) { max-width: 1060px; } main.les.les:has(#card :is(.theory-screen, .tcard)) { max-width: 980px; } }
 .phase-bar li:has([aria-current]) { flex-grow: 1.8; }
-main.les #lesson-modes .work-modes .btn { white-space: nowrap; font-size: 0.875rem; flex-basis: 0; }
+/* Twee even brede knoppen; een lange tekst loopt door op een tweede regel in plaats van uit de knop. */
+main.les #lesson-modes .work-modes .btn { font-size: 0.875rem; line-height: 1.2; flex-basis: 0; min-width: 0; overflow-wrap: break-word; }
 main.les #lesson-modes .work-modes .btn .ic { width: 16px; height: 16px; }
 /* Op een telefoon is het bord kleiner, zodat de bouwopdracht eronder ook in beeld is. */
 @media (max-width: 1099px) { body.lesmodus .stage { height: min(34vh, 320px); min-height: 200px; } }
@@ -1445,8 +1446,11 @@ fieldset.field-group .check { font-weight: 400; }
 .term-lvl.lvl-bouwer { color: var(--brand); background: color-mix(in srgb, var(--brand) 12%, var(--surface)); }
 .term-lvl.lvl-maker { color: var(--min); background: color-mix(in srgb, var(--min) 12%, var(--surface)); }
 .note .term-lvl { margin-left: 4px; vertical-align: 1px; }
-.term-nav { justify-content: space-between; }
-.term-nav .btn { max-width: 48%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.term-nav { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; align-items: end; }
+.term-step { display: flex; flex-direction: column; align-items: flex-start; gap: 6px; min-width: 0; }
+.term-step.next { align-items: flex-end; text-align: right; }
+.term-step .note { margin: 0; overflow-wrap: anywhere; }
+.term-step .btn { flex: 0 0 auto; }
 .term-chip { cursor: pointer; background: var(--surface); color: var(--brand); border-color: var(--brand); font-size: 0.8125rem; padding: 4px 10px; min-height: 32px; }
 .term-chip small { color: var(--muted); font-weight: 600; }
 .sheet-rel { display: flex; flex-direction: column; gap: 6px; }
@@ -1632,3 +1636,9 @@ a.phase { text-decoration: none; }
 .looked-list small { color: var(--muted); }
 /* In een les blijft de opdracht bij een proefje in beeld als je naar beneden schuift (keuze Rene, 15 dec 2026). */
 body.lesmodus .card > .goal { position: sticky; top: calc(var(--lestop-h, 100px) + 6px); z-index: 4; background: var(--surface); box-shadow: 0 6px 12px -8px rgba(0, 0, 0, .25); }
+/* Links met een naam (lessen, proefjes, spelletjes): de naam loopt door op een volgende regel in plaats van uit een knop. */
+.name-links { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; }
+.name-links li + li { border-top: 1px solid var(--line); }
+.name-links a { display: flex; align-items: center; gap: 10px; min-height: 44px; padding: 6px 2px; color: var(--brand); font-weight: 700; text-decoration: none; }
+.name-links a span { flex: 1; min-width: 0; overflow-wrap: break-word; }
+.name-links .ic, .name-links .game-ico { flex: none; width: 20px; height: 20px; }

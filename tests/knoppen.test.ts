@@ -39,6 +39,17 @@ describe('korte knopteksten', () => {
   it('zet geen lesnaam of chipnaam in een knop: die staat als tekst erboven', () => {
     for (const [f, s] of src) expect(s, f).not.toMatch(/t\('(?:Ga verder|Begin): '\)|t\('Alles over de '\)|class="resume"/);
   });
+  /* 15 dec 2026: op het begripscherm liep de naam van het vorige begrip uit de knop, zoals "Dichtstbijzijnde buren (k-nearest neighbours)".
+     Een naam van een les, begrip, proefje of spel komt daarom nooit in een knop; gebruik nameLinks uit icons.ts of zet de naam erboven. */
+  it('zet geen naam uit de inhoud (title of begrip) in een knop', () => {
+    const re = /class="btn[^"]*"[^>]*>'((?:(?!<\/(?:a|button)>)[^])*?)<\/(?:a|button)>/g;
+    const bad = src.flatMap(([f, s]) => [...s.matchAll(re)].filter((m) => /\.title\b|glossary\[[^\]]+\]\.t\b/.test(m[1])).map((m) => f + ': ' + m[0].slice(0, 140)));
+    expect(bad).toEqual([]);
+  });
+  /* Ook 15 dec: Met echte onderdelen liep op 320 px uit een knop die niet mocht afbreken en geen eigen breedte had. */
+  it('laat knoptekst afbreken als de knop smal kan worden of overloop verstopt', () => {
+    for (const r of rules(/\.btn\b/)) expect(/white-space:\s*nowrap/.test(r) && /overflow:\s*hidden|flex-basis:\s*0|max-width/.test(r), r.trim().slice(0, 120)).toBe(false);
+  });
   /* 14 dec 2026: in de kijklessen (AI, pc, netwerk, verhaal) stonden Terug en Verder los onder de kaart, met een lege strook eronder. */
   it('zet Terug en Verder in elke lessoort in de vaste balk onderin', () => {
     const bar = rules(/body\.lesmodus \.les-bar/).find((r) => /position:\s*fixed/.test(r)) ?? '';

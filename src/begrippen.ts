@@ -133,7 +133,9 @@ export function renderTerm(id: string): void {
     (home ? '<p class="note">' + t('Eerst uitgelegd in ') + spotLink(home) + '</p>' : '') +
     '<div class="term-tabs" role="tablist">' + tabs.map(([k, label]) => '<button type="button" role="tab" data-tab="' + k + '" aria-selected="' + (k === tab) + '">' + label + '</button>').join('') + '</div>' +
     '<div class="card stack" id="tpanel" role="tabpanel"></div>' +
-    '<nav class="row term-nav">' + (prev ? '<a class="btn" href="#begrip-' + prev + '">' + icon('back') + C.glossary[prev].t + '</a>' : '<span></span>') + (next ? '<a class="btn" href="#begrip-' + next + '">' + C.glossary[next].t + icon('next') + '</a>' : '') + '</nav></section>';
+    /* De naam van het vorige en volgende begrip staat als gewone tekst boven de knop, zodat een lange naam niet uit de knop loopt. */
+    '<nav class="term-nav">' + (prev ? '<div class="term-step"><span class="note">' + C.glossary[prev].t + '</span><a class="btn" href="#begrip-' + prev + '">' + icon('back') + t('Vorige') + '</a></div>' : '<span></span>') +
+    (next ? '<div class="term-step next"><span class="note">' + C.glossary[next].t + '</span><a class="btn" href="#begrip-' + next + '">' + t('Volgende') + icon('next') + '</a></div>' : '') + '</nav></section>';
   const draw = (): void => {
     $('#tpanel').innerHTML = panel();
     view.querySelectorAll<HTMLElement>('[role="tab"][data-tab]').forEach((b) => b.setAttribute('aria-selected', String(b.dataset.tab === tab)));

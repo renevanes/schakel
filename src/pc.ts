@@ -10,7 +10,7 @@ import { artTeaser, mountArtTeaser } from './lesson-teaser';
 import { lessonArt, makeArt } from './lesson-art';
 import { BOARD_SPOTS, PC_CHAPTER, PC_LESSONS, type BoardSpot, type PcLesson, type PcWidget, type Words } from './content/pc-lessen';
 import { BOOT_START, BOOT_STEPS, MICRO_LINES, MICRO_OPS, MICRO_START, microRight, PC_OPTIONS, PC_START, bootRight, checkPc, leak, levelsOf, readBit, refresh, valueOf, yearsAtOneTick, type PcPick, type PcSlot } from './pc-core';
-import { icon } from './icons';
+import { icon, nameLinks } from './icons';
 import { indexedQuestion, questionStatus } from './question-core';
 import { attemptFor, extraQuestions, mountQuestion, mountReview, questionSlot, questionsIntro, quizSummary, reviewSlot } from './question-view';
 import { lang, t } from './i18n';
@@ -286,7 +286,7 @@ export function renderKijkLesson(set: KijkSet, slug: string): void {
 
   const paceCard = () => paceChoice(pace(), t('Meteen naar de vragen'));
   const bouw = L.bouw ? C.lessons.find((l) => l.slug === L.bouw) : undefined;
-  const bouwCard = () => bouw ? '<div class="card stack pc-built"><b>' + icon('wrench') + t('Bouw het echt op je prikbord') + '</b><p>' + bouw.goal + '</p><a class="btn" href="#les-' + bouw.id + '">' + bouw.title + '</a></div>' : '';
+  const bouwCard = () => bouw ? '<div class="card stack pc-built"><b>' + icon('wrench') + t('Bouw het echt op je prikbord') + '</b><p>' + bouw.goal + '</p>' + nameLinks([{ href: '#les-' + bouw.id, title: bouw.title }]) + '</div>' : '';
   const builtCard = () => built && L.built ? '<div class="card stack pc-built">' + '<b>' + icon('wrench') + t('Dit bouwde je al') + '</b><p>' + w(L.built.what) + '</p><a href="#les-' + built.id + '">' + built.title + '</a></div>' : '';
   const body = (s: Screen): string => {
     switch (s.kind) {

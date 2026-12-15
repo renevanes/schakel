@@ -110,7 +110,7 @@ export const AI_STAP_ART: Record<string, Art[]> = {
     [['Een nummer is alleen een huisnummer. Het zegt niet dat kat en hond allebei dieren zijn.', 'A number is only a house number. It does not say that cat and dog are both animals.'],
       box(20, 30, 80, 30) + code(60, 50, L('kat 4120', 'cat 3797')) + box(140, 30, 80, 30) + code(180, 50, L('hond 9810', 'dog 9703')) + tx(120, 96, '?', 'mid big bad')],
     [['Twee getallen per woord: hoe levend en hoe groot. Dieren links boven, voertuigen rechts.', 'Two numbers per word: how alive and how big. Animals on one side, vehicles on the other.'],
-      '<path d="M20 108H228M20 108V8" class="w fine"/>' + tx(124, 120, L('groot →', 'big →'), 'mid tiny') +
+      '<path d="M20 108H228M20 108V8" class="w fine"/>' + tx(124, 117, L('groot →', 'big →'), 'mid tiny') +
       [[L('muis', 'mouse'), 9, 1], [L('kat', 'cat'), 9, 3], [L('olifant', 'elephant'), 9, 9], [L('fiets', 'bike'), 1, 4], [L('bus', 'bus'), 1, 8]].map(([n, a, g]) => { const x = 30 + (g as number) * 21, y = 100 - (a as number) * 9; return '<circle cx="' + x + '" cy="' + y + '" r="4" class="hot"/>' + tx(x, y - 7, n as string, 'mid tiny'); }).join('')],
     [['Kat en hond schelen 0 + 1 = 1. Kat en bus schelen 8 + 5 = 13.', 'Cat and dog differ by 0 + 1 = 1. Cat and bus differ by 8 + 5 = 13.'],
       box(10, 22, 220, 34) + code(120, 44, L('kat ↔ hond: 0 + 1 = 1', 'cat ↔ dog: 0 + 1 = 1')) + box(10, 66, 220, 34) + code(120, 88, L('kat ↔ bus: 8 + 5 = 13', 'cat ↔ bus: 8 + 5 = 13'))],

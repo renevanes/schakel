@@ -150,8 +150,8 @@ export const VAK_ART: Record<string, Art[]> = {
     [['8 draden die 10 miljoen keer per seconde iets doorgeven, verplaatsen 10 miljoen bytes per seconde.', '8 wires that pass something on 10 million times per second move 10 million bytes per second.'],
       [0, 1, 2, 3, 4, 5, 6, 7].map((i) => '<path d="M20 ' + (20 + i * 9) + 'H150" class="w"/>').join('') + arr(150, 52, 176, 52) + tx(206, 56, '10 MB/s', 'mid small hot') + tx(84, 104, '8 bit × 10 MHz', 'mid small')],
     [['Hoe verder van de kern, hoe groter en hoe trager: het tussengeheugen kost een paar tikken, het werkgeheugen honderden.', 'The further from the core, the bigger and the slower: the in-between memory costs a few ticks, working memory hundreds.'],
-      [[L('kern', 'core'), '', 30], ['L1', '4', 50], ['L2', '15', 70], ['L3', '50', 90], ['RAM', '300', 110]].map(([l, ticks, w], i) =>
-        '<rect x="' + (120 - +w) + '" y="' + (6 + i * 22) + '" width="' + +w * 2 + '" height="18" rx="3" class="' + (i ? 'bar weak' : 'chip') + '"/>' + tx(120, 19 + i * 22, String(l), 'mid tiny' + (i ? '' : ' chiptx')) + (ticks ? tx(120 + +w + 14, 19 + i * 22, String(ticks), 'tiny') : '')).join('')],
+      [[L('kern', 'core'), '', 30], ['L1', '4', 46], ['L2', '15', 62], ['L3', '50', 78], ['RAM', '300', 94]].map(([l, ticks, w], i) =>
+        '<rect x="' + (120 - +w) + '" y="' + (6 + i * 22) + '" width="' + +w * 2 + '" height="18" rx="3" class="' + (i ? 'bar weak' : 'chip') + '"/>' + tx(120, 19 + i * 22, String(l), 'mid tiny' + (i ? '' : ' chiptx')) + (ticks ? tx(120 + +w + 6, 19 + i * 22, String(ticks), 'tiny') : '')).join('')],
   ],
   'vak-condensatoren-en-tijd': [
     [['Een condensator van 100 microfarad bevat bij 5 volt 0,0005 coulomb lading.', 'A capacitor of 100 microfarads holds 0.0005 coulombs of charge at 5 volts.'],
@@ -227,7 +227,7 @@ export const VAK_ART: Record<string, Art[]> = {
       chipBox(14, 30, 60, 60, L('baas', 'boss')) + chipBox(166, 30, 60, 60, L('kaart', 'card')) +
       [[L('klok', 'clock'), 38], [L('heen', 'there'), 52], [L('terug', 'back'), 66], ['CS', 80]].map(([l, y]) => '<path d="M74 ' + y + 'H166" class="w' + (y === 80 ? ' hot' : '') + '"/>' + tx(120, +y - 3, String(l), 'mid tiny')).join('')],
     [['S heeft vier enen, dus het pariteitsbit is 0. Komen er vijf enen binnen, dan is er iets mis.', 'S has four ones, so the parity bit is 0. If five ones arrive, something is wrong.'],
-      ['0', '1', '0', '1', '0', '0', '1', '1'].map((b, i) => paperBox(8 + i * 25, 22, 22, 26, b, b === '1' ? 'lamp on' : 'paper')).join('') + paperBox(212, 22, 22, 26, '0') + tx(223, 64, L('pariteit', 'parity'), 'mid tiny') +
+      ['0', '1', '0', '1', '0', '0', '1', '1'].map((b, i) => paperBox(8 + i * 25, 22, 22, 26, b, b === '1' ? 'lamp on' : 'paper')).join('') + paperBox(212, 22, 22, 26, '0') + tx(234, 64, L('pariteit', 'parity'), 'end tiny') +
       tx(110, 90, L('4 enen: even', '4 ones: even'), 'mid small') + tx(110, 110, L('5 enen: opnieuw sturen', '5 ones: send again'), 'mid tiny hot')],
     [['Bij een differentieel paar gaat de ene draad omhoog en de andere omlaag; storing raakt beide.', 'With a differential pair one wire goes up and the other down; interference hits both.'],
       '<path d="M10 40H60V20H120V40H180V20H230" class="w hot"/><path d="M10 60H60V80H120V60H180V80H230" class="w"/>' + tx(120, 106, 'USB · ' + L('netwerk', 'network'), 'mid tiny') + tx(30, 32, '+', 'mid small') + tx(30, 76, '−', 'mid small')],
