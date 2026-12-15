@@ -1,4 +1,5 @@
 import { jumpToLessonItem, readLessonAddress, stepIndex, stepKey, useLessonLinks } from './lesson-links';
+import { klaarScreen } from './klaar';
 import { markLooked, markViewed, nextLessonAfter, nextUpNote, questionCounts, viewSummary } from './lesson-progress';
 import { artTeaser, mountArtTeaser } from './lesson-teaser';
 /**
@@ -458,7 +459,7 @@ export function renderCodeLesson(slug: string): void {
     view.querySelectorAll<HTMLElement>('.code-phase').forEach((x) => { x.hidden = x.dataset.phase !== k; });
     if (k === 'test') check();
     if (k === 'extra') {
-      more.innerHTML = nextUpNote(after) + (quiz.length ? reviewSlot() : '') + linkTerms(verderHtml(L, lv, solved, level));
+      more.innerHTML = linkTerms(klaarScreen(L.slug, w(L.title), w(lv?.learn ?? L.learn), solved ? 0 : -1)) + nextUpNote(after) + (quiz.length ? reviewSlot() : '') + linkTerms(verderHtml(L, lv, solved, level));
       if (quiz.length) mountReview(more.querySelector<HTMLElement>('[data-lesson-review]')!, questionBank, quiz, { offerFirst: true, autoRetry: true });
     }
     if (k !== 'probeer') bench.stop();
@@ -535,8 +536,7 @@ function checkWhy(L: CodeLessonDef, program: Program): [string, string] | null {
 
 /** Het scherm Verder: zo zit het, probeer ook, en hoe je het op je echte bordje zet. */
 function verderHtml(L: CodeLessonDef, lv: { snap: [string, string] } | null, solved: boolean, level: Level): string {
-  return (solved ? '' : '<p class="note">' + t('Je hebt deze les nog niet nagekeken. Lees gerust verder, of ga terug naar Nakijken.') + '</p>') +
-    '<div class="card stack"><h2>' + icon('bulb') + t('Zo zit het') + '</h2><p>' + w(lv ? lv.snap : L.snap) + '</p>' + easierButton(level) + '</div>' +
+  return     '<div class="card stack"><h2>' + icon('bulb') + t('Zo zit het') + '</h2><p>' + w(lv ? lv.snap : L.snap) + '</p>' + easierButton(level) + '</div>' +
     '<div class="card stack"><h2>' + icon('star') + t('Probeer ook') + '</h2><p>' + w(L.challenge) + '</p></div>' +
     (isEsp32(L.kit) ? esp32Real(L) : isPico(L.kit) ? picoReal(L) :
     '<div class="card stack real"><h3>' + icon('wrench') + t('Op je echte bordje') + '</h3><ol class="plain"><li>' + t('Kopieer de Python-code met de knop hieronder.') + '</li><li>' + t('Open op een computer de Python-editor van micro:bit en plak de code erin.') + '</li><li>' + t('Sluit je bordje aan met een USB-kabel en kies Send to micro:bit.') + '</li></ol>' +

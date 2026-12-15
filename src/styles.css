@@ -1642,3 +1642,23 @@ body.lesmodus .card > .goal { position: sticky; top: calc(var(--lestop-h, 100px)
 .name-links a { display: flex; align-items: center; gap: 10px; min-height: 44px; padding: 6px 2px; color: var(--brand); font-weight: 700; text-decoration: none; }
 .name-links a span { flex: 1; min-width: 0; overflow-wrap: break-word; }
 .name-links .ic, .name-links .game-ico { flex: none; width: 20px; height: 20px; }
+/* Klaar: het eigen afsluitscherm van elke les (src/klaar.ts). Groen, zodat je ziet dat de les erop zit (keuze Rene, 15 dec 2026). */
+.phase.kind-klaar[aria-current] { color: var(--ok); }
+.phase.kind-klaar[aria-current] .phase-fill i { background: var(--ok); }
+/* Vaste donkergroene kleuren, zodat de witte tekst ook bij donkere weergave goed leesbaar blijft. */
+.klaar-head { display: flex; align-items: center; gap: 14px; padding: 18px 16px; border-radius: 16px; color: #fff; background: linear-gradient(135deg, #1a7f45, #0f5c31); }
+.klaar-head.is-open { background: color-mix(in srgb, var(--ok) 12%, var(--surface)); color: var(--ink); border: 2px solid var(--ok); }
+.klaar-mark { flex: none; display: grid; place-items: center; width: 56px; height: 56px; border-radius: 50%; background: #fff; color: #1a7f45; }
+.klaar-head.is-open .klaar-mark { background: #1a7f45; color: #fff; }
+.klaar-mark .ic { width: 30px; height: 30px; margin: 0; }
+.klaar-text { min-width: 0; }
+.klaar-text h2 { margin: 0; font-size: 1.5rem; line-height: 1.15; color: inherit; }
+.klaar-text p { margin: 4px 0 0; overflow-wrap: anywhere; }
+.klaar-kicker { margin: 0 0 2px !important; font: 700 0.75rem/1 var(--body); letter-spacing: .08em; text-transform: uppercase; opacity: .85; }
+.klaar-sum { border: 2px solid color-mix(in srgb, var(--ok) 45%, var(--line)); }
+.klaar-sum h3 { display: flex; align-items: center; gap: 8px; margin: 0; }
+.klaar-points { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+.klaar-points li { display: flex; gap: 10px; align-items: flex-start; }
+.klaar-points li > .ic { flex: none; width: 20px; height: 20px; margin: 2px 0 0; color: var(--ok); }
+.klaar-terms-label { margin: 4px 0 -4px; }
+@media (max-width: 360px) { .klaar-head { padding: 14px 12px; gap: 10px; } .klaar-mark { width: 44px; height: 44px; } .klaar-mark .ic { width: 24px; height: 24px; } .klaar-text h2 { font-size: 1.3rem; } }
