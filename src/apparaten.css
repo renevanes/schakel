@@ -26,3 +26,14 @@
 .app-led.steady { animation: none; opacity: .85; }
 @keyframes app-knipper { 0% { opacity: 1; } 100% { opacity: .12; } }
 @media (prefers-reduced-motion: reduce) { .app-storm .bolt, .app-led { animation: none; } }
+
+/* Geluid als getallen */
+.app-scope .punt { fill: var(--hl); stroke: var(--ink); stroke-width: 1; }
+.app-scope .trede { fill: var(--brand); opacity: .35; }
+.app-scope .trede.nu { fill: var(--hl); opacity: .8; }
+.app-scope .voorraad { fill: var(--brand); opacity: .75; }
+.app-scope .speelt { fill: var(--brand); }
+.app-scope .stil { fill: none; stroke: var(--plus); stroke-width: 2; }
+.app-scope .lab { fill: var(--muted); font: 600 11px var(--body); }
+.app-sw .app-knop { display: inline-block; width: 12px; height: 12px; border-radius: 50%; border: 2px solid var(--muted); margin-right: 6px; vertical-align: -1px; }
+.app-sw[aria-pressed="true"] .app-knop { background: var(--hl); border-color: var(--ink); box-shadow: 0 0 6px var(--hl); }

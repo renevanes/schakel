@@ -3,8 +3,8 @@
  * Teksten en gegevens staan in content/apparaten-lessen.ts, de rekenregels in apparaten-core.ts.
  * Geluid maken gebeurt met de geluidskaart van de browser zelf (Web Audio): niets van buiten, werkt ook zonder internet.
  */
-import { APP_CHAPTER, APP_LESSONS, KLANK_DOELEN, ONWEER_SECONDEN, OOR_GELUIDEN, TOON_DOELEN, VERSTERKER } from './content/apparaten-lessen';
-import { afgeplat, besteVersterking, golfPad, heenEnWeer, isToon, klankPad, onweerKm, oorVeilig, schuifNaarHz, uitTop, versterkerPad, zelfdeKlank, zelfdeToon } from './apparaten-core';
+import { APP_CHAPTER, APP_LESSONS, BITS_GRENS, DAC_RIJ, KLANK_DOELEN, MEET_KEUZES, MEET_TONEN, MP3_DELEN, ONWEER_SECONDEN, OOR_GELUIDEN, STREAM_AANVOER, TOON_DOELEN, VERSTERKER } from './content/apparaten-lessen';
+import { DAC_WAARDEN, afgeplat, afronden, besteVersterking, dacGetal, dacVolt, golfPad, grootsteFout, haperingen, heenEnWeer, isToon, klankPad, kleinsteBits, kleinsteVoorraad, laagsteMeetsnelheid, onweerKm, oorVeilig, schuifNaarHz, stapjesPad, uitTop, vangtToon, versterkerPad, zelfdeKlank, zelfdeToon } from './apparaten-core';
 import { renderKijkLesson, type KijkSet, type Widget } from './pc';
 import { twoWayWidget } from './kijk-widgets';
 import { icon } from './icons';
@@ -177,9 +177,141 @@ const versterker: Widget = {
   },
 };
 
+/** Speel een toon van f hertz, afgerond op een aantal bits per meting, zodat je het gesis hoort. */
+function speelBits(f: number, bits: number): void {
+  const Ctx = window.AudioContext ?? (window as unknown as { webkitAudioContext?: typeof AudioContext }).webkitAudioContext;
+  if (!Ctx) return;
+  audio ??= new Ctx();
+  const ctx = audio, n = Math.round(ctx.sampleRate * 0.9), buf = ctx.createBuffer(1, n, ctx.sampleRate), data = buf.getChannelData(0);
+  for (let i = 0; i < n; i++) { const fade = Math.min(1, i / 800, (n - i) / 800); data[i] = 0.15 * fade * afronden(Math.sin((2 * Math.PI * f * i) / ctx.sampleRate), bits); }
+  const src = ctx.createBufferSource();
+  src.buffer = buf; src.connect(ctx.destination); src.start();
+}
+
+/** Les Meten op vaste tijden: kies de laagste meetsnelheid die de toon nog vangt. */
+const meetsnelheid: Widget = {
+  html: () => '<div data-scope></div><p class="pc-big" data-q role="status"></p><div class="row" data-opts role="group" aria-label="' + t('Meetsnelheid') + '"></div><p data-say role="status"></p>',
+  mount: (root, done) => {
+    let ronde = 0, keuze = 0;
+    const toon = () => MEET_TONEN[Math.min(ronde, MEET_TONEN.length - 1)];
+    const teken = () => {
+      // De tekening laat 2 milliseconden zien: de echte toon en de stippen waar je meet.
+      const f = toon(), ms = 0.002, pad = (fn: (x: number) => number) => Array.from({ length: 301 }, (_, i) => (i ? 'L' : 'M') + i + ' ' + (50 - 40 * fn((i / 300) * ms)).toFixed(1)).join('');
+      let stip = '';
+      if (keuze) {
+        const n = Math.floor(keuze * ms), pts: [number, number][] = [];
+        for (let k = 0; k <= n; k++) { const tt = k / keuze; pts.push([(tt / ms) * 300, 50 - 40 * Math.sin(2 * Math.PI * f * tt)]); }
+        stip = '<path d="' + pts.map(([x, y], i) => (i ? 'L' : 'M') + x.toFixed(1) + ' ' + y.toFixed(1)).join('') + '" class="mijn"/>' + pts.map(([x, y]) => '<circle cx="' + x.toFixed(1) + '" cy="' + y.toFixed(1) + '" r="4" class="punt"/>').join('');
+      }
+      root.querySelector('[data-scope]')!.innerHTML = svg('<path d="' + pad((x) => Math.sin(2 * Math.PI * f * x)) + '" class="doel"/>' + stip);
+    };
+    const draw = () => {
+      root.querySelector('[data-q]')!.innerHTML = ronde >= MEET_TONEN.length ? '' : t('Toon ') + (ronde + 1) + t(' van ') + MEET_TONEN.length + ': <b>' + num(toon()) + ' Hz</b>';
+      root.querySelector('[data-opts]')!.innerHTML = ronde >= MEET_TONEN.length ? '' : MEET_KEUZES.map((m) => '<button type="button" class="chip" data-m="' + m + '" aria-pressed="' + (m === keuze) + '">' + num(m) + t(' per seconde') + '</button>').join('');
+      teken();
+    };
+    root.querySelector<HTMLElement>('[data-opts]')!.onclick = (e) => {
+      const b = (e.target as HTMLElement).closest<HTMLElement>('[data-m]');
+      if (!b) return;
+      keuze = +b.dataset.m!;
+      const f = toon(), say = root.querySelector('[data-say]')!;
+      if (!vangtToon(keuze, f)) say.textContent = t('Te weinig: je meet minder dan twee keer per trilling. De stippen maken een andere, lagere golf.');
+      else if (keuze !== laagsteMeetsnelheid(f, MEET_KEUZES)) say.textContent = t('Dat vangt de toon, maar het kan met minder metingen.');
+      else {
+        ronde++; keuze = 0;
+        if (ronde >= MEET_TONEN.length) { say.textContent = t('Alle vier gevangen. Meet altijd meer dan twee keer zo vaak als de hoogste toon.'); done(); }
+        else say.textContent = t('Precies goed: meer dan twee keer per trilling. Hier is de volgende toon.');
+      }
+      draw();
+      root.querySelector<HTMLElement>('[data-m="' + b.dataset.m + '"]')?.focus();
+    };
+    draw();
+  },
+};
+
+/** Les Hoeveel bits per meting: zoek het kleinste aantal bits met een kleine fout. */
+const bitsPerMeting: Widget = {
+  html: () => '<div data-scope></div><label class="field pc-range"><span>' + t('Bits per meting') + ' <b data-bv></b> (<span data-sv></span> ' + t('stapjes') + ')</span><input type="range" min="1" max="8" step="1" value="2" data-b></label><div class="row">' + speelKnop() + '</div><p class="pc-big" data-say role="status"></p>',
+  mount: (root, done) => {
+    const b = root.querySelector<HTMLInputElement>('[data-b]')!, doel = kleinsteBits(BITS_GRENS);
+    const draw = () => {
+      const bits = +b.value, fout = grootsteFout(bits);
+      root.querySelector('[data-scope]')!.innerHTML = svg('<path d="' + golfPad(220, 4) + '" class="doel"/><path d="' + stapjesPad(bits) + '" class="mijn"/>');
+      root.querySelector('[data-bv]')!.textContent = String(bits); root.querySelector('[data-sv]')!.textContent = num(2 ** bits);
+      root.querySelector('[data-say]')!.textContent = t('Grootste fout: ') + num(fout * 100, 1) + t(' procent van de uitslag.') + ' ' + (fout >= BITS_GRENS ? t('Nog te grof: dat hoor je als gesis.') : bits === doel ? t('Kleiner dan 5 procent, met zo weinig mogelijk bits.') : t('Klein genoeg, maar het kan met minder bits.'));
+      if (bits === doel) done();
+    };
+    b.oninput = draw;
+    root.querySelector<HTMLElement>('[data-play]')!.onclick = () => speelBits(220, +b.value);
+    draw();
+  },
+};
+
+/** Les Getallen terug naar geluid: zet de schakelaars voor elk getal en bouw zo het trapje. */
+const dacTrap: Widget = {
+  html: () => '<div data-scope></div><p class="pc-big" data-q role="status"></p><div class="row" data-sw role="group" aria-label="' + t('Schakelaars') + '"></div><p data-say role="status"></p>',
+  mount: (root, done) => {
+    const aan = [false, false, false, false];
+    let stap = 0;
+    const draw = () => {
+      const w = 300 / DAC_RIJ.length, y = (g: number) => (110 - (g / 15) * 100).toFixed(1);
+      const trap = DAC_RIJ.slice(0, stap).map((g, i) => '<rect x="' + (i * w + 2).toFixed(1) + '" y="' + y(g) + '" width="' + (w - 4).toFixed(1) + '" height="' + (110 - +y(g)).toFixed(1) + '" class="trede"/>').join('');
+      const nu = stap < DAC_RIJ.length ? '<rect x="' + (stap * w + 2).toFixed(1) + '" y="' + y(dacGetal(aan)) + '" width="' + (w - 4).toFixed(1) + '" height="' + (110 - +y(dacGetal(aan))).toFixed(1) + '" class="trede nu"/><path d="M' + (stap * w).toFixed(1) + ' ' + y(DAC_RIJ[stap]) + 'h' + w.toFixed(1) + '" class="doel"/>' : '';
+      root.querySelector('[data-scope]')!.innerHTML = '<svg class="app-scope" viewBox="0 0 300 120" aria-hidden="true">' + trap + nu + '</svg>';
+      root.querySelector('[data-q]')!.innerHTML = stap < DAC_RIJ.length ? t('Stapje ') + (stap + 1) + t(' van ') + DAC_RIJ.length + t(': maak het getal ') + '<b>' + DAC_RIJ[stap] + '</b>' : '';
+      root.querySelector('[data-sw]')!.innerHTML = stap < DAC_RIJ.length ? DAC_WAARDEN.map((v, i) => '<button type="button" class="chip app-sw" data-i="' + i + '" aria-pressed="' + aan[i] + '"><span class="app-knop" aria-hidden="true"></span>' + v + '</button>').join('') : '';
+    };
+    root.querySelector<HTMLElement>('[data-sw]')!.onclick = (e) => {
+      const b = (e.target as HTMLElement).closest<HTMLElement>('[data-i]');
+      if (!b || stap >= DAC_RIJ.length) return;
+      const i = +b.dataset.i!;
+      aan[i] = !aan[i];
+      const g = dacGetal(aan), say = root.querySelector('[data-say]')!;
+      if (g === DAC_RIJ[stap]) {
+        stap++; aan.fill(false);
+        say.textContent = stap >= DAC_RIJ.length ? t('Klaar: vijf stapjes, en samen lijken ze op een golf. Een filter strijkt de hoekjes glad.') : t('Goed: ') + g + t(' wordt ') + num(dacVolt(g), 2) + t(' volt. Volgend stapje.');
+        if (stap >= DAC_RIJ.length) done();
+      } else say.textContent = t('Nu: ') + g + ' = ' + num(dacVolt(g), 2) + t(' volt.');
+      draw();
+      root.querySelector<HTMLElement>('[data-i="' + i + '"]')?.focus();
+    };
+    draw();
+  },
+};
+
+/** Les Weglaten wat je niet hoort: wat kan een MP3 weglaten? */
+const mp3 = twoWayWidget(MP3_DELEN.map((d) => ({ what: d.what, yes: d.weg })), ['x', () => t('Kan weg')], ['check', () => t('Bewaren')], () => t('Alles goed. Wat je niet hoort of wat verborgen is, hoeft niet in het bestand.'));
+
+/** Les Muziek streamen: kies de kleinste voorraad waarmee de muziek nooit stilvalt. */
+const buffer: Widget = {
+  html: () => '<div data-scope></div><label class="field pc-range"><span>' + t('Voorraad vooruit') + ' <b data-vv></b> ' + t('seconden') + '</span><input type="range" min="0" max="8" step="1" value="0" data-v></label><p class="pc-big" data-say role="status"></p>',
+  mount: (root, done) => {
+    const v = root.querySelector<HTMLInputElement>('[data-v]')!, beste = kleinsteVoorraad(STREAM_AANVOER);
+    const draw = () => {
+      const start = +v.value, w = 300 / STREAM_AANVOER.length;
+      let voorraad = start;
+      const kolom = STREAM_AANVOER.map((a, i) => {
+        voorraad += a;
+        const speelt = voorraad >= 1;
+        if (speelt) voorraad -= 1;
+        const x = i * w;
+        return '<rect x="' + (x + 2).toFixed(1) + '" y="' + (40 - a * 14) + '" width="' + (w - 4).toFixed(1) + '" height="' + a * 14 + '" class="trede"/>' +
+          '<rect x="' + (x + 2).toFixed(1) + '" y="' + (112 - Math.min(voorraad, 8) * 6).toFixed(1) + '" width="' + (w - 4).toFixed(1) + '" height="' + (Math.min(voorraad, 8) * 6).toFixed(1) + '" class="voorraad"/>' +
+          '<circle cx="' + (x + w / 2).toFixed(1) + '" cy="56" r="5" class="' + (speelt ? 'speelt' : 'stil') + '"/>';
+      }).join('');
+      root.querySelector('[data-scope]')!.innerHTML = '<svg class="app-scope" viewBox="0 0 300 120" aria-hidden="true"><path d="M0 40H300M0 112H300" class="as"/>' + kolom + '<text x="4" y="12" class="lab">' + t('binnen') + '</text><text x="4" y="78" class="lab">' + t('voorraad') + '</text></svg>';
+      root.querySelector('[data-vv]')!.textContent = String(start);
+      const stil = haperingen(STREAM_AANVOER, start), say = root.querySelector('[data-say]')!;
+      say.textContent = (stil ? t('De muziek valt ') + stil + t(' keer stil.') : t('De muziek speelt door.')) + ' ' + t('Je wacht bij het begin ') + num(start / 2, 1) + t(' seconden.') + (start === beste ? ' ' + t('Zo kort mogelijk wachten, en toch geen stilte.') : !stil ? ' ' + t('Het kan met minder voorraad.') : '');
+      if (start === beste) done();
+    };
+    v.oninput = draw; draw();
+  },
+};
+
 const APP_SET: KijkSet = {
-  lessons: APP_LESSONS, chapter: APP_CHAPTER, home: '#pad-apparaten', widgets: { onweer, toon, oorVeilig: oorVeiligW, spreekspoel, knipperToon, klankkleur, versterker },
+  lessons: APP_LESSONS, chapter: APP_CHAPTER, home: '#pad-apparaten', widgets: { onweer, toon, oorVeilig: oorVeiligW, spreekspoel, knipperToon, klankkleur, versterker, meetsnelheid, bitsPerMeting, dacTrap, mp3, buffer },
   cover: () => '',
-  end: t('Je weet nu hoe geluid ontstaat, hoe je oor het hoort en hoe een luidspreker, een toon en een versterker werken.'),
+  end: t('Je weet nu hoe geluid ontstaat, hoe het getallen wordt en hoe die getallen weer muziek worden in je oor.'),
 };
 export const renderAppLesson = (slug: string): void => renderKijkLesson(APP_SET, slug);

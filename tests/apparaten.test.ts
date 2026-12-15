@@ -1,8 +1,8 @@
 import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
-import { APP_CHAPTER_ID, APP_LESSONS, APP_PARTS, KLANK_DOELEN, OOR_GELUIDEN, ONWEER_SECONDEN, TOON_DOELEN, VERSTERKER } from '../src/content/apparaten-lessen';
+import { APP_CHAPTER_ID, APP_LESSONS, APP_PARTS, BITS_GRENS, DAC_RIJ, MEET_KEUZES, MEET_TONEN, MP3_DELEN, STREAM_AANVOER, KLANK_DOELEN, OOR_GELUIDEN, ONWEER_SECONDEN, TOON_DOELEN, VERSTERKER } from '../src/content/apparaten-lessen';
 import { PAD_VERHAAL_IDS } from '../src/content/pad-verhaal';
-import { besteVersterking, afgeplat, isToon, onweerKm, oorVeilig, schuifNaarHz, uitTop, veiligeUren, zelfdeKlank, zelfdeToon } from '../src/apparaten-core';
+import { DAC_WAARDEN, dacGetal, dacVolt, grootsteFout, haperingen, kleinsteBits, kleinsteVoorraad, laagsteMeetsnelheid, vangtToon, afronden, besteVersterking, afgeplat, isToon, onweerKm, oorVeilig, schuifNaarHz, uitTop, veiligeUren, zelfdeKlank, zelfdeToon } from '../src/apparaten-core';
 import { PATHS } from '../src/paths';
 
 describe('pad Hoe apparaten werken', () => {
@@ -60,5 +60,25 @@ describe('pad Hoe apparaten werken', () => {
     expect(afgeplat(VERSTERKER.in, v, VERSTERKER.voeding)).toBe(false);
     expect(afgeplat(VERSTERKER.in, v + 1, VERSTERKER.voeding)).toBe(true);
     expect(uitTop(VERSTERKER.in, 30, VERSTERKER.voeding)).toBe(VERSTERKER.voeding);
+  });
+
+  it('rekent geluid als getallen goed uit', () => {
+    expect(vangtToon(8000, 4000)).toBe(false);
+    expect(vangtToon(44100, 20000)).toBe(true);
+    expect(MEET_TONEN.map((f) => laagsteMeetsnelheid(f, MEET_KEUZES))).toEqual([4000, 8000, 16000, 44100]);
+    expect(afronden(1, 3)).toBe(1);
+    expect(afronden(-1, 3)).toBe(-1);
+    expect(afronden(0.1, 1)).toBe(1);
+    expect(grootsteFout(4)).toBeCloseTo(1 / 15);
+    expect(kleinsteBits(BITS_GRENS)).toBe(5);
+    for (let x = -1; x <= 1; x += 0.01) expect(Math.abs(afronden(x, 5) - x)).toBeLessThanOrEqual(grootsteFout(5) + 1e-9);
+    expect(dacGetal([true, false, true, false])).toBe(10);
+    expect(dacVolt(15)).toBe(5);
+    for (const g of DAC_RIJ) expect(g).toBeLessThanOrEqual(DAC_WAARDEN.reduce((a, b) => a + b, 0));
+    expect(haperingen(STREAM_AANVOER, 0)).toBeGreaterThan(0);
+    expect(kleinsteVoorraad(STREAM_AANVOER)).toBe(4);
+    expect(haperingen(STREAM_AANVOER, 4)).toBe(0);
+    expect(haperingen(STREAM_AANVOER, 3)).toBeGreaterThan(0);
+    expect(MP3_DELEN.some((d) => d.weg) && MP3_DELEN.some((d) => !d.weg)).toBe(true);
   });
 });
