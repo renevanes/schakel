@@ -1,5 +1,12 @@
 [
   {
+    "version": "0.234",
+    "date": "2026-12-15",
+    "changes": [
+      "Paden zoals Hoe AI werkt, Pc samenstellen, Netwerk en Sensoren gaan er niet meer van uit dat je eerst de computer van Computer bouwen hebt gemaakt."
+    ]
+  },
+  {
     "version": "0.233",
     "date": "2026-12-15",
     "changes": [
