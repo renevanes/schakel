@@ -1,5 +1,12 @@
 [
   {
+    "version": "0.261",
+    "date": "2026-12-15",
+    "changes": [
+      "Netwerk en veiligheid heeft een nieuw deel Het internet van binnen (glasvezel, zeekabels, zendmasten, bellen, satellieten, datacenters, koelen en de cloud) en een les Hoe een website werkt."
+    ]
+  },
+  {
     "version": "0.260",
     "date": "2026-12-15",
     "changes": [
