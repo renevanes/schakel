@@ -23,7 +23,7 @@ export const lessons2: Record<string, LessonText> = {
     },
     predict: { q: 'The lamp is on. At the top of the stairs you flip the switch. What happens?', opts: ['The lamp goes out', 'The lamp stays on', 'That only works downstairs', "The light blinks briefly and then stays on"], why: 'Every time you flip one switch, the lamp changes. The gatekeeper only looks at whether the two switches are in different positions.' },
     steps: [
-      ['Press the [[block|chip]] <b>74HC86</b> across the center gap with leg 1 in <b>e3</b>. Notch toward row 1.', 'This block (chip) holds four gatekeepers that check whether two inputs differ from each other.', 'With the block from the previous lesson the lamp is only on when both switches are on. Then you cannot switch it off upstairs anymore.'],
+      ['Press the [[block|chip]] <b>74HC86</b> across the center gap with leg 1 in <b>e3</b>. Notch toward row 1.', 'This block (chip) holds four gatekeepers that check whether two inputs differ from each other.', 'With the block from The secret lock the lamp is only on when both switches are on. Then you cannot switch it off upstairs anymore.'],
       ['Give the block power. At the bottom, connect the two <b>plus rows</b>. A wire from plus on the right to <b>j3</b> and from <b>a9</b> to the <b>minus row</b>.', ...BLOCK_POWER],
       ['The switch downstairs is a wire in <b>a3</b>, the one upstairs a wire in <b>a4</b>. The other end goes in the <b>minus row</b> or the <b>plus row</b>.', 'Each wire is a switch with two positions: in the minus row is off, in the plus row is on.', 'A wire that dangles loose gives no clear yes or no. The lamp then switches on and off at random.'],
       ['[[1k brake|r1k]] from <b>b5</b> to <b>b10</b>. The light goes with the long leg in <b>a10</b> and the short one in the <b>minus row</b>.', 'The lamp (LED) on the output, with a brake (resistor) that protects the lamp and the block.', 'Without a brake the lamp asks for more current than the block is allowed to give.'],
@@ -117,7 +117,7 @@ export const lessons2: Record<string, LessonText> = {
     },
     predict: { q: 'You set A to 5 and B to 6. Which lights are on?', opts: ['The lights of 8, 2 and 1', 'The lights of 4 and 1', 'Only the light of 16', "The lights for 4 and 2: only B counts"], why: '5 + 6 = 11, and 11 = 8 + 2 + 1.' },
     steps: [
-      ['Press the [[block|chip]] <b>74HC283</b> across the center gap with leg 1 in <b>e8</b>. Notch toward row 1.', 'This block (chip) holds four adders side by side. Each one adds two bits, like in the previous lesson, and also takes along what its neighbor carried.', 'Without this block you would need at least five separate blocks and dozens of wires.'],
+      ['Press the [[block|chip]] <b>74HC283</b> across the center gap with leg 1 in <b>e8</b>. Notch toward row 1.', 'This block (chip) holds four adders side by side. Each one adds two bits, like in Adding with lights, and also takes along what its neighbor carried.', 'Without this block you would need at least five separate blocks and dozens of wires.'],
       ['At the bottom, connect the left and right <b>plus row</b> and the left and right <b>minus row</b>. A wire from plus on the right to <b>j8</b>. Wires from <b>a15</b> and <b>a14</b> to minus on the left.', 'The block gets power on both sides. The wire on a14 says: nothing to carry beforehand.', 'Without the wire on a14 the calculator sometimes just adds 1 extra.'],
       ['Number A: four wires in <b>a12</b> (value 1), <b>a10</b> (2), <b>j10</b> (4) and <b>j12</b> (8). The other end in minus for 0, in plus for 1.', 'Four wires together make number A. Each wire has its own value: 1, 2, 4 and 8.', 'A wire that dangles loose turns A into a random number.'],
       ['Number B: four wires in <b>a13</b> (value 1), <b>a9</b> (2), <b>j9</b> (4) and <b>j13</b> (8).', 'Four wires together make number B, with the same values.', 'A wire that dangles loose turns B into a random number.'],
@@ -251,7 +251,7 @@ export const lessons2: Record<string, LessonText> = {
     ],
     deeper: [
       ['Boxes side by side', 'This block holds two boxes; you use one. A row of boxes that store a number together is called a register. The memory of your phone consists of billions of boxes.'],
-      ['On the edge', 'The box takes over D on the rising edge of the clock: the change from 0 to 1. If you connect the ticker from the previous lesson to pin 3 instead of the button, the box stores again at every tick.'],
+      ['On the edge', 'The box takes over D on the rising edge of the clock: the change from 0 to 1. If you connect the ticker from The ticker to pin 3 instead of the button, the box stores again at every tick.'],
       ['Pinout of the 74HC74', 'Left side from top to bottom: 1 clear, 2 D, 3 clock, 4 set, 5 Q, 6 Q inverted, 7 minus. The second box is on the right, with plus on pin 14. Clear and set respond to a 0; that is why they are fixed at plus here.'],
       ['For the real builder', 'A push button bounces: it makes contact several times within a few milliseconds. Here that is harmless, because the box then stores the same choice a few times.'],
     ],

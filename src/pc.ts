@@ -1,5 +1,5 @@
 import { coverDescription } from './computer-cover';
-import { kijkEstimate, kijkOf, lessonLabel, pathOf } from './paths';
+import { kijkEstimate, kijkOf, lessonHome, lessonLabel, pathOf } from './paths';
 import { jumpToLessonItem, readLessonAddress, stepIndex, stepKey, useLessonLinks } from './lesson-links';
 import { artTeaser, mountArtTeaser } from './lesson-teaser';
 /**
@@ -249,7 +249,7 @@ export function renderKijkLesson(set: KijkSet, slug: string): void {
   const found = set.lessons.find((x) => x.slug === slug);
   if (!found) { location.replace(set.home); return; }
   const L = found;
-  const i = set.lessons.indexOf(L), next = set.lessons[i + 1], home = set.home;
+  const i = set.lessons.indexOf(L), next = set.lessons[i + 1], home = lessonHome(C, L.slug, set.home);
   const built = L.built ? C.lessons.find((l) => l.slug === L.built!.slug) : undefined;
   const chapter = kijkOf(L.slug);
   const computer = !!chapter && !!pathOf('computer')?.chapters.includes(chapter.id);

@@ -100,7 +100,7 @@ export const DIEP_LESSONS: PcLesson[] = [
         ['Laat 15 cm draad vrij en wikkel de rest strak om de spijker, laag over laag, steeds dezelfde kant op. Laat weer 15 cm vrij.', 'Leave 15 cm of wire free and wind the rest tightly around the nail, layer over layer, always in the same direction. Leave 15 cm free again.'],
         ['Schuur van beide uiteinden 1 cm de lak af, tot het koper glanst.', 'Sand 1 cm of the lacquer off both ends, until the copper shines.'],
         ['Maak een rondje: batterijen, drukknop en spoel. Druk even op de knop en houd de spijker bij een paperclip.', 'Make a loop: batteries, push button and coil. Press the button briefly and hold the nail near a paperclip.'],
-        ['Zet de spijker onder je paperclipschakelaar uit de vorige les. Druk op de knop: de clip klapt naar de punaise en het lampje gaat aan.', 'Put the nail under your paperclip switch from the previous lesson. Press the button: the clip snaps to the pin and the light comes on.'],
+        ['Zet de spijker onder je paperclipschakelaar uit Een schakelaar van een paperclip. Druk op de knop: de clip klapt naar de punaise en het lampje gaat aan.', 'Put the nail under your paperclip switch from A switch made of a paperclip. Press the button: the clip snaps to the pin and the light comes on.'],
       ],
       safe: ['Gebruik batterijen, niet de USB van een laptop of telefoon. De spoel trekt veel stroom: druk alleen kort en laat los als de draad warm wordt. Laat nooit een batterij aangesloten zonder knop.', 'Use batteries, not the USB of a laptop or phone. The coil draws a lot of current: press only briefly and let go if the wire gets warm. Never leave a battery connected without a button.'],
     },
