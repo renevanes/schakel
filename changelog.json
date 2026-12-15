@@ -1,5 +1,12 @@
 [
   {
+    "version": "0.257",
+    "date": "2026-12-15",
+    "changes": [
+      "Het pad Hoe apparaten werken heeft een nieuw deel Apparaten in huis: magnetron, inductiekoken, koelkast en warmtepomp, wasmachine en afstandsbediening, met een proefje bij elke les."
+    ]
+  },
+  {
     "version": "0.256",
     "date": "2026-12-15",
     "changes": [
