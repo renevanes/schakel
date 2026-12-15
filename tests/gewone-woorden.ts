@@ -6,6 +6,9 @@
 
 /** Gewone woorden: gewoon Nederlands of Engels, of een samenstelling van woorden die al uitgelegd zijn. Kleine letters. */
 export const GEWOON: string[] = [
+  /* Hoe apparaten werken, deel Radio (15 dec 2026). */
+  'trickier', 'tussenfrequentie', 'verbranden', 'verdraagt', 'verdrinkt', 'vergunning', 'versterkingsregeling', 'wanting', 'weerkaatsing', 'weersatellieten', 'weggedrukt', 'wereldwijd', 'worldwide', 'zendamateurs', 'zendantenne', 'zendkracht', 'zendmasten', 'zijband', 'zijbanden',
+  'Verkeersinformatie', 'aanlevert', 'aantrekken', 'afterglow', 'aim', 'amateurs', 'aviation', 'batterijradio', 'beurshandelaren', 'borders', 'charged', 'collapses', 'constellatie', 'constellation', 'dampens', 'decimeter', 'decimetres', 'disaster', 'draadring', 'draaggolfjes', 'draaicondensator', 'drowns', 'drukke', 'extremely', 'fijn', 'filtert', 'fishing', 'gevoeliger', 'heen-en-weerstroom', 'heuvels', 'hills', 'him', 'hulpdiensten', 'hulpdraaggolf', 'inzakt', 'ionosfeer', 'ionosphere', 'klotsen', 'kwaliteitsfactor', 'ladingsruimte', 'lampposts', 'listener', 'listeners', 'logarithmic', 'logaritmische', 'luchtvaart', 'luisteraar', 'luisteraars', 'magneetveld', 'malen', 'masten', 'masts', 'meedraagt', 'molecule', 'molecuul', 'mono', 'monoradio', 'nagloeien', 'navigatiesysteem', 'noodverkeer', 'oerknal', 'ontvangstantenne', 'opneemt', 'overlap', 'plots', 'prefers', 'quietest', 'radiosignaal', 'rampen', 'richten', 'robotwagen', 'rustigste', 'sideband', 'sidebands', 'signaal-ruisverhouding', 'sloshing', 'stereoradio', 'terugspeelt', 'tienduizend', 'tientjes', 'tolerates', 'traders', 'transmitting',
   /* Hoe apparaten werken, deel Geluid als getallen (15 dec 2026). */
   'Muziekdiensten', 'Studios', 'Videobellen', 'afspelen', 'awkward', 'belasten', 'controlebits', 'conversions', 'creep', 'earbuds', 'editing', 'fiftieth', 'filmcamera', 'fluistering', 'galmpje', 'gladstrijken', 'hoorbaar', 'impure', 'inpakt', 'jet', 'kras', 'landline', 'meekomt', 'multiples', 'muziekdiensten', 'omzettingen', 'onhandig', 'onzuiver', 'opknippen', 'opnemen', 'ronddraait', 'rung', 'slight', 'slowness', 'smear', 'spaken', 'spokes', 'straaljager', 'teruggedraaid', 'terugkrijgt', 'traagheid', 'trede', 'tussenstapjes', 'uitpakt', 'veelvouden', 'vertragen', 'vijftigste', 'weggooit', 'weglaat', 'wegsnijdt',
   /* Waar de computer heen gaat, niveauteksten (15 dec 2026). */
@@ -121,6 +124,7 @@ export const GEWOON: string[] = [
  * Die leggen niets uit en hoeven dus geen begrip te zijn.
  */
 export const NAMEN: string[] = [
+  'Maxwell', 'Clerk', 'James', 'Heinrich', 'Noorwegen', 'Norway',
   'QuTech', 'TNO', 'Hadamard', 'Hadamard-poort', 'Nvidia', 'Peter', 'Shor', 'Trumpf', 'Zeiss', 'Duitsland', 'Germany',
   'CD',
   'ARPANET', 'ARRA', 'CERN', 'II', 'MSX', 'P2000', 'PET', 'RISC', 'ROM', 'SoC', 'TV', 'URL', 'Bob', 'Cerf', 'Dijkstra', 'Edsger', 'Kahn', 'Steve', 'Vint', 'Wozniak', 

@@ -3,10 +3,10 @@
  * Teksten en gegevens staan in content/apparaten-lessen.ts, de rekenregels in apparaten-core.ts.
  * Geluid maken gebeurt met de geluidskaart van de browser zelf (Web Audio): niets van buiten, werkt ook zonder internet.
  */
-import { APP_CHAPTER, APP_LESSONS, BITS_GRENS, DAC_RIJ, KLANK_DOELEN, MEET_KEUZES, MEET_TONEN, MP3_DELEN, ONWEER_SECONDEN, OOR_GELUIDEN, STREAM_AANVOER, TOON_DOELEN, VERSTERKER } from './content/apparaten-lessen';
-import { DAC_WAARDEN, afgeplat, afronden, besteVersterking, dacGetal, dacVolt, golfPad, grootsteFout, haperingen, heenEnWeer, isToon, klankPad, kleinsteBits, kleinsteVoorraad, laagsteMeetsnelheid, onweerKm, oorVeilig, schuifNaarHz, stapjesPad, uitTop, vangtToon, versterkerPad, zelfdeKlank, zelfdeToon } from './apparaten-core';
+import { AFSTEM_SPOEL, AFSTEM_ZENDERS, AMFM_RONDES, ANTENNE_GOLVEN, ANTENNE_KEUZES, HOOG_LAAG, KLIF_KM, LUCHT_GOLVEN, ONTVANGER_BLOKKEN, APP_CHAPTER, APP_LESSONS, BITS_GRENS, DAC_RIJ, KLANK_DOELEN, MEET_KEUZES, MEET_TONEN, MP3_DELEN, ONWEER_SECONDEN, OOR_GELUIDEN, STREAM_AANVOER, TOON_DOELEN, VERSTERKER } from './content/apparaten-lessen';
+import { DAC_WAARDEN, afstemFreq, antenneLengte, digitaalKwaliteit, fmKwaliteit, gevonden, modulatiePad, ontvangst, afgeplat, afronden, besteVersterking, dacGetal, dacVolt, golfPad, grootsteFout, haperingen, heenEnWeer, isToon, klankPad, kleinsteBits, kleinsteVoorraad, laagsteMeetsnelheid, onweerKm, oorVeilig, schuifNaarHz, stapjesPad, uitTop, vangtToon, versterkerPad, zelfdeKlank, zelfdeToon } from './apparaten-core';
 import { renderKijkLesson, type KijkSet, type Widget } from './pc';
-import { twoWayWidget } from './kijk-widgets';
+import { orderWidget, twoWayWidget } from './kijk-widgets';
 import { icon } from './icons';
 import { lang, t } from './i18n';
 import './apparaten.css';
@@ -309,9 +309,112 @@ const buffer: Widget = {
   },
 };
 
+/** Lengte in meter als leesbare tekst. */
+const lengte = (m: number): string => m >= 1000 ? num(m / 1000) + ' km' : m >= 1 ? num(m, 1) + ' m' : num(m * 100, 1) + ' cm';
+/** Frequentie in hertz als leesbare tekst. */
+const hz = (f: number): string => f >= 1e9 ? num(f / 1e9, 1) + ' GHz' : f >= 1e6 ? num(f / 1e6) + ' MHz' : f >= 1e3 ? num(f / 1e3) + ' kHz' : num(f) + ' Hz';
+
+/** Les Golven zonder lucht: welke golven hebben lucht nodig? */
+const luchtNodig = twoWayWidget(LUCHT_GOLVEN.map((g) => ({ what: g.what, yes: g.lucht })), ['speak', () => t('Lucht nodig')], ['x', () => t('Geen lucht')], () => t('Alles goed. Geluid duwt lucht; radio, licht en wifi duwen zichzelf vooruit.'));
+
+/** Les Zender en draaggolf: kies de antenne van een halve golf. */
+const antenne: Widget = {
+  html: () => '<p class="pc-big" data-q role="status"></p><div class="row" data-opts role="group" aria-label="' + t('Lengte van de antenne') + '"></div><p data-say role="status"></p>',
+  mount: (root, done) => {
+    let ronde = 0;
+    const draw = () => {
+      const f = ANTENNE_GOLVEN[ronde];
+      root.querySelector('[data-q]')!.innerHTML = ronde >= ANTENNE_GOLVEN.length ? '' : t('Golf ') + (ronde + 1) + t(' van ') + ANTENNE_GOLVEN.length + ': <b>' + hz(f) + '</b>' + t(', golflengte ') + lengte(2 * antenneLengte(f));
+      root.querySelector('[data-opts]')!.innerHTML = ronde >= ANTENNE_GOLVEN.length ? '' : ANTENNE_KEUZES.map((m) => '<button type="button" class="chip" data-m="' + m + '">' + lengte(m) + '</button>').join('');
+    };
+    root.querySelector<HTMLElement>('[data-opts]')!.onclick = (e) => {
+      const b = (e.target as HTMLElement).closest<HTMLElement>('[data-m]');
+      if (!b) return;
+      const f = ANTENNE_GOLVEN[ronde], goed = Math.abs(+b.dataset.m! - antenneLengte(f)) < 1e-6, say = root.querySelector('[data-say]')!;
+      if (!goed) { say.textContent = t('Niet de helft van de golflengte. Deel de golflengte door twee.'); return; }
+      ronde++;
+      if (ronde >= ANTENNE_GOLVEN.length) { say.textContent = t('Alle vier goed. Een toon van 1000 hertz zou een antenne van 150 kilometer vragen; een draaggolf maakt hem kort.'); done(); }
+      else say.textContent = f < 1e5 ? t('Klopt: 150 kilometer. Zo’n antenne kan niemand bouwen.') : t('Klopt: een halve golf.');
+      draw();
+    };
+    draw();
+  },
+};
+
+/** Les AM en FM: herken de soort aan de vorm van de golf. */
+const amFm: Widget = {
+  html: () => '<div data-scope></div><p class="pc-big" data-q role="status"></p><div class="row" role="group" aria-label="' + t('AM of FM') + '"><button type="button" class="btn" data-k="AM">' + t('AM: grootte') + '</button><button type="button" class="btn" data-k="FM">' + t('FM: tempo') + '</button></div><p data-say role="status"></p>',
+  mount: (root, done) => {
+    let ronde = 0;
+    const draw = () => {
+      const soort = AMFM_RONDES[Math.min(ronde, AMFM_RONDES.length - 1)];
+      root.querySelector('[data-scope]')!.innerHTML = svg('<path d="' + modulatiePad(soort, 300, 100, 22 + ronde * 3, 1 + (ronde % 2)) + '" class="mijn"/>');
+      root.querySelector('[data-q]')!.textContent = ronde >= AMFM_RONDES.length ? '' : t('Golf ') + (ronde + 1) + t(' van ') + AMFM_RONDES.length;
+    };
+    root.querySelectorAll<HTMLElement>('[data-k]').forEach((b) => { b.onclick = () => {
+      if (ronde >= AMFM_RONDES.length) return;
+      const say = root.querySelector('[data-say]')!;
+      if (b.dataset.k !== AMFM_RONDES[ronde]) { say.textContent = AMFM_RONDES[ronde] === 'AM' ? t('Kijk naar de toppen: liggen ze steeds even ver uit elkaar? Dan verandert alleen de grootte.') : t('Kijk naar de toppen: zijn ze steeds even groot? Dan verandert alleen het tempo.'); return; }
+      ronde++;
+      if (ronde >= AMFM_RONDES.length) { say.textContent = t('Alle vier goed. AM volgt het geluid met de grootte, FM met het tempo.'); done(); }
+      else say.textContent = t('Goed. Volgende golf.');
+      draw();
+    }; });
+    draw();
+  },
+};
+
+/** Les Afstemmen: draai aan de condensator en zoek de zenders. */
+const afstemmen: Widget = {
+  html: () => '<div class="app-band" data-band></div><label class="field pc-range"><span>' + t('Condensator') + ' <b data-cv></b> pF · <b data-fv></b> MHz</span><input type="range" min="20" max="34" step="0.05" value="30" data-c></label><p class="pc-big" data-say role="status"></p>',
+  mount: (root, done) => {
+    const c = root.querySelector<HTMLInputElement>('[data-c]')!, gevondenZenders = new Set<number>();
+    const draw = () => {
+      const f = afstemFreq(AFSTEM_SPOEL, +c.value), sterk = Math.max(...AFSTEM_ZENDERS.map((z) => ontvangst(f, z)));
+      AFSTEM_ZENDERS.forEach((z, i) => { if (gevonden(f, z)) gevondenZenders.add(i); });
+      const x = (v: number) => (((v - 87.5) / 20.5) * 280 + 10).toFixed(1);
+      root.querySelector('[data-band]')!.innerHTML = '<svg class="app-scope" viewBox="0 0 300 70" aria-hidden="true"><path d="M10 50H290" class="as"/>' +
+        AFSTEM_ZENDERS.map((z, i) => '<path d="M' + x(z) + ' 50V30" class="' + (gevondenZenders.has(i) ? 'mijn' : 'doel') + '"/>').join('') +
+        '<path d="M' + x(Math.min(108, Math.max(87.5, f))) + ' 12V58" class="naald"/><text x="10" y="66" class="lab">87,5</text><text x="290" y="66" class="lab" text-anchor="end">108</text>' +
+        '<rect x="10" y="4" width="' + (sterk * 120).toFixed(1) + '" height="6" rx="3" class="sterkte"/></svg>';
+      root.querySelector('[data-cv]')!.textContent = num(+c.value, 2); root.querySelector('[data-fv]')!.textContent = num(f, 1);
+      const say = root.querySelector('[data-say]')!;
+      say.textContent = gevondenZenders.size >= AFSTEM_ZENDERS.length ? t('Alle drie gevonden. Een grotere condensator geeft een lagere zender.') :
+        (AFSTEM_ZENDERS.some((z) => gevonden(f, z)) ? t('Zender gevonden! ') : sterk > 0.2 ? t('Je hoort iets, draai nog een klein beetje. ') : t('Geruis. ')) + gevondenZenders.size + t(' van ') + AFSTEM_ZENDERS.length + t(' gevonden.');
+      if (gevondenZenders.size >= AFSTEM_ZENDERS.length) done();
+    };
+    c.oninput = draw; draw();
+  },
+};
+
+/** Les De ontvanger: zet de blokken in de goede volgorde. */
+const ontvangerKeten = orderWidget(ONTVANGER_BLOKKEN, [3, 0, 5, 1, 4, 2], () => t('Goed: zo loopt een radiogolf door elke ontvanger, van antenne tot luidspreker.'));
+
+/** Les Digitale radio: rijd weg van de zender en vergelijk FM met digitaal. */
+const klif: Widget = {
+  html: () => '<div data-scope></div><label class="field pc-range"><span>' + t('Afstand tot de zender') + ' <b data-kv></b> km</span><input type="range" min="0" max="60" step="1" value="10" data-k></label><p class="pc-big" data-say role="status"></p>',
+  mount: (root, done) => {
+    const k = root.querySelector<HTMLInputElement>('[data-k]')!;
+    const draw = () => {
+      const km = +k.value, fm = fmKwaliteit(km), dig = digitaalKwaliteit(km, KLIF_KM), x = (v: number) => (10 + (v / 60) * 280).toFixed(1);
+      let fmLijn = '', digLijn = '';
+      for (let v = 0; v <= 60; v++) { fmLijn += (v ? 'L' : 'M') + x(v) + ' ' + (100 - fmKwaliteit(v) * 70).toFixed(1); digLijn += (v ? 'L' : 'M') + x(v) + ' ' + (100 - digitaalKwaliteit(v, KLIF_KM) * 70).toFixed(1); }
+      root.querySelector('[data-scope]')!.innerHTML = '<svg class="app-scope" viewBox="0 0 300 120" aria-hidden="true"><path d="M10 100H290" class="as"/><path d="' + fmLijn + '" class="doel"/><path d="' + digLijn + '" class="mijn"/>' +
+        '<path d="M' + x(km) + ' 20V108" class="naald"/><text x="14" y="14" class="lab">' + t('helder') + '</text><text x="120" y="26" class="lab">' + t('digitaal') + '</text><text x="200" y="80" class="lab">FM</text><text x="14" y="114" class="lab">' + t('weg') + '</text></svg>';
+      root.querySelector('[data-kv]')!.textContent = String(km);
+      root.querySelector('[data-say]')!.textContent = t('FM: ') + (fm > 0.7 ? t('helder') : fm > 0.3 ? t('met geruis') : fm > 0 ? t('bijna alleen geruis') : t('weg')) + '. ' + t('Digitaal: ') + (dig ? t('helder') : t('weg')) + '.' + (km === KLIF_KM ? ' ' + t('Hier valt de digitale radio in één keer weg: de klif.') : '');
+      if (km === KLIF_KM) done();
+    };
+    k.oninput = draw; draw();
+  },
+};
+
+/** Les Wifi, bluetooth en 5G: hoog of laag? */
+const hoogLaag = twoWayWidget(HOOG_LAAG.map((x) => ({ what: x.what, yes: x.hoog })), ['up', () => t('Hoog')], ['down', () => t('Laag')], () => t('Alles goed. Laag gaat ver en door muren, hoog draagt veel bits dichtbij.'));
+
 const APP_SET: KijkSet = {
-  lessons: APP_LESSONS, chapter: APP_CHAPTER, home: '#pad-apparaten', widgets: { onweer, toon, oorVeilig: oorVeiligW, spreekspoel, knipperToon, klankkleur, versterker, meetsnelheid, bitsPerMeting, dacTrap, mp3, buffer },
+  lessons: APP_LESSONS, chapter: APP_CHAPTER, home: '#pad-apparaten', widgets: { onweer, toon, oorVeilig: oorVeiligW, spreekspoel, knipperToon, klankkleur, versterker, meetsnelheid, bitsPerMeting, dacTrap, mp3, buffer, luchtNodig, antenne, amFm, afstemmen, ontvangerKeten, klif, hoogLaag },
   cover: () => '',
-  end: t('Je weet nu hoe geluid ontstaat, hoe het getallen wordt en hoe die getallen weer muziek worden in je oor.'),
+  end: t('Je weet nu hoe geluid ontstaat, hoe het getallen wordt en hoe het als radiogolf door de lucht reist.'),
 };
 export const renderAppLesson = (slug: string): void => renderKijkLesson(APP_SET, slug);

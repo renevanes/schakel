@@ -1,8 +1,8 @@
 import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
-import { APP_CHAPTER_ID, APP_LESSONS, APP_PARTS, BITS_GRENS, DAC_RIJ, MEET_KEUZES, MEET_TONEN, MP3_DELEN, STREAM_AANVOER, KLANK_DOELEN, OOR_GELUIDEN, ONWEER_SECONDEN, TOON_DOELEN, VERSTERKER } from '../src/content/apparaten-lessen';
+import { AFSTEM_SPOEL, AFSTEM_ZENDERS, ANTENNE_GOLVEN, ANTENNE_KEUZES, HOOG_LAAG, KLIF_KM, LUCHT_GOLVEN, ONTVANGER_BLOKKEN, APP_CHAPTER_ID, APP_LESSONS, APP_PARTS, BITS_GRENS, DAC_RIJ, MEET_KEUZES, MEET_TONEN, MP3_DELEN, STREAM_AANVOER, KLANK_DOELEN, OOR_GELUIDEN, ONWEER_SECONDEN, TOON_DOELEN, VERSTERKER } from '../src/content/apparaten-lessen';
 import { PAD_VERHAAL_IDS } from '../src/content/pad-verhaal';
-import { DAC_WAARDEN, dacGetal, dacVolt, grootsteFout, haperingen, kleinsteBits, kleinsteVoorraad, laagsteMeetsnelheid, vangtToon, afronden, besteVersterking, afgeplat, isToon, onweerKm, oorVeilig, schuifNaarHz, uitTop, veiligeUren, zelfdeKlank, zelfdeToon } from '../src/apparaten-core';
+import { afstemFreq, antenneLengte, digitaalKwaliteit, fmKwaliteit, gevonden, golflengte, DAC_WAARDEN, dacGetal, dacVolt, grootsteFout, haperingen, kleinsteBits, kleinsteVoorraad, laagsteMeetsnelheid, vangtToon, afronden, besteVersterking, afgeplat, isToon, onweerKm, oorVeilig, schuifNaarHz, uitTop, veiligeUren, zelfdeKlank, zelfdeToon } from '../src/apparaten-core';
 import { PATHS } from '../src/paths';
 
 describe('pad Hoe apparaten werken', () => {
@@ -80,5 +80,23 @@ describe('pad Hoe apparaten werken', () => {
     expect(haperingen(STREAM_AANVOER, 4)).toBe(0);
     expect(haperingen(STREAM_AANVOER, 3)).toBeGreaterThan(0);
     expect(MP3_DELEN.some((d) => d.weg) && MP3_DELEN.some((d) => !d.weg)).toBe(true);
+  });
+
+  it('rekent radio goed uit', () => {
+    expect(golflengte(100e6)).toBeCloseTo(3);
+    for (const f of ANTENNE_GOLVEN) expect(ANTENNE_KEUZES.filter((m) => Math.abs(m - antenneLengte(f)) < 1e-6), String(f)).toHaveLength(1);
+    // Elke zender is te vinden met de schuif van 20 tot 34 pF in stapjes van 0,05.
+    for (const z of AFSTEM_ZENDERS) {
+      let ok = false;
+      for (let c = 20; c <= 34; c += 0.05) if (gevonden(afstemFreq(AFSTEM_SPOEL, +c.toFixed(2)), z)) ok = true;
+      expect(ok, String(z)).toBe(true);
+    }
+    expect(afstemFreq(AFSTEM_SPOEL, 20)).toBeGreaterThan(108);
+    expect(afstemFreq(AFSTEM_SPOEL, 34)).toBeLessThan(87.5);
+    expect(digitaalKwaliteit(KLIF_KM - 1, KLIF_KM)).toBe(1);
+    expect(digitaalKwaliteit(KLIF_KM, KLIF_KM)).toBe(0);
+    expect(fmKwaliteit(KLIF_KM)).toBeGreaterThan(0);
+    expect(ONTVANGER_BLOKKEN).toHaveLength(6);
+    for (const lijst of [LUCHT_GOLVEN.map((g) => g.lucht), HOOG_LAAG.map((g) => g.hoog)]) expect(lijst.includes(true) && lijst.includes(false)).toBe(true);
   });
 });

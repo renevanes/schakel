@@ -101,3 +101,30 @@ export function kleinsteVoorraad(aanvoer: number[]): number {
   while (haperingen(aanvoer, v) > 0) v++;
   return v;
 }
+
+/* ---------------------------------------------------------------- Deel 3: Radio */
+/** Lichtsnelheid in meter per seconde. */
+export const LICHT = 3e8;
+export const golflengte = (f: number): number => LICHT / f;
+/** Een antenne werkt het best als hij een halve golf lang is. */
+export const antenneLengte = (f: number): number => golflengte(f) / 2;
+/** De frequentie (MHz) van een afstemkring met een spoel in microhenry en een condensator in picofarad. */
+export const afstemFreq = (spoelUH: number, condPF: number): number => 1 / (2 * Math.PI * Math.sqrt(spoelUH * 1e-6 * condPF * 1e-12)) / 1e6;
+/** Hoe sterk je een zender ontvangt (0 tot 1) als de kring op f MHz staat. */
+export const ontvangst = (f: number, zender: number): number => 1 / (1 + ((f - zender) / 0.1) ** 2);
+export const gevonden = (f: number, zender: number): boolean => Math.abs(f - zender) <= 0.15;
+/** AM: de grootte volgt het geluid. FM: de snelheid volgt het geluid. Pad voor een tekening, x van 0 tot w. */
+export function modulatiePad(soort: 'AM' | 'FM', w = 300, h = 100, draag = 24, geluid = 2): string {
+  let d = '', fase = 0;
+  for (let i = 0; i <= 600; i++) {
+    const u = i / 600, g = Math.sin(2 * Math.PI * geluid * u);
+    const f = soort === 'FM' ? draag * (1 + 0.45 * g) : draag;
+    fase += (2 * Math.PI * f) / 600;
+    const a = soort === 'AM' ? 0.55 + 0.4 * g : 0.9;
+    d += (i ? 'L' : 'M') + (u * w).toFixed(1) + ' ' + (h / 2 - a * (h / 2 - 6) * Math.sin(fase)).toFixed(1);
+  }
+  return d;
+}
+/** Digitale radio tegen FM: hoe goed klinkt het (0 tot 1) op km kilometer van de zender. */
+export const fmKwaliteit = (km: number): number => Math.max(0, 1 - km / 60);
+export const digitaalKwaliteit = (km: number, klif: number): number => (km < klif ? 1 : 0);
