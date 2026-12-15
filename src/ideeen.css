@@ -1,0 +1,29 @@
+/* Proefjes van Ideeën achter de computer (ideeen.ts). */
+.idee-row { display: flex; gap: 6px; flex-wrap: wrap; margin: .5rem 0; }
+.idee-num { min-width: 2.6rem; height: 2.8rem; border: 2px solid var(--line); border-radius: 8px; background: var(--surface); color: var(--ink); font-size: 1.15rem; font-weight: 700; cursor: pointer; }
+.idee-num:disabled { opacity: 1; cursor: default; border-style: dashed; }
+.idee-map svg { width: 100%; max-width: 460px; display: block; margin: .25rem auto; }
+.idee-map line { stroke: var(--line); stroke-width: 3; }
+.idee-map line.on { stroke: var(--brand); stroke-width: 5; }
+.idee-map circle { fill: var(--surface); stroke: var(--muted); stroke-width: 2; }
+.idee-map circle.been { fill: var(--brand); stroke: var(--brand); }
+.idee-map circle.here { fill: var(--hl); stroke: var(--hl); }
+.idee-map text { fill: var(--ink); font-size: 11px; text-anchor: middle; }
+.idee-map text.m { fill: var(--muted); font-weight: 700; }
+.idee-dots { display: grid; grid-template-columns: repeat(8, 1fr); gap: 5px; max-width: 360px; margin: .5rem 0; }
+.idee-dot { aspect-ratio: 1; border: 2px solid var(--ink); border-radius: 50%; background: var(--surface); cursor: pointer; padding: 0; min-height: 0; }
+.idee-dot.on { background: var(--ink); }
+.idee-grid { display: grid; grid-template-columns: repeat(4, 2.8rem); gap: 6px; margin: .5rem 0; }
+.idee-bit { height: 2.8rem; border: 2px solid var(--line); border-radius: 8px; background: var(--surface); color: var(--ink); font: 700 1.1rem ui-monospace, monospace; cursor: pointer; }
+.idee-bit.on { background: var(--hl-soft); border-color: var(--hl); }
+.idee-check { height: 2.8rem; display: grid; place-items: center; border: 2px dashed var(--muted); border-radius: 8px; font: 700 1.1rem ui-monospace, monospace; color: var(--muted); }
+.idee-check.bad { border: 2px solid var(--plus); color: var(--plus); }
+.idee-grow { list-style: none; padding: 0; margin: .5rem 0; }
+.idee-grow li { display: flex; flex-direction: column; padding: .4rem 0; border-bottom: 1px solid var(--line); }
+.idee-grow li span { color: var(--muted); }
+.idee-pegs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin: .5rem 0; }
+.idee-peg { position: relative; height: 110px; border: 2px solid var(--line); border-radius: 8px; background: var(--surface); cursor: pointer; padding: 0; }
+.idee-peg.held { border-color: var(--hl); }
+.idee-peg .pole { position: absolute; left: 50%; bottom: 8px; width: 4px; height: 76px; margin-left: -2px; background: var(--muted); border-radius: 2px; }
+.idee-peg .disk { position: absolute; left: 50%; transform: translateX(-50%); height: 18px; background: var(--brand); border-radius: 6px; }
+.idee-peg small { position: absolute; left: 0; right: 0; top: 4px; font-size: .75rem; color: var(--muted); }

@@ -81,6 +81,7 @@ export const PAD_PROGRAMMA: Record<string, PadProgramma> = {
       '12': ['Hoe worden onderdelen zoals een stroomrem en een chip gemaakt?', 'How are parts like a brake and a chip made?'],
       '26': ['Welke ideeën maakten van een rekenhulp een computer, en waar zie je ze terug in wat je bouwt?', 'Which ideas turned a calculating aid into a computer, and where do you see them again in what you build?'],
       '27': ['Wat verandert er nu aan computers, en waarom kunnen ze niet gewoon steeds kleiner en sneller worden?', 'What is changing about computers now, and why can they not just keep getting smaller and faster?'],
+      '30': ['Wat kan een computer uitrekenen, hoe snel, en wat kan hij nooit?', 'What can a computer work out, how fast, and what can it never do?'],
     },
   },
   programmeren: {
