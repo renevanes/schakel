@@ -875,7 +875,7 @@ function route(): void {
   if (!m && page.sub) view.insertAdjacentHTML('afterbegin', '<a class="back" href="#meer">' + t('← Meer') + '</a>');
   const tab = m || chapter || practice ? 'leren' : page.tab;
   document.querySelectorAll<HTMLElement>('.tabs a').forEach((a) => { if (a.dataset.tab === tab) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); });
-  document.title = (view.querySelector('.les-title, h1')?.textContent ?? t('Leer techniek door te bouwen')) + t(' · Schakel');
+  document.title = (view.querySelector('.les-title, h1')?.textContent ?? t('Snap hoe techniek werkt')) + t(' · Schakel');
   rememberBuddyLesson(location.hash, view, m ? lessonById(m.id)?.title : boardLesson?.title);
   watchTitle();
   if (chapter) document.getElementById('hoofdstukken')?.scrollIntoView();

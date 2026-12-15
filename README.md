@@ -1,15 +1,17 @@
 # Schakel
 
-Een leerplatform waarmee je ontdekt hoe techniek werkt, door het zelf te bouwen: van één lampje tot een rekenmachine en een computer, en daarnaast programmeren, robots, sensoren en de Raspberry Pi Pico. Voor iedereen vanaf 8 jaar, op een telefoon te volgen.
+Een leerplatform waarmee je snapt hoe techniek werkt: hoe een computer rekent (van één lampje tot een eigen computer), hoe AI leert, hoe een netwerk werkt en hoe je een pc samenstelt, plus programmeren met de micro:bit, Pico en ESP32. Je probeert alles eerst op je scherm; waar het kan bouw je het daarna echt. Voor iedereen vanaf 8 jaar, op een telefoon te volgen.
 
 **Live:** https://renevanes.github.io/schakel/
 
-**Status: bèta (0.x).** 62 lessen in vijf paden werken op het scherm. De schakelingen zijn doorgerekend door automatische tests, maar nog geen enkele les is met echte onderdelen nagebouwd. Versie 1.0 komt als dat gedaan is.
+**Status: bèta (0.x).** Ongeveer 230 lessen in negen paden werken op het scherm. De schakelingen zijn doorgerekend door automatische tests, maar nog geen enkele les is met echte onderdelen nagebouwd. Versie 1.0 komt als dat gedaan is.
 
 ## Wat erin zit
 
 - **Een startpagina met uitleg**: wat Schakel is, hoe een les werkt, wat je maakt en wat je nodig hebt.
-- **Vijf leerpaden**: Computer bouwen (32 lessen), Programmeren met de micro:bit (10), Robots (6), Sensoren en slim huis (7) en Pico op het prikbord (7). Elk pad heeft een eigen pagina met voortgang.
+- **Negen leerpaden**: twee hoofdroutes, Computer bouwen en Hoe AI werkt, en daarnaast Netwerk en veiligheid, Pc samenstellen, Programmeren (micro:bit), Robots, Sensoren en slim huis, Pico op het prikbord en ESP32. Elk pad heeft een eigen pagina met voortgang.
+- **Begin bij een vraag**: op Start openen vragen als *Hoe weet een chatbot wat hij moet zeggen?* meteen de les met het antwoord (`src/content/startvragen.ts`).
+- **Vindbaar**: bij elke build komt er een gewone pagina per pad, les en begrip (`les/`, `pad/`, `begrip/`, overzicht `lessen/`) plus `sitemap.xml`, zodat zoekmachines elke les vinden. Zie `src/vindbaar.ts`.
 - **Computer bouwen in acht hoofdstukken**: Voor je begint, Licht, Slimme schakelingen, Rekenmachine, Geheugen, Computer, De grote rekenmachine en Eigen chips. Je leert eerst je spullen en het prikbord kennen. Daarna maak je onder meer een seinlamp, een nachtlampje, een alarm, een geheim slot, een rekenmachine die optelt tot 30, een tikker, een geheugenvakje, een register voor een heel getal en een rekenmachine die ook aftrekt.
 - **Uitleg bij alles**: elke les begint met wat je maakt, wat er gaat gebeuren, het bouwplan en wat je leert. Elke bouwstap zegt waarom hij nodig is en wat er gebeurt als je hem weglaat.
 - **Een doorlopende leerlijn onder Leren**: acht hoofdstukken van stroomkring tot programma, met drie niveaus, bronverwijzingen en teruglinks vanuit bestaande bouwopdrachten. Theorievoortgang staat los van afgeronde bouwlessen.

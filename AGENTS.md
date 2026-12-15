@@ -1,6 +1,6 @@
 # Werkafspraken voor Schakel
 
-Schakel is een leerplatform waarmee je zelf een computer leert bouwen, voor iedereen vanaf 8 jaar.
+Schakel is een leerplatform waarmee je snapt hoe techniek werkt, voor iedereen vanaf 8 jaar: hoe een computer rekent, hoe AI leert, hoe een netwerk werkt en hoe je zelf iets maakt. Bouwen is een van de manieren, naast proberen op het scherm. De belofte bovenaan is "Snap hoe techniek werkt" (Rene, 15 dec 2026).
 Deze afspraken gelden voor iedereen die aan de code werkt, ook voor agents.
 
 ## Taal
