@@ -21,6 +21,26 @@ export const KERNPUNTEN: Record<string, Point[]> = {
     ["Getallen kun je zonder verlies kopiëren, versturen en bewerken.", "Numbers can be copied, sent and edited without loss."],
     ["Meet je meer dan twee keer zo vaak als de hoogste toon, dan komt de golf precies terug.", "If you measure more than twice as often as the highest tone, the wave comes back exactly."],
   ],
+  'app-watt-en-wattuur': [
+    ['Watt is het tempo waarmee een apparaat energie gebruikt.', 'Watts measure how fast a device uses energy.'],
+    ['Bij gelijk vermogen is energie gelijk aan watt maal uren.', 'At constant power, energy equals watts times hours.'],
+    ['Een batterijlabel in wattuur belooft geen bepaald vermogen aan de uitgang.', 'A watt-hour rating does not promise a certain output power.'],
+  ],
+  'app-spanning-aan-het-eind': [
+    ['De weerstand van de heen- en terugdraad telt mee.', 'Resistance in both the outbound and return wires matters.'],
+    ['Bij meer stroom valt er meer spanning over dezelfde kabel.', 'With more current, more voltage drops across the same cable.'],
+    ['Meet spanning bij het apparaat terwijl het werkt.', 'Measure voltage at the device while it operates.'],
+  ],
+  'app-lading-als-buffer': [
+    ['Een condensator kan bij een kort dipje stroom leveren uit opgeslagen lading.', 'A capacitor can supply current from stored charge during a brief dip.'],
+    ['Een grotere condensator zakt minder snel in spanning bij dezelfde stroom.', 'A larger capacitor drops in voltage more slowly at the same current.'],
+    ['Na een te lange onderbreking is ook een buffer te ver leeg.', 'After too long an interruption even a buffer is too depleted.'],
+  ],
+  'app-het-lampje-dimmen': [
+    ['Bij pulsen verandert de tijd dat het lampje aan is.', 'With pulses, the time the light stays on changes.'],
+    ['De gemiddelde stroom daalt, maar de stroom tijdens aan blijft gelijk.', 'Average current falls, but the current when on stays the same.'],
+    ['Een camera kan de losse flitsen zichtbaar maken als strepen.', 'A camera can reveal individual flashes as bands.'],
+  ],
   'app-wat-geluid-is': [
     ["Alles wat geluid maakt, trilt en duwt de lucht ernaast aan.", "Everything that makes sound vibrates and pushes the air next to it."],
     ["Geluid gaat in lucht zo’n 343 meter per seconde: drie seconden per kilometer.", "Sound travels about 343 metres per second in air: three seconds per kilometre."],

@@ -5,6 +5,7 @@
  * (lesson-art-apparaten.ts), een eigen proefje (apparaten.ts, rekenregels in apparaten-core.ts) en vragen.
  * Teksten staan als [Nederlands, Engels].
  */
+import { VOEDING_LESSEN } from './voeding-lessen';
 import type { PcLesson, PcQuestion, Words } from './pc-lessen';
 
 export const APP_CHAPTER_ID = 29;
@@ -22,6 +23,7 @@ export const APP_PARTS: { title: Words; sub: Words; first: string }[] = [
   { title: ['Radio', 'Radio'], sub: ['Golven zonder lucht, zender en draaggolf, AM en FM, afstemmen, de ontvanger, digitale radio en wifi', 'Waves without air, transmitter and carrier, AM and FM, tuning, the receiver, digital radio and wifi'], first: 'app-golven-zonder-lucht' },
   { title: ['Beeld', 'Pictures'], sub: ['Hoe je oog ziet, pixels, kleur uit drie lampjes, beweging, de camera en beeld kleiner maken', 'How your eye sees, pixels, colour from three lights, movement, the camera and making pictures smaller'], first: 'app-hoe-je-oog-ziet' },
   { title: ['Televisie en schermen', 'TV and screens'], sub: ['Lijn voor lijn, het beeldsignaal, LCD, OLED, beeld over een kabel, van uitzending tot stream en het aanraakscherm', 'Line by line, the video signal, LCD, OLED, pictures over a cable, from broadcast to stream and the touchscreen'], first: 'app-lijn-voor-lijn' },
+  { title: ['Energie en voeding', 'Energy and power supplies'], sub: ['Waarom een batterij leeggaat, een kabel spanning verliest en een lampje kan dimmen', 'Why a battery runs out, a cable drops voltage and a light can dim'], first: 'app-watt-en-wattuur' },
 ];
 
 /** Onweer: hoeveel seconden tussen bliksem en donder, per ronde van het proefje. */
@@ -1107,4 +1109,5 @@ export const APP_LESSONS: PcLesson[] = [
       q(['Hoe ziet een aanraakscherm twee vingers tegelijk?', 'How does a touchscreen see two fingers at once?'], [['Het meet elk kruispunt apart en ziet twee plekken die veranderen', 'It measures each crossing separately and sees two places that change'], ['Het telt hoe hard je drukt', 'It counts how hard you press'], ['Het gebruikt twee schermen', 'It uses two screens'], ['Dat kan het niet', 'It cannot']], ['Zo werken knijpen en draaien met twee vingers.', 'That is how pinching and turning with two fingers work.']),
     ],
   },
+  ...VOEDING_LESSEN,
 ];

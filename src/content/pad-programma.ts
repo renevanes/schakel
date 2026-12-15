@@ -403,6 +403,7 @@ export const PAD_PROGRAMMA: Record<string, PadProgramma> = {
       { titel: ['Je legt uit hoe je radio één zender uit duizenden golven haalt', 'You explain how your radio picks one station out of thousands of waves'], hoofdstuk: '29-3', les: 'app-wifi-bluetooth-en-5g' },
       { titel: ['Je legt uit hoe wat je ziet een rij getallen wordt', 'You explain how what you see becomes a row of numbers'], hoofdstuk: '29-4', les: 'app-beeld-kleiner-maken' },
       { titel: ['Je legt uit hoe een uitzending als bewegend beeld op je scherm komt', 'You explain how a broadcast reaches your screen as a moving picture'], hoofdstuk: '29-5', les: 'app-het-aanraakscherm' },
+      { titel: ['Je verklaart wat er gebeurt met energie en spanning als een apparaat hard werkt', 'You explain what happens to energy and voltage when a device works harder'], hoofdstuk: '29-6', les: 'app-het-lampje-dimmen' },
     ],
     vragen: {
       '28': ['Wat hebben een radio, een telefoon en een tv gemeen?', 'What do a radio, a phone and a TV have in common?'],
@@ -411,6 +412,7 @@ export const PAD_PROGRAMMA: Record<string, PadProgramma> = {
       '29-3': ['Hoe kiest je radio één zender uit duizenden golven?', 'How does your radio pick one station out of thousands of waves?'],
       '29-4': ['Hoe wordt wat je ziet een rij getallen?', 'How does what you see become a row of numbers?'],
       '29-5': ['Hoe komt een uitzending als bewegend beeld op je scherm?', 'How does a broadcast reach your screen as a moving picture?'],
+      '29-6': ['Hoe komt een apparaat aan genoeg energie en spanning?', 'How does a device get enough energy and voltage?'],
     },
   },
 };
