@@ -1,5 +1,12 @@
 [
   {
+    "version": "0.236",
+    "date": "2026-12-15",
+    "changes": [
+      "Onder Hierna aan het eind van een les zie je nu ook het plaatje van de volgende les."
+    ]
+  },
+  {
     "version": "0.235",
     "date": "2026-12-15",
     "changes": [
