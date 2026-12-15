@@ -3745,4 +3745,5 @@ export const ui: Record<string, string> = {
   "Een uitdaging, oefenvragen, het proefbord en hoe het echt werkt.": "A challenge, practice questions, the test board and how it really works.",
   "Je hebt je programma nog niet nagekeken. Dat kan later ook, via het voorblad van de les.": "You have not checked your program yet. You can do that later, from the lesson's cover page.",
   "Maak ze hieronder.": "Answer them below.",
+  "Hierna": "Up next",
 };

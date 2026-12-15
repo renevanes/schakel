@@ -261,7 +261,7 @@ export function renderKijkLesson(set: KijkSet, slug: string): void {
   const ready = () => !!store.done[L.slug] || questionsLeft() === 0;
   const finish = () => !questionsLeft() && !store.done[L.slug] ? earn('lesson', L.slug) : '';
   /* De volgende les volgt het pad, ook als die in een ander hoofdstuk of een bouwles is. */
-  const after = nextLessonAfter(L.slug) ?? (next ? { href: '#' + next.slug, title: w(next.title) } : undefined);
+  const after = nextLessonAfter(L.slug) ?? (next ? { href: '#' + next.slug, title: w(next.title), slug: next.slug } : undefined);
   const tryFirst = set.tryFirst === L.slug;
   const experiment: Screen = { kind: 'probeer', n: 0 };
   const screens: Screen[] = [{ kind: 'doel', n: 0 }, ...(tryFirst ? [experiment] : []), ...L.cards.map((_, n) => ({ kind: 'uitleg' as const, n })), ...(L.make ? [{ kind: 'maak' as const, n: 0 }] : []), ...(tryFirst ? [] : [experiment]), ...questions.map((_, n) => ({ kind: 'vraag' as const, n })), { kind: 'klaar', n: 0 }];
