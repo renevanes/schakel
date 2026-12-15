@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { nl } from '../src/content/nl';
 import { allParts, type State } from '../src/core';
 import { PROEVEN } from '../src/content/proberen';
-import { DIAGRAMS, diagramSimple, diagramSvg, diagramValues } from '../src/poorten';
+import { DIAGRAMS, VRAGEN, diagramDelen, diagramDoos, diagramSvg, diagramValues, lampGroups } from '../src/poorten';
 
 /*
  * Van binnen (wens Rene, 14 dec 2026): bij Proberen zie je de poorten van de schakeling, die meeleven met de knoppen.
@@ -45,12 +45,16 @@ describe('de tekening Van binnen', () => {
         }
       }
     });
-    it(slug + ': heeft een eenvoudige weergave met wat erin gaat en eruit komt', () => {
-      const html = diagramSimple(d, {}, L.inputs.map((i) => ({ id: i.id, label: i.label })));
-      expect(html.includes(d.naam[0]) || html.includes(d.naam[1])).toBe(true);
-      expect(d.regel[0]).toMatch(/\.$/);
-      expect(d.regel[1]).toMatch(/\.$/);
-      if (L.inputs.length <= 3) expect(html.match(/<tr/g)?.length).toBe((1 << L.inputs.length) + 1);
+    it(slug + ': heeft voor elk lampje een vraag, en de lagen Doos en Delen', () => {
+      for (const l of d.lamps) {
+        const v = VRAGEN[slug]?.[l.led];
+        expect(v, slug + ' ' + l.led).toBeTruthy();
+        expect(v!.vraag[0]).toMatch(/\?$/); expect(v!.vraag[1]).toMatch(/\?$/);
+      }
+      const groups = lampGroups(d, slug);
+      for (const g of groups) expect(g.gates.length + g.inputs.length).toBeGreaterThan(0);
+      expect(diagramDoos(d, {}, slug, {})).toContain('doos-q');
+      expect(diagramDelen(d, {}, slug, {})).toContain('<svg');
     });
   }
 });
