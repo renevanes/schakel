@@ -1,5 +1,12 @@
 [
   {
+    "version": "0.254",
+    "date": "2026-12-15",
+    "changes": [
+      "Hoe apparaten werken heeft vier nieuwe lessen over batterij-energie, spanningsval, een buffer tegen stroomdipjes en een lampje dimmen, elk met een proefje op het scherm."
+    ]
+  },
+  {
     "version": "0.253",
     "date": "2026-12-15",
     "changes": [
