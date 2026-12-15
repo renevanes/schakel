@@ -456,6 +456,41 @@ export const KERNPUNTEN: Record<string, Point[]> = {
     ["Turing bewees dat met een dwars programma dat het tegenovergestelde doet.", "Turing proved it with a contrary program that does the opposite."],
     ["Daarom vindt geen virusscanner of testprogramma altijd alles.", "That is why no virus scanner or test program always finds everything."],
   ],
+  'prog-een-naam-voor-een-geheugenvakje': [
+    ["Een variabele is een geheugenvakje met een naam.", "A variable is a memory box with a name."],
+    ["punten = punten + 10 is een opdracht: pak wat erin zit, tel 10 erbij en zet het terug.", "points = points + 10 is an instruction: take what is in it, add 10 and put it back."],
+    ["Een duidelijke naam helpt mensen en AI het programma later te begrijpen.", "A clear name helps people and AI understand the program later."],
+  ],
+  'prog-een-stukje-dat-je-vaker-gebruikt': [
+    ["Een functie is een rijtje opdrachten met een naam, dat je steeds opnieuw aanroept.", "A function is a row of instructions with a name, which you call again and again."],
+    ["Een functie kan een waarde meekrijgen, zodat hetzelfde stukje voor elk geval werkt.", "A function can take a value, so the same piece works for every case."],
+    ["Een fout in een functie herstel je op één plek.", "You fix a mistake in a function in one place."],
+  ],
+  'prog-een-app-en-een-server': [
+    ["Een app vraagt gegevens op bij een server, de server zoekt ze op en stuurt ze terug.", "An app asks a server for data, the server looks it up and sends it back."],
+    ["App en server spreken precies af hoe vraag en antwoord eruitzien: de koppeling.", "App and server agree exactly what question and answer look like: the interface."],
+    ["De app maakt het scherm, de server bewaart de gegevens en doet het zware werk.", "The app makes the screen, the server keeps the data and does the heavy work."],
+  ],
+  'prog-zeg-precies-wat-je-wilt': [
+    ["Wat je een AI niet vertelt, vult hij zelf in.", "What you do not tell an AI, it fills in itself."],
+    ["Een goede opdracht zegt wat, voor wie, wat niet en wanneer het klaar is.", "A good instruction says what, for whom, what not and when it is finished."],
+    ["Beschrijf een fout met wat je deed, wat je verwachtte en wat er gebeurde.", "Describe a bug with what you did, what you expected and what happened."],
+  ],
+  'prog-fouten-vinden': [
+    ["Een programma doet precies wat er staat, niet wat je bedoelde.", "A program does exactly what it says, not what you meant."],
+    ["De eerste regel waar de vakjes anders zijn dan je verwacht, is de plek van de fout.", "The first line where the boxes differ from what you expect is where the mistake is."],
+    ["Ook code van een AI moet je proberen en op hoofdlijnen snappen.", "You must also try code from an AI and understand it roughly."],
+  ],
+  'prog-testen-of-het-klopt': [
+    ["Een test is een voorbeeld waarvan je het goede antwoord al weet.", "A test is an example whose right answer you already know."],
+    ["Fouten verstoppen zich op de grens, zoals bij precies 50 euro.", "Mistakes hide on the boundary, like at exactly 50 euros."],
+    ["De computer voert de tests bij elke wijziging opnieuw uit.", "The computer runs the tests again with every change."],
+  ],
+  'prog-versies-bewaren': [
+    ["Versiebeheer bewaart elke wijziging met een kort briefje.", "Version control saves every change with a short note."],
+    ["Gaat iets stuk, ga dan terug naar de laatste versie die werkte en kijk wat er daarna veranderde.", "If something breaks, go back to the last version that worked and look at what changed after it."],
+    ["Met versiebeheer werken veel mensen tegelijk aan één programma.", "With version control many people work on one program at once."],
+  ],
   'toekomst-de-grens-van-kleiner': [
     ["Een chip wordt laag voor laag met licht getekend.", "A chip is drawn layer by layer with light."],
     ["Voor de smalste lijnen is extreem ultraviolet licht nodig, uit machines van ASML in Veldhoven.", "The narrowest lines need extreme ultraviolet light, from machines made by ASML in Veldhoven."],
