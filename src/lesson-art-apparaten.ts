@@ -118,6 +118,19 @@ const sat = (x: number, y: number): string => box(x - 8, y - 8, 16, 16, 'chip') 
 /** Een rooster van draadjes onder het glas. */
 const rooster = (x: number, y: number, n: number, gap: number): string => Array.from({ length: n }, (_, i) => '<path d="M' + (x + i * gap) + ' ' + y + 'V' + (y + (n - 1) * gap) + 'M' + x + ' ' + (y + i * gap) + 'H' + (x + (n - 1) * gap) + '" class="w fine"/>').join('');
 
+/** Een batterijcel met plus en min. */
+const cel = (x: number, y: number, label = ''): string => box(x, y, 26, 44, 'hot') + box(x + 8, y - 5, 10, 5, 'part') + tx(x + 13, y + 14, '+', 'mid tiny') + (label ? tx(x + 13, y + 34, label, 'mid tiny') : '');
+/** Een huisje. */
+const huis = (x: number, y: number): string => '<path d="M' + x + ' ' + y + 'V' + (y - 24) + 'L' + (x + 18) + ' ' + (y - 40) + 'L' + (x + 36) + ' ' + (y - 24) + 'V' + y + 'Z" class="paper"/>' + box(x + 13, y - 14, 10, 14, 'part');
+/** Een windmolen met drie wieken. */
+const molen = (x: number, y: number, h = 70, r = 28): string => '<path d="M' + x + ' ' + y + 'L' + x + ' ' + (y - h) + '" class="w thick"/>' + [0, 120, 240].map((a) => { const q = ((a - 90) * Math.PI) / 180; return '<path d="M' + x + ' ' + (y - h) + 'L' + f1(x + r * Math.cos(q)) + ' ' + f1(y - h + r * Math.sin(q)) + '" class="w thick"/>'; }).join('') + dot(x, y - h, 4, 'part');
+/** Een zon met stralen. */
+const zon = (x: number, y: number, r = 12): string => '<circle cx="' + x + '" cy="' + y + '" r="' + r + '" class="hot"/>' + Array.from({ length: 8 }, (_, i) => { const a = (i * Math.PI) / 4; return '<path d="M' + f1(x + (r + 4) * Math.cos(a)) + ' ' + f1(y + (r + 4) * Math.sin(a)) + 'L' + f1(x + (r + 10) * Math.cos(a)) + ' ' + f1(y + (r + 10) * Math.sin(a)) + '" class="w"/>'; }).join('');
+/** Een zonnepaneel, schuin. */
+const paneel = (x: number, y: number): string => '<path d="M' + x + ' ' + y + 'L' + (x + 60) + ' ' + (y - 30) + 'L' + (x + 76) + ' ' + (y - 14) + 'L' + (x + 16) + ' ' + (y + 16) + 'Z" class="code"/><path d="M' + (x + 20) + ' ' + (y - 10) + 'L' + (x + 36) + ' ' + (y + 6) + 'M' + (x + 40) + ' ' + (y - 20) + 'L' + (x + 56) + ' ' + (y - 4) + '" class="w fine"/>';
+/** Een stopcontact. */
+const contact = (x: number, y: number): string => '<circle cx="' + x + '" cy="' + y + '" r="24" class="paper"/>' + dot(x - 9, y, 4, 'part') + dot(x + 9, y, 4, 'part') + box(x - 3, y - 24, 6, 6, 'part') + box(x - 3, y + 18, 6, 6, 'part');
+
 export const APPARATEN_ART: Record<string, Art[]> = {
   /* ---------- Het verhaal ---------- */
   'verhaal-apparaten-wat-een-signaal-is': [
@@ -532,5 +545,125 @@ export const APPARATEN_ART: Record<string, Art[]> = {
       phone(120, 60, rooster(108, 40, 4, 8))],
     [['Een drukscherm buigt twee laagjes tegen elkaar.', 'A pressure screen bends two layers against each other.'],
       '<path d="M30 50H210" class="w thick"/><path d="M30 70H110L120 54L130 70H210" class="w thick"/>' + arrow(120, 20, 120, 46)],
+  ],
+  'app-wat-er-in-een-batterij-gebeurt': [
+    [['De ene stof geeft elektronen weg, de andere neemt ze aan.', 'One material gives electrons away, the other takes them.'],
+      box(60, 30, 50, 60, 'part') + box(130, 30, 50, 60, 'code') + '<path d="M120 30V90" class="w thick dash"/>' + tx(85, 64, '−', 'mid') + tx(155, 64, '+', 'mid')],
+    [['Pas met een draad ertussen loopt er stroom.', 'Only with a wire in between does current flow.'],
+      cel(40, 40) + wire('M53 35V16H170V44') + lamp(170, 60, true) + wire('M170 72V100H53V84')],
+    [['Dezelfde stoffen geven dezelfde spanning, groot of klein.', 'The same materials give the same voltage, big or small.'],
+      cel(50, 50, '1,5') + box(110, 30, 34, 64, 'hot') + tx(127, 66, '1,5', 'mid tiny') + box(170, 60, 20, 34, 'hot') + tx(180, 82, '1,5', 'mid tiny')],
+    [['Achter elkaar tellen de spanningen op.', 'In a row the voltages add up.'],
+      cel(30, 40) + cel(70, 40) + cel(110, 40) + arrow(150, 62, 180, 62) + tx(206, 66, '4,5 V', 'mid')],
+    [['Koper en zink in een citroen geven een beetje spanning.', 'Copper and zinc in a lemon give a little voltage.'],
+      '<ellipse cx="110" cy="70" rx="50" ry="34" class="hot"/><path d="M90 20V60M130 20V60" class="w thick"/>' + wire('M90 20H60V100') + lamp(60, 100, 'dim')],
+  ],
+  'app-de-accu': [
+    [['Opladen duwt de deeltjes terug.', 'Charging pushes the particles back.'],
+      box(40, 30, 160, 60, 'paper') + '<path d="M120 30V90" class="w dash"/>' + arrow(150, 50, 90, 50) + '<path d="M90 74L150 74" class="arrow"/>'],
+    [['4000 mAh: een uur lang 4000 mA, of tien uur lang 400.', '4000 mAh: 4000 mA for one hour, or 400 for ten hours.'],
+      bars(40, 100, [80, 8], 40) + bars(140, 100, [8, 8, 8, 8, 8, 8, 8, 8, 8, 8], 9)],
+    [['Een chipje bewaakt de accu en knijpt zo nodig de stroom af.', 'A little chip watches the battery and cuts the current if needed.'],
+      box(40, 30, 120, 60, 'hot') + box(170, 46, 30, 28, 'chip')],
+    [['Tussen 20 en 80 procent heeft de accu het het makkelijkst.', 'Between 20 and 80 percent the battery has the easiest time.'],
+      box(40, 40, 160, 40, 'paper') + box(72, 40, 96, 40, 'code') + tx(72, 100, '20%', 'mid tiny') + tx(168, 100, '80%', 'mid tiny')],
+    [['Eén cel in een telefoon, duizenden in een auto.', 'One cell in a phone, thousands in a car.'],
+      phoneBox(30, 30) + pixGrid(100, 30, 6, 10, () => true)],
+  ],
+  'app-watt-en-kilowattuur': [
+    [['Watt: hoe snel een apparaat energie gebruikt.', 'Watts: how fast a device uses energy.'],
+      lamp(50, 60, true) + tx(50, 104, '8 W', 'mid tiny') + box(110, 40, 40, 44, 'part') + tx(130, 104, '2000 W', 'mid tiny')],
+    [['Kilowattuur: watt maal uren.', 'Kilowatt-hours: watts times hours.'],
+      box(30, 40, 80, 40, 'hot') + tx(70, 64, '1000 W', 'mid tiny') + tx(125, 64, '×', 'mid') + tx(170, 64, '1 h', 'mid')],
+    [['Warmte maken gebruikt het meest.', 'Making heat uses the most.'],
+      bars(40, 100, [76, 60, 10, 4], 40)],
+    [['Ook als iets uit lijkt, kan het stroom gebruiken.', 'Even when something seems off, it can use power.'],
+      box(40, 30, 120, 70, 'screen') + dot(150, 92, 3, 'hot')],
+    [['Een meter telt alle kilowatturen van het huis.', 'A meter counts all the kilowatt-hours of the house.'],
+      box(60, 30, 120, 60, 'paper') + box(76, 44, 88, 20, 'screen') + tx(120, 59, '01234', 'mid tiny')],
+  ],
+  'app-stroom-uit-het-stopcontact': [
+    [['Wisselstroom gaat heen en weer.', 'Alternating current goes back and forth.'],
+      sine(20, 60, 200, 34, 2)],
+    [['230 volt gemiddeld, met toppen tot 325 volt.', '230 volts on average, with peaks up to 325 volts.'],
+      sine(20, 60, 200, 40, 1) + '<path d="M20 20H220M20 31H220" class="w fine dash"/>'],
+    [['Een draaiende magneet langs een spoel maakt vanzelf wisselstroom.', 'A rotating magnet past a coil makes alternating current naturally.'],
+      magnet(80, 52) + coil(150, 60, 5)],
+    [['Fase, nul en aarde.', 'Live, neutral and earth.'],
+      contact(120, 60)],
+    [['Diodes en een condensator maken van de golf een vlakke spanning.', 'Diodes and a capacitor turn the wave into a flat voltage.'],
+      sine(20, 60, 90, 24, 2) + arrow(116, 60, 136, 60) + '<path d="M140 40H220" class="sig"/>'],
+  ],
+  'app-transformator-en-oplader': [
+    [['Twee spoelen om één ijzeren kern.', 'Two coils around one iron core.'],
+      box(70, 20, 100, 80, 'iron') + box(90, 40, 60, 40, 'paper') + coil(56, 60, 4) + coil(160, 60, 2)],
+    [['Half zoveel wikkelingen, half zoveel spanning.', 'Half as many turns, half as much voltage.'],
+      coil(40, 60, 8) + tx(70, 100, '230 V', 'mid tiny') + coil(150, 60, 4) + tx(165, 100, '115 V', 'mid tiny')],
+    [['Een oude lader: zwaar ijzer en een zoem.', 'An old charger: heavy iron and a hum.'],
+      box(60, 30, 80, 60, 'iron') + bows(150, 60, 2)],
+    [['Een lader van nu hakt de stroom heel snel.', 'A charger today chops the current very fast.'],
+      box(40, 40, 50, 40, 'paper') + square(100, 60, 120, 16, 12)],
+    [['Telefoon en lader spreken af hoeveel volt het mag zijn.', 'Phone and charger agree how many volts it may be.'],
+      box(30, 40, 40, 40, 'paper') + wire('M70 60H150') + phoneBox(160, 30) + tx(110, 50, '9 V?', 'mid tiny')],
+  ],
+  'app-het-stroomnet': [
+    [['Eén net verbindt centrales, molens en huizen.', 'One grid connects power stations, turbines and houses.'],
+      molen(40, 100, 60, 20) + mast(120, 100) + huis(180, 100) + wire('M40 60H120M120 30H198')],
+    [['Hoge spanning, weinig stroom, weinig verlies.', 'High voltage, little current, little loss.'],
+      mast(60, 100, 80) + mast(180, 100, 80) + '<path d="M60 20Q120 40 180 20" class="w"/>'],
+    [['Stap voor stap omlaag naar 230 volt.', 'Step by step down to 230 volts.'],
+      box(30, 50, 40, 40, 'iron') + arrow(74, 70, 100, 70) + box(104, 60, 30, 30, 'code') + arrow(138, 74, 164, 74) + huis(170, 100)],
+    [['Steeds meer stroom komt uit wind en zon.', 'More and more electricity comes from wind and sun.'],
+      molen(70, 100, 60, 22) + zon(170, 40)],
+    [['Een vol net: de draden kunnen niet meer aan.', 'A full grid: the wires cannot handle more.'],
+      wire('M20 60H220', 'thick') + box(100, 46, 40, 28, 'hot')],
+  ],
+  'app-het-zonnepaneel': [
+    [['Licht slaat een elektron los.', 'Light knocks an electron loose.'],
+      zon(40, 40) + arrow(60, 56, 110, 76) + box(100, 70, 110, 30, 'code') + dot(150, 64, 4, 'hot')],
+    [['Een grens tussen twee lagen duwt de elektronen één kant op.', 'A boundary between two layers pushes the electrons one way.'],
+      box(40, 30, 160, 30, 'code') + box(40, 60, 160, 30, 'part') + '<path d="M40 60H200" class="w thick"/>' + arrow(120, 70, 120, 40)],
+    [['Recht op de zon vangt het paneel het meest.', 'Straight at the sun the panel catches the most.'],
+      zon(40, 30) + '<path d="M56 44L110 80" class="sig dash"/>' + paneel(90, 90)],
+    [['De omvormer maakt van gelijkstroom wisselstroom.', 'The inverter turns direct current into alternating current.'],
+      paneel(10, 70) + box(100, 40, 40, 40, 'chip') + sine(150, 60, 70, 14, 2)],
+    [['Een beetje schaduw remt de hele rij cellen.', 'A little shade brakes the whole row of cells.'],
+      pixGrid(40, 30, 6, 14, () => true) + box(68, 44, 28, 28, 'screen')],
+  ],
+  'app-de-windmolen': [
+    [['De wind trekt de wieken opzij.', 'The wind pulls the blades sideways.'],
+      molen(120, 110, 70, 34) + arrow(20, 40, 70, 40) + arrow(20, 60, 70, 60)],
+    [['Bovenin draaien magneten langs spoelen.', 'At the top magnets turn past coils.'],
+      box(60, 40, 120, 40, 'part') + magnet(90, 52) + coil(150, 60, 3)],
+    [['Twee keer zo hard waaien: acht keer zoveel vermogen.', 'Wind twice as hard: eight times as much power.'],
+      bars(60, 100, [10, 80], 60)],
+    [['Langere wieken vangen meer wind.', 'Longer blades catch more wind.'],
+      molen(60, 110, 50, 20) + molen(160, 110, 70, 40)],
+    [['Geen wind en geen zon: het net heeft iets achter de hand nodig.', 'No wind and no sun: the grid needs something in reserve.'],
+      molen(60, 100, 60, 22) + '<circle cx="170" cy="40" r="14" class="screen"/>'],
+  ],
+  'app-energie-opslaan': [
+    [['Stroom zet je om in iets anders om het te bewaren.', 'You convert electricity into something else to keep it.'],
+      sine(20, 60, 60, 16, 2) + arrow(86, 60, 110, 60) + cel(120, 38) + arrow(152, 60, 176, 60) + sine(180, 60, 50, 16, 2)],
+    [['Een accu vangt de middag op voor de avond.', 'A battery catches the afternoon for the evening.'],
+      zon(40, 40) + arrow(60, 60, 100, 60) + box(104, 40, 40, 50, 'hot') + arrow(148, 60, 180, 60) + huis(184, 100)],
+    [['Water omhoog pompen en later terug laten stromen.', 'Pumping water up and letting it flow back later.'],
+      box(150, 20, 70, 26, 'code') + box(20, 84, 70, 26, 'code') + '<path d="M90 96L150 40" class="sig"/>'],
+    [['Water splitsen in waterstof en zuurstof.', 'Splitting water into hydrogen and oxygen.'],
+      box(40, 40, 70, 50, 'code') + arrow(114, 64, 140, 64) + '<circle cx="164" cy="50" r="12" class="paper"/><circle cx="196" cy="74" r="12" class="paper"/>' + tx(164, 54, 'H', 'mid tiny') + tx(196, 78, 'O', 'mid tiny')],
+    [['Warmte bewaren in water of in de grond.', 'Storing heat in water or in the ground.'],
+      box(60, 20, 50, 80, 'hot') + '<path d="M140 90H220" class="w thick"/>' + arrow(180, 60, 180, 100)],
+  ],
+  'app-vraag-en-aanbod': [
+    [['Wat er gemaakt wordt, moet gelijk zijn aan wat er gebruikt wordt.', 'What is made must equal what is used.'],
+      '<path d="M120 30V90M60 40H180" class="w thick"/>' + box(40, 40, 40, 30, 'hot') + box(160, 40, 40, 30, 'code')],
+    [['De frequentie laat zien of het klopt.', 'The frequency shows whether it is right.'],
+      '<path d="M60 90A60 60 0 0 1 180 90" class="w"/><path d="M120 90L120 36" class="sig thick"/>' + tx(120, 108, '50 Hz', 'mid tiny')],
+    [['Rond etenstijd is de vraag het grootst.', 'Around dinner time demand is highest.'],
+      '<path d="M20 90C60 90 70 50 100 60S150 80 170 40S210 70 220 80" class="sig"/>' + zon(110, 26, 8)],
+    [['Laden als er veel stroom is.', 'Charging when there is lots of electricity.'],
+      zon(40, 40) + arrow(62, 60, 110, 60) + box(116, 44, 60, 32, 'part')],
+    [['Valt er iets uit, dan springen reserves bij.', 'If something fails, reserves jump in.'],
+      mast(60, 100) + '<path d="M90 40L110 60L130 40" class="w thick hot"/>' + mast(180, 100)],
   ],
 };

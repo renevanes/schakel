@@ -3,8 +3,8 @@
  * Teksten en gegevens staan in content/apparaten-lessen.ts, de rekenregels in apparaten-core.ts.
  * Geluid maken gebeurt met de geluidskaart van de browser zelf (Web Audio): niets van buiten, werkt ook zonder internet.
  */
-import { AANRAAK_DOELEN, KABEL_BEELDEN, KABEL_FPS, KABEL_GBIT, LCD_DOELEN, LIJN_BEELD, OLED_LCD, SIGNAAL_RONDES, TV_STAPPEN, CAMERA_STAPPEN, RGB_DOELEN, SCHERP_KEUZES, SCHERP_SCHERM, STAAF_KEGEL, VIDEO_PAREN, AFSTEM_SPOEL, AFSTEM_ZENDERS, AMFM_RONDES, ANTENNE_GOLVEN, ANTENNE_KEUZES, HOOG_LAAG, KLIF_KM, LUCHT_GOLVEN, ONTVANGER_BLOKKEN, APP_CHAPTER, APP_LESSONS, BITS_GRENS, DAC_RIJ, KLANK_DOELEN, MEET_KEUZES, MEET_TONEN, MP3_DELEN, ONWEER_SECONDEN, OOR_GELUIDEN, STREAM_AANVOER, TOON_DOELEN, VERSTERKER } from './content/apparaten-lessen';
-import { kabelBeste, kabelGbit, lcdDoor, signaalNiveaus, beeldje, oogPuntje, scherpKeuze, verschil, zelfdeKleur, DAC_WAARDEN, afstemFreq, antenneLengte, digitaalKwaliteit, fmKwaliteit, gevonden, modulatiePad, ontvangst, afgeplat, afronden, besteVersterking, dacGetal, dacVolt, golfPad, grootsteFout, haperingen, heenEnWeer, isToon, klankPad, kleinsteBits, kleinsteVoorraad, laagsteMeetsnelheid, onweerKm, oorVeilig, schuifNaarHz, stapjesPad, uitTop, vangtToon, versterkerPad, zelfdeKlank, zelfdeToon } from './apparaten-core';
+import { ACCU_GEBRUIK, ACCU_KEUZES, ACCU_MAH, BATTERIJ_DOELEN, CEL_VOLT, KWH_APPARATEN, KWH_KEUZES, NET_RONDES, NET_STAPPEN, OPSLAG_DUUR, TRAFO, TRAFO_DOELEN, WIND, WISSEL_DOELEN, WISSEL_TOP, ZON_HOOGTES, AANRAAK_DOELEN, KABEL_BEELDEN, KABEL_FPS, KABEL_GBIT, LCD_DOELEN, LIJN_BEELD, OLED_LCD, SIGNAAL_RONDES, TV_STAPPEN, CAMERA_STAPPEN, RGB_DOELEN, SCHERP_KEUZES, SCHERP_SCHERM, STAAF_KEGEL, VIDEO_PAREN, AFSTEM_SPOEL, AFSTEM_ZENDERS, AMFM_RONDES, ANTENNE_GOLVEN, ANTENNE_KEUZES, HOOG_LAAG, KLIF_KM, LUCHT_GOLVEN, ONTVANGER_BLOKKEN, APP_CHAPTER, APP_LESSONS, BITS_GRENS, DAC_RIJ, KLANK_DOELEN, MEET_KEUZES, MEET_TONEN, MP3_DELEN, ONWEER_SECONDEN, OOR_GELUIDEN, STREAM_AANVOER, TOON_DOELEN, VERSTERKER } from './content/apparaten-lessen';
+import { accuUren, kwh, netFreq, netSpanning, serieVolt, trafoVolt, windDeel, zonDeel, kabelBeste, kabelGbit, lcdDoor, signaalNiveaus, beeldje, oogPuntje, scherpKeuze, verschil, zelfdeKleur, DAC_WAARDEN, afstemFreq, antenneLengte, digitaalKwaliteit, fmKwaliteit, gevonden, modulatiePad, ontvangst, afgeplat, afronden, besteVersterking, dacGetal, dacVolt, golfPad, grootsteFout, haperingen, heenEnWeer, isToon, klankPad, kleinsteBits, kleinsteVoorraad, laagsteMeetsnelheid, onweerKm, oorVeilig, schuifNaarHz, stapjesPad, uitTop, vangtToon, versterkerPad, zelfdeKlank, zelfdeToon } from './apparaten-core';
 import { renderKijkLesson, type KijkSet, type Widget } from './pc';
 import { orderWidget, twoWayWidget } from './kijk-widgets';
 import { icon } from './icons';
@@ -669,9 +669,194 @@ const aanraak: Widget = {
   },
 };
 
+/* ---------------------------------------------------------------- Deel 6: Energie */
+/** Rondes waarin je steeds één getal uit vaste keuzes kiest. */
+function keuzeRondes(n: number, vraag: (i: number) => string, goed: (i: number) => number, keuzes: number[], toon: (v: number) => string, fout: string, goedTekst: (i: number) => string, klaar: string): Widget {
+  return {
+    html: () => '<p class="pc-big" data-q role="status"></p><div class="row" data-opts role="group" aria-label="' + t('Keuzes') + '"></div><p data-say role="status"></p>',
+    mount: (root, done) => {
+      let ronde = 0;
+      const draw = () => {
+        root.querySelector('[data-q]')!.textContent = ronde >= n ? '' : vraag(ronde);
+        root.querySelector('[data-opts]')!.innerHTML = ronde >= n ? '' : keuzes.map((k) => '<button type="button" class="chip" data-v="' + k + '">' + toon(k) + '</button>').join('');
+      };
+      root.querySelector<HTMLElement>('[data-opts]')!.onclick = (e) => {
+        const b = (e.target as HTMLElement).closest<HTMLElement>('[data-v]');
+        if (!b) return;
+        const say = root.querySelector('[data-say]')!;
+        if (Math.abs(+b.dataset.v! - goed(ronde)) > 1e-9) { say.textContent = fout; return; }
+        say.textContent = goedTekst(ronde);
+        ronde++;
+        if (ronde >= n) { say.textContent += ' ' + klaar; done(); }
+        draw();
+      };
+      draw();
+    },
+  };
+}
+
+/** Les Wat er in een batterij gebeurt: zet cellen achter elkaar tot de spanning klopt. */
+const batterijSerie: Widget = {
+  html: () => '<div data-scope></div><p class="pc-big" data-q role="status"></p><div class="row"><button type="button" class="btn ghost" data-min aria-label="' + t('Cel eraf') + '">' + icon('minus') + t('Eraf') + '</button><button type="button" class="btn ghost" data-plus aria-label="' + t('Cel erbij') + '">' + icon('plus') + t('Erbij') + '</button></div><p data-say role="status"></p>',
+  mount: (root, done) => {
+    let ronde = 0, n = 1;
+    const draw = () => {
+      let cellen = '';
+      for (let i = 0; i < n; i++) cellen += '<rect x="' + (14 + i * 46) + '" y="40" width="40" height="40" rx="5" class="cel"/><text x="' + (34 + i * 46) + '" y="64" class="lab" text-anchor="middle">1,5</text><rect x="' + (52 + i * 46) + '" y="54" width="4" height="12" class="pool"/>';
+      root.querySelector('[data-scope]')!.innerHTML = '<svg class="app-scope" viewBox="0 0 300 120" aria-hidden="true">' + cellen + '<text x="150" y="110" class="lab" text-anchor="middle">' + num(serieVolt(n, CEL_VOLT), 1) + ' V</text></svg>';
+      const d = BATTERIJ_DOELEN[Math.min(ronde, BATTERIJ_DOELEN.length - 1)], say = root.querySelector('[data-say]')!;
+      root.querySelector('[data-q]')!.textContent = ronde >= BATTERIJ_DOELEN.length ? '' : w(d.what) + t(' heeft ') + num(d.volt, 1) + t(' volt nodig.');
+      root.querySelector<HTMLButtonElement>('[data-min]')!.disabled = n <= 1;
+      root.querySelector<HTMLButtonElement>('[data-plus]')!.disabled = n >= 6;
+      if (ronde >= BATTERIJ_DOELEN.length) return;
+      if (serieVolt(n, CEL_VOLT) === d.volt) {
+        ronde++;
+        if (ronde >= BATTERIJ_DOELEN.length) { say.textContent = t('Alle drie werken. Achter elkaar tellen de spanningen op.'); done(); draw(); }
+        else say.textContent = t('Het werkt. Hier is het volgende apparaat.');
+      } else say.textContent = serieVolt(n, CEL_VOLT) < d.volt ? t('Te weinig spanning.') : t('Te veel spanning.');
+    };
+    root.querySelector<HTMLElement>('[data-min]')!.onclick = () => { n = Math.max(1, n - 1); draw(); };
+    root.querySelector<HTMLElement>('[data-plus]')!.onclick = () => { n = Math.min(6, n + 1); draw(); };
+    draw();
+  },
+};
+
+/** Les De accu: hoe lang houdt de accu het vol? */
+const accuDuur = keuzeRondes(ACCU_GEBRUIK.length, (i) => w(ACCU_GEBRUIK[i].what) + ': ' + ACCU_GEBRUIK[i].ma + ' mA', (i) => accuUren(ACCU_MAH, ACCU_GEBRUIK[i].ma), ACCU_KEUZES, (v) => v + t(' uur'), t('Deel de 4000 mAh door de stroom.'), (i) => t('Goed: ') + ACCU_MAH + ' / ' + ACCU_GEBRUIK[i].ma + ' = ' + accuUren(ACCU_MAH, ACCU_GEBRUIK[i].ma) + t(' uur.'), t('Hoe minder stroom, hoe langer hij het volhoudt.'));
+
+/** Les Watt en kilowattuur: reken het verbruik per dag uit. */
+const kwhRekenen = keuzeRondes(KWH_APPARATEN.length, (i) => w(KWH_APPARATEN[i].what) + ', ' + num(KWH_APPARATEN[i].w) + ' W', (i) => kwh(KWH_APPARATEN[i].w, KWH_APPARATEN[i].uur), KWH_KEUZES, (v) => num(v, 2) + ' kWh', t('Watt maal uren, en dan gedeeld door duizend.'), (i) => t('Goed: ') + num(KWH_APPARATEN[i].w) + ' × ' + num(KWH_APPARATEN[i].uur, 1) + ' / 1000 = ' + num(kwh(KWH_APPARATEN[i].w, KWH_APPARATEN[i].uur), 2) + ' kWh.', t('Wat warmte maakt, telt het hardst.'));
+
+/** Les Stroom uit het stopcontact: schuif door één golf en vind top, nulpunt en dal. */
+const wisselspanning: Widget = {
+  html: () => '<div data-scope></div><label class="field pc-range"><span>' + t('Tijd') + ' <b data-tv></b> ms</span><input type="range" min="0" max="20" step="1" value="2" data-ms></label><p class="pc-big" data-q role="status"></p><p data-say role="status"></p>',
+  mount: (root, done) => {
+    const tt = root.querySelector<HTMLInputElement>('[data-ms]')!, gevonden = new Set<number>();
+    let golf = '';
+    for (let i = 0; i <= 100; i++) golf += (i ? 'L' : 'M') + (10 + i * 2.8).toFixed(1) + ' ' + (60 - 46 * Math.sin((i / 100) * 2 * Math.PI)).toFixed(1);
+    const draw = () => {
+      const ms = +tt.value, v = netSpanning(ms, WISSEL_TOP), x = 10 + ms * 14, y = 60 - (46 * v) / WISSEL_TOP;
+      root.querySelector('[data-scope]')!.innerHTML = '<svg class="app-scope" viewBox="0 0 300 120" aria-hidden="true"><path d="M10 60H290" class="as"/><path d="' + golf + '" class="doel"/><path d="M' + x + ' 60V' + y.toFixed(1) + '" class="mijn"/><circle cx="' + x + '" cy="' + y.toFixed(1) + '" r="6" class="punt"/><text x="14" y="12" class="lab">+325 V</text><text x="14" y="116" class="lab">−325 V</text></svg>';
+      root.querySelector('[data-tv]')!.textContent = String(ms);
+      const doel = WISSEL_DOELEN.find((d) => d.ms === ms);
+      if (doel) gevonden.add(ms);
+      const open = WISSEL_DOELEN.filter((d) => !gevonden.has(d.ms));
+      root.querySelector('[data-q]')!.textContent = open.length ? t('Zoek ') + open.map((d) => w(d.what)).join(t(' en ')) + '.' : t('Alle drie gevonden.');
+      root.querySelector('[data-say]')!.textContent = t('Spanning nu: ') + num(v) + ' V' + (v > 0 ? t(', de stroom gaat de ene kant op.') : v < 0 ? t(', de stroom gaat de andere kant op.') : t(', heel even geen duw.')) + (doel ? ' ' + t('Gevonden: ') + w(doel.what) + '.' : '');
+      if (!open.length) done();
+    };
+    tt.oninput = draw; draw();
+  },
+};
+
+/** Les Transformator en oplader: kies het aantal wikkelingen van de tweede spoel. */
+const trafo: Widget = {
+  html: () => '<div data-scope></div><label class="field pc-range"><span>' + t('Wikkelingen tweede spoel') + ' <b data-nv></b></span><input type="range" min="1" max="60" step="1" value="40" data-n></label><p class="pc-big" data-q role="status"></p><p data-say role="status"></p>',
+  mount: (root, done) => {
+    let doel = 0;
+    const n = root.querySelector<HTMLInputElement>('[data-n]')!;
+    const draw = () => {
+      const k = +n.value, v = trafoVolt(k, TRAFO.wikkelingen, TRAFO.volt), lussen = (x: number, aantal: number) => Array.from({ length: aantal }, (_, i) => '<ellipse cx="' + x + '" cy="' + (24 + i * (72 / aantal)).toFixed(1) + '" rx="16" ry="' + Math.max(1.5, 30 / aantal).toFixed(1) + '" class="coil"/>').join('');
+      root.querySelector('[data-scope]')!.innerHTML = '<svg class="app-scope" viewBox="0 0 300 120" aria-hidden="true"><rect x="90" y="14" width="120" height="92" rx="6" class="ijzer"/><rect x="110" y="34" width="80" height="52" rx="4" class="gat"/>' + lussen(90, 12) + lussen(210, Math.max(1, Math.round(k / 4))) +
+        '<text x="40" y="64" class="lab" text-anchor="middle">' + TRAFO.volt + ' V</text><text x="262" y="64" class="lab" text-anchor="middle">' + num(v, 1) + ' V</text></svg>';
+      root.querySelector('[data-nv]')!.textContent = String(k);
+      const say = root.querySelector('[data-say]')!;
+      if (doel >= TRAFO_DOELEN.length) { root.querySelector('[data-q]')!.textContent = ''; return; }
+      root.querySelector('[data-q]')!.textContent = t('Maak ') + TRAFO_DOELEN[doel] + t(' volt.');
+      say.textContent = TRAFO.wikkelingen + t(' wikkelingen geven ') + TRAFO.volt + t(' volt, dus ') + k + t(' wikkelingen geven ') + num(v, 1) + t(' volt.');
+      if (v === TRAFO_DOELEN[doel]) {
+        doel++;
+        if (doel >= TRAFO_DOELEN.length) { say.textContent = t('Beide gelukt. Minder wikkelingen, minder spanning.'); done(); draw(); }
+        else say.textContent = t('Gelukt. ') + t('Maak ') + TRAFO_DOELEN[doel] + t(' volt.');
+      }
+    };
+    n.oninput = draw; draw();
+  },
+};
+
+/** Les Het stroomnet: zet de stappen op volgorde. */
+const netKeten = orderWidget(NET_STAPPEN, [2, 5, 0, 4, 1, 3], () => t('Goed: omhoog voor de lange reis, en stap voor stap weer omlaag.'));
+
+/** Les Het zonnepaneel: kantel het paneel recht naar de zon. */
+const zonHoek: Widget = {
+  html: () => '<div data-scope></div><label class="field pc-range"><span>' + t('Kanteling') + ' <b data-kv></b>°</span><input type="range" min="0" max="90" step="5" value="45" data-k></label><p class="pc-big" data-q role="status"></p><p data-say role="status"></p>',
+  mount: (root, done) => {
+    let ronde = 0;
+    const k = root.querySelector<HTMLInputElement>('[data-k]')!;
+    const draw = () => {
+      const kant = +k.value, h = ZON_HOOGTES[Math.min(ronde, ZON_HOOGTES.length - 1)], deel = zonDeel(kant, h), r = (x: number) => (x * Math.PI) / 180;
+      const zx = 150 - 120 * Math.cos(r(h)), zy = 104 - 90 * Math.sin(r(h)), px = 150, py = 96, dx = 40 * Math.cos(r(kant)), dy = 40 * Math.sin(r(kant));
+      root.querySelector('[data-scope]')!.innerHTML = '<svg class="app-scope" viewBox="0 0 300 120" aria-hidden="true"><path d="M0 104H300" class="as"/><circle cx="' + zx.toFixed(1) + '" cy="' + zy.toFixed(1) + '" r="10" class="zon"/><path d="M' + zx.toFixed(1) + ' ' + zy.toFixed(1) + 'L' + px + ' ' + py + '" class="doel"/>' +
+        '<path d="M' + (px - dx / 2).toFixed(1) + ' ' + (py + dy / 2).toFixed(1) + 'L' + (px + dx / 2).toFixed(1) + ' ' + (py - dy / 2).toFixed(1) + '" class="paneel"/><rect x="230" y="' + (100 - deel * 80).toFixed(1) + '" width="24" height="' + (deel * 80).toFixed(1) + '" class="sterkte"/><text x="242" y="116" class="lab" text-anchor="middle">' + Math.round(deel * 100) + '%</text></svg>';
+      root.querySelector('[data-kv]')!.textContent = String(kant);
+      const say = root.querySelector('[data-say]')!;
+      if (ronde >= ZON_HOOGTES.length) { root.querySelector('[data-q]')!.textContent = ''; return; }
+      root.querySelector('[data-q]')!.textContent = (ronde === 0 ? t('Zomer') : t('Winter')) + t(': de zon staat ') + h + t(' graden hoog.');
+      say.textContent = t('Het paneel vangt ') + Math.round(deel * 100) + t('% van wat het recht op de zon zou vangen.');
+      if (deel === 1) {
+        ronde++;
+        if (ronde >= ZON_HOOGTES.length) { say.textContent = t('Beide gevangen. Hoe lager de zon, hoe steiler het paneel moet staan.'); done(); draw(); }
+        else say.textContent = t('Recht erop. Nu is het winter.');
+      }
+    };
+    k.oninput = draw; draw();
+  },
+};
+
+/** Les De windmolen: schuif de windsnelheid en zie het vermogen. */
+const windkracht: Widget = {
+  html: () => '<div data-scope></div><label class="field pc-range"><span>' + t('Wind') + ' <b data-vv></b> ' + t('meter per seconde') + '</span><input type="range" min="0" max="30" step="1" value="2" data-v></label><p class="pc-big" data-q role="status"></p><p data-say role="status"></p>',
+  mount: (root, done) => {
+    const v = root.querySelector<HTMLInputElement>('[data-v]')!, gezien = new Set<number>();
+    let lijn = '';
+    for (let i = 0; i <= 30; i++) lijn += (i ? 'L' : 'M') + (20 + i * 8.5).toFixed(1) + ' ' + (100 - windDeel(i, WIND) * 80).toFixed(1);
+    const draw = () => {
+      const s = +v.value, d = windDeel(s, WIND), x = 20 + s * 8.5;
+      root.querySelector('[data-scope]')!.innerHTML = '<svg class="app-scope" viewBox="0 0 300 120" aria-hidden="true"><path d="M20 100H280" class="as"/><path d="' + lijn + '" class="doel"/><path d="M' + x.toFixed(1) + ' 14V104" class="naald"/><circle cx="' + x.toFixed(1) + '" cy="' + (100 - d * 80).toFixed(1) + '" r="6" class="punt"/><text x="24" y="14" class="lab">' + t('vol vermogen') + '</text></svg>';
+      root.querySelector('[data-vv]')!.textContent = String(s);
+      if (s === WIND.vol || s === WIND.vol / 2) gezien.add(s);
+      const say = root.querySelector('[data-say]')!;
+      say.textContent = s < WIND.start ? t('Te weinig wind: de molen staat stil.') : s >= WIND.storm ? t('Storm: de molen zet zich stil.') : d === 1 ? (s === WIND.vol ? t('Vol vermogen. Harder waaien geeft niet meer: de wieken draaien uit de wind.') : t('Nog steeds vol vermogen.')) : t('De molen geeft ') + num(d * 100, d < 0.1 ? 1 : 0) + t('% van zijn volle vermogen.') + (s === WIND.vol / 2 ? ' ' + t('Half zo hard waaien geeft maar een achtste.') : '');
+      root.querySelector('[data-q]')!.textContent = !gezien.has(WIND.vol) ? t('Zoek waar de molen zijn volle vermogen haalt.') : !gezien.has(WIND.vol / 2) ? t('Zet de wind nu op de helft daarvan.') : t('Twee keer zo hard waaien gaf acht keer zoveel.');
+      if (gezien.size === 2) done();
+    };
+    v.oninput = draw; draw();
+  },
+};
+
+/** Les Energie opslaan: uren of weken? */
+const opslagDuur = twoWayWidget(OPSLAG_DUUR.map((x) => ({ what: x.what, yes: x.uren })), ['clock', () => t('Uren')], ['calendar', () => t('Weken')], () => t('Alles goed. Accu’s voor de avond, water en waterstof voor lange tijd.'));
+
+/** Les Vraag en aanbod: zet de gascentrale zo dat het net op 50 hertz staat. */
+const netBalans: Widget = {
+  html: () => '<p class="pc-big" data-q role="status"></p><div data-scope></div><label class="field pc-range"><span>' + t('Gascentrale') + ' <b data-gv></b> GW</span><input type="range" min="0" max="12" step="1" value="0" data-g></label><p data-say role="status"></p>',
+  mount: (root, done) => {
+    let ronde = 0, melding = '';
+    const g = root.querySelector<HTMLInputElement>('[data-g]')!;
+    const draw = () => {
+      const r = NET_RONDES[Math.min(ronde, NET_RONDES.length - 1)], gas = +g.value, aanbod = r.zon + r.wind + gas, f = netFreq(aanbod, r.vraag), staaf = (x: number, y: number, hgt: number, cls: string) => '<rect x="' + x + '" y="' + (y - hgt * 5).toFixed(1) + '" width="40" height="' + (hgt * 5).toFixed(1) + '" class="' + cls + '"/>';
+      const hoek = Math.max(-60, Math.min(60, (f - 50) * 300)), rr = (hoek * Math.PI) / 180;
+      root.querySelector('[data-scope]')!.innerHTML = '<svg class="app-scope" viewBox="0 0 300 120" aria-hidden="true"><path d="M10 104H170" class="as"/>' + staaf(20, 104, r.vraag, 'teveel') + staaf(80, 104, r.zon, 'zon') + staaf(80, 104 - r.zon * 5, r.wind, 'sterkte') + staaf(80, 104 - (r.zon + r.wind) * 5, gas, 'gas') +
+        '<text x="40" y="116" class="lab" text-anchor="middle">' + t('vraag') + '</text><text x="100" y="116" class="lab" text-anchor="middle">' + t('aanbod') + '</text>' +
+        '<path d="M190 90A50 50 0 0 1 290 90" class="as" fill="none"/><path d="M240 90L' + (240 + 44 * Math.sin(rr)).toFixed(1) + ' ' + (90 - 44 * Math.cos(rr)).toFixed(1) + '" class="naald"/><text x="240" y="110" class="lab" text-anchor="middle">' + num(f, 2) + ' Hz</text></svg>';
+      root.querySelector('[data-gv]')!.textContent = String(gas);
+      const say = root.querySelector('[data-say]')!;
+      if (ronde >= NET_RONDES.length) { root.querySelector('[data-q]')!.textContent = t('Het net bleef de hele dag in balans.'); return; }
+      root.querySelector('[data-q]')!.textContent = w(r.what) + t(': vraag ') + r.vraag + t(' GW, zon ') + r.zon + t(' GW, wind ') + r.wind + ' GW.';
+      say.textContent = melding + (f < 50 ? t('Te weinig aanbod: de frequentie zakt.') : f > 50 ? t('Te veel aanbod: de frequentie stijgt.') : '');
+      if (f === 50) {
+        ronde++;
+        if (ronde >= NET_RONDES.length) { say.textContent = t('Precies 50 hertz, vier keer. Zo houdt het net zich elke seconde in balans.'); done(); draw(); }
+        else { melding = t('Precies 50 hertz. Nu verandert de vraag.') + ' '; draw(); }
+      }
+    };
+    g.oninput = () => { melding = ''; draw(); }; draw();
+  },
+};
+
 const APP_SET: KijkSet = {
-  lessons: APP_LESSONS, chapter: APP_CHAPTER, home: '#pad-apparaten', widgets: { onweer, toon, oorVeilig: oorVeiligW, spreekspoel, knipperToon, klankkleur, versterker, meetsnelheid, bitsPerMeting, dacTrap, mp3, buffer, luchtNodig, antenne, amFm, afstemmen, ontvangerKeten, klif, hoogLaag, staafKegel, scherpGenoeg, rgbMengen, beeldjes, cameraKeten, videoVerschil, lijnVoorLijn, beeldsignaal, lcdLaag, oledLcd, kabel, tvKeten, aanraak },
+  lessons: APP_LESSONS, chapter: APP_CHAPTER, home: '#pad-apparaten', widgets: { onweer, toon, oorVeilig: oorVeiligW, spreekspoel, knipperToon, klankkleur, versterker, meetsnelheid, bitsPerMeting, dacTrap, mp3, buffer, luchtNodig, antenne, amFm, afstemmen, ontvangerKeten, klif, hoogLaag, staafKegel, scherpGenoeg, rgbMengen, beeldjes, cameraKeten, videoVerschil, lijnVoorLijn, beeldsignaal, lcdLaag, oledLcd, kabel, tvKeten, aanraak, batterijSerie, accuDuur, kwhRekenen, wisselspanning, trafo, netKeten, zonHoek, windkracht, opslagDuur, netBalans },
   cover: () => '',
-  end: t('Je weet nu hoe geluid en beeld getallen worden, hoe ze door de lucht reizen en hoe een scherm ze laat zien.'),
+  end: t('Je weet nu hoe geluid en beeld getallen worden, hoe een scherm ze laat zien en waar de stroom vandaan komt.'),
 };
 export const renderAppLesson = (slug: string): void => renderKijkLesson(APP_SET, slug);

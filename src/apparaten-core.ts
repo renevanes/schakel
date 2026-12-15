@@ -159,3 +159,24 @@ export function kabelBeste(beelden: { b: number; h: number }[], fps: number[], g
 }
 /** Hoe een signaal van één lijn loopt: eerst de tik onder zwart, dan per stukje de helderheid (0, 1 of 2). Hoogte 0 = tik, 1 = zwart, 3 = wit. */
 export const signaalNiveaus = (lijn: string): number[] => [0, 1, ...[...lijn].map((c) => 1 + +c)];
+
+/* ---------------------------------------------------------------- Deel 6: Energie */
+/** Spanning van n cellen achter elkaar. */
+export const serieVolt = (n: number, cel = 1.5): number => Math.round(n * cel * 10) / 10;
+/** Hoeveel uur een accu het volhoudt bij een vaste stroom. */
+export const accuUren = (mah: number, ma: number): number => mah / ma;
+/** Kilowattuur uit watt en uren. */
+export const kwh = (w: number, uur: number): number => Math.round((w * uur) / 10) / 100;
+/** Spanning van het stopcontact op een moment in milliseconde (50 hertz). */
+export const netSpanning = (ms: number, top = 325): number => Math.round(top * Math.sin((2 * Math.PI * ms) / 20));
+/** Spanning uit de tweede spoel. */
+export const trafoVolt = (n: number, inW: number, inV: number): number => Math.round((inV * n) / inW * 10) / 10;
+/** Hoeveel van het zonlicht (0 tot 1) een paneel vangt bij een kanteling en een zonnehoogte, in graden. */
+export const zonDeel = (kanteling: number, hoogte: number): number => Math.round(Math.max(0, Math.cos(((kanteling - (90 - hoogte)) * Math.PI) / 180)) * 100) / 100;
+/** Deel van het volle vermogen van een windmolen bij een windsnelheid (m/s). */
+export function windDeel(v: number, w: { start: number; vol: number; storm: number }): number {
+  if (v < w.start || v >= w.storm) return 0;
+  return v >= w.vol ? 1 : Math.round((v / w.vol) ** 3 * 1000) / 1000;
+}
+/** Netfrequentie bij een aanbod en een vraag in gigawatt. */
+export const netFreq = (aanbod: number, vraag: number): number => Math.round((50 + (aanbod - vraag) * 0.02) * 100) / 100;
