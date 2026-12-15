@@ -3,7 +3,7 @@
   "version": "0.236.0",
   "private": true,
   "license": "MIT",
-  "description": "Schakel: leer zelf een computer bouwen, van lampje tot rekenmachine (prototype)",
+  "description": "Schakel: snap hoe techniek werkt, van één lampje tot een computer en van één neuron tot een chatbot",
   "type": "module",
   "engines": {
     "node": ">=22"

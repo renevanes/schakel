@@ -1,7 +1,7 @@
 {
-  "name": "Schakel: leer techniek door te bouwen",
+  "name": "Schakel: snap hoe techniek werkt",
   "short_name": "Schakel",
-  "description": "Ontdek hoe techniek werkt door het zelf te bouwen: lampjes, een computer, programmeren, robots, sensoren en de Pico.",
+  "description": "Snap hoe techniek werkt: hoe een computer rekent, hoe AI leert, hoe een netwerk werkt en hoe je zelf iets maakt.",
   "lang": "nl",
   "start_url": "./",
   "scope": "./",

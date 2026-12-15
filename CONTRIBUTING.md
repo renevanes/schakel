@@ -1,6 +1,6 @@
 # Meedoen met Schakel
 
-Fijn dat je wilt helpen. Schakel is een leerplatform waarmee je zelf een computer leert bouwen, voor iedereen vanaf 8 jaar.
+Fijn dat je wilt helpen. Schakel is een leerplatform waarmee je snapt hoe techniek werkt, voor iedereen vanaf 8 jaar.
 
 ## Reageren en ideeën delen
 

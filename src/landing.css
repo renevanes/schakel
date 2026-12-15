@@ -114,6 +114,15 @@
 .ticks li { padding-left: 26px; position: relative; margin: 6px 0; }
 .ticks li::before { content: "✓"; position: absolute; left: 0; color: var(--ok); font-weight: 700; }
 .ticks { list-style: none; padding: 0; }
+/* Begin bij een vraag: tegels met de vraag en het pad. Op een telefoon veeg je erdoor, op een groot scherm staan ze in een raster. */
+.start-qs { list-style: none; margin: 0; padding: 0 0 4px; display: grid; gap: 10px; grid-auto-flow: column; grid-auto-columns: min(78%, 260px); overflow-x: auto; scroll-snap-type: x mandatory; }
+.start-qs li { scroll-snap-align: start; }
+.start-q { display: flex; gap: 10px; align-items: flex-start; height: 100%; padding: 14px; border-radius: 14px; background: var(--surface); border: 1px solid var(--line); border-left: 5px solid var(--pad); text-decoration: none; color: var(--ink); }
+.start-q:hover, .start-q:focus-visible { box-shadow: 0 6px 16px #0002; }
+.start-q .ic { flex: none; width: 24px; height: 24px; color: var(--pad); }
+.start-q b { display: block; font: 700 16px/1.3 var(--display); }
+.start-q small { display: block; margin-top: 4px; color: var(--muted); font-size: 14px; }
+@media (min-width: 760px) { .start-qs { grid-auto-flow: row; grid-auto-columns: auto; grid-template-columns: repeat(4, 1fr); overflow: visible; } }
 /* De twee hoofdroutes staan groter dan de andere paden. */
 .main-routes { grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr)); }
 .main-routes .path-card-body b { font-size: 24px; }
