@@ -91,6 +91,41 @@ export const KERNPUNTEN: Record<string, Point[]> = {
     ["Eén machine kan elk programma uitvoeren, omdat een programma ook gegevens is.", "One machine can run any program, because a program is data too."],
     ["In een relais, een buis en een stroomdeurtje bedient stroom telkens stroom, elke keer sneller.", "In a relay, a tube and a valve current always controls current, faster each time."],
   ],
+  'geschiedenis-een-programma-in-het-geheugen': [
+    ["De ENIAC moest je voor elk nieuw programma opnieuw bedraden.", "The ENIAC had to be rewired for every new program."],
+    ["Sinds 1948 staat het programma als getallen in hetzelfde geheugen als de gegevens.", "Since 1948 the program has been stored as numbers in the same memory as the data."],
+    ["Een computer haalt steeds een opdracht op, voert hem uit en zet de teller één verder.", "A computer keeps fetching an instruction, carrying it out and moving the counter on by one."],
+  ],
+  'geschiedenis-hoe-computers-onthouden': [
+    ["Een bit bewaren kan op veel manieren: als geluid, als magneetje of als lading.", "You can keep a bit in many ways: as sound, as a tiny magnet or as charge."],
+    ["Een ringkern lezen wiste de bit, dus de computer schreef hem meteen terug.", "Reading a core erased the bit, so the computer wrote it straight back."],
+    ["Werkgeheugen is snel maar vergeet zonder stroom; opslag zoals flash onthoudt ook zonder stroom.", "Working memory is fast but forgets without current; storage such as flash remembers without current."],
+  ],
+  'geschiedenis-van-transistor-tot-chip': [
+    ["De transistor werd in 1947 uitgevonden, als schakelaar zonder glas en gloeidraad.", "The transistor was invented in 1947, as a switch without glass or glowing wire."],
+    ["Een chip maakt transistors en verbindingen in één keer op een plaatje silicium.", "A chip makes transistors and connections in one go on a slice of silicon."],
+    ["Het aantal transistors op een chip verdubbelde ongeveer elke twee jaar.", "The number of transistors on a chip doubled about every two years."],
+  ],
+  'geschiedenis-een-processor-op-een-chip': [
+    ["Losse poortchips uit de 74-reeks waren lang de bouwstenen van computers.", "Separate gate chips from the 74 series were the building blocks of computers for a long time."],
+    ["In 1971 paste een hele processor op één chip: de Intel 4004.", "In 1971 a whole processor fitted on one chip: the Intel 4004."],
+    ["De eerste thuiscomputers programmeerde je met schakelaars en lampjes, getal voor getal.", "You programmed the first home computers with switches and lights, number by number."],
+  ],
+  'geschiedenis-een-computer-voor-iedereen': [
+    ["Vanaf 1977 kon je een computer kopen die thuis meteen werkte, met toetsenbord en scherm.", "From 1977 you could buy a computer that worked at home straight away, with keyboard and screen."],
+    ["Elke letter op het scherm was een rooster van puntjes, en elke rij was een getal in een geheugenchip.", "Every letter on the screen was a grid of dots, and every row was a number in a memory chip."],
+    ["Een gedeelde opbouw, zoals MSX en de pc, liet hetzelfde programma op veel merken draaien.", "A shared design, like MSX and the PC, let the same program run on many brands."],
+  ],
+  'geschiedenis-computers-gaan-praten': [
+    ["Een bericht over het internet reist in pakketjes met een adres en een volgnummer.", "A message over the internet travels in packets with an address and a sequence number."],
+    ["De ontvanger legt de pakketjes op nummer en vraagt een ontbrekend pakketje opnieuw.", "The receiver puts the packets in order by number and asks again for a missing packet."],
+    ["Het web uit 1989 legde pagina’s met links bovenop het internet.", "The web of 1989 put pages with links on top of the internet."],
+  ],
+  'geschiedenis-de-computer-in-je-zak': [
+    ["Een telefoon is een computer met een accu, dus hij moet zuinig rekenen.", "A phone is a computer with a battery, so it has to calculate thriftily."],
+    ["Bijna alles zit op één chip: processor, beelddeel, radio en meer.", "Almost everything sits on one chip: processor, picture part, radio and more."],
+    ["Een snellere klok doet meer werk, maar maakt de accu sneller leeg.", "A faster clock does more work, but empties the battery faster."],
+  ],
   'je-spullen': [
     ["Elk onderdeel heeft één taak: het prikbord verbindt, de stroomrem remt, het lampje licht op.", "Every part has one job: the board connects, the brake slows current, the light lights up."],
     ["Een blokje (chip) heeft pootjes met elk een eigen taak.", "A block (chip) has legs that each have their own job."],
