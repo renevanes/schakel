@@ -1,5 +1,13 @@
 [
   {
+    "version": "0.250",
+    "date": "2026-12-15",
+    "changes": [
+      "Nieuwe route Beveiliging: hoe aanvallen werken en hoe computers, netwerken en mensen zich beschermen, met lessen uit Netwerk, Computer bouwen, AI, Sensoren en ESP32.",
+      "Elke route heeft nu een eigen pagina die zoekmachines kunnen vinden."
+    ]
+  },
+  {
     "version": "0.249",
     "date": "2026-12-15",
     "changes": [
