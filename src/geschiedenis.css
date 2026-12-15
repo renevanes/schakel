@@ -77,3 +77,17 @@
 .gs-key { display: inline-block; width: 12px; height: 12px; margin-right: 6px; border-radius: 3px; vertical-align: -1px; }
 .gs-key.gs-rule { background: var(--brand); }
 .gs-key.gs-real { background: #e0a43a; }
+
+.gs-dots { display: grid; gap: 4px; justify-content: start; margin-bottom: 8px; }
+.gs-dotrow { display: flex; gap: 4px; align-items: center; }
+.gs-dot { width: 40px; height: 40px; border-radius: 50%; border: 2px solid var(--line); background: var(--surface); cursor: pointer; padding: 0; }
+.gs-dot.doel { background: var(--hl-soft); border-style: dashed; border-color: var(--brand); }
+.gs-dot.on { background: var(--brand); border-style: solid; border-color: var(--brand); }
+.gs-dot:focus-visible { outline: 3px solid var(--hl); outline-offset: 2px; }
+.gs-rownum { min-width: 2.4em; margin-left: 8px; font-family: var(--mono, monospace); color: var(--muted); }
+.gs-rownum.ok { color: var(--brand); }
+.gs-inbox { display: flex; flex-wrap: wrap; gap: 8px; min-height: 64px; margin: 4px 0 8px; }
+.gs-packet { display: flex; flex-direction: column; align-items: flex-start; gap: 2px; min-width: 88px; min-height: 56px; padding: 6px 10px; border: 2px solid var(--brand); border-radius: 10px; background: var(--surface); color: var(--ink); font: inherit; cursor: pointer; }
+.gs-packet small { font-size: 0.75rem; color: var(--muted); }
+.gs-packet:focus-visible { outline: 3px solid var(--hl); outline-offset: 2px; }
+.gs-msg { min-height: 1.6em; padding: 8px 12px; border-radius: 10px; background: var(--bg); font: 700 1.25rem var(--mono, monospace); letter-spacing: .05em; white-space: pre-wrap; }
