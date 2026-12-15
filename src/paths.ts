@@ -17,12 +17,13 @@ import { GESCHIEDENIS_CHAPTER, GESCHIEDENIS_CHAPTER_ID, GESCHIEDENIS_LESSONS } f
 import { TOEKOMST_CHAPTER, TOEKOMST_CHAPTER_ID, TOEKOMST_LESSONS } from './content/toekomst-lessen';
 import { PCB_CHAPTER, PCB_CHAPTER_ID, PCB_LESSONS, PCB_PARTS } from './content/pcbouw-lessen';
 import { NET_CHAPTER, NET_CHAPTER_ID, NET_LESSONS, NET_PARTS } from './content/netwerk-lessen';
+import { APP_CHAPTER, APP_CHAPTER_ID, APP_LESSONS, APP_PARTS } from './content/apparaten-lessen';
 import { REKEN_CHAPTER, REKEN_CHAPTER_ID, REKEN_LESSONS } from './content/reken-lessen';
 import { VERHAAL_CHAPTER, VERHAAL_CHAPTER_ID, VERHAAL_LESSONS } from './content/verhaal-lessen';
 import { PAD_VERHAAL_IDS as PV, PAD_VERHALEN, padVerhaalChapter } from './content/pad-verhaal';
 import { lang, t } from './i18n';
 
-export type PathKey = 'computer' | 'programmeren' | 'robots' | 'sensoren' | 'pico' | 'esp32' | 'ai' | 'samenstellen' | 'netwerk';
+export type PathKey = 'computer' | 'programmeren' | 'robots' | 'sensoren' | 'pico' | 'esp32' | 'ai' | 'samenstellen' | 'netwerk' | 'apparaten';
 
 export interface PathDef {
   key: PathKey;
@@ -102,7 +103,13 @@ export const PATHS: PathDef[] = [
     chapters: [PV.netwerk, NET_CHAPTER_ID], planned: [],
     needs: t('Alles kan op het scherm. Voor de bouwles gebruik je een prikbord, twee blokjes, een schakelaar, een knop en vier lampjes.'),
     learn: t('Hoe bits over één draad gaan, hoe pakketjes hun weg vinden en hoe je jezelf beschermt met sterke wachtwoorden en een scherp oog voor nepberichten.'), after: [],
+  },  {
+    key: 'apparaten', title: t('Hoe apparaten werken'), sub: t('Geluid, radio, beeld en de apparaten om je heen, van trilling tot scherm'), icon: 'sound',
+    chapters: [PV.apparaten, APP_CHAPTER_ID], planned: [],
+    needs: t('Alles kan op het scherm. Zet het geluid aan: bij een paar proefjes hoor je de toon die je maakt.'),
+    learn: t('Hoe een apparaat een trilling, een golf of licht omzet in een signaal, het verstuurt en er weer geluid of beeld van maakt.'), after: [],
   },
+
 ];
 
 export const pathOf = (key: string): PathDef | undefined => PATHS.find((p) => p.key === key);
@@ -141,6 +148,7 @@ export const KIJK: KijkChapter[] = [
   { id: SOFTWARE_CHAPTER_ID, chapter: SOFTWARE_CHAPTER, lessons: SOFTWARE_LESSONS },
   { id: PCB_CHAPTER_ID, chapter: PCB_CHAPTER, lessons: PCB_LESSONS, parts: PCB_PARTS },
   { id: NET_CHAPTER_ID, chapter: NET_CHAPTER, lessons: NET_LESSONS, parts: NET_PARTS },
+  { id: APP_CHAPTER_ID, chapter: APP_CHAPTER, lessons: APP_LESSONS, parts: APP_PARTS },
   { id: REKEN_CHAPTER_ID, chapter: REKEN_CHAPTER, lessons: REKEN_LESSONS },
   { id: VERHAAL_CHAPTER_ID, chapter: VERHAAL_CHAPTER, lessons: VERHAAL_LESSONS },
   { id: DIEP_CHAPTER_ID, chapter: DIEP_CHAPTER, lessons: DIEP_LESSONS },

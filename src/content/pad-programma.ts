@@ -369,4 +369,32 @@ export const PAD_PROGRAMMA: Record<string, PadProgramma> = {
       '13-2': ['Hoe houd je je berichten en je account veilig?', 'How do you keep your messages and your account safe?'],
     },
   },
+  apparaten: {
+    intro: [
+      'Een radio, een telefoon en een tv lijken heel verschillend, maar ze doen hetzelfde: ze zetten een trilling, een golf of licht om in een signaal, sturen het verder en maken er weer geluid of beeld van. In dit pad volg je die weg stap voor stap. Je begint bij geluid: wat het is, hoe je oor het hoort en hoe een luidspreker, een toon en een versterker werken.',
+      'A radio, a phone and a TV look very different, but they do the same thing: they turn a vibration, a wave or light into a signal, send it on and turn it back into sound or pictures. In this path you follow that route step by step. You start with sound: what it is, how your ear hears it and how a loudspeaker, a tone and an amplifier work.',
+    ],
+    kun: [
+      ['Uitleggen wat een signaal is en waarom apparaten golven omzetten in getallen.', 'Explain what a signal is and why devices turn waves into numbers.'],
+      ['Uitleggen wat geluid is, en wat een toon hoog, laag, hard of zacht maakt.', 'Explain what sound is, and what makes a tone high, low, loud or soft.'],
+      ['Een geluidsgolf volgen door je oor, en zeggen hoe je je oren beschermt.', 'Follow a sound wave through your ear, and say how you protect your ears.'],
+      ['Uitleggen hoe een luidspreker, een microfoon, een oscillator en een versterker werken.', 'Explain how a loudspeaker, a microphone, an oscillator and an amplifier work.'],
+    ],
+    zo: [
+      'Elke les heeft korte uitleg op drie niveaus en een proefje op het scherm: je rekent uit hoe ver het onweer is, maakt een golf na, laat een luidspreker trillen en bouwt een klank uit boventonen. Bij een paar proefjes hoor je de toon die je maakt.',
+      'Every lesson has a short explanation at three levels and an experiment on the screen: you work out how far away the storm is, copy a wave, make a loudspeaker vibrate and build a sound from overtones. In a few experiments you hear the tone you make.',
+    ],
+    voorkennis: ['Niets. Je begint bij het verhaal van wat een signaal is.', 'Nothing. You start with the story of what a signal is.'],
+    verder: ['netwerk', 'ai', 'sensoren'],
+    doel: ['Je begrijpt hoe een apparaat een trilling, een golf of licht omzet in een signaal, het verstuurt en er weer geluid of beeld van maakt.', 'You understand how a device turns a vibration, a wave or light into a signal, sends it and turns it back into sound or pictures.'],
+    kort: ['Je begint met wat een signaal is en volgt dan het geluid: van trillende lucht via je oor tot de luidspreker en de versterker. Elk hoofdstuk beantwoordt één vraag.', 'You start with what a signal is and then follow sound: from vibrating air through your ear to the loudspeaker and the amplifier. Every chapter answers one question.'],
+    reis: [
+      { titel: ['Je weet wat een signaal is en waarom apparaten met getallen werken', 'You know what a signal is and why devices work with numbers'], hoofdstuk: '28', les: 'verhaal-apparaten-van-golf-naar-getallen' },
+      { titel: ['Je legt uit hoe je stem uit een luidspreker komt', 'You explain how your voice comes out of a loudspeaker'], hoofdstuk: '29-1', les: 'app-versterker' },
+    ],
+    vragen: {
+      '28': ['Wat hebben een radio, een telefoon en een tv gemeen?', 'What do a radio, a phone and a TV have in common?'],
+      '29-1': ['Hoe wordt een trilling in de lucht een stroom in een draad, en weer terug?', 'How does a vibration in the air become a current in a wire, and back again?'],
+    },
+  },
 };

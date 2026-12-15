@@ -19,6 +19,7 @@ import { GESCHIEDENIS_CHAPTER, GESCHIEDENIS_CHAPTER_ID } from './geschiedenis-le
 import { TOEKOMST_CHAPTER, TOEKOMST_CHAPTER_ID } from './toekomst-lessen';
 import { PCB_CHAPTER_ID } from './pcbouw-lessen';
 import { NET_CHAPTER_ID } from './netwerk-lessen';
+import { APP_CHAPTER, APP_CHAPTER_ID } from './apparaten-lessen';
 import { REKEN_CHAPTER_ID } from './reken-lessen';
 import { VERHAAL_CHAPTER_ID } from './verhaal-lessen';
 import { PAD_VERHALEN } from './pad-verhaal';
@@ -1855,6 +1856,7 @@ export const nl: Content = {
     { id: VAK_CHAPTER_ID, title: 'Vakroute: elektronica en digitale techniek', sub: 'Extra route op Technisch niveau: reken zelf na wat je bouwde, zoals een vakopleiding het leert', icon: 'chip' },
     { id: GESCHIEDENIS_CHAPTER_ID, title: GESCHIEDENIS_CHAPTER.title[0], sub: GESCHIEDENIS_CHAPTER.sub[0], icon: GESCHIEDENIS_CHAPTER.icon },
     { id: TOEKOMST_CHAPTER_ID, title: TOEKOMST_CHAPTER.title[0], sub: TOEKOMST_CHAPTER.sub[0], icon: TOEKOMST_CHAPTER.icon },
+    { id: APP_CHAPTER_ID, title: APP_CHAPTER.title[0], sub: APP_CHAPTER.sub[0], icon: APP_CHAPTER.icon },
     ...PAD_VERHALEN.map((v) => ({ id: v.id, title: v.titel[0], sub: v.sub[0], icon: 'story' })),
   ],
   lessons,

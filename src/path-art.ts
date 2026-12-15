@@ -83,6 +83,14 @@ const ART: Record<PathKey, string> = {
     '<rect x="140" y="40" width="50" height="36" rx="4" fill="#2b3640"/><rect x="145" y="45" width="40" height="24" rx="2" fill="#7fb8ef"/><rect x="156" y="78" width="18" height="6" fill="#2b3640"/>' +
     '<path d="M60 58H140" stroke="#9aa7b3" stroke-width="2" stroke-dasharray="4 4"/>' + [74, 96, 118].map((x) => '<rect x="' + (x - 6) + '" y="52" width="12" height="12" rx="2" fill="#e8a10c"/>').join('') +
     '<rect x="88" y="16" width="24" height="18" rx="3" fill="#2f9e57"/><path d="M93 16v-5a7 7 0 0 1 14 0v5" fill="none" stroke="#2f9e57" stroke-width="3"/>' + leds([165], 100, ['#2fb457']),
+  /* Een radio met een luidspreker en een antenne, geluidsgolven, en een klein tv-scherm met een golf erop. */
+  apparaten:
+    '<path d="M40 34L70 10" stroke="#2b3640" stroke-width="3" stroke-linecap="round"/><circle cx="70" cy="10" r="3" fill="#2b3640"/>' +
+    '<rect x="14" y="34" width="90" height="62" rx="8" fill="#8a6500"/><circle cx="44" cy="65" r="20" fill="#2b3640"/><circle cx="44" cy="65" r="8" fill="#5b6470"/>' +
+    '<rect x="72" y="46" width="24" height="10" rx="2" fill="#e6f4f3"/><path d="M78 46v10" stroke="#c4501b" stroke-width="2"/><circle cx="84" cy="78" r="6" fill="#c9ccd1"/>' +
+    '<path d="M110 54a14 14 0 0 1 0 22M118 46a26 26 0 0 1 0 38" fill="none" stroke="#9aa7b3" stroke-width="3" stroke-linecap="round"/>' +
+    '<rect x="134" y="30" width="56" height="42" rx="4" fill="#2b3640"/><rect x="139" y="35" width="46" height="32" rx="2" fill="#7fb8ef"/>' +
+    '<path d="M142 51q5-12 10 0t10 0t10 0t10 0" fill="none" stroke="#14202b" stroke-width="2"/><rect x="155" y="74" width="14" height="6" fill="#2b3640"/>' + leds([162], 100, ['#ffc23a']),
 };
 
 /** Het plaatje van een pad, als losse SVG. Het is versiering: de naam van het pad staat er altijd naast. */

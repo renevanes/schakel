@@ -10,9 +10,10 @@ import { PCB_LESSONS } from '../src/content/pcbouw-lessen';
 import { REKEN_LESSONS } from '../src/content/reken-lessen';
 import { VERHAAL_LESSONS } from '../src/content/verhaal-lessen';
 import { PAD_VERHALEN } from '../src/content/pad-verhaal';
+import { APP_LESSONS } from '../src/content/apparaten-lessen';
 import { lessonArt, lessonArtKeys, makeArt } from '../src/lesson-art';
 
-const ALL = [...DIEP_LESSONS, ...VAK_LESSONS, ...GESCHIEDENIS_LESSONS, ...TOEKOMST_LESSONS, ...NET_LESSONS, ...AI_LESSONS, ...PC_LESSONS, ...PCB_LESSONS, ...REKEN_LESSONS, ...VERHAAL_LESSONS, ...PAD_VERHALEN.flatMap((v) => v.lessons)];
+const ALL = [...DIEP_LESSONS, ...VAK_LESSONS, ...GESCHIEDENIS_LESSONS, ...TOEKOMST_LESSONS, ...NET_LESSONS, ...AI_LESSONS, ...PC_LESSONS, ...PCB_LESSONS, ...REKEN_LESSONS, ...VERHAAL_LESSONS, ...APP_LESSONS, ...PAD_VERHALEN.flatMap((v) => v.lessons)];
 
 describe('de tekeningen bij de kijklessen', () => {
   it('horen bij bestaande lessen en hebben precies één tekening per uitlegkaart en per maakstap', () => {
