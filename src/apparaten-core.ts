@@ -180,3 +180,11 @@ export function windDeel(v: number, w: { start: number; vol: number; storm: numb
 }
 /** Netfrequentie bij een aanbod en een vraag in gigawatt. */
 export const netFreq = (aanbod: number, vraag: number): number => Math.round((50 + (aanbod - vraag) * 0.02) * 100) / 100;
+
+/* ---------------------------------------------------------------- Deel 7: Magneten en motoren */
+/** Hoeveel paperclips een elektromagneet tilt bij een aantal wikkelingen en een stroom in ampère. */
+export const paperclips = (wikkelingen: number, ampere: number): number => Math.floor((wikkelingen * ampere) / 10 + 1e-9);
+/** Welke stroomrichting de spoel na een aantal halve slagen nodig heeft om door te draaien. */
+export const motorRichting = (halveSlagen: number): '+' | '-' => (halveSlagen % 2 === 0 ? '+' : '-');
+/** Hoeveel stappen een stappenmotor zet voor een hoek in graden. */
+export const stappenVoor = (hoek: number, perRondje: number): number => Math.round((hoek / 360) * perRondje);

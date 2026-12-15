@@ -6,6 +6,8 @@
 
 /** Gewone woorden: gewoon Nederlands of Engels, of een samenstelling van woorden die al uitgelegd zijn. Kleine letters. */
 export const GEWOON: string[] = [
+  /* Hoe apparaten werken, deel Magneten en motoren (15 dec 2026). */
+  'aardmetalen', 'accelerates', 'afgesteld', 'ampèrewindingen', 'axis', 'beknellen', 'bijladen', 'cirkels', 'college', 'crane', 'cruise', 'drone', 'drones', 'filament', 'halfje', 'hospital', 'hovering', 'hub', 'lecture', 'liften', 'magneetparen', 'naafdynamo', 'neodymium', 'noodradio', 'opwindzaklamp', 'polen', 'poles', 'recharge', 'regenerative', 'scanner', 'schudlamp', 'scrapyard', 'sloopkraan', 'standstill', 'stilstand', 'streepjesschijf', 'striped', 'toeren', 'tuned', 'versnellingsbak', 'vonken', 'voorwiel', 'ziekenhuis',
   /* Hoe apparaten werken, deel Energie (15 dec 2026). */
   'Natrium', 'Snelladen', 'Sodium', 'aardappel', 'absorb', 'absurd', 'accidentally', 'accuparken', 'afternoons', 'alternates', 'autoaccu', 'avonden', 'beschaduwde', 'bestrijkt', 'beurs', 'beursprijs', 'beveiligingen', 'blackout', 'boil', 'bruggelijkrichter', 'bulten', 'cloths', 'continentaal', 'continental', 'contract', 'cooker', 'cubic', 'dioxide', 'doekjes', 'draaivaart', 'evenings', 'feeds', 'flywheel', 'fornuis', 'fought', 'gallium', 'galliumnitride', 'gearbox', 'gebruikmaken', 'gerommel', 'gezocht', 'gezwollen', 'geïsoleerd', 'gigawatt-hours', 'gigawatturen', 'heated', 'hete', 'households', 'huishoudens', 'humps', 'ingrijpen', 'inleverpunt', 'jolts', 'kerncentrale', 'koelwater', 'kolencentrale', 'kook', 'koude', 'kubieke', 'laadpalen', 'laadrondes', 'laders', 'lentedag', 'liter', 'litres', 'loosely', 'magnetostrictie', 'magnetostriction', 'maintenance', 'mangaandioxide', 'megawatt', 'megawatts', 'merkbaar', 'metaaloxide', 'middagen', 'monteur', 'motorway', 'natrium', 'neerslaan', 'nestelen', 'nitride', 'noticeably', 'nuclear', 'omleidingen', 'onderhoud', 'one-tonne', 'ontlasten', 'opgestart', 'pierce', 'potato', 'prikken', 'proeven', 'protections', 'provinciale', 'regional', 'relieving', 'restarted', 'rookmelders', 'salt', 'scheidingslaag', 'schijfjes', 'schokken', 'season', 'seasonal', 'seizoen', 'seizoensopslag', 'shaded', 'shrinking', 'siliciumpaneel', 'sluipt', 'snelweg', 'sodium', 'splijten', 'stapelde', 'stekkerdoos', 'stilligt', 'stones', 'storm', 'streden', 'stroomuitval', 'sunnier', 'sweep', 'swollen', 'tandwielkast', 'telefoonaccu', 'terugkrijgen', 'til', 'trials', 'uurtje', 'vastgesteld', 'verbrandt', 'verhit', 'verwarmen', 'vijfhonderd', 'vliegwiel', 'voedt', 'voetbalvelden', 'well-insulated', 'windier', 'windless', 'windstille', 'zoemen', 'zomerdag', 'zomers', 'zout',
   /* Hoe apparaten werken, deel Televisie en schermen (15 dec 2026). */
@@ -131,6 +133,7 @@ export const GEWOON: string[] = [
  * Die leggen niets uit en hoeven dus geen begrip te zijn.
  */
 export const NAMEN: string[] = [
+  'Hans', 'Christian', 'Ørsted', 'Lorentz',
   'AAs', 'Alessandro', 'Delivery', 'Duits', 'Dunkelflaute', 'Edison', 'Faraday', 'Portugal', 'Tesla', 'Turkey', 'Turkije', 'Volta', 'Westinghouse',
   'Bayer', 'Bayer-patroon', 'TVs', 'AV1',
   'Maxwell', 'Clerk', 'James', 'Heinrich', 'Noorwegen', 'Norway',

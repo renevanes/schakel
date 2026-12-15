@@ -231,6 +231,26 @@ export const KERNPUNTEN: Record<string, Point[]> = {
     ["Aan de frequentie zie je of vraag en aanbod in balans zijn.", "The frequency shows whether supply and demand are in balance."],
     ["Gebruik verschuiven naar momenten met veel stroom helpt het net.", "Shifting use to moments with lots of electricity helps the grid."],
   ],
+  'app-stroom-maakt-een-magneet': [
+    ["Rond een draad met stroom ontstaat een magneetveld.", "A magnetic field forms around a wire carrying current."],
+    ["Meer wikkelingen, meer stroom en een ijzeren kern maken de magneet sterker.", "More turns, more current and an iron core make the magnet stronger."],
+    ["Een relais schakelt met een klein stroompje een grote stroom.", "A relay switches a large current with a small current."],
+  ],
+  'app-de-elektromotor': [
+    ["In een motor duwen magneten een spoel met stroom rond.", "In a motor magnets push a coil with current round."],
+    ["De stroom keert bij elke halve slag om, zodat hij blijft draaien.", "The current reverses at every half turn, so it keeps turning."],
+    ["Een elektromotor zet ruim 90 procent van de stroom om in beweging.", "An electric motor turns over 90 percent of the current into movement."],
+  ],
+  'app-de-dynamo': [
+    ["Een magneet die langs een spoel beweegt, duwt stroom door de draad.", "A magnet moving past a coil pushes current through the wire."],
+    ["Een ronddraaiende magneet geeft wisselstroom: één rondje is één golf.", "A turning magnet gives alternating current: one turn is one wave."],
+    ["De stroom die je maakt, kost beweging.", "The electricity you make costs movement."],
+  ],
+  'app-stappenmotor-en-servo': [
+    ["Een stappenmotor zet bij elk pulsje één stap.", "A stepper motor takes one step with every pulse."],
+    ["Een servo meet zijn stand en draait tot die klopt.", "A servo measures its position and turns until it matches."],
+    ["Meten en bijsturen heet terugkoppeling.", "Measuring and correcting is called feedback."],
+  ],
   'verhaal-wat-doet-een-computer': [
     ["Een computer doet steeds drie dingen: onthouden, rekenen en laten zien.", "A computer always does three things: remember, calculate and show."],
     ["Alles in een computer is een getal: een letter, een foto en een liedje ook.", "Everything in a computer is a number: a letter, a photo and a song too."],

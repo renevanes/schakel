@@ -3,8 +3,8 @@
  * Teksten en gegevens staan in content/apparaten-lessen.ts, de rekenregels in apparaten-core.ts.
  * Geluid maken gebeurt met de geluidskaart van de browser zelf (Web Audio): niets van buiten, werkt ook zonder internet.
  */
-import { ACCU_GEBRUIK, ACCU_KEUZES, ACCU_MAH, BATTERIJ_DOELEN, CEL_VOLT, KWH_APPARATEN, KWH_KEUZES, NET_RONDES, NET_STAPPEN, OPSLAG_DUUR, TRAFO, TRAFO_DOELEN, WIND, WISSEL_DOELEN, WISSEL_TOP, ZON_HOOGTES, AANRAAK_DOELEN, KABEL_BEELDEN, KABEL_FPS, KABEL_GBIT, LCD_DOELEN, LIJN_BEELD, OLED_LCD, SIGNAAL_RONDES, TV_STAPPEN, CAMERA_STAPPEN, RGB_DOELEN, SCHERP_KEUZES, SCHERP_SCHERM, STAAF_KEGEL, VIDEO_PAREN, AFSTEM_SPOEL, AFSTEM_ZENDERS, AMFM_RONDES, ANTENNE_GOLVEN, ANTENNE_KEUZES, HOOG_LAAG, KLIF_KM, LUCHT_GOLVEN, ONTVANGER_BLOKKEN, APP_CHAPTER, APP_LESSONS, BITS_GRENS, DAC_RIJ, KLANK_DOELEN, MEET_KEUZES, MEET_TONEN, MP3_DELEN, ONWEER_SECONDEN, OOR_GELUIDEN, STREAM_AANVOER, TOON_DOELEN, VERSTERKER } from './content/apparaten-lessen';
-import { accuUren, kwh, netFreq, netSpanning, serieVolt, trafoVolt, windDeel, zonDeel, kabelBeste, kabelGbit, lcdDoor, signaalNiveaus, beeldje, oogPuntje, scherpKeuze, verschil, zelfdeKleur, DAC_WAARDEN, afstemFreq, antenneLengte, digitaalKwaliteit, fmKwaliteit, gevonden, modulatiePad, ontvangst, afgeplat, afronden, besteVersterking, dacGetal, dacVolt, golfPad, grootsteFout, haperingen, heenEnWeer, isToon, klankPad, kleinsteBits, kleinsteVoorraad, laagsteMeetsnelheid, onweerKm, oorVeilig, schuifNaarHz, stapjesPad, uitTop, vangtToon, versterkerPad, zelfdeKlank, zelfdeToon } from './apparaten-core';
+import { CLIP_DOELEN, DYNAMO_DOEL, MOTOR_HALVE_SLAGEN, STAPPEN_RONDJE, STAP_HOEKEN, STAP_KEUZES, ACCU_GEBRUIK, ACCU_KEUZES, ACCU_MAH, BATTERIJ_DOELEN, CEL_VOLT, KWH_APPARATEN, KWH_KEUZES, NET_RONDES, NET_STAPPEN, OPSLAG_DUUR, TRAFO, TRAFO_DOELEN, WIND, WISSEL_DOELEN, WISSEL_TOP, ZON_HOOGTES, AANRAAK_DOELEN, KABEL_BEELDEN, KABEL_FPS, KABEL_GBIT, LCD_DOELEN, LIJN_BEELD, OLED_LCD, SIGNAAL_RONDES, TV_STAPPEN, CAMERA_STAPPEN, RGB_DOELEN, SCHERP_KEUZES, SCHERP_SCHERM, STAAF_KEGEL, VIDEO_PAREN, AFSTEM_SPOEL, AFSTEM_ZENDERS, AMFM_RONDES, ANTENNE_GOLVEN, ANTENNE_KEUZES, HOOG_LAAG, KLIF_KM, LUCHT_GOLVEN, ONTVANGER_BLOKKEN, APP_CHAPTER, APP_LESSONS, BITS_GRENS, DAC_RIJ, KLANK_DOELEN, MEET_KEUZES, MEET_TONEN, MP3_DELEN, ONWEER_SECONDEN, OOR_GELUIDEN, STREAM_AANVOER, TOON_DOELEN, VERSTERKER } from './content/apparaten-lessen';
+import { motorRichting, paperclips, stappenVoor, accuUren, kwh, netFreq, netSpanning, serieVolt, trafoVolt, windDeel, zonDeel, kabelBeste, kabelGbit, lcdDoor, signaalNiveaus, beeldje, oogPuntje, scherpKeuze, verschil, zelfdeKleur, DAC_WAARDEN, afstemFreq, antenneLengte, digitaalKwaliteit, fmKwaliteit, gevonden, modulatiePad, ontvangst, afgeplat, afronden, besteVersterking, dacGetal, dacVolt, golfPad, grootsteFout, haperingen, heenEnWeer, isToon, klankPad, kleinsteBits, kleinsteVoorraad, laagsteMeetsnelheid, onweerKm, oorVeilig, schuifNaarHz, stapjesPad, uitTop, vangtToon, versterkerPad, zelfdeKlank, zelfdeToon } from './apparaten-core';
 import { renderKijkLesson, type KijkSet, type Widget } from './pc';
 import { orderWidget, twoWayWidget } from './kijk-widgets';
 import { icon } from './icons';
@@ -854,9 +854,86 @@ const netBalans: Widget = {
   },
 };
 
+/* ---------------------------------------------------------------- Deel 7: Magneten en motoren */
+/** Les Stroom maakt een magneet: wikkelingen en stroom bepalen hoeveel paperclips hij tilt. */
+const elektromagneet: Widget = {
+  html: () => '<div data-scope></div><label class="field pc-range"><span>' + t('Wikkelingen') + ' <b data-nv></b></span><input type="range" min="0" max="50" step="10" value="10" data-n></label><label class="field pc-range"><span>' + t('Stroom') + ' <b data-iv></b> A</span><input type="range" min="0" max="1" step="0.2" value="0.2" data-i></label><p class="pc-big" data-q role="status"></p><p data-say role="status"></p>',
+  mount: (root, done) => {
+    let doel = 0;
+    const n = root.querySelector<HTMLInputElement>('[data-n]')!, i = root.querySelector<HTMLInputElement>('[data-i]')!;
+    const draw = () => {
+      const k = +n.value, a = Math.round(+i.value * 10) / 10, c = paperclips(k, a);
+      let spoel = '';
+      for (let j = 0; j < k / 5; j++) spoel += '<ellipse cx="' + (110 + j * 8) + '" cy="40" rx="3" ry="16" class="coil"/>';
+      let clips = '';
+      for (let j = 0; j < c; j++) clips += '<rect x="' + (130 + (j % 2) * 10) + '" y="' + (62 + j * 10) + '" width="22" height="8" rx="4" class="clip"/>';
+      root.querySelector('[data-scope]')!.innerHTML = '<svg class="app-scope" viewBox="0 0 300 120" aria-hidden="true"><rect x="100" y="34" width="90" height="12" rx="2" class="ijzer"/>' + spoel + clips + '<path d="M40 110H260" class="as"/></svg>';
+      root.querySelector('[data-nv]')!.textContent = String(k);
+      root.querySelector('[data-iv]')!.textContent = num(a, 1);
+      const say = root.querySelector('[data-say]')!;
+      if (doel >= CLIP_DOELEN.length) { root.querySelector('[data-q]')!.textContent = ''; return; }
+      root.querySelector('[data-q]')!.textContent = t('Til precies ') + CLIP_DOELEN[doel] + ' ' + (CLIP_DOELEN[doel] === 1 ? t('paperclip') : t('paperclips')) + '.';
+      say.textContent = t('De magneet tilt ') + c + ' ' + (c === 1 ? t('paperclip') : t('paperclips')) + '.';
+      if (c === CLIP_DOELEN[doel]) {
+        doel++;
+        if (doel >= CLIP_DOELEN.length) { say.textContent = t('Alle drie gelukt. Wikkelingen maal stroom bepaalt hoe sterk de magneet is.'); done(); draw(); }
+        else say.textContent = t('Gelukt. ') + t('Til precies ') + CLIP_DOELEN[doel] + ' ' + t('paperclips') + '.';
+      }
+    };
+    n.oninput = draw; i.oninput = draw; draw();
+  },
+};
+
+/** Les De elektromotor: kies na elke halve slag de richting van de stroom. */
+const motor: Widget = {
+  html: () => '<div data-scope></div><p class="pc-big" data-q role="status"></p><div class="row"><button type="button" class="btn ghost" data-r="+">' + icon('plus') + t('Stroom heen') + '</button><button type="button" class="btn ghost" data-r="-">' + icon('minus') + t('Stroom terug') + '</button></div><p data-say role="status"></p>',
+  mount: (root, done) => {
+    let slagen = 0;
+    const draw = (hoek: number) => {
+      const r = (hoek * Math.PI) / 180, dx = 34 * Math.cos(r), dy = 34 * Math.sin(r);
+      root.querySelector('[data-scope]')!.innerHTML = '<svg class="app-scope" viewBox="0 0 300 120" aria-hidden="true"><rect x="40" y="30" width="40" height="60" rx="4" class="magn"/><rect x="220" y="30" width="40" height="60" rx="4" class="mags"/><text x="60" y="66" class="lab" text-anchor="middle">N</text><text x="240" y="66" class="lab" text-anchor="middle">Z</text>' +
+        '<path d="M' + (150 - dx).toFixed(1) + ' ' + (60 - dy).toFixed(1) + 'L' + (150 + dx).toFixed(1) + ' ' + (60 + dy).toFixed(1) + '" class="rotor"/><circle cx="150" cy="60" r="5" class="punt"/></svg>';
+      root.querySelector('[data-q]')!.textContent = slagen >= MOTOR_HALVE_SLAGEN ? t('Twee hele rondjes.') : t('Halve slag ') + (slagen + 1) + t(' van ') + MOTOR_HALVE_SLAGEN;
+    };
+    root.querySelectorAll<HTMLButtonElement>('[data-r]').forEach((b) => {
+      b.onclick = () => {
+        if (slagen >= MOTOR_HALVE_SLAGEN) return;
+        const say = root.querySelector('[data-say]')!;
+        if (b.dataset.r !== motorRichting(slagen)) { say.textContent = t('De magneten duwen de spoel terug: hij schommelt en stopt.'); draw(slagen * 180 + 20); setTimeout(() => draw(slagen * 180), 300); return; }
+        slagen++;
+        draw(slagen * 180);
+        if (slagen >= MOTOR_HALVE_SLAGEN) { say.textContent = t('Twee rondjes. De commutator doet dit in een echte motor vanzelf, bij elke halve slag.'); done(); }
+        else say.textContent = t('Goed: de spoel draait een halve slag verder. Nu staat hij andersom.');
+      };
+    });
+    draw(0);
+  },
+};
+
+/** Les De dynamo: hoe sneller de magneet draait, hoe hoger en vaker de golf. */
+const dynamo: Widget = {
+  html: () => '<div data-scope></div><label class="field pc-range"><span>' + t('Rondjes per seconde') + ' <b data-fv></b></span><input type="range" min="0" max="60" step="5" value="10" data-f></label><p class="pc-big" data-say role="status"></p>',
+  mount: (root, done) => {
+    const f = root.querySelector<HTMLInputElement>('[data-f]')!;
+    const draw = () => {
+      const hz = +f.value, a = (hz / 60) * 40;
+      let golf = '';
+      for (let i = 0; i <= 200; i++) golf += (i ? 'L' : 'M') + (10 + i * 1.1).toFixed(1) + ' ' + (60 - a * Math.sin((i / 200) * 2 * Math.PI * (hz / 10))).toFixed(1);
+      root.querySelector('[data-scope]')!.innerHTML = '<svg class="app-scope" viewBox="0 0 300 120" aria-hidden="true"><path d="M10 60H230" class="as"/><path d="' + golf + '" class="mijn"/><circle cx="264" cy="60" r="20" class="lampje" style="opacity:' + (0.15 + (hz / 60) * 0.85).toFixed(2) + '"/><text x="120" y="114" class="lab" text-anchor="middle">' + t('een tiende seconde') + '</text></svg>';
+      root.querySelector('[data-fv]')!.textContent = String(hz);
+      root.querySelector('[data-say]')!.textContent = hz === 0 ? t('Stil: geen verandering, dus geen stroom.') : hz + t(' rondjes per seconde geven ') + hz + t(' hertz wisselstroom.') + (hz === DYNAMO_DOEL ? ' ' + t('Precies zoals het stopcontact.') : '');
+      if (hz === DYNAMO_DOEL) done();
+    };
+    f.oninput = draw; draw();
+  },
+};
+
+/** Les Stappenmotor en servo: hoeveel pulsjes voor een hoek? */
+const stappen = keuzeRondes(STAP_HOEKEN.length, (i) => t('Draai ') + STAP_HOEKEN[i] + t(' graden.'), (i) => stappenVoor(STAP_HOEKEN[i], STAPPEN_RONDJE), STAP_KEUZES, (v) => v + t(' pulsjes'), t('Een heel rondje is 360 graden en 200 stappen.'), (i) => t('Goed: ') + stappenVoor(STAP_HOEKEN[i], STAPPEN_RONDJE) + t(' stappen van 1,8 graad is ') + STAP_HOEKEN[i] + t(' graden.'), t('Tel de pulsjes, en je weet precies waar hij staat.'));
+
 const APP_SET: KijkSet = {
-  lessons: APP_LESSONS, chapter: APP_CHAPTER, home: '#pad-apparaten', widgets: { onweer, toon, oorVeilig: oorVeiligW, spreekspoel, knipperToon, klankkleur, versterker, meetsnelheid, bitsPerMeting, dacTrap, mp3, buffer, luchtNodig, antenne, amFm, afstemmen, ontvangerKeten, klif, hoogLaag, staafKegel, scherpGenoeg, rgbMengen, beeldjes, cameraKeten, videoVerschil, lijnVoorLijn, beeldsignaal, lcdLaag, oledLcd, kabel, tvKeten, aanraak, batterijSerie, accuDuur, kwhRekenen, wisselspanning, trafo, netKeten, zonHoek, windkracht, opslagDuur, netBalans },
+  lessons: APP_LESSONS, chapter: APP_CHAPTER, home: '#pad-apparaten', widgets: { onweer, toon, oorVeilig: oorVeiligW, spreekspoel, knipperToon, klankkleur, versterker, meetsnelheid, bitsPerMeting, dacTrap, mp3, buffer, luchtNodig, antenne, amFm, afstemmen, ontvangerKeten, klif, hoogLaag, staafKegel, scherpGenoeg, rgbMengen, beeldjes, cameraKeten, videoVerschil, lijnVoorLijn, beeldsignaal, lcdLaag, oledLcd, kabel, tvKeten, aanraak, batterijSerie, accuDuur, kwhRekenen, wisselspanning, trafo, netKeten, zonHoek, windkracht, opslagDuur, netBalans, elektromagneet, motor, dynamo, stappen },
   cover: () => '',
-  end: t('Je weet nu hoe geluid en beeld getallen worden, hoe een scherm ze laat zien en waar de stroom vandaan komt.'),
+  end: t('Je weet nu hoe geluid en beeld getallen worden, hoe een scherm ze laat zien, waar de stroom vandaan komt en hoe een motor draait.'),
 };
 export const renderAppLesson = (slug: string): void => renderKijkLesson(APP_SET, slug);
