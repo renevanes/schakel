@@ -1,10 +1,10 @@
 import { describe, expect, it } from 'vitest';
 import { readFileSync } from 'node:fs';
-import { GESCHIEDENIS_CHAPTER_ID, GESCHIEDENIS_LESSONS, RUIT, TIJD, TURING_START } from '../src/content/geschiedenis-lessen';
+import { AANKOMST, ACCU_WH, DAG_UUR, GESCHIEDENIS_CHAPTER_ID, GESCHIEDENIS_LESSONS, LETTER_A, PAKKETJES, RUIT, TIJD, TURING_START } from '../src/content/geschiedenis-lessen';
 import { nl } from '../src/content/nl';
 import { en } from '../src/content/en';
 import { PATHS } from '../src/paths';
-import { booleLamp, plusOne, sameCard, tapeValue, turingStart, turingStep, turnWheel, type Turing } from '../src/geschiedenis-core';
+import { batteryHours, booleLamp, plusOne, postAsk, postStart, postTap, rowValue, sameCard, tapeValue, turingStart, turingStep, turnWheel, type Turing } from '../src/geschiedenis-core';
 
 describe('route Hoe de computer ontstond', () => {
   it('heeft lessen met genoeg uitleg op elk niveau, een eigen proefje en vragen', () => {
@@ -57,5 +57,22 @@ describe('route Hoe de computer ontstond', () => {
     m = turingStart([1, 1]);
     while (!m.stopped) m = turingStep(m);
     expect(m.tape).toEqual([1, 0, 0]);
+  });
+  it('rekent de proefjes van thuiscomputer, pakketjes en accu goed uit', () => {
+    expect(rowValue([0, 1, 1, 1, 0])).toBe(LETTER_A[0]);
+    expect(rowValue([1, 1, 1, 1, 1])).toBe(LETTER_A[3]);
+    let p = postStart(AANKOMST);
+    expect(postTap(p, 2).ok).toBe(false);
+    p = postTap(p, 0).post;
+    expect(p.arrived.includes(1)).toBe(false);
+    const r = postAsk(p, PAKKETJES.length);
+    expect(r.asked).toEqual([1]);
+    p = r.post;
+    for (const n of [1, 2, 3]) { const t = postTap(p, n); expect(t.ok).toBe(true); p = t.post; }
+    expect(p.placed).toEqual([0, 1, 2, 3]);
+    expect(postAsk(p, PAKKETJES.length).asked).toEqual([]);
+    const ok = Array.from({ length: 26 }, (_, i) => Math.round((0.5 + i * 0.1) * 10) / 10).filter((g) => batteryHours(g, ACCU_WH) >= DAG_UUR);
+    expect(Math.max(...ok)).toBe(2.4);
+    expect(batteryHours(0.5, ACCU_WH)).toBeGreaterThan(DAG_UUR * 2);
   });
 });

@@ -2,8 +2,8 @@
  * Hoe de computer ontstond: de proefjes op het scherm en de tijdlijn op het voorblad (#geschiedenis-*).
  * Het lesscherm zelf is renderKijkLesson uit pc.ts. Teksten staan in content/geschiedenis-lessen.ts, de rekenregels in geschiedenis-core.ts.
  */
-import { CHIPS_MOORE, GESCHIEDENIS_CHAPTER, GESCHIEDENIS_LESSONS, RINGKERN_DOEL, RUIT, TIJD, TURING_START, VOORPANEEL } from './content/geschiedenis-lessen';
-import { OPDRACHTEN, PROGRAMMA_START, booleLamp, coresValue, machineStart, machineStep, mooreCount, readCores, sameCard, tapeValue, turingStart, turingStep, turnWheel, writeCores, type Machine, type Opdracht, type Turing } from './geschiedenis-core';
+import { CHIPS_MOORE, GESCHIEDENIS_CHAPTER, GESCHIEDENIS_LESSONS, ACCU_WH, AANKOMST, DAG_UUR, LETTER_A, PAKKETJES, RINGKERN_DOEL, RUIT, TIJD, TURING_START, VOORPANEEL } from './content/geschiedenis-lessen';
+import { OPDRACHTEN, PROGRAMMA_START, batteryHours, booleLamp, postAsk, postStart, postTap, rowValue, coresValue, machineStart, machineStep, mooreCount, readCores, sameCard, tapeValue, turingStart, turingStep, turnWheel, writeCores, type Machine, type Opdracht, type Turing } from './geschiedenis-core';
 import { renderKijkLesson, type KijkSet, type Widget } from './pc';
 import type { PcLesson } from './content/pc-lessen';
 import { icon } from './icons';
@@ -241,6 +241,77 @@ const voorpaneel: Widget = {
   },
 };
 
+/** Les 9: een letter van vijf bij zeven puntjes. Elke rij is een getal; de letter A staat licht voorgetekend. */
+const letterpuntjes: Widget = {
+  html: () => '<div class="gs-dots" data-dots role="group" aria-label="' + t('Puntjes van de letter') + '"></div><p class="pc-big" data-out role="status"></p>',
+  mount: (root, done) => {
+    const grid = LETTER_A.map(() => [0, 0, 0, 0, 0]);
+    const want = (r: number, k: number) => (LETTER_A[r] >> (4 - k)) & 1;
+    const draw = (focus?: string) => {
+      root.querySelector('[data-dots]')!.innerHTML = grid.map((row, r) => '<div class="gs-dotrow">' + row.map((b, k) => '<button type="button" class="gs-dot' + (b ? ' on' : '') + (want(r, k) ? ' doel' : '') + '" data-dot="' + r + ',' + k + '" aria-pressed="' + (b === 1) + '" aria-label="' + t('Rij ') + (r + 1) + ', ' + t('puntje ') + (k + 1) + (want(r, k) ? ', ' + t('voorgetekend') : '') + '"></button>').join('') + '<b class="gs-rownum' + (rowValue(row) === LETTER_A[r] ? ' ok' : '') + '">' + rowValue(row) + '</b></div>').join('');
+      const ok = grid.every((row, r) => rowValue(row) === LETTER_A[r]);
+      root.querySelector('[data-out]')!.textContent = ok ? t('Gelukt: de letter A is ') + LETTER_A.join(', ') + t('. Zo stond hij in de tekenchip.') : t('De getallen per rij: ') + grid.map(rowValue).join(', ') + '.';
+      if (focus) root.querySelector<HTMLElement>('[data-dot="' + focus + '"]')?.focus();
+      if (ok) done();
+    };
+    root.querySelector<HTMLElement>('[data-dots]')!.onclick = (e) => {
+      const b = (e.target as HTMLElement).closest<HTMLElement>('[data-dot]');
+      if (!b) return;
+      const [r, k] = b.dataset.dot!.split(',').map(Number);
+      grid[r][k] ^= 1; draw(b.dataset.dot);
+    };
+    draw();
+  },
+};
+
+/** Les 10: vier pakketjes komen door elkaar binnen, één raakt kwijt. Leg ze op nummer en vraag de ontbrekende opnieuw. */
+const pakketjes: Widget = {
+  html: () => '<p class="vh-kicker">' + t('Binnengekomen') + '</p><div class="gs-inbox" data-in></div><div class="row"><button type="button" class="btn ghost" data-ask>' + icon('undo') + t('Vraag opnieuw') + '</button></div><p class="vh-kicker">' + t('Het bericht') + '</p><p class="gs-msg" data-msg></p><p class="pc-big" data-out role="status"></p>',
+  mount: (root, done) => {
+    let post = postStart(AANKOMST);
+    const text = (n: number) => w(PAKKETJES[n]);
+    const draw = (msg: string) => {
+      root.querySelector('[data-in]')!.innerHTML = post.arrived.length ? post.arrived.map((n) => '<button type="button" class="gs-packet" data-pk="' + n + '" aria-label="' + t('Pakketje ') + n + ': ' + text(n).trim() + '"><small>' + t('nr. ') + n + '</small><b>' + text(n).trim() + '</b></button>').join('') : '<p class="note">' + t('Geen pakketjes meer.') + '</p>';
+      root.querySelector('[data-msg]')!.textContent = post.placed.map(text).join('') || '…';
+      root.querySelector('[data-out]')!.textContent = msg;
+    };
+    root.querySelector<HTMLElement>('[data-in]')!.onclick = (e) => {
+      const b = (e.target as HTMLElement).closest<HTMLElement>('[data-pk]');
+      if (!b) return;
+      const r = postTap(post, +b.dataset.pk!);
+      post = r.post;
+      if (post.placed.length === PAKKETJES.length) { draw(t('Gelukt: alle pakketjes liggen op nummer en het bericht is heel.')); done(); return; }
+      const next = post.placed.length;
+      draw(!post.arrived.includes(next) ? t('Nummer ') + next + t(' is niet binnengekomen. Tik op Vraag opnieuw.') : r.ok ? t('Goed. Nu zoek je nummer ') + next + '.' : t('Dat is nummer ') + b.dataset.pk + t('. Eerst moet nummer ') + next + '.');
+    };
+    root.querySelector<HTMLElement>('[data-ask]')!.onclick = () => {
+      const r = postAsk(post, PAKKETJES.length);
+      post = r.post;
+      draw(r.asked.length ? t('Opnieuw gevraagd en binnengekomen: nummer ') + r.asked.join(', ') + '.' : t('Er ontbreekt niets.'));
+    };
+    draw(t('Drie pakketjes zijn binnen. Begin bij nummer 0.'));
+  },
+};
+
+/** Les 11: de kloksnelheid van een telefoonchip tegen hoe lang de accu meegaat. */
+const accu: Widget = {
+  html: () => '<label class="field pc-range"><span>' + t('Kloksnelheid:') + ' <b data-show="ghz">1,0</b> ' + t('gigahertz') + '</span><input type="range" min="0.5" max="3" step="0.1" value="1" data-ghz></label><div class="gs-moore" data-bars aria-hidden="true"></div><p class="pc-big" data-out role="status"></p>',
+  mount: (root, done) => {
+    const input = root.querySelector<HTMLInputElement>('[data-ghz]')!;
+    const fmt = (n: number) => n.toLocaleString(lang === 'en' ? 'en-GB' : 'nl-NL', { minimumFractionDigits: 1, maximumFractionDigits: 1 });
+    const show = () => {
+      const ghz = Math.round(+input.value * 10) / 10, hours = batteryHours(ghz, ACCU_WH);
+      const best = hours >= DAG_UUR && batteryHours(ghz + 0.1, ACCU_WH) < DAG_UUR;
+      root.querySelector('[data-show="ghz"]')!.textContent = fmt(ghz);
+      root.querySelector('[data-bars]')!.innerHTML = '<span style="width:' + (ghz / 3 * 100).toFixed(1) + '%" class="gs-rule"></span><span style="width:' + Math.min(100, hours / 40 * 100).toFixed(1) + '%" class="gs-real"></span>';
+      root.querySelector('[data-out]')!.innerHTML = '<i class="gs-key gs-rule"></i>' + t('Werk: ') + '<b>' + fmt(ghz) + '</b>' + t(' miljard tikken per seconde') + '<br><i class="gs-key gs-real"></i>' + t('Accu: ') + '<b>' + fmt(hours) + '</b>' + t(' uur') +
+        '<br>' + (best ? t('Gelukt: sneller kan niet als de accu een hele dag mee moet.') : hours >= DAG_UUR ? t('Dat haalt de dag. Kan het nog wat sneller?') : t('Te snel: de accu is leeg voor het einde van de dag.'));
+      if (best) done();
+    };
+    input.oninput = show; show();
+  },
+};
+
 /** De tijdlijn op het voorblad: alle lessen van de route op volgorde van hun jaar, met deze les gemarkeerd. */
 export function tijdlijn(L: PcLesson): string {
   const items = GESCHIEDENIS_LESSONS.filter((x) => TIJD[x.slug]).map((x) => ({ slug: x.slug, ...TIJD[x.slug] }));
@@ -248,8 +319,13 @@ export function tijdlijn(L: PcLesson): string {
 }
 
 const GESCHIEDENIS_SET: KijkSet = {
-  lessons: GESCHIEDENIS_LESSONS, chapter: GESCHIEDENIS_CHAPTER, home: '#pad-computer', widgets: { tandwielen, ponskaart, boole, turing, geheugenprogramma, ringkern, moore, voorpaneel },
+  lessons: GESCHIEDENIS_LESSONS, chapter: GESCHIEDENIS_CHAPTER, home: '#pad-computer', widgets: { tandwielen, ponskaart, boole, turing, geheugenprogramma, ringkern, moore, voorpaneel, letterpuntjes, pakketjes, accu },
   cover: tijdlijn,
-  end: t('Je weet nu welke ideeën een computer maakten, van tandwielen en gaatjes tot een processor op één chip. Je ziet ze allemaal terug in wat je zelf bouwt.'),
+  end: t('Je weet nu welke ideeën een computer maakten, van tandwielen en gaatjes tot de telefoon in je zak. Je ziet ze allemaal terug in wat je zelf bouwt.'),
 };
-export const renderGeschiedenisLesson = (slug: string): void => renderKijkLesson(GESCHIEDENIS_SET, slug);
+/** Schuif de tijdlijn zo dat deze les in beeld staat; op een smal scherm past niet de hele tijdlijn. */
+function centerTimeline(): void {
+  const list = document.querySelector<HTMLElement>('.gs-time'), now = list?.querySelector<HTMLElement>('.now');
+  if (list && now) list.scrollLeft = now.offsetLeft - list.offsetLeft - (list.clientWidth - now.offsetWidth) / 2;
+}
+export const renderGeschiedenisLesson = (slug: string): void => { renderKijkLesson(GESCHIEDENIS_SET, slug); requestAnimationFrame(centerTimeline); };

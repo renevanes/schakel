@@ -65,3 +65,24 @@ export const writeCores = (value: number): number[] => Array.from({ length: 8 },
 
 /** De wet van Moore: 2300 transistors in 1971, elke twee jaar twee keer zoveel. */
 export const mooreCount = (jaar: number): number => 2300 * 2 ** ((jaar - 1971) / 2);
+
+/** Letters van puntjes: een rij van vijf puntjes als getal (16, 8, 4, 2, 1). */
+export const rowValue = (row: number[]): number => row.reduce((n, b) => n * 2 + b, 0);
+
+/** Pakketjes: wat er binnen is, wat al op volgorde ligt, en of een tik klopte. */
+export interface Post { arrived: number[]; placed: number[] }
+export const postStart = (aankomst: number[]): Post => ({ arrived: [...aankomst], placed: [] });
+/** Tik een binnengekomen pakketje aan. Alleen het volgende nummer mag erbij. */
+export function postTap(p: Post, n: number): { post: Post; ok: boolean } {
+  if (!p.arrived.includes(n) || n !== p.placed.length) return { post: p, ok: false };
+  return { post: { arrived: p.arrived.filter((x) => x !== n), placed: [...p.placed, n] }, ok: true };
+}
+/** Vraag de pakketjes die nog ontbreken opnieuw aan; geeft de nummers die opnieuw komen. */
+export function postAsk(p: Post, total: number): { post: Post; asked: number[] } {
+  const asked = Array.from({ length: total }, (_, i) => i).filter((i) => !p.placed.includes(i) && !p.arrived.includes(i));
+  return { post: { ...p, arrived: [...p.arrived, ...asked] }, asked };
+}
+
+/** De accu: verbruik in watt bij een kloksnelheid in gigahertz (0,3 W rust, de rest groeit met de snelheid tot de derde macht). */
+export const phoneWatt = (ghz: number): number => 0.3 + 1.2 * (ghz / 3) ** 3;
+export const batteryHours = (ghz: number, wh: number): number => wh / phoneWatt(ghz);

@@ -61,6 +61,21 @@ export const KERNPUNTEN: Record<string, Point[]> = {
     ["In 1971 paste een hele processor op één chip: de Intel 4004.", "In 1971 a whole processor fitted on one chip: the Intel 4004."],
     ["De eerste thuiscomputers programmeerde je met schakelaars en lampjes, getal voor getal.", "You programmed the first home computers with switches and lights, number by number."],
   ],
+  'geschiedenis-een-computer-voor-iedereen': [
+    ["Vanaf 1977 kon je een computer kopen die thuis meteen werkte, met toetsenbord en scherm.", "From 1977 you could buy a computer that worked at home straight away, with keyboard and screen."],
+    ["Elke letter op het scherm was een rooster van puntjes, en elke rij was een getal in een geheugenchip.", "Every letter on the screen was a grid of dots, and every row was a number in a memory chip."],
+    ["Een gedeelde opbouw, zoals MSX en de pc, liet hetzelfde programma op veel merken draaien.", "A shared design, like MSX and the PC, let the same program run on many brands."],
+  ],
+  'geschiedenis-computers-gaan-praten': [
+    ["Een bericht over het internet reist in pakketjes met een adres en een volgnummer.", "A message over the internet travels in packets with an address and a sequence number."],
+    ["De ontvanger legt de pakketjes op nummer en vraagt een ontbrekend pakketje opnieuw.", "The receiver puts the packets in order by number and asks again for a missing packet."],
+    ["Het web uit 1989 legde pagina’s met links bovenop het internet.", "The web of 1989 put pages with links on top of the internet."],
+  ],
+  'geschiedenis-de-computer-in-je-zak': [
+    ["Een telefoon is een computer met een accu, dus hij moet zuinig rekenen.", "A phone is a computer with a battery, so it has to calculate thriftily."],
+    ["Bijna alles zit op één chip: processor, beelddeel, radio en meer.", "Almost everything sits on one chip: processor, picture part, radio and more."],
+    ["Een snellere klok doet meer werk, maar maakt de accu sneller leeg.", "A faster clock does more work, but empties the battery faster."],
+  ],
   'je-spullen': [
     ["Elk onderdeel heeft één taak: het prikbord verbindt, de stroomrem remt, het lampje licht op.", "Every part has one job: the board connects, the brake slows current, the light lights up."],
     ["Een blokje (chip) heeft pootjes met elk een eigen taak.", "A block (chip) has legs that each have their own job."],
