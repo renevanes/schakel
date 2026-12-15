@@ -1,5 +1,12 @@
 [
   {
+    "version": "0.229",
+    "date": "2026-12-15",
+    "changes": [
+      "Bij Proberen springt het scherm niet meer naar boven als een proef lukt: Gelukt staat nu vlak bij de knoppen, met Lees waarom."
+    ]
+  },
+  {
     "version": "0.228",
     "date": "2026-12-14",
     "changes": [
