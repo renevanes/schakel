@@ -24,6 +24,7 @@ import { levelClick } from './level-switch';
 import { markLooked, markViewed, nextLessonAfter, nextUpNote, questionCounts, updateLooked, viewSummary } from './lesson-progress';
 import { klaarHead, klaarScreen } from './klaar';
 import { leesKop, leesTekst } from './leesbaar';
+import { ookIn, terugBalk, uitstapBlok } from './uitstapjes';
 import './pc.css';
 
 const w = (x: Words): string => x[lang === 'en' ? 1 : 0];
@@ -283,7 +284,7 @@ export function renderKijkLesson(set: KijkSet, slug: string): void {
   const cardText = (c: PcLesson['cards'][number]): string => w(level === 'maker' ? c.levels?.maker ?? c.levels?.bouwer ?? c.p : level === 'bouwer' ? c.levels?.bouwer ?? c.p : c.p);
   document.body.classList.add('lesmodus');
   view.classList.add('les');
-  view.innerHTML = lessonTop(home, w(L.title), '', levelSwitch(level)) + '<section id="card" class="stack pc-lesson"></section><div class="row code-nav"></div>';
+  view.innerHTML = lessonTop(home, w(L.title), '', levelSwitch(level)) + terugBalk(L.slug) + '<section id="card" class="stack pc-lesson"></section><div class="row code-nav"></div>';
   const card = $('#card'), navRow = $('.code-nav');
 
   const paceCard = () => paceChoice(pace(), t('Meteen naar de vragen'));
@@ -308,12 +309,12 @@ export function renderKijkLesson(set: KijkSet, slug: string): void {
           groups, href: hrefFor, detail: computer ? undefined : { uitleg: L.cards.length + t(' kaarten: ') + L.cards.slice(0, 3).map((c) => w(c.h)).join(' · ') + (L.cards.length > 3 ? ' …' : ''), probeer: (L.make ? t('Maak het zelf, daarna ') : '') + w(L.widget.h) }, extra: (store.done[L.slug] ? '' : viewSummary(L.slug, [
             { label: t('Uitleg'), keys: screens.filter(x => x.kind === 'uitleg').map(x => keyOf(x)!) },
             { label: L.make ? t('Maken') : t('Proberen'), keys: screens.filter(x => x.kind === 'maak' || x.kind === 'probeer').map(x => keyOf(x)!) },
-          ], questionCounts(L.slug, questions), questionsHref())) + builtCard() + extraLink + related(),
+          ], questionCounts(L.slug, questions), questionsHref())) + builtCard() + extraLink + related() + ookIn(L.slug),
         });
       }
       case 'uitleg': {
         const c = L.cards[s.n];
-        return '<div class="card stack"><h2 tabindex="-1">' + leesKop(w(c.h)) + '</h2>' + lessonArt(L.slug, s.n) + leesTekst(cardText(c)) + (leveled ? easierButton(level) : '') + '</div>' + (s.n === 0 ? builtCard() : '');
+        return '<div class="card stack"><h2 tabindex="-1">' + leesKop(w(c.h)) + '</h2>' + lessonArt(L.slug, s.n) + leesTekst(cardText(c)) + (leveled ? easierButton(level) : '') + '</div>' + uitstapBlok(L.slug, s.n) + (s.n === 0 ? builtCard() : '');
       }
       case 'maak': {
         const m = L.make!;
