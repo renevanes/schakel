@@ -9,9 +9,9 @@ import { PAD_VERHALEN } from '../src/content/pad-verhaal';
 const verhaal = (k: string): string[] => PAD_VERHALEN.find((v) => v.pad === k)!.lessons.map((l) => l.slug);
 
 describe('Pc samenstellen', () => {
-  it('heeft zes lessen met uitleg, een proefje en vragen, in het Nederlands en het Engels', () => {
-    expect(PCB_LESSONS).toHaveLength(6);
-    expect(new Set(PCB_LESSONS.map((l) => l.widget.w)).size).toBe(6);
+  it('heeft zeven lessen met uitleg, een proefje en vragen, in het Nederlands en het Engels', () => {
+    expect(PCB_LESSONS).toHaveLength(7);
+    expect(new Set(PCB_LESSONS.map((l) => l.widget.w)).size).toBe(7);
     const src = readFileSync('src/pcbouw.ts', 'utf8');
     for (const l of PCB_LESSONS) {
       expect(l.slug).toMatch(/^pcb-[a-z0-9-]+$/);
