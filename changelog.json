@@ -1,5 +1,12 @@
 [
   {
+    "version": "0.237",
+    "date": "2026-12-15",
+    "changes": [
+      "Met de speld in het uitlegvenster pin je een begrip vast als notitie: het venster blijft staan terwijl je verder gaat, je schrijft er je eigen aantekening bij, en met de knop Notities haal je het terug. Maak de speld los om het weer weg te halen."
+    ]
+  },
+  {
     "version": "0.236",
     "date": "2026-12-15",
     "changes": [
