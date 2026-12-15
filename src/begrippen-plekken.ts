@@ -11,10 +11,17 @@ import { niveausNl } from './content/niveaus';
 import { niveausEn } from './content/en-niveaus';
 import type { TheoryModule } from './content/theorie';
 import type { Content, Lesson } from './content/types';
+import type { CodeLessonDef } from './content/code-lessen';
 import { PATHS, codeSet, kijkLesson, pathItems } from './paths';
 
 /** Een les waarin een begrip staat. level: het begrip staat er alleen in de tekst Met vakwoorden (bouwer) of Technisch (maker). */
-export interface TermSpot { slug: string; title: string; href: string; lesson?: Lesson; level?: 'bouwer' | 'maker' }
+export interface TermSpot {
+  slug: string; title: string; href: string; lesson?: Lesson; level?: 'bouwer' | 'maker';
+  /** Het hoofdstuk en het pad waar de les in staat, voor onder de lesnaam en het icoon. */
+  chapter?: string; icon?: string; path?: string;
+  /** De programmeerles zelf, voor zijn plaatje. */
+  code?: CodeLessonDef;
+}
 export interface TermSpots {
   /** De les waar je het begrip leert: Hier leer je het. */
   home: Map<string, TermSpot>;
@@ -73,22 +80,23 @@ export function termSpots(content: Content, modules: TheoryModule[], lang: Lang,
     for (const it of pathItems(content, p)) {
       if (done.has(it.slug)) continue;
       done.add(it.slug);
-      const spot = { slug: it.slug, title: it.title, href: it.href };
+      const spot: Omit<TermSpot, 'level'> = { slug: it.slug, title: it.title, href: it.href, chapter: it.chapter.title, icon: it.chapter.icon, path: p.title };
       if (it.lesson) {
         const L = it.lesson, lv = levels[L.slug];
         const texts: Texts = { main: modules.filter((m) => m.lesson === L.slug).map(moduleText), bouwer: lv ? [lv.bouwer.learn, lv.bouwer.snap] : [], maker: lv ? [lv.maker.learn, lv.maker.snap] : [] };
         add({ ...spot, lesson: L }, texts, map.used.get(L.id));
         continue;
       }
-      const lesson = kijkLesson(it.slug) ?? code.find((l) => l.slug === it.slug);
-      if (lesson) add(spot, collect(lesson, lang, { main: [], bouwer: [], maker: [] }));
+      const kijk = kijkLesson(it.slug), prog = code.find((l) => l.slug === it.slug);
+      if (kijk) add(spot, collect(kijk, lang, { main: [], bouwer: [], maker: [] }));
+      else if (prog) add({ ...spot, code: prog }, collect(prog, lang, { main: [], bouwer: [], maker: [] }));
     }
   }
   const home = new Map<string, TermSpot>();
   for (const id of Object.keys(content.glossary)) {
     const spots = all.get(id) ?? [];
     const first = map.intro.get(id)?.lesson;
-    if (first) { home.set(id, spots.find((s) => s.lesson === first) ?? { slug: first.slug, title: first.title, href: '#les-' + first.id, lesson: first }); continue; }
+    if (first) { home.set(id, spots.find((s) => s.lesson === first && !s.level) ?? spots.find((s) => s.lesson === first) ?? { slug: first.slug, title: first.title, href: '#les-' + first.id, lesson: first }); continue; }
     const chosen = spots.find((s) => s.slug === TERM_LESSON[id]);
     if (chosen) { home.set(id, chosen); continue; }
     const plain = spots.filter((s) => !s.level), titled = (list: TermSpot[]) => list.find((s) => inTitle(id, s.title, content, lang));

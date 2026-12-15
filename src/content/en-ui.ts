@@ -2830,6 +2830,8 @@ export const ui: Record<string, string> = {
   "Hier leer je het": "This is where you learn it",
   "Het staat in de uitleg bij dit niveau. Kies het bovenin de les.": "It is in the explanation at this level. Choose it at the top of the lesson.",
   "En nog in ": "And in ",
+  "Groter of kleiner": "Bigger or smaller",
+  "Uitgelegd in deze les:": "Explained in this lesson:",
   " andere lessen.": " other lessons.",
   "Hier kom je het weer tegen": "Where you meet it again",
   "Theorie met proefjes": "Theory with experiments",
