@@ -3737,4 +3737,12 @@ export const ui: Record<string, string> = {
   "Sla de vragen over": "Skip the questions",
   "Les bekeken": "Lesson viewed",
   "Je hebt de les tot het eind gezien.": "You have seen the lesson to the end.",
+  "Einde van de les": "End of the lesson",
+  "Dit weet je nu": "What you know now",
+  "Nieuwe begrippen": "New terms",
+  "Meer bij deze les": "More on this lesson",
+  "Je bent klaar met deze les. Alles hier is extra.": "You have finished this lesson. Everything here is extra.",
+  "Een uitdaging, oefenvragen, het proefbord en hoe het echt werkt.": "A challenge, practice questions, the test board and how it really works.",
+  "Je hebt je programma nog niet nagekeken. Dat kan later ook, via het voorblad van de les.": "You have not checked your program yet. You can do that later, from the lesson's cover page.",
+  "Maak ze hieronder.": "Answer them below.",
 };

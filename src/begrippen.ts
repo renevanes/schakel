@@ -235,6 +235,12 @@ export function showTermHits(box: HTMLElement, query: string): void {
     '<a class="link" href="#zoeken?q=' + encodeURIComponent(q) + '">' + t('Alle resultaten') + '</a>';
 }
 
+/** De begrippen die je in deze les leert (hier staat hun uitleg), als knopjes voor het uitlegvel. Voor de samenvatting op Klaar. */
+export function learnedTerms(slug: string, max = 8): string {
+  const ids = [...spots().home.entries()].filter(([, S]) => S.slug === slug && !S.level).map(([id]) => id).slice(0, max);
+  return ids.length ? termChips(ids) : '';
+}
+
 /* ================= Nieuw blokje in de les ================= */
 /** De chips die in deze les voor het eerst voorkomen, als theoriescherm vooraan de les. */
 export const newChipCards = (L: Lesson): { label: string; html: string }[] =>

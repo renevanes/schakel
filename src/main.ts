@@ -1,4 +1,5 @@
 import { buildThumb } from './item-art';
+import { klaarScreen } from './klaar';
 import { mountVenster, vensterBalk } from './venster';
 import { coverDescription } from './computer-cover';
 import { handleStepCopy, leaveLessonLinks, openInsideLesson, readLessonAddress, stepIndex, stepKey, useLessonLinks, type LessonAddress } from './lesson-links';
@@ -327,7 +328,7 @@ function renderLesson(id: number, work?: 'real' | 'digital'): void {
   let predictionShown = false;
   let ph = 0, th = 0, step = 0, st: State = {}, predicted: number | null = savedPrediction ? Number(savedPrediction[0]) : null, helpAt = -1, helpFix = false;
   const editable = onProefbord(L), checks = new Map<number, Set<number>>(), testSeen = new Set<string>();
-  let workPref = work, digital = work === 'digital' || (!work && !built), onlineMode: 'bouw' | 'speel' = 'bouw', editExtra = false, pbHost: HTMLElement | null = null, pbOn = '', session: BoardSession | undefined;
+  let workPref = work, digital = work === 'digital' || (!work && !built), onlineMode: 'bouw' | 'speel' = 'bouw', editExtra = false, moreExtra = false, pbHost: HTMLElement | null = null, pbOn = '', session: BoardSession | undefined;
   const keyOf = (p: Phase, i = 0) => p === 'doel' ? undefined : stepKey(p, p === 'bouw' || p === 'theorie' ? i : undefined);
   const links = useLessonLinks('les-' + id, address => {
     clearExample(); stopProef(); sam.cancel(); stopSpeaking();
@@ -461,8 +462,13 @@ function renderLesson(id: number, work?: 'real' | 'digital'): void {
       case 'verder': {
         const lvl = (n: 1 | 2) => L.deeper.filter((d) => d.level === n).map((d) => '<details><summary>' + d.h + '</summary><p>' + d.p + '</p></details>').join('');
         const chapter = C.chapters.find((c) => c.id === L.chapter)!, inChapter = C.lessons.filter((l) => l.chapter === L.chapter);
-        return lessonReward + nextUpNote(after) + reviewSlot() + '<h2>' + t('Verder, als je wilt') + '</h2><p class="note">' + t('Je bent klaar met deze les. Alles hieronder is extra.') + '</p>' +
+        const nextRow = '<div class="row"><button class="btn" type="button" ' + (moreExtra ? 'data-screen="klaar"' : 'data-go="-1"') + '>' + icon('back') + t('Terug') + '</button><button class="btn primary" type="button" data-go="next">' + icon('next') + (after ? t('Volgende les') : t('Terug naar het pad')) + '</button></div>';
+        /* Klaar is een eigen afsluitscherm met Dit weet je nu; de extra's staan op een eigen scherm Meer bij deze les (keuzes Rene, 15 dec 2026). */
+        if (!moreExtra) return lessonReward + klaarScreen(L.slug, L.title, L.intro.learn) +
           (inChapter.every((l) => store.done[l.slug]) ? '<div class="card stack safe"><h3>' + t('Hoofdstuk ') + chapter.title + t(' is klaar') + '</h3><p>' + t('Je hebt alle ') + inChapter.length + t(' lessen van dit hoofdstuk gedaan. Bij ') + '<a href="#voortgang">' + t('Mijn voortgang') + '</a>' + t(' zie je wat je al kunt.') + '</p></div>' : '') +
+          nextUpNote(after) + reviewSlot() +
+          '<div class="card stack klaar-more"><p class="note">' + t('Een uitdaging, oefenvragen, het proefbord en hoe het echt werkt.') + '</p><div class="row"><button class="btn" type="button" data-screen="meer">' + icon('star') + t('Meer bij deze les') + '</button></div></div>' + nextRow;
+        return '<h2 tabindex="-1">' + t('Meer bij deze les') + '</h2><p class="note">' + t('Je bent klaar met deze les. Alles hier is extra.') + '</p>' +
           '<a class="btn" href="#oefenen-' + L.id + '">' + icon('chat') + t('Oefen 3 vragen') + '</a>' + practiceCard(L) + selfBuildCard(L) + rekenCard(L) +
           (onProefbord(L) ? '<div class="card stack"><h3>' + t('Wat als je iets verandert?') + '</h3><p class="note">' + t('Open deze schakeling op het proefbord. Verschuif een draadje, draai een lampje om of haal een stroomrem weg. Schakel laat zien wat er dan gebeurt en waarom.') + '</p>' +
             (editExtra ? '<div id="pb-slot"></div><div class="row"><button class="btn" type="button" data-screen="">' + icon('x') + t('Sluit het proefbord') + '</button></div>' : '<div class="row"><button class="btn primary" type="button" data-screen="bewerk">' + icon('pencil') + t('Probeer het hier') + '</button></div>') + '</div>' : '') +
@@ -474,13 +480,14 @@ function renderLesson(id: number, work?: 'real' | 'digital'): void {
           (projects.some(p => p.lessons.at(-1) === L.slug) ? '<a class="btn" href="#werktafel-' + projects.find(p => p.lessons.at(-1) === L.slug)!.key + '-1">' + t('Test je bouwwerk met vier proeven') + '</a>' : '') +
           '<details class="card fold"><summary>' + t('Voor de begeleider') + '</summary><p>' + L.coach + '</p></details>' +
           /* Meteen door naar de volgende les, met Terug ernaast, in de vaste balk onderin (wens Rene, 14 dec 2026). */
-          '<div class="row"><button class="btn" type="button" data-go="-1">' + icon('back') + t('Terug') + '</button><button class="btn primary" type="button" data-go="next">' + icon('next') + (after ? t('Volgende les') : t('Terug naar het pad')) + '</button></div>';
+          nextRow;
       }
     }
   }
 
   function render(focusIn?: string, replace = false): void {
     const phase = phases[ph];
+    if (phase !== 'verder') moreExtra = false;
     /* Tik je op een knop, dan blijft die knop op dezelfde plek staan, ook als er boven hem iets verandert. */
     const active = document.activeElement instanceof HTMLElement && card.contains(document.activeElement) ? document.activeElement : null;
     const anchorEl = focusIn && !focusIn.startsWith('[') ? card.querySelector<HTMLElement>('[data-in="' + focusIn + '"]') : !focusIn && active?.dataset.in ? active : null;
@@ -524,7 +531,7 @@ function renderLesson(id: number, work?: 'real' | 'digital'): void {
         feedback?.scrollIntoView({ block: 'nearest' });
       },
     });
-    if (phase === 'verder') mountReview(card.querySelector<HTMLElement>('[data-lesson-review]')!, L.slug, lessonQuestions, {
+    if (phase === 'verder' && !moreExtra) mountReview(card.querySelector<HTMLElement>('[data-lesson-review]')!, L.slug, lessonQuestions, {
       offerFirst: true, autoRetry: true,
       beforeQuestion: q => q.id === prediction.id ? predictFigure(L, false) : '',
       onAnswer: (q, correct, answer) => {
@@ -605,7 +612,7 @@ function renderLesson(id: number, work?: 'real' | 'digital'): void {
     const d = b.dataset;
     if (levelClick(b, L.slug, (to) => { level = to; render(); })) return;
     if (d.work) { workPref = d.work === 'digital' ? 'digital' : 'real'; digital = workPref === 'digital'; helpAt = -1; helpFix = false; render(); return; }
-    if ('screen' in d) { editExtra = !!d.screen; render(); return; }
+    if ('screen' in d) { if (d.screen === 'meer') moreExtra = true; else if (d.screen === 'klaar') moreExtra = editExtra = false; else editExtra = !!d.screen; render(); if (d.screen === 'meer' || d.screen === 'klaar') window.scrollTo(0, 0); return; }
     if ('speak' in d) { b.setAttribute('aria-pressed', String(readAloud(card, lang, b))); return; }
     if (d.strip) go(+d.strip - here(), true);
     else if (d.pace) { setPace(d.pace === 'snel' ? 'snel' : 'rustig'); render(); }

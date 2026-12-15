@@ -1,4 +1,5 @@
 import { kindTag } from './lesson-kind';
+import { klaarHead, klaarScreen } from './klaar';
 import { theoryPicture } from './course-pictures';
 import { theoryArt } from './term-art';
 import { extraTheoryArt } from './theory-art-verdieping';
@@ -356,7 +357,10 @@ export function renderModule(slug: string): void {
   const questions = m.quiz.map((q, n) => indexedQuestion('quiz-' + n, q.q, q.opts, q.a, q.why)).concat(extraQuestions(bank));
   const idx = mods.indexOf(m), next = mods[idx + 1], steps = m.cards.length + questions.length + 1;
   let at = 0;
+  /** Vragen die nog niet beantwoord of nog niet goed zijn. */
+  const openCount = () => { const { correct, improved } = quizSummary(bank, questions); return Math.max(0, questions.length - correct - improved); };
   const remember = () => {
+    const slot = view.querySelector('[data-klaar-slot]'); if (slot) slot.innerHTML = klaarHead(m.title, openCount(), false);
     const {correct, improved, unanswered} = quizSummary(bank, questions);
     if (unanswered) return;
     const log = theoryLog(), got = correct + improved;
@@ -377,7 +381,7 @@ export function renderModule(slug: string): void {
       '<div class="row"><button class="btn" type="button" data-nav="-1">' + t('Terug') + '</button>' +
       '<button class="btn primary" type="button" data-nav="1">' + (questionStatus(q, attemptFor(bank, q)) === 'unanswered' ? t('Sla over') :
       qi + 1 < questions.length ? t('Volgende vraag') : t('Verder')) + '</button></div>';
-    return kindTag('klaar') + reviewSlot() +
+    return klaarScreen(m.slug, m.title, '', openCount(), false) + reviewSlot() +
       '<div class="row"><button class="btn" type="button" data-nav="-1">' + t('Terug') + '</button></div>' +
       '<a class="btn" href="#meer-oefenen-' + m.slug + '">' + t('Oefen meer') + '</a>' +
       (game ? nameLinks([{ href: '#spel-' + game.key, ic: gameIcon(game.key), title: t('Speel: ') + game.title }]) : '') +

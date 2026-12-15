@@ -21,7 +21,8 @@ import { coverEstimate, readAloud } from './visuals';
 import { $, C, levelFor, linkTerms, save, store, view } from './shared';
 import { easierButton, levelPill, levelSwitch, type Level } from './levels';
 import { levelClick } from './level-switch';
-import { lookedOpenText, markLooked, markViewed, nextLessonAfter, nextUpNote, questionCounts, updateLooked, viewSummary } from './lesson-progress';
+import { markLooked, markViewed, nextLessonAfter, nextUpNote, questionCounts, updateLooked, viewSummary } from './lesson-progress';
+import { klaarHead, klaarScreen } from './klaar';
 import './pc.css';
 
 const w = (x: Words): string => x[lang === 'en' ? 1 : 0];
@@ -333,14 +334,12 @@ export function renderKijkLesson(set: KijkSet, slug: string): void {
         const open = !ready();
         const award = finish();
         if (open) markLooked(L.slug, questionsLeft());
-        return '<div data-question-finish>' + award + (open ? lookedCard() :
-          '<div class="card stack win"><h2 tabindex="-1">' + t('Les klaar!') + '</h2><p>' + w(L.learn) + '</p></div>') + '</div>' + nextUpNote(after) + reviewSlot() + bouwCard() + builtCard() +
+        /* Het eigen afsluitscherm: groene kop en Dit weet je nu, ook als er nog vragen open staan (keuze Rene, 15 dec 2026). */
+        return '<div data-question-finish>' + award + '</div>' + klaarScreen(L.slug, w(L.title), w(L.learn), open ? questionsLeft() : 0) + nextUpNote(after) + reviewSlot() + bouwCard() + builtCard() +
           (next ? '' : '<div class="card stack"><p>' + set.end + '</p></div>');
       }
     }
   };
-  /** Je bent aan het eind, maar er staan nog vragen open: de les is bekeken, nog niet af. */
-  const lookedCard = () => '<div class="card stack looked-card"><h2 tabindex="-1">' + icon('eye') + t('Les bekeken') + '</h2><p>' + t('Je hebt de les tot het eind gezien.') + ' ' + lookedOpenText(questionsLeft()) + '</p></div>';
   /** Naar de eerste vraag die nog open staat, anders naar het eind. */
   function questionsHref(): string {
     const n = questions.findIndex((_, k) => unanswered(k));
@@ -375,7 +374,8 @@ export function renderKijkLesson(set: KijkSet, slug: string): void {
       onAnswer: () => {
         const left = questionsLeft(), award = left ? '' : finish();
         updateLooked(L.slug, left);
-        card.querySelector('[data-question-finish]')!.innerHTML = award + (left ? lookedCard() : '<div class="card stack win"><h2>' + t('Les klaar!') + '</h2><p>' + w(L.learn) + '</p></div>');
+        card.querySelector('[data-question-finish]')!.innerHTML = award;
+        card.querySelector('[data-klaar-slot]')!.innerHTML = klaarHead(w(L.title), left);
       },
     });
   };
