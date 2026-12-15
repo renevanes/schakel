@@ -6,6 +6,7 @@
 import { workshop } from './workshop';
 import { PAD_VERHALEN } from './pad-verhaal';
 import { GESCHIEDENIS_CHAPTER, GESCHIEDENIS_CHAPTER_ID } from './geschiedenis-lessen';
+import { TOEKOMST_CHAPTER, TOEKOMST_CHAPTER_ID } from './toekomst-lessen';
 import { calculator } from './rekenmachine';
 import { computer } from './computer';
 import type { Leds, State } from '../core';
@@ -164,6 +165,7 @@ const chapters: Record<number, [string, string, string[]?]> = {
   12: ['Even deeper', 'Extra route: make your own brake, switch and relay, and see how a chip is made'],
   18: ['Specialist route: electronics and digital engineering', 'Extra route at Technical level: work out what you built yourself, the way a vocational course teaches it'],
   [GESCHIEDENIS_CHAPTER_ID]: [GESCHIEDENIS_CHAPTER.title[1], GESCHIEDENIS_CHAPTER.sub[1]],
+  [TOEKOMST_CHAPTER_ID]: [TOEKOMST_CHAPTER.title[1], TOEKOMST_CHAPTER.sub[1]],
   ...Object.fromEntries(PAD_VERHALEN.map((v): [number, [string, string]] => [v.id, [v.titel[1], v.sub[1]]])),
 };
 

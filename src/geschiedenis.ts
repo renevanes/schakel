@@ -4,6 +4,8 @@
  */
 import { CHIPS_MOORE, GESCHIEDENIS_CHAPTER, GESCHIEDENIS_LESSONS, ACCU_WH, AANKOMST, DAG_UUR, LETTER_A, PAKKETJES, RINGKERN_DOEL, RUIT, TIJD, TURING_START, VOORPANEEL } from './content/geschiedenis-lessen';
 import { OPDRACHTEN, PROGRAMMA_START, batteryHours, booleLamp, postAsk, postStart, postTap, rowValue, coresValue, machineStart, machineStep, mooreCount, readCores, sameCard, tapeValue, turingStart, turingStep, turnWheel, writeCores, type Machine, type Opdracht, type Turing } from './geschiedenis-core';
+import { APPARATEN, BLOKKEN, KERNEN, LICHT, LIJN_NM, SOMMEN, TOEKOMST_CHAPTER, TOEKOMST_LESSONS } from './content/toekomst-lessen';
+import { blokkenKeuze, halveDraai, isZeker, kansen, lichtScherp, meet, omdraaien, rekenTijd, smalsteLijn, type Qubit } from './geschiedenis-core';
 import { renderKijkLesson, type KijkSet, type Widget } from './pc';
 import type { PcLesson } from './content/pc-lessen';
 import { icon } from './icons';
@@ -312,6 +314,128 @@ const accu: Widget = {
   },
 };
 
+/** Waar de computer heen gaat, les 1: teken lijnen van 20 nanometer met drie soorten licht. */
+const licht: Widget = {
+  html: () => '<div class="row" data-src>' + LICHT.map((l) => '<button type="button" class="btn ghost" data-licht="' + l.key + '" aria-pressed="false">' + w(l.naam) + '</button>').join('') + '</div><svg class="gs-litho" viewBox="0 0 220 90" role="img" data-litho></svg><p class="pc-big" data-out role="status"></p>',
+  mount: (root, done) => {
+    const fmt = (n: number) => n.toLocaleString(lang === 'en' ? 'en-GB' : 'nl-NL');
+    const id = 'gs-blur-' + Math.random().toString(36).slice(2, 8);
+    const draw = (key?: string) => {
+      const l = LICHT.find((x) => x.key === key);
+      const blur = l ? Math.min(60, (l.nm / LIJN_NM) * 2.5) : 0;
+      const lines = [0, 1, 2, 3].map((i) => '<rect x="' + (30 + i * 44) + '" y="20" width="20" height="56" class="gs-line"/>').join('');
+      const svg = root.querySelector('[data-litho]')!;
+      svg.setAttribute('aria-label', l ? t('Wat er op het silicium komt met ') + w(l.naam).toLowerCase() : t('Vier lijnen van 20 nanometer die je wilt tekenen'));
+      svg.innerHTML = '<defs><filter id="' + id + '" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="' + blur.toFixed(1) + '"/></filter></defs><rect x="0" y="10" width="220" height="76" rx="6" class="gs-wafer"/>' +
+        (l ? '<g filter="url(#' + id + ')">' + lines + '</g>' : '') + [0, 1, 2, 3].map((i) => '<rect x="' + (30 + i * 44) + '" y="20" width="20" height="56" class="gs-target-line"/>').join('');
+      root.querySelectorAll<HTMLElement>('[data-licht]').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.licht === key)));
+      if (!l) { root.querySelector('[data-out]')!.textContent = t('De stippellijnen zijn de lijnen van 20 nanometer die je wilt tekenen. Kies een licht.'); return; }
+      const ok = lichtScherp(l.nm, LIJN_NM);
+      root.querySelector('[data-out]')!.textContent = t('Golven van ') + fmt(l.nm) + t(' nanometer: zonder trucs is de smalste lijn ongeveer ') + fmt(smalsteLijn(l.nm)) + t(' nanometer. ') + (ok ? t('Gelukt: de lijnen komen scherp en los van elkaar op de chip.') : t('De lijnen lopen in elkaar over. Je hebt kortere golven nodig.'));
+      if (ok) done();
+    };
+    root.querySelector<HTMLElement>('[data-src]')!.onclick = (e) => { const b = (e.target as HTMLElement).closest<HTMLElement>('[data-licht]'); if (b) draw(b.dataset.licht); };
+    draw();
+  },
+};
+
+/** Les 2: 64 sommen op een processor met 4 snelle kernen en op een AI-chip met 64 trage kernen. */
+const kernen: Widget = {
+  html: () => '<div class="gs-grid" data-grid aria-hidden="true"></div><div class="row">' + KERNEN.map((k) => '<button type="button" class="btn" data-chip="' + k.key + '">' + icon('play') + w(k.naam) + '</button>').join('') + '</div><p class="pc-big" data-out role="status"></p>',
+  mount: (root, done) => {
+    const tijden: Record<string, number> = {};
+    let busy = false;
+    const grid = root.querySelector<HTMLElement>('[data-grid]')!;
+    const paint = (n: number) => { grid.innerHTML = Array.from({ length: SOMMEN }, (_, i) => '<i' + (i < n ? ' class="on"' : '') + '></i>').join(''); };
+    const result = () => KERNEN.filter((k) => tijden[k.key] !== undefined).map((k) => w(k.naam) + ': ' + tijden[k.key] + t(' tikken')).join(' · ');
+    paint(0);
+    root.querySelectorAll<HTMLButtonElement>('[data-chip]').forEach((b) => b.onclick = () => {
+      if (busy) return;
+      const k = KERNEN.find((x) => x.key === b.dataset.chip)!;
+      busy = true; let tijd = 0, klaar = 0; paint(0);
+      const step = () => {
+        if (!root.isConnected) return;
+        tijd++;
+        if (tijd % k.tik === 0) klaar = Math.min(SOMMEN, klaar + k.kernen);
+        paint(klaar);
+        root.querySelector('[data-out]')!.textContent = w(k.naam) + t(' rekent: ') + klaar + t(' van ') + SOMMEN + t(' sommen, ') + tijd + t(' tikken.');
+        if (klaar < SOMMEN) { setTimeout(step, 120); return; }
+        busy = false; tijden[k.key] = rekenTijd(SOMMEN, k.kernen, k.tik);
+        const both = KERNEN.every((x) => tijden[x.key] !== undefined);
+        root.querySelector('[data-out]')!.textContent = result() + '. ' + (both ? t('De AI-chip is veel eerder klaar, ook al tikt elke kern langzamer: hij doet alle sommen tegelijk.') : t('Laat nu de andere chip rekenen.'));
+        if (both) done();
+      };
+      setTimeout(step, 120);
+    });
+    root.querySelector('[data-out]')!.textContent = t('Kies een chip om de 64 sommen te laten doen.');
+  },
+};
+
+/** Les 3: een qubit met halve draai, omdraaien en meten. */
+const qubit: Widget = {
+  html: () => '<div class="gs-qubit" data-q></div><div class="row"><button type="button" class="btn" data-op="h">' + icon('rotate') + t('Halve draai') + '</button><button type="button" class="btn" data-op="x">' + icon('flip') + t('Omdraaien') + '</button><button type="button" class="btn" data-op="m">' + icon('eye') + t('Meet') + '</button><button type="button" class="btn ghost" data-op="r">' + t('Opnieuw') + '</button></div><p class="pc-big" data-out role="status"></p>',
+  mount: (root, done) => {
+    let q: Qubit = [1, 0], ops: string[] = [], gemeten = false, terug = false;
+    const pct = (x: number) => Math.round(x * 100) + '%';
+    const draw = (msg: string) => {
+      const k = kansen(q);
+      root.querySelector('[data-q]')!.innerHTML = [0, 1].map((bit) => '<div class="gs-qrow"><b>' + bit + '</b><span class="gs-qbar"><i class="' + (q[bit] < 0 ? 'neg' : 'pos') + '" style="width:' + (Math.abs(q[bit]) * 50).toFixed(1) + '%"></i></span><small>' + (q[bit] < 0 ? t('min') : q[bit] > 0 ? t('plus') : '') + ' · ' + t('kans ') + pct(k[bit]) + '</small></div>').join('');
+      root.querySelector('[data-out]')!.textContent = msg;
+      if (gemeten && terug) done();
+    };
+    const state = () => isZeker(q, 0) ? t('Zeker 0.') : isZeker(q, 1) ? t('Zeker 1.') : t('Een mengsel: ') + pct(kansen(q)[0]) + t(' kans op 0 en ') + pct(kansen(q)[1]) + t(' kans op 1.') + (q[1] < 0 ? ' ' + t('Het deel van 1 is min.') : '');
+    root.querySelectorAll<HTMLElement>('[data-op]').forEach((b) => b.onclick = () => {
+      const op = b.dataset.op!;
+      if (op === 'r') { q = [1, 0]; ops = []; draw(t('Weer zeker 0.')); return; }
+      if (op === 'm') {
+        const mix = !isZeker(q, 0) && !isZeker(q, 1), r = meet(q, Math.random());
+        q = r.q; ops = []; if (mix) gemeten = true;
+        draw(t('Gemeten: ') + r.uitkomst + '. ' + (mix ? t('Het mengsel koos bij toeval, en blijft nu ') + r.uitkomst + '.' : t('Hij was al zeker, dus er verandert niets.')) + (gemeten && !terug ? ' ' + t('Probeer nu twee halve draaien vanaf zeker 0.') : ''));
+        return;
+      }
+      const was0 = isZeker(q, 0);
+      if (was0) ops = [];
+      q = op === 'h' ? halveDraai(q) : omdraaien(q); ops.push(op);
+      let extra = '';
+      if (isZeker(q, 0) && ops.join('') === 'hh') { terug = true; extra = ' ' + t('De delen van 1 doofden elkaar uit: twee halve draaien geven weer zeker 0.') + (gemeten ? '' : ' ' + t('Meet nu ook eens een mengsel.')); }
+      draw(state() + extra);
+    });
+    draw(t('Zeker 0.'));
+  },
+};
+
+/** Les 4: kies de RISC-V-blokken voor drie apparaten. */
+const blokken: Widget = {
+  html: () => '<p class="vh-kicker" data-dev></p><p data-doet></p><div class="row" data-blocks>' + BLOKKEN.map((b) => '<button type="button" class="gs-blok" data-blok="' + b.key + '" aria-pressed="false"><b>' + b.key + '</b><small>' + w(b.naam) + '</small></button>').join('') + '</div><div class="row"><button type="button" class="btn" data-check>' + icon('check') + t('Bouw de chip') + '</button></div><p class="pc-big" data-out role="status"></p>',
+  mount: (root, done) => {
+    let at = 0, chosen = new Set<string>(['I']);
+    const draw = (msg: string) => {
+      const dev = APPARATEN[Math.min(at, APPARATEN.length - 1)];
+      root.querySelector('[data-dev]')!.textContent = t('Apparaat ') + (Math.min(at, APPARATEN.length - 1) + 1) + t(' van ') + APPARATEN.length + ': ' + w(dev.naam);
+      root.querySelector('[data-doet]')!.textContent = w(dev.doet);
+      root.querySelectorAll<HTMLElement>('[data-blok]').forEach((b) => { const on = chosen.has(b.dataset.blok!); b.classList.toggle('on', on); b.setAttribute('aria-pressed', String(on)); });
+      root.querySelector<HTMLButtonElement>('[data-check]')!.disabled = at >= APPARATEN.length;
+      root.querySelector('[data-out]')!.textContent = msg;
+    };
+    root.querySelector<HTMLElement>('[data-blocks]')!.onclick = (e) => {
+      const b = (e.target as HTMLElement).closest<HTMLElement>('[data-blok]');
+      if (!b || at >= APPARATEN.length) return;
+      const k = b.dataset.blok!;
+      if (chosen.has(k)) chosen.delete(k); else chosen.add(k);
+      draw(t('Gekozen: ') + (BLOKKEN.filter((x) => chosen.has(x.key)).map((x) => x.key).join(' + ') || t('niets')) + '.');
+    };
+    root.querySelector<HTMLElement>('[data-check]')!.onclick = () => {
+      const dev = APPARATEN[at], r = blokkenKeuze([...chosen], dev.nodig);
+      if (r.mist.length) { draw(t('Deze chip kan het werk niet: er mist ') + r.mist.join(', ') + '.'); return; }
+      if (r.teVeel.length) { draw(t('Dit werkt, maar ') + r.teVeel.join(', ') + t(' is niet nodig. Zonder wordt de chip kleiner en zuiniger.')); return; }
+      at++; chosen = new Set(['I']);
+      if (at >= APPARATEN.length) { draw(t('Gelukt: drie chips met precies de blokken die ze nodig hebben.')); done(); return; }
+      draw(t('Precies goed. Op naar het volgende apparaat.'));
+    };
+    draw(t('Het blok I staat al aan. Zet er bij wat dit apparaat nodig heeft.'));
+  },
+};
+
 /** De tijdlijn op het voorblad: alle lessen van de route op volgorde van hun jaar, met deze les gemarkeerd. */
 export function tijdlijn(L: PcLesson): string {
   const items = GESCHIEDENIS_LESSONS.filter((x) => TIJD[x.slug]).map((x) => ({ slug: x.slug, ...TIJD[x.slug] }));
@@ -329,3 +453,10 @@ function centerTimeline(): void {
   if (list && now) list.scrollLeft = now.offsetLeft - list.offsetLeft - (list.clientWidth - now.offsetWidth) / 2;
 }
 export const renderGeschiedenisLesson = (slug: string): void => { renderKijkLesson(GESCHIEDENIS_SET, slug); requestAnimationFrame(centerTimeline); };
+
+const TOEKOMST_SET: KijkSet = {
+  lessons: TOEKOMST_LESSONS, chapter: TOEKOMST_CHAPTER, home: '#pad-computer', widgets: { licht, kernen, qubit, blokken },
+  cover: () => '',
+  end: t('Je weet nu wat er aan computers verandert: kleinere chips met bijzonder licht, chips voor AI, qubits en zuiniger rekenen. Allemaal bouwen ze op dezelfde bits en poorten die jij gebruikte.'),
+};
+export const renderToekomstLesson = (slug: string): void => renderKijkLesson(TOEKOMST_SET, slug);
