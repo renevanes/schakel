@@ -1666,19 +1666,28 @@ body.lesmodus .card > .goal { position: sticky; top: calc(var(--lestop-h, 100px)
 .phase.kind-klaar[aria-current] { color: var(--ok); }
 .phase.kind-klaar[aria-current] .phase-fill i { background: var(--ok); }
 /* Vaste donkergroene kleuren, zodat de witte tekst ook bij donkere weergave goed leesbaar blijft. */
-.klaar-head { display: flex; align-items: center; gap: 14px; padding: 18px 16px; border-radius: 16px; color: #fff; background: linear-gradient(135deg, #1a7f45, #0f5c31); }
+.klaar-head { display: flex; align-items: center; gap: 12px; padding: 12px 14px; border-radius: 14px; color: #fff; background: linear-gradient(135deg, #1a7f45, #0f5c31); }
 .klaar-head.is-open { background: color-mix(in srgb, var(--ok) 12%, var(--surface)); color: var(--ink); border: 2px solid var(--ok); }
-.klaar-mark { flex: none; display: grid; place-items: center; width: 56px; height: 56px; border-radius: 50%; background: #fff; color: #1a7f45; }
+.klaar-mark { flex: none; display: grid; place-items: center; width: 40px; height: 40px; border-radius: 50%; background: #fff; color: #1a7f45; }
 .klaar-head.is-open .klaar-mark { background: #1a7f45; color: #fff; }
-.klaar-mark .ic { width: 30px; height: 30px; margin: 0; }
+.klaar-mark .ic { width: 22px; height: 22px; margin: 0; }
 .klaar-text { min-width: 0; }
-.klaar-text h2 { margin: 0; font-size: 1.5rem; line-height: 1.15; color: inherit; }
-.klaar-text p { margin: 4px 0 0; overflow-wrap: anywhere; }
-.klaar-kicker { margin: 0 0 2px !important; font: 700 0.75rem/1 var(--body); letter-spacing: .08em; text-transform: uppercase; opacity: .85; }
-.klaar-sum { border: 2px solid color-mix(in srgb, var(--ok) 45%, var(--line)); }
-.klaar-sum h3 { display: flex; align-items: center; gap: 8px; margin: 0; }
-.klaar-points { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
-.klaar-points li { display: flex; gap: 10px; align-items: flex-start; }
-.klaar-points li > .ic { flex: none; width: 20px; height: 20px; margin: 2px 0 0; color: var(--ok); }
-.klaar-terms-label { margin: 4px 0 -4px; }
-@media (max-width: 360px) { .klaar-head { padding: 14px 12px; gap: 10px; } .klaar-mark { width: 44px; height: 44px; } .klaar-mark .ic { width: 24px; height: 24px; } .klaar-text h2 { font-size: 1.3rem; } }
+.klaar-text h2 { margin: 0; font-size: 1.25rem; line-height: 1.15; color: inherit; }
+.klaar-text p { margin: 2px 0 0; font-size: 0.9375rem; line-height: 1.35; overflow-wrap: anywhere; }
+.klaar-sum { border: 2px solid color-mix(in srgb, var(--ok) 45%, var(--line)); gap: 8px; padding: 12px 14px; }
+.klaar-sum h3 { display: flex; align-items: center; gap: 8px; margin: 0; font-size: 1rem; }
+.klaar-points { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
+.klaar-points li { display: flex; gap: 8px; align-items: flex-start; font-size: 0.9375rem; line-height: 1.4; }
+.klaar-points li > .ic { flex: none; width: 18px; height: 18px; margin: 2px 0 0; color: var(--ok); }
+.klaar-terms-label { margin: 2px 0 -4px; }
+.klaar-sum .chips .pill { min-height: 32px; padding: 2px 10px; font-size: 0.8125rem; }
+/* De volgende les: een grote tegel met plaatje, de hele tegel is aan te tikken (wens Rene, 15 dec 2026). */
+.next-up.is-next { display: flex; align-items: center; gap: 12px; padding: 12px 14px; border: 2px solid var(--brand); background: color-mix(in srgb, var(--brand) 8%, var(--surface)); color: var(--ink); text-decoration: none; }
+a.next-up.is-next:hover { background: color-mix(in srgb, var(--brand) 14%, var(--surface)); }
+.next-up.is-next .lthumb.wide { width: 112px; height: 56px; flex: none; }
+.next-up-text { display: flex; flex-direction: column; min-width: 0; flex: 1; line-height: 1.25; }
+.next-up-text small { font: 700 0.75rem/1.2 var(--body); letter-spacing: .06em; text-transform: uppercase; color: var(--brand); }
+.next-up-text b { font-family: var(--display); font-size: 1.125rem; overflow-wrap: anywhere; }
+.next-up-go, .next-up-ic { flex: none; display: grid; place-items: center; width: 36px; height: 36px; border-radius: 50%; background: var(--brand); color: var(--surface); }
+.next-up-go .ic, .next-up-ic .ic { width: 20px; height: 20px; margin: 0; }
+@media (max-width: 360px) { .next-up.is-next { gap: 10px; padding: 10px; } .next-up.is-next .lthumb.wide { width: 80px; height: 40px; } .next-up-go { width: 30px; height: 30px; } }
