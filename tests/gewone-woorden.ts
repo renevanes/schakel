@@ -6,6 +6,8 @@
 
 /** Gewone woorden: gewoon Nederlands of Engels, of een samenstelling van woorden die al uitgelegd zijn. Kleine letters. */
 export const GEWOON: string[] = [
+  /* Hoe apparaten werken, deel Apparaten in huis (15 dec 2026). */
+  'Afstandsbedieningen', 'Slapend', 'afgeeft', 'afkoelt', 'afzuigkap', 'amp', 'automaten', 'binnendeel', 'blikje', 'bottle', 'buitendeel', 'cams', 'cavities', 'cheese', 'china', 'combustion', 'concentrates', 'condensor', 'damp', 'defrost', 'evaporator', 'extractor', 'fles', 'forged', 'freezer', 'gaas', 'geknikt', 'gekoppeld', 'gentler', 'geschikte', 'gesmeed', 'grease', 'herhaalsignaal', 'holtes', 'indoor', 'isobutaan', 'isobutane', 'kaas', 'kastdeurtje', 'kinked', 'klep', 'koudemiddelen', 'koudere', 'magnetron', 'meetrilt', 'melted', 'nokje', 'nokjes', 'ontdooistand', 'ontving', 'ozone', 'ozonlaag', 'pausing', 'plastics', 'porselein', 'programmakeuze', 'refrigerants', 'smeltplekken', 'tastten', 'time-out', 'underfloor', 'underside', 'uneven', 'verbrandingsgassen', 'verdamper', 'vet', 'vloerverwarming', 'vonkt', 'vorst', 'vriezer', 'whistles',
   /* Hoe apparaten werken, deel Magneten en motoren (15 dec 2026). */
   'aardmetalen', 'accelerates', 'afgesteld', 'ampèrewindingen', 'axis', 'beknellen', 'bijladen', 'cirkels', 'college', 'crane', 'cruise', 'drone', 'drones', 'filament', 'halfje', 'hospital', 'hovering', 'hub', 'lecture', 'liften', 'magneetparen', 'naafdynamo', 'neodymium', 'noodradio', 'opwindzaklamp', 'polen', 'poles', 'recharge', 'regenerative', 'scanner', 'schudlamp', 'scrapyard', 'sloopkraan', 'standstill', 'stilstand', 'streepjesschijf', 'striped', 'toeren', 'tuned', 'versnellingsbak', 'vonken', 'voorwiel', 'ziekenhuis',
   /* Hoe apparaten werken, deel Energie (15 dec 2026). */

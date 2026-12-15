@@ -188,3 +188,13 @@ export const paperclips = (wikkelingen: number, ampere: number): number => Math.
 export const motorRichting = (halveSlagen: number): '+' | '-' => (halveSlagen % 2 === 0 ? '+' : '-');
 /** Hoeveel stappen een stappenmotor zet voor een hoek in graden. */
 export const stappenVoor = (hoek: number, perRondje: number): number => Math.round((hoek / 360) * perRondje);
+
+/* Deel Apparaten in huis */
+/** Seconden om ml water 80 graden warmer te maken op een vermogen in watt (4186 joule per liter per graad), op 5 seconden. */
+export const magnetronSec = (ml: number, watt: number): number => Math.round(((ml / 1000) * 4186 * 80) / watt / 5) * 5;
+/** De volgende stand van een toestandsmachine, of undefined als de gebeurtenis in deze stand niets doet. */
+export const volgendeStand = (overgangen: { van: number; naar: number }[], stand: number, i: number): number | undefined => (overgangen[i] && overgangen[i].van === stand ? overgangen[i].naar : undefined);
+/** Pauzes tussen flitsjes (in microseconden) als bits: langer dan de drempel is 1. */
+export const pauzesNaarBits = (pauzes: number[], drempel = 1000): string => pauzes.map((p) => (p > drempel ? '1' : '0')).join('');
+/** Pauzes voor een code in microseconden: 560 is kort (0), 1690 is lang (1). */
+export const bitsNaarPauzes = (code: string): number[] => [...code].map((b) => (b === '1' ? 1690 : 560));
