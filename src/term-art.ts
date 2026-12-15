@@ -162,8 +162,8 @@ function arts(): Record<string, Art> {
     elektron: [t('Elektronen zijn de kleine deeltjes die door de draad schuiven.'),
       '<rect x="10" y="44" width="220" height="32" rx="16" class="part"/>' + flow('M20 60H220', 'electrons') + tx(20, 104, '−', 'min big') + tx(220, 104, '+', 'plus big') + tx(120, 104, 'e⁻', 'mid')],
     diode: [t('Een diode laat stroom maar één kant op door, net als een klep.'),
-      wire('M10 40H230') + flow('M10 40H230') + '<path d="M108 28V52L132 40Z" class="part"/><path d="M134 28V52" class="w thick"/>' + tx(236, 44, '✓', 'ok') +
-      wire('M10 90H230') + '<path d="M132 78V102L108 90Z" class="part"/><path d="M106 78V102" class="w thick"/>' + tx(236, 94, '✗', 'bad')],
+      wire('M10 40H212') + flow('M10 40H212') + '<path d="M108 28V52L132 40Z" class="part"/><path d="M134 28V52" class="w thick"/>' + tx(218, 45, '✓', 'ok') +
+      wire('M10 90H212') + '<path d="M132 78V102L108 90Z" class="part"/><path d="M106 78V102" class="w thick"/>' + tx(218, 95, '✗', 'bad')],
     anode: [t('De anode is de pluskant. Bij een lampje is dat de lange poot.'), ledLegs('anode')],
     kathode: [t('De kathode is de minkant: de korte poot en het streepje in het symbool.'), ledLegs('kathode')],
     poort: [t('Een poortwachter (logische poort) kijkt naar zijn ingangen en volgt één vaste regel.'), gate('AND')],

@@ -6,7 +6,7 @@ import { DELEN_TASK, KEER_TASK, MIN_TASK, NUMBER_TARGETS, PLUS_TASK, REKEN_CHAPT
 import { addColumns, calc, divideSteps, fromLamps, lampOn, lampValues, shiftLeft, shiftRight, subColumns, toLamps, type Op } from './reken-core';
 import { twoSwitches } from './lesson-art';
 import { artThumb } from './term-art';
-import { icon } from './icons';
+import { icon, nameLinks } from './icons';
 import { lang, t } from './i18n';
 import { renderKijkLesson, type KijkSet, type Widget } from './pc';
 import { view } from './shared';
@@ -247,7 +247,7 @@ export function renderSpeelplaats(): void {
       '<li><b>−</b> ' + t('Aftrekken gaat ook kolom voor kolom. Bij 0 − 1 leen je 1 van de buurman links.') + '</li>' +
       '<li><b>×</b> ' + t('Keer is vaak optellen. Een teller telt af hoe vaak nog.') + '</li>' +
       '<li><b>÷</b> ' + t('Delen is vaak aftrekken, zolang het past. De teller telt hoe vaak; wat overblijft is de rest.') + '</li></ul>' +
-      '<h3>' + t('Leer het stap voor stap') + '</h3><div class="row">' + REKEN_LESSONS.map((l) => '<a class="btn" href="#' + l.slug + '">' + w(l.title) + '</a>').join('') + '</div></div></section>';
+      '<h3>' + t('Leer het stap voor stap') + '</h3>' + nameLinks(REKEN_LESSONS.map((l) => ({ href: '#' + l.slug, title: w(l.title) }))) + '</div></section>';
     focusOn(view, focus);
   };
   view.onclick = (e) => {

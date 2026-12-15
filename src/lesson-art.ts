@@ -113,7 +113,7 @@ const DIEP: Record<string, Art[]> = {
     [['Licht schijnt door een masker als een stempel: zo komt de tekening van één laag op de plak.', 'Light shines through a mask like a stamp: that puts the drawing of one layer onto the slice.'],
       '<rect x="100" y="4" width="40" height="12" rx="3" class="part"/>' + '<rect x="60" y="34" width="120" height="8" class="mask"/>' + [0, 1, 2, 3, 4].map((i) => '<rect x="' + (68 + i * 24) + '" y="34" width="10" height="8" class="maskhole"/>').join('') +
       [0, 1, 2, 3, 4].map((i) => '<path d="M120 16L' + (73 + i * 24) + ' 34M' + (73 + i * 24) + ' 42V92" class="ray"/>').join('') +
-      '<rect x="40" y="92" width="160" height="10" rx="3" class="wafer"/>' + [0, 1, 2, 3, 4].map((i) => '<rect x="' + (68 + i * 24) + '" y="92" width="10" height="4" class="die hot"/>').join('') + tx(204, 40, L('masker', 'mask'), 'small')],
+      '<rect x="40" y="92" width="160" height="10" rx="3" class="wafer"/>' + [0, 1, 2, 3, 4].map((i) => '<rect x="' + (68 + i * 24) + '" y="92" width="10" height="4" class="die hot"/>').join('') + tx(184, 41, L('masker', 'mask'), 'small')],
     [['De chip wordt laag op laag gemaakt: eerst de stroomdeurtjes, daarna de koperen draadjes ertussen.', 'The chip is made layer on layer: first the valves, then the copper wires between them.'],
       ['si', 'oxide', 'copper', 'oxide', 'copper', 'oxide', 'copper'].map((k, i) => '<rect x="' + (30 + i * 4) + '" y="' + (98 - i * 12) + '" width="' + (180 - i * 8) + '" height="10" rx="2" class="layer-' + k + '"/>').join('') +
       tx(120, 14, L('honderden stappen', 'hundreds of steps'), 'mid small')],
@@ -133,7 +133,7 @@ const DIEP: Record<string, Art[]> = {
   ],
   'diep-zo-onthoudt-een-eeprom': [
     [['Elk vakje is een stroomdeurtje met een extra plaatje erin. Dat plaatje heet de zwevende poort en is helemaal ingepakt.', 'Every box is a valve with an extra plate inside. That plate is called the floating gate and is fully wrapped up.'],
-      floating(0, tx(200, 30, L('knop', 'gate'), 'small') + tx(200, 58, L('zwevend', 'floating'), 'small'))],
+      floating(0, tx(176, 32, L('knop', 'gate'), 'small') + tx(176, 60, L('zwevend', 'floating'), 'small'))],
     [['Bij het schrijven duwt een hoge spanning elektronen door het dunne laagje naar de zwevende poort.', 'When writing, a high voltage pushes electrons through the thin layer onto the floating gate.'],
       floating(0, '<path d="M120 74V56" class="flow tunnel"/>' + tx(200, 30, '12 V', 'small plus'))],
     [['Bij het lezen houden elektronen op de poort het deurtje dicht (0). Een lege poort laat het open (1).', 'When reading, electrons on the gate keep the valve closed (0). An empty gate lets it open (1).'],
@@ -395,7 +395,10 @@ const AI: Record<string, Art[]> = {
   ],
   'ai-aandacht': [
     [['Wie was moe? Jij weet: de kat. Daarvoor moet je terugkijken.', 'Who was tired? You know: the cat. For that you must look back.'],
-      tx(10, 60, L('De kat zat op de mat, want hij was moe.', 'The cat sat on the mat, because it was tired.'), 'small') + '<path d="' + (lang === 'en' ? 'M150 66Q90 104 40 66' : 'M152 66Q90 104 40 66') + '" class="arrow"/>'],
+      /* De zin staat op twee regels, zodat hij ook in het Engels binnen het plaatje past. De boog loopt van hij naar kat. */
+      tx(20, 40, L('De <tspan class="hot">kat</tspan> zat op de mat', 'The <tspan class="hot">cat</tspan> sat on the mat')) +
+      tx(20, 92, L('want <tspan class="hot">hij</tspan> was moe.', 'because <tspan class="hot">it</tspan> was tired.')) +
+      '<path d="' + (lang === 'en' ? 'M90 78C52 76 44 60 60 50m-8 1 8-1 0 8' : 'M71 78C36 76 30 60 52 50m-8 1 8-1 0 8') + '" class="arrow"/>'],
     [['Elk woord heeft een vraag, elk eerder woord een etiket. Past het, dan veel aandacht.', 'Every word has a question, every earlier word a label. If it fits, lots of attention.'],
       bubble(20, 20, 90, 36) + tx(65, 43, L('wie ben ik?', 'who am I?'), 'mid tiny') + '<rect x="140" y="64" width="80" height="30" rx="6" class="code"/>' + tx(180, 84, L('ik: dier', 'I: animal'), 'mid tiny codetx') + '<path d="M110 50L140 70" class="arrow"/>' + tx(120, 112, '70%', 'mid small ok')],
     [['Tientallen aandachtskoppen werken tegelijk, en elke kop let op iets anders.', 'Dozens of attention heads work at once, and each head looks at something else.'],
