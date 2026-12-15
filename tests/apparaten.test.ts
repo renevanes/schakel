@@ -4,6 +4,7 @@ import { AANRAAK_DOELEN, KABEL_BEELDEN, KABEL_FPS, KABEL_GBIT, LCD_DOELEN, LIJN_
 import { PAD_VERHAAL_IDS } from '../src/content/pad-verhaal';
 import { kabelBeste, kabelGbit, lcdDoor, signaalNiveaus, beeldje, nodigePixels, oogPuntje, scherpKeuze, verschil, afstemFreq, antenneLengte, digitaalKwaliteit, fmKwaliteit, gevonden, golflengte, DAC_WAARDEN, dacGetal, dacVolt, grootsteFout, haperingen, kleinsteBits, kleinsteVoorraad, laagsteMeetsnelheid, vangtToon, afronden, besteVersterking, afgeplat, isToon, onweerKm, oorVeilig, schuifNaarHz, uitTop, veiligeUren, zelfdeKlank, zelfdeToon } from '../src/apparaten-core';
 import { PATHS } from '../src/paths';
+import { VOEDING_WIDGETS } from '../src/voeding';
 
 describe('pad Hoe apparaten werken', () => {
   it('heeft lessen met kaarten, niveaus en vragen', () => {
@@ -24,7 +25,7 @@ describe('pad Hoe apparaten werken', () => {
     const m = src.match(/widgets: \{([^}]*)\}/);
     expect(m).toBeTruthy();
     const keys = m![1].split(',').map((x) => x.split(':')[0].trim());
-    for (const L of APP_LESSONS) expect(keys, L.slug).toContain(L.widget.w);
+    for (const L of APP_LESSONS) expect([...keys, ...Object.keys(VOEDING_WIDGETS)], L.slug).toContain(L.widget.w);
   });
 
   it('staat als pad met verhaal en hoofdstuk, en elk deel begint bij een bestaande les', () => {

@@ -80,3 +80,6 @@
 .app-lading.laag i { background: var(--plus); opacity: .45; }
 .app-lading.laag i { height: 4px; }
 .app-lading.rij.laag i { width: 4px; height: 26px; }
+
+.energie-meter .doel { fill: var(--surface-2, transparent); stroke: currentColor; }
+.energie-meter .mijn { fill: currentColor; }

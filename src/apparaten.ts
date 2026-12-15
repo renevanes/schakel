@@ -10,6 +10,7 @@ import { orderWidget, twoWayWidget } from './kijk-widgets';
 import { icon } from './icons';
 import { lang, t } from './i18n';
 import './apparaten.css';
+import { VOEDING_WIDGETS } from './voeding';
 
 const w = (x: readonly [string, string]): string => (lang === 'en' ? x[1] : x[0]);
 const num = (n: number, d = 0): string => n.toLocaleString(lang === 'en' ? 'en-GB' : 'nl-NL', { maximumFractionDigits: d, minimumFractionDigits: d });
@@ -670,8 +671,18 @@ const aanraak: Widget = {
 };
 
 const APP_SET: KijkSet = {
-  lessons: APP_LESSONS, chapter: APP_CHAPTER, home: '#pad-apparaten', widgets: { onweer, toon, oorVeilig: oorVeiligW, spreekspoel, knipperToon, klankkleur, versterker, meetsnelheid, bitsPerMeting, dacTrap, mp3, buffer, luchtNodig, antenne, amFm, afstemmen, ontvangerKeten, klif, hoogLaag, staafKegel, scherpGenoeg, rgbMengen, beeldjes, cameraKeten, videoVerschil, lijnVoorLijn, beeldsignaal, lcdLaag, oledLcd, kabel, tvKeten, aanraak },
+  lessons: APP_LESSONS, chapter: APP_CHAPTER, home: '#pad-apparaten', widgets: { ...VOEDING_WIDGETS, onweer, toon, oorVeilig: oorVeiligW, spreekspoel, knipperToon, klankkleur, versterker, meetsnelheid, bitsPerMeting, dacTrap, mp3, buffer, luchtNodig, antenne, amFm, afstemmen, ontvangerKeten, klif, hoogLaag, staafKegel, scherpGenoeg, rgbMengen, beeldjes, cameraKeten, videoVerschil, lijnVoorLijn, beeldsignaal, lcdLaag, oledLcd, kabel, tvKeten, aanraak },
   cover: () => '',
+  related: (lesson) => {
+    const links: Record<string, { href: string; title: readonly [string, string] }> = {
+      'app-watt-en-wattuur': { href: '#pc-voeding-en-warmte', title: ['Voeding en warmte', 'Power and heat'] },
+      'app-spanning-aan-het-eind': { href: '#theorie-stroom-en-spanning', title: ['Stroom en spanning', 'Current and voltage'] },
+      'app-lading-als-buffer': { href: '#theorie-het-emmertje', title: ['Het emmertje en de tik', 'The bucket and the tick'] },
+      'app-het-lampje-dimmen': { href: '#app-getallen-terug-naar-geluid', title: ['Getallen terug naar geluid', 'Numbers back to sound'] },
+    };
+    const link = links[lesson.slug];
+    return link ? [{ href: link.href, title: w(link.title) }] : [];
+  },
   end: t('Je weet nu hoe geluid en beeld getallen worden, hoe ze door de lucht reizen en hoe een scherm ze laat zien.'),
 };
 export const renderAppLesson = (slug: string): void => renderKijkLesson(APP_SET, slug);
