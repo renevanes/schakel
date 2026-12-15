@@ -14,6 +14,7 @@ import { PAD_VERHAAL_ART } from './lesson-art-pad-verhaal';
 import { GESCHIEDENIS_ART } from './lesson-art-geschiedenis';
 import { APPARATEN_ART } from './lesson-art-apparaten';
 import { IDEEEN_ART } from './lesson-art-ideeen';
+import { SOFTWARE_ART } from './lesson-art-software';
 import './lesson-art.css';
 
 type Words = readonly [nl: string, en: string];
@@ -1046,7 +1047,7 @@ const INT: Record<string, Art[]> = {
   ],
 };
 
-const CARDS: Record<string, Art[]> = { ...DIEP, ...NET, ...SEC, ...INT, ...AI, ...PC, ...REKEN, ...VERHAAL, ...AI_VERHAAL, ...AI_OMJEHEEN, ...AI_STAP_ART, ...VAK_ART, ...AI_VAK_ART, ...PAD_VERHAAL_ART, ...GESCHIEDENIS_ART, ...APPARATEN_ART, ...IDEEEN_ART };
+const CARDS: Record<string, Art[]> = { ...DIEP, ...NET, ...SEC, ...INT, ...AI, ...PC, ...REKEN, ...VERHAAL, ...AI_VERHAAL, ...AI_OMJEHEEN, ...AI_STAP_ART, ...VAK_ART, ...AI_VAK_ART, ...PAD_VERHAAL_ART, ...GESCHIEDENIS_ART, ...APPARATEN_ART, ...IDEEEN_ART, ...SOFTWARE_ART };
 /* Tekeningen bij de extra uitlegkaarten komen achter de tekeningen die de les al had. */
 for (const [slug, extra] of Object.entries(AI_VERDIEPING_ART)) CARDS[slug] = [...(CARDS[slug] ?? []), ...extra];
 export function lessonArt(slug: string, n: number): string {

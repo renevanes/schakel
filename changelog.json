@@ -1,5 +1,20 @@
 [
   {
+    "version": "0.260",
+    "date": "2026-12-15",
+    "changes": [
+      "Nieuwe extra route in Programmeren: Hoe software werkt, met zeven lessen over geheugenvakjes met een naam, stukjes die je vaker gebruikt, een app en een server, een AI precies zeggen wat je wilt, fouten vinden, testen of het klopt en versies bewaren.",
+      "Nieuwe route Hoe software werkt bij Kies je route: van wat een programma is tot software maken en controleren met AI."
+    ]
+  },
+  {
+    "version": "0.259",
+    "date": "2026-12-15",
+    "changes": [
+      "Het pad Hoe apparaten werken heeft twee nieuwe delen: Waar ben je? (GPS, sonar en radar, kompas en bewegingsmeter) en Je telefoon van binnen (alles in je zak, van foto tot galerij)."
+    ]
+  },
+  {
     "version": "0.258",
     "date": "2026-12-15",
     "changes": [

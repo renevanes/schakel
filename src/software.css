@@ -1,0 +1,22 @@
+/* Proefjes van Hoe software werkt (software.ts). */
+.soft-code { list-style: decimal; padding-left: 2rem; margin: .5rem 0; font-family: ui-monospace, monospace; }
+.soft-code li { padding: .15rem .3rem; border-radius: 4px; }
+.soft-code li.done { color: var(--muted); }
+.soft-code li.now { background: var(--hl-soft); color: var(--ink); }
+.soft-code.pick li { padding: 0; margin: .25rem 0; }
+.soft-line { display: block; width: 100%; text-align: left; padding: .5rem .6rem; border: 2px solid var(--line); border-radius: 8px; background: var(--surface); color: var(--ink); cursor: pointer; font: inherit; overflow-wrap: anywhere; }
+.soft-line.ok { border-color: var(--ok); }
+.soft-line.bad { border-color: var(--plus); }
+.soft-vars { display: flex; gap: .6rem; margin: .5rem 0; }
+.soft-box { min-width: 5.5rem; padding: .35rem .6rem; border: 2px solid var(--line); border-radius: 8px; display: flex; flex-direction: column; }
+.soft-box.hot { border-color: var(--hl); background: var(--hl-soft); }
+.soft-box b { font: 700 1.3rem ui-monospace, monospace; }
+.soft-def { background: var(--stage); padding: .6rem .8rem; border-radius: 8px; overflow-x: auto; margin: .5rem 0; }
+.soft-canvas svg { width: 100%; max-width: 420px; display: block; }
+.soft-canvas .sq { fill: var(--hl-soft); stroke: var(--brand); stroke-width: 2; }
+.soft-tests { list-style: none; padding: 0; margin: .5rem 0; }
+.soft-tests li { display: flex; gap: .4rem; align-items: flex-start; padding: .3rem 0; }
+.soft-tests li.ok svg { color: var(--ok); }
+.soft-tests li.bad svg { color: var(--plus); }
+.soft-versions { list-style: none; padding: 0; margin: .5rem 0; }
+.soft-versions li { margin: .3rem 0; }
