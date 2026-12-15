@@ -27,15 +27,17 @@ describe('geen rangen of diploma', () => {
      Voortgang heet stempels; terugkijken gaat via de pagina Wat je geleerd hebt. Alleen oude links naar #diploma- mogen nog. */
   const files = (dir: string): string[] => readdirSync(dir, { withFileTypes: true }).flatMap((e) =>
     e.isDirectory() ? files(join(dir, e.name)) : /\.(ts|css|html|json)$/.test(e.name) ? [join(dir, e.name)] : []);
+  /* Een certificaat van een website (het bewijs achter het slotje, Netwerk en veiligheid) is geen beloning: dat mag, als de regel over sleutels, het slotje of het webadres gaat. */
+  const WEB = /\b(certificaat|certificaten|certificate|certificates)\b(?=.*\b(sleutel|sleutelpaar|webadres|slotje|browser|uitgever|mijnbank|key|padlock|issuer|mybank)\b)|\b(sleutels?|webadres|slotje|browser|key|padlock)\b.*\b(certificaat|certificaten|certificate|certificates)\b/gi;
   const oldLinks = /'diploma-'|\(geleerd\|diploma\)-/g;
   it('noemt in de site nergens een rang, diploma, certificaat of oorkonde', () => {
     const bad = files('src').flatMap((f) => readFileSync(f, 'utf8').replace(oldLinks, '').split('\n').map((l, i) => [f + ':' + (i + 1), l] as const))
-      .filter(([, l]) => /\b(rang|rangen|diploma|diploma's|certificaat|oorkonde|brons|medailles?)\b/i.test(l)).map(([w]) => w);
+      .filter(([, l]) => /\b(rang|rangen|diploma|diploma's|certificaat|oorkonde|brons|medailles?)\b/i.test(l.replace(WEB, ''))).map(([w]) => w);
     expect(bad).toEqual([]);
   });
   it('noemt in de Engelse teksten geen rank, diploma of certificate', () => {
     const bad = files('src/content').filter((f) => /\/en[^/]*\.ts$/.test(f)).flatMap((f) => readFileSync(f, 'utf8').split('\n').map((l, i) => [f + ':' + (i + 1), l] as const))
-      .filter(([, l]) => /\b(rank|ranks|diploma|certificate|bronze|medals?)\b/i.test(l)).map(([w]) => w);
+      .filter(([, l]) => /\b(rank|ranks|diploma|certificate|bronze|medals?)\b/i.test(l.replace(WEB, ''))).map(([w]) => w);
     expect(bad).toEqual([]);
   });
 });

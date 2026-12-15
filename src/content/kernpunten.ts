@@ -1376,6 +1376,41 @@ export const KERNPUNTEN: Record<string, Point[]> = {
     ["Haast, geld, een inloglink of iets te mooi om waar te zijn zijn kenmerken van nep.", "Urgency, money, a login link or something too good to be true are signs of a fake."],
     ["Twijfel je, klik dan niet en vraag het na via een weg die je zelf kent.", "If in doubt, do not click, and check through a route you know yourself."],
   ],
+  'net-vingerafdruk': [
+    ["Een vingerafdruk (hash) is een kort getal dat de computer uit een bestand of bericht uitrekent.", "A fingerprint (hash) is a short number the computer works out from a file or message."],
+    ["Verander je één letter, dan is de hele vingerafdruk anders, dus knoeien valt op.", "Change one letter and the whole fingerprint is different, so tampering shows."],
+    ["Een goede website bewaart alleen de vingerafdruk van je wachtwoord, niet het wachtwoord zelf.", "A good website stores only the fingerprint of your password, not the password itself."],
+  ],
+  'net-sleutelpaar': [
+    ["Met de open sleutel kan iedereen een bericht afsluiten; alleen de geheime sleutel opent het.", "Anyone can lock a message with the open key; only the secret key opens it."],
+    ["Zo hoef je vooraf geen geheime sleutel door te geven aan een website ver weg.", "So you do not have to pass a secret key to a faraway website beforehand."],
+    ["Na het begin met het sleutelpaar gaat de rest snel versleuteld met een gewone sleutel.", "After starting with the key pair, the rest goes quickly, encrypted with an ordinary key."],
+  ],
+  'net-slotje': [
+    ["Een certificaat bewijst dat een open sleutel bij een webadres hoort, getekend door een bekende uitgever.", "A certificate proves an open key belongs to a web address, signed by a known issuer."],
+    ["Je browser controleert uitgever, datum en naam, en toont pas dan het slotje.", "Your browser checks issuer, date and name, and only then shows the padlock."],
+    ["Het slotje zegt niets over wie erachter zit, dus kijk altijd naar het adres zelf.", "The padlock says nothing about who is behind it, so always look at the address itself."],
+  ],
+  'net-tweestaps': [
+    ["Er zijn drie soorten bewijs: iets wat je weet, iets wat je hebt en iets wat je bent.", "There are three kinds of proof: something you know, something you have and something you are."],
+    ["Met tweestapsverificatie heeft een oplichter niets aan alleen je wachtwoord.", "With two-step verification a crook gains nothing from your password alone."],
+    ["Geef de code die je krijgt nooit door: een echte bank vraagt er nooit om.", "Never pass on the code you get: a real bank never asks for it."],
+  ],
+  'net-firewall': [
+    ["Een computer heeft duizenden genummerde deuren (poorten) voor verschillend verkeer.", "A computer has thousands of numbered doors (ports) for different traffic."],
+    ["Een firewall laat antwoorden op jouw vragen binnen en houdt onverwachte bezoekers buiten.", "A firewall lets in answers to your questions and keeps unexpected visitors out."],
+    ["Zet nooit zomaar een deur open in je router, want die staat dan open voor iedereen.", "Never just open a door in your router, because it is then open to everyone."],
+  ],
+  'net-wifi-veilig': [
+    ["Wifi is radio die door muren gaat, dus alles in de lucht moet versleuteld zijn.", "Wifi is radio that goes through walls, so everything in the air must be encrypted."],
+    ["Verander het beheerwachtwoord van je router en kies een lang wifi-wachtwoord.", "Change your router's admin password and choose a long wifi password."],
+    ["Een gastennetwerk houdt bezoek en slimme apparaten weg bij je eigen laptop en telefoon.", "A guest network keeps visitors and smart devices away from your own laptop and phone."],
+  ],
+  'net-updates': [
+    ["Een lek is een fout in software waardoor iemand iets kan laten doen wat niet bedoeld was.", "A hole is a mistake in software that lets someone make it do something not intended."],
+    ["Na een update weten ook aanvallers waar het lek zat, dus installeer hem snel.", "After an update attackers also know where the hole was, so install it quickly."],
+    ["Een apparaat zonder updates houdt nieuwe lekken voor altijd open.", "A device without updates keeps new holes open forever."],
+  ],
   /* Theorie */
   'stroom-en-spanning': [
     ["Spanning is hoe hard de elektronen worden geduwd, in volt.", "Voltage is how hard the electrons are pushed, in volts."],

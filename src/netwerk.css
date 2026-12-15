@@ -4,3 +4,6 @@
 .net-wave .tick { stroke: var(--line); stroke-dasharray: 3 3; }
 .net-word, .net-secret, .net-plain { font-family: var(--mono); letter-spacing: .08em; }
 .net-bits { flex-wrap: nowrap; gap: 3px; } .net-bits .bit { width: 34px; flex: 0 1 34px; min-width: 0; }
+/* Vingerafdruk: vaste breedte zodat je ziet hoe elk teken verandert. */
+.net-hash { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; letter-spacing: .06em; }
+.net-hash.ok { color: var(--ok, #1b7a3d); }
