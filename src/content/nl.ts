@@ -15,6 +15,7 @@ import { PC_CHAPTER_ID } from './pc-lessen';
 import { AI_CHAPTER_ID, AI_TECH_CHAPTER_ID, SOFTWARE_CHAPTER_ID } from './ai-lessen';
 import { DIEP_CHAPTER_ID } from './diep-lessen';
 import { VAK_CHAPTER_ID } from './vak-lessen';
+import { GESCHIEDENIS_CHAPTER, GESCHIEDENIS_CHAPTER_ID } from './geschiedenis-lessen';
 import { PCB_CHAPTER_ID } from './pcbouw-lessen';
 import { NET_CHAPTER_ID } from './netwerk-lessen';
 import { REKEN_CHAPTER_ID } from './reken-lessen';
@@ -1851,6 +1852,7 @@ export const nl: Content = {
     { id: 6, title: 'Eigen chips', sub: 'Extra route: bouw zelf wat er in een blokje zit', icon: 'npn' },
     { id: DIEP_CHAPTER_ID, title: 'Nog dieper', sub: 'Extra route: maak zelf een stroomrem, een schakelaar en een relais, en zie hoe een chip ontstaat', icon: 'npn' },
     { id: VAK_CHAPTER_ID, title: 'Vakroute: elektronica en digitale techniek', sub: 'Extra route op Technisch niveau: reken zelf na wat je bouwde, zoals een vakopleiding het leert', icon: 'chip' },
+    { id: GESCHIEDENIS_CHAPTER_ID, title: GESCHIEDENIS_CHAPTER.title[0], sub: GESCHIEDENIS_CHAPTER.sub[0], icon: GESCHIEDENIS_CHAPTER.icon },
     ...PAD_VERHALEN.map((v) => ({ id: v.id, title: v.titel[0], sub: v.sub[0], icon: 'story' })),
   ],
   lessons,
