@@ -371,6 +371,36 @@ export const KERNPUNTEN: Record<string, Point[]> = {
     ["Een SSD is snel, een harde schijf groot en goedkoop.", "An SSD is fast, a hard disk big and cheap."],
     ["Bewaar wat belangrijk is drie keer, één kopie ergens anders.", "Keep what matters three times, one copy somewhere else."],
   ],
+  'app-vak-decibel-en-gehoor': [
+    ["Elke 10 decibel erbij is tien keer zoveel vermogen, 3 decibel twee keer.", "Every 10 decibels more is ten times the power, 3 decibels twice."],
+    ["Je oor hoort verhoudingen, daarom past de decibel erbij.", "Your ear hears ratios, which is why the decibel suits it."],
+    ["Met decibel wordt vermenigvuldigen optellen.", "With decibels multiplying becomes adding."],
+  ],
+  'app-vak-golven-uit-elkaar-halen': [
+    ["Elke golf is een som van zuivere tonen.", "Every wave is a sum of pure tones."],
+    ["Vermenigvuldigen met een sinus en optellen vindt hoe sterk een toon erin zit.", "Multiplying by a sine and adding finds how strong a tone is in it."],
+    ["Fijne toonverschillen vragen lang luisteren.", "Fine pitch differences need long listening."],
+  ],
+  'app-vak-filters-uitgerekend': [
+    ["Een stroomrem en een emmertje laten lage tonen door en houden hoge tegen.", "A brake and a bucket let low tones through and block high ones."],
+    ["De kantelfrequentie is 1 gedeeld door 2π maal R maal C.", "The cut-off frequency is 1 divided by 2π times R times C."],
+    ["Een computer filtert met rekenen, zoals een gemiddelde.", "A computer filters with arithmetic, such as an average."],
+  ],
+  'app-vak-modulatie-uitgerekend': [
+    ["AM heeft een strookje van twee keer de hoogste toon.", "AM has a strip of twice the highest tone."],
+    ["FM is twee keer zwaai plus hoogste toon breed.", "FM is twice the swing plus the highest tone wide."],
+    ["Meer bandbreedte koopt bescherming tegen ruis.", "More bandwidth buys protection against noise."],
+  ],
+  'app-vak-hoeveel-bits-erdoor-passen': [
+    ["Meet minstens twee keer per trilling.", "Measure at least twice per vibration."],
+    ["Ruis bepaalt hoeveel niveaus je uit elkaar houdt.", "Noise decides how many levels you can tell apart."],
+    ["Hooguit breedte maal log2 van 1 plus de signaal-ruisverhouding.", "At most width times log2 of 1 plus the signal-to-noise ratio."],
+  ],
+  'app-vak-beeld-in-blokjes': [
+    ["Een foto wordt in blokjes van 8 bij 8 beschreven als patroontjes.", "A photo is described in blocks of 8 by 8 as patterns."],
+    ["Fijne patroontjes worden na afronden nul.", "Fine patterns become zero after rounding."],
+    ["Alleen het afronden gooit echt iets weg.", "Only the rounding really throws something away."],
+  ],
   'verhaal-wat-doet-een-computer': [
     ["Een computer doet steeds drie dingen: onthouden, rekenen en laten zien.", "A computer always does three things: remember, calculate and show."],
     ["Alles in een computer is een getal: een letter, een foto en een liedje ook.", "Everything in a computer is a number: a letter, a photo and a song too."],

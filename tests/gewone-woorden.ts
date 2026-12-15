@@ -14,6 +14,8 @@ export const GEWOON: string[] = [
   'Astronomers', 'Denemarken', 'Denmark', 'Sterrenkundigen', 'aanhanger', 'achtergrondgeluid', 'afgelegen', 'antennetjes', 'atmosphere', 'bad', 'bath', 'belpakketjes', 'beschenen', 'binnenkomend', 'boeren', 'brand', 'breuk', 'buffertje', 'bui', 'clashes', 'clients', 'cloudcomputers', 'collide', 'complain', 'dampkring', 'database', 'drinking', 'drinkwater', 'eiland', 'ending', 'evaporate', 'farmers', 'festival', 'fishes', 'flood', 'glasvezelnet', 'handed', 'internetverkeer', 'inwards', 'island', 'klagen', 'koelmachine', 'landlord', 'lichtdeeltje', 'overheden', 'overstroming', 'pointed', 'poor', 'rekenkaarten', 'sails', 'secured', 'serve', 'shower', 'simkaart', 'splices', 'splitter', 'spoil', 'straalverbinding', 'streaks', 'stumble', 'summers', 'tank', 'terabit', 'trailer', 'verhuren', 'verhuurder', 'vernietigd', 'verstoren', 'vist', 'weerbeelden', 'wekenlang', 'wijkcentrale', 'zoekopdracht',
   /* Pc samenstellen, les Schijf, stick en schijfje (15 dec 2026). */
   'luchtlaagje', 'magnetically', 'magnetisatie', 'magnetisation', 'optically', 'optisch', 'platter', 'reservevakjes',
+  /* Hoe apparaten werken, vakroute Signalen uitgerekend (15 dec 2026). */
+  'afknippen', 'anti-aliasfilter', 'anti-aliasing', 'bemonsteringsstelling', 'blokjesrekensom', 'budget', 'chunk', 'coined', 'cosines', 'cosinussen', 'deelmaat', 'deelmaten', 'foutcorrectie', 'gehoordrempel', 'gesplitst', 'kwaliteitsschuif', 'linkbudget', 'losses', 'middengolf', 'nepboventonen', 'nyquistfrequentie', 'optelsom', 'overbrengen', 'radiomakers', 'recurring', 'resonates', 'steeply', 'terugkerende', 'tolerable', 'uitfaden', 'vensterfunctie', 'verdragen', 'verliesgevend', 'videoformaten',
   /* Hoe apparaten werken, deel Apparaten in huis (15 dec 2026). */
   'Afstandsbedieningen', 'Slapend', 'afgeeft', 'afkoelt', 'afzuigkap', 'amp', 'automaten', 'binnendeel', 'blikje', 'bottle', 'buitendeel', 'cams', 'cavities', 'cheese', 'china', 'combustion', 'concentrates', 'condensor', 'damp', 'defrost', 'evaporator', 'extractor', 'fles', 'forged', 'freezer', 'gaas', 'geknikt', 'gekoppeld', 'gentler', 'geschikte', 'gesmeed', 'grease', 'herhaalsignaal', 'holtes', 'indoor', 'isobutaan', 'isobutane', 'kaas', 'kastdeurtje', 'kinked', 'klep', 'koudemiddelen', 'koudere', 'magnetron', 'meetrilt', 'melted', 'nokje', 'nokjes', 'ontdooistand', 'ontving', 'ozone', 'ozonlaag', 'pausing', 'plastics', 'porselein', 'programmakeuze', 'refrigerants', 'smeltplekken', 'tastten', 'time-out', 'underfloor', 'underside', 'uneven', 'verbrandingsgassen', 'verdamper', 'vet', 'vloerverwarming', 'vonkt', 'vorst', 'vriezer', 'whistles',
   /* Hoe apparaten werken, deel Magneten en motoren (15 dec 2026). */
@@ -143,7 +145,7 @@ export const GEWOON: string[] = [
  * Die leggen niets uit en hoeven dus geen begrip te zijn.
  */
 export const NAMEN: string[] = [
-  'BeiDou', 'GLONASS', 'DVD',
+  'BeiDou', 'GLONASS', 'DVD', 'Carson', 'Carson’s',
   'BMP', 'CDs', 'DEFLATE', 'ECC', 'LDPC', 'NP', 'PNG', 'RLE', 'RSA', 'TIFF', 'Böhm', 'Cantor', 'Collatz', 'Git', 'Hanoi', 'Huffman', 'Huffman-code', 'Jacopini', 'Solomon', 'Timsort', 'al-Chwarizmi', 'al-Khwarizmi', 'Persian', 'Perzische', 'git', 'goto', 'bisect',
   'Hans', 'Christian', 'Ørsted', 'Lorentz',
   'AAs', 'Alessandro', 'Delivery', 'Duits', 'Dunkelflaute', 'Edison', 'Faraday', 'Portugal', 'Tesla', 'Turkey', 'Turkije', 'Volta', 'Westinghouse',
