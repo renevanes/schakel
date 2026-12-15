@@ -204,3 +204,15 @@ export const bitsNaarPauzes = (code: string): number[] => [...code].map((b) => (
 export const gpsKm = (sec: number): number => Math.round(sec * 300000);
 /** Afstand tot iets dat een echo geeft: snelheid maal tijd, gedeeld door twee (heen en terug). */
 export const echoAfstand = (v: number, t: number): number => Math.round(((v * t) / 2) * 10) / 10;
+
+/* Vakroute: signalen uitgerekend */
+/** Hoeveel decibel erbij komt als het vermogen zoveel keer zo groot wordt. */
+export const dbErbij = (keer: number): number => Math.round(10 * Math.log10(keer));
+/** De sterkte van boventoon n van een blokgolf: 1/n voor oneven n, 0 voor even n (op twee cijfers). */
+export const blokSterkte = (n: number): number => (n % 2 ? Math.round(100 / n) / 100 : 0);
+/** De kantelfrequentie van een filter met een stroomrem R (ohm) en een emmertje C (farad), in trillingen per seconde. */
+export const kantelHz = (r: number, c: number): number => Math.round(1 / (2 * Math.PI * r * c));
+/** De breedte van het strookje: twee keer zwaai plus hoogste toon (bij AM is de zwaai 0). */
+export const bandbreedte = (zwaai: number, toon: number): number => 2 * (zwaai + toon);
+/** Hooguit zoveel bits per seconde door een strookje (Shannon): breedte maal log2(1 + signaal-ruisverhouding). */
+export const shannonMax = (breedte: number, sr: number): number => breedte * Math.log2(1 + sr);
