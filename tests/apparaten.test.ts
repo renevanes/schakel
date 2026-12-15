@@ -1,9 +1,10 @@
 import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
-import { AANRAAK_DOELEN, KABEL_BEELDEN, KABEL_FPS, KABEL_GBIT, LCD_DOELEN, LIJN_BEELD, OLED_LCD, SIGNAAL_RONDES, TV_STAPPEN, CAMERA_STAPPEN, RGB_DOELEN, SCHERP_KEUZES, SCHERP_SCHERM, STAAF_KEGEL, VIDEO_PAREN, AFSTEM_SPOEL, AFSTEM_ZENDERS, ANTENNE_GOLVEN, ANTENNE_KEUZES, HOOG_LAAG, KLIF_KM, LUCHT_GOLVEN, ONTVANGER_BLOKKEN, APP_CHAPTER_ID, APP_LESSONS, APP_PARTS, BITS_GRENS, DAC_RIJ, MEET_KEUZES, MEET_TONEN, MP3_DELEN, STREAM_AANVOER, KLANK_DOELEN, OOR_GELUIDEN, ONWEER_SECONDEN, TOON_DOELEN, VERSTERKER } from '../src/content/apparaten-lessen';
+import { CLIP_DOELEN, DYNAMO_DOEL, MOTOR_HALVE_SLAGEN, STAPPEN_RONDJE, STAP_HOEKEN, STAP_KEUZES, ACCU_GEBRUIK, ACCU_KEUZES, ACCU_MAH, BATTERIJ_DOELEN, CEL_VOLT, KWH_APPARATEN, KWH_KEUZES, NET_RONDES, NET_STAPPEN, OPSLAG_DUUR, TRAFO, TRAFO_DOELEN, WIND, WISSEL_DOELEN, WISSEL_TOP, ZON_HOOGTES, AANRAAK_DOELEN, KABEL_BEELDEN, KABEL_FPS, KABEL_GBIT, LCD_DOELEN, LIJN_BEELD, OLED_LCD, SIGNAAL_RONDES, TV_STAPPEN, CAMERA_STAPPEN, RGB_DOELEN, SCHERP_KEUZES, SCHERP_SCHERM, STAAF_KEGEL, VIDEO_PAREN, AFSTEM_SPOEL, AFSTEM_ZENDERS, ANTENNE_GOLVEN, ANTENNE_KEUZES, HOOG_LAAG, KLIF_KM, LUCHT_GOLVEN, ONTVANGER_BLOKKEN, APP_CHAPTER_ID, APP_LESSONS, APP_PARTS, BITS_GRENS, DAC_RIJ, MEET_KEUZES, MEET_TONEN, MP3_DELEN, STREAM_AANVOER, KLANK_DOELEN, OOR_GELUIDEN, ONWEER_SECONDEN, TOON_DOELEN, VERSTERKER } from '../src/content/apparaten-lessen';
 import { PAD_VERHAAL_IDS } from '../src/content/pad-verhaal';
-import { kabelBeste, kabelGbit, lcdDoor, signaalNiveaus, beeldje, nodigePixels, oogPuntje, scherpKeuze, verschil, afstemFreq, antenneLengte, digitaalKwaliteit, fmKwaliteit, gevonden, golflengte, DAC_WAARDEN, dacGetal, dacVolt, grootsteFout, haperingen, kleinsteBits, kleinsteVoorraad, laagsteMeetsnelheid, vangtToon, afronden, besteVersterking, afgeplat, isToon, onweerKm, oorVeilig, schuifNaarHz, uitTop, veiligeUren, zelfdeKlank, zelfdeToon } from '../src/apparaten-core';
+import { motorRichting, paperclips, stappenVoor, accuUren, kwh, netFreq, netSpanning, serieVolt, trafoVolt, windDeel, zonDeel, kabelBeste, kabelGbit, lcdDoor, signaalNiveaus, beeldje, nodigePixels, oogPuntje, scherpKeuze, verschil, afstemFreq, antenneLengte, digitaalKwaliteit, fmKwaliteit, gevonden, golflengte, DAC_WAARDEN, dacGetal, dacVolt, grootsteFout, haperingen, kleinsteBits, kleinsteVoorraad, laagsteMeetsnelheid, vangtToon, afronden, besteVersterking, afgeplat, isToon, onweerKm, oorVeilig, schuifNaarHz, uitTop, veiligeUren, zelfdeKlank, zelfdeToon } from '../src/apparaten-core';
 import { PATHS } from '../src/paths';
+import { VOEDING_WIDGETS } from '../src/voeding';
 
 describe('pad Hoe apparaten werken', () => {
   it('heeft lessen met kaarten, niveaus en vragen', () => {
@@ -24,7 +25,7 @@ describe('pad Hoe apparaten werken', () => {
     const m = src.match(/widgets: \{([^}]*)\}/);
     expect(m).toBeTruthy();
     const keys = m![1].split(',').map((x) => x.split(':')[0].trim());
-    for (const L of APP_LESSONS) expect(keys, L.slug).toContain(L.widget.w);
+    for (const L of APP_LESSONS) expect([...keys, ...Object.keys(VOEDING_WIDGETS)], L.slug).toContain(L.widget.w);
   });
 
   it('staat als pad met verhaal en hoofdstuk, en elk deel begint bij een bestaande les', () => {
@@ -126,5 +127,45 @@ describe('pad Hoe apparaten werken', () => {
     expect(kabelGbit(3840, 2160, 120)).toBeGreaterThan(KABEL_GBIT);
     expect(TV_STAPPEN).toHaveLength(6);
     for (const [r, k] of AANRAAK_DOELEN) { expect(r).toBeLessThan(6); expect(k).toBeLessThan(6); }
+  });
+  it('rekent energie goed uit', () => {
+    // Elk apparaat is te halen met 1 tot 6 cellen, en de eerste stand (1 cel) is nog geen doel.
+    for (const d of BATTERIJ_DOELEN) expect([1, 2, 3, 4, 5, 6].some((n) => serieVolt(n, CEL_VOLT) === d.volt), String(d.volt)).toBe(true);
+    expect(BATTERIJ_DOELEN.some((d) => d.volt === serieVolt(1, CEL_VOLT))).toBe(false);
+    for (const g of ACCU_GEBRUIK) expect(ACCU_KEUZES.filter((k) => k === accuUren(ACCU_MAH, g.ma))).toHaveLength(1);
+    for (const a of KWH_APPARATEN) expect(KWH_KEUZES.filter((k) => k === kwh(a.w, a.uur)), String(a.w)).toHaveLength(1);
+    expect(WISSEL_DOELEN.map((d) => netSpanning(d.ms, WISSEL_TOP))).toEqual([325, 0, -325]);
+    expect(WISSEL_DOELEN.some((d) => d.ms === 2)).toBe(false);
+    // Elk trafodoel is te halen met 1 tot 60 wikkelingen; de schuif begint op 40, geen doel.
+    for (const v of TRAFO_DOELEN) expect(Array.from({ length: 60 }, (_, i) => trafoVolt(i + 1, TRAFO.wikkelingen, TRAFO.volt)).includes(v), String(v)).toBe(true);
+    expect(TRAFO_DOELEN.includes(trafoVolt(40, TRAFO.wikkelingen, TRAFO.volt))).toBe(false);
+    expect(NET_STAPPEN).toHaveLength(6);
+    // De zon is recht te vangen met de schuif van 0 tot 90 in stappen van 5; de schuif begint op 45.
+    for (const h of ZON_HOOGTES) { expect(zonDeel(90 - h, h)).toBe(1); expect((90 - h) % 5).toBe(0); expect(zonDeel(45, h)).toBeLessThan(1); }
+    expect(windDeel(WIND.vol, WIND)).toBe(1);
+    expect(windDeel(WIND.vol / 2, WIND)).toBeCloseTo(1 / 8);
+    expect(windDeel(WIND.storm, WIND)).toBe(0);
+    expect(OPSLAG_DUUR.some((x) => x.uren) && OPSLAG_DUUR.some((x) => !x.uren)).toBe(true);
+    // Elk moment is in balans te brengen met 0 tot 12 GW gas, en de gas-stand van het vorige moment past niet meteen.
+    let vorige = 0;
+    for (const r of NET_RONDES) {
+      const gas = r.vraag - r.zon - r.wind;
+      expect(gas).toBeGreaterThanOrEqual(0); expect(gas).toBeLessThanOrEqual(12);
+      expect(netFreq(r.zon + r.wind + gas, r.vraag)).toBe(50);
+      expect(gas).not.toBe(vorige);
+      vorige = gas;
+    }
+  });
+  it('rekent magneten en motoren goed uit', () => {
+    // Elk doel is te halen met de schuiven (0 tot 50 wikkelingen per 10, 0 tot 1 A per 0,2), en de beginstand is geen doel.
+    for (const d of CLIP_DOELEN) {
+      let ok = false;
+      for (let n = 0; n <= 50; n += 10) for (let i = 0; i <= 5; i++) if (paperclips(n, i / 5) === d) ok = true;
+      expect(ok, String(d)).toBe(true);
+    }
+    expect(CLIP_DOELEN.includes(paperclips(10, 0.2))).toBe(false);
+    expect(Array.from({ length: MOTOR_HALVE_SLAGEN }, (_, i) => motorRichting(i))).toEqual(['+', '-', '+', '-']);
+    expect(DYNAMO_DOEL % 5).toBe(0);
+    for (const h of STAP_HOEKEN) expect(STAP_KEUZES.filter((k) => k === stappenVoor(h, STAPPEN_RONDJE))).toHaveLength(1);
   });
 });

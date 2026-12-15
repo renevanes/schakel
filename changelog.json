@@ -1,5 +1,27 @@
 [
   {
+    "version": "0.256",
+    "date": "2026-12-15",
+    "changes": [
+      "Nieuw in Hoe apparaten werken: deel Energie, met tien lessen over batterijen, accu's, watt en kilowattuur, het stopcontact, de transformator, het stroomnet, zonnepanelen, windmolens, energie opslaan en het net in balans.",
+      "Nieuw in Hoe apparaten werken: deel Magneten en motoren, met vier lessen over de elektromagneet, de elektromotor, de dynamo en de stappenmotor en servo."
+    ]
+  },
+  {
+    "version": "0.255",
+    "date": "2026-12-15",
+    "changes": [
+      "Hoe de computer ontstond bevat vier nieuwe lessen over internationale ontwikkelingen: magnetische trommels, Australische computermuziek, Japanse golfpoorten en NAND-flash."
+    ]
+  },
+  {
+    "version": "0.254",
+    "date": "2026-12-15",
+    "changes": [
+      "Hoe apparaten werken heeft vier nieuwe lessen over batterij-energie, spanningsval, een buffer tegen stroomdipjes en een lampje dimmen, elk met een proefje op het scherm."
+    ]
+  },
+  {
     "version": "0.253",
     "date": "2026-12-15",
     "changes": [
