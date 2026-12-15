@@ -76,6 +76,26 @@ export const KERNPUNTEN: Record<string, Point[]> = {
     ["Bijna alles zit op één chip: processor, beelddeel, radio en meer.", "Almost everything sits on one chip: processor, picture part, radio and more."],
     ["Een snellere klok doet meer werk, maar maakt de accu sneller leeg.", "A faster clock does more work, but empties the battery faster."],
   ],
+  'toekomst-de-grens-van-kleiner': [
+    ["Een chip wordt laag voor laag met licht getekend.", "A chip is drawn layer by layer with light."],
+    ["Voor de smalste lijnen is extreem ultraviolet licht nodig, uit machines van ASML in Veldhoven.", "The narrowest lines need extreme ultraviolet light, from machines made by ASML in Veldhoven."],
+    ["Transistors zijn nu maar tientallen atomen groot, dus de winst komt ook uit stapelen en slimmere ontwerpen.", "Transistors are now only tens of atoms in size, so the gain also comes from stacking and smarter designs."],
+  ],
+  'toekomst-chips-voor-ai': [
+    ["AI rekent vooral heel veel vermenigvuldigingen die tegelijk kunnen.", "AI mostly calculates very many multiplications that can happen at the same time."],
+    ["Een AI-chip heeft duizenden eenvoudige rekenblokjes in plaats van een paar snelle kernen.", "An AI chip has thousands of simple calculating blocks instead of a few fast cores."],
+    ["Getallen aanvoeren kost meer dan ermee rekenen, daarom zit het geheugen er vlak naast.", "Supplying numbers costs more than calculating with them, which is why the memory sits right next to it."],
+  ],
+  'toekomst-de-quantumcomputer': [
+    ["Een qubit kan voor het meten een mengsel van 0 en 1 zijn.", "Before measuring a qubit can be a mixture of 0 and 1."],
+    ["Delen van een mengsel kunnen elkaar versterken of uitdoven, net als golven.", "Parts of a mixture can strengthen or cancel each other, just like waves."],
+    ["Een quantumcomputer helpt bij sommige sommen, zoals moleculen uitrekenen, en niet bij gewoon werk.", "A quantum computer helps with some sums, such as working out molecules, and not with ordinary work."],
+  ],
+  'toekomst-open-en-zuinig': [
+    ["De opdrachtentaal RISC-V mag iedereen gratis gebruiken, in blokken die je zelf kiest.", "Anyone may use the RISC-V instruction language for free, in blocks you choose yourself."],
+    ["Datacenters gebruiken steeds meer stroom, vooral door AI.", "Data centres use more and more electricity, mostly because of AI."],
+    ["Een apparaat langer gebruiken scheelt veel, omdat het meeste milieuwerk in het maken zit.", "Using a device for longer makes a big difference, because most of the environmental cost is in making it."],
+  ],
   'je-spullen': [
     ["Elk onderdeel heeft één taak: het prikbord verbindt, de stroomrem remt, het lampje licht op.", "Every part has one job: the board connects, the brake slows current, the light lights up."],
     ["Een blokje (chip) heeft pootjes met elk een eigen taak.", "A block (chip) has legs that each have their own job."],

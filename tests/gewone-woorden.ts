@@ -6,6 +6,8 @@
 
 /** Gewone woorden: gewoon Nederlands of Engels, of een samenstelling van woorden die al uitgelegd zijn. Kleine letters. */
 export const GEWOON: string[] = [
+  /* Waar de computer heen gaat, niveauteksten (15 dec 2026). */
+  'Consumption', 'Governments', 'Recovering', 'Terugwinnen', 'Zulk', 'afwisselende', 'beheerd', 'bewerken', 'bump', 'burden', 'chipfabrieken', 'cobalt', 'conditions', 'crest', 'crests', 'deposited', 'entangled', 'exposing', 'exposures', 'flattens', 'forty', 'gas', 'gedolven', 'gehaald', 'geleden', 'geschoten', 'grips', 'groei', 'growth', 'harsh', 'heelal', 'heffen', 'ingevoerd', 'interesting', 'interferentie', 'introduced', 'invoergetallen', 'kobalt', 'koelplaat', 'manufacturer', 'maskers', 'masks', 'meeluistert', 'milieulast', 'mined', 'moeilijker', 'omstandigheden', 'onderzoeksbureau', 'oneffenheid', 'openbaar', 'opgedampt', 'overstap', 'pancake', 'pannenkoekje', 'postpone', 'pretending', 'programmaatje', 'quantumeffect', 'radiation', 'regeringen', 'ruilt', 'schot', 'shot', 'solar', 'spiegel', 'stichting', 'straling', 'stromend', 'superpositie', 'superposition', 'surroundings', 'toppen', 'tricks', 'trough', 'trucs', 'uitstellen', 'universe', 'vastpakt', 'veertig', 'verspilling', 'verstrengelde', 'vibrations', 'weggeëtst', 'wijd', 'wijder', 'windstroom', 'zuinigere', 'zware',
   /* Hoe de computer ontstond, lessen 9 tot 11 (15 dec 2026). */
   'Kantelen', 'Nederlandse', 'Tilting', 'aanraakscherm', 'abbreviation', 'abroad', 'afkorting', 'arrange', 'beeldlijn', 'beeldpuntjes', 'belonged', 'betrouwbaarder', 'beweegbaar', 'buitenland', 'cassette', 'cassettebandje', 'crossings', 'doorgaven', 'expansion', 'figures', 'gebouw', 'horloges', 'insteekmodule', 'interruption', 'junctions', 'kaartlezer', 'knijpen', 'kruising', 'kruisingen', 'lichtflitsjes', 'mailbericht', 'mailcomputer', 'movable', 'office', 'onderbreken', 'pinching', 'poppetjes', 'postkantoor', 'posts', 'reader', 'satelliet', 'sections', 'sells', 'tekenchip', 'tekstbericht', 'uitbreidingskaarten', 'vakken', 'vastgelegd', 'verdeelde', 'verdergaan', 'verkoopt', 'vierduizend', 'wisselpost', 'wisselposten', 'zoomen',
   /* Hoe de computer ontstond, niveauteksten (15 dec 2026). */
@@ -115,6 +117,7 @@ export const GEWOON: string[] = [
  * Die leggen niets uit en hoeven dus geen begrip te zijn.
  */
 export const NAMEN: string[] = [
+  'QuTech', 'TNO', 'Hadamard', 'Hadamard-poort', 'Nvidia', 'Peter', 'Shor', 'Trumpf', 'Zeiss', 'Duitsland', 'Germany',
   'ARPANET', 'ARRA', 'CERN', 'II', 'MSX', 'P2000', 'PET', 'RISC', 'ROM', 'SoC', 'TV', 'URL', 'Bob', 'Cerf', 'Dijkstra', 'Edsger', 'Kahn', 'Steve', 'Vint', 'Wozniak', 
   'ASM', 'Betty', 'Bilas', 'Bill', 'Cambridge', 'Deposit', 'EDSAC', 'EDVAC', 'ENIAC', 'Eindhoven', 'Frances', 'Harvard', 'Hoerni', 'Jean', 'Jennings', 'Kathleen', 'Lichterman', 'Marlyn', 'McNulty', 'Microsoft', 'Nijmegen', 'Paul', 'Philips', 'Ruth', 'Snyder', 'Turings', 'UNIVAC', 'Wescoff',
   'IBM', 'Bombe', 'Calculator', 'Complex', 'Difference', 'No', 'Note', 'Science',
