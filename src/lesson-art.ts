@@ -664,6 +664,18 @@ const PC: Record<string, Art[]> = {
     [['Een M.2-SSD schuif je schuin in zijn sleuf, druk je plat en zet je vast met een schroefje.', 'Slide an M.2 SSD into its slot at an angle, press it flat and fix it with a screw.'],
       '<rect x="20" y="70" width="14" height="30" rx="2" class="slot"/>' + '<g transform="rotate(-18 34 84)">' + ssd(34, 74) + '</g>' + '<circle cx="146" cy="84" r="5" class="iron"/>'],
   ],
+  'pcb-schijf-stick-en-schijfje': [
+    [['Lading, magneetjes of putjes.', 'Charge, little magnets or pits.'],
+      ssd(10, 50) + '<circle cx="160" cy="60" r="34" class="part"/><circle cx="160" cy="60" r="8" class="bg"/>' + '<path d="M196 60H230" class="w"/>'],
+    [['Een kopje zweeft boven de draaiende schijf.', 'A head floats above the spinning platter.'],
+      '<circle cx="100" cy="60" r="48" class="part"/><circle cx="100" cy="60" r="6" class="bg"/><path d="M220 100L130 40" class="w thick"/><circle cx="130" cy="40" r="4" class="iron"/>'],
+    [['Dezelfde flash, maar kleiner.', 'The same flash, but smaller.'],
+      '<rect x="40" y="44" width="80" height="32" rx="6" class="chip"/><rect x="120" y="50" width="22" height="20" class="iron"/>' + '<path d="M170 40H200L210 50V86H170Z" class="pcb"/>'],
+    [['Een laser leest een spiraal van putjes.', 'A laser reads a spiral of pits.'],
+      '<circle cx="100" cy="60" r="48" class="paper"/><circle cx="100" cy="60" r="8" class="bg"/><path d="M100 30a30 30 0 1 1 -1 0M100 22a38 38 0 1 1 -1 0" class="w fine dash" fill="none"/>' + '<path d="M200 110L130 40" class="sig hot"/>'],
+    [['Drie kopieën, één ergens anders.', 'Three copies, one somewhere else.'],
+      ssd(10, 50) + '<rect x="130" y="44" width="40" height="32" rx="4" class="chip"/>' + '<path d="M190 60q10 -20 30 -10q10 0 10 10q0 10 -10 10h-30z" class="paper"/>'],
+  ],
   'pcb-alles-in-de-kast': [
     [['Afstandhouders houden het moederbord een paar millimeter boven het metaal van de kast.', 'Standoffs keep the motherboard a few millimetres above the metal of the case.'],
       '<rect x="10" y="90" width="220" height="14" class="case"/>' + [40, 120, 200].map((x) => '<rect x="' + (x - 5) + '" y="74" width="10" height="16" class="standoff"/>').join('') + mobo(20, 54, 200, 20)],

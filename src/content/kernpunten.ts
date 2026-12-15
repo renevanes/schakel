@@ -366,6 +366,11 @@ export const KERNPUNTEN: Record<string, Point[]> = {
     ["Eén server doet zich voor als veel losse computers.", "One server pretends to be many separate computers."],
     ["Wat ver weg staat, kan een bedrijf lezen; houd ook een eigen kopie.", "What is far away, a company can read; keep your own copy too."],
   ],
+  'pcb-schijf-stick-en-schijfje': [
+    ["Opslag bewaart bits als lading, magneetjes of putjes.", "Storage keeps bits as charge, little magnets or pits."],
+    ["Een SSD is snel, een harde schijf groot en goedkoop.", "An SSD is fast, a hard disk big and cheap."],
+    ["Bewaar wat belangrijk is drie keer, één kopie ergens anders.", "Keep what matters three times, one copy somewhere else."],
+  ],
   'verhaal-wat-doet-een-computer': [
     ["Een computer doet steeds drie dingen: onthouden, rekenen en laten zien.", "A computer always does three things: remember, calculate and show."],
     ["Alles in een computer is een getal: een letter, een foto en een liedje ook.", "Everything in a computer is a number: a letter, a photo and a song too."],

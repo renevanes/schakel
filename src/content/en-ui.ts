@@ -178,6 +178,8 @@ export const ui: Record<string, string> = {
   "Datacenter": "Data centre",
   "Eigen apparaat": "Own device",
   "Alles goed. Wat zonder internet niet werkt, gebeurt meestal ver weg.": "All correct. What does not work without internet usually happens far away.",
+  "Denk aan snel, groot en goedkoop, makkelijk mee te nemen, of met een laser.": "Think of fast, big and cheap, easy to carry, or with a laser.",
+  "Elke soort opslag heeft zijn eigen klus.": "Each kind of storage has its own job.",
   "Cel eraf": "Remove a cell",
   "Eraf": "Remove",
   "Cel erbij": "Add a cell",

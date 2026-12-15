@@ -2,13 +2,13 @@
  * Pc samenstellen: de proefjes op het scherm. Het lesscherm zelf is renderKijkLesson uit pc.ts.
  * De teksten en gegevens staan in content/pcbouw-lessen.ts, de rekenregels in pcbouw-core.ts.
  */
-import { CABLES, CAUSES, INSTALL_START, INSTALL_STEPS, LAMPS, PCB_CHAPTER, PCB_LESSONS, PLACES, RAM_SLOTS, SAFE_TASKS } from './content/pcbouw-lessen';
+import { OPSLAG_RONDES, OPSLAG_SOORTEN, CABLES, CAUSES, INSTALL_START, INSTALL_STEPS, LAMPS, PCB_CHAPTER, PCB_LESSONS, PLACES, RAM_SLOTS, SAFE_TASKS } from './content/pcbouw-lessen';
 import type { Words } from './content/pc-lessen';
 import { PASTE_RIGHT, cpuRight, orderRight, slotVerdict } from './pcbouw-core';
 import { icon } from './icons';
 import { lang, t } from './i18n';
 import { renderKijkLesson, type KijkSet, type Widget } from './pc';
-import { matchWidget } from './kijk-widgets';
+import { keuzeRondes, matchWidget } from './kijk-widgets';
 import './pcbouw.css';
 
 const w = (x: Words): string => x[lang === 'en' ? 1 : 0];
@@ -88,6 +88,7 @@ const WIDGETS: Record<string, Widget> = {
       draw();
     },
   },
+  opslagKiezen: keuzeRondes(OPSLAG_RONDES.length, (i) => w(OPSLAG_RONDES[i].wat), (i) => OPSLAG_RONDES[i].goed, OPSLAG_SOORTEN.map((_, i) => i), (v) => w(OPSLAG_SOORTEN[v]), t('Denk aan snel, groot en goedkoop, makkelijk mee te nemen, of met een laser.'), (i) => t('Goed: ') + w(OPSLAG_SOORTEN[OPSLAG_RONDES[i].goed]) + '.', t('Elke soort opslag heeft zijn eigen klus.')),
   kabels: matchWidget(CABLES.map((c) => ({ what: c.what, right: c.place })), () => PLACES.map(w)),
   lampjes: matchWidget(LAMPS.map((c) => ({ what: c.what, right: c.cause })), () => CAUSES.map(w)),
   installeren: {
