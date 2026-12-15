@@ -19,9 +19,9 @@ export function proefCard(L: Lesson, list: Proef[], at: number, open: ReadonlySe
     '<li><button type="button" class="proef-dot' + (open.has(n) ? ' done' : '') + '"' + (n === at ? ' aria-current="step"' : '') +
     ' aria-label="' + t('Proef ') + (n + 1) + '"' + (n !== at && (open.has(n) || open.has(n - 1)) ? ' data-proef-go="' + n + '"' : ' disabled') + '>' +
     (open.has(n) ? icon('check') : String(n + 1)) + '</button></li>').join('') + '</ol>';
-  /* Wat je ziet staat bovenin bij de opdracht, Waarom in het paneel onderin: de tekening ertussen blijft in beeld. */
-  const result = done ? '<p class="proef-part proef-ziet"><span class="proef-label">' + icon('eye') + t('Wat je ziet') + '</span>' + rich(word(p.ziet)) + '</p>' +
-    '<div class="proef-result' + (sheet ? ' is-open' : '') + '" data-proef-sheet>' +
+  /* Na het lukken: Wat je ziet in het paneel onderin, Waarom erbij als je erom vraagt. De opdracht bovenin blijft klein. */
+  const result = done ? '<div class="proef-result' + (sheet ? ' is-open' : '') + '" data-proef-sheet>' +
+    '<p class="proef-part proef-ziet"><span class="proef-label">' + icon('eye') + t('Wat je ziet') + '</span>' + rich(word(p.ziet)) + '</p>' +
     '<div class="proef-sheet-top">' + (checked ? '<p class="proef-ok">' + icon('check') + '<b>' + t('Gelukt') + '</b></p>' : '<span></span>') +
     (sheet ? '<button type="button" class="btn proef-hide" data-proef-hide>' + icon('down') + t('Kleiner') + '</button>' :
       '<button type="button" class="btn proef-hide" data-proef-read>' + icon('bulb') + t('Waarom') + '</button>') + '</div>' +
