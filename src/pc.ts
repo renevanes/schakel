@@ -51,7 +51,7 @@ export function boardSvg(hl?: BoardSpot, live = false, seen: Set<BoardSpot> = ne
 export type Mount = (root: HTMLElement, done: () => void) => void;
 export interface Widget { html: () => string; mount: Mount }
 /** Een reeks kijklessen met eigen proefjes: Van jouw computer naar je laptop, of Hoe AI werkt. */
-export interface KijkSet { lessons: PcLesson[]; chapter: { title: Words }; home: string; widgets: Record<string, Widget>; cover: (L: PcLesson) => string; end: string; tryFirst?: string }
+export interface KijkSet { lessons: PcLesson[]; chapter: { title: Words }; home: string; widgets: Record<string, Widget>; cover: (L: PcLesson) => string; related?: (L: PcLesson) => { href: string; title: string }[]; end: string; tryFirst?: string }
 const WIDGETS: Record<PcWidget, Widget> = {
   speed: {
     html: () => '<label class="field pc-range"><span>' + t('Een laptop tikt met') + ' <b data-ghz>3</b> GHz</span><input type="range" min="1" max="5" step="0.5" value="3" data-speed></label><p class="pc-big" data-years></p>',
@@ -289,6 +289,7 @@ export function renderKijkLesson(set: KijkSet, slug: string): void {
   const paceCard = () => paceChoice(pace(), t('Meteen naar de vragen'));
   const bouw = L.bouw ? C.lessons.find((l) => l.slug === L.bouw) : undefined;
   const bouwCard = () => bouw ? '<div class="card stack pc-built"><b>' + icon('wrench') + t('Bouw het echt op je prikbord') + '</b><p>' + bouw.goal + '</p>' + nameLinks([{ href: '#les-' + bouw.id, title: bouw.title }]) + '</div>' : '';
+  const related = () => nameLinks(set.related?.(L) ?? []);
   const builtCard = () => built && L.built ? '<div class="card stack pc-built">' + '<b>' + icon('wrench') + t('Dit bouwde je al') + '</b><p>' + w(L.built.what) + '</p><a href="#les-' + built.id + '">' + built.title + '</a></div>' : '';
   const body = (s: Screen): string => {
     switch (s.kind) {
@@ -307,7 +308,7 @@ export function renderKijkLesson(set: KijkSet, slug: string): void {
           groups, href: hrefFor, detail: computer ? undefined : { uitleg: L.cards.length + t(' kaarten: ') + L.cards.slice(0, 3).map((c) => w(c.h)).join(' · ') + (L.cards.length > 3 ? ' …' : ''), probeer: (L.make ? t('Maak het zelf, daarna ') : '') + w(L.widget.h) }, extra: (store.done[L.slug] ? '' : viewSummary(L.slug, [
             { label: t('Uitleg'), keys: screens.filter(x => x.kind === 'uitleg').map(x => keyOf(x)!) },
             { label: L.make ? t('Maken') : t('Proberen'), keys: screens.filter(x => x.kind === 'maak' || x.kind === 'probeer').map(x => keyOf(x)!) },
-          ], questionCounts(L.slug, questions), questionsHref())) + builtCard() + extraLink,
+          ], questionCounts(L.slug, questions), questionsHref())) + builtCard() + extraLink + related(),
         });
       }
       case 'uitleg': {

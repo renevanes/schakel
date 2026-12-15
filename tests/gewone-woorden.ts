@@ -135,6 +135,7 @@ export const GEWOON: string[] = [
 export const NAMEN: string[] = [
   'Hans', 'Christian', 'Ørsted', 'Lorentz',
   'AAs', 'Alessandro', 'Delivery', 'Duits', 'Dunkelflaute', 'Edison', 'Faraday', 'Portugal', 'Tesla', 'Turkey', 'Turkije', 'Volta', 'Westinghouse',
+  'CSIRAC', 'Geoff', 'Hill',
   'Bayer', 'Bayer-patroon', 'TVs', 'AV1',
   'Maxwell', 'Clerk', 'James', 'Heinrich', 'Noorwegen', 'Norway',
   'QuTech', 'TNO', 'Hadamard', 'Hadamard-poort', 'Nvidia', 'Peter', 'Shor', 'Trumpf', 'Zeiss', 'Duitsland', 'Germany',

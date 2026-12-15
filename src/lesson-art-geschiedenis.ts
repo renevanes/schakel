@@ -40,6 +40,34 @@ const tape = (x: number, y: number, cells: string, head: number, s = 26): string
 const table = (x: number, y: number, rows: string[][], wCol = 30, h = 16): string => rows.map((r, i) => r.map((c, k) => box(x + k * wCol, y + i * h, wCol - 2, h - 2, i === 0 ? 'part' : 'paper') + tx(x + k * wCol + wCol / 2 - 1, y + i * h + h / 2 + 3, c, 'mid tiny')).join('')).join('');
 
 export const GESCHIEDENIS_ART: Record<string, Art[]> = {
+  'geschiedenis-magnetische-trommel': [
+    [['Een metalen trommel met een laag die magneten kan vormen.', 'A metal drum with a coating that can form small magnets.'],box(38,28,150,64,'iron')+'<ellipse cx="187" cy="60" rx="22" ry="32" class="part"/>'+wire('M41 43H185 M41 60H185 M41 77H185','fine')],
+    [['Een rij vakken gaat onder een vaste kop door.', 'A row of slots passes under a fixed head.'],tape(40,54,'352071',2)],
+    [['Vak 4 is voorbij; de kop moet wachten tot de volgende ronde.', 'Slot 4 has passed; the head must wait for the next turn.'],tape(40,54,'123456',4)+arrow(180,95,52,95)],
+    [['De volgende opdracht moet onder de kop komen als de vorige klaar is.', 'The next instruction must arrive at the head when the previous one finishes.'],tape(40,54,'A··B··',3)],
+    [['Een geheugenchip heeft geen bewegende delen.', 'A memory chip has no moving parts.'],box(75,34,90,54,'chip')+tx(120,65,'RAM','mid')],
+  ],
+  'geschiedenis-computer-speelt-muziek': [
+    [['Een losse luidspreker krijgt tikken uit de Australische computer.', 'A separate speaker gets pulses from the Australian computer.'],box(18,30,78,59,'chip')+tx(57,62,'CSIRAC','mid small')+arrow(98,59,157,59)+'<path d="M163 48h13l27-19v58l-27-19h-13z" class="part"/>'],
+    [['Een korte stoot stroom veroorzaakt één tik.', 'A short pulse of current produces one click.'],wire('M20 86h90V33h8v53h100','thick')],
+    [['Meer tikken in hetzelfde stuk tijd betekent een hogere toon.', 'More pulses in the same time span mean a higher pitch.'],wire('M20 48h24V24h8v24h64V24h8v24h64V24h8v24h20 M20 99h24V75h8v24h26V75h8v24h26V75h8v24h26V75h8v24h26V75h8v24h25','thick')],
+    [['Het programma wacht steeds even lang tussen de tikken.', 'The program waits the same time between pulses.'],wire('M20 70h25V31h8v39h70V31h8v39h70V31h8v39h12','thick')+arrow(57,92,116,92)+arrow(135,92,194,92)],
+    [['Dezelfde afstand tussen de tikken, maar langer herhaald.', 'Same spacing between the pulses, repeated for longer.'],wire('M20 50h20V30h6v20h26V30h6v20h26V30h6v20h110 M20 96h20V76h6v20h26V76h6v20h26V76h6v20h26V76h6v20h26V76h6v20h26V76h6v20h20','thick')],
+  ],
+  'geschiedenis-rekenen-met-golven': [
+    [['Een spoel en een laadvat vormen de elektrische kern.', 'A coil and a capacitor form the electrical core.'],wire('M45 85V26H195v59H132m-24 0H45m63-14v28m24-28v28','thick')+Array.from({length:5},(_,i)=>'<ellipse cx="'+(100+i*9)+'" cy="26" rx="5" ry="11" class="coil"/>').join('')],
+    [['De toppen van de ene golf vallen tegen de dalen van de andere.', 'The peaks of one wave line up with the troughs of the other.'],wire('M20 37q24-35 48 0t48 0t48 0t48 0 M20 85q24 35 48 0t48 0t48 0t48 0','thick')],
+    [['Twee stemmen winnen van één.', 'Two votes beat one.'],table(37,34,[['1','1','0','→','1']],33,37)],
+    [['Met een vaste nul winnen de andere twee alleen samen.', 'With a fixed zero, only two ones can win.'],table(47,20,[['A','B','0','EN'],['1','0','0','0'],['0','1','0','0'],['1','1','0','1']],37,21)],
+    [['Een klok levert energie; de stemmen kiezen de volgorde van de golf.', 'A clock provides energy; the votes choose the phase.'],box(21,27,64,33,'chip')+tx(53,47,L('Klok','Clock'),'mid small')+arrow(86,45,144,63)+tx(58,96,'1 + 1 + 0','mid small')+arrow(87,92,144,69)+box(146,48,70,42,'part')+tx(181,74,'1','mid small')],
+  ],
+  'geschiedenis-flash-opslag': [
+    [['Een flashchip bewaart gegevens zonder te draaien.', 'A flash chip stores data without rotating.'],box(73,24,94,69,'chip')+tx(120,62,'NAND','mid')+wire('M86 10v14m17-14v14m17-14v14m17-14v14m17-14v14M86 94v14m17-14v14m17-14v14m17-14v14m17-14v14','thick')],
+    [['De cel houdt elektrische lading vast.', 'The cell holds electric charge.'],box(62,23,116,73,'part')+box(81,42,78,36,'chip')+[93,111,129,147].map(x=>dot(x,59,4,'hot')).join('')],
+    [['Een blok heeft meerdere pagina’s die samen worden gewist.', 'A block has several pages that are erased together.'],box(49,20,142,81,'part')+table(65,35,[['A','B'],['C','D']],56,27)],
+    [['Kopieer B en schrijf A2 voordat je het oude blok wist.', 'Copy B and write A2 before erasing the old block.'],table(21,49,[['A','B']],39,24)+arrow(99,60,134,60)+table(139,49,[['A2','B']],39,24)],
+    [['Meerdere blokken delen het werk in plaats van één blok steeds te wissen.', 'Several blocks share the work instead of repeatedly erasing one block.'],[25,90,155].map((x,i)=>box(x,41,57,38,i===1?'hot':'part')+tx(x+28,65,String(i+1),'mid small')).join('')],
+  ],
   'geschiedenis-kralen-en-tandwielen': [
     [['Op een telraam is elk staafje een plek: honderdtallen, tientallen en enen. Hier staat 352.', 'On an abacus every rod is a place: hundreds, tens and ones. Here it shows 352.'],
       box(14, 10, 212, 100, 'wood') + rod(32, 3) + rod(60, 5) + rod(88, 2) + tx(226, 36, '3', 'end small') + tx(226, 64, '5', 'end small') + tx(226, 92, '2', 'end small') + tx(120, 118, L('honderdtallen · tientallen · enen', 'hundreds · tens · ones'), 'mid tiny')],

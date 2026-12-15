@@ -4,6 +4,7 @@
  * Teksten staan als [Nederlands, Engels], net als in pc-lessen.ts.
  */
 import type { PcLesson, Words } from './pc-lessen';
+import { SEC_LESSONS } from './beveiliging-lessen';
 
 export const NET_CHAPTER_ID = 13;
 export const NET_CHAPTER = { key: String(NET_CHAPTER_ID), title: ['Netwerk en veiligheid', 'Networks and security'] as Words, sub: ['Hoe computers met elkaar praten, en hoe je dat veilig houdt', 'How computers talk to each other, and how to keep that safe'] as Words, icon: 'wifi' };
@@ -11,6 +12,7 @@ export const NET_CHAPTER = { key: String(NET_CHAPTER_ID), title: ['Netwerk en ve
 export const NET_PARTS: { title: Words; sub: Words; first: string }[] = [
   { title: ['Hoe berichten reizen', 'How messages travel'], sub: ['Bits over een draad, pakketjes en adressen', 'Bits over a wire, packets and addresses'], first: 'net-bits-over-een-draad' },
   { title: ['Veilig online', 'Safe online'], sub: ['Sterke wachtwoorden, versleutelen en nepberichten herkennen', 'Strong passwords, encryption and spotting fake messages'], first: 'net-wachtwoorden' },
+  { title: ['Beveiligen', 'Securing'], sub: ['Aanvallen, sleutels, de poortwachter, updates en reservekopieën', 'Attacks, keys, the gatekeeper, updates and backups'], first: 'net-wat-is-een-aanval' },
 ];
 
 /* ---------- De gegevens van de proefjes ---------- */
@@ -154,4 +156,5 @@ export const NET_LESSONS: PcLesson[] = [
       { q: ['Waarom werkt phishing zo vaak?', 'Why does phishing work so often?'], opts: [['Het speelt in op haast en vertrouwen', 'It plays on hurry and trust'], ['Computers zijn slecht beveiligd', 'Computers are badly protected'], ['Het is moeilijk te maken', 'It is hard to make'], ["Het herkent automatisch ieders pincode","It automatically works out everyone’s PIN"]], a: 0, why: ['Mensen die haast hebben, kijken minder goed.', 'People in a hurry look less carefully.'] },
     ],
   },
+  ...SEC_LESSONS,
 ];

@@ -5,6 +5,7 @@
  * (lesson-art-apparaten.ts), een eigen proefje (apparaten.ts, rekenregels in apparaten-core.ts) en vragen.
  * Teksten staan als [Nederlands, Engels].
  */
+import { VOEDING_LESSEN } from './voeding-lessen';
 import type { PcLesson, PcQuestion, Words } from './pc-lessen';
 
 export const APP_CHAPTER_ID = 29;
@@ -24,6 +25,7 @@ export const APP_PARTS: { title: Words; sub: Words; first: string }[] = [
   { title: ['Televisie en schermen', 'TV and screens'], sub: ['Lijn voor lijn, het beeldsignaal, LCD, OLED, beeld over een kabel, van uitzending tot stream en het aanraakscherm', 'Line by line, the video signal, LCD, OLED, pictures over a cable, from broadcast to stream and the touchscreen'], first: 'app-lijn-voor-lijn' },
   { title: ['Energie', 'Energy'], sub: ['Batterij en accu, watt en kilowattuur, het stopcontact, het stroomnet, zon en wind, opslaan en het net in balans', 'Battery and rechargeable, watts and kilowatt-hours, the socket, the grid, sun and wind, storage and a balanced grid'], first: 'app-wat-er-in-een-batterij-gebeurt' },
   { title: ['Magneten en motoren', 'Magnets and motors'], sub: ['Hoe stroom een magneet maakt, hoe een motor draait, hoe een dynamo stroom maakt en hoe een motor precies naar een stand gaat', 'How current makes a magnet, how a motor turns, how a dynamo makes electricity and how a motor goes exactly to a position'], first: 'app-stroom-maakt-een-magneet' },
+  { title: ['Energie en voeding', 'Energy and power supplies'], sub: ['Waarom een batterij leeggaat, een kabel spanning verliest en een lampje kan dimmen', 'Why a battery runs out, a cable drops voltage and a light can dim'], first: 'app-watt-en-wattuur' },
 ];
 
 /** Onweer: hoeveel seconden tussen bliksem en donder, per ronde van het proefje. */
@@ -1589,4 +1591,5 @@ export const APP_LESSONS: PcLesson[] = [
       q(['Wat gebeurt er als een stappenmotor te veel moet duwen?', 'What happens when a stepper motor has to push too hard?'], [['Hij slaat stappen over zonder dat de chip het merkt', 'It skips steps without the chip noticing'], ['Hij draait sneller', 'It turns faster'], ['Hij wordt een servo', 'It becomes a servo'], ['Hij maakt meer stappen', 'It takes more steps']], ['Daarom zoeken printers eerst hun beginstand op.', 'That is why printers first look for their starting position.']),
     ],
   },
+  ...VOEDING_LESSEN,
 ];

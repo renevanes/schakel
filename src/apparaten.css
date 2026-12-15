@@ -95,3 +95,6 @@
 .app-scope .mags { fill: #3e63dd; }
 .app-scope .rotor { stroke: #b87333; stroke-width: 8; stroke-linecap: round; transition: d .3s; }
 .app-scope .lampje { fill: #ffc233; }
+
+.energie-meter .doel { fill: var(--surface-2, transparent); stroke: currentColor; }
+.energie-meter .mijn { fill: currentColor; }

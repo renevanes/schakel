@@ -2,6 +2,8 @@
  * Hoe de computer ontstond: de proefjes op het scherm en de tijdlijn op het voorblad (#geschiedenis-*).
  * Het lesscherm zelf is renderKijkLesson uit pc.ts. Teksten staan in content/geschiedenis-lessen.ts, de rekenregels in geschiedenis-core.ts.
  */
+import { WERELD_BRONNEN } from './content/geschiedenis-wereld';
+import { flashWereld, muziekWereld, parametronWereld, trommelWereld } from './geschiedenis-wereld';
 import { CHIPS_MOORE, GESCHIEDENIS_CHAPTER, GESCHIEDENIS_LESSONS, ACCU_WH, AANKOMST, DAG_UUR, LETTER_A, PAKKETJES, RINGKERN_DOEL, RUIT, TIJD, TURING_START, VOORPANEEL } from './content/geschiedenis-lessen';
 import { OPDRACHTEN, PROGRAMMA_START, batteryHours, booleLamp, postAsk, postStart, postTap, rowValue, coresValue, machineStart, machineStep, mooreCount, readCores, sameCard, tapeValue, turingStart, turingStep, turnWheel, writeCores, type Machine, type Opdracht, type Turing } from './geschiedenis-core';
 import { APPARATEN, BLOKKEN, KERNEN, LICHT, LIJN_NM, SOMMEN, TOEKOMST_CHAPTER, TOEKOMST_LESSONS } from './content/toekomst-lessen';
@@ -443,8 +445,9 @@ export function tijdlijn(L: PcLesson): string {
 }
 
 const GESCHIEDENIS_SET: KijkSet = {
-  lessons: GESCHIEDENIS_LESSONS, chapter: GESCHIEDENIS_CHAPTER, home: '#pad-computer', widgets: { tandwielen, ponskaart, boole, turing, geheugenprogramma, ringkern, moore, voorpaneel, letterpuntjes, pakketjes, accu },
+  lessons: GESCHIEDENIS_LESSONS, chapter: GESCHIEDENIS_CHAPTER, home: '#pad-computer', widgets: { tandwielen, ponskaart, boole, turing, geheugenprogramma, ringkern, moore, voorpaneel, letterpuntjes, pakketjes, accu, trommelWereld, muziekWereld, parametronWereld, flashWereld },
   cover: tijdlijn,
+  related: L => WERELD_BRONNEN[L.slug] ?? [],
   end: t('Je weet nu welke ideeën een computer maakten, van tandwielen en gaatjes tot de telefoon in je zak. Je ziet ze allemaal terug in wat je zelf bouwt.'),
 };
 /** Schuif de tijdlijn zo dat deze les in beeld staat; op een smal scherm past niet de hele tijdlijn. */

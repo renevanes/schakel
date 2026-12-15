@@ -4,6 +4,7 @@
  * je dat idee terugziet in wat je in Schakel bouwt (built). Teksten staan als [Nederlands, Engels]; levels:
  * bouwer = Met vakwoorden, maker = Technisch. De rekenregels van de proefjes staan in geschiedenis-core.ts.
  */
+import { WERELD_LESSEN, WERELD_TIJD } from './geschiedenis-wereld';
 import type { PcLesson, PcQuestion, Words } from './pc-lessen';
 
 export const GESCHIEDENIS_CHAPTER_ID = 26;
@@ -16,6 +17,7 @@ export const GESCHIEDENIS_CHAPTER = {
 
 /** Waar elke les op de tijdlijn staat: het jaar van het eerste idee en een kort label. */
 export const TIJD: Record<string, { jaar: number; label: Words }> = {
+  ...WERELD_TIJD,
   'geschiedenis-kralen-en-tandwielen': { jaar: 1642, label: ['tandwielen', 'gears'] },
   'geschiedenis-gaatjes-die-sturen': { jaar: 1804, label: ['ponskaarten', 'punched cards'] },
   'geschiedenis-waar-en-niet-waar': { jaar: 1854, label: ['waar en niet waar', 'true and false'] },
@@ -53,7 +55,7 @@ export const CHIPS_MOORE: [number, string, number][] = [
 
 const q = (qq: Words, opts: Words[], why: Words): PcQuestion => ({ q: qq, opts, a: 0, why });
 
-export const GESCHIEDENIS_LESSONS: PcLesson[] = [
+export const GESCHIEDENIS_LESSONS = ([
   {
     slug: 'geschiedenis-kralen-en-tandwielen',
     title: ['Rekenen met kralen en tandwielen', 'Calculating with beads and gears'],
@@ -551,4 +553,5 @@ export const GESCHIEDENIS_LESSONS: PcLesson[] = [
       q(['Wat is een systeem op een chip?', 'What is a system on a chip?'], [['Eén chip met de processor, het beelddeel, de radio en meer erop', 'One chip with the processor, the picture part, the radio and more on it'], ['Een chip met alleen geheugen', 'A chip with only memory'], ['Een programma dat de chip bestuurt', 'A program that controls the chip'], ['Een losse kaart in een pc', 'A separate card in a PC']], ['Door alles op één chip te zetten zijn de draadjes kort. Dat maakt een telefoon klein, snel en zuinig.', 'By putting everything on one chip the wires are short. That makes a phone small, fast and thrifty.']),
     ],
   },
-];
+  ...WERELD_LESSEN,
+] satisfies PcLesson[]).sort((a, b) => TIJD[a.slug].jaar - TIJD[b.slug].jaar);

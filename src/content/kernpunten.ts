@@ -21,6 +21,26 @@ export const KERNPUNTEN: Record<string, Point[]> = {
     ["Getallen kun je zonder verlies kopiëren, versturen en bewerken.", "Numbers can be copied, sent and edited without loss."],
     ["Meet je meer dan twee keer zo vaak als de hoogste toon, dan komt de golf precies terug.", "If you measure more than twice as often as the highest tone, the wave comes back exactly."],
   ],
+  'app-watt-en-wattuur': [
+    ['Watt is het tempo waarmee een apparaat energie gebruikt.', 'Watts measure how fast a device uses energy.'],
+    ['Bij gelijk vermogen is energie gelijk aan watt maal uren.', 'At constant power, energy equals watts times hours.'],
+    ['Een batterijlabel in wattuur belooft geen bepaald vermogen aan de uitgang.', 'A watt-hour rating does not promise a certain output power.'],
+  ],
+  'app-spanning-aan-het-eind': [
+    ['De weerstand van de heen- en terugdraad telt mee.', 'Resistance in both the outbound and return wires matters.'],
+    ['Bij meer stroom valt er meer spanning over dezelfde kabel.', 'With more current, more voltage drops across the same cable.'],
+    ['Meet spanning bij het apparaat terwijl het werkt.', 'Measure voltage at the device while it operates.'],
+  ],
+  'app-lading-als-buffer': [
+    ['Een condensator kan bij een kort dipje stroom leveren uit opgeslagen lading.', 'A capacitor can supply current from stored charge during a brief dip.'],
+    ['Een grotere condensator zakt minder snel in spanning bij dezelfde stroom.', 'A larger capacitor drops in voltage more slowly at the same current.'],
+    ['Na een te lange onderbreking is ook een buffer te ver leeg.', 'After too long an interruption even a buffer is too depleted.'],
+  ],
+  'app-het-lampje-dimmen': [
+    ['Bij pulsen verandert de tijd dat het lampje aan is.', 'With pulses, the time the light stays on changes.'],
+    ['De gemiddelde stroom daalt, maar de stroom tijdens aan blijft gelijk.', 'Average current falls, but the current when on stays the same.'],
+    ['Een camera kan de losse flitsen zichtbaar maken als strepen.', 'A camera can reveal individual flashes as bands.'],
+  ],
   'app-wat-geluid-is': [
     ["Alles wat geluid maakt, trilt en duwt de lucht ernaast aan.", "Everything that makes sound vibrates and pushes the air next to it."],
     ["Geluid gaat in lucht zo’n 343 meter per seconde: drie seconden per kilometer.", "Sound travels about 343 metres per second in air: three seconds per kilometre."],
@@ -265,6 +285,26 @@ export const KERNPUNTEN: Record<string, Point[]> = {
     ["De eerste computers gebruikten relais en radiobuizen als schakelaars en vulden een hele zaal.", "The first computers used relays and vacuum tubes as switches and filled a whole room."],
     ["De transistor (1947) was kleiner, zuiniger en ging bijna nooit kapot.", "The transistor (1947) was smaller, used less power and hardly ever broke."],
     ["Op één chip passen nu miljarden transistors: kleiner betekent sneller, zuiniger en goedkoper.", "Billions of transistors now fit on one chip: smaller means faster, more efficient and cheaper."],
+  ],
+  'geschiedenis-magnetische-trommel': [
+    ['Een magnetische laag op een trommel kan gegevens vasthouden.', 'A magnetic coating on a drum can retain data.'],
+    ['De kop leest alleen het vak dat voorbij draait.', 'The head only reads the slot passing it.'],
+    ['Wie zijn vak net mist, wacht bijna een hele ronde.', 'Missing the slot means waiting almost a whole turn.'],
+  ],
+  'geschiedenis-computer-speelt-muziek': [
+    ['De Australische computer maakte muziek door tikken naar een luidspreker te sturen.', 'The Australian computer made music by sending pulses to a speaker.'],
+    ['Kortere tijd tussen de tikken geeft een hogere toon.', 'Less time between pulses produces a higher pitch.'],
+    ['Meer tikken met dezelfde tussenruimte maakt dezelfde noot langer.', 'More pulses at the same spacing make the same note longer.'],
+  ],
+  'geschiedenis-rekenen-met-golven': [
+    ['De parametron koos tussen twee tegengestelde golven.', 'The parametron chose between two opposite waves.'],
+    ['Met drie even sterke stemmen wint de meerderheid.', 'With three equally strong votes the majority wins.'],
+    ['Een vaste nul maakt van de andere twee stemmen een EN-poort.', 'A fixed zero makes the other two votes act as an AND gate.'],
+  ],
+  'geschiedenis-flash-opslag': [
+    ['Flash onthoudt lading als de stroom uit is.', 'Flash retains charge when the power is off.'],
+    ['Lezen en schrijven kan per pagina; wissen gaat per blok.', 'Reading and writing work by page; erasing works by block.'],
+    ['Kopieer gegevens die je nog nodig hebt voordat je hun blok wist.', 'Copy data you still need before erasing its block.'],
   ],
   'geschiedenis-kralen-en-tandwielen': [
     ["Een telraam en de machine van Pascal schrijven getallen met plekken: enen, tientallen, honderdtallen.", "An abacus and Pascal’s machine write numbers with places: ones, tens, hundreds."],
@@ -1480,6 +1520,61 @@ export const KERNPUNTEN: Record<string, Point[]> = {
     ["De meeste inbraken gaan via de mens, met een nepbericht (phishing).", "Most break-ins go through people, with a fake message (phishing)."],
     ["Haast, geld, een inloglink of iets te mooi om waar te zijn zijn kenmerken van nep.", "Urgency, money, a login link or something too good to be true are signs of a fake."],
     ["Twijfel je, klik dan niet en vraag het na via een weg die je zelf kent.", "If in doubt, do not click, and check through a route you know yourself."],
+  ],
+  'net-vingerafdruk': [
+    ["Een vingerafdruk (hash) is een kort getal dat de computer uit een bestand of bericht uitrekent.", "A fingerprint (hash) is a short number the computer works out from a file or message."],
+    ["Verander je één letter, dan is de hele vingerafdruk anders, dus knoeien valt op.", "Change one letter and the whole fingerprint is different, so tampering shows."],
+    ["Een goede website bewaart alleen de vingerafdruk van je wachtwoord, niet het wachtwoord zelf.", "A good website stores only the fingerprint of your password, not the password itself."],
+  ],
+  'net-sleutelpaar': [
+    ["Met de open sleutel kan iedereen een bericht afsluiten; alleen de geheime sleutel opent het.", "Anyone can lock a message with the open key; only the secret key opens it."],
+    ["Zo hoef je vooraf geen geheime sleutel door te geven aan een website ver weg.", "So you do not have to pass a secret key to a faraway website beforehand."],
+    ["Na het begin met het sleutelpaar gaat de rest snel versleuteld met een gewone sleutel.", "After starting with the key pair, the rest goes quickly, encrypted with an ordinary key."],
+  ],
+  'net-slotje': [
+    ["Een certificaat bewijst dat een open sleutel bij een webadres hoort, getekend door een bekende uitgever.", "A certificate proves an open key belongs to a web address, signed by a known issuer."],
+    ["Je browser controleert uitgever, datum en naam, en toont pas dan het slotje.", "Your browser checks issuer, date and name, and only then shows the padlock."],
+    ["Het slotje zegt niets over wie erachter zit, dus kijk altijd naar het adres zelf.", "The padlock says nothing about who is behind it, so always look at the address itself."],
+  ],
+  'net-tweestaps': [
+    ["Er zijn drie soorten bewijs: iets wat je weet, iets wat je hebt en iets wat je bent.", "There are three kinds of proof: something you know, something you have and something you are."],
+    ["Met tweestapsverificatie heeft een oplichter niets aan alleen je wachtwoord.", "With two-step verification a crook gains nothing from your password alone."],
+    ["Geef de code die je krijgt nooit door: een echte bank vraagt er nooit om.", "Never pass on the code you get: a real bank never asks for it."],
+  ],
+  'net-firewall': [
+    ["Een computer heeft duizenden genummerde deuren (poorten) voor verschillend verkeer.", "A computer has thousands of numbered doors (ports) for different traffic."],
+    ["Een firewall laat antwoorden op jouw vragen binnen en houdt onverwachte bezoekers buiten.", "A firewall lets in answers to your questions and keeps unexpected visitors out."],
+    ["Zet nooit zomaar een deur open in je router, want die staat dan open voor iedereen.", "Never just open a door in your router, because it is then open to everyone."],
+  ],
+  'net-wifi-veilig': [
+    ["Wifi is radio die door muren gaat, dus alles in de lucht moet versleuteld zijn.", "Wifi is radio that goes through walls, so everything in the air must be encrypted."],
+    ["Verander het beheerwachtwoord van je router en kies een lang wifi-wachtwoord.", "Change your router's admin password and choose a long wifi password."],
+    ["Een gastennetwerk houdt bezoek en slimme apparaten weg bij je eigen laptop en telefoon.", "A guest network keeps visitors and smart devices away from your own laptop and phone."],
+  ],
+  'net-updates': [
+    ["Een lek is een fout in software waardoor iemand iets kan laten doen wat niet bedoeld was.", "A hole is a mistake in software that lets someone make it do something not intended."],
+    ["Na een update weten ook aanvallers waar het lek zat, dus installeer hem snel.", "After an update attackers also know where the hole was, so install it quickly."],
+    ["Een apparaat zonder updates houdt nieuwe lekken voor altijd open.", "A device without updates keeps new holes open forever."],
+  ],
+  'net-wat-is-een-aanval': [
+    ["Een aanvaller laat een computer iets doen wat de eigenaar niet wil, meestal voor geld of gegevens.", "An attacker makes a computer do something its owner does not want, mostly for money or data."],
+    ["Bijna elke aanval begint bij een mens: een nepbericht, een telefoontje of een gestolen wachtwoord.", "Almost every attack starts with a person: a fake message, a phone call or a stolen password."],
+    ["Stapel beschermingen: komt een aanvaller door één laag, dan houdt de volgende hem tegen.", "Stack protections: if an attacker gets through one layer, the next one stops them."],
+  ],
+  'net-te-veel-in-een-vakje': [
+    ["Het geheugen is een rij vakjes: wat niet past, loopt over in het vakje ernaast.", "Memory is a row of boxes: what does not fit runs over into the next box."],
+    ["Zo kan een te lange tekst iets belangrijks overschrijven, zoals wie de beheerder is.", "So a text that is too long can overwrite something important, such as who the administrator is."],
+    ["Eerst de lengte meten en weigeren wat niet past, voorkomt dit lek.", "Measuring the length first and refusing what does not fit prevents this hole."],
+  ],
+  'net-gijzelsoftware': [
+    ["Gijzelsoftware versleutelt je bestanden en vraagt losgeld voor de sleutel.", "Ransomware encrypts your files and demands a ransom for the key."],
+    ["Alleen een reservekopie die de gijzelsoftware niet kan bereiken, redt je.", "Only a backup the ransomware cannot reach saves you."],
+    ["Vuistregel: drie kopieën, op twee soorten opslag, waarvan één buiten de deur.", "Rule of thumb: three copies, on two kinds of storage, with one away from home."],
+  ],
+  'net-ai-om-de-tuin': [
+    ["Voor een AI-assistent zijn jouw vraag en een gelezen webpagina allebei tekst.", "For an AI assistant your question and a web page it reads are both text."],
+    ["Een verstopte opdracht in die tekst kan de assistent misleiden.", "A hidden instruction in that text can mislead the assistant."],
+    ["Een veilige assistent heeft weinig rechten en vraagt jou eerst bij stappen die je niet terugdraait.", "A safe assistant has few rights and asks you first for steps you cannot undo."],
   ],
   /* Theorie */
   'stroom-en-spanning': [

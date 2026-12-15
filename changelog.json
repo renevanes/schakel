@@ -1,5 +1,42 @@
 [
   {
+    "version": "0.255",
+    "date": "2026-12-15",
+    "changes": [
+      "Hoe de computer ontstond bevat vier nieuwe lessen over internationale ontwikkelingen: magnetische trommels, Australische computermuziek, Japanse golfpoorten en NAND-flash."
+    ]
+  },
+  {
+    "version": "0.254",
+    "date": "2026-12-15",
+    "changes": [
+      "Hoe apparaten werken heeft vier nieuwe lessen over batterij-energie, spanningsval, een buffer tegen stroomdipjes en een lampje dimmen, elk met een proefje op het scherm."
+    ]
+  },
+  {
+    "version": "0.253",
+    "date": "2026-12-15",
+    "changes": [
+      "Vier nieuwe lessen in Netwerk en veiligheid, deel Beveiligen: wat een aanval is, te veel in een geheugenvakje, gijzelsoftware en reservekopieën, en een AI om de tuin leiden.",
+      "De route Beveiliging gebruikt ook deze vier lessen."
+    ]
+  },
+  {
+    "version": "0.252",
+    "date": "2026-12-15",
+    "changes": [
+      "Zeven nieuwe lessen in Netwerk en veiligheid, deel Beveiligen: de vingerafdruk van een bestand, een open en een geheime sleutel, het slotje in je browser, twee keer bewijzen, de poortwachter van je router, wifi veilig maken en lekken dichten.",
+      "De route Beveiliging gebruikt de nieuwe lessen."
+    ]
+  },
+  {
+    "version": "0.251",
+    "date": "2026-12-15",
+    "changes": [
+      "Nieuw in Hoe apparaten werken: deel Televisie en schermen, met zeven lessen over lijn voor lijn tekenen, het beeldsignaal, LCD, OLED, beeld over een kabel, van uitzending tot stream en het aanraakscherm."
+    ]
+  },
+  {
     "version": "0.250",
     "date": "2026-12-15",
     "changes": [
