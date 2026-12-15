@@ -222,7 +222,7 @@ function renderLesson(id: number, work?: 'real' | 'digital'): void {
   /** Bij Klaar is de les af, ook als je niet meer op Les klaar tikt. */
   const finish = () => { if (store.done[L.slug]) return; const tw = twinOf(L.slug); if (tw) store.done[tw.slug] = true; lessonReward = earn('lesson', L.slug); };
   /* De volgende les volgt het pad: na de laatste les van een hoofdstuk komt de eerste van het volgende. */
-  const after = nextLessonAfter(L.slug) ?? (next ? { href: '#les-' + next.id, title: next.title } : undefined);
+  const after = nextLessonAfter(L.slug) ?? (next ? { href: '#les-' + next.id, title: next.title, slug: next.slug } : undefined);
   /** Zo ver ben je: per fase welke schermen je al hebt gezien, en hoeveel vragen je hebt beantwoord. */
   const progressCard = () => {
     const parts = new Map<string, string[]>();

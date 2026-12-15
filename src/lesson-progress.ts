@@ -6,7 +6,8 @@
 import { C, save, store } from './shared';
 import { t } from './i18n';
 import { icon } from './icons';
-import { nextInPath, type PathItem } from './paths';
+import { findCodeLesson, nextInPath, type PathItem } from './paths';
+import { buildThumb, codeThumb, kijkThumb } from './item-art';
 import { questionStatus, type Question } from './question-core';
 import { attemptFor } from './question-view';
 
@@ -61,9 +62,20 @@ export function viewSummary(slug: string, parts: { label: string; keys: string[]
 }
 
 /** Het einde van een les: wat er nog open staat en welke les hierna komt. De knoppen staan in de balk onderin. */
-export function nextUpNote(next: { title: string } | undefined, open = ''): string {
+export function nextUpNote(next: { title: string; slug?: string; art?: string } | undefined, open = ''): string {
+  /* Het plaatje van de volgende les, hetzelfde als op de padpagina (wens Rene, 15 dec 2026). */
+  const art = next ? next.art ?? (next.slug ? lessonThumb(next.slug) : '') : '';
   return '<div class="card stack next-up">' + (open ? '<p>' + open + '</p>' : '') +
-    (next ? '<p class="next-up-title">' + icon('next') + '<span>' + t('Hierna: ') + '<b>' + next.title + '</b></span></p>' : '<p class="note">' + t('Dit was de laatste les van dit pad.') + '</p>') + '</div>';
+    (next ? '<p class="next-up-title">' + (art || icon('next')) + '<span>' + (art ? '<small>' + t('Hierna') + '</small><b>' + next.title + '</b>' : t('Hierna: ') + '<b>' + next.title + '</b>') + '</span></p>' : '<p class="note">' + t('Dit was de laatste les van dit pad.') + '</p>') + '</div>';
+}
+
+/** Het plaatje van een les, waar hij ook staat: bouwles, programmeerles of kijkles. */
+export function lessonThumb(slug: string): string {
+  const L = C.lessons.find((x) => x.slug === slug);
+  if (L) return buildThumb(L);
+  const code = findCodeLesson(slug);
+  if (code) return codeThumb(code.lesson);
+  return kijkThumb(slug);
 }
 
 /** Kort label bij een bekeken les: wat er nog open staat. */

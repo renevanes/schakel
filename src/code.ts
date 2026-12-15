@@ -381,7 +381,7 @@ export function renderCodeLesson(slug: string): void {
   const L = found.lesson, path = found.path, list = codeSet(path.key).lessons, home = '#pad-' + path.key;
   const i = list.indexOf(L), next = list[i + 1];
   /* De volgende les volgt het pad (wens Rene, 14 dec 2026: aan het eind meteen door). */
-  const after = nextLessonAfter(L.slug) ?? (next ? { href: '#code-' + next.slug, title: w(next.title) } : undefined);
+  const after = nextLessonAfter(L.slug) ?? (next ? { href: '#code-' + next.slug, title: w(next.title), slug: next.slug } : undefined);
   const questionBank = 'code-' + L.slug, quiz = extraQuestions(questionBank);
   /* Hoe de uitleg klinkt kies je per les, bovenaan met het knopje Uitleg. */
   let level: Level = levelFor(L.slug);

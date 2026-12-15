@@ -14,6 +14,7 @@ import { gateFigure, gateLabel, gateShort } from './gate-art';
 import { lang, t } from './i18n';
 import { computerSim } from './pages';
 import { $, C, linkTerms, save, store, view } from './shared';
+import { lessonThumb, nextUpNote } from './lesson-progress';
 import { icon, nameLinks } from './icons';
 import { indexedQuestion, questionStatus } from './question-core';
 import { attemptFor, extraQuestions, mountQuestion, mountReview, questionSlot, questionsIntro, quizSummary, reviewSlot } from './question-view';
@@ -388,7 +389,7 @@ export function renderModule(slug: string): void {
       (lesson ? '<div class="card stack">' + kindTag('bouw') + '<strong>' + lesson.title + '</strong><div class="row">' +
         '<a class="btn" href="#les-' + lesson.id + '?werk=real">' + t('Met echte onderdelen') + '</a>' +
         '<a class="btn" href="#les-' + lesson.id + '?werk=digital">' + t('Op het scherm') + '</a></div></div>' : '') +
-      (next ? '<p class="note">' + t('Volgende: ') + '<b>' + next.title + '</b></p>' : '') +
+      (next ? nextUpNote({ title: next.title, art: next.lesson ? lessonThumb(next.lesson) : undefined }) : '') +
       '<div class="row">' + (next ? '<a class="btn primary" href="#theorie-' + next.slug + '">' + t('Volgende') + icon('next') + '</a>' : '<a class="btn primary" href="' + home + '">' + t('Terug naar de les') + '</a>') + '</div>';
   };
   const draw = () => {
