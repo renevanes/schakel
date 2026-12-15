@@ -386,6 +386,51 @@ export const KERNPUNTEN: Record<string, Point[]> = {
     ["Bijna alles zit op één chip: processor, beelddeel, radio en meer.", "Almost everything sits on one chip: processor, picture part, radio and more."],
     ["Een snellere klok doet meer werk, maar maakt de accu sneller leeg.", "A faster clock does more work, but empties the battery faster."],
   ],
+  'idee-wat-een-algoritme-is': [
+    ["Een algoritme is een stappenplan waarin elke stap vastligt en dat altijd stopt met een antwoord.", "An algorithm is a step-by-step plan in which every step is fixed and that always stops with an answer."],
+    ["Elk algoritme bestaat uit stappen na elkaar, keuzes en herhalen.", "Every algorithm consists of steps one after another, choices and repeating."],
+    ["Om de grootste te vinden, hoef je alleen het grootste tot nu toe te onthouden.", "To find the biggest, you only need to remember the biggest so far."],
+  ],
+  'idee-sorteren': [
+    ["Buren wisselen tot alles op volgorde staat heet bubbelsorteren.", "Swapping neighbours until everything is in order is called bubble sort."],
+    ["Bij buren wisselen is twee keer zo lang vier keer zoveel werk.", "With swapping neighbours twice as long is four times as much work."],
+    ["Splitsen, elke helft sorteren en samenvoegen is bij lange rijen veel sneller.", "Splitting, sorting each half and merging is much faster for long rows."],
+  ],
+  'idee-raad-het-getal': [
+    ["In een gesorteerde lijst kijk je in het midden en gooi je de helft weg.", "In a sorted list you look in the middle and throw half away."],
+    ["Een miljoen is na twintig keer halveren één.", "A million becomes one after halving twenty times."],
+    ["Binair zoeken werkt alleen als de lijst gesorteerd is.", "Binary search only works if the list is sorted."],
+  ],
+  'idee-de-kortste-route': [
+    ["Voor een computer is een kaart een net van plaatsen en wegen: een graaf.", "For a computer a map is a net of places and roads: a graph."],
+    ["Alle routes proberen kost te veel tijd, ook voor een snelle computer.", "Trying every route takes too much time, even for a fast computer."],
+    ["Het plan van Dijkstra gaat steeds verder met de plek die het dichtstbij is.", "Dijkstra’s plan always carries on with the place that is nearest."],
+  ],
+  'idee-inpakken-zonder-verlies': [
+    ["Inpakken zoekt herhaling en schrijft die korter op.", "Packing looks for repetition and writes it down more briefly."],
+    ["Zonder verlies geeft uitpakken precies elk bit terug; programma’s en tekst moeten zo.", "Without loss, unpacking gives back every bit exactly; programs and text need this."],
+    ["Toeval en versleutelde bestanden kun je niet inpakken.", "Chance and encrypted files cannot be packed."],
+  ],
+  'idee-fouten-zelf-herstellen': [
+    ["Een controlebit maakt het aantal enen even, zodat je ziet dat er iets omviel.", "A check bit makes the number of ones even, so you see that something flipped."],
+    ["Met een controlebit per rij en kolom zie je ook wáár de fout zit.", "With a check bit per row and column you also see where the error is."],
+    ["Zo herstelt de ontvanger een fout zonder dat het bericht opnieuw hoeft.", "That way the receiver fixes an error without the message being sent again."],
+  ],
+  'idee-hoe-snel-groeit-het-werk': [
+    ["Hoe het werk groeit bij grotere invoer zegt meer dan de snelheid van de computer.", "How the work grows with bigger input says more than the speed of the computer."],
+    ["Halveren groeit heel langzaam, alle volgordes proberen onvoorstelbaar snel.", "Halving grows very slowly, trying every order unimaginably fast."],
+    ["Versleuteling bouwt op vragen waarvoor niemand een snel algoritme kent.", "Encryption relies on questions for which nobody knows a fast algorithm."],
+  ],
+  'idee-een-opdracht-die-zichzelf-aanroept': [
+    ["Een opdracht die zichzelf aanroept lost een kleinere versie van hetzelfde probleem op.", "An instruction that calls itself solves a smaller version of the same problem."],
+    ["Er moet altijd een bodem zijn waar het antwoord meteen bekend is.", "There must always be a bottom where the answer is known straight away."],
+    ["Een toren verplaats je door eerst de kleinere toren erboven te verplaatsen.", "You move a tower by first moving the smaller tower on top of it."],
+  ],
+  'idee-wat-een-computer-nooit-kan': [
+    ["Geen programma kan voor elk programma voorspellen of het ooit stopt.", "No program can predict for every program whether it ever stops."],
+    ["Turing bewees dat met een dwars programma dat het tegenovergestelde doet.", "Turing proved it with a contrary program that does the opposite."],
+    ["Daarom vindt geen virusscanner of testprogramma altijd alles.", "That is why no virus scanner or test program always finds everything."],
+  ],
   'toekomst-de-grens-van-kleiner': [
     ["Een chip wordt laag voor laag met licht getekend.", "A chip is drawn layer by layer with light."],
     ["Voor de smalste lijnen is extreem ultraviolet licht nodig, uit machines van ASML in Veldhoven.", "The narrowest lines need extreme ultraviolet light, from machines made by ASML in Veldhoven."],
