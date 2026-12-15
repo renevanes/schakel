@@ -6,9 +6,10 @@
  * Teksten staan als [Nederlands, Engels], net als in verhaal-lessen.ts.
  */
 import type { PcLesson, Words } from './pc-lessen';
+import { APPARATEN_VERHAAL } from './pad-verhaal-apparaten';
 
 /** Het hoofdstuk Het verhaal per pad, met een eigen nummer. */
-export const PAD_VERHAAL_IDS = { programmeren: 19, robots: 20, sensoren: 21, pico: 22, esp32: 23, samenstellen: 24, netwerk: 25 } as const;
+export const PAD_VERHAAL_IDS = { programmeren: 19, robots: 20, sensoren: 21, pico: 22, esp32: 23, samenstellen: 24, netwerk: 25, apparaten: 28 } as const;
 export type VerhaalPad = keyof typeof PAD_VERHAAL_IDS;
 
 /** Een proefje in Het verhaal. */
@@ -775,7 +776,7 @@ const NETWERK: PadVerhaal = {
   ],
 };
 
-export const PAD_VERHALEN: PadVerhaal[] = [PROGRAMMEREN, ROBOTS, SENSOREN, PICO, ESP32, SAMENSTELLEN, NETWERK];
+export const PAD_VERHALEN: PadVerhaal[] = [PROGRAMMEREN, ROBOTS, SENSOREN, PICO, ESP32, SAMENSTELLEN, NETWERK, APPARATEN_VERHAAL];
 /** Het hoofdstuk Het verhaal van een pad, voor nl.ts, en.ts en paths.ts. */
 export const padVerhaalChapter = (v: PadVerhaal) => ({ key: String(v.id), title: v.titel, sub: v.sub, icon: 'story' });
 export const padVerhaalOf = (slug: string): PadVerhaal | undefined => PAD_VERHALEN.find((v) => v.lessons.some((l) => l.slug === slug));

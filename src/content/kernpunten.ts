@@ -6,6 +6,56 @@
 export type Point = [nl: string, en: string];
 
 export const KERNPUNTEN: Record<string, Point[]> = {
+  'verhaal-apparaten-wat-een-signaal-is': [
+    ["Een signaal is iets dat verandert en zo een boodschap draagt: luchtdruk, spanning of licht.", "A signal is something that changes and so carries a message: air pressure, voltage or light."],
+    ["Een microfoon, luidspreker, camera en scherm zetten het ene signaal om in het andere.", "A microphone, loudspeaker, camera and screen convert one signal into another."],
+    ["Een apparaat is een keten van omzetten, versturen en terug omzetten.", "A device is a chain of converting, sending and converting back."],
+  ],
+  'verhaal-apparaten-golven-om-je-heen': [
+    ["Een golf vervoert een beweging, geen stof: de lucht schuift alleen een beetje heen en weer.", "A wave carries a movement, not matter: the air only shifts back and forth a little."],
+    ["Geluid heeft lucht nodig; radio en licht zijn elektromagnetische golven die door de lege ruimte gaan.", "Sound needs air; radio and light are electromagnetic waves that travel through empty space."],
+    ["De frequentie is hoe vaak een golf per seconde trilt; de golflengte is de afstand tussen twee toppen.", "The frequency is how often a wave vibrates per second; the wavelength is the distance between two peaks."],
+  ],
+  'verhaal-apparaten-van-golf-naar-getallen': [
+    ["Analoog verandert vloeiend, digitaal is een rij metingen als getallen.", "Analogue changes smoothly, digital is a row of measurements as numbers."],
+    ["Getallen kun je zonder verlies kopiëren, versturen en bewerken.", "Numbers can be copied, sent and edited without loss."],
+    ["Meet je meer dan twee keer zo vaak als de hoogste toon, dan komt de golf precies terug.", "If you measure more than twice as often as the highest tone, the wave comes back exactly."],
+  ],
+  'app-wat-geluid-is': [
+    ["Alles wat geluid maakt, trilt en duwt de lucht ernaast aan.", "Everything that makes sound vibrates and pushes the air next to it."],
+    ["Geluid gaat in lucht zo’n 343 meter per seconde: drie seconden per kilometer.", "Sound travels about 343 metres per second in air: three seconds per kilometre."],
+    ["Harde wanden kaatsen geluid terug, zachte stoffen slikken het op.", "Hard walls bounce sound back, soft materials swallow it."],
+  ],
+  'app-hoog-en-laag': [
+    ["De frequentie bepaalt de toonhoogte; twee keer zo hoog is een octaaf.", "The frequency decides the pitch; twice as high is an octave."],
+    ["De amplitude bepaalt hoe hard je iets hoort.", "The amplitude decides how loud you hear something."],
+    ["Elke 10 decibel erbij is tien keer zoveel geluidsenergie.", "Every 10 decibels more is ten times as much sound energy."],
+  ],
+  'app-je-oor': [
+    ["Het trommelvlies trilt mee en drie botjes maken de trilling sterker.", "The eardrum vibrates along and three little bones make the vibration stronger."],
+    ["In het slakkenhuis hoort elke plek bij een eigen toonhoogte.", "In the cochlea every place belongs to its own pitch."],
+    ["Kapotte haarcellen groeien niet terug, dus hoe harder, hoe korter je veilig luistert.", "Broken hair cells do not grow back, so the louder it is, the shorter you can safely listen."],
+  ],
+  'app-luidspreker-en-microfoon': [
+    ["Stroom door een spoel maakt een magneet die van richting wisselt met de stroom.", "Current through a coil makes a magnet that changes direction with the current."],
+    ["In een luidspreker duwt en trekt het spoeltje de trechter, zodat de lucht de stroom volgt.", "In a loudspeaker the coil pushes and pulls the cone, so the air follows the current."],
+    ["Een microfoon werkt andersom: beweging in een magnetisch veld wordt spanning.", "A microphone works the other way round: movement in a magnetic field becomes voltage."],
+  ],
+  'app-een-toon-maken': [
+    ["Een oscillator zet een uitgang steeds aan en uit; vanaf zo’n 20 keer per seconde hoor je een toon.", "An oscillator keeps switching an output on and off; from about 20 times per second you hear a tone."],
+    ["Een groter emmertje of een zwaardere stroomrem maakt de toon lager.", "A bigger bucket or a heavier brake makes the tone lower."],
+    ["Een blokgolf klinkt scherp door zijn vele boventonen.", "A square wave sounds sharp because of its many overtones."],
+  ],
+  'app-klankkleur': [
+    ["Bijna elk geluid is een grondtoon met boventonen op 2, 3 en 4 keer de frequentie.", "Almost every sound is a fundamental with overtones at 2, 3 and 4 times the frequency."],
+    ["Welke boventonen er zijn en hoe sterk, bepaalt de klankkleur.", "Which overtones there are and how strong decides the tone colour."],
+    ["Een spectrum laat zien welke tonen in een geluid zitten.", "A spectrum shows which tones are in a sound."],
+  ],
+  'app-versterker': [
+    ["Een versterker laat stroom uit de voeding door in het patroon van het kleine signaal.", "An amplifier lets current from the supply through in the pattern of the small signal."],
+    ["Verder dan de voeding kan niet: dan worden de toppen afgeplat en kraakt het.", "Beyond the supply is impossible: then the peaks get flattened and it crackles."],
+    ["Een schakelende versterker gaat snel aan en uit en verliest bijna geen warmte.", "A switching amplifier goes on and off fast and loses almost no heat."],
+  ],
   'verhaal-wat-doet-een-computer': [
     ["Een computer doet steeds drie dingen: onthouden, rekenen en laten zien.", "A computer always does three things: remember, calculate and show."],
     ["Alles in een computer is een getal: een letter, een foto en een liedje ook.", "Everything in a computer is a number: a letter, a photo and a song too."],

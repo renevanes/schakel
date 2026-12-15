@@ -10,6 +10,7 @@ import { PCB_LESSONS } from '../src/content/pcbouw-lessen';
 import { REKEN_LESSONS } from '../src/content/reken-lessen';
 import { VERHAAL_LESSONS } from '../src/content/verhaal-lessen';
 import { PAD_VERHALEN } from '../src/content/pad-verhaal';
+import { APP_LESSONS } from '../src/content/apparaten-lessen';
 import { codeSet } from '../src/paths';
 import { buildThumb, codeThumb, kijkThumb, lessonArtId } from '../src/item-art';
 
@@ -20,7 +21,7 @@ describe('het plaatje van elke les in de lesoverzichten', () => {
     expect(id('je-spullen')).not.toBe(id('het-prikbord'));
   });
   it('geeft elke kijkles de tekening van zijn eerste uitlegkaart', () => {
-    for (const L of [...DIEP_LESSONS, ...VAK_LESSONS, ...GESCHIEDENIS_LESSONS, ...NET_LESSONS, ...AI_LESSONS, ...PC_LESSONS, ...PCB_LESSONS, ...REKEN_LESSONS, ...VERHAAL_LESSONS, ...PAD_VERHALEN.flatMap((v) => v.lessons)]) expect(kijkThumb(L.slug), L.slug).toContain('ta-thumb');
+    for (const L of [...DIEP_LESSONS, ...VAK_LESSONS, ...GESCHIEDENIS_LESSONS, ...NET_LESSONS, ...AI_LESSONS, ...PC_LESSONS, ...PCB_LESSONS, ...REKEN_LESSONS, ...VERHAAL_LESSONS, ...APP_LESSONS, ...PAD_VERHALEN.flatMap((v) => v.lessons)]) expect(kijkThumb(L.slug), L.slug).toContain('ta-thumb');
   });
   it('geeft elke programmeerles een plaatje van wat het programma doet', () => {
     for (const key of ['programmeren', 'robots', 'sensoren', 'pico', 'esp32']) for (const L of codeSet(key).lessons) {

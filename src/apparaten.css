@@ -1,0 +1,28 @@
+/* Hoe apparaten werken: de proefjes op het scherm. */
+.app-scope { width: 100%; max-width: 460px; display: block; background: var(--stage); border-radius: 8px; }
+.app-scope .as { stroke: var(--line); stroke-width: 1; }
+.app-scope .doel { fill: none; stroke: var(--muted); stroke-width: 2.5; stroke-dasharray: 5 4; }
+.app-scope .mijn { fill: none; stroke: var(--brand); stroke-width: 3; }
+.app-scope .mijn.plat { stroke: var(--plus); }
+.app-scope .rail { stroke: var(--plus); stroke-width: 1; stroke-dasharray: 4 4; opacity: .7; }
+
+.app-storm svg { width: 120px; display: block; }
+.app-storm .cloud { fill: var(--line); }
+.app-storm .bolt { fill: var(--hl); animation: app-flits 3s infinite; }
+@keyframes app-flits { 0%, 88%, 100% { opacity: .25; } 90%, 94% { opacity: 1; } }
+
+.app-spk { width: 100%; max-width: 420px; display: block; }
+.app-spk .mag { fill: var(--min); }
+.app-spk .lab { fill: #fff; font: 700 16px var(--body); text-anchor: middle; }
+.app-spk .coil { fill: none; stroke: #b87333; stroke-width: 3; }
+.app-spk .coil.on { stroke: var(--hl); }
+.app-spk .cone { fill: var(--surface); stroke: var(--ink); stroke-width: 2; transition: transform .2s; }
+.app-spk .air { fill: none; stroke: var(--muted); stroke-width: 2; }
+.app-spk .air.push { stroke: var(--brand); stroke-width: 3; }
+.app-spk .air.pull { stroke-dasharray: 3 4; }
+
+.app-blink { display: flex; align-items: center; gap: 16px; }
+.app-led { width: 34px; height: 34px; border-radius: 50%; background: #e0a800; box-shadow: 0 0 14px #ffc233; animation: app-knipper 1s steps(2, jump-none) infinite; }
+.app-led.steady { animation: none; opacity: .85; }
+@keyframes app-knipper { 0% { opacity: 1; } 100% { opacity: .12; } }
+@media (prefers-reduced-motion: reduce) { .app-storm .bolt, .app-led { animation: none; } }

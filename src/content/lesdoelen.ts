@@ -17,7 +17,7 @@ export const GOALS_DATE = 'juli 2025';
 export const GOALS: Goal[] = [
   {
     code: '22A', school: 'po', title: ['Digitale systemen functioneel inzetten', 'Using digital systems'], what: ['Beschrijven hoe digitale systemen werken, bestanden beheren, problemen oplossen.', 'Describing how digital systems work, managing files, solving problems.'],
-    paths: [['computer', 'goed', ['Van lampje tot computer: hoe een processor, geheugen en een programma werken.', 'From light to computer: how a processor, memory and a program work.']], ['samenstellen', 'goed', ['Een pc in elkaar zetten, opstarten en problemen opsporen.', 'Building a PC, starting it and tracking down problems.']], ['netwerk', 'deels', ['Hoe apparaten in een netwerk met elkaar praten.', 'How devices on a network talk to each other.']]],
+    paths: [['apparaten', 'deels', ['Hoe een microfoon, een luidspreker en een versterker met signalen werken.', 'How a microphone, a loudspeaker and an amplifier work with signals.']], ['computer', 'goed', ['Van lampje tot computer: hoe een processor, geheugen en een programma werken.', 'From light to computer: how a processor, memory and a program work.']], ['samenstellen', 'goed', ['Een pc in elkaar zetten, opstarten en problemen opsporen.', 'Building a PC, starting it and tracking down problems.']], ['netwerk', 'deels', ['Hoe apparaten in een netwerk met elkaar praten.', 'How devices on a network talk to each other.']]],
   },
   {
     code: '22B', school: 'po', title: ['Navigeren in media en informatie', 'Navigating media and information'], what: ['Bronnen beoordelen, zoekstrategieën kiezen, herkennen hoe media aandacht trekken.', 'Judging sources, choosing search strategies, recognising how media grab attention.'],
