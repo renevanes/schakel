@@ -89,6 +89,7 @@ import { levelFor, lessonGuide, $, C, LED_CSS, VERSION, install, uiIcon, lessonB
 import { lessonTermsSheet, newChipNote, noteBox, notesBar, priorKnowledge, renderGlossary, renderSearch, renderTerm, showTermHits, termSheet } from './begrippen';
 import { lang, setLang, t } from './i18n';
 import { icon, nameLinks, watchIcons } from './icons';
+import { ookIn, terugBalk } from './uitstapjes';
 import { indexedQuestion, readAttempt } from './question-core';
 import { attemptFor, extraQuestions, mountQuestion, mountReview, questionSlot, reviewSlot } from './question-view';
 import { annotateChips } from './chip-view';
@@ -367,7 +368,7 @@ function renderLesson(id: number, work?: 'real' | 'digital'): void {
 
   document.body.classList.add('lesmodus');
   view.innerHTML =
-    lessonTop(lessonHome(C, L.slug, '#pad-' + path.key), L.title, '', levelSwitch(level)) +
+    lessonTop(lessonHome(C, L.slug, '#pad-' + path.key), L.title, '', levelSwitch(level)) + terugBalk(L.slug) +
     '<div id="lesson-modes" class="stack"></div>' +
     '<div class="les-body">' + (built ? '<div class="stage" id="stage" hidden><div class="views"><button type="button" data-view="top">' + icon('grid') + t('Van boven') + '</button><button type="button" data-view="all">' + icon('cube') + t('Hele bord') + '</button></div><span class="hint">' + t('Sleep om te draaien') + '</span></div>' : '') +
     '<section id="card" class="stack"></section></div>';
@@ -398,7 +399,7 @@ function renderLesson(id: number, work?: 'real' | 'digital'): void {
           pace: theoryItems.length && !canResume ? paceChoice(pace(), built && !tour ? t('Meteen bouwen') : t('Meteen proberen')) : '',
           start: canResume ? '<p class="resume-at">' + t('Je was bij: ') + '<b>' + resumeLabel() + '</b></p><button class="btn primary" type="button" data-resume>' + icon('play') + t('Ga verder') + '</button><button class="link restart" type="button" data-go="1">' + icon('again') + t('Begin de les opnieuw') + '</button>' :
             '<button class="btn primary" type="button" data-go="1">' + icon('play') + (store.done[L.slug] ? t('Doe de les opnieuw') : t('Start de les')) + '</button>',
-          groups, href: hrefFor, extra: progressCard() + realWorldCard(L) +
+          groups, href: hrefFor, extra: progressCard() + realWorldCard(L) + ookIn(L.slug) +
             (videos[L.slug] && lang === 'nl' ? '<details class="card fold vid"><summary>' + t('Bekijk de video') + ' · ' + videos[L.slug].seconds + ' s</summary><video controls playsinline preload="none" poster="' + videos[L.slug].poster + '" src="' + videos[L.slug].src + '"></video></details>' : ''),
         });
       }

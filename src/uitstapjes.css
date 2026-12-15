@@ -1,0 +1,9 @@
+/* Uitstapjes tussen de paden (src/uitstapjes.ts). */
+.uitstap { border-left: 4px solid var(--brand); }
+.uitstap-kop { display: flex; gap: 8px; align-items: center; color: var(--muted); font-size: 0.9375rem; }
+.uitstap-kop svg { width: 20px; height: 20px; flex: none; color: var(--brand); }
+.uitstap-kop b { color: var(--ink); }
+.uitstap-les { font-weight: 600; }
+.uitstap .btn { align-self: flex-start; }
+.uitstap-terug { display: flex; flex-wrap: wrap; gap: 6px 12px; align-items: center; margin: 8px 0 12px; padding: 8px 12px; border-radius: 12px; background: var(--hl-soft); }
+.uitstap-terug span { color: var(--muted); font-size: 0.9375rem; min-width: 0; overflow-wrap: anywhere; }

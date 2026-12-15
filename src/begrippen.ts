@@ -13,6 +13,7 @@ import { chipLayers, chipLessonCard, chipPinout, chipShort, pinText } from './ch
 import type { Lesson } from './content/types';
 import { lang, t } from './i18n';
 import { icon } from './icons';
+import { alsUitstap, anderPad } from './uitstapjes';
 import { artThumb, termArt, termSvg } from './term-art';
 import { buildThumb, codeThumb, kijkThumb } from './item-art';
 import { LEVELS, levelBars } from './levels';
@@ -182,6 +183,11 @@ export function renderSearch(): void {
 const kidLabel = (id: string): string => (VAKTERMEN[id] ? t('In gewone woorden: ') : t('In de lessen noemen we dit: '));
 
 /* ================= Het uitlegvel ================= */
+/** Waar een begrip wordt uitgelegd. Staat die les in een ander pad, dan is het een uitstapje met de weg terug naar je les. */
+function homeRow(home: TermSpot): string {
+  const other = anderPad(home.slug);
+  return other ? '<p class="note">' + t('Dieper in ') + other.title + ':</p>' + alsUitstap(spotRow(home), home.slug) : '<p class="note">' + t('Uitgelegd in deze les:') + '</p>' + spotRow(home);
+}
 /** Vult het uitlegvel voor een begrip: uitleg, waar je het leerde, verwante begrippen en de weg naar het hele verhaal. */
 export function termSheet(id: string): string {
   const g = C.glossary[id], home = spots().home.get(id), here = home?.href === location.hash || (!!home && location.hash.startsWith(home.href + '/'));
@@ -189,7 +195,7 @@ export function termSheet(id: string): string {
   return '<p class="note">' + t('Zo heet het echt') + '</p><h2 id="sheet-title">' + g.t + '</h2>' +
     (g.kid ? '<p class="note">' + kidLabel(id) + g.kid + '.</p>' : '') +
     termArt(id, true) + linkTerms('<p>' + g.s + '</p><p class="x">' + g.x + '</p>', [id]) +
-    (home && !here ? '<p class="note">' + t('Uitgelegd in deze les:') + '</p>' + spotRow(home) : home ? '<p class="note">' + t('Dit leer je in deze les.') + '</p>' : '') +
+    (home && !here ? homeRow(home) : home ? '<p class="note">' + t('Dit leer je in deze les.') + '</p>' : '') +
     (rel.length ? '<div class="sheet-rel"><b>' + t('Hangt samen met') + '</b><div class="row chips">' + rel.map((r) => '<button class="pill term-chip" type="button" data-term="' + r + '">' + C.glossary[r].t + '</button>').join('') + '</div></div>' : '') +
     '<div class="row"><a class="btn" id="sheet-learn" href="#begrip-' + id + '">' + icon('book') + t('Alles over ') + g.t + '</a><button class="btn primary" id="sheet-close" type="button">' + t('Sluiten') + '</button></div>';
 }
