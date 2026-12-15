@@ -55,7 +55,10 @@ describe('de leerpaden', () => {
     expect(items.length).toBeGreaterThanOrEqual(10);
     /* Het pad begint met Het verhaal (kijklessen), daarna de programmeerlessen met een eigen adres. */
     expect(items.slice(0, 3).map((i) => i.slug)).toEqual(verhaal('programmeren'));
-    for (const i of items.slice(3)) expect(i.href).toBe('#code-' + i.slug);
+    /* Daarna de programmeerlessen met een eigen adres; de kijklessen van de extra route Hoe software werkt staan achteraan. */
+    const soft = items.filter((i) => i.slug.startsWith('prog-'));
+    expect(items.slice(-soft.length)).toEqual(soft);
+    for (const i of items.slice(3, items.length - soft.length)) expect(i.href).toBe('#code-' + i.slug);
     expect(currentPath(nl, { done: {}, started: { [items[5].slug]: 99 } }).key).toBe('programmeren');
     expect(currentPath(nl, { done: {}, started: { [items[1].slug]: 99 } }).key).toBe('programmeren');
   });
@@ -160,7 +163,7 @@ describe('Les x van y', () => {
       const g = PAD_PROGRAMMA[p.key];
       expect(g?.doel, p.key).toBeTruthy();
       expect(g?.kort, p.key).toBeTruthy();
-      const main = p.code ? [...new Set(its.map((i) => i.chapter.key))] : p.chapters.filter((c) => !p.extra?.includes(c)).flatMap((c) => { const k = KIJK.find((x) => x.id === c); return k?.parts ? k.parts.map((_, n) => c + '-' + (n + 1)) : [String(c)]; });
+      const main = p.code ? [...new Set(its.filter((i) => !p.extra?.includes(+i.chapter.key)).map((i) => i.chapter.key))] : p.chapters.filter((c) => !p.extra?.includes(c)).flatMap((c) => { const k = KIJK.find((x) => x.id === c); return k?.parts ? k.parts.map((_, n) => c + '-' + (n + 1)) : [String(c)]; });
       expect(g!.reis!.map((r) => r.hoofdstuk), p.key).toEqual(main);
       for (const r of g!.reis!) expect(its.some((i) => i.slug === r.les), p.key + ' ' + r.les).toBe(true);
       for (const id of main) { const v = g!.vragen?.[id]; expect(v, p.key + ' ' + id).toBeTruthy(); expect(v![0]).toMatch(/\?$/); expect(v![1]).toMatch(/\?$/); }

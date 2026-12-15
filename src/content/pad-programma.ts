@@ -121,6 +121,7 @@ export const PAD_PROGRAMMA: Record<string, PadProgramma> = {
       'herhalen': ['Hoe laat je een computer tellen en iets herhalen?', 'How do you make a computer count and repeat something?'],
       'sensoren': ['Hoe meet een bordje warmte en licht, en wat doet het met die meting?', 'How does a board measure warmth and light, and what does it do with that reading?'],
       'spelletjes': ['Hoe maak je van toeval en regels een eerlijk spel?', 'How do you turn chance and rules into a fair game?'],
+      '32': ['Hoe zit software in elkaar, en hoe laat je een AI het maken en controleer je het?', 'How is software put together, and how do you let an AI make it and check it?'],
     },
   },
   robots: {

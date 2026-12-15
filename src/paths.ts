@@ -16,6 +16,7 @@ import { VAK_CHAPTER, VAK_CHAPTER_ID, VAK_LESSONS } from './content/vak-lessen';
 import { GESCHIEDENIS_CHAPTER, GESCHIEDENIS_CHAPTER_ID, GESCHIEDENIS_LESSONS } from './content/geschiedenis-lessen';
 import { TOEKOMST_CHAPTER, TOEKOMST_CHAPTER_ID, TOEKOMST_LESSONS } from './content/toekomst-lessen';
 import { IDEEEN_CHAPTER, IDEEEN_CHAPTER_ID, IDEEEN_LESSONS } from './content/ideeen-lessen';
+import { SOFT_CHAPTER, SOFT_CHAPTER_ID, SOFT_LESSONS } from './content/software-lessen';
 import { PCB_CHAPTER, PCB_CHAPTER_ID, PCB_LESSONS, PCB_PARTS } from './content/pcbouw-lessen';
 import { NET_CHAPTER, NET_CHAPTER_ID, NET_LESSONS, NET_PARTS } from './content/netwerk-lessen';
 import { APP_CHAPTER, APP_CHAPTER_ID, APP_LESSONS, APP_PARTS } from './content/apparaten-lessen';
@@ -60,7 +61,7 @@ export const PATHS: PathDef[] = [
   },
   {
     key: 'programmeren', title: t('Programmeren'), sub: t('Laat een klein bordje doen wat jij bedenkt, met blokken'), icon: 'board',
-    chapters: [PV.programmeren], planned: [], code: true, parts: [['mb', 1]],
+    chapters: [PV.programmeren, SOFT_CHAPTER_ID], extra: [SOFT_CHAPTER_ID], planned: [], code: true, parts: [['mb', 1]],
     needs: t('Een micro:bit, ongeveer 20 euro. Alles kun je eerst op het scherm proberen.'),
     learn: t('Hoe je een computer opdrachten geeft: als-dan, herhalen, tellen en meten.'), after: ['het-geheime-slot', 'geheimtaal-van-lampjes'],
   },
@@ -120,8 +121,8 @@ const w = (x: [string, string]): string => x[lang === 'en' ? 1 : 0];
 /** Eén les in een pad, of het nu een bouwles of een programmeerles is. */
 export interface PathItem { slug: string; title: string; goal: string; href: string; chapter: { key: string; title: string; sub: string; icon: string }; lesson?: Lesson }
 export function pathItems(c: Content, p: PathDef): PathItem[] {
-  /* Een programmeerpad begint met de kijklessen van Het verhaal, daarna de programmeerlessen. */
-  if (p.code) { const { lessons, chapters } = codeSet(p.key); return [...KIJK.filter((k) => p.chapters.includes(k.id)).flatMap(kijkItems), ...lessons.map((l) => { const ch = chapters.find((x) => x.key === l.chapter)!; return { slug: l.slug, title: w(l.title), goal: w(l.goal), href: '#code-' + l.slug, chapter: { key: ch.key, title: w(ch.title), sub: w(ch.sub), icon: p.icon } }; })]; }
+  /* Een programmeerpad begint met de kijklessen van Het verhaal, daarna de programmeerlessen; kijklessen van een extra route komen erna. */
+  if (p.code) { const { lessons, chapters } = codeSet(p.key), kijk = (extra: boolean) => KIJK.filter((k) => p.chapters.includes(k.id) && !!p.extra?.includes(k.id) === extra).flatMap(kijkItems); return [...kijk(false), ...lessons.map((l) => { const ch = chapters.find((x) => x.key === l.chapter)!; return { slug: l.slug, title: w(l.title), goal: w(l.goal), href: '#code-' + l.slug, chapter: { key: ch.key, title: w(ch.title), sub: w(ch.sub), icon: p.icon } }; }), ...kijk(true)]; }
   const items: PathItem[] = pathLessons(c, p).map((l) => { const ch = c.chapters.find((x) => x.id === l.chapter)!; return { slug: l.slug, title: l.title, goal: l.goal, href: '#les-' + l.id, chapter: { key: String(ch.id), title: ch.title, sub: ch.sub, icon: ch.icon }, lesson: l }; });
   /* Hoofdstukken met kijklessen (Van jouw computer naar je laptop, Hoe AI werkt): elke bouwles staat direct na de kijkles die erbij hoort. */
   let out = items;
@@ -158,6 +159,7 @@ export const KIJK: KijkChapter[] = [
   { id: GESCHIEDENIS_CHAPTER_ID, chapter: GESCHIEDENIS_CHAPTER, lessons: GESCHIEDENIS_LESSONS },
   { id: TOEKOMST_CHAPTER_ID, chapter: TOEKOMST_CHAPTER, lessons: TOEKOMST_LESSONS },
   { id: IDEEEN_CHAPTER_ID, chapter: IDEEEN_CHAPTER, lessons: IDEEEN_LESSONS },
+  { id: SOFT_CHAPTER_ID, chapter: SOFT_CHAPTER, lessons: SOFT_LESSONS },
   ...PAD_VERHALEN.map((v) => ({ id: v.id, chapter: padVerhaalChapter(v), lessons: v.lessons })),
 ];
 export const kijkItems = (k: KijkChapter): PathItem[] => k.lessons.map((l) => ({ slug: l.slug, title: w(l.title), goal: w(l.goal), href: '#' + l.slug, chapter: { key: k.chapter.key, title: w(k.chapter.title), sub: w(k.chapter.sub), icon: k.chapter.icon } }));

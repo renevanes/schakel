@@ -14,6 +14,7 @@ import { PAD_VERHAAL_ART } from './lesson-art-pad-verhaal';
 import { GESCHIEDENIS_ART } from './lesson-art-geschiedenis';
 import { APPARATEN_ART } from './lesson-art-apparaten';
 import { IDEEEN_ART } from './lesson-art-ideeen';
+import { SOFTWARE_ART } from './lesson-art-software';
 import './lesson-art.css';
 
 type Words = readonly [nl: string, en: string];
@@ -983,7 +984,7 @@ const SEC: Record<string, Art[]> = {
       '<rect x="150" y="30" width="34" height="24" rx="6" class="code"/>' + tx(167, 47, L('ja', 'yes'), 'mid small codetx') + '<rect x="150" y="62" width="34" height="24" rx="6" class="part"/>' + tx(167, 79, L('nee', 'no'), 'mid small')],
   ],
 };
-const CARDS: Record<string, Art[]> = { ...DIEP, ...NET, ...SEC, ...AI, ...PC, ...REKEN, ...VERHAAL, ...AI_VERHAAL, ...AI_OMJEHEEN, ...AI_STAP_ART, ...VAK_ART, ...AI_VAK_ART, ...PAD_VERHAAL_ART, ...GESCHIEDENIS_ART, ...APPARATEN_ART, ...IDEEEN_ART };
+const CARDS: Record<string, Art[]> = { ...DIEP, ...NET, ...SEC, ...AI, ...PC, ...REKEN, ...VERHAAL, ...AI_VERHAAL, ...AI_OMJEHEEN, ...AI_STAP_ART, ...VAK_ART, ...AI_VAK_ART, ...PAD_VERHAAL_ART, ...GESCHIEDENIS_ART, ...APPARATEN_ART, ...IDEEEN_ART, ...SOFTWARE_ART };
 /* Tekeningen bij de extra uitlegkaarten komen achter de tekeningen die de les al had. */
 for (const [slug, extra] of Object.entries(AI_VERDIEPING_ART)) CARDS[slug] = [...(CARDS[slug] ?? []), ...extra];
 export function lessonArt(slug: string, n: number): string {

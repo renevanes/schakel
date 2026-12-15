@@ -193,6 +193,56 @@ export const LEER_ROUTES: LeerRoute[] = [
       },
     ],
   },
+  {
+    key: 'hoe-software-werkt', icon: 'board', kleur: 'programmeren',
+    title: ['Hoe software werkt', 'How software works'],
+    vraag: ['Hoe wordt een idee een programma?', 'How does an idea become a program?'],
+    doel: ['Je begrijpt wat een programma is, hoe de computer het uitvoert en hoe je met AI software laat maken en controleert.', 'You understand what a program is, how the computer runs it and how you let AI make software and check it.'],
+    chapters: [
+      {
+        id: 'verhaal', title: ['Het verhaal', 'The story'], sub: ['Een computer doet precies wat je zegt', 'A computer does exactly what you say'],
+        vraag: ['Wat is een programma eigenlijk?', 'What actually is a program?'],
+        eind: ['Je weet dat een programma een rij opdrachten is die meet, beslist en iets laat zien.', 'You know a program is a row of instructions that measures, decides and shows something.'],
+        lessen: [['verhaal-programmeren-opdrachten', 'kort'], ['verhaal-programmeren-invoer-uitvoer', 'kort'], ['verhaal-programmeren-van-ponskaart-tot-blokken', 'volledig']],
+      },
+      {
+        id: 'machine', title: ['Opdrachten in de machine', 'Instructions in the machine'], sub: ['Wat de processor met een programma doet', 'What the processor does with a program'],
+        vraag: ['Hoe voert een processor een programma uit?', 'How does a processor run a program?'],
+        eind: ['Je weet dat een programma als getallen in het geheugen staat en dat de processor ze één voor één ophaalt en uitvoert.', 'You know a program sits in memory as numbers and the processor fetches and runs them one by one.'],
+        lessen: [['pc-processor', 'kort'], ['geschiedenis-een-programma-in-het-geheugen', 'kort'], ['pc-microcode', 'volledig'], ['vak-van-woorden-naar-opdrachtgetallen', 'vak']],
+      },
+      {
+        id: 'woorden', title: ['Van woorden naar getallen', 'From words to numbers'], sub: ['Talen, vertalers en het besturingssysteem', 'Languages, translators and the operating system'],
+        vraag: ['Hoe worden woorden die mensen lezen opdrachten voor een chip?', 'How do words people read become instructions for a chip?'],
+        eind: ['Je weet hoe een programmeertaal wordt vertaald en wat het besturingssysteem regelt.', 'You know how a programming language is translated and what the operating system handles.'],
+        lessen: [['ai-van-woorden-naar-getallen', 'kort'], ['verhaal-pico-python', 'volledig'], ['ai-het-besturingssysteem', 'volledig']],
+      },
+      {
+        id: 'bouwstenen', title: ['Bouwstenen van een programma', 'Building blocks of a program'], sub: ['Vakjes, stukjes en herhalen', 'Boxes, pieces and repeating'],
+        vraag: ['Uit welke bouwstenen bestaat elk programma?', 'Which building blocks is every program made of?'],
+        eind: ['Je leest een kort programma en weet wat er na elke regel in de vakjes zit.', 'You read a short program and know what is in the boxes after every line.'],
+        lessen: [['prog-een-naam-voor-een-geheugenvakje', 'kort'], ['prog-een-stukje-dat-je-vaker-gebruikt', 'kort'], ['blij-of-boos', 'volledig'], ['teller', 'volledig'], ['aftellen', 'volledig'], ['idee-een-opdracht-die-zichzelf-aanroept', 'volledig']],
+      },
+      {
+        id: 'beslissen', title: ['Programma’s die beslissen', 'Programs that decide'], sub: ['Stappenplannen, regels en toestanden', 'Step-by-step plans, rules and states'],
+        vraag: ['Hoe kiest een programma wat het doet?', 'How does a program choose what to do?'],
+        eind: ['Je ziet hoe een programma met regels en keuzes reageert op wat het meet.', 'You see how a program reacts with rules and choices to what it measures.'],
+        lessen: [['idee-wat-een-algoritme-is', 'kort'], ['verhaal-sensoren-regelen', 'kort'], ['uit-het-doolhof', 'volledig'], ['ventilator', 'volledig'], ['vak-toestandsmachines', 'vak']],
+      },
+      {
+        id: 'praten', title: ['Programma’s die praten', 'Programs that talk'], sub: ['Apps, servers en bordjes op wifi', 'Apps, servers and boards on wifi'],
+        vraag: ['Hoe werken een app en een server samen?', 'How do an app and a server work together?'],
+        eind: ['Je volgt een verzoek van je telefoon naar een server en terug.', 'You follow a request from your phone to a server and back.'],
+        lessen: [['prog-een-app-en-een-server', 'kort'], ['verhaal-esp32-wifi', 'volledig'], ['lamp-via-telefoon', 'volledig']],
+      },
+      {
+        id: 'ai', title: ['Met AI bouwen', 'Building with AI'], sub: ['Vragen, controleren, testen en bewaren', 'Asking, checking, testing and saving'],
+        vraag: ['Hoe laat je een AI software maken die echt klopt?', 'How do you let an AI make software that is really right?'],
+        eind: ['Je geeft een AI een duidelijke opdracht, vindt een fout, test de grens en gaat terug naar een versie die werkte.', 'You give an AI a clear instruction, find a bug, test the boundary and go back to a version that worked.'],
+        lessen: [['ai-ai-laat-programmeren', 'kort'], ['prog-zeg-precies-wat-je-wilt', 'kort'], ['prog-fouten-vinden', 'kort'], ['prog-testen-of-het-klopt', 'volledig'], ['prog-versies-bewaren', 'volledig']],
+      },
+    ],
+  },
 ];
 
 export const routeOf = (key: string): LeerRoute | undefined => LEER_ROUTES.find((r) => r.key === key);
