@@ -1446,6 +1446,26 @@ export const KERNPUNTEN: Record<string, Point[]> = {
     ["Na een update weten ook aanvallers waar het lek zat, dus installeer hem snel.", "After an update attackers also know where the hole was, so install it quickly."],
     ["Een apparaat zonder updates houdt nieuwe lekken voor altijd open.", "A device without updates keeps new holes open forever."],
   ],
+  'net-wat-is-een-aanval': [
+    ["Een aanvaller laat een computer iets doen wat de eigenaar niet wil, meestal voor geld of gegevens.", "An attacker makes a computer do something its owner does not want, mostly for money or data."],
+    ["Bijna elke aanval begint bij een mens: een nepbericht, een telefoontje of een gestolen wachtwoord.", "Almost every attack starts with a person: a fake message, a phone call or a stolen password."],
+    ["Stapel beschermingen: komt een aanvaller door één laag, dan houdt de volgende hem tegen.", "Stack protections: if an attacker gets through one layer, the next one stops them."],
+  ],
+  'net-te-veel-in-een-vakje': [
+    ["Het geheugen is een rij vakjes: wat niet past, loopt over in het vakje ernaast.", "Memory is a row of boxes: what does not fit runs over into the next box."],
+    ["Zo kan een te lange tekst iets belangrijks overschrijven, zoals wie de beheerder is.", "So a text that is too long can overwrite something important, such as who the administrator is."],
+    ["Eerst de lengte meten en weigeren wat niet past, voorkomt dit lek.", "Measuring the length first and refusing what does not fit prevents this hole."],
+  ],
+  'net-gijzelsoftware': [
+    ["Gijzelsoftware versleutelt je bestanden en vraagt losgeld voor de sleutel.", "Ransomware encrypts your files and demands a ransom for the key."],
+    ["Alleen een reservekopie die de gijzelsoftware niet kan bereiken, redt je.", "Only a backup the ransomware cannot reach saves you."],
+    ["Vuistregel: drie kopieën, op twee soorten opslag, waarvan één buiten de deur.", "Rule of thumb: three copies, on two kinds of storage, with one away from home."],
+  ],
+  'net-ai-om-de-tuin': [
+    ["Voor een AI-assistent zijn jouw vraag en een gelezen webpagina allebei tekst.", "For an AI assistant your question and a web page it reads are both text."],
+    ["Een verstopte opdracht in die tekst kan de assistent misleiden.", "A hidden instruction in that text can mislead the assistant."],
+    ["Een veilige assistent heeft weinig rechten en vraagt jou eerst bij stappen die je niet terugdraait.", "A safe assistant has few rights and asks you first for steps you cannot undo."],
+  ],
   /* Theorie */
   'stroom-en-spanning': [
     ["Spanning is hoe hard de elektronen worden geduwd, in volt.", "Voltage is how hard the electrons are pushed, in volts."],

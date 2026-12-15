@@ -109,7 +109,7 @@ export const LEER_ROUTES: LeerRoute[] = [
         id: 'verhaal', title: ['Het verhaal', 'The story'], sub: ['Wie kijkt er mee?', 'Who is looking along?'],
         vraag: ['Waar onderweg kan iemand je bericht zien of veranderen?', 'Where along the way can someone see or change your message?'],
         eind: ['Je weet langs welke plekken een bericht reist en wie daar kan meekijken.', 'You know which places a message passes and who can look along there.'],
-        lessen: [['verhaal-netwerk-reis-van-een-bericht', 'kort'], ['verhaal-netwerk-wie-kijkt-mee', 'kort'], ['verhaal-esp32-zonder-cloud', 'volledig']],
+        lessen: [['verhaal-netwerk-reis-van-een-bericht', 'kort'], ['verhaal-netwerk-wie-kijkt-mee', 'kort'], ['net-wat-is-een-aanval', 'kort'], ['verhaal-esp32-zonder-cloud', 'volledig']],
       },
       {
         id: 'geheimen', title: ['Bits en geheimen', 'Bits and secrets'], sub: ['Versleutelen met nullen en enen', 'Encrypting with zeros and ones'],
@@ -133,13 +133,13 @@ export const LEER_ROUTES: LeerRoute[] = [
         id: 'software', title: ['Waar software zwak is', 'Where software is weak'], sub: ['Programma, geheugen en opstarten', 'Program, memory and starting up'],
         vraag: ['Waarom kan een programma dingen doen die de maker niet bedoelde?', 'Why can a program do things its maker did not intend?'],
         eind: ['Je begrijpt dat programma en gegevens in hetzelfde geheugen staan, en waarom dat soms gevaarlijk is.', 'You understand that program and data sit in the same memory, and why that is sometimes dangerous.'],
-        lessen: [['net-updates', 'kort'], ['geschiedenis-een-programma-in-het-geheugen', 'volledig'], ['ai-het-besturingssysteem', 'volledig'], ['pc-opstarten', 'volledig'], ['diep-zo-onthoudt-een-eeprom', 'vak']],
+        lessen: [['net-updates', 'kort'], ['net-gijzelsoftware', 'kort'], ['geschiedenis-een-programma-in-het-geheugen', 'volledig'], ['net-te-veel-in-een-vakje', 'volledig'], ['ai-het-besturingssysteem', 'volledig'], ['pc-opstarten', 'volledig'], ['diep-zo-onthoudt-een-eeprom', 'vak']],
       },
       {
         id: 'mensen', title: ['Mensen en AI', 'People and AI'], sub: ['Nepberichten en slimme assistenten', 'Fake messages and smart assistants'],
         vraag: ['Hoe herken je een bericht dat je wil misleiden?', 'How do you recognise a message that wants to mislead you?'],
         eind: ['Je herkent nepberichten en weet wanneer je een AI-antwoord controleert.', 'You recognise fake messages and know when to check an AI answer.'],
-        lessen: [['net-echt-of-nep', 'kort'], ['ai-slim-en-veilig', 'kort'], ['ai-geheugen-en-verzinnen', 'volledig'], ['ai-assistenten-die-zelf-doen', 'volledig']],
+        lessen: [['net-echt-of-nep', 'kort'], ['ai-slim-en-veilig', 'kort'], ['ai-geheugen-en-verzinnen', 'volledig'], ['ai-assistenten-die-zelf-doen', 'volledig'], ['net-ai-om-de-tuin', 'volledig']],
       },
       {
         id: 'vak', title: ['Onder de motorkap', 'Under the hood'], sub: ['Op Technisch niveau', 'At Technical level'],

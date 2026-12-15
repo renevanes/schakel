@@ -5,7 +5,7 @@
 import { DEVICES, MESSAGES, NET_CHAPTER, NET_LESSONS, PACKETS, PACKET_START, ROUTE_PACKETS, SECRET, SECRET_SHIFT } from './content/netwerk-lessen';
 import type { Words } from './content/pc-lessen';
 import { WIRE_WORD, YEAR, bitsOf, charset, fingerprint, guessSeconds, numberOf, powMod, shift } from './netwerk-core';
-import { FACTORS, FACTOR_KINDS, FINGER_CHANGED, FINGER_ORIGINAL, KEY_MOD, KEY_OPEN, KEY_SECRET, KEY_TRY, KNOCKS, PATCH_START, PATCH_STEPS, SITES, WIFI } from './content/beveiliging-lessen';
+import { FACTORS, FACTOR_KINDS, FINGER_CHANGED, FINGER_ORIGINAL, KEY_MOD, KEY_OPEN, KEY_SECRET, KEY_TRY, AGENT_STEPS, ATTACKS, ATTACK_GOALS, BACKUPS, NAME_BOX, KNOCKS, PATCH_START, PATCH_STEPS, SITES, WIFI } from './content/beveiliging-lessen';
 import { icon } from './icons';
 import { lang, t } from './i18n';
 import { renderKijkLesson, type KijkSet, type Widget } from './pc';
@@ -132,6 +132,36 @@ const WIDGETS: Record<string, Widget> = {
   firewall: twoWayWidget(KNOCKS.map((x) => ({ what: x.what, yes: x.pass })), ['check', () => t('Doorlaten')], ['x', () => t('Weigeren')], () => t('Alles goed. Antwoorden mogen erin, vreemden blijven buiten.')),
   wifiveilig: twoWayWidget(WIFI.map((x) => ({ what: x.what, yes: x.safe })), ['check', () => t('Veilig')], ['x', () => t('Onveilig')], () => t('Alles goed. Zo blijft je netwerk dicht.')),
   lekdicht: orderWidget(PATCH_STEPS, PATCH_START, () => t('Goed. Het lek is pas dicht als jij de update installeert.')),
+  aanval: matchWidget(ATTACKS.map((x) => ({ what: x.what, right: x.goal })), () => ATTACK_GOALS.map(w)),
+  overloop: {
+    html: () => '<label class="field"><span>' + t('Je naam') + '</span><input type="text" maxlength="14" autocomplete="off" autocapitalize="off" spellcheck="false" data-name></label>' +
+      '<div class="net-mem" data-mem aria-hidden="true"></div><p class="pc-big" data-admin aria-live="polite"></p>' +
+      '<div class="row"><button type="button" class="btn" data-check aria-pressed="false">' + icon('check') + t('Lengtecontrole') + '</button></div><p data-say role="status"></p>',
+    mount: (root, done) => {
+      const input = root.querySelector<HTMLInputElement>('[data-name]')!, btn = root.querySelector<HTMLElement>('[data-check]')!;
+      let check = false, saw = false;
+      const show = () => {
+        const name = input.value, refused = check && name.length > NAME_BOX;
+        const cells = Array.from({ length: NAME_BOX + 1 }, (_, i) => {
+          if (i < NAME_BOX) return '<span class="cell">' + (refused ? '' : (name[i] ?? '')) + '</span>';
+          const spill = refused ? '' : name.slice(NAME_BOX);
+          return '<span class="cell admin' + (spill ? ' hit' : '') + '">' + (spill ? spill.slice(0, 3) : t('nee')) + '</span>';
+        });
+        root.querySelector('[data-mem]')!.innerHTML = cells.join('');
+        const over = !refused && name.length > NAME_BOX;
+        if (over) saw = true;
+        root.querySelector('[data-admin]')!.innerHTML = t('Vakje beheerder: ') + '<b>' + (over ? t('overschreven!') : t('nee')) + '</b>';
+        btn.setAttribute('aria-pressed', String(check));
+        root.querySelector('[data-say]')!.textContent = refused ? t('Geweigerd: de naam is langer dan 8 letters. Het vakje beheerder blijft heel.') : over ? t('De naam loopt over in het vakje ernaast.') : name.length ? t('Past: ') + name.length + t(' van de 8 vakjes.') : t('Typ een naam van meer dan 8 letters.');
+        if (refused && saw) done();
+      };
+      input.oninput = show;
+      btn.onclick = () => { check = !check; show(); };
+      show();
+    },
+  },
+  gijzel: twoWayWidget(BACKUPS.map((x) => ({ what: x.what, yes: x.saved })), ['check', () => t('Gered')], ['x', () => t('Kwijt')], () => t('Alles goed. Alleen een kopie die los staat, redt je.')),
+  aituin: twoWayWidget(AGENT_STEPS.map((x) => ({ what: x.what, yes: !x.ask })), ['check', () => t('Zelf doen')], ['x', () => t('Vraag eerst')], () => t('Alles goed. Wat je niet terugdraait, vraagt hij eerst.')),
   nep: twoWayWidget(MESSAGES.map((m) => ({ what: m.what, yes: !m.fake })), ['check', () => t('Vertrouw ik')], ['x', () => t('Nep')], () => t('Alles goed. Bij twijfel: niet klikken.')),
 };
 
