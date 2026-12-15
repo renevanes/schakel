@@ -6,6 +6,7 @@
  */
 import type { Content } from './content/types';
 import { PATHS, codeSet, kijkLesson, KIJK, pathItems, type PathDef } from './paths';
+import { LEER_ROUTES, type LeerRoute } from './content/leerroutes';
 import { KERNPUNTEN } from './content/kernpunten';
 import { plain } from './buddy-knowledge';
 
@@ -91,6 +92,7 @@ ${body}
 const lessonDir = (slug: string) => 'les/' + slug;
 const pathDir = (key: string) => 'pad/' + key;
 const termDir = (id: string) => 'begrip/' + id;
+const routeDir = (key: string) => 'route/' + key;
 
 function lessonPage(l: FoundLesson, prev?: FoundLesson, next?: FoundLesson): StaticPage {
   const body = `<p class="kicker">${esc(l.path.title)}${l.chapter !== l.path.title ? ' · ' + esc(l.chapter) : ''}</p>
@@ -115,6 +117,20 @@ ${chapters.map((ch) => `<h2>${esc(ch.title)}</h2>\n<div class="list">${ch.items.
   return page(pathDir(p.key), p.title, clip(p.sub + '. ' + p.learn), body, { href: '#pad-' + p.key, label: 'Open het pad' });
 }
 
+/** Een route (plan invalshoeken, 15 dec 2026): de hoofdstukken met hun vraag en de lessen uit alle paden, met de maat erbij. */
+const MAAT_NL = { kort: 'Kennismaken', volledig: 'Volledig', vak: 'Vak' } as const;
+function routePage(r: LeerRoute, bySlug: Map<string, FoundLesson>): StaticPage {
+  const n = new Set(r.chapters.flatMap((ch) => ch.lessen.map(([s]) => s))).size;
+  const body = `<p class="kicker">Route · ${n} lessen</p>
+<h1>${esc(r.title[0])}</h1>
+<p class="lead">${esc(r.vraag[0])}</p>
+<p>${esc(r.doel[0])}</p>
+<p>Een route zet lessen uit alle paden van Schakel op een rij. Kies in Schakel hoeveel je wilt weten: Kennismaken, Volledig of Vak.</p>
+${r.chapters.map((ch) => `<h2>${esc(ch.title[0])}</h2>\n<p>${esc(ch.vraag[0])}</p>\n<div class="list">${ch.lessen.flatMap(([slug, m]) => { const l = bySlug.get(slug); return l ? [`<a href="../../${lessonDir(l.slug)}/">${esc(l.title)}<small>${esc(MAAT_NL[m])} · uit ${esc(l.path.title)}</small></a>`] : []; }).join('')}</div>`).join('\n')}
+<p><a href="../../lessen/">Alle paden en routes</a></p>`;
+  return page(routeDir(r.key), r.title[0], clip(r.vraag[0] + ' ' + r.doel[0]), body, { href: '#route-' + r.key, label: 'Open de route' });
+}
+
 function termPage(c: Content, id: string): StaticPage {
   const g = c.glossary[id], P = (s: string) => plain(s, c);
   const title = P(g.t), kid = g.kid ? P(g.kid) : '';
@@ -133,6 +149,8 @@ function overview(c: Content): StaticPage {
 <h1>Alle paden en lessen</h1>
 <p class="lead">Schakel is gratis en werkt ook zonder internet. Je probeert alles eerst op je scherm; waar het kan bouw je het daarna echt.</p>
 <div class="list">${PATHS.map((p) => `<a href="../${pathDir(p.key)}/">${esc(p.title)}<small>${esc(p.sub)}</small></a>`).join('')}</div>
+<h2>Routes</h2>
+<div class="list">${LEER_ROUTES.map((r) => `<a href="../${routeDir(r.key)}/">${esc(r.title[0])}<small>${esc(r.vraag[0])}</small></a>`).join('')}</div>
 <h2>Begrippen</h2>
 <p>${terms.map((id) => `<a href="../${termDir(id)}/">${esc(plain(c.glossary[id].t, c))}</a>`).join(' · ')}</p>`;
   return page('lessen', 'Alle paden en lessen', 'Alle leerpaden van Schakel op een rij: computer bouwen, hoe AI werkt, netwerk en veiligheid, pc samenstellen, programmeren, robots, sensoren, Pico en ESP32.', body, { href: '#leren', label: 'Open Schakel' });
@@ -147,6 +165,8 @@ export function staticPages(c: Content): StaticPage[] {
     out.push(pathPage(p, lessons));
     lessons.forEach((l, i) => { if (done.has(l.slug)) return; done.add(l.slug); out.push(lessonPage(l, lessons[i - 1], lessons[i + 1])); });
   }
+  const bySlug = new Map(allLessons(c).map((l) => [l.slug, l]));
+  for (const r of LEER_ROUTES) out.push(routePage(r, bySlug));
   for (const id of Object.keys(c.glossary)) out.push(termPage(c, id));
   return out;
 }

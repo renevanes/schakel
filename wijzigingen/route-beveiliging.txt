@@ -1,0 +1,2 @@
+Nieuwe route Beveiliging: hoe aanvallen werken en hoe computers, netwerken en mensen zich beschermen, met lessen uit Netwerk, Computer bouwen, AI, Sensoren en ESP32.
+Elke route heeft nu een eigen pagina die zoekmachines kunnen vinden.
