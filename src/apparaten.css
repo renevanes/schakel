@@ -41,3 +41,14 @@
 .app-scope .naald { stroke: var(--plus); stroke-width: 2; }
 .app-scope .sterkte { fill: var(--brand); }
 .app-band { max-width: 460px; }
+/* Beeld */
+.app-scope .pix { fill: var(--brand); }
+.app-scope .bal { fill: var(--hl); stroke: var(--ink); stroke-width: 1.5; }
+.app-scope .pijl { stroke: var(--muted); stroke-width: 3; }
+.app-scope .v-grond { fill: #3a4656; }
+.app-scope .v-bal { fill: #e0a800; }
+.app-scope .v-grond-licht { fill: #c9d6e3; }
+.app-scope .v-bal-licht { fill: #ffd24d; }
+.app-swatch { display: flex; gap: 8px; max-width: 460px; }
+.app-swatch span { flex: 1; height: 64px; border-radius: 8px; border: 1px solid var(--line); }
+.app-scope .pijl { fill: none; stroke-linecap: round; stroke-linejoin: round; }

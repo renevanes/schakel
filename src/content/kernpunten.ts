@@ -116,6 +116,36 @@ export const KERNPUNTEN: Record<string, Point[]> = {
     ["Lage frequenties gaan ver en door muren.", "Low frequencies travel far and through walls."],
     ["Hoge frequenties en brede banden dragen meer bits, maar komen minder ver.", "High frequencies and wide bands carry more bits, but get less far."],
   ],
+  'app-hoe-je-oog-ziet': [
+    ["Een lens maakt een beeld op je netvlies, vol staafjes en kegeltjes.", "A lens makes a picture on your retina, full of rods and cones."],
+    ["Staafjes werken in het donker maar zien geen kleur; kegeltjes zien kleur en scherpe details.", "Rods work in the dark but see no colour; cones see colour and sharp detail."],
+    ["Er zijn drie soorten kegeltjes, daarom maakt een scherm elke kleur uit rood, groen en blauw.", "There are three kinds of cones, which is why a screen makes every colour from red, green and blue."],
+  ],
+  'app-pixels-en-scherpte': [
+    ["Een digitaal beeld is een rooster van pixels, elk een paar getallen.", "A digital picture is a grid of pixels, each a few numbers."],
+    ["Hoeveel pixels nodig zijn, hangt af van de grootte en je afstand.", "How many pixels are needed depends on the size and your distance."],
+    ["Vergroten maakt een beeld niet scherper: wat niet gemeten is, komt niet terug.", "Enlarging does not make a picture sharper: what was not measured does not come back."],
+  ],
+  'app-kleur-uit-rgb': [
+    ["Elk pixel heeft een rood, een groen en een blauw lampje.", "Each pixel has a red, a green and a blue light."],
+    ["Licht tel je op: rood en groen geeft geel, alle drie geeft wit.", "You add light: red and green give yellow, all three give white."],
+    ["Een printer haalt met inkt kleuren weg uit wit papier.", "A printer takes colours away from white paper with ink."],
+  ],
+  'app-beweging-uit-beeldjes': [
+    ["Film en video zijn stilstaande beeldjes snel na elkaar.", "Film and video are still pictures quickly one after another."],
+    ["Vanaf zo’n twaalf per seconde zie je beweging, vanaf 24 is het vloeiend.", "From about twelve per second you see movement, from 24 it is smooth."],
+    ["Flikkeren zie je tot hogere snelheden dan beweging.", "You see flicker up to higher rates than movement."],
+  ],
+  'app-een-camera-van-binnen': [
+    ["Een lens maakt een beeld op een sensor vol lichtgevoelige puntjes.", "A lens makes a picture on a sensor full of light-sensitive dots."],
+    ["Elk puntje meet één kleur door een filtertje; de rest rekent de camera bij.", "Each dot measures one colour through a filter; the camera works out the rest."],
+    ["Sluitertijd en opening bepalen hoeveel licht er valt, en wat vaag wordt.", "Shutter time and opening decide how much light falls, and what gets blurry."],
+  ],
+  'app-beeld-kleiner-maken': [
+    ["Een foto wordt kleiner door weg te laten wat je oog toch niet ziet.", "A photo gets smaller by leaving out what your eye does not see anyway."],
+    ["Kleur wordt minder fijn bewaard dan helderheid.", "Colour is stored less finely than brightness."],
+    ["Een video stuurt af en toe een heel beeld en daartussen alleen wat verandert.", "A video sends a whole picture now and then and in between only what changes."],
+  ],
   'verhaal-wat-doet-een-computer': [
     ["Een computer doet steeds drie dingen: onthouden, rekenen en laten zien.", "A computer always does three things: remember, calculate and show."],
     ["Alles in een computer is een getal: een letter, een foto en een liedje ook.", "Everything in a computer is a number: a letter, a photo and a song too."],

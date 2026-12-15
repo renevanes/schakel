@@ -100,6 +100,13 @@ const piek = (x: number, y: number, w: number, h: number, mid: number, br = 0.06
 /** Een blokje met een kort woord. */
 const blok = (x: number, y: number, w: number, label: string, cls = 'chip'): string => box(x, y, w, 26, cls) + tx(x + w / 2, y + 17, label, 'mid tiny');
 
+/** Een oog van opzij: bol met lens en pupil. */
+const eyeSide = (x: number, y: number, r = 34): string => '<circle cx="' + x + '" cy="' + y + '" r="' + r + '" class="paper"/><ellipse cx="' + (x - r + 6) + '" cy="' + y + '" rx="5" ry="12" class="code"/><path d="M' + (x + r - 4) + ' ' + (y - 20) + 'A' + r + ' ' + r + ' 0 0 1 ' + (x + r - 4) + ' ' + (y + 20) + '" class="sig hot"/>';
+/** Een rooster van pixels: vul is een functie die zegt of vakje (i, j) gekleurd is. */
+const pixGrid = (x: number, y: number, n: number, size: number, vul: (i: number, j: number) => boolean): string => { let s = ''; for (let j = 0; j < n; j++) for (let i = 0; i < n; i++) s += box(x + i * size, y + j * size, size - 1, size - 1, vul(i, j) ? 'code' : 'paper'); return s; };
+/** Drie gekleurde rondjes die overlappen. */
+const rgbCircles = (x: number, y: number): string => ['#e5484d', '#30a46c', '#3e63dd'].map((c, i) => '<circle cx="' + (x + [0, 24, 12][i]) + '" cy="' + (y + [0, 0, 20][i]) + '" r="22" style="fill:' + c + ';mix-blend-mode:screen;opacity:.85"/>').join('');
+
 export const APPARATEN_ART: Record<string, Art[]> = {
   /* ---------- Het verhaal ---------- */
   'verhaal-apparaten-wat-een-signaal-is': [
@@ -358,5 +365,77 @@ export const APPARATEN_ART: Record<string, Art[]> = {
       Array.from({ length: 36 }, (_, i) => dot(70 + (i % 6) * 20, 15 + Math.floor(i / 6) * 18, 3, 'hot')).join('') + '<path d="M60 60H190M125 8V112" class="w fine"/>'],
     [['Een smalle bundel van de mast naar jouw telefoon.', 'A narrow beam from the mast to your phone.'],
       mast(40, 100, 70) + '<path d="M44 34L190 60L44 46Z" class="sig dash"/>' + phoneBox(190, 40)],
+  ],
+  'app-hoe-je-oog-ziet': [
+    [['Het licht gaat door de pupil en de lens, en valt op het netvlies achterin.', 'The light passes through the pupil and the lens, and falls on the retina at the back.'],
+      eyeSide(150, 60) + '<path d="M20 40L116 58M20 80L116 62" class="arrow"/>' + '<path d="M40 30v20l-6-6M40 50l6-6" class="w"/>'],
+    [['Staafjes zien in het donker, kegeltjes zien kleur.', 'Rods see in the dark, cones see colour.'],
+      [0, 1, 2, 3, 4, 5, 6].map((i) => box(30 + i * 26, 30, 10, 60, i % 3 === 1 ? 'code' : 'paper')).join('') + tx(60, 108, L('staafje', 'rod'), 'mid tiny') + tx(56, 22, L('kegeltje', 'cone'), 'mid tiny')],
+    [['Drie soorten kegeltjes: gevoelig voor rood, groen en blauw.', 'Three kinds of cones: sensitive to red, green and blue.'],
+      ['#3e63dd', '#30a46c', '#e5484d'].map((c, i) => '<path d="' + Array.from({ length: 41 }, (_, k) => { const u = k / 40; return (k ? 'L' : 'M') + f1(20 + u * 200) + ' ' + f1(100 - 70 * Math.exp(-(((u - [0.2, 0.55, 0.68][i]) / 0.14) ** 2))); }).join('') + '" style="fill:none;stroke:' + c + ';stroke-width:3"/>').join('') + '<path d="M20 100H220" class="w"/>'],
+    [['Twee puntjes die te dicht bij elkaar liggen, zie je als één.', 'Two dots too close together you see as one.'],
+      dot(50, 40, 4, 'hot') + dot(64, 40, 4, 'hot') + arrow(80, 40, 120, 40) + dot(150, 40, 6, 'hot') + eyeSide(150, 90, 18)],
+    [['Je hersenen vullen de blinde vlek in.', 'Your brain fills in the blind spot.'],
+      pixGrid(40, 20, 8, 10, (i, j) => (i + j) % 2 === 0) + '<circle cx="80" cy="60" r="14" class="sig dash"/>' + arrow(130, 60, 150, 60) + pixGrid(160, 20, 8, 10, (i, j) => (i + j) % 2 === 0)],
+  ],
+  'app-pixels-en-scherpte': [
+    [['Een beeld is een rooster van vakjes met elk één kleur.', 'A picture is a grid of squares each with one colour.'],
+      pixGrid(70, 10, 10, 10, (i, j) => (i - 4.5) ** 2 + (j - 4.5) ** 2 < 16)],
+    [['Full HD tegen 4K: vier keer zoveel pixels.', 'Full HD against 4K: four times as many pixels.'],
+      box(20, 30, 80, 45, 'screen') + tx(60, 92, '1920 × 1080', 'mid tiny') + box(120, 10, 110, 62, 'screen') + '<path d="M175 10V72M120 41H230" class="w fine"/>' + tx(175, 92, '3840 × 2160', 'mid tiny')],
+    [['Dichtbij heb je kleinere puntjes nodig dan ver weg.', 'Close up you need smaller dots than far away.'],
+      eyeSide(30, 60, 14) + phoneBox(70, 30) + '<path d="M44 60H70" class="arrow"/>' + box(170, 30, 60, 40, 'screen') + '<path d="M44 66L170 60" class="w fine"/>'],
+    [['Vergroten geeft blokjes; gladstrijken maakt het zacht, niet scherp.', 'Enlarging gives blocks; smoothing makes it soft, not sharp.'],
+      pixGrid(20, 30, 4, 16, (i, j) => (i - 1.5) ** 2 + (j - 1.5) ** 2 < 3) + arrow(90, 62, 110, 62) + '<circle cx="160" cy="62" r="28" class="code" style="filter:blur(3px)"/>'],
+    [['Een printer maakt grijs met meer of minder zwarte puntjes.', 'A printer makes grey with more or fewer black dots.'],
+      [0.1, 0.3, 0.5, 0.8].map((d, k) => Array.from({ length: 36 }, (_, i) => ((i * 7) % 10) / 10 < d ? dot(30 + k * 50 + (i % 6) * 6, 40 + Math.floor(i / 6) * 6, 2, 'w') : '').join('')).join('')],
+  ],
+  'app-kleur-uit-rgb': [
+    [['Onder een vergrootglas: rode, groene en blauwe streepjes.', 'Under a magnifying glass: red, green and blue stripes.'],
+      Array.from({ length: 12 }, (_, i) => '<rect x="' + (30 + i * 15) + '" y="30" width="12" height="60" rx="2" style="fill:' + ['#e5484d', '#30a46c', '#3e63dd'][i % 3] + '"/>').join('')],
+    [['Licht optellen: rood en groen geeft geel, alle drie geeft wit.', 'Adding light: red and green give yellow, all three give white.'],
+      '<rect x="60" y="10" width="120" height="100" rx="8" style="fill:#111"/>' + rgbCircles(108, 50)],
+    [['Drie getallen van 0 tot 255 per pixel.', 'Three numbers from 0 to 255 per pixel.'],
+      box(30, 40, 40, 40, 'paper') + '<rect x="32" y="42" width="36" height="36" rx="3" style="fill:rgb(255,204,0)"/>' + tx(150, 50, '255', 'mid small') + tx(150, 70, '204', 'mid small') + tx(150, 90, '0', 'mid small') + tx(190, 50, 'R', 'mid tiny') + tx(190, 70, 'G', 'mid tiny') + tx(190, 90, 'B', 'mid tiny')],
+    [['Snel aan en uit: hoe langer aan, hoe feller.', 'Quickly on and off: the longer on, the brighter.'],
+      '<path d="M20 90' + Array.from({ length: 8 }, (_, i) => 'H' + (20 + i * 25) + 'V50H' + (20 + i * 25 + 8) + 'V90').join('') + 'H220" class="sig"/>' + '<path d="M20 40' + Array.from({ length: 8 }, (_, i) => 'H' + (20 + i * 25) + 'V10H' + (20 + i * 25 + 20) + 'V40').join('') + 'H220" class="sig hot"/>'],
+    [['Inkt haalt kleur weg: lichtblauw, paarsrood en geel.', 'Ink takes colour away: light blue, purple-red and yellow.'],
+      '<rect x="60" y="10" width="120" height="100" rx="8" style="fill:#fff;stroke:#888"/>' + ['#00b7eb', '#d6338a', '#ffd400'].map((c, i) => '<circle cx="' + (108 + [0, 24, 12][i]) + '" cy="' + (50 + [0, 0, 20][i]) + '" r="22" style="fill:' + c + ';mix-blend-mode:multiply;opacity:.85"/>').join('')],
+  ],
+  'app-beweging-uit-beeldjes': [
+    [['Een flipboekje: elk plaatje staat stil, samen bewegen ze.', 'A flip book: each picture stands still, together they move.'],
+      [0, 1, 2, 3].map((i) => box(20 + i * 52, 30, 44, 60, 'paper') + '<circle cx="' + (34 + i * 52 + i * 4) + '" cy="' + (70 - i * 8) + '" r="6" class="hot"/>').join('')],
+    [['4, 12 en 24 beeldjes per seconde van dezelfde beweging.', '4, 12 and 24 frames per second of the same movement.'],
+      [4, 12, 24].map((n, k) => Array.from({ length: n + 1 }, (_, i) => dot(f1(20 + (i / n) * 200) as unknown as number, 26 + k * 34, 3, 'hot')).join('') + tx(232, 30 + k * 34, String(n), 'end tiny')).join('')],
+    [['Elk beeldje twee keer, met donker ertussen.', 'Each frame twice, with dark in between.'],
+      [0, 1, 2, 3, 4, 5].map((i) => box(20 + i * 34, 40, 26, 40, i % 2 ? 'code' : 'code') + (i < 5 ? box(46 + i * 34, 40, 8, 40, 'iron') : '')).join('') + tx(53, 96, '1', 'mid tiny') + tx(121, 96, '2', 'mid tiny') + tx(189, 96, '3', 'mid tiny')],
+    [['De maker tekent de belangrijke houdingen, de computer de stappen ertussen.', 'The maker draws the key poses, the computer the steps in between.'],
+      '<circle cx="40" cy="60" r="12" class="code"/>' + [1, 2, 3].map((i) => '<circle cx="' + (40 + i * 40) + '" cy="' + (60 - i * 6) + '" r="12" class="sig dash"/>').join('') + '<circle cx="200" cy="36" r="12" class="code"/>'],
+    [['Bij 60 beeldjes per seconde: 16 duizendste seconde per beeldje.', 'At 60 frames per second: 16 thousandths of a second per frame.'],
+      box(30, 30, 80, 60, 'screen') + '<circle cx="70" cy="60" r="10" class="hot"/>' + tx(170, 64, '16 ms', 'mid small')],
+  ],
+  'app-een-camera-van-binnen': [
+    [['Lens voorin, sensor achterin: net als je oog.', 'Lens at the front, sensor at the back: just like your eye.'],
+      box(60, 30, 130, 60, 'chip') + '<ellipse cx="78" cy="60" rx="8" ry="22" class="paper"/>' + box(170, 38, 10, 44, 'code') + '<path d="M10 40L78 56M10 80L78 64M78 56L170 70M78 64L170 50" class="arrow"/>'],
+    [['Het filterpatroon: half groen, een kwart rood, een kwart blauw.', 'The filter pattern: half green, a quarter red, a quarter blue.'],
+      Array.from({ length: 36 }, (_, i) => { const x = i % 6, y = Math.floor(i / 6), c = (x + y) % 2 === 0 ? '#30a46c' : y % 2 === 0 ? '#e5484d' : '#3e63dd'; return '<rect x="' + (80 + x * 14) + '" y="' + (16 + y * 14) + '" width="13" height="13" style="fill:' + c + '"/>'; }).join('')],
+    [['Korte tijd bevriest de bal, lange tijd geeft een veeg.', 'A short time freezes the ball, a long time gives a smear.'],
+      '<circle cx="60" cy="60" r="12" class="hot"/>' + '<rect x="130" y="48" width="80" height="24" rx="12" class="hot" style="opacity:.5"/>' + tx(60, 100, '1/1000 s', 'mid tiny') + tx(170, 100, '1/10 s', 'mid tiny')],
+    [['Een reeks foto’s, samengevoegd tot één.', 'A series of photos, merged into one.'],
+      [0, 1, 2, 3].map((i) => box(20 + i * 8, 30 + i * 6, 60, 44, 'screen')).join('') + arrow(110, 62, 140, 62) + box(150, 40, 70, 46, 'code')],
+    [['Van meting tot bestand: kleuren, witbalans, scherper, inpakken.', 'From measurement to file: colours, white balance, sharper, packing.'],
+      [0, 1, 2, 3].map((i) => blok(8 + i * 58, 46, 46, String(i + 1)) + (i < 3 ? arrow(56 + i * 58, 59, 64 + i * 58, 59) : '')).join('')],
+  ],
+  'app-beeld-kleiner-maken': [
+    [['Een foto: 36 miljoen bytes. Ingepakt: zo’n tien keer minder.', 'A photo: 36 million bytes. Packed: about ten times less.'],
+      box(30, 20, 80, 80, 'code') + arrow(120, 60, 150, 60) + box(160, 72, 26, 26, 'code')],
+    [['Helderheid voor elk pixel, kleur voor elk blokje van vier.', 'Brightness for every pixel, colour for every block of four.'],
+      pixGrid(20, 30, 4, 16, (i, j) => (i + j) % 2 === 0) + pixGrid(150, 30, 2, 32, (i, j) => i === j)],
+    [['Een blokje van acht bij acht als som van vaste patronen.', 'A block of eight by eight as a sum of fixed patterns.'],
+      pixGrid(20, 20, 8, 10, (i, j) => i < 4) + tx(115, 64, '+', 'mid') + pixGrid(130, 20, 8, 10, (i, j) => (i + j) % 2 === 0)],
+    [['Van het ene beeldje naar het volgende verandert maar een stukje.', 'From one frame to the next only a small piece changes.'],
+      box(20, 30, 90, 60, 'screen') + '<circle cx="50" cy="60" r="9" class="hot"/>' + box(130, 30, 90, 60, 'screen') + '<circle cx="174" cy="60" r="9" class="hot"/><circle cx="160" cy="60" r="9" class="sig dash"/>'],
+    [['Confetti: bijna elk pixel verandert, dus de video moet veel sturen.', 'Confetti: almost every pixel changes, so the video has to send a lot.'],
+      box(30, 20, 180, 80, 'screen') + Array.from({ length: 40 }, (_, i) => dot(40 + ((i * 37) % 160), 28 + ((i * 53) % 64), 3, i % 3 ? 'hot' : 'code')).join('')],
   ],
 };
