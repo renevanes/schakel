@@ -153,7 +153,7 @@ export const lessons3: Record<string, LessonText> = {
     goal: 'Make a light that only glows when nobody is pressing a button.',
     tryText: 'There are two buttons. The light only glows when you let go of both. Press one, then the other, then both.',
     snap: 'Two valves side by side give the current two paths past the light. One open valve is enough. So the light only glows when nobody presses. This is called a NOR gate.',
-    challenge: 'Put the inverter from the previous lesson after this light. What kind of gate do you get then?',
+    challenge: 'Put the inverter from The inverter after this light. What kind of gate do you get then?',
     coach: 'Make a table with four rows: nobody, only A, only B, both. Have your child test and fill in every row.',
     intro: {
       what: 'You make a light that only glows when nobody does anything, like a light that says: all quiet. It is a gate you come across a lot in chips.',

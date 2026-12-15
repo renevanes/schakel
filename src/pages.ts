@@ -31,6 +31,8 @@ import { applyExtra, priceChanges, readShareCode, seenKey, shareCode, shippingCo
 import { setLevel, lessonGuide, $, C, LOG, VERSION, doneCount, euro, exportCode, icon, importCode, uiIcon, install, nextLesson, save, store, view, type Store } from './shared';
 import { lang, setLang, t } from './i18n';
 import { START_QUESTIONS } from './content/startvragen';
+import { routeSection } from './route-page';
+import { enterRoute } from './paths';
 import { LEVELS, levelName, levelOf } from './levels';
 import { lookedOpen } from './lesson-progress';
 import { KIJK, PATHS, type PathDef, STATUS_ORDER, isExtra, kijkEstimate, kijkLesson, codeSet, currentPath, lessonStatus, pathItems, pathOf, pathProgress, statusName, type LessonStatus, type PathItem, type PathProgress } from './paths';
@@ -52,8 +54,8 @@ const copy = (text: string, msg: HTMLElement, box: HTMLTextAreaElement, ok: stri
  * de paden als kaarten met een plaatje, en één duidelijke eerste stap. Wie al bezig is, ziet eerst Ga verder.
  */
 /** Wat je hierna doet staat als gewone tekst boven de knop; de knop zelf zegt alleen Begin of Ga verder (Rene, 13 dec 2026: geen lange zinnen in knoppen). */
-const nextUp = (title: string, extra = '', thumb = ''): string => '<p class="next-up">' + thumb + '<span><small>' + t('Volgende les') + '</small><b>' + title + '</b>' + extra + '</span></p>';
-const goOn = (href: string, label: string): string => '<a class="btn primary" href="' + href + '">' + btnIcon('play') + label + '</a>';
+export const nextUp = (title: string, extra = '', thumb = ''): string => '<p class="next-up">' + thumb + '<span><small>' + t('Volgende les') + '</small><b>' + title + '</b>' + extra + '</span></p>';
+export const goOn = (href: string, label: string): string => '<a class="btn primary" href="' + href + '">' + btnIcon('play') + label + '</a>';
 
 export function renderHome(): void {
   const lamp = C.lessons.find(l => l.slug === 'de-seinlamp')!;
@@ -69,7 +71,7 @@ export function renderHome(): void {
       '<div class="row hero2-cta"><button type="button" class="btn primary" data-scroll="paden">' + btnIcon('next') + t('Kies een pad') + '</button><a class="btn" href="#verhaal-wat-doet-een-computer">' + btnIcon('play') + t('Start les 1') + '</a></div>' +
       '<ul class="facts">' + facts.map(([ic, x]) => '<li>' + btnIcon(ic) + x + '</li>').join('') + '</ul></div>' +
       '<figure class="landing-bench hero2-try"><p class="try-label">' + t('Probeer het meteen') + '</p><div id="lamp-preview"></div><figcaption><b>' + lamp.title + '</b><button type="button" class="btn" id="lamp-switch" aria-pressed="false">' + btnIcon('power') + t('Druk op de knop') + '</button><span id="lamp-result" aria-live="polite"></span></figcaption></figure></section>' +
-    startQuestions() +
+    startQuestions() + routeSection('h2') +
     '<section class="stack" id="paden"><h2 class="sec-title">' + t('Kies je pad') + '</h2><p class="sec-lead">' + t('Er zijn twee hoofdroutes. Snap hoe een computer werkt door hem zelf te bouwen, of snap hoe AI leert door het zelf te proberen. Daarna kun je verder met de andere paden.') + '</p>' +
       pathGroups('h3') + '</section>' +
     '<section class="stack how2"><h2 class="sec-title">' + t('Zo werkt het') + '</h2><ol class="how2-steps">' +
@@ -152,7 +154,7 @@ export function renderLearn(): void {
     '<a class="level-row" href="#niveau">' + btnIcon(LEVELS.find((x) => x.key === levelOf(store.level))!.icon) + '<span>' + t('Uitleg: ') + '<b>' + levelName(levelOf(store.level)) + '</b> · ' + t('wissel in elke les') + '</span><span class="level-change">' + t('Wijzig') + '</span></a>' +
     '<section class="card stack path-now pad-' + now.key + '"><p class="kicker">' + t('Je pad nu') + '</p><div class="path-head">' + ring(np.share, progressLine(np), now.key) + '<span><b>' + now.title + '</b><small>' + progressLine(np) + '</small></span></div>' +
     nextUp(next.title) + '<div class="row">' + goOn(next.href, np.done || np.started ? t('Ga verder') : t('Begin')) + '<a class="btn" href="#pad-' + now.key + '">' + btnIcon('list') + t('Alle lessen') + '</a></div></section>' +
-    '<section class="stack"><h2>' + t('Alle paden') + '</h2>' + pathGroups('h3') + '</section>' +
+    routeSection('h2') + '<section class="stack"><h2>' + t('Alle paden') + '</h2>' + pathGroups('h3') + '</section>' +
     monthCard() +
     '<section class="stack"><h2>' + t('Oefenen en proberen') + '</h2><ul class="tiles">' +
     '<li><a href="#oefenen">' + uiIcon('leren') + '<span><b>' + t('Dagelijkse oefenronde') + '</b><small>' + dailyGoal() + '</small></span></a></li>' +
@@ -265,20 +267,20 @@ function pathParts(parts: [string, number][], needs: string): string {
 const speelTeaser = (): string => '<div class="card stack"><h3>' + t('Rekenspeelplaats') + '</h3><p>' + t('Zet twee getallen met lampjes en kies plus, min, keer of delen. Je ziet meteen het antwoord en hoe het tot stand komt.') + '</p><div class="row"><a class="btn" href="#reken-speelplaats">' + btnIcon('play') + t('Open de rekenspeelplaats') + '</a></div></div>';
 
 /** Het plaatje van een les in een padoverzicht: bouwles, kijkles of programmeerles. */
-function itemThumb(p: PathDef, item: PathItem): string {
+export function itemThumb(p: PathDef, item: PathItem): string {
   if (item.lesson) return buildThumb(item.lesson);
   if (p.code) { const L = codeSet(p.key).lessons.find((x) => x.slug === item.slug); if (L) return codeThumb(L, icon(item.chapter.icon)); }
   return kijkThumb(item.slug, icon(item.chapter.icon));
 }
 
 /** Duur, niveau en soort les in een rij van het leerpad: bouwlessen uit de les zelf, kijklessen uit kijkEstimate. */
-function rowBadges(l: PathItem): string {
+export function rowBadges(l: PathItem): string {
   if (l.lesson) return metaBadges(l.lesson);
   const k = kijkLesson(l.slug);
   return k ? screenBadges(...kijkEstimate(k)) : '';
 }
 /** Gemiddelde duur van een les in minuten, voor "ongeveer N uur" bovenaan het pad. */
-function itemMinutes(l: PathItem): number {
+export function itemMinutes(l: PathItem): number {
   const k = kijkLesson(l.slug), [min, max] = l.lesson ? l.lesson.estimate : k ? kijkEstimate(k) : [10, 10];
   return (min + max) / 2;
 }
@@ -293,6 +295,7 @@ export function renderPath(arg: string, selected?: number): void {
   if (key === 'rekenen') { location.replace('#hoofdstuk-' + REKEN_CHAPTER_ID); return; }
   const p = pathOf(key);
   if (!p) { location.replace('#leren'); return; }
+  enterRoute(undefined);
   const pr = pathProgress(C, store, p), back = '<a class="back" href="#leren">' + t('← Alle paden') + '</a>';
   if (!pr.total) {
     const after = p.after.map((slug) => C.lessons.find((l) => l.slug === slug)).filter((l): l is NonNullable<typeof l> => !!l);

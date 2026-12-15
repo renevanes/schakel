@@ -78,7 +78,7 @@ export const uitleg: Record<string, Uitleg> = {
     steps: [
       ['Dit draadje brengt stroom van de plus-rij naar de knop.', 'Zonder dit draadje komt er nooit stroom bij de knop, hoe hard je ook drukt.'],
       ['De knop (schakelaar) is een bruggetje dat dicht is zolang je drukt. Hij zit over de gleuf, want links en rechts zitten daar niet vast.', 'Zonder knop is het rondje altijd open. Steek je er een draadje voor in de plaats, dan brandt het lampje altijd en kun je niet seinen.'],
-      ['De stroomrem (weerstand) beschermt het lampje, net als in de vorige les.', 'Zonder stroomrem gaat het lampje stuk bij de eerste druk op de knop.'],
+      ['De stroomrem (weerstand) beschermt het lampje, net als bij Je eerste lampje.', 'Zonder stroomrem gaat het lampje stuk bij de eerste druk op de knop.'],
       ['Het lampje (LED) laat zien of er stroom loopt. De korte poot gaat rechtstreeks de min-rij in; dat scheelt een draadje.', 'Zonder lampje zie je niet of het rondje dicht is. Zit het andersom, dan blijft het uit.'],
       VOEDING,
     ],
@@ -109,7 +109,7 @@ export const uitleg: Record<string, Uitleg> = {
     },
     steps: [
       ['Het stroomdeurtje (transistor) zet straks het lampje aan en uit. Het draadje verbindt zijn onderste poot met min.', 'Zonder deurtje kan de sensor het lampje niet bedienen: de sensor laat zelf veel te weinig stroom door.'],
-      ['Het lampje (LED) met zijn stroomrem (weerstand), precies zoals in de vorige les.', 'Zonder stroomrem gaat het lampje stuk zodra het deurtje opengaat.'],
+      ['Het lampje (LED) met zijn stroomrem (weerstand), precies zoals bij Je eerste lampje.', 'Zonder stroomrem gaat het lampje stuk zodra het deurtje opengaat.'],
       ['De lichtsensor (LDR) remt minder als er licht op valt. Dan stroomt het stuurstroompje weg naar min en blijft het deurtje dicht.', 'Zonder sensor gaat al het stuurstroompje naar het deurtje. Het lampje brandt dan altijd, ook overdag.'],
       ['Deze heel grote stroomrem (weerstand) levert het stuurstroompje. Dat stroompje kiest: door de sensor naar min, of het deurtje in.', 'Zonder deze stroomrem is er geen stuurstroompje en blijft het lampje altijd uit, hoe donker het ook is.'],
       VOEDING,
@@ -443,7 +443,7 @@ export const uitleg: Record<string, Uitleg> = {
       learn: 'Deze poortwachter zegt ja als de twee ingangen verschillend zijn.',
     },
     steps: [
-      ['In dit blokje (chip) zitten vier poortwachters die kijken of twee ingangen van elkaar verschillen.', 'Met het blokje uit de vorige les brandt de lamp alleen als beide schakelaars aan staan. Dan kun je hem boven niet meer uitzetten.'],
+      ['In dit blokje (chip) zitten vier poortwachters die kijken of twee ingangen van elkaar verschillen.', 'Met het blokje uit Het geheime slot brandt de lamp alleen als beide schakelaars aan staan. Dan kun je hem boven niet meer uitzetten.'],
       BLOKJE_STROOM,
       ['Elk draadje is een schakelaar met twee standen: in de min-rij is uit, in de plus-rij is aan.', 'Een draadje dat loshangt geeft geen duidelijk ja of nee. De lamp gaat dan willekeurig aan en uit.'],
       ['De lamp (LED) op de uitgang, met een stroomrem (weerstand) die lamp en blokje beschermt.', 'Zonder stroomrem vraagt de lamp meer stroom dan het blokje mag leveren.'],
@@ -486,7 +486,7 @@ export const uitleg: Record<string, Uitleg> = {
       learn: 'Een rekenmachine is een rij optellers die elkaar doorgeven wat ze onthouden.',
     },
     steps: [
-      ['In dit blokje (chip) zitten vier optellers naast elkaar. Elke opteller telt twee bits op, zoals in de vorige les, en neemt ook mee wat zijn buurman onthield.', 'Zonder dit blokje zou je minstens vijf losse blokjes en tientallen draadjes nodig hebben.'],
+      ['In dit blokje (chip) zitten vier optellers naast elkaar. Elke opteller telt twee bits op, zoals bij Optellen met lampjes, en neemt ook mee wat zijn buurman onthield.', 'Zonder dit blokje zou je minstens vijf losse blokjes en tientallen draadjes nodig hebben.'],
       ['Het blokje krijgt stroom aan beide kanten. Het draadje op a14 zegt: er valt vooraf niets te onthouden.', 'Zonder het draadje op a14 telt de rekenmachine er soms zomaar 1 bij op.'],
       ['Vier draadjes vormen samen getal A. Elk draadje heeft een eigen waarde: 1, 2, 4 en 8.', 'Een draadje dat loshangt maakt van A een willekeurig getal.'],
       ['Vier draadjes vormen samen getal B, met dezelfde waarden.', 'Een draadje dat loshangt maakt van B een willekeurig getal.'],

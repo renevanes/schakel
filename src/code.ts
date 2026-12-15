@@ -9,7 +9,7 @@ import { artTeaser, mountArtTeaser } from './lesson-teaser';
 import { CAR, IMAGES, INPUT_PARTS, fillWifi, isEsp32, isMpy, isPico, PIN_SENSORS, ROBOT_SENSORS, type Kit, type PartKind, type Pin, type PinSensor, Runner, CodeError, SLOTS, type World, decodeProgram, emptyProgram, encodeProgram, toPython, type Expr, type ImageName, type Inputs, type Program, type Sensor, type Slot, type Stmt } from './code-core';
 import { type CodeInput, type CodeLessonDef } from './content/code-lessen';
 import { previewArt } from './code-preview';
-import { codeSet, findCodeLesson, lessonLabel } from './paths';
+import { codeSet, findCodeLesson, lessonHome, lessonLabel } from './paths';
 import { challengeOf, challengeSlug } from './content/uitdagingen';
 import { ROBOT_NOTE, ROBOT_WORLDS, robotWorld } from './content/robot-lessen';
 import { SENSOR_NOTE } from './content/sensor-lessen';
@@ -378,7 +378,7 @@ const CODE_PHASES: CodePhase[] = ['doel', 'uitleg', 'probeer', 'test', 'extra'];
 export function renderCodeLesson(slug: string): void {
   const found = findCodeLesson(slug);
   if (!found) { location.replace('#pad-programmeren'); return; }
-  const L = found.lesson, path = found.path, list = codeSet(path.key).lessons, home = '#pad-' + path.key;
+  const L = found.lesson, path = found.path, list = codeSet(path.key).lessons, home = lessonHome(C, L.slug, '#pad-' + path.key);
   const i = list.indexOf(L), next = list[i + 1];
   /* De volgende les volgt het pad (wens Rene, 14 dec 2026: aan het eind meteen door). */
   const after = nextLessonAfter(L.slug) ?? (next ? { href: '#code-' + next.slug, title: w(next.title), slug: next.slug } : undefined);
