@@ -4,16 +4,17 @@ import { nl } from '../src/content/nl';
 import { en } from '../src/content/en';
 import { DEVICES, MESSAGES, NET_CHAPTER_ID, NET_LESSONS, PACKET_START, PACKETS, ROUTE_PACKETS, SECRET, SECRET_SHIFT } from '../src/content/netwerk-lessen';
 import { currentPath, pathItems, pathOf } from '../src/paths';
-import { downloadSec, glasMs, satMs, WIRE_WORD, YEAR, bitsOf, fingerprint, guessSeconds, numberOf, powMod, shift } from '../src/netwerk-core';
+import { slotTijd, downloadSec, glasMs, satMs, WIRE_WORD, YEAR, bitsOf, fingerprint, guessSeconds, numberOf, powMod, shift } from '../src/netwerk-core';
 import { FACTORS, FACTOR_KINDS, FINGER_CHANGED, FINGER_ORIGINAL, KEY_MOD, KEY_OPEN, KEY_SECRET, KEY_TRY, PATCH_START, PATCH_STEPS } from '../src/content/beveiliging-lessen';
 import { CEL_KEUZES, CEL_MBIT, CEL_RONDES, DC_KEUZES, DC_RONDES, DOWNLOAD_KEUZES, DOWNLOAD_MBIT, DOWNLOAD_RONDES, KABEL_KEUZES, KABEL_RONDES, SAT_KEUZES, SAT_RONDES } from '../src/content/internet-lessen';
 import { PAD_VERHALEN } from '../src/content/pad-verhaal';
+import { DH_A, DH_B, DH_G, DH_KEUZES, DH_P, SLOT_CODE } from '../src/content/beveiliging-vak-lessen';
 const verhaal = (k: string): string[] => PAD_VERHALEN.find((v) => v.pad === k)!.lessons.map((l) => l.slug);
 
 describe('Netwerk en veiligheid', () => {
-  it('heeft eenendertig lessen met uitleg, een proefje en vragen, in het Nederlands en het Engels', () => {
-    expect(NET_LESSONS).toHaveLength(31);
-    expect(new Set(NET_LESSONS.map((l) => l.widget.w)).size).toBe(31);
+  it('heeft vierendertig lessen met uitleg, een proefje en vragen, in het Nederlands en het Engels', () => {
+    expect(NET_LESSONS).toHaveLength(34);
+    expect(new Set(NET_LESSONS.map((l) => l.widget.w)).size).toBe(34);
     const src = readFileSync('src/netwerk.ts', 'utf8');
     for (const l of NET_LESSONS) {
       expect(l.slug).toMatch(/^net-[a-z0-9-]+$/);
@@ -63,5 +64,17 @@ describe('Netwerk en veiligheid', () => {
     // Elk goed antwoord staat precies één keer tussen de keuzes.
     for (const [goed, keuzes] of [[DOWNLOAD_RONDES.map((r) => downloadSec(DOWNLOAD_MBIT, r.mbit)), DOWNLOAD_KEUZES], [KABEL_RONDES.map((r) => glasMs(r.km)), KABEL_KEUZES], [SAT_RONDES.map((r) => satMs(r.km)), SAT_KEUZES], [CEL_RONDES.map((n) => CEL_MBIT / n), CEL_KEUZES], [DC_RONDES.map((r) => r.goed), DC_KEUZES]] as const)
       for (const g of goed) expect(keuzes.filter((k) => k === g)).toHaveLength(1);
+  });
+  it('onder de motorkap rekent goed', () => {
+    /* Het lekkende slot duurt per goed cijfer vooraan langer; veilig vergelijken duurt altijd even lang. */
+    expect(SLOT_CODE).not.toContain('0');
+    expect(slotTijd(SLOT_CODE, '400')).toBeGreaterThan(slotTijd(SLOT_CODE, '500'));
+    expect(slotTijd(SLOT_CODE, '472')).toBeGreaterThan(slotTijd(SLOT_CODE, '470'));
+    expect(new Set([0, 4, 9].map((d) => slotTijd(SLOT_CODE, d + '00', true))).size).toBe(1);
+    /* Diffie-Hellman met kleine getallen: allebei dezelfde sleutel, en elke tussenstap staat tussen de keuzes. */
+    const A = powMod(DH_G, DH_A, DH_P), B = powMod(DH_G, DH_B, DH_P), k = powMod(B, DH_A, DH_P);
+    expect([A, B, k]).toEqual([8, 5, 4]);
+    expect(powMod(A, DH_B, DH_P)).toBe(k);
+    for (const v of [A, B, k]) expect(DH_KEUZES).toContain(v);
   });
 });

@@ -56,3 +56,11 @@ export const pariteit = (a: string, b: string): string => [...a].map((x, i) => (
 export const uitUren = (uren: number, pct: number, twee = false): number => Math.round(uren * ((100 - pct) / 100) ** (twee ? 2 : 1) * 1000) / 1000;
 /** Hoeveel servers je nodig hebt voor zoveel vragen per seconde, plus reserve. */
 export const serversNodig = (vragen: number, perServer: number, reserve = 0): number => Math.ceil(vragen / perServer) + reserve;
+
+/* Onder de motorkap */
+/** Hoe lang het slot over nee doet, in microseconden: 20 plus 8 per goed cijfer vooraan. Veilig vergelijken kijkt altijd alle cijfers na. */
+export const slotTijd = (code: string, gok: string, veilig = false): number => {
+  let n = 0;
+  if (veilig) n = code.length; else while (n < code.length && gok[n] === code[n]) n++;
+  return 20 + 8 * n;
+};

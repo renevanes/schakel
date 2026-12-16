@@ -143,9 +143,9 @@ export const LEER_ROUTES: LeerRoute[] = [
       },
       {
         id: 'vak', title: ['Onder de motorkap', 'Under the hood'], sub: ['Op Technisch niveau', 'At Technical level'],
-        vraag: ['Hoe reken je een geheimschrift uit, en hoe praten chips met elkaar?', 'How do you work out a cipher, and how do chips talk to each other?'],
-        eind: ['Je rekent met ANDERS (XOR) en weet welke signalen tussen chips af te luisteren zijn.', 'You calculate with XOR and know which signals between chips can be tapped.'],
-        lessen: [['vak-rekenen-met-poorten', 'vak'], ['vak-chips-die-met-elkaar-praten', 'vak']],
+        vraag: ['Hoe reken je een geheimschrift uit, en hoe lekt een geheim zonder dat iemand het breekt?', 'How do you work out a cipher, and how does a secret leak without anyone breaking it?'],
+        eind: ['Je rekent met ANDERS (XOR) en een sleutelafspraak, en weet hoe signalen, tijd en stroom een geheim kunnen verraden en hoe je een aanval in het logboek ziet.', 'You calculate with XOR and a key agreement, and know how signals, time and current can give a secret away and how you spot an attack in the log.'],
+        lessen: [['vak-rekenen-met-poorten', 'vak'], ['vak-chips-die-met-elkaar-praten', 'vak'], ['net-vak-wat-een-chip-verraadt', 'vak'], ['net-vak-sleutel-afspreken', 'vak'], ['net-vak-aanval-in-het-logboek', 'vak']],
       },
     ],
   },
