@@ -1,1 +1,0 @@
-Lessen met eigen proefjes laden hun onderdelen pas als je ze opent, zodat Schakel sneller start.
