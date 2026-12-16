@@ -627,7 +627,7 @@ export const theory: TheoryPart[] = [
         cards: [
           { h: 'Een nummer per letter', p: 'Voor een computer is een letter een getal. A is 65, B is 66, H is 72, een spatie is 32. Die lijst heet ASCII.' },
           { h: 'Een scherm met een eigen chipje', p: 'Het lettervenster heeft een chipje dat bij elk getal de letter tekent, en onthoudt waar de volgende letter komt.' },
-          { h: 'Letter of commando', p: 'Met RS hoog is het getal een letter. Met RS laag is het een commando voor het scherm: 12 zet het aan, 1 maakt het leeg, 192 springt naar de tweede regel.' },
+          { h: 'Letter of commando', p: 'Met RS hoog is het getal een letter. Met RS laag is het een commando: 12 zet het scherm aan, 1 maakt het leeg, 56 zet het op twee regels en 192 springt naar de tweede regel.' },
         ],
         quiz: [
           { q: 'Welke letter is 66?', opts: ['B', 'A', 'C', "D"], a: 0, why: 'A is 65, dus 66 is B.' },

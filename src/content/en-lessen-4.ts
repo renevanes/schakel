@@ -35,12 +35,14 @@ export const lessons4: Record<string, LessonText> = {
       ['Are clear and set of all four boxes on plus (a10, a13, a20, a23, j11, j14, j21 and j24)?', 'A loose leg clears or sets the box at random, and then the lights act strangely.'],
       ['Does the tick reach all four boxes: c12, b22, h13 and i23?', 'A box without a tick does not move along. Then its light stays put.'],
       ['Do the chain wires run from c14 to h12, from h15 to c21 and from c24 to h22?', 'Without the chain the next box gets nothing passed on.'],
+      ['Does one press on Tick sometimes move two places?', 'Then the button bounces: on one press it makes contact a few times very briefly, and every contact is a tick. Press firmly and calmly. If it keeps happening, use another button.'],
       HELP_POWER,
     ],
     deeper: [
       ['Who decides the tick?', 'Here you press Tick. In a real network sender and receiver agree a speed, or the sender sends its own tick along a second wire. That is called a clock wire.'],
       ['The other way round works too', 'A shift register can also load side by side and send one after another. That is how the sender turns a number into a row of bits for the wire.'],
       ['Why all ticks at once?', 'All boxes get the same tick and look at their neighbour at the same moment. So everything moves exactly one place, and not all the way through in one go.'],
+      ['For the real builder: the button bounces', 'A push button makes contact several times within a few thousandths of a second on one press. On screen one press is one tick, but on the breadboard your bit can then move two places. Real devices therefore wait until the button is still, with a brake, a bucket (capacitor) and a gate that only flips at a clear voltage. That is called debouncing.'],
     ],
   },
   'het-neuron-met-stroomremmen': {

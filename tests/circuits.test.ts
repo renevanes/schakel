@@ -49,6 +49,13 @@ describe('de controle zelf', () => {
     const broken = { ...good, steps: good.steps.map((s) => ({ ...s, add: s.add.filter((p) => !(p.t === 'wire' && p.from === 'a16')) })) };
     expect(checkCircuit(broken).join(' ')).toContain('geen voeding');
   });
+  it('ziet dat een vergelijker zonder stroomrem naar plus geen hoog kan maken', () => {
+    const good = les('Het neuron met stroomremmen');
+    expect(checkCircuit(good)).toEqual([]);
+    /* De LM393 trekt zijn uitgang alleen naar min. Zonder de 1k naar plus zweeft de uitgang als hij ja zegt. */
+    const broken = { ...good, steps: good.steps.map((s) => ({ ...s, add: s.add.filter((p) => !(p.t === 'res' && p.ohm === 1000)) })) };
+    expect(checkCircuit(broken).join(' ')).toContain('LED D1 wijkt af');
+  });
   it('vindt twee pootjes in hetzelfde gat', () => {
     const good = les('Je eerste lampje');
     const broken = { ...good, steps: [...good.steps, { text: '', add: [{ t: 'wire' as const, from: 'c5', to: 'L-' }] }] };
