@@ -1,5 +1,14 @@
 [
   {
+    "version": "0.268",
+    "date": "2026-12-16",
+    "changes": [
+      "Bij Het berichtje over de draad staat uitgelegd wat je doet als de knop Tik stuitert.",
+      "Het lettervenster laat de tweede regel pas zien na commando 56, net als een echt scherm.",
+      "Het proefbord doet nu wat de echte chips doen: de 74HC161 geeft RCO, de 74HC4017 geeft CO, de LM393 heeft een stroomrem naar plus nodig en de 74HC74 met PRE en CLR allebei laag maakt beide uitgangen hoog."
+    ]
+  },
+  {
     "version": "0.267",
     "date": "2026-12-16",
     "changes": [

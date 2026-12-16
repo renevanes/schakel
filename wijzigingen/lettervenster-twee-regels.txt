@@ -1,1 +1,0 @@
-Het lettervenster laat de tweede regel pas zien na commando 56, net als een echt scherm.

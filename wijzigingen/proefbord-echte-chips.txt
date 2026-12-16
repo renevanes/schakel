@@ -1,1 +1,0 @@
-Het proefbord doet nu wat de echte chips doen: de 74HC161 geeft RCO, de 74HC4017 geeft CO, de LM393 heeft een stroomrem naar plus nodig en de 74HC74 met PRE en CLR allebei laag maakt beide uitgangen hoog.
