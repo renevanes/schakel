@@ -218,6 +218,8 @@ export const ui: Record<string, string> = {
   "Uitstapje": "Side trip",
   "Dieper": "Go deeper",
   "Komt ook voor in": "Also appears in",
+  "Nieuwe woorden in je route": "New words in your route",
+  "Tik een woord aan voor de uitleg.": "Tap a word for its explanation.",
   "Cel eraf": "Remove a cell",
   "Eraf": "Remove",
   "Cel erbij": "Add a cell",

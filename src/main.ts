@@ -74,7 +74,7 @@ import { proefCard } from './proberen';
 import { diagramDelen, diagramDoos, diagramFor, diagramLegend, diagramSvg, groupLegend } from './poorten';
 import { lampOrder, proefDone, proefHints, proevenFor, stepState } from './proberen-core';
 import { levelFor, lessonGuide, $, C, LED_CSS, VERSION, install, uiIcon, lessonById, linkTerms, partRow, rich, save, store, view } from './shared';
-import { lessonTermsSheet, newChipNote, noteBox, notesBar, priorKnowledge, renderGlossary, renderSearch, renderTerm, showTermHits, termSheet } from './begrippen';
+import { lessonTermsSheet, newChipNote, noteBox, notesBar, priorKnowledge, routeTermsNote, renderGlossary, renderSearch, renderTerm, showTermHits, termSheet } from './begrippen';
 import { lang, setLang, t } from './i18n';
 import { icon, nameLinks, watchIcons } from './icons';
 import { ookIn, terugBalk } from './uitstapjes';
@@ -381,7 +381,7 @@ function renderLesson(id: number, work?: 'real' | 'digital'): void {
             (L.own ? '<span class="pill own">' + t('Je bouwt hier zelf wat er in een chip zit') + '</span>' : '') + (store.done[L.slug] ? '<span class="pill ok">' + t('Klaar') + '</span>' : '') + levelPill(level),
           technical: level === 'ontdekker' ? '' : '<p class="tech-name">' + L.tech + '</p>',
           media: hero,
-          options: (computer ? '' : metaBadges(L, true)) + newChipNote(L) + priorKnowledge(L) + buildChoice(L) +
+          options: (computer ? '' : metaBadges(L, true)) + newChipNote(L) + routeTermsNote(L.slug) + priorKnowledge(L) + buildChoice(L) +
             (tour ? '<p class="cover-all-parts">' + icon('cart') + '<span>' + t('Heb je al ervaring en wil je alles in één keer zien of bestellen?') + ' <a href="#spullen-' + path.key + '">' + t('Alle spullen voor dit pad') + '</a></span></p>' : '') +
             (L.parts.length && built && !tour ? '<details class="cover-parts cover-fold"><summary>' + icon('parts') + '<span><b>' + t('Dit heb je nodig') + '</b><small>' + partsLine(L) + '</small></span></summary>' + benchList(L, true) + '<button class="link" type="button" data-order>' + icon('cart') + t('Zet op mijn bestellijst') + '</button></details>' : ''),
           pace: theoryItems.length && !canResume ? paceChoice(pace(), built && !tour ? t('Meteen bouwen') : t('Meteen proberen')) : '',

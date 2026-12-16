@@ -105,3 +105,29 @@ export function termSpots(content: Content, modules: TheoryModule[], lang: Lang,
   }
   return { home, all };
 }
+
+/** Per les de begrippen in de gewone tekst (niet alleen in Met vakwoorden of Technisch). */
+export function lessonTerms(spots: TermSpots): Map<string, string[]> {
+  const out = new Map<string, string[]>();
+  for (const [id, list] of spots.all) for (const S of list) if (!S.level) out.set(S.slug, [...(out.get(S.slug) ?? []), id]);
+  return out;
+}
+
+/**
+ * Een route haalt lessen uit verschillende paden. Een begrip kan dan in de route voorkomen voordat de route de les
+ * met zijn uitleg heeft gehad, of die les zit er helemaal niet in. Deze begrippen zijn in deze les nieuw voor wie de
+ * route volgt: ze kwamen in geen eerdere les van de route voor, en hun uitleg staat niet in een eerdere les van de route.
+ * Het voorblad zet ze als knopjes neer, zodat je de uitleg leest voordat je begint.
+ */
+/** Zoveel nieuwe woorden passen op het voorblad; tests/leerroutes.test.ts bewaakt dat er nooit meer zijn. */
+export const ROUTE_TERMS_MAX = 12;
+export function routeNewTerms(spots: TermSpots, terms: Map<string, string[]>, slugs: string[], slug: string): string[] {
+  const at = slugs.indexOf(slug);
+  if (at < 0) return [];
+  const before = new Set(slugs.slice(0, at).flatMap((s) => terms.get(s) ?? []));
+  return (terms.get(slug) ?? []).filter((id) => {
+    if (before.has(id) || /^r\d/.test(id)) return false;
+    const home = spots.home.get(id)?.slug;
+    return home !== slug && !slugs.slice(0, at).includes(home ?? '');
+  });
+}

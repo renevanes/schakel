@@ -331,6 +331,8 @@ function activeRoute(c: Content, slug: string): { route: LeerRoute; list: RouteI
   const list = routeItems(c, route, ctx!.maat);
   return list.some((x) => x.slug === slug) ? { route, list } : undefined;
 }
+/** De lessen van de route waar je in zit, als deze les erin staat: voor de woorden die in de route nieuw zijn. */
+export const activeRouteSlugs = (c: Content, slug: string): string[] | undefined => activeRoute(c, slug)?.list.map((x) => x.slug);
 /** Waar de knop Terug in een les heen gaat: naar je route als de les erin staat, anders naar het pad. */
 export function lessonHome(c: Content, slug: string, fallback: string): string {
   const ctx = routeContext();
