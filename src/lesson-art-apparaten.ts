@@ -179,7 +179,7 @@ export const APPARATEN_ART: Record<string, Art[]> = {
       blok(19, 42, 55, '5 V') + arrow(78, 55, 160, 55) + tx(120, 45, '−0.5 V', 'mid tiny') + blok(166, 42, 55, '4.5 V')],
   ],
   'app-lading-als-buffer': [
-    [['Bij een korte onderbreking voedt het laadvat de chip.', 'During a brief interruption the capacitor powers the chip.'],
+    [['Bij een korte onderbreking voedt het emmertje de chip.', 'During a brief interruption the capacitor powers the chip.'],
       blok(15, 44, 52, L('Bron', 'Source'), 'paper') + '<path d="M67 58H87M87 58l16 -10M110 58h12" class="w"/>' + blok(123, 44, 42, 'C') + arrow(166, 57, 178, 57) + blok(181, 44, 42, 'Chip')],
     [['Bij dezelfde piek zakt 400 µF minder ver dan 100 µF.', 'At the same peak, 400 µF drops less than 100 µF.'],
       '<path d="M20 88H220M20 88V22" class="w"/><path d="M21 30 H90 L215 47" class="sig"/><path d="M21 30 H90 L215 80" class="sig dash"/>' + tx(209, 42, '400 µF', 'right tiny') + tx(209, 75, '100 µF', 'right tiny')],
