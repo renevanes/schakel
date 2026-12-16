@@ -55,7 +55,7 @@ export const GESCHIEDENIS_ART: Record<string, Art[]> = {
     [['Dezelfde afstand tussen de tikken, maar langer herhaald.', 'Same spacing between the pulses, repeated for longer.'],wire('M20 50h20V30h6v20h26V30h6v20h26V30h6v20h110 M20 96h20V76h6v20h26V76h6v20h26V76h6v20h26V76h6v20h26V76h6v20h26V76h6v20h20','thick')],
   ],
   'geschiedenis-rekenen-met-golven': [
-    [['Een spoel en een laadvat vormen de elektrische kern.', 'A coil and a capacitor form the electrical core.'],wire('M45 85V26H195v59H132m-24 0H45m63-14v28m24-28v28','thick')+Array.from({length:5},(_,i)=>'<ellipse cx="'+(100+i*9)+'" cy="26" rx="5" ry="11" class="coil"/>').join('')],
+    [['Een spoel en een emmertje vormen de elektrische kern.', 'A coil and a capacitor form the electrical core.'],wire('M45 85V26H195v59H132m-24 0H45m63-14v28m24-28v28','thick')+Array.from({length:5},(_,i)=>'<ellipse cx="'+(100+i*9)+'" cy="26" rx="5" ry="11" class="coil"/>').join('')],
     [['De toppen van de ene golf vallen tegen de dalen van de andere.', 'The peaks of one wave line up with the troughs of the other.'],wire('M20 37q24-35 48 0t48 0t48 0t48 0 M20 85q24 35 48 0t48 0t48 0t48 0','thick')],
     [['Twee stemmen winnen van één.', 'Two votes beat one.'],table(37,34,[['1','1','0','→','1']],33,37)],
     [['Met een vaste nul winnen de andere twee alleen samen.', 'With a fixed zero, only two ones can win.'],table(47,20,[['A','B','0','EN'],['1','0','0','0'],['0','1','0','0'],['1','1','0','1']],37,21)],

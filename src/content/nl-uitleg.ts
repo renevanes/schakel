@@ -446,7 +446,7 @@ export const uitleg: Record<string, Uitleg> = {
       ['In dit blokje (chip) zitten vier poortwachters die kijken of twee ingangen van elkaar verschillen.', 'Met het blokje uit Het geheime slot brandt de lamp alleen als beide schakelaars aan staan. Dan kun je hem boven niet meer uitzetten.'],
       BLOKJE_STROOM,
       ['Elk draadje is een schakelaar met twee standen: in de min-rij is uit, in de plus-rij is aan.', 'Een draadje dat loshangt geeft geen duidelijk ja of nee. De lamp gaat dan willekeurig aan en uit.'],
-      ['De lamp (LED) op de uitgang, met een stroomrem (weerstand) die lamp en blokje beschermt.', 'Zonder stroomrem vraagt de lamp meer stroom dan het blokje mag leveren.'],
+      ['Het lampje (LED) op de uitgang, met een stroomrem (weerstand) die lamp en blokje beschermt.', 'Zonder stroomrem vraagt de lamp meer stroom dan het blokje mag leveren.'],
       LOS,
       VOEDING,
     ],
