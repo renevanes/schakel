@@ -63,7 +63,7 @@ export function dailyCards(cards: Card[], log: PracticeLog, today: number): Card
 
 export function recordAnswer(previous: PracticeMark | undefined, today:number, correct:boolean): PracticeMark {
   const streak = correct ? (previous?.correct && previous.day===today ? previous.streak : (previous?.streak??0)+1) : 0;
-  const interval=[1,3,7,14][Math.min(3,Math.max(0,streak-1))];
+  const interval=[1,3,7,14,30][Math.min(4,Math.max(0,streak-1))];
   return {day:today,correct,streak,due:correct ? today+interval : today,lastWin:correct ? today : previous?.lastWin};
 }
 export const dailyWins=(log:PracticeLog,today:number)=>Object.values(log).filter(m=>m.lastWin===today).length;
