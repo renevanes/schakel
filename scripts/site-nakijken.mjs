@@ -14,6 +14,7 @@ const snel = process.argv.includes('--snel');
 const toegestaan = [/^https?:\/\/(localhost|127\.0\.0\.1)(:\d+)?\//, /^data:/, /^blob:/];
 // Afgesproken uitzonderingen (AGENTS.md): de eigen chatserver, Cloudflare Web Analytics, giscus na een tik, en het account (Firebase).
 const uitzondering = /(^|\.)(schakel-maatje\.rene-van-es\.workers\.dev|cloudflareinsights\.com|giscus\.app|googleapis\.com|gstatic\.com|firebaseapp\.com)$/;
+const uitzonderingInTekst = /schakel-maatje\.rene-van-es\.workers\.dev|cloudflareinsights\.com|giscus\.app|googleapis\.com|gstatic\.com|firebaseapp\.com/;
 
 function hashVan(map) {
   if (!existsSync(map)) return [];
@@ -37,7 +38,8 @@ async function bekijk(context, hash, breed) {
   const page = await context.newPage();
   await page.setViewportSize({ width: breed, height: 800 });
   const meldingen = [];
-  page.on('console', (m) => { if (m.type() === 'error' && !uitzondering.test(m.location().url ? new URL(m.location().url).host : '')) meldingen.push(m.text()); });
+  // Meldingen over de afgesproken uitzonderingen tellen niet: de chatserver laat bijvoorbeeld alleen de echte site toe, niet localhost.
+  page.on('console', (m) => { if (m.type() === 'error' && !uitzondering.test(m.location().url ? new URL(m.location().url).host : '') && !uitzonderingInTekst.test(m.text())) meldingen.push(m.text()); });
   page.on('requestfailed', (r) => { if (toegestaan.slice(0, 1).some((re) => re.test(r.url()))) meldingen.push('kan ' + r.url() + ' niet laden'); });
   page.on('pageerror', (e) => meldingen.push(String(e)));
   page.on('request', (r) => { const u = r.url(); if (!toegestaan.some((re) => re.test(u)) && !uitzondering.test(new URL(u).host)) buiten.add(new URL(u).host + ' (' + hash + ')'); });
