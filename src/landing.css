@@ -1,13 +1,6 @@
 .landing-hero {background:var(--surface);border:1px solid var(--line);border-radius:20px;overflow:hidden}
 .landing-hero>.stack {padding:clamp(18px,4vw,36px)}
 .landing-hero h1 {font-size:clamp(32px,6.5vw,51px);line-height:1.04;max-width:16ch}
-.landing-kicker {color:var(--brand);font-weight:bold}
-.landing-bench {margin:0;padding:16px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:center;gap:14px;background:#103d47;color:#fff;background-image:radial-gradient(#35616b 1px,transparent 1px);background-size:12px 12px}
-#lamp-preview {height:155px;min-width:0}
-.landing-bench figcaption {display:grid;gap:7px;justify-items:start;font-size:15px}
-.landing-bench figcaption b {font:700 21px var(--display)}
-.landing-bench .btn {color:#14343c;background:#e6f4f3}
-.landing-bench .btn[aria-pressed=true] {background:#ffe5a0}
 .project-picture {width:66px;flex-shrink:0}
 .project-picture svg {display:block;width:100%;height:auto}
 .finished-design {display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);margin:0;border-radius:16px;overflow:hidden;background:#103d47;color:#fff}
@@ -58,24 +51,87 @@
 .route small{font-size:12px;line-height:1.25;opacity:.85}
 .route p{margin:0;font-size:15px;opacity:.92}
 
-/* ---------- Startpagina (9 dec 2026): een brede kop, de vijf paden als kaarten, zo werkt het ---------- */
+/* Start: een korte uitnodiging en een direct werkende seinlamp. */
 @media (min-width: 760px) { main.broad, body:has(main.broad) .top { max-width: 1120px; } }
 .more-head { font-size: 18px; margin: 10px 0 0; color: var(--muted); }
-.hero2 { display: grid; gap: 18px; background: var(--surface); border: 1px solid var(--line); border-radius: 22px; padding: clamp(18px, 4vw, 40px); overflow: hidden;
-  background-image: radial-gradient(circle at 100% 0, color-mix(in srgb, var(--pad-sensoren) 12%, transparent) 0 180px, transparent 181px), radial-gradient(circle at 0 100%, color-mix(in srgb, var(--pad-programmeren) 10%, transparent) 0 160px, transparent 161px); }
-.hero2 h1 { font-size: clamp(32px, 6vw, 56px); line-height: 1.04; margin: 0; max-width: 15ch; }
-.hero2-lead { font-size: clamp(17px, 2.2vw, 20px); color: var(--ink); max-width: 46ch; margin: 0; }
-.hero2-cta .btn { flex: 1 1 200px; }
-.facts { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; }
-.facts li { display: inline-flex; align-items: center; gap: 6px; padding: 6px 12px; border-radius: 99px; background: var(--bg); border: 1px solid var(--line); font-size: 14px; font-weight: 600; }
-.facts .ic { width: 18px; height: 18px; color: var(--brand); }
-.hero2-try { border-radius: 18px; position: relative; padding-top: 40px; }
-.try-label { position: absolute; top: 12px; left: 16px; margin: 0; font: 700 13px var(--display); letter-spacing: .06em; text-transform: uppercase; color: #ffd36b; }
-@media (min-width: 900px) {
-  .hero2 { grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); align-items: center; gap: 32px; }
-  .hero2-try { grid-template-columns: 1fr; }
-  .hero2-try #lamp-preview { height: 220px; }
+.hero2 { display: grid; gap: 18px; background: var(--surface); border: 1px solid var(--line); border-radius: 22px; padding: clamp(14px, 3vw, 32px); }
+.hero2 h1 { font-size: clamp(2.15rem, 5vw, 3.6rem); line-height: 1.02; max-width: 15ch; letter-spacing: -.022em; }
+.hero2-lead { font-size: clamp(1.05rem, 1.7vw, 1.25rem); max-width: 44ch; line-height: 1.4; }
+.hero2-cta { align-items: center; gap: 8px; }
+.hero2-cta a { display: inline-flex; gap: 5px; align-items: center; justify-content: center; font-weight: 700; min-height: 44px; padding: 0 6px; text-underline-offset: 3px; }
+.hero2 .facts { gap: 4px 14px; }
+.hero2 .facts li { display: flex; align-items: center; gap: 4px; padding: 0; border: 0; background: none; font-size: .9rem; font-weight: 400; }
+.hero2 .facts .ic { width: 16px; height: 16px; color: var(--ok); stroke-width: 3; }
+.landing-bench { margin: 0; padding: 10px 16px 16px; display: grid; gap: 6px; border-radius: 16px; color: #fff;
+  background: #103d47 radial-gradient(#30606a 1px, transparent 1px) center / 14px 14px; }
+.signal-top, .landing-bench figcaption { display: flex; align-items: center; justify-content: space-between; gap: 6px; flex-wrap: wrap; }
+.signal-top a, .signal-top button { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; padding: 0; border: 0; color: inherit; background: transparent; text-decoration: none; }
+.signal-top a { font: 700 1.25rem var(--display); }
+.signal-top button { color: #d3edef; font-size: .9375rem; }
+.signal-top :is(a, button):hover { text-decoration: underline; text-underline-offset: 4px; }
+#lamp-preview { display: grid; place-items: center; height: clamp(130px, 29vw, 180px); }
+.signal, .signal-label, #lamp-plan { width: 100%; height: 100%; min-height: 0; }
+.signal-label { display: grid; cursor: pointer; }
+.signal-rays { opacity: 0; }
+.is-lit .signal-rays { opacity: 1; }
+.is-lit .signal-lens { fill: #baff76; }
+.is-lit .signal-key { transform: translateY(9px); }
+@media (prefers-reduced-motion: no-preference) {
+  .signal-key { transition: transform .12s; }
+  .signal-rays { transition: opacity .15s; }
 }
+.landing-bench #lamp-switch { flex: 0 1 auto; background: #ffcd55; border-color: #ffcd55; color: #14202b; }
+#lamp-result { font-weight: 700; font-size: 1rem; }
+#lamp-switch[aria-pressed=true] + #lamp-result { color: #caff90; }
+@media (min-width: 760px) {
+  .hero2 { grid-template-columns: minmax(0, 1.17fr) minmax(0, 1fr); align-items: center; gap: clamp(18px, 3vw, 36px); }
+  .hero2-text { gap: 16px; }
+}
+@media (max-width: 959px) {
+  .hero2-cta .btn, .hero2-cta a { font-size: .95rem; padding-inline: 9px; }
+  .hero2 .facts { column-gap: 9px; }
+  .hero2 .facts li { font-size: .85rem; }
+  .landing-bench { padding: 6px 12px 12px; }
+  .landing-bench #lamp-switch { font-size: .95rem; padding-inline: 9px; }
+  .signal-top a { font-size: 1.08rem; }
+  #lamp-result, .signal-top button { font-size: .88rem; }
+}
+.hero-short { display: none; }
+@media (max-width: 480px), (min-width: 760px) and (max-width: 990px) {
+  .hero2 { gap: 12px; }
+  .hero2-text { gap: 9px; }
+  .hero2-cta { justify-content: center; gap: 5px; }
+  .hero2-cta a, .hero2-cta .btn { flex: 1 1 auto; font-size: .9rem; padding-inline: 5px; }
+  .hero2-cta .ic { width: 16px; }
+  .hero2-cta a { gap: 2px; }
+  .hero2-cta .hero-long { display: none; }
+  .hero2-cta .hero-short { display: inline; }
+  .signal-top a { font-size: 1rem; }
+  .signal-top :is(a, button) { gap: 4px; }
+  .signal-top .ic { width: 16px; }
+  #lamp-preview { height: clamp(110px, 30vw, 165px); }
+  .hero2 .landing-bench { gap: 2px; }
+  .landing-bench #lamp-switch { font-size: .9rem; }
+  .landing-bench #lamp-switch .ic { margin-right: 4px; width: 16px; }
+  .hero2 .facts { justify-content: center; gap: 4px 8px; }
+  .hero2 .facts li { gap: 2px; font-size: .81rem; }
+  .hero2 .facts .ic { width: 13px; }
+  .hero2-try { margin: 0 -7px -7px; }
+  .hero2-cta .btn .ic { margin-right: 4px; width: 17px; }
+}
+@media (min-width: 760px) and (max-width: 990px) {
+  .hero2 .hero2-cta .btn { flex: 1 1 auto; }
+}
+@media (max-width: 355px) {
+  .hero2 { padding: 12px; }
+  .hero2 .facts .ic { display: none; }
+  .hero2 .facts { gap: 3px 7px; }
+  .hero2 .facts li + li::before { content: "·"; margin-right: 5px; }
+  .hero2-cta a, .hero2-cta .btn { padding-inline: 4px; font-size: .85rem; }
+  .hero2 .landing-bench { padding-inline: 9px; }
+  .signal-top button, #lamp-result { font-size: .85rem; }
+}
+#paden, #vragen { scroll-margin-block-start: 60px; }
 .sec-title { font-size: clamp(24px, 3.4vw, 32px); margin: 8px 0 0; }
 .sec-lead { margin: 0; color: var(--muted); max-width: 62ch; }
 .welcome { border-left: 6px solid var(--pad); }
@@ -114,22 +170,77 @@
 .ticks li { padding-left: 26px; position: relative; margin: 6px 0; }
 .ticks li::before { content: "✓"; position: absolute; left: 0; color: var(--ok); font-weight: 700; }
 .ticks { list-style: none; padding: 0; }
-/* Begin bij een vraag: tegels met de vraag en het pad. Op een telefoon veeg je erdoor, op een groot scherm staan ze in een raster. */
-.start-qs { list-style: none; margin: 0; padding: 0 0 4px; display: grid; gap: 10px; grid-auto-flow: column; grid-auto-columns: min(78%, 260px); overflow-x: auto; scroll-snap-type: x mandatory; }
-.start-qs li { scroll-snap-align: start; }
-.start-q { display: flex; gap: 10px; align-items: flex-start; height: 100%; padding: 14px; border-radius: 14px; background: var(--surface); border: 1px solid var(--line); border-left: 5px solid var(--pad); text-decoration: none; color: var(--ink); }
-.start-q:hover, .start-q:focus-visible { box-shadow: 0 6px 16px #0002; }
-.start-q .ic { flex: none; width: 24px; height: 24px; color: var(--pad); }
-.start-q b { display: block; font: 700 16px/1.3 var(--display); }
-.start-q small { display: block; margin-top: 4px; color: var(--muted); font-size: 14px; }
-@media (min-width: 760px) { .start-qs { grid-auto-flow: row; grid-auto-columns: auto; grid-template-columns: repeat(4, 1fr); overflow: visible; } }
+/* Een rij van één tot vier vragen. Vegen en de knoppen gebruiken dezelfde lijst met leslinks. */
+.sq-head, .sq-controls, .sq-controls button, .sq-foot { display: flex; align-items: center; }
+.sq-head { flex-wrap: wrap; gap: 10px; justify-content: space-between; }
+.sq-head h2 { margin: 0 0 4px; }
+.sq-controls { gap: 8px; font-size: .94rem; }
+.sq-controls button { gap: 5px; min-height: 44px; padding: 6px 12px; border-radius: 12px; border: 1px solid var(--line); background: var(--surface); font-weight: 700; color: var(--brand); }
+.sq-controls button[aria-disabled=true] { color: var(--muted); background: transparent; cursor: default; }
+.sq-controls button[aria-disabled=false]:hover { border-color: currentColor; }
+#sq-count { min-width: 10ch; color: var(--muted); text-align: center; font-variant-numeric: tabular-nums; }
+.start-qs { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; grid-auto-flow: column; grid-auto-columns: 100%; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; }
+.start-qs::-webkit-scrollbar { display: none; }
+.start-qs li { scroll-snap-align: start; min-width: 0; }
+.start-q { display: flex; flex-direction: column; height: 100%; border-radius: 16px; background: var(--surface); border: 1px solid var(--line); text-decoration: none; color: var(--ink); overflow: hidden; }
+.start-q:focus-visible { outline-offset: -4px; }
+.start-q:is(:hover, :focus-visible) { border-color: var(--pad); }
+.sq-picture { display: grid; place-items: center; padding: 6px; background: color-mix(in srgb, var(--pad) 14%, var(--surface)); }
+.sq-art { display: block; width: 100%; height: 112px; }
+.sq-copy { display: flex; flex-direction: column; flex: 1; gap: 6px; padding: 12px 16px; }
+.sq-copy small { color: color-mix(in srgb, var(--pad) 80%, var(--ink)); font-size: .9rem; font-weight: 700; }
+.sq-copy b { font: 700 1.16rem/1.2 var(--display); overflow-wrap: anywhere; }
+.sq-foot { gap: 6px; margin-top: auto; font-size: .9rem; color: var(--muted); }
+.sq-foot .sq-go { width: 32px; height: 32px; padding: 6px; margin-left: auto; border-radius: 50%; color: var(--pad); background: color-mix(in srgb, var(--pad) 12%, var(--surface)); }
+.start-q:is(:hover, :focus-visible) .sq-go { background: var(--pad); color: var(--surface); }
+@media (max-width: 759px) {
+  .hero2 + #vragen { margin-top: 6px; }
+  .sq-controls { width: 100%; justify-content: space-between; gap: 4px; flex-wrap: wrap; order: 2; font-size: min(.94rem, 16px); }
+  .sq-head { display: contents; }
+  .sq-head .sec-lead { display: none; }
+  .sq-head h2 { margin: 0; }
+  .sq-art { height: 100px; }
+  .sq-controls button { padding: 6px 8px; }
+  #sq-count { min-width: 0; }
+}
+@media (min-width: 500px) { .start-qs { grid-auto-columns: calc((100% - 12px) / 2); } }
+@media (min-width: 760px) { .start-qs { grid-auto-columns: calc((100% - 24px) / 3); } }
+@media (min-width: 1000px) { .start-qs { grid-auto-columns: calc((100% - 36px) / 4); } }
+
+/* Geen automatische wisseling van kaart. De beweging stopt vanzelf binnen twee seconden. */
+@media (prefers-reduced-motion: no-preference) {
+  :root:not([data-motion="reduce"]) .sq-visible .sq-art [class] {
+    animation: var(--sq-action) 1.2s ease-in-out;
+    transform-box: fill-box; transform-origin: center;
+  }
+  .sq-dot { --sq-action: sq-dot; }
+  .sq-send { --sq-action: sq-send; }
+  .sq-drive { --sq-action: sq-drive; }
+  .sq-beat { --sq-action: sq-beat; }
+  .sq-waves { --sq-action: sq-waves; }
+  .sq-drip { --sq-action: sq-drip; }
+  .sq-fan { --sq-action: sq-fan; }
+  .sq-wave { --sq-action: sq-wave; }
+  .sq-slide { --sq-action: sq-slide; }
+  .sq-progress { --sq-action: sq-progress; }
+}
+@keyframes sq-dot { 25%, 65% { opacity: .25; } 45% { opacity: 1; transform: translateY(-2px); } }
+@keyframes sq-send { 0% { transform: translateX(-27px); } 60% { transform: translateX(26px); } 75% { transform: translateX(32px); opacity: 0; } 76% { transform: none; opacity: 0; } }
+@keyframes sq-drive { 0% { transform: translateX(-14px); } 70% { transform: translateX(13px); } }
+@keyframes sq-beat { 20%, 55%, 85% { transform: scale(1.35); } 40%, 70% { transform: scale(.85); } }
+@keyframes sq-waves { 25%, 60%, 90% { transform: scale(1.14); opacity: .25; } 45%, 75% { transform: none; opacity: 1; } }
+@keyframes sq-drip { 0% { transform: translateY(-10px); } 80% { transform: translateY(24px); opacity: 0; } }
+@keyframes sq-fan { to { transform: rotate(360deg); } }
+@keyframes sq-wave { 25%, 75% { transform: scaleY(.35); } 50% { transform: scaleY(1.25); } }
+@keyframes sq-slide { 35%, 65% { transform: translateX(-42px); } }
+@keyframes sq-progress { from { transform: translateX(-22px) scaleX(.1); } }
 /* De twee hoofdroutes staan groter dan de andere paden. */
 .main-routes { grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr)); }
 .main-routes .path-card-body b { font-size: 24px; }
 .more-title { margin: 18px 0 0; font: 700 20px/1.2 var(--display); }
 .more-paths { grid-template-columns: repeat(auto-fill, minmax(min(100%, 220px), 1fr)); }
 .more-paths .path-card-body b { font-size: 18px; }
-/* Op een telefoon staan plaatje en tekst naast elkaar, zodat je de vijf paden snel overziet. */
+/* Op een telefoon staan plaatje en tekst naast elkaar, zodat je de paden snel overziet. */
 @media (max-width: 560px) {
   .path-card { flex-direction: row; }
   .path-card-art { width: 38%; flex: none; display: flex; align-items: center; padding: 6px; border-bottom: 0; border-right: 4px solid var(--pad); }
@@ -143,6 +254,42 @@
   .main-routes .path-card-art { width: auto; display: block; padding: 8px 12px 0; border-right: 0; border-bottom: 4px solid var(--pad); }
   .main-routes .path-card-art .path-art { max-height: 140px; }
   .main-routes .path-card-body b { font-size: 21px; }
+}
+/* Op Start blijven de twee hoofdroutes groot. De andere onderwerpen en themaroutes passen in een kort overzicht. */
+#paden .main-routes .path-art { max-height: 138px; }
+#paden .more-paths { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+#paden .more-paths .path-card { flex-direction: column; border-radius: 14px; }
+#paden .more-paths .path-card-art { width: auto; padding: 4px; border: 0; }
+#paden .more-paths .path-art { height: 74px; }
+#paden .more-paths .path-card-body { padding: 10px; }
+#paden .more-paths .path-card-body b { font-size: 1.02rem; overflow-wrap: anywhere; }
+#paden .more-paths .path-card-body small, #paden .more-paths .path-card-go { display: none; }
+#paden .more-paths .path-card-meta { padding-top: 2px; font-size: .85rem; gap: 5px; flex-wrap: wrap; }
+.compact-routes { grid-template-columns: 1fr; gap: 10px; }
+.compact-routes .path-card { flex-direction: row; align-items: center; padding: 12px; gap: 12px; }
+.compact-routes .path-card-art { flex: none; display: grid; place-items: center; border: 0; width: 44px; height: 44px; border-radius: 12px; padding: 4px; }
+.compact-routes .path-card-art :is(.ic,.icon) { width: 30px; height: 30px; stroke: var(--pad); }
+.compact-routes .path-card-body { min-width: 0; padding: 0; }
+.compact-routes .path-card-body b { font-size: 1.08rem; overflow-wrap: anywhere; }
+.compact-routes .path-card-meta { padding-top: 3px; flex-wrap: wrap; }
+.compact-routes .path-card-go { width: 26px; height: 26px; right: 12px; top: 12px; }
+@media (max-width: 1049px) {
+  .compact-routes .path-card-go { display: none; }
+}
+@media (min-width: 680px) {
+  #paden .more-paths { grid-template-columns: repeat(4, minmax(0,1fr)); }
+  .compact-routes { grid-template-columns: repeat(2, minmax(0,1fr)); }
+}
+@media (max-width: 359px) {
+  #paden .more-paths { grid-template-columns: 1fr; }
+}
+@media (max-width: 359px), (min-width: 1050px) {
+  #paden .more-paths .path-card { flex-direction: row; align-items: center; gap: 2px; }
+  #paden .more-paths .path-card-art { width: 34%; align-self: stretch; display: grid; align-items: center; }
+}
+@media (min-width: 1050px) {
+  .compact-routes { grid-template-columns: repeat(5, minmax(0,1fr)); }
+  .compact-routes .path-card { flex-direction: column; align-items: stretch; }
 }
 /* Bovenaan een padpagina: het plaatje van het pad naast de titel, net als op de kaart. */
 .path-top { display: grid; gap: 14px; align-items: center; }
@@ -358,3 +505,13 @@
 .chapter-end { margin: 0; display: flex; flex-wrap: wrap; gap: 2px 8px; align-items: baseline; color: var(--muted); }
 .chapter-end small { font-weight: 700; text-transform: uppercase; letter-spacing: .05em; font-size: 0.6875rem; }
 .chapter-end span { color: var(--ink); }
+
+/* Zet Sam naast het menu als er op Start geen vrije marge naast de kaarten is. */
+@media (max-width: 1239px) {
+  body.has-buddy:has(#vragen .start-qs) .tabs { padding-right: 50px; }
+  body.has-buddy:has(#vragen .start-qs) .tabs a { flex: 1 1 auto; font-size: min(.875rem, 4vw); }
+  body:has(#vragen .start-qs) .buddy-open {
+    width: 44px; height: 44px; right: calc(3px + env(safe-area-inset-right, 0px));
+    bottom: calc(1px + env(safe-area-inset-bottom, 0px)); box-shadow: none;
+  }
+}

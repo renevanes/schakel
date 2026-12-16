@@ -30,7 +30,8 @@ import { PAD_PROGRAMMA } from './content/pad-programma';
 import { applyExtra, priceChanges, readShareCode, seenKey, shareCode, shippingCost, cartLink, choicesOf, filterPlan, groupPlan, orderList, partKind, planOrder, quickOrder, type Kind, type OrderFilter, type PlanLine, type ShopMode } from './order';
 import { setLevel, lessonGuide, $, C, LOG, VERSION, doneCount, euro, exportCode, icon, importCode, uiIcon, install, nextLesson, save, store, view, type Store } from './shared';
 import { lang, setLang, t } from './i18n';
-import { START_QUESTIONS } from './content/startvragen';
+import { startQuestions, wireQuestions } from './start-questions';
+import { signalLamp } from './start-art';
 import { routeSection } from './route-page';
 import { enterRoute } from './paths';
 import { LEVELS, levelName, levelOf } from './levels';
@@ -63,61 +64,75 @@ export function renderHome(): void {
   const now = currentPath(C, store), np = pathProgress(C, store, now), next = np.next ?? pathItems(C, now)[0];
   const welcome = busy ? '<section class="card stack welcome pad-' + now.key + '"><p class="kicker">' + t('Welkom terug') + '</p><div class="path-head">' + ring(np.share, progressLine(np), now.key) + '<span><b>' + now.title + '</b><small>' + progressLine(np) + '</small></span></div>' +
     nextUp(next.title) + '<div class="row">' + goOn(next.href, t('Ga verder')) + '<a class="btn" href="#leren">' + btnIcon('list') + t('Alle paden') + '</a></div></section>' + reviewCard() : '';
-  const facts: [string, string][] = [['star', t('Gratis')], ['user', t('Zonder account')], ['save', t('Werkt ook zonder internet')], ['bulb', t('Voor iedereen')]];
   view.innerHTML = welcome +
-    '<section class="hero2"><div class="hero2-text stack"><p class="landing-kicker">' + t('Schakel · proberen, bouwen, snappen') + '</p>' +
-      '<h1>' + t('Snap hoe techniek werkt') + '</h1>' +
-      '<p class="hero2-lead">' + t('Van één lampje tot een computer, van één neuron tot een chatbot, van wifi tot je eigen pc. Je probeert alles eerst op je scherm. Waar het kan, bouw je het daarna echt.') + '</p>' +
-      '<div class="row hero2-cta"><button type="button" class="btn primary" data-scroll="paden">' + btnIcon('next') + t('Kies een pad') + '</button><a class="btn" href="#verhaal-wat-doet-een-computer">' + btnIcon('play') + t('Start les 1') + '</a></div>' +
-      '<ul class="facts">' + facts.map(([ic, x]) => '<li>' + btnIcon(ic) + x + '</li>').join('') + '</ul></div>' +
-      '<figure class="landing-bench hero2-try"><p class="try-label">' + t('Probeer het meteen') + '</p><div id="lamp-preview"></div><figcaption><b>' + lamp.title + '</b><button type="button" class="btn" id="lamp-switch" aria-pressed="false">' + btnIcon('power') + t('Druk op de knop') + '</button><span id="lamp-result" aria-live="polite"></span></figcaption></figure></section>' +
-    startQuestions() + routeSection('h2') +
-    '<section class="stack" id="paden"><h2 class="sec-title">' + t('Kies je pad') + '</h2><p class="sec-lead">' + t('Er zijn twee hoofdroutes. Snap hoe een computer werkt door hem zelf te bouwen, of snap hoe AI leert door het zelf te proberen. Daarna kun je verder met de andere paden.') + '</p>' +
+    `<section class="hero2"><div class="hero2-text stack">
+      <h1>${t('Snap hoe techniek werkt')}</h1>
+      <p class="hero2-lead">${t('Laat een lampje branden, reken met schakelaars of ontdek hoe een chatbot antwoord geeft.')}</p>
+      <div class="row hero2-cta">
+        <button type="button" class="btn primary" data-scroll="vragen">${btnIcon('question')}<span class="hero-long">${t('Kies een vraag')}</span><span class="hero-short">${t('Vragen')}</span></button>
+        <button type="button" class="btn" data-scroll="paden">${btnIcon('map')}<span class="hero-long">${t('Kies een pad')}</span><span class="hero-short">${t('Paden')}</span></button>
+        <a href="#verhaal-wat-doet-een-computer">${btnIcon('play')}${t('Start les 1')}</a>
+      </div>
+      <ul class="facts">${[t('Gratis'), t('Zonder account'), t('Ook offline')].map((x) => '<li>' + btnIcon('check') + x + '</li>').join('')}</ul></div>
+      <figure class="landing-bench hero2-try">
+        <div class="signal-top"><a href="#les-${lamp.id}">${lamp.title}${btnIcon('next')}</a>
+          <button type="button" id="lamp-view" aria-controls="lamp-preview">${btnIcon('grid')}${t('Bouwtekening')}</button></div>
+        <div id="lamp-preview"><label class="signal-label" for="lamp-switch" aria-hidden="true">${signalLamp()}</label><div id="lamp-plan" hidden></div></div>
+        <figcaption><button type="button" class="btn" id="lamp-switch" aria-pressed="false">${btnIcon('power')}${t('Druk op de knop')}</button>
+          <span id="lamp-result" aria-live="polite"></span></figcaption>
+      </figure></section>` +
+    startQuestions(C) +
+    '<section class="stack" id="paden" tabindex="-1"><h2 class="sec-title">' + t('Kies je pad') + '</h2><p class="sec-lead">' + t('Volg één onderwerp vanaf het begin. Elke les bouwt voort op wat je al weet.') + '</p>' +
       pathGroups('h3') + '</section>' +
+    routeSection('h2', true) +
     '<section class="stack how2"><h2 class="sec-title">' + t('Zo werkt het') + '</h2><ol class="how2-steps">' +
-      ([['list', t('Kies een pad'), t('Begin met een hoofdroute: Computer bouwen of AI. Daarna kun je verder met programmeren, robots, sensoren of de Pico. Elke les zegt hoe lang hij duurt en wat je leert.')],
-        ['play', t('Probeer het op je scherm'), t('Bouw de schakeling of het programma eerst op je scherm. Schakel kijkt meteen na en legt uit wat er gebeurt.')],
-        ['wrench', t('Bouw het echt'), t('Waar het kan, maak je het echt: op een prikbord zonder solderen, met een klein bordje of met een echte pc. Bestellen zet per les op een rij wat je nodig hebt.')]] as [string, string, string][]).map(([ic, h, p], i) =>
+      ([['question', t('Kies je startpunt'), t('Begin met één vraag of volg een heel pad. Bij elke les zie je hoeveel tijd je nodig hebt.')],
+        ['screen', t('Probeer het op je scherm'), t('Verander iets en kijk wat er gebeurt. Vraag gerust om uitleg in gewone woorden of met vakwoorden.')],
+        ['wrench', t('Bouw het echt'), t('Zin om zelf te bouwen? Bij de bouwlessen vind je de onderdelen en een tekening voor elke stap.')]] as [string, string, string][]).map(([ic, h, p], i) =>
         '<li><span class="how2-n">' + (i + 1) + '</span>' + btnIcon(ic) + '<b>' + h + '</b><span>' + p + '</span></li>').join('') + '</ol></section>' +
     monthCard() +
     '<section class="grid2">' +
-      '<div class="card stack"><h2>' + btnIcon('user') + t('Voor ouders en leraren') + '</h2><ul class="plain ticks"><li>' + t('Elke les in gewone woorden, met het vakwoord erbij. In elke les kies je zelf hoe de uitleg klinkt, en je wisselt zo vaak als je wilt.') + '</li><li>' + t('Je kind kan als gast beginnen. Voortgang blijft op dit toestel.') + '</li><li>' + t('Met een groep volg je samen de voortgang, zonder accounts.') + '</li><li>' + t('Per kerndoel digitale geletterdheid zie je welk pad erbij past.') + '</li></ul>' +
+      '<div class="card stack"><h2>' + btnIcon('user') + t('Voor ouders en leraren') + '</h2><ul class="plain ticks"><li>' + t('Je kind kan als gast beginnen. Voortgang blijft op dit toestel.') + '</li><li>' + t('Met een groep volg je samen de voortgang, zonder accounts.') + '</li><li>' + t('Per kerndoel digitale geletterdheid zie je welk pad erbij past.') + '</li></ul>' +
         '<div class="row"><a class="btn" href="#groep">' + btnIcon('user') + t('Start een groep') + '</a><a class="btn" href="#lesdoelen">' + btnIcon('check') + t('Lesdoelen') + '</a><a class="btn" href="#over">' + btnIcon('info') + t('Over Schakel') + '</a></div></div>' +
-      '<div class="card stack"><h2>' + btnIcon('cart') + t('Wat heb je nodig?') + '</h2><p>' + t('Niets om te beginnen: alles kun je eerst op je scherm proberen. Wil je echt bouwen, dan zie je bij Bestellen per les wat je nodig hebt en wat het kost.') + '</p><p class="note">' + t('Gebruik alleen batterijen of een USB-voeding van 5 volt. Nooit het stopcontact. Ben je jonger dan 12? Bouw dan samen met een volwassene.') + '</p>' +
+      '<div class="card stack"><h2>' + btnIcon('cart') + t('Wat heb je nodig?') + '</h2><p>' + t('Je kunt meteen beginnen op je scherm. Bij Bestellen zie je per bouwles wat je nodig hebt en wat het kost.') + '</p><p class="note">' + t('Gebruik alleen batterijen of een USB-voeding van 5 volt. Nooit het stopcontact. Ben je jonger dan 12? Bouw dan samen met een volwassene.') + '</p>' +
         '<div class="row"><a class="btn" href="#bestellen">' + btnIcon('cart') + t('Bekijk de spullen') + '</a></div></div></section>';
   enableConceptZoom(view);
-  view.querySelector<HTMLElement>('[data-scroll]')!.onclick = () => $('#paden').scrollIntoView({ behavior: 'smooth', block: 'start' });
-  const plan = new BoardPlan($('#lamp-preview'), {...lamp, rows: 11});
-  const toggle = $('#lamp-switch');
-  function show(pressed: boolean) {
-    const st = { S: pressed };
-    plan.apply(st,lamp.logic(st,{},{}));
-    toggle.setAttribute('aria-pressed',String(pressed));
-    $('#lamp-result').textContent = pressed ? t('Knop ingedrukt. Het lampje brandt.') : t('Knop los. Het lampje is uit.');
+  wireQuestions(view);
+  for (const button of view.querySelectorAll<HTMLElement>('[data-scroll]')) {
+    button.onclick = () => {
+      const section = $('#' + button.dataset.scroll);
+      section.focus({ preventScroll: true });
+      section.scrollIntoView({ behavior: reducedMotion() ? 'instant' : 'smooth', block: 'start' });
+    };
   }
+  const planEl = $('#lamp-plan'), preview = $('#lamp-preview'), toggle = $('#lamp-switch'), switchView = $('#lamp-view');
+  let plan: BoardPlan | undefined;
+  function show(pressed: boolean) {
+    const st = { S: pressed }, leds = lamp.logic(st, {}, {});
+    plan?.apply(st, leds);
+    toggle.setAttribute('aria-pressed', String(pressed));
+    preview.classList.toggle('is-lit', !!leds.D1);
+    $('#lamp-result').textContent = leds.D1 ? t('1 · Lampje aan') : t('0 · Lampje uit');
+  }
+  switchView.onclick = () => {
+    planEl.hidden = !planEl.hidden;
+    $('.signal-label', preview).hidden = !planEl.hidden;
+    if (!planEl.hidden) {
+      plan ??= new BoardPlan(planEl, { ...lamp, rows: 11 });
+      plan.showAll();
+      show(toggle.getAttribute('aria-pressed') === 'true');
+    }
+    switchView.innerHTML = planEl.hidden ? btnIcon('grid') + t('Bouwtekening') : btnIcon('bulb') + t('Seinlamp');
+  };
   toggle.onclick = () => show(toggle.getAttribute('aria-pressed') !== 'true');
   show(false);
-}
-
-
-/**
- * Begin bij een vraag (groeiplan, keuze Rene 15 dec 2026): wie met een vraag komt, hoeft niet eerst een pad te kiezen.
- * Elke vraag opent de les die hem beantwoordt, met het pad erbij in de kleur van dat pad. Op een telefoon veeg je erdoor.
- */
-function startQuestions(): string {
-  const items = START_QUESTIONS.flatMap((sq) => {
-    for (const p of PATHS) { const it = pathItems(C, p).find((x) => x.slug === sq.slug); if (it) return [{ sq, p, it }]; }
-    return [];
-  });
-  return '<section class="stack" id="vragen"><h2 class="sec-title">' + t('Begin bij een vraag') + '</h2><p class="sec-lead">' + t('Waar ben je benieuwd naar? Elke vraag opent de les met het antwoord.') + '</p>' +
-    '<ul class="start-qs">' + items.map(({ sq, p, it }) => '<li><a class="start-q pad-' + p.key + '" href="' + it.href + '">' + btnIcon('question') + '<span><b>' + sq.q[lang === 'en' ? 1 : 0] + '</b><small>' + p.title + '</small></span></a></li>').join('') + '</ul></section>';
 }
 
 /** De twee hoofdroutes (keuze Rene, 13 dec 2026): Computer bouwen en het AI-pad staan groot bovenaan, de andere paden eronder. */
 export const MAIN_ROUTES: string[] = ['computer', 'ai'];
 function pathGroups(h: 'h2' | 'h3'): string {
   return '<ul class="path-cards main-routes">' + PATHS.filter((p) => MAIN_ROUTES.includes(p.key)).map((p) => pathCard(p)).join('') + '</ul>' +
-    '<' + h + ' class="more-title">' + t('Meer paden') + '</' + h + '><p class="sec-lead">' + t('Na of naast een hoofdroute: programmeren, robots, sensoren, netwerk en zelf een pc in elkaar zetten.') + '</p>' +
+    '<' + h + ' class="more-title">' + t('Meer paden') + '</' + h + '>' +
     '<ul class="path-cards more-paths">' + PATHS.filter((p) => !MAIN_ROUTES.includes(p.key)).map((p) => pathCard(p)).join('') + '</ul>';
 }
 
@@ -126,7 +141,7 @@ export function pathCard(p: PathDef): string {
   const pr = pathProgress(C, store, p), started = pr.done + pr.started > 0;
   return '<li><a href="#pad-' + p.key + '" class="path-card pad-' + p.key + '"><span class="path-card-art">' + pathArt(p.key) + (MAIN_ROUTES.includes(p.key) ? '<span class="pill tip">' + t('Hoofdroute') + '</span>' : '') + '</span>' +
     '<span class="path-card-body"><b>' + p.title + '</b><small>' + p.sub + '</small>' +
-    '<span class="path-card-meta">' + (started ? ring(pr.share, progressLine(pr), p.key) + '<span>' + progressLine(pr) + '</span>' : '<span>' + pr.total + t(' lessen') + ' · ' + (p.code ? t('met blokken en Python') : p.key === 'ai' || p.key === 'samenstellen' || p.key === 'netwerk' ? t('met proefjes op het scherm') : t('met prikbord en lampjes')) + '</span>') + '</span></span>' +
+    '<span class="path-card-meta">' + (started ? ring(pr.share, progressLine(pr), p.key) + '<span>' + progressLine(pr) + '</span>' : '<span>' + pr.total + t(' lessen') + ' · ' + (p.code ? t('met blokken en Python') : p.key === 'computer' ? t('met prikbord en lampjes') : t('met proefjes op het scherm')) + '</span>') + '</span></span>' +
     '<span class="path-card-go" aria-hidden="true">' + btnIcon('next') + '</span></a></li>';
 }
 

@@ -3,7 +3,7 @@
  * De routepagina ziet eruit als een padpagina (zelfde kop, hoofdstukken links, gekozen hoofdstuk rechts) met bovenaan de maat:
  * Kennismaken, Volledig of Vak. Bij elke les staat uit welk pad hij komt.
  */
-import { C, store, view } from './shared';
+import { C, store, view, icon } from './shared';
 import { lang, t } from './i18n';
 import { icon as btnIcon } from './icons';
 import { pathArt } from './path-art';
@@ -21,19 +21,21 @@ const MAAT_UITLEG: Record<Maat, string> = {
 const lessons = (n: number): string => n + (n === 1 ? t(' les') : t(' lessen'));
 
 /** Een route als kaart: dezelfde kaart als een pad, met de vraag waar de route mee begint. */
-function routeCard(r: LeerRoute): string {
+function routeCard(r: LeerRoute, compact: boolean): string {
   const pr = routeProgress(C, store, r, routeMaat(r.key)), line = pr.done + t(' van ') + pr.total + t(' lessen klaar');
-  return '<li><a href="#route-' + r.key + '" class="path-card pad-' + r.kleur + '"><span class="path-card-art">' + pathArt(r.kleur) + '<span class="pill tip">' + t('Route') + '</span></span>' +
+  const art = compact ? (r.icon === 'server' ? btnIcon('server') : icon(r.icon))
+    : pathArt(r.kleur) + '<span class="pill tip">' + t('Route') + '</span>';
+  return '<li><a href="#route-' + r.key + '" class="path-card pad-' + r.kleur + '"><span class="path-card-art">' + art + '</span>' +
     '<span class="path-card-body"><b>' + wd(r.title) + '</b><small>' + wd(r.vraag) + '</small>' +
     '<span class="path-card-meta">' + (pr.done ? ring(pr.share, line, r.kleur) + '<span>' + line + '</span>' : '<span>' + lessons(pr.total) + t(' uit ') + pr.paths + t(' paden') + '</span>') + '</span></span>' +
     '<span class="path-card-go" aria-hidden="true">' + btnIcon('next') + '</span></a></li>';
 }
 
 /** Kies je route: op Start en op Lessen. */
-export function routeSection(h: 'h2' | 'h3'): string {
+export function routeSection(h: 'h2' | 'h3', compact = false): string {
   return '<section class="stack" id="routes"><' + h + ' class="sec-title">' + t('Kies je route') + '</' + h + '><p class="sec-lead">' +
-    t('Een route zet lessen uit alle paden op een rij, vanuit één vraag. Wat je in een pad al deed, telt mee.') + '</p>' +
-    '<ul class="path-cards route-cards">' + LEER_ROUTES.map(routeCard).join('') + '</ul></section>';
+    t('Een route combineert lessen uit meerdere paden rond één vraag. Afgeronde lessen tellen meteen mee.') + '</p>' +
+    '<ul class="path-cards route-cards' + (compact ? ' compact-routes' : '') + '">' + LEER_ROUTES.map((r) => routeCard(r, compact)).join('') + '</ul></section>';
 }
 
 /** #route-<key>: de routepagina. */

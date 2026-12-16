@@ -9,8 +9,8 @@ Een leerplatform waarmee je snapt hoe techniek werkt: hoe een computer rekent (v
 ## Wat erin zit
 
 - **Een startpagina met uitleg**: wat Schakel is, hoe een les werkt, wat je maakt en wat je nodig hebt.
-- **Negen leerpaden**: twee hoofdroutes, Computer bouwen en Hoe AI werkt, en daarnaast Netwerk en veiligheid, Pc samenstellen, Programmeren (micro:bit), Robots, Sensoren en slim huis, Pico op het prikbord en ESP32. Elk pad heeft een eigen pagina met voortgang.
-- **Begin bij een vraag**: op Start openen vragen als *Hoe weet een chatbot wat hij moet zeggen?* meteen de les met het antwoord (`src/content/startvragen.ts`).
+- **Tien leerpaden**: twee hoofdroutes, Computer bouwen en Hoe AI werkt, en daarnaast Netwerk en veiligheid, Pc samenstellen, Programmeren (micro:bit), Robots, Sensoren en slim huis, Pico op het prikbord, ESP32 en Hoe apparaten werken. Elk pad heeft een eigen pagina met voortgang.
+- **Begin met een vraag** op Start toont twaalf vragen met een eigen tekening, het pad en de geschatte lesduur. Veeg, blader met de knoppen of gebruik de pijltjestoetsen. Elke vraag opent de bijbehorende les. De korte animaties respecteren de instelling voor minder beweging.
 - **Vindbaar**: bij elke build komt er een gewone pagina per pad, les en begrip (`les/`, `pad/`, `begrip/`, overzicht `lessen/`) plus `sitemap.xml`, zodat zoekmachines elke les vinden. Zie `src/vindbaar.ts`.
 - **Computer bouwen in acht hoofdstukken**: Voor je begint, Licht, Slimme schakelingen, Rekenmachine, Geheugen, Computer, De grote rekenmachine en Eigen chips. Je leert eerst je spullen en het prikbord kennen. Daarna maak je onder meer een seinlamp, een nachtlampje, een alarm, een geheim slot, een rekenmachine die optelt tot 30, een tikker, een geheugenvakje, een register voor een heel getal en een rekenmachine die ook aftrekt.
 - **Uitleg bij alles**: elke les begint met wat je maakt, wat er gaat gebeuren, het bouwplan en wat je leert. Elke bouwstap zegt waarom hij nodig is en wat er gebeurt als je hem weglaat.

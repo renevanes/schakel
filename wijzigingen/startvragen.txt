@@ -1,0 +1,5 @@
+Op Start vind je nu twaalf vragen met elk een eigen korte animatie, het onderwerp en de lesduur. Veeg of gebruik Vorige en Volgende om te kiezen.
+De seinlamp laat zien hoe uit en aan bij 0 en 1 horen. Wissel tussen de lamp en de bouwtekening en probeer de knop in beide standen.
+De startpagina geeft sneller toegang tot de vragen en toont alle paden en routes in een korter overzicht.
+Op smalle schermen staat Sam op Start naast het menu, zodat je de vragen en knoppen vrij kunt zien.
+Schakel kan de lessen weer voor offline gebruik bewaren na je eerste bezoek met internet.

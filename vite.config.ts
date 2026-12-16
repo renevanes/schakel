@@ -1,5 +1,6 @@
 import { createHash } from 'node:crypto';
 import { existsSync, readFileSync } from 'node:fs';
+import { join } from 'node:path';
 import { defineConfig, type Plugin } from 'vite';
 import { en } from './src/content/en';
 import { nl } from './src/content/nl';
@@ -13,12 +14,15 @@ import { sitemap, staticPages, SITE } from './src/vindbaar';
  * Een pagina haalt hij eerst van het net (zo komt een nieuwe versie meteen binnen) en anders uit de opslag.
  */
 function offline(): Plugin {
+  let files: string[] = [];
   return {
     name: 'schakel-offline',
+    // Pas na de CSS-verwerking. Anders staat er nog een leeg JS-bestand in de lijst dat Vite daarna verwijdert.
+    enforce: 'post',
     apply: 'build',
     generateBundle(_, bundle) {
       const built = Object.keys(bundle).filter((f) => !f.endsWith('index.html') && !/^(les|pad|begrip|lessen)\//.test(f) && !/^(sitemap\.xml|robots\.txt)$/.test(f) && !f.startsWith('kennis-') && (!/\.woff2?$/.test(f) || /-latin-(?!ext)[^/]*\.woff2$/.test(f)));
-      const files = ['./', 'manifest.webmanifest', 'favicon.svg', 'icons/icon-192.png', 'icons/icon-512.png', ...built.sort()];
+      files = ['./', 'manifest.webmanifest', 'favicon.svg', 'icons/icon-192.png', 'icons/icon-512.png', ...built.sort()];
       const version = (JSON.parse(readFileSync('changelog.json', 'utf8')) as { version: string }[])[0].version;
       const id = createHash('sha1').update(version + '|' + files.join('|')).digest('hex').slice(0, 10);
       const source = `const CACHE = 'schakel-${id}';
@@ -40,6 +44,12 @@ self.addEventListener('fetch', (e) => {
 });
 `;
       this.emitFile({ type: 'asset', fileName: 'sw.js', source });
+    },
+    writeBundle({ dir }) {
+      // Eén ontbrekend bestand laat de hele installatie van de offlineversie mislukken.
+      if (!dir) return;
+      const missing = files.filter((f) => !existsSync(join(dir, f === './' ? 'index.html' : f)));
+      if (missing.length) this.error('Bestanden voor offline gebruik ontbreken: ' + missing.join(', '));
     },
   };
 }
