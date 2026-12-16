@@ -91,7 +91,7 @@ interface TimerDef { pins: 8; vcc: 8; gnd: 1; timer: { out: number; reset: numbe
  * Teller: telt één op als de klok van 0 naar 1 gaat en beide enable-ingangen hoog zijn. clr laag zet hem meteen op 0,
  * load laag neemt bij de volgende tik de data over. q en data lopen van waarde 1 naar 8.
  */
-interface BinCounterDef { pins: 16; vcc: 16; gnd: 8; counter: { clk: number; clr: number; load: number; data: number[]; en: number[]; q: number[] } }
+interface BinCounterDef { pins: 16; vcc: 16; gnd: 8; counter: { clk: number; clr: number; load: number; data: number[]; en: number[]; q: number[]; rco: number } }
 /**
  * Op-en-af-teller (74HC193 tot 15, 74HC192 tot 9). Telt op als up van 0 naar 1 gaat terwijl down hoog is, en af
  * andersom. load laag neemt de data meteen over, clr hoog zet hem meteen op 0. carry is laag zolang hij op het
@@ -101,7 +101,7 @@ interface UpDownDef { pins: 16; vcc: 16; gnd: 8; updown: { up: number; down: num
 /** Vertaler naar een cijfer: vier bits in, zeven segmenten uit. lt laag zet alles aan, bi laag zet alles uit, le hoog houdt vast. */
 interface DecoderDef { pins: 16; vcc: 16; gnd: 8; decoder: { in: number[]; lt: number; bi: number; le: number; seg: Record<string, number> } }
 /** Tienteller (74HC4017): bij elke tik gaat de volgende van tien uitgangen aan. */
-interface CounterDef { pins: 16; vcc: 16; gnd: 8; outputs: number[] }
+interface CounterDef { pins: 16; vcc: 16; gnd: 8; outputs: number[]; co: number }
 /** Kiezer (74HC157): vier keer kiezen tussen A en B. s hoog kiest B; e hoog zet alle uitgangen laag. */
 interface MuxDef { pins: 16; vcc: 16; gnd: 8; mux: { s: number; e: number; a: number[]; b: number[]; y: number[] } }
 /** Vertaler 3 naar 8 (74HC138): de uitgang met het nummer van a gaat laag, als e[0] en e[1] laag zijn en e[2] hoog. */
@@ -144,14 +144,14 @@ const updown = (max: number): UpDownDef => ({ pins: 16, vcc: 16, gnd: 8, updown:
 
 export const CHIPS: Record<ChipType, ChipDef> = {
   '74HC14': { pins: 14, vcc: 14, gnd: 7, outs: { 2: [1,1], 4: [3,3], 6: [5,5], 8: [9,9], 10: [11,11], 12: [13,13] }, fn: a => 1-a },
-  '74HC4017': { pins: 16, vcc: 16, gnd: 8, outputs: [3,2,4,7,10,1,5,6,9,11] },
+  '74HC4017': { pins: 16, vcc: 16, gnd: 8, outputs: [3,2,4,7,10,1,5,6,9,11], co: 12 },
   '74HC00': quad((a, b) => (a && b ? 0 : 1)),
   '74HC08': quad((a, b) => (a && b ? 1 : 0)),
   '74HC32': quad((a, b) => (a || b ? 1 : 0)),
   '74HC86': quad((a, b) => (a !== b ? 1 : 0)),
   '74HC283': { pins: 16, vcc: 16, gnd: 8, adder: { a: [5, 3, 14, 12], b: [6, 2, 15, 11], cin: 7, s: [4, 1, 13, 10], cout: 9 } },
   '74HC74': { pins: 14, vcc: 14, gnd: 7, flops: [{ clr: 1, d: 2, clk: 3, pre: 4, q: 5, nq: 6 }, { clr: 13, d: 12, clk: 11, pre: 10, q: 9, nq: 8 }] },
-  '74HC161': { pins: 16, vcc: 16, gnd: 8, counter: { clk: 2, clr: 1, load: 9, data: [3, 4, 5, 6], en: [7, 10], q: [14, 13, 12, 11] } },
+  '74HC161': { pins: 16, vcc: 16, gnd: 8, counter: { clk: 2, clr: 1, load: 9, data: [3, 4, 5, 6], en: [7, 10], q: [14, 13, 12, 11], rco: 15 } },
   '74HC192': updown(9),
   '74HC193': updown(15),
   '74HC4511': { pins: 16, vcc: 16, gnd: 8, decoder: { in: [7, 1, 2, 6], lt: 3, bi: 4, le: 5, seg: { a: 13, b: 12, c: 11, d: 10, e: 9, f: 15, g: 14 } } },
@@ -178,28 +178,31 @@ export const chipRows = (type: ChipType): number => (isSip(type) ? CHIPS[type].p
 
 /* ---------- Het lettervenster: wat het onthoudt en hoe een letter of commando het verandert ---------- */
 /** 32 vakjes (twee regels van 16) met lettercodes, de plek van de cursor (adres zoals de HD44780) en of het scherm aan staat. */
-export interface LcdState { chars: number[]; cur: number; on: number }
-export const LCD_START = (): LcdState => ({ chars: Array(32).fill(32), cur: 0, on: 0 });
+/** two: of het scherm op twee regels staat. Een echt scherm (HD44780) begint met één regel; commando 56 zet het op twee. */
+export interface LcdState { chars: number[]; cur: number; on: number; two: number }
+export const LCD_START = (): LcdState => ({ chars: Array(32).fill(32), cur: 0, on: 0, two: 0 });
 const lcdIndex = (addr: number): number => (addr < 16 ? addr : addr >= 0x40 && addr < 0x50 ? addr - 0x40 + 16 : -1);
 /** Wat het scherm doet met één letter (rs 1) of commando (rs 0). Alleen de commando's die Schakel gebruikt. */
 export function lcdApply(st: LcdState, rs: number, d: number): LcdState {
-  const next = { chars: [...st.chars], cur: st.cur, on: st.on };
+  const next = { chars: [...st.chars], cur: st.cur, on: st.on, two: st.two };
   if (rs) {
     const i = lcdIndex(next.cur);
     if (i >= 0) next.chars[i] = d;
     next.cur = next.cur + 1 === 0x28 ? 0x40 : next.cur + 1 === 0x68 ? 0 : next.cur + 1;
   } else if (d >= 0x80) next.cur = d & 0x7f;
+  else if (d >= 0x20 && d < 0x40) next.two = (d >> 3) & 1;
   else if (d >= 0x08 && d < 0x10) next.on = (d >> 2) & 1;
   else if (d === 0x01) { next.chars.fill(32); next.cur = 0; }
   else if (d === 0x02 || d === 0x03) next.cur = 0;
   return next;
 }
-const lcdRead = (val: Mem, id: string): LcdState => ({ chars: Array.from({ length: 32 }, (_, i) => val[id + '.l' + i] ?? 32), cur: val[id + '.cur'] ?? 0, on: val[id + '.on'] ?? 0 });
-const lcdStore = (id: string, st: LcdState): [string, number][] => [...st.chars.map((c, i): [string, number] => [id + '.l' + i, c]), [id + '.cur', st.cur], [id + '.on', st.on]];
+const lcdRead = (val: Mem, id: string): LcdState => ({ chars: Array.from({ length: 32 }, (_, i) => val[id + '.l' + i] ?? 32), cur: val[id + '.cur'] ?? 0, on: val[id + '.on'] ?? 0, two: val[id + '.two'] ?? 0 });
+const lcdStore = (id: string, st: LcdState): [string, number][] => [...st.chars.map((c, i): [string, number] => [id + '.l' + i, c]), [id + '.cur', st.cur], [id + '.on', st.on], [id + '.two', st.two]];
 /** Het scherm als uitkomst: per vakje een lettercode, en of het aan staat. */
 export function lcdLeds(id: string, st: LcdState): Leds {
   const out: Leds = { ['~' + id + '.on']: st.on };
-  st.chars.forEach((c, i) => { out['~' + id + '.' + i] = c; });
+  /* Op één regel laat het scherm de tweede regel leeg, ook als daar letters in het geheugen staan. */
+  st.chars.forEach((c, i) => { out['~' + id + '.' + i] = i >= 16 && !st.two ? 32 : c; });
   return out;
 }
 
@@ -219,10 +222,10 @@ export function outPins(type: ChipType): number[] {
   if ('outs' in def) return Object.keys(def.outs).map(Number);
   if ('adder' in def) return [...def.adder.s, def.adder.cout];
   if ('flops' in def) return def.flops.flatMap((f) => [f.q, f.nq]);
-  if ('counter' in def) return def.counter.q;
+  if ('counter' in def) return [...def.counter.q, def.counter.rco];
   if ('updown' in def) return [...def.updown.q, def.updown.carry, def.updown.borrow];
   if ('decoder' in def) return Object.values(def.decoder.seg);
-  if ('outputs' in def) return def.outputs;
+  if ('outputs' in def) return [...def.outputs, def.co];
   if ('mux' in def) return def.mux.y;
   if ('dec3' in def) return def.dec3.y;
   if ('enc' in def) return [...def.enc.a, def.enc.gs, def.enc.eo];
@@ -378,7 +381,8 @@ export function settle(c: Circuit, state: State = {}, mem: Mem = {}): Settled {
   };
   /* Op een net mag één gewone uitgang zitten, of meer uitgangen die los kunnen (poortje, geheugenchip). */
   const drivers: Record<string, Driver[]> = {};
-  const loose = (d: Driver): boolean => busPins(d.chip.type).includes(d.pin);
+  /* Een vergelijker (LM393) heeft een open uitgang: hij trekt alleen naar min. Hoog wordt hij pas door een stroomrem naar plus. */
+  const loose = (d: Driver): boolean => busPins(d.chip.type).includes(d.pin) || 'cmp' in CHIPS[d.chip.type];
   const srams: Chip[] = [];
   for (const chip of Object.values(N.chips)) {
     const def = CHIPS[chip.type];
@@ -438,6 +442,7 @@ export function settle(c: Circuit, state: State = {}, mem: Mem = {}): Settled {
     const def = CHIPS[d.chip.type];
     if ('bus' in def) { const b = def.bus; if (pin(d.chip, b.oe)) return false; return pin(d.chip, b.dir) ? b.b.includes(d.pin) : b.a.includes(d.pin); }
     if ('sram' in def) { const m = def.sram; return selected((p) => pin(d.chip, p), m) && !pin(d.chip, m.oe) && !!pin(d.chip, m.we); }
+    if ('cmp' in def) { const c = def.cmp.find((x) => x.out === d.pin)!; return volt(d.chip, c.plus) <= volt(d.chip, c.minus); }
     return true;
   };
   const driving = (n: string): Driver | undefined => {
@@ -566,9 +571,14 @@ export function settle(c: Circuit, state: State = {}, mem: Mem = {}): Settled {
       const sum = a + b + pin(d.chip, ad.cin), i = ad.s.indexOf(d.pin);
       return i >= 0 ? (sum >> i) & 1 : (sum >> 4) & 1;
     }
-    if ('outputs' in def) return Number(def.outputs[val[d.chip.id + '.count'] ?? 0] === d.pin);
+    /* Uitgang CO (pootje 12) is hoog bij 0 tot en met 4 en laag bij 5 tot en met 9: zo tikt hij een volgende teller één keer per tien. */
+    if ('outputs' in def) { const n = val[d.chip.id + '.count'] ?? 0; return d.pin === def.co ? Number(n < 5) : Number(def.outputs[n] === d.pin); }
     if ('timer' in def) return pin(d.chip, def.timer.reset) && (fastTimer.has(d.chip.id) ? state.fast : state.tick) ? 1 : 0;
-    if ('counter' in def) return pin(d.chip, def.counter.clr) ? val[key(d)] ?? 0 : 0;
+    if ('counter' in def) {
+      const c = def.counter, q = (p: number): number => (pin(d.chip, c.clr) ? val[d.chip.id + '.' + p] ?? 0 : 0);
+      /* RCO (pootje 15) is hoog als de teller op 15 staat en ENT (pootje 10) hoog is: dan kan de volgende teller meetellen. */
+      return d.pin === c.rco ? Number(c.q.every((p) => q(p)) && !!pin(d.chip, c.en[1])) : q(d.pin);
+    }
     if ('updown' in def) {
       const u = def.updown, n = upDown(d.chip, u), i = u.q.indexOf(d.pin);
       if (i >= 0) return (n >> i) & 1;
@@ -641,7 +651,9 @@ export function settle(c: Circuit, state: State = {}, mem: Mem = {}): Settled {
         const clk = pin(chip, f.clk), before = val[id] ?? clk;
         let q = val[chip.id + '.' + f.q] ?? 0;
         if (!pin(chip, f.pre)) q = 1; else if (!pin(chip, f.clr)) q = 0; else if (!before && clk) q = pin(chip, f.d);
-        return [[chip.id + '.' + f.q, q], [chip.id + '.' + f.nq, q ? 0 : 1], [id, clk]];
+        /* Zijn PRE en CLR allebei laag, dan zijn Q en niet-Q op een echte 74HC74 allebei hoog. */
+        const both = !pin(chip, f.pre) && !pin(chip, f.clr);
+        return [[chip.id + '.' + f.q, q], [chip.id + '.' + f.nq, both || !q ? 1 : 0], [id, clk]];
       });
     } else if ('counter' in def) {
       const c = def.counter, id = chip.id + '.cnt';

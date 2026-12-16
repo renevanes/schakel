@@ -573,7 +573,7 @@ export const theoryEn: Record<string, TheoryText> = {
     cards: [
       ['A number per letter', 'To a computer a letter is a number. A is 65, B is 66, H is 72, a space is 32. That list is called ASCII.'],
       ['A screen with its own chip', 'The letter window has a little chip that draws the letter for every number, and remembers where the next letter goes.'],
-      ['Letter or command', 'With RS high the number is a letter. With RS low it is a command for the screen: 12 switches it on, 1 clears it, 192 jumps to the second line.'],
+      ['Letter or command', 'With RS high the number is a letter. With RS low it is a command: 12 switches the screen on, 1 clears it, 56 sets two lines and 192 jumps to the second line.'],
     ],
     quiz: [
       ['Which letter is 66?', ['B', 'A', 'C', "D"], 'A is 65, so 66 is B.'],

@@ -108,12 +108,12 @@ export const LCD_ID = 'U34';
 function screenLogic(level = 10): Lesson['logic'] {
   const run = keyboardLogic(lasting(cpuLogic(level)));
   const e = (l: Leds) => l._f === 1 && ((l._ir ?? 0) >> 4 & 7) === 5;
-  const read = (l: Leds): LcdState => ({ chars: Array.from({ length: 32 }, (_, i) => l['~' + LCD_ID + '.' + i] ?? 32), cur: l._lcur ?? 0, on: l['~' + LCD_ID + '.on'] ?? 0 });
+  const read = (l: Leds): LcdState => ({ chars: Array.from({ length: 32 }, (_, i) => l['~' + LCD_ID + '.' + i] ?? 32), cur: l._lcur ?? 0, on: l['~' + LCD_ID + '.on'] ?? 0, two: l._ltwo ?? 0 });
   return (s, prev = {}, was = {}) => {
     const out = run(s, prev, was);
     let st = s.OFF ? LCD_START() : read(prev);
     if (!s.OFF && e(prev) && !e(out)) st = lcdApply(st, (out._ir ?? 0) & 128 ? 0 : 1, out._a ?? 0);
-    Object.assign(out, lcdLeds(LCD_ID, st), { _lcur: st.cur });
+    Object.assign(out, lcdLeds(LCD_ID, st), { _lcur: st.cur, _ltwo: st.two });
     return out;
   };
 }
@@ -1218,7 +1218,7 @@ function hetLettervenster(): Meta {
     names: ['register', 'bit', 'programma'],
     deeper: [
       { level: 1, h: ['Letters zijn getallen', 'Letters are numbers'], p: ['De lijst met lettercodes heet ASCII. A is 65, a is 97, 0 is 48, een spatie is 32. Je laptop gebruikt een grotere lijst (Unicode), met ook é, emoji en Chinese tekens. Maar het idee is hetzelfde.', 'The list of letter codes is called ASCII. A is 65, a is 97, 0 is 48, a space is 32. Your laptop uses a bigger list (Unicode), with é, emoji and Chinese characters too. But the idea is the same.'] },
-      { level: 1, h: ['Commando’s voor het scherm', 'Commands for the screen'], p: ['1 maakt het scherm leeg. 12 zet het aan zonder streepje, 15 met een knipperend blokje. 128 springt naar het begin van de eerste regel, 192 naar de tweede regel.', '1 clears the screen. 12 switches it on without a cursor, 15 with a blinking block. 128 jumps to the start of the first line, 192 to the second line.'] },
+      { level: 1, h: ['Commando’s voor het scherm', 'Commands for the screen'], p: ['1 maakt het scherm leeg. 12 zet het aan zonder streepje, 15 met een knipperend blokje. 128 springt naar het begin van de eerste regel, 192 naar de tweede regel. Een nieuw scherm begint met één regel: stuur eerst 56, dan laat het ook de tweede regel zien.', '1 clears the screen. 12 switches it on without a cursor, 15 with a blinking block. 128 jumps to the start of the first line, 192 to the second line. A new screen starts with one line: send 56 first, then it shows the second line too.'] },
       { level: 2, h: ['De HD44780', 'The HD44780'], p: ['Het chipje op het scherm onthoudt 80 letters en tekent ze uit een eigen lettertype van 5 × 8 puntjes. Het leest op de dalende flank van E. Bij 5 volt is het snel genoeg voor elke tik van jouw computer, behalve wissen: dat duurt 1,5 ms.', 'The chip on the screen remembers 80 letters and draws them from its own font of 5 × 8 dots. It reads on the falling edge of E. At 5 volts it is fast enough for every tick of your computer, except clearing: that takes 1.5 ms.'] },
       { level: 2, h: ['Memory-mapped I/O', 'Memory-mapped I/O'], p: ['Jouw computer praat met het scherm via een eigen opdracht. Grotere computers geven een scherm vaak een plek in het geheugen: schrijven naar die plek is schrijven naar het scherm.', 'Your computer talks to the screen through an instruction of its own. Bigger computers often give a screen a place in the memory: writing to that place is writing to the screen.'] },
     ],
