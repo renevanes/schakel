@@ -18,17 +18,6 @@ import { courseCheck, recordCourseCheck, chapterDeeper, lessonTheory, pace, setP
 import { renderField } from './field';
 import { projects } from './project-routes';
 import { renderPcLesson } from './pc';
-import { renderAiLesson } from './ai';
-import { renderDiepLesson } from './diep';
-import { renderVakLesson } from './vak';
-import { renderGeschiedenisLesson, renderToekomstLesson } from './geschiedenis';
-import { renderIdeeenLesson } from './ideeen';
-import { renderSoftwareLesson } from './software';
-import { renderAppLesson } from './apparaten';
-import { renderPcbLesson } from './pcbouw';
-import { renderNetLesson } from './netwerk';
-import { renderRekenLesson } from './reken';
-import { renderVerhaalLesson } from './verhaal';
 import { REKEN_LESSONS, REKEN_LINKS } from './content/reken-lessen';
 import { renderProjects } from './projects';
 import { renderAdmin } from './admin';
@@ -71,7 +60,6 @@ import { leaveProefbord, onProefbord, renderProefbord, VARIANTS, type BoardSessi
 import { lessonHome, lessonLabel, pathOfLesson } from './paths';
 import { renderRoute } from './route-page';
 import { markViewed, nextLessonAfter, nextUpNote, questionCounts, viewSummary } from './lesson-progress';
-import { leaveCode, renderCodeLab, renderCodeLesson } from './code';
 import { renderSamen } from './samen';
 import { renderGroups } from './groep';
 import { easierButton, levelPill, levelSwitch } from './levels';
@@ -855,6 +843,40 @@ const RENAMED: Record<string, string> = {
   'verhaal-samenstellen-jouw-reis': 'verhaal-samenstellen-opstarten',
   'verhaal-netwerk-jouw-reis': 'verhaal-netwerk-koper-glas-radio',
 };
+
+/* Lessen met eigen proefjes laden hun code pas als je ze opent. Zo hoeft de site bij het eerste bezoek minder te laden.
+   De service worker bewaart die stukken toch op het toestel, dus zonder internet werken ze ook. */
+type CodeMod = typeof import('./code');
+let codeMod: CodeMod | undefined;
+const loadCode = (): Promise<CodeMod> => import('./code').then((x) => (codeMod = x));
+const leaveCode = (): void => codeMod?.leaveCode();
+function later<M>(load: () => Promise<M>, run: (x: M) => void): void {
+  const at = location.hash;
+  view.setAttribute('aria-busy', 'true');
+  void load().then((x) => {
+    if (location.hash !== at) return;
+    view.removeAttribute('aria-busy');
+    run(x);
+    document.title = (view.querySelector('.les-title, h1')?.textContent ?? t('Snap hoe techniek werkt')) + t(' · Schakel');
+    rememberBuddyLesson(location.hash, view, undefined);
+    watchTitle();
+    window.scrollTo(0, 0);
+  });
+}
+const renderCodeLab = (o?: import('./code').LabOptions): void => later(loadCode, (x) => x.renderCodeLab(o));
+const renderCodeLesson = (slug: string): void => later(loadCode, (x) => x.renderCodeLesson(slug));
+const renderAiLesson = (h: string): void => later(() => import('./ai'), (x) => x.renderAiLesson(h));
+const renderDiepLesson = (h: string): void => later(() => import('./diep'), (x) => x.renderDiepLesson(h));
+const renderVakLesson = (h: string): void => later(() => import('./vak'), (x) => x.renderVakLesson(h));
+const renderIdeeenLesson = (h: string): void => later(() => import('./ideeen'), (x) => x.renderIdeeenLesson(h));
+const renderSoftwareLesson = (h: string): void => later(() => import('./software'), (x) => x.renderSoftwareLesson(h));
+const renderPcbLesson = (h: string): void => later(() => import('./pcbouw'), (x) => x.renderPcbLesson(h));
+const renderNetLesson = (h: string): void => later(() => import('./netwerk'), (x) => x.renderNetLesson(h));
+const renderRekenLesson = (h: string): void => later(() => import('./reken'), (x) => x.renderRekenLesson(h));
+const renderVerhaalLesson = (h: string): void => later(() => import('./verhaal'), (x) => x.renderVerhaalLesson(h));
+const renderGeschiedenisLesson = (h: string): void => later(() => import('./geschiedenis'), (x) => x.renderGeschiedenisLesson(h));
+const renderToekomstLesson = (h: string): void => later(() => import('./geschiedenis'), (x) => x.renderToekomstLesson(h));
+const renderAppLesson = (h: string): void => later(() => import('./apparaten'), (x) => x.renderAppLesson(h));
 
 function route(): void {
   leaveLessonLinks();
