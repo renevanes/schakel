@@ -4,7 +4,7 @@ import { focusTextField } from './text-focus';
  * De rekenkern (welke begrippen waar staan, zoeken) staat in begrippen-core.ts.
  */
 import { fold, newChips, pathLessons, priorTerms, related, search, searchItems, snippet, termMap, type HitKind, type SearchItem, type TermMap } from './begrippen-core';
-import { termSpots, type TermSpot, type TermSpots } from './begrippen-plekken';
+import { lessonTerms, ROUTE_TERMS_MAX, routeNewTerms, termSpots, type TermSpot, type TermSpots } from './begrippen-plekken';
 import { VAKTERMEN } from './content/vaktermen';
 import { TERM_MODULE } from './content/term-links';
 import { chipById } from './content/chips';
@@ -19,6 +19,7 @@ import { buildThumb, codeThumb, kijkThumb } from './item-art';
 import { LEVELS, levelBars } from './levels';
 import { $, C, icon as pathIcon, linkTerms, view } from './shared';
 import { theoryParts } from './theory';
+import { activeRouteSlugs } from './paths';
 
 const modules = () => theoryParts().flatMap((p) => p.modules);
 let mapCache: TermMap | null = null, itemCache: SearchItem[] | null = null;
@@ -271,6 +272,22 @@ export function priorKnowledge(L: Lesson): string {
   return '<details class="prior cover-fold"><summary>' + icon('book') + '<span><b>' + t('Dit ken je al') + '</b><small>' + list.map(({ term }) => C.glossary[term].t).join(', ') + '</small></span></summary><div class="row chips">' +
     list.map(({ term, lesson }) => '<button class="pill term-chip" type="button" data-term="' + term + '">' + C.glossary[term].t + ' <small>' + (chipById(term) ? chipShort(chipById(term)!.type) + ' · ' : '') + t('les ') + lessonNo(lesson) + '</small></button>').join('') +
     '</div></details>';
+}
+
+/* ================= Nieuwe woorden in je route ================= */
+let termsCache: Map<string, string[]> | undefined;
+/**
+ * Op het voorblad, als je een route volgt: de begrippen die in deze les voor het eerst in je route voorkomen en
+ * nog niet in een eerdere les van de route zijn uitgelegd. Tik erop voor de uitleg, voordat je begint.
+ */
+export function routeTermsNote(slug: string): string {
+  const slugs = activeRouteSlugs(C, slug);
+  if (!slugs) return '';
+  const ids = routeNewTerms(spots(), (termsCache ??= lessonTerms(spots())), slugs, slug).filter((id) => C.glossary[id]).slice(0, ROUTE_TERMS_MAX);
+  if (!ids.length) return '';
+  return '<div class="prior new-chips route-terms"><b>' + icon('book') + t('Nieuwe woorden in je route') + '</b><p class="note">' + t('Tik een woord aan voor de uitleg.') + '</p><div class="row chips">' +
+    /* Een chip nooit kaal: met wat hij doet erbij. */
+    ids.map((id) => { const c = chipById(id); return '<button class="pill term-chip" type="button" data-term="' + id + '">' + (c ? c.type + ' <small>' + c[lang].kid + '</small>' : C.glossary[id].t) + '</button>'; }).join('') + '</div></div>';
 }
 
 /* ================= Mijn notities ================= */

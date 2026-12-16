@@ -78,3 +78,34 @@ describe('lesteksten', () => {
     expect(hits).toEqual([]);
   });
 });
+
+import { theoryModules } from '../src/content/theorie';
+import { termMap } from '../src/begrippen-core';
+import { lessonTerms, ROUTE_TERMS_MAX, routeNewTerms, termSpots } from '../src/begrippen-plekken';
+
+/* Een route haalt lessen uit verschillende paden. Elk begrip moet in de route uitgelegd zijn vóór of bij het eerste gebruik. */
+describe('begrippen in een route', () => {
+  const modules = theoryModules(), spots = termSpots(nl, modules, 'nl', termMap(nl, modules, 'nl')), terms = lessonTerms(spots);
+  it('elk begrip is in de route eerder uitgelegd, of staat als nieuw woord op het voorblad waar het voor het eerst voorkomt', () => {
+    for (const r of LEER_ROUTES) for (const m of MATEN) {
+      const slugs = routeItems(nl, r, m).map((x) => x.slug), explained = new Set<string>();
+      slugs.forEach((slug, i) => {
+        const fresh = routeNewTerms(spots, terms, slugs, slug);
+        expect(fresh.length, r.key + '/' + m + ' ' + slug + ': te veel nieuwe woorden').toBeLessThanOrEqual(ROUTE_TERMS_MAX);
+        for (const id of fresh) explained.add(id);
+        for (const id of terms.get(slug) ?? []) {
+          if (/^r\d/.test(id)) continue;
+          const home = spots.home.get(id)?.slug, homeAt = home ? slugs.indexOf(home) : -1;
+          expect(explained.has(id) || (homeAt >= 0 && homeAt <= i), r.key + '/' + m + ' ' + slug + ': ' + id).toBe(true);
+        }
+      });
+    }
+  });
+  it('noemt een woord alleen nieuw als de route het nog niet had', () => {
+    const r = LEER_ROUTES.find((x) => x.key === 'beveiliging')!, slugs = routeItems(nl, r, 'vak').map((x) => x.slug);
+    const firstBit = slugs.find((s) => (terms.get(s) ?? []).includes('bit'))!;
+    expect(routeNewTerms(spots, terms, slugs, firstBit)).toContain('bit');
+    const later = slugs.slice(slugs.indexOf(firstBit) + 1).find((s) => (terms.get(s) ?? []).includes('bit'));
+    if (later) expect(routeNewTerms(spots, terms, slugs, later)).not.toContain('bit');
+  });
+});
