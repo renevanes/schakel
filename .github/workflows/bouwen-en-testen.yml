@@ -22,5 +22,9 @@ jobs:
       - run: npm ci
       - run: npm test
       - run: npm run build
+      - name: Grootte-budget
+        run: node scripts/grootte.mjs
+      - name: Bekende lekken in pakketten
+        run: npm audit --audit-level=high && npm audit --audit-level=high --prefix buddy
       - name: Chatserver nakijken
         run: npm ci --prefix buddy && npm run typecheck --prefix buddy
