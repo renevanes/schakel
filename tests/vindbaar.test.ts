@@ -63,7 +63,7 @@ describe('losse pagina\'s per pad, les en begrip', () => {
   });
 });
 
-describe('Begin bij een vraag', () => {
+describe('Begin met een vraag', () => {
   it('elke vraag opent een les die in een pad staat', () => {
     const slugs = new Set(PATHS.flatMap((p) => pathItems(nl, p).map((it) => it.slug)));
     for (const sq of START_QUESTIONS) expect(slugs.has(sq.slug), sq.slug).toBe(true);

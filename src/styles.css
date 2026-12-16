@@ -272,7 +272,9 @@ a.pill { text-decoration: none; }
 @media (max-width: 420px) { .top { gap: 6px; padding-inline: 8px; } }
 @media (max-width: 360px) {
   .top { gap: 4px; padding-inline: 6px; }
-  .top .logo { font-size: 1.125rem; }
+  /* Houd de vijf bedieningselementen ook bij extra grote leestekst bereikbaar. */
+  .top .logo { font-size: min(1.125rem, 18px); }
+  .top .pill { font-size: min(.75rem, 12px); }
 }
 button.pill { background: transparent; font-family: inherit; cursor: pointer; }
 .top .tag { min-width: 0; }
