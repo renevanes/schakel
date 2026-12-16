@@ -4,7 +4,7 @@
  */
 import { DEVICES, MESSAGES, NET_CHAPTER, NET_LESSONS, PACKETS, PACKET_START, ROUTE_PACKETS, SECRET, SECRET_SHIFT } from './content/netwerk-lessen';
 import type { Words } from './content/pc-lessen';
-import { downloadSec, glasMs, satMs, pariteit, serversNodig, uitUren, WIRE_WORD, YEAR, bitsOf, charset, fingerprint, guessSeconds, numberOf, powMod, shift } from './netwerk-core';
+import { downloadSec, glasMs, satMs, slotTijd, pariteit, serversNodig, uitUren, WIRE_WORD, YEAR, bitsOf, charset, fingerprint, guessSeconds, numberOf, powMod, shift } from './netwerk-core';
 import { FACTORS, FACTOR_KINDS, FINGER_CHANGED, FINGER_ORIGINAL, KEY_MOD, KEY_OPEN, KEY_SECRET, KEY_TRY, AGENT_STEPS, ATTACKS, ATTACK_GOALS, BACKUPS, NAME_BOX, KNOCKS, PATCH_START, PATCH_STEPS, SITES, WIFI } from './content/beveiliging-lessen';
 import { icon } from './icons';
 import { lang, t } from './i18n';
@@ -12,6 +12,7 @@ import { renderKijkLesson, type KijkSet, type Widget } from './pc';
 import { keuzeRondes, matchWidget, orderWidget, twoWayWidget } from './kijk-widgets';
 import { BEL_STAPPEN, CEL_KEUZES, CEL_MBIT, CEL_RONDES, CLOUD_DINGEN, DC_DINGEN, DC_KEUZES, DC_RONDES, DOWNLOAD_KEUZES, DOWNLOAD_MBIT, DOWNLOAD_RONDES, KABEL_KEUZES, KABEL_RONDES, SAT_KEUZES, SAT_RONDES, WEB_STAPPEN } from './content/internet-lessen';
 import { DICHTBIJ_DINGEN, NEGEN_KEUZES, NEGEN_RONDES, NEGEN_UREN, PER_SERVER, RAID_RONDES, UITVAL_STAPPEN, UITVAL_START, VERDEEL_KEUZES, VERDEEL_RONDES } from './content/altijd-aan-lessen';
+import { DH_A, DH_B, DH_G, DH_KEUZES, DH_P, LOGBOEK, SLOT_CODE } from './content/beveiliging-vak-lessen';
 import './netwerk.css';
 
 const w = (x: Words): string => x[lang === 'en' ? 1 : 0];
@@ -208,6 +209,39 @@ const WIDGETS: Record<string, Widget> = {
   negens: keuzeRondes(NEGEN_RONDES.length, (i) => w(NEGEN_RONDES[i].wat), (i) => uitUren(NEGEN_UREN, NEGEN_RONDES[i].pct, NEGEN_RONDES[i].twee), NEGEN_KEUZES, (v) => num(v) + t(' uur'), t('Reken het deel uit dat hij niet werkt, van 10 000 uur.'), (i) => t('Goed: ') + num(uitUren(NEGEN_UREN, NEGEN_RONDES[i].pct, NEGEN_RONDES[i].twee)) + t(' uur.'), t('Twee servers van twee negens halen samen vier negens.')),
   verdelen: keuzeRondes(VERDEEL_RONDES.length, (i) => w(VERDEEL_RONDES[i].wat), (i) => serversNodig(VERDEEL_RONDES[i].vragen, PER_SERVER, VERDEEL_RONDES[i].reserve), VERDEEL_KEUZES, (v) => num(v), t('Deel het aantal vragen door 300.'), (i) => t('Goed: ') + serversNodig(VERDEEL_RONDES[i].vragen, PER_SERVER, VERDEEL_RONDES[i].reserve) + t(' servers.'), t('Met één extra kan er altijd een uitvallen.')),
   dichtbij: twoWayWidget(DICHTBIJ_DINGEN, ['check', () => t('Kopie dichtbij')], ['x', () => t('Van de bron')], () => t('Alles goed. Wat voor iedereen hetzelfde is, kan dichtbij staan.')),
+  zijkanaal: {
+    html: () => '<p class="pc-big" data-q role="status"></p><div class="row" data-opts role="group" aria-label="' + t('Keuzes') + '"></div><p data-say role="status"></p>',
+    mount: (root, done) => {
+      let ronde = 0;
+      const n = SLOT_CODE.length, veilig = () => ronde >= n;
+      const gok = (d: number): string => SLOT_CODE.slice(0, Math.min(ronde, n)) + d + '0'.repeat(Math.max(0, n - ronde - 1));
+      const draw = () => {
+        const q = root.querySelector('[data-q]')!, opts = root.querySelector('[data-opts]')!;
+        if (ronde > n) { q.textContent = ''; opts.innerHTML = ''; return; }
+        q.textContent = veilig() ? t('Nu vergelijkt het slot in constante tijd. Welk eerste cijfer klopt?') : t('Code tot nu toe: ') + (SLOT_CODE.slice(0, ronde) || '–') + '. ' + t('Welk cijfer komt op plek ') + (ronde + 1) + '?';
+        opts.innerHTML = Array.from({ length: 10 }, (_, d) => '<button type="button" class="chip" data-v="' + d + '">' + d + ' · ' + slotTijd(SLOT_CODE, veilig() ? String(d) + '00' : gok(d), veilig()) + ' µs</button>').join('') +
+          (veilig() ? '<button type="button" class="chip" data-v="-1">' + t('Niet te zien') + '</button>' : '');
+      };
+      root.querySelector<HTMLElement>('[data-opts]')!.onclick = (e) => {
+        const b = (e.target as HTMLElement).closest<HTMLElement>('[data-v]');
+        if (!b) return;
+        const v = +b.dataset.v!, say = root.querySelector('[data-say]')!;
+        if (veilig()) {
+          if (v !== -1) { say.textContent = t('Alle tijden zijn gelijk, dus de tijd zegt niets over het cijfer.'); return; }
+          say.textContent = t('Goed: als elke poging even lang duurt, verraadt de tijd niets.'); ronde++; done(); draw(); return;
+        }
+        if (String(v) !== SLOT_CODE[ronde]) { say.textContent = t('Kijk welk cijfer het langst duurde.'); return; }
+        ronde++;
+        say.textContent = veilig() ? t('Gevonden: ') + SLOT_CODE + t('. In hooguit 30 pogingen in plaats van 1000.') : t('Goed: dat cijfer duurde langer.');
+        draw();
+      };
+      draw();
+    },
+  },
+  dh: keuzeRondes(4, (i) => [t('Anna stuurt 2³ mod 11. Welk getal?'), t('Bram stuurt 2⁴ mod 11. Welk getal?'), t('Anna krijgt 5 en rekent 5³ mod 11. Welke sleutel?'), t('Bram krijgt 8 en rekent 8⁴ mod 11. Welke sleutel?')][i],
+    (i) => [powMod(DH_G, DH_A, DH_P), powMod(DH_G, DH_B, DH_P), powMod(powMod(DH_G, DH_B, DH_P), DH_A, DH_P), powMod(powMod(DH_G, DH_A, DH_P), DH_B, DH_P)][i],
+    DH_KEUZES, (v) => String(v), t('Reken de macht uit en neem de rest na delen door 11.'), () => t('Goed.'), t('Allebei 4: dezelfde sleutel, zonder dat hij over de lijn ging.')),
+  logboek: twoWayWidget(LOGBOEK, ['check', () => t('Normaal')], ['x', () => t('Verdacht')], () => t('Alles goed. Een patroon zie je pas als je weet wat normaal is.')),
   nep: twoWayWidget(MESSAGES.map((m) => ({ what: m.what, yes: !m.fake })), ['check', () => t('Vertrouw ik')], ['x', () => t('Nep')], () => t('Alles goed. Bij twijfel: niet klikken.')),
 };
 

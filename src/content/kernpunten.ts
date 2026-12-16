@@ -361,6 +361,21 @@ export const KERNPUNTEN: Record<string, Point[]> = {
     ["Koelen met buitenlucht maakt een datacenter zuiniger.", "Cooling with outside air makes a data centre more efficient."],
     ["De warmte kan huizen en kassen in de buurt verwarmen.", "The heat can warm homes and greenhouses nearby."],
   ],
+  'net-vak-wat-een-chip-verraadt': [
+    ["Hoe lang een chip rekent, kan iets over een geheim verraden.", "How long a chip calculates can give away something about a secret."],
+    ["Ook de stroom van een chip hangt af van de bits van de sleutel.", "A chip’s current also depends on the bits of the key."],
+    ["Goede chips rekenen altijd even lang en verstoppen hun sleutel in wisselende stukjes.", "Good chips always take the same time and hide their key in changing pieces."],
+  ],
+  'net-vak-sleutel-afspreken': [
+    ["Met rekenen met rest komen twee kanten op dezelfde sleutel uit zonder die te versturen.", "With remainder arithmetic two sides arrive at the same key without sending it."],
+    ["Vooruit rekenen is snel, terugrekenen kost bij grote getallen te veel werk.", "Calculating forwards is fast, working back costs too much work with big numbers."],
+    ["Een handtekening bewijst met wie je de sleutel afspreekt.", "A signature proves who you are agreeing the key with."],
+  ],
+  'net-vak-aanval-in-het-logboek': [
+    ["Een server schrijft alles wat er gebeurt op in een logboek.", "A server writes down everything that happens in a log."],
+    ["Raden en aftasten laten een patroon achter dat je kunt herkennen.", "Guessing and probing leave a pattern you can recognise."],
+    ["Wie weet wat normaal is, ziet wat afwijkt, maar moet oppassen voor vals alarm.", "Whoever knows what is normal sees what stands out, but must watch out for false alarms."],
+  ],
   'net-dubbel-bewaren': [
     ["Een datacenter bewaart alles minstens twee keer, want schijven gaan kapot.", "A data centre stores everything at least twice, because disks break."],
     ["Met een controleschijf reken je een kapotte schijf terug.", "With a check disk you work out a broken disk again."],

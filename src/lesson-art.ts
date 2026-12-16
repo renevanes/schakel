@@ -1094,7 +1094,53 @@ const ALT: Record<string, Art[]> = {
     [['Eén keer over de zee, vaak dichtbij.', 'Once over the sea, often nearby.'], golfjes(0, 90) + '<path d="M30 70H110" class="sig"/>' + rek(120, 20, 5) + '<path d="M164 40L210 20M164 60H210M164 80L210 100" class="arrow"/>'],
   ],
 };
-const CARDS: Record<string, Art[]> = { ...DIEP, ...NET, ...SEC, ...INT, ...ALT, ...AI, ...PC, ...REKEN, ...VERHAAL, ...AI_VERHAAL, ...AI_OMJEHEEN, ...AI_STAP_ART, ...VAK_ART, ...AI_VAK_ART, ...PAD_VERHAAL_ART, ...GESCHIEDENIS_ART, ...APPARATEN_ART, ...IDEEEN_ART, ...SOFTWARE_ART };
+/* Onder de motorkap (zesde deel van Netwerk, Technisch niveau). */
+const staaf = (x: number, h: number, hot = false): string => '<rect x="' + x + '" y="' + (100 - h) + '" width="14" height="' + h + '" rx="2" class="' + (hot ? 'hot' : 'code') + '"/>';
+const logRegel = (y: number, s: string, hot = false): string => '<rect x="14" y="' + (y - 13) + '" width="212" height="18" rx="3" class="' + (hot ? 'hot' : 'paper') + '"/>' + tx(20, y, s, 'small');
+const SEC_VAK: Record<string, Art[]> = {
+  'net-vak-wat-een-chip-verraadt': [
+    [['Is het eerste cijfer goed, dan duurt het nee iets langer.', 'If the first digit is right, the no takes a little longer.'],
+      [0, 1, 2, 3, 4, 5, 6, 7, 8, 9].map((d) => staaf(16 + d * 21, d === 4 ? 70 : 44, d === 4) + tx(23 + d * 21, 114, String(d), 'mid small')).join('') + tx(120, 18, L('tijd per cijfer', 'time per digit'), 'mid small')],
+    [['De spanning over een kleine stroomrem laat het rekenen zien.', 'The voltage across a small brake shows the calculation.'],
+      '<rect x="20" y="30" width="60" height="60" rx="4" class="chip"/>' + tx(50, 64, 'chip', 'mid small') + '<path d="M50 30V12H120M50 90V108" class="w"/><rect x="120" y="6" width="30" height="12" rx="2" class="part"/>' +
+      '<rect x="100" y="40" width="130" height="64" rx="4" class="screen"/><path d="M106 80h10l4-20 6 30 5-24 6 18h8l4-26 6 34 5-22 8 14h40" class="sig"/>'],
+    [['Uit het tussengeheugen komt iets sneller dan van ver weg.', 'From the in-between memory something comes faster than from far away.'],
+      '<rect x="20" y="40" width="50" height="40" rx="4" class="chip"/>' + tx(45, 64, 'cpu', 'mid small') + '<rect x="90" y="44" width="40" height="32" rx="3" class="code"/>' + tx(110, 64, 'cache', 'mid tiny') + '<rect x="170" y="30" width="56" height="60" rx="3" class="part"/>' + tx(198, 64, L('geheugen', 'memory'), 'mid tiny') +
+      '<path d="M70 60H90" class="arrow"/><path d="M130 60H170" class="arrow dash"/>' + tx(80, 100, '1 ns', 'mid tiny') + tx(150, 100, '100 ns', 'mid tiny')],
+    [['Kijk altijd alle cijfers na: dan duurt elke poging even lang.', 'Always check all digits: then every try takes the same time.'],
+      [0, 1, 2, 3, 4, 5, 6, 7, 8, 9].map((d) => staaf(16 + d * 21, 60) + tx(23 + d * 21, 114, String(d), 'mid small')).join('') + tx(120, 18, L('overal even lang', 'the same everywhere'), 'mid small')],
+    [['De sleutel in stukjes die elke keer anders zijn.', 'The key in pieces that are different every time.'],
+      lock(50, 56) + '<path d="M74 64H100" class="arrow"/>' + bitjes(110, 30, '1011') + tx(186, 44, 'k₁', 'small') + bitjes(110, 64, '0110') + tx(186, 78, 'k₂', 'small')],
+  ],
+  'net-vak-sleutel-afspreken': [
+    [['Hoe spreek je een sleutel af als iedereen meeleest?', 'How do you agree a key when everyone reads along?'],
+      device(40, 50, 'Anna') + device(200, 50, 'Bram') + '<path d="M70 50H170" class="sig dash"/>' + '<circle cx="120" cy="90" r="12" class="paper"/><circle cx="116" cy="88" r="2" class="dot"/><circle cx="124" cy="88" r="2" class="dot"/>' + tx(120, 116, 'Eva', 'mid tiny')],
+    [['Rekenen met rest: 16 gedeeld door 11 laat 5 over.', 'Remainder arithmetic: 16 divided by 11 leaves 5.'],
+      '<circle cx="70" cy="60" r="42" class="paper"/>' + Array.from({ length: 11 }, (_, i) => tx(70 + 32 * Math.sin((i * 2 * Math.PI) / 11), 64 - 32 * Math.cos((i * 2 * Math.PI) / 11), String(i), 'mid tiny' + (i === 5 ? ' one' : ''))).join('') +
+      tx(170, 40, '2⁴ = 16', 'mid') + tx(170, 70, '16 mod 11', 'mid small') + tx(170, 96, '= 5', 'mid')],
+    [['Anna stuurt 8, Bram stuurt 5, en allebei vinden ze 4.', 'Anna sends 8, Bram sends 5, and both find 4.'],
+      tx(40, 24, 'Anna', 'mid small') + tx(200, 24, 'Bram', 'mid small') + tx(40, 48, 'a = 3', 'mid small') + tx(200, 48, 'b = 4', 'mid small') +
+      '<path d="M66 64H174" class="arrow"/>' + tx(120, 60, '8', 'mid small') + '<path d="M174 82H66" class="arrow"/>' + tx(120, 78, '5', 'mid small') + tx(40, 108, '5³→4', 'mid small one') + tx(200, 108, '8⁴→4', 'mid small one')],
+    [['Eva ziet 11, 2, 8 en 5, maar niet de sleutel.', 'Eva sees 11, 2, 8 and 5, but not the key.'],
+      bubble(20, 16, 200, 40) + tx(120, 42, '11 · 2 · 8 · 5', 'mid') + tx(120, 92, L('sleutel = ?', 'key = ?'), 'mid')],
+    [['Eva in het midden spreekt twee sleutels af.', 'Eva in the middle agrees two keys.'],
+      device(30, 50, 'Anna') + device(210, 50, 'Bram') + '<circle cx="120" cy="50" r="16" class="hot"/>' + tx(120, 88, 'Eva', 'mid tiny') + '<path d="M58 50H100M140 50H182" class="sig"/>' + lock(80, 30) + lock(160, 30)],
+  ],
+  'net-vak-aanval-in-het-logboek': [
+    [['Bij alles wat er gebeurt, schrijft de server een regel.', 'For everything that happens, the server writes a line.'],
+      logRegel(26, L('08:01 sam ingelogd', '08:01 sam logged in')) + logRegel(52, L('08:03 bestand bewaard', '08:03 file saved')) + logRegel(78, L('08:05 noor ingelogd', '08:05 noor logged in')) + logRegel(104, L('08:06 backup klaar', '08:06 backup done'))],
+    [['Honderden mislukte pogingen van één adres.', 'Hundreds of failed tries from one address.'],
+      logRegel(26, L('03:12 mislukt admin', '03:12 failed admin'), true) + logRegel(52, L('03:12 mislukt admin', '03:12 failed admin'), true) + logRegel(78, L('03:12 mislukt admin', '03:12 failed admin'), true) + tx(120, 108, '× 400', 'mid')],
+    [['Eén adres klopt op poort na poort.', 'One address knocks on port after port.'],
+      '<rect x="150" y="20" width="76" height="84" rx="4" class="part"/>' + [0, 1, 2, 3, 4, 5].map((i) => '<rect x="' + (156 + (i % 2) * 34) + '" y="' + (28 + Math.floor(i / 2) * 24) + '" width="26" height="18" rx="2" class="paper"/>').join('') +
+      device(40, 54, L('aanvaller', 'attacker')) + '<path d="M70 40L150 36M70 50L150 60M70 60L150 84" class="arrow dash"/>'],
+    [['Een gewone dag, en één nacht die afwijkt.', 'An ordinary day, and one night that stands out.'],
+      [3, 2, 1, 1, 2, 6, 8, 9, 8, 7, 5, 9].map((h, i) => staaf(18 + i * 18, h * 8)).join('') + '<rect x="36" y="20" width="14" height="80" rx="2" class="hot"/>' + tx(43, 14, '04:00', 'mid tiny')],
+    [['Na elke fout twee keer zo lang wachten.', 'After every mistake wait twice as long.'],
+      [1, 2, 4, 8, 16, 32].map((v, i) => staaf(30 + i * 32, Math.min(90, v * 2.8)) + tx(37 + i * 32, 114, String(v), 'mid tiny')).join('') + tx(120, 18, L('seconden wachten', 'seconds of waiting'), 'mid small')],
+  ],
+};
+const CARDS: Record<string, Art[]> = { ...DIEP, ...NET, ...SEC, ...INT, ...ALT, ...SEC_VAK, ...AI, ...PC, ...REKEN, ...VERHAAL, ...AI_VERHAAL, ...AI_OMJEHEEN, ...AI_STAP_ART, ...VAK_ART, ...AI_VAK_ART, ...PAD_VERHAAL_ART, ...GESCHIEDENIS_ART, ...APPARATEN_ART, ...IDEEEN_ART, ...SOFTWARE_ART };
 /* Tekeningen bij de extra uitlegkaarten komen achter de tekeningen die de les al had. */
 for (const [slug, extra] of Object.entries(AI_VERDIEPING_ART)) CARDS[slug] = [...(CARDS[slug] ?? []), ...extra];
 export function lessonArt(slug: string, n: number): string {

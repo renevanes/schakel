@@ -6,6 +6,8 @@
 
 /** Gewone woorden: gewoon Nederlands of Engels, of een samenstelling van woorden die al uitgelegd zijn. Kleine letters. */
 export const GEWOON: string[] = [
+  /* Netwerk, deel Onder de motorkap (route Beveiliging, maat Vak, 16 dec 2026). */
+  'Aᵇ', 'Beveiligingschips', 'Bᵃ', 'Defenders', 'Poortnummers', 'Sproeien', 'Square-and-multiply', 'Verdedigers', 'achterhalen', 'affected', 'analysis', 'anomaliedetectie', 'anomaly', 'attack', 'authenticity', 'beheer', 'benodigde', 'beveiligde', 'bijwerking', 'browsers', 'clouddiensten', 'combineer', 'completing', 'decoy', 'definitie', 'definition', 'discrete-logaritmeprobleem', 'doorzoeken', 'draaiboek', 'echtheid', 'elliptic', 'elliptische', 'evaluated', 'event', 'exchange', 'exponent', 'firewalllogboek', 'flushes', 'foutaanvallen', 'geheimhouding', 'geheugenregel', 'gekeurd', 'getroffen', 'gokte', 'gᵃ', 'gᵃᵇ', 'gᵇ', 'inbraak', 'insert', 'invoegen', 'kwadrateren', 'lab', 'logarithms', 'logaritmen', 'logregel', 'logs', 'lokmachine', 'mislukkingen', 'modulair', 'modular', 'nepstappen', 'ondertekent', 'playbook', 'poortscan', 'priemgetal', 'reconstruct', 'reconstrueren', 'scan', 'schone', 'secrecy', 'shuffles', 'slachtoffer', 'snelheidsbegrenzing', 'spraying', 'sproeien', 'stricter', 'sub-exponentially', 'transcript', 'uitwisseling', 'veiligstellen', 'vermogensanalyse', 'verzamelsysteem', 'victim', 'zijkanaal', 'zijkanaalaanval', 'zorgvuldige',
   /* Hoe apparaten werken, delen Waar ben je? en Je telefoon van binnen (15 dec 2026). */
   'Coriolis', 'Landmeters', 'Russian', 'Russische', 'Scherpstellen', 'Surveyors', 'achtje', 'bayerpatroon', 'bewegingen', 'buienradar', 'bundels', 'charts', 'clouds', 'condenseert', 'condenses', 'corioliskracht', 'correctie', 'databundel', 'deforms', 'disturbs', 'dorp', 'dorpen', 'draaimolen', 'driehoeksmeting', 'east-west', 'filterpatroon', 'flying', 'gissen', 'guards', 'halfrond', 'halleffect', 'hemisphere', 'kerbs', 'laadpunt', 'laserscanner', 'lezer', 'lijsten', 'meetstation', 'movements', 'noordelijk', 'northern', 'onbekend', 'oost-west', 'paal', 'paaltjes', 'parkeren', 'pedestrians', 'planten', 'relativiteitstheorie', 'relativity', 'relies', 'roundabout', 'ruisen', 'scherpste', 'seabed', 'sharpest', 'sluiter', 'stoepranden', 'stormen', 'storms', 'telefoonfoto', 'tractors', 'trekkers', 'triangulation', 'trilateratie', 'trilateration', 'ultrasoon', 'unknowns', 'veert', 'verstoort', 'vervormt', 'village', 'villages', 'vliegt', 'voetgangers', 'waaier', 'wolken', 'zeebodem', 'zeekaarten',
   /* Ideeën achter de computer, niveauteksten (15 dec 2026). */
@@ -147,6 +149,7 @@ export const GEWOON: string[] = [
  * Die leggen niets uit en hoeven dus geen begrip te zijn.
  */
 export const NAMEN: string[] = [
+  'Boneh', 'Brumley', 'Criteria', 'Flush', 'Jaffe', 'Jun', 'KEM', 'Meltdown', 'ML', 'NTP', 'Reload', 'SIEM', 'Spectre', 'Welcome123', 'Welkom123', 'X25519',
   'CDN', 'Raft',
   'BeiDou', 'GLONASS', 'DVD', 'Carson', 'Carson’s',
   'BMP', 'CDs', 'DEFLATE', 'ECC', 'LDPC', 'NP', 'PNG', 'RLE', 'RSA', 'TIFF', 'Böhm', 'Cantor', 'Collatz', 'Git', 'Hanoi', 'Huffman', 'Huffman-code', 'Jacopini', 'Solomon', 'Timsort', 'al-Chwarizmi', 'al-Khwarizmi', 'Persian', 'Perzische', 'git', 'goto', 'bisect',
