@@ -1,0 +1,41 @@
+# Houdt bibliotheken en Actions bij. Elke maandag kijkt Dependabot of er nieuwere versies zijn.
+# Kleine updates komen samen in één PR; de workflow Dependabot mergen merget die zodra alles slaagt.
+# Een hoofdversie (zoals vite 8 naar 9) krijgt een eigen PR die Claude nakijkt.
+version: 2
+updates:
+  - package-ecosystem: npm
+    directory: /
+    schedule:
+      interval: weekly
+      day: monday
+      time: '06:00'
+      timezone: Europe/Amsterdam
+    commit-message:
+      prefix: Bijwerken
+    groups:
+      site:
+        update-types: [minor, patch]
+  - package-ecosystem: npm
+    directory: /buddy
+    schedule:
+      interval: weekly
+      day: monday
+      time: '06:00'
+      timezone: Europe/Amsterdam
+    commit-message:
+      prefix: Bijwerken chatserver
+    groups:
+      chatserver:
+        update-types: [minor, patch]
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
+      day: monday
+      time: '06:00'
+      timezone: Europe/Amsterdam
+    commit-message:
+      prefix: Bijwerken Actions
+    groups:
+      actions:
+        patterns: ['*']

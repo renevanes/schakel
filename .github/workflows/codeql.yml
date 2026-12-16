@@ -1,0 +1,27 @@
+# Beveiligingsscan. Zoekt in de code naar bekende fouten, zoals tekst die onveilig in de pagina komt.
+# Draait bij elke PR en elke maandag. Meldingen staan onder Security → Code scanning.
+name: Beveiligingsscan
+
+on:
+  pull_request:
+  schedule:
+    - cron: '29 5 * * 1'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  security-events: write
+
+jobs:
+  scannen:
+    name: CodeQL
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        language: [javascript-typescript, actions]
+    steps:
+      - uses: actions/checkout@v7
+      - uses: github/codeql-action/init@v4
+        with:
+          languages: ${{ matrix.language }}
+      - uses: github/codeql-action/analyze@v4

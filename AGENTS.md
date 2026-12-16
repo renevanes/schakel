@@ -48,7 +48,8 @@ Deze afspraken gelden voor iedereen die aan de code werkt, ook voor agents.
 
 - Draai voor elke push `npm test` en `npm run build`. Beide moeten slagen.
 - Elke schakeling wordt nagerekend door `checkCircuit` in `src/core.ts`. Een nieuwe les is pas klaar als hij daar zonder fouten doorheen komt en uitleg heeft bij het lesbegin en bij elke stap.
-- Gebruik altijd de nieuwste versies van bibliotheken, tools en Actions.
+- Gebruik altijd de nieuwste versies van bibliotheken, tools en Actions. Dependabot stelt ze elke maandag voor; kleine updates merget de workflow Dependabot mergen zelf, een hoofdversie kijkt Claude na.
+- `scripts/grootte.mjs` houdt een grootte-budget bij voor de gebouwde site. Wordt een bestand kleiner, zet dan het budget omlaag; wordt het groter, maak het eerst kleiner in plaats van het budget te verhogen.
 - De site moet volledig werken op een telefoon, ook zonder internet. Haal niets op bij andere bedrijven: geen lettertypes, scripts of statistieken van buiten. Eén uitzondering: Cloudflare Web Analytics telt bezoeken zonder cookies (`src/statistiek.ts`). Het laadt alleen op de echte site en in de app, en niet als iemand bij Over Schakel kiest voor Tel mijn bezoeken niet mee of de browser vraagt niet te volgen. Tweede uitzondering: het reactievak van giscus (`src/reacties.ts`), en alleen na een tik op Toon reacties.
 
 ## Android-app

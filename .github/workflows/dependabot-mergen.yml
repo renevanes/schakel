@@ -1,0 +1,45 @@
+# Merget een PR van Dependabot vanzelf als het een kleine update is (geen hoofdversie)
+# en de site, de tests en de chatserver er nog mee werken. Daarna zet Publiceren de site opnieuw live.
+# Een hoofdversie blijft open staan; die kijkt Claude na in de wekelijkse onderhoudsronde.
+name: Dependabot mergen
+
+on:
+  pull_request:
+
+permissions:
+  contents: write
+  pull-requests: write
+  actions: write
+
+jobs:
+  mergen:
+    name: Kleine update mergen
+    if: github.event.pull_request.user.login == 'dependabot[bot]'
+    runs-on: ubuntu-latest
+    steps:
+      - id: meta
+        uses: dependabot/fetch-metadata@v3
+      - uses: actions/checkout@v7
+        if: steps.meta.outputs.update-type != 'version-update:semver-major'
+      - uses: actions/setup-node@v7
+        if: steps.meta.outputs.update-type != 'version-update:semver-major'
+        with:
+          node-version: lts/*
+          cache: npm
+      - name: Testen en bouwen
+        if: steps.meta.outputs.update-type != 'version-update:semver-major'
+        run: |
+          npm ci
+          npm test
+          npm run build
+          node scripts/grootte.mjs
+          npm ci --prefix buddy
+          npm run typecheck --prefix buddy
+      - name: Mergen en publiceren
+        if: steps.meta.outputs.update-type != 'version-update:semver-major'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PR: ${{ github.event.pull_request.html_url }}
+        run: |
+          gh pr merge "$PR" --squash --delete-branch
+          gh workflow run publiceren.yml --ref main
