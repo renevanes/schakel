@@ -1,1 +1,0 @@
-De carrousel op Start wisselt sneller, na vier seconden, en heeft geen knoppen Vorige, Volgende en Pauze meer: blader met de pijl terug en vooruit in de carrousel en tik op de vraag om hem te openen.
