@@ -31,9 +31,7 @@ const IT_TERMEN: Record<string, string[]> = {
 };
 
 /** Nog geen begrip. Wordt een term een begrip, haal hem dan hier weg. */
-const NOG_TE_DOEN = new Set([
-  'database', 'spreadsheet', 'Unicode', 'emoji', 'grafiek', 'gemiddelde', 'zip',
-]);
+const NOG_TE_DOEN = new Set<string>();
 
 describe('gangbare IT-termen', () => {
   const all = Object.values(IT_TERMEN).flat();

@@ -201,6 +201,7 @@ export const TERM_LESSON: Record<string, string> = {
   firewall: 'net-firewall', malware: 'net-wat-is-een-aanval', hacker: 'net-wat-is-een-aanval', datalek: 'net-wat-is-een-aanval',
   socialengineering: 'net-wat-is-een-aanval', privacy: 'ai-slim-en-veilig', certificaat: 'net-slotje', hash: 'net-vingerafdruk',
   handtekening: 'net-sleutelpaar', captcha: 'ai-plaatjes-herkennen', apptoestemming: 'net-wat-apps-over-je-weten',
+  database: 'prog-een-app-en-een-server', spreadsheet: 'data-grafiek-lezen', grafiek: 'data-grafiek-lezen', gemiddelde: 'data-grafiek-lezen', zip: 'idee-inpakken-zonder-verlies',
   streamen: 'app-muziek-streamen', stuurprogramma: 'pcb-besturingssysteem-erop', transformator: 'app-transformator-en-oplader',
   internet: 'verhaal-netwerk-reis-van-een-bericht', email: 'verhaal-netwerk-reis-van-een-bericht', website: 'net-hoe-een-website-werkt', browser: 'net-hoe-een-website-werkt', webadres: 'net-hoe-een-website-werkt', account: 'net-wachtwoorden',
   downloaden: 'net-koper-en-glasvezel', socialemedia: 'ai-wat-je-hierna-ziet', melding: 'prog-een-app-en-een-server', app: 'prog-een-app-en-een-server', zoekmachine: 'net-hoe-een-zoekmachine-kiest',
