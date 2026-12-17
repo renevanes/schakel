@@ -6,7 +6,7 @@ import { describe, expect, it } from 'vitest';
  * emmertje (condensator), lampje (LED), stroomrem (weerstand). Een ander woord voor
  * hetzelfde onderdeel, zoals laadvat, maakt de uitleg verwarrend.
  */
-const files = ['src/content', 'src'].flatMap((d) => readdirSync(d).filter((f) => f.endsWith('.ts')).map((f) => d + '/' + f));
+const files = [...readdirSync('src/content', { recursive: true, encoding: 'utf8' }).map((f) => 'src/content/' + f), ...readdirSync('src').map((f) => 'src/' + f)].filter((f) => f.endsWith('.ts'));
 const text = files.map((f) => [f, readFileSync(f, 'utf8')] as const);
 
 const content = text.filter(([f]) => f.startsWith('src/content/'));

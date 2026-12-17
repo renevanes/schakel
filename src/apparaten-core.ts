@@ -1,6 +1,6 @@
 /**
  * Hoe apparaten werken: de rekenregels van de proefjes, zonder scherm (ook in de tests).
- * De teksten en gegevens staan in content/apparaten-lessen.ts, het scherm in apparaten.ts.
+ * De teksten staan per deel in content/apparaten/, de gegevens in content/apparaten-lessen.ts, het scherm in apparaten.ts.
  */
 
 /** Snelheid van geluid in lucht van 20 °C, in meter per seconde. */
