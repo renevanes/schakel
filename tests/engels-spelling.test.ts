@@ -1,0 +1,66 @@
+/**
+ * Het Engels volgt één spelling en dezelfde namen (nakijkronde Engels, 17 dec 2026).
+ * Britse spelling (colour, centre, neighbour, recognise, grey, signalling), de geheugenknop heet SAVE
+ * en delen schrijf je met ÷, niet met een dubbele punt. Leest alle tekst in src/content/en*.ts
+ * en de Engelse helft van elk paar ['Nederlands', 'English'] in de andere lesbestanden.
+ */
+import { describe, expect, it } from 'vitest';
+import { readFileSync, readdirSync } from 'fs';
+import { parseAst } from 'rolldown/parseAst';
+
+const REGELS: [RegExp, string][] = [
+  [/\bcolor(s|ed|ful|ing)?\b/i, 'colour'],
+  [/\bcenter(s|ed)?\b/i, 'centre'],
+  [/\bneighbor/i, 'neighbour'],
+  [/\brecogniz/i, 'recognise'],
+  [/\bsignaling\b/i, 'signalling'],
+  [/\bgray\b/, 'grey'],
+  [/\bSTORE\b/, 'SAVE'],
+  [/\d\s:\s\d/, '÷'],
+];
+
+type Node = { type?: string; [k: string]: unknown };
+const str = (n: Node | undefined): string | null =>
+  n?.type === 'Literal' && typeof n.value === 'string' ? n.value
+    : n?.type === 'TemplateLiteral' && (n.expressions as unknown[]).length === 0 ? ((n.quasis as { value: { cooked: string } }[])[0].value.cooked) : null;
+/** Alleen zinnen: geen code, CSS of adressen. */
+const zin = (s: string) => /\s/.test(s) && !/[{};=]|var\(|https?:|<\w/.test(s);
+
+describe('Engelse spelling', () => {
+  it('gebruikt Britse spelling, SAVE en ÷', () => {
+    const fout: string[] = [];
+    const check = (f: string, s: string | null) => {
+      if (!s || !zin(s)) return;
+      for (const [re, goed] of REGELS) if (re.test(s)) fout.push(`${f}: ${goed}: ${s.slice(0, 80)}`);
+    };
+    const dir = 'src/content';
+    for (const f of readdirSync(dir).filter((x) => x.endsWith('.ts'))) {
+      const en = f.startsWith('en');
+      if (!en && f.startsWith('nl')) continue;
+      const walk = (n: unknown): void => {
+        if (!n || typeof n !== 'object') return;
+        if (Array.isArray(n)) { n.forEach(walk); return; }
+        const node = n as Node;
+        if (en) {
+          // In en-ui zijn de sleutels Nederlands; kijk alleen naar waarden en losse tekst.
+          if (node.type === 'Property') { walk(node.value); return; }
+          check(f, str(node));
+        } else if (node.type === 'ArrayExpression' && (node.elements as Node[]).length === 2) {
+          const [a, b] = (node.elements as Node[]).map(str);
+          if (a && b) check(f, b);
+        } else if (node.type === 'Property' && (node.key as Node)?.type === 'Identifier' && (node.key as { name: string }).name === 'en') {
+          const walkEn = (m: unknown): void => {
+            if (!m || typeof m !== 'object') return;
+            if (Array.isArray(m)) { m.forEach(walkEn); return; }
+            const mm = m as Node; check(f, str(mm));
+            for (const k in mm) if (k !== 'start' && k !== 'end') walkEn(mm[k]);
+          };
+          walkEn(node.value); return;
+        }
+        for (const k in node) if (k !== 'start' && k !== 'end') walk(node[k]);
+      };
+      walk(parseAst(readFileSync(dir + '/' + f, 'utf8'), { lang: 'ts' }));
+    }
+    expect(fout).toEqual([]);
+  });
+});

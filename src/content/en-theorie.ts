@@ -441,14 +441,14 @@ export const theoryEn: Record<string, TheoryText> = {
   'delen-is-vaak-aftrekken': {
     title: 'Dividing is subtracting many times', sub: 'How many times does it fit?',
     cards: [
-      ['How many times does it fit?', '13 divided by 4: take 4 away as often as you can. 13, 9, 5, 1. That works three times, and 1 is left. So 13 : 4 = 3, remainder 1.'],
+      ['How many times does it fit?', '13 divided by 4: take 4 away as often as you can. 13, 9, 5, 1. That works three times, and 1 is left. So 13 ÷ 4 = 3, remainder 1.'],
       ['The counter counts along', 'At every tick B is taken from the memory and the counter goes up by one. At the end the counter is the answer and the memory is the remainder.'],
       ['Borrowing means stop', 'When B no longer fits, the calculating heart has to borrow. That signal stops the machine before the memory goes below 0.'],
     ],
     quiz: [
-      ['What is 17 : 5?', ['3, remainder 2', '3, remainder 0', '4, remainder 1', "2, remainder 7"], '17, 12, 7, 2: three times 5 taken away, and 2 is left.'],
+      ['What is 17 ÷ 5?', ['3, remainder 2', '3, remainder 0', '4, remainder 1', "2, remainder 7"], '17, 12, 7, 2: three times 5 taken away, and 2 is left.'],
       ['Where is the remainder when the machine is done?', ['In the memory', 'In the counter', 'In the BUSY box', "In the number you set for B"], 'The counter counted how many times. What was left in the memory is the remainder.'],
-      ['What is 20 : 4?', ['5, remainder 0', '4, remainder 4', '5, remainder 1', "6, remainder 0"], '20, 16, 12, 8, 4, 0: five times, and nothing is left.'],
+      ['What is 20 ÷ 4?', ['5, remainder 0', '4, remainder 4', '5, remainder 1', "6, remainder 0"], '20, 16, 12, 8, 4, 0: five times, and nothing is left.'],
     ],
   },
   'van-bits-naar-cijfers': {

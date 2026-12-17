@@ -19,7 +19,7 @@ export const lessons4: Record<string, LessonText> = {
     },
     predict: { q: 'You send 1, then 0, then 0, then 0, with a tick each time. Where is your 1 now?', opts: ['At the fourth light', 'At the first light', 'It is gone', "At the third light"], why: 'At every tick everything moves up one box. After four ticks the first bit is at the last box.' },
     steps: [
-      ['Press two [[blocks|chip]] <b>74HC74</b> across the center gap: the first with leg 1 in <b>e10</b>, the second with leg 1 in <b>e20</b>. Notches towards row 1.', 'Each 74HC74 holds two memory boxes (D flip-flops), just like in The memory box. Together you have four: one per bit.', 'Without boxes nothing is remembered and nothing shifts.'],
+      ['Press two [[blocks|chip]] <b>74HC74</b> across the centre gap: the first with leg 1 in <b>e10</b>, the second with leg 1 in <b>e20</b>. Notches towards row 1.', 'Each 74HC74 holds two memory boxes (D flip-flops), just like in The memory box. Together you have four: one per bit.', 'Without boxes nothing is remembered and nothing shifts.'],
       ['Give the blocks power. Connect the two <b>plus rows</b> and the two <b>minus rows</b> at the bottom. Wires from right plus to <b>j10</b> and <b>j20</b>, and from <b>a16</b> and <b>a26</b> to the <b>minus row</b>.', 'Each block gets plus on leg 14 and minus on leg 7. The lights on the right go to the right minus row, so you connect the two minus rows too.', 'Without power the blocks do nothing. Without the bridge between the minus rows the right lights stay off.'],
       ['Clear and set must rest on plus. Wires from <b>a10</b>, <b>a13</b>, <b>a20</b> and <b>a23</b> to the left <b>plus row</b>, and from <b>j11</b>, <b>j14</b>, <b>j21</b> and <b>j24</b> to the right one.', 'Clear and set work on a 0. On plus they do nothing and the box only listens to the tick.', 'A loose leg clears or sets a box at random.'],
       ['The switch wire in <b>a11</b> is the Wire: the bits come in over it. In the <b>plus row</b> it is a 1, in the <b>minus row</b> a 0.', 'This is the wire of the network. What you set here goes into the first box at the next tick.', 'Without the Wire the receiver has nothing to receive.'],
@@ -60,7 +60,7 @@ export const lessons4: Record<string, LessonText> = {
     },
     predict: { q: 'The knob is low. Only A is on. Does the light glow?', opts: ['No, A weighs too little on its own', 'Yes, every input is enough', 'Only when the knob is high', "No, because one input counts only when the others are on"], why: 'A goes through a 10k brake: a light weight. The sum is only about 1.2 volts, below the threshold of 2 volts.' },
     steps: [
-      ['Press the [[block|chip]] <b>LM393</b> across the center gap with leg 1 in <b>e10</b>. Notch towards row 1. This is a comparator: it checks which of two voltages is higher.', 'The LM393 holds two comparators. You use one: it checks whether the sum is higher than the threshold.', 'Without a comparator there is nobody to say yes or no.'],
+      ['Press the [[block|chip]] <b>LM393</b> across the centre gap with leg 1 in <b>e10</b>. Notch towards row 1. This is a comparator: it checks which of two voltages is higher.', 'The LM393 holds two comparators. You use one: it checks whether the sum is higher than the threshold.', 'Without a comparator there is nobody to say yes or no.'],
       ['Give the block power. Connect the two <b>plus rows</b> and the two <b>minus rows</b> at the bottom. Wire from <b>j10</b> to right plus, and from <b>a13</b> to left minus. You do not use the second comparator: put its inputs <b>j12</b> and <b>j13</b> on right minus.', 'The LM393 gets plus on leg 8 and minus on leg 4. You tie the inputs of the second comparator to minus.', 'Without power the block does nothing. Loose inputs pick up noise.'],
       ['The three inputs are switch wires: A in <b>a2</b>, B in <b>a3</b> and C in <b>a4</b>. Put the other end in the <b>minus row</b> (off) or the <b>plus row</b> (on).', 'The switch wires are the inputs of your neuron. In plus the input is 1, in minus it is 0.', 'Without inputs the neuron has nothing to add up.'],
       ['Now the weights. Each input goes through a brake to row 7: that is where the currents meet. A: [[10k brake|r10k]] from <b>b2</b> to <b>b7</b>. B: also 10k, from <b>c3</b> to <b>c7</b>. C: a smaller 4.7k brake, from <b>d4</b> to <b>d7</b>. A smaller brake lets more current through: so C weighs more.', 'Each input pushes current through its brake to row 7. The smaller the brake, the more current: that is the weight.', 'Without brakes an input on plus and one on minus would make a short circuit.'],
@@ -100,7 +100,7 @@ export const lessons4: Record<string, LessonText> = {
     },
     predict: { q: 'A and C are on, B is off. Does the light glow?', opts: ['Yes, because two of the three are on', 'No, because B is off', 'Only when A and B are on', "Yes, but only because C was switched on last"], why: 'The neuron counts: 1 + 0 + 1 = 2. That is the threshold, so it says yes.' },
     steps: [
-      ['Press the [[block|chip]] <b>74HC08</b> across the center gap with leg 1 in <b>e3</b>, and the block <b>74HC32</b> with leg 1 in <b>e13</b>. Notches towards row 1.', 'The 74HC08 holds four AND gatekeepers, the 74HC32 four OR gatekeepers. Together they work out whether enough inputs are on.', 'Without blocks there is nobody to count.'],
+      ['Press the [[block|chip]] <b>74HC08</b> across the centre gap with leg 1 in <b>e3</b>, and the block <b>74HC32</b> with leg 1 in <b>e13</b>. Notches towards row 1.', 'The 74HC08 holds four AND gatekeepers, the 74HC32 four OR gatekeepers. Together they work out whether enough inputs are on.', 'Without blocks there is nobody to count.'],
       ['Give the blocks power. Connect the two <b>plus rows</b> at the bottom. Wires from right plus to <b>j3</b> and <b>j13</b>, and from <b>a9</b> and <b>a19</b> to the <b>minus row</b>.', 'Each block gets plus on leg 14 and minus on leg 7, just like in The secret lock.', 'Without power the blocks do nothing and the light stays off.'],
       ['The three inputs are switch wires: A in <b>a3</b>, B in <b>a4</b> and C in <b>a7</b>. Put the other end in the <b>minus row</b> (off) or the <b>plus row</b> (on).', 'The switch wires are the inputs of your neuron. In plus the input is 1, in minus it is 0.', 'Without inputs the neuron has nothing to count.'],
       ['Each input goes to two [[AND gatekeepers|and]]. Wires from <b>c3</b> to <b>h8</b> (A), from <b>b4</b> to <b>b6</b> (B) and from <b>c7</b> to <b>h7</b> (C). Now one gatekeeper looks at A and B, one at B and C and one at A and C.', 'There are three possible pairs: A and B, B and C, A and C. Each AND gatekeeper looks at one pair. That is why every input goes to two gatekeepers.', 'If a wire is missing, one pair does not count and the neuron sometimes wrongly says no.'],
@@ -114,7 +114,7 @@ export const lessons4: Record<string, LessonText> = {
     help: [
       ['Do the notches of both blocks point to row 1?', 'First unplug the power. A block the wrong way round gets hot. Turn it around and connect the power again.'],
       ['Do both blocks have power: j3 and j13 to plus, a9 and a19 to minus?', 'Without power a block does nothing. Also check the wire that connects the two plus rows at the bottom.'],
-      ['Do the wires across the center gap go to the right row: c3 to h8, c7 to h7 and i9 to d17?', 'Count the rows again. One row off and the neuron looks at the wrong input.'],
+      ['Do the wires across the centre gap go to the right row: c3 to h8, c7 to h7 and i9 to d17?', 'Count the rows again. One row off and the neuron looks at the wrong input.'],
       ['Is every switch wire in plus or in minus with its other end?', 'A switch wire must never hang loose.'],
       HELP_POWER,
     ],
@@ -153,7 +153,7 @@ export const lessons4: Record<string, LessonText> = {
       ['Does the flat side of the valve point to the left?', 'Turn it around. The other way round, the legs are swapped.'],
       ['Is the long leg of the bucket in a6 and the short one in the minus row?', 'Turn the bucket around. The wrong way round it does not hold the charge and can get warm.'],
       ['Does the 100k brake run from c6 to b10, at the middle leg of the valve?', 'Without this leak the valve gets no current from the bucket and the light stays off.'],
-      ['Does the button sit across the center gap, with two legs on the left and two on the right?', 'Pull the button out, give it a quarter turn and press it in again. It only fits one way.'],
+      ['Does the button sit across the centre gap, with two legs on the left and two on the right?', 'Pull the button out, give it a quarter turn and press it in again. It only fits one way.'],
       HELP_POWER,
     ],
     deeper: [
