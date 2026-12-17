@@ -1,5 +1,12 @@
 [
   {
+    "version": "0.291",
+    "date": "2026-12-17",
+    "changes": [
+      "In Hoe apparaten werken raad je het goede antwoord op een vraag niet meer doordat het het langste is: de foute antwoorden zijn even lang en geloofwaardig."
+    ]
+  },
+  {
     "version": "0.290",
     "date": "2026-12-17",
     "changes": [
