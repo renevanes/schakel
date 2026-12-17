@@ -2,13 +2,13 @@
  * Pc samenstellen: de proefjes op het scherm. Het lesscherm zelf is renderKijkLesson uit pc.ts.
  * De teksten en gegevens staan in content/pcbouw-lessen.ts, de rekenregels in pcbouw-core.ts.
  */
-import { OPSLAG_RONDES, OPSLAG_SOORTEN, CABLES, CAUSES, INSTALL_START, INSTALL_STEPS, LAMPS, PCB_CHAPTER, PCB_LESSONS, PLACES, RAM_SLOTS, SAFE_TASKS } from './content/pcbouw-lessen';
+import { ACCU_KEUZES, KOEL_KLUSSEN, OPSLAG_RONDES, OPSLAG_SOORTEN, CABLES, CAUSES, INSTALL_START, INSTALL_STEPS, LAMPS, PCB_CHAPTER, PCB_LESSONS, PLACES, RAM_SLOTS, RECYCLE_START, RECYCLE_STAPPEN, SAFE_TASKS, UPGRADE_RONDES, UPGRADE_SOORTEN } from './content/pcbouw-lessen';
 import type { Words } from './content/pc-lessen';
-import { PASTE_RIGHT, cpuRight, orderRight, slotVerdict } from './pcbouw-core';
+import { PASTE_RIGHT, cpuRight, koelSnelheid, laptopWarmte, orderRight, slotVerdict } from './pcbouw-core';
 import { icon } from './icons';
 import { lang, t } from './i18n';
 import { renderKijkLesson, type KijkSet, type Widget } from './pc';
-import { keuzeRondes, matchWidget } from './kijk-widgets';
+import { keuzeRondes, matchWidget, orderWidget, twoWayWidget } from './kijk-widgets';
 import './pcbouw.css';
 
 const w = (x: Words): string => x[lang === 'en' ? 1 : 0];
@@ -119,11 +119,37 @@ const WIDGETS: Record<string, Widget> = {
       draw();
     },
   },
+  upgrade: keuzeRondes(UPGRADE_RONDES.length, (i) => w(UPGRADE_RONDES[i].wat), (i) => UPGRADE_RONDES[i].goed, UPGRADE_SOORTEN.map((_, i) => i), (v) => w(UPGRADE_SOORTEN[v]), t('Kijk waar de laptop op wacht: de schijf of het werkgeheugen.'), (i) => t('Goed: ') + w(UPGRADE_SOORTEN[UPGRADE_RONDES[i].goed]) + '.', t('Zo kies je de upgrade die echt helpt.')),
+  koelen: {
+    html: () => '<div class="pcb-koel" data-meter></div><div class="row" role="group" aria-label="' + t('Wat doe je?') + '" data-klus></div><p data-say role="status"></p>',
+    mount: (root, done) => {
+      const gedaan = KOEL_KLUSSEN.map(() => false);
+      const draw = (focus?: string) => {
+        const warm = laptopWarmte(KOEL_KLUSSEN.map((k) => k.graden), gedaan), snel = koelSnelheid(warm);
+        root.querySelector('[data-meter]')!.innerHTML = '<svg viewBox="0 0 240 70" role="img" aria-label="' + t('Processor: ') + warm + t(' graden') + '">' +
+          '<rect x="10" y="22" width="220" height="20" rx="10" class="buis"/><rect x="10" y="22" width="' + Math.round((warm - 60) / 45 * 220) + '" height="20" rx="10" class="' + (snel === 100 ? 'koel' : 'heet') + '"/>' +
+          '<text x="10" y="62" class="lbl">60 °C</text><text x="230" y="62" text-anchor="end" class="lbl">105 °C</text><text x="120" y="14" text-anchor="middle" class="val">' + warm + ' °C</text></svg>';
+        root.querySelector('[data-klus]')!.innerHTML = KOEL_KLUSSEN.map((k, i) => '<button type="button" class="chip" data-k="' + i + '" aria-pressed="' + gedaan[i] + '">' + (gedaan[i] ? icon('check') : '') + w(k.wat) + '</button>').join('');
+        root.querySelector('[data-say]')!.textContent = snel === 100 ? t('Weer koel genoeg: de processor draait op volle snelheid.') : snel === 75 ? t('Nog te warm: de processor remt zich af tot driekwart van zijn snelheid.') : t('Veel te heet: de processor remt zich af tot de helft van zijn snelheid.');
+        if (focus) root.querySelector<HTMLElement>('[data-k="' + focus + '"]')?.focus();
+        if (snel === 100) done();
+      };
+      root.onclick = (e) => {
+        const b = (e.target as HTMLElement).closest<HTMLElement>('[data-k]');
+        if (!b) return;
+        gedaan[+b.dataset.k!] = !gedaan[+b.dataset.k!];
+        draw(b.dataset.k);
+      };
+      draw();
+    },
+  },
+  accuZorg: twoWayWidget(ACCU_KEUZES.map((x) => ({ what: x.what, yes: x.ok })), ['check', () => t('Goed idee')], ['x', () => t('Geen goed idee')], () => t('Alles goed. Zo gaat je accu langer mee.')),
+  recyclen: orderWidget(RECYCLE_STAPPEN, RECYCLE_START, () => t('Alles staat goed. Zo worden oude metalen weer grondstof.')),
 };
 
 const PCB_SET: KijkSet = {
   lessons: PCB_LESSONS, chapter: PCB_CHAPTER, home: '#pad-samenstellen', widgets: WIDGETS,
   cover: () => '',
-  end: t('Je hebt alle stappen gezien. Met de handleiding van je moederbord erbij kun je nu zelf een pc in elkaar zetten.'),
+  end: t('Je hebt alle stappen gezien. Met de handleiding van je moederbord erbij kun je nu zelf een pc in elkaar zetten en zorgen dat hij lang meegaat.'),
 };
 export const renderPcbLesson = (slug: string): void => renderKijkLesson(PCB_SET, slug);

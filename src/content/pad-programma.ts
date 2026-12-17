@@ -311,8 +311,8 @@ export const PAD_PROGRAMMA: Record<string, PadProgramma> = {
   },
   samenstellen: {
     intro: [
-      'In dit pad zet je zelf een echte pc in elkaar, stap voor stap en veilig. Je oefent alles eerst op het scherm: de processor in de voet, het werkgeheugen in de goede sleuven, de kabels op de goede plek. Daarna start je hem voor het eerst op en installeer je het besturingssysteem.',
-      'In this path you put a real PC together yourself, step by step and safely. You practise everything on the screen first: the processor in the socket, the working memory in the right slots, the cables in the right place. Then you start it for the first time and install the operating system.',
+      'In dit pad zet je zelf een echte pc in elkaar, stap voor stap en veilig. Je oefent alles eerst op het scherm: de processor in de voet, het werkgeheugen in de goede sleuven, de kabels op de goede plek. Daarna start je hem voor het eerst op en installeer je het besturingssysteem. Tot slot zie je hoe een computer langer meegaat: sneller maken, schoonmaken, een nieuwe accu, en wat er met een oud apparaat gebeurt.',
+      'In this path you put a real PC together yourself, step by step and safely. You practise everything on the screen first: the processor in the socket, the working memory in the right slots, the cables in the right place. Then you start it for the first time and install the operating system. Finally you see how a computer lasts longer: making it faster, cleaning it, a new battery, and what happens to an old device.',
     ],
     kun: [
       ['Een veilige werkplek inrichten en onderdelen pakken zonder ze kapot te maken (statische elektriciteit).', 'Set up a safe workspace and handle parts without breaking them (static electricity).'],
@@ -320,6 +320,7 @@ export const PAD_PROGRAMMA: Record<string, PadProgramma> = {
       ['Moederbord en voeding in de kast zetten en elke kabel op de goede plek aansluiten.', 'Put the motherboard and power supply in the case and connect each cable in the right place.'],
       ['De pc voor het eerst aanzetten en aan de lampjes zien wat er mis is als hij niet start.', 'Switch the PC on for the first time and tell from the lights what is wrong if it does not start.'],
       ['Een besturingssysteem installeren, in de goede volgorde.', 'Install an operating system, in the right order.'],
+      ['Een oude computer sneller en koeler maken, een accu vervangen en een oud apparaat goed wegbrengen.', 'Make an old computer faster and cooler, replace a battery and dispose of an old device properly.'],
     ],
     zo: [
       'Elke les is een praktische klus. Op het scherm pak je het onderdeel en zet je het op de goede plek; Schakel zegt wat er goed gaat en wat mis kan gaan. Bij het echte werk houd je de handleiding van je moederbord erbij. Dit pad noemt geen winkels of prijzen.',
@@ -328,16 +329,18 @@ export const PAD_PROGRAMMA: Record<string, PadProgramma> = {
     voorkennis: ['Niets. Je leert hier wat elk onderdeel van een pc doet en hoe je hem veilig in elkaar zet.', 'Nothing. Here you learn what each part of a PC does and how to put it together safely.'],
     verder: ['netwerk', 'ai'],
     doel: ['Je begrijpt welk onderdeel van een pc wat doet, omdat je er zelf veilig een in elkaar zet en opstart.', 'You understand which part of a PC does what, because you safely put one together and start it yourself.'],
-    kort: ['Je begint met een veilige werkplek en eindigt met een pc die opstart en een besturingssysteem heeft. Je oefent alles eerst op het scherm.', 'You start with a safe workspace and end with a PC that starts and has an operating system. You practise everything on the screen first.'],
+    kort: ['Je begint met een veilige werkplek en bouwt een pc die opstart en een besturingssysteem heeft. Daarna leer je hoe hij langer meegaat. Je oefent alles eerst op het scherm.', 'You start with a safe workspace and build a PC that starts and has an operating system. Then you learn how to make it last longer. You practise everything on the screen first.'],
     reis: [
       { titel: ['Je weet wat elk onderdeel doet en wat bij elkaar past', 'You know what every part does and what fits together'], hoofdstuk: '24', les: 'verhaal-samenstellen-opstarten' },
       { titel: ['Alle onderdelen zitten in de kast', 'All parts are in the case'], hoofdstuk: '11-1', les: 'pcb-alles-in-de-kast' },
       { titel: ['Je pc start en is klaar voor gebruik', 'Your PC starts and is ready to use'], hoofdstuk: '11-2', les: 'pcb-besturingssysteem-erop' },
+      { titel: ['Je houdt een computer langer goed en weet waar hij daarna heen gaat', 'You keep a computer going longer and know where it goes after that'], hoofdstuk: '11-3', les: 'pcb-een-tweede-leven' },
     ],
     vragen: {
       '24': ['Wat doet elk onderdeel van een pc, en waarom past niet alles bij elkaar?', 'What does every part of a PC do, and why does not everything fit together?'],
       '11-1': ['Waar komt elk onderdeel in een pc, en hoe voorkom je schade?', 'Where does each part go in a PC, and how do you avoid damage?'],
       '11-2': ['Wat gebeurt er als een pc voor het eerst aangaat, en waarom heeft hij een besturingssysteem nodig?', 'What happens when a PC switches on for the first time, and why does it need an operating system?'],
+      '11-3': ['Hoe houd je een computer langer goed, en wat gebeurt er als hij echt op is?', 'How do you keep a computer going for longer, and what happens when it is truly finished?'],
     },
   },
   netwerk: {

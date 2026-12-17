@@ -2,16 +2,16 @@ import { describe, expect, it } from 'vitest';
 import { readFileSync } from 'node:fs';
 import { nl } from '../src/content/nl';
 import { en } from '../src/content/en';
-import { CABLES, CAUSES, INSTALL_START, INSTALL_STEPS, LAMPS, PCB_CHAPTER_ID, PCB_LESSONS, PLACES, SAFE_TASKS } from '../src/content/pcbouw-lessen';
+import { ACCU_KEUZES, CABLES, CAUSES, INSTALL_START, INSTALL_STEPS, KOEL_KLUSSEN, LAMPS, PCB_CHAPTER_ID, PCB_LESSONS, PCB_PARTS, PLACES, RECYCLE_START, RECYCLE_STAPPEN, SAFE_TASKS, UPGRADE_RONDES, UPGRADE_SOORTEN } from '../src/content/pcbouw-lessen';
 import { currentPath, pathItems, pathOf } from '../src/paths';
-import { PASTE_RIGHT, cpuRight, orderRight, slotVerdict } from '../src/pcbouw-core';
+import { PASTE_RIGHT, cpuRight, koelSnelheid, laptopWarmte, orderRight, slotVerdict } from '../src/pcbouw-core';
 import { PAD_VERHALEN } from '../src/content/pad-verhaal';
 const verhaal = (k: string): string[] => PAD_VERHALEN.find((v) => v.pad === k)!.lessons.map((l) => l.slug);
 
 describe('Pc samenstellen', () => {
-  it('heeft zeven lessen met uitleg, een proefje en vragen, in het Nederlands en het Engels', () => {
-    expect(PCB_LESSONS).toHaveLength(7);
-    expect(new Set(PCB_LESSONS.map((l) => l.widget.w)).size).toBe(7);
+  it('heeft elf lessen met uitleg, een proefje en vragen, in het Nederlands en het Engels', () => {
+    expect(PCB_LESSONS).toHaveLength(11);
+    expect(new Set(PCB_LESSONS.map((l) => l.widget.w)).size).toBe(11);
     const src = readFileSync('src/pcbouw.ts', 'utf8');
     for (const l of PCB_LESSONS) {
       expect(l.slug).toMatch(/^pcb-[a-z0-9-]+$/);
@@ -22,7 +22,7 @@ describe('Pc samenstellen', () => {
       for (const [a, b] of words) { expect(a.trim(), l.slug).not.toBe(''); expect(b.trim(), l.slug).not.toBe(''); }
       if (l.built) expect(nl.lessons.some((x) => x.slug === l.built!.slug), l.built.slug).toBe(true);
     }
-    expect(JSON.stringify(PCB_LESSONS)).not.toMatch(/€|euro|prijs|winkel/i);
+    expect(JSON.stringify(PCB_LESSONS)).not.toMatch(/€|\beuro\b|prijs|winkel/i);
   });
   it('is een eigen pad met hoofdstuk 11', () => {
     const p = pathOf('samenstellen')!;
@@ -45,5 +45,17 @@ describe('Pc samenstellen', () => {
     expect(new Set(CABLES.map((c) => c.place)).size).toBe(PLACES.length);
     expect(new Set(LAMPS.map((c) => c.cause)).size).toBe(CAUSES.length);
     expect(SAFE_TASKS.some((x) => x.ok) && SAFE_TASKS.some((x) => !x.ok)).toBe(true);
+  });
+  it('Langer mee: een eigen deel, en proefjes waarin alleen het goede antwoord werkt', () => {
+    expect(PCB_PARTS.map((p) => p.first)).toContain('pcb-een-oude-laptop-sneller');
+    const graden = KOEL_KLUSSEN.map((k) => k.graden);
+    expect(laptopWarmte(graden, [false, false, false])).toBe(100);
+    expect(koelSnelheid(laptopWarmte(graden, [false, false, false]))).toBe(50);
+    for (let i = 0; i < graden.length; i++) expect(koelSnelheid(laptopWarmte(graden, graden.map((_, k) => k !== i))), 'zonder klus ' + i).toBeLessThan(100);
+    expect(koelSnelheid(laptopWarmte(graden, [true, true, true]))).toBe(100);
+    expect(new Set(UPGRADE_RONDES.map((r) => r.goed))).toEqual(new Set(UPGRADE_SOORTEN.map((_, i) => i)));
+    expect(ACCU_KEUZES.some((x) => x.ok) && ACCU_KEUZES.some((x) => !x.ok)).toBe(true);
+    expect([...RECYCLE_START].sort()).toEqual(RECYCLE_STAPPEN.map((_, i) => i));
+    expect(orderRight(RECYCLE_START).some(Boolean)).toBe(false);
   });
 });

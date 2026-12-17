@@ -695,6 +695,48 @@ const PC: Record<string, Art[]> = {
     [['Daarna komen updates en drivers. Drivers zijn kleine programma’s die vertellen hoe je wifi, geluid en videokaart werken.', 'Then come updates and drivers. Drivers are small programs that explain how your Wi-Fi, sound and graphics card work.'],
       ['wifi', L('geluid', 'sound'), 'GPU'].map((c, i) => '<rect x="' + (14 + i * 76) + '" y="40" width="64" height="34" rx="6" class="appicon"/>' + tx(46 + i * 76, 61, c, 'mid tiny chiptx') + tx(46 + i * 76, 98, '✓', 'mid ok')).join('')],
   ],
+  'pcb-een-oude-laptop-sneller': [
+    [['De processor staat stil terwijl hij op de schijf of het volle werkgeheugen wacht.', 'The processor stands still while it waits for the disk or the full working memory.'],
+      cpu(40, 56, 40) + '<path d="M66 56H104" class="arrow dash"/>' + '<circle cx="150" cy="56" r="34" class="part"/><circle cx="150" cy="56" r="6" class="bg"/><path d="M200 96L160 50" class="w thick"/>' + tx(40, 106, L('wacht…', 'waits…'), 'mid tiny')],
+    [['Een SSD in plaats van de harde schijf: dezelfde maat, dezelfde stekker.', 'An SSD instead of the hard disk: the same size, the same plug.'],
+      '<rect x="14" y="30" width="80" height="56" rx="4" class="part"/><circle cx="54" cy="58" r="20" class="bg"/>' + tx(54, 104, 'HDD', 'mid tiny') + '<path d="M104 58H132" class="arrow"/>' + '<rect x="142" y="30" width="80" height="56" rx="4" class="chip"/>' + tx(182, 62, 'SSD', 'mid small chiptx') + tx(182, 104, L('2 min → 30 s', '2 min → 30 s'), 'mid tiny')],
+    [['Een extra latje in een lege sleuf, als het geheugen niet vastgesoldeerd is.', 'An extra stick in an empty slot, if the memory is not soldered on.'],
+      '<rect x="20" y="70" width="200" height="14" rx="2" class="slot filled"/>' + '<g class="drop-in">' + ram(60, 26, 120, 4) + '</g>' + '<rect x="20" y="92" width="200" height="14" rx="2" class="slot"/>' + tx(120, 18, 'DDR4', 'mid tiny')],
+    [['Zoek het typenummer op en kijk in de handleiding wat er past.', 'Look up the type number and check in the manual what fits.'],
+      '<path d="M20 84H130L140 96H10Z" class="case"/><rect x="28" y="30" width="96" height="54" rx="3" class="screen"/>' + paper(160, 18, 64, 84) + tx(192, 42, 'SSD ✓', 'mid tiny') + tx(192, 62, 'DDR4 ✓', 'mid tiny') + tx(192, 82, L('sleuf: 1', 'slot: 1'), 'mid tiny')],
+  ],
+  'pcb-stof-en-koelpasta': [
+    [['De warmte gaat door een warmtebuisje naar de vinnen, en de ventilator blaast hem naar buiten.', 'The heat goes through a heat pipe to the fins, and the fan blows it outside.'],
+      cpu(36, 70, 36) + '<path d="M36 52V30H150" class="w thick"/>' + '<rect x="150" y="14" width="40" height="34" rx="2" class="fin"/>' + fan(120, 84, 22) + '<path d="M196 30H230" class="arrow"/>' + tx(212, 60, L('warm', 'warm'), 'mid tiny')],
+    [['Te heet, dan remt de processor zichzelf af: hij gaat langzamer tikken.', 'Too hot, and the processor slows itself down: it ticks more slowly.'],
+      '<rect x="30" y="14" width="18" height="84" rx="9" class="part"/><rect x="34" y="24" width="10" height="70" rx="5" class="hot"/>' + tx(39, 112, '100 °C', 'mid tiny') + cpu(150, 56, 44) + '<path d="M184 40L214 56L184 72" class="w"/>' + tx(150, 104, L('½ snelheid', '½ speed'), 'mid tiny')],
+    [['Blaas het stof weg en houd de ventilator stil.', 'Blow the dust out and hold the fan still.'],
+      fan(80, 60, 30) + [0, 1, 2, 3, 4].map((i) => '<circle cx="' + (130 + i * 18) + '" cy="' + (40 + (i % 2) * 30) + '" r="3" class="iron"/>').join('') + '<path d="M20 30L50 46" class="arrow"/><circle cx="80" cy="60" r="7" class="finger"/>'],
+    [['Oude pasta weg, een nieuw erwtje in het midden.', 'Old paste off, a new pea in the middle.'],
+      cpu(60, 60, 60) + '<rect x="40" y="40" width="40" height="40" rx="6" class="paste"/>' + tx(60, 108, L('oud', 'old'), 'mid tiny') + '<path d="M102 60H138" class="arrow"/>' + cpu(180, 60, 60) + '<circle cx="180" cy="60" r="6" class="paste"/>' + tx(180, 108, L('nieuw', 'new'), 'mid tiny')],
+  ],
+  'pcb-een-nieuwe-accu': [
+    [['Na honderden keren laden houdt een accu minder vast.', 'After hundreds of charges a battery holds less.'],
+      '<rect x="20" y="30" width="80" height="44" rx="5" class="part"/><rect x="100" y="44" width="6" height="16" class="iron"/><rect x="24" y="34" width="72" height="36" rx="3" class="app a0"/>' + tx(60, 94, L('nieuw', 'new'), 'mid tiny') +
+      '<rect x="132" y="30" width="80" height="44" rx="5" class="part"/><rect x="212" y="44" width="6" height="16" class="iron"/><rect x="136" y="34" width="56" height="36" rx="3" class="app a1"/>' + tx(172, 94, '80 %', 'mid tiny')],
+    [['Onder de bodemplaat: schroefjes los, stekkertje los, nieuwe accu erin.', 'Under the base plate: screws out, small plug off, new battery in.'],
+      '<rect x="14" y="20" width="212" height="84" rx="6" class="case"/>' + '<rect x="40" y="58" width="120" height="34" rx="4" class="part"/>' + '<path d="M160 74H190V50" class="w"/>' + [[26, 32], [214, 32], [26, 92], [214, 92]].map(([x, y]) => '<circle cx="' + x + '" cy="' + y + '" r="4" class="iron"/>').join('')],
+    [['Een opgezwollen accu bolt op. Niet meer gebruiken en nooit doorprikken.', 'A swollen battery bulges. Stop using it and never pierce it.'],
+      '<path d="M30 80Q120 10 210 80Z" class="part"/><path d="M30 80H210" class="w"/>' + '<path d="M120 100V60" class="redflag"/>' + tx(120, 112, '✗', 'mid bad')],
+    [['Plak de contacten af en breng hem naar de inleverbak.', 'Tape over the contacts and take it to the collection bin.'],
+      '<rect x="20" y="40" width="70" height="36" rx="5" class="part"/><rect x="84" y="50" width="16" height="16" class="paper"/>' + '<path d="M114 58H144" class="arrow"/>' + '<path d="M156 40H220L212 104H164Z" class="case"/>' + tx(188, 32, L('inleveren', 'hand in'), 'mid tiny')],
+  ],
+  'pcb-een-tweede-leven': [
+    [['In een laptop zitten koper, goud, aluminium, lithium en kobalt uit mijnen.', 'A laptop contains copper, gold, aluminium, lithium and cobalt from mines.'],
+      '<path d="M10 104L60 40L100 80L140 30L200 104Z" class="part"/>' + [['Cu', 40], ['Au', 82], ['Al', 124], ['Li', 166], ['Co', 208]].map(([c, x]) => '<circle cx="' + x + '" cy="22" r="13" class="bubble"/>' + tx(+x, 26, String(c), 'mid tiny')).join('')],
+    [['Het meeste kost het maken, niet het opladen.', 'Making it costs most, not charging.'],
+      '<rect x="50" y="20" width="44" height="80" class="bar strong"/>' + tx(72, 114, L('maken', 'making'), 'mid tiny') + '<rect x="146" y="80" width="44" height="20" class="bar weak"/>' + tx(168, 114, L('opladen', 'charging'), 'mid tiny')],
+    [['Repareren of doorgeven, maar eerst je gegevens wissen.', 'Repair or pass on, but first wipe your data.'],
+      device(50, 50, L('jij', 'you')) + '<path d="M84 50H156" class="arrow"/>' + device(190, 50, L('ander', 'other')) + tx(120, 40, L('wissen', 'wipe'), 'mid tiny')],
+    [['Malen, scheiden met magneten, en smelten.', 'Grinding, separating with magnets, and smelting.'],
+      [0, 1, 2, 3, 4, 5].map((i) => '<rect x="' + (16 + (i % 3) * 14) + '" y="' + (40 + Math.floor(i / 3) * 14) + '" width="10" height="10" class="' + (i % 2 ? 'iron' : 'paper') + '"/>').join('') + '<path d="M70 54H100" class="arrow"/>' +
+      '<path d="M110 34h20v30a10 10 0 0 0 20 0V34h20v30a30 30 0 0 1 -60 0Z" class="part"/>' + '<path d="M180 54H204" class="arrow"/>' + '<rect x="208" y="40" width="24" height="28" rx="2" class="gold"/>'],
+  ],
 };
 
 /** Kleine tekeningen bij de stappen van Maak het zelf. */

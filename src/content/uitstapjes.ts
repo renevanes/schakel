@@ -95,6 +95,10 @@ export const UITSTAPJES: Uitstapje[] = [
     p: ['Naast een harde schijf en een SSD zijn er ook de usb-stick, het geheugenkaartje en het schijfje met licht. Welke je kiest, hangt af van wat je wilt bewaren.', 'Besides a hard disk and an SSD there are also the USB stick, the memory card and the disc read with light. Which one you choose depends on what you want to keep.'] },
   { from: 'pc-voeding-en-warmte', card: 0, to: 'app-transformator-en-oplader',
     p: ['Een oplader doet hetzelfde als de voeding van een pc: van 230 volt wisselstroom een paar volt gelijkstroom maken. Hoe dat werkt, zie je bij energie.', 'A charger does the same as the power supply of a PC: it makes a few volts of direct current from 230 volts of alternating current. How that works, you see in energy.'] },
+  { from: 'pcb-een-nieuwe-accu', card: 0, to: 'app-de-accu',
+    p: ['Een accu laadt op doordat de oplader de lithiumdeeltjes terugduwt naar waar ze vandaan kwamen. Hoe dat werkt en wat milliampère-uur zegt, zie je bij energie.', 'A battery charges because the charger pushes the lithium particles back to where they came from. How that works and what milliamp-hours mean, you see in energy.'] },
+  { from: 'pcb-een-tweede-leven', card: 1, to: 'toekomst-open-en-zuinig',
+    p: ['Hoeveel stroom en grondstoffen alle computers samen kosten, is een grote vraag voor de toekomst. Daar zie je ook hoe chips zuiniger kunnen worden.', 'How much electricity and raw materials all computers together cost is a big question for the future. There you also see how chips can become more thrifty.'] },
   { from: 'vak-de-wetten-van-stroom', card: 0, to: 'app-stroom-uit-het-stopcontact',
     p: ['Dezelfde wetten gelden voor het stopcontact, maar daar gaat de spanning vijftig keer per seconde heen en weer. Waarom dat zo is, zie je bij energie.', 'The same laws hold for the wall socket, but there the voltage goes back and forth fifty times per second. Why that is, you see in energy.'] },
 ];
