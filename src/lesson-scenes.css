@@ -202,3 +202,5 @@
 .sum-c circle { fill: #ffd77a; }
 .sum-c text { text-anchor: middle; font: 800 13px var(--mono); fill: #252b2a; }
 .sum-line { stroke: #d6f7ef; stroke-width: 2.5; }
+.scene-line.scene-wire-on { stroke: #ffd77a; }
+.scene-dot { fill: #597585; stroke: #a4c5ce; stroke-width: 2; }

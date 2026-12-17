@@ -6,6 +6,7 @@ import { lessonScene, SAM_WALK_MS, samStairAction, samWalkElapsed, sceneKeys, sc
 import { stepPicture } from '../src/course-pictures';
 import { course } from '../src/content/course';
 import { t } from '../src/i18n';
+import { sceneExamples } from '../src/scene-examples';
 
 const get=(slug:string)=>nl.lessons.find(l=>l.slug===slug)!;
 describe('visuele lessen',()=>{
@@ -101,4 +102,20 @@ it('laat Sam pas bij zijn handbeweging schakelen en niet tweemaal bij snel tikke
     vi.unstubAllGlobals();
     vi.useRealTimers();
   }
+});
+
+describe('plaatje past bij de les', () => {
+  it('laat elke knop of schakelaar van de les iets veranderen in het plaatje', () => {
+    const fout: string[] = [];
+    // Deze rekenmachines tellen met wat er al in het geheugen stond; één stand los zegt daar niets over.
+    const METGEHEUGEN = ['de-telmachine', 'keer-met-de-tikker'];
+    for (const slug of Object.keys(sceneKeys).filter((x) => !METGEHEUGEN.includes(x))) {
+      const l = get(slug);
+      const teken = (s: Record<string, boolean>) => lessonScene(l, s, l.logic(s, {}, {}), 'down', false, false).replace(/ data-motion="[^"]*"/g, '');
+      // Een knop telt als hij in minstens één stand uit de voorbeelden iets verandert.
+      const standen = [{}, ...(sceneExamples[slug] ?? [])] as Record<string, boolean>[];
+      for (const inp of l.inputs ?? []) if (!standen.some((st) => teken({ ...st, [inp.id]: !st[inp.id] }) !== teken(st))) fout.push(slug + ': ' + inp.id);
+    }
+    expect(fout).toEqual([]);
+  });
 });
