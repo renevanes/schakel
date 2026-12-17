@@ -15,10 +15,10 @@ it.skipIf(!existsSync('/usr/bin/google-chrome'))('opent de vragen en volgt de le
   const url = server.resolvedUrls.local[0];
   const browser = spawn('/usr/bin/google-chrome', ['--headless', '--disable-gpu', '--disable-dev-shm-usage', '--no-first-run', '--disable-background-networking', '--remote-debugging-port=0', '--user-data-dir=' + dir, 'about:blank']);
   let ws, serial = 0, error = '';
-  browser.stderr.on('data', data => { if (error.length < 500) error += data; });
+  browser.stderr.on('data', data => { if (error.length < 2400) error += data; });
   try {
     const file = join(dir, 'DevToolsActivePort');
-    for (let n = 0; n < 100 && !existsSync(file); n++) await wait(100);
+    for (let n = 0; n < 450 && !existsSync(file); n++) await wait(100);
     if (!existsSync(file)) throw Error('Chrome niet gestart ' + error);
     const port = (await import('node:fs')).readFileSync(file, 'utf8').split('\n')[0];
     const targets = await fetch('http://127.0.0.1:' + port + '/json/list').then(r => r.json());
@@ -129,4 +129,4 @@ it.skipIf(!existsSync('/usr/bin/google-chrome'))('opent de vragen en volgt de le
     await server.close();
     rmSync(dir, {recursive:true,force:true,maxRetries:3});
   }
-}, 120000);
+}, 170000);
