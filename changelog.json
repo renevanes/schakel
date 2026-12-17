@@ -1,5 +1,12 @@
 [
   {
+    "version": "0.319",
+    "date": "2026-12-17",
+    "changes": [
+      "Nieuwe begrippen over data en informatie: database, rekenblad (spreadsheet), Unicode, emoji, grafiek, gemiddelde en zip-bestand."
+    ]
+  },
+  {
     "version": "0.318",
     "date": "2026-12-17",
     "changes": [
