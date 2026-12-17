@@ -11,7 +11,7 @@ import { CAR, IMAGES, INPUT_PARTS, averageMa, pair, fillWifi, isEsp32, isMpy, is
 import { type CodeInput, type CodeLessonDef } from './content/code-lessen';
 import { previewArt } from './code-preview';
 import { codeSet, findCodeLesson } from './paths';
-import { lesPlek, plekKop } from './les-plek';
+import { herkomstVoor, lesPlek, plekKop } from './les-plek';
 import { challengeOf, challengeSlug } from './content/uitdagingen';
 import { ROBOT_NOTE, ROBOT_WORLDS, robotWorld } from './content/robot-lessen';
 import { SENSOR_NOTE } from './content/sensor-lessen';
@@ -420,7 +420,7 @@ export function renderCodeLesson(slug: string): void {
   const found = findCodeLesson(slug);
   if (!found) { location.replace('#pad-programmeren'); return; }
   const L = found.lesson, path = found.path, list = codeSet(path.key).lessons;
-  const plek = lesPlek(C, L.slug, readLessonAddress(location.hash).via, '#pad-' + path.key), home = plek.sluit;
+  const plek = lesPlek(C, L.slug, readLessonAddress(location.hash).via, '#pad-' + path.key, herkomstVoor(location.hash)), home = plek.sluit;
   const i = list.indexOf(L);
   /* De volgende les volgt de ingang, anders het pad (wens Rene, 14 dec 2026: aan het eind meteen door). */
   const after = plek.volgende;

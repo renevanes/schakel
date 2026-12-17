@@ -1,7 +1,7 @@
 /**
  * Uitstapjes: kruisverbanden tussen de paden (plan Hoe apparaten werken, Rene 15 dec 2026).
  * Een uitstapje staat onder een kaart van een les (from, card = nummer van de kaart, vanaf 0) en wijst naar een les in een ander pad (to).
- * De tekst legt in twee of drie zinnen genoeg uit om verder te kunnen; de knop Dieper opent de andere les, met daar bovenin Terug naar je les.
+ * De tekst legt in twee of drie zinnen genoeg uit om verder te kunnen; de knop Dieper opent de andere les; de sluitknop daar brengt je terug naar je les.
  * Komt ook voor in rekent Schakel hieruit zelf uit. tests/uitstapjes.test.ts bewaakt dat elk uitstapje klopt.
  */
 import type { Words } from './pc-lessen';

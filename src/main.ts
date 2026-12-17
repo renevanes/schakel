@@ -55,7 +55,7 @@ import { renderGame } from './games';
 import { renderExercises } from './exercises';
 import { leaveProefbord, onProefbord, renderProefbord, VARIANTS, type BoardSession } from './proefbord';
 import { kijkLesson, pathOfLesson } from './paths';
-import { lesPlek, plekKop } from './les-plek';
+import { herkomstVoor, lesPlek, onthoudHerkomst, plekKop } from './les-plek';
 import { renderRoute } from './route-page';
 import { alsoInNote } from './komt-ook-voor';
 import { markViewed, plekEinde, questionCounts, viewSummary } from './lesson-progress';
@@ -227,7 +227,7 @@ function renderLesson(id: number, work?: 'real' | 'digital'): void {
   /** Bij Klaar is de les af, ook als je niet meer op Les klaar tikt. */
   const finish = () => { if (store.done[L.slug]) return; const tw = twinOf(L.slug); if (tw) store.done[tw.slug] = true; lessonReward = earn('lesson', L.slug); };
   /* De volgende les volgt de ingang (vraag, route), anders het pad: na de laatste les van een hoofdstuk komt de eerste van het volgende. */
-  const plek = lesPlek(C, L.slug, readLessonAddress(location.hash).via, '#pad-' + path.key), after = plek.volgende;
+  const plek = lesPlek(C, L.slug, readLessonAddress(location.hash).via, '#pad-' + path.key, herkomstVoor(location.hash)), after = plek.volgende;
   /** Zo ver ben je: per fase welke schermen je al hebt gezien, en hoeveel vragen je hebt beantwoord. */
   const progressCard = () => {
     const parts = new Map<string, string[]>();
@@ -987,6 +987,11 @@ if ('serviceWorker' in navigator && import.meta.env.PROD && !/SchakelApp\//.test
 /* Bezoekers tellen zonder cookies (statistiek.ts). Niet in de ontwikkelversie. */
 if (import.meta.env.PROD) startStats();
 window.addEventListener('beforeinstallprompt', (e) => { e.preventDefault(); install.event = e as unknown as { prompt(): Promise<unknown> }; if (location.hash === '#meer') route(); });
+/* Een les die je op een padpagina of hoofdstukscherm aantikt, sluit je weer naar die pagina. */
+document.addEventListener('click', (e) => {
+  const a = (e.target as HTMLElement).closest<HTMLAnchorElement>('a[href^="#"]');
+  if (a) onthoudHerkomst(a.getAttribute('href')!, location.hash);
+}, true);
 window.addEventListener('hashchange', () => { if (!openInsideLesson()) route(); });
 /* De hoogte van de lesbalk bovenin, voor alles wat er vast onder blijft staan (de opdracht bij Proberen). */
 {

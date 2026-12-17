@@ -5,7 +5,8 @@ import { UITSTAPJES } from '../src/content/uitstapjes';
 import { START_QUESTIONS } from '../src/content/startvragen';
 import { PATHS, homeOf, pathItems, pathTabs } from '../src/paths';
 import { t } from '../src/i18n';
-import { lesPlek, metVia, plekKop, slugVanAdres, thuisVan, uitstapWaarde, viaVan } from '../src/les-plek';
+import { VIA_KNOP, herkomstVoor, lesPlek, metVia, onthoudHerkomst, plekKop, slugVanAdres, thuisVan, uitstapWaarde, viaVan } from '../src/les-plek';
+import { LEER_ROUTES } from '../src/content/leerroutes';
 
 /*
  * Een les in het geheel (docs/les-in-het-geheel.md, Rene 17 dec 2026): elke les toont pad › hoofdstuk, via elke ingang.
@@ -99,13 +100,51 @@ describe('de plek van een les', () => {
     expect(top.slice(top.indexOf('export function lessonTop'), top.indexOf('export function lessonOverview'))).not.toMatch(/tip|<button[^>]*les-title/);
   });
 
-  it('zet de weg terug en het kruimelpad samen in de kop van voorblad en eindscherm', () => {
+  it('zet alleen het kruimelpad in de kop: de sluitknop is de weg terug, er staat geen blok Terug naar … bij', () => {
     const plek = lesPlek(nl, 'ai-wat-je-hierna-ziet', 'vraag-video'), kop = plekKop(plek), eind = plekKop(plek, false);
-    expect(kop).toContain('via-balk');
     expect(kop).toContain('kruimelpad');
     expect(kop).toContain('kruimel-n');
     expect(eind).not.toContain('kruimel-n');
-    expect(plekKop(lesPlek(nl, 'ai-wat-je-hierna-ziet'))).not.toContain('via-balk');
+    const bouw = nl.lessons[0], route = LEER_ROUTES[0], routeLes = route.chapters[0].lessen[0][0];
+    const kijk = all.find(({ item }) => item.slug !== bouw.slug && homeOf(nl, item.slug)?.path.key !== homeOf(nl, bouw.slug)?.path.key)!.item.slug;
+    for (const [slug, via] of [['ai-wat-je-hierna-ziet', 'vraag-video'], [routeLes, 'route-' + route.key], [kijk, 'les-' + bouw.slug]]) {
+      const p = lesPlek(nl, slug, via);
+      expect(p.via, slug + ' ' + via).toBeDefined();
+      expect(p.sluit).toBe(p.via!.href);
+      for (const k of [plekKop(p), plekKop(p, false)]) {
+        expect(k).not.toMatch(/via-balk|uitstap-terug|data-via-terug|class="btn/);
+        for (const knop of Object.values(VIA_KNOP)) expect(k).not.toContain(knop());
+      }
+    }
+    for (const f of ['src/les-plek.ts', 'src/pc.ts', 'src/main.ts', 'src/code.ts', 'src/uitstapjes.css']) {
+      expect(readFileSync(f, 'utf8'), f).not.toMatch(/viaBalk|via-balk|uitstap-terug/);
+    }
+  });
+
+  it('sluit naar precies de padpagina of het hoofdstukscherm waar je de les aantikte', () => {
+    const slug = 'ai-wat-je-hierna-ziet', th = thuisVan(nl, slug)!, href = homeOf(nl, slug)!.item.href;
+    expect(lesPlek(nl, slug).sluit).toBe(th.href);
+    expect(lesPlek(nl, slug, undefined, '#leren', th.padHref).sluit).toBe(th.padHref);
+    expect(lesPlek(nl, slug, undefined, '#leren', th.padHref + '/extra').sluit).toBe(th.padHref + '/extra');
+    expect(lesPlek(nl, slug, undefined, '#leren', th.href).sluit).toBe(th.href);
+    expect(lesPlek(nl, slug, undefined, '#leren', '#pad-anders').sluit).toBe(th.href);
+    expect(lesPlek(nl, slug, 'vraag-video', '#leren', th.padHref).sluit).toBe('#vraag-video');
+    onthoudHerkomst(href, th.padHref);
+    expect(herkomstVoor(href + '?stap=uitleg-1')).toBe(th.padHref);
+    onthoudHerkomst(href + '?stap=uitleg-2', href);
+    expect(herkomstVoor(href)).toBe(th.padHref);
+    expect(herkomstVoor('#les-1')).toBeUndefined();
+    onthoudHerkomst('#les-1', '#start');
+    expect(herkomstVoor(href)).toBeUndefined();
+    onthoudHerkomst(href, th.href);
+    expect(herkomstVoor(href)).toBe(th.href);
+    onthoudHerkomst(href, '#zoeken');
+    expect(herkomstVoor(href)).toBeUndefined();
+  });
+
+  it('geeft elke les met een sluitknop de herkomst mee', () => {
+    for (const f of ['src/pc.ts', 'src/main.ts', 'src/code.ts']) expect(readFileSync(f, 'utf8'), f).toMatch(/lesPlek\([^\n]*herkomstVoor\(location\.hash\)\)/);
+    expect(readFileSync('src/main.ts', 'utf8')).toContain('onthoudHerkomst(');
   });
 
   it('nummert een les nergens anders dan in zijn hoofdstuk of ingang', () => {

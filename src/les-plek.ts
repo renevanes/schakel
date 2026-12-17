@@ -10,7 +10,6 @@ import { routeOf } from './content/leerroutes';
 import { chapterOf, homeOf, isExtra, nextInPath, routeItems, routeMaat, type PathDef } from './paths';
 import { questionByKey, questionSeries } from './question-series';
 import { lessonHref, readLessonAddress } from './lesson-links';
-import { icon } from './icons';
 import { lang, t } from './i18n';
 
 export interface Thuis { pad: PathDef; hoofdstuk: string; extra: boolean; padHref: string; href: string; n: number; van: number }
@@ -46,7 +45,7 @@ export function metVia(href: string, via?: string): string {
 
 /**
  * De ingang van een uitstapje vanuit het lesadres waar je nu bent: les-<slug>.<stap>.<ingang van die les>.
- * Zo brengt Terug naar je les je naar dezelfde kaart, en blijft daar de vraag of route van die les staan.
+ * Zo brengt de sluitknop je terug naar dezelfde kaart, en blijft daar de vraag of route van die les staan.
  */
 export function uitstapWaarde(c: Content, hash: string): string | undefined {
   const a = readLessonAddress(hash), slug = slugVanAdres(c, a.base);
@@ -84,12 +83,24 @@ export function viaVan(c: Content, slug: string, waarde?: string): Via | undefin
 }
 
 export const VIA_KNOP: Record<ViaSoort, () => string> = { vraag: () => t('Terug naar de vraag'), route: () => t('Terug naar de route'), les: () => t('Terug naar je les') };
-const VIA_NAAM: Record<ViaSoort, () => string> = { vraag: () => t('Vraag'), route: () => t('Route'), les: () => t('Uitstapje uit') };
+
+/**
+ * De padpagina of het hoofdstukscherm waarvandaan je een les opende. Geen ingang: dan blijft Verder het pad volgen,
+ * maar Sluiten brengt je terug naar precies die pagina. Alleen in het geheugen en alleen voor de les die je daar aantikte.
+ */
+let herkomst: { base: string; van: string } | undefined;
+export function onthoudHerkomst(naar: string, van: string): void {
+  const base = readLessonAddress(naar).base;
+  if (/^#pad-[a-z0-9-]+(\/[a-z0-9-]+)?$/.test(van)) herkomst = { base, van };
+  else if (base !== readLessonAddress(van).base) herkomst = undefined;
+}
+export const herkomstVoor = (hash: string): string | undefined => herkomst && herkomst.base === readLessonAddress(hash).base ? herkomst.van : undefined;
+const vanPad = (th: Thuis, van?: string): boolean => !!van && (van === th.padHref || van.startsWith(th.padHref + '/'));
 
 /** Alles wat een les nodig heeft om te laten zien waar hij staat, en waar Sluiten en Verder heen gaan. */
 export interface LesPlek {
   thuis?: Thuis; via?: Via;
-  /** Waar Sluiten (✕) heen gaat: de ingang, anders het hoofdstuk. */
+  /** Waar Sluiten (✕) heen gaat: de ingang, anders de padpagina of het hoofdstuk waar je vandaan kwam, anders het hoofdstuk. */
   sluit: string;
   /** De volgende les: van de ingang, anders van het pad. Geen volgende: dan brengt Verder je naar sluit. */
   volgende?: Volgende;
@@ -98,9 +109,9 @@ export interface LesPlek {
   /** De zin op het eindscherm als er geen volgende les is, of als de volgende les in een ander hoofdstuk staat. */
   eindNoot: string;
 }
-export function lesPlek(c: Content, slug: string, waarde?: string, fallback = '#leren'): LesPlek {
+export function lesPlek(c: Content, slug: string, waarde?: string, fallback = '#leren', van?: string): LesPlek {
   const thuis = thuisVan(c, slug), via = viaVan(c, slug, waarde);
-  const sluit = via?.href ?? thuis?.href ?? fallback;
+  const sluit = via?.href ?? (thuis && vanPad(thuis, van) ? van! : thuis?.href) ?? fallback;
   const fromPath = via ? undefined : nextInPath(c, slug);
   const volgende = via ? via.volgende : fromPath && { slug: fromPath.slug, title: fromPath.title, href: fromPath.href };
   const eindKnop = via ? VIA_KNOP[via.soort]() : t('Naar het hoofdstuk');
@@ -122,14 +133,10 @@ export function kruimelpad(th: Thuis | undefined, nummer = true): string {
     '<a href="' + th.href + '">' + th.hoofdstuk + '</a>' + (nummer ? '<span class="kruimel-n">' + lesNr(th.n, th.van) + '</span>' : '') + '</nav>';
 }
 
-/** De balk bovenin als je via een vraag, route of andere les kwam: één knop terug, met de naam van de ingang ernaast. */
-export function viaBalk(via: Via | undefined): string {
-  if (!via) return '';
-  return '<div class="uitstap-terug via-balk" data-via="' + via.soort + '"><a class="btn" href="' + via.href + '" data-via-terug>' + icon('back') + VIA_KNOP[via.soort]() + '</a>' +
-    '<span><b>' + VIA_NAAM[via.soort]() + '</b> ' + via.titel + (via.n ? ' · ' + lesNr(via.n, via.van!) : '') + '</span></div>';
-}
-
-/** Waar de les staat en de weg terug: alleen op het voorblad en het eindscherm, niet op de kaarten tijdens de les (Rene, 17 dec 2026). */
+/**
+ * Waar de les staat: alleen op het voorblad en het eindscherm, niet op de kaarten tijdens de les (Rene, 17 dec 2026).
+ * Geen blok Terug naar de vraag, route of les: de sluitknop gaat al terug naar de ingang (Rene, 17 dec 2026).
+ */
 export function plekKop(plek: LesPlek, nummer = true): string {
-  return viaBalk(plek.via) + (plek.thuis ? kruimelpad(plek.thuis, nummer) : '');
+  return plek.thuis ? kruimelpad(plek.thuis, nummer) : '';
 }
