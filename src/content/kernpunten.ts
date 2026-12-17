@@ -1686,6 +1686,11 @@ export const KERNPUNTEN: Record<string, Point[]> = {
     ["Bij feiten, rekenwerk en advies kan het zeker klinken en toch fout zijn: controleer het.", "With facts, calculations and advice it can sound sure and still be wrong: check it."],
     ["Wat je in een chatbot typt kan bewaard worden, dus deel geen wachtwoorden, adressen of privézaken.", "What you type into a chatbot may be stored, so do not share passwords, addresses or private matters."],
   ],
+  'ai-een-nepstem-bij-fraude': [
+    ["Een AI kan een stem of gezicht nadoen uit een korte opname, en het nummer op je scherm is ook na te maken.", "An AI can copy a voice or a face from a short recording, and the number on your screen can be faked too."],
+    ["Herken fraude aan het verzoek: haast, geheimhouding en geld naar een nieuw rekeningnummer.", "Recognise fraud by the request: hurry, secrecy and money to a new account number."],
+    ["Ga het na via een weg die jij kiest: zelf terugbellen, een codewoord of een tweede persoon.", "Check it along a route you choose: call back yourself, a code word or a second person."],
+  ],
   'ai-eindproject': [
     ["Een AI maken begint met voorbeelden kiezen.", "Making an AI starts with choosing examples."],
     ["Houd toetsvoorbeelden apart, zodat je eerlijk ziet hoe goed het netwerk is.", "Keep test examples apart so you see fairly how good the network is."],
