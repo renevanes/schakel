@@ -50,7 +50,7 @@ export const lessons2: Record<string, LessonText> = {
     tryText: 'Each light is worth a number. Switch lights on and see which number you make.',
     snap: 'A computer only has on and off. Each light is worth twice its neighbour: 1, 2, 4, 8, 16. Add up the lights that are on and you have the number.',
     challenge: 'Count to 31 on the fingers of one hand. Each finger is a light: the thumb is 1, the index finger is 2, and so on.',
-    coach: 'Finger counting works well at the table. Have your child write down your age in lights.',
+    coach: 'Finger counting works well at the table. Write down each other’s age in lights.',
     intro: {
       what: 'You learn the secret language in which a computer writes numbers. All you need is lights that can be on or off, and you have already built those.',
       happens: 'You switch lights on and off on the screen and see which number they make together.',
@@ -108,7 +108,7 @@ export const lessons2: Record<string, LessonText> = {
     tryText: 'Set two numbers by tapping the boxes. Then add up the values of the lights that are on.',
     snap: 'This block holds four adders side by side. Each adder passes what it carries on to its neighbour on the left, exactly as you do when adding on paper. You have built a calculator.',
     challenge: 'What is the biggest sum your calculator can make? Set it and see whether all the lights are on.',
-    coach: 'Have your child think up sums for you to read off, and the other way round. Reading the lights practices the counting from the lesson The secret language of lights.',
+    coach: 'Take turns thinking up a sum for the other to read off. Reading the lights practices the counting from the lesson The secret language of lights.',
     intro: {
       what: 'You make a real calculator: two numbers in, the sum out. Everything you have learned so far comes together: lights, blocks and counting with 0 and 1.',
       happens: 'You set two numbers, each up to 15. The lights show the answer: add up the values of the lights that are on.',
@@ -183,7 +183,7 @@ export const lessons2: Record<string, LessonText> = {
     tryText: 'Watch the bike light. The bike is standing still, but the light keeps blinking. The ticker sets the rhythm.',
     snap: 'The bucket slowly fills up with current. When it is full, the light goes off and the bucket drains. When it is empty, it starts again. That is how the block makes a tick.',
     challenge: 'Swap the 10k brake for the 1k one and see what happens to the pace. Then put it back.',
-    coach: 'The picture of a bucket under a dripping tap works well. Have your child predict what a bigger bucket or a tighter tap does.',
+    coach: 'The picture of a bucket under a dripping tap works well. Predict what a bigger bucket or a tighter tap does.',
     expect: 'The light blinks by itself: about three quarters of a second on and three quarters of a second off.',
     intro: {
       what: 'You make a ticker: a circuit that keeps the beat by itself. A computer does everything step by step, and the ticker says when the next step begins.',
@@ -262,7 +262,7 @@ export const lessons2: Record<string, LessonText> = {
     tryText: 'Set a number with the four boxes. Press SAVE. Then change the number and watch what the lights do.',
     snap: 'Four memory boxes side by side store one number. They get the same signal, so they look at the same moment. Such a row is called a register. A computer keeps the numbers it works with in it.',
     challenge: 'Store the number 6. Then set all the wires to 0 and ask someone to read the number from the lights.',
-    coach: 'Have your child predict first what the lights do when the number changes without the button being pressed. The difference between setting and storing is the heart of this lesson.',
+    coach: 'First predict what the lights do when the number changes without the button being pressed. The difference between setting and storing is the heart of this lesson.',
     intro: {
       what: 'You make a memory for a whole number. One box remembered one bit; four boxes side by side remember a number from 0 to 15. In a computer that is called a register, and it needs them to store results along the way.',
       happens: 'You set a number with four wires and press SAVE. The lights take over the number. If you change the wires afterwards, the lights stay as they are until you press again.',
@@ -301,7 +301,7 @@ export const lessons2: Record<string, LessonText> = {
     tryText: 'Set A and B. With the Subtract wire you choose: 0 is adding, 1 is subtracting. Try 7 − 5.',
     snap: 'Subtracting is adding with a trick. When Subtract is 1, the top block flips B. The same wire adds 1 extra. Together that takes B away.',
     challenge: 'Use A and B to make a sum whose answer is 0. Can you do it in two ways: by adding and by subtracting?',
-    coach: 'First work out 7 − 5 together on paper and then 7 + 11. Let your child discover that the lights show the same thing in both cases. That is the whole secret.',
+    coach: 'First work out 7 − 5 together on paper and then 7 + 11. Notice that the lights show the same thing in both cases. That is the whole secret.',
     intro: {
       what: 'You extend your calculator: it can now subtract as well. That does not take a second calculating block. A computer subtracts by adding cleverly, and that is what you are going to do too.',
       happens: 'You set A and B and choose with one wire: add or subtract. With 7 and 5 the lights show 12 when you add, and 2 when you subtract.',
