@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { cleanName, decodeGroup, decodeStand, encodeGroup, encodeStand, newGroupId, standDone, standFor } from '../src/groep-core';
 
-const g = { id: 'abc23xyz', name: 'Klas 6B', lessons: ['je-eerste-lampje', 'hallo-bordje', 'rij-naar-de-vlag'] };
+const g = { id: 'abc23xyz', name: 'Robotclub', lessons: ['je-eerste-lampje', 'hallo-bordje', 'rij-naar-de-vlag'] };
 
 describe('groepen zonder server', () => {
   it('zet een groep in een link en weer terug', () => {

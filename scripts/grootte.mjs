@@ -5,7 +5,7 @@ import { join } from 'node:path';
 
 const kB = 1000;
 const budget = {
-  main: 300 * kB, // hoofdbestand (main-*.js), nu 225 kB
+  main: 290 * kB, // hoofdbestand (main-*.js), nu 214 kB
   chunk: 1000 * kB, // elk ander JavaScript-bestand, grootste nu nl 944 kB (tekeningen later laden, 17 dec 2026: lesson-art staat apart, 440 kB)
   css: 290 * kB, // elk stijlbestand, nu 271 kB
   totaal: 13 * 1000 * kB, // hele map dist, nu 12 MB
