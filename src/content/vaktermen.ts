@@ -8,6 +8,7 @@
  */
 import type { Term } from './types';
 import { NETWERK_VAKTERMEN } from './vaktermen/netwerk';
+import { SOFTWARE_VAKTERMEN } from './vaktermen/software';
 
 export type VaktermText = [t: string, kid: string | null, s: string, x: string];
 export interface Vakterm { nl: VaktermText; w: { nl: string[]; en: string[] } }
@@ -333,14 +334,9 @@ export const VAKTERMEN: Record<string, Vakterm> = {
   qr: { nl: ['QR-code', 'vierkantjescode', 'Een vierkant patroon van zwarte en witte blokjes waarin tekst of een link staat. Je telefooncamera leest hem.', 'Quick Response code. Elk blokje is één bit. Er zit extra informatie in om fouten te herstellen, zodat hij ook werkt als een stukje vies of kapot is.'], w: { nl: ['QR', 'QR-code', 'QR-codes'], en: ['QR', 'QR code', 'QR codes'] } },
   rgb: { nl: ['RGB', 'rood, groen, blauw', 'Rood, groen en blauw. Met die drie kleuren licht maak je elke kleur op een scherm.', 'Een RGB-lampje heeft drie LED’s in één huisje. Een pixel op je scherm is drie getallen, meestal van 0 tot 255: hoeveel rood, groen en blauw.'], w: { nl: ['RGB', 'RGB-lampje'], en: ['RGB', 'RGB light'] } },
   ...NETWERK_VAKTERMEN,
+  ...SOFTWARE_VAKTERMEN,
   /* Pc samenstellen, deel Langer mee (17 dec 2026). */
   ewaste: { nl: ['E-waste', 'elektronisch afval', 'Apparaten met stroom of een stekker die weggegooid worden: van telefoon en laptop tot koelkast.', 'Er zitten waardevolle metalen in, zoals koper en goud, en stoffen die niet in het milieu mogen komen. Daarom lever je ze in bij een inleverpunt of de milieustraat, waar ze uit elkaar gehaald en gerecycled worden.'], w: { nl: ['e-waste', 'E-waste'], en: ['e-waste', 'E-waste'] } },
-
-  /* ---------- Van computer tot software ---------- */
-  bestandsformaat: { nl: ['Bestandsformaat', 'afspraak voor een bestand', 'De afspraak die zegt wat de getallen in een bestand betekenen: letters, kleuren of geluid.', 'Elk formaat heeft een kop met een vast herkenningsteken, zoals de acht getallen aan het begin van elk PNG-plaatje. De letters achter de punt in de naam (de extensie, zoals .jpg of .mp3) zijn alleen een hint voor welke app het bestand opent.'], w: { nl: ['bestandsformaat', 'bestandsformaten', 'extensie'], en: ['file format', 'file formats', 'file extension'] } },
-  geheugenbescherming: { nl: ['Geheugenbescherming (MMU)', 'muur om elke app', 'Elke app mag alleen in zijn eigen stuk geheugen lezen en schrijven. Een onderdeel van de processor controleert dat bij elke opdracht.', 'Dat onderdeel heet de geheugenbeheerder (MMU, memory management unit). Hij vertaalt de adressen van een app naar echte plekken in het werkgeheugen, per pagina van 4 kilobyte. Valt een adres buiten het stuk van de app, dan stopt het besturingssysteem alleen die app: hij crasht, en de rest loopt door.'], w: { nl: ['geheugenbescherming', 'geheugenbeheerder', 'MMU'], en: ['memory protection', 'memory management unit', 'MMU'] } },
-  geheugenlek: { nl: ['Geheugenlek', 'geheugen dat niet terugkomt', 'Een app vraagt steeds geheugen, maar geeft het nooit terug. Hij neemt dan steeds meer ruimte in.', 'Na een tijd is er weinig werkgeheugen over voor andere apps en wordt de hele laptop traag. Sluit je de app af, dan krijgt het besturingssysteem al zijn geheugen terug.'], w: { nl: ['geheugenlek', 'geheugenlekken'], en: ['memory leak', 'memory leaks'] } },
-  dieptebuffer: { nl: ['Dieptebuffer', 'afstand per puntje', 'Een lijst met per pixel hoe ver het dichtstbijzijnde ding weg is, zodat een spel niet tekent wat erachter zit.', 'Bij elk nieuw puntje van een driehoek kijkt de videokaart of het dichterbij is dan wat er al staat. Zo ja, dan kleurt hij het en schrijft hij de nieuwe afstand op; zo nee, dan gooit hij het weg.'], w: { nl: ['dieptebuffer'], en: ['depth buffer'] } },
 };
 
 export const vaktermGlossary = (texts: Record<string, VaktermText>): Record<string, Term> =>
