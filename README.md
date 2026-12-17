@@ -4,7 +4,7 @@ Een leerplatform waarmee je snapt hoe techniek werkt: hoe een computer rekent (v
 
 **Live:** https://renevanes.github.io/schakel/
 
-**Status: bèta (0.x).** Ongeveer 230 lessen in negen paden werken op het scherm. De schakelingen zijn doorgerekend door automatische tests, maar nog geen enkele les is met echte onderdelen nagebouwd. Versie 1.0 komt als dat gedaan is.
+**Status: bèta (0.x).** Ongeveer 370 lessen in tien paden werken op het scherm. De schakelingen zijn doorgerekend door automatische tests; nog geen enkele les is met echte onderdelen nagebouwd. Dat is geen voorwaarde voor versie 1.0.
 
 ## Wat erin zit
 
@@ -89,7 +89,7 @@ De tests controleren ook zichzelf: een verkeerd gestoken draadje, een chip zonde
 
 ## Bekende beperkingen
 
-- De lessen zijn niet fysiek nagebouwd. Dat is de eerste stap vóór een publieke versie; de bouwtest in de app is daarvoor gemaakt.
+- De lessen zijn nog niet fysiek nagebouwd, alleen op het scherm nagerekend. Met de bouwtest in de app (`#bouwtest`) kan iemand een les nabouwen en een verslag sturen.
 - Van de tikker en het nachtlampje is alleen de bedrading gecontroleerd. Het tempo en de lichtgevoeligheid zijn berekend, niet gemeten.
 - De les Jouw eerste programma gebruikt een prikbord van 60 rijen; volg de aparte materiaalkeuze in die bouwles.
 - De les De computer op je scherm draait alleen op het scherm. Een bouwles voor een echte computer op het prikbord komt nog.
