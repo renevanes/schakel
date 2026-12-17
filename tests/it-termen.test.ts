@@ -32,8 +32,6 @@ const IT_TERMEN: Record<string, string[]> = {
 
 /** Nog geen begrip. Wordt een term een begrip, haal hem dan hier weg. */
 const NOG_TE_DOEN = new Set([
-  'wachtwoord', 'wachtwoordkluis', 'tweestapsverificatie', 'phishing', 'versleutelen', 'encryptie', 'update', 'reservekopie', 'back-up', 'gijzelsoftware', 'ransomware', 'firewall', 'malware', 'virus', 'hacker', 'privacy', 'persoonsgegevens', 'datalek', 'certificaat', 'hash', 'digitale handtekening', 'social engineering', 'brute force', 'captcha',
-  'RFID',
   'database', 'spreadsheet', 'Unicode', 'emoji', 'grafiek', 'gemiddelde', 'zip',
 ]);
 

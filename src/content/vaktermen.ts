@@ -8,6 +8,7 @@
  */
 import type { Term } from './types';
 import { NETWERK_VAKTERMEN } from './vaktermen/netwerk';
+import { VEILIG_VAKTERMEN } from './vaktermen/veilig';
 import { SOFTWARE_VAKTERMEN } from './vaktermen/software';
 import { AI_VAKTERMEN } from './vaktermen/ai';
 
@@ -281,7 +282,7 @@ export const VAKTERMEN: Record<string, Vakterm> = {
   zekering: { nl: ['Zekering', 'stroombewaker', 'Een schakelaartje in de meterkast dat uitklapt als er meer stroom loopt dan de draden in de muur aankunnen.', 'Op elke zekering staat hoeveel ampère hij aankan, meestal 16. Een strookje van twee metalen schakelt langzaam uit bij te lang te veel stroom, een spoel meteen bij kortsluiting.'], w: { nl: ['zekering', 'zekeringen'], en: ['fuse', 'fuses'] } },
   borstelloos: { nl: ['Borstelloze motor', 'motor zonder sleepcontact', 'Een elektromotor waarin de magneten draaien en de spoelen stilstaan, zodat er geen sleepcontact nodig is.', 'Een regelaar zet drie groepen spoelen om de beurt aan, zodat het veld rondloopt en de magneten meetrekt. Zo’n motor slijt bijna niet en zit in elektrische fietsen, auto’s, drones en ventilatoren.'], w: { nl: ['borstelloos', 'borstelloze motor'], en: ['brushless', 'brushless motor'] } },
   terugwinnen: { nl: ['Terugwinnen (regeneratief remmen)', 'remmen dat stroom maakt', 'Remmen door de elektromotor als dynamo te laten werken, zodat de vaart weer stroom in de accu wordt.', 'Zo komt zo’n 60 tot 70 procent van de energie in de vaart terug. Is de accu vol of koud, dan remt de auto meer met de gewone remmen.'], w: { nl: ['terugwinnen', 'regeneratief remmen'], en: ['regenerative braking'] } },
-  nfc: { nl: ['NFC', 'praten van heel dichtbij', 'Near Field Communication: een pas of telefoon praat met een lezer op een paar centimeter, via twee spoelen.', 'De lezer wisselt zijn magneetveld 13,56 miljoen keer per seconde. Dat veld geeft een pas zonder batterij ook de stroom die hij nodig heeft. Twee keer zo ver weg is het veld acht keer zo zwak.'], w: { nl: ['NFC'], en: ['NFC'] } },
+  nfc: { nl: ['NFC en RFID', 'praten van heel dichtbij', 'Near Field Communication: een pas of telefoon praat met een lezer op een paar centimeter, via twee spoelen.', 'De lezer wisselt zijn magneetveld 13,56 miljoen keer per seconde. Dat veld geeft een pas zonder batterij ook de stroom die hij nodig heeft. Twee keer zo ver weg is het veld acht keer zo zwak. RFID is het bredere woord voor zulke labels zonder batterij; sommige soorten werken tot een paar meter, zoals bij de poortjes in een winkel.'], w: { nl: ['NFC', 'RFID'], en: ['NFC', 'RFID'] } },
   foton: { nl: ['Foton', 'pakketje licht', 'Het kleinste pakketje licht. Hoe blauwer het licht, hoe meer energie per pakketje.', 'Een foton van rood licht heeft ongeveer 1,8 elektronvolt, van blauw licht 2,7. Een zonnecel van silicium heeft minstens 1,1 elektronvolt per foton nodig.'], w: { nl: ['foton', 'fotonen', 'elektronvolt'], en: ['photon', 'photons', 'electron volts'] } },
   pnovergang: { nl: ['Pn-overgang', 'grens die één kant op duwt', 'De grens tussen twee lagen silicium met een andere stof erin. Ze laat stroom één kant op door, of duwt losgeslagen elektronen één kant op.', 'De n-kant heeft een beetje fosfor (extra elektronen), de p-kant een beetje boor (te weinig). Elke diode, elk ledje en elke zonnecel heeft er een.'], w: { nl: ['pn-overgang'], en: ['pn junction', 'pn'] } },
   rendement: { nl: ['Rendement', 'wat je terugkrijgt', 'Welk deel van de energie die je erin stopt, er als nuttige energie weer uitkomt.', 'Een accu haalt rond de 90 procent, een gascentrale rond de 50 tot 60, waterstof heen en terug 30 tot 40. De rest wordt warmte.'], w: { nl: ['rendement'], en: ['efficiency'] } },
@@ -335,6 +336,7 @@ export const VAKTERMEN: Record<string, Vakterm> = {
   qr: { nl: ['QR-code', 'vierkantjescode', 'Een vierkant patroon van zwarte en witte blokjes waarin tekst of een link staat. Je telefooncamera leest hem.', 'Quick Response code. Elk blokje is één bit. Er zit extra informatie in om fouten te herstellen, zodat hij ook werkt als een stukje vies of kapot is.'], w: { nl: ['QR', 'QR-code', 'QR-codes'], en: ['QR', 'QR code', 'QR codes'] } },
   rgb: { nl: ['RGB', 'rood, groen, blauw', 'Rood, groen en blauw. Met die drie kleuren licht maak je elke kleur op een scherm.', 'Een RGB-lampje heeft drie LED’s in één huisje. Een pixel op je scherm is drie getallen, meestal van 0 tot 255: hoeveel rood, groen en blauw.'], w: { nl: ['RGB', 'RGB-lampje'], en: ['RGB', 'RGB light'] } },
   ...NETWERK_VAKTERMEN,
+  ...VEILIG_VAKTERMEN,
   ...SOFTWARE_VAKTERMEN,
   ...AI_VAKTERMEN,
   /* Pc samenstellen, deel Langer mee (17 dec 2026). */
