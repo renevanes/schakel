@@ -13,17 +13,7 @@ const w = (x: readonly [string, string]): string => x[lang === 'en' ? 1 : 0];
 const gameKey = (key: string): string => 'denkpuzzel-' + key;
 
 export const puzzleFor = (pad: string, hoofdstuk: string): Denkpuzzel | undefined => DENKPUZZELS[pad + '/' + hoofdstuk];
-export const puzzleSolved = (key: string): boolean => !!store.games?.[gameKey(key)];
-export const puzzleHref = (key: string): string => '#denkpuzzel-' + key.replace('/', '-');
-
-/** Het blok bij een hoofdstuk op de padpagina en op het scherm van een hoofdstuk. */
-export function puzzleBlock(pad: string, hoofdstuk: string): string {
-  const key = pad + '/' + hoofdstuk, p = DENKPUZZELS[key];
-  if (!p) return '';
-  const done = puzzleSolved(key);
-  return '<a class="chapter-puzzle' + (done ? ' is-done' : '') + '" href="' + puzzleHref(key) + '">' + icon(done ? 'check' : 'bulb') +
-    '<span><small>' + t('Denkpuzzel') + (done ? ' · ' + t('opgelost') : '') + '</small><b>' + w(p.titel) + '</b></span><span class="go">' + (done ? t('Bekijk') : t('Probeer')) + '</span></a>';
-}
+import { puzzleHref, puzzleSolved } from './denkpuzzel-blok';
 
 export function renderDenkpuzzel(arg: string): void {
   const i = arg.indexOf('-'), pad = arg.slice(0, i), hoofdstuk = arg.slice(i + 1), key = pad + '/' + hoofdstuk, p = DENKPUZZELS[key], path = pathOf(pad);

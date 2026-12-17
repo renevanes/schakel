@@ -4,11 +4,10 @@
  * Ontbreekt er iets of klopt een aantal niet, dan geeft het bouwen van `en` een fout.
  */
 import { workshop } from './workshop';
-import { PAD_VERHALEN } from './pad-verhaal';
-import { GESCHIEDENIS_CHAPTER, GESCHIEDENIS_CHAPTER_ID } from './geschiedenis-lessen';
-import { TOEKOMST_CHAPTER, TOEKOMST_CHAPTER_ID } from './toekomst-lessen';
-import { IDEEEN_CHAPTER, IDEEEN_CHAPTER_ID } from './ideeen-lessen';
-import { APP_CHAPTER, APP_CHAPTER_ID } from './apparaten-lessen';
+import { APP_CHAPTER_ID, GESCHIEDENIS_CHAPTER_ID, IDEEEN_CHAPTER_ID, KIJK_DATA, TOEKOMST_CHAPTER_ID } from './kijk-index.gen';
+const kijkChapter = (id: number) => KIJK_DATA.find((k) => k.id === id)!.chapter;
+const GESCHIEDENIS_CHAPTER = kijkChapter(GESCHIEDENIS_CHAPTER_ID), TOEKOMST_CHAPTER = kijkChapter(TOEKOMST_CHAPTER_ID), IDEEEN_CHAPTER = kijkChapter(IDEEEN_CHAPTER_ID), APP_CHAPTER = kijkChapter(APP_CHAPTER_ID);
+const PAD_VERHALEN = KIJK_DATA.filter((k) => k.mod === 'verhalen').map((k) => ({ id: k.id, titel: k.chapter.title, sub: k.chapter.sub }));
 import { calculator } from './rekenmachine';
 import { computer } from './computer';
 import type { Leds, State } from '../core';

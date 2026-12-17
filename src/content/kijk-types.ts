@@ -1,0 +1,10 @@
+/** Typen voor de lijst van kijklessen (kijk-index.gen.ts). Geen code. */
+import type { PcLesson, Words } from './pc-lessen';
+/** Een kijkles zonder kaarten, vragen en proefje. n: aantal kaarten, vragen en maakstappen (-1: niets te maken). */
+export type LightLesson = Omit<PcLesson, 'cards' | 'quiz' | 'make' | 'widget'> & { n: [number, number, number] };
+export interface KijkIndexChapter {
+  mod: string; id: number;
+  chapter: { key: string; title: Words; sub: Words; icon: string };
+  parts?: { title: Words; sub: Words; first: string }[];
+  lessons: LightLesson[];
+}

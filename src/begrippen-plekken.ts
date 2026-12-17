@@ -13,6 +13,7 @@ import type { TheoryModule } from './content/theorie';
 import type { Content, Lesson } from './content/types';
 import type { CodeLessonDef } from './content/code-lessen';
 import { PATHS, codeSet, kijkLesson, pathItems } from './paths';
+import { KIJK_TERMS } from './content/kijk-begrippen.gen';
 
 /** Een les waarin een begrip staat. level: het begrip staat er alleen in de tekst Met vakwoorden (bouwer) of Technisch (maker). */
 export interface TermSpot {
@@ -31,7 +32,7 @@ export interface TermSpots {
 
 type Texts = { main: string[]; bouwer: string[]; maker: string[] };
 /** Alle tekst in een kijk- of programmeerles, gesplitst in de gewone tekst en de teksten per niveau. */
-function collect(o: unknown, lang: Lang, out: Texts, into: keyof Texts = 'main'): Texts {
+export function collect(o: unknown, lang: Lang, out: Texts, into: keyof Texts = 'main'): Texts {
   if (typeof o === 'string') out[into].push(o);
   else if (Array.isArray(o)) {
     if (o.length === 2 && o.every((x) => typeof x === 'string')) out[into].push(o[lang === 'en' ? 1 : 0]);
@@ -64,10 +65,9 @@ function inTitle(id: string, title: string, content: Content, lang: Lang): boole
 export function termSpots(content: Content, modules: TheoryModule[], lang: Lang, map: TermMap): TermSpots {
   const all = new Map<string, TermSpot[]>(), done = new Set<string>();
   const levels = lang === 'en' ? niveausEn : niveausNl;
-  const add = (spot: Omit<TermSpot, 'level'>, texts: Texts, extra: Set<string> = new Set()): void => {
-    const main = findTerms(texts.main.join('\n'), content.glossary, lang);
+  const find = (texts: Texts) => (['main', 'bouwer', 'maker'] as const).map((k) => findTerms(texts[k].join('\n'), content.glossary, lang));
+  const add = (spot: Omit<TermSpot, 'level'>, [main, bouwer, maker]: Set<string>[], extra: Set<string> = new Set()): void => {
     for (const id of extra) main.add(id);
-    const bouwer = findTerms(texts.bouwer.join('\n'), content.glossary, lang), maker = findTerms(texts.maker.join('\n'), content.glossary, lang);
     for (const id of new Set([...main, ...bouwer, ...maker])) {
       const level = main.has(id) ? undefined : bouwer.has(id) ? 'bouwer' : 'maker';
       const list = all.get(id) ?? [];
@@ -84,12 +84,14 @@ export function termSpots(content: Content, modules: TheoryModule[], lang: Lang,
       if (it.lesson) {
         const L = it.lesson, lv = levels[L.slug];
         const texts: Texts = { main: modules.filter((m) => m.lesson === L.slug).map(moduleText), bouwer: lv ? [lv.bouwer.learn, lv.bouwer.snap] : [], maker: lv ? [lv.maker.learn, lv.maker.snap] : [] };
-        add({ ...spot, lesson: L }, texts, map.used.get(L.id));
+        add({ ...spot, lesson: L }, find(texts), map.used.get(L.id));
         continue;
       }
       const kijk = kijkLesson(it.slug), prog = code.find((l) => l.slug === it.slug);
-      if (kijk) add(spot, collect(kijk, lang, { main: [], bouwer: [], maker: [] }));
-      else if (prog) add({ ...spot, code: prog }, collect(prog, lang, { main: [], bouwer: [], maker: [] }));
+      /* De begrippen in de kijklessen zijn vooraf uitgerekend (laden per pad): de lessen zelf zijn hier nog niet geladen. */
+      const pre = KIJK_TERMS[it.slug];
+      if (kijk && pre) add(spot, pre.slice(lang === 'en' ? 3 : 0, lang === 'en' ? 6 : 3).map((x) => new Set(x ? x.split(' ').filter((id) => content.glossary[id]) : [])));
+      else if (prog) add({ ...spot, code: prog }, find(collect(prog, lang, { main: [], bouwer: [], maker: [] })));
     }
   }
   const home = new Map<string, TermSpot>();

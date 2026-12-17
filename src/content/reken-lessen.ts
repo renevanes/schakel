@@ -17,18 +17,7 @@ export const KEER_TASK = { a: 3, b: 5 };
 export const DELEN_TASK = { a: 13, b: 4 };
 
 /** Uitstapjes: bij deze bouwlessen staat een kaart naar de kijkles die het eenvoudig laat zien. */
-export const REKEN_LINKS: Record<string, string> = {
-  'de-seinlamp': 'reken-schakelaar-en-lampje',
-  'het-geheime-slot': 'reken-schakelaar-en-lampje',
-  'geheimtaal-van-lampjes': 'reken-lampjes-zijn-getallen',
-  'optellen-met-lampjes': 'reken-optellen',
-  'de-rekenmachine': 'reken-optellen',
-  'plus-en-min': 'reken-aftrekken',
-  'rekenen-tot-255': 'reken-aftrekken',
-  'de-telmachine': 'reken-keer',
-  'keer-met-de-tikker': 'reken-keer',
-  'delen-met-rest': 'reken-delen',
-};
+export { REKEN_LINKS } from './reken-links';
 
 const q = (qq: Words, opts: Words[], why: Words) => ({ q: qq, opts, a: 0, why });
 
