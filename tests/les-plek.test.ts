@@ -35,8 +35,9 @@ describe('de plek van een les', () => {
   });
 
   it('noemt het einde van een extra route geen einde van het pad', () => {
-    const plek = lesPlek(nl, 'ai-het-besturingssysteem');
-    expect(plek.thuis).toMatchObject({ extra: true, href: '#pad-computer/16' });
+    const pc = PATHS.find((p) => p.key === 'computer')!, extra = pathTabs(nl, pc).find((x) => x.group === 'extra' && x.list.length)!;
+    const plek = lesPlek(nl, extra.list[extra.list.length - 1].slug);
+    expect(plek.thuis).toMatchObject({ extra: true, href: '#pad-computer/' + extra.id });
     expect(plek.volgende).toBeUndefined();
     expect(plek.eindNoot).toBe(t('Dit was de laatste les van deze extra route.'));
   });
