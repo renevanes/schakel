@@ -1,2 +1,0 @@
-Nieuwe begrippen over software en bestanden om aan te tikken: software, hardware, besturingssysteem, bestand en map, installeren, opstarten, versie, open source, licentie, cache en virtuele machine.
-De lessen Wat doet een computer eigenlijk?, Open en zuinig, Werkgeheugen dat lekt en Wat er in een datacenter staat vertellen nu ook wat hardware en software, open source en een licentie, een cache en een virtuele machine zijn.
