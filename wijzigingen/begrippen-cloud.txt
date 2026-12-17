@@ -1,2 +1,0 @@
-Nieuwe begrippen over de cloud en diensten om aan te tikken: cloud, datacenter, synchroniseren, CDN en abonnement.
-De lessen De cloud is andermans computer, Dubbel bewaren en Een kopie dichtbij vertellen nu ook wat een abonnement op een dienst is, waarom synchroniseren geen reservekopie is en wat een CDN is.
