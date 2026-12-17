@@ -38,7 +38,8 @@ export function profileStorageKey(key: string, suffix: string, sections: Readonl
       if (/^schakel\.proefbord(?:\.(?:bouw|bewerk|speel)\.[a-z0-9-]+)?$/.test(base)) return true;
     }
   }
-  return sections.has('settings') && ['schakel.diplomanaam', 'schakel.computer-soort', 'schakel.galerij-stemmen'].some(matches);
+  if (sections.has('learning') && matches('schakel.leertijd')) return true;
+  return sections.has('settings') && ['schakel.diplomanaam', 'schakel.bewijs-naam', 'schakel.computer-soort', 'schakel.galerij-stemmen'].some(matches);
 }
 
 export function profilePhotoKey(key: IDBValidKey, suffix: string): boolean {

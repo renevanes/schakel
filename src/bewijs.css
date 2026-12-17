@@ -1,0 +1,51 @@
+/* Bewijs van deelname (bewijs-core.ts): een rustig blad, op het scherm en op A4. */
+.bewijs-scherm { max-width: 760px; margin-inline: auto; }
+.bewijs-intro { margin: 0; }
+.bewijs { background: var(--surface); color: var(--ink); border: 1px solid var(--line); border-top: 6px solid var(--pad, var(--brand)); border-radius: 16px;
+  padding: clamp(16px, 5vw, 40px); display: flex; flex-direction: column; gap: 14px; }
+.bewijs-kop { display: flex; flex-direction: column; gap: 2px; }
+.bewijs-merk { font: 800 1rem var(--display); letter-spacing: .04em; color: var(--pad, var(--brand)); }
+.bewijs h1 { margin: 0; font-size: clamp(1.625rem, 6vw, 2.25rem); }
+.bewijs h2 { margin: 8px 0 0; font-size: 1.125rem; }
+.bewijs-naam { display: flex; flex-direction: column; gap: 4px; }
+.bewijs-naam label { font-size: 0.875rem; font-weight: 700; color: var(--muted); }
+.bewijs-naam input { font: 700 1.25rem var(--display); color: var(--ink); background: var(--bg); border: 1px solid var(--line); border-radius: 10px; padding: 8px 12px; min-height: 44px; width: 100%; box-sizing: border-box; }
+.bewijs-naam-druk { display: none; }
+.bewijs-zin { margin: 0; }
+.bewijs-feiten { margin: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 200px), 1fr)); gap: 10px; }
+.bewijs-feiten > div { border: 1px solid var(--line); border-radius: 12px; padding: 10px 12px; }
+.bewijs-feiten dt { display: flex; align-items: center; gap: 6px; font-size: 0.8125rem; font-weight: 700; color: var(--muted); }
+.bewijs-feiten dt .ic { width: 1.125em; height: 1.125em; stroke: var(--pad, var(--brand)); }
+.bewijs-feiten dd { margin: 4px 0 0; font-weight: 700; }
+.bewijs-doel { margin: 0; }
+.bewijs-lijst { margin: 0; padding-left: 1.4em; display: flex; flex-direction: column; gap: 6px; }
+.bewijs-lijst b { display: block; }
+.bewijs-lijst span { color: var(--muted); font-size: 0.9375rem; }
+.bewijs-voet { margin: 6px 0 0; padding-top: 10px; border-top: 1px solid var(--line); font-size: 0.8125rem; color: var(--muted); }
+.bewijs-uitleg { margin: 0; }
+.route-af { margin: 4px 0 0; }
+
+@media print {
+  @page { size: A4; margin: 16mm; }
+  #view:has(#bewijs-blad) > :not(.bewijs-scherm), .bewijs-scherm > :not(#bewijs-blad) { display: none !important; }
+  #view:has(#bewijs-blad) { padding: 0 !important; margin: 0 !important; max-width: none !important; }
+  .bewijs-scherm { max-width: none; }
+  .bewijs { color: #000; background: #fff; border: 1px solid #999; border-top: 6px solid #000; border-radius: 0; padding: 8mm 10mm; gap: 7px; font-size: 10.5pt; }
+  .bewijs h1 { font-size: 22pt; }
+  .bewijs h2 { font-size: 12pt; margin-top: 4px; }
+  .bewijs-feiten { grid-template-columns: repeat(4, 1fr); gap: 6px; }
+  .bewijs-feiten > div { padding: 6px 8px; break-inside: avoid; }
+  .bewijs-lijst { gap: 2px; }
+  .bewijs-lijst li { break-inside: avoid; }
+  .bewijs-lijst b { display: inline; }
+  .bewijs-lijst b::after { content: ': '; }
+  .bewijs-lijst span { font-size: 9.5pt; }
+  .bewijs-voet { font-size: 8.5pt; }
+  html:has(#bewijs-blad), body:has(#bewijs-blad) { background: #fff !important; }
+  .bewijs, .bewijs * { color: #000 !important; text-decoration: none !important; }
+  .bewijs-merk, .bewijs-feiten dt .ic { color: #000; stroke: #000; }
+  .bewijs-feiten > div { border-color: #bbb; }
+  .bewijs-naam label, .bewijs-feiten dt, .bewijs-lijst span, .bewijs-voet { color: #333; }
+  .bewijs-naam input { display: none; }
+  .bewijs-naam-druk { display: block; min-height: 1.6em; font: 700 16pt var(--display); border-bottom: 1px solid #000; }
+}
