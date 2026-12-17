@@ -1,2 +1,0 @@
-Een groepslink kan nu een hele route bevatten, zoals AI op het werk, en het overzicht toont per hoofdstuk hoeveel deelnemers het af hebben.
-Bij een groep voor een route kiest elke deelnemer zelf of zijn naam erbij staat; er gaat alleen mee welke hoofdstukken af zijn, nooit antwoorden of scores.

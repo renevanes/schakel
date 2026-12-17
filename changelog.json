@@ -1,5 +1,13 @@
 [
   {
+    "version": "0.322",
+    "date": "2026-12-17",
+    "changes": [
+      "Een groepslink kan nu een hele route bevatten, zoals AI op het werk, en het overzicht toont per hoofdstuk hoeveel deelnemers het af hebben.",
+      "Bij een groep voor een route kiest elke deelnemer zelf of zijn naam erbij staat; er gaat alleen mee welke hoofdstukken af zijn, nooit antwoorden of scores."
+    ]
+  },
+  {
     "version": "0.321",
     "date": "2026-12-17",
     "changes": [
