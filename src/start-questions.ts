@@ -43,6 +43,7 @@ export function wireQuestions(view: HTMLElement): void {
   if (cards.length < 2) { count.parentElement!.hidden = true; return; }
   let step = 0, visible = 1, first = 0;
   function update() {
+    if (!step) return;
     const max = cards.length - visible;
     first = Math.max(0, Math.min(max, Math.round(list.scrollLeft / step)));
     const range = visible === 1 ? String(first + 1) : (first + 1) + '–' + (first + visible);
@@ -106,7 +107,7 @@ export function wireQuestions(view: HTMLElement): void {
   }
   function showState() {
     toggle.innerHTML = paused ? icon('play') + t('Speel af') : icon('pause') + t('Pauze');
-    toggle.setAttribute('aria-label', paused ? t('Vragen automatisch tonen') : t('Automatisch wisselen pauzeren'));
+    toggle.setAttribute('aria-label', paused ? t('Speel af') + ' · ' + t('Vragen automatisch tonen') : t('Pauze') + ' · ' + t('Automatisch wisselen pauzeren'));
     schedule();
   }
   function pause() {

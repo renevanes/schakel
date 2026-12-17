@@ -34,9 +34,13 @@ export const openInsideLesson = (): boolean => {
   active.open(address);
   return true;
 };
+// Ga verder op Start kan zo terug naar de gekozen reeks, tot iemand een andere les opent.
+let recent: { base: string; question: string } | undefined;
+export const recentQuestion = () => recent;
 export const leaveLessonLinks = (): void => { active = undefined; };
 export function useLessonLinks(base: string, open: (address: LessonAddress) => void, question?: string) {
   active = { base, open, question };
+  recent = question ? { base, question } : undefined;
   return {
     href: (step?: string, work?: WorkMode) => lessonHref(base, step, work, question),
     update(step?: string, work?: WorkMode, replace = false) {

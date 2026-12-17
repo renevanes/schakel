@@ -166,7 +166,7 @@
 .start-q { display: flex; flex-direction: column; height: 100%; border-radius: 16px; background: var(--surface); border: 1px solid var(--line); text-decoration: none; color: var(--ink); overflow: hidden; }
 .start-q:focus-visible { outline-offset: -4px; }
 .start-q:is(:hover, :focus-visible) { border-color: var(--pad); }
-.sq-picture { display: grid; place-items: center; padding: 6px; background: color-mix(in srgb, var(--pad) 14%, var(--surface)); }
+.sq-picture { display: grid; grid-template-columns: minmax(0, 1fr); place-items: center; padding: 6px; background: color-mix(in srgb, var(--pad) 14%, var(--surface)); }
 .sq-art { display: block; width: 100%; height: 112px; }
 .sq-copy { display: flex; flex-direction: column; flex: 1; gap: 6px; padding: 12px 16px; }
 .sq-copy small { color: color-mix(in srgb, var(--pad) 80%, var(--ink)); font-size: .9rem; font-weight: 700; }
@@ -203,7 +203,7 @@
 .series-intro .sq-picture { border-radius: 18px; }
 .series-intro h1, .series-list h2 { margin: 0; line-height: 1.12; }
 .series-intro h1 { font-size: clamp(1.55rem, 3vw, 2.1rem); text-wrap: balance; }
-.series-list { min-width: 0; }
+.series-list { min-width: 0; overflow-wrap: anywhere; }
 .series-list .lesson-rows { grid-template-columns: minmax(0, 1fr); }
 .series-arrow { align-self: center; color: var(--pad); }
 .series-summary, .series-time, .series-path, .series-all, .series-page .back, .series-end, a.series-link { display: flex; align-items: center; gap: 8px; }

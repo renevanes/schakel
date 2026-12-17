@@ -4,7 +4,7 @@ import { nl } from '../src/content/nl';
 import { lang, t } from '../src/i18n';
 import { START_QUESTIONS } from '../src/content/startvragen';
 import { homeOf, kijkEstimate, kijkLesson } from '../src/paths';
-import { lessonHref, readLessonAddress } from '../src/lesson-links';
+import { lessonHref, readLessonAddress, recentQuestion, useLessonLinks, leaveLessonLinks } from '../src/lesson-links';
 import { questionSeries, questionStep, seriesProgress } from '../src/question-series';
 import { questionArt } from '../src/start-art';
 import { startQuestions } from '../src/start-questions';
@@ -62,6 +62,17 @@ describe('Startvragen in beeld', () => {
     }
     expect(questionStep(content, 'net-wachtwoorden', 'chat')).toBeUndefined();
     expect(questionStep(content, 'net-wachtwoorden', 'onbekend')).toBeUndefined();
+  });
+
+  it('onthoudt de vraag bij Ga verder totdat een gewone les wordt geopend', () => {
+    const links = useLessonLinks('net-wachtwoorden', () => {}, 'slot');
+    expect(links.href('vraag-1')).toBe('#net-wachtwoorden?stap=vraag-1&vraag=slot');
+    leaveLessonLinks();
+    expect(recentQuestion()).toEqual({ base: 'net-wachtwoorden', question: 'slot' });
+    const direct = useLessonLinks('net-wachtwoorden', () => {});
+    expect(direct.href('vraag-1')).toBe('#net-wachtwoorden?stap=vraag-1');
+    expect(recentQuestion()).toBeUndefined();
+    leaveLessonLinks();
   });
 
   it('gebruikt de bestaande lesvoortgang, ook als je niet vooraan bent begonnen', () => {

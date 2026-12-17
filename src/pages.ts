@@ -32,6 +32,7 @@ import { applyExtra, priceChanges, readShareCode, seenKey, shareCode, shippingCo
 import { setLevel, lessonGuide, $, C, LOG, VERSION, doneCount, euro, exportCode, icon, importCode, uiIcon, install, nextLesson, save, store, view, type Store } from './shared';
 import { lang, setLang, t } from './i18n';
 import { startQuestions, wireQuestions } from './start-questions';
+import { recentQuestion } from './lesson-links';
 import { questionArt, signalLamp } from './start-art';
 import { START_QUESTIONS } from './content/startvragen';
 import { questionByKey, questionSeries, seriesProgress } from './question-series';
@@ -61,7 +62,10 @@ export function renderHome(): void {
   const lamp = C.lessons.find(l => l.slug === 'de-seinlamp')!;
   const busy = Object.keys(store.started ?? {}).length > 0 || doneCount() > 0;
   const now = currentPath(C, store), next = pathProgress(C, store, now).next ?? pathItems(C, now)[0];
-  const resume = busy ? '<a href="' + next.href + '">' + btnIcon('play') + t('Ga verder') + '</a>' : '';
+  const last = recentQuestion();
+  const question = last && store.started?.[last.base] ? questionByKey(last.question) : undefined;
+  const resumeAt = question ? questionSeries(C, question).href : next.href;
+  const resume = busy ? '<a href="' + resumeAt + '">' + btnIcon('play') + t('Ga verder') + '</a>' : '';
   view.innerHTML =
     `<section class="hero2">
       <div class="hero2-text">
