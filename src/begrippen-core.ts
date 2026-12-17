@@ -5,7 +5,7 @@
  * - welke begrippen samenhangen,
  * - zoeken door begrippen, lessen, theorie en onderdelen.
  */
-import { TERM_INTRO, TERM_MODULE, TERM_RELATED, TERM_WORDS } from './content/term-links';
+import { NOT_TERMS, TERM_INTRO, TERM_MODULE, TERM_RELATED, TERM_WORDS } from './content/term-links';
 import { CHIP_INFO, chipById, chipByType } from './content/chips';
 import { VAKTERMEN } from './content/vaktermen';
 import { PROEVEN } from './content/proberen';
@@ -25,6 +25,8 @@ export function termMatcher(glossary: Content['glossary'], lang: Lang): { re: Re
   if (hit) return hit;
   const key = new Map<string, string>(), original = new Map<string, string>();
   for (const [id, w] of Object.entries(TERM_WORDS)) if (glossary[id]) for (const form of w[lang]) { key.set(form.toLowerCase(), id); original.set(form.toLowerCase(), form); }
+  /* Een woordgroep zonder begrip ('') vangt de treffer, zodat het losse woord erin niet aantikbaar wordt. */
+  for (const form of NOT_TERMS[lang]) if (!key.has(form.toLowerCase())) { key.set(form.toLowerCase(), ''); original.set(form.toLowerCase(), form); }
   const forms = [...key.keys()].sort((a, b) => b.length - a.length).map((f) => f.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'));
   const made = { re: new RegExp('(?<![\\p{L}\\p{N}])(' + forms.join('|') + ')(?![\\p{L}\\p{N}])', 'giu'), key, original };
   matchers.set(cacheKey, made);

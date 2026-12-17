@@ -47,6 +47,23 @@ export const TERM_WORDS: Record<string, { nl: string[]; en: string[] }> = {
   teller: { nl: ['programmateller'], en: ['program counter'] },
 };
 
+/**
+ * Woordgroepen die op een begrip lijken maar iets anders betekenen: "carry it out" is geen carry, "op basis van" geen
+ * basis van een transistor. Ze worden nooit aantikbaar. De langste schrijfwijze wint, dus een woordgroep hier gaat
+ * voor het losse woord in TERM_WORDS. tests/it-termen.test.ts bewaakt dat ze werken.
+ */
+export const NOT_TERMS: { nl: string[]; en: string[] } = {
+  nl: ['op basis van', 'aan de basis', 'koppel alle', 'bal stuitert', 'smalle gesloten lus', 'nieuwe generatie', 'generatie chips', 'context switch', 'context switches'],
+  en: [
+    'carry it out', 'carry out instructions', 'carry on', 'can carry', 'they carry', 'frequencies carry', 'to carry the', 'pylons carry', 'carry data', 'does it carry', 'now carry', 'that carry', 'to carry only', 'together carry',
+    'a bit more', 'a bit less', 'a bit further', 'a bit different', 'a bit longer', 'a bit better', 'a bit extra', 'a bit warmer', 'a bit bigger', 'a bit smaller', 'a bit of', 'quite a bit', 'wait a bit',
+    'voltage loss', 'with loss', 'without loss', 'at a loss', 'less loss', 'packet loss', 'power loss', 'energy loss', 'hearing loss', 'data loss', 'some loss', 'more loss', 'the loss in the wire', 'waiting for loss',
+    'copper base', 'base model', 'base frequency', 'times base', 'base-2', 'base-two', 'data leakage', 'information gain', 'you gain',
+    'context switch', 'context switches', 'new generation', 'guitar string', 'guitar strings', 'gas valve', 'water valve',
+    'a node with two branches', 'becomes a node', 'every node receives', 'no node needs', 'every node has',
+  ],
+};
+
 /** Waar je bij Leren meer leest over een begrip. */
 export const TERM_MODULE: Record<string, string> = {
   nor: 'meer-poorten', nand: 'nen', xor: 'anders', and: 'en', or: 'meer-poorten', not: 'meer-poorten', poort: 'nen',
@@ -99,6 +116,8 @@ export const TERM_RELATED: Record<string, string[]> = {
   decoder: ['binair'],
   breadboard: ['rail', 'pin'],
   schakelaar: ['pulldown'],
+  streamen: ['buffer', 'codec', 'bitsnelheid', 'genereren'],
+  transformator: ['spanning', 'frequentie'],
 };
 
 /**
@@ -115,6 +134,7 @@ export const TERM_LESSON: Record<string, string> = {
   convolutie: 'ai-een-filter-dat-schuift', diffusie: 'ai-plaatjes-maken-uit-ruis', prompt: 'ai-een-antwoord-woord-voor-woord', genereren: 'ai-een-antwoord-woord-voor-woord',
   rgb: 'ai-een-plaatje-is-getallen', jpeg: 'ai-een-plaatje-is-getallen', qr: 'ai-een-plaatje-is-getallen', generaliseren: 'ai-oefenen-en-toetsen',
   kwantiseren: 'ai-waar-rekent-ai', algoritme: 'ai-wat-is-ai', avg: 'ai-slim-en-veilig', promptinjectie: 'ai-assistenten-die-zelf-doen',
+  streamen: 'app-muziek-streamen', stuurprogramma: 'pcb-besturingssysteem-erop', transformator: 'app-transformator-en-oplader',
   activatiefunctie: 'ai-bochten-in-een-neuron', softmax: 'ai-vak-kansen-en-verlies', beslisboom: 'ai-een-beslisboom', aanbeveling: 'ai-wat-je-hierna-ziet',
   zoekindex: 'net-hoe-een-zoekmachine-kiest', nepnieuws: 'net-een-bron-nakijken', deepfake: 'net-een-foto-nakijken', metadata: 'net-een-foto-nakijken',
   tracker: 'net-wat-apps-over-je-weten', advertentieprofiel: 'net-wat-apps-over-je-weten', cookie: 'net-wat-apps-over-je-weten', eindtoteind: 'net-van-begin-tot-eind-versleuteld',
