@@ -8,6 +8,7 @@ export const realWorld: Record<string, RealWorld> = {
   'je-spullen': { icon: 'pcb', nl: 'Open een oud speeltje of een afstandsbediening: daar zitten dezelfde onderdelen in.', en: 'Open an old toy or a remote control: the same parts are inside.' },
   'het-prikbord': { icon: 'pcb', nl: 'In echte apparaten zijn de strips koperen lijntjes op een printplaat.', en: 'In real devices the strips are copper lines on a circuit board.' },
   'je-eerste-lampje': { icon: 'flashlight', nl: 'Een zaklamp is precies dit: een batterij, een lampje en een rondje.', en: 'A flashlight is exactly this: a battery, a light and a loop.' },
+  'meten-en-fouten-zoeken': { icon: 'bikelight', nl: 'Doet je fietslamp het niet? Een meetapparaat laat zien of het aan de batterij ligt.', en: 'Is your bike light not working? A meter shows whether the battery is to blame.' },
   'de-seinlamp': { icon: 'doorbell', nl: 'Een deurbel werkt zo: druk je, dan is het rondje dicht.', en: 'A doorbell works like this: press it and the loop closes.' },
   'de-onzichtbare-vinger': { icon: 'phone', nl: 'Je telefoon zit vol met miljarden van deze stroomdeurtjes.', en: 'Your phone is full of billions of these valves.' },
   'het-nachtlampje': { icon: 'streetlamp', nl: 'Lantaarnpalen gaan zo vanzelf aan als het donker wordt.', en: 'Streetlights switch on by themselves like this when it gets dark.' },

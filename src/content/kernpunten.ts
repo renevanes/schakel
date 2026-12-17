@@ -691,6 +691,11 @@ export const KERNPUNTEN: Record<string, Point[]> = {
     ["Een lampje (LED) heeft een goede kant: het lange pootje gaat naar plus.", "A light (LED) has a right way round: the long leg goes to plus."],
     ["De stroomrem (weerstand) zorgt dat het lampje niet te veel stroom krijgt.", "The brake (resistor) makes sure the light does not get too much current."],
   ],
+  'meten-en-fouten-zoeken': [
+    ["Een meetapparaat (multimeter) laat zien hoeveel spanning er tussen twee plekken staat.", "A meter (multimeter) shows how much voltage there is between two places."],
+    ["De spanning van de voeding verdeelt zich over het rondje: ongeveer 2 volt over het lampje, de rest over de stroomrem.", "The voltage of the power supply is shared along the loop: about 2 volts across the light, the rest across the brake."],
+    ["Waar de spanning ophoudt, zit de fout. Doorpiepen, zonder voeding, laat zien of een draadje heel is.", "Where the voltage stops, that is where the fault is. A beep test, without power, shows whether a wire is whole."],
+  ],
   'de-seinlamp': [
     ["Een knop (schakelaar) is een bruggetje dat het rondje opent of sluit.", "A button (switch) is a little bridge that opens or closes the loop."],
     ["Dicht betekent stroom en heet 1; open betekent geen stroom en heet 0.", "Closed means current and is called 1; open means no current and is called 0."],

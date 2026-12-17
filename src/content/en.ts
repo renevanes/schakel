@@ -88,6 +88,7 @@ const parts: Record<string, [string, string, string, string?]> = {
   eeprom: ['Lasting memory AT28C256', 'Memory that lasts (EEPROM): keeps your program even when the power goes off. It fits in the place of the memory chip.', '28 legs, wide (600 mil)', 'Just as wide as the memory chip: it sits in columns c and g, two rows lower.'],
   c393: ['Comparator LM393', 'A comparator: checks which of two voltages is higher. If plus is higher than minus, its output lets go. For the build lesson The neuron with brakes.', '8 legs, DIP'],
   pot: ['Knob (potentiometer) 10k', 'A knob (potentiometer): a brake you turn bigger or smaller yourself. The middle leg takes a part of the voltage, and you choose that part.', '10k, 3 legs in a row', 'Cut off the two big side tabs, then it fits in your board.'],
+  meter: ['Meter (multimeter)', 'A meter (multimeter): measures how much voltage there is between two places and beeps when a wire is whole. That way you find where a fault in your circuit is.', 'UNI-T UT131B · up to 250 V · beep test', 'The batteries and the probes are included.'],
   dupont: ['Long wires (20 cm)', 'Flexible wires with a pin at each end. They connect boards that lie side by side.', '20 cm, 10 pieces', 'One pack contains 10 wires.'],
 };
 
@@ -141,6 +142,7 @@ const glossary: Record<string, [string, string | null, string | null, string, st
   not: ['NOT gate', 'inverter', null, 'Turns yes into no, and no into yes.', 'With one transistor and two resistors you can build one. In diagrams it is a small triangle with a circle on its tip.'],
   nor: ['NOR gate', null, null, 'Only says yes when none of the inputs says yes.', 'NOT-OR. The output is 1 only when all inputs are 0. Just like with NAND, you can build every other gate with nothing but NOR gates.'],
   programma: ['Program', null, null, 'A list of instructions that a computer carries out step by step.', 'The program counter always points at the next instruction. A jump instruction sets the counter back, so part of the program repeats. That is called a loop.'],
+  multimeter: ['Multimeter', 'meter', 'multimeter', 'A little box with a knob and two probes, a red one and a black one. It shows how much voltage there is between two places, and beeps when a wire is whole.', 'With the knob you choose what you measure: voltage (volts), current (amperes) or resistance (ohms). The beep test checks whether there is a connection. You measure voltage beside a part, with the power on; the beep test and measuring resistance you do with the power disconnected.'],
   datasheet: ['Datasheet', null, null, 'The manual of a part, written by the factory.', 'Contains the pinout and the maximum voltage and current. Search for the type number plus the word datasheet.'],
 };
 

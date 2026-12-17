@@ -42,6 +42,7 @@ export const TERM_WORDS: Record<string, { nl: string[]; en: string[] }> = {
   decoder: { nl: ['decoder', 'decoders', 'decodering', 'decodeert', 'gedecodeerd', 'decoderen', 'instructiedecodering', 'segmentdecodering'], en: ['decoder', 'decoders', 'decoding', 'decodes', 'decoded', 'instruction decoding'] },
   pulldown: { nl: ['pull-down'], en: ['pull-down'] },
   datasheet: { nl: ['datasheet'], en: ['datasheet'] },
+  multimeter: { nl: ['multimeter', 'meetapparaat'], en: ['multimeter'] },
   segment: { nl: ['7-segmentdisplay'], en: ['7-segment display'] },
   teller: { nl: ['programmateller'], en: ['program counter'] },
 };
@@ -64,13 +65,13 @@ export const TERM_INTRO: Record<string, string> = {
   breadboard: 'je-spullen', led: 'je-spullen', weerstand: 'je-spullen', schakelaar: 'je-spullen', transistor: 'je-spullen', chip: 'je-spullen',
   condensator: 'je-spullen', ldr: 'je-spullen', segment: 'cijfers-op-een-schermpje', eeprom: 'geheugen-dat-blijft', rail: 'het-prikbord', pin: 'het-geheime-slot',
   spanning: 'je-spullen', r220: 'je-eerste-lampje', r1k: 'het-alarm', r10k: 'de-seinlamp', r100k: 'het-nachtlampje', pulldown: 'de-seinlamp',
-  datasheet: 'de-onzichtbare-vinger', register: 'het-geheugenvakje', nand: 'het-alarm', poort: 'het-alarm',
+  datasheet: 'de-onzichtbare-vinger', multimeter: 'je-spullen', register: 'het-geheugenvakje', nand: 'het-alarm', poort: 'het-alarm',
 };
 
 /** Begrippen die bij elkaar horen. Het werkt in twee richtingen: staat b bij a, dan staat a ook bij b. */
 export const TERM_RELATED: Record<string, string[]> = {
   stroom: ['spanning', 'weerstand', 'kring', 'elektron'],
-  spanning: ['weerstand', 'rail'],
+  spanning: ['weerstand', 'rail', 'multimeter'],
   kring: ['schakelaar', 'rail'],
   weerstand: ['r220', 'r1k', 'r10k', 'r100k', 'ldr', 'pulldown'],
   led: ['diode', 'anode', 'kathode', 'r220'],

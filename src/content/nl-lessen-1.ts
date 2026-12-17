@@ -7,7 +7,7 @@ import type { Lesson, Step } from './types';
 
 export const bit = (v: boolean | undefined) => (v ? 1 : 0);
 export const knopHulp = { q: 'Zit de knop over de middengleuf, met twee pootjes links en twee rechts?', fix: 'Trek de knop los, draai hem een kwartslag en druk hem opnieuw vast. Hij past maar op één manier goed.' };
-export const voedingHulp = { q: 'Zit rood van de voeding in de plus-rij en zwart in de min-rij, en staat de voeding aan?', fix: 'Wissel rood en zwart om als ze verkeerd zitten, en zet de voeding aan.' };
+export const voedingHulp = { q: 'Zit rood van de voeding in de plus-rij en zwart in de min-rij, en staat de voeding aan?', fix: 'Wissel rood en zwart om als ze verkeerd zitten, en zet de voeding aan. Heb je een meetapparaat? Houd de pennen op de plus-rij en de min-rij: je zou ongeveer 5 volt moeten zien.' };
 /** De getallen waarmee Rekenen tot 255 wordt nagerekend: de randen, elk bit apart en sommen waarbij de één doorreist. */
 const SOMMEN = [0, 1, 2, 4, 8, 15, 16, 32, 64, 100, 127, 128, 200, 255];
 /** Een les zoals hij hier staat; nummer, inleiding en uitleg per stap komen er in nl.ts bij. */
@@ -30,6 +30,7 @@ export const lessen1: RawLesson[] = [
       { text: 'Het [[emmertje|condensator]] is een rond busje met twee pootjes. Een lichte streep wijst naar de min-kant.', add: [CAP('a14', 'L-', 100)] },
       { text: 'De [[lichtsensor|ldr]] is een plat schijfje met een kronkellijn.', add: [LDR('j7', 'R-')] },
       { text: 'De <b>voeding</b> geeft 5 volt, via een USB-stekker of batterijen. Rood gaat naar de plus-rij, zwart naar de min-rij.', add: [PWR('L')] },
+      { text: 'Het [[meetapparaat|multimeter]] is een kastje met een draaiknop en twee pennen. Het bouwt niets, maar laat zien waar de stroom komt. Daarmee vind je een fout als iets niet werkt.', add: [] },
     ],
     inputs: [], logic: () => ({}), say: () => '',
     help: [],
@@ -86,6 +87,36 @@ export const lessen1: RawLesson[] = [
     challenge: 'Zet het lampje andersom en kijk wat er gebeurt. Zet het daarna weer goed.',
     coach: 'Laat je kind zelf de gaatjes zoeken. Vraag bij elke stap: waar gaat de stroom nu heen?',
     parts: [['bb', 1], ['led', 1], ['res', 1], ['wire', 1], ['pwr', 1]],
+    checks: [{ same: [['a5', 'c5'], ['c6', 'L-']], diff: [['c5', 'c6'], ['L+', 'a5']] }],
+    simulate: true,
+  },
+  {
+    chapter: 1, title: 'Meten en fouten zoeken', tech: 'De multimeter',
+    goal: 'Meet met een meetapparaat waar de stroom komt, en vind zo een fout.',
+    tryText: 'Het lampje brandt. Volg op het prikbord het rondje van plus, door de stroomrem en het lampje, naar min. Op die plekken zet je straks de pennen van het meetapparaat.',
+    predict: { q: 'Je houdt de rode pen op de plus-rij en de zwarte op de min-rij. Wat laat het meetapparaat zien?', opts: ['Ongeveer 5 volt', 'Ongeveer 0 volt', 'Ongeveer 220 volt', 'Het geeft een piepje'], a: 0, why: 'Tussen plus en min staat de hele spanning van de voeding: 5 volt. Zie je 0, dan komt er niets uit de voeding.' },
+    steps: [
+      { text: 'Laat je eerste lampje staan: de stroomrem van de <b>plus-rij</b> naar <b>a5</b>, het lampje in <b>c5</b> en <b>c6</b>, een draadje van <b>a6</b> naar de <b>min-rij</b> en de voeding aan. Staat het er niet meer, bouw het dan opnieuw.', add: [R('L+:2', 'a5', 220), LED('c5', 'c6', 'red', 'D1'), W('a6', 'L-'), PWR('L')], kept: true, remove: [] },
+      { text: 'Pak het [[meetapparaat|multimeter]]. Steek de zwarte pen in het gat voor min en de rode pen in het gat met de <b>V</b>. Draai de knop naar <b>20</b> bij de V met een rechte streep: dat is de stand voor de spanning van een voeding of batterij.', add: [] },
+      { text: 'Houd de zwarte pen tegen het draadje in de <b>min-rij</b> en de rode pen tegen de stroomrem in de <b>plus-rij</b>. Je zou ongeveer <b>5 volt</b> moeten zien.', add: [] },
+      { text: 'Houd nu de rode pen op de lange poot van het lampje in <b>c5</b> en de zwarte op de korte poot in <b>c6</b>. Over het lampje staat ongeveer <b>2 volt</b>. De rest, ongeveer 3 volt, staat over de stroomrem.', add: [] },
+      { text: 'Pak een los draadje dat niet op het bord zit. Draai de knop naar de stand met het geluidsteken en houd de pennen tegen de twee uiteinden. Piept het, dan is het draadje heel. Dat heet <b>doorpiepen</b>.', add: [] },
+    ],
+    inputs: [], logic: () => ({ D1: 1 }), say: () => 'Het lampje brandt. Meet op elke plek van het rondje hoeveel spanning er staat.',
+    help: [
+      { q: 'Zit de zwarte pen in het gat voor min en de rode in het gat met de V?', fix: 'Zet de pennen goed. Zit de rode pen in het gat voor grote stroom, dan meet je geen spanning.' },
+      { q: 'Staat de knop op 20 bij de V met de rechte streep?', fix: 'Draai de knop naar die stand. Bij de V met een golfje meet je de wisselspanning van het stopcontact, niet van je voeding.' },
+      voedingHulp,
+    ],
+    snap: 'Een meetapparaat (multimeter) laat zien wat je met je ogen niet ziet: hoeveel spanning er tussen twee plekken staat, en of een draadje heel is. Meet je langs het rondje en houdt de spanning ergens op, dan zit daar de fout.',
+    names: ['multimeter'],
+    deeper: [
+      { level: 1, h: 'Een kapot draadje vinden', p: 'Brandt het lampje niet? Dan is het rondje ergens open en loopt er geen stroom. Houd de zwarte pen op de min-rij en zet de rode pen één voor één op de plekken van het rondje: de plus-rij, a5, de lange poot, de korte poot. Tot aan de onderbreking zie je overal 5 volt, want zonder stroom remt niets. Zie je ineens 0, dan zit de onderbreking tussen die plek en de vorige. Haal dan de voeding los en piep dat stukje door.' },
+      { level: 2, h: 'Alles langs het rondje telt op', p: 'De 5 volt van de voeding verdeelt zich over het rondje: ongeveer 2 volt over het lampje en 3 volt over de stroomrem. Tel je de spanningen langs een rondje op, dan kom je altijd weer uit op de spanning van de voeding. Zo zie je ook welk onderdeel de meeste spanning krijgt.' },
+    ],
+    challenge: 'Laat iemand stiekem één draadje een rij verschuiven. Zoek met het meetapparaat waar de spanning ophoudt, en zet het daarna terug.',
+    coach: 'Laat eerst voorspellen wat het meetapparaat zal zeggen, en meet dan pas. Doorpiepen doe je altijd met de voeding los.',
+    parts: [['bb', 1], ['led', 1], ['res', 1], ['wire', 1], ['pwr', 1], ['meter', 1]],
     checks: [{ same: [['a5', 'c5'], ['c6', 'L-']], diff: [['c5', 'c6'], ['L+', 'a5']] }],
     simulate: true,
   },

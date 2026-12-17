@@ -1070,7 +1070,7 @@ label.check input { width: 22px; height: 22px; accent-color: var(--ok); flex: no
   main.wide .mb { max-width: 360px; }
 }
 /* Bestellen op een heel smal scherm: de naam mag afbreken, zodat aantal en prijs in beeld blijven. */
-.need label, .need label > span { min-width: 0; overflow-wrap: anywhere; }
+.need label, .need label > span { min-width: 0; overflow-wrap: anywhere; hyphens: auto; }
 @media (max-width: 360px) { .orows .art { width: 44px; height: 33px; } }
 
 /* Schakel-account */

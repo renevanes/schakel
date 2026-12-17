@@ -60,6 +60,17 @@ export const PROEVEN: Record<string, Proef[]> = {
       ziet: ['Na het lampje loopt de weg terug naar de min-rij, waar de zwarte draad zit.', 'After the light the path goes back to the minus row, where the black wire is.'],
       waarom: ['Pas als het rondje helemaal dicht is, loopt er stroom. Haal je één draadje weg, dan is het rondje open en gaat het lampje uit.', 'Only when the loop is completely closed does current flow. Take one wire out and the loop is open, so the light goes off.'] },
   ],
+  'meten-en-fouten-zoeken': [
+    { doe: ['Kijk op het prikbord waar de rode draad van de voeding zit, en waar de zwarte.', 'Look on the board where the red wire of the power supply is, and where the black one is.'],
+      ziet: ['Rood zit in de plus-rij, zwart in de min-rij. Daar houd je de twee pennen van het meetapparaat tegenaan.', 'Red is in the plus row, black in the minus row. That is where you hold the two probes of the meter.'],
+      waarom: ['Tussen plus en min staat de hele spanning van de voeding, 5 volt. Meet je die, dan weet je zeker dat je voeding het doet en zoek je de fout verder in de schakeling.', 'Between plus and minus is the full voltage of the power supply, 5 volts. If you measure it, you know for sure your power supply works and you look for the fault further on in the circuit.'] },
+    { doe: ['Zoek de twee pootjes van het lampje: de lange in c5 en de korte in c6.', 'Find the two legs of the light: the long one in c5 and the short one in c6.'],
+      ziet: ['Het lampje brandt. Over deze twee pootjes zou het meetapparaat ongeveer 2 volt laten zien.', 'The light is on. Across these two legs the meter would show about 2 volts.'],
+      waarom: ['Een lampje neemt maar een deel van de spanning: ongeveer 2 volt. De rest, ongeveer 3 volt, staat over de stroomrem. Samen is dat weer de 5 volt van de voeding.', 'A light only takes part of the voltage: about 2 volts. The rest, about 3 volts, is across the brake. Together that is the 5 volts of the power supply again.'] },
+    { doe: ['Volg het rondje van de plus-rij langs a5, c5 en c6 naar de min-rij.', 'Follow the loop from the plus row past a5, c5 and c6 to the minus row.'],
+      ziet: ['In de plus-rij staat 5 volt ten opzichte van min. Na de stroomrem, in a5 en c5, nog ongeveer 2 volt. Na het lampje, in c6, bijna 0.', 'In the plus row there are 5 volts compared with minus. After the brake, in a5 and c5, still about 2 volts. After the light, in c6, almost 0.'],
+      waarom: ['Elk onderdeel neemt een deel van de spanning. Is het rondje ergens open, dan loopt er geen stroom en neemt niemand iets: tot aan de onderbreking zie je overal 5 volt, erna 0. Zo vind je een los pootje of een kapot draadje.', 'Every part takes a share of the voltage. If the loop is open somewhere, no current runs and nothing takes anything: up to the break you see 5 volts everywhere, after it 0. That is how you find a loose leg or a broken wire.'] },
+  ],
   'de-seinlamp': [
     { doe: ['Tik op Knop.', 'Tap Button.'], zet: [{ S: true }],
       ziet: ['Het lampje gaat aan.', 'The light comes on.'],

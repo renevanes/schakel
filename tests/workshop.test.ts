@@ -5,9 +5,9 @@ import { orderList } from '../src/order';
 
 describe('de fysieke bouwroute', () => {
   it('bewaart oude adressen en voegt beide optelproeven in vóór de rekenmachine', () => {
-    expect(nl.lessons.map((l) => l.id).slice(10, 14)).toEqual([11, 18, 19, 12]);
-    /* Jouw eerste programma komt na De computer op je scherm, en vóór de extra route Eigen chips. */
     const ids = nl.lessons.map((l) => l.id);
+    expect(ids.slice(ids.indexOf(11), ids.indexOf(11) + 4)).toEqual([11, 18, 19, 12]);
+    /* Jouw eerste programma komt na De computer op je scherm, en vóór de extra route Eigen chips. */
     expect(ids.indexOf(20)).toBe(ids.indexOf(23) + 1);
     expect(nl.lessons.filter((l) => l.chapter === 6).every((l) => ids.indexOf(l.id) > ids.indexOf(20))).toBe(true);
   });

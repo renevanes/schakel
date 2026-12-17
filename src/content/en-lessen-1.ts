@@ -8,7 +8,7 @@ export const POWER: Triple = [
 ];
 export const HELP_POWER: Pair = [
   'Is the red wire of the power supply in the plus row and the black one in the minus row, and is the power switched on?',
-  'Swap red and black if they are the wrong way round, and switch the power on.',
+  'Swap red and black if they are the wrong way round, and switch the power on. Do you have a meter? Hold the probes on the plus row and the minus row: you should see about 5 volts.',
 ];
 export const BLOCK_POWER: [string, string] = [
   'A block needs its own power: plus top right, minus bottom left. The wire at the bottom brings plus to the right.',
@@ -39,7 +39,7 @@ export const lessons1: Record<string, LessonText> = {
     intro: {
       what: 'Before you start building, you get to know the parts for the first chapters. You see each part appear on the board and read what it is and what it is for. What you need later is shown at the start of each chapter, or all at once under All parts for this path.',
       happens: 'You tap from part to part. You can turn the board on your screen to look at everything up close.',
-      plan: ['First the board you build everything on.', 'Then you get to know the wires, lights, brakes and buttons.', 'Then the smarter parts: the valve, the block, the bucket and the light sensor.', 'The power supply comes last.'],
+      plan: ['First the board you build everything on.', 'Then you get to know the wires, lights, brakes and buttons.', 'Then the smarter parts: the valve, the block, the bucket and the light sensor.', 'Then the power supply, and last of all the meter.'],
       learn: 'You recognise every part and know what it is for.',
     },
     predict: { q: 'Which leg of a light goes toward plus?', opts: ['The long leg', 'The short leg', 'It does not matter', "The leg beside the flat side of the light"], why: 'A light only lets current through in one direction. The long leg is the plus side.' },
@@ -54,6 +54,7 @@ export const lessons1: Record<string, LessonText> = {
       ['The [[bucket|condensator]] is a small round can with two legs. A light stripe points to the minus side.', 'The bucket (capacitor) stores a little current and gives it back again. That is how you make time, like in the ticker.', 'The bucket has to go in the right way round: the long leg to plus. The other way round it can break.'],
       ['The [[light sensor|ldr]] is a flat disc with a wavy line on it.', 'The light sensor (LDR) is a brake that changes with the light. That way a circuit can notice that it is dark.', 'It can go in either way round.'],
       ['The <b>power supply</b> gives 5 volts, from a USB plug or batteries. Red goes to the plus row, black to the minus row.', 'The power supply pushes the current through your circuit. Without it nothing happens.', 'Always connect the power supply last. Never use a wall socket directly.'],
+      ['The [[meter|multimeter]] is a little box with a knob and two probes. It builds nothing, but it shows where the current gets to. With it you find a mistake when something does not work.', 'The meter (multimeter) shows what your eyes cannot see: whether there is voltage and whether a wire is whole.', 'You do not need it straight away. After your first light you learn to measure with it, so you can find a mistake yourself.'],
     ],
     say: () => '',
     help: [],
@@ -113,6 +114,38 @@ export const lessons1: Record<string, LessonText> = {
     deeper: [
       ['Why is a5 joined to c5?', 'In every row, holes a, b, c, d and e are connected by a metal strip under the plate. So everything you plug into row 5 on the left is joined together.'],
       ['Do the math', 'The power supply gives 5 V. About 2 V sits across the red LED. That leaves 3 V for the resistor. Current = 3 V ÷ 220 Ω = 0.014 A, which is 14 milliamps. An LED can take 20 milliamps, so this is safe.'],
+    ],
+  },
+  'meten-en-fouten-zoeken': {
+    title: 'Measuring and finding faults', tech: 'The multimeter',
+    goal: 'Measure with a meter where the current gets to, and find a fault that way.',
+    tryText: 'The light is on. On the board, follow the loop from plus, through the brake and the light, to minus. Those are the places where you will put the probes of the meter.',
+    snap: 'A meter (multimeter) shows what you cannot see with your eyes: how much voltage there is between two places, and whether a wire is whole. Measure along the loop, and where the voltage stops, that is where the fault is.',
+    challenge: 'Let someone secretly move one wire by one row. Find with the meter where the voltage stops, and then put it back.',
+    coach: 'First let them predict what the meter will say, and only then measure. Always do the beep test with the power disconnected.',
+    intro: {
+      what: 'You learn to measure with a meter (multimeter). When a circuit does not work, you cannot see where the current stops. A meter shows you. That way you find a fault yourself, in every lesson still to come.',
+      happens: 'Your first light stays on. You measure how much voltage there is across the power supply and across the light, and you beep-test a wire.',
+      plan: ['Leave your first light in place.', 'Get the meter ready.', 'Measure the voltage of the power supply.', 'Measure the voltage across the light.', 'Beep-test a wire.'],
+      learn: 'Where there is voltage, current can get to. Where the voltage stops, that is where the fault is.',
+    },
+    predict: { q: 'You hold the red probe on the plus row and the black one on the minus row. What does the meter show?', opts: ['About 5 volts', 'About 0 volts', 'About 220 volts', 'It beeps'], why: 'Between plus and minus is the full voltage of the power supply: 5 volts. If you see 0, nothing is coming out of the power supply.' },
+    steps: [
+      ['Leave your first light in place: the brake from the <b>plus row</b> to <b>a5</b>, the light in <b>c5</b> and <b>c6</b>, a wire from <b>a6</b> to the <b>minus row</b> and the power on. If it is no longer there, build it again.', 'You measure something that works. Then you know later how it should be, when something does not work.', 'Without a circuit there is nothing to measure: the meter then shows 0 everywhere.'],
+      ['Take the [[meter|multimeter]]. Put the black probe in the hole for minus and the red probe in the hole with the <b>V</b>. Turn the knob to <b>20</b> next to the V with a straight line: that is the setting for the voltage of a power supply or battery.', 'The knob chooses what you measure. Setting 20 measures voltages up to 20 volts, enough for your 5 volt power supply.', 'In the wrong setting you measure something else, or you only see a 1 or a dash on the little screen.'],
+      ['Hold the black probe against the wire in the <b>minus row</b> and the red probe against the brake in the <b>plus row</b>. You should see about <b>5 volts</b>.', 'Between the plus row and the minus row is the full voltage of the power supply. If you see it, your power supply works.', 'If you do not measure this first, you do not know whether a fault is in your circuit or in your power supply.'],
+      ['Now hold the red probe on the long leg of the light in <b>c5</b> and the black one on the short leg in <b>c6</b>. There are about <b>2 volts</b> across the light. The rest, about 3 volts, is across the brake.', 'A light that is on takes about 2 volts, the brake the rest. Together that is the 5 volts of the power supply again.', 'Without this measurement you do not know whether the light gets current. If you see 5 volts here and the light is off, the light is the wrong way round or broken.'],
+      ['Take a loose wire that is not on the board. Turn the knob to the setting with the sound sign and hold the probes against its two ends. If it beeps, the wire is whole. That is called a <b>beep test</b>.', 'The beep test checks whether there is a connection. That is how you find a wire that is broken inside.', 'A broken wire looks whole from the outside. Without the beep test you keep searching. Always do the beep test without power.'],
+    ],
+    say: () => 'The light is on. Measure at every place in the loop how much voltage there is.',
+    help: [
+      ['Is the black probe in the hole for minus and the red one in the hole with the V?', 'Put the probes right. If the red probe is in the hole for large currents, you measure no voltage.'],
+      ['Is the knob on 20 next to the V with the straight line?', 'Turn the knob to that setting. Next to the V with a little wave you measure the alternating voltage of the wall socket, not of your power supply.'],
+      HELP_POWER,
+    ],
+    deeper: [
+      ['Finding a broken wire', 'Is the light off? Then the loop is open somewhere and no current runs. Hold the black probe on the minus row and put the red probe on the places of the loop one by one: the plus row, a5, the long leg, the short leg. Up to the break you see 5 volts everywhere, because without current nothing brakes. If you suddenly see 0, the break is between that place and the one before. Then disconnect the power and beep-test that piece.'],
+      ['Everything along the loop adds up', 'The 5 volts of the power supply is shared along the loop: about 2 volts across the light and 3 volts across the brake. If you add up the voltages along a loop, you always end up at the voltage of the power supply again. That way you also see which part gets the most voltage.'],
     ],
   },
   'de-seinlamp': {

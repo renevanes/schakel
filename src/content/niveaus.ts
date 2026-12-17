@@ -20,6 +20,10 @@ export const niveausNl: LevelTexts = {
     bouwer: { learn: 'Een stroomkring moet gesloten zijn, en een weerstand beperkt de stroom door de LED.', snap: 'De stroom loopt van plus door de weerstand en de LED terug naar min. De LED laat stroom maar in één richting door: lange poot (anode) naar plus. De weerstand van 220 ohm houdt de stroom op ongeveer 14 milliampère.' },
     maker: { learn: 'Gesloten kring, diodegedrag van de LED en het dimensioneren van de serieweerstand met de wet van Ohm.', snap: 'I = (5 V − 2 V) / 220 Ω ≈ 14 mA, ruim onder de 20 mA van een standaard-LED. Zonder serieweerstand bepaalt alleen de interne weerstand van voeding en LED de stroom, en dat gaat mis.' },
   },
+  'meten-en-fouten-zoeken': {
+    bouwer: { learn: 'Je meet spanning met een multimeter en vindt zo een onderbreking in de kring.', snap: 'Een multimeter op de stand 20 V meet de spanning tussen zijn twee pennen. Over de voeding staat 5 V, over de LED ongeveer 2 V en over de weerstand de rest. Doorpiepen test of er een verbinding is; dat doe je altijd met de voeding los.' },
+    maker: { learn: 'Spanning meten over componenten, de spanningswet van Kirchhoff in de praktijk en fouten zoeken door de kring na te meten.', snap: 'De som van de spanningen langs een gesloten kring is nul: 5 V = 2 V (LED) + 3 V (weerstand). Meet ten opzichte van min langs de kring; waar de spanning wegvalt, zit de onderbreking. Doorpiepen meet een lage weerstand en doe je alleen met de voeding los.' },
+  },
   'de-seinlamp': {
     bouwer: { learn: 'Een schakelaar opent en sluit de kring. Gesloten noemt een computer 1, open noemt hij 0.', snap: 'De drukknop is een onderbreking in de kring die je met je vinger dichtdrukt. Twee standen, aan en uit, zijn genoeg om informatie door te geven: daarom werkt een computer met enen en nullen.' },
     maker: { learn: 'Een mechanische schakelaar als binaire ingang, en waarom twee toestanden de basis zijn van digitale logica.', snap: 'Een tactiele schakelaar sluit twee pennenparen kort. In digitale schakelingen wordt zo’n contact meestal met een pull-up of pull-down weerstand gebruikt, zodat de ingang nooit zweeft.' },

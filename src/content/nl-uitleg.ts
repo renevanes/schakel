@@ -29,7 +29,7 @@ export const uitleg: Record<string, Uitleg> = {
     intro: {
       what: 'Voordat je gaat bouwen, maak je kennis met de spullen voor de eerste hoofdstukken. Je ziet elk onderdeel op het bord verschijnen en leest wat het is en waar het voor dient. Wat je later nodig hebt, zie je aan het begin van elk hoofdstuk, of in één keer bij Alle spullen voor dit pad.',
       happens: 'Je tikt van onderdeel naar onderdeel. Het bord op je scherm kun je draaien om alles van dichtbij te bekijken.',
-      plan: ['Eerst het prikbord, waarop je alles bouwt.', 'Daarna leer je de draadjes, lampjes, stroomremmen en knoppen kennen.', 'Dan de slimmere onderdelen: het stroomdeurtje, het blokje, het emmertje en de lichtsensor.', 'Als laatste de voeding.'],
+      plan: ['Eerst het prikbord, waarop je alles bouwt.', 'Daarna leer je de draadjes, lampjes, stroomremmen en knoppen kennen.', 'Dan de slimmere onderdelen: het stroomdeurtje, het blokje, het emmertje en de lichtsensor.', 'Dan de voeding, en als laatste het meetapparaat.'],
       learn: 'Je herkent elk onderdeel en weet waar het voor is.',
     },
     steps: [
@@ -43,6 +43,7 @@ export const uitleg: Record<string, Uitleg> = {
       ['Het emmertje (condensator) slaat een beetje stroom op en geeft die weer af. Zo kun je tijd maken, zoals in de tikker.', 'Het emmertje moet de goede kant op: de lange poot naar plus. Andersom kan het stukgaan.'],
       ['De lichtsensor (LDR) is een stroomrem die verandert met het licht. Zo kan een schakeling merken of het donker is.', 'Hij mag er in beide richtingen in.'],
       ['De voeding duwt de stroom door je schakeling. Zonder voeding gebeurt er niets.', 'Sluit de voeding altijd als laatste aan. Gebruik nooit rechtstreeks het stopcontact.'],
+      ['Het meetapparaat (multimeter) laat zien wat je met je ogen niet ziet: of er spanning staat en of een draadje heel is.', 'Je hebt het niet meteen nodig. Na je eerste lampje leer je ermee meten, zodat je zelf een fout kunt vinden.'],
     ],
   },
   'Het prikbord': {
@@ -66,6 +67,21 @@ export const uitleg: Record<string, Uitleg> = {
       ['Het lampje (LED) laat stroom maar in één richting door: van de lange poot naar de korte. Daarom zit de lange poot aan de kant van plus.', 'Zit het lampje andersom, dan gaat er geen stroom doorheen en blijft het uit. Stuk gaat het daar niet van.'],
       ['Dit draadje brengt de stroom terug naar min. Pas dan is het rondje compleet.', 'Zonder dit draadje loopt de weg dood bij het lampje. Er loopt geen stroom en het lampje blijft uit.'],
       VOEDING,
+    ],
+  },
+  'Meten en fouten zoeken': {
+    intro: {
+      what: 'Je leert meten met een meetapparaat (multimeter). Werkt een schakeling niet, dan zie je niet waar de stroom ophoudt. Een meetapparaat laat het je zien. Zo vind je zelf een fout, in elke les die nog komt.',
+      happens: 'Je eerste lampje blijft branden. Jij meet hoeveel spanning er over de voeding en over het lampje staat, en je piept een draadje door.',
+      plan: ['Je eerste lampje laten staan.', 'Het meetapparaat klaarzetten.', 'De spanning van de voeding meten.', 'De spanning over het lampje meten.', 'Een draadje doorpiepen.'],
+      learn: 'Waar spanning staat, kan stroom komen. Houdt de spanning ergens op, dan zit daar de fout.',
+    },
+    steps: [
+      ['Je meet aan iets dat werkt. Dan weet je straks hoe het hoort, als iets een keer niet werkt.', 'Zonder schakeling is er niets te meten: het meetapparaat geeft dan overal 0.'],
+      ['De knop kiest wat je meet. De stand 20 meet spanningen tot 20 volt, genoeg voor je voeding van 5 volt.', 'In een verkeerde stand meet je iets anders, of zie je alleen een 1 of een streepje op het schermpje.'],
+      ['Tussen de plus-rij en de min-rij staat de hele spanning van de voeding. Zie je die, dan doet je voeding het.', 'Meet je dit niet eerst, dan weet je niet of een fout in je schakeling zit of in je voeding.'],
+      ['Een brandend lampje neemt ongeveer 2 volt, de stroomrem de rest. Samen is dat weer de 5 volt van de voeding.', 'Zonder deze meting weet je niet of het lampje stroom krijgt. Zie je hier 5 volt en brandt het lampje niet, dan zit het lampje andersom of is het kapot.'],
+      ['Doorpiepen test of er een verbinding is. Zo vind je een draadje dat van binnen gebroken is.', 'Een kapot draadje ziet er van buiten heel uit. Zonder doorpiepen blijf je zoeken. Doorpiepen doe je altijd zonder voeding.'],
     ],
   },
   'De seinlamp': {
