@@ -1,5 +1,14 @@
 [
   {
+    "version": "0.284",
+    "date": "2026-12-17",
+    "changes": [
+      "De pagina Lesdoelen met de kerndoelen voor scholen is weg: Schakel is er voor wie zelf leert, thuis of in een club.",
+      "Op Start heet de kaart nu Voor ouders en begeleiders, en Groepen noemt een club of gezin in plaats van een klas.",
+      "Over Schakel zegt niet meer dat versie 1.0 wacht tot elke les met echte onderdelen is nagebouwd."
+    ]
+  },
+  {
     "version": "0.283",
     "date": "2026-12-17",
     "changes": [
