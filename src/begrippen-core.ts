@@ -10,6 +10,7 @@ import { CHIP_INFO, chipById, chipByType } from './content/chips';
 import { VAKTERMEN } from './content/vaktermen';
 import { PROEVEN } from './content/proberen';
 import type { TheoryModule } from './content/theorie';
+import { bestPlace, buildSearchIndex, foldText, plainText, searchIndex, suggestQuery, type MatchKind, type SearchIndex } from './zoek-core';
 import type { Content, Lesson } from './content/types';
 
 export type Lang = 'nl' | 'en';
@@ -161,50 +162,58 @@ export function related(id: string, glossary: Content['glossary']): string[] {
 
 /* ---------- Zoeken ---------- */
 export type HitKind = 'begrip' | 'les' | 'theorie' | 'onderdeel';
-export interface SearchItem { kind: HitKind; key: string; title: string; sub: string; href: string; words: string; body: string }
-export interface Hit extends SearchItem { score: number }
+export interface SearchItem {
+  kind: HitKind; key: string; title: string; sub: string; href: string; words: string; body: string;
+  /** Andere schrijfwijzen, elk apart: NOR-poort, NOF-poort, NOR. */
+  forms?: string[];
+}
+export interface Hit extends SearchItem {
+  score: number;
+  /** Exact (ook meervoud of vervoeging), op het begin van een woord, of vergevend (een tikfout). */
+  how: MatchKind;
+  /** Alle zoekwoorden staan in de naam of een andere schrijfwijze, niet alleen in de tekst. */
+  inName: boolean;
+}
 
 /** Kleine letters, zonder accenten, zodat "bèta" ook "beta" vindt. */
-export const fold = (s: string): string => s.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/<[^>]+>/g, ' ').replace(/\[\[([^|\]]+)\|[^\]]+\]\]/g, '$1');
+export const fold = (s: string): string => foldText(plainText(s));
 
 export function searchItems(content: Content, modules: TheoryModule[], lang: Lang): SearchItem[] {
   const items: SearchItem[] = [];
-  for (const [id, g] of Object.entries(content.glossary)) items.push({ kind: 'begrip', key: id, title: g.t, sub: g.kid ?? '', href: '#begrip-' + id, words: [g.t, g.kid ?? '', ...(TERM_WORDS[id]?.[lang] ?? [])].join(' '), body: g.s + ' ' + g.x });
+  for (const [id, g] of Object.entries(content.glossary)) items.push({ kind: 'begrip', key: id, title: g.t, sub: g.kid ?? '', href: '#begrip-' + id, words: [g.t, g.kid ?? '', ...(TERM_WORDS[id]?.[lang] ?? [])].join(' '), forms: TERM_WORDS[id]?.[lang] ?? [], body: g.s + ' ' + g.x });
   for (const L of pathLessons(content)) items.push({ kind: 'les', key: L.slug, title: L.title, sub: L.tech, href: '#les-' + L.id, words: L.title + ' ' + L.tech, body: lessonText(L, lang) });
   for (const m of modules) items.push({ kind: 'theorie', key: m.slug, title: m.title, sub: m.sub, href: '#theorie-' + m.slug, words: m.title + ' ' + m.sub, body: moduleText(m) });
   for (const [id, p] of Object.entries(content.parts)) items.push({ kind: 'onderdeel', key: id, title: p.name, sub: p.spec ?? '', href: '#bestellen-' + id, words: p.name, body: p.what + ' ' + (p.note ?? '') });
   return items;
 }
 
-/** Elk zoekwoord moet ergens staan. Treffers in de naam tellen zwaarder dan in de tekst; begrippen komen bij gelijke stand eerst. */
-export function search(items: SearchItem[], query: string): Hit[] {
-  const words = fold(query).split(/\s+/).filter((w) => w.length > 0);
-  if (!words.length) return [];
-  const rank: Record<HitKind, number> = { begrip: 3, les: 2, theorie: 1, onderdeel: 0 };
-  const hits: Hit[] = [];
-  for (const it of items) {
-    /* Bij een begrip telt het gewone woord (stroomrem) even zwaar als de echte naam (weerstand). */
-    const titles = [it.title, ...(it.kind === 'begrip' && it.sub ? [it.sub] : [])].map(fold), name = fold(it.words + ' ' + it.sub), body = fold(it.body);
-    let score = 0, all = true;
-    for (const w of words) {
-      const start = new RegExp('(^|[^a-z0-9])' + w.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'));
-      if (titles.some((x) => x === w)) score += 100;
-      else if (titles.some((x) => start.test(x))) score += 40;
-      else if (name.includes(w)) score += 20;
-      else if (new RegExp('(^|[^a-z0-9])' + w.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + '([a-z]{0,2})?($|[^a-z0-9])').test(body)) score += 5;
-      else { all = false; break; }
-    }
-    /* Een chip komt na het begrip zelf: wie anders zoekt, wil eerst de ANDERS-poort en dan pas het blokje. */
-    if (all) hits.push({ ...it, score: score * 10 + rank[it.kind] - (it.kind === 'begrip' && chipById(it.key) ? 1.5 : 0) });
-  }
-  return hits.sort((a, b) => b.score - a.score || a.title.localeCompare(b.title));
+const indexes = new WeakMap<SearchItem[], Partial<Record<Lang, SearchIndex<SearchItem>>>>();
+/** De zoekindex bij een lijst items, één keer gebouwd. Bij een begrip telt het gewone woord (stroomrem) even zwaar als de echte naam (weerstand). */
+export function searchIndexOf(items: SearchItem[], lang: Lang = 'nl'): SearchIndex<SearchItem> {
+  const per = indexes.get(items) ?? {};
+  indexes.set(items, per);
+  return (per[lang] ??= buildSearchIndex(items, (it) => ({ titles: [it.title, ...(it.kind === 'begrip' && it.sub ? [it.sub] : [])], names: it.forms ?? [it.words, it.sub], body: it.body }), lang));
 }
 
-/** Een stukje tekst rond het eerste zoekwoord, voor onder een treffer. */
-export function snippet(body: string, query: string, size = 110): string {
-  const plain = body.replace(/\[\[([^|\]]+)\|[^\]]+\]\]/g, '$1').replace(/<[^>]+>/g, '').replace(/\s+/g, ' ').trim();
-  const w = fold(query).split(/\s+/).find(Boolean) ?? '';
-  const i = w ? fold(plain).indexOf(w) : -1;
+/**
+ * Elk zoekwoord moet ergens staan: exact, als meervoud of vervoeging, als begin van een woord of met een tikfout.
+ * Exact gaat voor begin en begin voor vergevend; treffers in de naam tellen zwaarder dan in de tekst; begrippen komen bij gelijke stand eerst.
+ */
+export function search(items: SearchItem[], query: string, lang: Lang = 'nl'): Hit[] {
+  const rank: Record<HitKind, number> = { begrip: 3, les: 2, theorie: 1, onderdeel: 0 };
+  /* Een chip komt na het begrip zelf: wie anders zoekt, wil eerst de ANDERS-poort en dan pas het blokje. */
+  return searchIndex(searchIndexOf(items, lang), query)
+    .map((h) => ({ ...h.item, how: h.how, inName: h.inName, score: h.score * 10 + rank[h.item.kind] - (h.item.kind === 'begrip' && chipById(h.item.key) ? 1.5 : 0) }))
+    .sort((a, b) => b.score - a.score || a.title.localeCompare(b.title));
+}
+
+/** Bedoelde je …? Een verbeterde zoekopdracht die wel iets vindt, of null. */
+export const didYouMean = (items: SearchItem[], query: string, lang: Lang = 'nl'): string | null => suggestQuery(searchIndexOf(items, lang), query);
+
+/** Een stukje tekst rond het best passende zoekwoord, voor onder een treffer. Vindt ook meervoud en tikfouten. */
+export function snippet(body: string, query: string, size = 110, lang: Lang = 'nl'): string {
+  const plain = plainText(body).replace(/\s+/g, ' ').trim();
+  const i = bestPlace(plain, query, lang);
   if (i < 0) return plain.length > size ? plain.slice(0, size).replace(/\s\S*$/, '') + ' …' : plain;
   const from = Math.max(0, i - 40);
   let part = plain.slice(from, from + size);
