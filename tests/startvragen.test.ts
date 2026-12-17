@@ -6,7 +6,8 @@ import { lang, t } from '../src/i18n';
 import { START_QUESTIONS } from '../src/content/startvragen';
 import { homeOf, kijkEstimate, kijkLesson } from '../src/paths';
 import { lessonHref, readLessonAddress, recentQuestion, useLessonLinks, leaveLessonLinks } from '../src/lesson-links';
-import { questionSeries, questionStep, seriesProgress } from '../src/question-series';
+import { questionSeries, seriesProgress } from '../src/question-series';
+import { lesPlek } from '../src/les-plek';
 import { questionArt } from '../src/start-art';
 import { startQuestions } from '../src/start-questions';
 
@@ -89,21 +90,23 @@ describe('Startvragen in beeld', () => {
       items.forEach((item, index) => {
         expect(homeOf(content, item.slug)?.item.href).toBe('#' + item.slug);
         const address = readLessonAddress(item.href);
-        const shared = readLessonAddress(lessonHref(item.slug, 'uitleg-2', undefined, address.question));
-        expect(shared).toEqual({ base: item.slug, step: 'uitleg-2', question: q.art });
-        const step = questionStep(content, shared.base, shared.question)!;
-        expect([step.home, step.n, step.total]).toEqual([href, index + 1, items.length]);
-        expect(step.next?.href).toBe(items[index + 1]?.href);
-        expect(questionStep(content, item.slug)).toBeUndefined();
+        const shared = readLessonAddress(lessonHref(item.slug, 'uitleg-2', undefined, address.via));
+        expect(shared).toEqual({ base: item.slug, step: 'uitleg-2', via: 'vraag-' + q.art });
+        const plek = lesPlek(content, shared.base, shared.via);
+        expect([plek.sluit, plek.via?.n, plek.via?.van]).toEqual([href, index + 1, items.length]);
+        expect(plek.volgende?.href).toBe(items[index + 1]?.href);
+        expect(lesPlek(content, item.slug).via).toBeUndefined();
       });
     }
-    expect(questionStep(content, 'net-wachtwoorden', 'chat')).toBeUndefined();
-    expect(questionStep(content, 'net-wachtwoorden', 'onbekend')).toBeUndefined();
+    expect(lesPlek(content, 'net-wachtwoorden', 'vraag-chat').via).toBeUndefined();
+    expect(lesPlek(content, 'net-wachtwoorden', 'vraag-onbekend').via).toBeUndefined();
+    /* Oude links met ?vraag= werken nog. */
+    expect(readLessonAddress('#net-wachtwoorden?vraag=slot').via).toBe('vraag-slot');
   });
 
   it('onthoudt de vraag bij Ga verder totdat een gewone les wordt geopend', () => {
-    const links = useLessonLinks('net-wachtwoorden', () => {}, 'slot');
-    expect(links.href('vraag-1')).toBe('#net-wachtwoorden?stap=vraag-1&vraag=slot');
+    const links = useLessonLinks('net-wachtwoorden', () => {}, 'vraag-slot');
+    expect(links.href('vraag-1')).toBe('#net-wachtwoorden?stap=vraag-1&via=vraag-slot');
     leaveLessonLinks();
     expect(recentQuestion()).toEqual({ base: 'net-wachtwoorden', question: 'slot' });
     const direct = useLessonLinks('net-wachtwoorden', () => {});

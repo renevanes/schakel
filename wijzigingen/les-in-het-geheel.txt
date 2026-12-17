@@ -1,0 +1,6 @@
+Boven de titel van elke les staat nu waar hij hoort: het pad en het hoofdstuk, allebei aan te tikken, met het nummer van de les in dat hoofdstuk.
+Kom je via een vraag, route of uitstapje bij een les, dan staat bovenin een balk met de weg terug, en volgen Sluiten en Volgende les die vraag of route.
+Sluit je een les zonder vraag of route, dan kom je op het scherm van zijn hoofdstuk in plaats van bovenaan het pad.
+Tik in een les op de titel bovenin om te zien in welk pad en hoofdstuk je zit.
+Aan het eind van een extra route staat nu dat de route klaar is, niet het hele pad.
+Zoeken, Begrippen en de vraag- en routepagina's noemen bij een les het pad en hoofdstuk in plaats van een los lesnummer.

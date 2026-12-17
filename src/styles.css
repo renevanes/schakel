@@ -1224,6 +1224,12 @@ a.les-tool { text-decoration: none; }
   .les-more-list .les-more-label { position: static; width: auto; height: auto; overflow: visible; clip: auto; }
 }
 .les-title { flex: 1; min-width: 0; font: 700 1rem/1.25 var(--display); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+button.les-title { min-height: 44px; padding: 0; border: 0; background: none; color: inherit; text-align: left; cursor: pointer; }
+.kruimelpad { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 6px; color: var(--muted); font: 700 0.875rem/1.35 var(--body); }
+.kruimelpad a { color: var(--brand); text-underline-offset: 3px; }
+.kruimel-sep { color: var(--muted); }
+.kruimel-n { font-weight: 400; }
+.kruimel-n::before { content: '·'; margin-right: 6px; }
 .phase-bar ol { list-style: none; margin: 6px 0 0; padding: 0; display: flex; gap: 4px; }
 .phase-bar li { flex: 1 1 0; min-width: 0; }
 .phase { width: 100%; display: flex; flex-direction: column; gap: 5px; align-items: stretch; padding: 4px 2px 2px; margin: 0; min-height: 44px; border: 0; background: none; color: var(--muted); font: 700 0.8125rem/1.2 var(--body); cursor: pointer; border-radius: 8px; }

@@ -1,13 +1,13 @@
-import { afterEach, describe, expect, it } from 'vitest';
+import { describe, expect, it } from 'vitest';
 import { readFileSync, readdirSync } from 'fs';
 import { nl } from '../src/content/nl';
 import { LEER_ROUTES, MATEN } from '../src/content/leerroutes';
-import { enterRoute, homeOf, kijkLesson, lessonHome, lessonNumber, nextInPath, routeItems, routesWith, setRouteMaat } from '../src/paths';
+import { homeOf, kijkLesson, nextInPath, routeItems, routesWith, setRouteMaat } from '../src/paths';
+import { lesPlek } from '../src/les-plek';
+import { t } from '../src/i18n';
 
 /* Routes (plan invalshoeken, 15 dec 2026): lessen uit alle paden op een rij. */
 describe('routes', () => {
-  afterEach(() => enterRoute(undefined));
-
   it('noemen alleen lessen die bestaan, elk één keer', () => {
     for (const r of LEER_ROUTES) {
       const slugs = r.chapters.flatMap((ch) => ch.lessen.map(([s]) => s));
@@ -38,20 +38,20 @@ describe('routes', () => {
     }
   });
 
-  it('volgen de route voor Les x van y, Volgende les en Terug, zolang je erin zit', () => {
+  it('volgen de route voor Les x van y, Volgende les en Sluiten, als je de les via de route opent', () => {
     const r = LEER_ROUTES[0];
     setRouteMaat(r.key, 'kort');
-    const list = routeItems(nl, r, 'kort'), second = list[1], last = list[list.length - 1];
+    const list = routeItems(nl, r, 'kort'), second = list[1], last = list[list.length - 1], via = 'route-' + r.key;
+    expect(list.every((x) => x.href.endsWith('via=' + via)), 'elke les op de routepagina opent met de route als ingang').toBe(true);
     expect(nextInPath(nl, list[0].slug)?.slug).not.toBe(second.slug);
-    enterRoute(r.key);
-    expect(nextInPath(nl, list[0].slug)?.slug).toBe(second.slug);
-    expect(lessonNumber(nl, second.slug)).toMatchObject({ n: 2, of: list.length });
-    expect(nextInPath(nl, last.slug)?.href).toBe('#route-' + r.key);
-    expect(lessonHome(nl, second.slug, '#pad-x')).toBe('#route-' + r.key);
-    /* Een les buiten de route volgt gewoon zijn pad. */
-    expect(lessonHome(nl, 'je-spullen', '#pad-computer')).toBe('#pad-computer');
-    enterRoute(undefined);
-    expect(lessonHome(nl, second.slug, '#pad-x')).toBe('#pad-x');
+    expect(lesPlek(nl, list[0].slug, via).volgende?.slug).toBe(second.slug);
+    expect(lesPlek(nl, second.slug, via).via).toMatchObject({ n: 2, van: list.length, href: '#route-' + r.key });
+    expect(lesPlek(nl, second.slug, via).sluit).toBe('#route-' + r.key);
+    const end = lesPlek(nl, last.slug, via);
+    expect([end.volgende, end.sluit, end.eindKnop]).toEqual([undefined, '#route-' + r.key, t('Terug naar de route')]);
+    /* Een les buiten de route volgt gewoon zijn pad; zonder ingang ook. */
+    expect(lesPlek(nl, 'je-spullen', via).via).toBeUndefined();
+    expect(lesPlek(nl, second.slug).sluit).toMatch(/^#pad-/);
   });
 
   it('weten in welke routes een les staat', () => {

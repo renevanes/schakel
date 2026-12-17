@@ -53,10 +53,11 @@ import { GAMES, gameIcon } from './games';
 import { renderGame } from './games';
 import { renderExercises } from './exercises';
 import { leaveProefbord, onProefbord, renderProefbord, VARIANTS, type BoardSession } from './proefbord';
-import { kijkLesson, lessonHome, lessonLabel, pathOfLesson } from './paths';
+import { kijkLesson, pathOfLesson } from './paths';
+import { kruimelpad, lesPlek, titelTip, viaBalk } from './les-plek';
 import { renderRoute } from './route-page';
 import { alsoInNote } from './komt-ook-voor';
-import { markViewed, nextLessonAfter, nextUpNote, questionCounts, viewSummary } from './lesson-progress';
+import { markViewed, plekEinde, questionCounts, viewSummary } from './lesson-progress';
 import { renderSamen } from './samen';
 import { renderGroups } from './groep';
 import { easierButton, levelPill, levelSwitch } from './levels';
@@ -75,7 +76,7 @@ import { REPLACED_LESSONS } from './progress-core';
 import { lessonTermsSheet, newChipNote, noteBox, notesBar, priorKnowledge, routeTermsNote, renderGlossary, renderSearch, renderTerm, showTermHits, termSheet } from './begrippen';
 import { lang, setLang, t } from './i18n';
 import { icon, nameLinks, watchIcons } from './icons';
-import { ookIn, terugBalk } from './uitstapjes';
+import { ookIn } from './uitstapjes';
 import { indexedQuestion, readAttempt } from './question-core';
 import { attemptFor, extraQuestions, mountQuestion, mountReview, questionSlot, reviewSlot } from './question-view';
 import { annotateChips } from './chip-view';
@@ -172,7 +173,7 @@ function renderLesson(id: number, work?: 'real' | 'digital'): void {
   let level = levelFor(L.slug);
   /* Een les staat pas op Bezig als je echt begint (na het voorblad), niet als je hem alleen bekijkt. Zie remember() in render. */
   /* Een rondleiding laat onderdelen zien op het bord, zonder proberen en testen. */
-  const tour = !!L.tour, built = L.steps.length > 0, last = L.steps.length - 1, next = C.lessons[C.lessons.indexOf(L) + 1];
+  const tour = !!L.tour, built = L.steps.length > 0, last = L.steps.length - 1;
   const theoryItems = theoryScreens(lessonTheory(L));
   const phases: Phase[] = tour ? ['doel', 'bouw', 'voorspel', 'snap', 'verder'] : built ? ['doel', 'probeer', 'voorspel', 'bouw', 'test', 'snap', 'verder'] : ['doel', 'probeer', 'voorspel', 'snap', 'verder'];
   if (theoryItems.length) phases.splice(1, 0, 'theorie');
@@ -215,8 +216,8 @@ function renderLesson(id: number, work?: 'real' | 'digital'): void {
   };
   /** Bij Klaar is de les af, ook als je niet meer op Les klaar tikt. */
   const finish = () => { if (store.done[L.slug]) return; const tw = twinOf(L.slug); if (tw) store.done[tw.slug] = true; lessonReward = earn('lesson', L.slug); };
-  /* De volgende les volgt het pad: na de laatste les van een hoofdstuk komt de eerste van het volgende. */
-  const after = nextLessonAfter(L.slug) ?? (next ? { href: '#les-' + next.id, title: next.title, slug: next.slug } : undefined);
+  /* De volgende les volgt de ingang (vraag, route), anders het pad: na de laatste les van een hoofdstuk komt de eerste van het volgende. */
+  const plek = lesPlek(C, L.slug, readLessonAddress(location.hash).via, '#pad-' + path.key), after = plek.volgende;
   /** Zo ver ben je: per fase welke schermen je al hebt gezien, en hoeveel vragen je hebt beantwoord. */
   const progressCard = () => {
     const parts = new Map<string, string[]>();
@@ -329,7 +330,7 @@ function renderLesson(id: number, work?: 'real' | 'digital'): void {
     applyAddress(address); render(undefined, true); window.scrollTo(0, 0);
     const heading = card.querySelector<HTMLElement>('h1, h2, .count');
     if (heading) { heading.tabIndex = -1; heading.focus({ preventScroll: true }); }
-  });
+  }, plek.via?.waarde);
   const hrefFor = (target: number) => links.href(keyOf(phases[stops[target].ph], stops[target].th), workPref);
   const currentKey = () => phases[ph] === 'test' && helpAt >= 0 ?
     stepKey('test-hulp', helpAt) + (helpFix ? '-oplossing' : '') : keyOf(phases[ph], phases[ph] === 'theorie' ? th : step);
@@ -355,7 +356,7 @@ function renderLesson(id: number, work?: 'real' | 'digital'): void {
 
   document.body.classList.add('lesmodus');
   view.innerHTML =
-    lessonTop(lessonHome(C, L.slug, '#pad-' + path.key), L.title, '', levelSwitch(level)) + terugBalk(L.slug) +
+    lessonTop(plek.sluit, L.title, '', levelSwitch(level), titelTip(plek)) + viaBalk(plek.via) +
     '<div id="lesson-modes" class="stack"></div>' +
     '<div class="les-body">' + (built ? '<div class="stage" id="stage" hidden><div class="views"><button type="button" data-view="top">' + icon('grid') + t('Van boven') + '</button><button type="button" data-view="all">' + icon('cube') + t('Hele bord') + '</button></div><span class="hint">' + t('Sleep om te draaien') + '</span></div>' : '') +
     '<section id="card" class="stack"></section></div>';
@@ -376,8 +377,7 @@ function renderLesson(id: number, work?: 'real' | 'digital'): void {
           title: L.title, goal: L.goal, learn: L.intro.learn,
           description: computer ? L.intro.cover ?? coverDescription(L.goal, L.intro.learn, L.intro.what, L.intro.happens) : L.intro.cover,
           facts: computer ? metaBadges(L, true, 'essentials') : undefined, showSteps: computer,
-          pills: '<span class="pill">' + path.title + '</span><span class="pill">' + lessonLabel(C, L.slug, t('Les ') + (C.lessons.indexOf(L) + 1)) + '</span>' +
-            (L.own ? '<span class="pill own">' + t('Je bouwt hier zelf wat er in een chip zit') + '</span>' : '') + (store.done[L.slug] ? '<span class="pill ok">' + t('Klaar') + '</span>' : '') + levelPill(level),
+          plek: kruimelpad(plek.thuis), pills: (L.own ? '<span class="pill own">' + t('Je bouwt hier zelf wat er in een chip zit') + '</span>' : '') + (store.done[L.slug] ? '<span class="pill ok">' + t('Klaar') + '</span>' : '') + levelPill(level),
           technical: level === 'ontdekker' ? '' : '<p class="tech-name">' + L.tech + '</p>',
           media: hero,
           options: (computer ? '' : metaBadges(L, true)) + newChipNote(L) + routeTermsNote(L.slug) + alsoInNote(L.slug) + priorKnowledge(L) + buildChoice(L) +
@@ -456,9 +456,9 @@ function renderLesson(id: number, work?: 'real' | 'digital'): void {
       case 'verder': {
         const lvl = (n: 1 | 2) => L.deeper.filter((d) => d.level === n).map((d) => '<details><summary>' + d.h + '</summary><p>' + d.p + '</p></details>').join('');
         const chapter = C.chapters.find((c) => c.id === L.chapter)!, inChapter = C.lessons.filter((l) => l.chapter === L.chapter);
-        const nextRow = '<div class="row"><button class="btn" type="button" ' + (moreExtra ? 'data-screen="klaar"' : 'data-go="-1"') + '>' + icon('back') + t('Terug') + '</button><button class="btn primary" type="button" data-go="next">' + icon('next') + (after ? t('Volgende les') : t('Terug naar het pad')) + '</button></div>';
+        const nextRow = '<div class="row"><button class="btn" type="button" ' + (moreExtra ? 'data-screen="klaar"' : 'data-go="-1"') + '>' + icon('back') + t('Terug') + '</button><button class="btn primary" type="button" data-go="next">' + (after ? icon('next') + t('Volgende les') : icon('back') + plek.eindKnop) + '</button></div>';
         /* Klaar is een eigen afsluitscherm met Dit weet je nu; de extra's staan op een eigen scherm Meer bij deze les (keuzes Rene, 15 dec 2026). */
-        if (!moreExtra) return lessonReward + klaarScreen(L.slug, L.title, L.intro.learn) + nextUpNote(after) +
+        if (!moreExtra) return lessonReward + klaarScreen(L.slug, L.title, L.intro.learn, 0, true, kruimelpad(plek.thuis, false)) + plekEinde(plek) +
           (inChapter.every((l) => store.done[l.slug]) ? '<div class="card stack safe"><h3>' + t('Hoofdstuk ') + chapter.title + t(' is klaar') + '</h3><p>' + t('Je hebt alle ') + inChapter.length + t(' lessen van dit hoofdstuk gedaan. Bij ') + '<a href="#voortgang">' + t('Mijn voortgang') + '</a>' + t(' zie je wat je al kunt.') + '</p></div>' : '') +
           reviewSlot() +
           '<div class="card stack klaar-more"><p class="note">' + t('Een uitdaging, oefenvragen, het proefbord en hoe het echt werkt.') + '</p><div class="row"><button class="btn" type="button" data-screen="meer">' + icon('star') + t('Meer bij deze les') + '</button></div></div>' + nextRow;
@@ -611,7 +611,7 @@ function renderLesson(id: number, work?: 'real' | 'digital'): void {
     if (d.strip) go(+d.strip - here(), true);
     else if (d.pace) { setPace(d.pace === 'snel' ? 'snel' : 'rustig'); render(); }
     else if ('jump' in d) { go(stops.findIndex(stop => stop.ph === buildAt) - here(), true); }
-    else if (d.go === 'next') location.hash = after ? after.href : '#pad-' + path.key;
+    else if (d.go === 'next') location.hash = after ? after.href : plek.sluit;
     else if (d.go) go(+d.go);
     else if (d.diaView) { const to = d.diaView as DiaView; if (diaViews().includes(to)) chosenView = to; render('[data-dia-view="' + to + '"]'); }
     else if (d.view && stage) { if (d.view === 'top') stage.viewTop(); else stage.viewAll(); }
@@ -900,7 +900,7 @@ function route(): void {
   /* Start, Lessen en de padpagina's zijn op een groot scherm breder, met de padkaarten naast elkaar. */
   view.classList.toggle('broad', /^#?(start|vragen|vraag-.*|leren|stad|pad-.*|route-.*|over-.*|spullen-.*)?$/.test(location.hash));
   const raw = (location.hash || '#start').slice(1), addr = readLessonAddress(raw);
-  const h = raw.includes('?') && (addr.question || new URLSearchParams(raw.split('?', 2)[1]).has('stap')) && /^(code-|pc-|ai-|pcb-|net-|reken-|diep-|vak-|verhaal-|geschiedenis-|toekomst-|idee-|prog-|app-|data-)/.test(addr.base) ? addr.base : raw, m = parseLessonHash(h), page = (h.startsWith('proefbord-') ? PAGES.proefbord : h.startsWith('theorie-') || h.startsWith('spel-') || h.startsWith('meer-oefenen-') ? PAGES.theorie : h.startsWith('werktafel-') ? PAGES.werktafel : h.startsWith('project-') ? PAGES.projecten : h.startsWith('pad-') || h.startsWith('route-') || h.startsWith('over-') || h.startsWith('spullen-') || h.startsWith('verhaal-') || h.startsWith('pc-') || h.startsWith('ai-') || h.startsWith('pcb-') || h.startsWith('net-') || h.startsWith('reken-') || h.startsWith('diep-') || h.startsWith('vak-') || h.startsWith('geschiedenis-') || h.startsWith('toekomst-') || h.startsWith('app-') || h.startsWith('data-') || h === 'code' || h.startsWith('code-') || h.startsWith('robot') || h.startsWith('uitdaging-') || h.startsWith('denkpuzzel-') || h === 'samen' || h.startsWith('groep') ? PAGES.leren : h.startsWith('bestellen-') ? PAGES.bestellen : h.startsWith('werkplaats-') ? PAGES.werkplaats : h.startsWith('geleerd-') || h.startsWith('diploma-') ? PAGES.geleerd : h.startsWith('begrip-') ? PAGES.begrippen : h.startsWith('zoeken') ? PAGES.zoeken : h.startsWith('reacties-') ? PAGES.reacties : PAGES[h]) ?? PAGES.start;
+  const h = raw.includes('?') && (addr.via || new URLSearchParams(raw.split('?', 2)[1]).has('stap')) && /^(code-|pc-|ai-|pcb-|net-|reken-|diep-|vak-|verhaal-|geschiedenis-|toekomst-|idee-|prog-|app-|data-)/.test(addr.base) ? addr.base : raw, m = parseLessonHash(h), page = (h.startsWith('proefbord-') ? PAGES.proefbord : h.startsWith('theorie-') || h.startsWith('spel-') || h.startsWith('meer-oefenen-') ? PAGES.theorie : h.startsWith('werktafel-') ? PAGES.werktafel : h.startsWith('project-') ? PAGES.projecten : h.startsWith('pad-') || h.startsWith('route-') || h.startsWith('over-') || h.startsWith('spullen-') || h.startsWith('verhaal-') || h.startsWith('pc-') || h.startsWith('ai-') || h.startsWith('pcb-') || h.startsWith('net-') || h.startsWith('reken-') || h.startsWith('diep-') || h.startsWith('vak-') || h.startsWith('geschiedenis-') || h.startsWith('toekomst-') || h.startsWith('app-') || h.startsWith('data-') || h === 'code' || h.startsWith('code-') || h.startsWith('robot') || h.startsWith('uitdaging-') || h.startsWith('denkpuzzel-') || h === 'samen' || h.startsWith('groep') ? PAGES.leren : h.startsWith('bestellen-') ? PAGES.bestellen : h.startsWith('werkplaats-') ? PAGES.werkplaats : h.startsWith('geleerd-') || h.startsWith('diploma-') ? PAGES.geleerd : h.startsWith('begrip-') ? PAGES.begrippen : h.startsWith('zoeken') ? PAGES.zoeken : h.startsWith('reacties-') ? PAGES.reacties : PAGES[h]) ?? PAGES.start;
   const chapter = /^hoofdstuk-(\d+)$/.exec(h);
   const practice = /^oefenen-(\d+)$/.exec(h);
   const board = /^proefbord-(les|bewerk)-(.+)$/.exec(h), boardLesson = board ? C.lessons.find((l) => l.slug === board[2]) : undefined;

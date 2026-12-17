@@ -1,6 +1,6 @@
 import { coverDescription } from './computer-cover';
-import { kijkEstimate, kijkOf, lessonHome, lessonLabel, pathOf } from './paths';
-import { questionStep } from './question-series';
+import { kijkEstimate, kijkOf, pathOf } from './paths';
+import { kruimelpad, lesPlek, titelTip, viaBalk } from './les-plek';
 import { jumpToLessonItem, readLessonAddress, stepIndex, stepKey, useLessonLinks } from './lesson-links';
 import { artTeaser, mountArtTeaser } from './lesson-teaser';
 /**
@@ -27,10 +27,10 @@ import { coverEstimate, readAloud } from './visuals';
 import { $, C, levelFor, linkTerms, save, store, view } from './shared';
 import { easierButton, levelPill, levelSwitch, type Level } from './levels';
 import { levelClick } from './level-switch';
-import { markLooked, markViewed, nextLessonAfter, nextUpNote, questionCounts, updateLooked, viewSummary } from './lesson-progress';
+import { markLooked, markViewed, plekEinde, questionCounts, updateLooked, viewSummary } from './lesson-progress';
 import { klaarHead, klaarScreen } from './klaar';
 import { leesKop, leesTekst } from './leesbaar';
-import { ookIn, terugBalk, uitstapBlok } from './uitstapjes';
+import { ookIn, uitstapBlok } from './uitstapjes';
 import { routeTermsNote } from './begrippen';
 import { alsoInNote } from './komt-ook-voor';
 import './pc.css';
@@ -259,10 +259,7 @@ export function renderKijkLesson(set: KijkSet, slug: string): void {
   const found = set.lessons.find((x) => x.slug === slug);
   if (!found) { location.replace(set.home); return; }
   const L = found;
-  const series = questionStep(C, L.slug, readLessonAddress(location.hash).question);
-  const i = set.lessons.indexOf(L), next = set.lessons[i + 1], home = series?.home ?? lessonHome(C, L.slug, set.home);
-  const origin = series ? '<a class="pill series-link" href="' + home + '">' + icon('list') + t('Lesoverzicht') + '</a>' : '<span class="pill">' + w(set.chapter.title) + '</span>';
-  const number = series ? t('Les ') + series.n + t(' van ') + series.total : lessonLabel(C, L.slug, t('Les ') + (i + 1) + t(' van ') + set.lessons.length);
+  const plek = lesPlek(C, L.slug, readLessonAddress(location.hash).via, set.home), home = plek.sluit;
   const built = L.built ? C.lessons.find((l) => l.slug === L.built!.slug) : undefined;
   const chapter = kijkOf(L.slug);
   const computer = !!chapter && !!pathOf('computer')?.chapters.includes(chapter.id);
@@ -274,8 +271,8 @@ export function renderKijkLesson(set: KijkSet, slug: string): void {
   const questionsLeft = () => { const result = quizSummary(L.slug, questions); return result.unanswered + result.wrong; };
   const ready = () => !!store.done[L.slug] || questionsLeft() === 0;
   const finish = () => !questionsLeft() && !store.done[L.slug] ? earn('lesson', L.slug) : '';
-  /* De volgende les volgt het pad, ook als die in een ander hoofdstuk of een bouwles is. */
-  const after = series ? series.next : nextLessonAfter(L.slug) ?? (next ? { href: '#' + next.slug, title: w(next.title), slug: next.slug } : undefined);
+  /* De volgende les volgt de ingang (vraag, route), anders het pad, ook als die in een ander hoofdstuk of een bouwles is. */
+  const after = plek.volgende;
   const tryFirst = set.tryFirst === L.slug;
   const experiment: Screen = { kind: 'probeer', n: 0 };
   const screens: Screen[] = [{ kind: 'doel', n: 0 }, ...(tryFirst ? [experiment] : []), ...L.cards.map((_, n) => ({ kind: 'uitleg' as const, n })), ...(L.make ? [{ kind: 'maak' as const, n: 0 }] : []), ...(tryFirst ? [] : [experiment]), ...questions.map((_, n) => ({ kind: 'vraag' as const, n })), { kind: 'klaar', n: 0 }];
@@ -287,7 +284,7 @@ export function renderKijkLesson(set: KijkSet, slug: string): void {
     { kind: 'klaar', label: t('Klaar'), target: screens.length - 1, units: 1, start: L.cards.length + 1 + makeUnits + questions.length },
   ].filter(g => g.units > 0) as PhaseGroup[];
   const keyOf = (s: Screen) => s.kind === 'doel' ? undefined : stepKey(s.kind, s.kind === 'uitleg' || s.kind === 'vraag' ? s.n : undefined);
-  const links = useLessonLinks(L.slug, address => open(address.step), series?.key);
+  const links = useLessonLinks(L.slug, address => open(address.step), plek.via?.waarde);
   const hrefFor = (n: number) => links.href(keyOf(screens[n]));
   let at = 0, goalDone = false;
   /* Kaarten met teksten per niveau krijgen bovenaan het knopje Uitleg en onder de tekst Zeg het makkelijker. */
@@ -296,7 +293,7 @@ export function renderKijkLesson(set: KijkSet, slug: string): void {
   const cardText = (c: PcLesson['cards'][number]): string => w(level === 'maker' ? c.levels?.maker ?? c.levels?.bouwer ?? c.p : level === 'bouwer' ? c.levels?.bouwer ?? c.p : c.p);
   document.body.classList.add('lesmodus');
   view.classList.add('les');
-  view.innerHTML = lessonTop(home, w(L.title), '', levelSwitch(level)) + terugBalk(L.slug) + '<section id="card" class="stack pc-lesson"></section><div class="row code-nav"></div>';
+  view.innerHTML = lessonTop(home, w(L.title), '', levelSwitch(level), titelTip(plek)) + viaBalk(plek.via) + '<section id="card" class="stack pc-lesson"></section><div class="row code-nav"></div>';
   const card = $('#card'), navRow = $('.code-nav');
 
   const paceCard = () => paceChoice(pace(), t('Meteen naar de vragen'));
@@ -312,10 +309,9 @@ export function renderKijkLesson(set: KijkSet, slug: string): void {
         const media = (extraLink ? '' : special) || lessonArt(L.slug, 0);
         return lessonCover({
           title: w(L.title), goal: w(L.goal), learn: w(L.learn),
-          pills: origin + '<span class="pill">' + number + '</span>' +
-            (store.done[L.slug] ? '<span class="pill ok">' + t('Klaar') + '</span>' : '') + (leveled ? levelPill(level) : ''),
+          plek: kruimelpad(plek.thuis), pills: (store.done[L.slug] ? '<span class="pill ok">' + t('Klaar') + '</span>' : '') + (leveled ? levelPill(level) : ''),
           media: media ? artTeaser(media, computer) : '',
-          facts: facts(), showSteps: computer, options: series ? undefined : (routeTermsNote(L.slug) + alsoInNote(L.slug)) || undefined,
+          facts: facts(), showSteps: computer, options: (routeTermsNote(L.slug) + alsoInNote(L.slug)) || undefined,
           description: computer ? coverDescription(w(L.goal), w(L.learn), L.cards[0] && w(L.cards[0].p), w(L.widget.p)) : undefined,
           pace: tryFirst ? '' : paceCard(), start: '<button class="btn primary" type="button" data-go="1">' + icon('play') + (store.done[L.slug] ? t('Doe de les opnieuw') : t('Start de les')) + '</button>',
           groups, href: hrefFor, detail: computer ? undefined : { uitleg: L.cards.length + t(' kaarten: ') + L.cards.slice(0, 3).map((c) => w(c.h)).join(' · ') + (L.cards.length > 3 ? ' …' : ''), probeer: (L.make ? t('Maak het zelf, daarna ') : '') + w(L.widget.h) }, extra: (store.done[L.slug] ? '' : viewSummary(L.slug, [
@@ -350,9 +346,9 @@ export function renderKijkLesson(set: KijkSet, slug: string): void {
         const award = finish();
         if (open) markLooked(L.slug, questionsLeft());
         /* Het eigen afsluitscherm: groene kop en Dit weet je nu, ook als er nog vragen open staan (keuze Rene, 15 dec 2026). */
-        return '<div data-question-finish>' + award + '</div>' + klaarScreen(L.slug, w(L.title), w(L.learn), open ? questionsLeft() : 0) +
-          (series && !after ? '<a class="card series-end" href="' + home + '">' + icon('list') + t('Laatste les van deze reeks. Bekijk je voortgang.') + '</a>' : nextUpNote(after)) + reviewSlot() + bouwCard() + builtCard() +
-          (series || next ? '' : '<div class="card stack"><p>' + set.end + '</p></div>');
+        return '<div data-question-finish>' + award + '</div>' + klaarScreen(L.slug, w(L.title), w(L.learn), open ? questionsLeft() : 0, true, kruimelpad(plek.thuis, false)) +
+          plekEinde(plek) + reviewSlot() + bouwCard() + builtCard() +
+          (plek.via || set.lessons[set.lessons.indexOf(L) + 1] ? '' : '<div class="card stack"><p>' + set.end + '</p></div>');
       }
     }
   };
@@ -378,7 +374,7 @@ export function renderKijkLesson(set: KijkSet, slug: string): void {
     if (s.kind === 'probeer') set.widgets[L.widget.w].mount(card.querySelector<HTMLElement>('[data-widget]')!, () => { goalDone = true; document.getElementById('goal')?.classList.add('ok'); });
     const back = at > 0 ? '<button class="btn" type="button" data-go="-1">' + t('Terug') + '</button>' : '';
     /* Aan het eind altijd meteen door naar de volgende les, ook als er nog vragen open staan. Terug staat ernaast. */
-    const primary = s.kind === 'doel' ? '' : s.kind === 'klaar' ? '<button class="btn primary" type="button" data-go="next">' + icon('next') + (after ? t('Volgende les') : series ? t('Lesoverzicht') : t('Terug naar het pad')) + '</button>' :
+    const primary = s.kind === 'doel' ? '' : s.kind === 'klaar' ? '<button class="btn primary" type="button" data-go="next">' + (after ? icon('next') + t('Volgende les') : icon('back') + plek.eindKnop) + '</button>' :
       '<button class="btn primary" type="button" data-go="1">' + (s.kind === 'vraag' && unanswered(s.n) ? t('Sla over') : s.kind !== 'vraag' && screens[at + 1]?.kind === 'vraag' ? icon('quiz') + t('Naar de vragen') : t('Verder')) + '</button>';
     navRow.hidden = at === 0; navRow.innerHTML = back + primary;
     if (s.kind === 'vraag') mountQuestion(card.querySelector<HTMLElement>('[data-lesson-question]')!, L.slug, questions[s.n], {

@@ -48,5 +48,6 @@ export function klaarSummary(slug: string, learn = ''): string {
 }
 
 /** Kop en samenvatting samen, zoals ze bovenaan elk Klaar-scherm staan. */
-export const klaarScreen = (slug: string, title: string, learn: string, open = 0, cover = true): string =>
-  '<div data-klaar-slot>' + klaarHead(title, open, cover) + '</div>' + klaarSummary(slug, learn);
+/** plek: het kruimelpad van de les (src/les-plek.ts), tussen de kop en Dit weet je nu. */
+export const klaarScreen = (slug: string, title: string, learn: string, open = 0, cover = true, plek = ''): string =>
+  '<div data-klaar-slot>' + klaarHead(title, open, cover) + '</div>' + plek + klaarSummary(slug, learn);

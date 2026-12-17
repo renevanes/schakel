@@ -35,7 +35,7 @@ describe('volgende les', () => {
       const src = readFileSync(f, 'utf8');
       expect(src, f).toMatch(/data-go="next"|\? 'next'/);
       expect(src, f).toContain("t('Volgende les')");
-      expect(src, f).toContain('nextLessonAfter(L.slug)');
+      expect(src, f).toContain('lesPlek(C, L.slug');
       expect(src, f).not.toMatch(/Later verder|Continue later/);
     }
   });
