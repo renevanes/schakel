@@ -15,6 +15,7 @@ import { STAP_WIDGETS } from './ai-stap';
 import { AI_VAK_WIDGETS } from './ai-vak';
 import { ZIEN_WIDGETS } from './ai-zien';
 import { EIND_WIDGETS, importProject } from './ai-eind';
+import { SOFTWARE_WIDGETS } from './ai-software';
 import { OMJEHEEN_WIDGETS, VERHAAL_AI_WIDGETS } from './ai-verhaal';
 import { matchWidget, orderWidget, twoWayWidget } from './kijk-widgets';
 import { renderKijkLesson, type KijkSet, type Widget } from './pc';
@@ -34,6 +35,7 @@ const WIDGETS: Record<string, Widget> = {
   ...EIND_WIDGETS,
   ...VERHAAL_AI_WIDGETS,
   ...OMJEHEEN_WIDGETS,
+  ...SOFTWARE_WIDGETS,
   cijferstart: digitCard,
   compile: {
     html: () => '<div class="ai-sum" data-sum></div><ol class="ai-prog" data-prog></ol><p class="pc-big" data-out></p>',
@@ -259,7 +261,7 @@ const AI_SET: KijkSet = {
 const AI_TECH_SET: KijkSet = { ...AI_SET, lessons: AI_TECH_LESSONS, chapter: AI_TECH_CHAPTER, tryFirst: undefined,
   end: t('Technische verdieping klaar. Je kunt terug naar de hoofdroute.') };
 const SOFTWARE_SET: KijkSet = { ...AI_SET, lessons: SOFTWARE_LESSONS, chapter: SOFTWARE_CHAPTER,
-  home: '#hoofdstuk-' + SOFTWARE_CHAPTER_ID, tryFirst: undefined, end: t('Je weet nu hoe een programma vertaald wordt en hoe apps de processor delen.') };
+  home: '#hoofdstuk-' + SOFTWARE_CHAPTER_ID, tryFirst: undefined, end: t('Je weet nu hoe een programma vertaald wordt, hoe apps de processor en het geheugen delen en hoe een spel een wereld tekent.') };
 
 /** Een AI-les openen. Een gedeeld eindproject (#ai-eindproject-deel-…) wordt eerst overgenomen. */
 export function renderAiLesson(slug: string): void {

@@ -3,6 +3,7 @@ import { readFileSync } from 'node:fs';
 import { nl } from '../src/content/nl';
 import { BOARD_SPOTS, PC_CHAPTER_ID, PC_LESSONS } from '../src/content/pc-lessen';
 import { COMPUTER_CHAPTER } from '../src/content/computer';
+import { SOFTWARE_LESSONS } from '../src/content/ai-lessen';
 import { PATHS, PC_AFTER, currentPath, pathItems } from '../src/paths';
 import { BOOT_START, BOOT_STEPS, PC_OPTIONS, PC_START, bootRight, checkPc, leak, levelsOf, readBit, refresh, valueOf, yearsAtOneTick } from '../src/pc-core';
 
@@ -32,7 +33,7 @@ describe('Van jouw computer naar je laptop', () => {
     expect(items.slice(first, first + chapter.length)).toEqual(chapter);
     /* De optionele softwarebrug volgt op de laptoplessen, vóór Rekenen met lampjes. */
     expect(items[first + chapter.length].slug).toBe('ai-van-woorden-naar-getallen');
-    expect(items[first + chapter.length + 2].chapter.key).toBe('14');
+    expect(items[first + chapter.length + SOFTWARE_LESSONS.length].chapter.key).toBe('14');
     expect(items.findIndex((i) => i.chapter.key === '6')).toBeGreaterThan(first + chapter.length);
     expect(chapter.filter((i) => !i.lesson).map((i) => i.href)).toEqual(PC_LESSONS.map((l) => '#' + l.slug));
     for (const pc of PC_LESSONS.filter((l) => l.bouw)) {

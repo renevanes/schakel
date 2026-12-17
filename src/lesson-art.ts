@@ -269,6 +269,10 @@ const AI: Record<string, Art[]> = {
     [['Bij elke wissel schrijft de processor op waar het programma was, en later zet hij dat terug.', 'At every switch the processor writes down where the program was, and later puts it back.'],
       '<rect x="20" y="30" width="60" height="60" rx="5" class="app a0"/>' + tx(50, 64, L('plek 5', 'place 5'), 'mid tiny') + '<path d="M86 50h60" class="arrow"/><path d="M146 74h-60" class="arrow"/>' +
       '<rect x="156" y="30" width="60" height="60" rx="5" class="app a1"/>' + tx(186, 64, L('plek 2', 'place 2'), 'mid tiny') + tx(116, 106, L('bewaren · terugzetten', 'save · restore'), 'mid tiny')],
+    [['Wie wacht op een toets, slaat het besturingssysteem over tot er een seintje komt.', 'Whoever waits for a key is skipped by the operating system until a signal comes.'],
+      Array.from({ length: 12 }, (_, i) => '<rect x="' + (12 + i * 18) + '" y="44" width="18" height="30" class="app a' + (i < 7 ? i % 2 : i === 7 ? 2 : (i - 8) % 2) + '"/>').join('') + tx(147, 34, L('toets!', 'key!'), 'mid small') + '<path d="M138 38v6" class="arrow"/>' + tx(120, 104, L('tijd →', 'time →'), 'mid small')],
+    [['Met voorrang komt de muziek na elke andere beurt weer aan bod.', 'With priority the music gets a turn again after every other turn.'],
+      Array.from({ length: 12 }, (_, i) => '<rect x="' + (12 + i * 18) + '" y="44" width="18" height="30" class="app a' + (i % 2 ? 1 + ((i >> 1) % 3) : 0) + '"/>').join('') + tx(120, 32, L('muziek · ander · muziek · ander', 'music · other · music · other'), 'mid tiny') + tx(120, 104, L('tijd →', 'time →'), 'mid small')],
   ],
   'ai-wat-is-ai': [
     [['Bij gewoon programmeren schrijft een mens de regels, en de computer voert ze uit.', 'In ordinary programming a person writes the rules, and the computer carries them out.'],
