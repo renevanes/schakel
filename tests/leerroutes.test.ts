@@ -116,7 +116,7 @@ describe('Komt ook voor in', () => {
     const { LEER_ROUTES } = await import('../src/content/leerroutes');
     for (const r of LEER_ROUTES) for (const ch of r.chapters) for (const [slug] of ch.lessen) {
       const html = alsoInNote(slug);
-      expect(html, slug).toContain('href="#route-' + r.key + '"');
+      expect(html, slug).toContain('href="#route-' + r.key + '/' + ch.id + '"');
       expect(ch.title.some((x) => html.includes(x)), slug).toBe(true);
     }
     expect(alsoInNote('bestaat-niet')).toBe('');

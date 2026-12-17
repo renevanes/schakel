@@ -40,7 +40,7 @@ export function routeSection(h: 'h2' | 'h3', page: 'start' | 'leren'): string {
 
 /** #route-<key>: de routepagina. */
 export function renderRoute(key: string): void {
-  const r = routeOf(key.split('/')[0]);
+  const [routeKey, sub] = key.split('/'), r = routeOf(routeKey);
   if (!r) { location.replace('#leren'); return; }
   enterRoute(r.key);
   const maat = routeMaat(r.key), items = routeItems(C, r, maat), pr = routeProgress(C, store, r, maat), next = pr.next ?? items[0];
@@ -76,7 +76,24 @@ export function renderRoute(key: string): void {
   const panel = (x: Ch) => '<p class="cs-kicker">' + t('Hoofdstuk ') + (chapters.indexOf(x) + 1) + t(' van ') + chapters.length + '</p><h2 class="chapter-h">' + wd(x.ch.title) + '</h2>' +
     '<p class="chapter-goal">' + btnIcon('question') + '<span>' + wd(x.ch.vraag) + '</span></p>' +
     '<p class="chapter-end"><small>' + t('Aan het eind') + '</small><span>' + wd(x.ch.eind) + '</span></p>' +
-    '<ol class="lesson-rows">' + x.list.map(row).join('') + '</ol>';
+    '<ol class="lesson-rows">' + x.list.map(row).join('') + '</ol>' +
+    '<a class="link route-open" href="#route-' + r.key + '/' + x.ch.id + '">' + t('Open dit hoofdstuk') + ' →</a>';
+  if (sub !== undefined) {
+    const x = chapters.find((c) => c.ch.id === sub);
+    /* Valt het hoofdstuk weg in de gekozen maat, dan toont de route zelf wat er wel is. */
+    if (!x) { location.replace('#route-' + r.key); return; }
+    try { sessionStorage.setItem('route-hoofdstuk-' + r.key, x.ch.id); } catch { /* geen opslag */ }
+    const i = chapters.indexOf(x), prev = chapters[i - 1], after = chapters[i + 1], done = doneOf(x);
+    const step = (to: Ch | undefined, label: string, cls: string, end = '') => to ? '<a class="link ' + cls + '" href="#route-' + r.key + '/' + to.ch.id + '">' + label + wd(to.ch.title) + end + '</a>' : '<span></span>';
+    const steps = '<nav class="chapter-steps" aria-label="' + t('Hoofdstukken') + '">' + step(prev, '← ', 'prev') + step(after, '', 'next', ' →') + '</nav>';
+    view.innerHTML = '<a class="back" href="#route-' + r.key + '">← ' + wd(r.title) + '</a>' +
+      '<section class="chapter-screen pad-' + r.kleur + '"><div class="cs-side stack"><p class="cs-kicker">' + t('Route') + ' · ' + t('Hoofdstuk ') + (i + 1) + t(' van ') + chapters.length + '</p><h1>' + wd(x.ch.title) + '</h1>' +
+      '<p class="chapter-goal">' + btnIcon('question') + '<span>' + wd(x.ch.vraag) + '</span></p>' +
+      '<p class="chapter-sub">' + wd(x.ch.sub) + ' · ' + done + t(' van ') + x.list.length + t(' klaar') + '</p>' +
+      '<p class="chapter-end"><small>' + t('Aan het eind') + '</small><span>' + wd(x.ch.eind) + '</span></p></div>' +
+      '<div class="cs-main stack"><h2>' + lessons(x.list.length) + '</h2><ol class="lesson-rows">' + x.list.map(row).join('') + '</ol>' + steps + '</div></section>';
+    return;
+  }
   view.innerHTML = '<a class="back" href="#leren">' + t('← Alle paden') + '</a>' + hero +
     '<section class="path-route pad-' + r.kleur + '" id="hoofdstukken"><p class="route-swipe">' + btnIcon('next') + t('Veeg voor alle hoofdstukken') + '</p>' +
     '<div class="route-nav"><h2 class="reis-h">' + t('Hoofdstukken') + '</h2><ol class="pad-route">' + chapters.map(navRow).join('') + '</ol></div>' +
