@@ -8,9 +8,9 @@ import { lang, t } from './i18n';
 import { icon as btnIcon } from './icons';
 import { pathArt } from './path-art';
 import { LEER_ROUTES, MATEN, routeOf, type LeerRoute, type Maat, type RouteChapter } from './content/leerroutes';
-import { MAAT_NAMES, routeItems, routeMaat, routeProgress, setRouteMaat, type RouteItem } from './paths';
+import { MAAT_NAMES, aboutHours, itemMinutes, routeItems, routeMaat, routeProgress, setRouteMaat, type RouteItem } from './paths';
 import { kruimelTekst, thuisVan } from './les-plek';
-import { goOn, itemMinutes, itemThumb, nextUp, ring, rowBadges, statusChip } from './pages';
+import { goOn, itemThumb, nextUp, ring, rowBadges, statusChip } from './pages';
 
 const wd = (x: readonly [string, string]): string => x[lang === 'en' ? 1 : 0];
 /** Waar een les thuishoort: pad › hoofdstuk, net als boven de titel in de les. */
@@ -22,6 +22,7 @@ const MAAT_UITLEG: Record<Maat, string> = {
   vak: t('Ook de vaklessen, op Technisch niveau.'),
 };
 const lessons = (n: number): string => n + (n === 1 ? t(' les') : t(' lessen'));
+const paths = (n: number): string => n + (n === 1 ? t(' pad') : t(' paden'));
 
 /** Een route als kaart: dezelfde kaart als een pad, met de vraag waar de route mee begint. */
 function routeCard(r: LeerRoute): string {
@@ -29,7 +30,7 @@ function routeCard(r: LeerRoute): string {
   const art = pathArt(r.kleur) + '<span class="pill tip">' + t('Route') + '</span>';
   return '<li><a href="#route-' + r.key + '" class="path-card pad-' + r.kleur + '"><span class="path-card-art">' + art + '</span>' +
     '<span class="path-card-body"><b>' + wd(r.title) + '</b><small>' + wd(r.vraag) + '</small>' +
-    '<span class="path-card-meta">' + (pr.done ? ring(pr.share, line, r.kleur) + '<span>' + line + '</span>' : '<span>' + lessons(pr.total) + t(' uit ') + pr.paths + t(' paden') + '</span>') + '</span></span>' +
+    '<span class="path-card-meta">' + (pr.done ? ring(pr.share, line, r.kleur) + '<span>' + line + '</span>' : '<span>' + lessons(pr.total) + t(' uit ') + paths(pr.paths) + '</span>') + '</span></span>' +
     '<span class="path-card-go" aria-hidden="true">' + btnIcon('next') + '</span></a></li>';
 }
 
@@ -57,7 +58,7 @@ export function renderRoute(key: string): void {
     '<p class="note">' + MAAT_UITLEG[maat] + '</p></div>';
   const hero = '<section class="path-hero2 pad-' + r.kleur + '"><span class="path-card-art">' + pathArt(r.kleur) + '</span>' +
     '<div class="ph-main"><p class="cs-kicker">' + t('Route') + '</p><h1>' + wd(r.title) + '</h1><p class="lead">' + wd(r.doel) + '</p><ul class="ph-facts">' +
-    fact('book', chapters.length + t(' hoofdstukken') + ' · ' + lessons(pr.total)) + fact('clock', t('ongeveer ') + hours + t(' uur')) + fact('list', t('Lessen uit ') + pr.paths + t(' paden')) + '</ul>' + maatKeuze + '</div>' +
+    fact('book', chapters.length + t(' hoofdstukken') + ' · ' + lessons(pr.total)) + fact('clock', aboutHours(hours)) + fact('list', t('Lessen uit ') + paths(pr.paths)) + '</ul>' + maatKeuze + '</div>' +
     '<div class="ph-go"><div class="path-head">' + ring(pr.share, line, r.kleur) + '<span><b>' + line + '</b></span></div>' +
     nextUp(next.title, '<small>' + next.chapter.title + (resume ? ' · ' + t('Stap ') + store.at![next.slug].n + t(' van ') + store.at![next.slug].of : '') + '</small>', itemThumb(next.home, next)) +
     goOn(next.href, resume || pr.done ? t('Ga verder') : t('Begin')) + '</div></section>';

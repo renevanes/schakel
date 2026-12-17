@@ -105,6 +105,45 @@ export const LEER_ROUTES: LeerRoute[] = [
       },
     ],
   },
+  /* Voor zelf leren op het werk: Kennismaken blijft rond een uur, Volledig rond vier uur (tests/leerroutes.test.ts). Een nieuwe les komt in het hoofdstuk waar hij over gaat. */
+  {
+    key: 'ai-op-het-werk', icon: 'brain', kleur: 'ai',
+    title: ['AI op het werk', 'AI at work'],
+    vraag: ['Wat doet een AI eigenlijk, en hoe gebruik je hem veilig?', 'What does an AI actually do, and how do you use it safely?'],
+    doel: ['Je begrijpt wat AI is, hoe een chatbot zijn antwoord maakt, waar het misgaat en hoe je AI veilig en verantwoord gebruikt, op je werk en thuis.', 'You understand what AI is, how a chatbot makes its answer, where it goes wrong and how to use AI safely and responsibly, at work and at home.'],
+    chapters: [
+      {
+        id: 'wat', title: ['Wat AI is', 'What AI is'], sub: ['Een computer die leert van voorbeelden', 'A computer that learns from examples'],
+        vraag: ['Wat maakt een programma tot AI?', 'What makes a program AI?'],
+        eind: ['Je weet dat een AI een model is dat van voorbeelden heeft geleerd, en dat hij het bij iets nieuws mis kan hebben.', 'You know an AI is a model that learned from examples, and that it can get something new wrong.'],
+        lessen: [['ai-verhaal-overal', 'kort'], ['ai-verhaal-van-schaakcomputer-tot-chatbot', 'volledig'], ['ai-wat-is-een-model', 'kort'], ['ai-oefenen-en-toetsen', 'volledig']],
+      },
+      {
+        id: 'taal', title: ['Hoe een taalmodel schrijft', 'How a language model writes'], sub: ['Van stukjes tekst tot een antwoord', 'From pieces of text to an answer'],
+        vraag: ['Hoe maakt een chatbot een antwoord?', 'How does a chatbot make an answer?'],
+        eind: ['Je weet dat een chatbot steeds het volgende stukje tekst kiest dat het best past, zonder te weten of het waar is.', 'You know a chatbot keeps choosing the next piece of text that fits best, without knowing whether it is true.'],
+        lessen: [['ai-een-taalmodel', 'volledig'], ['ai-een-antwoord-woord-voor-woord', 'kort'], ['ai-zo-wordt-een-chatbot-gemaakt', 'volledig'], ['ai-aandacht', 'vak'], ['ai-vak-finetunen', 'vak']],
+      },
+      {
+        id: 'misgaan', title: ['Waar het misgaat', 'Where it goes wrong'], sub: ['Verzinnen en nakijken', 'Making things up and checking'],
+        vraag: ['Waarom klinkt een fout antwoord van AI vaak zo zeker?', 'Why does a wrong answer from AI often sound so sure?'],
+        eind: ['Je herkent een verzonnen antwoord en weet hoe je het nagaat met een bron ernaast.', 'You recognise a made-up answer and know how to check it with a source next to it.'],
+        lessen: [['ai-geheugen-en-verzinnen', 'kort'], ['ai-een-antwoord-controleren', 'volledig'], ['ai-vak-evalueren', 'vak']],
+      },
+      {
+        id: 'veilig', title: ['Veilig en verantwoord gebruiken', 'Using it safely and responsibly'], sub: ['Wat je deelt en wat je gelooft', 'What you share and what you believe'],
+        vraag: ['Waar gaat je tekst heen als je hem aan een AI geeft?', 'Where does your text go when you give it to an AI?'],
+        eind: ['Je weet wat je beter niet deelt met een AI, herkent nepbeelden en vooroordelen, en beslist zelf wat je met een antwoord doet.', 'You know what you had better not share with an AI, recognise fakes and bias, and decide yourself what to do with an answer.'],
+        lessen: [['ai-slim-en-veilig', 'kort'], ['net-wat-apps-over-je-weten', 'volledig'], ['ai-ai-en-de-wereld', 'volledig']],
+      },
+      {
+        id: 'zelf', title: ['AI die zelf iets doet', 'AI that acts by itself'], sub: ['Assistenten die mailen, zoeken en klikken', 'Assistants that email, search and click'],
+        vraag: ['Wat kan er misgaan als een AI zelf iets mag doen?', 'What can go wrong when an AI is allowed to do things by itself?'],
+        eind: ['Je weet hoe een assistent te misleiden is en waarom hij alleen mag wat jij goedkeurt.', 'You know how an assistant can be misled and why it may only do what you approve.'],
+        lessen: [['ai-assistenten-die-zelf-doen', 'kort'], ['net-ai-om-de-tuin', 'volledig']],
+      },
+    ],
+  },
   {
     key: 'beveiliging', icon: 'lock', kleur: 'netwerk',
     title: ['Beveiliging', 'Security'],

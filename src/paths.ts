@@ -199,6 +199,13 @@ export function kijkEstimate(L: PcLesson): [number, number, 1 | 2 | 3] {
 }
 /** De kijkles bij een slug, of undefined. */
 export const kijkLesson = (slug: string): PcLesson | undefined => kijkOf(slug)?.lessons.find((l) => l.slug === slug);
+/** "ongeveer N uur" bovenaan een pad of route, met enkelvoud bij één uur (in het Engels hour, niet hours). */
+export const aboutHours = (h: number): string => (h === 1 ? t('ongeveer 1 uur') : t('ongeveer ') + h + t(' uur'));
+/** Gemiddelde duur van een les in minuten, voor "ongeveer N uur" bovenaan een pad of route. */
+export function itemMinutes(l: PathItem): number {
+  const k = kijkLesson(l.slug), [min, max] = l.lesson ? l.lesson.estimate : k ? kijkEstimate(k) : [10, 10];
+  return (min + max) / 2;
+}
 export const pathLessons = (c: Content, p: PathDef): Lesson[] => p.chapters.flatMap((ch) => c.lessons.filter((l) => l.chapter === ch));
 export const pathOfLesson = (l: Lesson): PathDef => PATHS.find((p) => p.chapters.includes(l.chapter)) ?? PATHS[0];
 /** De programmeerlessen van een pad: Robots heeft eigen lessen met een speelveld, Programmeren de gewone. */
