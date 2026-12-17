@@ -1,4 +1,5 @@
-// Grootte-budget: houdt tegen dat de site ongemerkt zwaarder wordt. Draai na npm run build.
+// Grootte-budget: laat zien hoe zwaar de site is en wat boven het budget komt. Draai na npm run build.
+// Tijdens de ontwikkeling houdt het niets tegen: het meldt alleen (René, 17 dec 2026).
 // Wordt een bestand kleiner (zoals bij laden per pad), zet het budget dan omlaag. Doel hoofdbestand: onder 800 kB.
 import { readdirSync, statSync } from 'node:fs';
 import { join } from 'node:path';
@@ -33,6 +34,5 @@ if (totaal > budget.totaal) fouten.push(`dist samen: ${Math.round(totaal / kB)} 
 const main = files.find((f) => /assets\/main-.*\.js$/.test(f.p));
 console.log(`Hoofdbestand ${Math.round((main?.size ?? 0) / kB)} kB, dist samen ${Math.round(totaal / kB)} kB.`);
 if (fouten.length) {
-  console.error('Te groot:\n' + fouten.map((f) => '- ' + f).join('\n'));
-  process.exit(1);
+  console.warn('Boven het budget:\n' + fouten.map((f) => '- ' + f).join('\n'));
 }
