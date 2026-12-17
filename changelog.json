@@ -1,5 +1,16 @@
 [
   {
+    "version": "0.296",
+    "date": "2026-12-17",
+    "changes": [
+      "Robots: nieuwe les Meet het vaker, over een afstandssensor die soms een echo mist en een robot die daardoor toch niet botst.",
+      "Robots: nieuwe les Soepel door de bocht, waarin de auto harder stuurt naarmate hij verder naast de lijn zit, op een nieuwe baan met scherpe hoeken.",
+      "ESP32: de lessen Hallo ESP32 en Lichtmeter zijn vervangen door Een bericht zonder draad (twee bordjes met ESP-NOW) en Meten en weer slapen (diep slapen tussen metingen, met de gemiddelde stroom in beeld); je voortgang gaat mee naar de nieuwe les.",
+      "Blokken voor de robotauto, de aansluitingen en draadloos hebben nu een eigen kleur, zodat je ze ook buiten een Als-blok goed ziet.",
+      "De site is samen ongeveer 1 MB kleiner: losse lespagina's voor zoekmachines delen één stijlbestand en lettertypes staan er nog maar in één vorm in."
+    ]
+  },
+  {
     "version": "0.295",
     "date": "2026-12-17",
     "changes": [
