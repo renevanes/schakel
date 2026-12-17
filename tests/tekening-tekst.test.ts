@@ -39,7 +39,7 @@ function unreadable(svg: string): string[] {
     const x = +m[6], y = +m[7] - 3, cls = m[8].split(/\s+/);
     /* Het laatst getekende blokje onder de tekst bepaalt de achtergrond. */
     const under = rects.filter((r) => x >= r.x && x <= r.x + r.w && y >= r.y && y <= r.y + r.h).pop();
-    if (under?.dark && !LIGHT.some((c) => cls.includes(c))) out.push(JSON.stringify(m[9].replace(/<[^>]+>/g, '')) + ' op een donker blokje');
+    if (under?.dark && !LIGHT.some((c) => cls.includes(c))) out.push(JSON.stringify(m[9]) + ' op een donker blokje');
   }
   return out;
 }
