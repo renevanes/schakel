@@ -4442,6 +4442,7 @@ export const ui: Record<string, string> = {
   "Er staan vandaag ": "Today ",
   " vragen klaar uit lessen die je deed.": " questions are ready from lessons you did.",
   "Herhaal nu": "Review now",
+  "Vragen om te herhalen": "Questions to review",
   "← Start": "← Home",
   "Niets te herhalen vandaag": "Nothing to review today",
   "Je hebt alles herhaald wat vandaag aan de beurt was. Morgen staan er weer vragen klaar.": "You have reviewed everything that was due today. Tomorrow more questions will be ready.",
