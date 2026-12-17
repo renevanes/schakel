@@ -416,6 +416,13 @@ export const DENKPUZZELS: Record<string, Denkpuzzel> = {
     hints: [['Hoeveel pincodes van 4 cijfers zijn er?', 'How many PIN codes of 4 digits are there?'], ['10000 codes, 1000 per seconde.', '10000 codes, 1000 per second.']],
     uitwerking: ['Er zijn 10000 codes, en 10000 ÷ 1000 = 10 seconden. Daarom blokkeert je bankpas na drie fouten. Een wachtwoord van vier losse woorden heeft zoveel mogelijkheden dat raden eeuwen duurt.', 'There are 10000 codes, and 10000 ÷ 1000 = 10 seconds. That is why your bank card locks after three mistakes. A password of four separate words has so many possibilities that guessing takes centuries.'],
   },
+  'netwerk/13-8': {
+    titel: ['Zo snel gaat een gerucht', 'How fast a rumour travels'],
+    vraag: ['Jij stuurt een nepbericht naar 3 mensen. Elk uur stuurt iedereen die het net kreeg het door naar 3 nieuwe mensen. Na hoeveel uur hebben meer dan 1000 mensen het gekregen?', 'You send a fake message to 3 people. Every hour, everyone who just got it passes it on to 3 new people. After how many hours have more than 1000 people received it?'],
+    antwoord: 6, eenheid: ['uur', 'hours'],
+    hints: [['Elk uur komen er drie keer zoveel nieuwe mensen bij als het uur ervoor.', 'Every hour three times as many new people join as the hour before.'], ['Tel 3, 9, 27, 81 … steeds bij elkaar op.', 'Keep adding up 3, 9, 27, 81 …']],
+    uitwerking: ['Na 1 uur hebben 3 mensen het, dan 3 + 9 = 12, dan 39, 120 en 363. Na 6 uur zijn het er 363 + 729 = 1092. Elk uur komt er drie keer zoveel bij, dus het gaat steeds sneller. Stuur jij een twijfelachtig bericht niet door, dan begint de rij niet eens.', 'After 1 hour 3 people have it, then 3 + 9 = 12, then 39, 120 and 363. After 6 hours it is 363 + 729 = 1092. Every hour three times as many join, so it keeps getting faster. If you do not pass on a doubtful message, the chain does not even start.'],
+  },
   'netwerk/13-3': {
     titel: ['Afsluiten met de open sleutel', 'Locking with the open key'],
     vraag: ['Met een sleutelpaar van kleine getallen versleutel je een getal door het tot de macht 3 te doen en de rest te nemen na delen door 33. Wat wordt het getal 2?', 'With a key pair of small numbers you encrypt a number by raising it to the power 3 and taking the remainder after dividing by 33. What does the number 2 become?'],

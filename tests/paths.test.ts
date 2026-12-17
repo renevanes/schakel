@@ -163,7 +163,7 @@ describe('Les x van y', () => {
       const g = PAD_PROGRAMMA[p.key];
       expect(g?.doel, p.key).toBeTruthy();
       expect(g?.kort, p.key).toBeTruthy();
-      const main = p.code ? [...new Set(its.filter((i) => !p.extra?.includes(+i.chapter.key)).map((i) => i.chapter.key))] : p.chapters.filter((c) => !p.extra?.includes(c)).flatMap((c) => { const k = KIJK.find((x) => x.id === c); return k?.parts ? k.parts.map((_, n) => c + '-' + (n + 1)) : [String(c)]; });
+      const main = p.code ? [...new Set(its.filter((i) => !p.extra?.includes(+i.chapter.key)).map((i) => i.chapter.key))] : p.chapters.filter((c) => !p.extra?.includes(c)).flatMap((c) => { const k = KIJK.find((x) => x.id === c); let n = 0; return k?.parts ? k.parts.map((x) => c + '-' + (x.nr ?? ++n)) : [String(c)]; });
       expect(g!.reis!.map((r) => r.hoofdstuk), p.key).toEqual(main);
       for (const r of g!.reis!) expect(its.some((i) => i.slug === r.les), p.key + ' ' + r.les).toBe(true);
       for (const id of main) { const v = g!.vragen?.[id]; expect(v, p.key + ' ' + id).toBeTruthy(); expect(v![0]).toMatch(/\?$/); expect(v![1]).toMatch(/\?$/); }

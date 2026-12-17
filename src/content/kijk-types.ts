@@ -5,6 +5,6 @@ export type LightLesson = Omit<PcLesson, 'cards' | 'quiz' | 'make' | 'widget'> &
 export interface KijkIndexChapter {
   mod: string; id: number;
   chapter: { key: string; title: Words; sub: Words; icon: string };
-  parts?: { title: Words; sub: Words; first: string }[];
+  parts?: { title: Words; sub: Words; first: string; nr?: number }[];
   lessons: LightLesson[];
 }

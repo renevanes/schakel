@@ -4496,4 +4496,12 @@ export const ui: Record<string, string> = {
   " bytes. Welk nummer meldt de ontvanger terug?": " bytes. Which number does the receiver report back?",
   "Tel de lengte op bij het volgnummer: dat is de eerste byte die nog moet komen.": "Add the length to the sequence number: that is the first byte still to come.",
   "Klaar: de bevestiging is steeds het nummer van de eerstvolgende byte die de ontvanger verwacht.": "Done: the acknowledgement is always the number of the next byte the receiver expects.",
+  "Goed: het lezen gebeurde al lang voordat jij zocht.": "Right: the reading happened long before you searched.",
+  "Goed teken": "Good sign",
+  "Alles goed. Bij twijfel: eerst nakijken, dan pas delen.": "All correct. When in doubt: check first, share later.",
+  "Helpt bij nakijken": "Helps to check",
+  "Bewijst niets": "Proves nothing",
+  "Alles goed. Waar en wanneer een foto eerder stond, zegt meer dan hoe echt hij eruitziet.": "All correct. Where and when a photo appeared before says more than how real it looks.",
+  "Niet nodig": "Not needed",
+  "Alles goed. Wat een app niet nodig heeft, hoeft hij ook niet te krijgen.": "All correct. What an app does not need, it does not have to get.",
 };

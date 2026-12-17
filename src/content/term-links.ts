@@ -115,4 +115,6 @@ export const TERM_LESSON: Record<string, string> = {
   rgb: 'ai-een-plaatje-is-getallen', jpeg: 'ai-een-plaatje-is-getallen', qr: 'ai-een-plaatje-is-getallen', generaliseren: 'ai-oefenen-en-toetsen',
   kwantiseren: 'ai-waar-rekent-ai', algoritme: 'ai-wat-is-ai', avg: 'ai-slim-en-veilig', promptinjectie: 'ai-assistenten-die-zelf-doen',
   activatiefunctie: 'ai-bochten-in-een-neuron', softmax: 'ai-vak-kansen-en-verlies', beslisboom: 'ai-een-beslisboom', aanbeveling: 'ai-wat-je-hierna-ziet',
+  zoekindex: 'net-hoe-een-zoekmachine-kiest', nepnieuws: 'net-een-bron-nakijken', deepfake: 'net-een-foto-nakijken', metadata: 'net-een-foto-nakijken',
+  tracker: 'net-wat-apps-over-je-weten', advertentieprofiel: 'net-wat-apps-over-je-weten', cookie: 'net-wat-apps-over-je-weten', eindtoteind: 'net-van-begin-tot-eind-versleuteld',
 };

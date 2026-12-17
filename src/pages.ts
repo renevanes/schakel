@@ -392,7 +392,8 @@ export function renderPath(arg: string, selected?: number): void {
       const groups = kijk.parts.map(() => [] as PathItem[]);
       let cur = 0;
       ls.forEach((l) => { const f = kijk.parts!.findIndex((x) => x.first === l.slug); if (f >= 0) cur = f; groups[cur].push(l); });
-      return kijk.parts.map((x, n) => ({ id: ch.id + '-' + (n + 1), icon: ch.icon, title: wd(x.title), sub: wd(x.sub), list: groups[n], group }));
+      let k = 0;
+      return kijk.parts.map((x, n) => ({ id: ch.id + '-' + (x.nr ?? ++k), icon: ch.icon, title: wd(x.title), sub: wd(x.sub), list: groups[n], group }));
     });
   if (p.key === 'computer') tabs.push({ id: 'opdrachten', icon: 'grid', title: t('Bouwopdrachten'), sub: t('Zonder stappenplan, op het proefbord'), list: [], group: 'oefen' });
   const main = tabs.filter((x) => !x.group), number = (tab: Tab) => main.indexOf(tab) + 1;

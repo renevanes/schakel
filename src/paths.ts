@@ -132,7 +132,7 @@ export function pathItems(c: Content, p: PathDef): PathItem[] {
 export const PC_AFTER = 8;
 /** Een hoofdstuk met kijklessen: uitleg, een proefje op het scherm en vragen, zonder prikbord. */
 /** parts: een hoofdstuk dat als opleiding in delen (tabs) staat; elk deel begint bij de les first. */
-export interface KijkChapter { id: number; mod: string; chapter: { key: string; title: Words; sub: Words; icon: string }; lessons: PcLesson[]; parts?: { title: Words; sub: Words; first: string }[] }
+export interface KijkChapter { id: number; mod: string; chapter: { key: string; title: Words; sub: Words; icon: string }; lessons: PcLesson[]; parts?: { title: Words; sub: Words; first: string; nr?: number }[] }
 /**
  * Laden per pad: KIJK bevat eerst alleen de lijst (titel, doel, aantallen). De kaarten, vragen en proefjes komen erbij
  * met loadKijk, per hoofdstuk. Een lespagina krijgt de les zelf uit zijn eigen bestand (apparaten.ts enz.).

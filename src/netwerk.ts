@@ -14,6 +14,7 @@ import { BEL_STAPPEN, CEL_KEUZES, CEL_MBIT, CEL_RONDES, CLOUD_DINGEN, DC_DINGEN,
 import { DICHTBIJ_DINGEN, NEGEN_KEUZES, NEGEN_RONDES, NEGEN_UREN, PER_SERVER, RAID_RONDES, UITVAL_STAPPEN, UITVAL_START, VERDEEL_KEUZES, VERDEEL_RONDES } from './content/altijd-aan-lessen';
 import { DH_A, DH_B, DH_G, DH_KEUZES, DH_P, LOGBOEK, SLOT_CODE } from './content/beveiliging-vak-lessen';
 import { LAGEN, LAGEN_START, SUBNET_KEUZES, SUBNET_RONDES, TCP_KEUZES, TCP_RONDES, VERBINDINGEN, WEG_DOELEN, WEG_KEUZES } from './content/netwerk-vak-lessen';
+import { APP_VRAGEN, BRON_TEKENS, FOTO_AANWIJZINGEN, MEELEZEN_KEUZES, MEELEZERS, ZOEK_START, ZOEK_STAPPEN } from './content/privacy-lessen';
 import './netwerk.css';
 
 const w = (x: Words): string => x[lang === 'en' ? 1 : 0];
@@ -269,6 +270,11 @@ const WIDGETS: Record<string, Widget> = {
     (i) => TCP_RONDES[i].seq + TCP_RONDES[i].len, TCP_KEUZES, (v) => num(v), t('Tel de lengte op bij het volgnummer: dat is de eerste byte die nog moet komen.'),
     () => t('Goed.'), t('Klaar: de bevestiging is steeds het nummer van de eerstvolgende byte die de ontvanger verwacht.')),
   nep: twoWayWidget(MESSAGES.map((m) => ({ what: m.what, yes: !m.fake })), ['check', () => t('Vertrouw ik')], ['x', () => t('Nep')], () => t('Alles goed. Bij twijfel: niet klikken.')),
+  zoeken: orderWidget(ZOEK_STAPPEN, ZOEK_START, () => t('Goed: het lezen gebeurde al lang voordat jij zocht.')),
+  bron: twoWayWidget(BRON_TEKENS, ['check', () => t('Goed teken')], ['x', () => t('Let op')], () => t('Alles goed. Bij twijfel: eerst nakijken, dan pas delen.')),
+  foto: twoWayWidget(FOTO_AANWIJZINGEN, ['check', () => t('Helpt bij nakijken')], ['x', () => t('Bewijst niets')], () => t('Alles goed. Waar en wanneer een foto eerder stond, zegt meer dan hoe echt hij eruitziet.')),
+  toestemming: twoWayWidget(APP_VRAGEN, ['check', () => t('Nodig')], ['x', () => t('Niet nodig')], () => t('Alles goed. Wat een app niet nodig heeft, hoeft hij ook niet te krijgen.')),
+  meelezen: matchWidget(MEELEZERS, () => MEELEZEN_KEUZES.map(w)),
 };
 
 const NET_SET: KijkSet = {

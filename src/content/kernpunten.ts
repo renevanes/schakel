@@ -1811,6 +1811,31 @@ export const KERNPUNTEN: Record<string, Point[]> = {
     ["Haast, geld, een inloglink of iets te mooi om waar te zijn zijn kenmerken van nep.", "Urgency, money, a login link or something too good to be true are signs of a fake."],
     ["Twijfel je, klik dan niet en vraag het na via een weg die je zelf kent.", "If in doubt, do not click, and check through a route you know yourself."],
   ],
+  'net-hoe-een-zoekmachine-kiest': [
+    ["Een zoekmachine zoekt in een zoekindex die hij vooraf maakte, niet op dat moment het hele internet af.", "A search engine searches a search index it made beforehand, not the whole internet at that moment."],
+    ["Bovenaan staat wat goed past en waar veel sites naar verwijzen; dat is nog niet hetzelfde als waar.", "At the top is what fits well and what many sites link to; that is not the same as true."],
+    ["De eerste resultaten zijn vaak betaalde advertenties, en jouw lijst is afgestemd op jou.", "The first results are often paid adverts, and your list is tuned to you."],
+  ],
+  'net-een-bron-nakijken': [
+    ["Kijk wie iets zegt en waarom, en of een naam en een datum erbij staan.", "Check who says something and why, and whether a name and a date are given."],
+    ["Belangrijk nieuws vind je bij meer bronnen terug; tien kopieën zijn samen nog één bron.", "You find important news at more than one source; ten copies together are still one source."],
+    ["Nepnieuws wil je boos of bang maken, zodat je het snel doorstuurt: wacht dan even.", "Fake news wants to make you angry or scared so you pass it on quickly: so wait a moment."],
+  ],
+  'net-een-foto-nakijken': [
+    ["Een echte foto kan misleiden als hij bij een verhaal over een andere plek of tijd staat.", "A real photo can mislead if it is shown with a story about another place or time."],
+    ["Met omgekeerd zoeken vind je waar een foto eerder stond; geen foutjes zien bewijst niets.", "With a reverse search you find where a photo appeared before; seeing no mistakes proves nothing."],
+    ["In de metadata van een foto staat vaak wanneer, waarmee en waar hij gemaakt is.", "The metadata of a photo often says when, with what and where it was taken."],
+  ],
+  'net-wat-apps-over-je-weten': [
+    ["Een app vraagt toestemming voor je plek, contacten, camera of microfoon; geef alleen wat hij nodig heeft.", "An app asks permission for your location, contacts, camera or microphone; only give what it needs."],
+    ["Volgers (trackers) van andere bedrijven zien op veel sites wat je doet en maken er een advertentieprofiel van.", "Trackers from other companies see what you do on many sites and turn it into an advertising profile."],
+    ["Ook zonder inhoud zeggen metadata veel: met wie je praat, wanneer en waar.", "Even without content, metadata says a lot: who you talk to, when and where."],
+  ],
+  'net-van-begin-tot-eind-versleuteld': [
+    ["Met https is een bericht onderweg versleuteld, maar de server van de dienst kan het lezen.", "With https a message is encrypted on the way, but the server of the service can read it."],
+    ["Bij versleuteling van begin tot eind hebben alleen de twee telefoons de sleutel.", "With end-to-end encryption only the two phones have the key."],
+    ["De dienst ziet nog wel de metadata, en op een ontgrendelde telefoon leest iedereen mee.", "The service still sees the metadata, and on an unlocked phone anyone can read along."],
+  ],
   'net-vingerafdruk': [
     ["Een vingerafdruk (hash) is een kort getal dat de computer uit een bestand of bericht uitrekent.", "A fingerprint (hash) is a short number the computer works out from a file or message."],
     ["Verander je één letter, dan is de hele vingerafdruk anders, dus knoeien valt op.", "Change one letter and the whole fingerprint is different, so tampering shows."],

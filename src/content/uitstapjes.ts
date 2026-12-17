@@ -35,6 +35,11 @@ export const UITSTAPJES: Uitstapje[] = [
   { from: 'net-versleutelen', card: 1, to: 'de-traplamp',
     p: ['Veel versleuteling mengt bits met een ANDERS-poort (XOR): de uitkomst is 1 als precies één van de twee 1 is. Doe je het met dezelfde sleutel nog een keer, dan krijg je de tekst terug.', 'A lot of encryption mixes bits with an XOR gatekeeper: the result is 1 when exactly one of the two is 1. Do it again with the same key and you get the text back.'] },
 
+  { from: 'net-hoe-een-zoekmachine-kiest', card: 3, to: 'ai-wat-je-hierna-ziet',
+    p: ['Ook een app met filmpjes zet bovenaan wat jij waarschijnlijk wilt zien. Wat je kijkt, stuurt wat je daarna krijgt, en zo kan je tijdlijn steeds meer op zichzelf gaan lijken.', 'An app with videos also puts at the top what you probably want to see. What you watch steers what you get next, and that way your feed can look more and more like itself.'] },
+  { from: 'net-een-foto-nakijken', card: 1, to: 'ai-plaatjes-maken-uit-ruis',
+    p: ['Een plaatjesmaker begint met ruis en haalt die er stap voor stap uit, gestuurd door een zin. Zo ontstaat een foto van iets wat nooit gebeurde.', 'An image maker starts with noise and removes it step by step, steered by a sentence. That is how a photo of something that never happened comes about.'] },
+
   /* Geluid naar de computer, het netwerk en AI. */
   { from: 'app-een-toon-maken', card: 1, to: 'de-tikker',
     p: ['Zo’n klokje met een emmertje kun je echt op een prikbord bouwen, met het blokje NE555 · een klokchip. Een lampje knippert dan in het tempo van het emmertje.', 'You can really build such a little clock with a bucket on a breadboard, with the NE555 block · a clock chip. A light then blinks at the pace of the bucket.'] },
