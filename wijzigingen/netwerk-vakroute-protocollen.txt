@@ -1,4 +1,0 @@
-Netwerk heeft een nieuw deel op Technisch niveau, Vakroute: protocollen en routering, met vier lessen: een pakketje in lagen, blokken adressen uitrekenen, routers zoeken de kortste weg en hoe TCP niets kwijtraakt.
-Elke nieuwe les heeft een eigen proefje: pak een pakketje in, tel de adressen in een blok, reken de kortste weg langs vijf routers uit en kies welk nummer de ontvanger terugmeldt.
-De route Datacenters neemt de vier lessen op in de maat Vak, en er zijn een denkpuzzel en twaalf nieuwe vakwoorden bij, zoals MAC-adres, subnet en drieweghanddruk.
-In de lestekeningen is de letter in een router nu goed te lezen.
