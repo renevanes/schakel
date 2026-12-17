@@ -33,11 +33,11 @@ const IT_TERMEN: Record<string, string[]> = {
 /** Nog geen begrip. Wordt een term een begrip, haal hem dan hier weg. */
 const NOG_TE_DOEN = new Set([
   'internet', 'website', 'webpagina', 'browser', 'webadres', 'URL', 'domeinnaam', 'account', 'inloggen', 'downloaden', 'uploaden', 'e-mail', 'sociale media', 'melding', 'zoekmachine',
-  'wachtwoord', 'wachtwoordkluis', 'tweestapsverificatie', 'phishing', 'versleutelen', 'encryptie', 'update', 'reservekopie', 'back-up', 'gijzelsoftware', 'ransomware', 'firewall', 'malware', 'virus', 'hacker', 'privacy', 'persoonsgegevens', 'datalek', 'certificaat', 'hash', 'digitale handtekening', 'social engineering', 'brute force', 'captcha', 'DDoS',
+  'wachtwoord', 'wachtwoordkluis', 'tweestapsverificatie', 'phishing', 'versleutelen', 'encryptie', 'update', 'reservekopie', 'back-up', 'gijzelsoftware', 'ransomware', 'firewall', 'malware', 'virus', 'hacker', 'privacy', 'persoonsgegevens', 'datalek', 'certificaat', 'hash', 'digitale handtekening', 'social engineering', 'brute force', 'captcha',
   'RFID',
   'wifi', 'router', 'pakketje', 'glasvezel', '5G', 'bluetooth', 'bandbreedte', 'modem', 'internetprovider', 'thuisnetwerk', 'hotspot', 'VPN', 'ethernet', 'protocol', 'satelliet',
   'software', 'hardware', 'besturingssysteem', 'bestand', 'installeren', 'opstarten', 'versie', 'open source', 'licentie', 'cache', 'virtuele machine',
-  'neuraal netwerk', 'neuron', 'chatbot', 'taalmodel', 'LLM', 'training', 'machinaal leren', 'machine learning', 'diep leren', 'vooroordeel', 'AI-agent', 'spraakherkenning', 'spraakassistent', 'generatieve AI', 'gezichtsherkenning', 'robot',
+  'neuraal netwerk', 'neuron', 'chatbot', 'taalmodel', 'LLM', 'training', 'machinaal leren', 'machine learning', 'diep leren', 'vooroordeel', 'spraakherkenning', 'spraakassistent', 'generatieve AI', 'gezichtsherkenning', 'robot',
   'cloud', 'datacenter', 'synchroniseren', 'CDN',
   'programmeertaal', 'Python', 'Scratch', 'variabele', 'functie', 'bug', 'debuggen', 'versiebeheer', 'API', 'compileren', 'recursie', 'bibliotheek', 'JavaScript',
   'database', 'spreadsheet', 'Unicode', 'emoji', 'grafiek', 'gemiddelde', 'zip',
