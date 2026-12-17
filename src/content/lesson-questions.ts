@@ -245,6 +245,14 @@ export const werkingVragen: Readonly<Record<string, readonly BilingualQuestion[]
       ['farther', 'De muur staat verder weg', 'The wall is farther away'], ['closer', 'De muur staat dichterbij', 'The wall is closer'], ['bigger', 'De muur is groter geworden', 'The wall has got bigger'], ['louder', 'Het piepje is harder geworden', 'The beep has become louder'],
     ], 'farther', ['Een langere weg kost het geluid meer tijd. Een latere echo betekent dus een grotere afstand.', 'A longer path takes the sound more time. So a later echo means a greater distance.']),
   ],
+  'code-vaker-meten': [
+    single('waarom-echo-mist', ['Wanneer mist een ultrasone sensor een echo?', 'When does an ultrasonic sensor miss an echo?'], [
+      ['soft', 'Als zachte stof het geluid dempt', 'When soft fabric damps the sound'], ['close', 'Als de muur heel dichtbij is en hard', 'When the wall is very close and hard'], ['light', 'Als het in de kamer donker is', 'When the room is dark'], ['fast', 'Als de auto stilstaat', 'When the car is standing still'],
+    ], 'soft', ['Het geluid moet terugkaatsen naar de sensor. Zachte stof of een schuine muur stuurt te weinig terug.', 'The sound has to bounce back to the sensor. Soft fabric or a slanted wall sends too little back.']),
+    single('prijs-van-wachten', ['Je laat de robot pas rijden als de weg vier keer vrij leek. Wat kost dat?', 'You only let the robot drive when the way looked clear four times. What does that cost?'], [
+      ['time', 'Hij vertrekt iets later', 'It sets off a little later'], ['bump', 'Hij botst vaker tegen de muur', 'It bumps into the wall more often'], ['battery', 'De sensor raakt sneller leeg', 'The sensor runs out of power faster'], ['nothing', 'Niets, het is altijd beter', 'Nothing, it is always better'],
+    ], 'time', ['Elke ronde duurt even. Vier keer meten betekent dat de robot een fractie van een seconde later reageert op een vrije weg.', 'Every round takes a moment. Measuring four times means the robot responds a fraction of a second later to a clear way.']),
+  ],
   'code-volg-de-lijn': [
     single('zwart-of-wit-zien', ['Hoe ziet een lijnvolger of de vloer zwart of wit is?', 'How does a line follower see whether the floor is black or white?'], [
       ['reflect', 'Wit kaatst veel licht terug, zwart weinig', 'White reflects a lot of light, black little'], ['rough', 'Zwart is ruwer en dat voelt hij onder zich', 'Black is rougher and it feels that below it'], ['sound', 'Hij hoort het verschil als hij erover rijdt', 'It hears the difference as it drives over it'], ['map', 'Hij leest de kleur uit een kaart in zijn geheugen', 'It reads the colour from a map in its memory'],
@@ -252,6 +260,14 @@ export const werkingVragen: Readonly<Record<string, readonly BilingualQuestion[]
     single('rechts-ziet-zwart', ['Alleen de rechter sensor ziet nog zwart. Wat moet de auto doen?', 'Only the right sensor still sees black. What should the car do?'], [
       ['right', 'Naar rechts bijsturen', 'Steer to the right'], ['left', 'Naar links bijsturen', 'Steer to the left'], ['straight', 'Hard rechtdoor rijden', 'Drive straight on fast'], ['back', 'Stoppen en achteruit', 'Stop and drive back'],
     ], 'right', ['De lijn zit dan rechts onder de auto: hij is naar links afgedwaald. Bijsturen naar rechts brengt hem terug.', 'The line is then under the right side of the car: it has drifted left. Steering right brings it back.']),
+  ],
+  'code-soepel-bijsturen': [
+    single('waarom-onthouden', ['Waarom onthoudt de auto aan welke kant de lijn het laatst was?', 'Why does the car remember on which side the line was last?'], [
+      ['search', 'Dan weet hij waar hij moet zoeken', 'Then it knows where to look'], ['speed', 'Dan kan hij harder rijden op rechte stukken', 'Then it can drive faster on straight parts'], ['count', 'Dan telt hij hoeveel bochten er zijn', 'Then it counts how many bends there are'], ['map', 'Dan tekent hij een kaart van de baan', 'Then it draws a map of the track'],
+    ], 'search', ['Als geen sensor de lijn ziet, is de laatste kant de beste gok. Zonder die herinnering draait hij misschien de verkeerde kant op.', 'When no sensor sees the line, the last side is the best guess. Without that memory it might turn the wrong way.']),
+    single('te-hard-sturen', ['De auto stuurt bij de kleinste afwijking meteen keihard. Wat zie je dan op een recht stuk?', 'The car steers really hard at the smallest deviation. What do you see on a straight part?'], [
+      ['zigzag', 'Hij zigzagt over de lijn', 'It zigzags across the line'], ['smooth', 'Hij rijdt mooi rechtdoor', 'It drives nicely straight on'], ['stop', 'Hij stopt vanzelf', 'It stops by itself'], ['faster', 'Hij rijdt steeds sneller', 'It keeps driving faster'],
+    ], 'zigzag', ['Te hard sturen schiet steeds voorbij de lijn. Daarom stuurt een kleine afwijking zacht en een grote hard.', 'Steering too hard keeps overshooting the line. That is why a small deviation steers gently and a big one hard.']),
   ],
   'code-uit-het-doolhof': [
     single('weg-zonder-kaart', ['Waarom vindt de auto de weg zonder kaart van het doolhof?', 'Why does the car find its way without a map of the maze?'], [
@@ -400,13 +416,13 @@ export const werkingVragen: Readonly<Record<string, readonly BilingualQuestion[]
     ], 'change', ['De beslissing staat in het programma. Een ander getal typen is genoeg; je hoeft geen onderdeel te wisselen.', 'The decision lives in the program. Typing another number is enough; you do not have to swap any parts.']),
   ],
 
-  'code-hallo-esp32': [
-    single('esp32-heeft-wifi', ['Wat zit er in de ESP32-C3 dat hem bijzonder maakt voor een computertje van een paar euro?', 'What does the ESP32-C3 have that makes it special for a tiny computer costing a few euros?'], [
-      ['wifi', 'Wifi', 'Wi-Fi'], ['screen', 'Een scherm', 'A screen'], ['battery', 'Een batterij', 'A battery'], ['speaker', 'Een luidspreker', 'A speaker'],
-    ], 'wifi', ['Met wifi kan de ESP32 met je telefoon en andere apparaten in huis praten.', 'With Wi-Fi the ESP32 can talk to your phone and other devices at home.']),
-    single('gpio-betekent', ['Wat betekent GPIO5?', 'What does GPIO5 mean?'], [
-      ['pin', 'Pootje 5, voor in- en uitgang', 'Pin 5, for input and output'], ['colours', 'Een lampje dat vijf kleuren kan geven', 'A light that can show five colours'], ['version', 'De vijfde versie van de ESP32', 'The fifth version of the ESP32'], ['wait', 'Een wachttijd van vijf seconden', 'A wait of five seconds'],
-    ], 'pin', ['GPIO is Engels voor in- en uitgang voor algemeen gebruik. Zo’n pootje kan iets aanzetten of iets lezen.', 'GPIO stands for general purpose input and output. Such a pin can switch something on or read something.']),
+  'code-bericht-esp32': [
+    single('geen-router', ['Waarom werkt de deurbel zonder draad ook in een schuur zonder wifi?', 'Why does the wireless doorbell also work in a shed without wifi?'], [
+      ['direct', 'Ze zenden rechtstreeks naar elkaar', 'They send straight to each other'], ['cable', 'Er loopt toch een draad onder de grond', 'There is a wire under the ground after all'], ['phone', 'Je telefoon geeft het bericht door', 'Your phone passes the message on'], ['internet', 'Het bericht gaat via internet', 'The message goes through the internet'],
+    ], 'direct', ['ESP-NOW gebruikt de radio van de wifi-chip, maar zonder router. Het ene bordje zendt, het andere vangt het op.', 'ESP-NOW uses the radio of the wifi chip, but without a router. One board sends, the other picks it up.']),
+    single('bericht-terug-op-nul', ['Wat gebeurt er als je bericht na het knipperen niet terugzet op 0?', 'What happens if you do not set bericht back to 0 after the blink?'], [
+      ['again', 'Het lampje gaat steeds opnieuw aan', 'The light keeps coming on again'], ['off', 'Het lampje gaat nooit meer aan', 'The light never comes on again'], ['send', 'Het bordje stuurt zelf berichten terug', 'The board sends messages back by itself'], ['lost', 'Het volgende bericht gaat verloren', 'The next message gets lost'],
+    ], 'again', ['Steeds kijkt telkens of bericht gelijk is aan 1. Blijft de 1 staan, dan begint het knipperen elke ronde opnieuw.', 'Forever keeps checking whether bericht equals 1. If the 1 stays, the blinking starts again every round.']),
   ],
   'code-schakelaar-esp32': [
     single('knop-veert-terug', ['Een knop veert terug als je loslaat. Hoe blijft het lampje dan toch aan?', 'A button springs back when you let go. How does the light still stay on?'], [
@@ -416,13 +432,13 @@ export const werkingVragen: Readonly<Record<string, readonly BilingualQuestion[]
       ['pulldown', 'Een stroomrem in de chip', 'A brake inside the chip'], ['wifi', 'De wifi van de ESP32', 'The Wi-Fi of the ESP32'], ['leg', 'De lange poot van het lampje', 'The long leg of the light'], ['variable', 'De variabele aan in het geheugen', 'The variable on in the memory'],
     ], 'pulldown', ['Een losse knop verbindt niets. Een stroomrem in de chip (pull-down) trekt het pootje dan naar 0 volt.', 'A released button connects nothing. A brake inside the chip (pull-down) then pulls the pin to 0 volts.']),
   ],
-  'code-lichtmeter-esp32': [
+  'code-zuinig-meten-esp32': [
     single('welk-pootje-meet', ['Welk pootje van de ESP32-C3 kan een spanning meten in plaats van alleen 0 of 1?', 'Which pin of the ESP32-C3 can measure a voltage instead of just 0 or 1?'], [
       ['gpio3', 'GPIO3', 'GPIO3'], ['gpio5', 'GPIO5', 'GPIO5'], ['gpio8', 'GPIO8', 'GPIO8'], ['gpio10', 'GPIO10', 'GPIO10'],
     ], 'gpio3', ['Op de ESP32-C3 kunnen alleen GPIO0 tot en met GPIO4 een spanning meten. GPIO3 is er een van.', 'On the ESP32-C3 only GPIO0 to GPIO4 can measure a voltage. GPIO3 is one of them.']),
-    single('hand-erboven', ['Wat meet GPIO3 als je je hand boven de lichtsensor houdt?', 'What does GPIO3 measure when you hold your hand over the light sensor?'], [
-      ['lower', 'Een lager getal', 'A lower number'], ['higher', 'Een hoger getal', 'A higher number'], ['zero', 'Altijd precies 0', 'Always exactly 0'], ['max', 'Altijd precies 1023', 'Always exactly 1023'],
-    ], 'lower', ['Minder licht maakt de weerstand van de lichtsensor groter. Er komt minder spanning op GPIO3, dus een lager getal.', 'Less light makes the light sensor’s resistance bigger. Less voltage reaches GPIO3, so the number goes down.']),
+    single('na-het-slapen', ['Je telt in een variabele hoe vaak het bordje heeft gemeten. Wat staat erin na een diepe slaap?', 'You count in a variable how often the board has measured. What is in it after a deep sleep?'], [
+      ['empty', 'Niets: hij is vergeten', 'Nothing: it is forgotten'], ['plus', 'Het oude getal plus één', 'The old number plus one'], ['same', 'Precies het oude getal', 'Exactly the old number'], ['sleep', 'Hoe lang het bordje sliep', 'How long the board slept'],
+    ], 'empty', ['In diepe slaap gaat bijna alles uit, ook het geheugen voor variabelen. Na het wakker worden begint het programma opnieuw bij Bij start.', 'In deep sleep almost everything switches off, including the memory for variables. After waking up the program starts again at On start.']),
   ],
   'code-lamp-via-telefoon': [
     single('webpagina-is-tekst', ['Wat is een webpagina voor de ESP32?', 'What is a web page for the ESP32?'], [

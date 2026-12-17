@@ -3061,7 +3061,7 @@ export const ui: Record<string, string> = {
   "Kijk in de shell van Thonny welk adres de ESP32 noemt, en open dat op je telefoon. Je telefoon moet in hetzelfde wifi zitten.": "Look in the shell of Thonny for the address the ESP32 gives, and open it on your phone. Your phone must be on the same wifi.",
   "ESP32: je huis echt slim": "ESP32: a truly smart home",
   "Een bordje met wifi dat je met je telefoon bedient, zonder cloud": "A board with wifi that you control with your phone, without a cloud",
-  "Twee ESP32-C3 DevKits van ongeveer 9 euro per stuk (het tweede bordje vangt een bericht zonder draad op), een USB-kabel, thuis-wifi en spullen die je al hebt: twee prikborden, lampjes, stroomremmen, knoppen en een lichtsensor.": "Two ESP32-C3 DevKits of about 9 euros each (the second board picks up a message without a wire), a USB cable, home wifi and things you already have: two boards, lights, brakes, buttons and a light sensor.",
+  "Twee ESP32-C3 DevKit-bordjes van ongeveer 9 euro per stuk (het tweede bordje vangt een bericht zonder draad op), een USB-kabel, thuis-wifi en spullen die je al hebt: twee prikborden, lampjes, stroomremmen, knoppen en een lichtsensor.": "Two ESP32-C3 DevKit boards of about 9 euros each (the second board picks up a message without a wire), a USB cable, home wifi and things you already have: two boards, lights, brakes, buttons and a light sensor.",
   "Hoe een slim apparaat in je eigen wifi meet, beslist en een webpagina voor je telefoon maakt.": "How a smart device on your own wifi measures, decides and makes a web page for your phone.",
   "De Slimme straat": "Smart Street",
   "Start de les": "Start the lesson",
