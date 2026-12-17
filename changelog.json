@@ -1,5 +1,14 @@
 [
   {
+    "version": "0.278",
+    "date": "2026-12-17",
+    "changes": [
+      "Nieuw in Programmeren: de extra route AI laat programmeren, met zes lessen over hoe een AI code schrijft, wat hij van je project moet weten, hoe je zijn code leest, verzonnen functies vindt, hem zelf laat testen en onveilige regels herkent.",
+      "Elke les heeft een proefje met een nagespeelde AI op het scherm, dat ook zonder internet werkt.",
+      "Het hoofdstuk staat ook in de routes AI van chip tot chatbot en Hoe software werkt, met een eigen denkpuzzel."
+    ]
+  },
+  {
     "version": "0.277",
     "date": "2026-12-17",
     "changes": [
