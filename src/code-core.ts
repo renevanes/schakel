@@ -55,7 +55,11 @@ export type Stmt =
   | { k: 'stop' }
   | { k: 'pin'; p: Pin; aan: boolean }
   | { k: 'servo'; p: Pin; hoek: number }
-  | { k: 'grafiek'; e: Expr };
+  | { k: 'grafiek'; e: Expr }
+  /** Diep slapen op de ESP32: daarna begint het programma opnieuw bij start, met lege variabelen. */
+  | { k: 'slaap'; ms: number }
+  /** Een getal naar het andere bordje sturen (ESP-NOW). Daar komt het in de variabele bericht. */
+  | { k: 'stuur'; e: Expr };
 
 export type Slot = 'start' | 'steeds' | 'knopA' | 'knopB' | 'schud';
 export const SLOTS: Slot[] = ['start', 'knopA', 'knopB', 'schud', 'steeds'];
@@ -86,8 +90,13 @@ const rows = (pattern: string): number[] => pattern.split(':').join('').split(''
 export interface Inputs { temperatuur: number; licht: number; kompas: number; kantel: number; pin0: number; pin1: number; pin2: number }
 /** out: wat het programma op een aansluiting zet (0 of 1); servo: de hoek van een servo op die aansluiting, of null. */
 /** shell: wat een Pico met print() naar de computer schrijft, de laatste regels. plot: de getallen van Zet in grafiek, de laatste. */
-export interface Board extends Inputs { leds: number[]; t: number; held: { A: boolean; B: boolean }; pressed: { A: boolean; B: boolean }; shaken: boolean; vars: Record<string, number>; out: number[]; servo: (number | null)[]; shell: string[]; plot: number[] }
-export const newBoard = (): Board => ({ leds: Array(25).fill(0), t: 0, held: { A: false, B: false }, pressed: { A: false, B: false }, shaken: false, vars: {}, temperatuur: 21, licht: 128, kompas: 0, kantel: 0, pin0: 0, pin1: 0, pin2: 0, out: [0, 0, 0], servo: [null, null, null], shell: [], plot: [] });
+/** asleep: het bordje slaapt diep. awakeMs en sleepMs: hoe lang het wakker was en sliep, voor de gemiddelde stroom. */
+export interface Board extends Inputs { leds: number[]; t: number; held: { A: boolean; B: boolean }; pressed: { A: boolean; B: boolean }; shaken: boolean; vars: Record<string, number>; out: number[]; servo: (number | null)[]; shell: string[]; plot: number[]; asleep: boolean; awakeMs: number; sleepMs: number }
+export const newBoard = (): Board => ({ leds: Array(25).fill(0), t: 0, held: { A: false, B: false }, pressed: { A: false, B: false }, shaken: false, vars: {}, temperatuur: 21, licht: 128, kompas: 0, kantel: 0, pin0: 0, pin1: 0, pin2: 0, out: [0, 0, 0], servo: [null, null, null], shell: [], plot: [], asleep: false, awakeMs: 0, sleepMs: 0 });
+/** Stroom van een ESP32-C3 in milliampère: wakker zonder wifi, en in diepe slaap (de chip zelf, zonder de rest van het bordje). */
+export const ESP32_MA = { awake: 25, asleep: 0.01 };
+/** De gemiddelde stroom tot nu toe, in milliampère. */
+export const averageMa = (b: Board): number => { const all = b.awakeMs + b.sleepMs; return all ? (b.awakeMs * ESP32_MA.awake + b.sleepMs * ESP32_MA.asleep) / all : ESP32_MA.awake; };
 /** Zoveel regels van de shell onthoudt het bordje op het scherm. */
 export const SHELL_LINES = 40;
 /** Zoveel punten van de grafiek onthoudt het bordje op het scherm. */
@@ -110,7 +119,8 @@ export interface KitPart { pin: Pin; kind: PartKind; gp?: number; key?: 'A' | 'B
  * Wat er in een les aan het bordje vastzit. board: 'pico' is een Raspberry Pi Pico op het prikbord in plaats van een micro:bit,
  * 'esp32' een ESP32-C3 met wifi. web: het bordje maakt een webpagina in je thuis-wifi met knop A en B (en hun tekst) en de waarden.
  */
-export interface Kit { parts: KitPart[]; board?: 'pico' | 'esp32'; web?: { a?: [string, string]; b?: [string, string] } }
+/** radio: er is een tweede bordje met hetzelfde programma en dezelfde onderdelen, dat berichten opvangt. power: laat de gemiddelde stroom zien. */
+export interface Kit { parts: KitPart[]; board?: 'pico' | 'esp32'; web?: { a?: [string, string]; b?: [string, string] }; radio?: boolean; power?: boolean }
 export const isPico = (kit?: Kit): boolean => kit?.board === 'pico';
 export const isEsp32 = (kit?: Kit): boolean => kit?.board === 'esp32';
 /** Een bordje met MicroPython op een prikbord (Pico of ESP32): geen scherm, wel een shell. */
@@ -126,6 +136,8 @@ const SCROLL_MS = 150, SHOW_MS = 400, LOOP_MS = 20, PHYS_MS = 10;
 const MAX_STEPS = 20000;
 
 export class CodeError extends Error {}
+/** Het bordje is wakker geworden uit diepe slaap: het programma begint opnieuw. */
+const WAKE = Symbol('wakker');
 
 /**
  * Voert een programma uit. Elke yield geeft een aantal milliseconden dat het bordje wacht.
@@ -140,7 +152,9 @@ export class Runner {
   steps = 0;
   /** De robotauto, als het programma in een speelveld rijdt. */
   robot: Robot | null;
-  constructor(readonly prog: Program, seed = 1, world?: World, readonly kit?: Kit) { this.random = rng(seed); this.noise = rng(seed + 7919); this.gen = this.main(); this.robot = world ? new Robot(world) : null; }
+  /** Het andere bordje, dat ontvangt wat dit bordje stuurt. */
+  peer: Runner | null = null;
+  constructor(readonly prog: Program, seed = 1, world?: World, readonly kit?: Kit) { this.random = rng(seed); this.noise = rng(seed + 7919); this.gen = this.main(); this.robot = world ? new Robot(world, rng(seed + 7)) : null; }
 
   private value(e: Expr): number {
     const b = this.board;
@@ -203,11 +217,22 @@ export class Runner {
         case 'pin': b.out[s.p] = s.aan ? 1 : 0; break;
         case 'servo': b.servo[s.p] = Math.max(0, Math.min(180, s.hoek)); break;
         case 'grafiek': { const v = this.value(s.e); b.plot.push(v); if (b.plot.length > PLOT_POINTS) b.plot.splice(0, b.plot.length - PLOT_POINTS); if (isMpy(this.kit)) this.print('(' + v + ',)'); break; }
+        case 'stuur': this.peer?.receive(this.value(s.e)); break;
+        case 'slaap':
+          b.out = b.out.map(() => 0); b.servo = b.servo.map(() => null); b.asleep = true;
+          if (s.ms > 0) yield s.ms;
+          b.asleep = false; b.vars = {};
+          throw WAKE;
       }
     }
   }
 
   private *main(): Generator<number, void, void> {
+    for (;;) {
+      try { yield* this.program(); return; } catch (e) { if (e !== WAKE) throw e; }
+    }
+  }
+  private *program(): Generator<number, void, void> {
     yield* this.run(this.prog.start);
     for (;;) {
       this.steps = 0;
@@ -228,6 +253,7 @@ export class Runner {
       /* Met een robot rekenen we in stapjes van hooguit 10 ms, zodat hij niet door een muur heen springt. */
       const step = Math.min(this.wait, end - this.board.t, this.robot ? PHYS_MS : Infinity);
       this.wait -= step; this.board.t += step;
+      if (this.board.asleep) this.board.sleepMs += step; else this.board.awakeMs += step;
       this.robot?.step(step);
       if (this.kit) this.plant(step);
     }
@@ -244,7 +270,11 @@ export class Runner {
   hold(b: 'A' | 'B', on: boolean): void { this.board.held[b] = on; if (on) this.board.pressed[b] = true; }
   shake(): void { this.board.shaken = true; }
   set(input: keyof Inputs, v: number): void { this.board[input] = v; }
+  /** Een bericht van het andere bordje komt binnen. Een slapend bordje hoort niets. */
+  receive(v: number): void { if (!this.board.asleep) this.board.vars.bericht = v; }
 }
+/** Twee bordjes met hetzelfde programma die elkaar berichten sturen. */
+export const pair = (a: Runner, b: Runner): void => { a.peer = b; b.peer = a; };
 
 /** Het scherm als tekst van vijf rijen, handig om te vergelijken. Alles boven 0 telt als aan. */
 export const screen = (leds: number[]): string => [0, 1, 2, 3, 4].map((y) => leds.slice(y * 5, y * 5 + 5).map((v) => (v ? '9' : '0')).join('')).join(':');
@@ -288,6 +318,8 @@ function pyLines(list: Stmt[], pad: string, vars: Set<string>): string[] {
       case 'pin': out.push(pad + 'pin' + s.p + '.write_digital(' + (s.aan ? 1 : 0) + ')'); break;
       case 'servo': out.push(pad + 'servo(pin' + s.p + ', ' + Math.max(0, Math.min(180, s.hoek)) + ')'); break;
       case 'grafiek': out.push(pad + 'print((' + pyExpr(s.e) + ',))  # ' + PLOT_NOTE); break;
+      case 'slaap': out.push(pad + 'deepsleep(' + Math.max(0, s.ms) + ')'); break;
+      case 'stuur': out.push(pad + 'stuur(' + pyExpr(s.e) + ')'); break;
     }
   }
   return out;
@@ -385,7 +417,8 @@ export function decodeProgram(code: string): Program | null {
 /* ---------- De robotauto in een speelveld ---------- */
 /** Een speelveld in centimeters, met y naar beneden. Muren zijn lijnstukken; de lijn is een rij punten. */
 export interface Seg { x1: number; y1: number; x2: number; y2: number }
-export interface World { w: number; h: number; walls: Seg[]; line?: [number, number][]; flag?: { x: number; y: number; r: number }; start: { x: number; y: number; h: number } }
+/** miss: hoe vaak de echo van de afstandssensor niet terugkomt (0 tot 1). Dan meet de sensor niets en geeft hij de grootste afstand. */
+export interface World { w: number; h: number; walls: Seg[]; line?: [number, number][]; flag?: { x: number; y: number; r: number }; start: { x: number; y: number; h: number }; miss?: number }
 /** Een rechthoek als vier muren. */
 export const box = (x: number, y: number, w: number, h: number): Seg[] => [{ x1: x, y1: y, x2: x + w, y2: y }, { x1: x + w, y1: y, x2: x + w, y2: y + h }, { x1: x + w, y1: y + h, x2: x, y2: y + h }, { x1: x, y1: y + h, x2: x, y2: y }];
 
@@ -417,7 +450,7 @@ export class Robot {
   odo = 0;
   trail: [number, number][] = [];
   private touching = false;
-  constructor(readonly world: World) { this.x = world.start.x; this.y = world.start.y; this.h = (world.start.h * Math.PI) / 180; this.trail.push([this.x, this.y]); }
+  constructor(readonly world: World, private readonly random: () => number = rng(1)) { this.x = world.start.x; this.y = world.start.y; this.h = (world.start.h * Math.PI) / 180; this.trail.push([this.x, this.y]); }
   drive(l: number, r: number): void { this.vl = Math.max(-100, Math.min(100, l)); this.vr = Math.max(-100, Math.min(100, r)); }
   get moving(): boolean { return this.vl !== 0 || this.vr !== 0; }
   /** Rijd ms milliseconden verder. Raakt de auto een muur, dan blijft hij staan waar hij was. */
@@ -441,6 +474,7 @@ export class Robot {
   }
   sense(s: RobotSensor): number {
     if (s === 'afstand') {
+      if (this.world.miss && this.random() < this.world.miss) return CAR.sonar;
       const ux = Math.cos(this.h), uy = Math.sin(this.h), sx = this.x + ux * CAR.radius, sy = this.y + uy * CAR.radius;
       const edges = box(0, 0, this.world.w, this.world.h);
       const d = Math.min(...[...this.world.walls, ...edges].map((w) => rayToSeg(sx, sy, ux, uy, w)));
@@ -461,7 +495,7 @@ function picoLines(list: Stmt[], pad: string, vars: Set<string>, kit: Kit): stri
   return pyLines(list, pad, vars).map((l) => l
     .replace(/display\.show\((.*)\)$/, 'print($1)')
     .replace(/display\.scroll\((.*)\)$/, 'print($1)')
-    .replace(/sleep\((\d+)\)$/, 'time.sleep_ms($1)')
+    .replace(/\bsleep\((\d+)\)$/, 'time.sleep_ms($1)')
     .replace(/pin(\d)\.write_digital\(([01])\)/, (_m, p: string, v: string) => (part(+p as Pin) ? picoVar(part(+p as Pin)!) : 'pin' + p) + '.value(' + v + ')')
     .replace(/pin(\d)\.read_analog\(\)/g, (_m, p: string) => { const s = kit.parts.find((x) => x.pin === +p && INPUT_PARTS.includes(x.kind)); return (s ? picoVar(s) : 'pin' + p) + '.read_u16() // 64'; })
     .replace(/button_([ab])\.is_pressed\(\)/g, 'knop_$1.value()')
@@ -543,6 +577,21 @@ function webPy(kit: Kit, vars: string[]): string[] {
     '',
   ];
 }
+/** ESP-NOW: korte radioberichten rechtstreeks tussen ESP32's, zonder router. Naar het adres van iedereen, dus elk bordje in de buurt hoort het. */
+const RADIO_PY = [
+  '# ESP-NOW: berichten rechtstreeks naar andere ESP32\'s, zonder router.',
+  'wlan = network.WLAN(network.STA_IF)',
+  'wlan.active(True)',
+  'radio = espnow.ESPNow()',
+  'radio.active(True)',
+  "IEDEREEN = b'\\xff' * 6",
+  'radio.add_peer(IEDEREEN)',
+  '',
+  'def stuur(getal):',
+  '    radio.send(IEDEREEN, str(getal), False)',
+  '',
+];
+export const usesSleep = (p: Program): boolean => JSON.stringify(p).includes('"k":"slaap"');
 function toPico(p: Program, kit: Kit): string {
   const vars = new Set<string>();
   const start = picoLines(p.start, '', vars, kit);
@@ -554,9 +603,10 @@ function toPico(p: Program, kit: Kit): string {
     if (part.kind === 'ldr') return picoVar(part) + ' = ADC(' + (esp ? 'Pin(' + gp + '), atten=ADC.ATTN_11DB' : gp) + ')  # lichtsensor op ' + gpName + gp;
     return picoVar(part) + ' = Pin(' + where + ', Pin.OUT)  # ' + (gp === 25 && !esp ? 'het lampje op de Pico' : 'lampje op ' + gpName + gp);
   });
-  const web = esp && kit.web;
+  const web = esp && kit.web, radio = esp && !!kit.radio;
   const keys = kit.parts.filter((x) => x.kind === 'knop');
   if (web) loop.push('    gevraagd = web()');
+  if (radio) { vars.add('bericht'); loop.push('    van, data = radio.recv(0)', '    if data:', '        bericht = int(data)'); }
   for (const [slot, key] of [['knopA', 'A'], ['knopB', 'B']] as const) {
     const k = keys.find((x) => (x.key ?? 'A') === key), list = p[slot];
     const viaWeb = !!web && !!kit.web![key === 'A' ? 'a' : 'b'];
@@ -572,8 +622,9 @@ function toPico(p: Program, kit: Kit): string {
   const inLoop = [...vars, ...edges];
   const globals = inLoop.length && loop.length;
   const usesTemp = JSON.stringify(p).includes('"s":"temperatuur"');
-  return ['from machine import Pin, ADC', 'import time', ...(usesRandom(p) ? ['import random'] : []), ...(web ? ['import network', 'import socket'] : []), '', ...setup, '', ...(usesTemp && !esp ? TEMP_PY : []), ...(usesDivide(p) ? DIVIDE_PY : []),
-    ...(web ? webPy(kit, [...vars]) : []),
+  return ['from machine import Pin, ADC' + (usesSleep(p) ? ', deepsleep' : ''), 'import time', ...(usesRandom(p) ? ['import random'] : []), ...(web || radio ? ['import network'] : []), ...(web ? ['import socket'] : []), ...(radio ? ['import espnow'] : []), '', ...setup, '', ...(usesTemp && !esp ? TEMP_PY : []), ...(usesDivide(p) ? DIVIDE_PY : []),
+    ...(radio ? RADIO_PY : []),
+    ...(web ? webPy(kit, [...vars].filter((v) => !radio || v !== 'bericht')) : []),
     ...inLoop.filter((v) => !start.some((l) => l.startsWith(v + ' = '))).map((v) => v + ' = 0'),
     ...start, ...(globals || start.length ? [''] : []), 'while True:', ...loop, '    time.sleep_ms(' + LOOP_MS + ')', ''].join('\n');
 }
@@ -628,6 +679,8 @@ export function cleanProgram(raw: unknown, robot = false): Program | null {
       case 'pin': { const p = pinOf(x.p); return p !== null ? { k: 'pin', p, aan: x.aan !== false } : null; }
       case 'servo': { const p = pinOf(x.p); return p !== null ? { k: 'servo', p, hoek: clampN(x.hoek, 0, 180, 90) } : null; }
       case 'grafiek': { const e = expr(x.e, depth); return e ? { k: 'grafiek', e } : null; }
+      case 'slaap': return { k: 'slaap', ms: clampN(x.ms, 0, 3600000, 10000) };
+      case 'stuur': { const e = expr(x.e, depth); return e ? { k: 'stuur', e } : null; }
       default: return null;
     }
   };

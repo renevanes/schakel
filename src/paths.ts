@@ -74,8 +74,8 @@ export const PATHS: PathDef[] = [
   },
   {
     key: 'esp32', title: t('ESP32: je huis echt slim'), sub: t('Een bordje met wifi dat je met je telefoon bedient, zonder cloud'), icon: 'wifi',
-    chapters: [PV.esp32], planned: [], code: true, parts: [['esp32', 1], ['bb', 1], ['led', 1], ['res', 1], ['btn', 1], ['ldr', 1], ['wire', 1]],
-    needs: t('Een ESP32-C3 DevKit van ongeveer 9 euro, een USB-kabel, thuis-wifi en spullen die je al hebt: een prikbord, een lampje, stroomremmen, een knop en een lichtsensor.'),
+    chapters: [PV.esp32], planned: [], code: true, parts: [['esp32', 2], ['bb', 2], ['led', 1], ['res', 1], ['btn', 1], ['ldr', 1], ['wire', 1]],
+    needs: t('Twee ESP32-C3 DevKits van ongeveer 9 euro per stuk (het tweede bordje vangt een bericht zonder draad op), een USB-kabel, thuis-wifi en spullen die je al hebt: twee prikborden, lampjes, stroomremmen, knoppen en een lichtsensor.'),
     learn: t('Hoe een slim apparaat in je eigen wifi meet, beslist en een webpagina voor je telefoon maakt.'), after: ['het-nachtlampje'],
   },
   {

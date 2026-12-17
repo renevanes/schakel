@@ -21,6 +21,12 @@ export function withoutProfileData(current: Store, sections: ReadonlySet<ResetSe
   return clean;
 }
 
+/** Programmeerlessen die door een nieuwe les zijn vervangen; voor kijklessen is er VERPLAATST. Voortgang en oude links (#code-…) gaan naar de nieuwe les. */
+export const REPLACED_LESSONS: Readonly<Record<string, string>> = {
+  'hallo-esp32': 'bericht-esp32',
+  'lichtmeter-esp32': 'zuinig-meten-esp32',
+};
+
 /** suffix komt uit scoped(''): leeg voor Gast, anders inclusief de punt. */
 export function profileStorageKey(key: string, suffix: string, sections: ReadonlySet<ResetSection>): boolean {
   const matches = (base: string) => key === base + suffix;

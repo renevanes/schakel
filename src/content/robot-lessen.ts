@@ -3,7 +3,7 @@
  * Zelfde vorm als de programmeerlessen; elke les heeft een speelveld (world). Afmetingen in centimeters.
  * Geen van deze lessen is al met een echte robotauto nagebouwd; dat staat ook in de les.
  */
-import { box, isImage, lineDistance, type Program, type Runner, type World } from '../code-core';
+import { box, isImage, lineDistance, type Expr, type Program, type Runner, type World } from '../code-core';
 import type { CodeChapterDef, CodeLessonDef } from './code-lessen';
 
 export const ROBOT_CHAPTERS: CodeChapterDef[] = [
@@ -29,7 +29,28 @@ function drive(r: Runner, ms: number): void { for (let t = 0; t < ms; t += 100) 
 const near = (r: Runner, x: number, y: number, d: number): boolean => !!r.robot && Math.hypot(r.robot.x - x, r.robot.y - y) <= d;
 
 const LINE_TRACK = oval(100, 70, 70, 45);
+/** Een lijn met scherpe hoeken, ook een paar naar links: daar raakt een auto die alleen zigzagt de lijn kwijt. */
+const CORNER_TRACK: [number, number][] = [[30, 30], [170, 30], [170, 110], [120, 110], [100, 70], [80, 110], [30, 110], [30, 30]];
 const FOLLOW: Program['steeds'] = [{ k: 'als', c: { k: 'sensor', s: 'lijnR' }, dan: [{ k: 'als', c: { k: 'sensor', s: 'lijnL' }, dan: [{ k: 'motoren', l: 40, r: 40 }], anders: [{ k: 'motoren', l: 40, r: 10 }] }], anders: [{ k: 'motoren', l: 10, r: 40 }] }];
+const isVar = (n: string, v: number): Expr => ({ k: 'vergelijk', op: '=', a: { k: 'var', n }, b: { k: 'getal', v } });
+/** Een beetje ernaast: zacht bijsturen en onthouden aan welke kant de lijn lag. Helemaal ernaast: hard terug naar die kant. */
+const SMOOTH: Program['steeds'] = [{
+  k: 'als', c: { k: 'sensor', s: 'lijnL' },
+  dan: [{ k: 'als', c: { k: 'sensor', s: 'lijnR' }, dan: [{ k: 'motoren', l: 50, r: 50 }], anders: [{ k: 'motoren', l: 30, r: 50 }, { k: 'zet', n: 'links', e: { k: 'getal', v: 1 } }] }],
+  anders: [{ k: 'als', c: { k: 'sensor', s: 'lijnR' }, dan: [{ k: 'motoren', l: 50, r: 30 }, { k: 'zet', n: 'links', e: { k: 'getal', v: 0 } }], anders: [{ k: 'als', c: isVar('links', 1), dan: [{ k: 'motoren', l: -20, r: 50 }], anders: [{ k: 'motoren', l: 50, r: -20 }] }] }],
+}];
+/** Hoe ver de auto in een rondje ooit van de lijn af was, en hoe ver hij kwam. */
+function lap(r: Runner, cm: number, ms: number): { worst: number; t: number } {
+  let worst = 0, t = 0;
+  for (; t < ms && r.robot!.odo <= cm; t += 100) { r.advance(100); worst = Math.max(worst, lineDistance(r.robot!.world, r.robot!.x, r.robot!.y)); }
+  return { worst, t };
+}
+/** Pas als de sensor zo vaak achter elkaar ver zegt, rijdt de auto weer. */
+const TRUST = 3;
+const CAREFUL: Program['steeds'] = [
+  { k: 'als', c: { k: 'vergelijk', op: '<', a: { k: 'sensor', s: 'afstand' }, b: { k: 'getal', v: 15 } }, dan: [{ k: 'zet', n: 'ver', e: { k: 'getal', v: 0 } }], anders: [{ k: 'verhoog', n: 'ver', e: { k: 'getal', v: 1 } }] },
+  { k: 'als', c: { k: 'vergelijk', op: '>', a: { k: 'var', n: 'ver' }, b: { k: 'getal', v: TRUST } }, dan: [{ k: 'motoren', l: 50, r: 50 }], anders: [{ k: 'stop' }] },
+];
 
 export const ROBOT_LESSONS: CodeLessonDef[] = [
   {
@@ -126,6 +147,38 @@ export const ROBOT_LESSONS: CodeLessonDef[] = [
     },
   },
   {
+    slug: 'vaker-meten', chapter: 'afstand', path: 'robots',
+    title: ['Meet het vaker', 'Measure it more often'],
+    goal: ['Laat de auto op tijd stoppen voor de muur en daar blijven staan, ook als de sensor af en toe niets terughoort.', 'Make the car stop in time before the wall and stay there, even if the sensor sometimes hears nothing back.'],
+    what: ['Deze muur is zacht, zoals een bank of een gordijn. Hij slikt een deel van het geluid op. Dan komt de echo soms niet terug en zegt de sensor: niets gezien, 200 centimeter. Kijk maar naar het getal onder het speelveld: het springt af en toe naar 200. Een meting die zomaar ernaast zit, heet een uitschieter.', 'This wall is soft, like a sofa or a curtain. It swallows part of the sound. Then the echo sometimes does not come back and the sensor says: nothing seen, 200 centimetres. Just watch the number under the playing field: now and then it jumps to 200. A reading that is suddenly way off is called an outlier.'],
+    learn: ['Eén meting kan fout zijn. Een robot die iets pas gelooft als hij het een paar keer achter elkaar meet, laat zich niet zo makkelijk foppen.', 'One reading can be wrong. A robot that only believes something once it has measured it a few times in a row is not so easily fooled.'],
+    steps: [
+      { text: ['Probeer eerst je programma uit Stop voor de muur: Als Sensor afstand < 15, dan Stop de motoren, anders Motoren 50 en 50. Kijk wat er gebeurt als de auto stilstaat.', 'First try your program from Stop before the wall: If Sensor distance < 15, then Stop the motors, else Motors 50 and 50. Watch what happens once the car stands still.'], why: ['Elke keer dat een echo wegvalt, denkt de auto dat de weg vrij is en rijdt hij een klein stukje. Zo kruipt hij naar de muur, tot hij hem raakt.', 'Every time an echo goes missing, the car thinks the way is clear and drives a little bit. That way it creeps towards the wall until it hits it.'] },
+      { text: ['Maak het eerste Als … anders zo: Als Sensor afstand < 15, dan Zet ver op 0, anders Verhoog ver met 1.', 'Make the first If … else like this: If Sensor distance < 15, then Set far to 0, else Increase far by 1.'], why: ['ver telt hoe vaak de sensor achter elkaar zegt dat de muur ver weg is. Eén keer dichtbij zet de teller meteen terug op 0.', 'far counts how many times in a row the sensor says the wall is far away. One close reading sets the counter straight back to 0.'] },
+      { text: ['Zet eronder een tweede Als … anders: Als ver > 3, dan Motoren 50 en 50, anders Stop de motoren.', 'Below it put a second If … else: If far > 3, then Motors 50 and 50, else Stop the motors.'], why: ['Pas na vier keer ver op een rij rijdt de auto. Dat de echo vier keer achter elkaar wegvalt, gebeurt bijna nooit. Een ronde duurt maar 20 milliseconden, dus vier keer meten is nog geen tiende seconde.', 'Only after four far readings in a row does the car drive. The echo going missing four times in a row almost never happens. One round takes only 20 milliseconds, so measuring four times is less than a tenth of a second.'] },
+    ],
+    snap: ['Een sensor zit er soms naast, en dat kun je niet helemaal voorkomen. Wel kun je je programma slimmer maken: geloof een meting pas als hij een paar keer hetzelfde zegt. Daarom botst een robot soms toch: hij vertrouwde één foute meting. Een meting die zegt dat het gevaarlijk is, geloof je meteen. Een meting die zegt dat het veilig is, pas als hij het vaker zegt.', 'A sensor is sometimes off, and you cannot fully prevent that. But you can make your program smarter: only believe a reading once it says the same thing a few times. That is why a robot sometimes still crashes: it trusted one wrong reading. A reading that says it is dangerous, you believe straight away. A reading that says it is safe, only once it says so more often.'],
+    challenge: ['Wat gebeurt er als je ver > 0 maakt, of ver > 25? Wat is het nadeel van heel lang wachten voor je weer rijdt?', 'What happens if you make it far > 0, or far > 25? What is the downside of waiting a very long time before you drive again?'],
+    real: ['Zet de auto voor een kussen of een trui in plaats van een boek. Met je eerste programma schokt hij soms een stukje naar voren; met dit programma blijft hij stilstaan.', 'Put the car in front of a cushion or a jumper instead of a book. With your first program it sometimes jerks forward a little; with this program it stays still.'],
+    levels: {
+      bouwer: { learn: ['Foute metingen bij een ultrasone sensor, en hoe je ze negeert door meerdere metingen samen te bekijken.', 'Wrong readings from an ultrasonic sensor, and how you ignore them by looking at several readings together.'], snap: ['Een ultrasone sensor mist een echo als zachte stof het geluid dempt of een schuine muur het de andere kant op stuurt. Dan wacht hij tot de tijd om is en geeft hij de grootste waarde. Als een meting pas telt wanneer hij een paar keer achter elkaar hetzelfde zegt, negeer je zulke losse fouten. Het kost wel tijd: vier rondes van 20 milliseconden is 80 milliseconden later reageren.', 'An ultrasonic sensor misses an echo when soft fabric damps the sound or a slanted wall sends it the other way. Then it waits until the time is up and gives the largest value. If a reading only counts when it says the same thing a few times in a row, you ignore such single errors. It does cost time: four rounds of 20 milliseconds means the robot responds 80 milliseconds later.'] },
+      maker: { learn: ['Een teller als filter op wat een sensor meet, en de afweging tussen zekerheid en reactietijd.', 'A counter as a filter on what a sensor measures, and the trade-off between certainty and reaction time.'], snap: ['Mist de sensor met kans p een echo, dan is de kans op n missers op een rij p^n: met p = 0,25 en n = 4 is dat 0,4 procent. Andere filters zijn de middelste van vijf metingen nemen, of een tweede soort sensor, zoals infrarood of een bumper. Let op het verschil: de gevaarlijke meting geloof je meteen, de veilige pas als hij een paar keer terugkomt.', 'If the sensor misses an echo with probability p, the chance of n misses in a row is p^n: with p = 0.25 and n = 4 that is 0.4 percent. Other filters are taking the middle one of five readings, or a second kind of sensor, such as infrared or a bumper. Note the difference: you believe the dangerous reading straight away, the safe one only when it comes back a few times.'] },
+    },
+    inputs: [],
+    world: { w: 160, h: 50, walls: room(160, 50), start: { x: 20, y: 25, h: 0 }, miss: 0.25 },
+    solution: P({ steeds: CAREFUL }),
+    check: (fresh) => {
+      const r = fresh(); let half = 0;
+      for (let t = 0; t < 20000; t += 100) { r.advance(100); if (t === 9900) half = r.robot!.x; }
+      const car = r.robot!, gap = 160 - car.x - 5;
+      if (car.bumps) return ['De auto botst toch. Kijk hoe het getal af en toe naar 200 springt: dan rijdt je auto een stukje. Rijdt hij pas weer als de sensor een paar keer achter elkaar ver zegt?', 'The car still bumps. Watch the number jump to 200 now and then: then your car drives a little. Does it only drive again once the sensor says far a few times in a row?'];
+      if (car.odo < 20) return ['De auto rijdt bijna niet. Laat ver bij elke verre meting 1 hoger worden, en zet Motoren 50 en 50 bij Dan als ver groter is dan 3.', 'The car hardly moves. Make far go up by 1 at every far reading, and put Motors 50 and 50 under Then when far is greater than 3.'];
+      if (gap > 30) return ['De auto stopt te ver van de muur. Stopt hij als Sensor afstand kleiner is dan 15?', 'The car stops too far from the wall. Does it stop when Sensor distance is less than 15?'];
+      if (car.x - half > 1.5) return ['De auto stopt, maar kruipt daarna nog steeds naar de muur. Laat hem pas rijden als ver groter is dan 3.', 'The car stops, but then keeps creeping towards the wall. Only let it drive when far is greater than 3.'];
+      return null;
+    },
+  },
+  {
     slug: 'volg-de-lijn', chapter: 'lijn', path: 'robots',
     title: ['Volg de lijn', 'Follow the line'],
     goal: ['Laat de auto een zwarte lijn volgen, een heel rondje lang.', 'Make the car follow a black line, for a whole lap.'],
@@ -153,6 +206,36 @@ export const ROBOT_LESSONS: CodeLessonDef[] = [
       if (car.odo < 20) return ['De auto rijdt bijna niet. Staan de motorblokken in Steeds?', 'The car hardly moves. Are the motor blocks in Forever?'];
       if (worst > 8 || car.bumps) return ['De auto raakt de lijn kwijt. Stuurt hij naar rechts als alleen lijn rechts zwart ziet, en naar links als lijn rechts wit ziet?', 'The car loses the line. Does it steer right when only line right sees black, and left when line right sees white?'];
       if (car.odo < 380) return ['De auto blijft op de lijn, maar komt niet een heel rondje ver. Rijdt hij snel genoeg?', 'The car stays on the line, but does not get a whole lap. Does it drive fast enough?'];
+      return null;
+    },
+  },
+  {
+    slug: 'soepel-bijsturen', chapter: 'lijn', path: 'robots',
+    title: ['Soepel door de bocht', 'Smoothly round the bend'],
+    goal: ['Laat de auto een lijn met scherpe hoeken volgen, een heel rondje lang, zonder de lijn kwijt te raken.', 'Make the car follow a line with sharp corners, for a whole lap, without losing the line.'],
+    what: ['Dit parcours heeft scherpe hoeken, naar rechts en naar links. Met je lijnvolger uit Volg de lijn schiet de auto in een hoek voorbij de lijn. Dan zien beide lijnvolgers wit en weet hij niet meer welke kant hij op moet. Daarom stuur je zacht bij als hij een beetje ernaast zit, en hard als hij er helemaal naast zit. En de auto onthoudt aan welke kant hij de lijn het laatst zag.', 'This track has sharp corners, to the right and to the left. With your line follower from Follow the line, the car shoots past the line in a corner. Then both line sensors see white and it no longer knows which way to go. So you steer gently when it is a little off, and hard when it is completely off. And the car remembers on which side it last saw the line.'],
+    learn: ['Hoe verder de auto van de lijn af is, hoe harder hij moet sturen. Met een variabele onthoudt hij waar de lijn was, ook als hij hem even niet ziet.', 'The further the car is off the line, the harder it has to steer. With a variable it remembers where the line was, even when it briefly cannot see it.'],
+    steps: [
+      { text: ['Zet in Steeds een Als … anders met de vraag Sensor lijn links. Zet bij Dan nog een Als … anders met Sensor lijn rechts, en daarin bij Dan: Motoren 50 en 50.', 'Put an If … else with the question Sensor line left in Forever. Under Then put another If … else with Sensor line right, and under its Then: Motors 50 and 50.'], why: ['Allebei zwart: de auto staat recht op de lijn en rijdt rechtdoor.', 'Both black: the car is straight on the line and drives straight ahead.'] },
+      { text: ['Zet bij de binnenste Anders: Motoren 30 en 50, en Zet links op 1.', 'Under the inner Else put: Motors 30 and 50, and Set left to 1.'], why: ['Alleen links ziet zwart: de lijn ligt een beetje links. Het linkerwiel gaat wat langzamer, zodat de auto zacht naar links stuurt. En de auto onthoudt: de lijn lag links.', 'Only left sees black: the line is a little to the left. The left wheel goes a bit slower, so the car steers gently to the left. And the car remembers: the line was on the left.'] },
+      { text: ['Zet bij de buitenste Anders een Als … anders met Sensor lijn rechts. Bij Dan: Motoren 50 en 30, en Zet links op 0.', 'Under the outer Else put an If … else with Sensor line right. Under Then: Motors 50 and 30, and Set left to 0.'], why: ['Alleen rechts ziet zwart: zacht naar rechts sturen, en onthouden dat de lijn rechts lag.', 'Only right sees black: steer gently to the right, and remember that the line was on the right.'] },
+      { text: ['Zet bij de laatste Anders een Als … anders met links = 1. Bij Dan: Motoren -20 en 50. Bij Anders: Motoren 50 en -20.', 'Under the last Else put an If … else with left = 1. Under Then: Motors -20 and 50. Under Else: Motors 50 and -20.'], why: ['Beide zien wit: de auto is de lijn kwijt. Hij draait hard terug naar de kant waar de lijn het laatst lag; het ene wiel gaat zelfs achteruit.', 'Both see white: the car has lost the line. It turns hard back to the side where the line was last; one wheel even goes backwards.'] },
+    ],
+    snap: ['Een beetje ernaast: een beetje sturen. Helemaal ernaast: hard sturen, naar de kant die de auto heeft onthouden. Zo rijdt hij rustig over het rechte stuk en haalt hij toch de scherpe hoeken. Harder bijsturen naarmate je verder ernaast zit, zo werkt bijna elke regeling, ook de cruise control die een auto op snelheid houdt.', 'A little off: steer a little. Completely off: steer hard, towards the side the car remembered. That way it drives calmly along the straight part and still makes the sharp corners. Steering harder the further off you are is how almost every control system works, including the cruise control that keeps a car at speed.'],
+    challenge: ['Maak de auto sneller: 70 op het rechte stuk. Tot welke snelheid haalt hij nog elke hoek?', 'Make the car faster: 70 on the straight part. Up to which speed does it still make every corner?'],
+    real: ['Plak met zwarte isolatietape een rechthoek met een punt erin op een witte vloer. De auto volgt de lijn, ook door de scherpe hoeken.', 'Stick a rectangle with a point in it on a white floor with black electrical tape. The car follows the line, even through the sharp corners.'],
+    levels: {
+      bouwer: { learn: ['Een regelaar met meer standen: hoe groter de afwijking, hoe harder je stuurt, plus een geheugen voor de richting.', 'A controller with more states: the bigger the deviation, the stronger the correction, plus a memory for the direction.'], snap: ['Met twee lijnvolgers heb je vier toestanden: op de lijn, een beetje links, een beetje rechts en kwijt. Voor kwijt gebruik je de laatst bekende kant. Dit is een stap naar een regelaar die even hard meegroeit met de afwijking (P-regelaar): hoe verder ernaast, hoe harder sturen.', 'With two line sensors you have four states: on the line, a little left, a little right and lost. For lost you use the last known side. This is a step towards a proportional controller (P controller): the correction grows with the deviation.'] },
+      maker: { learn: ['P-regeling nadoen met sensoren die alleen 0 of 1 geven, en een geheugen voor de toestand als de lijn kwijt is.', 'Copying P control with sensors that only give 0 or 1, and a memory for the state when the line is lost.'], snap: ['Met analoge sensoren schat je de positie als getal e en stuur je met v_l/r = basis ∓ Kp·e. Met sensoren die alleen 0 of 1 geven, doe je dat na in een paar stappen. De variabele links is een eenvoudige schatting: zonder meting gebruik je de laatste. Te hard sturen laat de auto steeds heen en weer gaan; een D-term (hoe snel e verandert) dempt dat.', 'With analogue sensors you estimate the position as a number e and steer with v_l/r = base ∓ Kp·e. With sensors that only give 0 or 1, you copy that in a few steps. The variable left is a simple estimate: without a reading you use the last one. Steering too hard makes the car swing; a D term (how fast e changes) damps that.'] },
+    },
+    inputs: [],
+    world: { w: 200, h: 140, walls: room(200, 140), line: CORNER_TRACK, start: { x: 170, y: 70, h: 90 } },
+    solution: P({ steeds: SMOOTH }),
+    check: (fresh) => {
+      const r = fresh(), { worst } = lap(r, 430, 60000), car = r.robot!;
+      if (car.odo < 20) return ['De auto rijdt bijna niet. Staan de motorblokken in Steeds?', 'The car hardly moves. Are the motor blocks in Forever?'];
+      if (worst > 6 || car.bumps) return ['De auto raakt de lijn kwijt in een hoek. Onthoudt hij met links aan welke kant de lijn lag, en draait hij hard die kant op als beide lijnvolgers wit zien?', 'The car loses the line in a corner. Does it remember with left on which side the line was, and does it turn hard that way when both line sensors see white?'];
+      if (car.odo < 430) return ['De auto blijft op de lijn, maar komt geen heel rondje ver. Rijdt hij snel genoeg?', 'The car stays on the line, but does not get a whole lap. Does it drive fast enough?'];
       return null;
     },
   },
@@ -224,6 +307,7 @@ export interface RobotWorldDef { key: string; name: [string, string]; world: Wor
 export const ROBOT_WORLDS: RobotWorldDef[] = [
   { key: 'kamer', name: ['Lege kamer', 'Empty room'], world: { w: 200, h: 140, walls: room(200, 140), start: { x: 60, y: 40, h: 0 } } },
   { key: 'lijn', name: ['Lijnparcours', 'Line track'], world: { w: 200, h: 140, walls: room(200, 140), line: LINE_TRACK, start: { x: 170, y: 70, h: 90 } } },
+  { key: 'hoeken', name: ['Lijn met hoeken', 'Line with corners'], world: { w: 200, h: 140, walls: room(200, 140), line: CORNER_TRACK, start: { x: 170, y: 70, h: 90 } } },
   { key: 'doolhof', name: ['Doolhof', 'Maze'], world: ROBOT_LESSONS.find((l) => l.slug === 'uit-het-doolhof')!.world! },
   { key: 'garage', name: ['Garage', 'Garage'], world: { w: 160, h: 60, walls: room(160, 60, [{ x1: 20, y1: 16, x2: 62, y2: 16 }, { x1: 20, y1: 44, x2: 62, y2: 44 }, { x1: 20, y1: 16, x2: 20, y2: 44 }]), flag: { x: 40, y: 30, r: 8 }, start: { x: 110, y: 30, h: 0 } } },
   { key: 'blokken', name: ['Kamer met blokken', 'Room with blocks'], world: { w: 200, h: 140, walls: room(200, 140, [...box(60, 30, 16, 16), ...box(130, 80, 20, 14), ...box(40, 95, 14, 20)]), start: { x: 100, y: 70, h: 0 } } },

@@ -3,7 +3,7 @@
  * In het laatste hoofdstuk maakt het bordje een eigen webpagina in je thuis-wifi: je telefoon ziet de metingen en drukt op knoppen.
  * Er gaat niets naar een clouddienst. Geen van deze lessen is al met een echte ESP32 nagebouwd; dat staat ook in de les.
  */
-import type { Expr, Kit, Program, Runner, Stmt } from '../code-core';
+import { averageMa, pair, type Expr, type Kit, type Program, type Runner, type Stmt } from '../code-core';
 import type { CodeChapterDef, CodeLessonDef } from './code-lessen';
 
 type W = [string, string];
@@ -17,19 +17,21 @@ const v = (n: string): Expr => ({ k: 'var', n });
 const is = (a: Expr, b: number): Expr => ({ k: 'vergelijk', op: '=', a, b: num(b) });
 const less = (a: Expr, b: number): Expr => ({ k: 'vergelijk', op: '<', a, b: num(b) });
 const light: Expr = { k: 'sensor', s: 'pin0' };
+const send = (e: Expr): Stmt => ({ k: 'stuur', e });
+const sleep = (ms: number): Stmt => ({ k: 'slaap', ms });
 const lv = (bl: W, bs: W, ml: W, ms: W) => ({ bouwer: { learn: bl, snap: bs }, maker: { learn: ml, snap: ms } });
 
 export const ESP32_NOTE: W = ['Let op: deze les is nog niet met een echte ESP32 nagebouwd. De code is MicroPython voor de ESP32-C3 DevKit van Espressif, die je met Thonny of met de knop Zet op mijn bordje op je ESP32 zet.', 'Note: this lesson has not yet been built with a real ESP32. The code is MicroPython for the Espressif ESP32-C3 DevKit, which you put on your ESP32 with Thonny or with the button Put it on my board.'];
 
 export const ESP32_CHAPTERS: CodeChapterDef[] = [
-  { key: 'kennen', title: ['De ESP32 leren kennen', 'Get to know the ESP32'], sub: ['Je eerste programma, een lampje en een knop', 'Your first program, a light and a button'] },
-  { key: 'meten', title: ['Meten', 'Measuring'], sub: ['Licht meten met de lichtsensor', 'Measure light with the light sensor'] },
+  { key: 'kennen', title: ['De ESP32 leren kennen', 'Get to know the ESP32'], sub: ['Een lampje, een knop en een bericht zonder draad', 'A light, a button and a message without a wire'] },
+  { key: 'meten', title: ['Zuinig meten', 'Measuring on little power'], sub: ['Licht meten en tussendoor diep slapen', 'Measure light and sleep deeply in between'] },
   { key: 'slimhuis', title: ['Je huis echt slim', 'Make your home really smart'], sub: ['Een eigen webpagina in je thuis-wifi, op je telefoon', 'Your own web page on your home wifi, on your phone'] },
 ];
 
-const LAMP: Kit = { board: 'esp32', parts: [{ pin: 0, kind: 'lampje', gp: 5, color: 'rood' }] };
 const SWITCH: Kit = { board: 'esp32', parts: [{ pin: 0, kind: 'lampje', gp: 5, color: 'rood' }, { pin: 1, kind: 'knop', gp: 10, key: 'A' }] };
-const METER: Kit = { board: 'esp32', parts: [{ pin: 0, kind: 'ldr', gp: 3 }] };
+const RADIO: Kit = { ...SWITCH, radio: true };
+const SLEEPER: Kit = { board: 'esp32', power: true, parts: [{ pin: 0, kind: 'ldr', gp: 3 }, { pin: 1, kind: 'lampje', gp: 5, color: 'rood' }] };
 const REMOTE: Kit = { board: 'esp32', parts: [{ pin: 0, kind: 'lampje', gp: 5, color: 'rood' }], web: { a: ['Lamp aan', 'Light on'], b: ['Lamp uit', 'Light off'] } };
 const WEB_METER: Kit = { board: 'esp32', parts: [{ pin: 0, kind: 'ldr', gp: 3 }], web: {} };
 const SMART: Kit = { board: 'esp32', parts: [{ pin: 0, kind: 'ldr', gp: 3 }, { pin: 1, kind: 'lampje', gp: 5, color: 'rood' }], web: { a: ['Automatisch', 'Automatic'], b: ['Altijd uit', 'Always off'] } };
@@ -50,40 +52,13 @@ const WIFI_WHY: W = ['De naam en het wachtwoord van je wifi vul je pas in als je
 
 export const ESP32_LESSONS: CodeLessonDef[] = [
   {
-    slug: 'hallo-esp32', chapter: 'kennen', kit: LAMP, inputs: [],
-    title: ['Hallo ESP32', 'Hello ESP32'],
-    goal: ['Laat een rood lampje knipperen en zeg hallo in de shell: je eerste programma op de ESP32.', 'Make a red light blink and say hello in the shell: your first program on the ESP32.'],
-    what: ['De ESP32-C3 is een computertje van een paar euro met wifi erin. Het DevKit-bordje van Espressif heeft twee rijen pootjes die in je prikbord passen en een USB-aansluiting. Druk het over de middengleuf, met de USB-aansluiting naar buiten. Een draadje gaat van GPIO5 naar een rood lampje, en via een stroomrem van 220 naar GND.', 'The ESP32-C3 is a tiny computer costing a few euros with wifi built in. The Espressif DevKit board has two rows of pins that fit in your board and a USB socket. Press it across the centre gap, with the USB socket pointing outwards. A lead goes from GPIO5 to a red light, and through a 220 brake to GND.'],
-    learn: ['Elk pootje heeft een naam, zoals GPIO5. In je programma zeg je welk pootje aan of uit moet. De shell is waar het bordje regels naar je computer schrijft.', 'Every pin has a name, such as GPIO5. In your program you say which pin should go on or off. The shell is where the board writes lines to your computer.'],
-    steps: [
-      { text: ['Op het prikbord: een draadje van GPIO5 naar een lege strip. Zet daar het rode lampje in met de lange poot, de korte poot in de strip ernaast. Van die strip een stroomrem van 220 naar de min-rij. Een draadje van GND naar de min-rij.', 'On the board: a lead from GPIO5 to an empty strip. Put the red light there with its long leg, the short leg in the strip next to it. From that strip a 220 brake to the minus rail. A lead from GND to the minus rail.'], why: LED_WHY },
-      { text: ['Zet in Bij start: Schrijf tekst in de shell HALLO.', 'Put in On start: Write text in the shell HELLO.'], why: ['Zo zie je dat je programma begonnen is, ook als er iets mis is met het lampje.', 'That way you see that your program has started, even if something is wrong with the light.'] },
-      { text: ['Zet in Steeds: Zet lampje rood aan, Wacht 500 ms, Zet lampje rood uit, Wacht 500 ms.', 'Put in Forever: Switch red light on, Wait 500 ms, Switch red light off, Wait 500 ms.'], why: ['Zonder Wacht gaat het lampje zo snel aan en uit dat je niets ziet.', 'Without Wait the light goes on and off so fast that you see nothing.'] },
-    ],
-    snap: ['Bij start draait één keer, Steeds daarna steeds opnieuw. Eén keer aan en uit duurt een seconde, dus het lampje knippert één keer per seconde.', 'On start runs once, Forever runs again and again after that. One on and off takes one second, so the light blinks once per second.'],
-    challenge: ['Laat het lampje kort aan en lang uit gaan, zoals een vuurtoren.', 'Make the light go on briefly and off for a long time, like a lighthouse.'],
-    real: ['Het rode lampje op je prikbord knippert, en in de shell staat HALLO.', 'The red light on your board blinks, and the shell says HELLO.'],
-    levels: lv(
-      ['Een uitgang van de ESP32 is 0 of 1: 0 volt of 3,3 volt.', 'An output of the ESP32 is 0 or 1: 0 volts or 3.3 volts.'],
-      ['Pin(5, Pin.OUT) maakt van GPIO5 een uitgang. value(1) zet er 3,3 volt op. De ESP32 werkt net als de Pico op 3,3 volt, dus dezelfde stroomrem van 220 past.', 'Pin(5, Pin.OUT) makes GPIO5 an output. value(1) puts 3.3 volts on it. Like the Pico, the ESP32 works on 3.3 volts, so the same 220 brake fits.'],
-      ['GPIO als digitale uitgang met MicroPython op de ESP32-C3 (RISC-V, 160 MHz, wifi en bluetooth LE).', 'GPIO as a digital output with MicroPython on the ESP32-C3 (RISC-V, 160 MHz, wifi and Bluetooth LE).'],
-      ['Vermijd GPIO2, 8 en 9: die bepalen bij het opstarten hoe de chip start, en GPIO8 stuurt op de DevKit het RGB-lampje. GPIO20 en 21 zijn de seriële verbinding met je computer. GPIO5 is veilig.', 'Avoid GPIO2, 8 and 9: they decide at boot how the chip starts, and GPIO8 drives the RGB light on the DevKit. GPIO20 and 21 are the serial connection to your computer. GPIO5 is safe.'],
-    ),
-    solution: P({ start: [{ k: 'tekst', t: 'HALLO' }], steeds: [on(0), wait(500), off(0), wait(500)] }),
-    check: (fresh) => {
-      const r = fresh(), n = blinks(r, 0, 4000);
-      if (!r.board.shell.length) return ['In de shell staat nog niets. Zet bij start het blok Schrijf tekst in de shell.', 'There is nothing in the shell yet. Put the block Write text in the shell in On start.'];
-      if (n === 0) return ['Het lampje gaat niet aan en weer uit. Staan er in Steeds een blok aan én een blok uit, met een Wacht ertussen?', 'The light does not go on and off. Are there an on block and an off block in Forever, with a Wait in between?'];
-      return n >= 2 && n <= 12 ? null : ['Het lampje knippert ' + n + ' keer in 4 seconden. Gebruik Wacht 500 ms na aan en na uit.', 'The light blinks ' + n + ' times in 4 seconds. Use Wait 500 ms after on and after off.'];
-    },
-  },
-  {
     slug: 'schakelaar-esp32', chapter: 'kennen', kit: SWITCH, inputs: [],
     title: ['Aan, uit, aan', 'On, off, on'],
     goal: ['Druk één keer op de knop: het lampje gaat aan. Druk nog eens: het gaat uit. Zoals een lichtknop aan de muur.', 'Press the button once: the light goes on. Press again: it goes off. Like a light switch on the wall.'],
-    what: ['Het rode lampje blijft op GPIO5. Een knop gaat met één kant naar GPIO10 en met de andere kant naar 3V3. Het programma onthoudt of het lampje aan of uit staat.', 'The red light stays on GPIO5. A button goes with one side to GPIO10 and with the other side to 3V3. The program remembers whether the light is on or off.'],
-    learn: ['Een variabele onthoudt iets. Met 1 min de oude waarde wordt 0 een 1, en 1 een 0.', 'A variable remembers something. With 1 minus the old value, 0 becomes 1, and 1 becomes 0.'],
+    what: ['De ESP32-C3 is een computertje van een paar euro met wifi erin. Het DevKit-bordje van Espressif heeft twee rijen pootjes die in je prikbord passen en een USB-aansluiting. Elk pootje heeft een naam, zoals GPIO5. Een rood lampje gaat aan GPIO5, een knop aan GPIO10. Het programma onthoudt of het lampje aan of uit staat.', 'The ESP32-C3 is a tiny computer costing a few euros with wifi built in. The Espressif DevKit board has two rows of pins that fit in your board and a USB socket. Every pin has a name, such as GPIO5. A red light goes on GPIO5, a button on GPIO10. The program remembers whether the light is on or off.'],
+    learn: ['In je programma zeg je welk pootje aan of uit moet. Een variabele onthoudt iets: met 1 min de oude waarde wordt 0 een 1, en 1 een 0.', 'In your program you say which pin should go on or off. A variable remembers something: with 1 minus the old value, 0 becomes 1, and 1 becomes 0.'],
     steps: [
+      { text: ['Druk de ESP32 over de middengleuf van het prikbord, met de USB-aansluiting naar buiten. Een draadje van GPIO5 naar een lege strip; zet daar het rode lampje in met de lange poot, de korte in de strip ernaast. Van die strip een stroomrem van 220 naar de min-rij, en een draadje van GND naar de min-rij.', 'Press the ESP32 across the centre gap of the board, with the USB socket pointing outwards. A lead from GPIO5 to an empty strip; put the red light there with its long leg, the short one in the strip next to it. From that strip a 220 brake to the minus rail, and a lead from GND to the minus rail.'], why: LED_WHY },
       { text: ['Op het prikbord: de knop over de middengleuf. Een draadje van de ene kant naar GPIO10, en van de andere kant naar 3V3.', 'On the board: the button across the centre gap. A lead from one side to GPIO10, and from the other side to 3V3.'], why: ['Ingedrukt komt er 3,3 volt op GPIO10. Los trekt een stroomrem in de chip hem naar 0. Dat heet een pull-down.', 'Pressed, 3.3 volts reaches GPIO10. Released, a brake inside the chip pulls it to 0. That is called a pull-down.'] },
       { text: ['Zet in Bij start: Zet aan op 0. Zet in Bij knop A: Zet aan op een som. Kies bij de waarde reken, vul 1 in, kies het teken - en kies als tweede waarde de variabele aan. Er staat dan: Zet aan op 1 - aan.', 'Put in On start: Set on to 0. Put in On button A: Set on to a sum. For the value choose calculate, fill in 1, choose the sign - and choose the variable on as the second value. It then says: Set on to 1 - on.'], why: ['1 - 0 is 1, en 1 - 1 is 0: elke druk draait aan om. Bij knop A gebeurt één keer per druk, hoe lang je ook drukt.', '1 - 0 is 1, and 1 - 1 is 0: every press flips on. On button A happens once per press, however long you press.'] },
       { text: ['Zet in Steeds een Als … anders: aan is gelijk aan 1. Bij dan: Zet lampje rood aan. Bij anders: Zet lampje rood uit.', 'Put an If … else in Forever: on equals 1. Under then: Switch red light on. Under else: Switch red light off.'], why: ['De knop verandert alleen het geheugen. Steeds kijkt naar het geheugen en zet het lampje goed.', 'The button only changes the memory. Forever looks at the memory and sets the light right.'] },
@@ -95,7 +70,7 @@ export const ESP32_LESSONS: CodeLessonDef[] = [
       ['Een toggle wisselt bij elke druk tussen aan en uit.', 'A toggle switches between on and off at every press.'],
       ['Pin(10, Pin.IN, Pin.PULL_DOWN) maakt GPIO10 een ingang met een stroomrem naar 0 in de chip. In Python kijkt het bordje elke ronde of de knop nu ingedrukt is en daarnet niet: alleen dan draait hij het bit om.', 'Pin(10, Pin.IN, Pin.PULL_DOWN) makes GPIO10 an input with a brake to 0 inside the chip. In Python the board checks every round whether the button is pressed now and was not a moment ago: only then does it flip the bit.'],
       ['Flankdetectie en toestand in een variabele (een softwarematige T-flipflop).', 'Edge detection and state in a variable (a software T flip-flop).'],
-      ['Dit is de T-flipflop uit Computer bouwen, nu in software. Polling elke 20 ms ontdendert de knop genoeg; met Pin.irq reageer je sneller, maar dan ontdender je zelf met time.ticks_ms().', 'This is the T flip-flop from Build a computer, now in software. Polling every 20 ms debounces the button well enough; with Pin.irq you respond faster, but then you debounce yourself with time.ticks_ms().'],
+      ['Dit is de T-flipflop uit Computer bouwen, nu in software. Polling elke 20 ms ontdendert de knop genoeg; met Pin.irq reageer je sneller, maar dan ontdender je zelf met time.ticks_ms(). Vermijd GPIO2, 8 en 9: die bepalen bij het opstarten hoe de chip start. GPIO5 en GPIO10 zijn veilig.', 'This is the T flip-flop from Build a computer, now in software. Polling every 20 ms debounces the button well enough; with Pin.irq you respond faster, but then you debounce yourself with time.ticks_ms(). Avoid GPIO2, 8 and 9: they decide at boot how the chip starts. GPIO5 and GPIO10 are safe.'],
     ),
     solution: P({ start: [set('aan', num(0))], knopA: [set('aan', { k: 'reken', op: '-', a: num(1), b: v('aan') })], steeds: [{ k: 'als', c: is(v('aan'), 1), dan: [on(0)], anders: [off(0)] }] }),
     check: (fresh) => {
@@ -111,34 +86,78 @@ export const ESP32_LESSONS: CodeLessonDef[] = [
     },
   },
   {
-    slug: 'lichtmeter-esp32', chapter: 'meten', kit: METER, inputs: [],
-    title: ['Licht meten', 'Measuring light'],
-    goal: ['Meet hoeveel licht er is en schrijf het elke halve seconde in de shell.', 'Measure how much light there is and write it in the shell every half second.'],
-    what: ['Een lichtsensor (LDR) en een stroomrem van 10k maken samen een spanningsdeler op GPIO3. GPIO3 kan meten: hij geeft een getal van 0 tot 1023.', 'A light sensor (LDR) and a 10k brake together make a voltage divider on GPIO3. GPIO3 can measure: it gives a number from 0 to 1023.'],
-    learn: ['Sommige pootjes meten een spanning in plaats van alleen 0 of 1. Op de ESP32-C3 zijn dat GPIO0 tot en met GPIO4.', 'Some pins measure a voltage instead of just 0 or 1. On the ESP32-C3 those are GPIO0 up to GPIO4.'],
+    slug: 'bericht-esp32', chapter: 'kennen', kit: RADIO, inputs: [],
+    title: ['Een bericht zonder draad', 'A message without a wire'],
+    goal: ['Druk op de knop van het ene bordje: op het andere bordje gaat het lampje een seconde aan. Een deurbel zonder draad, en zonder router.', 'Press the button on one board: on the other board the light comes on for a second. A doorbell without a wire, and without a router.'],
+    what: ['Je hebt twee ESP32’s, elk met een rood lampje en een knop, zoals bij Aan, uit, aan. Ze praten rechtstreeks met elkaar via radio, met ESP-NOW: zonder router en zonder wifi-wachtwoord. Op beide bordjes zet je hetzelfde programma. Op het scherm zie je naast jouw bordje ook het andere.', 'You have two ESP32s, each with a red light and a button, as in On, off, on. They talk to each other directly by radio, with ESP-NOW: without a router and without a wifi password. You put the same program on both boards. On the screen you see the other board next to yours.'],
+    learn: ['Een bericht is hier een getal dat het ene bordje uitzendt en het andere opvangt. Wat binnenkomt, staat in de variabele bericht.', 'A message here is a number that one board sends out and the other picks up. Whatever arrives is in the variable bericht.'],
     steps: [
-      { text: ['Op het prikbord: de lichtsensor van 3V3 naar een lege strip. Van die strip een draadje naar GPIO3 en een stroomrem van 10k naar de min-rij (GND).', 'On the board: the light sensor from 3V3 to an empty strip. From that strip a lead to GPIO3 and a 10k brake to the minus rail (GND).'], why: ['In het donker heeft de lichtsensor een grote weerstand en komt er weinig spanning op GPIO3. In het licht wordt hij klein en komt er meer.', 'In the dark the light sensor has a big resistance and little voltage reaches GPIO3. In the light it gets small and more arrives.'] },
-      { text: ['Zet in Steeds: Schrijf getal in de shell met sensor lichtsensor, en Wacht 500 ms.', 'Put in Forever: Write number in the shell with sensor light sensor, and Wait 500 ms.'], why: ['Zonder Wacht schrijft het bordje vijftig regels per seconde. Dat is niet te lezen.', 'Without Wait the board writes fifty lines a second. You cannot read that.'] },
+      { text: ['Bouw op het tweede bordje hetzelfde als op het eerste: het rode lampje op GPIO5 en de knop op GPIO10.', 'Build the same on the second board as on the first: the red light on GPIO5 and the button on GPIO10.'], why: ['Beide bordjes krijgen hetzelfde programma, dus ze hebben ook dezelfde onderdelen nodig. Zo kan elk bordje zenden én ontvangen.', 'Both boards get the same program, so they also need the same parts. That way each board can send and receive.'] },
+      { text: ['Zet in Bij knop A: Stuur naar het andere bordje, met het getal 1.', 'Put in On button A: Send to the other board, with the number 1.'], why: ['Het bordje zendt het getal via zijn antenne uit, naar iedereen in de buurt. Elk bordje met hetzelfde programma vangt het op.', 'The board sends the number out through its antenna, to everyone nearby. Every board with the same program picks it up.'] },
+      { text: ['Zet in Steeds een Als … anders: bericht is gelijk aan 1. Bij dan: Zet lampje rood aan, Wacht 1000 ms, Zet lampje rood uit en Zet bericht op 0.', 'Put an If … else in Forever: bericht equals 1. Under then: Switch red light on, Wait 1000 ms, Switch red light off and Set bericht to 0.'], why: ['Komt er een 1 binnen, dan brandt het lampje een seconde. Daarna zet je bericht terug op 0, anders gaat het lampje steeds opnieuw aan.', 'When a 1 arrives, the light shines for a second. Then you set bericht back to 0, otherwise the light keeps coming on again.'] },
+      { text: ['Druk op Starten en houd de knop van jouw bordje kort in. Kijk naar het lampje op het andere bordje. Druk daarna op de knop van het andere bordje.', 'Press Start and briefly hold the button on your board. Watch the light on the other board. Then press the button on the other board.'], why: ['Het werkt twee kanten op, omdat beide bordjes hetzelfde programma hebben. Je eigen lampje gaat niet aan: een bordje hoort zijn eigen bericht niet.', 'It works both ways, because both boards have the same program. Your own light does not come on: a board does not hear its own message.'] },
     ],
-    snap: ['GPIO3 is een analoge ingang. Hij meet de spanning tussen de lichtsensor en de stroomrem en maakt daar een getal van. Hoe meer licht, hoe hoger het getal.', 'GPIO3 is an analog input. It measures the voltage between the light sensor and the brake and turns it into a number. The more light, the higher the number.'],
-    challenge: ['Schrijf DONKER in de shell als het getal onder de 300 komt, en anders LICHT.', 'Write DARK in the shell when the number drops below 300, and LIGHT otherwise.'],
-    real: ['In de shell verschijnt elke halve seconde een getal. Houd je hand boven de sensor: het getal zakt.', 'A number appears in the shell every half second. Hold your hand over the sensor: the number drops.'],
+    snap: ['Het ene bordje zendt een kort radiobericht, het andere vangt het op en doet er iets mee. Er zit geen router tussen en geen internet: ESP-NOW gaat rechtstreeks van bordje naar bordje, binnenshuis een kamer of wat ver. Zo werkt ook een draadloze deurbel: een knopje dat een kort signaal uitzendt, en een bel die luistert.', 'One board sends a short radio message, the other picks it up and does something with it. There is no router in between and no internet: ESP-NOW goes straight from board to board, indoors a few rooms far. A wireless doorbell works the same way: a button that sends out a short signal, and a bell that listens.'],
+    challenge: ['Laat het andere bordje terugsturen dat het bericht is aangekomen: stuur een 2 terug, en laat het lampje van de afzender bij een 2 kort knipperen.', 'Make the other board send back that the message arrived: send a 2 back, and make the sender’s light blink briefly at a 2.'],
+    real: ['Zet het programma op beide bordjes. Geef het tweede bordje stroom met een tweede USB-kabel of een powerbank, en leg het in een andere kamer. Druk op de knop van het ene bordje: het lampje van het andere brandt een seconde.', 'Put the program on both boards. Power the second board with a second USB cable or a power bank, and put it in another room. Press the button on one board: the light on the other shines for a second.'],
     levels: lv(
-      ['Een analoge ingang (ADC) maakt van een spanning een getal.', 'An analog input (ADC) turns a voltage into a number.'],
-      ['ADC(Pin(3)) meet de spanning op GPIO3. Met atten=ADC.ATTN_11DB meet hij tot ongeveer 2,5 volt; komt er meer op, dan blijft het getal op het hoogste staan. read_u16() geeft 0 tot 65535; gedeeld door 64 wordt dat 0 tot 1023, net als op de Pico.', 'ADC(Pin(3)) measures the voltage on GPIO3. With atten=ADC.ATTN_11DB it measures up to about 2.5 volts; if more arrives, the number stays at the top. read_u16() gives 0 to 65535; divided by 64 that becomes 0 to 1023, just like on the Pico.'],
-      ['Spanningsdeler met een LDR op de 12-bits SAR-ADC van de ESP32-C3.', 'Voltage divider with an LDR on the 12-bit SAR ADC of the ESP32-C3.'],
-      ['De ADC van de ESP32 is niet helemaal lineair aan de randen; voor een lichtmeting maakt dat niet uit. Gebruik ADC1 (GPIO0 tot 4): ADC2 werkt niet betrouwbaar zolang de wifi aan staat.', 'The ESP32 ADC is not quite linear at the edges; for a light reading that does not matter. Use ADC1 (GPIO0 to 4): ADC2 does not work reliably while wifi is on.'],
+      ['ESP-NOW: korte berichten via radio, rechtstreeks tussen ESP32’s, zonder router.', 'ESP-NOW: short radio messages directly between ESP32s, without a router.'],
+      ['ESP-NOW gebruikt dezelfde radio als wifi, maar maakt geen verbinding met een router. Elk bordje heeft een eigen nummer van zes bytes (MAC-adres). Stuur je naar het nummer met alleen maar FF, dan krijgt iedereen in de buurt het bericht. Een bericht mag tot 250 bytes lang zijn; hier is het één getal als tekst.', 'ESP-NOW uses the same radio as wifi, but does not connect to a router. Every board has its own number of six bytes (MAC address). If you send to the number made of only FF, everyone nearby gets the message. A message may be up to 250 bytes long; here it is one number as text.'],
+      ['Losse pakketten zonder vaste verbinding met espnow.ESPNow() in MicroPython: add_peer(), send() en een recv() die niet wacht.', 'Single packets without a fixed connection with espnow.ESPNow() in MicroPython: add_peer(), send() and a recv() that does not wait.'],
+      ['espnow.ESPNow() zet ESP-NOW aan op de wifi-chip, die als gewoon apparaat in een netwerk (station) werkt. send(peer, data) zendt één pakket; bij een gewoon adres krijg je een bevestiging van de ontvanger, bij het adres voor iedereen niet. recv(0) wacht niet, zodat de lus vrij blijft voor de knop. Een pakket kan verloren gaan: wil je zekerheid, laat de ontvanger dan een bevestiging terugsturen en zend opnieuw als die niet komt.', 'espnow.ESPNow() switches on ESP-NOW on the wifi chip working as an ordinary device on a network (station). send(peer, data) sends one packet; to an ordinary address you get an acknowledgement from the receiver, to the everyone address you do not. recv(0) does not wait, so the loop stays free for the button. A packet can get lost: if you want certainty, have the receiver send back an acknowledgement and send again if it does not come.'],
     ),
-    solution: P({ steeds: [{ k: 'toongetal', e: light }, wait(500)] }),
+    solution: P({ knopA: [send(num(1))], steeds: [{ k: 'als', c: is(v('bericht'), 1), dan: [on(0), wait(1000), off(0), set('bericht', num(0))], anders: [] }] }),
+    check: (fresh) => {
+      const a = fresh(), b = fresh();
+      pair(a, b);
+      const both = (ms: number) => { for (let t = 0; t < ms; t += 10) { a.advance(10); b.advance(10); } };
+      both(200);
+      if (a.board.out[0] || b.board.out[0]) return ['Een lampje brandt al voordat iemand drukt. Zet het lampje alleen aan als bericht gelijk is aan 1.', 'A light is on before anyone presses. Only switch the light on when bericht equals 1.'];
+      a.hold('A', true); both(60); a.hold('A', false); both(200);
+      if (a.board.out[0]) return ['Het lampje op jouw eigen bordje gaat aan. Alleen het bordje dat het bericht krijgt, hoort te reageren. Zet het lampje aan in Steeds, als bericht gelijk is aan 1.', 'The light on your own board comes on. Only the board that gets the message should respond. Switch the light on in Forever, when bericht equals 1.'];
+      if (!b.board.out[0]) return ['Ik druk op de knop van jouw bordje, maar het lampje op het andere bordje gaat niet aan. Stuur je bij knop A een 1, en zet Steeds het lampje aan als bericht gelijk is aan 1?', 'I press the button on your board, but the light on the other board does not come on. Do you send a 1 on button A, and does Forever switch the light on when bericht equals 1?'];
+      both(1500);
+      let lit = false;
+      for (let t = 0; t < 1000; t += 10) { both(10); if (b.board.out[0]) lit = true; }
+      if (lit) return ['Het lampje op het andere bordje blijft steeds aangaan. Zet bericht terug op 0 nadat je het lampje hebt uitgezet.', 'The light on the other board keeps coming on. Set bericht back to 0 after you switch the light off.'];
+      b.hold('A', true); both(60); b.hold('A', false); both(200);
+      return a.board.out[0] ? null : ['Het werkt maar één kant op. Staat bij beide bordjes hetzelfde programma?', 'It only works one way. Do both boards have the same program?'];
+    },
+  },
+  {
+    slug: 'zuinig-meten-esp32', chapter: 'meten', kit: SLEEPER, inputs: [],
+    title: ['Meten en weer slapen', 'Measure, then sleep'],
+    goal: ['Meet elke tien seconden hoeveel licht er is, en laat de ESP32 daartussen diep slapen. Zo gaat hij op een batterij maanden mee in plaats van dagen.', 'Measure how much light there is every ten seconds, and let the ESP32 sleep deeply in between. That way it lasts months on a battery instead of days.'],
+    what: ['Een lichtsensor (LDR) en een stroomrem van 10k maken samen een spanningsdeler op GPIO3: de spanning daar verandert met het licht. GPIO3 kan die spanning meten en maakt er een getal van 0 tot 1023 van. Het rode lampje op GPIO5 brandt kort bij elke meting. Daarna slaapt het bordje diep: bijna alles staat uit en het gebruikt bijna geen stroom.', 'A light sensor (LDR) and a 10k brake together make a voltage divider on GPIO3: the voltage there changes with the light. GPIO3 can measure that voltage and turns it into a number from 0 to 1023. The red light on GPIO5 shines briefly at every measurement. Then the board sleeps deeply: almost everything is off and it uses almost no current.'],
+    learn: ['Na diep slapen begint het programma opnieuw bij Bij start, en is het alles vergeten. Daarom staat alles in Bij start: meten, laten zien en weer gaan slapen.', 'After deep sleep the program starts again at On start, and it has forgotten everything. That is why everything is in On start: measure, show and go back to sleep.'],
+    steps: [
+      { text: ['Op het prikbord: de lichtsensor van 3V3 naar een lege strip. Van die strip een draadje naar GPIO3 en een stroomrem van 10k naar de min-rij (GND). Laat het rode lampje op GPIO5 zitten.', 'On the board: the light sensor from 3V3 to an empty strip. From that strip a lead to GPIO3 and a 10k brake to the minus rail (GND). Leave the red light on GPIO5.'], why: ['In het donker heeft de lichtsensor een grote weerstand en komt er weinig spanning op GPIO3. In het licht wordt hij klein en komt er meer. Op de ESP32-C3 kunnen GPIO0 tot en met GPIO4 zo meten.', 'In the dark the light sensor has a big resistance and little voltage reaches GPIO3. In the light it gets small and more arrives. On the ESP32-C3, GPIO0 up to GPIO4 can measure like this.'] },
+      { text: ['Zet in Bij start: Zet lampje rood aan, en Schrijf getal in de shell met sensor lichtsensor.', 'Put in On start: Switch red light on, and Write number in the shell with sensor light sensor.'], why: ['Zodra het bordje wakker wordt, meet het. De shell is waar het bordje regels naar je computer schrijft. Het lampje laat zien dat het wakker is.', 'As soon as the board wakes up, it measures. The shell is where the board writes lines to your computer. The light shows that it is awake.'] },
+      { text: ['Zet eronder Wacht 200 ms, en dan Slaap zuinig 10000 ms.', 'Below that put Wait 200 ms, and then Sleep 10000 ms.'], why: ['In diepe slaap gaat het lampje uit en gebruikt de chip zo’n 10 microampère (een honderdduizendste ampère). Na tien seconden wekt een klein klokje hem en begint Bij start opnieuw.', 'In deep sleep the light goes off and the chip uses about 10 microamperes (a hundred-thousandth of an ampere). After ten seconds a small clock wakes it and On start begins again.'] },
+      { text: ['Druk op Starten. Kijk naar het lampje, de shell en de gemiddelde stroom onder het bordje.', 'Press Start. Watch the light, the shell and the average current under the board.'], why: ['Wakker gebruikt de ESP32 zo’n 25 milliampère, slapend bijna niets. Omdat hij bijna altijd slaapt, zakt het gemiddelde naar ongeveer een halve milliampère.', 'Awake the ESP32 uses about 25 milliamperes, asleep almost nothing. Because it is almost always asleep, the average drops to about half a milliampere.'] },
+    ],
+    snap: ['Het bordje is maar heel even wakker: 0,2 van elke 10,2 seconden. Wakker kost zo’n 25 milliampère, slapen bijna niets, dus gemiddeld is het een halve milliampère. Een batterij van 2000 milliampère-uur gaat dan zo’n 4000 uur mee, ruim vijf maanden. Zonder slapen was hij na drie dagen leeg.', 'The board is awake only very briefly: 0.2 of every 10.2 seconds. Being awake costs about 25 milliamperes, sleeping almost nothing, so on average it is half a milliampere. A 2000 milliampere-hour battery then lasts about 4000 hours, more than five months. Without sleeping it would be flat after three days.'],
+    challenge: ['Slaap een minuut als het licht is, en tien seconden als het donker is. Hoeveel zakt de gemiddelde stroom?', 'Sleep for a minute when it is light, and ten seconds when it is dark. How far does the average current drop?'],
+    real: ['In Thonny zie je het eerste getal. Daarna slaapt het bordje en valt de USB-verbinding weg, dus in de shell komt niets meer bij. Het rode lampje brandt wel elke tien seconden even: dan is hij wakker en meet hij.', 'In Thonny you see the first number. Then the board sleeps and the USB connection drops, so nothing more appears in the shell. The red light does shine briefly every ten seconds: then it is awake and measuring.'],
+    levels: lv(
+      ['Diepe slaap (deep sleep) met wekken door een klokje, en de gemiddelde stroom.', 'Deep sleep with waking by a small clock, and the average current.'],
+      ['deepsleep(10000) zet de processor, de radio en het werkgeheugen uit; alleen een klein klokje met een eigen stukje geheugen loopt door. Na 10 seconden start de chip opnieuw op, alsof je hem net aanzette. Gemiddelde stroom = (25 × 0,2 + 0,01 × 10) ÷ 10,2 ≈ 0,5 milliampère.', 'deepsleep(10000) switches off the processor, the radio and the working memory; only a small clock with its own bit of memory keeps running. After 10 seconds the chip starts up again, as if you just switched it on. Average current = (25 × 0.2 + 0.01 × 10) ÷ 10.2 ≈ 0.5 milliamperes.'],
+      ['Deep sleep op de ESP32-C3: wekken met de RTC-timer, een herstart bij elk wekken, en wat een DevKit zelf verbruikt.', 'Deep sleep on the ESP32-C3: waking with the RTC timer, a restart at every wake, and what a DevKit uses itself.'],
+      ['Na deepsleep() volgt een herstart: machine.reset_cause() geeft dan machine.DEEPSLEEP_RESET. Waarden die je wilt houden, zet je in machine.RTC().memory(). MicroPython opstarten kost zelf ook een paar honderd milliseconden wakker. Op een DevKit verbruiken de spanningsregelaar en het aan-lampje in slaap nog een paar milliampère; voor maanden op een batterij kies je een bordje dat daarvoor gemaakt is.', 'After deepsleep() comes a restart: machine.reset_cause() then returns machine.DEEPSLEEP_RESET. Values you want to keep go in machine.RTC().memory(). Starting MicroPython itself also costs a few hundred milliseconds awake. On a DevKit the voltage regulator and the power light still use a few milliamperes while asleep; for months on a battery you choose a board made for that.'],
+    ),
+    solution: P({ start: [on(1), { k: 'toongetal', e: light }, wait(200), sleep(10000)] }),
     check: (fresh) => {
       const r = fresh();
-      r.set('pin0', 700); r.advance(1100);
-      const first = r.board.shell.length;
-      if (!first) return ['In de shell staat niets. Schrijf je de sensor lichtsensor in de shell?', 'There is nothing in the shell. Do you write the light sensor in the shell?'];
-      if (first > 6) return ['Het bordje schrijft te veel regels: ' + first + ' in een seconde. Zet Wacht 500 ms in Steeds.', 'The board writes too many lines: ' + first + ' in one second. Put Wait 500 ms in Forever.'];
-      if (!r.board.shell.includes('700')) return ['Ik zet het licht op 700, maar dat getal staat niet in de shell.', 'I set the light to 700, but that number is not in the shell.'];
-      r.set('pin0', 150); r.advance(1100);
-      return r.board.shell.includes('150') ? null : ['Als het donker wordt (150), verandert het getal in de shell niet. Meet je steeds opnieuw in Steeds?', 'When it gets dark (150), the number in the shell does not change. Do you measure again and again in Forever?'];
+      r.set('pin0', 700); r.advance(600);
+      if (!r.board.shell.includes('700')) return r.board.shell.length ? ['In de shell staat wel iets, maar niet de lichtmeting: ik zet het licht op 700. Schrijf je de sensor lichtsensor in de shell?', 'There is something in the shell, but not the light reading: I set the light to 700. Do you write the light sensor in the shell?'] : ['In de shell staat nog niets. Zet in Bij start: Schrijf getal in de shell met sensor lichtsensor.', 'There is nothing in the shell yet. Put in On start: Write number in the shell with sensor light sensor.'];
+      r.set('pin0', 150);
+      const n = blinks(r, 1, 30000);
+      if (!r.board.shell.includes('150')) return ['Na de eerste meting komt er geen nieuwe bij. Zet Slaap zuinig onderaan Bij start: na het slapen begint Bij start opnieuw en meet het bordje weer.', 'After the first reading no new one appears. Put Sleep at the bottom of On start: after sleeping On start begins again and the board measures again.'];
+      if (!r.board.sleepMs) return ['Het bordje meet wel, maar slaapt nooit. Gebruik Slaap zuinig 10000 ms in plaats van Wacht.', 'The board measures, but never sleeps. Use Sleep 10000 ms instead of Wait.'];
+      const ma = averageMa(r.board);
+      if (ma > 2) return ['Het bordje is te lang wakker: gemiddeld ' + ma.toFixed(1).replace('.', ',') + ' milliampère. Wacht korter voordat het gaat slapen, of slaap langer.', 'The board is awake for too long: on average ' + ma.toFixed(1) + ' milliamperes. Wait less before it goes to sleep, or sleep longer.'];
+      if (n < 2) return ['Het lampje brandt niet bij elke meting. Zet lampje rood aan in Bij start, vóór het slapen.', 'The light does not shine at every reading. Switch the red light on in On start, before sleeping.'];
+      return null;
     },
   },
   {
@@ -180,7 +199,7 @@ export const ESP32_LESSONS: CodeLessonDef[] = [
     what: ['De lichtsensor zit weer op GPIO3. Alles wat je in een variabele bewaart, laat de webpagina zien. De pagina ververst zichzelf elke vijf seconden.', 'The light sensor is back on GPIO3. Everything you keep in a variable, the web page shows. The page refreshes itself every five seconds.'],
     learn: ['Meten en laten zien zijn twee aparte dingen. Steeds meet en bewaart, de webpagina laat het bewaarde zien.', 'Measuring and showing are two separate things. Forever measures and stores, the web page shows what was stored.'],
     steps: [
-      { text: ['Zet de lichtsensor met de stroomrem van 10k terug op GPIO3, zoals in Licht meten.', 'Put the light sensor with the 10k brake back on GPIO3, as in Measuring light.'], why: ['Dezelfde spanningsdeler als eerst: meer licht geeft een hoger getal.', 'The same voltage divider as before: more light gives a higher number.'] },
+      { text: ['Zet de lichtsensor met de stroomrem van 10k terug op GPIO3, zoals in Meten en weer slapen.', 'Put the light sensor with the 10k brake back on GPIO3, as in Measure, then sleep.'], why: ['Dezelfde spanningsdeler als eerst: meer licht geeft een hoger getal.', 'The same voltage divider as before: more light gives a higher number.'] },
       { text: ['Zet in Steeds: Zet licht op sensor lichtsensor, en Wacht 500 ms.', 'Put in Forever: Set light to sensor light sensor, and Wait 500 ms.'], why: ['De variabele licht staat op de pagina. Elke halve seconde komt er een nieuwe meting in.', 'The variable light is shown on the page. Every half second a new reading goes in.'] },
       { text: ['Druk op Starten en schuif de lichtsensor. Kijk op de telefoon hoe licht meeloopt.', 'Press Start and slide the light sensor. Watch light follow along on the phone.'], why: WIFI_WHY },
     ],

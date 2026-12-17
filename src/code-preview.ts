@@ -74,6 +74,8 @@ function kitPreview(L: CodeLessonDef): string {
     else if (inp === 'temperatuur') for (const v of [18, 30]) { r.set('temperatuur', v); r.advance(1200); snap(); }
   }
   if (L.kit!.web) for (const k of ['A', 'B'] as const) { r.press(k); r.advance(800); snap(); }
+  /* Een bericht van het andere bordje, zoals een druk op zijn knop. */
+  if (L.kit!.radio) { r.receive(1); r.advance(300); snap(); r.advance(1200); snap(); }
   const seenKey = new Set<string>(), uniq = snaps.filter((s) => { const k = JSON.stringify(s); if (seenKey.has(k)) return false; seenKey.add(k); return true; }).slice(0, 6);
   return artFigure(CAPTION(), uniq.length > 1 ? turns(uniq.map((s) => kitFrame(L, s))) : kitFrame(L, uniq[0]), true);
 }

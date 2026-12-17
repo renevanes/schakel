@@ -34,6 +34,7 @@
 .ib svg { width: 18px; height: 18px; }
 .sub-label { display: block; margin-top: 6px; font-size: 13px; font-weight: 700; text-transform: uppercase; letter-spacing: .05em; opacity: .9; }
 .g-scherm { background: #7a3fb8; } .g-tijd { background: #0d5c75; } .g-keuze { background: #b5541c; } .g-geheugen { background: #2f7d3c; }
+.g-robot { background: #b8285c; } .g-pinnen { background: #8a6100; } .g-radio { background: #1d6fb8; }
 .blk-add { list-style: none; }
 .add { display: inline-flex; gap: 4px; align-items: center; border: 2px dashed var(--line); background: transparent; color: var(--ink); border-radius: 10px; padding: 6px 12px; font: inherit; font-weight: 700; cursor: pointer; min-height: 40px; }
 .blk .add { border-color: rgba(255,255,255,.6); color: #fff; }
