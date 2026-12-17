@@ -7,7 +7,7 @@ import { describe, expect, it } from 'vitest';
 import { existsSync, readFileSync, statSync } from 'fs';
 import { dirname, resolve, basename } from 'path';
 
-const LATER = ['pc-lessen', 'ai-lessen', 'ai-stap-lessen', 'ai-vak-lessen', 'ai-verdieping', 'pcbouw-lessen', 'netwerk-lessen', 'internet-lessen', 'beveiliging-lessen',
+const LATER = ['pc-lessen', 'ai-programmeren-lessen', 'ai-lessen', 'ai-stap-lessen', 'ai-vak-lessen', 'ai-verdieping', 'pcbouw-lessen', 'netwerk-lessen', 'internet-lessen', 'beveiliging-lessen',
   'beveiliging-vak-lessen', 'altijd-aan-lessen', 'apparaten-lessen', 'voeding-lessen', 'reken-lessen', 'verhaal-lessen', 'diep-lessen', 'vak-lessen', 'geschiedenis-lessen',
   'geschiedenis-wereld', 'toekomst-lessen', 'ideeen-lessen', 'software-lessen', 'pad-verhaal', 'pad-verhaal-apparaten', 'kijk-verdieping', 'kernpunten', 'denkpuzzels'];
 

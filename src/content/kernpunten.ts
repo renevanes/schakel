@@ -611,6 +611,36 @@ export const KERNPUNTEN: Record<string, Point[]> = {
     ["Gaat iets stuk, ga dan terug naar de laatste versie die werkte en kijk wat er daarna veranderde.", "If something breaks, go back to the last version that worked and look at what changed after it."],
     ["Met versiebeheer werken veel mensen tegelijk aan één programma.", "With version control many people work on one program at once."],
   ],
+  'prog-ai-hoe-een-ai-code-schrijft': [
+    ["Een AI schrijft code door steeds het stukje te kiezen dat het waarschijnlijkst volgt.", "An AI writes code by always picking the piece most likely to come next."],
+    ["Wat vaak voorkomt, is niet altijd wat jij bedoelt, zoals vanaf 50 tegenover boven 50.", "What is common is not always what you mean, such as from 50 versus above 50."],
+    ["Goede en foute code klinken even zeker, dus je leest en test hem altijd.", "Good and wrong code sound equally sure, so you always read and test it."],
+  ],
+  'prog-ai-de-ai-kent-je-project-niet': [
+    ["Een AI ziet alleen wat je hem geeft en vult de rest in met wat gebruikelijk is.", "An AI only sees what you give it and fills in the rest with what is usual."],
+    ["Laat de stukken zien die er al zijn, zodat hij geen tweede maakt.", "Show the pieces that already exist, so it does not make a second one."],
+    ["Afspraken in één bestand en voorbeelden met een uitkomst zeggen precies wat je wilt.", "Agreements in one file and examples with an outcome say exactly what you want."],
+  ],
+  'prog-ai-lezen-wat-de-ai-schreef': [
+    ["Code lezen is makkelijker dan code schrijven.", "Reading code is easier than writing it."],
+    ["Laat de AI elke regel uitleggen en vraag door bij woorden die je niet kent.", "Let the AI explain each line and keep asking about words you do not know."],
+    ["Waar de uitleg en de code verschillen, zit vaak een fout.", "Where the explanation and the code differ, there is often a bug."],
+  ],
+  'prog-ai-als-de-ai-iets-verzint': [
+    ["Een AI kan functies en pakketten verzinnen die logisch klinken.", "An AI can make up functions and packages that sound logical."],
+    ["Een AI leerde tot een bepaalde datum, dus zijn kennis kan verouderd zijn.", "An AI learned up to a certain date, so its knowledge can be out of date."],
+    ["In de handleiding kijk je of iets echt bestaat.", "In the documentation you check whether something really exists."],
+  ],
+  'prog-ai-een-ai-die-zelf-test': [
+    ["Schrijf eerst de voorbeelden op, dan weet de AI wanneer hij klaar is.", "Write down the examples first, then the AI knows when it is done."],
+    ["Een AI-assistent schrijft, test en herstelt in een rondje tot alles slaagt.", "An AI assistant writes, tests and fixes in a loop until everything passes."],
+    ["Kijk wat hij aan de tests verandert, en lees wat hij wil doen voordat je ja zegt.", "Look at what it changes in the tests, and read what it wants to do before you say yes."],
+  ],
+  'prog-ai-veilig-met-code-van-ai': [
+    ["Code die werkt, is nog niet altijd veilig.", "Code that works is not always safe."],
+    ["Wachtwoorden horen niet in de code, en invoer controleer je altijd eerst.", "Passwords do not belong in the code, and you always check input first."],
+    ["Een AI kan meezoeken naar onveilige plekken, maar jij blijft verantwoordelijk.", "An AI can help look for unsafe spots, but you remain responsible."],
+  ],
   'toekomst-de-grens-van-kleiner': [
     ["Een chip wordt laag voor laag met licht getekend.", "A chip is drawn layer by layer with light."],
     ["Voor de smalste lijnen is extreem ultraviolet licht nodig, uit machines van ASML in Veldhoven.", "The narrowest lines need extreme ultraviolet light, from machines made by ASML in Veldhoven."],
