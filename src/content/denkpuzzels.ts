@@ -400,6 +400,13 @@ export const DENKPUZZELS: Record<string, Denkpuzzel> = {
     hints: [['Alleen het laden gaat sneller.', 'Only the loading gets faster.'], ['12 ÷ 4, plus de zelftest en het zoeken.', '12 ÷ 4, plus the self-test and the search.']],
     uitwerking: ['Laden duurt 12 ÷ 4 = 3 seconden. Met 2 en 1 erbij is het 6 seconden. De zelftest en het zoeken worden niet sneller van een snellere schijf, dus het geheel wordt geen 4 keer zo snel.', 'Loading takes 12 ÷ 4 = 3 seconds. With 2 and 1 added it is 6 seconds. The self-test and the search do not get faster from a faster drive, so the whole does not become 4 times as fast.'],
   },
+  'samenstellen/11-3': {
+    titel: ['Een moe geworden accu', 'A tired battery'],
+    vraag: ['Een nieuwe laptopaccu bewaart 60 wattuur. Na drie jaar houdt hij nog 80 procent vast. Je laptop gebruikt gemiddeld 12 watt. Hoeveel uur doet hij het nu op een volle accu?', 'A new laptop battery stores 60 watt hours. After three years it still holds 80 percent. Your laptop uses 12 watts on average. How many hours does it run on a full battery now?'],
+    antwoord: 4, eenheid: ['uur', 'hours'],
+    hints: [['Hoeveel wattuur is 80 procent van 60?', 'How many watt hours is 80 percent of 60?'], ['Deel de wattuur door de watt.', 'Divide the watt hours by the watts.']],
+    uitwerking: ['80 procent van 60 is 48 wattuur, en 48 ÷ 12 = 4 uur. Nieuw was dat 60 ÷ 12 = 5 uur. Met een nieuwe accu heb je die 5 uur weer terug, en de rest van de laptop kan gewoon blijven.', '80 percent of 60 is 48 watt hours, and 48 ÷ 12 = 4 hours. New, that was 60 ÷ 12 = 5 hours. With a new battery you get those 5 hours back, and the rest of the laptop can simply stay.'],
+  },
 
   /* ---------- Netwerk en veiligheid ---------- */
   'netwerk/13-1': {

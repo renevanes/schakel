@@ -1761,6 +1761,26 @@ export const KERNPUNTEN: Record<string, Point[]> = {
     ["Op een andere computer maak je een opstart-stick, en daarvan installeer je het besturingssysteem.", "On another computer you make a boot stick, and from it you install the operating system."],
     ["Daarna haal je updates en drivers op, zodat videokaart, wifi en geluid werken.", "Then you fetch updates and drivers, so graphics, Wi-Fi and sound work."],
   ],
+  'pcb-een-oude-laptop-sneller': [
+    ["Een oude laptop is vaak traag omdat hij op de harde schijf of het volle werkgeheugen wacht.", "An old laptop is often slow because it waits for the hard disk or the full working memory."],
+    ["Een SSD in plaats van een harde schijf is de upgrade die het meest helpt.", "An SSD instead of a hard disk is the upgrade that helps most."],
+    ["Vastgesoldeerd werkgeheugen kun je niet uitbreiden: kijk eerst wat er past.", "Soldered working memory cannot be expanded: check first what fits."],
+  ],
+  'pcb-stof-en-koelpasta': [
+    ["Te heet geworden remt de processor zichzelf af, en dan hapert alles.", "Once it gets too hot the processor slows itself down, and then everything stutters."],
+    ["Stof tussen de vinnen houdt de lucht tegen; blaas het weg en houd de ventilator vast.", "Dust between the fins blocks the air; blow it out and hold the fan still."],
+    ["Uitgedroogde koelpasta vervang je door een dun laagje dat alleen de kuiltjes vult.", "Dried-out thermal paste is replaced by a thin layer that only fills the dents."],
+  ],
+  'pcb-een-nieuwe-accu': [
+    ["Na zo’n 500 tot 1000 keer laden houdt een accu nog maar 80 procent vast.", "After about 500 to 1000 charges a battery holds only 80 percent."],
+    ["Een nieuwe accu met hetzelfde typenummer laat een laptop weer jaren meegaan.", "A new battery with the same type number makes a laptop last for years again."],
+    ["Een opgezwollen accu prik je nooit door; je brengt hem met afgeplakte contacten naar het inleverpunt.", "You never pierce a swollen battery; you take it to the collection point with taped contacts."],
+  ],
+  'pcb-een-tweede-leven': [
+    ["In een apparaat zitten metalen uit mijnen, zoals koper, goud, lithium en kobalt.", "A device contains metals from mines, such as copper, gold, lithium and cobalt."],
+    ["Het meeste werk zit in het maken, dus langer gebruiken, repareren en doorgeven helpen het meest.", "Most of the work goes into making it, so using it longer, repairing and passing it on help most."],
+    ["Bij het recyclen wordt alles gemalen en gescheiden, en haalt een smelterij de metalen terug.", "In recycling everything is ground and separated, and a smelter gets the metals back."],
+  ],
   'verhaal-netwerk-reis-van-een-bericht': [
     ["Een bericht wordt een rij bits.", "A message becomes a row of bits."],
     ["De bits gaan in kleine pakketjes met een adres.", "The bits go into small packets with an address."],

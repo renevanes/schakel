@@ -21,3 +21,10 @@
 .pcb-slot i { display: block; width: 14px; height: 120px; border-radius: 3px; background: var(--line); }
 .pcb-slot.on i { background: #2f9e57; }
 .pcb-slot.on { border-color: var(--brand); }
+.pcb-koel svg { width: 100%; max-width: 360px; display: block; }
+.pcb-koel .buis { fill: var(--line); }
+.pcb-koel .koel { fill: #2f9e57; transition: width .3s; }
+.pcb-koel .heet { fill: #d9534f; transition: width .3s; }
+.pcb-koel .lbl { font-size: 11px; fill: var(--ink); opacity: .7; }
+.pcb-koel .val { font-size: 14px; font-weight: 700; fill: var(--ink); }
+@media (prefers-reduced-motion: reduce) { .pcb-koel .koel, .pcb-koel .heet { transition: none; } }
