@@ -2,17 +2,19 @@
 
 const escAttr = (s: string): string => s.replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;');
 
-/** Attributen voor een knop met uitlegvakje: een kopje en een korte uitleg. */
-export function tipAttrs(head: string, body: string): string {
-  return ' data-tip="' + escAttr(body) + '" data-tip-head="' + escAttr(head) + '" aria-expanded="false"';
+/** Attributen voor een knop met uitlegvakje: een kopje en een korte uitleg.
+ *  Met act doet een tik meteen wat de knop doet en staat de uitleg er even bij, zoals bij bladerknoppen. */
+export function tipAttrs(head: string, body: string, act = false): string {
+  return ' data-tip="' + escAttr(body) + '" data-tip-head="' + escAttr(head) + '"' + (act ? ' data-tip-act' : ' aria-expanded="false"');
 }
 
 let pop: HTMLDivElement | null = null;
 let owner: HTMLElement | null = null;
 let pinned = false;
+let fade: number | undefined;
 
 function hide(): void {
-  if (owner) owner.setAttribute('aria-expanded', 'false');
+  if (owner?.hasAttribute('aria-expanded')) owner.setAttribute('aria-expanded', 'false');
   pop?.remove();
   pop = null; owner = null; pinned = false;
 }
@@ -21,7 +23,7 @@ function show(el: HTMLElement, pin: boolean): void {
   if (owner === el) { pinned = pinned || pin; return; }
   hide();
   owner = el; pinned = pin;
-  el.setAttribute('aria-expanded', 'true');
+  if (el.hasAttribute('aria-expanded')) el.setAttribute('aria-expanded', 'true');
   pop = document.createElement('div');
   pop.className = 'tip-pop';
   pop.setAttribute('role', 'tooltip');
@@ -43,15 +45,21 @@ function show(el: HTMLElement, pin: boolean): void {
 /** Eén keer aanroepen: werkt daarna voor elke knop met data-tip. */
 export function wireTips(): void {
   const target = (e: Event): HTMLElement | null => (e.target instanceof Element ? e.target.closest<HTMLElement>('[data-tip]') : null);
+  const hover = matchMedia('(hover: hover)');
   document.addEventListener('click', (e) => {
     const el = target(e);
     if (!el) { if (pop && !(e.target instanceof Node && pop.contains(e.target))) hide(); return; }
+    if (el.hasAttribute('data-tip-act')) {
+      if (owner !== el) show(el, false);
+      window.clearTimeout(fade);
+      fade = window.setTimeout(() => { if (owner === el && !el.matches(':focus-visible') && !(hover.matches && el.matches(':hover'))) hide(); }, 2000);
+      return;
+    }
     e.preventDefault(); e.stopPropagation();
     /* Een link met uitleg: eerst de uitleg, bij de volgende tik (of als de uitleg al staat) gewoon de link volgen. */
     if (owner === el && el.matches('a[href]')) { hide(); location.href = (el as HTMLAnchorElement).href; return; }
     if (owner === el && pinned) hide(); else show(el, true);
   }, true);
-  const hover = matchMedia('(hover: hover)');
   document.addEventListener('mouseover', (e) => { const el = target(e); if (el && hover.matches) show(el, false); });
   document.addEventListener('mouseout', (e) => { const el = target(e); if (el && owner === el && !pinned && !(e.relatedTarget instanceof Node && el.contains(e.relatedTarget))) hide(); });
   document.addEventListener('focusin', (e) => { const el = target(e); if (el && el.matches(':focus-visible')) show(el, false); });

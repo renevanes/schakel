@@ -26,8 +26,8 @@ describe('Startvragen in beeld', () => {
     expect(START_QUESTIONS).toHaveLength(12);
     expect(new Set(START_QUESTIONS.map((q) => q.art)).size).toBe(12);
     const grid = startQuestions(content, true);
-    expect(html).toContain('id="sq-toggle"');
-    expect(grid).not.toContain('id="sq-toggle"');
+    expect(html).toContain('id="sq-next"');
+    expect(grid).not.toContain('id="sq-next"');
     const cards = (s: string) => s.match(/<a class="start-q [^]*?<\/a>/g) ?? [];
     const links = cards(html);
     expect(links).toHaveLength(12);
@@ -46,15 +46,23 @@ describe('Startvragen in beeld', () => {
     });
   });
 
-  it('toont op Start een carrousel met één vraag per dia, bediening en een stil balkje voor schermlezers', () => {
+  it('toont op Start een carrousel met één vraag per dia, twee pijlen en een stil balkje voor schermlezers', () => {
     expect(html).toMatch(/<section[^>]*id="vragen"[^>]*aria-roledescription="[^"]+"/);
     const slides = html.match(/<div class="sq-item" role="group" aria-roledescription="[^"]+" aria-label="[^"]+">/g) ?? [];
     expect(slides).toHaveLength(START_QUESTIONS.length);
     slides.forEach((slide, i) => expect(slide).toContain('aria-label="' + (i + 1) + t(' van ') + START_QUESTIONS.length + '"'));
     expect(html).toContain('<div class="sq-stage" id="sq-list" aria-live="off">');
     expect(html).toMatch(/<div class="sq-dots" aria-hidden="true">/);
-    for (const id of ['sq-toggle', 'sq-prev', 'sq-next']) expect(html).toMatch(new RegExp('<button type="button" aria-controls="sq-list" id="' + id + '"'));
-    expect(html.indexOf('id="sq-toggle"')).toBeLessThan(html.indexOf('id="sq-list"'));
+    /* René, 17 dec 2026: geen knoppen Vorige, Volgende of Pauze, maar een pijl terug en vooruit in de carrousel. */
+    expect(html).not.toMatch(/sq-toggle|sq-controls/);
+    const arrows = html.match(/<button type="button" class="sq-arrow"[^>]*>[^]*?<\/button>/g) ?? [];
+    expect(arrows).toHaveLength(2);
+    for (const arrow of arrows) {
+      expect(arrow).toMatch(/aria-controls="sq-list" aria-label="[^"]+" data-tip="[^"]+" data-tip-head="[^"]+" data-tip-act>/);
+      expect(arrow.replace(/<svg[^]*<\/svg>/, '')).toMatch(/>\s*<\/button>$/);
+    }
+    expect(html.indexOf('id="sq-prev"')).toBeLessThan(html.indexOf('id="sq-list"'));
+    expect(html.indexOf('id="sq-next"')).toBeGreaterThan(html.lastIndexOf('class="sq-item"'));
   });
 
   it('beweegt de carrousel alleen zonder voorkeur voor minder beweging', () => {

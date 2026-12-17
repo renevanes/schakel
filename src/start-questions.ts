@@ -5,9 +5,10 @@ import { lang, t } from './i18n';
 import { icon } from './icons';
 import { questionSeries } from './question-series';
 import { questionArt } from './start-art';
+import { tipAttrs } from './tips';
 
 /* Hoe lang een vraag in beeld blijft. Het balkje onder de carrousel loopt in dezelfde tijd vol. */
-const SHOW_MS = 7000;
+const SHOW_MS = 4000;
 
 export function startQuestions(content: Content, grid = false): string {
   const language = lang === 'en' ? 1 : 0;
@@ -25,20 +26,18 @@ export function startQuestions(content: Content, grid = false): string {
     `<div class="sq-item" role="group" aria-roledescription="${t('dia')}" aria-label="${i + 1}${t(' van ')}${cards.length}">${card}</div>`).join('');
   const dots = cards.map(() => '<i></i>').join('');
   return `<section class="stack" id="vragen" aria-labelledby="sq-title" aria-roledescription="${t('carrousel')}">
-    <div class="sq-head"><div class="sq-label"><h2 id="sq-title">${t('Begin met een vraag')}</h2>
+    <div class="sq-label"><h2 id="sq-title">${t('Begin met een vraag')}</h2>
       <span id="sq-count" aria-hidden="true"></span></div>
-      <div class="sq-controls">
-        <button type="button" aria-controls="sq-list" id="sq-toggle"></button>
-        <button type="button" aria-controls="sq-list" id="sq-prev">${icon('back')}${t('Vorige')}</button>
-        <button type="button" aria-controls="sq-list" id="sq-next">${t('Volgende')}${icon('next')}</button>
-      </div>
+    <div class="sq-frame">
+      <button type="button" class="sq-arrow" id="sq-prev" aria-controls="sq-list" aria-label="${t('Vorige vraag')}"${tipAttrs(t('Vorige vraag'), t('Toont de vraag hiervoor. Daarna wisselt de carrousel niet meer vanzelf.'), true)}>${icon('back')}</button>
+      <div class="sq-stage" id="sq-list" aria-live="off">${slides}</div>
+      <button type="button" class="sq-arrow" id="sq-next" aria-controls="sq-list" aria-label="${t('Volgende vraag')}"${tipAttrs(t('Volgende vraag'), t('Toont de volgende vraag. Daarna wisselt de carrousel niet meer vanzelf.'), true)}>${icon('next')}</button>
     </div>
-    <div class="sq-stage" id="sq-list" aria-live="off">${slides}</div>
     <div class="sq-dots" aria-hidden="true">${dots}</div></section>`;
 }
 
 // Onthoud een handmatige keuze bij terugkeer op Start.
-let lastQuestion = '', paused = false;
+let lastQuestion = '';
 
 export function wireQuestions(view: HTMLElement): void {
   const region = view.querySelector<HTMLElement>('#vragen')!;
@@ -47,10 +46,9 @@ export function wireQuestions(view: HTMLElement): void {
   const cards = slides.map((slide) => slide.querySelector('a')!);
   const dots = [...region.querySelectorAll<HTMLElement>('.sq-dots i')];
   const prev = region.querySelector<HTMLButtonElement>('#sq-prev')!, next = region.querySelector<HTMLButtonElement>('#sq-next')!;
-  const toggle = region.querySelector<HTMLButtonElement>('#sq-toggle')!;
   const count = region.querySelector<HTMLElement>('#sq-count')!;
   let current = Math.max(0, cards.findIndex((card) => card.hash === lastQuestion));
-  let hovered = false, inView = false, timer: number | undefined, left = SHOW_MS, since = 0;
+  let paused = false, hovered = false, inView = false, timer: number | undefined, left = SHOW_MS, since = 0;
   region.style.setProperty('--sq-time', SHOW_MS + 'ms');
   cards.forEach((card) => { card.onclick = () => { lastQuestion = card.hash; }; });
 
@@ -69,18 +67,18 @@ export function wireQuestions(view: HTMLElement): void {
   }
   function move(by: number) { show(current + by, by); }
   if (slides.length < 2) {
-    region.querySelector<HTMLElement>('.sq-controls')!.hidden = true;
+    prev.hidden = next.hidden = true;
     region.querySelector<HTMLElement>('.sq-dots')!.hidden = true;
     show(0);
     return;
   }
 
-  // Stil bij aanraken, focus, hover of minder beweging. Een balkje toont hoe lang de vraag nog blijft staan.
+  // Stil bij hover en bij minder beweging; aanraken, vegen, focus of een pijl zet hem stil tot je terugkomt op Start.
+  // Een balkje toont hoe lang de vraag nog blijft staan.
   function schedule() {
     window.clearTimeout(timer);
     if (since) { left -= performance.now() - since; since = 0; }
     const reduced = reducedMotion();
-    toggle.hidden = reduced;
     const auto = !paused && !reduced;
     region.classList.toggle('sq-auto', auto);
     stage.setAttribute('aria-live', auto ? 'off' : 'polite');
@@ -98,15 +96,9 @@ export function wireQuestions(view: HTMLElement): void {
     dots[current].classList.add('on');
     schedule();
   }
-  function showState() {
-    toggle.innerHTML = paused ? icon('play') + t('Speel af') : icon('pause') + t('Pauze');
-    toggle.setAttribute('aria-label', paused ? t('Speel af') + ' · ' + t('Vragen automatisch tonen') : t('Pauze') + ' · ' + t('Automatisch wisselen pauzeren'));
-    schedule();
-  }
   function pause() {
-    if (!paused) { paused = true; showState(); }
+    if (!paused) { paused = true; schedule(); }
   }
-  toggle.onclick = () => { paused = !paused; showState(); if (!paused) restart(); };
   prev.onclick = () => { pause(); move(-1); };
   next.onclick = () => { pause(); move(1); };
 
@@ -136,7 +128,7 @@ export function wireQuestions(view: HTMLElement): void {
     if (e.timeStamp - wheelAt > 600) move(e.deltaX > 0 ? 1 : -1);
     wheelAt = e.timeStamp;
   });
-  region.addEventListener('focusin', (e) => { if (e.target !== toggle || toggle.matches(':focus-visible')) pause(); });
+  region.addEventListener('focusin', pause);
   region.onpointerenter = (e) => { if (e.pointerType === 'mouse') { hovered = true; schedule(); } };
   region.onpointerleave = () => { hovered = false; schedule(); };
 
@@ -152,7 +144,6 @@ export function wireQuestions(view: HTMLElement): void {
   }, { threshold: .5 });
   visibility.observe(stage);
   show(current);
-  showState();
 
   const leave = new MutationObserver(() => {
     if (view.contains(stage)) return;
