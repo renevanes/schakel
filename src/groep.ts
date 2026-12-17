@@ -53,7 +53,7 @@ export function renderGroups(h: string): void {
 
 function renderNew(): void {
   view.innerHTML = '<a class="back" href="#groep">' + t('← Groepen') + '</a><section class="stack"><h1>' + t('Maak een groep') + '</h1><p class="lead">' + t('Geef de groep een naam en kies een route of losse lessen. Daarna krijg je een link en QR-code om te delen.') + '</p></section>' +
-    '<form class="card stack" id="gnew"><label class="field"><span>' + t('Naam van de groep') + '</span><input name="name" maxlength="40" required placeholder="' + t('Bijvoorbeeld: Codeclub woensdag') + '"></label>' +
+    '<form class="card stack g-form" id="gnew"><label class="field"><span>' + t('Naam van de groep') + '</span><input name="name" maxlength="40" required placeholder="' + t('Bijvoorbeeld: Codeclub woensdag') + '"></label>' +
     '<label class="field"><span>' + t('Wat gaat de groep doen?') + '</span><select name="route"><option value="">' + t('Losse lessen') + '</option>' +
       LEER_ROUTES.map((r) => '<option value="' + r.key + '">' + t('Route: ') + wd(r.title) + '</option>').join('') + '</select></label>' +
     '<label class="field" id="gmaat" hidden><span>' + t('Hoeveel van de route?') + '</span><select name="maat">' + MATEN.map((m) => '<option value="' + m + '">' + MAAT_NAMES[m] + '</option>').join('') + '</select></label>' +
@@ -95,7 +95,7 @@ function renderOwn(id: string): void {
   const g = gs().groups?.[id];
   if (!g) { location.replace('#groep'); return; }
   const def = defOf(id, g), invite = linkTo('groep-' + encodeGroup(def));
-  const members = Object.entries(g.members).sort((a, b) => (a[1].nick ?? a[0]).localeCompare(b[1].nick ?? b[0]));
+  const members = Object.entries(g.members).sort((a, b) => (def.route ? (a[1].nick || '\uffff').localeCompare(b[1].nick || '\uffff') : a[0].localeCompare(b[0])));
   const cell = (c: string) => c === '2' ? '<td class="g-built" title="' + t('Echt gebouwd') + '">★</td>' : c === '1' ? '<td class="g-done" title="' + t('Klaar') + '">✓</td>' : '<td class="g-none">·</td>';
   const lessonTable = () => '<div class="g-scroll"><table class="g-table"><thead><tr><th>' + t('Bijnaam') + '</th>' + g.lessons.map((s, i) => '<th title="' + esc(lessonInfo(s)?.title ?? s) + '">' + (i + 1) + '</th>').join('') + '<th>' + t('Klaar') + '</th><th>' + t('Bijgewerkt') + '</th><th></th></tr></thead><tbody>' +
     members.map(([nick, m]) => '<tr><th>' + esc(nick) + '</th>' + m.marks.split('').map(cell).join('') + '<td>' + standDone(m.marks) + '/' + g.lessons.length + '</td><td>' + m.at + '</td><td><button type="button" class="btn small" data-drop="' + esc(nick) + '" aria-label="' + t('Haal weg: ') + esc(nick) + '">' + icon('trash') + '</button></td></tr>').join('') + '</tbody></table></div><p class="note">' + t('✓ klaar · ★ echt gebouwd · een getal bovenaan is de les met dat nummer hieronder.') + '</p>';
@@ -141,7 +141,7 @@ function renderJoin(code: string): void {
     ? t('Maak een link met je stand. Laat je begeleider de QR-code scannen of stuur de link. Alleen welke hoofdstukken af zijn gaan mee, en je naam als je dat kiest. Nooit antwoorden of scores.')
     : t('Maak een link met je stand. Laat je begeleider de QR-code scannen of stuur de link. Alleen je bijnaam en welke lessen klaar zijn gaan mee.');
   view.innerHTML = '<a class="back" href="#groep">' + t('← Groepen') + '</a><section class="stack"><p class="eyebrow">' + t('Groep') + '</p><h1>' + esc(g.name) + '</h1><p class="lead">' + lead + '</p></section>' +
-    (me ? '' : '<form class="card stack" id="gjoin">' + nameField + '<div class="row"><button class="btn primary" type="submit">' + icon('check') + t('Doe mee') + '</button></div></form>') +
+    (me ? '' : '<form class="card stack g-form" id="gjoin">' + nameField + '<div class="row"><button class="btn primary" type="submit">' + icon('check') + t('Doe mee') + '</button></div></form>') +
     (g.route ? '<section class="stack"><h2>' + t('De route') + '</h2>' + routeLink(g.route) + '</section>' : '<section class="stack"><h2>' + t('De lessen') + '</h2>' + lessonList(g.lessons, true) + '</section>') +
     (me ? '<section class="card stack"><h2>' + t('Laat zien hoe ver je bent') + '</h2><p class="note">' + standNote + '</p>' +
       (g.route && me.nick ? '<label class="check"><input type="checkbox" id="gname" checked> ' + t('Zet mijn naam erbij') + '</label>' : '') +
