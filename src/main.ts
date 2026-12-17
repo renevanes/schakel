@@ -1,4 +1,4 @@
-import { buildThumb } from './item-art';
+import { buildThumb, loadLessonArt } from './item-art';
 import { klaarScreen } from './klaar';
 import { mountVenster, vensterBalk } from './venster';
 import { isPinned, loadNotes, saveNotes, togglePin } from './notities';
@@ -866,21 +866,23 @@ function later<M>(load: () => Promise<M>, run: (x: M) => void): void {
     window.scrollTo(0, 0);
   });
 }
+/** Een kijkles heeft zijn tekeningen nodig: laad ze tegelijk met de proefjes. */
+const kijk = <M,>(load: () => Promise<M>) => (): Promise<M> => Promise.all([load(), loadLessonArt()]).then(([x]) => x);
 const renderCodeLab = (o?: import('./code').LabOptions): void => later(loadCode, (x) => x.renderCodeLab(o));
 const renderCodeLesson = (slug: string): void => later(loadCode, (x) => x.renderCodeLesson(slug));
 const renderDenkpuzzel = (h: string): void => later(() => import('./denkpuzzel'), (x) => x.renderDenkpuzzel(h));
-const renderAiLesson = (h: string): void => later(() => import('./ai'), (x) => x.renderAiLesson(h));
-const renderDiepLesson = (h: string): void => later(() => import('./diep'), (x) => x.renderDiepLesson(h));
-const renderVakLesson = (h: string): void => later(() => import('./vak'), (x) => x.renderVakLesson(h));
-const renderIdeeenLesson = (h: string): void => later(() => import('./ideeen'), (x) => x.renderIdeeenLesson(h));
-const renderSoftwareLesson = (h: string): void => later(() => import('./software'), (x) => x.renderSoftwareLesson(h));
-const renderPcbLesson = (h: string): void => later(() => import('./pcbouw'), (x) => x.renderPcbLesson(h));
-const renderNetLesson = (h: string): void => later(() => import('./netwerk'), (x) => x.renderNetLesson(h));
-const renderRekenLesson = (h: string): void => later(() => import('./reken'), (x) => x.renderRekenLesson(h));
-const renderVerhaalLesson = (h: string): void => later(() => import('./verhaal'), (x) => x.renderVerhaalLesson(h));
-const renderGeschiedenisLesson = (h: string): void => later(() => import('./geschiedenis'), (x) => x.renderGeschiedenisLesson(h));
-const renderToekomstLesson = (h: string): void => later(() => import('./geschiedenis'), (x) => x.renderToekomstLesson(h));
-const renderAppLesson = (h: string): void => later(() => import('./apparaten'), (x) => x.renderAppLesson(h));
+const renderAiLesson = (h: string): void => later(kijk(() => import('./ai')), (x) => x.renderAiLesson(h));
+const renderDiepLesson = (h: string): void => later(kijk(() => import('./diep')), (x) => x.renderDiepLesson(h));
+const renderVakLesson = (h: string): void => later(kijk(() => import('./vak')), (x) => x.renderVakLesson(h));
+const renderIdeeenLesson = (h: string): void => later(kijk(() => import('./ideeen')), (x) => x.renderIdeeenLesson(h));
+const renderSoftwareLesson = (h: string): void => later(kijk(() => import('./software')), (x) => x.renderSoftwareLesson(h));
+const renderPcbLesson = (h: string): void => later(kijk(() => import('./pcbouw')), (x) => x.renderPcbLesson(h));
+const renderNetLesson = (h: string): void => later(kijk(() => import('./netwerk')), (x) => x.renderNetLesson(h));
+const renderRekenLesson = (h: string): void => later(kijk(() => import('./reken')), (x) => x.renderRekenLesson(h));
+const renderVerhaalLesson = (h: string): void => later(kijk(() => import('./verhaal')), (x) => x.renderVerhaalLesson(h));
+const renderGeschiedenisLesson = (h: string): void => later(kijk(() => import('./geschiedenis')), (x) => x.renderGeschiedenisLesson(h));
+const renderToekomstLesson = (h: string): void => later(kijk(() => import('./geschiedenis')), (x) => x.renderToekomstLesson(h));
+const renderAppLesson = (h: string): void => later(kijk(() => import('./apparaten')), (x) => x.renderAppLesson(h));
 
 function route(): void {
   leaveLessonLinks();
