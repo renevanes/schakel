@@ -18,3 +18,10 @@
 .net-disk .bitrow { flex-wrap: nowrap; gap: 4px; }
 .net-disk span.bit { display: inline-grid; place-items: center; width: 34px; height: 34px; border-radius: 6px; border: 2px solid var(--line, #ccd); font-family: ui-monospace, monospace; font-weight: 700; }
 .net-disk span.bit.on { background: var(--accent-soft, #fde68a); }
+
+/* Proefje kortste weg: vijf routers en hun verbindingen. */
+.net-graaf svg { width: 100%; max-width: 420px; display: block; margin: 0 auto .5rem; }
+.net-graaf-lijn { stroke: var(--muted); stroke-width: 2; }
+.net-graaf-kost { font-size: 15px; font-weight: 700; text-anchor: middle; fill: var(--ink); paint-order: stroke; stroke: var(--surface); stroke-width: 4px; }
+.net-graaf-knoop { fill: var(--brand); }
+.net-graaf-naam { font-size: 15px; font-weight: 700; text-anchor: middle; fill: var(--brand-ink); }

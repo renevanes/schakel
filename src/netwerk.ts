@@ -4,7 +4,7 @@
  */
 import { DEVICES, MESSAGES, NET_CHAPTER, NET_LESSONS, PACKETS, PACKET_START, ROUTE_PACKETS, SECRET, SECRET_SHIFT } from './content/netwerk-lessen';
 import type { Words } from './content/pc-lessen';
-import { downloadSec, glasMs, satMs, slotTijd, pariteit, serversNodig, uitUren, WIRE_WORD, YEAR, bitsOf, charset, fingerprint, guessSeconds, numberOf, powMod, shift } from './netwerk-core';
+import { adressenIn, kortsteWeg, downloadSec, glasMs, satMs, slotTijd, pariteit, serversNodig, uitUren, WIRE_WORD, YEAR, bitsOf, charset, fingerprint, guessSeconds, numberOf, powMod, shift } from './netwerk-core';
 import { FACTORS, FACTOR_KINDS, FINGER_CHANGED, FINGER_ORIGINAL, KEY_MOD, KEY_OPEN, KEY_SECRET, KEY_TRY, AGENT_STEPS, ATTACKS, ATTACK_GOALS, BACKUPS, NAME_BOX, KNOCKS, PATCH_START, PATCH_STEPS, SITES, WIFI } from './content/beveiliging-lessen';
 import { icon } from './icons';
 import { lang, t } from './i18n';
@@ -13,6 +13,7 @@ import { keuzeRondes, matchWidget, orderWidget, twoWayWidget } from './kijk-widg
 import { BEL_STAPPEN, CEL_KEUZES, CEL_MBIT, CEL_RONDES, CLOUD_DINGEN, DC_DINGEN, DC_KEUZES, DC_RONDES, DOWNLOAD_KEUZES, DOWNLOAD_MBIT, DOWNLOAD_RONDES, KABEL_KEUZES, KABEL_RONDES, SAT_KEUZES, SAT_RONDES, WEB_STAPPEN } from './content/internet-lessen';
 import { DICHTBIJ_DINGEN, NEGEN_KEUZES, NEGEN_RONDES, NEGEN_UREN, PER_SERVER, RAID_RONDES, UITVAL_STAPPEN, UITVAL_START, VERDEEL_KEUZES, VERDEEL_RONDES } from './content/altijd-aan-lessen';
 import { DH_A, DH_B, DH_G, DH_KEUZES, DH_P, LOGBOEK, SLOT_CODE } from './content/beveiliging-vak-lessen';
+import { LAGEN, LAGEN_START, SUBNET_KEUZES, SUBNET_RONDES, TCP_KEUZES, TCP_RONDES, VERBINDINGEN, WEG_DOELEN, WEG_KEUZES } from './content/netwerk-vak-lessen';
 import './netwerk.css';
 
 const w = (x: Words): string => x[lang === 'en' ? 1 : 0];
@@ -26,6 +27,20 @@ function duration(sec: number): string {
   if (sec < YEAR) return num(sec / 86400) + t(' dagen');
   const y = sec / YEAR;
   return y < 1e9 ? num(y) + t(' jaar') : t('meer dan een miljard jaar');
+}
+
+/** Het proefje kortste weg: vijf routers met de tijd van elke verbinding, en vragen hoe snel A bij elke router komt. */
+const WEG_AFSTAND = kortsteWeg(VERBINDINGEN, 'A');
+const WEG = keuzeRondes(WEG_DOELEN.length, (i) => t('Hoe snel komt een pakketje van A bij router ') + WEG_DOELEN[i] + '?', (i) => WEG_AFSTAND[WEG_DOELEN[i]], WEG_KEUZES, (v) => num(v) + ' ms',
+  t('Kijk ook naar een omweg: soms zijn twee korte stukjes samen sneller dan één lang stuk.'), (i) => t('Goed: ') + num(WEG_AFSTAND[WEG_DOELEN[i]]) + ' ms.', t('Klaar: zo rekent elke router voor elk doel de snelste weg uit.'));
+const POS: Record<string, [number, number]> = { A: [30, 60], B: [150, 20], C: [150, 100], D: [260, 40], E: [300, 110] };
+function grafSvg(): string {
+  const lijnen = VERBINDINGEN.map(([a, b, k]) => {
+    const [x1, y1] = POS[a], [x2, y2] = POS[b];
+    return '<line x1="' + x1 + '" y1="' + y1 + '" x2="' + x2 + '" y2="' + y2 + '" class="net-graaf-lijn"/><text x="' + (x1 + x2) / 2 + '" y="' + ((y1 + y2) / 2 - 4) + '" class="net-graaf-kost">' + k + '</text>';
+  }).join('');
+  const knopen = Object.entries(POS).map(([r, [x, y]]) => '<circle cx="' + x + '" cy="' + y + '" r="14" class="net-graaf-knoop"/><text x="' + x + '" y="' + (y + 5) + '" class="net-graaf-naam">' + r + '</text>').join('');
+  return '<svg viewBox="0 0 330 130">' + lijnen + knopen + '</svg>';
 }
 
 const WIDGETS: Record<string, Widget> = {
@@ -242,6 +257,17 @@ const WIDGETS: Record<string, Widget> = {
     (i) => [powMod(DH_G, DH_A, DH_P), powMod(DH_G, DH_B, DH_P), powMod(powMod(DH_G, DH_B, DH_P), DH_A, DH_P), powMod(powMod(DH_G, DH_A, DH_P), DH_B, DH_P)][i],
     DH_KEUZES, (v) => String(v), t('Reken de macht uit en neem de rest na delen door 11.'), () => t('Goed.'), t('Allebei 4: dezelfde sleutel, zonder dat hij over de lijn ging.')),
   logboek: twoWayWidget(LOGBOEK, ['check', () => t('Normaal')], ['x', () => t('Verdacht')], () => t('Alles goed. Een patroon zie je pas als je weet wat normaal is.')),
+  lagen: orderWidget(LAGEN, LAGEN_START, () => t('Goed: van binnen naar buiten, en aan de andere kant gaat het er in omgekeerde volgorde weer af.')),
+  subnet: keuzeRondes(SUBNET_RONDES.length, (i) => (SUBNET_RONDES[i].bruikbaar ? t('Hoeveel apparaten kunnen een adres krijgen in een blok /') : t('Hoeveel adressen zitten er in een blok /')) + SUBNET_RONDES[i].prefix + '?',
+    (i) => adressenIn(SUBNET_RONDES[i].prefix, SUBNET_RONDES[i].bruikbaar), SUBNET_KEUZES, (v) => num(v), t('Reken 32 min het getal achter de streep, en neem 2 tot die macht. Voor apparaten gaan er nog 2 af.'),
+    (i) => t('Goed: ') + (32 - SUBNET_RONDES[i].prefix) + t(' bits voor de apparaten.'), t('Klaar: hoe groter het getal achter de streep, hoe kleiner het blok.')),
+  kortsteweg: {
+    html: () => '<div class="net-graaf" aria-hidden="true">' + grafSvg() + '</div>' + WEG.html(),
+    mount: (root, done) => WEG.mount(root, done),
+  },
+  tcp: keuzeRondes(TCP_RONDES.length, (i) => t('Er komt een stukje binnen met volgnummer ') + num(TCP_RONDES[i].seq) + t(' en ') + num(TCP_RONDES[i].len) + t(' bytes. Welk nummer meldt de ontvanger terug?'),
+    (i) => TCP_RONDES[i].seq + TCP_RONDES[i].len, TCP_KEUZES, (v) => num(v), t('Tel de lengte op bij het volgnummer: dat is de eerste byte die nog moet komen.'),
+    () => t('Goed.'), t('Klaar: de bevestiging is steeds het nummer van de eerstvolgende byte die de ontvanger verwacht.')),
   nep: twoWayWidget(MESSAGES.map((m) => ({ what: m.what, yes: !m.fake })), ['check', () => t('Vertrouw ik')], ['x', () => t('Nep')], () => t('Alles goed. Bij twijfel: niet klikken.')),
 };
 

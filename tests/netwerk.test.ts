@@ -12,9 +12,9 @@ import { DH_A, DH_B, DH_G, DH_KEUZES, DH_P, SLOT_CODE } from '../src/content/bev
 const verhaal = (k: string): string[] => PAD_VERHALEN.find((v) => v.pad === k)!.lessons.map((l) => l.slug);
 
 describe('Netwerk en veiligheid', () => {
-  it('heeft vierendertig lessen met uitleg, een proefje en vragen, in het Nederlands en het Engels', () => {
-    expect(NET_LESSONS).toHaveLength(34);
-    expect(new Set(NET_LESSONS.map((l) => l.widget.w)).size).toBe(34);
+  it('heeft achtendertig lessen met uitleg, een proefje en vragen, in het Nederlands en het Engels', () => {
+    expect(NET_LESSONS).toHaveLength(38);
+    expect(new Set(NET_LESSONS.map((l) => l.widget.w)).size).toBe(38);
     const src = readFileSync('src/netwerk.ts', 'utf8');
     for (const l of NET_LESSONS) {
       expect(l.slug).toMatch(/^net-[a-z0-9-]+$/);
@@ -76,5 +76,26 @@ describe('Netwerk en veiligheid', () => {
     expect([A, B, k]).toEqual([8, 5, 4]);
     expect(powMod(A, DH_B, DH_P)).toBe(k);
     for (const v of [A, B, k]) expect(DH_KEUZES).toContain(v);
+  });
+});
+
+describe('vakroute protocollen en routering', () => {
+  it('rekent blokken adressen uit', async () => {
+    const { adressenIn } = await import('../src/netwerk-core');
+    expect(adressenIn(24)).toBe(256);
+    expect(adressenIn(26)).toBe(64);
+    expect(adressenIn(28, true)).toBe(14);
+    expect(adressenIn(30, true)).toBe(2);
+  });
+  it('vindt de kortste weg, ook via een omweg', async () => {
+    const { kortsteWeg } = await import('../src/netwerk-core');
+    const { VERBINDINGEN, WEG_DOELEN, WEG_KEUZES, SUBNET_RONDES, SUBNET_KEUZES, TCP_RONDES, TCP_KEUZES } = await import('../src/content/netwerk-vak-lessen');
+    const d = kortsteWeg(VERBINDINGEN, 'A');
+    expect(d).toEqual({ A: 0, C: 1, B: 3, D: 4, E: 7 });
+    /* Elk goed antwoord staat tussen de keuzes. */
+    for (const r of WEG_DOELEN) expect(WEG_KEUZES).toContain(d[r]);
+    const { adressenIn } = await import('../src/netwerk-core');
+    for (const r of SUBNET_RONDES) expect(SUBNET_KEUZES).toContain(adressenIn(r.prefix, r.bruikbaar));
+    for (const r of TCP_RONDES) expect(TCP_KEUZES).toContain(r.seq + r.len);
   });
 });

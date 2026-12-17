@@ -445,6 +445,14 @@ export const DENKPUZZELS: Record<string, Denkpuzzel> = {
     uitwerking: ['1 + 2 + 4 + 8 + 16 + 32 + 64 + 128 = 255 seconden, ruim 4 minuten. Dat is één minder dan de volgende wachttijd van 256. Iemand die zich één keer vertypt, merkt er niets van; een rader komt niet vooruit.', '1 + 2 + 4 + 8 + 16 + 32 + 64 + 128 = 255 seconds, just over 4 minutes. That is one less than the next wait of 256. Someone who mistypes once notices nothing; a guesser gets nowhere.'],
   },
 
+  'netwerk/13-7': {
+    titel: ['Een foto in pakketjes', 'A photo in packets'],
+    vraag: ['Een pakketje over een kabel mag 1500 bytes zijn. Het IP-kopje en het TCP-kopje zijn elk 20 bytes. Hoeveel pakketjes zijn er nodig voor een foto van 146 000 bytes?', 'A packet over a cable may be 1500 bytes. The IP header and the TCP header are 20 bytes each. How many packets are needed for a photo of 146,000 bytes?'],
+    antwoord: 100, eenheid: ['pakketjes', 'packets'],
+    hints: [['Hoeveel bytes van de foto passen er in één pakketje?', 'How many bytes of the photo fit in one packet?'], ['1500 − 20 − 20 = 1460. Deel de foto daardoor.', '1500 − 20 − 20 = 1460. Divide the photo by that.']],
+    uitwerking: ['Per pakketje blijft er 1500 − 40 = 1460 bytes over voor de foto. 146 000 ÷ 1460 = 100 pakketjes. Zonder kopjes waren het er 98 geweest: de kopjes kosten dus zo’n 3 procent.', 'Each packet leaves 1500 − 40 = 1460 bytes for the photo. 146,000 ÷ 1460 = 100 packets. Without headers it would have been 98: so the headers cost about 3 percent.'],
+  },
+
   /* ---------- Hoe apparaten werken ---------- */
   'apparaten/29-1': {
     titel: ['Hoe ver is het onweer?', 'How far is the storm?'],

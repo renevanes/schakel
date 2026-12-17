@@ -376,6 +376,26 @@ export const KERNPUNTEN: Record<string, Point[]> = {
     ["Raden en aftasten laten een patroon achter dat je kunt herkennen.", "Guessing and probing leave a pattern you can recognise."],
     ["Wie weet wat normaal is, ziet wat afwijkt, maar moet oppassen voor vals alarm.", "Whoever knows what is normal sees what stands out, but must watch out for false alarms."],
   ],
+  'net-vak-pakket-in-lagen': [
+    ["Elke laag zet een eigen kopje voor het bericht: poortnummer, IP-adres en het adres van het volgende apparaat.", "Every layer puts its own header in front of the message: port number, IP address and the address of the next device."],
+    ["Het IP-adres blijft de hele reis gelijk, het buitenste kopje verandert bij elke router.", "The IP address stays the same for the whole journey, the outer header changes at every router."],
+    ["Door de lagen kan elk stuk apart veranderen, zoals van wifi naar een kabel.", "Thanks to the layers every part can change separately, such as from wifi to a cable."],
+  ],
+  'net-vak-blokken-adressen': [
+    ["Het getal achter de schuine streep zegt hoeveel bits er voor het netwerk zijn.", "The number after the slash says how many bits are for the network."],
+    ["Met de bits die overblijven reken je uit hoeveel adressen er in het blok passen; twee daarvan hebben een eigen taak.", "With the bits that are left you work out how many addresses fit in the block; two of them have their own job."],
+    ["Zit een apparaat niet in je blok, dan gaat het pakketje naar de router.", "If a device is not in your block, the packet goes to the router."],
+  ],
+  'net-vak-kortste-weg': [
+    ["Een router heeft een tabel met wegwijzers: voor dit blok adressen ga je naar die buurman.", "A router has a table of signposts: for this block of addresses you go to that neighbour."],
+    ["Routers vertellen elkaar hun verbindingen en rekenen daaruit de kortste weg uit.", "Routers tell each other their links and work out the shortest route from that."],
+    ["Breekt er een kabel, dan rekenen ze binnen seconden een andere weg uit.", "If a cable breaks, they work out another route within seconds."],
+  ],
+  'net-vak-tcp-raakt-niets-kwijt': [
+    ["TCP spreekt eerst af met drie berichtjes, en nummert daarna elke byte.", "TCP first agrees with three messages, and then numbers every byte."],
+    ["De ontvanger meldt steeds het nummer van de eerstvolgende byte die hij verwacht.", "The receiver keeps reporting the number of the next byte it expects."],
+    ["Wat kwijtraakt stuurt de zender opnieuw, en bij drukte gaat hij langzamer.", "What gets lost the sender sends again, and when it is busy it slows down."],
+  ],
   'net-dubbel-bewaren': [
     ["Een datacenter bewaart alles minstens twee keer, want schijven gaan kapot.", "A data centre stores everything at least twice, because disks break."],
     ["Met een controleschijf reken je een kapotte schijf terug.", "With a check disk you work out a broken disk again."],
