@@ -157,12 +157,25 @@
 .sq-controls button { justify-content: center; gap: 5px; min-height: 44px; padding: 6px 12px; border-radius: 12px; border: 1px solid var(--line); background: var(--surface); font-size: .94rem; font-weight: 700; color: var(--brand); }
 .sq-controls button:hover { border-color: currentColor; }
 .sq-controls #sq-toggle { background: transparent; border-color: transparent; }
-.start-qs, .sq-grid { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; min-width: 0; }
-.start-qs { grid-auto-flow: column; grid-auto-columns: 89%; overflow-x: auto; overscroll-behavior-x: contain; scroll-snap-type: x mandatory; scrollbar-width: none; }
-.sq-grid { grid-template-columns: repeat(auto-fit, minmax(min(100%, 236px), 1fr)); }
+.sq-grid { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; min-width: 0; grid-template-columns: repeat(auto-fit, minmax(min(100%, 236px), 1fr)); }
 .sq-grid > li { min-width: 0; }
-.start-qs::-webkit-scrollbar { display: none; }
-.start-qs li { scroll-snap-align: start; min-width: 0; }
+/* Carrousel: alle vragen liggen in hetzelfde vak, zodat de hoogte en de knoppen niet verspringen. */
+.sq-stage { display: grid; grid-template-columns: minmax(0, 1fr); overflow: hidden; border-radius: 16px; touch-action: pan-y; }
+.sq-item { grid-area: 1 / 1; min-width: 0; visibility: hidden; opacity: 0; }
+.sq-item.on { visibility: visible; opacity: 1; }
+.sq-dots { display: flex; gap: 4px; }
+.sq-dots i { position: relative; flex: 1; height: 4px; border-radius: 2px; overflow: hidden; background: var(--line); }
+.sq-dots i.on { background: var(--brand); }
+.sq-auto .sq-dots i.on { background: var(--line); }
+.sq-auto .sq-dots i.on::after { content: ""; position: absolute; inset: 0; background: var(--brand); transform-origin: left; animation: sq-fill var(--sq-time, 7s) linear forwards; }
+.sq-hold .sq-dots i.on::after { animation-play-state: paused; }
+@keyframes sq-fill { from { transform: scaleX(0); } }
+@media (prefers-reduced-motion: no-preference) {
+  :root:not([data-motion="reduce"]) .sq-item { --sq-shift: 40px; transition: opacity .45s ease, transform .45s ease, visibility 0s .45s; transform: translateX(var(--sq-shift)); }
+  :root:not([data-motion="reduce"]) [data-dir="back"] .sq-item { --sq-shift: -40px; }
+  :root:not([data-motion="reduce"]) .sq-item.out { transform: translateX(calc(-1 * var(--sq-shift))); }
+  :root:not([data-motion="reduce"]) .sq-item.on { transform: none; transition-delay: 0s; }
+}
 .start-q { display: flex; flex-direction: column; height: 100%; border-radius: 16px; background: var(--surface); border: 1px solid var(--line); text-decoration: none; color: var(--ink); overflow: hidden; }
 .start-q:focus-visible { outline-offset: -4px; }
 .start-q:is(:hover, :focus-visible) { border-color: var(--pad); }
@@ -174,10 +187,17 @@
 .sq-foot { gap: 6px; margin-top: auto; font-size: .9rem; color: var(--muted); }
 .sq-foot .sq-go { width: 32px; height: 32px; padding: 6px; margin-left: auto; border-radius: 50%; color: var(--pad); background: color-mix(in srgb, var(--pad) 12%, var(--surface)); }
 .start-q:is(:hover, :focus-visible) .sq-go { background: var(--pad); color: var(--surface); }
-#vragen .sq-art { height: clamp(118px, 15vw, 165px); }
+#vragen .sq-art { height: clamp(130px, 17vw, 240px); }
 #vragen .sq-picture { padding: 10px; }
-#vragen .sq-copy b { font-size: clamp(1.2rem, 2.2vw, 1.45rem); }
+#vragen .sq-copy b { font-size: clamp(1.25rem, 2.6vw, 2rem); text-wrap: balance; }
 #vragen .sq-copy { gap: 8px; padding: 14px 18px; }
+@media (min-width: 760px) {
+  #vragen .start-q { flex-direction: row; }
+  #vragen .sq-picture { flex: 0 0 46%; padding: 16px; }
+  #vragen .sq-copy { justify-content: center; gap: 12px; padding: 24px 32px; }
+  #vragen .sq-copy small { font-size: 1rem; }
+  #vragen .sq-foot { margin-top: 8px; font-size: 1rem; }
+}
 @media (max-width: 759px) {
   .sq-head { display: contents; }
   .sq-controls { order: 2; gap: 4px; }
@@ -195,9 +215,6 @@
   .sq-grid .sq-foot { font-size: .82rem; }
   .sq-grid .sq-foot .sq-go { width: 24px; height: 24px; padding: 3px; }
 }
-@media (min-width: 500px) { .start-qs { grid-auto-columns: calc((100% - 12px) / 2); } }
-@media (min-width: 820px) { .start-qs { grid-auto-columns: calc((100% - 24px) / 3); } }
-
 /* De lesreeks bij een vraag. */
 .series-layout { display: grid; gap: 18px; align-items: start; grid-template-columns: minmax(0, 1fr); }
 .series-intro .sq-picture { border-radius: 18px; }
@@ -225,7 +242,7 @@ a.series-link { color: var(--brand); min-height: 32px; }
   .series-arrow { width: 16px; }
 }
 
-/* Geen automatische wisseling van kaart. De beweging stopt vanzelf binnen twee seconden. */
+/* De tekening van de vraag in beeld beweegt kort. De beweging stopt vanzelf binnen twee seconden. */
 @media (prefers-reduced-motion: no-preference) {
   :root:not([data-motion="reduce"]) .sq-visible .sq-art [class] {
     animation: var(--sq-action) 1.2s ease-in-out;

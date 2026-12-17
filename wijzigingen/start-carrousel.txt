@@ -1,0 +1,2 @@
+Begin met een vraag op Start is nu een carrousel: je ziet één vraag groot in beeld en na zeven seconden schuift de volgende vanzelf in, met een balkje dat de tijd laat zien.
+De carrousel stopt als je hem aanraakt, met de muis aanwijst of met het toetsenbord bedient, en staat stil als je minder beweging hebt gekozen. Blader met Vorige en Volgende, door te vegen of met de pijltjestoetsen.

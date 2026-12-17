@@ -6,28 +6,35 @@ import { icon } from './icons';
 import { questionSeries } from './question-series';
 import { questionArt } from './start-art';
 
+/* Hoe lang een vraag in beeld blijft. Het balkje onder de carrousel loopt in dezelfde tijd vol. */
+const SHOW_MS = 7000;
+
 export function startQuestions(content: Content, grid = false): string {
   const language = lang === 'en' ? 1 : 0;
   const cards = START_QUESTIONS.map((question) => {
     const { items, path, min, max, href } = questionSeries(content, question);
-    return `<li><a class="start-q pad-${path.key}" href="${href}">
+    return `<a class="start-q pad-${path.key}" href="${href}">
       <span class="sq-picture">${questionArt(question.art)}</span>
       <span class="sq-copy">
         <small>${question.topic[language]}</small><b>${question.q[language]}</b>
         <span class="sq-foot"><span>${items.length}${t(' lessen')} · ${min}–${max}${t(' min')}</span>${icon('next', 'ic sq-go')}</span>
-      </span></a></li>`;
-  }).join('');
-  if (grid) return `<ul class="sq-grid">${cards}</ul>`;
-  return `<section class="stack" id="vragen" aria-labelledby="sq-title">
+      </span></a>`;
+  });
+  if (grid) return `<ul class="sq-grid">${cards.map((card) => '<li>' + card + '</li>').join('')}</ul>`;
+  const slides = cards.map((card, i) =>
+    `<div class="sq-item" role="group" aria-roledescription="${t('dia')}" aria-label="${i + 1}${t(' van ')}${cards.length}">${card}</div>`).join('');
+  const dots = cards.map(() => '<i></i>').join('');
+  return `<section class="stack" id="vragen" aria-labelledby="sq-title" aria-roledescription="${t('carrousel')}">
     <div class="sq-head"><div class="sq-label"><h2 id="sq-title">${t('Begin met een vraag')}</h2>
-      <span id="sq-count" aria-live="off" aria-atomic="true"></span></div>
+      <span id="sq-count" aria-hidden="true"></span></div>
       <div class="sq-controls">
         <button type="button" aria-controls="sq-list" id="sq-toggle"></button>
         <button type="button" aria-controls="sq-list" id="sq-prev">${icon('back')}${t('Vorige')}</button>
         <button type="button" aria-controls="sq-list" id="sq-next">${t('Volgende')}${icon('next')}</button>
       </div>
     </div>
-    <ul class="start-qs" id="sq-list">${cards}</ul></section>`;
+    <div class="sq-stage" id="sq-list" aria-live="off">${slides}</div>
+    <div class="sq-dots" aria-hidden="true">${dots}</div></section>`;
 }
 
 // Onthoud een handmatige keuze bij terugkeer op Start.
@@ -35,75 +42,61 @@ let lastQuestion = '', paused = false;
 
 export function wireQuestions(view: HTMLElement): void {
   const region = view.querySelector<HTMLElement>('#vragen')!;
-  const list = region.querySelector<HTMLElement>('#sq-list')!;
-  const cards = [...list.querySelectorAll('a')];
+  const stage = region.querySelector<HTMLElement>('#sq-list')!;
+  const slides = [...stage.querySelectorAll<HTMLElement>('.sq-item')];
+  const cards = slides.map((slide) => slide.querySelector('a')!);
+  const dots = [...region.querySelectorAll<HTMLElement>('.sq-dots i')];
   const prev = region.querySelector<HTMLButtonElement>('#sq-prev')!, next = region.querySelector<HTMLButtonElement>('#sq-next')!;
   const toggle = region.querySelector<HTMLButtonElement>('#sq-toggle')!;
   const count = region.querySelector<HTMLElement>('#sq-count')!;
-  if (cards.length < 2) { count.parentElement!.hidden = true; return; }
-  let step = 0, visible = 1, first = 0;
-  function update() {
-    if (!step) return;
-    const max = cards.length - visible;
-    first = Math.max(0, Math.min(max, Math.round(list.scrollLeft / step)));
-    const range = visible === 1 ? String(first + 1) : (first + 1) + '–' + (first + visible);
-    const label = range + t(' van ') + cards.length;
-    if (count.textContent === label) return;
-    count.textContent = label;
-    // Na Volgende gaat Tab naar de eerste zichtbare vraag, ook na een veegbeweging.
-    cards.forEach((card, i) => { card.tabIndex = i >= first && i < first + visible ? 0 : -1; });
-  }
-  function measure() {
-    const one = cards[0].getBoundingClientRect();
-    step = cards[1].getBoundingClientRect().left - one.left;
-    if (step <= 0) return;
-    visible = Math.min(cards.length, Math.max(1, Math.round((list.clientWidth - one.width) / step) + 1));
-    update();
-  }
-  function move(by: number) {
-    const max = cards.length - visible;
-    const target = first + by;
-    const wrap = target < 0 || target > max;
-    list.scrollTo({ left: (target < 0 ? max : target > max ? 0 : target) * step, behavior: wrap || reducedMotion() ? 'instant' : 'smooth' });
-  }
-  prev.onclick = () => { pause(); move(-1); };
-  next.onclick = () => { pause(); move(1); };
-  list.onscroll = update;
+  let current = Math.max(0, cards.findIndex((card) => card.hash === lastQuestion));
+  let hovered = false, inView = false, timer: number | undefined, left = SHOW_MS, since = 0;
+  region.style.setProperty('--sq-time', SHOW_MS + 'ms');
   cards.forEach((card) => { card.onclick = () => { lastQuestion = card.hash; }; });
-  list.onkeydown = (e) => {
-    if (e.altKey || e.ctrlKey || e.metaKey || e.shiftKey) return;
-    const index = cards.indexOf(e.target as HTMLAnchorElement);
-    if (index < 0) return;
-    const to = { ArrowRight: index + 1, ArrowLeft: index - 1, Home: 0, End: cards.length - 1 }[e.key];
-    if (typeof to !== 'number') return;
-    e.preventDefault();
-    pause();
-    if (cards[to]) {
-      cards[to].focus({ preventScroll: true });
-      if (to < first || to >= first + visible) move(to < first ? to - first : to - first - visible + 1);
-    }
-  };
-  const resize = new ResizeObserver(measure);
-  resize.observe(list);
-  measure();
-  const selected = cards.findIndex((card) => card.hash === lastQuestion);
-  if (selected >= visible) {
-    list.scrollLeft = Math.min(selected, cards.length - visible) * step;
-    update();
+
+  function show(index: number, by = 0) {
+    const before = current;
+    current = (index + slides.length) % slides.length;
+    region.dataset.dir = by < 0 ? 'back' : 'forward';
+    slides.forEach((slide, i) => {
+      slide.classList.toggle('on', i === current);
+      slide.classList.toggle('out', by !== 0 && i === before && i !== current);
+      slide.inert = i !== current;
+    });
+    cards.forEach((card, i) => card.classList.toggle('sq-visible', inView && i === current));
+    count.textContent = (current + 1) + t(' van ') + slides.length;
+    restart();
+  }
+  function move(by: number) { show(current + by, by); }
+  if (slides.length < 2) {
+    region.querySelector<HTMLElement>('.sq-controls')!.hidden = true;
+    region.querySelector<HTMLElement>('.sq-dots')!.hidden = true;
+    show(0);
+    return;
   }
 
-  // Stil bij aanraken, toetsenbordgebruik of minder beweging. Nooit de pagina zelf verschuiven.
-  const motion = matchMedia('(prefers-reduced-motion: reduce)');
-  let hovered = false, inView = false, timer: number | undefined;
+  // Stil bij aanraken, focus, hover of minder beweging. Een balkje toont hoe lang de vraag nog blijft staan.
   function schedule() {
     window.clearTimeout(timer);
+    if (since) { left -= performance.now() - since; since = 0; }
     const reduced = reducedMotion();
     toggle.hidden = reduced;
-    const running = !paused && !reduced;
-    count.setAttribute('aria-live', running ? 'off' : 'polite');
-    if (running && inView && !hovered && !document.hidden) {
-      timer = window.setTimeout(() => { move(1); schedule(); }, 8000);
+    const auto = !paused && !reduced;
+    region.classList.toggle('sq-auto', auto);
+    stage.setAttribute('aria-live', auto ? 'off' : 'polite');
+    const go = auto && inView && !hovered && !document.hidden;
+    region.classList.toggle('sq-hold', !go);
+    if (go) {
+      since = performance.now();
+      timer = window.setTimeout(() => { since = 0; move(1); }, Math.max(0, left));
     }
+  }
+  function restart() {
+    left = SHOW_MS; since = 0;
+    dots.forEach((dot) => dot.classList.remove('on'));
+    void region.offsetWidth;
+    dots[current].classList.add('on');
+    schedule();
   }
   function showState() {
     toggle.innerHTML = paused ? icon('play') + t('Speel af') : icon('pause') + t('Pauze');
@@ -113,33 +106,60 @@ export function wireQuestions(view: HTMLElement): void {
   function pause() {
     if (!paused) { paused = true; showState(); }
   }
-  toggle.onclick = () => { paused = !paused; showState(); };
+  toggle.onclick = () => { paused = !paused; showState(); if (!paused) restart(); };
+  prev.onclick = () => { pause(); move(-1); };
+  next.onclick = () => { pause(); move(1); };
+
+  stage.onkeydown = (e) => {
+    if (e.altKey || e.ctrlKey || e.metaKey || e.shiftKey) return;
+    const to = { ArrowRight: current + 1, ArrowLeft: current - 1, Home: 0, End: slides.length - 1 }[e.key];
+    if (typeof to !== 'number') return;
+    e.preventDefault();
+    pause();
+    show(to, Math.sign(to - current));
+    cards[current].focus({ preventScroll: true });
+  };
+  // Vegen op een aanraakscherm; verticaal schuiven blijft de pagina bewegen.
+  let startX = 0, startY = 0, swiped = false, wheelAt = 0;
+  stage.onpointerdown = (e) => { pause(); startX = e.clientX; startY = e.clientY; swiped = false; };
+  stage.onpointerup = (e) => {
+    const dx = e.clientX - startX, dy = e.clientY - startY;
+    if (e.pointerType === 'mouse' || Math.abs(dx) < 40 || Math.abs(dx) < Math.abs(dy)) return;
+    swiped = true;
+    move(dx < 0 ? 1 : -1);
+  };
+  stage.addEventListener('click', (e) => { if (swiped) { e.preventDefault(); swiped = false; } }, true);
+  stage.addEventListener('wheel', (e) => {
+    if (Math.abs(e.deltaX) < 20 || Math.abs(e.deltaX) < Math.abs(e.deltaY)) return;
+    e.preventDefault();
+    pause();
+    if (e.timeStamp - wheelAt > 600) move(e.deltaX > 0 ? 1 : -1);
+    wheelAt = e.timeStamp;
+  });
   region.addEventListener('focusin', (e) => { if (e.target !== toggle || toggle.matches(':focus-visible')) pause(); });
-  list.onpointerdown = pause;
-  list.addEventListener('wheel', (e) => { if (e.deltaX) pause(); }, { passive: true });
-  list.onpointerenter = (e) => { if (e.pointerType === 'mouse') { hovered = true; schedule(); } };
-  list.onpointerleave = () => { hovered = false; schedule(); };
+  region.onpointerenter = (e) => { if (e.pointerType === 'mouse') { hovered = true; schedule(); } };
+  region.onpointerleave = () => { hovered = false; schedule(); };
+
+  const motion = matchMedia('(prefers-reduced-motion: reduce)');
   document.addEventListener('visibilitychange', schedule);
   motion.addEventListener('change', schedule);
   const settings = new MutationObserver(schedule);
   settings.observe(document.documentElement, { attributes: true, attributeFilter: ['data-motion'] });
   const visibility = new IntersectionObserver(([entry]) => {
     inView = entry.intersectionRatio >= .5;
+    cards.forEach((card, i) => card.classList.toggle('sq-visible', inView && i === current));
     schedule();
   }, { threshold: .5 });
-  visibility.observe(list);
+  visibility.observe(stage);
+  show(current);
   showState();
 
-  const seen = new IntersectionObserver((entries) => {
-    for (const entry of entries) entry.target.classList.toggle('sq-visible', entry.intersectionRatio >= .6);
-  }, { threshold: .6 });
-  cards.forEach((card) => seen.observe(card));
   const leave = new MutationObserver(() => {
-    if (view.contains(list)) return;
+    if (view.contains(stage)) return;
     window.clearTimeout(timer);
     document.removeEventListener('visibilitychange', schedule);
     motion.removeEventListener('change', schedule);
-    resize.disconnect(); seen.disconnect(); settings.disconnect(); visibility.disconnect(); leave.disconnect();
+    settings.disconnect(); visibility.disconnect(); leave.disconnect();
   });
   leave.observe(view, { childList: true });
 }

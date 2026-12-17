@@ -1,3 +1,4 @@
+import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import { en } from '../src/content/en';
 import { nl } from '../src/content/nl';
@@ -43,6 +44,30 @@ describe('Startvragen in beeld', () => {
       expect(links[i]).toContain(topic[lang === 'en' ? 1 : 0]);
       expect(links[i]).toContain(lessons.length + t(' lessen') + ' · ' + total(0) + '–' + total(1) + t(' min'));
     });
+  });
+
+  it('toont op Start een carrousel met één vraag per dia, bediening en een stil balkje voor schermlezers', () => {
+    expect(html).toMatch(/<section[^>]*id="vragen"[^>]*aria-roledescription="[^"]+"/);
+    const slides = html.match(/<div class="sq-item" role="group" aria-roledescription="[^"]+" aria-label="[^"]+">/g) ?? [];
+    expect(slides).toHaveLength(START_QUESTIONS.length);
+    slides.forEach((slide, i) => expect(slide).toContain('aria-label="' + (i + 1) + t(' van ') + START_QUESTIONS.length + '"'));
+    expect(html).toContain('<div class="sq-stage" id="sq-list" aria-live="off">');
+    expect(html).toMatch(/<div class="sq-dots" aria-hidden="true">/);
+    for (const id of ['sq-toggle', 'sq-prev', 'sq-next']) expect(html).toMatch(new RegExp('<button type="button" aria-controls="sq-list" id="' + id + '"'));
+    expect(html.indexOf('id="sq-toggle"')).toBeLessThan(html.indexOf('id="sq-list"'));
+  });
+
+  it('beweegt de carrousel alleen zonder voorkeur voor minder beweging', () => {
+    const css = readFileSync('src/landing.css', 'utf8');
+    const moving = css.match(/[^{}]*\.sq-item[^{]*\{[^}]*transition[^}]*\}/g) ?? [];
+    expect(moving.length).toBeGreaterThan(0);
+    const block = css.slice(css.indexOf('.sq-stage'));
+    const media = block.indexOf('@media (prefers-reduced-motion: no-preference)');
+    expect(media).toBeGreaterThan(-1);
+    for (const rule of moving) {
+      expect(block.indexOf(rule)).toBeGreaterThan(media);
+      expect(rule).toContain(':root:not([data-motion="reduce"])');
+    }
   });
 
   it('volgt de getoonde volgorde bij een losse instap, het delen van een stap en de laatste les', () => {

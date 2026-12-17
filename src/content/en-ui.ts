@@ -11,6 +11,8 @@ export const ui: Record<string, string> = {
   "Speel af": "Play",
   "Vragen automatisch tonen": "Show questions automatically",
   "Automatisch wisselen pauzeren": "Pause automatic rotation",
+  "carrousel": "carousel",
+  "dia": "slide",
   "Speel": "Play",
   "Meetsnelheid": "Sample rate",
   "Toon ": "Tone ",
