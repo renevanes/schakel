@@ -38,7 +38,7 @@ const NOG_TE_DOEN = new Set([
   'software', 'hardware', 'besturingssysteem', 'bestand', 'installeren', 'opstarten', 'versie', 'open source', 'licentie', 'cache', 'virtuele machine',
   'neuraal netwerk', 'neuron', 'chatbot', 'taalmodel', 'LLM', 'training', 'machinaal leren', 'machine learning', 'diep leren', 'vooroordeel', 'spraakherkenning', 'spraakassistent', 'generatieve AI', 'gezichtsherkenning', 'robot',
   'cloud', 'datacenter', 'synchroniseren', 'CDN',
-  'programmeertaal', 'Python', 'Scratch', 'variabele', 'functie', 'bug', 'debuggen', 'versiebeheer', 'API', 'compileren', 'recursie', 'bibliotheek', 'JavaScript',
+  'programmeertaal', 'Python', 'Scratch', 'variabele', 'functie', 'bug', 'debuggen', 'versiebeheer', 'compileren', 'recursie', 'bibliotheek', 'JavaScript',
   'database', 'spreadsheet', 'Unicode', 'emoji', 'grafiek', 'gemiddelde', 'zip',
 ]);
 

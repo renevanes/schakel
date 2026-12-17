@@ -1,5 +1,5 @@
 /**
- * Tekeningen bij de voorbeeldkaarten die lessen kregen toen ze op drie niveaus kwamen (Netwerk deel 1 tot 3 en Pc samenstellen).
+ * Tekeningen bij de voorbeeldkaarten die lessen kregen toen ze op drie niveaus kwamen (Netwerk deel 1 tot 3, Pc samenstellen, Hoe software werkt en AI laat programmeren).
  * Ze komen achter de tekeningen die de les al had, net als de kaarten zelf.
  */
 import { tx } from './term-art';
@@ -169,5 +169,73 @@ export const NIVEAU_ART: Record<string, Art[]> = {
     [['Geen wifi na het installeren? Met een netwerkkabel lukt het vaak meteen.', 'No wifi after installing? With a network cable it often works straight away.'],
       rect(90, 30, 60, 70, 'case', 4) + '<path d="M60 40q-14-14-28 0M54 48q-8-8-16 0" class="w"/>' + tx(46, 68, '✗', 'mid small bad') + tx(46, 92, 'wifi', 'mid tiny') +
       '<path d="M150 80H200V100" class="w"/>' + rect(192, 100, 16, 10, 'plug', 2) + tx(196, 60, '✓', 'mid small ok') + tx(196, 40, L('kabel', 'cable'), 'mid tiny')],
+  ],
+  /* ---------- Hoe software werkt en AI laat programmeren ---------- */
+  'prog-een-naam-voor-een-geheugenvakje': [
+    [['Wat in punten zit, verandert bij elke munt en elke spin.', 'What is in points changes with every coin and every spider.'],
+      [['0', ''], ['10', '+10'], ['20', '+10'], ['15', '−5']].map(([v, d], i) => rect(14 + i * 58, 46, 40, 30, i === 3 ? 'hot' : 'paper', 4) + tx(34 + i * 58, 66, v, 'mid small') + (d ? tx(5 + i * 58, 40, d, 'mid tiny one') : '') + (i < 3 ? arrow(56 + i * 58, 61, 70 + i * 58, 61) : '')).join('') +
+      tx(120, 24, L('punten', 'points'), 'mid tiny') + tx(120, 104, L('munt, munt, spin', 'coin, coin, spider'), 'mid tiny')],
+  ],
+  'prog-een-stukje-dat-je-vaker-gebruikt': [
+    [['Eén functie, drie keer aangeroepen met een andere zijde.', 'One function, called three times with a different side.'],
+      [[1, 18], [2, 30], [3, 42]].map(([n, z], i) => rect([24, 96, 168][i], 76 - z, z, z, 'part', 2) + tx([24, 96, 168][i] + z / 2, 104, L('vierkant(', 'square(') + n + ')', 'mid tiny')).join('') + tx(120, 20, L('vierkant(zijde)', 'square(side)'), 'mid tiny one')],
+  ],
+  'prog-een-app-en-een-server': [
+    [['De app vraagt het weer, de server stuurt alleen getallen, de app tekent de wolk.', 'The app asks for the weather, the server sends only numbers, the app draws the cloud.'],
+      phone(36, 60) + '<path d="M26 58a8 8 0 0 1 10-10a10 10 0 0 1 18 4a6 6 0 0 1 0 12H28a6 6 0 0 1-2-6z" class="bubble"/>' +
+      arrow(60, 40, 168, 40) + tx(114, 32, 'Utrecht?', 'mid tiny') + arrow(168, 78, 60, 78) + tx(114, 94, L('7, regen, wind 4', '7, rain, wind 4'), 'mid tiny one') +
+      [0, 1, 2].map((i) => rect(176, 30 + i * 20, 52, 16, 'router', 3)).join('') + tx(202, 104, 'server', 'mid tiny')],
+  ],
+  'prog-zeg-precies-wat-je-wilt': [
+    [['Met alle vier erbij krijg je de timer die je bedoelde.', 'With all four included you get the timer you meant.'],
+      rect(16, 26, 80, 60, 'part', 6) + tx(56, 50, '0:00', 'mid small') + [0, 1, 2].map((i) => rect(28 + i * 20, 62, 14, 10, 'paper', 2)).join('') + tx(56, 104, L('maak een timer', 'make a timer'), 'mid tiny') +
+      rect(132, 14, 96, 76, 'part', 6) + tx(180, 40, '0:00', 'mid big') + rect(140, 56, 38, 24, 'paper', 4) + rect(184, 56, 38, 24, 'paper', 4) + tx(159, 72, '+', 'mid small') + tx(203, 72, '−', 'mid small') +
+      tx(180, 108, L('piep, piep, piep', 'beep, beep, beep'), 'mid tiny one')],
+  ],
+  'prog-fouten-vinden': [
+    [['Aantal is vanaf de eerste ronde één te groot, dus de fout zit vóór de lus.', 'Count is one too big from the first round, so the mistake is before the loop.'],
+      tx(60, 20, L('totaal', 'total'), 'mid tiny') + tx(120, 20, L('aantal', 'count'), 'mid tiny') + tx(192, 20, L('verwacht', 'expected'), 'mid tiny') +
+      [['4', '2', '1'], ['10', '3', '2'], ['18', '4', '3']].map(([a, b, c], i) => rect(36, 28 + i * 28, 48, 22, 'paper', 3) + tx(60, 43 + i * 28, a, 'mid small') + rect(96, 28 + i * 28, 48, 22, 'hot', 3) + tx(120, 43 + i * 28, b, 'mid small') + tx(192, 43 + i * 28, c, 'mid small')).join('')],
+  ],
+  'prog-testen-of-het-klopt': [
+    [['Alleen de test op de grens, bij 50 euro, vindt de fout.', 'Only the test at the limit, at 50 euro, finds the mistake.'],
+      [['49', '49', '49', true], ['50', '45', '50', false], ['80', '72', '72', true]].map(([a, w, g, ok], i) => tx(30, 34 + i * 30, String(a), 'mid small') + arrow(46, 30 + i * 30, 70, 30 + i * 30) +
+        tx(110, 34 + i * 30, L('verwacht ', 'expected ') + w, 'mid tiny') + tx(178, 34 + i * 30, L('kreeg ', 'got ') + g, 'mid tiny' + (ok ? '' : ' one')) + tx(222, 35 + i * 30, ok ? '✓' : '✗', 'mid small ' + (ok ? 'ok' : 'bad'))).join('')],
+  ],
+  'prog-versies-bewaren': [
+    [['Vóór knop verplaatst werkt het, erna niet: daar zit de fout.', 'Before button moved it works, after it does not: that is where the mistake is.'],
+      '<path d="M14 56H226" class="w"/>' + [[40, L('kleuren', 'colours'), true], [120, L('knop verplaatst', 'button moved'), false], [200, L('teksten', 'texts'), false]].map(([x, s, ok]) =>
+        '<circle cx="' + x + '" cy="56" r="8" class="' + (ok ? 'node' : 'hot') + '"/>' + tx(+x, 36, String(s), 'mid tiny') + tx(+x, 84, ok ? '✓' : '✗', 'mid small ' + (ok ? 'ok' : 'bad'))).join('') +
+      tx(120, 108, L('één commit, één verschil', 'one commit, one difference'), 'mid tiny one')],
+  ],
+  'prog-ai-hoe-een-ai-code-schrijft': [
+    [['Je vroeg om 50 euro of meer, maar de AI kiest het gewone patroon.', 'You asked for 50 euro or more, but the AI picks the common pattern.'],
+      bubble(14, 16, 110, 28, L('50 euro of meer', '50 euro or more')) + arrow(70, 56, 70, 74) +
+      rect(14, 78, 110, 26, 'code', 4) + tx(69, 95, L('bedrag > 50', 'amount > 50'), 'mid tiny codetx') + tx(184, 40, L('jij bedoelde', 'you meant'), 'mid tiny') + tx(184, 58, '>= 50', 'mid small') + tx(184, 82, L('vaak gezien', 'seen often'), 'mid tiny') + tx(184, 100, '> 50', 'mid small one')],
+  ],
+  'prog-ai-de-ai-kent-je-project-niet': [
+    [['Twee soorten meldingen in één app, omdat de AI de bestaande niet zag.', 'Two kinds of messages in one app, because the AI did not see the existing one.'],
+      rect(84, 6, 72, 108, 'part', 8) + rect(90, 14, 60, 14, 'hot', 3) + rect(90, 92, 60, 14, 'bubble ok', 3) + tx(196, 25, L('nieuw', 'new'), 'mid tiny one') + tx(196, 103, L('toonMelding', 'showMessage'), 'mid tiny') +
+      tx(44, 60, '2×', 'mid big')],
+  ],
+  'prog-ai-lezen-wat-de-ai-schreef': [
+    [['Bij elke deling hoort de vraag: kan wat eronder staat nul zijn?', 'Every division comes with the question: can what is below it be zero?'],
+      rect(12, 18, 134, 84, 'code', 6) + tx(20, 40, L('totaal = 0', 'total = 0'), 'tiny codetx') + tx(20, 60, L('+ elk cijfer', '+ every grade'), 'tiny codetx') + tx(20, 80, L('totaal / len(cijfers)', 'total / len(grades)'), 'tiny codetx') +
+      bubble(156, 40, 76, 28, L('lege lijst?', 'empty list?'), 'ok') + tx(194, 96, '÷ 0', 'mid small one')],
+  ],
+  'prog-ai-als-de-ai-iets-verzint': [
+    [['math.square_area bestaat niet. Zijde keer zijde is gewoon het antwoord.', 'math.square_area does not exist. Side times side is simply the answer.'],
+      rect(14, 22, 160, 26, 'code', 4) + tx(94, 39, 'math.square_area(z)', 'mid tiny codetx') + tx(200, 40, '✗', 'mid small bad') +
+      rect(14, 70, 160, 26, 'code', 4) + tx(94, 87, L('zijde * zijde', 'side * side'), 'mid tiny codetx') + tx(200, 88, '✓', 'mid small ok')],
+  ],
+  'prog-ai-een-ai-die-zelf-test': [
+    [['Schrijven, testen en herstellen, tot alle drie de tests groen zijn.', 'Write, test and fix, until all three tests are green.'],
+      [[60, 28, L('schrijf', 'write')], [100, 96, 'test'], [20, 96, L('herstel', 'fix')]].map(([x, y, s]) => rect(+x - 28, +y - 12, 56, 22, 'paper', 4) + tx(+x, +y + 3, String(s), 'mid tiny')).join('') +
+      arrow(76, 40, 92, 82) + arrow(70, 98, 50, 98) + arrow(28, 82, 44, 40) + [0, 1, 2].map((i) => tx(160 + i * 24, 64, '✓', 'mid small ok')).join('') + tx(184, 92, L('alles groen', 'all green'), 'mid tiny')],
+  ],
+  'prog-ai-veilig-met-code-van-ai': [
+    [['Een stukje opdracht in het zoekveld laat de databank alle leden tonen.', 'A bit of instruction in the search field makes the database show all members.'],
+      rect(10, 20, 120, 24, 'paper', 12) + tx(70, 36, L('of laat iedereen zien', 'or show everyone'), 'mid tiny one') + arrow(70, 50, 70, 64) +
+      [0, 1, 2, 3].map((i) => rect(14 + (i % 2) * 58, 70 + Math.floor(i / 2) * 22, 52, 16, 'hot', 3)).join('') + tx(190, 60, L('alle leden', 'all members'), 'mid tiny') + tx(190, 80, L('met adres', 'with address'), 'mid tiny')],
   ],
 };
