@@ -30,22 +30,16 @@ function overflow(svg: string): string[] {
 
 /* Op een donker blokje (t-chip, t-code) is gewone tekst donker op donker; daar hoort t-chiptx of t-codetx bij.
    Aanleiding: de labels van blok() in Hoe apparaten werken waren niet te lezen. */
-const DARK: Record<string, string> = { 't-chip': 't-chiptx', 't-code': 't-codetx' };
+const DARK = ['t-chip', 't-code'], LIGHT = ['t-chiptx', 't-codetx', 't-hot', 't-one', 't-ok', 't-bad'];
 function unreadable(svg: string): string[] {
   const out: string[] = [];
-  const rects: { x: number; y: number; w: number; h: number; dark: string }[] = [];
-  for (const m of svg.matchAll(/<g\b([^>]*)>|<\/g>|<rect x="([-\d.]+)" y="([-\d.]+)" width="([\d.]+)" height="([\d.]+)"[^>]*class="([^"]*)"|<text x="([-\d.]+)" y="([-\d.]+)" class="([^"]*)">([\s\S]*?)<\/text>/g)) {
-    if (m[0].startsWith('<rect')) {
-      const dark = m[6].split(/\s+/).find((c) => DARK[c]);
-      if (dark) rects.push({ x: +m[2], y: +m[3], w: +m[4], h: +m[5], dark });
-      else rects.push({ x: +m[2], y: +m[3], w: +m[4], h: +m[5], dark: '' });
-      continue;
-    }
-    if (!m[0].startsWith('<text')) continue;
-    const x = +m[7], y = +m[8] - 3, cls = m[9].split(/\s+/);
+  const rects: { x: number; y: number; w: number; h: number; dark: boolean }[] = [];
+  for (const m of svg.matchAll(/<rect x="([-\d.]+)" y="([-\d.]+)" width="([\d.]+)" height="([\d.]+)"[^>]*class="([^"]*)"|<text x="([-\d.]+)" y="([-\d.]+)" class="([^"]*)">([\s\S]*?)<\/text>/g)) {
+    if (m[1] !== undefined) { rects.push({ x: +m[1], y: +m[2], w: +m[3], h: +m[4], dark: m[5].split(/\s+/).some((c) => DARK.includes(c)) }); continue; }
+    const x = +m[6], y = +m[7] - 3, cls = m[8].split(/\s+/);
     /* Het laatst getekende blokje onder de tekst bepaalt de achtergrond. */
     const under = rects.filter((r) => x >= r.x && x <= r.x + r.w && y >= r.y && y <= r.y + r.h).pop();
-    if (under?.dark && !cls.includes(DARK[under.dark]) && !['t-hot', 't-one', 't-ok', 't-bad'].some((c) => cls.includes(c))) out.push(JSON.stringify(m[10].replace(/<[^>]+>/g, '')) + ' op ' + under.dark);
+    if (under?.dark && !LIGHT.some((c) => cls.includes(c))) out.push(JSON.stringify(m[9].replace(/<[^>]+>/g, '')) + ' op een donker blokje');
   }
   return out;
 }
