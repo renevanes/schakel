@@ -1,6 +1,7 @@
 /** Hoe apparaten werken, deel 4: Beeld. */
 import type { PcLesson } from '../pc-lessen';
 import { card, q } from './kaart';
+import { multi } from '../kijk-vragen';
 
 export const BEELD_LESSEN: PcLesson[] = [
   {
@@ -85,7 +86,7 @@ export const BEELD_LESSEN: PcLesson[] = [
     ],
     widget: { w: 'rgbMengen', h: ['Meng de kleur', 'Mix the colour'], p: ['Schuif aan het rode, groene en blauwe lampje tot jouw kleur gelijk is aan de gevraagde kleur.', 'Slide the red, green and blue light until your colour matches the colour asked for.'], goal: ['Meng alle drie de kleuren.', 'Mix all three colours.'] },
     quiz: [
-      q(['Welke lampjes van een pixel branden als je geel ziet?', 'Which lights of a pixel are on when you see yellow?'], [['Rood en groen', 'Red and green'], ['Alleen een geel lampje', 'Only a yellow light'], ['Blauw en groen', 'Blue and green'], ['Rood en blauw', 'Red and blue']], ['Rood en groen licht samen prikkelen dezelfde kegeltjes als geel licht.', 'Red and green light together stimulate the same cones as yellow light.']),
+      multi(['Welke lampjes van een pixel branden als je geel ziet?', 'Which lights of a pixel are on when you see yellow?'], [['Het rode lampje', 'The red light'], ['Het groene lampje', 'The green light'], ['Het blauwe lampje', 'The blue light'], ['Een apart geel lampje', 'A separate yellow light']], [0, 1], ['Rood en groen licht samen prikkelen dezelfde kegeltjes als geel licht. Een pixel heeft geen geel lampje, en blauw staat uit.', 'Red and green light together trigger the same cones as yellow light. A pixel has no yellow light, and blue is off.']),
       q(['Hoeveel kleuren kan een pixel met 8 bits per kleur maken?', 'How many colours can a pixel with 8 bits per colour make?'], [['Ruim zestien miljoen', 'Over sixteen million'], ['Precies 256 kleuren', 'Exactly 256 colours'], ['768, want 3 × 256', '768, because 3 × 256'], ['Drie: rood, groen en blauw', 'Three: red, green and blue']], ['256 keer 256 keer 256 is 16 777 216.', '256 times 256 times 256 is 16,777,216.']),
       q(['Waarom gebruikt een printer andere grondkleuren dan een scherm?', 'Why does a printer use different primaries from a screen?'], [['Inkt haalt kleur weg uit wit licht, een scherm telt licht op', 'Ink takes colour away from white light, a screen adds light'], ['Printers zijn ouder dan schermen en gebruiken nog de oude kleuren', 'Printers are older than screens and still use the old colours'], ['Rode inkt bestaat niet, dus een printer moet het anders doen', 'Red ink does not exist, so a printer has to do it differently'], ['Papier is zwart en de inkt geeft zelf licht', 'Paper is black and the ink gives off light itself']], ['Met licht tel je op, met inkt trek je af.', 'With light you add, with ink you subtract.']),
     ],

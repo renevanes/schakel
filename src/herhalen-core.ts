@@ -22,13 +22,17 @@ export const ROUND = 5;
 
 type Pick = (x: readonly [string, string]) => string;
 
-/** De vragen van een kijkles, met de antwoorden in een andere volgorde dan in de les. */
+/** De vragen van een kijkles, met de antwoorden in een andere volgorde dan in de les. Ordenen en meer goed blijven in de les. */
 export function kijkCards(L: PcLesson, w: Pick, href = '#' + L.slug): ReviewCard[] {
-  return L.quiz.map((q, n) => {
+  return L.quiz.flatMap((q, n) => {
+    if (q.kind) return [];
     const order = shuffle(q.opts.map((_, i) => i));
-    return { id: L.slug + '/quiz-' + n, slug: L.slug, title: w(L.title), href, question: w(q.q), options: order.map((i) => w(q.opts[i])), answer: order.indexOf(q.a), why: w(q.why) };
+    return [{ id: L.slug + '/quiz-' + n, slug: L.slug, title: w(L.title), href, question: w(q.q), options: order.map((i) => w(q.opts[i])), answer: order.indexOf(q.a), why: w(q.why) }];
   });
 }
+
+/** Welke vragen van een kijkles niet in Herhalen komen (ordenen en meer goed), voor de lijst van kijklessen. */
+export const notInReview = (L: PcLesson): number[] => L.quiz.flatMap((q, n) => q.kind ? [n] : []);
 
 /** De oefenvragen van een bouwles: voorspellen, onderdeel herkennen en een woord. */
 export function buildCards(c: Content, L: Lesson, ask: { part: string; word: string }): ReviewCard[] {

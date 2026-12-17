@@ -6,6 +6,7 @@
  */
 import type { PcLesson, Words } from './pc-lessen';
 import { KIJK_VERDIEPING } from './kijk-verdieping';
+import { multi } from './kijk-vragen';
 
 export const VERHAAL_CHAPTER_ID = 15;
 export const VERHAAL_CHAPTER = { key: String(VERHAAL_CHAPTER_ID), title: ['Wat een computer doet', 'What a computer does'] as Words, sub: ['Wat een computer doet, waar hij van gemaakt is en hoe hij steeds kleiner werd', 'What a computer does, what it is made of and how it kept getting smaller'] as Words, icon: 'story' };
@@ -46,7 +47,7 @@ export const VERHAAL_LESSONS: PcLesson[] = [
     quiz: [
       q(['Wat is een foto voor een computer?', 'What is a photo to a computer?'], [['Een lange rij getallen', 'A long row of numbers'], ['Een klein schilderijtje in de chip', 'A small painting inside the chip'], ['Een geluid', 'A sound'], ["Eén getal voor de hele foto","One number for the whole photo"]], ['Elk puntje van de foto is een paar getallen: hoeveel rood, groen en blauw.', 'Every dot of the photo is a few numbers: how much red, green and blue.']),
       q(['Hoeveel standen heeft één draadje in een computer?', 'How many states does one wire in a computer have?'], [['Twee: aan en uit', 'Two: on and off'], ['Tien: 0 tot en met 9', 'Ten: 0 to 9'], ['Zoveel als je wilt', 'As many as you like'], ["Acht: één voor elke plek in een byte","Eight: one for each place in a byte"]], ['Stroom staat erop of niet. Daarom rekent een computer met alleen 1 en 0.', 'Current is on it or not. That is why a computer calculates with only 1 and 0.']),
-      q(['Welke drie dingen doet een computer steeds?', 'Which three things does a computer keep doing?'], [['Onthouden, rekenen en laten zien', 'Remember, calculate and show'], ['Tekenen, zingen en praten', 'Draw, sing and talk'], ['Opladen, afkoelen en wachten', 'Charge, cool down and wait'], ["Meten, opslaan en alles wissen","Measure, store and erase everything"]], ['Ook tekenen en praten zijn voor een computer onthouden, rekenen en laten zien, heel vaak achter elkaar.', 'Even drawing and talking are, to a computer, remembering, calculating and showing, many times in a row.']),
+      multi(['Wat doet een computer steeds?', 'What does a computer keep doing?'], [['Onthouden', 'Remembering'], ['Rekenen', 'Calculating'], ['Laten zien', 'Showing'], ['Zelf bedenken wat er moet gebeuren', 'Deciding for itself what should happen'], ['Met de cijfers 0 tot en met 9 werken', 'Working with the digits 0 to 9']], [0, 1, 2], ['Een computer doet maar drie dingen: onthouden, rekenen en laten zien, heel vaak per seconde. Hij bedenkt niets zelf en kent alleen aan en uit, 1 en 0.', 'A computer does only three things: remembering, calculating and showing, very many times a second. It thinks up nothing itself and only knows on and off, 1 and 0.']),
     ],
   },
   {

@@ -17,7 +17,7 @@ import { BOARD_SPOTS } from './content/moederbord';
 import { KIJK_DATA, PC_CHAPTER_ID } from './content/kijk-index.gen';
 import { BOOT_START, BOOT_STEPS, MICRO_LINES, MICRO_OPS, MICRO_START, microRight, PC_OPTIONS, PC_START, bootRight, checkPc, leak, levelsOf, readBit, refresh, valueOf, yearsAtOneTick, type PcPick, type PcSlot } from './pc-core';
 import { icon, nameLinks } from './icons';
-import { indexedQuestion, questionStatus } from './question-core';
+import { kijkQuestion, questionStatus } from './question-core';
 import { attemptFor, extraQuestions, mountQuestion, mountReview, questionSlot, questionsIntro, quizSummary, reviewSlot } from './question-view';
 import { lang, t } from './i18n';
 import { earn } from './rewards';
@@ -266,7 +266,7 @@ export function renderKijkLesson(set: KijkSet, slug: string): void {
   const mk = L.make ? 1 : 0;
   const makeUnits = computer && L.make ? Math.max(1, L.make.steps.length) : mk;
   const facts = () => coverEstimate(...kijkEstimate(L));
-  const questions = L.quiz.map((q, n) => indexedQuestion('quiz-' + n, w(q.q), q.opts.map(w), q.a, w(q.why))).concat(extraQuestions(L.slug));
+  const questions = L.quiz.map((q, n) => kijkQuestion(q, n, w)).concat(extraQuestions(L.slug));
   const unanswered = (n: number) => questionStatus(questions[n], attemptFor(L.slug, questions[n])) === 'unanswered';
   const questionsLeft = () => { const result = quizSummary(L.slug, questions); return result.unanswered + result.wrong; };
   const ready = () => !!store.done[L.slug] || questionsLeft() === 0;

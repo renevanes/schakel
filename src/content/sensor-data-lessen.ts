@@ -4,6 +4,7 @@
  * Het proefje staat in src/sensor-data.ts. Teksten als [Nederlands, Engels].
  */
 import type { PcLesson, Words } from './pc-lessen';
+import { multi } from './kijk-vragen';
 
 export const SDATA_CHAPTER_ID = 34;
 /** De sleutel is die van het programmeerhoofdstuk, zodat de kijkles en de programmeerlessen één hoofdstuk zijn. */
@@ -47,7 +48,7 @@ export const SDATA_LESSONS: PcLesson[] = [
     quiz: [
       q(['Je meet 18, 20 en 22 graden. Wat is het gemiddelde?', 'You measure 18, 20 and 22 degrees. What is the average?'], [['20 graden', '20 degrees'], ['22 graden', '22 degrees'], ['60 graden', '60 degrees'], ['18 graden', '18 degrees']], ['18 + 20 + 22 = 60, en 60 gedeeld door 3 metingen is 20.', '18 + 20 + 22 = 60, and 60 divided by 3 measurements is 20.']),
       q(['Eén meting is 35 graden, de rest rond 21. Wat doet die uitschieter met het gemiddelde?', 'One measurement is 35 degrees, the rest around 21. What does that outlier do to the average?'], [['Hij trekt het gemiddelde omhoog', 'It pulls the average up'], ['Hij telt niet mee in het gemiddelde', 'It does not count in the average'], ['Hij trekt het gemiddelde omlaag', 'It pulls the average down'], ['Hij laat het gemiddelde precies gelijk', 'It leaves the average exactly the same']], ['Alle metingen tellen mee in de som. Eén hoge meting maakt de som en dus het gemiddelde hoger.', 'All measurements count in the sum. One high measurement makes the sum, and so the average, higher.']),
-      q(['In een grafiek schiet de lijn steil omhoog, van 20 naar 22 graden. Waarom kan dat toch weinig zijn?', 'In a graph the line shoots up steeply, from 20 to 22 degrees. Why can that still be little?'], [['De staande as begint niet bij 0, dus is ingezoomd', 'The vertical axis does not start at 0, so it is zoomed in'], ['Een steile lijn betekent altijd een kleine verandering', 'A steep line always means a small change'], ['Graden tellen in een grafiek maar half mee', 'Degrees only count for half in a graph'], ['De sensor meet hoger als de lijn steil is', 'The sensor measures higher when the line is steep']], ['Twee graden over de hele hoogte lijkt veel. Vanaf 0 getekend is het een klein stapje.', 'Two degrees over the whole height looks like a lot. Drawn from 0 it is a small step.']),
+      multi(['Wat vertelt het gemiddelde van een dag metingen je níet?', 'What does the average of a day of measurements not tell you?'], [['Wanneer het het warmst was', 'When it was warmest'], ['Wanneer het het koudst was', 'When it was coldest'], ['Hoe warm het meestal was', 'How warm it usually was'], ['Rond welke temperatuur de metingen lagen', 'Around which temperature the measurements were']], [0, 1], ['Het gemiddelde zegt rond welke temperatuur de metingen lagen. Wanneer het warm of koud was, zie je alleen in de grafiek.', 'The average tells you around which temperature the measurements were. When it was warm or cold, you only see in the graph.']),
     ],
   },
 ];

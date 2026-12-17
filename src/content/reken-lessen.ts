@@ -5,6 +5,7 @@
  * Teksten staan als [Nederlands, Engels], net als in pc-lessen.ts.
  */
 import type { PcLesson, Words } from './pc-lessen';
+import { multi } from './kijk-vragen';
 
 export const REKEN_CHAPTER_ID = 14;
 export const REKEN_CHAPTER = { key: String(REKEN_CHAPTER_ID), title: ['Rekenen met lampjes', 'Calculating with lights'] as Words, sub: ['Van een schakelaar en een lampje tot plus, min, keer en delen', 'From a switch and a light to plus, minus, times and divide'] as Words, icon: 'calc' };
@@ -53,7 +54,7 @@ export const REKEN_LESSONS: PcLesson[] = [
     ],
     widget: { w: 'getal', h: ['Maak het getal', 'Make the number'], p: ['Tik op de lampjes tot je het getal hebt.', 'Tap the lights until you have the number.'], goal: ['Maak 5, dan 9 en dan 14.', 'Make 5, then 9 and then 14.'] },
     quiz: [
-      q(['Welke lampjes branden bij het getal 6?', 'Which lights are on for the number 6?'], [['4 en 2', '4 and 2'], ['6 lampjes', '6 lights'], ['8 en 1', '8 and 1'], ["4 en 1","4 and 1"]], ['4 + 2 = 6. Elk lampje doet één keer mee.', '4 + 2 = 6. Each light takes part once.']),
+      multi(['Welke lampjes branden bij het getal 6?', 'Which lights are on for the number 6?'], [['Het lampje van 8', 'The light worth 8'], ['Het lampje van 4', 'The light worth 4'], ['Het lampje van 2', 'The light worth 2'], ['Het lampje van 1', 'The light worth 1']], [1, 2], ['4 + 2 = 6. Het lampje van 8 is te veel, en met 1 erbij kom je op 7.', '4 + 2 = 6. The light worth 8 is too much, and adding 1 makes 7.']),
       q(['Wat is het grootste getal met vier lampjes?', 'What is the largest number with four lights?'], [['15', '15'], ['4', '4'], ['16', '16'], ["14","14"]], ['8 + 4 + 2 + 1 = 15. Voor 16 heb je een vijfde lampje nodig.', '8 + 4 + 2 + 1 = 15. For 16 you need a fifth light.']),
       q(['Een vijfde lampje komt links erbij. Wat is het waard?', 'A fifth light is added on the left. What is it worth?'], [['16', '16'], ['10', '10'], ['9', '9'], ["8","8"]], ['Steeds dubbel: 1, 2, 4, 8, 16.', 'Always double: 1, 2, 4, 8, 16.']),
     ],

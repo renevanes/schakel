@@ -1,6 +1,7 @@
 /** Hoe apparaten werken, Vakroute: signalen uitgerekend. */
 import type { PcLesson } from '../pc-lessen';
 import { card, q } from './kaart';
+import { order } from '../kijk-vragen';
 
 export const SIGNALEN_LESSEN: PcLesson[] = [
   {
@@ -154,7 +155,7 @@ export const SIGNALEN_LESSEN: PcLesson[] = [
     ],
     widget: { w: 'blokjesKleiner', h: ['Hoeveel keer kleiner?', 'How many times smaller?'], p: ['Een blokje heeft 64 getallen. Na afronden blijven er een paar over die geen nul zijn. Kies hoeveel keer kleiner het blokje wordt.', 'A block has 64 numbers. After rounding a few remain that are not zero. Choose how many times smaller the block becomes.'], goal: ['Reken alle drie de blokjes goed uit.', 'Work out all three blocks correctly.'] },
     quiz: [
-      q(['Waarom kun je de fijne patroontjes van een blokje meestal weglaten?', 'Why can you usually leave out the fine patterns of a block?'], [['Binnen een blokje verandert de kleur meestal rustig', 'Within a block the colour usually changes calmly'], ['Fijne patroontjes zijn altijd fouten van de camera', 'Fine patterns are always mistakes made by the camera'], ['Ze passen niet in het bestand, want dat is te klein', 'They do not fit in the file, because it is too small'], ['Schermen kunnen zulke fijne streepjes niet tonen', 'Screens cannot show such fine stripes at all']], ['Ze zijn bijna nul, en worden na afronden nul.', 'They are almost zero, and become zero after rounding.']),
+      order(['Zet op volgorde hoe een foto kleiner wordt gemaakt.', 'Put in order how a photo is made smaller.'], [['De foto in blokjes van 8 bij 8 pixels knippen', 'Cut the photo into blocks of 8 by 8 pixels'], ['Elk blokje omrekenen naar patroontjes', 'Convert each block into patterns'], ['Elk getal delen door een vaste maat en afronden', 'Divide each number by a fixed amount and round'], ['In een zigzag opschrijven wat geen nul is', 'Write down what is not zero in a zigzag']], ['Na het afronden zijn de meeste fijne patroontjes nul geworden, dus valt er veel weg te laten.', 'After rounding most fine patterns have become zero, so a lot can be left out.']),
       q(['Op welk moment gaat er echt iets verloren?', 'At what moment is something really lost?'], [['Bij het afronden', 'When rounding'], ['Bij het knippen in blokjes', 'When cutting into blocks'], ['Bij het omrekenen naar patroontjes', 'When converting to patterns'], ['Bij het opslaan op de schijf', 'When saving to the disk']], ['De rest kun je precies terugrekenen.', 'The rest can be calculated back exactly.']),
       q(['Waarom zie je soms vierkantjes in een foto die te klein is gemaakt?', 'Why do you sometimes see squares in a photo made too small?'], [['Elk blokje van 8 bij 8 is apart afgerond', 'Each block of 8 by 8 was rounded separately'], ['Het scherm is kapot op die plekken', 'The screen is broken in those places'], ['De camera had vierkante pixels die je nu ziet', 'The camera had square pixels that you now see'], ['De foto is te groot voor het scherm', 'The photo is too big for the screen']], ['De randen van de blokjes sluiten dan niet meer aan.', 'The edges of the blocks then no longer join up.']),
     ],

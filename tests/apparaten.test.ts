@@ -15,7 +15,7 @@ describe('pad Hoe apparaten werken', () => {
       expect(L.cards.length, L.slug).toBeGreaterThanOrEqual(4);
       for (const c of L.cards) expect(c.levels, L.slug).toBeTruthy();
       expect(L.quiz.length, L.slug).toBeGreaterThanOrEqual(3);
-      for (const q of L.quiz) { expect(q.a).toBe(0); expect(q.opts.length).toBe(4); }
+      for (const q of L.quiz) { if (q.kind) expect(q.opts.length).toBeGreaterThanOrEqual(4); else { expect(q.a).toBe(0); expect(q.opts.length).toBe(4); } }
     }
   });
 

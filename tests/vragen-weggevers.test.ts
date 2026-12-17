@@ -26,15 +26,27 @@ function weggevers(): Fout[] {
   const check = (pad: string, waar: string, opts: readonly (readonly string[])[], a: number) => {
     for (const taal of [0, 1]) if (verraadt(opts.map((o) => o[taal]), a)) out.push({ pad, waar: `${waar} (${taal ? 'en' : 'nl'}): ${opts[a][taal]}` });
   };
+  /* Meer goed: verraadt het als zelfs het kortste goede antwoord duidelijk langer is dan elk fout antwoord. */
+  const meerGoed = (pad: string, waar: string, opts: readonly (readonly string[])[], goed: readonly number[]) => {
+    for (const taal of [0, 1]) {
+      const kort = goed.reduce((k, i) => opts[i][taal].length < opts[k][taal].length ? i : k, goed[0]);
+      const rest = [opts[kort][taal], ...opts.filter((_, i) => !goed.includes(i)).map((o) => o[taal])];
+      if (verraadt(rest, 0)) out.push({ pad, waar: `${waar} (${taal ? 'en' : 'nl'}, meer goed): ${opts[kort][taal]}` });
+    }
+  };
   for (const k of KIJK) {
     const pad = PATHS.find((p) => p.chapters.includes(k.id))?.key ?? 'geen pad';
-    for (const L of k.lessons) L.quiz.forEach((q, i) => check(pad, `${L.slug}:${i}`, q.opts, q.a));
+    for (const L of k.lessons) L.quiz.forEach((q, i) => {
+      if (q.kind === 'multiple') meerGoed(pad, `${L.slug}:${i}`, q.opts, q.a);
+      else if (q.kind !== 'order') check(pad, `${L.slug}:${i}`, q.opts, q.a);
+    });
   }
   nl.lessons.forEach((L, i) => check('bouwles', L.slug, L.predict.opts.map((o, j) => [o, en.lessons[i].predict.opts[j]]), L.predict.a));
   for (const m of theoryModules()) m.quiz.forEach((q, i) => check('theorie', `${m.slug}:${i}`, q.opts.map((o, j) => [o, theoryEn[m.slug]?.quiz[i]?.[1][j] ?? o]), q.a));
   for (const [slug, v] of Object.entries(beginner)) check('begin', slug, v.check.options, v.check.answer);
   for (const bank of [lessonQuestions, extraLessonQuestions]) for (const qs of Object.values(bank)) for (const q of qs)
     if (q.kind === 'single') check('code', q.id, q.options.map((o) => o.text), q.options.findIndex((o) => o.id === q.answer));
+    else if (q.kind === 'multiple') meerGoed('code', q.id, q.options.map((o) => o.text), q.answer.map((id) => q.options.findIndex((o) => o.id === id)));
   return out;
 }
 
