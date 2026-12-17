@@ -4591,7 +4591,6 @@ export const ui: Record<string, string> = {
   "Knop op het andere bordje": "Button on the other board",
   "Terug naar de vraag": "Back to the question",
   "Terug naar de route": "Back to the route",
-  "Uitstapje uit": "Side trip from",
   "Dit was de laatste les bij deze vraag.": "That was the last lesson for this question.",
   "Dit was de laatste les van deze route.": "That was the last lesson of this route.",
   "Ga terug naar je les: ": "Go back to your lesson: ",

@@ -1,5 +1,5 @@
 /**
- * Uitstapjes tussen de paden: een blok onder een kaart met de knop Dieper, bovenin de andere les de knop Terug naar je les,
+ * Uitstapjes tussen de paden: een blok onder een kaart met de knop Dieper, in de andere les brengt de sluitknop je terug naar je les,
  * en op het voorblad Komt ook voor in. De verbanden staan in content/uitstapjes.ts.
  * Geen nieuwe vensters: Dieper is een gewone link. Waar je vandaan kwam staat in het adres als ingang (?via=les-…, src/les-plek.ts).
  */
@@ -40,5 +40,5 @@ export function anderPad(toSlug: string): PathDef | undefined {
   const from = huidigeLes(), a = from ? homeOf(C, from) : undefined, b = homeOf(C, toSlug);
   return a && b && a.path.key !== b.path.key ? b.path : undefined;
 }
-/** Maakt van een link naar een les een uitstapje, zodat daar Terug naar je les staat. */
+/** Maakt van een link naar een les een uitstapje, zodat de sluitknop daar terug naar je les gaat. */
 export const alsUitstap = (html: string): string => html.replace(/href="([^"]*)"/, (_, href: string) => 'href="' + metVia(href, uitstapWaarde(C, location.hash)) + '"');
