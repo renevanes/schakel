@@ -2862,6 +2862,8 @@ export const ui: Record<string, string> = {
   " (lamp op het dak)": " (light on the roof)",
   "Volgende les": "Next lesson",
   'Vraag het Sam': "Ask Sam",
+  'Tik voor de chat of sleep Sam naar een andere plek.': "Tap to chat or drag Sam to another spot.",
+  'Verplaats Sam met de pijltjestoetsen. Met Home zet je Sam terug.': "Move Sam with the arrow keys. Press Home to reset the position.",
   "Stempel: ": "Stamp: ",
   "Nog geen stempel": "No stamp yet",
   "Op weg": "On your way",

@@ -524,12 +524,13 @@ a.series-link { color: var(--brand); min-height: 32px; }
 .chapter-end small { font-weight: 700; text-transform: uppercase; letter-spacing: .05em; font-size: 0.6875rem; }
 .chapter-end span { color: var(--ink); }
 
-/* Zet Sam naast het menu als er op Start geen vrije marge naast de kaarten is. */
+/* Op smalle schermen begint Sam naast het menu, zodat de knop geen tekst bedekt. */
 @media (max-width: 1239px) {
-  body.has-buddy:has(#vragen .start-qs) .tabs { padding-right: 50px; }
-  body.has-buddy:has(#vragen .start-qs) .tabs a { flex: 1 1 auto; font-size: min(.875rem, 4vw); }
-  body:has(#vragen .start-qs) .buddy-open {
-    width: 44px; height: 44px; right: calc(3px + env(safe-area-inset-right, 0px));
+  body.has-buddy:has(.buddy-open:not(.sam-moved)) .tabs { padding-right: 50px; }
+  body.has-buddy:has(.buddy-open:not(.sam-moved)) .tabs a { flex: 1 1 auto; font-size: min(.875rem, 4vw); }
+  body.has-buddy .buddy-open { width: 44px; height: 44px; }
+  body.has-buddy .buddy-open:not(.sam-moved) {
+    right: calc(3px + env(safe-area-inset-right, 0px));
     bottom: calc(1px + env(safe-area-inset-bottom, 0px)); box-shadow: none;
   }
 }

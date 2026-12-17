@@ -4,6 +4,7 @@ import config from './buddy-config.json';
 import { answerHtml, forServer, lessonOffer, newSession, pageSummary, type LessonSpot, type Turn } from './buddy-core';
 import { lang, t } from './i18n';
 import { samPortrait, samTip } from './sam';
+import { moveSam } from './sam-position';
 import { samLookRow } from './sam-kiezen';
 import { icon } from './icons';
 import { startTour } from './rondleiding';
@@ -104,7 +105,7 @@ export function mountBuddy(): void {
     t('Deze tips werken ook zonder internet.');
   document.body.append(panel);
 
-  /* Met een chatserver staat Sam op elke pagina klaar: een ronde knop rechtsonder, boven het menu. */
+  /* De losse chatknop is verplaatsbaar. De vaste hulpknop in de les blijft staan. */
   const open = document.createElement('button');
   if (buddyUrl) {
     open.type = 'button';
@@ -113,10 +114,12 @@ export function mountBuddy(): void {
     open.setAttribute('aria-haspopup', 'dialog');
     open.setAttribute('aria-controls', 'buddy');
     open.setAttribute('aria-label', t('Vraag het Sam'));
-    open.title = t('Vraag het Sam');
+    open.title = t('Tik voor de chat of sleep Sam naar een andere plek.');
+    open.setAttribute('aria-description', t('Verplaats Sam met de pijltjestoetsen. Met Home zet je Sam terug.'));
     open.innerHTML = samPortrait();
     document.body.append(open);
     document.body.classList.add('has-buddy');
+    moveSam(open);
   }
 
   /* Naar het invulvak, behalve op een aanraakscherm: daar blijft het toetsenbord dicht tot je zelf tikt. */
