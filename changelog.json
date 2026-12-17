@@ -1,5 +1,15 @@
 [
   {
+    "version": "0.295",
+    "date": "2026-12-17",
+    "changes": [
+      "Het pad Sensoren heeft een nieuw hoofdstuk Metingen bewaren en lezen: je leest een grafiek, rekent het gemiddelde uit, herkent een uitschieter en een misleidende as.",
+      "Nieuwe lessen: een temperatuurlogger die het gemiddelde laat zien, en een vochtgrafiek waarin je de ruis wegmiddelt.",
+      "In de programmeerlessen kun je nu delen en met Zet in grafiek een lijn van je metingen tekenen.",
+      "Ook in de andere paden raad je het goede antwoord op een vraag niet meer doordat het het langste is: Netwerk en veiligheid, Hoe AI werkt, Computer bouwen, Programmeren, Pc samenstellen en de verhaallessen van alle paden."
+    ]
+  },
+  {
     "version": "0.294",
     "date": "2026-12-17",
     "changes": [
