@@ -15,3 +15,6 @@
 .g-built { color: var(--hl); font-weight: 700; }
 .g-none { color: var(--muted); }
 .g-table .btn { min-height: 36px; padding: 4px 8px; }
+.g-route th:first-child { text-align: left; }
+.g-form .field { font-weight: 600; }
+.g-form .field :is(input, select) { min-height: 44px; font: inherit; font-weight: 400; padding: 8px 12px; border: 1px solid var(--line); border-radius: 10px; background: var(--surface); color: var(--ink); width: 100%; box-sizing: border-box; }

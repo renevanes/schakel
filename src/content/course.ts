@@ -1,4 +1,5 @@
 /** De doorlopende route. Bestaande bouw- en theoriekaarten blijven de practicum- en naslaglaag. */
+import { ZONDER_DIENSTEN } from '../pakket';
 export type Words = readonly [nl: string, en: string];
 export const levels = ['begrijpen', 'verklaren', 'ontwerpen'] as const;
 export type Level = typeof levels[number];
@@ -6,6 +7,7 @@ export type CourseChapter = {
   key: string; title: Words; goal: Words; flow: readonly Words[];
   text: Record<Level, readonly Words[]>;
   practice: { lesson: number; task: Words; check: Words };
+  /** Leeg in een pakket (src/pakket.ts): dat linkt niet naar andere sites. */
   theory: string; sources: readonly { label: Words; url: string }[];
 };
 const w = (nl: string, en: string): Words => [nl, en];
@@ -21,7 +23,7 @@ export const course: readonly CourseChapter[] = [
       ontwerpen:[w('Teken één stroomkring met LED en weerstand. Markeer waar je spanning over een onderdeel zou meten. Bereken in het eenvoudige model de stroom: (5 V − 2 V) / 1 kΩ ≈ 3 mA. De spanningsval van een echte LED verschilt per type en stroom.','Draw one loop with an LED and resistor. Mark where you would measure voltage across a part. Estimate current in a simple model: (5 V − 2 V) / 1 kΩ ≈ 3 mA. An actual LED’s voltage drop varies by type and current.'),w('Bedenk daarna waar een digitale ingang in dit schema een laag signaal krijgt. Een los eindje is geen betrouwbare nul; de ingang heeft een gedefinieerd spanningsniveau nodig.','Then decide where a digital input would get a low signal. A disconnected wire is not a reliable zero; the input needs a defined voltage level.')],
     },
     practice:{lesson:3,task:w('Voorspel wat er gebeurt als de kring op één plaats open is. Kijk na in de proef.','Predict what happens when the loop is open at one point. Check it in the experiment.'),check:w('Het lampje is uit. De voeding is er nog, maar er is geen gesloten stroompad door het lampje.','The light is off. Power is still available, but there is no closed path through the light.')},
-    theory:'stroom-en-spanning', sources:[{label:w('Petzold: logica met schakelaars','Petzold: logic with switches'),url:'https://www.codehiddenlanguage.com/Chapter06/'}],
+    theory:'stroom-en-spanning', sources:ZONDER_DIENSTEN ? [] : [{label:w('Petzold: logica met schakelaars','Petzold: logic with switches'),url:'https://www.codehiddenlanguage.com/Chapter06/'}],
   },
   {
     key:'poorten', title:w('Een schakelaar die een andere schakelaar bedient','A switch that controls another switch'),
@@ -33,7 +35,7 @@ export const course: readonly CourseChapter[] = [
       ontwerpen:[w('Maak eerst NIET met NEN(A, A); NEN is de NAND-poort. Draai daarna NEN(A, B) om om EN te krijgen. Maak OF door eerst A en B apart om te draaien en de twee resultaten naar één NEN te sturen.','First make NOT with NAND(A, A). Then invert NAND(A, B) to get AND. Make OR by inverting A and B separately and feeding both results to one NAND.'),w('Test de vier combinaties bij elk ontwerp. Een schakeling die bij 11 klopt kan voor 01 nog steeds fout zijn.','Test all four combinations for each design. A circuit that works for 11 can still fail for 01.')],
     },
     practice:{lesson:26,task:w('Probeer op het slot alle vier de standen. Noteer precies wanneer de uitgang actief is.','Try all four switch settings on the lock. Note exactly when its output is active.'),check:w('Alleen bij 11. Bij 01 en 10 heeft maar één ingang zijn toestemming gegeven.','Only at 11. At 01 and 10 only one input grants permission.')},
-    theory:'meer-poorten', sources:[{label:w('Nand to Tetris: poorten bouwen en testen','Nand to Tetris: build and test gates'),url:'https://www.nand2tetris.org/project01'},{label:w('Petzold: relais en poorten','Petzold: relays and gates'),url:'https://www.codehiddenlanguage.com/Chapter08/'}],
+    theory:'meer-poorten', sources:ZONDER_DIENSTEN ? [] : [{label:w('Nand to Tetris: poorten bouwen en testen','Nand to Tetris: build and test gates'),url:'https://www.nand2tetris.org/project01'},{label:w('Petzold: relais en poorten','Petzold: relays and gates'),url:'https://www.codehiddenlanguage.com/Chapter08/'}],
   },
   {
     key:'getallen',title:w('Getallen schrijven met lampjes','Writing numbers with lights'),
@@ -45,7 +47,7 @@ export const course: readonly CourseChapter[] = [
       ontwerpen:[w('Bedenk een test met 0000, 0001, 1000 en 1111. Daarmee controleer je de nul, het eerste en het laatste gewicht en de maximale waarde. Voeg 0111 → 1000 toe om te testen of meerdere bits tegelijk omslaan.','Make a test using 0000, 0001, 1000 and 1111. That checks zero, the lowest and highest weight, and the maximum. Add 0111 → 1000 to test several bits changing at once.'),w('Eenzelfde patroon kan gegevens of een instructie voorstellen. De bedrading en het programma bepalen hoe het wordt geïnterpreteerd.','The same pattern can stand for data or an instruction. Wiring and the program determine how it is interpreted.')],
     },
     practice:{lesson:10,task:w('Maak met vier lampjes eerst 7, dan 8 en daarna 11. Welke lampjes wisselen tussen 7 en 8?','Use four lights to show 7, then 8, then 11. Which lights change from 7 to 8?'),check:w('Alle vier: 0111 wordt 1000. Elf is 1011.','All four: 0111 becomes 1000. Eleven is 1011.')},
-    theory:'binair-tellen',sources:[{label:w('Petzold: tellen met andere talstelsels','Petzold: counting in other bases'),url:'https://www.codehiddenlanguage.com/Chapter10/'}],
+    theory:'binair-tellen',sources:ZONDER_DIENSTEN ? [] : [{label:w('Petzold: tellen met andere talstelsels','Petzold: counting in other bases'),url:'https://www.codehiddenlanguage.com/Chapter10/'}],
   },
   {
     key:'opteller',title:w('Waarom 1 + 1 in binair 10 wordt','Why 1 + 1 becomes 10 in binary'),
@@ -57,7 +59,7 @@ export const course: readonly CourseChapter[] = [
       ontwerpen:[w('Maak tussensignaal X = A ANDERS B (XOR). Het sombit is X ANDERS CarryIn; CarryOut is (A EN B) OF (X EN CarryIn). Test alle acht ingangencombinaties, dus ook precies twee en precies drie enen.','Make intermediate signal X = A XOR B. Sum is X XOR CarryIn; CarryOut is (A AND B) OR (X AND CarryIn). Test all eight input combinations, including exactly two and exactly three ones.'),w('Bij 0011 + 0101 loopt de overdracht door drie kolommen en wordt de uitkomst 1000. De poorten reageren niet letterlijk tegelijk: elke stap kost een beetje tijd (propagatietijd).','In 0011 + 0101, the carry runs through three columns and the answer is 1000. The gates do not respond literally at once: each step takes time (propagation delay).')],
     },
     practice:{lesson:19,task:w('Voorspel wat het overdrachtslampje tussen twee kolommen doet voor 11 + 01. Probeer het daarna.','Predict how the carry light between two columns behaves for 11 + 01. Then try it.'),check:w('De rechterkolom geeft een 1 door. De linkerkolom telt daardoor 1 + 0 + 1 en geeft ook een 1 door. De uitkomst is 100.','The right column passes on a 1. The left column then adds 1 + 0 + 1 and passes on another 1. The result is 100.')},
-    theory:'binair-optellen',sources:[{label:w('Petzold: optellen met poorten','Petzold: addition with gates'),url:'https://www.codehiddenlanguage.com/Chapter14/'},{label:w('Nand to Tetris: optellers en ALU','Nand to Tetris: adders and ALU'),url:'https://www.nand2tetris.org/project02'}],
+    theory:'binair-optellen',sources:ZONDER_DIENSTEN ? [] : [{label:w('Petzold: optellen met poorten','Petzold: addition with gates'),url:'https://www.codehiddenlanguage.com/Chapter14/'},{label:w('Nand to Tetris: optellers en ALU','Nand to Tetris: adders and ALU'),url:'https://www.nand2tetris.org/project02'}],
   },
   {
     key:'geheugen',title:w('Een uitkomst bewaren','Keeping a result'),
@@ -69,7 +71,7 @@ export const course: readonly CourseChapter[] = [
       ontwerpen:[w('Teken onder elkaar D, de klok en Q. Zet D eerst ruim vóór de actieve flank op 1 en wijzig D ruim erna naar 0. Markeer op je diagram wanneer Q mag veranderen.','Draw D, clock and Q in three rows. Set D to 1 well before the active edge, then back to 0 well after it. Mark when Q may change.'),w('Als D rond de flank te laat wisselt, is betrouwbaar opslaan niet gegarandeerd. Zoek daarvoor in het datablad op hoelang de ingang vóór en na de flank stabiel moet zijn (setup- en holdtijd).','If D changes too close to the edge, a reliable capture is not guaranteed. A datasheet specifies how long the input must be stable before and after the edge (setup and hold time).')],
     },
     practice:{lesson:16,task:w('Bewaar 0101. Laat de bewaarknop los en stel 1010 in. Druk pas daarna opnieuw op Bewaar.','Store 0101. Release Store and set 1010. Only then press Store again.'),check:w('Zonder nieuwe bewaarpuls blijft 0101 staan. Pas na de volgende puls verschijnt 1010.','Without a new store pulse, 0101 remains. The next pulse replaces it with 1010.')},
-    theory:'flipflop',sources:[{label:w('Petzold: terugkoppeling en flipflops','Petzold: feedback and flip-flops'),url:'https://www.codehiddenlanguage.com/Chapter17/'},{label:w('Nand to Tetris: registers en geheugen','Nand to Tetris: registers and memory'),url:'https://www.nand2tetris.org/project03'}],
+    theory:'flipflop',sources:ZONDER_DIENSTEN ? [] : [{label:w('Petzold: terugkoppeling en flipflops','Petzold: feedback and flip-flops'),url:'https://www.codehiddenlanguage.com/Chapter17/'},{label:w('Nand to Tetris: registers en geheugen','Nand to Tetris: registers and memory'),url:'https://www.nand2tetris.org/project03'}],
   },
   {
     key:'klok',title:w('Alles op het juiste moment','Everything at the right moment'),
@@ -81,7 +83,7 @@ export const course: readonly CourseChapter[] = [
       ontwerpen:[w('Teken de reeks 00 → 01 → 10 → 11 → 00 voor een tweebitsteller. Voeg aan het diagram een voorwaarde toe die de teller laat stilstaan. Een programmateller gebruikt zo’n mechanisme om het adres van een volgende opdracht aan te wijzen.','Draw 00 → 01 → 10 → 11 → 00 for a two-bit counter. Add a condition that makes it hold. A program counter uses such a mechanism to select the address of a next instruction.'),w('Eén tik is niet per se één hele instructie. In sommige machines zijn meerdere tikken nodig, en moderne processors kunnen stappen van verschillende instructies overlappen.','One tick does not necessarily mean one complete instruction. Some machines take multiple ticks, and modern processors can overlap steps of different instructions.')],
     },
     practice:{lesson:22,task:w('Begin in een bekende stand. Noteer de waarde vóór en na drie tikken. Wat verandert er tussen twee tikken?','Start in a known state. Write down the value before and after three ticks. What changes between ticks?'),check:w('De teller verhoogt bij iedere bedoelde klokflank met één. Tussen de flanken bewaart hij zijn huidige waarde.','The counter increases by one at each intended clock edge. Between edges it holds its current value.')},
-    theory:'register-en-teller',sources:[{label:w('Petzold: een klok bouwen','Petzold: build a clock'),url:'https://www.codehiddenlanguage.com/Chapter18/'},{label:w('Ben Eater: klok op een prikbord','Ben Eater: breadboard clock'),url:'https://eater.net/8bit/clock'}],
+    theory:'register-en-teller',sources:ZONDER_DIENSTEN ? [] : [{label:w('Petzold: een klok bouwen','Petzold: build a clock'),url:'https://www.codehiddenlanguage.com/Chapter18/'},{label:w('Ben Eater: klok op een prikbord','Ben Eater: breadboard clock'),url:'https://eater.net/8bit/clock'}],
   },
   {
     key:'processor',title:w('Van rekenblok naar processor','From ALU to processor'),
@@ -93,7 +95,7 @@ export const course: readonly CourseChapter[] = [
       ontwerpen:[w('Maak een tabel met één rij per instructie en kolommen voor bron, bewerking, bestemming en schrijfsignaal. Volg ERBIJ met werkgetal 2: lees 2, tel 1 op, schrijf 3 terug. Schrijf daarna een rij voor TONEN: kopieer zonder opnieuw te rekenen.','Make a table with one row per instruction and columns for source, operation, destination and write signal. Trace ADD with working value 2: read 2, add 1 and write back 3. Then add a SHOW row: copy without recomputing.'),w('Teken de besturingslijnen apart van de datalijnen. Label ook wat er gebeurt als géén register mag schrijven.','Draw the control lines separately from the data lines. Label what happens when no register is allowed to write.')],
     },
     practice:{lesson:23,task:w('Stap door het programma op het scherm. Houd apart bij wanneer het werkgetal en wanneer de uitvoer veranderen.','Step through the program on screen. Track separately when the working value and the output change.'),check:w('Het rekenresultaat kan al in het werkregister staan vóór de stap die het resultaat toont.','The calculated result can already be in the working register before the step that shows it.')},
-    theory:'de-processor',sources:[{label:w('Dive into Systems: hoe een CPU wordt opgebouwd','Dive into Systems: building a CPU'),url:'https://diveintosystems.org/book/C5-Arch/cpu.html'},{label:w('Petzold: besturingssignalen','Petzold: CPU control signals'),url:'https://www.codehiddenlanguage.com/Chapter23/'}],
+    theory:'de-processor',sources:ZONDER_DIENSTEN ? [] : [{label:w('Dive into Systems: hoe een CPU wordt opgebouwd','Dive into Systems: building a CPU'),url:'https://diveintosystems.org/book/C5-Arch/cpu.html'},{label:w('Petzold: besturingssignalen','Petzold: CPU control signals'),url:'https://www.codehiddenlanguage.com/Chapter23/'}],
   },
   {
     key:'programma',title:w('Dezelfde machine, een ander programma','Same machine, different program'),
@@ -105,6 +107,6 @@ export const course: readonly CourseChapter[] = [
       ontwerpen:[w('Volg bij elke tik drie dingen: de gekozen opdracht, het werkgetal en de getoonde uitvoer. Beschrijf vóór het proberen wat er verandert als TONEN eerder komt. Controleer in de les welke wijzigingen het ontwerp ondersteunt.','Trace three things at each tick: selected instruction, working value and displayed output. Predict what changes if SHOW comes earlier. Use the lesson to check which changes the design supports.'),w('Wil je verder dan de bedrading toelaat? Test in de Hack-simulator een tweede programma op dezelfde computer. Vergelijk alleen de instructies en hun effect, niet de pinbezetting of het aantal registers.','Want to go beyond the wiring? Test a second program on the same computer in the Hack simulator. Compare instructions and their effects, not pinouts or register counts.')],
     },
     practice:{lesson:20,task:w('Voer eerst LADEN → ERBIJ → TONEN → STOP uit. Zet de voeding uit en volg de extra proef in de bouwles om ERBIJ en TONEN om te wisselen. Voorspel wat na beide runs op het scherm en in het werkbakje staat.','First run LOAD → ADD → SHOW → STOP. Power off and follow the extra build challenge to swap ADD and SHOW. Predict what ends up on the display and in the working slot after each run.'),check:w('Eerste run: scherm 3 en werkbakje 3. Tweede run: scherm 2 en werkbakje 3. Na STOP verandert een extra tik die waarden niet.','First run: display 3, working slot 3. Second run: display 2, working slot 3. Another tick after STOP does not change those values.')},
-    theory:'de-processor',sources:[{label:w('Nand to Tetris: programma’s op een zelfgebouwde computer testen','Nand to Tetris: test programs on a computer you built'),url:'https://www.nand2tetris.org/project05'},{label:w('Petzold: lussen en sprongen','Petzold: loops and jumps'),url:'https://www.codehiddenlanguage.com/Chapter24/'}],
+    theory:'de-processor',sources:ZONDER_DIENSTEN ? [] : [{label:w('Nand to Tetris: programma’s op een zelfgebouwde computer testen','Nand to Tetris: test programs on a computer you built'),url:'https://www.nand2tetris.org/project05'},{label:w('Petzold: lussen en sprongen','Petzold: loops and jumps'),url:'https://www.codehiddenlanguage.com/Chapter24/'}],
   },
 ];

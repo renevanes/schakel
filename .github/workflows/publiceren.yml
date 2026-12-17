@@ -64,6 +64,15 @@ jobs:
 
       - run: npm run build
 
+      # Het organisatiepakket (src/pakket.ts): de hele site als zip voor een intranet of gedeelde schijf, zonder diensten
+      # van buiten. Het komt bij elke release (stap Versie vastleggen hieronder).
+      - name: Organisatiepakket bouwen
+        run: |
+          npx vite build --mode organisatie
+          node scripts/pakket.mjs organisatie
+          node scripts/grootte.mjs dist-organisatie
+          unzip -tq dist-pakketten/schakel-organisatie-*.zip
+
       # De Android-app (zie android/LEESMIJ.md). Met het geheim SIGNING_PASSPHRASE wordt hij ondertekend en
       # uitgebracht in app/. Zonder dat geheim wordt hij alleen proef-gebouwd met een tijdelijke sleutel.
       - name: Sleutels van de app ontgrendelen
@@ -123,6 +132,7 @@ jobs:
           node -p "require('./changelog.json')[0].changes.map((c) => '- ' + c).join('\n')" > "$RUNNER_TEMP/wijzigingen.md"
           gh release create "versie-$V" --title "Versie $V" --notes-file "$RUNNER_TEMP/wijzigingen.md"
           if [ -f app/Schakel.apk ]; then gh release upload "versie-$V" app/Schakel.apk --clobber; fi
+          gh release upload "versie-$V" "dist-pakketten/schakel-organisatie-$V.zip" --clobber
 
       - name: Eerste app vastleggen (zonder nieuwe versie)
         if: steps.app.outputs.uit == 'ja' && steps.versie.outputs.nieuw != 'ja'

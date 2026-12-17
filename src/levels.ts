@@ -11,6 +11,7 @@ import { icon } from './icons';
 import type { Content, Lesson } from './content/types';
 import type { LevelText, LevelTexts } from './content/niveaus';
 import { t } from './i18n';
+import { ZONDER_DIENSTEN } from './pakket';
 
 export type Level = 'ontdekker' | 'bouwer' | 'maker';
 export const LEVELS: { key: Level; name: string; short: string; sub: string; icon: string }[] = [
@@ -18,7 +19,9 @@ export const LEVELS: { key: Level; name: string; short: string; sub: string; ico
   { key: 'bouwer', name: t('Met vakwoorden'), short: t('Vakwoorden'), sub: t('Het vakwoord staat er meteen bij, en je rekent een beetje mee.'), icon: 'book' },
   { key: 'maker', name: t('Technisch'), short: t('Technisch'), sub: t('Beknopt en technisch: formules, typenummers en waarom het zo ontworpen is.'), icon: 'bulb' },
 ];
-export const levelOf = (x: unknown): Level => (x === 'bouwer' || x === 'maker' ? x : 'ontdekker');
+/** Waar je begint zolang je niets kiest. Een pakket is voor organisaties: daar begin je Met vakwoorden. */
+export const START_LEVEL: Level = ZONDER_DIENSTEN ? 'bouwer' : 'ontdekker';
+export const levelOf = (x: unknown): Level => (x === 'ontdekker' || x === 'bouwer' || x === 'maker' ? x : START_LEVEL);
 export const levelName = (l: Level): string => LEVELS.find((x) => x.key === l)!.name;
 /** Het niveau onder dit niveau, voor Zeg het makkelijker. Gewone woorden heeft er geen. */
 export const easierLevel = (l: Level): Level | undefined => (l === 'maker' ? 'bouwer' : l === 'bouwer' ? 'ontdekker' : undefined);

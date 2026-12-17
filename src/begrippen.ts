@@ -3,7 +3,8 @@ import { focusTextField } from './text-focus';
  * De begrippenlijst, het scherm per begrip, de zoekfunctie en het uitlegvel dat opent als je op een woord tikt.
  * De rekenkern (welke begrippen waar staan, zoeken) staat in begrippen-core.ts.
  */
-import { fold, newChips, pathLessons, priorTerms, related, search, searchItems, snippet, termMap, type HitKind, type SearchItem, type TermMap } from './begrippen-core';
+import { didYouMean, fold, newChips, pathLessons, priorTerms, related, search, searchIndexOf, searchItems, snippet, termMap, type HitKind, type SearchItem, type TermMap } from './begrippen-core';
+import { highlight } from './zoek-core';
 import { lessonTerms, ROUTE_TERMS_MAX, routeNewTerms, termSpots, type TermSpot, type TermSpots } from './begrippen-plekken';
 import { VAKTERMEN } from './content/vaktermen';
 import { TERM_MODULE } from './content/term-links';
@@ -64,6 +65,11 @@ function searchBox(value: string, placeholder: string): string {
   return '<form class="search-box" role="search" data-search>' + icon('search') + '<label class="sr" for="q">' + t('Zoeken') + '</label><input class="search" id="q" type="search" enterkeyhint="search" placeholder="' + placeholder + '" autocomplete="off" value="' + esc(value) + '"></form>';
 }
 
+/** Een stukje tekst met de gevonden woorden opgelicht, ook als ze anders geschreven of verkeerd getikt zijn. */
+const marked = (text: string, q: string): string => highlight(text, q, lang).map((p) => (p.hit ? '<mark>' + esc(p.text) + '</mark>' : esc(p.text))).join('');
+/** Bedoelde je …? met een link naar dezelfde zoekopdracht goed geschreven. */
+const suggestLink = (fixed: string): string => '<p class="search-fix">' + t('Bedoelde je') + ' <a href="#zoeken?q=' + encodeURIComponent(fixed) + '">' + esc(fixed) + '</a>?</p>';
+
 /* ================= De index: A tot Z ================= */
 let letter = '';
 export function renderGlossary(): void {
@@ -76,12 +82,11 @@ export function renderGlossary(): void {
     '<div class="term-grid" id="glist"></div><p class="note" id="gmore"></p></section>';
   const input = $<HTMLInputElement>('#q');
   const draw = (): void => {
-    const q = fold(input.value.trim());
-    const shown = ids.filter((id) => {
-      if (q) { const g = C.glossary[id]; return fold(g.t + ' ' + (g.kid ?? '') + ' ' + g.s).includes(q); }
-      return !letter || (letter === 'chips' ? !!chipById(id) : letterOf(id) === letter);
-    });
-    $('#glist').innerHTML = shown.length ? shown.map((id) => termTile(id, !!(q || letter))).join('') : '<p class="note">' + t('Dit woord staat er nog niet in. Probeer een ander woord.') + '</p>';
+    const q = input.value.trim();
+    const shown = q ? search(items(), q, lang).filter((h) => h.kind === 'begrip').map((h) => h.key)
+      : ids.filter((id) => !letter || (letter === 'chips' ? !!chipById(id) : letterOf(id) === letter));
+    const fixed = q && !shown.length ? didYouMean(items(), q, lang) : null;
+    $('#glist').innerHTML = shown.length ? shown.map((id) => termTile(id, !!(q || letter))).join('') : '<p class="note">' + t('Dit woord staat er nog niet in. Probeer een ander woord.') + '</p>' + (fixed ? suggestLink(fixed) : '');
     $('#gmore').innerHTML = q ? '<a href="#zoeken?q=' + encodeURIComponent(input.value.trim()) + '">' + icon('search') + t('Zoek ook in lessen, theorie en onderdelen') + '</a>' : '';
     view.querySelectorAll<HTMLElement>('[data-letter]').forEach((b) => b.setAttribute('aria-pressed', String(!q && b.dataset.letter === letter)));
   };
@@ -158,15 +163,18 @@ export function renderSearch(): void {
   view.innerHTML = '<section class="stack"><h1>' + t('Zoeken') + '</h1>' + searchBox(q0, t('Zoek een woord, les of onderdeel')) + '<div id="sresults" class="stack" aria-live="polite"></div></section>';
   const input = $<HTMLInputElement>('#q');
   const draw = (): void => {
-    const q = input.value.trim(), hits = search(items(), q);
-    if (!q) { $('#sresults').innerHTML = '<p class="note">' + t('Zoek in alle begrippen, lessen, theorie en onderdelen. Alles staat in de site zelf, dus het werkt ook zonder internet.') + '</p>'; return; }
-    if (!hits.length) { $('#sresults').innerHTML = '<p class="note">' + t('Niets gevonden. Probeer een ander of korter woord.') + '</p><a class="btn" href="#begrippen">' + t('Bekijk alle begrippen') + '</a>'; return; }
-    $('#sresults').innerHTML = GROUPS.map(([kind, name]) => {
+    const q = input.value.trim();
+    if (!q) { $('#sresults').innerHTML = '<p class="note">' + t('Zoek in alle begrippen, lessen, theorie en onderdelen. Alles staat in de site zelf, dus het werkt ook zonder internet. Een tikfout mag.') + '</p>'; return; }
+    const hits = search(items(), q, lang);
+    /* Alleen een voorstel als niets precies past: bij geen treffer, of als alles via een tikfout gevonden is. */
+    const fixed = !hits.length || hits.every((h) => h.how === 'vergevend') ? didYouMean(items(), q, lang) : null;
+    if (!hits.length) { $('#sresults').innerHTML = '<p class="note">' + t('Niets gevonden. Probeer een ander of korter woord.') + '</p>' + (fixed ? suggestLink(fixed) : '') + '<a class="btn" href="#begrippen">' + t('Bekijk alle begrippen') + '</a>'; return; }
+    $('#sresults').innerHTML = (fixed ? suggestLink(fixed) : '') + GROUPS.map(([kind, name]) => {
       const list = hits.filter((h) => h.kind === kind);
       if (!list.length) return '';
       const show = open.has(kind) ? list : list.slice(0, PER_GROUP);
       return '<section class="card stack search-group"><h2>' + name() + ' <span class="pill">' + list.length + '</span></h2>' +
-        show.map((h) => '<a class="hit" href="' + h.href + '"><b>' + h.title + '</b>' + (h.kind === 'les' && plekVan(h.key) ? '<small>' + plekVan(h.key) + '</small>' : h.sub ? '<small>' + h.sub + '</small>' : '') + '<span>' + esc(snippet(h.kind === 'begrip' ? C.glossary[h.key].s : h.body, q)) + '</span></a>').join('') +
+        show.map((h) => '<a class="hit" href="' + h.href + '"><b>' + h.title + '</b>' + (h.kind === 'les' && plekVan(h.key) ? '<small>' + plekVan(h.key) + '</small>' : h.sub ? '<small>' + h.sub + '</small>' : '') + '<span>' + marked(snippet(h.kind === 'begrip' ? C.glossary[h.key].s : h.body, q, 110, lang), q) + '</span></a>').join('') +
         (list.length > show.length ? '<button class="link" type="button" data-all="' + kind + '">' + t('Toon alle ') + list.length + '</button>' : '') + '</section>';
     }).join('');
   };
@@ -177,7 +185,8 @@ export function renderSearch(): void {
     if (b) { open.add(b.dataset.all as HitKind); draw(); }
   };
   draw();
-  if (!q0) focusTextField(input, view.querySelector('h1'));
+  /* De zoekindex alvast bouwen terwijl je nog niets typt, zodat de eerste letter meteen resultaat geeft. */
+  if (!q0) { setTimeout(() => searchIndexOf(items(), lang), 50); focusTextField(input, view.querySelector('h1')); }
 }
 
 /** Bij een vakterm is het gewone woord een korte omschrijving, geen naam die de lessen gebruiken. */
@@ -205,12 +214,9 @@ export function termSheet(id: string): string {
 /** Begrippen als knopjes: tik er een aan voor het uitlegvel. */
 const termChips = (ids: string[]): string => '<div class="row chips">' + ids.map((id) => '<button class="pill term-chip" type="button" data-term="' + id + '">' + C.glossary[id].t + '</button>').join('') + '</div>';
 
-/** Wat bij een zoekwoord past: eerst begrippen die ermee beginnen, dan begrippen waar het in staat. Hooguit twaalf. */
+/** Begrippen waarvan de naam of een schrijfwijze bij het zoekwoord past, ook met een tikfout. De beste eerst, hooguit twaalf. */
 export function matchTerms(query: string): string[] {
-  const q = fold(query.trim());
-  if (!q) return [];
-  const all = sortedTerms(), name = (id: string) => fold(C.glossary[id].t + ' ' + (C.glossary[id].kid ?? ''));
-  return [...all.filter((id) => fold(C.glossary[id].t).startsWith(q)), ...all.filter((id) => !fold(C.glossary[id].t).startsWith(q) && name(id).includes(q))].slice(0, 12);
+  return search(items(), query, lang).filter((h) => h.kind === 'begrip' && h.inName).map((h) => h.key).slice(0, 12);
 }
 
 /**
@@ -231,13 +237,15 @@ export function lessonTermsSheet(): string {
 export function showTermHits(box: HTMLElement, query: string): void {
   const q = query.trim();
   if (!q) { box.innerHTML = ''; return; }
-  const terms = matchTerms(query), hits = search(items(), q).filter((h) => h.kind !== 'begrip');
+  const terms = matchTerms(query), hits = search(items(), q, lang).filter((h) => h.kind !== 'begrip');
   const groups = GROUPS.filter(([kind]) => kind !== 'begrip').map(([kind, name]) => {
     const list = hits.filter((h) => h.kind === kind).slice(0, 4);
     return list.length ? '<div class="stack search-group"><p class="note">' + name() + '</p>' +
       list.map((h) => '<a class="hit" href="' + h.href + '"><b>' + h.title + '</b>' + (h.sub ? '<small>' + h.sub + '</small>' : '') + '</a>').join('') + '</div>' : '';
   }).join('');
-  box.innerHTML = !terms.length && !groups ? '<p class="note">' + t('Niets gevonden. Probeer een ander of korter woord.') + '</p>' :
+  const fixed = !terms.length && !groups ? didYouMean(items(), q, lang) : null;
+  box.innerHTML = !terms.length && !groups ? '<p class="note">' + t('Niets gevonden. Probeer een ander of korter woord.') + '</p>' +
+    (fixed ? '<p class="search-fix">' + t('Bedoelde je') + ' <button class="link" type="button" data-term-q="' + esc(fixed) + '">' + esc(fixed) + '</button>?</p>' : '') :
     (terms.length ? '<p class="note">' + t('Begrippen') + '</p>' + termChips(terms) : '') + groups +
     '<a class="link" href="#zoeken?q=' + encodeURIComponent(q) + '">' + t('Alle resultaten') + '</a>';
 }

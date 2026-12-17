@@ -1,5 +1,35 @@
 [
   {
+    "version": "0.323",
+    "date": "2026-12-17",
+    "changes": [
+      "Zoeken vergeeft tikfouten, vindt ook meervoud en andere vormen van een woord, zet de beste treffers bovenaan en stelt bij niets gevonden een goed geschreven woord voor."
+    ]
+  },
+  {
+    "version": "0.322",
+    "date": "2026-12-17",
+    "changes": [
+      "Een groepslink kan nu een hele route bevatten, zoals AI op het werk, en het overzicht toont per hoofdstuk hoeveel deelnemers het af hebben.",
+      "Bij een groep voor een route kiest elke deelnemer zelf of zijn naam erbij staat; er gaat alleen mee welke hoofdstukken af zijn, nooit antwoorden of scores."
+    ]
+  },
+  {
+    "version": "0.321",
+    "date": "2026-12-17",
+    "changes": [
+      "Nieuwe route Digitaal veilig werken: nepberichten herkennen, veilig inloggen, het slotje, gijzelsoftware en reservekopieën, en de cloud."
+    ]
+  },
+  {
+    "version": "0.320",
+    "date": "2026-12-17",
+    "changes": [
+      "Bij één pad, één uur, één minuut of één dag staat nu het enkelvoud, ook in het Engels.",
+      "Nieuwe route AI op het werk: wat AI is, hoe een chatbot zijn antwoord maakt, waar het misgaat en hoe je AI veilig gebruikt, in ongeveer een uur of uitgebreider."
+    ]
+  },
+  {
     "version": "0.319",
     "date": "2026-12-17",
     "changes": [

@@ -4,11 +4,12 @@
  * Zonder serveradres in buddy-config.json bestaat het account niet en verandert er niets aan de site.
  */
 import config from './buddy-config.json';
+import { ZONDER_DIENSTEN } from './pakket';
 import { accountState, setAccountState, type AccountState, type Profile } from './profiles';
 import { afterSave, exportCode, importCode, loadProfile } from './shared';
 
 const base = config.url.replace(/\/$/, '');
-export const accountsOn = Boolean(base);
+export const accountsOn = !ZONDER_DIENSTEN && Boolean(base);
 
 export class AccountError extends Error {
   constructor(public code: string, public status: number) { super(code); }
