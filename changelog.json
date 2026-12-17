@@ -1,5 +1,13 @@
 [
   {
+    "version": "0.316",
+    "date": "2026-12-17",
+    "changes": [
+      "Nieuwe begrippen over programmeren om aan te tikken: programmeertaal, Python, Scratch, variabele, functie, bug en debuggen, versiebeheer (Git), compileren, recursie, bibliotheek en JavaScript.",
+      "De lessen Wat programmeren is, Veilig met code van een AI en Hoe een website werkt vertellen nu ook wat een programmeertaal, een bibliotheek en JavaScript is."
+    ]
+  },
+  {
     "version": "0.315",
     "date": "2026-12-17",
     "changes": [

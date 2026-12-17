@@ -1,2 +1,0 @@
-Nieuwe begrippen over programmeren om aan te tikken: programmeertaal, Python, Scratch, variabele, functie, bug en debuggen, versiebeheer (Git), compileren, recursie, bibliotheek en JavaScript.
-De lessen Wat programmeren is, Veilig met code van een AI en Hoe een website werkt vertellen nu ook wat een programmeertaal, een bibliotheek en JavaScript is.
