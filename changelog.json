@@ -1,5 +1,12 @@
 [
   {
+    "version": "0.273",
+    "date": "2026-12-17",
+    "changes": [
+      "Start toont je voortgang en herhaalvragen niet meer groot bovenaan. Ga verder staat rustig naast Kies een pad, en een stipje bij Lessen laat zien dat er vragen klaarstaan."
+    ]
+  },
+  {
     "version": "0.272",
     "date": "2026-12-16",
     "changes": [
