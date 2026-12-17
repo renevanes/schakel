@@ -141,6 +141,7 @@ export const GEWOON: string[] = [
   'voorkomen', 'voorrangsterm', 'vormt', 'vraagteken', 'wachttijd', 'ware', 'warms', 'weerkaatst', 'weggeschoven', 'weghaalt',
   'afbouwen', 'analyse', 'approximation', 'benaderen', 'benaderingsstelling', 'berglandschap', 'bewerkingen', 'blijkt', 'classes', 'computation', 'dalletjes', 'daarover', 'decrease', 'dips', 'embarrassingly', 'error', 'gebruikelijke', 'getraind', 'grootte', 'klassen', 'krimpt', 'kromme', 'kwadraten', 'landscape', 'landschap', 'lineaire', 'maal', 'men', 'method', 'methode', 'methoden', 'methods', 'minimum', 'niet-lineaire', 'operations', 'optimalisatie', 'optimisation', 'opwarmen', 'overall', 'pass', 'praktijk', 'punishes', 'reasonable', 'redelijke', 'rekeneenheden', 'saddles', 'schedule', 'squared', 'squaring', 'straft', 'theorem', 'trained', 'trainingsstap', 'trapfunctie', 'typical', 'varianten', 'variants', 'voorspelling', 'vuistregel', 'zadels',
   'arises', 'begrensd', 'beloont', 'berekeningen', 'beroemd', 'breedte', 'cite', 'citeren', 'computations', 'concatenated', 'connection', 'correct', 'decoding', 'dimensies', 'dimensions', 'documenten', 'documents', 'dull', 'geleerde', 'generation', 'geometry', 'gewogen', 'herhalende', 'herkenbaars', 'kapt', 'knowledge', 'leidt', 'limited', 'meegroeit', 'meetkunde', 'ongehinderd', 'picking', 'plattere', 'probability', 'recognisable', 'reduce', 'repetitive', 'research', 'rewards', 'saaie', 'samengevoegd', 'similarity', 'summarise', 'tidy', 'toegang', 'unhindered', 'verminderen', 'waarheid', 'waarschijnlijke', 'waarschijnlijkheid', 'weighted', 'woordparenmodel',
+  'afstemming', 'camps', 'dates', 'devised', 'fuse', 'invention', 'kampen', 'lichtdeeltjes', 'simulated', 'sync', 'vinding', 'vrijmaakt',
   'weglopen', 'wheelbase', 'wielafstand', 'wifichip', 'zelfbouwcomputers', 'zigzags', 'zigzagt',
 ];
 
@@ -150,7 +151,7 @@ export const GEWOON: string[] = [
  */
 export const NAMEN: string[] = [
   'Boneh', 'Brumley', 'Criteria', 'Flush', 'Jaffe', 'Jun', 'KEM', 'Meltdown', 'ML', 'NTP', 'Reload', 'SIEM', 'Spectre', 'Welcome123', 'Welkom123', 'X25519',
-  'CDN', 'Raft',
+  'CDN', 'Raft', 'IJs', 'Tukey',
   'BeiDou', 'GLONASS', 'DVD', 'Carson', 'Carson’s',
   'BMP', 'CDs', 'DEFLATE', 'ECC', 'LDPC', 'NP', 'PNG', 'RLE', 'RSA', 'TIFF', 'Böhm', 'Cantor', 'Collatz', 'Git', 'Hanoi', 'Huffman', 'Huffman-code', 'Jacopini', 'Solomon', 'Timsort', 'al-Chwarizmi', 'al-Khwarizmi', 'Persian', 'Perzische', 'git', 'goto', 'bisect',
   'Hans', 'Christian', 'Ørsted', 'Lorentz',

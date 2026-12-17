@@ -771,7 +771,7 @@ const REKEN: Record<string, Art[]> = {
   ],
   'reken-delen': [
     [['Van 13 haal je steeds 4 af: 9, 5, 1. Er paste dus drie keer 4 in.', 'Take 4 away from 13 again and again: 9, 5, 1. So 4 fitted three times.'], turns([13, 9, 5, 1].map((n) => bitRow(170, 50, [n >> 3 & 1, n >> 2 & 1, n >> 1 & 1, n & 1], 's') + tx(120, 100, String(n), 'mid big')), 4)],
-    [['De teller staat op 3 en er blijft 1 over. 13 gedeeld door 4 is dus 3 rest 1.', 'The counter is at 3 and 1 is left over. So 13 divided by 4 is 3 remainder 1.'], bitRow(170, 36, [0, 0, 1, 1], 'c', L('teller', 'counter')) + bitRow(170, 76, [0, 0, 0, 1], 's', L('rest', 'rest')) + tx(120, 112, '13 ÷ 4 = 3 r 1', 'mid small')],
+    [['De teller staat op 3 en er blijft 1 over. 13 gedeeld door 4 is dus 3 rest 1.', 'The counter is at 3 and 1 is left over. So 13 divided by 4 is 3 remainder 1.'], bitRow(170, 36, [0, 0, 1, 1], 'c', L('teller', 'counter')) + bitRow(170, 76, [0, 0, 0, 1], 's', L('rest', 'remainder')) + tx(120, 112, '13 ÷ 4 = 3 r 1', 'mid small')],
     [['Schuif je naar rechts, dan wordt 7 het getal 3. Het lampje van 1 valt eraf.', 'Shift to the right, and 7 becomes 3. The light for 1 falls off.'], turns([bitRow(170, 54, [0, 1, 1, 1], 's') + tx(120, 100, '7', 'mid big'), bitRow(170, 54, [0, 0, 1, 1], 's') + bitRow(210, 54, [1], 'c') + tx(120, 100, '3  r 1', 'mid big')])],
   ],
 };

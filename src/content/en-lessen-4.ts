@@ -131,7 +131,7 @@ export const lessons4: Record<string, LessonText> = {
     snap: 'The bucket keeps your 1 as charge. Through the big brake it slowly leaks into the valve. A laptop’s working memory works the same way, just with billions of tiny buckets. That is why memory reads every bit fifteen times a second and tops up the full buckets: refreshing.',
     challenge: 'Replace the 100k brake with a 1M one. How long does the light stay on now?',
     coach: 'Count together how long the light keeps glowing. Then imagine a laptop keeping track of this for billions of buckets at once.',
-    expect: 'After a press on Refresh the light keeps glowing for about ten to twenty seconds, slowly getting dimmer until it is off.',
+    expect: 'After a press on Refresh the light keeps glowing for about half a minute, slowly getting dimmer until it is off.',
     intro: {
       what: 'You build one bit of a laptop’s working memory: a bucket (capacitor) that holds a 1, with a valve in front of it. Unlike your memory box, this bucket slowly leaks empty.',
       happens: 'You press Refresh and the light comes on. Let go and it keeps glowing for a while, then slowly fades. Press again in time and it stays on.',

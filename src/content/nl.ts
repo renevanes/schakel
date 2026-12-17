@@ -1787,7 +1787,7 @@ const raw: RawLesson[] = [
     },
     sequence: [{}, { A: true }, {}, { tick: true }, {}, { tick: true }, {}, { tick: true }, {}, { tick: true }, {}, { A: true }, {}, { tick: true }, { A: true }, {}],
     say: (s, leds) => (s.A ? 'Je drukt op Ververs. Het emmertje loopt vol en het lampje brandt.' : leds?.D1 ? 'Het emmertje lekt. Het lampje brandt nog, maar druk op tijd op Ververs.' : 'Het emmertje is leeg. Je 1 is een 0 geworden.'),
-    expect: 'Na een druk op Ververs brandt het lampje nog ongeveer tien tot twintig seconden na en wordt dan langzaam zwakker tot het uit is.',
+    expect: 'Na een druk op Ververs brandt het lampje nog ongeveer een halve minuut na en wordt dan langzaam zwakker tot het uit is.',
     help: [
       { q: 'Wijst de platte kant van het stroomdeurtje naar links?', fix: 'Draai het om. Andersom zitten de pootjes verwisseld.' },
       { q: 'Zit de lange poot van het emmertje in a6 en de korte in de min-rij?', fix: 'Draai het emmertje om. Verkeerd om houdt het de stroom niet vast en kan het warm worden.' },
