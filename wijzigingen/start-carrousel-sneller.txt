@@ -1,1 +1,0 @@
-De carrousel op Start wisselt nog sneller, na drie seconden. De pijlen terug en vooruit staan nu onder de vraag, naast het balkje, en niet meer op de tekening; een tik op de vraag opent hem.

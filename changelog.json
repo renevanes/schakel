@@ -1,5 +1,17 @@
 [
   {
+    "version": "0.294",
+    "date": "2026-12-17",
+    "changes": [
+      "Nieuwe les Meten en fouten zoeken in Computer bouwen: meet met een meetapparaat (multimeter) de spanning van je voeding en je lampje, piep een draadje door en vind zo zelf een fout.",
+      "Je spullen stelt het meetapparaat voor, en het staat met winkel en prijs bij Bestellen.",
+      "Bij Bestellen breken lange namen op een smal scherm netjes af, met een afbreekstreepje.",
+      "De carrousel op Start wisselt nog sneller, na drie seconden. De pijlen terug en vooruit staan nu onder de vraag, naast het balkje, en niet meer op de tekening; een tik op de vraag opent hem.",
+      "Van computer tot software heeft drie nieuwe lessen: Wat een bestand is, Een app krijgt geheugen en Hoe een spel een wereld tekent.",
+      "De les Het besturingssysteem heeft twee kaarten erbij: waarom wachtende programma's geen beurt kosten, en hoe voorrang de muziek laat doorspelen."
+    ]
+  },
+  {
     "version": "0.293",
     "date": "2026-12-17",
     "changes": [
