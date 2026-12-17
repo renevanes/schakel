@@ -95,7 +95,7 @@ export const niveausEn: LevelTexts = {
     maker: { learn: 'The 74HC161 synchronous 4-bit counter with load and reset, as a program counter.', snap: 'Synchronous means all flip-flops switch on the same clock edge, so no ripple glitches. The parallel load input lets you jump to an address, the basis of a jump instruction.' },
   },
   'het-getal-dat-blijft-staan': {
-    bouwer: { learn: 'A register is a row of flip-flops with a shared clock that together store a number.', snap: 'All flip-flops get the same STORE signal and so take their bit at the same time. A processor has a handful of registers holding the numbers it is working with right now.' },
+    bouwer: { learn: 'A register is a row of flip-flops with a shared clock that together store a number.', snap: 'All flip-flops get the same SAVE signal and so take their bit at the same time. A processor has a handful of registers holding the numbers it is working with right now.' },
     maker: { learn: 'A parallel register from D flip-flops with a shared clock.', snap: 'A register is n D flip-flops with a common clock. A real CPU usually adds an enable, so a register only loads when the control logic says so.' },
   },
   'plus-en-min': {

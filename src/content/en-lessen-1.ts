@@ -23,7 +23,7 @@ export const LOOSE_BOX: [string, string] = [
   LOOSE[1],
 ];
 const HELP_BUTTON: Pair = [
-  'Does the button sit across the center gap, with two legs on the left and two on the right?',
+  'Does the button sit across the centre gap, with two legs on the left and two on the right?',
   'Pull the button out, give it a quarter turn and press it in again. It only fits properly one way.',
 ];
 const HELP_FLAT: Pair = ['Does the flat side of the valve point to the left?', 'Turn it around. The other way round, the legs are swapped.'];
@@ -40,17 +40,17 @@ export const lessons1: Record<string, LessonText> = {
       what: 'Before you start building, you get to know the parts for the first chapters. You see each part appear on the board and read what it is and what it is for. What you need later is shown at the start of each chapter, or all at once under All parts for this path.',
       happens: 'You tap from part to part. You can turn the board on your screen to look at everything up close.',
       plan: ['First the board you build everything on.', 'Then you get to know the wires, lights, brakes and buttons.', 'Then the smarter parts: the valve, the block, the bucket and the light sensor.', 'The power supply comes last.'],
-      learn: 'You recognize every part and know what it is for.',
+      learn: 'You recognise every part and know what it is for.',
     },
     predict: { q: 'Which leg of a light goes toward plus?', opts: ['The long leg', 'The short leg', 'It does not matter', "The leg beside the flat side of the light"], why: 'A light only lets current through in one direction. The long leg is the plus side.' },
     steps: [
       ['This is the [[board|breadboard]]. You build everything on it, without glue or solder. Every hole has a letter and a row number. Hole <b>a5</b> is in column a, row 5.', 'Under the holes are metal strips. Whatever is in the same strip is connected. No knots, no soldering.', 'Two long rows run along the edge: red is plus, blue is minus. In the next lesson you find out exactly which holes belong together.'],
-      ['A <b>wire</b> has a sturdy pin at each end. You push it straight into a hole until it holds.', 'A wire carries current from one strip to another.', 'The color makes no difference to the current. A handy habit: red for plus, black for minus.'],
+      ['A <b>wire</b> has a sturdy pin at each end. You push it straight into a hole until it holds.', 'A wire carries current from one strip to another.', 'The colour makes no difference to the current. A handy habit: red for plus, black for minus.'],
       ['The [[light|led]] has two legs: a long one and a short one.', 'The light (LED) glows when current runs through it. That is how you see what your circuit is doing.', 'Current can only go through it in one direction: the long leg must go toward plus. And a light always needs a brake.'],
-      ['The [[brake|weerstand]] is a small rod with colored rings. It can go in either way round.', 'The brake (resistor) squeezes the current, so other parts do not get too much.', 'There are strong and weak brakes. The value is on the paper strip and in the rings: 220, 1k or 10k. The higher the number, the harder it brakes.'],
+      ['The [[brake|weerstand]] is a small rod with coloured rings. It can go in either way round.', 'The brake (resistor) squeezes the current, so other parts do not get too much.', 'There are strong and weak brakes. The value is on the paper strip and in the rings: 220, 1k or 10k. The higher the number, the harder it brakes.'],
       ['The [[button|schakelaar]] has four legs and fits exactly across the gap in the middle of the board.', 'The button (switch) lets current through for as long as you press it.', 'Press it in firmly until it lies flat on the board. If it does not fit, give it a quarter turn.'],
       ['The [[valve|transistor]] is a small black cap with a flat side and three legs.', 'The valve (transistor) is a switch you work with current instead of with your finger. A computer has billions of them.', 'The flat side decides which way round it goes. Every lesson tells you which way it points.'],
-      ['A [[black block|chip]] has legs on two sides and sits across the center gap. Its name is printed on top, for example <b>74HC08</b>. Every block does one job. The blocks that come later are shown at the start of each chapter.', 'Inside a block (chip) there are lots and lots of tiny valves that do one job together.', 'The notch at one end always points to row 1. If the block is the wrong way round, it can break. The legs are fragile: press it straight down.'],
+      ['A [[black block|chip]] has legs on two sides and sits across the centre gap. Its name is printed on top, for example <b>74HC08</b>. Every block does one job. The blocks that come later are shown at the start of each chapter.', 'Inside a block (chip) there are lots and lots of tiny valves that do one job together.', 'The notch at one end always points to row 1. If the block is the wrong way round, it can break. The legs are fragile: press it straight down.'],
       ['The [[bucket|condensator]] is a small round can with two legs. A light stripe points to the minus side.', 'The bucket (capacitor) stores a little current and gives it back again. That is how you make time, like in the ticker.', 'The bucket has to go in the right way round: the long leg to plus. The other way round it can break.'],
       ['The [[light sensor|ldr]] is a flat disc with a wavy line on it.', 'The light sensor (LDR) is a brake that changes with the light. That way a circuit can notice that it is dark.', 'It can go in either way round.'],
       ['The <b>power supply</b> gives 5 volts, from a USB plug or batteries. Red goes to the plus row, black to the minus row.', 'The power supply pushes the current through your circuit. Without it nothing happens.', 'Always connect the power supply last. Never use a wall socket directly.'],
@@ -59,7 +59,7 @@ export const lessons1: Record<string, LessonText> = {
     help: [],
     deeper: [
       ['How do you store your parts?', 'Keep small parts in a box with compartments. Leave the brakes in their paper strip: the value is printed on it, and loose ones look very much alike.'],
-      ['The color code of a resistor', 'Every color is a digit: black 0, brown 1, red 2, orange 3, yellow 4, green 5, blue 6, violet 7, gray 8, white 9. With four rings, the first two are the digits and the third is the number of zeros. So red, red, brown is 2, 2 and one zero: 220 ohms.'],
+      ['The colour code of a resistor', 'Every colour is a digit: black 0, brown 1, red 2, orange 3, yellow 4, green 5, blue 6, violet 7, grey 8, white 9. With four rings, the first two are the digits and the third is the number of zeros. So red, red, brown is 2, 2 and one zero: 220 ohms.'],
     ],
   },
   'het-prikbord': {
@@ -121,7 +121,7 @@ export const lessons1: Record<string, LessonText> = {
     tryText: 'Tap Button to turn the signal lamp on or off. On your own board you can send signals: a short press is a dot, a long press is a dash. Three short, three long, three short means SOS.',
     snap: 'The button is a little bridge in the loop. Press it and the current runs. Let go and it stops. A computer calls closed 1 and open 0.',
     challenge: 'Signal your name in Morse code to someone on the other side of the room.',
-    coach: 'Look up the Morse alphabet together. The signaling makes the lesson fun; the idea of open and closed is what sticks.',
+    coach: 'Look up the Morse alphabet together. The signalling makes the lesson fun; the idea of open and closed is what sticks.',
     intro: {
       what: 'You make a lamp with a button, like a flashlight or a doorbell. With short and long presses you can send messages in Morse code. For a computer this is where everything starts: something that can be on or off.',
       happens: 'When you press the button, the green light is on. When you let go, it goes out right away.',
@@ -131,7 +131,7 @@ export const lessons1: Record<string, LessonText> = {
     predict: { q: 'The button sits in the middle of the loop. What happens when you let go of it?', opts: ['The light stays on for a moment', 'The light goes out right away', 'The light starts blinking', "It only goes off when you switch off the power supply"], why: 'Letting go opens the loop. Without a loop no current runs.' },
     steps: [
       ['Put a wire from the <b>plus row</b> to <b>a3</b>.', 'This wire brings current from the plus row to the button.', 'Without this wire no current ever reaches the button, however hard you press.'],
-      ['Press the [[button|schakelaar]] across the center gap. The legs go in <b>e3, f3, e5 and f5</b>.', 'The button (switch) is a bridge that is closed while you press. It sits across the gap, because left and right are not joined there.', 'Without a button the loop is always open. If you put a wire there instead, the light is always on and you cannot signal.'],
+      ['Press the [[button|schakelaar]] across the centre gap. The legs go in <b>e3, f3, e5 and f5</b>.', 'The button (switch) is a bridge that is closed while you press. It sits across the gap, because left and right are not joined there.', 'Without a button the loop is always open. If you put a wire there instead, the light is always on and you cannot signal.'],
       ['Put the [[220 brake|r220]] from <b>b5</b> to <b>b9</b>.', 'The brake (resistor) protects the light, just like in Your first light.', 'Without a brake the light breaks the first time you press the button.'],
       ['Put the [[light|led]] with the <b>long leg in a9</b> and the short leg in the <b>minus row</b> next to it.', 'The light (LED) shows whether current is running. The short leg goes straight into the minus row; that saves a wire.', 'Without a light you cannot see whether the loop is closed. If it is the wrong way round, it stays off.'],
       POWER,
@@ -274,7 +274,7 @@ export const lessons1: Record<string, LessonText> = {
     },
     predict: { q: 'One person presses their button. Does the lock open?', opts: ['Yes', 'No', 'Only if you press for a long time', "Only if the other button was pressed briefly just before"], why: 'The gatekeeper in the block only says yes when both buttons say yes.' },
     steps: [
-      ['Press the [[black block|chip]] marked <b>74HC08</b> across the center gap. The notch points to row 1. [[Leg|pin]] 1 goes in <b>e10</b>.', 'This block (chip) holds four gatekeepers, ready-made. The notch shows where leg 1 is.', 'If you put the block in the wrong way round, plus and minus land on the wrong legs. It gets hot and can break.'],
+      ['Press the [[black block|chip]] marked <b>74HC08</b> across the centre gap. The notch points to row 1. [[Leg|pin]] 1 goes in <b>e10</b>.', 'This block (chip) holds four gatekeepers, ready-made. The notch shows where leg 1 is.', 'If you put the block in the wrong way round, plus and minus land on the wrong legs. It gets hot and can break.'],
       ['Give the block power. At the bottom, connect the left and right <b>plus row</b>. A wire from plus on the right to <b>j10</b>, and from <b>a16</b> to the <b>minus row</b>.', ...BLOCK_POWER],
       ['Put button A in <b>e2, f2, e4, f4</b> and button B in <b>e6, f6, e8, f8</b>. Wires from <b>plus</b> on the right to <b>j2</b> and <b>j6</b>.', 'The two buttons (switches) are the two keys. When pressed they pass plus on: that means yes.', 'Without buttons nobody can work the lock.'],
       ['Two [[10k brakes|r10k|resistors]] keep the buttons calm: from <b>a4</b> to the <b>minus row</b> and from <b>a8</b> to the <b>minus row</b>.', 'These brakes (resistors) hold a button that is not pressed calmly at minus: a clear no.', 'Without these brakes an unpressed button is not connected to anything. The block then sees yes one moment and no the next, and the light acts strangely.'],
@@ -294,7 +294,7 @@ export const lessons1: Record<string, LessonText> = {
     deeper: [
       ['Counting legs', 'Lay the block with the notch away from you. Leg 1 is at the top left. Count down to 7, cross over and count up on the other side to 14. Leg 14 is plus, leg 7 is minus. That is true for almost every block in this series.'],
       ['The truth table', 'A released and B released gives no. Only A gives no. Only B gives no. A and B together gives yes. A little list of all the possibilities like this is called a truth table.'],
-      ['For the real builder', 'Put a 100 nF capacitor between pin 14 and pin 7, as close to the block as you can. That prevents vague glitches once you use more chips.'],
+      ['For the real builder', 'Put a 100 nF capacitor between pin 14 and pin 7, as close to the block as you can. That prevents strange glitches once you use more chips.'],
       ['Why 1 kΩ for the LED?', 'A 74HC output is made for about 4 milliamps. With 1 kΩ, (5 − 2) ÷ 1000 = 3 milliamps runs: enough to see the LED, safe for the chip.'],
     ],
   },

@@ -23,7 +23,7 @@ export const lessons2: Record<string, LessonText> = {
     },
     predict: { q: 'The lamp is on. At the top of the stairs you flip the switch. What happens?', opts: ['The lamp goes out', 'The lamp stays on', 'That only works downstairs', "The light blinks briefly and then stays on"], why: 'Every time you flip one switch, the lamp changes. The gatekeeper only looks at whether the two switches are in different positions.' },
     steps: [
-      ['Press the [[block|chip]] <b>74HC86</b> across the center gap with leg 1 in <b>e3</b>. Notch toward row 1.', 'This block (chip) holds four gatekeepers that check whether two inputs differ from each other.', 'With the block from The secret lock the lamp is only on when both switches are on. Then you cannot switch it off upstairs anymore.'],
+      ['Press the [[block|chip]] <b>74HC86</b> across the centre gap with leg 1 in <b>e3</b>. Notch toward row 1.', 'This block (chip) holds four gatekeepers that check whether two inputs differ from each other.', 'With the block from The secret lock the lamp is only on when both switches are on. Then you cannot switch it off upstairs anymore.'],
       ['Give the block power. At the bottom, connect the two <b>plus rows</b>. A wire from plus on the right to <b>j3</b> and from <b>a9</b> to the <b>minus row</b>.', ...BLOCK_POWER],
       ['The switch downstairs is a wire in <b>a3</b>, the one upstairs a wire in <b>a4</b>. The other end goes in the <b>minus row</b> or the <b>plus row</b>.', 'Each wire is a switch with two positions: in the minus row is off, in the plus row is on.', 'A wire that dangles loose gives no clear yes or no. The lamp then switches on and off at random.'],
       ['[[1k brake|r1k]] from <b>b5</b> to <b>b10</b>. The light goes with the long leg in <b>a10</b> and the short one in the <b>minus row</b>.', 'The light (LED) on the output, with a brake (resistor) that protects the lamp and the block.', 'Without a brake the lamp asks for more current than the block is allowed to give.'],
@@ -48,7 +48,7 @@ export const lessons2: Record<string, LessonText> = {
     title: 'The secret language of lights', tech: 'Counting in binary',
     goal: 'Learn to count like a computer: with nothing but on and off.',
     tryText: 'Each light is worth a number. Switch lights on and see which number you make.',
-    snap: 'A computer only has on and off. Each light is worth twice its neighbor: 1, 2, 4, 8, 16. Add up the lights that are on and you have the number.',
+    snap: 'A computer only has on and off. Each light is worth twice its neighbour: 1, 2, 4, 8, 16. Add up the lights that are on and you have the number.',
     challenge: 'Count to 31 on the fingers of one hand. Each finger is a light: the thumb is 1, the index finger is 2, and so on.',
     coach: 'Finger counting works well at the table. Have your child write down your age in lights.',
     intro: {
@@ -106,7 +106,7 @@ export const lessons2: Record<string, LessonText> = {
     title: 'The calculator', tech: 'The 4-bit adder',
     goal: 'Build a calculator that adds two numbers up to 15.',
     tryText: 'Set two numbers by tapping the boxes. Then add up the values of the lights that are on.',
-    snap: 'This block holds four adders side by side. Each adder passes what it carries on to its neighbor on the left, exactly as you do when adding on paper. You have built a calculator.',
+    snap: 'This block holds four adders side by side. Each adder passes what it carries on to its neighbour on the left, exactly as you do when adding on paper. You have built a calculator.',
     challenge: 'What is the biggest sum your calculator can make? Set it and see whether all the lights are on.',
     coach: 'Have your child think up sums for you to read off, and the other way round. Reading the lights practices the counting from the lesson The secret language of lights.',
     intro: {
@@ -117,7 +117,7 @@ export const lessons2: Record<string, LessonText> = {
     },
     predict: { q: 'You set A to 5 and B to 6. Which lights are on?', opts: ['The lights of 8, 2 and 1', 'The lights of 4 and 1', 'Only the light of 16', "The lights for 4 and 2: only B counts"], why: '5 + 6 = 11, and 11 = 8 + 2 + 1.' },
     steps: [
-      ['Press the [[block|chip]] <b>74HC283</b> across the center gap with leg 1 in <b>e8</b>. Notch toward row 1.', 'This block (chip) holds four adders side by side. Each one adds two bits, like in Adding with lights, and also takes along what its neighbor carried.', 'Without this block you would need at least five separate blocks and dozens of wires.'],
+      ['Press the [[block|chip]] <b>74HC283</b> across the centre gap with leg 1 in <b>e8</b>. Notch toward row 1.', 'This block (chip) holds four adders side by side. Each one adds two bits, like in Adding with lights, and also takes along what its neighbour carried.', 'Without this block you would need at least five separate blocks and dozens of wires.'],
       ['At the bottom, connect the left and right <b>plus row</b> and the left and right <b>minus row</b>. A wire from plus on the right to <b>j8</b>. Wires from <b>a15</b> and <b>a14</b> to minus on the left.', 'The block gets power on both sides. The wire on a14 says: nothing to carry beforehand.', 'Without the wire on a14 the calculator sometimes just adds 1 extra.'],
       ['Number A: four wires in <b>a12</b> (value 1), <b>a10</b> (2), <b>j10</b> (4) and <b>j12</b> (8). The other end in minus for 0, in plus for 1.', 'Four wires together make number A. Each wire has its own value: 1, 2, 4 and 8.', 'A wire that dangles loose turns A into a random number.'],
       ['Number B: four wires in <b>a13</b> (value 1), <b>a9</b> (2), <b>j9</b> (4) and <b>j13</b> (8).', 'Four wires together make number B, with the same values.', 'A wire that dangles loose turns B into a random number.'],
@@ -153,7 +153,7 @@ export const lessons2: Record<string, LessonText> = {
     },
     predict: { q: 'You press ON and let go again. What does the light do?', opts: ['It goes out as soon as you let go', 'It stays on', 'It starts blinking', "It turns off on the next tick, even without the OFF button"], why: 'The two gatekeepers hold each other in place. Together they remember that you pressed ON.' },
     steps: [
-      ['Press the [[block|chip]] <b>74HC00</b> across the center gap with leg 1 in <b>e10</b>. Notch toward row 1.', 'This block (chip) holds four gatekeepers. You will make two of them listen to each other.', 'Without the block you would have to build the memory from separate valves. That is possible, but it takes four.'],
+      ['Press the [[block|chip]] <b>74HC00</b> across the centre gap with leg 1 in <b>e10</b>. Notch toward row 1.', 'This block (chip) holds four gatekeepers. You will make two of them listen to each other.', 'Without the block you would have to build the memory from separate valves. That is possible, but it takes four.'],
       ['Give the block power. At the bottom, connect the two <b>plus rows</b>. A wire from plus on the right to <b>j10</b> and from <b>a16</b> to the <b>minus row</b>.', ...BLOCK_POWER],
       ['Put the ON button in <b>e2, f2, e4, f4</b> and the OFF button in <b>e6, f6, e8, f8</b>. Wires from <b>a2</b> and <b>a6</b> to the <b>minus row</b>.', 'The buttons (switches) ON and OFF. In this circuit a pressed button pulls its input to minus.', 'Without buttons you cannot set or clear the memory.'],
       ['Two [[10k brakes|r10k|resistors]]: from the <b>plus row</b> to <b>a4</b> and from the <b>plus row</b> to <b>a8</b>.', 'These brakes (resistors) hold the inputs at plus as long as you are not pressing. Here that is the resting state.', 'Without these brakes the inputs are not connected to anything and the light changes by itself.'],
@@ -193,7 +193,7 @@ export const lessons2: Record<string, LessonText> = {
     },
     predict: { q: 'You replace the bucket with one that is twice as big. What does the light do?', opts: ['It blinks twice as slowly', 'It blinks twice as fast', 'Nothing changes', "It blinks faster at first and then returns to its old speed"], why: 'A bigger bucket takes longer to fill up and to drain again. So every tick takes longer.' },
     steps: [
-      ['Press the small [[block|chip]] <b>NE555</b> across the center gap with leg 1 in <b>e10</b>. Notch toward row 1.', 'This block (chip) is a ready-made ticker. It watches how full the bucket is and switches its output on and off.', 'Without this block you would have to build the ticker from separate valves.'],
+      ['Press the small [[block|chip]] <b>NE555</b> across the centre gap with leg 1 in <b>e10</b>. Notch toward row 1.', 'This block (chip) is a ready-made ticker. It watches how full the bucket is and switches its output on and off.', 'Without this block you would have to build the ticker from separate valves.'],
       ['At the bottom, connect the two <b>plus rows</b>. A wire from plus on the right to <b>j10</b>, from <b>a10</b> to the <b>minus row</b> and from <b>a13</b> to the <b>plus row</b>.', 'Plus on leg 8, minus on leg 1. The wire on a13 switches off the pause button of the block.', 'Without the wire on a13 the block can stop at any moment.'],
       ['[[1k brake|r1k]] from the <b>plus row</b> on the right to <b>j11</b>.', 'The bucket fills up along this brake (resistor).', 'Without this brake no current reaches the bucket. The ticking then never starts and the light stays on.'],
       ['[[10k brake|r10k]] from <b>h11</b> to <b>h17</b>. A wire from <b>g17</b> back to <b>g12</b>.', 'This bigger brake (resistor) sets the pace: the bigger it is, the more slowly the bucket fills and drains.', 'Without this brake the bucket is not connected to anything. It never fills up and the light simply stays on.'],
@@ -230,9 +230,9 @@ export const lessons2: Record<string, LessonText> = {
       plan: ['Place the block and give it power.', 'Fix two legs you are not using now.', 'A wire for your choice and a button for SAVE.', 'The light on the output, and the power supply last.'],
       learn: 'A memory box captures what it sees at the moment of the signal.',
     },
-    predict: { q: 'The light is on. You set your choice to 0, but you do not press SAVE. What does the light do?', opts: ['It goes out right away', 'It stays on', 'It starts blinking', "It only follows the choice when you release STORE, even if you never pressed it"], why: 'The box only looks at your choice at the moment you press SAVE. After that it remembers what it saw then.' },
+    predict: { q: 'The light is on. You set your choice to 0, but you do not press SAVE. What does the light do?', opts: ['It goes out right away', 'It stays on', 'It starts blinking', "It only follows the choice when you release SAVE, even if you never pressed it"], why: 'The box only looks at your choice at the moment you press SAVE. After that it remembers what it saw then.' },
     steps: [
-      ['Press the [[block|chip]] <b>74HC74</b> across the center gap with leg 1 in <b>e10</b>. Notch toward row 1.', 'This block (chip) holds two memory boxes. You use one of them.', 'Without this block you would have to build the box from six gatekeepers.'],
+      ['Press the [[block|chip]] <b>74HC74</b> across the centre gap with leg 1 in <b>e10</b>. Notch toward row 1.', 'This block (chip) holds two memory boxes. You use one of them.', 'Without this block you would have to build the box from six gatekeepers.'],
       ['Give the block power. At the bottom, connect the two <b>plus rows</b>. A wire from plus on the right to <b>j10</b> and from <b>a16</b> to the <b>minus row</b>.', ...BLOCK_POWER],
       ['Two legs have to rest calmly at plus: wires from <b>a10</b> and <b>a13</b> to the <b>plus row</b>.', 'The box has one leg for clearing and one for setting. You are not using them now, so you fix them at plus: the resting state.', 'Without these wires the box keeps being cleared or set, whatever you choose.'],
       ['The wire in <b>a11</b> is your choice. The other end goes in the <b>minus row</b> for a 0, or in the <b>plus row</b> for a 1.', 'This wire is your choice: what you want to store.', 'A wire that dangles loose gives a random choice.'],
@@ -271,7 +271,7 @@ export const lessons2: Record<string, LessonText> = {
     },
     predict: { q: 'The lights show 5. You set 9, but you do not press SAVE. What do the lights show?', opts: ['Still 5', '9 right away', 'Nothing anymore', "It shows 4: the two settings are subtracted"], why: 'The four boxes only look at the moment you press SAVE. Until then they hold on to 5.' },
     steps: [
-      ['Press two [[blocks|chip|chips]] <b>74HC74</b> across the center gap: the first with leg 1 in <b>e7</b>, the second with leg 1 in <b>e17</b>. Notches toward row 1.', 'Each block (chip) holds two memory boxes. With two blocks you have four: enough for a number up to 15.', 'With one block you only store two bits: a number up to 3.'],
+      ['Press two [[blocks|chip|chips]] <b>74HC74</b> across the centre gap: the first with leg 1 in <b>e7</b>, the second with leg 1 in <b>e17</b>. Notches toward row 1.', 'Each block (chip) holds two memory boxes. With two blocks you have four: enough for a number up to 15.', 'With one block you only store two bits: a number up to 3.'],
       ['Power for both blocks. At the bottom, connect the two <b>plus rows</b> and the two <b>minus rows</b>. Wires from plus on the right to <b>j7</b> and <b>j17</b>. Wires from <b>a13</b> and <b>a23</b> to the <b>minus row</b>.', 'Both blocks get their own plus and minus, also on the right side of the board.', 'A block without power stores nothing, and its lights stay off.'],
       ['Eight legs have to rest calmly at plus. On the left, to the <b>plus row</b>: <b>a7</b>, <b>a10</b>, <b>a17</b> and <b>a20</b>. On the right, to the <b>plus row</b>: <b>j8</b>, <b>j11</b>, <b>j18</b> and <b>j21</b>.', 'Every box has one leg for clearing and one for setting. You are not using them now, so you fix them at plus: the resting state.', 'Without these wires the boxes are cleared or set at random moments.'],
       ['The number: four wires in <b>a8</b> (value 1), <b>j9</b> (2), <b>a18</b> (4) and <b>j19</b> (8). The other end in minus for 0, in plus for 1.', 'These four wires together are the number you want to store. Each wire goes to its own box.', 'A wire that dangles loose turns your number into a random number.'],
