@@ -533,6 +533,14 @@ export const PROEVEN: Record<string, Proef[]> = {
       ziet: ['Het lampje gaat weer uit.', 'The light goes off again.'],
       waarom: ['Weer maar één. Een neuron telt zijn ingangen en vergelijkt de som met een drempel. Een AI doet dat met gewichten die hij zelf leert, en met miljarden neuronen tegelijk.', 'Only one again. A neuron counts its inputs and compares the sum with a threshold. An AI does that with weights it learns itself, and with billions of neurons at once.'] },
   ],
+  'de-toonzoemer': [
+    { doe: ['Laat de draaiknop laag staan en tik op Speel de toon.', 'Leave the knob low and tap Play the tone.'],
+      ziet: ['Je hoort een pieptoon van ongeveer 1100 trillingen per seconde.', 'You hear a beep of about 1100 vibrations per second.'],
+      waarom: ['Het blokje zet de zoemer ruim duizend keer per seconde aan en uit. Zo snel hoor je geen losse tikken meer, maar een toon.', 'The block switches the buzzer on and off over a thousand times per second. That fast you no longer hear separate ticks, but a tone.'] },
+    { doe: ['Zet Draaiknop hoog op 1 en speel de toon opnieuw.', 'Set Knob high to 1 and play the tone again.'], zet: [{ K: true }],
+      ziet: ['De toon klinkt hoger: ongeveer 1600 trillingen per seconde.', 'The tone sounds higher: about 1600 vibrations per second.'],
+      waarom: ['Het stuk van de draaiknop tussen pootje 7 en pootje 6 is nu kleiner. Het emmertje is sneller vol en leeg, dus de zoemer trilt vaker.', 'The part of the knob between leg 7 and leg 6 is now smaller. The bucket fills and empties faster, so the buzzer vibrates more often.'] },
+  ],
   'het-neuron-met-stroomremmen': [
     { doe: ['Laat de draaiknop laag staan en zet alleen C aan.', 'Leave the knob low and switch only C on.'], zet: [{ C: true }],
       ziet: ['Het lampje gaat aan.', 'The light comes on.'],

@@ -121,6 +121,9 @@ main { display: flex; flex-direction: column; gap: 16px; }
 .lamp { display: flex; flex-direction: column; align-items: center; gap: 4px; font: 600 0.8125rem var(--mono); color: var(--muted); }
 .lamp i { width: 30px; height: 30px; border-radius: 50%; border: 2px solid var(--line); background: var(--bg); }
 .lamp.on i { background: var(--c, #e33); border-color: var(--c, #e33); box-shadow: 0 0 14px var(--c, #e33); }
+.buzz { display: flex; gap: 12px; align-items: center; flex-wrap: wrap; margin-top: 8px; }
+.buzz b { font: 700 1rem var(--mono); min-width: 5.5ch; }
+.buzz .btn { flex: 0 0 auto; }
 .say { font-weight: 700; min-height: 1.5em; }
 .opts { display: flex; flex-direction: column; gap: 8px; }
 .opts button { text-align: left; min-height: 54px; border-radius: 12px; border: 2px solid var(--line); background: var(--surface); padding: 8px 14px 8px 10px; display: flex; align-items: center; gap: 12px; line-height: 1.35; }

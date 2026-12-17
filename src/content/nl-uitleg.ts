@@ -149,6 +149,24 @@ export const uitleg: Record<string, Uitleg> = {
       VOEDING,
     ],
   },
+  'De toonzoemer': {
+    intro: {
+      what: 'Je bouwt een toonzoemer: het tikkerblokje NE555 zet een zoemer honderden keren per seconde aan en uit, en een draaiknop kiest hoe snel.',
+      happens: 'Je hoort een pieptoon. Draai je de knop, dan wordt de toon hoger of lager.',
+      plan: ['Het tikkerblokje.', 'Stroom voor het blokje.', 'De eerste stroomrem.', 'De draaiknop als tweede stroomrem.', 'Het draadje dat het blokje laat voelen.', 'Het kleine emmertje.', 'De stroomrem en de zoemer.', 'De voeding aansluiten.'],
+      learn: 'Hoe een schakeling zelf een toon maakt, en waarom een kleinere stroomrem een hogere toon geeft.',
+    },
+    steps: [
+      ['De NE555 vult en leegt een emmertje en zet zijn uitgang steeds aan en uit. Met een klein emmertje gaat dat zo snel dat je het hoort.', 'Zonder het blokje tikt er niets.'],
+      ['Pootje 8 krijgt plus en pootje 1 min. Pootje 4 aan plus zegt: blijf tikken.', 'Zonder stroom doet het blokje niets. Zonder het draadje naar pootje 4 staat het op pauze.'],
+      ['Door deze stroomrem loopt het emmertje vol. Hij zorgt ook dat pootje 7 nooit rechtstreeks aan plus zit.', 'Zonder stroomrem loopt het emmertje niet vol en blijft de zoemer stil.'],
+      ['Het stuk van de draaiknop tussen het bovenste en het middelste pootje is een stroomrem die je zelf kiest. Daar loopt het emmertje door vol en ook weer leeg.', 'Zonder de draaiknop kan het emmertje niet leeglopen en stopt het tikken.'],
+      ['Pootje 2 en pootje 6 voelen allebei hoe vol het emmertje is. Bij twee derde vol schakelt het blokje om, bij een derde schakelt het terug.', 'Zonder dit draadje weet het blokje niet wanneer het moet omschakelen.'],
+      ['Het emmertje van 100 nF is duizend keer kleiner dan dat van De tikker. Het is dus duizend keer sneller vol en leeg.', 'Zonder emmertje heeft het blokje niets om af te wachten en tikt het niet.'],
+      ['Pootje 3 is de uitgang. Bij elke tik trekt de zoemer zijn plaatje aan, en de stroomrem van 220 houdt de stroom klein.', 'Zonder stroomrem krijgt de zoemer te veel stroom. Zonder zoemer hoor je niets.'],
+      VOEDING,
+    ],
+  },
   'Het neuron met stroomremmen': {
     intro: {
       what: 'Je bouwt een neuron met stroomremmen in plaats van poortjes: elke ingang heeft zijn eigen gewicht, en een draaiknop kiest de drempel.',

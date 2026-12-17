@@ -99,7 +99,7 @@ export const PATHS: PathDef[] = [
   },  {
     key: 'apparaten', title: t('Hoe apparaten werken'), sub: t('Geluid, radio, beeld en de apparaten om je heen, van trilling tot scherm'), icon: 'sound',
     chapters: [PV.apparaten, APP_CHAPTER_ID], planned: [],
-    needs: t('Alles kan op het scherm. Zet het geluid aan: bij een paar proefjes hoor je de toon die je maakt.'),
+    needs: t('Alles kan op het scherm. Zet het geluid aan: bij een paar proefjes hoor je de toon die je maakt. Voor de bouwles De toonzoemer gebruik je een prikbord, het tikkerblokje (NE555), een draaiknop, een toonzoemer, een plat emmertje en twee stroomremmen.'),
     learn: t('Hoe een apparaat een trilling, een golf of licht omzet in een signaal, het verstuurt en er weer geluid of beeld van maakt.'), after: [],
   },
 
@@ -133,7 +133,7 @@ export function pathItems(c: Content, p: PathDef): PathItem[] {
     const key = String(k.id), before = p.chapters.slice(0, p.chapters.indexOf(k.id)).map(String), builds = out.filter((x) => x.chapter.key === key);
     let at = 0;
     out.forEach((x, n) => { if (before.includes(x.chapter.key)) at = n + 1; });
-    const merged = kijkItems(k).flatMap((it) => [it, ...builds.filter((b) => b.slug === k.lessons.find((l) => l.slug === it.slug)?.bouw)]);
+    const merged = kijkItems(k).flatMap((it) => { const own = bouwSlugs(k.lessons.find((l) => l.slug === it.slug) ?? {}); return [it, ...builds.filter((b) => own.includes(b.slug))]; });
     merged.push(...builds.filter((b) => !merged.includes(b)));
     const rest = out.filter((x) => x.chapter.key !== key);
     rest.splice(at, 0, ...merged);
@@ -182,6 +182,8 @@ export const kijkCounts = (slug: string): [number, number, number] => COUNTS.get
 /** De vragen van een kijkles die in Herhalen komen (plek in quiz), ook als die nog niet geladen is. */
 export const kijkReviewable = (slug: string): number[] => Array.from({ length: kijkCounts(slug)[1] }, (_, n) => n).filter((n) => !NO_REVIEW.get(slug)?.includes(n));
 export const kijkItems = (k: KijkChapter): PathItem[] => k.lessons.map((l) => ({ slug: l.slug, title: w(l.title), goal: w(l.goal), href: '#' + l.slug, chapter: { key: k.chapter.key, title: w(k.chapter.title), sub: w(k.chapter.sub), icon: k.chapter.icon } }));
+/** De bouwlessen en maaklessen bij een kijkles, als lijst. */
+export const bouwSlugs = (L: { bouw?: string | string[] }): string[] => (L.bouw === undefined ? [] : typeof L.bouw === 'string' ? [L.bouw] : L.bouw);
 /** De kijklessen Van jouw computer naar je laptop als lessen in het pad. */
 export const pcItems = (): PathItem[] => kijkItems(KIJK[0]);
 /** Het hoofdstuk met kijklessen waar een les bij hoort. */

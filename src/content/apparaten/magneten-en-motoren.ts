@@ -7,6 +7,7 @@ export const MAGNETEN_LESSEN: PcLesson[] = [
   {
     slug: 'app-stroom-maakt-een-magneet',
     title: ['Stroom maakt een magneet', 'Current makes a magnet'],
+    bouw: 'diep-een-relais-van-een-spijker',
     goal: ['Ontdek hoe een draad met stroom een magneet wordt, en hoe je die sterker maakt.', 'Discover how a wire with current becomes a magnet, and how you make it stronger.'],
     learn: ['Rond elke draad waar stroom door loopt ontstaat een magneetveld. Wikkel je de draad tot een spoel, dan tellen de velden van alle wikkelingen op. Met een ijzeren kern erin heb je een magneet die je aan en uit kunt zetten.', 'Around every wire that carries current a magnetic field forms. Wind the wire into a coil, and the fields of all the turns add up. With an iron core inside you have a magnet you can switch on and off.'],
     cards: [

@@ -2,12 +2,14 @@
  * Nederlandse bouwlessen, deel 2, van De omkeerder tot en met Onthouden zonder chip.
  * De uitleg per stap staat in nl-uitleg.ts; nl.ts voegt de delen samen en geeft elke les een nummer.
  */
-import { BTN, CHIP, LED, NPN, POT, POT_HIGH, POT_LOW, PWR, R, TG, W, type State } from '../core';
-import { AI_CHAPTER_ID, NET_CHAPTER_ID } from './kijk-index.gen';
+import { BTN, BUZ, CAP, CHIP, LED, NPN, POT, POT_HIGH, POT_LOW, PWR, R, TG, W, ne555Hz, potTop, type State } from '../core';
+import { AI_CHAPTER_ID, APP_CHAPTER_ID, NET_CHAPTER_ID } from './kijk-index.gen';
 import { bit, voedingHulp, type RawLesson } from './nl-lessen-1';
 
 /** De som van het neuron met stroomremmen als deel van 5 volt: A en B door 10k, C door 4,7k. */
 const neuronSum = (s: State): number => ((s.A ? 1 / 10 : 0) + (s.B ? 1 / 10 : 0) + (s.C ? 1 / 4.7 : 0)) / (2 / 10 + 1 / 4.7);
+/** De toon van De toonzoemer: 1k van plus naar pootje 7, het bovenste stuk van de draaiknop naar pootje 6, en 100 nF. */
+const zoemerHz = (s: State): number => ne555Hz(1000, potTop(s.K), 0.1);
 
 export const lessen2: RawLesson[] = [
   {
@@ -229,6 +231,46 @@ export const lessen2: RawLesson[] = [
     coach: 'Laat drie mensen stemmen, maar één stem telt dubbel. Wie heeft het meeste te zeggen? Dat is het gewicht.',
     parts: [['bb', 1], ['c393', 1], ['pot', 1], ['led', 1], ['res', 1], ['wire', 1], ['pwr', 1]],
     checks: [{ same: [['@U1.3', 'b7'], ['@U1.2', 'b16'], ['@U1.8', 'L+'], ['@U1.4', 'L-'], ['@U1.1', 'c10']], links: [['a2', 'b7', 'res', 10000], ['a3', 'b7', 'res', 10000], ['a4', 'b7', 'res', 4700], ['L+', 'a10', 'res', 1000]], diff: [['L+', 'L-']] }],
+    simulate: true,
+  },
+  {
+    chapter: APP_CHAPTER_ID, title: 'De toonzoemer', tech: 'Een toon met de NE555 en een draaiknop',
+    goal: 'Bouw een zoemer die een toon speelt, en maak die toon hoger of lager met een draaiknop.',
+    tryText: 'Tik op Speel de toon en luister. Zet daarna Draaiknop hoog op 1 en speel de toon nog eens: hij klinkt hoger. Onder de knoppen zie je hoe vaak per seconde de zoemer trilt.',
+    predict: { q: 'Je draait de knop zo dat de stroomrem tussen pootje 7 en pootje 6 kleiner wordt. Wat hoor je?', opts: ['Een hogere toon', 'Een lagere toon', 'Dezelfde toon, maar harder', 'Niets meer, de zoemer stopt'], a: 0, why: 'Met een kleinere stroomrem loopt het emmertje sneller vol en weer leeg. Het blokje tikt dus vaker per seconde, en sneller trillen klinkt hoger.', set: { K: true } },
+    steps: [
+      { text: 'Druk het [[blokje|chip]] <b>NE555</b> over de middengleuf met pootje 1 in <b>e10</b>. Inkeping naar rij 1. Het is hetzelfde tikkerblokje als in De tikker.', add: [CHIP('NE555', 10, 'U1')] },
+      { text: 'Verbind onderaan de twee <b>plus-rijen</b>. Draadje van rechts plus naar <b>j10</b>, van <b>a10</b> naar de <b>min-rij</b> en van <b>a13</b> naar de <b>plus-rij</b>.', add: [W('L+:30', 'R+:30'), W('R+', 'j10'), W('a10', 'L-'), W('a13', 'L+')] },
+      { text: '[[Stroomrem van 1k|r1k]] van de <b>plus-rij</b> rechts naar <b>j11</b>.', add: [R('R+:14', 'j11', 1000)] },
+      { text: 'De draaiknop (potmeter) met zijn drie pootjes in <b>j15</b>, <b>j16</b> en <b>j17</b>. Draadje van <b>h11</b> naar <b>h15</b>, het bovenste pootje. Draadje van het middelste pootje, <b>g16</b>, terug naar <b>g12</b>. Het onderste pootje blijft los.', add: [POT('j', 15, 'K'), W('h11', 'h15'), W('g16', 'g12', 'yellow')] },
+      { text: 'Een draadje over het blokje heen: van <b>i12</b> naar <b>d11</b>.', add: [W('i12', 'd11', 'green')] },
+      { text: 'Het platte [[emmertje|condensator]] van 100 nF, met 104 erop: één pootje in <b>a11</b>, het andere in de <b>min-rij</b>. Dit emmertje heeft geen plus en min.', add: [CAP('a11', 'L-', 0.1)] },
+      { text: '[[Stroomrem van 220|r220]] van <b>b12</b> naar <b>b18</b>. De toonzoemer met het pootje bij het plusje in <b>a18</b>, het andere pootje in de <b>min-rij</b>.', add: [R('b12', 'b18', 220), BUZ('a18', 'L-', 'Z1')] },
+      { text: 'Sluit de voeding aan: rood op plus, zwart op min. Gebruik hier een USB-voeding van 5 volt.', add: [PWR('L')] },
+    ],
+    inputs: [{ id: 'fast', label: 'Snelle tikker', kind: 'fast' }, { id: 'K', label: 'Draaiknop hoog', kind: 'bit' }],
+    logic: (s) => ({ Z1: bit(s.fast) }),
+    tones: (s) => ({ Z1: zoemerHz(s) }),
+    say: (s) => 'De zoemer trilt ' + Math.round(zoemerHz(s)).toLocaleString('nl-NL') + ' keer per seconde. ' + (s.K ? 'De knop staat hoog: een hogere toon.' : 'De knop staat laag: een lagere toon.'),
+    expect: 'Je hoort een hoge pieptoon. Draai je aan de knop, dan glijdt de toon omhoog of omlaag.',
+    help: [
+      { q: 'Wijst de inkeping van het blokje naar rij 1, en zit pootje 1 in e10?', fix: 'Haal eerst de voeding los. Een omgekeerd blokje wordt heet. Draai het om en sluit de voeding weer aan.' },
+      { q: 'Loopt er een draadje van a13 naar de plus-rij?', fix: 'Zonder dit draadje staat het blokje op pauze en blijft de zoemer stil.' },
+      { q: 'Loopt er een draadje van h11 naar het bovenste pootje van de draaiknop, en van het middelste pootje (g16) naar g12? En het draadje over het blokje van i12 naar d11?', fix: 'Deze draadjes laten het emmertje vollopen en het blokje voelen hoe vol het is. Zonder blijft de zoemer stil.' },
+      { q: 'Is het een passieve zoemer, met het pootje bij het plusje in a18?', fix: 'Een actieve zoemer piept altijd op dezelfde toon, hoe je ook draait. Een passieve zoemer volgt het blokje.' },
+      voedingHulp,
+    ],
+    snap: 'Het blokje zet zijn uitgang honderden keren per seconde aan en uit. Elke keer trekt de zoemer zijn plaatje aan en laat het weer los. Zo trilt de lucht, en die trilling hoor je als een toon. Hoe kleiner de stroomrem van de draaiknop, hoe sneller het emmertje vol en leeg is. Dan trilt de zoemer vaker per seconde en klinkt de toon hoger.',
+    names: ['frequentie', 'condensator'],
+    deeper: [
+      { level: 1, h: 'Van knipperen naar toon', p: 'In De tikker zat een emmertje van 100 µF, en het lampje knipperde ongeveer één keer per seconde. Hier zit een emmertje dat duizend keer kleiner is. Daardoor tikt hetzelfde blokje ruim duizend keer per seconde, en dat hoor je als een toon.' },
+      { level: 2, h: 'Reken de toon uit', p: 'Toon = 1,44 ÷ ((R1 + 2 × R2) × C). R1 is de stroomrem van 1k, R2 het stuk van de draaiknop tussen pootje 7 en pootje 6, en C is 100 nF. Met R2 = 6 kΩ is dat 1,44 ÷ (13.000 × 0,0000001) ≈ 1100 hertz. Met R2 = 4 kΩ ongeveer 1600 hertz.' },
+      { level: 2, h: 'Waarom een passieve zoemer?', p: 'Een actieve zoemer heeft zijn eigen tikker aan boord en piept altijd op dezelfde toon. Een passieve zoemer is alleen een spoeltje met een plaatje. Hij trilt mee met de tikker die jij bouwt.' },
+    ],
+    challenge: 'Wissel de stroomrem van 1k voor die van 10k. Wordt de toon hoger of lager? Zet hem daarna terug.',
+    coach: 'Zoek samen met de draaiknop de eerste tonen van een liedje dat je kent. Zo merk je dat toonhoogte niets anders is dan tempo.',
+    parts: [['bb', 1], ['c555', 1], ['cer', 1], ['pot', 1], ['res', 1], ['buzzer', 1], ['wire', 1], ['pwr', 1]],
+    checks: [{ same: [['@U1.2', '@U1.6'], ['@U1.4', 'L+'], ['@U1.3', 'b12'], ['@U1.2', 'a11'], ['b18', 'a18'], ['@U1.7', 'j15'], ['@U1.6', 'j16']], diff: [['L+', 'L-'], ['@U1.7', '@U1.6'], ['@U1.6', 'L-']], links: [['R+', '@U1.7', 'res', 1000], ['@U1.2', 'L-', 'cap', 0.1], ['@U1.3', 'a18', 'res', 220]] }],
     simulate: true,
   },
   {

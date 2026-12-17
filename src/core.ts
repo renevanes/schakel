@@ -37,7 +37,12 @@ export interface Seg { t: 'seg'; row: number; id: string; board?: number }
  * kiest: uit is laag (de loper op 40% van de weg van het onderste naar het bovenste pootje), aan is hoog (60%).
  */
 export interface Pot { t: 'pot'; col: string; row: number; id: string; board?: number }
-export type Part = Wire | Res | Led | Btn | Npn | Chip | Power | Cap | Ldr | Seg | Pot;
+/**
+ * Zoemertje zonder eigen toon (passieve zoemer): een spoeltje met een plaatje dat meetrilt. Op een vaste spanning tikt het
+ * één keer; gaat de spanning heel snel aan en uit, dan hoor je een toon. Het plus-pootje is het lange.
+ */
+export interface Buzzer { t: 'buzzer'; plus: string; min: string; id: string }
+export type Part = Wire | Res | Led | Btn | Npn | Chip | Power | Cap | Ldr | Seg | Pot | Buzzer;
 
 /** Stand van knoppen en ingangsdraadjes: true is ingedrukt of op plus. */
 export type State = Record<string, boolean>;
@@ -72,6 +77,8 @@ export interface Circuit {
   /** Een rondleiding langs onderdelen: ze staan op het bord, maar vormen geen schakeling. */
   tour?: boolean;
   checks: Check[];
+  /** Per zoemer de toon in hertz die de schakeling hoort te maken. checkCircuit rekent hem na met buzzerTones. */
+  tones?: (s: State) => Record<string, number>;
 }
 
 /** Eén gaatje op het bord. net is de metalen strip waar het gaatje aan vastzit. board is 1 voor het eerste bord. */
@@ -251,6 +258,7 @@ export const PWR = (side: Side): Power => ({ t: 'power', side });
 export const CAP = (plus: string, min: string, uf: number): Cap => ({ t: 'cap', plus, min, uf });
 export const LDR = (from: string, to: string): Ldr => ({ t: 'ldr', from, to });
 export const SEG = (row: number, id: string, board?: number): Seg => ({ t: 'seg', row, id, ...(board && board > 1 ? { board } : {}) });
+export const BUZ = (plus: string, min: string, id: string): Buzzer => ({ t: 'buzzer', plus, min, id });
 
 /* ---------- Gaatjes en pootjes ---------- */
 const LEFT = 'abcde';
@@ -300,7 +308,7 @@ export function terminals(p: Part, state: State = {}): Hole[] {
     case 'npn': case 'pot': return [0, 1, 2].map((i) => parseHole(onBoard(p.board, p.col + (p.row + i))));
     case 'chip': { const out: Hole[] = []; for (let n = 1; n <= CHIPS[p.type].pins; n++) out.push(parseHole(pinHole(p, n))); return out; }
     case 'power': return [parseHole(p.side + '+:1'), parseHole(p.side + '-:1')];
-    case 'cap': { const a = parseHole(p.plus); return [a, parseHole(p.min, a.row)]; }
+    case 'cap': case 'buzzer': { const a = parseHole(p.plus); return [a, parseHole(p.min, a.row)]; }
     case 'ldr': { const a = parseHole(p.from); return [a, parseHole(p.to, a.row)]; }
     case 'seg': return Array.from({ length: 10 }, (_, i) => parseHole(segHole(p, i + 1)));
   }
@@ -311,11 +319,11 @@ export function segHole(p: Seg, n: number): string {
   return onBoard(p.board, n <= 5 ? 'c' + (p.row + n - 1) : 'g' + (p.row + 10 - n));
 }
 
-/** Alles wat licht geeft: gewone lampjes en elk segment van een cijferschermpje. a is plus, k is min. */
-export interface Lamp { id: string; a: Hole; k: Hole; part: Led | Seg }
+/** Alles wat licht geeft of geluid maakt: gewone lampjes, elk segment van een cijferschermpje en zoemers. a is plus, k is min. */
+export interface Lamp { id: string; a: Hole; k: Hole; part: Led | Seg | Buzzer }
 export function lamps(parts: Part[]): Lamp[] {
   return parts.flatMap((p): Lamp[] => {
-    if (p.t === 'led') { const [a, k] = terminals(p); return [{ id: p.id, a, k, part: p }]; }
+    if (p.t === 'led' || p.t === 'buzzer') { const [a, k] = terminals(p); return [{ id: p.id, a, k, part: p }]; }
     if (p.t === 'seg') return SEGMENTS.map((s) => ({ id: p.id + '.' + s, a: parseHole(segHole(p, SEG_PINS[s])), k: parseHole(segHole(p, 3)), part: p }));
     return [];
   });
@@ -726,6 +734,44 @@ export function settle(c: Circuit, state: State = {}, mem: Mem = {}): Settled {
 }
 export const simulate = (c: Circuit, state: State = {}, mem: Mem = {}): Leds => settle(c, state, mem).leds;
 
+/** De toon van een NE555 die vanzelf tikt, in hertz. r1 en r2 in ohm, het emmertje in microfarad. */
+export const ne555Hz = (r1: number, r2: number, uf: number): number => 1.44 / ((r1 + 2 * r2) * uf * 1e-6);
+/** De stroomrem tussen het bovenste en het middelste pootje van een draaiknop, laag of hoog gedraaid. */
+export const potTop = (high: unknown): number => POT_OHM * (1 - (high ? POT_HIGH : POT_LOW));
+
+/**
+ * De toon van elke zoemer, in hertz. Een zoemer klinkt als hij tussen min en de uitgang van een snelle tikker zit
+ * (een NE555 met een emmertje kleiner dan 1 µF), rechtstreeks of via één stroomrem. De toon volgt uit de stroomremmen
+ * tussen plus en pootje 7 (R1) en tussen pootje 7 en 6 (R2), ook de helften van een draaiknop:
+ * frequentie = 1,44 ÷ ((R1 + 2 × R2) × C).
+ */
+export function buzzerTones(c: Circuit, state: State = {}): Record<string, number> {
+  const parts = allParts(c), supply = parts.find((p): p is Power => p.t === 'power'), out: Record<string, number> = {};
+  if (!supply || state[POWER_OFF]) return out;
+  const N = buildNets(c, state), hi = N.net(supply.side + '+'), lo = N.net(supply.side + '-');
+  const ohms: { a: string; b: string; ohm: number }[] = [];
+  for (const p of parts) {
+    if (p.t === 'res') { const [a, b] = terminals(p).map((h) => N.find(h.net)); ohms.push({ a, b, ohm: p.ohm }); }
+    if (p.t === 'pot') { const [top, w, bottom] = terminals(p).map((h) => N.find(h.net)), up = potTop(state[p.id]); ohms.push({ a: top, b: w, ohm: up }, { a: w, b: bottom, ohm: POT_OHM - up }); }
+  }
+  /** De stroomrem tussen twee netten: meer stroomremmen naast elkaar tellen samen. 0 als er geen tussen zit. */
+  const between = (x: string, y: string): number => { const g = ohms.filter((o) => (o.a === x && o.b === y) || (o.a === y && o.b === x)).reduce((s, o) => s + 1 / o.ohm, 0); return g ? 1 / g : 0; };
+  for (const z of parts) {
+    if (z.t !== 'buzzer') continue;
+    const [plus, min] = terminals(z).map((h) => N.find(h.net));
+    if (min !== lo) continue;
+    for (const chip of Object.values(N.chips)) {
+      if (chip.type !== 'NE555') continue;
+      const net = (n: number) => N.net(pinHole(chip, n)), o = net(3), dis = net(7), thr = net(6);
+      if (net(8) !== hi || net(1) !== lo || net(4) !== hi || net(2) !== thr || (o !== plus && !between(o, plus))) continue;
+      const uf = parts.filter((p): p is Cap => p.t === 'cap' && p.uf < 1).find((p) => { const n = terminals(p).map((h) => N.find(h.net)); return n.includes(thr) && n.includes(lo); })?.uf;
+      const r1 = between(hi, dis), r2 = between(dis, thr);
+      if (uf && r1 && r2) out[z.id] = ne555Hz(r1, r2, uf);
+    }
+  }
+  return out;
+}
+
 /* ---------- Stroompad: de weg van plus, door een brandend lampje, naar min ---------- */
 export interface FlowStep { from: Hole; to: Hole; part: Part | null }
 export interface FlowPath { led: string; steps: FlowStep[] }
@@ -822,6 +868,10 @@ export function checkCircuit(c: Circuit): string[] {
     }
     const paths = flowPaths(c, st, want);
     for (const k of shown.filter((x) => want[x])) if (!paths.some((p) => p.led === k)) errors.push('LED ' + k + ' brandt zonder gesloten kring bij ' + label);
+    if (c.tones) {
+      const hear = c.tones(st), got = buzzerTones(c, st);
+      for (const k of new Set([...Object.keys(hear), ...Object.keys(got)])) if (!hear[k] || !got[k] || Math.abs(got[k] - hear[k]) > hear[k] * 0.01) errors.push('Zoemer ' + k + ' klinkt op ' + Math.round(got[k] ?? 0) + ' Hz in plaats van ' + Math.round(hear[k] ?? 0) + ' Hz bij ' + label);
+    }
     prev = want; was = st;
   });
   for (const chk of c.checks) {

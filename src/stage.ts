@@ -4,7 +4,7 @@ import { reducedMotion } from './display-settings';
  * Tekent wat core.ts beschrijft; hier staat geen kennis over de schakeling zelf.
  */
 import * as T from 'three';
-import { CHIPS, isSip, isWide, flowPaths, onBoard, parseHole, terminals, type Circuit, type FlowPath, type FlowStep, type Hole, type Leds, type Part, type State } from './core';
+import { CHIPS, buzzerTones, isSip, isWide, flowPaths, onBoard, parseHole, terminals, type Circuit, type FlowPath, type FlowStep, type Hole, type Leds, type Part, type State } from './core';
 import { COLS, holeName, twoLegged } from './proefbord-core';
 
 const X: Record<string, number> = { 'L+': 0, 'L-': 1, a: 2.5, b: 3.5, c: 4.5, d: 5.5, e: 6.5, f: 9.5, g: 10.5, h: 11.5, i: 12.5, j: 13.5, 'R+': 15, 'R-': 16 };
@@ -52,6 +52,8 @@ export class Stage {
   private segObjs: Record<string, T.MeshStandardMaterial> = {};
   private lcdObjs: Record<string, { g: CanvasRenderingContext2D; w: number; h: number; tex: T.CanvasTexture }> = {};
   private btnObjs: Record<string, T.Mesh> = {};
+  /** Golfjes boven een zoemer: te zien zolang hij een toon maakt. */
+  private buzzObjs: Record<string, T.Group> = {};
   private cur: View = { th: 0.4, ph: 0.82, r: 56, x: 8, z: 13 };
   private goal: View = { ...this.cur };
   private group = new T.Group();
@@ -192,6 +194,7 @@ export class Stage {
       case 'ldr': this.drawLdr(part); break;
       case 'seg': this.drawSeg(part); break;
       case 'pot': this.drawPot(part); break;
+      case 'buzzer': this.drawBuzzer(part); break;
     }
     return { part, step, group: this.group, mats: this.mats, hl: false };
   }
@@ -315,6 +318,24 @@ export class Stage {
     const dir = K.clone().sub(A).normalize(), stripe = this.mesh(new T.BoxGeometry(0.5, 1.9, 0.08), this.mat(0xdfe6f2), c.x + dir.x * 0.84, 1.55, c.z + dir.z * 0.84);
     stripe.rotation.y = Math.atan2(dir.x, dir.z);
   }
+  /** De zoemer: een zwart busje met een gaatje bovenin. Klinkt hij, dan komen er golfjes uit het gaatje. */
+  private drawBuzzer(p: Extract<Part, { t: 'buzzer' }>): void {
+    const [a, k] = terminals(p), A = this.pos(a), K = this.pos(k), c = A.clone().lerp(K, 0.5);
+    this.line([A.clone().setY(-0.2), A.clone().lerp(c, 0.5).setY(0.5)], 0.05, COL.metal);
+    this.line([K.clone().setY(-0.2), K.clone().lerp(c, 0.5).setY(0.5)], 0.05, COL.metal);
+    this.mesh(new T.CylinderGeometry(1.15, 1.15, 1.6, 28), this.mat(0x20252b), c.x, 1.3, c.z);
+    this.mesh(new T.CircleGeometry(0.22, 16).rotateX(-Math.PI / 2), this.mat(0x050607), c.x, 2.11, c.z);
+    const waves = new T.Group();
+    for (const r of [1.6, 2.3, 3]) {
+      const ring = new T.Mesh(new T.TorusGeometry(r, 0.06, 6, 40).rotateX(Math.PI / 2), new T.MeshBasicMaterial({ color: 0x8a4fd3, transparent: true, opacity: 1.1 - r / 3.2, depthWrite: false }));
+      ring.position.set(c.x, 2.3 + r * 0.25, c.z);
+      waves.add(ring);
+    }
+    waves.visible = false;
+    this.group.add(waves);
+    if (this.edit) { const s = this.sprite(p.id, 1.25); s.position.set(c.x, 3.6, c.z); this.group.add(s); }
+    this.buzzObjs[p.id] = waves;
+  }
   private drawLdr(p: Extract<Part, { t: 'ldr' }>): void {
     const [a, b] = terminals(p), A = this.pos(a), B = this.pos(b), c = A.clone().lerp(B, 0.5);
     this.line([A.clone().setY(-0.2), A.clone().lerp(c, 0.4).setY(1.0)], 0.05, COL.metal);
@@ -374,7 +395,7 @@ export class Stage {
       });
       b.mats.forEach((m) => m.dispose());
     }
-    this.parts = []; this.ledObjs = {}; this.segObjs = {}; this.lcdObjs = {}; this.btnObjs = {};
+    this.parts = []; this.ledObjs = {}; this.segObjs = {}; this.lcdObjs = {}; this.btnObjs = {}; this.buzzObjs = {};
   }
   /**
    * Voor het proefbord: zet deze onderdelen op het bord en laat de camera staan waar hij staat.
@@ -431,10 +452,10 @@ export class Stage {
     for (const part of list) this.previewOne(part, ok, strips);
   }
   private previewOne(part: Part, ok: boolean, strips: Set<string>): void {
-    const keep = [this.ledObjs, this.segObjs, this.btnObjs] as const, outer = this.group, mats = this.mats;
+    const keep = [this.ledObjs, this.segObjs, this.btnObjs, this.buzzObjs] as const, outer = this.group, mats = this.mats;
     let b: Built;
     try { b = this.build(part, -1); } catch { this.group = outer; this.mats = mats; return; }
-    [this.ledObjs, this.segObjs, this.btnObjs] = keep;
+    [this.ledObjs, this.segObjs, this.btnObjs, this.buzzObjs] = keep;
     this.group = outer; this.mats = mats;
     const tint = ok ? GREEN : RED;
     b.group.traverse((o) => {
@@ -545,6 +566,8 @@ export class Stage {
       o.lens.emissiveIntensity = on ? 2.2 : 0.04; o.lens.opacity = on ? 1 : 0.82; o.glow.visible = on;
     }
     for (const id of Object.keys(this.segObjs)) this.segObjs[id].emissiveIntensity = leds[id] ? 2.4 : 0.02;
+    const tones = this.circuit && Object.keys(this.buzzObjs).length ? buzzerTones(this.circuit, state) : {};
+    for (const id of Object.keys(this.buzzObjs)) this.buzzObjs[id].visible = !!tones[id];
     for (const id of Object.keys(this.lcdObjs)) this.paintLcd(id, leds);
     this.setFlow(this.circuit ? flowPaths(this.circuit, state, leds) : []);
   }

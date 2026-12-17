@@ -702,6 +702,19 @@
           "nagekeken": "2026-12-11"
         }
       ]
+    },
+    "buzzer": {
+      "naam": "Toonzoemer (passieve zoemer)",
+      "typenummer": "passieve buzzer 5V, 12 mm",
+      "aanbod": [
+        {
+          "winkel": "Opencircuit",
+          "url": "https://opencircuit.nl/product/passieve-5v-buzzer-5-stuks",
+          "prijs": 1.35,
+          "bestelnummer": "10660",
+          "nagekeken": "2026-12-17"
+        }
+      ]
     }
   }
 }

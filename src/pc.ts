@@ -1,5 +1,5 @@
 import { coverDescription } from './computer-cover';
-import { kijkEstimate, kijkOf, pathOf } from './paths';
+import { bouwSlugs, kijkEstimate, kijkOf, pathOf } from './paths';
 import { lesPlek, plekKop } from './les-plek';
 import { jumpToLessonItem, readLessonAddress, stepIndex, stepKey, useLessonLinks } from './lesson-links';
 import { artTeaser, mountArtTeaser } from './lesson-teaser';
@@ -297,8 +297,18 @@ export function renderKijkLesson(set: KijkSet, slug: string): void {
   const card = $('#card'), navRow = $('.code-nav');
 
   const paceCard = () => paceChoice(pace(), t('Meteen naar de vragen'));
-  const bouw = L.bouw ? C.lessons.find((l) => l.slug === L.bouw) : undefined;
-  const bouwCard = () => bouw ? '<div class="card stack pc-built"><b>' + icon('wrench') + t('Bouw het echt op je prikbord') + '</b><p>' + bouw.goal + '</p>' + nameLinks([{ href: '#les-' + bouw.id, title: bouw.title }]) + '</div>' : '';
+  /* Een bouwles op het prikbord, of een kijkles waarin je het zelf maakt. */
+  const bouw = bouwSlugs(L).map((slug) => {
+    const b = C.lessons.find((l) => l.slug === slug);
+    if (b) return { head: t('Bouw het echt op je prikbord'), goal: b.goal, href: '#les-' + b.id, title: b.title };
+    const k = kijkOf(slug)?.lessons.find((l) => l.slug === slug);
+    return k ? { head: t('Maak het zelf'), goal: w(k.goal), href: '#' + k.slug, title: w(k.title) } : undefined;
+  }).filter((b) => !!b);
+  /* Meer bouwlessen samen in één kaart, met alleen hun namen: één ding per scherm. */
+  const bouwCard = () => [...new Set(bouw.map((b) => b.head))].map((head) => {
+    const own = bouw.filter((b) => b.head === head);
+    return '<div class="card stack pc-built"><b>' + icon('wrench') + head + '</b>' + (own.length === 1 ? '<p>' + own[0].goal + '</p>' : '') + nameLinks(own.map((b) => ({ href: b.href, title: b.title }))) + '</div>';
+  }).join('');
   const related = () => nameLinks(set.related?.(L) ?? []);
   const builtCard = () => built && L.built ? '<div class="card stack pc-built">' + '<b>' + icon('wrench') + t('Dit bouwde je al') + '</b><p>' + w(L.built.what) + '</p><a href="#les-' + built.id + '">' + built.title + '</a></div>' : '';
   const body = (s: Screen): string => {

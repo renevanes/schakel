@@ -39,13 +39,13 @@ export function pinned(p: Part): Part {
     case 'res': { const [a, b] = terminals(p); return { ...p, from: name(a), to: name(b) }; }
     case 'ldr': { const [a, b] = terminals(p); return { ...p, from: name(a), to: name(b) }; }
     case 'led': { const [a, k] = terminals(p); return { ...p, a: name(a), k: name(k) }; }
-    case 'cap': { const [a, k] = terminals(p); return { ...p, plus: name(a), min: name(k) }; }
+    case 'cap': case 'buzzer': { const [a, k] = terminals(p); return { ...p, plus: name(a), min: name(k) }; }
     default: return p;
   }
 }
 
 /** Twee pootjes, met hun velden. Onderdelen met meer pootjes hebben een vaste vorm. */
-const ENDS: Partial<Record<Part['t'], [string, string]>> = { wire: ['from', 'to'], res: ['from', 'to'], ldr: ['from', 'to'], led: ['a', 'k'], cap: ['plus', 'min'] };
+const ENDS: Partial<Record<Part['t'], [string, string]>> = { wire: ['from', 'to'], res: ['from', 'to'], ldr: ['from', 'to'], led: ['a', 'k'], cap: ['plus', 'min'], buzzer: ['plus', 'min'] };
 export const twoLegged = (p: Part): boolean => !!ENDS[p.t] && !(p.t === 'wire' && p.toggle);
 
 /** Verschuift een onderdeel dc kolommen en dr rijen. null als het niet kan. */
@@ -121,6 +121,7 @@ export function partName(p: Part): string {
     case 'ldr': return t('lichtsensor');
     case 'seg': return t('cijferschermpje');
     case 'pot': return t('draaiknop');
+    case 'buzzer': return t('zoemer');
   }
 }
 const cap = (s: string): string => s.charAt(0).toUpperCase() + s.slice(1);
@@ -234,6 +235,7 @@ export function signature(p: Part): string {
     case 'npn': return 'npn:' + nets(p).join('|');
     case 'power': return 'power:' + p.side;
     case 'pot': return 'pot:' + nets(p).join('|');
+    case 'buzzer': return 'buzzer:' + nets(p).join('|');
   }
 }
 
@@ -271,7 +273,7 @@ export function addPreviousSteps(lesson: Circuit, placed: Part[], step: number):
 export function offBy(p: Part, want: Part): string | null {
   if (p.t !== want.t) return null;
   if ((p.t === 'res' && want.t === 'res' && p.ohm !== want.ohm) || (p.t === 'chip' && want.t === 'chip' && p.type !== want.type)) return null;
-  if (p.t === 'led' || p.t === 'cap') { const f = flipPart(p); if (f && signature(f) === signature(want)) return t('zit andersom'); }
+  if (p.t === 'led' || p.t === 'cap' || p.t === 'buzzer') { const f = flipPart(p); if (f && signature(f) === signature(want)) return t('zit andersom'); }
   const a = terminals(pinned(p)), b = terminals(pinned(want));
   const dr = b[0].row - a[0].row;
   if (dr && a.every((h, i) => b[i] && b[i].board === h.board && b[i].row - h.row === dr)) return dr > 0 ? (dr === 1 ? t('zit één rij te hoog') : t('zit ') + dr + t(' rijen te hoog')) : dr === -1 ? t('zit één rij te laag') : t('zit ') + -dr + t(' rijen te laag');

@@ -123,6 +123,7 @@ export const GELUID_LESSEN: PcLesson[] = [
   {
     slug: 'app-een-toon-maken',
     title: ['Een toon maken', 'Making a tone'],
+    bouw: ['de-toonzoemer', 'de-tikker'],
     goal: ['Ontdek hoe een schakeling zelf een toon maakt, en waarom een knipperlicht en een zoemer eigenlijk hetzelfde zijn.', 'Discover how a circuit makes a tone by itself, and why a flashing light and a buzzer are really the same thing.'],
     learn: ['Een oscillator zet een uitgang steeds aan en uit. Langzaam zie je het knipperen, vanaf zo’n 20 keer per seconde hoor je een toon. Een emmertje en een stroomrem bepalen hoe snel.', 'An oscillator keeps switching an output on and off. When it is slow you see it flash; from about 20 times per second you hear a tone. A bucket and a brake decide how fast.'],
     cards: [

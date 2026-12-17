@@ -89,6 +89,7 @@ const parts: Record<string, [string, string, string, string?]> = {
   c393: ['Comparator LM393', 'A comparator: checks which of two voltages is higher. If plus is higher than minus, its output lets go. For the build lesson The neuron with brakes.', '8 legs, DIP'],
   pot: ['Knob (potentiometer) 10k', 'A knob (potentiometer): a brake you turn bigger or smaller yourself. The middle leg takes a part of the voltage, and you choose that part.', '10k, 3 legs in a row', 'Cut off the two big side tabs, then it fits in your board.'],
   meter: ['Meter (multimeter)', 'A meter (multimeter): measures how much voltage there is between two places and beeps when a wire is whole. That way you find where a fault in your circuit is.', 'UNI-T UT131B · up to 250 V · beep test', 'The batteries and the probes are included.'],
+  buzzer: ['Tone buzzer (passive buzzer)', 'A tone buzzer (passive buzzer): a tiny speaker in a black can. It only beeps when you switch it on and off quickly, and the faster that goes, the higher the tone. For the build lesson The tone buzzer.', 'passive · 5 V · 12 mm, 2 legs', 'Take a passive buzzer, not an active one: an active buzzer always beeps the same tone. One pack contains 5.'],
   dupont: ['Long wires (20 cm)', 'Flexible wires with a pin at each end. They connect boards that lie side by side.', '20 cm, 10 pieces', 'One pack contains 10 wires.'],
 };
 
