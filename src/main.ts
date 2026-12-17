@@ -26,7 +26,7 @@ import { restoreGoogle } from './google-account';
 import { startSync } from './schakel-account';
 import { headAccount, renderAuth } from './auth';
 import { earn } from './rewards';
-import { renderPractice } from './practice';
+import { renderPractice, reviewToday } from './practice';
 import { BoardPlan } from './board-plan';
 import { benchList } from './bench';
 import { mountBuddy, rememberBuddyLesson } from './buddy';
@@ -904,11 +904,21 @@ function route(): void {
   if (!m && page.sub) view.insertAdjacentHTML('afterbegin', '<a class="back" href="#meer">' + t('← Meer') + '</a>');
   const tab = m || chapter || practice ? 'leren' : page.tab;
   document.querySelectorAll<HTMLElement>('.tabs a').forEach((a) => { if (a.dataset.tab === tab) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); });
+  reviewDot();
   document.title = (view.querySelector('.les-title, h1')?.textContent ?? t('Snap hoe techniek werkt')) + t(' · Schakel');
   rememberBuddyLesson(location.hash, view, m ? lessonById(m.id)?.title : boardLesson?.title);
   watchTitle();
   if (chapter) document.getElementById('hoofdstukken')?.scrollIntoView();
   else window.scrollTo(0, 0);
+}
+
+/** Een stipje bij Lessen als er vandaag vragen klaarstaan om te herhalen. Zo staat dat persoonlijke bericht niet groot op Start. */
+function reviewDot(): void {
+  const tab = document.querySelector<HTMLElement>('.tabs a[data-tab="leren"]');
+  if (!tab) return;
+  const n = reviewToday();
+  tab.querySelector('.tab-dot')?.remove();
+  if (n) tab.insertAdjacentHTML('beforeend', '<span class="tab-dot"><span>' + t('Vragen om te herhalen') + ': ' + n + '</span></span>');
 }
 
 /* Header: verdwijnt bij naar beneden scrollen, komt terug bij omhoog scrollen.

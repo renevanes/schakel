@@ -61,17 +61,18 @@ export const goOn = (href: string, label: string): string => '<a class="btn prim
 export function renderHome(): void {
   const lamp = C.lessons.find(l => l.slug === 'de-seinlamp')!;
   const busy = Object.keys(store.started ?? {}).length > 0 || doneCount() > 0;
-  const now = currentPath(C, store), np = pathProgress(C, store, now), next = np.next ?? pathItems(C, now)[0];
-  const welcome = busy ? '<section class="card stack welcome pad-' + now.key + '"><p class="kicker">' + t('Welkom terug') + '</p><div class="path-head">' + ring(np.share, progressLine(np), now.key) + '<span><b>' + now.title + '</b><small>' + progressLine(np) + '</small></span></div>' +
-    nextUp(next.title) + '<div class="row">' + goOn(next.href, t('Ga verder')) + '<a class="btn" href="#leren">' + btnIcon('list') + t('Alle paden') + '</a></div></section>' + reviewCard() : '';
-  view.innerHTML = welcome +
+  const now = currentPath(C, store), next = pathProgress(C, store, now).next ?? pathItems(C, now)[0];
+  /* Persoonlijke berichten (voortgang, herhalen) staan niet op Start (Rene, 17 dec 2026): die staan bij Lessen.
+     Wie al bezig is, ziet in de rij bovenaan alleen een rustige link Ga verder in plaats van Start les 1. */
+  const third = busy ? '<a href="' + next.href + '">' + btnIcon('play') + t('Ga verder') + '</a>' : '<a href="#verhaal-wat-doet-een-computer">' + btnIcon('play') + t('Start les 1') + '</a>';
+  view.innerHTML =
     `<section class="hero2"><div class="hero2-text stack">
       <h1>${t('Snap hoe techniek werkt')}</h1>
       <p class="hero2-lead">${t('Laat een lampje branden, reken met schakelaars of ontdek hoe een chatbot antwoord geeft.')}</p>
       <div class="row hero2-cta">
         <button type="button" class="btn primary" data-scroll="vragen">${btnIcon('question')}<span class="hero-long">${t('Kies een vraag')}</span><span class="hero-short">${t('Vragen')}</span></button>
         <button type="button" class="btn" data-scroll="paden">${btnIcon('map')}<span class="hero-long">${t('Kies een pad')}</span><span class="hero-short">${t('Paden')}</span></button>
-        <a href="#verhaal-wat-doet-een-computer">${btnIcon('play')}${t('Start les 1')}</a>
+        ${third}
       </div>
       <ul class="facts">${[t('Gratis'), t('Zonder account'), t('Ook offline')].map((x) => '<li>' + btnIcon('check') + x + '</li>').join('')}</ul></div>
       <figure class="landing-bench hero2-try">
