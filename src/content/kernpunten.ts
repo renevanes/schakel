@@ -232,13 +232,13 @@ export const KERNPUNTEN: Record<string, Point[]> = {
     ["De aardlekschakelaar schakelt uit als er stroom weglekt; de aarde voert stroom weg van een metalen kast.", "The residual current device switches off when current leaks away; the earth carries current away from a metal case."],
   ],
   'app-transformator-en-oplader': [
-    ["Een transformator heeft twee spoelen om één ijzeren kern.", "A transformer has two coils around one iron core."],
+    ["Een transformator heeft twee spoelen om één ijzeren kern.", "A power transformer has two coils around one iron core."],
     ["De spanning volgt het aantal wikkelingen.", "The voltage follows the number of turns."],
     ["Een lader van nu hakt de stroom heel snel, zodat hij klein en licht kan zijn.", "A charger today chops the current very fast, so it can be small and light."],
   ],
   'app-het-stroomnet': [
     ["Over lange afstand gaat stroom op heel hoge spanning, zodat er weinig verloren gaat.", "Over long distances electricity travels at very high voltage, so little is lost."],
-    ["Transformatoren zetten de spanning stap voor stap omlaag tot 230 volt.", "Transformers step the voltage down step by step to 230 volts."],
+    ["Transformatoren zetten de spanning stap voor stap omlaag tot 230 volt.", "Power transformers step the voltage down step by step to 230 volts."],
     ["Een vol net kan niet meer stroom aan tot er dikkere kabels liggen.", "A full grid cannot handle more current until thicker cables are laid."],
   ],
   'app-het-zonnepaneel': [

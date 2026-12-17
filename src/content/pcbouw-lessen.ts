@@ -60,7 +60,7 @@ export const INSTALL_STEPS: Words[] = [
   ['Kies in het opstartmenu de USB-stick', 'Choose the USB stick in the boot menu'],
   ['Installeer het besturingssysteem op de SSD', 'Install the operating system on the SSD'],
   ['Haal de stick eruit en start opnieuw op', 'Remove the stick and restart'],
-  ['Installeer updates en drivers', 'Install updates and drivers'],
+  ['Installeer updates en stuurprogramma’s', 'Install updates and device drivers'],
 ];
 export const INSTALL_START = [3, 0, 5, 2, 4, 1];
 
@@ -216,16 +216,16 @@ export const PCB_LESSONS: PcLesson[] = [
     slug: 'pcb-besturingssysteem-erop',
     title: ['Het besturingssysteem erop', 'Installing the operating system'],
     goal: ['Zet een besturingssysteem op je nieuwe pc, in de goede volgorde.', 'Put an operating system on your new PC, in the right order.'],
-    learn: ['Je maakt een stick, start daarvan op en installeert het besturingssysteem. Daarna komen de updates en drivers.', 'You make a stick, boot from it and install the operating system. Then come the updates and drivers.'],
+    learn: ['Je maakt een stick, start daarvan op en installeert het besturingssysteem. Daarna komen de updates en stuurprogramma’s.', 'You make a stick, boot from it and install the operating system. Then come the updates and device drivers.'],
     cards: [
       { h: ['Een lege SSD', 'An empty SSD'], p: ['Je nieuwe SSD is leeg. De opstartchip vindt dus niets om te starten (het lampje BOOT). Je zet het besturingssysteem er zelf op, vanaf een USB-stick.', 'Your new SSD is empty. So the start-up chip finds nothing to start (the BOOT light). You put the operating system on it yourself, from a USB stick.'] },
       { h: ['De stick', 'The stick'], p: ['Op een andere computer maak je met het hulpprogramma van de maker (Windows) of een programma als balenaEtcher (Linux) een opstart-stick. Op de nieuwe pc kies je in het opstartmenu, vaak met F11 of F12, die stick.', 'On another computer you make a boot stick with the maker’s tool (Windows) or a program like balenaEtcher (Linux). On the new PC you choose that stick in the boot menu, often with F11 or F12.'] },
-      { h: ['Drivers', 'Drivers'], p: ['Na het installeren haal je updates en drivers op: kleine programma’s die het besturingssysteem vertellen hoe je videokaart, wifi en geluid werken. Daarna is je pc klaar.', 'After installing you fetch updates and drivers: small programs that tell the operating system how your graphics card, wifi and sound work. Then your PC is ready.'] },
+      { h: ['Stuurprogramma’s', 'Device drivers'], p: ['Na het installeren haal je updates en stuurprogramma’s op: kleine programma’s die het besturingssysteem vertellen hoe je videokaart, wifi en geluid werken. Daarna is je pc klaar.', 'After installing you fetch updates and device drivers: small programs that tell the operating system how your graphics card, wifi and sound work. Then your PC is ready.'] },
     ],
     widget: { w: 'installeren', h: ['Proefje: in de goede volgorde', 'Try it: in the right order'], p: ['Schuif de stappen in de goede volgorde en kijk na.', 'Move the steps into the right order and check.'], goal: ['Zet alle zes stappen goed.', 'Put all six steps in order.'] },
     quiz: [
       { q: ['Waarom start een nieuwe pc niet meteen op?', 'Why does a new PC not start right away?'], opts: [['De SSD is nog leeg', 'The SSD is still empty'], ['De processor moet nog leren', 'The processor still has to learn'], ['Dat doet hij wel', 'It does'], ["De lege SSD moet eerst als werkgeheugen worden ingesteld","The empty SSD first has to be set up as working memory"]], a: 0, why: ['Zonder besturingssysteem heeft de opstartchip niets om te laden.', 'Without an operating system the start-up chip has nothing to load.'] },
-      { q: ['Wat zijn drivers?', 'What are drivers?'], opts: [['Programmaatjes die vertellen hoe een onderdeel werkt', 'Small programs that explain how a part works'], ['De kabels die de voeding met de onderdelen verbinden', 'The cables that connect the power supply to the parts'], ['Lampjes op het moederbord die tonen wat er mis is', 'Lights on the motherboard that show what is wrong'], ['Bestanden die de pc bij elke start verwijdert', 'Files that the PC deletes each time it starts']], a: 0, why: ['Het besturingssysteem kent niet elk onderdeel vanzelf.', 'The operating system does not know every part by itself.'] },
+      { q: ['Wat zijn stuurprogramma’s?', 'What are device drivers?'], opts: [['Programmaatjes die vertellen hoe een onderdeel werkt', 'Small programs that explain how a part works'], ['De kabels die de voeding met de onderdelen verbinden', 'The cables that connect the power supply to the parts'], ['Lampjes op het moederbord die tonen wat er mis is', 'Lights on the motherboard that show what is wrong'], ['Bestanden die de pc bij elke start verwijdert', 'Files that the PC deletes each time it starts']], a: 0, why: ['Het besturingssysteem kent niet elk onderdeel vanzelf.', 'The operating system does not know every part by itself.'] },
       { q: ['Hoe start je van de USB-stick?', 'How do you start from the USB stick?'], opts: [['Kies hem in het opstartmenu, vaak met F11 of F12', 'Choose it in the boot menu, often with F11 or F12'], ['Draai de stick om', 'Turn the stick over'], ['Dat kan niet', 'You cannot'], ["Kies de lege SSD als eerste opstartschijf","Choose the empty SSD as the first boot drive"]], a: 0, why: ['In het opstartmenu kies je waarvan de pc deze keer start.', 'In the boot menu you choose what the PC starts from this time.'] },
     ],
   },

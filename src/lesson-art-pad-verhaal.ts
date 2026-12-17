@@ -251,7 +251,7 @@ export const PAD_VERHAAL_ART: Record<string, Art[]> = {
       ['CPU', 'DRAM', 'VGA', 'BOOT'].map((n, i) => lamp(40 + i * 54, 50, i === 1, 9) + tx(40 + i * 54, 84, n, 'mid tiny')).join('') + tx(120, 110, L('DRAM brandt: kijk naar het geheugen', 'DRAM is lit: check the memory'), 'mid tiny')],
     [['De UEFI zoekt een schijf met een opstartprogramma.', 'The UEFI looks for a drive with a start-up program.'],
       box(14, 40, 60, 36, 'chip') + tx(44, 62, 'UEFI', 'mid tiny chiptx') + arrow(76, 58, 100, 40) + arrow(76, 58, 100, 80) + box(102, 24, 60, 30, 'paper') + tx(132, 43, 'USB', 'mid tiny') + box(102, 64, 60, 30, 'paper') + tx(132, 83, 'SSD', 'mid tiny') + tx(202, 70, 'bootloader', 'mid tiny') + tx(202, 98, '✓', 'mid ok')],
-    [['Het besturingssysteem laadt zijn kern en de stuurprogramma’s.', 'The operating system loads its kernel and the drivers.'],
+    [['Het besturingssysteem laadt zijn kern en de stuurprogramma’s.', 'The operating system loads its core and the device drivers.'],
       box(80, 14, 80, 30, 'part') + tx(120, 33, L('kern', 'kernel'), 'mid tiny') + [[L('beeld', 'display'), 30], [L('schijf', 'drive'), 120], [L('netwerk', 'network'), 210]].map(([n, x]) => '<path d="M120 44L' + x + ' 70" class="w fine"/>' + box(+x - 30, 70, 60, 26, 'paper') + tx(+x, 87, String(n), 'mid tiny')).join('')],
   ],
   'verhaal-netwerk-koper-glas-radio': [

@@ -696,7 +696,7 @@ const PC: Record<string, Art[]> = {
       ssd(30, 50) + tx(80, 40, L('leeg', 'empty'), 'mid small') + lamp(190, 60, true, 12) + tx(190, 92, 'BOOT', 'mid tiny')],
     [['Op een andere computer maak je een opstart-stick. Daarmee start je de nieuwe pc.', 'On another computer you make a boot stick. You start the new PC with it.'],
       device(50, 50, '') + '<path d="M80 60h30" class="arrow"/>' + '<rect x="116" y="48" width="50" height="22" rx="5" class="part"/><rect x="166" y="52" width="16" height="14" class="usb"/>' + '<path d="M190 60h14" class="arrow"/>' + '<rect x="206" y="36" width="26" height="50" rx="3" class="case"/>'],
-    [['Daarna komen updates en drivers. Drivers zijn kleine programma’s die vertellen hoe je wifi, geluid en videokaart werken.', 'Then come updates and drivers. Drivers are small programs that explain how your Wi-Fi, sound and graphics card work.'],
+    [['Daarna komen updates en stuurprogramma’s. Dat zijn kleine programma’s die vertellen hoe je wifi, geluid en videokaart werken.', 'Then come updates and device drivers. Those are small programs that explain how your Wi-Fi, sound and graphics card work.'],
       ['wifi', L('geluid', 'sound'), 'GPU'].map((c, i) => '<rect x="' + (14 + i * 76) + '" y="40" width="64" height="34" rx="6" class="appicon"/>' + tx(46 + i * 76, 61, c, 'mid tiny chiptx') + tx(46 + i * 76, 98, '✓', 'mid ok')).join('')],
   ],
   'pcb-een-oude-laptop-sneller': [
@@ -965,7 +965,7 @@ const SEC: Record<string, Art[]> = {
   'net-firewall': [
     [['Een computer heeft duizenden genummerde deuren (poorten).', 'A computer has thousands of numbered doors (ports).'],
       door(20, 20, '22') + door(64, 20, '80') + door(108, 20, '443', true) + door(152, 20, '631') + tx(214, 44, '…', 'mid big')],
-    [['De poortwachter (firewall) staat tussen internet en je huis en kijkt naar elk pakketje.', 'The gatekeeper (firewall) stands between the internet and your home and looks at every packet.'],
+    [['De portier (firewall) staat tussen internet en je huis en kijkt naar elk pakketje.', 'The doorkeeper (firewall) stands between the internet and your home and looks at every packet.'],
       globe(36, 60, 22) + '<rect x="112" y="14" width="16" height="92" rx="2" class="chip"/>' + packet(90, 60, '?') + '<path d="M190 84V60l22-18 22 18v24z" class="paper"/>'],
     [['Vroeg jij iets, dan mag het antwoord erin. Een vreemde van buiten blijft buiten.', 'If you asked for something, the answer may come in. A stranger from outside stays outside.'],
       '<rect x="112" y="10" width="16" height="100" rx="2" class="chip"/>' + packet(60, 34, '✓') + '<path d="M76 34h90m-6-6 6 6-6 6" class="arrow"/>' + packet(60, 84, '✗', 'missing') + '<path d="M76 84h28" class="redflag"/>'],

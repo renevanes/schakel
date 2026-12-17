@@ -243,7 +243,7 @@ export const BEVEILIG_RONDES: { wat: Words; b: number }[] = [
 /** Les Het stroomnet: de stappen in de goede volgorde. */
 export const NET_STAPPEN: Words[] = [
   ['De centrale of het windpark maakt stroom', 'The power station or wind farm makes electricity'],
-  ['Een transformator zet hem op 380 000 volt', 'A transformer steps it up to 380,000 volts'],
+  ['Een transformator zet hem op 380 000 volt', 'A power transformer steps it up to 380,000 volts'],
   ['Hoogspanningsmasten voeren hem door het land', 'High-voltage pylons carry it across the country'],
   ['Een onderstation zet hem omlaag voor de regio', 'A substation steps it down for the region'],
   ['Het wijkstation zet hem omlaag naar 230 volt', 'The neighbourhood station steps it down to 230 volts'],
