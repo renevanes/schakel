@@ -96,6 +96,8 @@ const ICONS: Record<string, string> = {
   box: '<path d="M6 13l14-7 14 7v15l-14 7-14-7zM6 13l14 7 14-7M20 20v15"/>',
   lamp: '<path d="M14 26h12M16 31h8M20 5a9 9 0 0 0-6 15.7c1.3 1.2 2 2.4 2 4.3h8c0-1.9.7-3.1 2-4.3A9 9 0 0 0 20 5z"/>',
   lock: '<rect x="9" y="18" width="22" height="16" rx="3"/><path d="M14 18v-5a6 6 0 0 1 12 0v5M20 24v4"/>',
+  /* Een schild met een vinkje, voor Digitaal veilig werken. */
+  shield: '<path d="M20 5l13 5v9c0 8-5.5 13.5-13 16-7.5-2.5-13-8-13-16v-9z"/><path d="M14 20l4.5 4.5L27 16"/>',
   calc: '<rect x="10" y="5" width="20" height="30" rx="3"/><path d="M14 11h12M15 19h2M23 19h2M15 25h2M23 25h2M15 30h2M23 30h2"/>',
   memory: '<rect x="8" y="12" width="24" height="16" rx="2"/><path d="M14 12V7M20 12V7M26 12V7M14 33v-5M20 33v-5M26 33v-5M15 20h10"/>',
   npn: '<circle cx="20" cy="20" r="14"/><path d="M16 12v16M16 20H4M16 16l9-6V4M16 24l9 6v6"/>',

@@ -132,3 +132,10 @@ describe('Komt ook voor in', () => {
     expect(alsoInNote('bestaat-niet')).toBe('');
   });
 });
+
+describe('routekaarten', () => {
+  it('tellen paden met enkelvoud, ook als een route uit één pad komt', () => {
+    const src = readFileSync('src/route-page.ts', 'utf8');
+    expect(src).not.toMatch(/\+ t\(' paden'\)/);
+  });
+});
