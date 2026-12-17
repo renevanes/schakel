@@ -186,7 +186,7 @@ export function vertaler(): Meta {
     tryText: ['Zet Teller op 0. Schrijf 20 op plek 0, 80 op plek 1 en 42 op plek 4. Zet Teller op 1, druk op Terug en tik vier keer met Stap. Kijk naar het werkgetal en de uitgang.', 'Set Counter to 0. Write 20 to place 0, 80 to place 1 and 42 to place 4. Set Counter to 1, press Back and tick four times with Step. Watch the working number and the output.'],
     predict: {
       q: ['In het opdrachtregister staat 23 en het is tijd voor Doen. Wat doet de computer bij de volgende tik?', 'The instruction register holds 23 and it is time for Do. What does the computer do at the next tick?'],
-      opts: [['Hij laadt het getal van plek 7 in het werkgetal', 'It loads the number from place 7 into the working number'], ['Hij laat 23 zien op de uitgang', 'It shows 23 on the output'], ['Hij springt naar plek 7', 'It jumps to place 7'], ["Hij schrijft 23 op plek 7","It writes 23 into place 7"]], a: 0,
+      opts: [['Hij laadt het getal van plek 7 in het werkgetal', 'It loads the number from place 7 into the working number'], ['Hij laat het getal 23 zien op de uitgang', 'It shows the number 23 on the output'], ['Hij springt naar plek 7 en gaat daar verder', 'It jumps to place 7 and carries on from there'], ["Hij schrijft het getal 23 weg op plek 7","It writes 23 into place 7"]], a: 0,
       why: ['23 = 16 + 7. De grote helft is 1: Laad. De kleine helft is 7: de plek. Dus het getal van plek 7 komt in het werkgetal.', '23 = 16 + 7. The big half is 1: Load. The small half is 7: the place. So the number from place 7 goes into the working number.'],
       set: [{ W: true }, {}, ...press(st(0, 23), 'S'), ...press(st(7, 9), 'S'), { ...run, W: true }, run, ...press(run, 'T'), run],
     },
