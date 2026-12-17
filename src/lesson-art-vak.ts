@@ -30,6 +30,13 @@ const rcCurve = (x0: number, x1: number, y0: number, y1: number, k = 0.25): stri
   '<path d="M' + Array.from({ length: 41 }, (_, i) => { const f = i / 40; return (x0 + f * (x1 - x0)).toFixed(1) + ' ' + (y0 + (y1 - y0) * (1 - Math.exp(-f / k))).toFixed(1); }).join('L') + '" class="w hot"/>';
 const state = (x: number, y: number, label: string, on = false, end = false): string => '<circle cx="' + x + '" cy="' + y + '" r="15" class="' + (on ? 'lamp on' : 'paper') + '"' + (end ? ' stroke-width="4"' : '') + '/>' + tx(x, y + 4, label, 'mid tiny');
 
+/* Bij de lessen over voeding. */
+const box = (x: number, y: number, w: number, h: number, cls = 'part'): string => '<rect x="' + x + '" y="' + y + '" width="' + w + '" height="' + h + '" rx="4" class="' + cls + '"/>';
+const blok = (x: number, y: number, w: number, label: string, cls = 'chip'): string => box(x, y, w, 26, cls) + tx(x + w / 2, y + 17, label, cls === 'chip' ? 'mid tiny chiptx' : 'mid tiny');
+const arrow = (x1: number, y1: number, x2: number, y2: number): string => '<path d="M' + x1 + ' ' + y1 + 'L' + x2 + ' ' + y2 + '" class="arrow"/>';
+const bitRow = (x: number, y: number, bits: string, size = 16): string => [...bits].map((b, i) => box(x + i * (size + 2), y, size, size, b === '1' ? 'code' : 'paper') + tx(x + i * (size + 2) + size / 2, y + size - 4, b, 'mid tiny')).join('');
+const lijnen = (x: number, y: number, w: number, k: number, gap = 8, cls = 'sig'): string => Array.from({ length: k }, (_, i) => '<path d="M' + x + ' ' + (y + i * gap) + 'H' + (x + w) + '" class="' + cls + '"/>').join('');
+
 export const VAK_ART: Record<string, Art[]> = {
   'vak-de-wetten-van-stroom': [
     [['Met 5 volt over 1000 ohm loopt er 5 milliampère.', 'With 5 volts across 1000 ohms, 5 milliamps flows.'],
@@ -50,6 +57,18 @@ export const VAK_ART: Record<string, Art[]> = {
     [['Twee gelijke stroomremmen delen 5 volt precies doormidden: in het midden staat 2,5 volt.', 'Two equal brakes split 5 volts exactly in half: the middle has 2.5 volts.'],
       wire('M70 8V22M70 52V68M70 98V112M70 60H140') + vres(70, 22) + vres(70, 68) + dot(70, 60) + tx(84, 14, '5 V', 'small') + tx(84, 116, '0 V', 'small') + tx(86, 40, '10 kΩ', 'small') + tx(86, 88, '10 kΩ', 'small') +
       tx(146, 64, n('2,5 V'), 'small hot') + tx(146, 92, n('5 × 10 ÷ 20'), 'tiny')],
+  ],
+  'vak-spanning-aan-het-eind': [
+    [['De kabel heeft een heen- en terugweg.', 'The cable provides an outbound and a return path.'],
+      blok(16, 44, 49, L('Bron', 'Source')) + blok(170, 44, 55, L('Last', 'Load')) + arrow(65, 48, 167, 48) + arrow(167, 66, 65, 66)],
+    [['Bij 2 A gaat 1 V verloren over de kabel.', 'At 2 A the cable drops 1 V.'],
+      blok(22, 43, 52, '5 V') + arrow(76, 56, 160, 56) + tx(118, 45, '−1 V', 'mid tiny') + blok(165, 43, 52, '4 V')],
+    [['Meet waar de kabel op het werkende apparaat uitkomt.', 'Measure where the cable meets the running device.'],
+      blok(18, 60, 53, '5 V') + arrow(72, 73, 162, 73) + blok(165, 60, 61, L('Last', 'Load')) + box(163, 19, 62, 24, 'screen') + tx(194, 35, '4 V', 'mid tiny') + '<path d="M185 43V58M206 43V58" class="w"/>'],
+    [['Halveer de kabelweerstand en de spanningsval halveert.', 'Halve cable resistance and the voltage drop halves.'],
+      blok(19, 42, 55, '5 V') + arrow(78, 55, 160, 55) + tx(120, 45, '−0.5 V', 'mid tiny') + blok(166, 42, 55, '4.5 V')],
+    [['Heen en terug samen mag de kabel hooguit 0,25 ohm hebben.', 'There and back together the cable may have at most 0.25 ohms.'],
+      blok(14, 44, 50, '5 V') + arrow(66, 50, 172, 50) + arrow(172, 70, 66, 70) + blok(176, 44, 50, n('4,5 V')) + tx(120, 36, n('0,5 V ÷ 2 A'), 'mid tiny') + tx(120, 92, n('≤ 0,25 Ω'), 'mid small')],
   ],
   'vak-rekenen-met-poorten': [
     [['Een EN-poort schrijf je als A·B, een OF-poort als A + B en een NIET-poort als ¬A.', 'An AND gate is written as A·B, an OR gate as A + B and a NOT gate as ¬A.'],
@@ -173,6 +192,30 @@ export const VAK_ART: Record<string, Art[]> = {
     [['Een stroomrem en een condensator maken van een hobbelig signaal een gelijkmatig signaal.', 'A brake and a capacitor turn a bumpy signal into a smooth one.'],
       '<path d="M8 70V40H22V70H36V40H50V70H64V40H78V70" class="w"/>' + resistor(108, 56, [], 28) + wire('M78 56H94M122 56H150M150 56V68M150 76V100') + capV(150, 68) + wire('M150 56H170') +
       '<path d="M174 60Q190 52 206 58T236 56" class="w hot"/>' + tx(43, 92, L('hobbelig', 'bumpy'), 'mid tiny') + tx(205, 84, L('glad', 'smooth'), 'mid tiny') + tx(150, 114, n('f = 1 ÷ (2π × R × C)'), 'mid tiny')],
+  ],
+  'vak-lading-als-buffer': [
+    [['Bij een korte onderbreking voedt het emmertje de chip.', 'During a brief interruption the capacitor powers the chip.'],
+      blok(15, 44, 52, L('Bron', 'Source'), 'paper') + '<path d="M67 58H87M87 58l16 -10M110 58h12" class="w"/>' + blok(123, 44, 42, 'C') + arrow(166, 57, 178, 57) + blok(181, 44, 42, 'Chip')],
+    [['Bij dezelfde piek zakt 400 µF minder ver dan 100 µF.', 'At the same peak, 400 µF drops less than 100 µF.'],
+      '<path d="M20 88H220M20 88V22" class="w"/><path d="M21 30 H90 L215 47" class="sig"/><path d="M21 30 H90 L215 80" class="sig dash"/>' + tx(209, 42, '400 µF', 'right tiny') + tx(209, 75, '100 µF', 'right tiny')],
+    [['De kleine condensator zit vlak bij de twee voedingspootjes van de chip.', 'The small capacitor is close to the two power pins of the chip.'],
+      box(107, 24, 108, 72, 'chip') + tx(161, 67, 'Chip', 'mid chiptx') + '<path d="M66 40H107M66 80H107M66 40V55M66 65V80M50 55H82M50 65H82" class="w thick"/>' + tx(38, 64, 'C', 'mid tiny')],
+    [['Bij 20 milliseconden is in dit model een spanningsdaling van 1 V te zien.', 'At 20 milliseconds the model shows a 1 V drop.'],
+      '<path d="M25 92H220M25 92V21" class="w"/><path d="M26 30L210 74" class="sig"/>' + tx(44, 27, '5 V', 'mid tiny') + tx(205, 69, '4 V', 'right tiny') + tx(211, 108, '20 ms', 'right tiny')],
+    [['Stroom maal tijd gedeeld door de toegestane val geeft 200 µF; met marge kies je 330 µF.', 'Current times time divided by the allowed drop gives 200 µF; with a margin you pick 330 µF.'],
+      tx(120, 30, n('0,05 A × 0,002 s ÷ 0,5 V'), 'mid tiny') + tx(120, 52, '= 200 µF', 'mid small') + blok(40, 70, 70, '220 µF', 'paper') + blok(130, 70, 70, '330 µF')],
+  ],
+  'vak-het-lampje-dimmen': [
+    [['Bij 25% staat het lampje één van de vier vakjes aan.', 'At 25% the light is on for one out of four slots.'],
+      bitRow(46, 39, '1000', 34)],
+    [['De hoge puls blijft 20 mA; het gemiddelde over vier vakjes is 5 mA.', 'The high pulse remains 20 mA; the average over four slots is 5 mA.'],
+      '<path d="M25 86H225M28 86V24" class="w"/><path d="M30 86V35H76V86H214" class="sig"/><path d="M30 73H214" class="sig dash"/>' + tx(210, 31, '20 mA', 'right tiny') + tx(210, 68, '5 mA', 'right tiny')],
+    [['Een camera kan verschillende beeldrijen op verschillende momenten zien.', 'A camera can see different image rows at different times.'],
+      box(74, 18, 94, 83, 'screen') + lijnen(81, 33, 80, 5, 14)],
+    [['Bij dezelfde piekstroom heeft het tweede rijtje dubbel zoveel aan-tijd.', 'At the same peak current the second row has twice the on-time.'],
+      bitRow(35, 18, '1000', 22) + tx(174, 33, '25%', 'mid') + bitRow(35, 66, '1100', 22) + tx(174, 81, '50%', 'mid')],
+    [['Drie van de tien vakjes aan: gemiddeld 6 mA.', 'Three of ten slots on: 6 mA on average.'],
+      bitRow(20, 34, '1110000000', 18) + tx(120, 84, '20 mA × 30% = 6 mA', 'mid small')],
   ],
   'vak-toestandsmachines': [
     [['Een verkeerslicht gaat van toestand naar toestand: groen, oranje, rood en weer groen.', 'A traffic light goes from state to state: green, amber, red and green again.'],

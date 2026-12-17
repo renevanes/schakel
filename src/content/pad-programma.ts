@@ -425,7 +425,6 @@ export const PAD_PROGRAMMA: Record<string, PadProgramma> = {
       { titel: ['Je legt uit hoe je telefoon weet waar hij is en hoe hij staat', 'You explain how your phone knows where it is and how it sits'], hoofdstuk: '29-9', les: 'app-kompas-en-bewegingsmeter' },
       { titel: ['Je legt uit wat er in je telefoon zit en hoe een foto in je galerij komt', 'You explain what is inside your phone and how a photo gets into your gallery'], hoofdstuk: '29-10', les: 'app-van-foto-tot-galerij' },
       { titel: ['Je rekent met decibel, spectrum, filters, bandbreedte en de grens van Shannon', 'You calculate with decibels, spectrum, filters, bandwidth and Shannon’s limit'], hoofdstuk: '29-11', les: 'app-vak-beeld-in-blokjes' },
-      { titel: ['Je verklaart wat er gebeurt met energie en spanning als een apparaat hard werkt', 'You explain what happens to energy and voltage when a device works harder'], hoofdstuk: '29-12', les: 'app-het-lampje-dimmen' },
     ],
     vragen: {
       '28': ['Wat hebben een radio, een telefoon en een tv gemeen?', 'What do a radio, a phone and a TV have in common?'],
@@ -440,7 +439,6 @@ export const PAD_PROGRAMMA: Record<string, PadProgramma> = {
       '29-9': ['Hoe weet een apparaat waar het is en hoe het staat?', 'How does a device know where it is and how it sits?'],
       '29-10': ['Wat zit er allemaal in je telefoon, en hoe werkt het samen?', 'What is inside your phone, and how does it work together?'],
       '29-11': ['Hoe reken je uit wat een signaal doet, en hoeveel er door een verbinding kan?', 'How do you work out what a signal does, and how much a connection can carry?'],
-      '29-12': ['Hoe komt een apparaat aan genoeg energie en spanning?', 'How does a device get enough energy and voltage?'],
     },
   },
 };

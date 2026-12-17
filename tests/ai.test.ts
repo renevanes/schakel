@@ -6,13 +6,13 @@ import { AI_CHAPTER_ID, AI_START, AI_LESSONS, AI_MAIN_LESSONS, AI_TECH_CHAPTER_I
 import { currentPath, isExtra, kijkOf, pathItems, pathOf, pathProgress } from '../src/paths';
 import { START_TRAIN, START_TEST, startGuess } from '../src/ai-start';
 import { CHATBOT_START, CHATBOT_STEPS, FIT_TEST, FIT_TRAIN, LAYER_START, RULE_OR_LEARNED, SHAPES, WORLD_CASES, WORLD_ISSUES, bestRound, isXor, oneNeuronXor, pixelFires, shapeGrid } from '../src/ai-core';
-import { AI_PROGRAM, BIKE, CORPUS, INPUTS3, LEARN_START, MUSIC_WAIT, SORT_TASKS, bestQuantum, bigrams, compile, firstWords, followers, isMajority, learnStep, learnedRight, osStats, runLines, runProgram, schedule, setCode } from '../src/ai-core';
+import { BIKE, CORPUS, INPUTS3, LEARN_START, MUSIC_WAIT, SORT_TASKS, bestQuantum, bigrams, compile, firstWords, followers, isMajority, learnStep, learnedRight, osStats, runLines, schedule } from '../src/ai-core';
 
 describe('Hoe AI werkt', () => {
   it('behoudt alle kijklessen en voegt één instaples toe met uitleg, een proefje en vragen, in het Nederlands en het Engels', () => {
-    expect(AI_LESSONS).toHaveLength(62);
-    expect(new Set(AI_LESSONS.map((l) => l.slug)).size).toBe(62);
-    expect(new Set(AI_LESSONS.map((l) => l.widget.w)).size).toBe(62);
+    expect(AI_LESSONS).toHaveLength(61);
+    expect(new Set(AI_LESSONS.map((l) => l.slug)).size).toBe(61);
+    expect(new Set(AI_LESSONS.map((l) => l.widget.w)).size).toBe(61);
     const src = readFileSync('src/ai.ts', 'utf8') + readFileSync('src/ai-motor.ts', 'utf8') + readFileSync('src/ai-taal.ts', 'utf8') + readFileSync('src/ai-zien.ts', 'utf8') + readFileSync('src/ai-eind.ts', 'utf8') + readFileSync('src/ai-verhaal.ts', 'utf8') + readFileSync('src/ai-stap.ts', 'utf8') + readFileSync('src/ai-vak.ts', 'utf8');
     for (const l of AI_LESSONS) {
       expect(l.slug).toMatch(/^ai-[a-z0-9-]+$/);
@@ -89,9 +89,7 @@ describe('Hoe AI werkt', () => {
       expect(lines.some((x) => x.split(' ').length >= 6)).toBe(true);
     }
   });
-  it('het AI-programma geeft eerst 18 en na het verbeteren 42', () => {
-    expect(runProgram(AI_PROGRAM)).toEqual({ out: 18, halted: true });
-    expect(runProgram(setCode(AI_PROGRAM, 1, 2))).toEqual({ out: 42, halted: true });
+  it('slim en veilig sorteert in drie bakken', () => {
     expect(new Set(SORT_TASKS.map((x) => x.bin)).size).toBe(3);
   });
   it('regels of geleerd: van allebei vier voorbeelden', () => {

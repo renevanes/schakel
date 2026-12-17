@@ -21,22 +21,17 @@ export const KERNPUNTEN: Record<string, Point[]> = {
     ["Getallen kun je zonder verlies kopiëren, versturen en bewerken.", "Numbers can be copied, sent and edited without loss."],
     ["Meet je meer dan twee keer zo vaak als de hoogste toon, dan komt de golf precies terug.", "If you measure more than twice as often as the highest tone, the wave comes back exactly."],
   ],
-  'app-watt-en-wattuur': [
-    ['Watt is het tempo waarmee een apparaat energie gebruikt.', 'Watts measure how fast a device uses energy.'],
-    ['Bij gelijk vermogen is energie gelijk aan watt maal uren.', 'At constant power, energy equals watts times hours.'],
-    ['Een batterijlabel in wattuur belooft geen bepaald vermogen aan de uitgang.', 'A watt-hour rating does not promise a certain output power.'],
-  ],
-  'app-spanning-aan-het-eind': [
+  'vak-spanning-aan-het-eind': [
     ['De weerstand van de heen- en terugdraad telt mee.', 'Resistance in both the outbound and return wires matters.'],
     ['Bij meer stroom valt er meer spanning over dezelfde kabel.', 'With more current, more voltage drops across the same cable.'],
     ['Meet spanning bij het apparaat terwijl het werkt.', 'Measure voltage at the device while it operates.'],
   ],
-  'app-lading-als-buffer': [
+  'vak-lading-als-buffer': [
     ['Een condensator kan bij een kort dipje stroom leveren uit opgeslagen lading.', 'A capacitor can supply current from stored charge during a brief dip.'],
     ['Een grotere condensator zakt minder snel in spanning bij dezelfde stroom.', 'A larger capacitor drops in voltage more slowly at the same current.'],
     ['Na een te lange onderbreking is ook een buffer te ver leeg.', 'After too long an interruption even a buffer is too depleted.'],
   ],
-  'app-het-lampje-dimmen': [
+  'vak-het-lampje-dimmen': [
     ['Bij pulsen verandert de tijd dat het lampje aan is.', 'With pulses, the time the light stays on changes.'],
     ['De gemiddelde stroom daalt, maar de stroom tijdens aan blijft gelijk.', 'Average current falls, but the current when on stays the same.'],
     ['Een camera kan de losse flitsen zichtbaar maken als strepen.', 'A camera can reveal individual flashes as bands.'],
@@ -1646,10 +1641,10 @@ export const KERNPUNTEN: Record<string, Point[]> = {
     ["Het schuift over het plaatje en geeft op elke plek een score: zo ontstaat een kaart van randen.", "It slides over the picture and gives a score at each place: that makes a map of edges."],
     ["Laag op laag worden streepjes hoekjes, rondjes en ten slotte dingen.", "Layer by layer, lines become corners, circles and finally objects."],
   ],
-  'ai-woorden-als-getallen': [
-    ["Elk woord wordt een rij getallen: een embedding, een plek in een ruimte.", "Each word becomes a row of numbers: an embedding, a place in a space."],
-    ["Afstand tussen plekken is verschil in betekenis.", "Distance between places is difference in meaning."],
-    ["Met plekken kun je rekenen: koning min man plus vrouw ligt bij koningin.", "You can calculate with places: king minus man plus woman lies near queen."],
+  'ai-rekenen-met-woorden': [
+    ["Het verschil tussen twee woordplekken is een stap met een richting.", "The difference between two word places is a step with a direction."],
+    ["Zo’n richting betekent iets: koning min man plus vrouw ligt bij koningin.", "Such a direction means something: king minus man plus woman lies near queen."],
+    ["Vooroordelen uit de teksten komen ook als richting in de getallen terecht.", "Biases from the texts also end up in the numbers as a direction."],
   ],
   'ai-aandacht': [
     ["Aandacht (attention) laat elk woord kijken naar de woorden ervoor.", "Attention lets each word look at the words before it."],
@@ -1675,11 +1670,6 @@ export const KERNPUNTEN: Record<string, Point[]> = {
     ["Een plaatjesmaker begint met ruis, zoals sneeuw op een oude tv.", "An image maker starts with noise, like snow on an old television."],
     ["Het netwerk heeft geleerd in kleine stapjes de ruis weg te halen.", "The network has learned to remove the noise in small steps."],
     ["Jouw tekst stuurt welke kant het plaatje op gaat.", "Your text steers which way the picture goes."],
-  ],
-  'ai-ai-laat-programmeren': [
-    ["Je kunt in gewone woorden vragen wat je wilt, en een AI schrijft de code.", "You can ask in plain words for what you want, and an AI writes the code."],
-    ["Die code kan er goed uitzien en toch net verkeerd zijn: test het altijd.", "That code can look right and still be slightly wrong: always test it."],
-    ["Je hoeft niet alles zelf te kunnen schrijven, maar wel te snappen wat elke regel doet.", "You do not have to be able to write it all yourself, but you do need to understand what each line does."],
   ],
   'ai-vak-rekenen-met-rijen-en-tabellen': [
     ["Een netwerk rekent met rijen getallen (vectoren).", "A network calculates with rows of numbers (vectors)."],

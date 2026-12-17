@@ -2,9 +2,12 @@
  * Vakroute Computer bouwen (keuze Rene, 14 dec 2026): naast de hoofdroute een route op Technisch niveau, tot het
  * niveau van een beroepsopleiding elektronica en digitale techniek. Elke les rekent een vakbegrip stap voor stap
  * uit, met een voorbeeld per kaart. Teksten staan als [Nederlands, Engels]; levels: bouwer = Met vakwoorden,
- * maker = Technisch. De rekenregels van de proefjes staan in vak-core.ts.
+ * maker = Technisch. De rekenregels van de proefjes staan in vak-core.ts. De drie lessen over voeding staan in voeding-lessen.ts.
  */
 import type { PcLesson, Words } from './pc-lessen';
+import { VOEDING_LESSEN } from './voeding-lessen';
+
+const [SPANNING, BUFFER, DIMMEN] = VOEDING_LESSEN;
 
 export const VAK_CHAPTER_ID = 18;
 export const VAK_CHAPTER = {
@@ -66,6 +69,7 @@ export const VAK_LESSONS: PcLesson[] = [
       { q: ['Twee stroomremmen van 4000 ohm staan naast elkaar. Hoe sterk remmen ze samen?', 'Two 4000 ohm brakes are side by side. How strongly do they brake together?'], opts: [['2000 ohm', '2000 ohms'], ['8000 ohm', '8000 ohms'], ['4000 ohm', '4000 ohms'], ['16 000 ohm', '16,000 ohms']], a: 0, why: ['Twee gelijke wegen naast elkaar halveren de rem: 4000 ÷ 2 = 2000 ohm.', 'Two equal paths side by side halve the brake: 4000 ÷ 2 = 2000 ohms.'] },
     ],
   },
+  SPANNING,
   {
     slug: 'vak-rekenen-met-poorten',
     title: ['Rekenen met poorten', 'Calculating with gates'],
@@ -342,6 +346,8 @@ export const VAK_LESSONS: PcLesson[] = [
       { q: ['Wat doet een stroomrem met een condensator naar de min met snelle trillingen?', 'What does a brake with a capacitor to minus do with fast wiggles?'], opts: [['Hij dempt ze', 'It damps them'], ['Hij maakt ze sterker', 'It makes them stronger'], ['Hij laat alleen de trillingen door', 'It only lets the wiggles through'], ['Niets', 'Nothing']], a: 0, why: ['De condensator heeft geen tijd om snel mee te gaan, dus snelle trillingen worden afgevlakt.', 'The capacitor has no time to follow quickly, so fast wiggles are smoothed out.'] },
     ],
   },
+  BUFFER,
+  DIMMEN,
   {
     slug: 'vak-toestandsmachines',
     title: ['Toestandsmachines', 'State machines'],

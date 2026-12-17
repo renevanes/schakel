@@ -90,7 +90,7 @@ export const SOFTWARE_ART: Record<string, Art[]> = {
   /* ---------- AI laat programmeren ---------- */
   'prog-ai-hoe-een-ai-code-schrijft': [
     [['Voor een taalmodel is code gewoon tekst.', 'To a language model, code is just text.'],
-      box(14, 24, 90, 72, 'paper') + [0, 1, 2, 3].map((i) => line(24, 40 + i * 14, [70, 50, 64, 40][i])).join('') + arrow(110, 60, 134, 60) + box(140, 34, 86, 52, 'chip') + tx(183, 64, L('taalmodel', 'model'), 'mid tiny')],
+      box(14, 24, 90, 72, 'paper') + [0, 1, 2, 3].map((i) => line(24, 40 + i * 14, [70, 50, 64, 40][i])).join('') + arrow(110, 60, 134, 60) + box(140, 34, 86, 52, 'chip') + tx(183, 64, L('taalmodel', 'model'), 'mid tiny chiptx')],
     [['Het kiest steeds het volgende stukje en zet het erachter.', 'It keeps picking the next piece and adding it.'],
       [0, 1, 2, 3].map((i) => box(14 + i * 54, 46, 48, 28, i === 3 ? 'hot' : 'paper')).join('') + tx(200, 64, '?', 'mid small')],
     [['Het gewone stukje is hier fout: vanaf 50 is >= 50.', 'The usual piece is wrong here: from 50 is >= 50.'],
@@ -100,7 +100,7 @@ export const SOFTWARE_ART: Record<string, Art[]> = {
   ],
   'prog-ai-de-ai-kent-je-project-niet': [
     [['De AI ziet alleen wat je hem geeft.', 'The AI only sees what you give it.'],
-      box(14, 20, 100, 80, 'paper') + [0, 1, 2].map((i) => box(24, 30 + i * 22, 80, 16, i === 0 ? 'hot' : 'part')).join('') + arrow(120, 38, 150, 38) + box(156, 24, 70, 30, 'chip') + tx(191, 44, 'AI', 'mid tiny')],
+      box(14, 20, 100, 80, 'paper') + [0, 1, 2].map((i) => box(24, 30 + i * 22, 80, 16, i === 0 ? 'hot' : 'part')).join('') + arrow(120, 38, 150, 38) + box(156, 24, 70, 30, 'chip') + tx(191, 44, 'AI', 'mid tiny chiptx')],
     [['Ziet hij de functie die er al is, dan gebruikt hij die.', 'If it sees the function that exists, it uses it.'],
       box(20, 40, 90, 36, 'hot') + tx(65, 62, L('toonMelding', 'showMessage'), 'mid tiny') + box(140, 40, 80, 36, 'paper') + tx(180, 62, L('nieuw?', 'new?'), 'mid tiny') + '<path d="M140 40l80 36M220 40l-80 36" class="redflag"/>'],
     [['Afspraken staan in één bestand dat de AI elke keer leest.', 'Agreements sit in one file the AI reads every time.'],

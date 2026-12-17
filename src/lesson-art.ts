@@ -389,13 +389,13 @@ const AI: Record<string, Art[]> = {
     [['Klinkt zeker is nog niet waar. Controleren blijft jouw werk.', 'Sounding sure is not the same as true. Checking stays your job.'],
       bubble(14, 18, 130, 44) + tx(79, 44, L('Zeker weten!', 'Definitely!'), 'mid small') + '<circle cx="186" cy="56" r="20" class="lens-ring"/><path d="M200 70l18 18" class="w thick"/>' + tx(79, 100, '✗', 'mid bad')],
   ],
-  'ai-woorden-als-getallen': [
-    [['Elk woord is een plek. Kat en kitten liggen dicht bij elkaar, koning ver weg.', 'Every word is a spot. Cat and kitten lie close together, king far away.'],
-      [[40, 40, L('koning', 'king')], [70, 60, L('koningin', 'queen')], [180, 70, L('kat', 'cat')], [204, 86, 'kitten']].map(([x, y, n]) => '<circle cx="' + x + '" cy="' + y + '" r="6" class="pixel on"/>' + tx(x as number, (y as number) - 10, n as string, 'mid tiny')).join('') + '<path d="M184 74L200 82" class="w"/>'],
-    [['De getallen zijn gewichten: het model leert ze zelf, zoals alle andere.', 'The numbers are weights: the model learns them itself, like all the others.'],
-      codeLines(14, 30, [L('kat    0 0 0 1 0 0', 'cat    0 0 0 1 0 0'), L('hond   0 0 0 1 0 1', 'dog    0 0 0 1 0 1'), L('koning 1 1 0 0 0 0', 'king   1 1 0 0 0 0')])],
+  'ai-rekenen-met-woorden': [
+    [['Van man naar vrouw is een stap: alleen het getal vrouw gaat van 0 naar 1.', 'From man to woman is a step: only the female number goes from 0 to 1.'],
+      codeLines(14, 24, [L('vrouw  1 0 1 0 0 0', 'woman  1 0 1 0 0 0'), L('man    1 0 0 0 0 0', 'man    1 0 0 0 0 0'), L('stap   0 0 1 0 0 0', 'step   0 0 1 0 0 0')]) + '<path d="M14 58H170" class="w"/>'],
     [['Koning − man + vrouw komt uit bij koningin: betekenis is een richting.', 'King − man + woman lands on queen: meaning is a direction.'],
       [[40, 96, L('man', 'man')], [40, 36, L('vrouw', 'woman')], [160, 96, L('koning', 'king')], [160, 36, L('koningin', 'queen')]].map(([x, y, n]) => '<circle cx="' + x + '" cy="' + y + '" r="6" class="pixel on"/>' + tx(x as number, (y as number) + 20, n as string, 'mid tiny')).join('') + '<path d="M40 90V44M160 90V44" class="arrow"/>'],
+    [['Staat piloot in de teksten vooral bij hij, dan schuift het woord naar de kant van man.', 'If pilot mostly appears with he in the texts, the word moves towards the side of man.'],
+      [[40, 96, L('man', 'man')], [40, 36, L('vrouw', 'woman')], [100, 84, L('piloot', 'pilot')]].map(([x, y, n]) => '<circle cx="' + x + '" cy="' + y + '" r="6" class="pixel on"/>' + tx(x as number, (y as number) + 20, n as string, 'mid tiny')).join('') + '<circle cx="170" cy="56" r="6" class="pixel"/>' + '<path d="M164 60L108 80" class="arrow"/>'],
   ],
   'ai-aandacht': [
     [['Wie was moe? Jij weet: de kat. Daarvoor moet je terugkijken.', 'Who was tired? You know: the cat. For that you must look back.'],
@@ -442,14 +442,6 @@ const AI: Record<string, Art[]> = {
       bubble(10, 16, 96, 40) + tx(58, 40, 'A', 'mid small') + bubble(10, 66, 96, 34) + tx(58, 87, 'B', 'mid small') + tx(124, 44, '✓', 'mid ok') + tx(124, 90, '✗', 'mid bad') + '<path d="M140 40h20" class="arrow"/>' + tx(194, 46, '★', 'mid big')],
     [['Testers zoeken fouten voordat de chatbot uitkomt. Nieuwe kennis komt pas in een volgende versie.', 'Testers look for mistakes before the chatbot is released. New knowledge only comes in a next version.'],
       '<circle cx="60" cy="56" r="26" class="lens-ring"/><path d="M78 74l20 20" class="w thick"/>' + tx(60, 62, '!', 'mid chiptx bad') + '<path d="M120 56h20m-6-6 6 6-6 6" class="arrow"/>' + '<rect x="150" y="34" width="70" height="44" rx="8" class="appicon"/>' + tx(185, 62, 'v2', 'mid chiptx')],
-  ],
-  'ai-ai-laat-programmeren': [
-    [['Je vraagt in gewone woorden wat je wilt. De AI schrijft de code.', 'You ask in plain words what you want. The AI writes the code.'],
-      bubble(8, 20, 100, 36) + tx(58, 42, L('Laat het knipperen', 'Make it blink'), 'mid tiny') + '<path d="M112 56h16m-6-6 6 6-6 6" class="arrow"/>' + codeLines(134, 26, ['aan  1', 'wacht', 'uit  1', 'terug'])],
-    [['Code van een AI ziet er goed uit, maar test hem altijd eerst.', 'Code from an AI looks good, but always test it first.'],
-      codeLines(10, 24, ['tel  +1', 'tel  −1']) + '<path d="M28 48H86" class="redflag"/>' + '<path d="M112 46l20 12-20 12z" class="playbtn"/>' + turns([lamp(190, 56, false, 14) + tx(190, 100, '✗', 'mid bad'), lamp(190, 56, true, 14) + tx(190, 100, '✓', 'mid ok')])],
-    [['Je hoeft code niet zelf te schrijven, maar je moet hem wel snappen. Elke regel is een opdracht met een plek en een getal.', 'You don’t have to write code yourself, but you do need to understand it. Every line is an instruction with a place and a number.'],
-      codeLines(40, 30, ['LAAD  8  12']) + tx(62, 88, L('opdracht', 'instruction'), 'mid tiny') + tx(112, 88, L('plek', 'place'), 'mid tiny') + tx(140, 88, L('getal', 'number'), 'mid tiny') + '<path d="M62 76V60M112 76V60M140 76V60" class="arrow"/>'],
   ],
   'ai-slim-en-veilig': [
     [['AI is goed in samenvatten, ideeën bedenken, code schrijven en foto’s beschrijven.', 'AI is good at summarising, coming up with ideas, writing code and describing photos.'],
@@ -1102,10 +1094,10 @@ const SEC_VAK: Record<string, Art[]> = {
     [['Is het eerste cijfer goed, dan duurt het nee iets langer.', 'If the first digit is right, the no takes a little longer.'],
       [0, 1, 2, 3, 4, 5, 6, 7, 8, 9].map((d) => staaf(16 + d * 21, d === 4 ? 70 : 44, d === 4) + tx(23 + d * 21, 114, String(d), 'mid small')).join('') + tx(120, 18, L('tijd per cijfer', 'time per digit'), 'mid small')],
     [['De spanning over een kleine stroomrem laat het rekenen zien.', 'The voltage across a small brake shows the calculation.'],
-      '<rect x="20" y="30" width="60" height="60" rx="4" class="chip"/>' + tx(50, 64, 'chip', 'mid small') + '<path d="M50 30V12H120M50 90V108" class="w"/><rect x="120" y="6" width="30" height="12" rx="2" class="part"/>' +
+      '<rect x="20" y="30" width="60" height="60" rx="4" class="chip"/>' + tx(50, 64, 'chip', 'mid small chiptx') + '<path d="M50 30V12H120M50 90V108" class="w"/><rect x="120" y="6" width="30" height="12" rx="2" class="part"/>' +
       '<rect x="100" y="40" width="130" height="64" rx="4" class="screen"/><path d="M106 80h10l4-20 6 30 5-24 6 18h8l4-26 6 34 5-22 8 14h40" class="sig"/>'],
     [['Uit het tussengeheugen komt iets sneller dan van ver weg.', 'From the in-between memory something comes faster than from far away.'],
-      '<rect x="20" y="40" width="50" height="40" rx="4" class="chip"/>' + tx(45, 64, 'cpu', 'mid small') + '<rect x="90" y="44" width="40" height="32" rx="3" class="code"/>' + tx(110, 64, 'cache', 'mid tiny') + '<rect x="170" y="30" width="56" height="60" rx="3" class="part"/>' + tx(198, 64, L('geheugen', 'memory'), 'mid tiny') +
+      '<rect x="20" y="40" width="50" height="40" rx="4" class="chip"/>' + tx(45, 64, 'cpu', 'mid small chiptx') + '<rect x="90" y="44" width="40" height="32" rx="3" class="code"/>' + tx(110, 64, 'cache', 'mid tiny') + '<rect x="170" y="30" width="56" height="60" rx="3" class="part"/>' + tx(198, 64, L('geheugen', 'memory'), 'mid tiny') +
       '<path d="M70 60H90" class="arrow"/><path d="M130 60H170" class="arrow dash"/>' + tx(80, 100, '1 ns', 'mid tiny') + tx(150, 100, '100 ns', 'mid tiny')],
     [['Kijk altijd alle cijfers na: dan duurt elke poging even lang.', 'Always check all digits: then every try takes the same time.'],
       [0, 1, 2, 3, 4, 5, 6, 7, 8, 9].map((d) => staaf(16 + d * 21, 60) + tx(23 + d * 21, 114, String(d), 'mid small')).join('') + tx(120, 18, L('overal even lang', 'the same everywhere'), 'mid small')],

@@ -4,7 +4,7 @@
  */
 import { AI_CHAPTER, AI_FIRST, AI_MAIN_LESSONS, AI_TECH_CHAPTER, AI_TECH_LESSONS, SOFTWARE_CHAPTER, SOFTWARE_CHAPTER_ID, SOFTWARE_LESSONS } from './content/ai-lessen';
 import type { Words } from './content/pc-lessen';
-import { AI_PROGRAM, BIKE, CHATBOT_START, CHATBOT_STEPS, CORPUS, FIT_TEST, FIT_TRAIN, INPUTS2, INPUTS3, LAYER_MAX, LAYER_MIN, LAYER_START, PIXEL_THRESHOLD, RULE_OR_LEARNED, SHAPES, WORLD_CASES, WORLD_ISSUES, bestRound, isXor, layerNet, pixelFires, pixelSum, pixelWeights, xor, type Shape, LEARN_START, MUSIC_WAIT, SORT_TASKS, bestQuantum, bigrams, compile, firstWords, fires, followers, learnStep, learnedRight, majority, neuronSum, osStats, runLines, runProgram, schedule, setCode, type Bin, type Op, type Task } from './ai-core';
+import { BIKE, CHATBOT_START, CHATBOT_STEPS, CORPUS, FIT_TEST, FIT_TRAIN, INPUTS2, INPUTS3, LAYER_MAX, LAYER_MIN, LAYER_START, PIXEL_THRESHOLD, RULE_OR_LEARNED, SHAPES, WORLD_CASES, WORLD_ISSUES, bestRound, isXor, layerNet, pixelFires, pixelSum, pixelWeights, xor, type Shape, LEARN_START, MUSIC_WAIT, SORT_TASKS, bestQuantum, bigrams, compile, firstWords, fires, followers, learnStep, learnedRight, majority, neuronSum, osStats, runLines, schedule, type Bin, type Op, type Task } from './ai-core';
 import { digitCard } from './ai-start';
 import { CODES } from './cpu8';
 import { icon } from './icons';
@@ -224,26 +224,6 @@ const WIDGETS: Record<string, Widget> = {
   },
   chatbot: orderWidget(CHATBOT_STEPS, CHATBOT_START, () => t('Goed zo. Eerst taal leren uit tekst, dan leren van mensen, dan testen.')),
   wereld: matchWidget(WORLD_CASES, () => WORLD_ISSUES.map(w)),
-  check: {
-    html: () => '<ol class="ai-prog" data-prog></ol><div class="row"><button type="button" class="btn primary" data-run>' + icon('play') + t('Laat lopen') + '</button></div><p class="pc-big" data-out role="status"></p>',
-    mount: (root, done) => {
-      let prog = [...AI_PROGRAM];
-      const draw = () => {
-        root.querySelector('[data-prog]')!.innerHTML = prog.map((v, i) => '<li><span class="n">' + i + '</span>' + (i < 4 ?
-          '<select data-line="' + i + '" aria-label="' + t('Opdracht op plek ') + i + '">' + [1, 2, 3, 5, 0].map((c) => '<option value="' + c + '"' + (v >> 4 === c ? ' selected' : '') + '>' + t(CODES[c]) + '</option>').join('') + '</select><span>' + ([1, 2, 3].includes(v >> 4) ? t('plek') + ' ' + (v & 15) : '') + '</span>' :
-          '<span>' + t('Getal') + '</span><span></span>') + '<b>' + v + '</b></li>').join('');
-      };
-      root.onchange = (e) => { const s = (e.target as HTMLElement).closest<HTMLSelectElement>('[data-line]'); if (s) { prog = setCode(prog, +s.dataset.line!, +s.value); draw(); root.querySelector<HTMLElement>('[data-line="' + s.dataset.line + '"]')?.focus(); root.querySelector('[data-out]')!.textContent = ''; } };
-      root.onclick = (e) => {
-        const b = (e.target as HTMLElement).closest<HTMLElement>('[data-run]');
-        if (!b) return;
-        const r = runProgram(prog);
-        root.querySelector('[data-out]')!.innerHTML = t('Uitgang: ') + '<b>' + r.out + '</b>. ' + (r.out === 42 ? t('Klopt: 30 + 12 = 42.') : t('Je vroeg 30 + 12. Welke regel doet iets anders?'));
-        if (r.out === 42 && r.halted) done();
-      };
-      draw();
-    },
-  },
   sort: {
     html: () => '<ul class="ai-sort" data-sort></ul><div class="row"><button type="button" class="btn primary" data-check>' + icon('check') + t('Kijk na') + '</button></div><p data-sort-say role="status"></p>',
     mount: (root, done) => {

@@ -108,7 +108,7 @@ export const TERM_RELATED: Record<string, string[]> = {
 export const TERM_LESSON: Record<string, string> = {
   transformer: 'ai-het-transformerblok', aandacht: 'ai-aandacht', token: 'ai-tekst-in-stukjes', tokenizer: 'ai-tekst-in-stukjes',
   verliesfunctie: 'ai-hoe-fout-is-fout', afgeleide: 'ai-bergafwaarts-lopen', gradient: 'ai-bergafwaarts-lopen', hyperparameter: 'ai-hoe-groot-zijn-je-stapjes',
-  parameter: 'ai-hoe-groot-is-een-model', embedding: 'ai-woorden-als-getallen', dimensie: 'ai-woorden-als-plekken', contextvenster: 'ai-geheugen-en-verzinnen',
+  parameter: 'ai-hoe-groot-is-een-model', embedding: 'ai-woorden-als-plekken', dimensie: 'ai-woorden-als-plekken', contextvenster: 'ai-geheugen-en-verzinnen',
   hallucinatie: 'ai-geheugen-en-verzinnen', kennisgrens: 'ai-zo-wordt-een-chatbot-gemaakt', fijnafstemmen: 'ai-zo-wordt-een-chatbot-gemaakt', versterkend: 'ai-zo-wordt-een-chatbot-gemaakt',
   sampling: 'ai-kiezen-met-temperatuur', dataset: 'ai-leren-van-voorbeelden', epoch: 'ai-leren-van-voorbeelden', knn: 'ai-dichtstbijzijnde-buur',
   convolutie: 'ai-een-filter-dat-schuift', diffusie: 'ai-plaatjes-maken-uit-ruis', prompt: 'ai-een-antwoord-woord-voor-woord', genereren: 'ai-een-antwoord-woord-voor-woord',

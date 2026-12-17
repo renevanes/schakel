@@ -83,6 +83,7 @@ import { attemptFor, extraQuestions, mountQuestion, mountReview, questionSlot, r
 import { annotateChips } from './chip-view';
 import { startStats } from './statistiek';
 import { rebuilt } from './content/nagebouwd';
+import { VERPLAATST } from './content/verplaatst';
 
 /** Eerlijk over de les: echt nagebouwd, of alleen op het scherm nagerekend. */
 function rebuiltNote(slug: string): string {
@@ -832,7 +833,7 @@ const PAGES: Record<string, { tab: string; render: () => void; sub?: boolean }> 
   reacties: { tab: 'meer', render: renderReactions },
 };
 
-/** De lessen Jouw reis zijn vervangen door lessen over de inhoud (Rene, 14 dec 2026). Oude links gaan naar de nieuwe les. */
+/** De lessen Jouw reis zijn vervangen door lessen over de inhoud (Rene, 14 dec 2026), en lessen met dubbele stof zijn verhuisd of samengevoegd. Oude links gaan naar de nieuwe les. */
 const RENAMED: Record<string, string> = {
   'verhaal-jouw-reis': 'verhaal-van-rekenkamer-tot-telefoon',
   'ai-verhaal-jouw-reis': 'ai-verhaal-van-schaakcomputer-tot-chatbot',
@@ -843,6 +844,7 @@ const RENAMED: Record<string, string> = {
   'verhaal-esp32-jouw-reis': 'verhaal-esp32-zuinig-met-stroom',
   'verhaal-samenstellen-jouw-reis': 'verhaal-samenstellen-opstarten',
   'verhaal-netwerk-jouw-reis': 'verhaal-netwerk-koper-glas-radio',
+  ...VERPLAATST,
 };
 
 /* Lessen met eigen proefjes laden hun code pas als je ze opent. Zo hoeft de site bij het eerste bezoek minder te laden.
@@ -884,7 +886,7 @@ const renderAppLesson = (h: string): void => later(kijk(() => import('./apparate
 
 function route(): void {
   leaveLessonLinks();
-  const renamed = RENAMED[location.hash.slice(1)];
+  const renamed = RENAMED[location.hash.slice(1).split('?')[0]];
   if (renamed) { location.replace('#' + renamed); return; }
   /* De hoofdstukken van Leren zitten nu in de les zelf. Oude links gaan naar die les. */
   const old = /^#cursus-/.test(location.hash) ? parseCourseHash(location.hash.slice(1)) : undefined;

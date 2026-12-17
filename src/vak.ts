@@ -6,6 +6,7 @@ import { VAK_CHAPTER, VAK_LESSONS } from './content/vak-lessen';
 import { BUS_GOAL, CAPS, UART_GOAL, WIDTHS, bitsToCode, traceOhm, traceOk, uartBytes, charge, halfTime, lockStep, rcOk, tau, COUNTDOWN, DIVIDER_GOAL, MAJORITY, OPS, TIMING_GATES, bandwidth, clockNs, divider, dividerOk, encode, formula, gateCount, memBytes, mhz, nandCmos, places, rowBits, timingOk, CLK_Q_NS, SETUP_NS, GATE_NS } from './vak-core';
 import { lang, t } from './i18n';
 import { renderKijkLesson, type KijkSet, type Widget } from './pc';
+import { VOEDING_WIDGETS } from './voeding';
 import './vak.css';
 
 const num = (n: number, digits = 0): string => n.toLocaleString(lang === 'en' ? 'en-GB' : 'nl-NL', { minimumFractionDigits: digits, maximumFractionDigits: digits });
@@ -21,6 +22,9 @@ function dividerSvg(r1: number, r2: number, out: number): string {
 }
 
 const WIDGETS: Record<string, Widget> = {
+  spanningsval: VOEDING_WIDGETS.spanningsval,
+  condensatorPiek: VOEDING_WIDGETS.condensatorPiek,
+  ledPuls: VOEDING_WIDGETS.ledPuls,
   deler: {
     html: () => range('r1', t('Bovenste stroomrem in kΩ:'), 1, 30, 10) + range('r2', t('Onderste stroomrem in kΩ:'), 1, 30, 10) +
       '<div class="vak-row"><span data-svg></span><p class="pc-big" data-out role="status"></p></div>',
@@ -254,6 +258,15 @@ const WIDGETS: Record<string, Widget> = {
 const VAK_SET: KijkSet = {
   lessons: VAK_LESSONS, chapter: VAK_CHAPTER, home: '#pad-computer', widgets: WIDGETS,
   cover: () => '',
+  related: (lesson) => {
+    const links: Record<string, { href: string; title: readonly [string, string] }> = {
+      'vak-spanning-aan-het-eind': { href: '#theorie-stroom-en-spanning', title: ['Stroom en spanning', 'Current and voltage'] },
+      'vak-lading-als-buffer': { href: '#theorie-het-emmertje', title: ['Het emmertje en de tik', 'The bucket and the tick'] },
+      'vak-het-lampje-dimmen': { href: '#app-getallen-terug-naar-geluid', title: ['Getallen terug naar geluid', 'Numbers back to sound'] },
+    };
+    const link = links[lesson.slug];
+    return link ? [{ href: link.href, title: link.title[lang === 'en' ? 1 : 0] }] : [];
+  },
   end: t('Je rekent nu zelf na wat je eerder bouwde: stroom, poorten en tijd. Zo werkt een ontwerper van elektronica ook.'),
 };
 export const renderVakLesson = (slug: string): void => renderKijkLesson(VAK_SET, slug);
