@@ -21,7 +21,9 @@ function staticGraph(start: string): Map<string, string | null> {
   while (queue.length) {
     const file = queue.shift()!, code = readFileSync(file, 'utf8');
     for (const m of code.matchAll(/^\s*import\s+(?!type\b)([\s\S]*?)\s+from\s+['"]([^'"]+)['"]|^\s*export\s+(?!type\b)[^;\n]*?from\s+['"]([^'"]+)['"]|^\s*import\s+['"]([^'"]+)['"]/gm)) {
-      if (m[1] && /^\{\s*(type\s+\w+\s*,?\s*)+\}$/.test(m[1].trim())) continue;
+      /* Alleen typen ({ type A, type B }) laden niets. */
+      const names = m[1]?.trim();
+      if (names?.startsWith('{') && names.endsWith('}') && names.slice(1, -1).split(',').map((x) => x.trim()).filter(Boolean).every((x) => x.startsWith('type '))) continue;
       const next = find(file, m[2] ?? m[3] ?? m[4]);
       if (next && !parent.has(next)) { parent.set(next, file); queue.push(next); }
     }
