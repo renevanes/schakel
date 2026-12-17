@@ -433,7 +433,7 @@ export const theoryEn: Record<string, TheoryText> = {
       ['Done is done', 'When the counter reaches 0, the BUSY memory box stops the machine. That is how the machine knows by itself when it is done.'],
     ],
     quiz: [
-      ['How do you work out 5 × 2 by adding?', ['2 + 2 + 2 + 2 + 2', '5 + 2', '5 + 5 + 5', "5 + 2 + 2"], 'Five times two: add a 2 five times.'],
+      ['How do you work out 5 × 2 by adding?', ['2 + 2 + 2 + 2 + 2', '2 + 2 + 2 + 2 + 2 + 2', '5 + 5 + 5', "5 + 2 + 2"], 'Five times two: add a 2 five times.'],
       ['What stops the machine?', ['The BUSY box, when the counter is at 0', 'The battery', 'The display', "The Subtract button, as soon as the sum gets bigger"], 'At 0 it is done. Then BUSY goes off.'],
       ['The counter is at 3. How many ticks until the machine stops?', ['3', '0', '6', "2"], 'One less at every tick: 2, 1, 0.'],
     ],
@@ -552,7 +552,7 @@ export const theoryEn: Record<string, TheoryText> = {
     quiz: [
       ['How does your computer calculate 6 × 7?', ['Adding 6 seven times', 'With a multiply block', 'It cannot', "It adds 6 and 7 once"], 'With a loop: 6 more each time and a counter that counts down.'],
       ['How many ticks does one instruction take?', ['2', '1', '7', "3"], 'One to fetch, one to do.'],
-      ['Why does the program keep the answer so far at a place?', ['There is only one working number, and the counter needs it too', 'To save power', 'It does not need to', "Because addition is allowed only at one fixed address"], 'The working number is also used to count the counter down. That is why the answer goes to a place of its own in the memory for a while (in the lesson that is place 13).'],
+      ['Why does the program keep the answer so far at a place?', ['There is only one working number, and the counter needs it too', 'That way the sums cost the computer less power', 'It does not need to, the working number remembers it all', "Because addition is allowed only at one fixed address"], 'The working number is also used to count the counter down. That is why the answer goes to a place of its own in the memory for a while (in the lesson that is place 13).'],
     ],
   },
   'toetsen-worden-getallen': {

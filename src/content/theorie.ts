@@ -442,7 +442,7 @@ export const theory: TheoryPart[] = [
           { h: 'Klaar is klaar', p: 'Staat de teller op 0, dan zet het geheugenvakje BEZIG de machine stil. Zo weet de machine zelf wanneer hij klaar is.' },
         ],
         quiz: [
-          { q: 'Hoe reken je 5 × 2 met optellen?', opts: ['2 + 2 + 2 + 2 + 2', '5 + 2', '5 + 5 + 5', "5 + 2 + 2"], a: 0, why: 'Vijf keer twee betekent vijf keer een 2 erbij tellen.' },
+          { q: 'Hoe reken je 5 × 2 met optellen?', opts: ['2 + 2 + 2 + 2 + 2', '2 + 2 + 2 + 2 + 2 + 2', '5 + 5 + 5', "5 + 2 + 2"], a: 0, why: 'Vijf keer twee betekent vijf keer een 2 erbij tellen.' },
           { q: 'Wat zet de machine stil?', opts: ['Het vakje BEZIG, als de teller op 0 staat', 'De batterij', 'Het schermpje', "De knop Aftrekken, zodra de som groter wordt"], a: 0, why: 'Bij 0 is het klaar. Dan gaat BEZIG uit.' },
           { q: 'De teller staat op 3. Hoeveel tikken nog tot de machine stopt?', opts: ['3', '0', '6', "2"], a: 0, why: 'Bij elke tik één minder: 2, 1, 0.' },
         ],
@@ -606,7 +606,7 @@ export const theory: TheoryPart[] = [
         quiz: [
           { q: 'Hoe rekent jouw computer 6 × 7?', opts: ['Zeven keer 6 erbij', 'Met een keer-blokje', 'Dat kan hij niet', "Hij telt 6 en 7 één keer op"], a: 0, why: 'Met een lus: steeds 6 erbij en een teller die aftelt.' },
           { q: 'Hoeveel tikken kost één opdracht?', opts: ['2', '1', '7', "3"], a: 0, why: 'Eén om te halen, één om te doen.' },
-          { q: 'Waarom bewaart het programma het tussenantwoord op een plek?', opts: ['Er is maar één werkgetal, en dat heeft de teller ook nodig', 'Om stroom te sparen', 'Dat hoeft niet', "Omdat optellen alleen op één vast adres mag"], a: 0, why: 'Het werkgetal wordt ook gebruikt om de teller af te tellen. Daarom gaat het antwoord even naar een eigen plek in het geheugen (in de les is dat plek 13).' },
+          { q: 'Waarom bewaart het programma het tussenantwoord op een plek?', opts: ['Er is maar één werkgetal, en dat heeft de teller ook nodig', 'Zo kost het rekenen de computer minder stroom', 'Dat hoeft niet, het werkgetal onthoudt alles al', "Omdat optellen alleen op één vast adres mag"], a: 0, why: 'Het werkgetal wordt ook gebruikt om de teller af te tellen. Daarom gaat het antwoord even naar een eigen plek in het geheugen (in de les is dat plek 13).' },
         ],
       },
       {
