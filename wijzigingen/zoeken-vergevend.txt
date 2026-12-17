@@ -1,1 +1,0 @@
-Zoeken vergeeft tikfouten, vindt ook meervoud en andere vormen van een woord, zet de beste treffers bovenaan en stelt bij niets gevonden een goed geschreven woord voor.

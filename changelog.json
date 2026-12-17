@@ -1,5 +1,12 @@
 [
   {
+    "version": "0.323",
+    "date": "2026-12-17",
+    "changes": [
+      "Zoeken vergeeft tikfouten, vindt ook meervoud en andere vormen van een woord, zet de beste treffers bovenaan en stelt bij niets gevonden een goed geschreven woord voor."
+    ]
+  },
+  {
     "version": "0.322",
     "date": "2026-12-17",
     "changes": [
