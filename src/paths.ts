@@ -10,7 +10,7 @@ import { SENSOR_CHAPTERS, SENSOR_LESSONS } from './content/sensor-lessen';
 import { PICO_CHAPTERS, PICO_LESSONS } from './content/pico-lessen';
 import { ESP32_CHAPTERS, ESP32_LESSONS } from './content/esp32-lessen';
 import type { PcLesson, Words } from './content/pc-lessen';
-import { AI_CHAPTER_ID, AI_FIRST, AI_TECH_CHAPTER_ID, APP_CHAPTER_ID, DIEP_CHAPTER_ID, GESCHIEDENIS_CHAPTER_ID, IDEEEN_CHAPTER_ID, KIJK_DATA, NET_CHAPTER_ID, PAD_VERHAAL_IDS as PV, PCB_CHAPTER_ID, PC_CHAPTER_ID, REKEN_CHAPTER_ID, SOFTWARE_CHAPTER_ID, SOFT_CHAPTER_ID, TOEKOMST_CHAPTER_ID, VAK_CHAPTER_ID, VERHAAL_CHAPTER_ID } from './content/kijk-index.gen';
+import { AI_CHAPTER_ID, AI_FIRST, AI_TECH_CHAPTER_ID, APP_CHAPTER_ID, DIEP_CHAPTER_ID, GESCHIEDENIS_CHAPTER_ID, IDEEEN_CHAPTER_ID, KIJK_DATA, NET_CHAPTER_ID, PAD_VERHAAL_IDS as PV, PCB_CHAPTER_ID, PC_CHAPTER_ID, REKEN_CHAPTER_ID, SOFTWARE_CHAPTER_ID, SOFT_CHAPTER_ID, AIP_CHAPTER_ID, TOEKOMST_CHAPTER_ID, VAK_CHAPTER_ID, VERHAAL_CHAPTER_ID } from './content/kijk-index.gen';
 import { KIJK_LOAD } from './content/kijk-index';
 import { lang, t } from './i18n';
 import { LEER_ROUTES, MATEN, routeOf, type LeerRoute, type Maat } from './content/leerroutes';
@@ -50,7 +50,7 @@ export const PATHS: PathDef[] = [
   },
   {
     key: 'programmeren', title: t('Programmeren'), sub: t('Laat een klein bordje doen wat jij bedenkt, met blokken'), icon: 'board',
-    chapters: [PV.programmeren, SOFT_CHAPTER_ID], extra: [SOFT_CHAPTER_ID], planned: [], code: true, parts: [['mb', 1]],
+    chapters: [PV.programmeren, SOFT_CHAPTER_ID, AIP_CHAPTER_ID], extra: [SOFT_CHAPTER_ID, AIP_CHAPTER_ID], planned: [], code: true, parts: [['mb', 1]],
     needs: t('Een micro:bit, ongeveer 20 euro. Alles kun je eerst op het scherm proberen.'),
     learn: t('Hoe je een computer opdrachten geeft: als-dan, herhalen, tellen en meten.'), after: ['het-geheime-slot', 'geheimtaal-van-lampjes'],
   },

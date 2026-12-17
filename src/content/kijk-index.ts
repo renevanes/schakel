@@ -24,5 +24,6 @@ export const KIJK_LOAD: Record<string, () => Promise<PcLesson[]>> = {
   toekomst: () => import('./toekomst-lessen').then((m) => m.TOEKOMST_LESSONS),
   ideeen: () => import('./ideeen-lessen').then((m) => m.IDEEEN_LESSONS),
   soft: () => import('./software-lessen').then((m) => m.SOFT_LESSONS),
+  aip: () => import('./ai-programmeren-lessen').then((m) => m.AIP_LESSONS),
   verhalen: () => import('./pad-verhaal').then((m) => m.PAD_VERHALEN.flatMap((v) => v.lessons)),
 };

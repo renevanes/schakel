@@ -150,6 +150,13 @@ export const DENKPUZZELS: Record<string, Denkpuzzel> = {
     hints: [['Met één instelling zijn er 2 mogelijkheden.', 'With one setting there are 2 possibilities.'], ['Elke instelling erbij verdubbelt het aantal.', 'Every extra setting doubles the number.']],
     uitwerking: ['2 × 2 × 2 = 8 combinaties. Met tien instellingen zijn het er al 1024. Daarom laat je een computer de tests doen, en kies je slim welke combinaties het meest uitmaken.', '2 × 2 × 2 = 8 combinations. With ten settings it is already 1024. That is why you let a computer run the tests, and choose cleverly which combinations matter most.'],
   },
+  'programmeren/33': {
+    titel: ['Tests voor een schrikkeljaar', 'Tests for a leap year'],
+    vraag: ['Je laat een AI een functie schrijven die zegt of een jaar een schrikkeljaar is. De regel: deelbaar door 4 is een schrikkeljaar, behalve deelbaar door 100, behalve weer deelbaar door 400. Je wilt voor elk geval één test. Hoeveel tests schrijf je minstens?', 'You let an AI write a function that says whether a year is a leap year. The rule: divisible by 4 is a leap year, except divisible by 100, except again divisible by 400. You want one test for each case. How many tests do you write at least?'],
+    antwoord: 4, eenheid: ['tests', 'tests'],
+    hints: [['Er is ook een geval waarin geen enkele regel geldt.', 'There is also a case where no rule applies.'], ['Denk aan 2024, 1900, 2000 en 2023.', 'Think of 2024, 1900, 2000 and 2023.']],
+    uitwerking: ['Vier gevallen: 2024 is deelbaar door 4 (ja), 1900 door 100 (nee), 2000 door 400 (ja) en 2023 door geen van alle (nee). Een AI vergeet vaak het geval van 400. Met deze vier tests merk je dat meteen.', 'Four cases: 2024 is divisible by 4 (yes), 1900 by 100 (no), 2000 by 400 (yes) and 2023 by none of them (no). An AI often forgets the 400 case. With these four tests you notice that straight away.'],
+  },
   'programmeren/kennen': {
     titel: ['Een knipperend hartje', 'A blinking heart'],
     vraag: ['Een programma doet steeds: toon een hartje, wacht 500 milliseconden, wis het scherm, wacht 500 milliseconden. Hoe vaak verschijnt het hartje in een minuut?', 'A program keeps doing: show a heart, wait 500 milliseconds, clear the screen, wait 500 milliseconds. How many times does the heart appear in a minute?'],

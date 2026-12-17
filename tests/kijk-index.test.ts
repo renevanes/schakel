@@ -18,6 +18,7 @@ import { GESCHIEDENIS_CHAPTER, GESCHIEDENIS_CHAPTER_ID } from '../src/content/ge
 import { TOEKOMST_CHAPTER, TOEKOMST_CHAPTER_ID } from '../src/content/toekomst-lessen';
 import { IDEEEN_CHAPTER, IDEEEN_CHAPTER_ID } from '../src/content/ideeen-lessen';
 import { SOFT_CHAPTER, SOFT_CHAPTER_ID } from '../src/content/software-lessen';
+import { AIP_CHAPTER, AIP_CHAPTER_ID } from '../src/content/ai-programmeren-lessen';
 import { PAD_VERHALEN, PAD_VERHAAL_IDS, padVerhaalChapter } from '../src/content/pad-verhaal';
 import type { PcLesson } from '../src/content/pc-lessen';
 import { collect } from '../src/begrippen-plekken';
@@ -32,7 +33,7 @@ const SOURCES: Src[] = [
   ['software', SOFTWARE_CHAPTER_ID, SOFTWARE_CHAPTER], ['pcb', PCB_CHAPTER_ID, PCB_CHAPTER, PCB_PARTS], ['net', NET_CHAPTER_ID, NET_CHAPTER, NET_PARTS],
   ['app', APP_CHAPTER_ID, APP_CHAPTER, APP_PARTS], ['reken', REKEN_CHAPTER_ID, REKEN_CHAPTER], ['verhaal', VERHAAL_CHAPTER_ID, VERHAAL_CHAPTER],
   ['diep', DIEP_CHAPTER_ID, DIEP_CHAPTER], ['vak', VAK_CHAPTER_ID, VAK_CHAPTER], ['geschiedenis', GESCHIEDENIS_CHAPTER_ID, GESCHIEDENIS_CHAPTER],
-  ['toekomst', TOEKOMST_CHAPTER_ID, TOEKOMST_CHAPTER], ['ideeen', IDEEEN_CHAPTER_ID, IDEEEN_CHAPTER], ['soft', SOFT_CHAPTER_ID, SOFT_CHAPTER],
+  ['toekomst', TOEKOMST_CHAPTER_ID, TOEKOMST_CHAPTER], ['ideeen', IDEEEN_CHAPTER_ID, IDEEEN_CHAPTER], ['soft', SOFT_CHAPTER_ID, SOFT_CHAPTER], ['aip', AIP_CHAPTER_ID, AIP_CHAPTER],
   ...PAD_VERHALEN.map((v): Src => ['verhalen', v.id, padVerhaalChapter(v), undefined, v.lessons.map((l) => l.slug)]),
 ];
 const HEAVY = new Set(['cards', 'quiz', 'make', 'widget']);
@@ -59,7 +60,7 @@ async function build(): Promise<string> {
     const lessons = slugs ? all.filter((l) => slugs.includes(l.slug)) : all;
     chapters.push({ mod, id, chapter, ...(parts ? { parts } : {}), lessons: lessons.map(light) });
   }
-  const ids = { PC_CHAPTER_ID, AI_CHAPTER_ID, AI_TECH_CHAPTER_ID, SOFTWARE_CHAPTER_ID, PCB_CHAPTER_ID, NET_CHAPTER_ID, APP_CHAPTER_ID, REKEN_CHAPTER_ID, VERHAAL_CHAPTER_ID, DIEP_CHAPTER_ID, VAK_CHAPTER_ID, GESCHIEDENIS_CHAPTER_ID, TOEKOMST_CHAPTER_ID, IDEEEN_CHAPTER_ID, SOFT_CHAPTER_ID };
+  const ids = { PC_CHAPTER_ID, AI_CHAPTER_ID, AI_TECH_CHAPTER_ID, SOFTWARE_CHAPTER_ID, PCB_CHAPTER_ID, NET_CHAPTER_ID, APP_CHAPTER_ID, REKEN_CHAPTER_ID, VERHAAL_CHAPTER_ID, DIEP_CHAPTER_ID, VAK_CHAPTER_ID, GESCHIEDENIS_CHAPTER_ID, TOEKOMST_CHAPTER_ID, IDEEEN_CHAPTER_ID, SOFT_CHAPTER_ID, AIP_CHAPTER_ID };
   return '/* Gemaakt door tests/kijk-index.test.ts. Niet met de hand aanpassen: SCHRIJF=1 npx vitest run tests/kijk-index.test.ts */\n' +
     "import type { KijkIndexChapter } from './kijk-types';\n" +
     Object.entries(ids).map(([k, v]) => 'export const ' + k + ' = ' + v + ';\n').join('') +

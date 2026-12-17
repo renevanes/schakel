@@ -92,6 +92,12 @@ export const LEER_ROUTES: LeerRoute[] = [
         lessen: [['ai-eerlijk-voor-iedereen', 'volledig'], ['ai-assistenten-die-zelf-doen', 'volledig'], ['ai-slim-en-veilig', 'kort']],
       },
       {
+        id: 'programmeren', title: ['AI laat programmeren', 'Letting AI program'], sub: ['Beschrijven, lezen, testen en controleren', 'Describing, reading, testing and checking'],
+        vraag: ['Hoe laat je een AI programmeren, en hoe weet je dat het klopt?', 'How do you let an AI program, and how do you know it is right?'],
+        eind: ['Je laat een AI code schrijven en controleert die op fouten, verzonnen stukken en onveilige regels.', 'You let an AI write code and check it for bugs, made-up pieces and unsafe lines.'],
+        lessen: [['prog-ai-hoe-een-ai-code-schrijft', 'kort'], ['prog-ai-de-ai-kent-je-project-niet', 'volledig'], ['prog-ai-lezen-wat-de-ai-schreef', 'volledig'], ['prog-ai-als-de-ai-iets-verzint', 'kort'], ['prog-ai-een-ai-die-zelf-test', 'volledig'], ['prog-ai-veilig-met-code-van-ai', 'kort']],
+      },
+      {
         id: 'vak', title: ['De wiskunde eronder', 'The maths underneath'], sub: ['Op Technisch niveau', 'At Technical level'],
         vraag: ['Hoe reken je leren en aandacht precies uit?', 'How do you work out learning and attention exactly?'],
         eind: ['Je rekent zelf een leerstap en aandacht uit.', 'You work out a learning step and attention yourself.'],
@@ -289,7 +295,8 @@ export const LEER_ROUTES: LeerRoute[] = [
         id: 'ai', title: ['Met AI bouwen', 'Building with AI'], sub: ['Vragen, controleren, testen en bewaren', 'Asking, checking, testing and saving'],
         vraag: ['Hoe laat je een AI software maken die echt klopt?', 'How do you let an AI make software that is really right?'],
         eind: ['Je geeft een AI een duidelijke opdracht, vindt een fout, test de grens en gaat terug naar een versie die werkte.', 'You give an AI a clear instruction, find a bug, test the boundary and go back to a version that worked.'],
-        lessen: [['ai-ai-laat-programmeren', 'kort'], ['prog-zeg-precies-wat-je-wilt', 'kort'], ['prog-fouten-vinden', 'kort'], ['prog-testen-of-het-klopt', 'volledig'], ['prog-versies-bewaren', 'volledig']],
+        lessen: [['ai-ai-laat-programmeren', 'kort'], ['prog-zeg-precies-wat-je-wilt', 'kort'], ['prog-fouten-vinden', 'kort'], ['prog-testen-of-het-klopt', 'volledig'], ['prog-versies-bewaren', 'volledig'],
+          ['prog-ai-hoe-een-ai-code-schrijft', 'volledig'], ['prog-ai-de-ai-kent-je-project-niet', 'volledig'], ['prog-ai-lezen-wat-de-ai-schreef', 'volledig'], ['prog-ai-als-de-ai-iets-verzint', 'volledig'], ['prog-ai-een-ai-die-zelf-test', 'volledig'], ['prog-ai-veilig-met-code-van-ai', 'volledig']],
       },
     ],
   },

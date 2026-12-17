@@ -3,6 +3,7 @@
  * De teksten en gegevens staan in content/software-lessen.ts.
  */
 import { APP_START, APP_STEPS, BUG_AT, BUG_LINES, DISCOUNT_FROM, LAST_GOOD, PROMPTS, SOFT_CHAPTER, SOFT_LESSONS, SQUARE_SIZES, TEST_AMOUNTS, VAR_LINES, VAR_NAMES, VERSIONS } from './content/software-lessen';
+import { AGENT_KEUZES, AGENT_LOG, AIP_CHAPTER, AIP_LESSONS, CONTEXT, RISICO, UITLEG, VERZINT, VOORSPEL, type AipRegel, type AipRonde } from './content/ai-programmeren-lessen';
 import type { Words } from './content/pc-lessen';
 import { icon } from './icons';
 import { lang, t } from './i18n';
@@ -113,9 +114,128 @@ const versies: Widget = {
   },
 };
 
+
+/* ---------- AI laat programmeren: de AI is nagespeeld, zodat alles zonder internet werkt ---------- */
+const esc = (x: string): string => x.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+
+/** Rondes waarin je bij een stukje code steeds één keuze maakt. Met kansen: na je keuze zie je hoe waarschijnlijk elk stukje was. */
+function rondes(rows: AipRonde[], fout: () => string, klaar: () => string): Widget {
+  return {
+    html: () => '<p class="aip-count" data-n></p><pre class="soft-def"><code data-code></code></pre><div class="aip-opts" data-opts role="group" aria-label="' + t('Keuzes') + '"></div>' +
+      '<p data-say role="status"></p><div class="row"><button type="button" class="btn primary" data-next hidden>' + icon('next') + t('Volgende') + '</button></div>',
+    mount: (root, done) => {
+      let r = 0, picked = -1, solved = false;
+      const next = root.querySelector<HTMLButtonElement>('[data-next]')!;
+      const draw = (focus?: number) => {
+        const row = rows[r], shown = picked >= 0 && row.kans;
+        root.querySelector('[data-n]')!.textContent = t('Ronde') + ' ' + (r + 1) + ' ' + t('van') + ' ' + rows.length;
+        root.querySelector('[data-code]')!.innerHTML = esc(w(row.code)) + (solved ? '<mark>' + esc(w(row.opts[row.a])) + '</mark>' : '<span class="aip-cursor"></span>');
+        root.querySelector('[data-opts]')!.innerHTML = row.opts.map((o, i) => '<button type="button" class="soft-line' + (i === picked ? (i === row.a ? ' ok' : ' bad') : '') + '" data-o="' + i + '" aria-pressed="' + (i === picked) + '"' + (solved ? ' disabled' : '') + '><code>' + esc(w(o)) + '</code>' +
+          (shown ? '<span class="aip-bar"><i style="width:' + row.kans![i] + '%"></i><b>' + row.kans![i] + '%</b></span>' : '') + '</button>').join('');
+        next.hidden = !solved || r >= rows.length - 1;
+        if (focus !== undefined) root.querySelector<HTMLElement>('[data-o="' + focus + '"]')?.focus();
+      };
+      root.querySelector<HTMLElement>('[data-opts]')!.onclick = (e) => {
+        const b = (e.target as HTMLElement).closest<HTMLElement>('[data-o]');
+        if (!b || solved) return;
+        picked = +b.dataset.o!; solved = picked === rows[r].a;
+        say(root, solved ? w(rows[r].why) + (r >= rows.length - 1 ? ' ' + klaar() : '') : fout());
+        draw(solved ? undefined : picked);
+        if (solved && r >= rows.length - 1) done(); else if (solved) next.focus();
+      };
+      next.onclick = () => { r++; picked = -1; solved = false; say(root, ''); draw(0); };
+      draw();
+    },
+  };
+}
+
+/** Regels aantikken: vind de regels met een probleem. Een regel zonder probleem legt uit waarom hij in orde is. */
+function regels(rows: AipRegel[], start: () => string, klaar: () => string): Widget {
+  const total = rows.filter((x) => x.bad).length;
+  return {
+    html: () => '<ol class="soft-code pick" data-lines></ol><p data-say role="status"></p>',
+    mount: (root, done) => {
+      const found = new Set<number>();
+      let last = -1;
+      const draw = (focus?: number) => {
+        root.querySelector('[data-lines]')!.innerHTML = rows.map((l, i) => '<li><button type="button" class="soft-line' + (found.has(i) ? ' bad' : i === last ? ' ok' : '') + '" data-l="' + i + '" aria-pressed="' + (found.has(i) || i === last) + '"><code>' + esc(w(l.code)) + '</code></button></li>').join('');
+        if (focus !== undefined) root.querySelector<HTMLElement>('[data-l="' + focus + '"]')?.focus();
+      };
+      root.onclick = (e) => {
+        const b = (e.target as HTMLElement).closest<HTMLElement>('[data-l]');
+        if (!b) return;
+        const i = +b.dataset.l!;
+        if (rows[i].bad) found.add(i);
+        last = i;
+        const all = found.size >= total;
+        say(root, w(rows[i].why) + (total > 1 && rows[i].bad ? ' (' + found.size + ' ' + t('van') + ' ' + total + ')' : '') + (all ? ' ' + klaar() : ''));
+        draw(i);
+        if (all) done();
+      };
+      draw(); say(root, start());
+    },
+  };
+}
+
+/** De nagespeelde AI schrijft de melding opnieuw, met wat je hem erbij vertelt. */
+export function contextCode(on: boolean[]): string {
+  const en = lang === 'en', [fn, rule, ex] = on;
+  return (ex ? (en ? 'if name.strip() == "":' : 'if naam.strip() == "":') : (en ? 'if name == "":' : 'if naam == "":')) + '\n    ' +
+    (fn ? (en ? 'showMessage(' : 'toonMelding(') : 'popup(') + (rule ? (en ? '"Fill in a name first"' : '"Vul eerst een naam in"') : (en ? '"Name is empty"' : '"Naam is leeg"')) + ')';
+}
+const context: Widget = {
+  html: () => '<div class="aip-opts" data-ctx>' + CONTEXT.map((c, i) => '<button type="button" class="soft-line" data-c="' + i + '" aria-pressed="false">' + icon('plus') + '<span>' + w(c.what) + '</span></button>').join('') + '</div>' +
+    '<p class="aip-count">' + t('De AI schrijft:') + '</p><pre class="soft-def"><code data-out></code></pre><p data-say role="status"></p>',
+  mount: (root, done) => {
+    const on = CONTEXT.map(() => false);
+    const draw = () => {
+      root.querySelectorAll<HTMLElement>('[data-c]').forEach((b, i) => { b.setAttribute('aria-pressed', String(on[i])); b.classList.toggle('ok', on[i]); b.innerHTML = icon(on[i] ? 'check' : 'plus') + '<span>' + w(CONTEXT[i].what) + '</span>'; });
+      root.querySelector('[data-out]')!.textContent = contextCode(on);
+    };
+    root.onclick = (e) => {
+      const b = (e.target as HTMLElement).closest<HTMLElement>('[data-c]');
+      if (!b) return;
+      const i = +b.dataset.c!;
+      on[i] = !on[i];
+      const all = on.every(Boolean);
+      say(root, on[i] ? w(CONTEXT[i].fixes) + (all ? ' ' + t('Nu past de code in jouw programma.') : '') : t('Zonder die uitleg vult de AI het weer zelf in.'));
+      draw();
+      if (all) done();
+    };
+    draw(); say(root, t('Zonder uitleg kiest de AI wat gebruikelijk is: een eigen venstertje en een eigen tekst.'));
+  },
+};
+
+const agent: Widget = {
+  html: () => '<ol class="aip-log" data-log></ol><div class="aip-opts" role="group" aria-label="' + t('Keuzes') + '">' + AGENT_KEUZES.map((k, i) => '<button type="button" class="soft-line" data-k="' + i + '" aria-pressed="false">' + w(k.what) + '</button>').join('') + '</div><p data-say role="status"></p>',
+  mount: (root, done) => {
+    let picked = -1;
+    const draw = () => {
+      const extra = picked < 0 ? '' : AGENT_KEUZES[picked].good ? '<li class="ok">' + icon('check') + '<span>' + t('Alle tests slagen. Bij 50 euro wordt het 45 euro.') + '</span></li>'
+        : '<li class="bad">' + icon('x') + '<span>' + t('Alle tests slagen, maar bij 50 euro krijg je nog steeds geen korting.') + '</span></li>';
+      root.querySelector('[data-log]')!.innerHTML = AGENT_LOG.map((x, i) => '<li' + (i === 2 ? ' class="bad"' : '') + '>' + icon(i === 2 ? 'x' : 'step') + '<span>' + w(x) + '</span></li>').join('') + extra;
+      root.querySelectorAll<HTMLElement>('[data-k]').forEach((b, i) => { b.setAttribute('aria-pressed', String(i === picked)); b.classList.toggle('ok', i === picked && AGENT_KEUZES[i].good); b.classList.toggle('bad', i === picked && !AGENT_KEUZES[i].good); });
+    };
+    root.onclick = (e) => {
+      const b = (e.target as HTMLElement).closest<HTMLElement>('[data-k]');
+      if (!b) return;
+      picked = +b.dataset.k!;
+      say(root, w(AGENT_KEUZES[picked].why));
+      draw(); b.focus();
+      if (AGENT_KEUZES[picked].good) done();
+    };
+    draw();
+  },
+};
+
 const WIDGETS: Record<string, Widget> = {
   vakjes, functie, debug, testen, versies,
   appserver: orderWidget(APP_STEPS, APP_START, () => t('Goed. De server stuurt gegevens, de app maakt er een scherm van.')),
+  voorspel: rondes(VOORSPEL, () => t('Er is een waarschijnlijker stukje. Kijk naar de kansen.'), () => t('Waarschijnlijk is niet altijd goed.')),
+  uitleg: rondes(UITLEG, () => t('Nog niet. Lees de regel nog eens.'), () => t('Je kunt code lezen die je niet zelf schreef.')),
+  verzint: regels(VERZINT, () => t('Tik op de regel die iets gebruikt dat niet bestaat.'), () => t('Kijk bij twijfel in de handleiding.')),
+  risico: regels(RISICO, () => t('Tik op de regels die riskant zijn.'), () => t('Alle drie gevonden. Het programma werkte, maar was niet veilig.')),
+  context, agent,
   opdracht: twoWayWidget(PROMPTS.map((x) => ({ what: x.what, yes: x.clear })), ['check', () => t('Duidelijk')], ['x', () => t('Te vaag')], () => t('Alles goed. Zeg wat, voor wie, wat niet en wanneer het klaar is.')),
 };
 
@@ -124,4 +244,9 @@ const SOFT_SET: KijkSet = {
   cover: () => '',
   end: t('Je weet nu hoe software in elkaar zit: vakjes met een naam, stukjes die je hergebruikt, apps die met servers praten, en hoe je met AI software maakt, test en bewaart.'),
 };
-export const renderSoftwareLesson = (slug: string): void => renderKijkLesson(SOFT_SET, slug);
+const AIP_SET: KijkSet = {
+  lessons: AIP_LESSONS, chapter: AIP_CHAPTER, home: '#pad-programmeren', widgets: WIDGETS,
+  cover: () => '',
+  end: t('Je weet nu hoe een AI code schrijft, wat hij van je project moet weten, hoe je zijn code leest, test en controleert op verzonnen en onveilige stukken.'),
+};
+export const renderSoftwareLesson = (slug: string): void => renderKijkLesson(slug.startsWith('prog-ai-') ? AIP_SET : SOFT_SET, slug);
