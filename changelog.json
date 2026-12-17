@@ -1,5 +1,14 @@
 [
   {
+    "version": "0.301",
+    "date": "2026-12-17",
+    "changes": [
+      "Woorden met twee betekenissen tonen niet meer de uitleg van een ander begrip, zoals carry, key, string en transformer in het Engels.",
+      "Nieuwe begrippen streamen, stuurprogramma (driver) en transformator, elk uitgelegd in hun les.",
+      "De firewall heet nu portier, zodat hij niet meer verward wordt met de poortwachter (logische poort)."
+    ]
+  },
+  {
     "version": "0.300",
     "date": "2026-12-17",
     "changes": [
