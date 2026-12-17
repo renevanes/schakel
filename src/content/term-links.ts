@@ -53,13 +53,13 @@ export const TERM_WORDS: Record<string, { nl: string[]; en: string[] }> = {
  * voor het losse woord in TERM_WORDS. tests/it-termen.test.ts bewaakt dat ze werken.
  */
 export const NOT_TERMS: { nl: string[]; en: string[] } = {
-  nl: ['op basis van', 'aan de basis', 'koppel alle', 'bal stuitert', 'smalle gesloten lus', 'nieuwe generatie', 'generatie chips', 'context switch', 'context switches'],
+  nl: ['op basis van', 'aan de basis', 'koppel alle', 'bal stuitert', 'smalle gesloten lus', 'nieuwe generatie', 'generatie chips', 'plaat van glasvezel', 'glasvezel met epoxy', 'context switch', 'context switches'],
   en: [
     'carry it out', 'carry out instructions', 'carry on', 'can carry', 'they carry', 'frequencies carry', 'to carry the', 'pylons carry', 'carry data', 'does it carry', 'now carry', 'that carry', 'to carry only', 'together carry',
     'a bit more', 'a bit less', 'a bit further', 'a bit different', 'a bit longer', 'a bit better', 'a bit extra', 'a bit warmer', 'a bit bigger', 'a bit smaller', 'a bit of', 'quite a bit', 'wait a bit',
     'voltage loss', 'with loss', 'without loss', 'at a loss', 'less loss', 'packet loss', 'power loss', 'energy loss', 'hearing loss', 'data loss', 'some loss', 'more loss', 'the loss in the wire', 'waiting for loss',
     'copper base', 'base model', 'base frequency', 'times base', 'base-2', 'base-two', 'data leakage', 'information gain', 'you gain',
-    'context switch', 'context switches', 'new generation', 'guitar string', 'guitar strings', 'gas valve', 'water valve',
+    'context switch', 'context switches', 'new generation', 'guitar string', 'guitar strings', 'gas valve', 'water valve', 'million fibres',
     'a node with two branches', 'becomes a node', 'every node receives', 'no node needs', 'every node has',
   ],
 };
@@ -87,6 +87,19 @@ export const TERM_INTRO: Record<string, string> = {
 
 /** Begrippen die bij elkaar horen. Het werkt in twee richtingen: staat b bij a, dan staat a ook bij b. */
 export const TERM_RELATED: Record<string, string[]> = {
+  wifi: ['router', 'bluetooth'],
+  hotspot: ['wifi'],
+  router: ['tcp', 'nat'],
+  pakketje: ['tcp', 'router'],
+  protocol: ['tcp', 'pakketje'],
+  glasvezel: ['bandbreedte'],
+  bandbreedte: ['bitsnelheid'],
+  modem: ['router', 'provider'],
+  provider: ['modem'],
+  mobielnet: ['glasvezel'],
+  thuisnetwerk: ['router', 'wifi'],
+  vpn: ['wifi'],
+  ethernet: ['router', 'wifi'],
   stroom: ['spanning', 'weerstand', 'kring', 'elektron'],
   spanning: ['weerstand', 'rail', 'multimeter'],
   kring: ['schakelaar', 'rail'],
@@ -146,6 +159,7 @@ export const TERM_LESSON: Record<string, string> = {
   hallucinatie: 'ai-geheugen-en-verzinnen', kennisgrens: 'ai-zo-wordt-een-chatbot-gemaakt', fijnafstemmen: 'ai-zo-wordt-een-chatbot-gemaakt', versterkend: 'ai-zo-wordt-een-chatbot-gemaakt',
   sampling: 'ai-kiezen-met-temperatuur', dataset: 'ai-leren-van-voorbeelden', epoch: 'ai-leren-van-voorbeelden', knn: 'ai-dichtstbijzijnde-buur',
   convolutie: 'ai-een-filter-dat-schuift', diffusie: 'ai-plaatjes-maken-uit-ruis', prompt: 'ai-een-antwoord-woord-voor-woord', genereren: 'ai-een-antwoord-woord-voor-woord',
+  wifi: 'app-wifi-bluetooth-en-5g', bluetooth: 'app-wifi-bluetooth-en-5g', hotspot: 'app-wifi-bluetooth-en-5g', router: 'net-adressen', pakketje: 'net-pakketjes', protocol: 'net-pakketjes', glasvezel: 'net-koper-en-glasvezel', bandbreedte: 'net-koper-en-glasvezel', modem: 'net-koper-en-glasvezel', provider: 'net-koper-en-glasvezel', mobielnet: 'net-zendmasten-en-cellen', thuisnetwerk: 'net-wifi-veilig', vpn: 'net-wifi-veilig', ethernet: 'net-bits-over-een-draad', satelliet: 'net-internet-via-satellieten',
   rgb: 'ai-een-plaatje-is-getallen', jpeg: 'ai-een-plaatje-is-getallen', qr: 'ai-een-plaatje-is-getallen', generaliseren: 'ai-oefenen-en-toetsen',
   kwantiseren: 'ai-waar-rekent-ai', algoritme: 'ai-wat-is-ai', avg: 'ai-slim-en-veilig', promptinjectie: 'ai-assistenten-die-zelf-doen',
   streamen: 'app-muziek-streamen', stuurprogramma: 'pcb-besturingssysteem-erop', transformator: 'app-transformator-en-oplader',
