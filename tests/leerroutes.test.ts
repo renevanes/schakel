@@ -38,6 +38,17 @@ describe('routes', () => {
     expect(routeItems(nl, r, 'volledig').filter((x) => /^(vak|ai-vak|diep)-/.test(x.slug)).map((x) => x.slug)).toEqual([]);
   });
 
+  /* Natuurkunde achter techniek (plan inhoud-uitbreiding C1): Kennismaken rond anderhalf uur, Volledig rond vier uur, vaklessen alleen in Vak. */
+  it('Natuurkunde achter techniek: Kennismaken rond anderhalf uur, Volledig rond vier uur', () => {
+    const r = LEER_ROUTES.find((x) => x.key === 'natuurkunde')!;
+    const minutes = (m: Maat) => routeItems(nl, r, m).reduce((sum, x) => sum + itemMinutes(x), 0);
+    expect(minutes('kort')).toBeGreaterThanOrEqual(75);
+    expect(minutes('kort')).toBeLessThanOrEqual(105);
+    expect(minutes('volledig')).toBeGreaterThanOrEqual(210);
+    expect(minutes('volledig')).toBeLessThanOrEqual(270);
+    expect(routeItems(nl, r, 'volledig').filter((x) => /^(vak|app-vak|ai-vak|diep)-/.test(x.slug)).map((x) => x.slug)).toEqual([]);
+  });
+
   it('hebben Nederlandse en Engelse teksten, over de inhoud', () => {
     const about = /\b(les|lessen|lesson|lessons|pad|path|route|hoofdstuk|chapter)\b/i;
     for (const r of LEER_ROUTES) {

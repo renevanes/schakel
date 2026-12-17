@@ -6,6 +6,7 @@ import { describe, expect, it } from 'vitest';
 import { nl } from '../src/content/nl';
 import { PATHS, pathItems } from '../src/paths';
 import { EXTRA, ONDERWERPEN, PER_HOOFDSTUK } from '../src/content/onderwerpen';
+import { LEER_ROUTES } from '../src/content/leerroutes';
 import { SOORTEN, lessenVanOnderwerp, libraryItems, onderwerpText } from '../src/bibliotheek-core';
 
 const items = libraryItems(nl);
@@ -46,6 +47,11 @@ describe('onderwerpen', () => {
       expect(Object.keys(PER_HOOFDSTUK[p.key]).filter((k) => k !== '*' && !chapters.has(k)), p.key).toEqual([]);
     }
     expect([...Object.values(PER_HOOFDSTUK).flatMap((x) => Object.values(x).flat()), ...Object.values(EXTRA).flat()].filter((k) => !keys.has(k))).toEqual([]);
+  });
+  it('zet elke les van de route Natuurkunde achter techniek onder Natuurkunde', () => {
+    const route = LEER_ROUTES.find((r) => r.key === 'natuurkunde')!;
+    const nk = new Set(lessenVanOnderwerp(items, 'natuurkunde').map((i) => i.slug));
+    expect(route.chapters.flatMap((ch) => ch.lessen.map(([s]) => s)).filter((s) => !nk.has(s))).toEqual([]);
   });
   it('heeft een titel en uitleg in het Nederlands en het Engels', () => {
     for (const o of ONDERWERPEN) for (const lng of ['nl', 'en'] as const) {
