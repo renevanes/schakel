@@ -11,7 +11,7 @@ import { CAR, IMAGES, INPUT_PARTS, averageMa, pair, fillWifi, isEsp32, isMpy, is
 import { type CodeInput, type CodeLessonDef } from './content/code-lessen';
 import { previewArt } from './code-preview';
 import { codeSet, findCodeLesson } from './paths';
-import { kruimelpad, lesPlek, titelTip, viaBalk } from './les-plek';
+import { lesPlek, plekKop } from './les-plek';
 import { challengeOf, challengeSlug } from './content/uitdagingen';
 import { ROBOT_NOTE, ROBOT_WORLDS, robotWorld } from './content/robot-lessen';
 import { SENSOR_NOTE } from './content/sensor-lessen';
@@ -449,13 +449,13 @@ export function renderCodeLesson(slug: string): void {
   document.body.classList.add('lesmodus');
   view.classList.add('les');
   view.innerHTML =
-    lessonTop(home, w(L.title), '', levelSwitch(level), titelTip(plek)) + viaBalk(plek.via) +
+    lessonTop(home, w(L.title), '', levelSwitch(level)) +
     '<section id="card" class="stack code-lesson">' +
     '<div class="stack code-phase" data-phase="doel">' + lessonCover({
       title: w(L.title), goal: w(L.goal), learn: '<span data-lv-doel>' + doelLearn() + '</span>',
       /* Duur en moeilijkheid, net als bij bouw- en kijklessen: langer bij meer stappen, pittiger verderop in het pad. */
       facts: coverEstimate(L.steps.length > 4 ? 15 : 10, L.steps.length > 4 ? 30 : 20, (Math.min(3, 1 + Math.floor(3 * i / list.length)) as 1 | 2 | 3)),
-      plek: kruimelpad(plek.thuis), pills: (solved ? '<span class="pill ok">' + t('Klaar') + '</span>' : '') + levelPill(level),
+      plek: plekKop(plek), pills: (solved ? '<span class="pill ok">' + t('Klaar') + '</span>' : '') + levelPill(level),
       media: preview ? artTeaser(preview) : '<div class="code-hero">' + (L.world ? arenaSvg(L.world) : isEsp32(L.kit) ? esp32Svg() : isPico(L.kit) ? picoSvg() : boardSvg()) + '</div>',
       options: (L.world ? '<p class="note">' + w(ROBOT_NOTE) + '</p>' : L.kit ? '<p class="note">' + w(isEsp32(L.kit) ? ESP32_NOTE : isPico(L.kit) ? PICO_NOTE : SENSOR_NOTE) + '</p>' : '') + alsoInNote(L.slug),
       pace: paceCard(), start: '<button class="btn primary" type="button" data-go="1">' + icon('play') + (solved ? t('Doe de les opnieuw') : t('Start de les')) + '</button>',
@@ -501,7 +501,7 @@ export function renderCodeLesson(slug: string): void {
     view.querySelectorAll<HTMLElement>('.code-phase').forEach((x) => { x.hidden = x.dataset.phase !== k; });
     if (k === 'test') check();
     if (k === 'extra') {
-      more.innerHTML = linkTerms(klaarScreen(L.slug, w(L.title), w(lv?.learn ?? L.learn), solved ? 0 : -1, true, kruimelpad(plek.thuis, false))) + plekEinde(plek) + (quiz.length ? reviewSlot() : '') + linkTerms(verderHtml(L, lv, solved, level));
+      more.innerHTML = linkTerms(klaarScreen(L.slug, w(L.title), w(lv?.learn ?? L.learn), solved ? 0 : -1, true, plekKop(plek, false))) + plekEinde(plek) + (quiz.length ? reviewSlot() : '') + linkTerms(verderHtml(L, lv, solved, level));
       if (quiz.length) mountReview(more.querySelector<HTMLElement>('[data-lesson-review]')!, questionBank, quiz, { offerFirst: true, autoRetry: true });
     }
     if (k !== 'probeer') bench.stop();

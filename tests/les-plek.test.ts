@@ -5,7 +5,7 @@ import { UITSTAPJES } from '../src/content/uitstapjes';
 import { START_QUESTIONS } from '../src/content/startvragen';
 import { PATHS, homeOf, pathItems, pathTabs } from '../src/paths';
 import { t } from '../src/i18n';
-import { lesPlek, metVia, slugVanAdres, thuisVan, uitstapWaarde, viaVan } from '../src/les-plek';
+import { lesPlek, metVia, plekKop, slugVanAdres, thuisVan, uitstapWaarde, viaVan } from '../src/les-plek';
 
 /*
  * Een les in het geheel (docs/les-in-het-geheel.md, Rene 17 dec 2026): elke les toont pad › hoofdstuk, via elke ingang.
@@ -86,15 +86,26 @@ describe('de plek van een les', () => {
     expect(viaVan(nl, 'ai-een-neuron', 'les-' + bouw.slug + '..les-x')).toBeUndefined();
   });
 
-  it('toont in elke lessoort het kruimelpad op het voorblad en het eindscherm, en de ingangsbalk', () => {
+  it('toont pad en weg terug alleen op het voorblad en het eindscherm, niet op de kaarten tijdens de les', () => {
     for (const f of ['src/pc.ts', 'src/main.ts', 'src/code.ts']) {
       const src = readFileSync(f, 'utf8');
-      expect(src, f).toContain('plek: kruimelpad(plek.thuis)');
-      expect(src, f).toContain('kruimelpad(plek.thuis, false)');
-      expect(src, f).toContain('titelTip(plek)');
-      expect(src, f).toContain('viaBalk(plek.via)');
+      expect(src, f).toContain('plek: plekKop(plek)');
+      expect(src, f).toContain('plekKop(plek, false)');
+      expect(src, f).not.toMatch(/viaBalk|kruimelpad\(|titelTip|tipAttrs\(t\('Deze les staat in/);
       expect(src, f).not.toMatch(/Terug naar het pad|lessonLabel|Lesoverzicht/);
+      for (const m of src.matchAll(/lessonTop\([^\n]*/g)) expect(m[0], f).not.toMatch(/plek\.(thuis|via)|kruimel|via-balk/);
     }
+    const top = readFileSync('src/lesson-kind.ts', 'utf8');
+    expect(top.slice(top.indexOf('export function lessonTop'), top.indexOf('export function lessonOverview'))).not.toMatch(/tip|<button[^>]*les-title/);
+  });
+
+  it('zet de weg terug en het kruimelpad samen in de kop van voorblad en eindscherm', () => {
+    const plek = lesPlek(nl, 'ai-wat-je-hierna-ziet', 'vraag-video'), kop = plekKop(plek), eind = plekKop(plek, false);
+    expect(kop).toContain('via-balk');
+    expect(kop).toContain('kruimelpad');
+    expect(kop).toContain('kruimel-n');
+    expect(eind).not.toContain('kruimel-n');
+    expect(plekKop(lesPlek(nl, 'ai-wat-je-hierna-ziet'))).not.toContain('via-balk');
   });
 
   it('nummert een les nergens anders dan in zijn hoofdstuk of ingang', () => {

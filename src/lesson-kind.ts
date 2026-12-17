@@ -105,11 +105,10 @@ const tool = (name: string, label: string, attrs: string): string =>
  * zoeken (begrippen in de les, en lessen, theorie en onderdelen), en dan deze stap delen, taal en je account, zoals in de kop.
  * Het hoofdmenu is in een les weg. Onder 600 px breed staan delen, taal en account achter een Meer-knopje (⋯), zodat de rij op 320 px past (keuzes Rene, 14 dec 2026).
  */
-export function lessonTop(home: string, title: string, bar: string, level = '', tip = ''): string {
+export function lessonTop(home: string, title: string, bar: string, level = ''): string {
   const more = t('Meer knoppen'), other = lang === 'nl' ? 'English' : 'Nederlands';
-  /* Met tip is de titel aan te tikken en zie je waar de les staat (pad › hoofdstuk), ook midden in de les. */
   return '<div class="lestop"><div class="lestop-row"><a class="les-close" href="' + home + '" aria-label="' + t('Sluit de les') + '" title="' + t('Sluit de les') + '">' + icon('x') + '</a>' +
-    (tip ? '<button type="button" class="les-title"' + tip + '>' + title + '</button>' : '<span class="les-title">' + title + '</span>') + '<div class="les-tools" role="toolbar" aria-label="' + t('Hulp bij de les') + '">' + level + displaySwitch() +
+    '<span class="les-title">' + title + '</span>' + '<div class="les-tools" role="toolbar" aria-label="' + t('Hulp bij de les') + '">' + level + displaySwitch() +
     tool('question', t('Vraag het Sam'), 'data-lesson-help aria-haspopup="dialog" aria-controls="buddy"') +
     speakSwitch() +
     tool('search', t('Zoeken'), 'data-lesson-terms aria-haspopup="dialog"') +

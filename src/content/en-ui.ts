@@ -4603,5 +4603,4 @@ export const ui: Record<string, string> = {
   "Dit was de laatste les van deze extra route.": "That was the last lesson of this extra route.",
   "Dit was de laatste les van ": "That was the last lesson of ",
   "Waar deze les staat": "Where this lesson is",
-  "Deze les staat in": "This lesson is in",
 };
