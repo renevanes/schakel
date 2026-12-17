@@ -14,7 +14,7 @@ Deze afspraken gelden voor iedereen die aan de code werkt, ook voor agents.
 
 - Elke wijziging die een gebruiker merkt krijgt een eigen bestand in `wijzigingen/`: één regel per wijziging, eindigend op een punt. Zie `wijzigingen/LEESMIJ.md`.
 - Pas `changelog.json` en het versienummer in `package.json` nooit met de hand aan. De workflow Publiceren doet dat bij een push naar `main`: hij verhoogt het versienummer, zet de tag `versie-<nummer>`, maakt een release met de wijzigingen en zet de site live.
-- Zolang niet elke les met echte onderdelen is nagebouwd blijft de versie 0.x en heet Schakel bèta. Versie 1.0 komt daarna, via Run workflow met Hoofdversie omhoog.
+- Schakel blijft 0.x en heet bèta tot Rene besluit dat versie 1.0 er is. Echt nabouwen met onderdelen is daar geen voorwaarde voor (Rene, 17 dec 2026). Versie 1.0 komt via Run workflow met Hoofdversie omhoog.
 - Controleer na een push of de run Publiceren geslaagd is en meld het nieuwe versienummer.
 
 ## Voor wie en hoe het eruitziet
