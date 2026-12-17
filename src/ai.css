@@ -130,13 +130,13 @@
 .ai-start-digit .off { fill: var(--line); }
 .ai-start-grids { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; list-style: none; margin: 0; padding: 0; }
 .ai-start-grids li { border: 1px solid var(--line); border-radius: 12px; padding: 8px 4px; text-align: center; }
-.ai-start-grids li span { display: block; font-size: .875rem; overflow-wrap: anywhere; }
+.ai-start-grids li span { display: block; font-size: .875rem; overflow-wrap: break-word; }
 
 /* AI om je heen: tijdlijn, klankplaatjes en eerlijke voorbeelden. */
 .ai-topics { gap: 6px; }
 .ai-topic small { margin-left: 4px; font-weight: 600; color: var(--muted); }
 .ai-feed { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; }
-.ai-feed li { min-height: 56px; display: grid; place-items: center; padding: 4px; border-radius: 10px; border: 2px solid var(--line); font-weight: 700; font-size: 0.875rem; text-align: center; overflow-wrap: anywhere; }
+.ai-feed li { min-height: 56px; display: grid; place-items: center; padding: 4px; border-radius: 10px; border: 2px solid var(--line); font-weight: 700; font-size: 0.875rem; text-align: center; overflow-wrap: break-word; }
 .ai-feed li.wild { border-style: dashed; border-color: var(--brand); }
 .ai-t0 { --tc: #2f8f5b; } .ai-t1 { --tc: #c0581a; } .ai-t2 { --tc: #7b4fc0; } .ai-t3 { --tc: #b0891a; }
 .ai-feed li[class*="ai-t"] { background: color-mix(in srgb, var(--tc) 16%, var(--surface)); border-color: var(--tc); }
@@ -162,7 +162,7 @@
 /* Stap-voor-staplessen (ai-stap.ts): rekenstappen, getallenraster en tekststukjes. */
 .ai-calc { margin: 0; padding-left: 1.4em; display: grid; gap: 4px; font-size: 15px; }
 ul.ai-calc { list-style: none; padding-left: 0; }
-.ai-numgrid { margin: 0; font: 600 15px/1.5 var(--mono); white-space: pre-wrap; word-break: break-word; }
+.ai-numgrid { margin: 0; font: 600 15px/1.5 var(--mono); white-space: pre-wrap; overflow-wrap: break-word; }
 .ai-tokens { display: flex; flex-wrap: wrap; gap: 3px; margin: 0; font: 600 17px var(--mono); }
 .ai-tokens .tok { padding: 4px 6px; border-radius: 6px; background: var(--line); }
 .ai-tokens .tok.t1 { background: color-mix(in srgb, var(--brand) 25%, transparent); }

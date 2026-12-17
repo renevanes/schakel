@@ -1,4 +1,4 @@
-.lesson-question { min-width: 0; overflow-wrap: anywhere; }
+.lesson-question { min-width: 0; overflow-wrap: break-word; }
 .lesson-question .opts button { min-height: 48px; }
 .q-multi { display: grid; gap: 8px; border: 0; padding: 0; margin: 0; min-width: 0; }
 .q-multi legend { margin-bottom: 8px; }

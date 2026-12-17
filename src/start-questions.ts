@@ -25,9 +25,7 @@ export function startQuestions(content: Content, grid = false): string {
   const slides = cards.map((card, i) =>
     `<div class="sq-item" role="group" aria-roledescription="${t('dia')}" aria-label="${i + 1}${t(' van ')}${cards.length}">${card}</div>`).join('');
   const dots = cards.map(() => '<i></i>').join('');
-  return `<section class="stack" id="vragen" aria-labelledby="sq-title" aria-roledescription="${t('carrousel')}">
-    <div class="sq-label"><h2 id="sq-title">${t('Begin met een vraag')}</h2>
-      <span id="sq-count" aria-hidden="true"></span></div>
+  return `<section class="stack" id="vragen" aria-label="${t('Begin met een vraag')}" aria-roledescription="${t('carrousel')}">
     <div class="sq-stage" id="sq-list" aria-live="off">${slides}</div>
     <div class="sq-nav">
       <button type="button" class="sq-arrow" id="sq-prev" aria-controls="sq-list" aria-label="${t('Vorige vraag')}"${tipAttrs(t('Vorige vraag'), t('Toont de vraag hiervoor. Daarna wisselt de carrousel niet meer vanzelf.'), true)}>${icon('back')}</button>
@@ -46,7 +44,6 @@ export function wireQuestions(view: HTMLElement): void {
   const cards = slides.map((slide) => slide.querySelector('a')!);
   const dots = [...region.querySelectorAll<HTMLElement>('.sq-dots i')];
   const prev = region.querySelector<HTMLButtonElement>('#sq-prev')!, next = region.querySelector<HTMLButtonElement>('#sq-next')!;
-  const count = region.querySelector<HTMLElement>('#sq-count')!;
   let current = Math.max(0, cards.findIndex((card) => card.hash === lastQuestion));
   let paused = false, hovered = false, inView = false, timer: number | undefined, left = SHOW_MS, since = 0;
   region.style.setProperty('--sq-time', SHOW_MS + 'ms');
@@ -62,7 +59,6 @@ export function wireQuestions(view: HTMLElement): void {
       slide.inert = i !== current;
     });
     cards.forEach((card, i) => card.classList.toggle('sq-visible', inView && i === current));
-    count.textContent = (current + 1) + t(' van ') + slides.length;
     restart();
   }
   function move(by: number) { show(current + by, by); }

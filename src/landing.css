@@ -47,7 +47,7 @@
 .route-ico text{stroke:none;fill:#1d2329;font:700 7px var(--mono);text-anchor:end}.route-ico text.seg{fill:#f5b400;font-size:10px;text-anchor:middle}
 .route-ico i{position:absolute;right:-4px;top:-4px;width:22px;height:22px;border-radius:50%;background:var(--hl);color:#fff;font:700 12px/22px var(--display);font-style:normal}
 .route .done .route-ico i{background:var(--ok)}
-.route b{font:700 13px/1.15 var(--display);margin-top:4px;hyphens:auto;overflow-wrap:anywhere;max-width:100%}
+.route b{font:700 13px/1.15 var(--display);margin-top:4px;hyphens:auto;overflow-wrap: break-word;max-width:100%}
 .route small{font-size:12px;line-height:1.25;opacity:.85}
 .route p{margin:0;font-size:15px;opacity:.92}
 
@@ -111,6 +111,12 @@
   .hero2-cta .btn { padding-inline: 5px; font-size: .875rem; }
 }
 #paden, #vragen { scroll-margin-block-start: 60px; }
+/* Probeer het meteen: één zin en de seinlamp, op een breed scherm naast elkaar. */
+.try-now { display: grid; gap: 10px; grid-template-columns: minmax(0, 1fr); align-items: center; }
+@media (min-width: 820px) { .try-now { grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr); gap: 26px; } }
+.parents-line { display: flex; align-items: center; gap: 8px; margin: 0; color: var(--muted); }
+.parents-line .ic { flex: none; width: 20px; height: 20px; color: var(--brand); }
+.parents-line a { font-weight: 700; text-underline-offset: 3px; }
 .sec-title { font-size: clamp(24px, 3.4vw, 32px); margin: 8px 0 0; }
 .sec-lead { margin: 0; color: var(--muted); max-width: 62ch; }
 
@@ -133,27 +139,8 @@
 @keyframes path-glow { 0%, 100% { opacity: 1; } 50% { opacity: .45; } }
 @media (prefers-reduced-motion: reduce) { .path-art .glow { animation: none; } .path-card { transition: none; } }
 
-/* De tekst en de seinlamp horen bij elkaar. */
-.how2-demo { display: grid; gap: 14px; grid-template-columns: minmax(0, 1fr); }
-@media (min-width: 820px) { .how2-demo { grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); } }
-.how2-steps { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
-.how2-steps li { position: relative; display: grid; grid-template-columns: 28px minmax(0, 1fr); gap: 4px 12px; padding: 14px; border-radius: 16px; background: var(--surface); border: 1px solid var(--line); }
-.how2-steps .ic { grid-row: 1 / 3; width: 26px; height: 26px; color: var(--brand); }
-.how2-steps b { padding-right: 36px; font: 700 18px var(--display); }
-.how2-steps span:last-child { color: var(--muted); font-size: 15px; }
-.how2-n { position: absolute; top: 14px; right: 14px; width: 30px; height: 30px; border-radius: 50%; background: #fff3d1; color: #1d2329; display: grid; place-items: center; font: 700 15px var(--display); }
-
-.grid2 { display: grid; gap: 14px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr)); }
-.grid2 h2 { display: flex; gap: 8px; align-items: center; margin: 0; }
-.grid2 h2 .ic { width: 26px; height: 26px; color: var(--brand); }
-.ticks li { padding-left: 26px; position: relative; margin: 6px 0; }
-.ticks li::before { content: "✓"; position: absolute; left: 0; color: var(--ok); font-weight: 700; }
-.ticks { list-style: none; padding: 0; }
 /* Dezelfde vragen op Start en in het volledige overzicht. */
-.sq-label, .sq-foot { display: flex; align-items: center; }
-.sq-label { flex-wrap: wrap; gap: 8px; justify-content: space-between; }
-.sq-label h2 { font-size: clamp(1.15rem, 2.4vw, 1.6rem); margin: 0; }
-#sq-count { font-size: .92rem; color: var(--muted); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.sq-foot { display: flex; align-items: center; }
 .sq-grid { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; min-width: 0; grid-template-columns: repeat(auto-fit, minmax(min(100%, 236px), 1fr)); }
 .sq-grid > li { min-width: 0; }
 /* Carrousel: alle vragen liggen in hetzelfde vak, zodat de hoogte en de pijlen niet verspringen. */
@@ -184,7 +171,7 @@
 .sq-art { display: block; width: 100%; height: 112px; }
 .sq-copy { display: flex; flex-direction: column; flex: 1; gap: 6px; padding: 12px 16px; }
 .sq-copy small { color: color-mix(in srgb, var(--pad) 80%, var(--ink)); font-size: .9rem; font-weight: 700; }
-.sq-copy b { font: 700 1.16rem/1.2 var(--display); overflow-wrap: anywhere; }
+.sq-copy b { font: 700 1.16rem/1.2 var(--display); overflow-wrap: break-word; }
 .sq-foot { gap: 6px; margin-top: auto; font-size: .9rem; color: var(--muted); }
 .sq-foot .sq-go { width: 32px; height: 32px; padding: 6px; margin-left: auto; border-radius: 50%; color: var(--pad); background: color-mix(in srgb, var(--pad) 12%, var(--surface)); }
 .start-q:is(:hover, :focus-visible) .sq-go { background: var(--pad); color: var(--surface); }
@@ -219,7 +206,7 @@
 .series-intro .sq-picture { border-radius: 18px; }
 .series-intro h1, .series-list h2 { margin: 0; line-height: 1.12; }
 .series-intro h1 { font-size: clamp(1.55rem, 3vw, 2.1rem); text-wrap: balance; }
-.series-list { min-width: 0; overflow-wrap: anywhere; }
+.series-list { min-width: 0; overflow-wrap: break-word; }
 .series-list .lesson-rows { grid-template-columns: minmax(0, 1fr); }
 .series-arrow { align-self: center; color: var(--pad); }
 .series-summary, .series-time, .series-path, .series-all, .series-page .back, .series-end, a.series-link { display: flex; align-items: center; gap: 8px; }
@@ -296,34 +283,25 @@ a.series-link { color: var(--brand); min-height: 32px; }
 #paden .more-paths .path-card-art { width: auto; padding: 4px; border: 0; }
 #paden .more-paths .path-art { height: 74px; }
 #paden .more-paths .path-card-body { padding: 10px; }
-#paden .more-paths .path-card-body b { font-size: 1.02rem; overflow-wrap: anywhere; }
+#paden .more-paths .path-card-body b { font-size: 1.02rem; overflow-wrap: break-word; }
 #paden .more-paths .path-card-body small, #paden .more-paths .path-card-go { display: none; }
 #paden .more-paths .path-card-meta { padding-top: 2px; font-size: .85rem; gap: 5px; flex-wrap: wrap; }
-.compact-routes { grid-template-columns: 1fr; gap: 10px; }
-.compact-routes .path-card { flex-direction: row; align-items: center; padding: 12px; gap: 12px; }
-.compact-routes .path-card-art { flex: none; display: grid; place-items: center; border: 0; width: 44px; height: 44px; border-radius: 12px; padding: 4px; }
-.compact-routes .path-card-art :is(.ic,.icon) { width: 30px; height: 30px; stroke: var(--pad); }
-.compact-routes .path-card-body { min-width: 0; padding: 0; }
-.compact-routes .path-card-body b { font-size: 1.08rem; overflow-wrap: anywhere; }
-.compact-routes .path-card-meta { padding-top: 3px; flex-wrap: wrap; }
-.compact-routes .path-card-go { width: 26px; height: 26px; right: 12px; top: 12px; }
-@media (max-width: 1049px) {
-  .compact-routes .path-card-go { display: none; }
+/* Op een telefoon past Kies je pad op één scherm: de hoofdroutes als rij, de andere paden zonder plaatje. */
+@media (max-width: 560px) {
+  #paden .main-routes .path-card { flex-direction: row; }
+  #paden .main-routes .path-card-art { width: 34%; display: flex; align-items: center; padding: 6px; border-bottom: 0; border-right: 4px solid var(--pad); }
+  #paden .main-routes .path-card-body b { font-size: 19px; }
+  #paden .more-paths .path-card-art { display: none; }
 }
 @media (min-width: 680px) {
   #paden .more-paths { grid-template-columns: repeat(4, minmax(0,1fr)); }
-  .compact-routes { grid-template-columns: repeat(2, minmax(0,1fr)); }
 }
 @media (max-width: 359px) {
-  #paden .more-paths { grid-template-columns: 1fr; }
-}
-@media (max-width: 359px), (min-width: 1050px) {
-  #paden .more-paths .path-card { flex-direction: row; align-items: center; gap: 2px; }
-  #paden .more-paths .path-card-art { width: 34%; align-self: stretch; display: grid; align-items: center; }
+  #paden .more-paths .path-card-body b { font-size: .94rem; }
 }
 @media (min-width: 1050px) {
-  .compact-routes { grid-template-columns: repeat(5, minmax(0,1fr)); }
-  .compact-routes .path-card { flex-direction: column; align-items: stretch; }
+  #paden .more-paths .path-card { flex-direction: row; align-items: center; gap: 2px; }
+  #paden .more-paths .path-card-art { width: 34%; align-self: stretch; display: grid; align-items: center; }
 }
 /* Bovenaan een padpagina: het plaatje van het pad naast de titel, net als op de kaart. */
 .path-top { display: grid; gap: 14px; align-items: center; }
@@ -430,6 +408,8 @@ a.series-link { color: var(--brand); min-height: 32px; }
 .cover-all-parts > svg { flex: none; width: 20px; height: 20px; margin-top: 3px; }
 .order-all { display: flex; gap: 8px; align-items: flex-start; margin: 0; }
 .order-all > svg { flex: none; width: 20px; height: 20px; margin-top: 3px; }
+.safety { display: flex; gap: 8px; align-items: flex-start; margin: 0; }
+.safety > svg { flex: none; width: 20px; height: 20px; margin-top: 2px; color: var(--brand); }
 
 /* Padpagina als route (keuze Rene, 14 dec 2026): hoofdstukken met hun mijlpaal, lessen op een eigen hoofdstukscherm. */
 .path-links { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 4px; }

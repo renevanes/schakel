@@ -4,7 +4,7 @@
 .soft-code li.done { color: var(--muted); }
 .soft-code li.now { background: var(--hl-soft); color: var(--ink); }
 .soft-code.pick li { padding: 0; margin: .25rem 0; }
-.soft-line { display: block; width: 100%; text-align: left; padding: .5rem .6rem; border: 2px solid var(--line); border-radius: 8px; background: var(--surface); color: var(--ink); cursor: pointer; font: inherit; overflow-wrap: anywhere; }
+.soft-line { display: block; width: 100%; text-align: left; padding: .5rem .6rem; border: 2px solid var(--line); border-radius: 8px; background: var(--surface); color: var(--ink); cursor: pointer; font: inherit; overflow-wrap: break-word; }
 .soft-line.ok { border-color: var(--ok); }
 .soft-line.bad { border-color: var(--plus); }
 .soft-vars { display: flex; gap: .6rem; margin: .5rem 0; }

@@ -184,7 +184,7 @@ ul.plain, ol.plain { margin: 0; padding-left: 22px; display: flex; flex-directio
 .tabs a {
   flex: 1 1 0; min-width: 44px; max-width: 160px; min-height: 46px; padding: 3px 1px;
   display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1px;
-  text-align: center; overflow-wrap: anywhere; font-size: .875rem; line-height: 1.15;
+  text-align: center; overflow-wrap: break-word; font-size: .875rem; line-height: 1.15;
   text-decoration: none; color: var(--ink); font-weight: 700;
   border-top: 2px solid transparent;
 }
@@ -679,7 +679,7 @@ p.q { font: 600 1.125rem var(--display); margin: 0; }
 .buddy h2 { margin: 0 auto 0 0; font: 800 1.1875rem var(--display); }
 .buddy header button { min-height: 40px; border-radius: 10px; border: 1px solid var(--line); background: var(--surface); color: var(--ink); font: 700 0.875rem var(--body); padding: 6px 10px; }
 .buddy-log { flex: 1; overflow-y: auto; padding: 12px; display: flex; flex-direction: column; gap: 10px; }
-.buddy-msg { max-width: 88%; padding: 10px 12px; border-radius: 14px; line-height: 1.45; overflow-wrap: anywhere; }
+.buddy-msg { max-width: 88%; padding: 10px 12px; border-radius: 14px; line-height: 1.45; overflow-wrap: break-word; }
 .buddy-msg p { margin: 0 0 6px; }
 .buddy-msg p:last-child { margin-bottom: 0; }
 .buddy-msg ul { margin: 4px 0; padding-left: 20px; }
@@ -951,6 +951,11 @@ label.check input { width: 22px; height: 22px; accent-color: var(--ok); flex: no
 .osum > .chip, .osum > .say { grid-column: 1 / -1; justify-self: start; }
 /* Bestellen: aantallen, waarschuwingen, status en printen */
 .oright { display: flex; flex-direction: column; align-items: flex-end; gap: 4px; }
+/* Op een smal scherm staan prijs en aantal onder de naam, zodat de naam niet in stukjes breekt. */
+@media (max-width: 420px) {
+  .orows li { grid-template-columns: minmax(0, 1fr); }
+  .orows .oright { flex-direction: row; justify-content: space-between; align-items: center; padding-left: 32px; }
+}
 .ostep { display: inline-flex; align-items: center; border: 1px solid var(--line); border-radius: 99px; overflow: hidden; }
 .ostep button { width: 36px; height: 34px; border: 0; background: var(--surface); color: var(--ink); font: 700 1.125rem var(--body); }
 .ostep b { min-width: 26px; text-align: center; font-variant-numeric: tabular-nums; }
@@ -1074,11 +1079,11 @@ label.check input { width: 22px; height: 22px; accent-color: var(--ok); flex: no
   main.wide .mb { max-width: 360px; }
 }
 /* Bestellen op een heel smal scherm: de naam mag afbreken, zodat aantal en prijs in beeld blijven. */
-.need label, .need label > span { min-width: 0; overflow-wrap: anywhere; hyphens: auto; }
+.need label, .need label > span { min-width: 0; overflow-wrap: break-word; hyphens: auto; }
 @media (max-width: 360px) { .orows .art { width: 44px; height: 33px; } }
 
 /* Schakel-account */
-.code-big { font-family: 'JetBrains Mono', monospace; font-size: 1.25rem; letter-spacing: 1px; text-align: center; padding: 12px; border: 2px dashed var(--line); border-radius: 12px; user-select: all; overflow-wrap: anywhere; }
+.code-big { font-family: 'JetBrains Mono', monospace; font-size: 1.25rem; letter-spacing: 1px; text-align: center; padding: 12px; border: 2px dashed var(--line); border-radius: 12px; user-select: all; overflow-wrap: break-word; }
 .account details.stack > summary { min-height: 44px; display: flex; align-items: center; }
 .muted { color: var(--muted); }
 .account label:not(.check) { display: flex; flex-direction: column; gap: 6px; font-weight: 600; }
@@ -1483,7 +1488,7 @@ fieldset.field-group .check { font-weight: 400; }
 .term-nav { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; align-items: end; }
 .term-step { display: flex; flex-direction: column; align-items: flex-start; gap: 6px; min-width: 0; }
 .term-step.next { align-items: flex-end; text-align: right; }
-.term-step .note { margin: 0; overflow-wrap: anywhere; }
+.term-step .note { margin: 0; overflow-wrap: break-word; }
 .term-step .btn { flex: 0 0 auto; }
 .term-chip { cursor: pointer; background: var(--surface); color: var(--brand); border-color: var(--brand); font-size: 0.8125rem; padding: 4px 10px; min-height: 32px; }
 .term-chip small { color: var(--muted); font-weight: 600; }
@@ -1687,7 +1692,7 @@ body.lesmodus .card > .goal { position: sticky; top: calc(var(--lestop-h, 100px)
 .klaar-mark .ic { width: 22px; height: 22px; margin: 0; }
 .klaar-text { min-width: 0; }
 .klaar-text h2 { margin: 0; font-size: 1.25rem; line-height: 1.15; color: inherit; }
-.klaar-text p { margin: 2px 0 0; font-size: 0.9375rem; line-height: 1.35; overflow-wrap: anywhere; }
+.klaar-text p { margin: 2px 0 0; font-size: 0.9375rem; line-height: 1.35; overflow-wrap: break-word; }
 .klaar-sum { border: 2px solid color-mix(in srgb, var(--ok) 45%, var(--line)); gap: 8px; padding: 12px 14px; }
 .klaar-sum h3 { display: flex; align-items: center; gap: 8px; margin: 0; font-size: 1rem; }
 .klaar-points { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
@@ -1701,7 +1706,7 @@ a.next-up.is-next:hover { background: color-mix(in srgb, var(--brand) 14%, var(-
 .next-up.is-next .lthumb.wide { width: 112px; height: 56px; flex: none; }
 .next-up-text { display: flex; flex-direction: column; min-width: 0; flex: 1; line-height: 1.25; }
 .next-up-text small { font: 700 0.75rem/1.2 var(--body); letter-spacing: .06em; text-transform: uppercase; color: var(--brand); }
-.next-up-text b { font-family: var(--display); font-size: 1.125rem; overflow-wrap: anywhere; }
+.next-up-text b { font-family: var(--display); font-size: 1.125rem; overflow-wrap: break-word; }
 .next-up-go, .next-up-ic { flex: none; display: grid; place-items: center; width: 36px; height: 36px; border-radius: 50%; background: var(--brand); color: var(--surface); }
 .next-up-go .ic, .next-up-ic .ic { width: 20px; height: 20px; margin: 0; }
 @media (max-width: 360px) { .next-up.is-next { gap: 10px; padding: 10px; } .next-up.is-next .lthumb.wide { width: 80px; height: 40px; } .next-up-go { width: 30px; height: 30px; } }

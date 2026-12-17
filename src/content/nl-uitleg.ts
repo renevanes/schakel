@@ -42,7 +42,7 @@ export const uitleg: Record<string, Uitleg> = {
       ['In een blokje (chip) zitten heel veel piepkleine stroomdeurtjes, die samen één taak doen.', 'De inkeping aan één kant wijst altijd naar rij 1. Zit het blokje andersom, dan kan het stukgaan. De pootjes zijn kwetsbaar: druk het recht naar beneden.'],
       ['Het emmertje (condensator) slaat een beetje stroom op en geeft die weer af. Zo kun je tijd maken, zoals in de tikker.', 'Het emmertje moet de goede kant op: de lange poot naar plus. Andersom kan het stukgaan.'],
       ['De lichtsensor (LDR) is een stroomrem die verandert met het licht. Zo kan een schakeling merken of het donker is.', 'Hij mag er in beide richtingen in.'],
-      ['De voeding duwt de stroom door je schakeling. Zonder voeding gebeurt er niets.', 'Sluit de voeding altijd als laatste aan. Gebruik nooit rechtstreeks het stopcontact.'],
+      ['De voeding duwt de stroom door je schakeling. Zonder voeding gebeurt er niets.', 'Sluit de voeding altijd als laatste aan. Gebruik nooit rechtstreeks het stopcontact. Bouw je voor het eerst? Doe het dan samen met een volwassene.'],
       ['Het meetapparaat (multimeter) laat zien wat je met je ogen niet ziet: of er spanning staat en of een draadje heel is.', 'Je hebt het niet meteen nodig. Na je eerste lampje leer je ermee meten, zodat je zelf een fout kunt vinden.'],
     ],
   },

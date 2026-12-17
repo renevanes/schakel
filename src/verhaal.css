@@ -25,7 +25,7 @@
 .vh-lamp small, .vh-switch small, .vh-valve small { font-size: 0.75rem; color: var(--muted); }
 .vh-lamp small { white-space: nowrap; }
 .vh-valve { flex: 0 1 104px; min-width: 0; display: flex; flex-direction: column; align-items: center; padding: 6px 10px; border-radius: 10px; border: 2px dashed var(--line); text-align: center; }
-.vh-valve b { font-size: 0.8125rem; overflow-wrap: anywhere; }
+.vh-valve b { font-size: 0.8125rem; overflow-wrap: break-word; }
 .vh-valve.on { border-style: solid; border-color: #f5c400; }
 
 .vh-kicker { font: 700 0.75rem var(--body); text-transform: uppercase; letter-spacing: .05em; color: var(--muted); }

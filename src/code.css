@@ -167,7 +167,7 @@ button.kp[aria-pressed="true"] { border-color: var(--hl); }
 /* De telefoon naast het bordje: de webpagina die de ESP32 maakt. */
 .phone { margin-top: .6rem; }
 .phone-screen { max-width: 15rem; border: 6px solid #22262b; border-radius: 18px; padding: .8rem .7rem; background: var(--surface); color: var(--ink); display: grid; gap: .5rem; }
-.phone-vals { display: grid; gap: .2rem; font-size: .95rem; min-height: 1.2rem; overflow-wrap: anywhere; }
+.phone-vals { display: grid; gap: .2rem; font-size: .95rem; min-height: 1.2rem; overflow-wrap: break-word; }
 .phone-vals:empty::before { content: '…'; color: var(--muted); }
 .phone-screen .row { flex-wrap: wrap; gap: .4rem; }
 .wifi-fields { display: grid; gap: .6rem; grid-template-columns: repeat(auto-fit, minmax(12rem, 1fr)); }

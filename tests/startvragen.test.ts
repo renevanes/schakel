@@ -49,6 +49,8 @@ describe('Startvragen in beeld', () => {
 
   it('toont op Start een carrousel met één vraag per dia, twee pijlen en een stil balkje voor schermlezers', () => {
     expect(html).toMatch(/<section[^>]*id="vragen"[^>]*aria-roledescription="[^"]+"/);
+    expect(html).toMatch(/<section[^>]*id="vragen" aria-label="[^"]+"/);
+    expect(html).not.toMatch(/<h2|sq-count/);
     const slides = html.match(/<div class="sq-item" role="group" aria-roledescription="[^"]+" aria-label="[^"]+">/g) ?? [];
     expect(slides).toHaveLength(START_QUESTIONS.length);
     slides.forEach((slide, i) => expect(slide).toContain('aria-label="' + (i + 1) + t(' van ') + START_QUESTIONS.length + '"'));
