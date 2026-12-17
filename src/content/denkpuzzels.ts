@@ -52,7 +52,7 @@ export const DENKPUZZELS: Record<string, Denkpuzzel> = {
   },
   'computer/4': {
     titel: ['Rondjes van een teller', 'Laps of a counter'],
-    vraag: ['Een teller van vier geheugenvakjes telt bij elke tik één verder en springt na 15 terug naar 0. Hij staat op 0 en krijgt 37 tikken. Op welk getal staat hij dan?', 'A counter of four memory cells counts one further at every tick and jumps back to 0 after 15. It is at 0 and gets 37 ticks. Which number is it on then?'],
+    vraag: ['Een teller van vier geheugenvakjes telt bij elke tik één verder en springt na 15 terug naar 0. Hij staat op 0 en krijgt 37 tikken. Op welk getal staat hij dan?', 'A counter of four memory cells counts up by one at every tick and jumps back to 0 after 15. It is at 0 and gets 37 ticks. Which number is it on then?'],
     antwoord: 5,
     hints: [['Na hoeveel tikken staat hij weer op 0?', 'After how many ticks is it back on 0?'], ['Na 16 tikken is hij één rondje rond. Hoeveel blijft er over na twee rondjes?', 'After 16 ticks it has done one lap. How many are left after two laps?']],
     uitwerking: ['Een rondje is 16 tikken. Twee rondjes zijn 32 tikken, dan staat hij weer op 0. Er blijven 37 − 32 = 5 tikken over, dus hij staat op 5.', 'One lap is 16 ticks. Two laps are 32 ticks, then it is back on 0. That leaves 37 − 32 = 5 ticks, so it is on 5.'],
@@ -69,7 +69,7 @@ export const DENKPUZZELS: Record<string, Denkpuzzel> = {
     vraag: ['Een NIET-poort (NOT) maak je uit één NEN-poort (NAND) door beide ingangen aan elkaar te knopen. Een OF-poort (OR) is een NEN-poort waarvan je eerst beide ingangen omkeert. Hoeveel NEN-poorten heb je samen nodig voor één OF-poort?', 'You make a NOT gate from one NAND gate by tying both inputs together. An OR gate is a NAND gate whose two inputs you first flip. How many NAND gates do you need together for one OR gate?'],
     antwoord: 3,
     hints: [['Elke ingang moet eerst door een NIET-poort.', 'Every input first has to go through a NOT gate.'], ['Twee NIET-poorten, en dan nog de NEN-poort zelf.', 'Two NOT gates, and then the NAND gate itself.']],
-    uitwerking: ['Twee NEN-poorten als NIET keren A en B om, en een derde NEN-poort maakt daar OF van: 3 samen. Daarom passen vier NEN-poorten in één 74HC00 · vier NEN-poorten en heb je er nog één over.', 'Two NAND gates as NOT flip A and B, and a third NAND gate turns that into OR: 3 together. That is why four NAND gates fit in one 74HC00 · four NAND gates and you still have one left.'],
+    uitwerking: ['Twee NEN-poorten als NIET keren A en B om, en een derde NEN-poort maakt daar OF van: 3 samen. Een 74HC00 · vier NEN-poorten heeft er vier, dus je houdt er nog één over.', 'Two NAND gates as NOT flip A and B, and a third NAND gate turns that into OR: 3 together. A 74HC00 · four NAND gates has four, so you still have one left.'],
   },
   'computer/7': {
     titel: ['Te groot voor acht lampjes', 'Too big for eight lights'],
@@ -80,7 +80,7 @@ export const DENKPUZZELS: Record<string, Denkpuzzel> = {
   },
   'computer/8': {
     titel: ['Een opdracht als getal', 'An instruction as a number'],
-    vraag: ['In de computer die je bouwde is een opdrachtgetal 16 keer het opdrachtnummer plus de plek. Plus heeft nummer 2. Welk opdrachtgetal betekent: tel het getal op plek 9 erbij?', 'In the computer you built an instruction number is 16 times the instruction number plus the place. Plus has number 2. Which instruction number means: add the number at place 9?'],
+    vraag: ['In de computer die je bouwde is een opdrachtgetal 16 keer het opdrachtnummer plus de plek. Plus heeft nummer 2. Welk opdrachtgetal betekent: tel het getal op plek 9 erbij?', 'In the computer you built an instruction code is 16 times the instruction number plus the place. Plus has number 2. Which instruction code means: add the number at place 9?'],
     antwoord: 41,
     hints: [['Reken eerst 16 keer 2.', 'First work out 16 times 2.'], ['Tel de plek erbij op.', 'Add the place.']],
     uitwerking: ['16 × 2 = 32 voor Plus, en 32 + 9 = 41. De computer haalt 41 op, ziet in de bovenste vier bits een 2 (Plus) en in de onderste vier een 9 (de plek).', '16 × 2 = 32 for Plus, and 32 + 9 = 41. The computer fetches 41, sees a 2 (Plus) in the top four bits and a 9 (the place) in the bottom four.'],
@@ -199,7 +199,7 @@ export const DENKPUZZELS: Record<string, Denkpuzzel> = {
     vraag: ['Het wiel van je robot heeft een omtrek van 20 centimeter: één rondje is 20 centimeter rijden. De vlag staat 2 meter verder. Hoeveel rondjes moet elk wiel draaien?', 'Your robot’s wheel has a circumference of 20 centimetres: one turn is 20 centimetres of driving. The flag is 2 metres away. How many turns does each wheel have to make?'],
     antwoord: 10, eenheid: ['rondjes', 'turns'],
     hints: [['Hoeveel centimeter is 2 meter?', 'How many centimetres is 2 metres?'], ['Deel de afstand door wat één rondje oplevert.', 'Divide the distance by what one turn gives.']],
-    uitwerking: ['2 meter is 200 centimeter, en 200 ÷ 20 = 10 rondjes. Slipt een wiel op een gladde vloer, dan komt de robot minder ver. Daarom meten echte robots ook met een sensor waar ze zijn.', '2 metres is 200 centimetres, and 200 ÷ 20 = 10 turns. If a wheel slips on a smooth floor, the robot gets less far. That is why real robots also use a sensor to measure where they are.'],
+    uitwerking: ['2 meter is 200 centimeter, en 200 ÷ 20 = 10 rondjes. Slipt een wiel op een gladde vloer, dan komt de robot minder ver. Daarom meten echte robots ook met een sensor waar ze zijn.', '2 metres is 200 centimetres, and 200 ÷ 20 = 10 turns. If a wheel slips on a smooth floor, the robot does not get as far. That is why real robots also use a sensor to measure where they are.'],
   },
   'robots/bochten': {
     titel: ['Een hoek van een vierkant', 'A corner of a square'],
@@ -227,14 +227,14 @@ export const DENKPUZZELS: Record<string, Denkpuzzel> = {
     vraag: ['Een doolhof heeft vier splitsingen na elkaar. Op elke splitsing kun je links of rechts. Hoeveel verschillende routes zijn er van begin tot eind?', 'A maze has four forks one after another. At each fork you can go left or right. How many different routes are there from start to end?'],
     antwoord: 16, eenheid: ['routes', 'routes'],
     hints: [['Na één splitsing zijn er 2 routes.', 'After one fork there are 2 routes.'], ['Elke splitsing verdubbelt het aantal routes.', 'Every fork doubles the number of routes.']],
-    uitwerking: ['2 × 2 × 2 × 2 = 16 routes. Een robot die ze allemaal probeert, is traag. Met de regel houd je rechterhand tegen de muur vindt hij de uitgang zonder alle routes te proberen.', '2 × 2 × 2 × 2 = 16 routes. A robot that tries them all is slow. With the rule keep your right hand on the wall it finds the exit without trying every route.'],
+    uitwerking: ['2 × 2 × 2 × 2 = 16 routes. Een robot die ze allemaal probeert, is traag. Met de regel ‘houd je rechterhand tegen de muur’ vindt hij de uitgang zonder alle routes te proberen.', '2 × 2 × 2 × 2 = 16 routes. A robot that tries them all is slow. With the rule ‘keep your right hand on the wall’, it finds the exit without trying every route.'],
   },
   'robots/eindproject': {
     titel: ['Een pakje bezorgen', 'Delivering a parcel'],
     vraag: ['Je robot rijdt 20 centimeter per seconde. Het adres is 3 meter verder. Daar stopt hij 5 seconden om het pakje af te geven, en dan rijdt hij terug. Hoeveel seconden is hij onderweg?', 'Your robot drives 20 centimetres per second. The address is 3 metres away. There it stops for 5 seconds to hand over the parcel, and then it drives back. How many seconds is it out?'],
     antwoord: 35, eenheid: ['seconden', 'seconds'],
     hints: [['Hoe lang doet hij over 3 meter?', 'How long does it take for 3 metres?'], ['300 ÷ 20 heen, hetzelfde terug, plus het stoppen.', '300 ÷ 20 there, the same back, plus the stop.']],
-    uitwerking: ['Heen duurt 300 ÷ 20 = 15 seconden, terug ook 15, en het stoppen 5. Samen 15 + 5 + 15 = 35 seconden.', 'There takes 300 ÷ 20 = 15 seconds, back also 15, and the stop 5. Together 15 + 5 + 15 = 35 seconds.'],
+    uitwerking: ['Heen duurt 300 ÷ 20 = 15 seconden, terug ook 15, en het stoppen 5. Samen 15 + 5 + 15 = 35 seconden.', 'The way there takes 300 ÷ 20 = 15 seconds, the way back also 15, and the stop 5. Together 15 + 5 + 15 = 35 seconds.'],
   },
 
   /* ---------- Sensoren en slim huis ---------- */
@@ -256,7 +256,7 @@ export const DENKPUZZELS: Record<string, Denkpuzzel> = {
     titel: ['Wanneer krijgt de plant water?', 'When does the plant get water?'],
     vraag: ['Een pomp gaat aan als de grond onder 30 procent vocht komt, en pompt tot 50 procent. Daarna droogt de grond 2 procent per dag op. Hoeveel dagen zitten er tussen twee keer water geven?', 'A pump turns on when the soil drops below 30 percent moisture, and pumps up to 50 percent. After that the soil dries 2 percent per day. How many days are there between two waterings?'],
     antwoord: 10, eenheid: ['dagen', 'days'],
-    hints: [['Hoeveel procent moet de grond opdrogen voor de pomp weer aangaat?', 'How many percent must the soil dry before the pump turns on again?'], ['Van 50 naar 30, met 2 per dag.', 'From 50 to 30, at 2 per day.']],
+    hints: [['Hoeveel procent moet de grond opdrogen voor de pomp weer aangaat?', 'By how many percent must the soil dry out before the pump turns on again?'], ['Van 50 naar 30, met 2 per dag.', 'From 50 to 30, at 2 per day.']],
     uitwerking: ['Van 50 naar 30 procent is 20 procent, en met 2 per dag duurt dat 20 ÷ 2 = 10 dagen. Met twee grenzen in plaats van één gaat de pomp niet steeds even aan en uit.', 'From 50 to 30 percent is 20 percent, and at 2 per day that takes 20 ÷ 2 = 10 days. With two limits instead of one the pump does not keep switching on and off.'],
   },
   'sensoren/alarm': {
@@ -287,7 +287,7 @@ export const DENKPUZZELS: Record<string, Denkpuzzel> = {
     vraag: ['Je Pico meet licht als een getal van 0 tot 65535. Het nachtlampje gaat aan onder 20000. Je meet 30000, 18000, 25000, 9000 en 21000. Bij hoeveel metingen brandt het lampje?', 'Your Pico measures light as a number from 0 to 65535. The night light turns on below 20000. You measure 30000, 18000, 25000, 9000 and 21000. In how many readings is the light on?'],
     antwoord: 2, eenheid: ['metingen', 'readings'],
     hints: [['Kijk bij elke meting of hij onder 20000 ligt.', 'Check for each reading whether it is below 20000.'], ['21000 is net te veel.', '21000 is just too much.']],
-    uitwerking: ['Alleen 18000 en 9000 liggen onder 20000: 2 metingen. Het grote getal komt doordat de Pico 16 bits gebruikt: 2 tot de macht 16 is 65536 stappen tussen helemaal donker en helemaal licht.', 'Only 18000 and 9000 are below 20000: 2 readings. The big number comes from the Pico using 16 bits: 2 to the power 16 is 65536 steps between fully dark and fully light.'],
+    uitwerking: ['Alleen 18000 en 9000 liggen onder 20000: 2 metingen. Het grote getal komt doordat MicroPython de meting in 16 bits geeft: 2 tot de macht 16 is 65536 tussen helemaal donker en helemaal licht.', 'Only 18000 and 9000 are below 20000: 2 readings. The big number comes from MicroPython giving the reading in 16 bits: 2 to the power 16 is 65536 between fully dark and fully light.'],
   },
 
   /* ---------- ESP32 ---------- */
@@ -303,14 +303,14 @@ export const DENKPUZZELS: Record<string, Denkpuzzel> = {
     vraag: ['Je ESP32 meet elke 10 seconden het licht en bewaart elke meting in 20 bytes. Hoeveel bytes zijn dat in een uur?', 'Your ESP32 measures the light every 10 seconds and stores each reading in 20 bytes. How many bytes is that in an hour?'],
     antwoord: 7200, eenheid: ['bytes', 'bytes'],
     hints: [['Hoeveel metingen zijn er in een uur?', 'How many readings are there in an hour?'], ['Een uur is 3600 seconden.', 'An hour is 3600 seconds.']],
-    uitwerking: ['3600 ÷ 10 = 360 metingen, keer 20 bytes is 7200 bytes per uur. Op een dag is dat ruim 170 kilobyte. Licht verandert langzaam, dus eens per minuut meten is vaak genoeg en scheelt zes keer zoveel.', '3600 ÷ 10 = 360 readings, times 20 bytes is 7200 bytes per hour. In a day that is over 170 kilobytes. Light changes slowly, so measuring once a minute is often enough and saves six times as much.'],
+    uitwerking: ['3600 ÷ 10 = 360 metingen, keer 20 bytes is 7200 bytes per uur. Op een dag is dat ruim 170 kilobyte. Licht verandert langzaam, dus eens per minuut meten is vaak genoeg en kost zes keer zo weinig ruimte.', '3600 ÷ 10 = 360 readings, times 20 bytes is 7200 bytes per hour. In a day that is over 170 kilobytes. Light changes slowly, so measuring once a minute is often enough and needs only a sixth of the space.'],
   },
   'esp32/slimhuis': {
     titel: ['Hoe druk is je wifi?', 'How busy is your wifi?'],
     vraag: ['Je telefoon vraagt elke 2 seconden de stand van het lampje op bij de ESP32. Een vraag en een antwoord zijn samen 500 bytes, en een kilobyte is 1000 bytes. Hoeveel kilobyte gaat er in een minuut over je wifi?', 'Your phone asks the ESP32 for the state of the light every 2 seconds. A question and an answer are 500 bytes together, and a kilobyte is 1000 bytes. How many kilobytes cross your wifi in a minute?'],
     antwoord: 15, eenheid: ['kilobyte', 'kilobytes'],
     hints: [['Hoeveel keer vraagt de telefoon in een minuut?', 'How many times does the phone ask in a minute?'], ['60 ÷ 2 vragen, elk 500 bytes.', '60 ÷ 2 questions, each 500 bytes.']],
-    uitwerking: ['In een minuut vraagt de telefoon 60 ÷ 2 = 30 keer. 30 × 500 = 15000 bytes, dat is 15 kilobyte. Weinig voor je wifi, maar wel 30 keer per minuut werk voor een klein bordje.', 'In a minute the phone asks 60 ÷ 2 = 30 times. 30 × 500 = 15000 bytes, which is 15 kilobytes. Little for your wifi, but still 30 jobs a minute for a small board.'],
+    uitwerking: ['In een minuut vraagt de telefoon 60 ÷ 2 = 30 keer. 30 × 500 = 15000 bytes, dat is 15 kilobyte. Weinig voor je wifi, maar wel 30 keer per minuut werk voor een klein bordje.', 'In a minute the phone asks 60 ÷ 2 = 30 times. 30 × 500 = 15000 bytes, which is 15 kilobytes. Not much for your wifi, but still 30 jobs a minute for a small board.'],
   },
 
   /* ---------- Hoe AI werkt ---------- */
@@ -360,7 +360,7 @@ export const DENKPUZZELS: Record<string, Denkpuzzel> = {
     titel: ['Waar zitten de verzonnen antwoorden?', 'Where are the made-up answers?'],
     vraag: ['Een chatbot beantwoordt 20 vragen, en 3 antwoorden zijn verzonnen. Bij 15 antwoorden staat een bron, en daarvan is er 1 verzonnen. Hoeveel verzonnen antwoorden zitten bij de antwoorden zonder bron?', 'A chatbot answers 20 questions, and 3 answers are made up. 15 answers come with a source, and 1 of those is made up. How many made-up answers are among the answers without a source?'],
     antwoord: 2, eenheid: ['antwoorden', 'answers'],
-    hints: [['Hoeveel antwoorden hebben geen bron?', 'How many answers have no source?'], ['Van de 3 verzonnen zit er 1 bij de bronnen.', 'Of the 3 made-up ones, 1 is with the sources.']],
+    hints: [['Hoeveel antwoorden hebben geen bron?', 'How many answers have no source?'], ['Van de 3 verzonnen zit er 1 bij de bronnen.', 'Of the 3 made-up ones, 1 is among the answers with a source.']],
     uitwerking: ['3 − 1 = 2 verzonnen antwoorden zitten bij de 5 zonder bron. Dat is 2 op de 5, veel meer dan 1 op de 15 met bron. Een bron helpt, maar kijk die bron dan ook echt na: ook daar zat er één fout.', '3 − 1 = 2 made-up answers are among the 5 without a source. That is 2 in 5, far more than 1 in 15 with a source. A source helps, but then really check that source: one was wrong there too.'],
   },
   'ai/10-8': {
@@ -375,7 +375,7 @@ export const DENKPUZZELS: Record<string, Denkpuzzel> = {
     vraag: ['Je toetst je herkenner met 20 katten en 20 honden die hij nooit zag. Hij herkent 18 katten en 14 honden goed. Hoeveel procent goed is dat samen?', 'You test your recogniser with 20 cats and 20 dogs it never saw. It gets 18 cats and 14 dogs right. What percentage is right together?'],
     antwoord: 80, eenheid: ['procent', 'percent'],
     hints: [['Hoeveel goed van de 40?', 'How many right out of 40?'], ['Deel het aantal goed door 40 en keer 100.', 'Divide the number right by 40 and multiply by 100.']],
-    uitwerking: ['18 + 14 = 32 goed van de 40, en 32 ÷ 40 = 0,8: 80 procent. Kijk ook per soort: katten 90 procent, honden 70 procent. Meer en duidelijkere hondenfoto’s oefenen helpt dus het meest.', '18 + 14 = 32 right out of 40, and 32 ÷ 40 = 0.8: 80 percent. Look per kind as well: cats 90 percent, dogs 70 percent. So practising with more and clearer dog photos helps most.'],
+    uitwerking: ['18 + 14 = 32 goed van de 40, en 32 ÷ 40 = 0,8: 80 procent. Kijk ook per soort: katten 90 procent, honden 70 procent. Oefenen met meer en duidelijkere hondenfoto’s helpt dus het meest.', '18 + 14 = 32 right out of 40, and 32 ÷ 40 = 0.8: 80 percent. Look per kind as well: cats 90 percent, dogs 70 percent. So practising with more and clearer dog photos helps most.'],
   },
 
   /* ---------- Pc samenstellen ---------- */
@@ -421,7 +421,7 @@ export const DENKPUZZELS: Record<string, Denkpuzzel> = {
     vraag: ['Licht in glasvezel gaat 200 kilometer per milliseconde. De zeekabel van Nederland naar Amerika is 6000 kilometer lang. Hoeveel milliseconden is een berichtje onderweg?', 'Light in fibre travels 200 kilometres per millisecond. The sea cable from Europe to America is 6000 kilometres long. How many milliseconds is a message on its way?'],
     antwoord: 30, eenheid: ['milliseconden', 'milliseconds'],
     hints: [['Deel de afstand door de snelheid.', 'Divide the distance by the speed.'], ['6000 gedeeld door 200.', '6000 divided by 200.']],
-    uitwerking: ['6000 ÷ 200 = 30 milliseconden. Heen en terug is al 60, en dat is de snelste mogelijke weg. Daarom staan websites vaak een kopie dicht bij jou.', '6000 ÷ 200 = 30 milliseconds. There and back is already 60, and that is the fastest possible way. That is why websites often keep a copy close to you.'],
+    uitwerking: ['6000 ÷ 200 = 30 milliseconden. Heen en terug is al 60, en dat is de snelste mogelijke weg. Daarom zetten websites vaak een kopie dicht bij jou.', '6000 ÷ 200 = 30 milliseconds. There and back is already 60, and that is the fastest possible way. That is why websites often keep a copy close to you.'],
   },
   'netwerk/13-5': {
     titel: ['Drie negens', 'Three nines'],
@@ -435,7 +435,7 @@ export const DENKPUZZELS: Record<string, Denkpuzzel> = {
     vraag: ['Na elke foute inlogpoging wacht een server twee keer zo lang: eerst 1 seconde, dan 2, dan 4, enzovoort. Hoeveel seconden moet een rader samen wachten na 8 foute pogingen?', 'After every wrong login attempt a server waits twice as long: first 1 second, then 2, then 4, and so on. How many seconds does a guesser have to wait in total after 8 wrong attempts?'],
     antwoord: 255, eenheid: ['seconden', 'seconds'],
     hints: [['Schrijf de acht wachttijden op.', 'Write out the eight waiting times.'], ['1 + 2 + 4 + 8 + 16 + 32 + 64 + 128.', '1 + 2 + 4 + 8 + 16 + 32 + 64 + 128.']],
-    uitwerking: ['1 + 2 + 4 + 8 + 16 + 32 + 64 + 128 = 255 seconden, net geen 4,5 minuut. Dat is één minder dan de volgende wachttijd van 256. Iemand die zich één keer vertypt, merkt er niets van; een rader komt niet vooruit.', '1 + 2 + 4 + 8 + 16 + 32 + 64 + 128 = 255 seconds, just under 4.5 minutes. That is one less than the next wait of 256. Someone who mistypes once notices nothing; a guesser gets nowhere.'],
+    uitwerking: ['1 + 2 + 4 + 8 + 16 + 32 + 64 + 128 = 255 seconden, ruim 4 minuten. Dat is één minder dan de volgende wachttijd van 256. Iemand die zich één keer vertypt, merkt er niets van; een rader komt niet vooruit.', '1 + 2 + 4 + 8 + 16 + 32 + 64 + 128 = 255 seconds, just over 4 minutes. That is one less than the next wait of 256. Someone who mistypes once notices nothing; a guesser gets nowhere.'],
   },
 
   /* ---------- Hoe apparaten werken ---------- */

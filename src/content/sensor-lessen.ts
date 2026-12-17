@@ -123,7 +123,7 @@ export const SENSOR_LESSONS: CodeLessonDef[] = [
     slug: 'slagboom', chapter: 'schakelen', kit: KIT_SERVO, inputs: ['A', 'B'],
     title: ['De slagboom', 'The barrier'],
     goal: ['Laat een servo een slagboom openen met knop A en sluiten met knop B.', 'Make a servo open a barrier with button A and close it with button B.'],
-    what: ['Een servo is een motortje dat naar een hoek draait en daar blijft staan, van 0 tot 180 graden. Plak er een ijsstokje op en je hebt een slagboom.', 'A servo is a little motor that turns to an angle and stays there, from 0 to 180 degrees. Stick a lolly stick on it and you have a barrier.'],
+    what: ['Een servo is een motortje dat naar een hoek draait en daar blijft staan, van 0 tot 180 graden. Plak er een ijsstokje op en je hebt een slagboom. Een SG90 is gemaakt voor 4,8 tot 6 volt; op de 3 volt van de micro:bit tilt hij een licht ijsstokje meestal wel op. Trilt hij of blijft hij hangen, geef hem dan stroom uit drie AA-batterijen en verbind hun min met de min van de micro:bit.', 'A servo is a little motor that turns to an angle and stays there, from 0 to 180 degrees. Stick a lolly stick on it and you have a barrier. An SG90 is made for 4.8 to 6 volts; on the 3 volts of the micro:bit it can usually lift a light lolly stick. If it shakes or gets stuck, power it from three AA batteries and connect their minus to the minus of the micro:bit.'],
     learn: ['Een servo krijg je naar een precieze hoek met één blok.', 'You get a servo to an exact angle with one block.'],
     steps: [
       { text: ['Zet in Bij start: Draai servo op aansluiting 2 naar 0 graden.', 'Put in On start: Turn servo on pin 2 to 0 degrees.'], why: ['Bij het begin is de slagboom dicht.', 'At the start the barrier is closed.'] },
