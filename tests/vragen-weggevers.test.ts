@@ -20,9 +20,6 @@ export function verraadt(opts: readonly string[], a: number): boolean {
   return len[a] >= 1.3 * fout && len[a] - fout >= 5;
 }
 
-/** Paden waarvan de kijkvragen nog herschreven worden. Haal een pad weg zodra het klaar is. */
-const NOG_TE_DOEN = new Set(['netwerk', 'ai', 'computer', 'programmeren', 'samenstellen', 'robots', 'sensoren', 'pico', 'esp32']);
-
 type Fout = { pad: string; waar: string };
 function weggevers(): Fout[] {
   const out: Fout[] = [];
@@ -42,12 +39,7 @@ function weggevers(): Fout[] {
 }
 
 test('het goede antwoord is niet duidelijk het langste', () => {
-  expect(weggevers().filter((f) => !NOG_TE_DOEN.has(f.pad)).map((f) => f.pad + ' · ' + f.waar)).toEqual([]);
-});
-
-test('elk pad in NOG_TE_DOEN heeft nog werk', () => {
-  const open = new Set(weggevers().map((f) => f.pad));
-  expect([...NOG_TE_DOEN].filter((p) => !open.has(p))).toEqual([]);
+  expect(weggevers().map((f) => f.pad + ' · ' + f.waar)).toEqual([]);
 });
 
 test('de regel vangt het voorbeeld uit het plan, maar niet korte getallen', () => {
