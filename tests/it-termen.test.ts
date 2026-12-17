@@ -35,7 +35,6 @@ const NOG_TE_DOEN = new Set([
   'internet', 'website', 'webpagina', 'browser', 'webadres', 'URL', 'domeinnaam', 'account', 'inloggen', 'downloaden', 'uploaden', 'e-mail', 'sociale media', 'melding', 'zoekmachine',
   'wachtwoord', 'wachtwoordkluis', 'tweestapsverificatie', 'phishing', 'versleutelen', 'encryptie', 'update', 'reservekopie', 'back-up', 'gijzelsoftware', 'ransomware', 'firewall', 'malware', 'virus', 'hacker', 'privacy', 'persoonsgegevens', 'datalek', 'certificaat', 'hash', 'digitale handtekening', 'social engineering', 'brute force', 'captcha',
   'RFID',
-  'neuraal netwerk', 'neuron', 'chatbot', 'taalmodel', 'LLM', 'training', 'machinaal leren', 'machine learning', 'diep leren', 'vooroordeel', 'spraakherkenning', 'spraakassistent', 'generatieve AI', 'gezichtsherkenning', 'robot',
   'cloud', 'datacenter', 'synchroniseren', 'CDN',
   'programmeertaal', 'Python', 'Scratch', 'variabele', 'functie', 'bug', 'debuggen', 'versiebeheer', 'compileren', 'recursie', 'bibliotheek', 'JavaScript',
   'database', 'spreadsheet', 'Unicode', 'emoji', 'grafiek', 'gemiddelde', 'zip',
@@ -74,7 +73,7 @@ describe('woorden met twee betekenissen', () => {
     }
   });
   it('maakt gewone woordgroepen niet aantikbaar', () => {
-    expect(found('Een taalmodel kiest op basis van wat het las. Koppel alle vier de lampjes. Een bal stuitert. Dezelfde klant komt terug.')).toEqual([]);
+    expect(found('Het model kiest op basis van wat het las. Koppel alle vier de lampjes. Een bal stuitert. Dezelfde klant komt terug.')).toEqual([]);
     expect(found('Fetch an instruction and carry it out. Wait a bit longer. Zipping packs without loss. Pylons carry it far. A guitar string vibrates. Every key has a value.', 'en')).toEqual([]);
     expect(found('Een bit is 0 of 1. Schrijf 0 en onthoud de carry.')).toEqual(['bit', 'carry']);
     expect(found('1 + 1 = 10: write 0 and carry 1.', 'en')).toEqual(['carry']);
