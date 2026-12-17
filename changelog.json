@@ -1,5 +1,12 @@
 [
   {
+    "version": "0.282",
+    "date": "2026-12-17",
+    "changes": [
+      "Start en Lessen openen sneller: de tekeningen van de lessen (ruim 400 kB) laden pas als een padpagina of les ze nodig heeft."
+    ]
+  },
+  {
     "version": "0.281",
     "date": "2026-12-17",
     "changes": [
