@@ -28,7 +28,7 @@ describe('vaste lesbalk', () => {
     const calls = readdirSync('src').filter((f) => f.endsWith('.ts')).flatMap((f) => [...src(f).matchAll(/lessonTop\(([^\n]*)/g)].map((m) => f + ': ' + m[1]))
       .filter((c) => !c.startsWith('lesson-kind.ts'));
     expect(calls.length).toBeGreaterThan(2);
-    for (const c of calls) expect(c, c).toMatch(/, levelSwitch\(level\)(, titelTip\(plek\))?\)/);
+    for (const c of calls) expect(c, c).toMatch(/, levelSwitch\(level\)\)/);
   });
   it('het niveauknopje is een trapje, geen Aa (leest als lettergrootte, Rene 14 dec)', () => {
     expect(src('levels.ts')).toContain('levelBars(l)');

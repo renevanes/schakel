@@ -54,7 +54,7 @@ import { renderGame } from './games';
 import { renderExercises } from './exercises';
 import { leaveProefbord, onProefbord, renderProefbord, VARIANTS, type BoardSession } from './proefbord';
 import { kijkLesson, pathOfLesson } from './paths';
-import { kruimelpad, lesPlek, titelTip, viaBalk } from './les-plek';
+import { lesPlek, plekKop } from './les-plek';
 import { renderRoute } from './route-page';
 import { alsoInNote } from './komt-ook-voor';
 import { markViewed, plekEinde, questionCounts, viewSummary } from './lesson-progress';
@@ -356,7 +356,7 @@ function renderLesson(id: number, work?: 'real' | 'digital'): void {
 
   document.body.classList.add('lesmodus');
   view.innerHTML =
-    lessonTop(plek.sluit, L.title, '', levelSwitch(level), titelTip(plek)) + viaBalk(plek.via) +
+    lessonTop(plek.sluit, L.title, '', levelSwitch(level)) +
     '<div id="lesson-modes" class="stack"></div>' +
     '<div class="les-body">' + (built ? '<div class="stage" id="stage" hidden><div class="views"><button type="button" data-view="top">' + icon('grid') + t('Van boven') + '</button><button type="button" data-view="all">' + icon('cube') + t('Hele bord') + '</button></div><span class="hint">' + t('Sleep om te draaien') + '</span></div>' : '') +
     '<section id="card" class="stack"></section></div>';
@@ -377,7 +377,7 @@ function renderLesson(id: number, work?: 'real' | 'digital'): void {
           title: L.title, goal: L.goal, learn: L.intro.learn,
           description: computer ? L.intro.cover ?? coverDescription(L.goal, L.intro.learn, L.intro.what, L.intro.happens) : L.intro.cover,
           facts: computer ? metaBadges(L, true, 'essentials') : undefined, showSteps: computer,
-          plek: kruimelpad(plek.thuis), pills: (L.own ? '<span class="pill own">' + t('Je bouwt hier zelf wat er in een chip zit') + '</span>' : '') + (store.done[L.slug] ? '<span class="pill ok">' + t('Klaar') + '</span>' : '') + levelPill(level),
+          plek: plekKop(plek), pills: (L.own ? '<span class="pill own">' + t('Je bouwt hier zelf wat er in een chip zit') + '</span>' : '') + (store.done[L.slug] ? '<span class="pill ok">' + t('Klaar') + '</span>' : '') + levelPill(level),
           technical: level === 'ontdekker' ? '' : '<p class="tech-name">' + L.tech + '</p>',
           media: hero,
           options: (computer ? '' : metaBadges(L, true)) + newChipNote(L) + routeTermsNote(L.slug) + alsoInNote(L.slug) + priorKnowledge(L) + buildChoice(L) +
@@ -458,7 +458,7 @@ function renderLesson(id: number, work?: 'real' | 'digital'): void {
         const chapter = C.chapters.find((c) => c.id === L.chapter)!, inChapter = C.lessons.filter((l) => l.chapter === L.chapter);
         const nextRow = '<div class="row"><button class="btn" type="button" ' + (moreExtra ? 'data-screen="klaar"' : 'data-go="-1"') + '>' + icon('back') + t('Terug') + '</button><button class="btn primary" type="button" data-go="next">' + (after ? icon('next') + t('Volgende les') : icon('back') + plek.eindKnop) + '</button></div>';
         /* Klaar is een eigen afsluitscherm met Dit weet je nu; de extra's staan op een eigen scherm Meer bij deze les (keuzes Rene, 15 dec 2026). */
-        if (!moreExtra) return lessonReward + klaarScreen(L.slug, L.title, L.intro.learn, 0, true, kruimelpad(plek.thuis, false)) + plekEinde(plek) +
+        if (!moreExtra) return lessonReward + klaarScreen(L.slug, L.title, L.intro.learn, 0, true, plekKop(plek, false)) + plekEinde(plek) +
           (inChapter.every((l) => store.done[l.slug]) ? '<div class="card stack safe"><h3>' + t('Hoofdstuk ') + chapter.title + t(' is klaar') + '</h3><p>' + t('Je hebt alle ') + inChapter.length + t(' lessen van dit hoofdstuk gedaan. Bij ') + '<a href="#voortgang">' + t('Mijn voortgang') + '</a>' + t(' zie je wat je al kunt.') + '</p></div>' : '') +
           reviewSlot() +
           '<div class="card stack klaar-more"><p class="note">' + t('Een uitdaging, oefenvragen, het proefbord en hoe het echt werkt.') + '</p><div class="row"><button class="btn" type="button" data-screen="meer">' + icon('star') + t('Meer bij deze les') + '</button></div></div>' + nextRow;

@@ -11,7 +11,6 @@ import { chapterOf, homeOf, isExtra, nextInPath, routeItems, routeMaat, type Pat
 import { questionByKey, questionSeries } from './question-series';
 import { lessonHref, readLessonAddress } from './lesson-links';
 import { icon } from './icons';
-import { tipAttrs } from './tips';
 import { lang, t } from './i18n';
 
 export interface Thuis { pad: PathDef; hoofdstuk: string; extra: boolean; padHref: string; href: string; n: number; van: number }
@@ -130,9 +129,7 @@ export function viaBalk(via: Via | undefined): string {
     '<span><b>' + VIA_NAAM[via.soort]() + '</b> ' + via.titel + (via.n ? ' · ' + lesNr(via.n, via.van!) : '') + '</span></div>';
 }
 
-/** Het uitlegvakje op de titel in de lesbalk: tik erop en je ziet waar de les staat, ook midden in de les. */
-export function titelTip(plek: LesPlek): string {
-  if (!plek.thuis) return '';
-  const body = kruimelTekst(plek.thuis) + ' · ' + lesNr(plek.thuis.n, plek.thuis.van) + (plek.via ? '. ' + VIA_NAAM[plek.via.soort]() + ': ' + plek.via.titel : '');
-  return tipAttrs(t('Deze les staat in'), body);
+/** Waar de les staat en de weg terug: alleen op het voorblad en het eindscherm, niet op de kaarten tijdens de les (Rene, 17 dec 2026). */
+export function plekKop(plek: LesPlek, nummer = true): string {
+  return viaBalk(plek.via) + (plek.thuis ? kruimelpad(plek.thuis, nummer) : '');
 }

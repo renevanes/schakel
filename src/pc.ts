@@ -1,6 +1,6 @@
 import { coverDescription } from './computer-cover';
 import { kijkEstimate, kijkOf, pathOf } from './paths';
-import { kruimelpad, lesPlek, titelTip, viaBalk } from './les-plek';
+import { lesPlek, plekKop } from './les-plek';
 import { jumpToLessonItem, readLessonAddress, stepIndex, stepKey, useLessonLinks } from './lesson-links';
 import { artTeaser, mountArtTeaser } from './lesson-teaser';
 /**
@@ -293,7 +293,7 @@ export function renderKijkLesson(set: KijkSet, slug: string): void {
   const cardText = (c: PcLesson['cards'][number]): string => w(level === 'maker' ? c.levels?.maker ?? c.levels?.bouwer ?? c.p : level === 'bouwer' ? c.levels?.bouwer ?? c.p : c.p);
   document.body.classList.add('lesmodus');
   view.classList.add('les');
-  view.innerHTML = lessonTop(home, w(L.title), '', levelSwitch(level), titelTip(plek)) + viaBalk(plek.via) + '<section id="card" class="stack pc-lesson"></section><div class="row code-nav"></div>';
+  view.innerHTML = lessonTop(home, w(L.title), '', levelSwitch(level)) + '<section id="card" class="stack pc-lesson"></section><div class="row code-nav"></div>';
   const card = $('#card'), navRow = $('.code-nav');
 
   const paceCard = () => paceChoice(pace(), t('Meteen naar de vragen'));
@@ -309,7 +309,7 @@ export function renderKijkLesson(set: KijkSet, slug: string): void {
         const media = (extraLink ? '' : special) || lessonArt(L.slug, 0);
         return lessonCover({
           title: w(L.title), goal: w(L.goal), learn: w(L.learn),
-          plek: kruimelpad(plek.thuis), pills: (store.done[L.slug] ? '<span class="pill ok">' + t('Klaar') + '</span>' : '') + (leveled ? levelPill(level) : ''),
+          plek: plekKop(plek), pills: (store.done[L.slug] ? '<span class="pill ok">' + t('Klaar') + '</span>' : '') + (leveled ? levelPill(level) : ''),
           media: media ? artTeaser(media, computer) : '',
           facts: facts(), showSteps: computer, options: (routeTermsNote(L.slug) + alsoInNote(L.slug)) || undefined,
           description: computer ? coverDescription(w(L.goal), w(L.learn), L.cards[0] && w(L.cards[0].p), w(L.widget.p)) : undefined,
@@ -346,7 +346,7 @@ export function renderKijkLesson(set: KijkSet, slug: string): void {
         const award = finish();
         if (open) markLooked(L.slug, questionsLeft());
         /* Het eigen afsluitscherm: groene kop en Dit weet je nu, ook als er nog vragen open staan (keuze Rene, 15 dec 2026). */
-        return '<div data-question-finish>' + award + '</div>' + klaarScreen(L.slug, w(L.title), w(L.learn), open ? questionsLeft() : 0, true, kruimelpad(plek.thuis, false)) +
+        return '<div data-question-finish>' + award + '</div>' + klaarScreen(L.slug, w(L.title), w(L.learn), open ? questionsLeft() : 0, true, plekKop(plek, false)) +
           plekEinde(plek) + reviewSlot() + bouwCard() + builtCard() +
           (plek.via || set.lessons[set.lessons.indexOf(L) + 1] ? '' : '<div class="card stack"><p>' + set.end + '</p></div>');
       }
