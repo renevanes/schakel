@@ -18,12 +18,8 @@ const files: string[] = [];
   }
 })('src');
 
-/* Lijsten die bewust een opsomming zijn: leerdoelen uit het onderwijs. */
-const LIJSTBESTANDEN = /lesdoelen\.ts$/;
-
 const zinnen: [string, string][] = [];
 for (const f of files) {
-  if (LIJSTBESTANDEN.test(f)) continue;
   for (const m of readFileSync(f, 'utf8').matchAll(/'((?:[^'\\\n]|\\.)*)'|"((?:[^"\\\n]|\\.)*)"/g)) {
     const s = (m[1] ?? m[2]).replace(/<[^>]+>/g, ' ').replace(/\[\[([^|\]]+)\|[^\]]+\]\]/g, '$1');
     if (s.length < 12 || !/ [a-zë]/.test(s)) continue;

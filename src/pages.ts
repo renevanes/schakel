@@ -97,8 +97,8 @@ export function renderHome(): void {
       </figure></div></section>` +
     monthCard('start') +
     '<section class="grid2">' +
-      '<div class="card stack"><h2>' + btnIcon('user') + t('Voor ouders en leraren') + '</h2><ul class="plain ticks"><li>' + t('Je kind kan als gast beginnen. Voortgang blijft op dit toestel.') + '</li><li>' + t('Met een groep volg je samen de voortgang, zonder accounts.') + '</li><li>' + t('Per kerndoel digitale geletterdheid zie je welk pad erbij past.') + '</li></ul>' +
-        '<div class="row"><a class="btn" href="#groep">' + btnIcon('user') + t('Start een groep') + '</a><a class="btn" href="#lesdoelen">' + btnIcon('check') + t('Lesdoelen') + '</a><a class="btn" href="#over">' + btnIcon('info') + t('Over Schakel') + '</a></div></div>' +
+      '<div class="card stack"><h2>' + btnIcon('user') + t('Voor ouders en begeleiders') + '</h2><ul class="plain ticks"><li>' + t('Je kind kan als gast beginnen. Voortgang blijft op dit toestel.') + '</li><li>' + t('Met een groep volg je samen de voortgang, zonder accounts.') + '</li></ul>' +
+        '<div class="row"><a class="btn" href="#groep">' + btnIcon('user') + t('Start een groep') + '</a><a class="btn" href="#over">' + btnIcon('info') + t('Over Schakel') + '</a></div></div>' +
       '<div class="card stack"><h2>' + btnIcon('cart') + t('Wat heb je nodig?') + '</h2><p>' + t('Je kunt meteen beginnen op je scherm. Bij Bestellen zie je per bouwles wat je nodig hebt en wat het kost.') + '</p><p class="note">' + t('Gebruik alleen batterijen of een USB-voeding van 5 volt. Nooit het stopcontact. Ben je jonger dan 12? Bouw dan samen met een volwassene.') + '</p>' +
         '<div class="row"><a class="btn" href="#bestellen">' + btnIcon('cart') + t('Bekijk de spullen') + '</a></div></div></section>';
   enableConceptZoom(view);
@@ -852,13 +852,12 @@ export function renderMore(): void {
     '</ul><h2 class="more-head">' + t('Zelf maken en samen doen') + '</h2><ul class="tiles">' +
     item('#proefbord', t('Proefbord'), t('Bouw zelf een schakeling op je scherm, met opdrachten'), 'bouwen') +
     item('#samen', t('Samen maken'), t('Uitdagingen, een galerij en je eigen programma delen met een link of QR-code'), 'profiel') +
-    item('#groep', t('Groepen'), t('Voor een klas of club: volg samen de voortgang, zonder accounts'), 'voortgang') +
+    item('#groep', t('Groepen'), t('Voor een club of gezin: volg samen de voortgang, zonder accounts'), 'voortgang') +
     reactionsTile(item) +
     '</ul><h2 class="more-head">' + t('Hulp en informatie') + '</h2><ul class="tiles">' +
     '<li><button type="button" class="help-tile" data-lesson-help aria-haspopup="dialog" aria-controls="buddy">' + uiIcon('begrippen') +
     '<span><b>' + t('Leshulp') + '</b><small>' + t('Tips als je vastloopt bij een les') + '</small></span></button></li>' +
     item('#nieuw', t('Wat is er nieuw'), t('Versie ') + VERSION + t(' en alle eerdere wijzigingen'), 'nieuw') +
-    item('#lesdoelen', t('Lesdoelen'), t('Welke kerndoelen digitale geletterdheid je met Schakel oefent'), 'leren') +
     item('#over', t('Over Schakel'), t('Voor wie het is, hoe lessen gecontroleerd worden en wat er met je gegevens gebeurt'), 'over') +
     '</ul><details class="card fold"><summary>' + t('Voor beheerders en testers') + '</summary><ul class="tiles">' +
     item('#admin', t('Beheer'), t('Publicaties, lescontrole en chatanalyse'), 'beheer') +

@@ -21,6 +21,7 @@ Deze afspraken gelden voor iedereen die aan de code werkt, ook voor agents.
 
 - Schakel is voor iedereen die wil leren, vanaf 8 jaar. Schrijf niet kinderlijk en niet alleen voor kinderen. Zet nergens een leeftijd in beeld: niveaus heten Gewone woorden, Met vakwoorden en Technisch.
 - Programmeren leren is geen hoofddoel. Het gaat om begrijpen hoe iets werkt; programmeren mag uiteindelijk de AI doen.
+- Schakel is voor wie zelf leert, thuis of in een club. Richt je niet op klassen of scholen: geen lesdoelen of kerndoelen, geen klaspakketten en geen functies voor leraren (Rene, 17 dec 2026).
 - Elke pagina toont eerst een korte samenvatting. Meer lezen gaat met een tik naar een eigen scherm of tab. Geen lange pagina's en geen lijsten met openklapblokken; hooguit één klein uitklapblok voor bijzaken.
 - Eén ding per scherm. Knoppen voor verder en terug staan op een vaste plek en verspringen niet met de inhoud.
 - Een knop heeft een korte tekst: hooguit vier woorden, zoals Ga verder of Alle lessen. Een lesnaam, chipnaam of uitleg staat als gewone tekst boven de knop, niet erin. `tests/knoppen.test.ts` bewaakt dit.

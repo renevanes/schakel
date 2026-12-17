@@ -63,7 +63,7 @@ export function knowledge(content: Content, lang: 'nl' | 'en'): string {
     out.push((en ? 'Understand: ' : 'Snap: ') + p(l.snap));
     for (const d of l.deeper) out.push((en ? 'Deeper: ' : 'Verdieping: ') + p(d.h) + ': ' + p(d.p));
     if (l.challenge) out.push((en ? 'Challenge: ' : 'Uitdaging: ') + p(l.challenge));
-    if (l.coach) out.push((en ? 'For parents and teachers: ' : 'Voor ouders en begeleiders: ') + p(l.coach));
+    if (l.coach) out.push((en ? 'For parents and supervisors: ' : 'Voor ouders en begeleiders: ') + p(l.coach));
     if (l.parts.length) out.push((en ? 'Parts: ' : 'Onderdelen: ') + l.parts.map(([id, n]) => n + '× ' + (content.parts[id]?.name ?? id)).join(', '));
   });
   out.push('');
