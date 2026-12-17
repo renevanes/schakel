@@ -1,5 +1,14 @@
 [
   {
+    "version": "0.305",
+    "date": "2026-12-17",
+    "changes": [
+      "Nieuwe begrippen over apparaten en opslag om aan te tikken: kern (core), kilobyte tot terabyte, flashgeheugen, moederbord, accu en batterij, oplader, aanraakscherm, sensor, GPS, slim horloge, slimme speaker, streepjescode, webcam, VR-bril, e-reader en quantumcomputer.",
+      "Processor, werkgeheugen, harde schijf en videokaart zijn nu aan te tikken en wijzen naar hun begrip.",
+      "De lessen over radio, kompas, camera, beeldjes, het LCD-scherm, spraak en plaatjes vertellen nu ook over NFC, het slimme horloge, de webcam, de VR-bril, de e-reader, de slimme speaker en de streepjescode."
+    ]
+  },
+  {
     "version": "0.304",
     "date": "2026-12-17",
     "changes": [
