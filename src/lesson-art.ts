@@ -17,6 +17,7 @@ import { IDEEEN_ART } from './lesson-art-ideeen';
 import { SOFTWARE_ART } from './lesson-art-software';
 import { PRIVACY_ART } from './lesson-art-privacy';
 import { MENS_TOEZICHT_ART } from './lesson-art-mens-toezicht';
+import { NEPSTEM_ART } from './lesson-art-nepstem';
 import { NIVEAU_ART } from './lesson-art-niveaus';
 import { cpu, fan, mobo, ram, ssd } from './lesson-art-pc-delen';
 import './lesson-art.css';
@@ -1242,7 +1243,7 @@ const NET_VAK: Record<string, Art[]> = {
   ],
 };
 
-const CARDS: Record<string, Art[]> = { ...DIEP, ...NET, ...SEC, ...INT, ...ALT, ...SEC_VAK, ...NET_VAK, ...AI, ...PC, ...REKEN, ...VERHAAL, ...AI_VERHAAL, ...AI_OMJEHEEN, ...AI_STAP_ART, ...VAK_ART, ...AI_VAK_ART, ...PAD_VERHAAL_ART, ...GESCHIEDENIS_ART, ...APPARATEN_ART, ...IDEEEN_ART, ...SOFTWARE_ART, ...PRIVACY_ART, ...MENS_TOEZICHT_ART };
+const CARDS: Record<string, Art[]> = { ...DIEP, ...NET, ...SEC, ...INT, ...ALT, ...SEC_VAK, ...NET_VAK, ...AI, ...PC, ...REKEN, ...VERHAAL, ...AI_VERHAAL, ...AI_OMJEHEEN, ...AI_STAP_ART, ...VAK_ART, ...AI_VAK_ART, ...PAD_VERHAAL_ART, ...GESCHIEDENIS_ART, ...APPARATEN_ART, ...IDEEEN_ART, ...SOFTWARE_ART, ...PRIVACY_ART, ...MENS_TOEZICHT_ART, ...NEPSTEM_ART };
 /* Tekeningen bij de extra uitlegkaarten komen achter de tekeningen die de les al had. */
 for (const [slug, extra] of [...Object.entries(AI_VERDIEPING_ART), ...Object.entries(NIVEAU_ART)]) CARDS[slug] = [...(CARDS[slug] ?? []), ...extra];
 export function lessonArt(slug: string, n: number): string {
