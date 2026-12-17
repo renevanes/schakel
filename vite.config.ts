@@ -6,6 +6,7 @@ import { en } from './src/content/en';
 import { nl } from './src/content/nl';
 import { knowledge } from './src/buddy-knowledge';
 import { kits } from './src/kits';
+import { loadKijk } from './src/paths';
 import { sitemap, staticPages, SITE, VINDBAAR_CSS } from './src/vindbaar';
 
 /**
@@ -81,7 +82,8 @@ function vindbaar(): Plugin {
   return {
     name: 'schakel-vindbaar',
     apply: 'build',
-    generateBundle() {
+    async generateBundle() {
+      await loadKijk();
       const pages = staticPages(nl);
       for (const p of pages) this.emitFile({ type: 'asset', fileName: p.dir + '/index.html', source: p.html });
       this.emitFile({ type: 'asset', fileName: 'vindbaar.css', source: VINDBAAR_CSS });
