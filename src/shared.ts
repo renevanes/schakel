@@ -115,6 +115,8 @@ const ICONS: Record<string, string> = {
   brain: '<path d="M20 8c-3-3-9-2-10 3-4 1-5 6-3 9-2 3-1 8 3 9 1 4 6 5 10 2V8zM20 8c3-3 9-2 10 3 4 1 5 6 3 9 2 3 1 8-3 9-1 4-6 5-10 2"/><path d="M13 16c2 0 4 1 4 3M27 16c-2 0-4 1-4 3M14 25c2-1 4 0 5 1M26 25c-2-1-4 0-5 1"/>',
   /* Een luidspreker met twee geluidsgolven, voor Hoe apparaten werken. */
   sound: '<path d="M6 15h6l8-7v24l-8-7H6zM26 14a8 8 0 0 1 0 12M30 9a15 15 0 0 1 0 22"/>',
+  /* Een atoom: een kern met drie banen eromheen, voor Natuurkunde achter techniek. */
+  atom: '<circle cx="20" cy="20" r="2"/><ellipse cx="20" cy="20" rx="15" ry="6"/><ellipse cx="20" cy="20" rx="15" ry="6" transform="rotate(60 20 20)"/><ellipse cx="20" cy="20" rx="15" ry="6" transform="rotate(-60 20 20)"/>',
   plant: '<path d="M20 35V19M20 24c-6 0-10-4-10-10 6 0 10 4 10 10zM20 19c0-6 4-10 10-10 0 6-4 10-10 10zM12 35h16"/>',
 };
 export const icon = (name: string): string => '<svg class="icon" viewBox="0 0 40 40" aria-hidden="true">' + (ICONS[name] ?? '') + '</svg>';

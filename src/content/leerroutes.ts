@@ -344,6 +344,57 @@ export const LEER_ROUTES: LeerRoute[] = [
       },
     ],
   },
+  /* Uit bestaande lessen (plan inhoud-uitbreiding C1): Kennismaken rond anderhalf uur, Volledig rond vier uur (tests/leerroutes.test.ts). Nieuwe natuurkundelessen komen in het hoofdstuk waar ze over gaan. */
+  {
+    key: 'natuurkunde', icon: 'atom', kleur: 'apparaten',
+    title: ['Natuurkunde achter techniek', 'Physics behind technology'],
+    vraag: ['Welke natuurkunde zit er in de apparaten om je heen?', 'What physics is inside the devices around you?'],
+    doel: ['Je begrijpt hoe stroom, magneten, golven, licht, warmte, energie en beweging het werk doen in een telefoon, een koelkast of een windmolen.', 'You understand how current, magnets, waves, light, heat, energy and motion do the work in a phone, a fridge or a wind turbine.'],
+    chapters: [
+      {
+        id: 'stroom', title: ['Stroom', 'Current'], sub: ['Spanning, stroom en waar hij vandaan komt', 'Voltage, current and where it comes from'],
+        vraag: ['Waar komt stroom vandaan, en waarom loopt hij alleen in een rondje?', 'Where does current come from, and why does it only flow in a loop?'],
+        eind: ['Je weet hoe een batterij stroom maakt en waarom stroom een gesloten kring nodig heeft.', 'You know how a battery makes current and why current needs a closed circuit.'],
+        lessen: [['app-wat-er-in-een-batterij-gebeurt', 'kort'], ['het-prikbord', 'volledig'], ['app-stroom-uit-het-stopcontact', 'volledig'], ['app-veilig-met-stroom-thuis', 'vak'], ['vak-de-wetten-van-stroom', 'vak'], ['diep-een-stroomrem-van-potlood', 'vak']],
+      },
+      {
+        id: 'magnetisme', title: ['Magnetisme', 'Magnetism'], sub: ['Stroom en magneten maken elkaar', 'Current and magnets make each other'],
+        vraag: ['Hoe maakt stroom een magneet, en een magneet weer stroom?', 'How does current make a magnet, and a magnet make current again?'],
+        eind: ['Je legt uit hoe een elektromotor draait en hoe een dynamo stroom opwekt.', 'You explain how an electric motor turns and how a dynamo generates current.'],
+        lessen: [['app-stroom-maakt-een-magneet', 'kort'], ['app-de-elektromotor', 'volledig'], ['app-de-dynamo', 'volledig'], ['app-kompas-en-bewegingsmeter', 'vak'], ['diep-een-relais-van-een-spijker', 'vak']],
+      },
+      {
+        id: 'golven', title: ['Golven en geluid', 'Waves and sound'], sub: ['Trillingen door lucht en door niets', 'Vibrations through air and through nothing'],
+        vraag: ['Wat is een golf, en hoe komt geluid van een trilling bij je oor?', 'What is a wave, and how does sound get from a vibration to your ear?'],
+        eind: ['Je weet wat toonhoogte en hardheid zijn, en dat radiogolven geen lucht nodig hebben.', 'You know what pitch and loudness are, and that radio waves need no air.'],
+        lessen: [['app-wat-geluid-is', 'kort'], ['app-hoog-en-laag', 'volledig'], ['app-golven-zonder-lucht', 'volledig'], ['app-echo-sonar-en-radar', 'vak'], ['app-vak-decibel-en-gehoor', 'vak'], ['app-vak-golven-uit-elkaar-halen', 'vak']],
+      },
+      {
+        id: 'licht', title: ['Licht', 'Light'], sub: ['Ogen, kleur, camera en zonnestroom', 'Eyes, colour, camera and solar power'],
+        vraag: ['Wat is licht, en hoe maken je oog en een camera er een beeld van?', 'What is light, and how do your eye and a camera turn it into a picture?'],
+        eind: ['Je weet hoe kleur uit rood, groen en blauw ontstaat en hoe licht stroom kan worden.', 'You know how colour comes from red, green and blue and how light can become current.'],
+        lessen: [['app-hoe-je-oog-ziet', 'kort'], ['app-kleur-uit-rgb', 'volledig'], ['app-het-zonnepaneel', 'volledig'], ['app-een-camera-van-binnen', 'vak'], ['net-koper-en-glasvezel', 'vak']],
+      },
+      {
+        id: 'warmte', title: ['Warmte', 'Heat'], sub: ['Verwarmen, koelen en warmte wegwerken', 'Heating, cooling and getting rid of heat'],
+        vraag: ['Hoe verplaats je warmte, en waarom wordt elk apparaat warm?', 'How do you move heat, and why does every device get warm?'],
+        eind: ['Je weet hoe een koelkast warmte wegpompt en waarom een magnetron eten van binnen verwarmt.', 'You know how a fridge pumps heat away and why a microwave heats food from the inside.'],
+        lessen: [['app-koelkast-en-warmtepomp', 'kort'], ['app-de-magnetron', 'volledig'], ['app-inductiekoken', 'vak'], ['pc-voeding-en-warmte', 'vak'], ['net-koelen-en-stroom', 'vak']],
+      },
+      {
+        id: 'energie', title: ['Energie', 'Energy'], sub: ['Meten, opwekken en bewaren', 'Measuring, generating and storing'],
+        vraag: ['Hoeveel energie gebruikt een apparaat, en hoe bewaar je energie voor later?', 'How much energy does a device use, and how do you store energy for later?'],
+        eind: ['Je rekent uit wat een apparaat verbruikt en weet waarom bewaren van stroom lastig is.', 'You work out what a device uses and know why storing electricity is hard.'],
+        lessen: [['app-watt-en-kilowattuur', 'kort'], ['app-energie-opslaan', 'volledig'], ['app-de-windmolen', 'vak'], ['vak-condensatoren-en-tijd', 'vak']],
+      },
+      {
+        id: 'beweging', title: ['Kracht en beweging', 'Force and motion'], sub: ['Wielen, motoren en precies draaien', 'Wheels, motors and turning precisely'],
+        vraag: ['Hoe maak je van stroom een beweging die precies doet wat je wilt?', 'How do you turn current into a movement that does exactly what you want?'],
+        eind: ['Je weet hoe twee wielen elke kant op sturen en hoe een motor op een precieze stand stopt.', 'You know how two wheels steer in any direction and how a motor stops at a precise position.'],
+        lessen: [['verhaal-robots-twee-wielen', 'kort'], ['app-stappenmotor-en-servo', 'volledig']],
+      },
+    ],
+  },
   {
     key: 'hoe-software-werkt', icon: 'board', kleur: 'programmeren',
     title: ['Hoe software werkt', 'How software works'],
