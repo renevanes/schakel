@@ -7,7 +7,7 @@ import { artTeaser, mountArtTeaser } from './lesson-teaser';
  * Programmeren op het scherm: een blokkeneditor die je met tikken bedient, een nagebootst bordje en de Python-code ernaast.
  * Werkt zonder slepen, dus ook op een telefoon. De rekenkant staat in code-core.ts; de lessen in content/code-lessen.ts.
  */
-import { CAR, IMAGES, INPUT_PARTS, fillWifi, isEsp32, isMpy, isPico, PIN_SENSORS, PLOT_POINTS, ROBOT_SENSORS, type Kit, type PartKind, type Pin, type PinSensor, Runner, CodeError, SLOTS, type World, decodeProgram, emptyProgram, encodeProgram, toPython, type Expr, type ImageName, type Inputs, type Program, type Sensor, type Slot, type Stmt } from './code-core';
+import { CAR, IMAGES, INPUT_PARTS, averageMa, pair, fillWifi, isEsp32, isMpy, isPico, PIN_SENSORS, PLOT_POINTS, ROBOT_SENSORS, type Kit, type PartKind, type Pin, type PinSensor, Runner, CodeError, SLOTS, type World, decodeProgram, emptyProgram, encodeProgram, toPython, type Expr, type ImageName, type Inputs, type Program, type Sensor, type Slot, type Stmt } from './code-core';
 import { type CodeInput, type CodeLessonDef } from './content/code-lessen';
 import { previewArt } from './code-preview';
 import { codeSet, findCodeLesson, lessonHome, lessonLabel } from './paths';
@@ -54,12 +54,14 @@ const pinName = (p: Pin): string => { const part = kitParts.find((x) => x.pin ==
 /** Een Raspberry Pi Pico op het prikbord: geen scherm, geen schudden; wat je laat zien komt in de shell. */
 /** picoMode: een bordje met MicroPython op het prikbord (Pico of ESP32), zonder scherm. espMode: de ESP32. */
 let picoMode = false, espMode = false;
+/** radioMode: er staat een tweede bordje naast, dat berichten opvangt. */
+let radioMode = false;
 /** De eerste sensor die bij dit bordje past, voor een nieuw Als-blok. */
 const firstSensor = (): Sensor => (picoMode ? ((kitParts.find((x) => x.kind === 'ldr' || x.kind === 'draaiknop' || x.kind === 'vocht') ? 'pin' + kitParts.find((x) => x.kind === 'ldr' || x.kind === 'draaiknop' || x.kind === 'vocht')!.pin : 'temperatuur') as Sensor) : 'licht');
 
 /** De blokken in de kist, per kleur. */
 type Kind = Stmt['k'];
-const PALETTE: { kind: Kind; group: 'scherm' | 'tijd' | 'keuze' | 'geheugen' | 'robot' | 'pinnen'; name: () => string; make: () => Stmt }[] = [
+const PALETTE: { kind: Kind; group: 'scherm' | 'tijd' | 'keuze' | 'geheugen' | 'robot' | 'pinnen' | 'radio'; name: () => string; make: () => Stmt }[] = [
   { kind: 'plaatje', group: 'scherm', name: () => t('Toon plaatje'), make: () => ({ k: 'plaatje', p: 'hart' }) },
   { kind: 'toongetal', group: 'scherm', name: () => t('Toon getal'), make: () => ({ k: 'toongetal', e: { k: 'getal', v: 1 } }) },
   { kind: 'tekst', group: 'scherm', name: () => t('Laat tekst lopen'), make: () => ({ k: 'tekst', t: t('HOI') }) },
@@ -68,6 +70,7 @@ const PALETTE: { kind: Kind; group: 'scherm' | 'tijd' | 'keuze' | 'geheugen' | '
   { kind: 'grafiek', group: 'scherm', name: () => t('Zet in grafiek'), make: () => ({ k: 'grafiek', e: { k: 'sensor', s: firstSensor() } }) },
   { kind: 'wacht', group: 'tijd', name: () => t('Wacht'), make: () => ({ k: 'wacht', ms: 500 }) },
   { kind: 'herhaal', group: 'tijd', name: () => t('Herhaal'), make: () => ({ k: 'herhaal', n: 3, body: [] }) },
+  { kind: 'slaap', group: 'tijd', name: () => t('Slaap zuinig'), make: () => ({ k: 'slaap', ms: 10000 }) },
   { kind: 'als', group: 'keuze', name: () => t('Als … anders'), make: () => ({ k: 'als', c: { k: 'vergelijk', op: '<', a: { k: 'sensor', s: firstSensor() }, b: { k: 'getal', v: 50 } }, dan: [], anders: [] }) },
   { kind: 'zet', group: 'geheugen', name: () => t('Zet variabele'), make: () => ({ k: 'zet', n: t('tellen'), e: { k: 'getal', v: 0 } }) },
   { kind: 'verhoog', group: 'geheugen', name: () => t('Verhoog variabele'), make: () => ({ k: 'verhoog', n: t('tellen'), e: { k: 'getal', v: 1 } }) },
@@ -75,11 +78,14 @@ const PALETTE: { kind: Kind; group: 'scherm' | 'tijd' | 'keuze' | 'geheugen' | '
   { kind: 'stop', group: 'robot', name: () => t('Stop de motoren'), make: () => ({ k: 'stop' }) },
   { kind: 'pin', group: 'pinnen', name: () => (picoMode ? t('Zet lampje aan of uit') : t('Zet aansluiting aan of uit')), make: () => ({ k: 'pin', p: (kitParts.find((x) => !INPUT_PARTS.includes(x.kind) && x.kind !== 'servo')?.pin ?? 1), aan: true }) },
   { kind: 'servo', group: 'pinnen', name: () => t('Draai servo'), make: () => ({ k: 'servo', p: (kitParts.find((x) => x.kind === 'servo')?.pin ?? 2), hoek: 90 }) },
+  { kind: 'stuur', group: 'radio', name: () => t('Stuur naar het andere bordje'), make: () => ({ k: 'stuur', e: { k: 'getal', v: 1 } }) },
 ];
 /** Wat de Pico niet kan: hij heeft geen scherm van lichtjes. */
 const NOT_ON_PICO: Kind[] = ['plaatje', 'lichtje', 'wis', 'motoren', 'stop', 'servo'];
+/** Blokken die alleen bij een bepaald bordje passen: diep slapen op de ESP32, en zenden als er een tweede bordje is. */
+const fitsBoard = (k: Kind): boolean => (k !== 'slaap' || espMode) && (k !== 'stuur' || radioMode);
 const blockName = (x: (typeof PALETTE)[number]): string => (picoMode && x.kind === 'toongetal' ? t('Schrijf getal in de shell') : picoMode && x.kind === 'tekst' ? t('Schrijf tekst in de shell') : x.name());
-const GROUP_NAME = { scherm: () => (picoMode ? t('Shell') : t('Scherm')), tijd: () => t('Tijd en herhalen'), keuze: () => t('Keuzes'), geheugen: () => t('Geheugen'), robot: () => t('Robotauto'), pinnen: () => t('Aansluitingen') };
+const GROUP_NAME = { scherm: () => (picoMode ? t('Shell') : t('Scherm')), tijd: () => t('Tijd en herhalen'), keuze: () => t('Keuzes'), geheugen: () => t('Geheugen'), robot: () => t('Robotauto'), pinnen: () => t('Aansluitingen'), radio: () => t('Draadloos') };
 
 /** Staat er een robotauto op de werkbank? Dan komen de robotblokken en -sensoren erbij. */
 let robotMode = false;
@@ -129,6 +135,8 @@ function stmtHtml(s: Stmt, path: string, vars: string[]): string {
     case 'stop': head = t('Stop de motoren'); break;
     case 'pin': head = t('Zet') + ' ' + pinSelect(path, s.p) + ' <select data-bool="' + path + '.aan" aria-label="' + t('Aan of uit') + '"><option value="1"' + (s.aan ? ' selected' : '') + '>' + t('aan') + '</option><option value="0"' + (s.aan ? '' : ' selected') + '>' + t('uit') + '</option></select>'; break;
     case 'servo': head = t('Draai servo op') + ' ' + pinSelect(path, s.p) + ' ' + t('naar') + ' ' + num('hoek', s.hoek, t('Hoek in graden, van 0 tot 180')) + ' ' + t('graden'); break;
+    case 'slaap': head = t('Slaap zuinig') + ' ' + num('ms', s.ms, t('Milliseconden')) + ' ms'; break;
+    case 'stuur': head = t('Stuur naar het andere bordje') + ' ' + exprHtml(s.e, path + '.e', vars); break;
   }
   return '<li class="blk g-' + group + '" data-path="' + path + '"><div class="blk-head"><span class="blk-text">' + head + '</span><span class="blk-tools">' +
     '<button type="button" class="ib" data-move="-1" aria-label="' + t('Omhoog') + '">' + icon('up') + '</button><button type="button" class="ib" data-move="1" aria-label="' + t('Omlaag') + '">' + icon('down') + '</button><button type="button" class="ib" data-del aria-label="' + t('Weg') + '">' + icon('trash') + '</button></span></div>' + inner + '</li>';
@@ -194,7 +202,7 @@ function arenaSvg(w: World): string {
  */
 export function mountBench(host: HTMLElement, bench: Bench): { stop: () => void; restart: () => void } {
   const p = bench.program, world = bench.world, kit = bench.kit;
-  robotMode = !!world; kitParts = kit?.parts ?? []; picoMode = isMpy(kit); espMode = isEsp32(kit);
+  robotMode = !!world; kitParts = kit?.parts ?? []; picoMode = isMpy(kit); espMode = isEsp32(kit); radioMode = !!kit?.radio;
   const fits = SLOTS.filter((s) => !picoMode || s === 'start' || s === 'steeds' || (!!kit?.web?.[s === 'knopA' ? 'a' : 'b'] && (s === 'knopA' || s === 'knopB')) || (s !== 'schud' && kitParts.some((x) => x.kind === 'knop' && (x.key ?? 'A') === (s === 'knopA' ? 'A' : 'B')) ) || p[s].length);
   let wide = !bench.focus;
   const shown = (): Slot[] => fits.filter((s) => wide || bench.focus!.includes(s) || p[s].length > 0);
@@ -203,7 +211,8 @@ export function mountBench(host: HTMLElement, bench: Bench): { stop: () => void;
   host.innerHTML = '<div class="bench-grid' + (world ? ' with-arena' : '') + '"><div class="bench-board card stack">' + (world ? arenaSvg(world) + '<p class="say ar-say" aria-live="polite"></p>' : '') + (espMode ? esp32Svg() : picoMode ? picoSvg() : boardSvg()) + (kit?.web ? phoneHtml(kit) : '') +
     '<div class="row run-row"><button type="button" class="btn primary" data-run>' + icon('play') + t('Starten') + '</button><button type="button" class="btn" data-stop>' + icon('stop') + t('Stop') + '</button></div>' +
     (world || kit ? '' : '<div class="row"><button type="button" class="btn" data-shake>' + icon('rotate') + t('Schud') + '</button></div>') +
-    (kit ? kitPanel(kit) : '') +
+    (kit ? kitPanel(kit) + (kit.radio ? kitPanel(kit, true) : '') : '') +
+    (kit?.power ? '<p class="say power-say" aria-live="polite"></p>' : '') +
     sensors.map((s) => '<label class="sensor">' + SENSOR_NAME[s]() + ' <output data-out="' + s + '"></output><input type="range" min="' + INPUT_RANGE[s][0] + '" max="' + INPUT_RANGE[s][1] + '" data-sensor="' + s + '"></label>').join('') +
     (picoMode ? '<div class="shell-box"><p class="note">' + (espMode ? t('Shell: wat de ESP32 naar je computer schrijft') : t('Shell: wat de Pico naar je computer schrijft')) + '</p><pre class="shell" aria-live="polite"></pre></div>' : '') +
     '<figure class="plot-box" hidden><figcaption class="note">' + t('Grafiek: de getallen van Zet in grafiek') + '</figcaption><svg class="plot" viewBox="0 0 240 100" role="img" aria-label="' + t('Grafiek van je metingen') + '"></svg></figure>' +
@@ -211,10 +220,10 @@ export function mountBench(host: HTMLElement, bench: Bench): { stop: () => void;
     '<div class="bench-code stack"><div class="slots"></div><datalist id="code-vars"></datalist>' +
     '<details class="card fold py"' + (level === 'ontdekker' ? '' : ' open') + '><summary>' + t('Zo ziet het eruit in Python') + '</summary><pre class="pycode"></pre><div class="row">' + flashButton(espMode ? 'esp32' : picoMode ? 'pico' : 'microbit').replace('btn primary', 'btn') + '<button type="button" class="btn" data-copy>' + icon('copy') + t('Kopieer de code') + '</button></div></details></div></div>' +
     '<div class="sheet-blocks" hidden><div class="card stack"><h3>' + t('Kies een blok') + '</h3>' +
-    (Object.keys(GROUP_NAME) as (keyof typeof GROUP_NAME)[]).filter((g) => (g !== 'robot' || world) && (g !== 'pinnen' || kit) && (!picoMode || g !== 'robot')).map((g) => '<p class="note">' + GROUP_NAME[g]() + '</p><div class="pal">' + PALETTE.filter((x) => x.group === g && (!picoMode || !NOT_ON_PICO.includes(x.kind))).map((x) => '<button type="button" class="pal-b g-' + g + '" data-make="' + x.kind + '">' + blockName(x) + '</button>').join('') + '</div>').join('') +
+    (Object.keys(GROUP_NAME) as (keyof typeof GROUP_NAME)[]).filter((g) => (g !== 'robot' || world) && (g !== 'pinnen' || kit) && (g !== 'radio' || radioMode) && (!picoMode || g !== 'robot')).map((g) => '<p class="note">' + GROUP_NAME[g]() + '</p><div class="pal">' + PALETTE.filter((x) => x.group === g && fitsBoard(x.kind) && (!picoMode || !NOT_ON_PICO.includes(x.kind))).map((x) => '<button type="button" class="pal-b g-' + g + '" data-make="' + x.kind + '">' + blockName(x) + '</button>').join('') + '</div>').join('') +
     '<button type="button" class="btn" data-close>' + icon('x') + t('Sluiten') + '</button></div></div>';
   const slots = $('.slots', host), py = $('.pycode', host), say = $('.code-say', host), sheet = $<HTMLElement>('.sheet-blocks', host);
-  let runner: Runner | null = null, frame = 0, last = 0, target = '';
+  let runner: Runner | null = null, peer: Runner | null = null, frame = 0, last = 0, target = '';
   const values: Inputs = { temperatuur: 21, licht: 128, kompas: 0, kantel: 0, pin0: 0, pin1: 0, pin2: 0 };
   /* Een deurcontact staat bij het begin dicht: 0. Een vochtsensor begint in droge grond. */
   for (const part of kit?.parts ?? []) if (part.kind === 'vocht') values[('pin' + part.pin) as PinSensor] = 200; else if (part.kind === 'ldr') values[('pin' + part.pin) as PinSensor] = 600;
@@ -241,8 +250,20 @@ export function mountBench(host: HTMLElement, bench: Bench): { stop: () => void;
   function parts(): void {
     if (!kit) return;
     const b = runner?.board;
+    const other = host.querySelector('.kit-peer');
+    if (other) for (const part of kit.parts) {
+      const el = other.querySelector<HTMLElement>('[data-part="' + part.pin + '"]');
+      if (!el || INPUT_PARTS.includes(part.kind)) continue;
+      const on = !!peer?.board.out[part.pin]; el.classList.toggle('on', on); el.querySelector('output')!.textContent = on ? t('aan') : t('uit');
+    }
+    const power = host.querySelector('.power-say');
+    if (power) {
+      const ma = b ? averageMa(b) : 0, n = ma < 10 ? 2 : 0, num = lang === 'en' ? ma.toFixed(n) : ma.toFixed(n).replace('.', ',');
+      const text = b ? (b.asleep ? t('De ESP32 slaapt diep.') : t('De ESP32 is wakker.')) + ' ' + t('Gemiddelde stroom: ') + num + ' mA' : t('Druk op Starten en kijk hoeveel stroom de ESP32 gemiddeld gebruikt.');
+      if (power.textContent !== text) power.textContent = text;
+    }
     for (const part of kit.parts) {
-      const el = host.querySelector<HTMLElement>('[data-part="' + part.pin + '"]');
+      const el = host.querySelector<HTMLElement>('.kit:not(.kit-peer) [data-part="' + part.pin + '"]');
       if (!el) continue;
       if (part.kind === 'servo') { const h = b?.servo[part.pin] ?? 0; el.querySelector('.kp-arm')!.setAttribute('transform', 'rotate(' + (-h) + ' 20 26)'); el.querySelector('output')!.textContent = h + '°'; }
       else if (part.kind === 'vocht' && b) { const k = ('pin' + part.pin) as PinSensor, v = Math.round(b[k]); if (v !== values[k]) { values[k] = v; el.querySelector<HTMLInputElement>('input')!.value = String(v); el.querySelector('output')!.textContent = String(v); } }
@@ -273,16 +294,17 @@ export function mountBench(host: HTMLElement, bench: Bench): { stop: () => void;
   function loop(now: number): void {
     if (!runner) return;
     const dt = Math.min(200, now - (last || now)); last = now;
-    try { runner.advance(dt); } catch (e) { if (e instanceof CodeError) { say.textContent = t('Het bordje loopt vast: een lus zonder Wacht doet te veel tegelijk. Zet een Wacht in je herhaling.'); stop(); return; } throw e; }
+    try { runner.advance(dt); peer?.advance(dt); } catch (e) { if (e instanceof CodeError) { say.textContent = t('Het bordje loopt vast: een lus zonder Wacht doet te veel tegelijk. Zet een Wacht in je herhaling.'); stop(); return; } throw e; }
     leds(); frame = requestAnimationFrame(loop);
   }
   function start(): void {
     stop(); runner = new Runner(JSON.parse(JSON.stringify(p)) as Program, Date.now(), world, kit);
-    for (const k of Object.keys(values) as (keyof Inputs)[]) runner.set(k, values[k]);
+    if (kit?.radio) { peer = new Runner(JSON.parse(JSON.stringify(p)) as Program, Date.now() + 1, undefined, kit); pair(runner, peer); }
+    for (const k of Object.keys(values) as (keyof Inputs)[]) { runner.set(k, values[k]); peer?.set(k, values[k]); }
     last = 0; say.textContent = t('Het programma draait.'); frame = requestAnimationFrame(loop);
     host.classList.add('running');
   }
-  function stop(): void { cancelAnimationFrame(frame); if (runner) say.textContent = t('Gestopt.'); runner = null; host.classList.remove('running'); leds(); }
+  function stop(): void { cancelAnimationFrame(frame); if (runner) say.textContent = t('Gestopt.'); runner = null; peer = null; host.classList.remove('running'); leds(); }
 
   host.onclick = (e) => {
     const el = e.target as HTMLElement, b = el.closest<HTMLElement>('button');
@@ -332,10 +354,11 @@ export function mountBench(host: HTMLElement, bench: Bench): { stop: () => void;
   host.querySelectorAll<HTMLButtonElement>('[data-web]').forEach((x) => x.addEventListener('click', () => { if (runner) runner.press(x.dataset.web as 'A' | 'B'); else say.textContent = t('Druk eerst op Starten.'); }));
   /* De knoppen A en B: indrukken en loslaten, met muis, vinger of toetsenbord. */
   host.querySelectorAll<HTMLElement>('.mb-btn, [data-key]').forEach((g) => {
-    const k = (g.dataset.btn ?? g.dataset.key) as 'A' | 'B';
+    const k = (g.dataset.btn ?? g.dataset.key) as 'A' | 'B', onPeer = !!g.closest('.kit-peer');
     if (!g.dataset.key) { g.setAttribute('tabindex', '0'); g.setAttribute('role', 'button'); g.setAttribute('aria-label', t('Knop ') + k); }
-    const down = (ev: Event) => { ev.preventDefault(); g.classList.add('down'); if (runner) runner.hold(k, true); else say.textContent = t('Druk eerst op Starten.'); };
-    const up = () => { g.classList.remove('down'); runner?.hold(k, false); };
+    const board = () => (onPeer ? peer : runner);
+    const down = (ev: Event) => { ev.preventDefault(); g.classList.add('down'); if (board()) board()!.hold(k, true); else say.textContent = t('Druk eerst op Starten.'); };
+    const up = () => { g.classList.remove('down'); board()?.hold(k, false); };
     g.addEventListener('pointerdown', down); g.addEventListener('pointerup', up); g.addEventListener('pointerleave', up);
     g.addEventListener('keydown', (ev) => { if (ev.key === ' ' || ev.key === 'Enter') down(ev); });
     g.addEventListener('keyup', up);
@@ -359,10 +382,11 @@ const PART_ART: Record<PartKind, string> = {
   knop: '<rect x="8" y="8" width="24" height="24" rx="3" class="kp-pcb"/><circle cx="20" cy="20" r="7" class="kp-metal"/>',
   ldr: '<circle cx="20" cy="16" r="10" class="kp-pcb"/><path d="M14 13h4v6h4v-6h4" class="kp-line"/><path d="M16 26v10M24 26v10" class="kp-line"/>',
 };
-function kitPanel(kit: Kit): string {
-  return '<div class="kit stack"><p class="note">' + (isEsp32(kit) ? t('Op het prikbord, aan de ESP32') : isPico(kit) ? t('Op het prikbord, aan de Pico') : t('Aangesloten op het bordje')) + '</p><div class="kit-parts">' + kit.parts.map((part) => {
+/** peer: de onderdelen van het andere bordje, dat hetzelfde programma draait. */
+function kitPanel(kit: Kit, peer = false): string {
+  return '<div class="kit stack' + (peer ? ' kit-peer' : '') + '"><p class="note">' + (peer ? t('Het andere bordje, met hetzelfde programma') : kit.radio ? t('Jouw bordje') : isEsp32(kit) ? t('Op het prikbord, aan de ESP32') : isPico(kit) ? t('Op het prikbord, aan de Pico') : t('Aangesloten op het bordje')) + '</p><div class="kit-parts">' + kit.parts.map((part) => {
     const art = '<svg viewBox="0 0 40 40" class="kp-art" aria-hidden="true">' + PART_ART[part.kind] + '</svg>', label = '<b>' + partName(part) + '</b><small>' + whereName(part) + '</small>';
-    if (part.kind === 'knop') return '<button type="button" class="kp kp-in kp-knop" data-part="' + part.pin + '" data-key="' + (part.key ?? 'A') + '" aria-label="' + t('Knop ') + (part.key ?? 'A') + '">' + art + '<span>' + label + '<output>' + t('houd ingedrukt') + '</output></span></button>';
+    if (part.kind === 'knop') return '<button type="button" class="kp kp-in kp-knop" data-part="' + part.pin + '" data-key="' + (part.key ?? 'A') + '" aria-label="' + (peer ? t('Knop op het andere bordje') : t('Knop ') + (part.key ?? 'A')) + '">' + art + '<span>' + label + '<output>' + t('houd ingedrukt') + '</output></span></button>';
     if (part.kind === 'schakelaar') return '<button type="button" class="kp kp-in" data-part="' + part.pin + '" data-door="' + part.pin + '" aria-pressed="false">' + art + '<span>' + label + '<output>' + t('dicht') + '</output></span></button>';
     if (part.kind === 'vocht' || part.kind === 'draaiknop' || part.kind === 'ldr') return '<label class="kp kp-in kp-slide" data-part="' + part.pin + '">' + art + '<span>' + label + '<output></output></span><input type="range" min="0" max="1023" data-kpin="' + part.pin + '" aria-label="' + PART_NAME[part.kind]() + '"></label>';
     return '<div class="kp kp-out kp-' + part.kind + (part.color ? ' kp-' + part.color : '') + '" data-part="' + part.pin + '">' + art + '<span>' + label + '<output>' + (part.kind === 'servo' ? '0°' : t('uit')) + '</output></span></div>';

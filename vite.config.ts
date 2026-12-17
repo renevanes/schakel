@@ -6,7 +6,7 @@ import { en } from './src/content/en';
 import { nl } from './src/content/nl';
 import { knowledge } from './src/buddy-knowledge';
 import { kits } from './src/kits';
-import { sitemap, staticPages, SITE } from './src/vindbaar';
+import { sitemap, staticPages, SITE, VINDBAAR_CSS } from './src/vindbaar';
 
 /**
  * Schrijft sw.js met de lijst van alle bestanden van deze build. De service worker zet ze bij het
@@ -21,7 +21,7 @@ function offline(): Plugin {
     enforce: 'post',
     apply: 'build',
     generateBundle(_, bundle) {
-      const built = Object.keys(bundle).filter((f) => !f.endsWith('index.html') && !/^(les|pad|begrip|lessen)\//.test(f) && !/^(sitemap\.xml|robots\.txt)$/.test(f) && !f.startsWith('kennis-') && (!/\.woff2?$/.test(f) || /-latin-(?!ext)[^/]*\.woff2$/.test(f)));
+      const built = Object.keys(bundle).filter((f) => !f.endsWith('index.html') && !/^(les|pad|begrip|lessen)\//.test(f) && !/^(sitemap\.xml|robots\.txt|vindbaar\.css)$/.test(f) && !f.startsWith('kennis-') && (!/\.woff2?$/.test(f) || /-latin-(?!ext)[^/]*\.woff2$/.test(f)));
       files = ['./', 'manifest.webmanifest', 'favicon.svg', 'icons/icon-192.png', 'icons/icon-512.png', ...built.sort()];
       const version = (JSON.parse(readFileSync('changelog.json', 'utf8')) as { version: string }[])[0].version;
       const id = createHash('sha1').update(version + '|' + files.join('|')).digest('hex').slice(0, 10);
@@ -84,6 +84,7 @@ function vindbaar(): Plugin {
     generateBundle() {
       const pages = staticPages(nl);
       for (const p of pages) this.emitFile({ type: 'asset', fileName: p.dir + '/index.html', source: p.html });
+      this.emitFile({ type: 'asset', fileName: 'vindbaar.css', source: VINDBAAR_CSS });
       this.emitFile({ type: 'asset', fileName: 'sitemap.xml', source: sitemap(pages, new Date().toISOString().slice(0, 10)) });
       this.emitFile({ type: 'asset', fileName: 'robots.txt', source: 'User-agent: *\nAllow: /\nSitemap: ' + SITE + 'sitemap.xml\n' });
     },

@@ -1,4 +1,4 @@
-import { moveProgress, profileStorageKey, withoutProfileData, type ResetSection } from './progress-core';
+import { REPLACED_LESSONS, moveProgress, profileStorageKey, withoutProfileData, type ResetSection } from './progress-core';
 import { VERPLAATST } from './content/verplaatst';
 import { scoped } from './profiles';
 import { emptyLog, mergeLog, type BuilderLog } from './reward-core';
@@ -43,7 +43,7 @@ export function loadProfile(): void {
     Object.assign(store.have, v3.have ?? {});
   }
 } catch { /* zonder opslag werkt alles ook */ }
-  moveProgress(store, VERPLAATST);
+  moveProgress(store, { ...VERPLAATST, ...REPLACED_LESSONS });
   setLevel(levelOf(store.level), false);
 }
 /** Kies hoe de uitleg klinkt in alle lessen. Keuzes die je in losse lessen maakte vervallen. De lesteksten wisselen meteen mee. */

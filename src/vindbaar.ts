@@ -46,7 +46,8 @@ export function allLessons(c: Content): FoundLesson[] {
   return out;
 }
 
-const CSS = `:root{--ink:#14303a;--soft:#4b6470;--sea:#0d5c75;--line:#d7e3e8;--paper:#f6fafb}
+/** De opmaak van alle losse pagina's, in één bestand (vindbaar.css) dat de browser één keer ophaalt. */
+export const VINDBAAR_CSS = `:root{--ink:#14303a;--soft:#4b6470;--sea:#0d5c75;--line:#d7e3e8;--paper:#f6fafb}
 *{box-sizing:border-box}body{margin:0;font:17px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--ink);background:var(--paper)}
 header{display:flex;gap:.6rem;align-items:baseline;padding:.8rem 1rem;background:var(--sea);color:#fff}header a{color:#fff;font-weight:700;text-decoration:none;font-size:1.15rem}header span{opacity:.85;font-size:.9rem}
 main{max-width:44rem;margin:0 auto;padding:1.2rem 1rem 7rem}.kicker{margin:0;color:var(--soft);font-size:.85rem;text-transform:uppercase;letter-spacing:.04em}
@@ -75,7 +76,7 @@ function page(dir: string, title: string, description: string, body: string, ope
 <meta property="og:image" content="${SITE}icons/icon-512.png">
 <meta name="theme-color" content="#0d5c75">
 <link rel="icon" href="${up}favicon.svg" type="image/svg+xml">
-<style>${CSS}</style>
+<link rel="stylesheet" href="${up}vindbaar.css">
 </head>
 <body>
 <header><a href="${up}">Schakel</a><span>Snap hoe techniek werkt</span></header>

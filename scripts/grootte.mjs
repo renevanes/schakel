@@ -8,7 +8,7 @@ const budget = {
   main: 290 * kB, // hoofdbestand (main-*.js), nu 214 kB
   chunk: 1000 * kB, // elk ander JavaScript-bestand, grootste nu nl 944 kB (tekeningen later laden, 17 dec 2026: lesson-art staat apart, 440 kB)
   css: 290 * kB, // elk stijlbestand, nu 271 kB
-  totaal: 13 * 1000 * kB, // hele map dist, nu 12 MB
+  totaal: 12100 * kB, // hele map dist, nu 12,07 MB (17 dec 2026: losse pagina's delen één vindbaar.css, lettertypes alleen woff2)
 };
 
 function walk(dir) {

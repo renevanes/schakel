@@ -1,5 +1,7 @@
 import { describe, expect, it } from 'vitest';
-import { withoutProfileData, resetSections, profilePhotoKey, profileStorageKey } from '../src/progress-core';
+import { REPLACED_LESSONS, moveProgress, withoutProfileData, resetSections, profilePhotoKey, profileStorageKey } from '../src/progress-core';
+import { emptyProgram } from '../src/code-core';
+import { findCodeLesson } from '../src/paths';
 import type { Store } from '../src/shared';
 
 describe('lokale lesvoortgang op nul zetten', () => {
@@ -47,4 +49,19 @@ it('scheidt gastbestanden, profielbestanden en algemene browserinstellingen', ()
   expect(profilePhotoKey('foto.lamp' + suffix, '')).toBe(false);
   expect(profilePhotoKey('foto.lamp', suffix)).toBe(false);
   expect(profilePhotoKey('foto.lamp', '')).toBe(true);
+});
+
+describe('vervangen lessen', () => {
+  it('zet voortgang van een vervangen les op de nieuwe les en laat het programma staan', () => {
+    const store: Store = { done: { 'hallo-esp32': true, 'lichtmeter-esp32': true, 'schakelaar-esp32': true }, have: {}, test: {}, order: [], started: { 'hallo-esp32': 5 }, levels: { 'lichtmeter-esp32': 'maker' }, code: { 'hallo-esp32': emptyProgram() } };
+    expect(moveProgress(store, REPLACED_LESSONS)).toBe(true);
+    expect(store.done).toEqual({ 'bericht-esp32': true, 'zuinig-meten-esp32': true, 'schakelaar-esp32': true });
+    expect(store.started).toEqual({ 'bericht-esp32': 5 });
+    expect(store.levels).toEqual({ 'zuinig-meten-esp32': 'maker' });
+    expect(Object.keys(store.code!)).toEqual(['hallo-esp32']);
+  });
+  it('vervangt alleen door lessen die bestaan', () => {
+    for (const now of Object.values(REPLACED_LESSONS)) expect(findCodeLesson(now), now).toBeTruthy();
+    for (const old of Object.keys(REPLACED_LESSONS)) expect(findCodeLesson(old), old).toBeFalsy();
+  });
 });

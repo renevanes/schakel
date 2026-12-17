@@ -1271,6 +1271,16 @@ export const KERNPUNTEN: Record<string, Point[]> = {
     ["De afstandssensor ziet hoe ver de muur is, dus de robot hoeft dat niet vooraf te weten.", "The distance sensor sees how far the wall is, so the robot does not need to know it in advance."],
     ["Het programma meet steeds opnieuw en stopt zodra de muur dichtbij genoeg is.", "The program keeps measuring and stops as soon as the wall is close enough."],
   ],
+  'vaker-meten': [
+    ["Een sensor zit er soms naast: een echo die niet terugkomt, lijkt een lege gang.", "A sensor is sometimes wrong: an echo that does not come back looks like an empty corridor."],
+    ["Geloof een gevaarlijke meting meteen, en een veilige pas als hij een paar keer terugkomt.", "Believe a dangerous reading straight away, and a safe one only when it comes back a few times."],
+    ["Een teller onthoudt hoe vaak de weg al vrij leek; dat kost een fractie van een seconde.", "A counter remembers how often the way already looked clear; that costs a fraction of a second."],
+  ],
+  'soepel-bijsturen': [
+    ["Hoe verder de auto naast de lijn zit, hoe harder hij moet sturen.", "The further the car is off the line, the harder it must steer."],
+    ["Een beetje ernaast: één wiel iets langzamer. Helemaal kwijt: draaien op de plaats.", "A little off: one wheel a bit slower. Completely lost: turn on the spot."],
+    ["Een variabele onthoudt aan welke kant de lijn het laatst was, zodat de auto weet waar hij moet zoeken.", "A variable remembers on which side the line was last, so the car knows where to look."],
+  ],
   'volg-de-lijn': [
     ["Twee lijnsensoren zien of de auto links of rechts van de lijn afdwaalt.", "Two line sensors see whether the car drifts left or right of the line."],
     ["Dwaalt hij af, dan stuurt hij de andere kant op bij.", "If it drifts, it steers back the other way."],
@@ -1416,20 +1426,20 @@ export const KERNPUNTEN: Record<string, Point[]> = {
     ["In diepe slaap staat bijna alles uit; een klokje wekt het bordje op tijd.", "In deep sleep almost everything is off; a little clock wakes the board on time."],
     ["Even wakker, meten, zenden en weer slapen laat een batterij maanden meegaan.", "Briefly waking, measuring, sending and sleeping again makes a battery last for months."],
   ],
-  'hallo-esp32': [
-    ["Elk pootje van de ESP32 heeft een naam, zoals GPIO5.", "Every pin of the ESP32 has a name, such as GPIO5."],
-    ["In je programma zeg je welk pootje aan of uit moet.", "In your program you say which pin must be on or off."],
-    ["In de shell schrijft het bordje regels naar je computer.", "In the shell the board writes lines to your computer."],
-  ],
   'schakelaar-esp32': [
     ["Een variabele onthoudt of het lampje aan of uit is.", "A variable remembers whether the light is on or off."],
     ["1 min de oude waarde maakt van 0 een 1 en van 1 een 0.", "1 minus the old value turns 0 into 1 and 1 into 0."],
     ["Zo werkt één knop als aan-uitschakelaar.", "That way one button works as an on-off switch."],
   ],
-  'lichtmeter-esp32': [
-    ["Sommige pootjes meten een spanning in plaats van alleen 0 of 1.", "Some pins measure a voltage instead of only 0 or 1."],
-    ["Op de ESP32-C3 zijn dat GPIO0 tot en met GPIO4.", "On the ESP32-C3 those are GPIO0 to GPIO4."],
-    ["Meer licht geeft een ander getal, dat je in de shell ziet.", "More light gives a different number, which you see in the shell."],
+  'bericht-esp32': [
+    ["Twee ESP32’s kunnen rechtstreeks berichten sturen via radio, zonder router (ESP-NOW).", "Two ESP32s can send messages to each other directly by radio, without a router (ESP-NOW)."],
+    ["Beide bordjes draaien hetzelfde programma: elk kan zenden en ontvangen.", "Both boards run the same program: each can send and receive."],
+    ["Wat binnenkomt staat in een variabele, en die zet je daarna weer op 0.", "What arrives is in a variable, and you then set it back to 0."],
+  ],
+  'zuinig-meten-esp32': [
+    ["Wakker gebruikt de ESP32 veel meer stroom dan in diepe slaap.", "Awake, the ESP32 uses much more current than in deep sleep."],
+    ["Kort meten en lang slapen maakt het gemiddelde klein, zodat een batterij veel langer meegaat.", "Measuring briefly and sleeping long makes the average small, so a battery lasts much longer."],
+    ["Na diepe slaap begint het programma opnieuw: variabelen zijn dan vergeten.", "After deep sleep the program starts again: variables are forgotten by then."],
   ],
   'lamp-via-telefoon': [
     ["Een webpagina is tekst die een computer op verzoek terugstuurt.", "A web page is text that a computer sends back on request."],
