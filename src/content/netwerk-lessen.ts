@@ -1,6 +1,6 @@
 /**
  * Netwerk en veiligheid: hoe computers met elkaar praten, en hoe je dat veilig houdt.
- * Zes kijklessen met uitleg, een proefje op het scherm en vragen; de bouwles staat in nl.ts (hoofdstuk NET_CHAPTER_ID).
+ * Zes kijklessen met uitleg, een proefje op het scherm en vragen; de bouwles staat in nl-lessen-2.ts (hoofdstuk NET_CHAPTER_ID).
  * Teksten staan als [Nederlands, Engels], net als in pc-lessen.ts.
  */
 import type { PcLesson, Words } from './pc-lessen';

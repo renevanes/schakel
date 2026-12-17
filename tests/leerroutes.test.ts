@@ -72,7 +72,7 @@ describe('routes', () => {
  * (De computer van Schakel en De grote rekenmachine) bouwen steeds op hetzelfde bord verder en mogen het zo zeggen. */
 describe('lesteksten', () => {
   it('zeggen niet "vorige les", behalve in de doorlopende bouwreeksen', () => {
-    const allowed = ['computer.ts', 'rekenmachine.ts', 'types.ts'];
+    const allowed = ['computer.ts', 'computer-uitleg.ts', 'rekenmachine.ts', 'types.ts'];
     const hits = readdirSync('src/content', { recursive: true, encoding: 'utf8' }).filter((f) => f.endsWith('.ts') && !allowed.includes(f))
       .flatMap((f) => readFileSync('src/content/' + f, 'utf8').split('\n').map((line, i) => /vorige les|previous lesson|earlier lessons/i.test(line) ? f + ':' + (i + 1) : '').filter(Boolean));
     expect(hits).toEqual([]);

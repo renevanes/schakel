@@ -1,4 +1,4 @@
-/** Engelse tekst van de lessen in Slimme schakelingen (vervolg), Rekenmachine en Geheugen. De schakelingen staan in nl.ts. */
+/** Engelse tekst van de lessen in Slimme schakelingen (vervolg), Rekenmachine en Geheugen. De schakelingen staan in nl-lessen-*.ts. */
 import { num } from '../core';
 import type { LessonText, Pair } from './en';
 import { BLOCK_POWER, HELP_POWER, LOOSE, LOOSE_BOX, POWER } from './en-lessen-1';
