@@ -1,0 +1,1 @@
+Elke programmeerles in Programmeren, Robots, Sensoren, Pico en ESP32 heeft nu drie vragen: twee nieuwe gaan over de techniek erachter, zoals hoe een echo een afstand geeft of waarom een servo zijn hoek vasthoudt.

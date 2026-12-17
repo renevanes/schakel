@@ -11,7 +11,7 @@ const order = (id: string, prompt: Words, rows: readonly Option[], explain: Word
   ({ id, kind: 'order', prompt, options: options(rows), answer: rows.map(([key]) => key), explain });
 
 /** De codesleutels blijven gelijk bij herschikken, vertalen en uitbreiden. Dit zijn begripsvragen naast de programmacheck. */
-export const lessonQuestions: Readonly<Record<string, readonly BilingualQuestion[]>> = {
+const programmaVragen: Readonly<Record<string, readonly BilingualQuestion[]>> = {
   'code-hallo-bordje': [single('start-hart', ['Waar zet je Toon plaatje om precies één keer, direct bij het starten, een hart te tonen?', 'Where do you put Show image to show a heart exactly once, immediately at startup?'], [
     ['start', 'In Bij start', 'In On start'], ['repeat', 'In Steeds', 'In Forever'], ['button', 'Onder Bij knop A', 'Under On button A'], ['shake', 'Onder Bij schudden', 'Under On shake'],
   ], 'start', ['Bij start loopt één keer meteen als het bordje begint. Een knop of schudbeweging komt pas later.', 'On start runs once immediately when the board starts. A button or shake event happens later.'])],
@@ -56,7 +56,7 @@ export const lessonQuestions: Readonly<Record<string, readonly BilingualQuestion
     ['different', 'Zien wanneer links en rechts iets anders meten', 'See when left and right read differently'], ['steer', 'De kant van het bijsturen daarop aanpassen', 'Choose the steering correction from that reading'], ['distance', 'De afstand tot een muur in centimeters meten', 'Measure distance to a wall in centimetres'], ['map', 'De hele route al kennen voordat hij rijdt', 'Know the whole route before moving'],
   ], ['different', 'steer'], ['Het verschil tussen links en rechts vertelt aan welke kant de lijn onder de auto zit.', 'The difference between left and right tells which side of the car is over the line.'])],
   'code-uit-het-doolhof': [single('geen-vaste-route', ['De gang krijgt een bocht vóór de oude bocht. Waarom kan de auto opnieuw een route zoeken?', 'The corridor gains a turn before the old turn. Why can the car find a route again?'], [
-    ['rules', 'Hij meet onderweg en beslist telkens met dezelfde regels', 'It measures as it goes and decides each time using the same rules'], ['route', 'Hij herhaalt blind exact dezelfde reeks bochten', 'It blindly repeats the exact same turns'], ['stored', 'Hij leest stiekem een volledige plattegrond uit zijn geheugen', 'It secretly reads a full map from memory'], ['motor', 'De motor onthoudt zelf waar elke muur staat', 'The motor remembers where every wall is'],
+    ['rules', 'Hij meet onderweg en beslist telkens met dezelfde regels', 'It measures on the way and decides with the same rules'], ['route', 'Hij herhaalt blind exact dezelfde reeks bochten', 'It blindly repeats the exact same turns'], ['stored', 'Hij leest stiekem een volledige plattegrond uit zijn geheugen', 'It secretly reads a complete floor plan stored in its memory'], ['motor', 'De motor onthoudt zelf waar elke muur staat', 'The motor remembers where every wall is'],
   ], 'rules', ['De nieuwe bocht geeft nieuwe metingen. De regels kunnen dus een andere beslissing nemen.', 'The new turn gives new readings, so the rules can make a different decision.'])],
   'code-bezorgrobot': [order('stop-vinkje', ['Zet de bezorging in volgorde, vanaf de lijn tot het vinkje.', 'Order the delivery, from following the line to showing the tick.'], [
     ['follow', 'Volg de lijn zolang het pakje ver weg is', 'Follow the line while the parcel is far away'], ['detect', 'Meet dat het pakje dichtbij is', 'Measure that the parcel is close'], ['stop', 'Stop de wielen vóór het pakje', 'Stop the wheels before the parcel'], ['mark', 'Toon het vinkje voor bezorgd', 'Show the tick for delivered'],
@@ -103,7 +103,7 @@ export const lessonQuestions: Readonly<Record<string, readonly BilingualQuestion
     ['sample', 'Meet de spanning van de sensor opnieuw.', 'Read the sensor voltage again.'], ['log', 'Schrijf die meting naar de shell.', 'Print that reading to the shell.'], ['constant', 'Schrijf steeds een vast zelfgekozen getal.', 'Always print a fixed number you chose.'], ['digital', 'Vervang het meetgetal altijd door 0 of 1.', 'Always replace the reading with 0 or 1.'],
   ], ['sample', 'log'], ['De analoge ingang levert een meetgetal. Toon dát getal om veranderingen in het licht terug te zien.', 'The analogue input gives a reading. Display that number to see changes in light.'])],
   'code-nachtlampje-pico': [single('grens-kiezen', ['Het lampje schakelt op het verkeerde moment tijdens schemering. Wat pas je aan?', 'The light switches at the wrong time at dusk. What should you change?'], [
-    ['threshold', 'De grens waarmee Als de lichtmeting vergelijkt', 'The threshold that If compares the light reading with'], ['title', 'De naam van het lampje in de uitleg', 'The name of the light in the explanation'], ['print', 'De volgorde van de letters in de shellmelding', 'The letter order in the shell message'], ['constant', 'Vervang elke meting door dezelfde vaste waarde', 'Replace every reading with the same fixed value'],
+    ['threshold', 'De grens waarmee Als de lichtmeting vergelijkt', 'The threshold that If compares the light reading with'], ['title', 'De naam van het lampje in de uitleg', 'The name of the light in the explanation'], ['print', 'De volgorde van de letters in de shellmelding', 'The letter order in the shell message'], ['constant', 'Vervang elke meting door dezelfde vaste waarde', 'Replace every single reading with the same fixed value'],
   ], 'threshold', ['De drempel bepaalt aan welke kant van de grens je het donker noemt.', 'The threshold determines which readings count as dark.'])],
 
   'code-hallo-esp32': [multi('pin-en-shell', ['Welke twee handelingen heb je nodig om het lampje te laten knipperen en tegelijk hallo in de shell te tonen?', 'Which two actions do you need to blink the light and say hello in the shell?'], [
@@ -125,3 +125,303 @@ export const lessonQuestions: Readonly<Record<string, readonly BilingualQuestion
     ['auto', 'Automatisch: de lichtmeting bepaalt of de lamp aan gaat.', 'Automatic: the light reading determines whether the light comes on.'], ['off', 'Altijd uit: de lamp blijft uit, ook bij donker.', 'Always off: the light stays off, even in darkness.'], ['reverse', 'Altijd uit: zet de lamp aan wanneer het donker is.', 'Always off: turn the light on when it gets dark.'], ['same', 'Automatisch: negeer de sensor en laat de lamp steeds aan.', 'Automatic: ignore the sensor and keep the light on.'],
   ], ['auto', 'off'], ['De stand bepaalt welke regel geldt. In Altijd uit gaat de keuze van de gebruiker vóór de meting.', 'The mode selects the rule. In Always off, the user’s choice takes priority over the reading.'])],
 };
+
+/** Per programmeerles twee vragen over de techniek erachter: hoe een sensor meet, waarom iets bijstuurt, wat een pootje doet. */
+export const werkingVragen: Readonly<Record<string, readonly BilingualQuestion[]>> = {
+  'code-hallo-bordje': [
+    single('plaatje-van-lichtjes', ['Hoe maakt het bordje een plaatje, zoals een hart?', 'How does the board make a picture, such as a heart?'], [
+      ['pattern', 'Het zet een patroon van lichtjes aan', 'It turns on a pattern of lights'], ['ink', 'Het tekent met een dun lijntje inkt', 'It draws with a thin line of ink'], ['colour', 'Het laat één lichtje van kleur wisselen', 'It makes one light change colour'], ['photo', 'Het toont een foto uit zijn geheugen', 'It shows a photo from its memory'],
+    ], 'pattern', ['Het scherm is 5 bij 5 lichtjes. Elk lichtje is aan of uit, en samen vormen ze het plaatje.', 'The display is 5 by 5 lights. Each light is on or off, and together they form the picture.']),
+    single('programma-is-rijtje', ['Wat is een programma voor het bordje?', 'What is a program for the board?'], [
+      ['steps', 'Een rijtje opdrachten op volgorde', 'A list of instructions in order'], ['picture', 'Een plaatje dat het bordje onthoudt', 'A picture that the board remembers'], ['power', 'De stroom die door het bordje loopt', 'The current that flows through the board'], ['button', 'Een knop die je op het bordje indrukt', 'A button that you press on the board'],
+    ], 'steps', ['Het bordje voert de opdrachten één voor één uit, in de volgorde waarin ze staan.', 'The board carries out the instructions one by one, in the order they are listed.']),
+  ],
+  'code-kloppend-hart': [
+    single('beweging-uit-plaatjes', ['Het bordje toont alleen losse plaatjes. Waarom zie je toch een hart kloppen?', 'The board only shows separate pictures. Why do you still see a heart beating?'], [
+      ['flip', 'Plaatjes om en om met een pauze lijken te bewegen', 'Pictures in turn with a pause seem to move'], ['slide', 'Het bordje schuift de lichtjes heel langzaam opzij', 'The board slowly slides the lights sideways'], ['bright', 'De lichtjes worden steeds een beetje feller', 'The lights keep getting a little brighter'], ['builtin', 'Het bordje heeft een klopprogramma ingebouwd', 'The board has a built-in heartbeat program'],
+    ], 'flip', ['Je ogen plakken plaatjes die snel na elkaar komen aan elkaar. Zo werkt ook een tekenfilm.', 'Your eyes join up pictures that follow each other quickly. A cartoon works the same way.']),
+    single('zonder-wachten', ['Wat gebeurt er als je de Wacht-blokken weglaat?', 'What happens if you leave out the Wait blocks?'], [
+      ['fast', 'De plaatjes wisselen te snel voor je ogen', 'The pictures switch too fast for your eyes'], ['slow', 'Het hart klopt dan juist heel erg langzaam', 'The heart then beats very slowly instead'], ['skip', 'Het bordje slaat het kleine hart helemaal over', 'The board skips over the small heart completely'], ['stop', 'Het bordje stopt na het eerste plaatje', 'The board stops after the first picture'],
+    ], 'fast', ['Het bordje doet duizenden opdrachten per seconde. Zonder pauze zie je de wisseling niet meer.', 'The board carries out thousands of instructions per second. Without a pause you no longer see the change.']),
+  ],
+  'code-je-naam': [
+    single('letters-als-getallen', ['Hoe bewaart een computer de letters van je naam?', 'How does a computer store the letters of your name?'], [
+      ['numbers', 'Als een getal per letter', 'As a number for each letter'], ['voice', 'Als een opname van je stem', 'As a recording of your voice'], ['photo', 'Als een foto van je handschrift', 'As a photo of your handwriting'], ['lights', 'Als lichtjes die steeds aan blijven', 'As lights that stay on all the time'],
+    ], 'numbers', ['Elke letter heeft een vast getal, zoals 65 voor A. Bij elk getal weet het bordje welke lichtjes aan moeten.', 'Each letter has a fixed number, such as 65 for A. For each number the board knows which lights to switch on.']),
+    single('waarom-schuiven', ['Waarom schuift je naam voorbij in plaats van in één keer te verschijnen?', 'Why does your name scroll past instead of appearing all at once?'], [
+      ['fit', 'Op 25 lichtjes past maar één letter', 'Only one letter fits on 25 lights'], ['power', 'Schuivende tekst kost het bordje minder stroom', 'Scrolling text uses less power on the board'], ['memory', 'Het bordje kan maar één letter onthouden', 'The board can only remember one letter'], ['random', 'Zo kan het bordje de letters door elkaar loten', 'That way the board can shuffle the letters'],
+    ], 'fit', ['Het scherm is klein. Door de tekst te laten schuiven zie je steeds een stukje, net als bij een lichtkrant.', 'The display is small. Scrolling the text shows one part at a time, just like a news ticker.']),
+  ],
+  'code-blij-of-boos': [
+    single('wat-is-gebeurtenis', ['Wat is een gebeurtenis (event) voor het bordje?', 'What is an event for the board?'], [
+      ['outside', 'Iets van buiten, zoals een druk op een knop', 'Something from outside, like a button press'], ['picture', 'Een plaatje dat het bordje op zijn scherm toont', 'A picture that the board shows on its display'], ['number', 'Een getal dat het bordje in zijn geheugen bewaart', 'A number that the board keeps in its memory'], ['loop', 'Een rijtje opdrachten dat zonder stoppen herhaalt', 'A list of instructions that repeats without stopping'],
+    ], 'outside', ['Een gebeurtenis komt van buiten het programma. Het programma wacht erop en reageert dan.', 'An event comes from outside the program. The program waits for it and then responds.']),
+    single('knop-merken', ['Hoe merkt het bordje dat je op knop A drukt?', 'How does the board notice that you press button A?'], [
+      ['check', 'Het kijkt steeds of de knop is ingedrukt', 'It keeps checking whether the button is pressed'], ['off', 'De knop zet het hele bordje even helemaal uit', 'The button switches the whole board off for a moment'], ['hear', 'Het bordje hoort het klikje van de knop', 'The board hears the click of the button'], ['camera', 'Het bordje ziet je vinger met een camera', 'The board sees your finger with a camera'],
+    ], 'check', ['Een ingedrukte knop maakt een verbinding. Het bordje kijkt heel vaak of die verbinding er is.', 'A pressed button makes a connection. The board checks very often whether that connection is there.']),
+  ],
+  'code-dobbelsteen': [
+    single('schudden-voelen', ['Hoe merkt het bordje dat je het schudt?', 'How does the board notice that you shake it?'], [
+      ['motion', 'Een bewegingssensor voelt het heen en weer gaan', 'A motion sensor feels it moving back and forth'], ['buttons', 'De knoppen worden tijdens het schudden ingedrukt', 'The buttons get pressed while you shake it'], ['mic', 'Het bordje hoort het rammelen met een microfoon', 'The board hears the rattling with its microphone'], ['lights', 'De lichtjes zien dat de kamer om je heen beweegt', 'The lights see the room around you moving'],
+    ], 'motion', ['In het bordje zit een bewegingssensor. Die meet hoe hard het bordje versnelt, en schudden geeft grote uitschieters.', 'Inside the board is a motion sensor. It measures how hard the board speeds up, and shaking gives big jumps.']),
+    single('willekeurig-betekent', ['Wat betekent willekeurig bij de dobbelsteen?', 'What does random mean for the dice?'], [
+      ['unknown', 'Je weet van tevoren niet welk getal komt', 'You cannot tell beforehand which number comes'], ['turns', 'De getallen komen netjes om de beurt', 'The numbers come neatly in turn'], ['hard', 'Het getal hangt af van hoe hard je schudt', 'The number depends on how hard you shake the board'], ['reset', 'Na een 6 komt er altijd weer een 1', 'After a 6 there is always a 1 again'],
+    ], 'unknown', ['Bij willekeurig kun je niet voorspellen wat er komt, net als bij een echte dobbelsteen.', 'With random you cannot predict what comes next, just like with a real dice.']),
+  ],
+  'code-teller': [
+    single('variabele-is-vakje', ['Wat is een variabele (variable)?', 'What is a variable?'], [
+      ['box', 'Een vakje in het geheugen met een naam', 'A named box in the memory'], ['button', 'Een knop die je zelf op het bordje zet', 'A button that you add to the board yourself'], ['light', 'Een lichtje dat het getal laat zien', 'A light that shows the number'], ['repeat', 'Een rijtje dat een vast aantal keer loopt', 'A list that runs a fixed number of times'],
+    ], 'box', ['In een variabele bewaart het bordje een getal, zodat het dat later weer kan gebruiken of veranderen.', 'In a variable the board keeps a number, so it can use or change it later.']),
+    single('verhogen-werkt-zo', ['Wat doet Verhoog tellen met 1 eigenlijk?', 'What does Change count by 1 actually do?'], [
+      ['add', 'Getal ophalen, 1 erbij, terugzetten', 'Fetch the number, add 1, put it back'], ['new', 'Een nieuw vakje maken met het getal 1', 'Make a new box with the number 1 in it'], ['shift', 'Het getal op het scherm een plekje opschuiven', 'Move the number on the display one place over'], ['append', 'Het cijfer 1 achter het oude getal schrijven', 'Write the digit 1 after the old number'],
+    ], 'add', ['Verhogen haalt het getal uit het vakje, telt er 1 bij op en zet het terug. Van 9 maakt het 10, niet 91.', 'Changing by 1 takes the number from the box, adds 1 and puts it back. 9 becomes 10, not 91.']),
+  ],
+  'code-aftellen': [
+    single('herhaal-of-steeds', ['Wat is het verschil tussen Herhaal 5 keer en Steeds?', 'What is the difference between Repeat 5 times and Forever?'], [
+      ['count', 'Herhaal stopt na 5 rondes, Steeds nooit', 'Repeat stops after 5 rounds, Forever never'], ['speed', 'Herhaal is sneller, Steeds is juist langzamer', 'Repeat is faster, Forever is slower instead'], ['numbers', 'Herhaal werkt alleen met getallen en plaatjes', 'Repeat only works with numbers and pictures'], ['button', 'Steeds loopt alleen als je op een knop drukt', 'Forever only runs when you press a button'],
+    ], 'count', ['Herhaal telt zijn rondes en gaat daarna verder met wat eronder staat. Steeds begint telkens opnieuw.', 'Repeat counts its rounds and then carries on with what comes after it. Forever starts again every time.']),
+    single('min-een-erbij', ['Aftel is 4. Wat wordt aftel na Verhoog aftel met -1?', 'Countdown is 4. What does countdown become after Change countdown by -1?'], [
+      ['three', '3', '3'], ['five', '5', '5'], ['minus', '-4', '-4'], ['fourteen', '-14', '-14'],
+    ], 'three', ['Er -1 bij optellen is hetzelfde als er 1 afhalen: 4 + (-1) = 3.', 'Adding -1 is the same as taking 1 away: 4 + (-1) = 3.']),
+  ],
+  'code-thermometer': [
+    single('wat-doet-sensor', ['Wat doet een sensor?', 'What does a sensor do?'], [
+      ['measure', 'Hij meet iets en geeft het als getal door', 'It measures something and passes it on as a number'], ['switch', 'Hij zet een lampje of motortje aan en uit', 'It switches a light or small motor on and off'], ['store', 'Hij bewaart getallen in het geheugen voor later', 'It keeps numbers in its memory to use again later on'], ['random', 'Hij kiest zelf een willekeurig getal uit', 'It picks a random number all by itself'],
+    ], 'measure', ['Een sensor zet iets uit de echte wereld, zoals warmte, om in een getal dat het programma kan lezen.', 'A sensor turns something from the real world, such as heat, into a number the program can read.']),
+    single('rustig-meten', ['Waarom meet de thermometer maar één keer per seconde?', 'Why does the thermometer measure only once per second?'], [
+      ['read', 'Zo blijft het getal rustig te lezen', 'That keeps the number easy to read'], ['broken', 'Sneller meten maakt de sensor kapot', 'Measuring faster breaks the sensor'], ['slow', 'Het bordje kan niet sneller rekenen', 'The board cannot calculate any faster'], ['warm', 'Anders wordt het bordje zelf te warm', 'Otherwise the board itself gets too warm'],
+    ], 'read', ['Temperatuur verandert langzaam. Elke seconde een nieuw getal is genoeg en springt niet heen en weer.', 'Temperature changes slowly. A new number every second is enough and does not jump around.']),
+  ],
+  'code-nachtlicht-code': [
+    single('als-is-ja-nee', ['Wat voor vraag stelt het blok Als?', 'What kind of question does the If block ask?'], [
+      ['yesno', 'Een vraag met ja of nee als antwoord', 'A question with yes or no as the answer'], ['number', 'Een vraag met een getal als antwoord', 'A question with a number as the answer'], ['button', 'Een vraag die jij met een knop beantwoordt', 'A question that you answer with a button'], ['once', 'Een vraag die het bordje maar één keer stelt', 'A question the board asks only once ever'],
+    ], 'yesno', ['Licht kleiner dan 50 is waar of niet waar. Bij ja doet het bordje het ene rijtje, bij nee het andere.', 'Light less than 50 is true or false. On yes the board runs one list, on no the other.']),
+    single('grens-afspreken', ['Waarom noemt het programma een lichtniveau onder de 50 donker?', 'Why does the program call a light level below 50 dark?'], [
+      ['agree', 'Die grens spreek je zelf af', 'You choose that boundary yourself'], ['max', 'De sensor kan niet boven de 50 meten', 'The sensor cannot measure above 50'], ['tens', 'Het bordje rekent alleen met tientallen', 'The board only calculates in tens'], ['off', 'Bij 50 gaat de lichtsensor vanzelf uit', 'At 50 the light sensor switches itself off'],
+    ], 'agree', ['De sensor geeft 0 tot 255. Waar donker begint, kies jij. Vind je 50 te donker, dan neem je een ander getal.', 'The sensor gives 0 to 255. Where dark begins is up to you. If 50 is too dark, pick another number.']),
+  ],
+  'code-steen-papier-schaar': [
+    single('getal-wordt-teken', ['Hoe kiest het bordje tussen steen, papier en schaar?', 'How does the board choose between rock, paper and scissors?'], [
+      ['draw', 'Het loot 1, 2 of 3; elk getal is een teken', 'It draws 1, 2 or 3; each number is a sign'], ['hand', 'Het herkent jouw hand met de lichtsensor', 'It recognises your hand with the light sensor'], ['order', 'Het wisselt steeds af in een vaste volgorde', 'It always takes turns in a fixed order'], ['winner', 'Het kiest altijd wat het vaakst heeft gewonnen', 'It always picks whatever has won most often'],
+    ], 'draw', ['Een computer kan alleen een getal loten. Jij spreekt af welk teken bij welk getal hoort.', 'A computer can only draw a number. You agree which sign belongs to which number.']),
+    single('keuze-bewaren', ['Waarom zet je het geloot getal eerst in de variabele keuze?', 'Why do you first put the drawn number in the variable choice?'], [
+      ['same', 'Zo vergelijk je steeds hetzelfde getal', 'So you compare the same number each time'], ['draw', 'Anders kan het bordje helemaal niet loten', 'Otherwise the board cannot draw at all'], ['even', 'Zo komt elk teken precies even vaak voor', 'So each sign comes up exactly as often'], ['fast', 'Een variabele maakt het loten een stuk sneller', 'A variable makes the drawing a lot faster'],
+    ], 'same', ['Zou elke Als zelf loten, dan krijgt elke vraag een ander getal. Soms is er dan geen enkel plaatje of zijn er twee.', 'If each If drew its own number, each question would get a different one. Then sometimes no picture shows, or two.']),
+  ],
+
+  'code-rij-naar-de-vlag': [
+    single('rijtijd-uitrekenen', ['De auto rijdt 15 centimeter per seconde. Hoe lang moet hij rijden voor 45 centimeter?', 'The car drives 15 centimetres per second. How long must it drive to cover 45 centimetres?'], [
+      ['three', '3 seconden', '3 seconds'], ['fifteen', '15 seconden', '15 seconds'], ['thirty', '30 seconden', '30 seconds'], ['fortyfive', '45 seconden', '45 seconds'],
+    ], 'three', ['Afstand is snelheid keer tijd. 15 centimeter per seconde keer 3 seconden is 45 centimeter.', 'Distance is speed times time. 15 centimetres per second times 3 seconds is 45 centimetres.']),
+    single('waarom-rechtdoor', ['Waarom rijdt de auto rechtdoor met links 50 en rechts 50?', 'Why does the car drive straight with left 50 and right 50?'], [
+      ['equal', 'Beide wielen draaien even snel', 'Both wheels turn equally fast'], ['front', 'Een voorwiel stuurt de auto recht', 'A front wheel steers the car straight'], ['sensor', 'De sensor houdt de auto op koers', 'The sensor keeps the car on course'], ['fifty', 'Bij 50 kan een auto niet draaien', 'At 50 a car is unable to turn'],
+    ], 'equal', ['Draaien beide wielen even hard, dan leggen ze even veel weg af en blijft de auto recht.', 'If both wheels turn equally fast, they cover the same distance and the car stays straight.']),
+  ],
+  'code-rij-een-vierkant': [
+    single('draaien-zonder-stuur', ['Hoe draait een auto die geen stuur heeft?', 'How does a car without a steering wheel turn?'], [
+      ['wheels', 'Door de wielen verschillend te laten draaien', 'By making the wheels turn differently'], ['caster', 'Door een los voorwieltje scheef te zetten', 'By turning a loose front wheel sideways'], ['faster', 'Door in de bocht juist veel harder te gaan rijden', 'By driving faster in the bend instead'], ['board', 'Door het bordje een kwartslag te draaien', 'By turning the board a quarter turn'],
+    ], 'wheels', ['Draait het ene wiel harder of de andere kant op dan het andere, dan draait de auto naar de kant van het langzame wiel.', 'If one wheel turns faster than the other, or the opposite way, the car turns towards the slower wheel.']),
+    single('vier-kwartslagen', ['Waarom maakt de auto vier keer een kwartslag voor een vierkant?', 'Why does the car make four quarter turns for a square?'], [
+      ['whole', 'Vier kwartslagen samen zijn één hele draai', 'Four quarter turns make one whole turn'], ['side', 'Elke zijde van het vierkant is een kwartslag lang', 'Each side of the square is a quarter turn long'], ['twice', 'Zo rijdt de auto twee keer helemaal rond', 'That way the car goes round twice'], ['motor', 'De motoren kunnen maar vier keer draaien', 'The motors can only turn four times'],
+    ], 'whole', ['Na vier hoeken van een kwartslag kijkt de auto weer dezelfde kant op als bij het begin, terug op zijn plek.', 'After four corners of a quarter turn the car faces the same way as at the start, back in its place.']),
+  ],
+  'code-stop-voor-de-muur': [
+    single('echo-geeft-afstand', ['Hoe weet de afstandssensor hoe ver de muur is?', 'How does the distance sensor know how far away the wall is?'], [
+      ['echo', 'Hij meet hoe lang de echo van een piepje duurt', 'It measures how long the echo of a beep takes'], ['photo', 'Hij maakt een foto en telt hoeveel stenen hij ziet', 'It takes a photo and counts how many bricks it sees'], ['heat', 'Hij meet hoe warm de muur aan de voorkant is', 'It measures how warm the front of the wall is'], ['map', 'Hij leest op een kaart waar de muur precies staat', 'It reads on a map exactly where the wall is'],
+    ], 'echo', ['Geluid gaat altijd even snel. Hoe langer het piepje heen en terug onderweg is, hoe verder de muur.', 'Sound always travels at the same speed. The longer the beep takes there and back, the farther the wall.']),
+    single('echo-later', ['De echo komt later terug dan net. Wat betekent dat?', 'The echo comes back later than just now. What does that mean?'], [
+      ['farther', 'De muur staat verder weg', 'The wall is farther away'], ['closer', 'De muur staat dichterbij', 'The wall is closer'], ['bigger', 'De muur is groter geworden', 'The wall has got bigger'], ['louder', 'Het piepje is harder geworden', 'The beep has become louder'],
+    ], 'farther', ['Een langere weg kost het geluid meer tijd. Een latere echo betekent dus een grotere afstand.', 'A longer path takes the sound more time. So a later echo means a greater distance.']),
+  ],
+  'code-volg-de-lijn': [
+    single('zwart-of-wit-zien', ['Hoe ziet een lijnvolger of de vloer zwart of wit is?', 'How does a line follower see whether the floor is black or white?'], [
+      ['reflect', 'Wit kaatst veel licht terug, zwart weinig', 'White reflects a lot of light, black little'], ['rough', 'Zwart is ruwer en dat voelt hij onder zich', 'Black is rougher and it feels that below it'], ['sound', 'Hij hoort het verschil als hij erover rijdt', 'It hears the difference as it drives over it'], ['map', 'Hij leest de kleur uit een kaart in zijn geheugen', 'It reads the colour from a map in its memory'],
+    ], 'reflect', ['Een lijnvolger schijnt licht op de vloer en meet hoeveel er terugkomt. Zwart slokt het licht op.', 'A line follower shines light on the floor and measures how much comes back. Black swallows the light.']),
+    single('rechts-ziet-zwart', ['Alleen de rechter sensor ziet nog zwart. Wat moet de auto doen?', 'Only the right sensor still sees black. What should the car do?'], [
+      ['right', 'Naar rechts bijsturen', 'Steer to the right'], ['left', 'Naar links bijsturen', 'Steer to the left'], ['straight', 'Hard rechtdoor rijden', 'Drive straight on fast'], ['back', 'Stoppen en achteruit', 'Stop and drive back'],
+    ], 'right', ['De lijn zit dan rechts onder de auto: hij is naar links afgedwaald. Bijsturen naar rechts brengt hem terug.', 'The line is then under the right side of the car: it has drifted left. Steering right brings it back.']),
+  ],
+  'code-uit-het-doolhof': [
+    single('weg-zonder-kaart', ['Waarom vindt de auto de weg zonder kaart van het doolhof?', 'Why does the car find its way without a map of the maze?'], [
+      ['rule', 'Hij meet steeds en volgt een simpele regel', 'It keeps measuring and follows a simple rule'], ['memory', 'Hij onthoudt elke route die ooit heeft gewerkt', 'It remembers every route that has ever worked'], ['flag', 'Hij ziet de vlag al vanaf het allereerste begin', 'It can see the flag right from the very start'], ['magnet', 'De gang trekt hem met magneten naar de vlag', 'The corridor pulls it to the flag with magnets'],
+    ], 'rule', ['Muur dichtbij? Draaien. Geen muur? Rechtdoor. Met die regel en nieuwe metingen past de auto zich aan elke gang aan.', 'Wall close? Turn. No wall? Straight on. With that rule and new readings the car adapts to any corridor.']),
+    single('wachten-bij-draaien', ['Waarom staat er een Wacht van 700 milliseconden na het draaien?', 'Why is there a Wait of 700 milliseconds after turning?'], [
+      ['quarter', 'Zo wordt het precies een kwartslag', 'That makes it exactly a quarter turn'], ['cool', 'Zo kan de sensor even afkoelen', 'That lets the sensor cool down'], ['flag', 'Zo weet de auto waar de vlag precies staat', 'That tells the car exactly where the flag is'], ['think', 'Zo zie jij dat de auto nadenkt', 'That shows you the car is thinking'],
+    ], 'quarter', ['De wielen draaien tegen elkaar in zolang je wacht. Hoe lang dat duurt, bepaalt hoe ver de auto draait.', 'The wheels turn against each other for as long as you wait. How long that lasts sets how far the car turns.']),
+  ],
+  'code-bezorgrobot': [
+    single('eerst-niet-botsen', ['Waarom kijkt de bezorgrobot eerst naar de afstand en pas daarna naar de lijn?', 'Why does the delivery robot check the distance first and only then the line?'], [
+      ['safety', 'Niet botsen is belangrijker dan rijden', 'Not crashing matters more than driving'], ['fast', 'De afstandssensor is de snelste van de twee', 'The distance sensor is the fastest one'], ['start', 'De lijn is alleen in het begin nodig', 'The line is only needed at the start'], ['both', 'Twee sensoren tegelijk lezen kan niet', 'Reading two sensors at once is impossible'],
+    ], 'safety', ['Wat bovenaan staat, gaat voor. Zo stopt de robot altijd voor het pakje, ook als hij midden op de lijn rijdt.', 'What comes first takes priority. So the robot always stops for the parcel, even right on the line.']),
+    single('stoppen-voor-nul', ['Waarom stopt de robot al onder 10 centimeter en niet pas bij 0?', 'Why does the robot stop below 10 centimetres and not only at 0?'], [
+      ['touch', 'Bij 0 heeft hij het pakje al geraakt', 'At 0 it has already hit the parcel'], ['max', '10 is de hoogste waarde van de sensor', '10 is the highest value of the sensor'], ['wheels', 'Onder de 10 gaan de wielen vanzelf uit', 'Below 10 the wheels stop by themselves'], ['faster', 'Bij 0 centimeter rijdt de auto juist harder', 'At 0 centimetres the car drives faster instead'],
+    ], 'touch', ['Afstand 0 betekent dat de auto ertegenaan staat. Een stopgrens met wat ruimte voorkomt dat hij botst.', 'A distance of 0 means the car is touching it. A stop limit with some room prevents a crash.']),
+  ],
+
+  'code-vochtmeter': [
+    single('vocht-geleidt', ['Hoe kan een vochtsensor met twee staafjes in de grond meten hoe nat die is?', 'How can a moisture sensor with two prongs in the soil measure how wet it is?'], [
+      ['conduct', 'Natte grond laat stroom beter door', 'Wet soil lets current through better'], ['warm', 'Natte grond is altijd een stuk warmer', 'Wet soil is always quite a bit warmer'], ['light', 'Droge grond geeft meer licht af', 'Dry soil gives off more light'], ['sound', 'Natte grond maakt meer geluid', 'Wet soil makes more noise'],
+    ], 'conduct', ['Water laat stroom door tussen de twee staafjes. Hoe natter de grond, hoe meer stroom en hoe hoger het getal.', 'Water lets current flow between the two prongs. The wetter the soil, the more current and the higher the number.']),
+    single('meting-negenhonderd', ['De vochtsensor geeft 0 tot 1023. Wat betekent een meting van 900?', 'The moisture sensor gives 0 to 1023. What does a reading of 900 mean?'], [
+      ['wet', 'De grond is vrij nat', 'The soil is quite wet'], ['dry', 'De grond is kurkdroog', 'The soil is bone dry'], ['broken', 'De sensor is kapot', 'The sensor is broken'], ['ml', 'Er zit precies 900 ml water in de pot', 'There is exactly 900 ml of water in the pot'],
+    ], 'wet', ['0 is droog en 1023 is nat. 900 zit dicht bij nat. Het getal zegt hoe nat, niet hoeveel water.', '0 is dry and 1023 is wet. 900 is close to wet. The number says how wet, not how much water.']),
+  ],
+  'code-hoogste-temperatuur': [
+    single('beginnen-bij-min-vijftig', ['Waarom begint hoogste op -50?', 'Why does highest start at -50?'], [
+      ['lower', 'Dan is de eerste meting altijd hoger', 'Then the first reading is always higher'], ['precise', 'Zo meet de sensor de temperatuur nauwkeuriger', 'That makes the sensor measure more precisely'], ['zero', 'Zo begint het weerstation gewoon bij nul', 'That way the weather station starts at zero'], ['on', 'Bij -50 gaat de sensor pas aan', 'At -50 the sensor switches on'],
+    ], 'lower', ['Het record moet de eerste echte meting kunnen worden. Met een heel laag begin lukt dat altijd.', 'The record must be able to become the first real reading. With a very low start that always works.']),
+    single('te-hoog-beginnen', ['Wat gaat er mis als hoogste begint op 100?', 'What goes wrong if highest starts at 100?'], [
+      ['never', 'Geen meting komt erboven, dus nooit een record', 'No reading goes above it, so never a record'], ['double', 'Het bordje rekent dan alle metingen dubbel', 'The board then counts every reading twice'], ['cold', 'De sensor meet vanaf dan alleen nog koude dagen', 'From then on the sensor only measures cold days'], ['same', 'Er gebeurt niets anders dan bij -50', 'Nothing different happens than with -50'],
+    ], 'never', ['Het bordje vervangt hoogste alleen door een grotere meting. Boven 100 graden komt het in huis nooit.', 'The board only replaces highest with a bigger reading. Indoors it never gets above 100 degrees.']),
+  ],
+  'code-ventilator': [
+    single('waarom-schakelmodule', ['Waarom zit er een schakelmodule tussen het bordje en de ventilator?', 'Why is there a switch module between the board and the fan?'], [
+      ['current', 'Een motor vraagt meer stroom dan het bordje geeft', 'A motor needs more current than the board gives'], ['quiet', 'De module maakt het geluid van de ventilator stiller', 'The module makes the noise of the fan much quieter'], ['direction', 'Zo draait de ventilator de goede kant op', 'That makes the fan turn the right way'], ['lights', 'Het bordje kan alleen lampjes aansturen', 'The board can only control lights'],
+    ], 'current', ['Het bordje geeft alleen een klein seintje. De module schakelt daarmee de grote stroom voor de motor.', 'The board only gives a small signal. The module uses it to switch the large current for the motor.']),
+    single('aan-is-drie-volt', ['Wat staat er op aansluiting 1 als het bordje hem aanzet?', 'What is on pin 1 when the board switches it on?'], [
+      ['three', 'Ongeveer 3 volt', 'About 3 volts'], ['mains', 'Precies 230 volt', 'Exactly 230 volts'], ['number', 'Een getal tot 1023', 'A number up to 1023'], ['picture', 'Een plaatje van een ventilator', 'A picture of a fan'],
+    ], 'three', ['Aan is ongeveer 3 volt, uit is 0 volt. Dat kleine verschil is het seintje voor de schakelmodule.', 'On is about 3 volts, off is 0 volts. That small difference is the signal for the switch module.']),
+  ],
+  'code-slagboom': [
+    single('servo-houdt-hoek', ['Wat maakt een servo anders dan een gewone motor?', 'What makes a servo different from an ordinary motor?'], [
+      ['angle', 'Hij draait naar een hoek en blijft daar staan', 'It turns to an angle and stays there'], ['spin', 'Hij draait rond zolang er stroom op staat', 'It keeps spinning while it has power'], ['spring', 'Hij werkt zonder stroom, alleen met een strakke veer', 'It works without power, only with a tight spring'], ['left', 'Hij kan alleen maar naar links draaien', 'It can only ever turn to the left'],
+    ], 'angle', ['In een servo meet een sensor de stand van de as. Hij draait tot de hoek klopt en houdt hem dan vast.', 'Inside a servo a sensor measures the position of the shaft. It turns until the angle is right and then holds it.']),
+    single('boom-rechtop', ['De boom ligt plat bij 0 graden. Welke hoek zet hem rechtop?', 'The barrier lies flat at 0 degrees. Which angle makes it stand upright?'], [
+      ['ninety', '90 graden', '90 degrees'], ['fortyfive', '45 graden', '45 degrees'], ['oneeighty', '180 graden', '180 degrees'], ['full', '360 graden', '360 degrees'],
+    ], 'ninety', ['Van plat naar rechtop is een kwartslag, en dat is 90 graden. Bij 180 ligt hij weer plat, de andere kant op.', 'From flat to upright is a quarter turn, which is 90 degrees. At 180 it lies flat again, the other way.']),
+  ],
+  'code-plantenwachter': [
+    single('pomp-gaat-uit', ['Waarom gaat de pomp vanzelf weer uit?', 'Why does the pump switch itself off again?'], [
+      ['sensor', 'De sensor meet dat de grond nat genoeg is', 'The sensor measures that the soil is wet enough'], ['empty', 'Het water in de pot is op', 'The water in the pot has run out'], ['timer', 'De pomp draait altijd een vaste tijd van tien seconden', 'The pump always runs for a fixed time of ten seconds'], ['count', 'Het bordje telt tot 300 en stopt dan', 'The board counts to 300 and then stops'],
+    ], 'sensor', ['Het water verandert de meting, en de meting bepaalt de pomp. Zo houdt het bordje de grond zelf op peil.', 'The water changes the reading, and the reading controls the pump. That way the board keeps the soil at the right level.']),
+    single('niet-klapperen', ['Rond 300 kan de pomp snel aan en uit springen. Wat helpt daartegen?', 'Around 300 the pump can quickly flick on and off. What helps against that?'], [
+      ['two', 'Pomp aan onder 300, pas uit boven 400', 'Pump on below 300, off only above 400'], ['same', 'Pomp aan en uit bij precies dezelfde grens', 'Pump on and off at exactly the same limit'], ['often', 'De sensor elke milliseconde laten meten', 'Let the sensor measure every millisecond'], ['harder', 'De pomp harder laten pompen bij 300', 'Make the pump pump harder at 300'],
+    ], 'two', ['Met één grens springt een meting die rond 300 wiebelt steeds heen en weer. Twee grenzen geven rust ertussen.', 'With one limit, a reading that wobbles around 300 keeps switching back and forth. Two limits give a calm gap in between.']),
+  ],
+  'code-deuralarm': [
+    single('magneet-in-contact', ['Hoe weet het deurcontact dat de deur dicht is?', 'How does the door contact know that the door is closed?'], [
+      ['magnet', 'De magneet ernaast houdt het contact dicht', 'The magnet next to it keeps the contact closed'], ['slam', 'Het voelt hoe hard de deur dichtslaat', 'It feels how hard the door slams shut'], ['camera', 'Het ziet met een camera of de deur dicht is', 'It sees with a camera whether the door is closed'], ['heat', 'Het meet de temperatuur van de deurpost', 'It measures the temperature of the door frame'],
+    ], 'magnet', ['In het contact zitten twee strookjes. De magneet trekt ze tegen elkaar; gaat de deur open, dan veren ze los.', 'Inside the contact are two thin strips. The magnet pulls them together; when the door opens, they spring apart.']),
+    single('boven-het-midden', ['Waarom kijkt het alarm of de meting boven 500 is, en niet of hij precies 1023 is?', 'Why does the alarm check whether the reading is above 500, and not whether it is exactly 1023?'], [
+      ['wobble', 'Een echte meting wijkt soms een beetje af', 'A real reading is sometimes a little off'], ['fast', 'Een getal als 500 meet het bordje veel sneller', 'The board measures a number like 500 much faster'], ['buzzer', 'Bij 1023 gaat de zoemer vanzelf al af', 'At 1023 the buzzer goes off by itself'], ['count', 'Het bordje kan niet tot 1023 tellen', 'The board cannot count up to 1023'],
+    ], 'wobble', ['Open kan ook 1019 of 1021 geven. Alles boven het midden open noemen werkt dan nog steeds.', 'Open might also give 1019 or 1021. Calling everything above the middle open still works then.']),
+  ],
+  'code-codeslot': [
+    single('opnieuw-tellen', ['Waarom zet het slot code na elke poging terug op 0?', 'Why does the lock set code back to 0 after every attempt?'], [
+      ['restart', 'Anders telt de volgende poging verder', 'Otherwise the next attempt keeps counting on'], ['open', 'Zo gaat de grendel vanzelf open', 'That makes the bolt open by itself'], ['forget', 'Anders vergeet het bordje de geheime code helemaal', 'Otherwise the board forgets the secret code completely'], ['change', 'Zo wordt de code elke keer anders', 'That makes the code different each time'],
+    ], 'restart', ['Zonder reset telt een nieuwe poging bij de oude op. Dan klopt twee keer A ook niet meer.', 'Without a reset a new attempt adds to the old one. Then pressing A twice no longer matches either.']),
+    single('drie-keer-a', ['Je drukt drie keer op A en dan op B. Wat doet het slot?', 'You press A three times and then B. What does the lock do?'], [
+      ['closed', 'Het blijft dicht', 'It stays closed'], ['open', 'Het gaat open', 'It opens'], ['half', 'Het gaat half open', 'It opens halfway'], ['both', 'Het gaat open en weer dicht', 'It opens and closes again'],
+    ], 'closed', ['B vergelijkt de teller met 2. Drie is niet gelijk aan 2, dus de servo blijft op 0 graden.', 'B compares the counter with 2. Three is not equal to 2, so the servo stays at 0 degrees.']),
+  ],
+
+  'code-hallo-pico': [
+    single('wat-is-pico', ['Wat is de Raspberry Pi Pico?', 'What is the Raspberry Pi Pico?'], [
+      ['computer', 'Een kleine computer die je programma uitvoert', 'A small computer that runs your program'], ['battery', 'Een losse batterij met een paar kleine lampjes erop', 'A separate battery with a few lights on it'], ['board', 'Een prikbord met vaste draadjes erin', 'A board with fixed wires in it'], ['screen', 'Een scherm dat laat zien wat je typt', 'A screen that shows what you type'],
+    ], 'computer', ['De Pico heeft een processor en geheugen, net als een gewone computer, maar zonder scherm of toetsenbord.', 'The Pico has a processor and memory, just like an ordinary computer, but no screen or keyboard.']),
+    single('pootje-aan', ['Wat gebeurt er op het pootje als het programma het lampje aanzet?', 'What happens on the pin when the program switches the light on?'], [
+      ['voltage', 'Er komt spanning op te staan', 'A voltage appears on it'], ['glow', 'Het pootje wordt warm en gloeit', 'The pin gets hot and glows'], ['screen', 'Er gaat een getal naar je scherm', 'A number goes to your screen'], ['loose', 'Het pootje gaat los van de Pico', 'The pin comes off the Pico'],
+    ], 'voltage', ['Aan zet ongeveer 3,3 volt op het pootje. Daardoor gaat er stroom door het lampje en brandt het.', 'On puts about 3.3 volts on the pin. That makes current flow through the light, so it shines.']),
+  ],
+  'code-lampje-op-het-prikbord': [
+    single('lampje-blijft-uit', ['Het programma draait, maar het lampje blijft uit. Wat kan de oorzaak zijn?', 'The program runs, but the light stays off. What could be the cause?'], [
+      ['reversed', 'Het lampje zit verkeerd om', 'The light is the wrong way round'], ['short', 'Het draadje is te kort', 'The wire is too short'], ['colour', 'Het lampje is rood in plaats van groen', 'The light is red instead of green'], ['near', 'De Pico staat te dicht bij het lampje', 'The Pico is too close to the light'],
+    ], 'reversed', ['Een lampje laat stroom maar in één richting door. Zit de lange poot niet aan de kant van de Pico, dan blijft hij uit.', 'A light lets current through in one direction only. If the long leg is not on the Pico side, it stays off.']),
+    single('waarom-stroomrem', ['Waarom zit er een stroomrem (weerstand) van 220 bij het lampje?', 'Why is there a 220 brake (resistor) with the light?'], [
+      ['limit', 'Hij beperkt de stroom door het lampje', 'It limits the current through the light'], ['blink', 'Hij laat het lampje sneller knipperen', 'It makes the light blink faster'], ['colour', 'Hij geeft het lampje een andere kleur', 'It gives the light a different colour'], ['store', 'Hij bewaart stroom voor als de Pico uit is', 'It stores current for when the Pico is off'],
+    ], 'limit', ['Zonder stroomrem gaat er te veel stroom door het lampje en het pootje. Dan kunnen ze allebei kapotgaan.', 'Without a brake too much current flows through the light and the pin. Then both can break.']),
+  ],
+  'code-stoplicht-pico': [
+    single('eigen-stroomrem', ['Waarom krijgt elk lampje van het stoplicht een eigen stroomrem?', 'Why does each light of the traffic light get its own brake?'], [
+      ['equal', 'Dan blijft elk lampje even fel', 'Then each light stays equally bright'], ['mix', 'Anders lopen de kleuren in elkaar over', 'Otherwise the colours run into each other'], ['fit', 'Eén stroomrem past niet op het prikbord', 'One brake does not fit on the board'], ['sync', 'Anders knipperen de lampjes niet gelijk', 'Otherwise the lights do not blink together'],
+    ], 'equal', ['Delen lampjes één stroomrem, dan moeten ze de stroom delen. Hoe meer er branden, hoe zwakker elk lampje.', 'If lights share one brake, they have to share the current. The more are on, the dimmer each light.']),
+    single('geel-korter', ['Waarom brandt geel korter dan groen en rood?', 'Why is amber on for less time than green and red?'], [
+      ['warn', 'Geel zegt alleen dat rood eraan komt', 'Amber only says that red is coming'], ['wear', 'Gele lampjes gaan sneller kapot', 'Amber lights break more quickly'], ['power', 'Geel gebruikt meer stroom dan de rest', 'Amber uses more current than the rest'], ['short', 'De Pico kan geel maar kort aanzetten', 'The Pico can only switch amber on briefly'],
+    ], 'warn', ['Geel is een waarschuwing. Die hoeft maar even te duren; groen en rood regelen het verkeer.', 'Amber is a warning. It only needs to last a moment; green and red control the traffic.']),
+  ],
+  'code-knop-en-lampje': [
+    single('pootje-laag-houden', ['Waarom leest GP16 een 0 als je de knop niet indrukt?', 'Why does GP16 read 0 when you are not pressing the button?'], [
+      ['pulldown', 'Een stroomrem in de Pico houdt het pootje laag', 'A brake inside the Pico keeps the pin low'], ['button', 'De knop stuurt dan zelf een 0', 'The button sends a 0 by itself'], ['off', 'Het pootje wordt dan helemaal uitgeschakeld door de Pico', 'The Pico then switches the pin off completely'], ['light', 'Het lampje trekt de spanning weg', 'The light pulls the voltage away'],
+    ], 'pulldown', ['Een losse knop verbindt niets. Een stroomrem in de Pico (pull-down) trekt het pootje dan naar 0 volt.', 'A released button connects nothing. A brake inside the Pico (pull-down) then pulls the pin to 0 volts.']),
+    single('drie-v-drie', ['Waarom gaat de knop naar 3V3 en niet naar VBUS?', 'Why does the button go to 3V3 and not to VBUS?'], [
+      ['five', 'VBUS geeft 5 volt, te veel voor een pootje', 'VBUS gives 5 volts, too much for a pin'], ['ab', 'VBUS is alleen voor de knoppen A en B', 'VBUS is only for buttons A and B'], ['near', '3V3 zit dichter bij de knop op het prikbord', '3V3 is closer to the button on the board'], ['bright', 'Via VBUS wordt het lampje te fel', 'Through VBUS the light gets too bright'],
+    ], 'five', ['Een pootje van de Pico kan hooguit 3,3 volt aan. De 5 volt van VBUS kan het kapotmaken.', 'A Pico pin can handle at most 3.3 volts. The 5 volts from VBUS can damage it.']),
+  ],
+  'code-teller-in-de-shell': [
+    single('elke-knop-eigen-pootje', ['Waarom krijgt elke knop een eigen pootje?', 'Why does each button get its own pin?'], [
+      ['which', 'Anders weet de Pico niet welke je indrukt', 'Otherwise the Pico cannot tell which you press'], ['wear', 'Anders gaan de knoppen veel sneller kapot dan normaal', 'Otherwise the buttons wear out much faster than usual'], ['count', 'Een pootje kan maar tot één tellen', 'A pin can only count up to one'], ['power', 'Zo komt er meer stroom in de Pico', 'That lets more current into the Pico'],
+    ], 'which', ['Op één pootje geven beide knoppen dezelfde 1. Met elk een eigen pootje ziet de Pico het verschil.', 'On one pin both buttons give the same 1. With a pin each, the Pico can tell them apart.']),
+    single('wat-is-shell', ['Wat is de shell?', 'What is the shell?'], [
+      ['lines', 'Regels die de Pico naar je computer schrijft', 'Lines that the Pico writes to your computer'], ['screen', 'Een schermpje dat op de Pico zit', 'A small screen on the Pico'], ['case', 'Het plastic omhulsel van de Pico', 'The plastic case around the Pico'], ['memory', 'Een geheugen dat alles bewaart als de Pico uitgaat', 'A memory that keeps everything when the Pico is off'],
+    ], 'lines', ['De Pico heeft geen scherm. Via de USB-kabel stuurt hij tekst naar je computer, en die zie je in de shell.', 'The Pico has no screen. It sends text to your computer over the USB cable, and you see it in the shell.']),
+  ],
+  'code-lichtmeter-pico': [
+    single('ldr-bij-licht', ['Wat doet de lichtsensor (LDR) als er meer licht op valt?', 'What does the light sensor (LDR) do when more light falls on it?'], [
+      ['smaller', 'Zijn weerstand wordt kleiner', 'Its resistance gets smaller'], ['bigger', 'Zijn weerstand wordt groter', 'Its resistance gets bigger'], ['glow', 'Hij wordt warm en gaat gloeien', 'It gets hot and starts to glow'], ['number', 'Hij maakt zelf een getal tot 1023', 'It makes a number up to 1023 itself'],
+    ], 'smaller', ['Licht maakt de lichtsensor een betere geleider. Er komt dan meer spanning op GP26.', 'Light makes the light sensor a better conductor. More voltage then reaches GP26.']),
+    single('spanningsdeler-nodig', ['Waarom zit er naast de lichtsensor een stroomrem van 10k?', 'Why is there a 10k brake next to the light sensor?'], [
+      ['divider', 'Zo verandert de spanning op GP26 met het licht', 'So the voltage on GP26 changes with the light'], ['colour', 'De stroomrem maakt de sensor gevoeliger voor kleur', 'The brake makes the sensor more sensitive to colour'], ['sound', 'Zonder stroomrem meet de sensor alleen geluid', 'Without a brake the sensor only measures sound'], ['bright', 'Zo brandt het lampje op GP15 niet te fel', 'So the light on GP15 does not shine too brightly'],
+    ], 'divider', ['Samen maken ze een spanningsdeler. De spanning ertussen hangt af van hoe groot de sensor is ten opzichte van de stroomrem.', 'Together they make a voltage divider. The voltage between them depends on the sensor compared with the brake.']),
+  ],
+  'code-nachtlampje-pico': [
+    single('grens-lager', ['Je kamer is overdag vrij donker en het lampje brandt de hele dag. Wat doe je?', 'Your room is fairly dark in daytime and the light is on all day. What do you do?'], [
+      ['lower', 'Kies een lagere grens dan 300', 'Choose a limit lower than 300'], ['higher', 'Kies een hogere grens dan 300', 'Choose a limit higher than 300'], ['flip', 'Zet het lampje verkeerd om', 'Put the light the wrong way round'], ['remove', 'Haal de stroomrem van 10k weg', 'Take out the 10k brake'],
+    ], 'lower', ['Onder de grens noemt het programma het donker. Met een lagere grens moet het nog donkerder worden voor het lampje aangaat.', 'Below the limit the program calls it dark. With a lower limit it must get even darker before the light comes on.']),
+    single('voordeel-programma', ['Een nachtlampje kan ook zonder programma, met alleen onderdelen. Wat is het voordeel van een programma?', 'A night light also works without a program, with parts only. What is the advantage of a program?'], [
+      ['change', 'Je past de grens aan zonder om te bouwen', 'You change the limit without rebuilding'], ['power', 'Een programma heeft helemaal geen stroom nodig', 'A program needs no power at all'], ['sensor', 'Een programma meet licht zonder lichtsensor', 'A program measures light without a light sensor'], ['bright', 'Het lampje gaat er een stuk feller van branden', 'It makes the light shine a lot brighter'],
+    ], 'change', ['De beslissing staat in het programma. Een ander getal typen is genoeg; je hoeft geen onderdeel te wisselen.', 'The decision lives in the program. Typing another number is enough; you do not have to swap any parts.']),
+  ],
+
+  'code-hallo-esp32': [
+    single('esp32-heeft-wifi', ['Wat zit er in de ESP32-C3 dat hem bijzonder maakt voor een computertje van een paar euro?', 'What does the ESP32-C3 have that makes it special for a tiny computer costing a few euros?'], [
+      ['wifi', 'Wifi', 'Wi-Fi'], ['screen', 'Een scherm', 'A screen'], ['battery', 'Een batterij', 'A battery'], ['speaker', 'Een luidspreker', 'A speaker'],
+    ], 'wifi', ['Met wifi kan de ESP32 met je telefoon en andere apparaten in huis praten.', 'With Wi-Fi the ESP32 can talk to your phone and other devices at home.']),
+    single('gpio-betekent', ['Wat betekent GPIO5?', 'What does GPIO5 mean?'], [
+      ['pin', 'Pootje 5, voor in- en uitgang', 'Pin 5, for input and output'], ['colours', 'Een lampje dat vijf kleuren kan geven', 'A light that can show five colours'], ['version', 'De vijfde versie van de ESP32', 'The fifth version of the ESP32'], ['wait', 'Een wachttijd van vijf seconden', 'A wait of five seconds'],
+    ], 'pin', ['GPIO is Engels voor in- en uitgang voor algemeen gebruik. Zo’n pootje kan iets aanzetten of iets lezen.', 'GPIO stands for general purpose input and output. Such a pin can switch something on or read something.']),
+  ],
+  'code-schakelaar-esp32': [
+    single('knop-veert-terug', ['Een knop veert terug als je loslaat. Hoe blijft het lampje dan toch aan?', 'A button springs back when you let go. How does the light still stay on?'], [
+      ['memory', 'Het bordje onthoudt de stand in een variabele', 'The board remembers the state in a variable'], ['stuck', 'De knop blijft ingedrukt hangen', 'The button stays stuck down'], ['hold', 'Het lampje houdt zelf nog een tijdje stroom vast', 'The light holds on to current for a while itself'], ['pin', 'GPIO10 blijft vanzelf op 3,3 volt staan', 'GPIO10 stays at 3.3 volts by itself'],
+    ], 'memory', ['De knop verandert alleen de variabele aan. Steeds kijkt naar die variabele en zet het lampje goed.', 'The button only changes the variable on. Forever looks at that variable and sets the light to match.']),
+    single('los-is-nul', ['Wat houdt GPIO10 op 0 als de knop los is?', 'What keeps GPIO10 at 0 when the button is released?'], [
+      ['pulldown', 'Een stroomrem in de chip', 'A brake inside the chip'], ['wifi', 'De wifi van de ESP32', 'The Wi-Fi of the ESP32'], ['leg', 'De lange poot van het lampje', 'The long leg of the light'], ['variable', 'De variabele aan in het geheugen', 'The variable on in the memory'],
+    ], 'pulldown', ['Een losse knop verbindt niets. Een stroomrem in de chip (pull-down) trekt het pootje dan naar 0 volt.', 'A released button connects nothing. A brake inside the chip (pull-down) then pulls the pin to 0 volts.']),
+  ],
+  'code-lichtmeter-esp32': [
+    single('welk-pootje-meet', ['Welk pootje van de ESP32-C3 kan een spanning meten in plaats van alleen 0 of 1?', 'Which pin of the ESP32-C3 can measure a voltage instead of just 0 or 1?'], [
+      ['gpio3', 'GPIO3', 'GPIO3'], ['gpio5', 'GPIO5', 'GPIO5'], ['gpio8', 'GPIO8', 'GPIO8'], ['gpio10', 'GPIO10', 'GPIO10'],
+    ], 'gpio3', ['Op de ESP32-C3 kunnen alleen GPIO0 tot en met GPIO4 een spanning meten. GPIO3 is er een van.', 'On the ESP32-C3 only GPIO0 to GPIO4 can measure a voltage. GPIO3 is one of them.']),
+    single('hand-erboven', ['Wat meet GPIO3 als je je hand boven de lichtsensor houdt?', 'What does GPIO3 measure when you hold your hand over the light sensor?'], [
+      ['lower', 'Een lager getal', 'A lower number'], ['higher', 'Een hoger getal', 'A higher number'], ['zero', 'Altijd precies 0', 'Always exactly 0'], ['max', 'Altijd precies 1023', 'Always exactly 1023'],
+    ], 'lower', ['Minder licht maakt de weerstand van de lichtsensor groter. Er komt minder spanning op GPIO3, dus een lager getal.', 'Less light makes the light sensor’s resistance bigger. Less voltage reaches GPIO3, so the number goes down.']),
+  ],
+  'code-lamp-via-telefoon': [
+    single('webpagina-is-tekst', ['Wat is een webpagina voor de ESP32?', 'What is a web page for the ESP32?'], [
+      ['text', 'Tekst die hij op verzoek terugstuurt', 'Text that it sends back on request'], ['picture', 'Een plaatje dat in de telefoon zit', 'A picture stored inside the phone'], ['app', 'Een app die je eerst moet installeren', 'An app that you have to install first'], ['cable', 'Een kabel tussen telefoon en bordje', 'A cable between phone and board'],
+    ], 'text', ['De telefoon vraagt om een adres. De ESP32 stuurt tekst terug, en de telefoon tekent daar de pagina van.', 'The phone asks for an address. The ESP32 sends back text, and the phone draws the page from it.']),
+    single('zelfde-wifi', ['Waarom moet je telefoon op hetzelfde wifi zitten als de ESP32?', 'Why must your phone be on the same Wi-Fi as the ESP32?'], [
+      ['local', 'Het adres werkt alleen in je eigen netwerk', 'The address only works in your own network'], ['battery', 'Anders is de batterij van de ESP32 te zwak', 'Otherwise the ESP32 battery is too weak'], ['draw', 'Anders kan de telefoon de knoppen niet tekenen', 'Otherwise the phone cannot draw the buttons'], ['two', 'Wifi werkt maar met twee apparaten tegelijk', 'Wi-Fi only works with two devices at once'],
+    ], 'local', ['Een adres als 192.168.1.23 geeft je router binnenshuis uit. Van buiten je netwerk is het niet te bereiken.', 'An address like 192.168.1.23 is handed out by your router at home. It cannot be reached from outside your network.']),
+  ],
+  'code-meting-op-telefoon': [
+    single('wat-zie-je', ['Het bordje meet elke halve seconde, de pagina ververst elke vijf seconden. Wat zie je?', 'The board measures every half second, the page refreshes every five seconds. What do you see?'], [
+      ['latest', 'De nieuwste meting op dat moment', 'The latest reading at that moment'], ['all', 'Alle metingen van de hele dag', 'Every reading of the whole day'], ['first', 'Alleen de meting van het begin', 'Only the reading from the start'], ['average', 'Het gemiddelde van de laatste tien metingen', 'The average of the last ten readings'],
+    ], 'latest', ['De variabele licht krijgt steeds een nieuwe meting. Bij het verversen toont de pagina wat er op dat moment in staat.', 'The variable light keeps getting a new reading. On refresh the page shows what is in it at that moment.']),
+    single('telefoon-vraagt', ['Hoe komt de lichtmeting op je telefoon?', 'How does the light reading get to your phone?'], [
+      ['request', 'De telefoon vraagt erom, de ESP32 antwoordt', 'The phone asks, the ESP32 answers'], ['camera', 'De telefoon meet het licht met zijn eigen camera', 'The phone measures the light with its own camera'], ['call', 'De ESP32 belt elke vijf seconden naar je telefoon', 'The ESP32 calls your phone every five seconds'], ['usb', 'De meting gaat via een USB-kabel naar je telefoon', 'The reading goes to your phone over a USB cable'],
+    ], 'request', ['Zo werkt het hele web: een apparaat vraagt een pagina op en de webserver stuurt hem terug.', 'That is how the whole web works: a device asks for a page and the web server sends it back.']),
+  ],
+  'code-slim-nachtlampje': [
+    single('auto-is-stand', ['Wat onthoudt de variabele auto?', 'What does the variable auto remember?'], [
+      ['mode', 'Welke stand je op je telefoon koos', 'Which mode you chose on your phone'], ['light', 'Hoeveel licht er op dit moment in de kamer is', 'How much light there is in the room right now'], ['broken', 'Of het lampje op GPIO5 stuk is gegaan', 'Whether the light on GPIO5 has broken'], ['time', 'Hoe laat het nu is volgens de telefoon', 'What time it is now according to the phone'],
+    ], 'mode', ['auto is 1 bij Automatisch en 0 bij Altijd uit. De knoppen op de pagina veranderen alleen die stand.', 'auto is 1 for Automatic and 0 for Always off. The buttons on the page only change that mode.']),
+    single('eerst-de-stand', ['Waarom kijkt het bordje eerst naar de stand en pas daarna naar het licht?', 'Why does the board check the mode first and only then the light?'], [
+      ['off', 'Bij Altijd uit doet het licht er niet toe', 'In Always off the light does not matter'], ['refresh', 'Licht meten kan pas na het verversen', 'Light can only be measured after a refresh'], ['sensor', 'De stand meet het bordje met de sensor', 'The board measures the mode with the sensor'], ['fast', 'Zo gaat de lamp veel sneller aan in het donker', 'That makes the light come on faster in the dark'],
+    ], 'off', ['De stand beslist welke regel geldt. Pas in Automatisch heeft de lichtmeting iets te zeggen.', 'The mode decides which rule applies. Only in Automatic does the light reading have a say.']),
+  ],
+};
+
+export const lessonQuestions: Readonly<Record<string, readonly BilingualQuestion[]>> = Object.fromEntries(
+  Object.entries(programmaVragen).map(([slug, qs]) => [slug, [...qs, ...(werkingVragen[slug] ?? [])]]),
+);
