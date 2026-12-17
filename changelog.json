@@ -1,5 +1,14 @@
 [
   {
+    "version": "0.324",
+    "date": "2026-12-17",
+    "changes": [
+      "Nieuwe les in het AI-pad en de route AI op het werk: Waarom een mens het laatste woord houdt, over menselijk toezicht en blind vertrouwen op de computer.",
+      "Schakel is er nu ook als pakket voor organisaties: de hele site als zip voor het intranet of een gedeelde schijf, zonder statistiek, reacties, chatmaatje, galerij, accounts en winkellinks. De zip hangt bij elke release.",
+      "In het pakket voor organisaties begint de uitleg Met vakwoorden."
+    ]
+  },
+  {
     "version": "0.323",
     "date": "2026-12-17",
     "changes": [

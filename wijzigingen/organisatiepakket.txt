@@ -1,2 +1,0 @@
-Schakel is er nu ook als pakket voor organisaties: de hele site als zip voor het intranet of een gedeelde schijf, zonder statistiek, reacties, chatmaatje, galerij, accounts en winkellinks. De zip hangt bij elke release.
-In het pakket voor organisaties begint de uitleg Met vakwoorden.
