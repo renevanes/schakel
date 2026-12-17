@@ -14,7 +14,7 @@ const LATER = ['pc-lessen', 'ai-programmeren-lessen', 'ai-lessen', 'ai-stap-less
   'lesson-art', 'lesson-art-stap', 'lesson-art-verdieping', 'lesson-art-vak', 'lesson-art-ai-vak', 'lesson-art-pad-verhaal', 'lesson-art-geschiedenis',
   'lesson-art-apparaten', 'lesson-art-ideeen', 'lesson-art-software'];
 /* Kijklessen die per deel in een eigen map staan. */
-const LATER_MAPPEN = ['src/content/apparaten/'];
+const LATER_MAPPEN = ['src/content/apparaten/', 'src/content/ai-stap/'];
 
 function staticGraph(start: string): Map<string, string | null> {
   const parent = new Map<string, string | null>([[resolve(start), null]]), queue = [resolve(start)];
