@@ -5,6 +5,7 @@ import { theoryPicture } from './course-pictures';
 import { theoryArt } from './term-art';
 import { extraTheoryArt } from './theory-art-verdieping';
 import { mountStairScene } from './lesson-scenes';
+import { artTeaser, mountArtTeaser } from './lesson-teaser';
 /**
  * De tab Theorie: van één schakelaar tot een processor. Elke module is een rijtje korte kaarten
  * met een proefje, daarna opdrachten. De rekenkern staat in theory-core.ts, de tekst in content/theorie.ts.
@@ -88,7 +89,7 @@ type State = Record<string, number | boolean | string>;
 function mountWidget(el: HTMLElement, w: Widget, report: (s: State) => void): void {
   const s: State = {};
   let draw: () => string = () => '';
-  const render = () => { el.innerHTML = draw(); report(s); };
+  const render = () => { el.innerHTML = draw(); mountArtTeaser(el); report(s); };
   const flip = (k: string) => { s[k] = !s[k]; };
   let click: (d: DOMStringMap) => void = (d) => { if (d.k) flip(d.k); };
   switch (w.t) {
@@ -145,18 +146,15 @@ function mountWidget(el: HTMLElement, w: Widget, report: (s: State) => void): vo
       draw = () => {
         const r = s.r as number, secs = (1.5 * r).toFixed(1).replace('.', lang === 'en' ? '.' : ',');
         return '<div class="row chips">' + [1, 2, 4].map((x) => '<button type="button" class="chip" data-r="' + x + '" aria-pressed="' + (x === r) + '">' + t('stroomrem ') + x * 10 + 'k</button>').join('') + '</div>' +
-          '<svg class="bucket" viewBox="0 0 120 120" aria-hidden="true"><path d="M30 20h60l-8 90H38z" class="pail"/><clipPath id="bk"><path d="M30 20h60l-8 90H38z"/></clipPath><rect x="20" y="110" width="80" height="90" class="water" clip-path="url(#bk)" style="--t:' + 1.5 * r + 's"/></svg>' +
-          '<p class="note">' + t('Vol na ongeveer ') + secs + ' s</p><div class="row"><button class="btn primary" type="button" data-fill>' + t('Laat vollopen') + '</button></div>';
+          artTeaser('<svg class="bucket" viewBox="0 0 120 120" aria-hidden="true"><path d="M30 20h60l-8 90H38z" class="pail"/><clipPath id="bk"><path d="M30 20h60l-8 90H38z"/></clipPath><g clip-path="url(#bk)"><rect x="20" y="110" width="80" height="90" class="water go" style="--t:' + 1.5 * r + 's"/></g></svg>') +
+          '<p class="note">' + t('Vol na ongeveer ') + secs + ' s</p>';
       };
-      click = (d) => {
-        if (d.r) s.r = +d.r;
-        if ('fill' in d) { const water = el.querySelector<SVGRectElement>('.water'); if (water) { water.classList.remove('go'); void water.getBoundingClientRect(); water.classList.add('go'); } return 'keep'; }
-      };
+      click = (d) => { if (d.r) s.r = +d.r; };
       break;
     }
     case 'tick':
-      draw = () => '<div class="ticker"><svg class="bucket small" viewBox="0 0 120 120" aria-hidden="true"><path d="M30 20h60l-8 90H38z" class="pail"/><clipPath id="bk2"><path d="M30 20h60l-8 90H38z"/></clipPath><rect x="20" y="20" width="80" height="90" class="water loopfill" clip-path="url(#bk2)"/></svg>' +
-        '<span class="lamp on blink" style="--c:#e0b000"><i></i>' + t('lampje') + '</span></div><p class="note">' + t('Loopt het emmertje vol, dan gaat het lampje aan. Loopt het leeg, dan gaat het uit.') + '</p>';
+      draw = () => artTeaser('<div class="ticker"><svg class="bucket small" viewBox="0 0 120 120" aria-hidden="true"><path d="M30 20h60l-8 90H38z" class="pail"/><clipPath id="bk2"><path d="M30 20h60l-8 90H38z"/></clipPath><g clip-path="url(#bk2)"><rect x="20" y="20" width="80" height="90" class="water loopfill"/></g></svg>' +
+        '<span class="lamp on blink" style="--c:#e0b000"><i></i>' + t('lampje') + '</span></div>') + '<p class="note">' + t('Loopt het emmertje vol, dan gaat het lampje aan. Loopt het leeg, dan gaat het uit.') + '</p>';
       break;
     case 'electrons':
       draw = () => {
@@ -342,6 +340,7 @@ const GOALS: Record<string, (s: State) => boolean> = {
   'of:0': (s) => !!s.out && s.count === 1,
   'binair-tellen:0': (s) => s.n === 6,
   'het-emmertje:0': (s) => s.r === 2,
+  'lekkend-geheugen:0': (s) => s.r === 4,
   'binair-optellen:1': (s) => !!s.allCarry,
   'hele-opteller:1': (s) => !!s.allCarry,
   'aftrekken:0': (s) => s.a === 7 && s.b === 5,

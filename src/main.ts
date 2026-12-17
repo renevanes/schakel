@@ -46,7 +46,6 @@ import { renderBuildTest } from './bouwtest';
 import { realWorldCard } from './real-world';
 import { lessonScene, samStairAction, sceneKind } from './lesson-scenes';
 import { highlightMotion, motionSnapshot } from './learning-motion';
-import { sceneExamples } from './scene-examples';
 import { videos } from './content/videos';
 import { SELF_BUILD, twinOf } from './content/zelf-bouwen';
 import { lessonModules, renderModule } from './theory';
@@ -246,27 +245,6 @@ function renderLesson(id: number, work?: 'real' | 'digital'): void {
   const partNames = L.parts.length ? benchList(L) : "";
   const scene = sceneKind(L.slug);
   let sceneBoard = false;
-  const example = sceneExamples[L.slug];
-  let exampleIndex = -1, exampleTimer: ReturnType<typeof setTimeout> | undefined;
-  const clearExample = () => {
-    clearTimeout(exampleTimer);
-    exampleTimer = undefined;
-    exampleIndex = -1;
-  };
-  const showExample = () => {
-    if (!example || !card.isConnected || phases[ph] !== 'probeer') { clearExample(); return; }
-    if (exampleIndex < 0) { st = {}; leds = L.logic({}, {}, {}); }
-    exampleIndex++;
-    setState(example[exampleIndex]);
-    if (exampleIndex + 1 >= example.length) clearExample();
-    render(card.querySelector('[data-scene-play]') === document.activeElement ? '[data-scene-play]' : undefined);
-    if (exampleIndex >= 0 && !reducedMotion()) exampleTimer = setTimeout(showExample, scene === 'night' ? 1850 : 920);
-  };
-  const exampleControls = () => example ? '<div class="scene-play-row"><button type="button" class="btn" data-scene-play>' +
-    (exampleIndex < 0 ? (reducedMotion() ? t('Bekijk het voorbeeld stap voor stap') : t('Speel het voorbeeld af')) :
-      reducedMotion() ? t('Volgende voorbeeldstap') : t('Stop het voorbeeld')) + '</button>' +
-    (exampleIndex >= 0 ? '<span role="status" class="note">'+t('Stap ')+(exampleIndex+1)+t(' van ')+example.length+'</span>' : '') + '</div>' : '';
-
   /* De proeven in de fase Proberen: één tegelijk, met Doe, Wat je ziet en Waarom. */
   const proeven = proevenFor(L.slug), proefOpen = new Set<number>();
   let proefAt = 0, proefTimer: ReturnType<typeof setTimeout> | undefined, proefJust = false, proefSheet = false, proefRest: State[] = [];
@@ -282,7 +260,7 @@ function renderLesson(id: number, work?: 'real' | 'digital'): void {
   };
   /** Laat het zien: de standen van de proef om de beurt, zodat je ziet wat er verandert. */
   const playProef = () => {
-    stopProef(); clearExample();
+    stopProef();
     proefRest = [...proeven[proefAt]?.zet ?? []];
     const wait = Math.max(60, Math.min(650, 4000 / Math.max(1, proefRest.length)));
     /* Speel de proef helemaal af, ook als hij halverwege al gelukt is: een knop die even ingedrukt wordt, moet ook weer los. */
@@ -336,7 +314,7 @@ function renderLesson(id: number, work?: 'real' | 'digital'): void {
   let workPref = work, digital = work === 'digital' || (!work && !built), onlineMode: 'bouw' | 'speel' = 'bouw', editExtra = false, moreExtra = false, pbHost: HTMLElement | null = null, pbOn = '', session: BoardSession | undefined;
   const keyOf = (p: Phase, i = 0) => p === 'doel' ? undefined : stepKey(p, p === 'bouw' || p === 'theorie' ? i : undefined);
   const links = useLessonLinks('les-' + id, address => {
-    clearExample(); stopProef(); sam.cancel(); stopSpeaking();
+    stopProef(); sam.cancel(); stopSpeaking();
     applyAddress(address); render(undefined, true); window.scrollTo(0, 0);
     const heading = card.querySelector<HTMLElement>('h1, h2, .count');
     if (heading) { heading.tabIndex = -1; heading.focus({ preventScroll: true }); }
@@ -379,10 +357,9 @@ function renderLesson(id: number, work?: 'real' | 'digital'): void {
     switch (phase) {
       case 'doel': {
         const computer = path.key === 'computer';
-        const playable = scene === 'stairs' || !!(scene && (computer ? circuitTeaserFrames(L).length > 1 : example));
+        const playable = scene === 'stairs' || !!(scene && circuitTeaserFrames(L).length > 1);
         const staticArt = () => lessonScene(L, {}, L.logic({}, {}, {}), 'down', false, false) || ioFigure(L) || storyFigure(L) || screenHero(L) || loopFigure(L) || (computer ? buildThumb(L) : '');
-        const hero = playable ? '<div data-circuit-teaser' + (computer ? ' data-teaser-auto' : '') + '></div>' :
-          computer ? artTeaser(staticArt(), true) : staticArt();
+        const hero = playable ? '<div data-circuit-teaser data-teaser-auto></div>' : artTeaser(staticArt());
         return lessonCover({
           title: L.title, goal: L.goal, learn: L.intro.learn,
           description: computer ? L.intro.cover ?? coverDescription(L.goal, L.intro.learn, L.intro.what, L.intro.happens) : L.intro.cover,
@@ -420,7 +397,7 @@ function renderLesson(id: number, work?: 'real' | 'digital'): void {
           const boardLink = '<button class="link scene-board-link" type="button" aria-expanded="' + sceneBoard +
             '" aria-controls="stage" data-scene-board>' + (sceneBoard ? t('Verberg het prikbord') : t('Bekijk ook het prikbord')) + '</button>';
           const work = scene ?
-            sceneControls(out) + (proeven.length ? '' : exampleControls() + '<p>' + rich(L.tryText) + '</p>') + boardLink :
+            sceneControls(out) + (proeven.length ? '' : '<p>' + rich(L.tryText) + '</p>') + boardLink :
             (proeven.length ? '' : '<p>' + rich(L.tryText) + '</p>') + (L.play === 'bits' ? '<div class="card stack" id="bits"></div>' : L.play === 'board' ? '<div class="card stack" id="board"></div>' : L.play === 'computer' ? '<div class="card stack" id="computer"></div>' : diagramFigure() + '<div class="card stack' + (inside() ? ' no-lamps' : '') + '">' + controls(L, st, out) + '</div>') + (diagram && built ? boardLink : '');
           /* Proef en opdracht samen in één scherm (keuze Rene, 15 dec 2026): de opdracht staat vast bovenin, de tekening en de knoppen eronder.
            * Na het lukken schuift de uitleg van onder omhoog. Op een breed scherm staan opdracht en tekening naast elkaar. */
@@ -600,7 +577,7 @@ function renderLesson(id: number, work?: 'real' | 'digital'): void {
   let lastMode: Phase | null = null;
   /** Ga d stops verder in de strook. Bij Snel sla je overgeslagen uitleg over, tenzij je zelf in de strook tikt. */
   const go = (d: number, exact = false) => {
-    clearExample(); stopProef(); sam.cancel(); stopSpeaking();
+    stopProef(); sam.cancel(); stopSpeaking();
     let i = here() + d;
     if (!exact) while (d && i > 0 && i < stops.length - 1 && isSkipped(stops[i])) i += Math.sign(d);
     i = Math.max(0, Math.min(stops.length - 1, i));
@@ -634,10 +611,6 @@ function renderLesson(id: number, work?: 'real' | 'digital'): void {
       card.querySelector<HTMLElement>('[data-proef]')?.scrollIntoView({ block: 'nearest' });
       card.querySelector<HTMLElement>('.proef-kop')?.setAttribute('tabindex', '-1'); card.querySelector<HTMLElement>('.proef-kop')?.focus({ preventScroll: true });
     }
-    else if ('scenePlay' in d) {
-      if (exampleIndex >= 0 && !reducedMotion()) { clearExample(); render('[data-scene-play]'); }
-      else showExample();
-    }
     else if ('stairSwitch' in d && (d.in === 'A' || d.in === 'B')) {
       sam.start(d.in);
     }
@@ -647,13 +620,12 @@ function renderLesson(id: number, work?: 'real' | 'digital'): void {
       card.querySelector<HTMLButtonElement>('[data-scene-board]')?.focus({ preventScroll:true });
     }
     else if (d.in && L.inputs.find((i) => i.id === d.in)?.tap) {
-      clearExample();
       const k = d.in;
       if (st[k]) return;
       setState({ ...st, [k]: true }); render(k);
       tapTimer = window.setTimeout(() => { setState({ ...st, [k]: false }); render(k); }, 300);
     }
-    else if (d.in) { clearExample(); stopProef(); setState({ ...st, [d.in]: !st[d.in] }); render(d.in); }
+    else if (d.in) { stopProef(); setState({ ...st, [d.in]: !st[d.in] }); render(d.in); }
     else if (d.step) { const n = step + +d.step; if (n < 0) go(-1); else if (n > last) go(1); else { step = n; render(); card.querySelector<HTMLElement>('.count')?.scrollIntoView({block:'nearest'}); card.querySelector<HTMLButtonElement>('[data-step="1"]')?.focus({preventScroll:true}); } }
     else if (d.test === 'yes') { buildReward=earn('build',L.slug); go(1); }
     else if (d.test === 'no') { helpAt = 0; render(); }
