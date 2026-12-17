@@ -19,7 +19,7 @@ describe('Van jouw computer naar je laptop', () => {
       expect(l.quiz.length, l.slug).toBeGreaterThanOrEqual(3);
       const words = [l.title, l.goal, l.learn, l.widget.h, l.widget.p, l.widget.goal, ...l.cards.flatMap((c) => [c.h, c.p]), ...l.quiz.flatMap((q) => [q.q, q.why, ...q.opts])];
       for (const [a, b] of words) { expect(a.trim(), l.slug).not.toBe(''); expect(b.trim(), l.slug).not.toBe(''); }
-      for (const q of l.quiz) { expect(q.a).toBeGreaterThanOrEqual(0); expect(q.a).toBeLessThan(q.opts.length); }
+      for (const q of l.quiz) for (const a of typeof q.a === 'number' ? [q.a] : q.a ?? []) { expect(a).toBeGreaterThanOrEqual(0); expect(a).toBeLessThan(q.opts.length); }
       expect(BOARD_SPOTS[l.spot!]).toBeDefined();
       if (l.built) expect(nl.lessons.some((x) => x.slug === l.built!.slug), l.built.slug).toBe(true);
     }

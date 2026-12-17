@@ -22,6 +22,7 @@ import { AIP_CHAPTER, AIP_CHAPTER_ID } from '../src/content/ai-programmeren-less
 import { SDATA_CHAPTER, SDATA_CHAPTER_ID } from '../src/content/sensor-data-lessen';
 import { PAD_VERHALEN, PAD_VERHAAL_IDS, padVerhaalChapter } from '../src/content/pad-verhaal';
 import type { PcLesson } from '../src/content/pc-lessen';
+import { notInReview } from '../src/herhalen-core';
 import { collect } from '../src/begrippen-plekken';
 import { findTerms } from '../src/begrippen-core';
 import { nl } from '../src/content/nl';
@@ -38,7 +39,10 @@ const SOURCES: Src[] = [
   ...PAD_VERHALEN.map((v): Src => ['verhalen', v.id, padVerhaalChapter(v), undefined, v.lessons.map((l) => l.slug)]),
 ];
 const HEAVY = new Set(['cards', 'quiz', 'make', 'widget']);
-const light = (l: PcLesson) => ({ ...Object.fromEntries(Object.entries(l).filter(([k]) => !HEAVY.has(k))), n: [l.cards.length, l.quiz.length, l.make ? l.make.steps.length : -1] });
+const light = (l: PcLesson) => {
+  const skip = notInReview(l);
+  return { ...Object.fromEntries(Object.entries(l).filter(([k]) => !HEAVY.has(k))), n: [l.cards.length, l.quiz.length, l.make ? l.make.steps.length : -1], ...(skip.length ? { noReview: skip } : {}) };
+};
 
 /** Per kijkles de begrippen in de gewone tekst, Met vakwoorden en Technisch, in het Nederlands en het Engels. */
 async function buildTerms(): Promise<string> {

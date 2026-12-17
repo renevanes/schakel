@@ -1,6 +1,7 @@
 /** Hoe apparaten werken, deel 6: Energie. */
 import type { PcLesson } from '../pc-lessen';
 import { card, q } from './kaart';
+import { order } from '../kijk-vragen';
 
 export const ENERGIE_LESSEN: PcLesson[] = [
   {
@@ -233,7 +234,7 @@ export const ENERGIE_LESSEN: PcLesson[] = [
     quiz: [
       q(['Wat doet licht in een zonnecel?', 'What does light do in a solar cell?'], [['Het slaat elektronen los, die een grens één kant op duwt', 'It knocks electrons loose, which a boundary pushes one way'], ['Het verwarmt water in het paneel, en de stoom maakt stroom', 'It heats water in the panel, and the steam makes current'], ['Het laat een klein wieltje in de cel ronddraaien', 'It makes a little wheel inside the cell spin round'], ['Het laadt een batterij die onder in het paneel zit', 'It charges a battery that sits at the bottom of the panel']], ['Zo maakt licht direct stroom, zonder iets dat draait.', 'That way light makes current directly, without anything turning.']),
       q(['Waarom liggen zonnepanelen in Nederland schuin?', 'Why do solar panels in the Netherlands lie at an angle?'], [['Zodat de zon er zo recht mogelijk op schijnt', 'So the sun shines on them as straight as possible'], ['Zodat er minder licht op valt en ze koel blijven', 'So less light falls on them and they stay cool'], ['Omdat alle daken in Nederland schuin zijn', 'Because all roofs in the Netherlands are slanted'], ['Omdat ze plat te heet worden en dan stukgaan', 'Because lying flat they get too hot and break']], ['Schuin licht verdeelt zich over meer paneel.', 'Slanted light spreads over more panel.']),
-      q(['Waarvoor dient de omvormer bij zonnepanelen?', 'What is the inverter for with solar panels?'], [['Gelijkstroom omzetten naar wisselstroom voor het huis', 'Changing direct current into alternating current for the home'], ['Het paneel de hele dag met de zon mee laten draaien', 'Turning the panel to follow the sun throughout the whole day'], ['De stroom van de middag bewaren voor de nacht', 'Storing the electricity from the afternoon for the night'], ['Het paneel koelen, zodat het op hete dagen meer geeft', 'Cooling the panel so that it delivers more on hot days']], ['Het huis en het net werken op wisselstroom van 50 hertz.', 'The house and the grid work on alternating current of 50 hertz.']),
+      order(['Van zonlicht tot stopcontact. Zet op volgorde.', 'From sunlight to socket. Put in order.'], [['Licht slaat een elektron los in het silicium', 'Light knocks an electron loose in the silicon'], ['De grens tussen de twee lagen duwt het één kant op', 'The boundary between the two layers pushes it one way'], ['Het paneel geeft gelijkstroom', 'The panel gives direct current'], ['Een kastje maakt er wisselstroom van voor het huis', 'A box turns it into alternating current for the house']], ['Het kastje heet de omvormer: het maakt van de gelijkstroom van het paneel wisselstroom van 50 hertz, net als die uit het stopcontact.', 'The box is called the inverter: it turns the panel’s direct current into alternating current of 50 hertz, just like that from the socket.']),
     ],
   },
   {

@@ -4,6 +4,7 @@
  * De proefjes staan in internet.ts, de rekenregels in netwerk-core.ts. Teksten als [Nederlands, Engels].
  */
 import type { PcLesson, PcQuestion, Words } from './pc-lessen';
+import { order } from './kijk-vragen';
 
 /* ---------- De gegevens van de proefjes ---------- */
 /** Hoe een website werkt: de stappen van adres tot pagina. */
@@ -185,7 +186,7 @@ export const INT_LESSONS: PcLesson[] = [
     quiz: [
       q(['Waarom is het land verdeeld in cellen?', 'Why is the country divided into cells?'], [['Zo kunnen veel telefoons dezelfde radiogolven delen', 'That way many phones can share the same radio waves'], ['Omdat een mast niet hoger mag zijn dan de huizen eromheen', 'Because a mast may not be taller than the houses around it'], ['Om de stroom voor de masten eerlijk te verdelen', 'To share the power for the masts out fairly'], ['Zodat elke gemeente een eigen telefoonnummer heeft', 'So that every town has its own phone number']], ['Cellen ver uit elkaar gebruiken dezelfde frequenties opnieuw.', 'Cells far apart reuse the same frequencies.']),
       q(['Waarom laadt alles traag op een druk concert?', 'Why does everything load slowly at a busy concert?'], [['Iedereen in de cel deelt de snelheid van dezelfde mast', 'Everyone in the cell shares the speed of the same mast'], ['De harde muziek stoort de radiogolven van de telefoons', 'The loud music disturbs the radio waves of the phones'], ['De accu’s raken leeg, en dan zendt een telefoon zwakker', 'The batteries run low, and then a phone sends more weakly'], ['De mast schakelt bij een concert over op een zuinige stand', 'At a concert the mast switches to a power-saving mode']], ['Meer mensen, kleiner stukje per persoon.', 'More people, smaller piece per person.']),
-      q(['Hoe reist je bericht na de mast verder?', 'How does your message travel on after the mast?'], [['Meestal door glasvezel', 'Usually through fibre'], ['Van mast naar mast door de lucht', 'From mast to mast through the air'], ['Via een satelliet', 'Via a satellite'], ['Over de stroomkabels', 'Over the power cables']], ['De mast is alleen het laatste stukje.', 'The mast is only the last bit.']),
+      order(['Je stuurt een bericht met je telefoon. Zet de reis op volgorde.', 'You send a message with your phone. Put the journey in order.'], [['Je telefoon zendt het als radiogolf', 'Your phone sends it as a radio wave'], ['De mast in jouw cel vangt het op', 'The mast in your cell picks it up'], ['Een kastje bij de mast maakt er bits van', 'A box at the mast turns it into bits'], ['Door glasvezel gaat het naar de rest van het internet', 'Through glass fibre it goes to the rest of the internet']], ['Alleen het eerste stukje gaat door de lucht. Na de mast gaat het meeste van de reis gewoon door glas.', 'Only the first part goes through the air. After the mast most of the journey just goes through glass.']),
     ],
   },
   {

@@ -1,6 +1,7 @@
 /** Hoe apparaten werken, deel 2: Geluid als getallen. */
 import type { PcLesson } from '../pc-lessen';
 import { card, q } from './kaart';
+import { order } from '../kijk-vragen';
 
 export const GELUID_ALS_GETALLEN_LESSEN: PcLesson[] = [
   {
@@ -87,7 +88,7 @@ export const GELUID_ALS_GETALLEN_LESSEN: PcLesson[] = [
     quiz: [
       q(['Wat doet een DAC?', 'What does a DAC do?'], [['Hij maakt van getallen weer een spanning', 'It turns numbers back into a voltage'], ['Hij meet een spanning en maakt er een getal van', 'It measures a voltage and turns it into a number'], ['Hij maakt geluid harder', 'It makes sound louder'], ['Hij bewaart liedjes', 'It stores songs']], ['De DAC doet het omgekeerde van de omzetter bij de microfoon.', 'The DAC does the reverse of the converter at the microphone.']),
       q(['De schakelaars van een DAC tellen voor 8, 4, 2 en 1. Welke staan aan voor het getal 13?', 'The switches of a DAC count for 8, 4, 2 and 1. Which are on for the number 13?'], [['8, 4 en 1', '8, 4 and 1'], ['8, 2 en 1', '8, 2 and 1'], ['4, 2 en 1', '4, 2 and 1'], ['8 en 4', '8 and 4']], ['8 plus 4 plus 1 is 13.', '8 plus 4 plus 1 is 13.']),
-      q(['Waarom zit er een filter na de DAC?', 'Why is there a filter after the DAC?'], [['Het strijkt de hoekjes van het trapje glad', 'It smooths the corners of the staircase'], ['Het maakt het geluid harder voor de luidspreker', 'It makes the sound louder for the loudspeaker'], ['Het telt de getallen na of ze kloppen', 'It checks whether the numbers are right'], ['Het haalt de stilte tussen de liedjes weg', 'It removes the silence between songs']], ['De hoekjes zijn hoge tonen die niet bij de muziek horen.', 'The corners are high tones that do not belong to the music.']),
+      order(['Een liedje gaat van microfoon tot koptelefoon. Zet op volgorde.', 'A song goes from microphone to headphones. Put in order.'], [['De microfoon maakt van de trilling een spanning', 'The microphone turns the vibration into a voltage'], ['Die spanning wordt op vaste tijden gemeten, elke meting is een getal', 'That voltage is measured at fixed times, each measurement is a number'], ['Een DAC maakt van de getallen weer een spanning, eerst als trapje', 'A DAC turns the numbers back into a voltage, first as a staircase'], ['Een filter strijkt het trapje glad', 'A filter smooths out the staircase'], ['De luidspreker in je koptelefoon trilt mee', 'The speaker in your headphones vibrates along']], ['De DAC doet het omgekeerde van het meten bij de microfoon. Zijn trapje wordt pas een vloeiende golf na het filter.', 'The DAC does the opposite of the measuring at the microphone. Its staircase only becomes a smooth wave after the filter.']),
     ],
   },
   {

@@ -151,10 +151,14 @@ export interface KijkChapter { id: number; mod: string; chapter: { key: string; 
  * met loadKijk, per hoofdstuk. Een lespagina krijgt de les zelf uit zijn eigen bestand (apparaten.ts enz.).
  */
 const EMPTY = { w: '', h: ['', ''], p: ['', ''], goal: ['', ''] } as PcLesson['widget'];
-const COUNTS = new Map<string, [number, number, number]>();
+const COUNTS = new Map<string, [number, number, number]>(), NO_REVIEW = new Map<string, number[]>();
 export const KIJK: KijkChapter[] = KIJK_DATA.map((k) => ({
   id: k.id, mod: k.mod, chapter: k.chapter, ...(k.parts ? { parts: k.parts } : {}),
-  lessons: k.lessons.map(({ n, ...l }) => { COUNTS.set(l.slug, n); return { ...l, cards: [], quiz: [], widget: EMPTY } as PcLesson; }),
+  lessons: k.lessons.map(({ n, noReview, ...l }) => {
+    COUNTS.set(l.slug, n);
+    if (noReview) NO_REVIEW.set(l.slug, noReview);
+    return { ...l, cards: [], quiz: [], widget: EMPTY } as PcLesson;
+  }),
 }));
 const loaded = new Map<string, Promise<void>>();
 /** Laadt de kaarten, vragen en proefjes van de kijklessen: van de genoemde hoofdstukken (mod), of van alle. */
@@ -175,6 +179,8 @@ export function loadKijk(mods: string[] = Object.keys(KIJK_LOAD)): Promise<void>
 export const kijkLoaded = (): boolean => Object.keys(KIJK_LOAD).every((m) => loaded.has(m)) && KIJK.every((k) => k.lessons.every((l) => l.cards.length > 0 || COUNTS.get(l.slug)?.[0] === 0));
 /** Aantal kaarten, vragen en maakstappen (-1: niets te maken) van een kijkles, ook als die nog niet geladen is. */
 export const kijkCounts = (slug: string): [number, number, number] => COUNTS.get(slug) ?? [0, 0, -1];
+/** De vragen van een kijkles die in Herhalen komen (plek in quiz), ook als die nog niet geladen is. */
+export const kijkReviewable = (slug: string): number[] => Array.from({ length: kijkCounts(slug)[1] }, (_, n) => n).filter((n) => !NO_REVIEW.get(slug)?.includes(n));
 export const kijkItems = (k: KijkChapter): PathItem[] => k.lessons.map((l) => ({ slug: l.slug, title: w(l.title), goal: w(l.goal), href: '#' + l.slug, chapter: { key: k.chapter.key, title: w(k.chapter.title), sub: w(k.chapter.sub), icon: k.chapter.icon } }));
 /** De kijklessen Van jouw computer naar je laptop als lessen in het pad. */
 export const pcItems = (): PathItem[] => kijkItems(KIJK[0]);

@@ -1,6 +1,7 @@
 /** Hoe apparaten werken, deel 7: Magneten en motoren. */
 import type { PcLesson } from '../pc-lessen';
 import { card, q } from './kaart';
+import { multi } from '../kijk-vragen';
 
 export const MAGNETEN_LESSEN: PcLesson[] = [
   {
@@ -28,7 +29,7 @@ export const MAGNETEN_LESSEN: PcLesson[] = [
     widget: { w: 'elektromagneet', h: ['Til de paperclips', 'Lift the paper clips'], p: ['Kies hoeveel wikkelingen de spoel heeft en hoeveel stroom erdoor loopt. Hoe sterker de magneet, hoe meer paperclips hij tilt.', 'Choose how many turns the coil has and how much current flows through it. The stronger the magnet, the more paper clips it lifts.'], goal: ['Til precies 1, dan 3 en dan 5 paperclips.', 'Lift exactly 1, then 3 and then 5 paper clips.'] },
     quiz: [
       q(['Wat ontstaat er rond een draad met stroom?', 'What forms around a wire carrying current?'], [['Een magneetveld', 'A magnetic field'], ['Een zacht zoemend geluid', 'A soft humming sound'], ['Een klein beetje licht', 'A tiny bit of light'], ['Niets, zolang de draad koud is', 'Nothing, as long as the wire is cold']], ['Een kompas ernaast draait opzij.', 'A compass next to it turns aside.']),
-      q(['Hoe maak je een elektromagneet sterker?', 'How do you make an electromagnet stronger?'], [['Meer wikkelingen, meer stroom of een ijzeren kern', 'More turns, more current or an iron core'], ['Een dikkere laag isolatie om de draad heen wikkelen', 'Wrapping a thicker layer of insulation round the wire'], ['De spoel koud maken, want kou trekt ijzer aan', 'Making the coil cold, because cold attracts iron'], ['Een koperen kern erin, want koper geleidt beter', 'A copper core inside, because copper conducts better']], ['De velden van alle wikkelingen tellen op, en ijzer versterkt ze.', 'The fields of all the turns add up, and iron strengthens them.']),
+      multi(['Hoe maak je een elektromagneet sterker?', 'How do you make an electromagnet stronger?'], [['Meer wikkelingen', 'More turns'], ['Meer stroom', 'More current'], ['Een ijzeren kern erin', 'An iron core inside'], ['Een koperen kern erin', 'A copper core inside'], ['Een dikkere laag isolatie', 'A thicker layer of insulation']], [0, 1, 2], ['Elke wikkeling en elk beetje extra stroom maakt het veld sterker, en ijzer bundelt het. Koper en isolatie doen niets voor de magneet.', 'Every turn and every bit of extra current makes the field stronger, and iron bundles it. Copper and insulation do nothing for the magnet.']),
       q(['Wat doet een relais?', 'What does a relay do?'], [['Met een klein stroompje een grote stroom schakelen', 'Switching a large current with a small current'], ['Stroom bewaren voor als de batterij leeg is', 'Storing current for when the battery is empty'], ['Wisselstroom omzetten in stroom die één kant op gaat', 'Turning alternating current into current that flows one way'], ['Een magneet laten afkoelen als hij te heet wordt', 'Cooling a magnet down when it gets too hot']], ['De spoel trekt een lipje aan dat een tweede kring sluit.', 'The coil pulls a tab that closes a second circuit.']),
     ],
   },

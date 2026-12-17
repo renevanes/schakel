@@ -22,7 +22,7 @@ describe('Het verhaal: het begin van Computer bouwen', () => {
       expect(l.cards.length).toBeLessThanOrEqual(5);
       expect(l.quiz.length).toBeGreaterThanOrEqual(3);
       expect(l.make).toBeUndefined();
-      for (const qq of l.quiz) expect(qq.a).toBe(0);
+      for (const qq of l.quiz) if (!qq.kind) expect(qq.a).toBe(0);
     }
   });
   it('rekent letters om naar getallen en acht lampjes', () => {

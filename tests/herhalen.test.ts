@@ -17,7 +17,7 @@ describe('herhalen', () => {
     }
     expect(new Set(firsts).size).toBeGreaterThan(1);
     for (const L of nl.lessons.slice(0, 5)) for (const c of buildCards(nl, L, { part: 'p', word: 'w' })) expect(c.options[c.answer]).toBeTruthy();
-    expect(new Set(kijk.flatMap((L) => kijkCards(L, w).map((c) => c.id))).size).toBe(kijk.reduce((n, L) => n + L.quiz.length, 0));
+    expect(new Set(kijk.flatMap((L) => kijkCards(L, w).map((c) => c.id))).size).toBe(kijk.reduce((n, L) => n + L.quiz.filter((q) => !q.kind).length, 0));
   });
   it('neemt alleen lessen die klaar zijn en niet vandaag begonnen', () => {
     const today = 20000, day = (d: number) => new Date(d * 86400000).getTime() + 12 * 3600000;

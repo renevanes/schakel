@@ -6,6 +6,7 @@
  */
 import type { PcLesson, Words } from './pc-lessen';
 import { VOEDING_LESSEN } from './voeding-lessen';
+import { multi } from './kijk-vragen';
 
 const [SPANNING, BUFFER, DIMMEN] = VOEDING_LESSEN;
 
@@ -113,7 +114,7 @@ export const VAK_LESSONS: PcLesson[] = [
       { q: ['Hoeveel is 1 + 1 in de rekenkunde van Boole?', 'What is 1 + 1 in Boolean algebra?'], opts: [['1', '1'], ['2', '2'], ['0', '0'], ['10', '10']], a: 0, why: ['Plus betekent OF: zodra één ingang 1 is, is de uitkomst 1.', 'Plus means OR: as soon as one input is 1, the result is 1.'] },
       { q: ['Welke formule is gelijk aan ¬(A·B)?', 'Which formula equals ¬(A·B)?'], opts: [['¬A + ¬B', '¬A + ¬B'], ['¬A·¬B', '¬A·¬B'], ['¬A + B', '¬A + B'], ['A·B', 'A·B']], a: 0, why: ['De Morgan: niet allebei betekent dat er minstens één uit is.', 'De Morgan: not both means at least one is off.'] },
       { q: ['Hoeveel rijen heeft de waarheidstabel van een schakeling met 3 ingangen?', 'How many rows does the truth table of a circuit with 3 inputs have?'], opts: [['8', '8'], ['3', '3'], ['6', '6'], ['9', '9']], a: 0, why: ['Elke ingang verdubbelt het aantal combinaties: 2 × 2 × 2 = 8.', 'Every input doubles the number of combinations: 2 × 2 × 2 = 8.'] },
-      { q: ['Waarmee kun je A + A·B vervangen?', 'What can you replace A + A·B with?'], opts: [['A', 'A'], ['B', 'B'], ['A·B', 'A·B'], ['1', '1']], a: 0, why: ['Is A 1, dan is alles 1; is A 0, dan is A·B ook 0. B doet dus niet mee.', 'If A is 1, everything is 1; if A is 0, A·B is 0 too. So B does not matter.'] },
+      multi(['Welke formules zijn altijd gelijk aan A?', 'Which formulas are always equal to A?'], [['A·1', 'A·1'], ['A + A', 'A + A'], ['A + A·B', 'A + A·B'], ['A·0', 'A·0'], ['A + 1', 'A + 1']], [0, 1, 2], ['A·1 = A en A + A = A. En A + A·B: is A 1, dan is alles 1; is A 0, dan is A·B ook 0. A·0 is altijd 0 en A + 1 altijd 1.', 'A·1 = A and A + A = A. And A + A·B: if A is 1, everything is 1; if A is 0, then A·B is 0 too. A·0 is always 0 and A + 1 always 1.']),
     ],
   },
   {

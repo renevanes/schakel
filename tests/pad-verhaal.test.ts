@@ -32,7 +32,7 @@ describe('Het verhaal in elk pad', () => {
         expect(l.cards.length, l.slug).toBeLessThanOrEqual(5);
         for (const c of l.cards) { expect(c.levels?.bouwer, l.slug).toBeTruthy(); expect(c.levels?.maker, l.slug).toBeTruthy(); }
         expect(l.quiz.length, l.slug).toBe(3);
-        for (const q of l.quiz) { expect(q.a).toBe(0); expect(q.opts.length).toBe(4); }
+        for (const q of l.quiz) { if (q.kind) expect(q.opts.length).toBeGreaterThanOrEqual(4); else { expect(q.a).toBe(0); expect(q.opts.length).toBe(4); } }
         expect(l.make).toBeUndefined();
         expect(v.proeven[l.widget.w], l.slug).toBeTruthy();
         expect(widgets.has(l.widget.w), l.widget.w).toBe(false);

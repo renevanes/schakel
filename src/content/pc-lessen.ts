@@ -4,6 +4,7 @@
  * Teksten staan als [Nederlands, Engels], net als in code-lessen.ts.
  */
 import { KIJK_VERDIEPING } from './kijk-verdieping';
+import { multi } from './kijk-vragen';
 export type Words = [string, string];
 
 /** Het proefje op het scherm. Zie src/pc.ts. */
@@ -13,7 +14,12 @@ export type BoardSpot = 'cpu' | 'ram' | 'ssd' | 'pcie' | 'power' | 'chipset' | '
 
 /** Een uitlegkaart. levels: dezelfde uitleg met vakwoorden (bouwer) of technisch (maker); zonder levels is er één tekst. */
 export interface PcCard { h: Words; p: Words; levels?: { bouwer?: Words; maker?: Words } }
-export interface PcQuestion { q: Words; opts: Words[]; a: number; why: Words }
+/**
+ * Een vraag, net als de vragen van bouw- en programmeerlessen (question-core.ts). a: het goede antwoord.
+ * Meer goed (kind 'multiple'): a zijn alle goede antwoorden. Ordenen (kind 'order'): opts staan in de goede volgorde.
+ * Maak ze met order en multi uit kijk-vragen.ts.
+ */
+export type PcQuestion = { q: Words; opts: Words[]; why: Words } & ({ kind?: undefined; a: number } | { kind: 'multiple'; a: number[] } | { kind: 'order'; a?: undefined });
 export interface PcLesson {
   slug: string;
   title: Words;
@@ -115,7 +121,7 @@ export const PC_LESSONS: PcLesson[] = [
     ],
     widget: { w: 'flash', h: ['Zet de stroom uit', 'Switch the power off'], p: ['Zet bits aan in het werkgeheugen en in de opslag. Zet dan de stroom uit en weer aan. Wat is er over?', 'Switch on bits in working memory and in storage. Then switch the power off and on again. What is left?'], goal: ['Bewaar een getal zo dat het de stroom uit overleeft.', 'Store a number so that it survives the power going off.'] },
     quiz: [
-      q(['Waar staan je foto’s als de laptop uit is?', 'Where are your photos when the laptop is off?'], [['In de opslag (SSD of harde schijf)', 'In storage (SSD or hard disk)'], ['In het werkgeheugen (RAM)', 'In working memory (RAM)'], ['In de processor', 'In the processor'], ["In het geheugen van de videokaart","In the graphics card's memory"]], ['Alleen opslag onthoudt zonder stroom.', 'Only storage remembers without power.']),
+      multi(['Waar blijven je foto’s bewaard als de laptop uit is?', 'Where do your photos stay stored when the laptop is off?'], [['Op een SSD', 'On an SSD'], ['Op een harde schijf', 'On a hard disk'], ['In het werkgeheugen (RAM)', 'In working memory (RAM)'], ['In de processor', 'In the processor']], [0, 1], ['Een SSD en een harde schijf zijn opslag: die onthoudt alles zonder stroom. Het werkgeheugen en de processor vergeten alles als de stroom eraf gaat.', 'An SSD and a hard disk are storage: it remembers everything without power. Working memory and the processor forget everything when the power goes off.']),
       q(['Hoe bewaart een SSD een bit?', 'How does an SSD keep a bit?'], [['Met elektronen die opgesloten zitten in een stroomdeurtje', 'With electrons trapped inside a valve'], ['Met een magneetje op een schijf die heel snel ronddraait', 'With a little magnet on a disk that spins very fast'], ['Met een emmertje dat je steeds opnieuw moet bijvullen', 'With a bucket you have to keep topping up'], ["Met twee schakelaars die elkaar steeds aan houden","With two switches that keep holding each other on"]], ['Dat is flashgeheugen. Het magneetje is de harde schijf, het emmertje het werkgeheugen.', 'That is flash memory. The magnet is the hard disk, the bucket is working memory.']),
       q(['Waarom kopieert de laptop een app eerst naar het werkgeheugen?', 'Why does the laptop first copy an app to working memory?'], [['Werkgeheugen is veel sneller dan opslag', 'Working memory is much faster than storage'], ['Opslag kan geen programma’s bewaren', 'Storage cannot keep programs'], ['Zo wordt de app kleiner', 'That makes the app smaller'], ["De processor kan alleen uit de SSD lezen","The processor can only read from the SSD"]], ['De processor wil niet wachten. Uit werkgeheugen haalt hij opdrachten veel sneller.', 'The processor does not want to wait. It gets instructions much faster from working memory.']),
     ],

@@ -1,6 +1,7 @@
 /** Hoe apparaten werken, deel 10: Je telefoon van binnen. */
 import type { PcLesson } from '../pc-lessen';
 import { card, q } from './kaart';
+import { multi } from '../kijk-vragen';
 
 export const TELEFOON_LESSEN: PcLesson[] = [
   {
@@ -27,7 +28,7 @@ export const TELEFOON_LESSEN: PcLesson[] = [
     ],
     widget: { w: 'telefoonDelen', h: ['Welk onderdeel doet dit?', 'Which part does this?'], p: ['Kies bij elke taak het onderdeel in je telefoon dat het doet.', 'For each task, choose the part in your phone that does it.'], goal: ['Kies bij alle vijf het goede onderdeel.', 'Choose the right part for all five.'] },
     quiz: [
-      q(['Wat neemt de meeste ruimte in je telefoon in?', 'What takes up the most space in your phone?'], [['De accu', 'The battery'], ['De rekenchip', 'The computing chip'], ['De luidspreker', 'The loudspeaker'], ['De camera', 'The camera']], ['De printplaat is smal; de rest is vooral accu.', 'The circuit board is narrow; the rest is mostly battery.']),
+      multi(['Wat zit er samen in de grote chip van een telefoon?', 'What sits together in the big chip of a phone?'], [['De rekenkernen', 'The processor cores'], ['Het rekenwerk voor beeld', 'The graphics processing'], ['Een stuk voor AI', 'A part for AI'], ['De accu', 'The battery'], ['De antennes', 'The antennas']], [0, 1, 2], ['Wat in een pc losse onderdelen zijn, zit in een telefoon samen in één chip. De accu en de antennes zitten los; de accu neemt zelfs de meeste ruimte in.', 'What are separate parts in a PC sit together in one chip in a phone. The battery and the antennas are separate; the battery even takes up the most space.']),
       q(['Waarom heeft een telefoon snelle en zuinige rekenkernen?', 'Why does a phone have fast and efficient computing cores?'], [['Zwaar werk gaat snel, en bij weinig werk spaar je de accu', 'Heavy work goes fast, and with little work you save the battery'], ['De snelle zijn voor bellen, de zuinige voor berichtjes', 'The fast ones are for calling, the efficient ones for messages'], ['Eén soort is reserve voor als de andere kapot gaat', 'One kind is a spare for when the other breaks down'], ['De zuinige werken alleen voor de camera en het scherm', 'The efficient ones only work for the camera and the screen']], ['De telefoon kiest steeds welke kernen werken.', 'The phone keeps choosing which cores work.']),
       q(['Waarom wordt een spel soms schokkerig na een tijdje?', 'Why does a game sometimes get jerky after a while?'], [['De chip wordt te warm en gaat langzamer rekenen', 'The chip gets too hot and calculates more slowly'], ['De radio’s storen de chip als ze lang aanstaan', 'The radios disturb the chip if they stay on long'], ['Het scherm slijt na een tijdje en wordt trager', 'The screen wears out after a while and gets slower'], ['Het spel wordt expres moeilijker en dus zwaarder', 'The game gets harder on purpose and so heavier']], ['Een telefoon heeft geen ventilator.', 'A phone has no fan.']),
     ],

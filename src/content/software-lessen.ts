@@ -5,6 +5,7 @@
  * De proefjes staan in software.ts. Teksten als [Nederlands, Engels].
  */
 import type { PcLesson, Words } from './pc-lessen';
+import { multi } from './kijk-vragen';
 
 export const SOFT_CHAPTER_ID = 32;
 export const SOFT_CHAPTER = {
@@ -133,7 +134,7 @@ export const SOFT_LESSONS: PcLesson[] = [
     widget: { w: 'opdracht', h: ['Proefje: duidelijk of te vaag?', 'Try it: clear or too vague?'], p: ['Lees vijf opdrachten aan een AI die code schrijft.', 'Read five instructions to an AI that writes code.'], goal: ['Beoordeel alle vijf de opdrachten goed.', 'Judge all five instructions correctly.'] },
     quiz: [
       { q: ['Wat doet een AI met alles wat je niet zegt?', 'What does an AI do with everything you do not say?'], opts: [['Hij vult het zelf in, niet altijd zoals jij bedoelde', 'It fills it in itself, not always as you meant'], ['Hij vraagt altijd eerst wat je bedoelt', 'It always asks you first what you mean'], ['Hij laat het weg, want hij doet alleen wat er staat', 'It leaves it out, because it only does what is written'], ['Hij stopt en geeft een foutmelding', 'It stops and shows an error message']], a: 0, why: ['Een taalmodel kiest steeds wat het waarschijnlijkst lijkt.', 'A language model always picks what seems most likely.'] },
-      { q: ['Welke beschrijving van een fout helpt de AI het meest?', 'Which description of a bug helps the AI most?'], opts: [['Wat je deed, wat je verwachtte en wat er gebeurde', 'What you did, what you expected and what happened'], ['Het werkt niet, kun je het snel herstellen?', 'It does not work, can you fix it quickly?'], ['Er is ergens iets mis, zoek het en herstel het', 'Something is wrong somewhere, please find it and fix it'], ['Schrijf het hele programma opnieuw, maar beter', 'Write the whole program again, but better']], a: 0, why: ['Dan weet de AI waar hij moet zoeken.', 'Then the AI knows where to look.'] },
+      multi(['Wat zet je in een goede beschrijving van een fout voor een AI?', 'What do you put in a good description of a bug for an AI?'], [['Wat je deed', 'What you did'], ['Wat je verwachtte', 'What you expected'], ['Wat er gebeurde', 'What happened'], ['Alleen: het werkt niet', 'Only: it does not work'], ['Schrijf alles opnieuw, maar beter', 'Rewrite everything, but better']], [0, 1, 2], ['Met wat je deed, verwachtte en zag kan de AI de fout terugvinden. Bij het werkt niet moet hij raden, en alles opnieuw schrijven geeft vaak nieuwe fouten.', 'With what you did, expected and saw, the AI can find the bug. With it does not work it has to guess, and rewriting everything often brings new bugs.']),
       { q: ['Waarom laat je een AI eerst één klein stukje maken?', 'Why let an AI make one small piece first?'], opts: [['Je ziet meteen waar het misgaat', 'You see straight away where it goes wrong'], ['Kleine stukjes kosten niets, grote wel', 'Small pieces cost nothing, big ones do'], ['Een AI kan geen grote programma’s maken', 'An AI cannot write big programs at all'], ['Dan hoef je het daarna niet te testen', 'Then you do not need to test it afterwards']], a: 0, why: ['Een fout in een klein stukje vind je snel terug.', 'A mistake in a small piece is quick to find.'] },
     ],
   },

@@ -1,6 +1,7 @@
 /** Hoe apparaten werken, deel 8: Apparaten in huis. */
 import type { PcLesson } from '../pc-lessen';
 import { card, q } from './kaart';
+import { order } from '../kijk-vragen';
 
 export const IN_HUIS_LESSEN: PcLesson[] = [
   {
@@ -115,7 +116,7 @@ export const IN_HUIS_LESSEN: PcLesson[] = [
     widget: { w: 'wasStanden', h: ['Wat komt hierna?', 'What comes next?'], p: ['Je ziet de stand van de machine en wat er gebeurt. Kies naar welke stand hij gaat.', 'You see the state of the machine and what happens. Choose which state it goes to.'], goal: ['Doorloop het hele programma.', 'Go through the whole programme.'] },
     quiz: [
       q(['Wat is een toestandsmachine?', 'What is a state machine?'], [['Standen waarbij een gebeurtenis bepaalt welke stand de volgende is', 'States where an event decides which state comes next'], ['Een machine die alles tegelijk doet om tijd te sparen', 'A machine that does everything at once to save time'], ['Een machine die steeds dezelfde stap herhaalt tot je hem uitzet', 'A machine that keeps repeating the same step until you switch it off'], ['Een machine die de staat bestuurt, zoals een regering', 'A machine that runs the country, like a government']], ['Een wasmachine, een lift en verkeerslichten werken zo.', 'A washing machine, a lift and traffic lights work like this.']),
-      q(['Hoe weet een wasmachine dat er genoeg water in zit?', 'How does a washing machine know there is enough water in it?'], [['Een drukmeter meet hoe hoog het water staat', 'A pressure meter measures how high the water is'], ['Hij weegt de was en rekent uit hoeveel water dat is', 'It weighs the laundry and works out how much water that is'], ['Een camera in de deur kijkt hoe hoog het water staat', 'A camera in the door looks at how high the water is'], ['Hij telt de liters die door de kraan stromen', 'It counts the litres that flow through the tap']], ['Hoe meer water, hoe hoger de druk.', 'The more water, the higher the pressure.']),
+      order(['Zet de standen van een wasbeurt op volgorde.', 'Put the states of a wash in order.'], [['Vullen, tot de drukmeter genoeg water meldt', 'Filling, until the pressure meter reports enough water'], ['Wassen, tot de tijd om is', 'Washing, until the time is up'], ['Het water wegpompen', 'Pumping the water away'], ['Centrifugeren', 'Spinning']], ['Elke stand eindigt met een gebeurtenis, zoals genoeg druk of de tijd is om. Dan gaat de machine naar de volgende stand.', 'Each state ends with an event, such as enough pressure or time up. Then the machine goes to the next state.']),
       q(['Waarom heeft bijna elke stand een tijdslimiet?', 'Why does almost every state have a time limit?'], [['Zodat de machine niet eeuwig wacht als er iets mis is', 'So the machine does not wait forever if something is wrong'], ['Om stroom te sparen, want elke stand kost stroom', 'To save electricity, because every state uses power'], ['Omdat de was anders kreukt als hij te lang nat blijft', 'Because otherwise the laundry creases if it stays wet too long'], ['Om op het schermpje te tonen hoe lang het nog duurt', 'To show on the display how long it still takes']], ['Na te lang wachten gaat hij naar een foutstand.', 'After waiting too long it goes to an error state.']),
     ],
   },

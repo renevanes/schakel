@@ -28,7 +28,8 @@ test('elke bestaande beoordeelde lesvraag krijgt minstens vier verschillende NL/
     total++;
   }
   for (const chapter of KIJK) for (const lesson of chapter.lessons) lesson.quiz.forEach((q, i) => {
-    checkChoices(lesson.slug + ':' + i, q.a, q.opts.map(x => x[0]), q.opts.map(x => x[1]));
+    if (q.kind === 'order') return;
+    checkChoices(lesson.slug + ':' + i, typeof q.a === 'number' ? q.a : q.a[0], q.opts.map(x => x[0]), q.opts.map(x => x[1]));
     total++;
   });
   for (const [slug, v] of Object.entries(beginner)) {

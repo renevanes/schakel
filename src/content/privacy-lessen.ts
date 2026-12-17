@@ -4,6 +4,7 @@
  * De proefjes staan in netwerk.ts. Teksten als [Nederlands, Engels].
  */
 import type { PcLesson, PcQuestion, Words } from './pc-lessen';
+import { multi } from './kijk-vragen';
 
 /* ---------- De gegevens van de proefjes ---------- */
 /** Van vraag tot lijst: wat een zoekmachine na elkaar doet. */
@@ -137,7 +138,7 @@ export const PRIV_LESSONS: PcLesson[] = [
     quiz: [
       q(['Een echte foto kan toch misleiden. Hoe?', 'A real photo can still mislead. How?'], [['Hij staat bij een verhaal over een andere plek of tijd', 'It is shown with a story about another place or time'], ['Dat kan niet: een echte foto laat altijd zien wat er was', 'It cannot: a real photo always shows what was there'], ['Hij is zo scherp dat hij niet meer echt kan zijn', 'It is so sharp that it cannot still be real'], ['Hij is met een telefoon gemaakt, en die liegt vaker', 'It was taken with a phone, and phones lie more often']], ['Daarom zoek je op waar de foto eerder verscheen.', 'That is why you look up where the photo appeared before.']),
       q(['Je ziet geen enkel foutje in een foto. Wat weet je dan?', 'You see no mistake at all in a photo. What do you know then?'], [['Nog niets: kijk wie hem het eerst liet zien', 'Nothing yet: check who showed it first'], ['Dan is hij zeker echt, want AI maakt altijd foutjes', 'Then it is certainly real, as AI always makes mistakes'], ['Dan maakte een AI hem, want echte foto’s zijn nooit perfect', 'Then an AI made it, as real photos are never perfect'], ['Dan mag je hem gewoon delen, het klopt vast', 'Then you can just share it, it is surely right']], ['AI wordt steeds beter, dus de bron telt het zwaarst.', 'AI keeps getting better, so the source counts most.']),
-      q(['Wat kan er in de metadata van een foto staan?', 'What can be in the metadata of a photo?'], [['Wanneer, met welk toestel en waar hij gemaakt is', 'When, with which device and where it was taken'], ['De namen en adressen van iedereen op de foto', 'The names and addresses of everyone in the photo'], ['Hoeveel mensen de foto al mooi vonden', 'How many people have liked the photo so far'], ['Een stempel die zegt of de foto echt is of nep', 'A stamp that says whether the photo is real or fake']], ['Handig bij nakijken, en een reden om je plek uit te zetten.', 'Handy for checking, and a reason to switch off your location.']),
+      multi(['Wat kan er in de metadata van een foto staan?', 'What can be in the metadata of a photo?'], [['Wanneer hij gemaakt is', 'When it was taken'], ['Met welk toestel', 'With which device'], ['Waar hij gemaakt is', 'Where it was taken'], ['De namen van iedereen op de foto', 'The names of everyone in the photo'], ['Of de foto echt is of nep', 'Whether the photo is real or fake']], [0, 1, 2], ['Een camera schrijft de tijd, het toestel en vaak de plek in het bestand. Namen kent hij niet, en of een foto echt is staat er niet in: metadata kun je ook veranderen of weghalen.', 'A camera writes the time, the device and often the location into the file. It does not know names, and whether a photo is real is not in it: metadata can also be changed or removed.']),
     ],
   },
   {

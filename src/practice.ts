@@ -5,7 +5,7 @@ import { lang, t } from './i18n';
 import { answerButton, icon } from './icons';
 import { thumb } from './art';
 import { dailyWins, localDay, recordAnswer } from './practice-core';
-import { KIJK, kijkCounts, kijkLoaded, loadKijk } from './paths';
+import { KIJK, kijkLoaded, kijkReviewable, loadKijk } from './paths';
 import { ROUND, buildCards, kijkCards, ready, todayCards, todayCount, type ReviewCard } from './herhalen-core';
 import type { Lesson } from './content/types';
 
@@ -26,7 +26,7 @@ function poolIds(today: number): string[] {
   const ok = (slug: string) => ready(slug, store.done, store.started, today);
   return [
     ...C.lessons.filter((l) => ok(l.slug)).flatMap((l) => ['prediction', 'part', 'word'].map((k) => l.slug + '/' + k)),
-    ...KIJK.flatMap((k) => k.lessons).filter((l) => ok(l.slug)).flatMap((l) => Array.from({ length: kijkCounts(l.slug)[1] }, (_, n) => l.slug + '/quiz-' + n)),
+    ...KIJK.flatMap((k) => k.lessons).filter((l) => ok(l.slug)).flatMap((l) => kijkReviewable(l.slug).map((n) => l.slug + '/quiz-' + n)),
   ];
 }
 

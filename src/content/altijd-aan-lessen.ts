@@ -4,6 +4,7 @@
  * De proefjes staan in netwerk.ts, de rekenregels in netwerk-core.ts. Teksten als [Nederlands, Engels].
  */
 import type { PcLesson, PcQuestion, Words } from './pc-lessen';
+import { multi } from './kijk-vragen';
 
 /* ---------- De gegevens van de proefjes ---------- */
 /** Dubbel bewaren: twee schijven met gegevens en een controleschijf. In elke ronde is één schijf kapot (0, 1 of 2 = de controleschijf). */
@@ -77,7 +78,7 @@ export const ALT_LESSONS: PcLesson[] = [
     quiz: [
       q(['Waarom bewaart een datacenter alles minstens twee keer?', 'Why does a data centre store everything at least twice?'], [['Er gaan elke dag wel ergens schijven kapot', 'Disks break somewhere every day'], ['Zo wordt alles sneller', 'That makes everything faster'], ['Dat moet van de stroomleverancier', 'The power company requires it'], ['Eén schijf is te klein voor een bestand', 'One disk is too small for a file']], ['Bij honderdduizenden schijven is kapot gewoon.', 'With hundreds of thousands of disks, broken is normal.']),
       q(['Op een plek heeft schijf 1 een 1 en schijf 2 een 0. Wat zet de controleschijf daar?', 'At one position disk 1 has a 1 and disk 2 a 0. What does the check disk put there?'], [['1, zodat het aantal enen even is', '1, so the number of ones is even'], ['0, omdat er al een 0 staat', '0, because there is already a 0'], ['2, het aantal enen', '2, the number of ones'], ['Niets, alleen bij twee enen', 'Nothing, only with two ones']], ['Eén en één: twee enen, even.', 'One and one: two ones, even.']),
-      q(['Waartegen helpt een tweede schijf in dezelfde server niet?', 'What does a second disk in the same server not protect against?'], [['Brand, of iets per ongeluk wissen', 'Fire, or deleting something by accident'], ['Een schijf die opeens kapotgaat', 'A disk that suddenly breaks down'], ['Een schijf die na jaren versleten is', 'A disk that is worn out after years'], ['Een schijf die niet meer draait', 'A disk that no longer spins round']], ['Daarvoor heb je een kopie ergens anders nodig.', 'For that you need a copy somewhere else.']),
+      multi(['Waartegen helpt een tweede schijf in dezelfde server niet?', 'What does a second disk in the same server not protect against?'], [['Brand in het datacenter', 'A fire in the data centre'], ['Iets per ongeluk wissen', 'Deleting something by accident'], ['Een schijf die opeens kapotgaat', 'A disk that suddenly breaks'], ['Een schijf die na jaren versleten is', 'A disk that is worn out after years']], [0, 1], ['Brand raakt beide schijven tegelijk, en wat je wist, wordt op allebei gewist. Daarom bewaren datacenters ook een kopie op een andere plek. Tegen een kapotte of versleten schijf helpt de tweede wel.', 'A fire hits both disks at once, and what you delete is deleted on both. That is why data centres also keep a copy somewhere else. Against a broken or worn-out disk the second one does help.']),
     ],
   },
   {

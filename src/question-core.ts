@@ -1,4 +1,6 @@
 /** Lesvragen bewaren IDs, nooit letters, schermposities of vertalingen. */
+import type { PcQuestion, Words } from './content/pc-lessen';
+
 type Text = readonly [string, string];
 type QuestionSpec<S> = {
   id: string;
@@ -18,10 +20,17 @@ export function localQuestion(question: BilingualQuestion, language: 'nl' | 'en'
   return { ...question, prompt: question.prompt[pos], explain: question.explain[pos], options: question.options.map(o => ({ id: o.id, text: o.text[pos] })) };
 }
 
-/** Bestaande, geïndexeerde lesinhoud krijgt een adapter zonder nieuwe of verzonnen antwoordopties. */
-export function indexedQuestion(id: string, prompt: string, options: readonly string[], answer: number, explain: string): Question {
-  return { id, kind: 'single', prompt, explain, options: options.map((text, i) => ({ id: String(i), text })), answer: String(answer) };
+/** Bestaande, geïndexeerde lesinhoud krijgt een adapter zonder nieuwe of verzonnen antwoordopties.
+ * answer: het goede antwoord, de lijst goede antwoorden (meer goed), of niets bij ordenen: dan staan de opties in de goede volgorde. */
+export function indexedQuestion(id: string, prompt: string, options: readonly string[], answer: number | readonly number[] | undefined, explain: string): Question {
+  const opts = options.map((text, i) => ({ id: String(i), text }));
+  if (typeof answer === 'number') return { id, kind: 'single', prompt, explain, options: opts, answer: String(answer) };
+  return { id, kind: answer ? 'multiple' : 'order', prompt, explain, options: opts, answer: answer ? answer.map(String) : opts.map(o => o.id) };
 }
+
+/** Een vraag uit een kijkles. Ordenen en meer goed krijgen een eigen id, zodat een antwoord op de oude vraag met één goed antwoord niet meetelt. */
+export const kijkQuestion = (q: PcQuestion, n: number, w: (x: Words) => string): Question =>
+  indexedQuestion('quiz-' + n + (q.kind ? '-' + q.kind : ''), w(q.q), q.opts.map(w), q.a, w(q.why));
 
 /** Voor statische broncontrole: meerdere keuzes hebben minstens vier zinvolle, verschillende teksten nodig.
  * Of de afleiders inhoudelijk kloppen, blijft een inhoudelijke beoordeling. */

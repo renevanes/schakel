@@ -6,6 +6,7 @@
  * De proefjes staan in software.ts. Teksten als [Nederlands, Engels].
  */
 import type { PcLesson, Words } from './pc-lessen';
+import { order } from './kijk-vragen';
 
 export const AIP_CHAPTER_ID = 33;
 export const AIP_CHAPTER = {
@@ -186,7 +187,7 @@ export const AIP_LESSONS: PcLesson[] = [
     ],
     widget: { w: 'agent', h: ['Proefje: test of code?', 'Try it: test or code?'], p: ['Een AI-assistent maakt de korting van een webwinkel. Eén test faalt. Hij bedenkt twee manieren om de test groen te krijgen. Welke laat je hem doen?', 'An AI assistant makes the discount for a web shop. One test fails. It comes up with two ways to make the test green. Which do you let it do?'], goal: ['Kies de manier die de fout echt oplost.', 'Choose the way that really fixes the bug.'] },
     quiz: [
-      { q: ['Waarom schrijf je de tests eerst op?', 'Why write the tests down first?'], opts: [['Dan weet de AI precies wanneer het klopt', 'Then the AI knows exactly when it is right'], ['Dan hoeft de AI zelf geen code meer te schrijven', 'Then the AI no longer has to write any code'], ['Tests draaien sneller dan de code zelf', 'Tests run faster than the code itself'], ['Dan maakt de AI gegarandeerd geen fouten meer', 'Then the AI is sure never to make mistakes']], a: 0, why: ['De tests beschrijven wat jij wilt.', 'The tests describe what you want.'] },
+      order(['Zet op volgorde hoe een AI-assistent met tests werkt.', 'Put in order how an AI assistant works with tests.'], [['Jij schrijft voorbeelden op als tests', 'You write examples down as tests'], ['De AI schrijft de code', 'The AI writes the code'], ['De AI voert de tests uit en leest welke faalt', 'The AI runs the tests and reads which one fails'], ['De AI past de code aan en probeert opnieuw', 'The AI changes the code and tries again']], ['Omdat de tests er eerst staan, weet de AI precies wanneer hij klaar is: als alle tests slagen.', 'Because the tests are there first, the AI knows exactly when it is done: when all tests pass.']),
       { q: ['Een test faalt en de AI past de test aan. Wat is het gevaar?', 'A test fails and the AI changes the test. What is the danger?'], opts: [['Alles is groen, maar de fout zit er nog', 'Everything is green, but the bug is still there'], ['De computer raakt in de war en gaat kapot', 'The computer gets confused and breaks'], ['De test wordt te lang om nog te lezen', 'The test becomes too long to read'], ['Geen, de AI weet beter wat er moet gebeuren', 'None, the AI knows better what should happen']], a: 0, why: ['De test moest de fout juist vangen.', 'The test was meant to catch the bug.'] },
       { q: ['De AI-assistent wil oude bestanden wissen. Wat doe je?', 'The AI assistant wants to delete old files. What do you do?'], opts: [['Eerst lezen welke bestanden en waarom', 'First read which files and why'], ['Meteen ja zeggen, hij weet het beter', 'Say yes straight away, it knows better'], ['De computer uitzetten', 'Switch off the computer'], ['Hem een andere opdracht geven', 'Give it another task']], a: 0, why: ['Wissen draai je niet terug, en jij bent verantwoordelijk.', 'You cannot undo deleting, and you are responsible.'] },
     ],
