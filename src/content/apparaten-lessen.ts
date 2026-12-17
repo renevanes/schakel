@@ -34,7 +34,7 @@ export const APP_PARTS: { title: Words; sub: Words; first: string }[] = [
   { title: ['Radio', 'Radio'], sub: ['Golven zonder lucht, zender en draaggolf, AM en FM, afstemmen, de ontvanger, digitale radio en wifi', 'Waves without air, transmitter and carrier, AM and FM, tuning, the receiver, digital radio and wifi'], first: 'app-golven-zonder-lucht' },
   { title: ['Beeld', 'Pictures'], sub: ['Hoe je oog ziet, pixels, kleur uit drie lampjes, beweging, de camera en beeld kleiner maken', 'How your eye sees, pixels, colour from three lights, movement, the camera and making pictures smaller'], first: 'app-hoe-je-oog-ziet' },
   { title: ['Televisie en schermen', 'TV and screens'], sub: ['Lijn voor lijn, het beeldsignaal, LCD, OLED, beeld over een kabel, van uitzending tot stream en het aanraakscherm', 'Line by line, the video signal, LCD, OLED, pictures over a cable, from broadcast to stream and the touchscreen'], first: 'app-lijn-voor-lijn' },
-  { title: ['Energie', 'Energy'], sub: ['Batterij en accu, watt en kilowattuur, het stopcontact, veilig met stroom, het stroomnet, zon en wind, opslaan en het net in balans', 'Batteries and rechargeables, watts and kilowatt-hours, the socket, safety with electricity, the grid, sun and wind, storage and a balanced grid'], first: 'app-wat-er-in-een-batterij-gebeurt' },
+  { title: ['Energie', 'Energy'], sub: ['Batterij en accu, soorten batterijen, waarom een accu slijt, watt en kilowattuur, het stopcontact, veilig met stroom, het stroomnet, zon en wind, zonnestroom over het jaar, opslaan en het net in balans', 'Batteries and rechargeables, kinds of batteries, why a battery wears out, watts and kilowatt-hours, the socket, safety with electricity, the grid, sun and wind, solar power over the year, storage and a balanced grid'], first: 'app-wat-er-in-een-batterij-gebeurt' },
   { title: ['Magneten en motoren', 'Magnets and motors'], sub: ['Hoe stroom een magneet maakt, hoe een motor draait, hoe een dynamo stroom maakt, hoe een motor precies naar een stand gaat en hoe een elektrische fiets en auto rijden', 'How current makes a magnet, how a motor turns, how a dynamo makes electricity, how a motor goes exactly to a position and how an e-bike and an electric car run'], first: 'app-stroom-maakt-een-magneet' },
   { title: ['Apparaten in huis', 'Appliances at home'], sub: ['Hoe de magnetron, de inductieplaat, de koelkast, de wasmachine en de afstandsbediening werken', 'How the microwave, the induction hob, the fridge, the washing machine and the remote control work'], first: 'app-de-magnetron' },
   { title: ['Waar ben je?', 'Where are you?'], sub: ['Hoe GPS je plek uitrekent, hoe sonar en radar met een echo meten en hoe je telefoon voelt hoe hij staat', 'How GPS works out your place, how sonar and radar measure with an echo and how your phone senses which way it is held'], first: 'app-gps-en-satellieten' },
@@ -200,6 +200,19 @@ export const ACCU_GEBRUIK: { what: Words; ma: number }[] = [
   { what: ['In je zak met het scherm uit', 'In your pocket with the screen off'], ma: 20 },
 ];
 export const ACCU_KEUZES = [5, 10, 50, 200];
+/** Les Soorten batterijen: mag hij aan de lader (true) of niet? */
+export const OPLADEN_MAG: { what: Words; mag: boolean }[] = [
+  { what: ['Een gewone penlite met alkaline op het etiket', 'An ordinary AA battery with alkaline on the label'], mag: false },
+  { what: ['Een oplaadbare penlite van 1,2 volt', 'A rechargeable 1.2-volt AA battery'], mag: true },
+  { what: ['De knoopcel uit een autosleutel', 'The button cell from a car key'], mag: false },
+  { what: ['De accu van je telefoon', 'The battery of your phone'], mag: true },
+  { what: ['De blokbatterij uit een rookmelder', 'The block battery from a smoke detector'], mag: false },
+  { what: ['De accu van een elektrische tandenborstel', 'The battery of an electric toothbrush'], mag: true },
+];
+/** Les Waarom een accu slijt: powerbanks (milliampère-uur, volt) en de wattuur waaruit je kiest. Tot POWERBANK_MAX mag hij mee. */
+export const POWERBANKS: { mah: number; volt: number }[] = [{ mah: 10000, volt: 3.6 }, { mah: 20000, volt: 3.7 }, { mah: 50000, volt: 3.6 }];
+export const POWERBANK_KEUZES = [36, 74, 180, 360, 740];
+export const POWERBANK_MAX = 100;
 /** Les Watt en kilowattuur: apparaten met hun watt en uren per dag. */
 export const KWH_APPARATEN: { what: Words; w: number; uur: number }[] = [
   { what: ['Waterkoker, 6 minuten', 'Kettle, 6 minutes'], w: 2000, uur: 0.1 },
@@ -238,6 +251,14 @@ export const NET_STAPPEN: Words[] = [
 ];
 /** Les Het zonnepaneel: hoe hoog de zon staat (graden), eerst zomer dan winter. */
 export const ZON_HOOGTES = [60, 15];
+/** Les Zonnestroom over de dag en het jaar: een thuisbatterij van THUIS_ACCU kWh, en per dag wat er overdag over is en wat het huis 's avonds nodig heeft (kWh). */
+export const THUIS_ACCU = 5;
+export const THUIS_DAGEN: { what: Words; over: number; avond: number }[] = [
+  { what: ['Een zonnige dag in juni', 'A sunny day in June'], over: 8, avond: 4 },
+  { what: ['Een grijze dag in december', 'A grey day in December'], over: 2, avond: 5 },
+  { what: ['Een zonnige dag, en ’s avonds laadt de auto', 'A sunny day, and the car charges in the evening'], over: 9, avond: 7 },
+];
+export const THUIS_KEUZES = [0, 1, 2, 3, 4, 5];
 /** Les De windmolen: vanaf welke wind hij draait, vol vermogen haalt en stilgezet wordt (m/s). */
 export const WIND = { start: 3, vol: 12, storm: 25 };
 /** Les Energie opslaan: is het goed voor uren (true) of voor weken en langer (false)? */

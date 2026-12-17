@@ -157,7 +157,7 @@ export const KIJK: KijkChapter[] = KIJK_DATA.map((k) => ({
   lessons: k.lessons.map(({ n, noReview, ...l }) => {
     COUNTS.set(l.slug, n);
     if (noReview) NO_REVIEW.set(l.slug, noReview);
-    return { ...l, cards: [], quiz: [], widget: EMPTY } as PcLesson;
+    return { ...l, learn: ['', ''], cards: [], quiz: [], widget: EMPTY } as PcLesson;
   }),
 }));
 const loaded = new Map<string, Promise<void>>();

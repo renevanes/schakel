@@ -97,6 +97,8 @@ export const UITSTAPJES: Uitstapje[] = [
     p: ['Een oplader doet hetzelfde als de voeding van een pc: van 230 volt wisselstroom een paar volt gelijkstroom maken. Hoe dat werkt, zie je bij energie.', 'A charger does the same as the power supply of a PC: it makes a few volts of direct current from 230 volts of alternating current. How that works, you see in energy.'] },
   { from: 'pcb-een-nieuwe-accu', card: 0, to: 'app-de-accu',
     p: ['Een accu laadt op doordat de oplader de lithiumdeeltjes terugduwt naar waar ze vandaan kwamen. Hoe dat werkt en wat milliampère-uur zegt, zie je bij energie.', 'A battery charges because the charger pushes the lithium particles back to where they came from. How that works and what milliamp-hours mean, you see in energy.'] },
+  { from: 'app-waarom-een-accu-slijt', card: 2, to: 'pcb-een-nieuwe-accu',
+    p: ['Een oude accu die opzwelt, maakt binnenin gas: gebruik het apparaat dan niet meer en laad het niet op. Hoe je een versleten accu herkent en vervangt, zie je bij een computer langer laten meegaan.', 'An old battery that swells up is making gas inside: stop using the device and do not charge it. How you recognise and replace a worn-out battery, you see in keeping a computer going longer.'] },
   { from: 'pcb-een-tweede-leven', card: 1, to: 'toekomst-open-en-zuinig',
     p: ['Hoeveel stroom en grondstoffen alle computers samen kosten, is een grote vraag voor de toekomst. Daar zie je ook hoe chips zuiniger kunnen worden.', 'How much electricity and raw materials all computers together cost is a big question for the future. There you also see how chips can become more thrifty.'] },
   { from: 'vak-de-wetten-van-stroom', card: 0, to: 'app-stroom-uit-het-stopcontact',

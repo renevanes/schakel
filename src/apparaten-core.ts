@@ -165,6 +165,10 @@ export const signaalNiveaus = (lijn: string): number[] => [0, 1, ...[...lijn].ma
 export const serieVolt = (n: number, cel = 1.5): number => Math.round(n * cel * 10) / 10;
 /** Hoeveel uur een accu het volhoudt bij een vaste stroom. */
 export const accuUren = (mah: number, ma: number): number => mah / ma;
+/** Wattuur in een accu of powerbank: milliampère-uur maal de spanning, gedeeld door duizend. */
+export const wattuur = (mah: number, volt: number): number => Math.round((mah * volt) / 100) / 10;
+/** Kilowattuur die een huis 's avonds nog van het net haalt, als de thuisbatterij (accu kWh) overdag vult met wat over is. */
+export const vanHetNet = (over: number, avond: number, accu: number): number => Math.max(0, avond - Math.min(over, accu));
 /** Kilowattuur uit watt en uren. */
 export const kwh = (w: number, uur: number): number => Math.round((w * uur) / 10) / 100;
 /** Spanning van het stopcontact op een moment in milliseconde (50 hertz). */

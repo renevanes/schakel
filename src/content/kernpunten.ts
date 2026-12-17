@@ -206,6 +206,16 @@ export const KERNPUNTEN: Record<string, Point[]> = {
     ["Milliampère-uur gedeeld door de stroom geeft hoe lang hij het volhoudt.", "Milliamp-hours divided by the current give how long it lasts."],
     ["Hitte en steeds helemaal vol laden laten een accu sneller slijten.", "Heat and always charging completely full make a battery wear faster."],
   ],
+  'app-soorten-batterijen': [
+    ["Batterijen verschillen in hun stoffen, en daardoor in spanning en in of je ze mag opladen.", "Batteries differ in their materials, and so in voltage and in whether you may charge them."],
+    ["Een ingeslikte knoopcel brandt binnen twee uur een wond: meteen naar de spoedeisende hulp.", "A swallowed button cell burns a wound within two hours: go straight to the emergency department."],
+    ["Alle batterijen gaan naar de inleverbak, zodat de metalen terugkomen.", "All batteries go to the collection bin, so the metals come back."],
+  ],
+  'app-waarom-een-accu-slijt': [
+    ["Bij elk gebruik en door de tijd raakt er lithium vast, en past er minder in.", "With every use and over time lithium gets stuck, and less fits in."],
+    ["Kou maakt een accu even zwakker; warmte laat hem blijvend sneller slijten.", "Cold makes a battery weaker for a while; heat makes it wear faster for good."],
+    ["Een kapotte cel kan op hol slaan; laad grote accu’s niet onbewaakt en neem een powerbank mee in de handbagage.", "A broken cell can run away; do not charge big batteries unattended and take a power bank in your hand luggage."],
+  ],
   'app-watt-en-kilowattuur': [
     ["Watt zegt hoe snel een apparaat energie gebruikt.", "Watts say how fast a device uses energy."],
     ["Kilowattuur is watt maal uren, gedeeld door duizend.", "Kilowatt-hours are watts times hours, divided by a thousand."],
@@ -235,6 +245,11 @@ export const KERNPUNTEN: Record<string, Point[]> = {
     ["Licht slaat in silicium elektronen los, en een grens duwt ze één kant op.", "Light knocks electrons loose in silicon, and a boundary pushes them one way."],
     ["Een paneel vangt het meest als de zon er recht op schijnt.", "A panel catches the most when the sun shines straight onto it."],
     ["Een omvormer maakt van de gelijkstroom wisselstroom voor het huis.", "An inverter turns the direct current into alternating current for the house."],
+  ],
+  'app-zonnestroom-over-dag-en-jaar': [
+    ["Zonnepanelen geven het meest rond het middaguur en in de zomer: in juni zo’n zeven keer zoveel als in december.", "Solar panels give the most around midday and in summer: in June about seven times as much as in December."],
+    ["Wat het huis niet zelf gebruikt, gaat via de meter het net op.", "Whatever the house does not use itself goes onto the grid through the meter."],
+    ["Een thuisbatterij bewaart de middag voor de avond, maar niet de zomer voor de winter.", "A home battery keeps the afternoon for the evening, but not the summer for the winter."],
   ],
   'app-de-windmolen': [
     ["De wind draait de wieken, en de as draait een generator.", "The wind turns the blades, and the shaft turns a generator."],

@@ -6,6 +6,8 @@
 
 /** Gewone woorden: gewoon Nederlands of Engels, of een samenstelling van woorden die al uitgelegd zijn. Kleine letters. */
 export const GEWOON: string[] = [
+  /* Hoe apparaten werken, lessen Soorten batterijen, Waarom een accu slijt, Zonnestroom over de dag en het jaar (17 dec 2026). */
+  'aansteekt', 'acid', 'afleest', 'airline', 'azijn', 'bitter', 'bud', 'cotton', 'decemberdag', 'dishwasher', 'freezing', 'gereageerd', 'gesmolten', 'grinds', 'hardst', 'ingeleverd', 'junidag', 'knoopcellen', 'koele', 'kruipen', 'laadbeurt', 'luchtvaartmaatschappij', 'maalt', 'minkant', 'plakband', 'poeder', 'poets', 'powder', 'reacted', 'recyclefabriek', 'recycling', 'sticky', 'terminals', 'teruggeleverde', 'teruggewonnen', 'terugleverde', 'thuisbatterijen', 'vaatwasser', 'vergoeding', 'vinegar', 'voorloopt', 'vriespunt', 'warmen', 'wattenstaafje', 'wegbrandt', 'wegstrepen', 'zuur',
   /* Netwerk, vakroute protocollen en routering (17 dec 2026). */
   'acknowledgements', 'apparaatdeel', 'beginnummer', 'bevestigingen', 'bevestigingsnummer', 'broadcastadres', 'convergentietijd', 'cumulatief', 'cumulative', 'daarvóór', 'greeting', 'groetje', 'hashfunctie', 'heen-en-weers', 'heen-en-weertijd', 'hop', 'host', 'hostdeel', 'huisadressen', 'internetmodel', 'Internetproviders', 'kabelkopje', 'klokslag', 'netwerkadres', 'protocolstapel', 'reserveweg', 'retransmit', 'schaalfactor', 'selectieve', 'selective', 'shortage', 'slow', 'spine-leaf', 'spine-leaf-opbouw', 'standaardroute', 'stray', 'tabblad', 'tekort', 'telefoonlijnen', 'thuisnetwerken', 'timeout', 'transport', 'verdwaald', 'virtueel', 'Volgnummers', 'wrapping', 'zelfde',
   /* Rekenen met woorden en de voeding in de vakroute (dubbele stof samengevoegd, 17 dec 2026). */

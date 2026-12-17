@@ -38,7 +38,7 @@ const SOURCES: Src[] = [
   ['toekomst', TOEKOMST_CHAPTER_ID, TOEKOMST_CHAPTER], ['ideeen', IDEEEN_CHAPTER_ID, IDEEEN_CHAPTER], ['soft', SOFT_CHAPTER_ID, SOFT_CHAPTER], ['aip', AIP_CHAPTER_ID, AIP_CHAPTER], ['sdata', SDATA_CHAPTER_ID, SDATA_CHAPTER],
   ...PAD_VERHALEN.map((v): Src => ['verhalen', v.id, padVerhaalChapter(v), undefined, v.lessons.map((l) => l.slug)]),
 ];
-const HEAVY = new Set(['cards', 'quiz', 'make', 'widget']);
+const HEAVY = new Set(['cards', 'quiz', 'make', 'widget', 'learn']);
 const light = (l: PcLesson) => {
   const skip = notInReview(l);
   return { ...Object.fromEntries(Object.entries(l).filter(([k]) => !HEAVY.has(k))), n: [l.cards.length, l.quiz.length, l.make ? l.make.steps.length : -1], ...(skip.length ? { noReview: skip } : {}) };
