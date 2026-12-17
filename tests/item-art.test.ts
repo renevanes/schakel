@@ -16,7 +16,7 @@ import { VERHAAL_LESSONS } from '../src/content/verhaal-lessen';
 import { PAD_VERHALEN } from '../src/content/pad-verhaal';
 import { APP_LESSONS } from '../src/content/apparaten-lessen';
 import { codeSet } from '../src/paths';
-import { buildThumb, codeThumb, kijkThumb, lessonArtId } from '../src/item-art';
+import { buildThumb, codeThumb, kijkThumb, lessonArtId, loadLessonArt } from '../src/item-art';
 
 describe('het plaatje van elke les in de lesoverzichten', () => {
   it('geeft elke bouwles een eigen tekening, en Je spullen en Het prikbord verschillen', () => {
@@ -24,7 +24,13 @@ describe('het plaatje van elke les in de lesoverzichten', () => {
     const id = (slug: string) => lessonArtId(nl.lessons.find((l) => l.slug === slug)!);
     expect(id('je-spullen')).not.toBe(id('het-prikbord'));
   });
-  it('geeft elke kijkles de tekening van zijn eerste uitlegkaart', () => {
+  it('zet eerst een leeg vakje neer en daarna de tekening, zodra de tekeningen geladen zijn', async () => {
+    expect(kijkThumb('ai-een-neuron')).toMatch(/data-cover="ai-een-neuron"/);
+    await loadLessonArt();
+    expect(kijkThumb('ai-een-neuron')).toMatch(/<svg/);
+  });
+  it('geeft elke kijkles de tekening van zijn eerste uitlegkaart', async () => {
+    await loadLessonArt();
     for (const L of [...DIEP_LESSONS, ...VAK_LESSONS, ...GESCHIEDENIS_LESSONS, ...TOEKOMST_LESSONS, ...IDEEEN_LESSONS, ...SOFT_LESSONS, ...AIP_LESSONS, ...NET_LESSONS, ...AI_LESSONS, ...PC_LESSONS, ...PCB_LESSONS, ...REKEN_LESSONS, ...VERHAAL_LESSONS, ...APP_LESSONS, ...PAD_VERHALEN.flatMap((v) => v.lessons)]) expect(kijkThumb(L.slug), L.slug).toContain('ta-thumb');
   });
   it('geeft elke programmeerles een plaatje van wat het programma doet', () => {

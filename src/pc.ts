@@ -8,7 +8,10 @@ import { artTeaser, mountArtTeaser } from './lesson-teaser';
  * Zelfde opbouw als de andere lessen: voorblad, uitleg, een proefje op het scherm, vragen en klaar.
  * De teksten staan in content/pc-lessen.ts, de rekenregels van de proefjes in pc-core.ts.
  */
-import { lessonArt, makeArt } from './lesson-art';
+import { lessonArtNow, loadLessonArt } from './item-art';
+/* De tekeningen laden pas met de les (tekeningen later laden, 17 dec 2026); main.ts en renderPcLesson wachten erop. */
+const lessonArt = (slug: string, n: number): string => lessonArtNow().lessonArt(slug, n);
+const makeArt = (slug: string, n: number): string => lessonArtNow().makeArt(slug, n);
 import type { BoardSpot, PcLesson, PcWidget, Words } from './content/pc-lessen';
 import { BOARD_SPOTS } from './content/moederbord';
 import { KIJK_DATA, PC_CHAPTER_ID } from './content/kijk-index.gen';
@@ -250,7 +253,7 @@ const PC_SET: KijkSet = {
   end: t('Je hebt nu elk onderdeel van een pc gezien. Wil je verder bouwen? In het pad Computer bouwen staan nog de extra lessen Eigen chips.'),
 };
 /* Laden per pad: de pc-lessen zelf komen pas als je er een opent. */
-export const renderPcLesson = (slug: string): void => { import('./content/pc-lessen').then((m) => { PC_SET.lessons = m.PC_LESSONS; renderKijkLesson(PC_SET, slug); }); };
+export const renderPcLesson = (slug: string): void => { Promise.all([import('./content/pc-lessen'), loadLessonArt()]).then(([m]) => { PC_SET.lessons = m.PC_LESSONS; renderKijkLesson(PC_SET, slug); }); };
 
 export function renderKijkLesson(set: KijkSet, slug: string): void {
   const found = set.lessons.find((x) => x.slug === slug);
