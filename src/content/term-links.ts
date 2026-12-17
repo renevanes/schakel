@@ -53,13 +53,13 @@ export const TERM_WORDS: Record<string, { nl: string[]; en: string[] }> = {
  * voor het losse woord in TERM_WORDS. tests/it-termen.test.ts bewaakt dat ze werken.
  */
 export const NOT_TERMS: { nl: string[]; en: string[] } = {
-  nl: ['op basis van', 'aan de basis', 'koppel alle', 'bal stuitert', 'smalle gesloten lus', 'nieuwe generatie', 'generatie chips', 'plaat van glasvezel', 'glasvezel met epoxy', 'bestand tegen', 'bestand zijn', 'context switch', 'context switches'],
+  nl: ['op basis van', 'aan de basis', 'koppel alle', 'bal stuitert', 'smalle gesloten lus', 'nieuwe generatie', 'generatie chips', 'plaat van glasvezel', 'glasvezel met epoxy', 'gratis training', 'bestand tegen', 'bestand zijn', 'context switch', 'context switches'],
   en: [
     'carry it out', 'carry out instructions', 'carry on', 'can carry', 'they carry', 'frequencies carry', 'to carry the', 'pylons carry', 'carry data', 'does it carry', 'now carry', 'that carry', 'to carry only', 'together carry',
     'a bit more', 'a bit less', 'a bit further', 'a bit different', 'a bit longer', 'a bit better', 'a bit extra', 'a bit warmer', 'a bit bigger', 'a bit smaller', 'a bit of', 'quite a bit', 'wait a bit',
     'voltage loss', 'with loss', 'without loss', 'at a loss', 'less loss', 'packet loss', 'power loss', 'energy loss', 'hearing loss', 'data loss', 'some loss', 'more loss', 'the loss in the wire', 'waiting for loss',
     'copper base', 'base model', 'base frequency', 'times base', 'base-2', 'base-two', 'data leakage', 'information gain', 'you gain',
-    'context switch', 'context switches', 'new generation', 'guitar string', 'guitar strings', 'gas valve', 'water valve', 'million fibres', 'hardware shop', 'hardware shops',
+    'context switch', 'context switches', 'new generation', 'guitar string', 'guitar strings', 'gas valve', 'water valve', 'million fibres', 'free training', 'hardware shop', 'hardware shops',
     'a node with two branches', 'becomes a node', 'every node receives', 'no node needs', 'every node has',
   ],
 };
@@ -94,6 +94,14 @@ export const TERM_RELATED: Record<string, string[]> = {
   opstarten: ['bios'],
   opensource: ['licentie', 'software'],
   cache: ['sram'],
+  neuron: ['neuraalnetwerk', 'activatiefunctie'],
+  neuraalnetwerk: ['machinaalleren', 'trainen'],
+  trainen: ['dataset', 'verliesfunctie'],
+  chatbot: ['taalmodel', 'hallucinatie'],
+  taalmodel: ['token', 'transformer', 'genereren'],
+  vooroordeel: ['dataset'],
+  generatief: ['diffusie', 'genereren'],
+  gezichtsherkenning: ['convolutie'],
   wifi: ['router', 'bluetooth'],
   hotspot: ['wifi'],
   router: ['tcp', 'nat'],
@@ -172,6 +180,8 @@ export const TERM_LESSON: Record<string, string> = {
   streamen: 'app-muziek-streamen', stuurprogramma: 'pcb-besturingssysteem-erop', transformator: 'app-transformator-en-oplader',
   software: 'verhaal-wat-doet-een-computer', hardware: 'verhaal-wat-doet-een-computer', besturingssysteem: 'ai-het-besturingssysteem', bestand: 'pc-opslag', installeren: 'pcb-besturingssysteem-erop', opstarten: 'pc-opstarten',
   versie: 'prog-versies-bewaren', opensource: 'toekomst-open-en-zuinig', licentie: 'toekomst-open-en-zuinig', cache: 'pc-werkgeheugen', vm: 'net-wat-er-in-een-datacenter-staat',
+  neuron: 'ai-een-neuron', neuraalnetwerk: 'ai-lagen-van-neuronen', machinaalleren: 'ai-wat-is-ai', trainen: 'ai-leren-van-voorbeelden', chatbot: 'ai-zo-wordt-een-chatbot-gemaakt', taalmodel: 'ai-een-taalmodel',
+  vooroordeel: 'ai-eerlijk-voor-iedereen', spraakherkenning: 'ai-hoe-je-telefoon-je-verstaat', generatief: 'ai-plaatjes-maken-uit-ruis', gezichtsherkenning: 'ai-plaatjes-herkennen', robot: 'verhaal-robots-wat-is-een-robot',
   kern: 'pc-processor', bytes: 'pc-opslag', flash: 'pc-opslag', moederbord: 'pc-moederbord', accu: 'app-wat-er-in-een-batterij-gebeurt', oplader: 'app-transformator-en-oplader', aanraakscherm: 'app-het-aanraakscherm', sensor: 'verhaal-sensoren-meten', gps: 'app-gps-en-satellieten', smartwatch: 'app-kompas-en-bewegingsmeter', slimmespeaker: 'ai-hoe-je-telefoon-je-verstaat', barcode: 'ai-een-plaatje-is-getallen', webcam: 'app-een-camera-van-binnen', vrbril: 'app-beweging-uit-beeldjes', ereader: 'app-lcd', quantumcomputer: 'toekomst-de-quantumcomputer',
   activatiefunctie: 'ai-bochten-in-een-neuron', softmax: 'ai-vak-kansen-en-verlies', beslisboom: 'ai-een-beslisboom', aanbeveling: 'ai-wat-je-hierna-ziet',
   zoekindex: 'net-hoe-een-zoekmachine-kiest', nepnieuws: 'net-een-bron-nakijken', deepfake: 'net-een-foto-nakijken', metadata: 'net-een-foto-nakijken',
