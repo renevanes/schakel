@@ -1,4 +1,5 @@
 import config from './firebase-config.json';
+import { ZONDER_DIENSTEN } from './pakket';
 import { googleNamespace } from './profiles';
 import { loadProfile } from './shared';
 
@@ -12,8 +13,8 @@ interface AuthSDK {
   signInWithPopup(auth: Auth, provider: object): Promise<{user: User}>;
   signOut(auth: Auth): Promise<void>;
 }
-export const configured = Object.values(config).every(Boolean);
-const base = 'https://www.gstatic.com/firebasejs/11.10.0/';
+export const configured = !ZONDER_DIENSTEN && Object.values(config).every(Boolean);
+const base = ZONDER_DIENSTEN ? '' : 'https://www.gstatic.com/firebasejs/11.10.0/';
 const sessionKey = 'schakel.google.session';
 let auth: Auth, api: AuthSDK;
 let loading: Promise<void> | undefined;

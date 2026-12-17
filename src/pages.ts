@@ -45,6 +45,7 @@ import { accountsOn } from './schakel-account';
 import { reactionsTile } from './reacties';
 import { countMe, setCountMe, statsOn } from './statistiek';
 import { weekLine } from './admin-bezoek';
+import { ZONDER_DIENSTEN } from './pakket';
 
 /** Voor Bestellen en Alle spullen: veilig bouwen, zonder leeftijd. */
 const safetyNote = (): string => '<p class="note safety">' + btnIcon('power') + '<span>' + t('Gebruik alleen batterijen of een USB-voeding van 5 volt, nooit het stopcontact. Bouw je voor het eerst? Doe het dan samen met een volwassene.') + '</span></p>';
@@ -216,7 +217,7 @@ export function renderLearn(): void {
     '<li><a href="#herhalen">' + uiIcon('leren') + '<span><b>' + t('Herhalen') + '</b><small>' + t('Elke dag vijf vragen uit lessen die je deed') + ' · ' + dailyGoal() + '</small></span></a></li>' +
     '<li><a href="#puzzel">' + uiIcon('begrippen') + '<span><b>' + t('Puzzel van de dag') + '</b><small>' + (solvedToday() ? t('Vandaag opgelost. Morgen staat er een nieuwe klaar.') : t('Een korte denkpuzzel met poortwachters, elke dag een nieuwe')) + '</small></span></a></li>' +
     '<li><a href="#proefbord">' + uiIcon('bouwen') + '<span><b>' + t('Proefbord') + '</b><small>' + t('Bouw zelf een schakeling op je scherm, met opdrachten. Schakel rekent meteen na of het werkt.') + '</small></span></a></li>' +
-    '<li><a href="#samen">' + uiIcon('profiel') + '<span><b>' + t('Samen maken') + '</b><small>' + t('Uitdagingen, een galerij en je eigen programma delen met een link of QR-code') + '</small></span></a></li></ul></section>' +
+    '<li><a href="#samen">' + uiIcon('profiel') + '<span><b>' + t('Samen maken') + '</b><small>' + (ZONDER_DIENSTEN ? t('Uitdagingen en je eigen programma delen met een link of QR-code') : t('Uitdagingen, een galerij en je eigen programma delen met een link of QR-code')) + '</small></span></a></li></ul></section>' +
     rewardPanel();
 }
 
@@ -822,7 +823,7 @@ export function renderMore(): void {
     item('#stad', t('Schakelstad'), t('Je voortgang als kaart: elk pad een wijk, elke les een gebouw'), 'leren') +
     '</ul><h2 class="more-head">' + t('Zelf maken en samen doen') + '</h2><ul class="tiles">' +
     item('#proefbord', t('Proefbord'), t('Bouw zelf een schakeling op je scherm, met opdrachten'), 'bouwen') +
-    item('#samen', t('Samen maken'), t('Uitdagingen, een galerij en je eigen programma delen met een link of QR-code'), 'profiel') +
+    item('#samen', t('Samen maken'), (ZONDER_DIENSTEN ? t('Uitdagingen en je eigen programma delen met een link of QR-code') : t('Uitdagingen, een galerij en je eigen programma delen met een link of QR-code')), 'profiel') +
     item('#groep', t('Groepen'), t('Voor een club of gezin: volg samen de voortgang, zonder accounts'), 'voortgang') +
     reactionsTile(item) +
     '</ul><h2 class="more-head">' + t('Hulp en informatie') + '</h2><ul class="tiles">' +
@@ -831,7 +832,7 @@ export function renderMore(): void {
     item('#nieuw', t('Wat is er nieuw'), t('Versie ') + VERSION + t(' en alle eerdere wijzigingen'), 'nieuw') +
     item('#over', t('Over Schakel'), t('Voor wie het is, hoe lessen gecontroleerd worden en wat er met je gegevens gebeurt'), 'over') +
     '</ul><details class="card fold"><summary>' + t('Voor beheerders en testers') + '</summary><ul class="tiles">' +
-    item('#admin', t('Beheer'), t('Publicaties, lescontrole en chatanalyse'), 'beheer') +
+    (ZONDER_DIENSTEN ? '' : item('#admin', t('Beheer'), t('Publicaties, lescontrole en chatanalyse'), 'beheer')) +
     item('#bouwtest', t('Bouwtest voor testers'), t('Bouw een les echt na en noteer wat er gebeurt'), 'test') +
     '</ul></details></section>' +
     '<section class="card stack"><h2>' + t('Schakel op je telefoon') + '</h2><p>' + t('Zet Schakel op je beginscherm. Dan opent het als een app en werken de lessen ook zonder internet.') + '</p>' +
@@ -856,10 +857,11 @@ export function renderAbout(): void {
   view.innerHTML = '<section class="stack"><h1>' + t('Over Schakel') + '</h1><p class="lead">' + t('Schakel is een leerplatform waarmee je snapt hoe techniek werkt: hoe een computer rekent, hoe AI leert, hoe een netwerk werkt en hoe je zelf iets maakt.') + '</p><p class="note" id="visits-week" hidden></p></section>' +
     '<section class="card stack"><h2>' + t('Voor wie') + '</h2><p>' + t('Voor iedereen die wil weten wat er in een computer gebeurt en hoe AI leert. Je kiest zelf hoeveel uitleg je wilt, van gewone woorden tot formules. De eerste hoofdstukken lukken met een beetje hulp; voor de complete computer is geduld nodig.') + '</p></section>' +
     '<section class="card stack"><h2>' + t('Hoe lessen gecontroleerd worden') + '</h2><p>' + t('Elke schakeling wordt automatisch nagerekend: of alles goed verbonden is, of er geen kortsluiting in zit en of de lampjes doen wat de les belooft. De lessen zijn nog niet allemaal met echte onderdelen nagebouwd.') + '</p></section>' +
+    (ZONDER_DIENSTEN ? '<section class="card stack"><h2>' + t('Je gegevens') + '</h2><p>' + t('Dit is Schakel als pakket voor organisaties. De site staat helemaal in deze map en je voortgang alleen in deze browser. Schakel haalt niets op bij andere adressen en stuurt niets weg: geen statistiek, geen reacties, geen chatmaatje en geen accounts.') + '</p></section>' :
     '<section class="card stack"><h2>' + t('Je gegevens') + '</h2><p>' + t('Gastprofielen en bouwprofielen op dit toestel bewaren je werk in deze browser. Kies je Google-login, dan verzorgt Google de aanmelding. Met een reservekopie bewaar je zelf geselecteerde voortgang bij je account.') + '</p><p>' + t('Reageren gaat via GitHub Discussions. Het reactievak van giscus laadt pas als je op Toon reacties tikt; daarna gelden de regels van GitHub en giscus.') + '</p>' + (accountsOn ? '<p>' + t('Met een Schakel-account bewaart de server van Schakel alleen een gebruikersnaam, de bijnamen van de bouwers en hun voortgang. Geen e-mail en geen echte namen. Wachtwoorden en codes staan er alleen onleesbaar gemaakt in (als hash). Je kunt alles downloaden en het account zelf verwijderen. Een account dat twee jaar niet gebruikt is, gaat vanzelf weg.') + '</p>' : '') +
       (statsOn() ? '<p>' + t('Schakel telt bezoeken met Cloudflare Web Analytics. Dat werkt zonder cookies en zonder iets op je toestel te bewaren. Het telt alleen hoeveel mensen een pagina openen, uit welk land en met wat voor toestel. Niet wie je bent.') + '</p>' +
         '<label class="check"><input type="checkbox" id="stats-off"' + (countMe() ? '' : ' checked') + '> ' + t('Tel mijn bezoeken op dit toestel niet mee') + '</label>' : '') + '</section>' +
-    '<section class="card stack"><h2>' + t('Bestellen') + '</h2><p>' + t('Schakel verkoopt zelf geen onderdelen en verdient niets aan de links. De prijzen zijn richtprijzen van de dag waarop ze bekeken zijn.') + '</p></section>' +
+    '<section class="card stack"><h2>' + t('Bestellen') + '</h2><p>' + t('Schakel verkoopt zelf geen onderdelen en verdient niets aan de links. De prijzen zijn richtprijzen van de dag waarop ze bekeken zijn.') + '</p></section>') +
     '<section class="card"><h2>' + t('Veelgestelde vragen') + '</h2>' + ([
       [t('Moet ik kunnen solderen?'), t('Nee. Alles steek je in een prikbord. Er komt geen soldeerbout, lijm of gereedschap aan te pas.')],
       [t('Is het gevaarlijk?'), t('Nee, zolang je batterijen of een USB-voeding van 5 volt gebruikt. Daar voel je niets van. Gebruik nooit het stopcontact. Kleine onderdelen zijn niet geschikt voor heel jonge kinderen.')],
@@ -868,7 +870,7 @@ export function renderAbout(): void {
       [t('Mijn prikbord ziet er anders uit'), t('Er bestaan korte en lange prikborden. De lessen gaan uit van een bord met 30 rijen. Op een langer bord werkt alles hetzelfde: tel de rijen vanaf 1.')],
       [t('Het werkt niet. Wat nu?'), t('Elke bouwles heeft een hulp die vraag voor vraag de oorzaak zoekt. Tik bij Test op Nee, nog niet.')],
     ] as const).map(([q, a]) => '<details><summary>' + q + '</summary><p>' + a + '</p></details>').join('') + '</section>' +
-    '<section class="card stack"><h2>' + t('Open broncode') + '</h2><p>' + t('De code en alle lessen zijn openbaar onder de MIT-licentie, copyright ESAPE Holding BV. Zie je een fout of heb je een idee? Meld het op ') + '<a href="https://github.com/renevanes/schakel/issues" target="_blank" rel="noopener">' + t('GitHub') + '</a>.</p><p class="note">' + t('Versie ') + VERSION + ' · <a href="#nieuw">' + t('Wat is er nieuw') + '</a></p></section>';
+    '<section class="card stack"><h2>' + t('Open broncode') + '</h2><p>' + (ZONDER_DIENSTEN ? t('De code en alle lessen zijn openbaar onder de MIT-licentie, copyright ESAPE Holding BV.') : t('De code en alle lessen zijn openbaar onder de MIT-licentie, copyright ESAPE Holding BV. Zie je een fout of heb je een idee? Meld het op ') + '<a href="https://github.com/renevanes/schakel/issues" target="_blank" rel="noopener">' + t('GitHub') + '</a>.') + '</p><p class="note">' + t('Versie ') + VERSION + ' · <a href="#nieuw">' + t('Wat is er nieuw') + '</a></p></section>';
   view.onchange = (e) => { const el = e.target as HTMLInputElement; if (el.id === 'stats-off') setCountMe(!el.checked); };
   void weekLine(document.getElementById('visits-week')!);
 }

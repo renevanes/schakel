@@ -24,6 +24,8 @@ jobs:
       - run: npm run build
       - name: Grootte-budget
         run: node scripts/grootte.mjs
+      - name: Organisatiepakket
+        run: npm run build:organisatie && node scripts/grootte.mjs dist-organisatie && unzip -tq dist-pakketten/schakel-organisatie-*.zip
       - name: Bekende lekken in pakketten
         run: npm audit --audit-level=high && npm audit --audit-level=high --prefix buddy
       - name: Chatserver nakijken

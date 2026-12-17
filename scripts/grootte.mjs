@@ -19,20 +19,31 @@ function walk(dir) {
   });
 }
 
-const files = walk('dist');
+/* Het organisatiepakket (npm run build:organisatie) is één script met alles erin: node scripts/grootte.mjs dist-organisatie. */
+const pakket = {
+  main: 8500 * kB, // het ene script (index-*.js), nu 8,12 MB
+  chunk: 0,
+  css: 290 * kB, // nu 285 kB
+  totaal: 9800 * kB, // hele map, nu 9,36 MB
+};
+const map = process.argv[2] ?? 'dist';
+if (map !== 'dist') Object.assign(budget, pakket);
+const hoofd = map === 'dist' ? /^main-.*\.js$/ : /^index-.*\.js$/;
+
+const files = walk(map);
 const fouten = [];
 for (const { p, size } of files) {
   const naam = p.split('/').pop();
   if (!p.includes('assets')) continue;
-  if (/^main-.*\.js$/.test(naam) && size > budget.main) fouten.push(`${naam}: ${Math.round(size / kB)} kB, budget ${budget.main / kB} kB`);
-  else if (naam.endsWith('.js') && !naam.startsWith('main-') && size > budget.chunk) fouten.push(`${naam}: ${Math.round(size / kB)} kB, budget ${budget.chunk / kB} kB`);
+  if (hoofd.test(naam) && size > budget.main) fouten.push(`${naam}: ${Math.round(size / kB)} kB, budget ${budget.main / kB} kB`);
+  else if (naam.endsWith('.js') && !hoofd.test(naam) && size > budget.chunk) fouten.push(`${naam}: ${Math.round(size / kB)} kB, budget ${budget.chunk / kB} kB`);
   else if (naam.endsWith('.css') && size > budget.css) fouten.push(`${naam}: ${Math.round(size / kB)} kB, budget ${budget.css / kB} kB`);
 }
 const totaal = files.reduce((s, f) => s + f.size, 0);
-if (totaal > budget.totaal) fouten.push(`dist samen: ${Math.round(totaal / kB)} kB, budget ${budget.totaal / kB} kB`);
+if (totaal > budget.totaal) fouten.push(`${map} samen: ${Math.round(totaal / kB)} kB, budget ${budget.totaal / kB} kB`);
 
-const main = files.find((f) => /assets\/main-.*\.js$/.test(f.p));
-console.log(`Hoofdbestand ${Math.round((main?.size ?? 0) / kB)} kB, dist samen ${Math.round(totaal / kB)} kB.`);
+const main = files.find((f) => f.p.includes('assets') && hoofd.test(f.p.split('/').pop()));
+console.log(`Hoofdbestand ${Math.round((main?.size ?? 0) / kB)} kB, ${map} samen ${Math.round(totaal / kB)} kB.`);
 if (fouten.length) {
   console.warn('Boven het budget:\n' + fouten.map((f) => '- ' + f).join('\n'));
 }

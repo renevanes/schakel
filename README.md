@@ -39,6 +39,7 @@ npm install
 npm run dev      # ontwikkelserver
 npm test         # schakelingen en inhoud controleren
 npm run build    # typecheck en productiebuild in dist/
+npm run build:organisatie   # pakket voor organisaties: zip in dist-pakketten/ (src/pakket.ts)
 ```
 
 ## Opbouw
@@ -55,6 +56,7 @@ npm run build    # typecheck en productiebuild in dist/
 | `src/content/en-ui.ts`, `src/i18n.ts` | De Engelse schermteksten en de taalkeuze. |
 | `src/stage.ts` | De 3D-weergave (three.js). Wordt pas geladen als je een les opent. |
 | `src/start.ts` | Het begin van de site: laadt bij Engels eerst het taalpakket (`src/content/en-pack.ts`, via `src/lang-pack.ts`) en start dan `main.ts`. Wie Nederlands gebruikt, downloadt de Engelse tekst niet. |
+| `src/pakket.ts`, `src/pakket-start.ts` | Pakketten om zelf neer te zetten, zoals het organisatiepakket: de hele site in één map, zonder statistiek, reacties, chatmaatje, galerij, accounts, Google-login en winkellinks. `scripts/pakket.mjs` maakt de zip, `tests/pakket.test.ts` kijkt na dat er geen adres van buiten in staat. |
 | `src/main.ts` | De lessen, het woordenboek en de navigatie. |
 | `src/paths.ts` | De vijf leerpaden en de status van een les. |
 | `src/code.ts`, `src/code-core.ts` | De blokkeneditor, het bordje en de robotauto op het scherm, en de vertaling naar Python. |
