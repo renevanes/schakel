@@ -39,7 +39,7 @@ import { questionByKey, questionSeries, seriesProgress } from './question-series
 import { routeSection } from './route-page';
 import { LEVELS, levelName, levelOf } from './levels';
 import { lookedOpen } from './lesson-progress';
-import { KIJK, PATHS, type PathDef, STATUS_ORDER, isExtra, kijkEstimate, kijkLesson, codeSet, currentPath, lessonStatus, pathItems, pathOf, pathProgress, statusName, type LessonStatus, type PathItem, type PathProgress, type PathTab, pathTabs } from './paths';
+import { KIJK, PATHS, type PathDef, STATUS_ORDER, isExtra, aboutHours, itemMinutes, kijkEstimate, kijkLesson, codeSet, currentPath, lessonStatus, pathItems, pathOf, pathProgress, statusName, type LessonStatus, type PathItem, type PathProgress, type PathTab, pathTabs } from './paths';
 import { highlightMotion, motionMark, motionSnapshot } from './learning-motion';
 import { accountsOn } from './schakel-account';
 import { reactionsTile } from './reacties';
@@ -335,11 +335,6 @@ export function rowBadges(l: PathItem): string {
   const k = kijkLesson(l.slug);
   return k ? screenBadges(...kijkEstimate(k)) : '';
 }
-/** Gemiddelde duur van een les in minuten, voor "ongeveer N uur" bovenaan het pad. */
-export function itemMinutes(l: PathItem): number {
-  const k = kijkLesson(l.slug), [min, max] = l.lesson ? l.lesson.estimate : k ? kijkEstimate(k) : [10, 10];
-  return (min + max) / 2;
-}
 /**
  * Eén pad (keuze Rene, 14 dec 2026). #pad-<pad> is het overzicht: kop met leerdoel en Begin of Ga verder, knoppen naar Over dit pad en Alle spullen,
  * tabs Hoofdroute, Extra routes en Oefenen, en de hoofdstukken als route. Elk hoofdstuk van de hoofdroute eindigt met een mijlpaal (PAD_PROGRAMMA.reis).
@@ -392,7 +387,7 @@ export function renderPath(arg: string, selected?: number): void {
   const nextTab = tabs.find((x) => x.list.some((l) => l.slug === next.slug));
   const hero = '<section class="path-hero2 pad-' + p.key + '"><span class="path-card-art">' + pathArt(p.key) + '</span>' +
     '<div class="ph-main"><h1>' + p.title + '</h1><p class="lead">' + goal + '</p><ul class="ph-facts">' +
-    fact('book', (main.length > 1 ? main.length + t(' hoofdstukken') + ' · ' : '') + pr.total + t(' lessen')) + fact('clock', t('ongeveer ') + hours + t(' uur')) + fact('screen', t('Alles kan eerst op je scherm')) + '</ul>' +
+    fact('book', (main.length > 1 ? main.length + t(' hoofdstukken') + ' · ' : '') + pr.total + t(' lessen')) + fact('clock', aboutHours(hours)) + fact('screen', t('Alles kan eerst op je scherm')) + '</ul>' +
     '<div class="path-links">' + (g ? '<a class="btn" href="#over-' + p.key + '">' + btnIcon('book') + t('Over dit pad') + '</a>' : '') + (spend || p.parts ? '<a class="btn" href="#spullen-' + p.key + '">' + btnIcon('cart') + t('Alle spullen') + '</a>' : '') + '</div></div>' +
     '<div class="ph-go"><div class="path-head">' + ring(pr.share, progressLine(pr), p.key) + '<span><b>' + progressLine(pr) + '</b>' +
     (pr.extra.total ? '<small>' + t('Extra routes: ') + pr.extra.done + t(' van ') + pr.extra.total + t(' klaar') + '</small>' : '') + '</span></div>' +
@@ -514,7 +509,7 @@ export function renderPathInfo(key: string, tab: 'leer' | 'spullen'): void {
       step(1, t('Eerst begrijpen'), t('Elk hoofdstuk begint met een vraag. Elke les legt eerst uit wat je maakt en waarom.')) +
       step(2, t('Dan op je scherm'), t('Je bouwt het stap voor stap in Schakel. Dat is gratis, en Schakel kijkt na of het klopt.')) +
       step(3, t('Daarna echt, als je wilt'), t('Met echte onderdelen op je eigen tafel. Na elk hoofdstuk werkt er iets.')) + '</ol></section>' +
-      '<div class="stack"><div class="info-facts">' + fact(t('Voorkennis'), g ? wd(g.voorkennis) : p.needs) + fact(t('Tijd'), t('ongeveer ') + hours + t(' uur')) +
+      '<div class="stack"><div class="info-facts">' + fact(t('Voorkennis'), g ? wd(g.voorkennis) : p.needs) + fact(t('Tijd'), aboutHours(hours)) +
       fact(t('Lessen'), items.length + (chapters > 1 ? t(', in ') + chapters + t(' hoofdstukken') : '')) + fact(t('Spullen'), spend ? t('ongeveer ') + euro(Math.round(spend)) : t('Niets nodig')) + '</div>' +
       (spend || p.parts ? '<a class="btn" href="#spullen-' + p.key + '">' + btnIcon('cart') + t('Alle spullen') + '</a>' : '') +
       (verder.length ? '<h2 class="info-h">' + t('Daarna verder') + '</h2><p class="programme-next">' + verder.map((x) => '<a class="pill pad-' + x.key + '" href="#pad-' + x.key + '">' + x.title + '</a>').join(' ') + '</p>' : '') + '</div></div></section>';

@@ -23,9 +23,9 @@ const num = (n: number): string => n.toLocaleString(lang === 'en' ? 'en-GB' : 'n
 /** Hoe lang iets duurt, in gewone woorden. */
 function duration(sec: number): string {
   if (sec < 1) return t('minder dan een seconde');
-  if (sec < 3600) return num(Math.ceil(sec / 60)) + t(' minuten');
-  if (sec < 86400) return num(sec / 3600) + t(' uur');
-  if (sec < YEAR) return num(sec / 86400) + t(' dagen');
+  if (sec < 3600) return Math.ceil(sec / 60) === 1 ? t('1 minuut') : num(Math.ceil(sec / 60)) + t(' minuten');
+  if (sec < 86400) return Math.round(sec / 3600) === 1 ? t('1 uur') : num(sec / 3600) + t(' uur');
+  if (sec < YEAR) return Math.round(sec / 86400) === 1 ? t('1 dag') : num(sec / 86400) + t(' dagen');
   const y = sec / YEAR;
   return y < 1e9 ? num(y) + t(' jaar') : t('meer dan een miljard jaar');
 }

@@ -1,8 +1,8 @@
 import { describe, expect, it } from 'vitest';
 import { readFileSync, readdirSync } from 'fs';
 import { nl } from '../src/content/nl';
-import { LEER_ROUTES, MATEN } from '../src/content/leerroutes';
-import { homeOf, kijkLesson, nextInPath, routeItems, routesWith, setRouteMaat } from '../src/paths';
+import { LEER_ROUTES, MATEN, type Maat } from '../src/content/leerroutes';
+import { homeOf, itemMinutes, kijkLesson, nextInPath, routeItems, routesWith, setRouteMaat } from '../src/paths';
 import { lesPlek } from '../src/les-plek';
 import { t } from '../src/i18n';
 
@@ -19,12 +19,22 @@ describe('routes', () => {
   it('hebben in elke maat genoeg lessen, en elk hoofdstuk lessen buiten Vak', () => {
     for (const r of LEER_ROUTES) {
       const sizes = MATEN.map((m) => routeItems(nl, r, m).length);
-      expect(sizes[0], r.key + ' Kennismaken').toBeGreaterThanOrEqual(8);
+      expect(sizes[0], r.key + ' Kennismaken').toBeGreaterThanOrEqual(6);
       expect(sizes[0], r.key + ' Kennismaken').toBeLessThanOrEqual(20);
       expect(sizes[1]).toBeGreaterThan(sizes[0]);
       expect(sizes[2]).toBeGreaterThan(sizes[1]);
       for (const ch of r.chapters) if (ch.id !== 'vak') expect(ch.lessen.some(([, m]) => m !== 'vak'), r.key + '/' + ch.id).toBe(true);
     }
+  });
+
+  /* AI op het werk (plan voor ondernemingen, René 17 dec 2026): de routepagina toont "ongeveer 1 uur" bij Kennismaken en hooguit 4 uur bij Volledig. */
+  it('AI op het werk: Kennismaken rond een uur, Volledig hooguit vier uur, op het niveau van gewone lessen', () => {
+    const r = LEER_ROUTES.find((x) => x.key === 'ai-op-het-werk')!;
+    const hours = (m: Maat) => Math.max(1, Math.round(routeItems(nl, r, m).reduce((sum, x) => sum + itemMinutes(x), 0) / 60));
+    expect(hours('kort')).toBe(1);
+    expect(hours('volledig')).toBeGreaterThanOrEqual(3);
+    expect(hours('volledig')).toBeLessThanOrEqual(4);
+    expect(routeItems(nl, r, 'volledig').filter((x) => /^(vak|ai-vak|diep)-/.test(x.slug)).map((x) => x.slug)).toEqual([]);
   });
 
   it('hebben Nederlandse en Engelse teksten, over de inhoud', () => {
