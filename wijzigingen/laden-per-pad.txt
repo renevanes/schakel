@@ -1,1 +1,0 @@
-Schakel opent sneller: de eerste keer laadt de site nog maar ruim 3 MB in plaats van 5,6 MB, omdat de lessen van elk hoofdstuk pas binnenkomen als je ze opent.
