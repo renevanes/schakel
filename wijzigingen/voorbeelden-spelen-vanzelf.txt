@@ -1,2 +1,0 @@
-Voorbeelden en bewegende tekeningen spelen nu vanzelf en blijven herhalen zolang je ze ziet; de knop Speel het voorbeeld af is weg en met minder beweging aan zie je een stilstaand beeld.
-Het emmertje in de theorie loopt nu vanzelf steeds opnieuw vol, zonder knop.
