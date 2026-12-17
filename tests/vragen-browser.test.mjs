@@ -42,7 +42,7 @@ it.skipIf(!existsSync('/usr/bin/google-chrome'))('opent de vragen en volgt de le
     await call('Page.enable');
     await call('Runtime.enable');
     await call('Emulation.setLocaleOverride', { locale: 'nl-NL' });
-    await call('Page.addScriptToEvaluateOnNewDocument', { source: "Object.defineProperty(navigator,'languages',{ value:['nl-NL','nl'] });localStorage.setItem('schakel.lang','nl')" });
+    await call('Page.addScriptToEvaluateOnNewDocument', { source: "Object.defineProperty(navigator,'languages',{ value:['nl-NL','nl'] });if(location.protocol==='http:')localStorage.setItem('schakel.lang','nl')" });
     async function check(selector) {
       for (let n = 0; n < 200; n++) {
         if (await run('!!document.querySelector(' + JSON.stringify(selector) + ')')) break;
