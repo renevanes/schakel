@@ -1,7 +1,7 @@
 /**
  * De uitleg rond elke les: wat je maakt, wat er gaat gebeuren, het bouwplan en wat je leert.
  * En per bouwstap: waarom je die stap doet, en wat er gebeurt als je hem weglaat.
- * De sleutel is de titel van de les; de stappen staan in dezelfde volgorde als in nl.ts.
+ * De sleutel is de titel van de les; de stappen staan in dezelfde volgorde als in nl-lessen-*.ts.
  */
 import type { Intro } from './types';
 

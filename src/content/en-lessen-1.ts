@@ -1,4 +1,4 @@
-/** Engelse tekst van de lessen in Voor je begint, Licht en Slimme schakelingen. De schakelingen staan in nl.ts. */
+/** Engelse tekst van de lessen in Voor je begint, Licht en Slimme schakelingen. De schakelingen staan in nl-lessen-*.ts. */
 import type { LessonText, Pair, Triple } from './en';
 
 export const POWER: Triple = [

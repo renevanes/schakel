@@ -46,11 +46,12 @@ npm run build    # typecheck en productiebuild in dist/
 | Pad | Wat |
 | --- | --- |
 | `src/core.ts` | Het prikbord, de onderdelen, de simulatie, het stroompad en de controles. Geen DOM, geen 3D. |
-| `src/content/nl.ts` | Alle Nederlandse inhoud: lessen, begrippen, onderdelen, hoofdstukken. |
+| `src/content/nl.ts` | Alle Nederlandse inhoud: begrippen, onderdelen en hoofdstukken, en de lessen bij elkaar. |
+| `src/content/nl-lessen-*.ts` | De Nederlandse bouwlessen met hun schakelingen, in drie delen. |
 | `src/content/nl-uitleg.ts` | De inleiding per les en het waarom per bouwstap. |
 | `src/content/rekenmachine.ts` | De lessen van de grote rekenmachine over meer borden, in beide talen, met de logica waartegen de bedrading wordt nagerekend. |
 | `src/content/types.ts` | De vorm van de inhoud. |
-| `src/content/en.ts`, `en-lessen-*.ts` | De Engelse tekst van lessen, begrippen en onderdelen. De schakelingen blijven uit `nl.ts` komen. |
+| `src/content/en.ts`, `en-lessen-*.ts` | De Engelse tekst van lessen, begrippen en onderdelen. De schakelingen blijven uit `nl-lessen-*.ts` komen. |
 | `src/content/en-ui.ts`, `src/i18n.ts` | De Engelse schermteksten en de taalkeuze. |
 | `src/stage.ts` | De 3D-weergave (three.js). Wordt pas geladen als je een les opent. |
 | `src/start.ts` | Het begin van de site: laadt bij Engels eerst het taalpakket (`src/content/en-pack.ts`, via `src/lang-pack.ts`) en start dan `main.ts`. Wie Nederlands gebruikt, downloadt de Engelse tekst niet. |
