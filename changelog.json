@@ -1,5 +1,16 @@
 [
   {
+    "version": "0.290",
+    "date": "2026-12-17",
+    "changes": [
+      "Watt en wattuur is samengevoegd met Watt en kilowattuur in het deel Energie van Hoe apparaten werken.",
+      "De lessen over spanning in een kabel, een buffer tegen stroomdipjes en dimmen staan nu in de vakroute van Computer bouwen, met een extra rekenkaart.",
+      "Woorden als getallen heet nu Rekenen met woorden en herhaalt Woorden als plekken niet meer: je rekent met richtingen en ziet hoe vooroordelen in de getallen komen.",
+      "AI laten programmeren in Onder de motorkap is vervangen door het hoofdstuk AI laat programmeren; oude links en je voortgang gaan mee naar de nieuwe les.",
+      "Tekst op een donker blok in de lestekeningen is weer goed leesbaar."
+    ]
+  },
+  {
     "version": "0.289",
     "date": "2026-12-17",
     "changes": [
