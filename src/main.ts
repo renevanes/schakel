@@ -35,10 +35,7 @@ import { levelClick } from './level-switch';
  * Een les loopt in vaste fasen: doel, proberen, voorspellen, bouwen, testen, snappen, verder.
  * Het vakwoord komt pas na het snappen; de diepgang staat in de laatste fase.
  */
-import '@fontsource/atkinson-hyperlegible/latin-400.css';
-import '@fontsource/atkinson-hyperlegible/latin-700.css';
-import '@fontsource-variable/bricolage-grotesque/opsz.css';
-import '@fontsource/jetbrains-mono/latin-600.css';
+import './fonts.css';
 import './styles.css';
 import { allParts, hidden, num, type Led, type Leds, type Seg, type State } from './core';
 import type { Lesson } from './content/types';
