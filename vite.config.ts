@@ -85,7 +85,7 @@ function vindbaar(): Plugin {
       const pages = staticPages(nl);
       for (const p of pages) this.emitFile({ type: 'asset', fileName: p.dir + '/index.html', source: p.html });
       this.emitFile({ type: 'asset', fileName: 'vindbaar.css', source: VINDBAAR_CSS });
-      this.emitFile({ type: 'asset', fileName: 'sitemap.xml', source: sitemap(pages, new Date().toISOString().slice(0, 10)) });
+      this.emitFile({ type: 'asset', fileName: 'sitemap.xml', source: sitemap(pages) });
       this.emitFile({ type: 'asset', fileName: 'robots.txt', source: 'User-agent: *\nAllow: /\nSitemap: ' + SITE + 'sitemap.xml\n' });
     },
   };

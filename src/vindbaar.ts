@@ -71,7 +71,6 @@ function page(dir: string, title: string, description: string, body: string, ope
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="Schakel">
 <meta property="og:title" content="${esc(title)}">
-<meta property="og:description" content="${esc(description)}">
 <meta property="og:url" content="${url}">
 <meta property="og:image" content="${SITE}icons/icon-512.png">
 <meta name="theme-color" content="#0d5c75">
@@ -172,12 +171,12 @@ export function staticPages(c: Content): StaticPage[] {
   return out;
 }
 
-/** sitemap.xml met de startpagina en alle losse pagina's. */
-export function sitemap(pages: StaticPage[], date: string): string {
+/** sitemap.xml met de startpagina en alle losse pagina's, zonder lastmod: de bouwdatum zegt niet wanneer een les veranderde. */
+export function sitemap(pages: StaticPage[]): string {
   const urls = ['', ...pages.map((p) => p.dir + '/')];
   return `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-${urls.map((u) => `<url><loc>${SITE}${u}</loc><lastmod>${date}</lastmod></url>`).join('\n')}
+${urls.map((u) => `<url><loc>${SITE}${u}</loc></url>`).join('\n')}
 </urlset>
 `;
 }

@@ -57,9 +57,14 @@ describe('losse pagina\'s per pad, les en begrip', () => {
   });
 
   it('de sitemap noemt de startpagina en alle losse pagina\'s', () => {
-    const xml = sitemap(pages, '2026-12-15');
+    const xml = sitemap(pages);
     expect(xml).toContain('<loc>https://renevanes.github.io/schakel/</loc>');
     expect(xml.match(/<url>/g)?.length).toBe(pages.length + 1);
+    expect(xml).not.toContain('lastmod');
+  });
+
+  it('zet de beschrijving één keer in de kop van een pagina', () => {
+    for (const p of pages) expect(p.html.match(/name="description"|property="og:description"/g)?.length, p.dir).toBe(1);
   });
 
   it('clip breekt af op een woord', () => {
