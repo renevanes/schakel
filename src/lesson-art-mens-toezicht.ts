@@ -23,7 +23,8 @@ export const MENS_TOEZICHT_ART: Record<string, Art[]> = {
       '<path d="M20 100H220" class="arrow"/>' + tx(30, 114, L('klein', 'small'), 'tiny') + tx(210, 114, L('groot', 'big'), 'tiny end') +
       box(24, 58, 56, 30) + tx(52, 77, L('mail', 'email'), 'mid tiny') + box(92, 44, 56, 44) + tx(120, 70, L('brief', 'letter'), 'mid tiny') + box(160, 22, 64, 66, 'hot') + tx(192, 50, L('baan', 'job'), 'mid tiny') + person(192, 78)],
     [['Blind vertrouwen: de navigatie zegt rechtdoor, ook al is daar water.', 'Blind trust: the satnav says straight on, even though there is water.'],
-      '<path d="M10 92H120" class="w thick"/>' + '<path d="M120 86c20-8 40 8 60 0s40 8 54 0v26H120z" class="screen"/>' + box(40, 64, 40, 22, 'part') +
+      '<path d="M10 92H120" class="w thick"/>' + '<path d="M120 86c20-8 40 8 60 0s40 8 54 0v26H120z" class="screen"/>' + '<path d="M130 100c10-4 20 4 30 0s20 4 30 0s20 4 30 0" class="w fine"/>' + tx(176, 116, L('water', 'water'), 'mid tiny') +
+      box(40, 66, 44, 18, 'part') + '<circle cx="52" cy="86" r="5" class="node"/><circle cx="72" cy="86" r="5" class="node"/>' +
       box(150, 12, 60, 44) + '<path d="M180 46V22m-8 8 8-8 8 8" class="arrow"/>' + tx(180, 72, '?', 'mid big one')],
     [['Voorstel, nakijken, beslissen, en wie het raakt kan bij een mens terecht.', 'Proposal, check, decide, and whoever it affects can turn to a person.'],
       ai(6, 42) + arrow(48, 59, 62, 59) + page(66, 34, 34, 46, 3) + arrow(104, 59, 118, 59) + person(136, 64) + tx(136, 96, '✓', 'mid ok') +
