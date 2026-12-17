@@ -1,5 +1,12 @@
 [
   {
+    "version": "0.304",
+    "date": "2026-12-17",
+    "changes": [
+      "Start begint nu meteen met de vragen: de knoppen Alle vragen en Alle paden staan er niet meer. Alle vragen vind je bovenaan Lessen, de paden staan op Start direct onder de vragen."
+    ]
+  },
+  {
     "version": "0.303",
     "date": "2026-12-17",
     "changes": [
