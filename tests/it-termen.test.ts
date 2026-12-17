@@ -35,7 +35,6 @@ const NOG_TE_DOEN = new Set([
   'internet', 'website', 'webpagina', 'browser', 'webadres', 'URL', 'domeinnaam', 'account', 'inloggen', 'downloaden', 'uploaden', 'e-mail', 'sociale media', 'melding', 'zoekmachine',
   'wachtwoord', 'wachtwoordkluis', 'tweestapsverificatie', 'phishing', 'versleutelen', 'encryptie', 'update', 'reservekopie', 'back-up', 'gijzelsoftware', 'ransomware', 'firewall', 'malware', 'virus', 'hacker', 'privacy', 'persoonsgegevens', 'datalek', 'certificaat', 'hash', 'digitale handtekening', 'social engineering', 'brute force', 'captcha',
   'RFID',
-  'cloud', 'datacenter', 'synchroniseren', 'CDN',
   'programmeertaal', 'Python', 'Scratch', 'variabele', 'functie', 'bug', 'debuggen', 'versiebeheer', 'compileren', 'recursie', 'bibliotheek', 'JavaScript',
   'database', 'spreadsheet', 'Unicode', 'emoji', 'grafiek', 'gemiddelde', 'zip',
 ]);
