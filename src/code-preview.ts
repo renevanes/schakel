@@ -3,7 +3,7 @@
  * en tekenen we wat er gebeurt. Bij het lichtscherm de beelden om de beurt, bij een bordje met onderdelen
  * de lampjes, motoren en metingen, bij Zet in grafiek de lijn, en bij de robotauto het spoor dat hij rijdt.
  */
-import { Runner, type Kit, type KitPart, type Program, type World } from './code-core';
+import { AARDVELD, magneetVeld, Runner, type Kit, type KitPart, type Program, type World } from './code-core';
 import { seen, type CodeInput, type CodeLessonDef } from './content/code-lessen';
 import { artFigure, turns } from './term-art';
 import { symbol } from './icons';
@@ -12,7 +12,7 @@ import './lesson-art.css';
 import './code-preview.css';
 
 const CAPTION = (): string => t('Zo ziet het eruit als het werkt.');
-const run = (L: CodeLessonDef): Runner => new Runner(JSON.parse(JSON.stringify(L.solution)) as Program, 1, L.world, L.kit);
+const run = (L: CodeLessonDef): Runner => new Runner(JSON.parse(JSON.stringify(L.solution)) as Program, 1, L.world, L.kit, L.omgeving);
 
 /* ---------- Het lichtscherm van de micro:bit ---------- */
 const grid = (f: string, x0 = 90, y0 = 30, d = 15, r = 5): string => f.split(':').map((row, y) => [...row].map((v, x) => '<circle cx="' + (x0 + x * d) + '" cy="' + (y0 + y * d) + '" r="' + r + '" class="' + (v === '0' ? 'led-off' : 'led-on') + '"/>').join('')).join('');
@@ -21,7 +21,7 @@ function matrixPreview(L: CodeLessonDef): string {
   const r = run(L);
   frames.push(...seen(r, 3000, 50));
   /* Daarna doen we wat de les vraagt: op de knoppen drukken, schudden, of een meting laag en hoog zetten. */
-  const range: Partial<Record<CodeInput, [number, number]>> = { temperatuur: [5, 30], licht: [10, 240], kompas: [0, 180], kantel: [-60, 60] };
+  const range: Partial<Record<CodeInput, [number, number]>> = { temperatuur: [5, 30], licht: [10, 240], kompas: [0, 180], kantel: [-60, 60], geluid: [10, 200], magneet: [AARDVELD, magneetVeld(3)] };
   for (const inp of L.inputs) {
     if (inp === 'A' || inp === 'B') for (let i = 0; i < 2; i++) { r.press(inp); frames.push(...seen(r, 600, 50)); }
     else if (inp === 'schud') { r.shake(); frames.push(...seen(r, 900, 50)); }
@@ -85,7 +85,9 @@ function plotPreview(L: CodeLessonDef): string {
   const r = run(L), sensor = L.kit?.parts.find((p) => p.kind === 'vocht' || p.kind === 'ldr' || p.kind === 'draaiknop');
   const steps: (() => void)[] = sensor ? [500, 800].map((v) => () => r.set(('pin' + sensor.pin) as 'pin0', v))
     : L.inputs.includes('temperatuur') ? [14, 17, 21, 24, 22, 18].map((v) => () => r.set('temperatuur', v)) : [() => undefined];
-  for (const step of steps) { step(); r.advance(12000 / steps.length); }
+  /* Met een temperatuurverloop laten we de tijd lopen tot het grootste deel van de kromme voorbij is. */
+  const course = L.omgeving?.temperatuur, span0 = course ? Math.min(7200000, course.halftijd * 4000) : 12000;
+  for (const step of course ? [() => undefined] : steps) { step(); r.advance(span0 / (course ? 1 : steps.length)); }
   const v = r.board.plot;
   if (v.length < 2 || Math.max(...v) === Math.min(...v)) return '';
   const lo = Math.min(...v), hi = Math.max(...v), span = hi - lo || 1;

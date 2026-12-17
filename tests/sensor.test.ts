@@ -46,8 +46,8 @@ describe('de aansluitingen', () => {
 
 describe('de sensorlessen', () => {
   it.each(SENSOR_LESSONS.map((l) => [l.slug, l] as const))('%s: het voorbeeld slaagt, een leeg programma niet', (_, l) => {
-    expect(l.check(() => new Runner(l.solution, 1, undefined, l.kit))).toBeNull();
-    expect(l.check(() => new Runner(emptyProgram(), 1, undefined, l.kit))).not.toBeNull();
+    expect(l.check(() => new Runner(l.solution, 1, undefined, l.kit, l.omgeving))).toBeNull();
+    expect(l.check(() => new Runner(emptyProgram(), 1, undefined, l.kit, l.omgeving))).not.toBeNull();
   });
   it('heeft geldige hoofdstukken en staat in Zelf apparaten maken', () => {
     for (const l of SENSOR_LESSONS) expect(SENSOR_CHAPTERS.some((c) => c.key === l.chapter), l.slug).toBe(true);
