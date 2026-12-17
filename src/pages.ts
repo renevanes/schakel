@@ -35,7 +35,6 @@ import { startQuestions, wireQuestions } from './start-questions';
 import { recentQuestion } from './lesson-links';
 import { kruimelTekst, thuisVan } from './les-plek';
 import { questionArt, signalLamp } from './start-art';
-import { START_QUESTIONS } from './content/startvragen';
 import { questionByKey, questionSeries, seriesProgress } from './question-series';
 import { routeSection } from './route-page';
 import { LEVELS, levelName, levelOf } from './levels';
@@ -65,22 +64,18 @@ export function renderHome(): void {
   const last = recentQuestion();
   const question = last && store.started?.[last.base] ? questionByKey(last.question) : undefined;
   const resumeAt = question ? questionSeries(C, question).href : next.href;
-  const resume = busy ? '<a href="' + resumeAt + '">' + btnIcon('play') + t('Ga verder') + '</a>' : '';
+  const resume = busy ? '<div class="row hero2-cta"><a href="' + resumeAt + '">' + btnIcon('play') + t('Ga verder') + '</a></div>' : '';
   view.innerHTML =
     `<section class="hero2">
       <div class="hero2-text">
         <h1>${t('Snap hoe techniek werkt')}</h1>
         <p class="hero2-lead">${t('Ontdek hoe een robot zijn weg vindt, een chatbot schrijft of een liedje uit je telefoon klinkt.')}</p>
       </div>
-      <div class="row hero2-cta">
-        <a class="btn primary" href="#vragen">${btnIcon('grid')}${t('Alle vragen')} (${START_QUESTIONS.length})</a>
-        <button type="button" class="btn" data-scroll="paden">${btnIcon('map')}${t('Alle paden')}</button>
-        ${resume}
-      </div>
+      ${resume}
       ${startQuestions(C)}
       <ul class="facts">${[t('Gratis'), t('Zonder account'), t('Ook offline')].map((x) => '<li>' + btnIcon('check') + x + '</li>').join('')}</ul>
     </section>` +
-    '<section class="stack" id="paden" tabindex="-1"><h2 class="sec-title">' + t('Kies je pad') + '</h2><p class="sec-lead">' + t('Volg één onderwerp vanaf het begin. Elke les bouwt voort op wat je al weet.') + '</p>' +
+    '<section class="stack" id="paden"><h2 class="sec-title">' + t('Kies je pad') + '</h2><p class="sec-lead">' + t('Volg één onderwerp vanaf het begin. Elke les bouwt voort op wat je al weet.') + '</p>' +
       pathGroups('h3', 'start') + '</section>' +
     routeSection('h2', 'start') +
     '<section class="stack how2"><h2 class="sec-title">' + t('Zo werkt het') + '</h2><div class="how2-demo"><ol class="how2-steps">' +
@@ -103,13 +98,6 @@ export function renderHome(): void {
         '<div class="row"><a class="btn" href="#bestellen">' + btnIcon('cart') + t('Bekijk de spullen') + '</a></div></div></section>';
   enableConceptZoom(view);
   wireQuestions(view);
-  for (const button of view.querySelectorAll<HTMLElement>('[data-scroll]')) {
-    button.onclick = () => {
-      const section = $('#' + button.dataset.scroll);
-      section.focus({ preventScroll: true });
-      section.scrollIntoView({ behavior: reducedMotion() ? 'instant' : 'smooth', block: 'start' });
-    };
-  }
   const planEl = $('#lamp-plan'), preview = $('#lamp-preview'), toggle = $('#lamp-switch'), switchView = $('#lamp-view');
   let plan: BoardPlan | undefined;
   function show(pressed: boolean) {
