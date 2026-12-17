@@ -1,5 +1,5 @@
 /**
- * Tekeningen bij het pad Hoe apparaten werken (content/apparaten-lessen.ts en pad-verhaal-apparaten.ts): één per uitlegkaart.
+ * Tekeningen bij het pad Hoe apparaten werken (content/apparaten/ en pad-verhaal-apparaten.ts): één per uitlegkaart.
  * Zelfgetekende SVG in de stijl van de andere lestekeningen (viewBox 240 × 120). Golven, lucht, oren en luidsprekers.
  */
 import { lamp, tx, wire } from './term-art';

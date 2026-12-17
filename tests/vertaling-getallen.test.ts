@@ -26,7 +26,7 @@ describe('vertaling', () => {
   it('noemt in het Engels dezelfde getallen als in het Nederlands', () => {
     const fout: string[] = [];
     const dir = 'src/content';
-    for (const f of readdirSync(dir).filter((x) => x.endsWith('.ts') && !x.startsWith('en') && !x.startsWith('nl'))) {
+    for (const f of readdirSync(dir, { recursive: true, encoding: 'utf8' }).filter((x) => x.endsWith('.ts') && !x.startsWith('en') && !x.startsWith('nl'))) {
       const code = readFileSync(dir + '/' + f, 'utf8');
       const walk = (n: unknown): void => {
         if (!n || typeof n !== 'object') return;

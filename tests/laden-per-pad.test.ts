@@ -13,6 +13,8 @@ const LATER = ['pc-lessen', 'ai-programmeren-lessen', 'ai-lessen', 'ai-stap-less
   /* Tekeningen later laden (17 dec 2026): de tekeningen van de kijklessen komen pas als een overzicht of les ze nodig heeft. */
   'lesson-art', 'lesson-art-stap', 'lesson-art-verdieping', 'lesson-art-vak', 'lesson-art-ai-vak', 'lesson-art-pad-verhaal', 'lesson-art-geschiedenis',
   'lesson-art-apparaten', 'lesson-art-ideeen', 'lesson-art-software'];
+/* Kijklessen die per deel in een eigen map staan. */
+const LATER_MAPPEN = ['src/content/apparaten/'];
 
 function staticGraph(start: string): Map<string, string | null> {
   const parent = new Map<string, string | null>([[resolve(start), null]]), queue = [resolve(start)];
@@ -23,7 +25,7 @@ function staticGraph(start: string): Map<string, string | null> {
   };
   while (queue.length) {
     const file = queue.shift()!, code = readFileSync(file, 'utf8');
-    for (const m of code.matchAll(/^\s*import\s+(?!type\b)([\s\S]*?)\s+from\s+['"]([^'"]+)['"]|^\s*export\s+(?!type\b)[^;\n]*?from\s+['"]([^'"]+)['"]|^\s*import\s+['"]([^'"]+)['"]/gm)) {
+    for (const m of code.matchAll(/^\s*import\s+(?!type\b)([^;'"]*?)\s+from\s+['"]([^'"]+)['"]|^\s*export\s+(?!type\b)[^;\n]*?from\s+['"]([^'"]+)['"]|^\s*import\s+['"]([^'"]+)['"]/gm)) {
       /* Alleen typen ({ type A, type B }) laden niets. */
       const names = m[1]?.trim();
       if (names?.startsWith('{') && names.endsWith('}') && names.slice(1, -1).split(',').map((x) => x.trim()).filter(Boolean).every((x) => x.startsWith('type '))) continue;
@@ -39,7 +41,7 @@ describe('laden per pad', () => {
     const graph = staticGraph('src/main.ts'), wrong: string[] = [];
     for (const [file] of graph) {
       const name = basename(file, '.ts');
-      if (!LATER.includes(name)) continue;
+      if (!LATER.includes(name) && !LATER_MAPPEN.some((m) => file.includes('/' + m))) continue;
       const chain: string[] = [];
       for (let f: string | null | undefined = file; f; f = graph.get(f)) chain.unshift(basename(f));
       wrong.push(chain.join(' → '));
