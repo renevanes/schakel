@@ -1,5 +1,12 @@
 [
   {
+    "version": "0.289",
+    "date": "2026-12-17",
+    "changes": [
+      "Elke programmeerles in Programmeren, Robots, Sensoren, Pico en ESP32 heeft nu drie vragen: twee nieuwe gaan over de techniek erachter, zoals hoe een echo een afstand geeft of waarom een servo zijn hoek vasthoudt."
+    ]
+  },
+  {
     "version": "0.288",
     "date": "2026-12-17",
     "changes": [
