@@ -8,6 +8,7 @@ import { SEC_LESSONS } from './beveiliging-lessen';
 import { INT_LESSONS, WEB_LESSON } from './internet-lessen';
 import { ALT_LESSONS } from './altijd-aan-lessen';
 import { SEC_VAK_LESSONS } from './beveiliging-vak-lessen';
+import { NET_VAK_LESSONS } from './netwerk-vak-lessen';
 
 export const NET_CHAPTER_ID = 13;
 export const NET_CHAPTER = { key: String(NET_CHAPTER_ID), title: ['Netwerk en veiligheid', 'Networks and security'] as Words, sub: ['Hoe computers met elkaar praten, en hoe je dat veilig houdt', 'How computers talk to each other, and how to keep that safe'] as Words, icon: 'wifi' };
@@ -19,6 +20,7 @@ export const NET_PARTS: { title: Words; sub: Words; first: string }[] = [
   { title: ['Het internet van binnen', 'Inside the internet'], sub: ['Koper en glasvezel, zeekabels, zendmasten, bellen, satellieten en datacenters', 'Copper and fibre, sea cables, phone masts, calling, satellites and data centres'], first: 'net-koper-en-glasvezel' },
   { title: ['Altijd aan', 'Always on'], sub: ['Dubbel bewaren, uitvallen en overnemen, verdelen en kopieën dichtbij', 'Storing twice, failing and taking over, spreading out and copies close by'], first: 'net-dubbel-bewaren' },
   { title: ['Onder de motorkap', 'Under the hood'], sub: ['Op Technisch niveau: wat een chip verraadt, sleutels afspreken en aanvallen herkennen', 'At Technical level: what a chip gives away, agreeing keys and spotting attacks'], first: 'net-vak-wat-een-chip-verraadt' },
+  { title: ['Vakroute: protocollen en routering', 'Specialist route: protocols and routing'], sub: ['Op Technisch niveau: lagen, blokken adressen, de kortste weg en hoe TCP niets kwijtraakt', 'At Technical level: layers, blocks of addresses, the shortest route and how TCP loses nothing'], first: 'net-vak-pakket-in-lagen' },
 ];
 
 /* ---------- De gegevens van de proefjes ---------- */
@@ -167,4 +169,5 @@ export const NET_LESSONS: PcLesson[] = [
   ...INT_LESSONS,
   ...ALT_LESSONS,
   ...SEC_VAK_LESSONS,
+  ...NET_VAK_LESSONS,
 ];

@@ -372,6 +372,7 @@ export const PAD_PROGRAMMA: Record<string, PadProgramma> = {
       { titel: ['Je legt uit hoe het internet via glasvezel, zeekabels, masten en satellieten reist, en wat er in een datacenter gebeurt', 'You explain how the internet travels through fibre, sea cables, masts and satellites, and what happens in a data centre'], hoofdstuk: '13-4', les: 'net-de-cloud' },
       { titel: ['Je legt uit hoe een datacenter blijft werken als er een schijf of server kapotgaat', 'You explain how a data centre keeps working when a disk or server breaks'], hoofdstuk: '13-5', les: 'net-een-kopie-dichtbij' },
       { titel: ['Je rekent een sleutelafspraak na en weet hoe tijd, stroom en logboeken een aanval verraden', 'You work out a key agreement and know how time, current and logs give an attack away'], hoofdstuk: '13-6', les: 'net-vak-aanval-in-het-logboek' },
+      { titel: ['Je rekent een blok adressen en de kortste weg uit, en volgt hoe TCP een kwijt stukje opnieuw stuurt', 'You work out a block of addresses and the shortest route, and follow how TCP sends a lost piece again'], hoofdstuk: '13-7', les: 'net-vak-tcp-raakt-niets-kwijt' },
     ],
     vragen: {
       '25': ['Hoe reist een bericht over het internet, en wie kan er onderweg meekijken?', 'How does a message travel across the internet, and who can look along on the way?'],
@@ -381,6 +382,7 @@ export const PAD_PROGRAMMA: Record<string, PadProgramma> = {
       '13-4': ['Hoe komt het internet bij je thuis, en waar draait het eigenlijk?', 'How does the internet reach your home, and where does it actually run?'],
       '13-5': ['Hoe blijft een datacenter werken als er iets kapotgaat?', 'How does a data centre keep working when something breaks?'],
       '13-6': ['Hoe lekt een geheim zonder dat iemand de versleuteling breekt, en hoe merk je een aanval op?', 'How does a secret leak without anyone breaking the encryption, and how do you notice an attack?'],
+      '13-7': ['Hoe vindt een pakketje de weg door het internet, en hoe weet je zeker dat alles aankomt?', 'How does a packet find its way through the internet, and how do you know for sure that everything arrives?'],
     },
   },
   apparaten: {

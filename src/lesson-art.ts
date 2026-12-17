@@ -875,7 +875,7 @@ const AI_OMJEHEEN: Record<string, Art[]> = {
 const hashTx = (x: number, y: number, h: string, cls = ''): string => tx(x, y, h, 'mid small ' + cls);
 const doc = (x: number, y: number, lines: number): string => '<rect x="' + x + '" y="' + y + '" width="46" height="60" rx="3" class="paper"/>' + Array.from({ length: lines }, (_, i) => '<path d="M' + (x + 8) + ' ' + (y + 14 + i * 9) + 'h30" class="w"/>').join('');
 const urlBar = (x: number, y: number, label: string, cls = ''): string => '<rect x="' + x + '" y="' + y + '" width="200" height="22" rx="11" class="bubble ' + cls + '"/>' + tx(x + 34, y + 15, label, 'small');
-const secRouter = (x: number, y: number): string => '<circle cx="' + x + '" cy="' + y + '" r="11" class="router"/>' + tx(x, y + 4, 'R', 'mid tiny');
+const secRouter = (x: number, y: number, naam = 'R'): string => '<circle cx="' + x + '" cy="' + y + '" r="11" class="router"/>' + tx(x, y + 4, naam, 'mid tiny chiptx');
 const door = (x: number, y: number, n: string, open = false): string => '<rect x="' + x + '" y="' + y + '" width="26" height="40" rx="2" class="' + (open ? 'paper' : 'chip') + '"/>' + tx(x + 13, y + 54, n, 'mid tiny');
 const SEC: Record<string, Art[]> = {
   'net-vingerafdruk': [
@@ -1140,7 +1140,75 @@ const SEC_VAK: Record<string, Art[]> = {
       [1, 2, 4, 8, 16, 32].map((v, i) => staaf(30 + i * 32, Math.min(90, v * 2.8)) + tx(37 + i * 32, 114, String(v), 'mid tiny')).join('') + tx(120, 18, L('seconden wachten', 'seconds of waiting'), 'mid small')],
   ],
 };
-const CARDS: Record<string, Art[]> = { ...DIEP, ...NET, ...SEC, ...INT, ...ALT, ...SEC_VAK, ...AI, ...PC, ...REKEN, ...VERHAAL, ...AI_VERHAAL, ...AI_OMJEHEEN, ...AI_STAP_ART, ...VAK_ART, ...AI_VAK_ART, ...PAD_VERHAAL_ART, ...GESCHIEDENIS_ART, ...APPARATEN_ART, ...IDEEEN_ART, ...SOFTWARE_ART };
+/* Vakroute protocollen en routering (Netwerk deel 7): lagen, blokken adressen, de kortste weg en TCP. */
+const kopje = (x: number, y: number, w: number, label: string, cls = 'paper'): string => '<rect x="' + x + '" y="' + y + '" width="' + w + '" height="22" rx="3" class="' + cls + '"/>' + tx(x + w / 2, y + 15, label, 'mid tiny' + (cls === 'code' ? ' chiptx' : ''));
+const graaf5 = (kosten: string[], hot: number[] = [], weg = -1): string => {
+  const p: [number, number][] = [[30, 60], [120, 22], [120, 98], [210, 40], [210, 98]];
+  const e: [number, number][] = [[0, 1], [0, 2], [2, 1], [1, 3], [2, 3], [3, 4], [2, 4]];
+  return e.map(([a, b], i) => '<path d="M' + p[a][0] + ' ' + p[a][1] + 'L' + p[b][0] + ' ' + p[b][1] + '" class="' + (i === weg ? 'redflag' : hot.includes(i) ? 'w thick' : 'w fine') + '"/>' + (kosten[i] ? tx((p[a][0] + p[b][0]) / 2 + 6, (p[a][1] + p[b][1]) / 2 - 3, kosten[i], 'mid tiny') : '')).join('') +
+    p.map(([x, y], i) => secRouter(x, y, 'ABCDE'[i])).join('');
+};
+const NET_VAK: Record<string, Art[]> = {
+  'net-vak-pakket-in-lagen': [
+    [['Je bericht zit in een envelop in een envelop in een envelop.', 'Your message sits in an envelope in an envelope in an envelope.'],
+      kopje(14, 49, 46, 'wifi', 'part') + kopje(62, 49, 40, 'IP', 'code') + kopje(104, 49, 40, 'TCP', 'code') + '<rect x="146" y="49" width="80" height="22" rx="3" class="screen"/>' + tx(186, 64, L('Hoi Sam', 'Hi Sam'), 'mid tiny') +
+      '<path d="M20 90H226" class="arrow"/>' + tx(120, 108, L('van buiten naar binnen', 'from outside to inside'), 'mid tiny')],
+    [['Het IP-adres blijft hetzelfde, het buitenste kopje wisselt bij elke router.', 'The IP address stays the same, the outer header changes at every router.'],
+      device(26, 54, L('jij', 'you')) + secRouter(120, 54) + device(214, 54, 'Sam') + '<path d="M50 54H108M132 54H190" class="arrow"/>' +
+      tx(79, 30, 'MAC 1', 'mid tiny') + tx(161, 30, 'MAC 2', 'mid tiny') + tx(120, 104, L('IP naar Sam: blijft', 'IP to Sam: stays'), 'mid tiny')],
+    [['Het poortnummer zegt voor welk programma een bericht is.', 'The port number says which program a message is for.'],
+      '<rect x="20" y="26" width="110" height="70" rx="4" class="screen"/>' + kopje(30, 34, 90, L('browser 443', 'browser 443')) + kopje(30, 60, 90, L('spel 3074', 'game 3074')) +
+      packet(190, 46, '443') + '<path d="M176 46H132" class="arrow"/>' + tx(190, 76, L('poort', 'port'), 'mid tiny')],
+    [['Van de 1500 bytes zijn er 1460 voor je bericht.', 'Of the 1500 bytes, 1460 are for your message.'],
+      '<rect x="16" y="46" width="14" height="28" rx="2" class="code"/><rect x="30" y="46" width="14" height="28" rx="2" class="code"/><rect x="44" y="46" width="180" height="28" rx="2" class="paper"/>' +
+      tx(23, 40, '20', 'mid tiny') + tx(37, 90, '20', 'mid tiny') + tx(134, 64, '1460', 'mid small') + tx(120, 22, L('1500 bytes per pakketje', '1500 bytes per packet'), 'mid tiny')],
+    [['Wissel de onderste laag en de rest merkt er niets van.', 'Swap the bottom layer and the rest notices nothing.'],
+      kopje(70, 14, 100, 'app') + kopje(70, 38, 100, 'TCP', 'code') + kopje(70, 62, 100, 'IP', 'code') + kopje(30, 90, 80, 'wifi', 'part') + kopje(130, 90, 80, L('kabel', 'cable'), 'part') + '<path d="M112 101H128" class="arrow"/>'],
+  ],
+  'net-vak-blokken-adressen': [
+    [['Vier getallen van 8 bits maken samen één adres van 32 bits.', 'Four numbers of 8 bits together make one address of 32 bits.'],
+      ['192', '168', '1', '23'].map((n, i) => kopje(14 + i * 56, 30, 50, n, 'code')).join('') + Array.from({ length: 32 }, (_, i) => '<rect x="' + (14 + i * 6.6 + Math.floor(i / 8) * 1.6) + '" y="68" width="5" height="16" rx="1" class="' + ('11000000101010000000000100010111'[i] === '1' ? 'code' : 'paper') + '"/>').join('') +
+      tx(120, 108, L('32 bits op een rij', '32 bits in a row'), 'mid tiny')],
+    [['Bij /24 zijn 24 bits het netwerk en 8 bits voor de apparaten.', 'With /24, 24 bits are the network and 8 bits are for the devices.'],
+      '<rect x="16" y="48" width="156" height="26" rx="3" class="code"/><rect x="172" y="48" width="52" height="26" rx="3" class="paper"/>' + tx(94, 65, L('netwerk 24', 'network 24'), 'mid tiny chiptx') + tx(198, 65, '8', 'mid tiny') +
+      tx(120, 30, '192.168.1.0/24', 'mid small') + tx(198, 96, '2⁸ = 256', 'mid tiny')],
+    [['Het eerste adres is de naam van het blok, het laatste roept iedereen.', 'The first address is the name of the block, the last one calls everyone.'],
+      kopje(16, 30, 60, '.0', 'part') + kopje(90, 30, 60, '.1 … .254') + kopje(164, 30, 60, '.255', 'part') + tx(46, 70, L('blok', 'block'), 'mid tiny') + tx(120, 70, L('254 apparaten', '254 devices'), 'mid tiny') + tx(194, 70, L('iedereen', 'everyone'), 'mid tiny')],
+    [['Een sjabloon laat alleen het netwerkdeel staan, en dat vergelijk je.', 'A template leaves only the network part, and you compare that.'],
+      kopje(16, 22, 130, '192.168.1.23') + kopje(16, 52, 130, '192.168.1.80') + kopje(16, 82, 130, '192.168.2.5') + '<rect x="16" y="20" width="96" height="86" rx="4" class="w fine" fill="none"/>' +
+      tx(190, 37, L('zelfde blok', 'same block'), 'mid tiny ok') + tx(190, 67, L('zelfde blok', 'same block'), 'mid tiny ok') + tx(190, 97, L('router', 'router'), 'mid tiny bad')],
+    [['Drie blokken achter één router, met regels ertussen.', 'Three blocks behind one router, with rules in between.'],
+      secRouter(120, 30) + device(40, 82, L('werk', 'work')) + device(120, 82, L('gasten', 'guests')) + device(200, 82, L('camera', 'camera')) + '<path d="M112 38L48 64M120 42V64M128 38L192 64" class="w"/>' + lock(206, 18)],
+  ],
+  'net-vak-kortste-weg': [
+    [['Voor elk blok adressen staat er een buurman in de tabel.', 'For every block of addresses there is a neighbour in the table.'],
+      secRouter(36, 60) + '<rect x="70" y="22" width="156" height="76" rx="4" class="screen"/>' + tx(148, 42, '10.1.0.0/16 → B', 'mid tiny') + tx(148, 62, '10.2.0.0/16 → C', 'mid tiny') + tx(148, 82, L('de rest → D', 'the rest → D'), 'mid tiny')],
+    [['Elke router vertelt zijn buren met wie hij verbonden is.', 'Every router tells its neighbours who it is connected to.'],
+      graaf5(['', '', '', '', '', '', '']) + bubble(140, 0, 66, 20) + tx(173, 14, L('ik zie A, C, D', 'I see A, C, D'), 'mid tiny')],
+    [['Begin bij jezelf en neem steeds de dichtstbijzijnde router die nog open staat.', 'Start with yourself and always take the closest router that is still open.'],
+      graaf5(['4', '1', '2', '1', '5', '3', '9'], [1, 2, 3, 5]) + tx(30, 86, '0', 'mid tiny ok') + tx(140, 114, '1', 'mid tiny ok')],
+    [['Breekt een verbinding, dan rekenen de routers een andere weg uit.', 'If a link breaks, the routers work out another route.'],
+      graaf5(['4', '1', '2', '1', '5', '3', '9'], [1, 4, 5], 3) + tx(170, 22, '✕', 'mid small bad')],
+    [['Twee wegen even kort: de router verdeelt de gesprekken.', 'Two routes equally short: the router spreads the conversations.'],
+      secRouter(30, 60) + secRouter(120, 26) + secRouter(120, 94) + secRouter(210, 60) + '<path d="M40 54L110 30M130 30L200 54M40 66L110 90M130 90L200 66" class="w thick"/>' +
+      tx(75, 30, '2', 'mid tiny') + tx(165, 30, '2', 'mid tiny') + tx(75, 96, '2', 'mid tiny') + tx(165, 96, '2', 'mid tiny')],
+  ],
+  'net-vak-tcp-raakt-niets-kwijt': [
+    [['Na drie korte berichtjes heen en weer kan het gesprek beginnen.', 'After three short messages back and forth the conversation can start.'],
+      device(30, 40, L('jij', 'you')) + device(210, 40, 'server') + '<path d="M56 30L184 52M184 66L56 84M56 96L184 112" class="arrow"/>' + tx(120, 34, 'SYN', 'mid tiny') + tx(120, 70, 'SYN-ACK', 'mid tiny') + tx(120, 100, 'ACK', 'mid tiny')],
+    [['Een stukje van 500 bytes vanaf 1000 krijgt als antwoord 1500.', 'A piece of 500 bytes from 1000 gets 1500 as its answer.'],
+      '<rect x="20" y="40" width="120" height="26" rx="3" class="code"/>' + tx(80, 57, '1000 … 1499', 'mid tiny chiptx') + '<path d="M146 53H180" class="arrow"/>' + kopje(184, 42, 46, '1500', 'paper') + tx(80, 90, L('500 bytes', '500 bytes'), 'mid tiny') + tx(207, 84, 'ACK', 'mid tiny')],
+    [['Drie keer dezelfde bevestiging betekent dat er een stukje kwijt is.', 'The same acknowledgement three times means a piece is lost.'],
+      packet(30, 40, '1') + packet(60, 40, '2', 'hot') + packet(90, 40, '3') + packet(120, 40, '4') + packet(150, 40, '5') + tx(60, 24, '✕', 'mid small bad') +
+      ['2', '2', '2'].map((n, i) => kopje(40 + i * 54, 78, 46, 'ACK ' + n)).join('')],
+    [['Er zijn altijd een paar stukjes onderweg tegelijk.', 'There are always a few pieces on the way at once.'],
+      [0, 1, 2, 3, 4, 5, 6, 7].map((i) => packet(22 + i * 28, 56, String(i + 1), i >= 2 && i <= 5 ? 'hot' : '')).join('') + '<rect x="64" y="40" width="112" height="32" rx="6" class="w fine" fill="none"/>' + tx(120, 92, L('onderweg', 'on the way'), 'mid tiny')],
+    [['Steeds iets sneller, en bij een kwijt pakketje de helft terug.', 'A bit faster each time, and back to half when a packet is lost.'],
+      '<path d="M20 100L80 40V70L140 22V58L200 30V62L224 50" class="sig"/><path d="M20 104H226M20 104V14" class="w fine"/>' + tx(120, 116, L('tijd', 'time'), 'mid tiny')],
+  ],
+};
+
+const CARDS: Record<string, Art[]> = { ...DIEP, ...NET, ...SEC, ...INT, ...ALT, ...SEC_VAK, ...NET_VAK, ...AI, ...PC, ...REKEN, ...VERHAAL, ...AI_VERHAAL, ...AI_OMJEHEEN, ...AI_STAP_ART, ...VAK_ART, ...AI_VAK_ART, ...PAD_VERHAAL_ART, ...GESCHIEDENIS_ART, ...APPARATEN_ART, ...IDEEEN_ART, ...SOFTWARE_ART };
 /* Tekeningen bij de extra uitlegkaarten komen achter de tekeningen die de les al had. */
 for (const [slug, extra] of Object.entries(AI_VERDIEPING_ART)) CARDS[slug] = [...(CARDS[slug] ?? []), ...extra];
 export function lessonArt(slug: string, n: number): string {

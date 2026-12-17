@@ -64,3 +64,22 @@ export const slotTijd = (code: string, gok: string, veilig = false): number => {
   if (veilig) n = code.length; else while (n < code.length && gok[n] === code[n]) n++;
   return 20 + 8 * n;
 };
+
+/** Hoeveel adressen er in een blok /prefix passen; bruikbaar = zonder het eerste en het laatste adres. */
+export const adressenIn = (prefix: number, bruikbaar = false): number => 2 ** (32 - prefix) - (bruikbaar ? 2 : 0);
+
+/** De kortste weg (Dijkstra) van één router naar alle andere, over verbindingen die twee kanten op werken. */
+export function kortsteWeg(verbindingen: [string, string, number][], van: string): Record<string, number> {
+  const afstand: Record<string, number> = { [van]: 0 };
+  const klaar = new Set<string>();
+  for (;;) {
+    const open = Object.keys(afstand).filter((r) => !klaar.has(r));
+    if (!open.length) return afstand;
+    const r = open.reduce((a, b) => (afstand[b] < afstand[a] ? b : a));
+    klaar.add(r);
+    for (const [a, b, k] of verbindingen) {
+      const buur = a === r ? b : b === r ? a : '';
+      if (buur && !klaar.has(buur) && (afstand[buur] === undefined || afstand[r] + k < afstand[buur])) afstand[buur] = afstand[r] + k;
+    }
+  }
+}
