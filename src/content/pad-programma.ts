@@ -416,8 +416,8 @@ export const PAD_PROGRAMMA: Record<string, PadProgramma> = {
       ['Uitleggen hoe GPS, sonar en radar afstanden meten, en wat er in je telefoon zit.', 'Explain how GPS, sonar and radar measure distances, and what is inside your phone.'],
     ],
     zo: [
-      'Elke les heeft korte uitleg op drie niveaus en een proefje op het scherm: je rekent uit hoe ver het onweer is, maakt een golf na, laat een luidspreker trillen, bouwt een klank uit boventonen en hoort hoe te weinig bits gaan sissen. Bij een paar proefjes hoor je de toon die je maakt.',
-      'Every lesson has a short explanation at three levels and an experiment on the screen: you work out how far away the storm is, copy a wave, make a loudspeaker vibrate, build a sound from overtones and hear how too few bits start to hiss. In a few experiments you hear the tone you make.',
+      'Elke les heeft korte uitleg op drie niveaus en een proefje op het scherm: je rekent uit hoe ver het onweer is, maakt een golf na, laat een luidspreker trillen, bouwt een klank uit boventonen en hoort hoe te weinig bits gaan sissen. Bij een paar proefjes hoor je de toon die je maakt. Wil je echt bouwen, maak dan De toonzoemer op een prikbord: een tikker die een toon speelt, die je met een draaiknop hoger of lager draait.',
+      'Every lesson has a short explanation at three levels and an experiment on the screen: you work out how far away the storm is, copy a wave, make a loudspeaker vibrate, build a sound from overtones and hear how too few bits start to hiss. In a few experiments you hear the tone you make. If you want to really build, make The tone buzzer on a board: a ticker that plays a tone, which you turn higher or lower with a knob.',
     ],
     voorkennis: ['Niets. Je begint bij het verhaal van wat een signaal is.', 'Nothing. You start with the story of what a signal is.'],
     verder: ['netwerk', 'ai', 'sensoren'],

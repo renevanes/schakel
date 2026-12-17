@@ -3,7 +3,7 @@ import { readFileSync } from 'node:fs';
 import { nl } from '../src/content/nl';
 import { en } from '../src/content/en';
 import { DELEN_TASK, KEER_TASK, MIN_TASK, NUMBER_TARGETS, PLUS_TASK, REKEN_CHAPTER_ID, REKEN_LESSONS, REKEN_LINKS } from '../src/content/reken-lessen';
-import { currentPath, pathItems, pathOf } from '../src/paths';
+import { bouwSlugs, currentPath, pathItems, pathOf } from '../src/paths';
 import { addColumns, calc, divideSteps, fromLamps, lampOn, shiftLeft, shiftRight, subColumns, timesSteps, toLamps } from '../src/reken-core';
 
 describe('Rekenen met lampjes', () => {
@@ -17,7 +17,7 @@ describe('Rekenen met lampjes', () => {
       expect(l.quiz.length).toBeGreaterThanOrEqual(3);
       const words = [l.title, l.goal, l.learn, l.widget.h, l.widget.p, l.widget.goal, ...l.cards.flatMap((c) => [c.h, c.p]), ...l.quiz.flatMap((q) => [q.q, q.why, ...q.opts])];
       for (const [a, b] of words) { expect(a.trim(), l.slug).not.toBe(''); expect(b.trim(), l.slug).not.toBe(''); expect(a + b, l.slug).not.toMatch(/\bjaar\b|\byears?\b/); }
-      expect(nl.lessons.some((x) => x.slug === l.bouw), l.bouw).toBe(true);
+      for (const b of bouwSlugs(l)) expect(nl.lessons.some((x) => x.slug === b), b).toBe(true);
       for (const c of l.cards) for (const x of [c.levels?.bouwer, c.levels?.maker]) { expect(x?.[0].length, l.slug).toBeGreaterThan(60); expect(x?.[1].length, l.slug).toBeGreaterThan(60); }
     }
   });

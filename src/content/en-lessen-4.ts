@@ -1,5 +1,5 @@
 /** Engelse tekst van de route De grote rekenmachine en van Het lekkende emmertje. */
-import { num } from '../core';
+import { ne555Hz, num, potTop } from '../core';
 import type { LessonText } from './en';
 import { HELP_POWER, POWER } from './en-lessen-1';
 
@@ -43,6 +43,46 @@ export const lessons4: Record<string, LessonText> = {
       ['The other way round works too', 'A shift register can also load side by side and send one after another. That is how the sender turns a number into a row of bits for the wire.'],
       ['Why all ticks at once?', 'All boxes get the same tick and look at their neighbour at the same moment. So everything moves exactly one place, and not all the way through in one go.'],
       ['For the real builder: the button bounces', 'A push button makes contact several times within a few thousandths of a second on one press. On screen one press is one tick, but on the breadboard your bit can then move two places. Real devices therefore wait until the button is still, with a brake, a bucket (capacitor) and a gate that only flips at a clear voltage. That is called debouncing.'],
+    ],
+  },
+  'de-toonzoemer': {
+    title: 'The tone buzzer', tech: 'A tone with the NE555 and a knob',
+    goal: 'Build a buzzer that plays a tone, and make that tone higher or lower with a knob.',
+    tryText: 'Tap Play the tone and listen. Then set Knob high to 1 and play the tone again: it sounds higher. Below the buttons you see how many times per second the buzzer vibrates.',
+    snap: 'The block switches its output on and off hundreds of times per second. Each time the buzzer pulls its little plate in and lets it go again. That makes the air vibrate, and you hear that vibration as a tone. The smaller the brake of the knob, the faster the bucket fills and empties. Then the buzzer vibrates more often per second and the tone sounds higher.',
+    challenge: 'Swap the 1k brake for the 10k one. Does the tone get higher or lower? Then put it back.',
+    coach: 'Use the knob together to find the first notes of a song you know. That way you notice that pitch is nothing but tempo.',
+    expect: 'You hear a high beep. Turn the knob and the tone slides up or down.',
+    intro: {
+      what: 'You build a tone buzzer: the ticker block NE555 switches a buzzer on and off hundreds of times per second, and a knob chooses how fast.',
+      happens: 'You hear a beep. Turn the knob and the tone gets higher or lower.',
+      plan: ['The ticker block.', 'Power for the block.', 'The first brake.', 'The knob as the second brake.', 'The wire that lets the block feel.', 'The small bucket.', 'The brake and the buzzer.', 'Connecting the power.'],
+      learn: 'How a circuit makes a tone by itself, and why a smaller brake gives a higher tone.',
+    },
+    predict: { q: 'You turn the knob so the brake between leg 7 and leg 6 gets smaller. What do you hear?', opts: ['A higher tone', 'A lower tone', 'The same tone, but louder', 'Nothing any more, the buzzer stops'], why: 'With a smaller brake the bucket fills and empties faster. So the block ticks more often per second, and vibrating faster sounds higher.' },
+    steps: [
+      ['Press the [[block|chip]] <b>NE555</b> across the centre gap with leg 1 in <b>e10</b>. Notch towards row 1. It is the same ticker block as in The ticker.', 'The NE555 fills and empties a bucket and keeps switching its output on and off. With a small bucket that goes so fast that you hear it.', 'Without the block nothing ticks.'],
+      ['Connect the two <b>plus rows</b> at the bottom. Wire from right plus to <b>j10</b>, from <b>a10</b> to the <b>minus row</b> and from <b>a13</b> to the <b>plus row</b>.', 'Leg 8 gets plus and leg 1 minus. Leg 4 on plus says: keep ticking.', 'Without power the block does nothing. Without the wire to leg 4 it is paused.'],
+      ['[[1k brake|r1k]] from the right <b>plus row</b> to <b>j11</b>.', 'The bucket fills through this brake. It also makes sure leg 7 is never connected straight to plus.', 'Without a brake the bucket does not fill and the buzzer stays silent.'],
+      ['The knob (potentiometer) with its three legs in <b>j15</b>, <b>j16</b> and <b>j17</b>. Wire from <b>h11</b> to <b>h15</b>, the top leg. Wire from the middle leg, <b>g16</b>, back to <b>g12</b>. The bottom leg stays free.', 'The part of the knob between the top and the middle leg is a brake you choose yourself. The bucket fills and also empties through it.', 'Without the knob the bucket cannot empty and the ticking stops.'],
+      ['A wire across the block: from <b>i12</b> to <b>d11</b>.', 'Leg 2 and leg 6 both feel how full the bucket is. At two thirds full the block switches over, at one third it switches back.', 'Without this wire the block does not know when to switch over.'],
+      ['The flat [[bucket|condensator]] of 100 nF, marked 104: one leg in <b>a11</b>, the other in the <b>minus row</b>. This bucket has no plus and minus.', 'The 100 nF bucket is a thousand times smaller than the one in The ticker. So it fills and empties a thousand times faster.', 'Without a bucket the block has nothing to wait for and does not tick.'],
+      ['[[220 brake|r220]] from <b>b12</b> to <b>b18</b>. The tone buzzer with the leg by the little plus in <b>a18</b>, the other leg in the <b>minus row</b>.', 'Leg 3 is the output. At every tick the buzzer pulls its plate in, and the 220 brake keeps the current small.', 'Without a brake the buzzer gets too much current. Without a buzzer you hear nothing.'],
+      ['Connect the power supply: red to plus, black to minus. Use a 5 volt USB power supply here.', POWER[1], POWER[2]],
+    ],
+    inputs: { fast: ['Fast ticker'], K: ['Knob high'] },
+    say: (s) => 'The buzzer vibrates ' + Math.round(ne555Hz(1000, potTop(s.K), 0.1)).toLocaleString('en-GB') + ' times per second. ' + (s.K ? 'The knob is high: a higher tone.' : 'The knob is low: a lower tone.'),
+    help: [
+      ['Does the notch of the block point to row 1, with leg 1 in e10?', 'First unplug the power. A block the wrong way round gets hot. Turn it around and connect the power again.'],
+      ['Is there a wire from a13 to the plus row?', 'Without this wire the block is paused and the buzzer stays silent.'],
+      ['Is there a wire from h11 to the top leg of the knob, and from the middle leg (g16) to g12? And the wire across the block from i12 to d11?', 'These wires let the bucket fill and let the block feel how full it is. Without them the buzzer stays silent.'],
+      ['Is it a passive buzzer, with the leg by the little plus in a18?', 'An active buzzer always beeps the same tone, however you turn the knob. A passive buzzer follows the block.'],
+      HELP_POWER,
+    ],
+    deeper: [
+      ['From flashing to tone', 'In The ticker there was a 100 µF bucket, and the light flashed about once a second. Here the bucket is a thousand times smaller. That makes the same block tick over a thousand times per second, and you hear that as a tone.'],
+      ['Calculate the tone', 'Tone = 1.44 ÷ ((R1 + 2 × R2) × C). R1 is the 1k brake, R2 the part of the knob between leg 7 and leg 6, and C is 100 nF. With R2 = 6 kΩ that is 1.44 ÷ (13,000 × 0.0000001) ≈ 1100 hertz. With R2 = 4 kΩ about 1600 hertz.'],
+      ['Why a passive buzzer?', 'An active buzzer has its own ticker on board and always beeps the same tone. A passive buzzer is just a small coil with a plate. It vibrates along with the ticker you build.'],
     ],
   },
   'het-neuron-met-stroomremmen': {

@@ -37,7 +37,8 @@ import { levelClick } from './level-switch';
  */
 import './fonts.css';
 import './styles.css';
-import { allParts, hidden, num, type Led, type Leds, type Seg, type State } from './core';
+import { allParts, buzzerTones, hidden, num, type Buzzer, type Led, type Leds, type Seg, type State } from './core';
+import { speel } from './geluid';
 import type { Lesson } from './content/types';
 import type { Stage } from './stage';
 import { figure, thumb } from './art';
@@ -143,7 +144,16 @@ function controls(L: Lesson, st: State, out: Leds): string {
   }).join('');
   return (inputs ? '<div class="inputs' + (press || single ? ' row' : '') + (single ? ' bits' : '') + '">' + inputs + '</div>' : '') + sets +
     '<div class="lamps">' + segs.map((p) => digitSvg(p.id, out)).join('') + lampOrder(leds.filter((p) => !numberOf(L, p.id))).map(lamp).join('') + '</div>' +
-    '<p class="say" aria-live="polite">' + L.say(st, out) + '</p>';
+    buzzers(L, st) + '<p class="say" aria-live="polite">' + L.say(st, out) + '</p>';
+}
+
+/** Elke zoemer met zijn toon, en een knop om die toon te horen. De toon rekent buzzerTones uit de schakeling zelf uit. */
+function buzzers(L: Lesson, st: State): string {
+  const list = allParts(L).filter((p): p is Buzzer => p.t === 'buzzer');
+  if (!list.length) return '';
+  const tones = buzzerTones(L, st);
+  return list.map((p) => '<div class="buzz"><span class="lamp' + (tones[p.id] ? ' on' : '') + '" style="--c:#8a4fd3"><i></i>' + t('zoemer') + ' ' + p.id + '</span><b>' +
+    (tones[p.id] ? Math.round(tones[p.id]).toLocaleString(lang === 'en' ? 'en-GB' : 'nl-NL') + ' Hz' : t('stil')) + '</b><button class="btn ghost" type="button" data-hear="' + p.id + '"' + (tones[p.id] ? '' : ' disabled') + '>' + icon('play') + t('Speel de toon') + '</button></div>').join('');
 }
 
 /** De letter van het getal waar dit lampje bij hoort, of niets. R3 hoort bij R en is 4 waard. */
@@ -631,6 +641,7 @@ function renderLesson(id: number, work?: 'real' | 'digital'): void {
     else if ('stairSwitch' in d && (d.in === 'A' || d.in === 'B')) {
       sam.start(d.in);
     }
+    else if (d.hear) { const f = buzzerTones(L, st)[d.hear]; if (f) speel(f, { vorm: 'square', tijd: 1.2, volume: 0.06 }); }
     else if ('sceneBoard' in d) {
       sceneBoard = !sceneBoard; render();
       card.querySelector<HTMLButtonElement>('[data-scene-board]')?.focus({ preventScroll:true });

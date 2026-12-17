@@ -406,7 +406,7 @@ export const ui: Record<string, string> = {
   "Je weet nu hoe geluid ontstaat, hoe je oor het hoort en hoe een luidspreker, een toon en een versterker werken.": "You now know how sound is made, how your ear hears it and how a loudspeaker, a tone and an amplifier work.",
   "Hoe apparaten werken": "How devices work",
   "Geluid, radio, beeld en de apparaten om je heen, van trilling tot scherm": "Sound, radio, pictures and the devices around you, from vibration to screen",
-  "Alles kan op het scherm. Zet het geluid aan: bij een paar proefjes hoor je de toon die je maakt.": "Everything can be done on the screen. Turn the sound on: in a few experiments you hear the tone you make.",
+  "Alles kan op het scherm. Zet het geluid aan: bij een paar proefjes hoor je de toon die je maakt. Voor de bouwles De toonzoemer gebruik je een prikbord, het tikkerblokje (NE555), een draaiknop, een toonzoemer, een plat emmertje en twee stroomremmen.": "Everything can be done on the screen. Turn the sound on: in a few experiments you hear the tone you make. For the build lesson The tone buzzer you use a board, the ticker block (NE555), a knob, a tone buzzer, a flat bucket and two brakes.",
   "Hoe een apparaat een trilling, een golf of licht omzet in een signaal, het verstuurt en er weer geluid of beeld van maakt.": "How a device turns a vibration, a wave or light into a signal, sends it and turns it back into sound or pictures.",
   "De Zendmast": "The Transmitter Mast",
   "Goed zo. Eerst de vraag en één neuron, toen regels met rekenkracht, daarna leren van miljoenen voorbeelden.": "Well done. First the question and one neuron, then rules with computing power, then learning from millions of examples.",
@@ -4603,4 +4603,8 @@ export const ui: Record<string, string> = {
   "Dit was de laatste les van deze extra route.": "That was the last lesson of this extra route.",
   "Dit was de laatste les van ": "That was the last lesson of ",
   "Waar deze les staat": "Where this lesson is",
+  "stil": "silent",
+  "Speel de toon": "Play the tone",
+  "Een zwart rond busje met een gaatje bovenin. Het lange pootje en het plusje op de sticker zijn plus.": "A round black can with a small hole on top. The long leg and the little plus on the sticker are plus.",
+  "Een klein luidsprekertje. Gaat de stroom snel aan en uit, dan hoor je een toon. Het pootje met het plusje gaat naar plus.": "A tiny speaker. When the current switches on and off quickly, you hear a tone. The leg with the little plus goes to plus.",
 };

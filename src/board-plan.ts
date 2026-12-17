@@ -182,6 +182,7 @@ export class BoardPlan {
         label(mx, my - 7, p.ohm >= 1000 ? p.ohm / 1000 + 'k' : '' + p.ohm, 8);
     if (p.t === 'cap') body += dot(mx, my, p.uf === 0.1 ? '#c3984f' : '#547da2', 5);
     if (p.t === 'ldr') body += dot(mx, my, '#bd7844', 5);
+    if (p.t === 'buzzer') body += dot(mx, my, '#20252b', 7) + label(mx, my - 9, p.id, 8);
     if (p.t === 'led')
       body +=
         dot(mx, my, this.leds[p.id] ? '#ffcc42' : '#a05a57', 5) + label(mx, my - 7, p.label ?? '+', 8);

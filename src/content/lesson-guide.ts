@@ -11,6 +11,7 @@ const estimates: Record<string, Estimate> = {
   'het-alarm': [30, 50, 2],
   'het-lekkende-emmertje': [25, 40, 2],
   'het-neuron': [35, 55, 2],
+  'de-toonzoemer': [25, 40, 2],
   'het-neuron-met-stroomremmen': [35, 55, 2],
   'het-berichtje-over-de-draad': [40, 60, 2],
   'het-geheime-slot': [30, 45, 2],

@@ -1561,6 +1561,11 @@ export const KERNPUNTEN: Record<string, Point[]> = {
     ["Alle voorbeelden samen heten de dataset.", "All examples together are called the dataset."],
     ["Een model is zo goed als zijn voorbeelden: eenzijdige voorbeelden geven een eenzijdig model.", "A model is as good as its examples: one-sided examples give a one-sided model."],
   ],
+  'de-toonzoemer': [
+    ["Een tikker die honderden keren per seconde aan en uit gaat, hoor je als een toon.", "A ticker that switches on and off hundreds of times per second, you hear as a tone."],
+    ["Een kleiner emmertje of een kleinere stroomrem laat de tikker sneller tikken.", "A smaller bucket or a smaller brake makes the ticker tick faster."],
+    ["Sneller trillen klinkt hoger: de toonhoogte is hoe vaak per seconde iets trilt.", "Vibrating faster sounds higher: the pitch is how many times per second something vibrates."],
+  ],
   'het-neuron-met-stroomremmen': [
     ["Een stroomrem kan een gewicht zijn: een kleine stroomrem laat meer stroom door en telt zwaarder.", "A brake can be a weight: a small brake lets more current through and counts more heavily."],
     ["De stromen van alle ingangen komen samen tot één spanning: de som.", "The currents of all inputs come together into one voltage: the sum."],

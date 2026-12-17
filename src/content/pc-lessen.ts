@@ -28,8 +28,11 @@ export interface PcLesson {
   learn: Words;
   /** Waar dit onderdeel op het moederbord zit (alleen bij de pc-lessen). */
   spot?: BoardSpot;
-  /** Een bouwles met een proefje op het prikbord bij deze les (slug). Hij staat in het pad direct na deze les. */
-  bouw?: string;
+  /**
+   * Bouwlessen bij deze les (slugs), of een kijkles waarin je iets zelf maakt (met make).
+   * Een bouwles uit hetzelfde hoofdstuk staat in het pad direct na deze les.
+   */
+  bouw?: string | string[];
   /** De bouwles waarin je dit zelf maakte (slug), en wat je toen bouwde. */
   built?: { slug: string; what: Words };
   cards: PcCard[];

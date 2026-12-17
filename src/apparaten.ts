@@ -1,40 +1,19 @@
 /**
  * Hoe apparaten werken: de proefjes op het scherm (#app-*). Het lesscherm zelf is renderKijkLesson uit pc.ts.
  * Teksten staan per deel in content/apparaten/, de gegevens in content/apparaten-lessen.ts, de rekenregels in apparaten-core.ts.
- * Geluid maken gebeurt met de geluidskaart van de browser zelf (Web Audio): niets van buiten, werkt ook zonder internet.
  */
 import { OPLADEN_MAG, POWERBANKS, POWERBANK_KEUZES, POWERBANK_MAX, THUIS_ACCU, THUIS_DAGEN, THUIS_KEUZES, BETAAL_STAPPEN, BEVEILIGINGEN, BEVEILIG_RONDES, RIT_MOMENTEN, BAND_KEUZES, BAND_RONDES, BLOK_KEUZES, BLOK_RONDES, DB_KEUZES, DB_RONDES, DCT_KEUZES, DCT_RONDES, RC_KEUZES, RC_RONDES, SHANNON_KEUZES, SHANNON_RONDES, ECHO_KEUZES, ECHO_RONDES, FOTO_STAPPEN, GPS_KEUZES, GPS_RONDES, SENSOREN, SENSOR_RONDES, TELEFOON_DELEN, TELEFOON_RONDES, IR_KNOPPEN, IR_RONDES, KOEL_STAPPEN, MAGNETRON_KEUZES, MAGNETRON_RONDES, PANNEN, WAS_OVERGANGEN, WAS_STANDEN, CLIP_DOELEN, DYNAMO_DOEL, MOTOR_HALVE_SLAGEN, STAPPEN_RONDJE, STAP_HOEKEN, STAP_KEUZES, ACCU_GEBRUIK, ACCU_KEUZES, ACCU_MAH, BATTERIJ_DOELEN, CEL_VOLT, KWH_APPARATEN, KWH_KEUZES, NET_RONDES, NET_STAPPEN, OPSLAG_DUUR, TRAFO, TRAFO_DOELEN, WIND, WISSEL_DOELEN, WISSEL_TOP, ZON_HOOGTES, AANRAAK_DOELEN, KABEL_BEELDEN, KABEL_FPS, KABEL_GBIT, LCD_DOELEN, LIJN_BEELD, OLED_LCD, SIGNAAL_RONDES, TV_STAPPEN, CAMERA_STAPPEN, RGB_DOELEN, SCHERP_KEUZES, SCHERP_SCHERM, STAAF_KEGEL, VIDEO_PAREN, AFSTEM_SPOEL, AFSTEM_ZENDERS, AMFM_RONDES, ANTENNE_GOLVEN, ANTENNE_KEUZES, HOOG_LAAG, KLIF_KM, LUCHT_GOLVEN, ONTVANGER_BLOKKEN, APP_CHAPTER, APP_LESSONS, BITS_GRENS, DAC_RIJ, KLANK_DOELEN, MEET_KEUZES, MEET_TONEN, MP3_DELEN, ONWEER_SECONDEN, OOR_GELUIDEN, STREAM_AANVOER, TOON_DOELEN, VERSTERKER } from './content/apparaten-lessen';
 import { bandbreedte, blokSterkte, dbErbij, kantelHz, shannonMax, echoAfstand, gpsKm, bitsNaarPauzes, magnetronSec, pauzesNaarBits, motorRichting, paperclips, stappenVoor, accuUren, wattuur, vanHetNet, kwh, netFreq, netSpanning, serieVolt, trafoVolt, windDeel, zonDeel, kabelBeste, kabelGbit, lcdDoor, signaalNiveaus, beeldje, oogPuntje, scherpKeuze, verschil, zelfdeKleur, DAC_WAARDEN, afstemFreq, antenneLengte, digitaalKwaliteit, fmKwaliteit, gevonden, modulatiePad, ontvangst, afgeplat, afronden, besteVersterking, dacGetal, dacVolt, golfPad, grootsteFout, haperingen, heenEnWeer, isToon, klankPad, kleinsteBits, kleinsteVoorraad, laagsteMeetsnelheid, onweerKm, oorVeilig, schuifNaarHz, stapjesPad, uitTop, vangtToon, versterkerPad, zelfdeKlank, zelfdeToon } from './apparaten-core';
 import { renderKijkLesson, type KijkSet, type Widget } from './pc';
 import { keuzeRondes, orderWidget, twoWayWidget } from './kijk-widgets';
 import { icon } from './icons';
+import { geluidskaart, speel } from './geluid';
 import { lang, t } from './i18n';
 import './apparaten.css';
 
 const w = (x: readonly [string, string]): string => (lang === 'en' ? x[1] : x[0]);
 const num = (n: number, d = 0): string => n.toLocaleString(lang === 'en' ? 'en-GB' : 'nl-NL', { maximumFractionDigits: d, minimumFractionDigits: d });
 
-/** Speel een korte toon af. sterktes zijn de grondtoon en de boventonen; vorm 'square' geeft een blokgolf. */
-let audio: AudioContext | undefined;
-function speel(f: number, opts: { sterktes?: number[]; vorm?: OscillatorType; tijd?: number; volume?: number } = {}): void {
-  const Ctx = window.AudioContext ?? (window as unknown as { webkitAudioContext?: typeof AudioContext }).webkitAudioContext;
-  if (!Ctx) return;
-  audio ??= new Ctx();
-  const ctx = audio, now = ctx.currentTime, tijd = opts.tijd ?? 0.8, gain = ctx.createGain();
-  gain.gain.setValueAtTime(0, now);
-  gain.gain.linearRampToValueAtTime(opts.volume ?? 0.15, now + 0.02);
-  gain.gain.setValueAtTime(opts.volume ?? 0.15, now + tijd - 0.05);
-  gain.gain.linearRampToValueAtTime(0, now + tijd);
-  gain.connect(ctx.destination);
-  const osc = ctx.createOscillator();
-  if (opts.sterktes) {
-    const re = new Float32Array(opts.sterktes.length + 1), im = new Float32Array(opts.sterktes.length + 1);
-    opts.sterktes.forEach((a, i) => { im[i + 1] = a; });
-    osc.setPeriodicWave(ctx.createPeriodicWave(re, im));
-  } else osc.type = opts.vorm ?? 'sine';
-  osc.frequency.value = f;
-  osc.connect(gain); osc.start(now); osc.stop(now + tijd + 0.02);
-}
 const speelKnop = (): string => '<button type="button" class="btn ghost" data-play>' + icon('play') + t('Speel') + '</button>';
 const svg = (inner: string, h = 100): string => '<svg class="app-scope" viewBox="0 0 300 ' + h + '" aria-hidden="true"><path d="M0 ' + h / 2 + 'H300" class="as"/>' + inner + '</svg>';
 
@@ -180,10 +159,9 @@ const versterker: Widget = {
 
 /** Speel een toon van f hertz, afgerond op een aantal bits per meting, zodat je het gesis hoort. */
 function speelBits(f: number, bits: number): void {
-  const Ctx = window.AudioContext ?? (window as unknown as { webkitAudioContext?: typeof AudioContext }).webkitAudioContext;
-  if (!Ctx) return;
-  audio ??= new Ctx();
-  const ctx = audio, n = Math.round(ctx.sampleRate * 0.9), buf = ctx.createBuffer(1, n, ctx.sampleRate), data = buf.getChannelData(0);
+  const ctx = geluidskaart();
+  if (!ctx) return;
+  const n = Math.round(ctx.sampleRate * 0.9), buf = ctx.createBuffer(1, n, ctx.sampleRate), data = buf.getChannelData(0);
   for (let i = 0; i < n; i++) { const fade = Math.min(1, i / 800, (n - i) / 800); data[i] = 0.15 * fade * afronden(Math.sin((2 * Math.PI * f * i) / ctx.sampleRate), bits); }
   const src = ctx.createBufferSource();
   src.buffer = buf; src.connect(ctx.destination); src.start();
