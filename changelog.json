@@ -1,5 +1,17 @@
 [
   {
+    "version": "0.312",
+    "date": "2026-12-17",
+    "changes": [
+      "Start is korter: onder de vragen staat meteen de seinlamp om zelf te proberen, daarna de paden en de uitdaging van de maand.",
+      "De kop Begin met een vraag en de teller staan niet meer boven de carrousel.",
+      "De routes staan niet meer op Start, maar wel onder Lessen.",
+      "Bij Bestellen, Alle spullen en Je spullen staat de veiligheidsregel voor de voeding: nooit het stopcontact, en bouw je voor het eerst, doe het dan samen met een volwassene.",
+      "Lange woorden in titels, zoals Computerwetenschap, breken niet meer midden in het woord af.",
+      "Bij Bestellen staan prijs en aantal op een smal scherm onder de naam van het onderdeel."
+    ]
+  },
+  {
     "version": "0.311",
     "date": "2026-12-17",
     "changes": [
