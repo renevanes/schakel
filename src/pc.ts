@@ -29,6 +29,7 @@ import { klaarHead, klaarScreen } from './klaar';
 import { leesKop, leesTekst } from './leesbaar';
 import { ookIn, terugBalk, uitstapBlok } from './uitstapjes';
 import { routeTermsNote } from './begrippen';
+import { alsoInNote } from './komt-ook-voor';
 import './pc.css';
 
 const w = (x: Words): string => x[lang === 'en' ? 1 : 0];
@@ -311,7 +312,7 @@ export function renderKijkLesson(set: KijkSet, slug: string): void {
           pills: origin + '<span class="pill">' + number + '</span>' +
             (store.done[L.slug] ? '<span class="pill ok">' + t('Klaar') + '</span>' : '') + (leveled ? levelPill(level) : ''),
           media: media ? artTeaser(media, computer) : '',
-          facts: facts(), showSteps: computer, options: series ? undefined : routeTermsNote(L.slug) || undefined,
+          facts: facts(), showSteps: computer, options: series ? undefined : (routeTermsNote(L.slug) + alsoInNote(L.slug)) || undefined,
           description: computer ? coverDescription(w(L.goal), w(L.learn), L.cards[0] && w(L.cards[0].p), w(L.widget.p)) : undefined,
           pace: tryFirst ? '' : paceCard(), start: '<button class="btn primary" type="button" data-go="1">' + icon('play') + (store.done[L.slug] ? t('Doe de les opnieuw') : t('Start de les')) + '</button>',
           groups, href: hrefFor, detail: computer ? undefined : { uitleg: L.cards.length + t(' kaarten: ') + L.cards.slice(0, 3).map((c) => w(c.h)).join(' · ') + (L.cards.length > 3 ? ' …' : ''), probeer: (L.make ? t('Maak het zelf, daarna ') : '') + w(L.widget.h) }, extra: (store.done[L.slug] ? '' : viewSummary(L.slug, [

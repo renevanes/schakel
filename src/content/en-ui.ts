@@ -4504,4 +4504,5 @@ export const ui: Record<string, string> = {
   "Dicht": "Closed",
   "Bus": "Bus",
   "Plek": "Place",
+  "je volgt deze route": "you are following this route",
 };
