@@ -9,6 +9,7 @@
 import type { Term } from './types';
 import { NETWERK_VAKTERMEN } from './vaktermen/netwerk';
 import { VEILIG_VAKTERMEN } from './vaktermen/veilig';
+import { DATA_VAKTERMEN } from './vaktermen/data';
 import { SOFTWARE_VAKTERMEN } from './vaktermen/software';
 import { AI_VAKTERMEN } from './vaktermen/ai';
 
@@ -337,6 +338,7 @@ export const VAKTERMEN: Record<string, Vakterm> = {
   rgb: { nl: ['RGB', 'rood, groen, blauw', 'Rood, groen en blauw. Met die drie kleuren licht maak je elke kleur op een scherm.', 'Een RGB-lampje heeft drie LED’s in één huisje. Een pixel op je scherm is drie getallen, meestal van 0 tot 255: hoeveel rood, groen en blauw.'], w: { nl: ['RGB', 'RGB-lampje'], en: ['RGB', 'RGB light'] } },
   ...NETWERK_VAKTERMEN,
   ...VEILIG_VAKTERMEN,
+  ...DATA_VAKTERMEN,
   ...SOFTWARE_VAKTERMEN,
   ...AI_VAKTERMEN,
   /* Pc samenstellen, deel Langer mee (17 dec 2026). */
