@@ -21,21 +21,21 @@ const MAAT_UITLEG: Record<Maat, string> = {
 const lessons = (n: number): string => n + (n === 1 ? t(' les') : t(' lessen'));
 
 /** Een route als kaart: dezelfde kaart als een pad, met de vraag waar de route mee begint. */
-function routeCard(r: LeerRoute, compact: boolean): string {
+function routeCard(r: LeerRoute, page: 'start' | 'leren'): string {
   const pr = routeProgress(C, store, r, routeMaat(r.key)), line = pr.done + t(' van ') + pr.total + t(' lessen klaar');
-  const art = compact ? (r.icon === 'server' ? btnIcon('server') : icon(r.icon))
+  const art = page === 'start' ? (r.icon === 'server' ? btnIcon('server') : icon(r.icon))
     : pathArt(r.kleur) + '<span class="pill tip">' + t('Route') + '</span>';
   return '<li><a href="#route-' + r.key + '" class="path-card pad-' + r.kleur + '"><span class="path-card-art">' + art + '</span>' +
     '<span class="path-card-body"><b>' + wd(r.title) + '</b><small>' + wd(r.vraag) + '</small>' +
-    '<span class="path-card-meta">' + (pr.done ? ring(pr.share, line, r.kleur) + '<span>' + line + '</span>' : '<span>' + lessons(pr.total) + t(' uit ') + pr.paths + t(' paden') + '</span>') + '</span></span>' +
+    '<span class="path-card-meta">' + (page === 'leren' && pr.done ? ring(pr.share, line, r.kleur) + '<span>' + line + '</span>' : '<span>' + lessons(pr.total) + t(' uit ') + pr.paths + t(' paden') + '</span>') + '</span></span>' +
     '<span class="path-card-go" aria-hidden="true">' + btnIcon('next') + '</span></a></li>';
 }
 
 /** Kies je route: op Start en op Lessen. */
-export function routeSection(h: 'h2' | 'h3', compact = false): string {
+export function routeSection(h: 'h2' | 'h3', page: 'start' | 'leren'): string {
   return '<section class="stack" id="routes"><' + h + ' class="sec-title">' + t('Kies je route') + '</' + h + '><p class="sec-lead">' +
     t('Een route combineert lessen uit meerdere paden rond één vraag. Afgeronde lessen tellen meteen mee.') + '</p>' +
-    '<ul class="path-cards route-cards' + (compact ? ' compact-routes' : '') + '">' + LEER_ROUTES.map((r) => routeCard(r, compact)).join('') + '</ul></section>';
+    '<ul class="path-cards route-cards' + (page === 'start' ? ' compact-routes' : '') + '">' + LEER_ROUTES.map((r) => routeCard(r, page)).join('') + '</ul></section>';
 }
 
 /** #route-<key>: de routepagina. */

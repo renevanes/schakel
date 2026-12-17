@@ -8,7 +8,8 @@ describe('twee hoofdroutes', () => {
   it('zet Computer bouwen en het AI-pad bovenaan op Start en Lessen', () => {
     expect(pages).toContain("export const MAIN_ROUTES: string[] = ['computer', 'ai'];");
     for (const key of ['computer', 'ai']) expect(PATHS.some((p) => p.key === key)).toBe(true);
-    expect(pages.match(/pathGroups\('h3'\)/g)?.length).toBe(2);
+    expect(pages).toContain("pathGroups('h3', 'start')");
+    expect(pages).toContain("pathGroups('h3', 'leren')");
   });
   it('zet nergens een leeftijd in beeld op Start', () => {
     expect(pages).not.toMatch(/[Vv]anaf \d+ jaar/);
