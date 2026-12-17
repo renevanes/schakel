@@ -1,6 +1,6 @@
 # Schakel
 
-Een leerplatform waarmee je snapt hoe techniek werkt: hoe een computer rekent (van één lampje tot een eigen computer), hoe AI leert, hoe een netwerk werkt en hoe je een pc samenstelt, plus programmeren met de micro:bit, Pico en ESP32. Je probeert alles eerst op je scherm; waar het kan bouw je het daarna echt. Voor iedereen vanaf 8 jaar, op een telefoon te volgen.
+Een leerplatform waarmee je snapt hoe techniek werkt: hoe een computer rekent (van één lampje tot een eigen computer), hoe AI leert, hoe een netwerk werkt en hoe je een pc samenstelt, plus programmeren met de micro:bit, Pico en ESP32. Je probeert alles eerst op je scherm; waar het kan bouw je het daarna echt. Voor iedereen vanaf 8 jaar die zelf leert, thuis, in een club of op het werk, op een telefoon te volgen. Een organisatie kan Schakel voor haar medewerkers neerzetten; voortgang staat op het eigen toestel.
 
 **Live:** https://renevanes.github.io/schakel/
 
