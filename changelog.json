@@ -1,5 +1,13 @@
 [
   {
+    "version": "0.320",
+    "date": "2026-12-17",
+    "changes": [
+      "Bij één pad, één uur, één minuut of één dag staat nu het enkelvoud, ook in het Engels.",
+      "Nieuwe route AI op het werk: wat AI is, hoe een chatbot zijn antwoord maakt, waar het misgaat en hoe je AI veilig gebruikt, in ongeveer een uur of uitgebreider."
+    ]
+  },
+  {
     "version": "0.319",
     "date": "2026-12-17",
     "changes": [
