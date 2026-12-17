@@ -1,4 +1,5 @@
 import { describe, expect, test } from 'vitest';
+import { readFileSync } from 'fs';
 import { nl } from '../src/content/nl';
 import { theoryModules } from '../src/content/theorie';
 import { KERNPUNTEN } from '../src/content/kernpunten';
@@ -33,4 +34,10 @@ describe('Klaar: Dit weet je nu', () => {
     }
     expect(bad).toEqual([]);
   });
+});
+
+/* Een lestitel met een begrip (Wat je wel en niet in een chatbot zet) kreeg op de groene kop een donkerblauw woord: niet te lezen. */
+test('een begrip in de groene kop van Klaar heeft de kleur van de kop', () => {
+  const css = readFileSync('src/styles.css', 'utf8');
+  expect(css).toMatch(/\.klaar-text \.word \{[^}]*color: inherit/);
 });

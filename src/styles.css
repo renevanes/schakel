@@ -1696,6 +1696,8 @@ body.lesmodus .card > .goal { position: sticky; top: calc(var(--lestop-h, 100px)
 .klaar-text { min-width: 0; }
 .klaar-text h2 { margin: 0; font-size: 1.25rem; line-height: 1.15; color: inherit; }
 .klaar-text p { margin: 2px 0 0; font-size: 0.9375rem; line-height: 1.35; overflow-wrap: break-word; }
+/* Een begrip in de lestitel op de groene kop: wit op groen, net als de rest van de kop. */
+.klaar-text .word { color: inherit; border-bottom-color: currentColor; }
 .klaar-sum { border: 2px solid color-mix(in srgb, var(--ok) 45%, var(--line)); gap: 8px; padding: 12px 14px; }
 .klaar-sum h3 { display: flex; align-items: center; gap: 8px; margin: 0; font-size: 1rem; }
 .klaar-points { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }

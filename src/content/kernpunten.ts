@@ -1686,6 +1686,11 @@ export const KERNPUNTEN: Record<string, Point[]> = {
     ["Bij feiten, rekenwerk en advies kan het zeker klinken en toch fout zijn: controleer het.", "With facts, calculations and advice it can sound sure and still be wrong: check it."],
     ["Wat je in een chatbot typt kan bewaard worden, dus deel geen wachtwoorden, adressen of privézaken.", "What you type into a chatbot may be stored, so do not share passwords, addresses or private matters."],
   ],
+  'ai-wat-je-in-een-chatbot-zet': [
+    ["Wat je in een chatbot typt, gaat naar de computers van het bedrijf erachter en kan daar bewaard, gelezen of gebruikt worden om van te leren.", "What you type into a chatbot goes to the computers of the company behind it, where it can be kept, read or used to learn from."],
+    ["Wachtwoorden, gegevens over anderen en geheime stukken van je werk zet je er niet in.", "Passwords, data about other people and secret parts of your work do not go in."],
+    ["Haal namen, adressen en nummers eerst weg, en gebruik op je werk de chatbot die je organisatie heeft goedgekeurd.", "Take out names, addresses and numbers first, and at work use the chatbot your organisation has approved."],
+  ],
   'ai-eindproject': [
     ["Een AI maken begint met voorbeelden kiezen.", "Making an AI starts with choosing examples."],
     ["Houd toetsvoorbeelden apart, zodat je eerlijk ziet hoe goed het netwerk is.", "Keep test examples apart so you see fairly how good the network is."],

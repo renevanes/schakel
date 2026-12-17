@@ -199,7 +199,7 @@ export const TERM_LESSON: Record<string, string> = {
   tweestaps: 'net-tweestaps', phishing: 'net-echt-of-nep', versleutelen: 'net-versleutelen',
   update: 'net-updates', kwetsbaarheid: 'net-updates', reservekopie: 'net-gijzelsoftware', gijzelsoftware: 'net-gijzelsoftware',
   firewall: 'net-firewall', malware: 'net-wat-is-een-aanval', hacker: 'net-wat-is-een-aanval', datalek: 'net-wat-is-een-aanval',
-  socialengineering: 'net-wat-is-een-aanval', privacy: 'ai-slim-en-veilig', certificaat: 'net-slotje', hash: 'net-vingerafdruk',
+  socialengineering: 'net-wat-is-een-aanval', privacy: 'ai-slim-en-veilig', anonimiseren: 'ai-wat-je-in-een-chatbot-zet', certificaat: 'net-slotje', hash: 'net-vingerafdruk',
   handtekening: 'net-sleutelpaar', captcha: 'ai-plaatjes-herkennen', apptoestemming: 'net-wat-apps-over-je-weten',
   database: 'prog-een-app-en-een-server', spreadsheet: 'data-grafiek-lezen', grafiek: 'data-grafiek-lezen', gemiddelde: 'data-grafiek-lezen', zip: 'idee-inpakken-zonder-verlies',
   streamen: 'app-muziek-streamen', stuurprogramma: 'pcb-besturingssysteem-erop', transformator: 'app-transformator-en-oplader',
