@@ -1,5 +1,5 @@
 /**
- * Samen maken (#samen): de uitdaging van de maand, alle uitdagingen en de galerij.
+ * Samen maken (#samen): de uitdaging van de maand, alle uitdagingen en de galerij (niet in een pakket, zie pakket.ts).
  * Delen gaat met een link of QR-code waar alles in zit. Met een Schakel-account stuur je een project in voor de galerij (galerij.ts).
  */
 import { encodeProgram } from './code-core';
@@ -10,6 +10,7 @@ import { GALLERY } from './content/galerij';
 import { ROBOT_WORLDS } from './content/robot-lessen';
 import { CHALLENGES, challengeOfMonth, challengeSlug, type ChallengeDef } from './content/uitdagingen';
 import { icon } from './icons';
+import { ZONDER_DIENSTEN } from './pakket';
 import { lang, t } from './i18n';
 import { store, view } from './shared';
 
@@ -37,12 +38,12 @@ export function renderSamen(): void {
     '<section class="stack"><h2>' + t('Alle uitdagingen') + '</h2><p class="note">' + doneCount + t(' van ') + CHALLENGES.length + t(' gehaald. Elke maand komt er één bij in de schijnwerpers, maar je kunt ze altijd allemaal doen.') + '</p><ul class="path">' +
     others.map((c) => '<li><a href="#uitdaging-' + c.key + '" class="' + (done(c) ? 'done' : '') + '"><span class="n">' + (done(c) ? '✓' : MONTHS()[c.month].slice(0, 3)) + '</span><span><b>' + w(c.title) + '</b><small>' + kind(c) + ' · ' + w(c.goal) + '</small></span></a></li>').join('') + '</ul></section>' +
     goalsSection() +
-    '<section class="stack"><h2>' + t('Galerij') + '</h2><p class="note" data-gallery-intro>' + t('Programma’s om te proberen en van te leren. Open er een, kijk hoe de blokken werken en maak er je eigen versie van.') + '</p><ul class="gallery" id="gallery-list">' +
+    (ZONDER_DIENSTEN ? '' : '<section class="stack"><h2>' + t('Galerij') + '</h2><p class="note" data-gallery-intro>' + t('Programma’s om te proberen en van te leren. Open er een, kijk hoe de blokken werken en maak er je eigen versie van.') + '</p><ul class="gallery" id="gallery-list">' +
     GALLERY.map((g) => '<li class="card stack"><p class="eyebrow">' + (g.world ? t('Robotauto') + ' · ' + w(ROBOT_WORLDS.find((x) => x.key === g.world)!.name) : t('Bordje')) + '</p><h3>' + w(g.title) + '</h3><p>' + w(g.about) + '</p><p class="note">' + t('Gemaakt door ') + g.by + '</p><div class="row"><a class="btn" href="' + link(g) + '">' + icon('play') + t('Probeer het') + '</a></div></li>').join('') + '</ul></section>' +
     (accountsOn
       ? '<section class="card stack"><h2>' + t('Jouw project in de galerij?') + '</h2><ol class="plain"><li>' + t('Maak een schakeling op het proefbord, of een programma in het programmeerlab of het robotlab.') + '</li><li>' + t('Kies Deel en daarna Stuur naar de galerij. Je hebt een Schakel-account nodig; alleen je bijnaam staat erbij.') + '</li><li>' + t('Een ouder of begeleider keurt het goed en Schakel kijkt het na. Daarna kan iedereen het proberen, een ster geven en laten weten dat het nagebouwd is.') + '</li></ol>' +
         '<div class="row"><a class="btn" href="#proefbord">' + icon('grid') + t('Proefbord') + '</a><a class="btn" href="#code">' + icon('pencil') + t('Programmeerlab') + '</a><a class="btn" href="#account">' + icon('user') + t('Mijn inzendingen') + '</a></div></section>'
       : '<section class="card stack"><h2>' + t('Jouw project in de galerij?') + '</h2><ol class="plain"><li>' + t('Maak je programma in het programmeerlab of het robotlab.') + '</li><li>' + t('Kies Deel je programma en kopieer de link.') + '</li><li>' + t('Vraag een volwassene om de link in te sturen met het formulier hieronder. Kies samen een bijnaam: zet nooit je echte naam erbij.') + '</li></ol>' +
-        '<p class="note">' + t('Schakel kijkt elk ingestuurd project na voordat het in de galerij komt.') + '</p><div class="row"><a class="btn" href="https://github.com/renevanes/schakel/issues/new?template=galerij.yml" rel="noopener">' + icon('share') + t('Stuur een project in') + '</a><a class="btn" href="#code">' + icon('pencil') + t('Programmeerlab') + '</a><a class="btn" href="#robotlab">' + icon('pencil') + t('Robotlab') + '</a></div></section>');
-  loadGallery(view.querySelector<HTMLElement>('#gallery-list')!);
+        '<p class="note">' + t('Schakel kijkt elk ingestuurd project na voordat het in de galerij komt.') + '</p><div class="row"><a class="btn" href="https://github.com/renevanes/schakel/issues/new?template=galerij.yml" rel="noopener">' + icon('share') + t('Stuur een project in') + '</a><a class="btn" href="#code">' + icon('pencil') + t('Programmeerlab') + '</a><a class="btn" href="#robotlab">' + icon('pencil') + t('Robotlab') + '</a></div></section>'));
+  if (!ZONDER_DIENSTEN) loadGallery(view.querySelector<HTMLElement>('#gallery-list')!);
 }

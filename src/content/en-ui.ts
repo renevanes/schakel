@@ -1,5 +1,8 @@
 /** Engelse schermteksten. De sleutel is de Nederlandse brontekst uit de code; zie src/i18n.ts. */
 export const ui: Record<string, string> = {
+  "Uitdagingen en je eigen programma delen met een link of QR-code": "Challenges and sharing your own program with a link or QR code",
+  "Dit is Schakel als pakket voor organisaties. De site staat helemaal in deze map en je voortgang alleen in deze browser. Schakel haalt niets op bij andere adressen en stuurt niets weg: geen statistiek, geen reacties, geen chatmaatje en geen accounts.": "This is Schakel as a package for organisations. The whole site is in this folder and your progress only in this browser. Schakel fetches nothing from other addresses and sends nothing away: no statistics, no comments, no chat buddy and no accounts.",
+  "De code en alle lessen zijn openbaar onder de MIT-licentie, copyright ESAPE Holding BV.": "The code and all lessons are public under the MIT license, copyright ESAPE Holding BV.",
   "Probeer op je scherm hoe een robot zijn weg vindt, een chatbot schrijft of een liedje uit je telefoon klinkt.": "Try on your screen how a robot finds its way, a chatbot writes or a song plays on your phone.",
   "Probeer het meteen": "Try it right away",
   "Druk op de knop en het lampje gaat aan. In de les bouw je het zelf, eerst op je scherm en daarna echt als je wilt.": "Press the button and the light comes on. In the lesson you build it yourself, first on your screen and then for real if you like.",

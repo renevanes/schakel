@@ -5,6 +5,7 @@
  * zonder internet, als de browser vraagt om niet te volgen, en als je Tel mij niet mee aanzet bij Over Schakel.
  */
 import config from './statistiek-config.json';
+import { ZONDER_DIENSTEN } from './pakket';
 
 export const STATS_TOKEN: string = (config as { token: string }).token;
 const KEY = 'schakel.nietmeten';
@@ -27,6 +28,7 @@ export function shouldCount(o: { token: string; host: string; countMe: boolean; 
 }
 
 export function startStats(): void {
+  if (ZONDER_DIENSTEN) return;
   const nav = navigator as Navigator & { globalPrivacyControl?: boolean };
   if (!shouldCount({ token: STATS_TOKEN, host: location.hostname, countMe: countMe(), gpc: nav.globalPrivacyControl, dnt: nav.doNotTrack })) return;
   const s = document.createElement('script');

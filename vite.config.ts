@@ -1,12 +1,15 @@
 import { createHash } from 'node:crypto';
 import { existsSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
-import { defineConfig, type Plugin } from 'vite';
+import { fileURLToPath } from 'node:url';
+import { defineConfig, type Plugin, type UserConfig } from 'vite';
 import { en } from './src/content/en';
 import { nl } from './src/content/nl';
 import { knowledge } from './src/buddy-knowledge';
 import { kits } from './src/kits';
 import { loadKijk } from './src/paths';
+import { PAKKETTEN, type Pakket } from './src/pakket';
+import type { Catalogus } from './src/content/catalogus';
 import { sitemap, staticPages, SITE, VINDBAAR_CSS } from './src/vindbaar';
 
 /**
@@ -112,4 +115,62 @@ function giscus(): { repo: string; repoId: string; les?: { name: string; id: str
   } catch { return null; }
 }
 
-export default defineConfig({ base: './', build: { target: 'es2022' }, define: { __HAS_APP__: JSON.stringify(HAS_APP), __GISCUS__: JSON.stringify(giscus()) }, plugins: [data(), vindbaar(), offline()] });
+/**
+ * Een pakket (src/pakket.ts) is de hele site in één map om zelf neer te zetten. Er gaat niets naar buiten: de instellingen
+ * van statistiek, chatmaatje, accounts en Google-login zijn leeg, de winkels staan erin zonder links, en de losse vindbare
+ * pagina's en de lijsten voor de chatserver en de linkcontrole komen er niet in. Alles staat in één script zonder
+ * type="module" (src/pakket-start.ts), zodat het ook werkt als je index.html van een gedeelde schijf opent (file://):
+ * daar laadt een browser geen modules.
+ */
+function pakket(naam: Pakket): Plugin {
+  const leeg: Record<string, string> = {
+    'buddy-config.json': '{"url":""}',
+    'statistiek-config.json': '{"token":""}',
+    'firebase-config.json': '{"apiKey":"","authDomain":"","projectId":"","appId":""}',
+  };
+  return {
+    name: 'schakel-pakket-' + naam,
+    load(id) {
+      const f = Object.keys(leeg).find((x) => id.endsWith('/src/' + x));
+      if (f) return leeg[f];
+      /* Winkels en prijzen blijven als tekst, zonder links naar de winkel. */
+      if (id.endsWith('/src/content/catalogus.json')) {
+        const c = JSON.parse(readFileSync(id, 'utf8')) as Catalogus;
+        for (const w of Object.values(c.winkels)) { w.site = ''; if (w.verzending) w.verzending.bron = ''; }
+        for (const o of Object.values(c.onderdelen)) for (const a of o.aanbod) a.url = '';
+        return JSON.stringify(c);
+      }
+      return null;
+    },
+    enforce: 'pre',
+    resolveId(source) {
+      return /(^|\/)src\/start\.ts$/.test(source) ? fileURLToPath(new URL('./src/pakket-start.ts', import.meta.url)) : null;
+    },
+    transformIndexHtml: {
+      order: 'post',
+      handler: (html) => html
+        .replace(/<link rel="sitemap"[^>]*>\n?/, '')
+        .replace(/ Zonder JavaScript kun je wel <a href="lessen\/">alle paden en lessen<\/a> lezen\./, '')
+        .replace(/<script type="module" crossorigin/g, '<script defer')
+        .replace(/ crossorigin/g, ''),
+    },
+  };
+}
+
+export function siteConfig(mode: string): UserConfig {
+  const naam = (PAKKETTEN as readonly string[]).includes(mode) ? (mode as Pakket) : null;
+  return {
+    base: './',
+    build: naam
+      ? { target: 'es2022', outDir: 'dist-' + naam, cssCodeSplit: false, modulePreload: false, chunkSizeWarningLimit: 20000, rolldownOptions: {
+        output: { format: 'iife', codeSplitting: false },
+        /* Alleen de laadhulp van Vite gebruikt import.meta; zonder losse stukken roept hij het nooit aan. */
+        onLog: (level, log, next) => { if (log.code !== 'EMPTY_IMPORT_META') next(level, log); },
+      } }
+      : { target: 'es2022' },
+    define: { __PAKKET__: JSON.stringify(naam), __HAS_APP__: JSON.stringify(!naam && HAS_APP), __GISCUS__: JSON.stringify(naam ? null : giscus()) },
+    plugins: naam ? [pakket(naam), offline()] : [data(), vindbaar(), offline()],
+  };
+}
+
+export default defineConfig(({ mode }) => siteConfig(mode));

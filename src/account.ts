@@ -10,6 +10,7 @@ import {
 } from './schakel-account';
 import { rememberReturn } from './auth';
 import { galleryAccount } from './galerij';
+import { ZONDER_DIENSTEN } from './pakket';
 
 /** Foutcodes van de server in gewone woorden. */
 function problem(e: unknown): string {
@@ -70,7 +71,7 @@ export function renderAccount(note = ''): void {
     el(d, 'summary', title);
     return d;
   };
-  const user = currentUser();
+  const user = ZONDER_DIENSTEN ? null : currentUser();
   const acc = accountsOn ? accountState() : null;
   el(box, 'h1', acc ? t('Mijn account') : t('Mijn bouwprofiel'));
   const dashboard = card(acc ? t('Je voortgang') : user ? user.displayName || t('Google-account') : localProfile()?.name || t('Gast'));
@@ -130,6 +131,7 @@ export function renderAccount(note = ''): void {
     if (!name.value.trim()) { focusTextField(name); status.textContent = t('Vul eerst een naam in.'); return; }
     createLocal(name.value); location.reload();
   });
+  if (ZONDER_DIENSTEN) return;
   const google = card(t('Google-account'));
   el(google, 'p', configured ? t('Met Google krijg je een eigen bouwprofiel. Je kiest zelf wanneer je een reservekopie bewaart of ophaalt.') : t('Google-login is hier nog niet geactiveerd. Je kunt al wel een eigen profiel op dit toestel maken.'));
   if (configured) action(google, t('Google-login openen'), async () => {

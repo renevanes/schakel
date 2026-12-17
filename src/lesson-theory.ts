@@ -72,8 +72,8 @@ export function chapterDeeper(L: Lesson): string {
   return '<details class="card fold"><summary>' + t('Nieuwsgierig naar de techniek erachter?') + '</summary>' +
     '<ul class="course-flow">' + ch.flow.map(part => '<li>' + copy(part) + '</li>').join('') + '</ul>' +
     level(t('Verklaren'), ch.text.verklaren) + level(t('Ontwerpen'), ch.text.ontwerpen) +
-    '<h3>' + t('Naslag en bronnen') + '</h3><ul class="plain">' + ch.sources.map(source => '<li><a href="' + escape(source.url) + '">' + copy(source.label) +
-    '</a> <span class="note">(' + t('Engelstalig') + ')</span></li>').join('') + '</ul></details>';
+    (ch.sources.length ? '<h3>' + t('Naslag en bronnen') + '</h3><ul class="plain">' + ch.sources.map(source => '<li><a href="' + escape(source.url) + '">' + copy(source.label) +
+    '</a> <span class="note">(' + t('Engelstalig') + ')</span></li>').join('') + '</ul>' : '') + '</details>';
 }
 
 /**

@@ -81,6 +81,7 @@ import { indexedQuestion, readAttempt } from './question-core';
 import { attemptFor, extraQuestions, mountQuestion, mountReview, questionSlot, reviewSlot } from './question-view';
 import { annotateChips } from './chip-view';
 import { startStats } from './statistiek';
+import { ZONDER_DIENSTEN } from './pakket';
 import { rebuilt } from './content/nagebouwd';
 import { VERPLAATST } from './content/verplaatst';
 
@@ -797,12 +798,7 @@ const PAGES: Record<string, { tab: string; render: () => void; sub?: boolean }> 
   onderdelen: { tab: 'bestellen', render: renderOrder },
   begrippen: { tab: 'begrippen', render: renderGlossary },
   zoeken: { tab: 'begrippen', render: renderSearch },
-  admin: { tab: 'meer', render: renderAdmin, sub: true },
   account: { tab: 'meer', render: renderAccount, sub: true },
-  inloggen: { tab: 'meer', render: renderAuth },
-  registreren: { tab: 'meer', render: renderAuth },
-  'wachtwoord-vergeten': { tab: 'meer', render: renderAuth },
-  inlogcode: { tab: 'meer', render: renderAuth },
   meer: { tab: 'meer', render: renderMore },
   weergave: { tab: 'meer', render: renderDisplay, sub: true },
   sam: { tab: 'meer', render: renderSamSettings, sub: true },
@@ -811,7 +807,15 @@ const PAGES: Record<string, { tab: string; render: () => void; sub?: boolean }> 
   nieuw: { tab: 'meer', render: renderNews, sub: true },
   over: { tab: 'meer', render: renderAbout, sub: true },
   bouwtest: { tab: 'meer', render: renderBuildTest, sub: true },
-  reacties: { tab: 'meer', render: renderReactions },
+  /* Een pakket (src/pakket.ts) heeft geen accounts, beheer en reacties: die praten met diensten buiten de eigen map. */
+  ...(ZONDER_DIENSTEN ? {} : {
+    admin: { tab: 'meer', render: renderAdmin, sub: true },
+    inloggen: { tab: 'meer', render: renderAuth },
+    registreren: { tab: 'meer', render: renderAuth },
+    'wachtwoord-vergeten': { tab: 'meer', render: renderAuth },
+    inlogcode: { tab: 'meer', render: renderAuth },
+    reacties: { tab: 'meer', render: renderReactions },
+  }),
 };
 
 /** De lessen Jouw reis zijn vervangen door lessen over de inhoud (Rene, 14 dec 2026), en lessen met dubbele stof zijn verhuisd of samengevoegd. Oude links gaan naar de nieuwe les. */

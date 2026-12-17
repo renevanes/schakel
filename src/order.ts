@@ -1,5 +1,6 @@
 /** Rekent uit wat je moet kopen voor een keuze van lessen. Geen DOM; draait ook in de tests. */
 import type { Content } from './content/types';
+import { ZONDER_DIENSTEN } from './pakket';
 
 export interface OrderLine { id: string; n: number }
 
@@ -80,8 +81,9 @@ export function groupPlan(lines: PlanLine[], noShop = 'Nog geen winkel'): { shop
  * Winkels waar je meer dan één onderdeel in één keer kunt bestellen.
  * cart: een link die alles meteen in het mandje zet (DigiKey FastAdd).
  * quick: een pagina waar je een lijst met bestelnummers plakt (TME Snel bestellen).
+ * Een pakket (src/pakket.ts) linkt niet naar winkels.
  */
-const SHOPS: Record<string, { cart?: (ls: PlanLine[]) => string; quick?: { url: string; line: (sku: string, n: number) => string } }> = {
+const SHOPS: Record<string, { cart?: (ls: PlanLine[]) => string; quick?: { url: string; line: (sku: string, n: number) => string } }> = ZONDER_DIENSTEN ? {} : {
   DigiKey: { cart: (ls) => 'https://www.digikey.nl/classic/ordering/fastadd.aspx?' + ls.map((l, i) => 'part' + (i + 1) + '=' + encodeURIComponent(l.pick.sku!) + '&qty' + (i + 1) + '=' + l.n).join('&') + '&utm_source=schakel' },
   TME: { quick: { url: 'https://www.tme.eu/nl/Profile/QuickBuy/load.html', line: (sku, n) => sku + ' ' + n } },
 };

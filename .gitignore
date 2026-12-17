@@ -5,3 +5,4 @@ dist
 keys/
 build/
 site-nakijken.md
+dist-*
