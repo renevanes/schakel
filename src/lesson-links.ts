@@ -2,19 +2,20 @@
 import { t } from './i18n';
 
 export type WorkMode = 'real' | 'digital';
-export type LessonAddress = { base: string; step?: string; work?: WorkMode };
+export type LessonAddress = { base: string; step?: string; work?: WorkMode; question?: string };
 
 export function readLessonAddress(hash: string): LessonAddress {
   const [base, raw] = hash.replace(/^#/, '').split('?', 2);
   const params = new URLSearchParams(raw);
-  const step = params.get('stap'), work = params.get('werk');
-  return { base, ...(step && /^[a-z0-9-]+$/.test(step) ? { step } : {}), ...(work === 'real' || work === 'digital' ? { work } : {}) };
+  const step = params.get('stap'), work = params.get('werk'), question = params.get('vraag');
+  return { base, ...(question && /^[a-z0-9-]+$/.test(question) ? { question } : {}), ...(step && /^[a-z0-9-]+$/.test(step) ? { step } : {}), ...(work === 'real' || work === 'digital' ? { work } : {}) };
 }
 
-export function lessonHref(base: string, step?: string, work?: WorkMode): string {
+export function lessonHref(base: string, step?: string, work?: WorkMode, question?: string): string {
   const params = new URLSearchParams();
   if (step && step !== 'overzicht') params.set('stap', step);
   if (work) params.set('werk', work);
+  if (question) params.set('vraag', question);
   return '#' + base + (params.size ? '?' + params : '');
 }
 
@@ -26,20 +27,20 @@ export const stepIndex = (key: string | undefined, name: string, count: number):
   return i >= 0 && i < count ? i : -1;
 };
 
-let active: { base: string; open: (address: LessonAddress) => void } | undefined;
+let active: { base: string; question?: string; open: (address: LessonAddress) => void } | undefined;
 export const openInsideLesson = (): boolean => {
   const address = readLessonAddress(location.hash);
-  if (!active || address.base !== active.base) return false;
+  if (!active || address.base !== active.base || address.question !== active.question) return false;
   active.open(address);
   return true;
 };
 export const leaveLessonLinks = (): void => { active = undefined; };
-export function useLessonLinks(base: string, open: (address: LessonAddress) => void) {
-  active = { base, open };
+export function useLessonLinks(base: string, open: (address: LessonAddress) => void, question?: string) {
+  active = { base, open, question };
   return {
-    href: (step?: string, work?: WorkMode) => lessonHref(base, step, work),
+    href: (step?: string, work?: WorkMode) => lessonHref(base, step, work, question),
     update(step?: string, work?: WorkMode, replace = false) {
-      const href = lessonHref(base, step, work);
+      const href = lessonHref(base, step, work, question);
       if (location.hash !== href) history[replace ? 'replaceState' : 'pushState'](history.state, '', href);
     },
   };

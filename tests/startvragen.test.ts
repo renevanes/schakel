@@ -1,9 +1,11 @@
 import { describe, expect, it } from 'vitest';
 import { en } from '../src/content/en';
 import { nl } from '../src/content/nl';
-import { lang } from '../src/i18n';
+import { lang, t } from '../src/i18n';
 import { START_QUESTIONS } from '../src/content/startvragen';
 import { homeOf, kijkEstimate, kijkLesson } from '../src/paths';
+import { lessonHref, readLessonAddress } from '../src/lesson-links';
+import { questionSeries, questionStep, seriesProgress } from '../src/question-series';
 import { questionArt } from '../src/start-art';
 import { startQuestions } from '../src/start-questions';
 
@@ -19,18 +21,56 @@ describe('Startvragen in beeld', () => {
     }
   });
 
-  it('koppelt elke tekening, vraag, padnaam en tijd aan de juiste les', () => {
-    const links = html.match(/<a class="start-q [^]*?<\/a>/g) ?? [];
-    expect(links).toHaveLength(START_QUESTIONS.length);
-    START_QUESTIONS.forEach(({ slug, art, q }, i) => {
-      const { path, item } = homeOf(content, slug)!;
-      const lesson = kijkLesson(slug);
-      const [min, max] = lesson ? kijkEstimate(lesson) : item.lesson!.estimate;
-      expect(links[i]).toContain('href="' + item.href + '"');
+  it('toont alle twaalf reeksen op Start en in het overzicht, met de opgetelde tijd van de lessen', () => {
+    expect(START_QUESTIONS).toHaveLength(12);
+    expect(new Set(START_QUESTIONS.map((q) => q.art)).size).toBe(12);
+    const grid = startQuestions(content, true);
+    expect(html).toContain('id="sq-toggle"');
+    expect(grid).not.toContain('id="sq-toggle"');
+    const cards = (s: string) => s.match(/<a class="start-q [^]*?<\/a>/g) ?? [];
+    const links = cards(html);
+    expect(links).toHaveLength(12);
+    expect(cards(grid)).toEqual(links);
+    START_QUESTIONS.forEach(({ slug, art, q, topic, lessons }, i) => {
+      expect(lessons).toContain(slug);
+      expect(lessons.length).toBeGreaterThan(1);
+      expect(new Set(lessons).size).toBe(lessons.length);
+      const times = lessons.map((s) => kijkEstimate(kijkLesson(s)!));
+      const total = (at: number) => times.reduce((sum, time) => sum + time[at], 0);
+      expect(links[i]).toContain('href="#vraag-' + art + '"');
       expect(links[i]).toContain(questionArt(art));
       expect(links[i]).toContain(q[lang === 'en' ? 1 : 0]);
-      expect(links[i]).toContain(path.title);
-      expect(links[i]).toContain(min + '–' + max + ' min');
+      expect(links[i]).toContain(topic[lang === 'en' ? 1 : 0]);
+      expect(links[i]).toContain(lessons.length + t(' lessen') + ' · ' + total(0) + '–' + total(1) + t(' min'));
     });
+  });
+
+  it('volgt de getoonde volgorde bij een losse instap, het delen van een stap en de laatste les', () => {
+    for (const q of START_QUESTIONS) {
+      const { items, href } = questionSeries(content, q);
+      expect(items.map((l) => l.slug)).toEqual(q.lessons);
+      items.forEach((item, index) => {
+        expect(homeOf(content, item.slug)?.item.href).toBe('#' + item.slug);
+        const address = readLessonAddress(item.href);
+        const shared = readLessonAddress(lessonHref(item.slug, 'uitleg-2', undefined, address.question));
+        expect(shared).toEqual({ base: item.slug, step: 'uitleg-2', question: q.art });
+        const step = questionStep(content, shared.base, shared.question)!;
+        expect([step.home, step.n, step.total]).toEqual([href, index + 1, items.length]);
+        expect(step.next?.href).toBe(items[index + 1]?.href);
+        expect(questionStep(content, item.slug)).toBeUndefined();
+      });
+    }
+    expect(questionStep(content, 'net-wachtwoorden', 'chat')).toBeUndefined();
+    expect(questionStep(content, 'net-wachtwoorden', 'onbekend')).toBeUndefined();
+  });
+
+  it('gebruikt de bestaande lesvoortgang, ook als je niet vooraan bent begonnen', () => {
+    const series = questionSeries(content, START_QUESTIONS[0]);
+    const [first, second, third] = series.items;
+    expect(seriesProgress(series, { done: {} }).next).toBe(first);
+    expect(seriesProgress(series, { done: { [first.slug]: true } }).next).toBe(second);
+    expect(seriesProgress(series, { done: {}, started: { [third.slug]: 100 } }).next).toBe(third);
+    const done = Object.fromEntries(series.items.map((item) => [item.slug, true]));
+    expect(seriesProgress(series, { done })).toEqual({ done: series.items.length, next: undefined });
   });
 });

@@ -32,7 +32,9 @@ import { applyExtra, priceChanges, readShareCode, seenKey, shareCode, shippingCo
 import { setLevel, lessonGuide, $, C, LOG, VERSION, doneCount, euro, exportCode, icon, importCode, uiIcon, install, nextLesson, save, store, view, type Store } from './shared';
 import { lang, setLang, t } from './i18n';
 import { startQuestions, wireQuestions } from './start-questions';
-import { signalLamp } from './start-art';
+import { questionArt, signalLamp } from './start-art';
+import { START_QUESTIONS } from './content/startvragen';
+import { questionByKey, questionSeries, seriesProgress } from './question-series';
 import { routeSection } from './route-page';
 import { enterRoute } from './paths';
 import { LEVELS, levelName, levelOf } from './levels';
@@ -51,10 +53,6 @@ const copy = (text: string, msg: HTMLElement, box: HTMLTextAreaElement, ok: stri
 };
 
 /* ================= Start ================= */
-/**
- * De Startpagina (keuzes Rene, 9 dec 2026; belofte 15 dec 2026): boodschap "Snap hoe techniek werkt",
- * de paden als kaarten met een plaatje, en één duidelijke eerste stap. Wie al bezig is, ziet eerst Ga verder.
- */
 /** Wat je hierna doet staat als gewone tekst boven de knop; de knop zelf zegt alleen Begin of Ga verder (Rene, 13 dec 2026: geen lange zinnen in knoppen). */
 export const nextUp = (title: string, extra = '', thumb = ''): string => '<p class="next-up">' + thumb + '<span><small>' + t('Volgende les') + '</small><b>' + title + '</b>' + extra + '</span></p>';
 export const goOn = (href: string, label: string): string => '<a class="btn primary" href="' + href + '">' + btnIcon('play') + label + '</a>';
@@ -63,35 +61,36 @@ export function renderHome(): void {
   const lamp = C.lessons.find(l => l.slug === 'de-seinlamp')!;
   const busy = Object.keys(store.started ?? {}).length > 0 || doneCount() > 0;
   const now = currentPath(C, store), next = pathProgress(C, store, now).next ?? pathItems(C, now)[0];
-  /* Persoonlijke berichten (voortgang, herhalen) staan niet op Start (Rene, 17 dec 2026): die staan bij Lessen.
-     Wie al bezig is, ziet in de rij bovenaan alleen een rustige link Ga verder in plaats van Start les 1. */
-  const third = busy ? '<a href="' + next.href + '">' + btnIcon('play') + t('Ga verder') + '</a>' : '<a href="#verhaal-wat-doet-een-computer">' + btnIcon('play') + t('Start les 1') + '</a>';
+  const resume = busy ? '<a href="' + next.href + '">' + btnIcon('play') + t('Ga verder') + '</a>' : '';
   view.innerHTML =
-    `<section class="hero2"><div class="hero2-text stack">
-      <h1>${t('Snap hoe techniek werkt')}</h1>
-      <p class="hero2-lead">${t('Laat een lampje branden, reken met schakelaars of ontdek hoe een chatbot antwoord geeft.')}</p>
-      <div class="row hero2-cta">
-        <button type="button" class="btn primary" data-scroll="vragen">${btnIcon('question')}<span class="hero-long">${t('Kies een vraag')}</span><span class="hero-short">${t('Vragen')}</span></button>
-        <button type="button" class="btn" data-scroll="paden">${btnIcon('map')}<span class="hero-long">${t('Kies een pad')}</span><span class="hero-short">${t('Paden')}</span></button>
-        ${third}
+    `<section class="hero2">
+      <div class="hero2-text">
+        <h1>${t('Snap hoe techniek werkt')}</h1>
+        <p class="hero2-lead">${t('Ontdek hoe een robot zijn weg vindt, een chatbot schrijft of een liedje uit je telefoon klinkt.')}</p>
       </div>
-      <ul class="facts">${[t('Gratis'), t('Zonder account'), t('Ook offline')].map((x) => '<li>' + btnIcon('check') + x + '</li>').join('')}</ul></div>
-      <figure class="landing-bench hero2-try">
+      <div class="row hero2-cta">
+        <a class="btn primary" href="#vragen">${btnIcon('grid')}${t('Alle vragen')} (${START_QUESTIONS.length})</a>
+        <button type="button" class="btn" data-scroll="paden">${btnIcon('map')}${t('Alle paden')}</button>
+        ${resume}
+      </div>
+      ${startQuestions(C)}
+      <ul class="facts">${[t('Gratis'), t('Zonder account'), t('Ook offline')].map((x) => '<li>' + btnIcon('check') + x + '</li>').join('')}</ul>
+    </section>` +
+    '<section class="stack" id="paden" tabindex="-1"><h2 class="sec-title">' + t('Kies je pad') + '</h2><p class="sec-lead">' + t('Volg één onderwerp vanaf het begin. Elke les bouwt voort op wat je al weet.') + '</p>' +
+      pathGroups('h3') + '</section>' +
+    routeSection('h2', true) +
+    '<section class="stack how2"><h2 class="sec-title">' + t('Zo werkt het') + '</h2><div class="how2-demo"><ol class="how2-steps">' +
+      ([['question', t('Kies je startpunt'), t('Begin met één vraag of volg een heel pad. Bij elke les zie je hoeveel tijd je nodig hebt.')],
+        ['screen', t('Probeer het op je scherm'), t('Verander iets en kijk wat er gebeurt. Vraag gerust om uitleg in gewone woorden of met vakwoorden.')],
+        ['wrench', t('Bouw het echt'), t('Zin om zelf te bouwen? Bij de bouwlessen vind je de onderdelen en een tekening voor elke stap.')]] as [string, string, string][]).map(([ic, h, p], i) =>
+        '<li><span class="how2-n">' + (i + 1) + '</span>' + btnIcon(ic) + '<b>' + h + '</b><span>' + p + '</span></li>').join('') + '</ol>' +
+    `<figure class="landing-bench">
         <div class="signal-top"><a href="#les-${lamp.id}">${lamp.title}${btnIcon('next')}</a>
           <button type="button" id="lamp-view" aria-controls="lamp-preview">${btnIcon('grid')}${t('Bouwtekening')}</button></div>
         <div id="lamp-preview"><label class="signal-label" for="lamp-switch" aria-hidden="true">${signalLamp()}</label><div id="lamp-plan" hidden></div></div>
         <figcaption><button type="button" class="btn" id="lamp-switch" aria-pressed="false">${btnIcon('power')}${t('Druk op de knop')}</button>
           <span id="lamp-result" aria-live="polite"></span></figcaption>
-      </figure></section>` +
-    startQuestions(C) +
-    '<section class="stack" id="paden" tabindex="-1"><h2 class="sec-title">' + t('Kies je pad') + '</h2><p class="sec-lead">' + t('Volg één onderwerp vanaf het begin. Elke les bouwt voort op wat je al weet.') + '</p>' +
-      pathGroups('h3') + '</section>' +
-    routeSection('h2', true) +
-    '<section class="stack how2"><h2 class="sec-title">' + t('Zo werkt het') + '</h2><ol class="how2-steps">' +
-      ([['question', t('Kies je startpunt'), t('Begin met één vraag of volg een heel pad. Bij elke les zie je hoeveel tijd je nodig hebt.')],
-        ['screen', t('Probeer het op je scherm'), t('Verander iets en kijk wat er gebeurt. Vraag gerust om uitleg in gewone woorden of met vakwoorden.')],
-        ['wrench', t('Bouw het echt'), t('Zin om zelf te bouwen? Bij de bouwlessen vind je de onderdelen en een tekening voor elke stap.')]] as [string, string, string][]).map(([ic, h, p], i) =>
-        '<li><span class="how2-n">' + (i + 1) + '</span>' + btnIcon(ic) + '<b>' + h + '</b><span>' + p + '</span></li>').join('') + '</ol></section>' +
+      </figure></div></section>` +
     monthCard() +
     '<section class="grid2">' +
       '<div class="card stack"><h2>' + btnIcon('user') + t('Voor ouders en leraren') + '</h2><ul class="plain ticks"><li>' + t('Je kind kan als gast beginnen. Voortgang blijft op dit toestel.') + '</li><li>' + t('Met een groep volg je samen de voortgang, zonder accounts.') + '</li><li>' + t('Per kerndoel digitale geletterdheid zie je welk pad erbij past.') + '</li></ul>' +
@@ -128,6 +127,56 @@ export function renderHome(): void {
   };
   toggle.onclick = () => show(toggle.getAttribute('aria-pressed') !== 'true');
   show(false);
+}
+
+/** Een vaste plek voor wie alle vragen naast elkaar wil zien. */
+export function renderQuestions(): void {
+  view.innerHTML = `<section class="stack">
+    <a class="back" href="#start">${t('← Start')}</a>
+    <h1>${t('Alle vragen')}</h1>
+    <p class="lead">${t('Kies een vraag om alle lessen erbij te zien. Je kunt zelf kiezen met welke les je begint.')}</p>
+    ${startQuestions(C, true)}
+    <div class="row"><a class="btn" href="#leren">${btnIcon('map')}${t('Alle paden')}</a></div>
+  </section>`;
+}
+
+/** Alle lessen zijn meteen zichtbaar en afzonderlijk te openen. */
+export function renderQuestion(key: string): void {
+  const question = questionByKey(key);
+  if (!question) { location.replace('#vragen'); return; }
+  const series = questionSeries(C, question);
+  const { items, path, min, max } = series, { done, next } = seriesProgress(series, store);
+  const label = done + t(' van ') + items.length + t(' lessen klaar');
+  const language = lang === 'en' ? 1 : 0;
+  const rows = items.map((item, index) => {
+    const current = item === next, complete = store.done[item.slug];
+    return `<li><a href="${item.href}" class="lesson-row has-thumb${complete ? ' done' : ''}${current ? ' is-next' : ''}">
+      ${itemThumb(item.path, item)}
+      <span class="n">${index + 1}</span>
+      <span class="lr-t"><b>${item.title}</b><small>${item.goal}</small>
+        <span class="series-time">${btnIcon('clock')}${item.min}–${item.max}${t(' min')}</span>${statusChip(item.slug)}
+      </span>${btnIcon('next', 'ic series-arrow')}
+    </a></li>`;
+  }).join('');
+  view.innerHTML = `<div class="series-page pad-${path.key}">
+    <a class="back" href="#vragen">${btnIcon('back')}${t('Alle vragen')}</a>
+    <div class="series-layout">
+      <section class="series-intro stack">
+        <span class="sq-picture sq-visible">${questionArt(question.art)}</span>
+        <h1>${question.q[language]}</h1>
+        <div class="series-summary">${ring(done / items.length, label, path.key)}
+          <div><b>${label}</b><span class="series-time">${btnIcon('clock')}${min}–${max}${t(' min in totaal')}</span></div>
+        </div>
+        ${next && (done || store.started?.[next.slug]) ? goOn(next.href, t('Ga verder')) : ''}
+      </section>
+      <section class="stack series-list">
+        <h2>${t('Lesoverzicht')}</h2>
+        <p class="note">${t('Begin bij de eerste les of kies er zelf een.')}</p>
+        <ol class="lesson-rows">${rows}</ol>
+        <a class="series-path" href="#pad-${path.key}">${btnIcon('map')}<span>${t('Hele leerpad')} · ${path.title}</span>${btnIcon('next')}</a>
+      </section>
+    </div>
+  </div>`;
 }
 
 /** De twee hoofdroutes (keuze Rene, 13 dec 2026): Computer bouwen en het AI-pad staan groot bovenaan, de andere paden eronder. */
@@ -167,7 +216,7 @@ const progressLine = (p: PathProgress): string => p.done + t(' van ') + p.total 
 export function renderLearn(): void {
   const now = currentPath(C, store), np = pathProgress(C, store, now), next = np.next ?? { href: '#les-' + nextLesson().id, title: nextLesson().title };
   view.innerHTML =
-    '<section class="stack"><h1>' + t('Lessen') + '</h1><p class="lead">' + t('Kies een pad. Elk pad is een rij lessen die op elkaar voortbouwen. Bij elke les zie je hoe ver je bent: bezig, klaar of echt gebouwd.') + '</p></section>' +
+    '<section class="stack"><h1>' + t('Lessen') + '</h1><p class="lead">' + t('Kies een pad. Elk pad is een rij lessen die op elkaar voortbouwen. Bij elke les zie je hoe ver je bent: bezig, klaar of echt gebouwd.') + '</p><a class="series-all" href="#vragen">' + btnIcon('question') + t('Alle vragen') + btnIcon('next') + '</a></section>' +
     '<a class="level-row" href="#niveau">' + btnIcon(LEVELS.find((x) => x.key === levelOf(store.level))!.icon) + '<span>' + t('Uitleg: ') + '<b>' + levelName(levelOf(store.level)) + '</b> · ' + t('wissel in elke les') + '</span><span class="level-change">' + t('Wijzig') + '</span></a>' +
     '<section class="card stack path-now pad-' + now.key + '"><p class="kicker">' + t('Je pad nu') + '</p><div class="path-head">' + ring(np.share, progressLine(np), now.key) + '<span><b>' + now.title + '</b><small>' + progressLine(np) + '</small></span></div>' +
     nextUp(next.title) + '<div class="row">' + goOn(next.href, np.done || np.started ? t('Ga verder') : t('Begin')) + '<a class="btn" href="#pad-' + now.key + '">' + btnIcon('list') + t('Alle lessen') + '</a></div></section>' +
