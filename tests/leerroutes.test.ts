@@ -109,3 +109,16 @@ describe('begrippen in een route', () => {
     if (later) expect(routeNewTerms(spots, terms, slugs, later)).not.toContain('bit');
   });
 });
+
+describe('Komt ook voor in', () => {
+  it('noemt op het voorblad elke route met de les, met het hoofdstuk erbij', async () => {
+    const { alsoInNote } = await import('../src/komt-ook-voor');
+    const { LEER_ROUTES } = await import('../src/content/leerroutes');
+    for (const r of LEER_ROUTES) for (const ch of r.chapters) for (const [slug] of ch.lessen) {
+      const html = alsoInNote(slug);
+      expect(html, slug).toContain('href="#route-' + r.key + '"');
+      expect(ch.title.some((x) => html.includes(x)), slug).toBe(true);
+    }
+    expect(alsoInNote('bestaat-niet')).toBe('');
+  });
+});

@@ -1,4 +1,5 @@
 import { jumpToLessonItem, readLessonAddress, stepIndex, stepKey, useLessonLinks } from './lesson-links';
+import { alsoInNote } from './komt-ook-voor';
 import { klaarScreen } from './klaar';
 import { markLooked, markViewed, nextLessonAfter, nextUpNote, questionCounts, viewSummary } from './lesson-progress';
 import { artTeaser, mountArtTeaser } from './lesson-teaser';
@@ -415,7 +416,7 @@ export function renderCodeLesson(slug: string): void {
       facts: coverEstimate(L.steps.length > 4 ? 15 : 10, L.steps.length > 4 ? 30 : 20, (Math.min(3, 1 + Math.floor(3 * i / list.length)) as 1 | 2 | 3)),
       pills: '<span class="pill">' + path.title + '</span><span class="pill">' + lessonLabel(C, L.slug, t('Les ') + (i + 1) + t(' van ') + list.length) + '</span>' + (solved ? '<span class="pill ok">' + t('Klaar') + '</span>' : '') + levelPill(level),
       media: preview ? artTeaser(preview) : '<div class="code-hero">' + (L.world ? arenaSvg(L.world) : isEsp32(L.kit) ? esp32Svg() : isPico(L.kit) ? picoSvg() : boardSvg()) + '</div>',
-      options: L.world ? '<p class="note">' + w(ROBOT_NOTE) + '</p>' : L.kit ? '<p class="note">' + w(isEsp32(L.kit) ? ESP32_NOTE : isPico(L.kit) ? PICO_NOTE : SENSOR_NOTE) + '</p>' : '',
+      options: (L.world ? '<p class="note">' + w(ROBOT_NOTE) + '</p>' : L.kit ? '<p class="note">' + w(isEsp32(L.kit) ? ESP32_NOTE : isPico(L.kit) ? PICO_NOTE : SENSOR_NOTE) + '</p>' : '') + alsoInNote(L.slug),
       pace: paceCard(), start: '<button class="btn primary" type="button" data-go="1">' + icon('play') + (solved ? t('Doe de les opnieuw') : t('Start de les')) + '</button>',
       groups, href: hrefFor, detail: { uitleg: t('Wat je maakt en hoe het eruitziet'), probeer: L.steps.length + t(' stappen met blokken'), test: t('Schakel kijkt je programma na') },
       extra: solved && !quiz.length ? '' : viewSummary(L.slug, [

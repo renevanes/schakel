@@ -1714,3 +1714,10 @@ a.next-up.is-next:hover { background: color-mix(in srgb, var(--brand) 14%, var(-
 .route-maat .note { margin: 0; }
 .route-from { display: inline-flex; align-items: center; gap: 4px; margin-top: 2px; color: var(--muted); font-size: 0.8125rem; }
 .route-from .ic { width: 14px; height: 14px; flex: none; }
+/* Komt ook voor in: de routes waarin een les ook staat. */
+.also-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 4px; }
+.also-list a { display: flex; align-items: center; gap: 8px; min-height: 44px; padding: 4px 6px; border-radius: 10px; color: var(--ink); text-decoration: none; }
+.also-list a:hover, .also-list a:focus-visible { background: var(--hl-soft); }
+.also-list a > span { flex: 1; display: flex; flex-direction: column; min-width: 0; }
+.also-list small { color: var(--muted); }
+.prior.also-in { max-width: 40rem; }
