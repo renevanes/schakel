@@ -9,6 +9,7 @@ import { PAD_PROGRAMMA } from '../src/content/pad-programma';
 import { theoryModules } from '../src/content/theorie';
 import { GENERATORS, makeExercise } from '../src/exercises-core';
 import { KIJK } from '../src/paths';
+import { DENKPUZZELS } from '../src/content/denkpuzzels';
 
 /**
  * Vragen gaan altijd over de inhoud: hoe iets werkt, waarom, en voorbeelden (vaste regel van Rene, 14 dec 2026).
@@ -31,6 +32,7 @@ function allQuestions(): Item[] {
   for (const L of nl.lessons) add(L.slug, L.predict.q, ...L.predict.opts);
   for (const L of en.lessons) add(L.slug + ' (en)', L.predict.q, ...L.predict.opts);
   for (const ch of KIJK) for (const L of ch.lessons) L.quiz.forEach((q, i) => add(L.slug + ':' + i, ...q.q, ...q.opts.flat()));
+  for (const [k, p] of Object.entries(DENKPUZZELS)) add(k + ':denkpuzzel', ...p.vraag);
   for (const [slug, v] of Object.entries(beginner)) add(slug + ':begrip', ...v.check.question, ...v.check.options.flat());
   for (const m of theoryModules()) m.quiz.forEach((q, i) => {
     add(m.slug + ':' + i, q.q, ...q.opts);
