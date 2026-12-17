@@ -18,7 +18,7 @@ import { courseCheck, recordCourseCheck, chapterDeeper, lessonTheory, pace, setP
 import { renderField } from './field';
 import { projects } from './project-routes';
 import { renderPcLesson } from './pc';
-import { REKEN_LESSONS, REKEN_LINKS } from './content/reken-lessen';
+import { REKEN_LINKS } from './content/reken-links';
 import { renderProjects } from './projects';
 import { renderAdmin } from './admin';
 import { renderAccount } from './account';
@@ -57,7 +57,7 @@ import { GAMES, gameIcon } from './games';
 import { renderGame } from './games';
 import { renderExercises } from './exercises';
 import { leaveProefbord, onProefbord, renderProefbord, VARIANTS, type BoardSession } from './proefbord';
-import { lessonHome, lessonLabel, pathOfLesson } from './paths';
+import { kijkLesson, lessonHome, lessonLabel, pathOfLesson } from './paths';
 import { renderRoute } from './route-page';
 import { markViewed, nextLessonAfter, nextUpNote, questionCounts, viewSummary } from './lesson-progress';
 import { renderSamen } from './samen';
@@ -992,7 +992,7 @@ watchIcons(document.body);
 
 /** Uitstapje naar Rekenen met lampjes: dezelfde som eenvoudig op het scherm, en de speelplaats. */
 function rekenCard(L: Lesson): string {
-  const r = REKEN_LESSONS.find((x) => x.slug === REKEN_LINKS[L.slug]);
+  const r = kijkLesson(REKEN_LINKS[L.slug] ?? '');
   if (!r) return '';
   return '<div class="card stack"><h3>' + t('Eerst zien hoe het rekent?') + '</h3><p class="note">' + t('In Rekenen met lampjes zie je dit zo eenvoudig mogelijk, met lampjes op het scherm.') + '</p>' +
     nameLinks([{ href: '#' + r.slug, title: lang === 'en' ? r.title[1] : r.title[0] }, { href: '#reken-speelplaats', title: t('Rekenspeelplaats') }]) + '</div>';

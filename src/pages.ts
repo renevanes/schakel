@@ -15,7 +15,7 @@ import { thumb } from './art';
 import { badgeLegend, lessonThumb, metaBadges, screenBadges } from './visuals';
 import { buildThumb, codeThumb, kijkThumb } from './item-art';
 import { icon as btnIcon } from './icons';
-import { REKEN_CHAPTER_ID } from './content/reken-lessen';
+import { REKEN_CHAPTER_ID } from './content/kijk-index.gen';
 import { cpu8Sim } from './cpu8';
 import { city, cityLegend, district, districtSvg } from './stad';
 import { pathStamps, STAMP_ICONS, STAMP_NAMES } from './stempels';
@@ -23,7 +23,7 @@ import { allItems, decodeShowcase, encodeShowcase, photo, setPhoto, showcase, sh
 import { linkTo, sharePanel, wireShare } from './share';
 import { scoped as scopedKey } from './profiles';
 import { solvedToday } from './puzzle';
-import { puzzleBlock } from './denkpuzzel';
+import { puzzleBlock } from './denkpuzzel-blok';
 import { monthCard } from './samen';
 import { chapterKits, kits, mergedKit } from './kits';
 import { dateText, shops } from './content/catalogus';

@@ -4,14 +4,23 @@
  * Alle lessoorten gebruiken dit: bouwlessen, kijklessen, programmeerlessen en theorie (keuzes Rene, 15 dec 2026).
  * De kernpunten staan in src/content/kernpunten.ts; tests/klaar.test.ts keurt een les zonder kernpunten af.
  */
-import { KERNPUNTEN } from './content/kernpunten';
 import { learnedTerms } from './begrippen';
 import { lang, t } from './i18n';
 import { icon } from './icons';
 
+/* Laden per pad: de kernpunten van alle lessen komen pas binnen bij het eerste Klaar-scherm (of als een les opent). */
+let KERNPUNTEN: Record<string, [string, string][]> | undefined;
+let loading: Promise<void> | undefined;
+export function loadKernpunten(): Promise<void> {
+  return (loading ??= import('./content/kernpunten').then((m) => {
+    KERNPUNTEN = m.KERNPUNTEN;
+    for (const el of document.querySelectorAll<HTMLElement>('[data-klaar-sum]')) el.outerHTML = klaarSummary(el.dataset.slug ?? '', el.dataset.learn ?? '');
+  }));
+}
+
 /** De kernpunten van een les in de gekozen taal. Zonder kernpunten: de zin Dit leer je van de les. */
 export function klaarPoints(slug: string, learn = ''): string[] {
-  const list = KERNPUNTEN[slug];
+  const list = KERNPUNTEN?.[slug];
   if (list?.length) return list.map((p) => p[lang === 'en' ? 1 : 0]);
   return learn ? [learn] : [];
 }
@@ -30,6 +39,7 @@ export function klaarHead(title: string, open = 0, cover = true): string {
 
 /** De samenvatting: wat je nu weet, en de nieuwe begrippen om aan te tikken. */
 export function klaarSummary(slug: string, learn = ''): string {
+  if (!KERNPUNTEN) { void loadKernpunten(); return '<div data-klaar-sum data-slug="' + slug + '" data-learn="' + learn.replace(/"/g, '&quot;') + '"></div>'; }
   const points = klaarPoints(slug, learn), terms = learnedTerms(slug);
   if (!points.length && !terms) return '';
   return '<div class="card stack klaar-sum"><h3>' + icon('bulb') + t('Dit weet je nu') + '</h3>' +

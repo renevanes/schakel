@@ -8,7 +8,6 @@ import { lessonTerms, ROUTE_TERMS_MAX, routeNewTerms, termSpots, type TermSpot, 
 import { VAKTERMEN } from './content/vaktermen';
 import { TERM_MODULE } from './content/term-links';
 import { chipById } from './content/chips';
-import { DIEP_LESSONS } from './content/diep-lessen';
 import { chipLayers, chipLessonCard, chipPinout, chipShort, pinText } from './chip-view';
 import type { Lesson } from './content/types';
 import { lang, t } from './i18n';
@@ -19,7 +18,7 @@ import { buildThumb, codeThumb, kijkThumb } from './item-art';
 import { LEVELS, levelBars } from './levels';
 import { $, C, icon as pathIcon, linkTerms, view } from './shared';
 import { theoryParts } from './theory';
-import { activeRouteSlugs } from './paths';
+import { activeRouteSlugs, kijkLesson } from './paths';
 
 const modules = () => theoryParts().flatMap((p) => p.modules);
 let mapCache: TermMap | null = null, itemCache: SearchItem[] | null = null;
@@ -102,7 +101,7 @@ type TermTab = 'uitleg' | 'binnen' | 'lessen' | 'samen';
 function buildLink(slug: string): string {
   const L = C.lessons.find((l) => l.slug === slug);
   if (L) return lessonLink(L);
-  const d = DIEP_LESSONS.find((x) => x.slug === slug);
+  const d = slug.startsWith('diep-') ? kijkLesson(slug) : undefined;
   return d ? '<a class="term-les" href="#' + d.slug + '">' + icon('eye') + d.title[lang === 'en' ? 1 : 0] + '</a>' : '';
 }
 export function renderTerm(id: string): void {

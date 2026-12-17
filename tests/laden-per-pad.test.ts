@@ -1,0 +1,44 @@
+/**
+ * Laden per pad (keuze Rene, 17 dec 2026): de kijklessen zelf, de kernpunten en de denkpuzzels horen niet bij de
+ * eerste keer openen. Deze test volgt alle gewone imports vanaf src/main.ts (geen import() en geen import type)
+ * en keurt het af als een van die bestanden er toch in komt. Gebruik in plaats daarvan kijk-index.gen.ts of loadKijk.
+ */
+import { describe, expect, it } from 'vitest';
+import { existsSync, readFileSync, statSync } from 'fs';
+import { dirname, resolve, basename } from 'path';
+
+const LATER = ['pc-lessen', 'ai-lessen', 'ai-stap-lessen', 'ai-vak-lessen', 'ai-verdieping', 'pcbouw-lessen', 'netwerk-lessen', 'internet-lessen', 'beveiliging-lessen',
+  'beveiliging-vak-lessen', 'altijd-aan-lessen', 'apparaten-lessen', 'voeding-lessen', 'reken-lessen', 'verhaal-lessen', 'diep-lessen', 'vak-lessen', 'geschiedenis-lessen',
+  'geschiedenis-wereld', 'toekomst-lessen', 'ideeen-lessen', 'software-lessen', 'pad-verhaal', 'pad-verhaal-apparaten', 'kijk-verdieping', 'kernpunten', 'denkpuzzels'];
+
+function staticGraph(start: string): Map<string, string | null> {
+  const parent = new Map<string, string | null>([[resolve(start), null]]), queue = [resolve(start)];
+  const find = (from: string, spec: string): string | null => {
+    if (!spec.startsWith('.')) return null;
+    const p = resolve(dirname(from), spec);
+    return [p, p + '.ts'].find((c) => existsSync(c) && statSync(c).isFile()) ?? null;
+  };
+  while (queue.length) {
+    const file = queue.shift()!, code = readFileSync(file, 'utf8');
+    for (const m of code.matchAll(/^\s*import\s+(?!type\b)([\s\S]*?)\s+from\s+['"]([^'"]+)['"]|^\s*export\s+(?!type\b)[^;\n]*?from\s+['"]([^'"]+)['"]|^\s*import\s+['"]([^'"]+)['"]/gm)) {
+      if (m[1] && /^\{\s*(type\s+\w+\s*,?\s*)+\}$/.test(m[1].trim())) continue;
+      const next = find(file, m[2] ?? m[3] ?? m[4]);
+      if (next && !parent.has(next)) { parent.set(next, file); queue.push(next); }
+    }
+  }
+  return parent;
+}
+
+describe('laden per pad', () => {
+  it('de eerste keer openen laadt geen lessen, kernpunten of denkpuzzels', () => {
+    const graph = staticGraph('src/main.ts'), wrong: string[] = [];
+    for (const [file] of graph) {
+      const name = basename(file, '.ts');
+      if (!LATER.includes(name)) continue;
+      const chain: string[] = [];
+      for (let f: string | null | undefined = file; f; f = graph.get(f)) chain.unshift(basename(f));
+      wrong.push(chain.join(' → '));
+    }
+    expect(wrong).toEqual([]);
+  });
+});

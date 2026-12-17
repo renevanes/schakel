@@ -3,3 +3,7 @@ import * as en from '../src/content/en-pack';
 import { fillPack } from '../src/lang-pack';
 
 fillPack(en);
+
+/* Laden per pad: op de site komen de kaarten en vragen van de kijklessen pas als je ze opent. De tests nemen alles vooraf. */
+import { loadKijk } from '../src/paths';
+await loadKijk();

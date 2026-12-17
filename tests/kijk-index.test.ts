@@ -1,0 +1,79 @@
+/**
+ * Maakt src/content/kijk-index.gen.ts: de lijst van alle kijklessen zonder hun kaarten, vragen en proefjes.
+ * Klopt het bestand niet meer met de lessen, dan faalt deze test. Maak het opnieuw met: SCHRIJF=1 npx vitest run tests/kijk-index.test.ts
+ */
+import { describe, expect, it } from 'vitest';
+import { readFileSync, writeFileSync } from 'fs';
+import { KIJK_LOAD } from '../src/content/kijk-index';
+import { PC_CHAPTER, PC_CHAPTER_ID } from '../src/content/pc-lessen';
+import { AI_CHAPTER, AI_CHAPTER_ID, AI_FIRST, AI_PARTS, AI_TECH_CHAPTER, AI_TECH_CHAPTER_ID, AI_TECH_PARTS, SOFTWARE_CHAPTER, SOFTWARE_CHAPTER_ID } from '../src/content/ai-lessen';
+import { PCB_CHAPTER, PCB_CHAPTER_ID, PCB_PARTS } from '../src/content/pcbouw-lessen';
+import { NET_CHAPTER, NET_CHAPTER_ID, NET_PARTS } from '../src/content/netwerk-lessen';
+import { APP_CHAPTER, APP_CHAPTER_ID, APP_PARTS } from '../src/content/apparaten-lessen';
+import { REKEN_CHAPTER, REKEN_CHAPTER_ID } from '../src/content/reken-lessen';
+import { VERHAAL_CHAPTER, VERHAAL_CHAPTER_ID } from '../src/content/verhaal-lessen';
+import { DIEP_CHAPTER, DIEP_CHAPTER_ID } from '../src/content/diep-lessen';
+import { VAK_CHAPTER, VAK_CHAPTER_ID } from '../src/content/vak-lessen';
+import { GESCHIEDENIS_CHAPTER, GESCHIEDENIS_CHAPTER_ID } from '../src/content/geschiedenis-lessen';
+import { TOEKOMST_CHAPTER, TOEKOMST_CHAPTER_ID } from '../src/content/toekomst-lessen';
+import { IDEEEN_CHAPTER, IDEEEN_CHAPTER_ID } from '../src/content/ideeen-lessen';
+import { SOFT_CHAPTER, SOFT_CHAPTER_ID } from '../src/content/software-lessen';
+import { PAD_VERHALEN, PAD_VERHAAL_IDS, padVerhaalChapter } from '../src/content/pad-verhaal';
+import type { PcLesson } from '../src/content/pc-lessen';
+import { collect } from '../src/begrippen-plekken';
+import { findTerms } from '../src/begrippen-core';
+import { nl } from '../src/content/nl';
+import { en } from '../src/content/en';
+
+const FILE = 'src/content/kijk-index.gen.ts', TERMS = 'src/content/kijk-begrippen.gen.ts';
+type Src = [mod: string, id: number, chapter: unknown, parts?: unknown, slugs?: string[]];
+const SOURCES: Src[] = [
+  ['pc', PC_CHAPTER_ID, PC_CHAPTER], ['ai', AI_CHAPTER_ID, AI_CHAPTER, AI_PARTS], ['ai-tech', AI_TECH_CHAPTER_ID, AI_TECH_CHAPTER, AI_TECH_PARTS],
+  ['software', SOFTWARE_CHAPTER_ID, SOFTWARE_CHAPTER], ['pcb', PCB_CHAPTER_ID, PCB_CHAPTER, PCB_PARTS], ['net', NET_CHAPTER_ID, NET_CHAPTER, NET_PARTS],
+  ['app', APP_CHAPTER_ID, APP_CHAPTER, APP_PARTS], ['reken', REKEN_CHAPTER_ID, REKEN_CHAPTER], ['verhaal', VERHAAL_CHAPTER_ID, VERHAAL_CHAPTER],
+  ['diep', DIEP_CHAPTER_ID, DIEP_CHAPTER], ['vak', VAK_CHAPTER_ID, VAK_CHAPTER], ['geschiedenis', GESCHIEDENIS_CHAPTER_ID, GESCHIEDENIS_CHAPTER],
+  ['toekomst', TOEKOMST_CHAPTER_ID, TOEKOMST_CHAPTER], ['ideeen', IDEEEN_CHAPTER_ID, IDEEEN_CHAPTER], ['soft', SOFT_CHAPTER_ID, SOFT_CHAPTER],
+  ...PAD_VERHALEN.map((v): Src => ['verhalen', v.id, padVerhaalChapter(v), undefined, v.lessons.map((l) => l.slug)]),
+];
+const HEAVY = new Set(['cards', 'quiz', 'make', 'widget']);
+const light = (l: PcLesson) => ({ ...Object.fromEntries(Object.entries(l).filter(([k]) => !HEAVY.has(k))), n: [l.cards.length, l.quiz.length, l.make ? l.make.steps.length : -1] });
+
+/** Per kijkles de begrippen in de gewone tekst, Met vakwoorden en Technisch, in het Nederlands en het Engels. */
+async function buildTerms(): Promise<string> {
+  const out: Record<string, string[]> = {};
+  for (const mod of Object.keys(KIJK_LOAD)) for (const l of await KIJK_LOAD[mod]()) {
+    out[l.slug] = (['nl', 'en'] as const).flatMap((lang) => {
+      const t = collect(l, lang, { main: [], bouwer: [], maker: [] }), g = (lang === 'en' ? en : nl).glossary;
+      return (['main', 'bouwer', 'maker'] as const).map((k) => [...findTerms(t[k].join('\n'), g, lang)].sort().join(' '));
+    });
+  }
+  return '/* Gemaakt door tests/kijk-index.test.ts. Niet met de hand aanpassen: SCHRIJF=1 npx vitest run tests/kijk-index.test.ts */\n' +
+    '/** Per kijkles de begrippen: [nl gewoon, nl vakwoorden, nl technisch, en gewoon, en vakwoorden, en technisch]. */\n' +
+    'export const KIJK_TERMS: Record<string, string[]> = ' + JSON.stringify(out) + ';\n';
+}
+
+async function build(): Promise<string> {
+  const chapters = [];
+  for (const [mod, id, chapter, parts, slugs] of SOURCES) {
+    const all = await KIJK_LOAD[mod]();
+    const lessons = slugs ? all.filter((l) => slugs.includes(l.slug)) : all;
+    chapters.push({ mod, id, chapter, ...(parts ? { parts } : {}), lessons: lessons.map(light) });
+  }
+  const ids = { PC_CHAPTER_ID, AI_CHAPTER_ID, AI_TECH_CHAPTER_ID, SOFTWARE_CHAPTER_ID, PCB_CHAPTER_ID, NET_CHAPTER_ID, APP_CHAPTER_ID, REKEN_CHAPTER_ID, VERHAAL_CHAPTER_ID, DIEP_CHAPTER_ID, VAK_CHAPTER_ID, GESCHIEDENIS_CHAPTER_ID, TOEKOMST_CHAPTER_ID, IDEEEN_CHAPTER_ID, SOFT_CHAPTER_ID };
+  return '/* Gemaakt door tests/kijk-index.test.ts. Niet met de hand aanpassen: SCHRIJF=1 npx vitest run tests/kijk-index.test.ts */\n' +
+    "import type { KijkIndexChapter } from './kijk-types';\n" +
+    Object.entries(ids).map(([k, v]) => 'export const ' + k + ' = ' + v + ';\n').join('') +
+    'export const AI_FIRST = ' + JSON.stringify(AI_FIRST) + ';\n' +
+    'export const PAD_VERHAAL_IDS = ' + JSON.stringify(PAD_VERHAAL_IDS) + ' as const;\n' +
+    'export const KIJK_DATA: KijkIndexChapter[] = ' + JSON.stringify(chapters) + ';\n';
+}
+
+describe('kijk-index', () => {
+  it('kijk-index.gen.ts klopt met de lessen', async () => {
+    const want = await build();
+    const terms = await buildTerms();
+    if (process.env.SCHRIJF) { writeFileSync(FILE, want); writeFileSync(TERMS, terms); }
+    expect(readFileSync(FILE, 'utf8') === want, 'Maak het bestand opnieuw: SCHRIJF=1 npx vitest run tests/kijk-index.test.ts').toBe(true);
+    expect(readFileSync(TERMS, 'utf8') === terms, 'Maak het bestand opnieuw: SCHRIJF=1 npx vitest run tests/kijk-index.test.ts').toBe(true);
+  });
+});

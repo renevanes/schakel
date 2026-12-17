@@ -9,20 +9,9 @@ import { ROBOT_CHAPTERS, ROBOT_LESSONS } from './content/robot-lessen';
 import { SENSOR_CHAPTERS, SENSOR_LESSONS } from './content/sensor-lessen';
 import { PICO_CHAPTERS, PICO_LESSONS } from './content/pico-lessen';
 import { ESP32_CHAPTERS, ESP32_LESSONS } from './content/esp32-lessen';
-import { PC_CHAPTER, PC_CHAPTER_ID, PC_LESSONS, type PcLesson, type Words } from './content/pc-lessen';
-import { AI_CHAPTER, AI_CHAPTER_ID, AI_FIRST, AI_MAIN_LESSONS, AI_PARTS, AI_TECH_CHAPTER, AI_TECH_CHAPTER_ID, AI_TECH_LESSONS, AI_TECH_PARTS, SOFTWARE_CHAPTER, SOFTWARE_CHAPTER_ID, SOFTWARE_LESSONS } from './content/ai-lessen';
-import { DIEP_CHAPTER, DIEP_CHAPTER_ID, DIEP_LESSONS } from './content/diep-lessen';
-import { VAK_CHAPTER, VAK_CHAPTER_ID, VAK_LESSONS } from './content/vak-lessen';
-import { GESCHIEDENIS_CHAPTER, GESCHIEDENIS_CHAPTER_ID, GESCHIEDENIS_LESSONS } from './content/geschiedenis-lessen';
-import { TOEKOMST_CHAPTER, TOEKOMST_CHAPTER_ID, TOEKOMST_LESSONS } from './content/toekomst-lessen';
-import { IDEEEN_CHAPTER, IDEEEN_CHAPTER_ID, IDEEEN_LESSONS } from './content/ideeen-lessen';
-import { SOFT_CHAPTER, SOFT_CHAPTER_ID, SOFT_LESSONS } from './content/software-lessen';
-import { PCB_CHAPTER, PCB_CHAPTER_ID, PCB_LESSONS, PCB_PARTS } from './content/pcbouw-lessen';
-import { NET_CHAPTER, NET_CHAPTER_ID, NET_LESSONS, NET_PARTS } from './content/netwerk-lessen';
-import { APP_CHAPTER, APP_CHAPTER_ID, APP_LESSONS, APP_PARTS } from './content/apparaten-lessen';
-import { REKEN_CHAPTER, REKEN_CHAPTER_ID, REKEN_LESSONS } from './content/reken-lessen';
-import { VERHAAL_CHAPTER, VERHAAL_CHAPTER_ID, VERHAAL_LESSONS } from './content/verhaal-lessen';
-import { PAD_VERHAAL_IDS as PV, PAD_VERHALEN, padVerhaalChapter } from './content/pad-verhaal';
+import type { PcLesson, Words } from './content/pc-lessen';
+import { AI_CHAPTER_ID, AI_FIRST, AI_TECH_CHAPTER_ID, APP_CHAPTER_ID, DIEP_CHAPTER_ID, GESCHIEDENIS_CHAPTER_ID, IDEEEN_CHAPTER_ID, KIJK_DATA, NET_CHAPTER_ID, PAD_VERHAAL_IDS as PV, PCB_CHAPTER_ID, PC_CHAPTER_ID, REKEN_CHAPTER_ID, SOFTWARE_CHAPTER_ID, SOFT_CHAPTER_ID, TOEKOMST_CHAPTER_ID, VAK_CHAPTER_ID, VERHAAL_CHAPTER_ID } from './content/kijk-index.gen';
+import { KIJK_LOAD } from './content/kijk-index';
 import { lang, t } from './i18n';
 import { LEER_ROUTES, MATEN, routeOf, type LeerRoute, type Maat } from './content/leerroutes';
 
@@ -143,25 +132,36 @@ export function pathItems(c: Content, p: PathDef): PathItem[] {
 export const PC_AFTER = 8;
 /** Een hoofdstuk met kijklessen: uitleg, een proefje op het scherm en vragen, zonder prikbord. */
 /** parts: een hoofdstuk dat als opleiding in delen (tabs) staat; elk deel begint bij de les first. */
-export interface KijkChapter { id: number; chapter: { key: string; title: Words; sub: Words; icon: string }; lessons: PcLesson[]; parts?: { title: Words; sub: Words; first: string }[] }
-export const KIJK: KijkChapter[] = [
-  { id: PC_CHAPTER_ID, chapter: PC_CHAPTER, lessons: PC_LESSONS },
-  { id: AI_CHAPTER_ID, chapter: AI_CHAPTER, lessons: AI_MAIN_LESSONS, parts: AI_PARTS },
-  { id: AI_TECH_CHAPTER_ID, chapter: AI_TECH_CHAPTER, lessons: AI_TECH_LESSONS, parts: AI_TECH_PARTS },
-  { id: SOFTWARE_CHAPTER_ID, chapter: SOFTWARE_CHAPTER, lessons: SOFTWARE_LESSONS },
-  { id: PCB_CHAPTER_ID, chapter: PCB_CHAPTER, lessons: PCB_LESSONS, parts: PCB_PARTS },
-  { id: NET_CHAPTER_ID, chapter: NET_CHAPTER, lessons: NET_LESSONS, parts: NET_PARTS },
-  { id: APP_CHAPTER_ID, chapter: APP_CHAPTER, lessons: APP_LESSONS, parts: APP_PARTS },
-  { id: REKEN_CHAPTER_ID, chapter: REKEN_CHAPTER, lessons: REKEN_LESSONS },
-  { id: VERHAAL_CHAPTER_ID, chapter: VERHAAL_CHAPTER, lessons: VERHAAL_LESSONS },
-  { id: DIEP_CHAPTER_ID, chapter: DIEP_CHAPTER, lessons: DIEP_LESSONS },
-  { id: VAK_CHAPTER_ID, chapter: VAK_CHAPTER, lessons: VAK_LESSONS },
-  { id: GESCHIEDENIS_CHAPTER_ID, chapter: GESCHIEDENIS_CHAPTER, lessons: GESCHIEDENIS_LESSONS },
-  { id: TOEKOMST_CHAPTER_ID, chapter: TOEKOMST_CHAPTER, lessons: TOEKOMST_LESSONS },
-  { id: IDEEEN_CHAPTER_ID, chapter: IDEEEN_CHAPTER, lessons: IDEEEN_LESSONS },
-  { id: SOFT_CHAPTER_ID, chapter: SOFT_CHAPTER, lessons: SOFT_LESSONS },
-  ...PAD_VERHALEN.map((v) => ({ id: v.id, chapter: padVerhaalChapter(v), lessons: v.lessons })),
-];
+export interface KijkChapter { id: number; mod: string; chapter: { key: string; title: Words; sub: Words; icon: string }; lessons: PcLesson[]; parts?: { title: Words; sub: Words; first: string }[] }
+/**
+ * Laden per pad: KIJK bevat eerst alleen de lijst (titel, doel, aantallen). De kaarten, vragen en proefjes komen erbij
+ * met loadKijk, per hoofdstuk. Een lespagina krijgt de les zelf uit zijn eigen bestand (apparaten.ts enz.).
+ */
+const EMPTY = { w: '', h: ['', ''], p: ['', ''], goal: ['', ''] } as PcLesson['widget'];
+const COUNTS = new Map<string, [number, number, number]>();
+export const KIJK: KijkChapter[] = KIJK_DATA.map((k) => ({
+  id: k.id, mod: k.mod, chapter: k.chapter, ...(k.parts ? { parts: k.parts } : {}),
+  lessons: k.lessons.map(({ n, ...l }) => { COUNTS.set(l.slug, n); return { ...l, cards: [], quiz: [], widget: EMPTY } as PcLesson; }),
+}));
+const loaded = new Map<string, Promise<void>>();
+/** Laadt de kaarten, vragen en proefjes van de kijklessen: van de genoemde hoofdstukken (mod), of van alle. */
+export function loadKijk(mods: string[] = Object.keys(KIJK_LOAD)): Promise<void> {
+  return Promise.all([...new Set(mods)].map((mod) => {
+    let p = loaded.get(mod);
+    if (!p) {
+      p = KIJK_LOAD[mod]().then((full) => {
+        const by = new Map(full.map((l) => [l.slug, l]));
+        for (const k of KIJK) if (k.mod === mod) for (const l of k.lessons) Object.assign(l, by.get(l.slug));
+      });
+      loaded.set(mod, p);
+    }
+    return p;
+  })).then(() => undefined);
+}
+/** Zijn alle kijklessen al helemaal geladen? */
+export const kijkLoaded = (): boolean => Object.keys(KIJK_LOAD).every((m) => loaded.has(m)) && KIJK.every((k) => k.lessons.every((l) => l.cards.length > 0 || COUNTS.get(l.slug)?.[0] === 0));
+/** Aantal kaarten, vragen en maakstappen (-1: niets te maken) van een kijkles, ook als die nog niet geladen is. */
+export const kijkCounts = (slug: string): [number, number, number] => COUNTS.get(slug) ?? [0, 0, -1];
 export const kijkItems = (k: KijkChapter): PathItem[] => k.lessons.map((l) => ({ slug: l.slug, title: w(l.title), goal: w(l.goal), href: '#' + l.slug, chapter: { key: k.chapter.key, title: w(k.chapter.title), sub: w(k.chapter.sub), icon: k.chapter.icon } }));
 /** De kijklessen Van jouw computer naar je laptop als lessen in het pad. */
 export const pcItems = (): PathItem[] => kijkItems(KIJK[0]);
@@ -170,10 +170,11 @@ export const kijkOf = (slug: string): KijkChapter | undefined => KIJK.find((k) =
 /** Duur (minuten van–tot) en moeilijkheid (1–3) van een kijkles: hetzelfde op het voorblad en in de rij op de padpagina. */
 export function kijkEstimate(L: PcLesson): [number, number, 1 | 2 | 3] {
   const chapter = kijkOf(L.slug), computer = !!chapter && !!pathOf('computer')?.chapters.includes(chapter.id);
-  const makeUnits = L.make ? (computer ? Math.max(1, L.make.steps.length) : 1) : 0;
-  const min = Math.max(5, 5 * Math.ceil((L.cards.length + L.quiz.length + 2 * makeUnits) / 5));
+  const [cards, quiz, make] = kijkCounts(L.slug), made = make >= 0;
+  const makeUnits = made ? (computer ? Math.max(1, make) : 1) : 0;
+  const min = Math.max(5, 5 * Math.ceil((cards + quiz + 2 * makeUnits) / 5));
   if (L.slug.startsWith('verhaal-') || L.slug.startsWith('ai-verhaal-') || L.slug === AI_FIRST) return [5, 10, 1];
-  return [min, min + (L.make ? 15 : 10), L.make || /^(diep|vak|ai-vak)-/.test(L.slug) ? 3 : 2];
+  return [min, min + (made ? 15 : 10), made || /^(diep|vak|ai-vak)-/.test(L.slug) ? 3 : 2];
 }
 /** De kijkles bij een slug, of undefined. */
 export const kijkLesson = (slug: string): PcLesson | undefined => kijkOf(slug)?.lessons.find((l) => l.slug === slug);
