@@ -195,6 +195,62 @@ export const LEER_ROUTES: LeerRoute[] = [
     ],
   },
   {
+    key: 'digitaal-veilig', icon: 'shield', kleur: 'netwerk',
+    title: ['Digitaal veilig werken', 'Working safely online'],
+    vraag: ['Hoe herken je oplichting, en hoe hou je je accounts en bestanden veilig?', 'How do you spot a scam, and how do you keep your accounts and files safe?'],
+    doel: ['Je herkent een nepbericht, logt veilig in, weet wat het slotje zegt, bent voorbereid op gijzelsoftware en weet waar je bestanden in de cloud staan.', 'You recognise a fake message, log in safely, know what the padlock says, are prepared for ransomware and know where your files in the cloud are.'],
+    chapters: [
+      {
+        id: 'verhaal', title: ['Het verhaal', 'The story'], sub: ['Wie wil er binnen, en waarom?', 'Who wants to get in, and why?'],
+        vraag: ['Wie valt computers aan, en waarom begint het bijna altijd bij een mens?', 'Who attacks computers, and why does it almost always start with a person?'],
+        eind: ['Je weet waar een bericht onderweg kwetsbaar is en wat een aanvaller wil.', 'You know where a message is vulnerable on its way and what an attacker wants.'],
+        lessen: [['verhaal-netwerk-reis-van-een-bericht', 'kort'], ['verhaal-netwerk-wie-kijkt-mee', 'kort'], ['net-wat-is-een-aanval', 'kort']],
+      },
+      {
+        id: 'nep', title: ['Nepberichten', 'Fake messages'], sub: ['Oplichting herkennen voordat je klikt', 'Spotting a scam before you click'],
+        vraag: ['Hoe herken je een bericht dat je wil laten klikken, betalen of inloggen?', 'How do you recognise a message that wants you to click, pay or log in?'],
+        eind: ['Je herkent de trucs van een nepbericht en checkt een afzender, bron of foto voordat je iets doet.', 'You recognise the tricks of a fake message and check a sender, source or photo before you act.'],
+        lessen: [['net-echt-of-nep', 'kort'], ['net-een-bron-nakijken', 'volledig'], ['net-een-foto-nakijken', 'volledig']],
+      },
+      {
+        id: 'inloggen', title: ['Veilig inloggen', 'Logging in safely'], sub: ['Wachtwoorden en twee keer bewijzen', 'Passwords and proving it twice'],
+        vraag: ['Wat maakt een wachtwoord sterk, en waarom helpt een tweede stap?', 'What makes a password strong, and why does a second step help?'],
+        eind: ['Je kiest een sterk wachtwoord en weet waarom een tweede stap een gestolen wachtwoord bijna waardeloos maakt.', 'You choose a strong password and know why a second step makes a stolen password almost worthless.'],
+        lessen: [['net-wachtwoorden', 'kort'], ['net-tweestaps', 'kort']],
+      },
+      {
+        id: 'slotje', title: ['Het slotje', 'The padlock'], sub: ['Versleuteld onderweg', 'Encrypted on the way'],
+        vraag: ['Wat betekent het slotje in je browser, en wat zegt het niet?', 'What does the padlock in your browser mean, and what does it not say?'],
+        eind: ['Je weet dat het slotje de verbinding beschermt, maar niet zegt of een website te vertrouwen is.', 'You know the padlock protects the connection, but does not say whether a website can be trusted.'],
+        lessen: [['net-hoe-een-website-werkt', 'volledig'], ['net-versleutelen', 'volledig'], ['net-vingerafdruk', 'volledig'], ['net-sleutelpaar', 'volledig'], ['net-slotje', 'kort'], ['net-van-begin-tot-eind-versleuteld', 'volledig']],
+      },
+      {
+        id: 'bestanden', title: ['Gijzelsoftware en reservekopieën', 'Ransomware and backups'], sub: ['Lekken dichten en een kopie bewaren', 'Closing holes and keeping a copy'],
+        vraag: ['Hoe zet gijzelsoftware je bestanden op slot, en welke kopie redt je dan?', 'How does ransomware lock your files, and which copy saves you then?'],
+        eind: ['Je weet waarom snel bijwerken telt en welke reservekopie je terugkrijgt als alles op slot zit.', 'You know why updating quickly matters and which backup you get back when everything is locked.'],
+        lessen: [['net-updates', 'kort'], ['net-gijzelsoftware', 'kort'], ['net-dubbel-bewaren', 'volledig']],
+      },
+      {
+        id: 'cloud', title: ['De cloud', 'The cloud'], sub: ['Andermans computer', 'Someone else’s computer'],
+        vraag: ['Waar staan je bestanden als ze in de cloud staan, en wie kan erbij?', 'Where are your files when they are in the cloud, and who can get at them?'],
+        eind: ['Je weet dat de cloud andermans computer is en welke gegevens apps over je verzamelen.', 'You know the cloud is someone else’s computer and which data apps collect about you.'],
+        lessen: [['net-de-cloud', 'kort'], ['net-wat-er-in-een-datacenter-staat', 'volledig'], ['net-wat-apps-over-je-weten', 'volledig']],
+      },
+      {
+        id: 'netwerk', title: ['Wifi en router', 'Wifi and router'], sub: ['Het netwerk dicht houden', 'Keeping the network closed'],
+        vraag: ['Hoe hou je onbekenden buiten je wifi en je netwerk?', 'How do you keep strangers out of your wifi and your network?'],
+        eind: ['Je weet hoe een router onbekende bezoekers tegenhoudt en wat je wifi dicht houdt.', 'You know how a router stops unknown visitors and what keeps your wifi closed.'],
+        lessen: [['net-adressen', 'volledig'], ['net-firewall', 'volledig'], ['net-wifi-veilig', 'volledig']],
+      },
+      {
+        id: 'vak', title: ['Hoe beheerders kijken', 'How administrators look'], sub: ['Op Technisch niveau', 'At Technical level'],
+        vraag: ['Hoe zie je een aanval aankomen, en hoe spreken twee computers een geheime sleutel af?', 'How do you see an attack coming, and how do two computers agree a secret key?'],
+        eind: ['Je herkent een aanval in het logboek en rekent een sleutelafspraak na.', 'You spot an attack in the log and work out a key agreement.'],
+        lessen: [['net-vak-aanval-in-het-logboek', 'vak'], ['net-vak-sleutel-afspreken', 'vak']],
+      },
+    ],
+  },
+  {
     key: 'computerwetenschap', icon: 'computer', kleur: 'computer',
     title: ['Computerwetenschap', 'Computer science'],
     vraag: ['Wat kan een computer uitrekenen, en wat niet?', 'What can a computer work out, and what not?'],
