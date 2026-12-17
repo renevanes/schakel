@@ -1,5 +1,15 @@
 [
   {
+    "version": "0.303",
+    "date": "2026-12-17",
+    "changes": [
+      "Nieuwe bouwles in Hoe apparaten werken: De toonzoemer. Een tikkerblokje laat een toonzoemer piepen, en met een draaiknop maak je de toon hoger of lager.",
+      "Op het scherm hoor je de toon van je zoemer met Speel de toon, en zie je hoe vaak per seconde hij trilt.",
+      "De les Een toon maken wijst naar De toonzoemer en De tikker, en Stroom maakt een magneet naar Een relais van een spijker.",
+      "De toonzoemer (passieve zoemer) staat bij Bestellen."
+    ]
+  },
+  {
     "version": "0.302",
     "date": "2026-12-17",
     "changes": [
