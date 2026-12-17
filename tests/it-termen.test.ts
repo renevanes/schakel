@@ -34,7 +34,7 @@ const IT_TERMEN: Record<string, string[]> = {
 const NOG_TE_DOEN = new Set([
   'internet', 'website', 'webpagina', 'browser', 'webadres', 'URL', 'domeinnaam', 'account', 'inloggen', 'downloaden', 'uploaden', 'e-mail', 'sociale media', 'melding', 'zoekmachine',
   'wachtwoord', 'wachtwoordkluis', 'tweestapsverificatie', 'phishing', 'versleutelen', 'encryptie', 'update', 'reservekopie', 'back-up', 'gijzelsoftware', 'ransomware', 'firewall', 'malware', 'virus', 'hacker', 'privacy', 'persoonsgegevens', 'datalek', 'certificaat', 'hash', 'digitale handtekening', 'social engineering', 'brute force', 'captcha', 'DDoS',
-  'processor', 'gigahertz', '64-bit', 'werkgeheugen', 'opslag', 'harde schijf', 'flashgeheugen', 'kilobyte', 'megabyte', 'gigabyte', 'terabyte', 'moederbord', 'videokaart', 'accu', 'batterij', 'oplader', 'aanraakscherm', 'sensor', 'GPS', 'RFID', 'smartwatch', 'slimme speaker', 'barcode', 'webcam', 'VR-bril', 'e-reader', 'quantumcomputer',
+  'RFID',
   'wifi', 'router', 'pakketje', 'glasvezel', '5G', 'bluetooth', 'bandbreedte', 'modem', 'internetprovider', 'thuisnetwerk', 'hotspot', 'VPN', 'ethernet', 'protocol', 'satelliet',
   'software', 'hardware', 'besturingssysteem', 'bestand', 'installeren', 'opstarten', 'versie', 'open source', 'licentie', 'cache', 'virtuele machine',
   'neuraal netwerk', 'neuron', 'chatbot', 'taalmodel', 'LLM', 'training', 'machinaal leren', 'machine learning', 'diep leren', 'vooroordeel', 'AI-agent', 'spraakherkenning', 'spraakassistent', 'generatieve AI', 'gezichtsherkenning', 'robot',
