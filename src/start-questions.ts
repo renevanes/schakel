@@ -8,7 +8,7 @@ import { questionArt } from './start-art';
 import { tipAttrs } from './tips';
 
 /* Hoe lang een vraag in beeld blijft. Het balkje onder de carrousel loopt in dezelfde tijd vol. */
-const SHOW_MS = 4000;
+const SHOW_MS = 3000;
 
 export function startQuestions(content: Content, grid = false): string {
   const language = lang === 'en' ? 1 : 0;
@@ -28,12 +28,12 @@ export function startQuestions(content: Content, grid = false): string {
   return `<section class="stack" id="vragen" aria-labelledby="sq-title" aria-roledescription="${t('carrousel')}">
     <div class="sq-label"><h2 id="sq-title">${t('Begin met een vraag')}</h2>
       <span id="sq-count" aria-hidden="true"></span></div>
-    <div class="sq-frame">
+    <div class="sq-stage" id="sq-list" aria-live="off">${slides}</div>
+    <div class="sq-nav">
       <button type="button" class="sq-arrow" id="sq-prev" aria-controls="sq-list" aria-label="${t('Vorige vraag')}"${tipAttrs(t('Vorige vraag'), t('Toont de vraag hiervoor. Daarna wisselt de carrousel niet meer vanzelf.'), true)}>${icon('back')}</button>
-      <div class="sq-stage" id="sq-list" aria-live="off">${slides}</div>
+      <div class="sq-dots" aria-hidden="true">${dots}</div>
       <button type="button" class="sq-arrow" id="sq-next" aria-controls="sq-list" aria-label="${t('Volgende vraag')}"${tipAttrs(t('Volgende vraag'), t('Toont de volgende vraag. Daarna wisselt de carrousel niet meer vanzelf.'), true)}>${icon('next')}</button>
-    </div>
-    <div class="sq-dots" aria-hidden="true">${dots}</div></section>`;
+    </div></section>`;
 }
 
 // Onthoud een handmatige keuze bij terugkeer op Start.
@@ -67,8 +67,7 @@ export function wireQuestions(view: HTMLElement): void {
   }
   function move(by: number) { show(current + by, by); }
   if (slides.length < 2) {
-    prev.hidden = next.hidden = true;
-    region.querySelector<HTMLElement>('.sq-dots')!.hidden = true;
+    region.querySelector<HTMLElement>('.sq-nav')!.hidden = true;
     show(0);
     return;
   }

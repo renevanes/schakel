@@ -61,8 +61,12 @@ describe('Startvragen in beeld', () => {
       expect(arrow).toMatch(/aria-controls="sq-list" aria-label="[^"]+" data-tip="[^"]+" data-tip-head="[^"]+" data-tip-act>/);
       expect(arrow.replace(/<svg[^]*<\/svg>/, '')).toMatch(/>\s*<\/button>$/);
     }
-    expect(html.indexOf('id="sq-prev"')).toBeLessThan(html.indexOf('id="sq-list"'));
-    expect(html.indexOf('id="sq-next"')).toBeGreaterThan(html.lastIndexOf('class="sq-item"'));
+    /* René, 17 dec 2026: geen pijltje op de tekening. De pijlen staan onder de vraag, naast het balkje. */
+    const nav = html.slice(html.indexOf('<div class="sq-nav">'));
+    expect(html.indexOf('<div class="sq-nav">')).toBeGreaterThan(html.lastIndexOf('class="sq-item"'));
+    expect(nav.indexOf('id="sq-prev"')).toBeLessThan(nav.indexOf('class="sq-dots"'));
+    expect(nav.indexOf('id="sq-next"')).toBeGreaterThan(nav.indexOf('class="sq-dots"'));
+    expect(readFileSync('src/landing.css', 'utf8')).toMatch(/#vragen \.sq-go \{ display: none; \}/);
   });
 
   it('beweegt de carrousel alleen zonder voorkeur voor minder beweging', () => {

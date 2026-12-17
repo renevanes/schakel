@@ -157,16 +157,14 @@
 .sq-grid { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; min-width: 0; grid-template-columns: repeat(auto-fit, minmax(min(100%, 236px), 1fr)); }
 .sq-grid > li { min-width: 0; }
 /* Carrousel: alle vragen liggen in hetzelfde vak, zodat de hoogte en de pijlen niet verspringen. */
-.sq-frame { position: relative; min-width: 0; }
-.sq-arrow { position: absolute; z-index: 1; top: 50%; translate: 0 -50%; display: grid; place-items: center; width: 44px; height: 44px; padding: 0; border-radius: 50%; border: 1px solid var(--line); background: var(--surface); color: var(--brand); box-shadow: 0 2px 8px rgba(0, 0, 0, .14); cursor: pointer; }
+.sq-nav { display: flex; align-items: center; gap: 10px; }
+.sq-arrow { flex: none; display: grid; place-items: center; width: 44px; height: 44px; padding: 0; border-radius: 50%; border: 1px solid var(--line); background: var(--surface); color: var(--brand); box-shadow: 0 2px 8px rgba(0, 0, 0, .14); cursor: pointer; }
 .sq-arrow:hover { border-color: currentColor; }
 .sq-arrow .ic { width: 22px; height: 22px; }
-#sq-prev { left: 10px; }
-#sq-next { right: 10px; }
 .sq-stage { display: grid; grid-template-columns: minmax(0, 1fr); overflow: hidden; border-radius: 16px; touch-action: pan-y; }
 .sq-item { grid-area: 1 / 1; min-width: 0; visibility: hidden; opacity: 0; }
 .sq-item.on { visibility: visible; opacity: 1; }
-.sq-dots { display: flex; gap: 4px; }
+.sq-dots { display: flex; flex: 1; gap: 4px; min-width: 0; }
 .sq-dots i { position: relative; flex: 1; height: 4px; border-radius: 2px; overflow: hidden; background: var(--line); }
 .sq-dots i.on { background: var(--brand); }
 .sq-auto .sq-dots i.on { background: var(--line); }
@@ -190,6 +188,8 @@
 .sq-foot { gap: 6px; margin-top: auto; font-size: .9rem; color: var(--muted); }
 .sq-foot .sq-go { width: 32px; height: 32px; padding: 6px; margin-left: auto; border-radius: 50%; color: var(--pad); background: color-mix(in srgb, var(--pad) 12%, var(--surface)); }
 .start-q:is(:hover, :focus-visible) .sq-go { background: var(--pad); color: var(--surface); }
+/* In de carrousel opent een tik op de hele vraag; het open-pijltje staat alleen in het overzicht. */
+#vragen .sq-go { display: none; }
 #vragen .sq-art { height: clamp(130px, 17vw, 240px); }
 #vragen .sq-picture { padding: 10px; }
 #vragen .sq-copy b { font-size: clamp(1.25rem, 2.6vw, 2rem); text-wrap: balance; }
@@ -197,14 +197,11 @@
 @media (min-width: 760px) {
   #vragen .start-q { flex-direction: row; }
   #vragen .sq-picture { flex: 0 0 46%; padding: 16px; }
-  #vragen .sq-copy { justify-content: center; gap: 12px; padding: 24px 76px 24px 32px; }
+  #vragen .sq-copy { justify-content: center; gap: 12px; padding: 24px 32px; }
   #vragen .sq-copy small { font-size: 1rem; }
   #vragen .sq-foot { margin-top: 8px; font-size: 1rem; }
 }
 @media (max-width: 759px) {
-  .sq-arrow { top: 71px; }
-  #sq-prev { left: 8px; }
-  #sq-next { right: 8px; }
   .sq-art { height: 100px; }
   #vragen .sq-copy { gap: 5px; padding: 10px 12px; }
   #vragen .sq-picture { padding: 6px; }
