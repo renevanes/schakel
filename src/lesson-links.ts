@@ -2,20 +2,23 @@
 import { t } from './i18n';
 
 export type WorkMode = 'real' | 'digital';
-export type LessonAddress = { base: string; step?: string; work?: WorkMode; question?: string };
+/** via: de ingang waarlangs je de les opende (src/les-plek.ts), zoals vraag-video, route-beveiliging of les-<slug>.<stap>. */
+export type LessonAddress = { base: string; step?: string; work?: WorkMode; via?: string };
 
 export function readLessonAddress(hash: string): LessonAddress {
   const [base, raw] = hash.replace(/^#/, '').split('?', 2);
   const params = new URLSearchParams(raw);
-  const step = params.get('stap'), work = params.get('werk'), question = params.get('vraag');
-  return { base, ...(question && /^[a-z0-9-]+$/.test(question) ? { question } : {}), ...(step && /^[a-z0-9-]+$/.test(step) ? { step } : {}), ...(work === 'real' || work === 'digital' ? { work } : {}) };
+  const step = params.get('stap'), work = params.get('werk'), old = params.get('vraag');
+  /* Oude links met ?vraag=<vraag> werken nog: dat is nu de ingang vraag-<vraag>. */
+  const via = params.get('via') ?? (old ? 'vraag-' + old : null);
+  return { base, ...(via && /^[a-z0-9.-]+$/.test(via) ? { via } : {}), ...(step && /^[a-z0-9-]+$/.test(step) ? { step } : {}), ...(work === 'real' || work === 'digital' ? { work } : {}) };
 }
 
-export function lessonHref(base: string, step?: string, work?: WorkMode, question?: string): string {
+export function lessonHref(base: string, step?: string, work?: WorkMode, via?: string): string {
   const params = new URLSearchParams();
   if (step && step !== 'overzicht') params.set('stap', step);
   if (work) params.set('werk', work);
-  if (question) params.set('vraag', question);
+  if (via) params.set('via', via);
   return '#' + base + (params.size ? '?' + params : '');
 }
 
@@ -27,10 +30,10 @@ export const stepIndex = (key: string | undefined, name: string, count: number):
   return i >= 0 && i < count ? i : -1;
 };
 
-let active: { base: string; question?: string; open: (address: LessonAddress) => void } | undefined;
+let active: { base: string; via?: string; open: (address: LessonAddress) => void } | undefined;
 export const openInsideLesson = (): boolean => {
   const address = readLessonAddress(location.hash);
-  if (!active || address.base !== active.base || address.question !== active.question) return false;
+  if (!active || address.base !== active.base || address.via !== active.via) return false;
   active.open(address);
   return true;
 };
@@ -38,13 +41,13 @@ export const openInsideLesson = (): boolean => {
 let recent: { base: string; question: string } | undefined;
 export const recentQuestion = () => recent;
 export const leaveLessonLinks = (): void => { active = undefined; };
-export function useLessonLinks(base: string, open: (address: LessonAddress) => void, question?: string) {
-  active = { base, open, question };
-  recent = question ? { base, question } : undefined;
+export function useLessonLinks(base: string, open: (address: LessonAddress) => void, via?: string) {
+  active = { base, open, via };
+  recent = via?.startsWith('vraag-') ? { base, question: via.slice(6) } : undefined;
   return {
-    href: (step?: string, work?: WorkMode) => lessonHref(base, step, work, question),
+    href: (step?: string, work?: WorkMode) => lessonHref(base, step, work, via),
     update(step?: string, work?: WorkMode, replace = false) {
-      const href = lessonHref(base, step, work, question);
+      const href = lessonHref(base, step, work, via);
       if (location.hash !== href) history[replace ? 'replaceState' : 'pushState'](history.state, '', href);
     },
   };

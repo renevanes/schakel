@@ -1,0 +1,102 @@
+import { describe, expect, it } from 'vitest';
+import { readFileSync } from 'node:fs';
+import { nl } from '../src/content/nl';
+import { UITSTAPJES } from '../src/content/uitstapjes';
+import { START_QUESTIONS } from '../src/content/startvragen';
+import { PATHS, homeOf, pathItems, pathTabs } from '../src/paths';
+import { t } from '../src/i18n';
+import { lesPlek, metVia, slugVanAdres, thuisVan, uitstapWaarde, viaVan } from '../src/les-plek';
+
+/*
+ * Een les in het geheel (docs/les-in-het-geheel.md, Rene 17 dec 2026): elke les toont pad › hoofdstuk, via elke ingang.
+ * Sluiten en Verder volgen de ingang (vraag, route, uitstapje), anders het hoofdstuk.
+ */
+describe('de plek van een les', () => {
+  const all = PATHS.flatMap((p) => pathItems(nl, p).map((item) => ({ p, item })));
+
+  it('geeft elke les een pad en een hoofdstuk met een eigen scherm', () => {
+    for (const { p, item } of all) {
+      if (homeOf(nl, item.slug)?.path !== p) continue;
+      const th = thuisVan(nl, item.slug);
+      expect(th, item.slug).toBeDefined();
+      const tab = pathTabs(nl, p).find((x) => '#pad-' + p.key + '/' + x.id === th!.href);
+      expect(tab, item.slug + ' ' + th!.href).toBeDefined();
+      expect(tab!.list[th!.n - 1].slug, item.slug).toBe(item.slug);
+      expect([th!.pad.key, th!.van, th!.hoofdstuk], item.slug).toEqual([p.key, tab!.list.length, tab!.title]);
+    }
+  });
+
+  it('sluit zonder ingang naar het hoofdstuk, niet naar de bovenkant van het pad', () => {
+    for (const { item } of all) {
+      const plek = lesPlek(nl, item.slug);
+      expect(plek.sluit, item.slug).toMatch(/^#pad-[a-z0-9]+\/[a-z0-9-]+$/);
+      expect(plek.eindKnop).toBe(t('Naar het hoofdstuk'));
+    }
+  });
+
+  it('noemt het einde van een extra route geen einde van het pad', () => {
+    const plek = lesPlek(nl, 'ai-het-besturingssysteem');
+    expect(plek.thuis).toMatchObject({ extra: true, href: '#pad-computer/16' });
+    expect(plek.volgende).toBeUndefined();
+    expect(plek.eindNoot).toBe(t('Dit was de laatste les van deze extra route.'));
+  });
+
+  it('zegt het als de volgende les in een ander hoofdstuk staat', () => {
+    const ai = pathTabs(nl, PATHS.find((p) => p.key === 'ai')!).filter((x) => !x.group);
+    const last = ai[0].list[ai[0].list.length - 1], plek = lesPlek(nl, last.slug);
+    expect(plek.volgende?.slug).toBe(ai[1].list[0].slug);
+    expect(plek.eindNoot).toBe(t('Dit was de laatste les van ') + ai[0].title + '.');
+    expect(lesPlek(nl, ai[0].list[0].slug).eindNoot).toBe('');
+  });
+
+  it('volgt een vraag als ingang, tot de laatste les', () => {
+    for (const q of START_QUESTIONS) {
+      const via = 'vraag-' + q.art, last = q.lessons[q.lessons.length - 1];
+      const end = lesPlek(nl, last, via);
+      expect([end.via?.soort, end.sluit, end.volgende, end.eindKnop], q.art).toEqual(['vraag', '#vraag-' + q.art, undefined, t('Terug naar de vraag')]);
+      expect(end.eindNoot).toBe(t('Dit was de laatste les bij deze vraag.'));
+      expect(end.thuis, 'ook via een vraag blijft de thuis staan').toEqual(thuisVan(nl, last));
+    }
+  });
+
+  it('brengt je na een uitstapje terug naar dezelfde kaart, met de ingang van die les', () => {
+    for (const u of UITSTAPJES) {
+      const from = homeOf(nl, u.from)!, to = homeOf(nl, u.to)!;
+      const hash = metVia(from.item.href, 'vraag-' + START_QUESTIONS[0].art).replace('?', '?stap=uitleg-' + (u.card + 1) + '&');
+      const waarde = uitstapWaarde(nl, hash)!;
+      expect(waarde, u.from).toBe('les-' + u.from + '.uitleg-' + (u.card + 1) + '.vraag-' + START_QUESTIONS[0].art);
+      const via = viaVan(nl, u.to, waarde)!;
+      expect(via, u.from + ' → ' + u.to).toMatchObject({ soort: 'les', titel: from.item.title });
+      expect(via.href).toBe(from.item.href + '?stap=uitleg-' + (u.card + 1) + '&via=vraag-' + START_QUESTIONS[0].art);
+      const plek = lesPlek(nl, u.to, waarde);
+      expect([plek.sluit, plek.volgende, plek.eindKnop]).toEqual([via.href, undefined, t('Terug naar je les')]);
+      expect(plek.thuis?.pad.key).toBe(to.path.key);
+    }
+  });
+
+  it('leest de les uit elk soort lesadres', () => {
+    const bouw = nl.lessons.find((l) => homeOf(nl, l.slug))!;
+    expect(slugVanAdres(nl, 'les-' + bouw.id)).toBe(bouw.slug);
+    expect(slugVanAdres(nl, 'code-hallo-bordje')).toBe('hallo-bordje');
+    expect(slugVanAdres(nl, 'ai-een-neuron')).toBe('ai-een-neuron');
+    expect(slugVanAdres(nl, 'start')).toBeUndefined();
+    expect(uitstapWaarde(nl, '#les-' + bouw.id)).toBe('les-' + bouw.slug);
+    expect(viaVan(nl, 'ai-een-neuron', 'les-ai-een-neuron')).toBeUndefined();
+    expect(viaVan(nl, 'ai-een-neuron', 'les-' + bouw.slug + '..les-x')).toBeUndefined();
+  });
+
+  it('toont in elke lessoort het kruimelpad op het voorblad en het eindscherm, en de ingangsbalk', () => {
+    for (const f of ['src/pc.ts', 'src/main.ts', 'src/code.ts']) {
+      const src = readFileSync(f, 'utf8');
+      expect(src, f).toContain('plek: kruimelpad(plek.thuis)');
+      expect(src, f).toContain('kruimelpad(plek.thuis, false)');
+      expect(src, f).toContain('titelTip(plek)');
+      expect(src, f).toContain('viaBalk(plek.via)');
+      expect(src, f).not.toMatch(/Terug naar het pad|lessonLabel|Lesoverzicht/);
+    }
+  });
+
+  it('nummert een les nergens anders dan in zijn hoofdstuk of ingang', () => {
+    expect(readFileSync('src/begrippen.ts', 'utf8')).not.toMatch(/lessonNo|t\('Les '\)/);
+  });
+});

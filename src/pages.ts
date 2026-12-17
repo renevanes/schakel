@@ -33,14 +33,14 @@ import { setLevel, lessonGuide, $, C, LOG, VERSION, doneCount, euro, exportCode,
 import { lang, setLang, t } from './i18n';
 import { startQuestions, wireQuestions } from './start-questions';
 import { recentQuestion } from './lesson-links';
+import { kruimelTekst, thuisVan } from './les-plek';
 import { questionArt, signalLamp } from './start-art';
 import { START_QUESTIONS } from './content/startvragen';
 import { questionByKey, questionSeries, seriesProgress } from './question-series';
 import { routeSection } from './route-page';
-import { enterRoute } from './paths';
 import { LEVELS, levelName, levelOf } from './levels';
 import { lookedOpen } from './lesson-progress';
-import { KIJK, PATHS, type PathDef, STATUS_ORDER, isExtra, kijkEstimate, kijkLesson, codeSet, currentPath, lessonStatus, pathItems, pathOf, pathProgress, statusName, type LessonStatus, type PathItem, type PathProgress } from './paths';
+import { KIJK, PATHS, type PathDef, STATUS_ORDER, isExtra, kijkEstimate, kijkLesson, codeSet, currentPath, lessonStatus, pathItems, pathOf, pathProgress, statusName, type LessonStatus, type PathItem, type PathProgress, type PathTab, pathTabs } from './paths';
 import { highlightMotion, motionMark, motionSnapshot } from './learning-motion';
 import { accountsOn } from './schakel-account';
 import { reactionsTile } from './reacties';
@@ -144,6 +144,8 @@ export function renderQuestions(): void {
   </section>`;
 }
 
+/** Waar een les thuishoort, onder de les in een vraag: uit pad › hoofdstuk. */
+const plekRegel = (slug: string): string => { const th = thuisVan(C, slug); return th ? '<span class="route-from">' + btnIcon('list') + t('uit ') + kruimelTekst(th) + '</span>' : ''; };
 /** Alle lessen zijn meteen zichtbaar en afzonderlijk te openen. */
 export function renderQuestion(key: string): void {
   const question = questionByKey(key);
@@ -157,7 +159,7 @@ export function renderQuestion(key: string): void {
     return `<li><a href="${item.href}" class="lesson-row has-thumb${complete ? ' done' : ''}${current ? ' is-next' : ''}">
       ${itemThumb(item.path, item)}
       <span class="n">${index + 1}</span>
-      <span class="lr-t"><b>${item.title}</b><small>${item.goal}</small>
+      <span class="lr-t"><b>${item.title}</b><small>${item.goal}</small>${plekRegel(item.slug)}
         <span class="series-time">${btnIcon('clock')}${item.min}–${item.max}${t(' min')}</span>${statusChip(item.slug)}
       </span>${btnIcon('next', 'ic series-arrow')}
     </a></li>`;
@@ -365,7 +367,6 @@ export function renderPath(arg: string, selected?: number): void {
   if (key === 'rekenen') { location.replace('#hoofdstuk-' + REKEN_CHAPTER_ID); return; }
   const p = pathOf(key);
   if (!p) { location.replace('#leren'); return; }
-  enterRoute(undefined);
   const pr = pathProgress(C, store, p), back = '<a class="back" href="#leren">' + t('← Alle paden') + '</a>';
   if (!pr.total) {
     const after = p.after.map((slug) => C.lessons.find((l) => l.slug === slug)).filter((l): l is NonNullable<typeof l> => !!l);
@@ -383,18 +384,8 @@ export function renderPath(arg: string, selected?: number): void {
   const numOf = (slug: string): number => { const it = items.find((x) => x.slug === slug); if (!it) return 0; const list = isExtra(p, it) ? items.filter((x) => x.chapter.key === it.chapter.key) : mainItems; return list.indexOf(it) + 1; };
   const g = PAD_PROGRAMMA[p.key], wd = (x: readonly [string, string]): string => x[lang === 'en' ? 1 : 0];
   /* De hoofdstukken: Hoofdroute, Extra routes en Oefenen. Een hoofdstuk met delen (zoals Hoe AI werkt) wordt een hoofdstuk per deel. */
-  type Tab = { id: string; icon: string; title: string; sub: string; list: PathItem[]; soon?: string[]; group?: 'extra' | 'oefen' };
-  const tabs: Tab[] = p.code ? [...new Map(items.map((i) => [i.chapter.key, i.chapter])).values()].map((ch) => ({ id: ch.key, icon: ch.icon, title: ch.title, sub: ch.sub, list: items.filter((i) => i.chapter.key === ch.key) }))
-    : p.chapters.map((id) => C.chapters.find((c) => c.id === id)!).flatMap((ch): Tab[] => {
-      const ls = items.filter((l) => l.chapter.key === String(ch.id)), group = p.extra?.includes(ch.id) ? 'extra' as const : undefined, sub = ch.sub.replace(/^Extra route: /i, '');
-      const kijk = KIJK.find((k) => k.id === ch.id);
-      if (!kijk?.parts) return [{ id: String(ch.id), icon: ch.icon, title: ch.title, sub, list: ls, soon: ch.soon, group }];
-      const groups = kijk.parts.map(() => [] as PathItem[]);
-      let cur = 0;
-      ls.forEach((l) => { const f = kijk.parts!.findIndex((x) => x.first === l.slug); if (f >= 0) cur = f; groups[cur].push(l); });
-      let k = 0;
-      return kijk.parts.map((x, n) => ({ id: ch.id + '-' + (x.nr ?? ++k), icon: ch.icon, title: wd(x.title), sub: wd(x.sub), list: groups[n], group }));
-    });
+  type Tab = PathTab;
+  const tabs: Tab[] = [...pathTabs(C, p)];
   if (p.key === 'computer') tabs.push({ id: 'opdrachten', icon: 'grid', title: t('Bouwopdrachten'), sub: t('Zonder stappenplan, op het proefbord'), list: [], group: 'oefen' });
   const main = tabs.filter((x) => !x.group), number = (tab: Tab) => main.indexOf(tab) + 1;
   const doneOf = (tab: Tab) => tab.list.filter((l) => store.done[l.slug]).length;

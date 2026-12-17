@@ -8,10 +8,13 @@ import { lang, t } from './i18n';
 import { icon as btnIcon } from './icons';
 import { pathArt } from './path-art';
 import { LEER_ROUTES, MATEN, routeOf, type LeerRoute, type Maat, type RouteChapter } from './content/leerroutes';
-import { MAAT_NAMES, enterRoute, routeItems, routeMaat, routeProgress, setRouteMaat, type RouteItem } from './paths';
+import { MAAT_NAMES, routeItems, routeMaat, routeProgress, setRouteMaat, type RouteItem } from './paths';
+import { kruimelTekst, thuisVan } from './les-plek';
 import { goOn, itemMinutes, itemThumb, nextUp, ring, rowBadges, statusChip } from './pages';
 
 const wd = (x: readonly [string, string]): string => x[lang === 'en' ? 1 : 0];
+/** Waar een les thuishoort: pad › hoofdstuk, net als boven de titel in de les. */
+const plekVan = (slug: string, fallback: string): string => { const th = thuisVan(C, slug); return th ? kruimelTekst(th) : fallback; };
 const MAAT_ICON: Record<Maat, string> = { kort: 'eye', volledig: 'book', vak: 'chip' };
 const MAAT_UITLEG: Record<Maat, string> = {
   kort: t('De kern in korte lessen, vooral kijken en proberen.'),
@@ -42,7 +45,6 @@ export function routeSection(h: 'h2' | 'h3', page: 'start' | 'leren'): string {
 export function renderRoute(key: string): void {
   const [routeKey, sub] = key.split('/'), r = routeOf(routeKey);
   if (!r) { location.replace('#leren'); return; }
-  enterRoute(r.key);
   const maat = routeMaat(r.key), items = routeItems(C, r, maat), pr = routeProgress(C, store, r, maat), next = pr.next ?? items[0];
   const chapters = r.chapters.map((ch) => ({ ch, list: items.filter((x) => x.chapter.key === ch.id) })).filter((x) => x.list.length);
   const numOf = (slug: string) => items.findIndex((x) => x.slug === slug) + 1;
@@ -62,7 +64,7 @@ export function renderRoute(key: string): void {
     goOn(next.href, resume || pr.done ? t('Ga verder') : t('Begin')) + '</div></section>';
   const row = (l: RouteItem) => '<li><a href="' + l.href + '" class="lesson-row has-thumb' + (store.done[l.slug] ? ' done' : '') + (l.slug === next.slug ? ' is-next' : '') + '">' + itemThumb(l.home, l) +
     '<span class="n">' + (store.done[l.slug] ? '✓' : numOf(l.slug)) + '</span><span class="lr-t"><b>' + l.title + '</b><small>' + l.goal + '</small>' +
-    '<span class="route-from">' + btnIcon('list') + t('uit ') + l.home.title + '</span>' + rowBadges(l) + statusChip(l.slug) + '</span></a></li>';
+    '<span class="route-from">' + btnIcon('list') + t('uit ') + plekVan(l.slug, l.home.title) + '</span>' + rowBadges(l) + statusChip(l.slug) + '</span></a></li>';
   type Ch = { ch: RouteChapter; list: RouteItem[] };
   const remembered = (() => { try { return sessionStorage.getItem('route-hoofdstuk-' + r.key) ?? ''; } catch { return ''; } })();
   const first = chapters.find((x) => x.ch.id === remembered) ?? nextChapter ?? chapters[0];

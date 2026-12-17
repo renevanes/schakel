@@ -6,7 +6,8 @@
 import { C, save, store } from './shared';
 import { t } from './i18n';
 import { icon } from './icons';
-import { findCodeLesson, nextInPath, type PathItem } from './paths';
+import { findCodeLesson } from './paths';
+import type { LesPlek } from './les-plek';
 import { buildThumb, codeThumb, kijkThumb } from './item-art';
 import { questionStatus, type Question } from './question-core';
 import { attemptFor } from './question-view';
@@ -36,8 +37,6 @@ export function questionCounts(bank: string, qs: readonly Question[]): { total: 
   return { total: qs.length, answered: st.filter(s => s !== 'unanswered').length, correct: st.filter(s => s === 'correct' || s === 'improved').length };
 }
 
-/** De les die in het pad na deze komt, met zijn link. */
-export const nextLessonAfter = (slug: string): PathItem | undefined => nextInPath(C, slug);
 
 /**
  * Het blok Zo ver ben je op het voorblad: per deel hoeveel schermen je hebt gezien, en hoeveel vragen je hebt beantwoord.
@@ -61,12 +60,15 @@ export function viewSummary(slug: string, parts: { label: string; keys: string[]
     (open && questionsHref ? '<a class="btn" href="' + questionsHref + '">' + icon('quiz') + t('Maak de vragen') + '</a>' : '') + '</div>';
 }
 
+/** Het einde van een les met zijn plek: de volgende les van de ingang of het pad, of waarom er geen volgende is. */
+export const plekEinde = (p: LesPlek): string => nextUpNote(p.volgende, p.volgende ? p.eindNoot : '', p.eindNoot);
+
 /**
  * Het einde van een les: welke les hierna komt, als grote tegel met het plaatje van die les (wensen Rene, 15 dec 2026).
  * Met een adres is de hele tegel een link; de knop Volgende les staat daarnaast in de balk onderin.
  */
-export function nextUpNote(next: { title: string; slug?: string; art?: string; href?: string } | undefined, open = ''): string {
-  if (!next) return '<div class="card stack next-up">' + (open ? '<p>' + open + '</p>' : '') + '<p class="note">' + t('Dit was de laatste les van dit pad.') + '</p></div>';
+export function nextUpNote(next: { title: string; slug?: string; art?: string; href?: string } | undefined, open = '', end = t('Dit was de laatste les van dit pad.')): string {
+  if (!next) return '<div class="card stack next-up">' + (open ? '<p>' + open + '</p>' : '') + '<p class="note">' + end + '</p></div>';
   const art = next.art ?? (next.slug ? lessonThumb(next.slug) : '');
   const inner = (art || '<span class="next-up-ic">' + icon('next') + '</span>') + '<span class="next-up-text"><small>' + t('Volgende les') + '</small><b>' + next.title + '</b></span>' + (next.href ? '<span class="next-up-go" aria-hidden="true">' + icon('next') + '</span>' : '');
   return (open ? '<p class="note">' + open + '</p>' : '') + (next.href ? '<a class="card next-up is-next" href="' + next.href + '">' + inner + '</a>' : '<div class="card next-up is-next">' + inner + '</div>');

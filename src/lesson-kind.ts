@@ -105,10 +105,11 @@ const tool = (name: string, label: string, attrs: string): string =>
  * zoeken (begrippen in de les, en lessen, theorie en onderdelen), en dan deze stap delen, taal en je account, zoals in de kop.
  * Het hoofdmenu is in een les weg. Onder 600 px breed staan delen, taal en account achter een Meer-knopje (⋯), zodat de rij op 320 px past (keuzes Rene, 14 dec 2026).
  */
-export function lessonTop(home: string, title: string, bar: string, level = ''): string {
+export function lessonTop(home: string, title: string, bar: string, level = '', tip = ''): string {
   const more = t('Meer knoppen'), other = lang === 'nl' ? 'English' : 'Nederlands';
+  /* Met tip is de titel aan te tikken en zie je waar de les staat (pad › hoofdstuk), ook midden in de les. */
   return '<div class="lestop"><div class="lestop-row"><a class="les-close" href="' + home + '" aria-label="' + t('Sluit de les') + '" title="' + t('Sluit de les') + '">' + icon('x') + '</a>' +
-    '<span class="les-title">' + title + '</span><div class="les-tools" role="toolbar" aria-label="' + t('Hulp bij de les') + '">' + level + displaySwitch() +
+    (tip ? '<button type="button" class="les-title"' + tip + '>' + title + '</button>' : '<span class="les-title">' + title + '</span>') + '<div class="les-tools" role="toolbar" aria-label="' + t('Hulp bij de les') + '">' + level + displaySwitch() +
     tool('question', t('Vraag het Sam'), 'data-lesson-help aria-haspopup="dialog" aria-controls="buddy"') +
     speakSwitch() +
     tool('search', t('Zoeken'), 'data-lesson-terms aria-haspopup="dialog"') +
@@ -158,6 +159,8 @@ export function lessonOverview(groups: PhaseGroup[], detail: Partial<Record<Less
 /** Eén voorblad voor bouw-, programmeer- en kijklessen. Alleen lesinhoud verschilt. */
 export function lessonCover(o: {
   title: string; goal: string; learn: string; pills: string; media: string;
+  /** Het kruimelpad pad › hoofdstuk (src/les-plek.ts), boven de titel. */
+  plek?: string;
   start: string; pace: string; groups: PhaseGroup[]; href: (n: number) => string;
   technical?: string; options?: string; extra?: string; facts?: string; description?: string[];
   detail?: Partial<Record<LessonKind, string>>; showSteps?: boolean;
@@ -165,7 +168,7 @@ export function lessonCover(o: {
   /* Duur, moeilijkheid en hoe de les gaat staan samen op één rij knopjes. */
   const parts = lessonOverview(o.groups, o.detail, o.showSteps);
   const facts = o.facts ? o.facts.replace(/<\/ul>$/, parts + '</ul>') : '<ul class="badges cover-facts">' + parts + '</ul>';
-  return '<div class="les-cover"><div class="cover-intro stack"><div class="row pills">' + o.pills + '</div>' +
+  return '<div class="les-cover"><div class="cover-intro stack">' + (o.plek ?? '') + (o.pills ? '<div class="row pills">' + o.pills + '</div>' : '') +
     '<h1>' + o.title + '</h1>' + facts + (o.technical ?? '') + '<p class="lead">' + o.goal + '</p>' +
     '<p class="learn-line"><b>' + t('Dit leer je: ') + '</b>' + o.learn + '</p></div>' +
     '<div class="cover-media">' + o.media + '</div>' +

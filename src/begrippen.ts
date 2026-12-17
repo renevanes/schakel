@@ -13,6 +13,7 @@ import type { Lesson } from './content/types';
 import { lang, t } from './i18n';
 import { icon } from './icons';
 import { alsUitstap, anderPad } from './uitstapjes';
+import { kruimelTekst, thuisVan } from './les-plek';
 import { artThumb, termArt, termSvg } from './term-art';
 import { buildThumb, codeThumb, kijkThumb } from './item-art';
 import { LEVELS, levelBars } from './levels';
@@ -29,18 +30,18 @@ let spotCache: TermSpots | null = null;
 const spots = (): TermSpots => (spotCache ??= termSpots(C, modules(), lang, map()));
 const esc = (s: string): string => s.replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]!);
 
-/** Het nummer van een les zoals het op het voorblad staat. */
-const lessonNo = (L: Lesson): number => C.lessons.indexOf(L) + 1;
-const lessonLink = (L: Lesson, cls = 'term-les'): string => '<a class="' + cls + '" href="#les-' + L.id + '"><span class="pill">' + t('Les ') + lessonNo(L) + '</span> ' + L.title + '</a>';
+/** Waar een les staat, zoals boven de titel van de les: pad › hoofdstuk. */
+const plekVan = (slug: string): string => { const th = thuisVan(C, slug); return th ? kruimelTekst(th) : ''; };
+const lessonLink = (L: Lesson, cls = 'term-les'): string => '<a class="' + cls + '" href="#les-' + L.id + '">' + icon('wrench') + L.title + '</a>';
 /** Het labeltje Met vakwoorden of Technisch: hetzelfde trapje als het niveauknopje in de les. */
 const levelTag = (S: TermSpot): string => (S.level ? '<span class="term-lvl lvl-' + S.level + '">' + levelBars(S.level) + LEVELS.find((x) => x.key === S.level)!.short + '</span>' : '');
 /** Het plaatje van een les: dezelfde tekening als op de padpagina. */
 const spotThumb = (S: TermSpot): string => { const fb = pathIcon(S.icon ?? 'story'); return S.lesson ? buildThumb(S.lesson) : S.code ? codeThumb(S.code, fb) : kijkThumb(S.slug, fb); };
 /** Een les als rij: plaatje, lesnaam met hoofdstuk eronder, en rechts het niveaulabel. */
 const spotRow = (S: TermSpot, main = false): string => '<a class="term-row' + (main ? ' main' : '') + '" href="' + S.href + '">' + spotThumb(S) +
-  '<span class="term-row-text"><b>' + S.title + '</b><small>' + (S.lesson ? t('Les ') + lessonNo(S.lesson) + ' · ' : '') + (S.chapter ?? '') + '</small></span>' + levelTag(S) + '</a>';
+  '<span class="term-row-text"><b>' + S.title + '</b><small>' + (plekVan(S.slug) || S.chapter || '') + '</small></span>' + levelTag(S) + '</a>';
 /** Een les in een zin: alleen de naam, met het niveaulabel erachter. */
-const spotLink = (S: TermSpot): string => '<a class="term-les" href="' + S.href + '">' + (S.lesson ? '<span class="pill">' + t('Les ') + lessonNo(S.lesson) + '</span> ' : icon(S.code ? 'board' : 'eye')) + S.title + '</a>' + levelTag(S);
+const spotLink = (S: TermSpot): string => '<a class="term-les" href="' + S.href + '">' + icon(S.lesson ? 'wrench' : S.code ? 'board' : 'eye') + S.title + '</a>' + levelTag(S);
 /** Het beeld op een begriptegel: de tekening van het begrip, anders het icoon van het hoofdstuk waar je het leert. */
 function tileArt(id: string): string {
   const svg = termSvg(id);
@@ -165,7 +166,7 @@ export function renderSearch(): void {
       if (!list.length) return '';
       const show = open.has(kind) ? list : list.slice(0, PER_GROUP);
       return '<section class="card stack search-group"><h2>' + name() + ' <span class="pill">' + list.length + '</span></h2>' +
-        show.map((h) => '<a class="hit" href="' + h.href + '"><b>' + (h.kind === 'les' ? t('Les ') + lessonNo(C.lessons.find((l) => l.slug === h.key)!) + ' · ' : '') + h.title + '</b>' + (h.sub ? '<small>' + h.sub + '</small>' : '') + '<span>' + esc(snippet(h.kind === 'begrip' ? C.glossary[h.key].s : h.body, q)) + '</span></a>').join('') +
+        show.map((h) => '<a class="hit" href="' + h.href + '"><b>' + h.title + '</b>' + (h.kind === 'les' && plekVan(h.key) ? '<small>' + plekVan(h.key) + '</small>' : h.sub ? '<small>' + h.sub + '</small>' : '') + '<span>' + esc(snippet(h.kind === 'begrip' ? C.glossary[h.key].s : h.body, q)) + '</span></a>').join('') +
         (list.length > show.length ? '<button class="link" type="button" data-all="' + kind + '">' + t('Toon alle ') + list.length + '</button>' : '') + '</section>';
     }).join('');
   };
@@ -186,7 +187,7 @@ const kidLabel = (id: string): string => (VAKTERMEN[id] ? t('In gewone woorden: 
 /** Waar een begrip wordt uitgelegd. Staat die les in een ander pad, dan is het een uitstapje met de weg terug naar je les. */
 function homeRow(home: TermSpot): string {
   const other = anderPad(home.slug);
-  return other ? '<p class="note">' + t('Dieper in ') + other.title + ':</p>' + alsUitstap(spotRow(home), home.slug) : '<p class="note">' + t('Uitgelegd in deze les:') + '</p>' + spotRow(home);
+  return other ? '<p class="note">' + t('Dieper in ') + other.title + ':</p>' + alsUitstap(spotRow(home)) : '<p class="note">' + t('Uitgelegd in deze les:') + '</p>' + spotRow(home);
 }
 /** Vult het uitlegvel voor een begrip: uitleg, waar je het leerde, verwante begrippen en de weg naar het hele verhaal. */
 export function termSheet(id: string): string {
@@ -269,7 +270,7 @@ export function priorKnowledge(L: Lesson): string {
   if (!list.length) return '';
   /* Ingeklapt tot één regel met de namen; openklappen geeft de kaartjes om aan te tikken. */
   return '<details class="prior cover-fold"><summary>' + icon('book') + '<span><b>' + t('Dit ken je al') + '</b><small>' + list.map(({ term }) => C.glossary[term].t).join(', ') + '</small></span></summary><div class="row chips">' +
-    list.map(({ term, lesson }) => '<button class="pill term-chip" type="button" data-term="' + term + '">' + C.glossary[term].t + ' <small>' + (chipById(term) ? chipShort(chipById(term)!.type) + ' · ' : '') + t('les ') + lessonNo(lesson) + '</small></button>').join('') +
+    list.map(({ term, lesson }) => '<button class="pill term-chip" type="button" data-term="' + term + '">' + C.glossary[term].t + ' <small>' + (chipById(term) ? chipShort(chipById(term)!.type) + ' · ' : '') + lesson.title + '</small></button>').join('') +
     '</div></details>';
 }
 

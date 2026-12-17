@@ -13,6 +13,7 @@ import type { PcLesson, Words } from './content/pc-lessen';
 import { AI_CHAPTER_ID, AI_FIRST, AI_TECH_CHAPTER_ID, APP_CHAPTER_ID, DIEP_CHAPTER_ID, GESCHIEDENIS_CHAPTER_ID, IDEEEN_CHAPTER_ID, KIJK_DATA, NET_CHAPTER_ID, PAD_VERHAAL_IDS as PV, PCB_CHAPTER_ID, PC_CHAPTER_ID, REKEN_CHAPTER_ID, SOFTWARE_CHAPTER_ID, SOFT_CHAPTER_ID, AIP_CHAPTER_ID, SDATA_CHAPTER_ID, TOEKOMST_CHAPTER_ID, VAK_CHAPTER_ID, VERHAAL_CHAPTER_ID } from './content/kijk-index.gen';
 import { KIJK_LOAD } from './content/kijk-index';
 import { lang, t } from './i18n';
+import { lessonHref, readLessonAddress } from './lesson-links';
 import { LEER_ROUTES, MATEN, routeOf, type LeerRoute, type Maat } from './content/leerroutes';
 
 export type PathKey = 'computer' | 'programmeren' | 'robots' | 'sensoren' | 'pico' | 'esp32' | 'ai' | 'samenstellen' | 'netwerk' | 'apparaten';
@@ -244,12 +245,10 @@ export function pathProgress(c: Content, s: ProgressStore, p: PathDef): PathProg
 }
 
 /**
- * Het nummer van een les in zijn pad, voor het voorblad en de padpagina: Les x van y.
+ * Het nummer van een les in zijn pad, voor de padpagina: Les x van y.
  * De hoofdroute telt door van het eerste tot het laatste hoofdstuk; een extra route telt apart, per hoofdstuk.
  */
 export function lessonNumber(c: Content, slug: string): { n: number; of: number; path: PathDef } | undefined {
-  const r = activeRoute(c, slug);
-  if (r) { const home = homeOf(c, slug); if (home) return { n: r.list.findIndex((x) => x.slug === slug) + 1, of: r.list.length, path: home.path }; }
   for (const p of PATHS) {
     const items = pathItems(c, p), item = items.find((x) => x.slug === slug);
     if (!item) continue;
@@ -260,12 +259,6 @@ export function lessonNumber(c: Content, slug: string): { n: number; of: number;
 }
 /** De les die in het pad na deze komt: op de hoofdroute de volgende van de hoofdroute, in een extra route de volgende van dat hoofdstuk. */
 export function nextInPath(c: Content, slug: string): PathItem | undefined {
-  /* In een route volgt de volgende les de route; na de laatste les ga je terug naar de routepagina. */
-  const r = activeRoute(c, slug);
-  if (r) {
-    const after = r.list[r.list.findIndex((x) => x.slug === slug) + 1];
-    return after ?? { slug: '', title: t('Terug naar de route ') + rw(r.route.title), goal: '', href: '#route-' + r.route.key, chapter: { key: r.route.key, title: rw(r.route.title), sub: '', icon: r.route.icon } };
-  }
   for (const p of PATHS) {
     const items = pathItems(c, p), item = items.find((x) => x.slug === slug);
     if (!item) continue;
@@ -274,13 +267,37 @@ export function nextInPath(c: Content, slug: string): PathItem | undefined {
   }
   return undefined;
 }
-const numberCache = new Map<string, string>();
-/** Het label Les x van y, één keer uitgerekend per les. */
-export function lessonLabel(c: Content, slug: string, fallback: string): string {
-  const key = (routeContext()?.key ?? '') + '|' + (routeContext()?.maat ?? '') + '|' + slug;
-  let s = numberCache.get(key);
-  if (s === undefined) { const x = lessonNumber(c, slug); s = x ? t('Les ') + x.n + t(' van ') + x.of : fallback; numberCache.set(key, s); }
-  return s;
+
+/** Een hoofdstuk zoals de padpagina het toont: hoofdroute of extra route. Een hoofdstuk met delen (Hoe AI werkt) wordt een hoofdstuk per deel. */
+export type PathTab = { id: string; icon: string; title: string; sub: string; list: PathItem[]; soon?: string[]; group?: 'extra' | 'oefen' };
+const tabCache = new WeakMap<Content, Map<string, PathTab[]>>();
+export function pathTabs(c: Content, p: PathDef): PathTab[] {
+  const cache = tabCache.get(c) ?? new Map<string, PathTab[]>();
+  tabCache.set(c, cache);
+  const hit = cache.get(p.key);
+  if (hit) return hit;
+  const items = pathItems(c, p);
+  const tabs: PathTab[] = p.code ? [...new Map(items.map((i) => [i.chapter.key, i.chapter])).values()].map((ch) => ({ id: ch.key, icon: ch.icon, title: ch.title, sub: ch.sub, list: items.filter((i) => i.chapter.key === ch.key) }))
+    : p.chapters.map((id) => c.chapters.find((x) => x.id === id)!).flatMap((ch): PathTab[] => {
+      const ls = items.filter((l) => l.chapter.key === String(ch.id)), group = p.extra?.includes(ch.id) ? 'extra' as const : undefined, sub = ch.sub.replace(/^Extra route: /i, '');
+      const kijk = KIJK.find((k) => k.id === ch.id);
+      if (!kijk?.parts) return [{ id: String(ch.id), icon: ch.icon, title: ch.title, sub, list: ls, soon: ch.soon, group }];
+      const groups = kijk.parts.map(() => [] as PathItem[]);
+      let cur = 0;
+      ls.forEach((l) => { const f = kijk.parts!.findIndex((x) => x.first === l.slug); if (f >= 0) cur = f; groups[cur].push(l); });
+      let k = 0;
+      return kijk.parts.map((x, n) => ({ id: ch.id + '-' + (x.nr ?? ++k), icon: ch.icon, title: w(x.title), sub: w(x.sub), list: groups[n], group }));
+    });
+  cache.set(p.key, tabs);
+  return tabs;
+}
+/** Het hoofdstuk waar een les thuishoort, met zijn scherm (#pad-<pad>/<hoofdstuk>) en het nummer van de les in dat hoofdstuk. */
+export function chapterOf(c: Content, slug: string): { path: PathDef; tab: PathTab; n: number; of: number; href: string } | undefined {
+  const home = homeOf(c, slug);
+  if (!home) return undefined;
+  const tab = pathTabs(c, home.path).find((x) => x.list.some((l) => l.slug === slug));
+  if (!tab) return undefined;
+  return { path: home.path, tab, n: tab.list.findIndex((l) => l.slug === slug) + 1, of: tab.list.length, href: '#pad-' + home.path.key + '/' + tab.id };
 }
 
 /** Het pad waar je nu mee bezig bent: waar je het laatst een les opende, anders het eerste pad met lessen. */
@@ -294,14 +311,12 @@ export function currentPath(c: Content, s: ProgressStore): PathDef {
 
 /* ================= Routes ================= */
 /**
- * Een route (plan invalshoeken, keuzes Rene 15 dec 2026) zet lessen uit alle paden op een rij. Je zit in een route zodra je
- * zijn pagina opent (#route-<key>); open je een pad, dan ben je er weer uit. Zolang je erin zit, volgen Les x van y,
- * Volgende les en Terug de route, maar alleen voor lessen die in de route staan. Voortgang hoort bij de les en telt overal.
+ * Een route (plan invalshoeken, keuzes Rene 15 dec 2026) zet lessen uit alle paden op een rij. Een les die je vanuit de route opent,
+ * heeft de route als ingang in zijn adres (?via=route-<key>, src/les-plek.ts). Voortgang hoort bij de les en telt overal.
  */
 const rw = (x: readonly [string, string]): string => x[lang === 'en' ? 1 : 0];
 export const MAAT_NAMES: Record<Maat, string> = { kort: t('Kennismaken'), volledig: t('Volledig'), vak: t('Vak') };
-const ROUTE_KEY = 'schakel-route', MAAT_KEY = 'schakel-route-maat.';
-let memRoute: string | undefined;
+const MAAT_KEY = 'schakel-route-maat.';
 const memMaat: Record<string, Maat> = {};
 const read = (k: string): string | null => { try { return localStorage.getItem(k); } catch { return null; } };
 const write = (k: string, v: string | null): void => { try { if (v === null) localStorage.removeItem(k); else localStorage.setItem(k, v); } catch { /* geen opslag */ } };
@@ -311,11 +326,10 @@ export function routeMaat(key: string): Maat {
   return MATEN.includes(m as Maat) ? m as Maat : 'kort';
 }
 export function setRouteMaat(key: string, m: Maat): void { memMaat[key] = m; write(MAAT_KEY + key, m); }
-/** Je zit nu in deze route (of in geen enkele, met undefined). */
-export function enterRoute(key: string | undefined): void { memRoute = key ?? ''; write(ROUTE_KEY, key ?? null); }
-/** De route waar je in zit, met de gekozen maat. */
+/** De route waarlangs je de open les opende (?via=route-<key>), met de gekozen maat. */
 export function routeContext(): { key: string; maat: Maat } | undefined {
-  const key = memRoute ?? read(ROUTE_KEY) ?? '';
+  const via = typeof location === 'undefined' ? undefined : readLessonAddress(location.hash).via;
+  const key = via?.startsWith('route-') ? via.slice(6) : '';
   return key && routeOf(key) ? { key, maat: routeMaat(key) } : undefined;
 }
 
@@ -334,7 +348,7 @@ const rank = (m: Maat): number => MATEN.indexOf(m);
 export function routeItems(c: Content, r: LeerRoute, maat: Maat): RouteItem[] {
   return r.chapters.flatMap((ch) => ch.lessen.filter(([, m]) => rank(m) <= rank(maat)).flatMap(([slug, m]) => {
     const h = homeOf(c, slug);
-    return h ? [{ ...h.item, chapter: { key: ch.id, title: rw(ch.title), sub: rw(ch.sub), icon: r.icon }, home: h.path, maat: m }] : [];
+    return h ? [{ ...h.item, href: lessonHref(h.item.href.slice(1), undefined, undefined, 'route-' + r.key), chapter: { key: ch.id, title: rw(ch.title), sub: rw(ch.sub), icon: r.icon }, home: h.path, maat: m }] : [];
   }));
 }
 /** De route waar je in zit, als deze les erin staat. */
@@ -346,11 +360,6 @@ function activeRoute(c: Content, slug: string): { route: LeerRoute; list: RouteI
 }
 /** De lessen van de route waar je in zit, als deze les erin staat: voor de woorden die in de route nieuw zijn. */
 export const activeRouteSlugs = (c: Content, slug: string): string[] | undefined => activeRoute(c, slug)?.list.map((x) => x.slug);
-/** Waar de knop Terug in een les heen gaat: naar je route als de les erin staat, anders naar het pad. */
-export function lessonHome(c: Content, slug: string, fallback: string): string {
-  const ctx = routeContext();
-  return ctx && activeRoute(c, slug) ? '#route-' + ctx.key : fallback;
-}
 /** Hoe ver je bent in een route. */
 export function routeProgress(c: Content, s: ProgressStore, r: LeerRoute, maat: Maat): { total: number; done: number; next?: RouteItem; share: number; paths: number } {
   const list = routeItems(c, r, maat), done = list.filter((x) => s.done[x.slug]).length;
