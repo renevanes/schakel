@@ -431,10 +431,10 @@ export const PAD_PROGRAMMA: Record<string, PadProgramma> = {
       { titel: ['Je legt uit hoe wat je ziet een rij getallen wordt', 'You explain how what you see becomes a row of numbers'], hoofdstuk: '29-4', les: 'app-beeld-kleiner-maken' },
       { titel: ['Je legt uit hoe een uitzending als bewegend beeld op je scherm komt', 'You explain how a broadcast reaches your screen as a moving picture'], hoofdstuk: '29-5', les: 'app-van-uitzending-tot-stream' },
       { titel: ['Je legt uit waar je stroom vandaan komt en hoe het net in balans blijft', 'You explain where your electricity comes from and how the grid stays in balance'], hoofdstuk: '29-6', les: 'app-vraag-en-aanbod' },
-      { titel: ['Je legt uit hoe stroom beweging wordt, en beweging weer stroom', 'You explain how current becomes movement, and movement current again'], hoofdstuk: '29-7', les: 'app-stappenmotor-en-servo' },
+      { titel: ['Je legt uit hoe stroom beweging wordt, en beweging weer stroom', 'You explain how current becomes movement, and movement current again'], hoofdstuk: '29-7', les: 'app-de-elektrische-fiets-en-auto' },
       { titel: ['Je legt uit hoe apparaten in huis golven, magneten en standen gebruiken', 'You explain how appliances at home use waves, magnets and states'], hoofdstuk: '29-8', les: 'app-de-afstandsbediening' },
       { titel: ['Je legt uit hoe je telefoon weet waar hij is en hoe hij staat', 'You explain how your phone knows where it is and how it sits'], hoofdstuk: '29-9', les: 'app-kompas-en-bewegingsmeter' },
-      { titel: ['Je legt uit wat er in je telefoon zit en hoe een foto in je galerij komt', 'You explain what is inside your phone and how a photo gets into your gallery'], hoofdstuk: '29-10', les: 'app-van-foto-tot-galerij' },
+      { titel: ['Je legt uit wat er in je telefoon zit, hoe een foto in je galerij komt en hoe je ermee betaalt', 'You explain what is inside your phone, how a photo gets into your gallery and how you pay with it'], hoofdstuk: '29-10', les: 'app-betalen-met-pas-en-telefoon' },
       { titel: ['Je rekent met decibel, spectrum, filters, bandbreedte en de grens van Shannon', 'You calculate with decibels, spectrum, filters, bandwidth and Shannon’s limit'], hoofdstuk: '29-11', les: 'app-vak-beeld-in-blokjes' },
     ],
     vragen: {

@@ -28,6 +28,22 @@ function overflow(svg: string): string[] {
   return out;
 }
 
+/* Op een donker blokje (t-chip, t-code) is gewone tekst donker op donker; daar hoort t-chiptx of t-codetx bij.
+   Aanleiding: de labels van blok() in Hoe apparaten werken waren niet te lezen. */
+const DARK = ['t-chip', 't-code'], LIGHT = ['t-chiptx', 't-codetx', 't-hot', 't-one', 't-ok', 't-bad'];
+function unreadable(svg: string): string[] {
+  const out: string[] = [];
+  const rects: { x: number; y: number; w: number; h: number; dark: boolean }[] = [];
+  for (const m of svg.matchAll(/<rect x="([-\d.]+)" y="([-\d.]+)" width="([\d.]+)" height="([\d.]+)"[^>]*class="([^"]*)"|<text x="([-\d.]+)" y="([-\d.]+)" class="([^"]*)">([\s\S]*?)<\/text>/g)) {
+    if (m[1] !== undefined) { rects.push({ x: +m[1], y: +m[2], w: +m[3], h: +m[4], dark: m[5].split(/\s+/).some((c) => DARK.includes(c)) }); continue; }
+    const x = +m[6], y = +m[7] - 3, cls = m[8].split(/\s+/);
+    /* Het laatst getekende blokje onder de tekst bepaalt de achtergrond. */
+    const under = rects.filter((r) => x >= r.x && x <= r.x + r.w && y >= r.y && y <= r.y + r.h).pop();
+    if (under?.dark && !LIGHT.some((c) => cls.includes(c))) out.push(JSON.stringify(m[9].replace(/<[^>]+>/g, '')) + ' op een donker blokje');
+  }
+  return out;
+}
+
 async function allArt(): Promise<[string, string][]> {
   const { lessonArtKeys, lessonArt, makeArt } = await import('../src/lesson-art');
   const { termArtIds, termArt } = await import('../src/term-art');
@@ -56,11 +72,18 @@ describe('tekst in de tekeningen', () => {
       expect(items.length).toBeGreaterThan(500);
       const bad = items.flatMap(([k, svg]) => overflow(svg).map((o) => k + ' ' + o));
       expect(bad).toEqual([]);
+      expect(items.flatMap(([k, svg]) => unreadable(svg).map((o) => k + ' ' + o))).toEqual([]);
       vi.doUnmock('../src/i18n');
     });
   }
   it('vindt tekst die uit het plaatje loopt', () => {
     expect(overflow('<text x="10" y="60" class="t-tx t-small">De kat zat op de mat, want hij was moe.</text>')).toHaveLength(1);
     expect(overflow('<text x="20" y="40" class="t-tx">De kat zat op de mat,</text>')).toEqual([]);
+  });
+  it('vindt donkere tekst op een donker blokje', () => {
+    const blok = '<rect x="10" y="40" width="60" height="26" rx="4" class="t-chip"/>';
+    expect(unreadable(blok + '<text x="40" y="57" class="t-tx t-mid t-tiny">Accu</text>')).toHaveLength(1);
+    expect(unreadable(blok + '<text x="40" y="57" class="t-tx t-mid t-tiny t-chiptx">Accu</text>')).toEqual([]);
+    expect(unreadable(blok + '<rect x="20" y="44" width="40" height="18" class="t-paper"/><text x="40" y="57" class="t-tx">Accu</text>')).toEqual([]);
   });
 });

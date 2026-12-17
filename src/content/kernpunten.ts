@@ -216,6 +216,11 @@ export const KERNPUNTEN: Record<string, Point[]> = {
     ["Wisselstroom komt vanzelf uit een generator en is makkelijk om te zetten.", "Alternating current comes naturally from a generator and is easy to convert."],
     ["De aarde voert stroom veilig weg als er iets kapot is.", "The earth carries current away safely if something is broken."],
   ],
+  'app-veilig-met-stroom-thuis': [
+    ["Je lichaam remt stroom; 9 volt duwt er te weinig doorheen, 230 volt genoeg om je hart van slag te brengen.", "Your body brakes current; 9 volts pushes too little through, 230 volts enough to throw your heart out of rhythm."],
+    ["Een zekering schakelt uit bij te veel stroom, zodat de draden in de muur niet te heet worden.", "A fuse switches off at too much current, so the wires in the wall do not get too hot."],
+    ["De aardlekschakelaar schakelt uit als er stroom weglekt; de aarde voert stroom weg van een metalen kast.", "The residual current device switches off when current leaks away; the earth carries current away from a metal case."],
+  ],
   'app-transformator-en-oplader': [
     ["Een transformator heeft twee spoelen om één ijzeren kern.", "A transformer has two coils around one iron core."],
     ["De spanning volgt het aantal wikkelingen.", "The voltage follows the number of turns."],
@@ -266,6 +271,11 @@ export const KERNPUNTEN: Record<string, Point[]> = {
     ["Een servo meet zijn stand en draait tot die klopt.", "A servo measures its position and turns until it matches."],
     ["Meten en bijsturen heet terugkoppeling.", "Measuring and correcting is called feedback."],
   ],
+  'app-de-elektrische-fiets-en-auto': [
+    ["Een elektrische fiets of auto is een accu, een elektromotor en een regelaar die de stroom doseert.", "An e-bike or electric car is a battery, an electric motor and a controller that doses the current."],
+    ["Hoe ver je komt is de energie in de accu gedeeld door wat je per kilometer gebruikt.", "How far you get is the energy in the battery divided by what you use per kilometre."],
+    ["Bij remmen werkt de motor als dynamo en gaat er stroom terug de accu in.", "When braking the motor works as a dynamo and electricity goes back into the battery."],
+  ],
   'app-de-magnetron': [
     ["Radiogolven laten watermoleculen meedraaien, en dat schudden is warmte.", "Radio waves make water molecules turn along, and that shaking is heat."],
     ["Het draaiplateau schuift het eten langs warme en koude plekken.", "The turntable moves the food past hot and cold spots."],
@@ -315,6 +325,11 @@ export const KERNPUNTEN: Record<string, Point[]> = {
     ["De sensor telt licht per puntje, achter een kleurfiltertje.", "The sensor counts light per dot, behind a colour filter."],
     ["De chip voegt foto’s samen tegen ruis en maakt ze kleiner.", "The chip merges photos against noise and makes them smaller."],
     ["De cloud is de computer van iemand anders, ver weg.", "The cloud is someone else’s computer, far away."],
+  ],
+  'app-betalen-met-pas-en-telefoon': [
+    ["Een pas heeft geen batterij: het magneetveld van de lezer geeft de chip stroom via een spoel.", "A card has no battery: the reader’s magnetic field gives the chip current through a coil."],
+    ["Het veld wordt snel zwakker, daarom werkt het alleen op een paar centimeter.", "The field gets weaker quickly, which is why it only works within a few centimetres."],
+    ["De chip rekent met een geheime sleutel elke keer een nieuwe code uit, dus een kopie werkt niet.", "The chip works out a new code every time with a secret key, so a copy does not work."],
   ],
   'net-hoe-een-website-werkt': [
     ["Een website staat op een server die op vragen wacht.", "A website lives on a server that waits for questions."],

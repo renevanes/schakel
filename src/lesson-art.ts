@@ -1144,7 +1144,7 @@ const SEC_VAK: Record<string, Art[]> = {
       '<rect x="20" y="30" width="60" height="60" rx="4" class="chip"/>' + tx(50, 64, 'chip', 'mid small chiptx') + '<path d="M50 30V12H120M50 90V108" class="w"/><rect x="120" y="6" width="30" height="12" rx="2" class="part"/>' +
       '<rect x="100" y="40" width="130" height="64" rx="4" class="screen"/><path d="M106 80h10l4-20 6 30 5-24 6 18h8l4-26 6 34 5-22 8 14h40" class="sig"/>'],
     [['Uit het tussengeheugen komt iets sneller dan van ver weg.', 'From the in-between memory something comes faster than from far away.'],
-      '<rect x="20" y="40" width="50" height="40" rx="4" class="chip"/>' + tx(45, 64, 'cpu', 'mid small chiptx') + '<rect x="90" y="44" width="40" height="32" rx="3" class="code"/>' + tx(110, 64, 'cache', 'mid tiny') + '<rect x="170" y="30" width="56" height="60" rx="3" class="part"/>' + tx(198, 64, L('geheugen', 'memory'), 'mid tiny') +
+      '<rect x="20" y="40" width="50" height="40" rx="4" class="chip"/>' + tx(45, 64, 'cpu', 'mid small chiptx') + '<rect x="90" y="44" width="40" height="32" rx="3" class="code"/>' + tx(110, 64, 'cache', 'mid tiny codetx') + '<rect x="170" y="30" width="56" height="60" rx="3" class="part"/>' + tx(198, 64, L('geheugen', 'memory'), 'mid tiny') +
       '<path d="M70 60H90" class="arrow"/><path d="M130 60H170" class="arrow dash"/>' + tx(80, 100, '1 ns', 'mid tiny') + tx(150, 100, '100 ns', 'mid tiny')],
     [['Kijk altijd alle cijfers na: dan duurt elke poging even lang.', 'Always check all digits: then every try takes the same time.'],
       [0, 1, 2, 3, 4, 5, 6, 7, 8, 9].map((d) => staaf(16 + d * 21, 60) + tx(23 + d * 21, 114, String(d), 'mid small')).join('') + tx(120, 18, L('overal even lang', 'the same everywhere'), 'mid small')],
