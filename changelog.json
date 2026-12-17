@@ -1,5 +1,13 @@
 [
   {
+    "version": "0.283",
+    "date": "2026-12-17",
+    "changes": [
+      "Elk hoofdstuk van een route heeft een eigen scherm met de leerdoelvraag, wat je aan het eind weet en alle lessen, net als bij de paden.",
+      "Komt ook voor in op het lesvoorblad opent nu meteen het juiste hoofdstuk van de route."
+    ]
+  },
+  {
     "version": "0.282",
     "date": "2026-12-17",
     "changes": [
