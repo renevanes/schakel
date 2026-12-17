@@ -81,8 +81,8 @@ export function renderHome(): void {
       <ul class="facts">${[t('Gratis'), t('Zonder account'), t('Ook offline')].map((x) => '<li>' + btnIcon('check') + x + '</li>').join('')}</ul>
     </section>` +
     '<section class="stack" id="paden" tabindex="-1"><h2 class="sec-title">' + t('Kies je pad') + '</h2><p class="sec-lead">' + t('Volg één onderwerp vanaf het begin. Elke les bouwt voort op wat je al weet.') + '</p>' +
-      pathGroups('h3') + '</section>' +
-    routeSection('h2', true) +
+      pathGroups('h3', 'start') + '</section>' +
+    routeSection('h2', 'start') +
     '<section class="stack how2"><h2 class="sec-title">' + t('Zo werkt het') + '</h2><div class="how2-demo"><ol class="how2-steps">' +
       ([['question', t('Kies je startpunt'), t('Begin met één vraag of volg een heel pad. Bij elke les zie je hoeveel tijd je nodig hebt.')],
         ['screen', t('Probeer het op je scherm'), t('Verander iets en kijk wat er gebeurt. Vraag gerust om uitleg in gewone woorden of met vakwoorden.')],
@@ -95,7 +95,7 @@ export function renderHome(): void {
         <figcaption><button type="button" class="btn" id="lamp-switch" aria-pressed="false">${btnIcon('power')}${t('Druk op de knop')}</button>
           <span id="lamp-result" aria-live="polite"></span></figcaption>
       </figure></div></section>` +
-    monthCard() +
+    monthCard('start') +
     '<section class="grid2">' +
       '<div class="card stack"><h2>' + btnIcon('user') + t('Voor ouders en leraren') + '</h2><ul class="plain ticks"><li>' + t('Je kind kan als gast beginnen. Voortgang blijft op dit toestel.') + '</li><li>' + t('Met een groep volg je samen de voortgang, zonder accounts.') + '</li><li>' + t('Per kerndoel digitale geletterdheid zie je welk pad erbij past.') + '</li></ul>' +
         '<div class="row"><a class="btn" href="#groep">' + btnIcon('user') + t('Start een groep') + '</a><a class="btn" href="#lesdoelen">' + btnIcon('check') + t('Lesdoelen') + '</a><a class="btn" href="#over">' + btnIcon('info') + t('Over Schakel') + '</a></div></div>' +
@@ -185,15 +185,15 @@ export function renderQuestion(key: string): void {
 
 /** De twee hoofdroutes (keuze Rene, 13 dec 2026): Computer bouwen en het AI-pad staan groot bovenaan, de andere paden eronder. */
 export const MAIN_ROUTES: string[] = ['computer', 'ai'];
-function pathGroups(h: 'h2' | 'h3'): string {
-  return '<ul class="path-cards main-routes">' + PATHS.filter((p) => MAIN_ROUTES.includes(p.key)).map((p) => pathCard(p)).join('') + '</ul>' +
+function pathGroups(h: 'h2' | 'h3', page: 'start' | 'leren'): string {
+  return '<ul class="path-cards main-routes">' + PATHS.filter((p) => MAIN_ROUTES.includes(p.key)).map((p) => pathCard(p, page)).join('') + '</ul>' +
     '<' + h + ' class="more-title">' + t('Meer paden') + '</' + h + '>' +
-    '<ul class="path-cards more-paths">' + PATHS.filter((p) => !MAIN_ROUTES.includes(p.key)).map((p) => pathCard(p)).join('') + '</ul>';
+    '<ul class="path-cards more-paths">' + PATHS.filter((p) => !MAIN_ROUTES.includes(p.key)).map((p) => pathCard(p, page)).join('') + '</ul>';
 }
 
-/** Een pad als kaart met plaatje: op Start en op de pagina Lessen dezelfde kaart, zodat je hem herkent. */
-export function pathCard(p: PathDef): string {
-  const pr = pathProgress(C, store, p), started = pr.done + pr.started > 0;
+/** Op Start zie je de inhoud van het pad. Bij Lessen zie je ook je eigen voortgang. */
+export function pathCard(p: PathDef, page: 'start' | 'leren'): string {
+  const pr = pathProgress(C, store, p), started = page === 'leren' && pr.done + pr.started > 0;
   return '<li><a href="#pad-' + p.key + '" class="path-card pad-' + p.key + '"><span class="path-card-art">' + pathArt(p.key) + (MAIN_ROUTES.includes(p.key) ? '<span class="pill tip">' + t('Hoofdroute') + '</span>' : '') + '</span>' +
     '<span class="path-card-body"><b>' + p.title + '</b><small>' + p.sub + '</small>' +
     '<span class="path-card-meta">' + (started ? ring(pr.share, progressLine(pr), p.key) + '<span>' + progressLine(pr) + '</span>' : '<span>' + pr.total + t(' lessen') + ' · ' + (p.code ? t('met blokken en Python') : p.key === 'computer' ? t('met prikbord en lampjes') : t('met proefjes op het scherm')) + '</span>') + '</span></span>' +
@@ -224,8 +224,8 @@ export function renderLearn(): void {
     '<a class="level-row" href="#niveau">' + btnIcon(LEVELS.find((x) => x.key === levelOf(store.level))!.icon) + '<span>' + t('Uitleg: ') + '<b>' + levelName(levelOf(store.level)) + '</b> · ' + t('wissel in elke les') + '</span><span class="level-change">' + t('Wijzig') + '</span></a>' +
     '<section class="card stack path-now pad-' + now.key + '"><p class="kicker">' + t('Je pad nu') + '</p><div class="path-head">' + ring(np.share, progressLine(np), now.key) + '<span><b>' + now.title + '</b><small>' + progressLine(np) + '</small></span></div>' +
     nextUp(next.title) + '<div class="row">' + goOn(next.href, np.done || np.started ? t('Ga verder') : t('Begin')) + '<a class="btn" href="#pad-' + now.key + '">' + btnIcon('list') + t('Alle lessen') + '</a></div></section>' +
-    reviewCard() + routeSection('h2') + '<section class="stack"><h2>' + t('Alle paden') + '</h2>' + pathGroups('h3') + '</section>' +
-    monthCard() +
+    reviewCard() + routeSection('h2', 'leren') + '<section class="stack"><h2>' + t('Alle paden') + '</h2>' + pathGroups('h3', 'leren') + '</section>' +
+    monthCard('leren') +
     '<section class="stack"><h2>' + t('Oefenen en proberen') + '</h2><ul class="tiles">' +
     '<li><a href="#herhalen">' + uiIcon('leren') + '<span><b>' + t('Herhalen') + '</b><small>' + t('Elke dag vijf vragen uit lessen die je deed') + ' · ' + dailyGoal() + '</small></span></a></li>' +
     '<li><a href="#puzzel">' + uiIcon('begrippen') + '<span><b>' + t('Puzzel van de dag') + '</b><small>' + (solvedToday() ? t('Vandaag opgelost. Morgen staat er een nieuwe klaar.') : t('Een korte denkpuzzel met poortwachters, elke dag een nieuwe')) + '</small></span></a></li>' +

@@ -60,7 +60,38 @@ async function bekijk(context, hash, breed) {
   await page.close();
 }
 
+// Vergelijk Start met en zonder voortgang in een apart, tijdelijk browserprofiel.
+async function bekijkVoortgang(browser) {
+  const page = await browser.newPage({ locale: 'nl-NL', viewport: { width: 390, height: 800 }, serviceWorkers: 'block' });
+  try {
+    await page.goto(BASIS + '#start');
+    await page.waitForSelector('.month-card');
+    const kaarten = () => page.locator('#paden, #routes, .month-card').allTextContents();
+    const zonder = await kaarten();
+    await page.evaluate(() => {
+      const les = 'net-wachtwoorden', maand = document.querySelector('.month-card a').hash.slice(1);
+      const done = { [les]: true, [maand]: true };
+      const started = { [les]: Date.now() - 3 * 86400000 };
+      localStorage.setItem('schakel.v4', JSON.stringify({ done, started }));
+    });
+    await page.reload();
+    await page.waitForSelector('.month-card');
+    if (JSON.stringify(zonder) !== JSON.stringify(await kaarten()) ||
+        await page.locator('main :is(.ring, .welcome, .review-now, .path-now)').count()) {
+      fouten.push('Start toont persoonlijke voortgang of herhaalvragen.');
+    }
+    await page.locator('.tabs [data-tab="leren"]').click();
+    await page.waitForSelector('.path-now');
+    for (const selector of ['.review-now', '.path-card .ring', '.route-cards .ring', '.month-card .ok']) {
+      if (!await page.locator(selector).count()) fouten.push('Persoonlijke informatie ontbreekt bij Lessen (' + selector + ').');
+    }
+  } catch (e) {
+    fouten.push('Voortgang op Start en Lessen kon niet worden gecontroleerd. ' + String(e).split('\n')[0]);
+  } finally { await page.close(); }
+}
+
 const browser = await chromium.launch();
+await bekijkVoortgang(browser);
 for (const locale of ['nl-NL', 'en-US']) {
   const context = await browser.newContext({ locale, serviceWorkers: 'block' });
   for (const breed of [320, 390, 820, 1366]) for (const hash of vast) await bekijk(context, hash, breed);

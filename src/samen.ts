@@ -20,11 +20,11 @@ const MONTHS = (): string[] => lang === 'en'
 const kind = (c: ChallengeDef): string => (c.world ? t('Robotauto') : t('Bordje'));
 const done = (c: ChallengeDef): boolean => !!store.done[challengeSlug(c)];
 
-/** Een kaart met de uitdaging van deze maand, voor op de pagina Lessen en Samen maken. */
-export function monthCard(): string {
-  const c = challengeOfMonth();
+/** Op Start nodigt de maandkaart iedereen uit. Het resultaat staat bij Lessen en Samen maken. */
+export function monthCard(page: 'start' | 'leren' | 'samen'): string {
+  const c = challengeOfMonth(), completed = page !== 'start' && done(c);
   return '<section class="card stack month-card"><p class="eyebrow">' + t('Uitdaging van ') + MONTHS()[c.month] + '</p><h2>' + w(c.title) + '</h2><p>' + w(c.goal) + '</p>' +
-    '<div class="row"><a class="btn primary" href="#uitdaging-' + c.key + '">' + icon('play') + (done(c) ? t('Nog een keer') : t('Doe mee')) + '</a><a class="btn" href="#samen">' + icon('list') + t('Samen maken') + '</a>' + (done(c) ? '<span class="pill ok">' + t('Gehaald') + '</span>' : '') + '</div></section>';
+    '<div class="row"><a class="btn primary" href="#uitdaging-' + c.key + '">' + icon('play') + (completed ? t('Nog een keer') : t('Doe mee')) + '</a><a class="btn" href="#samen">' + icon('list') + t('Samen maken') + '</a>' + (completed ? '<span class="pill ok">' + t('Gehaald') + '</span>' : '') + '</div></section>';
 }
 
 export function renderSamen(): void {
@@ -32,7 +32,7 @@ export function renderSamen(): void {
   const doneCount = CHALLENGES.filter(done).length;
   const link = (g: (typeof GALLERY)[number]) => g.world ? '#robot-deel-' + g.world + '-' + encodeProgram(g.program) : '#code-deel-' + encodeProgram(g.program);
   view.innerHTML = '<a class="back" href="#leren">' + t('← Lessen') + '</a><section class="stack"><h1>' + t('Samen maken') + '</h1><p class="lead">' + t('Doe mee met de uitdaging van de maand, probeer wat anderen maakten en deel je eigen programma. Je hebt geen account nodig: wat je deelt zit helemaal in de link.') + '</p></section>' +
-    monthCard() +
+    monthCard('samen') +
     '<a class="level-row" href="#groep">' + icon('list') + '<span><b>' + t('Leren in een groep') + '</b> · ' + t('voor een klas, club of gezin, zonder accounts') + '</span><span class="level-change">' + t('Open') + '</span></a>' +
     '<section class="stack"><h2>' + t('Alle uitdagingen') + '</h2><p class="note">' + doneCount + t(' van ') + CHALLENGES.length + t(' gehaald. Elke maand komt er één bij in de schijnwerpers, maar je kunt ze altijd allemaal doen.') + '</p><ul class="path">' +
     others.map((c) => '<li><a href="#uitdaging-' + c.key + '" class="' + (done(c) ? 'done' : '') + '"><span class="n">' + (done(c) ? '✓' : MONTHS()[c.month].slice(0, 3)) + '</span><span><b>' + w(c.title) + '</b><small>' + kind(c) + ' · ' + w(c.goal) + '</small></span></a></li>').join('') + '</ul></section>' +

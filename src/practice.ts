@@ -21,7 +21,7 @@ function pool(today: number): ReviewCard[] {
   ];
 }
 
-/** Ids van alle vragen in de herhaling, zonder ze op te bouwen (voor het blok op Start). */
+/** Ids van alle vragen in de herhaling, zonder ze op te bouwen voor de melding bij Lessen. */
 function poolIds(today: number): string[] {
   const ok = (slug: string) => ready(slug, store.done, store.started, today);
   return [
@@ -38,7 +38,7 @@ export function dailyGoal(): string {
   return t('Dagdoel') + ' · ' + count + '/' + ROUND + ' ' + t('vragen goed');
 }
 
-/** Het blok Herhalen op Start en bij Lessen: alleen als er vandaag iets te herhalen is. */
+/** Het blok Herhalen staat bij Lessen als er vandaag iets te herhalen is. */
 export function reviewCard(): string {
   const n = reviewToday();
   if (!n) return '';
