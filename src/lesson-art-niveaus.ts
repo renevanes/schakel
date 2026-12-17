@@ -1,8 +1,9 @@
 /**
- * Tekeningen bij de voorbeeldkaarten die lessen kregen toen ze op drie niveaus kwamen (Netwerk deel 1 tot 3).
+ * Tekeningen bij de voorbeeldkaarten die lessen kregen toen ze op drie niveaus kwamen (Netwerk deel 1 tot 3 en Pc samenstellen).
  * Ze komen achter de tekeningen die de les al had, net als de kaarten zelf.
  */
 import { tx } from './term-art';
+import { cpu, mobo, ram } from './lesson-art-pc-delen';
 import { lang } from './i18n';
 
 type Words = readonly [nl: string, en: string];
@@ -121,5 +122,52 @@ export const NIVEAU_ART: Record<string, Art[]> = {
       doc(16, 20, 4) + '<path d="M23 66h26" class="w hot"/>' + tx(36, 88, L('wit op wit', 'white on white'), 'mid tiny') +
       '<circle cx="120" cy="56" r="18" class="part"/>' + tx(120, 61, 'AI', 'mid small') + arrow(60, 50, 98, 54) +
       bubble(146, 22, 86, 28, L('doorsturen?', 'forward?'), 'ok') + tx(188, 80, L('eerst vragen', 'ask first'), 'mid tiny one')],
+  ],
+  /* ---------- Pc samenstellen ---------- */
+  'pcb-veilig-beginnen': [
+    [['De kast op een houten tafel, het moederbord op zijn doos en de schroefjes in een bakje.', 'The case on a wooden table, the motherboard on its box and the screws in a tray.'],
+      rect(6, 100, 228, 10, 'wood', 2) + rect(150, 18, 78, 82, 'case', 4) + rect(16, 70, 96, 30, 'cardboard', 3) + mobo(24, 40, 80, 30) +
+      rect(118, 86, 26, 14, 'tray', 4) + [0, 1].map((i) => '<circle cx="' + (126 + i * 10) + '" cy="93" r="2.5" class="iron"/>').join('') + tx(64, 32, L('op de doos', 'on the box'), 'mid tiny')],
+    [['Stekker eruit, en dan nog één keer op de aan-knop drukken.', 'Unplug it, then press the power button once more.'],
+      rect(8, 40, 18, 44, 'socket', 3) + '<rect x="62" y="56" width="20" height="14" rx="3" class="plug"/><path d="M82 63H140" class="w"/>' + arrow(58, 63, 34, 63) +
+      tx(44, 100, L('eruit', 'out'), 'mid tiny one') + rect(140, 14, 84, 96, 'case', 4) + '<circle cx="182" cy="34" r="7" class="hot"/>' + tx(182, 60, L('druk', 'press'), 'mid tiny codetx')],
+  ],
+  'pcb-processor-en-koeler': [
+    [['100 watt warmte gaat via koperen buisjes naar de vinnen, en de lucht neemt hem mee.', '100 watts of heat travels through copper tubes to the fins, and the air carries it away.'],
+      cpu(60, 92, 34) + '<path d="M48 74V26M72 74V26" class="copper"/>' + Array.from({ length: 7 }, (_, i) => rect(30, 22 + i * 7, 60, 3, 'fin', 1)).join('') +
+      arrow(100, 40, 130, 40) + arrow(100, 56, 130, 56) + tx(176, 44, '100 W', 'mid small one') + tx(176, 64, L('wordt warmte', 'becomes heat'), 'mid tiny') + tx(176, 92, L('rond 70 °C', 'around 70 °C'), 'mid tiny')],
+    [['Haal het doorzichtige folie onder de koeler weg voordat je hem vastzet.', 'Remove the clear film under the cooler before you fasten it.'],
+      rect(40, 30, 110, 50, 'fin', 4) + rect(52, 80, 86, 12, 'socket', 2) + '<path d="M52 92H138L150 104" class="w dash"/>' + tx(190, 100, L('folie eraf!', 'film off!'), 'mid small one') +
+      tx(95, 60, L('koeler', 'cooler'), 'mid tiny')],
+  ],
+  'pcb-geheugen-en-ssd': [
+    [['Twee latjes in twee kanalen geven het dubbele: 96 in plaats van 48 gigabyte per seconde.', 'Two sticks in two channels give double: 96 instead of 48 gigabytes per second.'],
+      hbar(16, 40, L('1 latje', '1 stick'), '48', 'weak') + hbar(50, 40, L('2 in A', '2 in A'), '48', 'weak') + hbar(84, 80, 'A2 + B2', '96', 'strong') + tx(200, 116, L('gigabyte per s', 'gigabytes per s'), 'mid tiny')],
+    [['Twee gelijke latjes van 16 maken samen 32 gigabyte, in twee kanalen.', 'Two identical sticks of 16 make 32 gigabytes together, in two channels.'],
+      ram(14, 30, 96, 4) + ram(130, 30, 96, 4) + tx(62, 76, '16 GB', 'mid small') + tx(178, 76, '16 GB', 'mid small') + tx(120, 76, '+', 'mid small') + tx(120, 106, '= 32 GB', 'mid small one')],
+  ],
+  'pcb-alles-in-de-kast': [
+    [['Vijf stappen in deze volgorde, en de videokaart komt als laatste.', 'Five steps in this order, and the graphics card goes in last.'],
+      [L('I/O-plaatje', 'I/O shield'), L('moederbord', 'motherboard'), L('voeding', 'power supply'), L('stekkers', 'plugs'), L('videokaart', 'graphics card')].map((s, i) =>
+        '<circle cx="' + (30 + i * 44) + '" cy="50" r="12" class="' + (i === 4 ? 'hot' : 'node') + '"/>' + tx(30 + i * 44, 54, String(i + 1), 'mid tiny') + tx(30 + i * 44, i % 2 ? 90 : 26, s, 'mid tiny') + (i < 4 ? arrow(43 + i * 44, 50, 61 + i * 44, 50) : '')).join('')],
+    [['Elk draadje gaat op twee pinnetjes. Bij een lampje telt welke kant plus is.', 'Every wire goes onto two pins. With a light it matters which side is plus.'],
+      [0, 1, 2, 3, 4].map((i) => '<circle cx="' + (60 + i * 22) + '" cy="50" r="4" class="iron"/><circle cx="' + (60 + i * 22) + '" cy="72" r="4" class="iron"/>').join('') +
+      '<path d="M60 46V20M82 46V20" class="w hot"/>' + tx(71, 14, L('lampje + −', 'light + −'), 'mid tiny one') + '<path d="M60 76V100M82 76V100" class="w"/>' + tx(71, 112, L('aan-knop', 'power'), 'mid tiny') +
+      tx(196, 64, L('handleiding', 'manual'), 'mid tiny')],
+  ],
+  'pcb-de-eerste-keer-aan': [
+    [['DRAM blijft branden: druk de latjes aan en probeer het opnieuw.', 'DRAM stays lit: press the sticks in and try again.'],
+      ['CPU', 'DRAM', 'VGA', 'BOOT'].map((s, i) => '<circle cx="' + (30 + i * 36) + '" cy="34" r="7" class="' + (i === 1 ? 'hot' : 'part') + '"/>' + tx(30 + i * 36, 60, s, 'mid tiny')).join('') +
+      arrow(66, 68, 66, 80) + ram(20, 84, 140, 6) + tx(204, 100, L('aandrukken', 'press in'), 'mid tiny one')],
+    [['Met het profiel aan draait het latje op 6000 in plaats van 4800.', 'With the profile on, the stick runs at 6000 instead of 4800.'],
+      hbar(26, 60, L('zonder profiel', 'no profile'), '4800', 'weak') + hbar(66, 76, L('met profiel', 'with profile'), '6000', 'strong') + tx(120, 108, L('38 tegen 48 gigabyte per s', '38 versus 48 gigabytes per s'), 'mid tiny')],
+  ],
+  'pcb-besturingssysteem-erop': [
+    [['De stick maak je op je oude laptop. Op de nieuwe pc kies je hem met F11.', 'You make the stick on your old laptop. On the new PC you choose it with F11.'],
+      device(36, 50, L('laptop', 'laptop')) + arrow(64, 50, 92, 50) + rect(96, 42, 34, 16, 'usb', 3) + tx(113, 76, 'stick', 'mid tiny') + arrow(134, 50, 162, 50) +
+      rect(166, 20, 52, 66, 'case', 4) + tx(192, 102, L('nieuwe pc', 'new PC'), 'mid tiny') + rect(178, 36, 28, 18, 'paper', 3) + tx(192, 49, 'F11', 'mid tiny')],
+    [['Geen wifi na het installeren? Met een netwerkkabel lukt het vaak meteen.', 'No wifi after installing? With a network cable it often works straight away.'],
+      rect(90, 30, 60, 70, 'case', 4) + '<path d="M60 40q-14-14-28 0M54 48q-8-8-16 0" class="w"/>' + tx(46, 68, '✗', 'mid small bad') + tx(46, 92, 'wifi', 'mid tiny') +
+      '<path d="M150 80H200V100" class="w"/>' + rect(192, 100, 16, 10, 'plug', 2) + tx(196, 60, '✓', 'mid small ok') + tx(196, 40, L('kabel', 'cable'), 'mid tiny')],
   ],
 };
