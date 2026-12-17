@@ -16,7 +16,9 @@ import { CHIP_PART, TERM_OF, ioRows, predictRows, stops, storyRows, type IoRow, 
 import { speakElement } from './speech';
 import { icon } from './icons';
 
-const kid = (kind: string): string => { const g = C.glossary[TERM_OF[kind] ?? '']; return g ? g.kid ?? g.t : kind; };
+/** Onderdelen zonder eigen begrip heten zoals op het proefbord. */
+const PLAIN = (): Record<string, string> => ({ buzzer: t('zoemer'), pot: t('draaiknop') });
+const kid = (kind: string): string => { const g = C.glossary[TERM_OF[kind] ?? '']; return g ? g.kid ?? g.t : PLAIN()[kind] ?? kind; };
 
 /** De stroomweg als rondje: plus, de onderdelen die de stroom passeert, en terug naar min. Een bewegende streep toont de stroom. */
 export function loopFigure(L: Lesson): string {

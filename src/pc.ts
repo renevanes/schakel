@@ -304,7 +304,11 @@ export function renderKijkLesson(set: KijkSet, slug: string): void {
     const k = kijkOf(slug)?.lessons.find((l) => l.slug === slug);
     return k ? { head: t('Maak het zelf'), goal: w(k.goal), href: '#' + k.slug, title: w(k.title) } : undefined;
   }).filter((b) => !!b);
-  const bouwCard = () => bouw.map((b) => '<div class="card stack pc-built"><b>' + icon('wrench') + b.head + '</b><p>' + b.goal + '</p>' + nameLinks([{ href: b.href, title: b.title }]) + '</div>').join('');
+  /* Meer bouwlessen samen in één kaart, met alleen hun namen: één ding per scherm. */
+  const bouwCard = () => [...new Set(bouw.map((b) => b.head))].map((head) => {
+    const own = bouw.filter((b) => b.head === head);
+    return '<div class="card stack pc-built"><b>' + icon('wrench') + head + '</b>' + (own.length === 1 ? '<p>' + own[0].goal + '</p>' : '') + nameLinks(own.map((b) => ({ href: b.href, title: b.title }))) + '</div>';
+  }).join('');
   const related = () => nameLinks(set.related?.(L) ?? []);
   const builtCard = () => built && L.built ? '<div class="card stack pc-built">' + '<b>' + icon('wrench') + t('Dit bouwde je al') + '</b><p>' + w(L.built.what) + '</p><a href="#les-' + built.id + '">' + built.title + '</a></div>' : '';
   const body = (s: Screen): string => {
