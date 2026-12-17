@@ -166,11 +166,12 @@ export const PAD_PROGRAMMA: Record<string, PadProgramma> = {
   },
   sensoren: {
     intro: [
-      'Slimme apparaten in huis meten iets en zetten dan zelf iets aan. In dit pad bouw je dat met een micro:bit en een paar losse onderdelen: een vochtmeter, een ventilator die aangaat als het warm is, een slagboom, een plant die zichzelf water geeft en een deuralarm met codeslot.',
-      'Smart devices at home measure something and then switch something on by themselves. In this path you build that with a micro:bit and a few loose parts: a moisture meter, a fan that switches on when it is warm, a barrier, a plant that waters itself and a door alarm with a code lock.',
+      'Slimme apparaten in huis meten iets en zetten dan zelf iets aan. In dit pad bouw je dat met een micro:bit en een paar losse onderdelen: een vochtmeter, een logger die een grafiek van de temperatuur maakt, een ventilator die aangaat als het warm is, een slagboom, een plant die zichzelf water geeft en een deuralarm met codeslot.',
+      'Smart devices at home measure something and then switch something on by themselves. In this path you build that with a micro:bit and a few loose parts: a moisture meter, a logger that makes a graph of the temperature, a fan that switches on when it is warm, a barrier, a plant that waters itself and a door alarm with a code lock.',
     ],
     kun: [
       ['Een sensor aansluiten en de meting lezen, zoals vocht, warmte en een deurcontact.', 'Connect a sensor and read the measurement, like moisture, warmth and a door contact.'],
+      ['Metingen een tijd lang bewaren, er een grafiek van maken en het gemiddelde uitrekenen; een uitschieter en een misleidende grafiek herkennen.', 'Keep measurements for a while, make a graph of them and work out the average; recognise an outlier and a misleading graph.'],
       ['Met een kleine stroom een grote stroom aanzetten, zoals een ventilator of pompje (schakelmodule met MOSFET).', 'Switch on a big current with a small one, like a fan or a pump (switch module with MOSFET).'],
       ['Een servo precies naar een stand laten draaien.', 'Make a servo turn to an exact position.'],
       ['Een grens kiezen, zoals 25 graden of droge grond, en daar een automatische regeling mee maken.', 'Choose a limit, like 25 degrees or dry soil, and make an automatic control with it.'],
@@ -187,6 +188,7 @@ export const PAD_PROGRAMMA: Record<string, PadProgramma> = {
     reis: [
       { titel: ['Je weet hoe een apparaat meet en zelf regelt', 'You know how a device measures and controls by itself'], hoofdstuk: '21', les: 'verhaal-sensoren-van-meting-tot-getal' },
       { titel: ['Een weerstation dat de hoogste temperatuur onthoudt', 'A weather station that remembers the highest temperature'], hoofdstuk: 'meten', les: 'hoogste-temperatuur' },
+      { titel: ['Een rustige grafiek van je metingen, en je weet hoe je een grafiek leest', 'A calm graph of your measurements, and you know how to read a graph'], hoofdstuk: 'data', les: 'vochtgrafiek' },
       { titel: ['Een ventilator en een slagboom die zelf schakelen', 'A fan and a barrier that switch by themselves'], hoofdstuk: 'schakelen', les: 'slagboom' },
       { titel: ['Een plant die zichzelf water geeft', 'A plant that waters itself'], hoofdstuk: 'plant', les: 'plantenwachter' },
       { titel: ['Een alarm en een codeslot', 'An alarm and a code lock'], hoofdstuk: 'alarm', les: 'codeslot' },
@@ -194,6 +196,7 @@ export const PAD_PROGRAMMA: Record<string, PadProgramma> = {
     vragen: {
       '21': ['Hoe meet een apparaat iets, en hoe houdt het iets zelf op de goede waarde?', 'How does a device measure something, and how does it keep something at the right value by itself?'],
       'meten': ['Hoe wordt vocht of warmte een getal dat een bordje kan lezen?', 'How does moisture or warmth become a number a board can read?'],
+      'data': ['Wat vertelt een rij metingen je, en hoe laat een grafiek de waarheid zien?', 'What does a row of measurements tell you, and how does a graph show the truth?'],
       'schakelen': ['Hoe zet een klein bordje een grote motor of ventilator aan?', 'How does a small board switch on a big motor or fan?'],
       'plant': ['Hoe houdt een apparaat iets vanzelf op de goede waarde?', 'How does a device keep something at the right level by itself?'],
       'alarm': ['Hoe merkt een apparaat dat er iets verandert, en hoe controleert het een code?', 'How does a device notice that something changes, and how does it check a code?'],

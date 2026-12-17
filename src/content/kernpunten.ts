@@ -1311,6 +1311,21 @@ export const KERNPUNTEN: Record<string, Point[]> = {
     ["Elke nieuwe meting vergelijk je met dat getal.", "You compare each new measurement with that number."],
     ["Is de meting hoger, dan wordt zij het nieuwe hoogste getal.", "If the measurement is higher, it becomes the new highest number."],
   ],
+  'data-grafiek-lezen': [
+    ["Een grafiek zet metingen door de tijd naast elkaar, zodat je ziet hoe iets verliep.", "A graph puts measurements side by side over time, so that you see how something went."],
+    ["Het gemiddelde is de som gedeeld door het aantal; een uitschieter trekt het mee.", "The average is the sum divided by the count; an outlier pulls it along."],
+    ["Kijk altijd waar de staande as begint: ingezoomd lijken kleine verschillen groot.", "Always look at where the vertical axis starts: zoomed in, small differences look big."],
+  ],
+  'temperatuurlogger': [
+    ["Loggen is metingen bewaren door de tijd heen, zodat je achteraf ziet hoe het ging.", "Logging is keeping measurements over time, so that afterwards you see how it went."],
+    ["Met de som en het aantal reken je het gemiddelde uit, zonder elke meting te bewaren.", "With the sum and the count you work out the average, without keeping every measurement."],
+    ["Het gemiddelde ligt altijd tussen de laagste en de hoogste meting.", "The average always lies between the lowest and the highest measurement."],
+  ],
+  'vochtgrafiek': [
+    ["Ruis is toevallig gewiebel: een sensor geeft nooit twee keer precies hetzelfde getal.", "Noise is random wobbling: a sensor never gives exactly the same number twice."],
+    ["Het gemiddelde van een paar metingen vlak na elkaar wiebelt minder dan één meting.", "The average of a few readings right after each other wobbles less than one reading."],
+    ["Hoe meer metingen je middelt, hoe rustiger de lijn, maar hoe later je een echte verandering ziet.", "The more readings you average, the calmer the line, but the later you see a real change."],
+  ],
   'ventilator': [
     ["Een aansluiting kan ook iets aanzetten: aan is ongeveer 3 volt, uit is 0 volt.", "A pin can also switch something on: on is about 3 volts, off is 0 volts."],
     ["Met een grens laat je het programma beslissen wanneer de ventilator draait.", "With a limit you let the program decide when the fan runs."],

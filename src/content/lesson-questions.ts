@@ -68,6 +68,12 @@ const programmaVragen: Readonly<Record<string, readonly BilingualQuestion[]>> = 
   'code-hoogste-temperatuur': [multi('maximum-bewaren', ['Je hoogste opgeslagen waarde is 24. Voor welke twee nieuwe metingen moet je de waarde vernieuwen?', 'Your highest saved value is 24. Which two new readings should replace it?'], [
     ['25', '25 graden', '25 degrees'], ['21', '21 graden', '21 degrees'], ['29', '29 graden', '29 degrees'], ['18', '18 graden', '18 degrees'],
   ], ['25', '29'], ['Vervang een maximum alleen door een grotere meting. In deze vraag vergelijk je elke meting apart met 24.', 'Replace a maximum only with a higher reading. In this question compare each reading with 24 separately.'])],
+  'code-temperatuurlogger': [single('gemiddelde-uitrekenen', ['De logger heeft som 84 en aantal 4. Welk getal laat A zien?', 'The logger has sum 84 and count 4. Which number does A show?'], [
+    ['21', '21 graden', '21 degrees'], ['84', '84 graden', '84 degrees'], ['88', '88 graden', '88 degrees'], ['4', '4 graden', '4 degrees'],
+  ], '21', ['A deelt de som door het aantal: 84 ÷ 4 = 21. Dat is het gemiddelde van de vier metingen.', 'A divides the sum by the count: 84 ÷ 4 = 21. That is the average of the four readings.'])],
+  'code-vochtgrafiek': [multi('ruis-middelen', ['Waarom wordt de lijn rustiger als je vier metingen middelt? Kies twee.', 'Why does the line get calmer when you average four readings? Choose two.'], [
+    ['cancel', 'Te hoge en te lage metingen heffen elkaar grotendeels op', 'Readings that are too high and too low mostly cancel out'], ['closer', 'Het gemiddelde ligt dichter bij het echte getal', 'The average is closer to the real number'], ['sensor', 'De sensor zelf wordt nauwkeuriger door vaker te meten', 'The sensor itself becomes more precise by measuring more often'], ['soil', 'De grond wordt door het meten gelijkmatiger nat', 'Measuring makes the soil more evenly wet'],
+  ], ['cancel', 'closer'], ['Ruis gaat toevallig omhoog en omlaag. Bij elkaar opgeteld vallen die stapjes grotendeels weg; de sensor en de grond veranderen niet.', 'Noise goes up and down by chance. Added together those steps mostly cancel out; the sensor and the soil do not change.'])],
   'code-ventilator': [single('boven-vijfentwintig', ['De regel is “warmer dan 25 graden”. Wat doet de ventilator bij 25 en daarna bij 26 graden?', 'The rule is “warmer than 25 degrees”. What does the fan do at 25 and then at 26 degrees?'], [
     ['off-on', 'Uit → aan', 'Off → on'], ['on-off', 'Aan → uit', 'On → off'], ['on-on', 'Aan → aan', 'On → on'], ['off-off', 'Uit → uit', 'Off → off'],
   ], 'off-on', ['Groter dan 25 is bij precies 25 nog niet waar. Bij 26 is het wel waar.', 'Greater than 25 is not true at exactly 25. At 26 it is true.'])],
@@ -273,6 +279,22 @@ export const werkingVragen: Readonly<Record<string, readonly BilingualQuestion[]
     single('te-hoog-beginnen', ['Wat gaat er mis als hoogste begint op 100?', 'What goes wrong if highest starts at 100?'], [
       ['never', 'Geen meting komt erboven, dus nooit een record', 'No reading goes above it, so never a record'], ['double', 'Het bordje rekent dan alle metingen dubbel', 'The board then counts every reading twice'], ['cold', 'De sensor meet vanaf dan alleen nog koude dagen', 'From then on the sensor only measures cold days'], ['same', 'Er gebeurt niets anders dan bij -50', 'Nothing different happens than with -50'],
     ], 'never', ['Het bordje vervangt hoogste alleen door een grotere meting. Boven 100 graden komt het in huis nooit.', 'The board only replaces highest with a bigger reading. Indoors it never gets above 100 degrees.']),
+  ],
+  'code-temperatuurlogger': [
+    single('som-en-aantal', ['Waarom bewaart de logger de som en het aantal, en niet elke meting apart?', 'Why does the logger keep the sum and the count, and not every reading separately?'], [
+      ['enough', 'Meer heb je niet nodig voor het gemiddelde', 'You need nothing more for the average'], ['faster', 'Dan meet de sensor sneller', 'Then the sensor measures faster'], ['warmer', 'Dan wordt het bordje minder warm', 'Then the board gets less warm'], ['exact', 'Dan zijn de metingen van de sensor zelf preciezer', 'Then the readings themselves are more precise'],
+    ], 'enough', ['Het gemiddelde is de som gedeeld door het aantal. Met die twee getallen kun je het altijd uitrekenen, hoeveel metingen er ook komen.', 'The average is the sum divided by the count. With those two numbers you can always work it out, however many readings come in.']),
+    single('gemiddelde-tussen', ['De laagste meting was 12 graden en de hoogste 26. Welk gemiddelde kan dan kloppen?', 'The lowest reading was 12 degrees and the highest 26. Which average can be right?'], [
+      ['mid', '19 graden', '19 degrees'], ['low', '10 graden', '10 degrees'], ['high', '30 graden', '30 degrees'], ['sum', '38 graden', '38 degrees'],
+    ], 'mid', ['Het gemiddelde ligt altijd tussen de laagste en de hoogste meting. Alleen 19 past daartussen.', 'The average always lies between the lowest and the highest reading. Only 19 fits in between.']),
+  ],
+  'code-vochtgrafiek': [
+    single('wat-is-ruis', ['De grond verandert niet, toch geeft de vochtsensor 498, 507, 489 en 503. Wat is dat gewiebel?', 'The soil does not change, yet the moisture sensor gives 498, 507, 489 and 503. What is that wobble?'], [
+      ['noise', 'Ruis: toevallige kleine afwijkingen', 'Noise: small random deviations'], ['drying', 'De grond droogt elke seconde een stukje op en wordt weer nat', 'The soil dries a little every second and gets wet again'], ['broken', 'Een kapotte sensor die vervangen moet worden', 'A broken sensor that must be replaced'], ['program', 'Een fout in het programma, want dat telt verkeerd', 'A mistake in the program, because it counts wrong'],
+    ], 'noise', ['Elke echte sensor geeft kleine toevallige afwijkingen. Dat heet ruis; het zegt niets over de grond zelf.', 'Every real sensor gives small random deviations. That is called noise; it says nothing about the soil itself.']),
+    single('meer-middelen', ['Je middelt 50 metingen in plaats van 4. Wat merk je als de pot ineens water krijgt?', 'You average 50 readings instead of 4. What do you notice when the pot suddenly gets water?'], [
+      ['late', 'De lijn is rustig, maar stijgt pas later', 'The line is calm, but rises only later'], ['never', 'De lijn stijgt helemaal nooit meer, hoe lang je ook wacht', 'The line never rises at all, however long you wait'], ['wild', 'De lijn wiebelt juist veel meer dan eerst', 'The line wobbles much more than before'], ['same', 'Er verandert niets: 4 of 50 maakt geen verschil', 'Nothing changes: 4 or 50 makes no difference'],
+    ], 'late', ['Meer metingen middelen maakt de lijn rustiger, maar het duurt langer voordat een echte verandering in het gemiddelde zit.', 'Averaging more readings makes the line calmer, but it takes longer before a real change shows up in the average.']),
   ],
   'code-ventilator': [
     single('waarom-schakelmodule', ['Waarom zit er een schakelmodule tussen het bordje en de ventilator?', 'Why is there a switch module between the board and the fan?'], [

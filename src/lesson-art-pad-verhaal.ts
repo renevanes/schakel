@@ -27,6 +27,11 @@ const packet = (x: number, y: number, n: string): string => box(x, y, 26, 18, 'p
 const router = (x: number, y: number): string => '<circle cx="' + x + '" cy="' + y + '" r="11" class="router"/>' + tx(x, y + 4, 'R', 'mid tiny');
 const pico = (x: number, y: number): string => box(x, y, 120, 44, 'board') + box(x + 46, y + 10, 26, 24, 'chip') + Array.from({ length: 10 }, (_, i) => dot(x + 8 + i * 11.5, y + 4, 'pinhead', 2.5) + dot(x + 8 + i * 11.5, y + 40, 'pinhead', 2.5)).join('');
 
+/** Een grafiek met twee assen: de waarden van lo (onder) tot hi (boven), van links naar rechts. */
+const chart = (x: number, y: number, w: number, h: number, vs: number[], lo: number, hi: number): string => {
+  const px = (i: number) => (x + 6 + (i * (w - 12)) / (vs.length - 1)).toFixed(1), py = (v: number) => (y + h - ((v - lo) / (hi - lo)) * h).toFixed(1);
+  return '<path d="M' + x + ' ' + y + 'V' + (y + h) + 'H' + (x + w) + '" class="w fine"/><path d="M' + vs.map((v, i) => px(i) + ' ' + py(v)).join('L') + '" class="w hot"/>' + vs.map((v, i) => dot(+px(i), +py(v), 'part', 2.5)).join('');
+};
 /** Een radiobuis: glas met een gloeidraadje. */
 const tube = (x: number, y: number, s = 1): string => '<rect x="' + (x - 6 * s) + '" y="' + (y - 14 * s) + '" width="' + 12 * s + '" height="' + 24 * s + '" rx="' + 6 * s + '" class="paper"/>' + '<path d="M' + (x - 3 * s) + ' ' + (y + 4 * s) + 'v' + -10 * s + 'h' + 6 * s + 'v' + 10 * s + '" class="w hot"/>' + '<rect x="' + (x - 7 * s) + '" y="' + (y + 10 * s) + '" width="' + 14 * s + '" height="' + 5 * s + '" rx="1" class="chip"/>';
 /** Een transistor: zwart lijfje met drie pootjes. */
@@ -84,6 +89,17 @@ export const PAD_VERHAAL_ART: Record<string, Art[]> = {
     [['Het apparaat meet, vergelijkt en schakelt, en meet dan opnieuw.', 'The device measures, compares and switches, and then measures again.'], loop3(L('meten', 'measure'), L('vergelijk', 'compare'), L('schakel', 'switch'))],
     [['Twee grenzen: aan boven 26, pas uit onder 24.', 'Two limits: on above 26, only off below 24.'],
       '<path d="M20 40H220M20 70H220" class="w dash"/>' + tx(226, 44, '26', 'tiny') + tx(226, 74, '24', 'tiny') + '<path d="M20 90L70 36L110 64L150 74L200 38" class="arrow"/>' + tx(70, 28, L('aan', 'on'), 'mid tiny hot') + tx(150, 92, L('uit', 'off'), 'mid tiny')],
+  ],
+  /* Metingen bewaren en lezen (content/sensor-data-lessen.ts) */
+  'data-grafiek-lezen': [
+    [['Een rij getallen wordt een lijn: zo zie je of het warmer werd.', 'A row of numbers becomes a line: that way you see whether it got warmer.'],
+      box(8, 34, 74, 52, 'code') + tx(45, 56, '18 18 19', 'mid tiny codetx') + tx(45, 74, '21 23 22', 'mid tiny codetx') + arrow(86, 60, 104, 60) + chart(112, 18, 120, 84, [18, 18, 19, 21, 23, 22], 16, 24)],
+    [['Het gemiddelde ligt tussen de laagste en de hoogste meting.', 'The average lies between the lowest and the highest measurement.'],
+      chart(30, 14, 180, 84, [18, 22, 19, 21, 20, 20], 16, 24) + '<path d="M32 56H210" class="w dash"/>' + tx(120, 114, L('gemiddeld 20 graden', 'on average 20 degrees'), 'mid tiny')],
+    [['Eén meting ver buiten de rest: een uitschieter.', 'One measurement far outside the rest: an outlier.'],
+      chart(30, 10, 180, 88, [20, 21, 35, 21, 20, 21], 15, 37) + dot(103, 18, 'hot', 6) + tx(114, 16, '35', 'tiny') + tx(120, 114, L('zon op de sensor?', 'sun on the sensor?'), 'mid tiny')],
+    [['Dezelfde metingen: links ingezoomd, rechts vanaf 0.', 'The same measurements: zoomed in on the left, from 0 on the right.'],
+      chart(14, 12, 96, 80, [20, 20.5, 21, 21.5, 22], 20, 22) + tx(10, 18, '22', 'tiny') + tx(10, 94, '20', 'tiny') + chart(136, 12, 96, 80, [20, 20.5, 21, 21.5, 22], 0, 22) + tx(132, 18, '22', 'tiny') + tx(132, 94, '0', 'tiny') + tx(62, 112, L('lijkt veel', 'looks like a lot'), 'mid tiny') + tx(184, 112, L('is weinig', 'is little'), 'mid tiny')],
   ],
   /* ---------- Pico ---------- */
   'verhaal-pico-computer-op-een-chip': [

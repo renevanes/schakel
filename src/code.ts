@@ -7,7 +7,7 @@ import { artTeaser, mountArtTeaser } from './lesson-teaser';
  * Programmeren op het scherm: een blokkeneditor die je met tikken bedient, een nagebootst bordje en de Python-code ernaast.
  * Werkt zonder slepen, dus ook op een telefoon. De rekenkant staat in code-core.ts; de lessen in content/code-lessen.ts.
  */
-import { CAR, IMAGES, INPUT_PARTS, fillWifi, isEsp32, isMpy, isPico, PIN_SENSORS, ROBOT_SENSORS, type Kit, type PartKind, type Pin, type PinSensor, Runner, CodeError, SLOTS, type World, decodeProgram, emptyProgram, encodeProgram, toPython, type Expr, type ImageName, type Inputs, type Program, type Sensor, type Slot, type Stmt } from './code-core';
+import { CAR, IMAGES, INPUT_PARTS, fillWifi, isEsp32, isMpy, isPico, PIN_SENSORS, PLOT_POINTS, ROBOT_SENSORS, type Kit, type PartKind, type Pin, type PinSensor, Runner, CodeError, SLOTS, type World, decodeProgram, emptyProgram, encodeProgram, toPython, type Expr, type ImageName, type Inputs, type Program, type Sensor, type Slot, type Stmt } from './code-core';
 import { type CodeInput, type CodeLessonDef } from './content/code-lessen';
 import { previewArt } from './code-preview';
 import { codeSet, findCodeLesson, lessonHome, lessonLabel } from './paths';
@@ -65,6 +65,7 @@ const PALETTE: { kind: Kind; group: 'scherm' | 'tijd' | 'keuze' | 'geheugen' | '
   { kind: 'tekst', group: 'scherm', name: () => t('Laat tekst lopen'), make: () => ({ k: 'tekst', t: t('HOI') }) },
   { kind: 'lichtje', group: 'scherm', name: () => t('Zet een lichtje'), make: () => ({ k: 'lichtje', x: 2, y: 2, aan: true }) },
   { kind: 'wis', group: 'scherm', name: () => t('Wis scherm'), make: () => ({ k: 'wis' }) },
+  { kind: 'grafiek', group: 'scherm', name: () => t('Zet in grafiek'), make: () => ({ k: 'grafiek', e: { k: 'sensor', s: firstSensor() } }) },
   { kind: 'wacht', group: 'tijd', name: () => t('Wacht'), make: () => ({ k: 'wacht', ms: 500 }) },
   { kind: 'herhaal', group: 'tijd', name: () => t('Herhaal'), make: () => ({ k: 'herhaal', n: 3, body: [] }) },
   { kind: 'als', group: 'keuze', name: () => t('Als … anders'), make: () => ({ k: 'als', c: { k: 'vergelijk', op: '<', a: { k: 'sensor', s: firstSensor() }, b: { k: 'getal', v: 50 } }, dan: [], anders: [] }) },
@@ -101,7 +102,7 @@ function exprHtml(e: Expr, path: string, vars: string[]): string {
     case 'sensor': inner = '<select data-str="' + path + '.s" aria-label="' + t('Sensor') + '">' + (Object.keys(SENSOR_NAME) as Sensor[]).filter((s) => (robotMode || !ROBOT_SENSORS.includes(s as never)) && (!PIN_SENSORS.includes(s as never) || kitParts.some((x) => 'pin' + x.pin === s && INPUT_PARTS.includes(x.kind) && x.kind !== 'knop')) && (!picoMode || (s === 'temperatuur' && !espMode) || PIN_SENSORS.includes(s as never))).map((s) => '<option value="' + s + '"' + (e.s === s ? ' selected' : '') + '>' + SENSOR_NAME[s]() + '</option>').join('') + '</select>'; break;
     case 'knop': inner = '<select data-str="' + path + '.b" aria-label="' + t('Knop') + '"><option' + (e.b === 'A' ? ' selected' : '') + '>A</option><option' + (e.b === 'B' ? ' selected' : '') + '>B</option></select>'; break;
     case 'vergelijk': case 'reken':
-      inner = exprHtml(e.a, path + '.a', vars) + '<select data-str="' + path + '.op" aria-label="' + t('Teken') + '">' + (e.k === 'vergelijk' ? ['<', '>', '='] : ['+', '-']).map((o) => '<option' + (e.op === o ? ' selected' : '') + '>' + o + '</option>').join('') + '</select>' + exprHtml(e.b, path + '.b', vars);
+      inner = exprHtml(e.a, path + '.a', vars) + '<select data-str="' + path + '.op" aria-label="' + t('Teken') + '">' + (e.k === 'vergelijk' ? ['<', '>', '='] : ['+', '-', '/']).map((o) => '<option value="' + o + '"' + (e.op === o ? ' selected' : '') + '>' + (o === '/' ? '÷' : o) + '</option>').join('') + '</select>' + exprHtml(e.b, path + '.b', vars);
       break;
   }
   return '<span class="ex ex-' + e.k + '">' + sel + inner + '</span>';
@@ -117,6 +118,7 @@ function stmtHtml(s: Stmt, path: string, vars: string[]): string {
     case 'toongetal': head = (picoMode ? t('Schrijf getal in de shell') : t('Toon getal')) + ' ' + exprHtml(s.e, path + '.e', vars); break;
     case 'tekst': head = (picoMode ? t('Schrijf tekst in de shell') : t('Laat tekst lopen')) + ' <input class="txt" data-str="' + path + '.t" value="' + esc(s.t) + '" maxlength="40" aria-label="' + t('Tekst') + '">'; break;
     case 'wis': head = t('Wis scherm'); break;
+    case 'grafiek': head = t('Zet in grafiek') + ' ' + exprHtml(s.e, path + '.e', vars); break;
     case 'lichtje': head = t('Zet lichtje') + ' x ' + num('x', s.x, 'x') + ' y ' + num('y', s.y, 'y') + ' <select data-bool="' + path + '.aan" aria-label="' + t('Aan of uit') + '"><option value="1"' + (s.aan ? ' selected' : '') + '>' + t('aan') + '</option><option value="0"' + (s.aan ? '' : ' selected') + '>' + t('uit') + '</option></select>'; break;
     case 'wacht': head = t('Wacht') + ' ' + num('ms', s.ms, t('Milliseconden')) + ' ms'; break;
     case 'herhaal': head = t('Herhaal') + ' ' + num('n', s.n, t('Aantal keer')) + ' ' + t('keer'); inner = listHtml(s.body, path + '.body', vars); break;
@@ -204,6 +206,7 @@ export function mountBench(host: HTMLElement, bench: Bench): { stop: () => void;
     (kit ? kitPanel(kit) : '') +
     sensors.map((s) => '<label class="sensor">' + SENSOR_NAME[s]() + ' <output data-out="' + s + '"></output><input type="range" min="' + INPUT_RANGE[s][0] + '" max="' + INPUT_RANGE[s][1] + '" data-sensor="' + s + '"></label>').join('') +
     (picoMode ? '<div class="shell-box"><p class="note">' + (espMode ? t('Shell: wat de ESP32 naar je computer schrijft') : t('Shell: wat de Pico naar je computer schrijft')) + '</p><pre class="shell" aria-live="polite"></pre></div>' : '') +
+    '<figure class="plot-box" hidden><figcaption class="note">' + t('Grafiek: de getallen van Zet in grafiek') + '</figcaption><svg class="plot" viewBox="0 0 240 100" role="img" aria-label="' + t('Grafiek van je metingen') + '"></svg></figure>' +
     '<p class="say code-say" aria-live="polite"></p></div>' +
     '<div class="bench-code stack"><div class="slots"></div><datalist id="code-vars"></datalist>' +
     '<details class="card fold py"' + (level === 'ontdekker' ? '' : ' open') + '><summary>' + t('Zo ziet het eruit in Python') + '</summary><pre class="pycode"></pre><div class="row">' + flashButton(espMode ? 'esp32' : picoMode ? 'pico' : 'microbit').replace('btn primary', 'btn') + '<button type="button" class="btn" data-copy>' + icon('copy') + t('Kopieer de code') + '</button></div></details></div></div>' +
@@ -247,8 +250,20 @@ export function mountBench(host: HTMLElement, bench: Bench): { stop: () => void;
     }
     const vals = host.querySelector('.phone-vals');
     if (vals) { const v = Object.entries(b?.vars ?? {}), text = v.length ? v.map(([k, n]) => k + ': ' + n).join(' · ') : (runner ? t('Nog geen waarden.') : t('Druk eerst op Starten.')); if (vals.textContent !== text) vals.textContent = text; }
+    plot(b?.plot ?? []);
     const sh = host.querySelector('.shell');
     if (sh) { const text = (b?.shell ?? []).join('\n'); if (sh.textContent !== text) { sh.textContent = text; sh.scrollTop = sh.scrollHeight; } }
+  }
+  let plotted = '';
+  /** De grafiek onder het bordje: elk getal van Zet in grafiek is een punt, van links naar rechts. */
+  function plot(v: number[]): void {
+    const box = host.querySelector<HTMLElement>('.plot-box'), key = v.join(',');
+    if (!box || key === plotted) return;
+    plotted = key; box.hidden = !v.length;
+    if (!v.length) return;
+    const lo = Math.min(...v), hi = Math.max(...v), span = hi - lo || 1, x = (i: number) => 30 + (i * 204) / Math.max(1, PLOT_POINTS - 1), y = (n: number) => 88 - ((n - lo) / span) * 76;
+    box.querySelector('svg')!.innerHTML = '<path class="plot-axis" d="M28 8V90H236"/>' + (hi > lo ? '<text class="plot-label" x="24" y="16">' + hi + '</text>' : '') + '<text class="plot-label" x="24" y="90">' + lo + '</text>' +
+      '<polyline class="plot-line" points="' + v.map((n, i) => x(i).toFixed(1) + ',' + y(n).toFixed(1)).join(' ') + '"/><circle class="plot-dot" r="3" cx="' + x(v.length - 1).toFixed(1) + '" cy="' + y(v[v.length - 1]).toFixed(1) + '"/>';
   }
   function leds(): void {
     car(); parts();

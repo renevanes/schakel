@@ -4,8 +4,8 @@
  * onderdelen net als echt: een pomp maakt de grond natter, een servo draait, een ventilator gaat rond.
  * Geen van deze lessen is al met echte onderdelen nagebouwd; dat staat ook in de les.
  */
-import { isImage, litCount, type Kit, type Program, type Runner } from '../code-core';
-import { digitOn, type CodeChapterDef, type CodeLessonDef } from './code-lessen';
+import { glyph, isImage, litCount, type Kit, type Program, type Runner } from '../code-core';
+import { digitOn, seen, type CodeChapterDef, type CodeLessonDef } from './code-lessen';
 
 type W = [string, string];
 const P = (p: Partial<Program>): Program => ({ start: [], steeds: [], knopA: [], knopB: [], schud: [], ...p });
@@ -16,6 +16,7 @@ export const SENSOR_NOTE: W = ['Let op: deze les is nog niet met echte onderdele
 
 export const SENSOR_CHAPTERS: CodeChapterDef[] = [
   { key: 'meten', title: ['Meten', 'Measuring'], sub: ['Een sensor aansluiten en meten wat er gebeurt', 'Connect a sensor and measure what happens'] },
+  { key: 'data', title: ['Metingen bewaren en lezen', 'Keeping and reading measurements'], sub: ['Een tijd lang meten, er een grafiek van maken en die goed lezen', 'Measure for a while, make a graph of it and read it well'] },
   { key: 'schakelen', title: ['Schakelen en bewegen', 'Switching and moving'], sub: ['Een ventilator aanzetten en een servo laten draaien', 'Switch on a fan and turn a servo'] },
   { key: 'plant', title: ['Plant en weer', 'Plant and weather'], sub: ['Een plant die zelf water krijgt', 'A plant that waters itself'] },
   { key: 'alarm', title: ['Alarm en slot', 'Alarm and lock'], sub: ['Een deur bewaken en op slot doen', 'Guard a door and lock it'] },
@@ -27,6 +28,13 @@ const KIT_SERVO: Kit = { parts: [{ pin: 2, kind: 'servo' }] };
 const KIT_PLANT: Kit = { parts: [{ pin: 0, kind: 'vocht' }, { pin: 1, kind: 'pomp' }] };
 const KIT_DOOR: Kit = { parts: [{ pin: 0, kind: 'schakelaar' }, { pin: 1, kind: 'zoemer' }] };
 const KIT_LOCK: Kit = { parts: [{ pin: 2, kind: 'servo' }] };
+/** Een vochtsensor die bij elke meting tot 60 hoger of lager uitkomt, zoals echt in de grond. */
+const KIT_NOISY: Kit = { parts: [{ pin: 0, kind: 'vocht', ruis: 60 }] };
+const sensor = (s: 'pin0' | 'temperatuur') => ({ k: 'sensor' as const, s });
+const v = (n: string) => ({ k: 'var' as const, n });
+/** De cijfers die na elkaar op het scherm komen, zoals bij een getal van twee cijfers. */
+const digits = (r: Runner, ms: number): string => seen(r, ms).map((s) => [...'0123456789'].find((d) => glyph(d) === s) ?? '').join('');
+const spread = (xs: number[]): number => { const m = xs.reduce((a, b) => a + b, 0) / xs.length; return Math.sqrt(xs.reduce((a, b) => a + (b - m) ** 2, 0) / xs.length); };
 
 const lv = (bl: W, bs: W, ml: W, ms: W) => ({ bouwer: { learn: bl, snap: bs }, maker: { learn: ml, snap: ms } });
 
@@ -88,6 +96,75 @@ export const SENSOR_LESSONS: CodeLessonDef[] = [
       const d = digitOn(r);
       if (d === 8) return null;
       return d === null ? ['Na een druk op A zie ik geen getal. Zet Toon getal hoogste in Bij knop A.', 'After pressing A I see no number. Put Show number highest in On button A.'] : ['Het was 3, toen 8, toen 5 graden. Ik zag ' + d + ', maar het record is 8. Vergelijk je de temperatuur met hoogste, en zet je hoogste alleen als het warmer is?', 'It was 3, then 8, then 5 degrees. I saw ' + d + ', but the record is 8. Do you compare the temperature with highest, and set highest only when it is warmer?'];
+    },
+  },
+  {
+    slug: 'temperatuurlogger', chapter: 'data', inputs: ['A', 'temperatuur'],
+    title: ['De temperatuurlogger', 'The temperature logger'],
+    goal: ['Laat het bordje een tijd lang de temperatuur opschrijven, zet elke meting in een grafiek en laat met A het gemiddelde zien.', 'Let the board write down the temperature for a while, put every reading in a graph and show the average with A.'],
+    what: ['Een weerstation onthoudt niet alleen het record. Het schrijft elke meting op, zodat je achteraf ziet hoe de dag verliep. Metingen zo bewaren heet loggen. Jij laat het bordje elke seconde meten en elke meting als punt in een grafiek zetten. Op een echt bordje meet je liever elke minuut.', 'A weather station does not only remember the record. It writes down every reading, so that afterwards you can see how the day went. Keeping readings like that is called logging. You let the board measure every second and put every reading as a point in a graph. On a real board you would rather measure every minute.'],
+    learn: ['Met twee variabelen, de som en het aantal, reken je het gemiddelde uit: alle metingen bij elkaar, gedeeld door hoeveel het er zijn.', 'With two variables, the sum and the count, you work out the average: all readings added together, divided by how many there are.'],
+    steps: [
+      { text: ['Zet in Steeds: Zet in grafiek sensor temperatuur, en daaronder Wacht 1000.', 'Put in Forever: Add to graph sensor temperature, and below it Wait 1000.'], why: ['Elke seconde komt er een punt bij in de grafiek onder het bordje. Zo zie je de temperatuur door de tijd heen.', 'Every second a point is added to the graph below the board. That way you see the temperature over time.'] },
+      { text: ['Zet tussen Zet in grafiek en Wacht: Verhoog som met sensor temperatuur, en Verhoog aantal met 1.', 'Between Add to graph and Wait put: Change sum by sensor temperature, and Change count by 1.'], why: ['Som telt alle metingen bij elkaar op, aantal telt hoeveel het er zijn. Je hoeft niet elke meting apart te onthouden.', 'Sum adds all readings together, count counts how many there are. You do not need to remember every reading separately.'] },
+      { text: ['Zet in Bij knop A: Toon getal. Kies bij het getal reken en maak er som ÷ aantal van.', 'Put in On button A: Show number. For the number pick calculate and make it sum ÷ count.'], why: ['Delen geeft het gemiddelde: hoe warm elke meting zou zijn als ze allemaal even warm waren.', 'Dividing gives the average: how warm every reading would be if they were all equally warm.'] },
+      { text: ['Druk op Starten, schuif de temperatuur een paar keer heen en weer en druk dan op A.', 'Press Start, slide the temperature back and forth a few times and then press A.'], why: ['Het gemiddelde ligt altijd tussen de laagste en de hoogste meting in. Klopt dat bij jou?', 'The average always lies between the lowest and the highest reading. Is that true for you?'] },
+    ],
+    snap: ['Het bordje zet elke meting in de grafiek en telt ze bij elkaar op. Bij A deelt het de som door het aantal: dat is het gemiddelde. Het bordje deelt zonder komma, dus 16,5 wordt 16. Het gemiddelde zegt hoe warm het meestal was; de grafiek laat zien wanneer het warmer of kouder werd.', 'The board puts every reading in the graph and adds them up. On A it divides the sum by the count: that is the average. The board divides without decimals, so 16.5 becomes 16. The average tells how warm it mostly was; the graph shows when it got warmer or colder.'],
+    challenge: ['Laat met B ook de hoogste temperatuur zien, zoals in Het weerstation. Ligt het gemiddelde dicht bij het record, of ver eronder?', 'Also show the highest temperature with B, as in The weather station. Is the average close to the record, or far below it?'],
+    real: ['Zet Wacht op 60000: dan meet het bordje elke minuut. Leg het een uur op de vensterbank. Druk je op A, dan zie je het gemiddelde na de volgende meting. In het programma Mu op je computer zie je de getallen onder Plotter als grafiek.', 'Set Wait to 60000: then the board measures every minute. Leave it on the windowsill for an hour. When you press A, you see the average after the next reading. In the program Mu on your computer you see the numbers as a graph under Plotter.'],
+    levels: lv(
+      ['Loggen is metingen bewaren door de tijd heen. Het gemiddelde is de som gedeeld door het aantal.', 'Logging is keeping readings over time. The average is the sum divided by the count.'],
+      ['Je bewaart alleen de som en het aantal, niet elke meting. Zo past een hele dag in twee variabelen. Op een echt bordje stuurt Zet in grafiek elke meting over de kabel naar je computer, en die tekent de grafiek.', 'You keep only the sum and the count, not every reading. That way a whole day fits in two variables. On a real board Add to graph sends every reading over the cable to your computer, and that draws the graph.'],
+      ['Een lopend gemiddelde in O(1) geheugen; // deelt en rondt naar beneden af.', 'A running average in O(1) memory; // divides and rounds down.'],
+      ['print((t,)) stuurt een rijtje van één getal over de USB-kabel; Mu en Thonny tekenen elk rijtje als punt in de Plotter. Wil je alleen de laatste metingen laten meetellen, laat het gemiddelde dan steeds een stukje naar de nieuwe meting schuiven: g = g + (meting − g) ÷ 8.', 'print((t,)) sends a group of one number over the USB cable; Mu and Thonny draw every group as a point in the Plotter. If you want only the latest readings to count, let the average move a little towards each new reading: g = g + (reading − g) ÷ 8.'],
+    ),
+    solution: P({ knopA: [{ k: 'toongetal', e: { k: 'reken', op: '/', a: v('som'), b: v('aantal') } }], steeds: [{ k: 'grafiek', e: sensor('temperatuur') }, { k: 'verhoog', n: 'som', e: sensor('temperatuur') }, { k: 'verhoog', n: 'aantal', e: { k: 'getal', v: 1 } }, { k: 'wacht', ms: 1000 }] }),
+    check: (fresh) => {
+      const r = fresh();
+      for (const t of [12, 14, 18, 20]) { r.set('temperatuur', t); r.advance(1000); }
+      const plot = [...r.board.plot];
+      if (plot.length < 3) return ['In vier seconden kwamen er geen drie punten in de grafiek. Zet Zet in grafiek met de temperatuur in Steeds, met Wacht 1000 erachter.', 'In four seconds fewer than three points went into the graph. Put Add to graph with the temperature in Forever, with Wait 1000 after it.'];
+      if (new Set(plot).size < 2) return ['De temperatuur veranderde, maar de grafiek bleef gelijk. Zet je de sensor temperatuur in de grafiek?', 'The temperature changed, but the graph stayed the same. Do you put the sensor temperature in the graph?'];
+      r.press('A');
+      const want = String(Math.floor(plot.reduce((a, b) => a + b, 0) / plot.length)), got = digits(r, 2500);
+      return got === want ? null : ['De metingen in de grafiek waren ' + plot.join(', ') + ', gemiddeld ' + want + '. Na A zag ik ' + (got || 'geen getal') + '. Tel je elke meting op bij som, verhoog je aantal met 1, en toon je som ÷ aantal?', 'The readings in the graph were ' + plot.join(', ') + ', on average ' + want + '. After A I saw ' + (got || 'no number') + '. Do you add every reading to sum, change count by 1, and show sum ÷ count?'];
+    },
+  },
+  {
+    slug: 'vochtgrafiek', chapter: 'data', kit: KIT_NOISY, inputs: [],
+    title: ['De vochtgrafiek', 'The moisture graph'],
+    goal: ['Maak een rustige grafiek van het vocht in een plantenpot: meet vier keer en zet het gemiddelde in de grafiek.', 'Make a calm graph of the moisture in a plant pot: measure four times and put the average in the graph.'],
+    what: ['Een echte vochtsensor geeft nooit twee keer precies hetzelfde getal, ook als de grond niet verandert. Het getal wiebelt een beetje op en neer. Dat wiebelen heet ruis. In deze les doet de vochtsensor op het scherm dat ook. In een grafiek zie je ruis als een lijn die trilt.', 'A real moisture sensor never gives exactly the same number twice, even when the soil does not change. The number wobbles up and down a little. That wobbling is called noise. In this lesson the moisture sensor on the screen does that too. In a graph you see noise as a line that shakes.'],
+    learn: ['Meet je een paar keer vlak na elkaar en neem je het gemiddelde, dan vallen de toevallige stapjes omhoog en omlaag grotendeels tegen elkaar weg.', 'If you measure a few times right after each other and take the average, the random steps up and down mostly cancel each other out.'],
+    steps: [
+      { text: ['Zet in Steeds: Zet in grafiek aansluiting 0 (vochtsensor), en daaronder Wacht 500. Druk op Starten en kijk naar de grafiek.', 'Put in Forever: Add to graph pin 0 (moisture sensor), and below it Wait 500. Press Start and watch the graph.'], why: ['De grond blijft gelijk, maar de lijn trilt. Dat is de ruis van de sensor.', 'The soil stays the same, but the line shakes. That is the noise of the sensor.'] },
+      { text: ['Zet bovenaan in Steeds: Zet som op 0. Zet daaronder Herhaal 4 keer, met daarin Verhoog som met aansluiting 0.', 'At the top of Forever put: Set sum to 0. Below it put Repeat 4 times, with inside it Change sum by pin 0.'], why: ['Zo meet het bordje vier keer vlak na elkaar en telt het de vier metingen op.', 'That way the board measures four times right after each other and adds up the four readings.'] },
+      { text: ['Verander het getal in Zet in grafiek: kies reken en maak er som ÷ 4 van.', 'Change the number in Add to graph: pick calculate and make it sum ÷ 4.'], why: ['Dat is het gemiddelde van de vier metingen. Kijk hoe de lijn rustiger wordt.', 'That is the average of the four readings. Watch the line become calmer.'] },
+      { text: ['Schuif de vochtsensor naar nat en daarna weer terug.', 'Slide the moisture sensor to wet and then back again.'], why: ['Een echte verandering zie je nog steeds. Alleen het trillen wordt minder.', 'You still see a real change. Only the shaking gets smaller.'] },
+    ],
+    snap: ['Ruis gaat toevallig omhoog en omlaag. Tel je vier metingen op, dan heft een meting die te hoog is een meting die te laag is grotendeels op. Het gemiddelde ligt daardoor dichter bij het echte getal. Hoe meer metingen, hoe rustiger de lijn, maar een echte verandering zie je dan iets later.', 'Noise goes up and down by chance. If you add up four readings, a reading that is too high mostly cancels out a reading that is too low. The average is therefore closer to the real number. The more readings, the calmer the line, but you see a real change a little later.'],
+    challenge: ['Meet 16 keer in plaats van 4 en deel door 16. Wordt de lijn nog rustiger?', 'Measure 16 times instead of 4 and divide by 16. Does the line get even calmer?'],
+    real: ['Steek de sensor in een pot met aarde en kijk in de Plotter van Mu. Zonder gemiddelde trilt de lijn, met je gemiddelde is hij rustig. Giet je water, dan gaat de lijn omhoog en zakt hij daarna langzaam als de aarde opdroogt.', 'Put the sensor in a pot of soil and look at the Plotter in Mu. Without an average the line shakes, with your average it is calm. When you pour water, the line goes up and then slowly drops as the soil dries out.'],
+    levels: lv(
+      ['Ruis is toevallig gewiebel in een meting. Het gemiddelde van een paar metingen maakt het kleiner.', 'Noise is random wobbling in a reading. The average of a few readings makes it smaller.'],
+      ['Het gemiddelde van vier metingen wiebelt ongeveer half zoveel als één meting. Voor nog eens half zoveel ruis heb je vier keer zoveel metingen nodig. Daarom meten echte apparaten vaak 8 of 16 keer en nemen ze dan het gemiddelde.', 'The average of four readings wobbles about half as much as one reading. For half as much noise again you need four times as many readings. That is why real devices often measure 8 or 16 times and then take the average.'],
+      ['Middelen over n metingen deelt de ruis door de wortel van n.', 'Averaging over n readings divides the noise by the square root of n.'],
+      ['Is de ruis van elke meting toevallig, dan wordt de spreiding van het gemiddelde σ ÷ √n. Middelen haalt snelle trillingen weg en laat langzame veranderingen staan: het werkt als een filter. Een losse grote uitschieter trekt een gemiddelde wel mee; de middelste van drie metingen (mediaan) niet.', 'If the noise of each reading is random, the spread of the average becomes σ ÷ √n. Averaging removes fast wobbles and keeps slow changes: it works as a filter. A single large outlier does pull an average along; the middle one of three readings (median) does not.'],
+    ),
+    solution: P({ steeds: [{ k: 'zet', n: 'som', e: { k: 'getal', v: 0 } }, { k: 'herhaal', n: 4, body: [{ k: 'verhoog', n: 'som', e: sensor('pin0') }] }, { k: 'grafiek', e: { k: 'reken', op: '/', a: v('som'), b: { k: 'getal', v: 4 } } }, { k: 'wacht', ms: 500 }] }),
+    check: (fresh) => {
+      const r = fresh();
+      r.set('pin0', 500); r.advance(15000);
+      const calm = [...r.board.plot];
+      if (calm.length < 10) return ['Ik zie bijna geen punten in de grafiek. Zet Zet in grafiek in Steeds, met Wacht 500 erachter.', 'I see hardly any points in the graph. Put Add to graph in Forever, with Wait 500 after it.'];
+      const mean = calm.reduce((a, b) => a + b, 0) / calm.length;
+      if (Math.abs(mean - 500) > 40) return ['De grond staat op 500, maar je grafiek ligt rond ' + Math.round(mean) + '. Tel je vier metingen op en deel je door 4?', 'The soil is at 500, but your graph is around ' + Math.round(mean) + '. Do you add up four readings and divide by 4?'];
+      if (spread(calm) > 25) return ['De lijn trilt nog net zo veel als één losse meting. Meet vier keer met Herhaal, tel op in som en zet som ÷ 4 in de grafiek.', 'The line still shakes as much as a single reading. Measure four times with Repeat, add up in sum and put sum ÷ 4 in the graph.'];
+      if (new Set(calm).size < 2) return ['De lijn is helemaal plat. Lees je in Herhaal echt de vochtsensor op aansluiting 0?', 'The line is completely flat. Do you really read the moisture sensor on pin 0 inside Repeat?'];
+      r.set('pin0', 800); r.advance(3000);
+      const last = r.board.plot[r.board.plot.length - 1];
+      return Math.abs(last - 800) <= 40 ? null : ['Ik maakte de grond nat (800), maar je grafiek bleef op ' + last + '. Zet som aan het begin van Steeds weer op 0.', 'I made the soil wet (800), but your graph stayed at ' + last + '. Set sum back to 0 at the start of Forever.'];
     },
   },
   {

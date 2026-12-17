@@ -2,6 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { Runner, emptyProgram, toPython, type Kit, type Program } from '../src/code-core';
 import { SENSOR_CHAPTERS, SENSOR_LESSONS } from '../src/content/sensor-lessen';
 import { PATHS, findCodeLesson, pathItems } from '../src/paths';
+import { SDATA_LESSONS } from '../src/content/sensor-data-lessen';
 import { nl } from '../src/content/nl';
 import { PAD_VERHALEN } from '../src/content/pad-verhaal';
 const verhaal = (k: string): string[] => PAD_VERHALEN.find((v) => v.pad === k)!.lessons.map((l) => l.slug);
@@ -22,6 +23,19 @@ describe('de aansluitingen', () => {
     expect(r.board.pin0).toBeGreaterThan(550);
     expect(r.board.pin0).toBeLessThan(650);
   });
+  it('zet getallen in de grafiek, deelt zonder komma en geeft een sensor met ruis wisselende metingen', () => {
+    const p: Program = { ...emptyProgram(), steeds: [{ k: 'grafiek', e: { k: 'reken', op: '/', a: { k: 'sensor', s: 'pin0' }, b: { k: 'getal', v: 3 } } }, { k: 'wacht', ms: 100 }] };
+    const calm = new Runner(p, 1, undefined, { parts: [{ pin: 0, kind: 'vocht' }] }); calm.set('pin0', 100); calm.advance(1000);
+    expect(new Set(calm.board.plot)).toEqual(new Set([33]));
+    const noisy = new Runner(p, 1, undefined, { parts: [{ pin: 0, kind: 'vocht', ruis: 60 }] }); noisy.set('pin0', 100); noisy.advance(1000);
+    expect(new Set(noisy.board.plot).size).toBeGreaterThan(2);
+    const zero: Program = { ...emptyProgram(), start: [{ k: 'grafiek', e: { k: 'reken', op: '/', a: { k: 'getal', v: 5 }, b: { k: 'getal', v: 0 } } }] };
+    const r = new Runner(zero); r.advance(50);
+    expect(r.board.plot).toEqual([0]);
+    const py = toPython(p);
+    expect(py).toContain('def deel(a, b):');
+    expect(py).toContain('print((deel(pin0.read_analog(), 3),))');
+  });
   it('maakt Python met read_analog, write_digital en een servohulpje', () => {
     const py = toPython(SENSOR_LESSONS.find((l) => l.slug === 'codeslot')!.solution);
     expect(py).toContain('def servo(pin, hoek):');
@@ -38,7 +52,9 @@ describe('de sensorlessen', () => {
   it('heeft geldige hoofdstukken en staat in het pad Sensoren', () => {
     for (const l of SENSOR_LESSONS) expect(SENSOR_CHAPTERS.some((c) => c.key === l.chapter), l.slug).toBe(true);
     const items = pathItems(nl, PATHS.find((p) => p.key === 'sensoren')!);
-    expect(items.map((i) => i.slug)).toEqual([...verhaal('sensoren'), ...SENSOR_LESSONS.map((l) => l.slug)]);
+    const code = SENSOR_LESSONS.map((l) => l.slug), at = code.findIndex((s) => SENSOR_LESSONS.find((l) => l.slug === s)!.chapter === 'data');
+    expect(items.map((i) => i.slug)).toEqual([...verhaal('sensoren'), ...code.slice(0, at), ...SDATA_LESSONS.map((l) => l.slug), ...code.slice(at)]);
+    expect(items.filter((i) => i.chapter.key === 'data').map((i) => i.slug)).toEqual(['data-grafiek-lezen', 'temperatuurlogger', 'vochtgrafiek']);
     expect(findCodeLesson('plantenwachter')?.path.key).toBe('sensoren');
   });
 });
