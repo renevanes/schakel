@@ -515,3 +515,20 @@
     bottom: calc(1px + env(safe-area-inset-bottom, 0px)); box-shadow: none;
   }
 }
+/* Denkpuzzel bij een hoofdstuk (16 dec 2026). */
+.chapter-puzzle { display: flex; align-items: center; gap: 10px; padding: 12px; border-radius: 12px; background: var(--surface); border: 1px dashed var(--brand); color: var(--ink); text-decoration: none; margin: 4px 0; }
+.chapter-puzzle.is-done { border-style: solid; border-color: var(--line); }
+.chapter-puzzle .ic { flex: none; width: 22px; height: 22px; color: var(--brand); }
+.chapter-puzzle span:not(.go) { flex: 1; display: flex; flex-direction: column; min-width: 0; }
+.chapter-puzzle small { color: var(--muted, #556); }
+.chapter-puzzle .go { font-weight: 700; color: var(--brand); }
+.denkpuzzel { max-width: 720px; }
+.denkpuzzel .kicker { display: flex; align-items: center; gap: 6px; }
+.dp-vraag { font-size: 1.1em; }
+.dp-label { font-weight: 700; display: block; margin-bottom: 4px; }
+.dp-row { align-items: center; flex-wrap: wrap; gap: 8px; }
+.dp-in { flex: 1 1 8rem; min-width: 0; max-width: 14rem; min-height: 44px; font-size: 1.1em; padding: 0 10px; border: 2px solid var(--line); border-radius: 10px; }
+.dp-unit { color: var(--muted, #556); }
+.dp-say.ok { color: #1e7a3c; font-weight: 700; }
+.dp-say.bad { color: #a33; font-weight: 700; }
+.dp-uit { border-left: 4px solid var(--brand); }

@@ -23,6 +23,7 @@ import { allItems, decodeShowcase, encodeShowcase, photo, setPhoto, showcase, sh
 import { linkTo, sharePanel, wireShare } from './share';
 import { scoped as scopedKey } from './profiles';
 import { solvedToday } from './puzzle';
+import { puzzleBlock } from './denkpuzzel';
 import { monthCard } from './samen';
 import { chapterKits, kits, mergedKit } from './kits';
 import { dateText, shops } from './content/catalogus';
@@ -389,7 +390,7 @@ export function renderPath(arg: string, selected?: number): void {
     const kicker = tab.group === 'extra' ? t('Extra route') : tab.group ? t('Oefenen') : t('Hoofdstuk ') + number(tab) + t(' van ') + main.length;
     const ms = endLine(tab);
     return '<p class="cs-kicker">' + kicker + '</p><h2 class="chapter-h">' + tab.title + '</h2>' +
-      (vraag ? '<p class="chapter-goal">' + btnIcon('question') + '<span>' + wd(vraag) + '</span></p>' : '') + ms +
+      (vraag ? '<p class="chapter-goal">' + btnIcon('question') + '<span>' + wd(vraag) + '</span></p>' : '') + ms + puzzleBlock(p.key, tab.id) +
       (tab.list.length ? '<ol class="lesson-rows">' + tab.list.map(lessonRow).join('') + '</ol>' : '') +
       '<a class="link route-open" href="' + href + '">' + t('Open dit hoofdstuk') + ' →</a>';
   };
@@ -431,7 +432,7 @@ export function renderPath(arg: string, selected?: number): void {
     const parts = k ? '<a class="chapter-kit" href="#spullen-' + p!.key + '">' + btnIcon('cart') + '<span><b>' + k.items.length + (k.items.length === 1 ? t(' nieuw onderdeel') : t(' nieuwe onderdelen')) + '</b> · ' + t('ongeveer ') + euro(k.cost) + '</span><span class="go">' + t('Bekijk') + '</span></a>' : '';
     const soon = (tab.soon ?? []).map((x) => '<li class="later"><span class="n">…</span><span><b>' + x + '</b><small>' + t('Volgt') + '</small></span></li>').join('');
     view.innerHTML = top + '<section class="chapter-screen pad-' + p!.key + '"><div class="cs-side stack"><p class="cs-kicker">' + kicker + '</p><h1>' + tab.title + '</h1>' +
-      (vraag ? '<p class="chapter-goal">' + btnIcon('question') + '<span>' + wd(vraag) + '</span></p>' : '') + '<p class="chapter-sub">' + tab.sub + (tab.list.length ? ' · ' + done + t(' van ') + tab.list.length + t(' klaar') : '') + '</p>' + ms + parts + '</div>' +
+      (vraag ? '<p class="chapter-goal">' + btnIcon('question') + '<span>' + wd(vraag) + '</span></p>' : '') + '<p class="chapter-sub">' + tab.sub + (tab.list.length ? ' · ' + done + t(' van ') + tab.list.length + t(' klaar') : '') + '</p>' + ms + parts + puzzleBlock(p!.key, tab.id) + '</div>' +
       '<div class="cs-main stack">' + (p!.key === 'computer' && tab.id === '5' ? machineTeaser() : '') + (tab.id === String(REKEN_CHAPTER_ID) ? speelTeaser() : '') +
       '<h2>' + tab.list.length + (tab.list.length === 1 ? t(' les') : t(' lessen')) + '</h2><ol class="lesson-rows">' + tab.list.map(lessonRow).join('') + soon + '</ol>' + steps + '</div></section>';
     prepareMachineTeaser();
