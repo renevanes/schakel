@@ -12,6 +12,8 @@ export const GEWOON: string[] = [
   'beroepen', 'nurse',
   /* Van computer tot software: bestand, geheugen en spel (17 dec 2026). */
   'Driehoeken', 'aaneengesloten', 'beginadres', 'blauwgrijze', 'crunching', 'cube', 'dents', 'deuken', 'driehoeken', 'figuur', 'frees', 'geluidsmetingen', 'hapering', 'herstartmarkering', 'kale', 'kubus', 'magische', 'marker', 'onverpakt', 'opmaakt', 'perspectief', 'perspective', 'responsive', 'sinks', 'slaapstand', 'spoils', 'tekentabel', 'tekstverwerkerbestand', 'teruggeeft', 'unbroken', 'verpest', 'wachtend',
+  /* Sensoren, hoofdstuk Metingen bewaren en lezen (17 dec 2026). */
+  'horizontal', 'ingezoomde', 'meetfout', 'ongelijke', 'plotselinge', 'steunt', 'sudden', 'unequal', 'warmest', 'warmste',
   /* Stonden ook op de pagina Lesdoelen, die weg is (17 dec 2026). */
   'Events', 'Organisaties', 'Organisations', 'Systemen', 'auteursrecht', 'beoordelen', 'beperkingen', 'beroep', 'collecting', 'covered', 'environment', 'events', 'exploring', 'influence', 'organisaties', 'organisations', 'primary', 'schadelijke', 'secondary', 'structures', 'systemen', 'teacher', 'teacher’s', 'verkennen', 'verzamelen',
   /* Pc samenstellen, deel Langer mee (17 dec 2026). */

@@ -131,6 +131,13 @@ button.kp[aria-pressed="true"] { border-color: var(--hl); }
 .running .pc-body { stroke: var(--hl); }
 .shell-box .note { margin: 0 0 4px; }
 .shell { margin: 0; min-height: 6.5em; max-height: 10em; overflow: auto; padding: 8px 10px; border-radius: 10px; background: #14181d; color: #d8f5dd; font: 13px/1.45 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; white-space: pre-wrap; }
+.plot-box { margin: 0; }
+.plot-box .note { margin: 0 0 4px; }
+.plot { display: block; width: 100%; max-width: 420px; height: auto; background: var(--surface); border: 1px solid var(--line); border-radius: 10px; }
+.plot-axis { fill: none; stroke: var(--line); stroke-width: 1.5; }
+.plot-line { fill: none; stroke: var(--brand); stroke-width: 2; stroke-linejoin: round; }
+.plot-dot { fill: var(--brand); }
+.plot-label { fill: var(--muted); font-size: 10px; text-anchor: end; }
 .kp-lampje .kp-glow { fill: #f4f1e8; }
 .kp-lampje.kp-rood.on .kp-glow { fill: #ff4b3a; filter: drop-shadow(0 0 4px #ff4b3a); }
 .kp-lampje.kp-geel.on .kp-glow { fill: #ffc233; filter: drop-shadow(0 0 4px #ffc233); }

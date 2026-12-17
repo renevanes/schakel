@@ -1,7 +1,7 @@
 /**
  * Zo ziet het eruit: bij Uitleg van een programmeerles laten we het voorbeeldprogramma een paar seconden lopen
  * en tekenen we wat er gebeurt. Bij het lichtscherm de beelden om de beurt, bij een bordje met onderdelen
- * de lampjes, motoren en metingen, en bij de robotauto het spoor dat hij rijdt.
+ * de lampjes, motoren en metingen, bij Zet in grafiek de lijn, en bij de robotauto het spoor dat hij rijdt.
  */
 import { Runner, type Kit, type KitPart, type Program, type World } from './code-core';
 import { seen, type CodeInput, type CodeLessonDef } from './content/code-lessen';
@@ -78,6 +78,20 @@ function kitPreview(L: CodeLessonDef): string {
   return artFigure(CAPTION(), uniq.length > 1 ? turns(uniq.map((s) => kitFrame(L, s))) : kitFrame(L, uniq[0]), true);
 }
 
+/* ---------- De grafiek van Zet in grafiek ---------- */
+function plotPreview(L: CodeLessonDef): string {
+  const r = run(L), sensor = L.kit?.parts.find((p) => p.kind === 'vocht' || p.kind === 'ldr' || p.kind === 'draaiknop');
+  const steps: (() => void)[] = sensor ? [500, 800].map((v) => () => r.set(('pin' + sensor.pin) as 'pin0', v))
+    : L.inputs.includes('temperatuur') ? [14, 17, 21, 24, 22, 18].map((v) => () => r.set('temperatuur', v)) : [() => undefined];
+  for (const step of steps) { step(); r.advance(12000 / steps.length); }
+  const v = r.board.plot;
+  if (v.length < 2 || Math.max(...v) === Math.min(...v)) return '';
+  const lo = Math.min(...v), hi = Math.max(...v), span = hi - lo || 1;
+  const x = (i: number): number => 40 + (i * 190) / (v.length - 1), y = (n: number): number => 95 - ((n - lo) * 75) / span;
+  return artFigure(CAPTION(), '<path d="M36 12V98H236" class="w fine"/><text x="32" y="22" class="tx tiny" text-anchor="end">' + hi + '</text><text x="32" y="98" class="tx tiny" text-anchor="end">' + lo + '</text>' +
+    '<polyline points="' + v.map((n, i) => x(i).toFixed(1) + ',' + y(n).toFixed(1)).join(' ') + '" class="plot-line"/>', true);
+}
+
 /* ---------- De robotauto ---------- */
 function robotPreview(L: CodeLessonDef, w: World): string {
   const r = run(L);
@@ -102,6 +116,7 @@ function robotPreview(L: CodeLessonDef, w: World): string {
 export function previewArt(L: CodeLessonDef): string {
   try {
     if (L.world) return robotPreview(L, L.world);
+    if (JSON.stringify(L.solution).includes('"grafiek"')) return plotPreview(L) || (L.kit ? kitPreview(L) : matrixPreview(L));
     if (L.kit) return kitPreview(L);
     return matrixPreview(L);
   } catch { return ''; }

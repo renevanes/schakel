@@ -10,7 +10,7 @@ import { SENSOR_CHAPTERS, SENSOR_LESSONS } from './content/sensor-lessen';
 import { PICO_CHAPTERS, PICO_LESSONS } from './content/pico-lessen';
 import { ESP32_CHAPTERS, ESP32_LESSONS } from './content/esp32-lessen';
 import type { PcLesson, Words } from './content/pc-lessen';
-import { AI_CHAPTER_ID, AI_FIRST, AI_TECH_CHAPTER_ID, APP_CHAPTER_ID, DIEP_CHAPTER_ID, GESCHIEDENIS_CHAPTER_ID, IDEEEN_CHAPTER_ID, KIJK_DATA, NET_CHAPTER_ID, PAD_VERHAAL_IDS as PV, PCB_CHAPTER_ID, PC_CHAPTER_ID, REKEN_CHAPTER_ID, SOFTWARE_CHAPTER_ID, SOFT_CHAPTER_ID, AIP_CHAPTER_ID, TOEKOMST_CHAPTER_ID, VAK_CHAPTER_ID, VERHAAL_CHAPTER_ID } from './content/kijk-index.gen';
+import { AI_CHAPTER_ID, AI_FIRST, AI_TECH_CHAPTER_ID, APP_CHAPTER_ID, DIEP_CHAPTER_ID, GESCHIEDENIS_CHAPTER_ID, IDEEEN_CHAPTER_ID, KIJK_DATA, NET_CHAPTER_ID, PAD_VERHAAL_IDS as PV, PCB_CHAPTER_ID, PC_CHAPTER_ID, REKEN_CHAPTER_ID, SOFTWARE_CHAPTER_ID, SOFT_CHAPTER_ID, AIP_CHAPTER_ID, SDATA_CHAPTER_ID, TOEKOMST_CHAPTER_ID, VAK_CHAPTER_ID, VERHAAL_CHAPTER_ID } from './content/kijk-index.gen';
 import { KIJK_LOAD } from './content/kijk-index';
 import { lang, t } from './i18n';
 import { LEER_ROUTES, MATEN, routeOf, type LeerRoute, type Maat } from './content/leerroutes';
@@ -62,7 +62,7 @@ export const PATHS: PathDef[] = [
   },
   {
     key: 'sensoren', title: t('Sensoren en slim huis'), sub: t('Meet licht, warmte en vocht en laat je huis slim reageren'), icon: 'plant',
-    chapters: [PV.sensoren], planned: [], code: true, parts: [['mb', 1], ['clips', 1], ['vocht', 1], ['fan', 1], ['mosfet', 1], ['servo', 1], ['pomp', 1], ['zoemer', 1], ['reed', 1], ['bat4', 1]],
+    chapters: [PV.sensoren, SDATA_CHAPTER_ID], planned: [], code: true, parts: [['mb', 1], ['clips', 1], ['vocht', 1], ['fan', 1], ['mosfet', 1], ['servo', 1], ['pomp', 1], ['zoemer', 1], ['reed', 1], ['bat4', 1]],
     needs: t('Een micro:bit met een paar losse onderdelen: een vochtsensor, een servo, een ventilatortje of pompje met schakelmodule, een zoemer en een deurcontact. Alles kun je eerst op het scherm proberen.'),
     learn: t('Hoe apparaten in huis meten en zelf iets aanzetten.'), after: ['het-nachtlampje', 'het-alarm'],
   },
@@ -110,8 +110,20 @@ const w = (x: [string, string]): string => x[lang === 'en' ? 1 : 0];
 /** Eén les in een pad, of het nu een bouwles of een programmeerles is. */
 export interface PathItem { slug: string; title: string; goal: string; href: string; chapter: { key: string; title: string; sub: string; icon: string }; lesson?: Lesson }
 export function pathItems(c: Content, p: PathDef): PathItem[] {
-  /* Een programmeerpad begint met de kijklessen van Het verhaal, daarna de programmeerlessen; kijklessen van een extra route komen erna. */
-  if (p.code) { const { lessons, chapters } = codeSet(p.key), kijk = (extra: boolean) => KIJK.filter((k) => p.chapters.includes(k.id) && !!p.extra?.includes(k.id) === extra).flatMap(kijkItems); return [...kijk(false), ...lessons.map((l) => { const ch = chapters.find((x) => x.key === l.chapter)!; return { slug: l.slug, title: w(l.title), goal: w(l.goal), href: '#code-' + l.slug, chapter: { key: ch.key, title: w(ch.title), sub: w(ch.sub), icon: p.icon } }; }), ...kijk(true)]; }
+  /*
+   * Een programmeerpad begint met de kijklessen van Het verhaal, daarna de programmeerlessen; kijklessen van een extra route komen erna.
+   * Kijklessen met de sleutel van een programmeerhoofdstuk staan vooraan in dat hoofdstuk (Metingen bewaren en lezen).
+   */
+  if (p.code) {
+    const { lessons, chapters } = codeSet(p.key), mine = KIJK.filter((k) => p.chapters.includes(k.id)), inCode = (k: KijkChapter) => chapters.some((c) => c.key === k.chapter.key);
+    const kijk = (extra: boolean) => mine.filter((k) => !inCode(k) && !!p.extra?.includes(k.id) === extra).flatMap(kijkItems);
+    const code = lessons.flatMap((l, i): PathItem[] => {
+      const ch = chapters.find((x) => x.key === l.chapter)!, first = lessons.findIndex((x) => x.chapter === l.chapter) === i;
+      const lead = first ? mine.filter((k) => inCode(k) && k.chapter.key === ch.key).flatMap(kijkItems).map((it) => ({ ...it, chapter: { ...it.chapter, icon: p.icon } })) : [];
+      return [...lead, { slug: l.slug, title: w(l.title), goal: w(l.goal), href: '#code-' + l.slug, chapter: { key: ch.key, title: w(ch.title), sub: w(ch.sub), icon: p.icon } }];
+    });
+    return [...kijk(false), ...code, ...kijk(true)];
+  }
   const items: PathItem[] = pathLessons(c, p).map((l) => { const ch = c.chapters.find((x) => x.id === l.chapter)!; return { slug: l.slug, title: l.title, goal: l.goal, href: '#les-' + l.id, chapter: { key: String(ch.id), title: ch.title, sub: ch.sub, icon: ch.icon }, lesson: l }; });
   /* Hoofdstukken met kijklessen (Van jouw computer naar je laptop, Hoe AI werkt): elke bouwles staat direct na de kijkles die erbij hoort. */
   let out = items;

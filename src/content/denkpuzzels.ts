@@ -252,6 +252,13 @@ export const DENKPUZZELS: Record<string, Denkpuzzel> = {
     hints: [['Hoeveel millivolt is er bij gekomen boven 0 graden?', 'How many millivolts were added above 0 degrees?'], ['Deel dat door 10.', 'Divide that by 10.']],
     uitwerking: ['750 − 500 = 250 millivolt erbij, en 250 ÷ 10 = 25 graden. Dankzij de 500 bij 0 graden kan de meter ook vorst meten: 400 millivolt is 10 graden onder nul.', '750 − 500 = 250 millivolts added, and 250 ÷ 10 = 25 degrees. Thanks to the 500 at 0 degrees the sensor can also measure frost: 400 millivolts is 10 degrees below zero.'],
   },
+  'sensoren/data': {
+    titel: ['Het gemiddelde van een dag', 'The average of a day'],
+    vraag: ['Je logger meet vier keer op een dag: 12, 18, 22 en 16 graden. Wat is de gemiddelde temperatuur?', 'Your logger measures four times in a day: 12, 18, 22 and 16 degrees. What is the average temperature?'],
+    antwoord: 17, eenheid: ['graden', 'degrees'],
+    hints: [['Tel eerst alle metingen op.', 'First add up all the measurements.'], ['Deel de som door het aantal metingen.', 'Divide the sum by the number of measurements.']],
+    uitwerking: ['12 + 18 + 22 + 16 = 68, en 68 ÷ 4 = 17 graden. Kwam er een vijfde meting van 47 graden bij omdat de zon op de sensor scheen, dan werd het gemiddelde 115 ÷ 5 = 23 graden: één uitschieter trekt het flink omhoog.', '12 + 18 + 22 + 16 = 68, and 68 ÷ 4 = 17 degrees. If a fifth reading of 47 degrees came in because the sun shone on the sensor, the average would become 115 ÷ 5 = 23 degrees: one outlier pulls it up a lot.'],
+  },
   'sensoren/schakelen': {
     titel: ['Te zwak voor de ventilator', 'Too weak for the fan'],
     vraag: ['Een pin van je bordje kan hooguit 20 milliampère geven. De ventilator heeft 200 milliampère nodig. Hoeveel keer te weinig stroom levert de pin?', 'A pin on your board can give at most 20 milliamps. The fan needs 200 milliamps. How many times too little current does the pin give?'],

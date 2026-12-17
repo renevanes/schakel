@@ -1,0 +1,9 @@
+/* Proefje van Metingen bewaren en lezen (sensor-data.ts). */
+.sd-graph { width: 100%; max-width: 520px; display: block; background: var(--surface); border: 1px solid var(--line); border-radius: 10px; }
+.sd-axis { fill: none; stroke: var(--muted); stroke-width: 1.5; }
+.sd-label { fill: var(--muted); font-size: 11px; text-anchor: end; }
+.sd-label.mid { text-anchor: middle; }
+.sd-line { fill: none; stroke: var(--brand); stroke-width: 2.5; stroke-linejoin: round; }
+.sd-dot { fill: var(--brand); }
+.sd-dot.out { fill: var(--hl); stroke: var(--ink); stroke-width: 1; }
+.sd-mean { fill: none; stroke: var(--ink); stroke-width: 1.5; stroke-dasharray: 6 4; }

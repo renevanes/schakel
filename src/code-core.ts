@@ -38,7 +38,7 @@ export type Expr =
   | { k: 'sensor'; s: Sensor }
   | { k: 'knop'; b: 'A' | 'B' }
   | { k: 'vergelijk'; op: '<' | '>' | '='; a: Expr; b: Expr }
-  | { k: 'reken'; op: '+' | '-'; a: Expr; b: Expr };
+  | { k: 'reken'; op: '+' | '-' | '/'; a: Expr; b: Expr };
 
 export type Stmt =
   | { k: 'plaatje'; p: ImageName }
@@ -54,7 +54,8 @@ export type Stmt =
   | { k: 'motoren'; l: number; r: number }
   | { k: 'stop' }
   | { k: 'pin'; p: Pin; aan: boolean }
-  | { k: 'servo'; p: Pin; hoek: number };
+  | { k: 'servo'; p: Pin; hoek: number }
+  | { k: 'grafiek'; e: Expr };
 
 export type Slot = 'start' | 'steeds' | 'knopA' | 'knopB' | 'schud';
 export const SLOTS: Slot[] = ['start', 'knopA', 'knopB', 'schud', 'steeds'];
@@ -84,11 +85,13 @@ const rows = (pattern: string): number[] => pattern.split(':').join('').split(''
 /* ---------- Het bordje ---------- */
 export interface Inputs { temperatuur: number; licht: number; kompas: number; kantel: number; pin0: number; pin1: number; pin2: number }
 /** out: wat het programma op een aansluiting zet (0 of 1); servo: de hoek van een servo op die aansluiting, of null. */
-/** shell: wat een Pico met print() naar de computer schrijft, de laatste regels. */
-export interface Board extends Inputs { leds: number[]; t: number; held: { A: boolean; B: boolean }; pressed: { A: boolean; B: boolean }; shaken: boolean; vars: Record<string, number>; out: number[]; servo: (number | null)[]; shell: string[] }
-export const newBoard = (): Board => ({ leds: Array(25).fill(0), t: 0, held: { A: false, B: false }, pressed: { A: false, B: false }, shaken: false, vars: {}, temperatuur: 21, licht: 128, kompas: 0, kantel: 0, pin0: 0, pin1: 0, pin2: 0, out: [0, 0, 0], servo: [null, null, null], shell: [] });
+/** shell: wat een Pico met print() naar de computer schrijft, de laatste regels. plot: de getallen van Zet in grafiek, de laatste. */
+export interface Board extends Inputs { leds: number[]; t: number; held: { A: boolean; B: boolean }; pressed: { A: boolean; B: boolean }; shaken: boolean; vars: Record<string, number>; out: number[]; servo: (number | null)[]; shell: string[]; plot: number[] }
+export const newBoard = (): Board => ({ leds: Array(25).fill(0), t: 0, held: { A: false, B: false }, pressed: { A: false, B: false }, shaken: false, vars: {}, temperatuur: 21, licht: 128, kompas: 0, kantel: 0, pin0: 0, pin1: 0, pin2: 0, out: [0, 0, 0], servo: [null, null, null], shell: [], plot: [] });
 /** Zoveel regels van de shell onthoudt het bordje op het scherm. */
 export const SHELL_LINES = 40;
+/** Zoveel punten van de grafiek onthoudt het bordje op het scherm. */
+export const PLOT_POINTS = 60;
 
 /* ---------- Onderdelen aan de aansluitingen ---------- */
 /**
@@ -101,7 +104,8 @@ export const INPUT_PARTS: PartKind[] = ['vocht', 'schakelaar', 'draaiknop', 'kno
  * pin is de aansluiting in het programma (0, 1 of 2). Op de Pico zegt gp aan welk pootje (GP0 tot GP28) het onderdeel
  * echt vastzit; 25 is het lampje op de Pico zelf. Een knop op de Pico speelt knop A of B (key).
  */
-export interface KitPart { pin: Pin; kind: PartKind; gp?: number; key?: 'A' | 'B'; color?: 'rood' | 'geel' | 'groen' }
+/** ruis: een sensor die bij elke meting tot zoveel hoger of lager uitkomt, zoals een echte sensor in de grond. */
+export interface KitPart { pin: Pin; kind: PartKind; gp?: number; key?: 'A' | 'B'; color?: 'rood' | 'geel' | 'groen'; ruis?: number }
 /**
  * Wat er in een les aan het bordje vastzit. board: 'pico' is een Raspberry Pi Pico op het prikbord in plaats van een micro:bit,
  * 'esp32' een ESP32-C3 met wifi. web: het bordje maakt een webpagina in je thuis-wifi met knop A en B (en hun tekst) en de waarden.
@@ -132,10 +136,11 @@ export class Runner {
   private gen: Generator<number, void, void>;
   private wait = 0;
   private random: () => number;
+  private noise: () => number;
   steps = 0;
   /** De robotauto, als het programma in een speelveld rijdt. */
   robot: Robot | null;
-  constructor(readonly prog: Program, seed = 1, world?: World, readonly kit?: Kit) { this.random = rng(seed); this.gen = this.main(); this.robot = world ? new Robot(world) : null; }
+  constructor(readonly prog: Program, seed = 1, world?: World, readonly kit?: Kit) { this.random = rng(seed); this.noise = rng(seed + 7919); this.gen = this.main(); this.robot = world ? new Robot(world) : null; }
 
   private value(e: Expr): number {
     const b = this.board;
@@ -143,11 +148,16 @@ export class Runner {
       case 'getal': return e.v;
       case 'var': return b.vars[e.n] ?? 0;
       case 'willekeurig': return Math.min(e.min, e.max) + Math.floor(this.random() * (Math.abs(e.max - e.min) + 1));
-      case 'sensor': return e.s === 'afstand' || e.s === 'lijnL' || e.s === 'lijnR' ? (this.robot ? this.robot.sense(e.s) : 0) : Math.round(b[e.s]);
+      case 'sensor': return e.s === 'afstand' || e.s === 'lijnL' || e.s === 'lijnR' ? (this.robot ? this.robot.sense(e.s) : 0) : this.read(e.s);
       case 'knop': return b.held[e.b] ? 1 : 0;
       case 'vergelijk': { const x = this.value(e.a), y = this.value(e.b); return (e.op === '<' ? x < y : e.op === '>' ? x > y : x === y) ? 1 : 0; }
-      case 'reken': return e.op === '+' ? this.value(e.a) + this.value(e.b) : this.value(e.a) - this.value(e.b);
+      case 'reken': { const x = this.value(e.a), y = this.value(e.b); return e.op === '+' ? x + y : e.op === '-' ? x - y : divide(x, y); }
     }
+  }
+  /** Een sensor lezen. Een sensor met ruis komt elke keer een beetje anders uit, net als echt. */
+  private read(s: Exclude<Sensor, RobotSensor>): number {
+    const v = Math.round(this.board[s]), part = this.kit?.parts.find((x) => 'pin' + x.pin === s && x.ruis);
+    return part ? Math.max(0, Math.min(1023, v + Math.round((this.noise() * 2 - 1) * part.ruis!))) : v;
   }
 
   private show(pattern: string): void { this.board.leds = rows(pattern); }
@@ -192,6 +202,7 @@ export class Runner {
         case 'stop': this.robot?.drive(0, 0); break;
         case 'pin': b.out[s.p] = s.aan ? 1 : 0; break;
         case 'servo': b.servo[s.p] = Math.max(0, Math.min(180, s.hoek)); break;
+        case 'grafiek': { const v = this.value(s.e); b.plot.push(v); if (b.plot.length > PLOT_POINTS) b.plot.splice(0, b.plot.length - PLOT_POINTS); if (isMpy(this.kit)) this.print('(' + v + ',)'); break; }
       }
     }
   }
@@ -241,6 +252,9 @@ export const isImage = (leds: number[], p: ImageName): boolean => screen(leds) =
 export const isGlyph = (leds: number[], ch: string): boolean => screen(leds) === glyph(ch);
 export const litCount = (leds: number[]): number => leds.filter((v) => v > 0).length;
 
+/** Delen zonder komma, naar beneden afgerond zoals // in Python. Delen door 0 geeft 0, zodat het bordje niet vastloopt. */
+export const divide = (a: number, b: number): number => (b ? Math.floor(a / b) : 0);
+
 /* ---------- Naar Python, voor het echte bordje ---------- */
 const PY_SENSOR: Record<Sensor, string> = { temperatuur: 'temperature()', licht: 'display.read_light_level()', kompas: 'compass.heading()', kantel: 'accelerometer.get_x()', afstand: 'afstand()', lijnL: 'lijn_links()', lijnR: 'lijn_rechts()', pin0: 'pin0.read_analog()', pin1: 'pin1.read_analog()', pin2: 'pin2.read_analog()' };
 const pyName = (n: string): string => { const c = n.normalize('NFD').replace(/[^A-Za-z0-9_]/g, '_').replace(/^(\d)/, '_$1'); return c || 'x'; };
@@ -252,7 +266,7 @@ function pyExpr(e: Expr): string {
     case 'sensor': return PY_SENSOR[e.s];
     case 'knop': return 'button_' + e.b.toLowerCase() + '.is_pressed()';
     case 'vergelijk': return pyExpr(e.a) + ' ' + (e.op === '=' ? '==' : e.op) + ' ' + pyExpr(e.b);
-    case 'reken': return '(' + pyExpr(e.a) + ' ' + e.op + ' ' + pyExpr(e.b) + ')';
+    case 'reken': return e.op === '/' ? 'deel(' + pyExpr(e.a) + ', ' + pyExpr(e.b) + ')' : '(' + pyExpr(e.a) + ' ' + e.op + ' ' + pyExpr(e.b) + ')';
   }
 }
 function pyLines(list: Stmt[], pad: string, vars: Set<string>): string[] {
@@ -273,12 +287,22 @@ function pyLines(list: Stmt[], pad: string, vars: Set<string>): string[] {
       case 'stop': out.push(pad + 'motoren(0, 0)'); break;
       case 'pin': out.push(pad + 'pin' + s.p + '.write_digital(' + (s.aan ? 1 : 0) + ')'); break;
       case 'servo': out.push(pad + 'servo(pin' + s.p + ', ' + Math.max(0, Math.min(180, s.hoek)) + ')'); break;
+      case 'grafiek': out.push(pad + 'print((' + pyExpr(s.e) + ',))  # ' + PLOT_NOTE); break;
     }
   }
   return out;
 }
 const body = (list: Stmt[], pad: string, vars: Set<string>): string[] => { const l = pyLines(list, pad, vars); return l.length ? l : [pad + 'pass']; };
 const usesRandom = (p: Program): boolean => JSON.stringify(p).includes('"willekeurig"');
+const usesDivide = (p: Program): boolean => JSON.stringify(p).includes('"op":"/"');
+/** Een getal tussen haakjes met een komma erachter: zo tekent de Plotter van Mu of Thonny er een grafiek van. */
+const PLOT_NOTE = 'grafiek: zie Plotter in Mu of Thonny';
+const DIVIDE_PY = [
+  '# Delen zonder komma. Delen door 0 geeft 0, net als op het scherm.',
+  'def deel(a, b):',
+  '    return a // b if b else 0',
+  '',
+];
 export const usesRobot = (p: Program): boolean => /"k":"(motoren|stop)"|"s":"(afstand|lijnL|lijnR)"/.test(JSON.stringify(p));
 /** Hulpjes voor de robotauto Cutebot: motoren via I2C, de afstandssensor en de twee lijnvolgers. */
 const ROBOT_PY = [
@@ -331,7 +355,7 @@ export function toPython(p: Program, kit?: Kit): string {
   loop.push(...pyLines(p.steeds, '    ', vars));
   const inLoop = [...vars];
   const globals = inLoop.length && (p.knopA.length || p.knopB.length || p.schud.length || p.steeds.length);
-  return ['from microbit import *', ...(usesRandom(p) ? ['import random'] : []), ...(usesRobot(p) ? ROBOT_PY : ['']), ...(usesServo(p) ? SERVO_PY : []),
+  return ['from microbit import *', ...(usesRandom(p) ? ['import random'] : []), ...(usesRobot(p) ? ROBOT_PY : ['']), ...(usesServo(p) ? SERVO_PY : []), ...(usesDivide(p) ? DIVIDE_PY : []),
     /* Een variabele die je nergens bij start een waarde geeft, begint op 0, net als op het scherm. */
     ...inLoop.filter((v) => !start.some((l) => l.startsWith(v + ' = '))).map((v) => v + ' = 0'),
     ...start, ...(globals || start.length ? [''] : []), 'while True:', ...loop, '    sleep(' + LOOP_MS + ')', ''].join('\n');
@@ -548,7 +572,7 @@ function toPico(p: Program, kit: Kit): string {
   const inLoop = [...vars, ...edges];
   const globals = inLoop.length && loop.length;
   const usesTemp = JSON.stringify(p).includes('"s":"temperatuur"');
-  return ['from machine import Pin, ADC', 'import time', ...(usesRandom(p) ? ['import random'] : []), ...(web ? ['import network', 'import socket'] : []), '', ...setup, '', ...(usesTemp && !esp ? TEMP_PY : []),
+  return ['from machine import Pin, ADC', 'import time', ...(usesRandom(p) ? ['import random'] : []), ...(web ? ['import network', 'import socket'] : []), '', ...setup, '', ...(usesTemp && !esp ? TEMP_PY : []), ...(usesDivide(p) ? DIVIDE_PY : []),
     ...(web ? webPy(kit, [...vars]) : []),
     ...inLoop.filter((v) => !start.some((l) => l.startsWith(v + ' = '))).map((v) => v + ' = 0'),
     ...start, ...(globals || start.length ? [''] : []), 'while True:', ...loop, '    time.sleep_ms(' + LOOP_MS + ')', ''].join('\n');
@@ -580,7 +604,7 @@ export function cleanProgram(raw: unknown, robot = false): Program | null {
         const a = expr(x.a, depth + 1), b = expr(x.b, depth + 1);
         if (!a || !b) return null;
         if (x.k === 'vergelijk') return ['<', '>', '='].includes(x.op as string) ? { k: 'vergelijk', op: x.op as '<' | '>' | '=', a, b } : null;
-        return x.op === '+' || x.op === '-' ? { k: 'reken', op: x.op, a, b } : null;
+        return x.op === '+' || x.op === '-' || x.op === '/' ? { k: 'reken', op: x.op, a, b } : null;
       }
       default: return null;
     }
@@ -603,6 +627,7 @@ export function cleanProgram(raw: unknown, robot = false): Program | null {
       case 'stop': return robot ? { k: 'stop' } : null;
       case 'pin': { const p = pinOf(x.p); return p !== null ? { k: 'pin', p, aan: x.aan !== false } : null; }
       case 'servo': { const p = pinOf(x.p); return p !== null ? { k: 'servo', p, hoek: clampN(x.hoek, 0, 180, 90) } : null; }
+      case 'grafiek': { const e = expr(x.e, depth); return e ? { k: 'grafiek', e } : null; }
       default: return null;
     }
   };
