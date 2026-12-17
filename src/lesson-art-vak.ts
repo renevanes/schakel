@@ -32,9 +32,9 @@ const state = (x: number, y: number, label: string, on = false, end = false): st
 
 /* Bij de lessen over voeding. */
 const box = (x: number, y: number, w: number, h: number, cls = 'part'): string => '<rect x="' + x + '" y="' + y + '" width="' + w + '" height="' + h + '" rx="4" class="' + cls + '"/>';
-const blok = (x: number, y: number, w: number, label: string, cls = 'chip'): string => box(x, y, w, 26, cls) + tx(x + w / 2, y + 17, label, cls === 'chip' ? 'mid tiny chiptx' : 'mid tiny');
+const blok = (x: number, y: number, w: number, label: string, cls = 'chip'): string => box(x, y, w, 26, cls) + tx(x + w / 2, y + 17, label, 'mid tiny' + (cls === 'chip' ? ' chiptx' : cls === 'code' ? ' codetx' : ''));
 const arrow = (x1: number, y1: number, x2: number, y2: number): string => '<path d="M' + x1 + ' ' + y1 + 'L' + x2 + ' ' + y2 + '" class="arrow"/>';
-const bitRow = (x: number, y: number, bits: string, size = 16): string => [...bits].map((b, i) => box(x + i * (size + 2), y, size, size, b === '1' ? 'code' : 'paper') + tx(x + i * (size + 2) + size / 2, y + size - 4, b, 'mid tiny')).join('');
+const bitRow = (x: number, y: number, bits: string, size = 16): string => [...bits].map((b, i) => box(x + i * (size + 2), y, size, size, b === '1' ? 'code' : 'paper') + tx(x + i * (size + 2) + size / 2, y + size - 4, b, b === '1' ? 'mid tiny codetx' : 'mid tiny')).join('');
 const lijnen = (x: number, y: number, w: number, k: number, gap = 8, cls = 'sig'): string => Array.from({ length: k }, (_, i) => '<path d="M' + x + ' ' + (y + i * gap) + 'H' + (x + w) + '" class="' + cls + '"/>').join('');
 
 export const VAK_ART: Record<string, Art[]> = {

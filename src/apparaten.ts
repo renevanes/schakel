@@ -3,7 +3,7 @@
  * Teksten staan per deel in content/apparaten/, de gegevens in content/apparaten-lessen.ts, de rekenregels in apparaten-core.ts.
  * Geluid maken gebeurt met de geluidskaart van de browser zelf (Web Audio): niets van buiten, werkt ook zonder internet.
  */
-import { BAND_KEUZES, BAND_RONDES, BLOK_KEUZES, BLOK_RONDES, DB_KEUZES, DB_RONDES, DCT_KEUZES, DCT_RONDES, RC_KEUZES, RC_RONDES, SHANNON_KEUZES, SHANNON_RONDES, ECHO_KEUZES, ECHO_RONDES, FOTO_STAPPEN, GPS_KEUZES, GPS_RONDES, SENSOREN, SENSOR_RONDES, TELEFOON_DELEN, TELEFOON_RONDES, IR_KNOPPEN, IR_RONDES, KOEL_STAPPEN, MAGNETRON_KEUZES, MAGNETRON_RONDES, PANNEN, WAS_OVERGANGEN, WAS_STANDEN, CLIP_DOELEN, DYNAMO_DOEL, MOTOR_HALVE_SLAGEN, STAPPEN_RONDJE, STAP_HOEKEN, STAP_KEUZES, ACCU_GEBRUIK, ACCU_KEUZES, ACCU_MAH, BATTERIJ_DOELEN, CEL_VOLT, KWH_APPARATEN, KWH_KEUZES, NET_RONDES, NET_STAPPEN, OPSLAG_DUUR, TRAFO, TRAFO_DOELEN, WIND, WISSEL_DOELEN, WISSEL_TOP, ZON_HOOGTES, AANRAAK_DOELEN, KABEL_BEELDEN, KABEL_FPS, KABEL_GBIT, LCD_DOELEN, LIJN_BEELD, OLED_LCD, SIGNAAL_RONDES, TV_STAPPEN, CAMERA_STAPPEN, RGB_DOELEN, SCHERP_KEUZES, SCHERP_SCHERM, STAAF_KEGEL, VIDEO_PAREN, AFSTEM_SPOEL, AFSTEM_ZENDERS, AMFM_RONDES, ANTENNE_GOLVEN, ANTENNE_KEUZES, HOOG_LAAG, KLIF_KM, LUCHT_GOLVEN, ONTVANGER_BLOKKEN, APP_CHAPTER, APP_LESSONS, BITS_GRENS, DAC_RIJ, KLANK_DOELEN, MEET_KEUZES, MEET_TONEN, MP3_DELEN, ONWEER_SECONDEN, OOR_GELUIDEN, STREAM_AANVOER, TOON_DOELEN, VERSTERKER } from './content/apparaten-lessen';
+import { BETAAL_STAPPEN, BEVEILIGINGEN, BEVEILIG_RONDES, RIT_MOMENTEN, BAND_KEUZES, BAND_RONDES, BLOK_KEUZES, BLOK_RONDES, DB_KEUZES, DB_RONDES, DCT_KEUZES, DCT_RONDES, RC_KEUZES, RC_RONDES, SHANNON_KEUZES, SHANNON_RONDES, ECHO_KEUZES, ECHO_RONDES, FOTO_STAPPEN, GPS_KEUZES, GPS_RONDES, SENSOREN, SENSOR_RONDES, TELEFOON_DELEN, TELEFOON_RONDES, IR_KNOPPEN, IR_RONDES, KOEL_STAPPEN, MAGNETRON_KEUZES, MAGNETRON_RONDES, PANNEN, WAS_OVERGANGEN, WAS_STANDEN, CLIP_DOELEN, DYNAMO_DOEL, MOTOR_HALVE_SLAGEN, STAPPEN_RONDJE, STAP_HOEKEN, STAP_KEUZES, ACCU_GEBRUIK, ACCU_KEUZES, ACCU_MAH, BATTERIJ_DOELEN, CEL_VOLT, KWH_APPARATEN, KWH_KEUZES, NET_RONDES, NET_STAPPEN, OPSLAG_DUUR, TRAFO, TRAFO_DOELEN, WIND, WISSEL_DOELEN, WISSEL_TOP, ZON_HOOGTES, AANRAAK_DOELEN, KABEL_BEELDEN, KABEL_FPS, KABEL_GBIT, LCD_DOELEN, LIJN_BEELD, OLED_LCD, SIGNAAL_RONDES, TV_STAPPEN, CAMERA_STAPPEN, RGB_DOELEN, SCHERP_KEUZES, SCHERP_SCHERM, STAAF_KEGEL, VIDEO_PAREN, AFSTEM_SPOEL, AFSTEM_ZENDERS, AMFM_RONDES, ANTENNE_GOLVEN, ANTENNE_KEUZES, HOOG_LAAG, KLIF_KM, LUCHT_GOLVEN, ONTVANGER_BLOKKEN, APP_CHAPTER, APP_LESSONS, BITS_GRENS, DAC_RIJ, KLANK_DOELEN, MEET_KEUZES, MEET_TONEN, MP3_DELEN, ONWEER_SECONDEN, OOR_GELUIDEN, STREAM_AANVOER, TOON_DOELEN, VERSTERKER } from './content/apparaten-lessen';
 import { bandbreedte, blokSterkte, dbErbij, kantelHz, shannonMax, echoAfstand, gpsKm, bitsNaarPauzes, magnetronSec, pauzesNaarBits, motorRichting, paperclips, stappenVoor, accuUren, kwh, netFreq, netSpanning, serieVolt, trafoVolt, windDeel, zonDeel, kabelBeste, kabelGbit, lcdDoor, signaalNiveaus, beeldje, oogPuntje, scherpKeuze, verschil, zelfdeKleur, DAC_WAARDEN, afstemFreq, antenneLengte, digitaalKwaliteit, fmKwaliteit, gevonden, modulatiePad, ontvangst, afgeplat, afronden, besteVersterking, dacGetal, dacVolt, golfPad, grootsteFout, haperingen, heenEnWeer, isToon, klankPad, kleinsteBits, kleinsteVoorraad, laagsteMeetsnelheid, onweerKm, oorVeilig, schuifNaarHz, stapjesPad, uitTop, vangtToon, versterkerPad, zelfdeKlank, zelfdeToon } from './apparaten-core';
 import { renderKijkLesson, type KijkSet, type Widget } from './pc';
 import { keuzeRondes, orderWidget, twoWayWidget } from './kijk-widgets';
@@ -750,6 +750,9 @@ const trafo: Widget = {
   },
 };
 
+/** Les Veilig met stroom thuis: welke bescherming grijpt in? */
+const beveiliging = keuzeRondes(BEVEILIG_RONDES.length, (i) => w(BEVEILIG_RONDES[i].wat), (i) => BEVEILIG_RONDES[i].b, BEVEILIGINGEN.map((_, i) => i), (v) => w(BEVEILIGINGEN[v]), t('Te veel stroom, stroom die weglekt, of een metalen kast onder spanning?'), (i) => t('Goed: ') + w(BEVEILIGINGEN[BEVEILIG_RONDES[i].b]).toLowerCase() + '.', t('Samen houden ze 230 volt veilig.'));
+
 /** Les Het stroomnet: zet de stappen op volgorde. */
 const netKeten = orderWidget(NET_STAPPEN, [2, 5, 0, 4, 1, 3], () => t('Goed: omhoog voor de lange reis, en stap voor stap weer omlaag.'));
 
@@ -963,8 +966,14 @@ const welkeSensor = keuzeRondes(SENSOR_RONDES.length, (i) => w(SENSOR_RONDES[i].
 /** Les Alles in je zak: welk onderdeel doet dit? */
 const telefoonDelen = keuzeRondes(TELEFOON_RONDES.length, (i) => w(TELEFOON_RONDES[i].wat), (i) => TELEFOON_RONDES[i].d, TELEFOON_DELEN.map((_, i) => i), (v) => w(TELEFOON_DELEN[v]), t('Welk onderdeel voelt, hoort, bewaart, rekent of beweegt hier?'), (i) => t('Goed: ') + w(TELEFOON_DELEN[TELEFOON_RONDES[i].d]).toLowerCase() + '.', t('Allemaal op één kleine printplaat.'));
 
+/** Les De elektrische fiets en auto: kost het stroom of komt er stroom terug? */
+const terugwinnen = twoWayWidget(RIT_MOMENTEN.map((x) => ({ what: x.what, yes: x.kost })), ['bolt', () => t('Kost stroom')], ['again', () => t('Laadt bij')], () => t('Alles goed. Wie remt of bergaf rolt, maakt van de motor een dynamo.'));
+
 /** Les Van foto tot galerij: de stappen in volgorde. */
 const fotoKeten = orderWidget(FOTO_STAPPEN, [3, 0, 5, 2, 4, 1], () => t('Goed: zo komt licht als foto in je galerij, en een kopie in de cloud.'));
+
+/** Les Betalen met pas en telefoon: de stappen in volgorde. */
+const betaalKeten = orderWidget(BETAAL_STAPPEN, [2, 5, 0, 4, 1, 3], () => t('Goed: in een halve seconde van pas tot piep, met elke keer een nieuwe code.'));
 
 /* Vakroute: signalen uitgerekend */
 const decibelRekenen = keuzeRondes(DB_RONDES.length, (i) => t('Het vermogen wordt ') + DB_RONDES[i] + t(' keer zo groot.'), (i) => dbErbij(DB_RONDES[i]), DB_KEUZES, (v) => v + ' dB', t('Tien keer is 10 decibel, twee keer is 3.'), (i) => t('Goed: ') + dbErbij(DB_RONDES[i]) + t(' decibel erbij.'), t('Vermenigvuldigen wordt optellen.'));
@@ -975,7 +984,7 @@ const shannonRekenen = keuzeRondes(SHANNON_RONDES.length, (i) => (SHANNON_RONDES
 const blokjesKleiner = keuzeRondes(DCT_RONDES.length, (i) => t('Er blijven ') + DCT_RONDES[i] + t(' getallen over.'), (i) => 64 / DCT_RONDES[i], DCT_KEUZES, (v) => v + t(' keer'), t('Deel de 64 door wat er overblijft.'), (i) => t('Goed: ') + 64 / DCT_RONDES[i] + t(' keer kleiner.'), t('Hoe minder getallen overblijven, hoe kleiner de foto, en hoe meer je ziet dat hij kleiner is.'));
 
 const APP_SET: KijkSet = {
-  lessons: APP_LESSONS, chapter: APP_CHAPTER, home: '#pad-apparaten', widgets: { onweer, toon, oorVeilig: oorVeiligW, spreekspoel, knipperToon, klankkleur, versterker, meetsnelheid, bitsPerMeting, dacTrap, mp3, buffer, luchtNodig, antenne, amFm, afstemmen, ontvangerKeten, klif, hoogLaag, staafKegel, scherpGenoeg, rgbMengen, beeldjes, cameraKeten, videoVerschil, lijnVoorLijn, beeldsignaal, lcdLaag, oledLcd, kabel, tvKeten, aanraak, batterijSerie, accuDuur, kwhRekenen, wisselspanning, trafo, netKeten, zonHoek, windkracht, opslagDuur, netBalans, elektromagneet, motor, dynamo, stappen, magnetronTijd, panTest, koelRondje, wasStanden, irCode, gpsAfstand, echoAfstand: echoAfstandW, welkeSensor, telefoonDelen, fotoKeten, decibelRekenen, blokTonen, kantelRekenen, bandbreedte: bandbreedteW, shannonRekenen, blokjesKleiner },
+  lessons: APP_LESSONS, chapter: APP_CHAPTER, home: '#pad-apparaten', widgets: { onweer, toon, oorVeilig: oorVeiligW, spreekspoel, knipperToon, klankkleur, versterker, meetsnelheid, bitsPerMeting, dacTrap, mp3, buffer, luchtNodig, antenne, amFm, afstemmen, ontvangerKeten, klif, hoogLaag, staafKegel, scherpGenoeg, rgbMengen, beeldjes, cameraKeten, videoVerschil, lijnVoorLijn, beeldsignaal, lcdLaag, oledLcd, kabel, tvKeten, aanraak, batterijSerie, accuDuur, kwhRekenen, wisselspanning, trafo, beveiliging, netKeten, zonHoek, windkracht, opslagDuur, netBalans, elektromagneet, motor, dynamo, stappen, magnetronTijd, panTest, koelRondje, wasStanden, irCode, gpsAfstand, echoAfstand: echoAfstandW, welkeSensor, telefoonDelen, fotoKeten, decibelRekenen, blokTonen, kantelRekenen, bandbreedte: bandbreedteW, shannonRekenen, blokjesKleiner, terugwinnen, betaalKeten },
   cover: () => '',
   end: t('Je weet nu hoe geluid en beeld getallen worden, hoe een scherm ze laat zien, waar de stroom vandaan komt, hoe een motor draait, hoe apparaten in huis werken en wat er in je telefoon zit.'),
 };

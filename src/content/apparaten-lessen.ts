@@ -34,11 +34,11 @@ export const APP_PARTS: { title: Words; sub: Words; first: string }[] = [
   { title: ['Radio', 'Radio'], sub: ['Golven zonder lucht, zender en draaggolf, AM en FM, afstemmen, de ontvanger, digitale radio en wifi', 'Waves without air, transmitter and carrier, AM and FM, tuning, the receiver, digital radio and wifi'], first: 'app-golven-zonder-lucht' },
   { title: ['Beeld', 'Pictures'], sub: ['Hoe je oog ziet, pixels, kleur uit drie lampjes, beweging, de camera en beeld kleiner maken', 'How your eye sees, pixels, colour from three lights, movement, the camera and making pictures smaller'], first: 'app-hoe-je-oog-ziet' },
   { title: ['Televisie en schermen', 'TV and screens'], sub: ['Lijn voor lijn, het beeldsignaal, LCD, OLED, beeld over een kabel, van uitzending tot stream en het aanraakscherm', 'Line by line, the video signal, LCD, OLED, pictures over a cable, from broadcast to stream and the touchscreen'], first: 'app-lijn-voor-lijn' },
-  { title: ['Energie', 'Energy'], sub: ['Batterij en accu, watt en kilowattuur, het stopcontact, het stroomnet, zon en wind, opslaan en het net in balans', 'Batteries and rechargeables, watts and kilowatt-hours, the socket, the grid, sun and wind, storage and a balanced grid'], first: 'app-wat-er-in-een-batterij-gebeurt' },
-  { title: ['Magneten en motoren', 'Magnets and motors'], sub: ['Hoe stroom een magneet maakt, hoe een motor draait, hoe een dynamo stroom maakt en hoe een motor precies naar een stand gaat', 'How current makes a magnet, how a motor turns, how a dynamo makes electricity and how a motor goes exactly to a position'], first: 'app-stroom-maakt-een-magneet' },
+  { title: ['Energie', 'Energy'], sub: ['Batterij en accu, watt en kilowattuur, het stopcontact, veilig met stroom, het stroomnet, zon en wind, opslaan en het net in balans', 'Batteries and rechargeables, watts and kilowatt-hours, the socket, safety with electricity, the grid, sun and wind, storage and a balanced grid'], first: 'app-wat-er-in-een-batterij-gebeurt' },
+  { title: ['Magneten en motoren', 'Magnets and motors'], sub: ['Hoe stroom een magneet maakt, hoe een motor draait, hoe een dynamo stroom maakt, hoe een motor precies naar een stand gaat en hoe een elektrische fiets en auto rijden', 'How current makes a magnet, how a motor turns, how a dynamo makes electricity, how a motor goes exactly to a position and how an e-bike and an electric car run'], first: 'app-stroom-maakt-een-magneet' },
   { title: ['Apparaten in huis', 'Appliances at home'], sub: ['Hoe de magnetron, de inductieplaat, de koelkast, de wasmachine en de afstandsbediening werken', 'How the microwave, the induction hob, the fridge, the washing machine and the remote control work'], first: 'app-de-magnetron' },
   { title: ['Waar ben je?', 'Where are you?'], sub: ['Hoe GPS je plek uitrekent, hoe sonar en radar met een echo meten en hoe je telefoon voelt hoe hij staat', 'How GPS works out your place, how sonar and radar measure with an echo and how your phone senses which way it is held'], first: 'app-gps-en-satellieten' },
-  { title: ['Je telefoon van binnen', 'Inside your phone'], sub: ['Welke apparaten er samen in je telefoon zitten, en hoe een foto in je galerij komt', 'Which devices sit together in your phone, and how a photo gets into your gallery'], first: 'app-alles-in-je-zak' },
+  { title: ['Je telefoon van binnen', 'Inside your phone'], sub: ['Welke apparaten er samen in je telefoon zitten, hoe een foto in je galerij komt en hoe je met pas of telefoon betaalt', 'Which devices sit together in your phone, how a photo gets into your gallery and how you pay with a card or phone'], first: 'app-alles-in-je-zak' },
   { title: ['Vakroute: signalen uitgerekend', 'Specialist route: signals worked out'], sub: ['Decibel, golven uit elkaar halen, filters, modulatie, hoeveel bits erdoor passen en beeld in blokjes, met de sommen erbij', 'Decibels, taking waves apart, filters, modulation, how many bits fit through and pictures in blocks, with the sums'], first: 'app-vak-decibel-en-gehoor' },
 ];
 
@@ -218,6 +218,15 @@ export const WISSEL_DOELEN: { what: Words; ms: number }[] = [
 /** Les Transformator en oplader: de eerste spoel en de spanningen om te maken. */
 export const TRAFO = { wikkelingen: 460, volt: 230 };
 export const TRAFO_DOELEN = [12, 5];
+/** Les Veilig met stroom thuis: wat grijpt in (een van BEVEILIGINGEN)? */
+export const BEVEILIGINGEN: Words[] = [['Zekering', 'Fuse'], ['Aardlekschakelaar', 'Residual current device'], ['Aarde', 'Earth']];
+export const BEVEILIG_RONDES: { wat: Words; b: number }[] = [
+  { wat: ['De oven, de waterkoker en de wasdroger staan tegelijk aan op één groep.', 'The oven, the kettle and the tumble dryer are on at the same time on one group.'], b: 0 },
+  { wat: ['Iemand raakt een kapot snoer aan, en de stroom gaat door hem naar de vloer.', 'Someone touches a broken cord, and the current goes through them to the floor.'], b: 1 },
+  { wat: ['Binnen in de wasmachine raakt een losse draad de metalen kast. Wat voert de stroom van de kast weg?', 'Inside the washing machine a loose wire touches the metal case. What carries the current away from the case?'], b: 2 },
+  { wat: ['In een oud snoer raken de twee draden elkaar, en de stroom schiet in één klap omhoog.', 'In an old cord the two wires touch, and the current shoots up in one go.'], b: 0 },
+  { wat: ['Een föhn valt in een wasbak vol water, en er lekt stroom weg door het water.', 'A hairdryer falls into a basin full of water, and current leaks away through the water.'], b: 1 },
+];
 /** Les Het stroomnet: de stappen in de goede volgorde. */
 export const NET_STAPPEN: Words[] = [
   ['De centrale of het windpark maakt stroom', 'The power station or wind farm makes electricity'],
@@ -257,6 +266,15 @@ export const DYNAMO_DOEL = 50;
 export const STAPPEN_RONDJE = 200;
 export const STAP_HOEKEN = [90, 180, 9];
 export const STAP_KEUZES = [5, 50, 100, 200];
+/** Les De elektrische fiets en auto: kost dit moment stroom (true) of laadt het de accu bij (false)? */
+export const RIT_MOMENTEN: { what: Words; kost: boolean }[] = [
+  { what: ['Optrekken bij het stoplicht', 'Pulling away at the traffic light'], kost: true },
+  { what: ['Afremmen voor het stoplicht', 'Slowing down for the traffic light'], kost: false },
+  { what: ['Bergop fietsen met de hoogste hulpstand', 'Cycling uphill on the highest help setting'], kost: true },
+  { what: ['Een lange helling af, met de voet van het gaspedaal', 'Down a long slope, with your foot off the accelerator'], kost: false },
+  { what: ['Hard rijden op de snelweg', 'Driving fast on the motorway'], kost: true },
+  { what: ['Uitrollen naar een rotonde', 'Coasting towards a roundabout'], kost: false },
+];
 /* Deel Apparaten in huis */
 /** Magnetron: hoeveel water en hoeveel watt; 80 graden opwarmen (van 20 naar 100). */
 export const MAGNETRON_RONDES: { ml: number; watt: number }[] = [{ ml: 250, watt: 800 }, { ml: 500, watt: 800 }, { ml: 250, watt: 200 }];
@@ -329,6 +347,16 @@ export const FOTO_STAPPEN: Words[] = [
   ['Een rijtje foto’s wordt samengevoegd', 'A row of photos is merged'],
   ['De foto wordt kleiner gemaakt en bewaard', 'The photo is made smaller and stored'],
   ['Via wifi gaat een kopie naar de cloud', 'Over wifi a copy goes to the cloud'],
+];
+
+/** Les Betalen met pas en telefoon: de stappen in de goede volgorde. */
+export const BETAAL_STAPPEN: Words[] = [
+  ['Je houdt je pas bij de lezer', 'You hold your card at the reader'],
+  ['Het veld van de lezer geeft de chip stroom', 'The reader’s field gives the chip current'],
+  ['De lezer stuurt het bedrag en een toevalsgetal', 'The reader sends the amount and a random number'],
+  ['De chip rekent met zijn sleutel een code uit', 'The chip works out a code with its key'],
+  ['De bank rekent na of de code klopt', 'The bank checks whether the code is right'],
+  ['De lezer piept: betaald', 'The reader beeps: paid'],
 ];
 
 /* Vakroute: signalen uitgerekend */

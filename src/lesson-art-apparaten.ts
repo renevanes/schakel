@@ -77,7 +77,7 @@ function stairs(x: number, y: number, w: number, a: number, p: number, bits: num
   return '<path d="' + d + '" class="' + cls + '"/>';
 }
 /** Een rijtje bits als vakjes met 0 en 1. */
-const bitRow = (x: number, y: number, bits: string, size = 16): string => [...bits].map((b, i) => box(x + i * (size + 2), y, size, size, b === '1' ? 'code' : 'paper') + tx(x + i * (size + 2) + size / 2, y + size - 4, b, 'mid tiny')).join('');
+const bitRow = (x: number, y: number, bits: string, size = 16): string => [...bits].map((b, i) => box(x + i * (size + 2), y, size, size, b === '1' ? 'code' : 'paper') + tx(x + i * (size + 2) + size / 2, y + size - 4, b, b === '1' ? 'mid tiny codetx' : 'mid tiny')).join('');
 /** Een wiel met spaken. */
 const wheel = (x: number, y: number, r: number, spokes: number, turn = 0): string => '<circle cx="' + x + '" cy="' + y + '" r="' + r + '" class="part"/>' + Array.from({ length: spokes }, (_, i) => { const a = turn + (i / spokes) * 2 * Math.PI; return '<path d="M' + x + ' ' + y + 'L' + f1(x + r * Math.cos(a)) + ' ' + f1(y + r * Math.sin(a)) + '" class="w"/>'; }).join('');
 /** Een telefoon met een scherm. */
@@ -98,7 +98,7 @@ function mod(x: number, y: number, w: number, a: number, soort: 'AM' | 'FM', dra
 /** Een resonantiepiek. */
 const piek = (x: number, y: number, w: number, h: number, mid: number, br = 0.06): string => '<path d="' + Array.from({ length: 101 }, (_, i) => { const u = i / 100; return (i ? 'L' : 'M') + f1(x + u * w) + ' ' + f1(y - h / (1 + ((u - mid) / br) ** 2)); }).join('') + '" class="sig"/>';
 /** Een blokje met een kort woord. */
-const blok = (x: number, y: number, w: number, label: string, cls = 'chip'): string => box(x, y, w, 26, cls) + tx(x + w / 2, y + 17, label, cls === 'chip' ? 'mid tiny chiptx' : 'mid tiny');
+const blok = (x: number, y: number, w: number, label: string, cls = 'chip'): string => box(x, y, w, 26, cls) + tx(x + w / 2, y + 17, label, 'mid tiny' + (cls === 'chip' ? ' chiptx' : cls === 'code' ? ' codetx' : ''));
 
 /** Een oog van opzij: bol met lens en pupil. */
 const eyeSide = (x: number, y: number, r = 34): string => '<circle cx="' + x + '" cy="' + y + '" r="' + r + '" class="paper"/><ellipse cx="' + (x - r + 6) + '" cy="' + y + '" rx="5" ry="12" class="code"/><path d="M' + (x + r - 4) + ' ' + (y - 20) + 'A' + r + ' ' + r + ' 0 0 1 ' + (x + r - 4) + ' ' + (y + 20) + '" class="sig hot"/>';
@@ -130,6 +130,13 @@ const zon = (x: number, y: number, r = 12): string => '<circle cx="' + x + '" cy
 const paneel = (x: number, y: number): string => '<path d="M' + x + ' ' + y + 'L' + (x + 60) + ' ' + (y - 30) + 'L' + (x + 76) + ' ' + (y - 14) + 'L' + (x + 16) + ' ' + (y + 16) + 'Z" class="code"/><path d="M' + (x + 20) + ' ' + (y - 10) + 'L' + (x + 36) + ' ' + (y + 6) + 'M' + (x + 40) + ' ' + (y - 20) + 'L' + (x + 56) + ' ' + (y - 4) + '" class="w fine"/>';
 /** Een stopcontact. */
 const contact = (x: number, y: number): string => '<circle cx="' + x + '" cy="' + y + '" r="24" class="paper"/>' + dot(x - 9, y, 4, 'part') + dot(x + 9, y, 4, 'part') + box(x - 3, y - 24, 6, 6, 'part') + box(x - 3, y + 18, 6, 6, 'part');
+
+/** Een bankpas met de spoel langs de rand en het chipje. */
+const pas = (x: number, y: number): string => box(x, y, 70, 44, 'paper') + '<rect x="' + (x + 5) + '" y="' + (y + 5) + '" width="60" height="34" rx="3" class="w fine" fill="none"/>' + box(x + 12, y + 14, 14, 12, 'code');
+/** Een pinautomaatje bij de kassa met een schermpje. */
+const lezer = (x: number, y: number): string => box(x, y, 50, 80, 'chip') + box(x + 6, y + 8, 38, 22, 'screen');
+/** Het teken voor aarde: een draad naar drie streepjes. */
+const aarde = (x: number, y: number): string => '<path d="M' + x + ' ' + y + 'V' + (y + 24) + 'M' + (x - 12) + ' ' + (y + 24) + 'H' + (x + 12) + 'M' + (x - 8) + ' ' + (y + 30) + 'H' + (x + 8) + 'M' + (x - 4) + ' ' + (y + 36) + 'H' + (x + 4) + '" class="w thick"/>';
 
 /* Deel Apparaten in huis */
 /** Een magnetron van voren: kast, deur met gaas en bediening. */
@@ -165,7 +172,7 @@ export const APPARATEN_ART: Record<string, Art[]> = {
     [['Een microfoon zet trillende lucht om in spanning, een luidspreker zet die spanning weer om in trillende lucht.', 'A microphone turns vibrating air into voltage, a loudspeaker turns that voltage back into vibrating air.'],
       bows(8, 60, 2) + mic(50, 62) + wire('M50 86V100H150V70') + sine(70, 100, 70, 6, 3) + speaker(170, 60) + bows(206, 60, 2)],
     [['Je stem gaat door een keten: lucht, microfoon, getallen, radio, kabel, en aan de andere kant weer terug.', 'Your voice goes through a chain: air, microphone, numbers, radio, cable, and back again at the other end.'],
-      ['~', '01', ')))', '01', '~'].map((s, i) => box(6 + i * 47, 44, 40, 30, i % 2 ? 'code' : 'paper') + tx(26 + i * 47, 64, s, 'mid small')).join('') + [0, 1, 2, 3].map((i) => arrow(47 + i * 47, 59, 52 + i * 47, 59)).join('') +
+      ['~', '01', ')))', '01', '~'].map((s, i) => box(6 + i * 47, 44, 40, 30, i % 2 ? 'code' : 'paper') + tx(26 + i * 47, 64, s, i % 2 ? 'mid small codetx' : 'mid small')).join('') + [0, 1, 2, 3].map((i) => arrow(47 + i * 47, 59, 52 + i * 47, 59)).join('') +
       tx(26, 92, L('stem', 'voice'), 'mid tiny') + tx(120, 92, L('radio', 'radio'), 'mid tiny') + tx(214, 92, L('oor', 'ear'), 'mid tiny')],
   ],
   'verhaal-apparaten-golven-om-je-heen': [
@@ -310,7 +317,7 @@ export const APPARATEN_ART: Record<string, Art[]> = {
   ],
   'app-weglaten-wat-je-niet-hoort': [
     [['Een minuut cd-geluid tegen dezelfde minuut als MP3.', 'A minute of CD sound against the same minute as MP3.'],
-      box(30, 20, 70, 80, 'code') + tx(65, 66, '10 MB', 'mid tiny') + arrow(108, 60, 132, 60) + box(140, 76, 24, 24, 'code') + tx(152, 114, '1 MB', 'mid tiny')],
+      box(30, 20, 70, 80, 'code') + tx(65, 66, '10 MB', 'mid tiny codetx') + arrow(108, 60, 132, 60) + box(140, 76, 24, 24, 'code') + tx(152, 114, '1 MB', 'mid tiny')],
     [['Staafjes onder de gehoorgrens gaan weg.', 'Bars below the hearing threshold are removed.'],
       bars(30, 100, [20, 60, 8, 74, 40, 6, 30, 10], 22) + '<path d="M26 86Q90 100 140 92T206 78" class="sig dash"/>'],
     [['Een harde toon verbergt de zachte tonen vlak ernaast.', 'A loud tone hides the soft tones right next to it.'],
@@ -322,11 +329,11 @@ export const APPARATEN_ART: Record<string, Art[]> = {
   ],
   'app-muziek-streamen': [
     [['Het liedje komt in kleine pakketjes van de muziekdienst naar je telefoon.', 'The song comes in small packets from the music service to your phone.'],
-      box(14, 30, 50, 60, 'chip') + [0, 1, 2].map((i) => box(20, 38 + i * 16, 38, 10, 'paper')).join('') + [0, 1, 2, 3].map((i) => box(80 + i * 26, 54, 18, 14, 'code') + tx(89 + i * 26, 65, String(i + 1), 'mid tiny')).join('') + phoneBox(190, 30)],
+      box(14, 30, 50, 60, 'chip') + [0, 1, 2].map((i) => box(20, 38 + i * 16, 38, 10, 'paper')).join('') + [0, 1, 2, 3].map((i) => box(80 + i * 26, 54, 18, 14, 'code') + tx(89 + i * 26, 65, String(i + 1), 'mid tiny codetx')).join('') + phoneBox(190, 30)],
     [['De voorraad loopt vol als het internet snel is, en leeg in de tunnel.', 'The stock fills up when the internet is fast, and empties in the tunnel.'],
       bars(30, 100, [20, 40, 60, 50, 40, 30, 20, 30, 50], 20) + '<path d="M100 20H170V100H100Z" class="sig dash"/>' + tx(135, 16, L('tunnel', 'tunnel'), 'mid tiny')],
     [['Snel internet: de grote versie. Traag: de kleine.', 'Fast internet: the big version. Slow: the small one.'],
-      box(30, 24, 70, 30, 'code') + tx(65, 44, '320', 'mid tiny') + box(30, 70, 30, 30, 'code') + tx(45, 90, '96', 'mid tiny') + arrow(110, 40, 160, 56) + arrow(70, 86, 160, 66) + phoneBox(170, 30)],
+      box(30, 24, 70, 30, 'code') + tx(65, 44, '320', 'mid tiny codetx') + box(30, 70, 30, 30, 'code') + tx(45, 90, '96', 'mid tiny codetx') + arrow(110, 40, 160, 56) + arrow(70, 86, 160, 66) + phoneBox(170, 30)],
     [['Een uur muziek tegen een uur video.', 'An hour of music against an hour of video.'],
       box(40, 88, 40, 12, 'code') + tx(60, 114, L('muziek', 'music'), 'mid tiny') + box(140, 16, 70, 84, 'code') + tx(175, 114, 'video', 'mid tiny')],
     [['Van zanger tot oor: microfoon, getallen, internet, DAC, oortje.', 'From singer to ear: microphone, numbers, internet, DAC, earbud.'],
@@ -574,7 +581,7 @@ export const APPARATEN_ART: Record<string, Art[]> = {
   ],
   'app-wat-er-in-een-batterij-gebeurt': [
     [['De ene stof geeft elektronen weg, de andere neemt ze aan.', 'One material gives electrons away, the other takes them.'],
-      box(60, 30, 50, 60, 'part') + box(130, 30, 50, 60, 'code') + '<path d="M120 30V90" class="w thick dash"/>' + tx(85, 64, '−', 'mid') + tx(155, 64, '+', 'mid')],
+      box(60, 30, 50, 60, 'part') + box(130, 30, 50, 60, 'code') + '<path d="M120 30V90" class="w thick dash"/>' + tx(85, 64, '−', 'mid') + tx(155, 64, '+', 'mid codetx')],
     [['Pas met een draad ertussen loopt er stroom.', 'Only with a wire in between does current flow.'],
       cel(40, 40) + wire('M53 35V16H170V44') + lamp(170, 60, true) + wire('M170 72V100H53V84')],
     [['Dezelfde stoffen geven dezelfde spanning, groot of klein.', 'The same materials give the same voltage, big or small.'],
@@ -619,6 +626,18 @@ export const APPARATEN_ART: Record<string, Art[]> = {
       contact(120, 60)],
     [['Diodes en een condensator maken van de golf een vlakke spanning.', 'Diodes and a capacitor turn the wave into a flat voltage.'],
       sine(20, 60, 90, 24, 2) + arrow(116, 60, 136, 60) + '<path d="M140 40H220" class="sig"/>'],
+  ],
+  'app-veilig-met-stroom-thuis': [
+    [['Je lichaam remt: 9 volt duwt er weinig doorheen, 230 volt veel.', 'Your body brakes: 9 volts pushes little through it, 230 volts a lot.'],
+      cel(24, 38) + tx(37, 100, '9 V', 'mid tiny') + box(96, 52, 48, 16, 'skin') + contact(196, 60) + tx(196, 104, '230 V', 'mid tiny') + '<path d="M50 60H96" class="w fine"/>' + '<path d="M144 60H172" class="w thick hot"/>'],
+    [['Elke groep in de meterkast heeft een zekering.', 'Every group in the fuse box has a fuse.'],
+      box(20, 14, 200, 92, 'paper') + sw(40, 30, true, '16 A') + sw(80, 30, true, '16 A') + sw(120, 30, false, '16 A') + sw(160, 30, true, '16 A')],
+    [['Heen en terug door één ring: verschil is lek.', 'Out and back through one ring: a difference is a leak.'],
+      wire('M20 50H220') + wire('M20 70H220') + '<ellipse cx="120" cy="60" rx="14" ry="34" class="iron" fill="none"/>' + arrow(40, 40, 70, 40) + arrow(200, 82, 170, 82) + tx(120, 112, '30 mA', 'mid tiny')],
+    [['De metalen kast hangt aan de aarde.', 'The metal case is connected to the earth.'],
+      wasser(40, 14) + wire('M120 60H170') + aarde(170, 60)],
+    [['Een stekkerdoos kan niet alles tegelijk.', 'A power strip cannot do everything at once.'],
+      box(20, 50, 170, 26, 'paper') + [0, 1, 2, 3].map((i) => dot(46 + i * 38, 63, 6, 'part')).join('') + wire('M190 63H224') + tx(105, 100, '3680 W', 'mid tiny')],
   ],
   'app-transformator-en-oplader': [
     [['Twee spoelen om één ijzeren kern.', 'Two coils around one iron core.'],
@@ -740,6 +759,18 @@ export const APPARATEN_ART: Record<string, Art[]> = {
     [['Een robotarm met een meter in elk gewricht.', 'A robot arm with a meter in every joint.'],
       '<path d="M40 100L90 60L150 70L190 30" class="w thick"/>' + dot(90, 60, 6, 'hot') + dot(150, 70, 6, 'hot') + box(20, 100, 40, 10, 'part')],
   ],
+  'app-de-elektrische-fiets-en-auto': [
+    [['Accu, regelaar en motor.', 'Battery, controller and motor.'],
+      blok(8, 46, 56, L('Accu', 'Battery')) + arrow(64, 59, 82, 59) + blok(82, 46, 70, L('Regelaar', 'Controller')) + arrow(152, 59, 170, 59) + wheel(198, 59, 24, 6)],
+    [['De motor duwt mee als jij trapt.', 'The motor pushes along when you pedal.'],
+      wheel(56, 76, 32, 6) + wheel(184, 76, 32, 6) + '<path d="M56 76L110 40H170L184 76M110 40L120 76L170 40" class="w thick"/>' + dot(120, 76, 6, 'hot') + tx(120, 22, L('tot 25 km/u', 'up to 25 km/h'), 'mid tiny')],
+    [['Energie in de accu gedeeld door wat je per kilometer gebruikt.', 'Energy in the battery divided by what you use per kilometre.'],
+      cel(24, 38) + arrow(64, 60, 210, 60) + tx(137, 48, '500 Wh ÷ 10 Wh = 50 km', 'mid tiny')],
+    [['Bij remmen wordt de motor een dynamo.', 'When braking the motor becomes a dynamo.'],
+      wheel(60, 60, 30, 6) + arrow(100, 60, 160, 60) + cel(176, 38) + tx(130, 48, L('remmen', 'braking'), 'mid tiny')],
+    [['Wat er beweging wordt: benzine tegen elektrisch.', 'What becomes movement: petrol against electric.'],
+      '<path d="M30 100H210" class="w"/>' + bars(70, 100, [22, 82], 70) + tx(102, 114, L('benzine', 'petrol'), 'mid tiny') + tx(172, 114, L('elektrisch', 'electric'), 'mid tiny')],
+  ],
   'app-de-magnetron': [
     [['Golven van 2,45 gigahertz in een metalen kast.', 'Waves at 2.45 gigahertz in a metal box.'],
       oven(20, 24) + sine(150, 60, 80, 14, 4)],
@@ -859,6 +890,18 @@ export const APPARATEN_ART: Record<string, Art[]> = {
       box(20, 20, 80, 80, 'paper') + arrow(110, 60, 150, 60) + box(170, 47, 26, 26, 'paper')],
     [['Een kopie naar de cloud.', 'A copy to the cloud.'],
       phoneBox(30, 40) + '<path d="M80 70Q120 40 150 50" class="sig dash"/>' + storm(150, 40)],
+  ],
+  'app-betalen-met-pas-en-telefoon': [
+    [['Het veld van de lezer geeft de pas stroom.', 'The reader’s field gives the card current.'],
+      pas(30, 38) + bows(110, 60, 3) + lezer(160, 20)],
+    [['Alleen op een paar centimeter.', 'Only within a few centimetres.'],
+      lezer(20, 20) + '<path d="M80 60Q110 40 140 60" class="sig"/><path d="M80 60Q130 30 180 60" class="sig dash"/>' + pas(150, 70) + tx(110, 30, '4 cm', 'mid tiny')],
+    [['Bedrag, toevalsgetal en sleutel geven een code.', 'Amount, random number and key give a code.'],
+      blok(10, 30, 92, L('Bedrag + getal', 'Amount + number'), 'paper') + blok(10, 66, 92, L('Sleutel', 'Key'), 'code') + arrow(108, 60, 132, 60) + bitRow(140, 52, '1011', 18)],
+    [['Een opgevangen code werkt geen tweede keer.', 'A caught code does not work a second time.'],
+      bitRow(30, 52, '1011', 18) + arrow(112, 60, 140, 60) + lezer(150, 20) + '<path d="M150 30L200 90M200 30L150 90" class="w thick hot"/>'],
+    [['De telefoon doet alsof hij een pas is.', 'The phone pretends to be a card.'],
+      phoneBox(50, 30) + bows(96, 60, 3) + lezer(160, 20)],
   ],
   'app-vak-decibel-en-gehoor': [
     [['Elke 10 decibel is tien keer zoveel.', 'Every 10 decibels is ten times as much.'],
