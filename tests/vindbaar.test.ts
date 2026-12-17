@@ -29,6 +29,13 @@ describe('losse pagina\'s per pad, les en begrip', () => {
     }
   });
 
+  it('delen één stijlbestand, zodat de opmaak niet in elke pagina opnieuw staat', () => {
+    for (const p of pages) {
+      expect(p.html, p.dir).not.toContain('<style>');
+      expect(p.html, p.dir).toContain('<link rel="stylesheet" href="' + '../'.repeat(p.dir.split('/').length) + 'vindbaar.css">');
+    }
+  });
+
   it('elke link naar een andere losse pagina bestaat', () => {
     for (const p of pages) {
       const depth = p.dir.split('/').length;
