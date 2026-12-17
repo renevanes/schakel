@@ -123,7 +123,7 @@ export function galleryOffer(soort: GallerySort, code: string, wereld?: string):
     '<label class="field"><span>' + t('Wat doet het? (mag leeg)') + '</span><textarea name="uitleg" rows="3" maxlength="300"></textarea></label>' +
     (kid ? '' : '<label class="field"><span>' + t('Van welke bouwer?') + '</span><select name="bouwer" data-builders><option value="">' + t('Even laden…') + '</option></select></label>') +
     '<p class="note">' + (kid
-      ? t('Je ouder of begeleider keurt het eerst goed, daarna kijkt Schakel het na. Alleen je bijnaam staat erbij. Zet nergens je echte naam, school of woonplaats in.')
+      ? t('Wie het account beheert, keurt het eerst goed; daarna kijkt Schakel het na. Alleen je bijnaam staat erbij. Zet nergens je echte naam, school of woonplaats in.')
       : t('Schakel kijkt het na voordat het in de galerij komt. Alleen de bijnaam staat erbij. Zet nergens een echte naam, school of woonplaats in.')) + '</p>' +
     '<div class="row"><button type="submit" class="btn primary">' + icon('send') + t('Stuur in') + '</button><a class="btn" href="#account">' + icon('list') + t('Mijn inzendingen') + '</a></div><p class="say" aria-live="polite"></p></form>';
 }
@@ -157,12 +157,12 @@ export function wireGalleryOffer(root: HTMLElement): void {
 }
 
 export function statusText(e: OwnEntry): string {
-  if (e.status === 'ouder') return t('Ingestuurd. Je ouder of begeleider ziet het bij het account en keurt het goed.');
+  if (e.status === 'ouder') return t('Ingestuurd. Wie het account beheert, ziet het daar en keurt het goed.');
   if (e.status === 'claude') return t('Ingestuurd. Schakel kijkt het na; daarna staat het in de galerij.');
   if (e.status === 'gepubliceerd') return t('Het staat in de galerij. Bedankt voor het delen!');
   return t('Niet geplaatst.') + (e.reden ? ' ' + e.reden : '');
 }
-const statusPill = (s: GalleryStatus): [string, string] => s === 'ouder' ? ['', t('Wacht op een ouder of begeleider')]
+const statusPill = (s: GalleryStatus): [string, string] => s === 'ouder' ? ['', t('Wacht op goedkeuring')]
   : s === 'claude' ? ['', t('Wordt nagekeken')] : s === 'gepubliceerd' ? ['ok', t('In de galerij')] : ['bad', t('Niet geplaatst')];
 
 /* ---------- Op de accountpagina: eigen inzendingen, en voor de ouder: goedkeuren ---------- */

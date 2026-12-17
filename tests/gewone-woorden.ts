@@ -6,6 +6,8 @@
 
 /** Gewone woorden: gewoon Nederlands of Engels, of een samenstelling van woorden die al uitgelegd zijn. Kleine letters. */
 export const GEWOON: string[] = [
+  /* Stond eerder alleen in grown-up, dat weg is (17 dec 2026). */
+  'grown',
   /* Hoe apparaten werken, lessen Soorten batterijen, Waarom een accu slijt, Zonnestroom over de dag en het jaar (17 dec 2026). */
   'aansteekt', 'acid', 'afleest', 'airline', 'azijn', 'bitter', 'bud', 'cotton', 'decemberdag', 'dishwasher', 'freezing', 'gereageerd', 'gesmolten', 'grinds', 'hardst', 'ingeleverd', 'junidag', 'knoopcellen', 'koele', 'kruipen', 'laadbeurt', 'luchtvaartmaatschappij', 'maalt', 'minkant', 'plakband', 'poeder', 'poets', 'powder', 'reacted', 'recyclefabriek', 'recycling', 'sticky', 'terminals', 'teruggeleverde', 'teruggewonnen', 'terugleverde', 'thuisbatterijen', 'vaatwasser', 'vergoeding', 'vinegar', 'voorloopt', 'vriespunt', 'warmen', 'wattenstaafje', 'wegbrandt', 'wegstrepen', 'zuur',
   /* Hoe software werkt en AI laat programmeren op drie niveaus (17 dec 2026). */

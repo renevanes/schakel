@@ -12,7 +12,7 @@ export const lessons3: Record<string, LessonText> = {
     tryText: 'Set a number with the four boxes. The display shows it as a digit. Try 12 as well.',
     snap: 'Inside the block is a translator. It gets a number in light language and knows which bars to switch on. The display is seven lights in the shape of an 8.',
     challenge: 'Make all the digits from 0 to 9 one after the other. Which digit uses the most bars, and which the fewest?',
-    coach: 'Have your child draw an 8 on paper first and count the bars. After that, the block is a translator that knows exactly which bars belong to which digit.',
+    coach: 'Draw an 8 on paper first and count the bars. After that, the block is a translator that knows exactly which bars belong to which digit.',
     intro: {
       what: 'You make a display that shows a number as a real digit, like on an alarm clock or a calculator. Until now you had to add up the values of the lights. Now a block does that for you.',
       happens: 'You set a number with four wires. The display shows the digit right away. For numbers above 9 it stays blank.',
@@ -51,7 +51,7 @@ export const lessons3: Record<string, LessonText> = {
     tryText: 'Watch the green lights. Every tick adds one: 1, 2, 3… up to 15. Then it starts at 0 again.',
     snap: 'The counter remembers a number in four boxes. At every tick it adds one by itself. That is how a computer keeps track of which step of its program it is on.',
     challenge: 'How long does it take for the counter to get back to 0? Time it with a stopwatch and work out how long one tick takes.',
-    coach: 'Have your child count out loud along with the lights. At 7, ask: which lights will flip at the next tick?',
+    coach: 'Count out loud along with the lights. At 7, ask: which lights will flip at the next tick?',
     expect: 'The yellow light blinks. Every time it comes on, the counter adds one: the green lights show 1, 2, 3 up to 15 and then start at 0 again.',
     intro: {
       what: 'You make a counter that counts by itself. A computer uses a counter like this to keep track of which step of its program it is on.',
@@ -97,7 +97,7 @@ export const lessons3: Record<string, LessonText> = {
     tryText: 'This is a small computer, made of everything you have built. Put instructions in the memory and press Start.',
     snap: 'A computer is what you have already built: a ticker, a counter, a memory with instructions, a calculating block and a register. The program is the list of instructions. Give it another program and it does another job.',
     challenge: 'Write a program that counts down from 9 to 0 and then stops.',
-    coach: 'Have your child predict on paper what the program will do first, and then run it. The difference between the plan and what the computer does is exactly how programmers find mistakes.',
+    coach: 'Predict on paper what the program will do first, and then run it. The difference between the plan and what the computer does is exactly how programmers find mistakes.',
     intro: {
       what: 'You write your first program: a list of instructions for a small computer. The computer is made of parts you have already built: the ticker, the counter, the calculating block and the register.',
       happens: 'You choose an instruction for each step, such as add 3 or go back to step 1. When you press Start, the computer walks through the steps and you see the number change.',
@@ -120,7 +120,7 @@ export const lessons3: Record<string, LessonText> = {
     tryText: 'Think of the light in a fridge: the closed door presses a little button and the light goes out. Tap Button to close the door. Tap again: the door opens and the light comes on.',
     snap: 'When the valve is closed, the current goes through the light. Press, and the valve opens: the current takes the easy path, past the light. So 1 becomes 0 and 0 becomes 1.',
     challenge: 'Can you make an ordinary switch again with two inverters in a row?',
-    coach: 'Ask: what is the opposite of on? And of pressed? Let your child put the rule into words before you start building.',
+    coach: 'Ask: what is the opposite of on? And of pressed? Put the rule into words yourself before you start building.',
     intro: {
       what: 'You build the smallest piece of a chip: an inverter. It turns yes into no, and no into yes. Almost every block has lots of them.',
       happens: 'The light is on when you do nothing. When you press the button, it goes out.',
@@ -154,7 +154,7 @@ export const lessons3: Record<string, LessonText> = {
     tryText: 'There are two buttons. The light only glows when you let go of both. Press one, then the other, then both.',
     snap: 'Two valves side by side give the current two paths past the light. One open valve is enough. So the light only glows when nobody presses. This is called a NOR gate.',
     challenge: 'Put the inverter from The inverter after this light. What kind of gate do you get then?',
-    coach: 'Make a table with four rows: nobody, only A, only B, both. Have your child test and fill in every row.',
+    coach: 'Make a table with four rows: nobody, only A, only B, both. Test and fill in every row.',
     intro: {
       what: 'You make a light that only glows when nobody does anything, like a light that says: all quiet. It is a gate you come across a lot in chips.',
       happens: 'The light glows. When you press button A, button B or both, it goes out.',

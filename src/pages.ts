@@ -91,7 +91,7 @@ export function renderHome(): void {
     '<section class="stack" id="paden"><h2 class="sec-title">' + t('Kies je pad') + '</h2><p class="sec-lead">' + t('Volg één onderwerp vanaf het begin. Elke les bouwt voort op wat je al weet.') + '</p>' +
       pathGroups('h3', 'start') + '</section>' +
     monthCard('start') +
-    '<p class="parents-line">' + btnIcon('user') + '<span>' + t('Voor ouders en begeleiders: je kind kan als gast beginnen, zonder account.') + ' <a href="#over">' + t('Over Schakel') + '</a></span></p>';
+    '<p class="parents-line">' + btnIcon('user') + '<span>' + t('Iedereen kan als gast beginnen, zonder account.') + ' <a href="#over">' + t('Over Schakel') + '</a></span></p>';
   enableConceptZoom(view);
   wireQuestions(view);
   const planEl = $('#lamp-plan'), preview = $('#lamp-preview'), toggle = $('#lamp-switch'), switchView = $('#lamp-view');
