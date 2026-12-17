@@ -5,15 +5,16 @@ import { en } from '../src/content/en';
 import { AI_CHAPTER_ID, AI_START, AI_LESSONS, AI_MAIN_LESSONS, AI_TECH_CHAPTER_ID, AI_TECH_LESSONS, AI_TECH_PARTS, SOFTWARE_CHAPTER_ID, SOFTWARE_LESSONS } from '../src/content/ai-lessen';
 import { currentPath, isExtra, kijkOf, pathItems, pathOf, pathProgress } from '../src/paths';
 import { START_TRAIN, START_TEST, startGuess } from '../src/ai-start';
+import { BAD_WRITE, FILE_BYTES, TARGET_TRIANGLES, TRIANGLE_STEPS, asPixels, asText, fps, gameGoal, ownerOf, writeAs } from '../src/ai-software-core';
 import { CHATBOT_START, CHATBOT_STEPS, FIT_TEST, FIT_TRAIN, LAYER_START, RULE_OR_LEARNED, SHAPES, WORLD_CASES, WORLD_ISSUES, bestRound, isXor, oneNeuronXor, pixelFires, shapeGrid } from '../src/ai-core';
 import { BIKE, CORPUS, INPUTS3, LEARN_START, MUSIC_WAIT, SORT_TASKS, bestQuantum, bigrams, compile, firstWords, followers, isMajority, learnStep, learnedRight, osStats, runLines, schedule } from '../src/ai-core';
 
 describe('Hoe AI werkt', () => {
   it('behoudt alle kijklessen en voegt één instaples toe met uitleg, een proefje en vragen, in het Nederlands en het Engels', () => {
-    expect(AI_LESSONS).toHaveLength(61);
-    expect(new Set(AI_LESSONS.map((l) => l.slug)).size).toBe(61);
-    expect(new Set(AI_LESSONS.map((l) => l.widget.w)).size).toBe(61);
-    const src = readFileSync('src/ai.ts', 'utf8') + readFileSync('src/ai-motor.ts', 'utf8') + readFileSync('src/ai-taal.ts', 'utf8') + readFileSync('src/ai-zien.ts', 'utf8') + readFileSync('src/ai-eind.ts', 'utf8') + readFileSync('src/ai-verhaal.ts', 'utf8') + readFileSync('src/ai-stap.ts', 'utf8') + readFileSync('src/ai-vak.ts', 'utf8');
+    expect(AI_LESSONS).toHaveLength(64);
+    expect(new Set(AI_LESSONS.map((l) => l.slug)).size).toBe(64);
+    expect(new Set(AI_LESSONS.map((l) => l.widget.w)).size).toBe(64);
+    const src = readFileSync('src/ai.ts', 'utf8') + readFileSync('src/ai-motor.ts', 'utf8') + readFileSync('src/ai-taal.ts', 'utf8') + readFileSync('src/ai-zien.ts', 'utf8') + readFileSync('src/ai-eind.ts', 'utf8') + readFileSync('src/ai-verhaal.ts', 'utf8') + readFileSync('src/ai-stap.ts', 'utf8') + readFileSync('src/ai-vak.ts', 'utf8') + readFileSync('src/ai-software.ts', 'utf8');
     for (const l of AI_LESSONS) {
       expect(l.slug).toMatch(/^ai-[a-z0-9-]+$/);
       expect(src, l.widget.w).toContain('\n  ' + l.widget.w + ': ');
@@ -39,15 +40,27 @@ describe('Hoe AI werkt', () => {
     expect(currentPath(nl, { done: {}, started: { [AI_LESSONS[3].slug]: 99 } }).key).toBe('ai');
     expect(readFileSync('src/main.ts', 'utf8')).toContain('renderAiLesson(h)');
   });
-  it('houdt de compiler en het besturingssysteem in een extra route met hun oude links en voortgang', () => {
+  it('houdt de compiler, het besturingssysteem, bestanden, geheugen en spellen in een extra route met hun oude links en voortgang', () => {
     const p = pathOf('computer')!;
     const chapters = pathItems(nl, p).filter((l) => l.chapter.key === String(SOFTWARE_CHAPTER_ID));
-    const slugs = ['ai-van-woorden-naar-getallen', 'ai-het-besturingssysteem'];
+    const slugs = ['ai-van-woorden-naar-getallen', 'ai-het-besturingssysteem', 'ai-wat-een-bestand-is', 'ai-een-app-krijgt-geheugen', 'ai-hoe-een-spel-een-wereld-tekent'];
     expect(chapters.map((l) => l.href)).toEqual(slugs.map((slug) => '#' + slug));
     for (const slug of slugs) expect(kijkOf(slug)?.id).toBe(SOFTWARE_CHAPTER_ID);
     expect(chapters.every((l) => isExtra(p, l))).toBe(true);
     expect(pathProgress(nl, { done: { [slugs[0]]: true } }, p).extra.done).toBe(1);
     expect([...AI_MAIN_LESSONS, ...AI_TECH_LESSONS, ...SOFTWARE_LESSONS].map((l) => l.slug).sort()).toEqual(AI_LESSONS.map((l) => l.slug).sort());
+  });
+  it('de proefjes van Van computer tot software kloppen: één rij bytes, een muur om elke app, en alleen de videokaart haalt het doel', () => {
+    expect(asText(FILE_BYTES)).toBe('Robot!');
+    expect(asPixels(FILE_BYTES)).toEqual([[82, 111, 98], [111, 116, 33]]);
+    expect(ownerOf(BAD_WRITE)).toBe('muziek');
+    expect(writeAs('spel', BAD_WRITE, true)).toEqual({ running: ['muziek', 'browser'] });
+    expect(writeAs('spel', BAD_WRITE, false)).toEqual({ running: ['browser', 'spel'], broken: 'muziek' });
+    expect(writeAs('spel', 12, false).running).toHaveLength(3);
+    expect(TRIANGLE_STEPS).toContain(TARGET_TRIANGLES);
+    expect(TRIANGLE_STEPS.some((n) => gameGoal(n, 'processor'))).toBe(false);
+    expect(gameGoal(TARGET_TRIANGLES, 'videokaart')).toBe(true);
+    expect(fps(TARGET_TRIANGLES, 'processor')).toBe(7);
   });
   it('voorspelt de twee aparte tekeningen echt anders na training met twee extra voorbeelden', () => {
     expect(START_TEST.some((a) => START_TRAIN.some((b) => b.pixels === a.pixels))).toBe(false);

@@ -139,7 +139,7 @@ export const LEER_ROUTES: LeerRoute[] = [
         id: 'software', title: ['Waar software zwak is', 'Where software is weak'], sub: ['Programma, geheugen en opstarten', 'Program, memory and starting up'],
         vraag: ['Waarom kan een programma dingen doen die de maker niet bedoelde?', 'Why can a program do things its maker did not intend?'],
         eind: ['Je begrijpt dat programma en gegevens in hetzelfde geheugen staan, en waarom dat soms gevaarlijk is.', 'You understand that program and data sit in the same memory, and why that is sometimes dangerous.'],
-        lessen: [['net-updates', 'kort'], ['net-gijzelsoftware', 'kort'], ['geschiedenis-een-programma-in-het-geheugen', 'volledig'], ['net-te-veel-in-een-vakje', 'volledig'], ['ai-het-besturingssysteem', 'volledig'], ['pc-opstarten', 'volledig'], ['diep-zo-onthoudt-een-eeprom', 'vak']],
+        lessen: [['net-updates', 'kort'], ['net-gijzelsoftware', 'kort'], ['geschiedenis-een-programma-in-het-geheugen', 'volledig'], ['net-te-veel-in-een-vakje', 'volledig'], ['ai-het-besturingssysteem', 'volledig'], ['ai-een-app-krijgt-geheugen', 'volledig'], ['pc-opstarten', 'volledig'], ['diep-zo-onthoudt-een-eeprom', 'vak']],
       },
       {
         id: 'mensen', title: ['Mensen en AI', 'People and AI'], sub: ['Nepberichten en slimme assistenten', 'Fake messages and smart assistants'],
@@ -171,7 +171,7 @@ export const LEER_ROUTES: LeerRoute[] = [
         id: 'informatie', title: ['Informatie in bits', 'Information in bits'], sub: ['Alles wordt getallen', 'Everything becomes numbers'],
         vraag: ['Hoe worden letters, getallen en geluid nullen en enen?', 'How do letters, numbers and sound become zeros and ones?'],
         eind: ['Je ziet dat alles op een computer getallen zijn, en hoe je die inpakt en tegen fouten beschermt.', 'You see that everything on a computer is numbers, and how to pack them and protect them against errors.'],
-        lessen: [['reken-lampjes-zijn-getallen', 'kort'], ['ai-van-woorden-naar-getallen', 'kort'], ['verhaal-apparaten-van-golf-naar-getallen', 'volledig'], ['ai-een-plaatje-is-getallen', 'volledig'], ['idee-inpakken-zonder-verlies', 'volledig'], ['idee-fouten-zelf-herstellen', 'volledig']],
+        lessen: [['reken-lampjes-zijn-getallen', 'kort'], ['ai-van-woorden-naar-getallen', 'kort'], ['verhaal-apparaten-van-golf-naar-getallen', 'volledig'], ['ai-een-plaatje-is-getallen', 'volledig'], ['ai-wat-een-bestand-is', 'volledig'], ['idee-inpakken-zonder-verlies', 'volledig'], ['idee-fouten-zelf-herstellen', 'volledig']],
       },
       {
         id: 'logica', title: ['Logica', 'Logic'], sub: ['Poortwachters die rekenen', 'Gatekeepers that calculate'],

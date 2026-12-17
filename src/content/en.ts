@@ -160,7 +160,7 @@ const chapters: Record<number, [string, string, string[]?]> = {
   13: ['Networks and security', 'How computers talk to each other, and how to keep that safe'],
   11: ['Building a PC', 'Put a real PC together yourself, step by step'],
   10: ['How AI works', 'How a computer learns from examples, from one neuron to a chatbot'],
-  16: ['From computer to software', 'Extra route: how a translator program and operating system work'],
+  16: ['From computer to software', 'Extra route: how words become instructions, apps share one processor and a game draws a world'],
   17: ['Under the hood of AI', 'Extra route: from measuring mistakes to attention in a language model, with a specialist route through the maths under AI'],
   6: ['Own chips', 'Extra route: build what is inside a block yourself'],
   12: ['Even deeper', 'Extra route: make your own brake, switch and relay, and see how a chip is made'],

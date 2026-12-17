@@ -936,6 +936,21 @@ export const KERNPUNTEN: Record<string, Point[]> = {
     ["Het besturingssysteem verdeelt de beurten: elk programma krijgt een paar duizendste seconde.", "The operating system shares out the turns: each program gets a few thousandths of a second."],
     ["Bij elke wissel schrijft de processor op waar het programma was, en dat kost tijd.", "At each switch the processor writes down where the program was, and that takes time."],
   ],
+  'ai-wat-een-bestand-is': [
+    ["Een bestand is een rij getallen van 0 tot en met 255, met een naam.", "A file is a row of numbers from 0 to 255, with a name."],
+    ["Het bestandsformaat is de afspraak die zegt of die getallen letters, kleuren of geluid zijn.", "The file format is the agreement that says whether those numbers are letters, colours or sound."],
+    ["De vaste getallen aan het begin zeggen wat voor bestand het is, ook als de naam niet klopt.", "The fixed numbers at the start say what kind of file it is, even when the name is wrong."],
+  ],
+  'ai-een-app-krijgt-geheugen': [
+    ["Alle apps delen hetzelfde werkgeheugen, en vragen het besturingssysteem om een eigen stuk.", "All apps share the same working memory, and ask the operating system for a piece of their own."],
+    ["De processor controleert bij elke plek of die bij de app hoort: een muur om elke app.", "The processor checks for every place whether it belongs to the app: a wall around every app."],
+    ["Schrijft een app buiten zijn muur, dan stopt alleen die app en lopen de andere door.", "If an app writes outside its wall, only that app stops and the others carry on."],
+  ],
+  'ai-hoe-een-spel-een-wereld-tekent': [
+    ["Een spel tekent zestig keer per seconde een nieuw stilstaand beeld, want het hangt af van wat jij doet.", "A game draws a new still picture sixty times a second, because it depends on what you do."],
+    ["Alles in een spelwereld is gemaakt van driehoekjes, met drie getallen per hoekpunt.", "Everything in a game world is made of triangles, with three numbers per corner."],
+    ["Een videokaart kleurt met duizenden kleine kernen alle puntjes van het scherm tegelijk.", "A graphics card colours all the dots of the screen at once with thousands of small cores."],
+  ],
   'reken-schakelaar-en-lampje': [
     ["Een lampje is aan (1) of uit (0).", "A light is on (1) or off (0)."],
     ["Twee schakelaars na elkaar moeten allebei dicht: dat is EN (AND).", "Two switches one after the other must both be closed: that is AND."],
