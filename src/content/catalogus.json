@@ -400,6 +400,19 @@
         }
       ]
     },
+    "meter": {
+      "naam": "Meetapparaat (multimeter)",
+      "merk": "UNI-T",
+      "typenummer": "UT131B",
+      "aanbod": [
+        {
+          "winkel": "Bits & Parts",
+          "url": "https://www.bitsandparts.nl/digitale-multimeter-uni-t-ut131b-p1931766",
+          "prijs": 17.95,
+          "nagekeken": "2026-12-17"
+        }
+      ]
+    },
     "mb": {
       "naam": "micro:bit V2 (Go-set)",
       "merk": "Micro:bit Educational Foundation",

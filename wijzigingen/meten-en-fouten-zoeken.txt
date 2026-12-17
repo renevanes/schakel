@@ -1,0 +1,3 @@
+Nieuwe les Meten en fouten zoeken in Computer bouwen: meet met een meetapparaat (multimeter) de spanning van je voeding en je lampje, piep een draadje door en vind zo zelf een fout.
+Je spullen stelt het meetapparaat voor, en het staat met winkel en prijs bij Bestellen.
+Bij Bestellen breken lange namen op een smal scherm netjes af, met een afbreekstreepje.

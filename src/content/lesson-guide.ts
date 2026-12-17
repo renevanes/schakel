@@ -4,6 +4,7 @@ const estimates: Record<string, Estimate> = {
   'je-spullen': [10, 15, 1],
   'het-prikbord': [10, 15, 1],
   'je-eerste-lampje': [15, 25, 1],
+  'meten-en-fouten-zoeken': [15, 25, 1],
   'de-seinlamp': [20, 30, 1],
   'de-onzichtbare-vinger': [25, 40, 2],
   'het-nachtlampje': [25, 40, 2],

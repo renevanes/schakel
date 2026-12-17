@@ -44,6 +44,13 @@ const DRAW: Record<string, () => string> = {
     '<circle cx="62" cy="34" r="5" fill="#e23b3b"/>' + leg('M78 64v14M90 64v14') + '<text x="66" y="56" font-size="11" font-weight="700" fill="#e9eff4" style="font-family:var(--mono)">5V</text>' + sign(78, 90, '+') + sign(90, 90, '−'),
 };
 
+DRAW.meter = () => '<rect x="30" y="6" width="46" height="78" rx="7" fill="#e8b21c"/><rect x="36" y="12" width="34" height="17" rx="2" fill="#c9d8c2"/>' +
+  '<text x="53" y="25" font-size="10" font-weight="700" text-anchor="middle" fill="#20252b" style="font-family:var(--mono)">5 V</text>' +
+  '<circle cx="53" cy="50" r="11" fill="#20252b"/><path d="M53 50l-6-7" stroke="#e9eff4" stroke-width="3" stroke-linecap="round"/>' +
+  '<circle cx="43" cy="74" r="3.5" fill="#20252b"/><circle cx="63" cy="74" r="3.5" fill="#e23b3b"/>' +
+  '<path d="M63 74C82 80 90 48 101 30" fill="none" stroke="#e23b3b" stroke-width="3" stroke-linecap="round"/><path d="M43 74C58 92 96 86 106 64" fill="none" stroke="#20252b" stroke-width="3" stroke-linecap="round"/>' +
+  leg('M101 30l5-9M106 64l6-6');
+
 const how = (kind: string): string => ({
   bb: t('Een rode en een blauwe lijn langs de rand, en een gleuf in het midden.'), wire: t('Een pinnetje aan elke kant. De kleur maakt niet uit.'),
   led: t('De lange poot is plus. Het kapje heeft één platte kant: daar zit min.'), res: t('Een staafje met gekleurde ringen. De waarde staat ook op het papieren strookje.'),

@@ -177,7 +177,7 @@ export const NAMEN: string[] = [
   'ImageNet', 'Papert', 'McCulloch', 'Pitts', 'LeNet', 'MNIST', 'XGBoost', 'HNSW', 'Bayes', 'Hamming', 'CAM', 'Minsky', 'Firth', 'Word2vec', 'ASML', 'AlphaGo', 'COBOL', 'DAC', 'EFI', 'ENIAC', 'ESP', 'ESP32s', 'FAT32', 'GPS', 'NOW', 'NTC', 'QAM', 'RTC', 'AlexNet', 'AWQ', 'DPO', 'EWC', 'GPTQ', 'KL', 'LoRA', 'QLoRA', 'CIPO', 'COPI', 'CRC', 'CS', 'DRC', 'FR', 'KiCad', 'PCB', 'SCK', 'SCL', 'SDA', 'SMD', 'FN', 'FP', 'McNemar', 'ROC', 'TP', 'FPGAs', 'FPGA’s', 'FSM', 'FlashAttention', 'PyTorch', 'RoPE', 'AOI21', 'DMA', 'HCT', 'JIT', 'KiB', 'MESI', 'MOS', 'MiB', 'NAND2', 'NOR3', 'TiB', 'nMOS', 'pMOS', 'GB', 'MSE', 'ECE', 'SGD', 'FLOP', 'KCL', 'KVL', 'SPICE', 'McCluskey', 'IPC', 'NVMe', 'Nand2Tetris', 'UTF', 'Boole', 'Claude', 'George', 'Shannon', 'Seymour', 'Secure', 'Gold', 'Whisper', 'MCP', 'PUE', 'Rosenblatt', 'Act', 'Agency', 'Digital', 'Energieagentschap', 'Fourier', 'Internationaal', 'International', 'Nyquist', 'Services',
   'AES', 'BGP', 'DHCP', 'FIDO2', 'LGA1700', 'TLS', 'VPN',
   'AA', 'AAA', 'AMD', 'Intel', 'BOOT', 'BOOTSEL', 'ESAPE', 'BV', 'MIT', 'SLO', 'GitHub', 'DigiKey', 'TME', 'macOS', 'JavaScript',
-  'DevKit', 'DevKitM', 'GL5528', 'CD4511', 'N3904', 'TO', 'HD44780', 'AO3400', 'BC547', 'SG90', 'LCD1602', 'Thonny',
+  'DevKit', 'DevKitM', 'GL5528', 'CD4511', 'N3904', 'TO', 'HD44780', 'AO3400', 'BC547', 'SG90', 'UNI', 'UT131B', 'LCD1602', 'Thonny',
   'ABCD', 'EFGH', 'JKLM', 'NPQR', 'HOI', 'SOS', 'CarryIn', 'CarryOut', 'DisplayPort', 'HyperText',
   /* Formules van poorten met ingangen A, B en C (AB + BC + AC), en een hexadecimaal getal. */
   'AB', 'AC', 'BC', 'FF',

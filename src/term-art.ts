@@ -212,6 +212,13 @@ function arts(): Record<string, Art> {
     datasheet: [t('Het gegevensblad (datasheet) vertelt welk pootje wat doet en hoeveel stroom mag.'),
       '<rect x="60" y="6" width="120" height="108" rx="4" class="part"/>' + chip(86, 24, '', 4, 1) +
       [0, 1, 2].map((i) => '<path d="M74 ' + (88 + i * 9) + 'H' + (166 - i * 20) + '" class="w fine"/>').join('')],
+    multimeter: [t('De twee pennen van het meetapparaat (multimeter) meten de spanning tussen twee plekken, hier 5 volt.'),
+      '<rect x="24" y="8" width="76" height="104" rx="10" class="part"/><rect x="34" y="18" width="56" height="26" rx="3" class="bg"/>' + tx(62, 37, lang === 'en' ? '5.00' : '5,00', 'mid') +
+      '<circle cx="62" cy="72" r="15" class="part"/><path d="M62 72L52 60" class="w"/>' + tx(40, 62, 'V', 'small mid') +
+      '<circle cx="44" cy="102" r="4" class="dot"/><circle cx="80" cy="102" r="4" class="dot"/>' +
+      wire('M190 18V102') + battery(190, 60) +
+      '<path d="M80 102C120 104 140 22 184 22" class="rail plusrail"/><path d="M44 102C80 122 150 110 184 98" class="rail minrail"/>' +
+      '<circle cx="186" cy="22" r="3.5" class="dot"/><circle cx="186" cy="98" r="3.5" class="dot"/>'],
     /* Extra tekeningen voor theoriekaarten, geen eigen begrip. */
     ohm: [t('Spanning = stroom × weerstand. Dek in het driehoekje af wat je zoekt.'),
       tx(120, 26, U() + ' = I × R', 'mid big') + '<path d="M120 40L176 112H64Z" class="part"/><path d="M80 86H160M120 86V112" class="w"/>' +

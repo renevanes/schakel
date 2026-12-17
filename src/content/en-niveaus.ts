@@ -14,6 +14,10 @@ export const niveausEn: LevelTexts = {
     bouwer: { learn: 'A circuit must be closed, and a brake (resistor) limits the current through the light (LED).', snap: 'Current flows from plus through the resistor and the LED back to minus. The LED only lets current through one way: long leg (anode) to plus. The 220 ohm resistor keeps the current at about 14 milliamps.' },
     maker: { learn: 'Closed loop, diode behaviour of the LED and sizing the series resistor with Ohm’s law.', snap: 'I = (5 V − 2 V) / 220 Ω ≈ 14 mA, well under the 20 mA of a standard LED. Without a series resistor only the internal resistance of supply and LED sets the current, and that ends badly.' },
   },
+  'meten-en-fouten-zoeken': {
+    bouwer: { learn: 'You measure voltage with a multimeter and use it to find a break in the circuit.', snap: 'A multimeter set to 20 V measures the voltage difference between its two probes. There are 5 V across the power supply, about 2 V across the LED and the rest across the resistor. The beep test checks whether there is a connection; you always do it with the power disconnected.' },
+    maker: { learn: 'Measuring voltage across components, Kirchhoff’s voltage law in practice and finding faults by measuring along the circuit.', snap: 'The sum of the voltages around a closed loop is zero: 5 V = 2 V (LED) + 3 V (resistor). Measure relative to minus along the loop; where the voltage drops away, that is the break. The beep test measures a low resistance and you only do it with the power off.' },
+  },
   'de-seinlamp': {
     bouwer: { learn: 'A button (switch) opens and closes the circuit. A computer calls closed 1 and open 0.', snap: 'The button is a break in the circuit that your finger closes. Two states, on and off, are enough to pass on information: that is why a computer works with ones and zeros.' },
     maker: { learn: 'A mechanical switch as a binary input, and why two states are the basis of digital logic.', snap: 'A tactile switch shorts two pairs of pins. In digital circuits such a contact usually gets a pull-up or pull-down resistor, so the input never floats.' },

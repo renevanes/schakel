@@ -38,7 +38,7 @@ export function chapterKits(content: Content, chapters: number[]): Kit[] {
 /** De soort van een onderdeel, voor Alle spullen: bord en stroom, lampjes en schermpjes, kleine onderdelen of blokjes (chips). */
 export type PartGroup = 'bord' | 'licht' | 'klein' | 'chip';
 export function partGroup(id: string): PartGroup {
-  if (['bb', 'wire', 'dupont', 'pwr'].includes(id)) return 'bord';
+  if (['bb', 'wire', 'dupont', 'pwr', 'meter'].includes(id)) return 'bord';
   if (['led', 'seg', 'lcd'].includes(id)) return 'licht';
   if (/^c\d/.test(id) || id === 'sram' || id === 'eeprom') return 'chip';
   return 'klein';
