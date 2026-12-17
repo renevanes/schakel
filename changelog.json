@@ -1,5 +1,12 @@
 [
   {
+    "version": "0.321",
+    "date": "2026-12-17",
+    "changes": [
+      "Nieuwe route Digitaal veilig werken: nepberichten herkennen, veilig inloggen, het slotje, gijzelsoftware en reservekopieën, en de cloud."
+    ]
+  },
+  {
     "version": "0.320",
     "date": "2026-12-17",
     "changes": [
