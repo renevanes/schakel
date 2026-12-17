@@ -1,0 +1,2 @@
+Nieuwe begrippen over veilig online: wachtwoord, wachtwoordkluis, raden met kracht (brute force), tweestapsverificatie, phishing, versleutelen, update, kwetsbaarheid, reservekopie, gijzelsoftware, firewall, malware, hacker, privacy, datalek, certificaat, vingerafdruk (hash), digitale handtekening, social engineering, captcha en app-toestemmingen.
+Het begrip NFC legt nu ook RFID uit.
