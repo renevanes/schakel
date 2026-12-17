@@ -57,7 +57,7 @@ describe('elk begrip staat in een les', () => {
   });
   it('wijst bij een AI-begrip de les aan die erover gaat, ook zonder bouwles', () => {
     expect(spotsNl.home.get('transformer')?.slug).toBe('ai-het-transformerblok');
-    expect(spotsNl.home.get('embedding')?.slug).toBe('ai-woorden-als-getallen');
+    expect(spotsNl.home.get('embedding')?.slug).toBe('ai-woorden-als-plekken');
     expect(spotsNl.all.get('transformer')!.length).toBeGreaterThan(2);
   });
   it('houdt de eerste les van een begrip met een bouwles gelijk aan de begrippen per les', () => {

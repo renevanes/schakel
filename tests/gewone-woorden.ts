@@ -8,6 +8,8 @@
 export const GEWOON: string[] = [
   /* Netwerk, vakroute protocollen en routering (17 dec 2026). */
   'acknowledgements', 'apparaatdeel', 'beginnummer', 'bevestigingen', 'bevestigingsnummer', 'broadcastadres', 'convergentietijd', 'cumulatief', 'cumulative', 'daarvóór', 'greeting', 'groetje', 'hashfunctie', 'heen-en-weers', 'heen-en-weertijd', 'hop', 'host', 'hostdeel', 'huisadressen', 'internetmodel', 'Internetproviders', 'kabelkopje', 'klokslag', 'netwerkadres', 'protocolstapel', 'reserveweg', 'retransmit', 'schaalfactor', 'selectieve', 'selective', 'shortage', 'slow', 'spine-leaf', 'spine-leaf-opbouw', 'standaardroute', 'stray', 'tabblad', 'tekort', 'telefoonlijnen', 'thuisnetwerken', 'timeout', 'transport', 'verdwaald', 'virtueel', 'Volgnummers', 'wrapping', 'zelfde',
+  /* Rekenen met woorden en de voeding in de vakroute (dubbele stof samengevoegd, 17 dec 2026). */
+  'beroepen', 'nurse',
   /* Stonden ook op de pagina Lesdoelen, die weg is (17 dec 2026). */
   'Events', 'Organisaties', 'Organisations', 'Systemen', 'auteursrecht', 'beoordelen', 'beperkingen', 'beroep', 'collecting', 'covered', 'environment', 'events', 'exploring', 'influence', 'organisaties', 'organisations', 'primary', 'schadelijke', 'secondary', 'structures', 'systemen', 'teacher', 'teacher’s', 'verkennen', 'verzamelen',
   /* Netwerk, deel Onder de motorkap (route Beveiliging, maat Vak, 16 dec 2026). */

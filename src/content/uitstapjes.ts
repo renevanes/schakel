@@ -72,7 +72,7 @@ export const UITSTAPJES: Uitstapje[] = [
     p: ['Bel je iemand, dan gaat je stem als getallen naar de dichtstbijzijnde zendmast. Van daar reist hij door glasvezel naar de mast bij de ander.', 'When you call someone, your voice goes as numbers to the nearest phone mast. From there it travels through fibre to the mast near the other person.'] },
   { from: 'app-vak-hoeveel-bits-erdoor-passen', card: 3, to: 'net-koper-en-glasvezel',
     p: ['Glasvezel heeft een heel breed strookje en weinig ruis. Daarom passen er zoveel meer bits door dan door een koperdraad.', 'Fibre has a very wide strip and little noise. That is why so many more bits fit through it than through a copper wire.'] },
-  { from: 'app-het-lampje-dimmen', card: 0, to: 'verhaal-pico-half-aan',
+  { from: 'vak-het-lampje-dimmen', card: 0, to: 'verhaal-pico-half-aan',
     p: ['Een klein rekenbordje als de Pico dimt een lampje precies zo: duizend keer per seconde aan en uit. Je ogen zien alleen het gemiddelde.', 'A small computer board like the Pico dims a light exactly like this: a thousand times per second on and off. Your eyes only see the average.'] },
 
   /* Andere paden naar apparaten. */

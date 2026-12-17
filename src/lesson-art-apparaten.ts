@@ -98,7 +98,7 @@ function mod(x: number, y: number, w: number, a: number, soort: 'AM' | 'FM', dra
 /** Een resonantiepiek. */
 const piek = (x: number, y: number, w: number, h: number, mid: number, br = 0.06): string => '<path d="' + Array.from({ length: 101 }, (_, i) => { const u = i / 100; return (i ? 'L' : 'M') + f1(x + u * w) + ' ' + f1(y - h / (1 + ((u - mid) / br) ** 2)); }).join('') + '" class="sig"/>';
 /** Een blokje met een kort woord. */
-const blok = (x: number, y: number, w: number, label: string, cls = 'chip'): string => box(x, y, w, 26, cls) + tx(x + w / 2, y + 17, label, 'mid tiny');
+const blok = (x: number, y: number, w: number, label: string, cls = 'chip'): string => box(x, y, w, 26, cls) + tx(x + w / 2, y + 17, label, cls === 'chip' ? 'mid tiny chiptx' : 'mid tiny');
 
 /** Een oog van opzij: bol met lens en pupil. */
 const eyeSide = (x: number, y: number, r = 34): string => '<circle cx="' + x + '" cy="' + y + '" r="' + r + '" class="paper"/><ellipse cx="' + (x - r + 6) + '" cy="' + y + '" rx="5" ry="12" class="code"/><path d="M' + (x + r - 4) + ' ' + (y - 20) + 'A' + r + ' ' + r + ' 0 0 1 ' + (x + r - 4) + ' ' + (y + 20) + '" class="sig hot"/>';
@@ -158,46 +158,6 @@ const schip = (x: number, y: number): string => '<path d="M' + x + ' ' + (y - 10
 const veer = (x: number, y: number, dx = 0): string => box(x, y, 100, 40, 'paper') + '<path d="M' + (x + 4) + ' ' + (y + 20) + 'l6 -8 6 16 6 -16 6 16 6 -8" class="w"/>' + box(x + 40 + dx, y + 10, 20, 20, 'chip') + '<path d="M' + (x + 60 + dx) + ' ' + (y + 20) + 'l6 -8 6 16 6 -16 6 16 6 -8" class="w"/>';
 
 export const APPARATEN_ART: Record<string, Art[]> = {
-  'app-watt-en-wattuur': [
-    [['Het lampje gebruikt 2 joule per seconde.', 'The light uses 2 joules per second.'],
-      blok(22, 38, 64, '2 W') + arrow(90, 51, 142, 51) + blok(147, 38, 70, '2 J/s')],
-    [['Twee uur met 2 W kost 4 Wh.', 'Two hours at 2 W uses 4 Wh.'],
-      blok(26, 42, 84, '2 Wh') + blok(126, 42, 84, '2 Wh') + tx(118, 94, '4 Wh', 'mid')],
-    [['Wattuur op het label is de energievoorraad.', 'Watt-hours on the label tell you the energy reserve.'],
-      box(66, 34, 106, 52, 'paper') + box(172, 49, 8, 22) + tx(119, 65, '18,5 Wh / 18.5 Wh', 'mid tiny')],
-    [['Vier muntjes staan voor vier wattuur.', 'Four coins stand for four watt-hours.'],
-      [48, 96, 144, 192].map(x => dot(x, 58, 18, 'code') + tx(x, 62, '1 Wh', 'mid tiny')).join('')],
-  ],
-  'app-spanning-aan-het-eind': [
-    [['De kabel heeft een heen- en terugweg.', 'The cable provides an outbound and a return path.'],
-      blok(16, 44, 49, L('Bron', 'Source')) + blok(170, 44, 55, L('Last', 'Load')) + arrow(65, 48, 167, 48) + arrow(167, 66, 65, 66)],
-    [['Bij 2 A gaat 1 V verloren over de kabel.', 'At 2 A the cable drops 1 V.'],
-      blok(22, 43, 52, '5 V') + arrow(76, 56, 160, 56) + tx(118, 45, '−1 V', 'mid tiny') + blok(165, 43, 52, '4 V')],
-    [['Meet waar de kabel op het werkende apparaat uitkomt.', 'Measure where the cable meets the running device.'],
-      blok(18, 60, 53, '5 V') + arrow(72, 73, 162, 73) + blok(165, 60, 61, L('Last', 'Load')) + box(163, 19, 62, 24, 'screen') + tx(194, 35, '4 V', 'mid tiny') + '<path d="M185 43V58M206 43V58" class="w"/>'],
-    [['Halveer de kabelweerstand en de spanningsval halveert.', 'Halve cable resistance and the voltage drop halves.'],
-      blok(19, 42, 55, '5 V') + arrow(78, 55, 160, 55) + tx(120, 45, '−0.5 V', 'mid tiny') + blok(166, 42, 55, '4.5 V')],
-  ],
-  'app-lading-als-buffer': [
-    [['Bij een korte onderbreking voedt het emmertje de chip.', 'During a brief interruption the capacitor powers the chip.'],
-      blok(15, 44, 52, L('Bron', 'Source'), 'paper') + '<path d="M67 58H87M87 58l16 -10M110 58h12" class="w"/>' + blok(123, 44, 42, 'C') + arrow(166, 57, 178, 57) + blok(181, 44, 42, 'Chip')],
-    [['Bij dezelfde piek zakt 400 µF minder ver dan 100 µF.', 'At the same peak, 400 µF drops less than 100 µF.'],
-      '<path d="M20 88H220M20 88V22" class="w"/><path d="M21 30 H90 L215 47" class="sig"/><path d="M21 30 H90 L215 80" class="sig dash"/>' + tx(209, 42, '400 µF', 'right tiny') + tx(209, 75, '100 µF', 'right tiny')],
-    [['De kleine condensator zit vlak bij de twee voedingspootjes van de chip.', 'The small capacitor is close to the two power pins of the chip.'],
-      box(107, 24, 108, 72, 'chip') + tx(161, 67, 'Chip', 'mid') + '<path d="M66 40H107M66 80H107M66 40V55M66 65V80M50 55H82M50 65H82" class="w thick"/>' + tx(38, 64, 'C', 'mid tiny')],
-    [['Bij 20 milliseconden is in dit model een spanningsdaling van 1 V te zien.', 'At 20 milliseconds the model shows a 1 V drop.'],
-      '<path d="M25 92H220M25 92V21" class="w"/><path d="M26 30L210 74" class="sig"/>' + tx(44, 27, '5 V', 'mid tiny') + tx(205, 69, '4 V', 'right tiny') + tx(211, 108, '20 ms', 'right tiny')],
-  ],
-  'app-het-lampje-dimmen': [
-    [['Bij 25% staat het lampje één van de vier vakjes aan.', 'At 25% the light is on for one out of four slots.'],
-      bitRow(46, 39, '1000', 34)],
-    [['De hoge puls blijft 20 mA; het gemiddelde over vier vakjes is 5 mA.', 'The high pulse remains 20 mA; the average over four slots is 5 mA.'],
-      '<path d="M25 86H225M28 86V24" class="w"/><path d="M30 86V35H76V86H214" class="sig"/><path d="M30 73H214" class="sig dash"/>' + tx(210, 31, '20 mA', 'right tiny') + tx(210, 68, '5 mA', 'right tiny')],
-    [['Een camera kan verschillende beeldrijen op verschillende momenten zien.', 'A camera can see different image rows at different times.'],
-      box(74, 18, 94, 83, 'screen') + lijnen(81, 33, 80, 5, 14)],
-    [['Bij dezelfde piekstroom heeft het tweede rijtje dubbel zoveel aan-tijd.', 'At the same peak current the second row has twice the on-time.'],
-      bitRow(35, 18, '1000', 22) + tx(174, 33, '25%', 'mid') + bitRow(35, 66, '1100', 22) + tx(174, 81, '50%', 'mid')],
-  ],
   /* ---------- Het verhaal ---------- */
   'verhaal-apparaten-wat-een-signaal-is': [
     [['Een signaal tekenen: van links naar rechts de tijd, omhoog en omlaag de waarde. Alleen waar het verandert, zit een boodschap.', 'Drawing a signal: from left to right the time, up and down the value. Only where it changes is there a message.'],
@@ -338,7 +298,7 @@ export const APPARATEN_ART: Record<string, Art[]> = {
   ],
   'app-getallen-terug-naar-geluid': [
     [['Getallen gaan erin, een spanning komt eruit.', 'Numbers go in, a voltage comes out.'],
-      bitRow(10, 52, '1101', 14) + arrow(78, 60, 96, 60) + box(98, 40, 50, 40, 'chip') + tx(123, 64, 'DAC', 'mid tiny') + arrow(150, 60, 166, 60) + stairs(168, 60, 62, 30, 1, 3, 10)],
+      bitRow(10, 52, '1101', 14) + arrow(78, 60, 96, 60) + box(98, 40, 50, 40, 'chip') + tx(123, 64, 'DAC', 'mid tiny chiptx') + arrow(150, 60, 166, 60) + stairs(168, 60, 62, 30, 1, 3, 10)],
     [['Vier schakelaars van 8, 4, 2 en 1: hier staan 8 en 2 aan, samen 10.', 'Four switches of 8, 4, 2 and 1: here 8 and 2 are on, together 10.'],
       sw(30, 30, true, '8') + sw(70, 30, false, '4') + sw(110, 30, true, '2') + sw(150, 30, false, '1') + tx(204, 54, '= 10', 'mid small')],
     [['Uit de DAC komt een trapje met scherpe hoekjes.', 'What comes out of the DAC is a staircase with sharp corners.'],
@@ -370,7 +330,7 @@ export const APPARATEN_ART: Record<string, Art[]> = {
     [['Een uur muziek tegen een uur video.', 'An hour of music against an hour of video.'],
       box(40, 88, 40, 12, 'code') + tx(60, 114, L('muziek', 'music'), 'mid tiny') + box(140, 16, 70, 84, 'code') + tx(175, 114, 'video', 'mid tiny')],
     [['Van zanger tot oor: microfoon, getallen, internet, DAC, oortje.', 'From singer to ear: microphone, numbers, internet, DAC, earbud.'],
-      mic(24, 60) + arrow(40, 60, 54, 60) + bitRow(56, 52, '10', 12) + arrow(86, 60, 100, 60) + box(102, 48, 30, 24, 'paper') + arrow(134, 60, 148, 60) + box(150, 48, 30, 24, 'chip') + tx(165, 64, 'DAC', 'mid tiny') + arrow(182, 60, 196, 60) + ear(204, 60)],
+      mic(24, 60) + arrow(40, 60, 54, 60) + bitRow(56, 52, '10', 12) + arrow(86, 60, 100, 60) + box(102, 48, 30, 24, 'paper') + arrow(134, 60, 148, 60) + box(150, 48, 30, 24, 'chip') + tx(165, 64, 'DAC', 'mid tiny chiptx') + arrow(182, 60, 196, 60) + ear(204, 60)],
   ],
   'app-golven-zonder-lucht': [
     [['In de ruimte is geen lucht: geluid komt niet over, een radiogolf wel.', 'In space there is no air: sound does not get across, a radio wave does.'],
@@ -430,7 +390,7 @@ export const APPARATEN_ART: Record<string, Art[]> = {
     [['Tussen twee zenders hoor je ruis.', 'Between two stations you hear noise.'],
       '<path d="M20 60' + Array.from({ length: 60 }, (_, i) => 'L' + f1(20 + i * 3.4) + ' ' + f1(60 + 22 * Math.sin(i * 12.9) * Math.cos(i * 5.3))).join('') + '" class="sig"/>' + radio(170, 84)],
     [['Een hele radio op een chipje, met alleen een antenne en een kristal ernaast.', 'A whole radio on a chip, with only an antenna and a crystal beside it.'],
-      box(80, 40, 60, 40, 'chip') + tx(110, 64, 'radio', 'mid tiny') + '<path d="M140 60H180V20" class="w"/>' + box(40, 52, 24, 16, 'iron')],
+      box(80, 40, 60, 40, 'chip') + tx(110, 64, 'radio', 'mid tiny chiptx') + '<path d="M140 60H180V20" class="w"/>' + box(40, 52, 24, 16, 'iron')],
   ],
   'app-digitale-radio': [
     [['Digitale radio zendt het ingepakte geluid als bits.', 'Digital radio broadcasts the packed sound as bits.'],

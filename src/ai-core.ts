@@ -103,19 +103,6 @@ export function bigrams(lines: string[]): Bigrams {
 export const followers = (m: Bigrams, word: string): [string, number][] => [...(m.get(word) ?? new Map<string, number>()).entries()].sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]));
 export const firstWords = (lines: string[]): string[] => [...new Set(lines.map((l) => tokens(l)[0]))];
 
-/* ---------- AI laten programmeren ---------- */
-/** Wat de AI schreef voor tel 30 en 12 op en laat het zien: Min had Plus moeten zijn. */
-export const AI_PROGRAM: number[] = [1 * 16 + 4, 3 * 16 + 5, 5 * 16, 0, 30, 12];
-/** De opdrachten die je op een regel kunt kiezen: Laad, Plus, Min, Toon, Stop. */
-export const SWAP_CODES = [1, 2, 3, 5, 0];
-/** Zet op regel i een andere opdracht; de plek blijft wat de AI schreef. */
-export function setCode(prog: number[], i: number, code: number): number[] {
-  const out = [...prog];
-  out[i] = code * 16 + (code === 5 || code === 0 ? 0 : AI_PROGRAM[i] & 15);
-  return out;
-}
-export const runProgram = (prog: number[]): { out: number; halted: boolean } => { const mem = Array(16).fill(0) as number[]; prog.forEach((v, i) => { mem[i] = v; }); const c = run(mem, 200); return { out: c.out, halted: c.halted }; };
-
 /* ---------- Slim en veilig ---------- */
 export type Bin = 'ai' | 'check' | 'niet';
 export const SORT_TASKS: { what: Words; bin: Bin }[] = [
@@ -250,7 +237,7 @@ export const MAT_W = [[1, 2, 0], [0, 1, 3]];
 export const MAT_GOAL = [4, 7];
 export const MAT_MAX = 3;
 
-/* ---------- Woorden als getallen ---------- */
+/* ---------- Rekenen met woorden ---------- */
 /** Elk woord een rij van zes getallen: mens, koninklijk, vrouw, dier, jong, blaft. Op de kaart staat het op pos. */
 export interface WordVec { w: Words; v: number[]; pos: [number, number] }
 export const WORD_VECS: WordVec[] = [

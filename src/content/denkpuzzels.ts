@@ -531,11 +531,4 @@ export const DENKPUZZELS: Record<string, Denkpuzzel> = {
     hints: [['30 decibel is drie stappen van 10.', '30 decibels is three steps of 10.'], ['Elke stap is keer 10.', 'Every step is times 10.']],
     uitwerking: ['Drie stappen van keer 10: 10 × 10 × 10 = 1000 keer zoveel vermogen. Daarom rekenen technici in decibel: optellen is veel makkelijker dan grote getallen vermenigvuldigen.', 'Three steps of times 10: 10 × 10 × 10 = 1000 times as much power. That is why engineers calculate in decibels: adding is much easier than multiplying big numbers.'],
   },
-  'apparaten/29-12': {
-    titel: ['Snel laden', 'Fast charging'],
-    vraag: ['Een gewone lader geeft 5 volt en 3 ampère. Een snellader geeft 9 volt en 3 ampère. Hoeveel watt geeft de snellader meer?', 'An ordinary charger gives 5 volts and 3 amps. A fast charger gives 9 volts and 3 amps. How many more watts does the fast charger give?'],
-    antwoord: 12, eenheid: ['watt', 'watts'],
-    hints: [['Reken voor allebei het vermogen uit.', 'Work out the power for both.'], ['5 × 3 en 9 × 3.', '5 × 3 and 9 × 3.']],
-    uitwerking: ['De gewone lader geeft 5 × 3 = 15 watt, de snellader 9 × 3 = 27 watt: 12 watt meer. Door de spanning te verhogen in plaats van de stroom, hoeft de kabel niet dikker en wordt hij minder warm.', 'The ordinary charger gives 5 × 3 = 15 watts, the fast charger 9 × 3 = 27 watts: 12 watts more. By raising the voltage instead of the current, the cable does not need to be thicker and gets less warm.'],
-  },
 };

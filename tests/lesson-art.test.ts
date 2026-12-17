@@ -40,4 +40,19 @@ describe('de tekeningen bij de kijklessen', () => {
       expect((html.match(/<g\b/g) ?? []).length).toBe((html.match(/<\/g>/g) ?? []).length);
     }
   });
+  it('zetten tekst op een donkere chip in een lichte kleur', () => {
+    const fout: string[] = [];
+    for (const k of lessonArtKeys()) for (let n = 0; n < k.cards; n++) {
+      const html = lessonArt(k.slug, n);
+      const rects: { x: number; y: number; w: number; h: number; chip: boolean; at: number }[] = [];
+      for (const m of html.matchAll(/<rect x="([\d.-]+)" y="([\d.-]+)" width="([\d.]+)" height="([\d.]+)"[^>]*class="([^"]*)"/g))
+        rects.push({ x: +m[1], y: +m[2], w: +m[3], h: +m[4], chip: m[5].split(' ').includes('t-chip'), at: m.index });
+      for (const t of html.matchAll(/<text x="([\d.-]+)" y="([\d.-]+)" class="([^"]*)">([^<]*)/g)) {
+        const x = +t[1], y = +t[2];
+        const onder = rects.filter((r) => r.at < t.index && x > r.x && x < r.x + r.w && y > r.y && y < r.y + r.h).pop();
+        if (onder?.chip && !t[3].includes('t-chiptx')) fout.push(`${k.slug} kaart ${n}: ${t[4]}`);
+      }
+    }
+    expect(fout).toEqual([]);
+  });
 });

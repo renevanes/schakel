@@ -10,7 +10,6 @@ import { keuzeRondes, orderWidget, twoWayWidget } from './kijk-widgets';
 import { icon } from './icons';
 import { lang, t } from './i18n';
 import './apparaten.css';
-import { VOEDING_WIDGETS } from './voeding';
 
 const w = (x: readonly [string, string]): string => (lang === 'en' ? x[1] : x[0]);
 const num = (n: number, d = 0): string => n.toLocaleString(lang === 'en' ? 'en-GB' : 'nl-NL', { maximumFractionDigits: d, minimumFractionDigits: d });
@@ -976,18 +975,8 @@ const shannonRekenen = keuzeRondes(SHANNON_RONDES.length, (i) => (SHANNON_RONDES
 const blokjesKleiner = keuzeRondes(DCT_RONDES.length, (i) => t('Er blijven ') + DCT_RONDES[i] + t(' getallen over.'), (i) => 64 / DCT_RONDES[i], DCT_KEUZES, (v) => v + t(' keer'), t('Deel de 64 door wat er overblijft.'), (i) => t('Goed: ') + 64 / DCT_RONDES[i] + t(' keer kleiner.'), t('Hoe minder getallen overblijven, hoe kleiner de foto, en hoe meer je ziet dat hij kleiner is.'));
 
 const APP_SET: KijkSet = {
-  lessons: APP_LESSONS, chapter: APP_CHAPTER, home: '#pad-apparaten', widgets: { ...VOEDING_WIDGETS, onweer, toon, oorVeilig: oorVeiligW, spreekspoel, knipperToon, klankkleur, versterker, meetsnelheid, bitsPerMeting, dacTrap, mp3, buffer, luchtNodig, antenne, amFm, afstemmen, ontvangerKeten, klif, hoogLaag, staafKegel, scherpGenoeg, rgbMengen, beeldjes, cameraKeten, videoVerschil, lijnVoorLijn, beeldsignaal, lcdLaag, oledLcd, kabel, tvKeten, aanraak, batterijSerie, accuDuur, kwhRekenen, wisselspanning, trafo, netKeten, zonHoek, windkracht, opslagDuur, netBalans, elektromagneet, motor, dynamo, stappen, magnetronTijd, panTest, koelRondje, wasStanden, irCode, gpsAfstand, echoAfstand: echoAfstandW, welkeSensor, telefoonDelen, fotoKeten, decibelRekenen, blokTonen, kantelRekenen, bandbreedte: bandbreedteW, shannonRekenen, blokjesKleiner },
+  lessons: APP_LESSONS, chapter: APP_CHAPTER, home: '#pad-apparaten', widgets: { onweer, toon, oorVeilig: oorVeiligW, spreekspoel, knipperToon, klankkleur, versterker, meetsnelheid, bitsPerMeting, dacTrap, mp3, buffer, luchtNodig, antenne, amFm, afstemmen, ontvangerKeten, klif, hoogLaag, staafKegel, scherpGenoeg, rgbMengen, beeldjes, cameraKeten, videoVerschil, lijnVoorLijn, beeldsignaal, lcdLaag, oledLcd, kabel, tvKeten, aanraak, batterijSerie, accuDuur, kwhRekenen, wisselspanning, trafo, netKeten, zonHoek, windkracht, opslagDuur, netBalans, elektromagneet, motor, dynamo, stappen, magnetronTijd, panTest, koelRondje, wasStanden, irCode, gpsAfstand, echoAfstand: echoAfstandW, welkeSensor, telefoonDelen, fotoKeten, decibelRekenen, blokTonen, kantelRekenen, bandbreedte: bandbreedteW, shannonRekenen, blokjesKleiner },
   cover: () => '',
-  related: (lesson) => {
-    const links: Record<string, { href: string; title: readonly [string, string] }> = {
-      'app-watt-en-wattuur': { href: '#pc-voeding-en-warmte', title: ['Voeding en warmte', 'Power and heat'] },
-      'app-spanning-aan-het-eind': { href: '#theorie-stroom-en-spanning', title: ['Stroom en spanning', 'Current and voltage'] },
-      'app-lading-als-buffer': { href: '#theorie-het-emmertje', title: ['Het emmertje en de tik', 'The bucket and the tick'] },
-      'app-het-lampje-dimmen': { href: '#app-getallen-terug-naar-geluid', title: ['Getallen terug naar geluid', 'Numbers back to sound'] },
-    };
-    const link = links[lesson.slug];
-    return link ? [{ href: link.href, title: w(link.title) }] : [];
-  },
   end: t('Je weet nu hoe geluid en beeld getallen worden, hoe een scherm ze laat zien, waar de stroom vandaan komt, hoe een motor draait, hoe apparaten in huis werken en wat er in je telefoon zit.'),
 };
 export const renderAppLesson = (slug: string): void => renderKijkLesson(APP_SET, slug);

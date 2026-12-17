@@ -38,3 +38,19 @@ export function profileStorageKey(key: string, suffix: string, sections: Readonl
 export function profilePhotoKey(key: IDBValidKey, suffix: string): boolean {
   return typeof key === 'string' && key.endsWith(suffix) && /^foto\.[a-z0-9-]+$/.test(key.slice(0, key.length - suffix.length));
 }
+
+/** Zet de voortgang van lessen die verhuisd of samengevoegd zijn op de nieuwe les. Wat de nieuwe les al had, blijft staan. */
+export function moveProgress(current: Store, moved: Record<string, string>): boolean {
+  let changed = false;
+  for (const key of ['done', 'started', 'at', 'viewed', 'looked', 'levels'] as const) {
+    const book = current[key] as Record<string, unknown> | undefined;
+    if (!book) continue;
+    for (const [from, to] of Object.entries(moved)) {
+      if (!(from in book)) continue;
+      if (!(to in book)) book[to] = book[from];
+      delete book[from];
+      changed = true;
+    }
+  }
+  return changed;
+}

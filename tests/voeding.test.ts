@@ -1,21 +1,23 @@
 import { describe, expect, it } from 'vitest';
-import { APP_LESSONS, APP_PARTS } from '../src/content/apparaten-lessen';
+import { APP_LESSONS } from '../src/content/apparaten-lessen';
+import { VAK_LESSONS } from '../src/content/vak-lessen';
 import { VOEDING_LESSEN, VOEDING_PROEVEN, uitkomstVoeding, type ProefNaam } from '../src/content/voeding-lessen';
-import { APPARATEN_ART } from '../src/lesson-art-apparaten';
+import { VAK_ART } from '../src/lesson-art-vak';
 
-describe('Energie en voeding', () => {
-  it('heeft vier opeenvolgende lessen met kaarten, vragen en proefjes', () => {
-    expect(APP_PARTS.at(-1)?.first).toBe(VOEDING_LESSEN[0].slug);
-    expect(APP_LESSONS.slice(-4)).toEqual(VOEDING_LESSEN);
+describe('Voeding van een schakeling', () => {
+  it('staat in de vakroute van Computer bouwen, met kaarten, vragen en proefjes', () => {
+    const slugs = VAK_LESSONS.map((l) => l.slug);
+    expect(slugs.indexOf('vak-spanning-aan-het-eind')).toBe(slugs.indexOf('vak-de-wetten-van-stroom') + 1);
+    expect(slugs.slice(slugs.indexOf('vak-condensatoren-en-tijd') + 1).slice(0, 2)).toEqual(['vak-lading-als-buffer', 'vak-het-lampje-dimmen']);
     for (const lesson of VOEDING_LESSEN) {
-      expect(APPARATEN_ART[lesson.slug]).toHaveLength(lesson.cards.length);
-      expect(lesson.cards.every(card => card.levels?.bouwer?.length === 2 && card.levels.maker?.length === 2)).toBe(true);
+      expect(VAK_LESSONS).toContain(lesson);
+      expect(APP_LESSONS.some((l) => l.slug === lesson.slug)).toBe(false);
+      expect(VAK_ART[lesson.slug]).toHaveLength(lesson.cards.length);
       expect(lesson.quiz[0].opts).toHaveLength(4);
       expect(VOEDING_PROEVEN[lesson.widget.w as ProefNaam].standen.filter(s => uitkomstVoeding(lesson.widget.w as ProefNaam, s.value).gelukt)).toHaveLength(1);
     }
   });
-  it('bewaakt de grensgevallen en juiste standen van de vier modellen', () => {
-    expect(VOEDING_PROEVEN.wattuur.standen.map(s => uitkomstVoeding('wattuur', s.value).gelukt)).toEqual([false, false, true, false]);
+  it('bewaakt de grensgevallen en juiste standen van de drie modellen', () => {
     for (const stroom of [0, 0.5, 1, 2]) {
       const spanning = 5 - 0.5 * stroom;
       expect(uitkomstVoeding('spanningsval', stroom).power).toBe(spanning / 5 * 100);

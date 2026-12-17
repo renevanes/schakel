@@ -1,4 +1,5 @@
-import { profileStorageKey, withoutProfileData, type ResetSection } from './progress-core';
+import { moveProgress, profileStorageKey, withoutProfileData, type ResetSection } from './progress-core';
+import { VERPLAATST } from './content/verplaatst';
 import { scoped } from './profiles';
 import { emptyLog, mergeLog, type BuilderLog } from './reward-core';
 import type { PracticeLog } from './practice-core';
@@ -42,6 +43,7 @@ export function loadProfile(): void {
     Object.assign(store.have, v3.have ?? {});
   }
 } catch { /* zonder opslag werkt alles ook */ }
+  moveProgress(store, VERPLAATST);
   setLevel(levelOf(store.level), false);
 }
 /** Kies hoe de uitleg klinkt in alle lessen. Keuzes die je in losse lessen maakte vervallen. De lesteksten wisselen meteen mee. */
