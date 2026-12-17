@@ -359,7 +359,7 @@ export const theory: TheoryPart[] = [
       {
         slug: 'lekkend-geheugen', title: 'Lekkend geheugen', sub: 'Een emmertje als bit, en waarom je moet verversen', icon: 'cap', lesson: 'het-lekkende-emmertje',
         cards: [
-          { h: 'Een bit in een emmertje', p: 'Je kunt een 1 ook bewaren als lading in een emmertje (condensator). Vol is 1, leeg is 0. Dat kost maar één stroomdeurtje per bit.', w: { t: 'bucket' }, goal: 'Laat het emmertje vollopen.' },
+          { h: 'Een bit in een emmertje', p: 'Je kunt een 1 ook bewaren als lading in een emmertje (condensator). Vol is 1, leeg is 0. Dat kost maar één stroomdeurtje per bit.', w: { t: 'bucket' }, goal: 'Kies de grootste stroomrem en kijk hoe lang het vollopen dan duurt.' },
           { h: 'Het lekt', p: 'Een emmertje houdt zijn lading niet voor altijd vast. Via het stroomdeurtje en het materiaal eromheen loopt het langzaam leeg. Na een tijdje lees je een 0 waar een 1 stond.' },
           { h: 'Verversen', p: 'Daarom leest het werkgeheugen elk bit steeds opnieuw: is het emmertje boven de helft, dan vult het hem weer helemaal. Dat heet verversen (refresh), en het gebeurt vijftien keer per seconde.' },
         ],

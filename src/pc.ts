@@ -320,7 +320,7 @@ export function renderKijkLesson(set: KijkSet, slug: string): void {
         return lessonCover({
           title: w(L.title), goal: w(L.goal), learn: w(L.learn),
           plek: plekKop(plek), pills: (store.done[L.slug] ? '<span class="pill ok">' + t('Klaar') + '</span>' : '') + (leveled ? levelPill(level) : ''),
-          media: media ? artTeaser(media, computer) : '',
+          media: media ? artTeaser(media) : '',
           facts: facts(), showSteps: computer, options: (routeTermsNote(L.slug) + alsoInNote(L.slug)) || undefined,
           description: computer ? coverDescription(w(L.goal), w(L.learn), L.cards[0] && w(L.cards[0].p), w(L.widget.p)) : undefined,
           pace: tryFirst ? '' : paceCard(), start: '<button class="btn primary" type="button" data-go="1">' + icon('play') + (store.done[L.slug] ? t('Doe de les opnieuw') : t('Start de les')) + '</button>',

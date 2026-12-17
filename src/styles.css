@@ -588,16 +588,17 @@ p.q { font: 600 1.125rem var(--display); margin: 0; }
 .goal.ok { border-style: solid; border-color: var(--ok); background: color-mix(in srgb, var(--ok) 14%, transparent); }
 .goal.ok::after { content: " ✓"; color: var(--ok); }
 .bucket { width: 140px; align-self: center; } .bucket.small { width: 90px; }
+.art-teaser > div > .bucket { display: block; margin-inline: auto; }
 .bucket .pail { fill: var(--surface); stroke: var(--ink); stroke-width: 2.5; }
 .bucket .water { fill: #6fb8e8; transform-box: fill-box; }
-.bucket .water.go { animation: vul var(--t, 1.5s) linear forwards; }
-@keyframes vul { from { transform: translateY(0); } to { transform: translateY(-90px); } }
+.bucket .water.go { animation: vul calc(var(--t, 1.5s) * 1.6) linear infinite; }
+@keyframes vul { 0% { transform: translateY(0); } 62.5%, 100% { transform: translateY(-90px); } }
 .bucket .loopfill { transform-origin: bottom; transform-box: fill-box; animation: tikvul 2s ease-in-out infinite alternate; }
 @keyframes tikvul { from { transform: scaleY(.05); } to { transform: scaleY(1); } }
 .ticker { display: flex; gap: 20px; align-items: center; justify-content: center; }
 .lamp.blink i { animation: knip 4s steps(1) infinite; }
 @keyframes knip { 0% { background: var(--c); box-shadow: 0 0 14px var(--c); border-color: var(--c); } 50% { background: var(--bg); box-shadow: none; border-color: var(--line); } }
-@media (prefers-reduced-motion: reduce) { .bucket .loopfill, .lamp.blink i { animation: none; } }
+@media (prefers-reduced-motion: reduce) { .bucket .loopfill, .lamp.blink i, .bucket .water.go { animation: none; } .bucket .water.go { transform: translateY(-90px); } }
 .paper { display: grid; gap: 4px; background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 10px; align-self: center; }
 .pr { display: grid; grid-template-columns: 90px auto; align-items: center; gap: 8px; font: 600 0.875rem var(--display); }
 .pr.sum { border-top: 2px solid var(--ink); padding-top: 4px; }
@@ -1607,10 +1608,7 @@ button.badge:focus-visible { outline: 3px solid var(--brand); outline-offset: 2p
 /* Deelbare lesstappen en voorproefjes, ook met grote tekst op een smal scherm. */
 a.phase { text-decoration: none; }
 .cover-media img, .cover-media svg { max-width: 100%; }
-.teaser-controls { display: flex; flex-wrap: wrap; gap: 6px 10px; align-items: center; margin-top: 6px; }
-.teaser-controls:not(:has(> :not([hidden]))) { display: none; }
-.teaser-controls .btn { min-height: 44px; }
-.art-teaser:not(.teaser-playing) svg *, .art-teaser[data-teaser-auto]:not(.teaser-playing) > div * { animation-play-state: paused !important; }
+.art-teaser:not(.teaser-playing) > div * { animation-play-state: paused !important; }
 [data-lesson-item].is-addressed { outline: 2px solid var(--brand); outline-offset: 3px; border-radius: 5px; }
 
 .cover-intro .cover-facts { margin: 0; gap: 6px; }

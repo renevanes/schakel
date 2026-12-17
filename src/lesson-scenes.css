@@ -124,9 +124,6 @@
 .display-segment.lit { stroke: #ffda84; }
 .printer-sheet[data-motion-value="0"] { opacity: .38; }
 .scene-live.motion-copy { animation: none; }
-.scene-play-row { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem; }
-.scene-play-row .btn { flex: 0 1 auto; min-height: 44px; }
-.scene-play-row .note { margin: 0; }
 
 @media (prefers-reduced-motion: no-preference) {
   .night-world.dark[data-motion-changed] .night-daylight { animation: sky-out 950ms ease-in both; }

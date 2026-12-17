@@ -245,7 +245,7 @@ export const theoryEn: Record<string, TheoryText> = {
   'lekkend-geheugen': {
     title: 'Leaking memory', sub: 'A bucket as a bit, and why you must refresh',
     cards: [
-      ['A bit in a bucket', 'You can also keep a 1 as charge in a bucket (capacitor). Full is 1, empty is 0. That costs just one valve per bit.', 'Let the bucket fill up.'],
+      ['A bit in a bucket', 'You can also keep a 1 as charge in a bucket (capacitor). Full is 1, empty is 0. That costs just one valve per bit.', 'Pick the biggest brake and see how long filling up takes then.'],
       ['It leaks', 'A bucket does not hold its charge forever. Through the valve and the material around it, it slowly drains. After a while you read a 0 where a 1 used to be.'],
       ['Refreshing', 'That is why working memory reads every bit again and again: if the bucket is above half, it fills it up completely. This is called refreshing, and it happens fifteen times a second.'],
     ],
