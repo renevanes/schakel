@@ -1,5 +1,5 @@
 /**
- * Tekeningen bij de stap-voor-staplessen van Hoe AI werkt (content/ai-stap-lessen.ts): één per uitlegkaart.
+ * Tekeningen bij de stap-voor-staplessen van Hoe AI werkt (content/ai-stap/): één per uitlegkaart.
  * Elke tekening laat het voorbeeld van de kaart zien, met de getallen die in de tekst staan.
  */
 import { tx } from './term-art';
