@@ -1671,6 +1671,11 @@ export const KERNPUNTEN: Record<string, Point[]> = {
     ["Grote modellen draaien in rekencentra vol videokaarten, die veel stroom en koeling vragen.", "Big models run in data centres full of graphics cards, which need lots of power and cooling."],
     ["Trainen kost veel meer dan één vraag beantwoorden, maar al die vragen samen tellen ook op.", "Training costs far more than answering one question, but all those questions together add up too."],
   ],
+  'ai-een-mens-beslist': [
+    ["Een AI doet een voorstel; hij kent de gevolgen niet en kan niet ter verantwoording worden geroepen. Een mens beslist.", "An AI makes a proposal; it does not know the consequences and cannot be held to account. A person decides."],
+    ["Hoe groter de gevolgen van een fout en hoe lastiger te herstellen, hoe meer een mens moet meekijken.", "The bigger the consequences of a mistake and the harder to put right, the more a person must look along."],
+    ["Alleen op Akkoord klikken is geen toezicht: echt meekijken vraagt tijd, kennis en de vrijheid om nee te zeggen.", "Only clicking Approve is not oversight: really looking along takes time, knowledge and the freedom to say no."],
+  ],
   'ai-ai-en-de-wereld': [
     ["AI leert van mensen, en dus ook van hun vooroordelen.", "AI learns from people, and so also from their biases."],
     ["AI kan nep maken dat echt lijkt, en kost veel stroom en water.", "AI can make fakes that look real, and uses a lot of power and water."],

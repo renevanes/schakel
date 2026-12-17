@@ -10,6 +10,7 @@ import { AI_OMJEHEEN_LESSONS } from './ai-omjeheen';
 import { AI_STAP_LESSONS } from './ai-stap-lessen';
 import { AI_VAK_LESSONS } from './ai-vak-lessen';
 import { AI_VERDIEPING } from './ai-verdieping';
+import { AI_MENS_TOEZICHT } from './ai-mens-toezicht';
 import { SOFTWARE_ROUTE_LESSONS } from './software-route-lessen';
 import { multi, order } from './kijk-vragen';
 export { AI_START };
@@ -629,11 +630,11 @@ const MAIN = [
   'ai-tekst-in-stukjes', 'ai-een-taalmodel', 'ai-woorden-als-plekken', 'ai-van-scores-naar-kansen', 'ai-kiezen-met-temperatuur', 'ai-een-antwoord-woord-voor-woord',
   'ai-geheugen-en-verzinnen', 'ai-een-antwoord-controleren', 'ai-zo-wordt-een-chatbot-gemaakt',
   'ai-wat-je-hierna-ziet', 'ai-hoe-je-telefoon-je-verstaat', 'ai-eerlijk-voor-iedereen', 'ai-assistenten-die-zelf-doen', 'ai-waar-rekent-ai',
-  'ai-ai-en-de-wereld', 'ai-slim-en-veilig', 'ai-eindproject',
+  'ai-ai-en-de-wereld', 'ai-slim-en-veilig', 'ai-een-mens-beslist', 'ai-eindproject',
 ];
 /* Teksten per niveau uit ai-niveaus.ts; wat hier al staat, wint. */
 for (const l of AI_CONTENT) for (const [i, lv] of Object.entries(AI_NIVEAUS[l.slug] ?? {})) { const c = l.cards[+i]; if (c) c.levels = { ...lv, ...c.levels }; }
-const ALL = [...AI_VERHAAL_LESSONS, ...AI_CONTENT, ...AI_STAP_LESSONS, ...AI_OMJEHEEN_LESSONS, ...AI_VAK_LESSONS];
+const ALL = [...AI_VERHAAL_LESSONS, ...AI_CONTENT, ...AI_STAP_LESSONS, ...AI_OMJEHEEN_LESSONS, ...AI_VAK_LESSONS, AI_MENS_TOEZICHT];
 /* Extra uitlegkaarten (keuze Rene, 14 dec 2026): achter de kaarten die er al waren. */
 for (const l of ALL) l.cards.push(...(AI_VERDIEPING[l.slug] ?? []));
 const get = (slugs: string[]): PcLesson[] => slugs.map((slug) => ALL.find((l) => l.slug === slug)!);

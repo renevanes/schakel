@@ -18,6 +18,7 @@ import { EIND_WIDGETS, importProject } from './ai-eind';
 import { SOFTWARE_WIDGETS } from './ai-software';
 import { OMJEHEEN_WIDGETS, VERHAAL_AI_WIDGETS } from './ai-verhaal';
 import { matchWidget, orderWidget, twoWayWidget } from './kijk-widgets';
+import { TOEZICHT_TAKEN } from './content/ai-mens-toezicht';
 import { renderKijkLesson, type KijkSet, type Widget } from './pc';
 import './ai.css';
 
@@ -226,6 +227,7 @@ const WIDGETS: Record<string, Widget> = {
   },
   chatbot: orderWidget(CHATBOT_STEPS, CHATBOT_START, () => t('Goed zo. Eerst taal leren uit tekst, dan leren van mensen, dan testen.')),
   wereld: matchWidget(WORLD_CASES, () => WORLD_ISSUES.map(w)),
+  toezicht: twoWayWidget(TOEZICHT_TAKEN, ['star', () => t('AI mag het')], ['user', () => t('Mens beslist')], () => t('Alles goed. Hoe groter de gevolgen, hoe meer een mens beslist.')),
   sort: {
     html: () => '<ul class="ai-sort" data-sort></ul><div class="row"><button type="button" class="btn primary" data-check>' + icon('check') + t('Kijk na') + '</button></div><p data-sort-say role="status"></p>',
     mount: (root, done) => {
