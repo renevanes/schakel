@@ -1,0 +1,11 @@
+/** Onderdelen van een pc, voor de tekeningen bij Van jouw computer naar je laptop en Pc samenstellen. */
+import { tx } from './term-art';
+
+export const cpu = (x: number, y: number, s = 40, label = 'CPU'): string => '<rect x="' + (x - s / 2) + '" y="' + (y - s / 2) + '" width="' + s + '" height="' + s + '" rx="4" class="chip"/><path d="M' + (x - s / 2 + 3) + ' ' + (y + s / 2 - 3) + 'l7 0-7-7z" class="gold"/>' + tx(x, y + 4, label, 'mid tiny chiptx');
+export const ram = (x: number, y: number, w = 120, chips = 6): string => '<rect x="' + x + '" y="' + y + '" width="' + w + '" height="26" rx="2" class="pcb"/>' +
+  Array.from({ length: chips }, (_, i) => '<rect x="' + (x + 6 + i * ((w - 12) / chips)) + '" y="' + (y + 4) + '" width="' + ((w - 12) / chips - 4) + '" height="12" rx="1" class="chip"/>').join('') +
+  '<rect x="' + x + '" y="' + (y + 20) + '" width="' + w + '" height="6" class="goldpins"/><rect x="' + (x + w * 0.42) + '" y="' + (y + 20) + '" width="4" height="6" class="bg"/>';
+export const ssd = (x: number, y: number): string => '<rect x="' + x + '" y="' + y + '" width="100" height="22" rx="2" class="pcb"/><rect x="' + (x + 12) + '" y="' + (y + 4) + '" width="26" height="14" rx="1" class="chip"/><rect x="' + (x + 44) + '" y="' + (y + 4) + '" width="26" height="14" rx="1" class="chip"/><rect x="' + (x + 94) + '" y="' + (y + 2) + '" width="6" height="18" class="goldpins"/>';
+export const fan = (x: number, y: number, r = 26): string => '<circle cx="' + x + '" cy="' + y + '" r="' + r + '" class="part"/><g class="spin" style="transform-origin:' + x + 'px ' + y + 'px">' +
+  [0, 72, 144, 216, 288].map((a) => '<path d="M' + x + ' ' + y + 'q' + r * 0.5 + ' ' + -r * 0.2 + ' ' + r * 0.7 + ' ' + -r * 0.65 + 'q' + -r * 0.45 + ' ' + -r * 0.1 + ' ' + -r * 0.7 + ' ' + r * 0.65 + 'z" class="blade" transform="rotate(' + a + ' ' + x + ' ' + y + ')"/>').join('') + '</g><circle cx="' + x + '" cy="' + y + '" r="5" class="chip"/>';
+export const mobo = (x: number, y: number, w: number, h: number): string => '<rect x="' + x + '" y="' + y + '" width="' + w + '" height="' + h + '" rx="4" class="mobo"/>' + '<path d="M' + (x + 10) + ' ' + (y + h - 12) + 'H' + (x + w - 10) + 'M' + (x + 10) + ' ' + (y + h - 20) + 'H' + (x + w - 40) + '" class="trace"/>';
