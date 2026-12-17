@@ -11,6 +11,7 @@ import { LEER_ROUTES, MATEN, routeOf, type LeerRoute, type Maat, type RouteChapt
 import { MAAT_NAMES, aboutHours, itemMinutes, routeItems, routeMaat, routeProgress, setRouteMaat, type RouteItem } from './paths';
 import { kruimelTekst, thuisVan } from './les-plek';
 import { goOn, itemThumb, nextUp, ring, rowBadges, statusChip } from './pages';
+import { hoogsteAfgerondeMaat } from './leertijd-core';
 
 const wd = (x: readonly [string, string]): string => x[lang === 'en' ? 1 : 0];
 /** Waar een les thuishoort: pad › hoofdstuk, net als boven de titel in de les. */
@@ -61,7 +62,8 @@ export function renderRoute(key: string): void {
     fact('book', chapters.length + t(' hoofdstukken') + ' · ' + lessons(pr.total)) + fact('clock', aboutHours(hours)) + fact('list', t('Lessen uit ') + paths(pr.paths)) + '</ul>' + maatKeuze + '</div>' +
     '<div class="ph-go"><div class="path-head">' + ring(pr.share, line, r.kleur) + '<span><b>' + line + '</b></span></div>' +
     nextUp(next.title, '<small>' + next.chapter.title + (resume ? ' · ' + t('Stap ') + store.at![next.slug].n + t(' van ') + store.at![next.slug].of : '') + '</small>', itemThumb(next.home, next)) +
-    goOn(next.href, resume || pr.done ? t('Ga verder') : t('Begin')) + '</div></section>';
+    goOn(next.href, resume || pr.done ? t('Ga verder') : t('Begin')) +
+    (hoogsteAfgerondeMaat(store.done, r) ? '<p class="note route-af">' + t('Je hebt deze route afgerond.') + '</p><a class="btn" href="#bewijs-' + r.key + '">' + btnIcon('check') + t('Bewijs van deelname') + '</a>' : '') + '</div></section>';
   const row = (l: RouteItem) => '<li><a href="' + l.href + '" class="lesson-row has-thumb' + (store.done[l.slug] ? ' done' : '') + (l.slug === next.slug ? ' is-next' : '') + '">' + itemThumb(l.home, l) +
     '<span class="n">' + (store.done[l.slug] ? '✓' : numOf(l.slug)) + '</span><span class="lr-t"><b>' + l.title + '</b><small>' + l.goal + '</small>' +
     '<span class="route-from">' + btnIcon('list') + t('uit ') + plekVan(l.slug, l.home.title) + '</span>' + rowBadges(l) + statusChip(l.slug) + '</span></a></li>';
