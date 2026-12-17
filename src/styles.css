@@ -1500,6 +1500,9 @@ fieldset.field-group .check { font-weight: 400; }
 .hit { display: flex; flex-direction: column; gap: 2px; padding: 8px 0; border-top: 1px solid var(--line); text-decoration: none; color: var(--ink); }
 .hit small { color: var(--muted); }
 .hit span { font-size: 0.875rem; color: var(--muted); }
+.hit mark { background: color-mix(in srgb, var(--brand) 18%, transparent); color: var(--ink); border-radius: 3px; padding: 0 1px; }
+.search-fix { margin: 0; font-weight: 600; }
+.search-fix button.link { font: inherit; }
 #gmore a { display: inline-flex; align-items: center; gap: 6px; }
 #gmore .ic { width: 18px; height: 18px; }
 .term-tabs button { display: inline-flex; align-items: center; gap: 6px; }

@@ -777,6 +777,10 @@ sheet.addEventListener('input', (e) => {
 });
 if (notes.open && notes.cur) showTerm(notes.cur); else syncNotes();
 sheet.addEventListener('input', (e) => { const f = (e.target as HTMLElement).closest<HTMLInputElement>('[data-term-find]'); if (f) showTermHits($('[data-term-hits]', sheet), f.value); });
+sheet.addEventListener('click', (e) => {
+  const fix = (e.target as HTMLElement).closest<HTMLElement>('[data-term-q]'), f = sheet.querySelector<HTMLInputElement>('[data-term-find]');
+  if (fix && f) { f.value = fix.dataset.termQ!; showTermHits($('[data-term-hits]', sheet), f.value); }
+});
 
 const PAGES: Record<string, { tab: string; render: () => void; sub?: boolean }> = {
   werktafel: { tab:'leren', render:renderField },
