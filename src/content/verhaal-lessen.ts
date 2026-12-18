@@ -7,6 +7,7 @@
 import type { PcLesson, Words } from './pc-lessen';
 import { KIJK_VERDIEPING } from './kijk-verdieping';
 import { multi } from './kijk-vragen';
+import { MEER_BOUWEN } from './meer-uitleg/bouwen';
 
 export const VERHAAL_CHAPTER_ID = 15;
 export const VERHAAL_CHAPTER = { key: String(VERHAAL_CHAPTER_ID), title: ['Wat een computer doet', 'What a computer does'] as Words, sub: ['Wat een computer doet, waar hij van gemaakt is en hoe hij steeds kleiner werd', 'What a computer does, what it is made of and how it kept getting smaller'] as Words, icon: 'story' };
@@ -88,3 +89,6 @@ export const VERHAAL_LESSONS: PcLesson[] = [
 ];
 
 for (const l of VERHAAL_LESSONS) l.cards.push(...(KIJK_VERDIEPING[l.slug] ?? []));
+
+/** Extra uitlegkaarten (wens Rene, 18 dec 2026: minstens vijf uitlegschermen vóór de vragen). */
+for (const l of VERHAAL_LESSONS) l.cards.push(...(MEER_BOUWEN[l.slug] ?? []));

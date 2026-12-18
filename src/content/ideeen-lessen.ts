@@ -6,6 +6,7 @@
  */
 import type { PcLesson, Words } from './pc-lessen';
 import { multi } from './kijk-vragen';
+import { MEER_OVERIG } from './meer-uitleg/overig';
 
 export const IDEEEN_CHAPTER_ID = 30;
 export const IDEEEN_CHAPTER = {
@@ -323,3 +324,6 @@ const LEVELS: Record<string, Level[]> = {
 };
 
 export const IDEEEN_LESSONS: PcLesson[] = RAW.map((l) => ({ ...l, cards: l.cards.map((c, i) => ({ ...c, levels: { bouwer: LEVELS[l.slug][i][0], maker: LEVELS[l.slug][i][1] } })) }));
+
+/** Extra uitlegkaarten (wens Rene, 18 dec 2026: minstens vijf uitlegschermen vóór de vragen). */
+for (const l of IDEEEN_LESSONS) l.cards.push(...(MEER_OVERIG[l.slug] ?? []));
