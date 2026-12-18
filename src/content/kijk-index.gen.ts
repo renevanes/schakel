@@ -2,6 +2,7 @@
 import type { KijkIndexChapter } from './kijk-types';
 import { KIJK_DATA_1 } from './kijk-data-1.gen';
 import { KIJK_DATA_2 } from './kijk-data-2.gen';
+import { KIJK_DATA_3 } from './kijk-data-3.gen';
 export const PC_CHAPTER_ID = 9;
 export const AI_CHAPTER_ID = 10;
 export const AI_TECH_CHAPTER_ID = 17;
@@ -24,4 +25,4 @@ export const RUIMTE_CHAPTER_ID = 38;
 export const VEILIG_CHAPTER_ID = 39;
 export const AI_FIRST = "ai-leer-een-cijfer";
 export const PAD_VERHAAL_IDS = {"programmeren":19,"robots":20,"sensoren":21,"pico":22,"esp32":23,"samenstellen":24,"netwerk":25,"apparaten":28,"beveiliging":36,"ruimtevaart":37} as const;
-export const KIJK_DATA: KijkIndexChapter[] = [...KIJK_DATA_1, ...KIJK_DATA_2];
+export const KIJK_DATA: KijkIndexChapter[] = [...KIJK_DATA_1, ...KIJK_DATA_2, ...KIJK_DATA_3];

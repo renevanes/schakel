@@ -211,4 +211,104 @@ export const AI_DIEP_ART: Record<string, Art[]> = {
     [['Vijf keer dezelfde vraag: zijn de antwoorden het oneens, dan weet het model het niet zeker.', 'The same question five times: if the answers disagree, the model is not sure.'],
       [0, 1, 2, 3, 4].map((i) => box(14 + i * 44, 34, 38, 26, i === 3 ? 'bar weak' : 'lamp on') + tx(33 + i * 44, 51, i === 3 ? '17' : '42', 'mid small')).join('') + tx(120, 92, L('4 van de 5: 42', '4 of 5: 42'), 'mid small hot')],
   ],
+  'ai-vak-waarde-van-een-plek': [
+    [['Links ligt 2 punten op één stap, rechts 10 punten op vier stappen.', 'On the left 2 points one step away, on the right 10 points four steps away.'],
+      [0, 1, 2, 3, 4, 5].map((i) => box(6 + i * 38, 40, 34, 30, i === 0 || i === 5 ? 'lamp on' : i === 1 ? 'chip' : 'paper')).join('') +
+      tx(23, 60, '2', 'mid small') + tx(61, 60, 'R', 'mid small chiptx') + tx(215, 60, '10', 'mid small') + arrow(80, 28, 210, 28) + tx(145, 20, L('4 stappen', '4 steps'), 'mid tiny') +
+      tx(120, 96, L('later telt × γ per stap', 'later counts × γ per step'), 'mid small hot')],
+    [['Met γ = 0,9: elke plek eerder is 0,9 keer zo veel waard.', 'With γ = 0.9: each place earlier is worth 0.9 times as much.'],
+      [0, 1, 2, 3, 4].map((i) => box(14 + i * 44, 40, 38, 30, i === 4 ? 'lamp on' : 'paper') + tx(33 + i * 44, 60, n(['6,56', '7,29', '8,1', '9', '10'][i]), 'mid tiny')).join('') +
+      [0, 1, 2, 3].map((i) => tx(55 + i * 44, 86, '× ' + n('0,9'), 'mid tiny hot')).join('') + tx(120, 108, L('loop naar de hoogste buur', 'walk to the highest neighbour'), 'mid tiny')],
+    [['De waarde van een plek is de beloning nu plus γ keer de waarde van de volgende.', 'The value of a place is the reward now plus γ times the value of the next one.'],
+      box(14, 34, 50, 34, 'lamp on') + tx(39, 55, n('8,1'), 'mid small') + tx(78, 55, '=', 'mid small') + box(90, 34, 34, 34) + tx(107, 55, '0', 'mid small') + tx(136, 55, '+', 'mid small') +
+      box(148, 34, 80, 34) + tx(188, 55, n('0,9 × 9'), 'mid small') + tx(107, 86, L('nu', 'now'), 'mid tiny') + tx(188, 86, L('korting × buur', 'discount × neighbour'), 'mid tiny hot') + tx(120, 110, 'V(s) = r + γ × V(s′)', 'mid small')],
+    [['Elk rondje schuift het goede nieuws één plek terug naar de start.', 'Every round the good news moves one place back towards the start.'],
+      [0, 1, 2, 3].map((r) => tx(18, 24 + r * 24, String(r + 1), 'mid tiny') + [0, 1, 2, 3].map((c) => box(34 + c * 48, 12 + r * 24, 44, 18, c >= 3 - r ? 'lamp on' : 'paper') +
+        (c >= 3 - r ? tx(56 + c * 48, 25 + r * 24, n(['7,29', '8,1', '9', '10'][c]), 'mid tiny') : tx(56 + c * 48, 25 + r * 24, '0', 'mid tiny'))).join('')).join('') +
+      tx(120, 116, L('rondje', 'round') + ' 1 → 4', 'mid tiny hot')],
+    [['Met γ = 0,5 is rechts 1,25 waard en wint links; met γ = 0,7 wint rechts met 3,43.', 'With γ = 0.5 right is worth 1.25 and left wins; with γ = 0.7 right wins with 3.43.'],
+      bars(30, 96, [40, 25], 30, 10, [0]) + tx(70, 110, n('γ = 0,5'), 'mid tiny') + tx(45, 50, '2', 'mid tiny') + tx(85, 66, n('1,25'), 'mid tiny') +
+      bars(140, 96, [40, 69], 30, 10, [1]) + tx(180, 110, n('γ = 0,7'), 'mid tiny') + tx(155, 50, '2', 'mid tiny') + tx(195, 22, n('3,43'), 'mid tiny hot')],
+    [['Zonder kaart schuif je je schatting na elke echte stap een stukje naar het nieuwe doel.', 'Without a map you move your estimate a little towards the new target after every real step.'],
+      box(14, 30, 70, 30) + tx(49, 49, L('schatting', 'estimate'), 'mid tiny') + arrow(88, 45, 140, 45) + box(144, 30, 84, 30, 'lamp on') + tx(186, 49, 'r + γ × V(s′)', 'mid tiny') +
+      tx(114, 38, L('stukje', 'a little'), 'mid tiny hot') + box(14, 78, 214, 26, 'chip') + tx(121, 95, L('geheugen met oude stappen', 'memory with old steps'), 'mid tiny chiptx')],
+  ],
+  'ai-vak-verkennen-of-benutten': [
+    [['Drie kasten met stiekeme winkansen: 30, 50 en 70 procent.', 'Three machines with secret win chances: 30, 50 and 70 percent.'],
+      [0, 1, 2].map((i) => box(24 + i * 70, 24, 52, 60, i === 2 ? 'lamp on' : 'paper') + tx(50 + i * 70, 50, String(i + 1), 'mid small') + tx(50 + i * 70, 72, ['30 %', '50 %', '70 %'][i], 'mid tiny hot')).join('') +
+      tx(120, 108, L('beste: 200 × 0,7 = 140', 'best: 200 × 0.7 = 140').replace('0,7', n('0,7')), 'mid small')],
+    [['Na winst, verlies en winst schuift het gemiddelde elke beurt een kleiner stukje.', 'After a win, a loss and a win the average moves a smaller step every turn.'],
+      [['1', '1'], ['0', n('0,5')], ['1', n('0,67')]].map(([r, q], i) => box(20 + i * 72, 30, 56, 24, r === '1' ? 'lamp on' : 'paper') + tx(48 + i * 72, 46, (r === '1' ? L('win', 'win') : L('verlies', 'lose')), 'mid tiny') + tx(48 + i * 72, 74, 'Q = ' + q, 'mid tiny hot')).join('') +
+      tx(120, 104, 'Q ← Q + (r − Q) ÷ N', 'mid small')],
+    [['Nooit gokken: kast 1 wint één keer en krijgt alle 200 beurten.', 'Never gambling: machine 1 wins once and gets all 200 turns.'],
+      bars(40, 96, [76, 1, 1], 40, 20, [0]) + tx(60, 110, '1', 'mid tiny') + tx(120, 110, '2', 'mid tiny') + tx(180, 110, '3', 'mid tiny') + tx(60, 14, '200', 'mid tiny hot') + tx(150, 50, L('61 gewonnen', '61 won'), 'mid small')],
+    [['Gewonnen in 200 beurten: nooit gokken 61, één op de tien 134, de helft 107, altijd 97.', 'Won in 200 turns: never gambling 61, one in ten 134, half 107, always 97.'],
+      bars(24, 96, [30, 67, 53, 48], 34, 18, [1]) + [L('nooit', 'never'), '1/10', L('helft', 'half'), L('altijd', 'always')].map((w, i) => tx(41 + i * 52, 110, w, 'mid tiny')).join('') +
+      ['61', '134', '107', '97'].map((v, i) => tx(41 + i * 52, 92 - [30, 67, 53, 48][i] - 2, v, i === 1 ? 'mid tiny hot' : 'mid tiny')).join('')],
+    [['Een bonus voor weinig geprobeerde kasten: probeer wat nog de beste kán zijn.', 'A bonus for rarely tried machines: try what can still be the best.'],
+      [0, 1, 2].map((i) => box(28 + i * 70, 96 - [30, 40, 50][i], 40, [30, 40, 50][i], 'lamp on') + box(28 + i * 70, 96 - [30, 40, 50][i] - [36, 12, 8][i], 40, [36, 12, 8][i], 'bar weak')).join('') +
+      tx(48, 110, 'N = 3', 'mid tiny') + tx(118, 110, 'N = 20', 'mid tiny') + tx(188, 110, 'N = 40', 'mid tiny') + tx(120, 14, 'Q + c × √(ln t ÷ N)', 'mid small hot')],
+    [['In een grote wereld beloont men nieuwsgierigheid: een puntje voor iets nieuws.', 'In a big world people reward curiosity: a point for something new.'],
+      [0, 1, 2, 3, 4].map((c) => [0, 1, 2].map((r) => box(20 + c * 32, 20 + r * 28, 28, 24, c < 2 ? 'lamp on' : 'paper')).join('')).join('') +
+      tx(200, 30, L('bekend', 'known'), 'mid tiny') + tx(200, 76, L('nieuw: +1', 'new: +1'), 'mid tiny hot') + tx(120, 112, L('nieuwsgierigheidsbonus', 'curiosity bonus'), 'mid tiny')],
+  ],
+  'ai-vak-een-beleid-leren': [
+    [['Een beleid geeft per toestand kansen: bij een gewricht een gemiddelde hoek en een spreiding.', 'A policy gives probabilities per state: for a joint an average angle and a spread.'],
+      curve((v) => Math.exp(-((v - 0.2) ** 2) * 6), -1.5, 1.5, (v) => 120 + v * 70, (y) => 96 - y * 70) + line('M20 96H220', 'w fine') + line('M134 26V96', 'arrow') +
+      tx(134, 18, L('gemiddeld', 'average'), 'mid tiny') + tx(120, 112, 'π(a | s)', 'mid small hot')],
+    [['Ging de poging goed, dan worden zijn acties een beetje waarschijnlijker.', 'If the attempt went well, its actions become a little more likely.'],
+      bars(30, 90, [30, 30, 30], 24, 8) + arrow(124, 60, 146, 60) + bars(150, 90, [22, 46, 22], 24, 8, [1]) + tx(70, 106, L('voor', 'before'), 'mid tiny') + tx(190, 106, L('na', 'after'), 'mid tiny') +
+      tx(120, 16, '∇ log π × G', 'mid small hot')],
+    [['Trek het gemiddelde 11 af: −1, +1, −2 en +2.', 'Subtract the average 11: −1, +1, −2 and +2.'],
+      line('M14 60H226', 'w fine') + [-1, 1, -2, 2].map((a, i) => '<rect x="' + (30 + i * 50) + '" y="' + (a > 0 ? 60 - a * 18 : 60) + '" width="30" height="' + Math.abs(a) * 18 + '" rx="2" class="bar ' + (a > 0 ? 'strong' : 'weak') + '"/>' +
+        tx(45 + i * 50, a > 0 ? 54 - a * 18 : 72 - a * 18, (a > 0 ? '+' : '−') + Math.abs(a), 'mid tiny')).join('') + tx(120, 116, L('10, 12, 9, 13 min 11', '10, 12, 9, 13 minus 11'), 'mid tiny hot')],
+    [['De speler kiest, de criticus schat wat normaal is; het verschil is het voordeel.', 'The actor chooses, the critic estimates what is normal; the difference is the advantage.'],
+      box(14, 24, 80, 34, 'lamp on') + tx(54, 45, L('speler', 'actor'), 'mid tiny') + box(146, 24, 80, 34, 'chip') + tx(186, 45, L('criticus', 'critic'), 'mid tiny chiptx') +
+      arrow(98, 41, 142, 41) + tx(120, 90, 'r + γ × V(s′) − V(s)', 'mid small hot') + tx(120, 110, L('voordeel', 'advantage'), 'mid tiny')],
+    [['PPO knipt de verhouding nieuw ÷ oud af tussen 0,8 en 1,2.', 'PPO clips the ratio new ÷ old between 0.8 and 1.2.'],
+      line('M20 96H220M20 96V14', 'w fine') + zig([[20, 96], [70, 96], [150, 30], [220, 30]], 'w hot') + line('M70 96V24M150 96V24', 'w fine') +
+      tx(70, 110, n('0,8'), 'mid tiny') + tx(150, 110, n('1,2'), 'mid tiny') + dot(200, 30, 4) + tx(200, 22, n('1,5 → 1,2'), 'mid tiny hot')],
+    [['Duizenden robots oefenen tegelijk in een simulatie, elk met andere wrijving en licht.', 'Thousands of robots practise at once in a simulation, each with different friction and light.'],
+      Array.from({ length: 12 }, (_, i) => box(16 + (i % 6) * 36, 20 + Math.floor(i / 6) * 34, 30, 28, i % 4 === 1 ? 'lamp on' : 'paper')).join('') + arrow(120, 88, 120, 100) +
+      tx(120, 114, L('daarna de echte robot', 'then the real robot'), 'mid tiny hot')],
+  ],
+  'ai-vak-vooruitdenken-en-zelfspel': [
+    [['Bij schaken zo’n 35 zetten per beurt: de boom groeit als 35 tot de macht diepte.', 'In chess about 35 moves per turn: the tree grows as 35 to the power depth.'],
+      dot(120, 14, 5) + [0, 1, 2, 3, 4].map((i) => line('M120 14L' + (40 + i * 40) + ' 50', 'w fine') + dot(40 + i * 40, 50, 3) + [0, 1, 2].map((j) => line('M' + (40 + i * 40) + ' 50L' + (28 + i * 40 + j * 12) + ' 84', 'w fine')).join('')).join('') +
+      tx(120, 100, '35 × 35 × 35 …', 'mid small') + tx(120, 116, L('meer dan atomen in het heelal', 'more than atoms in the universe'), 'mid tiny hot')],
+    [['De tegenstander kiest het laagste, jij het hoogste: A −5, B 2, C −1, dus B.', 'The opponent chooses the lowest, you the highest: A −5, B 2, C −1, so B.'],
+      dot(120, 12, 5) + [['A', -5, 3], ['B', 2, 4], ['C', -1, 6]].map(([m, a, b], i) => { const x = 40 + i * 80; return line('M120 12L' + x + ' 42', i === 1 ? 'w hot' : 'w fine') + box(x - 20, 42, 40, 18, i === 1 ? 'lamp on' : 'paper') + tx(x, 55, m + ': ' + String(Math.min(+a, +b)).replace('-', '−'), 'mid tiny') +
+        [a, b].map((v, j) => line('M' + x + ' 60L' + (x - 16 + j * 32) + ' 84', 'w fine') + box(x - 28 + j * 32, 84, 24, 18) + tx(x - 16 + j * 32, 97, String(v).replace('-', '−'), 'mid tiny')).join(''); }).join('') + tx(120, 116, 'max ← min', 'mid tiny hot')],
+    [['Eén zet diep lijkt A het best met 3; twee zetten diep zie je de −5.', 'One move deep A seems best with 3; two moves deep you see the −5.'],
+      box(14, 26, 100, 50) + tx(64, 44, L('1 zet: A = 3', '1 move: A = 3'), 'mid tiny') + tx(64, 62, L('3 standen', '3 positions'), 'mid tiny') +
+      box(126, 26, 100, 50, 'lamp on') + tx(176, 44, L('2 zetten: B = 2', '2 moves: B = 2'), 'mid tiny') + tx(176, 62, L('9 standen', '9 positions'), 'mid tiny') + tx(120, 100, L('achter de horizon', 'beyond the horizon'), 'mid small hot')],
+    [['Eén netwerk met twee uitgangen: welke zetten veelbelovend zijn, en hoe goed de stelling is.', 'One network with two outputs: which moves are promising, and how good the position is.'],
+      box(14, 30, 60, 60, 'paper') + [0, 1, 2].map((r) => [0, 1, 2].map((c) => dot(30 + c * 14, 46 + r * 14, 3, (r + c) % 2 ? 'dot' : 'w fine')).join('')).join('') + arrow(78, 60, 100, 60) +
+      box(104, 36, 46, 48, 'chip') + tx(127, 64, 'f(s)', 'mid tiny chiptx') + arrow(154, 50, 172, 36) + arrow(154, 70, 172, 84) + tx(200, 36, L('zetten p', 'moves p'), 'mid tiny') + tx(200, 88, L('waarde v', 'value v'), 'mid tiny hot')],
+    [['Elk rondje: kies, breid uit, vraag het netwerk en tel terug. Na 800 rondjes de vaakst bezochte zet.', 'Every round: choose, expand, ask the network and add back. After 800 rounds the most visited move.'],
+      [L('kies', 'choose'), L('uitbreiden', 'expand'), L('schatten', 'estimate'), L('terugtellen', 'add back')].map((w, i) => box(10 + i * 58, 40, 52, 28, i === 2 ? 'lamp on' : 'paper') + tx(36 + i * 58, 57, w, 'mid tiny')).join('') +
+      line('M210 72C210 100 36 100 36 72', 'arrow') + tx(120, 24, '× 800', 'mid small hot')],
+    [['Zelfspel: het netwerk speelt tegen zichzelf en leert van de zetten en de uitslag.', 'Self-play: the network plays against itself and learns from the moves and the result.'],
+      box(20, 34, 60, 40, 'chip') + tx(50, 58, 'v1', 'mid small chiptx') + box(160, 34, 60, 40, 'chip') + tx(190, 58, 'v1', 'mid small chiptx') + arrow(84, 48, 156, 48) + arrow(156, 62, 84, 62) +
+      tx(120, 40, L('speel', 'play'), 'mid tiny') + arrow(120, 82, 120, 96) + box(90, 98, 60, 18, 'lamp on') + tx(120, 111, 'v2', 'mid tiny')],
+  ],
+  'ai-vak-als-de-beloning-misgaat': [
+    [['Het systeem maakt het getal zo hoog mogelijk, ook als dat niet is wat je bedoelt.', 'The system makes the number as high as possible, even if that is not what you mean.'],
+      box(20, 30, 80, 44) + tx(60, 50, L('bedoeling', 'intention'), 'mid tiny') + tx(60, 64, '?', 'mid tiny') + box(140, 30, 80, 44, 'lamp on') + tx(180, 50, L('beloning', 'reward'), 'mid tiny') + tx(180, 64, '↑ max', 'mid tiny hot') +
+      arrow(104, 52, 136, 52) + tx(120, 100, L('maat wordt doel', 'measure becomes goal'), 'mid small hot')],
+    [['De boot draait eeuwig rondjes langs bonussen en haalt de finish nooit.', 'The boat circles forever past bonuses and never reaches the finish.'],
+      ring(80, 60, 40, 30) + dot(80, 30, 5) + dot(120, 60, 4, 'dot') + dot(40, 60, 4, 'dot') + dot(80, 90, 4, 'dot') + box(190, 20, 34, 80, 'paper') + tx(207, 64, L('finish', 'finish'), 'mid tiny') +
+      tx(80, 64, '+ + +', 'mid tiny hot')],
+    [['Punten en echt schoon: camera dicht 100 en 0 %, per stuk 240 en 40 %, schone kamer 80 en 100 %.', 'Points and really clean: camera shut 100 and 0 %, per piece 240 and 40 %, clean room 80 and 100 %.'],
+      bars(20, 96, [33, 1], 22, 4) + bars(90, 96, [80, 32], 22, 4) + bars(160, 96, [27, 80], 22, 4, [1]) + tx(43, 110, L('zien', 'seeing'), 'mid tiny') + tx(113, 110, L('per stuk', 'per piece'), 'mid tiny') + tx(183, 110, L('schoon', 'clean'), 'mid tiny hot')],
+    [['Beloon het verschil in afstand: heen en weer lopen levert samen niets op.', 'Reward the difference in distance: walking back and forth adds up to nothing.'],
+      line('M20 70H220', 'w fine') + dot(200, 70, 6) + arrow(60, 56, 100, 56) + tx(80, 46, '+1', 'mid tiny hot') + arrow(100, 84, 60, 84) + tx(80, 100, '−1', 'mid tiny') + tx(200, 56, L('doel', 'goal'), 'mid tiny') +
+      tx(120, 20, 'γ × Φ(s′) − Φ(s)', 'mid small')],
+    [['Bij code is de beloning: slagen de tests? Scherm de tests af, anders past het model ze aan.', 'With code the reward is: do the tests pass? Shield the tests, otherwise the model changes them.'],
+      box(14, 30, 80, 50, 'paper') + tx(54, 50, 'code', 'mid tiny') + tx(54, 66, L('repareren', 'repair'), 'mid tiny') + arrow(98, 55, 142, 55) + box(146, 30, 80, 50, 'chip') + tx(186, 50, 'tests', 'mid tiny chiptx') + tx(186, 66, L('afgeschermd', 'shielded'), 'mid tiny chiptx') +
+      tx(120, 104, L('niet de tests aanpassen', 'do not change the tests'), 'mid tiny hot')],
+    [['Loopt de score op terwijl het echte doel blijft hangen, dan klopt de beloning niet.', 'If the score rises while the real goal stays stuck, the reward is wrong.'],
+      line('M20 100H226M20 100V14', 'w fine') + curve((t) => 70 * (1 - Math.exp(-t / 4)), 0, 10, (t) => 22 + t * 20, (y) => 100 - y, 'w hot') + curve((t) => t < 4 ? 50 * (1 - Math.exp(-t / 2)) : 43 - (t - 4) * 2, 0, 10, (t) => 22 + t * 20, (y) => 100 - y, 'w') +
+      tx(196, 26, 'score', 'mid tiny hot') + tx(196, 76, L('echt doel', 'real goal'), 'mid tiny')],
+  ],
 };
