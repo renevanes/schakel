@@ -476,6 +476,13 @@ export const DENKPUZZELS: Record<string, Denkpuzzel> = {
   },
 
   /* ---------- Hoe apparaten werken ---------- */
+  'apparaten/29-15': {
+    titel: ['Hoe diep ligt de nier?', 'How deep is the kidney?'],
+    vraag: ['Bij een echo komt de echo van de rand van een nier na 104 microseconden terug. Geluid gaat 1,54 millimeter per microseconde door je lichaam. Hoeveel millimeter diep ligt die rand, afgerond op hele millimeters?', 'In an ultrasound scan the echo from the edge of a kidney returns after 104 microseconds. Sound travels 1.54 millimetres per microsecond through your body. How many millimetres deep is that edge, rounded to whole millimetres?'],
+    antwoord: 80, eenheid: ['millimeter', 'millimetres'],
+    hints: [['Het geluid gaat heen en terug.', 'The sound goes there and back.'], ['104 × 1,54 is de hele weg; de helft is de diepte.', '104 × 1.54 is the whole way; half is the depth.']],
+    uitwerking: ['104 × 1,54 = 160,16 millimeter heen en terug. De helft is 80,08, dus ongeveer 80 millimeter: 8 centimeter onder de huid.', '104 × 1.54 = 160.16 millimetres there and back. Half is 80.08, so about 80 millimetres: 8 centimetres under the skin.'],
+  },
   'apparaten/29-1': {
     titel: ['Hoe ver is het onweer?', 'How far is the storm?'],
     vraag: ['Je ziet de bliksem en hoort de donder 6 seconden later. Licht is er meteen, geluid gaat 340 meter per seconde. Hoeveel meter is het onweer van je af?', 'You see the lightning and hear the thunder 6 seconds later. Light arrives at once, sound travels 340 metres per second. How many metres away is the storm?'],

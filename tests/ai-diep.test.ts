@@ -1,11 +1,12 @@
 import { describe, expect, it } from 'vitest';
-import { AI_DIEP_LEREN } from '../src/content/ai-diep/leren-beter';
+import { AI_DIEP_DELEN } from '../src/content/ai-diep/index';
 import { AI_TECH_LESSONS, AI_TECH_PARTS } from '../src/content/ai-lessen';
 import {
   BATCH_SIZES, INIT_SCALES, OPTIM_RATES, RIDGE_LAMBDAS, batchNoise, batchOk, batchSteps, initOk, initSpread, optimEnd, optimOk, ridgeBest, ridgeErrors, searchBest, searchOk, SEARCH_POINTS,
+  BPE_GOAL, MOE_ACTIVE, MOE_COUNTS, PICK_OPEN, PICK_SURE, PPL_MODELS, avgLoss, bpeMerge, bpePairs, bpeStart, bpeTotal, maskAllowed, maskOk, moeActive, moeOk, moeTotal, perplexity, pickKeep, pickOk, pickRenorm, pplBest, ropeScore, wordLoss,
 } from '../src/ai-diep-core';
 
-const DELEN = [AI_DIEP_LEREN];
+const DELEN = AI_DIEP_DELEN;
 
 describe('deep dive Hoe AI werkt', () => {
   it('staat in Onder de motorkap, elk deel aaneengesloten met een eigen nummer, met niveauteksten op elke kaart', () => {
@@ -59,5 +60,46 @@ describe('deep dive Hoe AI werkt', () => {
     expect(searchOk('rooster')).toBe(false);
     expect(searchOk('willekeurig')).toBe(true);
     expect(searchBest('rooster')).toBeCloseTo(0.85, 2);
+  });
+  it('deel 7: vier keer samenvoegen brengt de tekst van 94 naar 48 stukjes', () => {
+    let w = bpeStart();
+    expect(bpeTotal(w)).toBe(94);
+    expect(bpePairs(w)[0]).toEqual(['l', 'a', 20]);
+    const totals = [];
+    for (let i = 0; i < 4; i++) { w = bpeMerge(w); totals.push(bpeTotal(w)); }
+    expect(totals).toEqual([74, 63, 55, 48]);
+    expect(w[1][0]).toEqual(['lage', 'n']);
+    expect(48).toBeLessThanOrEqual(BPE_GOAL);
+    expect(bpePairs(bpeStart()).find(([a, b]) => a === 'e' && b === 'r')?.[2]).toBe(5);
+  });
+  it('deel 7: met draaien hangt de score alleen van de afstand af', () => {
+    expect(ropeScore(0, 0)).toBeCloseTo(4);
+    expect(ropeScore(5, 3)).toBeCloseTo(4.6, 1);
+    expect(ropeScore(8, 6)).toBeCloseTo(ropeScore(5, 3));
+    expect(ropeScore(12, 10)).toBeCloseTo(ropeScore(3, 1));
+  });
+  it('deel 7: het masker laat 15 van de 25 vakjes open', () => {
+    expect(maskAllowed(5)).toBe(15);
+    expect(maskAllowed(4)).toBe(10);
+    expect(maskOk(Array.from({ length: 5 }, (_, i) => Array.from({ length: 5 }, (_, j) => j <= i)))).toBe(true);
+    expect(maskOk(Array.from({ length: 5 }, () => Array.from({ length: 5 }, () => true)))).toBe(false);
+  });
+  it('deel 7: experts geven 70 miljard getallen met 10 per woord', () => {
+    expect(moeTotal(32)).toBe(70); expect(moeActive(2)).toBe(10); expect(moeTotal(16)).toBe(38);
+    expect(MOE_COUNTS.flatMap((e) => MOE_ACTIVE.filter((k) => moeOk(e, k)).map((k) => e + '/' + k))).toEqual(['32/1', '32/2']);
+  });
+  it('deel 7: model A heeft de laagste perplexiteit, ook al was B vaker zeker', () => {
+    expect(avgLoss(PPL_MODELS.A)).toBeCloseTo(0.634, 3);
+    expect(perplexity(PPL_MODELS.A)).toBeCloseTo(1.89, 2);
+    expect(avgLoss(PPL_MODELS.B)).toBeCloseTo(0.87, 2);
+    expect(wordLoss(0.02)).toBeCloseTo(3.9, 1);
+    expect(wordLoss(0.9)).toBeCloseTo(0.1, 1);
+    expect(pplBest()).toBe('A');
+  });
+  it('deel 7: alleen top-p houdt 2 en 6 woorden over', () => {
+    expect(pickKeep(PICK_SURE, 'topp')).toBe(2); expect(pickKeep(PICK_OPEN, 'topp')).toBe(6);
+    expect(pickKeep([0.5, 0.3, 0.1, 0.1], 'topp', 3, 0.8)).toBe(2);
+    expect(pickRenorm([0.6, 0.2, 0.2], 2).map((x) => +x.toFixed(2))).toEqual([0.75, 0.25]);
+    expect((['gretig', 'topk', 'topp'] as const).filter(pickOk)).toEqual(['topp']);
   });
 });

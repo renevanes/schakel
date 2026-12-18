@@ -17,6 +17,7 @@ import { APPARATEN_ART } from './lesson-art-apparaten';
 import { BEVEILIGING_ART } from './lesson-art-beveiliging';
 import { WEB_ART } from './lesson-art-web';
 import { KIEZEN_ART } from './lesson-art-kiezen';
+import { LICHAAM_ART } from './lesson-art-lichaam';
 import { RUIMTEVAART_ART } from './lesson-art-ruimtevaart';
 import { IDEEEN_ART } from './lesson-art-ideeen';
 import { SOFTWARE_ART } from './lesson-art-software';
@@ -1258,6 +1259,7 @@ const CARDS: Record<string, Art[]> = { ...DIEP, ...NET, ...SEC, ...INT, ...ALT, 
 /* Deep dive Hoe AI werkt (18 dec 2026): op een eigen regel, zodat nieuwe hoofdstukken elkaar niet in de weg zitten. */
 Object.assign(CARDS, AI_DIEP_ART);
 Object.assign(CARDS, KIEZEN_ART);
+Object.assign(CARDS, LICHAAM_ART);
 /* Tekeningen bij de extra uitlegkaarten komen achter de tekeningen die de les al had. */
 for (const [slug, extra] of [...Object.entries(AI_VERDIEPING_ART), ...Object.entries(NIVEAU_ART), ...Object.entries(MEER_ART)]) CARDS[slug] = [...(CARDS[slug] ?? []), ...extra];
 export function lessonArt(slug: string, n: number): string {
