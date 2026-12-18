@@ -15,12 +15,12 @@ const TE_GROOT_OF_KLEIN = [
   'robots/rijden', 'robots/bochten', 'robots/afstand', 'robots/lijn', 'robots/beslissen', 'robots/eindproject',
   'sensoren/meten', 'sensoren/schakelen', 'sensoren/plant', 'sensoren/alarm',
   'pico/knoppen', 'pico/meten', 'esp32/kennen', 'esp32/meten',
-  'ai/17-3', 'samenstellen/11-2', 'netwerk/13-3', 'netwerk/13-4', 'apparaten/29-6', 'beveiliging/35-3', 'beveiliging/35-4',
+  'ai/17-3', 'samenstellen/11-2', 'netwerk/13-4', 'apparaten/29-6', 'beveiliging/35-3', 'beveiliging/35-4',
 ];
 /* Twee hoofdstukken in één pad met dezelfde naam. Ook deze lijst wordt alleen korter. */
 const ZELFDE_NAAM: string[] = [];
 /* Een pad en een route met dezelfde naam. */
-const PAD_EN_ROUTE = ['beveiliging'];
+const PAD_EN_ROUTE: string[] = [];
 
 const tabs = PATHS.flatMap((p) => pathTabs(nl, p).map((tab) => ({ p, tab, key: p.key + '/' + tab.id })));
 

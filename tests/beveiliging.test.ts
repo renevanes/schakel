@@ -1,5 +1,6 @@
 import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
+import { VEILIG_CHAPTER_ID } from '../src/content/netwerk-lessen';
 import { BEV_CHAPTER_ID, BEV_LESSONS, BEV_PARTS, CRIB, FEISTEL, KLADBLOK, SLEUTELWOORD, TOEVAL_RONDES, LAWINE_BEGIN, RASTER , KLOK_SOMMEN, KLOK_KEUZES, RSA_KLEIN, RSA_KEUZES, STEMPEL, LENGTE_RONDES, LENGTE_KEUZES, HYBRIDE_STAPPEN, HYBRIDE_START, QUANTUM_RIJEN , ACME_STAPPEN, ACME_START, TLS_VERSIES, TLS_START, HANDDRUK_STAPPEN, HANDDRUK_START, MIDDEN_RIJEN, CERT_BEWERINGEN, KETENS, INTREK_RIJEN, CT_RIJEN, VOORWAARTS_RIJEN, THUIS_RIJEN, WAARBIJ_RONDES, WAARBIJ_KEUZES } from '../src/content/beveiliging/pad';
 import { PAD_VERHAAL_IDS } from '../src/content/pad-verhaal';
 import { PATHS } from '../src/paths';
@@ -25,7 +26,7 @@ describe('pad Beveiliging', () => {
   });
 
   it('staat als pad met verhaal en hoofdstuk, en elk deel begint bij een bestaande les', () => {
-    expect(PATHS.find((x) => x.key === 'beveiliging')?.chapters).toEqual([PAD_VERHAAL_IDS.beveiliging, BEV_CHAPTER_ID]);
+    expect(PATHS.find((x) => x.key === 'beveiliging')?.chapters).toEqual([PAD_VERHAAL_IDS.beveiliging, VEILIG_CHAPTER_ID, BEV_CHAPTER_ID]);
     for (const d of BEV_PARTS) expect(BEV_LESSONS.some((L) => L.slug === d.first), d.first).toBe(true);
   });
 

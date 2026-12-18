@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { readFileSync } from 'node:fs';
 import { nl } from '../src/content/nl';
 import { en } from '../src/content/en';
-import { DEVICES, MESSAGES, NET_CHAPTER_ID, NET_LESSONS, PACKET_START, PACKETS, ROUTE_PACKETS, SECRET, SECRET_SHIFT } from '../src/content/netwerk-lessen';
+import { DEVICES, MESSAGES, NET_CHAPTER_ID, NET_LESSONS, NET_SLUGS, VEILIG_SLUGS, PACKET_START, PACKETS, ROUTE_PACKETS, SECRET, SECRET_SHIFT } from '../src/content/netwerk-lessen';
 import { currentPath, pathItems, pathOf } from '../src/paths';
 import { slotTijd, downloadSec, glasMs, satMs, WIRE_WORD, YEAR, bitsOf, fingerprint, guessSeconds, numberOf, powMod, shift } from '../src/netwerk-core';
 import { FACTORS, FACTOR_KINDS, FINGER_CHANGED, FINGER_ORIGINAL, KEY_MOD, KEY_OPEN, KEY_SECRET, KEY_TRY, PATCH_START, PATCH_STEPS } from '../src/content/beveiliging-lessen';
@@ -29,7 +29,9 @@ describe('Netwerk en veiligheid', () => {
   it('is een eigen pad met een eigen hoofdstuk', () => {
     const p = pathOf('netwerk')!;
     for (const c of [nl, en]) expect(c.chapters.filter((x) => x.id === NET_CHAPTER_ID)).toHaveLength(1);
-    expect(pathItems(nl, p).filter((i) => !i.lesson).map((i) => i.href)).toEqual([...verhaal('netwerk'), ...NET_LESSONS.map((l) => l.slug)].map((s) => '#' + s));
+    expect(pathItems(nl, p).filter((i) => !i.lesson).map((i) => i.href)).toEqual([...verhaal('netwerk'), ...NET_SLUGS].map((s) => '#' + s));
+    /* De veiligheidslessen staan sinds 18 dec 2026 in het pad Beveiliging. */
+    expect(pathItems(nl, pathOf('beveiliging')!).map((i) => i.slug)).toEqual(expect.arrayContaining(VEILIG_SLUGS));
     expect(currentPath(nl, { done: {}, started: { [NET_LESSONS[2].slug]: 9 } }).key).toBe('netwerk');
     expect(readFileSync('src/main.ts', 'utf8')).toContain('renderNetLesson(h)');
   });
