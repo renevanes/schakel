@@ -6,6 +6,7 @@ import type { Words } from './content/pc-lessen';
 import { ADRES_RONDES, ADRESBOEK, BEWERING_RIJEN, DRIEA_KEUZES, DRIEA_RONDES, JWT_INHOUD, JWT_KOP, JWT_RIJEN, KERBEROS_START, KERBEROS_STAPPEN, OAUTH_RIJEN, OIDC_KEUZES, OIDC_RONDES, ROLLEN_RIJEN, SAML_START, SAML_STAPPEN, SESSIE_RIJEN, SSO_KEUZES, SSO_RONDES, TOTP, TOTP_KEUZES, VERTREK_RIJEN } from './content/beveiliging/pad';
 import { ACME_START, ACME_STAPPEN, CERT_BEWERINGEN, CERT_VELDEN, CT_RIJEN, HANDDRUK_START, HANDDRUK_STAPPEN, INTREK_RIJEN, KETENS, MIDDEN_RIJEN, THUIS_RIJEN, TLS_START, TLS_VERSIES, VOORWAARTS_RIJEN, WAARBIJ_KEUZES, WAARBIJ_RONDES } from './content/beveiliging/pad';
 import { BEV_CHAPTER, BEV_LESSONS, BEWAARWIJZEN, CRIB, FEISTEL, HYBRIDE_START, HYBRIDE_STAPPEN, KLADBLOK, KLOK_KEUZES, KLOK_SOMMEN, LAWINE_BEGIN, LENGTE_KEUZES, LENGTE_RONDES, QUANTUM_RIJEN, RASTER, RSA_KEUZES, RSA_KLEIN, SLEUTELWOORD, STEMPEL, TOEVAL_RONDES } from './content/beveiliging/pad';
+import { DOT1X_KEUZES, DOT1X_RONDES, OPSTART_START, OPSTART_STAPPEN, PIN_KEUZES, PIN_RONDES, SCHIJF_RIJEN, TPM_KEUZES, TPM_RONDES, VPN_RIJEN, WIFI_START, WIFI_TIJD, WIREGUARD_RIJEN } from './content/beveiliging/pad';
 import { base64url, miniCode, tijdstap } from './beveiliging-core';
 import { ABC, HART, bitsVerschil, blokken, cbc, cribPast, ecb, feistelHeen, feistelTerug, klein, machtMod, nibble, omgekeerde, rijGoed, stempel, verjaardagKans, schuifRij, slechtToeval, toevalsRij, vigenere, xorTekst } from './beveiliging-core';
 import { icon } from './icons';
@@ -52,6 +53,9 @@ const JWT_DELEN = [base64url(JSON.stringify(JWT_KOP)), base64url(JSON.stringify(
 const jwtKop = (): string => '<p class="bev-jwt"><code><span class="kop">' + JWT_DELEN[0] + '</span>.<span class="inhoud">' + JWT_DELEN[1] + '</span>.<span class="hand">' + JWT_DELEN[2] + '</span></code></p>'
   + '<dl class="bev-cert"><dt>' + t('Kop') + '</dt><dd><code>' + JSON.stringify(JWT_KOP) + '</code></dd><dt>' + t('Inhoud') + '</dt><dd><code>' + JSON.stringify(JWT_INHOUD) + '</code></dd><dt>exp</dt><dd>' + t('18 december 2026, 10.15 uur') + '</dd></dl>';
 const adresKop = (): string => '<dl class="bev-cert">' + ADRESBOEK.map((p) => '<dt>' + p.naam + '</dt><dd>' + p.groepen.map(w).join(', ') + '</dd>').join('') + '</dl>';
+
+const tpmGoed = (i: number): number => (TPM_RONDES[i].oud * 31 + TPM_RONDES[i].meting) % 97;
+const tpmVraag = (i: number): string => { const r = TPM_RONDES[i]; return t('Register ') + r.oud + ', ' + w(r.wie) + t(' meet ') + r.meting + t('. Wat komt erin?'); };
 
 const WIDGETS: Record<string, Widget> = {
   sleutelwoord: {
@@ -337,6 +341,14 @@ const WIDGETS: Record<string, Widget> = {
   oidc: keuzeRondes(OIDC_RONDES.length, (i) => w(OIDC_RONDES[i].vraag), (i) => OIDC_RONDES[i].goed, OIDC_KEUZES.map((_, i) => i), (v) => w(OIDC_KEUZES[v]), t('Gaat het om wie je bent, of alleen om wat een app mag?'), () => t('Goed.'), t('Klaar: OAuth voor toestemming, SAML en OpenID Connect voor inloggen.')),
   jwt: metKop(jwtKop, twoWayWidget(JWT_RIJEN, ['check', () => t('Ja')], ['x', () => t('Nee')], () => t('Alles goed. Eerst de handtekening en het algoritme, dan aud en exp, pas dan sub.'))),
   vertrek: twoWayWidget(VERTREK_RIJEN, ['lock', () => t('Dicht')], ['check', () => t('Laat staan')], () => t('Alles goed. Alles wat Noor toegang gaf gaat dicht; het werk zelf blijft.')),
+  schijf: twoWayWidget(SCHIJF_RIJEN, ['eye', () => t('Kan lezen')], ['lock', () => t('Ziet ruis')], () => t('Alles goed. Versleuteling helpt als de laptop uit staat en de herstelsleutel niet bij de laptop ligt.')),
+  tpm: keuzeRondes(TPM_RONDES.length, tpmVraag, tpmGoed, TPM_KEUZES, (v) => String(v), t('Reken: register keer 31, plus de meting, en dan de rest na delen door 97.'), (i) => t('Goed: ') + tpmGoed(i) + '.', t('Klaar: een andere opstartlader geeft een ander getal, en dan blijft de kluis dicht.')),
+  opstartketen: orderWidget(OPSTART_STAPPEN, OPSTART_START, () => t('Goed: elke schakel controleert de volgende, en de TPM geeft de sleutel pas als alles klopt.')),
+  telefoon: keuzeRondes(PIN_RONDES.length, (i) => w(PIN_RONDES[i].vraag), (i) => PIN_RONDES[i].goed, PIN_KEUZES, (v) => num(v), t('Elk cijfer erbij geeft tien keer zoveel codes. Deel daarna door het aantal pogingen.'), (i) => t('Goed: ') + num(PIN_RONDES[i].goed) + '.', t('Klaar: twee cijfers erbij maken raden honderd keer moeilijker.')),
+  wifitijd: orderWidget(WIFI_TIJD, WIFI_START, () => t('Goed: van WEP uit 1999 tot Wi-Fi 7, dat alleen nog WPA3 kent.')),
+  dot1x: keuzeRondes(DOT1X_RONDES.length, (i) => w(DOT1X_RONDES[i].vraag), (i) => DOT1X_RONDES[i].goed, DOT1X_KEUZES.map((_, i) => i), (v) => w(DOT1X_KEUZES[v]), t('Het toegangspunt bewaakt de deur maar beslist niets.'), () => t('Goed.'), t('Klaar: de laptop vraagt, het toegangspunt wacht, de server beslist.')),
+  vpn: twoWayWidget(VPN_RIJEN, ['check', () => t('Helpt')], ['x', () => t('Helpt niet')], () => t('Alles goed. Een VPN beschermt de weg, niet de bestemming.')),
+  wireguard: twoWayWidget(WIREGUARD_RIJEN, ['check', () => t('Erdoor')], ['x', () => t('Geweigerd')], () => t('Alles goed. Sleutel en afzender moeten bij elkaar horen; al het andere verdwijnt zonder antwoord.')),
   thuis: twoWayWidget(THUIS_RIJEN, ['x', () => t('Waarschuwt')], ['lock', () => t('Slotje')], () => t('Alles goed. Je browser waarschuwt als hij de uitgever niet kent of het certificaat verlopen is.')),
 };
 

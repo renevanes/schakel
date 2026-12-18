@@ -6,6 +6,8 @@
 
 /** Gewone woorden: gewoon Nederlands of Engels, of een samenstelling van woorden die al uitgelegd zijn. Kleine letters. */
 export const GEWOON: string[] = [
+  /* Woorden uit Beveiliging deel 5: schijven, wifi en tunnels. */
+  'Advertisements', 'Donenfeld', 'Equals', 'Fluhrer', 'Jason', 'Mantin', 'Netbird', 'Netwerkbeheerframes', 'Owner', 'Voldoet', 'admits', 'afkeken', 'afleiding', 'aftappen', 'afzenderadres', 'anoniem', 'anonymous', 'anti-', 'antivirusdienst', 'beheerframes', 'beheerlaag', 'beloven', 'beschermer', 'beschermingsklassen', 'causing', 'certificaatmethode', 'commercial', 'commerciële', 'comply', 'demonstrably', 'distribute', 'exploited', 'fragmented', 'framework', 'fysiek', 'gadget', 'geboortejaar', 'gebrand', 'geliefd', 'gerepareerde', 'handshake', 'handshakes', 'hanging', 'herstelmedia', 'hibernating', 'hoofdsleutel', 'iPhones', 'incorrectly', 'inlogmethoden', 'inlogverkeer', 'inserts', 'institution', 'kinderziektes', 'lacks', 'launch', 'lockout', 'managing', 'meestart', 'misbruikt', 'misused', 'negotiating', 'nep-handdrukken', 'netwerknaam', 'netwerkniveau', 'netwerktoegang', 'ongezien', 'ontgrendeling', 'onveranderlijke', 'opstartdeel', 'optie', 'opviel', 'phased', 'poortbeveiliging', 'populairste', 'protector', 'quarantainedeel', 'quarantine', 'raamwerk', 'rechtszaak', 'recompute', 'relieves', 'remote-access-', 'repareerden', 'resending', 'revealed', 'rollout', 'sectornummer', 'speelgoed', 'teething', 'toestellen', 'transit', 'troubles', 'uitgaand', 'uitgefaseerd', 'uitgelekte', 'unchangeable', 'unlock', 'unseen', 'untrustworthy', 'unusable', 'updateserver', 'verse', 'waarmaken', 'wachtwoordmethode', 'woordenboekaanval', 'wrapper', 'yeses', 'zelfversleutelende', 'zijknop',
   /* Netwerk, vakroute draadloos (18 dec 2026). */
   'avoidance', 'backoff', 'balies', 'beamforming', 'binnenmuur', 'bonding', 'bundelvorming', 'buurkanaal', 'channel', 'co-channel', 'coarsest', 'coderate', 'excellent', 'fairness', 'flatgebouw', 'gips', 'grofste', 'kanaalnummer', 'kanaalnummers', 'loket', 'mains', 'overbrengt', 'overlappende', 'picowatt', 'plasterboard', 'radiated', 'send', 'snelheidsaanpassing', 'startsein', 'subcarriers', 'subdraaggolven', 'theoretically', 'theoretisch', 'uitgestraald', 'uitstekend', 'uitstralen', 'verborgen-stationprobleem', 'voorgaan', 'vrijgegeven', 'weerkaatsingen', 'weerradar', 'zendtijd', 'zond',
   /* Pad Beveiliging (18 dec 2026). */
@@ -195,6 +197,8 @@ export const GEWOON: string[] = [
  * Die leggen niets uit en hoeven dus geen begrip te zijn.
  */
 export const NAMEN: string[] = [
+  /* Namen bij schijven, wifi en tunnels. */
+  'BlackLotus', 'LoJax', 'PINs', 'PK', 'SSH', 'UID', 'WPA', 'iOS',
   /* Pad Beveiliging, deel Certificaten en het slotje (18 dec 2026). */
   'CNNIC', 'DigiD', 'DigiNotar', 'IETF', 'IT', 'IdenTrust', 'NULL', 'OpenSSL', 'PKIoverheid', 'RFC', 'SSLKEYLOGFILE', 'TXT', 'VN', 'VS', 'Damgård', 'Entrust', 'Inc', 'Mozilla', 'Snowden', 'Stripe', 'Symantec', 'Taiwanese', 'United', 'Staten', 'Verenigde', 'Wireshark', 'nginx', 'openssl', 'ssl', 'addext', 'req', 'subj', 'showcerts', 'newOrder', 'keyCompromise', 'finalize', 'connect', 'text', 'status',
   /* Pad Beveiliging, deel Geheimschrift en Vingerafdrukken en sleutelparen (18 dec 2026): namen, organisaties, stappen van AES en voorbeeldgeheimtekst. */

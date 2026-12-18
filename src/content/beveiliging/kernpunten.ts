@@ -217,4 +217,44 @@ export const BEV_KERNPUNTEN: Record<string, Point[]> = {
     ['Een koppeling zet wijzigingen uit het adresboek door naar alle programma’s.', 'A link passes changes from the address book on to all programs.'],
     ['Bij zero trust wordt elk verzoek opnieuw nagekeken, ook binnen het netwerk.', 'With zero trust every request is checked again, also inside the network.'],
   ],
+  'bev-een-versleutelde-schijf': [
+    ['Een inlogwachtwoord beschermt de schijf niet; alleen versleuteling houdt een dief buiten.', 'A login password does not protect the disk; only encryption keeps a thief out.'],
+    ['De schijf is versleuteld met een volumesleutel, die zelf op slot zit met je wachtwoord of de TPM.', 'The disk is encrypted with a volume key, which is itself locked with your password or the TPM.'],
+    ['Bewaar de herstelsleutel goed en niet bij de laptop, want zonder hem ben je alles kwijt.', 'Keep the recovery key safe and not with the laptop, because without it you lose everything.'],
+  ],
+  'bev-de-kluis-in-je-computer': [
+    ['De TPM bewaart sleutels en rekent ermee, maar geeft ze nooit af.', 'The TPM keeps keys and computes with them, but never gives them away.'],
+    ['Bij het opstarten wordt elk stuk software gemeten en in een register verwerkt dat alleen vooruit kan.', 'At startup every piece of software is measured and folded into a register that only goes forward.'],
+    ['De sleutel van de schijf komt alleen vrij als het register de verwachte waarde heeft.', 'The disk key is only released if the register has the expected value.'],
+  ],
+  'bev-opstarten-dat-je-kunt-vertrouwen': [
+    ['Software die vóór het besturingssysteem start, kan alles zien en veranderen.', 'Software that starts before the operating system can see and change everything.'],
+    ['Bij veilig opstarten controleert elke schakel de handtekening van de volgende.', 'With secure boot each link checks the signature of the next.'],
+    ['De firmware heeft een lijst met toegestane en verboden handtekeningen, en ook die sleutels verlopen.', 'The firmware has a list of allowed and banned signatures, and those keys expire too.'],
+  ],
+  'bev-je-telefoon-op-slot': [
+    ['Een moderne telefoon versleutelt alles, met een sleutel uit je pincode en een geheim in de chip.', 'A modern phone encrypts everything, with a key from your PIN and a secret in the chip.'],
+    ['Door wachttijden en wissen kan een dief maar een handvol codes proberen.', 'Because of waiting times and wiping a thief can only try a handful of codes.'],
+    ['Vinger en gezicht zijn een gemak; na een herstart is de pincode weer nodig.', 'Finger and face are a convenience; after a restart the PIN is needed again.'],
+  ],
+  'bev-wifi-van-wep-tot-wpa3': [
+    ['WEP was gebroken omdat zijn startwaarde te klein was en zich herhaalde.', 'WEP was broken because its starting value was too small and repeated.'],
+    ['Bij WPA2 kan wie de begroeting opvangt thuis het wachtwoord raden.', 'With WPA2 whoever captures the greeting can guess the password at home.'],
+    ['Bij WPA3 kan raden alleen nog live bij de router, en dat valt op.', 'With WPA3 guessing only works live at the router, and that stands out.'],
+  ],
+  'bev-wifi-op-het-werk': [
+    ['Op het werk log je op de wifi in met je eigen account of een certificaat, niet met een gedeeld wachtwoord.', 'At work you log in to the wifi with your own account or a certificate, not a shared password.'],
+    ['Het toegangspunt bewaakt de deur, de server beslist.', 'The access point guards the door, the server decides.'],
+    ['Hetzelfde kan met een netwerkkabel, zodat een vreemd apparaat er niet zomaar op komt.', 'The same works with a network cable, so a strange device cannot simply get on.'],
+  ],
+  'bev-een-tunnel-door-internet': [
+    ['Een VPN stopt elk pakketje in een versleuteld pakketje naar de VPN-server.', 'A VPN puts every packet in an encrypted packet to the VPN server.'],
+    ['Een VPN verschuift het vertrouwen van je provider naar de VPN-server.', 'A VPN shifts trust from your provider to the VPN server.'],
+    ['Een VPN beschermt de weg, niet de bestemming.', 'A VPN protects the road, not the destination.'],
+  ],
+  'bev-wireguard-van-binnen': [
+    ['WireGuard is klein met opzet, zodat er weinig plekken voor fouten zijn.', 'WireGuard is small on purpose, so there are few places for mistakes.'],
+    ['Elke openbare sleutel hoort bij vaste adressen, en een pakketje moet bij allebei passen.', 'Each public key belongs to fixed addresses, and a packet must match both.'],
+    ['Wie geen goede sleutel heeft, krijgt geen antwoord.', 'Whoever has no good key gets no answer.'],
+  ],
 };

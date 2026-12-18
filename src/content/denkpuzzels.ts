@@ -581,6 +581,14 @@ export const DENKPUZZELS: Record<string, Denkpuzzel> = {
     hints: [['Elke halve minuut hoort bij één code.', 'Every half minute belongs to one code.'], ['Vorige, nu en volgende.', 'Previous, now and next.']],
     uitwerking: ['3 codes zijn goed: die van de vorige, de huidige en de volgende tijdstap. Met 5 pogingen is de kans om te raden dus 15 op een miljoen. Zonder blokkade zou een aanvaller in een paar uur alle codes kunnen proberen.', '3 codes are correct: those of the previous, the current and the next time step. With 5 attempts the chance of guessing is therefore 15 in a million. Without blocking an attacker could try all codes within a few hours.'],
   },
+  'beveiliging/35-5': {
+    titel: ['Startwaarden van WEP', 'Starting values of WEP'],
+    vraag: ['WEP gaf elk pakketje een startwaarde van 24 bits mee. Hoeveel verschillende startwaarden zijn er?', 'WEP gave every packet a starting value of 24 bits. How many different starting values are there?'],
+    antwoord: 16777216, eenheid: ['startwaarden', 'starting values'],
+    hints: [['Elk bit verdubbelt het aantal.', 'Each bit doubles the number.'], ['Reken 2 tot de macht 24.', 'Work out 2 to the power 24.']],
+    uitwerking: ['2 tot de macht 24 is 16777216. Dat lijkt veel, maar een druk netwerk verstuurt duizenden pakketjes per seconde. Door de verjaardagsparadox herhaalt een willekeurige startwaarde zich al na een paar duizend pakketjes, en dan gebruiken twee pakketjes dezelfde sleutelstroom.', '2 to the power 24 is 16777216. That seems a lot, but a busy network sends thousands of packets per second. Because of the birthday paradox a random starting value repeats after just a few thousand packets, and then two packets use the same key stream.'],
+  },
+
   'beveiliging/35-1': {
     titel: ['Alle sleutelwoorden proberen', 'Trying every key word'],
     vraag: ['Een bericht is versleuteld met een sleutelwoord van drie letters. Elke letter kan een van de 26 letters van het alfabet zijn. Hoeveel sleutelwoorden moet een kraker hooguit proberen?', 'A message was encrypted with a key word of three letters. Each letter can be any of the 26 letters of the alphabet. How many key words does a cracker have to try at most?'],

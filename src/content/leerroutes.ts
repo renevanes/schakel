@@ -172,13 +172,13 @@ export const LEER_ROUTES: LeerRoute[] = [
         id: 'netwerk', title: ['Het netwerk', 'The network'], sub: ['Pakketjes, adressen en wifi', 'Packets, addresses and wifi'],
         vraag: ['Hoe vindt een pakketje zijn weg, en waar kan het misgaan?', 'How does a packet find its way, and where can it go wrong?'],
         eind: ['Je volgt een pakketje van adres tot adres en weet wat een router doet.', 'You follow a packet from address to address and know what a router does.'],
-        lessen: [['net-bits-over-een-draad', 'volledig'], ['net-pakketjes', 'kort'], ['net-adressen', 'kort'], ['net-firewall', 'volledig'], ['verhaal-esp32-wifi', 'volledig'], ['net-wifi-veilig', 'kort'], ['net-een-tik-op-verstuur', 'volledig']],
+        lessen: [['net-bits-over-een-draad', 'volledig'], ['net-pakketjes', 'kort'], ['net-adressen', 'kort'], ['net-firewall', 'volledig'], ['verhaal-esp32-wifi', 'volledig'], ['net-wifi-veilig', 'kort'], ['bev-wifi-van-wep-tot-wpa3', 'volledig'], ['bev-een-tunnel-door-internet', 'volledig'], ['net-een-tik-op-verstuur', 'volledig']],
       },
       {
         id: 'software', title: ['Waar software zwak is', 'Where software is weak'], sub: ['Programma, geheugen, bouwstenen en opstarten', 'Program, memory, building blocks and starting up'],
         vraag: ['Waarom kan een programma dingen doen die de maker niet bedoelde?', 'Why can a program do things its maker did not intend?'],
         eind: ['Je begrijpt dat programma en gegevens in hetzelfde geheugen staan, en waarom gedeelde bouwstenen updates vragen.', 'You understand that program and data sit in the same memory, and why shared building blocks call for updates.'],
-        lessen: [['net-updates', 'kort'], ['prog-code-van-anderen', 'volledig'], ['net-gijzelsoftware', 'kort'], ['geschiedenis-een-programma-in-het-geheugen', 'volledig'], ['net-te-veel-in-een-vakje', 'volledig'], ['ai-het-besturingssysteem', 'volledig'], ['ai-een-app-krijgt-geheugen', 'volledig'], ['pc-opstarten', 'volledig'], ['diep-zo-onthoudt-een-eeprom', 'vak']],
+        lessen: [['net-updates', 'kort'], ['prog-code-van-anderen', 'volledig'], ['net-gijzelsoftware', 'kort'], ['geschiedenis-een-programma-in-het-geheugen', 'volledig'], ['net-te-veel-in-een-vakje', 'volledig'], ['ai-het-besturingssysteem', 'volledig'], ['ai-een-app-krijgt-geheugen', 'volledig'], ['pc-opstarten', 'volledig'], ['bev-opstarten-dat-je-kunt-vertrouwen', 'volledig'], ['bev-een-versleutelde-schijf', 'volledig'], ['diep-zo-onthoudt-een-eeprom', 'vak']],
       },
       {
         id: 'mensen', title: ['Mensen en AI', 'People and AI'], sub: ['Nepberichten en slimme assistenten', 'Fake messages and smart assistants'],

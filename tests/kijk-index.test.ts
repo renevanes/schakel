@@ -1,9 +1,10 @@
 /**
- * Maakt src/content/kijk-index.gen.ts: de lijst van alle kijklessen zonder hun kaarten, vragen en proefjes.
+ * Maakt src/content/kijk-index.gen.ts: de lijst van alle kijklessen zonder hun kaarten, vragen en proefjes. De lesgegevens
+ * staan verdeeld over kijk-data-<n>.gen.ts, zodat geen bestand te groot wordt.
  * Klopt het bestand niet meer met de lessen, dan faalt deze test. Maak het opnieuw met: SCHRIJF=1 npx vitest run tests/kijk-index.test.ts
  */
 import { describe, expect, it } from 'vitest';
-import { readFileSync, writeFileSync } from 'fs';
+import { existsSync, readdirSync, readFileSync, unlinkSync, writeFileSync } from 'fs';
 import { KIJK_LOAD } from '../src/content/kijk-index';
 import { PC_CHAPTER, PC_CHAPTER_ID } from '../src/content/pc-lessen';
 import { AI_CHAPTER, AI_CHAPTER_ID, AI_FIRST, AI_PARTS, AI_TECH_CHAPTER, AI_TECH_CHAPTER_ID, AI_TECH_PARTS, SOFTWARE_CHAPTER, SOFTWARE_CHAPTER_ID } from '../src/content/ai-lessen';
@@ -59,28 +60,52 @@ async function buildTerms(): Promise<string> {
     'export const KIJK_TERMS: Record<string, string[]> = ' + JSON.stringify(out) + ';\n';
 }
 
-async function build(): Promise<string> {
+/** Hoogstens zoveel tekens per bestand met lesgegevens, zodat elk bestand onder de grens van bestandsgrootte.test blijft. */
+const DEEL = 100_000;
+const KOP = '/* Gemaakt door tests/kijk-index.test.ts. Niet met de hand aanpassen: SCHRIJF=1 npx vitest run tests/kijk-index.test.ts */\n';
+
+/** Het hoofdbestand met de nummers, en de lesgegevens verdeeld over kijk-data-<n>.gen.ts. */
+async function build(): Promise<Record<string, string>> {
   const chapters = [];
   for (const [mod, id, chapter, parts, slugs] of SOURCES) {
     const all = await KIJK_LOAD[mod]();
     const lessons = slugs ? all.filter((l) => slugs.includes(l.slug)) : all;
     chapters.push({ mod, id, chapter, ...(parts ? { parts } : {}), lessons: lessons.map(light) });
   }
+  const delen: string[][] = [[]];
+  let maat = 0;
+  for (const c of chapters) {
+    const j = JSON.stringify(c);
+    if (maat + j.length > DEEL && delen[delen.length - 1].length) { delen.push([]); maat = 0; }
+    delen[delen.length - 1].push(j); maat += j.length;
+  }
+  const out: Record<string, string> = {};
+  delen.forEach((d, i) => {
+    out['src/content/kijk-data-' + (i + 1) + '.gen.ts'] = KOP + "import type { KijkIndexChapter } from './kijk-types';\n" +
+      'export const KIJK_DATA_' + (i + 1) + ': KijkIndexChapter[] = [' + d.join(',') + '];\n';
+  });
   const ids = { PC_CHAPTER_ID, AI_CHAPTER_ID, AI_TECH_CHAPTER_ID, SOFTWARE_CHAPTER_ID, PCB_CHAPTER_ID, NET_CHAPTER_ID, APP_CHAPTER_ID, REKEN_CHAPTER_ID, VERHAAL_CHAPTER_ID, DIEP_CHAPTER_ID, VAK_CHAPTER_ID, GESCHIEDENIS_CHAPTER_ID, TOEKOMST_CHAPTER_ID, IDEEEN_CHAPTER_ID, SOFT_CHAPTER_ID, AIP_CHAPTER_ID, SDATA_CHAPTER_ID, BEV_CHAPTER_ID };
-  return '/* Gemaakt door tests/kijk-index.test.ts. Niet met de hand aanpassen: SCHRIJF=1 npx vitest run tests/kijk-index.test.ts */\n' +
-    "import type { KijkIndexChapter } from './kijk-types';\n" +
+  out[FILE] = KOP + "import type { KijkIndexChapter } from './kijk-types';\n" +
+    delen.map((_, i) => 'import { KIJK_DATA_' + (i + 1) + " } from './kijk-data-" + (i + 1) + ".gen';\n").join('') +
     Object.entries(ids).map(([k, v]) => 'export const ' + k + ' = ' + v + ';\n').join('') +
     'export const AI_FIRST = ' + JSON.stringify(AI_FIRST) + ';\n' +
     'export const PAD_VERHAAL_IDS = ' + JSON.stringify(PAD_VERHAAL_IDS) + ' as const;\n' +
-    'export const KIJK_DATA: KijkIndexChapter[] = ' + JSON.stringify(chapters) + ';\n';
+    'export const KIJK_DATA: KijkIndexChapter[] = [' + delen.map((_, i) => '...KIJK_DATA_' + (i + 1)).join(', ') + '];\n';
+  return out;
 }
 
 describe('kijk-index', () => {
   it('kijk-index.gen.ts klopt met de lessen', async () => {
     const want = await build();
     const terms = await buildTerms();
-    if (process.env.SCHRIJF) { writeFileSync(FILE, want); writeFileSync(TERMS, terms); }
-    expect(readFileSync(FILE, 'utf8') === want, 'Maak het bestand opnieuw: SCHRIJF=1 npx vitest run tests/kijk-index.test.ts').toBe(true);
+    const oud = readdirSync('src/content').filter((f) => /^kijk-data-\d+\.gen\.ts$/.test(f)).map((f) => 'src/content/' + f);
+    if (process.env.SCHRIJF) {
+      for (const f of oud) if (!(f in want)) unlinkSync(f);
+      for (const [f, inhoud] of Object.entries(want)) writeFileSync(f, inhoud);
+      writeFileSync(TERMS, terms);
+    }
+    for (const [f, inhoud] of Object.entries(want)) expect(existsSync(f) && readFileSync(f, 'utf8') === inhoud, f + ': maak het bestand opnieuw: SCHRIJF=1 npx vitest run tests/kijk-index.test.ts').toBe(true);
+    expect(readdirSync('src/content').filter((f) => /^kijk-data-\d+\.gen\.ts$/.test(f)).map((f) => 'src/content/' + f).filter((f) => !(f in want)), 'oude bestanden: SCHRIJF=1 npx vitest run tests/kijk-index.test.ts').toEqual([]);
     expect(readFileSync(TERMS, 'utf8') === terms, 'Maak het bestand opnieuw: SCHRIJF=1 npx vitest run tests/kijk-index.test.ts').toBe(true);
-  });
+  }, 120_000);
 });
