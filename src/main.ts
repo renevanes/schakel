@@ -896,7 +896,7 @@ function route(): void {
   try { routeNow(); } catch (e) {
     /* Vroeg een licht scherm toch iets uit een bouwles: laad de lessen en teken het opnieuw. */
     if (bouwKlaar() || !String(e).includes('Bouwles nog niet geladen')) throw e;
-    console.warn('Schakel: bouwlessen nodig voor ' + location.hash, (e as Error).stack);
+    console.warn('Schakel: bouwlessen nodig voor %s', location.hash, (e as Error).stack);
     later();
   }
 }
