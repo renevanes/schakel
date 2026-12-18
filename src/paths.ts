@@ -93,7 +93,7 @@ export const PATHS: PathDef[] = [
   },
   {
     key: 'ruimtevaart', title: t('Ruimtevaart'), sub: t('Raketten, satellieten, je plek op de kaart en landen op Mars'), icon: 'rocket',
-    chapters: [PV.ruimtevaart, RUIMTE_CHAPTER_ID], planned: [],
+    chapters: [PV.ruimtevaart, RUIMTE_CHAPTER_ID], extraParts: ['38-3'], planned: [],
     needs: t('Alles kan op het scherm. Je hebt geen spullen nodig.'),
     learn: t('Hoe een raket omhoog komt, waarom een satelliet om de aarde blijft vallen, hoe je telefoon met satellieten je plek vindt en hoe een rover zelf op Mars landt.'), after: [],
   },

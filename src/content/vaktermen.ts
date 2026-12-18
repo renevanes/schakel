@@ -26,6 +26,7 @@ import { WEB_VAKTERMEN } from './vaktermen/web-en-thuis';
 import { KIEZEN_VAKTERMEN } from './vaktermen/kiezen';
 import { LICHAAM_VAKTERMEN } from './vaktermen/lichaam';
 import { HEELAL_VAKTERMEN } from './vaktermen/heelal';
+import { RUIMTE_REKEN_VAKTERMEN } from './vaktermen/ruimte-reken';
 import { FPGA_VAKTERMEN } from './vaktermen/fpga';
 import { OS_VAKTERMEN } from './vaktermen/os';
 import { AI_PRAKTIJK_VAKTERMEN } from './vaktermen/ai-praktijk';
@@ -373,6 +374,7 @@ export const VAKTERMEN: Record<string, Vakterm> = {
   ...KIEZEN_VAKTERMEN,
   ...LICHAAM_VAKTERMEN,
   ...HEELAL_VAKTERMEN,
+  ...RUIMTE_REKEN_VAKTERMEN,
   ...FPGA_VAKTERMEN,
   ...OS_VAKTERMEN,
   ...AI_PRAKTIJK_VAKTERMEN,

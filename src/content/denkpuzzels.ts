@@ -675,6 +675,13 @@ export const DENKPUZZELS: Record<string, Denkpuzzel> = {
     hints: [['Deel de afstand door de snelheid.', 'Divide the distance by the speed.'], ['225000000 gedeeld door 300000.', '225000000 divided by 300000.']],
     uitwerking: ['225000000 gedeeld door 300000 is 750 seconden, ruim 12 minuten. Een vraag en een antwoord duren samen dus 25 minuten. Daarom moet een rover op Mars veel zelf beslissen.', '225000000 divided by 300000 is 750 seconds, over 12 minutes. A question and an answer together take 25 minutes. That is why a rover on Mars has to decide a lot by itself.'],
   },
+  'ruimtevaart/38-3': {
+    titel: ['Wachten op Mars', 'Waiting for Mars'],
+    vraag: ['De aarde gaat in een jaar 360 graden om de zon, Mars 191 graden. Hoeveel graden per jaar loopt de aarde op Mars in?', 'In a year the Earth goes 360 degrees around the Sun, Mars 191 degrees. How many degrees per year does the Earth gain on Mars?'],
+    antwoord: 169, eenheid: ['graden', 'degrees'],
+    hints: [['Beide draaien dezelfde kant op.', 'Both turn in the same direction.'], ['Trek de twee van elkaar af.', 'Subtract the two from each other.']],
+    uitwerking: ['360 − 191 = 169 graden per jaar. Een hele ronde inhalen kost dan 360 ÷ 169, ruim 2 jaar: daarom komt het lanceervenster naar Mars maar eens in de 26 maanden.', '360 − 191 = 169 degrees per year. Gaining a whole lap then takes 360 ÷ 169, just over 2 years: that is why the launch window to Mars only comes once every 26 months.'],
+  },
   'ruimtevaart/38-2': {
     titel: ['Een schaduwtje meten', 'Measuring a shadow'],
     vraag: ['Een ster zo groot als de zon heeft een straal van 700.000 kilometer. Een planeet gaat ervoor langs en de ster wordt 0,04 procent donkerder. De dip is (straal planeet / straal ster) in het kwadraat. Hoeveel kilometer is de straal van de planeet?', 'A star as big as the Sun has a radius of 700,000 kilometres. A planet passes in front of it and the star gets 0.04 percent darker. The dip is (radius of planet / radius of star) squared. How many kilometres is the radius of the planet?'],
