@@ -311,4 +311,96 @@ export const AI_DIEP_ART: Record<string, Art[]> = {
       line('M20 100H226M20 100V14', 'w fine') + curve((t) => 70 * (1 - Math.exp(-t / 4)), 0, 10, (t) => 22 + t * 20, (y) => 100 - y, 'w hot') + curve((t) => t < 4 ? 50 * (1 - Math.exp(-t / 2)) : 43 - (t - 4) * 2, 0, 10, (t) => 22 + t * 20, (y) => 100 - y, 'w') +
       tx(196, 26, 'score', 'mid tiny hot') + tx(196, 76, L('echt doel', 'real goal'), 'mid tiny')],
   ],
+  'ai-vak-ruis-toevoegen-uitgerekend': [
+    [['Stap voor stap komt er ruis bij, tot er na 1000 stappen alleen sneeuw over is.', 'Step by step noise is added, until after 1000 steps only snow is left.'],
+      [0, 1, 2, 3].map((k) => box(10 + k * 58, 30, 46, 46, k === 0 ? 'lamp on' : 'paper') + Array.from({ length: k * 9 }, (_, i) => dot(14 + k * 58 + ((i * 17) % 38), 34 + ((i * 29) % 38), 1.6, 'dot')).join('') + (k < 3 ? arrow(57 + k * 58, 53, 67 + k * 58, 53) : '')).join('') +
+      tx(33, 92, '0', 'mid tiny') + tx(91, 92, '300', 'mid tiny') + tx(149, 92, '600', 'mid tiny') + tx(207, 92, '1000', 'mid tiny') + tx(120, 112, L('makkelijk: kapotmaken', 'easy: breaking'), 'mid tiny hot')],
+    [['Eén formule brengt een pixel meteen naar stap t: 0,8 met ruis −0,5 wordt 0,21.', 'One formula takes a pixel straight to step t: 0.8 with noise −0.5 becomes 0.21.'],
+      tx(120, 26, '√ᾱ × ' + L('beeld', 'picture') + ' + √(1 − ᾱ) × ' + L('ruis', 'noise'), 'mid small') + box(20, 48, 50, 28, 'lamp on') + tx(45, 66, n('0,8'), 'mid small') + box(95, 48, 50, 28) + tx(120, 66, n('−0,5'), 'mid small') +
+      arrow(150, 62, 166, 62) + box(170, 48, 50, 28, 'chip') + tx(195, 66, n('0,21'), 'mid small chiptx') + tx(120, 100, n('ᾱ = 0,5 → 0,71 en 0,71').replace(' en ', L(' en ', ' and ')), 'mid tiny hot')],
+    [['Met het cosinusschema zakt ᾱ eerst langzaam, en is hij halverwege precies 0,5.', 'With the cosine schedule ᾱ drops slowly at first, and is exactly 0.5 halfway.'],
+      line('M24 100H226M24 100V12', 'w fine') + curve((v) => Math.cos((Math.PI / 2) * v) ** 2, 0, 1, (v) => 24 + v * 200, (y) => 100 - y * 84) + line('M124 100V58M24 58H124', 'w fine') + dot(124, 58, 4) +
+      tx(124, 112, '500', 'mid tiny') + tx(14, 61, n('0,5'), 'mid tiny') + tx(176, 40, L('beeld = ruis', 'picture = noise'), 'mid tiny hot')],
+    [['Het netwerk krijgt het ruizige plaatje en de stap, en moet de ruis raden.', 'The network gets the noisy picture and the step, and has to guess the noise.'],
+      box(10, 34, 50, 40) + tx(35, 58, 'xₜ', 'mid small') + box(10, 80, 50, 22) + tx(35, 95, 't', 'mid tiny') + arrow(64, 64, 90, 64) + box(94, 40, 52, 48, 'chip') + tx(120, 68, L('netwerk', 'network'), 'mid tiny chiptx') +
+      arrow(150, 64, 176, 64) + box(180, 44, 50, 40, 'lamp on') + tx(205, 68, L('ruis?', 'noise?'), 'mid tiny') + tx(120, 116, L('fout = verschil²', 'error = difference²'), 'mid tiny hot')],
+    [['Ken je de ruis, dan reken je het beeld terug; bij veel ruis deel je door een klein getal.', 'If you know the noise you calculate the picture back; with lots of noise you divide by a small number.'],
+      tx(120, 26, '(xₜ − √(1 − ᾱ) × ' + L('ruis', 'noise') + ') ÷ √ᾱ', 'mid small') + box(20, 44, 90, 34, 'lamp on') + tx(65, 58, n('ᾱ = 0,5'), 'mid tiny') + tx(65, 71, n('÷ 0,71'), 'mid tiny') +
+      box(130, 44, 90, 34, 'bar weak') + tx(175, 58, n('ᾱ = 0,01'), 'mid tiny') + tx(175, 71, n('÷ 0,1'), 'mid tiny hot') + tx(120, 104, L('fout × 10', 'error × 10'), 'mid small hot')],
+    [['Een U-vormig netwerk: eerst grover, dan weer fijner, met bruggetjes ertussen.', 'A U-shaped network: first coarser, then finer again, with little bridges in between.'],
+      [[14, 20, 70], [44, 40, 50], [74, 58, 30]].map(([x, y, h]) => box(x, y, 20, h, 'chip') + box(206 - x, y, 20, h, 'chip')).join('') + box(104, 70, 32, 22, 'lamp on') +
+      line('M34 40H206M64 58H176M94 74H104M136 74H146', 'arrow') + tx(120, 112, 'U-Net', 'mid small hot')],
+  ],
+  'ai-vak-van-ruis-naar-plaatje': [
+    [['Vanuit sneeuw verschijnen eerst vlekken, dan vormen, dan details.', 'From snow first blobs appear, then shapes, then details.'],
+      [0, 1, 2, 3].map((k) => box(10 + k * 58, 30, 46, 46, k === 3 ? 'lamp on' : 'paper') + (k === 0 ? Array.from({ length: 24 }, (_, i) => dot(14 + ((i * 17) % 38), 34 + ((i * 29) % 38), 1.6, 'dot')).join('') : '') +
+        (k >= 1 ? '<circle cx="' + (33 + k * 58) + '" cy="50" r="' + (k === 1 ? 14 : 10) + '" class="' + (k === 1 ? 'w fine' : 'dot') + '"/>' : '') + (k >= 2 ? line('M' + (18 + k * 58) + ' 72L' + (33 + k * 58) + ' 62L' + (50 + k * 58) + ' 72', 'w') : '') + (k < 3 ? arrow(57 + k * 58, 53, 67 + k * 58, 53) : '')).join('') +
+      tx(120, 100, L('raad ruis, haal een deel weg', 'guess noise, remove a part'), 'mid tiny hot')],
+    [['Duizend kleine stappen, of 20 tot 50 grotere, of maar een paar na distillatie.', 'A thousand small steps, or 20 to 50 bigger ones, or only a few after distillation.'],
+      bars(30, 96, [80, 30, 8], 40, 30, [2]) + tx(50, 110, '1000', 'mid tiny') + tx(120, 110, '20–50', 'mid tiny') + tx(190, 110, '1–4', 'mid tiny hot')],
+    [['Het rekenen gebeurt in een samengevatte versie van 64 × 64 × 4: 48 keer zo weinig getallen.', 'The calculating happens in a summarised version of 64 × 64 × 4: 48 times fewer numbers.'],
+      box(10, 24, 64, 64, 'paper') + tx(42, 60, '512²', 'mid tiny') + arrow(78, 56, 94, 56) + box(98, 44, 24, 24, 'lamp on') + tx(110, 59, '64²', 'mid tiny') + arrow(126, 56, 142, 56) + box(146, 24, 64, 64, 'paper') + tx(178, 60, '512²', 'mid tiny') +
+      tx(110, 104, L('ruis weghalen gebeurt hier', 'noise removal happens here'), 'mid tiny hot')],
+    [['Elk stukje plaatje kijkt via aandacht naar de woorden van de tekst.', 'Every piece of the picture looks at the words of the text via attention.'],
+      [L('rode', 'red'), L('fiets', 'bicycle'), L('zee', 'sea')].map((w, i) => box(150, 18 + i * 30, 76, 24) + tx(188, 34 + i * 30, w, 'mid tiny')).join('') + box(14, 26, 70, 70, 'lamp on') +
+      line('M84 50L150 30M84 60L150 60M84 70L150 90', 'arrow') + tx(49, 112, L('vragen', 'queries'), 'mid tiny') + tx(188, 112, L('sleutels', 'keys'), 'mid tiny hot')],
+    [['Gestuurd = zonder + w × (met − zonder): de pijl wordt w keer zo lang in de richting van de tekst.', 'Guided = without + w × (with − without): the arrow becomes w times as long in the direction of the text.'],
+      line('M24 104H226', 'w fine') + line('M24 104L180 104', 'w') + line('M24 104L180 88', 'w hot') + line('M24 104L180 24', 'arrow') + tx(200, 108, L('zonder', 'without'), 'mid tiny') + tx(202, 88, L('met', 'with'), 'mid tiny hot') + tx(186, 18, n('w = 7,5'), 'mid tiny')],
+    [['Video: een blok van beelden tegelijk, ook samengevat in de tijd.', 'Video: a block of frames at once, also summarised in time.'],
+      [0, 1, 2, 3].map((i) => box(20 + i * 12, 20 + i * 10, 60, 50, i === 3 ? 'lamp on' : 'paper')).join('') + arrow(124, 60, 150, 60) + box(156, 40, 60, 40, 'chip') + tx(186, 64, '4 → 1', 'mid small chiptx') +
+      tx(120, 108, L('veel meer rekenwerk', 'much more computation'), 'mid tiny hot')],
+  ],
+  'ai-vak-beeld-en-tekst-koppelen': [
+    [['Een beeldnetwerk en een tekstnetwerk maken allebei een rij van 512 getallen.', 'An image network and a text network both make a row of 512 numbers.'],
+      box(10, 20, 50, 34, 'lamp on') + tx(35, 41, L('foto', 'photo'), 'mid tiny') + arrow(62, 37, 90, 52) + box(10, 70, 50, 34) + tx(35, 91, L('zin', 'sentence'), 'mid tiny') + arrow(62, 87, 90, 72) +
+      box(94, 44, 136, 36, 'chip') + tx(162, 66, L('512 getallen', '512 numbers'), 'mid tiny chiptx')],
+    [['Score = cosinus van de hoek: hond met hond 0,99, hond met fiets 0,51.', 'Score = cosine of the angle: dog with dog 0.99, dog with bicycle 0.51.'],
+      line('M30 100L200 90', 'w hot') + line('M30 100L196 70', 'w') + line('M30 100L120 20', 'w fine') + tx(212, 92, n('0,99'), 'mid tiny hot') + tx(212, 66, L('hond', 'dog'), 'mid tiny') + tx(140, 18, L('fiets: 0,51', 'bicycle: 0.51').replace('0,51', n('0,51')), 'mid tiny')],
+    [['Elke foto tegen elke zin: de diagonaal omhoog, de rest omlaag.', 'Every photo against every sentence: the diagonal up, the rest down.'],
+      [0, 1, 2, 3].map((r) => [0, 1, 2, 3].map((c) => box(60 + c * 30, 12 + r * 24, 26, 20, r === c ? 'lamp on' : 'paper')).join('')).join('') + tx(30, 60, L('foto', 'photo'), 'mid tiny') + tx(120, 116, L('zinnen', 'sentences'), 'mid tiny hot')],
+    [['Gedeeld door 0,07 worden de verschillen veertien keer zo groot.', 'Divided by 0.07 the differences become fourteen times as big.'],
+      bars(20, 96, [70, 36, 21], 20, 6) + tx(52, 110, L('scores', 'scores'), 'mid tiny') + arrow(104, 60, 130, 60) + bars(140, 96, [80, 1, 1], 20, 6, [0]) + tx(172, 110, n('99,9 %'), 'mid tiny hot')],
+    [['Zonder oefenen herkennen: vergelijk de foto met ‘een foto van een …’.', 'Recognising without practice: compare the photo with ‘a photo of a …’.'],
+      box(14, 40, 50, 40, 'lamp on') + tx(39, 64, L('foto', 'photo'), 'mid tiny') + [L('hond', 'dog'), L('kat', 'cat'), L('paard', 'horse')].map((w, i) => arrow(68, 60, 110, 24 + i * 34) + box(114, 12 + i * 34, 112, 24, i === 0 ? 'lamp on' : 'paper') + tx(170, 28 + i * 34, L('een foto van een ', 'a photo of a ') + w, 'mid tiny')).join('')],
+    [['Een zak begrippen: ‘paard op astronaut’ en ‘astronaut op paard’ scoren bijna gelijk.', 'A bag of concepts: ‘horse on astronaut’ and ‘astronaut on horse’ score almost the same.'],
+      box(14, 26, 100, 30) + tx(64, 45, L('paard op astronaut', 'horse on astronaut'), 'mid tiny') + box(126, 26, 100, 30) + tx(176, 45, L('astronaut op paard', 'astronaut on horse'), 'mid tiny') +
+      tx(120, 84, '≈', 'mid small hot') + tx(120, 104, L('volgorde telt nauwelijks', 'order hardly counts'), 'mid tiny')],
+  ],
+  'ai-vak-een-plaatje-in-stukjes': [
+    [['224 bij 224 in tegels van 16: 14 × 14 = 196 tegels, gelezen als een rij.', '224 by 224 in tiles of 16: 14 × 14 = 196 tiles, read as a row.'],
+      box(14, 14, 84, 84, 'paper') + Array.from({ length: 6 }, (_, i) => line('M' + (14 + (i + 1) * 12) + ' 14V98M14 ' + (14 + (i + 1) * 12) + 'H98', 'w fine')).join('') + arrow(102, 56, 120, 56) +
+      [0, 1, 2, 3, 4].map((i) => box(124 + i * 20, 46, 16, 20, i === 0 ? 'lamp on' : 'paper')).join('') + tx(170, 86, '… 196', 'mid tiny hot')],
+    [['Een tegel is 16 × 16 × 3 = 768 getallen; één laag maakt er een embedding van.', 'A tile is 16 × 16 × 3 = 768 numbers; one layer turns it into an embedding.'],
+      box(14, 34, 44, 44, 'lamp on') + tx(36, 60, '16²', 'mid tiny') + arrow(62, 56, 80, 56) + box(84, 48, 60, 16) + tx(114, 59, '768', 'mid tiny') + arrow(148, 56, 166, 56) + box(170, 40, 56, 32, 'chip') + tx(198, 60, '+ ' + L('plek', 'position'), 'mid tiny chiptx')],
+    [['Tegels van 8, 16 of 32: 784, 196 of 49 tegels, en het rekenwerk met het kwadraat.', 'Tiles of 8, 16 or 32: 784, 196 or 49 tiles, and the computation with the square.'],
+      bars(30, 96, [80, 20, 5], 40, 30, [1]) + tx(50, 110, '8: 784', 'mid tiny') + tx(120, 110, '16: 196', 'mid tiny hot') + tx(190, 110, '32: 49', 'mid tiny') + tx(50, 10, '16 ×', 'mid tiny')],
+    [['Een filternetwerk ziet eerst buren; een transformer kan meteen alles met alles vergelijken.', 'A filter network sees neighbours first; a transformer can compare everything with everything at once.'],
+      box(14, 30, 80, 60) + box(34, 50, 20, 20, 'lamp on') + tx(54, 106, L('filter', 'filter'), 'mid tiny') + box(146, 30, 80, 60) + [0, 1, 2, 3].map((i) => dot(160 + (i % 2) * 52, 44 + Math.floor(i / 2) * 32, 4)).join('') +
+      line('M160 44L212 76M212 44L160 76M160 44H212M160 76H212', 'w fine') + tx(186, 106, L('aandacht', 'attention'), 'mid tiny hot')],
+    [['Beeldtokens gaan via een vertaallaag tussen de woorden van een taalmodel.', 'Image tokens go via a translation layer between the words of a language model.'],
+      box(10, 20, 50, 40, 'lamp on') + tx(35, 44, L('foto', 'photo'), 'mid tiny') + arrow(62, 40, 80, 40) + box(84, 28, 40, 24, 'chip') + tx(104, 44, 'ViT', 'mid tiny chiptx') +
+      [0, 1, 2, 3, 4, 5].map((i) => box(14 + i * 36, 78, 32, 20, i < 3 ? 'lamp on' : 'paper') + (i >= 3 ? tx(30 + i * 36, 92, [L('wat', 'what'), L('zie', 'do'), L('je?', 'you?')][i - 3], 'mid tiny') : '')).join('') + arrow(104, 56, 66, 76)],
+    [['Verstop driekwart van de tegels en laat het model ze terugtekenen.', 'Hide three quarters of the tiles and let the model draw them back.'],
+      [0, 1, 2, 3].map((r) => [0, 1, 2, 3].map((c) => box(20 + c * 22, 16 + r * 22, 20, 20, (r * 4 + c) % 4 === 1 ? 'lamp on' : 'bar weak')).join('')).join('') + arrow(118, 60, 140, 60) +
+      box(146, 16, 86, 86, 'lamp on') + tx(189, 64, L('terug', 'back'), 'mid tiny') + tx(64, 114, '75 %', 'mid tiny hot')],
+  ],
+  'ai-vak-geluid-als-plaatje': [
+    [['Spraak: 16 000 metingen per seconde, dus 480 000 getallen voor 30 seconden.', 'Speech: 16,000 measurements per second, so 480,000 numbers for 30 seconds.'],
+      curve((v) => Math.sin(v * 9) * Math.sin(v * 1.3) * 0.9, 0, 6, (v) => 14 + v * 35, (y) => 56 - y * 34) + line('M14 56H226', 'w fine') + tx(120, 106, n('16 000 × 30 = 480 000'), 'mid small hot')],
+    [['Knip in stukjes van 25 ms, schuif 10 ms op en reken per stukje de toonhoogtes uit.', 'Cut into pieces of 25 ms, move on 10 ms and calculate the pitches per piece.'],
+      [0, 1, 2].map((i) => '<rect x="' + (20 + i * 22) + '" y="' + (20 + i * 6) + '" width="56" height="30" rx="3" class="' + (i === 1 ? 'lamp on' : 'paper') + '"/>').join('') + arrow(126, 40, 146, 40) +
+      Array.from({ length: 8 }, (_, c) => Array.from({ length: 5 }, (_, r) => box(150 + c * 10, 16 + r * 10, 9, 9, (c + r * 2) % 5 === 0 ? 'lamp on' : 'paper')).join('')).join('') + tx(60, 90, '25 ms', 'mid tiny') + tx(190, 90, L('spectrogram', 'spectrogram'), 'mid tiny hot')],
+    [['Kort stukje: scherp in de tijd, grof in toon. Lang stukje: andersom.', 'Short piece: sharp in time, coarse in pitch. Long piece: the other way round.'],
+      box(14, 20, 100, 70) + box(60, 24, 6, 62, 'lamp on') + '<rect x="18" y="40" width="92" height="26" rx="2" class="bar weak"/>' + tx(64, 104, '5 ms', 'mid tiny') +
+      box(126, 20, 100, 70) + '<rect x="150" y="24" width="50" height="62" rx="2" class="bar weak"/>' + box(130, 44, 92, 4, 'lamp on') + box(130, 60, 92, 4, 'lamp on') + tx(176, 104, '100 ms', 'mid tiny hot')],
+    [['Toonbanden zijn smal bij lage tonen en breed bij hoge, zoals je oor hoort.', 'Pitch bands are narrow for low tones and wide for high ones, as your ear hears.'],
+      [0, 1, 2, 3, 4, 5].map((i) => { const x = 20 + (2 ** (i * 0.62) - 1) * 26; const w = 8 + i * 8; return '<path d="M' + x.toFixed(0) + ' 90L' + (x + w / 2).toFixed(0) + ' 40L' + (x + w).toFixed(0) + ' 90" class="w ' + (i % 2 ? 'hot' : '') + '" fill="none"/>'; }).join('') +
+      line('M14 90H226', 'w fine') + tx(30, 106, L('laag', 'low'), 'mid tiny') + tx(206, 106, L('hoog', 'high'), 'mid tiny') + tx(120, 22, L('80 melbanden', '80 mel bands'), 'mid small hot')],
+    [['Een spraakherkenner leest 3000 kolommen van 80 en schrijft de tekst woord voor woord.', 'A speech recogniser reads 3000 columns of 80 and writes the text word by word.'],
+      box(10, 30, 70, 50, 'lamp on') + tx(45, 52, '3000', 'mid tiny') + tx(45, 66, '× 80', 'mid tiny') + arrow(84, 55, 100, 55) + box(104, 36, 48, 38, 'chip') + tx(128, 58, 'encoder', 'mid tiny chiptx') +
+      arrow(156, 55, 172, 55) + box(176, 36, 54, 38, 'chip') + tx(203, 58, 'decoder', 'mid tiny chiptx') + tx(120, 104, L('“goedemorgen”', '“good morning”'), 'mid small hot')],
+    [['Een neurale codec maakt 75 kolommen per seconde met 8 tokens: 600 tokens per seconde.', 'A neural codec makes 75 columns per second with 8 tokens: 600 tokens per second.'],
+      Array.from({ length: 10 }, (_, c) => Array.from({ length: 4 }, (_, r) => box(20 + c * 20, 18 + r * 16, 16, 12, r === 0 ? 'lamp on' : 'paper')).join('')).join('') +
+      tx(120, 100, '75 × 8 = 600', 'mid small') + tx(120, 116, L('per seconde', 'per second'), 'mid tiny hot')],
+  ],
 };

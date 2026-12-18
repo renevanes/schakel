@@ -5,6 +5,7 @@ import {
   BATCH_SIZES, INIT_SCALES, OPTIM_RATES, RIDGE_LAMBDAS, batchNoise, batchOk, batchSteps, initOk, initSpread, optimEnd, optimOk, ridgeBest, ridgeErrors, searchBest, searchOk, SEARCH_POINTS,
   BPE_GOAL, MOE_ACTIVE, MOE_COUNTS, PICK_OPEN, PICK_SURE, PPL_MODELS, avgLoss, bpeMerge, bpePairs, bpeStart, bpeTotal, maskAllowed, maskOk, moeActive, moeOk, moeTotal, perplexity, pickKeep, pickOk, pickRenorm, pplBest, ropeScore, wordLoss,
   BANDIT_EPS, GAMMAS, REWARDS, bandit, farValue, gammaOk, pathValues, pgAdvantages, pgOk, rewardOk, treeChoice, treePositions, treeValue,
+  GUIDE_W, PATCH_SIZES, WINDOWS_MS, alphaBar, cleanPixel, clipMatrix, clipOk, clipProbs, freqStep, guideOk, guided, melFrames, noiseOk, noisyPixel, patchCost, patchOk, patchTokens, patchValues, snr, windowOk,
 } from '../src/ai-diep-core';
 
 const DELEN = AI_DIEP_DELEN;
@@ -125,5 +126,33 @@ describe('deep dive Hoe AI werkt', () => {
   it('deel 8: alleen een schone kamer belonen maakt de kamer schoon', () => {
     expect((Object.keys(REWARDS) as (keyof typeof REWARDS)[]).filter(rewardOk)).toEqual(['schoon']);
     expect(REWARDS.stuks.score).toBeGreaterThan(REWARDS.schoon.score);
+  });
+  it('deel 9: halverwege het cosinusschema zijn beeld en ruis even sterk', () => {
+    expect(alphaBar(500)).toBeCloseTo(0.5); expect(snr(400)).toBeCloseTo(1.89, 2); expect(snr(600)).toBeCloseTo(0.53, 2);
+    expect(Array.from({ length: 11 }, (_, i) => i * 100).filter(noiseOk)).toEqual([500]);
+    expect(noisyPixel(0.8, -0.5, 500)).toBeCloseTo(0.21, 2);
+    expect(cleanPixel(noisyPixel(0.8, -0.5, 500), -0.5, 500)).toBeCloseTo(0.8);
+  });
+  it('deel 9: alleen w = 7,5 stuurt goed, en w = 5 geeft 2', () => {
+    expect(GUIDE_W.filter(guideOk)).toEqual([7.5]);
+    expect(guided(5)[1]).toBeCloseTo(2);
+  });
+  it('deel 9: de hoogste score staat op de diagonaal', () => {
+    const m = clipMatrix();
+    expect(m[0][0]).toBeCloseTo(0.99, 2); expect(m[0][1]).toBeCloseTo(0.51, 2);
+    m.forEach((row, i) => expect(row.indexOf(Math.max(...row))).toBe(i));
+    expect(clipOk([0, 1, 2])).toBe(true); expect(clipOk([1, 0, 2])).toBe(false);
+    expect(clipProbs(0)[0]).toBeGreaterThan(0.998);
+  });
+  it('deel 9: tegels van 16 geven 196 tegels van 768 getallen', () => {
+    expect(PATCH_SIZES.map(patchTokens)).toEqual([784, 196, 49]);
+    expect(patchValues(16)).toBe(768); expect(patchCost(8)).toBe(16);
+    expect(PATCH_SIZES.filter(patchOk)).toEqual([16]);
+    expect((512 * 512 * 3) / (64 * 64 * 4)).toBe(48);
+  });
+  it('deel 9: alleen 25 ms ziet de tonen en de tik apart', () => {
+    expect(WINDOWS_MS.map(freqStep)).toEqual([200, 40, 10]);
+    expect(WINDOWS_MS.filter(windowOk)).toEqual([25]);
+    expect(melFrames(30)).toBe(3000); expect(16000 * 30).toBe(480000); expect(75 * 8).toBe(600);
   });
 });

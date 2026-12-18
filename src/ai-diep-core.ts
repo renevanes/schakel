@@ -215,3 +215,51 @@ export const REWARDS: Record<Reward, { score: number; clean: number }> = {
   schoon: { score: 80, clean: 100 },
 };
 export const rewardOk = (r: Reward): boolean => REWARDS[r].clean === 100;
+
+/* ---------- Deel 9: Beeld en geluid maken ---------- */
+
+/** Hoeveel van het plaatje over is na stap t van 1000 (cosinusschema): ᾱ = cos²(π/2 × t ÷ 1000). */
+export const NOISE_T = 1000;
+export const alphaBar = (t: number): number => Math.cos((Math.PI / 2) * (t / NOISE_T)) ** 2;
+/** Signaal-ruisverhouding: hoeveel sterker het plaatje is dan de ruis. */
+export const snr = (t: number): number => { const a = alphaBar(t); return a / Math.max(1e-12, 1 - a); };
+export const noiseOk = (t: number): boolean => snr(t) >= 0.8 && snr(t) <= 1.25;
+/** Een pixel na t stappen: √ᾱ × beeld + √(1 − ᾱ) × ruis. */
+export const noisyPixel = (x0: number, eps: number, t: number): number => Math.sqrt(alphaBar(t)) * x0 + Math.sqrt(1 - alphaBar(t)) * eps;
+/** Terugrekenen als je de ruis kent: beeld = (pixel − √(1 − ᾱ) × ruis) ÷ √ᾱ. */
+export const cleanPixel = (xt: number, eps: number, t: number): number => (xt - Math.sqrt(1 - alphaBar(t)) * eps) / Math.sqrt(alphaBar(t));
+
+/** Sturen met tekst: de ruisschatting zonder en met tekst, en de sterkte w. */
+export const GUIDE_W = [0, 1, 7.5, 20] as const;
+export const GUIDE_FREE: [number, number] = [1, 0];
+export const GUIDE_TEXT: [number, number] = [1, 0.4];
+export const guided = (w: number): [number, number] => [GUIDE_FREE[0] + w * (GUIDE_TEXT[0] - GUIDE_FREE[0]), GUIDE_FREE[1] + w * (GUIDE_TEXT[1] - GUIDE_FREE[1])];
+export const guideOk = (w: number): boolean => w >= 3 && w <= 12;
+
+/** Beeld en tekst koppelen: drie plaatjes en drie zinnen als richtingen; de score is de cosinus. */
+export const CLIP_IMG: number[][] = [[0.9, 0.3, 0.1], [0.1, 0.9, 0.3], [0.2, 0.2, 0.95]];
+export const CLIP_TXT: number[][] = [[0.85, 0.4, 0.2], [0.2, 0.95, 0.1], [0.1, 0.3, 0.9]];
+const norm = (v: number[]): number => Math.sqrt(v.reduce((s, x) => s + x * x, 0));
+export const cosSim = (a: number[], b: number[]): number => a.reduce((s, x, i) => s + x * b[i], 0) / (norm(a) * norm(b));
+export const clipMatrix = (): number[][] => CLIP_IMG.map((a) => CLIP_TXT.map((b) => cosSim(a, b)));
+export const clipOk = (choice: number[]): boolean => choice.length === 3 && choice.every((c, i) => c === i);
+/** Kans per zin bij plaatje i, met softmax over score ÷ temperatuur. */
+export const clipProbs = (i: number, temp = 0.07): number[] => { const e = clipMatrix()[i].map((s) => Math.exp(s / temp)); const z = e.reduce((a, b) => a + b, 0); return e.map((x) => x / z); };
+
+/** Een plaatje van 224 bij 224 in vierkante stukjes. */
+export const IMG_SIDE = 224;
+export const PATCH_SIZES = [8, 16, 32] as const;
+export const patchTokens = (p: number): number => (IMG_SIDE / p) ** 2;
+export const patchValues = (p: number): number => p * p * 3;
+/** Rekenwerk van aandacht groeit met het kwadraat van het aantal stukjes; 16 als maat 1. */
+export const patchCost = (p: number): number => (patchTokens(p) / patchTokens(16)) ** 2;
+export const patchOk = (p: number): boolean => patchTokens(p) <= 200 && p <= 16;
+
+/** Geluid als plaatje: een venster van zoveel milliseconden onderscheidt tonen die 1000 ÷ ms hertz uit elkaar liggen. */
+export const WINDOWS_MS = [5, 25, 100] as const;
+export const freqStep = (ms: number): number => 1000 / ms;
+export const TONE_GAP = 100;
+export const CLICK_MS = 30;
+export const windowOk = (ms: number): boolean => freqStep(ms) <= TONE_GAP && ms <= CLICK_MS;
+/** Whisper-achtig: 30 seconden in stapjes van 10 ms, 80 toonbanden. */
+export const melFrames = (seconds: number, hopMs = 10): number => Math.round((seconds * 1000) / hopMs);
