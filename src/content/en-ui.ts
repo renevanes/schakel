@@ -4,6 +4,7 @@ import { UI_RUIMTEVAART } from './en-ui-ruimtevaart';
 import { UI_DRAADLOOS } from './en-ui-draadloos';
 import { UI_ENERGIE_VAK } from './en-ui-energie-vak';
 import { UI_WEB } from './en-ui-web';
+import { UI_VERDIEPING } from './en-ui-verdieping';
 import { UI_AI_SCHAAL } from './en-ui-ai-schaal';
 export const ui: Record<string, string> = {
   ...UI_BEVEILIGING,
@@ -11,6 +12,7 @@ export const ui: Record<string, string> = {
   ...UI_DRAADLOOS,
   ...UI_ENERGIE_VAK,
   ...UI_WEB,
+  ...UI_VERDIEPING,
   ...UI_AI_SCHAAL,
   "Uitdagingen en je eigen programma delen met een link of QR-code": "Challenges and sharing your own program with a link or QR code",
   "Dit is Schakel als pakket voor organisaties. De site staat helemaal in deze map en je voortgang alleen in deze browser. Schakel haalt niets op bij andere adressen en stuurt niets weg: geen statistiek, geen reacties, geen chatmaatje en geen accounts.": "This is Schakel as a package for organisations. The whole site is in this folder and your progress only in this browser. Schakel fetches nothing from other addresses and sends nothing away: no statistics, no comments, no chat buddy and no accounts.",
