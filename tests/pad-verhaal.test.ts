@@ -3,7 +3,7 @@ import { readFileSync } from 'node:fs';
 import { PAD_VERHALEN } from '../src/content/pad-verhaal';
 import { nl } from '../src/content/nl';
 import { en } from '../src/content/en';
-import { PATHS, pathItems } from '../src/paths';
+import { PATHS, pathItems, pathOf } from '../src/paths';
 import { PAD_PROGRAMMA } from '../src/content/pad-programma';
 import { beweging, shuffled } from '../src/content/pad-verhaal';
 
@@ -16,10 +16,12 @@ describe('Het verhaal in elk pad', () => {
       expect(p.extra ?? [], p.key).not.toContain(p.chapters[0]);
     }
     for (const v of PAD_VERHALEN) {
-      const items = pathItems(nl, PATHS.find((p) => p.key === v.pad)!);
-      expect(items.slice(0, 3).map((i) => i.slug), v.pad).toEqual(v.lessons.map((l) => l.slug));
+      /* De verhalen van de vijf oude bordjespaden staan in Zelf apparaten maken vooraan in hun hoofdstuk (bordje per hoofdstuk). */
+      const p = pathOf(v.pad)!, items = pathItems(nl, p), at = items.findIndex((i) => i.slug === v.lessons[0].slug);
+      expect(items.slice(at, at + 3).map((i) => i.slug), v.pad).toEqual(v.lessons.map((l) => l.slug));
+      expect(at === 0 || items[at - 1].chapter.key !== items[at].chapter.key, v.pad).toBe(true);
       for (const c of [nl, en]) expect(c.chapters.filter((x) => x.id === v.id), v.pad).toHaveLength(1);
-      expect(PAD_PROGRAMMA[v.pad].reis?.[0].hoofdstuk, v.pad).toBe(String(v.id));
+      if (p.key === v.pad) expect(PAD_PROGRAMMA[v.pad].reis?.[0].hoofdstuk, v.pad).toBe(String(v.id));
     }
   });
   it('heeft per pad drie korte lessen, elk met uitleg op drie niveaus, een eigen proefje en drie vragen', () => {

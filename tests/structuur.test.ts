@@ -11,10 +11,6 @@ import { LEER_ROUTES } from '../src/content/leerroutes';
 const MIN = 3, MAX = 8;
 const TE_GROOT_OF_KLEIN = [
   'computer/0', 'computer/8', 'computer/6',
-  'programmeren/kennen', 'programmeren/lichtjes', 'programmeren/knoppen', 'programmeren/herhalen', 'programmeren/sensoren', 'programmeren/spelletjes',
-  'robots/rijden', 'robots/bochten', 'robots/afstand', 'robots/lijn', 'robots/beslissen', 'robots/eindproject',
-  'sensoren/meten', 'sensoren/schakelen', 'sensoren/plant', 'sensoren/alarm',
-  'pico/knoppen', 'pico/meten', 'esp32/kennen', 'esp32/meten',
 ];
 /* Twee hoofdstukken in één pad met dezelfde naam. Ook deze lijst wordt alleen korter. */
 const ZELFDE_NAAM: string[] = [];

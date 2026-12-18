@@ -25,31 +25,25 @@ export const KAART_LAGEN: KaartLaag[] = [
   },
   {
     id: 'software',
-    titel: ['2. Opdrachten geven: software en besturen', '2. Giving instructions: software and control'],
-    uitleg: ['Hoe een programma opdrachten uitvoert op een bordje, een robot of een microcontroller.', 'How a program runs instructions on a board, a robot or a microcontroller.'],
-    paden: ['programmeren', 'pico'],
-  },
-  {
-    id: 'wereld',
-    titel: ['3. Meten, bewegen en verbinden in huis', '3. Measuring, moving and connecting at home'],
-    uitleg: ['Apparaten die zelf meten, rijden, regelen en zonder cloud met je telefoon praten.', 'Devices that measure, drive, control and talk to your phone without a cloud.'],
-    paden: ['robots', 'sensoren', 'esp32'],
+    titel: ['2. Zelf apparaten maken', '2. Making devices yourself'],
+    uitleg: ['Hoe een programma opdrachten uitvoert op een bordje, een robot of een microcontroller, en apparaten die zelf meten, rijden en regelen.', 'How a program runs instructions on a board, a robot or a microcontroller, and devices that measure, drive and control by themselves.'],
+    paden: ['maken'],
   },
   {
     id: 'groot',
-    titel: ['4. De grote systemen om je heen', '4. The big systems around you'],
+    titel: ['3. De grote systemen om je heen', '3. The big systems around you'],
     uitleg: ['Hoe het internet reist en veilig blijft, hoe AI leert en hoe alledaagse apparaten werken.', 'How the internet travels and stays safe, how AI learns and how everyday devices work.'],
     paden: ['netwerk', 'ai', 'apparaten'],
   },
   {
     id: 'veilig',
-    titel: ['5. Geheimen en vertrouwen', '5. Secrets and trust'],
+    titel: ['4. Geheimen en vertrouwen', '4. Secrets and trust'],
     uitleg: ['Hoe versleuteling, sleutels en certificaten berichten geheim en echt houden, en hoe inloggen werkt.', 'How encryption, keys and certificates keep messages secret and genuine, and how logging in works.'],
     paden: ['beveiliging'],
   },
   {
     id: 'ruimte',
-    titel: ['6. Verder dan de aarde', '6. Beyond the Earth'],
+    titel: ['5. Verder dan de aarde', '5. Beyond the Earth'],
     uitleg: ['Hoe raketten omhoog komen, satellieten je plek bepalen en een rover zelf op Mars landt.', 'How rockets get up, satellites find your place and a rover lands on Mars by itself.'],
     paden: ['ruimtevaart'],
   },
@@ -58,15 +52,11 @@ export const KAART_LAGEN: KaartLaag[] = [
 /** Verbindingen tussen paden op de samenhangskaart: [van, naar]. */
 export const KAART_LIJNEN: readonly (readonly [PathKey, PathKey])[] = [
   ['computer', 'samenstellen'],
-  ['computer', 'programmeren'],
-  ['computer', 'pico'],
+  ['computer', 'maken'],
   ['computer', 'netwerk'],
   ['computer', 'ai'],
-  ['programmeren', 'robots'],
-  ['programmeren', 'sensoren'],
-  ['pico', 'esp32'],
-  ['sensoren', 'esp32'],
-  ['esp32', 'netwerk'],
+  ['maken', 'netwerk'],
+  ['maken', 'apparaten'],
   ['samenstellen', 'apparaten'],
   ['netwerk', 'ai'],
   ['apparaten', 'ai'],
@@ -141,12 +131,12 @@ export function kiesStart(manier: Manier, interesse: Interesse): KeuzeAdvies {
       ook: { soort: 'pad', key: 'samenstellen', reden: ['Zelf veilig een echte pc in elkaar zetten en opstarten.', 'Safely put together and start a real PC yourself.'] },
     };
     if (interesse === 'maken') return {
-      hoofd: { soort: 'pad', key: 'sensoren', reden: ['Bouw slimme apparaatjes met sensoren, een ventilator, pompje en codeslot.', 'Build smart devices with sensors, a fan, pump and code lock.'] },
-      ook: { soort: 'pad', key: 'esp32', reden: ['Maak een slim apparaat op je eigen wifi zonder cloud.', 'Make a smart device on your own wifi without a cloud.'] },
+      hoofd: { soort: 'pad', key: 'maken', reden: ['Bouw slimme apparaatjes met sensoren, een ventilator, pompje en codeslot.', 'Build smart devices with sensors, a fan, pump and code lock.'] },
+      ook: { soort: 'route', key: 'energie-en-slim-wonen', maat: 'volledig', reden: ['Zie waar de stroom vandaan komt die je slimme apparaten regelen, van zonnepaneel tot slimme meter.', 'See where the power comes from that your smart devices control, from solar panel to smart meter.'] },
     };
     if (interesse === 'apparaten') return {
       hoofd: { soort: 'pad', key: 'samenstellen', reden: ['Alle onderdelen van een pc veilig op hun plek zetten en langer laten meegaan.', 'Fit every part of a PC safely and make it last longer.'] },
-      ook: { soort: 'pad', key: 'pico', reden: ['Stuur met een kleine Raspberry Pi Pico lampjes, knoppen en een lichtsensor op je prikbord aan.', 'Control lights, buttons and a light sensor on your breadboard with a Raspberry Pi Pico.'] },
+      ook: { soort: 'pad', key: 'maken', reden: ['Stuur met een kleine Raspberry Pi Pico lampjes, knoppen en een lichtsensor op je prikbord aan.', 'Control lights, buttons and a light sensor on your breadboard with a Raspberry Pi Pico.'] },
     };
     if (interesse === 'ai') return {
       hoofd: { soort: 'pad', key: 'ai', reden: ['Alles op het scherm, plus twee echte prikbord-bouwlessen van een neuron.', 'Everything on screen, plus two real breadboard build lessons of a neuron.'] },
@@ -154,11 +144,11 @@ export function kiesStart(manier: Manier, interesse: Interesse): KeuzeAdvies {
     };
     if (interesse === 'veilig') return {
       hoofd: { soort: 'pad', key: 'netwerk', reden: ['Inclusief de echte bouwles waarin je een berichtje bit voor bit over één draad stuurt.', 'Includes the real build lesson where you send a message bit by bit over one wire.'] },
-      ook: { soort: 'pad', key: 'esp32', reden: ['Bouw slimme apparaten op je eigen thuisnetwerk zonder cloud.', 'Build smart devices on your own home network without a cloud.'] },
+      ook: { soort: 'pad', key: 'maken', reden: ['Bouw slimme apparaten op je eigen thuisnetwerk zonder cloud.', 'Build smart devices on your own home network without a cloud.'] },
     };
     return {
-      hoofd: { soort: 'pad', key: 'sensoren', reden: ['Meet zelf temperatuur en vocht, log je metingen en maak er een echte grafiek van.', 'Measure temperature and moisture yourself, log readings and turn them into a real chart.'] },
-      ook: { soort: 'pad', key: 'programmeren', reden: ['Programmeer een micro:bit met blokken en Python op het scherm en op het echte bordje.', 'Program a micro:bit with blocks and Python on screen and on the real board.'] },
+      hoofd: { soort: 'pad', key: 'maken', reden: ['Meet zelf temperatuur en vocht, log je metingen en maak er een echte grafiek van.', 'Measure temperature and moisture yourself, log readings and turn them into a real chart.'] },
+      ook: { soort: 'route', key: 'data-begrijpen', maat: 'kort', reden: ['Lees grafieken en cijfers scherp, en zie hoe een database je metingen bewaart.', 'Read charts and figures sharply, and see how a database keeps your readings.'] },
     };
   }
 
@@ -180,8 +170,8 @@ export function kiesStart(manier: Manier, interesse: Interesse): KeuzeAdvies {
     ook: { soort: 'route', key: 'computerwetenschap', maat: 'volledig', reden: ['De wiskundige en logische ideeën achter data en algoritmes.', 'The mathematical and logical ideas behind data and algorithms.'] },
   };
   if (interesse === 'maken') return {
-    hoofd: { soort: 'pad', key: 'programmeren', reden: ['Probeer blokken en Python meteen uit op een virtuele micro:bit op je scherm.', 'Try blocks and Python right away on a virtual micro:bit on screen.'] },
-    ook: { soort: 'pad', key: 'robots', reden: ['Bestuur een virtuele robotauto door doolhoven en langs zwarte lijnen.', 'Drive a virtual robot car through mazes and along black lines.'] },
+    hoofd: { soort: 'pad', key: 'maken', reden: ['Probeer blokken en Python meteen uit op een micro:bit en een robotauto op je scherm.', 'Try blocks and Python right away on a micro:bit and a robot car on screen.'] },
+    ook: { soort: 'route', key: 'hoe-software-werkt', maat: 'volledig', reden: ['Begrijp hoe programma’s en apps in elkaar zitten, en hoe je een AI code laat schrijven.', 'Understand how programs and apps are put together, and how you let an AI write code.'] },
   };
   return {
     hoofd: { soort: 'pad', key: 'computer', reden: ['Alles werkt ook direct op je scherm in 3D: van het eerste lampje tot een werkende computer.', 'Everything works straight on screen in 3D too: from the first light to a working computer.'] },

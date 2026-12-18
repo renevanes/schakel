@@ -164,7 +164,7 @@ const VERHAAL_SET: KijkSet = {
 };
 /** Het verhaal van de andere paden: dezelfde lesvorm, met de proefjes uit content/pad-verhaal.ts. */
 const PAD_SETS: Record<string, KijkSet> = Object.fromEntries(PAD_VERHALEN.map((v) => [v.pad, {
-  lessons: v.lessons, chapter: padVerhaalChapter(v), home: '#pad-' + v.pad, cover: () => '', end: w(v.end),
+  lessons: v.lessons, chapter: padVerhaalChapter(v), home: '#pad-' + (['programmeren', 'robots', 'sensoren', 'pico', 'esp32'].includes(v.pad) ? 'maken' : v.pad), cover: () => '', end: w(v.end),
   widgets: Object.fromEntries(Object.entries(v.proeven).map(([k, p]) => [k, proefWidget(p)])),
 }]));
 export const renderVerhaalLesson = (slug: string): void => { const v = padVerhaalOf(slug); renderKijkLesson(v ? PAD_SETS[v.pad] : VERHAAL_SET, slug); };

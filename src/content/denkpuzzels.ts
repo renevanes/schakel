@@ -185,160 +185,90 @@ export const DENKPUZZELS: Record<string, Denkpuzzel> = {
   },
 
   /* ---------- Programmeren ---------- */
-  'programmeren/32': {
+  'maken/32': {
     titel: ['Alles testen', 'Testing everything'],
     vraag: ['Een app heeft drie instellingen die elk aan of uit kunnen. Je wilt elke combinatie één keer testen. Hoeveel tests zijn dat?', 'An app has three settings that can each be on or off. You want to test every combination once. How many tests is that?'],
     antwoord: 8, eenheid: ['tests', 'tests'],
     hints: [['Met één instelling zijn er 2 mogelijkheden.', 'With one setting there are 2 possibilities.'], ['Elke instelling erbij verdubbelt het aantal.', 'Every extra setting doubles the number.']],
     uitwerking: ['2 × 2 × 2 = 8 combinaties. Met tien instellingen zijn het er al 1024. Daarom laat je een computer de tests doen, en kies je slim welke combinaties het meest uitmaken.', '2 × 2 × 2 = 8 combinations. With ten settings it is already 1024. That is why you let a computer run the tests, and choose cleverly which combinations matter most.'],
   },
-  'programmeren/33': {
+  'maken/33': {
     titel: ['Tests voor een schrikkeljaar', 'Tests for a leap year'],
     vraag: ['Je laat een AI een functie schrijven die zegt of een jaar een schrikkeljaar is. De regel: deelbaar door 4 is een schrikkeljaar, behalve deelbaar door 100, behalve weer deelbaar door 400. Je wilt voor elk geval één test. Hoeveel tests schrijf je minstens?', 'You let an AI write a function that says whether a year is a leap year. The rule: divisible by 4 is a leap year, except divisible by 100, except again divisible by 400. You want one test for each case. How many tests do you write at least?'],
     antwoord: 4, eenheid: ['tests', 'tests'],
     hints: [['Er is ook een geval waarin geen enkele regel geldt.', 'There is also a case where no rule applies.'], ['Denk aan 2024, 1900, 2000 en 2023.', 'Think of 2024, 1900, 2000 and 2023.']],
     uitwerking: ['Vier gevallen: 2024 is deelbaar door 4 (ja), 1900 door 100 (nee), 2000 door 400 (ja) en 2023 door geen van alle (nee). Een AI vergeet vaak het geval van 400. Met deze vier tests merk je dat meteen.', 'Four cases: 2024 is divisible by 4 (yes), 1900 by 100 (no), 2000 by 400 (yes) and 2023 by none of them (no). An AI often forgets the 400 case. With these four tests you notice that straight away.'],
   },
-  'programmeren/kennen': {
-    titel: ['Een knipperend hartje', 'A blinking heart'],
-    vraag: ['Een programma doet steeds: toon een hartje, wacht 500 milliseconden, wis het scherm, wacht 500 milliseconden. Hoe vaak verschijnt het hartje in een minuut?', 'A program keeps doing: show a heart, wait 500 milliseconds, clear the screen, wait 500 milliseconds. How many times does the heart appear in a minute?'],
-    antwoord: 60, eenheid: ['keer', 'times'],
-    hints: [['Hoe lang duurt één rondje?', 'How long does one round take?'], ['Eén rondje is 500 + 500 milliseconden.', 'One round is 500 + 500 milliseconds.']],
-    uitwerking: ['Eén rondje duurt 500 + 500 = 1000 milliseconden, dat is 1 seconde. Een minuut heeft 60 seconden, dus het hartje verschijnt 60 keer.', 'One round takes 500 + 500 = 1000 milliseconds, which is 1 second. A minute has 60 seconds, so the heart appears 60 times.'],
-  },
-  'programmeren/lichtjes': {
+  'maken/bordje': {
     titel: ['Een rand van lichtjes', 'A border of lights'],
     vraag: ['Je bordje heeft 5 bij 5 lampjes. Je zet alleen de buitenrand aan. Hoeveel lampjes branden er?', 'Your board has 5 by 5 lights. You turn on only the outer border. How many lights are on?'],
     antwoord: 16, eenheid: ['lampjes', 'lights'],
     hints: [['Alle 25 min de lampjes die binnen de rand vallen.', 'All 25 minus the lights inside the border.'], ['Binnen de rand zit een vierkant van 3 bij 3.', 'Inside the border there is a square of 3 by 3.']],
     uitwerking: ['Binnen de rand zitten 3 × 3 = 9 lampjes. Die blijven uit, dus 25 − 9 = 16 branden er. Tel je vier keer 5, dan tel je de vier hoeken dubbel: 20 − 4 = 16.', 'Inside the border there are 3 × 3 = 9 lights. They stay off, so 25 − 9 = 16 are on. If you count four times 5, you count the four corners twice: 20 − 4 = 16.'],
   },
-  'programmeren/knoppen': {
-    titel: ['Hoe vaak een zes?', 'How often a six?'],
-    vraag: ['Je bordje kiest bij elke keer schudden een willekeurig getal van 1 tot en met 6. Je schudt 60 keer. Hoe vaak verwacht je ongeveer een 6?', 'Your board picks a random number from 1 to 6 every time you shake it. You shake 60 times. About how many times do you expect a 6?'],
-    antwoord: 10, eenheid: ['keer', 'times'],
-    hints: [['Elk getal heeft even veel kans.', 'Every number has the same chance.'], ['Verdeel 60 over zes getallen.', 'Share 60 over six numbers.']],
-    uitwerking: ['Elk getal heeft een kans van 1 op 6, dus 60 ÷ 6 = 10 keer. In het echt komt het bijna nooit precies uit: 8 of 13 keer is heel gewoon. Pas bij heel veel worpen kom je dicht bij een zesde.', 'Every number has a 1 in 6 chance, so 60 ÷ 6 = 10 times. In real life it almost never comes out exactly: 8 or 13 times is quite normal. Only with very many throws do you get close to a sixth.'],
-  },
-  'programmeren/herhalen': {
+  'maken/knoppen': {
     titel: ['Aftellen', 'Counting down'],
     vraag: ['Een programma telt af van 10 tot en met 0 en toont elk getal één seconde. Hoeveel seconden duurt het aftellen?', 'A program counts down from 10 to 0 and shows each number for one second. How many seconds does the countdown take?'],
     antwoord: 11, eenheid: ['seconden', 'seconds'],
     hints: [['Tel de getallen die op het scherm komen.', 'Count the numbers that appear on the screen.'], ['Vergeet de 0 niet.', 'Do not forget the 0.']],
     uitwerking: ['Van 10 tot en met 0 zijn 11 getallen: 10, 9, 8, 7, 6, 5, 4, 3, 2, 1 en 0. Elk staat een seconde, dus 11 seconden. Een herhaling die één te veel of te weinig doet, is een van de bekendste fouten in programma’s.', 'From 10 down to 0 there are 11 numbers: 10, 9, 8, 7, 6, 5, 4, 3, 2, 1 and 0. Each stays one second, so 11 seconds. A loop that runs one time too many or too few is one of the best-known mistakes in programs.'],
   },
-  'programmeren/sensoren': {
+  'maken/sensoren': {
     titel: ['Wanneer gaat het nachtlicht aan?', 'When does the night light turn on?'],
     vraag: ['Een nachtlicht gaat aan als de lichtmeting onder 40 komt. Op vijf momenten meet het bordje 120, 60, 35, 20 en 45. Op hoeveel van die momenten brandt het lampje?', 'A night light turns on when the light reading drops below 40. At five moments the board measures 120, 60, 35, 20 and 45. At how many of those moments is the light on?'],
     antwoord: 2, eenheid: ['momenten', 'moments'],
     hints: [['Kijk bij elke meting: is hij kleiner dan 40?', 'Check each reading: is it smaller than 40?'], ['45 is net niet donker genoeg.', '45 is just not dark enough.']],
     uitwerking: ['Alleen 35 en 20 zijn kleiner dan 40: 2 momenten. Bij 45 gaat het lampje weer uit. Schommelt het licht rond de grens, dan knippert het lampje; daarom gebruik je vaak twee grenzen, een om aan en een om uit te gaan.', 'Only 35 and 20 are smaller than 40: 2 moments. At 45 the light turns off again. If the light wobbles around the limit, the lamp flickers; that is why you often use two limits, one for on and one for off.'],
   },
-  'programmeren/spelletjes': {
-    titel: ['Gelijkspel', 'A draw'],
-    vraag: ['Bij steen, papier, schaar kiezen twee spelers elk één van de drie. Er zijn 9 mogelijke uitkomsten. Bij hoeveel daarvan is het gelijkspel?', 'In rock, paper, scissors two players each pick one of the three. There are 9 possible outcomes. In how many of them is it a draw?'],
-    antwoord: 3, eenheid: ['uitkomsten', 'outcomes'],
-    hints: [['Gelijkspel is als ze hetzelfde kiezen.', 'A draw is when they pick the same.'], ['Hoeveel dingen kun je allebei kiezen?', 'How many things can you both pick?']],
-    uitwerking: ['Het is gelijkspel als allebei steen, allebei papier of allebei schaar kiezen. Dat zijn 3 van de 9. De andere 6 verdelen zich eerlijk: 3 winst voor de een, 3 voor de ander. Daarom is het spel eerlijk als allebei willekeurig kiezen.', 'It is a draw if both pick rock, both paper or both scissors. That is 3 of the 9. The other 6 split fairly: 3 wins for one, 3 for the other. That is why the game is fair when both pick at random.'],
-  },
 
   /* ---------- Robots ---------- */
-  'robots/rijden': {
-    titel: ['Rondjes tot de vlag', 'Turns to the flag'],
-    vraag: ['Het wiel van je robot heeft een omtrek van 20 centimeter: één rondje is 20 centimeter rijden. De vlag staat 2 meter verder. Hoeveel rondjes moet elk wiel draaien?', 'Your robot’s wheel has a circumference of 20 centimetres: one turn is 20 centimetres of driving. The flag is 2 metres away. How many turns does each wheel have to make?'],
-    antwoord: 10, eenheid: ['rondjes', 'turns'],
-    hints: [['Hoeveel centimeter is 2 meter?', 'How many centimetres is 2 metres?'], ['Deel de afstand door wat één rondje oplevert.', 'Divide the distance by what one turn gives.']],
-    uitwerking: ['2 meter is 200 centimeter, en 200 ÷ 20 = 10 rondjes. Slipt een wiel op een gladde vloer, dan komt de robot minder ver. Daarom meten echte robots ook met een sensor waar ze zijn.', '2 metres is 200 centimetres, and 200 ÷ 20 = 10 turns. If a wheel slips on a smooth floor, the robot does not get as far. That is why real robots also use a sensor to measure where they are.'],
-  },
-  'robots/bochten': {
+  'maken/rijden': {
     titel: ['Een hoek van een vierkant', 'A corner of a square'],
     vraag: ['Je robot draait op zijn plek: het ene wiel rijdt vooruit, het andere even ver achteruit. Als elk wiel 30 centimeter rijdt, draait de robot één heel rondje. Hoeveel centimeter moet elk wiel rijden voor één hoek van een vierkant?', 'Your robot turns on the spot: one wheel drives forwards, the other the same distance backwards. If each wheel drives 30 centimetres, the robot turns one full circle. How many centimetres must each wheel drive for one corner of a square?'],
     antwoord: 7.5, eenheid: ['centimeter', 'centimetres'],
     hints: [['Een hoek van een vierkant is een kwart rondje.', 'A corner of a square is a quarter turn.'], ['Een kwart van 30.', 'A quarter of 30.']],
     uitwerking: ['Een hoek van een vierkant is 90 graden, een kwart van een rondje. Elk wiel rijdt dus 30 ÷ 4 = 7,5 centimeter. Vier hoeken samen zijn weer precies één rondje.', 'A corner of a square is 90 degrees, a quarter of a circle. So each wheel drives 30 ÷ 4 = 7.5 centimetres. Four corners together are exactly one circle again.'],
   },
-  'robots/afstand': {
+  'maken/zien': {
     titel: ['Hoe ver is de muur?', 'How far is the wall?'],
     vraag: ['Je robot stuurt een piepje en hoort de echo na 2 milliseconden terug. Geluid gaat 340 meter per seconde, dat is 34 centimeter per milliseconde. Hoeveel centimeter is de muur van de robot?', 'Your robot sends a beep and hears the echo after 2 milliseconds. Sound travels 340 metres per second, which is 34 centimetres per millisecond. How many centimetres is the wall from the robot?'],
     antwoord: 34, eenheid: ['centimeter', 'centimetres'],
     hints: [['Hoe ver reist het geluid in 2 milliseconden?', 'How far does the sound travel in 2 milliseconds?'], ['Het geluid gaat heen én terug.', 'The sound goes there and back.']],
     uitwerking: ['In 2 milliseconden reist het geluid 2 × 34 = 68 centimeter. Dat is heen en terug, dus de muur staat op 68 ÷ 2 = 34 centimeter. Vergeet je het halveren, dan denkt de robot dat de muur twee keer zo ver is en botst hij.', 'In 2 milliseconds the sound travels 2 × 34 = 68 centimetres. That is there and back, so the wall is at 68 ÷ 2 = 34 centimetres. If you forget to halve, the robot thinks the wall is twice as far and crashes.'],
   },
-  'robots/lijn': {
-    titel: ['Een grens voor zwart en wit', 'A limit for black and white'],
-    vraag: ['De lichtsensor onder je robot meet 900 op witte vloer en 100 op de zwarte lijn. Je kiest een grens precies in het midden: daaronder is het zwart. Welke grens kies je?', 'The light sensor under your robot reads 900 on white floor and 100 on the black line. You choose a limit exactly in the middle: below it is black. Which limit do you choose?'],
-    antwoord: 500,
-    hints: [['Het midden ligt tussen 100 en 900.', 'The middle is between 100 and 900.'], ['Tel ze op en deel door 2.', 'Add them up and divide by 2.']],
-    uitwerking: ['(100 + 900) ÷ 2 = 500. Zo zit de grens zo ver mogelijk van allebei, en geeft een vlek op de vloer of wat meer licht niet meteen een fout. In een donkere kamer meet je wit en zwart opnieuw.', '(100 + 900) ÷ 2 = 500. That puts the limit as far as possible from both, so a stain on the floor or a bit more light does not give a mistake straight away. In a dark room you measure white and black again.'],
-  },
-  'robots/beslissen': {
-    titel: ['Alle wegen proberen', 'Trying every way'],
-    vraag: ['Een doolhof heeft vier splitsingen na elkaar. Op elke splitsing kun je links of rechts. Hoeveel verschillende routes zijn er van begin tot eind?', 'A maze has four forks one after another. At each fork you can go left or right. How many different routes are there from start to end?'],
-    antwoord: 16, eenheid: ['routes', 'routes'],
-    hints: [['Na één splitsing zijn er 2 routes.', 'After one fork there are 2 routes.'], ['Elke splitsing verdubbelt het aantal routes.', 'Every fork doubles the number of routes.']],
-    uitwerking: ['2 × 2 × 2 × 2 = 16 routes. Een robot die ze allemaal probeert, is traag. Met de regel ‘houd je rechterhand tegen de muur’ vindt hij de uitgang zonder alle routes te proberen.', '2 × 2 × 2 × 2 = 16 routes. A robot that tries them all is slow. With the rule ‘keep your right hand on the wall’, it finds the exit without trying every route.'],
-  },
-  'robots/eindproject': {
-    titel: ['Een pakje bezorgen', 'Delivering a parcel'],
-    vraag: ['Je robot rijdt 20 centimeter per seconde. Het adres is 3 meter verder. Daar stopt hij 5 seconden om het pakje af te geven, en dan rijdt hij terug. Hoeveel seconden is hij onderweg?', 'Your robot drives 20 centimetres per second. The address is 3 metres away. There it stops for 5 seconds to hand over the parcel, and then it drives back. How many seconds is it out?'],
-    antwoord: 35, eenheid: ['seconden', 'seconds'],
-    hints: [['Hoe lang doet hij over 3 meter?', 'How long does it take for 3 metres?'], ['300 ÷ 20 heen, hetzelfde terug, plus het stoppen.', '300 ÷ 20 there, the same back, plus the stop.']],
-    uitwerking: ['Heen duurt 300 ÷ 20 = 15 seconden, terug ook 15, en het stoppen 5. Samen 15 + 5 + 15 = 35 seconden.', 'The way there takes 300 ÷ 20 = 15 seconds, the way back also 15, and the stop 5. Together 15 + 5 + 15 = 35 seconds.'],
-  },
 
   /* ---------- Sensoren en slim huis ---------- */
-  'sensoren/meten': {
+  'maken/meten': {
     titel: ['Van spanning naar graden', 'From voltage to degrees'],
     vraag: ['Een warmtemeter geeft 500 millivolt bij 0 graden, en 10 millivolt meer voor elke graad warmer. Het bordje meet 750 millivolt. Hoe warm is het?', 'A temperature sensor gives 500 millivolts at 0 degrees, and 10 millivolts more for every degree warmer. The board measures 750 millivolts. How warm is it?'],
     antwoord: 25, eenheid: ['graden', 'degrees'],
     hints: [['Hoeveel millivolt is er bij gekomen boven 0 graden?', 'How many millivolts were added above 0 degrees?'], ['Deel dat door 10.', 'Divide that by 10.']],
     uitwerking: ['750 − 500 = 250 millivolt erbij, en 250 ÷ 10 = 25 graden. Dankzij de 500 bij 0 graden kan de meter ook vorst meten: 400 millivolt is 10 graden onder nul.', '750 − 500 = 250 millivolts added, and 250 ÷ 10 = 25 degrees. Thanks to the 500 at 0 degrees the sensor can also measure frost: 400 millivolts is 10 degrees below zero.'],
   },
-  'sensoren/data': {
+  'maken/data': {
     titel: ['Het gemiddelde van een dag', 'The average of a day'],
     vraag: ['Je logger meet vier keer op een dag: 12, 18, 22 en 16 graden. Wat is de gemiddelde temperatuur?', 'Your logger measures four times in a day: 12, 18, 22 and 16 degrees. What is the average temperature?'],
     antwoord: 17, eenheid: ['graden', 'degrees'],
     hints: [['Tel eerst alle metingen op.', 'First add up all the measurements.'], ['Deel de som door het aantal metingen.', 'Divide the sum by the number of measurements.']],
     uitwerking: ['12 + 18 + 22 + 16 = 68, en 68 ÷ 4 = 17 graden. Kwam er een vijfde meting van 47 graden bij omdat de zon op de sensor scheen, dan werd het gemiddelde 115 ÷ 5 = 23 graden: één uitschieter trekt het flink omhoog.', '12 + 18 + 22 + 16 = 68, and 68 ÷ 4 = 17 degrees. If a fifth reading of 47 degrees came in because the sun shone on the sensor, the average would become 115 ÷ 5 = 23 degrees: one outlier pulls it up a lot.'],
   },
-  'sensoren/schakelen': {
+  'maken/schakelen': {
     titel: ['Te zwak voor de ventilator', 'Too weak for the fan'],
     vraag: ['Een pin van je bordje kan hooguit 20 milliampère geven. De ventilator heeft 200 milliampère nodig. Hoeveel keer te weinig stroom levert de pin?', 'A pin on your board can give at most 20 milliamps. The fan needs 200 milliamps. How many times too little current does the pin give?'],
     antwoord: 10, eenheid: ['keer', 'times'],
     hints: [['Vergelijk wat nodig is met wat de pin kan.', 'Compare what is needed with what the pin can give.'], ['200 gedeeld door 20.', '200 divided by 20.']],
     uitwerking: ['200 ÷ 20 = 10 keer te weinig. Daarom laat de pin een stroomdeurtje (transistor) of een relais schakelen: de pin geeft een klein stroompje, en het deurtje laat de grote stroom uit de voeding door.', '200 ÷ 20 = 10 times too little. That is why the pin switches a valve (transistor) or a relay: the pin gives a small current, and the valve lets the big current from the supply through.'],
   },
-  'sensoren/plant': {
-    titel: ['Wanneer krijgt de plant water?', 'When does the plant get water?'],
-    vraag: ['Een pomp gaat aan als de grond onder 30 procent vocht komt, en pompt tot 50 procent. Daarna droogt de grond 2 procent per dag op. Hoeveel dagen zitten er tussen twee keer water geven?', 'A pump turns on when the soil drops below 30 percent moisture, and pumps up to 50 percent. After that the soil dries 2 percent per day. How many days are there between two waterings?'],
-    antwoord: 10, eenheid: ['dagen', 'days'],
-    hints: [['Hoeveel procent moet de grond opdrogen voor de pomp weer aangaat?', 'By how many percent must the soil dry out before the pump turns on again?'], ['Van 50 naar 30, met 2 per dag.', 'From 50 to 30, at 2 per day.']],
-    uitwerking: ['Van 50 naar 30 procent is 20 procent, en met 2 per dag duurt dat 20 ÷ 2 = 10 dagen. Met twee grenzen in plaats van één gaat de pomp niet steeds even aan en uit.', 'From 50 to 30 percent is 20 percent, and at 2 per day that takes 20 ÷ 2 = 10 days. With two limits instead of one the pump does not keep switching on and off.'],
-  },
-  'sensoren/alarm': {
-    titel: ['Hoeveel codes?', 'How many codes?'],
-    vraag: ['Een codeslot heeft vier cijfers, elk van 0 tot en met 9. Hoeveel verschillende codes zijn er?', 'A code lock has four digits, each from 0 to 9. How many different codes are there?'],
-    antwoord: 10000, eenheid: ['codes', 'codes'],
-    hints: [['Met één cijfer zijn er 10 codes.', 'With one digit there are 10 codes.'], ['Elk cijfer erbij is keer 10.', 'Every extra digit is times 10.']],
-    uitwerking: ['10 × 10 × 10 × 10 = 10000 codes, van 0000 tot 9999. Wie alles probeert met één poging per seconde, is bijna drie uur bezig. Laat het slot na drie fouten even wachten, dan duurt het dagen.', '10 × 10 × 10 × 10 = 10000 codes, from 0000 to 9999. Trying them all at one per second takes almost three hours. Make the lock wait a while after three mistakes, and it takes days.'],
-  },
 
   /* ---------- Pico ---------- */
-  'pico/kennen': {
+  'maken/pico': {
     titel: ['Rondes van een stoplicht', 'Rounds of a traffic light'],
     vraag: ['Je stoplicht staat 8 seconden op groen, 2 seconden op oranje en 10 seconden op rood, en begint dan opnieuw. Hoeveel rondes maakt het in een minuut?', 'Your traffic light is green for 8 seconds, orange for 2 seconds and red for 10 seconds, and then starts again. How many rounds does it make in a minute?'],
     antwoord: 3, eenheid: ['rondes', 'rounds'],
     hints: [['Hoe lang duurt één ronde?', 'How long does one round take?'], ['8 + 2 + 10 seconden, en een minuut is 60 seconden.', '8 + 2 + 10 seconds, and a minute is 60 seconds.']],
     uitwerking: ['Eén ronde duurt 8 + 2 + 10 = 20 seconden, dus in 60 seconden passen 60 ÷ 20 = 3 rondes.', 'One round takes 8 + 2 + 10 = 20 seconds, so 60 seconds hold 60 ÷ 20 = 3 rounds.'],
   },
-  'pico/knoppen': {
-    titel: ['Een knop die stuitert', 'A bouncing button'],
-    vraag: ['Een teller begint op 0. Je drukt 7 keer op plus, 3 keer op min en nog 2 keer op plus. Maar de plusknop stuitert: elke druk telt hij dubbel. Op welk getal staat de teller?', 'A counter starts at 0. You press plus 7 times, minus 3 times and plus 2 more times. But the plus button bounces: every press counts twice. Which number is the counter on?'],
-    antwoord: 15,
-    hints: [['Hoe vaak drukte je in totaal op plus?', 'How many times did you press plus in total?'], ['Elke plus telt als 2, elke min als 1.', 'Every plus counts as 2, every minus as 1.']],
-    uitwerking: ['Je drukte 9 keer op plus, dat telt als 9 × 2 = 18. Daar gaat 3 af voor de min: 15. Zonder stuiteren was het 6 geweest. Een programma lost dit op door na een druk even niet te kijken.', 'You pressed plus 9 times, which counts as 9 × 2 = 18. Take off 3 for the minus: 15. Without bouncing it would have been 6. A program solves this by not looking for a moment after a press.'],
-  },
-  'pico/meten': {
+  'maken/pico-meten': {
     titel: ['Wanneer is het donker?', 'When is it dark?'],
     vraag: ['Je Pico meet licht als een getal van 0 tot 65535. Het nachtlampje gaat aan onder 20000. Je meet 30000, 18000, 25000, 9000 en 21000. Bij hoeveel metingen brandt het lampje?', 'Your Pico measures light as a number from 0 to 65535. The night light turns on below 20000. You measure 30000, 18000, 25000, 9000 and 21000. In how many readings is the light on?'],
     antwoord: 2, eenheid: ['metingen', 'readings'],
@@ -347,21 +277,14 @@ export const DENKPUZZELS: Record<string, Denkpuzzel> = {
   },
 
   /* ---------- ESP32 ---------- */
-  'esp32/kennen': {
+  'maken/esp32': {
     titel: ['Aan of uit na elf drukken', 'On or off after eleven presses'],
     vraag: ['Een lampje begint uit. Elke druk op de knop zet het om: uit wordt aan, aan wordt uit. Je drukt 11 keer. Na hoeveel van die 11 drukken staat het lampje aan?', 'A light starts off. Every press of the button flips it: off becomes on, on becomes off. You press 11 times. After how many of those 11 presses is the light on?'],
     antwoord: 6, eenheid: ['drukken', 'presses'],
     hints: [['Na de eerste druk is het aan, na de tweede uit.', 'After the first press it is on, after the second off.'], ['Het staat aan na elke oneven druk.', 'It is on after every odd press.']],
     uitwerking: ['Na druk 1, 3, 5, 7, 9 en 11 staat het aan: 6 keer. Het programma onthoudt de stand in één vakje en keert dat bij elke druk om.', 'After presses 1, 3, 5, 7, 9 and 11 it is on: 6 times. The program remembers the state in one box and flips it at every press.'],
   },
-  'esp32/meten': {
-    titel: ['Hoeveel bewaar je per uur?', 'How much do you store per hour?'],
-    vraag: ['Je ESP32 meet elke 10 seconden het licht en bewaart elke meting in 20 bytes. Hoeveel bytes zijn dat in een uur?', 'Your ESP32 measures the light every 10 seconds and stores each reading in 20 bytes. How many bytes is that in an hour?'],
-    antwoord: 7200, eenheid: ['bytes', 'bytes'],
-    hints: [['Hoeveel metingen zijn er in een uur?', 'How many readings are there in an hour?'], ['Een uur is 3600 seconden.', 'An hour is 3600 seconds.']],
-    uitwerking: ['3600 ÷ 10 = 360 metingen, keer 20 bytes is 7200 bytes per uur. Op een dag is dat ruim 170 kilobyte. Licht verandert langzaam, dus eens per minuut meten is vaak genoeg en kost zes keer zo weinig ruimte.', '3600 ÷ 10 = 360 readings, times 20 bytes is 7200 bytes per hour. In a day that is over 170 kilobytes. Light changes slowly, so measuring once a minute is often enough and needs only a sixth of the space.'],
-  },
-  'esp32/slimhuis': {
+  'maken/esp32-huis': {
     titel: ['Hoe druk is je wifi?', 'How busy is your wifi?'],
     vraag: ['Je telefoon vraagt elke 2 seconden de stand van het lampje op bij de ESP32. Een vraag en een antwoord zijn samen 500 bytes, en een kilobyte is 1000 bytes. Hoeveel kilobyte gaat er in een minuut over je wifi?', 'Your phone asks the ESP32 for the state of the light every 2 seconds. A question and an answer are 500 bytes together, and a kilobyte is 1000 bytes. How many kilobytes cross your wifi in a minute?'],
     antwoord: 15, eenheid: ['kilobyte', 'kilobytes'],

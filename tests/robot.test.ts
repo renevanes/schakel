@@ -53,12 +53,12 @@ describe('de robotlessen', () => {
     expect(py).toContain('def afstand(');
     expect(py).toContain('motoren(50, 50)');
   });
-  it('staan in het pad Robots en zijn te vinden', () => {
-    const robots = PATHS.find((p) => p.key === 'robots')!;
-    const items = pathItems(nl, robots);
-    expect(items.map((i) => i.slug)).toEqual([...verhaal('robots'), ...ROBOT_LESSONS.map((l) => l.slug)]);
+  it('staan in Zelf apparaten maken en zijn te vinden', () => {
+    const maken = PATHS.find((p) => p.key === 'maken')!, mine = [...verhaal('robots'), ...ROBOT_LESSONS.map((l) => l.slug)];
+    const items = pathItems(nl, maken).filter((i) => mine.includes(i.slug));
+    expect(items.map((i) => i.slug)).toEqual(mine);
     expect(items.every((i) => i.href === (i.slug.startsWith('verhaal-') ? '#' : '#code-') + i.slug)).toBe(true);
-    expect(findCodeLesson('volg-de-lijn')?.path.key).toBe('robots');
-    expect(findCodeLesson('hallo-bordje')?.path.key).toBe('programmeren');
+    expect(findCodeLesson('volg-de-lijn')?.path.key).toBe('maken');
+    expect(findCodeLesson('hallo-bordje')?.path.key).toBe('maken');
   });
 });
