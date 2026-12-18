@@ -20,7 +20,7 @@ describe('vakroute Computer bouwen', () => {
   it('staat als extra route in Computer bouwen, met route en leerdoelvraag', () => {
     for (const c of [nl, en]) expect(c.chapters.some((x) => x.id === VAK_CHAPTER_ID)).toBe(true);
     expect(readFileSync('src/main.ts', 'utf8')).toContain('renderVakLesson(h)');
-    expect(readFileSync('src/content/pad-programma.ts', 'utf8')).toContain("'" + VAK_CHAPTER_ID + "': [");
+    expect(readFileSync('src/content/pad-programma.ts', 'utf8')).toContain("'" + VAK_CHAPTER_ID + "-1': [");
   });
   it('rekent de voorbeelden uit de kaarten goed uit', () => {
     expect(divider(10, 10).out).toBe(2.5);

@@ -9,10 +9,9 @@ import { multi } from './kijk-vragen';
 export const PCB_CHAPTER_ID = 11;
 export const PCB_CHAPTER = { key: String(PCB_CHAPTER_ID), title: ['Pc samenstellen', 'Building a PC'] as Words, sub: ['Zelf een echte pc in elkaar zetten, stap voor stap', 'Put a real PC together yourself, step by step'] as Words, icon: 'tools' };
 /** Drie delen, elk met één mijlpaal (blauwdruk, 14 dec 2026): in elkaar zetten, aanzetten en installeren, en langer mee. */
-export const PCB_PARTS: { title: Words; sub: Words; first: string }[] = [
-  { title: ['In elkaar zetten', 'Putting it together'], sub: ['Veilig werken, processor, geheugen, SSD, soorten opslag en alles in de kast', 'Working safely, processor, memory, SSD, kinds of storage and everything into the case'], first: 'pcb-veilig-beginnen' },
-  { title: ['Aanzetten en installeren', 'Switching on and installing'], sub: ['De eerste keer aan en het besturingssysteem erop', 'The first start and installing the operating system'], first: 'pcb-de-eerste-keer-aan' },
-  { title: ['Langer mee', 'Lasting longer'], sub: ['Sneller maken, schoonmaken, een nieuwe accu en wat er daarna met een apparaat gebeurt', 'Making it faster, cleaning, a new battery and what happens to a device after that'], first: 'pcb-een-oude-laptop-sneller' },
+export const PCB_PARTS: { title: Words; sub: Words; first: string; nr?: number }[] = [
+  { title: ['In elkaar zetten en aanzetten', 'Putting it together and switching on'], sub: ['Veilig werken, processor, geheugen, SSD, alles in de kast, de eerste keer aan en het besturingssysteem erop', 'Working safely, processor, memory, SSD, everything into the case, the first start and installing the operating system'], first: 'pcb-veilig-beginnen', nr: 1 },
+  { title: ['Langer mee', 'Lasting longer'], sub: ['Sneller maken, schoonmaken, een nieuwe accu en wat er daarna met een apparaat gebeurt', 'Making it faster, cleaning, a new battery and what happens to a device after that'], first: 'pcb-een-oude-laptop-sneller', nr: 3 },
 ];
 
 /* ---------- De gegevens van de proefjes ---------- */

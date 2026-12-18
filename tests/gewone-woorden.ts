@@ -6,6 +6,8 @@
 
 /** Gewone woorden: gewoon Nederlands of Engels, of een samenstelling van woorden die al uitgelegd zijn. Kleine letters. */
 export const GEWOON: string[] = [
+  /* Stond eerder ook in een leerdoelvraag (doorlichting 18 dec 2026). */
+  'rekenhulp',
   /* Hoe apparaten werken, Energie uitgerekend (18 dec 2026). */
   'accuspanning', 'afschakelen', 'arbeidsfactor', 'balanceren', 'begrenst', 'bergje', 'bewegingsenergie', 'diagonal', 'e-bike', 'fullest', 'gauge', 'hoogspanningsdraden', 'loodaccu', 'magneetsensor', 'magneetsensoren', 'omvormers', 'openklemspanning', 'optimisers', 'optimizers', 'searcher', 'stalled', 'standaardtestconditie', 'suffers', 'vastgelopen', 'volste', 'voltage', 'weerstandje', 'zoeker',
   /* Woorden uit Beveiliging deel 5: schijven, wifi en tunnels. */

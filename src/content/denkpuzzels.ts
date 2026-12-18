@@ -85,12 +85,19 @@ export const DENKPUZZELS: Record<string, Denkpuzzel> = {
     hints: [['Reken eerst 16 keer 2.', 'First work out 16 times 2.'], ['Tel de plek erbij op.', 'Add the place.']],
     uitwerking: ['16 × 2 = 32 voor Plus, en 32 + 9 = 41. De computer haalt 41 op, ziet in de bovenste vier bits een 2 (Plus) en in de onderste vier een 9 (de plek).', '16 × 2 = 32 for Plus, and 32 + 9 = 41. The computer fetches 41, sees a 2 (Plus) in the top four bits and a 9 (the place) in the bottom four.'],
   },
-  'computer/9': {
+  'computer/9-1': {
     titel: ['Hoeveel doet een laptop per seconde?', 'How much does a laptop do per second?'],
     vraag: ['De tikker van een processor tikt 3 miljard keer per seconde. Per tik voert één kern 4 opdrachten uit, en de processor heeft 8 kernen. Hoeveel miljard opdrachten per seconde zijn dat?', 'A processor’s ticker ticks 3 billion times per second. Per tick one core runs 4 instructions, and the processor has 8 cores. How many billion instructions per second is that?'],
     antwoord: 96, eenheid: ['miljard', 'billion'],
     hints: [['Hoeveel doet één kern per seconde?', 'How much does one core do per second?'], ['3 × 4 voor één kern, dan keer het aantal kernen.', '3 × 4 for one core, then times the number of cores.']],
     uitwerking: ['Eén kern doet 3 × 4 = 12 miljard opdrachten per seconde, acht kernen samen 12 × 8 = 96 miljard. De computer die je op het prikbord bouwde, doet er een paar per seconde.', 'One core does 3 × 4 = 12 billion instructions per second, eight cores together 12 × 8 = 96 billion. The computer you built on the board does a few per second.'],
+  },
+  'computer/9-2': {
+    titel: ['Stroom uit het stopcontact', 'Power from the socket'],
+    vraag: ['In een pc gebruikt de processor 65 watt, de videokaart 200 watt en de rest samen 35 watt. De voeding haalt 80 procent van wat hij uit het stopcontact neemt goed door; de rest wordt warmte. Hoeveel watt neemt de pc uit het stopcontact?', 'In a PC the processor uses 65 watts, the graphics card 200 watts and the rest together 35 watts. The power supply passes on 80 percent of what it takes from the socket; the rest becomes heat. How many watts does the PC take from the socket?'],
+    antwoord: 375, eenheid: ['watt', 'watts'],
+    hints: [['Tel eerst op wat de onderdelen samen gebruiken.', 'First add up what the parts use together.'], ['Wat de onderdelen krijgen is 80 procent van wat erin gaat: deel door 0,8.', 'What the parts get is 80 percent of what goes in: divide by 0.8.']],
+    uitwerking: ['65 + 200 + 35 = 300 watt. Dat is 80 procent van wat erin gaat, dus 300 ÷ 0,8 = 375 watt. De 75 watt verschil wordt warmte in de voeding, en die moet de ventilator weer kwijt.', '65 + 200 + 35 = 300 watts. That is 80 percent of what goes in, so 300 ÷ 0.8 = 375 watts. The 75 watts difference becomes heat in the power supply, which the fan has to get rid of.'],
   },
   'computer/12': {
     titel: ['Goede chips uit één plak', 'Good chips from one slice'],
@@ -113,19 +120,47 @@ export const DENKPUZZELS: Record<string, Denkpuzzel> = {
     hints: [['Hoeveel beurten zijn er in totaal in een seconde?', 'How many turns are there in total in one second?'], ['Een seconde is 1000 milliseconden. Verdeel de beurten over 4 apps.', 'A second is 1000 milliseconds. Share the turns over 4 apps.']],
     uitwerking: ['In een seconde passen 1000 ÷ 10 = 100 beurten. Verdeeld over 4 apps krijgt elke app er 25. Dat gaat zo snel dat het lijkt alsof ze allemaal tegelijk draaien.', 'A second holds 1000 ÷ 10 = 100 turns. Shared over 4 apps, each app gets 25. That is so fast that it looks as if they all run at once.'],
   },
-  'computer/18': {
+  'computer/18-1': {
     titel: ['De goede stroomrem kiezen', 'Choosing the right brake'],
     vraag: ['Een rood lampje neemt 2 volt, de voeding is 5 volt en je wilt dat er 10 milliampère loopt. Hoeveel ohm moet de stroomrem zijn?', 'A red light takes 2 volts, the supply is 5 volts and you want 10 milliamps to flow. How many ohms should the brake be?'],
     antwoord: 300, eenheid: ['ohm', 'ohms'],
     hints: [['Hoeveel volt staat er over de stroomrem?', 'How many volts are across the brake?'], ['Rem is spanning gedeeld door stroom. 10 milliampère is 0,01 ampère.', 'Brake is voltage divided by current. 10 milliamps is 0.01 amps.']],
     uitwerking: ['Over de rem staat 5 − 2 = 3 volt. De rem is 3 ÷ 0,01 = 300 ohm. Die waarde bestaat niet in de vaste reeks, dus je neemt de eerstvolgende grotere: 330 ohm.', 'Across the brake there is 5 − 2 = 3 volts. The brake is 3 ÷ 0.01 = 300 ohms. That value does not exist in the fixed series, so you take the next bigger one: 330 ohms.'],
   },
-  'computer/26': {
+  'computer/18-2': {
+    titel: ['Hoe snel een emmertje volloopt', 'How fast a bucket fills'],
+    vraag: ['Een emmertje (condensator) van 100 microfarad laadt op via een stroomrem van 10000 ohm. De tijd waarin het emmertje voor ongeveer twee derde vol is, is weerstand keer capaciteit. Hoeveel seconden is dat?', 'A bucket (capacitor) of 100 microfarads charges through a brake of 10000 ohms. The time in which the bucket is about two thirds full is resistance times capacitance. How many seconds is that?'],
+    antwoord: 1, eenheid: ['seconden', 'seconds'],
+    hints: [['100 microfarad is 0,0001 farad.', '100 microfarads is 0.0001 farads.'], ['10000 × 0,0001.', '10000 × 0.0001.']],
+    uitwerking: ['10000 × 0,0001 = 1 seconde. Na ongeveer vijf keer die tijd is het emmertje zo goed als vol. Met een tien keer zo grote stroomrem duurt alles tien keer zo lang: zo maak je een tikker langzamer.', '10000 × 0.0001 = 1 second. After about five times that time the bucket is nearly full. With a brake ten times as large everything takes ten times as long: that is how you make a ticker slower.'],
+  },
+  'computer/18-3': {
+    titel: ['Letters over één draad', 'Letters over one wire'],
+    vraag: ['Twee chips praten met elkaar over UART met 9600 bits per seconde. Elke letter kost 10 bits: een startbit, 8 databits en een stopbit. Hoeveel letters per seconde gaan er over de draad?', 'Two chips talk to each other over UART at 9600 bits per second. Every letter costs 10 bits: a start bit, 8 data bits and a stop bit. How many letters per second go over the wire?'],
+    antwoord: 960, eenheid: ['letters', 'letters'],
+    hints: [['Deel het aantal bits per seconde door de bits per letter.', 'Divide the bits per second by the bits per letter.'], ['9600 ÷ 10.', '9600 ÷ 10.']],
+    uitwerking: ['9600 ÷ 10 = 960 letters per seconde. Een vijfde van de bits is dus geen inhoud maar start en stop. SPI heeft die extra bits niet nodig, omdat er een aparte draad met de maat meeloopt.', '9600 ÷ 10 = 960 letters per second. So a fifth of the bits is not content but start and stop. SPI does not need those extra bits, because a separate wire carries the beat.'],
+  },
+  'computer/26-1': {
     titel: ['Rekenen met tandwielen', 'Calculating with gears'],
     vraag: ['Oude rekenmachines rekenden met tandwielen. Elk wiel had 10 standen, voor de cijfers 0 tot en met 9. Hoeveel wielen heb je nodig om elk getal tot en met 999999 te kunnen laten zien?', 'Old calculating machines worked with gears. Every wheel had 10 positions, for the digits 0 to 9. How many wheels do you need to show every number up to 999999?'],
     antwoord: 6, eenheid: ['wielen', 'wheels'],
     hints: [['Elk wiel is één cijfer.', 'Every wheel is one digit.'], ['Tel de cijfers van 999999.', 'Count the digits of 999999.']],
     uitwerking: ['999999 heeft zes cijfers, dus 6 wielen. Met lampjes die alleen aan of uit kunnen heb je er 20 nodig voor zo’n groot getal, maar een lampje is veel eenvoudiger en sneller dan een wiel.', '999999 has six digits, so 6 wheels. With lights that can only be on or off you need 20 for such a big number, but a light is much simpler and faster than a wheel.'],
+  },
+  'computer/26-2': {
+    titel: ['Een geheugen van ringetjes', 'A memory of little rings'],
+    vraag: ['Een oud kerngeheugen had 64 rijen van 64 magnetische ringetjes. Elk ringetje onthoudt één bit, en 8 bits zijn één byte. Hoeveel bytes past er in dat geheugen?', 'An old core memory had 64 rows of 64 magnetic rings. Each ring remembers one bit, and 8 bits are one byte. How many bytes fit in that memory?'],
+    antwoord: 512, eenheid: ['bytes', 'bytes'],
+    hints: [['Reken eerst uit hoeveel ringetjes er zijn.', 'First work out how many rings there are.'], ['64 × 64, en dat gedeeld door 8.', '64 × 64, and that divided by 8.']],
+    uitwerking: ['64 × 64 = 4096 ringetjes, dus 4096 bits. Gedeeld door 8 is dat 512 bytes. Elk ringetje werd met de hand geregen; een telefoon heeft nu miljarden keer zo veel geheugen.', '64 × 64 = 4096 rings, so 4096 bits. Divided by 8 that is 512 bytes. Every ring was threaded by hand; a phone now has billions of times as much memory.'],
+  },
+  'computer/26-3': {
+    titel: ['Steeds twee keer zo veel', 'Twice as many every time'],
+    vraag: ['De eerste processor op één chip had 2300 transistors. Stel dat het aantal elke twee jaar verdubbelt. Hoeveel transistors zitten er dan tien jaar later op een chip?', 'The first processor on one chip had 2300 transistors. Suppose the number doubles every two years. How many transistors are on a chip ten years later?'],
+    antwoord: 73600, eenheid: ['transistors', 'transistors'],
+    hints: [['Tien jaar is vijf keer verdubbelen.', 'Ten years is doubling five times.'], ['2300 × 2 × 2 × 2 × 2 × 2.', '2300 × 2 × 2 × 2 × 2 × 2.']],
+    uitwerking: ['Vijf keer verdubbelen is keer 32: 2300 × 32 = 73600 transistors. Zo ging het tientallen jaren door, en daardoor past nu een hele computer in je zak.', 'Doubling five times is times 32: 2300 × 32 = 73600 transistors. It went on like that for decades, and that is why a whole computer now fits in your pocket.'],
   },
   'computer/27': {
     titel: ['Steeds twee keer zoveel', 'Twice as many every time'],
@@ -134,12 +169,19 @@ export const DENKPUZZELS: Record<string, Denkpuzzel> = {
     hints: [['Hoe vaak verdubbelt het in 20 jaar?', 'How many times does it double in 20 years?'], ['Tien keer verdubbelen is 2 × 2 × 2 … tien keer.', 'Doubling ten times is 2 × 2 × 2 … ten times.']],
     uitwerking: ['In 20 jaar verdubbelt het 10 keer: 2 tot de macht 10 = 1024 keer zoveel. Nu de schakelaartjes bijna zo klein zijn als een paar atomen, gaat dat verdubbelen steeds langzamer.', 'In 20 years it doubles 10 times: 2 to the power 10 = 1024 times as many. Now that the switches are almost as small as a few atoms, the doubling is getting slower and slower.'],
   },
-  'computer/30': {
+  'computer/30-1': {
     titel: ['Raad het getal', 'Guess the number'],
     vraag: ['Iemand denkt aan een getal van 1 tot en met 1000. Na elke gok hoor je hoger of lager. Je kiest steeds het midden van wat er nog kan. Hoeveel gokken heb je hooguit nodig?', 'Someone thinks of a number from 1 to 1000. After every guess you hear higher or lower. You always pick the middle of what is still possible. How many guesses do you need at most?'],
     antwoord: 10, eenheid: ['gokken', 'guesses'],
     hints: [['Elke gok halveert wat er nog kan.', 'Every guess halves what is still possible.'], ['Hoe vaak halveer je 1000 tot er één getal over is?', 'How many times do you halve 1000 until one number is left?']],
     uitwerking: ['Elke gok halveert de rest: 1000, 500, 250, 125, 63, 32, 16, 8, 4, 2, 1. Dat zijn 10 halveringen, dus hooguit 10 gokken. Bij een miljoen getallen zijn het er maar 20.', 'Every guess halves the rest: 1000, 500, 250, 125, 63, 32, 16, 8, 4, 2, 1. That is 10 halvings, so at most 10 guesses. With a million numbers it is only 20.'],
+  },
+  'computer/30-2': {
+    titel: ['Elk paar vergelijken', 'Comparing every pair'],
+    vraag: ['Je wilt weten of er in een stapel van 1000 kaarten twee dezelfde zitten. Je vergelijkt elk paar kaarten precies één keer. Hoeveel vergelijkingen zijn dat?', 'You want to know whether a pile of 1000 cards has two the same. You compare every pair of cards exactly once. How many comparisons is that?'],
+    antwoord: 499500, eenheid: ['vergelijkingen', 'comparisons'],
+    hints: [['Elke kaart vergelijk je met de 999 andere, maar zo tel je elk paar twee keer.', 'You compare every card with the 999 others, but that counts every pair twice.'], ['1000 × 999 ÷ 2.', '1000 × 999 ÷ 2.']],
+    uitwerking: ['1000 × 999 ÷ 2 = 499500 vergelijkingen. Bij twee keer zo veel kaarten wordt het werk vier keer zo groot. Als je de kaarten eerst sorteert, hoef je alleen buren te vergelijken en ben je veel sneller klaar.', '1000 × 999 ÷ 2 = 499500 comparisons. With twice as many cards the work becomes four times as big. If you sort the cards first, you only need to compare neighbours and you finish much faster.'],
   },
 
   /* ---------- Programmeren ---------- */
@@ -400,13 +442,6 @@ export const DENKPUZZELS: Record<string, Denkpuzzel> = {
     hints: [['Tel eerst alles op.', 'First add everything up.'], ['De helft extra is keer 1,5.', 'Half extra is times 1.5.']],
     uitwerking: ['125 + 200 + 75 = 400 watt, en de helft extra is 400 × 1,5 = 600 watt. Een voeding werkt het zuinigst als hij niet op zijn grens draait, en een grafische kaart vraagt soms heel even veel meer.', '125 + 200 + 75 = 400 watts, and half extra is 400 × 1.5 = 600 watts. A power supply works most efficiently when it does not run at its limit, and a graphics card sometimes briefly asks for much more.'],
   },
-  'samenstellen/11-2': {
-    titel: ['Sneller opstarten', 'Starting up faster'],
-    vraag: ['Je pc doet bij het aanzetten 2 seconden een zelftest, zoekt 1 seconde naar opslag en laadt dan 12 seconden het besturingssysteem. Met een snellere schijf gaat het laden 4 keer zo snel. Hoeveel seconden duurt opstarten dan?', 'At power-on your PC does a 2 second self-test, searches 1 second for storage and then loads the operating system for 12 seconds. With a faster drive, loading goes 4 times as fast. How many seconds does starting up take then?'],
-    antwoord: 6, eenheid: ['seconden', 'seconds'],
-    hints: [['Alleen het laden gaat sneller.', 'Only the loading gets faster.'], ['12 ÷ 4, plus de zelftest en het zoeken.', '12 ÷ 4, plus the self-test and the search.']],
-    uitwerking: ['Laden duurt 12 ÷ 4 = 3 seconden. Met 2 en 1 erbij is het 6 seconden. De zelftest en het zoeken worden niet sneller van een snellere schijf, dus het geheel wordt geen 4 keer zo snel.', 'Loading takes 12 ÷ 4 = 3 seconds. With 2 and 1 added it is 6 seconds. The self-test and the search do not get faster from a faster drive, so the whole does not become 4 times as fast.'],
-  },
   'samenstellen/11-3': {
     titel: ['Een moe geworden accu', 'A tired battery'],
     vraag: ['Een nieuwe laptopaccu bewaart 60 wattuur. Na drie jaar houdt hij nog 80 procent vast. Je laptop gebruikt gemiddeld 12 watt. Hoeveel uur doet hij het nu op een volle accu?', 'A new laptop battery stores 60 watt hours. After three years it still holds 80 percent. Your laptop uses 12 watts on average. How many hours does it run on a full battery now?'],
@@ -450,6 +485,13 @@ export const DENKPUZZELS: Record<string, Denkpuzzel> = {
     antwoord: 30, eenheid: ['milliseconden', 'milliseconds'],
     hints: [['Deel de afstand door de snelheid.', 'Divide the distance by the speed.'], ['6000 gedeeld door 200.', '6000 divided by 200.']],
     uitwerking: ['6000 ÷ 200 = 30 milliseconden. Heen en terug is al 60, en dat is de snelste mogelijke weg. Daarom zetten websites vaak een kopie dicht bij jou.', '6000 ÷ 200 = 30 milliseconds. There and back is already 60, and that is the fastest possible way. That is why websites often keep a copy close to you.'],
+  },
+  'netwerk/13-10': {
+    titel: ['Koelen in het datacenter', 'Cooling in the data centre'],
+    vraag: ['De servers in een datacenter gebruiken samen 500 kilowatt. Met koelen, licht en al het andere erbij gebruikt het hele gebouw 1,2 keer zo veel als de servers alleen. Hoeveel kilowatt gebruikt het hele datacenter?', 'The servers in a data centre use 500 kilowatts together. With cooling, lights and everything else added, the whole building uses 1.2 times as much as the servers alone. How many kilowatts does the whole data centre use?'],
+    antwoord: 600, eenheid: ['kilowatt', 'kilowatts'],
+    hints: [['Keer 1,2 is er een vijfde bij.', 'Times 1.2 adds a fifth.'], ['500 × 1,2.', '500 × 1.2.']],
+    uitwerking: ['500 × 1,2 = 600 kilowatt. Er gaat dus 100 kilowatt naar koelen en de rest. Een oud datacenter zat soms op 2 keer zo veel; koelen met buitenlucht of water scheelt veel stroom.', '500 × 1.2 = 600 kilowatts. So 100 kilowatts go to cooling and the rest. An old data centre was sometimes at 2 times as much; cooling with outside air or water saves a lot of power.'],
   },
   'netwerk/13-5': {
     titel: ['Drie negens', 'Three nines'],
@@ -526,11 +568,18 @@ export const DENKPUZZELS: Record<string, Denkpuzzel> = {
     uitwerking: ['1000 ÷ 50 = 20 milliseconden per beeldje. Een scherm van 120 beeldjes per seconde heeft er nog geen 9 voor. In die tijd moet de grafische kaart het hele beeld klaar hebben.', '1000 ÷ 50 = 20 milliseconds per frame. A 120 frame per second screen has less than 9 for it. In that time the graphics card has to have the whole picture ready.'],
   },
   'apparaten/29-6': {
-    titel: ['Stroom van het dak', 'Power from the roof'],
-    vraag: ['Een zonnepaneel geeft 400 watt in volle zon. Op een zonnige dag is dat samen 5 uur volle zon. Hoeveel kilowattuur levert het paneel die dag?', 'A solar panel gives 400 watts in full sun. On a sunny day that adds up to 5 hours of full sun. How many kilowatt-hours does the panel deliver that day?'],
-    antwoord: 2, eenheid: ['kilowattuur', 'kilowatt-hours'],
-    hints: [['Wattuur is watt keer uur.', 'Watt-hours is watts times hours.'], ['400 × 5 wattuur, en 1000 wattuur is 1 kilowattuur.', '400 × 5 watt-hours, and 1000 watt-hours is 1 kilowatt-hour.']],
-    uitwerking: ['400 × 5 = 2000 wattuur, dat is 2 kilowattuur. Een huishouden gebruikt er zo’n 8 per dag. In de winter levert hetzelfde paneel soms maar een tiende daarvan.', '400 × 5 = 2000 watt-hours, which is 2 kilowatt-hours. A household uses about 8 per day. In winter the same panel sometimes delivers only a tenth of that.'],
+    titel: ['Een accu die slijt', 'A battery that wears out'],
+    vraag: ['Een nieuwe telefoonaccu bewaart 4000 milliampère-uur. Na 500 keer opladen houdt hij nog 80 procent vast. Hoeveel milliampère-uur bewaart hij dan nog?', 'A new phone battery stores 4000 milliamp-hours. After charging 500 times it still holds 80 percent. How many milliamp-hours does it still store then?'],
+    antwoord: 3200, eenheid: ['milliampère-uur', 'milliamp-hours'],
+    hints: [['80 procent is acht tiende.', '80 percent is eight tenths.'], ['4000 × 0,8.', '4000 × 0.8.']],
+    uitwerking: ['4000 × 0,8 = 3200 milliampère-uur. Je telefoon gaat dus een vijfde korter mee op een volle accu. Niet helemaal leeg en niet steeds tot 100 procent laden laat een accu langzamer slijten.', '4000 × 0.8 = 3200 milliamp-hours. Your phone therefore lasts a fifth shorter on a full battery. Not running it completely empty and not always charging to 100 percent makes a battery wear out more slowly.'],
+  },
+  'apparaten/29-13': {
+    titel: ['Wat de waterkoker gebruikt', 'What the kettle uses'],
+    vraag: ['Een waterkoker gebruikt 2000 watt. Je zet hem 4 keer per dag aan, elke keer 3 minuten. Hoeveel wattuur gebruikt hij per dag?', 'A kettle uses 2000 watts. You switch it on 4 times a day, 3 minutes each time. How many watt-hours does it use per day?'],
+    antwoord: 400, eenheid: ['wattuur', 'watt-hours'],
+    hints: [['3 minuten is een twintigste uur.', '3 minutes is a twentieth of an hour.'], ['Hoeveel minuten samen, en hoeveel uur is dat?', 'How many minutes together, and how many hours is that?']],
+    uitwerking: ['4 × 3 = 12 minuten, dat is 0,2 uur. 2000 × 0,2 = 400 wattuur per dag, ofwel 0,4 kilowattuur. Een apparaat met veel watt dat kort aanstaat, kan zuiniger zijn dan een klein apparaat dat de hele dag aanstaat.', '4 × 3 = 12 minutes, which is 0.2 hours. 2000 × 0.2 = 400 watt-hours per day, or 0.4 kilowatt-hours. An appliance with many watts that is on briefly can use less than a small one that is on all day.'],
   },
   'apparaten/29-7': {
     titel: ['Hoe sterk is de motor?', 'How strong is the motor?'],
@@ -538,6 +587,13 @@ export const DENKPUZZELS: Record<string, Denkpuzzel> = {
     antwoord: 24, eenheid: ['watt', 'watts'],
     hints: [['Vermogen is spanning keer stroom.', 'Power is voltage times current.'], ['12 keer 2.', '12 times 2.']],
     uitwerking: ['12 × 2 = 24 watt. Niet alles wordt beweging: een deel wordt warmte in de draadjes. Zit de motor vast, dan loopt de stroom flink op en wordt hij heet.', '12 × 2 = 24 watts. Not all of it becomes movement: part becomes heat in the wires. If the motor is stuck, the current rises a lot and it gets hot.'],
+  },
+  'apparaten/29-14': {
+    titel: ['Stroom van het dak', 'Power from the roof'],
+    vraag: ['Een zonnepaneel geeft 400 watt in volle zon. Op een zonnige dag is dat samen 5 uur volle zon. Hoeveel kilowattuur levert het paneel die dag?', 'A solar panel gives 400 watts in full sun. On a sunny day that adds up to 5 hours of full sun. How many kilowatt-hours does the panel deliver that day?'],
+    antwoord: 2, eenheid: ['kilowattuur', 'kilowatt-hours'],
+    hints: [['Wattuur is watt keer uur.', 'Watt-hours is watts times hours.'], ['400 × 5 wattuur, en 1000 wattuur is 1 kilowattuur.', '400 × 5 watt-hours, and 1000 watt-hours is 1 kilowatt-hour.']],
+    uitwerking: ['400 × 5 = 2000 wattuur, dat is 2 kilowattuur. Een huishouden gebruikt er zo’n 8 per dag. In de winter levert hetzelfde paneel soms maar een tiende daarvan.', '400 × 5 = 2000 watt-hours, which is 2 kilowatt-hours. A household uses about 8 per day. In winter the same panel sometimes delivers only a tenth of that.'],
   },
   'apparaten/29-8': {
     titel: ['Soep opwarmen', 'Heating soup'],
@@ -588,12 +644,26 @@ export const DENKPUZZELS: Record<string, Denkpuzzel> = {
     hints: [['Op elke laag heb je de vingerafdruk van de buurman nodig.', 'At each level you need the fingerprint of the neighbour.'], ['Hoe vaak kun je 1024 halveren tot je bij 1 bent?', 'How many times can you halve 1024 until you reach 1?']],
     uitwerking: ['1024 is 2 tot de macht 10, dus de boom heeft 10 lagen. Per laag geef je één vingerafdruk van de buurman, en de controleur rekent zelf omhoog tot de wortel. Bij een miljard certificaten zijn het er maar 30.', '1024 is 2 to the power 10, so the tree has 10 levels. Per level you give one fingerprint of the neighbour, and the checker works up to the root by itself. With a billion certificates it is only 30.'],
   },
+  'beveiliging/35-6': {
+    titel: ['Eén rondje minder', 'One round trip less'],
+    vraag: ['Een pakketje heen en terug naar een website duurt 40 milliseconden. De oude handdruk (TLS 1.2) heeft 2 keer heen en terug nodig, de nieuwe (TLS 1.3) maar 1 keer. Hoeveel milliseconden eerder kan je browser bij de nieuwe handdruk versleuteld beginnen?', 'A packet there and back to a website takes 40 milliseconds. The old handshake (TLS 1.2) needs 2 round trips, the new one (TLS 1.3) only 1. How many milliseconds earlier can your browser start encrypted with the new handshake?'],
+    antwoord: 40, eenheid: ['milliseconden', 'milliseconds'],
+    hints: [['Reken beide handdrukken uit.', 'Work out both handshakes.'], ['2 × 40 en 1 × 40.', '2 × 40 and 1 × 40.']],
+    uitwerking: ['De oude handdruk duurt 2 × 40 = 80 milliseconden, de nieuwe 40. Je wint 40 milliseconden bij elke nieuwe verbinding. Op een trage mobiele verbinding is dat het verschil tussen een pagina die meteen opent en een die even hapert.', 'The old handshake takes 2 × 40 = 80 milliseconds, the new one 40. You gain 40 milliseconds on every new connection. On a slow mobile connection that is the difference between a page that opens at once and one that stutters.'],
+  },
   'beveiliging/35-4': {
     titel: ['Codes raden', 'Guessing codes'],
     vraag: ['Een code-app maakt codes van zes cijfers. De server accepteert de code van nu, van de vorige en van de volgende halve minuut, en blokkeert na 5 foute pogingen. Hoeveel codes van de miljoen mogelijke zijn op één moment goed?', 'A code app makes six-digit codes. The server accepts the code for now, for the previous and for the next half minute, and blocks after 5 wrong attempts. How many of the million possible codes are correct at one moment?'],
     antwoord: 3, eenheid: ['codes', 'codes'],
     hints: [['Elke halve minuut hoort bij één code.', 'Every half minute belongs to one code.'], ['Vorige, nu en volgende.', 'Previous, now and next.']],
     uitwerking: ['3 codes zijn goed: die van de vorige, de huidige en de volgende tijdstap. Met 5 pogingen is de kans om te raden dus 15 op een miljoen. Zonder blokkade zou een aanvaller in een paar uur alle codes kunnen proberen.', '3 codes are correct: those of the previous, the current and the next time step. With 5 attempts the chance of guessing is therefore 15 in a million. Without blocking an attacker could try all codes within a few hours.'],
+  },
+  'beveiliging/35-7': {
+    titel: ['Eén keer inloggen', 'Logging in once'],
+    vraag: ['Op je werk gebruik je 12 diensten. Zonder één keer inloggen log je elke dag bij elke dienst apart in, 20 seconden per keer. Met één keer inloggen doe je het maar één keer per dag, ook 20 seconden. Hoeveel seconden scheelt dat per dag?', 'At work you use 12 services. Without single sign-on you log in to every service separately each day, 20 seconds each time. With single sign-on you do it only once a day, also 20 seconds. How many seconds does that save per day?'],
+    antwoord: 220, eenheid: ['seconden', 'seconds'],
+    hints: [['Reken eerst uit hoe lang het zonder duurt.', 'First work out how long it takes without.'], ['12 × 20, min één keer 20.', '12 × 20, minus one time 20.']],
+    uitwerking: ['Zonder: 12 × 20 = 240 seconden. Met: 20 seconden. Dat scheelt 220 seconden per dag. Belangrijker nog: je hoeft maar één sterk wachtwoord te onthouden, en de organisatie kan je toegang op één plek intrekken.', 'Without: 12 × 20 = 240 seconds. With: 20 seconds. That saves 220 seconds per day. More important still: you only need to remember one strong password, and the organisation can withdraw your access in one place.'],
   },
   'beveiliging/35-5': {
     titel: ['Startwaarden van WEP', 'Starting values of WEP'],

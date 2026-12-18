@@ -38,7 +38,7 @@ describe('route Hoe de computer ontstond', () => {
     expect(p.chapters).toContain(GESCHIEDENIS_CHAPTER_ID);
     expect(p.extra).toContain(GESCHIEDENIS_CHAPTER_ID);
     expect(readFileSync('src/main.ts', 'utf8')).toContain('renderGeschiedenisLesson(h)');
-    expect(readFileSync('src/content/pad-programma.ts', 'utf8')).toContain("'" + GESCHIEDENIS_CHAPTER_ID + "': [");
+    expect(readFileSync('src/content/pad-programma.ts', 'utf8')).toContain("'" + GESCHIEDENIS_CHAPTER_ID + "-1': [");
   });
   it('rekent de proefjes goed uit', () => {
     expect(plusOne([0, 9, 7])).toEqual({ digits: [0, 9, 8], carries: 0 });
