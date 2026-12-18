@@ -1,5 +1,12 @@
 [
   {
+    "version": "0.338",
+    "date": "2026-12-18",
+    "changes": [
+      "Elke route op Lessen heeft nu een eigen plaatje dat bij de vraag past, in plaats van het plaatje van een pad."
+    ]
+  },
+  {
     "version": "0.337",
     "date": "2026-12-18",
     "changes": [
