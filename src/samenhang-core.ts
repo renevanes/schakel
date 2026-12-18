@@ -1,6 +1,6 @@
 /**
  * Samenhangskaart en keuzehulp Waar begin ik? (DOM-vrij, zodat tests alles kunnen narekenen).
- * Laat zien hoe alle tien paden op elkaar voortbouwen, en helpt in twee korte stappen een passend pad of een passende
+ * Laat zien hoe alle paden op elkaar voortbouwen, en helpt in twee korte stappen een passend pad of een passende
  * route kiezen — zonder account en zonder leeftijden.
  */
 import type { PathKey } from './paths';
@@ -15,7 +15,7 @@ export interface KaartLaag {
   paden: PathKey[];
 }
 
-/** De tien paden in vier logische lagen, van fundament (stroom en rekenen) tot netwerk, AI en apparaten om je heen. */
+/** De paden in vijf logische lagen, van fundament (stroom en rekenen) tot netwerk, AI, apparaten en beveiliging. */
 export const KAART_LAGEN: KaartLaag[] = [
   {
     id: 'basis',
@@ -41,6 +41,12 @@ export const KAART_LAGEN: KaartLaag[] = [
     uitleg: ['Hoe het internet reist en veilig blijft, hoe AI leert en hoe alledaagse apparaten werken.', 'How the internet travels and stays safe, how AI learns and how everyday devices work.'],
     paden: ['netwerk', 'ai', 'apparaten'],
   },
+  {
+    id: 'veilig',
+    titel: ['5. Geheimen en vertrouwen', '5. Secrets and trust'],
+    uitleg: ['Hoe versleuteling, sleutels en certificaten berichten geheim en echt houden, en hoe inloggen werkt.', 'How encryption, keys and certificates keep messages secret and genuine, and how logging in works.'],
+    paden: ['beveiliging'],
+  },
 ];
 
 /** Verbindingen tussen paden op de samenhangskaart: [van, naar]. */
@@ -58,6 +64,8 @@ export const KAART_LIJNEN: readonly (readonly [PathKey, PathKey])[] = [
   ['samenstellen', 'apparaten'],
   ['netwerk', 'ai'],
   ['apparaten', 'ai'],
+  ['netwerk', 'beveiliging'],
+  ['ai', 'beveiliging'],
 ];
 
 export type Manier = 'scherm' | 'bouwen' | 'werk';

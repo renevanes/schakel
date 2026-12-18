@@ -1,5 +1,7 @@
 /** Engelse schermteksten. De sleutel is de Nederlandse brontekst uit de code; zie src/i18n.ts. */
+import { UI_BEVEILIGING } from './en-ui-beveiliging';
 export const ui: Record<string, string> = {
+  ...UI_BEVEILIGING,
   "Uitdagingen en je eigen programma delen met een link of QR-code": "Challenges and sharing your own program with a link or QR code",
   "Dit is Schakel als pakket voor organisaties. De site staat helemaal in deze map en je voortgang alleen in deze browser. Schakel haalt niets op bij andere adressen en stuurt niets weg: geen statistiek, geen reacties, geen chatmaatje en geen accounts.": "This is Schakel as a package for organisations. The whole site is in this folder and your progress only in this browser. Schakel fetches nothing from other addresses and sends nothing away: no statistics, no comments, no chat buddy and no accounts.",
   "De code en alle lessen zijn openbaar onder de MIT-licentie, copyright ESAPE Holding BV.": "The code and all lessons are public under the MIT license, copyright ESAPE Holding BV.",
@@ -4665,10 +4667,10 @@ export const ui: Record<string, string> = {
   "Alles goed. Spreiden en slim sturen houden de kabel in de straat in balans.": "All right. Spreading out and smart steering keep the street cable balanced.",
   "Verwant in andere paden": "Related in other paths",
   "Samenhangskaart": "Connection map",
-  "Zo bouwen de tien paden van Schakel op elkaar voort. Wat je al af hebt, licht op. Tik op een pad om te beginnen.": "This is how the ten paths of Schakel build on each other. What you have finished lights up. Tap a path to begin.",
+  "Zo bouwen de paden van Schakel op elkaar voort. Wat je al af hebt, licht op. Tik op een pad om te beginnen.": "This is how the paths of Schakel build on each other. What you have finished lights up. Tap a path to begin.",
   "Waar begin ik?": "Where do I start?",
   "Overzicht van alle paden": "Overview of all paths",
-  "Samenhang tussen de tien paden van Schakel": "Connections between the ten paths of Schakel",
+  "Samenhang tussen de paden van Schakel": "Connections between the paths of Schakel",
   "Aanrader voor jou": "Recommended for you",
   "Ook een goed vervolg": "Also a good next step",
   "Pad": "Path",

@@ -33,6 +33,7 @@ export const PER_HOOFDSTUK: Record<PathKey, Record<string, OnderwerpKey[]>> = {
   samenstellen: { '*': ['apparaten'] },
   netwerk: { '*': ['netwerk'] },
   apparaten: { '*': ['apparaten'] },
+  beveiliging: { '*': ['netwerk'] },
 };
 
 /** Lessen die ook bij een ander onderwerp horen dan hun hoofdstuk. */

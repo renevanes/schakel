@@ -13,6 +13,7 @@ import { AI_VAK_ART } from './lesson-art-ai-vak';
 import { PAD_VERHAAL_ART } from './lesson-art-pad-verhaal';
 import { GESCHIEDENIS_ART } from './lesson-art-geschiedenis';
 import { APPARATEN_ART } from './lesson-art-apparaten';
+import { BEVEILIGING_ART } from './lesson-art-beveiliging';
 import { IDEEEN_ART } from './lesson-art-ideeen';
 import { SOFTWARE_ART } from './lesson-art-software';
 import { PRIVACY_ART } from './lesson-art-privacy';
@@ -1245,7 +1246,7 @@ const NET_VAK: Record<string, Art[]> = {
   ],
 };
 
-const CARDS: Record<string, Art[]> = { ...DIEP, ...NET, ...SEC, ...INT, ...ALT, ...SEC_VAK, ...NET_VAK, ...AI, ...PC, ...REKEN, ...VERHAAL, ...AI_VERHAAL, ...AI_OMJEHEEN, ...AI_STAP_ART, ...VAK_ART, ...AI_VAK_ART, ...PAD_VERHAAL_ART, ...GESCHIEDENIS_ART, ...APPARATEN_ART, ...IDEEEN_ART, ...SOFTWARE_ART, ...PRIVACY_ART, ...MENS_TOEZICHT_ART, ...CHATBOT_GEGEVENS_ART, ...DATA_VERTROUWEN_ART, ...KETEN_ART };
+const CARDS: Record<string, Art[]> = { ...DIEP, ...NET, ...SEC, ...INT, ...ALT, ...SEC_VAK, ...NET_VAK, ...AI, ...PC, ...REKEN, ...VERHAAL, ...AI_VERHAAL, ...AI_OMJEHEEN, ...AI_STAP_ART, ...VAK_ART, ...AI_VAK_ART, ...PAD_VERHAAL_ART, ...GESCHIEDENIS_ART, ...APPARATEN_ART, ...BEVEILIGING_ART, ...IDEEEN_ART, ...SOFTWARE_ART, ...PRIVACY_ART, ...MENS_TOEZICHT_ART, ...CHATBOT_GEGEVENS_ART, ...DATA_VERTROUWEN_ART, ...KETEN_ART };
 /* Tekeningen bij de extra uitlegkaarten komen achter de tekeningen die de les al had. */
 for (const [slug, extra] of [...Object.entries(AI_VERDIEPING_ART), ...Object.entries(NIVEAU_ART)]) CARDS[slug] = [...(CARDS[slug] ?? []), ...extra];
 export function lessonArt(slug: string, n: number): string {

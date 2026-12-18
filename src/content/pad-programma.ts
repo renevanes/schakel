@@ -452,4 +452,34 @@ export const PAD_PROGRAMMA: Record<string, PadProgramma> = {
       '29-11': ['Hoe reken je uit wat een signaal doet, en hoeveel er door een verbinding kan?', 'How do you work out what a signal does, and how much a connection can carry?'],
     },
   },
+  beveiliging: {
+    intro: [
+      'Elk bericht dat je verstuurt, elke betaling en elke keer dat je inlogt, rust op een paar slimme ideeën: een geheim dat in de sleutel zit, rekenwerk dat de ene kant op makkelijk is en de andere kant op bijna onmogelijk, en bewijs dat jij het echt bent. In dit pad leer je die ideeën in alle details. Je begint met het verhaal: welke drie vragen je bij elk bericht stelt, waarom het geheim in de sleutel zit en hoe je bewijst wie je bent. Daarna volg je geheimschrift door de eeuwen heen: van letters verschuiven en het sleutelwoord, via de Enigma en het onkraakbare kladblok, naar echt toeval, DES, AES en hoe je blokken aan elkaar rijgt.',
+      'Every message you send, every payment and every time you log in rests on a few clever ideas: a secret that lives in the key, sums that are easy one way and almost impossible the other way, and proof that it is really you. In this path you learn those ideas in full detail. You start with the story: which three questions you ask about every message, why the secret is in the key and how you prove who you are. Then you follow secret writing through the centuries: from shifting letters and the key word, through the Enigma and the unbreakable notepad, to real chance, DES, AES and how you chain blocks together.',
+    ],
+    kun: [
+      ['Bij elk bericht zeggen of het om geheimhouden, niet knoeien of bewijzen wie het is gaat.', 'Say for every message whether it is about keeping it secret, not tampering or proving who it is.'],
+      ['Uitleggen waarom een goed geheim in de sleutel zit en niet in de werkwijze.', 'Explain why a good secret lives in the key and not in the method.'],
+      ['Een sleutelwoord vinden met het tellen van letters, en uitleggen hoe de Enigma gekraakt werd.', 'Find a key word by counting letters, and explain how the Enigma was cracked.'],
+      ['Uitleggen waarom het kladblok onkraakbaar is en waarom een sleutel echt toeval nodig heeft.', 'Explain why the notepad cannot be cracked and why a key needs real chance.'],
+      ['Een mini-DES met de hand heen en terug rekenen, en uitleggen hoe AES een blok husselt en vervangt.', 'Work a mini DES forwards and back by hand, and explain how AES shuffles and replaces a block.'],
+      ['Uitleggen waarom je blokken niet los mag versleutelen, en wat CBC, CTR en GCM anders doen.', 'Explain why you must not encrypt blocks separately, and what CBC, CTR and GCM do differently.'],
+    ],
+    zo: [
+      'Elke les heeft korte uitleg op drie niveaus en een proefje op het scherm: je zoekt een sleutelwoord, schuift een bekend woord langs een Enigma-bericht, laat één geheimtekst twee woorden zeggen, voorspelt een slechte toevalsmaker, rekent een mini-DES terug, ziet het lawine-effect en ontdekt waarom een versleuteld plaatje je kan verraden. Je hebt geen spullen nodig.',
+      'Every lesson has a short explanation at three levels and an experiment on the screen: you look for a key word, slide a known word along an Enigma message, make one secret text say two words, predict a bad random maker, work a mini DES backwards, see the avalanche effect and find out why an encrypted picture can give you away. You need no parts.',
+    ],
+    voorkennis: ['Niets. Je begint bij het verhaal van wat beveiligen is. Heb je het pad Netwerk en veiligheid gedaan, dan ken je al het slotje en het sleutelpaar.', 'Nothing. You start with the story of what securing means. If you did the path Network and safety, you already know the padlock and the key pair.'],
+    verder: ['netwerk', 'ai', 'computer'],
+    doel: ['Je begrijpt hoe versleuteling echt werkt, van geheimschrift tot AES, en waarom een goed geheim in de sleutel zit.', 'You understand how encryption really works, from secret writing to AES, and why a good secret lives in the key.'],
+    kort: ['Je begint met drie vragen bij elk bericht en waarom het geheim in de sleutel zit. Daarna volg je geheimschrift van Caesar en de Enigma tot DES en AES, en zie je hoe je blokken veilig aan elkaar rijgt.', 'You start with three questions about every message and why the secret is in the key. Then you follow secret writing from Caesar and the Enigma to DES and AES, and see how to chain blocks together safely.'],
+    reis: [
+      { titel: ['Je weet welke drie vragen je bij elk bericht stelt', 'You know which three questions to ask about every message'], hoofdstuk: '36', les: 'verhaal-beveiliging-wie-ben-jij' },
+      { titel: ['Je legt uit hoe AES een blok versleutelt en hoe je blokken veilig aan elkaar rijgt', 'You explain how AES encrypts a block and how to chain blocks together safely'], hoofdstuk: '35-1', les: 'bev-blokken-aan-elkaar' },
+    ],
+    vragen: {
+      '36': ['Wat wil je eigenlijk beschermen als je een bericht beveiligt?', 'What do you actually want to protect when you secure a message?'],
+      '35-1': ['Hoe maak je een bericht onleesbaar voor iedereen zonder de sleutel?', 'How do you make a message unreadable for everyone without the key?'],
+    },
+  },
 };

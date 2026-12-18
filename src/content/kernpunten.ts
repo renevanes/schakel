@@ -3,9 +3,12 @@
  * Ze staan op het Klaar-scherm onder Dit weet je nu (src/klaar.ts). Schrijf over de inhoud, niet over de les zelf.
  * tests/klaar.test.ts keurt een les zonder drie kernpunten af.
  */
+import { BEV_KERNPUNTEN } from './beveiliging/kernpunten';
+
 export type Point = [nl: string, en: string];
 
 export const KERNPUNTEN: Record<string, Point[]> = {
+  ...BEV_KERNPUNTEN,
   'verhaal-apparaten-wat-een-signaal-is': [
     ["Een signaal is iets dat verandert en zo een boodschap draagt: luchtdruk, spanning of licht.", "A signal is something that changes and so carries a message: air pressure, voltage or light."],
     ["Een microfoon, luidspreker, camera en scherm zetten het ene signaal om in het andere.", "A microphone, loudspeaker, camera and screen convert one signal into another."],
@@ -1673,8 +1676,8 @@ export const KERNPUNTEN: Record<string, Point[]> = {
   ],
   'ai-een-mens-beslist': [
     ["Een AI doet een voorstel; hij kent de gevolgen niet en kan niet ter verantwoording worden geroepen. Een mens beslist.", "An AI makes a proposal; it does not know the consequences and cannot be held to account. A person decides."],
-    ["Hoe groter de gevolgen van een fout en hoe lastiger te herstellen, hoe meer een mens moet meekijken.", "The bigger the consequences of a mistake and the harder to put right, the more closely a person must keep watch."],
-    ["Alleen op Akkoord klikken is geen toezicht: echt meekijken vraagt tijd, kennis en de vrijheid om nee te zeggen.", "Only clicking Approve is not oversight: really keeping watch takes time, knowledge and the freedom to say no."],
+    ["Hoe groter de gevolgen van een fout en hoe lastiger te herstellen, hoe meer een mens moet meekijken.", "The bigger the consequences of a mistake and the harder to put right, the more closely a person must check."],
+    ["Alleen op Akkoord klikken is geen toezicht: echt meekijken vraagt tijd, kennis en de vrijheid om nee te zeggen.", "Only clicking Approve is not oversight: really checking takes time, knowledge and the freedom to say no."],
   ],
   'ai-ai-en-de-wereld': [
     ["AI leert van mensen, en dus ook van hun vooroordelen.", "AI learns from people, and so also from their biases."],

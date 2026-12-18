@@ -91,6 +91,12 @@ const ART: Record<PathKey, string> = {
     '<path d="M110 54a14 14 0 0 1 0 22M118 46a26 26 0 0 1 0 38" fill="none" stroke="#9aa7b3" stroke-width="3" stroke-linecap="round"/>' +
     '<rect x="134" y="30" width="56" height="42" rx="4" fill="#2b3640"/><rect x="139" y="35" width="46" height="32" rx="2" fill="#7fb8ef"/>' +
     '<path d="M142 51q5-12 10 0t10 0t10 0t10 0" fill="none" stroke="#14202b" stroke-width="2"/><rect x="155" y="74" width="14" height="6" fill="#2b3640"/>' + leds([162], 100, ['#ffc23a']),
+  /* Een kluis met een draaislot, een sleutel en een rij geheimschrift die van letters naar bits gaat. */
+  beveiliging:
+    '<rect x="18" y="22" width="84" height="76" rx="6" fill="#4a5a6e"/><rect x="26" y="30" width="68" height="60" rx="4" fill="#2b3640"/>' +
+    '<circle cx="60" cy="60" r="18" fill="#c9ccd1"/><circle cx="60" cy="60" r="6" fill="#4a5a6e"/>' + [0, 60, 120, 180, 240, 300].map((d) => '<path d="M60 44v5" stroke="#4a5a6e" stroke-width="2" transform="rotate(' + d + ' 60 60)"/>').join('') +
+    '<circle cx="132" cy="36" r="10" fill="none" stroke="#e8a10c" stroke-width="5"/><path d="M142 36h40M170 36v9M178 36v7" stroke="#e8a10c" stroke-width="5" stroke-linecap="round"/>' +
+    '<g font-family="monospace" font-size="13" font-weight="700"><text x="118" y="72" fill="#2b3640">HALLO</text><text x="118" y="92" fill="#4a5a6e">KDOOR</text></g>' + leds([186], 100, ['#2fb457']),
 };
 
 /** Het plaatje van een pad, als losse SVG. Het is versiering: de naam van het pad staat er altijd naast. */

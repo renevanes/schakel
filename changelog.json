@@ -1,5 +1,25 @@
 [
   {
+    "version": "0.329",
+    "date": "2026-12-18",
+    "changes": [
+      "Nagelezen: een certificaat van een website geldt sinds 2026 hooguit 200 dagen, en Wifi 7 stuurt twaalf bits per tik.",
+      "Nagelezen: de uitspraak uit 1979 over computers en verantwoordelijkheid staat er nu zoals hij echt luidde.",
+      "Nagelezen: in het proefje met valkuilen is de bewering over het gemiddelde salaris een echte valkuil geworden.",
+      "Nagelezen: de slimme meter, Git, datalekken, Unicode en lekken melden zijn op de technische punten preciezer uitgelegd.",
+      "In het Engels staat meekijken niet meer als look along, maar als listen in of keep watch."
+    ]
+  },
+  {
+    "version": "0.328",
+    "date": "2026-12-18",
+    "changes": [
+      "Nieuw pad Beveiliging: versleuteling in alle details, met eerst het verhaal over geheim, niet knoeien en bewijzen wie je bent.",
+      "Deel Geheimschrift: acht lessen van het sleutelwoord en de Enigma via het onkraakbare kladblok en echt toeval naar DES, AES en blokken aan elkaar, elk met een proefje op het scherm.",
+      "De samenhangskaart heeft een vijfde laag, Geheimen en vertrouwen."
+    ]
+  },
+  {
     "version": "0.327",
     "date": "2026-12-18",
     "changes": [
