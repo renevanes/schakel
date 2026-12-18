@@ -23,6 +23,7 @@ import { AIP_CHAPTER, AIP_CHAPTER_ID } from '../src/content/ai-programmeren-less
 import { SDATA_CHAPTER, SDATA_CHAPTER_ID } from '../src/content/sensor-data-lessen';
 import { BEV_CHAPTER, BEV_CHAPTER_ID, BEV_PARTS } from '../src/content/beveiliging/pad';
 import { RUIMTE_CHAPTER, RUIMTE_CHAPTER_ID, RUIMTE_PARTS } from '../src/content/ruimtevaart-lessen';
+import { MAAK_CHAPTER, MAAK_CHAPTER_ID } from '../src/content/maken-uitleg-lessen';
 import { PAD_VERHALEN, PAD_VERHAAL_IDS, padVerhaalChapter } from '../src/content/pad-verhaal';
 import type { PcLesson } from '../src/content/pc-lessen';
 import { notInReview } from '../src/herhalen-core';
@@ -38,7 +39,7 @@ const SOURCES: Src[] = [
   ['software', SOFTWARE_CHAPTER_ID, SOFTWARE_CHAPTER], ['pcb', PCB_CHAPTER_ID, PCB_CHAPTER, PCB_PARTS], ['net', NET_CHAPTER_ID, NET_CHAPTER, NET_PARTS, NET_SLUGS], ['net', VEILIG_CHAPTER_ID, VEILIG_CHAPTER, VEILIG_PARTS, VEILIG_SLUGS],
   ['app', APP_CHAPTER_ID, APP_CHAPTER, APP_PARTS], ['reken', REKEN_CHAPTER_ID, REKEN_CHAPTER], ['verhaal', VERHAAL_CHAPTER_ID, VERHAAL_CHAPTER],
   ['diep', DIEP_CHAPTER_ID, DIEP_CHAPTER], ['vak', VAK_CHAPTER_ID, VAK_CHAPTER, VAK_PARTS], ['geschiedenis', GESCHIEDENIS_CHAPTER_ID, GESCHIEDENIS_CHAPTER, GESCHIEDENIS_PARTS],
-  ['toekomst', TOEKOMST_CHAPTER_ID, TOEKOMST_CHAPTER], ['ideeen', IDEEEN_CHAPTER_ID, IDEEEN_CHAPTER, IDEEEN_PARTS], ['soft', SOFT_CHAPTER_ID, SOFT_CHAPTER], ['aip', AIP_CHAPTER_ID, AIP_CHAPTER], ['sdata', SDATA_CHAPTER_ID, SDATA_CHAPTER], ['bev', BEV_CHAPTER_ID, BEV_CHAPTER, BEV_PARTS], ['ruimte', RUIMTE_CHAPTER_ID, RUIMTE_CHAPTER, RUIMTE_PARTS],
+  ['toekomst', TOEKOMST_CHAPTER_ID, TOEKOMST_CHAPTER], ['ideeen', IDEEEN_CHAPTER_ID, IDEEEN_CHAPTER, IDEEEN_PARTS], ['soft', SOFT_CHAPTER_ID, SOFT_CHAPTER], ['aip', AIP_CHAPTER_ID, AIP_CHAPTER], ['sdata', SDATA_CHAPTER_ID, SDATA_CHAPTER], ['bev', BEV_CHAPTER_ID, BEV_CHAPTER, BEV_PARTS], ['ruimte', RUIMTE_CHAPTER_ID, RUIMTE_CHAPTER, RUIMTE_PARTS], ['maak', MAAK_CHAPTER_ID, MAAK_CHAPTER],
   ...PAD_VERHALEN.map((v): Src => ['verhalen', v.id, padVerhaalChapter(v), undefined, v.lessons.map((l) => l.slug)]),
 ];
 const HEAVY = new Set(['cards', 'quiz', 'make', 'widget', 'learn']);
@@ -85,7 +86,7 @@ async function build(): Promise<Record<string, string>> {
     out['src/content/kijk-data-' + (i + 1) + '.gen.ts'] = KOP + "import type { KijkIndexChapter } from './kijk-types';\n" +
       'export const KIJK_DATA_' + (i + 1) + ': KijkIndexChapter[] = [' + d.join(',') + '];\n';
   });
-  const ids = { PC_CHAPTER_ID, AI_CHAPTER_ID, AI_TECH_CHAPTER_ID, SOFTWARE_CHAPTER_ID, PCB_CHAPTER_ID, NET_CHAPTER_ID, APP_CHAPTER_ID, REKEN_CHAPTER_ID, VERHAAL_CHAPTER_ID, DIEP_CHAPTER_ID, VAK_CHAPTER_ID, GESCHIEDENIS_CHAPTER_ID, TOEKOMST_CHAPTER_ID, IDEEEN_CHAPTER_ID, SOFT_CHAPTER_ID, AIP_CHAPTER_ID, SDATA_CHAPTER_ID, BEV_CHAPTER_ID, RUIMTE_CHAPTER_ID, VEILIG_CHAPTER_ID };
+  const ids = { PC_CHAPTER_ID, AI_CHAPTER_ID, AI_TECH_CHAPTER_ID, SOFTWARE_CHAPTER_ID, PCB_CHAPTER_ID, NET_CHAPTER_ID, APP_CHAPTER_ID, REKEN_CHAPTER_ID, VERHAAL_CHAPTER_ID, DIEP_CHAPTER_ID, VAK_CHAPTER_ID, GESCHIEDENIS_CHAPTER_ID, TOEKOMST_CHAPTER_ID, IDEEEN_CHAPTER_ID, SOFT_CHAPTER_ID, AIP_CHAPTER_ID, SDATA_CHAPTER_ID, BEV_CHAPTER_ID, RUIMTE_CHAPTER_ID, VEILIG_CHAPTER_ID, MAAK_CHAPTER_ID };
   out[FILE] = KOP + "import type { KijkIndexChapter } from './kijk-types';\n" +
     delen.map((_, i) => 'import { KIJK_DATA_' + (i + 1) + " } from './kijk-data-" + (i + 1) + ".gen';\n").join('') +
     Object.entries(ids).map(([k, v]) => 'export const ' + k + ' = ' + v + ';\n').join('') +

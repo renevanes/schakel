@@ -58,7 +58,7 @@ describe('de leerpaden', () => {
     /* De kijklessen van Hoe software werkt en AI laat programmeren staan achteraan. */
     const soft = items.filter((i) => i.slug.startsWith('prog-'));
     expect(items.slice(-soft.length)).toEqual(soft);
-    for (const i of items.filter((x) => !/^(verhaal-|data-|prog-)/.test(x.slug))) expect(i.href, i.slug).toBe('#code-' + i.slug);
+    for (const i of items.filter((x) => !/^(verhaal-|data-|prog-|maak-)/.test(x.slug))) expect(i.href, i.slug).toBe('#code-' + i.slug);
     expect(currentPath(nl, { done: {}, started: { [items[5].slug]: 99 } }).key).toBe('maken');
     expect(currentPath(nl, { done: {}, started: { [items[1].slug]: 99 } }).key).toBe('maken');
     /* Pico en ESP32 staan bij Verdieping; oude adressen en oude padnamen wijzen naar het nieuwe pad. */

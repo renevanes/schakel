@@ -23,6 +23,7 @@ export const SDATA_CHAPTER_ID = 34;
 export const BEV_CHAPTER_ID = 35;
 export const RUIMTE_CHAPTER_ID = 38;
 export const VEILIG_CHAPTER_ID = 39;
+export const MAAK_CHAPTER_ID = 40;
 export const AI_FIRST = "ai-leer-een-cijfer";
 export const PAD_VERHAAL_IDS = {"programmeren":19,"robots":20,"sensoren":21,"pico":22,"esp32":23,"samenstellen":24,"netwerk":25,"apparaten":28,"beveiliging":36,"ruimtevaart":37} as const;
 export const KIJK_DATA: KijkIndexChapter[] = [...KIJK_DATA_1, ...KIJK_DATA_2, ...KIJK_DATA_3];

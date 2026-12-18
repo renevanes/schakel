@@ -8,6 +8,7 @@ import { WEB_KERNPUNTEN } from './web-kernpunten';
 import { KIEZEN_KERNPUNTEN } from './kiezen-kernpunten';
 import { LICHAAM_KERNPUNTEN } from './apparaten/lichaam-kernpunten';
 import { RUIMTE_KERNPUNTEN } from './ruimtevaart-kernpunten';
+import { MAAK_KERNPUNTEN } from './maken-uitleg-kernpunten';
 
 export type Point = [nl: string, en: string];
 
@@ -17,6 +18,7 @@ export const KERNPUNTEN: Record<string, Point[]> = {
   ...KIEZEN_KERNPUNTEN,
   ...LICHAAM_KERNPUNTEN,
   ...RUIMTE_KERNPUNTEN,
+  ...MAAK_KERNPUNTEN,
   'verhaal-apparaten-wat-een-signaal-is': [
     ["Een signaal is iets dat verandert en zo een boodschap draagt: luchtdruk, spanning of licht.", "A signal is something that changes and so carries a message: air pressure, voltage or light."],
     ["Een microfoon, luidspreker, camera en scherm zetten het ene signaal om in het andere.", "A microphone, loudspeaker, camera and screen convert one signal into another."],
