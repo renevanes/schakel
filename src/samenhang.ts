@@ -16,16 +16,12 @@ const w = (x: Words): string => x[lang === 'en' ? 1 : 0];
 const POS: Record<PathKey, readonly [x: number, y: number]> = {
   computer: [210, 44],
   samenstellen: [430, 44],
-  programmeren: [210, 134],
-  pico: [430, 134],
-  robots: [120, 224],
-  sensoren: [320, 224],
-  esp32: [520, 224],
-  netwerk: [120, 314],
-  ai: [320, 314],
-  apparaten: [520, 314],
-  beveiliging: [320, 404],
-  ruimtevaart: [120, 404],
+  maken: [320, 144],
+  netwerk: [120, 244],
+  ai: [320, 244],
+  apparaten: [520, 244],
+  beveiliging: [320, 344],
+  ruimtevaart: [120, 344],
 };
 
 /** #kaart: hoe alle paden op elkaar voortbouwen, met je eigen voortgang opgelicht. */

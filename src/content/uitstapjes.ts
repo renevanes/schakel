@@ -134,8 +134,6 @@ export const UITSTAPJES: Uitstapje[] = [
     p: ['Ook een AI-model neemt scheve of ontbrekende gegevens over uit zijn voorbeelden. Hoe je meet of een model eerlijk werkt voor elke groep, zie je bij AI.', 'An AI model also inherits skewed or missing data from its examples. How you measure whether a model works fairly for every group is shown under AI.'] },
   { from: 'data-tekens-en-emojis', card: 1, to: 'ai-wat-een-bestand-is',
     p: ['Of een rij bytes tekst, een kleur of geluid voorstelt, hangt alleen af van de afspraak van het bestandsformaat. Dat probeer je met dezelfde getallen uit bij bestanden.', 'Whether a row of bytes stands for text, a colour or sound depends solely on the file format agreement. You can try that with the same numbers under files.'] },
-  { from: 'prog-een-app-en-een-server', card: 1, to: 'data-hoe-een-database-zoekt',
-    p: ['Achter bijna elke server staat een database die in milliseconden de juiste rijen opzoekt met een geordend register. Hoe dat werkt, zie je bij data.', 'Behind almost every server sits a database that finds the right rows in milliseconds using a sorted index. How that works is shown under data.'] },
   { from: 'prog-code-van-anderen', card: 2, to: 'net-updates',
     p: ['Zodra een lek in een veelgebruikte bouwsteen bekend is, helpt alleen snel bijwerken om aanvallers voor te blijven. Waarom snel installeren telt, zie je bij lekken dichten.', 'As soon as a hole in a widely used building block is known, only quick updating stays ahead of attackers. Why fast updates matter is shown under closing holes.'] },
   { from: 'prog-ai-veilig-met-code-van-ai', card: 1, to: 'net-te-veel-in-een-vakje',
