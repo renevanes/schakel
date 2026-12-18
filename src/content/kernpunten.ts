@@ -1875,6 +1875,32 @@ export const KERNPUNTEN: Record<string, Point[]> = {
     ["Ook een model dat niet verandert, kan slechter worden als de wereld verandert.", "Even a model that does not change can get worse when the world changes."],
     ["Gaat het mis, dan zet je het oude model terug en neem je de fout op in de toetsset.", "If it goes wrong, you put the old model back and add the mistake to the test set."],
   ],
+  /* Deep dive deel 6: Leren beter laten gaan (18 dec 2026). */
+  'ai-vak-slimmer-bergaf': [
+    ["In een smal dal moet het leertempo passen bij de steilste richting, dus gaat de vlakke richting traag.", "In a narrow valley the learning rate must suit the steepest direction, so the flat direction is slow."],
+    ["Vaart telt eerdere stappen op: heen en weer heft zich op, dezelfde kant op groeit.", "Speed adds up earlier steps: back and forth cancels out, the same direction grows."],
+    ["Adam geeft elk gewicht een eigen stapje en bewaart daarvoor twee extra getallen per gewicht.", "Adam gives each weight its own step and stores two extra numbers per weight for it."],
+  ],
+  'ai-vak-leren-in-porties': [
+    ["Een netwerk leert per portie (batch); één ronde door alles heet een epoch.", "A network learns per portion (batch); one round through everything is called an epoch."],
+    ["De ruis in een stap zakt met de wortel van de portiegrootte.", "The noise in a step drops with the square root of the portion size."],
+    ["Een beetje ruis helpt naar een breed dal dat ook bij nieuwe voorbeelden werkt.", "A bit of noise helps towards a wide valley that also works on new examples."],
+  ],
+  'ai-vak-overleren-tegengaan': [
+    ["Te veel vrijheid laat een netwerk de ruis uit zijn hoofd leren.", "Too much freedom lets a network learn the noise by heart."],
+    ["Een strafje op grote gewichten, dropout en meer variatie houden het bij het patroon.", "A penalty on large weights, dropout and more variety keep it to the pattern."],
+    ["Je stopt als de fout op de aparte stapel weer stijgt, en kiest het strafje op die stapel.", "You stop when the error on the separate pile rises again, and choose the penalty on that pile."],
+  ],
+  'ai-vak-beginwaarden-en-normaliseren': [
+    ["Elke laag vermenigvuldigt het signaal; alleen bij 1 keer blijft het in balans.", "Every layer multiplies the signal; only at 1 time does it stay balanced."],
+    ["Beginwaarden van ongeveer 1 ÷ √n houden de spreiding gelijk.", "Starting values of about 1 ÷ √n keep the spread the same."],
+    ["Normaliseren, een omweg om de laag en een plafond op de helling houden diepe netwerken stabiel.", "Normalising, a shortcut around the layer and a ceiling on the slope keep deep networks stable."],
+  ],
+  'ai-vak-leertempo-en-instellingen': [
+    ["Het leertempo warmt eerst op en bouwt daarna geleidelijk af tot bijna 0.", "The learning rate first warms up and then gradually winds down to almost 0."],
+    ["Willekeurig zoeken probeert meer waarden van de instelling die er echt toe doet.", "Random search tries more values of the setting that really matters."],
+    ["Een kleine verbetering geloof je pas na een paar runs met ander toeval.", "You only believe a small improvement after a few runs with different randomness."],
+  ],
   'verhaal-samenstellen-wat-zit-erin': [
     ["De processor rekent en het werkgeheugen onthoudt even.", "The processor calculates and working memory remembers for a while."],
     ["De SSD bewaart alles, ook zonder stroom.", "The SSD stores everything, even without power."],

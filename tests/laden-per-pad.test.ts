@@ -12,7 +12,7 @@ const LATER = ['pc-lessen', 'ai-programmeren-lessen', 'ai-lessen', 'ai-stap-less
   'geschiedenis-wereld', 'toekomst-lessen', 'ideeen-lessen', 'software-lessen', 'pad-verhaal', 'pad-verhaal-apparaten', 'pad-verhaal-beveiliging', 'pad-verhaal-ruimtevaart', 'ruimtevaart-lessen', 'ruimtevaart-kernpunten', 'kijk-verdieping', 'kernpunten', 'denkpuzzels',
   /* Tekeningen later laden (17 dec 2026): de tekeningen van de kijklessen komen pas als een overzicht of les ze nodig heeft. */
   'lesson-art', 'lesson-art-stap', 'lesson-art-verdieping', 'lesson-art-vak', 'lesson-art-ai-vak', 'lesson-art-pad-verhaal', 'lesson-art-geschiedenis',
-  'lesson-art-apparaten', 'lesson-art-beveiliging', 'lesson-art-ruimtevaart', 'lesson-art-ideeen', 'lesson-art-software', 'lesson-art-data-vertrouwen', 'lesson-art-keten', 'lesson-art-draadloos', 'lesson-art-energie-vak', 'lesson-art-ai-schaal',
+  'lesson-art-apparaten', 'lesson-art-beveiliging', 'lesson-art-ruimtevaart', 'lesson-art-ideeen', 'lesson-art-software', 'lesson-art-data-vertrouwen', 'lesson-art-keten', 'lesson-art-draadloos', 'lesson-art-energie-vak', 'lesson-art-ai-schaal', 'lesson-art-ai-diep',
   'data-lessen', 'vertrouwen-lessen', 'keten-lessen',
   /* Bouwlessen later laden (18 dec 2026): de bouwlessen zelf en hun uitleg; vooraf staat alleen bouw-index.gen.ts. */
   'nl-bouw', 'en-bouw', 'nl-lessen-1', 'nl-lessen-2', 'nl-lessen-3', 'nl-uitleg', 'workshop', 'rekenmachine', 'computer', 'computer-uitleg',
@@ -22,7 +22,7 @@ const LATER = ['pc-lessen', 'ai-programmeren-lessen', 'ai-lessen', 'ai-stap-less
   /* Theorie later laden (18 dec 2026): de uitleg per les, de theoriekaarten, de oefeningen en de begrippen per kijkles komen via loadLes() in les-laden.ts. */
   'theory', 'theorie', 'theorie-verdieping', 'theory-art-verdieping', 'lesson-theory', 'course-beginner', 'exercises', 'kijk-begrippen.gen', 'en-niveaus'];
 /* Kijklessen die per deel in een eigen map staan. */
-const LATER_MAPPEN = ['src/content/apparaten/', 'src/content/ai-stap/', 'src/content/beveiliging/'];
+const LATER_MAPPEN = ['src/content/apparaten/', 'src/content/ai-stap/', 'src/content/beveiliging/', 'src/content/ai-diep/'];
 
 function staticGraph(start: string): Map<string, string | null> {
   const parent = new Map<string, string | null>([[resolve(start), null]]), queue = [resolve(start)];

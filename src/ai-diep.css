@@ -1,0 +1,25 @@
+/* Hoe AI werkt, deep dive: de proefjes (ai-diep.ts). */
+.diep-ravine, .diep-ridge, .diep-search { display: block; width: min(100%, 360px); margin: 8px 0; }
+.diep-ravine .bg, .diep-ridge .bg, .diep-search .bg { fill: var(--hl-soft, #eef2f6); }
+.diep-ravine .ring { fill: none; stroke: #9fb3c8; stroke-width: 1; }
+.diep-ravine .path { fill: none; stroke: var(--brand); stroke-width: 2; stroke-linejoin: round; }
+.diep-ravine .goal { fill: #2e7d32; } .diep-ravine .start { fill: #e0a100; stroke: #6b4e00; }
+.diep-ridge .axis { stroke: #9fb3c8; stroke-width: 1; }
+.diep-ridge .fit { fill: none; stroke: var(--brand); stroke-width: 2.5; }
+.diep-ridge .train, .diep-legend .train { fill: #e0a100; background: #e0a100; }
+.diep-ridge .val, .diep-legend .val { fill: #2e7d32; background: #2e7d32; }
+.diep-legend { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin: 4px 0; font-size: .875rem; color: var(--muted); }
+.diep-legend span { display: inline-block; width: 10px; height: 10px; border-radius: 50%; margin-left: 6px; }
+.diep-search .zone { fill: #9ed49a; opacity: .35; }
+.diep-search .good { fill: #2e7d32; } .diep-search .mid { fill: #e0a100; } .diep-search .bad { fill: #b0bac5; }
+.diep-search .lbl { font: 600 10px/1 var(--body); fill: currentColor; text-anchor: middle; }
+.pace-toggle.diep-five { display: grid; grid-template-columns: repeat(5, 1fr); max-width: 360px; }
+.pace-toggle.diep-four { display: grid; grid-template-columns: repeat(4, 1fr); max-width: 340px; }
+.pace-toggle.diep-four button { min-width: 0; padding: 4px 2px; }
+.pace-toggle.diep-three { display: grid; grid-template-columns: repeat(3, 1fr); max-width: 300px; }
+.pace-toggle.diep-five button, .pace-toggle.diep-three button { min-width: 0; padding: 4px 2px; }
+.diep-check { display: flex; align-items: center; gap: 8px; margin: 10px 0 4px; font-weight: 600; }
+.diep-check input { width: 22px; height: 22px; }
+.diep-layers { display: flex; align-items: flex-end; gap: 2px; height: 64px; max-width: 360px; margin: 8px 0; padding: 2px; border-bottom: 1px solid var(--line); }
+.diep-layers i { flex: 1 1 0; border-radius: 2px 2px 0 0; background: #9ed49a; }
+.diep-layers i.hot { background: #e57373; } .diep-layers i.cold { background: #9fb3c8; }
