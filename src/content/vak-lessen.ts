@@ -6,6 +6,7 @@
  */
 import type { PcLesson, Words } from './pc-lessen';
 import { VOEDING_LESSEN } from './voeding-lessen';
+import { ANALOOG_LESSEN } from './analoog-lessen';
 import { multi } from './kijk-vragen';
 
 const [SPANNING, BUFFER, DIMMEN] = VOEDING_LESSEN;
@@ -17,11 +18,12 @@ export const VAK_CHAPTER = {
   sub: ['Op Technisch niveau: reken zelf na wat je bouwde, zoals een vakopleiding het leert', 'At Technical level: work out what you built yourself, the way a vocational course teaches it'] as Words,
   icon: 'chip',
 };
-/** Drie delen op Technisch niveau (sleutel '18-1' tot '18-3'). */
+/** Vier delen op Technisch niveau (sleutel '18-1' tot '18-4'). */
 export const VAK_PARTS: { title: Words; sub: Words; first: string }[] = [
   { title: ['Stroom en poorten uitgerekend', 'Current and gates worked out'], sub: ['Op Technisch niveau: de wetten van stroom, spanning op een lange draad, rekenen met poorten, snelheid en poorten van binnen', 'At Technical level: the laws of current, voltage on a long cable, calculating with gates, speed and gates on the inside'], first: 'vak-de-wetten-van-stroom' },
   { title: ['Geheugen, lading en tijd', 'Memory, charge and time'], sub: ['Op Technisch niveau: opdrachtgetallen, geheugen en bussen, condensatoren, lading als buffer en dimmen door snel schakelen', 'At Technical level: instruction numbers, memory and buses, capacitors, charge as a buffer and dimming by fast switching'], first: 'vak-van-woorden-naar-opdrachtgetallen' },
   { title: ['Van schakeling tot printplaat', 'From circuit to circuit board'], sub: ['Op Technisch niveau: toestandsmachines, een printplaat ontwerpen en hoe chips met elkaar praten', 'At Technical level: state machines, designing a circuit board and how chips talk to each other'], first: 'vak-toestandsmachines' },
+  { title: ['Analoge elektronica', 'Analogue electronics'], sub: ['Op Technisch niveau: versterken met een transistor en een opamp, meten met een oscilloscoop, spanning regelen, van getal naar spanning en storing tegengaan', 'At Technical level: amplifying with a transistor and an op-amp, measuring with an oscilloscope, regulating voltage, from number to voltage and fighting interference'], first: 'vak-de-transistor-als-versterker' },
 ];
 
 export const VAK_LESSONS: PcLesson[] = [
@@ -495,4 +497,5 @@ export const VAK_LESSONS: PcLesson[] = [
       { q: ['Een byte komt binnen met vijf enen, maar het pariteitsbit zegt: even. Wat weet de ontvanger?', 'A byte arrives with five ones, but the parity bit says: even. What does the receiver know?'], opts: [['Er is een bit omgedraaid, hij vraagt het opnieuw', 'A bit has flipped, it asks again'], ['Welk bit fout is, en hij draait dat bit zelf terug', 'Which bit is wrong, and it flips that bit back itself'], ['Dat alles goed is, want vijf enen is precies genoeg', 'That everything is fine, because five ones is just right'], ['Dat er precies twee bits fout zijn', 'That exactly two bits are wrong']], a: 0, why: ['Vijf is oneven, dus klopt het niet: er ging iets mis. Welk bit, dat zegt één pariteitsbit niet.', 'Five is odd, so it does not match: something went wrong. Which bit, a single parity bit does not tell.'] },
     ],
   },
+  ...ANALOOG_LESSEN,
 ];
