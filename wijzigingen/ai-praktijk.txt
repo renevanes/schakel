@@ -1,0 +1,1 @@
+Hoe AI werkt heeft bij Onder de motorkap een nieuw deel AI in de praktijk bouwen met zes lessen: een taalmodel aanroepen, opzoeken voor je antwoordt, gereedschap voor het model, een agent in een lus, meten of het werkt, en kosten en zelf draaien.

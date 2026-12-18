@@ -12,6 +12,7 @@ import { KETEN_CHATBOT_LES } from './keten-lessen';
 import { AI_STAP_LESSONS } from './ai-stap-lessen';
 import { AI_VAK_LESSONS } from './ai-vak-lessen';
 import { AI_SCHAAL_LESSONS } from './ai-schaal-lessen';
+import { AI_PRAKTIJK_LESSEN } from './ai-praktijk-lessen';
 import { AI_DIEP_LESSONS, AI_DIEP_PARTS } from './ai-diep/index';
 import { AI_VERDIEPING } from './ai-verdieping';
 import { MEER_AI } from './meer-uitleg/ai';
@@ -631,6 +632,8 @@ const TECH = [
   'ai-vak-schaal-rekenwerk', 'ai-vak-schaal-verdelen', 'ai-vak-schaal-inzetten', 'ai-vak-schaal-bewaken',
   /* Deep dive (keuze Rene, 18 dec 2026): delen 6 tot en met 10. */
   ...AI_DIEP_LESSONS.map((l) => l.slug),
+  /* AI in de praktijk bouwen (plan verdieping, 18 dec 2026): deel 11. */
+  ...AI_PRAKTIJK_LESSEN.map((l) => l.slug),
 ];
 const MAIN = [
   AI_START, 'ai-verhaal-van-schakelaar-tot-neuron', 'ai-verhaal-van-schaakcomputer-tot-chatbot',
@@ -644,7 +647,7 @@ const MAIN = [
 ];
 /* Teksten per niveau uit ai-niveaus.ts; wat hier al staat, wint. */
 for (const l of AI_CONTENT) for (const [i, lv] of Object.entries(AI_NIVEAUS[l.slug] ?? {})) { const c = l.cards[+i]; if (c) c.levels = { ...lv, ...c.levels }; }
-const ALL = [...AI_VERHAAL_LESSONS, ...AI_CONTENT, ...AI_STAP_LESSONS, ...AI_OMJEHEEN_LESSONS, CHATBOT_GEGEVENS_LES, KETEN_CHATBOT_LES, ...AI_VAK_LESSONS, ...AI_SCHAAL_LESSONS, ...AI_DIEP_LESSONS, AI_MENS_TOEZICHT];
+const ALL = [...AI_VERHAAL_LESSONS, ...AI_CONTENT, ...AI_STAP_LESSONS, ...AI_OMJEHEEN_LESSONS, CHATBOT_GEGEVENS_LES, KETEN_CHATBOT_LES, ...AI_VAK_LESSONS, ...AI_SCHAAL_LESSONS, ...AI_DIEP_LESSONS, ...AI_PRAKTIJK_LESSEN, AI_MENS_TOEZICHT];
 /* Extra uitlegkaarten (keuze Rene, 14 dec 2026): achter de kaarten die er al waren. */
 for (const l of ALL) l.cards.push(...(AI_VERDIEPING[l.slug] ?? []));
 /* Meer uitleg vóór de vragen (18 dec 2026): minstens vijf uitlegschermen per les. */
@@ -679,6 +682,7 @@ export const AI_TECH_PARTS: typeof AI_PARTS = [
   { title: ['Grote modellen trainen en bewaken', 'Training and watching large models'], sub: ['Op Technisch niveau: rekenwerk en stroom, verdelen over kaarten, inzetten voor veel gebruikers en bewaken na de uitrol', 'At Technical level: compute and power, splitting over cards, serving many users and watching after the rollout'], first: 'ai-vak-schaal-rekenwerk', nr: 5 },
   /* Deep dive (keuze Rene, 18 dec 2026): delen 6 tot en met 10, in ai-diep/index.ts. */
   ...AI_DIEP_PARTS,
+  { title: ['AI in de praktijk bouwen', 'Building AI in practice'], sub: ['Op Technisch niveau: een model aanroepen, opzoeken voor je antwoordt, gereedschap, een agent in een lus, meten of het werkt, en kosten en zelf draaien', 'At Technical level: calling a model, looking up before you answer, tools, an agent in a loop, measuring whether it works, and costs and running it yourself'], first: 'ai-vak-praktijk-een-model-aanroepen', nr: 11 },
 ];
 
 export const findAiLesson = (slug: string): PcLesson | undefined => AI_LESSONS.find((l) => l.slug === slug);

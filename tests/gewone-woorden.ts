@@ -6,6 +6,8 @@
 
 /** Gewone woorden: gewoon Nederlands of Engels, of een samenstelling van woorden die al uitgelegd zijn. Kleine letters. */
 export const GEWOON: string[] = [
+  /* AI in de praktijk bouwen (17-11) */
+  'bouwstraat', 'deeltaken', 'discovers', 'enforces', 'gevaarlijks', 'goedvonden', 'handelt', 'messages', 'notities', 'omvielen', 'opstel', 'paragraph', 'persoonlijke', 'precautions', 'prohibitions', 're-sorts', 'rekenkaart', 'retourbeleid', 'slagingspercentage', 'subtasks', 'tegenkwam', 'testvraag', 'toppled', 'typenummers', 'uitbrengt', 'vectordatabase', 'voorzorgen',
   /* Besturingssysteem van binnen (16-2) */
   'bloknummers', 'cgroups', 'desktops', 'dringende', 'earliest', 'eject', 'entitled', 'exception', 'exec', 'fabrikantnummer', 'fork', 'fsync', 'gebruikersstand', 'hoogstnodige', 'inode', 'mmap', 'namespaces', 'netwerkkaarten', 'opstartcode', 'processorgebruik', 'productnummer', 'rwxr-x---', 'segmentatiefout', 'segmentation', 'sticks', 'strace', 'takenbeheer', 'tijdonderbreking', 'tussengeheugens', 'tussenvormen', 'uitwerpen', 'uitzonderingsniveaus', 'vendor', 'vertaaltabel', 'vroegste', 'weggegooide', 'wifichips', 'wisopdracht',
   /* Programmeerbare chips (18-5) */

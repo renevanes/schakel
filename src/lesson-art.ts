@@ -36,6 +36,7 @@ import { MEER_ART } from './lesson-art-meer';
 import { ANALOOG_ART } from './lesson-art-analoog';
 import { FPGA_ART } from './lesson-art-fpga';
 import { OS_ART } from './lesson-art-os';
+import { AI_PRAKTIJK_ART } from './lesson-art-ai-praktijk';
 import { cpu, fan, mobo, ram, ssd } from './lesson-art-pc-delen';
 import './lesson-art.css';
 
@@ -1270,6 +1271,7 @@ Object.assign(CARDS, MAAK_UITLEG_ART);
 Object.assign(CARDS, ANALOOG_ART);
 Object.assign(CARDS, FPGA_ART);
 Object.assign(CARDS, OS_ART);
+Object.assign(CARDS, AI_PRAKTIJK_ART);
 /* Tekeningen bij de extra uitlegkaarten komen achter de tekeningen die de les al had. */
 for (const [slug, extra] of [...Object.entries(AI_VERDIEPING_ART), ...Object.entries(NIVEAU_ART), ...Object.entries(MEER_ART)]) CARDS[slug] = [...(CARDS[slug] ?? []), ...extra];
 export function lessonArt(slug: string, n: number): string {

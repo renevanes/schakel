@@ -18,6 +18,7 @@ import { ZIEN_WIDGETS } from './ai-zien';
 import { EIND_WIDGETS, importProject } from './ai-eind';
 import { SOFTWARE_WIDGETS } from './ai-software';
 import { OS_WIDGETS } from './os';
+import { AI_PRAKTIJK_WIDGETS } from './ai-praktijk';
 import { OMJEHEEN_WIDGETS, VERHAAL_AI_WIDGETS } from './ai-verhaal';
 import { matchWidget, orderWidget, twoWayWidget } from './kijk-widgets';
 import { TOEZICHT_TAKEN } from './content/ai-mens-toezicht';
@@ -33,6 +34,7 @@ const TASK_NAMES = (): Record<Task, string> => ({ muziek: t('Muziek'), browser: 
 
 const WIDGETS: Record<string, Widget> = {
   ...OS_WIDGETS,
+  ...AI_PRAKTIJK_WIDGETS,
   ...MOTOR_WIDGETS,
   ...TAAL_WIDGETS,
   ...STAP_WIDGETS,
