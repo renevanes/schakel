@@ -32,7 +32,7 @@ import { applyExtra, priceChanges, readShareCode, seenKey, shareCode, shippingCo
 import { bouwKlaar } from './bouw-laden';
 import { loadBouwLessen, setLevel, lessonGuide, $, C, LOG, VERSION, doneCount, euro, exportCode, icon, importCode, uiIcon, install, nextLesson, save, store, view, type Store } from './shared';
 import { lang, setLang, t } from './i18n';
-import { startQuestions } from './start-questions';
+import { startQuestions, wireQuestions } from './start-questions';
 import { onderwerpTegels, werkRij } from './onderwerp-page';
 import { recentQuestion } from './lesson-links';
 import { kruimelTekst, thuisVan } from './les-plek';
@@ -77,6 +77,7 @@ export function renderHome(): void {
         <p class="hero2-lead">${t('Probeer op je scherm hoe een robot zijn weg vindt, een chatbot schrijft of een liedje uit je telefoon klinkt.')}</p>
       </div>
       ${resume}
+      ${startQuestions(C)}
       <ul class="facts">${[t('Gratis'), t('Zonder account'), t('Ook offline')].map((x) => '<li>' + btnIcon('check') + x + '</li>').join('')}</ul>
     </section>
     ${onderwerpTegels()}
@@ -94,6 +95,7 @@ export function renderHome(): void {
     werkRij() +
     '<p class="parents-line">' + btnIcon('user') + '<span>' + t('Voor iedereen die zelf wil leren: thuis, in een club en op het werk. Je begint als gast, zonder account.') + ' <a href="#over">' + t('Over Schakel') + '</a></span></p>';
   enableConceptZoom(view);
+  wireQuestions(view);
   const planEl = $('#lamp-plan'), preview = $('#lamp-preview'), toggle = $('#lamp-switch'), switchView = $('#lamp-view');
   let plan: BoardPlan | undefined;
   function show(pressed: boolean) {
@@ -125,7 +127,7 @@ export function renderQuestions(): void {
     <a class="back" href="#start">${t('← Start')}</a>
     <h1>${t('Alle vragen')}</h1>
     <p class="lead">${t('Kies een vraag om alle lessen erbij te zien. Je kunt zelf kiezen met welke les je begint.')}</p>
-    ${startQuestions(C)}
+    ${startQuestions(C, true)}
     <div class="row"><a class="btn" href="#leren">${btnIcon('map')}${t('Alle paden')}</a></div>
   </section>`;
 }
