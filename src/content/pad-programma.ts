@@ -502,4 +502,34 @@ export const PAD_PROGRAMMA: Record<string, PadProgramma> = {
       '35-5': ['Hoe blijven je gegevens veilig als je laptop gestolen wordt of je op een vreemd netwerk zit?', 'How do your data stay safe if your laptop is stolen or you are on a strange network?'],
     },
   },
+  ruimtevaart: {
+    intro: [
+      'Boven je hoofd draaien duizenden satellieten, en er woont altijd iemand in het ruimtestation. In dit pad ontdek je hoe dat kan. Je begint met het verhaal: waar de ruimte begint, hoe mensen in twaalf jaar van een piepend balletje naar de Maan gingen en wat satellieten jou elke dag brengen. Daarna zie je hoe een raket omhoog komt, waarom een baan eigenlijk vallen is, hoe je telefoon met satellieten je plek vindt en hoe een rover helemaal zelf op Mars landt.',
+      'Thousands of satellites circle above your head, and someone always lives in the space station. In this path you discover how that is possible. You start with the story: where space begins, how people went from a beeping little ball to the Moon in twelve years and what satellites bring you every day. Then you see how a rocket gets up, why an orbit is really falling, how your phone finds your place with satellites and how a rover lands on Mars all by itself.',
+    ],
+    kun: [
+      ['Uitleggen waar de ruimte begint en waarom het om snelheid gaat en niet om hoogte.', 'Explain where space begins and why it is about speed and not height.'],
+      ['Uitleggen hoe een raket ook zonder lucht vooruit komt, en waarom hij in trappen gaat.', 'Explain how a rocket moves forward even without air, and why it goes in stages.'],
+      ['Zeggen wat er gebeurt als iets te langzaam, precies goed of te snel om de aarde gaat.', 'Say what happens when something goes around the Earth too slowly, just right or too fast.'],
+      ['Uit de looptijd van een signaal de afstand tot een satelliet uitrekenen.', 'Work out the distance to a satellite from the travel time of a signal.'],
+      ['Uitleggen waarom alles zweeft in het ruimtestation en hoe mensen er leven.', 'Explain why everything floats in the space station and how people live there.'],
+      ['De stappen van een landing op Mars op volgorde zetten en zeggen waarom de rover het zelf doet.', 'Put the steps of a landing on Mars in order and say why the rover does it by itself.'],
+    ],
+    zo: [
+      'Elke les heeft korte uitleg op drie niveaus en een proefje op het scherm: je zet een lancering op volgorde, kiest wat elk deel van een raket doet, voorspelt of iets om de aarde blijft, rekent uit hoe ver een satelliet is en zet een landing op Mars in elkaar. Je hebt geen spullen nodig.',
+      'Every lesson has a short explanation at three levels and an experiment on the screen: you put a launch in order, choose what each part of a rocket does, predict whether something stays around the Earth, work out how far away a satellite is and put a landing on Mars together. You need no parts.',
+    ],
+    voorkennis: ['Niets. Je begint bij het verhaal van waar de ruimte begint. Heb je het pad Hoe apparaten werken gedaan, dan ken je radiogolven al.', 'Nothing. You start with the story of where space begins. If you did the path How devices work, you already know radio waves.'],
+    verder: ['apparaten', 'netwerk', 'sensoren'],
+    doel: ['Je begrijpt hoe een raket de ruimte in komt, waarom een satelliet om de aarde blijft en hoe ruimtevaart jou elke dag helpt.', 'You understand how a rocket gets into space, why a satellite stays around the Earth and how space travel helps you every day.'],
+    kort: ['Je begint met waar de ruimte begint, de race naar de Maan en wat satellieten jou brengen. Daarna zie je hoe een raket omhoog komt, waarom een baan vallen is, hoe je telefoon met satellieten je plek vindt, hoe mensen in het ruimtestation leven en hoe een rover zelf op Mars landt.', 'You start with where space begins, the race to the Moon and what satellites bring you. Then you see how a rocket gets up, why an orbit is falling, how your phone finds your place with satellites, how people live in the space station and how a rover lands on Mars by itself.'],
+    reis: [
+      { titel: ['Je weet waar de ruimte begint en hoe vaak je zelf een satelliet gebruikt', 'You know where space begins and how often you use a satellite yourself'], hoofdstuk: '37', les: 'verhaal-ruimtevaart-nut' },
+      { titel: ['Je rekent uit hoe ver een satelliet is en zet een landing op Mars op volgorde', 'You work out how far away a satellite is and put a landing on Mars in order'], hoofdstuk: '38', les: 'ruimte-landen-op-mars' },
+    ],
+    vragen: {
+      '37': ['Waarom is de ruimte zo dichtbij en toch zo moeilijk te bereiken?', 'Why is space so close by and yet so hard to reach?'],
+      '38': ['Hoe komt iets de ruimte in, blijft het daar, en hoe praten we ermee?', 'How does something get into space, stay there, and how do we talk to it?'],
+    },
+  },
 };

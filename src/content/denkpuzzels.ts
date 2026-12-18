@@ -596,4 +596,13 @@ export const DENKPUZZELS: Record<string, Denkpuzzel> = {
     hints: [['Voor de eerste letter zijn er 26 keuzes, en bij elk daarvan weer 26 voor de tweede.', 'For the first letter there are 26 choices, and for each of those another 26 for the second.'], ['26 × 26 × 26.', '26 × 26 × 26.']],
     uitwerking: ['26 × 26 × 26 = 17576. Een computer probeert dat in een flits. Daarom tel je bij een moderne sleutel in bits: AES met 128 bits heeft 2 tot de macht 128 sleutels, een getal van 39 cijfers.', '26 × 26 × 26 = 17576. A computer tries that in a flash. That is why a modern key is counted in bits: AES with 128 bits has 2 to the power 128 keys, a number with 39 digits.'],
   },
+
+  /* ---------- Ruimtevaart ---------- */
+  'ruimtevaart/38': {
+    titel: ['Een bericht naar Mars', 'A message to Mars'],
+    vraag: ['Mars staat 225 miljoen kilometer van de aarde. Een radiobericht gaat met 300.000 kilometer per seconde. Hoeveel seconden is het bericht onderweg?', 'Mars is 225 million kilometres from the Earth. A radio message travels at 300,000 kilometres per second. How many seconds is the message on its way?'],
+    antwoord: 750, eenheid: ['seconden', 'seconds'],
+    hints: [['Deel de afstand door de snelheid.', 'Divide the distance by the speed.'], ['225000000 gedeeld door 300000.', '225000000 divided by 300000.']],
+    uitwerking: ['225000000 gedeeld door 300000 is 750 seconden, ruim 12 minuten. Een vraag en een antwoord duren samen dus 25 minuten. Daarom moet een rover op Mars veel zelf beslissen.', '225000000 divided by 300000 is 750 seconds, over 12 minutes. A question and an answer together take 25 minutes. That is why a rover on Mars has to decide a lot by itself.'],
+  },
 };

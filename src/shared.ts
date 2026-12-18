@@ -121,6 +121,8 @@ const ICONS: Record<string, string> = {
   tools: '<rect x="6" y="8" width="22" height="22" rx="2"/><rect x="11" y="13" width="8" height="8"/><path d="M22 34l12-12M30 18l6-6 2 2-6 6"/>',
   /* Een brein: twee helften met kronkels, voor Hoe AI werkt. */
   brain: '<path d="M20 8c-3-3-9-2-10 3-4 1-5 6-3 9-2 3-1 8 3 9 1 4 6 5 10 2V8zM20 8c3-3 9-2 10 3 4 1 5 6 3 9 2 3 1 8-3 9-1 4-6 5-10 2"/><path d="M13 16c2 0 4 1 4 3M27 16c-2 0-4 1-4 3M14 25c2-1 4 0 5 1M26 25c-2-1-4 0-5 1"/>',
+  /* Een raket met twee vinnen en een vlammetje, voor Ruimtevaart. */
+  rocket: '<path d="M20 4c5 4 7 10 7 17v7H13v-7c0-7 2-13 7-17zM13 22l-5 6v4l5-2M27 22l5 6v4l-5-2M17 32c0 2 1 4 3 5 2-1 3-3 3-5"/><circle cx="20" cy="16" r="3"/>',
   /* Een luidspreker met twee geluidsgolven, voor Hoe apparaten werken. */
   sound: '<path d="M6 15h6l8-7v24l-8-7H6zM26 14a8 8 0 0 1 0 12M30 9a15 15 0 0 1 0 22"/>',
   plant: '<path d="M20 35V19M20 24c-6 0-10-4-10-10 6 0 10 4 10 10zM20 19c0-6 4-10 10-10 0 6-4 10-10 10zM12 35h16"/>',

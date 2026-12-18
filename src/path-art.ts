@@ -97,6 +97,15 @@ const ART: Record<PathKey, string> = {
     '<circle cx="60" cy="60" r="18" fill="#c9ccd1"/><circle cx="60" cy="60" r="6" fill="#4a5a6e"/>' + [0, 60, 120, 180, 240, 300].map((d) => '<path d="M60 44v5" stroke="#4a5a6e" stroke-width="2" transform="rotate(' + d + ' 60 60)"/>').join('') +
     '<circle cx="132" cy="36" r="10" fill="none" stroke="#e8a10c" stroke-width="5"/><path d="M142 36h40M170 36v9M178 36v7" stroke="#e8a10c" stroke-width="5" stroke-linecap="round"/>' +
     '<g font-family="monospace" font-size="13" font-weight="700"><text x="118" y="72" fill="#2b3640">HALLO</text><text x="118" y="92" fill="#4a5a6e">KDOOR</text></g>' + leds([186], 100, ['#2fb457']),
+  /* Een raket die opstijgt boven de bolle aarde, met een satelliet in een baan en de Maan. */
+  ruimtevaart:
+    '<rect x="8" y="8" width="184" height="104" rx="10" fill="#1d2140"/>' + [[24, 22], [60, 14], [150, 20], [176, 46], [36, 58], [112, 12]].map(([x, y]) => '<circle cx="' + x + '" cy="' + y + '" r="1.6" fill="#fff6d0"/>').join('') +
+    '<circle cx="168" cy="26" r="11" fill="#e9e6d8"/><circle cx="164" cy="23" r="2.5" fill="#cfcabb"/><circle cx="171" cy="30" r="2" fill="#cfcabb"/>' +
+    '<path d="M8 100q92-34 184 0v2a10 10 0 0 1-10 10H18a10 10 0 0 1-10-10z" fill="#2f7fc1"/><path d="M40 98q18-10 34-6t28 2v14H40z" fill="#2fb457"/>' +
+    '<ellipse cx="100" cy="72" rx="78" ry="22" fill="none" stroke="#7fb8ef" stroke-width="1.5" stroke-dasharray="4 4"/>' +
+    '<g transform="rotate(-20 150 62)"><rect x="142" y="56" width="16" height="12" rx="2" fill="#c9ccd1"/><rect x="124" y="58" width="16" height="8" fill="#e8a10c"/><rect x="160" y="58" width="16" height="8" fill="#e8a10c"/></g>' +
+    '<path d="M72 30c7 6 10 16 10 28v14H62V58c0-12 3-22 10-28z" fill="#f2f2f2"/><circle cx="72" cy="50" r="4" fill="#7fb8ef"/>' +
+    '<path d="M62 62l-8 12v6l8-4zM82 62l8 12v6l-8-4z" fill="#c4501b"/><path d="M65 72q7 22 14 0z" fill="#ffc23a"/><path d="M68 72q4 12 8 0z" fill="#fff6d0"/>',
 };
 
 /** Het plaatje van een pad, als losse SVG. Het is versiering: de naam van het pad staat er altijd naast. */
