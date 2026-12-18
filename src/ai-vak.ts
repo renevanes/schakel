@@ -4,6 +4,9 @@
  */
 import { QUANT_WEIGHTS, loraOk, loraParams, loraShare, modelGB, quantOk, quantize, MAILS, confusion, evalOk, ATT_K, ATT_Q, ATT_WORDS, LINE_IMG, LOSS_GOAL, LOSS_START, MATRIX_START, MATRIX_W, TINY_GOAL, TINY_RATE, VALLEY_START, attOk, attend, convolve, kernelOk, tinyPass, tinyStep, type Tiny, crossEntropy, descend, lossOk, matVec, matrixOk, relu, scoreSlopes, softmax, valleyLoss, valleyOk, valleySlope } from './ai-vak-core';
 import { icon } from './icons';
+import { keuzeRondes, orderWidget } from './kijk-widgets';
+import { GEHEUGEN_KEUZES, GEHEUGEN_RONDES, INZET_KEUZES, INZET_RONDES, SCHAAL_KEUZES, SCHAAL_RONDES, UITROL_START, UITROL_STAPPEN } from './content/ai-schaal-lessen';
+import { euroPerMiljoen, kaartUren, kaartenNodig, kvGB, schaalTokens, trainGB } from './ai-vak-core';
 import { lang, t } from './i18n';
 import type { Widget } from './pc';
 import './ai-vak.css';
@@ -25,7 +28,52 @@ function valleySvg(w: number): string {
     '<circle cx="' + X(cw).toFixed(1) + '" cy="' + Y(cw).toFixed(1) + '" r="6" class="ball"/></svg>';
 }
 
+
+/* ---------- Grote modellen trainen en bewaken (keuze Rene, 18 dec 2026) ---------- */
+const schaalGoed = (i: number): number => { const r = SCHAAL_RONDES[i]; return r.soort === 'tokens' ? schaalTokens(r.n) : r.soort === 'uren' ? kaartUren(r.n, r.d) : kaartUren(r.n, r.d) / r.kaarten; };
+const schaalVraag = (i: number): string => {
+  const r = SCHAAL_RONDES[i];
+  if (r.soort === 'tokens') return t('Een model met ') + r.n + t(' miljard gewichten. Hoeveel miljard woordstukjes moet het lezen?');
+  if (r.soort === 'uren') return r.n + t(' miljard gewichten, ') + r.d + t(' miljard woordstukjes. Hoeveel kaarturen?');
+  return r.n + t(' miljard gewichten, ') + r.d + t(' miljard woordstukjes, op ') + r.kaarten + t(' kaarten. Hoeveel uur duurt het?');
+};
+const schaalUitleg = (i: number): string => {
+  const r = SCHAAL_RONDES[i];
+  if (r.soort === 'tokens') return t('Goed: ') + '20 × ' + r.n + ' = ' + schaalTokens(r.n) + t(' miljard woordstukjes.');
+  if (r.soort === 'uren') return t('Goed: ') + '6 × ' + r.n + ' × ' + r.d + t(' miljard miljard ÷ 10¹⁸ = ') + kaartUren(r.n, r.d) + t(' kaarturen.');
+  return t('Goed: ') + kaartUren(r.n, r.d) + t(' kaarturen ÷ ') + r.kaarten + t(' kaarten = ') + schaalGoed(i) + t(' uur.');
+};
+const geheugenGoed = (i: number): number => { const r = GEHEUGEN_RONDES[i]; return r.vraag === 'gb' ? trainGB(r.n) : kaartenNodig(r.n); };
+const inzetGoed = (i: number): number => {
+  const r = INZET_RONDES[i];
+  return r.soort === 'sec' ? r.tokens / r.perSec : r.soort === 'samen' ? r.gebruikers * r.perSec : r.soort === 'euro' ? euroPerMiljoen(r.uur, r.perSec) : kvGB(r.tokens, r.mbPerToken);
+};
+const inzetVraag = (i: number): string => {
+  const r = INZET_RONDES[i];
+  if (r.soort === 'sec') return t('Een antwoord van ') + r.tokens + t(' woordstukjes, ') + r.perSec + t(' per seconde. Hoeveel seconden?');
+  if (r.soort === 'samen') return r.gebruikers + t(' gebruikers tegelijk, elk ') + r.perSec + t(' woordstukjes per seconde. Hoeveel samen per seconde?');
+  if (r.soort === 'euro') return t('Een kaart kost € ') + num(r.uur) + t(' per uur en maakt ') + r.perSec + t(' woordstukjes per seconde. Hoeveel euro per miljoen?');
+  return t('Een gesprek van ') + r.tokens + t(' woordstukjes, ') + num(r.mbPerToken, 1) + t(' megabyte per woordstukje. Hoeveel gigabyte?');
+};
+const inzetUitleg = (i: number): string => {
+  const r = INZET_RONDES[i];
+  if (r.soort === 'sec') return t('Goed: ') + r.tokens + ' ÷ ' + r.perSec + ' = ' + inzetGoed(i) + t(' seconden.');
+  if (r.soort === 'samen') return t('Goed: ') + r.gebruikers + ' × ' + r.perSec + ' = ' + inzetGoed(i) + t(' woordstukjes per seconde.');
+  if (r.soort === 'euro') return t('Goed: ') + r.perSec + t(' × 3600 = 3,6 miljoen per uur, dus € ') + num(inzetGoed(i)) + t(' per miljoen.');
+  return t('Goed: ') + r.tokens + ' × ' + num(r.mbPerToken, 1) + ' = 2000 ' + t('megabyte, dat is ') + inzetGoed(i) + ' GB.';
+};
+export const SCHAAL_WIDGETS: Record<string, Widget> = {
+  schaalRekenwerk: keuzeRondes(SCHAAL_RONDES.length, schaalVraag, schaalGoed, SCHAAL_KEUZES, (v) => num(v, 0), t('Tip: 20 woordstukjes per gewicht, en 6 × gewichten × woordstukjes ÷ 10¹⁸ voor de kaarturen.'), schaalUitleg, t('Zo rekenen makers vooraf uit wat een training kost.')),
+  schaalGeheugen: keuzeRondes(GEHEUGEN_RONDES.length, (i) => GEHEUGEN_RONDES[i].n + (GEHEUGEN_RONDES[i].vraag === 'gb' ? t(' miljard gewichten. Hoeveel gigabyte bij het trainen?') : t(' miljard gewichten. Hoeveel kaarten van 80 GB minstens?')), geheugenGoed, GEHEUGEN_KEUZES, (v) => num(v, 0),
+    t('Tip: 16 bytes per gewicht, en deel door 80 gigabyte per kaart. Rond kaarten naar boven af.'),
+    (i) => t('Goed: ') + GEHEUGEN_RONDES[i].n + ' × 16 = ' + trainGB(GEHEUGEN_RONDES[i].n) + ' GB' + (GEHEUGEN_RONDES[i].vraag === 'gb' ? '.' : ', ÷ 80 = ' + num(trainGB(GEHEUGEN_RONDES[i].n) / 80, 1) + t(', dus ') + geheugenGoed(i) + t(' kaarten.')),
+    t('Daarom knippen makers een groot model in stukken over veel kaarten.')),
+  schaalInzetten: keuzeRondes(INZET_RONDES.length, inzetVraag, inzetGoed, INZET_KEUZES, (v) => num(v, 0), t('Tip: delen voor tijd, keer voor samen, en reken per uur voor geld.'), inzetUitleg, t('Zo rekent een aanbieder uit hoeveel servers en geld hij nodig heeft.')),
+  schaalUitrol: orderWidget(UITROL_STAPPEN, UITROL_START, () => t('Goed: eerst meten, dan klein proberen, vergelijken, voor iedereen aan en blijven meten.')),
+};
+
 export const AI_VAK_WIDGETS: Record<string, Widget> = {
+  ...SCHAAL_WIDGETS,
   laagtabel: {
     html: () => range('x0', t('Ingang 1:'), -3, 3, MATRIX_START[0]) + range('x1', t('Ingang 2:'), -3, 3, MATRIX_START[1]) + range('x2', t('Ingang 3:'), -3, 3, MATRIX_START[2]) +
       '<ol class="ai-calc" data-calc></ol><p class="pc-big" data-out role="status"></p>',

@@ -8,6 +8,7 @@ import { OPSLAG_VAKTERMEN_EN } from './vaktermen/beveiliging-opslag';
 import { VERDEDIGEN_VAKTERMEN_EN } from './vaktermen/beveiliging-verdedigen';
 import { DRAADLOOS_VAKTERMEN_EN } from './vaktermen/draadloos';
 import { ENERGIE_VAK_VAKTERMEN_EN } from './vaktermen/energie-vak';
+import { AI_SCHAAL_VAKTERMEN_EN } from './vaktermen/ai-schaal';
 import { AI_DIEP_VAKTERMEN_EN } from './vaktermen/ai-diep';
 
 export const vaktermenEn: Record<string, VaktermText> = {
@@ -19,6 +20,7 @@ export const vaktermenEn: Record<string, VaktermText> = {
   ...VERDEDIGEN_VAKTERMEN_EN,
   ...DRAADLOOS_VAKTERMEN_EN,
   ...ENERGIE_VAK_VAKTERMEN_EN,
+  ...AI_SCHAAL_VAKTERMEN_EN,
   ...AI_DIEP_VAKTERMEN_EN,
   /* ---------- Units ---------- */
   ampere: ['Ampere (A, mA)', 'unit of current', 'How much current flows. A milliamp (mA) is a thousandth of an ampere.', 'An LED shines well on 5 to 15 mA, a 74HC output delivers about 20 mA, a phone charger 2 A. A microamp (µA) is a millionth of an ampere.'],

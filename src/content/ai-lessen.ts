@@ -11,6 +11,7 @@ import { CHATBOT_GEGEVENS_LES } from './ai-chatbot-gegevens';
 import { KETEN_CHATBOT_LES } from './keten-lessen';
 import { AI_STAP_LESSONS } from './ai-stap-lessen';
 import { AI_VAK_LESSONS } from './ai-vak-lessen';
+import { AI_SCHAAL_LESSONS } from './ai-schaal-lessen';
 import { AI_DIEP_LEREN } from './ai-diep/leren-beter';
 import { AI_VERDIEPING } from './ai-verdieping';
 import { AI_MENS_TOEZICHT } from './ai-mens-toezicht';
@@ -624,6 +625,7 @@ const TECH = [
   'ai-leren-met-beloning', 'ai-plaatjes-maken-uit-ruis',
   'ai-vak-rekenen-met-rijen-en-tabellen', 'ai-vak-helling-en-leren', 'ai-vak-kansen-en-verlies',
   'ai-vak-terugrekenen-door-lagen', 'ai-vak-filters-uitgerekend', 'ai-vak-aandacht-uitgerekend', 'ai-vak-evalueren', 'ai-vak-finetunen', 'ai-vak-zuinig-rekenen',
+  'ai-vak-schaal-rekenwerk', 'ai-vak-schaal-verdelen', 'ai-vak-schaal-inzetten', 'ai-vak-schaal-bewaken',
   /* Deep dive (keuze Rene, 18 dec 2026): delen 6 tot en met 10. */
   ...AI_DIEP_LEREN.map((l) => l.slug),
 ];
@@ -639,7 +641,7 @@ const MAIN = [
 ];
 /* Teksten per niveau uit ai-niveaus.ts; wat hier al staat, wint. */
 for (const l of AI_CONTENT) for (const [i, lv] of Object.entries(AI_NIVEAUS[l.slug] ?? {})) { const c = l.cards[+i]; if (c) c.levels = { ...lv, ...c.levels }; }
-const ALL = [...AI_VERHAAL_LESSONS, ...AI_CONTENT, ...AI_STAP_LESSONS, ...AI_OMJEHEEN_LESSONS, CHATBOT_GEGEVENS_LES, KETEN_CHATBOT_LES, ...AI_VAK_LESSONS, ...AI_DIEP_LEREN, AI_MENS_TOEZICHT];
+const ALL = [...AI_VERHAAL_LESSONS, ...AI_CONTENT, ...AI_STAP_LESSONS, ...AI_OMJEHEEN_LESSONS, CHATBOT_GEGEVENS_LES, KETEN_CHATBOT_LES, ...AI_VAK_LESSONS, ...AI_SCHAAL_LESSONS, ...AI_DIEP_LEREN, AI_MENS_TOEZICHT];
 /* Extra uitlegkaarten (keuze Rene, 14 dec 2026): achter de kaarten die er al waren. */
 for (const l of ALL) l.cards.push(...(AI_VERDIEPING[l.slug] ?? []));
 const get = (slugs: string[]): PcLesson[] => slugs.map((slug) => ALL.find((l) => l.slug === slug)!);
@@ -664,6 +666,7 @@ export const AI_TECH_PARTS: typeof AI_PARTS = [
   { title: ['Grote modellen, andere toepassingen', 'Large models, other applications'], sub: ['Rekenen met woorden, aandacht, blokken, modelgrootte, beloning en beeld', 'Calculating with words, attention, blocks, model size, reward and images'], first: 'ai-rekenen-met-woorden' },
   { title: ['De wiskunde onder AI', 'The maths under AI'], sub: ['Op Technisch niveau: rijen en tabellen, hellingen, kansen en verlies, terugrekenen, filters en aandacht', 'At Technical level: rows and tables, slopes, probabilities and loss, backpropagation, filters and attention'], first: 'ai-vak-rekenen-met-rijen-en-tabellen' },
   { title: ['Modellen meten en bijschaven', 'Measuring and fine-tuning models'], sub: ['Op Technisch niveau: een model eerlijk meten, bijschaven en zuinig rekenen', 'At Technical level: measuring a model fairly, fine-tuning it and computing frugally'], first: 'ai-vak-evalueren', nr: 4 },
+  { title: ['Grote modellen trainen en bewaken', 'Training and watching large models'], sub: ['Op Technisch niveau: rekenwerk en stroom, verdelen over kaarten, inzetten voor veel gebruikers en bewaken na de uitrol', 'At Technical level: compute and power, splitting over cards, serving many users and watching after the rollout'], first: 'ai-vak-schaal-rekenwerk', nr: 5 },
   /* Deep dive (keuze Rene, 18 dec 2026). Nummer 5 is Grote modellen trainen en bewaken. */
   { title: ['Leren beter laten gaan', 'Making learning work better'], sub: ['Op Technisch niveau: slimmer bergaf, kleine porties, overleren tegengaan, goed beginnen en het leertempo plannen', 'At Technical level: smarter downhill, small portions, preventing overfitting, starting well and planning the learning rate'], first: 'ai-vak-slimmer-bergaf', nr: 6 },
 ];

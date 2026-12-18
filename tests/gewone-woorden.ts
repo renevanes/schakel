@@ -6,6 +6,8 @@
 
 /** Gewone woorden: gewoon Nederlands of Engels, of een samenstelling van woorden die al uitgelegd zijn. Kleine letters. */
 export const GEWOON: string[] = [
+  /* Grote modellen trainen en bewaken (18 dec 2026). */
+  'adjusted', 'assertively', 'autoscaling', 'backpropagating', 'batchen', 'bijschakelen', 'checkpointing', 'consultation', 'contextlengte', 'contextlengtes', 'dashboard', 'deaf', 'decode', 'doof', 'indelen', 'interrupted', 'kanarie', 'klaarstaat', 'meenamen', 'metrics', 'metrieken', 'mijnwerkers', 'miners', 'piekrekenkracht', 'prefill', 'refusal', 'refusals', 'regelmatige', 'release', 'rollback', 'stapelgrootte', 'stelliger', 'stroomaansluiting', 'stroomomzetting', 'systeeminstructie', 'trainingstijd', 'utilisation', 'veiligheidsfilter', 'verwerk', 'waterdicht', 'weigeringen', 'weigerpercentage', 'drift', 'geheugensnelheid',
   /* Hoe AI werkt, deep dive deel 6: Leren beter laten gaan (18 dec 2026). */
   'Augmentatie', 'Jacobians', 'Rapporteer', 'Warm-up-stable-decay', 'adjusted', 'batchhelling', 'berust', 'centred', 'conditiegetal', 'daling', 'deduplicated', 'early', 'eindfout', 'essential', 'gangbaar', 'gecentreerde', 'gedempte', 'geduld', 'gelijkmatige', 'geluk', 'geschat', 'goot', 'goten', 'gradients', 'grid', 'groottes', 'gutter', 'gutters', 'halving', 'herschreven', 'initialised', 'initialiseert', 'instabiliteit', 'instability', 'insurance', 'interpolates', 'interpoleert', 'isometrie', 'isometry', 'jacobianen', 'kloof', 'kwantiseert', 'luck', 'meedaalt', 'minima', 'monitored', 'noisier', 'noodzakelijk', 'ontdubbelt', 'optimal', 'optimale', 'orthogonale', 'overfit', 'overly', 'overschieten', 'parametrisation', 'parametrisering', 'prior', 'proefruns', 'quantises', 'ramp-up', 'referee', 'relatively', 'rumoeriger', 'schaling', 'scheidsrechter', 'singular', 'singuliere', 'symmetrie', 'symmetry', 'terugvertaald', 'trainingen', 'tussenpunt', 'uitdovende', 'uitgestelde', 'unbiased', 'validatiefout', 'velocity', 'verspil', 'verzekering', 'voorkennis', 'zaadjes', 'zoekwerk', 'βᵗ', 'λw', 'λw²', 'σ²',
   /* Jezelf beschermen (plan verdieping, 18 dec 2026). */
@@ -226,6 +228,8 @@ export const GEWOON: string[] = [
  * Die leggen niets uit en hoeven dus geen begrip te zijn.
  */
 export const NAMEN: string[] = [
+  /* Grote modellen trainen en bewaken. */
+  'NVLink',
   /* Hoe AI werkt, deep dive (18 dec 2026): onderzoekers en methoden. */
   'Adafactor', 'Bengio', 'Bergstra', 'Lion', 'Muon',
   /* Pad Ruimtevaart (18 dec 2026): namen van mensen, plaatsen, landen, raketten en rovers. */
