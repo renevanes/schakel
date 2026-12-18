@@ -97,4 +97,59 @@ export const BEV_KERNPUNTEN: Record<string, Point[]> = {
     ['AES en vingerafdrukken blijven staan; een langere sleutel is genoeg.', 'AES and fingerprints stay standing; a longer key is enough.'],
     ['Nieuwe sleutelparen zoals ML-KEM worden nu al samen met de oude gebruikt.', 'New key pairs such as ML-KEM are already used now together with the old ones.'],
   ],
+  'bev-de-man-in-het-midden': [
+    ['Wie een sleutel afspreekt zonder te controleren met wie, kan een man in het midden treffen.', 'Whoever agrees a key without checking with whom can meet a man in the middle.'],
+    ['Een certificaat bewijst dat de openbare sleutel echt van de website is.', 'A certificate proves the public key really belongs to the website.'],
+    ['Het slotje zegt dat het gesprek versleuteld en de naam gecontroleerd is, niet dat de site eerlijk is.', 'The padlock says the conversation is encrypted and the name checked, not that the site is honest.'],
+  ],
+  'bev-een-certificaat-van-binnen': [
+    ['Een certificaat volgens X.509 bevat namen, een geldigheid, een openbare sleutel, een uitgever en een handtekening.', 'An X.509 certificate contains names, a validity period, a public key, an issuer and a signature.'],
+    ['Je browser kijkt of de naam in het veld SAN staat; een sterretje geldt voor één niveau.', 'Your browser checks whether the name is in the SAN field; a star covers one level.'],
+    ['Een certificaat voor een website mag sinds maart 2026 hooguit 200 dagen geldig zijn.', 'Since March 2026 a website certificate may be valid for at most 200 days.'],
+  ],
+  'bev-de-keten-van-vertrouwen': [
+    ['Je browser vertrouwt een korte lijst met wortelcertificaten van uitgevers (CA’s).', 'Your browser trusts a short list of root certificates from issuers (CAs).'],
+    ['Een wortel ondertekent een tussencertificaat, en dat ondertekent de website.', 'A root signs an intermediate certificate, and that signs the website.'],
+    ['Klopt één schakel niet, dan vertrouwt je browser de hele keten niet.', 'If one link is wrong, your browser does not trust the whole chain.'],
+  ],
+  'bev-een-certificaat-krijgen': [
+    ['Een website maakt zelf een sleutelpaar en stuurt alleen de openbare sleutel in een aanvraag (CSR).', 'A website makes its own key pair and sends only the public key in a request (CSR).'],
+    ['De uitgever laat je bewijzen dat de naam van jou is, met een bestand op de site of een regel in de DNS.', 'The issuer has you prove the name is yours, with a file on the site or a record in DNS.'],
+    ['Met ACME vraagt en vernieuwt een server zijn certificaat vanzelf, gratis bij Let’s Encrypt.', 'With ACME a server requests and renews its certificate by itself, free at Let’s Encrypt.'],
+  ],
+  'bev-als-een-certificaat-misgaat': [
+    ['Lekt een geheime sleutel, dan moet het certificaat ingetrokken worden voordat het verloopt.', 'If a secret key leaks, the certificate must be revoked before it expires.'],
+    ['Nagaan bij de uitgever (OCSP) was traag en lekte wat je bezocht; korte geldigheid vervangt het.', 'Checking with the issuer (OCSP) was slow and leaked what you visited; short validity replaces it.'],
+    ['Bij DigiNotar maakte een inbreker in 2011 honderden nepcertificaten; het bedrijf werd uit alle browsers gezet.', 'At DigiNotar an intruder made hundreds of fake certificates in 2011; the company was removed from every browser.'],
+  ],
+  'bev-iedereen-kijkt-mee': [
+    ['Elk certificaat moet in openbare logboeken staan, anders weigert je browser het.', 'Every certificate must be in public logs, or your browser refuses it.'],
+    ['Een boom van vingerafdrukken zorgt dat een logboek niets ongemerkt kan weghalen.', 'A tree of fingerprints makes sure a log cannot remove anything unnoticed.'],
+    ['Een eigenaar ziet zo meteen als iemand anders een certificaat voor zijn naam krijgt.', 'That way an owner sees at once when someone else gets a certificate for their name.'],
+  ],
+  'bev-van-ssl-naar-tls': [
+    ['SSL kwam in 1995 van Netscape; vanaf 1999 heet de opvolger TLS.', 'SSL came from Netscape in 1995; from 1999 the successor is called TLS.'],
+    ['Na aanvallen als POODLE en Heartbleed werden zwakke onderdelen en versies uitgezet.', 'After attacks such as POODLE and Heartbleed weak parts and versions were switched off.'],
+    ['TLS 1.3 uit 2018 is de versie van nu; SSL bestaat alleen nog als naam.', 'TLS 1.3 from 2018 is the current version; SSL only lives on as a name.'],
+  ],
+  'bev-de-handdruk-stap-voor-stap': [
+    ['De browser stuurt in zijn eerste bericht al een sleuteldeel mee.', 'The browser already sends a key share in its first message.'],
+    ['De website stuurt zijn sleuteldeel, zijn certificaat, een handtekening over de handdruk en een controlegetal.', 'The website sends its key share, its certificate, a signature over the handshake and a check value.'],
+    ['Na één keer heen en terug is alles versleuteld, zelfs het certificaat.', 'After one round trip everything is encrypted, even the certificate.'],
+  ],
+  'bev-elke-keer-een-nieuwe-sleutel': [
+    ['Met voorwaartse geheimhouding opent een gestolen vaste sleutel geen oude gesprekken.', 'With forward secrecy a stolen fixed key opens no old conversations.'],
+    ['Daarvoor maak je per gesprek een nieuw sleutelpaar en gooi je het daarna weg.', 'For that you make a new key pair per conversation and throw it away afterwards.'],
+    ['TLS 1.3 heeft nog maar vijf cipher suites en geen RSA-sleutelafspraak meer.', 'TLS 1.3 has only five cipher suites and no RSA key exchange any more.'],
+  ],
+  'bev-certificaten-buiten-de-browser': [
+    ['Apps en updates zijn ondertekend, zodat niemand onderweg iets kan toevoegen.', 'Apps and updates are signed, so nobody can add anything on the way.'],
+    ['E-mail kan ondertekend en versleuteld worden met S/MIME of met PGP.', 'Email can be signed and encrypted with S/MIME or with PGP.'],
+    ['De chip in je paspoort bevat gegevens die de overheid heeft ondertekend.', 'The chip in your passport holds data the government has signed.'],
+  ],
+  'bev-je-eigen-certificaat-thuis': [
+    ['Een zelf ondertekend certificaat versleutelt wel, maar niemand heeft het gecontroleerd.', 'A self-signed certificate does encrypt, but nobody has checked it.'],
+    ['Voor namen en adressen die alleen thuis bestaan geeft een openbare uitgever geen certificaat.', 'A public issuer gives no certificate for names and addresses that only exist at home.'],
+    ['Met een eigen uitgever op je eigen apparaten verdwijnt de waarschuwing, alleen bij jou.', 'With your own issuer on your own devices the warning disappears, only for you.'],
+  ],
 };

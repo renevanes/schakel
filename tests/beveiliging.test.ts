@@ -1,6 +1,6 @@
 import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
-import { BEV_CHAPTER_ID, BEV_LESSONS, BEV_PARTS, CRIB, FEISTEL, KLADBLOK, SLEUTELWOORD, TOEVAL_RONDES, LAWINE_BEGIN, RASTER , KLOK_SOMMEN, KLOK_KEUZES, RSA_KLEIN, RSA_KEUZES, STEMPEL, LENGTE_RONDES, LENGTE_KEUZES, HYBRIDE_STAPPEN, HYBRIDE_START, QUANTUM_RIJEN } from '../src/content/beveiliging/pad';
+import { BEV_CHAPTER_ID, BEV_LESSONS, BEV_PARTS, CRIB, FEISTEL, KLADBLOK, SLEUTELWOORD, TOEVAL_RONDES, LAWINE_BEGIN, RASTER , KLOK_SOMMEN, KLOK_KEUZES, RSA_KLEIN, RSA_KEUZES, STEMPEL, LENGTE_RONDES, LENGTE_KEUZES, HYBRIDE_STAPPEN, HYBRIDE_START, QUANTUM_RIJEN , ACME_STAPPEN, ACME_START, TLS_VERSIES, TLS_START, HANDDRUK_STAPPEN, HANDDRUK_START, MIDDEN_RIJEN, CERT_BEWERINGEN, KETENS, INTREK_RIJEN, CT_RIJEN, VOORWAARTS_RIJEN, THUIS_RIJEN, WAARBIJ_RONDES, WAARBIJ_KEUZES } from '../src/content/beveiliging/pad';
 import { PAD_VERHAAL_IDS } from '../src/content/pad-verhaal';
 import { PATHS } from '../src/paths';
 import { HART, bitsVerschil, blokken, cbc, cribPlekken, ecb, feistel, feistelTerug, klein, rijGoed, schuifRij, sleutelVoor, slechtToeval, toevalsRij, vigenere, xorTekst , verjaardagKans, machtMod, omgekeerde, stempel } from '../src/beveiliging-core';
@@ -90,5 +90,21 @@ describe('Beveiliging, deel Vingerafdrukken en sleutelparen', () => {
     expect([...HYBRIDE_START].sort()).toEqual(HYBRIDE_STAPPEN.map((_, i) => i));
     expect(HYBRIDE_START.some((v, i) => v !== i)).toBe(true);
     expect(QUANTUM_RIJEN.some((r) => r.yes) && QUANTUM_RIJEN.some((r) => !r.yes)).toBe(true);
+  });
+});
+
+describe('Beveiliging, deel Certificaten en het slotje', () => {
+  it('husselt de volgordeproefjes echt', () => {
+    for (const [stappen, start] of [[ACME_STAPPEN, ACME_START], [TLS_VERSIES, TLS_START], [HANDDRUK_STAPPEN, HANDDRUK_START]] as const) {
+      expect([...start].sort()).toEqual(stappen.map((_, i) => i));
+      expect(start.some((v, i) => v !== i)).toBe(true);
+    }
+  });
+  it('heeft bij elk keuzeproefje goede en foute rijen', () => {
+    for (const rijen of [MIDDEN_RIJEN, CERT_BEWERINGEN, KETENS, INTREK_RIJEN, CT_RIJEN, VOORWAARTS_RIJEN, THUIS_RIJEN]) {
+      expect(rijen.some((r) => r.yes) && rijen.some((r) => !r.yes)).toBe(true);
+    }
+    for (const r of WAARBIJ_RONDES) expect(WAARBIJ_KEUZES[r.goed]).toBeTruthy();
+    expect(new Set(WAARBIJ_RONDES.map((r) => r.goed)).size).toBe(WAARBIJ_KEUZES.length);
   });
 });
