@@ -1,5 +1,15 @@
 [
   {
+    "version": "0.339",
+    "date": "2026-12-18",
+    "changes": [
+      "In Programmeren staan Hoe software werkt en AI laat programmeren nu bij de extra routes, niet meer als hoofdstuk 8 en 9.",
+      "In Netwerk en veiligheid en Hoe apparaten werken staan de hoofdstukken op Technisch niveau nu bij de extra routes, zodat de voortgang alleen de hoofdroute telt.",
+      "Het tweede hoofdstuk van Netwerk en veiligheid heet nu Bits, pakketjes en adressen, zodat het niet meer op het eerste lijkt.",
+      "Bovenaan Lessen staat nu dat je kunt kiezen uit een route of een pad."
+    ]
+  },
+  {
     "version": "0.338",
     "date": "2026-12-18",
     "changes": [
