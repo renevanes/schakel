@@ -1,4 +1,0 @@
-Beveiliging heeft een tweede deel, Vingerafdrukken en sleutelparen: acht lessen over goede vingerafdrukken, wachtwoorden bewaren, stempels met een sleutel, rekenen op een klok, zelf een RSA-sleutelpaar maken, sleutels op een kromme, sleutelpaar en AES samen, en quantumcomputers.
-Bij elke les een proefje op het scherm, zoals de verjaardagsparadox, knoeien met een betaling en je eigen kleine RSA.
-De begrippenlijst heeft 23 nieuwe begrippen, zoals SHA-256, zout, HMAC, elliptische kromme en ML-KEM.
-Een nieuwe denkpuzzel bij Vingerafdrukken en sleutelparen.
