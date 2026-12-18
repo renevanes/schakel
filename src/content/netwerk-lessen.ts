@@ -1,5 +1,5 @@
 /**
- * Netwerk en veiligheid: hoe computers met elkaar praten, en hoe je dat veilig houdt.
+ * Netwerk en internet: hoe computers met elkaar praten. De veiligheidslessen staan hier ook, maar horen in het pad Beveiliging (VEILIG_SLUGS).
  * Zes kijklessen met uitleg, een proefje op het scherm en vragen; de bouwles staat in nl-lessen-2.ts (hoofdstuk NET_CHAPTER_ID).
  * Teksten staan als [Nederlands, Engels], net als in pc-lessen.ts.
  */
@@ -16,22 +16,31 @@ import { KETEN_VERSTUUR_LES } from './keten-lessen';
 import { multi } from './kijk-vragen';
 
 export const NET_CHAPTER_ID = 13;
-export const NET_CHAPTER = { key: String(NET_CHAPTER_ID), title: ['Netwerk en veiligheid', 'Networks and security'] as Words, sub: ['Hoe computers met elkaar praten, en hoe je dat veilig houdt', 'How computers talk to each other, and how to keep that safe'] as Words, icon: 'wifi' };
+export const NET_CHAPTER = { key: String(NET_CHAPTER_ID), title: ['Netwerk en internet', 'Networks and the internet'] as Words, sub: ['Hoe computers met elkaar praten, van één draad tot zeekabels en datacenters', 'How computers talk to each other, from one wire to sea cables and data centres'] as Words, icon: 'wifi' };
 /**
- * Zeven delen, elk met één mijlpaal (blauwdruk, 14 dec 2026): eerst hoe berichten reizen, dan hoe je ze veilig houdt, wat waar is en wie wat over je weet,
- * hoe je apparaten beveiligt, hoe het internet van binnen werkt, hoe een datacenter altijd aan blijft en tot slot beveiliging op Technisch niveau.
- * nr: een vaste sleutel (13-7) voor een deel dat later tussen de andere kwam, zodat hun sleutels en opgeloste denkpuzzels blijven.
+ * Netwerk en internet heeft zes delen, elk met één mijlpaal (blauwdruk, 14 dec 2026): hoe berichten reizen, wat waar is en wie wat over je weet,
+ * hoe het internet van binnen werkt, hoe een datacenter altijd aan blijft, en twee delen op Technisch niveau.
+ * nr: een vaste sleutel (13-7), zodat de sleutels en opgeloste denkpuzzels blijven als er delen bij komen of weggaan.
+ * De delen over veiligheid (Veilig online, Beveiligen, Aanvallen van dichtbij) staan sinds de doorlichting van 18 dec 2026 in het pad Beveiliging,
+ * als hoofdstuk VEILIG_CHAPTER_ID. De lessen zelf blijven in dit bestand (zelfde proefjes in netwerk.ts); kijk-index.gen.ts verdeelt ze met NET_SLUGS en VEILIG_SLUGS.
  */
-export const NET_PARTS: { title: Words; sub: Words; first: string; nr?: number }[] = [
-  { title: ['Bits, pakketjes en adressen', 'Bits, packets and addresses'], sub: ['Bits over een draad, pakketjes, adressen en hoe een website werkt', 'Bits over a wire, packets, addresses and how a website works'], first: 'net-bits-over-een-draad' },
-  { title: ['Veilig online', 'Safe online'], sub: ['Sterke wachtwoorden, versleutelen en nepberichten herkennen', 'Strong passwords, encryption and spotting fake messages'], first: 'net-wachtwoorden' },
+type Part = { title: Words; sub: Words; first: string; nr?: number };
+export const NET_PARTS: Part[] = [
+  { title: ['Bits, pakketjes en adressen', 'Bits, packets and addresses'], sub: ['Bits over een draad, pakketjes, adressen en hoe een website werkt', 'Bits over a wire, packets, addresses and how a website works'], first: 'net-bits-over-een-draad', nr: 1 },
   { title: ['Informatie en privacy', 'Information and privacy'], sub: ['Zoekmachines, bronnen en nepbeeld nakijken, wat apps over je weten en versleuteling van begin tot eind', 'Search engines, checking sources and fake images, what apps know about you and end-to-end encryption'], first: 'net-hoe-een-zoekmachine-kiest', nr: 8 },
-  { title: ['Beveiligen', 'Securing'], sub: ['Aanvallen, sleutels, de portier, updates en reservekopieën', 'Attacks, keys, the doorkeeper, updates and backups'], first: 'net-wat-is-een-aanval' },
-  { title: ['Het internet van binnen', 'Inside the internet'], sub: ['Koper en glasvezel, zeekabels, zendmasten, bellen, satellieten en datacenters', 'Copper and fibre, sea cables, phone masts, calling, satellites and data centres'], first: 'net-koper-en-glasvezel' },
-  { title: ['Altijd aan', 'Always on'], sub: ['Dubbel bewaren, uitvallen en overnemen, verdelen en kopieën dichtbij', 'Storing twice, failing and taking over, spreading out and copies close by'], first: 'net-dubbel-bewaren' },
-  { title: ['Aanvallen van dichtbij', 'Attacks up close'], sub: ['Op Technisch niveau: wat een chip verraadt, sleutels afspreken en aanvallen herkennen', 'At Technical level: what a chip gives away, agreeing keys and spotting attacks'], first: 'net-vak-wat-een-chip-verraadt' },
-  { title: ['Protocollen en routering', 'Protocols and routing'], sub: ['Op Technisch niveau: lagen, blokken adressen, de kortste weg en hoe TCP niets kwijtraakt', 'At Technical level: layers, blocks of addresses, the shortest route and how TCP loses nothing'], first: 'net-vak-pakket-in-lagen' },
+  { title: ['Het internet van binnen', 'Inside the internet'], sub: ['Koper en glasvezel, zeekabels, zendmasten, bellen, satellieten en datacenters', 'Copper and fibre, sea cables, phone masts, calling, satellites and data centres'], first: 'net-koper-en-glasvezel', nr: 4 },
+  { title: ['Altijd aan', 'Always on'], sub: ['Dubbel bewaren, uitvallen en overnemen, verdelen en kopieën dichtbij', 'Storing twice, failing and taking over, spreading out and copies close by'], first: 'net-dubbel-bewaren', nr: 5 },
+  { title: ['Protocollen en routering', 'Protocols and routing'], sub: ['Op Technisch niveau: lagen, blokken adressen, de kortste weg en hoe TCP niets kwijtraakt', 'At Technical level: layers, blocks of addresses, the shortest route and how TCP loses nothing'], first: 'net-vak-pakket-in-lagen', nr: 7 },
   { title: ['Draadloos uitgerekend', 'Wireless worked out'], sub: ['Op Technisch niveau: kanalen en storing, om de beurt zenden, signaal over afstand en hoe snel het kan', 'At Technical level: channels and interference, taking turns to send, signal over distance and how fast it can go'], first: 'net-vak-kanalen-en-storing', nr: 9 },
+];
+/** Het hoofdstuk Veilig online in het pad Beveiliging: de veiligheidslessen die eerst in Netwerk stonden. */
+export const VEILIG_CHAPTER_ID = 39;
+export const VEILIG_CHAPTER = { key: String(VEILIG_CHAPTER_ID), title: ['Jezelf beschermen', 'Protecting yourself'] as Words, sub: ['Sterke wachtwoorden, nepberichten, sleutels, de portier, updates en reservekopieën', 'Strong passwords, fake messages, keys, the doorkeeper, updates and backups'] as Words, icon: 'shield' };
+export const VEILIG_PARTS: Part[] = [
+  { title: ['Veilig online', 'Safe online'], sub: ['Sterke wachtwoorden, versleutelen en nepberichten herkennen', 'Strong passwords, encryption and spotting fake messages'], first: 'net-wachtwoorden', nr: 1 },
+  { title: ['Inbrekers en sleutels', 'Burglars and keys'], sub: ['Wat een aanval is, een vingerafdruk, een sleutelpaar, het slotje en twee keer bewijzen', 'What an attack is, a fingerprint, a key pair, the padlock and proving it twice'], first: 'net-wat-is-een-aanval', nr: 2 },
+  { title: ['Je apparaten beschermen', 'Protecting your devices'], sub: ['De portier, wifi, updates, lekken, gijzelsoftware, een AI om de tuin leiden en inloggen zonder wachtwoord', 'The doorkeeper, wifi, updates, holes, ransomware, tricking an AI and logging in without a password'], first: 'net-firewall', nr: 3 },
+  { title: ['Aanvallen van dichtbij', 'Attacks up close'], sub: ['Op Technisch niveau: wat een chip verraadt, sleutels afspreken en aanvallen herkennen', 'At Technical level: what a chip gives away, agreeing keys and spotting attacks'], first: 'net-vak-wat-een-chip-verraadt', nr: 4 },
 ];
 
 /* ---------- De gegevens van de proefjes ---------- */
@@ -198,3 +207,13 @@ export const NET_LESSONS: PcLesson[] = [
   ...NET_VAK_LESSONS,
   ...NET_DRAADLOOS_LESSONS,
 ];
+
+/** De lessen van Jezelf beschermen (pad Beveiliging), in de volgorde van NET_LESSONS. */
+export const VEILIG_SLUGS: string[] = [
+  'net-wachtwoorden', 'net-versleutelen', 'net-echt-of-nep',
+  'net-wat-is-een-aanval', 'net-vingerafdruk', 'net-sleutelpaar', 'net-slotje', 'net-tweestaps',
+  'net-firewall', 'net-wifi-veilig', 'net-updates', 'net-te-veel-in-een-vakje', 'net-gijzelsoftware', 'net-ai-om-de-tuin', 'net-inloggen-zonder-wachtwoord', 'net-digitaal-bewijzen',
+  'net-vak-wat-een-chip-verraadt', 'net-vak-sleutel-afspreken', 'net-vak-aanval-in-het-logboek',
+];
+/** De lessen van het pad Netwerk en internet: alle andere. */
+export const NET_SLUGS: string[] = NET_LESSONS.map((l) => l.slug).filter((s) => !VEILIG_SLUGS.includes(s));

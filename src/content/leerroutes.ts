@@ -145,8 +145,8 @@ export const LEER_ROUTES: LeerRoute[] = [
     ],
   },
   {
-    key: 'beveiliging', icon: 'lock', kleur: 'netwerk',
-    title: ['Beveiliging', 'Security'],
+    key: 'beveiliging', icon: 'lock', kleur: 'beveiliging',
+    title: ['Inbreken en verdedigen', 'Breaking in and defending'],
     vraag: ['Hoe breekt iemand in, en hoe hou je hem buiten?', 'How does someone break in, and how do you keep them out?'],
     doel: ['Je begrijpt hoe aanvallen werken en hoe computers, netwerken en mensen zich beschermen. Alles vanuit wie beschermt.', 'You understand how attacks work and how computers, networks and people protect themselves. All from the side of the defender.'],
     chapters: [

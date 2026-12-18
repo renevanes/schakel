@@ -11,7 +11,7 @@ import { SENSOR_CHAPTERS, SENSOR_LESSONS } from './content/sensor-lessen';
 import { PICO_CHAPTERS, PICO_LESSONS } from './content/pico-lessen';
 import { ESP32_CHAPTERS, ESP32_LESSONS } from './content/esp32-lessen';
 import type { PcLesson, Words } from './content/pc-lessen';
-import { AI_CHAPTER_ID, AI_FIRST, AI_TECH_CHAPTER_ID, APP_CHAPTER_ID, BEV_CHAPTER_ID, DIEP_CHAPTER_ID, GESCHIEDENIS_CHAPTER_ID, IDEEEN_CHAPTER_ID, KIJK_DATA, NET_CHAPTER_ID, PAD_VERHAAL_IDS as PV, PCB_CHAPTER_ID, PC_CHAPTER_ID, REKEN_CHAPTER_ID, RUIMTE_CHAPTER_ID, SOFTWARE_CHAPTER_ID, SOFT_CHAPTER_ID, AIP_CHAPTER_ID, SDATA_CHAPTER_ID, TOEKOMST_CHAPTER_ID, VAK_CHAPTER_ID, VERHAAL_CHAPTER_ID } from './content/kijk-index.gen';
+import { AI_CHAPTER_ID, AI_FIRST, AI_TECH_CHAPTER_ID, APP_CHAPTER_ID, BEV_CHAPTER_ID, VEILIG_CHAPTER_ID, DIEP_CHAPTER_ID, GESCHIEDENIS_CHAPTER_ID, IDEEEN_CHAPTER_ID, KIJK_DATA, NET_CHAPTER_ID, PAD_VERHAAL_IDS as PV, PCB_CHAPTER_ID, PC_CHAPTER_ID, REKEN_CHAPTER_ID, RUIMTE_CHAPTER_ID, SOFTWARE_CHAPTER_ID, SOFT_CHAPTER_ID, AIP_CHAPTER_ID, SDATA_CHAPTER_ID, TOEKOMST_CHAPTER_ID, VAK_CHAPTER_ID, VERHAAL_CHAPTER_ID } from './content/kijk-index.gen';
 import { KIJK_LOAD } from './content/kijk-index';
 import { lang, t } from './i18n';
 import { lessonHref, readLessonAddress } from './lesson-links';
@@ -95,10 +95,10 @@ export const PATHS: PathDef[] = [
     learn: t('Hoe je veilig een processor, geheugen, SSD en voeding in een kast zet, de eerste keer opstart en het besturingssysteem installeert.'), after: [],
   },
   {
-    key: 'netwerk', title: t('Netwerk en veiligheid'), sub: t('Hoe computers met elkaar praten, en hoe je dat veilig houdt'), icon: 'wifi',
-    chapters: [PV.netwerk, NET_CHAPTER_ID], extraParts: ['13-6', '13-7', '13-9'], planned: [],
+    key: 'netwerk', title: t('Netwerk en internet'), sub: t('Hoe computers met elkaar praten, van één draad tot zeekabels en datacenters'), icon: 'wifi',
+    chapters: [PV.netwerk, NET_CHAPTER_ID], extraParts: ['13-7', '13-9'], planned: [],
     needs: t('Alles kan op het scherm. Voor de bouwles gebruik je een prikbord, twee blokjes, een schakelaar, een knop en vier lampjes.'),
-    learn: t('Hoe bits over één draad gaan, hoe pakketjes hun weg vinden en hoe je jezelf beschermt met sterke wachtwoorden en een scherp oog voor nepberichten.'), after: [],
+    learn: t('Hoe bits over één draad gaan, hoe pakketjes hun weg vinden en hoe het internet via kabels, masten en datacenters altijd aan blijft.'), after: [],
   },  {
     key: 'apparaten', title: t('Hoe apparaten werken'), sub: t('Geluid, radio, beeld en de apparaten om je heen, van trilling tot scherm'), icon: 'sound',
     chapters: [PV.apparaten, APP_CHAPTER_ID], extraParts: ['29-11', '29-12'], planned: [],
@@ -106,10 +106,10 @@ export const PATHS: PathDef[] = [
     learn: t('Hoe een apparaat een trilling, een golf of licht omzet in een signaal, het verstuurt en er weer geluid of beeld van maakt.'), after: [],
   },
   {
-    key: 'beveiliging', title: t('Beveiliging'), sub: t('Geheimschrift, sleutels, certificaten en inloggen'), icon: 'shield',
-    chapters: [PV.beveiliging, BEV_CHAPTER_ID], planned: [],
+    key: 'beveiliging', title: t('Beveiliging'), sub: t('Jezelf beschermen, geheimschrift, sleutels, certificaten en inloggen'), icon: 'shield',
+    chapters: [PV.beveiliging, VEILIG_CHAPTER_ID, BEV_CHAPTER_ID], extraParts: ['39-4'], planned: [],
     needs: t('Alles kan op het scherm. Je hebt geen spullen nodig.'),
-    learn: t('Hoe versleuteling echt werkt, van geheimschrift tot AES, en waarom een goed geheim in de sleutel zit en niet in de werkwijze.'), after: [],
+    learn: t('Hoe je jezelf en je apparaten beschermt, hoe versleuteling echt werkt en waarom een goed geheim in de sleutel zit en niet in de werkwijze.'), after: [],
   },
   {
     key: 'ruimtevaart', title: t('Ruimtevaart'), sub: t('Raketten, satellieten, je plek op de kaart en landen op Mars'), icon: 'rocket',

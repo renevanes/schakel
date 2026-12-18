@@ -7,7 +7,7 @@
  * van het gewone woord een knop die de echte naam en uitleg laat zien.
  */
 import { bouwHulzen, COMPUTER_CHAPTER } from './bouw';
-import { AI_CHAPTER_ID, AI_TECH_CHAPTER_ID, APP_CHAPTER_ID, BEV_CHAPTER_ID, DIEP_CHAPTER_ID, GESCHIEDENIS_CHAPTER_ID, IDEEEN_CHAPTER_ID, KIJK_DATA, NET_CHAPTER_ID, PCB_CHAPTER_ID, PC_CHAPTER_ID, REKEN_CHAPTER_ID, RUIMTE_CHAPTER_ID, SOFTWARE_CHAPTER_ID, TOEKOMST_CHAPTER_ID, VAK_CHAPTER_ID, VERHAAL_CHAPTER_ID } from './kijk-index.gen';
+import { AI_CHAPTER_ID, AI_TECH_CHAPTER_ID, APP_CHAPTER_ID, BEV_CHAPTER_ID, DIEP_CHAPTER_ID, GESCHIEDENIS_CHAPTER_ID, IDEEEN_CHAPTER_ID, KIJK_DATA, NET_CHAPTER_ID, VEILIG_CHAPTER_ID, PCB_CHAPTER_ID, PC_CHAPTER_ID, REKEN_CHAPTER_ID, RUIMTE_CHAPTER_ID, SOFTWARE_CHAPTER_ID, TOEKOMST_CHAPTER_ID, VAK_CHAPTER_ID, VERHAAL_CHAPTER_ID } from './kijk-index.gen';
 /* Laden per pad: de hoofdstuknamen komen uit de lijst, niet uit de lessen zelf. */
 const kijkChapter = (id: number) => KIJK_DATA.find((k) => k.id === id)!.chapter;
 const GESCHIEDENIS_CHAPTER = kijkChapter(GESCHIEDENIS_CHAPTER_ID), TOEKOMST_CHAPTER = kijkChapter(TOEKOMST_CHAPTER_ID), IDEEEN_CHAPTER = kijkChapter(IDEEEN_CHAPTER_ID), APP_CHAPTER = kijkChapter(APP_CHAPTER_ID), BEV_CHAPTER = kijkChapter(BEV_CHAPTER_ID), RUIMTE_CHAPTER = kijkChapter(RUIMTE_CHAPTER_ID);
@@ -148,7 +148,8 @@ export const nl: Content = {
     { id: SOFTWARE_CHAPTER_ID, title: 'Van computer tot software', sub: 'Hoe woorden opdrachten worden, apps samen één processor delen en een spel een wereld tekent', icon: 'computer' },
     { id: PCB_CHAPTER_ID, title: 'Pc samenstellen', sub: 'Zelf een echte pc in elkaar zetten, stap voor stap', icon: 'tools' },
     { id: REKEN_CHAPTER_ID, title: 'Rekenen met lampjes', sub: 'Van een schakelaar en een lampje tot plus, min, keer en delen', icon: 'calc' },
-    { id: NET_CHAPTER_ID, title: 'Netwerk en veiligheid', sub: 'Hoe computers met elkaar praten, en hoe je dat veilig houdt', icon: 'wifi' },
+    { id: NET_CHAPTER_ID, title: 'Netwerk en internet', sub: 'Hoe computers met elkaar praten, van één draad tot zeekabels en datacenters', icon: 'wifi' },
+    { id: VEILIG_CHAPTER_ID, title: 'Jezelf beschermen', sub: 'Sterke wachtwoorden, nepberichten, sleutels, de portier, updates en reservekopieën', icon: 'shield' },
     { id: 6, title: 'Eigen chips', sub: 'Bouw zelf wat er in een blokje zit', icon: 'npn' },
     { id: DIEP_CHAPTER_ID, title: 'Nog dieper', sub: 'Maak zelf een stroomrem, een schakelaar en een relais, en zie hoe een chip ontstaat', icon: 'npn' },
     { id: VAK_CHAPTER_ID, title: 'Elektronica en digitale techniek', sub: 'Op Technisch niveau: reken zelf na wat je bouwde, zoals een vakopleiding het leert', icon: 'chip' },
