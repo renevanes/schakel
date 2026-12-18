@@ -1,5 +1,12 @@
 [
   {
+    "version": "0.327",
+    "date": "2026-12-18",
+    "changes": [
+      "Start, Lessen en de padpagina's openen sneller: de bouwlessen zelf laden pas als je er een opent, of de begrippen of het zoeken gebruikt."
+    ]
+  },
+  {
     "version": "0.326",
     "date": "2026-12-18",
     "changes": [
