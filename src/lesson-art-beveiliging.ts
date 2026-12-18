@@ -42,7 +42,7 @@ const bitrow = (x: number, y: number, n: number, hot: number[], s = 12): string 
 export const BEVEILIGING_ART: Record<string, Art[]> = {
   /* ---------- Het verhaal ---------- */
   'verhaal-beveiliging-drie-vragen': [
-    [['Je bericht gaat langs je wifi, de provider, een zeekabel en een server. Op elke plek kan iemand meekijken.', 'Your message passes your wifi, the provider, a sea cable and a server. At every place someone can look along.'],
+    [['Je bericht gaat langs je wifi, de provider, een zeekabel en een server. Op elke plek kan iemand meekijken.', 'Your message passes your wifi, the provider, a sea cable and a server. At every place someone can listen in.'],
       screen(24, 64, 32, 24) + line('M40 64H200', 'w dash') + [70, 110, 150].map((x) => server(x, 64) + eye(x, 30)).join('') + screen(216, 64, 32, 24) + tx(24, 98, L('jij', 'you'), 'mid tiny') + tx(216, 98, L('ander', 'other'), 'mid tiny')],
     [['Drie dingen kunnen misgaan: iemand leest mee, iemand verandert het bericht, of iemand doet alsof hij een ander is.', 'Three things can go wrong: someone reads along, someone changes the message, or someone pretends to be someone else.'],
       box(8, 20, 68, 70) + eye(42, 48) + tx(42, 80, L('meelezen', 'reading'), 'mid tiny') +

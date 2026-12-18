@@ -166,7 +166,7 @@ export const bestRound = (): number => FIT_TEST.indexOf(Math.max(...FIT_TEST)) +
 /* ---------- Zo wordt een chatbot gemaakt ---------- */
 export const CHATBOT_STEPS: Words[] = [
   ['Heel veel tekst verzamelen', 'Collect a huge amount of text'],
-  ['Leren het volgende stukje te raden (voortrainen)', 'Learn to guess the next piece (pre-training)'],
+  ['Leren het volgende stukje te raden (voortrainen)', 'Learn to guess the next piece (pretraining)'],
   ['Bijleren met voorbeeldgesprekken', 'Learn more from example conversations'],
   ['Mensen kiezen het betere antwoord, het model krijgt een beloning', 'People choose the better answer, the model gets a reward'],
   ['Testen op fouten en gevaarlijke antwoorden', 'Test for mistakes and dangerous answers'],
@@ -365,7 +365,7 @@ export const treeScore = (tree: Tree): number => treeLeaves(tree).reduce((s, l) 
 export const HOUSE = ['00011000', '00111100', '01111110', '11111111', '01000010', '01011010', '01011010', '01111110'].map((r) => [...r].map(Number));
 export const FILTERS: { w: Words; k: number[][] }[] = [
   { w: ['Staande rand', 'Upright edge'], k: [[-1, 0, 1], [-1, 0, 1], [-1, 0, 1]] },
-  { w: ['Liggende rand', 'Lying edge'], k: [[-1, -1, -1], [0, 0, 0], [1, 1, 1]] },
+  { w: ['Liggende rand', 'Horizontal edge'], k: [[-1, -1, -1], [0, 0, 0], [1, 1, 1]] },
 ];
 /** De filter met zijn linkerbovenhoek op rij r, kolom c: negen keer pixel × gewicht, opgeteld. */
 export const convAt = (img: number[][], k: number[][], r: number, c: number): number => k.reduce((s, row, i) => s + row.reduce((t, v, j) => t + v * img[r + i][c + j], 0), 0);

@@ -188,7 +188,7 @@ export const KETEN_CHATBOT_LES: PcLesson = {
       ['Waarom is de mens altijd de laatste schakel bij een chatbotantwoord?', 'Why is a person always the final link for a chatbot answer?'],
       [
         ['Een vloeiend antwoord kan toch verzonnen of onvolledig zijn', 'A fluent answer can still be made up or incomplete'],
-        ['De chatbot kan geen gewone Nederlandse zinnen terugsturen', 'The chatbot cannot send back ordinary Dutch sentences'],
+        ['De chatbot kan geen gewone Nederlandse zinnen terugsturen', 'The chatbot cannot send back ordinary sentences'],
         ['Het netwerk verandert onderweg altijd een paar woorden', 'The network always alters a few words along the way'],
         ['Een datacenter mag geen antwoorden langer dan één zin geven', 'A data centre is not allowed to give answers longer than one sentence'],
       ],

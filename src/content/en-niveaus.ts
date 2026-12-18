@@ -136,7 +136,7 @@ export const niveausEn: LevelTexts = {
     bouwer: { learn: 'You turn a binary number into decimal by counting: a copy counts down, three decade counters count up.', snap: 'The copy (two 74HC193) takes over the counter and counts down on a fast clock. At every step three 74HC192 count up, and after 9 they give their neighbour a tick. At 0 the 74HC4511s take over the digit and hold it.' },
     maker: { learn: 'Binary-to-BCD conversion by counting down, with a cascade of 74HC192 decade counters and latched 74HC4511 decoders.', snap: 'The conversion takes n clock cycles plus three for loading and clearing, so at most 258 on a 555 of about 700 Hz: roughly 0.4 s at most. LE on the borrow output keeps you from seeing the intermediate states.' },
   },  'de-rekenmachine-van-255': {
-    bouwer: { learn: 'An instruction register remembers which operation you chose: two bits for +, −, × and ÷.', snap: 'Four buttons go through OR gates to two bits: Subtract and Multiply. A 74HC74 clocks those bits in as soon as you press a button. The control reads the register instead of the old switch leads.' },
+    bouwer: { learn: 'An instruction register remembers which operation you chose: two bits for +, −, × and ÷.', snap: 'Four buttons go through OR gates to two bits: Subtract and Multiply. A 74HC74 clocks those bits in as soon as you press a button. The control reads the register instead of the old switch wires.' },
     maker: { learn: 'A 2-bit instruction register with an encoder, replacing manual mode lines.', snap: 'The OR encoder supplies the opcode and a strobe (any key) that clocks both D flip-flops; the opcode is stable before the clock edge, and bounce keeps clocking in the same value. 00 = ADD, 10 = SUB, 01 = MUL, 11 = DIV: the control decodes the opcode into control signals.' },
   },
   'de-geheugenchip': {
@@ -144,7 +144,7 @@ export const niveausEn: LevelTexts = {
     maker: { learn: 'An SRAM (AS6C1008) with a tri-state buffer (74HC245) on a shared 8-bit data bus.', snap: 'Read: CE low, CE2 high, OE low, WE high; the SRAM drives the bus. Write: WE low disables the SRAM outputs and the 245 drives the bus. Bus contention happens when two tri-state drivers are active at once; the control must always prevent that.' },
   },
   'de-programmateller': {
-    bouwer: { learn: 'A program counter points at the place whose turn it is. A chooser decides whether you or the counter makes the address.', snap: 'The 74HC161 moves one on at every tick. The 74HC157 lets your leads or the counter through to the address pins of the memory chip. That way the computer reads its program place by place.' },
+    bouwer: { learn: 'A program counter points at the place whose turn it is. A chooser decides whether you or the counter makes the address.', snap: 'The 74HC161 moves one on at every tick. The 74HC157 lets your wires or the counter through to the address pins of the memory chip. That way the computer reads its program place by place.' },
     maker: { learn: 'A 4-bit program counter (74HC161) with a 2:1 multiplexer (74HC157) on the address bus.', snap: 'The PC increments on the rising clock edge (ENP/ENT high, LOAD high); CLR is asynchronous. The mux selects between manual address entry and the PC, like the run/program switch of early home-built computers. A JMP will later become a synchronous LOAD of the PC.' },
   },
   'halen-en-doen': {
@@ -152,7 +152,7 @@ export const niveausEn: LevelTexts = {
     maker: { learn: 'A two-phase fetch-execute cycle with a toggle flip-flop and an 8-bit instruction register.', snap: 'The 74HC74 is wired as a T flip-flop (D = /Q). /Q drives ENP/ENT of the PC, Q drives LOAD of the IR (active low), so both act on the same edge: IR ← M[PC], PC ← PC + 1. The high nibble is the opcode, the low nibble the operand address.' },
   },
   'de-vertaler': {
-    bouwer: { learn: 'A decoder turns the big half of the instruction into one control lead. Load and Show are your first instructions.', snap: 'At Do the 74HC138 makes exactly one output low. Output 1 makes the working number load the bus, output 5 makes the output take over the working number. A second chooser sends the place from the instruction to the memory at Do.' },
+    bouwer: { learn: 'A decoder turns the big half of the instruction into one control wire. Load and Show are your first instructions.', snap: 'At Do the 74HC138 makes exactly one output low. Output 1 makes the working number load the bus, output 5 makes the output take over the working number. A second chooser sends the place from the instruction to the memory at Do.' },
     maker: { learn: 'Instruction decoding with a 74HC138, gated by the execute phase, plus an address mux for the operand.', snap: 'The opcode (IR[6:4]) goes to A0-A2, IR[7] to /E1 so opcodes 8-15 do nothing, and the execute phase to E3. The active-low outputs go straight to /LOAD of the registers. In the execute phase a 157 selects IR[3:0] as the memory address: direct addressing.' },
   },
   'rekenen-uit-het-geheugen': {
@@ -164,11 +164,11 @@ export const niveausEn: LevelTexts = {
     maker: { learn: 'STA through a second tri-state buffer, JMP/JC as a synchronous PC load, a carry flag and HLT through clock gating.', snap: 'WE = /Write AND /Y4, OE of the 245 = /Y4. /LOAD_PC = /Y6 AND NAND(NOT /Y7, C). The carry flag (a 161 as a 1-bit register) only loads at /Y2 AND /Y3. HLT: CLK_phase = tick AND /Y0, so the machine freezes in the execute phase of opcode 0.' },
   },
   'jouw-programma': {
-    bouwer: { learn: 'With a clock your computer runs by itself. With a loop you make times out of plus and a counter.', snap: 'An NE555 gives the ticks, the Auto lead chooses between ticker and button. The program adds 6 seven times, stores the answer so far at place 13 and counts a counter at place 12 down until Jump if over no longer jumps.' },
+    bouwer: { learn: 'With a clock your computer runs by itself. With a loop you make times out of plus and a counter.', snap: 'An NE555 gives the ticks, the Auto wire chooses between ticker and button. The program adds 6 seven times, stores the answer so far at place 13 and counts a counter at place 12 down until Jump if over no longer jumps.' },
     maker: { learn: 'An astable 555 as the system clock and multiplication in software with a loop.', snap: 'The program uses memory variables for the product and the loop counter, because there is only one register. The loop runs n + 1 times because JC after SUB jumps as long as there is no borrow (counter ≥ 1 before the subtraction). About 14 clocks per iteration: CPI 2, seven instructions.' },
   },
   'geheugen-dat-blijft': {
-    bouwer: { learn: 'Working memory forgets everything without power, an EEPROM does not. You put your program in and it stays.', snap: 'The AT28C256 fits two rows lower in the footprint of the old chip. It only writes when pin 22 is high: the 74HC14 inverts the write lead for pin 22 and back again for pin 27. Without power the registers forget everything, the memory does not.' },
+    bouwer: { learn: 'Working memory forgets everything without power, an EEPROM does not. You put your program in and it stays.', snap: 'The AT28C256 fits two rows lower in the footprint of the old chip. It only writes when pin 22 is high: the 74HC14 inverts the write wire for pin 22 and back again for pin 27. Without power the registers forget everything, the memory does not.' },
     maker: { learn: 'A parallel EEPROM (AT28C256) as program memory in the same footprint as the SRAM.', snap: 'You write a byte with /WE while /OE is high (otherwise it does not write). /OE = NOT /WE through one inverter, /WE delayed through a second, so /OE rises before /WE falls. Writing one byte takes at most 10 ms; while writing, reading returns bit 7 inverted, so you can see when it is done. With a clock around 1 Hz it is done well in time.' },
   },
   'het-toetsenbord': {

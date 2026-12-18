@@ -1,7 +1,9 @@
 /**
  * Het Engels volgt één spelling en dezelfde namen (nakijkronde Engels, 17 dec 2026).
  * Britse spelling (colour, centre, neighbour, recognise, grey, signalling), de geheugenknop heet SAVE
- * en delen schrijf je met ÷, niet met een dubbele punt. Meekijken is geen look along (nalezen 18 dec 2026). Leest alle tekst in src/content/en*.ts
+ * en delen schrijf je met ÷, niet met een dubbele punt. Nakijkronde AI en computer (18 dec 2026): email (geen
+ * 'a mail'), quantise, pretraining, horizontal in plaats van lying, keep watch/listen in in plaats van look along (meekijken),
+ * en een draadje heet wire (geen lead). Leest alle tekst in src/content/en*.ts
  * en de Engelse helft van elk paar ['Nederlands', 'English'] in de andere lesbestanden.
  */
 import { describe, expect, it } from 'vitest';
@@ -17,7 +19,12 @@ const REGELS: [RegExp, string][] = [
   [/\bgray\b/, 'grey'],
   [/\bSTORE\b/, 'SAVE'],
   [/\d\s:\s\d/, '÷'],
+  [/\bquantiz/i, 'quantise'],
+  [/\b(a|the|whole|fake) mail\b(?! (server|program))|\bmails\b/i, 'email'],
   [/\blook(s|ing|ed)? along\b/i, 'listen in, keep watch of check (meekijken)'],
+  [/\blying (line|edge)s?\b/i, 'horizontal'],
+  [/\bpre-training\b/, 'pretraining'],
+  [/\b(a|the|these|those|long) leads?\b(?! pencil)/i, 'wire (draadje)'],
 ];
 
 type Node = { type?: string; [k: string]: unknown };
