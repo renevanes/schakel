@@ -220,3 +220,21 @@ export const kantelHz = (r: number, c: number): number => Math.round(1 / (2 * Ma
 export const bandbreedte = (zwaai: number, toon: number): number => 2 * (zwaai + toon);
 /** Hooguit zoveel bits per seconde door een strookje (Shannon): breedte maal log2(1 + signaal-ruisverhouding). */
 export const shannonMax = (breedte: number, sr: number): number => breedte * Math.log2(1 + sr);
+
+/* ---------- Energie uitgerekend (Technisch, 18 dec 2026) ---------- */
+/** Een accu doorrekenen: wattuur (volt × mAh ÷ 1000), uren (wattuur ÷ watt) of laaduren (mAh ÷ 1000 ÷ ampère). */
+export function accuVak(r: { soort: 'wh' | 'uur' | 'laad'; a: number; b: number }): number {
+  if (r.soort === 'wh') return Math.round((r.a * r.b) / 1000);
+  if (r.soort === 'uur') return r.a / r.b;
+  return r.a / 1000 / r.b;
+}
+/** Stroom in ampère bij een vermogen (watt) en spanning (volt). */
+export const stroomBij = (watt: number, volt: number): number => watt / volt;
+/** Verlies in een draad: stroom in het kwadraat maal weerstand, in watt. */
+export const draadVerlies = (ampere: number, ohm: number): number => ampere * ampere * ohm;
+/** Een motor: gemiddelde spanning bij PWM (procent aan), of stroom bij een tegenspanning. */
+export const pwmVolt = (volt: number, procent: number): number => (volt * procent) / 100;
+export const motorStroom = (volt: number, tegen: number, ohm: number): number => (volt - tegen) / ohm;
+/** Vermogen op een punt van een zonnepaneel; het beste punt is het punt met het grootste vermogen. */
+export const paneelWatt = ([u, i]: [number, number]): number => u * i;
+export const bestePunt = (punten: [number, number][]): [number, number] => punten.reduce((a, b) => (paneelWatt(b) > paneelWatt(a) ? b : a));

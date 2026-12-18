@@ -560,6 +560,13 @@ export const DENKPUZZELS: Record<string, Denkpuzzel> = {
     hints: [['Milliampère-uur gedeeld door milliampère geeft uren.', 'Milliamp-hours divided by milliamps gives hours.'], ['4000 gedeeld door 250.', '4000 divided by 250.']],
     uitwerking: ['4000 ÷ 250 = 16 uur. Met het scherm vol aan en een spelletje kan de telefoon 1000 milliampère gebruiken, en dan is de accu na 4 uur leeg.', '4000 ÷ 250 = 16 hours. With the screen fully on and a game the phone can use 1000 milliamps, and then the battery is empty after 4 hours.'],
   },
+  'apparaten/29-12': {
+    titel: ['De fietsaccu op een tocht', 'The bike battery on a ride'],
+    vraag: ['Een fietsaccu heeft 36 volt en 14 ampère-uur. De motor helpt gemiddeld met 126 watt. Hoeveel uur kun je met hulp fietsen?', 'A bike battery has 36 volts and 14 amp-hours. The motor helps with 126 watts on average. How many hours can you ride with help?'],
+    antwoord: 4, eenheid: ['uur', 'hours'],
+    hints: [['Hoeveel wattuur zit er in de accu?', 'How many watt-hours are in the battery?'], ['36 × 14 = 504 wattuur. Deel dat door het vermogen van de motor.', '36 × 14 = 504 watt-hours. Divide that by the power of the motor.']],
+    uitwerking: ['In de accu zit 36 × 14 = 504 wattuur. Bij 126 watt is dat 504 ÷ 126 = 4 uur. In de praktijk iets minder: de regelaar en de motor kosten samen een paar procent, en een koude accu levert minder.', 'The battery holds 36 × 14 = 504 watt-hours. At 126 watts that is 504 ÷ 126 = 4 hours. In practice a bit less: the controller and the motor together cost a few percent, and a cold battery delivers less.'],
+  },
   'apparaten/29-11': {
     titel: ['Rekenen met decibel', 'Calculating with decibels'],
     vraag: ['Elke 10 decibel erbij betekent 10 keer zoveel vermogen. Een versterker maakt een signaal 30 decibel sterker. Hoeveel keer zoveel vermogen is dat?', 'Every 10 decibels more means 10 times as much power. An amplifier makes a signal 30 decibels stronger. How many times as much power is that?'],

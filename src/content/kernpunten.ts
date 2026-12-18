@@ -506,6 +506,26 @@ export const KERNPUNTEN: Record<string, Point[]> = {
     ["Ruis bepaalt hoeveel niveaus je uit elkaar houdt.", "Noise decides how many levels you can tell apart."],
     ["Hooguit breedte maal log2 van 1 plus de signaal-ruisverhouding.", "At most width times log2 of 1 plus the signal-to-noise ratio."],
   ],
+  'app-vak-accu-doorgerekend': [
+    ["Energie in wattuur is spanning maal ampère-uur: 3,75 volt maal 4 ampère-uur is 15 wattuur.", "Energy in watt-hours is voltage times amp-hours: 3.75 volts times 4 amp-hours is 15 watt-hours."],
+    ["Een lader laadt eerst met een vaste stroom en daarna met een vaste spanning, daarom gaat het eind trager.", "A charger first charges with a fixed current and then with a fixed voltage, which is why the end goes slower."],
+    ["De weerstand in de accu kost spanning en maakt warmte, vooral als hij koud of oud is.", "The resistance inside the battery costs voltage and makes heat, especially when it is cold or old."],
+  ],
+  'app-vak-verlies-in-de-draad': [
+    ["Vermogen is spanning maal stroom.", "Power is voltage times current."],
+    ["Het verlies in een draad is de stroom in het kwadraat maal de weerstand.", "The loss in a wire is the current squared times the resistance."],
+    ["Daarom gaat stroom over grote afstand met een hoge spanning: tien keer de spanning is honderd keer minder verlies.", "That is why power travels long distances at a high voltage: ten times the voltage is a hundred times less loss."],
+  ],
+  'app-vak-een-motor-regelen': [
+    ["Een regelaar zet de spanning heel snel aan en uit; het deel dat hij aan staat bepaalt de gemiddelde spanning.", "A controller switches the voltage on and off very quickly; the share it is on decides the average voltage."],
+    ["Een draaiende motor maakt een tegenspanning, dus bij het starten loopt er veel meer stroom.", "A spinning motor makes a counter voltage, so much more current flows at the start."],
+    ["Met vier schakelaars in een H kan een motor vooruit en achteruit, en bij het remmen laadt hij de accu bij.", "With four switches in an H a motor can go forwards and backwards, and when braking it recharges the battery."],
+  ],
+  'app-vak-zonnepaneel-op-zijn-best': [
+    ["Een zonnepaneel levert het meeste op één punt, waar spanning maal stroom het grootst is.", "A solar panel delivers the most at one point, where voltage times current is greatest."],
+    ["De omvormer zoekt dat punt steeds opnieuw met kleine stapjes.", "The inverter keeps looking for that point with small steps."],
+    ["Warmte en schaduw kosten vermogen; omloopdiodes beperken het verlies door schaduw.", "Heat and shade cost power; bypass diodes limit the loss from shade."],
+  ],
   'app-vak-beeld-in-blokjes': [
     ["Een foto wordt in blokjes van 8 bij 8 beschreven als patroontjes.", "A photo is described in blocks of 8 by 8 as patterns."],
     ["Fijne patroontjes worden na afronden nul.", "Fine patterns become zero after rounding."],

@@ -14,6 +14,7 @@ import { SOFTWARE_VAKTERMEN } from './vaktermen/software';
 import { AI_VAKTERMEN } from './vaktermen/ai';
 import { GEHEIMSCHRIFT_VAKTERMEN } from './vaktermen/geheimschrift';
 import { DRAADLOOS_VAKTERMEN } from './vaktermen/draadloos';
+import { ENERGIE_VAK_VAKTERMEN } from './vaktermen/energie-vak';
 import { SLEUTEL_VAKTERMEN } from './vaktermen/sleutels';
 import { CERTIFICAAT_VAKTERMEN } from './vaktermen/beveiliging-certificaten';
 import { INLOG_VAKTERMEN } from './vaktermen/beveiliging-inloggen';
@@ -349,6 +350,7 @@ export const VAKTERMEN: Record<string, Vakterm> = {
   ...AI_VAKTERMEN,
   ...GEHEIMSCHRIFT_VAKTERMEN,
   ...DRAADLOOS_VAKTERMEN,
+  ...ENERGIE_VAK_VAKTERMEN,
   ...SLEUTEL_VAKTERMEN,
   ...CERTIFICAAT_VAKTERMEN,
   ...INLOG_VAKTERMEN,
