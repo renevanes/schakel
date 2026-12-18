@@ -14,6 +14,7 @@ import type { Lesson } from './content/types';
 import { decode, encode } from './transfer';
 import { lang, t } from './i18n';
 import type { Program } from './code-core';
+import { loadBouw } from './bouw-laden';
 import { applyLevel, chooseLevel, lessonLevel, levelOf, type Level } from './levels';
 import { niveausNl } from './content/niveaus';
 import { pack } from './lang-pack';
@@ -56,6 +57,12 @@ export function setLessonLevel(key: string, level: Level): void {
   chooseLevel(store, key, level); save();
   applyLevel(C, lang === 'en' && pack.niveausEn ? pack.niveausEn : niveausNl, (slug) => lessonLevel(store, slug));
 }
+/**
+ * Laadt de bouwlessen (laden per pad) en zet daarna de gekozen niveaus in hun teksten.
+ * Alles wat de lessen zelf nodig heeft (stappen, uitleg, schakeling) wacht hierop.
+ */
+let bouwLessen: Promise<void> | undefined;
+export const loadBouwLessen = (): Promise<void> => (bouwLessen ??= loadBouw().then(() => applyLevel(C, lang === 'en' && pack.niveausEn ? pack.niveausEn : niveausNl, (slug) => lessonLevel(store, slug))));
 /** Het niveau van een les of programmeerles. */
 export const levelFor = (key: string): Level => lessonLevel(store, key);
 loadProfile();

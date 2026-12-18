@@ -5,6 +5,7 @@ import { fileURLToPath } from 'node:url';
 import { defineConfig, type Plugin, type UserConfig } from 'vite';
 import { en } from './src/content/en';
 import { nl } from './src/content/nl';
+import { vulBouw } from './src/content/bouw';
 import { knowledge } from './src/buddy-knowledge';
 import { kits } from './src/kits';
 import { loadKijk } from './src/paths';
@@ -58,6 +59,15 @@ self.addEventListener('fetch', (e) => {
   };
 }
 
+/** Laden per pad: in de site laden de bouwlessen pas als je er een opent. Het bouwen heeft ze allemaal nodig, in beide talen. */
+let bouw: Promise<void> | undefined;
+const bouwAlles = (): Promise<void> => (bouw ??= (async () => {
+  const [{ bouwNl }, { bouwEn }] = await Promise.all([import('./src/content/nl-bouw'), import('./src/content/en-bouw')]);
+  const lessen = bouwNl();
+  vulBouw(en.lessons, bouwEn(lessen));
+  vulBouw(nl.lessons, lessen);
+})());
+
 /**
  * Schrijft de onderdelen en de startdozen als JSON naast de site. De wekelijkse linkcontrole leest onderdelen.json;
  * startdozen.json is de basis voor een latere webshop.
@@ -66,7 +76,8 @@ function data(): Plugin {
   return {
     name: 'schakel-data',
     apply: 'build',
-    generateBundle() {
+    async generateBundle() {
+      await bouwAlles();
       this.emitFile({ type: 'asset', fileName: 'onderdelen.json', source: JSON.stringify({ checked: nl.checked, parts: nl.parts }, null, 2) });
       const boxes = kits(nl).map((k) => ({ ...k, items: k.items.map((i) => ({ ...i, name: nl.parts[i.part].name, price: nl.parts[i.part].price, shop: nl.parts[i.part].shop, url: nl.parts[i.part].url })) }));
       this.emitFile({ type: 'asset', fileName: 'startdozen.json', source: JSON.stringify({ checked: nl.checked, boxes }, null, 2) });
@@ -87,6 +98,7 @@ function vindbaar(): Plugin {
     apply: 'build',
     async generateBundle() {
       await loadKijk();
+      await bouwAlles();
       const pages = staticPages(nl);
       for (const p of pages) this.emitFile({ type: 'asset', fileName: p.dir + '/index.html', source: p.html });
       this.emitFile({ type: 'asset', fileName: 'vindbaar.css', source: VINDBAAR_CSS });
