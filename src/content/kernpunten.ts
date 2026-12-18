@@ -1932,6 +1932,31 @@ export const KERNPUNTEN: Record<string, Point[]> = {
     ["Top-p houdt de kleinste groep over die samen bijna alles is.", "Top-p keeps the smallest group that together is almost everything."],
     ["Woorden die niet in de vorm passen, kun je vooraf uitzetten.", "Words that do not fit the shape can be switched off in advance."],
   ],
+  'ai-vak-waarde-van-een-plek': [
+    ["Een plek is waard wat je er vandaan nog kunt verdienen, met korting voor later.", "A place is worth what you can still earn from there, with a discount for later."],
+    ["De waarde is de beloning nu plus γ keer de waarde van de volgende plek.", "The value is the reward now plus γ times the value of the next place."],
+    ["Een kleine γ maakt een robot kortzichtig: hij pakt de kleine schat dichtbij.", "A small γ makes a robot short-sighted: it takes the small treasure nearby."],
+  ],
+  'ai-vak-verkennen-of-benutten': [
+    ["Wie nooit iets anders probeert, blijft hangen bij het eerste geluk.", "Whoever never tries anything else gets stuck with the first luck."],
+    ["Een beetje gokken vindt de beste keuze; te veel gokken verspilt beurten.", "A little gambling finds the best choice; too much gambling wastes turns."],
+    ["Slimmer verkennen probeert vooral wat nog de beste kan zijn.", "Smarter exploring mainly tries what can still be the best."],
+  ],
+  'ai-vak-een-beleid-leren': [
+    ["Een beleid geeft per toestand de kans op elke actie.", "A policy gives the probability of each action per state."],
+    ["Acties uit pogingen die beter gingen dan normaal worden waarschijnlijker.", "Actions from attempts that went better than normal become more likely."],
+    ["PPO begrenst hoeveel een kans per keer mag veranderen.", "PPO limits how much a probability may change each time."],
+  ],
+  'ai-vak-vooruitdenken-en-zelfspel': [
+    ["Met minimax kies jij het hoogste en de tegenstander het laagste.", "With minimax you choose the highest and the opponent the lowest."],
+    ["Een netwerk schat stellingen en wijst zetten aan, zodat de boom klein blijft.", "A network estimates positions and points out moves, so the tree stays small."],
+    ["Door tegen zichzelf te spelen groeit de tegenstander mee.", "By playing against itself the opponent grows along."],
+  ],
+  'ai-vak-als-de-beloning-misgaat': [
+    ["Een lerend systeem doet wat je beloont, niet wat je bedoelt.", "A learning system does what you reward, not what you mean."],
+    ["Beloon de uitkomst die je wilt, niet een spoor ervan.", "Reward the outcome you want, not a trace of it."],
+    ["Bekijk het gedrag zelf en houd een aparte meetlat achter de hand.", "Look at the behaviour itself and keep a separate measuring stick in reserve."],
+  ],
   'verhaal-samenstellen-wat-zit-erin': [
     ["De processor rekent en het werkgeheugen onthoudt even.", "The processor calculates and working memory remembers for a while."],
     ["De SSD bewaart alles, ook zonder stroom.", "The SSD stores everything, even without power."],

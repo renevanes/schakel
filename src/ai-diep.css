@@ -40,3 +40,18 @@
 .diep-probs i { display: block; width: 18px; border-radius: 2px 2px 0 0; background: #c9d6e6; }
 .diep-probs .keep i { background: #2e7d32; }
 .diep-probs b { font: 600 10px/1.2 var(--body); min-height: 12px; }
+/* Deel 8: de gang, de spelboom en de voordelen. */
+.diep-gang, .diep-boom, .diep-adv { display: block; width: min(100%, 360px); margin: 8px 0; }
+.diep-gang rect { fill: #fff; stroke: var(--line); stroke-width: 1; }
+.diep-gang .gold { fill: #f7d46b; stroke: #b48800; } .diep-gang .gold.small { fill: #fbe7a8; }
+.diep-gang .robot { fill: #c9d6e6; stroke: var(--brand); }
+.diep-gang .big { font: 700 14px/1 var(--body); fill: #1b222b; text-anchor: middle; }
+.diep-gang .lbl, .diep-boom .lbl, .diep-adv .lbl { font: 600 10px/1 var(--body); fill: currentColor; text-anchor: middle; }
+.diep-boom .lbl { fill: #1b222b; }
+.diep-gang .go { fill: none; stroke: #2e7d32; stroke-width: 2.5; stroke-linejoin: round; }
+.diep-boom .me { fill: #c9d6e6; stroke: var(--brand); }
+.diep-boom .edge { stroke: #9fb3c8; stroke-width: 1.5; } .diep-boom .edge.hl { stroke: #2e7d32; stroke-width: 3; }
+.diep-boom .move { fill: #fff; stroke: var(--line); } .diep-boom .move.hl { fill: #9ed49a; stroke: #2e7d32; }
+.diep-boom .leaf { fill: #eef2f6; stroke: var(--line); } .diep-boom .leaf.worst { fill: #f6c9c9; }
+.diep-adv .axis { stroke: #9fb3c8; stroke-width: 1; }
+.diep-adv .up { fill: #2e7d32; } .diep-adv .down { fill: #e57373; } .diep-adv .zero { fill: #9fb3c8; }
