@@ -423,7 +423,7 @@ export const DENKPUZZELS: Record<string, Denkpuzzel> = {
     hints: [['Deel de foto door de grootte van een pakketje.', 'Divide the photo by the size of a packet.'], ['Hoeveel pakketjes van 1,5 passen er in 3?', 'How many packets of 1.5 fit in 3?']],
     uitwerking: ['3000 ÷ 1,5 = 2000 pakketjes. Elk pakketje kan een andere weg nemen en ze komen soms door elkaar aan. Het nummer op elk pakketje laat de ontvanger ze weer op volgorde leggen.', '3000 ÷ 1.5 = 2000 packets. Each packet can take a different route and they sometimes arrive mixed up. The number on each packet lets the receiver put them back in order.'],
   },
-  'netwerk/13-2': {
+  'beveiliging/37-1': {
     titel: ['Een pincode raden', 'Guessing a PIN'],
     vraag: ['Een pincode heeft 4 cijfers. Een computer probeert er 1000 per seconde. Hoeveel seconden is hij hooguit bezig om de goede te vinden?', 'A PIN has 4 digits. A computer tries 1000 per second. How many seconds does it take at most to find the right one?'],
     antwoord: 10, eenheid: ['seconden', 'seconds'],
@@ -437,7 +437,7 @@ export const DENKPUZZELS: Record<string, Denkpuzzel> = {
     hints: [['Elk uur komen er drie keer zoveel nieuwe mensen bij als het uur ervoor.', 'Every hour three times as many new people join as the hour before.'], ['Tel 3, 9, 27, 81 … steeds bij elkaar op.', 'Keep adding up 3, 9, 27, 81 …']],
     uitwerking: ['Na 1 uur hebben 3 mensen het, dan 3 + 9 = 12, dan 39, 120 en 363. Na 6 uur zijn het er 363 + 729 = 1092. Elk uur komt er drie keer zoveel bij, dus het gaat steeds sneller. Stuur jij een twijfelachtig bericht niet door, dan begint de rij niet eens.', 'After 1 hour 3 people have it, then 3 + 9 = 12, then 39, 120 and 363. After 6 hours it is 363 + 729 = 1092. Every hour three times as many join, so it keeps getting faster. If you do not pass on a doubtful message, the chain does not even start.'],
   },
-  'netwerk/13-3': {
+  'beveiliging/37-2': {
     titel: ['Afsluiten met de open sleutel', 'Locking with the open key'],
     vraag: ['Met een sleutelpaar van kleine getallen versleutel je een getal door het tot de macht 3 te doen en de rest te nemen na delen door 33. Wat wordt het getal 2?', 'With a key pair of small numbers you encrypt a number by raising it to the power 3 and taking the remainder after dividing by 33. What does the number 2 become?'],
     antwoord: 8,
@@ -458,7 +458,14 @@ export const DENKPUZZELS: Record<string, Denkpuzzel> = {
     hints: [['Hoeveel procent mag hij uit zijn?', 'What percentage may it be down?'], ['0,1 procent is een duizendste.', '0.1 percent is a thousandth.']],
     uitwerking: ['Hij mag 0,1 procent uit zijn, een duizendste: 8760 ÷ 1000 = 8,76 uur per jaar. Elke negen erbij maakt dat tien keer korter: bij 99,99 procent nog geen uur.', 'It may be down 0.1 percent, a thousandth: 8760 ÷ 1000 = 8.76 hours per year. Every extra nine makes that ten times shorter: at 99.99 percent less than an hour.'],
   },
-  'netwerk/13-6': {
+  'beveiliging/37-3': {
+    titel: ['Hoeveel werk kwijt?', 'How much work lost?'],
+    vraag: ['Je maakt elke avond om 23 uur een reservekopie. De volgende dag om 15 uur versleutelt gijzelsoftware al je bestanden. Hoeveel uur werk ben je hooguit kwijt?', 'You make a backup every evening at 23:00. The next day at 15:00 ransomware encrypts all your files. At most how many hours of work have you lost?'],
+    antwoord: 16, eenheid: ['uur', 'hours'],
+    hints: [['Tel van 23 uur tot middernacht, en dan door tot 15 uur.', 'Count from 23:00 to midnight, and then on to 15:00.'], ['1 uur tot middernacht, en dan nog 15 uur.', '1 hour to midnight, and then 15 more hours.']],
+    uitwerking: ['Van 23 uur tot middernacht is 1 uur, en van middernacht tot 15 uur nog 15: samen 16 uur. Alles van daarvoor staat veilig in je reservekopie. Maak je vaker een kopie, dan ben je minder kwijt, maar alleen als de kopie niet aan je computer vastzit.', 'From 23:00 to midnight is 1 hour, and from midnight to 15:00 another 15: 16 hours in all. Everything before that is safe in your backup. Back up more often and you lose less, but only if the backup is not attached to your computer.'],
+  },
+  'beveiliging/37-4': {
     titel: ['Steeds langer wachten', 'Waiting longer and longer'],
     vraag: ['Na elke foute inlogpoging wacht een server twee keer zo lang: eerst 1 seconde, dan 2, dan 4, enzovoort. Hoeveel seconden moet een rader samen wachten na 8 foute pogingen?', 'After every wrong login attempt a server waits twice as long: first 1 second, then 2, then 4, and so on. How many seconds does a guesser have to wait in total after 8 wrong attempts?'],
     antwoord: 255, eenheid: ['seconden', 'seconds'],
