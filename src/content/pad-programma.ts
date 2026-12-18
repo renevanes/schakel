@@ -65,7 +65,8 @@ export const PAD_PROGRAMMA: Record<string, PadProgramma> = {
       { titel: ['Je herkent alles in een laptop', 'You recognise everything in a laptop'], hoofdstuk: '9-2', les: 'pc-samenstellen' },
     ],
     vragen: {
-      '16': ['Hoe worden woorden opdrachten, hoe delen apps één processor en één geheugen, en hoe tekent een spel een wereld?', 'How do words become instructions, how do apps share one processor and one memory, and how does a game draw a world?'],
+      '16-1': ['Hoe worden woorden opdrachten, hoe delen apps één processor en één geheugen, en hoe tekent een spel een wereld?', 'How do words become instructions, how do apps share one processor and one memory, and how does a game draw a world?'],
+      '16-2': ['Hoe verdeelt het besturingssysteem de processor, het geheugen en de schijf, en hoe houdt het programma’s uit elkaars buurt?', 'How does the operating system share out the processor, the memory and the disk, and how does it keep programs out of each other’s way?'],
       '15': ['Wat doet een computer, en uit welke lagen is hij opgebouwd?', 'What does a computer do, and which layers is it built from?'],
       '0': ['Wat heb je nodig, en hoe werkt een prikbord?', 'What do you need, and how does a breadboard work?'],
       '1': ['Hoe stuur je stroom, en hoe kan stroom zelf een schakelaar bedienen?', 'How do you steer current, and how can current work a switch by itself?'],

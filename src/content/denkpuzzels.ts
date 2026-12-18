@@ -113,12 +113,19 @@ export const DENKPUZZELS: Record<string, Denkpuzzel> = {
     hints: [['Trek 7 af: 38, 31, …', 'Subtract 7: 38, 31, …'], ['Tel hoe vaak je aftrok voordat er minder dan 7 over was.', 'Count how often you subtracted before less than 7 was left.']],
     uitwerking: ['45, 38, 31, 24, 17, 10, 3: dat is 6 keer aftrekken, met 3 als rest. Dus 45 gedeeld door 7 is 6, rest 3. Zo deelt een eenvoudige rekenschakeling.', '45, 38, 31, 24, 17, 10, 3: that is 6 subtractions, with 3 left over. So 45 divided by 7 is 6, remainder 3. That is how a simple calculating circuit divides.'],
   },
-  'computer/16': {
+  'computer/16-1': {
     titel: ['Eén processor, vier apps', 'One processor, four apps'],
     vraag: ['Een processor wisselt elke 10 milliseconden naar een andere app. Er draaien 4 apps om de beurt. Hoe vaak per seconde komt elke app aan de beurt?', 'A processor switches to another app every 10 milliseconds. 4 apps take turns. How many times per second does each app get a turn?'],
     antwoord: 25, eenheid: ['keer', 'times'],
     hints: [['Hoeveel beurten zijn er in totaal in een seconde?', 'How many turns are there in total in one second?'], ['Een seconde is 1000 milliseconden. Verdeel de beurten over 4 apps.', 'A second is 1000 milliseconds. Share the turns over 4 apps.']],
     uitwerking: ['In een seconde passen 1000 ÷ 10 = 100 beurten. Verdeeld over 4 apps krijgt elke app er 25. Dat gaat zo snel dat het lijkt alsof ze allemaal tegelijk draaien.', 'A second holds 1000 ÷ 10 = 100 turns. Shared over 4 apps, each app gets 25. That is so fast that it looks as if they all run at once.'],
+  },
+  'computer/16-2': {
+    titel: ['Op welke pagina?', 'On which page?'],
+    vraag: ['Het besturingssysteem verdeelt geheugen in pagina’s van 4096 bytes. Pagina 0 loopt van adres 0 tot 4095, pagina 1 van 4096 tot 8191, enzovoort. Op welke pagina staat adres 20000?', 'The operating system divides memory into pages of 4096 bytes. Page 0 runs from address 0 to 4095, page 1 from 4096 to 8191, and so on. Which page is address 20000 on?'],
+    antwoord: 4, eenheid: ['pagina', 'page'],
+    hints: [['Deel het adres door 4096 en kijk naar het hele getal.', 'Divide the address by 4096 and look at the whole number.'], ['4 × 4096 = 16384 en 5 × 4096 = 20480.', '4 × 4096 = 16384 and 5 × 4096 = 20480.']],
+    uitwerking: ['20000 / 4096 = 4, met rest 3616. Adres 20000 staat dus op pagina 4, op plek 3616 binnen die pagina. De paginatabel zegt waar pagina 4 echt in het geheugen staat.', '20000 / 4096 = 4, with remainder 3616. So address 20000 is on page 4, at place 3616 inside that page. The page table says where page 4 really is in memory.'],
   },
   'computer/18-1': {
     titel: ['De goede stroomrem kiezen', 'Choosing the right brake'],

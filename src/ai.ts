@@ -17,6 +17,7 @@ import { AI_DIEP_BEELD_WIDGETS, AI_DIEP_SPEL_WIDGETS, AI_DIEP_VEILIG_WIDGETS, AI
 import { ZIEN_WIDGETS } from './ai-zien';
 import { EIND_WIDGETS, importProject } from './ai-eind';
 import { SOFTWARE_WIDGETS } from './ai-software';
+import { OS_WIDGETS } from './os';
 import { OMJEHEEN_WIDGETS, VERHAAL_AI_WIDGETS } from './ai-verhaal';
 import { matchWidget, orderWidget, twoWayWidget } from './kijk-widgets';
 import { TOEZICHT_TAKEN } from './content/ai-mens-toezicht';
@@ -31,6 +32,7 @@ const stepper = (key: string, v: number, label: string): string => '<span class=
 const TASK_NAMES = (): Record<Task, string> => ({ muziek: t('Muziek'), browser: t('Browser'), download: t('Download'), wissel: t('Wissel') });
 
 const WIDGETS: Record<string, Widget> = {
+  ...OS_WIDGETS,
   ...MOTOR_WIDGETS,
   ...TAAL_WIDGETS,
   ...STAP_WIDGETS,

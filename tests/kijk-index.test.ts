@@ -7,7 +7,7 @@ import { describe, expect, it } from 'vitest';
 import { existsSync, readdirSync, readFileSync, unlinkSync, writeFileSync } from 'fs';
 import { KIJK_LOAD } from '../src/content/kijk-index';
 import { PC_CHAPTER, PC_CHAPTER_ID, PC_PARTS } from '../src/content/pc-lessen';
-import { AI_CHAPTER, AI_CHAPTER_ID, AI_FIRST, AI_PARTS, AI_TECH_CHAPTER, AI_TECH_CHAPTER_ID, AI_TECH_PARTS, SOFTWARE_CHAPTER, SOFTWARE_CHAPTER_ID } from '../src/content/ai-lessen';
+import { AI_CHAPTER, AI_CHAPTER_ID, AI_FIRST, AI_PARTS, AI_TECH_CHAPTER, AI_TECH_CHAPTER_ID, AI_TECH_PARTS, SOFTWARE_CHAPTER, SOFTWARE_CHAPTER_ID, SOFTWARE_PARTS } from '../src/content/ai-lessen';
 import { PCB_CHAPTER, PCB_CHAPTER_ID, PCB_PARTS } from '../src/content/pcbouw-lessen';
 import { NET_CHAPTER, NET_CHAPTER_ID, NET_PARTS, NET_SLUGS, VEILIG_CHAPTER, VEILIG_CHAPTER_ID, VEILIG_PARTS, VEILIG_SLUGS } from '../src/content/netwerk-lessen';
 import { APP_CHAPTER, APP_CHAPTER_ID, APP_PARTS } from '../src/content/apparaten-lessen';
@@ -36,7 +36,7 @@ const FILE = 'src/content/kijk-index.gen.ts', TERMS = 'src/content/kijk-begrippe
 type Src = [mod: string, id: number, chapter: unknown, parts?: unknown, slugs?: string[]];
 const SOURCES: Src[] = [
   ['pc', PC_CHAPTER_ID, PC_CHAPTER, PC_PARTS], ['ai', AI_CHAPTER_ID, AI_CHAPTER, AI_PARTS], ['ai-tech', AI_TECH_CHAPTER_ID, AI_TECH_CHAPTER, AI_TECH_PARTS],
-  ['software', SOFTWARE_CHAPTER_ID, SOFTWARE_CHAPTER], ['pcb', PCB_CHAPTER_ID, PCB_CHAPTER, PCB_PARTS], ['net', NET_CHAPTER_ID, NET_CHAPTER, NET_PARTS, NET_SLUGS], ['net', VEILIG_CHAPTER_ID, VEILIG_CHAPTER, VEILIG_PARTS, VEILIG_SLUGS],
+  ['software', SOFTWARE_CHAPTER_ID, SOFTWARE_CHAPTER, SOFTWARE_PARTS], ['pcb', PCB_CHAPTER_ID, PCB_CHAPTER, PCB_PARTS], ['net', NET_CHAPTER_ID, NET_CHAPTER, NET_PARTS, NET_SLUGS], ['net', VEILIG_CHAPTER_ID, VEILIG_CHAPTER, VEILIG_PARTS, VEILIG_SLUGS],
   ['app', APP_CHAPTER_ID, APP_CHAPTER, APP_PARTS], ['reken', REKEN_CHAPTER_ID, REKEN_CHAPTER], ['verhaal', VERHAAL_CHAPTER_ID, VERHAAL_CHAPTER],
   ['diep', DIEP_CHAPTER_ID, DIEP_CHAPTER], ['vak', VAK_CHAPTER_ID, VAK_CHAPTER, VAK_PARTS], ['geschiedenis', GESCHIEDENIS_CHAPTER_ID, GESCHIEDENIS_CHAPTER, GESCHIEDENIS_PARTS],
   ['toekomst', TOEKOMST_CHAPTER_ID, TOEKOMST_CHAPTER], ['ideeen', IDEEEN_CHAPTER_ID, IDEEEN_CHAPTER, IDEEEN_PARTS], ['soft', SOFT_CHAPTER_ID, SOFT_CHAPTER], ['aip', AIP_CHAPTER_ID, AIP_CHAPTER], ['sdata', SDATA_CHAPTER_ID, SDATA_CHAPTER], ['bev', BEV_CHAPTER_ID, BEV_CHAPTER, BEV_PARTS], ['ruimte', RUIMTE_CHAPTER_ID, RUIMTE_CHAPTER, RUIMTE_PARTS], ['maak', MAAK_CHAPTER_ID, MAAK_CHAPTER],

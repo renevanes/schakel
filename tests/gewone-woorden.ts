@@ -6,6 +6,8 @@
 
 /** Gewone woorden: gewoon Nederlands of Engels, of een samenstelling van woorden die al uitgelegd zijn. Kleine letters. */
 export const GEWOON: string[] = [
+  /* Besturingssysteem van binnen (16-2) */
+  'bloknummers', 'cgroups', 'desktops', 'dringende', 'earliest', 'eject', 'entitled', 'exception', 'exec', 'fabrikantnummer', 'fork', 'fsync', 'gebruikersstand', 'hoogstnodige', 'inode', 'mmap', 'namespaces', 'netwerkkaarten', 'opstartcode', 'processorgebruik', 'productnummer', 'rwxr-x---', 'segmentatiefout', 'segmentation', 'sticks', 'strace', 'takenbeheer', 'tijdonderbreking', 'tussengeheugens', 'tussenvormen', 'uitwerpen', 'uitzonderingsniveaus', 'vendor', 'vertaaltabel', 'vroegste', 'weggegooide', 'wifichips', 'wisopdracht',
   /* Programmeerbare chips (18-5) */
   'always', 'bakes', 'bakt', 'bewijsgereedschap', 'bouwregels', 'bouwtekening', 'chipbedrijven', 'clk', 'detours', 'doorgeefdraad', 'doorwerkt', 'fabrieksronde', 'flexibeler', 'geluidschip', 'inkopen', 'insteltijd', 'klokperiode', 'maskerset', 'meetschakeling', 'netwerkapparatuur', 'omgerekende', 'omwegen', 'onbedoeld', 'opvolgers', 'plaatselijk', 'processorontwerp', 'proefopstelling', 'programmeerkabel', 'regelwerk', 'simplifies', 'simulating', 'successors', 'testbanken', 'testbenches', 'unintended', 'vereenvoudigt', 'vuistregels', 'zoekproblemen', 'ís',
   /* Analoge elektronica (18-4) */
