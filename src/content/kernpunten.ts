@@ -1642,7 +1642,7 @@ export const KERNPUNTEN: Record<string, Point[]> = {
     ["Houd alleen wat je terugvindt, zeker bij werkstukken, gezondheid of geld.", "Keep only what you can find again, especially for school work, health or money."],
   ],
   'ai-zo-wordt-een-chatbot-gemaakt': [
-    ["Een taalmodel leest eerst een enorme stapel tekst en raadt steeds wat er volgt: voortrainen.", "A language model first reads a huge pile of text and keeps guessing what comes next: pre-training."],
+    ["Een taalmodel leest eerst een enorme stapel tekst en raadt steeds wat er volgt: voortrainen.", "A language model first reads a huge pile of text and keeps guessing what comes next: pretraining."],
     ["Daarna leert het van mensen hoe een goed antwoord eruitziet: fijnafstemmen.", "Then it learns from people what a good answer looks like: fine-tuning."],
     ["Testers zoeken fouten en gevaarlijke antwoorden voordat een chatbot uitkomt.", "Testers look for mistakes and harmful answers before a chatbot is released."],
   ],
@@ -1673,8 +1673,8 @@ export const KERNPUNTEN: Record<string, Point[]> = {
   ],
   'ai-een-mens-beslist': [
     ["Een AI doet een voorstel; hij kent de gevolgen niet en kan niet ter verantwoording worden geroepen. Een mens beslist.", "An AI makes a proposal; it does not know the consequences and cannot be held to account. A person decides."],
-    ["Hoe groter de gevolgen van een fout en hoe lastiger te herstellen, hoe meer een mens moet meekijken.", "The bigger the consequences of a mistake and the harder to put right, the more a person must look along."],
-    ["Alleen op Akkoord klikken is geen toezicht: echt meekijken vraagt tijd, kennis en de vrijheid om nee te zeggen.", "Only clicking Approve is not oversight: really looking along takes time, knowledge and the freedom to say no."],
+    ["Hoe groter de gevolgen van een fout en hoe lastiger te herstellen, hoe meer een mens moet meekijken.", "The bigger the consequences of a mistake and the harder to put right, the more closely a person must keep watch."],
+    ["Alleen op Akkoord klikken is geen toezicht: echt meekijken vraagt tijd, kennis en de vrijheid om nee te zeggen.", "Only clicking Approve is not oversight: really keeping watch takes time, knowledge and the freedom to say no."],
   ],
   'ai-ai-en-de-wereld': [
     ["AI leert van mensen, en dus ook van hun vooroordelen.", "AI learns from people, and so also from their biases."],

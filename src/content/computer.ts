@@ -160,7 +160,7 @@ export function computer(): Built {
     ];
     specs.push({ title: ['Pak een nieuw bord: dit wordt bord 1 van je computer. Verbind links en rechts de plus-rijen en de min-rijen.', 'Take a new board: this becomes board 1 of your computer. Join the plus rails and the minus rails on the left and right.'], add: rails,
       why: ['Je computer krijgt eigen borden. Je rekenmachine van 255 mag blijven staan. De geheugenchip krijgt stroom van beide kanten, dus beide kanten moeten plus en min hebben.', 'Your computer gets its own boards. Your calculator up to 255 can stay as it is. The memory chip gets power from both sides, so both sides need plus and minus.'],
-      without: ['Zonder deze draadjes heeft maar één kant van het bord stroom.', 'Without these leads only one side of the board has power.'] });
+      without: ['Zonder deze draadjes heeft maar één kant van het bord stroom.', 'Without these wires only one side of the board has power.'] });
     /* Het poortje krijgt zijn plek meteen, zodat de lampjes er niet onder komen. */
     const U1 = k.chip('AS6C1008', 1, 'U1', 1), U2 = k.chip('74HC245', 34, 'U2', 1);
     specs.push({ title: ['Druk de geheugenchip in: de brede AS6C1008, inkeping naar rij 1. Hij is zo breed dat hij in kolom c en kolom g staat.', 'Press in the memory chip: the wide AS6C1008, notch towards row 1. It is so wide that it sits in column c and column g.'], add: [U1],
@@ -179,9 +179,9 @@ export function computer(): Built {
       without: ['Dan slaapt de chip, en zie je niets uit het geheugen.', 'Then the chip sleeps, and you see nothing from the memory.'] });
     const pins = ['U1.12', 'U1.11', 'U1.10', 'U1.9'];
     const plek = ['U1.12', 'U1.11', 'U1.10', 'U1.9'].map((ref, i) => name(toggle(P, ref, 'P' + (i + 1)), ['Plek ' + (1 << i), 'Place ' + (1 << i)]));
-    specs.push({ title: ['Vier draadjes kiezen de plek: 1, 2, 4 en 8. Steek het andere eind in min voor 0 en in plus voor 1.', 'Four leads choose the place: 1, 2, 4 and 8. Put the other end in minus for 0 and in plus for 1.'], add: plek,
-      why: ['Elke plek in het geheugen heeft een nummer: het adres. Met vier draadjes kies je een adres van 0 tot en met 15.', 'Every place in the memory has a number: the address. With four leads you choose an address from 0 to 15.'],
-      without: ['Zonder deze draadjes weet de chip niet welke plek je bedoelt.', 'Without these leads the chip does not know which place you mean.'] });
+    specs.push({ title: ['Vier draadjes kiezen de plek: 1, 2, 4 en 8. Steek het andere eind in min voor 0 en in plus voor 1.', 'Four wires choose the place: 1, 2, 4 and 8. Put the other end in minus for 0 and in plus for 1.'], add: plek,
+      why: ['Elke plek in het geheugen heeft een nummer: het adres. Met vier draadjes kies je een adres van 0 tot en met 15.', 'Every place in the memory has a number: the address. With four wires you choose an address from 0 to 15.'],
+      without: ['Zonder deze draadjes weet de chip niet welke plek je bedoelt.', 'Without these wires the chip does not know which place you mean.'] });
     const lamps = ['U1.13', 'U1.14', 'U1.15', 'U1.17', 'U1.18', 'U1.19', 'U1.20', 'U1.21'].map((ref, i) => k.lamp(ref, 'Q' + (i + 1), String(1 << i), 'red'));
     specs.push({ title: ['Rode lampjes op de datapootjes van de chip: 1 tot en met 8.', 'Red lights on the data pins of the chip: 1 to 8.'], add: lamps.slice(0, 4).flat(),
       why: ['Op de datapootjes zet de chip het getal dat op de gekozen plek staat. Elk lampje krijgt een stroomrem van 1k.', 'The chip puts the number from the chosen place on its data pins. Every light gets a 1k brake.'],
@@ -191,17 +191,17 @@ export function computer(): Built {
       without: ['Dan zie je alleen de kleine helft van het getal.', 'Then you only see the small half of the number.'] });
     specs.push({ title: ['Druk het poortje in: een 74HC245, inkeping naar rij 1. Geef het stroom, met een schijfje.', 'Press in the gate: a 74HC245, notch towards row 1. Power it, with a disc.'], add: [U2, ...k.supply('U2')],
       why: ['Het poortje zet jouw getal op de datapootjes, maar alleen als je op Schrijf drukt. De rest van de tijd staat het open en mag de chip zelf praten.', 'The gate puts your number on the data pins, but only when you press Write. The rest of the time it stays out of the way and the chip may talk.'],
-      without: ['Zonder poortje duwen jouw draadjes en de chip tegelijk op dezelfde pootjes. Wie wint is dan toeval.', 'Without the gate your leads and the chip push on the same pins at the same time. Who wins is then pure chance.'] });
+      without: ['Zonder poortje duwen jouw draadjes en de chip tegelijk op dezelfde pootjes. Wie wint is dan toeval.', 'Without the gate your wires and the chip push on the same pins at the same time. Who wins is then pure chance.'] });
     const data = later.data = ['U2.2', 'U2.3', 'U2.4', 'U2.5', 'U2.6', 'U2.7', 'U2.8', 'U2.9'].map((ref, i) => name(toggle(P, ref, 'D' + (i + 1)), ['Getal ' + (1 << i), 'Number ' + (1 << i)]));
-    specs.push({ title: ['Acht draadjes maken het getal dat je wilt bewaren: 1 tot en met 128. Pootje 1 van het poortje naar plus.', 'Eight leads make the number you want to store: 1 to 128. Pin 1 of the gate to plus.'], add: [...data, k.tie('U2.1', '+')],
+    specs.push({ title: ['Acht draadjes maken het getal dat je wilt bewaren: 1 tot en met 128. Pootje 1 van het poortje naar plus.', 'Eight wires make the number you want to store: 1 to 128. Pin 1 of the gate to plus.'], add: [...data, k.tie('U2.1', '+')],
       why: ['Pootje 1 op plus zegt: van links naar rechts. Wat links op het poortje staat, komt rechts eruit.', 'Pin 1 on plus says: from left to right. What is on the left of the gate comes out on the right.'],
       without: ['Zweeft pootje 1, dan weet het poortje niet welke kant op.', 'If pin 1 floats, the gate does not know which way to go.'] });
     const bus = ['U2.18', 'U2.17', 'U2.16', 'U2.15', 'U2.14', 'U2.13', 'U2.12', 'U2.11'].map((ref, i) => name(k.wire(ref, ['U1.13', 'U1.14', 'U1.15', 'U1.17', 'U1.18', 'U1.19', 'U1.20', 'U1.21'][i], 'blue'), ['Bus ' + (1 << i), 'Bus ' + (1 << i)]));
-    specs.push({ title: ['Blauwe draadjes van de rechterkant van het poortje naar de datapootjes van de chip, voor 1 tot en met 8.', 'Blue leads from the right side of the gate to the data pins of the chip, for 1 to 8.'], add: bus.slice(0, 4),
-      why: ['Dit zijn de eerste draadjes van de bus: de weg waarover getallen reizen. Straks praten er meer blokjes over dezelfde bus.', 'These are the first leads of the bus: the road numbers travel along. Later more blocks will talk over the same bus.'],
+    specs.push({ title: ['Blauwe draadjes van de rechterkant van het poortje naar de datapootjes van de chip, voor 1 tot en met 8.', 'Blue wires from the right side of the gate to the data pins of the chip, for 1 to 8.'], add: bus.slice(0, 4),
+      why: ['Dit zijn de eerste draadjes van de bus: de weg waarover getallen reizen. Straks praten er meer blokjes over dezelfde bus.', 'These are the first wires of the bus: the road numbers travel along. Later more blocks will talk over the same bus.'],
       without: ['Mist er één, dan komt dat bit nooit in het geheugen. Het getal is dan precies zoveel te klein.', 'If one is missing, that bit never reaches the memory. The number is then too small by exactly that amount.'] });
     specs.push({ title: ['En voor 16 tot en met 128.', 'And for 16 to 128.'], add: bus.slice(4),
-      why: ['Acht draadjes naast elkaar: een bus van acht bits.', 'Eight leads side by side: a bus of eight bits.'],
+      why: ['Acht draadjes naast elkaar: een bus van acht bits.', 'Eight wires side by side: a bus of eight bits.'],
       without: ['Dan onthoudt het geheugen alleen de kleine helft van je getal.', 'Then the memory only keeps the small half of your number.'] });
     const S = k.button(50, 'S', 1), node = onBoard(1, 'e50');
     P.name('Snode', node, onBoard(1, 'f50'));
@@ -224,12 +224,12 @@ export function computer(): Built {
   {
     const specs: Spec[] = [];
     specs.push(carry(later.plek,
-      ['Je geheugen van de vorige les is bord 1. Trek de vier draadjes Plek uit de chip.', 'Your memory from the previous lesson is board 1. Pull the four Place leads out of the chip.'],
-      ['De plek komt straks van een kiezer. Die kiest tussen jouw draadjes en de programmateller.', 'The place will come from a chooser. It chooses between your leads and the program counter.'],
-      ['Blijven ze zitten, dan duwen de draadjes en de kiezer tegen elkaar in. Dan weet je niet welke plek de chip leest.', 'If they stay in, the leads and the chooser push against each other. Then you cannot tell which place the chip reads.']));
+      ['Je geheugen van de vorige les is bord 1. Trek de vier draadjes Plek uit de chip.', 'Your memory from the previous lesson is board 1. Pull the four Place wires out of the chip.'],
+      ['De plek komt straks van een kiezer. Die kiest tussen jouw draadjes en de programmateller.', 'The place will come from a chooser. It chooses between your wires and the program counter.'],
+      ['Blijven ze zitten, dan duwen de draadjes en de kiezer tegen elkaar in. Dan weet je niet welke plek de chip leest.', 'If they stay in, the wires and the chooser push against each other. Then you cannot tell which place the chip reads.']));
     specs.push({ title: ['Leg bord 2 rechts naast bord 1 en geef het stroom.', 'Place board 2 to the right of board 1 and give it power.'], add: k.board(2),
-      why: ['Twee draadjes brengen plus en min van bord 1 naar bord 2. De andere draadjes verbinden de rijen van bord 2.', 'Two leads bring plus and minus from board 1 to board 2. The other leads join the rails of board 2.'],
-      without: ['Zonder deze draadjes heeft bord 2 geen stroom, of maar op een deel van de rijen.', 'Without these leads board 2 has no power, or only on part of its rails.'] });
+      why: ['Twee draadjes brengen plus en min van bord 1 naar bord 2. De andere draadjes verbinden de rijen van bord 2.', 'Two wires bring plus and minus from board 1 to board 2. The other wires join the rails of board 2.'],
+      without: ['Zonder deze draadjes heeft bord 2 geen stroom, of maar op een deel van de rijen.', 'Without these wires board 2 has no power, or only on part of its rails.'] });
     const U3 = k.chip('74HC161', 2, 'U3', 2), U4 = k.chip('74HC157', 12, 'U4', 2), U5 = k.chip('74HC14', 23, 'U5', 2);
     specs.push({ title: ['Druk drie blokjes in op bord 2, inkepingen naar rij 1: een 74HC161, een 74HC157 en een 74HC14. Geef ze stroom, elk met een schijfje.', 'Press three blocks into board 2, notches towards row 1: a 74HC161, a 74HC157 and a 74HC14. Power them, each with a disc.'], add: [U3, U4, U5, ...k.supply('U3'), ...k.supply('U4'), ...k.supply('U5')],
       why: ['De 74HC161 wordt de programmateller: hij wijst aan welke plek aan de beurt is. De 74HC157 is de kiezer. De 74HC14 maakt van een druk op de knop één nette tik.', 'The 74HC161 becomes the program counter: it points at the place whose turn it is. The 74HC157 is the chooser. The 74HC14 turns a press of the button into one clean tick.'],
@@ -259,16 +259,16 @@ export function computer(): Built {
       why: ['Tel de waarden op van de gele lampjes die branden. Dat is de plek die aan de beurt is.', 'Add up the values of the yellow lights that are on. That is the place whose turn it is.'],
       without: ['Dan telt de teller wel, maar zie je niet waar hij is.', 'Then the counter still counts, but you cannot see where it is.'] });
     const hand = ['U4.2', 'U4.5', 'U4.11', 'U4.14'].map((ref, i) => name(toggle(P, ref, 'P' + (i + 1), 2), ['Plek ' + (1 << i), 'Place ' + (1 << i)]));
-    const H = name(toggle(P, 'U4.1', 'H', 2), ['Draadje Teller', 'Counter lead']);
-    specs.push({ title: ['De vier draadjes Plek komen nu in de kiezer, op bord 2. Pootje 15 naar min. Het draadje Teller in pootje 1: min is jij kiest, plus is de teller kiest.', 'The four Place leads now go into the chooser, on board 2. Pin 15 to minus. The Counter lead in pin 1: minus means you choose, plus means the counter chooses.'], add: [...hand, k.tie('U4.15', '-'), H],
+    const H = name(toggle(P, 'U4.1', 'H', 2), ['Draadje Teller', 'Counter wire']);
+    specs.push({ title: ['De vier draadjes Plek komen nu in de kiezer, op bord 2. Pootje 15 naar min. Het draadje Teller in pootje 1: min is jij kiest, plus is de teller kiest.', 'The four Place wires now go into the chooser, on board 2. Pin 15 to minus. The Counter wire in pin 1: minus means you choose, plus means the counter chooses.'], add: [...hand, k.tie('U4.15', '-'), H],
       why: ['Zo kun je nog steeds zelf een programma in het geheugen zetten. Daarna laat je de teller de plekken langslopen.', 'That way you can still put a program into the memory yourself. Then you let the counter walk past the places.'],
-      without: ['Zonder draadje Teller weet de kiezer niet naar wie hij moet luisteren.', 'Without the Counter lead the chooser does not know whom to listen to.'] });
+      without: ['Zonder draadje Teller weet de kiezer niet naar wie hij moet luisteren.', 'Without the Counter wire the chooser does not know whom to listen to.'] });
     later.pcmux = [k.wire('U3.14', 'U4.3', 'yellow'), k.wire('U3.13', 'U4.6', 'yellow'), k.wire('U3.12', 'U4.10', 'yellow'), k.wire('U3.11', 'U4.13', 'yellow')];
     specs.push({ title: ['De teller gaat naar de andere ingangen van de kiezer.', 'The counter goes to the other inputs of the chooser.'], add: later.pcmux,
       why: ['Elke ingang van de kiezer heeft een tweelingbroer. Pootje 1 bepaalt wie van de twee doorgaat.', 'Every input of the chooser has a twin. Pin 1 decides which of the two goes through.'],
       without: ['Mist er één, dan slaat de teller plekken over als hij kiest.', 'If one is missing, the counter skips places when it chooses.'] });
     const addr = ['U4.4', 'U4.7', 'U4.9', 'U4.12'].map((ref, i) => name(k.wire(ref, 'A' + i, 'orange'), ['Adres ' + (1 << i), 'Address ' + (1 << i)]));
-    specs.push({ title: ['Lange oranje draadjes van de kiezer naar de adrespootjes van de geheugenchip op bord 1.', 'Long orange leads from the chooser to the address pins of the memory chip on board 1.'], add: addr,
+    specs.push({ title: ['Lange oranje draadjes van de kiezer naar de adrespootjes van de geheugenchip op bord 1.', 'Long orange wires from the chooser to the address pins of the memory chip on board 1.'], add: addr,
       why: ['Dit is de adresbus. Wat de kiezer doorlaat, is de plek die de chip leest of schrijft.', 'This is the address bus. What the chooser lets through is the place the chip reads or writes.'],
       without: ['Mist er één, dan zweeft dat adrespootje en leest de chip steeds een andere plek.', 'If one is missing, that address pin floats and the chip keeps reading a different place.'] });
     specs.push({ title: ['Sluit de voeding aan op bord 1 en druk op Terug.', 'Connect the power to board 1 and press Back.'], add: [PWR('L')],
@@ -281,12 +281,12 @@ export function computer(): Built {
   {
     const specs: Spec[] = [];
     specs.push(carry(later.enable,
-      ['Je computer van de vorige les. Trek de draadjes van pootje 7 en pootje 10 van de teller op bord 2 naar plus eruit.', 'Your computer from the previous lesson. Pull out the leads from pin 7 and pin 10 of the counter on board 2 to plus.'],
+      ['Je computer van de vorige les. Trek de draadjes van pootje 7 en pootje 10 van de teller op bord 2 naar plus eruit.', 'Your computer from the previous lesson. Pull out the wires from pin 7 and pin 10 of the counter on board 2 to plus.'],
       ['De teller mag niet meer bij elke tik verder. Straks zegt een geheugenvakje wanneer het mag: alleen bij Halen.', 'The counter may no longer move on at every tick. Soon a memory box says when it may: only at Fetch.'],
       ['Blijven ze zitten, dan duwen ze tegen het geheugenvakje in. Dan telt de teller twee keer per opdracht.', 'If they stay in, they push against the memory box. Then the counter counts twice per instruction.']));
     specs.push({ title: ['Leg bord 3 rechts naast bord 2 en geef het stroom.', 'Place board 3 to the right of board 2 and give it power.'], add: k.board(3),
       why: ['Op bord 3 komt de besturing: het deel dat zegt wat er bij elke tik gebeurt.', 'Board 3 gets the control: the part that says what happens at every tick.'],
-      without: ['Zonder deze draadjes heeft bord 3 geen stroom, of maar op een deel van de rijen.', 'Without these leads board 3 has no power, or only on part of its rails.'] });
+      without: ['Zonder deze draadjes heeft bord 3 geen stroom, of maar op een deel van de rijen.', 'Without these wires board 3 has no power, or only on part of its rails.'] });
     const U6 = k.chip('74HC74', 2, 'U6', 3), U7 = k.chip('74HC161', 11, 'U7', 3), U8 = k.chip('74HC161', 21, 'U8', 3);
     specs.push({ title: ['Druk drie blokjes in op bord 3, inkepingen naar rij 1: een 74HC74 en twee 74HC161. Geef ze stroom, elk met een schijfje.', 'Press three blocks into board 3, notches towards row 1: a 74HC74 and two 74HC161. Power them, each with a disc.'], add: [U6, U7, U8, ...k.supply('U6'), ...k.supply('U7'), ...k.supply('U8')],
       why: ['Het geheugenvakje in de 74HC74 onthoudt de fase: Halen of Doen. De twee 74HC161 worden samen het opdrachtregister: daar staat de opdracht die de computer nu uitvoert.', 'The memory box in the 74HC74 remembers the phase: Fetch or Do. The two 74HC161 together become the instruction register: it holds the instruction the computer is carrying out now.'],
@@ -294,7 +294,7 @@ export function computer(): Built {
     specs.push({ title: ['Het vakje Fase: pootje 4 naar plus, pootje 6 terug naar pootje 2. Het tweede vakje gebruik je niet: pootjes 10 en 13 naar plus, 11 en 12 naar min.', 'The Phase box: pin 4 to plus, pin 6 back to pin 2. You do not use the second box: pins 10 and 13 to plus, 11 and 12 to minus.'],
       add: [k.tie('U6.4', '+'), k.wire('U6.6', 'U6.2'), ...k.ties(['U6.10', 'U6.13'], '+'), ...k.ties(['U6.11', 'U6.12'], '-')],
       why: ['Pootje 6 is het omgekeerde van wat het vakje onthoudt. Gaat dat terug naar de ingang, dan wisselt het vakje bij elke tik: Halen, Doen, Halen, Doen.', 'Pin 6 is the opposite of what the box remembers. When that goes back to the input, the box flips at every tick: Fetch, Do, Fetch, Do.'],
-      without: ['Zonder dat draadje blijft de fase hangen en doet de computer steeds hetzelfde.', 'Without that lead the phase gets stuck and the computer keeps doing the same thing.'] });
+      without: ['Zonder dat draadje blijft de fase hangen en doet de computer steeds hetzelfde.', 'Without that wire the phase gets stuck and the computer keeps doing the same thing.'] });
     specs.push({ title: ['Stap en Terug gaan ook naar bord 3: de tik naar pootje 3 van de 74HC74 en pootje 2 van beide 74HC161, Terug naar hun pootje 1.', 'Step and Back also go to board 3: the tick to pin 3 of the 74HC74 and pin 2 of both 74HC161, Back to their pin 1.'],
       add: [...(later.phaseclk = [k.wire('U3.2', 'U6.3', 'purple'), k.wire('U6.3', 'U7.2', 'purple')]), k.wire('U7.2', 'U8.2', 'purple'), k.wire('Wnode', 'U6.1'), k.wire('U6.1', 'U7.1'), k.wire('U7.1', 'U8.1')],
       why: ['Alle blokjes met geheugen krijgen dezelfde tik. Terug zet alles in één keer op de beginstand: plek 0, fase Halen, opdracht leeg.', 'All blocks with memory get the same tick. Back puts everything in its starting state at once: place 0, phase Fetch, instruction empty.'],
@@ -307,7 +307,7 @@ export function computer(): Built {
       without: ['Dan neemt het register bij elke tik iets nieuws over, of nooit.', 'Then the register takes over something new at every tick, or never.'] });
     const bus = ['U1.13', 'U1.14', 'U1.15', 'U1.17', 'U1.18', 'U1.19', 'U1.20', 'U1.21'], into = ['U7.3', 'U7.4', 'U7.5', 'U7.6', 'U8.3', 'U8.4', 'U8.5', 'U8.6'];
     const fetch = bus.map((b, i) => name(k.wire(b, into[i], 'blue'), ['Bus ' + (1 << i), 'Bus ' + (1 << i)]));
-    specs.push({ title: ['Lange blauwe draadjes van de bus op bord 1 naar het opdrachtregister, voor 1 tot en met 8.', 'Long blue leads from the bus on board 1 to the instruction register, for 1 to 8.'], add: fetch.slice(0, 4),
+    specs.push({ title: ['Lange blauwe draadjes van de bus op bord 1 naar het opdrachtregister, voor 1 tot en met 8.', 'Long blue wires from the bus on board 1 to the instruction register, for 1 to 8.'], add: fetch.slice(0, 4),
       why: ['De kleine helft van de opdracht zegt straks met welke plek de computer iets doet.', 'The small half of the instruction will say which place the computer works with.'],
       without: ['Mist er één, dan komt de opdracht verkeerd aan.', 'If one is missing, the instruction arrives wrong.'] });
     specs.push({ title: ['En voor 16 tot en met 128.', 'And for 16 to 128.'], add: fetch.slice(4),
@@ -333,7 +333,7 @@ export function computer(): Built {
   {
     const specs: Spec[] = [];
     specs.push(carry(later.pcmux,
-      ['Je computer van de vorige les. Trek de vier gele draadjes van de teller naar de kiezer op bord 2 eruit.', 'Your computer from the previous lesson. Pull out the four yellow leads from the counter to the chooser on board 2.'],
+      ['Je computer van de vorige les. Trek de vier gele draadjes van de teller naar de kiezer op bord 2 eruit.', 'Your computer from the previous lesson. Pull out the four yellow wires from the counter to the chooser on board 2.'],
       ['Bij Doen moet de chip straks de plek uit de opdracht lezen, niet de plek van de teller. Een tweede kiezer komt ertussen.', 'At Do the chip must soon read the place from the instruction, not the place of the counter. A second chooser goes in between.'],
       ['Blijven ze zitten, dan duwen de teller en de tweede kiezer tegen elkaar in.', 'If they stay in, the counter and the second chooser push against each other.']));
     const U14 = k.chip('74HC157', 44, 'U14', 2), U13 = k.chip('74HC138', 40, 'U13', 3);
@@ -346,7 +346,7 @@ export function computer(): Built {
       without: ['Mist er één, dan slaat de computer plekken over.', 'If one is missing, the computer skips places.'] });
     specs.push({ title: ['De fase kiest: pootje 5 van de 74HC74 naar pootje 1 van de nieuwe kiezer. Zijn uitgangen naar de oude kiezer.', 'The phase chooses: pin 5 of the 74HC74 to pin 1 of the new chooser. Its outputs go to the old chooser.'],
       add: [k.wire('U6.5', 'U14.1', 'orange'), ...['U14.4', 'U14.7', 'U14.9', 'U14.12'].map((y, i) => k.wire(y, ['U4.3', 'U4.6', 'U4.10', 'U4.13'][i], 'orange'))],
-      why: ['Pootje 5 is hoog bij Doen. Dan laat de nieuwe kiezer de plek uit de opdracht door. De oude kiezer laat die door naar de chip als het draadje Teller op 1 staat.', 'Pin 5 is high at Do. Then the new chooser lets the place from the instruction through. The old chooser passes it on to the chip when the Counter lead is on 1.'],
+      why: ['Pootje 5 is hoog bij Doen. Dan laat de nieuwe kiezer de plek uit de opdracht door. De oude kiezer laat die door naar de chip als het draadje Teller op 1 staat.', 'Pin 5 is high at Do. Then the new chooser lets the place from the instruction through. The old chooser passes it on to the chip when the Counter wire is on 1.'],
       without: ['Dan blijft de chip steeds de plek van de teller lezen.', 'Then the chip keeps reading the place of the counter.'] });
     specs.push({ title: ['De vertaler: een 74HC138 op bord 3. Geef hem stroom, met een schijfje.', 'The translator: a 74HC138 on board 3. Power it, with a disc.'], add: [U13, ...k.supply('U13')],
       why: ['De vertaler kijkt naar de grote helft van de opdracht en maakt precies één uitgang laag: de uitgang van die opdracht.', 'The translator looks at the big half of the instruction and makes exactly one output low: the output of that instruction.'],
@@ -357,7 +357,7 @@ export function computer(): Built {
       without: ['Dan voert de computer ook bij Halen opdrachten uit, en gaat alles door elkaar.', 'Then the computer also carries out instructions at Fetch, and everything gets mixed up.'] });
     specs.push({ title: ['Leg bord 4 rechts naast bord 3 en geef het stroom.', 'Place board 4 to the right of board 3 and give it power.'], add: k.board(4),
       why: ['Op bord 4 komen het werkgetal en de uitgang.', 'Board 4 gets the working number and the output.'],
-      without: ['Zonder deze draadjes heeft bord 4 geen stroom, of maar op een deel van de rijen.', 'Without these leads board 4 has no power, or only on part of its rails.'] });
+      without: ['Zonder deze draadjes heeft bord 4 geen stroom, of maar op een deel van de rijen.', 'Without these wires board 4 has no power, or only on part of its rails.'] });
     const U9 = k.chip('74HC161', 1, 'U9', 4), U10 = k.chip('74HC161', 14, 'U10', 4), U11 = k.chip('74HC161', 32, 'U11', 4), U12 = k.chip('74HC161', 45, 'U12', 4);
     specs.push({ title: ['Druk vier 74HC161 in op bord 4, inkepingen naar rij 1. Geef ze stroom, elk met een schijfje.', 'Press four 74HC161 into board 4, notches towards row 1. Power them, each with a disc.'], add: [U9, U10, U11, U12, ...['U9', 'U10', 'U11', 'U12'].flatMap((id) => k.supply(id))],
       why: ['De bovenste twee onthouden samen het werkgetal: het getal waar de computer mee rekent. De onderste twee onthouden de uitgang: wat de computer laat zien.', 'The top two together remember the working number: the number the computer calculates with. The bottom two remember the output: what the computer shows.'],
@@ -369,7 +369,7 @@ export function computer(): Built {
     const bus = ['U1.13', 'U1.14', 'U1.15', 'U1.17', 'U1.18', 'U1.19', 'U1.20', 'U1.21'], intoA = ['U9.3', 'U9.4', 'U9.5', 'U9.6', 'U10.3', 'U10.4', 'U10.5', 'U10.6'];
     const toA = bus.map((b, i) => name(k.wire(b, intoA[i], 'blue'), ['Bus ' + (1 << i), 'Bus ' + (1 << i)]));
     later.busA = toA;
-    specs.push({ title: ['Lange blauwe draadjes van de bus op bord 1 naar het werkgetal, voor 1 tot en met 8.', 'Long blue leads from the bus on board 1 to the working number, for 1 to 8.'], add: toA.slice(0, 4),
+    specs.push({ title: ['Lange blauwe draadjes van de bus op bord 1 naar het werkgetal, voor 1 tot en met 8.', 'Long blue wires from the bus on board 1 to the working number, for 1 to 8.'], add: toA.slice(0, 4),
       why: ['Bij de opdracht Laad neemt het werkgetal over wat op de bus staat.', 'For the Load instruction the working number takes over what is on the bus.'],
       without: ['Mist er één, dan laadt de computer een verkeerd getal.', 'If one is missing, the computer loads a wrong number.'] });
     specs.push({ title: ['En voor 16 tot en met 128.', 'And for 16 to 128.'], add: toA.slice(4),
@@ -401,12 +401,12 @@ export function computer(): Built {
   {
     const specs: Spec[] = [];
     specs.push(carry([...later.busA, ...later.loadA],
-      ['Je computer van de vorige les. Trek de acht blauwe draadjes van de bus naar het werkgetal eruit, en het oranje draadje van pootje 14 van de vertaler.', 'Your computer from the previous lesson. Pull out the eight blue leads from the bus to the working number, and the orange lead from pin 14 of the translator.'],
+      ['Je computer van de vorige les. Trek de acht blauwe draadjes van de bus naar het werkgetal eruit, en het oranje draadje van pootje 14 van de vertaler.', 'Your computer from the previous lesson. Pull out the eight blue wires from the bus to the working number, and the orange wire from pin 14 of the translator.'],
       ['Het werkgetal krijgt straks zijn getal van een kiezer: van de bus bij Laad, van het rekenhart bij Plus en Min. En het laadt nu bij drie opdrachten in plaats van één.', 'The working number will get its number from a chooser: from the bus at Load, from the calculating heart at Plus and Minus. And it now loads at three instructions instead of one.'],
       ['Blijven ze zitten, dan duwen de bus en de kiezer tegen elkaar in.', 'If they stay in, the bus and the chooser push against each other.']));
     specs.push({ title: ['Leg bord 5 rechts naast bord 4 en geef het stroom.', 'Place board 5 to the right of board 4 and give it power.'], add: k.board(5),
       why: ['Op bord 5 komt het rekenhart van je computer, net als in Rekenen tot 255.', 'Board 5 gets the calculating heart of your computer, just like in Calculating up to 255.'],
-      without: ['Zonder deze draadjes heeft bord 5 geen stroom, of maar op een deel van de rijen.', 'Without these leads board 5 has no power, or only on part of its rails.'] });
+      without: ['Zonder deze draadjes heeft bord 5 geen stroom, of maar op een deel van de rijen.', 'Without these wires board 5 has no power, or only on part of its rails.'] });
     const U16 = k.chip('74HC86', 1, 'U16', 5), U17 = k.chip('74HC86', 11, 'U17', 5), U18 = k.chip('74HC283', 21, 'U18', 5), U19 = k.chip('74HC283', 31, 'U19', 5);
     const U20 = k.chip('74HC157', 42, 'U20', 5), U21 = k.chip('74HC157', 53, 'U21', 5), U15 = k.chip('74HC08', 51, 'U15', 3);
     specs.push({ title: ['Het rekenhart op bord 5: twee 74HC86 en twee 74HC283, inkepingen naar rij 1. Geef ze stroom, elk met een schijfje.', 'The calculating heart on board 5: two 74HC86 and two 74HC283, notches towards row 1. Power them, each with a disc.'], add: [U16, U17, U18, U19, ...['U16', 'U17', 'U18', 'U19'].flatMap((id) => k.supply(id))],
@@ -416,7 +416,7 @@ export function computer(): Built {
     const xin = ['U16.1', 'U16.4', 'U16.9', 'U16.12', 'U17.1', 'U17.4', 'U17.9', 'U17.12'], xm = ['U16.2', 'U16.5', 'U16.10', 'U16.13', 'U17.2', 'U17.5', 'U17.10', 'U17.13'], xout = ['U16.3', 'U16.6', 'U16.8', 'U16.11', 'U17.3', 'U17.6', 'U17.8', 'U17.11'];
     const ain = ['U18.5', 'U18.3', 'U18.14', 'U18.12', 'U19.5', 'U19.3', 'U19.14', 'U19.12'], bin = ['U18.6', 'U18.2', 'U18.15', 'U18.11', 'U19.6', 'U19.2', 'U19.15', 'U19.11'], sum = ['U18.4', 'U18.1', 'U18.13', 'U18.10', 'U19.4', 'U19.1', 'U19.13', 'U19.10'];
     const aOut = ['U9.14', 'U9.13', 'U9.12', 'U9.11', 'U10.14', 'U10.13', 'U10.12', 'U10.11'];
-    specs.push({ title: ['Lange blauwe draadjes van de bus naar de poortwachters op bord 5. Je tapt de bus af bij het opdrachtregister op bord 3.', 'Long blue leads from the bus to the gatekeepers on board 5. You tap the bus at the instruction register on board 3.'], add: bus.map((b, i) => name(k.wire(b, xin[i], 'blue'), ['Bus ' + (1 << i), 'Bus ' + (1 << i)])),
+    specs.push({ title: ['Lange blauwe draadjes van de bus naar de poortwachters op bord 5. Je tapt de bus af bij het opdrachtregister op bord 3.', 'Long blue wires from the bus to the gatekeepers on board 5. You tap the bus at the instruction register on board 3.'], add: bus.map((b, i) => name(k.wire(b, xin[i], 'blue'), ['Bus ' + (1 << i), 'Bus ' + (1 << i)])),
       why: ['Bij Plus en Min komt het tweede getal uit het geheugen, over de bus.', 'For Plus and Minus the second number comes from the memory, over the bus.'],
       without: ['Mist er één, dan rekent de computer met een verkeerd getal.', 'If one is missing, the computer calculates with a wrong number.'] });
     specs.push({ title: ['Aftrekken: bit 16 van de opdracht (bord 3) naar de andere ingang van alle acht poortwachters, en naar pootje 7 van de eerste opteller.', 'Subtract: bit 16 of the instruction (board 3) to the other input of all eight gatekeepers, and to pin 7 of the first adder.'],
@@ -424,9 +424,9 @@ export function computer(): Built {
       why: ['Plus is opdracht 2 (0010), Min is opdracht 3 (0011). Het enige verschil is bit 16. Is het 1, dan draaien de poortwachters het getal om en komt er 1 bij: zo wordt optellen aftrekken.', 'Plus is instruction 2 (0010), Minus is instruction 3 (0011). The only difference is bit 16. When it is 1, the gatekeepers flip the number and 1 is added: that turns adding into subtracting.'],
       without: ['Dan kan de computer alleen optellen, of rekent hij onzin.', 'Then the computer can only add, or it calculates nonsense.'] });
     specs.push({ title: ['De poortwachters naar de B-ingangen van de optellers. Pootje 9 van de eerste opteller naar pootje 7 van de tweede.', 'The gatekeepers to the B inputs of the adders. Pin 9 of the first adder to pin 7 of the second.'], add: [...xout.map((x, i) => k.wire(x, bin[i], 'blue')), k.wire('U18.9', 'U19.7', 'green')],
-      why: ['Wat niet past in de eerste opteller, gaat over één draadje naar de tweede. Daar is het 16 waard.', 'What does not fit in the first adder goes over one lead to the second. There it is worth 16.'],
-      without: ['Zonder dat draadje telt de computer alleen tot 15 goed.', 'Without that lead the computer only adds correctly up to 15.'] });
-    specs.push({ title: ['Lange draadjes van het werkgetal op bord 4 naar de A-ingangen van de optellers.', 'Long leads from the working number on board 4 to the A inputs of the adders.'], add: aOut.map((q, i) => name(k.wire(q, ain[i], 'red'), ['Werkgetal ' + (1 << i), 'Working number ' + (1 << i)])),
+      why: ['Wat niet past in de eerste opteller, gaat over één draadje naar de tweede. Daar is het 16 waard.', 'What does not fit in the first adder goes over one wire to the second. There it is worth 16.'],
+      without: ['Zonder dat draadje telt de computer alleen tot 15 goed.', 'Without that wire the computer only adds correctly up to 15.'] });
+    specs.push({ title: ['Lange draadjes van het werkgetal op bord 4 naar de A-ingangen van de optellers.', 'Long wires from the working number on board 4 to the A inputs of the adders.'], add: aOut.map((q, i) => name(k.wire(q, ain[i], 'red'), ['Werkgetal ' + (1 << i), 'Working number ' + (1 << i)])),
       why: ['Het rekenhart rekent werkgetal plus (of min) het getal van de bus.', 'The calculating heart computes working number plus (or minus) the number from the bus.'],
       without: ['Mist er één, dan klopt de som niet.', 'If one is missing, the sum is wrong.'] });
     specs.push({ title: ['Een rood lampje Over op pootje 9 van de tweede opteller.', 'A red light Over on pin 9 of the second adder.'], add: k.lamp('U19.9', 'over', ['Over', 'Over'][0], 'red'),
@@ -440,12 +440,12 @@ export function computer(): Built {
     specs.push({ title: ['De bus naar de ingangen voor 0 van de kiezers, de som naar de ingangen voor 1.', 'The bus to the 0 inputs of the choosers, the sum to the 1 inputs.'], add: [...xin.map((x, i) => k.wire(x, ma[i], 'blue')), ...sum.map((x, i) => k.wire(x, mb[i], 'green'))],
       why: ['Elke ingang heeft weer een tweelingbroer: het getal van de bus en de som.', 'Every input has a twin again: the number from the bus and the sum.'],
       without: ['Mist er één, dan laadt of rekent de computer dat bit verkeerd.', 'If one is missing, the computer loads or calculates that bit wrongly.'] });
-    specs.push({ title: ['Bit 32 van de opdracht naar pootje 1 van beide kiezers. Lange draadjes van de kiezers naar de ingangen van het werkgetal op bord 4.', 'Bit 32 of the instruction to pin 1 of both choosers. Long leads from the choosers to the inputs of the working number on board 4.'],
+    specs.push({ title: ['Bit 32 van de opdracht naar pootje 1 van beide kiezers. Lange draadjes van de kiezers naar de ingangen van het werkgetal op bord 4.', 'Bit 32 of the instruction to pin 1 of both choosers. Long wires from the choosers to the inputs of the working number on board 4.'],
       add: [k.wire('U8.13', 'U20.1', 'yellow'), k.wire('U20.1', 'U21.1', 'yellow'), ...my.map((y, i) => k.wire(y, intoA[i], 'orange'))],
       why: ['Laad is 0001, Plus is 0010, Min is 0011. Bit 32 is 0 bij Laad en 1 bij Plus en Min. Zo kiest de opdracht zelf: bus of som.', 'Load is 0001, Plus is 0010, Minus is 0011. Bit 32 is 0 for Load and 1 for Plus and Minus. That way the instruction chooses itself: bus or sum.'],
       without: ['Dan laadt het werkgetal altijd de bus, of altijd de som.', 'Then the working number always loads the bus, or always the sum.'] });
     specs.push({ title: ['Een 74HC08 (EN) op bord 3, onder de vertaler. Geef hem stroom, met een schijfje.', 'A 74HC08 (AND) on board 3, below the translator. Power it, with a disc.'], add: [U15, ...k.supply('U15'), ...(later.u15free = k.ties(['U15.9', 'U15.10', 'U15.12', 'U15.13'], '-'))],
-      why: ['Het werkgetal moet nu bij drie opdrachten laden: Laad, Plus en Min. Twee EN-poortwachters (AND) maken van drie stuurdraadjes één. De twee andere gebruik je niet: hun ingangen op min.', 'The working number must now load at three instructions: Load, Plus and Minus. Two AND gatekeepers turn three control leads into one. You do not use the other two: their inputs on minus.'],
+      why: ['Het werkgetal moet nu bij drie opdrachten laden: Laad, Plus en Min. Twee EN-poortwachters (AND) maken van drie stuurdraadjes één. De twee andere gebruik je niet: hun ingangen op min.', 'The working number must now load at three instructions: Load, Plus and Minus. Two AND gatekeepers turn three control wires into one. You do not use the other two: their inputs on minus.'],
       without: ['Zonder stroom doet het blokje niets.', 'Without power the block does nothing.'] });
     specs.push({ title: ['Uitgangen 14, 13 en 12 van de vertaler door de twee poortwachters, en het antwoord naar pootje 9 van het werkgetal op bord 4.', 'Outputs 14, 13 and 12 of the translator through the two gatekeepers, and the answer to pin 9 of the working number on board 4.'],
       add: [k.wire('U13.14', 'U15.1', 'orange'), k.wire('U13.13', 'U15.2', 'orange'), k.wire('U15.3', 'U15.4', 'orange'), k.wire('U13.12', 'U15.5', 'orange'), k.wire('U15.6', 'U9.9', 'orange')],
@@ -461,7 +461,7 @@ export function computer(): Built {
   {
     const specs: Spec[] = [];
     specs.push(carry([...later.pcload, ...later.we, ...later.phaseclk, ...later.u15free],
-      ['Je computer van de vorige les. Haal deze draadjes eruit: vijf bij de teller op bord 2, Schrijf naar pootje 29 op bord 1, twee paarse tikdraadjes op bord 3 en vier draadjes naar min bij de 74HC08.', 'Your computer from the previous lesson. Take out these leads: five at the counter on board 2, Write to pin 29 on board 1, two purple tick leads on board 3 and four leads to minus at the 74HC08.'],
+      ['Je computer van de vorige les. Haal deze draadjes eruit: vijf bij de teller op bord 2, Schrijf naar pootje 29 op bord 1, twee paarse tikdraadjes op bord 3 en vier draadjes naar min bij de 74HC08.', 'Your computer from the previous lesson. Take out these wires: five at the counter on board 2, Write to pin 29 on board 1, two purple tick wires on board 3 and four wires to minus at the 74HC08.'],
       ['De teller moet straks een nieuwe plek kunnen laden, de chip moet ook bij Bewaar schrijven, en Stop moet de tik kunnen tegenhouden.', 'The counter must soon be able to load a new place, the chip must also write at Store, and Stop must be able to hold back the tick.'],
       ['Blijven ze zitten, dan duwen ze tegen de nieuwe poortwachters in.', 'If they stay in, they push against the new gatekeepers.']));
     specs.push({ title: ['De tik gaat voortaan direct van de teller naar het opdrachtregister: van pootje 2 van de teller op bord 2 naar pootje 2 van de eerste 74HC161 op bord 3.', 'From now on the tick goes straight from the counter to the instruction register: from pin 2 of the counter on board 2 to pin 2 of the first 74HC161 on board 3.'], add: [k.wire('U3.2', 'U7.2', 'purple')],
@@ -473,13 +473,13 @@ export function computer(): Built {
       without: ['Dan kan de computer niets in zijn geheugen terugzetten.', 'Then the computer cannot put anything back into its memory.'] });
     const aOut = ['U9.14', 'U9.13', 'U9.12', 'U9.11', 'U10.14', 'U10.13', 'U10.12', 'U10.11'], gA = ['U22.2', 'U22.3', 'U22.4', 'U22.5', 'U22.6', 'U22.7', 'U22.8', 'U22.9'], gB = ['U22.18', 'U22.17', 'U22.16', 'U22.15', 'U22.14', 'U22.13', 'U22.12', 'U22.11'];
     const io = ['U1.13', 'U1.14', 'U1.15', 'U1.17', 'U1.18', 'U1.19', 'U1.20', 'U1.21'];
-    specs.push({ title: ['Lange rode draadjes van het werkgetal op bord 4 naar de linkerkant van het nieuwe poortje.', 'Long red leads from the working number on board 4 to the left side of the new gate.'], add: aOut.map((q, i) => name(k.wire(q, gA[i], 'red'), ['Werkgetal ' + (1 << i), 'Working number ' + (1 << i)])),
+    specs.push({ title: ['Lange rode draadjes van het werkgetal op bord 4 naar de linkerkant van het nieuwe poortje.', 'Long red wires from the working number on board 4 to the left side of the new gate.'], add: aOut.map((q, i) => name(k.wire(q, gA[i], 'red'), ['Werkgetal ' + (1 << i), 'Working number ' + (1 << i)])),
       why: ['Zo kan het werkgetal over de bus terug naar het geheugen.', 'That way the working number can travel back over the bus to the memory.'],
       without: ['Mist er één, dan bewaart de computer dat bit verkeerd.', 'If one is missing, the computer stores that bit wrongly.'] });
-    specs.push({ title: ['Blauwe draadjes van de rechterkant van het nieuwe poortje naar de datapootjes van de chip.', 'Blue leads from the right side of the new gate to the data pins of the chip.'], add: gB.map((b, i) => name(k.wire(b, io[i], 'blue'), ['Bus ' + (1 << i), 'Bus ' + (1 << i)])),
+    specs.push({ title: ['Blauwe draadjes van de rechterkant van het nieuwe poortje naar de datapootjes van de chip.', 'Blue wires from the right side of the new gate to the data pins of the chip.'], add: gB.map((b, i) => name(k.wire(b, io[i], 'blue'), ['Bus ' + (1 << i), 'Bus ' + (1 << i)])),
       why: ['Nu praten er drie blokjes op de bus: de chip, jouw poortje en dit poortje. Er mag er steeds maar één tegelijk aan staan.', 'Now three blocks talk on the bus: the chip, your gate and this gate. Only one of them may be on at a time.'],
       without: ['Dan komt het werkgetal nooit bij de chip.', 'Then the working number never reaches the chip.'] });
-    specs.push({ title: ['Bewaar: uitgang 11 van de vertaler naar pootje 19 van het nieuwe poortje. De 74HC08 op bord 3 maakt van Schrijf en Bewaar samen het schrijfdraadje voor pootje 29 van de chip.', 'Store: output 11 of the translator to pin 19 of the new gate. The 74HC08 on board 3 combines Write and Store into the write lead for pin 29 of the chip.'],
+    specs.push({ title: ['Bewaar: uitgang 11 van de vertaler naar pootje 19 van het nieuwe poortje. De 74HC08 op bord 3 maakt van Schrijf en Bewaar samen het schrijfdraadje voor pootje 29 van de chip.', 'Store: output 11 of the translator to pin 19 of the new gate. The 74HC08 on board 3 combines Write and Store into the write wire for pin 29 of the chip.'],
       add: [k.wire('U13.11', 'U22.19', 'orange'), k.wire('Snode', 'U15.12', 'purple'), k.wire('U13.11', 'U15.13', 'orange'), ...(later.we6 = [k.wire('U15.11', 'U1.29', 'purple')])],
       why: ['Opdracht 4 is Bewaar. Bij Doen gaat het poortje open en wordt pootje 29 laag: de chip onthoudt het werkgetal op de plek uit de opdracht. Met de knop Schrijf kun je nog steeds zelf schrijven.', 'Instruction 4 is Store. At Do the gate opens and pin 29 goes low: the chip remembers the working number at the place from the instruction. With the Write button you can still write yourself.'],
       without: ['Dan kan de computer niets bewaren, of kun jij geen programma meer intypen.', 'Then the computer cannot store anything, or you can no longer type in a program.'] });
@@ -520,8 +520,8 @@ export function computer(): Built {
   {
     const specs: Spec[] = [];
     specs.push(carry(later.tnode,
-      ['Je computer van de vorige les. Trek het draadje van de knop Stap naar pootje 1 van de 74HC14 op bord 2 eruit.', 'Your computer from the previous lesson. Pull out the lead from the Step button to pin 1 of the 74HC14 on board 2.'],
-      ['Op die plek komt een draadje waarmee je kiest: zelf tikken met Stap, of de tikker laten tikken.', 'In its place comes a lead you use to choose: tick yourself with Step, or let the ticker tick.'],
+      ['Je computer van de vorige les. Trek het draadje van de knop Stap naar pootje 1 van de 74HC14 op bord 2 eruit.', 'Your computer from the previous lesson. Pull out the wire from the Step button to pin 1 of the 74HC14 on board 2.'],
+      ['Op die plek komt een draadje waarmee je kiest: zelf tikken met Stap, of de tikker laten tikken.', 'In its place comes a wire you use to choose: tick yourself with Step, or let the ticker tick.'],
       ['Blijft het zitten, dan duwen de knop en de tikker tegen elkaar in.', 'If it stays in, the button and the ticker push against each other.']));
     const tk = k.ticker('U26', 59, 3, 100);
     specs.push({ title: ['De tikker onderaan bord 3: een NE555 met een [[emmertje|condensator]] van 100 µF, net als in de les De tikker.', 'The ticker at the bottom of board 3: an NE555 with a 100 µF [[bucket|condensator]], just like in the lesson The ticker.'], add: [tk.chip, ...tk.parts],
@@ -530,10 +530,10 @@ export function computer(): Built {
     const out = P.spare('U26.3');
     const V: Wire = { t: 'wire', from: P.hole('U5.1'), toggle: 'V', hi: P.hole(out), lo: P.hole('Tnode') };
     P.take([V]);
-    specs.push({ title: ['Een draadje van pootje 3 van de tikker naar een lege rij ernaast. Het draadje Vanzelf in pootje 1 van de 74HC14: het andere eind bij de knop Stap of bij de tikker.', 'A lead from pin 3 of the ticker to an empty row next to it. The Auto lead in pin 1 of the 74HC14: the other end at the Step button or at the ticker.'],
-      add: [k.wire('U26.3', out, 'purple'), name(V, ['Draadje Vanzelf', 'Auto lead'])],
+    specs.push({ title: ['Een draadje van pootje 3 van de tikker naar een lege rij ernaast. Het draadje Vanzelf in pootje 1 van de 74HC14: het andere eind bij de knop Stap of bij de tikker.', 'A wire from pin 3 of the ticker to an empty row next to it. The Auto wire in pin 1 of the 74HC14: the other end at the Step button or at the ticker.'],
+      add: [k.wire('U26.3', out, 'purple'), name(V, ['Draadje Vanzelf', 'Auto wire'])],
       why: ['Steek je het eind bij de knop, dan tik jij. Steek je het bij de tikker, dan tikt de computer zelf. De 74HC14 maakt van allebei een nette tik.', 'If you put the end at the button, you tick. If you put it at the ticker, the computer ticks by itself. The 74HC14 turns both into a clean tick.'],
-      without: ['Zweeft het draadje, dan tikt de computer als het hem uitkomt.', 'If the lead floats, the computer ticks whenever it likes.'] });
+      without: ['Zweeft het draadje, dan tikt de computer als het hem uitkomt.', 'If the wire floats, the computer ticks whenever it likes.'] });
     specs.push({ title: ['Een geel lampje T knippert mee met de tikker.', 'A yellow light T blinks along with the ticker.'], add: k.lamp('U26.3', 'tik', 'T', 'yellow'),
       why: ['Zo zie je wanneer de tikker tikt.', 'This way you see when the ticker ticks.'],
       without: ['Dan werkt het wel, maar zie je de maat niet.', 'Then it works, but you cannot see the beat.'] });
@@ -549,17 +549,17 @@ export function computer(): Built {
     /* Van de vrije adrespootjes horen pootje 2 (A16) en 31 (A15) bij de oude chip. De EEPROM heeft ze niet. */
     const old = [later.sram[0], later.sram[1], later.sram[3], later.free[6], later.free[12], ...later.oe, ...later.we6, later.u5free[0], later.u5free[1]];
     specs.push(carry(old,
-      ['Je computer van de vorige les. Trek de geheugenchip voorzichtig uit bord 1, met zijn twee stroomdraadjes en het schijfje. Haal ook deze draadjes eruit: van pootje 2, 24 en 31 van de chip, het paarse draadje naar pootje 29, en de draadjes van pootje 3 en 5 van de 74HC14 op bord 2 naar min.', 'Your computer from the previous lesson. Carefully pull the memory chip out of board 1, with its two power leads and the disc. Also take out these leads: from pins 2, 24 and 31 of the chip, the purple lead to pin 29, and the leads from pins 3 and 5 of the 74HC14 on board 2 to minus.'],
+      ['Je computer van de vorige les. Trek de geheugenchip voorzichtig uit bord 1, met zijn twee stroomdraadjes en het schijfje. Haal ook deze draadjes eruit: van pootje 2, 24 en 31 van de chip, het paarse draadje naar pootje 29, en de draadjes van pootje 3 en 5 van de 74HC14 op bord 2 naar min.', 'Your computer from the previous lesson. Carefully pull the memory chip out of board 1, with its two power wires and the disc. Also take out these wires: from pins 2, 24 and 31 of the chip, the purple wire to pin 29, and the wires from pins 3 and 5 of the 74HC14 on board 2 to minus.'],
       ['Op de plek van de geheugenchip komt geheugen dat blijft: een EEPROM. Die heeft 28 pootjes in plaats van 32, en hij wil op een andere manier horen dat hij moet schrijven.', 'In the place of the memory chip comes memory that lasts: an EEPROM. It has 28 legs instead of 32, and it wants to be told to write in a different way.'],
-      ['Blijven de oude draadjes zitten, dan komen ze straks op de verkeerde pootjes van de nieuwe chip.', 'If the old leads stay in, they end up on the wrong legs of the new chip.']));
+      ['Blijven de oude draadjes zitten, dan komen ze straks op de verkeerde pootjes van de nieuwe chip.', 'If the old wires stay in, they end up on the wrong legs of the new chip.']));
     const U27 = k.chip('AT28C256', 3, 'U27', 1);
     specs.push({ title: ['Druk het geheugen dat blijft in: de AT28C256, inkeping naar rij 3. Hij is net zo breed als de oude chip, maar korter: hij staat in rij 3 tot en met 16. Zet een schijfje bij pootje 28.', 'Press in the memory that lasts: the AT28C256, notch towards row 3. It is just as wide as the old chip, but shorter: it sits in rows 3 to 16. Put a disc next to pin 28.'], add: [U27, CAP(P.hole('U27.28'), P.railBy('U27.28', '-'), 0.1)],
-      why: ['De makers hebben de pootjes zo gekozen dat ze passen: op rij 3 tot en met 16 doet elk pootje hetzelfde als bij de oude chip. Je draadjes voor de plek, de bus en pootje 20 (bij de oude chip 22) zitten dus meteen goed. Ook de stroom: pootje 28 komt op het draadje naar plus van de oude pootje 30, pootje 14 op het draadje naar min.', 'The makers chose the legs so they fit: in rows 3 to 16 every leg does the same as on the old chip. Your leads for the place, the bus and pin 20 (pin 22 on the old chip) are right straight away. The power too: pin 28 lands on the lead to plus of the old pin 30, pin 14 on the lead to minus.'],
+      why: ['De makers hebben de pootjes zo gekozen dat ze passen: op rij 3 tot en met 16 doet elk pootje hetzelfde als bij de oude chip. Je draadjes voor de plek, de bus en pootje 20 (bij de oude chip 22) zitten dus meteen goed. Ook de stroom: pootje 28 komt op het draadje naar plus van de oude pootje 30, pootje 14 op het draadje naar min.', 'The makers chose the legs so they fit: in rows 3 to 16 every leg does the same as on the old chip. Your wires for the place, the bus and pin 20 (pin 22 on the old chip) are right straight away. The power too: pin 28 lands on the wire to plus of the old pin 30, pin 14 on the wire to minus.'],
       without: ['Zonder stroom onthoudt hij wel alles, maar kan hij niets laten zien.', 'Without power it still remembers everything, but it cannot show anything.'] });
-    specs.push({ title: ['Het schrijfdraadje van de 74HC08 op bord 3 (pootje 11) naar pootje 3 van de 74HC14 op bord 2. Pootje 4 naar pootje 5, en ook naar pootje 22 van de nieuwe chip. Pootje 6 naar pootje 27.', 'The write lead from the 74HC08 on board 3 (pin 11) to pin 3 of the 74HC14 on board 2. Pin 4 to pin 5, and also to pin 22 of the new chip. Pin 6 to pin 27.'],
+    specs.push({ title: ['Het schrijfdraadje van de 74HC08 op bord 3 (pootje 11) naar pootje 3 van de 74HC14 op bord 2. Pootje 4 naar pootje 5, en ook naar pootje 22 van de nieuwe chip. Pootje 6 naar pootje 27.', 'The write wire from the 74HC08 on board 3 (pin 11) to pin 3 of the 74HC14 on board 2. Pin 4 to pin 5, and also to pin 22 of the new chip. Pin 6 to pin 27.'],
       add: [k.wire('U15.11', 'U5.3', 'purple'), k.wire('U5.4', 'U5.5', 'purple'), k.wire('U5.4', 'U27.22', 'purple'), k.wire('U5.6', 'U27.27', 'purple')],
       why: ['Pootje 22 laag zegt: laat zien wat je weet. Pootje 27 laag zegt: schrijf. Een EEPROM schrijft alleen als pootje 22 hoog is. De eerste omdraaier maakt pootje 22 hoog zodra je schrijft, de tweede draait het terug voor pootje 27. Zo staat 22 al hoog vlak voordat 27 laag wordt.', 'Pin 22 low says: show what you know. Pin 27 low says: write. An EEPROM only writes when pin 22 is high. The first inverter makes pin 22 high as soon as you write, the second turns it back for pin 27. That way 22 is already high just before 27 goes low.'],
-      without: ['Zonder deze draadjes leest de chip wel, maar schrijft hij nooit. Je programma komt er dan niet in.', 'Without these leads the chip reads, but never writes. Your program never gets in.'] });
+      without: ['Zonder deze draadjes leest de chip wel, maar schrijft hij nooit. Je programma komt er dan niet in.', 'Without these wires the chip reads, but never writes. Your program never gets in.'] });
     specs.push({ title: ['Sluit de voeding aan, typ je programma in en haal daarna de stroom eraf. Sluit hem weer aan en druk op Terug.', 'Connect the power, type in your program and then take the power off. Connect it again and press Back.'], add: [PWR('L')],
       why: ['Je programma staat er nog. Zo bewaart ook je laptop zijn programma’s en foto’s: in geheugen dat blijft.', 'Your program is still there. That is also how your laptop keeps its programs and photos: in memory that lasts.'],
       without: ['Zonder voeding gebeurt er niets.', 'Without power nothing happens.'] });
@@ -570,9 +570,9 @@ export function computer(): Built {
   {
     const specs: Spec[] = [];
     specs.push(carry([...later.data, ...later.u25free, later.u5free[2], later.u5free[3]],
-      ['Je computer van de vorige les. Trek de acht draadjes Getal uit het poortje op bord 1. Haal ook vier draadjes naar min weg: bij pootje 9 en 10 van de 74HC00 op bord 4, en bij pootje 9 en 11 van de 74HC14 op bord 2.', 'Your computer from the previous lesson. Pull the eight Number leads out of the gate on board 1. Also take out four leads to minus: at pins 9 and 10 of the 74HC00 on board 4, and at pins 9 and 11 of the 74HC14 on board 2.'],
+      ['Je computer van de vorige les. Trek de acht draadjes Getal uit het poortje op bord 1. Haal ook vier draadjes naar min weg: bij pootje 9 en 10 van de 74HC00 op bord 4, en bij pootje 9 en 11 van de 74HC14 op bord 2.', 'Your computer from the previous lesson. Pull the eight Number wires out of the gate on board 1. Also take out four wires to minus: at pins 9 and 10 of the 74HC00 on board 4, and at pins 9 and 11 of the 74HC14 on board 2.'],
       ['Het getal dat je wilt schrijven komt straks van het toetsenbord. De vrije poortwachters helpen daarbij.', 'The number you want to write will come from the keyboard. The free gatekeepers help with that.'],
-      ['Blijven de draadjes zitten, dan duwen ze tegen het toetsenbord in.', 'If the leads stay in, they push against the keyboard.']));
+      ['Blijven de draadjes zitten, dan duwen ze tegen het toetsenbord in.', 'If the wires stay in, they push against the keyboard.']));
     specs.push({ title: ['Leg bord 7 rechts naast bord 6 en geef het stroom.', 'Place board 7 to the right of board 6 and give it power.'], add: k.board(7),
       why: ['Bord 7 wordt je toetsenbord: zestien knoppen onder elkaar.', 'Board 7 becomes your keyboard: sixteen buttons in a row.'],
       without: ['Zonder stroom geven de knoppen niets door.', 'Without power the buttons pass nothing on.'] });
@@ -590,19 +590,19 @@ export function computer(): Built {
     const U30 = k.chip('74HC148', 14, 'U30', 6), U31 = k.chip('74HC148', 24, 'U31', 6), U32 = k.chip('74HC00', 34, 'U32', 6);
     const ins = [10, 11, 12, 13, 1, 2, 3, 4];
     specs.push({ title: ['Twee toetsenchips op bord 6: 74HC148, inkepingen naar rij 1. Geef ze stroom, elk met een schijfje.', 'Two key chips on board 6: 74HC148, notches towards row 1. Power them, each with a disc.'], add: [U30, U31, ...k.supply('U30'), ...k.supply('U31')],
-      why: ['Elke toetsenchip luistert naar acht toetsen, en zegt met drie draadjes welke het is. De onderste doet toets 0 tot en met 7, de bovenste 8 tot en met 15.', 'Each key chip listens to eight keys, and says with three leads which one it is. The lower one does keys 0 to 7, the upper one 8 to 15.'],
-      without: ['Zonder toetsenchip heb je zestien draadjes nodig voor zestien toetsen. Met de chip zijn het er vier.', 'Without a key chip you need sixteen leads for sixteen keys. With the chip it is four.'] });
-    specs.push({ title: ['Lange draadjes van de knoppen naar de toetsenchips: toets 0 tot en met 7 naar de onderste, 8 tot en met 15 naar de bovenste. Pootje 5 van de bovenste naar min, pootje 15 van de bovenste naar pootje 5 van de onderste.', 'Long leads from the buttons to the key chips: keys 0 to 7 to the lower one, 8 to 15 to the upper one. Pin 5 of the upper one to minus, pin 15 of the upper one to pin 5 of the lower one.'],
+      why: ['Elke toetsenchip luistert naar acht toetsen, en zegt met drie draadjes welke het is. De onderste doet toets 0 tot en met 7, de bovenste 8 tot en met 15.', 'Each key chip listens to eight keys, and says with three wires which one it is. The lower one does keys 0 to 7, the upper one 8 to 15.'],
+      without: ['Zonder toetsenchip heb je zestien draadjes nodig voor zestien toetsen. Met de chip zijn het er vier.', 'Without a key chip you need sixteen wires for sixteen keys. With the chip it is four.'] });
+    specs.push({ title: ['Lange draadjes van de knoppen naar de toetsenchips: toets 0 tot en met 7 naar de onderste, 8 tot en met 15 naar de bovenste. Pootje 5 van de bovenste naar min, pootje 15 van de bovenste naar pootje 5 van de onderste.', 'Long wires from the buttons to the key chips: keys 0 to 7 to the lower one, 8 to 15 to the upper one. Pin 5 of the upper one to minus, pin 15 of the upper one to pin 5 of the lower one.'],
       add: [...Array.from({ length: 16 }, (_, n) => name(k.wire('K' + n + 'node', (n < 8 ? 'U31.' : 'U30.') + ins[n % 8], 'white'), ['Toets ' + n, 'Key ' + n])), k.tie('U30.5', '-'), k.wire('U30.15', 'U31.5', 'orange')],
       why: ['Druk je op twee toetsen tegelijk, dan wint de hoogste. Pootje 15 zegt tegen de onderste chip: boven drukt niemand, jij mag. Zo werken ze samen als één chip met zestien toetsen.', 'If you press two keys at once, the highest wins. Pin 15 tells the lower chip: nobody is pressing up here, your turn. That way they work together as one chip with sixteen keys.'],
       without: ['Zonder pootje 15 praten beide chips tegelijk, en krijg je een mengsel van twee toetsen.', 'Without pin 15 both chips talk at once, and you get a mix of two keys.'] });
     specs.push({ title: ['Een 74HC00 (NEN) op bord 6, met stroom en een schijfje. Pootjes 9, 7 en 6 van beide toetsenchips gaan per paar naar een NEN. Pootje 14 van de bovenste naar beide ingangen van de vierde.', 'A 74HC00 (NAND) on board 6, with power and a disc. Pins 9, 7 and 6 of both key chips go in pairs to a NAND. Pin 14 of the upper one to both inputs of the fourth.'],
       add: [U32, ...k.supply('U32'), k.wire('U30.9', 'U32.1', 'orange'), k.wire('U31.9', 'U32.2', 'orange'), k.wire('U30.7', 'U32.4', 'orange'), k.wire('U31.7', 'U32.5', 'orange'), k.wire('U30.6', 'U32.9', 'orange'), k.wire('U31.6', 'U32.10', 'orange'), k.wire('U30.14', 'U32.12', 'orange'), k.wire('U32.12', 'U32.13', 'orange')],
-      why: ['De toetsenchips zeggen hun nummer omgekeerd: 0 is aan (actief laag). Een NEN (NAND) draait het om en voegt de twee chips samen. Pootje 14 van de bovenste is laag als er een toets van 8 of hoger is: dat wordt het vierde bit, 8.', 'The key chips say their number upside down: 0 is on (active low). A NAND turns it round and combines the two chips. Pin 14 of the upper one is low when a key of 8 or higher is pressed: that becomes the fourth bit, 8.'],
-      without: ['Dan krijg je het nummer van de toets omgekeerd, of alleen van de helft van de toetsen.', 'Then you get the key number upside down, or only for half of the keys.'] });
+      why: ['De toetsenchips zeggen hun nummer omgekeerd: 0 is aan (actief laag). Een NEN (NAND) draait het om en voegt de twee chips samen. Pootje 14 van de bovenste is laag als er een toets van 8 of hoger is: dat wordt het vierde bit, 8.', 'The key chips give their number inverted: 0 is on (active low). A NAND turns it round and combines the two chips. Pin 14 of the upper one is low when a key of 8 or higher is pressed: that becomes the fourth bit, 8.'],
+      without: ['Dan krijg je het nummer van de toets omgekeerd, of alleen van de helft van de toetsen.', 'Then you get the key number inverted, or only for half of the keys.'] });
     specs.push({ title: ['Pootje 14 van beide toetsenchips naar de vrije NEN (NAND) onderaan bord 4 (pootje 9 en 10).', 'Pin 14 of both key chips to the free NAND at the bottom of board 4 (pins 9 and 10).'], add: [k.wire('U30.14', 'U25.9', 'orange'), k.wire('U31.14', 'U25.10', 'orange')],
-      why: ['Pootje 14 is laag zodra er op een toets gedrukt wordt. De NEN (NAND) maakt daarvan één draadje dat hoog is bij elke toets: Toets.', 'Pin 14 goes low as soon as a key is pressed. The NAND turns that into one lead that is high at every key: Key.'],
-      without: ['Zonder dit draadje weet de computer niet wanneer je een toets indrukt.', 'Without this lead the computer does not know when you press a key.'] });
+      why: ['Pootje 14 is laag zodra er op een toets gedrukt wordt. De NEN (NAND) maakt daarvan één draadje dat hoog is bij elke toets: Toets.', 'Pin 14 goes low as soon as a key is pressed. The NAND turns that into one wire that is high at every key: Key.'],
+      without: ['Zonder dit draadje weet de computer niet wanneer je een toets indrukt.', 'Without this wire the computer does not know when you press a key.'] });
     const U28 = k.chip('74HC161', 30, 'U28', 3), U29 = k.chip('74HC161', 23, 'U29', 4);
     specs.push({ title: ['Twee 74HC161 als geheugenvakjes: één op bord 3 (rij 30) en één op bord 4 (rij 23). Geef ze stroom, met een schijfje. Pootje 1 naar plus, pootjes 7, 9 en 10 naar min.', 'Two 74HC161 as memory boxes: one on board 3 (row 30) and one on board 4 (row 23). Power them, with a disc. Pin 1 to plus, pins 7, 9 and 10 to minus.'],
       add: [U28, U29, ...k.supply('U28'), ...k.supply('U29'), k.tie('U28.1', '+'), k.tie('U29.1', '+'), ...k.ties(['U28.7', 'U28.9', 'U28.10', 'U29.7', 'U29.9', 'U29.10'], '-')],
@@ -620,9 +620,9 @@ export function computer(): Built {
     const typed = [...['U28.14', 'U28.13', 'U28.12', 'U28.11'], ...['U29.14', 'U29.13', 'U29.12', 'U29.11']];
     const gwires = typed.map((q, i) => name(k.wire(q, 'U2.' + (2 + i), 'blue'), ['Getypt ' + (1 << i), 'Typed ' + (1 << i)]));
     const glamps = typed.map((_, i) => k.lamp('U2.' + (2 + i), 'G' + (i + 1), String(1 << i), 'green'));
-    specs.push({ title: ['Lange blauwe draadjes van de vakjes naar de linkerkant van het poortje op bord 1, waar de draadjes Getal zaten. Groene lampjes laten zien wat je typt.', 'Long blue leads from the boxes to the left side of the gate on board 1, where the Number leads were. Green lights show what you type.'],
+    specs.push({ title: ['Lange blauwe draadjes van de vakjes naar de linkerkant van het poortje op bord 1, waar de draadjes Getal zaten. Groene lampjes laten zien wat je typt.', 'Long blue wires from the boxes to the left side of the gate on board 1, where the Number wires were. Green lights show what you type.'],
       add: [...gwires, ...glamps.flat()],
-      why: ['Het getypte getal gaat naar het poortje, net als eerst je draadjes. Druk je op Schrijf, dan gaat het in het geheugen.', 'The typed number goes to the gate, just like your leads did. When you press Write, it goes into the memory.'],
+      why: ['Het getypte getal gaat naar het poortje, net als eerst je draadjes. Druk je op Schrijf, dan gaat het in het geheugen.', 'The typed number goes to the gate, just like your wires did. When you press Write, it goes into the memory.'],
       without: ['Dan typ je wel, maar komt er niets in het geheugen.', 'Then you type, but nothing goes into the memory.'] });
     specs.push({ title: ['Sluit de voeding aan. Kies een plek, typ twee toetsen en druk op Schrijf.', 'Connect the power. Choose a place, type two keys and press Write.'], add: [PWR('L')],
       why: ['Eerste toets: de opdracht. Tweede toets: de plek. Typ 1 en 8, en je hebt Laad plek 8.', 'First key: the instruction. Second key: the place. Type 1 and 8, and you have Load place 8.'],
@@ -634,7 +634,7 @@ export function computer(): Built {
   {
     const specs: Spec[] = [];
     specs.push(carry(later.ir7,
-      ['Je computer van de vorige les. Haal het groene draadje van pootje 11 van het tweede opdrachtvakje op bord 3 naar pootje 4 van de vertaler eruit.', 'Your computer from the previous lesson. Take out the green lead from pin 11 of the second instruction box on board 3 to pin 4 of the translator.'],
+      ['Je computer van de vorige les. Haal het groene draadje van pootje 11 van het tweede opdrachtvakje op bord 3 naar pootje 4 van de vertaler eruit.', 'Your computer from the previous lesson. Take out the green wire from pin 11 of the second instruction box on board 3 to pin 4 of the translator.'],
       ['Bit 7 van de opdracht krijgt een nieuwe taak: het zegt straks tegen het scherm of het werkgetal een letter is of een commando.', 'Bit 7 of the instruction gets a new job: it will tell the screen whether the working number is a letter or a command.'],
       ['Blijft het zitten, dan doet de vertaler niets bij een opdracht met bit 7, ook niet bij Commando.', 'If it stays in, the translator does nothing for an instruction with bit 7, not even for Command.']));
     specs.push({ title: ['Pootje 4 van de vertaler naar min.', 'Pin 4 of the translator to minus.'], add: [k.tie('U13.4', '-')],
@@ -658,7 +658,7 @@ export function computer(): Built {
       without: ['Dan leest het scherm nooit iets.', 'Then the screen never reads anything.'] });
     /* Het werkgetal ligt ook op de ingangen van het uitgangsvakje; daar is nog plek om af te tappen. */
     const aOut = ['U11.3', 'U11.4', 'U11.5', 'U11.6', 'U12.3', 'U12.4', 'U12.5', 'U12.6'];
-    specs.push({ title: ['Lange rode draadjes van het werkgetal naar pootje 7 tot en met 14 van het scherm. Tap het af bij pootje 3 tot en met 6 van de twee uitgangsvakjes op bord 4.', 'Long red leads from the working number to pins 7 to 14 of the screen. Tap it off at pins 3 to 6 of the two output boxes on board 4.'], add: aOut.map((q, i) => name(k.wire(q, LCD_ID + '.' + (7 + i), 'red'), ['Werkgetal ' + (1 << i), 'Working number ' + (1 << i)])),
+    specs.push({ title: ['Lange rode draadjes van het werkgetal naar pootje 7 tot en met 14 van het scherm. Tap het af bij pootje 3 tot en met 6 van de twee uitgangsvakjes op bord 4.', 'Long red wires from the working number to pins 7 to 14 of the screen. Tap it off at pins 3 to 6 of the two output boxes on board 4.'], add: aOut.map((q, i) => name(k.wire(q, LCD_ID + '.' + (7 + i), 'red'), ['Werkgetal ' + (1 << i), 'Working number ' + (1 << i)])),
       why: ['Het scherm krijgt het werkgetal. Elke letter heeft een eigen nummer: A is 65, B is 66, en zo verder (ASCII).', 'The screen gets the working number. Every letter has its own number: A is 65, B is 66, and so on (ASCII).'],
       without: ['Mist er één, dan krijg je een andere letter.', 'If one is missing, you get a different letter.'] });
     specs.push({ title: ['Sluit de voeding aan. Typ het programma voor HOI in en laat het lopen.', 'Connect the power. Type in the program for HOI and let it run.'], add: [PWR('L')],
@@ -671,15 +671,15 @@ export function computer(): Built {
   {
     const specs: Spec[] = [];
     specs.push(carry([...later.flagj, ...later.u33free],
-      ['Je computer van de vorige les. Haal het gele draadje van het vlaggetje (pootje 14 op bord 6) naar de NEN (NAND) op bord 4 eruit, en de vier draadjes naar min bij de 74HC00 op bord 6.', 'Your computer from the previous lesson. Take out the yellow lead from the flag (pin 14 on board 6) to the NAND on board 4, and the four leads to minus at the 74HC00 on board 6.'],
+      ['Je computer van de vorige les. Haal het gele draadje van het vlaggetje (pootje 14 op bord 6) naar de NEN (NAND) op bord 4 eruit, en de vier draadjes naar min bij de 74HC00 op bord 6.', 'Your computer from the previous lesson. Take out the yellow wire from the flag (pin 14 on board 6) to the NAND on board 4, and the four wires to minus at the 74HC00 on board 6.'],
       ['Spring als over kijkt straks niet meer altijd naar het vlaggetje. Met bit 7 aan kijkt hij of het werkgetal 0 is. De twee vrije NEN-poorten (NAND) van de 74HC00 maken die keuze.', 'Jump if over will no longer always look at the flag. With bit 7 on it checks whether the working number is 0. The two free NAND gates of the 74HC00 make that choice.'],
-      ['Blijven ze zitten, dan duwen ze tegen de nieuwe draadjes in.', 'If they stay in, they push against the new leads.']));
+      ['Blijven ze zitten, dan duwen ze tegen de nieuwe draadjes in.', 'If they stay in, they push against the new wires.']));
     const U35 = k.chip('74HC32', 49, 'U35', 7), U36 = k.chip('74HC32', 57, 'U36', 7);
     specs.push({ title: ['Twee 74HC32 (OF) onderaan bord 7, op rij 49 en rij 57, inkepingen naar rij 1. Geef ze stroom, elk met een schijfje.', 'Two 74HC32 (OR) at the bottom of board 7, at row 49 and row 57, notches towards row 1. Power them, each with a disc.'], add: [U35, U36, ...k.supply('U35'), ...k.supply('U36')],
       why: ['Samen hebben ze acht OF-poortwachters (OR). Zeven ervan kijken of er ergens in het werkgetal een 1 staat.', 'Together they have eight OR gatekeepers. Seven of them check whether there is a 1 anywhere in the working number.'],
       without: ['Zonder stroom doen de blokjes niets.', 'Without power the blocks do nothing.'] });
     const aOut = ['U11.3', 'U11.4', 'U11.5', 'U11.6', 'U12.3', 'U12.4', 'U12.5', 'U12.6'], ins = ['U35.1', 'U35.2', 'U35.4', 'U35.5', 'U35.9', 'U35.10', 'U35.12', 'U35.13'];
-    specs.push({ title: ['Lange rode draadjes van het werkgetal naar de acht ingangen van de bovenste 74HC32. Tap het af bij pootje 3 tot en met 6 van de twee uitgangsvakjes op bord 4.', 'Long red leads from the working number to the eight inputs of the upper 74HC32. Tap it off at pins 3 to 6 of the two output boxes on board 4.'],
+    specs.push({ title: ['Lange rode draadjes van het werkgetal naar de acht ingangen van de bovenste 74HC32. Tap het af bij pootje 3 tot en met 6 van de twee uitgangsvakjes op bord 4.', 'Long red wires from the working number to the eight inputs of the upper 74HC32. Tap it off at pins 3 to 6 of the two output boxes on board 4.'],
       add: aOut.map((q, i) => name(k.wire(q, ins[i], 'red'), ['Werkgetal ' + (1 << i), 'Working number ' + (1 << i)])),
       why: ['Elke poortwachter kijkt naar twee bits: 1 en 2, 4 en 8, 16 en 32, 64 en 128. Hij geeft 1 als er minstens één aan staat.', 'Each gatekeeper looks at two bits: 1 and 2, 4 and 8, 16 and 32, 64 and 128. It gives 1 if at least one of them is on.'],
       without: ['Mist er één, dan denkt de computer dat het werkgetal 0 is terwijl dat bit nog aan staat.', 'If one is missing, the computer thinks the working number is 0 while that bit is still on.'] });

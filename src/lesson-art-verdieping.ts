@@ -92,7 +92,7 @@ export const AI_VERDIEPING_ART: Record<string, Art[]> = {
       '<path d="M14 96H220" class="w fine"/><path d="M14 92H100V30H220" class="w"/><path d="M14 92C80 92 90 30 220 30" class="w hot"/>' + tx(60, 20, L('hard', 'hard'), 'mid tiny') + tx(170, 20, L('zacht', 'soft'), 'mid tiny')],
   ],
   'ai-plaatjes-herkennen': [
-    [['Staande streep: 3 × (+1) = 3, dus ja. Liggende streep: 1 − 2 = −1, dus nee.', 'Standing line: 3 × (+1) = 3, so yes. Lying line: 1 − 2 = −1, so no.'],
+    [['Staande streep: 3 × (+1) = 3, dus ja. Liggende streep: 1 − 2 = −1, dus nee.', 'Upright line: 3 × (+1) = 3, so yes. Horizontal line: 1 − 2 = −1, so no.'],
       grid(16, 30, ['010', '010', '010'], 16) + tx(40, 96, '3 ✓', 'mid tiny ok') + ['−+−', '−+−', '−+−'].map((r, i) => tx(120, 44 + i * 16, [...r].join(' '), 'mid small')).join('') + grid(176, 30, ['000', '111', '000'], 16) + tx(200, 96, '−1 ✗', 'mid tiny bad')],
     [['Een netwerk dat wolven moest herkennen, keek vooral naar sneeuw.', 'A network that had to recognise wolves mostly looked at snow.'],
       '<rect x="20" y="20" width="120" height="84" rx="6" class="photo"/><path d="M20 80q30-16 60 0t60 0V104H20Z" class="paper"/>' + '<circle cx="60" cy="54" r="12" class="part"/>' + '<rect x="20" y="78" width="120" height="26" rx="2" class="w hot" style="fill:none"/>' + tx(192, 56, L('sneeuw', 'snow'), 'mid small') + tx(192, 76, L('= wolf?', '= wolf?'), 'mid small')],
