@@ -6,6 +6,7 @@
  */
 import type { PcLesson, Words } from './pc-lessen';
 import { multi, order } from './kijk-vragen';
+import { MAAK_BINNEN_LESSONS } from './maken-binnen-lessen';
 
 export const MAAK_CHAPTER_ID = 40;
 export const MAAK_CHAPTER = {
@@ -446,4 +447,5 @@ export const MAAK_LESSONS: PcLesson[] = [
       q(['Waarom open je geen poort in je router naar het bordje?', 'Why do you not open a port in your router to the board?'], [['Dan kan het hele internet bij je bordje', 'Then the whole internet can reach your board'], ['Dan wordt je wifi trager', 'Then your wifi gets slower'], ['Dan krijgt het bordje een ander adres', 'Then the board gets a different address'], ['Dan gaat de lamp uit', 'Then the lamp goes off']], ['Een bordje zonder wachtwoord hoort niet op het internet.', 'A board without a password does not belong on the internet.']),
     ],
   },
+  ...MAAK_BINNEN_LESSONS,
 ];

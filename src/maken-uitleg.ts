@@ -12,6 +12,7 @@ import type { Words } from './content/pc-lessen';
 import { keuzeRondes, matchWidget, orderWidget, twoWayWidget } from './kijk-widgets';
 import { lang, t } from './i18n';
 import { renderKijkLesson, type KijkSet, type Widget } from './pc';
+import { MAAK_BINNEN_WIDGETS } from './maken-binnen';
 
 const w = (x: Words): string => x[lang === 'en' ? 1 : 0];
 const num = (n: number): string => n.toLocaleString(lang === 'en' ? 'en-GB' : 'nl-NL');
@@ -34,6 +35,7 @@ const WIDGETS: Record<string, Widget> = {
     t('Stuur naar de kant waar de sensor zwart ziet.'), () => t('Goed.'), t('Klaar: vier situaties, vier regels.')),
   'maak-bits': keuzeRondes(BITS_RONDES.length, (i) => t('De omzetter heeft {n} bits. Hoeveel stapjes heeft hij?').replace('{n}', String(BITS_RONDES[i].bits)), (i) => BITS_RONDES[i].goed, BITS_KEUZES,
     (v) => num(v), t('Elke bit verdubbelt: 2 maal 2 maal 2, zo vaak als er bits zijn.'), (i) => t('Goed: ') + num(BITS_RONDES[i].goed) + '.', t('Klaar: elke bit erbij verdubbelt het aantal stapjes.')),
+  ...MAAK_BINNEN_WIDGETS,
   'maak-web': orderWidget(WEB, WEB_START, () => t('Goed: eerst een adres van de router, dan vraagt je telefoon de pagina en een tik zet de lamp aan.')),
 };
 

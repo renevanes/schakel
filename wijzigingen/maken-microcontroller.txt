@@ -1,0 +1,1 @@
+Zelf apparaten maken heeft bij Verdieping een nieuw hoofdstuk Microcontroller van binnen, met zes lessen over registers, de klok en timers, onderbrekingen, flash en werkgeheugen, opstarten en vastlopen.

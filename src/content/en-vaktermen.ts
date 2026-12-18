@@ -13,6 +13,7 @@ import { HEELAL_VAKTERMEN_EN } from './vaktermen/heelal';
 import { FPGA_VAKTERMEN_EN } from './vaktermen/fpga';
 import { OS_VAKTERMEN_EN } from './vaktermen/os';
 import { AI_PRAKTIJK_VAKTERMEN_EN } from './vaktermen/ai-praktijk';
+import { MICRO_VAKTERMEN_EN } from './vaktermen/microcontroller';
 import { DRAADLOOS_VAKTERMEN_EN } from './vaktermen/draadloos';
 import { ENERGIE_VAK_VAKTERMEN_EN } from './vaktermen/energie-vak';
 import { AI_SCHAAL_VAKTERMEN_EN } from './vaktermen/ai-schaal';
@@ -32,6 +33,7 @@ export const vaktermenEn: Record<string, VaktermText> = {
   ...FPGA_VAKTERMEN_EN,
   ...OS_VAKTERMEN_EN,
   ...AI_PRAKTIJK_VAKTERMEN_EN,
+  ...MICRO_VAKTERMEN_EN,
   ...DRAADLOOS_VAKTERMEN_EN,
   ...ENERGIE_VAK_VAKTERMEN_EN,
   ...AI_SCHAAL_VAKTERMEN_EN,
