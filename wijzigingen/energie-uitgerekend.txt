@@ -1,4 +1,0 @@
-Hoe apparaten werken heeft een nieuw hoofdstuk op Technisch niveau bij Verdieping: Energie uitgerekend, met vier lessen over een accu doorrekenen, verlies in de draad, een motor regelen en het beste punt van een zonnepaneel.
-Elke les heeft een rekenproefje, tekeningen bij elke uitlegkaart en drie kernpunten, en het hoofdstuk heeft een denkpuzzel over een fietsaccu.
-De les Koelen en stroom in Netwerk heeft een uitstapje naar Verlies in de draad.
-Vier nieuwe begrippen: inwendige weerstand, H-brug, HVDC en MPPT.
