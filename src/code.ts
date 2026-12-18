@@ -29,7 +29,7 @@ import { levelClick } from './level-switch';
 import { earn } from './rewards';
 import { extraQuestions, mountReview, reviewSlot } from './question-view';
 import { lessonCover, lessonTop, phaseBar, type PhaseGroup, paceChoice } from './lesson-kind';
-import { pace, setPace } from './lesson-theory';
+import { pace, setPace } from './pace';
 import { coverEstimate, readAloud } from './visuals';
 import { $, C, levelFor, linkTerms, save, store, view } from './shared';
 import './code.css';
