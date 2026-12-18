@@ -48,8 +48,8 @@ const light = (l: PcLesson) => {
   return { ...Object.fromEntries(Object.entries(l).filter(([k]) => !HEAVY.has(k))), n: [l.cards.length, l.quiz.length, l.make ? l.make.steps.length : -1], ...(skip.length ? { noReview: skip } : {}) };
 };
 
-/** Per kijkles de begrippen in de gewone tekst, Met vakwoorden en Technisch, in het Nederlands en het Engels. */
-async function buildTerms(): Promise<string> {
+/** Per kijkles de begrippen in de gewone tekst, Met vakwoorden en Technisch, in het Nederlands en het Engels; verdeeld over kijk-begrippen-<n>.gen.ts. */
+async function buildTerms(): Promise<Record<string, string>> {
   const out: Record<string, string[]> = {};
   for (const mod of Object.keys(KIJK_LOAD)) for (const l of await KIJK_LOAD[mod]()) {
     out[l.slug] = (['nl', 'en'] as const).flatMap((lang) => {
@@ -57,9 +57,19 @@ async function buildTerms(): Promise<string> {
       return (['main', 'bouwer', 'maker'] as const).map((k) => [...findTerms(t[k].join('\n'), g, lang)].sort().join(' '));
     });
   }
-  return '/* Gemaakt door tests/kijk-index.test.ts. Niet met de hand aanpassen: SCHRIJF=1 npx vitest run tests/kijk-index.test.ts */\n' +
+  const delen: string[][] = [[]];
+  let maat = 0;
+  for (const [slug, terms] of Object.entries(out)) {
+    const j = JSON.stringify(slug) + ':' + JSON.stringify(terms);
+    if (maat + j.length > DEEL && delen[delen.length - 1].length) { delen.push([]); maat = 0; }
+    delen[delen.length - 1].push(j); maat += j.length;
+  }
+  const files: Record<string, string> = {};
+  delen.forEach((d, i) => { files['src/content/kijk-begrippen-' + (i + 1) + '.gen.ts'] = KOP + 'export const KIJK_TERMS_' + (i + 1) + ': Record<string, string[]> = {' + d.join(',') + '};\n'; });
+  files[TERMS] = KOP + delen.map((_, i) => 'import { KIJK_TERMS_' + (i + 1) + " } from './kijk-begrippen-" + (i + 1) + ".gen';\n").join('') +
     '/** Per kijkles de begrippen: [nl gewoon, nl vakwoorden, nl technisch, en gewoon, en vakwoorden, en technisch]. */\n' +
-    'export const KIJK_TERMS: Record<string, string[]> = ' + JSON.stringify(out) + ';\n';
+    'export const KIJK_TERMS: Record<string, string[]> = { ' + delen.map((_, i) => '...KIJK_TERMS_' + (i + 1)).join(', ') + ' };\n';
+  return files;
 }
 
 /** Hoogstens zoveel tekens per bestand met lesgegevens, zodat elk bestand onder de grens van bestandsgrootte.test blijft. */
@@ -98,16 +108,14 @@ async function build(): Promise<Record<string, string>> {
 
 describe('kijk-index', () => {
   it('kijk-index.gen.ts klopt met de lessen', async () => {
-    const want = await build();
-    const terms = await buildTerms();
-    const oud = readdirSync('src/content').filter((f) => /^kijk-data-\d+\.gen\.ts$/.test(f)).map((f) => 'src/content/' + f);
+    const want = { ...(await build()), ...(await buildTerms()) };
+    const GEN = /^kijk-(data|begrippen)-\d+\.gen\.ts$/;
+    const oud = readdirSync('src/content').filter((f) => GEN.test(f)).map((f) => 'src/content/' + f);
     if (process.env.SCHRIJF) {
       for (const f of oud) if (!(f in want)) unlinkSync(f);
       for (const [f, inhoud] of Object.entries(want)) writeFileSync(f, inhoud);
-      writeFileSync(TERMS, terms);
     }
     for (const [f, inhoud] of Object.entries(want)) expect(existsSync(f) && readFileSync(f, 'utf8') === inhoud, f + ': maak het bestand opnieuw: SCHRIJF=1 npx vitest run tests/kijk-index.test.ts').toBe(true);
-    expect(readdirSync('src/content').filter((f) => /^kijk-data-\d+\.gen\.ts$/.test(f)).map((f) => 'src/content/' + f).filter((f) => !(f in want)), 'oude bestanden: SCHRIJF=1 npx vitest run tests/kijk-index.test.ts').toEqual([]);
-    expect(readFileSync(TERMS, 'utf8') === terms, 'Maak het bestand opnieuw: SCHRIJF=1 npx vitest run tests/kijk-index.test.ts').toBe(true);
+    expect(readdirSync('src/content').filter((f) => GEN.test(f)).map((f) => 'src/content/' + f).filter((f) => !(f in want)), 'oude bestanden: SCHRIJF=1 npx vitest run tests/kijk-index.test.ts').toEqual([]);
   }, 120_000);
 });
