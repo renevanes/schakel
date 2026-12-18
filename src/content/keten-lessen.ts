@@ -41,7 +41,7 @@ export const VIDEO_KETEN_STAPPEN: Words[] = [
   ['Beeld en geluid worden ingepakt door alleen verschillen tussen beeldjes te bewaren', 'Video and sound are packed by keeping only changes between frames'],
   ['De ingepakte stukjes worden versleuteld en in korte pakketjes geknipt', 'The packed pieces are encrypted and cut into short packets'],
   ['De pakketjes reizen razendsnel via wifi of 5G en glasvezel naar de ander', 'The packets travel rapidly over wifi or 5G and fibre to the other person'],
-  ['Een kleine buffer vangt haperingen op zonder het gesprek te vertragen', 'A small buffer smooths out hiccups without delaying the conversation'],
+  ['Een kleine buffer vangt haperingen op zonder het gesprek merkbaar te vertragen', 'A small buffer smooths out hiccups without noticeably delaying the conversation'],
   ['Het toestel van de ander pakt uit en zet geluid op de luidspreker en pixels op het scherm', 'The other device unpacks and puts sound on the speaker and pixels on the screen'],
 ];
 export const VIDEO_KETEN_START = [4, 0, 2, 5, 1, 3];
@@ -188,7 +188,7 @@ export const KETEN_CHATBOT_LES: PcLesson = {
       ['Waarom is de mens altijd de laatste schakel bij een chatbotantwoord?', 'Why is a person always the final link for a chatbot answer?'],
       [
         ['Een vloeiend antwoord kan toch verzonnen of onvolledig zijn', 'A fluent answer can still be made up or incomplete'],
-        ['De chatbot kan geen gewone Nederlandse zinnen terugsturen', 'The chatbot cannot send back ordinary Dutch sentences'],
+        ['De chatbot kan geen gewone Nederlandse zinnen terugsturen', 'The chatbot cannot send back ordinary sentences'],
         ['Het netwerk verandert onderweg altijd een paar woorden', 'The network always alters a few words along the way'],
         ['Een datacenter mag geen antwoorden langer dan één zin geven', 'A data centre is not allowed to give answers longer than one sentence'],
       ],
@@ -278,7 +278,7 @@ export const SLIMME_METER_LES: PcLesson = {
       ['Een teller die twee kanten op telt', 'A meter that counts both ways'],
       ['Vroeger liep stroom maar één kant op: van de centrale naar jouw meterkast, waar een schijfje ronddraaide. Met zonnepanelen op het dak gaat stroom op zonnige dagen ook de andere kant op, terug de straat in. Een slimme meter meet precies hoeveel stroom er binnenkomt én hoeveel er teruggaat.', 'In the past electricity flowed only one way: from the power station to your meter cupboard, where a little disc spun round. With solar panels on the roof, on sunny days power also flows the other way, back into the street. A smart meter measures exactly how much power comes in and how much goes back.'],
       ['De meter meet voortdurend spanning en stroomsterkte, rekent het vermogen in watt uit en telt de energie op in kilowattuur (kWh). Hij houdt aparte tellers bij voor afname en teruglevering, vaak ook voor dag- en nachttarief.', 'The meter continuously measures voltage and current, calculates power in watts and adds up energy in kilowatt-hours (kWh). It keeps separate counters for import and export, often for day and night rates too.'],
-      ['Een kleine microcontroller in de meter bemonstert spanning en stroom duizenden keren per seconde en rekent zo ook bij apparaten met schakelende voedingen het werkelijke vermogen (P = U × I × cos φ) nauwkeurig uit.', 'A tiny microcontroller in the meter samples voltage and current thousands of times per second and accurately calculates real power even for devices with switched-mode power supplies.'],
+      ['Een kleine microcontroller in de meter bemonstert spanning en stroom duizenden keren per seconde en rekent zo ook bij apparaten met schakelende voedingen het werkelijke vermogen nauwkeurig uit: op elk moment spanning keer stroom, en daarvan het gemiddelde.', 'A tiny microcontroller in the meter samples voltage and current thousands of times per second and so accurately calculates real power even for devices with switched-mode power supplies: voltage times current at every moment, then the average of that.'],
     ),
     card(
       ['Wat de meter doorgeeft — en wat jij zelf uitleest', 'What the meter sends — and what you read yourself'],
@@ -288,7 +288,7 @@ export const SLIMME_METER_LES: PcLesson = {
     ),
     card(
       ['Spitsuur op de kabel in de straat', 'Rush hour on the street cable'],
-      ['De kabel in je straat heeft een maximale dikte. Zetten heel veel buren om zes uur ’s avonds tegelijk hun inductieplaat, warmtepomp en autolader aan, dan ontstaat er een piek. En op een stralende zondagmiddag leveren alle zonnepanelen tegelijk stroom terug, waardoor de spanning in de straat te hoog kan oplopen.', 'The cable in your street has a maximum thickness. If lots of neighbours switch on their induction hob, heat pump and car charger all at six in the evening, a peak builds up. And on a bright Sunday afternoon all solar panels feed power back at once, which can push street voltage too high.'],
+      ['De kabel in je straat kan maar een beperkte hoeveelheid stroom aan. Zetten heel veel buren om zes uur ’s avonds tegelijk hun inductieplaat, warmtepomp en autolader aan, dan ontstaat er een piek. En op een stralende zondagmiddag leveren alle zonnepanelen tegelijk stroom terug, waardoor de spanning in de straat te hoog kan oplopen.', 'The cable in your street can only carry a limited amount of power. If lots of neighbours switch on their induction hob, heat pump and car charger all at six in the evening, a peak builds up. And on a bright Sunday afternoon all solar panels feed power back at once, which can push street voltage too high.'],
       ['Als de spanning in de straat boven ongeveer 253 volt uitkomt, schakelt de omvormer van je zonnepanelen zichzelf uit veiligheid even uit. Dan gaat zonnestroom verloren omdat de wijkkabel vol zit.', 'When street voltage rises above roughly 253 volts, your solar inverter switches itself off briefly for safety. Solar power is then wasted because the neighbourhood cable is full.'],
       ['Dat heet netcongestie: opwek en gebruik vallen steeds vaker niet samen in de tijd. Dikkere kabels en transformatorhuisjes helpen, maar kosten jaren werk; slim spreiden van grote verbruikers helpt vandaag al.', 'That is called grid congestion: generation and use increasingly miss each other in time. Thicker cables and substations help, yet take years to build; smartly spreading large loads helps today already.'],
     ),

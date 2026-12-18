@@ -60,7 +60,7 @@ export const theoryEn: Record<string, TheoryText> = {
       ['Plugged in the wrong way?', 'Then the light does not glow: the wall holds the current back. Turn it round and it works. With the 5 volts Schakel uses, the light usually does not break from it.'],
     ],
     quiz: [
-      ['Which leg of a light is the anode?', ['The long leg', 'The short leg', 'It does not matter', "The lead on the flat side of the LED body"], 'Long is anode, the plus side.'],
+      ['Which leg of a light is the anode?', ['The long leg', 'The short leg', 'It does not matter', "The wire on the flat side of the LED body"], 'Long is anode, the plus side.'],
       ["How do you connect a diode so it conducts current?", ["Plus to the anode, minus to the cathode","Plus to the cathode, minus to the anode","Both sides to plus","Anode to plus, cathode unconnected"], 'From anode to cathode it lets current through.'],
       ['What makes an LED give light?', ['Electrons fall into holes and release a flash of energy', 'There is a glowing wire inside', 'The plastic gets warm', "The diode catches daylight and reflects it back"], 'At the border electrons fall into holes. That energy comes out as light.'],
       ['You plug a light in the wrong way round. What happens?', ['It does not glow', 'It glows brighter', 'It blinks', "It only works once you add a bigger resistor"], 'The wall holds the current back.'],
@@ -469,10 +469,10 @@ export const theoryEn: Record<string, TheoryText> = {
     cards: [
       ['A cupboard with drawers', 'A memory chip is a cupboard with numbered drawers. Each drawer holds one number. The number of the drawer is called the address.'],
       ['Reading and writing', 'Reading: you choose an address and the chip shows what is inside. Writing: you choose an address, make a number and press Write. The old number is then gone.'],
-      ['One at a time on the bus', 'The bus is a row of leads that numbers travel along. Only one block at a time may talk on it. When writing, a gate puts your number on the bus and the chip is silent. When reading, the chip talks and the gate is silent.'],
+      ['One at a time on the bus', 'The bus is a row of wires that numbers travel along. Only one block at a time may talk on it. When writing, a gate puts your number on the bus and the chip is silent. When reading, the chip talks and the gate is silent.'],
     ],
     quiz: [
-      ['How many places can you choose with four address leads?', ['16', '4', '8', "15"], 'Four bits go from 0 to 15: sixteen places.'],
+      ['How many places can you choose with four address wires?', ['16', '4', '8', "15"], 'Four bits go from 0 to 15: sixteen places.'],
       ['Place 3 holds 5. You write 9 to place 3. What is in it now?', ['9', '5', '14', "3"], 'Writing replaces the old number.'],
       ['What happens when the gate and the chip talk on the bus at the same time?', ['They push against each other', 'They add up', 'Nothing', "The chip automatically waits for the gate to finish"], 'Two outputs on at once: who wins is chance, and blocks get warm.'],
     ],
@@ -482,12 +482,12 @@ export const theoryEn: Record<string, TheoryText> = {
     cards: [
       ['A finger along the lines', 'When you read a recipe, your finger points at the line you are on. In a computer the program counter does that: it points at the place in the memory whose turn it is.'],
       ['One on at every tick', 'At every tick the counter adds one. The chip then shows the number of the next place. After place 15 it starts at 0 again.'],
-      ['Who chooses the place?', 'A chooser lets one of two inputs through. With the Counter lead on 0 you choose the place, to type in a program. On 1 the counter chooses, to read the program.'],
+      ['Who chooses the place?', 'A chooser lets one of two inputs through. With the Counter wire on 0 you choose the place, to type in a program. On 1 the counter chooses, to read the program.'],
     ],
     quiz: [
       ['The counter is at 6. You give two ticks. Where is it now?', ['8', '7', '6', "0"], 'One on at every tick: 7, then 8.'],
       ['The counter is at 15. You give one tick. Where is it now?', ['0', '16', '15', "14"], 'Four lights go up to 15. After that it starts at 0 again.'],
-      ['What does the chooser do?', ['It lets one of two inputs through', 'It adds up', 'It remembers a number', "It picks the larger of the two numbers"], 'The 74HC157 chooses: your leads or the counter.'],
+      ['What does the chooser do?', ['It lets one of two inputs through', 'It adds up', 'It remembers a number', "It picks the larger of the two numbers"], 'The 74HC157 chooses: your wires or the counter.'],
     ],
   },
   'opdracht-voor-opdracht': {
@@ -507,13 +507,13 @@ export const theoryEn: Record<string, TheoryText> = {
     title: 'A number as an instruction', sub: 'The translator',
     cards: [
       ['Two halves', 'An instruction is one number. The big half is the number of the instruction, the small half the place. 20 = 16 × 1 + 4: instruction 1 with place 4.'],
-      ['The translator', 'The translator looks at the number and makes exactly one control lead low. Number 1 is Load, number 5 is Show.'],
+      ['The translator', 'The translator looks at the number and makes exactly one control wire low. Number 1 is Load, number 5 is Show.'],
       ['Load and Show', 'Load puts the number from a place into the working number. Show copies the working number to the output, where it stays.'],
     ],
     quiz: [
       ['What does the instruction 21 mean?', ['Load place 5', 'Show place 1', 'Load place 21', "Jump to place 5"], '21 = 16 + 5. Number 1 is Load, place 5.'],
       ['Which number is the Show instruction?', ['80', '5', '50', "208"], 'Show is number 5: 16 × 5 = 80.'],
-      ['How many control leads does the translator make low at once?', ['1', '3', '8', "4"], 'Exactly one: that of the instruction whose turn it is.'],
+      ['How many control wires does the translator make low at once?', ['1', '3', '8', "4"], 'Exactly one: that of the instruction whose turn it is.'],
     ],
   },
   'het-rekenhart-van-de-computer': {
