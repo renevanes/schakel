@@ -15,7 +15,7 @@ export interface KaartLaag {
   paden: PathKey[];
 }
 
-/** De paden in vijf logische lagen, van fundament (stroom en rekenen) tot netwerk, AI, apparaten en beveiliging. */
+/** De paden in zes logische lagen, van fundament (stroom en rekenen) tot netwerk, AI, apparaten, beveiliging en ruimtevaart. */
 export const KAART_LAGEN: KaartLaag[] = [
   {
     id: 'basis',
@@ -47,6 +47,12 @@ export const KAART_LAGEN: KaartLaag[] = [
     uitleg: ['Hoe versleuteling, sleutels en certificaten berichten geheim en echt houden, en hoe inloggen werkt.', 'How encryption, keys and certificates keep messages secret and genuine, and how logging in works.'],
     paden: ['beveiliging'],
   },
+  {
+    id: 'ruimte',
+    titel: ['6. Verder dan de aarde', '6. Beyond the Earth'],
+    uitleg: ['Hoe raketten omhoog komen, satellieten je plek bepalen en een rover zelf op Mars landt.', 'How rockets get up, satellites find your place and a rover lands on Mars by itself.'],
+    paden: ['ruimtevaart'],
+  },
 ];
 
 /** Verbindingen tussen paden op de samenhangskaart: [van, naar]. */
@@ -66,6 +72,8 @@ export const KAART_LIJNEN: readonly (readonly [PathKey, PathKey])[] = [
   ['apparaten', 'ai'],
   ['netwerk', 'beveiliging'],
   ['ai', 'beveiliging'],
+  ['netwerk', 'ruimtevaart'],
+  ['apparaten', 'ruimtevaart'],
 ];
 
 export type Manier = 'scherm' | 'bouwen' | 'werk';

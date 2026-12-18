@@ -11,13 +11,13 @@ import { SENSOR_CHAPTERS, SENSOR_LESSONS } from './content/sensor-lessen';
 import { PICO_CHAPTERS, PICO_LESSONS } from './content/pico-lessen';
 import { ESP32_CHAPTERS, ESP32_LESSONS } from './content/esp32-lessen';
 import type { PcLesson, Words } from './content/pc-lessen';
-import { AI_CHAPTER_ID, AI_FIRST, AI_TECH_CHAPTER_ID, APP_CHAPTER_ID, BEV_CHAPTER_ID, VEILIG_CHAPTER_ID, DIEP_CHAPTER_ID, GESCHIEDENIS_CHAPTER_ID, IDEEEN_CHAPTER_ID, KIJK_DATA, NET_CHAPTER_ID, PAD_VERHAAL_IDS as PV, PCB_CHAPTER_ID, PC_CHAPTER_ID, REKEN_CHAPTER_ID, SOFTWARE_CHAPTER_ID, SOFT_CHAPTER_ID, AIP_CHAPTER_ID, SDATA_CHAPTER_ID, TOEKOMST_CHAPTER_ID, VAK_CHAPTER_ID, VERHAAL_CHAPTER_ID } from './content/kijk-index.gen';
+import { AI_CHAPTER_ID, AI_FIRST, AI_TECH_CHAPTER_ID, APP_CHAPTER_ID, BEV_CHAPTER_ID, VEILIG_CHAPTER_ID, DIEP_CHAPTER_ID, GESCHIEDENIS_CHAPTER_ID, IDEEEN_CHAPTER_ID, KIJK_DATA, NET_CHAPTER_ID, PAD_VERHAAL_IDS as PV, PCB_CHAPTER_ID, PC_CHAPTER_ID, REKEN_CHAPTER_ID, RUIMTE_CHAPTER_ID, SOFTWARE_CHAPTER_ID, SOFT_CHAPTER_ID, AIP_CHAPTER_ID, SDATA_CHAPTER_ID, TOEKOMST_CHAPTER_ID, VAK_CHAPTER_ID, VERHAAL_CHAPTER_ID } from './content/kijk-index.gen';
 import { KIJK_LOAD } from './content/kijk-index';
 import { lang, t } from './i18n';
 import { lessonHref, readLessonAddress } from './lesson-links';
 import { LEER_ROUTES, MATEN, routeOf, type LeerRoute, type Maat } from './content/leerroutes';
 
-export type PathKey = 'computer' | 'programmeren' | 'robots' | 'sensoren' | 'pico' | 'esp32' | 'ai' | 'samenstellen' | 'netwerk' | 'apparaten' | 'beveiliging';
+export type PathKey = 'computer' | 'programmeren' | 'robots' | 'sensoren' | 'pico' | 'esp32' | 'ai' | 'samenstellen' | 'netwerk' | 'apparaten' | 'beveiliging' | 'ruimtevaart';
 
 export interface PathDef {
   key: PathKey;
@@ -107,9 +107,15 @@ export const PATHS: PathDef[] = [
   },
   {
     key: 'beveiliging', title: t('Beveiliging'), sub: t('Jezelf beschermen, geheimschrift, sleutels, certificaten en inloggen'), icon: 'shield',
-    chapters: [PV.beveiliging, VEILIG_CHAPTER_ID, BEV_CHAPTER_ID], extraParts: ['37-4'], planned: [],
+    chapters: [PV.beveiliging, VEILIG_CHAPTER_ID, BEV_CHAPTER_ID], extraParts: ['39-4'], planned: [],
     needs: t('Alles kan op het scherm. Je hebt geen spullen nodig.'),
     learn: t('Hoe je jezelf en je apparaten beschermt, hoe versleuteling echt werkt en waarom een goed geheim in de sleutel zit en niet in de werkwijze.'), after: [],
+  },
+  {
+    key: 'ruimtevaart', title: t('Ruimtevaart'), sub: t('Raketten, satellieten, je plek op de kaart en landen op Mars'), icon: 'rocket',
+    chapters: [PV.ruimtevaart, RUIMTE_CHAPTER_ID], planned: [],
+    needs: t('Alles kan op het scherm. Je hebt geen spullen nodig.'),
+    learn: t('Hoe een raket omhoog komt, waarom een satelliet om de aarde blijft vallen, hoe je telefoon met satellieten je plek vindt en hoe een rover zelf op Mars landt.'), after: [],
   },
 
 ];

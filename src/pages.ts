@@ -352,7 +352,7 @@ export function renderPath(arg: string, selected?: number): void {
   /* Rekenen met lampjes was eerst een eigen pad; het is nu een extra route in Computer bouwen. */
   if (key === 'rekenen') { location.replace('#hoofdstuk-' + REKEN_CHAPTER_ID); return; }
   /* De veiligheidsdelen van Netwerk staan sinds 18 dec 2026 in het pad Beveiliging (hoofdstuk Jezelf beschermen). */
-  const verhuisd: Record<string, string> = { 'netwerk/13-2': 'beveiliging/37-1', 'netwerk/13-3': 'beveiliging/37-2', 'netwerk/13-6': 'beveiliging/37-4' };
+  const verhuisd: Record<string, string> = { 'netwerk/13-2': 'beveiliging/39-1', 'netwerk/13-3': 'beveiliging/39-2', 'netwerk/13-6': 'beveiliging/39-4' };
   if (verhuisd[arg]) { location.replace('#pad-' + verhuisd[arg]); return; }
   const p = pathOf(key);
   if (!p) { location.replace('#leren'); return; }

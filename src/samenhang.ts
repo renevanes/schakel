@@ -25,6 +25,7 @@ const POS: Record<PathKey, readonly [x: number, y: number]> = {
   ai: [320, 314],
   apparaten: [520, 314],
   beveiliging: [320, 404],
+  ruimtevaart: [120, 404],
 };
 
 /** #kaart: hoe alle paden op elkaar voortbouwen, met je eigen voortgang opgelicht. */

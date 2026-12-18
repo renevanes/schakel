@@ -34,7 +34,7 @@ export const NET_PARTS: Part[] = [
   { title: ['Draadloos uitgerekend', 'Wireless worked out'], sub: ['Op Technisch niveau: kanalen en storing, om de beurt zenden, signaal over afstand en hoe snel het kan', 'At Technical level: channels and interference, taking turns to send, signal over distance and how fast it can go'], first: 'net-vak-kanalen-en-storing', nr: 9 },
 ];
 /** Het hoofdstuk Veilig online in het pad Beveiliging: de veiligheidslessen die eerst in Netwerk stonden. */
-export const VEILIG_CHAPTER_ID = 37;
+export const VEILIG_CHAPTER_ID = 39;
 export const VEILIG_CHAPTER = { key: String(VEILIG_CHAPTER_ID), title: ['Jezelf beschermen', 'Protecting yourself'] as Words, sub: ['Sterke wachtwoorden, nepberichten, sleutels, de portier, updates en reservekopieën', 'Strong passwords, fake messages, keys, the doorkeeper, updates and backups'] as Words, icon: 'shield' };
 export const VEILIG_PARTS: Part[] = [
   { title: ['Veilig online', 'Safe online'], sub: ['Sterke wachtwoorden, versleutelen en nepberichten herkennen', 'Strong passwords, encryption and spotting fake messages'], first: 'net-wachtwoorden', nr: 1 },

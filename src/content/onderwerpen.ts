@@ -34,6 +34,7 @@ export const PER_HOOFDSTUK: Record<PathKey, Record<string, OnderwerpKey[]>> = {
   netwerk: { '*': ['netwerk'] },
   apparaten: { '*': ['apparaten'] },
   beveiliging: { '*': ['netwerk'] },
+  ruimtevaart: { '*': ['apparaten', 'netwerk'] },
 };
 
 /** Lessen die ook bij een ander onderwerp horen dan hun hoofdstuk. */
@@ -41,6 +42,7 @@ export const EXTRA: Record<string, OnderwerpKey[]> = {
   'verhaal-van-rekenkamer-tot-telefoon': ['geschiedenis'],
   'ai-verhaal-van-schaakcomputer-tot-chatbot': ['geschiedenis'],
   'verhaal-programmeren-van-ponskaart-tot-blokken': ['geschiedenis'],
+  'verhaal-ruimtevaart-race': ['geschiedenis'],
   'toekomst-chips-voor-ai': ['ai'],
   'geheimtaal-van-lampjes': ['data'],
   'reken-lampjes-zijn-getallen': ['data'],

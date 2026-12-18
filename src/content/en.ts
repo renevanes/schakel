@@ -3,9 +3,9 @@
  * prijzen komen uit nl.ts. Hier staat alleen de Engelse tekst, die eroverheen wordt gelegd.
  * Ontbreekt er iets of klopt een aantal niet, dan geeft het bouwen van `en` een fout.
  */
-import { APP_CHAPTER_ID, BEV_CHAPTER_ID, GESCHIEDENIS_CHAPTER_ID, IDEEEN_CHAPTER_ID, KIJK_DATA, TOEKOMST_CHAPTER_ID } from './kijk-index.gen';
+import { APP_CHAPTER_ID, BEV_CHAPTER_ID, GESCHIEDENIS_CHAPTER_ID, IDEEEN_CHAPTER_ID, KIJK_DATA, RUIMTE_CHAPTER_ID, TOEKOMST_CHAPTER_ID } from './kijk-index.gen';
 const kijkChapter = (id: number) => KIJK_DATA.find((k) => k.id === id)!.chapter;
-const GESCHIEDENIS_CHAPTER = kijkChapter(GESCHIEDENIS_CHAPTER_ID), TOEKOMST_CHAPTER = kijkChapter(TOEKOMST_CHAPTER_ID), IDEEEN_CHAPTER = kijkChapter(IDEEEN_CHAPTER_ID), APP_CHAPTER = kijkChapter(APP_CHAPTER_ID), BEV_CHAPTER = kijkChapter(BEV_CHAPTER_ID);
+const GESCHIEDENIS_CHAPTER = kijkChapter(GESCHIEDENIS_CHAPTER_ID), TOEKOMST_CHAPTER = kijkChapter(TOEKOMST_CHAPTER_ID), IDEEEN_CHAPTER = kijkChapter(IDEEEN_CHAPTER_ID), APP_CHAPTER = kijkChapter(APP_CHAPTER_ID), BEV_CHAPTER = kijkChapter(BEV_CHAPTER_ID), RUIMTE_CHAPTER = kijkChapter(RUIMTE_CHAPTER_ID);
 const PAD_VERHALEN = KIJK_DATA.filter((k) => k.mod === 'verhalen').map((k) => ({ id: k.id, titel: k.chapter.title, sub: k.chapter.sub }));
 import type { Leds, State } from '../core';
 import { nl } from './nl';
@@ -154,7 +154,7 @@ const chapters: Record<number, [string, string, string[]?]> = {
   9: ['From your computer to your laptop', 'Every part of an ordinary PC, and what you already built of it'],
   14: ['Calculating with lights', 'From a switch and a light to plus, minus, times and divide'],
   13: ['Networks and the internet', 'How computers talk to each other, from one wire to sea cables and data centres'],
-  37: ['Protecting yourself', 'Strong passwords, fake messages, keys, the doorkeeper, updates and backups'],
+  39: ['Protecting yourself', 'Strong passwords, fake messages, keys, the doorkeeper, updates and backups'],
   11: ['Building a PC', 'Put a real PC together yourself, step by step'],
   10: ['How AI works', 'How a computer learns from examples, from one neuron to a chatbot'],
   16: ['From computer to software', 'How words become instructions, apps share one processor and a game draws a world'],
@@ -167,6 +167,7 @@ const chapters: Record<number, [string, string, string[]?]> = {
   [IDEEEN_CHAPTER_ID]: [IDEEEN_CHAPTER.title[1], IDEEEN_CHAPTER.sub[1]],
   [APP_CHAPTER_ID]: [APP_CHAPTER.title[1], APP_CHAPTER.sub[1]],
   [BEV_CHAPTER_ID]: [BEV_CHAPTER.title[1], BEV_CHAPTER.sub[1]],
+  [RUIMTE_CHAPTER_ID]: [RUIMTE_CHAPTER.title[1], RUIMTE_CHAPTER.sub[1]],
   ...Object.fromEntries(PAD_VERHALEN.map((v): [number, [string, string]] => [v.id, [v.titel[1], v.sub[1]]])),
 };
 
