@@ -234,6 +234,8 @@ export const GEWOON: string[] = [
   'webapps', 'werelden', 'worlds', 'zelfgemaakte',
   /* Meer uitleg vóór de vragen, Het verhaal van de paden (18 dec 2026). */
   'inpakmethoden', 'keuzehulpen', 'laptopprocessors', 'aandrijven', 'aangeroepen', 'breakable', 'cijferwiel', 'climate', 'clouddeurbel', 'deurschakelaars', 'doorschieten', 'druksensoren', 'eenrichtingsklepje', 'evenredige', 'exhaust', 'games', 'gedurende', 'geweld', 'grijpen', 'grijper', 'grip', 'gripper', 'grootheid', 'helpers', 'idly', 'ingekort', 'klimaatcomputer', 'meetbereik', 'middellijn', 'nabootsen', 'nepnetwerk', 'off', 'ongeschondenheid', 'preloads', 'producing', 'redde', 'registreren', 'restje', 'rondging', 'satellietsignalen', 'schroefgaten', 'sensing', 'sextillion', 'slapende', 'sleepte', 'slippen', 'snelheidswinst', 'spaceflight', 'stroomnetten', 'surge', 'tast', 'telefoonnetwerken', 'thuisserver', 'tijdsignaal', 'traceback', 'triljard', 'uitstroomsnelheid', 'versterk', 'vertienvoudigt', 'voorgaat', 'vooruitrekent', 'waakhond', 'waarnemen', 'weersverwachting', 'zelfontlading',
+  /* Meer uitleg vóór de vragen, Hoe AI werkt (18 dec 2026). */
+  'proefstapjes', 'woordvectoren', 'aangenomen', 'afwijken', 'allerlaagste', 'bederft', 'benutting', 'bestraft', 'chatbotaanbieder', 'consistently', 'dwalen', 'hired', 'improving', 'intensity', 'kortingsfactor', 'meebeslist', 'ontspoort', 'overleven', 'proefstapjes', 'punished', 'rank', 'recruitment', 'rekenbudget', 'rekenintensiteit', 'rekenslag', 'saddle', 'samenkwamen', 'schaalgetal', 'schaalregels', 'schermafdruk', 'stapmethode', 'straying', 'tussenwaarde', 'watermarks', 'watermerken', 'zadelpunten',
 ];
 
 /**

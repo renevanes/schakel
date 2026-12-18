@@ -14,6 +14,7 @@ import { AI_VAK_LESSONS } from './ai-vak-lessen';
 import { AI_SCHAAL_LESSONS } from './ai-schaal-lessen';
 import { AI_DIEP_LESSONS, AI_DIEP_PARTS } from './ai-diep/index';
 import { AI_VERDIEPING } from './ai-verdieping';
+import { MEER_AI } from './meer-uitleg/ai';
 import { AI_MENS_TOEZICHT } from './ai-mens-toezicht';
 import { SOFTWARE_ROUTE_LESSONS } from './software-route-lessen';
 import { multi, order } from './kijk-vragen';
@@ -644,6 +645,8 @@ for (const l of AI_CONTENT) for (const [i, lv] of Object.entries(AI_NIVEAUS[l.sl
 const ALL = [...AI_VERHAAL_LESSONS, ...AI_CONTENT, ...AI_STAP_LESSONS, ...AI_OMJEHEEN_LESSONS, CHATBOT_GEGEVENS_LES, KETEN_CHATBOT_LES, ...AI_VAK_LESSONS, ...AI_SCHAAL_LESSONS, ...AI_DIEP_LESSONS, AI_MENS_TOEZICHT];
 /* Extra uitlegkaarten (keuze Rene, 14 dec 2026): achter de kaarten die er al waren. */
 for (const l of ALL) l.cards.push(...(AI_VERDIEPING[l.slug] ?? []));
+/* Meer uitleg vóór de vragen (18 dec 2026): minstens vijf uitlegschermen per les. */
+for (const l of ALL) l.cards.push(...(MEER_AI[l.slug] ?? []));
 const get = (slugs: string[]): PcLesson[] => slugs.map((slug) => ALL.find((l) => l.slug === slug)!);
 export const AI_MAIN_LESSONS = get(MAIN);
 export const AI_TECH_LESSONS = get(TECH);

@@ -230,4 +230,105 @@ export const MEER_ART: Record<string, Art[]> = {
     [['Zonder satellieten: geen navigatie, slechter weer, haperende betalingen.', 'Without satellites: no navigation, worse weather, stalling payments.'],
       [L('navigatie', 'navigation'), L('weer', 'weather'), L('betalen', 'payments')].map((s, i) => tag(14 + i * 76, 40, 64, s) + line('M' + (20 + i * 76) + ' 34L' + (72 + i * 76) + ' 68', 'w bad')).join('')],
   ],
+  /* ---------- Hoe AI werkt ---------- */
+  'ai-verhaal-van-schaakcomputer-tot-chatbot': [
+    [['Twee keer ging het geld voor AI bijna op, rond 1974 en rond 1988.', 'Twice the money for AI nearly ran out, around 1974 and around 1988.'],
+      graph([[20, 70], [50, 40], [70, 90], [100, 50], [120, 92], [160, 60], [190, 30], [228, 14]]) + tx(70, 112, '1974', 'mid tiny') + tx(120, 112, '1988', 'mid tiny') + tx(210, 112, '2012', 'mid tiny') + tx(24, 12, L('geld en hoop', 'money and hope'), 'tiny')],
+  ],
+  'ai-een-vraag-aan-een-chatbot': [
+    [['Eén vraag is ongeveer een ledlamp die een paar minuten brandt.', 'One question is about an LED lamp shining for a few minutes.'],
+      box(14, 40, 80, 30, 'bubble', 10) + tx(54, 59, L('vraag?', 'question?'), 'mid tiny') + tx(120, 60, '≈', 'mid big') + bulb(170, 50) + tx(200, 54, L('± 2 min', '± 2 min'), 'tiny') + tx(120, 104, L('0,3 wattuur', '0.3 watt-hours'), 'mid tiny')],
+  ],
+  'ai-wat-je-in-een-chatbot-zet': [
+    [['Eerst de naam, het adres en het nummer eruit, dan pas de chatbot.', 'First take out the name, the address and the number, only then the chatbot.'],
+      box(8, 14, 100, 90, 'paper', 4) + tx(16, 32, L('Jan Smit', 'Jane Smith'), 'tiny') + tx(16, 48, L('Kerkweg 4', '4 Church Rd'), 'tiny') + tx(16, 64, L('order 8812', 'order 8812'), 'tiny') + tx(16, 84, L('boos over…', 'angry about…'), 'tiny') +
+      arrow(112, 58, 128, 58) + box(132, 14, 100, 90, 'paper', 4) + tx(140, 32, L('Klant A', 'Customer A'), 'tiny') + box(140, 40, 60, 10, 'chip', 2) + box(140, 56, 60, 10, 'chip', 2) + tx(140, 84, L('boos over…', 'angry about…'), 'tiny')],
+  ],
+  'ai-een-mens-beslist': [
+    [['Een mens leest de tien bovenaan, en kijkt af en toe ook onderaan.', 'A person reads the top ten, and now and then also looks at the bottom.'],
+      Array.from({ length: 10 }, (_, i) => box(20, 8 + i * 10, 70, 7, i < 3 ? 'code' : 'paper', 2)).join('') + tx(110, 22, L('lezen', 'read'), 'tiny') + arrow(106, 18, 94, 18) + tx(110, 96, L('steekproef', 'sample'), 'tiny') + arrow(106, 92, 94, 92) + dot(196, 56, 'part', 14) + tx(196, 92, L('mens', 'person'), 'mid tiny')],
+  ],
+  'ai-hoe-fout-is-fout': [
+    [['De fout zakt van 1,67 naar 0,33 na één leerstap.', 'The error drops from 1.67 to 0.33 after one learning step.'],
+      bars([[L('voor', 'before'), 120, L('1,67', '1.67'), 'weak'], [L('na', 'after'), 24, L('0,33', '0.33')]], 30, 36)],
+    [['Hoe lager de kans op het goede antwoord, hoe groter de fout.', 'The lower the chance of the right answer, the bigger the error.'],
+      graph([[24, 14], [34, 52], [50, 72], [80, 86], [130, 96], [228, 104]]) + tx(124, 116, L('kans op goed antwoord', 'chance of right answer'), 'mid tiny') + tx(28, 12, L('fout', 'error'), 'tiny')],
+  ],
+  'ai-bergafwaarts-lopen': [
+    [['Bij w = 5 loopt de helling omhoog naar rechts, dus w moet omlaag.', 'At w = 5 the slope rises to the right, so w has to go down.'],
+      graph([[30, 20], [60, 62], [90, 88], [120, 98], [150, 88], [180, 62], [210, 20]], 'sig') + dot(180, 62, 'hot', 4) + line('M160 74L200 50', 'w hot') + arrow(176, 70, 150, 86) + tx(120, 116, 'w = 3', 'mid tiny') + tx(196, 70, 'w = 5', 'tiny')],
+    [['Een dal met een kleine kuil en een diepere bodem.', 'A valley with a small hollow and a deeper bottom.'],
+      graph([[20, 20], [50, 70], [70, 60], [90, 76], [110, 50], [150, 98], [190, 60], [228, 24]], 'sig') + dot(90, 76, 'part', 4) + dot(150, 98, 'hot', 4) + tx(90, 94, L('kuil', 'hollow'), 'mid tiny') + tx(176, 108, L('bodem', 'bottom'), 'mid tiny')],
+  ],
+  'ai-hoe-groot-zijn-je-stapjes': [
+    [['Leersnelheid 0,1: kleine stap. 0,5: meteen op de bodem. 1,2: eroverheen.', 'Learning rate 0.1: small step. 0.5: straight to the bottom. 1.2: overshoot.'],
+      graph([[30, 14], [70, 70], [120, 98], [170, 70], [210, 14]], 'sig') + dot(170, 70, 'part', 4) + dot(160, 78, 'ok', 3) + dot(120, 98, 'hot', 4) + dot(80, 64, 'bad', 3) +
+      tx(196, 92, L('0,1', '0.1'), 'tiny') + tx(120, 114, L('0,5', '0.5'), 'mid tiny') + tx(60, 58, L('1,2', '1.2'), 'tiny')],
+    [['Met vaart rolt de bal over een kleine hobbel heen.', 'With speed the ball rolls over a small bump.'],
+      graph([[20, 20], [60, 60], [80, 54], [100, 66], [150, 98], [228, 40]], 'sig') + dot(80, 46, 'hot', 5) + line('M50 40Q70 30 84 40', 'arrow dash')],
+  ],
+  'ai-bochten-in-een-neuron': [
+    [['Som −2 wordt 0, som 1 blijft 1.', 'Sum −2 becomes 0, sum 1 stays 1.'],
+      line('M20 90H228M124 14V108', 'w fine') + line('M20 90H124L220 20', 'sig') + dot(84, 90, 'hot', 4) + tx(84, 106, '−2 → 0', 'mid tiny') + dot(144, 76, 'hot', 4) + tx(170, 92, '1 → 1', 'tiny')],
+    [['De S loopt van bijna 0 via een half naar bijna 1.', 'The S runs from almost 0 through a half to almost 1.'],
+      line('M20 100H228M124 14V108', 'w fine') + line('M20 98C90 98 100 20 124 56C148 92 158 16 228 16', 'w fine dash') + line('M20 98C100 98 100 16 228 16', 'sig') + tx(130, 60, L('0,5', '0.5'), 'tiny') + tx(228, 30, '1', 'end tiny')],
+  ],
+  'ai-terugrekenen': [
+    [['De fout −4 loopt terug langs b en a; allebei omhoog.', 'The error −4 travels back past b and a; both go up.'],
+      dot(24, 60, 'part', 10) + tx(24, 64, '1', 'mid tiny') + arrow(36, 60, 76, 60) + tx(56, 52, 'a', 'mid tiny') + dot(90, 60, 'part', 12) + arrow(104, 60, 144, 60) + tx(124, 52, 'b', 'mid tiny') + dot(160, 60, 'part', 12) + tx(160, 64, '1', 'mid tiny') + tx(206, 64, L('moet 3', 'should be 3'), 'mid tiny') +
+      line('M150 86H40', 'arrow hot') + tx(96, 104, L('−4 terug', '−4 back'), 'mid tiny')],
+    [['Trainen kost acht keer zoveel geheugen als de gewichten alleen.', 'Training takes eight times as much memory as the weights alone.'],
+      bars([[L('gebruiken', 'using'), 16, '2 B'], [L('trainen', 'training'), 128, '16 B', 'weak']], 30, 36)],
+  ],
+  'ai-rijen-getallen-en-videokaarten': [
+    [['Twee rijen gewichten keer drie ingangen geeft 4 en −1.', 'Two rows of weights times three inputs gives 4 and −1.'],
+      [['1', '0', '1'], ['0', '1', '−1']].map((r, i) => r.map((v, j) => tag(16 + j * 28, 30 + i * 30, 24, v, 'paper')).join('')).join('') + tx(112, 60, '×', 'mid small') +
+      ['1', '2', '3'].map((v, i) => tag(126, 16 + i * 28, 24, v, 'paper')).join('') + tx(168, 60, '=', 'mid small') + tag(186, 30, 30, '4', 'code') + tag(186, 60, 30, '−1', 'code')],
+    [['Het geheugen levert de gewichten trager aan dan de chip ze kan gebruiken.', 'The memory delivers the weights more slowly than the chip can use them.'],
+      box(14, 34, 70, 50, 'chip', 4) + tx(49, 62, L('geheugen', 'memory'), 'mid tiny chiptx') + line('M86 59H150', 'arrow') + box(152, 24, 76, 70, 'code', 4) + tx(190, 62, L('rekenblokken', 'compute'), 'mid tiny codetx') + tx(118, 50, L('te traag', 'too slow'), 'mid tiny')],
+  ],
+  'ai-een-filter-dat-schuift': [
+    [['Het filter −1, 0, 1 geeft 0 op egaal grijs en 3 op een rand.', 'The filter −1, 0, 1 gives 0 on even grey and 3 on an edge.'],
+      [0, 1, 2].map((r) => ['−1', '0', '1'].map((v, j) => tag(12 + j * 26, 22 + r * 26, 22, v, 'paper')).join('')).join('') +
+      box(110, 22, 36, 74, 'chip', 2) + box(146, 22, 36, 74, 'paper', 2) + tx(146, 112, L('rand: 3', 'edge: 3'), 'mid tiny') + tx(212, 62, '3', 'mid big')],
+    [['Van elk blokje van 2 bij 2 blijft het grootste getal over.', 'Of every 2 by 2 block the largest number is kept.'],
+      [['1', '3', '0', '2'], ['2', '0', '1', '4'], ['0', '1', '5', '1'], ['2', '2', '0', '3']].map((r, i) => r.map((v, j) => tag(12 + j * 26, 8 + i * 26, 22, v, (i < 2) === (j < 2) ? 'paper' : 'part')).join('')).join('') + arrow(120, 60, 146, 60) +
+      [['3', '4'], ['2', '5']].map((r, i) => r.map((v, j) => tag(156 + j * 30, 34 + i * 28, 26, v, 'code')).join('')).join('')],
+  ],
+  'ai-rekenen-met-woorden': [
+    [['Koning 1,1,1 min man 0,1,1 plus vrouw 0,0,1 is koningin 1,0,1.', 'King 1,1,1 minus man 0,1,1 plus woman 0,0,1 is queen 1,0,1.'],
+      [[L('koning', 'king'), '1 1 1'], [L('− man', '− man'), '0 1 1'], [L('+ vrouw', '+ woman'), '0 0 1'], [L('= koningin', '= queen'), '1 0 1']].map(([w, v], i) => tx(60, 22 + i * 26, w, 'end tiny') + tag(70, 8 + i * 26, 70, v, i === 3 ? 'code' : 'paper')).join('')],
+    [['Kat en hond wijzen bijna dezelfde kant op, auto een heel andere.', 'Cat and dog point almost the same way, car a very different one.'],
+      line('M30 100H228M30 100V12', 'w fine') + arrow(30, 100, 180, 30) + arrow(30, 100, 190, 46) + arrow(30, 100, 70, 16) + tx(184, 26, L('kat', 'cat'), 'tiny') + tx(194, 50, L('hond', 'dog'), 'tiny') + tx(76, 16, L('auto', 'car'), 'tiny')],
+  ],
+  'ai-aandacht': [
+    [['Hij kijkt vooral naar kat (0,8), een beetje naar mat (0,1).', 'He looks mostly at cat (0.8), a little at mat (0.1).'],
+      [[L('de', 'the'), 6], [L('kat', 'cat'), 80], [L('zat', 'sat'), 3], [L('op', 'on'), 3], [L('de', 'the'), 3], [L('mat', 'mat'), 10], [L('want', 'for'), 3]].map(([w, v], i) => tx(14 + i * 32, 110, w as string, 'tiny') + box(14 + i * 32, 98 - (v as number), 20, v as number, i === 1 ? 'bar strong' : 'bar weak', 2)).join('')],
+    [['Twee keer zoveel tekst is ongeveer vier keer zoveel vergelijkingen.', 'Twice as much text is about four times as many comparisons.'],
+      box(20, 70, 30, 30, 'paper', 2) + tx(35, 112, 'n', 'mid tiny') + box(80, 40, 60, 60, 'paper', 2) + tx(110, 112, '2n', 'mid tiny') + tx(110, 74, '× 4', 'mid small') + box(170, 10, 60, 90, 'code', 2) + tx(200, 112, L('venster', 'window'), 'mid tiny')],
+  ],
+  'ai-het-transformerblok': [
+    [['De rij getallen loopt rechtdoor; elk deel telt er iets bij op.', 'The row of numbers runs straight on; every part adds something to it.'],
+      line('M120 6V114', 'w hot') + tag(150, 22, 74, L('aandacht', 'attention')) + tag(150, 70, 74, L('laag', 'layer')) + line('M120 20H150M224 33H232V50H124', 'w') + line('M120 68H150M224 81H232V98H124', 'w') + tx(100, 50, '+', 'mid small') + tx(100, 98, '+', 'mid small')],
+    [['De gewone laag is vier keer zo breed en draagt de meeste gewichten.', 'The ordinary layer is four times as wide and carries most of the weights.'],
+      box(96, 14, 48, 16, 'paper', 3) + tx(120, 26, 'd', 'mid tiny') + box(48, 46, 144, 22, 'code', 3) + tx(120, 61, '4 × d', 'mid tiny codetx') + box(96, 84, 48, 16, 'paper', 3) + tx(120, 96, 'd', 'mid tiny') + arrow(120, 30, 120, 44) + arrow(120, 68, 120, 82)],
+  ],
+  'ai-hoe-groot-is-een-model': [
+    [['8 miljard gewichten: 16, 8 of 4 gigabyte, naar hoe precies je ze bewaart.', '8 billion weights: 16, 8 or 4 gigabytes, depending on how precisely you store them.'],
+      bars([['2 bytes', 112, '16 GB'], ['1 byte', 56, '8 GB'], [L('½ byte', '½ byte'), 28, '4 GB']], 14, 32)],
+    [['Trainen: 6 × gewichten × stukjes tekst, een getal met 25 cijfers.', 'Training: 6 × weights × pieces of text, a number with 25 digits.'],
+      tx(120, 46, L('6 × 7·10¹⁰ × 1,5·10¹³', '6 × 7·10¹⁰ × 1.5·10¹³'), 'mid small') + tx(120, 80, '≈ 6·10²⁴', 'mid big')],
+  ],
+  'ai-leren-met-beloning': [
+    [['De waarde loopt terug: 5 bij de batterij, 2,2 een vakje eerder.', 'The value travels back: 5 at the battery, 2.2 one square earlier.'],
+      [0, 1, 2, 3].map((i) => box(20 + i * 50, 44, 44, 34, 'paper', 3)).join('') + tx(42, 66, '0', 'mid small') + tx(92, 66, '0', 'mid small') + tx(142, 66, L('2,2', '2.2'), 'mid small') + tx(192, 66, '5', 'mid small') + box(206, 20, 16, 22, 'hot', 3) + line('M190 92H40', 'arrow dash')],
+    [['Mensen kiezen het betere antwoord; daaruit leert het beloningsmodel.', 'People pick the better answer; the reward model learns from that.'],
+      box(14, 20, 90, 40, 'bubble', 8) + tx(59, 44, 'A', 'mid small') + box(136, 20, 90, 40, 'bubble', 8) + tx(181, 44, 'B', 'mid small') + tx(181, 80, '✓', 'mid small ok') + tag(70, 90, 100, L('beloningsmodel', 'reward model'), 'code')],
+  ],
+  'ai-plaatjes-maken-uit-ruis': [
+    [['Van sneeuw naar plaatje in een paar tientallen stappen.', 'From snow to picture in a few dozen steps.'],
+      [0, 1, 2, 3].map((k) => box(10 + k * 58, 30, 50, 50, 'paper', 3) + Array.from({ length: 30 - k * 9 }, (_, i) => dot(14 + k * 58 + ((i * 17) % 44), 34 + ((i * 29) % 44), 'part', 1.5)).join('') + (k > 0 ? '<circle cx="' + (35 + k * 58) + '" cy="58" r="' + (6 + k * 4) + '" class="hot" opacity="' + (k / 3) + '"/>' : '')).join('') + tx(120, 100, L('stap 1 … 30', 'step 1 … 30'), 'mid tiny')],
+    [['Een watermerk zit in de pixels, een label staat naast het plaatje.', 'A watermark sits in the pixels, a label sits next to the picture.'],
+      box(14, 20, 90, 70, 'photo', 4) + tx(59, 60, '≈≈≈', 'mid small') + tx(59, 106, L('watermerk', 'watermark'), 'mid tiny') + box(136, 20, 90, 70, 'photo', 4) + tag(146, 90, 70, L('label', 'label'), 'code')],
+  ],
 };
