@@ -8,7 +8,7 @@ import type { PcLesson, Words } from './pc-lessen';
 import { order } from './kijk-vragen';
 
 export const DIEP_CHAPTER_ID = 12;
-export const DIEP_CHAPTER = { key: String(DIEP_CHAPTER_ID), title: ['Nog dieper', 'Even deeper'] as Words, sub: ['Extra route: maak zelf een stroomrem, een schakelaar en een relais, en zie hoe een chip ontstaat', 'Extra route: make your own brake, switch and relay, and see how a chip is made'] as Words, icon: 'npn' };
+export const DIEP_CHAPTER = { key: String(DIEP_CHAPTER_ID), title: ['Nog dieper', 'Even deeper'] as Words, sub: ['Maak zelf een stroomrem, een schakelaar en een relais, en zie hoe een chip ontstaat', 'Make your own brake, switch and relay, and see how a chip is made'] as Words, icon: 'npn' };
 
 /* ---------- De gegevens van de proefjes ---------- */
 /** Potloodstreep: zoveel ohm per centimeter bij één laag potlood. Echte strepen verschillen sterk. */

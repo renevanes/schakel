@@ -187,7 +187,7 @@ export const LEER_ROUTES: LeerRoute[] = [
         lessen: [['net-echt-of-nep', 'kort'], ['ai-slim-en-veilig', 'kort'], ['ai-geheugen-en-verzinnen', 'volledig'], ['ai-assistenten-die-zelf-doen', 'volledig'], ['net-ai-om-de-tuin', 'volledig']],
       },
       {
-        id: 'vak', title: ['Onder de motorkap', 'Under the hood'], sub: ['Op Technisch niveau', 'At Technical level'],
+        id: 'vak', title: ['Van dichtbij', 'Up close'], sub: ['Op Technisch niveau', 'At Technical level'],
         vraag: ['Hoe reken je een geheimschrift uit, en hoe lekt een geheim zonder dat iemand het breekt?', 'How do you work out a cipher, and how does a secret leak without anyone breaking it?'],
         eind: ['Je rekent met ANDERS (XOR) en een sleutelafspraak, en weet hoe signalen, tijd en stroom een geheim kunnen verraden en hoe je een aanval in het logboek ziet.', 'You calculate with XOR and a key agreement, and know how signals, time and current can give a secret away and how you spot an attack in the log.'],
         lessen: [['vak-rekenen-met-poorten', 'vak'], ['vak-chips-die-met-elkaar-praten', 'vak'], ['net-vak-wat-een-chip-verraadt', 'vak'], ['net-vak-sleutel-afspreken', 'vak'], ['bev-een-saml-bewering-lezen', 'vak'], ['bev-een-webtoken-ontleden', 'vak'], ['net-vak-aanval-in-het-logboek', 'vak']],
@@ -225,7 +225,7 @@ export const LEER_ROUTES: LeerRoute[] = [
         lessen: [['net-slotje', 'kort'], ['bev-de-man-in-het-midden', 'kort'], ['bev-een-certificaat-van-binnen', 'volledig'], ['bev-de-keten-van-vertrouwen', 'kort'], ['bev-een-certificaat-krijgen', 'volledig'], ['bev-als-een-certificaat-misgaat', 'volledig'], ['bev-iedereen-kijkt-mee', 'volledig'], ['bev-van-ssl-naar-tls', 'kort'], ['bev-de-handdruk-stap-voor-stap', 'volledig'], ['bev-elke-keer-een-nieuwe-sleutel', 'volledig'], ['bev-certificaten-buiten-de-browser', 'volledig'], ['bev-je-eigen-certificaat-thuis', 'volledig']],
       },
       {
-        id: 'vak', title: ['Onder de motorkap', 'Under the hood'], sub: ['Op Technisch niveau', 'At Technical level'],
+        id: 'vak', title: ['Van dichtbij', 'Up close'], sub: ['Op Technisch niveau', 'At Technical level'],
         vraag: ['Hoe reken je zelf met ANDERS (XOR) en een sleutelafspraak, en hoe lekt een sleutel zonder dat iemand hem kraakt?', 'How do you calculate yourself with XOR and a key agreement, and how does a key leak without anyone cracking it?'],
         eind: ['Je rekent een sleutelafspraak na en weet hoe stroom en tijd een geheim kunnen verraden.', 'You work out a key agreement and know how current and time can give a secret away.'],
         lessen: [['vak-rekenen-met-poorten', 'vak'], ['net-vak-sleutel-afspreken', 'vak'], ['net-vak-wat-een-chip-verraadt', 'vak']],
@@ -257,7 +257,7 @@ export const LEER_ROUTES: LeerRoute[] = [
         lessen: [['bev-een-keer-inloggen-voor-alles', 'kort'], ['bev-saml-stap-voor-stap', 'volledig'], ['bev-oauth-toestemming-zonder-wachtwoord', 'kort'], ['bev-inloggen-met-google-of-apple', 'kort'], ['bev-komen-wisselen-en-gaan', 'kort']],
       },
       {
-        id: 'vak', title: ['Onder de motorkap', 'Under the hood'], sub: ['Op Technisch niveau', 'At Technical level'],
+        id: 'vak', title: ['Van dichtbij', 'Up close'], sub: ['Op Technisch niveau', 'At Technical level'],
         vraag: ['Hoe controleer je een bewering of webtoken, en hoe zie je een aanval in het logboek?', 'How do you check an assertion or web token, and how do you spot an attack in the log?'],
         eind: ['Je leest een SAML-bewering en een webtoken regel voor regel en kent de bekende aanvallen erop.', 'You read a SAML assertion and a web token line by line and know the well-known attacks on them.'],
         lessen: [['bev-een-saml-bewering-lezen', 'vak'], ['bev-een-webtoken-ontleden', 'vak'], ['net-vak-aanval-in-het-logboek', 'vak']],

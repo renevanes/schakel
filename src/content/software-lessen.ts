@@ -12,7 +12,7 @@ export const SOFT_CHAPTER_ID = 32;
 export const SOFT_CHAPTER = {
   key: String(SOFT_CHAPTER_ID),
   title: ['Hoe software werkt', 'How software works'] as Words,
-  sub: ['Extra route zonder spullen: geheugenvakjes met een naam, stukjes die je hergebruikt, apps en servers, en software maken met AI', 'Extra route without parts: memory boxes with a name, pieces you reuse, apps and servers, and making software with AI'] as Words,
+  sub: ['Zonder spullen: geheugenvakjes met een naam, stukjes die je hergebruikt, apps en servers, en software maken met AI', 'Without parts: memory boxes with a name, pieces you reuse, apps and servers, and making software with AI'] as Words,
   icon: 'board',
 };
 

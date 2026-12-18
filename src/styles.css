@@ -1727,6 +1727,7 @@ a.next-up.is-next:hover { background: color-mix(in srgb, var(--brand) 14%, var(-
 
 /* Routes (plan invalshoeken, 15 dec 2026): maatkeuze op de routepagina en het pad waar een les vandaan komt. */
 .route-maat { margin-top: 12px; max-width: 460px; }
+@media (max-width: 400px) { .route-maat .pace-toggle button { min-width: 0; padding: 4px 3px; gap: 4px; font-size: 0.8125rem; } .route-maat .pace-toggle .ic { display: none; } }
 .route-maat .note { margin: 0; }
 .route-from { display: inline-flex; align-items: center; gap: 4px; margin-top: 2px; color: var(--muted); font-size: 0.8125rem; }
 .route-from .ic { width: 14px; height: 14px; flex: none; }

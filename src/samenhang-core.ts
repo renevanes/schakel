@@ -137,7 +137,7 @@ export function kiesStart(manier: Manier, interesse: Interesse): KeuzeAdvies {
 
   if (manier === 'bouwen') {
     if (interesse === 'rekenen') return {
-      hoofd: { soort: 'pad', key: 'computer', reden: ['De hoofdroute van Schakel: van één lampje op een prikbord tot een eigen 8-bit computer.', 'The main path of Schakel: from one light on a breadboard to your own 8-bit computer.'] },
+      hoofd: { soort: 'pad', key: 'computer', reden: ['Het pad om mee te beginnen: van één lampje op een prikbord tot een eigen 8-bit computer.', 'The path to start with: from one light on a breadboard to your own 8-bit computer.'] },
       ook: { soort: 'pad', key: 'samenstellen', reden: ['Zelf veilig een echte pc in elkaar zetten en opstarten.', 'Safely put together and start a real PC yourself.'] },
     };
     if (interesse === 'maken') return {

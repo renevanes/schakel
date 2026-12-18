@@ -323,7 +323,7 @@ export function pathTabs(c: Content, p: PathDef): PathTab[] {
   const items = pathItems(c, p);
   const tabs: PathTab[] = p.code ? [...new Map(items.map((i) => [i.chapter.key, i.chapter])).values()].map((ch): PathTab => ({ id: ch.key, icon: ch.icon, title: ch.title, sub: ch.sub, list: items.filter((i) => i.chapter.key === ch.key), ...(p.extra?.includes(+ch.key) ? { group: 'extra' as const } : {}) }))
     : p.chapters.map((id) => c.chapters.find((x) => x.id === id)!).flatMap((ch): PathTab[] => {
-      const ls = items.filter((l) => l.chapter.key === String(ch.id)), group = p.extra?.includes(ch.id) ? 'extra' as const : undefined, sub = ch.sub.replace(/^Extra route: /i, '');
+      const ls = items.filter((l) => l.chapter.key === String(ch.id)), group = p.extra?.includes(ch.id) ? 'extra' as const : undefined, sub = ch.sub;
       const kijk = KIJK.find((k) => k.id === ch.id);
       if (!kijk?.parts) return [{ id: String(ch.id), icon: ch.icon, title: ch.title, sub, list: ls, soon: ch.soon, group }];
       const groups = kijk.parts.map(() => [] as PathItem[]);
@@ -359,7 +359,7 @@ export function currentPath(c: Content, s: ProgressStore): PathDef {
  * heeft de route als ingang in zijn adres (?via=route-<key>, src/les-plek.ts). Voortgang hoort bij de les en telt overal.
  */
 const rw = (x: readonly [string, string]): string => x[lang === 'en' ? 1 : 0];
-export const MAAT_NAMES: Record<Maat, string> = { kort: t('Kennismaken'), volledig: t('Volledig'), vak: t('Vak') };
+export const MAAT_NAMES: Record<Maat, string> = { kort: t('Kennismaken'), volledig: t('Volledig'), vak: t('Technisch') };
 const MAAT_KEY = 'schakel-route-maat.';
 const memMaat: Record<string, Maat> = {};
 const read = (k: string): string | null => { try { return localStorage.getItem(k); } catch { return null; } };

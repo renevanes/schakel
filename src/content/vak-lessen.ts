@@ -13,8 +13,8 @@ const [SPANNING, BUFFER, DIMMEN] = VOEDING_LESSEN;
 export const VAK_CHAPTER_ID = 18;
 export const VAK_CHAPTER = {
   key: String(VAK_CHAPTER_ID),
-  title: ['Vakroute: elektronica en digitale techniek', 'Specialist route: electronics and digital engineering'] as Words,
-  sub: ['Extra route op Technisch niveau: reken zelf na wat je bouwde, zoals een vakopleiding het leert', 'Extra route at Technical level: work out what you built yourself, the way a vocational course teaches it'] as Words,
+  title: ['Elektronica en digitale techniek', 'Electronics and digital engineering'] as Words,
+  sub: ['Op Technisch niveau: reken zelf na wat je bouwde, zoals een vakopleiding het leert', 'At Technical level: work out what you built yourself, the way a vocational course teaches it'] as Words,
   icon: 'chip',
 };
 

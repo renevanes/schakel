@@ -11,7 +11,7 @@ export const IDEEEN_CHAPTER_ID = 30;
 export const IDEEEN_CHAPTER = {
   key: String(IDEEEN_CHAPTER_ID),
   title: ['Ideeën achter de computer', 'Ideas behind the computer'] as Words,
-  sub: ['Extra route zonder spullen: algoritmes, zoeken, sorteren, inpakken en de grens van wat uit te rekenen is', 'Extra route without parts: algorithms, searching, sorting, packing and the limit of what can be worked out'] as Words,
+  sub: ['Zonder spullen: algoritmes, zoeken, sorteren, inpakken en de grens van wat uit te rekenen is', 'Without parts: algorithms, searching, sorting, packing and the limit of what can be worked out'] as Words,
   icon: 'story',
 };
 

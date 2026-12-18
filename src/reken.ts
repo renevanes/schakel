@@ -211,7 +211,7 @@ const WIDGETS: Record<string, Widget> = { kring, getal, plus, min, keer, delen }
 const REKEN_SET: KijkSet = {
   lessons: REKEN_LESSONS, chapter: REKEN_CHAPTER, home: '#hoofdstuk-' + REKEN_CHAPTER_ID, widgets: WIDGETS,
   cover: () => '<a class="btn" href="#reken-speelplaats">' + icon('play') + t('Open de rekenspeelplaats') + '</a>',
-  end: t('Je kunt nu met lampjes plus, min, keer en delen. Speel verder op de rekenspeelplaats, of bouw het echt in de hoofdroute van Computer bouwen.'),
+  end: t('Je kunt nu met lampjes plus, min, keer en delen. Speel verder op de rekenspeelplaats, of bouw het echt in de kern van Computer bouwen.'),
 };
 export const renderRekenLesson = (slug: string): void => (slug === 'reken-speelplaats' ? renderSpeelplaats() : renderKijkLesson(REKEN_SET, slug));
 
