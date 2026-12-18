@@ -1,5 +1,12 @@
 [
   {
+    "version": "0.337",
+    "date": "2026-12-18",
+    "changes": [
+      "Start, Lessen en de padpagina's laden sneller: de lesvragen, de theorie en de begrippen per les komen pas binnen als je een les opent."
+    ]
+  },
+  {
     "version": "0.336",
     "date": "2026-12-18",
     "changes": [
