@@ -12,9 +12,9 @@ import { DH_A, DH_B, DH_G, DH_KEUZES, DH_P, SLOT_CODE } from '../src/content/bev
 const verhaal = (k: string): string[] => PAD_VERHALEN.find((v) => v.pad === k)!.lessons.map((l) => l.slug);
 
 describe('Netwerk en veiligheid', () => {
-  it('heeft vijftig lessen met uitleg, een proefje en vragen, in het Nederlands en het Engels', () => {
-    expect(NET_LESSONS).toHaveLength(50);
-    expect(new Set(NET_LESSONS.map((l) => l.widget.w)).size).toBe(50);
+  it('heeft vijfenvijftig lessen met uitleg, een proefje en vragen, in het Nederlands en het Engels', () => {
+    expect(NET_LESSONS).toHaveLength(55);
+    expect(new Set(NET_LESSONS.map((l) => l.widget.w)).size).toBe(55);
     const src = readFileSync('src/netwerk.ts', 'utf8');
     for (const l of NET_LESSONS) {
       expect(l.slug).toMatch(/^net-[a-z0-9-]+$/);

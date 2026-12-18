@@ -14,6 +14,7 @@ import { PRIV_LESSONS } from './privacy-lessen';
 import { VERTROUWEN_NET_LESSONS } from './vertrouwen-lessen';
 import { KETEN_VERSTUUR_LES } from './keten-lessen';
 import { multi } from './kijk-vragen';
+import { VEILIG_EXTRA_ONLINE, VEILIG_EXTRA_VAK } from './beveiliging/veilig-extra';
 
 export const NET_CHAPTER_ID = 13;
 export const NET_CHAPTER = { key: String(NET_CHAPTER_ID), title: ['Netwerk en internet', 'Networks and the internet'] as Words, sub: ['Hoe computers met elkaar praten, van één draad tot zeekabels en datacenters', 'How computers talk to each other, from one wire to sea cables and data centres'] as Words, icon: 'wifi' };
@@ -38,10 +39,10 @@ export const NET_PARTS: Part[] = [
 export const VEILIG_CHAPTER_ID = 39;
 export const VEILIG_CHAPTER = { key: String(VEILIG_CHAPTER_ID), title: ['Jezelf beschermen', 'Protecting yourself'] as Words, sub: ['Sterke wachtwoorden, nepberichten, sleutels, de portier, updates en reservekopieën', 'Strong passwords, fake messages, keys, the doorkeeper, updates and backups'] as Words, icon: 'shield' };
 export const VEILIG_PARTS: Part[] = [
-  { title: ['Veilig online', 'Safe online'], sub: ['Sterke wachtwoorden, versleutelen en nepberichten herkennen', 'Strong passwords, encryption and spotting fake messages'], first: 'net-wachtwoorden', nr: 1 },
+  { title: ['Veilig online', 'Safe online'], sub: ['Sterke wachtwoorden, versleutelen, nepberichten herkennen, een wachtwoordkluis en je account terugkrijgen', 'Strong passwords, encryption, spotting fake messages, a password safe and getting your account back'], first: 'net-wachtwoorden', nr: 1 },
   { title: ['Inbrekers en sleutels', 'Burglars and keys'], sub: ['Wat een aanval is, een vingerafdruk, een sleutelpaar, het slotje en twee keer bewijzen', 'What an attack is, a fingerprint, a key pair, the padlock and proving it twice'], first: 'net-wat-is-een-aanval', nr: 2 },
   { title: ['Je apparaten beschermen', 'Protecting your devices'], sub: ['De portier, wifi, updates, lekken, gijzelsoftware, een AI om de tuin leiden en inloggen zonder wachtwoord', 'The doorkeeper, wifi, updates, holes, ransomware, tricking an AI and logging in without a password'], first: 'net-firewall', nr: 3 },
-  { title: ['Aanvallen van dichtbij', 'Attacks up close'], sub: ['Op Technisch niveau: wat een chip verraadt, sleutels afspreken en aanvallen herkennen', 'At Technical level: what a chip gives away, agreeing keys and spotting attacks'], first: 'net-vak-wat-een-chip-verraadt', nr: 4 },
+  { title: ['Aanvallen van dichtbij', 'Attacks up close'], sub: ['Op Technisch niveau: wat een chip verraadt, sleutels afspreken, aanvallen herkennen, inbreken met toestemming, een aanval afhandelen en verdachte software bekijken', 'At Technical level: what a chip gives away, agreeing keys, spotting attacks, breaking in with permission, handling an attack and examining suspicious software'], first: 'net-vak-wat-een-chip-verraadt', nr: 4 },
 ];
 
 /* ---------- De gegevens van de proefjes ---------- */
@@ -198,6 +199,7 @@ export const NET_LESSONS: PcLesson[] = [
       multi(['Welke kenmerken wijzen op een nepbericht?', 'Which signs point to a fake message?'], [['Haast, zoals: regel het binnen 1 uur', 'Hurry, such as: sort it out within 1 hour'], ['Een link naar een inlogpagina', 'A link to a login page'], ['Een nieuw nummer van een bekende die geld vraagt', 'A new number of someone you know, asking for money'], ['Een verjaardagsgroet van een nummer dat je al had', 'A birthday greeting from a number you already had'], ['Een herinnering van je tandarts, zonder link of vraag', 'A reminder from your dentist, with no link or request']], [0, 1, 2], ['Haast, een inloglink en een nieuw nummer dat om geld vraagt zijn de bekende trucs: ze spelen in op haast en vertrouwen. Een groet of herinnering die niets van je vraagt, is meestal gewoon echt.', 'Hurry, a login link and a new number asking for money are the well-known tricks: they play on hurry and trust. A greeting or reminder that asks nothing of you is usually just real.']),
     ],
   },
+  ...VEILIG_EXTRA_ONLINE,
   ...PRIV_LESSONS,
   ...SEC_LESSONS,
   ...VERTROUWEN_NET_LESSONS,
@@ -205,16 +207,18 @@ export const NET_LESSONS: PcLesson[] = [
   KETEN_VERSTUUR_LES,
   ...ALT_LESSONS,
   ...SEC_VAK_LESSONS,
+  ...VEILIG_EXTRA_VAK,
   ...NET_VAK_LESSONS,
   ...NET_DRAADLOOS_LESSONS,
 ];
 
 /** De lessen van Jezelf beschermen (pad Beveiliging), in de volgorde van NET_LESSONS. */
 export const VEILIG_SLUGS: string[] = [
-  'net-wachtwoorden', 'net-versleutelen', 'net-echt-of-nep',
+  'net-wachtwoorden', 'net-versleutelen', 'net-echt-of-nep', 'net-wachtwoordkluis', 'net-account-terug',
   'net-wat-is-een-aanval', 'net-vingerafdruk', 'net-sleutelpaar', 'net-slotje', 'net-tweestaps',
   'net-firewall', 'net-wifi-veilig', 'net-updates', 'net-te-veel-in-een-vakje', 'net-gijzelsoftware', 'net-ai-om-de-tuin', 'net-inloggen-zonder-wachtwoord', 'net-digitaal-bewijzen',
   'net-vak-wat-een-chip-verraadt', 'net-vak-sleutel-afspreken', 'net-vak-aanval-in-het-logboek',
+  'net-vak-inbreken-met-toestemming', 'net-vak-een-aanval-afhandelen', 'net-vak-verdachte-software-bekijken',
 ];
 /** De lessen van het pad Netwerk en internet: alle andere. */
 export const NET_SLUGS: string[] = NET_LESSONS.map((l) => l.slug).filter((s) => !VEILIG_SLUGS.includes(s));

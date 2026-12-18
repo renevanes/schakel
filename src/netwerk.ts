@@ -18,6 +18,7 @@ import { BEURT_START, BEURT_STAPPEN, DBM_KEUZES, DBM_OP_1M, DBM_RONDES, KANAAL_P
 import { APP_VRAGEN, BRON_TEKENS, FOTO_AANWIJZINGEN, MEELEZEN_KEUZES, MEELEZERS, ZOEK_START, ZOEK_STAPPEN } from './content/privacy-lessen';
 import { BEWIJS_CASES, PASSKEY_SITUATIES } from './content/vertrouwen-lessen';
 import { VERSTUUR_STAPPEN, VERSTUUR_START } from './content/keten-lessen';
+import { HERSTEL_START, HERSTEL_STAPPEN, INCIDENT_START, INCIDENT_STAPPEN, KLUIS_KEUZES, PENTEST_KEUZES, ZANDBAK_KEUZES } from './content/beveiliging/veilig-extra';
 import './netwerk.css';
 
 const w = (x: Words): string => x[lang === 'en' ? 1 : 0];
@@ -288,6 +289,11 @@ const WIDGETS: Record<string, Widget> = {
   meelezen: matchWidget(MEELEZERS, () => MEELEZEN_KEUZES.map(w)),
   passkey: twoWayWidget(PASSKEY_SITUATIES.map((x) => ({ what: x.what, yes: x.veilig })), ['check', () => t('Houdt tegen')], ['x', () => t('Let zelf op')], () => t('Alles goed. Een passkey stopt nepsites en gelekte wachtwoorden, maar jij blijft opletten wat je goedkeurt.')),
   tekenen: twoWayWidget(BEWIJS_CASES.map((x) => ({ what: x.what, yes: x.echt })), ['check', () => t('Echt bewijs')], ['x', () => t('Niet te vertrouwen')], () => t('Alles goed. Zonder kloppende vingerafdruk en sleutel is een digitaal bewijs niets waard.')),
+  kluis: twoWayWidget(KLUIS_KEUZES, ['check', () => t('Goed idee')], ['x', () => t('Niet doen')], () => t('Alles goed. De kluis is zo sterk als je hoofdwachtwoord, en vult niets in op een nepsite.')),
+  herstel: orderWidget(HERSTEL_STAPPEN, HERSTEL_START, () => t('Goed: eerst zelf terug naar binnen, dan de inbreker eruit, en dan anderen waarschuwen.')),
+  pentest: twoWayWidget(PENTEST_KEUZES, ['check', () => t('Mag')], ['x', () => t('Mag niet')], () => t('Alles goed. Toestemming vooraf, binnen de afspraken, en netjes melden.')),
+  incident: orderWidget(INCIDENT_STAPPEN, INCIDENT_START, () => t('Goed: zonder voorbereiding geen snelle afhandeling, en zonder terugkijken gebeurt het opnieuw.')),
+  zandbak: twoWayWidget(ZANDBAK_KEUZES, ['check', () => t('Veilig')], ['x', () => t('Gevaarlijk')], () => t('Alles goed. Kijk van buiten of in een zandbak, en deel sporen zonder gegevens van anderen.')),
   ketenverstuur: orderWidget(VERSTUUR_STAPPEN, VERSTUUR_START, () => t('Goed: in een fractie van een seconde door zes lagen techniek, van vinger tot scherm.')),
 };
 

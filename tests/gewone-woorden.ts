@@ -6,6 +6,8 @@
 
 /** Gewone woorden: gewoon Nederlands of Engels, of een samenstelling van woorden die al uitgelegd zijn. Kleine letters. */
 export const GEWOON: string[] = [
+  /* Jezelf beschermen (plan verdieping, 18 dec 2026). */
+  'aanbieders', 'aangifte', 'achterdeuren', 'activating', 'activeren', 'afhandeling', 'analyseren', 'analysing', 'bereikten', 'besturingsserver', 'bevinding', 'binnendringen', 'binnenlaten', 'chain', 'cheat', 'cheated', 'cloudaanbieder', 'collections', 'computervredebreuk', 'containment', 'credential', 'custody', 'dam', 'detected', 'directive', 'dwell', 'eerlijkere', 'eindverslag', 'eradicate', 'evaluatie', 'excuse', 'exploitation', 'herstelcontact', 'hertest', 'infection', 'intruding', 'isolating', 'kluizen', 'kritiek', 'lateral', 'meldplicht', 'national', 'nepadres', 'nepmails', 'netwerkopname', 'onderscheppen', 'onveranderbaar', 'opgelicht', 'persistence', 'persistentie', 'post-mortem', 'praatgrage', 'procesmonitor', 'prosecutors', 'randomness', 'reconnaissance', 'registratie', 'registratiecode', 'registration', 'reinstalling', 'reproduce', 'retest', 'reveals', 'safes', 'scandiensten', 'scannen', 'scenes', 'schuldvraag', 'smoes', 'stuffing', 'talkative', 'trespass', 'uitroeien', 'verdwenen', 'verzamelingen', 'webverkeer', 'willekeur',
   /* Stond eerder ook in een leerdoelvraag (doorlichting 18 dec 2026). */
   'rekenhulp',
   /* Hoe apparaten werken, Energie uitgerekend (18 dec 2026). */
@@ -264,6 +266,8 @@ export const NAMEN: string[] = [
   'CN', 'DC', 'EU', 'HR', 'ICT', 'IDs', 'ID’s', 'OU', 'PhotoPrint', 'SMS', 'SflKxw', 'SolarWinds', 'XML', 'eyJhbGci', 'eyJzdWIi',
   /* Naam bij wifi: de snelheidskiezer van Linux. */
   'Minstrel',
+  /* Namen bij Jezelf beschermen (plan verdieping, 18 dec 2026): diensten, gereedschap en instanties. */
+  'Bitwarden', 'Burp', 'CVSS', 'Criminal', 'Cyber', 'Guide', 'Have', 'KeePassXC', 'LastPass', 'MISP', 'MZ', 'NCSC', 'Nationaal', 'National', 'Nmap', 'Pwned', 'Strafrecht', 'Testing', 'VirusTotal', 'Wetboek',
   /* Naam bij Energie uitgerekend: de stroomkabel naar Noorwegen. */
   'NorNed',
 ];

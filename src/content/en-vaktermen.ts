@@ -5,6 +5,7 @@ import { SLEUTEL_VAKTERMEN_EN } from './vaktermen/sleutels';
 import { CERTIFICAAT_VAKTERMEN_EN } from './vaktermen/beveiliging-certificaten';
 import { INLOG_VAKTERMEN_EN } from './vaktermen/beveiliging-inloggen';
 import { OPSLAG_VAKTERMEN_EN } from './vaktermen/beveiliging-opslag';
+import { VERDEDIGEN_VAKTERMEN_EN } from './vaktermen/beveiliging-verdedigen';
 import { DRAADLOOS_VAKTERMEN_EN } from './vaktermen/draadloos';
 import { ENERGIE_VAK_VAKTERMEN_EN } from './vaktermen/energie-vak';
 
@@ -14,6 +15,7 @@ export const vaktermenEn: Record<string, VaktermText> = {
   ...CERTIFICAAT_VAKTERMEN_EN,
   ...INLOG_VAKTERMEN_EN,
   ...OPSLAG_VAKTERMEN_EN,
+  ...VERDEDIGEN_VAKTERMEN_EN,
   ...DRAADLOOS_VAKTERMEN_EN,
   ...ENERGIE_VAK_VAKTERMEN_EN,
   /* ---------- Units ---------- */
