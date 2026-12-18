@@ -224,6 +224,8 @@ export const GEWOON: string[] = [
   'sleuteluitgiftecentrum', 'slipped', 'speling', 'submit', 'systeembrowser', 'tegel', 'terugbetalingen', 'terugspringt', 'tile', 'toegangskaartje', 'toespeelde', 'uitgeeft',
   'underlying', 'validly', 'vastgelegde', 'vastmaken', 'verdedigt', 'verklaringen', 'vertrekprocedure', 'vertrouwende', 'vertrouwensrelatie', 'vervallen', 'verwante', 'waarnaar',
   'webapps', 'werelden', 'worlds', 'zelfgemaakte',
+  /* Meer uitleg vóór de vragen, Het verhaal van de paden (18 dec 2026). */
+  'inpakmethoden', 'keuzehulpen', 'laptopprocessors', 'aandrijven', 'aangeroepen', 'breakable', 'cijferwiel', 'climate', 'clouddeurbel', 'deurschakelaars', 'doorschieten', 'druksensoren', 'eenrichtingsklepje', 'evenredige', 'exhaust', 'games', 'gedurende', 'geweld', 'grijpen', 'grijper', 'grip', 'gripper', 'grootheid', 'helpers', 'idly', 'ingekort', 'klimaatcomputer', 'meetbereik', 'middellijn', 'nabootsen', 'nepnetwerk', 'off', 'ongeschondenheid', 'preloads', 'producing', 'redde', 'registreren', 'restje', 'rondging', 'satellietsignalen', 'schroefgaten', 'sensing', 'sextillion', 'slapende', 'sleepte', 'slippen', 'snelheidswinst', 'spaceflight', 'stroomnetten', 'surge', 'tast', 'telefoonnetwerken', 'thuisserver', 'tijdsignaal', 'traceback', 'triljard', 'uitstroomsnelheid', 'versterk', 'vertienvoudigt', 'voorgaat', 'vooruitrekent', 'waakhond', 'waarnemen', 'weersverwachting', 'zelfontlading',
 ];
 
 /**
@@ -284,4 +286,6 @@ export const NAMEN: string[] = [
   'Bitwarden', 'Burp', 'CVSS', 'Criminal', 'Cyber', 'Guide', 'Have', 'KeePassXC', 'LastPass', 'MISP', 'MZ', 'NCSC', 'Nationaal', 'National', 'Nmap', 'Pwned', 'Strafrecht', 'Testing', 'VirusTotal', 'Wetboek',
   /* Naam bij Energie uitgerekend: de stroomkabel naar Noorwegen. */
   'NorNed',
+  /* Namen bij Meer uitleg, Het verhaal van de paden: een geluidsformaat, een bordmaat, foutmeldingen van Python en een afspraak voor slimme apparaten. */
+  'AAC', 'ITX', 'NameError', 'SyntaxError', 'IndentationError', 'Zigbee',
 ];
