@@ -6,14 +6,20 @@
  */
 import type { PcLesson, Words } from './pc-lessen';
 import { multi, order } from './kijk-vragen';
+import { HEELAL_LESSEN } from './ruimtevaart-heelal';
 
 export const RUIMTE_CHAPTER_ID = 38;
 export const RUIMTE_CHAPTER = {
   key: String(RUIMTE_CHAPTER_ID),
-  title: ['Naar de ruimte en terug', 'To space and back'] as Words,
-  sub: ['Raketten, banen, satellieten, plaatsbepaling, het ruimtestation en landen op Mars', 'Rockets, orbits, satellites, positioning, the space station and landing on Mars'] as Words,
+  title: ['Ruimtevaart', 'Space travel'] as Words,
+  sub: ['Raketten, banen, satellieten, landen op Mars en kijken naar het heelal', 'Rockets, orbits, satellites, landing on Mars and looking at the universe'] as Words,
   icon: 'rocket',
 };
+/** Twee delen (plan verdieping, 18 dec 2026): de reis zelf, en kijken naar het heelal. */
+export const RUIMTE_PARTS: { title: Words; sub: Words; first: string; nr?: number }[] = [
+  { title: ['Naar de ruimte en terug', 'To space and back'], sub: ['Raketten, banen, satellieten, plaatsbepaling, het ruimtestation en landen op Mars', 'Rockets, orbits, satellites, positioning, the space station and landing on Mars'], first: 'ruimte-hoe-een-raket-omhoog-komt', nr: 1 },
+  { title: ['Kijken naar het heelal', 'Looking at the universe'], sub: ['Telescopen, licht dat lang onderweg is, wat sterlicht vertelt, telescopen boven de lucht en planeten bij andere sterren', 'Telescopes, light that has travelled a long time, what starlight tells, telescopes above the air and planets around other stars'], first: 'ruimte-hoe-een-telescoop-werkt', nr: 2 },
+];
 
 const q = (qq: Words, opts: Words[], why: Words) => ({ q: qq, opts, a: 0, why });
 type Card = PcLesson['cards'][number];
@@ -303,4 +309,5 @@ export const RUIMTE_LESSONS: PcLesson[] = [
       order(['Zet de manier van remmen op volgorde, van hoog naar laag.', 'Put the ways of braking in order, from high to low.'], [['Het hitteschild remt op de lucht', 'The heat shield brakes on the air'], ['De parachute gaat open', 'The parachute opens'], ['Remraketten remmen het laatste stuk', 'Braking rockets slow down the last part'], ['Kabels laten de rover zakken', 'Cables lower the rover']], ['Eerst het grootste deel met hitte, dan steeds fijner tot de wielen de grond raken.', 'First the biggest part with heat, then finer and finer until the wheels touch the ground.']),
     ],
   },
+  ...HEELAL_LESSEN,
 ];
