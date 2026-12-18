@@ -5,6 +5,7 @@
  */
 import { BEV_KERNPUNTEN } from './beveiliging/kernpunten';
 import { WEB_KERNPUNTEN } from './web-kernpunten';
+import { KIEZEN_KERNPUNTEN } from './kiezen-kernpunten';
 import { RUIMTE_KERNPUNTEN } from './ruimtevaart-kernpunten';
 
 export type Point = [nl: string, en: string];
@@ -12,6 +13,7 @@ export type Point = [nl: string, en: string];
 export const KERNPUNTEN: Record<string, Point[]> = {
   ...BEV_KERNPUNTEN,
   ...WEB_KERNPUNTEN,
+  ...KIEZEN_KERNPUNTEN,
   ...RUIMTE_KERNPUNTEN,
   'verhaal-apparaten-wat-een-signaal-is': [
     ["Een signaal is iets dat verandert en zo een boodschap draagt: luchtdruk, spanning of licht.", "A signal is something that changes and so carries a message: air pressure, voltage or light."],

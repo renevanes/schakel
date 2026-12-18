@@ -196,6 +196,7 @@ export const PAD_PROGRAMMA: Record<string, PadProgramma> = {
       ['Moederbord en voeding in de kast zetten en elke kabel op de goede plek aansluiten.', 'Put the motherboard and power supply in the case and connect each cable in the right place.'],
       ['De pc voor het eerst aanzetten en aan de lampjes zien wat er mis is als hij niet start.', 'Switch the PC on for the first time and tell from the lights what is wrong if it does not start.'],
       ['Een besturingssysteem installeren, in de goede volgorde.', 'Install an operating system, in the right order.'],
+      ['Onderdelen kiezen die passen bij wat je doet, en opslag en voeding uitrekenen.', 'Choose parts that suit what you do, and work out storage and power supply.'],
       ['Een oude computer sneller en koeler maken, een accu vervangen en een oud apparaat goed wegbrengen.', 'Make an old computer faster and cooler, replace a battery and dispose of an old device properly.'],
     ],
     zo: [
@@ -209,11 +210,13 @@ export const PAD_PROGRAMMA: Record<string, PadProgramma> = {
     reis: [
       { titel: ['Je weet wat elk onderdeel doet en wat bij elkaar past', 'You know what every part does and what fits together'], hoofdstuk: '24', les: 'verhaal-samenstellen-opstarten' },
       { titel: ['Je pc zit in elkaar, start en is klaar voor gebruik', 'Your PC is put together, starts and is ready to use'], hoofdstuk: '11-1', les: 'pcb-besturingssysteem-erop' },
+      { titel: ['Je kiest onderdelen die passen bij wat je ermee doet, en rekent opslag en voeding uit', 'You choose parts that suit what you do with it, and work out storage and power supply'], hoofdstuk: '11-4', les: 'pcb-een-specificatielijst-lezen' },
       { titel: ['Je houdt een computer langer goed en weet waar hij daarna heen gaat', 'You keep a computer going longer and know where it goes after that'], hoofdstuk: '11-3', les: 'pcb-een-tweede-leven' },
     ],
     vragen: {
       '24': ['Wat doet elk onderdeel van een pc, en waarom past niet alles bij elkaar?', 'What does every part of a PC do, and why does not everything fit together?'],
       '11-1': ['Waar komt elk onderdeel in een pc, en wat gebeurt er als hij voor het eerst aangaat?', 'Where does each part go in a PC, and what happens when it switches on for the first time?'],
+      '11-4': ['Welke computer past bij wat jij ermee doet, en hoe vergelijk je twee computers eerlijk?', 'Which computer suits what you do with it, and how do you compare two computers fairly?'],
       '11-3': ['Hoe houd je een computer langer goed, en wat gebeurt er als hij echt op is?', 'How do you keep a computer going for longer, and what happens when it is truly finished?'],
     },
   },

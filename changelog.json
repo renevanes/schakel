@@ -1,5 +1,19 @@
 [
   {
+    "version": "0.352",
+    "date": "2026-12-18",
+    "changes": [
+      "Pc samenstellen heeft een nieuw hoofdstuk Kiezen en vergelijken: welk onderdeel telt bij wat je doet, processors vergelijken, geheugen en opslag uitrekenen, de voeding uitrekenen en een lijst met specificaties lezen."
+    ]
+  },
+  {
+    "version": "0.351",
+    "date": "2026-12-18",
+    "changes": [
+      "Hoe AI werkt heeft een nieuw Technisch deel Leren beter laten gaan: vijf lessen over slimmer bergaf (vaart en Adam), leren in kleine porties, overleren tegengaan, goede beginwaarden en het leertempo plannen, met proefjes om zelf na te rekenen."
+    ]
+  },
+  {
     "version": "0.350",
     "date": "2026-12-18",
     "changes": [

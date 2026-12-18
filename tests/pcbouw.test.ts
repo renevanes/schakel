@@ -10,8 +10,8 @@ const verhaal = (k: string): string[] => PAD_VERHALEN.find((v) => v.pad === k)!.
 
 describe('Pc samenstellen', () => {
   it('heeft elf lessen met uitleg, een proefje en vragen, in het Nederlands en het Engels', () => {
-    expect(PCB_LESSONS).toHaveLength(11);
-    expect(new Set(PCB_LESSONS.map((l) => l.widget.w)).size).toBe(11);
+    expect(PCB_LESSONS).toHaveLength(16);
+    expect(new Set(PCB_LESSONS.map((l) => l.widget.w)).size).toBe(16);
     const src = readFileSync('src/pcbouw.ts', 'utf8');
     for (const l of PCB_LESSONS) {
       expect(l.slug).toMatch(/^pcb-[a-z0-9-]+$/);
