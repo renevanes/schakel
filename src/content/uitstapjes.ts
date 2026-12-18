@@ -9,6 +9,9 @@ import type { Words } from './pc-lessen';
 export interface Uitstapje { from: string; card: number; to: string; p: Words }
 
 export const UITSTAPJES: Uitstapje[] = [
+  /* Datacenter naar Energie uitgerekend (18 dec 2026). */
+  { from: 'net-koelen-en-stroom', card: 0, to: 'app-vak-verlies-in-de-draad',
+    p: ['Ook de kabels naar een datacenter worden warm: het verlies in een draad groeit met de stroom in het kwadraat. Daarom komt de stroom met een hoge spanning binnen en wordt hij pas vlak bij de rekken omgezet.', 'The cables to a data centre get warm too: the loss in a wire grows with the current squared. That is why the power comes in at a high voltage and is only converted right next to the racks.'] },
   /* AI naar geluid, beeld, energie en de pc. */
   { from: 'ai-hoe-je-telefoon-je-verstaat', card: 0, to: 'app-meten-op-vaste-tijden',
     p: ['Een microfoon meet de trilling van de lucht duizenden keren per seconde, steeds op een vaste tik. Hoe vaak dat moet en waarom, zie je bij geluid als getallen.', 'A microphone measures the shaking of the air thousands of times per second, always on a fixed tick. How often that has to happen and why, you see in sound as numbers.'] },

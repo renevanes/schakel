@@ -12,7 +12,7 @@ const LATER = ['pc-lessen', 'ai-programmeren-lessen', 'ai-lessen', 'ai-stap-less
   'geschiedenis-wereld', 'toekomst-lessen', 'ideeen-lessen', 'software-lessen', 'pad-verhaal', 'pad-verhaal-apparaten', 'pad-verhaal-beveiliging', 'pad-verhaal-ruimtevaart', 'ruimtevaart-lessen', 'ruimtevaart-kernpunten', 'kijk-verdieping', 'kernpunten', 'denkpuzzels',
   /* Tekeningen later laden (17 dec 2026): de tekeningen van de kijklessen komen pas als een overzicht of les ze nodig heeft. */
   'lesson-art', 'lesson-art-stap', 'lesson-art-verdieping', 'lesson-art-vak', 'lesson-art-ai-vak', 'lesson-art-pad-verhaal', 'lesson-art-geschiedenis',
-  'lesson-art-apparaten', 'lesson-art-beveiliging', 'lesson-art-ruimtevaart', 'lesson-art-ideeen', 'lesson-art-software', 'lesson-art-data-vertrouwen', 'lesson-art-keten', 'lesson-art-draadloos',
+  'lesson-art-apparaten', 'lesson-art-beveiliging', 'lesson-art-ruimtevaart', 'lesson-art-ideeen', 'lesson-art-software', 'lesson-art-data-vertrouwen', 'lesson-art-keten', 'lesson-art-draadloos', 'lesson-art-energie-vak',
   'data-lessen', 'vertrouwen-lessen', 'keten-lessen',
   /* Bouwlessen later laden (18 dec 2026): de bouwlessen zelf en hun uitleg; vooraf staat alleen bouw-index.gen.ts. */
   'nl-bouw', 'en-bouw', 'nl-lessen-1', 'nl-lessen-2', 'nl-lessen-3', 'nl-uitleg', 'workshop', 'rekenmachine', 'computer', 'computer-uitleg',

@@ -8,6 +8,8 @@
 export const GEWOON: string[] = [
   /* Stond eerder ook in een leerdoelvraag (doorlichting 18 dec 2026). */
   'rekenhulp',
+  /* Hoe apparaten werken, Energie uitgerekend (18 dec 2026). */
+  'accuspanning', 'afschakelen', 'arbeidsfactor', 'balanceren', 'begrenst', 'bergje', 'bewegingsenergie', 'diagonal', 'e-bike', 'fullest', 'gauge', 'hoogspanningsdraden', 'loodaccu', 'magneetsensor', 'magneetsensoren', 'omvormers', 'openklemspanning', 'optimisers', 'optimizers', 'searcher', 'stalled', 'standaardtestconditie', 'suffers', 'vastgelopen', 'volste', 'voltage', 'weerstandje', 'zoeker',
   /* Woorden uit Beveiliging deel 5: schijven, wifi en tunnels. */
   'Advertisements', 'Donenfeld', 'Equals', 'Fluhrer', 'Jason', 'Mantin', 'Netbird', 'Netwerkbeheerframes', 'Owner', 'Voldoet', 'admits', 'afkeken', 'afleiding', 'aftappen', 'afzenderadres', 'anoniem', 'anonymous', 'anti-', 'antivirusdienst', 'beheerframes', 'beheerlaag', 'beloven', 'beschermer', 'beschermingsklassen', 'causing', 'certificaatmethode', 'commercial', 'commerciële', 'comply', 'demonstrably', 'distribute', 'exploited', 'fragmented', 'framework', 'fysiek', 'gadget', 'geboortejaar', 'gebrand', 'geliefd', 'gerepareerde', 'handshake', 'handshakes', 'hanging', 'herstelmedia', 'hibernating', 'hoofdsleutel', 'iPhones', 'incorrectly', 'inlogmethoden', 'inlogverkeer', 'inserts', 'institution', 'kinderziektes', 'lacks', 'launch', 'lockout', 'managing', 'meestart', 'misbruikt', 'misused', 'negotiating', 'nep-handdrukken', 'netwerknaam', 'netwerkniveau', 'netwerktoegang', 'ongezien', 'ontgrendeling', 'onveranderlijke', 'opstartdeel', 'optie', 'opviel', 'phased', 'poortbeveiliging', 'populairste', 'protector', 'quarantainedeel', 'quarantine', 'raamwerk', 'rechtszaak', 'recompute', 'relieves', 'remote-access-', 'repareerden', 'resending', 'revealed', 'rollout', 'sectornummer', 'speelgoed', 'teething', 'toestellen', 'transit', 'troubles', 'uitgaand', 'uitgefaseerd', 'uitgelekte', 'unchangeable', 'unlock', 'unseen', 'untrustworthy', 'unusable', 'updateserver', 'verse', 'waarmaken', 'wachtwoordmethode', 'woordenboekaanval', 'wrapper', 'yeses', 'zelfversleutelende', 'zijknop',
   /* Netwerk, vakroute draadloos (18 dec 2026). */
@@ -262,4 +264,6 @@ export const NAMEN: string[] = [
   'CN', 'DC', 'EU', 'HR', 'ICT', 'IDs', 'ID’s', 'OU', 'PhotoPrint', 'SMS', 'SflKxw', 'SolarWinds', 'XML', 'eyJhbGci', 'eyJzdWIi',
   /* Naam bij wifi: de snelheidskiezer van Linux. */
   'Minstrel',
+  /* Naam bij Energie uitgerekend: de stroomkabel naar Noorwegen. */
+  'NorNed',
 ];

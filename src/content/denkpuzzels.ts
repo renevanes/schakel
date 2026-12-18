@@ -574,7 +574,7 @@ export const DENKPUZZELS: Record<string, Denkpuzzel> = {
     hints: [['80 procent is acht tiende.', '80 percent is eight tenths.'], ['4000 × 0,8.', '4000 × 0.8.']],
     uitwerking: ['4000 × 0,8 = 3200 milliampère-uur. Je telefoon gaat dus een vijfde korter mee op een volle accu. Niet helemaal leeg en niet steeds tot 100 procent laden laat een accu langzamer slijten.', '4000 × 0.8 = 3200 milliamp-hours. Your phone therefore lasts a fifth shorter on a full battery. Not running it completely empty and not always charging to 100 percent makes a battery wear out more slowly.'],
   },
-  'apparaten/29-12': {
+  'apparaten/29-13': {
     titel: ['Wat de waterkoker gebruikt', 'What the kettle uses'],
     vraag: ['Een waterkoker gebruikt 2000 watt. Je zet hem 4 keer per dag aan, elke keer 3 minuten. Hoeveel wattuur gebruikt hij per dag?', 'A kettle uses 2000 watts. You switch it on 4 times a day, 3 minutes each time. How many watt-hours does it use per day?'],
     antwoord: 400, eenheid: ['wattuur', 'watt-hours'],
@@ -588,7 +588,7 @@ export const DENKPUZZELS: Record<string, Denkpuzzel> = {
     hints: [['Vermogen is spanning keer stroom.', 'Power is voltage times current.'], ['12 keer 2.', '12 times 2.']],
     uitwerking: ['12 × 2 = 24 watt. Niet alles wordt beweging: een deel wordt warmte in de draadjes. Zit de motor vast, dan loopt de stroom flink op en wordt hij heet.', '12 × 2 = 24 watts. Not all of it becomes movement: part becomes heat in the wires. If the motor is stuck, the current rises a lot and it gets hot.'],
   },
-  'apparaten/29-13': {
+  'apparaten/29-14': {
     titel: ['Stroom van het dak', 'Power from the roof'],
     vraag: ['Een zonnepaneel geeft 400 watt in volle zon. Op een zonnige dag is dat samen 5 uur volle zon. Hoeveel kilowattuur levert het paneel die dag?', 'A solar panel gives 400 watts in full sun. On a sunny day that adds up to 5 hours of full sun. How many kilowatt-hours does the panel deliver that day?'],
     antwoord: 2, eenheid: ['kilowattuur', 'kilowatt-hours'],
@@ -615,6 +615,13 @@ export const DENKPUZZELS: Record<string, Denkpuzzel> = {
     antwoord: 16, eenheid: ['uur', 'hours'],
     hints: [['Milliampère-uur gedeeld door milliampère geeft uren.', 'Milliamp-hours divided by milliamps gives hours.'], ['4000 gedeeld door 250.', '4000 divided by 250.']],
     uitwerking: ['4000 ÷ 250 = 16 uur. Met het scherm vol aan en een spelletje kan de telefoon 1000 milliampère gebruiken, en dan is de accu na 4 uur leeg.', '4000 ÷ 250 = 16 hours. With the screen fully on and a game the phone can use 1000 milliamps, and then the battery is empty after 4 hours.'],
+  },
+  'apparaten/29-12': {
+    titel: ['De fietsaccu op een tocht', 'The bike battery on a ride'],
+    vraag: ['Een fietsaccu heeft 36 volt en 14 ampère-uur. De motor helpt gemiddeld met 126 watt. Hoeveel uur kun je met hulp fietsen?', 'A bike battery has 36 volts and 14 amp-hours. The motor helps with 126 watts on average. How many hours can you ride with help?'],
+    antwoord: 4, eenheid: ['uur', 'hours'],
+    hints: [['Hoeveel wattuur zit er in de accu?', 'How many watt-hours are in the battery?'], ['36 × 14 = 504 wattuur. Deel dat door het vermogen van de motor.', '36 × 14 = 504 watt-hours. Divide that by the power of the motor.']],
+    uitwerking: ['In de accu zit 36 × 14 = 504 wattuur. Bij 126 watt is dat 504 ÷ 126 = 4 uur. In de praktijk iets minder: de regelaar en de motor kosten samen een paar procent, en een koude accu levert minder.', 'The battery holds 36 × 14 = 504 watt-hours. At 126 watts that is 504 ÷ 126 = 4 hours. In practice a bit less: the controller and the motor together cost a few percent, and a cold battery delivers less.'],
   },
   'apparaten/29-11': {
     titel: ['Rekenen met decibel', 'Calculating with decibels'],
