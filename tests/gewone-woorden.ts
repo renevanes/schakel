@@ -6,6 +6,8 @@
 
 /** Gewone woorden: gewoon Nederlands of Engels, of een samenstelling van woorden die al uitgelegd zijn. Kleine letters. */
 export const GEWOON: string[] = [
+  /* Grote modellen trainen en bewaken (18 dec 2026). */
+  'adjusted', 'assertively', 'autoscaling', 'backpropagating', 'batchen', 'bijschakelen', 'checkpointing', 'consultation', 'contextlengte', 'contextlengtes', 'dashboard', 'deaf', 'decode', 'doof', 'indelen', 'interrupted', 'kanarie', 'klaarstaat', 'meenamen', 'metrics', 'metrieken', 'mijnwerkers', 'miners', 'piekrekenkracht', 'prefill', 'refusal', 'refusals', 'regelmatige', 'release', 'rollback', 'stapelgrootte', 'stelliger', 'stroomaansluiting', 'stroomomzetting', 'systeeminstructie', 'trainingstijd', 'utilisation', 'veiligheidsfilter', 'verwerk', 'waterdicht', 'weigeringen', 'weigerpercentage', 'drift', 'geheugensnelheid',
   /* Jezelf beschermen (plan verdieping, 18 dec 2026). */
   'aanbieders', 'aangifte', 'achterdeuren', 'activating', 'activeren', 'afhandeling', 'analyseren', 'analysing', 'bereikten', 'besturingsserver', 'bevinding', 'binnendringen', 'binnenlaten', 'chain', 'cheat', 'cheated', 'cloudaanbieder', 'collections', 'computervredebreuk', 'containment', 'credential', 'custody', 'dam', 'detected', 'directive', 'dwell', 'eerlijkere', 'eindverslag', 'eradicate', 'evaluatie', 'excuse', 'exploitation', 'herstelcontact', 'hertest', 'infection', 'intruding', 'isolating', 'kluizen', 'kritiek', 'lateral', 'meldplicht', 'national', 'nepadres', 'nepmails', 'netwerkopname', 'onderscheppen', 'onveranderbaar', 'opgelicht', 'persistence', 'persistentie', 'post-mortem', 'praatgrage', 'procesmonitor', 'prosecutors', 'randomness', 'reconnaissance', 'registratie', 'registratiecode', 'registration', 'reinstalling', 'reproduce', 'retest', 'reveals', 'safes', 'scandiensten', 'scannen', 'scenes', 'schuldvraag', 'smoes', 'stuffing', 'talkative', 'trespass', 'uitroeien', 'verdwenen', 'verzamelingen', 'webverkeer', 'willekeur',
   /* Stond eerder ook in een leerdoelvraag (doorlichting 18 dec 2026). */
@@ -224,6 +226,8 @@ export const GEWOON: string[] = [
  * Die leggen niets uit en hoeven dus geen begrip te zijn.
  */
 export const NAMEN: string[] = [
+  /* Grote modellen trainen en bewaken. */
+  'NVLink',
   /* Pad Ruimtevaart (18 dec 2026): namen van mensen, plaatsen, landen, raketten en rovers. */
   'Africa', 'Afrika', 'Albert', 'Apollo', 'Canada', 'Copernicus', 'Curiosity', 'Einstein', 'Falcon', 'Greenwich', 'Groningen', 'Hohmann', 'Isaac', 'Johannes', 'Jupiter',
   'Kepler', 'Konstantin', 'Kármán', 'Kármánlijn', 'Newton', 'Noordwijk', 'Perseverance', 'Rusland', 'Russia', 'Sabatier', 'Saturn', 'Saturnus',
