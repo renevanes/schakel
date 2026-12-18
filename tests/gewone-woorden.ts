@@ -6,6 +6,8 @@
 
 /** Gewone woorden: gewoon Nederlands of Engels, of een samenstelling van woorden die al uitgelegd zijn. Kleine letters. */
 export const GEWOON: string[] = [
+  /* Analoge elektronica (18-4) */
+  'aardlus', 'afgebeeld', 'audiokabel', 'bandbreedteproduct', 'bandgap', 'basisstation', 'blokgolfje', 'categorie', 'category', 'collectorrem', 'compatibiliteit', 'compatibility', 'compensating', 'compenseren', 'datasheets', 'distorting', 'doorstaat', 'dt', 'eindtrap', 'emit', 'emitterspanning', 'energiechip', 'filtertrap', 'foutversterker', 'frequentiegebied', 'gebrom', 'geluidschips', 'gemeenschappelijke-emitterversterker', 'geschoolde', 'ingangscondensator', 'ingangsoffset', 'instabiel', 'instelbare', 'integrating', 'integrator', 'integreren', 'jitter', 'kantelpunt', 'klokjitter', 'kwantisatieruis', 'markering', 'mengpaneel', 'minleiding', 'ontkoppelcondensatoren', 'opeet', 'operational', 'operationele', 'optelschakeling', 'optocoupler', 'overbemonstert', 'oversamples', 'overspanningscategorie', 'overvoltage', 'polishes', 'precisieschakelingen', 'rinkelen', 'samenkomt', 'schakelfrequentie', 'sigma-delta', 'sigma-delta-', 'signaaldraad', 'skineffect', 'slam', 'slew', 'sommeerversterker', 'sommeerversterkers', 'stijgsnelheid', 'stijgtijd', 'stroomflank', 'stroomversterking', 'summing', 'tastkoppen', 'tolerate', 'triggeren', 'unstable', 'veeraarde', 'vermogenstransistor', 'vervormender', 'wegpoetst', 'µV',
   /* Zelf apparaten maken, uitleglessen (18 dec 2026). */
   'aan-uitpulsen', 'aanraakknop', 'afhandelroutine', 'asfalt', 'asphalt', 'benadert', 'blikveld', 'certified', 'clearance', 'died', 'downward', 'draaistroom', 'flikkerfusiefrequentie', 'fotostroom', 'fototransistor', 'fusion', 'gecertificeerde', 'geometric', 'geraakte', 'grasmaaier', 'housing', 'ijk', 'infraroodled', 'ingevlochten', 'inversely', 'jittering', 'karren', 'kegel', 'kg', 'lasersensoren', 'lichtstroom', 'lidar', 'luchtwegen', 'luckily', 'mV', 'magneetband', 'matt', 'milli-g', 'minnen', 'multiplexen', 'naastgelegen', 'nanoamps', 'nanoampère', 'netspanning', 'omgevingslicht', 'omwisselen', 'opamp', 'opgeschaald', 'oppakt', 'opstartstroom', 'photocurrent', 'phototransistor', 'picofarads', 'ps', 'randconnector', 'rechtlijnig', 'referentiepin', 'routine', 'saturate', 'schakelmodules', 'servovoeding', 'sleept', 'slingert', 'sperrichting', 'spooktoets', 'startpuls', 'stratenplan', 'terugslagdiode', 'thuisprotocol', 'tijdmeting', 'tijdvak', 'toegangspuntstand', 'tunen', 'uitbreidingsbord', 'uitgedoofd', 'uitgestorven', 'uitrolafstand', 'verzadigen', 'volts', 'waarboven', 'wegtrekken', 'werkcyclus', 'µs',
   /* Kijken naar het heelal, vijfde kaarten (18 dec 2026). */
@@ -255,6 +257,8 @@ export const GEWOON: string[] = [
  * Die leggen niets uit en hoeven dus geen begrip te zijn.
  */
 export const NAMEN: string[] = [
+  /* Analoge elektronica (18-4) */
+  'Cursors', 'Integrator', 'Meetinstrumenten', 'Sommeren', 'Summing', 'Trading',
   /* Zelf apparaten maken, uitleglessen (18 dec 2026). */
   'Lijnvolgende', 'Remafstand',
   /* Kijken naar het heelal, vijfde kaarten (18 dec 2026). */

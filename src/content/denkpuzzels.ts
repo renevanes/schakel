@@ -141,6 +141,13 @@ export const DENKPUZZELS: Record<string, Denkpuzzel> = {
     hints: [['Deel het aantal bits per seconde door de bits per letter.', 'Divide the bits per second by the bits per letter.'], ['9600 ÷ 10.', '9600 ÷ 10.']],
     uitwerking: ['9600 ÷ 10 = 960 letters per seconde. Een vijfde van de bits is dus geen inhoud maar start en stop. SPI heeft die extra bits niet nodig, omdat er een aparte draad met de maat meeloopt.', '9600 ÷ 10 = 960 letters per second. So a fifth of the bits is not content but start and stop. SPI does not need those extra bits, because a separate wire carries the beat.'],
   },
+  'computer/18-4': {
+    titel: ['Een microfoon versterken', 'Amplifying a microphone'],
+    vraag: ['Een microfoon geeft een signaal van 20 millivolt. Een opamp versterkt het met een terugkoppelrem van 99 kilo-ohm en een rem naar de min van 1 kilo-ohm. De versterking is 1 plus de terugkoppelrem gedeeld door de rem naar de min. Hoeveel millivolt komt eruit?', 'A microphone gives a signal of 20 millivolts. An op-amp amplifies it with a feedback resistor of 99 kilohms and a resistor to the minus of 1 kilohm. The gain is 1 plus the feedback resistor divided by the resistor to the minus. How many millivolts come out?'],
+    antwoord: 2000, eenheid: ['millivolt', 'millivolts'],
+    hints: [['Reken eerst de versterking uit: 1 + 99 / 1.', 'First work out the gain: 1 + 99 / 1.'], ['De versterking is 100. Doe 20 × 100.', 'The gain is 100. Do 20 × 100.']],
+    uitwerking: ['1 + 99 / 1 = 100 keer. 20 × 100 = 2000 millivolt, dus 2 volt. Dat is genoeg voor een ADC die van 0 tot 3,3 volt meet. Met een rem van 9 kilo-ohm was het maar 10 keer geweest.', '1 + 99 / 1 = 100 times. 20 × 100 = 2000 millivolts, so 2 volts. That is enough for an ADC that measures from 0 to 3.3 volts. With a 9 kilohm resistor it would only have been 10 times.'],
+  },
   'computer/26-1': {
     titel: ['Rekenen met tandwielen', 'Calculating with gears'],
     vraag: ['Oude rekenmachines rekenden met tandwielen. Elk wiel had 10 standen, voor de cijfers 0 tot en met 9. Hoeveel wielen heb je nodig om elk getal tot en met 999999 te kunnen laten zien?', 'Old calculating machines worked with gears. Every wheel had 10 positions, for the digits 0 to 9. How many wheels do you need to show every number up to 999999?'],
