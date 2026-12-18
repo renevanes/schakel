@@ -40,6 +40,9 @@ export const HEELAL_ART: Record<string, Art[]> = {
     [['Een camera achter de telescoop spaart uren licht op.', 'A camera behind the telescope saves up light for hours.'],
       box(20, 30, 70, 60, 'chip') + Array.from({ length: 24 }, (_, i) => box(26 + (i % 6) * 10, 36 + Math.floor(i / 6) * 12, 8, 10, i === 9 || i === 15 ? 'hot' : 'screen')).join('') + label(55, 108, L('beeldchip', 'image chip')) +
       arrow(100, 60, 128, 60) + [0, 1, 2].map((i) => box(138 + i * 8, 34 + i * 6, 54, 40, 'paper')).join('') + circ(180, 64, 3, 'hot') + label(180, 108, L('opnames op elkaar', 'shots stacked'))],
+    [['Met een verrekijker zie je de manen van Jupiter.', 'With binoculars you see the moons of Jupiter.'],
+      circ(46, 60, 26, 'part') + circ(104, 60, 26, 'part') + box(66, 50, 20, 20, 'chip') + label(75, 104, '7 × 50') +
+      circ(186, 60, 12, 'hot') + [150, 164, 210, 222].map((x) => circ(x, 60, 2.4, 'dot')).join('') + label(186, 104, 'Jupiter')],
   ],
   'ruimte-terugkijken-in-de-tijd': [
     [['Het licht van de zon is 8 minuten onderweg naar de aarde.', 'The light of the Sun is 8 minutes on its way to the Earth.'],
@@ -55,6 +58,8 @@ export const HEELAL_ART: Record<string, Art[]> = {
       line('M10 60' + Array.from({ length: 8 }, (_, i) => 'q4 ' + (i % 2 ? 16 : -16) + ' 8 0').join(''), 'w') + label(40, 96, L('blauw', 'blue')) +
       arrow(84, 60, 108, 60) +
       line('M116 60' + Array.from({ length: 4 }, (_, i) => 'q14 ' + (i % 2 ? 16 : -16) + ' 28 0').join(''), 'w') + label(172, 96, L('rood, infrarood', 'red, infrared'))],
+    [['Het oudste licht komt van alle kanten als zwakke radiogolven.', 'The oldest light comes from all directions as weak radio waves.'],
+      '<ellipse cx="120" cy="58" rx="100" ry="44" class="screen"/>' + Array.from({ length: 30 }, (_, i) => circ(30 + ((i * 37) % 180), 26 + ((i * 23) % 64), 3 + (i % 3), i % 2 ? 'hot' : 'paper')).join('') + label(120, 116, L('380.000 jaar na het begin', '380,000 years after the start'))],
   ],
   'ruimte-wat-sterlicht-vertelt': [
     [['Een prisma haalt wit licht uit elkaar in alle kleuren.', 'A prism splits white light into all colours.'],
@@ -68,6 +73,9 @@ export const HEELAL_ART: Record<string, Art[]> = {
     [['Gaat de ster van ons af, dan schuiven de streepjes naar rood.', 'If the star moves away, the lines shift to red.'],
       strook(16, 22, 208, 22, [0.2, 0.5, 0.7], 'hl-c') + strook(16, 66, 208, 22, [0.26, 0.56, 0.76], 'hl-d') + arrow(120, 96, 160, 96) +
       label(120, 116, L('naar rood: van ons af', 'to red: moving away'))],
+    [['Heet dun gas geeft alleen licht in een paar vaste kleuren.', 'Hot thin gas only gives off light in a few fixed colours.'],
+      '<rect x="16" y="40" width="208" height="26" rx="2" fill="#20252b"/>' + [[0.25, '#3b7de2'], [0.45, '#3aa760'], [0.86, '#d9452b']].map(([f, c]) => '<rect x="' + (16 + Number(f) * 208 - 2) + '" y="40" width="4" height="26" fill="' + c + '"/>').join('') +
+      label(196, 84, L('waterstof', 'hydrogen')) + label(120, 104, L('heldere streepjes van een nevel', 'bright lines of a nebula'))],
   ],
   'ruimte-telescopen-boven-de-lucht': [
     [['Bewegende lucht laat sterren twinkelen.', 'Moving air makes stars twinkle.'],
@@ -82,6 +90,9 @@ export const HEELAL_ART: Record<string, Art[]> = {
       '<path d="M176 38L184 86L190 86L182 38z" class="paper"/>' + [0, 1, 2].map((i) => '<path d="M' + (200 + i * 7) + ' 48l6 -4l6 4l0 8l-6 4l-6 -4z" class="chip"/>').join('') + label(200, 104, 'Webb')],
     [['Schotels ver uit elkaar werken samen als één grote schotel.', 'Dishes far apart work together as one big dish.'],
       schotel(40, 50, 0.9) + schotel(200, 50, 0.9) + line('M40 92H200', 'dash') + label(120, 86, L('samen één schotel', 'together one dish'))],
+    [['Drie zwart-witopnames door filters worden samen één kleurenfoto.', 'Three black-and-white shots through filters together become one colour photo.'],
+      [0, 1, 2].map((i) => box(14 + i * 50, 30, 42, 42, 'paper') + circ(35 + i * 50, 51, 8 + i * 3, 'dot')).join('') + arrow(166, 51, 186, 51) +
+      '<circle cx="210" cy="51" r="20" fill="#d9452b" opacity=".8"/><circle cx="210" cy="51" r="13" fill="#3aa760" opacity=".8"/><circle cx="210" cy="51" r="7" fill="#3b7de2"/>' + label(120, 104, L('elk filter krijgt een kleur', 'each filter gets a colour'))],
   ],
   'ruimte-planeten-bij-andere-sterren': [
     [['Naast zijn ster is een planeet miljarden keren zwakker.', 'Next to its star a planet is billions of times fainter.'],
@@ -95,5 +106,7 @@ export const HEELAL_ART: Record<string, Art[]> = {
     [['In de bewoonbare zone kan water vloeibaar zijn.', 'In the habitable zone water can be liquid.'],
       circ(20, 60, 18, 'hot') + '<path d="M90 10A90 90 0 0 1 90 110" class="w fine" fill="none"/><path d="M150 10A150 150 0 0 1 150 110" class="w fine" fill="none"/>' +
       circ(64, 60, 5, 'chip') + circ(120, 56, 6, 'globe') + circ(196, 64, 6, 'paper') + label(56, 110, L('te heet', 'too hot')) + label(120, 110, L('precies', 'just right')) + label(196, 110, L('te koud', 'too cold'))],
+    [['Een amateurtelescoop meet het dipje van een grote planeet.', 'An amateur telescope measures the dip of a large planet.'],
+      '<path d="M-10 120L250 120L250 96Q120 86 -10 96z" class="globe"/>' + kijker(60, 86, 56, 14) + circ(200, 22, 5, 'hot') + line('M140 70H170L174 78H186L190 70H226', 'w') + label(184, 58, L('1 procent', '1 percent'))],
   ],
 };
