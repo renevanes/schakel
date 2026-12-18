@@ -17,7 +17,9 @@ import { lang, t } from './i18n';
 import { lessonHref, readLessonAddress } from './lesson-links';
 import { LEER_ROUTES, MATEN, routeOf, type LeerRoute, type Maat } from './content/leerroutes';
 
-export type PathKey = 'computer' | 'programmeren' | 'robots' | 'sensoren' | 'pico' | 'esp32' | 'ai' | 'samenstellen' | 'netwerk' | 'apparaten' | 'beveiliging' | 'ruimtevaart';
+/** Kleur van een tegel of route: een pad, of de kleur van een oud bordjespad (styles.css --pad-*). */
+export type PadKleur = PathKey | 'programmeren' | 'robots' | 'sensoren' | 'pico' | 'esp32';
+export type PathKey = 'computer' | 'maken' | 'ai' | 'samenstellen' | 'netwerk' | 'apparaten' | 'beveiliging' | 'ruimtevaart';
 
 export interface PathDef {
   key: PathKey;
@@ -53,34 +55,12 @@ export const PATHS: PathDef[] = [
     learn: t('Hoe stroom, schakelaars en poorten samen kunnen rekenen en onthouden.'), after: [],
   },
   {
-    key: 'programmeren', title: t('Programmeren'), sub: t('Laat een klein bordje doen wat jij bedenkt, met blokken'), icon: 'board',
-    chapters: [PV.programmeren, SOFT_CHAPTER_ID, AIP_CHAPTER_ID], extra: [SOFT_CHAPTER_ID, AIP_CHAPTER_ID], planned: [], code: true, parts: [['mb', 1]],
-    needs: t('Een micro:bit, ongeveer 20 euro. Alles kun je eerst op het scherm proberen.'),
-    learn: t('Hoe je een computer opdrachten geeft: als-dan, herhalen, tellen en meten.'), after: ['het-geheime-slot', 'geheimtaal-van-lampjes'],
-  },
-  {
-    key: 'robots', title: t('Robots'), sub: t('Een robotauto die rijdt, ziet en zelf beslist'), icon: 'robot',
-    chapters: [PV.robots], planned: [], code: true, parts: [['mb', 1], ['cutebot', 1]],
-    needs: t('Een micro:bit en een robotauto, samen vanaf ongeveer 50 euro. Op het scherm rijdt een robotauto die net zo werkt.'),
-    learn: t('Hoe een robot meet, beslist en beweegt, en waarom hij soms toch botst.'), after: [],
-  },
-  {
-    key: 'sensoren', title: t('Sensoren en slim huis'), sub: t('Meet licht, warmte en vocht en laat je huis slim reageren'), icon: 'plant',
-    chapters: [PV.sensoren, SDATA_CHAPTER_ID], planned: [], code: true, parts: [['mb', 1], ['clips', 1], ['vocht', 1], ['fan', 1], ['mosfet', 1], ['servo', 1], ['pomp', 1], ['zoemer', 1], ['reed', 1], ['bat4', 1]],
-    needs: t('Een micro:bit met een paar losse onderdelen: een vochtsensor, een servo, een ventilatortje of pompje met schakelmodule, een zoemer en een deurcontact. Alles kun je eerst op het scherm proberen.'),
-    learn: t('Hoe apparaten in huis meten en zelf iets aanzetten.'), after: ['het-nachtlampje', 'het-alarm'],
-  },
-  {
-    key: 'pico', title: t('Pico op het prikbord'), sub: t('Een computertje van een paar euro, met de spullen die je al hebt'), icon: 'pico',
-    chapters: [PV.pico], planned: [], code: true, parts: [['pico', 1], ['bb', 1], ['led', 1], ['res', 1], ['btn', 1], ['ldr', 1], ['wire', 1]],
-    needs: t('Een Raspberry Pi Pico H van ongeveer 6 euro, een USB-kabel en spullen die je al hebt: een prikbord, lampjes, stroomremmen, knoppen en een lichtsensor.'),
-    learn: t('Hoe je met Python lampjes, knoppen en een sensor op een prikbord bestuurt.'), after: ['het-nachtlampje', 'eerste-programma'],
-  },
-  {
-    key: 'esp32', title: t('ESP32: je huis echt slim'), sub: t('Een bordje met wifi dat je met je telefoon bedient, zonder cloud'), icon: 'wifi',
-    chapters: [PV.esp32], planned: [], code: true, parts: [['esp32', 2], ['bb', 2], ['led', 1], ['res', 1], ['btn', 1], ['ldr', 1], ['wire', 1]],
-    needs: t('Twee ESP32-C3 DevKit-bordjes van ongeveer 9 euro per stuk (het tweede bordje vangt een bericht zonder draad op), een USB-kabel, thuis-wifi en spullen die je al hebt: twee prikborden, lampjes, stroomremmen, knoppen en een lichtsensor.'),
-    learn: t('Hoe een slim apparaat in je eigen wifi meet, beslist en een webpagina voor je telefoon maakt.'), after: ['het-nachtlampje'],
+    key: 'maken', title: t('Zelf apparaten maken'), sub: t('Programmeer een bordje, een robotauto en slimme apparaten voor in huis'), icon: 'board',
+    chapters: [PV.programmeren, PV.robots, PV.sensoren, SDATA_CHAPTER_ID, PV.pico, PV.esp32, SOFT_CHAPTER_ID, AIP_CHAPTER_ID], extra: [SOFT_CHAPTER_ID, AIP_CHAPTER_ID],
+    extraParts: ['pico', 'pico-meten', 'esp32', 'esp32-huis'], planned: [], code: true,
+    parts: [['mb', 1], ['cutebot', 1], ['clips', 1], ['vocht', 1], ['fan', 1], ['mosfet', 1], ['servo', 1], ['pomp', 1], ['zoemer', 1], ['reed', 1], ['bat4', 1]],
+    needs: t('Een micro:bit van ongeveer 20 euro, en per hoofdstuk wat erbij komt: een robotauto, een paar sensoren en schakelmodules, en bij Verdieping een Raspberry Pi Pico of twee ESP32-bordjes. Alles kun je eerst op het scherm proberen.'),
+    learn: t('Hoe je een bordje opdrachten geeft, hoe een robot meet, beslist en beweegt, en hoe apparaten in huis meten en zelf iets aanzetten.'), after: ['het-geheime-slot', 'geheimtaal-van-lampjes'],
   },
   {
     key: 'ai', title: t('Hoe AI werkt'), sub: t('Hoe een computer leert van voorbeelden, van één neuron tot een chatbot'), icon: 'brain',
@@ -120,7 +100,7 @@ export const PATHS: PathDef[] = [
 
 ];
 
-export const pathOf = (key: string): PathDef | undefined => PATHS.find((p) => p.key === key);
+export const pathOf = (key: string): PathDef | undefined => PATHS.find((p) => p.key === (OUDE_PADEN.includes(key) ? 'maken' : key));
 const w = (x: [string, string]): string => x[lang === 'en' ? 1 : 0];
 
 /** Eén les in een pad, of het nu een bouwles of een programmeerles is. */
@@ -130,6 +110,15 @@ export function pathItems(c: Content, p: PathDef): PathItem[] {
    * Een programmeerpad begint met de kijklessen van Het verhaal, daarna de programmeerlessen; kijklessen van een extra route komen erna.
    * Kijklessen met de sleutel van een programmeerhoofdstuk staan vooraan in dat hoofdstuk (Metingen bewaren en lezen).
    */
+  if (p.key === 'maken') {
+    const { lessons } = codeSet('maken');
+    return MAKEN_DELEN.flatMap((d) => {
+      const head = { key: d.key, title: w(d.title), sub: w(d.sub), icon: p.icon };
+      const kijk = KIJK.filter((k) => d.kijk?.includes(k.id)).flatMap(kijkItems).map((it) => d.code ? { ...it, chapter: head } : it);
+      const code = lessons.filter((l) => l.chapter === d.key).map((l): PathItem => ({ slug: l.slug, title: w(l.title), goal: w(l.goal), href: '#code-' + l.slug, chapter: head }));
+      return [...kijk, ...code];
+    });
+  }
   if (p.code) {
     const { lessons, chapters } = codeSet(p.key), mine = KIJK.filter((k) => p.chapters.includes(k.id)), inCode = (k: KijkChapter) => chapters.some((c) => c.key === k.chapter.key);
     const kijk = (extra: boolean) => mine.filter((k) => !inCode(k) && !!p.extra?.includes(k.id) === extra).flatMap(kijkItems);
@@ -225,7 +214,49 @@ export const pathLessons = (c: Content, p: PathDef): Lesson[] => p.chapters.flat
 export const pathOfLesson = (l: Lesson): PathDef => PATHS.find((p) => p.chapters.includes(l.chapter)) ?? PATHS[0];
 /** De programmeerlessen van een pad: Robots heeft eigen lessen met een speelveld, Programmeren de gewone. */
 export function codeSet(key: string): { lessons: CodeLessonDef[]; chapters: CodeChapterDef[] } {
-  return key === 'robots' ? { lessons: ROBOT_LESSONS, chapters: ROBOT_CHAPTERS } : key === 'pico' ? { lessons: PICO_LESSONS, chapters: PICO_CHAPTERS } : key === 'esp32' ? { lessons: ESP32_LESSONS, chapters: ESP32_CHAPTERS } : key === 'sensoren' ? { lessons: SENSOR_LESSONS, chapters: SENSOR_CHAPTERS } : { lessons: CODE_LESSONS, chapters: CODE_CHAPTERS };
+  return key === 'maken' ? makenSet() : key === 'robots' ? { lessons: ROBOT_LESSONS, chapters: ROBOT_CHAPTERS } : key === 'pico' ? { lessons: PICO_LESSONS, chapters: PICO_CHAPTERS } : key === 'esp32' ? { lessons: ESP32_LESSONS, chapters: ESP32_CHAPTERS } : key === 'sensoren' ? { lessons: SENSOR_LESSONS, chapters: SENSOR_CHAPTERS } : { lessons: CODE_LESSONS, chapters: CODE_CHAPTERS };
+}
+/**
+ * Zelf apparaten maken (doorlichting 18 dec 2026, keuze Rene): de vijf bordjespaden Programmeren, Robots, Sensoren, Pico en ESP32
+ * in één pad, met een bordje per hoofdstuk. Een hoofdstuk neemt een verhaal (kijkhoofdstuk) en programmeerhoofdstukken uit de oude sets samen,
+ * zodat elk hoofdstuk 3 tot 8 lessen heeft. Pico en ESP32 staan bij Verdieping (extraParts). De lessen zelf blijven in hun eigen bestand.
+ * Oude adressen (#pad-robots/afstand) gaan via OUDE_HOOFDSTUKKEN naar het nieuwe hoofdstuk.
+ */
+export interface MaakDeel { key: string; title: Words; sub: Words; kijk?: number[]; code?: [string, string][] }
+export const MAKEN_DELEN: MaakDeel[] = [
+  { key: String(PV.programmeren), title: ['Wat een programma doet', 'What a program does'], sub: ['Van ponskaart tot blokken: wat een programma is en wat een bordje kan', 'From punch card to blocks: what a program is and what a board can do'], kijk: [PV.programmeren] },
+  { key: 'bordje', title: ['Je bordje en lichtjes', 'Your board and lights'], sub: ['Je eerste programma, tekst laten lopen en plaatjes laten bewegen', 'Your first program, scrolling text and moving pictures'], code: [['programmeren', 'kennen'], ['programmeren', 'lichtjes']] },
+  { key: 'knoppen', title: ['Knoppen en herhalen', 'Buttons and repeating'], sub: ['Het bordje laten reageren op jou, onthouden in een variabele en herhalen', 'Make the board respond to you, remember in a variable and repeat'], code: [['programmeren', 'knoppen'], ['programmeren', 'herhalen']] },
+  { key: 'sensoren', title: ['Meten en spelen', 'Measuring and playing'], sub: ['Warmte en licht meten, en alles samen in een spel', 'Measure warmth and light, and everything together in a game'], code: [['programmeren', 'sensoren'], ['programmeren', 'spelletjes']] },
+  { key: 'rijden', title: ['Een robotauto laten rijden', 'Making a robot car drive'], sub: ['Wat een robot is, rechtdoor rijden en bochten maken', 'What a robot is, driving straight and making turns'], kijk: [PV.robots], code: [['robots', 'rijden'], ['robots', 'bochten']] },
+  { key: 'zien', title: ['De robot ziet en beslist', 'The robot sees and decides'], sub: ['Afstand meten, een lijn volgen, zelf de weg kiezen en een bezorgrobot', 'Measuring distance, following a line, choosing the way and a delivery robot'], code: [['robots', 'afstand'], ['robots', 'lijn'], ['robots', 'beslissen'], ['robots', 'eindproject']] },
+  { key: 'meten', title: ['Meten en zelf regelen', 'Measuring and controlling'], sub: ['Hoe een apparaat meet, en een vochtmeter en weerstation', 'How a device measures, and a moisture meter and weather station'], kijk: [PV.sensoren], code: [['sensoren', 'meten']] },
+  { key: 'data', title: ['Metingen bewaren en lezen', 'Keeping and reading measurements'], sub: ['Een tijd lang meten, er een grafiek van maken en die goed lezen', 'Measure for a while, make a graph of it and read it well'], kijk: [SDATA_CHAPTER_ID], code: [['sensoren', 'data']] },
+  { key: 'schakelen', title: ['Schakelen, plant en alarm', 'Switching, plant and alarm'], sub: ['Een ventilator en slagboom, een plant die zichzelf water geeft en een codeslot', 'A fan and barrier, a plant that waters itself and a code lock'], code: [['sensoren', 'schakelen'], ['sensoren', 'plant'], ['sensoren', 'alarm']] },
+  { key: 'pico', title: ['Een Pico op het prikbord', 'A Pico on the breadboard'], sub: ['Een computer op één chip, met Python lampjes aansturen', 'A computer on one chip, controlling lights with Python'], kijk: [PV.pico], code: [['pico', 'kennen']] },
+  { key: 'pico-meten', title: ['Pico: knoppen en licht', 'Pico: buttons and light'], sub: ['Knoppen lezen, tellen en een nachtlampje dat zelf aangaat', 'Reading buttons, counting and a night light that switches on by itself'], code: [['pico', 'knoppen'], ['pico', 'meten']] },
+  { key: 'esp32', title: ['Een bordje op je wifi', 'A board on your wifi'], sub: ['Wat een ESP32 kan, een schakelaar en een bericht zonder draad', 'What an ESP32 can do, a switch and a message without a wire'], kijk: [PV.esp32], code: [['esp32', 'kennen']] },
+  { key: 'esp32-huis', title: ['Je huis echt slim', 'Your home really smart'], sub: ['Zuinig meten en een slim huis dat je met je telefoon bedient, zonder cloud', 'Measuring on little power and a smart home you control with your phone, without a cloud'], code: [['esp32', 'meten'], ['esp32', 'slimhuis']] },
+  { key: String(SOFT_CHAPTER_ID), title: ['', ''], sub: ['', ''], kijk: [SOFT_CHAPTER_ID] },
+  { key: String(AIP_CHAPTER_ID), title: ['', ''], sub: ['', ''], kijk: [AIP_CHAPTER_ID] },
+];
+/** Waar een oud hoofdstuk van de vijf bordjespaden nu staat: 'robots/afstand' → 'zien'. */
+export const OUDE_HOOFDSTUKKEN: Record<string, string> = Object.fromEntries(MAKEN_DELEN.flatMap((d) => [
+  ...(d.code ?? []).map(([set, ch]) => [set + '/' + ch, d.key]),
+  ...(d.kijk ?? []).map((id) => [(Object.entries(PV).find(([, v]) => v === id)?.[0] ?? (id === SDATA_CHAPTER_ID ? 'sensoren' : 'programmeren')) + '/' + id, d.key]),
+]));
+/** De oude sleutels van de vijf bordjespaden: ze wijzen nu naar Zelf apparaten maken. */
+export const OUDE_PADEN = ['programmeren', 'robots', 'sensoren', 'pico', 'esp32'];
+let maken: { lessons: CodeLessonDef[]; chapters: CodeChapterDef[] } | undefined;
+function makenSet(): { lessons: CodeLessonDef[]; chapters: CodeChapterDef[] } {
+  if (maken) return maken;
+  const lessons: CodeLessonDef[] = [], chapters: CodeChapterDef[] = [];
+  for (const d of MAKEN_DELEN) {
+    if (!d.code) continue;
+    chapters.push({ key: d.key, title: d.title, sub: d.sub });
+    for (const [set, ch] of d.code) lessons.push(...codeSet(set).lessons.filter((l) => l.chapter === ch).map((l) => ({ ...l, chapter: d.key })));
+  }
+  return (maken = { lessons, chapters });
 }
 /** Zoek een programmeerles in alle paden, met het pad waar hij bij hoort. */
 export function findCodeLesson(slug: string): { lesson: CodeLessonDef; path: PathDef } | undefined {
@@ -321,7 +352,7 @@ export function pathTabs(c: Content, p: PathDef): PathTab[] {
   const hit = cache.get(p.key);
   if (hit) return hit;
   const items = pathItems(c, p);
-  const tabs: PathTab[] = p.code ? [...new Map(items.map((i) => [i.chapter.key, i.chapter])).values()].map((ch): PathTab => ({ id: ch.key, icon: ch.icon, title: ch.title, sub: ch.sub, list: items.filter((i) => i.chapter.key === ch.key), ...(p.extra?.includes(+ch.key) ? { group: 'extra' as const } : {}) }))
+  const tabs: PathTab[] = p.code ? [...new Map(items.map((i) => [i.chapter.key, i.chapter])).values()].map((ch): PathTab => ({ id: ch.key, icon: ch.icon, title: ch.title, sub: ch.sub, list: items.filter((i) => i.chapter.key === ch.key), ...(p.extra?.includes(+ch.key) || p.extraParts?.includes(ch.key) ? { group: 'extra' as const } : {}) }))
     : p.chapters.map((id) => c.chapters.find((x) => x.id === id)!).flatMap((ch): PathTab[] => {
       const ls = items.filter((l) => l.chapter.key === String(ch.id)), group = p.extra?.includes(ch.id) ? 'extra' as const : undefined, sub = ch.sub;
       const kijk = KIJK.find((k) => k.id === ch.id);

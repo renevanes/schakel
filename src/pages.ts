@@ -41,7 +41,7 @@ import { questionByKey, questionSeries, seriesProgress } from './question-series
 import { routeSection } from './route-page';
 import { LEVELS, levelName, levelOf } from './levels';
 import { lookedOpen } from './lesson-progress';
-import { KIJK, PATHS, type PathDef, STATUS_ORDER, isExtra, sectionKey, aboutHours, itemMinutes, kijkEstimate, kijkLesson, codeSet, currentPath, lessonStatus, pathItems, pathOf, pathProgress, statusName, type LessonStatus, type PathItem, type PathProgress, type PathTab, pathTabs } from './paths';
+import { KIJK, OUDE_HOOFDSTUKKEN, OUDE_PADEN, PATHS, type PathDef, STATUS_ORDER, isExtra, sectionKey, aboutHours, itemMinutes, kijkEstimate, kijkLesson, codeSet, currentPath, lessonStatus, pathItems, pathOf, pathProgress, statusName, type LessonStatus, type PathItem, type PathProgress, type PathTab, pathTabs } from './paths';
 import { highlightMotion, motionMark, motionSnapshot } from './learning-motion';
 import { accountsOn } from './schakel-account';
 import { reactionsTile } from './reacties';
@@ -352,6 +352,8 @@ export function renderPath(arg: string, selected?: number): void {
   /* De veiligheidsdelen van Netwerk staan sinds 18 dec 2026 in het pad Beveiliging (hoofdstuk Jezelf beschermen). Grote hoofdstukken zijn toen in delen gesplitst. */
   const verhuisd: Record<string, string> = { 'netwerk/13-2': 'beveiliging/39-1', 'netwerk/13-3': 'beveiliging/39-2', 'netwerk/13-6': 'beveiliging/39-4', 'samenstellen/11-2': 'samenstellen/11-1', 'computer/9': 'computer/9-1', 'computer/18': 'computer/18-1', 'computer/26': 'computer/26-1', 'computer/30': 'computer/30-1' };
   if (verhuisd[arg]) { location.replace('#pad-' + verhuisd[arg]); return; }
+  /* De vijf bordjespaden (Programmeren, Robots, Sensoren, Pico, ESP32) zijn sinds 18 dec 2026 samen het pad Zelf apparaten maken. */
+  if (OUDE_PADEN.includes(key)) { const ch = sub0 && OUDE_HOOFDSTUKKEN[key + '/' + sub0]; location.replace('#pad-maken' + (ch ? '/' + ch : '')); return; }
   const p = pathOf(key);
   if (!p) { location.replace('#leren'); return; }
   const pr = pathProgress(C, store, p), back = '<a class="back" href="#leren">' + t('← Alle paden') + '</a>';
@@ -433,7 +435,7 @@ export function renderPath(arg: string, selected?: number): void {
   const extraLink = (href: string, ic: string, text: string) => '<a class="pill" href="' + href + '">' + btnIcon(ic) + text + '</a>';
   const extras = '<nav class="path-extras" aria-label="' + t('Meer bij dit pad') + '">' + stampLine(p) +
     (p.key === 'computer' ? extraLink('#stad', 'grid', t('Schakelstad')) : p.key === 'ai' ? extraLink('#hoofdstuk-16', 'computer', t('Van computer tot software')) : '') +
-    (p.key === 'robots' ? extraLink('#robotlab', 'pencil', t('Robotlab')) : p.code && p.key !== 'pico' && p.key !== 'esp32' ? extraLink('#code', 'pencil', t('Programmeerlab')) : '') + '</nav>';
+    (p.key === 'maken' ? extraLink('#code', 'pencil', t('Programmeerlab')) + extraLink('#robotlab', 'pencil', t('Robotlab')) : '') + '</nav>';
   view.innerHTML = back + hero + '<section class="path-route pad-' + p.key + '" id="hoofdstukken">' + route + '</section>' + extras;
   const box = view.querySelector<HTMLElement>('#route-panel')!, buttons = [...view.querySelectorAll<HTMLButtonElement>('[data-chapter]')];
   const wide = window.matchMedia('(min-width: 900px)');
