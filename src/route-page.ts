@@ -7,6 +7,7 @@ import { C, store, view, icon } from './shared';
 import { lang, t } from './i18n';
 import { icon as btnIcon } from './icons';
 import { pathArt } from './path-art';
+import { routeArt } from './route-art';
 import { LEER_ROUTES, MATEN, routeOf, type LeerRoute, type Maat, type RouteChapter } from './content/leerroutes';
 import { MAAT_NAMES, aboutHours, itemMinutes, routeItems, routeMaat, routeProgress, setRouteMaat, type RouteItem } from './paths';
 import { kruimelTekst, thuisVan } from './les-plek';
@@ -24,10 +25,13 @@ const MAAT_UITLEG: Record<Maat, string> = {
 const lessons = (n: number): string => n + (n === 1 ? t(' les') : t(' lessen'));
 const paths = (n: number): string => n + (n === 1 ? t(' pad') : t(' paden'));
 
+/** Het eigen plaatje van een route; zonder eigen tafereel dat van het pad met dezelfde kleur. */
+const artOf = (r: LeerRoute): string => routeArt(r.key) || pathArt(r.kleur);
+
 /** Een route als kaart: dezelfde kaart als een pad, met de vraag waar de route mee begint. */
 function routeCard(r: LeerRoute): string {
   const pr = routeProgress(C, store, r, routeMaat(r.key)), line = pr.done + t(' van ') + pr.total + t(' lessen klaar');
-  const art = pathArt(r.kleur) + '<span class="pill tip">' + t('Route') + '</span>';
+  const art = artOf(r) + '<span class="pill tip">' + t('Route') + '</span>';
   return '<li><a href="#route-' + r.key + '" class="path-card pad-' + r.kleur + '"><span class="path-card-art">' + art + '</span>' +
     '<span class="path-card-body"><b>' + wd(r.title) + '</b><small>' + wd(r.vraag) + '</small>' +
     '<span class="path-card-meta">' + (pr.done ? ring(pr.share, line, r.kleur) + '<span>' + line + '</span>' : '<span>' + lessons(pr.total) + t(' uit ') + paths(pr.paths) + '</span>') + '</span></span>' +
@@ -56,7 +60,7 @@ export function renderRoute(key: string): void {
   const maatKeuze = '<div class="route-maat stack"><div class="pace-toggle" role="group" aria-label="' + t('Hoeveel wil je weten?') + '">' +
     MATEN.map((m) => '<button type="button" data-maat="' + m + '" aria-pressed="' + (m === maat) + '">' + btnIcon(MAAT_ICON[m]) + MAAT_NAMES[m] + '</button>').join('') + '</div>' +
     '<p class="note">' + MAAT_UITLEG[maat] + '</p></div>';
-  const hero = '<section class="path-hero2 pad-' + r.kleur + '"><span class="path-card-art">' + pathArt(r.kleur) + '</span>' +
+  const hero = '<section class="path-hero2 pad-' + r.kleur + '"><span class="path-card-art">' + artOf(r) + '</span>' +
     '<div class="ph-main"><p class="cs-kicker">' + t('Route') + '</p><h1>' + wd(r.title) + '</h1><p class="lead">' + wd(r.doel) + '</p><ul class="ph-facts">' +
     fact('book', chapters.length + t(' hoofdstukken') + ' · ' + lessons(pr.total)) + fact('clock', aboutHours(hours)) + fact('list', t('Lessen uit ') + paths(pr.paths)) + '</ul>' + maatKeuze + '</div>' +
     '<div class="ph-go"><div class="path-head">' + ring(pr.share, line, r.kleur) + '<span><b>' + line + '</b></span></div>' +

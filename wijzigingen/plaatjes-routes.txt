@@ -1,0 +1,1 @@
+Elke route op Lessen heeft nu een eigen plaatje dat bij de vraag past, in plaats van het plaatje van een pad.
