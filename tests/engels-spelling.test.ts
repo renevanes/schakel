@@ -1,7 +1,7 @@
 /**
  * Het Engels volgt één spelling en dezelfde namen (nakijkronde Engels, 17 dec 2026).
  * Britse spelling (colour, centre, neighbour, recognise, grey, signalling), de geheugenknop heet SAVE
- * en delen schrijf je met ÷, niet met een dubbele punt. Leest alle tekst in src/content/en*.ts
+ * en delen schrijf je met ÷, niet met een dubbele punt. Meekijken is geen look along (nalezen 18 dec 2026). Leest alle tekst in src/content/en*.ts
  * en de Engelse helft van elk paar ['Nederlands', 'English'] in de andere lesbestanden.
  */
 import { describe, expect, it } from 'vitest';
@@ -17,6 +17,7 @@ const REGELS: [RegExp, string][] = [
   [/\bgray\b/, 'grey'],
   [/\bSTORE\b/, 'SAVE'],
   [/\d\s:\s\d/, '÷'],
+  [/\blook(s|ing|ed)? along\b/i, 'listen in, keep watch of check (meekijken)'],
 ];
 
 type Node = { type?: string; [k: string]: unknown };

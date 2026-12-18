@@ -1676,8 +1676,8 @@ export const KERNPUNTEN: Record<string, Point[]> = {
   ],
   'ai-een-mens-beslist': [
     ["Een AI doet een voorstel; hij kent de gevolgen niet en kan niet ter verantwoording worden geroepen. Een mens beslist.", "An AI makes a proposal; it does not know the consequences and cannot be held to account. A person decides."],
-    ["Hoe groter de gevolgen van een fout en hoe lastiger te herstellen, hoe meer een mens moet meekijken.", "The bigger the consequences of a mistake and the harder to put right, the more a person must look along."],
-    ["Alleen op Akkoord klikken is geen toezicht: echt meekijken vraagt tijd, kennis en de vrijheid om nee te zeggen.", "Only clicking Approve is not oversight: really looking along takes time, knowledge and the freedom to say no."],
+    ["Hoe groter de gevolgen van een fout en hoe lastiger te herstellen, hoe meer een mens moet meekijken.", "The bigger the consequences of a mistake and the harder to put right, the more closely a person must check."],
+    ["Alleen op Akkoord klikken is geen toezicht: echt meekijken vraagt tijd, kennis en de vrijheid om nee te zeggen.", "Only clicking Approve is not oversight: really checking takes time, knowledge and the freedom to say no."],
   ],
   'ai-ai-en-de-wereld': [
     ["AI leert van mensen, en dus ook van hun vooroordelen.", "AI learns from people, and so also from their biases."],

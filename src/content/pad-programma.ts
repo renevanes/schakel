@@ -385,7 +385,7 @@ export const PAD_PROGRAMMA: Record<string, PadProgramma> = {
       { titel: ['Je rekent een blok adressen en de kortste weg uit, en volgt hoe TCP een kwijt stukje opnieuw stuurt', 'You work out a block of addresses and the shortest route, and follow how TCP sends a lost piece again'], hoofdstuk: '13-7', les: 'net-vak-tcp-raakt-niets-kwijt' },
     ],
     vragen: {
-      '25': ['Hoe reist een bericht over het internet, en wie kan er onderweg meekijken?', 'How does a message travel across the internet, and who can look along on the way?'],
+      '25': ['Hoe reist een bericht over het internet, en wie kan er onderweg meekijken?', 'How does a message travel across the internet, and who can listen in on the way?'],
       '13-1': ['Hoe reist een bericht over een draad en over het internet naar het goede apparaat?', 'How does a message travel over a wire and over the internet to the right device?'],
       '13-2': ['Hoe houd je je berichten en je account veilig?', 'How do you keep your messages and your account safe?'],
       '13-8': ['Hoe weet je wat waar is online, en wie weet wat over jou?', 'How do you know what is true online, and who knows what about you?'],

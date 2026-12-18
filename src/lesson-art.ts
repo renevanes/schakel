@@ -950,7 +950,7 @@ const SEC: Record<string, Art[]> = {
       urlBar(20, 40, 'mijnbank-inloggen.xyz') + lock(38, 46) + '<path d="M54 70H200" class="redflag"/>' + tx(120, 100, L('slotje ≠ betrouwbaar', 'padlock ≠ trustworthy'), 'mid small')],
   ],
   'net-tweestaps': [
-    [['Wat je weet, kan uitlekken: via een nepbericht, een gelekte lijst of iemand die meekijkt.', 'What you know can leak: through a fake message, a leaked list or someone looking along.'],
+    [['Wat je weet, kan uitlekken: via een nepbericht, een gelekte lijst of iemand die meekijkt.', 'What you know can leak: through a fake message, a leaked list or someone looking over your shoulder.'],
       bubble(20, 24, 80, 34) + tx(60, 46, '••••••', 'mid') + '<path d="M110 50h40m-6-6 6 6-6 6" class="arrow"/>' + '<circle cx="190" cy="44" r="14" class="screen"/><path d="M168 94a22 22 0 0 1 44 0" class="w"/>'],
     [['Drie soorten bewijs: iets wat je weet, hebt of bent.', 'Three kinds of proof: something you know, have or are.'],
       bubble(14, 26, 56, 30) + tx(42, 46, '••••', 'mid small') + tx(42, 100, L('weet', 'know'), 'mid small') +

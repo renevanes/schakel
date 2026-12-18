@@ -25,7 +25,7 @@ export const VALKUIL_ZINNEN: { what: Words; oorzaak: boolean }[] = [
   { what: ['Zet je de verwarming hoger, dan stijgt de temperatuur in de kamer binnen een kwartier', 'Turn the heating up, and the room temperature rises within a quarter of an hour'], oorzaak: true },
   { what: ['Steden met meer brandweerauto’s hebben vaker grote branden: dus brandweerauto’s veroorzaken brand', 'Cities with more fire engines have bigger fires more often: so fire engines cause fires'], oorzaak: false },
   { what: ['Een kortere kabel met minder weerstand geeft minder spanningsverlies bij dezelfde stroom', 'A shorter cable with less resistance gives less voltage drop at the same current'], oorzaak: true },
-  { what: ['Het gemiddelde salaris in een kleine winkel stijgt sterk omdat één directeur tien keer zoveel krijgt', 'The average pay in a small shop rises sharply because one director earns ten times as much'], oorzaak: false },
+  { what: ['In een kleine winkel is het gemiddelde salaris hoog doordat één directeur tien keer zoveel krijgt: dus verdienen de meeste medewerkers goed', 'In a small shop the average pay is high because one director earns ten times as much: so most employees earn well'], oorzaak: false },
   { what: ['Wie de accu steeds helemaal leeg laat lopen, ziet de bruikbare capaciteit sneller dalen', 'Letting a battery run all the way empty every time makes its usable capacity drop faster'], oorzaak: true },
 ];
 
