@@ -10,6 +10,7 @@ import { WEB_VAKTERMEN_EN } from './vaktermen/web-en-thuis';
 import { KIEZEN_VAKTERMEN_EN } from './vaktermen/kiezen';
 import { LICHAAM_VAKTERMEN_EN } from './vaktermen/lichaam';
 import { HEELAL_VAKTERMEN_EN } from './vaktermen/heelal';
+import { FPGA_VAKTERMEN_EN } from './vaktermen/fpga';
 import { DRAADLOOS_VAKTERMEN_EN } from './vaktermen/draadloos';
 import { ENERGIE_VAK_VAKTERMEN_EN } from './vaktermen/energie-vak';
 import { AI_SCHAAL_VAKTERMEN_EN } from './vaktermen/ai-schaal';
@@ -26,6 +27,7 @@ export const vaktermenEn: Record<string, VaktermText> = {
   ...KIEZEN_VAKTERMEN_EN,
   ...LICHAAM_VAKTERMEN_EN,
   ...HEELAL_VAKTERMEN_EN,
+  ...FPGA_VAKTERMEN_EN,
   ...DRAADLOOS_VAKTERMEN_EN,
   ...ENERGIE_VAK_VAKTERMEN_EN,
   ...AI_SCHAAL_VAKTERMEN_EN,

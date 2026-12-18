@@ -8,6 +8,7 @@ import { lang, t } from './i18n';
 import { renderKijkLesson, type KijkSet, type Widget } from './pc';
 import { VOEDING_WIDGETS } from './voeding';
 import { ANALOOG_WIDGETS } from './analoog';
+import { FPGA_WIDGETS } from './fpga';
 import './vak.css';
 
 const num = (n: number, digits = 0): string => n.toLocaleString(lang === 'en' ? 'en-GB' : 'nl-NL', { minimumFractionDigits: digits, maximumFractionDigits: digits });
@@ -24,6 +25,7 @@ function dividerSvg(r1: number, r2: number, out: number): string {
 
 const WIDGETS: Record<string, Widget> = {
   ...ANALOOG_WIDGETS,
+  ...FPGA_WIDGETS,
   spanningsval: VOEDING_WIDGETS.spanningsval,
   condensatorPiek: VOEDING_WIDGETS.condensatorPiek,
   ledPuls: VOEDING_WIDGETS.ledPuls,

@@ -6,6 +6,8 @@
 
 /** Gewone woorden: gewoon Nederlands of Engels, of een samenstelling van woorden die al uitgelegd zijn. Kleine letters. */
 export const GEWOON: string[] = [
+  /* Programmeerbare chips (18-5) */
+  'always', 'bakes', 'bakt', 'bewijsgereedschap', 'bouwregels', 'bouwtekening', 'chipbedrijven', 'clk', 'detours', 'doorgeefdraad', 'doorwerkt', 'fabrieksronde', 'flexibeler', 'geluidschip', 'inkopen', 'insteltijd', 'klokperiode', 'maskerset', 'meetschakeling', 'netwerkapparatuur', 'omgerekende', 'omwegen', 'onbedoeld', 'opvolgers', 'plaatselijk', 'processorontwerp', 'proefopstelling', 'programmeerkabel', 'regelwerk', 'simplifies', 'simulating', 'successors', 'testbanken', 'testbenches', 'unintended', 'vereenvoudigt', 'vuistregels', 'zoekproblemen', 'ís',
   /* Analoge elektronica (18-4) */
   'aardlus', 'afgebeeld', 'audiokabel', 'bandbreedteproduct', 'bandgap', 'basisstation', 'blokgolfje', 'categorie', 'category', 'collectorrem', 'compatibiliteit', 'compatibility', 'compensating', 'compenseren', 'datasheets', 'distorting', 'doorstaat', 'dt', 'eindtrap', 'emit', 'emitterspanning', 'energiechip', 'filtertrap', 'foutversterker', 'frequentiegebied', 'gebrom', 'geluidschips', 'gemeenschappelijke-emitterversterker', 'geschoolde', 'ingangscondensator', 'ingangsoffset', 'instabiel', 'instelbare', 'integrating', 'integrator', 'integreren', 'jitter', 'kantelpunt', 'klokjitter', 'kwantisatieruis', 'markering', 'mengpaneel', 'minleiding', 'ontkoppelcondensatoren', 'opeet', 'operational', 'operationele', 'optelschakeling', 'optocoupler', 'overbemonstert', 'oversamples', 'overspanningscategorie', 'overvoltage', 'polishes', 'precisieschakelingen', 'rinkelen', 'samenkomt', 'schakelfrequentie', 'sigma-delta', 'sigma-delta-', 'signaaldraad', 'skineffect', 'slam', 'slew', 'sommeerversterker', 'sommeerversterkers', 'stijgsnelheid', 'stijgtijd', 'stroomflank', 'stroomversterking', 'summing', 'tastkoppen', 'tolerate', 'triggeren', 'unstable', 'veeraarde', 'vermogenstransistor', 'vervormender', 'wegpoetst', 'µV',
   /* Zelf apparaten maken, uitleglessen (18 dec 2026). */
@@ -257,6 +259,8 @@ export const GEWOON: string[] = [
  * Die leggen niets uit en hoeven dus geen begrip te zijn.
  */
 export const NAMEN: string[] = [
+  /* Programmeerbare chips (18-5) */
+  'Amaranth', 'Chisel',
   /* Analoge elektronica (18-4) */
   'Cursors', 'Integrator', 'Meetinstrumenten', 'Sommeren', 'Summing', 'Trading',
   /* Zelf apparaten maken, uitleglessen (18 dec 2026). */

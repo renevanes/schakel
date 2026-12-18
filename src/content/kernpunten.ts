@@ -7,6 +7,7 @@ import { BEV_KERNPUNTEN } from './beveiliging/kernpunten';
 import { WEB_KERNPUNTEN } from './web-kernpunten';
 import { KIEZEN_KERNPUNTEN } from './kiezen-kernpunten';
 import { ANALOOG_KERNPUNTEN } from './analoog-kernpunten';
+import { FPGA_KERNPUNTEN } from './fpga-kernpunten';
 import { LICHAAM_KERNPUNTEN } from './apparaten/lichaam-kernpunten';
 import { RUIMTE_KERNPUNTEN } from './ruimtevaart-kernpunten';
 import { MAAK_KERNPUNTEN } from './maken-uitleg-kernpunten';
@@ -21,6 +22,7 @@ export const KERNPUNTEN: Record<string, Point[]> = {
   ...RUIMTE_KERNPUNTEN,
   ...MAAK_KERNPUNTEN,
   ...ANALOOG_KERNPUNTEN,
+  ...FPGA_KERNPUNTEN,
   'verhaal-apparaten-wat-een-signaal-is': [
     ["Een signaal is iets dat verandert en zo een boodschap draagt: luchtdruk, spanning of licht.", "A signal is something that changes and so carries a message: air pressure, voltage or light."],
     ["Een microfoon, luidspreker, camera en scherm zetten het ene signaal om in het andere.", "A microphone, loudspeaker, camera and screen convert one signal into another."],
