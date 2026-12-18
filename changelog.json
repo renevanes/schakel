@@ -1,5 +1,12 @@
 [
   {
+    "version": "0.368",
+    "date": "2026-12-18",
+    "changes": [
+      "Zelf apparaten maken heeft bij Verdieping een nieuw hoofdstuk Microcontroller van binnen, met zes lessen over registers, de klok en timers, onderbrekingen, flash en werkgeheugen, opstarten en vastlopen."
+    ]
+  },
+  {
     "version": "0.367",
     "date": "2026-12-18",
     "changes": [
