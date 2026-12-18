@@ -1,0 +1,2 @@
+Hoe AI werkt heeft bij Onder de motorkap een nieuw Technisch hoofdstuk Beeld en geluid maken, met vijf lessen: ruis toevoegen uitgerekend, van ruis naar plaatje, beeld en tekst koppelen, een plaatje in stukjes en geluid als plaatje.
+Elke les heeft een eigen proefje: schuif de ruisstap, stuur met tekst, koppel plaatjes aan zinnen, kies de maat van een tegel en kies de lengte van een stukje geluid.
