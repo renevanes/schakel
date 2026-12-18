@@ -566,6 +566,13 @@ export const DENKPUZZELS: Record<string, Denkpuzzel> = {
     hints: [['Op elke laag heb je de vingerafdruk van de buurman nodig.', 'At each level you need the fingerprint of the neighbour.'], ['Hoe vaak kun je 1024 halveren tot je bij 1 bent?', 'How many times can you halve 1024 until you reach 1?']],
     uitwerking: ['1024 is 2 tot de macht 10, dus de boom heeft 10 lagen. Per laag geef je één vingerafdruk van de buurman, en de controleur rekent zelf omhoog tot de wortel. Bij een miljard certificaten zijn het er maar 30.', '1024 is 2 to the power 10, so the tree has 10 levels. Per level you give one fingerprint of the neighbour, and the checker works up to the root by itself. With a billion certificates it is only 30.'],
   },
+  'beveiliging/35-4': {
+    titel: ['Codes raden', 'Guessing codes'],
+    vraag: ['Een code-app maakt codes van zes cijfers. De server accepteert de code van nu, van de vorige en van de volgende halve minuut, en blokkeert na 5 foute pogingen. Hoeveel codes van de miljoen mogelijke zijn op één moment goed?', 'A code app makes six-digit codes. The server accepts the code for now, for the previous and for the next half minute, and blocks after 5 wrong attempts. How many of the million possible codes are correct at one moment?'],
+    antwoord: 3, eenheid: ['codes', 'codes'],
+    hints: [['Elke halve minuut hoort bij één code.', 'Every half minute belongs to one code.'], ['Vorige, nu en volgende.', 'Previous, now and next.']],
+    uitwerking: ['3 codes zijn goed: die van de vorige, de huidige en de volgende tijdstap. Met 5 pogingen is de kans om te raden dus 15 op een miljoen. Zonder blokkade zou een aanvaller in een paar uur alle codes kunnen proberen.', '3 codes are correct: those of the previous, the current and the next time step. With 5 attempts the chance of guessing is therefore 15 in a million. Without blocking an attacker could try all codes within a few hours.'],
+  },
   'beveiliging/35-1': {
     titel: ['Alle sleutelwoorden proberen', 'Trying every key word'],
     vraag: ['Een bericht is versleuteld met een sleutelwoord van drie letters. Elke letter kan een van de 26 letters van het alfabet zijn. Hoeveel sleutelwoorden moet een kraker hooguit proberen?', 'A message was encrypted with a key word of three letters. Each letter can be any of the 26 letters of the alphabet. How many key words does a cracker have to try at most?'],

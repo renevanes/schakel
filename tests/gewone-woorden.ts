@@ -173,6 +173,19 @@ export const GEWOON: string[] = [
   'arises', 'begrensd', 'beloont', 'berekeningen', 'beroemd', 'breedte', 'cite', 'citeren', 'computations', 'concatenated', 'connection', 'correct', 'decoding', 'dimensies', 'dimensions', 'documenten', 'documents', 'dull', 'geleerde', 'generation', 'geometry', 'gewogen', 'herhalende', 'herkenbaars', 'kapt', 'knowledge', 'leidt', 'limited', 'meegroeit', 'meetkunde', 'ongehinderd', 'picking', 'plattere', 'probability', 'recognisable', 'reduce', 'repetitive', 'research', 'rewards', 'saaie', 'samengevoegd', 'similarity', 'summarise', 'tidy', 'toegang', 'unhindered', 'verminderen', 'waarheid', 'waarschijnlijke', 'waarschijnlijkheid', 'weighted', 'woordparenmodel',
   'afstemming', 'camps', 'dates', 'devised', 'fuse', 'invention', 'kampen', 'lichtdeeltjes', 'simulated', 'sync', 'vinding', 'vrijmaakt',
   'weglopen', 'wheelbase', 'wielafstand', 'wifichip', 'zelfbouwcomputers', 'zigzags', 'zigzagt',
+  /* Beveiliging, deel Inloggen en toegang. */
+  'Beheerrechten', 'Bind', 'Center', 'Concreet', 'Concretely', 'Okta', 'Workspace', 'accountinstellingen', 'achterlaat', 'afgekort', 'afgeleid', 'apparaatbeheer',
+  'approver', 'authenticates', 'authenticatieverzoek', 'authenticeert', 'badge', 'bedachte', 'beheerrechten', 'belanden', 'berichtcontrole', 'beslispunt', 'bevoorrechte', 'beëindigen',
+  'bindingen', 'bindings', 'bleken', 'braaf', 'browserextensie', 'canteen', 'checkpoint', 'commentaar', 'company-owned', 'conflicterende', 'conflicting', 'contant',
+  'controlepunt', 'cookiebestanden', 'defends', 'derived', 'dienstaccount', 'dienstaccounts', 'disadvantage', 'doorstuuradres', 'dutifully', 'eventuele', 'extensies', 'eyJ',
+  'false', 'favourite', 'flaw', 'geliefde', 'geregeld', 'gevaarlijkste', 'glues', 'goedgekeurde', 'goedkeurder', 'handtekeningcontrole', 'helpdeskgroep', 'identification',
+  'identificeren', 'identiteitsapp', 'identiteitsleveranciers', 'immediate', 'ingeschoten', 'inlogbewijs', 'inlogs', 'intrekking', 'kantine-', 'kits', 'knipte', 'koppelserver',
+  'kwartaal', 'latter', 'leeway', 'leidinggevenden', 'limiet', 'logins', 'lookalike', 'mailboxen', 'mailboxes', 'meesturen', 'meesynchroniseren', 'nagemaakt',
+  'on-premises', 'onderliggende', 'ondertekends', 'onmogelijke', 'opgevangen', 'opposed', 'password', 'portalen', 'portals', 'principal', 'privévenster', 'procedure',
+  'productie', 'production', 'punthaken', 'querying', 'recommend', 'refunds', 'reject', 'relationship', 'relayed', 'rolgebaseerde', 'roltoewijzing', 'salarisadministratie',
+  'sleuteluitgiftecentrum', 'slipped', 'speling', 'submit', 'systeembrowser', 'tegel', 'terugbetalingen', 'terugspringt', 'tile', 'toegangskaartje', 'toespeelde', 'uitgeeft',
+  'underlying', 'validly', 'vastgelegde', 'vastmaken', 'verdedigt', 'verklaringen', 'vertrekprocedure', 'vertrouwende', 'vertrouwensrelatie', 'vervallen', 'verwante', 'waarnaar',
+  'webapps', 'werelden', 'worlds', 'zelfgemaakte',
 ];
 
 /**
@@ -212,4 +225,6 @@ export const NAMEN: string[] = [
   'Adam', 'Hinton', 'Pythagoras', 'Kirchhoff', 'Kirchhoff’s', 'Williams', 'Rumelhart', 'Vaswani', 'ChatGPT', 'GPT',
   /* Namen bij geheimschrift. */
   'Auguste',
+  /* Namen bij inloggen en toegang. */
+  'CN', 'DC', 'EU', 'HR', 'ICT', 'IDs', 'ID’s', 'OU', 'PhotoPrint', 'SMS', 'SflKxw', 'SolarWinds', 'XML', 'eyJhbGci', 'eyJzdWIi',
 ];

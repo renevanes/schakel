@@ -3,8 +3,10 @@
  * De teksten en gegevens staan in content/beveiliging/, het rekenwerk in beveiliging-core.ts.
  */
 import type { Words } from './content/pc-lessen';
+import { ADRES_RONDES, ADRESBOEK, BEWERING_RIJEN, DRIEA_KEUZES, DRIEA_RONDES, JWT_INHOUD, JWT_KOP, JWT_RIJEN, KERBEROS_START, KERBEROS_STAPPEN, OAUTH_RIJEN, OIDC_KEUZES, OIDC_RONDES, ROLLEN_RIJEN, SAML_START, SAML_STAPPEN, SESSIE_RIJEN, SSO_KEUZES, SSO_RONDES, TOTP, TOTP_KEUZES, VERTREK_RIJEN } from './content/beveiliging/pad';
 import { ACME_START, ACME_STAPPEN, CERT_BEWERINGEN, CERT_VELDEN, CT_RIJEN, HANDDRUK_START, HANDDRUK_STAPPEN, INTREK_RIJEN, KETENS, MIDDEN_RIJEN, THUIS_RIJEN, TLS_START, TLS_VERSIES, VOORWAARTS_RIJEN, WAARBIJ_KEUZES, WAARBIJ_RONDES } from './content/beveiliging/pad';
 import { BEV_CHAPTER, BEV_LESSONS, BEWAARWIJZEN, CRIB, FEISTEL, HYBRIDE_START, HYBRIDE_STAPPEN, KLADBLOK, KLOK_KEUZES, KLOK_SOMMEN, LAWINE_BEGIN, LENGTE_KEUZES, LENGTE_RONDES, QUANTUM_RIJEN, RASTER, RSA_KEUZES, RSA_KLEIN, SLEUTELWOORD, STEMPEL, TOEVAL_RONDES } from './content/beveiliging/pad';
+import { base64url, miniCode, tijdstap } from './beveiliging-core';
 import { ABC, HART, bitsVerschil, blokken, cbc, cribPast, ecb, feistelHeen, feistelTerug, klein, machtMod, nibble, omgekeerde, rijGoed, stempel, verjaardagKans, schuifRij, slechtToeval, toevalsRij, vigenere, xorTekst } from './beveiliging-core';
 import { icon } from './icons';
 import { lang, t } from './i18n';
@@ -39,6 +41,17 @@ const klokGoed = (i: number): number => { const k = KLOK_SOMMEN[i]; return k.soo
 
 /** De drie rijen van de slechte toevalsmaker: je ziet er drie en raadt de vierde. */
 const TOEVAL = TOEVAL_RONDES.map((s) => toevalsRij(s, 4));
+
+const TOTP_VRAGEN = [
+  () => t('Op') + ' ' + TOTP.tijden[0] + ' ' + t('seconden: welke tijdstap?'),
+  () => t('Op') + ' ' + TOTP.tijden[0] + ' ' + t('seconden: welke mini-code?'),
+  () => t('Op') + ' ' + TOTP.tijden[1] + ' ' + t('seconden: welke mini-code?'),
+];
+const TOTP_GOED = [tijdstap(TOTP.tijden[0]), miniCode(TOTP.geheim, TOTP.tijden[0]), miniCode(TOTP.geheim, TOTP.tijden[1])];
+const JWT_DELEN = [base64url(JSON.stringify(JWT_KOP)), base64url(JSON.stringify(JWT_INHOUD)), 'SflKxwRJSMeKKF2QT4fw'];
+const jwtKop = (): string => '<p class="bev-jwt"><code><span class="kop">' + JWT_DELEN[0] + '</span>.<span class="inhoud">' + JWT_DELEN[1] + '</span>.<span class="hand">' + JWT_DELEN[2] + '</span></code></p>'
+  + '<dl class="bev-cert"><dt>' + t('Kop') + '</dt><dd><code>' + JSON.stringify(JWT_KOP) + '</code></dd><dt>' + t('Inhoud') + '</dt><dd><code>' + JSON.stringify(JWT_INHOUD) + '</code></dd><dt>exp</dt><dd>' + t('18 december 2026, 10.15 uur') + '</dd></dl>';
+const adresKop = (): string => '<dl class="bev-cert">' + ADRESBOEK.map((p) => '<dt>' + p.naam + '</dt><dd>' + p.groepen.map(w).join(', ') + '</dd>').join('') + '</dl>';
 
 const WIDGETS: Record<string, Widget> = {
   sleutelwoord: {
@@ -311,6 +324,19 @@ const WIDGETS: Record<string, Widget> = {
   handdruk: orderWidget(HANDDRUK_STAPPEN, HANDDRUK_START, () => t('Goed: één keer heen en terug, en daarna is alles versleuteld.')),
   voorwaarts: twoWayWidget(VOORWAARTS_RIJEN, ['x', () => t('Leesbaar')], ['lock', () => t('Blijft dicht')], () => t('Alles goed. Alleen de oude RSA-sleutelafspraak laat een gestolen sleutel oude gesprekken openen.')),
   waarbij: keuzeRondes(WAARBIJ_RONDES.length, (i) => w(WAARBIJ_RONDES[i].vraag), (i) => WAARBIJ_RONDES[i].goed, WAARBIJ_KEUZES.map((_, i) => i), (v) => w(WAARBIJ_KEUZES[v]), t('Kijk wie hier de wortel van vertrouwen is.'), () => t('Goed.'), t('Klaar: overal hetzelfde idee, alleen een andere wortel.')),
+  drieA: keuzeRondes(DRIEA_RONDES.length, (i) => w(DRIEA_RONDES[i].vraag), (i) => DRIEA_RONDES[i].goed, DRIEA_KEUZES.map((_, i) => i), (v) => w(DRIEA_KEUZES[v]), t('Vraag je af: zegt dit wie je bent, bewijst het dat, of gaat het om wat je mag?'), () => t('Goed.'), t('Klaar: zeggen, bewijzen en toestaan zijn drie aparte stappen.')),
+  sessie: twoWayWidget(SESSIE_RIJEN, ['user', () => t('Komt erin')], ['lock', () => t('Buiten')], () => t('Alles goed. Zolang de sessie op de server leeft, is de cookie een sleutel.')),
+  totp: keuzeRondes(TOTP_VRAGEN.length, (i) => TOTP_VRAGEN[i](), (i) => TOTP_GOED[i], TOTP_KEUZES, (v) => String(v), t('Reken eerst de tijdstap uit: seconden gedeeld door 30, naar beneden.'), () => t('Goed.'), t('Klaar: elke halve minuut een nieuwe code, uit alleen het geheim en de klok.')),
+  rollen: twoWayWidget(ROLLEN_RIJEN, ['check', () => t('Nodig')], ['x', () => t('Te veel')], () => t('Alles goed. De kassa kan zijn werk doen, en een gestolen kassa-account kan weinig.')),
+  adresboek: metKop(adresKop, keuzeRondes(ADRES_RONDES.length, (i) => w(ADRES_RONDES[i].vraag), (i) => ADRES_RONDES[i].goed, ADRESBOEK.map((_, i) => i), (v) => ADRESBOEK[v].naam, t('Kijk in het adresboek hierboven bij welke groepen iemand staat.'), () => t('Goed.'), t('Klaar: rechten volgen de groepen, dus een groep wisselen verandert alles.'))),
+  kerberos: orderWidget(KERBEROS_STAPPEN, KERBEROS_START, () => t('Goed: je wachtwoord bleef op je laptop, en elke server kreeg alleen een kaartje.')),
+  sso: keuzeRondes(SSO_RONDES.length, (i) => w(SSO_RONDES[i].vraag), (i) => SSO_RONDES[i].goed, SSO_KEUZES.map((_, i) => i), (v) => w(SSO_KEUZES[v]), t('Alleen de identiteitsleverancier kent je wachtwoord.'), () => t('Goed.'), t('Klaar: de browser draagt, de identiteitsleverancier tekent, het programma controleert.')),
+  saml: orderWidget(SAML_STAPPEN, SAML_START, () => t('Goed: het rooster zag nooit je wachtwoord, alleen een ondertekende bewering.')),
+  bewering: twoWayWidget(BEWERING_RIJEN, ['check', () => t('Ja')], ['x', () => t('Nee')], () => t('Alles goed. Handtekening, ontvanger, tijd en nummer moeten alle vier kloppen.')),
+  oauth: twoWayWidget(OAUTH_RIJEN, ['check', () => t('Geven')], ['x', () => t('Weigeren')], () => t('Alles goed. De app krijgt precies genoeg voor je agenda op je horloge.')),
+  oidc: keuzeRondes(OIDC_RONDES.length, (i) => w(OIDC_RONDES[i].vraag), (i) => OIDC_RONDES[i].goed, OIDC_KEUZES.map((_, i) => i), (v) => w(OIDC_KEUZES[v]), t('Gaat het om wie je bent, of alleen om wat een app mag?'), () => t('Goed.'), t('Klaar: OAuth voor toestemming, SAML en OpenID Connect voor inloggen.')),
+  jwt: metKop(jwtKop, twoWayWidget(JWT_RIJEN, ['check', () => t('Ja')], ['x', () => t('Nee')], () => t('Alles goed. Eerst de handtekening en het algoritme, dan aud en exp, pas dan sub.'))),
+  vertrek: twoWayWidget(VERTREK_RIJEN, ['lock', () => t('Dicht')], ['check', () => t('Laat staan')], () => t('Alles goed. Alles wat Noor toegang gaf gaat dicht; het werk zelf blijft.')),
   thuis: twoWayWidget(THUIS_RIJEN, ['x', () => t('Waarschuwt')], ['lock', () => t('Slotje')], () => t('Alles goed. Je browser waarschuwt als hij de uitgever niet kent of het certificaat verlopen is.')),
 };
 

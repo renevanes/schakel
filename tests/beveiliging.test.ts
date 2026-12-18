@@ -108,3 +108,44 @@ describe('Beveiliging, deel Certificaten en het slotje', () => {
     expect(new Set(WAARBIJ_RONDES.map((r) => r.goed)).size).toBe(WAARBIJ_KEUZES.length);
   });
 });
+
+import { ADRES_RONDES, ADRESBOEK, BEWERING_RIJEN, DRIEA_KEUZES, DRIEA_RONDES, JWT_INHOUD, JWT_KOP, JWT_RIJEN, KERBEROS_START, KERBEROS_STAPPEN, OAUTH_RIJEN, OIDC_KEUZES, OIDC_RONDES, ROLLEN_RIJEN, SAML_START, SAML_STAPPEN, SESSIE_RIJEN, SSO_KEUZES, SSO_RONDES, TOTP, TOTP_KEUZES, VERTREK_RIJEN } from '../src/content/beveiliging/pad';
+import { base64url, miniCode, tijdstap, vanBase64url } from '../src/beveiliging-core';
+
+describe('Beveiliging, deel Inloggen en toegang', () => {
+  it('husselt de volgordeproefjes echt', () => {
+    for (const [stappen, start] of [[KERBEROS_STAPPEN, KERBEROS_START], [SAML_STAPPEN, SAML_START]] as const) {
+      expect([...start].sort()).toEqual(stappen.map((_, i) => i));
+      expect(start.some((v, i) => v !== i)).toBe(true);
+    }
+  });
+  it('heeft bij elk keuzeproefje goede en foute rijen', () => {
+    for (const rijen of [SESSIE_RIJEN, ROLLEN_RIJEN, BEWERING_RIJEN, OAUTH_RIJEN, JWT_RIJEN, VERTREK_RIJEN]) {
+      expect(rijen.some((r) => r.yes) && rijen.some((r) => !r.yes)).toBe(true);
+    }
+    for (const [rondes, keuzes] of [[DRIEA_RONDES, DRIEA_KEUZES], [SSO_RONDES, SSO_KEUZES], [OIDC_RONDES, OIDC_KEUZES]] as const) {
+      expect(new Set(rondes.map((r) => r.goed)).size).toBe(keuzes.length);
+    }
+  });
+  it('rekent de speelgoedcodes goed uit, en elk antwoord is te kiezen', () => {
+    expect(tijdstap(125)).toBe(4);
+    expect(miniCode(TOTP.geheim, 125)).toBe(5);
+    expect(miniCode(TOTP.geheim, 150)).toBe(1);
+    for (const v of [tijdstap(TOTP.tijden[0]), miniCode(TOTP.geheim, TOTP.tijden[0]), miniCode(TOTP.geheim, TOTP.tijden[1])]) expect(TOTP_KEUZES).toContain(v);
+  });
+  it('klopt het adresboek met de vragen', () => {
+    const in_ = (g: string) => ADRESBOEK.map((p, i) => [i, p.groepen.map((x) => x[0])] as const).filter(([, gs]) => gs.includes(g)).map(([i]) => i);
+    expect(in_('Beheerders')).toEqual([ADRES_RONDES[0].goed]);
+    expect(in_('Verkoop').filter((i) => in_('HR').includes(i))).toEqual([ADRES_RONDES[1].goed]);
+    expect(ADRESBOEK[ADRES_RONDES[2].goed].groepen.map((x) => x[0])).toEqual(['Verkoop']);
+    expect(in_('HR').filter((i) => ADRESBOEK[i].naam !== 'Noor')).toEqual([ADRES_RONDES[3].goed]);
+  });
+  it('zet het webtoken heen en terug met base64url', () => {
+    const kop = base64url(JSON.stringify(JWT_KOP));
+    expect(kop.startsWith('eyJ')).toBe(true);
+    expect(kop).not.toMatch(/[+/=]/);
+    expect(JSON.parse(vanBase64url(base64url(JSON.stringify(JWT_INHOUD))))).toEqual(JWT_INHOUD);
+    /* 1797585300 is 18 december 2026, 10.15 uur Nederlandse tijd, zoals de les zegt. */
+    expect(new Date(JWT_INHOUD.exp * 1000).toISOString()).toBe('2026-12-18T09:15:00.000Z');
+  });
+});
