@@ -72,3 +72,14 @@
 .diep-tegels .grid { stroke: #1b222b; stroke-width: .6; fill: none; opacity: .6; } .diep-tegels .one { fill: none; stroke: #e57373; stroke-width: 2; }
 .diep-tegels .big { font: 700 18px/1 var(--body); fill: currentColor; text-anchor: middle; } .diep-tegels .lbl { font: 600 11px/1 var(--body); fill: currentColor; text-anchor: middle; }
 .diep-venster .bg { fill: #1b222b; } .diep-venster .tone { fill: #f7d46b; } .diep-venster .click { fill: #9ed49a; } .diep-venster .blur { opacity: .55; }
+/* Deel 10: s-bocht, drempel en richting. */
+.diep-sigma, .diep-drempel, .diep-richting { display: block; width: min(100%, 360px); margin: 8px 0; }
+.diep-sigma .zone, .diep-drempel .zone { fill: #9ed49a; opacity: .35; }
+.diep-sigma .axis, .diep-drempel .axis, .diep-richting .axis { stroke: #9fb3c8; stroke-width: 1; fill: none; }
+.diep-sigma .curve { fill: none; stroke: var(--brand); stroke-width: 2.5; } .diep-sigma .dot { fill: #e0a100; stroke: #6b4e00; }
+.diep-drempel .ok, .diep-legend .ok { fill: #b0bac5; background: #b0bac5; } .diep-drempel .bad, .diep-legend .bad { fill: #e57373; background: #e57373; }
+.diep-drempel .line { stroke: #1b222b; stroke-width: 2; } .diep-drempel .lbl { font: 600 10px/1 var(--body); fill: currentColor; text-anchor: middle; }
+.diep-drempel .zone { fill: #f6c9c9; opacity: .5; }
+.diep-richting .limit { fill: #eef2f6; stroke: #9fb3c8; stroke-dasharray: 4 3; }
+.diep-richting .vec { stroke: #e57373; stroke-width: 3; } .diep-richting .vec.good { stroke: #2e7d32; } .diep-richting .tip { fill: #1b222b; }
+.diep-quote { margin: 6px 0; font-style: italic; }

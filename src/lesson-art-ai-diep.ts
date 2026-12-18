@@ -403,4 +403,88 @@ export const AI_DIEP_ART: Record<string, Art[]> = {
       Array.from({ length: 10 }, (_, c) => Array.from({ length: 4 }, (_, r) => box(20 + c * 20, 18 + r * 16, 16, 12, r === 0 ? 'lamp on' : 'paper')).join('')).join('') +
       tx(120, 100, '75 × 8 = 600', 'mid small') + tx(120, 116, L('per seconde', 'per second'), 'mid tiny hot')],
   ],
+  'ai-vak-leren-van-voorkeuren': [
+    [['Twee antwoorden naast elkaar: een mens kiest welke beter is.', 'Two answers side by side: a person chooses which is better.'],
+      box(14, 24, 96, 56, 'lamp on') + tx(62, 46, L('antwoord A', 'answer A'), 'mid tiny') + tx(62, 64, '✓', 'mid small') + box(130, 24, 96, 56) + tx(178, 46, L('antwoord B', 'answer B'), 'mid tiny') +
+      tx(120, 104, L('welke is beter?', 'which is better?'), 'mid small hot')],
+    [['De kans dat A wint is σ(score A − score B): 0,5 bij gelijk, 0,73 bij één punt verschil.', 'The chance that A wins is σ(score A − score B): 0.5 when equal, 0.73 at one point difference.'],
+      curve((v) => 1 / (1 + Math.exp(-v)), -3, 3, (v) => 120 + v * 34, (y) => 100 - y * 84) + line('M14 100H226M120 100V12', 'w fine') + dot(120, 58, 4) + dot(154, 39, 4) +
+      tx(100, 62, n('0,5'), 'mid tiny') + tx(176, 34, n('0,73'), 'mid tiny hot') + tx(154, 112, '+1', 'mid tiny')],
+    [['Een taalmodel met één uitgang geeft een score; het gekozen antwoord moet hoger.', 'A language model with one output gives a score; the chosen answer must be higher.'],
+      box(14, 30, 70, 50) + tx(49, 52, L('vraag +', 'question +'), 'mid tiny') + tx(49, 66, L('antwoord', 'answer'), 'mid tiny') + arrow(88, 55, 110, 55) + box(114, 34, 56, 42, 'chip') + tx(142, 58, 'r', 'mid small chiptx') +
+      arrow(174, 55, 190, 55) + box(194, 40, 36, 30, 'lamp on') + tx(212, 59, '2,1'.replace(',', L(',', '.')), 'mid tiny')],
+    [['Bijschaven: score van het beloningsmodel min een strafje voor afdrijven.', 'Polishing: score of the reward model minus a penalty for drifting.'],
+      box(14, 30, 90, 40, 'lamp on') + tx(59, 54, L('score', 'score'), 'mid small') + tx(120, 54, '−', 'mid small') + box(136, 30, 90, 40) + tx(181, 54, 'β × KL', 'mid small hot') +
+      tx(120, 100, L('blijf dicht bij het begin', 'stay close to the start'), 'mid tiny')],
+    [['DPO maakt het gekozen antwoord waarschijnlijker en het afgewezen minder, tegen een vaste kopie.', 'DPO makes the chosen answer more likely and the rejected one less likely, against a fixed copy.'],
+      bars(30, 90, [40, 40], 26, 10) + tx(66, 104, L('vast', 'fixed'), 'mid tiny') + arrow(108, 60, 128, 60) + bars(140, 90, [62, 18], 26, 10, [0]) + tx(153, 104, '✓', 'mid tiny') + tx(189, 104, '✗', 'mid tiny hot')],
+    [['Wie beoordeelt, bepaalt wat ‘goed’ is: verschillende groepen kiezen verschillend.', 'Whoever rates decides what is ‘good’: different groups choose differently.'],
+      [0, 1, 2].map((i) => nd(50 + i * 70, 40, i === 1 ? 'neuron' : 'w fine', 14) + tx(50 + i * 70, 76, i === 1 ? 'B' : 'A', 'mid small')).join('') + tx(120, 104, L('één score, veel meningen', 'one score, many opinions'), 'mid tiny hot')],
+  ],
+  'ai-vak-te-ver-bijgeschaafd': [
+    [['Het beloningsmodel gokt bij vreemde antwoorden, en juist daar zoekt de chatbot.', 'The reward model guesses on strange answers, and that is exactly where the chatbot looks.'],
+      box(20, 30, 90, 60, 'lamp on') + tx(65, 60, L('bekend', 'known'), 'mid tiny') + box(130, 30, 90, 60, 'bar weak') + tx(175, 56, L('vreemd', 'strange'), 'mid tiny') + tx(175, 72, '?', 'mid small hot')],
+    [['De score stijgt mee met d; de echte kwaliteit stijgt eerst en zakt dan.', 'The score rises with d; the real quality rises first and then drops.'],
+      line('M20 100H226M20 100V12', 'w fine') + curve((d) => d, 0.05, 8, (d) => 20 + d * 25, (y) => 100 - y * 10, 'w') + curve((d) => d * (1 - 0.5 * Math.log(d)), 0.05, 8, (d) => 20 + d * 25, (y) => 100 - y * 10, 'w hot') +
+      dot(70, 87, 4) + tx(204, 14, L('score', 'score'), 'mid tiny') + tx(200, 92, L('echt', 'real'), 'mid tiny hot') + tx(70, 112, 'd = 2', 'mid tiny')],
+    [['‘Weet je het zeker?’ en het model verandert een goed antwoord: naar de mond praten.', '‘Are you sure?’ and the model changes a correct answer: telling people what they want to hear.'],
+      box(14, 20, 100, 28, 'lamp on') + tx(64, 38, '7 × 8 = 56', 'mid tiny') + box(126, 20, 100, 28) + tx(176, 38, L('weet je het zeker?', 'are you sure?'), 'mid tiny') +
+      arrow(64, 52, 64, 70) + box(14, 72, 100, 28, 'bar weak') + tx(64, 90, L('sorry, 54', 'sorry, 54'), 'mid tiny hot')],
+    [['Langer en zekerder krijgt vaker een duim, ook als er niet meer in staat.', 'Longer and surer gets a thumbs up more often, even if there is no more in it.'],
+      box(14, 30, 60, 30) + tx(44, 49, L('kort', 'short'), 'mid tiny') + box(96, 18, 130, 72, 'lamp on') + [0, 1, 2, 3, 4].map((i) => line('M104 ' + (30 + i * 12) + 'H' + (210 - (i % 2) * 30), 'w fine')).join('') + tx(161, 106, L('lang = beter?', 'long = better?'), 'mid tiny hot')],
+    [['Een KL-straf, nieuwe vergelijkingen en een aparte meetlat houden het bijschaven eerlijk.', 'A KL penalty, new comparisons and a separate measuring stick keep the polishing honest.'],
+      [L('KL-straf', 'KL penalty'), L('nieuwe paren', 'new pairs'), L('meetlat', 'measuring stick')].map((w, i) => box(10 + i * 76, 40, 68, 30, i === 2 ? 'lamp on' : 'paper') + tx(44 + i * 76, 59, w, 'mid tiny')).join('') + tx(120, 100, L('stop op het hoogste punt', 'stop at the highest point'), 'mid tiny hot')],
+    [['Goed afgesteld: bij 80 % zekerheid in ongeveer 80 % van de gevallen gelijk.', 'Well calibrated: at 80 % confidence right in about 80 % of cases.'],
+      line('M24 100H220M24 100V12', 'w fine') + line('M24 100L220 12', 'w') + zig([[24, 100], [80, 80], [140, 64], [200, 50]], 'w hot') + tx(196, 24, L('goed', 'good'), 'mid tiny') + tx(200, 64, L('te zeker', 'too sure'), 'mid tiny hot')],
+  ],
+  'ai-vak-regels-en-weigeren': [
+    [['Het model schrijft een antwoord, beoordeelt dat met een principe en schrijft het dan opnieuw.', 'The model writes an answer, judges it with a principle and then writes it again.'],
+      [L('schrijf', 'write'), L('principe', 'principle'), L('kritiek', 'critique'), L('opnieuw', 'again')].map((w, i) => box(8 + i * 58, 40, 52, 28, i === 3 ? 'lamp on' : 'paper') + tx(34 + i * 58, 57, w, 'mid tiny')).join('') +
+      tx(120, 96, L('leer van de nieuwe antwoorden', 'learn from the new answers'), 'mid tiny hot')],
+    [['Een model geeft miljoenen oordelen volgens regels die op papier staan.', 'A model gives millions of judgements according to rules that are on paper.'],
+      box(20, 24, 70, 70, 'paper') + [0, 1, 2, 3].map((i) => line('M30 ' + (40 + i * 12) + 'H80', 'w fine')).join('') + arrow(94, 58, 120, 58) + box(124, 36, 96, 44, 'chip') + tx(172, 62, L('miljoenen oordelen', 'millions of judgements'), 'mid tiny chiptx')],
+    [['Wie gaat voor: maker, dan het bedrijf, dan jij; tekst van buiten is alleen informatie.', 'Who goes first: maker, then the company, then you; text from outside is only information.'],
+      [L('maker', 'maker'), L('bedrijf', 'company'), L('jij', 'you'), L('website', 'website')].map((w, i) => box(40 + i * 12, 10 + i * 26, 150 - i * 24, 22, i === 3 ? 'bar weak' : 'lamp on') + tx(115 + i * 0, 25 + i * 26, w, 'mid tiny')).join('')],
+    [['Elke drempel maakt een van twee fouten: onterecht weigeren of onterecht helpen.', 'Every threshold makes one of two errors: wrongly refusing or wrongly helping.'],
+      line('M14 60H226', 'w fine') + [0.05, 0.15, 0.3, 0.45, 0.62].map((v) => dot(14 + v * 212, 50, 5, 'w fine')).join('') + [0.55, 0.7, 0.8, 0.9, 0.95].map((v) => dot(14 + v * 212, 70, 5, 'dot')).join('') +
+      line('M130 30V90', 'arrow') + tx(70, 104, L('helpen', 'help'), 'mid tiny') + tx(186, 104, L('weigeren', 'refuse'), 'mid tiny hot')],
+    [['Help met het veilige deel, leg uit wat niet kan en wijs op betere hulp.', 'Help with the safe part, explain what is not possible and point to better help.'],
+      box(14, 26, 64, 50, 'lamp on') + tx(46, 54, L('helpen', 'help'), 'mid tiny') + box(88, 26, 64, 50) + tx(120, 54, L('uitleggen', 'explain'), 'mid tiny') + box(162, 26, 64, 50) + tx(194, 54, L('doorverwijzen', 'refer'), 'mid tiny') +
+      tx(120, 100, L('niet alles of niets', 'not all or nothing'), 'mid tiny hot')],
+    [['Gedragsregels op papier: wat altijd, wat nooit, en hoe je afweegt.', 'Behaviour rules on paper: what always, what never, and how to weigh things.'],
+      box(60, 14, 120, 92, 'paper') + tx(120, 34, L('altijd …', 'always …'), 'mid tiny') + tx(120, 56, L('nooit …', 'never …'), 'mid tiny hot') + tx(120, 78, L('afwegen …', 'weigh …'), 'mid tiny')],
+  ],
+  'ai-vak-aanvallen-en-verdedigen': [
+    [['Verpakkingen als een rol, een verhaal, een andere taal of een code omzeilen het weigeren.', 'Wrappings such as a role, a story, another language or a code get around refusal.'],
+      [L('rol', 'role'), L('verhaal', 'story'), L('taal', 'language'), L('code', 'code')].map((w, i) => box(10 + i * 56, 34, 50, 30, 'bar weak') + tx(35 + i * 56, 53, w, 'mid tiny')).join('') + tx(120, 96, 'jailbreak', 'mid small hot')],
+    [['Honderden nepgesprekken vooraf: hoe meer voorbeelden, hoe vaker het lukt.', 'Hundreds of fake conversations first: the more examples, the more often it works.'],
+      Array.from({ length: 12 }, (_, i) => box(14 + (i % 6) * 22, 20 + Math.floor(i / 6) * 22, 18, 18, 'paper')).join('') + arrow(150, 42, 170, 42) + box(174, 28, 52, 28, 'bar weak') + tx(200, 46, '?', 'mid small hot') +
+      tx(120, 96, L('lange aanloop', 'long run-up'), 'mid tiny')],
+    [['Een computer zoekt een rijtje rare woorden dat het model laat toegeven.', 'A computer searches for a row of strange words that makes the model give in.'],
+      box(14, 34, 110, 30) + tx(69, 53, L('vraag', 'question'), 'mid tiny') + box(128, 34, 98, 30, 'bar weak') + tx(177, 53, 'zx!! ]{ ok', 'mid tiny hot') + tx(120, 96, L('onleesbaar, maar het werkt', 'unreadable, but it works'), 'mid tiny')],
+    [['2 % per poging wordt 64 % bij 50 pogingen: 1 − 0,98⁵⁰.', '2 % per attempt becomes 64 % with 50 attempts: 1 − 0.98⁵⁰.'],
+      line('M20 100H226M20 100V12', 'w fine') + curve((k) => 1 - 0.98 ** k, 0, 100, (k) => 20 + k * 2, (y) => 100 - y * 84) + dot(120, 46, 4) + tx(120, 112, '50', 'mid tiny') + tx(150, 40, '64 %', 'mid tiny hot')],
+    [['Drie lagen die elk 10 % doorlaten: nog 0,1 % komt erdoor.', 'Three layers that each let 10 % through: only 0.1 % gets through.'],
+      [0, 1, 2].map((i) => box(40 + i * 60, 20, 14, 80, 'chip')).join('') + bars(14, 100, [60], 14, 0) + bars(70, 100, [24], 14, 0) + bars(130, 100, [10], 14, 0) + bars(190, 100, [3], 14, 0, [0]) +
+      tx(120, 114, n('100 → 10 → 1 → 0,1'), 'mid tiny hot')],
+    [['Red teaming: eerst zelf aanvallen, en wat je vindt gaat terug in de training.', 'Red teaming: attack yourself first, and what you find goes back into training.'],
+      box(14, 34, 80, 40, 'bar weak') + tx(54, 58, L('aanvallers', 'attackers'), 'mid tiny') + arrow(98, 54, 138, 54) + box(142, 34, 84, 40, 'chip') + tx(184, 58, 'model', 'mid tiny chiptx') +
+      line('M184 78C184 100 54 100 54 78', 'arrow') + tx(120, 112, L('vondsten → training', 'findings → training'), 'mid tiny hot')],
+  ],
+  'ai-vak-in-het-model-kijken': [
+    [['Een test laat zien wat een model doet; naar binnen kijken laat zien waarom.', 'A test shows what a model does; looking inside shows why.'],
+      box(14, 30, 90, 50) + tx(59, 58, L('wat?', 'what?'), 'mid small') + box(136, 30, 90, 50, 'chip') + tx(181, 58, L('waarom?', 'why?'), 'mid small chiptx')],
+    [['Een rechte lijn scheidt vrolijke van sombere zinnen in de binnentoestand.', 'A straight line separates cheerful from gloomy sentences in the inner state.'],
+      [[40, 30], [60, 44], [50, 60], [76, 28], [34, 50]].map(([x, y]) => dot(x, y, 4, 'dot')).join('') + [[150, 80], [170, 66], [190, 90], [160, 96], [200, 70]].map(([x, y]) => dot(x, y, 4, 'w fine')).join('') +
+      line('M30 110L220 20', 'w hot') + tx(56, 104, L('vrolijk', 'cheerful'), 'mid tiny') + tx(196, 30, L('somber', 'gloomy'), 'mid tiny')],
+    [['Eén neuron reageert op heel verschillende dingen: begrippen liggen schuin door elkaar.', 'One neuron responds to very different things: concepts lie slanted together.'],
+      nd(120, 60, 'neuron', 14) + [L('katten', 'cats'), L('Chinees', 'Chinese'), L('fouten', 'errors')].map((w, i) => arrow(40 + i * 80, 20, 120 - (1 - i) * 10, 46) + tx(40 + i * 80, 14, w, 'mid tiny')).join('') + tx(120, 100, L('superpositie', 'superposition'), 'mid tiny hot')],
+    [['Een schaarse autoencoder schrijft de toestand als een paar richtingen uit een grote lijst.', 'A sparse autoencoder writes the state as a few directions from a large list.'],
+      box(14, 40, 40, 40, 'lamp on') + tx(34, 64, 'h', 'mid small') + arrow(58, 60, 76, 60) + Array.from({ length: 14 }, (_, i) => box(80 + i * 10, 36, 8, 48, i === 3 || i === 9 ? 'lamp on' : 'paper')).join('') +
+      tx(160, 100, L('maar een paar aan', 'only a few on'), 'mid tiny hot')],
+    [['Somber (−1, 0,5) plus 4 × vrolijk (1, 0) wordt (3, 0,5); te ver breekt de tekst.', 'Gloomy (−1, 0.5) plus 4 × cheerful (1, 0) becomes (3, 0.5); too far breaks the text.'],
+      '<circle cx="110" cy="70" r="56" class="w fine" fill="none"/>' + line('M4 70H236M110 6V116', 'w fine') + line('M110 70L96 63', 'w') + line('M110 70L152 63', 'w hot') + dot(152, 63, 3) + tx(84, 56, L('somber', 'gloomy'), 'mid tiny') + tx(170, 54, L('vrolijk', 'cheerful'), 'mid tiny hot')],
+    [['Stukjes zijn te lezen, maar een volledige uitleg en een eerlijke gedachtegang zijn er nog niet.', 'Pieces can be read, but a complete explanation and an honest chain of thought do not exist yet.'],
+      [0, 1, 2, 3, 4, 5].map((i) => box(14 + i * 36, 40, 32, 32, i < 2 ? 'lamp on' : 'paper')).join('') + tx(120, 96, L('nog veel onbekend', 'much still unknown'), 'mid tiny hot')],
+  ],
 };

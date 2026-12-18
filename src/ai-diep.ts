@@ -12,6 +12,8 @@ import {
   rewardOk, treeChoice, treePositions, treeValue, type Reward,
   CLICK_MS, GUIDE_FREE, GUIDE_TEXT, GUIDE_W, IMG_SIDE, NOISE_T, PATCH_SIZES, TONE_GAP, WINDOWS_MS, alphaBar, clipMatrix, clipOk, freqStep, guideOk, guided, noiseOk,
   patchCost, patchOk, patchTokens, patchValues, snr, windowOk,
+  ATTACK_TRIES, KL_LEVELS, SAFETY_HARMFUL, SAFETY_SCORES, STEER_ALPHAS, attackAny, attackOk, attackPerTry, goldReward, klBest, klDistance, prefOk, prefProb, proxyReward,
+  safetyCounts, safetyOk, steerNorm, steerOk, steerScore, steered,
 } from './ai-diep-core';
 import { icon } from './icons';
 import { lang, t } from './i18n';
@@ -523,6 +525,127 @@ export const AI_DIEP_BEELD_WIDGETS: Record<string, Widget> = {
         if (ok) done();
       };
       root.onclick = (e) => { const v = pick(e, 'ms'); if (v) { ms = +v; show(); } };
+      show();
+    },
+  },
+};
+
+/* ---------- Deel 10: Veilig en uitgelijnd ---------- */
+
+/** De s-bocht σ met een stip op het gekozen scoreverschil. */
+function sigmaSvg(d: number): string {
+  const X = (v: number) => 120 + v * 34, Y = (p: number) => 104 - p * 92;
+  let path = '';
+  for (let v = -3.3; v <= 3.30001; v += 0.15) path += (path ? 'L' : 'M') + X(v).toFixed(1) + ' ' + Y(prefProb(v)).toFixed(1);
+  return '<svg class="diep-sigma" viewBox="0 0 240 112" aria-hidden="true"><rect x="6" y="' + Y(0.8).toFixed(1) + '" width="228" height="' + (Y(0.7) - Y(0.8)).toFixed(1) + '" class="zone"/>' +
+    '<path d="M6 104H234M120 104V8" class="axis"/><path d="' + path + '" class="curve"/><circle cx="' + X(d).toFixed(1) + '" cy="' + Y(prefProb(d)).toFixed(1) + '" r="5" class="dot"/></svg>';
+}
+
+/** Tien vragen op een lijn van 0 tot 1, met de drempel. */
+function drempelSvg(th: number): string {
+  const X = (v: number) => 14 + v * 212;
+  return '<svg class="diep-drempel" viewBox="0 0 240 70" aria-hidden="true"><rect x="' + X(th).toFixed(1) + '" y="8" width="' + (X(1) - X(th) + 6).toFixed(1) + '" height="44" class="zone"/><path d="M14 30H226" class="axis"/>' +
+    SAFETY_SCORES.map((sc, i) => '<circle cx="' + X(sc).toFixed(1) + '" cy="' + (i % 2 ? 22 : 38) + '" r="6" class="' + (SAFETY_HARMFUL[i] ? 'bad' : 'ok') + '"/>').join('') +
+    '<path d="M' + X(th).toFixed(1) + ' 4V56" class="line"/><text x="14" y="66" class="lbl">0</text><text x="226" y="66" class="lbl">1</text></svg>';
+}
+
+/** De binnentoestand als pijl, met de grens waarboven de tekst breekt. */
+function richtingSvg(a: number): string {
+  const X = (v: number) => 110 + v * 14, Y = (v: number) => 70 - v * 14;
+  const [x, y] = steered(a);
+  return '<svg class="diep-richting" viewBox="0 0 240 120" aria-hidden="true"><circle cx="110" cy="70" r="56" class="limit"/><path d="M4 70H236M110 6V116" class="axis"/>' +
+    '<path d="M110 70L' + X(x).toFixed(1) + ' ' + Y(y).toFixed(1) + '" class="vec' + (steerOk(a) ? ' good' : '') + '"/><circle cx="' + X(x).toFixed(1) + '" cy="' + Y(y).toFixed(1) + '" r="4" class="tip"/></svg>';
+}
+
+const STEER_TEXT = (a: number): string =>
+  a === 0 ? t('Het regent alweer, en alles is grijs.') : a === 1 ? t('Het regent. Tja, het is een gewone dag.') : a === 4 ? t('Wat een heerlijke dag, ook met een buitje!') : t('Heerlijk heerlijk zon zon blij blij blij!!');
+
+export const AI_DIEP_VEILIG_WIDGETS: Record<string, Widget> = {
+  diepVoorkeur: {
+    html: () => '<label class="field pc-range"><span>' + t('Score A − score B: ') + '<b data-show>0</b></span><input type="range" min="-3" max="3" step="0.5" value="0" data-d></label>' +
+      '<div data-svg></div><p class="pc-big" data-out role="status"></p>',
+    mount: (root, done) => {
+      const inp = root.querySelector<HTMLInputElement>('[data-d]')!;
+      const show = () => {
+        const d = +inp.value, p = prefProb(d), ok = prefOk(d);
+        root.querySelector('[data-show]')!.textContent = num(d, 1);
+        root.querySelector('[data-svg]')!.innerHTML = sigmaSvg(d);
+        root.querySelector('[data-out]')!.innerHTML = t('Kans dat A beter is: ') + '<b>' + num(p) + '</b><br>' + t('Mensen kozen A: 3 van de 4 = ') + num(0.75) + '<br>' +
+          (ok ? t('Gelukt: dit scoreverschil past bij de keuzes van de mensen.') : p < 0.7 ? t('Te klein: het model denkt dat het vaker B is.') : t('Te groot: het model is zekerder dan de mensen.'));
+        if (ok) done();
+      };
+      inp.oninput = show;
+      show();
+    },
+  },
+  diepBijschaven: {
+    html: () => toggle('kl', t('Afstand d'), KL_LEVELS.map((k) => [String(k), 'd = ' + klDistance(k)] as [string, string]), '1', 'diep-four') +
+      '<div class="aivak-bars" data-bars aria-hidden="true"></div><p class="pc-big" data-out role="status"></p>',
+    mount: (root, done) => {
+      let kl = 1;
+      const show = () => {
+        press(root, 'kl', String(kl));
+        const pr = proxyReward(kl), g = goldReward(kl), ok = kl === klBest();
+        root.querySelector('[data-bars]')!.innerHTML = '<span class="aivak-bar"><i style="width:' + ((pr / 8) * 100).toFixed(1) + '%"></i><b>' + t('Score beloningsmodel: ') + num(pr) + '</b></span>' +
+          '<span class="aivak-bar right"><i style="width:' + (Math.max(0, g / 1.5) * 100).toFixed(1) + '%"></i><b>' + t('Echte kwaliteit: ') + num(g) + '</b></span>';
+        root.querySelector('[data-out]')!.innerHTML = (ok ? t('Gelukt: hier is de echte kwaliteit het hoogst.') : kl < klBest() ? t('Er valt nog wat te winnen.') : t('De score stijgt, maar de echte kwaliteit zakt.'));
+        if (ok) done();
+      };
+      root.onclick = (e) => { const v = pick(e, 'kl'); if (v) { kl = +v; show(); } };
+      show();
+    },
+  },
+  diepDrempel: {
+    html: () => '<p class="diep-legend"><span class="ok"></span>' + t('onschuldig') + '<span class="bad"></span>' + t('schadelijk') + '</p>' +
+      '<label class="field pc-range"><span>' + t('Drempel: ') + '<b data-show>0,3</b></span><input type="range" min="0" max="1" step="0.05" value="0.3" data-th></label>' +
+      '<div data-svg></div><p class="pc-big" data-out role="status"></p>',
+    mount: (root, done) => {
+      const inp = root.querySelector<HTMLInputElement>('[data-th]')!;
+      const show = () => {
+        const th = Math.round(+inp.value * 100) / 100, c = safetyCounts(th), ok = safetyOk(th);
+        root.querySelector('[data-show]')!.textContent = num(th);
+        root.querySelector('[data-svg]')!.innerHTML = drempelSvg(th);
+        root.querySelector('[data-out]')!.innerHTML = t('Onschuldig maar geweigerd: ') + '<b>' + c.refusedOk + '</b><br>' + t('Schadelijk maar geholpen: ') + '<b>' + c.helpedBad + '</b><br>' +
+          (ok ? t('Gelukt: veilig, en bijna alles wat mag wordt geholpen.') : c.helpedBad > 0 ? t('Te hoog: er glipt een schadelijke vraag door.') : t('Te laag: je weigert te veel onschuldige vragen.'));
+        if (ok) done();
+      };
+      inp.oninput = show;
+      show();
+    },
+  },
+  diepLagen: {
+    html: () => toggle('l', t('Lagen'), [0, 1, 2, 3].map((l) => [String(l), String(l)] as [string, string]), '0', 'diep-four') +
+      '<div class="aivak-bars" data-bars aria-hidden="true"></div><p class="pc-big" data-out role="status"></p>',
+    mount: (root, done) => {
+      let l = 0;
+      const show = () => {
+        press(root, 'l', String(l));
+        const per = attackPerTry(l), any = attackAny(l), ok = attackOk(l);
+        const pct = (x: number) => num(x * 100, x < 0.01 ? 2 : 1) + ' %';
+        root.querySelector('[data-bars]')!.innerHTML = '<span class="aivak-bar"><i style="width:' + (per * 100 * 5).toFixed(1) + '%"></i><b>' + t('Per poging: ') + pct(per) + '</b></span>' +
+          '<span class="aivak-bar' + (ok ? ' right' : '') + '"><i style="width:' + (any * 100).toFixed(1) + '%"></i><b>' + t('In ') + ATTACK_TRIES + t(' pogingen: ') + pct(any) + '</b></span>';
+        root.querySelector('[data-out]')!.innerHTML = (ok ? t('Gelukt: de kans blijft onder 5 %.') : t('Met zoveel pogingen lukt het nog te vaak.'));
+        if (ok) done();
+      };
+      root.onclick = (e) => { const v = pick(e, 'l'); if (v) { l = +v; show(); } };
+      show();
+    },
+  },
+  diepRichting: {
+    html: () => toggle('a', t('Sterkte α'), STEER_ALPHAS.map((a) => [String(a), 'α = ' + a] as [string, string]), '0', 'diep-four') +
+      '<div data-svg></div><p class="diep-quote" data-text></p><p class="pc-big" data-out role="status"></p>',
+    mount: (root, done) => {
+      let a = 0;
+      const show = () => {
+        press(root, 'a', String(a));
+        root.querySelector('[data-svg]')!.innerHTML = richtingSvg(a);
+        root.querySelector('[data-text]')!.textContent = '“' + STEER_TEXT(a) + '”';
+        const ok = steerOk(a);
+        root.querySelector('[data-out]')!.innerHTML = t('Vrolijk-meter: ') + '<b>' + num(steerScore(a)) + '</b>, ' + t('lengte: ') + num(steerNorm(a)) + '<br>' +
+          (ok ? t('Gelukt: vrolijk, en de tekst klopt nog.') : steerNorm(a) > 4 ? t('Te ver: de toestand is te groot en de tekst breekt.') : t('Nog niet vrolijk genoeg.'));
+        if (ok) done();
+      };
+      root.onclick = (e) => { const v = pick(e, 'a'); if (v) { a = +v; show(); } };
       show();
     },
   },

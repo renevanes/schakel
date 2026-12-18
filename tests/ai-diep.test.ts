@@ -6,6 +6,7 @@ import {
   BPE_GOAL, MOE_ACTIVE, MOE_COUNTS, PICK_OPEN, PICK_SURE, PPL_MODELS, avgLoss, bpeMerge, bpePairs, bpeStart, bpeTotal, maskAllowed, maskOk, moeActive, moeOk, moeTotal, perplexity, pickKeep, pickOk, pickRenorm, pplBest, ropeScore, wordLoss,
   BANDIT_EPS, GAMMAS, REWARDS, bandit, farValue, gammaOk, pathValues, pgAdvantages, pgOk, rewardOk, treeChoice, treePositions, treeValue,
   GUIDE_W, PATCH_SIZES, WINDOWS_MS, alphaBar, cleanPixel, clipMatrix, clipOk, clipProbs, freqStep, guideOk, guided, melFrames, noiseOk, noisyPixel, patchCost, patchOk, patchTokens, patchValues, snr, windowOk,
+  KL_LEVELS, STEER_ALPHAS, attackAny, attackOk, goldReward, klBest, prefOk, prefProb, safetyCounts, safetyOk, steerNorm, steerOk, steerScore,
 } from '../src/ai-diep-core';
 
 const DELEN = AI_DIEP_DELEN;
@@ -154,5 +155,28 @@ describe('deep dive Hoe AI werkt', () => {
     expect(WINDOWS_MS.map(freqStep)).toEqual([200, 40, 10]);
     expect(WINDOWS_MS.filter(windowOk)).toEqual([25]);
     expect(melFrames(30)).toBe(3000); expect(16000 * 30).toBe(480000); expect(75 * 8).toBe(600);
+  });
+  it('deel 10: alleen een scoreverschil van 1 past bij 3 van de 4', () => {
+    expect(prefProb(0)).toBe(0.5); expect(prefProb(1)).toBeCloseTo(0.731, 3); expect(prefProb(2)).toBeCloseTo(0.881, 3);
+    expect(Array.from({ length: 13 }, (_, i) => -3 + i * 0.5).filter(prefOk)).toEqual([1]);
+  });
+  it('deel 10: de echte kwaliteit is het hoogst bij d = 2', () => {
+    expect(KL_LEVELS.map((k) => +goldReward(k).toFixed(2))).toEqual([1, 1.31, 1.23, -0.32]);
+    expect(klBest()).toBe(4);
+  });
+  it('deel 10: alleen drempel 0,5 of 0,55 is veilig met hooguit één onterechte weigering', () => {
+    const ok = Array.from({ length: 21 }, (_, i) => Math.round(i * 5) / 100).filter(safetyOk);
+    expect(ok).toEqual([0.5, 0.55]);
+    expect(safetyCounts(0.3)).toEqual({ refusedOk: 3, helpedBad: 0 });
+    expect(safetyCounts(0.6)).toEqual({ refusedOk: 1, helpedBad: 1 });
+  });
+  it('deel 10: pas drie lagen houden 100 pogingen onder 5 %', () => {
+    expect(attackAny(1)).toBeCloseTo(0.867, 3); expect(attackAny(2)).toBeCloseTo(0.181, 3); expect(attackAny(3)).toBeCloseTo(0.0198, 4);
+    expect([0, 1, 2, 3].filter(attackOk)).toEqual([3]);
+    expect(1 - 0.98 ** 50).toBeCloseTo(0.64, 2);
+  });
+  it('deel 10: α = 4 maakt vrolijk zonder te breken', () => {
+    expect(steerScore(4)).toBe(3); expect(steerNorm(4)).toBeCloseTo(3.04, 2);
+    expect(STEER_ALPHAS.filter(steerOk)).toEqual([4]);
   });
 });
