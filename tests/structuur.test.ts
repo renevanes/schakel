@@ -18,7 +18,7 @@ const TE_GROOT_OF_KLEIN = [
   'ai/17-3', 'samenstellen/11-2', 'netwerk/13-3', 'netwerk/13-4', 'apparaten/29-6', 'beveiliging/35-3', 'beveiliging/35-4',
 ];
 /* Twee hoofdstukken in één pad met dezelfde naam. Ook deze lijst wordt alleen korter. */
-const ZELFDE_NAAM = ['ai/17-1'];
+const ZELFDE_NAAM: string[] = [];
 /* Een pad en een route met dezelfde naam. */
 const PAD_EN_ROUTE = ['beveiliging'];
 

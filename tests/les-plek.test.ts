@@ -40,7 +40,7 @@ describe('de plek van een les', () => {
     const plek = lesPlek(nl, extra.list[extra.list.length - 1].slug);
     expect(plek.thuis).toMatchObject({ extra: true, href: '#pad-computer/' + extra.id });
     expect(plek.volgende).toBeUndefined();
-    expect(plek.eindNoot).toBe(t('Dit was de laatste les van deze extra route.'));
+    expect(plek.eindNoot).toBe(t('Dit was de laatste les van dit hoofdstuk.'));
   });
 
   it('zegt het als de volgende les in een ander hoofdstuk staat', () => {

@@ -120,7 +120,7 @@ export const UITSTAPJES: Uitstapje[] = [
   { from: 'idee-fouten-zelf-herstellen', card: 1, to: 'net-bits-over-een-draad',
     p: ['Over een draad of door de lucht kan een bit onderweg omvallen door ruis. Hoe bits na elkaar over één draad reizen, probeer je bij netwerken.', 'Over a wire or through the air a bit can flip from noise along the way. How bits travel one after another over a wire is shown under networks.'] },
   { from: 'idee-de-kortste-route', card: 0, to: 'net-vak-kortste-weg',
-    p: ['Routers op het internet gebruiken precies hetzelfde idee om de snelste weg voor elk pakketje te kiezen. Dat reken je zelf na in de vakroute van netwerken.', 'Routers on the internet use the very same idea to pick the fastest path for every packet. You can work that out yourself in the specialist route of networks.'] },
+    p: ['Routers op het internet gebruiken precies hetzelfde idee om de snelste weg voor elk pakketje te kiezen. Dat reken je zelf na in Protocollen en routering, bij Verdieping in Netwerk en veiligheid.', 'Routers on the internet use the very same idea to pick the fastest path for every packet. You can work that out yourself in Protocols and routing, under Deeper in Networks and security.'] },
   { from: 'idee-raad-het-getal', card: 1, to: 'data-hoe-een-database-zoekt',
     p: ['Steeds de helft overslaan in een gesorteerde lijst is precies hoe een database met een register één rij tussen een miljoen vindt.', 'Skipping half each time in a sorted list is exactly how a database with an index finds one row among a million.'] },
 

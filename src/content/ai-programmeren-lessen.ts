@@ -12,7 +12,7 @@ export const AIP_CHAPTER_ID = 33;
 export const AIP_CHAPTER = {
   key: String(AIP_CHAPTER_ID),
   title: ['AI laat programmeren', 'Letting AI program'] as Words,
-  sub: ['Extra route zonder spullen: beschrijven wat je wilt, lezen wat de AI maakt, testen en de fout vinden', 'Extra route without parts: describing what you want, reading what the AI makes, testing and finding the bug'] as Words,
+  sub: ['Zonder spullen: beschrijven wat je wilt, lezen wat de AI maakt, testen en de fout vinden', 'Without parts: describing what you want, reading what the AI makes, testing and finding the bug'] as Words,
   icon: 'brain',
 };
 

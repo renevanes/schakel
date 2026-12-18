@@ -12,7 +12,7 @@ export const GESCHIEDENIS_CHAPTER_ID = 26;
 export const GESCHIEDENIS_CHAPTER = {
   key: String(GESCHIEDENIS_CHAPTER_ID),
   title: ['Hoe de computer ontstond', 'How the computer came about'] as Words,
-  sub: ['Extra route zonder spullen: van telraam tot telefoon, en waar je elk idee terugziet in wat je bouwt', 'Extra route without parts: from abacus to phone, and where you see each idea again in what you build'] as Words,
+  sub: ['Zonder spullen: van telraam tot telefoon, en waar je elk idee terugziet in wat je bouwt', 'Without parts: from abacus to phone, and where you see each idea again in what you build'] as Words,
   icon: 'story',
 };
 

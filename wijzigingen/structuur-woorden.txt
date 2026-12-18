@@ -1,0 +1,5 @@
+In elk pad heten de groepen hoofdstukken nu Kern en Verdieping, in plaats van Hoofdroute en Extra routes.
+Hoofdstukken op Technisch niveau heten nu naar hun onderwerp, zoals Protocollen en routering en Signalen uitgerekend, in plaats van Vakroute.
+Bij een route heet de diepste maat nu Technisch, net als het niveau in de lessen.
+Computer bouwen en Hoe AI werkt staan op Start en Lessen met het label Begin hier.
+In Hoe AI werkt heet het verdiepingshoofdstuk over leren nu Leren van dichtbij, zodat het niet meer dezelfde naam heeft als het hoofdstuk in de kern.

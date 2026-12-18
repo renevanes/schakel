@@ -22,9 +22,9 @@ export const AI_CHAPTER_ID = 10;
 export const AI_CHAPTER = { key: String(AI_CHAPTER_ID), title: ['Hoe AI werkt', 'How AI works'] as Words, sub: ['Hoe een computer leert van voorbeelden, van één neuron tot een chatbot', 'How a computer learns from examples, from one neuron to a chatbot'] as Words, icon: 'brain' };
 
 export const SOFTWARE_CHAPTER_ID = 16;
-export const SOFTWARE_CHAPTER = { key: String(SOFTWARE_CHAPTER_ID), title: ['Van computer tot software', 'From computer to software'] as Words, sub: ['Extra route: hoe woorden opdrachten worden, apps samen één processor delen en een spel een wereld tekent', 'Extra route: how words become instructions, apps share one processor and a game draws a world'] as Words, icon: 'computer' };
+export const SOFTWARE_CHAPTER = { key: String(SOFTWARE_CHAPTER_ID), title: ['Van computer tot software', 'From computer to software'] as Words, sub: ['Hoe woorden opdrachten worden, apps samen één processor delen en een spel een wereld tekent', 'How words become instructions, apps share one processor and a game draws a world'] as Words, icon: 'computer' };
 export const AI_TECH_CHAPTER_ID = 17;
-export const AI_TECH_CHAPTER = { key: String(AI_TECH_CHAPTER_ID), title: ['Onder de motorkap van AI', 'Under the hood of AI'] as Words, sub: ['Extra route: van rekenen met fouten tot aandacht in een taalmodel, met een vakroute door de wiskunde onder AI', 'Extra route: from measuring mistakes to attention in a language model, with a specialist route through the maths under AI'] as Words, icon: 'brain' };
+export const AI_TECH_CHAPTER = { key: String(AI_TECH_CHAPTER_ID), title: ['Onder de motorkap van AI', 'Under the hood of AI'] as Words, sub: ['Van rekenen met fouten tot aandacht in een taalmodel, tot de wiskunde onder AI op Technisch niveau', 'From measuring mistakes to attention in a language model, up to the maths under AI at Technical level'] as Words, icon: 'brain' };
 
 export const SOFTWARE_LESSONS: PcLesson[] = [
   {
@@ -657,9 +657,9 @@ export const AI_PARTS: { title: Words; sub: Words; first: string }[] = [
   { title: ['Verantwoord gebruiken en zelf maken', 'Use responsibly and make your own'], sub: ['Gevolgen voor werk en wereld, privacy, en een eigen netwerk trainen en eerlijk meten', 'Consequences for work and the world, privacy, and training and fairly measuring your own network'], first: 'ai-ai-en-de-wereld' },
 ];
 export const AI_TECH_PARTS: typeof AI_PARTS = [
-  { title: ['Hoe een netwerk leert', 'How a network learns'], sub: ['Van fout en leersnelheid naar lagen, filters en terugrekenen', 'From errors and learning rates to layers, filters and backpropagation'], first: 'ai-hoe-fout-is-fout' },
+  { title: ['Leren van dichtbij', 'Learning up close'], sub: ['Van fout en leersnelheid naar lagen, filters en terugrekenen', 'From errors and learning rates to layers, filters and backpropagation'], first: 'ai-hoe-fout-is-fout' },
   { title: ['Grote modellen, andere toepassingen', 'Large models, other applications'], sub: ['Rekenen met woorden, aandacht, blokken, modelgrootte, beloning en beeld', 'Calculating with words, attention, blocks, model size, reward and images'], first: 'ai-rekenen-met-woorden' },
-  { title: ['Vakroute: de wiskunde onder AI', 'Specialist route: the maths under AI'], sub: ['Op Technisch niveau: rijen en tabellen, hellingen, kansen en verlies, zoals een opleiding het geeft', 'At Technical level: rows and tables, slopes, probabilities and loss, the way a course teaches it'], first: 'ai-vak-rekenen-met-rijen-en-tabellen' },
+  { title: ['De wiskunde onder AI', 'The maths under AI'], sub: ['Op Technisch niveau: rijen en tabellen, hellingen, kansen en verlies, zoals een opleiding het geeft', 'At Technical level: rows and tables, slopes, probabilities and loss, the way a course teaches it'], first: 'ai-vak-rekenen-met-rijen-en-tabellen' },
 ];
 
 export const findAiLesson = (slug: string): PcLesson | undefined => AI_LESSONS.find((l) => l.slug === slug);
