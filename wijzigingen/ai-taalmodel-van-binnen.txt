@@ -1,0 +1,1 @@
+Hoe AI werkt heeft een nieuw Technisch deel Een taalmodel van binnen: zes lessen over hoe stukjes tekst ontstaan, hoe een model weet waar een woord staat, koppen en het masker, het voedingsblok en experts, hoe je meet hoe goed het voorspelt en hoe het uit de kansen kiest.

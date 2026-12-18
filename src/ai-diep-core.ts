@@ -96,3 +96,70 @@ export const SEARCH_POINTS: Record<Search, [number, number][]> = {
 export const SEARCH_GOAL = 0.9;
 export const searchBest = (s: Search): number => Math.max(...SEARCH_POINTS[s].map(([l, d]) => searchScore(l, d)));
 export const searchOk = (s: Search): boolean => searchBest(s) >= SEARCH_GOAL;
+
+/* ---------- Deel 7: Een taalmodel van binnen ---------- */
+
+/** Stukjes maken: de vaakste buren telkens samenvoegen (byte-pair encoding). */
+export const BPE_CORPUS: readonly [string, number][] = [['laag', 5], ['lagen', 6], ['lager', 2], ['langer', 3], ['lang', 4]];
+export type BpeWords = [string[], number][];
+export const bpeStart = (): BpeWords => BPE_CORPUS.map(([w, c]) => [[...w], c]);
+export const bpeTotal = (ws: BpeWords): number => ws.reduce((s, [t, c]) => s + t.length * c, 0);
+export function bpePairs(ws: BpeWords): [string, string, number][] {
+  const m = new Map<string, number>();
+  for (const [t, c] of ws) for (let i = 0; i < t.length - 1; i++) { const k = t[i] + '|' + t[i + 1]; m.set(k, (m.get(k) ?? 0) + c); }
+  return [...m].sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0])).map(([k, c]) => { const [a, b] = k.split('|'); return [a, b, c]; });
+}
+export function bpeMerge(ws: BpeWords): BpeWords {
+  const top = bpePairs(ws)[0];
+  if (!top) return ws;
+  const [a, b] = top;
+  return ws.map(([t, c]) => {
+    const o: string[] = [];
+    for (let i = 0; i < t.length; i++) if (i < t.length - 1 && t[i] === a && t[i + 1] === b) { o.push(a + b); i++; } else o.push(t[i]);
+    return [o, c];
+  });
+}
+export const BPE_GOAL = 50;
+
+/** Positie door draaien: q en k draaien per plek met hoek θ; hun score hangt alleen af van de afstand. */
+export const ROPE_Q: readonly [number, number] = [2, 1];
+export const ROPE_K: readonly [number, number] = [1, 2];
+export const ROPE_ANGLE = Math.PI / 6;
+const rot = ([x, y]: readonly [number, number], a: number): [number, number] => [x * Math.cos(a) - y * Math.sin(a), x * Math.sin(a) + y * Math.cos(a)];
+export const ropeScore = (m: number, n: number): number => { const q = rot(ROPE_Q, m * ROPE_ANGLE), k = rot(ROPE_K, n * ROPE_ANGLE); return q[0] * k[0] + q[1] * k[1]; };
+
+/** Het masker: woord i mag kijken naar woord j als j ≤ i. */
+export const MASK_N = 5;
+export const maskOk = (cells: boolean[][]): boolean => cells.every((row, i) => row.every((on, j) => on === (j <= i)));
+export const maskAllowed = (n: number): number => (n * (n + 1)) / 2;
+
+/** Een mengsel van experts: een gedeeld deel van 6 miljard en experts van 2 miljard getallen. */
+export const MOE_SHARED = 6;
+export const MOE_EXPERT = 2;
+export const MOE_COUNTS = [8, 16, 32] as const;
+export const MOE_ACTIVE = [1, 2, 4] as const;
+export const moeTotal = (e: number): number => MOE_SHARED + e * MOE_EXPERT;
+export const moeActive = (k: number): number => MOE_SHARED + k * MOE_EXPERT;
+export const moeOk = (e: number, k: number): boolean => moeTotal(e) >= 40 && moeActive(k) <= 12;
+
+/** Hoe goed voorspelt een model? De kans op het echte volgende woord, voor drie modellen. */
+export const PPL_WORDS: readonly [string, string][] = [['kat', 'cat'], ['zit', 'sits'], ['op', 'on'], ['de', 'the'], ['mat', 'mat']];
+export const PPL_MODELS: Record<'A' | 'B' | 'C', number[]> = { A: [0.4, 0.5, 0.6, 0.7, 0.5], B: [0.9, 0.9, 0.9, 0.9, 0.02], C: [0.2, 0.3, 0.4, 0.5, 0.3] };
+export const wordLoss = (p: number): number => -Math.log(p);
+export const avgLoss = (ps: number[]): number => ps.reduce((s, p) => s + wordLoss(p), 0) / ps.length;
+export const perplexity = (ps: number[]): number => Math.exp(avgLoss(ps));
+export const pplBest = (): 'A' | 'B' | 'C' => (['A', 'B', 'C'] as const).reduce((b, m) => (perplexity(PPL_MODELS[m]) < perplexity(PPL_MODELS[b]) ? m : b), 'A');
+
+/** Kiezen uit de kansen: gretig, de beste k of de kleinste groep met samen minstens p. */
+export const PICK_SURE = [0.85, 0.07, 0.03, 0.02, 0.01, 0.01, 0.005, 0.005];
+export const PICK_OPEN = [0.2, 0.18, 0.16, 0.14, 0.12, 0.11, 0.05, 0.04];
+export type Pick = 'gretig' | 'topk' | 'topp';
+export function pickKeep(ps: number[], how: Pick, k = 3, p = 0.9): number {
+  if (how === 'gretig') return 1;
+  if (how === 'topk') return Math.min(k, ps.length);
+  let sum = 0;
+  for (let i = 0; i < ps.length; i++) { sum += ps[i]; if (sum >= p - 1e-9) return i + 1; }
+  return ps.length;
+}
+export const pickRenorm = (ps: number[], keep: number): number[] => { const s = ps.slice(0, keep).reduce((a, b) => a + b, 0); return ps.slice(0, keep).map((x) => x / s); };
+export const pickOk = (how: Pick): boolean => pickKeep(PICK_SURE, how) === 2 && pickKeep(PICK_OPEN, how) === 6;
