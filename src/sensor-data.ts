@@ -104,7 +104,7 @@ const dataTekens: Widget = {
 };
 
 const SDATA_SET: KijkSet = {
-  lessons: SDATA_LESSONS, chapter: SDATA_CHAPTER, home: '#pad-sensoren',
+  lessons: SDATA_LESSONS, chapter: SDATA_CHAPTER, home: '#pad-maken',
   widgets: { 'data-dag': dag, 'data-index': dataIndex, 'data-valkuil': dataValkuil, 'data-tekens': dataTekens },
   cover: () => '',
   end: t('Je weet nu hoe je gegevens leest, ordent en bewaart: van grafiek en tabel tot databank en Unicode.'),

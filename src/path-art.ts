@@ -3,7 +3,7 @@
  * Eén getekend tafereel per pad, met vaste kleuren zodat het in licht en donker hetzelfde oogt.
  * De lampjes gloeien zacht (class="glow"); met minder beweging aan staan ze stil.
  */
-import type { PathKey } from './paths';
+import type { PadKleur } from './paths';
 
 const leds = (xs: number[], y: number, colors: string[]): string => xs.map((x, i) =>
   '<g class="glow" style="animation-delay:' + (i * 0.35).toFixed(2) + 's"><circle cx="' + x + '" cy="' + y + '" r="9" fill="' + colors[i % colors.length] + '" opacity=".28"/><circle cx="' + x + '" cy="' + y + '" r="5" fill="' + colors[i % colors.length] + '"/></g>').join('');
@@ -14,7 +14,7 @@ const holes = (x0: number, y0: number, cols: number, rows: number, step = 8): st
   return s;
 };
 
-const ART: Record<PathKey, string> = {
+const ART: Record<Exclude<PadKleur, 'maken'>, string> = {
   /* Een prikbord met blokjes, draadjes en een rij brandende lampjes. */
   computer:
     '<rect x="14" y="22" width="172" height="86" rx="8" fill="#efe9dc" stroke="#cfc6b3"/>' +
@@ -109,5 +109,5 @@ const ART: Record<PathKey, string> = {
 };
 
 /** Het plaatje van een pad, als losse SVG. Het is versiering: de naam van het pad staat er altijd naast. */
-export const pathArt = (key: PathKey): string =>
-  '<svg class="path-art" viewBox="0 0 200 120" aria-hidden="true" focusable="false">' + ART[key] + '</svg>';
+export const pathArt = (key: PadKleur): string =>
+  '<svg class="path-art" viewBox="0 0 200 120" aria-hidden="true" focusable="false">' + ART[key === 'maken' ? 'programmeren' : key] + '</svg>';

@@ -87,10 +87,10 @@ describe('de ESP32-lessen', () => {
     expect(l.check(() => new Runner(emptyProgram(), 1, undefined, l.kit))).not.toBeNull();
     expect(l.kit?.board).toBe('esp32');
   });
-  it('heeft geldige hoofdstukken en staat in het pad ESP32', () => {
+  it('heeft geldige hoofdstukken en staat in Zelf apparaten maken, bij Verdieping', () => {
     for (const l of ESP32_LESSONS) expect(ESP32_CHAPTERS.some((c) => c.key === l.chapter), l.slug).toBe(true);
-    const items = pathItems(nl, PATHS.find((p) => p.key === 'esp32')!);
-    expect(items.map((i) => i.slug)).toEqual([...verhaal('esp32'), ...ESP32_LESSONS.map((l) => l.slug)]);
-    expect(findCodeLesson('slim-nachtlampje')?.path.key).toBe('esp32');
+    const items = pathItems(nl, PATHS.find((p) => p.key === 'maken')!), mine = [...verhaal('esp32'), ...ESP32_LESSONS.map((l) => l.slug)];
+    expect(items.map((i) => i.slug).filter((s) => mine.includes(s))).toEqual(mine);
+    expect(findCodeLesson('slim-nachtlampje')?.path.key).toBe('maken');
   });
 });

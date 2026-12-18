@@ -6,7 +6,7 @@ import { PATHS, pathItems } from '../src/paths';
 import { lessonBadges, pathStamps } from '../src/stempels';
 
 describe('stempels en badges', () => {
-  const robots = PATHS.find((p) => p.key === 'robots')!, slugs = pathItems(nl, robots).map((i) => i.slug);
+  const robots = PATHS.find((p) => p.key === 'maken')!, slugs = pathItems(nl, robots).map((i) => i.slug);
   it('geeft de stempels Op weg, Alle lessen klaar en Echt gebouwd op de afgesproken grens', () => {
     const done = (n: number) => Object.fromEntries(slugs.slice(0, n).map((x) => [x, true]));
     expect(pathStamps(nl, { done: {} }, robots).stamps).toBe(0);

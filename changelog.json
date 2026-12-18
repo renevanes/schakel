@@ -1,5 +1,14 @@
 [
   {
+    "version": "0.348",
+    "date": "2026-12-18",
+    "changes": [
+      "De paden Programmeren, Robots, Sensoren en slim huis, Pico en ESP32 zijn samen één pad: Zelf apparaten maken. De micro:bit-hoofdstukken staan bij Kern, Pico en ESP32 bij Verdieping.",
+      "Zelf apparaten maken heeft vijftien hoofdstukken van 3 tot 8 lessen; de robotauto, de Pico en de ESP32 beginnen elk met hun eigen verhaal.",
+      "Oude links naar de vijf bordjespaden en hun hoofdstukken komen vanzelf in het nieuwe pad uit; je voortgang blijft staan."
+    ]
+  },
+  {
     "version": "0.347",
     "date": "2026-12-18",
     "changes": [

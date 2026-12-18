@@ -242,12 +242,12 @@ const WIDGETS: Record<string, Widget> = {
 };
 
 const SOFT_SET: KijkSet = {
-  lessons: SOFT_LESSONS, chapter: SOFT_CHAPTER, home: '#pad-programmeren', widgets: WIDGETS,
+  lessons: SOFT_LESSONS, chapter: SOFT_CHAPTER, home: '#pad-maken', widgets: WIDGETS,
   cover: () => '',
   end: t('Je weet nu hoe software in elkaar zit: vakjes met een naam, stukjes die je hergebruikt, apps die met servers praten, en hoe je met AI software maakt, test en bewaart.'),
 };
 const AIP_SET: KijkSet = {
-  lessons: AIP_LESSONS, chapter: AIP_CHAPTER, home: '#pad-programmeren', widgets: WIDGETS,
+  lessons: AIP_LESSONS, chapter: AIP_CHAPTER, home: '#pad-maken', widgets: WIDGETS,
   cover: () => '',
   end: t('Je weet nu hoe een AI code schrijft, wat hij van je project moet weten, hoe je zijn code leest, test en controleert op verzonnen en onveilige stukken.'),
 };

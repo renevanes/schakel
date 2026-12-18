@@ -45,10 +45,10 @@ describe('de Pico-lessen', () => {
   it('gebruikt geen blokken die de Pico niet heeft', () => {
     for (const l of PICO_LESSONS) expect(JSON.stringify(l.solution), l.slug).not.toMatch(/"k":"(plaatje|lichtje|wis|motoren|servo)"|"s":"(licht|kompas|kantel)"/);
   });
-  it('heeft geldige hoofdstukken en staat in het pad Pico', () => {
+  it('heeft geldige hoofdstukken en staat in Zelf apparaten maken, bij Verdieping', () => {
     for (const l of PICO_LESSONS) expect(PICO_CHAPTERS.some((c) => c.key === l.chapter), l.slug).toBe(true);
-    const items = pathItems(nl, PATHS.find((p) => p.key === 'pico')!);
-    expect(items.map((i) => i.slug)).toEqual([...verhaal('pico'), ...PICO_LESSONS.map((l) => l.slug)]);
-    expect(findCodeLesson('stoplicht-pico')?.path.key).toBe('pico');
+    const items = pathItems(nl, PATHS.find((p) => p.key === 'maken')!), mine = [...verhaal('pico'), ...PICO_LESSONS.map((l) => l.slug)];
+    expect(items.map((i) => i.slug).filter((s) => mine.includes(s))).toEqual(mine);
+    expect(findCodeLesson('stoplicht-pico')?.path.key).toBe('maken');
   });
 });
