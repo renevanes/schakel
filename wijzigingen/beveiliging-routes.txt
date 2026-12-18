@@ -1,0 +1,3 @@
+Nieuwe route Geheimschrift en certificaten: van Caesar en AES via RSA en krommen tot certificaten en de handdruk van TLS 1.3.
+Nieuwe route Inloggen op het werk: van wachtwoord en tweede stap via rollen, het adresboek en Kerberos tot één keer inloggen met SAML, OAuth en OpenID Connect.
+De route Beveiliging heeft er lessen bij uit het pad Beveiliging, zoals AES, RSA, de keten van vertrouwen, één keer inloggen en een webtoken ontleden.
