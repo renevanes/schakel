@@ -81,7 +81,7 @@ const q = (qq: Words, opts: Words[], why: Words): PcQuestion => ({ q: qq, opts, 
 type Card = PcLesson['cards'][number];
 const card = (h: Words, p: Words, bouwer: Words, maker: Words): Card => ({ h, p, levels: { bouwer, maker } });
 
-/** De les Hoe een website werkt, aan het eind van deel 1 Hoe berichten reizen. */
+/** De les Hoe een website werkt, aan het eind van deel 1 Bits, pakketjes en adressen. */
 export const WEB_LESSON: PcLesson = {
   slug: 'net-hoe-een-website-werkt',
   title: ['Hoe een website werkt', 'How a website works'],

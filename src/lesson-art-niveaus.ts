@@ -22,7 +22,7 @@ const doc = (x: number, y: number, lines: number): string => rect(x, y, 40, 52, 
 const check = (x: number, y: number, label: string, ok = true): string => tx(x, y, ok ? '✓' : '✗', 'small ' + (ok ? 'ok' : 'bad')) + tx(x + 14, y, label, 'tiny');
 
 export const NIVEAU_ART: Record<string, Art[]> = {
-  /* ---------- Netwerk, deel Hoe berichten reizen ---------- */
+  /* ---------- Netwerk, deel Bits, pakketjes en adressen ---------- */
   'net-bits-over-een-draad': [
     [['K is 75: acht tikken, uit of aan, na elkaar over de draad.', 'K is 75: eight ticks, off or on, one after another over the wire.'],
       tx(20, 30, 'K', 'mid big') + tx(20, 50, '= 75', 'mid tiny') + bits(52, 18, '01001011', 22) +

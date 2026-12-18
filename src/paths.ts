@@ -41,6 +41,8 @@ export interface PathDef {
   parts?: [string, number][];
   /** Extra routes: hoofdstukken die je na of naast de hoofdroute doet. Ze tellen niet mee in de voortgang en de stempels van het pad. */
   extra?: number[];
+  /** Delen van een hoofdstuk met delen (zoals '13-7') die bij Extra horen: de hoofdstukken op Technisch niveau. */
+  extraParts?: string[];
 }
 
 export const PATHS: PathDef[] = [
@@ -94,12 +96,12 @@ export const PATHS: PathDef[] = [
   },
   {
     key: 'netwerk', title: t('Netwerk en veiligheid'), sub: t('Hoe computers met elkaar praten, en hoe je dat veilig houdt'), icon: 'wifi',
-    chapters: [PV.netwerk, NET_CHAPTER_ID], planned: [],
+    chapters: [PV.netwerk, NET_CHAPTER_ID], extraParts: ['13-6', '13-7', '13-9'], planned: [],
     needs: t('Alles kan op het scherm. Voor de bouwles gebruik je een prikbord, twee blokjes, een schakelaar, een knop en vier lampjes.'),
     learn: t('Hoe bits over één draad gaan, hoe pakketjes hun weg vinden en hoe je jezelf beschermt met sterke wachtwoorden en een scherp oog voor nepberichten.'), after: [],
   },  {
     key: 'apparaten', title: t('Hoe apparaten werken'), sub: t('Geluid, radio, beeld en de apparaten om je heen, van trilling tot scherm'), icon: 'sound',
-    chapters: [PV.apparaten, APP_CHAPTER_ID], planned: [],
+    chapters: [PV.apparaten, APP_CHAPTER_ID], extraParts: ['29-11'], planned: [],
     needs: t('Alles kan op het scherm. Zet het geluid aan: bij een paar proefjes hoor je de toon die je maakt. Voor de bouwles De toonzoemer gebruik je een prikbord, het tikkerblokje (NE555), een draaiknop, een toonzoemer, een plat emmertje en twee stroomremmen.'),
     learn: t('Hoe een apparaat een trilling, een golf of licht omzet in een signaal, het verstuurt en er weer geluid of beeld van maakt.'), after: [],
   },
@@ -249,7 +251,21 @@ export const statusName = (s: LessonStatus): string => ({ nieuw: t('Nog niet beg
 
 export interface PathProgress { total: number; done: number; built: number; started: number; next?: PathItem; share: number; extra: { total: number; done: number } }
 /** Hoort dit item bij een extra route van het pad? */
-export const isExtra = (p: PathDef, item: PathItem): boolean => !!p.extra?.includes(+item.chapter.key);
+/** Het deel van een hoofdstuk met delen waar een les in staat ('13-7'), anders het hoofdstuk zelf: zo heet het ook op de padpagina. */
+let partIndex: Map<string, string> | undefined;
+export function sectionKey(item: PathItem): string {
+  if (!partIndex) {
+    partIndex = new Map();
+    for (const k of KIJK) {
+      if (!k.parts) continue;
+      let cur = '', n = 0;
+      const ids = k.parts.map((x) => k.id + '-' + (x.nr ?? ++n));
+      for (const l of k.lessons) { const f = k.parts.findIndex((x) => x.first === l.slug); if (f >= 0) cur = ids[f]; partIndex.set(l.slug, cur || ids[0]); }
+    }
+  }
+  return partIndex.get(item.slug) ?? item.chapter.key;
+}
+export const isExtra = (p: PathDef, item: PathItem): boolean => !!p.extra?.includes(+item.chapter.key) || !!p.extraParts?.includes(sectionKey(item));
 /**
  * Hoe ver je bent in een pad: klaar telt gebouwd mee. Alleen de hoofdroute telt; extra routes staan apart in extra.
  * next is de les waar je mee bezig bent, anders de eerste die je nog niet hebt bekeken. Is de hoofdroute af, dan de eerste van een extra route.
@@ -274,7 +290,7 @@ export function lessonNumber(c: Content, slug: string): { n: number; of: number;
   for (const p of PATHS) {
     const items = pathItems(c, p), item = items.find((x) => x.slug === slug);
     if (!item) continue;
-    const list = isExtra(p, item) ? items.filter((x) => x.chapter.key === item.chapter.key) : items.filter((x) => !isExtra(p, x));
+    const list = isExtra(p, item) ? items.filter((x) => sectionKey(x) === sectionKey(item)) : items.filter((x) => !isExtra(p, x));
     return { n: list.indexOf(item) + 1, of: list.length, path: p };
   }
   return undefined;
@@ -284,7 +300,7 @@ export function nextInPath(c: Content, slug: string): PathItem | undefined {
   for (const p of PATHS) {
     const items = pathItems(c, p), item = items.find((x) => x.slug === slug);
     if (!item) continue;
-    const list = isExtra(p, item) ? items.filter((x) => x.chapter.key === item.chapter.key) : items.filter((x) => !isExtra(p, x));
+    const list = isExtra(p, item) ? items.filter((x) => sectionKey(x) === sectionKey(item)) : items.filter((x) => !isExtra(p, x));
     return list[list.indexOf(item) + 1];
   }
   return undefined;
@@ -299,7 +315,7 @@ export function pathTabs(c: Content, p: PathDef): PathTab[] {
   const hit = cache.get(p.key);
   if (hit) return hit;
   const items = pathItems(c, p);
-  const tabs: PathTab[] = p.code ? [...new Map(items.map((i) => [i.chapter.key, i.chapter])).values()].map((ch) => ({ id: ch.key, icon: ch.icon, title: ch.title, sub: ch.sub, list: items.filter((i) => i.chapter.key === ch.key) }))
+  const tabs: PathTab[] = p.code ? [...new Map(items.map((i) => [i.chapter.key, i.chapter])).values()].map((ch): PathTab => ({ id: ch.key, icon: ch.icon, title: ch.title, sub: ch.sub, list: items.filter((i) => i.chapter.key === ch.key), ...(p.extra?.includes(+ch.key) ? { group: 'extra' as const } : {}) }))
     : p.chapters.map((id) => c.chapters.find((x) => x.id === id)!).flatMap((ch): PathTab[] => {
       const ls = items.filter((l) => l.chapter.key === String(ch.id)), group = p.extra?.includes(ch.id) ? 'extra' as const : undefined, sub = ch.sub.replace(/^Extra route: /i, '');
       const kijk = KIJK.find((k) => k.id === ch.id);
@@ -308,7 +324,7 @@ export function pathTabs(c: Content, p: PathDef): PathTab[] {
       let cur = 0;
       ls.forEach((l) => { const f = kijk.parts!.findIndex((x) => x.first === l.slug); if (f >= 0) cur = f; groups[cur].push(l); });
       let k = 0;
-      return kijk.parts.map((x, n) => ({ id: ch.id + '-' + (x.nr ?? ++k), icon: ch.icon, title: w(x.title), sub: w(x.sub), list: groups[n], group }));
+      return kijk.parts.map((x, n) => { const id = ch.id + '-' + (x.nr ?? ++k); return { id, icon: ch.icon, title: w(x.title), sub: w(x.sub), list: groups[n], group: group ?? (p.extraParts?.includes(id) ? 'extra' as const : undefined) }; });
     });
   cache.set(p.key, tabs);
   return tabs;
