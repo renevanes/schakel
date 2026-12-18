@@ -38,3 +38,6 @@
 .bev-kans { position: relative; height: 1.4rem; border: 2px solid var(--line, #ccd); border-radius: 8px; overflow: hidden; margin: .5rem 0; }
 .bev-kans i { display: block; height: 100%; background: var(--brand, #5b3cc4); transition: width .2s; }
 .bev-helft { position: absolute; left: 50%; top: 0; bottom: 0; border-left: 2px dashed var(--ink, #222); }
+.bev-cert { display: grid; grid-template-columns: auto 1fr; gap: .25rem .75rem; margin: 0 0 .75rem; padding: .6rem .8rem; border: 2px solid var(--line, #ccd); border-radius: 8px; }
+.bev-cert dt { font-weight: 700; }
+.bev-cert dd { margin: 0; overflow-wrap: break-word; }

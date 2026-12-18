@@ -559,6 +559,13 @@ export const DENKPUZZELS: Record<string, Denkpuzzel> = {
     hints: [['(3 − 1) × (11 − 1) = 20.', '(3 − 1) × (11 − 1) = 20.'], ['Zoek een veelvoud van 3 dat net 1 meer is dan 20.', 'Look for a multiple of 3 that is just 1 more than 20.']],
     uitwerking: ['3 × 7 = 21, en 21 gedeeld door 20 is 1 rest 1. De openbare sleutel is dus (33, 3) en de geheime (33, 7). Bij echte RSA zijn de priemgetallen honderden cijfers lang, zodat niemand 20 kan uitrekenen zonder ze te kennen.', '3 × 7 = 21, and 21 divided by 20 is 1 remainder 1. So the public key is (33, 3) and the secret one (33, 7). In real RSA the primes are hundreds of digits long, so nobody can work out 20 without knowing them.'],
   },
+  'beveiliging/35-3': {
+    titel: ['Een logboek nakijken', 'Checking a log'],
+    vraag: ['Een openbaar logboek bevat 1024 certificaten met de sleutels van websites in een boom van vingerafdrukken: steeds twee samen worden één, tot er één wortel over is. Hoeveel vingerafdrukken heb je nodig om te bewijzen dat één certificaat in de boom zit?', 'A public log contains 1024 certificates in a tree of fingerprints: each time two together become one, until one root is left. How many fingerprints do you need to prove that one certificate is in the tree?'],
+    antwoord: 10, eenheid: ['vingerafdrukken', 'fingerprints'],
+    hints: [['Op elke laag heb je de vingerafdruk van de buurman nodig.', 'At each level you need the fingerprint of the neighbour.'], ['Hoe vaak kun je 1024 halveren tot je bij 1 bent?', 'How many times can you halve 1024 until you reach 1?']],
+    uitwerking: ['1024 is 2 tot de macht 10, dus de boom heeft 10 lagen. Per laag geef je één vingerafdruk van de buurman, en de controleur rekent zelf omhoog tot de wortel. Bij een miljard certificaten zijn het er maar 30.', '1024 is 2 to the power 10, so the tree has 10 levels. Per level you give one fingerprint of the neighbour, and the checker works up to the root by itself. With a billion certificates it is only 30.'],
+  },
   'beveiliging/35-1': {
     titel: ['Alle sleutelwoorden proberen', 'Trying every key word'],
     vraag: ['Een bericht is versleuteld met een sleutelwoord van drie letters. Elke letter kan een van de 26 letters van het alfabet zijn. Hoeveel sleutelwoorden moet een kraker hooguit proberen?', 'A message was encrypted with a key word of three letters. Each letter can be any of the 26 letters of the alphabet. How many key words does a cracker have to try at most?'],

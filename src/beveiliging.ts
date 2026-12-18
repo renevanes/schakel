@@ -3,6 +3,7 @@
  * De teksten en gegevens staan in content/beveiliging/, het rekenwerk in beveiliging-core.ts.
  */
 import type { Words } from './content/pc-lessen';
+import { ACME_START, ACME_STAPPEN, CERT_BEWERINGEN, CERT_VELDEN, CT_RIJEN, HANDDRUK_START, HANDDRUK_STAPPEN, INTREK_RIJEN, KETENS, MIDDEN_RIJEN, THUIS_RIJEN, TLS_START, TLS_VERSIES, VOORWAARTS_RIJEN, WAARBIJ_KEUZES, WAARBIJ_RONDES } from './content/beveiliging/pad';
 import { BEV_CHAPTER, BEV_LESSONS, BEWAARWIJZEN, CRIB, FEISTEL, HYBRIDE_START, HYBRIDE_STAPPEN, KLADBLOK, KLOK_KEUZES, KLOK_SOMMEN, LAWINE_BEGIN, LENGTE_KEUZES, LENGTE_RONDES, QUANTUM_RIJEN, RASTER, RSA_KEUZES, RSA_KLEIN, SLEUTELWOORD, STEMPEL, TOEVAL_RONDES } from './content/beveiliging/pad';
 import { ABC, HART, bitsVerschil, blokken, cbc, cribPast, ecb, feistelHeen, feistelTerug, klein, machtMod, nibble, omgekeerde, rijGoed, stempel, verjaardagKans, schuifRij, slechtToeval, toevalsRij, vigenere, xorTekst } from './beveiliging-core';
 import { icon } from './icons';
@@ -18,6 +19,9 @@ const stepper = (i: number, label: string): string => '<span class="stepper"><bu
 
 /** Een raster van 8 × 8 puntjes, uit 16 blokken van vier puntjes (twee per rij). */
 const beeld = (bs: number[]): string => '<div class="bev-beeld" aria-hidden="true">' + bs.map((b) => nibble(b).split('').map((x) => '<i class="' + (x === '1' ? 'aan' : '') + '"></i>').join('')).join('') + '</div>';
+
+/** Een vast stuk boven een proefje, zoals het certificaat waarover de vragen gaan. */
+const metKop = (kop: () => string, wg: Widget): Widget => ({ html: () => kop() + wg.html(), mount: wg.mount });
 
 const pct = (x: number): string => Math.round(x * 100) + '%';
 const num = (n: number): string => n.toLocaleString(lang === 'en' ? 'en-GB' : 'nl-NL');
@@ -296,6 +300,18 @@ const WIDGETS: Record<string, Widget> = {
     (i) => LENGTE_RONDES[i].goed, LENGTE_KEUZES, (v) => num(v), t('Op een kromme is de sleutel twee keer de veiligheid; bij RSA veel meer.'), () => t('Goed.'), t('Klaar: hoe sterker je wilt, hoe groter het verschil tussen RSA en een kromme.')),
   hybride: orderWidget(HYBRIDE_STAPPEN, HYBRIDE_START, () => t('Goed: alleen de kleine AES-sleutel gaat door het trage sleutelpaar, het bericht zelf gaat snel met AES.')),
   quantum: twoWayWidget(QUANTUM_RIJEN, ['x', () => t('Gebroken')], ['check', () => t('Blijft veilig')], () => t('Alles goed. Shor breekt de sleutelparen van nu; AES, vingerafdrukken en ML-KEM blijven staan.')),
+  midden: twoWayWidget(MIDDEN_RIJEN, ['eye', () => t('Leest mee')], ['lock', () => t('Ziet niets')], () => t('Alles goed. Een geldig certificaat houdt de man in het midden buiten; doorklikken of een vreemde wortel laat hem binnen.')),
+  velden: metKop(() => '<dl class="bev-cert">' + CERT_VELDEN.map(([k, v]) => '<dt>' + w(k) + '</dt><dd>' + w(v) + '</dd>').join('') + '</dl>',
+    twoWayWidget(CERT_BEWERINGEN, ['check', () => t('Klopt')], ['x', () => t('Klopt niet')], () => t('Alles goed. Je browser kijkt naar de namen, de tijd, het gebruik en de handtekening van de uitgever.'))),
+  keten: twoWayWidget(KETENS, ['check', () => t('Vertrouwd')], ['x', () => t('Niet vertrouwd')], () => t('Alles goed. Elke schakel moet geldig zijn, mogen uitgeven, en eindigen bij een wortel uit je lijst.')),
+  acme: orderWidget(ACME_STAPPEN, ACME_START, () => t('Goed: de geheime sleutel blijft op de server, en de uitgever ondertekent pas na het bewijs.')),
+  intrekken: twoWayWidget(INTREK_RIJEN, ['check', () => t('Geldig')], ['x', () => t('Ongeldig')], () => t('Alles goed. Een certificaat moet vandaag geldig zijn, niet ingetrokken, en van een uitgever die nog vertrouwd wordt.')),
+  ctlog: twoWayWidget(CT_RIJEN, ['check', () => t('Past')], ['x', () => t('Verdacht')], () => t('Alles goed. Een onbekende uitgever en een naam die erop lijkt: allebei reden om in actie te komen.')),
+  tijdlijn: orderWidget(TLS_VERSIES, TLS_START, () => t('Goed: van SSL 2.0 uit 1995 tot TLS 1.3 uit 2018.')),
+  handdruk: orderWidget(HANDDRUK_STAPPEN, HANDDRUK_START, () => t('Goed: één keer heen en terug, en daarna is alles versleuteld.')),
+  voorwaarts: twoWayWidget(VOORWAARTS_RIJEN, ['x', () => t('Leesbaar')], ['lock', () => t('Blijft dicht')], () => t('Alles goed. Alleen de oude RSA-sleutelafspraak laat een gestolen sleutel oude gesprekken openen.')),
+  waarbij: keuzeRondes(WAARBIJ_RONDES.length, (i) => w(WAARBIJ_RONDES[i].vraag), (i) => WAARBIJ_RONDES[i].goed, WAARBIJ_KEUZES.map((_, i) => i), (v) => w(WAARBIJ_KEUZES[v]), t('Kijk wie hier de wortel van vertrouwen is.'), () => t('Goed.'), t('Klaar: overal hetzelfde idee, alleen een andere wortel.')),
+  thuis: twoWayWidget(THUIS_RIJEN, ['x', () => t('Waarschuwt')], ['lock', () => t('Slotje')], () => t('Alles goed. Je browser waarschuwt als hij de uitgever niet kent of het certificaat verlopen is.')),
 };
 
 const BEV_SET: KijkSet = {

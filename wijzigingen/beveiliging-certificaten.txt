@@ -1,0 +1,4 @@
+Beveiliging heeft een derde deel, Certificaten en het slotje: elf lessen over de man in het midden, een certificaat van binnen, de keten van vertrouwen, een certificaat krijgen, intrekken en DigiNotar, openbare logboeken, van SSL naar TLS, de handdruk van TLS 1.3, voorwaartse geheimhouding, certificaten buiten de browser en je eigen certificaat thuis.
+Bij elke les een proefje op het scherm, zoals een certificaat veld voor veld lezen en de handdruk bericht voor bericht op volgorde zetten.
+De begrippenlijst heeft 30 nieuwe begrippen, zoals X.509, certificaatautoriteit, Certificate Transparency, cipher suite en voorwaartse geheimhouding.
+Een nieuwe denkpuzzel bij Certificaten en het slotje.
