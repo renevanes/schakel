@@ -6,6 +6,10 @@
 
 /** Gewone woorden: gewoon Nederlands of Engels, of een samenstelling van woorden die al uitgelegd zijn. Kleine letters. */
 export const GEWOON: string[] = [
+  /* Kijken naar het heelal, vijfde kaarten (18 dec 2026). */
+  'achtergrondstraling', 'beautiful', 'beeldpunt', 'burgerwetenschap', 'comparatively', 'composed', 'cosmic', 'dense', 'doorlopend', 'emissielijnen', 'emission', 'honderdduizendsten', 'kiemen', 'kleurenspoor', 'kosmische', 'magnitudes', 'meetwaarden', 'nebula', 'neon', 'neonbuis', 'samengesteld', 'sterrenkundig', 'vatte', 'vergelijkend', 'wolkjes', 'zwart-witopnames',
+  /* Kijken naar het heelal (18 dec 2026). */
+  'aangevuld', 'aberratie', 'aberration', 'absorptielijnen', 'adaptieve', 'adaptive', 'afdekt', 'afstandsladder', 'arcseconds', 'astronomical', 'astronomische', 'beeldchips', 'beeldpunten', 'bijbuigen', 'blur', 'chromatic', 'chromatische', 'doorgang', 'energieniveaus', 'euromunt', 'geblokkeerde', 'gefotografeerd', 'grazes', 'groefjes', 'grooves', 'hexagonal', 'interferometrie', 'interferometry', 'juli', 'kleurfout', 'kunstster', 'lagrangepunt', 'lenstelescoop', 'magnify', 'markers', 'nachten', 'nights', 'nitrogen', 'nm', 'opgegaan', 'opgeslokt', 'oplossend', 'opslokt', 'optiek', 'parallax', 'passage', 'petabytes', 'photographed', 'radiële-snelheidsmethode', 'resolving', 'ruimtetelescoop', 'scheert', 'seeing', 'shots', 'southern', 'spectrograaf', 'spectrografen', 'spectrograph', 'spectrographs', 'spectroscopie', 'spectroscopy', 'stadslicht', 'stikstof', 'sunshield', 'vaagheid', 'waterdamp', 'waterstoflijn', 'zeshoekige', 'ziekenhuisbuis', 'zonnescherm', 'zuidelijke',
   /* Kijken in je lichaam (18 dec 2026). */
   'achterste', 'ademhaling', 'akoestische', 'antiphase', 'athlete', 'atoomnummer', 'atria', 'atrial', 'audicien', 'audiogram', 'audiologist', 'begrenzer', 'bladder', 'bloedvat', 'boezemfibrilleren', 'boezems', 'bovenbeen', 'buisspanning', 'caesium', 'calcium', 'cesiumjodide', 'cochleair', 'cochlear', 'contrastmiddel', 'distort', 'echokop', 'examination', 'fibrillation', 'fluctuates', 'fluctuation', 'fotoplethysmografie', 'gadolinium', 'gehoorzenuw', 'geluidsbundel', 'gradiëntspoelen', 'hartslagvariabiliteit', 'helderwitte', 'hips', 'huisarts', 'humans', 'implant', 'implantaat', 'iodide', 'kerk', 'kijkrichting', 'kijkrichtingen', 'kunstheupen', 'larmorfrequentie', 'lichtnet', 'limiter', 'msv', 'narrowing', 'netbrom', 'onderdrukt', 'onregelmatig', 'onregelmatige', 'ontwikkeld', 'organen', 'organs', 'ouderdomsslechthorendheid', 'pacemaker', 'pees', 'photoplethysmography', 'piezoelectric', 'prescription', 'projecties', 'projections', 'rechterarm', 'reconstructie', 'reconstruction', 'richtmicrofoon', 'rolstoel', 'schommeling', 'shortens', 'signaalprocessor', 'sinus', 'sinusknoop', 'sped', 'sporter', 'stress', 'superconducting', 'supergeleidend', 'suppresses', 'tegenfase', 'tegenhield', 'tendon', 'thigh', 'tijdsverschillen', 'tissues', 'tollen', 'tweedimensionale', 'two-dimensional', 'uitweg', 'variability', 'veldverloop', 'ventricles', 'vernauwing', 'versneld', 'vessel', 'vingerklem', 'voorste', 'weefsels', 'wheelchair', 'zuurstoffles',
   /* Kiezen en vergelijken (18 dec 2026). */
@@ -236,6 +240,10 @@ export const GEWOON: string[] = [
   'inpakmethoden', 'keuzehulpen', 'laptopprocessors', 'aandrijven', 'aangeroepen', 'breakable', 'cijferwiel', 'climate', 'clouddeurbel', 'deurschakelaars', 'doorschieten', 'druksensoren', 'eenrichtingsklepje', 'evenredige', 'exhaust', 'games', 'gedurende', 'geweld', 'grijpen', 'grijper', 'grip', 'gripper', 'grootheid', 'helpers', 'idly', 'ingekort', 'klimaatcomputer', 'meetbereik', 'middellijn', 'nabootsen', 'nepnetwerk', 'off', 'ongeschondenheid', 'preloads', 'producing', 'redde', 'registreren', 'restje', 'rondging', 'satellietsignalen', 'schroefgaten', 'sensing', 'sextillion', 'slapende', 'sleepte', 'slippen', 'snelheidswinst', 'spaceflight', 'stroomnetten', 'surge', 'tast', 'telefoonnetwerken', 'thuisserver', 'tijdsignaal', 'traceback', 'triljard', 'uitstroomsnelheid', 'versterk', 'vertienvoudigt', 'voorgaat', 'vooruitrekent', 'waakhond', 'waarnemen', 'weersverwachting', 'zelfontlading',
   /* Meer uitleg vóór de vragen, Hoe AI werkt (18 dec 2026). */
   'proefstapjes', 'woordvectoren', 'aangenomen', 'afwijken', 'allerlaagste', 'bederft', 'benutting', 'bestraft', 'chatbotaanbieder', 'consistently', 'dwalen', 'hired', 'improving', 'intensity', 'kortingsfactor', 'meebeslist', 'ontspoort', 'overleven', 'proefstapjes', 'punished', 'rank', 'recruitment', 'rekenbudget', 'rekenintensiteit', 'rekenslag', 'saddle', 'samenkwamen', 'schaalgetal', 'schaalregels', 'schermafdruk', 'stapmethode', 'straying', 'tussenwaarde', 'watermarks', 'watermerken', 'zadelpunten',
+  /* Meer uitleg vóór de vragen, Computer bouwen (18 dec 2026). */
+  'flashopslag', 'siliciumdioxide', 'biljoenste', 'borrowed', 'chipindustrie', 'copes', 'denderen', 'doublings', 'electronvolts', 'foutlampje', 'gentlest', 'geruisloos', 'geschoven', 'gezamenlijk', 'indirectly', 'industry', 'koolstofatomen', 'korreltjes', 'leende', 'leesacties', 'middenklasse', 'netje', 'omsluit', 'opentrekt', 'potloodlaagje', 'rekenschakelingen', 'relaiscomputer', 'reserveblokken', 'rijtjes', 'schrijfbeurten', 'spanningsloos', 'stroomkringen', 'stroomstekkers', 'stuurchip', 'switchings', 'trillionths', 'vergrendelbestand', 'verklaart', 'veroudert', 'weggewerkt', 'wisselrelais',
+  /* Meer uitleg vóór de vragen, Netwerk, apparaten, ideeën, ruimtevaart en data (18 dec 2026). */
+  'egypt', 'egypte', 'mobiel', 'nakijkers', 'bijgesneden', 'blurrier', 'cropped', 'datanetwerk', 'deelnemer', 'diezelfde', 'flights', 'foutherstellende', 'geweer', 'groepsgesprekken', 'gun', 'hartslagje', 'houdbaarheidsdatum', 'immersion', 'kleurkanalen', 'kwarten', 'max-age', 'meldingsdienst', 'onderdompelen', 'ontdaan', 'ontwikkelaarshulp', 'participant', 'pizzadoos', 'ranking', 'rarest', 'restcapaciteit', 'robin', 'sectoren', 'sectors', 'stelsels', 'stripped', 'stuwkracht-gewichtsverhouding', 'trucjes', 'tweemacht', 'uitsnede', 'verhoudingsgewijs', 'vervelender', 'verwijder', 'vloeistofkoeling', 'vluchten', 'voetbalwedstrijd', 'volgbytes', 'wagen', 'waziger', 'weermodellen', 'xxx', 'xxxx', 'zalen', 'zeldzaamste', 'zijwaarts', 'zoekmachineoptimalisatie',
 ];
 
 /**
@@ -243,6 +251,10 @@ export const GEWOON: string[] = [
  * Die leggen niets uit en hoeven dus geen begrip te zijn.
  */
 export const NAMEN: string[] = [
+  /* Kijken naar het heelal, vijfde kaarten (18 dec 2026). */
+  'Meehelpen', 'Planck',
+  /* Kijken naar het heelal (18 dec 2026). */
+  'Adaptieve', 'Adaptive', 'Didier', 'Edwin', 'Fraunhofer', 'Gaia', 'July', 'Lagrange', 'Mayor', 'Michel', 'Observatory', 'Ozon', 'Queloz', 'Rubin', 'Rubin-observatorium', 'Vera', 'Waterdamp', 'Wien', 'Wien’s', 'Δλ',
   /* Kijken in je lichaam (18 dec 2026). */
   'QRS', 'Auracast', 'Fourier-transformatie', 'Hounsfield', 'Hounsfield-eenheden', 'Implantaten', 'Implants', 'Larmor', 'Radon', 'Radon-transformatie', 'Stralingsdosis', 'Titanium',
   /* Kiezen en vergelijken (18 dec 2026). */
@@ -300,4 +312,8 @@ export const NAMEN: string[] = [
   'NorNed',
   /* Namen bij Meer uitleg, Het verhaal van de paden: een geluidsformaat, een bordmaat, foutmeldingen van Python en een afspraak voor slimme apparaten. */
   'AAC', 'ITX', 'NameError', 'SyntaxError', 'IndentationError', 'Zigbee',
+  /* Namen bij Meer uitleg, Computer bouwen. */
+  'HB',
+  /* Namen bij Meer uitleg, Netwerk, apparaten, ideeën, ruimtevaart en data. */
+  'AAAABBC', 'EVS', 'FFT', 'VoNR',
 ];

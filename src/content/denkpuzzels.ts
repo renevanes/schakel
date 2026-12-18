@@ -633,11 +633,18 @@ export const DENKPUZZELS: Record<string, Denkpuzzel> = {
   },
 
   /* ---------- Ruimtevaart ---------- */
-  'ruimtevaart/38': {
+  'ruimtevaart/38-1': {
     titel: ['Een bericht naar Mars', 'A message to Mars'],
     vraag: ['Mars staat 225 miljoen kilometer van de aarde. Een radiobericht gaat met 300.000 kilometer per seconde. Hoeveel seconden is het bericht onderweg?', 'Mars is 225 million kilometres from the Earth. A radio message travels at 300,000 kilometres per second. How many seconds is the message on its way?'],
     antwoord: 750, eenheid: ['seconden', 'seconds'],
     hints: [['Deel de afstand door de snelheid.', 'Divide the distance by the speed.'], ['225000000 gedeeld door 300000.', '225000000 divided by 300000.']],
     uitwerking: ['225000000 gedeeld door 300000 is 750 seconden, ruim 12 minuten. Een vraag en een antwoord duren samen dus 25 minuten. Daarom moet een rover op Mars veel zelf beslissen.', '225000000 divided by 300000 is 750 seconds, over 12 minutes. A question and an answer together take 25 minutes. That is why a rover on Mars has to decide a lot by itself.'],
+  },
+  'ruimtevaart/38-2': {
+    titel: ['Een schaduwtje meten', 'Measuring a shadow'],
+    vraag: ['Een ster zo groot als de zon heeft een straal van 700.000 kilometer. Een planeet gaat ervoor langs en de ster wordt 0,04 procent donkerder. De dip is (straal planeet / straal ster) in het kwadraat. Hoeveel kilometer is de straal van de planeet?', 'A star as big as the Sun has a radius of 700,000 kilometres. A planet passes in front of it and the star gets 0.04 percent darker. The dip is (radius of planet / radius of star) squared. How many kilometres is the radius of the planet?'],
+    antwoord: 14000, eenheid: ['kilometer', 'kilometres'],
+    hints: [['0,04 procent is 0,0004. Welk getal maal zichzelf is 0,0004?', '0.04 percent is 0.0004. Which number times itself is 0.0004?'], ['0,02 × 0,02 = 0,0004. De planeet is dus 0,02 keer zo breed als de ster.', '0.02 × 0.02 = 0.0004. So the planet is 0.02 times as wide as the star.']],
+    uitwerking: ['De wortel van 0,0004 is 0,02, en 0,02 × 700000 = 14000 kilometer. Dat is ruim twee keer de straal van de aarde (6.400 km): een grote rotsplaneet of een kleine gasplaneet. Of het rots of gas is, zegt het wiebelen van de ster.', 'The square root of 0.0004 is 0.02, and 0.02 × 700000 = 14000 kilometres. That is over twice the radius of the Earth (6,400 km): a large rocky planet or a small gas planet. Whether it is rock or gas is told by the wobbling of the star.'],
   },
 };

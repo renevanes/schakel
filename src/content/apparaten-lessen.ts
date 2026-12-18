@@ -21,6 +21,7 @@ import { SIGNALEN_LESSEN } from './apparaten/vakroute-signalen';
 import { ENERGIE_VAK_LESSEN } from './apparaten/vakroute-energie';
 import { LICHAAM_LESSEN } from './apparaten/kijken-in-je-lichaam';
 import { KETEN_VIDEO_LES, SLIMME_METER_LES } from './keten-lessen';
+import { MEER_OVERIG } from './meer-uitleg/overig';
 
 export const APP_CHAPTER_ID = 29;
 export const APP_CHAPTER = {
@@ -426,3 +427,6 @@ export const APP_LESSONS: PcLesson[] = [
   ...SIGNALEN_LESSEN,
   ...ENERGIE_VAK_LESSEN,
 ];
+
+/** Extra uitlegkaarten (wens Rene, 18 dec 2026: minstens vijf uitlegschermen vóór de vragen). */
+for (const l of APP_LESSONS) l.cards.push(...(MEER_OVERIG[l.slug] ?? []));

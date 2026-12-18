@@ -16,6 +16,7 @@ import { KETEN_VERSTUUR_LES } from './keten-lessen';
 import { multi } from './kijk-vragen';
 import { VEILIG_EXTRA_ONLINE, VEILIG_EXTRA_VAK } from './beveiliging/veilig-extra';
 import { THUIS_LESSONS, WEB_APP_LESSONS } from './web-en-thuis-lessen';
+import { MEER_NETWERK } from './meer-uitleg/netwerk';
 
 export const NET_CHAPTER_ID = 13;
 export const NET_CHAPTER = { key: String(NET_CHAPTER_ID), title: ['Netwerk en internet', 'Networks and the internet'] as Words, sub: ['Hoe computers met elkaar praten, van één draad tot zeekabels en datacenters', 'How computers talk to each other, from one wire to sea cables and data centres'] as Words, icon: 'wifi' };
@@ -227,3 +228,6 @@ export const VEILIG_SLUGS: string[] = [
 ];
 /** De lessen van het pad Netwerk en internet: alle andere. */
 export const NET_SLUGS: string[] = NET_LESSONS.map((l) => l.slug).filter((s) => !VEILIG_SLUGS.includes(s));
+
+/** Extra uitlegkaarten (wens Rene, 18 dec 2026: minstens vijf uitlegschermen vóór de vragen). */
+for (const l of NET_LESSONS) l.cards.push(...(MEER_NETWERK[l.slug] ?? []));

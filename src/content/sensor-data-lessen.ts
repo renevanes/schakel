@@ -6,6 +6,7 @@
 import type { PcLesson, Words } from './pc-lessen';
 import { multi } from './kijk-vragen';
 import { DATA_EXTRA_LESSONS } from './data-lessen';
+import { MEER_OVERIG } from './meer-uitleg/overig';
 
 export const SDATA_CHAPTER_ID = 34;
 /** De sleutel is die van het programmeerhoofdstuk, zodat de kijkles en de programmeerlessen één hoofdstuk zijn. */
@@ -54,3 +55,6 @@ export const SDATA_LESSONS: PcLesson[] = [
   },
   ...DATA_EXTRA_LESSONS,
 ];
+
+/** Extra uitlegkaarten (wens Rene, 18 dec 2026: minstens vijf uitlegschermen vóór de vragen). */
+for (const l of SDATA_LESSONS) l.cards.push(...(MEER_OVERIG[l.slug] ?? []));
