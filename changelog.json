@@ -1,5 +1,15 @@
 [
   {
+    "version": "0.334",
+    "date": "2026-12-18",
+    "changes": [
+      "Beveiliging heeft een vierde deel, Inloggen en toegang: dertien lessen over wie je bent en wat je mag, ingelogd blijven, codes die elke 30 seconden veranderen, rollen en rechten, het adresboek van een organisatie, Kerberos, één keer inloggen, SAML, een SAML-bewering lezen, OAuth, OpenID Connect, een webtoken ontleden en komen, wisselen en gaan.",
+      "Bij elke les een proefje op het scherm, zoals zelf een code uitrekenen, een SAML-inlog op volgorde zetten en een webtoken nakijken.",
+      "De begrippenlijst heeft 29 nieuwe begrippen, zoals authenticatie, sessie, Kerberos, SAML, OAuth, OpenID Connect, webtoken en zero trust.",
+      "Een nieuwe denkpuzzel bij Inloggen en toegang."
+    ]
+  },
+  {
     "version": "0.333",
     "date": "2026-12-18",
     "changes": [
