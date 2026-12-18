@@ -146,3 +146,5 @@
 .ta .t-magn { fill: var(--plus); } .ta .t-mags { fill: var(--min); }
 .ta .t-skin { fill: #f2c9a0; stroke: #8a5a3c; stroke-width: 1.5; }
 .ta .t-cone { fill: var(--surface); stroke: var(--ink); stroke-width: 2; }
+/* Beveiliging (lesson-art-beveiliging.ts): plaatjes van puntjes die versleuteld worden. */
+.ta .t-pix-on { fill: #c0392b; } .ta .t-pix-off { fill: var(--surface); stroke: var(--line); stroke-width: .6; }

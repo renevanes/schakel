@@ -12,6 +12,7 @@ import { VEILIG_VAKTERMEN } from './vaktermen/veilig';
 import { DATA_VAKTERMEN } from './vaktermen/data';
 import { SOFTWARE_VAKTERMEN } from './vaktermen/software';
 import { AI_VAKTERMEN } from './vaktermen/ai';
+import { GEHEIMSCHRIFT_VAKTERMEN } from './vaktermen/geheimschrift';
 
 export type VaktermText = [t: string, kid: string | null, s: string, x: string];
 export interface Vakterm { nl: VaktermText; w: { nl: string[]; en: string[] } }
@@ -341,6 +342,7 @@ export const VAKTERMEN: Record<string, Vakterm> = {
   ...DATA_VAKTERMEN,
   ...SOFTWARE_VAKTERMEN,
   ...AI_VAKTERMEN,
+  ...GEHEIMSCHRIFT_VAKTERMEN,
   /* Pc samenstellen, deel Langer mee (17 dec 2026). */
   ewaste: { nl: ['E-waste', 'elektronisch afval', 'Apparaten met stroom of een stekker die weggegooid worden: van telefoon en laptop tot koelkast.', 'Er zitten waardevolle metalen in, zoals koper en goud, en stoffen die niet in het milieu mogen komen. Daarom lever je ze in bij een inleverpunt of de milieustraat, waar ze uit elkaar gehaald en gerecycled worden.'], w: { nl: ['e-waste', 'E-waste'], en: ['e-waste', 'E-waste'] } },
 };
