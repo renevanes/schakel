@@ -474,6 +474,14 @@ export const DENKPUZZELS: Record<string, Denkpuzzel> = {
     uitwerking: ['Per pakketje blijft er 1500 − 40 = 1460 bytes over voor de foto. 146 000 ÷ 1460 = 100 pakketjes. Zonder kopjes waren het er 98 geweest: de kopjes kosten dus zo’n 3 procent.', 'Each packet leaves 1500 − 40 = 1460 bytes for the photo. 146,000 ÷ 1460 = 100 packets. Without headers it would have been 98: so the headers cost about 3 percent.'],
   },
 
+  'netwerk/13-9': {
+    titel: ['Wifi aan het eind van de tuin', 'Wifi at the end of the garden'],
+    vraag: ['Op 1 meter van de router meet je −20 dBm. Hoeveel dB zwakker is het signaal op 16 meter, als er niets tussen zit?', 'At 1 metre from the router you measure −20 dBm. How many dB weaker is the signal at 16 metres, if nothing is in between?'],
+    antwoord: 24, eenheid: ['dB', 'dB'],
+    hints: [['Hoe vaak moet je de afstand verdubbelen om van 1 naar 16 meter te komen?', 'How often do you have to double the distance to get from 1 to 16 metres?'], ['1, 2, 4, 8, 16: vier keer verdubbelen, en elke keer kost 6 dB.', '1, 2, 4, 8, 16: doubling four times, and every time costs 6 dB.']],
+    uitwerking: ['Van 1 naar 16 meter is vier keer verdubbelen: 4 × 6 = 24 dB. Je meet dan −44 dBm. Met ruis rond −90 dBm is dat nog 46 dB boven de ruis: genoeg voor het fijnste rooster, zolang er geen muur tussen zit.', 'From 1 to 16 metres is doubling four times: 4 × 6 = 24 dB. You then measure −44 dBm. With noise around −90 dBm that is still 46 dB above the noise: enough for the finest grid, as long as there is no wall in between.'],
+  },
+
   /* ---------- Hoe apparaten werken ---------- */
   'apparaten/29-1': {
     titel: ['Hoe ver is het onweer?', 'How far is the storm?'],

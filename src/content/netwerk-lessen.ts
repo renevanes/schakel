@@ -9,6 +9,7 @@ import { INT_LESSONS, WEB_LESSON } from './internet-lessen';
 import { ALT_LESSONS } from './altijd-aan-lessen';
 import { SEC_VAK_LESSONS } from './beveiliging-vak-lessen';
 import { NET_VAK_LESSONS } from './netwerk-vak-lessen';
+import { NET_DRAADLOOS_LESSONS } from './netwerk-draadloos-lessen';
 import { PRIV_LESSONS } from './privacy-lessen';
 import { VERTROUWEN_NET_LESSONS } from './vertrouwen-lessen';
 import { KETEN_VERSTUUR_LES } from './keten-lessen';
@@ -30,6 +31,7 @@ export const NET_PARTS: { title: Words; sub: Words; first: string; nr?: number }
   { title: ['Altijd aan', 'Always on'], sub: ['Dubbel bewaren, uitvallen en overnemen, verdelen en kopieën dichtbij', 'Storing twice, failing and taking over, spreading out and copies close by'], first: 'net-dubbel-bewaren' },
   { title: ['Onder de motorkap', 'Under the hood'], sub: ['Op Technisch niveau: wat een chip verraadt, sleutels afspreken en aanvallen herkennen', 'At Technical level: what a chip gives away, agreeing keys and spotting attacks'], first: 'net-vak-wat-een-chip-verraadt' },
   { title: ['Vakroute: protocollen en routering', 'Specialist route: protocols and routing'], sub: ['Op Technisch niveau: lagen, blokken adressen, de kortste weg en hoe TCP niets kwijtraakt', 'At Technical level: layers, blocks of addresses, the shortest route and how TCP loses nothing'], first: 'net-vak-pakket-in-lagen' },
+  { title: ['Vakroute: draadloos', 'Specialist route: wireless'], sub: ['Op Technisch niveau: kanalen en storing, om de beurt zenden, signaal over afstand en hoe snel het kan', 'At Technical level: channels and interference, taking turns to send, signal over distance and how fast it can go'], first: 'net-vak-kanalen-en-storing', nr: 9 },
 ];
 
 /* ---------- De gegevens van de proefjes ---------- */
@@ -194,4 +196,5 @@ export const NET_LESSONS: PcLesson[] = [
   ...ALT_LESSONS,
   ...SEC_VAK_LESSONS,
   ...NET_VAK_LESSONS,
+  ...NET_DRAADLOOS_LESSONS,
 ];

@@ -68,6 +68,15 @@ export const slotTijd = (code: string, gok: string, veilig = false): number => {
 /** Hoeveel adressen er in een blok /prefix passen; bruikbaar = zonder het eerste en het laatste adres. */
 export const adressenIn = (prefix: number, bruikbaar = false): number => 2 ** (32 - prefix) - (bruikbaar ? 2 : 0);
 
+/** Vakroute draadloos. Twee wifi-kanalen op 2,4 GHz storen elkaar niet als ze minstens 5 nummers uit elkaar liggen (25 MHz, meer dan een signaal breed is). */
+export const kanalenVrij = (a: number, b: number): boolean => Math.abs(a - b) >= 5;
+/** Het midden van een wifi-kanaal op 2,4 GHz, in megahertz. */
+export const kanaalMHz = (k: number): number => 2407 + 5 * k;
+/** Signaal in dBm op een afstand in meters, als je op 1 meter op1m meet: elke verdubbeling kost 6 dB (20 log₁₀), plus het verlies door muren. Afgerond op hele dB. */
+export const dbmOpAfstand = (op1m: number, meter: number, muur = 0): number => Math.round(op1m - 20 * Math.log10(meter) - muur);
+/** Hoeveel bits per punt het rooster aankan bij deze signaal-ruisverhouding (dB), volgens een tabel [drempel, bits] van fijn naar grof. */
+export const bitsBijSnr = (snr: number, tabel: [number, number][]): number => tabel.find(([d]) => snr >= d)?.[1] ?? 0;
+
 /** De kortste weg (Dijkstra) van één router naar alle andere, over verbindingen die twee kanten op werken. */
 export function kortsteWeg(verbindingen: [string, string, number][], van: string): Record<string, number> {
   const afstand: Record<string, number> = { [van]: 0 };

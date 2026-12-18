@@ -424,6 +424,26 @@ export const KERNPUNTEN: Record<string, Point[]> = {
     ["De ontvanger meldt steeds het nummer van de eerstvolgende byte die hij verwacht.", "The receiver keeps reporting the number of the next byte it expects."],
     ["Wat kwijtraakt stuurt de zender opnieuw, en bij drukte gaat hij langzamer.", "What gets lost the sender sends again, and when it is busy it slows down."],
   ],
+  'net-vak-kanalen-en-storing': [
+    ["Op 2,4 GHz overlappen wifi-kanalen; alleen kanalen die minstens 5 nummers uit elkaar liggen, zoals 1, 6 en 11, storen elkaar niet.", "At 2.4 GHz wifi channels overlap; only channels at least 5 numbers apart, such as 1, 6 and 11, do not interfere."],
+    ["Hetzelfde kanaal delen gaat eerlijk, maar een half overlappend kanaal is alleen ruis en geeft botsingen.", "Sharing the same channel goes fairly, but a half-overlapping channel is just noise and causes collisions."],
+    ["Op 5 en 6 GHz is veel meer ruimte, en daar kun je kanalen samenvoegen tot één breed kanaal.", "At 5 and 6 GHz there is much more room, and there you can merge channels into one wide channel."],
+  ],
+  'net-vak-om-de-beurt': [
+    ["Wifi luistert eerst, want een zender kan een botsing zelf niet horen.", "Wifi listens first, because a sender cannot hear a collision itself."],
+    ["Wie eerst klaar is met het aftellen van een willekeurig aantal tijdvakjes, mag zenden.", "Whoever first finishes counting down a random number of time slots may send."],
+    ["Elk pakketje krijgt meteen een bevestiging; blijft die uit, dan probeert de zender het opnieuw.", "Every packet gets a confirmation straight away; if it does not come, the sender tries again."],
+  ],
+  'net-vak-signaalsterkte': [
+    ["In dBm is 0 gelijk aan 1 milliwatt en is elke 10 erbij tien keer zoveel.", "In dBm, 0 equals 1 milliwatt and every 10 more is ten times as much."],
+    ["Elke keer dat de afstand verdubbelt, wordt het signaal 6 dB zwakker; muren kosten er nog meer af.", "Every time the distance doubles, the signal gets 6 dB weaker; walls take off more."],
+    ["Wat telt is hoeveel sterker het signaal is dan de ruis eronder.", "What counts is how much stronger the signal is than the noise underneath."],
+  ],
+  'net-vak-snelheid-kiezen': [
+    ["Elk punt in het rooster draagt een paar bits: 16 punten zijn 4 bits, 1024 punten 10 bits.", "Every point in the grid carries a few bits: 16 points are 4 bits, 1024 points 10 bits."],
+    ["Een fijner rooster vraagt een betere signaal-ruisverhouding, zo’n 6 dB per stap.", "A finer grid needs a better signal-to-noise ratio, about 6 dB per step."],
+    ["Verder weg kiest de verbinding vanzelf een grover rooster, en dus een lagere snelheid.", "Further away the connection automatically picks a coarser grid, and so a lower speed."],
+  ],
   'net-dubbel-bewaren': [
     ["Een datacenter bewaart alles minstens twee keer, want schijven gaan kapot.", "A data centre stores everything at least twice, because disks break."],
     ["Met een controleschijf reken je een kapotte schijf terug.", "With a check disk you work out a broken disk again."],

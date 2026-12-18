@@ -13,6 +13,7 @@ import { DATA_VAKTERMEN } from './vaktermen/data';
 import { SOFTWARE_VAKTERMEN } from './vaktermen/software';
 import { AI_VAKTERMEN } from './vaktermen/ai';
 import { GEHEIMSCHRIFT_VAKTERMEN } from './vaktermen/geheimschrift';
+import { DRAADLOOS_VAKTERMEN } from './vaktermen/draadloos';
 import { SLEUTEL_VAKTERMEN } from './vaktermen/sleutels';
 import { CERTIFICAAT_VAKTERMEN } from './vaktermen/beveiliging-certificaten';
 
@@ -345,6 +346,7 @@ export const VAKTERMEN: Record<string, Vakterm> = {
   ...SOFTWARE_VAKTERMEN,
   ...AI_VAKTERMEN,
   ...GEHEIMSCHRIFT_VAKTERMEN,
+  ...DRAADLOOS_VAKTERMEN,
   ...SLEUTEL_VAKTERMEN,
   ...CERTIFICAAT_VAKTERMEN,
   /* Pc samenstellen, deel Langer mee (17 dec 2026). */

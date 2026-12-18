@@ -12,9 +12,9 @@ import { DH_A, DH_B, DH_G, DH_KEUZES, DH_P, SLOT_CODE } from '../src/content/bev
 const verhaal = (k: string): string[] => PAD_VERHALEN.find((v) => v.pad === k)!.lessons.map((l) => l.slug);
 
 describe('Netwerk en veiligheid', () => {
-  it('heeft zesenveertig lessen met uitleg, een proefje en vragen, in het Nederlands en het Engels', () => {
-    expect(NET_LESSONS).toHaveLength(46);
-    expect(new Set(NET_LESSONS.map((l) => l.widget.w)).size).toBe(46);
+  it('heeft vijftig lessen met uitleg, een proefje en vragen, in het Nederlands en het Engels', () => {
+    expect(NET_LESSONS).toHaveLength(50);
+    expect(new Set(NET_LESSONS.map((l) => l.widget.w)).size).toBe(50);
     const src = readFileSync('src/netwerk.ts', 'utf8');
     for (const l of NET_LESSONS) {
       expect(l.slug).toMatch(/^net-[a-z0-9-]+$/);
@@ -97,5 +97,30 @@ describe('vakroute protocollen en routering', () => {
     const { adressenIn } = await import('../src/netwerk-core');
     for (const r of SUBNET_RONDES) expect(SUBNET_KEUZES).toContain(adressenIn(r.prefix, r.bruikbaar));
     for (const r of TCP_RONDES) expect(TCP_KEUZES).toContain(r.seq + r.len);
+  });
+});
+
+describe('vakroute draadloos', () => {
+  it('rekent kanalen, dBm en bits per punt goed uit', async () => {
+    const { kanalenVrij, kanaalMHz, dbmOpAfstand, bitsBijSnr } = await import('../src/netwerk-core');
+    expect([kanaalMHz(1), kanaalMHz(6), kanaalMHz(11)]).toEqual([2412, 2437, 2462]);
+    expect(kanalenVrij(1, 6)).toBe(true);
+    expect(kanalenVrij(1, 3)).toBe(false);
+    expect(dbmOpAfstand(-20, 2)).toBe(-26);
+    expect(dbmOpAfstand(-20, 16)).toBe(-44);
+    const { QAM_TABEL } = await import('../src/content/netwerk-draadloos-lessen');
+    expect(bitsBijSnr(30, QAM_TABEL)).toBe(8);
+    expect(bitsBijSnr(15, QAM_TABEL)).toBe(2);
+    expect(bitsBijSnr(3, QAM_TABEL)).toBe(0);
+  });
+  it('heeft elk goed antwoord tussen de keuzes, en beide soorten kanaalparen', async () => {
+    const { kanalenVrij, dbmOpAfstand, bitsBijSnr } = await import('../src/netwerk-core');
+    const d = await import('../src/content/netwerk-draadloos-lessen');
+    for (const r of d.DBM_RONDES) expect(d.DBM_KEUZES).toContain(dbmOpAfstand(d.DBM_OP_1M, r.m, r.muur));
+    for (const r of d.SNELHEID_RONDES) expect(d.SNELHEID_KEUZES).toContain(bitsBijSnr(r.signaal - r.ruis, d.QAM_TABEL));
+    const vrij = d.KANAAL_PAREN.map(([a, b]) => kanalenVrij(a, b));
+    expect(vrij).toContain(true);
+    expect(vrij).toContain(false);
+    expect([...d.BEURT_START].sort()).toEqual(d.BEURT_STAPPEN.map((_, i) => i));
   });
 });

@@ -1,0 +1,4 @@
+Netwerk en veiligheid heeft een nieuwe vakroute Draadloos op Technisch niveau, met vier lessen: kanalen en storing, om de beurt zenden, signaal over afstand in dBm en hoe wifi zijn snelheid kiest.
+Elke les heeft een eigen proefje, tekeningen bij elke uitlegkaart en drie kernpunten, en het deel heeft een denkpuzzel.
+De vier lessen staan ook in de route Datacenters, bij Verbonden, als vakles.
+Acht nieuwe begrippen: wifi-kanaal, DFS, CSMA/CA, SIFS en DIFS, RTS en CTS, OFDMA, dBm en MCS.

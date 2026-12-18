@@ -4,7 +4,7 @@
  */
 import { DEVICES, MESSAGES, NET_CHAPTER, NET_LESSONS, PACKETS, PACKET_START, ROUTE_PACKETS, SECRET, SECRET_SHIFT } from './content/netwerk-lessen';
 import type { Words } from './content/pc-lessen';
-import { adressenIn, kortsteWeg, downloadSec, glasMs, satMs, slotTijd, pariteit, serversNodig, uitUren, WIRE_WORD, YEAR, bitsOf, charset, fingerprint, guessSeconds, numberOf, powMod, shift } from './netwerk-core';
+import { adressenIn, bitsBijSnr, dbmOpAfstand, kanalenVrij, kortsteWeg, downloadSec, glasMs, satMs, slotTijd, pariteit, serversNodig, uitUren, WIRE_WORD, YEAR, bitsOf, charset, fingerprint, guessSeconds, numberOf, powMod, shift } from './netwerk-core';
 import { FACTORS, FACTOR_KINDS, FINGER_CHANGED, FINGER_ORIGINAL, KEY_MOD, KEY_OPEN, KEY_SECRET, KEY_TRY, AGENT_STEPS, ATTACKS, ATTACK_GOALS, BACKUPS, NAME_BOX, KNOCKS, PATCH_START, PATCH_STEPS, SITES, WIFI } from './content/beveiliging-lessen';
 import { icon } from './icons';
 import { lang, t } from './i18n';
@@ -14,6 +14,7 @@ import { BEL_STAPPEN, CEL_KEUZES, CEL_MBIT, CEL_RONDES, CLOUD_DINGEN, DC_DINGEN,
 import { DICHTBIJ_DINGEN, NEGEN_KEUZES, NEGEN_RONDES, NEGEN_UREN, PER_SERVER, RAID_RONDES, UITVAL_STAPPEN, UITVAL_START, VERDEEL_KEUZES, VERDEEL_RONDES } from './content/altijd-aan-lessen';
 import { DH_A, DH_B, DH_G, DH_KEUZES, DH_P, LOGBOEK, SLOT_CODE } from './content/beveiliging-vak-lessen';
 import { LAGEN, LAGEN_START, SUBNET_KEUZES, SUBNET_RONDES, TCP_KEUZES, TCP_RONDES, VERBINDINGEN, WEG_DOELEN, WEG_KEUZES } from './content/netwerk-vak-lessen';
+import { BEURT_START, BEURT_STAPPEN, DBM_KEUZES, DBM_OP_1M, DBM_RONDES, KANAAL_PAREN, QAM_TABEL, SNELHEID_KEUZES, SNELHEID_RONDES } from './content/netwerk-draadloos-lessen';
 import { APP_VRAGEN, BRON_TEKENS, FOTO_AANWIJZINGEN, MEELEZEN_KEUZES, MEELEZERS, ZOEK_START, ZOEK_STAPPEN } from './content/privacy-lessen';
 import { BEWIJS_CASES, PASSKEY_SITUATIES } from './content/vertrouwen-lessen';
 import { VERSTUUR_STAPPEN, VERSTUUR_START } from './content/keten-lessen';
@@ -271,6 +272,14 @@ const WIDGETS: Record<string, Widget> = {
   tcp: keuzeRondes(TCP_RONDES.length, (i) => t('Er komt een stukje binnen met volgnummer ') + num(TCP_RONDES[i].seq) + t(' en ') + num(TCP_RONDES[i].len) + t(' bytes. Welk nummer meldt de ontvanger terug?'),
     (i) => TCP_RONDES[i].seq + TCP_RONDES[i].len, TCP_KEUZES, (v) => num(v), t('Tel de lengte op bij het volgnummer: dat is de eerste byte die nog moet komen.'),
     () => t('Goed.'), t('Klaar: de bevestiging is steeds het nummer van de eerstvolgende byte die de ontvanger verwacht.')),
+  kanalen: twoWayWidget(KANAAL_PAREN.map(([a, b]) => ({ what: ['Kanaal ' + a + ' en kanaal ' + b, 'Channel ' + a + ' and channel ' + b] as Words, yes: kanalenVrij(a, b) })), ['check', () => t('Stoort niet')], ['x', () => t('Overlapt')], () => t('Alles goed. Minstens 5 nummers uit elkaar, of hetzelfde kanaal delen: nooit ertussenin.')),
+  beurt: orderWidget(BEURT_STAPPEN, BEURT_START, () => t('Goed: eerst luisteren, dan dobbelen, dan zenden, en de bevestiging gaat altijd voor.')),
+  dbm: keuzeRondes(DBM_RONDES.length, (i) => t('Op 1 meter meet je −20 dBm. Hoe sterk is het op ') + DBM_RONDES[i].m + t(' meter') + (DBM_RONDES[i].muur ? t(', achter een muur van ') + DBM_RONDES[i].muur + ' dB' : '') + '?',
+    (i) => dbmOpAfstand(DBM_OP_1M, DBM_RONDES[i].m, DBM_RONDES[i].muur), DBM_KEUZES, (v) => (v < 0 ? '−' : '') + Math.abs(v) + ' dBm', t('Elke keer twee keer zo ver kost 6 dB. Een muur trek je er ook af.'),
+    () => t('Goed.'), t('Klaar: drie keer verdubbelen kost 18 dB, en één muur soms nog meer.')),
+  snelheid: keuzeRondes(SNELHEID_RONDES.length, (i) => t('Signaal ') + '−' + Math.abs(SNELHEID_RONDES[i].signaal) + t(' dBm, ruis ') + '−' + Math.abs(SNELHEID_RONDES[i].ruis) + t(' dBm. Hoeveel bits per punt?'),
+    (i) => bitsBijSnr(SNELHEID_RONDES[i].signaal - SNELHEID_RONDES[i].ruis, QAM_TABEL), SNELHEID_KEUZES, (v) => String(v), t('Trek de ruis van het signaal af en zoek de hoogste drempel die je haalt.'),
+    (i) => t('Goed: ') + (SNELHEID_RONDES[i].signaal - SNELHEID_RONDES[i].ruis) + t(' dB boven de ruis.'), t('Klaar: hoe verder boven de ruis, hoe meer bits per punt.')),
   nep: twoWayWidget(MESSAGES.map((m) => ({ what: m.what, yes: !m.fake })), ['check', () => t('Vertrouw ik')], ['x', () => t('Nep')], () => t('Alles goed. Bij twijfel: niet klikken.')),
   zoeken: orderWidget(ZOEK_STAPPEN, ZOEK_START, () => t('Goed: het lezen gebeurde al lang voordat jij zocht.')),
   bron: twoWayWidget(BRON_TEKENS, ['check', () => t('Goed teken')], ['x', () => t('Let op')], () => t('Alles goed. Bij twijfel: eerst nakijken, dan pas delen.')),
