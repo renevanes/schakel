@@ -81,3 +81,30 @@ export function cbc(bs: number[], iv = 5): number[] {
   let vorige = iv;
   return bs.map((b) => (vorige = E(b ^ vorige)));
 }
+
+/* ---------- Vingerafdrukken en sleutelparen ---------- */
+/** De kans dat in een groep van k mensen twee op dezelfde dag jarig zijn (365 dagen). */
+export function verjaardagKans(k: number, dagen = 365): number {
+  let anders = 1;
+  for (let i = 0; i < k; i++) anders *= (dagen - i) / dagen;
+  return 1 - anders;
+}
+/** Machtsverheffen met resten, met kwadrateren en vermenigvuldigen. */
+export function machtMod(grondtal: number, macht: number, n: number): number {
+  let uit = 1n, g = BigInt(grondtal) % BigInt(n), m = BigInt(macht);
+  const N = BigInt(n);
+  while (m > 0n) { if (m & 1n) uit = (uit * g) % N; g = (g * g) % N; m >>= 1n; }
+  return Number(uit);
+}
+/** Het omgekeerde van e modulo phi: het getal d met e × d = 1 modulo phi. */
+export function omgekeerde(e: number, phi: number): number {
+  for (let d = 1; d < phi; d++) if ((e * d) % phi === 1) return d;
+  return -1;
+}
+/** Een klein stempel met een sleutel, gemaakt zoals HMAC: twee lagen vingerafdruk met de sleutel erin. */
+function fnv(tekst: string): number {
+  let h = 0x811c9dc5;
+  for (const b of new TextEncoder().encode(tekst)) { h ^= b; h = Math.imul(h, 0x01000193) >>> 0; }
+  return h;
+}
+export const stempel = (sleutel: string, bericht: string): string => fnv(sleutel + 'buiten' + fnv(sleutel + 'binnen' + bericht).toString(16)).toString(16).toUpperCase().padStart(8, '0');

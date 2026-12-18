@@ -552,6 +552,13 @@ export const DENKPUZZELS: Record<string, Denkpuzzel> = {
     hints: [['30 decibel is drie stappen van 10.', '30 decibels is three steps of 10.'], ['Elke stap is keer 10.', 'Every step is times 10.']],
     uitwerking: ['Drie stappen van keer 10: 10 × 10 × 10 = 1000 keer zoveel vermogen. Daarom rekenen technici in decibel: optellen is veel makkelijker dan grote getallen vermenigvuldigen.', 'Three steps of times 10: 10 × 10 × 10 = 1000 times as much power. That is why engineers calculate in decibels: adding is much easier than multiplying big numbers.'],
   },
+  'beveiliging/35-2': {
+    titel: ['Een klein sleutelpaar', 'A small key pair'],
+    vraag: ['Je maakt een RSA-sleutelpaar met de priemgetallen 3 en 11. Je vermenigvuldigt (3 − 1) en (11 − 1), en kiest de openbare macht 3. Welk getal d onder de 20 geeft 3 × d een rest 1 na delen door die uitkomst?', 'You make an RSA key pair with the primes 3 and 11. You multiply (3 − 1) and (11 − 1), and choose the public power 3. Which number d below 20 makes 3 × d leave a remainder of 1 after dividing by that result?'],
+    antwoord: 7,
+    hints: [['(3 − 1) × (11 − 1) = 20.', '(3 − 1) × (11 − 1) = 20.'], ['Zoek een veelvoud van 3 dat net 1 meer is dan 20.', 'Look for a multiple of 3 that is just 1 more than 20.']],
+    uitwerking: ['3 × 7 = 21, en 21 gedeeld door 20 is 1 rest 1. De openbare sleutel is dus (33, 3) en de geheime (33, 7). Bij echte RSA zijn de priemgetallen honderden cijfers lang, zodat niemand 20 kan uitrekenen zonder ze te kennen.', '3 × 7 = 21, and 21 divided by 20 is 1 remainder 1. So the public key is (33, 3) and the secret one (33, 7). In real RSA the primes are hundreds of digits long, so nobody can work out 20 without knowing them.'],
+  },
   'beveiliging/35-1': {
     titel: ['Alle sleutelwoorden proberen', 'Trying every key word'],
     vraag: ['Een bericht is versleuteld met een sleutelwoord van drie letters. Elke letter kan een van de 26 letters van het alfabet zijn. Hoeveel sleutelwoorden moet een kraker hooguit proberen?', 'A message was encrypted with a key word of three letters. Each letter can be any of the 26 letters of the alphabet. How many key words does a cracker have to try at most?'],
