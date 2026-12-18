@@ -6,6 +6,8 @@
 
 /** Gewone woorden: gewoon Nederlands of Engels, of een samenstelling van woorden die al uitgelegd zijn. Kleine letters. */
 export const GEWOON: string[] = [
+  /* Pc instellen en storingen */
+  'afstandsbusje', 'bearing', 'bent', 'beschermlaagje', 'bolle', 'bon', 'buitengesloten', 'burnt', 'buzzing', 'curve', 'draadbrugje', 'flashgeheugenchip', 'geblazen', 'geheugenlampje', 'geheugenregelaar', 'geplande', 'herinstallatie', 'herstelomgeving', 'herstelpunt', 'herstelpunten', 'hinderlijk', 'kieren', 'loshaalt', 'merkvideokaart', 'occupying', 'opruimprogramma’s', 'opspringen', 'opstartstukje', 'opstarttijd', 'overclock', 'overklok', 'partitie', 'ratelend', 'scheduled', 'schoonblaast', 'sleutelen', 'smells', 'spoeltjes', 'terugschakelen', 'throttle', 'tinkering', 'uitging', 'verouderen', 'verstandigst', 'voedingstester', 'wisest', 'zittende',
   /* Microcontroller van binnen */
   'analysator', 'analyser', 'bewaakte', 'const', 'fault', 'fluiten', 'garbage', 'geslaagde', 'gestart', 'guarded', 'hoofdchip', 'hoofdklok', 'middenstuk', 'pinvakjes', 'rondraait', 'schrijfactie', 'schrijfopdracht', 'standaardstukje', 'stopplek', 'stopplekken', 'successful', 'terugkeer', 'veroorzaakte', 'versnipperd', 'volatile', 'voordoet', 'vuilnisophaler', 'wachtlus', 'wisvakje',
   /* AI in de praktijk bouwen (17-11) */
@@ -265,6 +267,8 @@ export const GEWOON: string[] = [
  * Die leggen niets uit en hoeven dus geen begrip te zijn.
  */
 export const NAMEN: string[] = [
+  /* Pc instellen en storingen */
+  'Kastventilatoren', 'Manager',
   /* Programmeerbare chips (18-5) */
   'Amaranth', 'Chisel',
   /* Analoge elektronica (18-4) */

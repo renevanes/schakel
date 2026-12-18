@@ -70,7 +70,7 @@ export const PATHS: PathDef[] = [
   },
   {
     key: 'samenstellen', title: t('Pc samenstellen'), sub: t('Zelf een echte pc in elkaar zetten, stap voor stap'), icon: 'tools',
-    chapters: [PV.samenstellen, PCB_CHAPTER_ID], planned: [],
+    chapters: [PV.samenstellen, PCB_CHAPTER_ID], extraParts: ['11-5'], planned: [],
     needs: t('Alles kan eerst op het scherm. Om echt te bouwen heb je de onderdelen van een pc nodig, een kruiskopschroevendraaier en de handleiding van je moederbord.'),
     learn: t('Hoe je veilig een processor, geheugen, SSD en voeding in een kast zet, de eerste keer opstart en het besturingssysteem installeert.'), after: [],
   },

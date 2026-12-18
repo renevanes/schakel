@@ -17,6 +17,7 @@ import { APPARATEN_ART } from './lesson-art-apparaten';
 import { BEVEILIGING_ART } from './lesson-art-beveiliging';
 import { WEB_ART } from './lesson-art-web';
 import { KIEZEN_ART } from './lesson-art-kiezen';
+import { STORING_ART } from './lesson-art-storing';
 import { LICHAAM_ART } from './lesson-art-lichaam';
 import { HEELAL_ART } from './lesson-art-heelal';
 import { MAAK_UITLEG_ART } from './lesson-art-maken-uitleg';
@@ -1266,6 +1267,7 @@ const CARDS: Record<string, Art[]> = { ...DIEP, ...NET, ...SEC, ...INT, ...ALT, 
 /* Deep dive Hoe AI werkt (18 dec 2026): op een eigen regel, zodat nieuwe hoofdstukken elkaar niet in de weg zitten. */
 Object.assign(CARDS, AI_DIEP_ART);
 Object.assign(CARDS, KIEZEN_ART);
+Object.assign(CARDS, STORING_ART);
 Object.assign(CARDS, LICHAAM_ART);
 Object.assign(CARDS, HEELAL_ART);
 Object.assign(CARDS, MAAK_UITLEG_ART);

@@ -109,4 +109,8 @@ export const UI_VERDIEPING: Record<string, string> = {
   "Klaar: de klok gedeeld door het eindgetal.": "Done: the clock divided by the end number.",
   "Alles goed. Een onderbreking is kort, en een gedeeld getal vraagt om voorzichtigheid.": "All correct. An interrupt is short, and a shared number calls for care.",
   "Goed: eerst een goede spanning, dan het beginadres, de opstartcode en pas dan jouw programma.": "Right: first a good voltage, then the start address, the start-up code and only then your program.",
+  "Alles goed. Haal stuurprogramma’s bij de maker, en zet bij problemen de vorige terug.": "All correct. Get device drivers from the maker, and put the previous one back if there are problems.",
+  "Goed: eerst het simpele, dan de lampjes, dan zo weinig mogelijk en één voor één terug.": "Right: first the simple things, then the lights, then as little as possible and back one by one.",
+  "Kijk welk onderdeel de rest ophoudt.": "See which part is holding up the rest.",
+  "Klaar: eerst meten, dan het onderdeel aanpakken dat de rest ophoudt.": "Done: measure first, then tackle the part that holds up the rest.",
 };

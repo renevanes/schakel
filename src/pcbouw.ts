@@ -10,11 +10,13 @@ import { lang, t } from './i18n';
 import { renderKijkLesson, type KijkSet, type Widget } from './pc';
 import { keuzeRondes, matchWidget, orderWidget, twoWayWidget } from './kijk-widgets';
 import { GEBRUIK_ONDERDELEN, GEBRUIK_RIJEN, KERN_KEUZES, KERN_RONDES, RUIMTE_KEUZES, RUIMTE_RONDES, SPEC_RIJEN, VOEDING_MATEN, VOEDING_RONDES, kernMinuten, ruimteGb, voedingMaat } from './content/kiezen-lessen';
+import { STORING_WIDGETS } from './pcb-storing';
 import './pcbouw.css';
 
 const w = (x: Words): string => x[lang === 'en' ? 1 : 0];
 
 const WIDGETS: Record<string, Widget> = {
+  ...STORING_WIDGETS,
   veilig: {
     html: () => '<ul class="pcb-sort" data-sort></ul><div class="row"><button type="button" class="btn primary" data-check>' + icon('check') + t('Kijk na') + '</button></div><p data-say role="status"></p>',
     mount: (root, done) => {
