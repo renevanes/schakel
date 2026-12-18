@@ -19,6 +19,7 @@ import { WEB_ART } from './lesson-art-web';
 import { KIEZEN_ART } from './lesson-art-kiezen';
 import { LICHAAM_ART } from './lesson-art-lichaam';
 import { HEELAL_ART } from './lesson-art-heelal';
+import { MAAK_UITLEG_ART } from './lesson-art-maken-uitleg';
 import { RUIMTEVAART_ART } from './lesson-art-ruimtevaart';
 import { IDEEEN_ART } from './lesson-art-ideeen';
 import { SOFTWARE_ART } from './lesson-art-software';
@@ -1262,6 +1263,7 @@ Object.assign(CARDS, AI_DIEP_ART);
 Object.assign(CARDS, KIEZEN_ART);
 Object.assign(CARDS, LICHAAM_ART);
 Object.assign(CARDS, HEELAL_ART);
+Object.assign(CARDS, MAAK_UITLEG_ART);
 /* Tekeningen bij de extra uitlegkaarten komen achter de tekeningen die de les al had. */
 for (const [slug, extra] of [...Object.entries(AI_VERDIEPING_ART), ...Object.entries(NIVEAU_ART), ...Object.entries(MEER_ART)]) CARDS[slug] = [...(CARDS[slug] ?? []), ...extra];
 export function lessonArt(slug: string, n: number): string {

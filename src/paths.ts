@@ -11,7 +11,7 @@ import { SENSOR_CHAPTERS, SENSOR_LESSONS } from './content/sensor-lessen';
 import { PICO_CHAPTERS, PICO_LESSONS } from './content/pico-lessen';
 import { ESP32_CHAPTERS, ESP32_LESSONS } from './content/esp32-lessen';
 import type { PcLesson, Words } from './content/pc-lessen';
-import { AI_CHAPTER_ID, AI_FIRST, AI_TECH_CHAPTER_ID, APP_CHAPTER_ID, BEV_CHAPTER_ID, VEILIG_CHAPTER_ID, DIEP_CHAPTER_ID, GESCHIEDENIS_CHAPTER_ID, IDEEEN_CHAPTER_ID, KIJK_DATA, NET_CHAPTER_ID, PAD_VERHAAL_IDS as PV, PCB_CHAPTER_ID, PC_CHAPTER_ID, REKEN_CHAPTER_ID, RUIMTE_CHAPTER_ID, SOFTWARE_CHAPTER_ID, SOFT_CHAPTER_ID, AIP_CHAPTER_ID, SDATA_CHAPTER_ID, TOEKOMST_CHAPTER_ID, VAK_CHAPTER_ID, VERHAAL_CHAPTER_ID } from './content/kijk-index.gen';
+import { MAAK_CHAPTER_ID, AI_CHAPTER_ID, AI_FIRST, AI_TECH_CHAPTER_ID, APP_CHAPTER_ID, BEV_CHAPTER_ID, VEILIG_CHAPTER_ID, DIEP_CHAPTER_ID, GESCHIEDENIS_CHAPTER_ID, IDEEEN_CHAPTER_ID, KIJK_DATA, NET_CHAPTER_ID, PAD_VERHAAL_IDS as PV, PCB_CHAPTER_ID, PC_CHAPTER_ID, REKEN_CHAPTER_ID, RUIMTE_CHAPTER_ID, SOFTWARE_CHAPTER_ID, SOFT_CHAPTER_ID, AIP_CHAPTER_ID, SDATA_CHAPTER_ID, TOEKOMST_CHAPTER_ID, VAK_CHAPTER_ID, VERHAAL_CHAPTER_ID } from './content/kijk-index.gen';
 import { KIJK_LOAD } from './content/kijk-index';
 import { lang, t } from './i18n';
 import { lessonHref, readLessonAddress } from './lesson-links';
@@ -56,7 +56,7 @@ export const PATHS: PathDef[] = [
   },
   {
     key: 'maken', title: t('Zelf apparaten maken'), sub: t('Programmeer een bordje, een robotauto en slimme apparaten voor in huis'), icon: 'board',
-    chapters: [PV.programmeren, PV.robots, PV.sensoren, SDATA_CHAPTER_ID, PV.pico, PV.esp32, SOFT_CHAPTER_ID, AIP_CHAPTER_ID], extra: [SOFT_CHAPTER_ID, AIP_CHAPTER_ID],
+    chapters: [PV.programmeren, MAAK_CHAPTER_ID, PV.robots, PV.sensoren, SDATA_CHAPTER_ID, PV.pico, PV.esp32, SOFT_CHAPTER_ID, AIP_CHAPTER_ID], extra: [SOFT_CHAPTER_ID, AIP_CHAPTER_ID],
     extraParts: ['pico', 'pico-meten', 'esp32', 'esp32-huis'], planned: [], code: true,
     parts: [['mb', 1], ['cutebot', 1], ['clips', 1], ['vocht', 1], ['fan', 1], ['mosfet', 1], ['servo', 1], ['pomp', 1], ['zoemer', 1], ['reed', 1], ['bat4', 1]],
     needs: t('Een micro:bit van ongeveer 20 euro, en per hoofdstuk wat erbij komt: een robotauto, een paar sensoren en schakelmodules, en bij Verdieping een Raspberry Pi Pico of twee ESP32-bordjes. Alles kun je eerst op het scherm proberen.'),
@@ -114,7 +114,8 @@ export function pathItems(c: Content, p: PathDef): PathItem[] {
     const { lessons } = codeSet('maken');
     return MAKEN_DELEN.flatMap((d) => {
       const head = { key: d.key, title: w(d.title), sub: w(d.sub), icon: p.icon };
-      const kijk = KIJK.filter((k) => d.kijk?.includes(k.id)).flatMap(kijkItems).map((it) => d.code ? { ...it, chapter: head } : it);
+      const uitleg = (d.uitleg ?? []).flatMap((slug) => KIJK.filter((k) => k.id === MAAK_CHAPTER_ID).flatMap(kijkItems).filter((it) => it.slug === slug)).map((it) => ({ ...it, chapter: head }));
+      const kijk = [...KIJK.filter((k) => d.kijk?.includes(k.id)).flatMap(kijkItems).map((it) => d.code ? { ...it, chapter: head } : it), ...uitleg];
       const code = lessons.filter((l) => l.chapter === d.key).map((l): PathItem => ({ slug: l.slug, title: w(l.title), goal: w(l.goal), href: '#code-' + l.slug, chapter: head }));
       return [...kijk, ...code];
     });
@@ -222,21 +223,22 @@ export function codeSet(key: string): { lessons: CodeLessonDef[]; chapters: Code
  * zodat elk hoofdstuk 3 tot 8 lessen heeft. Pico en ESP32 staan bij Verdieping (extraParts). De lessen zelf blijven in hun eigen bestand.
  * Oude adressen (#pad-robots/afstand) gaan via OUDE_HOOFDSTUKKEN naar het nieuwe hoofdstuk.
  */
-export interface MaakDeel { key: string; title: Words; sub: Words; kijk?: number[]; code?: [string, string][] }
+/** uitleg: kijklessen uit het hoofdstuk Hoe het werkt (MAAK_CHAPTER_ID) die vooraan in dit hoofdstuk staan. */
+export interface MaakDeel { key: string; title: Words; sub: Words; kijk?: number[]; uitleg?: string[]; code?: [string, string][] }
 export const MAKEN_DELEN: MaakDeel[] = [
   { key: String(PV.programmeren), title: ['Wat een programma doet', 'What a program does'], sub: ['Van ponskaart tot blokken: wat een programma is en wat een bordje kan', 'From punch card to blocks: what a program is and what a board can do'], kijk: [PV.programmeren] },
-  { key: 'bordje', title: ['Je bordje en lichtjes', 'Your board and lights'], sub: ['Je eerste programma, tekst laten lopen en plaatjes laten bewegen', 'Your first program, scrolling text and moving pictures'], code: [['programmeren', 'kennen'], ['programmeren', 'lichtjes']] },
-  { key: 'knoppen', title: ['Knoppen en herhalen', 'Buttons and repeating'], sub: ['Het bordje laten reageren op jou, onthouden in een variabele en herhalen', 'Make the board respond to you, remember in a variable and repeat'], code: [['programmeren', 'knoppen'], ['programmeren', 'herhalen']] },
-  { key: 'sensoren', title: ['Meten en spelen', 'Measuring and playing'], sub: ['Warmte en licht meten, en alles samen in een spel', 'Measure warmth and light, and everything together in a game'], code: [['programmeren', 'sensoren'], ['programmeren', 'spelletjes']] },
+  { key: 'bordje', title: ['Je bordje en lichtjes', 'Your board and lights'], sub: ['Je eerste programma, tekst laten lopen en plaatjes laten bewegen', 'Your first program, scrolling text and moving pictures'], uitleg: ['maak-wat-er-op-je-bordje-zit', 'maak-25-lampjes-met-10-draden'], code: [['programmeren', 'kennen'], ['programmeren', 'lichtjes']] },
+  { key: 'knoppen', title: ['Knoppen en herhalen', 'Buttons and repeating'], sub: ['Het bordje laten reageren op jou, onthouden in een variabele en herhalen', 'Make the board respond to you, remember in a variable and repeat'], uitleg: ['maak-wat-een-knop-van-binnen-doet', 'maak-steeds-opnieuw-kijken'], code: [['programmeren', 'knoppen'], ['programmeren', 'herhalen']] },
+  { key: 'sensoren', title: ['Meten en spelen', 'Measuring and playing'], sub: ['Warmte en licht meten, en alles samen in een spel', 'Measure warmth and light, and everything together in a game'], uitleg: ['maak-van-spanning-naar-getal', 'maak-een-lampje-dat-licht-meet'], code: [['programmeren', 'sensoren'], ['programmeren', 'spelletjes']] },
   { key: 'rijden', title: ['Een robotauto laten rijden', 'Making a robot car drive'], sub: ['Wat een robot is, rechtdoor rijden en bochten maken', 'What a robot is, driving straight and making turns'], kijk: [PV.robots], code: [['robots', 'rijden'], ['robots', 'bochten']] },
-  { key: 'zien', title: ['De robot ziet en beslist', 'The robot sees and decides'], sub: ['Afstand meten, een lijn volgen, zelf de weg kiezen en een bezorgrobot', 'Measuring distance, following a line, choosing the way and a delivery robot'], code: [['robots', 'afstand'], ['robots', 'lijn'], ['robots', 'beslissen'], ['robots', 'eindproject']] },
+  { key: 'zien', title: ['De robot ziet en beslist', 'The robot sees and decides'], sub: ['Afstand meten, een lijn volgen, zelf de weg kiezen en een bezorgrobot', 'Measuring distance, following a line, choosing the way and a delivery robot'], uitleg: ['maak-afstand-meten-met-geluid', 'maak-hoe-een-robot-een-lijn-ziet'], code: [['robots', 'afstand'], ['robots', 'lijn'], ['robots', 'beslissen'], ['robots', 'eindproject']] },
   { key: 'meten', title: ['Meten en zelf regelen', 'Measuring and controlling'], sub: ['Hoe een apparaat meet, en een vochtmeter en weerstation', 'How a device measures, and a moisture meter and weather station'], kijk: [PV.sensoren], code: [['sensoren', 'meten']] },
   { key: 'data', title: ['Metingen bewaren en lezen', 'Keeping and reading measurements'], sub: ['Een tijd lang meten, er een grafiek van maken en die goed lezen', 'Measure for a while, make a graph of it and read it well'], kijk: [SDATA_CHAPTER_ID], code: [['sensoren', 'data']] },
-  { key: 'schakelen', title: ['Schakelen, plant en alarm', 'Switching, plant and alarm'], sub: ['Een ventilator en slagboom, een plant die zichzelf water geeft en een codeslot', 'A fan and barrier, a plant that waters itself and a code lock'], code: [['sensoren', 'schakelen'], ['sensoren', 'plant'], ['sensoren', 'alarm']] },
+  { key: 'schakelen', title: ['Schakelen, plant en alarm', 'Switching, plant and alarm'], sub: ['Een ventilator en slagboom, een plant die zichzelf water geeft en een codeslot', 'A fan and barrier, a plant that waters itself and a code lock'], uitleg: ['maak-waarom-een-motor-een-schakelaar-nodig-heeft', 'maak-een-servo-draait-tot-een-hoek'], code: [['sensoren', 'schakelen'], ['sensoren', 'plant'], ['sensoren', 'alarm']] },
   { key: 'pico', title: ['Een Pico op het prikbord', 'A Pico on the breadboard'], sub: ['Een computer op één chip, met Python lampjes aansturen', 'A computer on one chip, controlling lights with Python'], kijk: [PV.pico], code: [['pico', 'kennen']] },
-  { key: 'pico-meten', title: ['Pico: knoppen en licht', 'Pico: buttons and light'], sub: ['Knoppen lezen, tellen en een nachtlampje dat zelf aangaat', 'Reading buttons, counting and a night light that switches on by itself'], code: [['pico', 'knoppen'], ['pico', 'meten']] },
+  { key: 'pico-meten', title: ['Pico: knoppen en licht', 'Pico: buttons and light'], sub: ['Knoppen lezen, tellen en een nachtlampje dat zelf aangaat', 'Reading buttons, counting and a night light that switches on by itself'], uitleg: ['maak-stapjes-in-een-meting'], code: [['pico', 'knoppen'], ['pico', 'meten']] },
   { key: 'esp32', title: ['Een bordje op je wifi', 'A board on your wifi'], sub: ['Wat een ESP32 kan, een schakelaar en een bericht zonder draad', 'What an ESP32 can do, a switch and a message without a wire'], kijk: [PV.esp32], code: [['esp32', 'kennen']] },
-  { key: 'esp32-huis', title: ['Je huis echt slim', 'Your home really smart'], sub: ['Zuinig meten en een slim huis dat je met je telefoon bedient, zonder cloud', 'Measuring on little power and a smart home you control with your phone, without a cloud'], code: [['esp32', 'meten'], ['esp32', 'slimhuis']] },
+  { key: 'esp32-huis', title: ['Je huis echt slim', 'Your home really smart'], sub: ['Zuinig meten en een slim huis dat je met je telefoon bedient, zonder cloud', 'Measuring on little power and a smart home you control with your phone, without a cloud'], uitleg: ['maak-een-webpagina-op-je-bordje'], code: [['esp32', 'meten'], ['esp32', 'slimhuis']] },
   { key: String(SOFT_CHAPTER_ID), title: ['', ''], sub: ['', ''], kijk: [SOFT_CHAPTER_ID] },
   { key: String(AIP_CHAPTER_ID), title: ['', ''], sub: ['', ''], kijk: [AIP_CHAPTER_ID] },
 ];

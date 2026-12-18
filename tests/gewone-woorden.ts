@@ -6,6 +6,8 @@
 
 /** Gewone woorden: gewoon Nederlands of Engels, of een samenstelling van woorden die al uitgelegd zijn. Kleine letters. */
 export const GEWOON: string[] = [
+  /* Zelf apparaten maken, uitleglessen (18 dec 2026). */
+  'aan-uitpulsen', 'aanraakknop', 'afhandelroutine', 'asfalt', 'asphalt', 'benadert', 'blikveld', 'certified', 'clearance', 'died', 'downward', 'draaistroom', 'flikkerfusiefrequentie', 'fotostroom', 'fototransistor', 'fusion', 'gecertificeerde', 'geometric', 'geraakte', 'grasmaaier', 'housing', 'ijk', 'infraroodled', 'ingevlochten', 'inversely', 'jittering', 'karren', 'kegel', 'kg', 'lasersensoren', 'lichtstroom', 'lidar', 'luchtwegen', 'luckily', 'mV', 'magneetband', 'matt', 'milli-g', 'minnen', 'multiplexen', 'naastgelegen', 'nanoamps', 'nanoampère', 'netspanning', 'omgevingslicht', 'omwisselen', 'opamp', 'opgeschaald', 'oppakt', 'opstartstroom', 'photocurrent', 'phototransistor', 'picofarads', 'ps', 'randconnector', 'rechtlijnig', 'referentiepin', 'routine', 'saturate', 'schakelmodules', 'servovoeding', 'sleept', 'slingert', 'sperrichting', 'spooktoets', 'startpuls', 'stratenplan', 'terugslagdiode', 'thuisprotocol', 'tijdmeting', 'tijdvak', 'toegangspuntstand', 'tunen', 'uitbreidingsbord', 'uitgedoofd', 'uitgestorven', 'uitrolafstand', 'verzadigen', 'volts', 'waarboven', 'wegtrekken', 'werkcyclus', 'µs',
   /* Kijken naar het heelal, vijfde kaarten (18 dec 2026). */
   'achtergrondstraling', 'beautiful', 'beeldpunt', 'burgerwetenschap', 'comparatively', 'composed', 'cosmic', 'dense', 'doorlopend', 'emissielijnen', 'emission', 'honderdduizendsten', 'kiemen', 'kleurenspoor', 'kosmische', 'magnitudes', 'meetwaarden', 'nebula', 'neon', 'neonbuis', 'samengesteld', 'sterrenkundig', 'vatte', 'vergelijkend', 'wolkjes', 'zwart-witopnames',
   /* Kijken naar het heelal (18 dec 2026). */
@@ -253,6 +255,8 @@ export const GEWOON: string[] = [
  * Die leggen niets uit en hoeven dus geen begrip te zijn.
  */
 export const NAMEN: string[] = [
+  /* Zelf apparaten maken, uitleglessen (18 dec 2026). */
+  'Lijnvolgende', 'Remafstand',
   /* Kijken naar het heelal, vijfde kaarten (18 dec 2026). */
   'Meehelpen', 'Planck',
   /* Kijken naar het heelal (18 dec 2026). */

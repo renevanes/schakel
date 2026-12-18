@@ -23,6 +23,7 @@ import { AIP_CHAPTER, AIP_CHAPTER_ID } from '../src/content/ai-programmeren-less
 import { SDATA_CHAPTER, SDATA_CHAPTER_ID } from '../src/content/sensor-data-lessen';
 import { BEV_CHAPTER, BEV_CHAPTER_ID, BEV_PARTS } from '../src/content/beveiliging/pad';
 import { RUIMTE_CHAPTER, RUIMTE_CHAPTER_ID, RUIMTE_PARTS } from '../src/content/ruimtevaart-lessen';
+import { MAAK_CHAPTER, MAAK_CHAPTER_ID } from '../src/content/maken-uitleg-lessen';
 import { PAD_VERHALEN, PAD_VERHAAL_IDS, padVerhaalChapter } from '../src/content/pad-verhaal';
 import type { PcLesson } from '../src/content/pc-lessen';
 import { notInReview } from '../src/herhalen-core';
@@ -38,7 +39,7 @@ const SOURCES: Src[] = [
   ['software', SOFTWARE_CHAPTER_ID, SOFTWARE_CHAPTER], ['pcb', PCB_CHAPTER_ID, PCB_CHAPTER, PCB_PARTS], ['net', NET_CHAPTER_ID, NET_CHAPTER, NET_PARTS, NET_SLUGS], ['net', VEILIG_CHAPTER_ID, VEILIG_CHAPTER, VEILIG_PARTS, VEILIG_SLUGS],
   ['app', APP_CHAPTER_ID, APP_CHAPTER, APP_PARTS], ['reken', REKEN_CHAPTER_ID, REKEN_CHAPTER], ['verhaal', VERHAAL_CHAPTER_ID, VERHAAL_CHAPTER],
   ['diep', DIEP_CHAPTER_ID, DIEP_CHAPTER], ['vak', VAK_CHAPTER_ID, VAK_CHAPTER, VAK_PARTS], ['geschiedenis', GESCHIEDENIS_CHAPTER_ID, GESCHIEDENIS_CHAPTER, GESCHIEDENIS_PARTS],
-  ['toekomst', TOEKOMST_CHAPTER_ID, TOEKOMST_CHAPTER], ['ideeen', IDEEEN_CHAPTER_ID, IDEEEN_CHAPTER, IDEEEN_PARTS], ['soft', SOFT_CHAPTER_ID, SOFT_CHAPTER], ['aip', AIP_CHAPTER_ID, AIP_CHAPTER], ['sdata', SDATA_CHAPTER_ID, SDATA_CHAPTER], ['bev', BEV_CHAPTER_ID, BEV_CHAPTER, BEV_PARTS], ['ruimte', RUIMTE_CHAPTER_ID, RUIMTE_CHAPTER, RUIMTE_PARTS],
+  ['toekomst', TOEKOMST_CHAPTER_ID, TOEKOMST_CHAPTER], ['ideeen', IDEEEN_CHAPTER_ID, IDEEEN_CHAPTER, IDEEEN_PARTS], ['soft', SOFT_CHAPTER_ID, SOFT_CHAPTER], ['aip', AIP_CHAPTER_ID, AIP_CHAPTER], ['sdata', SDATA_CHAPTER_ID, SDATA_CHAPTER], ['bev', BEV_CHAPTER_ID, BEV_CHAPTER, BEV_PARTS], ['ruimte', RUIMTE_CHAPTER_ID, RUIMTE_CHAPTER, RUIMTE_PARTS], ['maak', MAAK_CHAPTER_ID, MAAK_CHAPTER],
   ...PAD_VERHALEN.map((v): Src => ['verhalen', v.id, padVerhaalChapter(v), undefined, v.lessons.map((l) => l.slug)]),
 ];
 const HEAVY = new Set(['cards', 'quiz', 'make', 'widget', 'learn']);
@@ -47,8 +48,8 @@ const light = (l: PcLesson) => {
   return { ...Object.fromEntries(Object.entries(l).filter(([k]) => !HEAVY.has(k))), n: [l.cards.length, l.quiz.length, l.make ? l.make.steps.length : -1], ...(skip.length ? { noReview: skip } : {}) };
 };
 
-/** Per kijkles de begrippen in de gewone tekst, Met vakwoorden en Technisch, in het Nederlands en het Engels. */
-async function buildTerms(): Promise<string> {
+/** Per kijkles de begrippen in de gewone tekst, Met vakwoorden en Technisch, in het Nederlands en het Engels; verdeeld over kijk-begrippen-<n>.gen.ts. */
+async function buildTerms(): Promise<Record<string, string>> {
   const out: Record<string, string[]> = {};
   for (const mod of Object.keys(KIJK_LOAD)) for (const l of await KIJK_LOAD[mod]()) {
     out[l.slug] = (['nl', 'en'] as const).flatMap((lang) => {
@@ -56,9 +57,19 @@ async function buildTerms(): Promise<string> {
       return (['main', 'bouwer', 'maker'] as const).map((k) => [...findTerms(t[k].join('\n'), g, lang)].sort().join(' '));
     });
   }
-  return '/* Gemaakt door tests/kijk-index.test.ts. Niet met de hand aanpassen: SCHRIJF=1 npx vitest run tests/kijk-index.test.ts */\n' +
+  const delen: string[][] = [[]];
+  let maat = 0;
+  for (const [slug, terms] of Object.entries(out)) {
+    const j = JSON.stringify(slug) + ':' + JSON.stringify(terms);
+    if (maat + j.length > DEEL && delen[delen.length - 1].length) { delen.push([]); maat = 0; }
+    delen[delen.length - 1].push(j); maat += j.length;
+  }
+  const files: Record<string, string> = {};
+  delen.forEach((d, i) => { files['src/content/kijk-begrippen-' + (i + 1) + '.gen.ts'] = KOP + 'export const KIJK_TERMS_' + (i + 1) + ': Record<string, string[]> = {' + d.join(',') + '};\n'; });
+  files[TERMS] = KOP + delen.map((_, i) => 'import { KIJK_TERMS_' + (i + 1) + " } from './kijk-begrippen-" + (i + 1) + ".gen';\n").join('') +
     '/** Per kijkles de begrippen: [nl gewoon, nl vakwoorden, nl technisch, en gewoon, en vakwoorden, en technisch]. */\n' +
-    'export const KIJK_TERMS: Record<string, string[]> = ' + JSON.stringify(out) + ';\n';
+    'export const KIJK_TERMS: Record<string, string[]> = { ' + delen.map((_, i) => '...KIJK_TERMS_' + (i + 1)).join(', ') + ' };\n';
+  return files;
 }
 
 /** Hoogstens zoveel tekens per bestand met lesgegevens, zodat elk bestand onder de grens van bestandsgrootte.test blijft. */
@@ -85,7 +96,7 @@ async function build(): Promise<Record<string, string>> {
     out['src/content/kijk-data-' + (i + 1) + '.gen.ts'] = KOP + "import type { KijkIndexChapter } from './kijk-types';\n" +
       'export const KIJK_DATA_' + (i + 1) + ': KijkIndexChapter[] = [' + d.join(',') + '];\n';
   });
-  const ids = { PC_CHAPTER_ID, AI_CHAPTER_ID, AI_TECH_CHAPTER_ID, SOFTWARE_CHAPTER_ID, PCB_CHAPTER_ID, NET_CHAPTER_ID, APP_CHAPTER_ID, REKEN_CHAPTER_ID, VERHAAL_CHAPTER_ID, DIEP_CHAPTER_ID, VAK_CHAPTER_ID, GESCHIEDENIS_CHAPTER_ID, TOEKOMST_CHAPTER_ID, IDEEEN_CHAPTER_ID, SOFT_CHAPTER_ID, AIP_CHAPTER_ID, SDATA_CHAPTER_ID, BEV_CHAPTER_ID, RUIMTE_CHAPTER_ID, VEILIG_CHAPTER_ID };
+  const ids = { PC_CHAPTER_ID, AI_CHAPTER_ID, AI_TECH_CHAPTER_ID, SOFTWARE_CHAPTER_ID, PCB_CHAPTER_ID, NET_CHAPTER_ID, APP_CHAPTER_ID, REKEN_CHAPTER_ID, VERHAAL_CHAPTER_ID, DIEP_CHAPTER_ID, VAK_CHAPTER_ID, GESCHIEDENIS_CHAPTER_ID, TOEKOMST_CHAPTER_ID, IDEEEN_CHAPTER_ID, SOFT_CHAPTER_ID, AIP_CHAPTER_ID, SDATA_CHAPTER_ID, BEV_CHAPTER_ID, RUIMTE_CHAPTER_ID, VEILIG_CHAPTER_ID, MAAK_CHAPTER_ID };
   out[FILE] = KOP + "import type { KijkIndexChapter } from './kijk-types';\n" +
     delen.map((_, i) => 'import { KIJK_DATA_' + (i + 1) + " } from './kijk-data-" + (i + 1) + ".gen';\n").join('') +
     Object.entries(ids).map(([k, v]) => 'export const ' + k + ' = ' + v + ';\n').join('') +
@@ -97,16 +108,14 @@ async function build(): Promise<Record<string, string>> {
 
 describe('kijk-index', () => {
   it('kijk-index.gen.ts klopt met de lessen', async () => {
-    const want = await build();
-    const terms = await buildTerms();
-    const oud = readdirSync('src/content').filter((f) => /^kijk-data-\d+\.gen\.ts$/.test(f)).map((f) => 'src/content/' + f);
+    const want = { ...(await build()), ...(await buildTerms()) };
+    const GEN = /^kijk-(data|begrippen)-\d+\.gen\.ts$/;
+    const oud = readdirSync('src/content').filter((f) => GEN.test(f)).map((f) => 'src/content/' + f);
     if (process.env.SCHRIJF) {
       for (const f of oud) if (!(f in want)) unlinkSync(f);
       for (const [f, inhoud] of Object.entries(want)) writeFileSync(f, inhoud);
-      writeFileSync(TERMS, terms);
     }
     for (const [f, inhoud] of Object.entries(want)) expect(existsSync(f) && readFileSync(f, 'utf8') === inhoud, f + ': maak het bestand opnieuw: SCHRIJF=1 npx vitest run tests/kijk-index.test.ts').toBe(true);
-    expect(readdirSync('src/content').filter((f) => /^kijk-data-\d+\.gen\.ts$/.test(f)).map((f) => 'src/content/' + f).filter((f) => !(f in want)), 'oude bestanden: SCHRIJF=1 npx vitest run tests/kijk-index.test.ts').toEqual([]);
-    expect(readFileSync(TERMS, 'utf8') === terms, 'Maak het bestand opnieuw: SCHRIJF=1 npx vitest run tests/kijk-index.test.ts').toBe(true);
+    expect(readdirSync('src/content').filter((f) => GEN.test(f)).map((f) => 'src/content/' + f).filter((f) => !(f in want)), 'oude bestanden: SCHRIJF=1 npx vitest run tests/kijk-index.test.ts').toEqual([]);
   }, 120_000);
 });
