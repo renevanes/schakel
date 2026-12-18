@@ -40,7 +40,7 @@ import { questionByKey, questionSeries, seriesProgress } from './question-series
 import { routeSection } from './route-page';
 import { LEVELS, levelName, levelOf } from './levels';
 import { lookedOpen } from './lesson-progress';
-import { KIJK, PATHS, type PathDef, STATUS_ORDER, isExtra, aboutHours, itemMinutes, kijkEstimate, kijkLesson, codeSet, currentPath, lessonStatus, pathItems, pathOf, pathProgress, statusName, type LessonStatus, type PathItem, type PathProgress, type PathTab, pathTabs } from './paths';
+import { KIJK, PATHS, type PathDef, STATUS_ORDER, isExtra, sectionKey, aboutHours, itemMinutes, kijkEstimate, kijkLesson, codeSet, currentPath, lessonStatus, pathItems, pathOf, pathProgress, statusName, type LessonStatus, type PathItem, type PathProgress, type PathTab, pathTabs } from './paths';
 import { highlightMotion, motionMark, motionSnapshot } from './learning-motion';
 import { accountsOn } from './schakel-account';
 import { reactionsTile } from './reacties';
@@ -210,7 +210,7 @@ const progressLine = (p: PathProgress): string => p.done + t(' van ') + p.total 
 export function renderLearn(): void {
   const now = currentPath(C, store), np = pathProgress(C, store, now), next = np.next ?? { href: '#les-' + nextLesson().id, title: nextLesson().title };
   view.innerHTML =
-    '<section class="stack"><h1>' + t('Lessen') + '</h1><p class="lead">' + t('Kies een pad. Elk pad is een rij lessen die op elkaar voortbouwen. Bij elke les zie je hoe ver je bent: bezig, klaar of echt gebouwd.') + '</p>' +
+    '<section class="stack"><h1>' + t('Lessen') + '</h1><p class="lead">' + t('Kies een route rond één vraag, of een pad dat bij het begin begint. Bij elke les zie je hoe ver je bent: bezig, klaar of echt gebouwd.') + '</p>' +
     '<div class="row learn-tools"><a class="series-all" href="#keuze">' + btnIcon('target') + t('Waar begin ik?') + btnIcon('next') + '</a>' +
     '<a class="series-all" href="#kaart">' + btnIcon('map') + t('Samenhangskaart') + btnIcon('next') + '</a>' +
     '<a class="series-all" href="#vragen">' + btnIcon('question') + t('Alle vragen') + btnIcon('next') + '</a></div></section>' +
@@ -367,7 +367,7 @@ export function renderPath(arg: string, selected?: number): void {
   const items = pathItems(C, p), next = pr.next ?? items[0];
   /* Het nummer van een les: Les x van y in de hoofdroute, of binnen zijn extra route. Hetzelfde als op het voorblad (lessonNumber). */
   const mainItems = items.filter((x) => !isExtra(p, x));
-  const numOf = (slug: string): number => { const it = items.find((x) => x.slug === slug); if (!it) return 0; const list = isExtra(p, it) ? items.filter((x) => x.chapter.key === it.chapter.key) : mainItems; return list.indexOf(it) + 1; };
+  const numOf = (slug: string): number => { const it = items.find((x) => x.slug === slug); if (!it) return 0; const list = isExtra(p, it) ? items.filter((x) => sectionKey(x) === sectionKey(it)) : mainItems; return list.indexOf(it) + 1; };
   const g = PAD_PROGRAMMA[p.key], wd = (x: readonly [string, string]): string => x[lang === 'en' ? 1 : 0];
   /* De hoofdstukken: Hoofdroute, Extra routes en Oefenen. Een hoofdstuk met delen (zoals Hoe AI werkt) wordt een hoofdstuk per deel. */
   type Tab = PathTab;

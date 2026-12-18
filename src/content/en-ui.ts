@@ -2315,7 +2315,7 @@ export const ui: Record<string, string> = {
   "Lessen: ": "Lessons: ",
   "De link naar je bestellijst staat op je klembord. Wie hem opent, kan de lijst overnemen.": "The link to your order list is on your clipboard. Whoever opens it can use the list.",
   "echt gebouwd": "built for real",
-  "Kies een pad. Elk pad is een rij lessen die op elkaar voortbouwen. Bij elke les zie je hoe ver je bent: bezig, klaar of echt gebouwd.": "Choose a path. Each path is a row of lessons that build on each other. For every lesson you see how far you are: in progress, done or built for real.",
+  "Kies een route rond één vraag, of een pad dat bij het begin begint. Bij elke les zie je hoe ver je bent: bezig, klaar of echt gebouwd.": "Choose a route around one question, or a path that starts at the beginning. For every lesson you see how far you are: in progress, done or built for real.",
   "Je pad nu": "Your path now",
   "Alle paden": "All paths",
   "Komt eraan": "Coming soon",
