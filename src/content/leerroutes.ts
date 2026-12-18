@@ -151,9 +151,9 @@ export const LEER_ROUTES: LeerRoute[] = [
     doel: ['Je begrijpt hoe aanvallen werken en hoe computers, netwerken en mensen zich beschermen. Alles vanuit wie beschermt.', 'You understand how attacks work and how computers, networks and people protect themselves. All from the side of the defender.'],
     chapters: [
       {
-        id: 'verhaal', title: ['Het verhaal', 'The story'], sub: ['Wie kijkt er mee?', 'Who is looking along?'],
+        id: 'verhaal', title: ['Het verhaal', 'The story'], sub: ['Wie kijkt er mee?', 'Who is listening in?'],
         vraag: ['Waar onderweg kan iemand je bericht zien of veranderen?', 'Where along the way can someone see or change your message?'],
-        eind: ['Je weet langs welke plekken een bericht reist en wie daar kan meekijken.', 'You know which places a message passes and who can look along there.'],
+        eind: ['Je weet langs welke plekken een bericht reist en wie daar kan meekijken.', 'You know which places a message passes and who can listen in there.'],
         lessen: [['verhaal-netwerk-reis-van-een-bericht', 'kort'], ['verhaal-netwerk-wie-kijkt-mee', 'kort'], ['net-wat-is-een-aanval', 'kort'], ['verhaal-esp32-zonder-cloud', 'volledig']],
       },
       {

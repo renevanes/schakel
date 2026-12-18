@@ -674,7 +674,7 @@ const SAMENSTELLEN: PadVerhaal = {
 /* ---------------------------------------------------------------- Netwerk */
 const NETWERK: PadVerhaal = {
   pad: 'netwerk', id: PAD_VERHAAL_IDS.netwerk, titel: ['Hoe een bericht reist', 'How a message travels'],
-  sub: ['Hoe een bericht reist, wie er mee kan kijken en hoe bits door koper, glas en lucht gaan', 'How a message travels, who can look along and how bits go through copper, glass and air'],
+  sub: ['Hoe een bericht reist, wie er mee kan kijken en hoe bits door koper, glas en lucht gaan', 'How a message travels, who can listen in and how bits go through copper, glass and air'],
   end: ['Je weet nu hoe een bericht in stukjes over het internet reist en waar het onderweg kwetsbaar is. In het volgende hoofdstuk stuur je zelf bits over een draad.', 'You now know how a message travels across the internet in pieces and where it is vulnerable on the way. In the next chapter you send bits over a wire yourself.'],
   proeven: {
     'pv-bericht': { soort: 'volgorde', stappen: [
@@ -727,11 +727,11 @@ const NETWERK: PadVerhaal = {
     },
     {
       slug: 'verhaal-netwerk-wie-kijkt-mee',
-      title: ['Wie kan er meekijken?', 'Who can look along?'],
+      title: ['Wie kan er meekijken?', 'Who can listen in?'],
       goal: ['Ontdek waar een bericht onderweg kwetsbaar is, en hoe versleuteling, goede wachtwoorden en een scherp oog je beschermen.', 'Discover where a message is vulnerable on the way, and how encryption, good passwords and a sharp eye protect you.'],
-      learn: ['Onderweg gaat je bericht langs veel computers. Versleuteling maakt het onleesbaar voor wie meekijkt, maar de zwakste plek is vaak een mens die een wachtwoord of code weggeeft.', 'On the way your message passes many computers. Encryption makes it unreadable for anyone looking along, but the weakest spot is often a person who gives away a password or code.'],
+      learn: ['Onderweg gaat je bericht langs veel computers. Versleuteling maakt het onleesbaar voor wie meekijkt, maar de zwakste plek is vaak een mens die een wachtwoord of code weggeeft.', 'On the way your message passes many computers. Encryption makes it unreadable for anyone listening in, but the weakest spot is often a person who gives away a password or code.'],
       cards: [
-        card(['Een ansichtkaart', 'A postcard'], ['Een pakketje zonder versleuteling is als een ansichtkaart: iedereen die hem onderweg vasthoudt, kan meelezen. Je pakketje gaat langs je router, je provider en tientallen routers. Bij openbare wifi kan zelfs iemand in hetzelfde café meekijken.', 'A packet without encryption is like a postcard: anyone who holds it on the way can read along. Your packet passes your router, your provider and dozens of routers. On public wifi, even someone in the same café can look along.'],
+        card(['Een ansichtkaart', 'A postcard'], ['Een pakketje zonder versleuteling is als een ansichtkaart: iedereen die hem onderweg vasthoudt, kan meelezen. Je pakketje gaat langs je router, je provider en tientallen routers. Bij openbare wifi kan zelfs iemand in hetzelfde café meekijken.', 'A packet without encryption is like a postcard: anyone who holds it on the way can read along. Your packet passes your router, your provider and dozens of routers. On public wifi, even someone in the same café can listen in.'],
           ['Zonder versleuteling ziet elke computer op de route wat er in een pakketje staat. Op een open wifi-netwerk kan een ander apparaat de radiogolven opvangen. Daarom gebruikt bijna elke site nu versleuteling.', 'Without encryption every computer on the route sees what is in a packet. On an open wifi network another device can pick up the radio waves. That is why almost every site now uses encryption.'],
           ['Wie een verbinding kan afluisteren of ertussen kan gaan zitten (een man-in-het-midden), kan onversleutelde gegevens lezen en zelfs veranderen. Ook met versleuteling blijft zichtbaar met welke server je praat en hoeveel data er gaat.', 'Whoever can eavesdrop on a connection or sit in between (a man in the middle) can read and even change unencrypted data. Even with encryption, it stays visible which server you talk to and how much data goes back and forth.']),
         card(['Een slot dat alleen de ontvanger opent', 'A lock only the receiver opens'], ['Versleutelen is het bericht omzetten in onleesbare tekens, met een geheime sleutel. Alleen wie de goede sleutel heeft, kan het weer lezen. Het slotje naast een webadres betekent: dit gesprek is versleuteld.', 'Encrypting is turning the message into unreadable characters, with a secret key. Only whoever has the right key can read it again. The padlock next to a web address means: this conversation is encrypted.'],
