@@ -1,0 +1,235 @@
+/**
+ * Pad Beveiliging: de proefjes op het scherm. Het lesscherm zelf is renderKijkLesson uit pc.ts.
+ * De teksten en gegevens staan in content/beveiliging/, het rekenwerk in beveiliging-core.ts.
+ */
+import type { Words } from './content/pc-lessen';
+import { BEV_CHAPTER, BEV_LESSONS, CRIB, FEISTEL, KLADBLOK, LAWINE_BEGIN, RASTER, SLEUTELWOORD, TOEVAL_RONDES } from './content/beveiliging/pad';
+import { ABC, HART, bitsVerschil, blokken, cbc, cribPast, ecb, feistelHeen, feistelTerug, klein, nibble, rijGoed, schuifRij, slechtToeval, toevalsRij, vigenere, xorTekst } from './beveiliging-core';
+import { icon } from './icons';
+import { lang, t } from './i18n';
+import { renderKijkLesson, type KijkSet, type Widget } from './pc';
+import { keuzeRondes } from './kijk-widgets';
+import './beveiliging.css';
+
+const w = (x: Words): string => x[lang === 'en' ? 1 : 0];
+
+/** Een stepper met min en plus, voor één letter of getal. */
+const stepper = (i: number, label: string): string => '<span class="stepper"><button type="button" data-dn="' + i + '" aria-label="' + t('Minder') + ' ' + label + '">' + icon('minus') + '</button><b data-v="' + i + '"></b><button type="button" data-up="' + i + '" aria-label="' + t('Meer') + ' ' + label + '">' + icon('plus') + '</button></span>';
+
+/** Een raster van 8 × 8 puntjes, uit 16 blokken van vier puntjes (twee per rij). */
+const beeld = (bs: number[]): string => '<div class="bev-beeld" aria-hidden="true">' + bs.map((b) => nibble(b).split('').map((x) => '<i class="' + (x === '1' ? 'aan' : '') + '"></i>').join('')).join('') + '</div>';
+
+/** De drie rijen van de slechte toevalsmaker: je ziet er drie en raadt de vierde. */
+const TOEVAL = TOEVAL_RONDES.map((s) => toevalsRij(s, 4));
+
+const WIDGETS: Record<string, Widget> = {
+  sleutelwoord: {
+    html: () => '<p class="pc-big bev-mono" data-geheim></p><div class="row bev-sleutel">' + [0, 1, 2].map((i) => stepper(i, t('letter ') + (i + 1))).join('') + '</div><p class="pc-big bev-mono" data-plain aria-live="polite"></p><p data-say role="status"></p>',
+    mount: (root, done) => {
+      const juist = SLEUTELWOORD.sleutel[lang === 'en' ? 1 : 0], geheim = vigenere(w(SLEUTELWOORD.tekst), juist);
+      const sleutel = [0, 0, 0];
+      const draw = () => {
+        root.querySelector('[data-geheim]')!.textContent = t('Geheim: ') + geheim;
+        sleutel.forEach((k, i) => { root.querySelector('[data-v="' + i + '"]')!.textContent = ABC[k]; });
+        root.querySelector('[data-plain]')!.textContent = t('Terug: ') + vigenere(geheim, sleutel, true);
+        const goed = sleutel.filter((k, i) => k === juist[i]).length;
+        root.querySelector('[data-say]')!.textContent = goed === 3 ? t('Goed: het sleutelwoord is ') + sleutel.map((k) => ABC[k]).join('') + t('. Nu kun je het bericht lezen.') : '';
+        if (goed === 3) done();
+      };
+      root.onclick = (e) => {
+        const b = (e.target as HTMLElement).closest<HTMLElement>('button');
+        if (!b) return;
+        const i = +(b.dataset.up ?? b.dataset.dn ?? 0);
+        sleutel[i] = (sleutel[i] + ('up' in b.dataset ? 1 : 25)) % 26;
+        draw(); b.focus();
+      };
+      draw();
+    },
+  },
+  crib: {
+    html: () => '<div class="bev-crib" data-crib aria-hidden="true"></div><p class="pc-big" data-plek></p><div class="row"><button type="button" class="btn" data-links aria-label="' + t('Schuif naar links') + '">' + icon('back') + '</button><button type="button" class="btn" data-rechts aria-label="' + t('Schuif naar rechts') + '">' + icon('next') + '</button><button type="button" class="btn primary" data-kies>' + icon('check') + t('Kies deze plek') + '</button></div><p data-say role="status"></p>',
+    mount: (root, done) => {
+      let plek = 0;
+      const max = CRIB.geheim.length - CRIB.woord.length;
+      const draw = () => {
+        const cel = (c: string, k = '') => '<span class="' + k + '">' + c + '</span>';
+        root.querySelector('[data-crib]')!.innerHTML = '<div>' + [...CRIB.geheim].map((c) => cel(c)).join('') + '</div><div>' + [...CRIB.geheim].map((c, i) => {
+          const j = i - plek;
+          if (j < 0 || j >= CRIB.woord.length) return cel('');
+          return cel(CRIB.woord[j], CRIB.woord[j] === c ? 'bots' : 'past');
+        }).join('') + '</div>';
+        root.querySelector('[data-plek]')!.textContent = t('Plek ') + (plek + 1) + t(' van ') + (max + 1);
+      };
+      root.onclick = (e) => {
+        const b = (e.target as HTMLElement).closest<HTMLElement>('button');
+        if (!b) return;
+        const say = root.querySelector('[data-say]')!;
+        if ('links' in b.dataset) plek = Math.max(0, plek - 1);
+        if ('rechts' in b.dataset) plek = Math.min(max, plek + 1);
+        if ('kies' in b.dataset) {
+          if (cribPast(CRIB.geheim, CRIB.woord, plek)) { say.textContent = t('Goed: hier valt geen enkele letter boven zichzelf. Alleen op deze plek kan WETTER staan.'); done(); }
+          else say.textContent = t('Hier kan het niet: een letter valt boven zichzelf, en dat doet de Enigma nooit.');
+        } else say.textContent = '';
+        draw(); b.focus();
+      };
+      draw();
+    },
+  },
+  kladblok: {
+    html: () => '<p class="pc-big bev-mono" data-geheim></p><div class="bev-kladblok" data-bits></div><p class="pc-big bev-mono" data-uit aria-live="polite"></p><p data-say role="status"></p>',
+    mount: (root, done) => {
+      const woorden = KLADBLOK.woorden[lang === 'en' ? 1 : 0];
+      const sleutel = [0, 0, 0];
+      const gevonden = new Set<string>();
+      const draw = () => {
+        root.querySelector('[data-geheim]')!.textContent = t('Geheim: ') + KLADBLOK.geheim.map((g) => g.toString(2).padStart(5, '0')).join(' ');
+        root.querySelector('[data-bits]')!.innerHTML = sleutel.map((k, i) => '<div class="bitrow" role="group" aria-label="' + t('Sleutel voor letter ') + (i + 1) + '">' + [4, 3, 2, 1, 0].map((b) => {
+          const aan = (k >> b) & 1;
+          return '<button type="button" class="bit' + (aan ? ' on' : '') + '" data-l="' + i + '" data-b="' + b + '" aria-pressed="' + !!aan + '">' + aan + '</button>';
+        }).join('') + '</div>').join('');
+        const uit = xorTekst(KLADBLOK.geheim, sleutel);
+        root.querySelector('[data-uit]')!.textContent = t('Er staat: ') + uit;
+        const say = root.querySelector('[data-say]')!;
+        if (woorden.includes(uit)) gevonden.add(uit);
+        const nog = woorden.filter((x) => !gevonden.has(x));
+        say.textContent = nog.length === 0 ? t('Klaar: dezelfde geheimtekst zegt allebei. Zonder de echte sleutel weet niemand welke het is.') : t('Laat de geheimtekst dit zeggen: ') + nog[0];
+        if (nog.length === 0) done();
+      };
+      root.onclick = (e) => {
+        const b = (e.target as HTMLElement).closest<HTMLElement>('[data-b]');
+        if (!b) return;
+        sleutel[+b.dataset.l!] ^= 1 << +b.dataset.b!;
+        const l = b.dataset.l, bit = b.dataset.b;
+        draw();
+        root.querySelector<HTMLElement>('[data-l="' + l + '"][data-b="' + bit + '"]')?.focus();
+      };
+      draw();
+    },
+  },
+  toeval: keuzeRondes(TOEVAL.length, (i) => t('De toevalsmaker gaf: ') + TOEVAL[i].slice(0, 3).join(', ') + t('. Wat komt er hierna?'), (i) => TOEVAL[i][3], [3, 7, 8, 9, 11, 14],
+    (v) => String(v), t('Reken het na: het laatste getal keer 5, plus 3, en dan de rest na delen door 16.'), (i) => t('Goed: ') + TOEVAL[i][2] + ' × 5 + 3 = ' + (TOEVAL[i][2] * 5 + 3) + t(', en de rest is ') + slechtToeval(TOEVAL[i][2]) + '.',
+    t("Klaar: wie de regel kent, weet elk volgend getal. Zo'n toevalsmaker is niet goed genoeg voor een sleutel.")),
+  feistel: {
+    html: () => '<p class="pc-big bev-mono" data-begin></p><ol class="bev-stappen" data-stappen></ol><p class="pc-big bev-mono" data-nu aria-live="polite"></p><div class="row"><button type="button" class="btn" data-k="0">' + icon('undo') + t('Terug met sleutel 1') + '</button><button type="button" class="btn" data-k="1">' + icon('undo') + t('Terug met sleutel 2') + '</button><button type="button" class="btn" data-opnieuw>' + icon('again') + t('Begin opnieuw') + '</button></div><p data-say role="status"></p>',
+    mount: (root, done) => {
+      const blok = FEISTEL.blok, [k1, k2] = FEISTEL.sleutels;
+      const na1 = feistelHeen(blok, k1), na2 = feistelHeen(na1, k2);
+      let nu: [number, number] = na2, terug: [number, [number, number]][] = [];
+      const toon = (b: [number, number]) => nibble(b[0]) + ' ' + nibble(b[1]);
+      const draw = () => {
+        root.querySelector('[data-begin]')!.textContent = t('Het blok: ') + toon(blok);
+        root.querySelector('[data-stappen]')!.innerHTML = '<li>' + t('Ronde 1, sleutel 1 (') + nibble(k1) + '): ' + toon(na1) + '</li><li>' + t('Ronde 2, sleutel 2 (') + nibble(k2) + '): ' + toon(na2) + '</li>' +
+          terug.map(([k, b]) => '<li>' + t('Terug met sleutel ') + (k + 1) + ': ' + toon(b) + '</li>').join('');
+        root.querySelector('[data-nu]')!.textContent = t('Nu: ') + toon(nu);
+      };
+      root.onclick = (e) => {
+        const b = (e.target as HTMLElement).closest<HTMLElement>('button');
+        if (!b) return;
+        const say = root.querySelector('[data-say]')!;
+        if ('opnieuw' in b.dataset) { nu = na2; terug = []; say.textContent = ''; }
+        else if (terug.length < 2) {
+          const k = +b.dataset.k!;
+          nu = feistelTerug(nu, FEISTEL.sleutels[k]);
+          terug.push([k, nu]);
+          if (terug.length === 2) {
+            if (nu[0] === blok[0] && nu[1] === blok[1]) { say.textContent = t('Goed: het blok is terug. Je draait de rondes om, met de laatste sleutel eerst.'); done(); }
+            else say.textContent = t('Dat is niet het blok van het begin. Begin opnieuw en probeer de sleutels andersom.');
+          } else say.textContent = '';
+        } else say.textContent = t('Twee rondes zijn al teruggedraaid. Begin opnieuw.');
+        draw(); b.focus();
+      };
+      draw();
+    },
+  },
+  lawine: {
+    html: () => '<div class="row" role="group" aria-label="' + t('Hoeveel rondes') + '"><button type="button" class="chip" data-r="1" aria-pressed="true">' + t('1 ronde') + '</button><button type="button" class="chip" data-r="4" aria-pressed="false">' + t('4 rondes') + '</button></div>' +
+      '<p>' + t('Het bericht:') + '</p><div class="bev-bits" data-in></div><p>' + t('De uitkomst:') + '</p><div class="bev-bits" data-uit aria-hidden="true"></div><p class="pc-big" data-tel aria-live="polite"></p><p data-say role="status"></p>',
+    mount: (root, done) => {
+      let x = LAWINE_BEGIN, rondes = 1;
+      const gezien = new Set<number>();
+      const rij = (v: number, knop: boolean, anders?: number) => Array.from({ length: 16 }, (_, i) => {
+        const b = 15 - i, aan = (v >> b) & 1, om = anders !== undefined && ((v ^ anders) >> b) & 1;
+        return knop ? '<button type="button" class="bit' + (aan ? ' on' : '') + (om ? ' om' : '') + '" data-bit="' + b + '" aria-pressed="' + !!aan + '" aria-label="' + t('Bit ') + (i + 1) + '">' + aan + '</button>' : '<span class="bit' + (aan ? ' on' : '') + (om ? ' om' : '') + '">' + aan + '</span>';
+      }).join('');
+      const draw = () => {
+        const uit = klein(x, rondes), basis = klein(LAWINE_BEGIN, rondes);
+        root.querySelector('[data-in]')!.innerHTML = rij(x, true, LAWINE_BEGIN);
+        root.querySelector('[data-uit]')!.innerHTML = rij(uit, false, basis);
+        root.querySelectorAll<HTMLElement>('[data-r]').forEach((c) => c.setAttribute('aria-pressed', String(+c.dataset.r! === rondes)));
+        root.querySelector('[data-tel]')!.textContent = t('Anders in het bericht: ') + bitsVerschil(x, LAWINE_BEGIN) + t(' · anders in de uitkomst: ') + bitsVerschil(uit, basis) + t(' van 16');
+        const say = root.querySelector('[data-say]')!;
+        if (gezien.has(1) && gezien.has(4)) { say.textContent = t('Klaar: met meer rondes slaat ongeveer de helft van de uitkomst om, waar je ook tikt.'); done(); }
+        else say.textContent = gezien.size ? (gezien.has(1) ? t('Kies nu 4 rondes en zet weer een bit om.') : t('Kies nu 1 ronde en zet weer een bit om.')) : '';
+      };
+      root.onclick = (e) => {
+        const b = (e.target as HTMLElement).closest<HTMLElement>('button');
+        if (!b) return;
+        if (b.dataset.r) { rondes = +b.dataset.r; x = LAWINE_BEGIN; }
+        if (b.dataset.bit) { x ^= 1 << +b.dataset.bit; if (x !== LAWINE_BEGIN) gezien.add(rondes); }
+        const sel = b.dataset.bit ? '[data-bit="' + b.dataset.bit + '"]' : '[data-r="' + b.dataset.r + '"]';
+        draw();
+        root.querySelector<HTMLElement>(sel)?.focus();
+      };
+      draw();
+    },
+  },
+  rijen: {
+    html: () => '<div class="bev-raster" data-raster></div><p data-say role="status"></p>',
+    mount: (root, done) => {
+      const stand = [0, 0, 0, 0];
+      const draw = () => {
+        root.querySelector('[data-raster]')!.innerHTML = RASTER.map((rij, r) => {
+          const nu = schuifRij(rij, stand[r]), goed = rijGoed(nu, rij, r);
+          return '<div class="bev-rij' + (goed ? ' goed' : '') + '"><span class="bev-mono">' + nu.map((x) => '<b>' + x + '</b>').join('') + '</span><button type="button" class="btn" data-rij="' + r + '" aria-label="' + t('Schuif rij ') + (r + 1) + t(' naar links') + '">' + icon('back') + '</button>' + (goed ? icon('check') : '<span class="bev-leeg"></span>') + '</div>';
+        }).join('');
+        const klaar = stand.every((s, r) => s === r);
+        root.querySelector('[data-say]')!.textContent = klaar ? t('Goed: zo komen de bytes van één kolom in vier verschillende kolommen terecht.') : t('Rij 1 blijft, rij 2 schuift 1 plek, rij 3 schuift 2 plekken, rij 4 schuift 3 plekken.');
+        if (klaar) done();
+      };
+      root.onclick = (e) => {
+        const b = (e.target as HTMLElement).closest<HTMLElement>('[data-rij]');
+        if (!b) return;
+        const r = +b.dataset.rij!;
+        stand[r] = (stand[r] + 1) % 4;
+        draw();
+        root.querySelector<HTMLElement>('[data-rij="' + r + '"]')?.focus();
+      };
+      draw();
+    },
+  },
+  blokstand: {
+    html: () => '<div class="bev-beelden"><figure>' + beeld(blokken(HART)) + '<figcaption>' + t('Het origineel') + '</figcaption></figure><figure data-fig hidden><div data-beeld></div><figcaption data-cap></figcaption></figure></div>' +
+      '<div class="row" role="group" aria-label="' + t('Stand') + '"><button type="button" class="chip" data-stand="ecb" aria-pressed="false">ECB</button><button type="button" class="chip" data-stand="cbc" aria-pressed="false">CBC</button></div>' +
+      '<div data-vraag hidden><p>' + t('Welke stand verraadt de vorm?') + '</p><div class="row"><button type="button" class="chip" data-antw="ecb">ECB</button><button type="button" class="chip" data-antw="cbc">CBC</button></div></div><p data-say role="status"></p>',
+    mount: (root, done) => {
+      const gezien = new Set<string>();
+      root.onclick = (e) => {
+        const b = (e.target as HTMLElement).closest<HTMLElement>('button');
+        if (!b) return;
+        const say = root.querySelector('[data-say]')!;
+        if (b.dataset.stand) {
+          const s = b.dataset.stand;
+          gezien.add(s);
+          root.querySelectorAll<HTMLElement>('[data-stand]').forEach((c) => c.setAttribute('aria-pressed', String(c === b)));
+          const fig = root.querySelector<HTMLElement>('[data-fig]')!;
+          fig.hidden = false;
+          fig.querySelector('[data-beeld]')!.innerHTML = beeld(s === 'ecb' ? ecb(blokken(HART)) : cbc(blokken(HART)));
+          fig.querySelector('[data-cap]')!.textContent = s === 'ecb' ? t('Versleuteld met ECB') : t('Versleuteld met CBC');
+          root.querySelector<HTMLElement>('[data-vraag]')!.hidden = gezien.size < 2;
+          say.textContent = gezien.size < 2 ? t('Kies nu ook de andere stand.') : '';
+        }
+        if (b.dataset.antw) {
+          if (b.dataset.antw === 'ecb') { say.textContent = t('Goed: bij ECB worden gelijke blokjes gelijke geheime blokjes, dus de vorm blijft zichtbaar. CBC mengt elk blokje met het vorige.'); done(); }
+          else say.textContent = t('Kijk nog eens: in welk plaatje herken je het hartje nog?');
+        }
+      };
+    },
+  },
+};
+
+const BEV_SET: KijkSet = {
+  lessons: BEV_LESSONS, chapter: BEV_CHAPTER, home: '#pad-beveiliging', widgets: WIDGETS,
+  cover: () => '',
+  end: t('Je weet nu hoe geheimschrift werkt, van letters verschuiven tot AES. Een goed geheim zit in de sleutel, niet in de werkwijze.'),
+};
+export const renderBevLesson = (slug: string): void => renderKijkLesson(BEV_SET, slug);

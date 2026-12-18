@@ -12,7 +12,7 @@ import './samenhang.css';
 
 const w = (x: Words): string => x[lang === 'en' ? 1 : 0];
 
-/** Posities van de tien paden in de SVG-samenhangskaart (viewBox 640 × 360). */
+/** Posities van de paden in de SVG-samenhangskaart (viewBox 640 × 450). */
 const POS: Record<PathKey, readonly [x: number, y: number]> = {
   computer: [210, 44],
   samenstellen: [430, 44],
@@ -24,9 +24,10 @@ const POS: Record<PathKey, readonly [x: number, y: number]> = {
   netwerk: [120, 314],
   ai: [320, 314],
   apparaten: [520, 314],
+  beveiliging: [320, 404],
 };
 
-/** #kaart: hoe alle tien paden op elkaar voortbouwen, met je eigen voortgang opgelicht. */
+/** #kaart: hoe alle paden op elkaar voortbouwen, met je eigen voortgang opgelicht. */
 export function renderKaart(): void {
   const prog = Object.fromEntries(KAART_LAGEN.flatMap((l) => l.paden).map((k) => [k, pathProgress(C, store, pathOf(k)!)])) as Record<PathKey, ReturnType<typeof pathProgress>>;
   const lines = KAART_LIJNEN.map(([a, b]) => {
@@ -53,10 +54,10 @@ export function renderKaart(): void {
 
   view.innerHTML = '<a class="back" href="#leren">' + t('← Alle paden') + '</a>' +
     '<section class="stack"><h1>' + t('Samenhangskaart') + '</h1><p class="lead">' +
-    t('Zo bouwen de tien paden van Schakel op elkaar voort. Wat je al af hebt, licht op. Tik op een pad om te beginnen.') +
+    t('Zo bouwen de paden van Schakel op elkaar voort. Wat je al af hebt, licht op. Tik op een pad om te beginnen.') +
     '</p><div class="row"><a class="btn primary" href="#keuze">' + icon('target') + t('Waar begin ik?') + '</a></div></section>' +
     '<section class="card map-stage" aria-label="' + t('Overzicht van alle paden') + '">' +
-    '<svg class="map-svg" viewBox="0 0 640 360" role="img" aria-label="' + t('Samenhang tussen de tien paden van Schakel') + '">' + lines + nodes + '</svg></section>' +
+    '<svg class="map-svg" viewBox="0 0 640 450" role="img" aria-label="' + t('Samenhang tussen de paden van Schakel') + '">' + lines + nodes + '</svg></section>' +
     lagenHtml;
 }
 

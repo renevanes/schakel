@@ -3,9 +3,12 @@
  * Ze staan op het Klaar-scherm onder Dit weet je nu (src/klaar.ts). Schrijf over de inhoud, niet over de les zelf.
  * tests/klaar.test.ts keurt een les zonder drie kernpunten af.
  */
+import { BEV_KERNPUNTEN } from './beveiliging/kernpunten';
+
 export type Point = [nl: string, en: string];
 
 export const KERNPUNTEN: Record<string, Point[]> = {
+  ...BEV_KERNPUNTEN,
   'verhaal-apparaten-wat-een-signaal-is': [
     ["Een signaal is iets dat verandert en zo een boodschap draagt: luchtdruk, spanning of licht.", "A signal is something that changes and so carries a message: air pressure, voltage or light."],
     ["Een microfoon, luidspreker, camera en scherm zetten het ene signaal om in het andere.", "A microphone, loudspeaker, camera and screen convert one signal into another."],
