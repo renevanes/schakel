@@ -444,4 +444,226 @@ export const MEER_ART: Record<string, Art[]> = {
     [['Na zo’n honderdduizend keer schrijven slijt een vakje, lezen slijt niet.', 'After about a hundred thousand writes a cell wears out, reading does not.'],
       graph([[20, 24], [120, 26], [170, 34], [200, 70], [214, 104]]) + tx(24, 116, L('schrijven', 'writes'), 'tiny') + tx(200, 116, '100 000', 'mid tiny') + tx(26, 18, L('werkt goed', 'works well'), 'tiny')],
   ],
+  /* ---------- Netwerk ---------- */
+  'net-hoe-een-website-werkt': [
+    [['Eerst komt de tekst binnen, daarna de plaatjes, de opmaak en het programmaatje.', 'First the text arrives, then the pictures, the layout and the small program.'],
+      box(8, 20, 70, 80, 'screen', 6) + tx(43, 112, 'browser', 'mid tiny') + box(170, 20, 62, 80, 'part', 6) + tx(201, 112, 'server', 'mid tiny') +
+      [L('tekst', 'text'), L('plaatjes', 'pictures'), L('opmaak', 'layout'), 'JavaScript'].map((s, i) => arrow(168, 30 + i * 20, 80, 30 + i * 20) + tx(124, 26 + i * 20, s, 'mid tiny')).join('')],
+  ],
+  'net-hoe-een-zoekmachine-kiest': [
+    [['Pagina A heeft de woorden in de titel en veel verwijzingen, en komt daarom bovenaan.', 'Page A has the words in its title and many links pointing to it, so it comes out on top.'],
+      box(150, 14, 80, 40, 'code', 5) + tx(190, 38, 'A', 'mid codetx') + box(150, 66, 80, 40, 'paper', 5) + tx(190, 90, 'B', 'mid') +
+      [14, 32, 50, 68].map((y) => tag(8, y, 60, 'site') + arrow(70, y + 11, 148, 34)).join('') + tx(40, 108, L('verwijzingen', 'links'), 'mid tiny')],
+  ],
+  'net-een-bron-nakijken': [
+    [['Wie zegt het, wie zegt het nog meer en hoe oud is het: na twee minuten weet je genoeg.', 'Who says it, who else says it and how old is it: after two minutes you know enough.'],
+      steps(60, [L('wie zegt het?', 'who says it?'), L('wie nog meer?', 'who else?'), L('hoe oud?', 'how old?')], 120) + tag(60, 90, 120, L('niet doorsturen', 'do not pass on'), 'code')],
+  ],
+  'net-een-foto-nakijken': [
+    [['De foto van de storm blijkt vier jaar oud en uit een ander land.', 'The storm photo turns out to be four years old and from another country.'],
+      box(14, 20, 80, 60, 'screen', 4) + wave(20, 60, 68, 8, 3) + tx(54, 96, L('nu gedeeld', 'shared now'), 'mid tiny') + arrow(98, 50, 140, 50) +
+      box(146, 20, 80, 60, 'screen', 4) + wave(152, 60, 68, 8, 3) + tx(186, 96, L('4 jaar geleden', '4 years ago'), 'mid tiny')],
+  ],
+  'net-wat-apps-over-je-weten': [
+    [['Hetzelfde stukje code op drie sites ziet dat je van hardlopen houdt.', 'The same bit of code on three sites sees that you like running.'],
+      [L('schoenen', 'shoes'), L('route', 'route'), L('sport', 'sport')].map((s, i) => tag(8, 10 + i * 34, 70, s) + dot(84, 21 + i * 34, 'hot', 4) + arrow(90, 21 + i * 34, 150, 52)).join('') +
+      tag(152, 41, 82, L('profiel', 'profile'), 'code')],
+  ],
+  'net-van-begin-tot-eind-versleuteld': [
+    [['De post vervoert het kistje, maar alleen de ontvanger heeft het sleuteltje.', 'The post carries the box, but only the recipient has the key.'],
+      phone(30, 60) + phone(210, 60) + box(98, 44, 44, 32, 'chip', 4) + lockIcon(120, 54) + arrow(48, 60, 94, 60) + arrow(146, 60, 192, 60) + tx(120, 100, L('dienst kan niet open', 'service cannot open'), 'mid tiny')],
+  ],
+  'net-inloggen-zonder-wachtwoord': [
+    [['De bank stuurt een getal, je telefoon tekent het, de bank kijkt het na.', 'The bank sends a number, your phone signs it, the bank checks it.'],
+      phone(30, 60) + box(170, 30, 62, 60, 'part', 6) + tx(201, 64, L('bank', 'bank'), 'mid tiny') + arrow(168, 44, 50, 44) + tx(110, 38, '58 213', 'mid tiny') + arrow(50, 76, 168, 76) + tx(110, 70, L('getekend', 'signed'), 'mid tiny')],
+  ],
+  'net-digitaal-bewijzen': [
+    [['Eén getal anders in het contract geeft een heel andere vingerafdruk.', 'One number changed in the contract gives a completely different fingerprint.'],
+      tag(8, 20, 80, '800 euro') + arrow(90, 31, 120, 31) + tag(122, 20, 110, '7f3a 91c2', 'code') + tag(8, 70, 80, '900 euro') + arrow(90, 81, 120, 81) + tag(122, 70, 110, 'e04b 2d58', 'code')],
+  ],
+  'net-koper-en-glasvezel': [
+    [['Een film van 4 gigabyte: ruim tien minuten over koper, 32 seconden over glas.', 'A 4-gigabyte film: over ten minutes over copper, 32 seconds over glass.'],
+      bars([[L('koper', 'copper'), 120, '640 s', 'weak'], [L('glasvezel', 'fibre'), 6, '32 s']], 26, 36)],
+  ],
+  'net-kabels-onder-de-zee': [
+    [['Een schip laat de kabel achter zich naar de bodem zakken.', 'A ship lets the cable sink to the seabed behind it.'],
+      line('M0 40H240', 'sig') + box(150, 22, 70, 18, 'part', 4) + line('M150 36C110 50 80 90 10 104', 'w hot') + line('M0 108H240', 'w fine') + tx(60, 70, L('kabel', 'cable'), 'mid tiny')],
+  ],
+  'net-zendmasten-en-cellen': [
+    [['In de stad zijn de cellen klein, op het platteland groot.', 'In the city the cells are small, in the countryside large.'],
+      [[20, 30], [44, 30], [32, 52], [56, 52], [20, 74], [44, 74]].map(([x, y]) => '<circle cx="' + x + '" cy="' + y + '" r="12" class="field"/>' + dot(x, y, 'part', 2)).join('') + tx(38, 104, L('stad', 'city'), 'mid tiny') +
+      '<circle cx="170" cy="52" r="44" class="field"/>' + dot(170, 52, 'part', 3) + tx(170, 112, L('platteland', 'countryside'), 'mid tiny')],
+  ],
+  'net-wat-er-gebeurt-als-je-belt': [
+    [['Na het klein maken is een minuut bellen ruim tien keer minder bits.', 'After shrinking, a minute of calling is more than ten times fewer bits.'],
+      bars([[L('metingen', 'readings'), 100, '256 000'], [L('klein', 'small'), 11, '24 000']], 26, 36)],
+  ],
+  'net-internet-via-satellieten': [
+    [['Via een hoge satelliet is de weg 144 000 kilometer, via een lage 2200.', 'Via a high satellite the path is 144,000 kilometres, via a low one 2,200.'],
+      line('M10 104H230', 'w') + dot(60, 14, 'chip', 6) + line('M30 104L60 20L90 104', 'arrow dash') + tx(60, 116, L('hoog', 'high'), 'mid tiny') +
+      dot(180, 76, 'chip', 5) + line('M160 104L180 82L200 104', 'arrow') + tx(180, 116, L('laag', 'low'), 'mid tiny')],
+  ],
+  'net-wat-er-in-een-datacenter-staat': [
+    [['Een rek met 40 servers, een zaal met 500 rekken.', 'A rack with 40 servers, a hall with 500 racks.'],
+      box(14, 8, 50, 104, 'part', 3) + Array.from({ length: 12 }, (_, i) => box(18, 12 + i * 8, 42, 6, 'chip', 1)).join('') + tx(100, 64, '× 500', 'mid') +
+      Array.from({ length: 12 }, (_, i) => box(136 + (i % 6) * 16, 30 + Math.floor(i / 6) * 34, 12, 28, 'part', 2)).join('')],
+  ],
+  'net-koelen-en-stroom': [
+    [['Een dun buisje met water voert de warmte van de chip naar buiten.', 'A thin pipe of water carries the heat from the chip outside.'],
+      box(70, 50, 70, 40, 'chip', 4) + line('M20 60H60V70H150V60H220', 'w hot') + arrow(150, 60, 220, 60) + tx(196, 50, L('warm', 'warm'), 'mid tiny') + tx(30, 50, L('koud', 'cold'), 'mid tiny')],
+  ],
+  'net-de-cloud': [
+    [['Twee servers het hele jaar, achttien extra voor één drukke week.', 'Two servers all year, eighteen extra for one busy week.'],
+      line('M20 104H228M20 104V12', 'w fine') + box(22, 88, 196, 16, 'bar strong', 2) + box(190, 20, 12, 68, 'bar weak', 2) + tx(196, 14, '+ 18', 'mid tiny') + tx(110, 116, L('een jaar', 'one year'), 'mid tiny')],
+  ],
+  'net-een-tik-op-verstuur': [
+    [['Van tik tot scherm in minder dan een tiende seconde.', 'From tap to screen in less than a tenth of a second.'],
+      chain([L('tik', 'tap'), L('slot', 'lock'), 'wifi', L('glas', 'glass'), L('scherm', 'screen')], 40) + tx(120, 96, L('samen < 100 ms', 'together < 100 ms'), 'mid tiny')],
+  ],
+  'net-dubbel-bewaren': [
+    [['Er moet een even aantal enen zijn, dus de ontbrekende bit was een 0.', 'There must be an even number of ones, so the missing bit was a 0.'],
+      ['1', '?', '1', '0'].map((b, i) => box(24 + i * 50, 30, 40, 50, i === 3 ? 'code' : 'part', 4) + tx(44 + i * 50, 60, b, 'mid' + (i === 3 ? ' codetx' : ''))).join('') + tx(194, 100, L('controle', 'check'), 'mid tiny') + tx(94, 100, '= 0', 'mid tiny')],
+  ],
+  'net-als-een-server-uitvalt': [
+    [['Na drie keer geen antwoord haalt de bewaker de server uit de lijst.', 'After three missed answers the watcher takes the server off the list.'],
+      [0, 5, 10, 15].map((t, i) => tx(30 + i * 56, 30, t + ' s', 'mid tiny') + box(14 + i * 56, 40, 32, 24, i === 0 ? 'code' : 'paper', 4) + tx(30 + i * 56, 56, i === 0 ? 'ok' : '?', 'mid tiny' + (i === 0 ? ' codetx' : ''))).join('') + tx(198, 90, L('eruit', 'removed'), 'mid tiny bad')],
+  ],
+  'net-hoeveel-procent-altijd-aan': [
+    [['Drie schakels van 99 procent werken samen maar 97 procent van de tijd.', 'Three links of 99 per cent together work only 97 per cent of the time.'],
+      chain(['server 99%', 'database 99%', L('netwerk 99%', 'network 99%')], 30) + tx(120, 86, L('0,99 × 0,99 × 0,99 = 0,97', '0.99 × 0.99 × 0.99 = 0.97'), 'mid tiny')],
+  ],
+  'net-verdelen-over-veel-servers': [
+    [['Bij de finale zet het systeem tot 50 servers bij.', 'At the final the system adds up to 50 servers.'],
+      tx(50, 20, L('normaal', 'normal'), 'mid tiny') + Array.from({ length: 5 }, (_, i) => box(16 + i * 14, 34, 10, 26, 'part', 2)).join('') +
+      tx(170, 20, L('finale', 'final'), 'mid tiny') + Array.from({ length: 50 }, (_, i) => box(118 + (i % 10) * 11, 30 + Math.floor(i / 10) * 16, 8, 12, 'part', 1)).join('')],
+  ],
+  'net-een-kopie-dichtbij': [
+    [['Twintig vragen naar Amerika kosten 1,2 seconde, dichtbij een tiende seconde.', 'Twenty requests to America take 1.2 seconds, nearby a tenth of a second.'],
+      bars([[L('Amerika', 'America'), 120, L('1,2 s', '1.2 s'), 'weak'], [L('dichtbij', 'nearby'), 10, L('0,1 s', '0.1 s')]], 26, 36)],
+  ],
+  /* ---------- Apparaten ---------- */
+  'app-de-slimme-meter': [
+    [['’s Ochtends en ’s avonds telt de meter naar binnen, rond de middag naar buiten.', 'In the morning and evening the meter counts inwards, around midday outwards.'],
+      line('M20 60H228', 'w fine') + line('M20 60Q40 30 60 50T110 60Q130 100 150 60', 'sig') + line('M150 60Q180 20 210 50', 'sig') + tx(40, 20, L('erin', 'in'), 'mid tiny') + tx(96, 98, L('eruit', 'out'), 'mid tiny') + tx(190, 20, L('erin', 'in'), 'mid tiny') + tx(24, 116, '7:00', 'tiny') + tx(130, 116, '12:00', 'mid tiny') + tx(226, 116, '18:00', 'end tiny')],
+  ],
+  'app-een-videogesprek': [
+    [['Na het inpakken blijft er meer dan vierhonderd keer minder over.', 'After packing, more than four hundred times less is left.'],
+      bars([[L('zonder', 'without'), 90, '660 Mbit/s', 'weak'], [L('ingepakt', 'packed'), 2, L('1,5 Mbit/s', '1.5 Mbit/s')]], 26, 36)],
+  ],
+  'app-vak-decibel-en-gehoor': [
+    [['Elke 3 decibel erbij halveert hoe lang je oor het aankan.', 'Every 3 extra decibels halves how long your ear can take it.'],
+      bars([['80 dB', 120, '40 h'], ['83 dB', 60, '20 h'], ['86 dB', 30, '10 h'], ['104 dB', 2, '< 10 min', 'weak']], 8, 26)],
+  ],
+  'app-vak-golven-uit-elkaar-halen': [
+    [['Een akkoord geeft drie pieken: 262, 330 en 392.', 'A chord gives three peaks: 262, 330 and 392.'],
+      line('M20 100H228', 'w fine') + [[60, 70], [110, 60], [160, 66], [200, 24]].map(([x, h], i) => box(x - 6, 100 - h, 12, h, 'bar ' + (i < 3 ? 'strong' : 'weak'), 2)).join('') + tx(60, 114, '262', 'mid tiny') + tx(110, 114, '330', 'mid tiny') + tx(160, 114, '392', 'mid tiny') + tx(200, 114, L('boven', 'over'), 'mid tiny')],
+  ],
+  'app-vak-filters-uitgerekend': [
+    [['Boven ongeveer 1600 trillingen per seconde wordt het steeds zachter.', 'Above about 1,600 vibrations per second it gets quieter and quieter.'],
+      graph([[20, 30], [110, 30], [140, 40], [228, 96]]) + line('M120 12V104', 'w dash') + tx(120, 116, '1600', 'mid tiny')],
+  ],
+  'app-vak-modulatie-uitgerekend': [
+    [['In een strook van 20,5 miljoen passen ongeveer 100 FM-zenders.', 'About 100 FM stations fit in a strip 20.5 million wide.'],
+      Array.from({ length: 20 }, (_, i) => box(14 + i * 10.6, 40, 8, 30, i % 2 ? 'part' : 'field', 2)).join('') + tx(20, 90, L('87,5', '87.5'), 'tiny') + tx(226, 90, '108', 'end tiny') + tx(120, 24, L('± 100 zenders', '± 100 stations'), 'mid tiny')],
+  ],
+  'app-vak-hoeveel-bits-erdoor-passen': [
+    [['20 miljoen breed maal bijna 10 bits is 200 miljoen bits per seconde.', '20 million wide times almost 10 bits is 200 million bits per second.'],
+      tx(120, 40, '20 000 000 × log₂(1 + 1000)', 'mid tiny') + tx(120, 70, '≈ 20 000 000 × 10', 'mid tiny') + tx(120, 100, '= 200 Mbit/s', 'mid')],
+  ],
+  'app-vak-beeld-in-blokjes': [
+    [['Van 36 megabyte naar een paar megabyte: ongeveer tien keer kleiner.', 'From 36 megabytes to a few megabytes: about ten times smaller.'],
+      box(14, 14, 120, 90, 'paper', 3) + Array.from({ length: 6 }, (_, i) => line('M' + (14 + i * 20) + ' 14V104', 'w fine')).join('') + Array.from({ length: 4 }, (_, i) => line('M14 ' + (14 + i * 22.5) + 'H134', 'w fine')).join('') + tx(74, 116, '36 MB', 'mid tiny') +
+      arrow(140, 60, 170, 60) + box(178, 40, 40, 30, 'paper', 3) + tx(198, 84, '± 4 MB', 'mid tiny')],
+  ],
+  /* ---------- Grote ideeën ---------- */
+  'idee-wat-een-algoritme-is': [
+    [['Tanden poetsen: stappen, vier keer herhalen en één keuze.', 'Brushing teeth: steps, repeating four times and one choice.'],
+      steps(10, [L('borstel + pasta', 'brush + paste'), L('4 × poets 30 s', '4 × brush 30 s'), L('pasta over? spoel', 'paste left? rinse'), L('borstel terug', 'brush back')], 140)],
+  ],
+  'idee-sorteren': [
+    [['4, 3, 2, 1: na drie rondes en zes wissels staat alles op volgorde.', '4, 3, 2, 1: after three rounds and six swaps everything is in order.'],
+      ['4 3 2 1', '3 2 1 4', '2 1 3 4', '1 2 3 4'].map((r, i) => tx(30, 24 + i * 26, L('ronde ', 'round ') + i, 'tiny') + tx(150, 24 + i * 26, r, 'mid')).join('')],
+  ],
+  'idee-raad-het-getal': [
+    [['50, 25, 37: drie keer raden en het getal is gevonden.', '50, 25, 37: three guesses and the number is found.'],
+      line('M14 60H226', 'w') + [[14, '1'], [226, '100']].map(([x, s]) => tx(x as number, 80, s as string, 'mid tiny')).join('') +
+      [[120, '50', L('lager', 'lower')], [67, '25', L('hoger', 'higher')], [96, '37', L('goed!', 'yes!')]].map(([x, s, w], i) => dot(x as number, 60, i === 2 ? 'ok' : 'hot', 4) + tx(x as number, 44 - i * 12, s + ' ' + w, 'mid tiny')).join('')],
+  ],
+  'idee-de-kortste-route': [
+    [['Via park en bakker ben je in 6 minuten op school.', 'Via the park and the bakery you reach school in 6 minutes.'],
+      line('M30 60L110 24', 'w') + line('M30 60L110 96', 'w hot') + line('M110 96L110 24', 'w hot') + line('M110 24L210 60', 'w hot') + line('M110 96L210 60', 'w') +
+      dot(30, 60, 'part', 6) + dot(110, 24, 'part', 6) + dot(110, 96, 'part', 6) + dot(210, 60, 'ok', 6) +
+      tx(30, 84, L('huis', 'home'), 'mid tiny') + tx(110, 12, L('bakker', 'bakery'), 'mid tiny') + tx(110, 116, 'park', 'mid tiny') + tx(210, 84, L('school', 'school'), 'mid tiny') +
+      tx(64, 34, '4', 'tiny') + tx(64, 92, '2', 'tiny') + tx(116, 64, '1', 'tiny') + tx(164, 34, '3', 'tiny') + tx(164, 92, '7', 'tiny')],
+  ],
+  'idee-inpakken-zonder-verlies': [
+    [['A krijgt de korte code 0, B en C een langere: 14 bits worden er 10.', 'A gets the short code 0, B and C a longer one: 14 bits become 10.'],
+      tag(10, 20, 40, 'A = 0', 'code') + tag(60, 20, 46, 'B = 10') + tag(116, 20, 46, 'C = 11') + tx(14, 72, 'AAAABBC', 'tiny') + tx(120, 72, '0000 1010 11', 'tiny') + tx(120, 100, L('14 → 10 bits', '14 → 10 bits'), 'mid tiny')],
+  ],
+  'idee-fouten-zelf-herstellen': [
+    [['De bovenste rij en de rechterkolom kloppen niet: daar kruisen ze, daar zit de fout.', 'The top row and the right-hand column do not add up: they cross there, that is where the error is.'],
+      [['1', '1', '1'], ['1', '1', '0'], ['0', '1', '']].map((r, y) => r.map((b, x) => b ? box(70 + x * 34, 14 + y * 32, 28, 26, (x === 2 || y === 2) ? 'code' : (x === 1 && y === 0) ? 'hot' : 'part', 4) + tx(84 + x * 34, 32 + y * 32, b, 'mid tiny' + ((x === 2 || y === 2) ? ' codetx' : '')) : '').join('')).join('') + tx(200, 32, L('fout', 'wrong'), 'tiny bad')],
+  ],
+  'idee-hoe-snel-groeit-het-werk': [
+    [['Twintig kaarten: halveren kost 5 stappen, alle volgordes proberen 77 jaar.', 'Twenty cards: halving takes 5 steps, trying every order 77 years.'],
+      bars([[L('halveren', 'halving'), 4, L('5 stappen', '5 steps')], [L('volgordes', 'orders'), 100, L('77 jaar', '77 years'), 'weak']], 26, 36)],
+  ],
+  'idee-een-opdracht-die-zichzelf-aanroept': [
+    [['Elke schijf erbij: twee keer zoveel zetten plus één.', 'Every extra disc: twice as many moves plus one.'],
+      bars([[L('1 schijf', '1 disc'), 8, '1'], [L('2 schijven', '2 discs'), 24, '3'], [L('3 schijven', '3 discs'), 56, '7'], [L('4 schijven', '4 discs'), 120, '15']], 8, 26)],
+  ],
+  'idee-wat-een-computer-nooit-kan': [
+    [['Vanaf 6: 3, 10, 5, 16, 8, 4, 2, 1.', 'From 6: 3, 10, 5, 16, 8, 4, 2, 1.'],
+      graph([[20, 70], [44, 86], [68, 50], [92, 80], [116, 20], [140, 68], [164, 86], [188, 94], [212, 98]]) + ['6', '3', '10', '5', '16', '8', '4', '2', '1'].map((s, i) => tx(20 + i * 24, 116, s, 'mid tiny')).join('')],
+  ],
+  /* ---------- Werken met data ---------- */
+  'data-grafiek-lezen': [
+    [['Eén meting van 35 graden trekt het gemiddelde van 21 naar 24.', 'One reading of 35 degrees pulls the average from 21 to 24.'],
+      graph([[30, 80], [70, 76], [110, 24], [150, 76], [190, 68]]) + dot(110, 24, 'hot', 4) + line('M20 58H228', 'w dash') + tx(226, 52, '24', 'end tiny') + line('M20 74H228', 'w fine') + tx(226, 90, '21', 'end tiny')],
+  ],
+  'data-hoe-een-database-zoekt': [
+    [['Een miljoen rijen: een half miljoen keer kijken, of 20 keer met een register.', 'A million rows: looking half a million times, or 20 times with an index.'],
+      bars([[L('zonder', 'without'), 100, '500 000', 'weak'], [L('register', 'index'), 2, '20']], 26, 36)],
+  ],
+  'data-tabellen-en-valkuilen': [
+    [['Het gemiddelde is 400 duizend, het middelste huis kost 250 duizend.', 'The average is 400 thousand, the middle house costs 250 thousand.'],
+      [200, 220, 250, 260, 1070].map((v, i) => box(30 + i * 38, 104 - v / 12, 24, v / 12, 'bar ' + (i === 2 ? 'strong' : 'weak'), 2)).join('') + line('M20 71H228', 'w dash') + tx(24, 66, L('gemiddeld', 'average'), 'tiny')],
+  ],
+  'data-tekens-en-emojis': [
+    [['c, a en f kosten één byte, é twee, € drie en een emoji vier.', 'c, a and f cost one byte, é two, € three and an emoji four.'],
+      [['c', 1], ['a', 1], ['f', 1], ['é', 2], ['€', 3], ['', 4]].map(([s, n], i) => (s ? tx(30 + i * 36, 30, s as string, 'mid') : '<circle cx="210" cy="25" r="8" class="hot"/>') + Array.from({ length: n as number }, (_, j) => box(20 + i * 36, 42 + j * 14, 20, 10, 'part', 2)).join('')).join('')],
+  ],
+  /* ---------- Ruimtevaart ---------- */
+  'ruimte-hoe-een-raket-omhoog-komt': [
+    [['De motoren duwen meer dan de raket weegt: wat over is, maakt hem sneller.', 'The engines push more than the rocket weighs: what is left over makes it faster.'],
+      box(100, 14, 40, 70, 'part', 8) + arrow(120, 112, 120, 88) + tx(132, 108, L('duw 750 000', 'push 750,000'), 'tiny') + arrow(80, 30, 80, 90) + tx(14, 100, L('gewicht 500 000', 'weight 500,000'), 'tiny')],
+  ],
+  'ruimte-waarom-een-raket-in-stukken-gaat': [
+    [['Maar 3 procent van de raket komt in een baan.', 'Only 3 per cent of the rocket reaches orbit.'],
+      box(40, 20, 160, 30, 'paper', 4) + box(40, 20, 5, 30, 'hot', 2) + tx(42, 66, L('3% lading', '3% cargo'), 'tiny') + tx(196, 66, L('97% brandstof en tanks', '97% fuel and tanks'), 'end tiny')],
+  ],
+  'ruimte-vallen-en-toch-missen': [
+    [['Ruim 42 000 kilometer in 92 minuten: bijna 8 kilometer per seconde.', 'Over 42,000 kilometres in 92 minutes: almost 8 kilometres per second.'],
+      globe(120, 60, 34) + '<circle cx="120" cy="60" r="50" class="w dash"/>' + dot(170, 60, 'chip', 5) + arrow(170, 60, 170, 30) + tx(200, 108, '92 min', 'mid tiny')],
+  ],
+  'ruimte-wat-satellieten-doen': [
+    [['Hoog boven de evenaar ziet de weersatelliet steeds hetzelfde stuk aarde.', 'High above the equator the weather satellite always sees the same part of the Earth.'],
+      globe(60, 60, 30) + dot(200, 60, 'chip', 6) + line('M194 56L78 42M194 64L78 78', 'w dash') + tx(200, 86, '36 000 km', 'mid tiny')],
+  ],
+  'ruimte-hoe-je-telefoon-weet-waar-je-bent': [
+    [['Een duizendste seconde fout is 300 kilometer, een miljoenste nog 300 meter.', 'A thousandth of a second off is 300 kilometres, a millionth still 300 metres.'],
+      bars([['1/1000 s', 120, '300 km', 'weak'], ['1/1 000 000 s', 12, '300 m']], 26, 36)],
+  ],
+  'ruimte-leven-in-het-ruimtestation': [
+    [['Van 3240 liter water hoeft er maar zo’n 65 liter bij te komen.', 'Of 3,240 litres of water only about 65 litres need to be added.'],
+      bars([[L('nodig', 'needed'), 120, '3240 l'], [L('erbij', 'added'), 3, '65 l', 'weak']], 26, 36)],
+  ],
+  'ruimte-praten-met-een-ruimtesonde': [
+    [['Een signaal naar Voyager is bijna 23 uur onderweg.', 'A signal to Voyager takes almost 23 hours.'],
+      globe(24, 60, 12) + line('M40 60H200', 'w dash') + dot(214, 60, 'chip', 5) + tx(120, 50, L('± 23 uur', '± 23 hours'), 'mid tiny') + tx(214, 84, 'Voyager 1', 'mid tiny')],
+  ],
+  'ruimte-landen-op-mars': [
+    [['Het hitteschild doet het meeste remwerk, de raketten het laatste stukje.', 'The heat shield does most of the braking, the rockets the last bit.'],
+      bars([[L('hitteschild', 'heat shield'), 111, '18 500'], [L('parachute', 'parachute'), 7, '1200'], [L('raketten', 'rockets'), 2, '300']], 10, 32)],
+  ],
 };

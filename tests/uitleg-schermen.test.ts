@@ -4,30 +4,13 @@ import { KIJK_DATA } from '../src/content/kijk-index.gen';
 /*
  * Meer uitleg vóór de vragen (wens Rene, 18 dec 2026): elke kijkles heeft minstens vijf uitlegschermen.
  * Extra kaarten staan in src/content/meer-uitleg/, achter de kaarten die de les al had.
- * De lijst NOG_KORT wordt alleen korter: een les die vijf kaarten heeft, gaat eruit.
  */
 const MIN = 5;
-const NOG_KORT = new Set<string>([
-  'net-hoe-een-website-werkt', 'net-hoe-een-zoekmachine-kiest', 'net-een-bron-nakijken', 'net-een-foto-nakijken', 'net-wat-apps-over-je-weten',
-  'net-van-begin-tot-eind-versleuteld', 'net-koper-en-glasvezel', 'net-kabels-onder-de-zee', 'net-zendmasten-en-cellen',
-  'net-wat-er-gebeurt-als-je-belt', 'net-internet-via-satellieten', 'net-wat-er-in-een-datacenter-staat', 'net-koelen-en-stroom', 'net-de-cloud',
-  'net-een-tik-op-verstuur', 'net-dubbel-bewaren', 'net-als-een-server-uitvalt', 'net-hoeveel-procent-altijd-aan', 'net-verdelen-over-veel-servers',
-  'net-een-kopie-dichtbij', 'net-inloggen-zonder-wachtwoord', 'net-digitaal-bewijzen', 'app-de-slimme-meter', 'app-een-videogesprek',
-  'app-vak-decibel-en-gehoor', 'app-vak-golven-uit-elkaar-halen', 'app-vak-filters-uitgerekend', 'app-vak-modulatie-uitgerekend',
-  'app-vak-hoeveel-bits-erdoor-passen', 'app-vak-beeld-in-blokjes', 'idee-wat-een-algoritme-is', 'idee-sorteren', 'idee-raad-het-getal',
-  'idee-de-kortste-route', 'idee-inpakken-zonder-verlies', 'idee-fouten-zelf-herstellen', 'idee-hoe-snel-groeit-het-werk',
-  'idee-een-opdracht-die-zichzelf-aanroept', 'idee-wat-een-computer-nooit-kan', 'data-grafiek-lezen', 'data-hoe-een-database-zoekt',
-  'data-tabellen-en-valkuilen', 'data-tekens-en-emojis', 'ruimte-hoe-een-raket-omhoog-komt', 'ruimte-waarom-een-raket-in-stukken-gaat',
-  'ruimte-vallen-en-toch-missen', 'ruimte-wat-satellieten-doen', 'ruimte-hoe-je-telefoon-weet-waar-je-bent', 'ruimte-leven-in-het-ruimtestation',
-  'ruimte-praten-met-een-ruimtesonde', 'ruimte-landen-op-mars',
-]);
 
 describe('uitleg vóór de vragen', () => {
   const lessons = KIJK_DATA.flatMap((c) => c.lessons);
   it('geeft elke kijkles minstens vijf uitlegschermen', () => {
-    expect(lessons.filter((l) => l.n[0] < MIN && !NOG_KORT.has(l.slug)).map((l) => l.slug + ': ' + l.n[0])).toEqual([]);
-  });
-  it('houdt de lijst nog te kort bij: een les met genoeg uitleg staat er niet meer in', () => {
-    expect([...NOG_KORT].filter((s) => (lessons.find((l) => l.slug === s)?.n[0] ?? MIN) >= MIN)).toEqual([]);
+    expect(lessons.length).toBeGreaterThan(400);
+    expect(lessons.filter((l) => l.n[0] < MIN).map((l) => l.slug + ': ' + l.n[0])).toEqual([]);
   });
 });
