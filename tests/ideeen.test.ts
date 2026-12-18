@@ -20,7 +20,7 @@ describe('Ideeën achter de computer', () => {
   it('staat als extra route in Computer bouwen, met een leerdoelvraag', () => {
     for (const c of [nl, en]) expect(c.chapters.some((x) => x.id === IDEEEN_CHAPTER_ID)).toBe(true);
     expect(pathOf('computer')!.extra).toContain(IDEEEN_CHAPTER_ID);
-    expect(readFileSync('src/content/pad-programma.ts', 'utf8')).toContain("'" + IDEEEN_CHAPTER_ID + "': [");
+    expect(readFileSync('src/content/pad-programma.ts', 'utf8')).toContain("'" + IDEEEN_CHAPTER_ID + "-1': [");
     expect(readFileSync('src/main.ts', 'utf8')).toContain('renderIdeeenLesson(h)');
   });
   it('de proefjes rekenen eerlijk', () => {

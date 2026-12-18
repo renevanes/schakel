@@ -101,7 +101,7 @@ export const PATHS: PathDef[] = [
     learn: t('Hoe bits over één draad gaan, hoe pakketjes hun weg vinden en hoe het internet via kabels, masten en datacenters altijd aan blijft.'), after: [],
   },  {
     key: 'apparaten', title: t('Hoe apparaten werken'), sub: t('Geluid, radio, beeld en de apparaten om je heen, van trilling tot scherm'), icon: 'sound',
-    chapters: [PV.apparaten, APP_CHAPTER_ID], extraParts: ['29-11'], planned: [],
+    chapters: [PV.apparaten, APP_CHAPTER_ID], extraParts: ['29-11', '29-12'], planned: [],
     needs: t('Alles kan op het scherm. Zet het geluid aan: bij een paar proefjes hoor je de toon die je maakt. Voor de bouwles De toonzoemer gebruik je een prikbord, het tikkerblokje (NE555), een draaiknop, een toonzoemer, een plat emmertje en twee stroomremmen.'),
     learn: t('Hoe een apparaat een trilling, een golf of licht omzet in een signaal, het verstuurt en er weer geluid of beeld van maakt.'), after: [],
   },

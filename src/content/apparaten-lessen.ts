@@ -18,6 +18,7 @@ import { IN_HUIS_LESSEN } from './apparaten/apparaten-in-huis';
 import { WAAR_BEN_JE_LESSEN } from './apparaten/waar-ben-je';
 import { TELEFOON_LESSEN } from './apparaten/je-telefoon-van-binnen';
 import { SIGNALEN_LESSEN } from './apparaten/vakroute-signalen';
+import { ENERGIE_VAK_LESSEN } from './apparaten/vakroute-energie';
 import { KETEN_VIDEO_LES, SLIMME_METER_LES } from './keten-lessen';
 
 export const APP_CHAPTER_ID = 29;
@@ -29,18 +30,21 @@ export const APP_CHAPTER = {
 };
 
 /** De delen van het hoofdstuk, elk met een eigen mijlpaal op de padpagina (sleutel '29-1', '29-2' ...). */
-export const APP_PARTS: { title: Words; sub: Words; first: string }[] = [
+export const APP_PARTS: { title: Words; sub: Words; first: string; nr?: number }[] = [
   { title: ['Geluid', 'Sound'], sub: ['Wat geluid is, hoe je oor werkt en hoe een luidspreker, een toon en een versterker werken', 'What sound is, how your ear works and how a loudspeaker, a tone and an amplifier work'], first: 'app-wat-geluid-is' },
   { title: ['Geluid als getallen', 'Sound as numbers'], sub: ['Hoe een golf getallen wordt, hoe die weer geluid worden en hoe een liedje klein genoeg wordt om te streamen', 'How a wave becomes numbers, how they become sound again and how a song gets small enough to stream'], first: 'app-meten-op-vaste-tijden' },
   { title: ['Radio', 'Radio'], sub: ['Golven zonder lucht, zender en draaggolf, AM en FM, afstemmen, de ontvanger, digitale radio en wifi', 'Waves without air, transmitter and carrier, AM and FM, tuning, the receiver, digital radio and wifi'], first: 'app-golven-zonder-lucht' },
   { title: ['Beeld', 'Pictures'], sub: ['Hoe je oog ziet, pixels, kleur uit drie lampjes, beweging, de camera en beeld kleiner maken', 'How your eye sees, pixels, colour from three lights, movement, the camera and making pictures smaller'], first: 'app-hoe-je-oog-ziet' },
   { title: ['Televisie en schermen', 'TV and screens'], sub: ['Lijn voor lijn, het beeldsignaal, LCD, OLED, beeld over een kabel, van uitzending tot stream en het aanraakscherm', 'Line by line, the video signal, LCD, OLED, pictures over a cable, from broadcast to stream and the touchscreen'], first: 'app-lijn-voor-lijn' },
-  { title: ['Energie', 'Energy'], sub: ['Batterij en accu, soorten batterijen, waarom een accu slijt, watt en kilowattuur, het stopcontact, veilig met stroom, het stroomnet, zon en wind, zonnestroom over het jaar, opslaan en het net in balans', 'Batteries and rechargeables, kinds of batteries, why a battery wears out, watts and kilowatt-hours, the socket, safety with electricity, the grid, sun and wind, solar power over the year, storage and a balanced grid'], first: 'app-wat-er-in-een-batterij-gebeurt' },
+  { title: ['Batterijen en accu’s', 'Batteries and rechargeables'], sub: ['Wat er in een batterij gebeurt, de accu, soorten batterijen en waarom een accu slijt', 'What happens inside a battery, the rechargeable battery, kinds of batteries and why a battery wears out'], first: 'app-wat-er-in-een-batterij-gebeurt' },
+  { title: ['Stroom in huis', 'Power at home'], sub: ['Watt en kilowattuur, het stopcontact, veilig met stroom en de oplader', 'Watts and kilowatt-hours, the socket, safety with electricity and the charger'], first: 'app-watt-en-kilowattuur', nr: 13 },
+  { title: ['Zon, wind en het stroomnet', 'Sun, wind and the power grid'], sub: ['Het stroomnet, zonnepanelen, windmolens, energie opslaan, het net in balans en de slimme meter', 'The power grid, solar panels, wind turbines, storing energy, a balanced grid and the smart meter'], first: 'app-het-stroomnet', nr: 14 },
   { title: ['Magneten en motoren', 'Magnets and motors'], sub: ['Hoe stroom een magneet maakt, hoe een motor draait, hoe een dynamo stroom maakt, hoe een motor precies naar een stand gaat en hoe een elektrische fiets en auto rijden', 'How current makes a magnet, how a motor turns, how a dynamo makes electricity, how a motor goes exactly to a position and how an e-bike and an electric car run'], first: 'app-stroom-maakt-een-magneet' },
   { title: ['Apparaten in huis', 'Appliances at home'], sub: ['Hoe de magnetron, de inductieplaat, de koelkast, de wasmachine en de afstandsbediening werken', 'How the microwave, the induction hob, the fridge, the washing machine and the remote control work'], first: 'app-de-magnetron' },
   { title: ['Waar ben je?', 'Where are you?'], sub: ['Hoe GPS je plek uitrekent, hoe sonar en radar met een echo meten en hoe je telefoon voelt hoe hij staat', 'How GPS works out your place, how sonar and radar measure with an echo and how your phone senses which way it is held'], first: 'app-gps-en-satellieten' },
   { title: ['Je telefoon van binnen', 'Inside your phone'], sub: ['Welke apparaten er samen in je telefoon zitten, hoe een foto in je galerij komt en hoe je met pas of telefoon betaalt', 'Which devices sit together in your phone, how a photo gets into your gallery and how you pay with a card or phone'], first: 'app-alles-in-je-zak' },
   { title: ['Signalen uitgerekend', 'Signals worked out'], sub: ['Decibel, golven uit elkaar halen, filters, modulatie, hoeveel bits erdoor passen en beeld in blokjes, met de sommen erbij', 'Decibels, taking waves apart, filters, modulation, how many bits fit through and pictures in blocks, with the sums'], first: 'app-vak-decibel-en-gehoor' },
+  { title: ['Energie uitgerekend', 'Energy worked out'], sub: ['Een accu doorgerekend, verlies in de draad, een motor regelen en het beste punt van een zonnepaneel, met de sommen erbij', 'A battery worked out, loss in the wire, controlling a motor and the best point of a solar panel, with the sums included'], first: 'app-vak-accu-doorgerekend' },
 ];
 
 /** Onweer: hoeveel seconden tussen bliksem en donder, per ronde van het proefje. */
@@ -417,4 +421,5 @@ export const APP_LESSONS: PcLesson[] = [
   ...TELEFOON_LESSEN,
   KETEN_VIDEO_LES,
   ...SIGNALEN_LESSEN,
+  ...ENERGIE_VAK_LESSEN,
 ];

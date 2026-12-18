@@ -1,5 +1,25 @@
 [
   {
+    "version": "0.344",
+    "date": "2026-12-18",
+    "changes": [
+      "Grote hoofdstukken zijn in kleinere delen van 3 tot 8 lessen gesplitst, zoals Energie in Batterijen en accu's, Stroom in huis en Zon, wind en het stroomnet.",
+      "Elk nieuw deel heeft een eigen leerdoelvraag, mijlpaal en denkpuzzel.",
+      "Pc samenstellen heeft In elkaar zetten en aanzetten nu als één hoofdstuk.",
+      "Oude links naar gesplitste hoofdstukken gaan vanzelf naar het eerste deel."
+    ]
+  },
+  {
+    "version": "0.343",
+    "date": "2026-12-18",
+    "changes": [
+      "Hoe apparaten werken heeft een nieuw hoofdstuk op Technisch niveau bij Verdieping: Energie uitgerekend, met vier lessen over een accu doorrekenen, verlies in de draad, een motor regelen en het beste punt van een zonnepaneel.",
+      "Elke les heeft een rekenproefje, tekeningen bij elke uitlegkaart en drie kernpunten, en het hoofdstuk heeft een denkpuzzel over een fietsaccu.",
+      "De les Koelen en stroom in Netwerk heeft een uitstapje naar Verlies in de draad.",
+      "Vier nieuwe begrippen: inwendige weerstand, H-brug, HVDC en MPPT."
+    ]
+  },
+  {
     "version": "0.342",
     "date": "2026-12-18",
     "changes": [
