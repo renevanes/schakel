@@ -1,5 +1,12 @@
 [
   {
+    "version": "0.360",
+    "date": "2026-12-18",
+    "changes": [
+      "De kortste uitlegkaarten zijn aangevuld, zodat elke uitlegkaart nu een paar zinnen uitleg heeft."
+    ]
+  },
+  {
     "version": "0.359",
     "date": "2026-12-18",
     "changes": [
