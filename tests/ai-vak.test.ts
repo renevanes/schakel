@@ -4,8 +4,9 @@ import { AI_TECH_LESSONS } from '../src/content/ai-lessen';
 import { loraOk, loraParams, loraShare, modelGB, quantOk, quantize, confusion, evalOk, stdErr, ATT_Q, LINE_IMG, TINY_START, attOk, attend, convParams, convSize, convolve, kernelOk, tinyPass, tinyStep, MATRIX_START, MATRIX_W, VALLEY_START, chainSlope, crossEntropy, descend, dot, layerParams, lossOk, matVec, matrixOk, mse, relu, scoreSlopes, softmax, valleyLoss, valleyOk } from '../src/ai-vak-core';
 
 describe('vakroute Hoe AI werkt', () => {
-  it('staat achteraan in Onder de motorkap, met niveauteksten op elke kaart', () => {
-    expect(AI_TECH_LESSONS.slice(-AI_VAK_LESSONS.length)).toEqual(AI_VAK_LESSONS);
+  it('staat in Onder de motorkap, aaneengesloten, met niveauteksten op elke kaart', () => {
+    const at = AI_TECH_LESSONS.indexOf(AI_VAK_LESSONS[0]);
+    expect(AI_TECH_LESSONS.slice(at, at + AI_VAK_LESSONS.length)).toEqual(AI_VAK_LESSONS);
     for (const l of AI_VAK_LESSONS) {
       expect(l.cards.length, l.slug).toBeGreaterThanOrEqual(5);
       for (const c of l.cards) expect(c.levels?.bouwer && c.levels?.maker, l.slug + ' ' + c.h[0]).toBeTruthy();

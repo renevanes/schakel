@@ -13,6 +13,7 @@ import { MOTOR_WIDGETS } from './ai-motor';
 import { TAAL_WIDGETS } from './ai-taal';
 import { STAP_WIDGETS } from './ai-stap';
 import { AI_VAK_WIDGETS } from './ai-vak';
+import { AI_DIEP_WIDGETS } from './ai-diep';
 import { ZIEN_WIDGETS } from './ai-zien';
 import { EIND_WIDGETS, importProject } from './ai-eind';
 import { SOFTWARE_WIDGETS } from './ai-software';
@@ -34,6 +35,7 @@ const WIDGETS: Record<string, Widget> = {
   ...TAAL_WIDGETS,
   ...STAP_WIDGETS,
   ...AI_VAK_WIDGETS,
+  ...AI_DIEP_WIDGETS,
   ...ZIEN_WIDGETS,
   ...EIND_WIDGETS,
   ...VERHAAL_AI_WIDGETS,
