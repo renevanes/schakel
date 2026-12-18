@@ -257,4 +257,29 @@ export const BEV_KERNPUNTEN: Record<string, Point[]> = {
     ['Elke openbare sleutel hoort bij vaste adressen, en een pakketje moet bij allebei passen.', 'Each public key belongs to fixed addresses, and a packet must match both.'],
     ['Wie geen goede sleutel heeft, krijgt geen antwoord.', 'Whoever has no good key gets no answer.'],
   ],
+  'net-wachtwoordkluis': [
+    ['Een wachtwoordkluis maakt en bewaart voor elke site een lang, willekeurig wachtwoord, zodat één lek de rest niet raakt.', 'A password safe makes and keeps a long, random password for every site, so one leak does not affect the rest.'],
+    ['De kluis vult niets in op een nepsite met een ander adres, en dat is een waarschuwing.', 'The safe fills in nothing on a fake site with a different address, and that is a warning.'],
+    ['De kluis is zo sterk als het hoofdwachtwoord: een lange zin die je nergens anders gebruikt.', 'The safe is as strong as the master password: a long sentence you use nowhere else.'],
+  ],
+  'net-account-terug': [
+    ['Een account wordt overgenomen met een gelekt wachtwoord, een nepsite, een doorgestuurde code of je telefoonnummer.', 'An account is taken over with a leaked password, a fake site, a forwarded code or your phone number.'],
+    ['Herstelcodes op papier zijn de nooduitgang als je telefoon of wachtwoord weg is.', 'Recovery codes on paper are the emergency exit when your phone or password is gone.'],
+    ['Na het herstel: nieuw wachtwoord, alle apparaten uitloggen, herstelgegevens en doorstuurregels nakijken.', 'After recovery: new password, log out all devices, check recovery details and forwarding rules.'],
+  ],
+  'net-vak-inbreken-met-toestemming': [
+    ['Bij een pentest valt een beveiliger systemen aan met toestemming, om lekken te vinden voordat een inbreker dat doet.', 'In a pentest a security tester attacks systems with permission, to find holes before an intruder does.'],
+    ['Vooraf staat vast wat getest mag worden, wanneer en hoe ver; daarbuiten is het strafbaar.', 'Beforehand it is fixed what may be tested, when and how far; outside that it is a crime.'],
+    ['Een lek zonder opdracht meld je bij de eigenaar, zonder verder te kijken dan nodig.', 'A hole found without an assignment you report to the owner, without looking further than needed.'],
+  ],
+  'net-vak-een-aanval-afhandelen': [
+    ['Een aanval afhandelen gaat in stappen: ontdekken, indammen, opruimen, herstellen en terugkijken.', 'Handling an attack goes in steps: detect, contain, clean up, restore and look back.'],
+    ['Eerst sporen veiligstellen, dan isoleren: in het geheugen zit bewijs dat bij uitzetten verdwijnt.', 'First secure traces, then isolate: the memory holds evidence that disappears when switched off.'],
+    ['Een datalek meld je binnen 72 uur bij de Autoriteit Persoonsgegevens.', 'A data breach is reported within 72 hours to the Dutch Data Protection Authority.'],
+  ],
+  'net-vak-verdachte-software-bekijken': [
+    ['Een verdacht bestand bekijk je van buiten of in een afgesloten zandbak, nooit op je gewone computer.', 'You examine a suspicious file from outside or in a sealed-off sandbox, never on your own computer.'],
+    ['Statisch kijk je naar vingerafdruk en tekst; dynamisch zie je wat het programma doet en waar het contact zoekt.', 'Statically you look at fingerprint and text; dynamically you see what the program does and where it seeks contact.'],
+    ['Gedeelde sporen laten andere organisaties dezelfde aanval herkennen.', 'Shared traces let other organisations recognise the same attack.'],
+  ],
 };

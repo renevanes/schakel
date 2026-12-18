@@ -163,4 +163,12 @@ export const UI_BEVEILIGING: Record<string, string> = {
   "Erdoor": "Through",
   "Geweigerd": "Refused",
   "Alles goed. Sleutel en afzender moeten bij elkaar horen; al het andere verdwijnt zonder antwoord.": "All correct. Key and sender must belong together; everything else disappears without an answer.",
+  "Alles goed. De kluis is zo sterk als je hoofdwachtwoord, en vult niets in op een nepsite.": "All correct. The safe is as strong as your master password, and fills in nothing on a fake site.",
+  "Goed: eerst zelf terug naar binnen, dan de inbreker eruit, en dan anderen waarschuwen.": "Right: first get back in yourself, then get the intruder out, and then warn others.",
+  "Mag": "Allowed",
+  "Mag niet": "Not allowed",
+  "Alles goed. Toestemming vooraf, binnen de afspraken, en netjes melden.": "All correct. Permission beforehand, within the agreements, and report properly.",
+  "Goed: zonder voorbereiding geen snelle afhandeling, en zonder terugkijken gebeurt het opnieuw.": "Right: without preparation no quick handling, and without looking back it happens again.",
+  "Gevaarlijk": "Dangerous",
+  "Alles goed. Kijk van buiten of in een zandbak, en deel sporen zonder gegevens van anderen.": "All correct. Look from outside or in a sandbox, and share traces without other people’s data.",
 };
