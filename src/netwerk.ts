@@ -19,6 +19,7 @@ import { APP_VRAGEN, BRON_TEKENS, FOTO_AANWIJZINGEN, MEELEZEN_KEUZES, MEELEZERS,
 import { BEWIJS_CASES, PASSKEY_SITUATIES } from './content/vertrouwen-lessen';
 import { VERSTUUR_STAPPEN, VERSTUUR_START } from './content/keten-lessen';
 import { HERSTEL_START, HERSTEL_STAPPEN, INCIDENT_START, INCIDENT_STAPPEN, KLUIS_KEUZES, PENTEST_KEUZES, ZANDBAK_KEUZES } from './content/beveiliging/veilig-extra';
+import { CHAT_RIJEN, COOKIE_RIJEN, DEKKING_RIJEN, DNS_START, DNS_STAPPEN, GASTEN_RIJEN, KASTJE_RIJEN, MAIL_START, MAIL_STAPPEN, PUSH_START, PUSH_STAPPEN, STATUS_KEUZES, STATUS_RONDES, STORING_START, STORING_STAPPEN, THUISADRES_RIJEN } from './content/web-en-thuis-lessen';
 import './netwerk.css';
 
 const w = (x: Words): string => x[lang === 'en' ? 1 : 0];
@@ -294,6 +295,17 @@ const WIDGETS: Record<string, Widget> = {
   pentest: twoWayWidget(PENTEST_KEUZES, ['check', () => t('Mag')], ['x', () => t('Mag niet')], () => t('Alles goed. Toestemming vooraf, binnen de afspraken, en netjes melden.')),
   incident: orderWidget(INCIDENT_STAPPEN, INCIDENT_START, () => t('Goed: zonder voorbereiding geen snelle afhandeling, en zonder terugkijken gebeurt het opnieuw.')),
   zandbak: twoWayWidget(ZANDBAK_KEUZES, ['check', () => t('Veilig')], ['x', () => t('Gevaarlijk')], () => t('Alles goed. Kijk van buiten of in een zandbak, en deel sporen zonder gegevens van anderen.')),
+  dnsweg: orderWidget(DNS_STAPPEN, DNS_START, () => t('Goed: zo wordt een naam een nummer, en de volgende keer gaat het meteen.')),
+  status: keuzeRondes(STATUS_RONDES.length, (i) => w(STATUS_RONDES[i].wat), (i) => STATUS_RONDES[i].code, STATUS_KEUZES, (v) => String(v), t('Codes met een 2 zijn goed, met een 3 verhuisd, met een 4 jouw kant en met een 5 de kant van de server.'), (i) => t('Goed: ') + STATUS_RONDES[i].code + '.', t('Aan het eerste cijfer zie je al wie er iets mis deed.')),
+  cookies: twoWayWidget(COOKIE_RIJEN, ['check', () => t('Nodig')], ['x', () => t('Volgt je')], () => t('Alles goed. Wat de site zelf nodig heeft mag, volgen over sites heen mag je weigeren.')),
+  mailweg: orderWidget(MAIL_STAPPEN, MAIL_START, () => t('Goed: zo gaat een e-mail van server naar server tot in de postbus.')),
+  vinkjes: twoWayWidget(CHAT_RIJEN, ['check', () => t('Server ziet het')], ['x', () => t('Server ziet het niet')], () => t('Alles goed. De server bezorgt, maar kan de inhoud niet lezen.')),
+  push: orderWidget(PUSH_STAPPEN, PUSH_START, () => t('Goed: één open lijntje voor alle apps samen spaart je batterij.')),
+  kastje: twoWayWidget(KASTJE_RIJEN, ['check', () => t('Router')], ['x', () => t('Provider')], () => t('Alles goed. De router regelt je huis, de provider de weg erbuiten.')),
+  thuisadres: twoWayWidget(THUISADRES_RIJEN, ['check', () => t('Thuisadres')], ['x', () => t('Op internet')], () => t('Alles goed. Adressen met 10, 172.16 tot 172.31 en 192.168 zijn voor binnenshuis.')),
+  dekking: twoWayWidget(DEKKING_RIJEN, ['check', () => t('Helpt')], ['x', () => t('Helpt niet')], () => t('Alles goed. Vrij ophangen, en een tweede punt liefst met een kabel.')),
+  gasten: twoWayWidget(GASTEN_RIJEN, ['check', () => t('Gastnetwerk')], ['x', () => t('Eigen netwerk')], () => t('Alles goed. Wat je niet kent of vertrouwt, zet je apart.')),
+  storing: orderWidget(STORING_STAPPEN, STORING_START, () => t('Goed: bij elke stap sluit je een schakel uit.')),
   ketenverstuur: orderWidget(VERSTUUR_STAPPEN, VERSTUUR_START, () => t('Goed: in een fractie van een seconde door zes lagen techniek, van vinger tot scherm.')),
 };
 

@@ -6,6 +6,7 @@ import { CERTIFICAAT_VAKTERMEN_EN } from './vaktermen/beveiliging-certificaten';
 import { INLOG_VAKTERMEN_EN } from './vaktermen/beveiliging-inloggen';
 import { OPSLAG_VAKTERMEN_EN } from './vaktermen/beveiliging-opslag';
 import { VERDEDIGEN_VAKTERMEN_EN } from './vaktermen/beveiliging-verdedigen';
+import { WEB_VAKTERMEN_EN } from './vaktermen/web-en-thuis';
 import { DRAADLOOS_VAKTERMEN_EN } from './vaktermen/draadloos';
 import { ENERGIE_VAK_VAKTERMEN_EN } from './vaktermen/energie-vak';
 import { AI_SCHAAL_VAKTERMEN_EN } from './vaktermen/ai-schaal';
@@ -17,6 +18,7 @@ export const vaktermenEn: Record<string, VaktermText> = {
   ...INLOG_VAKTERMEN_EN,
   ...OPSLAG_VAKTERMEN_EN,
   ...VERDEDIGEN_VAKTERMEN_EN,
+  ...WEB_VAKTERMEN_EN,
   ...DRAADLOOS_VAKTERMEN_EN,
   ...ENERGIE_VAK_VAKTERMEN_EN,
   ...AI_SCHAAL_VAKTERMEN_EN,

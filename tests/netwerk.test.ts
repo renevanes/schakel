@@ -13,8 +13,8 @@ const verhaal = (k: string): string[] => PAD_VERHALEN.find((v) => v.pad === k)!.
 
 describe('Netwerk en veiligheid', () => {
   it('heeft vijfenvijftig lessen met uitleg, een proefje en vragen, in het Nederlands en het Engels', () => {
-    expect(NET_LESSONS).toHaveLength(55);
-    expect(new Set(NET_LESSONS.map((l) => l.widget.w)).size).toBe(55);
+    expect(NET_LESSONS).toHaveLength(66);
+    expect(new Set(NET_LESSONS.map((l) => l.widget.w)).size).toBe(66);
     const src = readFileSync('src/netwerk.ts', 'utf8');
     for (const l of NET_LESSONS) {
       expect(l.slug).toMatch(/^net-[a-z0-9-]+$/);
