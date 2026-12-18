@@ -119,7 +119,7 @@ export const AI_NIVEAUS: Record<string, Record<number, Lv>> = {
     },
     3: {
       bouwer: ['Ook de gewichten van een netwerk stelt niemand met de hand in. Na een fout berekent terugrekenen (backpropagation) voor elk gewicht hoeveel het bijdroeg, van de uitgang naar voren. Elk gewicht zet dan een klein stapje.', 'Nobody sets the weights of a network by hand either. After an error, backpropagation calculates for each weight how much it contributed, from the output backwards. Each weight then takes a small step.'],
-      maker: ['Terugrekenen past de kettingregel laag voor laag toe en geeft ∂L/∂w voor elk gewicht in één ronde terug. Met gradiëntafdaling wordt dan w ← w − η · ∂L/∂w. Hoe dat precies gaat, staat in de extra route Onder de motorkap.', 'Backpropagation applies the chain rule layer by layer and gives ∂L/∂w for every weight in one backward round. With gradient descent this becomes w ← w − η · ∂L/∂w. How that works exactly is in the extension Under the hood.'],
+      maker: ['Terugrekenen past de kettingregel laag voor laag toe en geeft ∂L/∂w voor elk gewicht in één ronde terug. Met gradiëntafdaling wordt dan w ← w − η · ∂L/∂w. Hoe dat precies gaat, staat in het hoofdstuk Onder de motorkap van AI.', 'Backpropagation applies the chain rule layer by layer and gives ∂L/∂w for every weight in one backward round. With gradient descent this becomes w ← w − η · ∂L/∂w. How that works exactly is in the chapter Under the hood of AI.'],
     },
   },
   'ai-plaatjes-herkennen': {

@@ -11,7 +11,7 @@ export const TOEKOMST_CHAPTER_ID = 27;
 export const TOEKOMST_CHAPTER = {
   key: String(TOEKOMST_CHAPTER_ID),
   title: ['Waar de computer heen gaat', 'Where the computer is going'] as Words,
-  sub: ['Extra route zonder spullen: kleinere chips, chips voor AI, quantumcomputers en zuinig rekenen', 'Extra route without parts: smaller chips, chips for AI, quantum computers and thrifty computing'] as Words,
+  sub: ['Zonder spullen: kleinere chips, chips voor AI, quantumcomputers en zuinig rekenen', 'Without parts: smaller chips, chips for AI, quantum computers and thrifty computing'] as Words,
   icon: 'story',
 };
 

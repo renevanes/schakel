@@ -184,7 +184,7 @@ function pathGroups(h: 'h2' | 'h3', page: 'start' | 'leren'): string {
 /** Op Start zie je de inhoud van het pad. Bij Lessen zie je ook je eigen voortgang. */
 export function pathCard(p: PathDef, page: 'start' | 'leren'): string {
   const pr = pathProgress(C, store, p), started = page === 'leren' && pr.done + pr.started > 0;
-  return '<li><a href="#pad-' + p.key + '" class="path-card pad-' + p.key + '"><span class="path-card-art">' + pathArt(p.key) + (MAIN_ROUTES.includes(p.key) ? '<span class="pill tip">' + t('Hoofdroute') + '</span>' : '') + '</span>' +
+  return '<li><a href="#pad-' + p.key + '" class="path-card pad-' + p.key + '"><span class="path-card-art">' + pathArt(p.key) + (MAIN_ROUTES.includes(p.key) ? '<span class="pill tip">' + t('Begin hier') + '</span>' : '') + '</span>' +
     '<span class="path-card-body"><b>' + p.title + '</b><small>' + p.sub + '</small>' +
     '<span class="path-card-meta">' + (started ? ring(pr.share, progressLine(pr), p.key) + '<span>' + progressLine(pr) + '</span>' : '<span>' + pr.total + t(' lessen') + ' · ' + (p.code ? t('met blokken en Python') : p.key === 'computer' ? t('met prikbord en lampjes') : t('met proefjes op het scherm')) + '</span>') + '</span></span>' +
     '<span class="path-card-go" aria-hidden="true">' + btnIcon('next') + '</span></a></li>';
@@ -397,7 +397,7 @@ export function renderPath(arg: string, selected?: number): void {
     fact('book', (main.length > 1 ? main.length + t(' hoofdstukken') + ' · ' : '') + pr.total + t(' lessen')) + fact('clock', aboutHours(hours)) + fact('screen', t('Alles kan eerst op je scherm')) + '</ul>' +
     '<div class="path-links">' + (g ? '<a class="btn" href="#over-' + p.key + '">' + btnIcon('book') + t('Over dit pad') + '</a>' : '') + (spend || p.parts ? '<a class="btn" href="#spullen-' + p.key + '">' + btnIcon('cart') + t('Alle spullen') + '</a>' : '') + '</div></div>' +
     '<div class="ph-go"><div class="path-head">' + ring(pr.share, progressLine(pr), p.key) + '<span><b>' + progressLine(pr) + '</b>' +
-    (pr.extra.total ? '<small>' + t('Extra routes: ') + pr.extra.done + t(' van ') + pr.extra.total + t(' klaar') + '</small>' : '') + '</span></div>' +
+    (pr.extra.total ? '<small>' + t('Verdieping: ') + pr.extra.done + t(' van ') + pr.extra.total + t(' klaar') + '</small>' : '') + '</span></div>' +
     nextUp(next.title, '<small>' + (nextTab && !nextTab.group && main.length > 1 ? t('Hoofdstuk ') + number(nextTab) + ' · ' + nextTab.title : next.chapter.title) + (resume ? ' · ' + t('Stap ') + store.at![next.slug].n + t(' van ') + store.at![next.slug].of : '') + '</small>', itemThumb(p, next)) +
     goOn(next.href, resume || pr.done || pr.started ? t('Ga verder') : t('Begin')) + '</div></section>';
   const extraTabs = tabs.filter((x) => x.group === 'extra'), oefenTabs = tabs.filter((x) => x.group === 'oefen');
@@ -405,7 +405,7 @@ export function renderPath(arg: string, selected?: number): void {
    * Keuze Rene (14 dec 2026, variant A): links (op een telefoon als veegstrook) alle hoofdstukken van Hoofdroute, Extra routes en Oefenen, elk met zijn mijlpaal
    * en voortgang. Ernaast (op een telefoon eronder) het gekozen hoofdstuk met leerdoelvraag, mijlpaal en al zijn lessen met plaatje. Begin: het hoofdstuk waar je nu bent.
    */
-  const groups = ([[t('Hoofdroute'), main], [t('Extra routes'), extraTabs], [t('Oefenen'), oefenTabs]] as [string, Tab[]][]).filter((x) => x[1].length);
+  const groups = ([[t('Kern'), main], [t('Verdieping'), extraTabs], [t('Oefenen'), oefenTabs]] as [string, Tab[]][]).filter((x) => x[1].length);
   const dotOf = (tab: Tab) => { const total = tab.list.length; return total > 0 && doneOf(tab) === total ? btnIcon('check') : tab.group ? btnIcon(tab.group === 'oefen' ? 'grid' : 'chip') : String(number(tab)); };
   const vraagOf = (tab: Tab) => g?.vragen?.[tab.id] ?? (tab.id.includes('-') ? g?.vragen?.[tab.id.split('-')[0]] : undefined);
   const remembered = (() => { try { return sessionStorage.getItem('pad-hoofdstuk-' + p.key) ?? ''; } catch { return ''; } })();
@@ -419,7 +419,7 @@ export function renderPath(arg: string, selected?: number): void {
   };
   const panel = (tab: Tab) => {
     const vraag = vraagOf(tab), href = '#pad-' + p.key + '/' + tab.id;
-    const kicker = tab.group === 'extra' ? t('Extra route') : tab.group ? t('Oefenen') : t('Hoofdstuk ') + number(tab) + t(' van ') + main.length;
+    const kicker = tab.group === 'extra' ? t('Verdieping') : tab.group ? t('Oefenen') : t('Hoofdstuk ') + number(tab) + t(' van ') + main.length;
     const ms = endLine(tab);
     return '<p class="cs-kicker">' + kicker + '</p><h2 class="chapter-h">' + tab.title + '</h2>' +
       (vraag ? '<p class="chapter-goal">' + btnIcon('question') + '<span>' + wd(vraag) + '</span></p>' : '') + ms + puzzleBlock(p.key, tab.id) +
@@ -456,7 +456,7 @@ export function renderPath(arg: string, selected?: number): void {
     const steps = '<nav class="chapter-steps" aria-label="' + t('Hoofdstukken') + '">' + step(prev, '← ', 'prev') + step(after, '', 'next', ' →') + '</nav>';
     if (tab.id === 'opdrachten') { view.innerHTML = top + goalsSection() + steps; return; }
     const done = doneOf(tab);
-    const kicker = tab.group === 'extra' ? t('Extra route') : t('Hoofdstuk ') + number(tab) + t(' van ') + main.length;
+    const kicker = tab.group === 'extra' ? t('Verdieping') : t('Hoofdstuk ') + number(tab) + t(' van ') + main.length;
     const vraag = g?.vragen?.[tab.id] ?? (tab.id.includes('-') ? g?.vragen?.[tab.id.split('-')[0]] : undefined);
     const project = projects.find((pj) => tab.list.some((x) => x.slug === pj.lessons[pj.lessons.length - 1]));
     const ms = endLine(tab, project ? ' <a href="#project-' + project.key + '">' + t('Test je eigen bord') + '</a>' : '');
@@ -539,11 +539,11 @@ export function renderPathInfo(key: string, tab: 'leer' | 'spullen'): void {
   const together = '<div class="kit-groups" data-view="samen">' + merged.map((m) => '<section class="card stack kit-box"><h2>' + groupName[m.group] + '</h2><ul class="kit-items">' + m.items.map(line).join('') + '</ul></section>').join('') + '</div>';
   const chapterBox = (k: (typeof all)[number]) => '<section class="card stack kit-box"><div class="kit-head"><h2>' + k.title + '</h2><span class="price">' + euro(k.cost) + '</span></div><ul class="kit-items">' + k.items.map(line).join('') + '</ul></section>';
   const perChapter = '<div class="kit-groups" data-view="hoofdstuk" hidden>' + mainKits.map(chapterBox).join('') + '</div>';
-  view.innerHTML = head(t('Alle spullen'), '') + '<div class="kit-layout"><div class="kit-side stack"><div class="card stack kit-sum"><p class="kit-total"><span>' + t('Hoofdroute, alles samen') + '</span><b>' + euro(sum(mainKits)) + '</b></p>' +
+  view.innerHTML = head(t('Alle spullen'), '') + '<div class="kit-layout"><div class="kit-side stack"><div class="card stack kit-sum"><p class="kit-total"><span>' + t('Kern, alles samen') + '</span><b>' + euro(sum(mainKits)) + '</b></p>' +
     '<p class="note">' + kinds + t(' soorten onderdelen') + ' · ' + t('zonder verzendkosten') + (open ? ' · ' + t('sommige prijzen staan bij de winkel') : '') + ' · ' + t('alles kan ook gratis op je scherm') + '</p>' +
     '<button type="button" class="btn primary" data-kit-order>' + btnIcon('cart') + t('Alles op mijn lijst') + '</button><a class="btn" href="#bestellen">' + btnIcon('next') + t('Naar Bestellen') + '</a></div>' +
     '<div class="seg" role="group" aria-label="' + t('Weergave') + '"><button type="button" data-kit-view="samen" aria-pressed="true">' + t('Alles samen') + '</button><button type="button" data-kit-view="hoofdstuk" aria-pressed="false">' + t('Per hoofdstuk') + '</button></div>' +
-    '<p class="note">' + (more.length ? t('Extra routes: ongeveer ') + euro(sum(more)) + t(' erbij, alleen als je die ook bouwt. ') : '') + t('Wat elk onderdeel doet, lees je bij Bestellen.') + '</p>' + safetyNote() + '</div>' +
+    '<p class="note">' + (more.length ? t('Verdieping: ongeveer ') + euro(sum(more)) + t(' erbij, alleen als je die ook bouwt. ') : '') + t('Wat elk onderdeel doet, lees je bij Bestellen.') + '</p>' + safetyNote() + '</div>' +
     '<div class="kit-main">' + together + perChapter + '</div></div></section>';
   view.querySelector<HTMLButtonElement>('[data-kit-order]')!.onclick = (e) => {
     store.order = [...new Set([...store.order, ...mainKits.flatMap((k) => k.lessons)])];

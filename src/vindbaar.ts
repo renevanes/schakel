@@ -118,7 +118,7 @@ ${chapters.map((ch) => `<h2>${esc(ch.title)}</h2>\n<div class="list">${ch.items.
 }
 
 /** Een route (plan invalshoeken, 15 dec 2026): de hoofdstukken met hun vraag en de lessen uit alle paden, met de maat erbij. */
-const MAAT_NL = { kort: 'Kennismaken', volledig: 'Volledig', vak: 'Vak' } as const;
+const MAAT_NL = { kort: 'Kennismaken', volledig: 'Volledig', vak: 'Technisch' } as const;
 function routePage(r: LeerRoute, bySlug: Map<string, FoundLesson>): StaticPage {
   const n = new Set(r.chapters.flatMap((ch) => ch.lessen.map(([s]) => s))).size;
   const body = `<p class="kicker">Route · ${n} lessen</p>

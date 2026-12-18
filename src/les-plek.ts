@@ -117,7 +117,7 @@ export function lesPlek(c: Content, slug: string, waarde?: string, fallback = '#
   const eindKnop = via ? VIA_KNOP[via.soort]() : t('Naar het hoofdstuk');
   let eindNoot = '';
   if (!volgende) eindNoot = via?.soort === 'vraag' ? t('Dit was de laatste les bij deze vraag.') : via?.soort === 'route' ? t('Dit was de laatste les van deze route.') :
-    via ? t('Ga terug naar je les: ') + via.titel + '.' : thuis?.extra ? t('Dit was de laatste les van deze extra route.') : t('Dit was de laatste les van dit pad.');
+    via ? t('Ga terug naar je les: ') + via.titel + '.' : thuis?.extra ? t('Dit was de laatste les van dit hoofdstuk.') : t('Dit was de laatste les van dit pad.');
   else if (!via && thuis && fromPath && thuisVan(c, fromPath.slug)?.href !== thuis.href) eindNoot = t('Dit was de laatste les van ') + thuis.hoofdstuk + '.';
   return { thuis, via, sluit, volgende, eindKnop, eindNoot };
 }

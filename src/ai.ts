@@ -262,10 +262,10 @@ const WIDGETS: Record<string, Widget> = {
 const AI_SET: KijkSet = {
   lessons: AI_MAIN_LESSONS, chapter: AI_CHAPTER, home: '#pad-ai', widgets: WIDGETS, tryFirst: AI_FIRST,
   cover: () => '',
-  end: t('Je hebt de hoofdroute gedaan. Vergelijk je model met nieuwe tekeningen of kies een extra route.'),
+  end: t('Je hebt de kern gedaan. Vergelijk je model met nieuwe tekeningen of kies een hoofdstuk bij Verdieping.'),
 };
 const AI_TECH_SET: KijkSet = { ...AI_SET, lessons: AI_TECH_LESSONS, chapter: AI_TECH_CHAPTER, tryFirst: undefined,
-  end: t('Technische verdieping klaar. Je kunt terug naar de hoofdroute.') };
+  end: t('Technische verdieping klaar. Je kunt terug naar de kern.') };
 const SOFTWARE_SET: KijkSet = { ...AI_SET, lessons: SOFTWARE_LESSONS, chapter: SOFTWARE_CHAPTER,
   home: '#hoofdstuk-' + SOFTWARE_CHAPTER_ID, tryFirst: undefined, end: t('Je weet nu hoe een programma vertaald wordt, hoe apps de processor en het geheugen delen en hoe een spel een wereld tekent.') };
 
