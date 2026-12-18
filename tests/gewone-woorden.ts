@@ -6,6 +6,8 @@
 
 /** Gewone woorden: gewoon Nederlands of Engels, of een samenstelling van woorden die al uitgelegd zijn. Kleine letters. */
 export const GEWOON: string[] = [
+  /* Microcontroller van binnen */
+  'analysator', 'analyser', 'bewaakte', 'const', 'fault', 'fluiten', 'garbage', 'geslaagde', 'gestart', 'guarded', 'hoofdchip', 'hoofdklok', 'middenstuk', 'pinvakjes', 'rondraait', 'schrijfactie', 'schrijfopdracht', 'standaardstukje', 'stopplek', 'stopplekken', 'successful', 'terugkeer', 'veroorzaakte', 'versnipperd', 'volatile', 'voordoet', 'vuilnisophaler', 'wachtlus', 'wisvakje',
   /* AI in de praktijk bouwen (17-11) */
   'bouwstraat', 'deeltaken', 'discovers', 'enforces', 'gevaarlijks', 'goedvonden', 'handelt', 'messages', 'notities', 'omvielen', 'opstel', 'paragraph', 'persoonlijke', 'precautions', 'prohibitions', 're-sorts', 'rekenkaart', 'retourbeleid', 'slagingspercentage', 'subtasks', 'tegenkwam', 'testvraag', 'toppled', 'typenummers', 'uitbrengt', 'vectordatabase', 'voorzorgen',
   /* Besturingssysteem van binnen (16-2) */

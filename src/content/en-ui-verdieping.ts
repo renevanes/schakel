@@ -101,4 +101,12 @@ export const UI_VERDIEPING: Record<string, string> = {
   " bits per gewicht": " bits per weight",
   "Tip: miljard gewichten keer bits, gedeeld door 8.": "Tip: billions of weights times bits, divided by 8.",
   "Zo weet je vooraf of een model op je computer past.": "That way you know in advance whether a model fits on your computer.",
+  "Deze pinnen moeten aan: {p}. Welk getal schrijf je in het register?": "These pins must be on: {p}. Which number do you write into the register?",
+  "Pin 0 is 1 waard, pin 1 is 2, pin 2 is 4, pin 3 is 8 en pin 4 is 16. Tel op.": "Pin 0 is worth 1, pin 1 is 2, pin 2 is 4, pin 3 is 8 and pin 4 is 16. Add them up.",
+  "Klaar: elke pin is een bit, en samen vormen ze één getal.": "Done: every pin is a bit, and together they form one number.",
+  "De timer telt tot {n}. Hoe vaak per seconde komt het seintje?": "The timer counts to {n}. How many times per second does the signal come?",
+  "Deel 1 miljoen door het getal waar de timer tot telt.": "Divide 1 million by the number the timer counts to.",
+  "Klaar: de klok gedeeld door het eindgetal.": "Done: the clock divided by the end number.",
+  "Alles goed. Een onderbreking is kort, en een gedeeld getal vraagt om voorzichtigheid.": "All correct. An interrupt is short, and a shared number calls for care.",
+  "Goed: eerst een goede spanning, dan het beginadres, de opstartcode en pas dan jouw programma.": "Right: first a good voltage, then the start address, the start-up code and only then your program.",
 };

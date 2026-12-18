@@ -13,6 +13,7 @@ import { AI_PRAKTIJK_KERNPUNTEN } from './ai-praktijk-kernpunten';
 import { LICHAAM_KERNPUNTEN } from './apparaten/lichaam-kernpunten';
 import { RUIMTE_KERNPUNTEN } from './ruimtevaart-kernpunten';
 import { MAAK_KERNPUNTEN } from './maken-uitleg-kernpunten';
+import { MAAK_BINNEN_KERNPUNTEN } from './maken-binnen-kernpunten';
 
 export type Point = [nl: string, en: string];
 
@@ -23,6 +24,7 @@ export const KERNPUNTEN: Record<string, Point[]> = {
   ...LICHAAM_KERNPUNTEN,
   ...RUIMTE_KERNPUNTEN,
   ...MAAK_KERNPUNTEN,
+  ...MAAK_BINNEN_KERNPUNTEN,
   ...ANALOOG_KERNPUNTEN,
   ...FPGA_KERNPUNTEN,
   ...OS_KERNPUNTEN,

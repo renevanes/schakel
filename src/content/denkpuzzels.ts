@@ -312,6 +312,13 @@ export const DENKPUZZELS: Record<string, Denkpuzzel> = {
     hints: [['Hoeveel keer vraagt de telefoon in een minuut?', 'How many times does the phone ask in a minute?'], ['60 ÷ 2 vragen, elk 500 bytes.', '60 ÷ 2 questions, each 500 bytes.']],
     uitwerking: ['In een minuut vraagt de telefoon 60 ÷ 2 = 30 keer. 30 × 500 = 15000 bytes, dat is 15 kilobyte. Weinig voor je wifi, maar wel 30 keer per minuut werk voor een klein bordje.', 'In a minute the phone asks 60 ÷ 2 = 30 times. 30 × 500 = 15000 bytes, which is 15 kilobytes. Not much for your wifi, but still 30 jobs a minute for a small board.'],
   },
+  'maken/binnen': {
+    titel: ['Een knipperlicht uit een timer', 'A blinking light from a timer'],
+    vraag: ['De klok van een bordje tikt 16 miljoen keer per seconde. Een deler laat elke 64e tik door naar de timer. Het lampje moet elke halve seconde omschakelen. Tot welk getal moet de timer tellen?', 'The clock of a board ticks 16 million times per second. A divider lets every 64th tick through to the timer. The light must switch over every half second. Up to which number must the timer count?'],
+    antwoord: 125000, eenheid: ['tikken', 'ticks'],
+    hints: [['Hoeveel tikken komen er per seconde bij de timer?', 'How many ticks per second reach the timer?'], ['16000000 ÷ 64 = 250000 per seconde. En in een halve seconde?', '16000000 ÷ 64 = 250000 per second. And in half a second?']],
+    uitwerking: ['Na de deler komen er 16000000 ÷ 64 = 250000 tikken per seconde bij de timer. Een halve seconde is de helft: 125000. Een timer van 16 bits telt maar tot 65535; daarvoor heb je dus een grotere deler of een timer van 32 bits nodig.', 'After the divider 16000000 ÷ 64 = 250000 ticks per second reach the timer. Half a second is half of that: 125000. A 16-bit timer only counts to 65535; so for this you need a bigger divider or a 32-bit timer.'],
+  },
 
   /* ---------- Hoe AI werkt ---------- */
   'ai/10-1': {
