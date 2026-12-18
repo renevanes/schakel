@@ -10,13 +10,13 @@ import { SENSOR_CHAPTERS, SENSOR_LESSONS } from './content/sensor-lessen';
 import { PICO_CHAPTERS, PICO_LESSONS } from './content/pico-lessen';
 import { ESP32_CHAPTERS, ESP32_LESSONS } from './content/esp32-lessen';
 import type { PcLesson, Words } from './content/pc-lessen';
-import { AI_CHAPTER_ID, AI_FIRST, AI_TECH_CHAPTER_ID, APP_CHAPTER_ID, DIEP_CHAPTER_ID, GESCHIEDENIS_CHAPTER_ID, IDEEEN_CHAPTER_ID, KIJK_DATA, NET_CHAPTER_ID, PAD_VERHAAL_IDS as PV, PCB_CHAPTER_ID, PC_CHAPTER_ID, REKEN_CHAPTER_ID, SOFTWARE_CHAPTER_ID, SOFT_CHAPTER_ID, AIP_CHAPTER_ID, SDATA_CHAPTER_ID, TOEKOMST_CHAPTER_ID, VAK_CHAPTER_ID, VERHAAL_CHAPTER_ID } from './content/kijk-index.gen';
+import { AI_CHAPTER_ID, AI_FIRST, AI_TECH_CHAPTER_ID, APP_CHAPTER_ID, BEV_CHAPTER_ID, DIEP_CHAPTER_ID, GESCHIEDENIS_CHAPTER_ID, IDEEEN_CHAPTER_ID, KIJK_DATA, NET_CHAPTER_ID, PAD_VERHAAL_IDS as PV, PCB_CHAPTER_ID, PC_CHAPTER_ID, REKEN_CHAPTER_ID, SOFTWARE_CHAPTER_ID, SOFT_CHAPTER_ID, AIP_CHAPTER_ID, SDATA_CHAPTER_ID, TOEKOMST_CHAPTER_ID, VAK_CHAPTER_ID, VERHAAL_CHAPTER_ID } from './content/kijk-index.gen';
 import { KIJK_LOAD } from './content/kijk-index';
 import { lang, t } from './i18n';
 import { lessonHref, readLessonAddress } from './lesson-links';
 import { LEER_ROUTES, MATEN, routeOf, type LeerRoute, type Maat } from './content/leerroutes';
 
-export type PathKey = 'computer' | 'programmeren' | 'robots' | 'sensoren' | 'pico' | 'esp32' | 'ai' | 'samenstellen' | 'netwerk' | 'apparaten';
+export type PathKey = 'computer' | 'programmeren' | 'robots' | 'sensoren' | 'pico' | 'esp32' | 'ai' | 'samenstellen' | 'netwerk' | 'apparaten' | 'beveiliging';
 
 export interface PathDef {
   key: PathKey;
@@ -101,6 +101,12 @@ export const PATHS: PathDef[] = [
     chapters: [PV.apparaten, APP_CHAPTER_ID], planned: [],
     needs: t('Alles kan op het scherm. Zet het geluid aan: bij een paar proefjes hoor je de toon die je maakt. Voor de bouwles De toonzoemer gebruik je een prikbord, het tikkerblokje (NE555), een draaiknop, een toonzoemer, een plat emmertje en twee stroomremmen.'),
     learn: t('Hoe een apparaat een trilling, een golf of licht omzet in een signaal, het verstuurt en er weer geluid of beeld van maakt.'), after: [],
+  },
+  {
+    key: 'beveiliging', title: t('Beveiliging'), sub: t('Geheimschrift, sleutels, certificaten en inloggen'), icon: 'shield',
+    chapters: [PV.beveiliging, BEV_CHAPTER_ID], planned: [],
+    needs: t('Alles kan op het scherm. Je hebt geen spullen nodig.'),
+    learn: t('Hoe versleuteling echt werkt, van geheimschrift tot AES, en waarom een goed geheim in de sleutel zit en niet in de werkwijze.'), after: [],
   },
 
 ];

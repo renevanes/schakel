@@ -552,4 +552,11 @@ export const DENKPUZZELS: Record<string, Denkpuzzel> = {
     hints: [['30 decibel is drie stappen van 10.', '30 decibels is three steps of 10.'], ['Elke stap is keer 10.', 'Every step is times 10.']],
     uitwerking: ['Drie stappen van keer 10: 10 × 10 × 10 = 1000 keer zoveel vermogen. Daarom rekenen technici in decibel: optellen is veel makkelijker dan grote getallen vermenigvuldigen.', 'Three steps of times 10: 10 × 10 × 10 = 1000 times as much power. That is why engineers calculate in decibels: adding is much easier than multiplying big numbers.'],
   },
+  'beveiliging/35-1': {
+    titel: ['Alle sleutelwoorden proberen', 'Trying every key word'],
+    vraag: ['Een bericht is versleuteld met een sleutelwoord van drie letters. Elke letter kan een van de 26 letters van het alfabet zijn. Hoeveel sleutelwoorden moet een kraker hooguit proberen?', 'A message was encrypted with a key word of three letters. Each letter can be any of the 26 letters of the alphabet. How many key words does a cracker have to try at most?'],
+    antwoord: 17576, eenheid: ['sleutelwoorden', 'key words'],
+    hints: [['Voor de eerste letter zijn er 26 keuzes, en bij elk daarvan weer 26 voor de tweede.', 'For the first letter there are 26 choices, and for each of those another 26 for the second.'], ['26 × 26 × 26.', '26 × 26 × 26.']],
+    uitwerking: ['26 × 26 × 26 = 17576. Een computer probeert dat in een flits. Daarom tel je bij een moderne sleutel in bits: AES met 128 bits heeft 2 tot de macht 128 sleutels, een getal van 39 cijfers.', '26 × 26 × 26 = 17576. A computer tries that in a flash. That is why a modern key is counted in bits: AES with 128 bits has 2 to the power 128 keys, a number with 39 digits.'],
+  },
 };
