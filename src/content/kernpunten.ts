@@ -1853,6 +1853,26 @@ export const KERNPUNTEN: Record<string, Point[]> = {
     ["Een klein model kan leren van een groot model: een leerling.", "A small model can learn from a big model: a student."],
     ["Weglaten, hergebruiken en raden-en-controleren maken een model sneller.", "Pruning, reusing and guess-and-check make a model faster."],
   ],
+  'ai-vak-schaal-rekenwerk': [
+    ["Trainen kost ongeveer 6 berekeningen per gewicht per woordstukje.", "Training costs about 6 calculations per weight per token."],
+    ["Bij elk gewicht hoort zo’n 20 woordstukjes tekst om van te leren.", "Each weight goes with about 20 tokens of text to learn from."],
+    ["Met kleine proefmodellen voorspel je hoe goed een groot model wordt.", "With small trial models you predict how good a large model will be."],
+  ],
+  'ai-vak-schaal-verdelen': [
+    ["Bij het trainen kost elk gewicht zo’n 16 bytes geheugen.", "During training every weight costs about 16 bytes of memory."],
+    ["Een groot model verdeel je over kaarten: kopieën, lagen of stukken van tabellen.", "You spread a large model over cards: copies, layers or pieces of tables."],
+    ["Door de stand vaak te bewaren, overleeft een training een kapotte kaart.", "By saving the state often, a training run survives a broken card."],
+  ],
+  'ai-vak-schaal-inzetten': [
+    ["De vraag wordt in één keer gelezen, het antwoord komt woordstukje voor woordstukje.", "The question is read in one go, the answer comes token by token."],
+    ["Een server rekent voor veel gebruikers tegelijk, zodat de gewichten maar één keer gelezen worden.", "A server works for many users at once, so the weights are read only once."],
+    ["De prijs per miljoen woordstukjes volgt uit de huur per uur en de snelheid.", "The price per million tokens follows from the hourly rent and the speed."],
+  ],
+  'ai-vak-schaal-bewaken': [
+    ["Een nieuw model gaat eerst naar een klein deel van de gebruikers.", "A new model first goes to a small share of the users."],
+    ["Ook een model dat niet verandert, kan slechter worden als de wereld verandert.", "Even a model that does not change can get worse when the world changes."],
+    ["Gaat het mis, dan zet je het oude model terug en neem je de fout op in de toetsset.", "If it goes wrong, you put the old model back and add the mistake to the test set."],
+  ],
   'verhaal-samenstellen-wat-zit-erin': [
     ["De processor rekent en het werkgeheugen onthoudt even.", "The processor calculates and working memory remembers for a while."],
     ["De SSD bewaart alles, ook zonder stroom.", "The SSD stores everything, even without power."],
