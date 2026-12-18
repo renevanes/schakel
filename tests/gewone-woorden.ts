@@ -6,6 +6,10 @@
 
 /** Gewone woorden: gewoon Nederlands of Engels, of een samenstelling van woorden die al uitgelegd zijn. Kleine letters. */
 export const GEWOON: string[] = [
+  /* Kijken naar het heelal, vijfde kaarten (18 dec 2026). */
+  'achtergrondstraling', 'beautiful', 'beeldpunt', 'burgerwetenschap', 'comparatively', 'composed', 'cosmic', 'dense', 'doorlopend', 'emissielijnen', 'emission', 'honderdduizendsten', 'kiemen', 'kleurenspoor', 'kosmische', 'magnitudes', 'meetwaarden', 'nebula', 'neon', 'neonbuis', 'samengesteld', 'sterrenkundig', 'vatte', 'vergelijkend', 'wolkjes', 'zwart-witopnames',
+  /* Kijken naar het heelal (18 dec 2026). */
+  'aangevuld', 'aberratie', 'aberration', 'absorptielijnen', 'adaptieve', 'adaptive', 'afdekt', 'afstandsladder', 'arcseconds', 'astronomical', 'astronomische', 'beeldchips', 'beeldpunten', 'bijbuigen', 'blur', 'chromatic', 'chromatische', 'doorgang', 'energieniveaus', 'euromunt', 'geblokkeerde', 'gefotografeerd', 'grazes', 'groefjes', 'grooves', 'hexagonal', 'interferometrie', 'interferometry', 'juli', 'kleurfout', 'kunstster', 'lagrangepunt', 'lenstelescoop', 'magnify', 'markers', 'nachten', 'nights', 'nitrogen', 'nm', 'opgegaan', 'opgeslokt', 'oplossend', 'opslokt', 'optiek', 'parallax', 'passage', 'petabytes', 'photographed', 'radiële-snelheidsmethode', 'resolving', 'ruimtetelescoop', 'scheert', 'seeing', 'shots', 'southern', 'spectrograaf', 'spectrografen', 'spectrograph', 'spectrographs', 'spectroscopie', 'spectroscopy', 'stadslicht', 'stikstof', 'sunshield', 'vaagheid', 'waterdamp', 'waterstoflijn', 'zeshoekige', 'ziekenhuisbuis', 'zonnescherm', 'zuidelijke',
   /* Kijken in je lichaam (18 dec 2026). */
   'achterste', 'ademhaling', 'akoestische', 'antiphase', 'athlete', 'atoomnummer', 'atria', 'atrial', 'audicien', 'audiogram', 'audiologist', 'begrenzer', 'bladder', 'bloedvat', 'boezemfibrilleren', 'boezems', 'bovenbeen', 'buisspanning', 'caesium', 'calcium', 'cesiumjodide', 'cochleair', 'cochlear', 'contrastmiddel', 'distort', 'echokop', 'examination', 'fibrillation', 'fluctuates', 'fluctuation', 'fotoplethysmografie', 'gadolinium', 'gehoorzenuw', 'geluidsbundel', 'gradiëntspoelen', 'hartslagvariabiliteit', 'helderwitte', 'hips', 'huisarts', 'humans', 'implant', 'implantaat', 'iodide', 'kerk', 'kijkrichting', 'kijkrichtingen', 'kunstheupen', 'larmorfrequentie', 'lichtnet', 'limiter', 'msv', 'narrowing', 'netbrom', 'onderdrukt', 'onregelmatig', 'onregelmatige', 'ontwikkeld', 'organen', 'organs', 'ouderdomsslechthorendheid', 'pacemaker', 'pees', 'photoplethysmography', 'piezoelectric', 'prescription', 'projecties', 'projections', 'rechterarm', 'reconstructie', 'reconstruction', 'richtmicrofoon', 'rolstoel', 'schommeling', 'shortens', 'signaalprocessor', 'sinus', 'sinusknoop', 'sped', 'sporter', 'stress', 'superconducting', 'supergeleidend', 'suppresses', 'tegenfase', 'tegenhield', 'tendon', 'thigh', 'tijdsverschillen', 'tissues', 'tollen', 'tweedimensionale', 'two-dimensional', 'uitweg', 'variability', 'veldverloop', 'ventricles', 'vernauwing', 'versneld', 'vessel', 'vingerklem', 'voorste', 'weefsels', 'wheelchair', 'zuurstoffles',
   /* Kiezen en vergelijken (18 dec 2026). */
@@ -241,6 +245,10 @@ export const GEWOON: string[] = [
  * Die leggen niets uit en hoeven dus geen begrip te zijn.
  */
 export const NAMEN: string[] = [
+  /* Kijken naar het heelal, vijfde kaarten (18 dec 2026). */
+  'Meehelpen', 'Planck',
+  /* Kijken naar het heelal (18 dec 2026). */
+  'Adaptieve', 'Adaptive', 'Didier', 'Edwin', 'Fraunhofer', 'Gaia', 'July', 'Lagrange', 'Mayor', 'Michel', 'Observatory', 'Ozon', 'Queloz', 'Rubin', 'Rubin-observatorium', 'Vera', 'Waterdamp', 'Wien', 'Wien’s', 'Δλ',
   /* Kijken in je lichaam (18 dec 2026). */
   'QRS', 'Auracast', 'Fourier-transformatie', 'Hounsfield', 'Hounsfield-eenheden', 'Implantaten', 'Implants', 'Larmor', 'Radon', 'Radon-transformatie', 'Stralingsdosis', 'Titanium',
   /* Kiezen en vergelijken (18 dec 2026). */

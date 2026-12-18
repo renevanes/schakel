@@ -28,4 +28,11 @@ export const UI_VERDIEPING: Record<string, string> = {
   "Doet het": "Does it",
   "Doet het niet": "Does not",
   "Alles goed. Een gehoorapparaat versterkt slim wat je mist, maar maakt het oor niet beter.": "All correct. A hearing aid cleverly amplifies what you miss, but does not make the ear better.",
+  "De telescoop is {n} keer zo breed als je pupil. Hoeveel keer zoveel licht vangt hij?": "The telescope is {n} times as wide as your pupil. How many times as much light does it catch?",
+  "Reken het oppervlak: zo breed maal zo breed.": "Work out the surface: this wide times this wide.",
+  "Klaar: twee keer zo breed is vier keer zoveel licht.": "Done: twice as wide is four times as much light.",
+  "Licht gaat 300.000 km per seconde. Hoe verder weg, hoe ouder het licht.": "Light travels 300,000 km per second. The further away, the older the light.",
+  "Klaar: hoe verder je kijkt, hoe verder je terugkijkt in de tijd.": "Done: the further you look, the further back in time you look.",
+  "Jupiter geeft bij de zon een dip van 1 procent, de aarde een honderd keer zo kleine. En één dip is nog geen planeet.": "Jupiter gives a dip of 1 percent at the Sun, the Earth one a hundred times smaller. And one dip is not yet a planet.",
+  "Klaar: de diepte zegt hoe groot de planeet is, de tijd ertussen hoe lang zijn jaar duurt.": "Done: the depth tells how big the planet is, the time in between how long its year lasts.",
 };
