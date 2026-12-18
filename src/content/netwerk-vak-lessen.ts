@@ -1,6 +1,6 @@
 /**
  * Vakroute: protocollen en routering. Het zevende deel van Netwerk en veiligheid, op Technisch niveau (keuze Rene, 17 dec 2026).
- * Vier kijklessen die een stap verder gaan dan Hoe berichten reizen: hoe een pakketje laag om laag verpakt zit,
+ * Vier kijklessen die een stap verder gaan dan Bits, pakketjes en adressen: hoe een pakketje laag om laag verpakt zit,
  * hoe je een blok adressen (subnet) uitrekent, hoe routers samen de kortste weg vinden en hoe TCP niets kwijtraakt.
  * Elke kaart heeft een tekst voor Met vakwoorden (bouwer) en Technisch (maker). Proefjes in netwerk.ts, rekenregels in netwerk-core.ts.
  */

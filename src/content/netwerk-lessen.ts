@@ -23,7 +23,7 @@ export const NET_CHAPTER = { key: String(NET_CHAPTER_ID), title: ['Netwerk en ve
  * nr: een vaste sleutel (13-7) voor een deel dat later tussen de andere kwam, zodat hun sleutels en opgeloste denkpuzzels blijven.
  */
 export const NET_PARTS: { title: Words; sub: Words; first: string; nr?: number }[] = [
-  { title: ['Hoe berichten reizen', 'How messages travel'], sub: ['Bits over een draad, pakketjes, adressen en hoe een website werkt', 'Bits over a wire, packets, addresses and how a website works'], first: 'net-bits-over-een-draad' },
+  { title: ['Bits, pakketjes en adressen', 'Bits, packets and addresses'], sub: ['Bits over een draad, pakketjes, adressen en hoe een website werkt', 'Bits over a wire, packets, addresses and how a website works'], first: 'net-bits-over-een-draad' },
   { title: ['Veilig online', 'Safe online'], sub: ['Sterke wachtwoorden, versleutelen en nepberichten herkennen', 'Strong passwords, encryption and spotting fake messages'], first: 'net-wachtwoorden' },
   { title: ['Informatie en privacy', 'Information and privacy'], sub: ['Zoekmachines, bronnen en nepbeeld nakijken, wat apps over je weten en versleuteling van begin tot eind', 'Search engines, checking sources and fake images, what apps know about you and end-to-end encryption'], first: 'net-hoe-een-zoekmachine-kiest', nr: 8 },
   { title: ['Beveiligen', 'Securing'], sub: ['Aanvallen, sleutels, de portier, updates en reservekopieën', 'Attacks, keys, the doorkeeper, updates and backups'], first: 'net-wat-is-een-aanval' },
