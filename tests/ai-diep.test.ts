@@ -4,6 +4,7 @@ import { AI_TECH_LESSONS, AI_TECH_PARTS } from '../src/content/ai-lessen';
 import {
   BATCH_SIZES, INIT_SCALES, OPTIM_RATES, RIDGE_LAMBDAS, batchNoise, batchOk, batchSteps, initOk, initSpread, optimEnd, optimOk, ridgeBest, ridgeErrors, searchBest, searchOk, SEARCH_POINTS,
   BPE_GOAL, MOE_ACTIVE, MOE_COUNTS, PICK_OPEN, PICK_SURE, PPL_MODELS, avgLoss, bpeMerge, bpePairs, bpeStart, bpeTotal, maskAllowed, maskOk, moeActive, moeOk, moeTotal, perplexity, pickKeep, pickOk, pickRenorm, pplBest, ropeScore, wordLoss,
+  BANDIT_EPS, GAMMAS, REWARDS, bandit, farValue, gammaOk, pathValues, pgAdvantages, pgOk, rewardOk, treeChoice, treePositions, treeValue,
 } from '../src/ai-diep-core';
 
 const DELEN = AI_DIEP_DELEN;
@@ -101,5 +102,28 @@ describe('deep dive Hoe AI werkt', () => {
     expect(pickKeep([0.5, 0.3, 0.1, 0.1], 'topp', 3, 0.8)).toBe(2);
     expect(pickRenorm([0.6, 0.2, 0.2], 2).map((x) => +x.toFixed(2))).toEqual([0.75, 0.25]);
     expect((['gretig', 'topk', 'topp'] as const).filter(pickOk)).toEqual(['topp']);
+  });
+  it('deel 8: alleen γ = 0,7 is de laagste korting die de grote schat kiest', () => {
+    expect(farValue(0.5)).toBeCloseTo(1.25); expect(farValue(0.7)).toBeCloseTo(3.43);
+    expect(pathValues(0.9).map((v) => +v.toFixed(2))).toEqual([7.29, 8.1, 9, 10]);
+    expect(GAMMAS.filter(gammaOk)).toEqual([0.7]);
+  });
+  it('deel 8: met 1 op 10 gokken win je 134 keer, nooit gokken blijft bij kast 1', () => {
+    expect(BANDIT_EPS.map((e) => bandit(e).total)).toEqual([61, 134, 107, 97]);
+    expect(bandit(0).pulls).toEqual([200, 0, 0]);
+    expect(BANDIT_EPS.filter((e) => bandit(e).total >= 130)).toEqual([0.1]);
+  });
+  it('deel 8: met basislijn 11 zijn de voordelen −1, 1, −2 en 2', () => {
+    expect(pgAdvantages(11)).toEqual([-1, 1, -2, 2]);
+    expect(Array.from({ length: 15 }, (_, b) => b).filter(pgOk)).toEqual([11]);
+  });
+  it('deel 8: één zet diep kies je A, twee zetten diep B', () => {
+    expect([0, 1, 2].map((i) => treeValue(i, 2))).toEqual([-5, 2, -1]);
+    expect(treeChoice(1)).toBe(0); expect(treeChoice(2)).toBe(1);
+    expect(treePositions(1)).toBe(3); expect(treePositions(2)).toBe(9);
+  });
+  it('deel 8: alleen een schone kamer belonen maakt de kamer schoon', () => {
+    expect((Object.keys(REWARDS) as (keyof typeof REWARDS)[]).filter(rewardOk)).toEqual(['schoon']);
+    expect(REWARDS.stuks.score).toBeGreaterThan(REWARDS.schoon.score);
   });
 });

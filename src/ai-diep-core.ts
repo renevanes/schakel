@@ -163,3 +163,55 @@ export function pickKeep(ps: number[], how: Pick, k = 3, p = 0.9): number {
 }
 export const pickRenorm = (ps: number[], keep: number): number[] => { const s = ps.slice(0, keep).reduce((a, b) => a + b, 0); return ps.slice(0, keep).map((x) => x / s); };
 export const pickOk = (how: Pick): boolean => pickKeep(PICK_SURE, how) === 2 && pickKeep(PICK_OPEN, how) === 6;
+
+/* ---------- Deel 8: Leren door te spelen ---------- */
+
+/** Een gang van vijf vakjes: vlakbij een kleine schat (2, na 1 stap), ver weg een grote (10, na 4 stappen). */
+export const GAMMAS = [0.3, 0.5, 0.7, 0.9] as const;
+export const nearValue = (): number => 2;
+export const farValue = (g: number): number => 10 * g ** 3;
+/** De waarde van elk vakje op de weg naar de grote schat: 10, 10γ, 10γ², 10γ³. */
+export const pathValues = (g: number): number[] => [3, 2, 1, 0].map((k) => 10 * g ** k);
+export const gammaOk = (g: number): boolean => farValue(g) > nearValue() && GAMMAS.filter((x) => farValue(x) > nearValue())[0] === g;
+
+/** Drie gokkasten met echte winkansen 0,3, 0,5 en 0,7; 200 beurten, met een vast zaadje. */
+export const BANDIT_P = [0.3, 0.5, 0.7];
+export const BANDIT_EPS = [0, 0.1, 0.5, 1] as const;
+export const BANDIT_TURNS = 200;
+function rng(seed: number): () => number { let s = seed >>> 0; return () => { s = (s * 1664525 + 1013904223) >>> 0; return s / 4294967296; }; }
+export function bandit(eps: number, seed = 11): { total: number; pulls: number[]; est: number[] } {
+  const r = rng(seed), Q = [0, 0, 0], N = [0, 0, 0];
+  let total = 0;
+  for (let t = 0; t < BANDIT_TURNS; t++) {
+    const a = r() < eps ? Math.floor(r() * 3) : Q.indexOf(Math.max(...Q));
+    const win = r() < BANDIT_P[a] ? 1 : 0;
+    total += win; N[a]++; Q[a] += (win - Q[a]) / N[a];
+  }
+  return { total, pulls: N, est: Q };
+}
+export const banditBest = (): number => BANDIT_EPS.reduce((b, e) => (bandit(e).total > bandit(b).total ? e : b), BANDIT_EPS[0]);
+
+/** Vier pogingen met hun beloning; het voordeel is beloning min de vergelijkingswaarde. */
+export const PG_REWARDS = [10, 12, 9, 13];
+export const pgAdvantages = (b: number): number[] => PG_REWARDS.map((r) => r - b);
+export const pgMean = (): number => PG_REWARDS.reduce((a, b) => a + b, 0) / PG_REWARDS.length;
+export const pgOk = (b: number): boolean => b === pgMean();
+
+/** Een kleine spelboom: drie zetten, elk met twee antwoorden van de tegenstander. */
+export const TREE: { move: string; quick: number; replies: number[] }[] = [
+  { move: 'A', quick: 3, replies: [-5, 3] },
+  { move: 'B', quick: 0, replies: [2, 4] },
+  { move: 'C', quick: 1, replies: [-1, 6] },
+];
+export const treeValue = (i: number, depth: 1 | 2): number => (depth === 1 ? TREE[i].quick : Math.min(...TREE[i].replies));
+export const treeChoice = (depth: 1 | 2): number => { const v = TREE.map((_, i) => treeValue(i, depth)); return v.indexOf(Math.max(...v)); };
+export const treePositions = (depth: 1 | 2): number => (depth === 1 ? TREE.length : TREE.length + TREE.reduce((s, x) => s + x.replies.length, 0));
+
+/** Een schoonmaakrobot met drie soorten beloning: wat hij leert en hoe schoon de kamer echt wordt. */
+export type Reward = 'zien' | 'stuks' | 'schoon';
+export const REWARDS: Record<Reward, { score: number; clean: number }> = {
+  zien: { score: 100, clean: 0 },
+  stuks: { score: 240, clean: 40 },
+  schoon: { score: 80, clean: 100 },
+};
+export const rewardOk = (r: Reward): boolean => REWARDS[r].clean === 100;

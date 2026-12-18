@@ -8,6 +8,8 @@ import {
   type Optim, type Search,
   BPE_GOAL, MASK_N, MOE_ACTIVE, MOE_COUNTS, PICK_OPEN, PICK_SURE, PPL_MODELS, PPL_WORDS, avgLoss, bpeMerge, bpePairs, bpeStart, bpeTotal, maskAllowed, maskOk,
   moeActive, moeOk, moeTotal, perplexity, pickKeep, pickOk, pickRenorm, pplBest, ropeScore, wordLoss, type BpeWords, type Pick,
+  BANDIT_EPS, BANDIT_P, BANDIT_TURNS, GAMMAS, PG_REWARDS, REWARDS, TREE, bandit, farValue, gammaOk, nearValue, pathValues, pgAdvantages, pgOk,
+  rewardOk, treeChoice, treePositions, treeValue, type Reward,
 } from './ai-diep-core';
 import { icon } from './icons';
 import { lang, t } from './i18n';
@@ -264,6 +266,127 @@ export const AI_DIEP_WIDGETS: Record<string, Widget> = {
         if (ok) done();
       };
       root.onclick = (e) => { const v = pick(e, 'how'); if (v) { how = v as Pick; show(); } };
+      show();
+    },
+  },
+};
+
+/** De gang: kleine schat links, robot, drie lege vakjes en de grote schat rechts, met de waarden onderin. */
+function gangSvg(g: number): string {
+  const cell = (i: number, cls: string, top: string, bottom: string) => '<rect x="' + (6 + i * 38) + '" y="30" width="34" height="34" rx="5" class="' + cls + '"/>' +
+    '<text x="' + (23 + i * 38) + '" y="52" class="big">' + top + '</text><text x="' + (23 + i * 38) + '" y="82" class="lbl">' + bottom + '</text>';
+  const v = pathValues(g);
+  const right = farValue(g) > nearValue();
+  return '<svg class="diep-gang" viewBox="0 0 240 96" aria-hidden="true">' +
+    cell(0, 'gold small', '2', '2') + cell(1, 'robot', 'R', right ? num(v[0]) : '2') + cell(2, 'path', '', num(v[1])) + cell(3, 'path', '', num(v[2])) + cell(4, 'path', '', num(v[3])) + cell(5, 'gold', '10', '') +
+    '<path d="' + (right ? 'M62 20H212' : 'M44 20H24') + '" class="go"/><path d="' + (right ? 'M206 15L214 20L206 25' : 'M30 15L22 20L30 25') + '" class="go"/></svg>';
+}
+
+/** De spelboom: drie zetten, elk twee antwoorden; bij diepte 1 alleen de directe stand. */
+function boomSvg(depth: 1 | 2): string {
+  const pick = treeChoice(depth);
+  return '<svg class="diep-boom" viewBox="0 0 240 130" aria-hidden="true"><circle cx="120" cy="14" r="9" class="me"/>' +
+    TREE.map((m, i) => {
+      const x = 40 + i * 80, hl = i === pick;
+      const kids = depth === 2 ? m.replies.map((r, j) => { const cx = x - 18 + j * 36, worst = r === Math.min(...m.replies); return '<path d="M' + x + ' 68L' + cx + ' 100" class="edge' + (hl && worst ? ' hl' : '') + '"/><rect x="' + (cx - 15) + '" y="100" width="30" height="20" rx="4" class="leaf' + (worst ? ' worst' : '') + '"/><text x="' + cx + '" y="114" class="lbl">' + num(r) + '</text>'; }).join('') : '';
+      return '<path d="M120 23L' + x + ' 50" class="edge' + (hl ? ' hl' : '') + '"/>' + kids +
+        '<rect x="' + (x - 22) + '" y="50" width="44" height="20" rx="5" class="move' + (hl ? ' hl' : '') + '"/><text x="' + x + '" y="64" class="lbl">' + m.move + ': ' + num(treeValue(i, depth)) + '</text>';
+    }).join('') + '</svg>';
+}
+
+/** Vier pogingen als staafjes boven en onder de nul. */
+function voordeelSvg(b: number): string {
+  const adv = pgAdvantages(b);
+  return '<svg class="diep-adv" viewBox="0 0 240 122" aria-hidden="true"><path d="M10 62H230" class="axis"/>' +
+    adv.map((a, i) => { const x = 22 + i * 54, h = Math.min(44, Math.abs(a) * 3.4); return '<rect x="' + x + '" y="' + (a >= 0 ? 62 - h : 62) + '" width="36" height="' + Math.max(1, h) + '" rx="2" class="' + (a > 0 ? 'up' : a < 0 ? 'down' : 'zero') + '"/>' +
+      '<text x="' + (x + 18) + '" y="' + (a >= 0 ? 62 - h - 4 : 62 + h + 11) + '" class="lbl">' + (a > 0 ? '+' : '') + num(a) + '</text>'; }).join('') + '</svg>';
+}
+
+export const AI_DIEP_SPEL_WIDGETS: Record<string, Widget> = {
+  diepKorting: {
+    html: () => toggle('g', t('Korting γ'), GAMMAS.map((g) => [String(g), 'γ = ' + num(g, 1)] as [string, string]), '0.9', 'diep-four') +
+      '<div data-gang></div><p class="pc-big" data-out role="status"></p>',
+    mount: (root, done) => {
+      let g = 0.9;
+      const show = () => {
+        press(root, 'g', String(g));
+        root.querySelector('[data-gang]')!.innerHTML = gangSvg(g);
+        const far = farValue(g), right = far > nearValue(), ok = gammaOk(g);
+        root.querySelector('[data-out]')!.innerHTML = t('Links: ') + '<b>2</b><br>' + t('Rechts: 10 × γ³ = ') + '<b>' + num(far) + '</b><br>' +
+          (ok ? t('Gelukt: dit is de laagste γ waarbij de robot naar de grote schat loopt.') : right ? t('De robot gaat naar rechts, maar het kan met een lagere γ.') : t('De robot pakt de kleine schat: te kortzichtig.'));
+        if (ok) done();
+      };
+      root.onclick = (e) => { const v = pick(e, 'g'); if (v) { g = +v; show(); } };
+      show();
+    },
+  },
+  diepGokkast: {
+    html: () => toggle('eps', t('Hoe vaak gokken'), BANDIT_EPS.map((e) => [String(e), e === 0 ? t('Nooit') : e === 1 ? t('Altijd') : e === 0.5 ? t('De helft') : t('1 op 10')] as [string, string]), '0', 'diep-four') +
+      '<div class="aivak-bars" data-bars aria-hidden="true"></div><p class="pc-big" data-out role="status"></p>',
+    mount: (root, done) => {
+      let eps = 0;
+      const show = () => {
+        press(root, 'eps', String(eps));
+        const r = bandit(eps), best = BANDIT_TURNS * BANDIT_P[2], ok = r.total >= 130;
+        root.querySelector('[data-bars]')!.innerHTML = r.pulls.map((n, i) => '<span class="aivak-bar' + (i === 2 ? ' right' : '') + '"><i style="width:' + ((n / BANDIT_TURNS) * 100).toFixed(1) + '%"></i><b>' + t('Kast ') + (i + 1) + ': ' + n + t(' keer') + '</b></span>').join('');
+        root.querySelector('[data-out]')!.innerHTML = t('Gewonnen: ') + '<b>' + r.total + '</b> ' + t('van de 200') + '<br>' + t('Spijt: ') + num(best - r.total, 0) + '<br>' +
+          (ok ? t('Gelukt: je vond kast 3 en bleef er vooral bij.') : eps === 0 ? t('Je blijft hangen bij de eerste kast die won.') : t('Je gokt te vaak op kasten die al slechter bleken.'));
+        if (ok) done();
+      };
+      root.onclick = (e) => { const v = pick(e, 'eps'); if (v) { eps = +v; show(); } };
+      show();
+    },
+  },
+  diepVoordeel: {
+    html: () => '<p class="diep-label">' + t('Punten: ') + PG_REWARDS.join(', ') + '</p>' +
+      '<label class="field pc-range"><span>' + t('Vergelijken met: ') + '<b data-show>0</b></span><input type="range" min="0" max="14" value="0" data-b></label>' +
+      '<div data-adv></div><p class="pc-big" data-out role="status"></p>',
+    mount: (root, done) => {
+      const inp = root.querySelector<HTMLInputElement>('[data-b]')!;
+      const show = () => {
+        const b = +inp.value, adv = pgAdvantages(b), sum = adv.reduce((x, y) => x + y, 0), ok = pgOk(b);
+        root.querySelector('[data-show]')!.textContent = String(b);
+        root.querySelector('[data-adv]')!.innerHTML = voordeelSvg(b);
+        const up = adv.filter((a) => a > 0).length;
+        root.querySelector('[data-out]')!.innerHTML = t('Omhoog: ') + '<b>' + up + '</b>, ' + t('omlaag: ') + '<b>' + adv.filter((a) => a < 0).length + '</b><br>' + t('Samen: ') + num(sum) + '<br>' +
+          (ok ? t('Gelukt: beter dan normaal gaat omhoog, slechter omlaag.') : up === 4 ? t('Alles gaat omhoog, ook de slechte pogingen.') : up === 0 ? t('Alles gaat omlaag, ook de goede pogingen.') : t('Bijna: samen is het nog geen 0.'));
+        if (ok) done();
+      };
+      inp.oninput = show;
+      show();
+    },
+  },
+  diepBoom: {
+    html: () => toggle('d', t('Vooruit kijken'), [['1', t('1 zet')], ['2', t('2 zetten')]], '1') +
+      '<div data-boom></div><p class="pc-big" data-out role="status"></p>',
+    mount: (root, done) => {
+      let d: 1 | 2 = 1;
+      const show = () => {
+        press(root, 'd', String(d));
+        root.querySelector('[data-boom]')!.innerHTML = boomSvg(d);
+        const c = treeChoice(d), ok = d === 2;
+        root.querySelector('[data-out]')!.innerHTML = t('Je kiest zet ') + '<b>' + TREE[c].move + '</b><br>' + t('Bekeken standen: ') + treePositions(d) + '<br>' +
+          (ok ? t('Gelukt: B is 2 waard, wat de tegenstander ook doet.') : t('A lijkt goed, maar wat doet de tegenstander daarna?'));
+        if (ok) done();
+      };
+      root.onclick = (e) => { const v = pick(e, 'd'); if (v) { d = +v as 1 | 2; show(); } };
+      show();
+    },
+  },
+  diepBeloning: {
+    html: () => toggle('r', t('Beloning'), [['zien', t('Geen vuil zien')], ['stuks', t('Per stuk vuil')], ['schoon', t('Schone kamer')]], 'zien', 'diep-three') +
+      '<div class="aivak-bars" data-bars aria-hidden="true"></div><p class="pc-big" data-out role="status"></p>',
+    mount: (root, done) => {
+      let r: Reward = 'zien';
+      const show = () => {
+        press(root, 'r', r);
+        const x = REWARDS[r], ok = rewardOk(r);
+        root.querySelector('[data-bars]')!.innerHTML = '<span class="aivak-bar"><i style="width:' + ((x.score / 240) * 100).toFixed(1) + '%"></i><b>' + t('Punten: ') + x.score + '</b></span>' +
+          '<span class="aivak-bar right"><i style="width:' + x.clean + '%"></i><b>' + t('Echt schoon: ') + x.clean + ' %</b></span>';
+        root.querySelector('[data-out]')!.innerHTML = (ok ? t('Gelukt: de beloning meet wat je echt wilt.') : r === 'zien' ? t('De robot bedekt zijn camera: niets te zien, alles nog vies.') : t('De robot gooit vuil om en raapt het opnieuw op.'));
+        if (ok) done();
+      };
+      root.onclick = (e) => { const v = pick(e, 'r'); if (v) { r = v as Reward; show(); } };
       show();
     },
   },
