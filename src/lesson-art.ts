@@ -31,6 +31,7 @@ import { DRAADLOOS_ART } from './lesson-art-draadloos';
 import { ENERGIE_VAK_ART } from './lesson-art-energie-vak';
 import { AI_SCHAAL_ART } from './lesson-art-ai-schaal';
 import { NIVEAU_ART } from './lesson-art-niveaus';
+import { MEER_ART } from './lesson-art-meer';
 import { cpu, fan, mobo, ram, ssd } from './lesson-art-pc-delen';
 import './lesson-art.css';
 
@@ -1262,7 +1263,7 @@ Object.assign(CARDS, KIEZEN_ART);
 Object.assign(CARDS, LICHAAM_ART);
 Object.assign(CARDS, HEELAL_ART);
 /* Tekeningen bij de extra uitlegkaarten komen achter de tekeningen die de les al had. */
-for (const [slug, extra] of [...Object.entries(AI_VERDIEPING_ART), ...Object.entries(NIVEAU_ART)]) CARDS[slug] = [...(CARDS[slug] ?? []), ...extra];
+for (const [slug, extra] of [...Object.entries(AI_VERDIEPING_ART), ...Object.entries(NIVEAU_ART), ...Object.entries(MEER_ART)]) CARDS[slug] = [...(CARDS[slug] ?? []), ...extra];
 export function lessonArt(slug: string, n: number): string {
   const a = CARDS[slug]?.[n];
   return a ? artFigure(lang === 'en' ? a[0][1] : a[0][0], a[1]) : '';
