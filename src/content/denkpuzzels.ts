@@ -486,6 +486,20 @@ export const DENKPUZZELS: Record<string, Denkpuzzel> = {
     hints: [['Deel de afstand door de snelheid.', 'Divide the distance by the speed.'], ['6000 gedeeld door 200.', '6000 divided by 200.']],
     uitwerking: ['6000 ÷ 200 = 30 milliseconden. Heen en terug is al 60, en dat is de snelste mogelijke weg. Daarom zetten websites vaak een kopie dicht bij jou.', '6000 ÷ 200 = 30 milliseconds. There and back is already 60, and that is the fastest possible way. That is why websites often keep a copy close to you.'],
   },
+  'netwerk/13-11': {
+    titel: ['Een pagina vol onderdelen', 'A page full of parts'],
+    vraag: ['Een webpagina bestaat uit 1 HTML-bestand, 3 stijlbestanden, 6 scripts en 30 plaatjes. De browser vraagt elk onderdeel apart op. Elke vraag en elk antwoord samen duren 20 milliseconden, en de browser vraagt er 6 tegelijk. Hoeveel milliseconden duurt het om alles binnen te halen?', 'A web page consists of 1 HTML file, 3 style files, 6 scripts and 30 images. The browser requests each part separately. Each request and answer together take 20 milliseconds, and the browser asks for 6 at a time. How many milliseconds does it take to fetch everything?'],
+    antwoord: 160, eenheid: ['milliseconden', 'milliseconds'],
+    hints: [['Eerst komt de HTML, pas daarna weet de browser wat er verder nodig is.', 'First the HTML arrives; only then does the browser know what else it needs.'], ['1 ronde voor de HTML, dan 39 onderdelen in groepjes van 6.', '1 round for the HTML, then 39 parts in groups of 6.']],
+    uitwerking: ['De HTML kost 1 ronde van 20 ms. Daarna zijn er 3 + 6 + 30 = 39 onderdelen; in groepjes van 6 zijn dat 7 rondes (6 × 6 = 36, en er blijven er 3 over). Samen 8 rondes × 20 = 160 ms. Daarom bundelen websites hun onderdelen, en kan HTTP/2 alles over één verbinding tegelijk sturen.', 'The HTML costs 1 round of 20 ms. Then there are 3 + 6 + 30 = 39 parts; in groups of 6 that is 7 rounds (6 × 6 = 36, and 3 are left). Together 8 rounds × 20 = 160 ms. That is why websites bundle their parts, and HTTP/2 can send everything over one connection at once.'],
+  },
+  'netwerk/13-12': {
+    titel: ['Adressen in huis', 'Addresses at home'],
+    vraag: ['Je router deelt de adressen 192.168.1.2 tot en met 192.168.1.254 uit. Je hebt 14 apparaten aan, en er komen 3 gasten met elk 2 apparaten. Hoeveel adressen blijven er vrij?', 'Your router hands out the addresses 192.168.1.2 up to and including 192.168.1.254. You have 14 devices switched on, and 3 guests come with 2 devices each. How many addresses stay free?'],
+    antwoord: 233, eenheid: ['adressen', 'addresses'],
+    hints: [['Hoeveel adressen zitten er van 2 tot en met 254?', 'How many addresses are there from 2 up to and including 254?'], ['254 − 2 + 1 = 253. Trek daar alle apparaten van af.', '254 − 2 + 1 = 253. Subtract all the devices from that.']],
+    uitwerking: ['Van 2 tot en met 254 zijn 254 − 2 + 1 = 253 adressen. Er gebruiken 14 + 3 × 2 = 20 apparaten een adres. Er blijven 253 − 20 = 233 vrij: ruim genoeg voor een gewoon huis.', 'From 2 up to and including 254 there are 254 − 2 + 1 = 253 addresses. 14 + 3 × 2 = 20 devices use an address. 253 − 20 = 233 stay free: plenty for an ordinary home.'],
+  },
   'netwerk/13-10': {
     titel: ['Koelen in het datacenter', 'Cooling in the data centre'],
     vraag: ['De servers in een datacenter gebruiken samen 500 kilowatt. Met koelen, licht en al het andere erbij gebruikt het hele gebouw 1,2 keer zo veel als de servers alleen. Hoeveel kilowatt gebruikt het hele datacenter?', 'The servers in a data centre use 500 kilowatts together. With cooling, lights and everything else added, the whole building uses 1.2 times as much as the servers alone. How many kilowatts does the whole data centre use?'],

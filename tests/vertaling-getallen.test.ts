@@ -8,7 +8,7 @@ import { readFileSync, readdirSync } from 'fs';
 import { parseAst } from 'rolldown/parseAst';
 
 /** Voorbeelden die in het Engels bewust andere getallen hebben (een ander woord of andere letters). */
-const ANDERS = ['De kat slaapt', 'kat is 4120', 'Typ je JA', 'H is 72, O is 79', 'het doel voor een 3 is', 'U6.1', 'U20.1', 'TLS 1.3', '203.0.113.9', '(7,4)', 'bij 1,1 een 1', '802.11', '192.168'];
+const ANDERS = ['De kat slaapt', 'kat is 4120', 'Typ je JA', 'H is 72, O is 79', 'het doel voor een 3 is', 'U6.1', 'U20.1', 'TLS 1.3', '203.0.113.9', '(7,4)', 'bij 1,1 een 1', '802.11', '192.168', '169.254', '100.64'];
 
 type Node = { type?: string; [k: string]: unknown };
 const str = (n: Node | undefined): string | null =>
