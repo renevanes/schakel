@@ -10,6 +10,7 @@ import { APPARATEN_VERHAAL } from './pad-verhaal-apparaten';
 import { BEVEILIGING_VERHAAL } from './pad-verhaal-beveiliging';
 import { RUIMTEVAART_VERHAAL } from './pad-verhaal-ruimtevaart';
 import { multi, order } from './kijk-vragen';
+import { MEER_VERHALEN } from './meer-uitleg/verhalen';
 
 /** Het hoofdstuk Het verhaal per pad, met een eigen nummer. */
 export const PAD_VERHAAL_IDS = { programmeren: 19, robots: 20, sensoren: 21, pico: 22, esp32: 23, samenstellen: 24, netwerk: 25, apparaten: 28, beveiliging: 36, ruimtevaart: 37 } as const;
@@ -780,6 +781,8 @@ const NETWERK: PadVerhaal = {
 };
 
 export const PAD_VERHALEN: PadVerhaal[] = [PROGRAMMEREN, ROBOTS, SENSOREN, PICO, ESP32, SAMENSTELLEN, NETWERK, APPARATEN_VERHAAL, BEVEILIGING_VERHAAL, RUIMTEVAART_VERHAAL];
+/* Meer uitleg vóór de vragen (18 dec 2026): extra kaarten achter de kaarten die de les al had. */
+for (const v of PAD_VERHALEN) for (const l of v.lessons) l.cards.push(...(MEER_VERHALEN[l.slug] ?? []));
 /** Het hoofdstuk Het verhaal van een pad, voor nl.ts, en.ts en paths.ts. */
 export const padVerhaalChapter = (v: PadVerhaal) => ({ key: String(v.id), title: v.titel, sub: v.sub, icon: 'story' });
 export const padVerhaalOf = (slug: string): PadVerhaal | undefined => PAD_VERHALEN.find((v) => v.lessons.some((l) => l.slug === slug));
