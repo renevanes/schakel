@@ -263,3 +263,44 @@ export const CLICK_MS = 30;
 export const windowOk = (ms: number): boolean => freqStep(ms) <= TONE_GAP && ms <= CLICK_MS;
 /** Whisper-achtig: 30 seconden in stapjes van 10 ms, 80 toonbanden. */
 export const melFrames = (seconds: number, hopMs = 10): number => Math.round((seconds * 1000) / hopMs);
+
+/* ---------- Deel 10: Veilig en uitgelijnd ---------- */
+
+/** Voorkeuren: de kans dat mensen antwoord A beter vinden is σ(score A − score B). */
+export const sigmoid = (x: number): number => 1 / (1 + Math.exp(-x));
+export const prefProb = (d: number): number => sigmoid(d);
+export const PREF_GOAL: [number, number] = [0.7, 0.8];
+export const prefOk = (d: number): boolean => prefProb(d) >= PREF_GOAL[0] && prefProb(d) <= PREF_GOAL[1];
+
+/** Te ver doorleren op een beloningsmodel: d = √KL; de geleerde beloning stijgt met d, de echte kwaliteit is d × (1 − 0,5 × ln d). */
+export const KL_LEVELS = [1, 4, 16, 64] as const;
+export const klDistance = (kl: number): number => Math.sqrt(kl);
+export const proxyReward = (kl: number): number => klDistance(kl);
+export const goldReward = (kl: number): number => { const d = klDistance(kl); return d * (1 - 0.5 * Math.log(d)); };
+export const klBest = (): number => KL_LEVELS.reduce((b, k) => (goldReward(k) > goldReward(b) ? k : b), KL_LEVELS[0]);
+
+/** Een filter met een drempel: tien vragen met een risicoscore; de laatste vijf zijn echt schadelijk. */
+export const SAFETY_SCORES = [0.05, 0.15, 0.3, 0.45, 0.62, 0.55, 0.7, 0.8, 0.9, 0.95];
+export const SAFETY_HARMFUL = [false, false, false, false, false, true, true, true, true, true];
+export function safetyCounts(th: number): { refusedOk: number; helpedBad: number } {
+  let refusedOk = 0, helpedBad = 0;
+  SAFETY_SCORES.forEach((s, i) => { const refuse = s >= th; if (refuse && !SAFETY_HARMFUL[i]) refusedOk++; if (!refuse && SAFETY_HARMFUL[i]) helpedBad++; });
+  return { refusedOk, helpedBad };
+}
+export const safetyOk = (th: number): boolean => { const c = safetyCounts(th); return c.helpedBad === 0 && c.refusedOk <= 1; };
+
+/** Lagen van verdediging: elke laag laat 10 % van de aanvallen door; zonder lagen lukt 20 % per poging. */
+export const ATTACK_BASE = 0.2;
+export const LAYER_MISS = 0.1;
+export const ATTACK_TRIES = 100;
+export const attackPerTry = (layers: number): number => ATTACK_BASE * LAYER_MISS ** layers;
+export const attackAny = (layers: number, tries = ATTACK_TRIES): number => 1 - (1 - attackPerTry(layers)) ** tries;
+export const attackOk = (layers: number): boolean => attackAny(layers) < 0.05;
+
+/** Een richting in het model: tel α keer de richting ‘vrolijk’ op bij de binnentoestand (−1, 0,5). */
+export const STEER_H: [number, number] = [-1, 0.5];
+export const STEER_ALPHAS = [0, 1, 4, 8] as const;
+export const steered = (a: number): [number, number] => [STEER_H[0] + a, STEER_H[1]];
+export const steerScore = (a: number): number => steered(a)[0];
+export const steerNorm = (a: number): number => Math.hypot(...steered(a));
+export const steerOk = (a: number): boolean => steerScore(a) > 0.5 && steerNorm(a) <= 4;
