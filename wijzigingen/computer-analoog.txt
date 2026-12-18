@@ -1,1 +1,0 @@
-Computer bouwen heeft bij Verdieping een nieuw deel Analoge elektronica met zes lessen: de transistor als versterker, de opamp, meten met een oscilloscoop, spanning regelen, van getal naar spanning en storing tegengaan.
