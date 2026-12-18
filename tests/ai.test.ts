@@ -11,9 +11,9 @@ import { BIKE, CORPUS, INPUTS3, LEARN_START, MUSIC_WAIT, SORT_TASKS, bestQuantum
 
 describe('Hoe AI werkt', () => {
   it('behoudt alle kijklessen en voegt één instaples toe met uitleg, een proefje en vragen, in het Nederlands en het Engels', () => {
-    expect(AI_LESSONS).toHaveLength(66);
-    expect(new Set(AI_LESSONS.map((l) => l.slug)).size).toBe(66);
-    expect(new Set(AI_LESSONS.map((l) => l.widget.w)).size).toBe(66);
+    expect(AI_LESSONS).toHaveLength(67);
+    expect(new Set(AI_LESSONS.map((l) => l.slug)).size).toBe(67);
+    expect(new Set(AI_LESSONS.map((l) => l.widget.w)).size).toBe(67);
     const src = readFileSync('src/ai.ts', 'utf8') + readFileSync('src/ai-motor.ts', 'utf8') + readFileSync('src/ai-taal.ts', 'utf8') + readFileSync('src/ai-zien.ts', 'utf8') + readFileSync('src/ai-eind.ts', 'utf8') + readFileSync('src/ai-verhaal.ts', 'utf8') + readFileSync('src/ai-stap.ts', 'utf8') + readFileSync('src/ai-vak.ts', 'utf8') + readFileSync('src/ai-software.ts', 'utf8');
     for (const l of AI_LESSONS) {
       expect(l.slug).toMatch(/^ai-[a-z0-9-]+$/);

@@ -54,7 +54,7 @@ describe('de sensorlessen', () => {
     const items = pathItems(nl, PATHS.find((p) => p.key === 'sensoren')!);
     const code = SENSOR_LESSONS.map((l) => l.slug), at = code.findIndex((s) => SENSOR_LESSONS.find((l) => l.slug === s)!.chapter === 'data');
     expect(items.map((i) => i.slug)).toEqual([...verhaal('sensoren'), ...code.slice(0, at), ...SDATA_LESSONS.map((l) => l.slug), ...code.slice(at)]);
-    expect(items.filter((i) => i.chapter.key === 'data').map((i) => i.slug)).toEqual(['data-grafiek-lezen', 'temperatuurlogger', 'vochtgrafiek']);
+    expect(items.filter((i) => i.chapter.key === 'data').map((i) => i.slug)).toEqual(['data-grafiek-lezen', 'data-hoe-een-database-zoekt', 'data-tabellen-en-valkuilen', 'data-tekens-en-emojis', 'temperatuurlogger', 'vochtgrafiek']);
     expect(findCodeLesson('plantenwachter')?.path.key).toBe('sensoren');
   });
 });

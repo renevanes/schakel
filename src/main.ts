@@ -789,6 +789,8 @@ const PAGES: Record<string, { tab: string; render: () => void; sub?: boolean }> 
   start: { tab: 'start', render: renderHome },
   vragen: { tab: 'start', render: renderQuestions },
   leren: { tab: 'leren', render: renderLearn },
+  kaart: { tab: 'leren', render: () => { import('./samenhang').then((m) => { if (location.hash === '#kaart') { m.renderKaart(); document.title = t('Samenhangskaart') + t(' · Schakel'); } }); } },
+  keuze: { tab: 'leren', render: () => { import('./samenhang').then((m) => { if (location.hash === '#keuze') { m.renderKeuze(); document.title = t('Waar begin ik?') + t(' · Schakel'); } }); } },
   stad: { tab: 'leren', render: renderCity },
   puzzel: { tab: 'leren', render: renderPuzzle },
   werkplaats: { tab: 'meer', render: renderWorkshop, sub: true },
@@ -889,7 +891,7 @@ function route(): void {
   view.classList.remove('les'); document.body.classList.remove('lesmodus');
   view.classList.toggle('wide', /^#(les-|code|robot|uitdaging-)/.test(location.hash));
   /* Start, Lessen en de padpagina's zijn op een groot scherm breder, met de padkaarten naast elkaar. */
-  view.classList.toggle('broad', /^#?(start|vragen|vraag-.*|leren|stad|pad-.*|route-.*|over-.*|spullen-.*)?$/.test(location.hash));
+  view.classList.toggle('broad', /^#?(start|vragen|vraag-.*|leren|kaart|keuze|stad|pad-.*|route-.*|over-.*|spullen-.*)?$/.test(location.hash));
   const raw = (location.hash || '#start').slice(1), addr = readLessonAddress(raw);
   const h = raw.includes('?') && (addr.via || new URLSearchParams(raw.split('?', 2)[1]).has('stap')) && /^(code-|pc-|ai-|pcb-|net-|reken-|diep-|vak-|verhaal-|geschiedenis-|toekomst-|idee-|prog-|app-|data-)/.test(addr.base) ? addr.base : raw, m = parseLessonHash(h), page = (h.startsWith('proefbord-') ? PAGES.proefbord : h.startsWith('theorie-') || h.startsWith('spel-') || h.startsWith('meer-oefenen-') ? PAGES.theorie : h.startsWith('werktafel-') ? PAGES.werktafel : h.startsWith('project-') ? PAGES.projecten : h.startsWith('pad-') || h.startsWith('route-') || h.startsWith('over-') || h.startsWith('spullen-') || h.startsWith('verhaal-') || h.startsWith('pc-') || h.startsWith('ai-') || h.startsWith('pcb-') || h.startsWith('net-') || h.startsWith('reken-') || h.startsWith('diep-') || h.startsWith('vak-') || h.startsWith('geschiedenis-') || h.startsWith('toekomst-') || h.startsWith('app-') || h.startsWith('data-') || h === 'code' || h.startsWith('code-') || h.startsWith('robot') || h.startsWith('uitdaging-') || h.startsWith('denkpuzzel-') || h === 'samen' || h.startsWith('groep') ? PAGES.leren : h.startsWith('bestellen-') ? PAGES.bestellen : h.startsWith('werkplaats-') ? PAGES.werkplaats : h.startsWith('geleerd-') || h.startsWith('diploma-') ? PAGES.geleerd : h.startsWith('begrip-') ? PAGES.begrippen : h.startsWith('zoeken') ? PAGES.zoeken : h.startsWith('reacties-') ? PAGES.reacties : PAGES[h]) ?? PAGES.start;
   const chapter = /^hoofdstuk-(\d+)$/.exec(h);

@@ -54,4 +54,8 @@ export const EXTRA: Record<string, OnderwerpKey[]> = {
   'net-wat-apps-over-je-weten': ['data'],
   'verhaal-apparaten-van-golf-naar-getallen': ['data'],
   'verhaal-sensoren-van-meting-tot-getal': ['data'],
+  'prog-code-van-anderen': ['netwerk'],
+  'net-een-tik-op-verstuur': ['apparaten', 'data'],
+  'ai-een-vraag-aan-een-chatbot': ['netwerk', 'apparaten'],
+  'app-een-videogesprek': ['netwerk', 'data'],
 };

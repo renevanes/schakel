@@ -15,6 +15,8 @@ import { DICHTBIJ_DINGEN, NEGEN_KEUZES, NEGEN_RONDES, NEGEN_UREN, PER_SERVER, RA
 import { DH_A, DH_B, DH_G, DH_KEUZES, DH_P, LOGBOEK, SLOT_CODE } from './content/beveiliging-vak-lessen';
 import { LAGEN, LAGEN_START, SUBNET_KEUZES, SUBNET_RONDES, TCP_KEUZES, TCP_RONDES, VERBINDINGEN, WEG_DOELEN, WEG_KEUZES } from './content/netwerk-vak-lessen';
 import { APP_VRAGEN, BRON_TEKENS, FOTO_AANWIJZINGEN, MEELEZEN_KEUZES, MEELEZERS, ZOEK_START, ZOEK_STAPPEN } from './content/privacy-lessen';
+import { BEWIJS_CASES, PASSKEY_SITUATIES } from './content/vertrouwen-lessen';
+import { VERSTUUR_STAPPEN, VERSTUUR_START } from './content/keten-lessen';
 import './netwerk.css';
 
 const w = (x: Words): string => x[lang === 'en' ? 1 : 0];
@@ -275,6 +277,9 @@ const WIDGETS: Record<string, Widget> = {
   foto: twoWayWidget(FOTO_AANWIJZINGEN, ['check', () => t('Helpt bij nakijken')], ['x', () => t('Bewijst niets')], () => t('Alles goed. Waar en wanneer een foto eerder stond, zegt meer dan hoe echt hij eruitziet.')),
   toestemming: twoWayWidget(APP_VRAGEN, ['check', () => t('Nodig')], ['x', () => t('Niet nodig')], () => t('Alles goed. Wat een app niet nodig heeft, hoeft hij ook niet te krijgen.')),
   meelezen: matchWidget(MEELEZERS, () => MEELEZEN_KEUZES.map(w)),
+  passkey: twoWayWidget(PASSKEY_SITUATIES.map((x) => ({ what: x.what, yes: x.veilig })), ['check', () => t('Houdt tegen')], ['x', () => t('Let zelf op')], () => t('Alles goed. Een passkey stopt nepsites en gelekte wachtwoorden, maar jij blijft opletten wat je goedkeurt.')),
+  tekenen: twoWayWidget(BEWIJS_CASES.map((x) => ({ what: x.what, yes: x.echt })), ['check', () => t('Echt bewijs')], ['x', () => t('Niet te vertrouwen')], () => t('Alles goed. Zonder kloppende vingerafdruk en sleutel is een digitaal bewijs niets waard.')),
+  ketenverstuur: orderWidget(VERSTUUR_STAPPEN, VERSTUUR_START, () => t('Goed: in een fractie van een seconde door zes lagen techniek, van vinger tot scherm.')),
 };
 
 const NET_SET: KijkSet = {

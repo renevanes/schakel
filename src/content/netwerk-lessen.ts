@@ -10,6 +10,8 @@ import { ALT_LESSONS } from './altijd-aan-lessen';
 import { SEC_VAK_LESSONS } from './beveiliging-vak-lessen';
 import { NET_VAK_LESSONS } from './netwerk-vak-lessen';
 import { PRIV_LESSONS } from './privacy-lessen';
+import { VERTROUWEN_NET_LESSONS } from './vertrouwen-lessen';
+import { KETEN_VERSTUUR_LES } from './keten-lessen';
 import { multi } from './kijk-vragen';
 
 export const NET_CHAPTER_ID = 13;
@@ -186,7 +188,9 @@ export const NET_LESSONS: PcLesson[] = [
   },
   ...PRIV_LESSONS,
   ...SEC_LESSONS,
+  ...VERTROUWEN_NET_LESSONS,
   ...INT_LESSONS,
+  KETEN_VERSTUUR_LES,
   ...ALT_LESSONS,
   ...SEC_VAK_LESSONS,
   ...NET_VAK_LESSONS,

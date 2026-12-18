@@ -2232,4 +2232,54 @@ export const KERNPUNTEN: Record<string, Point[]> = {
     ["Een EEPROM houdt lading achter een isolerend laagje jarenlang vast.", "An EEPROM holds charge behind an insulating layer for years."],
     ["Schrijven is traag en elke plek slijt na zo’n honderdduizend keer.", "Writing is slow and each place wears out after about a hundred thousand writes."],
   ],
+  'data-hoe-een-database-zoekt': [
+    ["Een database bewaart gegevens in tabellen met rijen, kolommen en een uniek nummer per rij.", "A database keeps data in tables with rows, columns and a unique number per row."],
+    ["Met een geordend register (index) vindt een database één rij tussen een miljoen in ongeveer twintig stappen.", "With a sorted index a database finds one row among a million in about twenty steps."],
+    ["Een transactie zorgt dat een wijziging óf helemaal lukt, óf helemaal wordt teruggedraaid.", "A transaction ensures a change either succeeds completely or is rolled back completely."],
+  ],
+  'data-tabellen-en-valkuilen': [
+    ["In een rekenblad rekenen formules alle uitkomsten en grafieken meteen opnieuw uit zodra één getal verandert.", "In a spreadsheet formulas recalculate every result and chart straight away when one number changes."],
+    ["Eén heel hoge of lage uitschieter verschuift het gemiddelde sterk, terwijl de mediaan rustig in het midden blijft.", "One very high or low outlier shifts the average strongly, while the median stays calmly in the middle."],
+    ["Twee cijfers die samen oplopen hebben samenhang, maar dat bewijst nog niet dat het ene het andere veroorzaakt.", "Two figures rising together have correlation, yet that does not prove one causes the other."],
+  ],
+  'data-tekens-en-emojis': [
+    ["Unicode geeft elk teken en elke emoji ter wereld één vast nummer in één gedeelde lijst.", "Unicode gives every character and emoji in the world one fixed number in one shared list."],
+    ["UTF-8 slaat gewone letters op in één byte en gebruikt twee tot vier bytes voor accenten, andere schriften en emoji’s.", "UTF-8 stores ordinary letters in one byte and uses two to four bytes for accents, other scripts and emojis."],
+    ["Alleen het Unicode-nummer reist mee; elk apparaat tekent uit zijn eigen lettertype hoe de emoji eruitziet.", "Only the Unicode number travels; each device draws how the emoji looks from its own font."],
+  ],
+  'net-inloggen-zonder-wachtwoord': [
+    ["Een passkey bewaart een geheime sleutel op je eigen toestel en geeft alleen je open sleutel aan de website.", "A passkey keeps a secret key on your own device and gives only your open key to the website."],
+    ["Je vingerafdruk of gezicht blijft op je toestel en ontgrendelt alleen die lokale geheime sleutel.", "Your fingerprint or face stays on your device and unlocks only that local secret key."],
+    ["Omdat de browser het echte webadres controleert, werkt een passkey niet op een nepsite.", "Because the browser checks the real web address, a passkey does not work on a fake site."],
+  ],
+  'net-digitaal-bewijzen': [
+    ["Een digitale handtekening versleutelt de vingerafdruk van een bestand met een geheime sleutel.", "A digital signature locks a file’s fingerprint with a secret key."],
+    ["Verandert er één teken in het bestand, dan klopt de vingerafdruk niet meer en valt knoeien meteen op.", "If a single character in the file changes, the fingerprint no longer matches and tampering shows at once."],
+    ["Een paspoortchip en een certificaat koppelen een sleutel aan een echte persoon of organisatie.", "A passport chip and a certificate bind a key to a real person or organisation."],
+  ],
+  'prog-code-van-anderen': [
+    ["Bijna elke moderne app en website bouwt voort op bestaande open-source bibliotheken van anderen.", "Almost every modern app and website builds on existing open-source libraries made by others."],
+    ["Eén beveiligingslek in een veelgebruikte bouwsteen kan tegelijk heel veel websites kwetsbaar maken.", "One security hole in a widely used building block can make many websites vulnerable at once."],
+    ["Overzicht houden op gebruikte versies en snel beveiligingsupdates testen houdt de softwareketen veilig.", "Keeping track of used versions and testing security updates promptly keeps the software chain safe."],
+  ],
+  'net-een-tik-op-verstuur': [
+    ["Eén chatbericht verbindt aanraakscherm, Unicode, versleuteling, wifi, routers, glasvezel en het andere scherm.", "One chat message connects touchscreen, Unicode, encryption, wifi, routers, fibre and the other screen."],
+    ["De fysieke drager wisselt onderweg tussen spanning, radiogolf en lichtflits terwijl de bits hetzelfde blijven.", "The physical carrier changes between voltage, radio wave and light flash while the bits stay the same."],
+    ["Door onafhankelijke lagen kan elke schakel vernieuwen zonder de hele keten opnieuw te bouwen.", "Independent layers let each link improve without rebuilding the entire chain."],
+  ],
+  'ai-een-vraag-aan-een-chatbot': [
+    ["Je vraag gaat versleuteld naar een datacenter waar hij in tokens wordt geknipt en door videokaarten wordt doorgerekend.", "Your question travels encrypted to a data centre where it is cut into tokens and processed by graphics cards."],
+    ["Elk nieuw stukje tekst kost miljarden berekeningen, stroom en koeling op gespecialiseerde chips.", "Every new piece of text costs billions of calculations, power and cooling on specialised chips."],
+    ["Een vloeiend antwoord kan toch fout zijn; de mens blijft altijd de laatste schakel die controleert.", "A fluent answer can still be wrong; a person always remains the final link who checks it."],
+  ],
+  'app-een-videogesprek': [
+    ["Een videogesprek stuurt vooral de veranderingen tussen beeldjes door, zodat de stroom door wifi en 5G past.", "A video call mainly sends changes between frames, so the stream fits through wifi and 5G."],
+    ["Bij live bellen telt lage vertraging zwaarder dan lang wachten op één kwijtgeraakt pakketje.", "In live calling low delay matters more than waiting a long time for one lost packet."],
+    ["Echo-onderdrukking haalt het eigen luidsprekergeluid uit de microfoon zodat niemand zichzelf terughoort.", "Echo cancellation removes the device’s own loudspeaker sound from the microphone so nobody hears themselves back."],
+  ],
+  'app-de-slimme-meter': [
+    ["Een slimme meter meet zowel de stroom die je afneemt als de zonnestroom die je teruglevert.", "A smart meter measures both the electricity you draw and the solar power you export."],
+    ["Via het lokale P1-poortje lees je je actuele verbruik direct in huis uit, ook zonder cloud.", "Through the local P1 port you read your live electricity use directly at home, even without a cloud."],
+    ["Grote verbruikers laten draaien bij zon of ’s nachts voorkomt spitsuur op de kabel in de straat.", "Running heavy appliances in sunshine or at night prevents rush hour on the street cable."],
+  ],
 };

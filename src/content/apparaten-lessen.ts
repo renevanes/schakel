@@ -18,6 +18,7 @@ import { IN_HUIS_LESSEN } from './apparaten/apparaten-in-huis';
 import { WAAR_BEN_JE_LESSEN } from './apparaten/waar-ben-je';
 import { TELEFOON_LESSEN } from './apparaten/je-telefoon-van-binnen';
 import { SIGNALEN_LESSEN } from './apparaten/vakroute-signalen';
+import { KETEN_VIDEO_LES, SLIMME_METER_LES } from './keten-lessen';
 
 export const APP_CHAPTER_ID = 29;
 export const APP_CHAPTER = {
@@ -409,9 +410,11 @@ export const APP_LESSONS: PcLesson[] = [
   ...BEELD_LESSEN,
   ...TELEVISIE_LESSEN,
   ...ENERGIE_LESSEN,
+  SLIMME_METER_LES,
   ...MAGNETEN_LESSEN,
   ...IN_HUIS_LESSEN,
   ...WAAR_BEN_JE_LESSEN,
   ...TELEFOON_LESSEN,
+  KETEN_VIDEO_LES,
   ...SIGNALEN_LESSEN,
 ];

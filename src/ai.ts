@@ -20,6 +20,7 @@ import { OMJEHEEN_WIDGETS, VERHAAL_AI_WIDGETS } from './ai-verhaal';
 import { matchWidget, orderWidget, twoWayWidget } from './kijk-widgets';
 import { TOEZICHT_TAKEN } from './content/ai-mens-toezicht';
 import { DELEN_KEUZES, DELEN_TEKSTEN } from './content/ai-chatbot-gegevens';
+import { CHATBOT_KETEN_STAPPEN, CHATBOT_KETEN_START } from './content/keten-lessen';
 import { renderKijkLesson, type KijkSet, type Widget } from './pc';
 import './ai.css';
 
@@ -255,6 +256,7 @@ const WIDGETS: Record<string, Widget> = {
       draw();
     },
   },
+  ketenchatbot: orderWidget(CHATBOT_KETEN_STAPPEN, CHATBOT_KETEN_START, () => t('Goed: van typen en datacenter tot jouw eigen controle als laatste schakel.')),
 };
 
 const AI_SET: KijkSet = {

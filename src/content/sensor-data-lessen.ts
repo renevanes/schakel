@@ -5,6 +5,7 @@
  */
 import type { PcLesson, Words } from './pc-lessen';
 import { multi } from './kijk-vragen';
+import { DATA_EXTRA_LESSONS } from './data-lessen';
 
 export const SDATA_CHAPTER_ID = 34;
 /** De sleutel is die van het programmeerhoofdstuk, zodat de kijkles en de programmeerlessen één hoofdstuk zijn. */
@@ -51,4 +52,5 @@ export const SDATA_LESSONS: PcLesson[] = [
       multi(['Wat vertelt het gemiddelde van een dag metingen je níet?', 'What does the average of a day of measurements not tell you?'], [['Wanneer het het warmst was', 'When it was warmest'], ['Wanneer het het koudst was', 'When it was coldest'], ['Hoe warm het meestal was', 'How warm it usually was'], ['Rond welke temperatuur de metingen lagen', 'Around which temperature the measurements were']], [0, 1], ['Het gemiddelde zegt rond welke temperatuur de metingen lagen. Wanneer het warm of koud was, zie je alleen in de grafiek.', 'The average tells you around which temperature the measurements were. When it was warm or cold, you only see in the graph.']),
     ],
   },
+  ...DATA_EXTRA_LESSONS,
 ];

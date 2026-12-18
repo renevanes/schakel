@@ -27,10 +27,16 @@ function blok(u: Uitstapje): string {
     '<a class="btn" href="' + metVia(to.item.href, uitstapWaarde(C, location.hash)) + '">' + icon('next') + t('Dieper') + '</a></aside>';
 }
 
-/** Op het voorblad: de lessen in andere paden die naar deze les verwijzen. */
+/** Op het voorblad: verwante lessen in andere paden (inkomende en uitgaande uitstapjes). */
 export function ookIn(slug: string): string {
-  const from = [...new Set(UITSTAPJES.filter((u) => u.to === slug).map((u) => u.from))].flatMap((s) => { const h = homeOf(C, s); return h ? [{ href: h.item.href, title: h.item.title + ' · ' + h.path.title, ic: pathIcon(h.path.icon) }] : []; });
-  return from.length ? '<div class="card stack uitstap-ook"><h3>' + t('Komt ook voor in') + '</h3>' + nameLinks(from) + '</div>' : '';
+  const rel = [...new Set([
+    ...UITSTAPJES.filter((u) => u.to === slug).map((u) => u.from),
+    ...UITSTAPJES.filter((u) => u.from === slug).map((u) => u.to),
+  ])].flatMap((s) => {
+    const h = homeOf(C, s);
+    return h ? [{ href: h.item.href, title: h.item.title + ' · ' + h.path.title, ic: pathIcon(h.path.icon) }] : [];
+  });
+  return rel.length ? '<div class="card stack uitstap-ook"><h3>' + t('Verwant in andere paden') + '</h3>' + nameLinks(rel) + '</div>' : '';
 }
 
 /** De les die nu open staat; het uitlegvel van een begrip kan daar een uitstapje van maken. */

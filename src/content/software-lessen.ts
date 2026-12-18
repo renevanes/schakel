@@ -5,6 +5,7 @@
  * De proefjes staan in software.ts. Teksten als [Nederlands, Engels].
  */
 import type { PcLesson, Words } from './pc-lessen';
+import { KETEN_SOFTWARE_LES } from './vertrouwen-lessen';
 import { multi } from './kijk-vragen';
 
 export const SOFT_CHAPTER_ID = 32;
@@ -199,4 +200,5 @@ export const SOFT_LESSONS: PcLesson[] = [
       { q: ['Waarom durf je met versiebeheer meer uit te proberen?', 'Why do you dare to try more with version control?'], opts: [['Je kunt altijd terug naar een versie die werkte', 'You can always go back to a version that worked'], ['Versiebeheer herstelt elke fout vanzelf voor je', 'Version control fixes every mistake for you'], ['Niemand anders kan zien wat je verandert', 'Nobody else can see what you change'], ['Een programma met versies kan niet meer stuk', 'A program with versions can no longer break']], a: 0, why: ['Elke stap is bewaard.', 'Every step is saved.'] },
     ],
   },
+  KETEN_SOFTWARE_LES,
 ];
