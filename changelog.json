@@ -1,5 +1,12 @@
 [
   {
+    "version": "0.353",
+    "date": "2026-12-18",
+    "changes": [
+      "Hoe AI werkt heeft een nieuw Technisch deel Een taalmodel van binnen: zes lessen over hoe stukjes tekst ontstaan, hoe een model weet waar een woord staat, koppen en het masker, het voedingsblok en experts, hoe je meet hoe goed het voorspelt en hoe het uit de kansen kiest."
+    ]
+  },
+  {
     "version": "0.352",
     "date": "2026-12-18",
     "changes": [
