@@ -57,4 +57,29 @@ export const RUIMTE_KERNPUNTEN: Record<string, Point[]> = {
     ['Eerst remt een hitteschild op de lucht, dan een parachute en daarna remraketten.', 'First a heat shield brakes on the air, then a parachute and after that braking rockets.'],
     ['Een zware rover zakt aan kabels uit een zwevend platform, dat daarna wegvliegt.', 'A heavy rover is lowered on cables from a hovering platform, which then flies away.'],
   ],
+  'ruimte-hoe-een-telescoop-werkt': [
+    ['Een telescoop is vooral een emmer voor licht: hoe breder de opening, hoe zwakkere sterren je ziet.', 'A telescope is mainly a bucket for light: the wider the opening, the fainter the stars you see.'],
+    ['Twee keer zo breed vangt vier keer zoveel licht en geeft ook een scherper beeld.', 'Twice as wide catches four times as much light and also gives a sharper image.'],
+    ['Grote telescopen gebruiken een holle spiegel en een camera die uren licht opspaart.', 'Large telescopes use a curved mirror and a camera that saves up light for hours.'],
+  ],
+  'ruimte-terugkijken-in-de-tijd': [
+    ['Licht heeft tijd nodig: je ziet de zon zoals hij 8 minuten geleden was.', 'Light needs time: you see the Sun as it was 8 minutes ago.'],
+    ['Een lichtjaar is een afstand: hoe ver licht in een jaar komt, bijna 10 biljoen kilometer.', 'A light year is a distance: how far light gets in a year, almost 10 trillion kilometres.'],
+    ['Het heelal dijt uit en rekt oud licht op tot rood en infrarood: de roodverschuiving.', 'The universe expands and stretches old light to red and infrared: the redshift.'],
+  ],
+  'ruimte-wat-sterlicht-vertelt': [
+    ['De kleur van een ster zegt hoe heet hij is: rood is koeler, blauwwit heter.', 'The colour of a star tells how hot it is: red is cooler, bluish white hotter.'],
+    ['Donkere streepjes in het sterlicht zijn een streepjescode van de stoffen in de ster.', 'Dark lines in starlight are a barcode of the substances in the star.'],
+    ['Schuiven de streepjes naar rood, dan gaat de ster van ons af; naar blauw komt hij dichterbij.', 'If the lines shift to red, the star is moving away; to blue, it is coming closer.'],
+  ],
+  'ruimte-telescopen-boven-de-lucht': [
+    ['De lucht laat sterren twinkelen en houdt ultraviolet en veel warmtestraling tegen.', 'The air makes stars twinkle and blocks ultraviolet and a lot of heat radiation.'],
+    ['Hubble en James Webb vliegen boven de lucht; Webb is heel koud omdat hij warmtestraling ziet.', 'Hubble and James Webb fly above the air; Webb is very cold because it sees heat radiation.'],
+    ['Radiotelescopen blijven op aarde en werken samen als één schotel zo breed als de afstand ertussen.', 'Radio telescopes stay on Earth and work together as one dish as wide as the distance between them.'],
+  ],
+  'ruimte-planeten-bij-andere-sterren': [
+    ['Planeten bij andere sterren zijn te zwak om te zien; je vindt ze aan wat ze met hun ster doen.', 'Planets around other stars are too faint to see; you find them by what they do to their star.'],
+    ['Een planeet die voor zijn ster langs gaat maakt een dipje: de diepte zegt hoe groot hij is.', 'A planet passing in front of its star makes a dip: the depth tells how big it is.'],
+    ['In de bewoonbare zone kan water vloeibaar zijn; Webb zoekt in de lucht van planeten naar stoffen.', 'In the habitable zone water can be liquid; Webb looks for substances in the air of planets.'],
+  ],
 };

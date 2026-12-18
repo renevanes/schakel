@@ -406,6 +406,8 @@ export const PAD_PROGRAMMA: Record<string, PadProgramma> = {
       ['Uit de looptijd van een signaal de afstand tot een satelliet uitrekenen.', 'Work out the distance to a satellite from the travel time of a signal.'],
       ['Uitleggen waarom alles zweeft in het ruimtestation en hoe mensen er leven.', 'Explain why everything floats in the space station and how people live there.'],
       ['De stappen van een landing op Mars op volgorde zetten en zeggen waarom de rover het zelf doet.', 'Put the steps of a landing on Mars in order and say why the rover does it by itself.'],
+      ['Uit het licht van een ster halen hoe heet hij is, waar hij van gemaakt is en of hij beweegt.', 'Get from the light of a star how hot it is, what it is made of and whether it moves.'],
+      ['Uitleggen hoe je een planeet bij een andere ster vindt zonder hem te zien.', 'Explain how you find a planet around another star without seeing it.'],
     ],
     zo: [
       'Elke les heeft korte uitleg op drie niveaus en een proefje op het scherm: je zet een lancering op volgorde, kiest wat elk deel van een raket doet, voorspelt of iets om de aarde blijft, rekent uit hoe ver een satelliet is en zet een landing op Mars in elkaar. Je hebt geen spullen nodig.',
@@ -414,14 +416,16 @@ export const PAD_PROGRAMMA: Record<string, PadProgramma> = {
     voorkennis: ['Niets. Je begint bij het verhaal van waar de ruimte begint. Heb je het pad Hoe apparaten werken gedaan, dan ken je radiogolven al.', 'Nothing. You start with the story of where space begins. If you did the path How devices work, you already know radio waves.'],
     verder: ['apparaten', 'netwerk', 'maken'],
     doel: ['Je begrijpt hoe een raket de ruimte in komt, waarom een satelliet om de aarde blijft en hoe ruimtevaart jou elke dag helpt.', 'You understand how a rocket gets into space, why a satellite stays around the Earth and how space travel helps you every day.'],
-    kort: ['Je begint met waar de ruimte begint, de race naar de Maan en wat satellieten jou brengen. Daarna zie je hoe een raket omhoog komt, waarom een baan vallen is, hoe je telefoon met satellieten je plek vindt, hoe mensen in het ruimtestation leven en hoe een rover zelf op Mars landt.', 'You start with where space begins, the race to the Moon and what satellites bring you. Then you see how a rocket gets up, why an orbit is falling, how your phone finds your place with satellites, how people live in the space station and how a rover lands on Mars by itself.'],
+    kort: ['Je begint met waar de ruimte begint, de race naar de Maan en wat satellieten jou brengen. Daarna zie je hoe een raket omhoog komt, waarom een baan vallen is, hoe je telefoon met satellieten je plek vindt, hoe mensen in het ruimtestation leven en hoe een rover zelf op Mars landt. Tot slot kijk je met telescopen het heelal in, tot planeten bij andere sterren.', 'You start with where space begins, the race to the Moon and what satellites bring you. Then you see how a rocket gets up, why an orbit is falling, how your phone finds your place with satellites, how people live in the space station and how a rover lands on Mars by itself. Finally you look into the universe with telescopes, as far as planets around other stars.'],
     reis: [
       { titel: ['Je weet waar de ruimte begint en hoe vaak je zelf een satelliet gebruikt', 'You know where space begins and how often you use a satellite yourself'], hoofdstuk: '37', les: 'verhaal-ruimtevaart-nut' },
-      { titel: ['Je rekent uit hoe ver een satelliet is en zet een landing op Mars op volgorde', 'You work out how far away a satellite is and put a landing on Mars in order'], hoofdstuk: '38', les: 'ruimte-landen-op-mars' },
+      { titel: ['Je rekent uit hoe ver een satelliet is en zet een landing op Mars op volgorde', 'You work out how far away a satellite is and put a landing on Mars in order'], hoofdstuk: '38-1', les: 'ruimte-landen-op-mars' },
+      { titel: ['Je leest uit sterlicht hoe heet een ster is en vindt een planeet aan een klein schaduwtje', 'You read from starlight how hot a star is and find a planet from a small shadow'], hoofdstuk: '38-2', les: 'ruimte-planeten-bij-andere-sterren' },
     ],
     vragen: {
       '37': ['Waarom is de ruimte zo dichtbij en toch zo moeilijk te bereiken?', 'Why is space so close by and yet so hard to reach?'],
-      '38': ['Hoe komt iets de ruimte in, blijft het daar, en hoe praten we ermee?', 'How does something get into space, stay there, and how do we talk to it?'],
+      '38-1': ['Hoe komt iets de ruimte in, blijft het daar, en hoe praten we ermee?', 'How does something get into space, stay there, and how do we talk to it?'],
+      '38-2': ['Hoe zie je wat er ver weg in het heelal is, als je er nooit kunt komen?', 'How do you see what is far away in the universe, if you can never get there?'],
     },
   },
 };

@@ -582,7 +582,7 @@ export const MEER_ART: Record<string, Art[]> = {
   ],
   'idee-sorteren': [
     [['4, 3, 2, 1: na drie rondes en zes wissels staat alles op volgorde.', '4, 3, 2, 1: after three rounds and six swaps everything is in order.'],
-      ['4 3 2 1', '3 2 1 4', '2 1 3 4', '1 2 3 4'].map((r, i) => tx(30, 24 + i * 26, L('ronde ', 'round ') + i, 'tiny') + tx(150, 24 + i * 26, r, 'mid')).join('')],
+      ['4 3 2 1', '3 2 1 4', '2 1 3 4', '1 2 3 4'].map((r, i) => tx(30, 24 + i * 26, i ? L('ronde ', 'round ') + i : L('begin', 'start'), 'tiny') + tx(150, 24 + i * 26, r, 'mid')).join('')],
   ],
   'idee-raad-het-getal': [
     [['50, 25, 37: drie keer raden en het getal is gevonden.', '50, 25, 37: three guesses and the number is found.'],
