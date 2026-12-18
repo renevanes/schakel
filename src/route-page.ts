@@ -29,7 +29,7 @@ const paths = (n: number): string => n + (n === 1 ? t(' pad') : t(' paden'));
 const artOf = (r: LeerRoute): string => routeArt(r.key) || pathArt(r.kleur);
 
 /** Een route als kaart: dezelfde kaart als een pad, met de vraag waar de route mee begint. */
-function routeCard(r: LeerRoute): string {
+export function routeCard(r: LeerRoute): string {
   const pr = routeProgress(C, store, r, routeMaat(r.key)), line = pr.done + t(' van ') + pr.total + t(' lessen klaar');
   const art = artOf(r) + '<span class="pill tip">' + t('Route') + '</span>';
   return '<li><a href="#route-' + r.key + '" class="path-card pad-' + r.kleur + '"><span class="path-card-art">' + art + '</span>' +

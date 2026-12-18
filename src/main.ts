@@ -62,6 +62,7 @@ import { renderSamen } from './samen';
 import { renderGroups } from './groep';
 import { easierButton, levelPill, levelSwitch } from './levels';
 import { renderPuzzle } from './puzzle';
+import { renderOnderwerp, renderRoutes } from './onderwerp-page';
 import { boardExplorer, computerSim, renderAbout, renderCity, renderLearned, renderWorkshop, renderHome, renderQuestions, renderQuestion, renderLearn, renderPath, renderPathInfo, renderLevel, renderMore, renderNews, renderOrder, renderProgress } from './pages';
 import { stepArts } from './step-art';
 import { termArt } from './term-art';
@@ -803,6 +804,8 @@ const PAGES: Record<string, { tab: string; render: () => void; sub?: boolean }> 
   projecten: { tab: 'leren', render: renderProjects },
   start: { tab: 'start', render: renderHome },
   vragen: { tab: 'start', render: renderQuestions },
+  onderwerp: { tab: 'start', render: () => renderOnderwerp(location.hash.replace(/^#onderwerp-/, '')) },
+  routes: { tab: 'leren', render: renderRoutes },
   leren: { tab: 'leren', render: renderLearn },
   kaart: { tab: 'leren', render: () => { import('./samenhang').then((m) => { if (location.hash === '#kaart') { m.renderKaart(); document.title = t('Samenhangskaart') + t(' · Schakel'); } }); } },
   keuze: { tab: 'leren', render: () => { import('./samenhang').then((m) => { if (location.hash === '#keuze') { m.renderKeuze(); document.title = t('Waar begin ik?') + t(' · Schakel'); } }); } },
@@ -898,7 +901,7 @@ const renderSensorDataLesson = (h: string): void => later(kijk(() => import('./s
  * Laden per pad (keuze Rene, 18 dec 2026): deze schermen hebben genoeg aan de lijst van de bouwlessen.
  * Alle andere schermen wachten eerst tot de bouwlessen zelf binnen zijn (loadBouwLessen).
  */
-const LICHT = /^#?(start|leren|vragen|kaart|keuze|stad|meer|over|over-.*|nieuw|bestellen|bestellen-.*|spullen-.*|pad-.*|route-.*|(pc|ai|pcb|net|reken|diep|vak|verhaal|geschiedenis|toekomst|idee|prog|app|data|ruimte)-.*)?$/;
+const LICHT = /^#?(start|leren|vragen|routes|onderwerp-.*|kaart|keuze|stad|meer|over|over-.*|nieuw|bestellen|bestellen-.*|spullen-.*|pad-.*|route-.*|(pc|ai|pcb|net|reken|diep|vak|verhaal|geschiedenis|toekomst|idee|prog|app|data|ruimte)-.*)?$/;
 let routeNr = 0;
 function route(): void {
   const nr = ++routeNr;
@@ -927,9 +930,9 @@ function routeNow(): void {
   view.classList.remove('les'); document.body.classList.remove('lesmodus');
   view.classList.toggle('wide', /^#(les-|code|robot|uitdaging-)/.test(location.hash));
   /* Start, Lessen en de padpagina's zijn op een groot scherm breder, met de padkaarten naast elkaar. */
-  view.classList.toggle('broad', /^#?(start|vragen|vraag-.*|leren|kaart|keuze|stad|pad-.*|route-.*|over-.*|spullen-.*)?$/.test(location.hash));
+  view.classList.toggle('broad', /^#?(start|vragen|vraag-.*|onderwerp-.*|routes|leren|kaart|keuze|stad|pad-.*|route-.*|over-.*|spullen-.*)?$/.test(location.hash));
   const raw = (location.hash || '#start').slice(1), addr = readLessonAddress(raw);
-  const h = raw.includes('?') && (addr.via || new URLSearchParams(raw.split('?', 2)[1]).has('stap')) && /^(code-|pc-|ai-|pcb-|net-|reken-|diep-|vak-|verhaal-|geschiedenis-|toekomst-|idee-|prog-|app-|data-|bev-|ruimte-)/.test(addr.base) ? addr.base : raw, m = parseLessonHash(h), page = (h.startsWith('proefbord-') ? PAGES.proefbord : h.startsWith('theorie-') || h.startsWith('spel-') || h.startsWith('meer-oefenen-') ? PAGES.theorie : h.startsWith('werktafel-') ? PAGES.werktafel : h.startsWith('project-') ? PAGES.projecten : h.startsWith('pad-') || h.startsWith('route-') || h.startsWith('over-') || h.startsWith('spullen-') || h.startsWith('verhaal-') || h.startsWith('pc-') || h.startsWith('ai-') || h.startsWith('pcb-') || h.startsWith('net-') || h.startsWith('reken-') || h.startsWith('diep-') || h.startsWith('vak-') || h.startsWith('geschiedenis-') || h.startsWith('toekomst-') || h.startsWith('app-') || h.startsWith('data-') || h.startsWith('bev-') || h === 'code' || h.startsWith('code-') || h.startsWith('robot') || h.startsWith('uitdaging-') || h.startsWith('denkpuzzel-') || h === 'samen' || h.startsWith('groep') ? PAGES.leren : h.startsWith('bestellen-') ? PAGES.bestellen : h.startsWith('werkplaats-') ? PAGES.werkplaats : h.startsWith('geleerd-') || h.startsWith('diploma-') ? PAGES.geleerd : h.startsWith('begrip-') ? PAGES.begrippen : h.startsWith('zoeken') ? PAGES.zoeken : h.startsWith('reacties-') ? PAGES.reacties : PAGES[h]) ?? PAGES.start;
+  const h = raw.includes('?') && (addr.via || new URLSearchParams(raw.split('?', 2)[1]).has('stap')) && /^(code-|pc-|ai-|pcb-|net-|reken-|diep-|vak-|verhaal-|geschiedenis-|toekomst-|idee-|prog-|app-|data-|bev-|ruimte-)/.test(addr.base) ? addr.base : raw, m = parseLessonHash(h), page = (h.startsWith('proefbord-') ? PAGES.proefbord : h.startsWith('theorie-') || h.startsWith('spel-') || h.startsWith('meer-oefenen-') ? PAGES.theorie : h.startsWith('werktafel-') ? PAGES.werktafel : h.startsWith('project-') ? PAGES.projecten : h.startsWith('pad-') || h.startsWith('route-') || h.startsWith('over-') || h.startsWith('spullen-') || h.startsWith('verhaal-') || h.startsWith('pc-') || h.startsWith('ai-') || h.startsWith('pcb-') || h.startsWith('net-') || h.startsWith('reken-') || h.startsWith('diep-') || h.startsWith('vak-') || h.startsWith('geschiedenis-') || h.startsWith('toekomst-') || h.startsWith('app-') || h.startsWith('data-') || h.startsWith('bev-') || h === 'code' || h.startsWith('code-') || h.startsWith('robot') || h.startsWith('uitdaging-') || h.startsWith('denkpuzzel-') || h === 'samen' || h.startsWith('groep') ? PAGES.leren : h.startsWith('bestellen-') ? PAGES.bestellen : h.startsWith('werkplaats-') ? PAGES.werkplaats : h.startsWith('geleerd-') || h.startsWith('diploma-') ? PAGES.geleerd : h.startsWith('begrip-') ? PAGES.begrippen : h.startsWith('zoeken') ? PAGES.zoeken : h.startsWith('reacties-') ? PAGES.reacties : h.startsWith('onderwerp-') ? PAGES.onderwerp : PAGES[h]) ?? PAGES.start;
   const chapter = /^hoofdstuk-(\d+)$/.exec(h);
   const practice = /^oefenen-(\d+)$/.exec(h);
   const board = /^proefbord-(les|bewerk)-(.+)$/.exec(h), boardLesson = board ? C.lessons.find((l) => l.slug === board[2]) : undefined;
