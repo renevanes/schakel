@@ -6,6 +6,7 @@
 import { BEV_KERNPUNTEN } from './beveiliging/kernpunten';
 import { WEB_KERNPUNTEN } from './web-kernpunten';
 import { KIEZEN_KERNPUNTEN } from './kiezen-kernpunten';
+import { STORING_KERNPUNTEN } from './storing-kernpunten';
 import { ANALOOG_KERNPUNTEN } from './analoog-kernpunten';
 import { FPGA_KERNPUNTEN } from './fpga-kernpunten';
 import { OS_KERNPUNTEN } from './os-kernpunten';
@@ -21,6 +22,7 @@ export const KERNPUNTEN: Record<string, Point[]> = {
   ...BEV_KERNPUNTEN,
   ...WEB_KERNPUNTEN,
   ...KIEZEN_KERNPUNTEN,
+  ...STORING_KERNPUNTEN,
   ...LICHAAM_KERNPUNTEN,
   ...RUIMTE_KERNPUNTEN,
   ...MAAK_KERNPUNTEN,

@@ -6,6 +6,7 @@
 import type { PcLesson, Words } from './pc-lessen';
 import { multi } from './kijk-vragen';
 import { KIEZEN_LESSONS } from './kiezen-lessen';
+import { STORING_LESSONS } from './storing-lessen';
 import { MEER_BOUWEN } from './meer-uitleg/bouwen';
 
 export const PCB_CHAPTER_ID = 11;
@@ -15,6 +16,7 @@ export const PCB_PARTS: { title: Words; sub: Words; first: string; nr?: number }
   { title: ['In elkaar zetten en aanzetten', 'Putting it together and switching on'], sub: ['Veilig werken, processor, geheugen, SSD, alles in de kast, de eerste keer aan en het besturingssysteem erop', 'Working safely, processor, memory, SSD, everything into the case, the first start and installing the operating system'], first: 'pcb-veilig-beginnen', nr: 1 },
   { title: ['Kiezen en vergelijken', 'Choosing and comparing'], sub: ['Wat je ermee doet, processors vergelijken, geheugen en opslag uitrekenen, de voeding en een lijst met specificaties lezen', 'What you do with it, comparing processors, working out memory and storage, the power supply and reading a specification list'], first: 'pcb-waarvoor-gebruik-je-hem', nr: 4 },
   { title: ['Langer mee', 'Lasting longer'], sub: ['Sneller maken, schoonmaken, een nieuwe accu en wat er daarna met een apparaat gebeurt', 'Making it faster, cleaning, a new battery and what happens to a device after that'], first: 'pcb-een-oude-laptop-sneller', nr: 3 },
+  { title: ['Instellen en storingen zoeken', 'Setting up and troubleshooting'], sub: ['Het BIOS instellen, stuurprogramma’s, een pc die niet start, vastlopers en een trage, warme of luide pc', 'Setting up the BIOS, device drivers, a PC that will not start, freezes and a slow, hot or loud PC'], first: 'pcb-het-bios-instellen', nr: 5 },
 ];
 
 /* ---------- De gegevens van de proefjes ---------- */
@@ -348,6 +350,7 @@ export const PCB_LESSONS: PcLesson[] = [
       { q: ['Hoe haal je aluminium en koper uit de gemalen stukjes?', 'How do you get aluminium and copper out of the ground-up pieces?'], opts: [['Een draaiende magneet wekt stroompjes op die ze wegduwen', 'A spinning magnet makes currents that push them away'], ['Je smelt alles en schept het aluminium er bovenaf', 'You melt everything and skim the aluminium off the top'], ['Ze blijven net als ijzer aan een gewone magneet plakken', 'Like iron, they stick to an ordinary magnet'], ['Je spoelt de stukjes af tot het metaal oplost', 'You rinse the pieces until the metal dissolves']], a: 0, why: ['Aluminium en koper zijn niet magnetisch. Een snel wisselend magneetveld maakt er stroompjes in, en die duwen het metaal weg.', 'Aluminium and copper are not magnetic. A fast-changing magnetic field makes currents in them, and those push the metal away.'] },
     ],
   },
+  ...STORING_LESSONS,
 ];
 
 /** Extra uitlegkaarten (wens Rene, 18 dec 2026: minstens vijf uitlegschermen vóór de vragen). */

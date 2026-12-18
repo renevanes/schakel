@@ -216,12 +216,14 @@ export const PAD_PROGRAMMA: Record<string, PadProgramma> = {
       { titel: ['Je pc zit in elkaar, start en is klaar voor gebruik', 'Your PC is put together, starts and is ready to use'], hoofdstuk: '11-1', les: 'pcb-besturingssysteem-erop' },
       { titel: ['Je kiest onderdelen die passen bij wat je ermee doet, en rekent opslag en voeding uit', 'You choose parts that suit what you do with it, and work out storage and power supply'], hoofdstuk: '11-4', les: 'pcb-een-specificatielijst-lezen' },
       { titel: ['Je houdt een computer langer goed en weet waar hij daarna heen gaat', 'You keep a computer going longer and know where it goes after that'], hoofdstuk: '11-3', les: 'pcb-een-tweede-leven' },
+      { titel: ['Je stelt een pc goed in en vindt met een plan waarom hij niet start, vastloopt of traag is', 'You set up a PC properly and find with a plan why it will not start, freezes or is slow'], hoofdstuk: '11-5', les: 'pcb-traag-warm-of-luid' },
     ],
     vragen: {
       '24': ['Wat doet elk onderdeel van een pc, en waarom past niet alles bij elkaar?', 'What does every part of a PC do, and why does not everything fit together?'],
       '11-1': ['Waar komt elk onderdeel in een pc, en wat gebeurt er als hij voor het eerst aangaat?', 'Where does each part go in a PC, and what happens when it switches on for the first time?'],
       '11-4': ['Welke computer past bij wat jij ermee doet, en hoe vergelijk je twee computers eerlijk?', 'Which computer suits what you do with it, and how do you compare two computers fairly?'],
       '11-3': ['Hoe houd je een computer langer goed, en wat gebeurt er als hij echt op is?', 'How do you keep a computer going for longer, and what happens when it is truly finished?'],
+      '11-5': ['Hoe stel je een pc goed in, en hoe vind je met een plan waarom hij niet start, vastloopt of traag is?', 'How do you set up a PC properly, and how do you find with a plan why it will not start, freezes or is slow?'],
     },
   },
   netwerk: {

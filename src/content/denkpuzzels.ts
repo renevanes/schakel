@@ -400,6 +400,13 @@ export const DENKPUZZELS: Record<string, Denkpuzzel> = {
     hints: [['Tel eerst de drie getallen op.', 'First add up the three numbers.'], ['125 + 285 + 50 = 460. De helft daarvan is 230.', '125 + 285 + 50 = 460. Half of that is 230.']],
     uitwerking: ['125 + 285 + 50 = 460 watt. De helft erbij is 460 + 230 = 690 watt. De eerstvolgende gangbare maat is 750 watt; die kiest Daan.', '125 + 285 + 50 = 460 watts. Adding half gives 460 + 230 = 690 watts. The next common size is 750 watts; that is what Daan chooses.'],
   },
+  'samenstellen/11-5': {
+    titel: ['Zoeken door te halveren', 'Searching by halving'],
+    vraag: ['Een van de 16 programma’s die meestarten, laat je pc vastlopen. Je zet steeds de helft van de verdachte programma’s uit en start opnieuw. Hoeveel keer opnieuw starten heb je hooguit nodig om het ene programma te vinden?', 'One of the 16 programs that start along makes your PC freeze. Each time you switch off half of the suspect programs and restart. At most how many restarts do you need to find the one program?'],
+    antwoord: 4, eenheid: ['keer', 'times'],
+    hints: [['Na één keer heb je nog 8 verdachten over.', 'After one time you have 8 suspects left.'], ['16, 8, 4, 2, 1: tel de stappen.', '16, 8, 4, 2, 1: count the steps.']],
+    uitwerking: ['Elke keer valt de helft af: 16, 8, 4, 2, 1. Dat zijn 4 keer opnieuw starten. Eén voor één had tot 16 keer kunnen kosten; halveren is veel sneller, zolang je per keer maar één ding verandert: welke helft aan staat.', 'Each time half drops out: 16, 8, 4, 2, 1. That is 4 restarts. One by one could have taken up to 16; halving is much faster, as long as you change only one thing each time: which half is on.'],
+  },
   'samenstellen/11-3': {
     titel: ['Een moe geworden accu', 'A tired battery'],
     vraag: ['Een nieuwe laptopaccu bewaart 60 wattuur. Na drie jaar houdt hij nog 80 procent vast. Je laptop gebruikt gemiddeld 12 watt. Hoeveel uur doet hij het nu op een volle accu?', 'A new laptop battery stores 60 watt hours. After three years it still holds 80 percent. Your laptop uses 12 watts on average. How many hours does it run on a full battery now?'],
