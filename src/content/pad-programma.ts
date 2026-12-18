@@ -240,6 +240,8 @@ export const PAD_PROGRAMMA: Record<string, PadProgramma> = {
     reis: [
       { titel: ['Je weet hoe een bericht reist en waar het kwetsbaar is', 'You know how a message travels and where it is vulnerable'], hoofdstuk: '25', les: 'verhaal-netwerk-koper-glas-radio' },
       { titel: ['Je volgt een berichtje van jou naar een ander', 'You follow a message from you to someone else'], hoofdstuk: '13-1', les: 'net-adressen' },
+      { titel: ['Je volgt hoe een naam een adres wordt, een pagina binnenkomt en een melding je telefoon bereikt', 'You follow how a name becomes an address, a page comes in and a notification reaches your phone'], hoofdstuk: '13-11', les: 'net-een-melding-terwijl-de-app-dicht-is' },
+      { titel: ['Je richt je netwerk thuis slim in en zoekt stap voor stap uit waar een storing zit', 'You set up your network at home wisely and find out step by step where an outage is'], hoofdstuk: '13-12', les: 'net-zoeken-als-het-niet-werkt' },
       { titel: ['Je kijkt een bron en een foto na, en weet wie wat over jou weet', 'You check a source and a photo, and know who knows what about you'], hoofdstuk: '13-8', les: 'net-van-begin-tot-eind-versleuteld' },
       { titel: ['Je legt uit hoe het internet via glasvezel, zeekabels, masten en satellieten reist', 'You explain how the internet travels through fibre, sea cables, masts and satellites'], hoofdstuk: '13-4', les: 'net-internet-via-satellieten' },
       { titel: ['Je legt uit wat er in een datacenter gebeurt als je op Verstuur tikt', 'You explain what happens in a data centre when you tap Send'], hoofdstuk: '13-10', les: 'net-een-tik-op-verstuur' },
@@ -250,6 +252,8 @@ export const PAD_PROGRAMMA: Record<string, PadProgramma> = {
     vragen: {
       '25': ['Hoe reist een bericht over het internet, en wie kan er onderweg meekijken?', 'How does a message travel across the internet, and who can listen in on the way?'],
       '13-1': ['Hoe reist een bericht over een draad en over het internet naar het goede apparaat?', 'How does a message travel over a wire and over the internet to the right device?'],
+      '13-11': ['Wat gebeurt er tussen het intikken van een adres en de pagina op je scherm, en hoe komt een bericht bij je als de app dicht is?', 'What happens between typing an address and the page on your screen, and how does a message reach you when the app is closed?'],
+      '13-12': ['Wat doet het kastje in je huis, en hoe vind je uit waarom het internet het niet doet?', 'What does the box in your home do, and how do you find out why the internet is not working?'],
       '13-8': ['Hoe weet je wat waar is online, en wie weet wat over jou?', 'How do you know what is true online, and who knows what about you?'],
       '13-4': ['Hoe komt het internet bij je thuis, ook op zee en ver van de stad?', 'How does the internet reach your home, even at sea and far from town?'],
       '13-10': ['Waar draait het internet eigenlijk, en wat gebeurt daar als je een bericht stuurt?', 'Where does the internet actually run, and what happens there when you send a message?'],

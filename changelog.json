@@ -1,5 +1,20 @@
 [
   {
+    "version": "0.350",
+    "date": "2026-12-18",
+    "changes": [
+      "Netwerk en internet heeft een nieuw hoofdstuk Het web en je apps: hoe een naam een adres wordt, een pagina opvragen, cookies, de weg van een e-mail, chatberichten via de server en meldingen terwijl de app dicht is.",
+      "Netwerk en internet heeft een nieuw hoofdstuk Je netwerk thuis: wat je router doet, adressen in huis, wifi in elke kamer, een gastnetwerk en stap voor stap zoeken als het internet het niet doet."
+    ]
+  },
+  {
+    "version": "0.349",
+    "date": "2026-12-18",
+    "changes": [
+      "De carrousel met vragen staat weer bovenaan Start, boven de zeven onderwerpen."
+    ]
+  },
+  {
     "version": "0.348",
     "date": "2026-12-18",
     "changes": [

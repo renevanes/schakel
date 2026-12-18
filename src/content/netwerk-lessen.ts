@@ -15,6 +15,7 @@ import { VERTROUWEN_NET_LESSONS } from './vertrouwen-lessen';
 import { KETEN_VERSTUUR_LES } from './keten-lessen';
 import { multi } from './kijk-vragen';
 import { VEILIG_EXTRA_ONLINE, VEILIG_EXTRA_VAK } from './beveiliging/veilig-extra';
+import { THUIS_LESSONS, WEB_APP_LESSONS } from './web-en-thuis-lessen';
 
 export const NET_CHAPTER_ID = 13;
 export const NET_CHAPTER = { key: String(NET_CHAPTER_ID), title: ['Netwerk en internet', 'Networks and the internet'] as Words, sub: ['Hoe computers met elkaar praten, van één draad tot zeekabels en datacenters', 'How computers talk to each other, from one wire to sea cables and data centres'] as Words, icon: 'wifi' };
@@ -28,6 +29,8 @@ export const NET_CHAPTER = { key: String(NET_CHAPTER_ID), title: ['Netwerk en in
 type Part = { title: Words; sub: Words; first: string; nr?: number };
 export const NET_PARTS: Part[] = [
   { title: ['Bits, pakketjes en adressen', 'Bits, packets and addresses'], sub: ['Bits over een draad, pakketjes, adressen en hoe een website werkt', 'Bits over a wire, packets, addresses and how a website works'], first: 'net-bits-over-een-draad', nr: 1 },
+  { title: ['Het web en je apps', 'The web and your apps'], sub: ['Een adres opzoeken, een pagina opvragen, cookies, e-mail, chatberichten en meldingen', 'Looking up an address, requesting a page, cookies, email, chat messages and notifications'], first: 'net-een-adres-opzoeken', nr: 11 },
+  { title: ['Je netwerk thuis', 'Your network at home'], sub: ['Wat je router doet, adressen in huis, wifi in elke kamer, een gastnetwerk en zoeken als het niet werkt', 'What your router does, addresses at home, wifi in every room, a guest network and searching when it does not work'], first: 'net-wat-je-router-doet', nr: 12 },
   { title: ['Informatie en privacy', 'Information and privacy'], sub: ['Zoekmachines, bronnen en nepbeeld nakijken, wat apps over je weten en versleuteling van begin tot eind', 'Search engines, checking sources and fake images, what apps know about you and end-to-end encryption'], first: 'net-hoe-een-zoekmachine-kiest', nr: 8 },
   { title: ['Het internet van binnen', 'Inside the internet'], sub: ['Koper en glasvezel, zeekabels, zendmasten, bellen en satellieten', 'Copper and fibre, sea cables, phone masts, calling and satellites'], first: 'net-koper-en-glasvezel', nr: 4 },
   { title: ['Datacenters en de cloud', 'Data centres and the cloud'], sub: ['Wat er in een datacenter staat, koelen en stroom, de cloud en wat er gebeurt na een tik op Verstuur', 'What is inside a data centre, cooling and power, the cloud and what happens after one tap on Send'], first: 'net-wat-er-in-een-datacenter-staat', nr: 10 },
@@ -200,6 +203,8 @@ export const NET_LESSONS: PcLesson[] = [
     ],
   },
   ...VEILIG_EXTRA_ONLINE,
+  ...WEB_APP_LESSONS,
+  ...THUIS_LESSONS,
   ...PRIV_LESSONS,
   ...SEC_LESSONS,
   ...VERTROUWEN_NET_LESSONS,

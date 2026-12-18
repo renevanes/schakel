@@ -172,7 +172,7 @@ export const LEER_ROUTES: LeerRoute[] = [
         id: 'netwerk', title: ['Het netwerk', 'The network'], sub: ['Pakketjes, adressen en wifi', 'Packets, addresses and wifi'],
         vraag: ['Hoe vindt een pakketje zijn weg, en waar kan het misgaan?', 'How does a packet find its way, and where can it go wrong?'],
         eind: ['Je volgt een pakketje van adres tot adres en weet wat een router doet.', 'You follow a packet from address to address and know what a router does.'],
-        lessen: [['net-bits-over-een-draad', 'volledig'], ['net-pakketjes', 'kort'], ['net-adressen', 'kort'], ['net-firewall', 'volledig'], ['verhaal-esp32-wifi', 'volledig'], ['net-wifi-veilig', 'kort'], ['bev-wifi-van-wep-tot-wpa3', 'volledig'], ['bev-een-tunnel-door-internet', 'volledig'], ['net-een-tik-op-verstuur', 'volledig']],
+        lessen: [['net-bits-over-een-draad', 'volledig'], ['net-pakketjes', 'kort'], ['net-adressen', 'kort'], ['net-firewall', 'volledig'], ['verhaal-esp32-wifi', 'volledig'], ['net-wifi-veilig', 'kort'], ['bev-wifi-van-wep-tot-wpa3', 'volledig'], ['bev-een-tunnel-door-internet', 'volledig'], ['net-een-netwerk-voor-gasten', 'volledig'], ['net-een-tik-op-verstuur', 'volledig']],
       },
       {
         id: 'software', title: ['Waar software zwak is', 'Where software is weak'], sub: ['Programma, geheugen, bouwstenen en opstarten', 'Program, memory, building blocks and starting up'],
@@ -304,13 +304,13 @@ export const LEER_ROUTES: LeerRoute[] = [
         id: 'cloud', title: ['De cloud', 'The cloud'], sub: ['Andermans computer', 'Someone else’s computer'],
         vraag: ['Waar staan je bestanden als ze in de cloud staan, en wie kan erbij?', 'Where are your files when they are in the cloud, and who can get at them?'],
         eind: ['Je weet dat de cloud andermans computer is en welke gegevens apps over je verzamelen.', 'You know the cloud is someone else’s computer and which data apps collect about you.'],
-        lessen: [['net-de-cloud', 'kort'], ['net-wat-er-in-een-datacenter-staat', 'volledig'], ['net-wat-apps-over-je-weten', 'volledig']],
+        lessen: [['net-de-cloud', 'kort'], ['net-wat-er-in-een-datacenter-staat', 'volledig'], ['net-wat-apps-over-je-weten', 'volledig'], ['net-wat-een-cookie-onthoudt', 'kort'], ['net-een-chatbericht-via-de-server', 'volledig']],
       },
       {
         id: 'netwerk', title: ['Wifi en router', 'Wifi and router'], sub: ['Het netwerk dicht houden', 'Keeping the network closed'],
         vraag: ['Hoe hou je onbekenden buiten je wifi en je netwerk?', 'How do you keep strangers out of your wifi and your network?'],
         eind: ['Je weet hoe een router onbekende bezoekers tegenhoudt en wat je wifi dicht houdt.', 'You know how a router stops unknown visitors and what keeps your wifi closed.'],
-        lessen: [['net-adressen', 'volledig'], ['net-firewall', 'volledig'], ['net-wifi-veilig', 'volledig']],
+        lessen: [['net-adressen', 'volledig'], ['net-wat-je-router-doet', 'kort'], ['net-firewall', 'volledig'], ['net-wifi-veilig', 'volledig'], ['net-een-netwerk-voor-gasten', 'kort']],
       },
       {
         id: 'vak', title: ['Hoe beheerders kijken', 'How administrators look'], sub: ['Op Technisch niveau', 'At Technical level'],
