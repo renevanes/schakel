@@ -383,6 +383,7 @@ export const PAD_PROGRAMMA: Record<string, PadProgramma> = {
       { titel: ['Je legt uit hoe een datacenter blijft werken als er een schijf of server kapotgaat', 'You explain how a data centre keeps working when a disk or server breaks'], hoofdstuk: '13-5', les: 'net-een-kopie-dichtbij' },
       { titel: ['Je rekent een sleutelafspraak na en weet hoe tijd, stroom en logboeken een aanval verraden', 'You work out a key agreement and know how time, current and logs give an attack away'], hoofdstuk: '13-6', les: 'net-vak-aanval-in-het-logboek' },
       { titel: ['Je rekent een blok adressen en de kortste weg uit, en volgt hoe TCP een kwijt stukje opnieuw stuurt', 'You work out a block of addresses and the shortest route, and follow how TCP sends a lost piece again'], hoofdstuk: '13-7', les: 'net-vak-tcp-raakt-niets-kwijt' },
+      { titel: ['Je kiest een wifi-kanaal dat niet stoort en rekent uit hoe sterk en hoe snel wifi verderop nog is', 'You choose a wifi channel that does not interfere and work out how strong and how fast wifi still is further away'], hoofdstuk: '13-9', les: 'net-vak-snelheid-kiezen' },
     ],
     vragen: {
       '25': ['Hoe reist een bericht over het internet, en wie kan er onderweg meekijken?', 'How does a message travel across the internet, and who can listen in on the way?'],
@@ -394,6 +395,7 @@ export const PAD_PROGRAMMA: Record<string, PadProgramma> = {
       '13-5': ['Hoe blijft een datacenter werken als er iets kapotgaat?', 'How does a data centre keep working when something breaks?'],
       '13-6': ['Hoe lekt een geheim zonder dat iemand de versleuteling breekt, en hoe merk je een aanval op?', 'How does a secret leak without anyone breaking the encryption, and how do you notice an attack?'],
       '13-7': ['Hoe vindt een pakketje de weg door het internet, en hoe weet je zeker dat alles aankomt?', 'How does a packet find its way through the internet, and how do you know for sure that everything arrives?'],
+      '13-9': ['Hoe delen al die apparaten dezelfde lucht, en waarom wordt wifi trager als je verder weg zit?', 'How do all those devices share the same air, and why does wifi get slower when you sit further away?'],
     },
   },
   apparaten: {
