@@ -148,6 +148,13 @@ export const DENKPUZZELS: Record<string, Denkpuzzel> = {
     hints: [['Reken eerst de versterking uit: 1 + 99 / 1.', 'First work out the gain: 1 + 99 / 1.'], ['De versterking is 100. Doe 20 × 100.', 'The gain is 100. Do 20 × 100.']],
     uitwerking: ['1 + 99 / 1 = 100 keer. 20 × 100 = 2000 millivolt, dus 2 volt. Dat is genoeg voor een ADC die van 0 tot 3,3 volt meet. Met een rem van 9 kilo-ohm was het maar 10 keer geweest.', '1 + 99 / 1 = 100 times. 20 × 100 = 2000 millivolts, so 2 volts. That is enough for an ADC that measures from 0 to 3.3 volts. With a 9 kilohm resistor it would only have been 10 times.'],
   },
+  'computer/18-5': {
+    titel: ['Alle functies in één tabel', 'All functions in one table'],
+    vraag: ['Een opzoektabel met 3 ingangen heeft 8 rijen, en in elke rij staat een 0 of een 1. Elke andere vulling is een andere schakeling. Hoeveel verschillende schakelingen met 3 ingangen en één uitgang kan zo’n tabel worden?', 'A lookup table with 3 inputs has 8 rows, and each row holds a 0 or a 1. Every different filling is a different circuit. How many different circuits with 3 inputs and one output can such a table become?'],
+    antwoord: 256, eenheid: ['schakelingen', 'circuits'],
+    hints: [['Elke rij heeft twee mogelijkheden: 0 of 1.', 'Each row has two options: 0 or 1.'], ['Dat is 2 × 2 × 2 × 2 × 2 × 2 × 2 × 2.', 'That is 2 × 2 × 2 × 2 × 2 × 2 × 2 × 2.']],
+    uitwerking: ['8 rijen met elk 2 mogelijkheden geeft 2⁸ = 256 schakelingen. EN, OF, ANDERS en nog 253 andere passen allemaal in hetzelfde blokje. Met 4 ingangen zijn het er al 65.536.', '8 rows with 2 options each gives 2⁸ = 256 circuits. AND, OR, XOR and 253 others all fit in the same block. With 4 inputs there are already 65,536.'],
+  },
   'computer/26-1': {
     titel: ['Rekenen met tandwielen', 'Calculating with gears'],
     vraag: ['Oude rekenmachines rekenden met tandwielen. Elk wiel had 10 standen, voor de cijfers 0 tot en met 9. Hoeveel wielen heb je nodig om elk getal tot en met 999999 te kunnen laten zien?', 'Old calculating machines worked with gears. Every wheel had 10 positions, for the digits 0 to 9. How many wheels do you need to show every number up to 999999?'],

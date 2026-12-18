@@ -1,0 +1,1 @@
+Computer bouwen heeft bij Verdieping een nieuw deel Programmeerbare chips met vijf lessen: een chip die je zelf bedraadt (FPGA), een poort als tabel, een schakeling in tekst, van tekst naar chip en wanneer een eigen chip loont.
