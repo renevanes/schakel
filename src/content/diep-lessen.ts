@@ -6,6 +6,7 @@
  */
 import type { PcLesson, Words } from './pc-lessen';
 import { order } from './kijk-vragen';
+import { MEER_BOUWEN } from './meer-uitleg/bouwen';
 
 export const DIEP_CHAPTER_ID = 12;
 export const DIEP_CHAPTER = { key: String(DIEP_CHAPTER_ID), title: ['Nog dieper', 'Even deeper'] as Words, sub: ['Maak zelf een stroomrem, een schakelaar en een relais, en zie hoe een chip ontstaat', 'Make your own brake, switch and relay, and see how a chip is made'] as Words, icon: 'npn' };
@@ -205,3 +206,6 @@ export const DIEP_LESSONS: PcLesson[] = [
     ],
   },
 ];
+
+/** Extra uitlegkaarten (wens Rene, 18 dec 2026: minstens vijf uitlegschermen vóór de vragen). */
+for (const l of DIEP_LESSONS) l.cards.push(...(MEER_BOUWEN[l.slug] ?? []));

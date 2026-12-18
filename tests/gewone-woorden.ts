@@ -234,6 +234,8 @@ export const GEWOON: string[] = [
   'inpakmethoden', 'keuzehulpen', 'laptopprocessors', 'aandrijven', 'aangeroepen', 'breakable', 'cijferwiel', 'climate', 'clouddeurbel', 'deurschakelaars', 'doorschieten', 'druksensoren', 'eenrichtingsklepje', 'evenredige', 'exhaust', 'games', 'gedurende', 'geweld', 'grijpen', 'grijper', 'grip', 'gripper', 'grootheid', 'helpers', 'idly', 'ingekort', 'klimaatcomputer', 'meetbereik', 'middellijn', 'nabootsen', 'nepnetwerk', 'off', 'ongeschondenheid', 'preloads', 'producing', 'redde', 'registreren', 'restje', 'rondging', 'satellietsignalen', 'schroefgaten', 'sensing', 'sextillion', 'slapende', 'sleepte', 'slippen', 'snelheidswinst', 'spaceflight', 'stroomnetten', 'surge', 'tast', 'telefoonnetwerken', 'thuisserver', 'tijdsignaal', 'traceback', 'triljard', 'uitstroomsnelheid', 'versterk', 'vertienvoudigt', 'voorgaat', 'vooruitrekent', 'waakhond', 'waarnemen', 'weersverwachting', 'zelfontlading',
   /* Meer uitleg vóór de vragen, Hoe AI werkt (18 dec 2026). */
   'proefstapjes', 'woordvectoren', 'aangenomen', 'afwijken', 'allerlaagste', 'bederft', 'benutting', 'bestraft', 'chatbotaanbieder', 'consistently', 'dwalen', 'hired', 'improving', 'intensity', 'kortingsfactor', 'meebeslist', 'ontspoort', 'overleven', 'proefstapjes', 'punished', 'rank', 'recruitment', 'rekenbudget', 'rekenintensiteit', 'rekenslag', 'saddle', 'samenkwamen', 'schaalgetal', 'schaalregels', 'schermafdruk', 'stapmethode', 'straying', 'tussenwaarde', 'watermarks', 'watermerken', 'zadelpunten',
+  /* Meer uitleg vóór de vragen, Computer bouwen (18 dec 2026). */
+  'flashopslag', 'siliciumdioxide', 'biljoenste', 'borrowed', 'chipindustrie', 'copes', 'denderen', 'doublings', 'electronvolts', 'foutlampje', 'gentlest', 'geruisloos', 'geschoven', 'gezamenlijk', 'indirectly', 'industry', 'koolstofatomen', 'korreltjes', 'leende', 'leesacties', 'middenklasse', 'netje', 'omsluit', 'opentrekt', 'potloodlaagje', 'rekenschakelingen', 'relaiscomputer', 'reserveblokken', 'rijtjes', 'schrijfbeurten', 'spanningsloos', 'stroomkringen', 'stroomstekkers', 'stuurchip', 'switchings', 'trillionths', 'vergrendelbestand', 'verklaart', 'veroudert', 'weggewerkt', 'wisselrelais',
 ];
 
 /**
@@ -298,4 +300,6 @@ export const NAMEN: string[] = [
   'NorNed',
   /* Namen bij Meer uitleg, Het verhaal van de paden: een geluidsformaat, een bordmaat, foutmeldingen van Python en een afspraak voor slimme apparaten. */
   'AAC', 'ITX', 'NameError', 'SyntaxError', 'IndentationError', 'Zigbee',
+  /* Namen bij Meer uitleg, Computer bouwen. */
+  'HB',
 ];

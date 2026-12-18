@@ -5,6 +5,7 @@
  */
 import { KIJK_VERDIEPING } from './kijk-verdieping';
 import { multi } from './kijk-vragen';
+import { MEER_BOUWEN } from './meer-uitleg/bouwen';
 export type Words = [string, string];
 
 /** Het proefje op het scherm. Zie src/pc.ts. */
@@ -233,3 +234,6 @@ export const PC_LESSONS: PcLesson[] = [
 for (const l of PC_LESSONS) l.cards.push(...(KIJK_VERDIEPING[l.slug] ?? []));
 
 export const findPcLesson = (slug: string): PcLesson | undefined => PC_LESSONS.find((l) => l.slug === slug);
+
+/** Extra uitlegkaarten (wens Rene, 18 dec 2026: minstens vijf uitlegschermen vóór de vragen). */
+for (const l of PC_LESSONS) l.cards.push(...(MEER_BOUWEN[l.slug] ?? []));

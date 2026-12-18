@@ -6,6 +6,7 @@
  */
 import type { PcLesson, Words } from './pc-lessen';
 import { multi } from './kijk-vragen';
+import { MEER_BOUWEN } from './meer-uitleg/bouwen';
 
 export const REKEN_CHAPTER_ID = 14;
 export const REKEN_CHAPTER = { key: String(REKEN_CHAPTER_ID), title: ['Rekenen met lampjes', 'Calculating with lights'] as Words, sub: ['Van een schakelaar en een lampje tot plus, min, keer en delen', 'From a switch and a light to plus, minus, times and divide'] as Words, icon: 'calc' };
@@ -132,3 +133,6 @@ export const REKEN_LESSONS: PcLesson[] = [
     ],
   },
 ];
+
+/** Extra uitlegkaarten (wens Rene, 18 dec 2026: minstens vijf uitlegschermen vóór de vragen). */
+for (const l of REKEN_LESSONS) l.cards.push(...(MEER_BOUWEN[l.slug] ?? []));

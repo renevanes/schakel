@@ -331,4 +331,117 @@ export const MEER_ART: Record<string, Art[]> = {
     [['Een watermerk zit in de pixels, een label staat naast het plaatje.', 'A watermark sits in the pixels, a label sits next to the picture.'],
       box(14, 20, 90, 70, 'photo', 4) + tx(59, 60, '≈≈≈', 'mid small') + tx(59, 106, L('watermerk', 'watermark'), 'mid tiny') + box(136, 20, 90, 70, 'photo', 4) + tag(146, 90, 70, L('label', 'label'), 'code')],
   ],
+  /* ---------- Rekenen ---------- */
+  'reken-schakelaar-en-lampje': [
+    [['Het lichtknopje in je kamer opent en sluit het rondje, net als een schakelaar bij een batterij.', 'The light switch in your room opens and closes the loop, just like a switch with a battery.'],
+      box(14, 20, 56, 76, 'paper', 6) + box(30, 40, 24, 36, 'part', 4) + line('M42 46V58', 'w hot') + tx(42, 112, L('knopje', 'switch'), 'mid tiny') +
+      line('M70 58H120V20H190', 'w') + line('M70 70H120V100H190', 'w') + bulb(200, 52) + line('M190 20H200V43M190 100H200V67', 'w') + tx(150, 114, L('door de muur', 'through the wall'), 'mid tiny')],
+    [['Met twee wisselschakelaars kun je het licht beneden aan en boven uit zetten.', 'With two two-way switches you can turn the light on downstairs and off upstairs.'],
+      line('M10 104H60V80H110V56H160V32H230', 'w') + tag(14, 74, 60, L('beneden', 'downstairs')) + tag(166, 4, 60, L('boven', 'upstairs')) + bulb(200, 62) + tx(120, 112, L('één omzetten: licht verandert', 'flip one: light changes'), 'mid tiny')],
+  ],
+  'reken-lampjes-zijn-getallen': [
+    [['8, 2 en 1 branden: samen is dat 11, en je schrijft het als 1011.', '8, 2 and 1 are lit: together that is 11, and you write it as 1011.'],
+      ['8', '4', '2', '1'].map((n, i) => bulb(48 + i * 48, 40, i !== 1) + tx(48 + i * 48, 76, n, 'mid tiny') + tx(48 + i * 48, 100, i === 1 ? '0' : '1', 'mid')).join('') + tx(220, 100, '= 11', 'mid tiny')],
+    [['Elk lampje erbij verdubbelt hoeveel getallen je kunt maken.', 'Every extra light doubles how many numbers you can make.'],
+      bars([[L('4 lampjes', '4 lights'), 8, L('tot 15', 'to 15')], [L('5 lampjes', '5 lights'), 16, L('tot 31', 'to 31')], [L('8 lampjes', '8 lights'), 104, L('tot 255', 'to 255')]], 14, 32)],
+  ],
+  'reken-optellen': [
+    [['5 + 3 onder elkaar: drie keer geef je 1 door, en het antwoord is 1000.', '5 + 3 in columns: you carry 1 three times, and the answer is 1000.'],
+      tx(70, 24, '1 1 1', 'tiny') + tx(60, 46, '0 1 0 1', '') + tx(60, 68, '0 0 1 1', '') + tx(40, 68, '+', '') + line('M38 76H140', 'w') + tx(60, 96, '1 0 0 0', '') +
+      tx(170, 46, '= 5', 'tiny') + tx(170, 68, '= 3', 'tiny') + tx(170, 96, '= 8', 'tiny')],
+    [['9 + 9 = 18 past niet in vier lampjes: je ziet 2, en een extra lampje meldt het.', '9 + 9 = 18 does not fit in four lights: you see 2, and an extra light warns you.'],
+      bulb(30, 40, true) + tx(30, 76, L('extra', 'extra'), 'mid tiny') + [0, 0, 1, 0].map((b, i) => bulb(84 + i * 40, 40, b === 1)).join('') + tx(144, 96, '0010 = 2', 'mid tiny') + line('M56 18V70', 'w fine dash')],
+  ],
+  'reken-aftrekken': [
+    [['6 − 3 onder elkaar: twee keer leen je bij de buurman, en het antwoord is 0011.', '6 − 3 in columns: you borrow from the neighbour twice, and the answer is 0011.'],
+      tx(60, 40, '0 1 1 0', '') + tx(60, 62, '0 0 1 1', '') + tx(40, 62, '−', '') + line('M38 70H140', 'w') + tx(60, 92, '0 0 1 1', '') + tx(170, 40, '= 6', 'tiny') + tx(170, 62, '= 3', 'tiny') + tx(170, 92, '= 3', 'tiny') + tx(120, 22, L('leen', 'borrow'), 'mid tiny')],
+    [['Omdraaien, 1 erbij en optellen: het voorste lampje valt weg en 0011 blijft over.', 'Flip, add 1 and add up: the front light drops off and 0011 is left.'],
+      chain([L('om: 1100', 'flip: 1100'), '+ 1: 1101', '+ 0110'], 20) + tx(120, 74, '= 10011', 'mid') + tx(120, 100, L('voorste 1 valt weg: 0011 = 3', 'front 1 drops off: 0011 = 3'), 'mid tiny')],
+  ],
+  'reken-keer': [
+    [['6 × 5 = 6 × 4 + 6: twee keer schuiven geeft 24, plus 6 is 30.', '6 × 5 = 6 × 4 + 6: shifting twice gives 24, plus 6 is 30.'],
+      tag(8, 20, 70, '0110 = 6') + arrow(80, 31, 92, 31) + tag(94, 20, 70, '11000 = 24') + tx(200, 36, L('2 × schuiven', 'shift 2 ×'), 'mid tiny') +
+      tx(120, 76, '24 + 6 = 30', 'mid')],
+    [['13 × 11 kost elf optellingen, of drie met schuiven.', '13 × 11 takes eleven additions, or three with shifting.'],
+      bars([[L('optellen', 'adding'), 121, '11'], [L('schuiven', 'shifting'), 33, '3', 'weak']], 24, 36)],
+  ],
+  'reken-delen': [
+    [['Vier keer 3 aftrekken van 14, en er blijft 2 over.', 'Take 3 away from 14 four times, and 2 is left.'],
+      ['14', '11', '8', '5', '2'].map((n, i) => tag(6 + i * 47, 40, 36, n, i === 4 ? 'code' : 'part') + (i ? arrow(i * 47 - 5, 51, i * 47 + 5, 51) : '')).join('') + tx(120, 30, L('steeds − 3', 'minus 3 each time'), 'mid tiny') + tx(120, 92, L('4 rest 2', '4 remainder 2'), 'mid')],
+    [['Steeds 0 aftrekken van 5 verandert niets, dus de machine stopt nooit.', 'Taking 0 away from 5 again and again changes nothing, so the machine never stops.'],
+      ['5', '5', '5', '5'].map((n, i) => tag(10 + i * 50, 40, 36, n) + (i ? arrow(i * 50, 51, i * 50 + 8, 51) : '')).join('') + tx(214, 56, '…', 'mid') + tx(120, 92, L('fout', 'error'), 'mid tiny')],
+  ],
+  'verhaal-van-rekenkamer-tot-telefoon': [
+    [['Van 2300 stroomdeurtjes in 1971 naar miljarden op een chip van nu.', 'From 2,300 valves in 1971 to billions on a chip today.'],
+      graph([[20, 104], [80, 100], [140, 88], [180, 60], [210, 26]]) + tx(24, 116, '1971', 'tiny') + tx(226, 116, L('nu', 'now'), 'end tiny') + tx(26, 96, '2300', 'tiny') + tx(206, 22, L('miljarden', 'billions'), 'end tiny')],
+  ],
+  'pc-samenstellen': [
+    [['Een pc voor werk met ruimte om later een videokaart erbij te zetten.', 'A PC for work with room to add a graphics card later.'],
+      box(10, 10, 110, 100, 'part', 6) + tag(18, 18, 94, L('processor', 'processor')) + tag(18, 44, 94, '16 GB') + tag(18, 70, 94, 'SSD 1 TB') +
+      box(132, 18, 100, 40, 'paper', 4) + tx(182, 42, L('plek vrij', 'free slot'), 'mid tiny') + tag(132, 72, 100, L('voeding 650 W', 'PSU 650 W'))],
+  ],
+  'pcb-een-oude-laptop-sneller': [
+    [['Met een SSD start de laptop in een halve minuut in plaats van twee minuten.', 'With an SSD the laptop starts in half a minute instead of two minutes.'],
+      bars([[L('harde schijf', 'hard disk'), 120, '2 min', 'weak'], ['SSD', 30, '30 s']], 26, 36)],
+  ],
+  'pcb-stof-en-koelpasta': [
+    [['Na het schoonmaken blijft de processor 10 graden koeler.', 'After cleaning, the processor stays 10 degrees cooler.'],
+      bars([[L('voor', 'before'), 112, '90 °C', 'weak'], [L('na', 'after'), 100, '80 °C']], 26, 36)],
+  ],
+  'pcb-een-nieuwe-accu': [
+    [['Een accu gaat het langst mee tussen ongeveer 20 en 80 procent.', 'A battery lasts longest between about 20 and 80 per cent.'],
+      box(30, 40, 170, 40, 'paper', 6) + box(200, 52, 8, 16, 'chip', 2) + box(64, 44, 102, 32, 'field', 3) + tx(64, 98, '20%', 'mid tiny') + tx(166, 98, '80%', 'mid tiny') + tx(115, 26, L('hier voelt hij zich goed', 'it is happy here'), 'mid tiny')],
+  ],
+  'pcb-een-tweede-leven': [
+    [['Zes jaar gebruiken geeft ongeveer 62 kilo CO₂ per jaar, drie jaar ruim 100.', 'Six years of use gives about 62 kilos of CO₂ a year, three years over 100.'],
+      bars([[L('3 jaar', '3 years'), 103, '103 kg', 'weak'], [L('6 jaar', '6 years'), 62, '62 kg']], 26, 36)],
+  ],
+  'prog-code-van-anderen': [
+    [['Haal één klein blokje weg, en alles wat erop rust valt om.', 'Take away one small block, and everything resting on it falls over.'],
+      [[20, 80], [70, 80], [120, 80], [170, 80], [45, 56], [95, 56], [145, 56], [70, 32], [120, 32], [95, 8]].map(([x, y]) => box(x, y, 46, 20, 'part', 3)).join('') + box(220, 84, 14, 14, 'hot', 2) + tx(206, 112, L('11 regels', '11 lines'), 'mid tiny')],
+  ],
+  'diep-een-stroomrem-van-potlood': [
+    [['Twee keer zo lang is twee keer zoveel rem, twee keer zo breed de helft.', 'Twice as long is twice the brake, twice as wide is half.'],
+      box(20, 18, 60, 8, 'chip', 2) + tx(160, 26, '20 000 Ω', 'tiny') + box(20, 48, 120, 8, 'chip', 2) + tx(160, 56, '40 000 Ω', 'tiny') + box(20, 76, 60, 16, 'chip', 2) + tx(160, 90, '10 000 Ω', 'tiny')],
+    [['Met een zacht potlood brandt het lampje feller dan met een hard potlood.', 'With a soft pencil the light shines brighter than with a hard one.'],
+      box(20, 30, 70, 10, 'chip', 2) + tx(55, 60, '6B', 'mid tiny') + bulb(55, 84, true) + box(150, 30, 70, 10, 'paper', 2) + tx(185, 60, '2H', 'mid tiny') + bulb(185, 84, false)],
+  ],
+  'diep-een-schakelaar-van-een-paperclip': [
+    [['Deur dicht: de paperclip raakt beide punaises en het rondje is dicht.', 'Door shut: the paper clip touches both pins and the loop is closed.'],
+      box(150, 10, 14, 100, 'wood', 2) + tx(196, 60, L('deur', 'door'), 'mid tiny') + dot(60, 60, 'chip', 6) + dot(120, 60, 'chip', 6) + line('M56 60H126', 'w hot') + line('M60 66V100H120V66', 'w') + tx(90, 40, 'paperclip', 'mid tiny')],
+    [['A en B achter elkaar, C ernaast: (A EN B) OF C.', 'A and B in a row, C beside them: (A AND B) OR C.'],
+      line('M10 40H40M80 40H110M150 40H180V80H200M10 40V90H100M140 90H180V80', 'w') + tag(40, 29, 40, 'A') + tag(110, 29, 40, 'B') + tag(100, 79, 40, 'C') + bulb(214, 70)],
+  ],
+  'diep-een-relais-van-een-spijker': [
+    [['50 windingen met 0,4 ampère trekken even hard als 100 windingen met 0,2 ampère.', '50 turns at 0.4 amps pull as hard as 100 turns at 0.2 amps.'],
+      box(30, 50, 70, 12, 'chip', 2) + Array.from({ length: 6 }, (_, i) => line('M' + (36 + i * 11) + ' 44V68', 'w hot')).join('') + tx(65, 90, L('50 × 0,4', '50 × 0.4'), 'mid tiny') +
+      box(140, 50, 70, 12, 'chip', 2) + Array.from({ length: 12 }, (_, i) => line('M' + (144 + i * 5.5) + ' 44V68', 'w hot')).join('') + tx(175, 90, L('100 × 0,2', '100 × 0.2'), 'mid tiny') + tx(120, 112, '= 20', 'mid tiny')],
+    [['In een auto schakelt een klein stroompje via een relais de grote stroom voor de koplampen.', 'In a car a small current switches the big current for the headlights through a relay.'],
+      tag(8, 48, 50, L('knopje', 'button')) + arrow(60, 59, 82, 59) + box(84, 40, 56, 38, 'chip', 4) + tx(112, 63, L('relais', 'relay'), 'mid tiny chiptx') + line('M142 59H182', 'w hot') + bulb(200, 58) + tx(200, 92, L('koplamp', 'headlight'), 'mid tiny')],
+  ],
+  'diep-een-poort-van-relais': [
+    [['Knop aan trekt het plaatje weg van het rustcontact: lampje uit, dat is NIET (NOT).', 'Button on pulls the plate away from the resting contact: light off, that is NOT.'],
+      box(20, 70, 50, 20, 'chip', 2) + tx(45, 106, L('spoel', 'coil'), 'mid tiny') + line('M80 40L150 54', 'w hot') + dot(80, 40, 'part', 4) + dot(156, 30, 'part', 4) + tx(160, 22, L('rustcontact', 'resting contact'), 'tiny') + bulb(200, 70, false) + arrow(110, 50, 110, 66)],
+    [['Een relais schakelt een paar keer per seconde, een stroomdeurtje miljarden keren.', 'A relay switches a few times a second, a valve billions of times.'],
+      tx(10, 36, L('relais', 'relay'), 'tiny') + line('M80 40V24H130V40H180V24H230', 'sig') + tx(10, 86, L('stroomdeurtje', 'valve'), 'tiny') + line('M80 90' + Array.from({ length: 18 }, (_, i) => 'V' + (i % 2 ? 90 : 74) + 'h8.3').join(''), 'sig')],
+  ],
+  'diep-zo-maak-je-een-transistor': [
+    [['Silicium zit in zand, en vormt vanzelf een dun laagje glas.', 'Silicon is in sand, and forms a thin layer of glass by itself.'],
+      Array.from({ length: 30 }, (_, i) => dot(14 + (i % 10) * 9 + (i > 9 ? 4 : 0), 70 + Math.floor(i / 10) * 8, 'part', 3)).join('') + tx(56, 110, L('zand', 'sand'), 'mid tiny') + arrow(110, 80, 140, 80) +
+      box(150, 70, 80, 24, 'chip', 2) + box(150, 62, 80, 8, 'screen', 2) + tx(190, 50, L('laagje glas', 'glass layer'), 'mid tiny')],
+  ],
+  'diep-zo-maak-je-een-chip': [
+    [['Een haar is 80 000 nanometer dik, een stroomdeurtje maar een paar tientallen.', 'A hair is 80,000 nanometres thick, a valve only a few dozen.'],
+      bars([[L('haar', 'hair'), 100, '80 000 nm'], [L('stroomdeurtje', 'valve'), 2, '± 30 nm', 'weak']], 26, 36)],
+    [['Na het testen zaagt de fabriek de plak in stukjes en pakt ze in.', 'Test, saw and pack: that is how the wafer becomes separate blocks.'],
+      chain([L('testen', 'test'), L('zagen', 'saw'), L('inpakken', 'pack')], 20) + box(96, 62, 48, 30, 'chip', 3) + Array.from({ length: 4 }, (_, i) => line('M' + (102 + i * 12) + ' 92V104M' + (102 + i * 12) + ' 62V50', 'w')).join('')],
+  ],
+  'diep-zo-werkt-een-lettervenster': [
+    [['Een A in een vakje van 5 bij 8 puntjes.', 'An A in a box of 5 by 8 dots.'],
+      ['01110', '10001', '10001', '10001', '11111', '10001', '10001', '00000'].map((r, y) => r.split('').map((b, x) => box(90 + x * 12, 8 + y * 13, 10, 11, b === '1' ? 'hot' : 'paper', 1)).join('')).join('')],
+  ],
+  'diep-zo-onthoudt-een-eeprom': [
+    [['Na zo’n honderdduizend keer schrijven slijt een vakje, lezen slijt niet.', 'After about a hundred thousand writes a cell wears out, reading does not.'],
+      graph([[20, 24], [120, 26], [170, 34], [200, 70], [214, 104]]) + tx(24, 116, L('schrijven', 'writes'), 'tiny') + tx(200, 116, '100 000', 'mid tiny') + tx(26, 18, L('werkt goed', 'works well'), 'tiny')],
+  ],
 };

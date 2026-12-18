@@ -7,6 +7,7 @@
 import type { PcLesson, Words } from './pc-lessen';
 import { KETEN_SOFTWARE_LES } from './vertrouwen-lessen';
 import { multi } from './kijk-vragen';
+import { MEER_BOUWEN } from './meer-uitleg/bouwen';
 
 export const SOFT_CHAPTER_ID = 32;
 export const SOFT_CHAPTER = {
@@ -202,3 +203,6 @@ export const SOFT_LESSONS: PcLesson[] = [
   },
   KETEN_SOFTWARE_LES,
 ];
+
+/** Extra uitlegkaarten (wens Rene, 18 dec 2026: minstens vijf uitlegschermen vóór de vragen). */
+for (const l of SOFT_LESSONS) l.cards.push(...(MEER_BOUWEN[l.slug] ?? []));
