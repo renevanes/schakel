@@ -7,12 +7,12 @@ import { describe, expect, it } from 'vitest';
 import { existsSync, readFileSync, statSync } from 'fs';
 import { dirname, resolve, basename } from 'path';
 
-const LATER = ['pc-lessen', 'ai-programmeren-lessen', 'ai-lessen', 'ai-stap-lessen', 'ai-vak-lessen', 'ai-verdieping', 'pcbouw-lessen', 'netwerk-lessen', 'internet-lessen', 'beveiliging-lessen',
+const LATER = ['pc-lessen', 'ai-programmeren-lessen', 'ai-lessen', 'ai-stap-lessen', 'ai-vak-lessen', 'ai-schaal-lessen', 'ai-verdieping', 'pcbouw-lessen', 'netwerk-lessen', 'internet-lessen', 'beveiliging-lessen',
   'beveiliging-vak-lessen', 'netwerk-vak-lessen', 'netwerk-draadloos-lessen', 'altijd-aan-lessen', 'apparaten-lessen', 'voeding-lessen', 'reken-lessen', 'verhaal-lessen', 'diep-lessen', 'vak-lessen', 'geschiedenis-lessen',
   'geschiedenis-wereld', 'toekomst-lessen', 'ideeen-lessen', 'software-lessen', 'pad-verhaal', 'pad-verhaal-apparaten', 'pad-verhaal-beveiliging', 'pad-verhaal-ruimtevaart', 'ruimtevaart-lessen', 'ruimtevaart-kernpunten', 'kijk-verdieping', 'kernpunten', 'denkpuzzels',
   /* Tekeningen later laden (17 dec 2026): de tekeningen van de kijklessen komen pas als een overzicht of les ze nodig heeft. */
   'lesson-art', 'lesson-art-stap', 'lesson-art-verdieping', 'lesson-art-vak', 'lesson-art-ai-vak', 'lesson-art-pad-verhaal', 'lesson-art-geschiedenis',
-  'lesson-art-apparaten', 'lesson-art-beveiliging', 'lesson-art-ruimtevaart', 'lesson-art-ideeen', 'lesson-art-software', 'lesson-art-data-vertrouwen', 'lesson-art-keten', 'lesson-art-draadloos', 'lesson-art-energie-vak',
+  'lesson-art-apparaten', 'lesson-art-beveiliging', 'lesson-art-ruimtevaart', 'lesson-art-ideeen', 'lesson-art-software', 'lesson-art-data-vertrouwen', 'lesson-art-keten', 'lesson-art-draadloos', 'lesson-art-energie-vak', 'lesson-art-ai-schaal',
   'data-lessen', 'vertrouwen-lessen', 'keten-lessen',
   /* Bouwlessen later laden (18 dec 2026): de bouwlessen zelf en hun uitleg; vooraf staat alleen bouw-index.gen.ts. */
   'nl-bouw', 'en-bouw', 'nl-lessen-1', 'nl-lessen-2', 'nl-lessen-3', 'nl-uitleg', 'workshop', 'rekenmachine', 'computer', 'computer-uitleg',

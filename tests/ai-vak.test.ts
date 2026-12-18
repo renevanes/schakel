@@ -1,11 +1,15 @@
 import { describe, expect, it } from 'vitest';
 import { AI_VAK_LESSONS } from '../src/content/ai-vak-lessen';
-import { AI_TECH_LESSONS } from '../src/content/ai-lessen';
+import { AI_TECH_LESSONS, AI_TECH_PARTS } from '../src/content/ai-lessen';
+import { AI_SCHAAL_LESSONS, GEHEUGEN_KEUZES, GEHEUGEN_RONDES, INZET_KEUZES, SCHAAL_KEUZES, SCHAAL_RONDES, UITROL_START, UITROL_STAPPEN } from '../src/content/ai-schaal-lessen';
+import { euroPerMiljoen, kaartUren, kaartenNodig, kvGB, schaalTokens, trainGB } from '../src/ai-vak-core';
 import { loraOk, loraParams, loraShare, modelGB, quantOk, quantize, confusion, evalOk, stdErr, ATT_Q, LINE_IMG, TINY_START, attOk, attend, convParams, convSize, convolve, kernelOk, tinyPass, tinyStep, MATRIX_START, MATRIX_W, VALLEY_START, chainSlope, crossEntropy, descend, dot, layerParams, lossOk, matVec, matrixOk, mse, relu, scoreSlopes, softmax, valleyLoss, valleyOk } from '../src/ai-vak-core';
 
 describe('vakroute Hoe AI werkt', () => {
-  it('staat achteraan in Onder de motorkap, met niveauteksten op elke kaart', () => {
-    expect(AI_TECH_LESSONS.slice(-AI_VAK_LESSONS.length)).toEqual(AI_VAK_LESSONS);
+  it('staat aaneen in Onder de motorkap, met niveauteksten op elke kaart', () => {
+    const at = AI_TECH_LESSONS.indexOf(AI_VAK_LESSONS[0]);
+    expect(at).toBeGreaterThan(0);
+    expect(AI_TECH_LESSONS.slice(at, at + AI_VAK_LESSONS.length)).toEqual(AI_VAK_LESSONS);
     for (const l of AI_VAK_LESSONS) {
       expect(l.cards.length, l.slug).toBeGreaterThanOrEqual(5);
       for (const c of l.cards) expect(c.levels?.bouwer && c.levels?.maker, l.slug + ' ' + c.h[0]).toBeTruthy();
@@ -68,5 +72,38 @@ describe('vakroute Hoe AI werkt', () => {
     expect(a.weights.map((x) => +x.toFixed(2))).toEqual([0.14, 0.58, 0.28]);
     expect(a.out.map((x) => +x.toFixed(2))).toEqual([2.87, 0.71]);
     expect(attOk(ATT_Q)).toBe(false); expect(attOk([2, -1])).toBe(true);
+  });
+});
+
+describe('Grote modellen trainen en bewaken', () => {
+  it('staat als deel 5 in Onder de motorkap, met niveauteksten op elke kaart', () => {
+    const deel = AI_TECH_PARTS.find((x) => x.nr === 5);
+    expect(deel?.first).toBe('ai-vak-schaal-rekenwerk');
+    const at = AI_TECH_LESSONS.indexOf(AI_SCHAAL_LESSONS[0]);
+    expect(AI_TECH_LESSONS.slice(at, at + 4)).toEqual(AI_SCHAAL_LESSONS);
+    for (const l of AI_SCHAAL_LESSONS) {
+      expect(l.cards.length, l.slug).toBeGreaterThanOrEqual(5);
+      for (const c of l.cards) expect(c.levels?.bouwer && c.levels?.maker, l.slug + ' ' + c.h[0]).toBeTruthy();
+    }
+  });
+  it('rekent de voorbeelden uit de kaarten goed uit', () => {
+    expect(schaalTokens(1)).toBe(20);
+    expect(kaartUren(1, 20)).toBe(120);
+    expect(kaartUren(5, 100)).toBe(3000);
+    expect(trainGB(7)).toBe(112);
+    expect(kaartenNodig(7)).toBe(2);
+    expect(kaartenNodig(70)).toBe(14);
+    expect(euroPerMiljoen(3.6, 1000)).toBe(1);
+    expect(kvGB(4000, 0.5)).toBe(2);
+  });
+  it('heeft bij elke ronde het goede antwoord tussen de keuzes', () => {
+    const schaal = SCHAAL_RONDES.map((r) => (r.soort === 'tokens' ? schaalTokens(r.n) : r.soort === 'uren' ? kaartUren(r.n, r.d) : kaartUren(r.n, r.d) / r.kaarten));
+    expect(schaal).toEqual([20, 120, 3000, 30]);
+    for (const v of schaal) expect(SCHAAL_KEUZES).toContain(v);
+    const geheugen = GEHEUGEN_RONDES.map((r) => (r.vraag === 'gb' ? trainGB(r.n) : kaartenNodig(r.n)));
+    expect(geheugen).toEqual([16, 112, 2, 14]);
+    for (const v of geheugen) expect(GEHEUGEN_KEUZES).toContain(v);
+    for (const v of [10, 1280, 1, 2]) expect(INZET_KEUZES).toContain(v);
+    expect([...UITROL_START].sort()).toEqual(UITROL_STAPPEN.map((_, i) => i));
   });
 });

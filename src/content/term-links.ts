@@ -186,6 +186,7 @@ export const TERM_RELATED: Record<string, string[]> = {
  * Begrippen die hier niet staan krijgen vanzelf de les die erover gaat (titel) of waar ze het eerst staan.
  */
 export const TERM_LESSON: Record<string, string> = {
+  schaalwet: 'ai-vak-schaal-rekenwerk', checkpoint: 'ai-vak-schaal-verdelen', proefuitrol: 'ai-vak-schaal-bewaken', datadrift: 'ai-vak-schaal-bewaken',
   transformer: 'ai-het-transformerblok', aandacht: 'ai-aandacht', token: 'ai-tekst-in-stukjes', tokenizer: 'ai-tekst-in-stukjes',
   verliesfunctie: 'ai-hoe-fout-is-fout', afgeleide: 'ai-bergafwaarts-lopen', gradient: 'ai-bergafwaarts-lopen', hyperparameter: 'ai-hoe-groot-zijn-je-stapjes',
   parameter: 'ai-hoe-groot-is-een-model', embedding: 'ai-woorden-als-plekken', dimensie: 'ai-woorden-als-plekken', contextvenster: 'ai-geheugen-en-verzinnen',
