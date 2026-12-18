@@ -18,6 +18,7 @@ import { IN_HUIS_LESSEN } from './apparaten/apparaten-in-huis';
 import { WAAR_BEN_JE_LESSEN } from './apparaten/waar-ben-je';
 import { TELEFOON_LESSEN } from './apparaten/je-telefoon-van-binnen';
 import { SIGNALEN_LESSEN } from './apparaten/vakroute-signalen';
+import { ENERGIE_VAK_LESSEN } from './apparaten/vakroute-energie';
 import { KETEN_VIDEO_LES, SLIMME_METER_LES } from './keten-lessen';
 
 export const APP_CHAPTER_ID = 29;
@@ -41,6 +42,7 @@ export const APP_PARTS: { title: Words; sub: Words; first: string }[] = [
   { title: ['Waar ben je?', 'Where are you?'], sub: ['Hoe GPS je plek uitrekent, hoe sonar en radar met een echo meten en hoe je telefoon voelt hoe hij staat', 'How GPS works out your place, how sonar and radar measure with an echo and how your phone senses which way it is held'], first: 'app-gps-en-satellieten' },
   { title: ['Je telefoon van binnen', 'Inside your phone'], sub: ['Welke apparaten er samen in je telefoon zitten, hoe een foto in je galerij komt en hoe je met pas of telefoon betaalt', 'Which devices sit together in your phone, how a photo gets into your gallery and how you pay with a card or phone'], first: 'app-alles-in-je-zak' },
   { title: ['Signalen uitgerekend', 'Signals worked out'], sub: ['Decibel, golven uit elkaar halen, filters, modulatie, hoeveel bits erdoor passen en beeld in blokjes, met de sommen erbij', 'Decibels, taking waves apart, filters, modulation, how many bits fit through and pictures in blocks, with the sums'], first: 'app-vak-decibel-en-gehoor' },
+  { title: ['Energie uitgerekend', 'Energy worked out'], sub: ['Een accu doorgerekend, verlies in de draad, een motor regelen en het beste punt van een zonnepaneel, met de sommen erbij', 'A battery worked out, loss in the wire, controlling a motor and the best point of a solar panel, with the sums included'], first: 'app-vak-accu-doorgerekend' },
 ];
 
 /** Onweer: hoeveel seconden tussen bliksem en donder, per ronde van het proefje. */
@@ -417,4 +419,5 @@ export const APP_LESSONS: PcLesson[] = [
   ...TELEFOON_LESSEN,
   KETEN_VIDEO_LES,
   ...SIGNALEN_LESSEN,
+  ...ENERGIE_VAK_LESSEN,
 ];

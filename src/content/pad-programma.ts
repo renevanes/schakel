@@ -438,6 +438,7 @@ export const PAD_PROGRAMMA: Record<string, PadProgramma> = {
       { titel: ['Je legt uit hoe je telefoon weet waar hij is en hoe hij staat', 'You explain how your phone knows where it is and how it sits'], hoofdstuk: '29-9', les: 'app-kompas-en-bewegingsmeter' },
       { titel: ['Je legt uit wat er in je telefoon zit, hoe een foto in je galerij komt en hoe je ermee betaalt', 'You explain what is inside your phone, how a photo gets into your gallery and how you pay with it'], hoofdstuk: '29-10', les: 'app-betalen-met-pas-en-telefoon' },
       { titel: ['Je rekent met decibel, spectrum, filters, bandbreedte en de grens van Shannon', 'You calculate with decibels, spectrum, filters, bandwidth and Shannon’s limit'], hoofdstuk: '29-11', les: 'app-vak-beeld-in-blokjes' },
+      { titel: ['Je rekent een accu, het verlies in een kabel, de stroom van een motor en het beste punt van een zonnepaneel uit', 'You work out a battery, the loss in a cable, the current of a motor and the best point of a solar panel'], hoofdstuk: '29-12', les: 'app-vak-zonnepaneel-op-zijn-best' },
     ],
     vragen: {
       '28': ['Wat hebben een radio, een telefoon en een tv gemeen?', 'What do a radio, a phone and a TV have in common?'],
@@ -452,6 +453,7 @@ export const PAD_PROGRAMMA: Record<string, PadProgramma> = {
       '29-9': ['Hoe weet een apparaat waar het is en hoe het staat?', 'How does a device know where it is and how it sits?'],
       '29-10': ['Wat zit er allemaal in je telefoon, en hoe werkt het samen?', 'What is inside your phone, and how does it work together?'],
       '29-11': ['Hoe reken je uit wat een signaal doet, en hoeveel er door een verbinding kan?', 'How do you work out what a signal does, and how much a connection can carry?'],
+      '29-12': ['Hoe reken je uit hoeveel energie een accu, een kabel, een motor en een zonnepaneel leveren of kwijtraken?', 'How do you work out how much energy a battery, a cable, a motor and a solar panel deliver or lose?'],
     },
   },
   beveiliging: {

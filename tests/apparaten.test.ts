@@ -212,3 +212,19 @@ describe('pad Hoe apparaten werken', () => {
       for (const g of goed) expect(keuzes.filter((k) => k === g)).toHaveLength(1);
   });
 });
+
+describe('Energie uitgerekend', () => {
+  it('rekent accu, kabel, motor en zonnepaneel goed uit, en elk goed antwoord staat tussen de keuzes', async () => {
+    const c = await import('../src/apparaten-core');
+    const d = await import('../src/content/apparaten/vakroute-energie');
+    expect(d.VAK_ACCU_RONDES.map(c.accuVak)).toEqual([15, 5, 504, 2]);
+    for (const r of d.VAK_ACCU_RONDES) expect(d.VAK_ACCU_KEUZES).toContain(c.accuVak(r));
+    expect(c.stroomBij(23000, 230)).toBe(100);
+    expect(c.draadVerlies(100, 0.5)).toBe(5000);
+    for (const r of d.VERLIES_RONDES) { const a = c.stroomBij(d.VERLIES_WATT, r.volt); expect(d.VERLIES_KEUZES).toContain(r.vraag === 'stroom' ? a : c.draadVerlies(a, d.VERLIES_OHM)); }
+    expect(c.motorStroom(12, 0, 0.5)).toBe(24);
+    for (const r of d.VAK_MOTOR_RONDES) expect(d.VAK_MOTOR_KEUZES).toContain('pwm' in r ? c.pwmVolt(d.VAK_MOTOR_VOLT, r.pwm) : c.motorStroom(d.VAK_MOTOR_VOLT, r.tegen, d.VAK_MOTOR_OHM));
+    for (const p of d.PANEEL_PUNTEN) expect(d.PANEEL_KEUZES).toContain(c.paneelWatt(p));
+    expect(c.bestePunt(d.PANEEL_PUNTEN)).toEqual([34, 9]);
+  });
+});
