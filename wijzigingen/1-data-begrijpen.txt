@@ -1,1 +1,0 @@
-Drie nieuwe Data-lessen en een nieuwe route Data begrijpen: over hoe een database zoekt, hoe een tabel misleidt en hoe tekens en plaatjes op elk scherm werken.

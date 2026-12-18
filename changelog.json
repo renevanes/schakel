@@ -1,5 +1,16 @@
 [
   {
+    "version": "0.326",
+    "date": "2026-12-18",
+    "changes": [
+      "Drie nieuwe Data-lessen en een nieuwe route Data begrijpen: over hoe een database zoekt, hoe een tabel misleidt en hoe tekens en plaatjes op elk scherm werken.",
+      "Drie nieuwe lessen over digitaal vertrouwen en moderne software: inloggen zonder wachtwoord, een digitale handtekening met de paspoortchip en code van anderen in open broncode.",
+      "Vier nieuwe ketenlessen en de route Energie en slim wonen: volg van begin tot eind een tik op Verstuur, een vraag aan een chatbot, een videogesprek en de slimme meter.",
+      "Veel meer uitstapjes tussen de tien leerpaden, en op het omslag van elke les staan nu zowel uitgaande als inkomende verwante lessen uit andere paden.",
+      "Nieuwe Samenhangskaart die laat zien hoe alle tien leerpaden op elkaar bouwen, en een keuzehulp Waar begin ik? die in twee vragen een passend startpunt voorstelt."
+    ]
+  },
+  {
     "version": "0.325",
     "date": "2026-12-17",
     "changes": [
