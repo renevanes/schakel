@@ -17,6 +17,7 @@ import { AI_VERDIEPING } from './ai-verdieping';
 import { MEER_AI } from './meer-uitleg/ai';
 import { AI_MENS_TOEZICHT } from './ai-mens-toezicht';
 import { SOFTWARE_ROUTE_LESSONS } from './software-route-lessen';
+import { OS_LESSEN } from './os-lessen';
 import { multi, order } from './kijk-vragen';
 export { AI_START };
 
@@ -91,6 +92,7 @@ export const SOFTWARE_LESSONS: PcLesson[] = [
     ],
   },
   ...SOFTWARE_ROUTE_LESSONS,
+  ...OS_LESSEN,
 ];
 
 export const AI_FIRST = 'ai-leer-een-cijfer';
@@ -663,6 +665,11 @@ export const AI_PARTS: { title: Words; sub: Words; first: string; nr?: number }[
   { title: ['Chatbots en hun fouten', 'Chatbots and their mistakes'], sub: ['Waarom een chatbot soms verzint, hoe je een antwoord controleert en hoe hij gemaakt wordt', 'Why a chatbot sometimes makes things up, how to check an answer and how it is made'], first: 'ai-geheugen-en-verzinnen' },
   { title: ['AI om je heen', 'AI around you'], sub: ['Je tijdlijn, je spraakassistent, eerlijke voorbeelden, assistenten die zelf iets doen en waar AI rekent', 'Your feed, your voice assistant, fair examples, assistants that act and where AI calculates'], first: 'ai-wat-je-hierna-ziet' },
   { title: ['Verantwoord gebruiken en zelf maken', 'Use responsibly and make your own'], sub: ['Gevolgen voor werk en wereld, privacy, en een eigen netwerk trainen en eerlijk meten', 'Consequences for work and the world, privacy, and training and fairly measuring your own network'], first: 'ai-ai-en-de-wereld' },
+];
+/** Twee delen in Van computer tot software (sleutel '16-1' en '16-2'). */
+export const SOFTWARE_PARTS: typeof AI_PARTS = [
+  { title: ['Van computer tot software', 'From computer to software'], sub: ['Hoe woorden opdrachten worden, apps samen één processor delen en een spel een wereld tekent', 'How words become instructions, apps share one processor and a game draws a world'], first: 'ai-van-woorden-naar-getallen' },
+  { title: ['Besturingssysteem van binnen', 'Inside the operating system'], sub: ['Op Technisch niveau: systeemaanroepen, beurten verdelen, geheugen in pagina’s, bestanden, onderdelen aansturen en programma’s afschermen', 'At Technical level: system calls, sharing turns, memory in pages, files, driving the parts and shielding programs'], first: 'ai-os-apps-vragen-het-systeem' },
 ];
 export const AI_TECH_PARTS: typeof AI_PARTS = [
   { title: ['Leren van dichtbij', 'Learning up close'], sub: ['Van fout en leersnelheid naar lagen, filters en terugrekenen', 'From errors and learning rates to layers, filters and backpropagation'], first: 'ai-hoe-fout-is-fout' },
