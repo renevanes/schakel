@@ -6,7 +6,10 @@ import {
   BATCH_DATA, BATCH_SIZES, INIT_LAYERS, INIT_SCALES, OPTIM_GOAL, OPTIM_RATES, OPTIM_STEPS, RIDGE_LAMBDAS, RIDGE_TRAIN_X, RIDGE_TRAIN_Y, RIDGE_VAL_X, RIDGE_VAL_Y,
   SEARCH_GOAL, SEARCH_POINTS, batchNoise, batchOk, batchSteps, initOk, initSpread, optimEnd, optimOk, optimPath, ravineLoss, ridgeErrors, ridgeFit, ridgePredict, searchBest, searchOk, searchScore,
   type Optim, type Search,
+  BPE_GOAL, MASK_N, MOE_ACTIVE, MOE_COUNTS, PICK_OPEN, PICK_SURE, PPL_MODELS, PPL_WORDS, avgLoss, bpeMerge, bpePairs, bpeStart, bpeTotal, maskAllowed, maskOk,
+  moeActive, moeOk, moeTotal, perplexity, pickKeep, pickOk, pickRenorm, pplBest, ropeScore, wordLoss, type BpeWords, type Pick,
 } from './ai-diep-core';
+import { icon } from './icons';
 import { lang, t } from './i18n';
 import type { Widget } from './pc';
 import './ai-vak.css';
@@ -146,6 +149,121 @@ export const AI_DIEP_WIDGETS: Record<string, Widget> = {
         if (ok) done();
       };
       root.onclick = (e) => { const v = pick(e, 'z'); if (v) { z = v as Search; show(); } };
+      show();
+    },
+  },
+  diepStukjes: {
+    html: () => '<div class="diep-row"><button type="button" class="btn primary" data-merge>' + icon('plus') + t('Samenvoegen') + '</button><button type="button" class="btn" data-reset>' + icon('undo') + t('Opnieuw') + '</button></div>' +
+      '<div class="diep-words" data-words></div><table class="aivak-conf"><thead><tr><th>' + t('paar') + '</th><th>' + t('keer') + '</th></tr></thead><tbody data-pairs></tbody></table><p class="pc-big" data-out role="status"></p>',
+    mount: (root, done) => {
+      let ws: BpeWords = bpeStart(), merges: string[] = [];
+      const show = () => {
+        root.querySelector('[data-words]')!.innerHTML = ws.map(([tk, c]) => '<span class="diep-word">' + tk.map((x) => '<b>' + x + '</b>').join('') + ' <i>× ' + c + '</i></span>').join('');
+        root.querySelector('[data-pairs]')!.innerHTML = bpePairs(ws).slice(0, 3).map(([a, b, c]) => '<tr><td>' + a + ' + ' + b + '</td><td>' + c + '</td></tr>').join('');
+        const total = bpeTotal(ws), ok = total <= BPE_GOAL;
+        root.querySelector('[data-out]')!.innerHTML = t('Stukjes in de hele tekst: ') + '<b>' + total + '</b><br>' + t('Nieuwe stukjes: ') + (merges.length ? merges.join(', ') : '–') + '<br>' +
+          (ok ? t('Gelukt: met ') + merges.length + t(' regels is de tekst bijna half zo lang.') : t('Voeg het vaakste paar samen.'));
+        if (ok) done();
+      };
+      root.onclick = (e) => {
+        const el = e.target as HTMLElement;
+        if (el.closest('[data-merge]')) { const top = bpePairs(ws)[0]; if (top) { merges.push(top[0] + top[1]); ws = bpeMerge(ws); } show(); }
+        if (el.closest('[data-reset]')) { ws = bpeStart(); merges = []; show(); }
+      };
+      show();
+    },
+  },
+  diepPlek: {
+    html: () => '<label class="field pc-range"><span>' + t('Plek van de vraag: ') + '<b data-show="m">5</b></span><input type="range" min="0" max="10" value="5" data-m></label>' +
+      '<label class="field pc-range"><span>' + t('Plek van de sleutel: ') + '<b data-show="n">3</b></span><input type="range" min="0" max="10" value="3" data-n></label>' +
+      '<ol class="ai-calc" data-seen></ol><p class="pc-big" data-out role="status"></p>',
+    mount: (root, done) => {
+      const m = root.querySelector<HTMLInputElement>('[data-m]')!, n = root.querySelector<HTMLInputElement>('[data-n]')!;
+      const seen = new Map<number, Set<number>>();
+      const show = () => {
+        const a = +m.value, b = +n.value, d = a - b, sc = ropeScore(a, b);
+        root.querySelector('[data-show="m"]')!.textContent = String(a); root.querySelector('[data-show="n"]')!.textContent = String(b);
+        if (!seen.has(d)) seen.set(d, new Set()); seen.get(d)!.add(a);
+        const twice = [...seen].find(([, s]) => s.size >= 2);
+        root.querySelector('[data-seen]')!.innerHTML = [...seen].sort((x, y) => x[0] - y[0]).map(([dd]) => '<li>' + t('Afstand ') + dd + ': ' + t('score ') + '<b>' + num(ropeScore(dd, 0)) + '</b></li>').join('');
+        root.querySelector('[data-out]')!.innerHTML = t('Vraag gedraaid: ') + a * 30 + '°, ' + t('sleutel gedraaid: ') + b * 30 + '°<br>' + t('Afstand ') + d + ' → ' + t('score ') + '<b>' + num(sc) + '</b><br>' +
+          (twice ? t('Gelukt: afstand ') + twice[0] + t(' gaf op twee plekken dezelfde score.') : t('Schuif nu beide woorden even ver op.'));
+        if (twice) done();
+      };
+      m.oninput = show; n.oninput = show;
+      show();
+    },
+  },
+  diepMasker: {
+    html: () => '<div class="diep-mask" role="group" aria-label="' + t('Masker') + '" data-grid></div><p class="pc-big" data-out role="status"></p>',
+    mount: (root, done) => {
+      const cells = Array.from({ length: MASK_N }, () => Array.from({ length: MASK_N }, () => true));
+      const show = () => {
+        root.querySelector('[data-grid]')!.innerHTML = '<span></span>' + cells.map((_, j) => '<span class="hd">' + (j + 1) + '</span>').join('') +
+          cells.map((row, i) => '<span class="hd">' + (i + 1) + '</span>' + row.map((on, j) => '<button type="button" data-i="' + i + '" data-j="' + j + '" aria-pressed="' + on + '" aria-label="' + t('woord ') + (i + 1) + t(' kijkt naar ') + (j + 1) + '" class="' + (on && j > i ? 'peek' : '') + '"></button>').join('')).join('');
+        const open = cells.flat().filter(Boolean).length, peek = cells.reduce((s, row, i) => s + row.filter((on, j) => on && j > i).length, 0), ok = maskOk(cells);
+        root.querySelector('[data-out]')!.innerHTML = t('Open vakjes: ') + '<b>' + open + '</b> ' + t('van') + ' ' + MASK_N * MASK_N + '<br>' + t('Kijkt in de toekomst: ') + '<b>' + peek + '</b><br>' +
+          (ok ? t('Gelukt: ') + maskAllowed(MASK_N) + t(' vakjes, elk woord ziet alleen zichzelf en eerdere woorden.') : peek ? t('Rode vakjes kijken naar een later woord.') : t('Een woord mag wel naar zichzelf en eerdere woorden kijken.'));
+        if (ok) done();
+      };
+      root.onclick = (e) => { const b = (e.target as HTMLElement).closest<HTMLElement>('[data-i]'); if (b) { const i = +b.dataset.i!, j = +b.dataset.j!; cells[i][j] = !cells[i][j]; show(); } };
+      show();
+    },
+  },
+  diepExperts: {
+    html: () => '<p class="diep-label">' + t('Aantal experts') + '</p>' + toggle('e', t('Aantal experts'), MOE_COUNTS.map((x) => [String(x), String(x)]), '8', 'diep-three') +
+      '<p class="diep-label">' + t('Experts per woord') + '</p>' + toggle('k', t('Experts per woord'), MOE_ACTIVE.map((x) => [String(x), String(x)]), '4', 'diep-three') +
+      '<div class="aivak-bars" data-bars aria-hidden="true"></div><p class="pc-big" data-out role="status"></p>',
+    mount: (root, done) => {
+      let e = 8, k = 4;
+      const show = () => {
+        press(root, 'e', String(e)); press(root, 'k', String(k));
+        const tot = moeTotal(e), act = moeActive(k), ok = moeOk(e, k);
+        root.querySelector('[data-bars]')!.innerHTML =
+          '<span class="aivak-bar' + (tot >= 40 ? ' right' : '') + '"><i style="width:' + Math.min(100, (tot / 70) * 100).toFixed(1) + '%"></i><b>' + t('Totaal: ') + tot + t(' miljard') + '</b></span>' +
+          '<span class="aivak-bar' + (act <= 12 ? ' right' : '') + '"><i style="width:' + Math.min(100, (act / 70) * 100).toFixed(1) + '%"></i><b>' + t('Per woord: ') + act + t(' miljard') + '</b></span>';
+        root.querySelector('[data-out]')!.innerHTML = '6 + ' + e + ' × 2 = <b>' + tot + '</b>; 6 + ' + k + ' × 2 = <b>' + act + '</b><br>' +
+          (ok ? t('Gelukt: veel kennis, weinig rekenwerk per woord.') : tot < 40 ? t('Te weinig getallen in totaal: neem meer experts.') : t('Te veel rekenwerk per woord: laat er minder meerekenen.'));
+        if (ok) done();
+      };
+      root.onclick = (ev) => { const a = pick(ev, 'e'), b = pick(ev, 'k'); if (a) e = +a; if (b) k = +b; if (a || b) show(); };
+      show();
+    },
+  },
+  diepVerrassing: {
+    html: () => toggle('mdl', t('Model'), [['A', 'A'], ['B', 'B'], ['C', 'C']], 'B', 'diep-three') +
+      '<table class="aivak-conf"><thead><tr><th>' + t('woord') + '</th><th>' + t('kans') + '</th><th>' + t('verrassing') + '</th></tr></thead><tbody data-rows></tbody></table><p class="pc-big" data-out role="status"></p>',
+    mount: (root, done) => {
+      let mdl: 'A' | 'B' | 'C' = 'B';
+      const show = () => {
+        press(root, 'mdl', mdl);
+        const ps = PPL_MODELS[mdl];
+        root.querySelector('[data-rows]')!.innerHTML = ps.map((p, i) => '<tr><td>' + PPL_WORDS[i][lang === 'en' ? 1 : 0] + '</td><td>' + num(p) + '</td><td>' + num(wordLoss(p)) + '</td></tr>').join('');
+        const ok = mdl === pplBest();
+        root.querySelector('[data-out]')!.innerHTML = t('Gemiddelde verrassing: ') + '<b>' + num(avgLoss(ps)) + '</b><br>' + t('Perplexiteit: ') + '<b>' + num(perplexity(ps)) + '</b><br>' +
+          (ok ? t('Gelukt: dit model twijfelt overal een beetje, maar vergist zich nergens zwaar.') : t('Probeer een ander model en vergelijk de perplexiteit.'));
+        if (ok) done();
+      };
+      root.onclick = (e) => { const v = pick(e, 'mdl'); if (v) { mdl = v as 'A' | 'B' | 'C'; show(); } };
+      show();
+    },
+  },
+  diepKiezen: {
+    html: () => toggle('how', t('Manier'), [['gretig', t('De beste')], ['topk', 'Top-3'], ['topp', 'Top-p 0,9'.replace('0,9', num(0.9))]], 'gretig') +
+      '<div class="diep-two"><div><p class="diep-label">' + t('Zekere zin') + '</p><div class="diep-probs" data-sure></div></div><div><p class="diep-label">' + t('Open zin') + '</p><div class="diep-probs" data-open></div></div></div>' +
+      '<p class="pc-big" data-out role="status"></p>',
+    mount: (root, done) => {
+      let how: Pick = 'gretig';
+      const col = (ps: number[], keep: number) => { const r = pickRenorm(ps, keep); return ps.map((p, i) => '<span class="' + (i < keep ? 'keep' : '') + '"><i style="height:' + Math.max(2, (p / ps[0]) * 60).toFixed(1) + 'px"></i><b>' + (i < keep ? num(r[i]) : '') + '</b></span>').join(''); };
+      const show = () => {
+        press(root, 'how', how);
+        const a = pickKeep(PICK_SURE, how), b = pickKeep(PICK_OPEN, how), ok = pickOk(how);
+        root.querySelector('[data-sure]')!.innerHTML = col(PICK_SURE, a); root.querySelector('[data-open]')!.innerHTML = col(PICK_OPEN, b);
+        root.querySelector('[data-out]')!.innerHTML = t('Zekere zin: ') + '<b>' + a + '</b> ' + (a === 1 ? t('woord') : t('woorden')) + '<br>' + t('Open zin: ') + '<b>' + b + '</b> ' + (b === 1 ? t('woord') : t('woorden')) + '<br>' +
+          (ok ? t('Gelukt: de groep groeit mee met de twijfel.') : how === 'gretig' ? t('Altijd hetzelfde woord: geen keus in de open zin.') : t('Steeds 3: te veel bij de zekere zin, te weinig bij de open zin.'));
+        if (ok) done();
+      };
+      root.onclick = (e) => { const v = pick(e, 'how'); if (v) { how = v as Pick; show(); } };
       show();
     },
   },

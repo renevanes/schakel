@@ -109,4 +109,106 @@ export const AI_DIEP_ART: Record<string, Art[]> = {
       line('M20 100H226M20 100V12', 'w fine') + curve((t) => 80 * Math.exp(-t / 3), 0, 10, (t) => 22 + t * 20, (y) => 100 - (80 - y), 'w') + curve((t) => 70 * Math.exp(-t / 3) + 4 + t * 1.2, 0, 10, (t) => 22 + t * 20, (y) => 96 - (70 - y), 'w hot') +
       tx(200, 98, L('oefenen', 'practice'), 'mid tiny') + tx(200, 58, L('apart', 'separate'), 'mid tiny hot')],
   ],
+  'ai-vak-stukjes-maken': [
+    [['Letters zijn te klein, hele woorden te veel: stukjes zitten ertussenin.', 'Letters are too small, whole words too many: pieces sit in between.'],
+      tx(40, 24, L('letters', 'letters'), 'mid tiny') + [..."lagen"].map((c, i) => box(14 + i * 11, 32, 10, 16) + tx(19 + i * 11, 44, c, 'mid tiny')).join('') +
+      tx(120, 24, L('stukjes', 'pieces'), 'mid tiny hot') + box(96, 32, 26, 16, 'lamp on') + tx(109, 44, 'lage', 'mid tiny') + box(124, 32, 12, 16, 'lamp on') + tx(130, 44, 'n', 'mid tiny') +
+      tx(196, 24, L('woorden', 'words'), 'mid tiny') + box(176, 32, 40, 16) + tx(196, 44, 'lagen', 'mid tiny') + tx(40, 74, '5', 'mid small') + tx(120, 74, '2', 'mid small hot') + tx(196, 74, '1', 'mid small') +
+      tx(40, 98, L('lijst: 256', 'list: 256'), 'mid tiny') + tx(120, 98, '50 000', 'mid tiny hot') + tx(196, 98, L('miljoenen', 'millions'), 'mid tiny')],
+    [['‘l a’ staat in alle vijf woorden: samen 20 keer, het vaakste paar.', '‘l a’ is in all five words: 20 times together, the most common pair.'],
+      [['laag', 5], ['lagen', 6], ['lager', 2], ['langer', 3], ['lang', 4]].map(([w, c], i) => tx(20, 20 + i * 18, String(w), 'tiny') + tx(80, 20 + i * 18, '× ' + c, 'tiny') + box(18, 10 + i * 18, 14, 13, 'lamp on')).join('') +
+      tx(170, 54, 'l + a', 'mid small hot') + tx(170, 74, '5+6+2+3+4 = 20', 'mid tiny')],
+    [['Na vier samenvoegingen is ‘lage’ één stukje en telt de tekst 48 stukjes in plaats van 94.', 'After four joins ‘lage’ is one piece and the text counts 48 pieces instead of 94.'],
+      bars(30, 100, [80, 63, 54, 47, 41], 24, 14, [4]) + ['94', '74', '63', '55', '48'].map((v, i) => tx(42 + i * 38, 112, v, 'mid tiny')).join('') + tx(120, 12, 'la → ge → lage → lan', 'mid tiny hot')],
+    [['Met de 256 waarden van een byte als basis kan elke tekst geschreven worden.', 'With the 256 values of a byte as the base, every text can be written.'],
+      Array.from({ length: 32 }, (_, i) => box(14 + (i % 8) * 14, 18 + Math.floor(i / 8) * 14, 12, 12, i % 5 === 0 ? 'lamp on' : 'paper')).join('') + tx(70, 90, '256 bytes', 'mid small') +
+      arrow(134, 46, 158, 46) + tx(196, 40, L('elk teken', 'every symbol'), 'mid tiny') + tx(196, 56, L('elke taal', 'every language'), 'mid tiny hot')],
+    [['Dezelfde zin kost in het Nederlands zo’n 1,5 keer zoveel stukjes als in het Engels.', 'The same sentence costs about 1.5 times as many pieces in Dutch as in English.'],
+      tx(18, 32, 'EN', 'small') + Array.from({ length: 8 }, (_, i) => box(46 + i * 18, 20, 16, 16, 'lamp on')).join('') + tx(18, 66, 'NL', 'small') + Array.from({ length: 12 }, (_, i) => box(46 + i * 15, 54, 13, 16, 'bar weak')).join('') +
+      tx(120, 104, n('× 1,5'), 'mid small hot')],
+    [['Het model ziet ‘aard’, ‘bei’, ‘en’ en ‘rijst’, niet de losse letters.', 'The model sees ‘straw’ and ‘berry’, not the single letters.'],
+      (lang === 'en' ? ['straw', 'berry'] : ['aard', 'bei', 'en', 'rijst']).map((w, i, a) => { const x = 20 + a.slice(0, i).reduce((s, v) => s + v.length * 10 + 14, 0); return box(x, 34, w.length * 10 + 8, 24, 'lamp on') + tx(x + (w.length * 10 + 8) / 2, 50, w, 'mid small'); }).join('') +
+      tx(120, 92, L('hoeveel r’en?', 'how many r’s?'), 'mid small hot')],
+  ],
+  'ai-vak-waar-staat-een-woord': [
+    [['Zonder plekken ziet aandacht een zak woorden: twee zinnen worden hetzelfde.', 'Without positions attention sees a bag of words: two sentences become the same.'],
+      tx(60, 24, L('hond bijt man', 'dog bites man'), 'mid tiny') + tx(180, 24, L('man bijt hond', 'man bites dog'), 'mid tiny') + arrow(60, 32, 110, 62) + arrow(180, 32, 130, 62) +
+      '<ellipse cx="120" cy="84" rx="54" ry="22" class="paper"/>' + tx(120, 80, L('hond man', 'dog man'), 'mid tiny') + tx(120, 94, L('bijt', 'bites'), 'mid tiny') + tx(120, 116, L('zelfde zak', 'same bag'), 'mid tiny hot')],
+    [['Elke plek krijgt een eigen rij getallen die bij het woord wordt opgeteld.', 'Every position gets its own row of numbers that is added to the word.'],
+      [0, 1, 2].map((i) => box(20 + i * 70, 24, 56, 20) + tx(48 + i * 70, 38, L('woord ', 'word ') + (i + 1), 'mid tiny') + tx(48 + i * 70, 58, '+', 'mid small') + box(20 + i * 70, 64, 56, 20, 'lamp on') + tx(48 + i * 70, 78, L('plek ', 'pos ') + (i + 1), 'mid tiny')).join('') +
+      curve((v) => Math.sin(v), 0, 12, (v) => 20 + v * 16.5, (y) => 104 - y * 8, 'w fine')],
+    [['Elk woord draait per plek 30 graden verder; voor de score telt alleen het verschil in hoek.', 'Every word rotates 30 degrees further per position; for the score only the difference in angle counts.'],
+      '<circle cx="80" cy="62" r="44" class="w fine" fill="none"/>' + [0, 1, 2, 3].map((i) => { const a = (i * Math.PI) / 6; return line('M80 62L' + (80 + 40 * Math.cos(a)).toFixed(1) + ' ' + (62 - 40 * Math.sin(a)).toFixed(1), i === 3 ? 'w hot' : 'w') + tx(+(80 + 50 * Math.cos(a)).toFixed(1), +(66 - 50 * Math.sin(a)).toFixed(1), String(i), 'mid tiny'); }).join('') +
+      tx(180, 50, L('plek × 30°', 'position × 30°'), 'mid small') + tx(180, 74, L('afstand telt', 'distance counts'), 'mid tiny hot')],
+    [['(2, 1) met (1, 2): op dezelfde plek score 4, op afstand 2 score 4,6.', '(2, 1) with (1, 2): score 4 in the same position, score 4.6 at distance 2.'],
+      tx(60, 26, n('3 en 5'.replace('en', L('en', 'and'))), 'mid small') + tx(60, 50, n('→ 4,6'), 'mid small hot') + tx(180, 26, n('6 en 8'.replace('en', L('en', 'and'))), 'mid small') + tx(180, 50, n('→ 4,6'), 'mid small hot') +
+      tx(120, 88, n('q · k = 2 × 1 + 1 × 2 = 4'), 'mid tiny') + tx(120, 106, L('afstand 0', 'distance 0'), 'mid tiny')],
+    [['Kleinere hoeken laten plek 32 000 weer vallen binnen wat het model kent.', 'Smaller angles make position 32,000 fall within what the model knows again.'],
+      line('M20 50H220', 'w fine') + box(20, 40, 50, 20, 'lamp on') + tx(45, 54, '4000', 'mid tiny') + tx(200, 34, '32 000', 'mid tiny hot') + dot(200, 50, 4) +
+      arrow(120, 66, 120, 80) + line('M20 96H220', 'w fine') + box(20, 86, 200, 20, 'lamp on') + tx(120, 100, L('hoeken ÷ 8', 'angles ÷ 8'), 'mid tiny')],
+    [['Elk woord vergelijkt zich met alle eerdere: twee keer zo lang is vier keer het werk.', 'Every word compares itself with all earlier ones: twice as long is four times the work.'],
+      Array.from({ length: 4 }, (_, i) => Array.from({ length: i + 1 }, (_, j) => box(20 + j * 14, 20 + i * 14, 12, 12, 'lamp on')).join('')).join('') + tx(48, 92, '4: 10', 'mid tiny') +
+      Array.from({ length: 8 }, (_, i) => Array.from({ length: i + 1 }, (_, j) => box(110 + j * 12, 8 + i * 12, 10, 10, 'lamp on')).join('')).join('') + tx(160, 116, '8: 36', 'mid tiny hot')],
+  ],
+  'ai-vak-koppen-en-masker': [
+    [['Twee koppen: de ene koppelt ‘sliep’ aan ‘kat’, de andere ‘ving’ aan ‘muis’.', 'Two heads: one links ‘slept’ to ‘cat’, the other ‘caught’ to ‘mouse’.'],
+      (lang === 'en' ? ['cat', 'caught', 'mouse', 'slept'] : ['kat', 'ving', 'muis', 'sliep']).map((w, i) => tx(30 + i * 60, 64, w, 'mid small')).join('') +
+      line('M210 52Q120 10 30 52', 'w hot') + line('M90 72Q120 100 150 72', 'w') + tx(120, 22, L('kop 1', 'head 1'), 'mid tiny hot') + tx(120, 110, L('kop 2', 'head 2'), 'mid tiny')],
+    [['Een inductiekop: kwam ‘Harry Potter’ al voor, dan stelt hij na ‘Harry’ weer ‘Potter’ voor.', 'An induction head: if ‘Harry Potter’ came before, it suggests ‘Potter’ again after ‘Harry’.'],
+      tx(40, 40, 'Harry', 'mid small') + tx(96, 40, 'Potter', 'mid small') + tx(150, 40, '…', 'mid small') + tx(194, 40, 'Harry', 'mid small hot') + tx(194, 84, 'Potter?', 'mid small hot') +
+      line('M194 48Q140 80 96 48', 'w hot') + arrow(194, 56, 194, 70)],
+    [['Het masker: woord 3 mag naar 1, 2 en zichzelf kijken, niet naar 4 en 5.', 'The mask: word 3 may look at 1, 2 and itself, not at 4 and 5.'],
+      Array.from({ length: 5 }, (_, i) => Array.from({ length: 5 }, (_, j) => box(70 + j * 20, 10 + i * 20, 18, 18, j <= i ? (i === 2 ? 'lamp on' : 'bar weak') : 'paper')).join('') + tx(60, 23 + i * 20, String(i + 1), 'mid tiny')).join('') + tx(200, 60, '15 / 25', 'mid small hot')],
+    [['Eén zin is in één keer vijf raadopgaven: elk woord raadt het volgende.', 'One sentence is five guessing tasks at once: every word guesses the next.'],
+      (lang === 'en' ? ['the', 'cat', 'sits', 'on', 'the'] : ['de', 'kat', 'zit', 'op', 'de']).map((w, i) => box(10 + i * 45, 66, 40, 20) + tx(30 + i * 45, 80, w, 'mid tiny') + arrow(30 + i * 45, 62, 30 + i * 45, 40) + tx(30 + i * 45, 32, '?', 'mid small hot')).join('') + tx(120, 108, L('alles tegelijk', 'all at once'), 'mid tiny')],
+    [['64 koppen, 8 groepen: sleutels en waarden zijn 8 keer zo klein.', '64 heads, 8 groups: keys and values are 8 times smaller.'],
+      Array.from({ length: 16 }, (_, i) => nd(20 + i * 13, 30, 'neuron', 5)).join('') + Array.from({ length: 4 }, (_, g) => line('M' + (20 + g * 52) + ' 38L' + (40 + g * 52) + ' 68M' + (59 + g * 52) + ' 38L' + (40 + g * 52) + ' 68', 'w fine') + box(28 + g * 52, 68, 24, 18, 'lamp on') + tx(40 + g * 52, 80, 'KV', 'mid tiny')).join('') + tx(120, 108, '÷ 8', 'mid small hot')],
+    [['Als er niets te zien is, parkeren veel koppen hun aandacht op het eerste stukje.', 'When there is nothing to see, many heads park their attention on the first piece.'],
+      box(14, 50, 30, 24, 'lamp on') + tx(29, 66, L('begin', 'start'), 'mid tiny') + Array.from({ length: 6 }, (_, i) => box(54 + i * 28, 50, 24, 24) + line('M' + (66 + i * 28) + ' 48Q' + (40 + i * 14) + ' ' + (20 - i) + ' 29 48', 'w fine')).join('') + tx(120, 100, L('parkeerplaats', 'parking place'), 'mid tiny hot')],
+  ],
+  'ai-vak-voedingsblok-en-experts': [
+    [['Het voedingsblok maakt elk woord vier keer zo breed, zet de knik erop en maakt het weer smal.', 'The feed-forward block makes every word four times as wide, applies the bend and makes it narrow again.'],
+      box(20, 44, 20, 32, 'lamp on') + tx(30, 94, 'd', 'mid tiny') + arrow(42, 60, 70, 60) + box(72, 14, 30, 92, 'chip') + tx(87, 64, '4d', 'mid tiny chiptx') + arrow(104, 60, 132, 60) + tx(150, 64, L('knik', 'bend'), 'mid tiny hot') + arrow(168, 60, 196, 60) + box(198, 44, 20, 32, 'lamp on') + tx(208, 94, 'd', 'mid tiny')],
+    [['Per blok: 4d² in de aandacht, 8d² in het voedingsblok. Twee derde zit in het voedingsblok.', 'Per block: 4d² in attention, 8d² in the feed-forward block. Two thirds are in the feed-forward block.'],
+      '<rect x="20" y="40" width="66" height="34" rx="4" class="bar weak"/><rect x="86" y="40" width="134" height="34" rx="4" class="bar strong"/>' + tx(53, 62, '4d²', 'mid small') + tx(153, 62, '8d²', 'mid small') + tx(120, 100, n('d = 4096: 134 miljoen').replace('miljoen', L('miljoen', 'million')), 'mid tiny hot')],
+    [['Een rij van de eerste tabel herkent ‘Parijs’; de kolom van de tweede voegt ‘hoofdstad van Frankrijk’ toe.', 'A row of the first table recognises ‘Paris’; the column of the second adds ‘capital of France’.'],
+      box(14, 40, 70, 34) + tx(49, 61, L('Parijs?', 'Paris?'), 'mid small') + arrow(86, 57, 110, 57) + nd(124, 57, 'lamp on', 12) + arrow(138, 57, 156, 57) + box(158, 40, 70, 34, 'lamp on') + tx(193, 54, L('hoofdstad', 'capital'), 'mid tiny') + tx(193, 66, L('Frankrijk', 'France'), 'mid tiny') +
+      tx(49, 92, L('sleutel', 'key'), 'mid tiny') + tx(193, 92, L('waarde', 'value'), 'mid tiny hot')],
+    [['De verdeler kiest per woord 2 van de 32 experts; alleen die rekenen.', 'The router picks 2 of the 32 experts per word; only those calculate.'],
+      box(14, 46, 40, 28, 'chip') + tx(34, 64, L('verdeler', 'router'), 'mid tiny chiptx') + Array.from({ length: 8 }, (_, i) => box(80 + (i % 4) * 36, 20 + Math.floor(i / 4) * 52, 30, 28, i === 1 || i === 6 ? 'lamp on' : 'paper') + tx(95 + (i % 4) * 36, 38 + Math.floor(i / 4) * 52, 'E' + (i + 1), 'mid tiny')).join('') +
+      arrow(56, 56, 114, 36) + arrow(56, 64, 186, 86) + tx(120, 114, '6 + 2 × 2 = 10', 'mid tiny hot')],
+    [['Zonder strafje krijgen een paar experts al het werk; met strafje is het eerlijk verdeeld.', 'Without a penalty a few experts get all the work; with a penalty it is fairly divided.'],
+      bars(16, 96, [70, 8, 4, 2], 16, 6, [0]) + tx(55, 112, L('zonder', 'without'), 'mid tiny') + bars(136, 96, [22, 20, 21, 19], 16, 6, [0, 1, 2, 3]) + tx(175, 112, L('met strafje', 'with penalty'), 'mid tiny hot')],
+    [['Experts letten op kleine dingen, zoals leestekens en getallen, niet op hele vakken.', 'Experts pay attention to small things, such as punctuation and numbers, not whole subjects.'],
+      box(14, 30, 64, 30, 'lamp on') + tx(46, 49, '. , ?', 'mid small') + box(88, 30, 64, 30, 'lamp on') + tx(120, 49, '1 2 3', 'mid small') + box(162, 30, 64, 30, 'lamp on') + tx(194, 49, 'de het', 'mid small') +
+      tx(46, 80, 'E3', 'mid tiny') + tx(120, 80, 'E17', 'mid tiny') + tx(194, 80, 'E8', 'mid tiny') + tx(120, 104, L('niet: wiskunde, koken', 'not: maths, cooking'), 'mid tiny hot')],
+  ],
+  'ai-vak-hoe-goed-voorspelt-het': [
+    [['Hoe kleiner de kans op het echte woord, hoe groter de verrassing: −ln(kans).', 'The smaller the probability of the real word, the bigger the surprise: −ln(probability).'],
+      line('M24 100H224M24 100V10', 'w fine') + curve((p) => -Math.log(p), 0.03, 1, (p) => 24 + p * 200, (y) => 100 - y * 24) + dot(24 + 0.9 * 200, 100 - 0.105 * 24, 4) + tx(204, 84, n('0,9 → 0,1'), 'mid tiny') + dot(24 + 0.03 * 200, 100 - 3.5 * 24, 4) + tx(64, 22, n('0,02 → 3,9'), 'mid tiny hot') + tx(124, 114, L('kans', 'probability'), 'mid tiny')],
+    [['Model A: vijf verrassingen, gemiddeld 0,63.', 'Model A: five surprises, on average 0.63.'],
+      bars(24, 92, [0.92, 0.69, 0.51, 0.36, 0.69].map((v) => v * 70), 26, 12) + ['0,92', '0,69', '0,51', '0,36', '0,69'].map((v, i) => tx(37 + i * 38, 106, n(v), 'mid tiny')).join('') + line('M20 ' + (92 - 0.634 * 70).toFixed(1) + 'H210', 'w hot') + tx(216, 50, n('0,63'), 'mid tiny hot')],
+    [['e tot de macht 0,63 is 1,9: het model twijfelt alsof het uit 1,9 woorden kiest.', 'e to the power 0.63 is 1.9: the model hesitates as if choosing from 1.9 words.'],
+      tx(120, 40, n('e^0,63 ≈ 1,9'), 'mid big') + tx(120, 74, L('perplexiteit', 'perplexity'), 'mid small hot') + tx(120, 100, L('gokken uit 50 000: 50 000', 'guessing from 50,000: 50,000'), 'mid tiny')],
+    [['Model B: vier keer bijna geen verrassing, één keer 3,9. Samen slechter dan model A.', 'Model B: four times almost no surprise, once 3.9. Together worse than model A.'],
+      bars(24, 96, [0.1, 0.1, 0.1, 0.1, 3.9].map((v) => Math.max(2, v * 20)), 26, 12, [4]) + tx(181, 10, n('3,9'), 'mid tiny hot') + tx(120, 112, n('B 0,87 > A 0,63'), 'mid small')],
+    [['Een lage perplexiteit zegt nog niet of een antwoord klopt, eerlijk of veilig is.', 'A low perplexity does not yet say whether an answer is right, honest or safe.'],
+      box(14, 30, 90, 40, 'lamp on') + tx(59, 54, L('voorspellen', 'predicting'), 'mid tiny') + tx(120, 54, '≠', 'mid big') + box(136, 20, 90, 18) + tx(181, 33, L('juist', 'right'), 'mid tiny') + box(136, 42, 90, 18) + tx(181, 55, L('eerlijk', 'honest'), 'mid tiny') + box(136, 64, 90, 18) + tx(181, 77, L('veilig', 'safe'), 'mid tiny')],
+    [['Stond de toets online, dan kan het model de antwoorden al gelezen hebben.', 'If the test was online, the model may already have read the answers.'],
+      box(14, 30, 80, 50) + tx(54, 50, L('toets', 'test'), 'mid small') + tx(54, 68, 'online', 'mid tiny') + arrow(96, 55, 136, 55) + box(138, 30, 86, 50, 'chip') + tx(181, 50, L('training', 'training'), 'mid tiny chiptx') + tx(181, 68, L('gelezen', 'read'), 'mid tiny chiptx') + tx(120, 104, L('onthouden ≠ begrijpen', 'remembering ≠ understanding'), 'mid tiny hot')],
+  ],
+  'ai-vak-kiezen-uit-de-kansen': [
+    [['Altijd de beste kiezen kan in een kringetje blijven hangen.', 'Always choosing the best can get stuck in a loop.'],
+      '<circle cx="120" cy="58" r="36" class="w hot" fill="none"/>' + arrow(156, 58, 156, 50) + tx(120, 54, L('ik denk', 'I think'), 'mid tiny') + tx(120, 68, L('dat ik denk', 'that I think'), 'mid tiny') + tx(120, 112, L('steeds hetzelfde', 'the same again'), 'mid tiny hot')],
+    [['Beam search houdt de 4 beste begins bij en verlengt die allemaal.', 'Beam search keeps the 4 best beginnings and extends them all.'],
+      dot(20, 60, 4) + [20, 46, 74, 100].map((y) => line('M20 60L80 ' + y, 'w') + dot(80, y, 3) + line('M80 ' + y + 'L140 ' + (y - 8) + 'M80 ' + y + 'L140 ' + (y + 8), 'w fine')).join('') + line('M140 38L200 30M140 66L200 66', 'w hot') + tx(210, 116, L('4 beste', '4 best'), 'end tiny hot')],
+    [['Top-3: alleen de drie waarschijnlijkste woorden doen mee, opgeschaald tot samen 1.', 'Top-3: only the three most likely words take part, scaled up to 1 together.'],
+      bars(20, 100, [60, 30, 18, 10, 8, 6, 4, 3], 18, 7, [0, 1, 2]) + tx(64, 14, 'k = 3', 'mid small hot') + tx(170, 70, L('staart weg', 'tail gone'), 'mid tiny')],
+    [['Top-p 0,9: bij een zekere zin 2 woorden, bij een open zin 6.', 'Top-p 0.9: 2 words in a confident sentence, 6 in an open one.'],
+      bars(14, 96, [72, 6, 3, 2, 1, 1], 12, 4, [0, 1]) + tx(50, 112, '2', 'mid small hot') + bars(130, 96, [17, 15, 14, 12, 10, 9, 4, 3], 9, 3, [0, 1, 2, 3, 4, 5]) + tx(176, 112, '6', 'mid small hot') + tx(120, 14, n('p = 0,9'), 'mid small')],
+    [['Woorden die niet in de vorm passen, krijgen kans 0 voordat het model kiest.', 'Words that do not fit the shape get probability 0 before the model chooses.'],
+      tx(60, 30, '{"naam": "', 'mid tiny') + box(14, 44, 92, 22, 'lamp on') + tx(60, 59, L('Noor ✓', 'Noor ✓'), 'mid tiny') + box(14, 72, 92, 22) + tx(60, 87, '} ✗', 'mid tiny hot') + arrow(110, 60, 140, 60) + tx(180, 64, L('kans 0', 'probability 0'), 'mid small hot')],
+    [['Vijf keer dezelfde vraag: zijn de antwoorden het oneens, dan weet het model het niet zeker.', 'The same question five times: if the answers disagree, the model is not sure.'],
+      [0, 1, 2, 3, 4].map((i) => box(14 + i * 44, 34, 38, 26, i === 3 ? 'bar weak' : 'lamp on') + tx(33 + i * 44, 51, i === 3 ? '17' : '42', 'mid small')).join('') + tx(120, 92, L('4 van de 5: 42', '4 of 5: 42'), 'mid small hot')],
+  ],
 };

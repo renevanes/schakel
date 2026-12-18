@@ -1899,6 +1899,37 @@ export const KERNPUNTEN: Record<string, Point[]> = {
     ["Willekeurig zoeken probeert meer waarden van de instelling die er echt toe doet.", "Random search tries more values of the setting that really matters."],
     ["Een kleine verbetering geloof je pas na een paar runs met ander toeval.", "You only believe a small improvement after a few runs with different randomness."],
   ],
+  /* Deep dive deel 7: Een taalmodel van binnen (18 dec 2026). */
+  'ai-vak-stukjes-maken': [
+    ["De woordenlijst ontstaat door steeds het vaakste paar buren samen te voegen.", "The vocabulary is made by repeatedly joining the most common pair of neighbours."],
+    ["Met bytes als basis bestaat er geen onbekend woord.", "With bytes as the base there is no unknown word."],
+    ["Talen die bij het tellen weinig voorkwamen, kosten meer stukjes per zin.", "Languages that were rare during counting cost more pieces per sentence."],
+  ],
+  'ai-vak-waar-staat-een-woord': [
+    ["Aandacht weet zelf niet waar een woord staat; de plek moet erbij.", "Attention does not know by itself where a word is; the position must be added."],
+    ["Door elk woord per plek verder te draaien, hangt de score alleen van de afstand af.", "By rotating each word further per position, the score depends only on the distance."],
+    ["Twee keer zo lange tekst is vier keer zoveel aandachtswerk.", "Twice as long a text is four times as much attention work."],
+  ],
+  'ai-vak-koppen-en-masker': [
+    ["Meerdere koppen letten elk op een ander soort verband.", "Several heads each pay attention to a different kind of connection."],
+    ["Het masker laat elk woord alleen naar eerdere woorden kijken.", "The mask lets every word look only at earlier words."],
+    ["Dankzij het masker oefent het model op alle plekken tegelijk.", "Thanks to the mask the model practises at all positions at once."],
+  ],
+  'ai-vak-voedingsblok-en-experts': [
+    ["Twee derde van de getallen in een blok zit in het voedingsblok.", "Two thirds of the numbers in a block are in the feed-forward block."],
+    ["Het voedingsblok werkt als een geheugen van feiten.", "The feed-forward block works as a memory of facts."],
+    ["Met experts rekent per woord maar een klein deel mee; geheugen kost het wel.", "With experts only a small part calculates per word; it does cost memory."],
+  ],
+  'ai-vak-hoe-goed-voorspelt-het': [
+    ["De verrassing van een woord is min de logaritme van zijn kans.", "The surprise of a word is minus the logarithm of its probability."],
+    ["Perplexiteit is e tot de macht de gemiddelde verrassing: lager is beter.", "Perplexity is e to the power of the average surprise: lower is better."],
+    ["Eén zekere fout kost meer dan veel kleine twijfels.", "One confident mistake costs more than many small doubts."],
+  ],
+  'ai-vak-kiezen-uit-de-kansen': [
+    ["Altijd het beste woord kiezen past bij sommen en code, maar kan gaan herhalen.", "Always picking the best word suits sums and code, but can start repeating."],
+    ["Top-p houdt de kleinste groep over die samen bijna alles is.", "Top-p keeps the smallest group that together is almost everything."],
+    ["Woorden die niet in de vorm passen, kun je vooraf uitzetten.", "Words that do not fit the shape can be switched off in advance."],
+  ],
   'verhaal-samenstellen-wat-zit-erin': [
     ["De processor rekent en het werkgeheugen onthoudt even.", "The processor calculates and working memory remembers for a while."],
     ["De SSD bewaart alles, ook zonder stroom.", "The SSD stores everything, even without power."],
