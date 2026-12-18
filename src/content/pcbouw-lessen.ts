@@ -6,6 +6,7 @@
 import type { PcLesson, Words } from './pc-lessen';
 import { multi } from './kijk-vragen';
 import { KIEZEN_LESSONS } from './kiezen-lessen';
+import { MEER_BOUWEN } from './meer-uitleg/bouwen';
 
 export const PCB_CHAPTER_ID = 11;
 export const PCB_CHAPTER = { key: String(PCB_CHAPTER_ID), title: ['Pc samenstellen', 'Building a PC'] as Words, sub: ['Zelf een echte pc in elkaar zetten, stap voor stap', 'Put a real PC together yourself, step by step'] as Words, icon: 'tools' };
@@ -348,3 +349,6 @@ export const PCB_LESSONS: PcLesson[] = [
     ],
   },
 ];
+
+/** Extra uitlegkaarten (wens Rene, 18 dec 2026: minstens vijf uitlegschermen vóór de vragen). */
+for (const l of PCB_LESSONS) l.cards.push(...(MEER_BOUWEN[l.slug] ?? []));

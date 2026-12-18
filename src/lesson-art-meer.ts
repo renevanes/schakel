@@ -331,4 +331,339 @@ export const MEER_ART: Record<string, Art[]> = {
     [['Een watermerk zit in de pixels, een label staat naast het plaatje.', 'A watermark sits in the pixels, a label sits next to the picture.'],
       box(14, 20, 90, 70, 'photo', 4) + tx(59, 60, '≈≈≈', 'mid small') + tx(59, 106, L('watermerk', 'watermark'), 'mid tiny') + box(136, 20, 90, 70, 'photo', 4) + tag(146, 90, 70, L('label', 'label'), 'code')],
   ],
+  /* ---------- Rekenen ---------- */
+  'reken-schakelaar-en-lampje': [
+    [['Het lichtknopje in je kamer opent en sluit het rondje, net als een schakelaar bij een batterij.', 'The light switch in your room opens and closes the loop, just like a switch with a battery.'],
+      box(14, 20, 56, 76, 'paper', 6) + box(30, 40, 24, 36, 'part', 4) + line('M42 46V58', 'w hot') + tx(42, 112, L('knopje', 'switch'), 'mid tiny') +
+      line('M70 58H120V20H190', 'w') + line('M70 70H120V100H190', 'w') + bulb(200, 52) + line('M190 20H200V43M190 100H200V67', 'w') + tx(150, 114, L('door de muur', 'through the wall'), 'mid tiny')],
+    [['Met twee wisselschakelaars kun je het licht beneden aan en boven uit zetten.', 'With two two-way switches you can turn the light on downstairs and off upstairs.'],
+      line('M10 104H60V80H110V56H160V32H230', 'w') + tag(14, 74, 60, L('beneden', 'downstairs')) + tag(166, 4, 60, L('boven', 'upstairs')) + bulb(200, 62) + tx(120, 112, L('één omzetten: licht verandert', 'flip one: light changes'), 'mid tiny')],
+  ],
+  'reken-lampjes-zijn-getallen': [
+    [['8, 2 en 1 branden: samen is dat 11, en je schrijft het als 1011.', '8, 2 and 1 are lit: together that is 11, and you write it as 1011.'],
+      ['8', '4', '2', '1'].map((n, i) => bulb(48 + i * 48, 40, i !== 1) + tx(48 + i * 48, 76, n, 'mid tiny') + tx(48 + i * 48, 100, i === 1 ? '0' : '1', 'mid')).join('') + tx(220, 100, '= 11', 'mid tiny')],
+    [['Elk lampje erbij verdubbelt hoeveel getallen je kunt maken.', 'Every extra light doubles how many numbers you can make.'],
+      bars([[L('4 lampjes', '4 lights'), 8, L('tot 15', 'to 15')], [L('5 lampjes', '5 lights'), 16, L('tot 31', 'to 31')], [L('8 lampjes', '8 lights'), 104, L('tot 255', 'to 255')]], 14, 32)],
+  ],
+  'reken-optellen': [
+    [['5 + 3 onder elkaar: drie keer geef je 1 door, en het antwoord is 1000.', '5 + 3 in columns: you carry 1 three times, and the answer is 1000.'],
+      tx(70, 24, '1 1 1', 'tiny') + tx(60, 46, '0 1 0 1', '') + tx(60, 68, '0 0 1 1', '') + tx(40, 68, '+', '') + line('M38 76H140', 'w') + tx(60, 96, '1 0 0 0', '') +
+      tx(170, 46, '= 5', 'tiny') + tx(170, 68, '= 3', 'tiny') + tx(170, 96, '= 8', 'tiny')],
+    [['9 + 9 = 18 past niet in vier lampjes: je ziet 2, en een extra lampje meldt het.', '9 + 9 = 18 does not fit in four lights: you see 2, and an extra light warns you.'],
+      bulb(30, 40, true) + tx(30, 76, L('extra', 'extra'), 'mid tiny') + [0, 0, 1, 0].map((b, i) => bulb(84 + i * 40, 40, b === 1)).join('') + tx(144, 96, '0010 = 2', 'mid tiny') + line('M56 18V70', 'w fine dash')],
+  ],
+  'reken-aftrekken': [
+    [['6 − 3 onder elkaar: twee keer leen je bij de buurman, en het antwoord is 0011.', '6 − 3 in columns: you borrow from the neighbour twice, and the answer is 0011.'],
+      tx(60, 40, '0 1 1 0', '') + tx(60, 62, '0 0 1 1', '') + tx(40, 62, '−', '') + line('M38 70H140', 'w') + tx(60, 92, '0 0 1 1', '') + tx(170, 40, '= 6', 'tiny') + tx(170, 62, '= 3', 'tiny') + tx(170, 92, '= 3', 'tiny') + tx(120, 22, L('leen', 'borrow'), 'mid tiny')],
+    [['Omdraaien, 1 erbij en optellen: het voorste lampje valt weg en 0011 blijft over.', 'Flip, add 1 and add up: the front light drops off and 0011 is left.'],
+      chain([L('om: 1100', 'flip: 1100'), '+ 1: 1101', '+ 0110'], 20) + tx(120, 74, '= 10011', 'mid') + tx(120, 100, L('voorste 1 valt weg: 0011 = 3', 'front 1 drops off: 0011 = 3'), 'mid tiny')],
+  ],
+  'reken-keer': [
+    [['6 × 5 = 6 × 4 + 6: twee keer schuiven geeft 24, plus 6 is 30.', '6 × 5 = 6 × 4 + 6: shifting twice gives 24, plus 6 is 30.'],
+      tag(8, 20, 70, '0110 = 6') + arrow(80, 31, 92, 31) + tag(94, 20, 70, '11000 = 24') + tx(200, 36, L('2 × schuiven', 'shift 2 ×'), 'mid tiny') +
+      tx(120, 76, '24 + 6 = 30', 'mid')],
+    [['13 × 11 kost elf optellingen, of drie met schuiven.', '13 × 11 takes eleven additions, or three with shifting.'],
+      bars([[L('optellen', 'adding'), 121, '11'], [L('schuiven', 'shifting'), 33, '3', 'weak']], 24, 36)],
+  ],
+  'reken-delen': [
+    [['Vier keer 3 aftrekken van 14, en er blijft 2 over.', 'Take 3 away from 14 four times, and 2 is left.'],
+      ['14', '11', '8', '5', '2'].map((n, i) => tag(6 + i * 47, 40, 36, n, i === 4 ? 'code' : 'part') + (i ? arrow(i * 47 - 5, 51, i * 47 + 5, 51) : '')).join('') + tx(120, 30, L('steeds − 3', 'minus 3 each time'), 'mid tiny') + tx(120, 92, L('4 rest 2', '4 remainder 2'), 'mid')],
+    [['Steeds 0 aftrekken van 5 verandert niets, dus de machine stopt nooit.', 'Taking 0 away from 5 again and again changes nothing, so the machine never stops.'],
+      ['5', '5', '5', '5'].map((n, i) => tag(10 + i * 50, 40, 36, n) + (i ? arrow(i * 50, 51, i * 50 + 8, 51) : '')).join('') + tx(214, 56, '…', 'mid') + tx(120, 92, L('fout', 'error'), 'mid tiny')],
+  ],
+  'verhaal-van-rekenkamer-tot-telefoon': [
+    [['Van 2300 stroomdeurtjes in 1971 naar miljarden op een chip van nu.', 'From 2,300 valves in 1971 to billions on a chip today.'],
+      graph([[20, 104], [80, 100], [140, 88], [180, 60], [210, 26]]) + tx(24, 116, '1971', 'tiny') + tx(226, 116, L('nu', 'now'), 'end tiny') + tx(26, 96, '2300', 'tiny') + tx(206, 22, L('miljarden', 'billions'), 'end tiny')],
+  ],
+  'pc-samenstellen': [
+    [['Een pc voor werk met ruimte om later een videokaart erbij te zetten.', 'A PC for work with room to add a graphics card later.'],
+      box(10, 10, 110, 100, 'part', 6) + tag(18, 18, 94, L('processor', 'processor')) + tag(18, 44, 94, '16 GB') + tag(18, 70, 94, 'SSD 1 TB') +
+      box(132, 18, 100, 40, 'paper', 4) + tx(182, 42, L('plek vrij', 'free slot'), 'mid tiny') + tag(132, 72, 100, L('voeding 650 W', 'PSU 650 W'))],
+  ],
+  'pcb-een-oude-laptop-sneller': [
+    [['Met een SSD start de laptop in een halve minuut in plaats van twee minuten.', 'With an SSD the laptop starts in half a minute instead of two minutes.'],
+      bars([[L('harde schijf', 'hard disk'), 120, '2 min', 'weak'], ['SSD', 30, '30 s']], 26, 36)],
+  ],
+  'pcb-stof-en-koelpasta': [
+    [['Na het schoonmaken blijft de processor 10 graden koeler.', 'After cleaning, the processor stays 10 degrees cooler.'],
+      bars([[L('voor', 'before'), 112, '90 °C', 'weak'], [L('na', 'after'), 100, '80 °C']], 26, 36)],
+  ],
+  'pcb-een-nieuwe-accu': [
+    [['Een accu gaat het langst mee tussen ongeveer 20 en 80 procent.', 'A battery lasts longest between about 20 and 80 per cent.'],
+      box(30, 40, 170, 40, 'paper', 6) + box(200, 52, 8, 16, 'chip', 2) + box(64, 44, 102, 32, 'field', 3) + tx(64, 98, '20%', 'mid tiny') + tx(166, 98, '80%', 'mid tiny') + tx(115, 26, L('hier voelt hij zich goed', 'it is happy here'), 'mid tiny')],
+  ],
+  'pcb-een-tweede-leven': [
+    [['Zes jaar gebruiken geeft ongeveer 62 kilo CO₂ per jaar, drie jaar ruim 100.', 'Six years of use gives about 62 kilos of CO₂ a year, three years over 100.'],
+      bars([[L('3 jaar', '3 years'), 103, '103 kg', 'weak'], [L('6 jaar', '6 years'), 62, '62 kg']], 26, 36)],
+  ],
+  'prog-code-van-anderen': [
+    [['Haal één klein blokje weg, en alles wat erop rust valt om.', 'Take away one small block, and everything resting on it falls over.'],
+      [[20, 80], [70, 80], [120, 80], [170, 80], [45, 56], [95, 56], [145, 56], [70, 32], [120, 32], [95, 8]].map(([x, y]) => box(x, y, 46, 20, 'part', 3)).join('') + box(220, 84, 14, 14, 'hot', 2) + tx(206, 112, L('11 regels', '11 lines'), 'mid tiny')],
+  ],
+  'diep-een-stroomrem-van-potlood': [
+    [['Twee keer zo lang is twee keer zoveel rem, twee keer zo breed de helft.', 'Twice as long is twice the brake, twice as wide is half.'],
+      box(20, 18, 60, 8, 'chip', 2) + tx(160, 26, '20 000 Ω', 'tiny') + box(20, 48, 120, 8, 'chip', 2) + tx(160, 56, '40 000 Ω', 'tiny') + box(20, 76, 60, 16, 'chip', 2) + tx(160, 90, '10 000 Ω', 'tiny')],
+    [['Met een zacht potlood brandt het lampje feller dan met een hard potlood.', 'With a soft pencil the light shines brighter than with a hard one.'],
+      box(20, 30, 70, 10, 'chip', 2) + tx(55, 60, '6B', 'mid tiny') + bulb(55, 84, true) + box(150, 30, 70, 10, 'paper', 2) + tx(185, 60, '2H', 'mid tiny') + bulb(185, 84, false)],
+  ],
+  'diep-een-schakelaar-van-een-paperclip': [
+    [['Deur dicht: de paperclip raakt beide punaises en het rondje is dicht.', 'Door shut: the paper clip touches both pins and the loop is closed.'],
+      box(150, 10, 14, 100, 'wood', 2) + tx(196, 60, L('deur', 'door'), 'mid tiny') + dot(60, 60, 'chip', 6) + dot(120, 60, 'chip', 6) + line('M56 60H126', 'w hot') + line('M60 66V100H120V66', 'w') + tx(90, 40, 'paperclip', 'mid tiny')],
+    [['A en B achter elkaar, C ernaast: (A EN B) OF C.', 'A and B in a row, C beside them: (A AND B) OR C.'],
+      line('M10 40H40M80 40H110M150 40H180V80H200M10 40V90H100M140 90H180V80', 'w') + tag(40, 29, 40, 'A') + tag(110, 29, 40, 'B') + tag(100, 79, 40, 'C') + bulb(214, 70)],
+  ],
+  'diep-een-relais-van-een-spijker': [
+    [['50 windingen met 0,4 ampère trekken even hard als 100 windingen met 0,2 ampère.', '50 turns at 0.4 amps pull as hard as 100 turns at 0.2 amps.'],
+      box(30, 50, 70, 12, 'chip', 2) + Array.from({ length: 6 }, (_, i) => line('M' + (36 + i * 11) + ' 44V68', 'w hot')).join('') + tx(65, 90, L('50 × 0,4', '50 × 0.4'), 'mid tiny') +
+      box(140, 50, 70, 12, 'chip', 2) + Array.from({ length: 12 }, (_, i) => line('M' + (144 + i * 5.5) + ' 44V68', 'w hot')).join('') + tx(175, 90, L('100 × 0,2', '100 × 0.2'), 'mid tiny') + tx(120, 112, '= 20', 'mid tiny')],
+    [['In een auto schakelt een klein stroompje via een relais de grote stroom voor de koplampen.', 'In a car a small current switches the big current for the headlights through a relay.'],
+      tag(8, 48, 50, L('knopje', 'button')) + arrow(60, 59, 82, 59) + box(84, 40, 56, 38, 'chip', 4) + tx(112, 63, L('relais', 'relay'), 'mid tiny chiptx') + line('M142 59H182', 'w hot') + bulb(200, 58) + tx(200, 92, L('koplamp', 'headlight'), 'mid tiny')],
+  ],
+  'diep-een-poort-van-relais': [
+    [['Knop aan trekt het plaatje weg van het rustcontact: lampje uit, dat is NIET (NOT).', 'Button on pulls the plate away from the resting contact: light off, that is NOT.'],
+      box(20, 70, 50, 20, 'chip', 2) + tx(45, 106, L('spoel', 'coil'), 'mid tiny') + line('M80 40L150 54', 'w hot') + dot(80, 40, 'part', 4) + dot(156, 30, 'part', 4) + tx(160, 22, L('rustcontact', 'resting contact'), 'tiny') + bulb(200, 70, false) + arrow(110, 50, 110, 66)],
+    [['Een relais schakelt een paar keer per seconde, een stroomdeurtje miljarden keren.', 'A relay switches a few times a second, a valve billions of times.'],
+      tx(10, 36, L('relais', 'relay'), 'tiny') + line('M80 40V24H130V40H180V24H230', 'sig') + tx(10, 86, L('stroomdeurtje', 'valve'), 'tiny') + line('M80 90' + Array.from({ length: 18 }, (_, i) => 'V' + (i % 2 ? 90 : 74) + 'h8.3').join(''), 'sig')],
+  ],
+  'diep-zo-maak-je-een-transistor': [
+    [['Silicium zit in zand, en vormt vanzelf een dun laagje glas.', 'Silicon is in sand, and forms a thin layer of glass by itself.'],
+      Array.from({ length: 30 }, (_, i) => dot(14 + (i % 10) * 9 + (i > 9 ? 4 : 0), 70 + Math.floor(i / 10) * 8, 'part', 3)).join('') + tx(56, 110, L('zand', 'sand'), 'mid tiny') + arrow(110, 80, 140, 80) +
+      box(150, 70, 80, 24, 'chip', 2) + box(150, 62, 80, 8, 'screen', 2) + tx(190, 50, L('laagje glas', 'glass layer'), 'mid tiny')],
+  ],
+  'diep-zo-maak-je-een-chip': [
+    [['Een haar is 80 000 nanometer dik, een stroomdeurtje maar een paar tientallen.', 'A hair is 80,000 nanometres thick, a valve only a few dozen.'],
+      bars([[L('haar', 'hair'), 100, '80 000 nm'], [L('stroomdeurtje', 'valve'), 2, '± 30 nm', 'weak']], 26, 36)],
+    [['Na het testen zaagt de fabriek de plak in stukjes en pakt ze in.', 'Test, saw and pack: that is how the wafer becomes separate blocks.'],
+      chain([L('testen', 'test'), L('zagen', 'saw'), L('inpakken', 'pack')], 20) + box(96, 62, 48, 30, 'chip', 3) + Array.from({ length: 4 }, (_, i) => line('M' + (102 + i * 12) + ' 92V104M' + (102 + i * 12) + ' 62V50', 'w')).join('')],
+  ],
+  'diep-zo-werkt-een-lettervenster': [
+    [['Een A in een vakje van 5 bij 8 puntjes.', 'An A in a box of 5 by 8 dots.'],
+      ['01110', '10001', '10001', '10001', '11111', '10001', '10001', '00000'].map((r, y) => r.split('').map((b, x) => box(90 + x * 12, 8 + y * 13, 10, 11, b === '1' ? 'hot' : 'paper', 1)).join('')).join('')],
+  ],
+  'diep-zo-onthoudt-een-eeprom': [
+    [['Na zo’n honderdduizend keer schrijven slijt een vakje, lezen slijt niet.', 'After about a hundred thousand writes a cell wears out, reading does not.'],
+      graph([[20, 24], [120, 26], [170, 34], [200, 70], [214, 104]]) + tx(24, 116, L('schrijven', 'writes'), 'tiny') + tx(200, 116, '100 000', 'mid tiny') + tx(26, 18, L('werkt goed', 'works well'), 'tiny')],
+  ],
+  /* ---------- Netwerk ---------- */
+  'net-hoe-een-website-werkt': [
+    [['Eerst komt de tekst binnen, daarna de plaatjes, de opmaak en het programmaatje.', 'First the text arrives, then the pictures, the layout and the small program.'],
+      box(8, 20, 70, 80, 'screen', 6) + tx(43, 112, 'browser', 'mid tiny') + box(170, 20, 62, 80, 'part', 6) + tx(201, 112, 'server', 'mid tiny') +
+      [L('tekst', 'text'), L('plaatjes', 'pictures'), L('opmaak', 'layout'), 'JavaScript'].map((s, i) => arrow(168, 30 + i * 20, 80, 30 + i * 20) + tx(124, 26 + i * 20, s, 'mid tiny')).join('')],
+  ],
+  'net-hoe-een-zoekmachine-kiest': [
+    [['Pagina A heeft de woorden in de titel en veel verwijzingen, en komt daarom bovenaan.', 'Page A has the words in its title and many links pointing to it, so it comes out on top.'],
+      box(150, 14, 80, 40, 'code', 5) + tx(190, 38, 'A', 'mid codetx') + box(150, 66, 80, 40, 'paper', 5) + tx(190, 90, 'B', 'mid') +
+      [14, 32, 50, 68].map((y) => tag(8, y, 60, 'site') + arrow(70, y + 11, 148, 34)).join('') + tx(40, 108, L('verwijzingen', 'links'), 'mid tiny')],
+  ],
+  'net-een-bron-nakijken': [
+    [['Wie zegt het, wie zegt het nog meer en hoe oud is het: na twee minuten weet je genoeg.', 'Who says it, who else says it and how old is it: after two minutes you know enough.'],
+      steps(60, [L('wie zegt het?', 'who says it?'), L('wie nog meer?', 'who else?'), L('hoe oud?', 'how old?')], 120) + tag(60, 90, 120, L('niet doorsturen', 'do not pass on'), 'code')],
+  ],
+  'net-een-foto-nakijken': [
+    [['De foto van de storm blijkt vier jaar oud en uit een ander land.', 'The storm photo turns out to be four years old and from another country.'],
+      box(14, 20, 80, 60, 'screen', 4) + wave(20, 60, 68, 8, 3) + tx(54, 96, L('nu gedeeld', 'shared now'), 'mid tiny') + arrow(98, 50, 140, 50) +
+      box(146, 20, 80, 60, 'screen', 4) + wave(152, 60, 68, 8, 3) + tx(186, 96, L('4 jaar geleden', '4 years ago'), 'mid tiny')],
+  ],
+  'net-wat-apps-over-je-weten': [
+    [['Hetzelfde stukje code op drie sites ziet dat je van hardlopen houdt.', 'The same bit of code on three sites sees that you like running.'],
+      [L('schoenen', 'shoes'), L('route', 'route'), L('sport', 'sport')].map((s, i) => tag(8, 10 + i * 34, 70, s) + dot(84, 21 + i * 34, 'hot', 4) + arrow(90, 21 + i * 34, 150, 52)).join('') +
+      tag(152, 41, 82, L('profiel', 'profile'), 'code')],
+  ],
+  'net-van-begin-tot-eind-versleuteld': [
+    [['De post vervoert het kistje, maar alleen de ontvanger heeft het sleuteltje.', 'The post carries the box, but only the recipient has the key.'],
+      phone(30, 60) + phone(210, 60) + box(98, 44, 44, 32, 'chip', 4) + lockIcon(120, 54) + arrow(48, 60, 94, 60) + arrow(146, 60, 192, 60) + tx(120, 100, L('dienst kan niet open', 'service cannot open'), 'mid tiny')],
+  ],
+  'net-inloggen-zonder-wachtwoord': [
+    [['De bank stuurt een getal, je telefoon tekent het, de bank kijkt het na.', 'The bank sends a number, your phone signs it, the bank checks it.'],
+      phone(30, 60) + box(170, 30, 62, 60, 'part', 6) + tx(201, 64, L('bank', 'bank'), 'mid tiny') + arrow(168, 44, 50, 44) + tx(110, 38, '58 213', 'mid tiny') + arrow(50, 76, 168, 76) + tx(110, 70, L('getekend', 'signed'), 'mid tiny')],
+  ],
+  'net-digitaal-bewijzen': [
+    [['Eén getal anders in het contract geeft een heel andere vingerafdruk.', 'One number changed in the contract gives a completely different fingerprint.'],
+      tag(8, 20, 80, '800 euro') + arrow(90, 31, 120, 31) + tag(122, 20, 110, '7f3a 91c2', 'code') + tag(8, 70, 80, '900 euro') + arrow(90, 81, 120, 81) + tag(122, 70, 110, 'e04b 2d58', 'code')],
+  ],
+  'net-koper-en-glasvezel': [
+    [['Een film van 4 gigabyte: ruim tien minuten over koper, 32 seconden over glas.', 'A 4-gigabyte film: over ten minutes over copper, 32 seconds over glass.'],
+      bars([[L('koper', 'copper'), 120, '640 s', 'weak'], [L('glasvezel', 'fibre'), 6, '32 s']], 26, 36)],
+  ],
+  'net-kabels-onder-de-zee': [
+    [['Een schip laat de kabel achter zich naar de bodem zakken.', 'A ship lets the cable sink to the seabed behind it.'],
+      line('M0 40H240', 'sig') + box(150, 22, 70, 18, 'part', 4) + line('M150 36C110 50 80 90 10 104', 'w hot') + line('M0 108H240', 'w fine') + tx(60, 70, L('kabel', 'cable'), 'mid tiny')],
+  ],
+  'net-zendmasten-en-cellen': [
+    [['In de stad zijn de cellen klein, op het platteland groot.', 'In the city the cells are small, in the countryside large.'],
+      [[20, 30], [44, 30], [32, 52], [56, 52], [20, 74], [44, 74]].map(([x, y]) => '<circle cx="' + x + '" cy="' + y + '" r="12" class="field"/>' + dot(x, y, 'part', 2)).join('') + tx(38, 104, L('stad', 'city'), 'mid tiny') +
+      '<circle cx="170" cy="52" r="44" class="field"/>' + dot(170, 52, 'part', 3) + tx(170, 112, L('platteland', 'countryside'), 'mid tiny')],
+  ],
+  'net-wat-er-gebeurt-als-je-belt': [
+    [['Na het klein maken is een minuut bellen ruim tien keer minder bits.', 'After shrinking, a minute of calling is more than ten times fewer bits.'],
+      bars([[L('metingen', 'readings'), 100, '256 000'], [L('klein', 'small'), 11, '24 000']], 26, 36)],
+  ],
+  'net-internet-via-satellieten': [
+    [['Via een hoge satelliet is de weg 144 000 kilometer, via een lage 2200.', 'Via a high satellite the path is 144,000 kilometres, via a low one 2,200.'],
+      line('M10 104H230', 'w') + dot(60, 14, 'chip', 6) + line('M30 104L60 20L90 104', 'arrow dash') + tx(60, 116, L('hoog', 'high'), 'mid tiny') +
+      dot(180, 76, 'chip', 5) + line('M160 104L180 82L200 104', 'arrow') + tx(180, 116, L('laag', 'low'), 'mid tiny')],
+  ],
+  'net-wat-er-in-een-datacenter-staat': [
+    [['Een rek met 40 servers, een zaal met 500 rekken.', 'A rack with 40 servers, a hall with 500 racks.'],
+      box(14, 8, 50, 104, 'part', 3) + Array.from({ length: 12 }, (_, i) => box(18, 12 + i * 8, 42, 6, 'chip', 1)).join('') + tx(100, 64, '× 500', 'mid') +
+      Array.from({ length: 12 }, (_, i) => box(136 + (i % 6) * 16, 30 + Math.floor(i / 6) * 34, 12, 28, 'part', 2)).join('')],
+  ],
+  'net-koelen-en-stroom': [
+    [['Een dun buisje met water voert de warmte van de chip naar buiten.', 'A thin pipe of water carries the heat from the chip outside.'],
+      box(70, 50, 70, 40, 'chip', 4) + line('M20 60H60V70H150V60H220', 'w hot') + arrow(150, 60, 220, 60) + tx(196, 50, L('warm', 'warm'), 'mid tiny') + tx(30, 50, L('koud', 'cold'), 'mid tiny')],
+  ],
+  'net-de-cloud': [
+    [['Twee servers het hele jaar, achttien extra voor één drukke week.', 'Two servers all year, eighteen extra for one busy week.'],
+      line('M20 104H228M20 104V12', 'w fine') + box(22, 88, 196, 16, 'bar strong', 2) + box(190, 20, 12, 68, 'bar weak', 2) + tx(196, 14, '+ 18', 'mid tiny') + tx(110, 116, L('een jaar', 'one year'), 'mid tiny')],
+  ],
+  'net-een-tik-op-verstuur': [
+    [['Van tik tot scherm in minder dan een tiende seconde.', 'From tap to screen in less than a tenth of a second.'],
+      chain([L('tik', 'tap'), L('slot', 'lock'), 'wifi', L('glas', 'glass'), L('scherm', 'screen')], 40) + tx(120, 96, L('samen < 100 ms', 'together < 100 ms'), 'mid tiny')],
+  ],
+  'net-dubbel-bewaren': [
+    [['Er moet een even aantal enen zijn, dus de ontbrekende bit was een 0.', 'There must be an even number of ones, so the missing bit was a 0.'],
+      ['1', '?', '1', '0'].map((b, i) => box(24 + i * 50, 30, 40, 50, i === 3 ? 'code' : 'part', 4) + tx(44 + i * 50, 60, b, 'mid' + (i === 3 ? ' codetx' : ''))).join('') + tx(194, 100, L('controle', 'check'), 'mid tiny') + tx(94, 100, '= 0', 'mid tiny')],
+  ],
+  'net-als-een-server-uitvalt': [
+    [['Na drie keer geen antwoord haalt de bewaker de server uit de lijst.', 'After three missed answers the watcher takes the server off the list.'],
+      [0, 5, 10, 15].map((t, i) => tx(30 + i * 56, 30, t + ' s', 'mid tiny') + box(14 + i * 56, 40, 32, 24, i === 0 ? 'code' : 'paper', 4) + tx(30 + i * 56, 56, i === 0 ? 'ok' : '?', 'mid tiny' + (i === 0 ? ' codetx' : ''))).join('') + tx(198, 90, L('eruit', 'removed'), 'mid tiny bad')],
+  ],
+  'net-hoeveel-procent-altijd-aan': [
+    [['Drie schakels van 99 procent werken samen maar 97 procent van de tijd.', 'Three links of 99 per cent together work only 97 per cent of the time.'],
+      chain(['server 99%', 'database 99%', L('netwerk 99%', 'network 99%')], 30) + tx(120, 86, L('0,99 × 0,99 × 0,99 = 0,97', '0.99 × 0.99 × 0.99 = 0.97'), 'mid tiny')],
+  ],
+  'net-verdelen-over-veel-servers': [
+    [['Bij de finale zet het systeem tot 50 servers bij.', 'At the final the system adds up to 50 servers.'],
+      tx(50, 20, L('normaal', 'normal'), 'mid tiny') + Array.from({ length: 5 }, (_, i) => box(16 + i * 14, 34, 10, 26, 'part', 2)).join('') +
+      tx(170, 20, L('finale', 'final'), 'mid tiny') + Array.from({ length: 50 }, (_, i) => box(118 + (i % 10) * 11, 30 + Math.floor(i / 10) * 16, 8, 12, 'part', 1)).join('')],
+  ],
+  'net-een-kopie-dichtbij': [
+    [['Twintig vragen naar Amerika kosten 1,2 seconde, dichtbij een tiende seconde.', 'Twenty requests to America take 1.2 seconds, nearby a tenth of a second.'],
+      bars([[L('Amerika', 'America'), 120, L('1,2 s', '1.2 s'), 'weak'], [L('dichtbij', 'nearby'), 10, L('0,1 s', '0.1 s')]], 26, 36)],
+  ],
+  /* ---------- Apparaten ---------- */
+  'app-de-slimme-meter': [
+    [['’s Ochtends en ’s avonds telt de meter naar binnen, rond de middag naar buiten.', 'In the morning and evening the meter counts inwards, around midday outwards.'],
+      line('M20 60H228', 'w fine') + line('M20 60Q40 30 60 50T110 60Q130 100 150 60', 'sig') + line('M150 60Q180 20 210 50', 'sig') + tx(40, 20, L('erin', 'in'), 'mid tiny') + tx(96, 98, L('eruit', 'out'), 'mid tiny') + tx(190, 20, L('erin', 'in'), 'mid tiny') + tx(24, 116, '7:00', 'tiny') + tx(130, 116, '12:00', 'mid tiny') + tx(226, 116, '18:00', 'end tiny')],
+  ],
+  'app-een-videogesprek': [
+    [['Na het inpakken blijft er meer dan vierhonderd keer minder over.', 'After packing, more than four hundred times less is left.'],
+      bars([[L('zonder', 'without'), 90, '660 Mbit/s', 'weak'], [L('ingepakt', 'packed'), 2, L('1,5 Mbit/s', '1.5 Mbit/s')]], 26, 36)],
+  ],
+  'app-vak-decibel-en-gehoor': [
+    [['Elke 3 decibel erbij halveert hoe lang je oor het aankan.', 'Every 3 extra decibels halves how long your ear can take it.'],
+      bars([['80 dB', 120, '40 h'], ['83 dB', 60, '20 h'], ['86 dB', 30, '10 h'], ['104 dB', 2, '< 10 min', 'weak']], 8, 26)],
+  ],
+  'app-vak-golven-uit-elkaar-halen': [
+    [['Een akkoord geeft drie pieken: 262, 330 en 392.', 'A chord gives three peaks: 262, 330 and 392.'],
+      line('M20 100H228', 'w fine') + [[60, 70], [110, 60], [160, 66], [200, 24]].map(([x, h], i) => box(x - 6, 100 - h, 12, h, 'bar ' + (i < 3 ? 'strong' : 'weak'), 2)).join('') + tx(60, 114, '262', 'mid tiny') + tx(110, 114, '330', 'mid tiny') + tx(160, 114, '392', 'mid tiny') + tx(200, 114, L('boven', 'over'), 'mid tiny')],
+  ],
+  'app-vak-filters-uitgerekend': [
+    [['Boven ongeveer 1600 trillingen per seconde wordt het steeds zachter.', 'Above about 1,600 vibrations per second it gets quieter and quieter.'],
+      graph([[20, 30], [110, 30], [140, 40], [228, 96]]) + line('M120 12V104', 'w dash') + tx(120, 116, '1600', 'mid tiny')],
+  ],
+  'app-vak-modulatie-uitgerekend': [
+    [['In een strook van 20,5 miljoen passen ongeveer 100 FM-zenders.', 'About 100 FM stations fit in a strip 20.5 million wide.'],
+      Array.from({ length: 20 }, (_, i) => box(14 + i * 10.6, 40, 8, 30, i % 2 ? 'part' : 'field', 2)).join('') + tx(20, 90, L('87,5', '87.5'), 'tiny') + tx(226, 90, '108', 'end tiny') + tx(120, 24, L('± 100 zenders', '± 100 stations'), 'mid tiny')],
+  ],
+  'app-vak-hoeveel-bits-erdoor-passen': [
+    [['20 miljoen breed maal bijna 10 bits is 200 miljoen bits per seconde.', '20 million wide times almost 10 bits is 200 million bits per second.'],
+      tx(120, 40, '20 000 000 × log₂(1 + 1000)', 'mid tiny') + tx(120, 70, '≈ 20 000 000 × 10', 'mid tiny') + tx(120, 100, '= 200 Mbit/s', 'mid')],
+  ],
+  'app-vak-beeld-in-blokjes': [
+    [['Van 36 megabyte naar een paar megabyte: ongeveer tien keer kleiner.', 'From 36 megabytes to a few megabytes: about ten times smaller.'],
+      box(14, 14, 120, 90, 'paper', 3) + Array.from({ length: 6 }, (_, i) => line('M' + (14 + i * 20) + ' 14V104', 'w fine')).join('') + Array.from({ length: 4 }, (_, i) => line('M14 ' + (14 + i * 22.5) + 'H134', 'w fine')).join('') + tx(74, 116, '36 MB', 'mid tiny') +
+      arrow(140, 60, 170, 60) + box(178, 40, 40, 30, 'paper', 3) + tx(198, 84, '± 4 MB', 'mid tiny')],
+  ],
+  /* ---------- Grote ideeën ---------- */
+  'idee-wat-een-algoritme-is': [
+    [['Tanden poetsen: stappen, vier keer herhalen en één keuze.', 'Brushing teeth: steps, repeating four times and one choice.'],
+      steps(10, [L('borstel + pasta', 'brush + paste'), L('4 × poets 30 s', '4 × brush 30 s'), L('pasta over? spoel', 'paste left? rinse'), L('borstel terug', 'brush back')], 140)],
+  ],
+  'idee-sorteren': [
+    [['4, 3, 2, 1: na drie rondes en zes wissels staat alles op volgorde.', '4, 3, 2, 1: after three rounds and six swaps everything is in order.'],
+      ['4 3 2 1', '3 2 1 4', '2 1 3 4', '1 2 3 4'].map((r, i) => tx(30, 24 + i * 26, i ? L('ronde ', 'round ') + i : L('begin', 'start'), 'tiny') + tx(150, 24 + i * 26, r, 'mid')).join('')],
+  ],
+  'idee-raad-het-getal': [
+    [['50, 25, 37: drie keer raden en het getal is gevonden.', '50, 25, 37: three guesses and the number is found.'],
+      line('M14 60H226', 'w') + [[14, '1'], [226, '100']].map(([x, s]) => tx(x as number, 80, s as string, 'mid tiny')).join('') +
+      [[120, '50', L('lager', 'lower')], [67, '25', L('hoger', 'higher')], [96, '37', L('goed!', 'yes!')]].map(([x, s, w], i) => dot(x as number, 60, i === 2 ? 'ok' : 'hot', 4) + tx(x as number, 44 - i * 12, s + ' ' + w, 'mid tiny')).join('')],
+  ],
+  'idee-de-kortste-route': [
+    [['Via park en bakker ben je in 6 minuten op school.', 'Via the park and the bakery you reach school in 6 minutes.'],
+      line('M30 60L110 24', 'w') + line('M30 60L110 96', 'w hot') + line('M110 96L110 24', 'w hot') + line('M110 24L210 60', 'w hot') + line('M110 96L210 60', 'w') +
+      dot(30, 60, 'part', 6) + dot(110, 24, 'part', 6) + dot(110, 96, 'part', 6) + dot(210, 60, 'ok', 6) +
+      tx(30, 84, L('huis', 'home'), 'mid tiny') + tx(110, 12, L('bakker', 'bakery'), 'mid tiny') + tx(110, 116, 'park', 'mid tiny') + tx(210, 84, L('school', 'school'), 'mid tiny') +
+      tx(64, 34, '4', 'tiny') + tx(64, 92, '2', 'tiny') + tx(116, 64, '1', 'tiny') + tx(164, 34, '3', 'tiny') + tx(164, 92, '7', 'tiny')],
+  ],
+  'idee-inpakken-zonder-verlies': [
+    [['A krijgt de korte code 0, B en C een langere: 14 bits worden er 10.', 'A gets the short code 0, B and C a longer one: 14 bits become 10.'],
+      tag(10, 20, 40, 'A = 0', 'code') + tag(60, 20, 46, 'B = 10') + tag(116, 20, 46, 'C = 11') + tx(14, 72, 'AAAABBC', 'tiny') + tx(120, 72, '0000 1010 11', 'tiny') + tx(120, 100, L('14 → 10 bits', '14 → 10 bits'), 'mid tiny')],
+  ],
+  'idee-fouten-zelf-herstellen': [
+    [['De bovenste rij en de rechterkolom kloppen niet: daar kruisen ze, daar zit de fout.', 'The top row and the right-hand column do not add up: they cross there, that is where the error is.'],
+      [['1', '1', '1'], ['1', '1', '0'], ['0', '1', '']].map((r, y) => r.map((b, x) => b ? box(70 + x * 34, 14 + y * 32, 28, 26, (x === 2 || y === 2) ? 'code' : (x === 1 && y === 0) ? 'hot' : 'part', 4) + tx(84 + x * 34, 32 + y * 32, b, 'mid tiny' + ((x === 2 || y === 2) ? ' codetx' : '')) : '').join('')).join('') + tx(200, 32, L('fout', 'wrong'), 'tiny bad')],
+  ],
+  'idee-hoe-snel-groeit-het-werk': [
+    [['Twintig kaarten: halveren kost 5 stappen, alle volgordes proberen 77 jaar.', 'Twenty cards: halving takes 5 steps, trying every order 77 years.'],
+      bars([[L('halveren', 'halving'), 4, L('5 stappen', '5 steps')], [L('volgordes', 'orders'), 100, L('77 jaar', '77 years'), 'weak']], 26, 36)],
+  ],
+  'idee-een-opdracht-die-zichzelf-aanroept': [
+    [['Elke schijf erbij: twee keer zoveel zetten plus één.', 'Every extra disc: twice as many moves plus one.'],
+      bars([[L('1 schijf', '1 disc'), 8, '1'], [L('2 schijven', '2 discs'), 24, '3'], [L('3 schijven', '3 discs'), 56, '7'], [L('4 schijven', '4 discs'), 120, '15']], 8, 26)],
+  ],
+  'idee-wat-een-computer-nooit-kan': [
+    [['Vanaf 6: 3, 10, 5, 16, 8, 4, 2, 1.', 'From 6: 3, 10, 5, 16, 8, 4, 2, 1.'],
+      graph([[20, 70], [44, 86], [68, 50], [92, 80], [116, 20], [140, 68], [164, 86], [188, 94], [212, 98]]) + ['6', '3', '10', '5', '16', '8', '4', '2', '1'].map((s, i) => tx(20 + i * 24, 116, s, 'mid tiny')).join('')],
+  ],
+  /* ---------- Werken met data ---------- */
+  'data-grafiek-lezen': [
+    [['Eén meting van 35 graden trekt het gemiddelde van 21 naar 24.', 'One reading of 35 degrees pulls the average from 21 to 24.'],
+      graph([[30, 80], [70, 76], [110, 24], [150, 76], [190, 68]]) + dot(110, 24, 'hot', 4) + line('M20 58H228', 'w dash') + tx(226, 52, '24', 'end tiny') + line('M20 74H228', 'w fine') + tx(226, 90, '21', 'end tiny')],
+  ],
+  'data-hoe-een-database-zoekt': [
+    [['Een miljoen rijen: een half miljoen keer kijken, of 20 keer met een register.', 'A million rows: looking half a million times, or 20 times with an index.'],
+      bars([[L('zonder', 'without'), 100, '500 000', 'weak'], [L('register', 'index'), 2, '20']], 26, 36)],
+  ],
+  'data-tabellen-en-valkuilen': [
+    [['Het gemiddelde is 400 duizend, het middelste huis kost 250 duizend.', 'The average is 400 thousand, the middle house costs 250 thousand.'],
+      [200, 220, 250, 260, 1070].map((v, i) => box(30 + i * 38, 104 - v / 12, 24, v / 12, 'bar ' + (i === 2 ? 'strong' : 'weak'), 2)).join('') + line('M20 71H228', 'w dash') + tx(24, 66, L('gemiddeld', 'average'), 'tiny')],
+  ],
+  'data-tekens-en-emojis': [
+    [['c, a en f kosten één byte, é twee, € drie en een emoji vier.', 'c, a and f cost one byte, é two, € three and an emoji four.'],
+      [['c', 1], ['a', 1], ['f', 1], ['é', 2], ['€', 3], ['', 4]].map(([s, n], i) => (s ? tx(30 + i * 36, 30, s as string, 'mid') : '<circle cx="210" cy="25" r="8" class="hot"/>') + Array.from({ length: n as number }, (_, j) => box(20 + i * 36, 42 + j * 14, 20, 10, 'part', 2)).join('')).join('')],
+  ],
+  /* ---------- Ruimtevaart ---------- */
+  'ruimte-hoe-een-raket-omhoog-komt': [
+    [['De motoren duwen meer dan de raket weegt: wat over is, maakt hem sneller.', 'The engines push more than the rocket weighs: what is left over makes it faster.'],
+      box(100, 14, 40, 70, 'part', 8) + arrow(120, 112, 120, 88) + tx(132, 108, L('duw 750 000', 'push 750,000'), 'tiny') + arrow(80, 30, 80, 90) + tx(14, 100, L('gewicht 500 000', 'weight 500,000'), 'tiny')],
+  ],
+  'ruimte-waarom-een-raket-in-stukken-gaat': [
+    [['Maar 3 procent van de raket komt in een baan.', 'Only 3 per cent of the rocket reaches orbit.'],
+      box(40, 20, 160, 30, 'paper', 4) + box(40, 20, 5, 30, 'hot', 2) + tx(42, 66, L('3% lading', '3% cargo'), 'tiny') + tx(196, 66, L('97% brandstof en tanks', '97% fuel and tanks'), 'end tiny')],
+  ],
+  'ruimte-vallen-en-toch-missen': [
+    [['Ruim 42 000 kilometer in 92 minuten: bijna 8 kilometer per seconde.', 'Over 42,000 kilometres in 92 minutes: almost 8 kilometres per second.'],
+      globe(120, 60, 34) + '<circle cx="120" cy="60" r="50" class="w dash"/>' + dot(170, 60, 'chip', 5) + arrow(170, 60, 170, 30) + tx(200, 108, '92 min', 'mid tiny')],
+  ],
+  'ruimte-wat-satellieten-doen': [
+    [['Hoog boven de evenaar ziet de weersatelliet steeds hetzelfde stuk aarde.', 'High above the equator the weather satellite always sees the same part of the Earth.'],
+      globe(60, 60, 30) + dot(200, 60, 'chip', 6) + line('M194 56L78 42M194 64L78 78', 'w dash') + tx(200, 86, '36 000 km', 'mid tiny')],
+  ],
+  'ruimte-hoe-je-telefoon-weet-waar-je-bent': [
+    [['Een duizendste seconde fout is 300 kilometer, een miljoenste nog 300 meter.', 'A thousandth of a second off is 300 kilometres, a millionth still 300 metres.'],
+      bars([['1/1000 s', 120, '300 km', 'weak'], ['1/1 000 000 s', 12, '300 m']], 26, 36)],
+  ],
+  'ruimte-leven-in-het-ruimtestation': [
+    [['Van 3240 liter water hoeft er maar zo’n 65 liter bij te komen.', 'Of 3,240 litres of water only about 65 litres need to be added.'],
+      bars([[L('nodig', 'needed'), 120, '3240 l'], [L('erbij', 'added'), 3, '65 l', 'weak']], 26, 36)],
+  ],
+  'ruimte-praten-met-een-ruimtesonde': [
+    [['Een signaal naar Voyager is bijna 23 uur onderweg.', 'A signal to Voyager takes almost 23 hours.'],
+      globe(24, 60, 12) + line('M40 60H200', 'w dash') + dot(214, 60, 'chip', 5) + tx(120, 50, L('± 23 uur', '± 23 hours'), 'mid tiny') + tx(214, 84, 'Voyager 1', 'mid tiny')],
+  ],
+  'ruimte-landen-op-mars': [
+    [['Het hitteschild doet het meeste remwerk, de raketten het laatste stukje.', 'The heat shield does most of the braking, the rockets the last bit.'],
+      bars([[L('hitteschild', 'heat shield'), 111, '18 500'], [L('parachute', 'parachute'), 7, '1200'], [L('raketten', 'rockets'), 2, '300']], 10, 32)],
+  ],
 };

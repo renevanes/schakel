@@ -6,6 +6,7 @@
  */
 import type { PcLesson, Words } from './pc-lessen';
 import { multi, order } from './kijk-vragen';
+import { MEER_OVERIG } from './meer-uitleg/overig';
 import { HEELAL_LESSEN } from './ruimtevaart-heelal';
 
 export const RUIMTE_CHAPTER_ID = 38;
@@ -311,3 +312,6 @@ export const RUIMTE_LESSONS: PcLesson[] = [
   },
   ...HEELAL_LESSEN,
 ];
+
+/** Extra uitlegkaarten (wens Rene, 18 dec 2026: minstens vijf uitlegschermen vóór de vragen). */
+for (const l of RUIMTE_LESSONS) l.cards.push(...(MEER_OVERIG[l.slug] ?? []));
