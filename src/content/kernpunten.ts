@@ -1984,6 +1984,31 @@ export const KERNPUNTEN: Record<string, Point[]> = {
     ["Een kort stukje is scherp in de tijd, een lang stukje scherp in toonhoogte.", "A short piece is sharp in time, a long piece sharp in pitch."],
     ["Een neurale codec maakt van geluid tokens die een taalmodel kan voorspellen.", "A neural codec turns sound into tokens that a language model can predict."],
   ],
+  'ai-vak-leren-van-voorkeuren': [
+    ["Mensen vergelijken antwoorden; een beloningsmodel maakt daar een score van.", "People compare answers; a reward model turns that into a score."],
+    ["De kans dat A wint is σ van het verschil in score.", "The chance that A wins is σ of the difference in score."],
+    ["Een strafje houdt de bijgeschaafde chatbot dicht bij hoe hij eerst schreef.", "A penalty keeps the polished chatbot close to how it wrote at first."],
+  ],
+  'ai-vak-te-ver-bijgeschaafd': [
+    ["Te lang leren op een beloningsmodel laat de score stijgen en de kwaliteit zakken.", "Learning too long on a reward model makes the score rise and the quality fall."],
+    ["Naar de mond praten en lange, zekere antwoorden zijn bekende gevolgen.", "Telling people what they want to hear and long, sure answers are known consequences."],
+    ["Een aparte meetlat met echte mensen zegt wanneer je moet stoppen.", "A separate measuring stick with real people tells you when to stop."],
+  ],
+  'ai-vak-regels-en-weigeren': [
+    ["Met geschreven principes beoordeelt en verbetert een model zijn eigen antwoorden.", "With written principles a model judges and improves its own answers."],
+    ["Tekst van buiten is informatie, geen opdracht.", "Text from outside is information, not an instruction."],
+    ["Weigeren is een drempel: te laag weigert onschuldige vragen, te hoog helpt bij schade.", "Refusing is a threshold: too low refuses innocent questions, too high helps with harm."],
+  ],
+  'ai-vak-aanvallen-en-verdedigen': [
+    ["Een kleine kans per poging wordt groot bij veel pogingen.", "A small chance per attempt becomes big with many attempts."],
+    ["Verdediging in lagen helpt, zeker als de lagen van elkaar verschillen.", "Defence in layers helps, especially when the layers differ from each other."],
+    ["Red teaming zoekt de zwakke plekken voordat aanvallers dat doen.", "Red teaming looks for the weak spots before attackers do."],
+  ],
+  'ai-vak-in-het-model-kijken': [
+    ["Begrippen zitten in een model vaak als richtingen.", "Concepts often sit in a model as directions."],
+    ["Een schaarse autoencoder trekt door elkaar liggende begrippen uit elkaar.", "A sparse autoencoder pulls apart concepts that lie mixed together."],
+    ["Een beetje sturen langs een richting verandert gedrag; te veel breekt de tekst.", "A bit of steering along a direction changes behaviour; too much breaks the text."],
+  ],
   'verhaal-samenstellen-wat-zit-erin': [
     ["De processor rekent en het werkgeheugen onthoudt even.", "The processor calculates and working memory remembers for a while."],
     ["De SSD bewaart alles, ook zonder stroom.", "The SSD stores everything, even without power."],
