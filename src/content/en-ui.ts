@@ -4687,4 +4687,13 @@ export const ui: Record<string, string> = {
   "2. Waar ben je nieuwsgierig naar?": "2. What are you curious about?",
   "Waar ben je nieuwsgierig naar?": "What are you curious about?",
   "Bekijk de kaart": "View the map",
+  /* Start als ingang tot alle inhoud (18 dec 2026). */
+  "Kies een onderwerp. Je begint met een vraag en ziet daarna alle paden en routes erover.": "Pick a topic. You start with a question and then see all the paths and routes about it.",
+  "Alle routes": "All routes",
+  "Leer je voor je werk?": "Learning for work?",
+  "Routes rond AI, inloggen en veilig werken, met lessen uit meerdere paden.": "Routes about AI, logging in and working safely, with lessons from several paths.",
+  "Voor iedereen die zelf wil leren: thuis, in een club en op het werk. Je begint als gast, zonder account.": "For anyone who wants to learn on their own: at home, in a club and at work. You start as a guest, without an account.",
+  "Een pad begint bij het begin en bouwt les voor les op.": "A path starts at the beginning and builds up lesson by lesson.",
+  "Hoofdstukken over dit onderwerp uit de paden.": "Chapters about this topic from the paths.",
+  "Een route combineert lessen uit meerdere paden rond één vraag.": "A route combines lessons from several paths around one question.",
 };

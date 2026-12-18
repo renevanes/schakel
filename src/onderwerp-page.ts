@@ -1,0 +1,92 @@
+/**
+ * Start als ingang tot alle inhoud (plan startscherm, keuze Rene 18 dec 2026): zeven tegels, één per onderwerp,
+ * elk met een vraag. Een tik opent het onderwerpscherm #onderwerp-<key> met de vragen, paden, hoofdstukken en routes.
+ * Ook het scherm #routes met alle routes, en de rij Leer je voor je werk? op Start.
+ * Alles komt uit wat bij het openen al geladen is (pathItems en de lijst van de kijklessen): lessen laden hiervoor niet.
+ */
+import { C, store, view } from './shared';
+import { lang, t } from './i18n';
+import { icon as btnIcon } from './icons';
+import { PATHS, pathItems, pathTabs, type PathDef } from './paths';
+import { EXTRA, ONDERWERPEN, PER_HOOFDSTUK, type OnderwerpKey } from './content/onderwerpen';
+import { START_ONDERWERPEN, WERK_ROUTES, type StartOnderwerp } from './content/start-onderwerpen';
+import { LEER_ROUTES, routeOf } from './content/leerroutes';
+import { questionByKey } from './question-series';
+import { questionArt } from './start-art';
+import { questionCard } from './start-questions';
+import { routeCard } from './route-page';
+import { pathCard } from './pages';
+
+const wd = (x: readonly [string, string]): string => x[lang === 'en' ? 1 : 0];
+const lessen = (n: number): string => n + (n === 1 ? t(' les') : t(' lessen'));
+
+/** Hoeveel lessen er per onderwerp zijn, zoals in de bibliotheek: de onderwerpen van het hoofdstuk, plus EXTRA per les. */
+let telling: Map<OnderwerpKey, number> | undefined;
+export function lessenPerOnderwerp(): Map<OnderwerpKey, number> {
+  if (telling) return telling;
+  telling = new Map();
+  for (const p of PATHS) {
+    const per = PER_HOOFDSTUK[p.key];
+    for (const it of pathItems(C, p)) {
+      for (const k of new Set([...(per[it.chapter.key] ?? per['*'] ?? []), ...(EXTRA[it.slug] ?? [])])) telling.set(k, (telling.get(k) ?? 0) + 1);
+    }
+  }
+  return telling;
+}
+
+const onderwerpOf = (key: OnderwerpKey) => ONDERWERPEN.find((o) => o.key === key)!;
+
+/** De zeven tegels op Start. */
+export function onderwerpTegels(): string {
+  const tel = lessenPerOnderwerp();
+  const tegel = (o: StartOnderwerp): string => {
+    const q = questionByKey(o.vraag)!;
+    return '<li><a class="ow-tile pad-' + o.kleur + '" href="#onderwerp-' + o.key + '"><span class="ow-art">' + questionArt(q.art) + '</span>' +
+      '<span class="ow-copy"><small>' + wd(onderwerpOf(o.key).title) + '</small><b>' + wd(q.q) + '</b>' +
+      '<span class="ow-foot">' + lessen(tel.get(o.key) ?? 0) + btnIcon('next', 'ic ow-go') + '</span></span></a></li>';
+  };
+  return '<section class="stack" id="onderwerpen" aria-labelledby="ow-title"><h2 class="sec-title" id="ow-title">' + t('Waar ben je nieuwsgierig naar?') + '</h2>' +
+    '<p class="sec-lead">' + t('Kies een onderwerp. Je begint met een vraag en ziet daarna alle paden en routes erover.') + '</p>' +
+    '<ul class="ow-grid">' + START_ONDERWERPEN.map(tegel).join('') + '</ul>' +
+    '<div class="row learn-tools"><a class="series-all" href="#vragen">' + btnIcon('question') + t('Alle vragen') + btnIcon('next') + '</a>' +
+    '<a class="series-all" href="#leren">' + btnIcon('map') + t('Alle paden') + btnIcon('next') + '</a>' +
+    '<a class="series-all" href="#routes">' + btnIcon('list') + t('Alle routes') + btnIcon('next') + '</a></div></section>';
+}
+
+/** Leer je voor je werk? De routes voor zelf leren op het werk, op Start. */
+export function werkRij(): string {
+  const rij = WERK_ROUTES.map(routeOf).filter((r) => !!r).map((r) => '<li><a class="ow-werk" href="#route-' + r!.key + '"><span>' + wd(r!.title) + '</span>' + btnIcon('next') + '</a></li>').join('');
+  return '<section class="stack card ow-werk-card" aria-labelledby="werk-title"><h2 class="sec-title" id="werk-title">' + t('Leer je voor je werk?') + '</h2>' +
+    '<p class="sec-lead">' + t('Routes rond AI, inloggen en veilig werken, met lessen uit meerdere paden.') + '</p>' +
+    '<ul class="ow-werk-list">' + rij + '</ul></section>';
+}
+
+/** #onderwerp-<key>: de vragen, paden, hoofdstukken en routes van één onderwerp. */
+export function renderOnderwerp(key: string): void {
+  const o = START_ONDERWERPEN.find((x) => x.key === key);
+  if (!o) { location.replace('#start'); return; }
+  const info = onderwerpOf(o.key), tel = lessenPerOnderwerp().get(o.key) ?? 0;
+  const vragen = [o.vraag, ...o.vragen].map((k) => questionByKey(k)).filter((q) => !!q).map((q) => '<li>' + questionCard(C, q!) + '</li>').join('');
+  const paden = o.paden.map((k) => PATHS.find((p) => p.key === k)).filter((p): p is PathDef => !!p).map((p) => pathCard(p, 'leren', p.key === o.begin)).join('');
+  const hoofdstukken = o.hoofdstukken.map((ref) => {
+    const [pk, id] = ref.split('/'), p = PATHS.find((x) => x.key === pk), tab = p && pathTabs(C, p).find((x) => x.id === id);
+    if (!p || !tab) return '';
+    const klaar = tab.list.filter((l) => store.done[l.slug]).length;
+    return '<li><a class="ow-ch pad-' + p.key + '" href="#pad-' + p.key + '/' + tab.id + '"><span><b>' + tab.title + '</b><small>' + p.title + ' · ' +
+      (klaar ? klaar + t(' van ') + tab.list.length + t(' lessen klaar') : lessen(tab.list.length)) + '</small></span>' + btnIcon('next') + '</a></li>';
+  }).join('');
+  const routes = o.routes.map(routeOf).filter((r) => !!r).map((r) => routeCard(r!)).join('');
+  view.innerHTML = '<a class="back" href="#start">' + t('← Start') + '</a>' +
+    '<section class="stack ow-head pad-' + o.kleur + '"><p class="kicker">' + t('Onderwerp') + ' · ' + lessen(tel) + '</p><h1>' + wd(info.title) + '</h1><p class="lead">' + wd(info.sub) + '</p></section>' +
+    '<section class="stack"><h2>' + (o.vragen.length ? t('Begin met een vraag') : t('Begin hier')) + '</h2><ul class="sq-grid ow-vragen">' + vragen + '</ul></section>' +
+    (paden ? '<section class="stack"><h2>' + t('Paden') + '</h2><p class="sec-lead">' + t('Een pad begint bij het begin en bouwt les voor les op.') + '</p><ul class="path-cards more-paths">' + paden + '</ul></section>' : '') +
+    (hoofdstukken ? '<section class="stack"><h2>' + t('Hoofdstukken') + '</h2><p class="sec-lead">' + t('Hoofdstukken over dit onderwerp uit de paden.') + '</p><ul class="ow-chs">' + hoofdstukken + '</ul></section>' : '') +
+    (routes ? '<section class="stack"><h2>' + t('Routes') + '</h2><p class="sec-lead">' + t('Een route combineert lessen uit meerdere paden rond één vraag.') + '</p><ul class="path-cards route-cards">' + routes + '</ul></section>' : '');
+}
+
+/** #routes: alle routes op een eigen scherm. */
+export function renderRoutes(): void {
+  view.innerHTML = '<a class="back" href="#leren">' + t('← Lessen') + '</a>' +
+    '<section class="stack"><h1>' + t('Routes') + '</h1><p class="lead">' + t('Een route combineert lessen uit meerdere paden rond één vraag. Afgeronde lessen tellen meteen mee.') + '</p>' +
+    '<ul class="path-cards route-cards">' + LEER_ROUTES.map(routeCard).join('') + '</ul></section>';
+}

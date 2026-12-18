@@ -1,0 +1,39 @@
+/**
+ * Start als ingang tot alle inhoud (plan startscherm, keuze Rene 18 dec 2026): de zeven onderwerpen van de bibliotheek
+ * (onderwerpen.ts), elk met één startvraag op de tegel, de paden en routes die erbij horen en de andere vragen.
+ * Elk pad, elke route en elke startvraag hoort bij precies één onderwerp; tests/start-onderwerpen.test.ts kijkt dat na.
+ * hoofdstukken: losse hoofdstukken uit een pad dat bij een ander onderwerp hoort ('pad/hoofdstuk', zoals op de padpagina).
+ */
+import type { PathKey } from '../paths';
+import type { QuestionArt } from '../start-art';
+import type { OnderwerpKey } from './onderwerpen';
+
+export interface StartOnderwerp {
+  key: OnderwerpKey;
+  /** De kleur van de tegel: die van een pad. */
+  kleur: PathKey;
+  /** De vraag op de tegel, en de andere vragen op het onderwerpscherm (sleutel art uit startvragen.ts). */
+  vraag: QuestionArt;
+  vragen: QuestionArt[];
+  paden: PathKey[];
+  /** Het pad met Begin hier op het onderwerpscherm. */
+  begin?: PathKey;
+  routes: string[];
+  hoofdstukken: string[];
+}
+
+export const START_ONDERWERPEN: StartOnderwerp[] = [
+  { key: 'rekenen', kleur: 'computer', vraag: 'bits', vragen: [], paden: ['computer'], begin: 'computer', routes: ['computerwetenschap'], hoofdstukken: [] },
+  { key: 'ai', kleur: 'ai', vraag: 'chat', vragen: ['stem'], paden: ['ai'], begin: 'ai', routes: ['ai-van-chip-tot-chatbot', 'ai-op-het-werk'], hoofdstukken: [] },
+  { key: 'netwerk', kleur: 'netwerk', vraag: 'slot', vragen: ['bericht'], paden: ['netwerk', 'beveiliging'], begin: 'netwerk',
+    routes: ['beveiliging', 'digitaal-veilig', 'inloggen-op-het-werk', 'geheimschrift-en-certificaten', 'datacenters'], hoofdstukken: [] },
+  { key: 'software', kleur: 'programmeren', vraag: 'volgorde', vragen: [], paden: ['programmeren'], begin: 'programmeren', routes: ['hoe-software-werkt'], hoofdstukken: [] },
+  { key: 'apparaten', kleur: 'apparaten', vraag: 'geluid', vragen: ['robot', 'plant', 'pc'],
+    paden: ['apparaten', 'samenstellen', 'ruimtevaart', 'robots', 'sensoren', 'pico', 'esp32'], begin: 'apparaten', routes: ['energie-en-slim-wonen'], hoofdstukken: [] },
+  { key: 'geschiedenis', kleur: 'samenstellen', vraag: 'telraam', vragen: [], paden: [], routes: [],
+    hoofdstukken: ['computer/26-1', 'computer/26-2', 'computer/26-3', 'computer/27'] },
+  { key: 'data', kleur: 'sensoren', vraag: 'video', vragen: [], paden: [], routes: ['data-begrijpen'], hoofdstukken: ['sensoren/data'] },
+];
+
+/** Routes die vooral voor zelf leren op het werk zijn: in de rij Leer je voor je werk? op Start. */
+export const WERK_ROUTES = ['ai-op-het-werk', 'inloggen-op-het-werk', 'digitaal-veilig'];

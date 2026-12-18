@@ -32,7 +32,8 @@ import { applyExtra, priceChanges, readShareCode, seenKey, shareCode, shippingCo
 import { bouwKlaar } from './bouw-laden';
 import { loadBouwLessen, setLevel, lessonGuide, $, C, LOG, VERSION, doneCount, euro, exportCode, icon, importCode, uiIcon, install, nextLesson, save, store, view, type Store } from './shared';
 import { lang, setLang, t } from './i18n';
-import { startQuestions, wireQuestions } from './start-questions';
+import { startQuestions } from './start-questions';
+import { onderwerpTegels, werkRij } from './onderwerp-page';
 import { recentQuestion } from './lesson-links';
 import { kruimelTekst, thuisVan } from './les-plek';
 import { questionArt, signalLamp } from './start-art';
@@ -76,9 +77,9 @@ export function renderHome(): void {
         <p class="hero2-lead">${t('Probeer op je scherm hoe een robot zijn weg vindt, een chatbot schrijft of een liedje uit je telefoon klinkt.')}</p>
       </div>
       ${resume}
-      ${startQuestions(C)}
       <ul class="facts">${[t('Gratis'), t('Zonder account'), t('Ook offline')].map((x) => '<li>' + btnIcon('check') + x + '</li>').join('')}</ul>
     </section>
+    ${onderwerpTegels()}
     <section class="try-now" aria-labelledby="try-title">
       <div class="try-text"><h2 class="sec-title" id="try-title">${t('Probeer het meteen')}</h2>
         <p class="sec-lead">${t('Druk op de knop en het lampje gaat aan. In de les bouw je het zelf, eerst op je scherm en daarna echt als je wilt.')}</p></div>
@@ -90,12 +91,9 @@ export function renderHome(): void {
           <span id="lamp-result" aria-live="polite"></span></figcaption>
       </figure>
     </section>` +
-    '<section class="stack" id="paden"><h2 class="sec-title">' + t('Kies je pad') + '</h2><p class="sec-lead">' + t('Volg één onderwerp vanaf het begin. Elke les bouwt voort op wat je al weet.') + '</p>' +
-      pathGroups('h3', 'start') + '</section>' +
-    monthCard('start') +
-    '<p class="parents-line">' + btnIcon('user') + '<span>' + t('Voor ouders en begeleiders: je kind kan als gast beginnen, zonder account.') + ' <a href="#over">' + t('Over Schakel') + '</a></span></p>';
+    werkRij() +
+    '<p class="parents-line">' + btnIcon('user') + '<span>' + t('Voor iedereen die zelf wil leren: thuis, in een club en op het werk. Je begint als gast, zonder account.') + ' <a href="#over">' + t('Over Schakel') + '</a></span></p>';
   enableConceptZoom(view);
-  wireQuestions(view);
   const planEl = $('#lamp-plan'), preview = $('#lamp-preview'), toggle = $('#lamp-switch'), switchView = $('#lamp-view');
   let plan: BoardPlan | undefined;
   function show(pressed: boolean) {
@@ -127,7 +125,7 @@ export function renderQuestions(): void {
     <a class="back" href="#start">${t('← Start')}</a>
     <h1>${t('Alle vragen')}</h1>
     <p class="lead">${t('Kies een vraag om alle lessen erbij te zien. Je kunt zelf kiezen met welke les je begint.')}</p>
-    ${startQuestions(C, true)}
+    ${startQuestions(C)}
     <div class="row"><a class="btn" href="#leren">${btnIcon('map')}${t('Alle paden')}</a></div>
   </section>`;
 }
@@ -182,11 +180,11 @@ function pathGroups(h: 'h2' | 'h3', page: 'start' | 'leren'): string {
 }
 
 /** Op Start zie je de inhoud van het pad. Bij Lessen zie je ook je eigen voortgang. */
-export function pathCard(p: PathDef, page: 'start' | 'leren'): string {
+export function pathCard(p: PathDef, page: 'start' | 'leren', begin = MAIN_ROUTES.includes(p.key)): string {
   const pr = pathProgress(C, store, p), started = page === 'leren' && pr.done + pr.started > 0;
-  return '<li><a href="#pad-' + p.key + '" class="path-card pad-' + p.key + '"><span class="path-card-art">' + pathArt(p.key) + (MAIN_ROUTES.includes(p.key) ? '<span class="pill tip">' + t('Begin hier') + '</span>' : '') + '</span>' +
+  return '<li><a href="#pad-' + p.key + '" class="path-card pad-' + p.key + '"><span class="path-card-art">' + pathArt(p.key) + (begin ? '<span class="pill tip">' + t('Begin hier') + '</span>' : '') + '</span>' +
     '<span class="path-card-body"><b>' + p.title + '</b><small>' + p.sub + '</small>' +
-    '<span class="path-card-meta">' + (started ? ring(pr.share, progressLine(pr), p.key) + '<span>' + progressLine(pr) + '</span>' : '<span>' + pr.total + t(' lessen') + ' · ' + (p.code ? t('met blokken en Python') : p.key === 'computer' ? t('met prikbord en lampjes') : t('met proefjes op het scherm')) + '</span>') + '</span></span>' +
+    '<span class="path-card-meta">' + (started ? ring(pr.share, progressLine(pr), p.key) + '<span>' + progressLine(pr) + '</span>' : '<span>' + pathItems(C, p).length + t(' lessen') + ' · ' + (p.code ? t('met blokken en Python') : p.key === 'computer' ? t('met prikbord en lampjes') : t('met proefjes op het scherm')) + '</span>') + '</span></span>' +
     '<span class="path-card-go" aria-hidden="true">' + btnIcon('next') + '</span></a></li>';
 }
 

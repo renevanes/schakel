@@ -5,11 +5,12 @@ const src = (f: string) => readFileSync('src/' + f, 'utf8');
 const home = src('pages.ts').split('export function renderHome')[1].split('\nexport function ')[0];
 
 describe('Start volgens het advies (Rene, 17 dec 2026)', () => {
-  it('heeft de seinlamp direct na de carrousel, dan de paden, en geen routes of stappen meer', () => {
-    const order = ['startQuestions(C)', 'class="try-now"', 'id="paden"', "monthCard('start')", 'parents-line'].map((x) => home.indexOf(x));
+  /* Sinds 18 dec 2026 (plan startscherm): zeven onderwerpen als ingang, dan de seinlamp, dan de routes voor het werk. */
+  it('heeft de onderwerpen, dan de seinlamp, dan de rij voor het werk, en geen carrousel, uitdaging of lijst met routes', () => {
+    const order = ['onderwerpTegels()', 'class="try-now"', 'werkRij()', 'parents-line'].map((x) => home.indexOf(x));
     expect(order.every((x) => x > 0)).toBe(true);
     expect([...order].sort((a, b) => a - b)).toEqual(order);
-    expect(home).not.toMatch(/routeSection|how2|grid2/);
+    expect(home).not.toMatch(/routeSection|how2|grid2|startQuestions|monthCard|pathGroups/);
   });
   it('zet nergens een leeftijd bij de veiligheidsregel', () => {
     for (const f of ['pages.ts', 'content/en-ui.ts', 'content/nl-uitleg.ts']) expect(src(f)).not.toMatch(/jonger dan 1[0-9]\?/);
