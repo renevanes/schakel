@@ -316,7 +316,7 @@ export const LEER_ROUTES: LeerRoute[] = [
         id: 'verbonden', title: ['Verbonden', 'Connected'], sub: ['Pakketjes, glasvezel en kopieën dichtbij', 'Packets, fibre and copies close by'],
         vraag: ['Hoe komt een vraag van jouw scherm bij een server aan de andere kant van de wereld?', 'How does a question from your screen reach a server on the other side of the world?'],
         eind: ['Je volgt een vraag van je browser via glasvezel en zeekabel naar de server, en terug.', 'You follow a question from your browser via fibre and sea cable to the server, and back.'],
-        lessen: [['net-pakketjes', 'volledig'], ['net-adressen', 'volledig'], ['net-hoe-een-website-werkt', 'kort'], ['net-koper-en-glasvezel', 'kort'], ['net-kabels-onder-de-zee', 'kort'], ['net-internet-via-satellieten', 'volledig'], ['net-een-kopie-dichtbij', 'volledig'], ['net-vak-pakket-in-lagen', 'vak'], ['net-vak-blokken-adressen', 'vak'], ['net-vak-kortste-weg', 'vak'], ['net-vak-tcp-raakt-niets-kwijt', 'vak']],
+        lessen: [['net-pakketjes', 'volledig'], ['net-adressen', 'volledig'], ['net-hoe-een-website-werkt', 'kort'], ['net-koper-en-glasvezel', 'kort'], ['net-kabels-onder-de-zee', 'kort'], ['net-internet-via-satellieten', 'volledig'], ['net-een-kopie-dichtbij', 'volledig'], ['net-vak-pakket-in-lagen', 'vak'], ['net-vak-blokken-adressen', 'vak'], ['net-vak-kortste-weg', 'vak'], ['net-vak-tcp-raakt-niets-kwijt', 'vak'], ['net-vak-kanalen-en-storing', 'vak'], ['net-vak-om-de-beurt', 'vak'], ['net-vak-signaalsterkte', 'vak'], ['net-vak-snelheid-kiezen', 'vak']],
       },
       {
         id: 'nooit-uit', title: ['Nooit uit', 'Never off'], sub: ['Dubbel bewaren en overnemen', 'Storing twice and taking over'],
