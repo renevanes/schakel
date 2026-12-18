@@ -50,6 +50,8 @@ const originals = new WeakMap<Lesson, { learn: string; snap: string }>();
  */
 export function applyLevel(c: Content, texts: LevelTexts, level: Level | ((slug: string) => Level)): void {
   for (const l of c.lessons) {
+    /* Een bouwles die nog niet geladen is (laden per pad) krijgt zijn niveau zodra hij binnen is. */
+    if (Object.getOwnPropertyDescriptor(l, 'intro')?.get) continue;
     let o = originals.get(l);
     if (!o) { o = { learn: l.intro.learn, snap: l.snap }; originals.set(l, o); }
     const x = levelText(texts, l.slug, typeof level === 'function' ? level(l.slug) : level);

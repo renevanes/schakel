@@ -5,6 +5,7 @@
  * - een kijkles de tekening van zijn eerste uitlegkaart;
  * - een programmeerles wat het voorbeeldprogramma laat zien (lichtscherm, bordje of robotspoor).
  */
+import { BOUW_ART } from './content/bouw';
 import type { Lesson } from './content/types';
 import type { CodeLessonDef } from './content/code-lessen';
 import { previewArt } from './code-preview';
@@ -19,6 +20,11 @@ const SIGN = ['ascii', 'eeprom', 'register', 'decoder', 'teller', 'klok', 'carry
 
 /** De tekening (240 × 120) die bij een bouwles hoort, als begrip-id. */
 export function lessonArtId(L: Lesson): string | undefined {
+  /* Laden per pad: het plaatje van een bouwles staat al in de lijst (bouw-index.gen.ts), ook als de les zelf er nog niet is. */
+  return L.slug in BOUW_ART ? BOUW_ART[L.slug] : rekenArtId(L);
+}
+/** Rekent het plaatje van een bouwles uit de les zelf uit. tests/bouw-index.test.ts zet het zo in de lijst. */
+export function rekenArtId(L: Lesson): string | undefined {
   if (L.tour) return 'led';
   if (L.play === 'board') return 'breadboard';
   if (L.play === 'bits') return 'binair';

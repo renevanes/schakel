@@ -8,7 +8,8 @@ import { Plan, kit, lessonOf, type Meta, type Spec, type Words } from './rekenma
 import type { Lesson } from './types';
 import { geheugenDatBlijft, geheugenchip, halenEnDoen, hetLettervenster, hetToetsenbord, jouwProgramma, programmateller, rekenen, springAlsNul, springen, vertaler } from './computer-uitleg';
 
-export const COMPUTER_CHAPTER = 8;
+export { COMPUTER_CHAPTER } from './bouw';
+import { COMPUTER_CHAPTER } from './bouw';
 
 /* ---------- Wat de schakeling doet ---------- */
 
