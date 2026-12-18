@@ -12,6 +12,7 @@ import { keuzeRondes, orderWidget, twoWayWidget } from './kijk-widgets';
 import { icon } from './icons';
 import { geluidskaart, speel } from './geluid';
 import { lang, t } from './i18n';
+import { LICHAAM_ECHO_KEUZES, LICHAAM_ECHO_RONDES, GEHOOR_RIJEN, HART_KEUZES, HART_RONDES, MRI_START, MRI_STAPPEN, RONTGEN_RIJEN, echoDiepteMm, slagenPerMinuut } from './content/apparaten/kijken-in-je-lichaam';
 import './apparaten.css';
 
 const w = (x: readonly [string, string]): string => (lang === 'en' ? x[1] : x[0]);
@@ -942,6 +943,12 @@ const irCode: Widget = {
 
 /* Delen Waar ben je? en Je telefoon van binnen */
 /** Les Hoe GPS weet waar je bent: reistijd maal de snelheid van licht. */
+/** Kijken in je lichaam (29-15). */
+const rontgenSchaduw = twoWayWidget(RONTGEN_RIJEN, ['check', () => t('Houdt tegen')], ['x', () => t('Laat door')], () => t('Alles goed. Wat straling tegenhoudt, blijft wit op de foto.'));
+const echoDiepte = keuzeRondes(LICHAAM_ECHO_RONDES.length, (i) => t('De echo komt na ') + LICHAAM_ECHO_RONDES[i] + t(' microseconden terug. Hoe diep ligt de grens?'), (i) => echoDiepteMm(LICHAAM_ECHO_RONDES[i]), LICHAAM_ECHO_KEUZES, (v) => v + ' mm', t('Reken de tijd maal 1,54 millimeter, en deel door twee voor heen en terug.'), (i) => t('Goed: ') + echoDiepteMm(LICHAAM_ECHO_RONDES[i]) + t(' millimeter.'), t('Zo bouwt de echo lijn voor lijn een beeld op.'));
+const mriStappen = orderWidget(MRI_STAPPEN, MRI_START, () => t('Goed: magneet, puls, signaal terug en dan rekent de computer het beeld uit.'));
+const hartslagTellen = keuzeRondes(HART_RONDES.length, (i) => t('Tussen twee pieken zit ') + num(HART_RONDES[i], 1) + t(' seconde. Hoeveel slagen per minuut?'), (i) => slagenPerMinuut(HART_RONDES[i]), HART_KEUZES, (v) => String(v), t('Deel 60 door de seconden tussen twee pieken.'), (i) => t('Goed: ') + slagenPerMinuut(HART_RONDES[i]) + t(' slagen per minuut.'), t('Hoe korter de tijd tussen de pieken, hoe sneller je hart.'));
+const gehoorHulp = twoWayWidget(GEHOOR_RIJEN, ['check', () => t('Doet het')], ['x', () => t('Doet het niet')], () => t('Alles goed. Een gehoorapparaat versterkt slim wat je mist, maar maakt het oor niet beter.'));
 const gpsAfstand = keuzeRondes(GPS_RONDES.length, (i) => t('Het signaal was ') + num(GPS_RONDES[i], 3) + t(' seconde onderweg. Hoe ver?'), (i) => gpsKm(GPS_RONDES[i]), GPS_KEUZES, (v) => num(v) + ' km', t('Reken de tijd maal 300 000 kilometer per seconde.'), (i) => t('Goed: ') + num(gpsKm(GPS_RONDES[i])) + ' km.', t('Een duizendste seconde is al 300 kilometer: daarom moet de klok zo precies zijn.'));
 
 /** Les Echo: sonar en radar. Snelheid maal tijd, gedeeld door twee. */
@@ -988,7 +995,7 @@ const paneelPunt = keuzeRondes(PANEEL_PUNTEN.length, (i) => num(PANEEL_PUNTEN[i]
 (i) => paneelWatt(PANEEL_PUNTEN[i]), PANEEL_KEUZES, (v) => num(v) + ' W', t('Vermogen is spanning maal stroom.'), () => t('Goed.'), t('Klaar: het beste punt is ') + bestePunt(PANEEL_PUNTEN)[0] + t(' volt, met ') + paneelWatt(bestePunt(PANEEL_PUNTEN)) + t(' watt.'));
 
 const APP_SET: KijkSet = {
-  lessons: APP_LESSONS, chapter: APP_CHAPTER, home: '#pad-apparaten', widgets: { onweer, toon, oorVeilig: oorVeiligW, spreekspoel, knipperToon, klankkleur, versterker, meetsnelheid, bitsPerMeting, dacTrap, mp3, buffer, luchtNodig, antenne, amFm, afstemmen, ontvangerKeten, klif, hoogLaag, staafKegel, scherpGenoeg, rgbMengen, beeldjes, cameraKeten, videoVerschil, lijnVoorLijn, beeldsignaal, lcdLaag, oledLcd, kabel, tvKeten, aanraak, batterijSerie, accuDuur, opladenMag, powerbank, kwhRekenen, wisselspanning, trafo, beveiliging, netKeten, zonHoek, thuisbatterij, windkracht, opslagDuur, netBalans, elektromagneet, motor, dynamo, stappen, magnetronTijd, panTest, koelRondje, wasStanden, irCode, gpsAfstand, echoAfstand: echoAfstandW, welkeSensor, telefoonDelen, fotoKeten, decibelRekenen, blokTonen, kantelRekenen, bandbreedte: bandbreedteW, shannonRekenen, blokjesKleiner, terugwinnen, betaalKeten, videoketen, slimmemeter, accuRekenen, draadVerlies: draadVerliesW, motorRegelen, paneelPunt },
+  lessons: APP_LESSONS, chapter: APP_CHAPTER, home: '#pad-apparaten', widgets: { rontgenSchaduw, echoDiepte, mriStappen, hartslagTellen, gehoorHulp, onweer, toon, oorVeilig: oorVeiligW, spreekspoel, knipperToon, klankkleur, versterker, meetsnelheid, bitsPerMeting, dacTrap, mp3, buffer, luchtNodig, antenne, amFm, afstemmen, ontvangerKeten, klif, hoogLaag, staafKegel, scherpGenoeg, rgbMengen, beeldjes, cameraKeten, videoVerschil, lijnVoorLijn, beeldsignaal, lcdLaag, oledLcd, kabel, tvKeten, aanraak, batterijSerie, accuDuur, opladenMag, powerbank, kwhRekenen, wisselspanning, trafo, beveiliging, netKeten, zonHoek, thuisbatterij, windkracht, opslagDuur, netBalans, elektromagneet, motor, dynamo, stappen, magnetronTijd, panTest, koelRondje, wasStanden, irCode, gpsAfstand, echoAfstand: echoAfstandW, welkeSensor, telefoonDelen, fotoKeten, decibelRekenen, blokTonen, kantelRekenen, bandbreedte: bandbreedteW, shannonRekenen, blokjesKleiner, terugwinnen, betaalKeten, videoketen, slimmemeter, accuRekenen, draadVerlies: draadVerliesW, motorRegelen, paneelPunt },
   cover: () => '',
   end: t('Je weet nu hoe geluid en beeld getallen worden, hoe een scherm ze laat zien, waar de stroom vandaan komt, hoe een motor draait, hoe apparaten in huis werken en wat er in je telefoon zit.'),
 };
