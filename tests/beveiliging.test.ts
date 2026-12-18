@@ -1,9 +1,9 @@
 import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
-import { BEV_CHAPTER_ID, BEV_LESSONS, BEV_PARTS, CRIB, FEISTEL, KLADBLOK, SLEUTELWOORD, TOEVAL_RONDES, LAWINE_BEGIN, RASTER } from '../src/content/beveiliging/pad';
+import { BEV_CHAPTER_ID, BEV_LESSONS, BEV_PARTS, CRIB, FEISTEL, KLADBLOK, SLEUTELWOORD, TOEVAL_RONDES, LAWINE_BEGIN, RASTER , KLOK_SOMMEN, KLOK_KEUZES, RSA_KLEIN, RSA_KEUZES, STEMPEL, LENGTE_RONDES, LENGTE_KEUZES, HYBRIDE_STAPPEN, HYBRIDE_START, QUANTUM_RIJEN } from '../src/content/beveiliging/pad';
 import { PAD_VERHAAL_IDS } from '../src/content/pad-verhaal';
 import { PATHS } from '../src/paths';
-import { HART, bitsVerschil, blokken, cbc, cribPlekken, ecb, feistel, feistelTerug, klein, rijGoed, schuifRij, sleutelVoor, slechtToeval, toevalsRij, vigenere, xorTekst } from '../src/beveiliging-core';
+import { HART, bitsVerschil, blokken, cbc, cribPlekken, ecb, feistel, feistelTerug, klein, rijGoed, schuifRij, sleutelVoor, slechtToeval, toevalsRij, vigenere, xorTekst , verjaardagKans, machtMod, omgekeerde, stempel } from '../src/beveiliging-core';
 
 describe('pad Beveiliging', () => {
   it('heeft lessen met kaarten, niveaus en vragen', () => {
@@ -55,5 +55,40 @@ describe('pad Beveiliging', () => {
     const bs = blokken(HART), uniek = (x: number[]) => new Set(x.map((v, i) => v + ':' + bs[i])).size;
     expect(uniek(ecb(bs))).toBe(new Set(bs).size);
     expect(uniek(cbc(bs))).toBeGreaterThan(new Set(bs).size);
+  });
+});
+
+describe('Beveiliging, deel Vingerafdrukken en sleutelparen', () => {
+  it('rekent de verjaardagsparadox goed uit', () => {
+    expect(verjaardagKans(22)).toBeLessThan(0.5);
+    expect(verjaardagKans(23)).toBeGreaterThan(0.5);
+    expect(verjaardagKans(1)).toBe(0);
+  });
+  it('heeft klokrekensommen waarvan het antwoord tussen de keuzes staat', () => {
+    for (const s of KLOK_SOMMEN) {
+      const uit = s.soort === '+' ? (s.a + s.b) % s.n : s.soort === '×' ? (s.a * s.b) % s.n : machtMod(s.a, s.b, s.n);
+      expect(KLOK_KEUZES).toContain(uit);
+    }
+  });
+  it('maakt een RSA-sleutelpaar dat heen en terug werkt', () => {
+    const { p, q, e, m } = RSA_KLEIN;
+    const n = p * q, phi = (p - 1) * (q - 1), d = omgekeerde(e, phi);
+    expect((e * d) % phi).toBe(1);
+    const c = machtMod(m, e, n);
+    expect(machtMod(c, d, n)).toBe(m);
+    for (const x of [n, phi, d, c]) expect(RSA_KEUZES).toContain(x);
+    expect(machtMod(2, 1000, 1009)).toBe(Number((2n ** 1000n) % 1009n));
+  });
+  it('heeft een stempel dat verandert als het bericht of de sleutel verandert', () => {
+    const goed = stempel(STEMPEL.sleutel, 'betaal 100 aan Sam');
+    expect(stempel(STEMPEL.sleutel, 'betaal 900 aan Sam')).not.toBe(goed);
+    expect(stempel('andere', 'betaal 100 aan Sam')).not.toBe(goed);
+    expect(stempel(STEMPEL.sleutel, 'betaal 100 aan Sam')).toBe(goed);
+  });
+  it('heeft sleutellengtes en een hybride volgorde die kloppen', () => {
+    for (const r of LENGTE_RONDES) expect(LENGTE_KEUZES).toContain(r.goed);
+    expect([...HYBRIDE_START].sort()).toEqual(HYBRIDE_STAPPEN.map((_, i) => i));
+    expect(HYBRIDE_START.some((v, i) => v !== i)).toBe(true);
+    expect(QUANTUM_RIJEN.some((r) => r.yes) && QUANTUM_RIJEN.some((r) => !r.yes)).toBe(true);
   });
 });

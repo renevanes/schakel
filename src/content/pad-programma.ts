@@ -464,6 +464,9 @@ export const PAD_PROGRAMMA: Record<string, PadProgramma> = {
       ['Uitleggen waarom het kladblok onkraakbaar is en waarom een sleutel echt toeval nodig heeft.', 'Explain why the notepad cannot be cracked and why a key needs real chance.'],
       ['Een mini-DES met de hand heen en terug rekenen, en uitleggen hoe AES een blok husselt en vervangt.', 'Work a mini DES forwards and back by hand, and explain how AES shuffles and replaces a block.'],
       ['Uitleggen waarom je blokken niet los mag versleutelen, en wat CBC, CTR en GCM anders doen.', 'Explain why you must not encrypt blocks separately, and what CBC, CTR and GCM do differently.'],
+      ['Uitleggen wat een goede vingerafdruk is, hoe een website wachtwoorden bewaart en hoe een stempel knoeien verraadt.', 'Explain what a good fingerprint is, how a website stores passwords and how a stamp gives away tampering.'],
+      ['Een klein RSA-sleutelpaar maken en uitleggen waarom een sleutel op een kromme korter kan zijn.', 'Make a small RSA key pair and explain why a key on a curve can be shorter.'],
+      ['Uitleggen waarom versleuteling een sleutelpaar en AES samen gebruikt, en wat een quantumcomputer zou breken.', 'Explain why encryption uses a key pair and AES together, and what a quantum computer would break.'],
     ],
     zo: [
       'Elke les heeft korte uitleg op drie niveaus en een proefje op het scherm: je zoekt een sleutelwoord, schuift een bekend woord langs een Enigma-bericht, laat één geheimtekst twee woorden zeggen, voorspelt een slechte toevalsmaker, rekent een mini-DES terug, ziet het lawine-effect en ontdekt waarom een versleuteld plaatje je kan verraden. Je hebt geen spullen nodig.',
@@ -472,14 +475,16 @@ export const PAD_PROGRAMMA: Record<string, PadProgramma> = {
     voorkennis: ['Niets. Je begint bij het verhaal van wat beveiligen is. Heb je het pad Netwerk en veiligheid gedaan, dan ken je al het slotje en het sleutelpaar.', 'Nothing. You start with the story of what securing means. If you did the path Network and safety, you already know the padlock and the key pair.'],
     verder: ['netwerk', 'ai', 'computer'],
     doel: ['Je begrijpt hoe versleuteling echt werkt, van geheimschrift tot AES, en waarom een goed geheim in de sleutel zit.', 'You understand how encryption really works, from secret writing to AES, and why a good secret lives in the key.'],
-    kort: ['Je begint met drie vragen bij elk bericht en waarom het geheim in de sleutel zit. Daarna volg je geheimschrift van Caesar en de Enigma tot DES en AES, en zie je hoe je blokken veilig aan elkaar rijgt.', 'You start with three questions about every message and why the secret is in the key. Then you follow secret writing from Caesar and the Enigma to DES and AES, and see how to chain blocks together safely.'],
+    kort: ['Je begint met drie vragen bij elk bericht en waarom het geheim in de sleutel zit. Daarna volg je geheimschrift van Caesar en de Enigma tot DES en AES, en zie je hoe je blokken veilig aan elkaar rijgt. Daarna ontdek je vingerafdrukken, stempels en sleutelparen: je maakt zelf een klein RSA-sleutelpaar en ziet waarom krommen kortere sleutels hebben.', 'You start with three questions about every message and why the secret is in the key. Then you follow secret writing from Caesar and the Enigma to DES and AES, and see how to chain blocks together safely. Then you discover fingerprints, stamps and key pairs: you make a small RSA key pair yourself and see why curves have shorter keys.'],
     reis: [
       { titel: ['Je weet welke drie vragen je bij elk bericht stelt', 'You know which three questions to ask about every message'], hoofdstuk: '36', les: 'verhaal-beveiliging-wie-ben-jij' },
       { titel: ['Je legt uit hoe AES een blok versleutelt en hoe je blokken veilig aan elkaar rijgt', 'You explain how AES encrypts a block and how to chain blocks together safely'], hoofdstuk: '35-1', les: 'bev-blokken-aan-elkaar' },
+      { titel: ['Je maakt zelf een klein RSA-sleutelpaar en weet welke sleutels een quantumcomputer zou breken', 'You make a small RSA key pair yourself and know which keys a quantum computer would break'], hoofdstuk: '35-2', les: 'bev-quantumcomputers-en-sleutels' },
     ],
     vragen: {
       '36': ['Wat wil je eigenlijk beschermen als je een bericht beveiligt?', 'What do you actually want to protect when you secure a message?'],
       '35-1': ['Hoe maak je een bericht onleesbaar voor iedereen zonder de sleutel?', 'How do you make a message unreadable for everyone without the key?'],
+      '35-2': ['Hoe kun je iets geheim sturen naar iemand met wie je nooit een sleutel hebt afgesproken?', 'How can you send something secret to someone you never agreed a key with?'],
     },
   },
 };

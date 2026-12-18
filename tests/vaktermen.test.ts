@@ -7,7 +7,7 @@ import { vaktermenEn } from '../src/content/en-vaktermen';
 import { GEWOON, NAMEN } from './gewone-woorden';
 
 /* Alle tekst uit src/content, per taal, gesplitst in niveauteksten (Met vakwoorden en Technisch) en de rest. */
-const mods = import.meta.glob('../src/content/*.ts', { eager: true }) as Record<string, Record<string, unknown>>;
+const mods = import.meta.glob(['../src/content/*.ts', '../src/content/*/*.ts', '!../src/content/vaktermen/*.ts'], { eager: true }) as Record<string, Record<string, unknown>>;
 interface Text { lang: Lang; level: boolean; where: string; s: string }
 const texts: Text[] = [];
 const seen = new WeakSet<object>();

@@ -34,3 +34,7 @@
 .bev-beeld { display: grid; grid-template-columns: repeat(8, 14px); gap: 2px; padding: 4px; border: 2px solid var(--line, #ccd); border-radius: 8px; }
 .bev-beeld i { width: 14px; height: 14px; border-radius: 2px; background: var(--surface-2, #eef); }
 .bev-beeld i.aan { background: #c0392b; }
+/* Verjaardagsparadox: een balk met de kans, en een streep bij de helft. */
+.bev-kans { position: relative; height: 1.4rem; border: 2px solid var(--line, #ccd); border-radius: 8px; overflow: hidden; margin: .5rem 0; }
+.bev-kans i { display: block; height: 100%; background: var(--brand, #5b3cc4); transition: width .2s; }
+.bev-helft { position: absolute; left: 50%; top: 0; bottom: 0; border-left: 2px dashed var(--ink, #222); }

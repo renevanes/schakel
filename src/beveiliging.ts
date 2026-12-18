@@ -3,12 +3,12 @@
  * De teksten en gegevens staan in content/beveiliging/, het rekenwerk in beveiliging-core.ts.
  */
 import type { Words } from './content/pc-lessen';
-import { BEV_CHAPTER, BEV_LESSONS, CRIB, FEISTEL, KLADBLOK, LAWINE_BEGIN, RASTER, SLEUTELWOORD, TOEVAL_RONDES } from './content/beveiliging/pad';
-import { ABC, HART, bitsVerschil, blokken, cbc, cribPast, ecb, feistelHeen, feistelTerug, klein, nibble, rijGoed, schuifRij, slechtToeval, toevalsRij, vigenere, xorTekst } from './beveiliging-core';
+import { BEV_CHAPTER, BEV_LESSONS, BEWAARWIJZEN, CRIB, FEISTEL, HYBRIDE_START, HYBRIDE_STAPPEN, KLADBLOK, KLOK_KEUZES, KLOK_SOMMEN, LAWINE_BEGIN, LENGTE_KEUZES, LENGTE_RONDES, QUANTUM_RIJEN, RASTER, RSA_KEUZES, RSA_KLEIN, SLEUTELWOORD, STEMPEL, TOEVAL_RONDES } from './content/beveiliging/pad';
+import { ABC, HART, bitsVerschil, blokken, cbc, cribPast, ecb, feistelHeen, feistelTerug, klein, machtMod, nibble, omgekeerde, rijGoed, stempel, verjaardagKans, schuifRij, slechtToeval, toevalsRij, vigenere, xorTekst } from './beveiliging-core';
 import { icon } from './icons';
 import { lang, t } from './i18n';
 import { renderKijkLesson, type KijkSet, type Widget } from './pc';
-import { keuzeRondes } from './kijk-widgets';
+import { keuzeRondes, orderWidget, twoWayWidget } from './kijk-widgets';
 import './beveiliging.css';
 
 const w = (x: Words): string => x[lang === 'en' ? 1 : 0];
@@ -18,6 +18,20 @@ const stepper = (i: number, label: string): string => '<span class="stepper"><bu
 
 /** Een raster van 8 × 8 puntjes, uit 16 blokken van vier puntjes (twee per rij). */
 const beeld = (bs: number[]): string => '<div class="bev-beeld" aria-hidden="true">' + bs.map((b) => nibble(b).split('').map((x) => '<i class="' + (x === '1' ? 'aan' : '') + '"></i>').join('')).join('') + '</div>';
+
+const pct = (x: number): string => Math.round(x * 100) + '%';
+const num = (n: number): string => n.toLocaleString(lang === 'en' ? 'en-GB' : 'nl-NL');
+/** RSA met kleine getallen: de vier stappen en hun goede antwoorden. */
+const RSA_N = RSA_KLEIN.p * RSA_KLEIN.q, RSA_PHI = (RSA_KLEIN.p - 1) * (RSA_KLEIN.q - 1), RSA_D = omgekeerde(RSA_KLEIN.e, RSA_PHI), RSA_C = machtMod(RSA_KLEIN.m, RSA_KLEIN.e, RSA_N);
+const RSA_VRAGEN = [
+  () => t('Stap 1: hoeveel is ') + RSA_KLEIN.p + ' × ' + RSA_KLEIN.q + '?',
+  () => t('Stap 2: hoeveel is ') + '(' + RSA_KLEIN.p + ' − 1) × (' + RSA_KLEIN.q + ' − 1)?',
+  () => t('Stap 3: welk getal d geeft ') + RSA_KLEIN.e + ' × d ' + t('een rest 1 na delen door ') + RSA_PHI + '?',
+  () => t('Stap 4: versleutel ') + RSA_KLEIN.m + ': ' + RSA_KLEIN.m + t(' tot de macht ') + RSA_KLEIN.e + t(' modulo ') + RSA_N + '?',
+];
+const RSA_GOED = [RSA_N, RSA_PHI, RSA_D, RSA_C];
+const klokVraag = (i: number): string => { const k = KLOK_SOMMEN[i]; return (k.soort === '^' ? k.a + t(' tot de macht ') + k.b : k.a + ' ' + k.soort + ' ' + k.b) + t(' modulo ') + k.n + '?'; };
+const klokGoed = (i: number): number => { const k = KLOK_SOMMEN[i]; return k.soort === '^' ? machtMod(k.a, k.b, k.n) : k.soort === '+' ? (k.a + k.b) % k.n : (k.a * k.b) % k.n; };
 
 /** De drie rijen van de slechte toevalsmaker: je ziet er drie en raadt de vierde. */
 const TOEVAL = TOEVAL_RONDES.map((s) => toevalsRij(s, 4));
@@ -225,6 +239,63 @@ const WIDGETS: Record<string, Widget> = {
       };
     },
   },
+  verjaardag: {
+    html: () => '<div class="row"><span>' + t('Mensen in de kamer') + '</span><span class="stepper"><button type="button" data-dn aria-label="' + t('Minder') + '">' + icon('minus') + '</button><b data-k></b><button type="button" data-up aria-label="' + t('Meer') + '">' + icon('plus') + '</button></span></div>' +
+      '<div class="bev-kans" aria-hidden="true"><i data-balk></i><span class="bev-helft"></span></div><p class="pc-big" data-kans aria-live="polite"></p><p data-say role="status"></p>',
+    mount: (root, done) => {
+      let k = 10;
+      const draw = () => {
+        const kans = verjaardagKans(k);
+        root.querySelector('[data-k]')!.textContent = String(k);
+        root.querySelector<HTMLElement>('[data-balk]')!.style.width = pct(kans);
+        root.querySelector('[data-kans]')!.textContent = t('Kans op twee dezelfde verjaardagen: ') + pct(kans);
+        const say = root.querySelector('[data-say]')!;
+        if (k === 23) { say.textContent = t('Goed: bij 23 mensen is de kans net groter dan de helft. Er zijn dan al 253 paren.'); done(); }
+        else say.textContent = kans > 0.5 ? t('Meer dan de helft. Kan het met minder mensen?') : t('Nog minder dan de helft.');
+      };
+      root.onclick = (e) => {
+        const b = (e.target as HTMLElement).closest<HTMLElement>('button');
+        if (!b) return;
+        k = Math.max(2, Math.min(60, k + ('up' in b.dataset ? 1 : -1)));
+        draw(); b.focus();
+      };
+      draw();
+    },
+  },
+  zout: twoWayWidget(BEWAARWIJZEN, ['check', () => t('Veilig genoeg')], ['x', () => t('Niet veilig')], () => t('Alles goed. Alleen een trage rekenregel met een eigen zout per gebruiker houdt een gestolen lijst lang genoeg dicht.')),
+  stempel: {
+    html: () => '<p class="pc-big" data-bericht></p><div class="row"><span>' + t('Bedrag') + '</span><span class="stepper"><button type="button" data-dn aria-label="' + t('Minder') + '">' + icon('minus') + '</button><b data-bedrag></b><button type="button" data-up aria-label="' + t('Meer') + '">' + icon('plus') + '</button></span></div>' +
+      '<p>' + t('Stempel bij het bericht: ') + '<b class="bev-mono" data-mee></b></p><p>' + t('Stempel dat de bank uitrekent: ') + '<b class="bev-mono" data-bank></b></p><p class="pc-big" data-oordeel aria-live="polite"></p>',
+    mount: (root, done) => {
+      let bedrag = STEMPEL.bedrag, gezien = false;
+      const tekst = (x: number) => t('Betaal ') + x + t(' euro aan ') + STEMPEL.aan;
+      const mee = stempel(STEMPEL.sleutel, tekst(STEMPEL.bedrag));
+      const draw = () => {
+        const bank = stempel(STEMPEL.sleutel, tekst(bedrag)), ok = bank === mee;
+        root.querySelector('[data-bericht]')!.textContent = tekst(bedrag);
+        root.querySelector('[data-bedrag]')!.textContent = String(bedrag);
+        root.querySelector('[data-mee]')!.textContent = mee;
+        root.querySelector('[data-bank]')!.textContent = bank;
+        root.querySelector('[data-oordeel]')!.textContent = ok ? t('Klopt: de bank voert de betaling uit.') : t('Klopt niet: iemand heeft aan het bericht gezeten. De bank weigert.');
+        if (!ok) gezien = true;
+        if (ok && gezien) done();
+      };
+      root.onclick = (e) => {
+        const b = (e.target as HTMLElement).closest<HTMLElement>('button');
+        if (!b) return;
+        bedrag = Math.max(100, Math.min(900, bedrag + ('up' in b.dataset ? 100 : -100)));
+        draw(); b.focus();
+      };
+      draw();
+    },
+  },
+  klok: keuzeRondes(KLOK_SOMMEN.length, klokVraag, klokGoed, KLOK_KEUZES, (v) => String(v), t('Reken de gewone uitkomst uit en houd alleen de rest over na delen.'), (i) => t('Goed: de rest is ') + klokGoed(i) + '.', t('Klaar: zo rekent ook RSA, alleen met getallen van honderden cijfers.')),
+  rsa: keuzeRondes(RSA_VRAGEN.length, (i) => RSA_VRAGEN[i](), (i) => RSA_GOED[i], RSA_KEUZES, (v) => String(v), t('Reken het na. Tip bij stap 3: probeer d en kijk of de rest 1 is.'), (i) => t('Goed: ') + RSA_GOED[i] + '.',
+    t('Klaar: de openbare sleutel is (55, 3), de geheime (55, 27). Het getal 7 wordt 13, en alleen met 27 komt er weer 7 uit.')),
+  sleutellengte: keuzeRondes(LENGTE_RONDES.length, (i) => (LENGTE_RONDES[i].soort === 'rsa' ? t('Hoeveel bits heeft RSA nodig voor ') : t('Hoeveel bits heeft een kromme nodig voor ')) + LENGTE_RONDES[i].bits + t(' bits veiligheid?'),
+    (i) => LENGTE_RONDES[i].goed, LENGTE_KEUZES, (v) => num(v), t('Op een kromme is de sleutel twee keer de veiligheid; bij RSA veel meer.'), () => t('Goed.'), t('Klaar: hoe sterker je wilt, hoe groter het verschil tussen RSA en een kromme.')),
+  hybride: orderWidget(HYBRIDE_STAPPEN, HYBRIDE_START, () => t('Goed: alleen de kleine AES-sleutel gaat door het trage sleutelpaar, het bericht zelf gaat snel met AES.')),
+  quantum: twoWayWidget(QUANTUM_RIJEN, ['x', () => t('Gebroken')], ['check', () => t('Blijft veilig')], () => t('Alles goed. Shor breekt de sleutelparen van nu; AES, vingerafdrukken en ML-KEM blijven staan.')),
 };
 
 const BEV_SET: KijkSet = {

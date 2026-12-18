@@ -57,4 +57,44 @@ export const BEV_KERNPUNTEN: Record<string, Point[]> = {
     ['CBC koppelt elk blok aan het vorige, en een teller maakt een rij toeval die over het bericht gaat.', 'CBC links each block to the one before, and a counter makes a row of chance that goes over the message.'],
     ['Een controlegetal erbij zorgt dat je merkt als iemand bits van de geheimtekst heeft veranderd.', 'An extra check number makes sure you notice when someone has changed bits of the secret text.'],
   ],
+  'bev-een-goede-vingerafdruk': [
+    ['Uit een goede vingerafdruk kun je het bestand niet terugrekenen, en je vindt er geen tweede bestand bij.', 'From a good fingerprint you cannot work back the file, and you cannot find a second file for it.'],
+    ['Door de verjaardagsparadox vind je twee gelijke vingerafdrukken veel sneller dan je denkt.', 'Because of the birthday paradox you find two equal fingerprints much sooner than you think.'],
+    ['MD5 en SHA-1 zijn gebroken; gebruik SHA-256 of SHA-3.', 'MD5 and SHA-1 are broken; use SHA-256 or SHA-3.'],
+  ],
+  'bev-wachtwoorden-bewaren': [
+    ['Een website bewaart alleen de vingerafdruk van je wachtwoord, niet het wachtwoord zelf.', 'A website stores only the fingerprint of your password, not the password itself.'],
+    ['Een eigen zout per gebruiker zorgt dat gelijke wachtwoorden er verschillend uitzien.', 'Its own salt per user makes equal passwords look different.'],
+    ['Een trage rekenregel zoals Argon2 maakt raden duur voor een aanvaller.', 'A slow method such as Argon2 makes guessing expensive for an attacker.'],
+  ],
+  'bev-een-stempel-met-een-sleutel': [
+    ['Een vingerafdruk alleen beschermt niet tegen knoeien, want een knoeier rekent er gewoon een nieuwe bij.', 'A fingerprint alone does not protect against tampering, because a tamperer just works out a new one.'],
+    ['Een stempel (HMAC) is een vingerafdruk van sleutel en bericht samen.', 'A stamp (HMAC) is a fingerprint of key and message together.'],
+    ['Wie geheim én onveranderd wil, versleutelt eerst en stempelt daarna.', 'Whoever wants secret and unchanged encrypts first and stamps afterwards.'],
+  ],
+  'bev-rekenen-op-een-klok': [
+    ['Bij rekenen modulo een getal houd je alleen de rest over na delen.', 'When calculating modulo a number you keep only the remainder after dividing.'],
+    ['Machten modulo een getal zijn snel uit te rekenen, terugrekenen welke macht het was niet.', 'Powers modulo a number are quick to work out, working back which power it was is not.'],
+    ['Vermenigvuldigen is makkelijk, een groot getal in priemgetallen splitsen niet.', 'Multiplying is easy, splitting a big number into primes is not.'],
+  ],
+  'bev-rsa-een-sleutelpaar-maken': [
+    ['RSA vermenigvuldigt twee geheime priemgetallen; het product is openbaar.', 'RSA multiplies two secret primes; the product is public.'],
+    ['Met de openbare macht versleutel je, met de geheime macht reken je het terug.', 'With the public power you encrypt, with the secret power you work it back.'],
+    ['Andersom gebruikt, met de geheime sleutel, zet RSA een handtekening.', 'Used the other way round, with the secret key, RSA makes a signature.'],
+  ],
+  'bev-rekenen-op-een-kromme': [
+    ['Op een elliptische kromme tel je punten op met een lijn en een spiegeling.', 'On an elliptic curve you add points with a line and a mirror.'],
+    ['Omdat er geen sluiproute bestaat, kan een sleutel op een kromme veel korter zijn dan bij RSA.', 'Because there is no shortcut, a key on a curve can be much shorter than with RSA.'],
+    ['Iedereen gebruikt een paar bekende krommen, zoals Curve25519.', 'Everyone uses a few well-known curves, such as Curve25519.'],
+  ],
+  'bev-samen-sterk': [
+    ['Een sleutelpaar is traag, AES is snel maar heeft een gedeelde sleutel nodig.', 'A key pair is slow, AES is fast but needs a shared key.'],
+    ['Daarom spreek je met een sleutelpaar een AES-sleutel af en versleutel je de rest met AES.', 'So you agree an AES key with a key pair and encrypt the rest with AES.'],
+    ['Zo werken het slotje in je browser en berichtenapps die van begin tot eind versleutelen.', 'That is how the padlock in your browser and end-to-end encrypted messaging apps work.'],
+  ],
+  'bev-quantumcomputers-en-sleutels': [
+    ['Een grote quantumcomputer zou RSA en krommen breken met het algoritme van Shor.', 'A big quantum computer would break RSA and curves with Shor’s algorithm.'],
+    ['AES en vingerafdrukken blijven staan; een langere sleutel is genoeg.', 'AES and fingerprints stay standing; a longer key is enough.'],
+    ['Nieuwe sleutelparen zoals ML-KEM worden nu al samen met de oude gebruikt.', 'New key pairs such as ML-KEM are already used now together with the old ones.'],
+  ],
 };

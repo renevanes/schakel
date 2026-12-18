@@ -1,9 +1,11 @@
 /** The English texts for the technical terms in vaktermen.ts: [title, plain word or null, short, in detail]. */
 import type { VaktermText } from './vaktermen';
 import { GEHEIMSCHRIFT_VAKTERMEN_EN } from './vaktermen/geheimschrift';
+import { SLEUTEL_VAKTERMEN_EN } from './vaktermen/sleutels';
 
 export const vaktermenEn: Record<string, VaktermText> = {
   ...GEHEIMSCHRIFT_VAKTERMEN_EN,
+  ...SLEUTEL_VAKTERMEN_EN,
   /* ---------- Units ---------- */
   ampere: ['Ampere (A, mA)', 'unit of current', 'How much current flows. A milliamp (mA) is a thousandth of an ampere.', 'An LED shines well on 5 to 15 mA, a 74HC output delivers about 20 mA, a phone charger 2 A. A microamp (µA) is a millionth of an ampere.'],
   ohm: ['Ohm (Ω, kΩ)', 'unit of braking', 'How hard a brake (resistor) brakes. The symbol is Ω.', 'A kilohm (kΩ) is 1000 ohms, a megohm (MΩ) a million. Ohm’s law: current = voltage ÷ resistance. So 5 V across 1 kΩ gives 5 mA.'],
