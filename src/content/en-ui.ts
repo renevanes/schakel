@@ -4,6 +4,7 @@ import { UI_RUIMTEVAART } from './en-ui-ruimtevaart';
 import { UI_DRAADLOOS } from './en-ui-draadloos';
 import { UI_ENERGIE_VAK } from './en-ui-energie-vak';
 import { UI_WEB } from './en-ui-web';
+import { UI_VERDIEPING } from './en-ui-verdieping';
 import { UI_AI_SCHAAL } from './en-ui-ai-schaal';
 import { UI_AI_DIEP } from './en-ui-ai-diep';
 export const ui: Record<string, string> = {
@@ -12,6 +13,7 @@ export const ui: Record<string, string> = {
   ...UI_DRAADLOOS,
   ...UI_ENERGIE_VAK,
   ...UI_WEB,
+  ...UI_VERDIEPING,
   ...UI_AI_SCHAAL,
   ...UI_AI_DIEP,
   "Uitdagingen en je eigen programma delen met een link of QR-code": "Challenges and sharing your own program with a link or QR code",

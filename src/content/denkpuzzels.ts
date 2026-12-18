@@ -365,6 +365,13 @@ export const DENKPUZZELS: Record<string, Denkpuzzel> = {
     hints: [['Tel eerst alles op.', 'First add everything up.'], ['De helft extra is keer 1,5.', 'Half extra is times 1.5.']],
     uitwerking: ['125 + 200 + 75 = 400 watt, en de helft extra is 400 × 1,5 = 600 watt. Een voeding werkt het zuinigst als hij niet op zijn grens draait, en een grafische kaart vraagt soms heel even veel meer.', '125 + 200 + 75 = 400 watts, and half extra is 400 × 1.5 = 600 watts. A power supply works most efficiently when it does not run at its limit, and a graphics card sometimes briefly asks for much more.'],
   },
+  'samenstellen/11-4': {
+    titel: ['De voeding van Daan', 'Daan’s power supply'],
+    vraag: ['Daan zet een processor van 125 watt, een videokaart van 285 watt en voor de rest 50 watt in zijn pc. Hij telt alles op en neemt er de helft bij. Hoeveel watt komt eruit?', 'Daan puts a 125-watt processor, a 285-watt graphics card and 50 watts for the rest in his PC. He adds it all up and adds half. How many watts come out?'],
+    antwoord: 690, eenheid: ['watt', 'watts'],
+    hints: [['Tel eerst de drie getallen op.', 'First add up the three numbers.'], ['125 + 285 + 50 = 460. De helft daarvan is 230.', '125 + 285 + 50 = 460. Half of that is 230.']],
+    uitwerking: ['125 + 285 + 50 = 460 watt. De helft erbij is 460 + 230 = 690 watt. De eerstvolgende gangbare maat is 750 watt; die kiest Daan.', '125 + 285 + 50 = 460 watts. Adding half gives 460 + 230 = 690 watts. The next common size is 750 watts; that is what Daan chooses.'],
+  },
   'samenstellen/11-3': {
     titel: ['Een moe geworden accu', 'A tired battery'],
     vraag: ['Een nieuwe laptopaccu bewaart 60 wattuur. Na drie jaar houdt hij nog 80 procent vast. Je laptop gebruikt gemiddeld 12 watt. Hoeveel uur doet hij het nu op een volle accu?', 'A new laptop battery stores 60 watt hours. After three years it still holds 80 percent. Your laptop uses 12 watts on average. How many hours does it run on a full battery now?'],

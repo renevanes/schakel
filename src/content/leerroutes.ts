@@ -380,7 +380,7 @@ export const LEER_ROUTES: LeerRoute[] = [
         id: 'server', title: ['De server', 'The server'], sub: ['Een computer zonder scherm in een rek', 'A computer without a screen in a rack'],
         vraag: ['Wat zit er in een server, en hoe start hij op?', 'What is inside a server, and how does it start up?'],
         eind: ['Je herkent processor, geheugen en opslag, en weet waarom een server geen scherm heeft.', 'You recognise processor, memory and storage, and know why a server has no screen.'],
-        lessen: [['verhaal-samenstellen-wat-zit-erin', 'kort'], ['pc-processor', 'volledig'], ['pc-werkgeheugen', 'volledig'], ['pc-opslag', 'volledig'], ['pc-moederbord', 'volledig'], ['pc-opstarten', 'volledig'], ['ai-het-besturingssysteem', 'volledig'], ['net-wat-er-in-een-datacenter-staat', 'kort']],
+        lessen: [['verhaal-samenstellen-wat-zit-erin', 'kort'], ['pc-processor', 'volledig'], ['pcb-processors-vergelijken', 'kort'], ['pc-werkgeheugen', 'volledig'], ['pc-opslag', 'volledig'], ['pc-moederbord', 'volledig'], ['pc-opstarten', 'volledig'], ['ai-het-besturingssysteem', 'volledig'], ['net-wat-er-in-een-datacenter-staat', 'kort']],
       },
       {
         id: 'verbonden', title: ['Verbonden', 'Connected'], sub: ['Pakketjes, glasvezel en kopieën dichtbij', 'Packets, fibre and copies close by'],

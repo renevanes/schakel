@@ -5,12 +5,14 @@
  */
 import type { PcLesson, Words } from './pc-lessen';
 import { multi } from './kijk-vragen';
+import { KIEZEN_LESSONS } from './kiezen-lessen';
 
 export const PCB_CHAPTER_ID = 11;
 export const PCB_CHAPTER = { key: String(PCB_CHAPTER_ID), title: ['Pc samenstellen', 'Building a PC'] as Words, sub: ['Zelf een echte pc in elkaar zetten, stap voor stap', 'Put a real PC together yourself, step by step'] as Words, icon: 'tools' };
-/** Drie delen, elk met één mijlpaal (blauwdruk, 14 dec 2026): in elkaar zetten, aanzetten en installeren, en langer mee. */
+/** Delen, elk met één mijlpaal (blauwdruk, 14 dec 2026): in elkaar zetten, aanzetten en installeren, en langer mee. */
 export const PCB_PARTS: { title: Words; sub: Words; first: string; nr?: number }[] = [
   { title: ['In elkaar zetten en aanzetten', 'Putting it together and switching on'], sub: ['Veilig werken, processor, geheugen, SSD, alles in de kast, de eerste keer aan en het besturingssysteem erop', 'Working safely, processor, memory, SSD, everything into the case, the first start and installing the operating system'], first: 'pcb-veilig-beginnen', nr: 1 },
+  { title: ['Kiezen en vergelijken', 'Choosing and comparing'], sub: ['Wat je ermee doet, processors vergelijken, geheugen en opslag uitrekenen, de voeding en een lijst met specificaties lezen', 'What you do with it, comparing processors, working out memory and storage, the power supply and reading a specification list'], first: 'pcb-waarvoor-gebruik-je-hem', nr: 4 },
   { title: ['Langer mee', 'Lasting longer'], sub: ['Sneller maken, schoonmaken, een nieuwe accu en wat er daarna met een apparaat gebeurt', 'Making it faster, cleaning, a new battery and what happens to a device after that'], first: 'pcb-een-oude-laptop-sneller', nr: 3 },
 ];
 
@@ -240,6 +242,7 @@ export const PCB_LESSONS: PcLesson[] = [
       { q: ['Hoe start je van de USB-stick?', 'How do you start from the USB stick?'], opts: [['Kies hem in het opstartmenu, vaak met F11 of F12', 'Choose it in the boot menu, often with F11 or F12'], ['Draai de stick om', 'Turn the stick over'], ['Dat kan niet', 'You cannot'], ["Kies de lege SSD als eerste opstartschijf","Choose the empty SSD as the first boot drive"]], a: 0, why: ['In het opstartmenu kies je waarvan de pc deze keer start.', 'In the boot menu you choose what the PC starts from this time.'] },
     ],
   },
+  ...KIEZEN_LESSONS,
   {
     slug: 'pcb-een-oude-laptop-sneller',
     title: ['Een oude laptop sneller', 'A faster old laptop'],
