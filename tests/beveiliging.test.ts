@@ -149,3 +149,33 @@ describe('Beveiliging, deel Inloggen en toegang', () => {
     expect(new Date(JWT_INHOUD.exp * 1000).toISOString()).toBe('2026-12-18T09:15:00.000Z');
   });
 });
+
+import { DOT1X_KEUZES, DOT1X_RONDES, OPSTART_START, OPSTART_STAPPEN, PIN_KEUZES, PIN_RONDES, SCHIJF_RIJEN, TPM_KEUZES, TPM_RONDES, VPN_RIJEN, WIFI_START, WIFI_TIJD, WIREGUARD_RIJEN } from '../src/content/beveiliging/pad';
+
+describe('Beveiliging, deel Schijven, wifi en tunnels', () => {
+  it('husselt de volgordeproefjes echt', () => {
+    for (const [stappen, start] of [[OPSTART_STAPPEN, OPSTART_START], [WIFI_TIJD, WIFI_START]] as const) {
+      expect([...start].sort()).toEqual(stappen.map((_, i) => i));
+      expect(start.some((v, i) => v !== i)).toBe(true);
+    }
+  });
+  it('zet de wifi-tijdlijn op jaartal', () => {
+    const jaren = WIFI_TIJD.map((x) => Number(x[0].slice(0, 4)));
+    expect([...jaren].sort()).toEqual(jaren);
+    expect(WIFI_TIJD.every((x) => x[0].slice(0, 4) === x[1].slice(0, 4))).toBe(true);
+  });
+  it('heeft bij elk keuzeproefje goede en foute rijen', () => {
+    for (const rijen of [SCHIJF_RIJEN, VPN_RIJEN, WIREGUARD_RIJEN]) expect(rijen.some((r) => r.yes) && rijen.some((r) => !r.yes)).toBe(true);
+    expect(new Set(DOT1X_RONDES.map((r) => r.goed)).size).toBe(DOT1X_KEUZES.length);
+  });
+  it('rekent de speelgoed-TPM uit zoals de les zegt', () => {
+    const ext = (oud: number, m: number) => (oud * 31 + m) % 97;
+    expect(TPM_RONDES.map((r) => ext(r.oud, r.meting))).toEqual([12, 24, 25, 70]);
+    expect(TPM_RONDES[1].oud).toBe(ext(0, 12));
+    for (const r of TPM_RONDES) expect(TPM_KEUZES).toContain(ext(r.oud, r.meting));
+  });
+  it('rekent de pincodes goed uit', () => {
+    expect(PIN_RONDES.map((r) => r.goed)).toEqual([10 ** 4, 10 ** 6, 10 ** 4 / 10, 10 ** 6 / 10]);
+    for (const r of PIN_RONDES) expect(PIN_KEUZES).toContain(r.goed);
+  });
+});

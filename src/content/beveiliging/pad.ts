@@ -11,6 +11,7 @@ import { SLEUTEL_LESSEN } from './sleutels';
 import { CERTIFICAAT_LESSEN } from './certificaten';
 import { TOEGANG_LESSEN } from './toegang';
 import { INLOG_LESSEN } from './inloggen';
+import { TUNNEL_LESSEN } from './opslag-en-tunnels';
 
 export const BEV_CHAPTER_ID = 35;
 export const BEV_CHAPTER = {
@@ -26,6 +27,7 @@ export const BEV_PARTS: { title: Words; sub: Words; first: string }[] = [
   { title: ['Vingerafdrukken en sleutelparen', 'Fingerprints and key pairs'], sub: ['Hashes, wachtwoorden bewaren, stempels met een sleutel, RSA, krommen, twee soorten sleutels samen en quantumcomputers', 'Hashes, storing passwords, stamps with a key, RSA, curves, two kinds of keys together and quantum computers'], first: 'bev-een-goede-vingerafdruk' },
   { title: ['Certificaten en het slotje', 'Certificates and the padlock'], sub: ['De man in het midden, certificaten van binnen, de keten van vertrouwen, intrekken, openbare logboeken, SSL en TLS en de handdruk', 'The man in the middle, certificates from the inside, the chain of trust, revoking, public logs, SSL and TLS and the handshake'], first: 'bev-de-man-in-het-midden' },
   { title: ['Inloggen en toegang', 'Logging in and access'], sub: ['Wie je bent en wat je mag, sessies, codes, rollen, het adresboek, Kerberos, één keer inloggen, SAML, OAuth, OpenID Connect en webtokens', 'Who you are and what you may do, sessions, codes, roles, the address book, Kerberos, single sign-on, SAML, OAuth, OpenID Connect and web tokens'], first: 'bev-wie-ben-je-wat-mag-je' },
+  { title: ['Schijven, wifi en tunnels', 'Disks, wifi and tunnels'], sub: ['Versleutelde schijven, de TPM, veilig opstarten, je telefoon op slot, wifi van WEP tot WPA3, wifi op het werk, VPN en WireGuard', 'Encrypted disks, the TPM, secure boot, your phone locked, wifi from WEP to WPA3, wifi at work, VPN and WireGuard'], first: 'bev-een-versleutelde-schijf' },
 ];
 
 /* ---------- De gegevens van de proefjes ---------- */
@@ -320,4 +322,71 @@ export const VERTREK_RIJEN: { what: Words; yes: boolean }[] = [
   { what: ['De groep Verkoop', 'The Sales group'], yes: false },
 ];
 
-export const BEV_LESSONS: PcLesson[] = [...GEHEIMSCHRIFT_LESSEN, ...SLEUTEL_LESSEN, ...CERTIFICAAT_LESSEN, ...TOEGANG_LESSEN, ...INLOG_LESSEN];
+export const BEV_LESSONS: PcLesson[] = [...GEHEIMSCHRIFT_LESSEN, ...SLEUTEL_LESSEN, ...CERTIFICAAT_LESSEN, ...TOEGANG_LESSEN, ...INLOG_LESSEN, ...TUNNEL_LESSEN];
+
+/* Deel 5: Schijven, wifi en tunnels. */
+export const SCHIJF_RIJEN: { what: Words; yes: boolean }[] = [
+  { what: ['Geen versleuteling, laptop staat uit', 'No encryption, laptop is off'], yes: true },
+  { what: ['Versleuteld, laptop staat uit', 'Encrypted, laptop is off'], yes: false },
+  { what: ['Versleuteld, laptop staat aan en is niet vergrendeld', 'Encrypted, laptop is on and not locked'], yes: true },
+  { what: ['Versleuteld, herstelsleutel op een briefje in de tas', 'Encrypted, recovery key on a note in the bag'], yes: true },
+  { what: ['Versleuteld, herstelsleutel alleen in je online account', 'Encrypted, recovery key only in your online account'], yes: false },
+  { what: ['Geen versleuteling, wel een heel sterk inlogwachtwoord', 'No encryption, but a very strong login password'], yes: true },
+];
+/** Speelgoed-TPM: nieuw = (oud × 31 + meting) modulo 97. */
+export const TPM_RONDES: { oud: number; meting: number; wie: Words }[] = [
+  { oud: 0, meting: 12, wie: ['de firmware', 'the firmware'] },
+  { oud: 12, meting: 40, wie: ['de opstartlader', 'the boot loader'] },
+  { oud: 12, meting: 41, wie: ['een vreemde opstartlader', 'a strange boot loader'] },
+  { oud: 24, meting: 5, wie: ['de kern van het besturingssysteem', 'the operating system kernel'] },
+];
+export const TPM_KEUZES = [12, 24, 25, 40, 52, 70];
+export const OPSTART_STAPPEN: Words[] = [
+  ['Je drukt op de aan-knop en de boot ROM in de processor start', 'You press the power button and the boot ROM in the processor starts'],
+  ['De boot ROM controleert de handtekening van de firmware', 'The boot ROM checks the signature of the firmware'],
+  ['De firmware controleert de handtekening van de opstartlader', 'The firmware checks the signature of the boot loader'],
+  ['De opstartlader vraagt de TPM om de schijfsleutel', 'The boot loader asks the TPM for the disk key'],
+  ['De opstartlader controleert de kern en start hem', 'The boot loader checks the kernel and starts it'],
+  ['De kern toont het inlogscherm', 'The kernel shows the login screen'],
+];
+export const OPSTART_START = [3, 0, 5, 2, 4, 1];
+export const PIN_RONDES: { vraag: Words; goed: number }[] = [
+  { vraag: ['Hoeveel codes heeft een pincode van 4 cijfers?', 'How many codes does a 4-digit PIN have?'], goed: 10000 },
+  { vraag: ['Hoeveel codes heeft een pincode van 6 cijfers?', 'How many codes does a 6-digit PIN have?'], goed: 1000000 },
+  { vraag: ['4 cijfers, 10 pogingen: de kans is 1 op hoeveel?', '4 digits, 10 tries: the chance is 1 in how many?'], goed: 1000 },
+  { vraag: ['6 cijfers, 10 pogingen: de kans is 1 op hoeveel?', '6 digits, 10 tries: the chance is 1 in how many?'], goed: 100000 },
+];
+export const PIN_KEUZES = [1000, 10000, 100000, 1000000];
+export const WIFI_TIJD: Words[] = [
+  ['1999: WEP, met een startwaarde van maar 24 bits', '1999: WEP, with a starting value of only 24 bits'],
+  ['2003: WPA met TKIP, een lap op WEP', '2003: WPA with TKIP, a patch on WEP'],
+  ['2004: WPA2 met AES', '2004: WPA2 with AES'],
+  ['2017: KRACK laat WPA2 een sleutel opnieuw gebruiken', '2017: KRACK makes WPA2 reuse a key'],
+  ['2018: WPA3, raden kan alleen nog live', '2018: WPA3, guessing only works live'],
+  ['2024: Wi-Fi 7 eist WPA3', '2024: Wi-Fi 7 requires WPA3'],
+];
+export const WIFI_START = [4, 1, 5, 0, 3, 2];
+export const DOT1X_KEUZES: Words[] = [['Je laptop', 'Your laptop'], ['Het toegangspunt', 'The access point'], ['De server', 'The server']];
+export const DOT1X_RONDES: { vraag: Words; goed: number }[] = [
+  { vraag: ['Wie laat een certificaat of gebruikersnaam zien?', 'Who shows a certificate or user name?'], goed: 0 },
+  { vraag: ['Wie laat tot het ja niets door behalve het aanmelden?', 'Who lets nothing through but the sign-in until the yes?'], goed: 1 },
+  { vraag: ['Wie kijkt in het adresboek of je bestaat?', 'Who looks in the address book to see if you exist?'], goed: 2 },
+  { vraag: ['Wie zegt ja of nee?', 'Who says yes or no?'], goed: 2 },
+  { vraag: ['Wie controleert het certificaat van de server, tegen nepnetwerken?', 'Who checks the server certificate, against fake networks?'], goed: 0 },
+];
+export const VPN_RIJEN: { what: Words; yes: boolean }[] = [
+  { what: ['Op open wifi in een café wil je niet dat anderen meekijken', 'On open wifi in a café you do not want others to watch'], yes: true },
+  { what: ['Je wilt thuis bij de gedeelde map op kantoor', 'At home you want to reach the shared folder at the office'], yes: true },
+  { what: ['Je klikt op een nepbericht en tikt je wachtwoord in', 'You click a fake message and type your password'], yes: false },
+  { what: ['Je provider hoeft niet te zien welke sites je bezoekt', 'Your provider need not see which sites you visit'], yes: true },
+  { what: ['Je downloadt een programma met een virus erin', 'You download a program with a virus in it'], yes: false },
+  { what: ['Een webwinkel waar je inlogt, mag niet weten wie je bent', 'A web shop where you log in must not know who you are'], yes: false },
+];
+export const WIREGUARD_RIJEN: { what: Words; yes: boolean }[] = [
+  { what: ['Sleutel van A, afzender 10.0.0.2', 'Key of A, sender 10.0.0.2'], yes: true },
+  { what: ['Sleutel van A, afzender 10.0.0.3', 'Key of A, sender 10.0.0.3'], yes: false },
+  { what: ['Sleutel van B, afzender 10.0.0.3', 'Key of B, sender 10.0.0.3'], yes: true },
+  { what: ['Onbekende sleutel, afzender 10.0.0.2', 'Unknown key, sender 10.0.0.2'], yes: false },
+  { what: ['Sleutel van B, afzender 10.0.0.2', 'Key of B, sender 10.0.0.2'], yes: false },
+  { what: ['Geen geldige sleutel, alleen een klop', 'No valid key, just a knock'], yes: false },
+];

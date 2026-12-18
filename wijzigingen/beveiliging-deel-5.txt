@@ -1,0 +1,2 @@
+Nieuw in het pad Beveiliging: deel 5 Schijven, wifi en tunnels, met acht lessen over een versleutelde schijf, de TPM, veilig opstarten, je telefoon op slot, wifi van WEP tot WPA3, wifi op het werk, VPN en WireGuard.
+De route Beveiliging heeft er vier lessen bij: wifi van WEP tot WPA3, een VPN, veilig opstarten en een versleutelde schijf.
