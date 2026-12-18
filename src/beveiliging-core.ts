@@ -108,3 +108,11 @@ function fnv(tekst: string): number {
   return h;
 }
 export const stempel = (sleutel: string, bericht: string): string => fnv(sleutel + 'buiten' + fnv(sleutel + 'binnen' + bericht).toString(16)).toString(16).toUpperCase().padStart(8, '0');
+
+/** Codes die steeds veranderen (speelgoedversie van TOTP): de tijdstap en de mini-code. Een echte app gebruikt HMAC. */
+export const tijdstap = (seconden: number): number => Math.floor(seconden / 30);
+export const miniCode = (geheim: number, seconden: number): number => (geheim * tijdstap(seconden) + 3) % 9;
+
+/** Base64url van een tekst (alleen ASCII), zoals in een webtoken (JWT). */
+export const base64url = (tekst: string): string => btoa(tekst).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+export const vanBase64url = (stuk: string): string => atob(stuk.replace(/-/g, '+').replace(/_/g, '/') + '==='.slice((stuk.length + 3) % 4));

@@ -152,4 +152,69 @@ export const BEV_KERNPUNTEN: Record<string, Point[]> = {
     ['Voor namen en adressen die alleen thuis bestaan geeft een openbare uitgever geen certificaat.', 'A public issuer gives no certificate for names and addresses that only exist at home.'],
     ['Met een eigen uitgever op je eigen apparaten verdwijnt de waarschuwing, alleen bij jou.', 'With your own issuer on your own devices the warning disappears, only for you.'],
   ],
+  'bev-wie-ben-je-wat-mag-je': [
+    ['Inloggen is drie stappen: zeggen wie je bent, het bewijzen, en vaststellen wat je mag.', 'Logging in is three steps: saying who you are, proving it, and deciding what you may do.'],
+    ['Twee factoren zijn twee soorten bewijs: iets wat je weet, hebt of bent.', 'Two factors are two kinds of proof: something you know, have or are.'],
+    ['De server controleert bij elke vraag wat je mag, niet alleen bij het inloggen.', 'The server checks what you may do at every request, not just at login.'],
+  ],
+  'bev-ingelogd-blijven': [
+    ['Na het inloggen stuurt je browser bij elke klik een sessienummer in een cookie mee.', 'After logging in your browser sends a session number in a cookie with every click.'],
+    ['Wie de sessiecookie steelt, is binnen zonder wachtwoord of tweede stap.', 'Whoever steals the session cookie is inside without password or second step.'],
+    ['Een sessie moet verlopen, en uitloggen wist hem op de server.', 'A session must expire, and logging out deletes it on the server.'],
+  ],
+  'bev-codes-die-steeds-veranderen': [
+    ['Een code-app rekent met een gedeeld geheim en de klok elke 30 seconden een nieuwe code uit.', 'A code app computes a new code every 30 seconds from a shared secret and the clock.'],
+    ['Een nepsite kan je code meteen doorgeven aan de echte site.', 'A fake site can pass your code straight on to the real site.'],
+    ['Een passkey is gebonden aan de naam van de site en werkt daarom niet op een nepsite.', 'A passkey is bound to the site’s name and therefore does not work on a fake site.'],
+  ],
+  'bev-rollen-en-rechten': [
+    ['Rechten horen bij rollen, en mensen krijgen rollen.', 'Rights belong to roles, and people get roles.'],
+    ['Geef elke rol zo min mogelijk, zodat een gestolen account weinig kan.', 'Give each role as little as possible, so a stolen account can do little.'],
+    ['Sommige taken vragen twee mensen, zodat niemand alleen geld kan wegsluizen.', 'Some tasks need two people, so nobody can siphon off money alone.'],
+  ],
+  'bev-het-adresboek-van-een-organisatie': [
+    ['Een organisatie houdt mensen, computers en groepen bij in één adresboek (directory).', 'An organisation keeps people, computers and groups in one address book (directory).'],
+    ['Rechten gaan naar groepen; wie je in een groep zet, krijgt die rechten.', 'Rights go to groups; whoever you put in a group gets those rights.'],
+    ['Wie het adresboek beheerst, beheerst de hele organisatie.', 'Whoever controls the address book controls the whole organisation.'],
+  ],
+  'bev-kerberos': [
+    ['Bij Kerberos haal je één dagkaart en ruil je die in voor kaartjes per server.', 'With Kerberos you fetch one day pass and exchange it for tickets per server.'],
+    ['Je wachtwoord gaat niet over het netwerk; het opent alleen het doosje met de dagkaart.', 'Your password does not cross the network; it only opens the box with the day pass.'],
+    ['Met de sleutel van het loket kun je zelf dagkaarten maken: een golden ticket.', 'With the office’s key you can make day passes yourself: a golden ticket.'],
+  ],
+  'bev-een-keer-inloggen-voor-alles': [
+    ['Bij één keer inloggen kent alleen de identiteitsleverancier je wachtwoord.', 'With single sign-on only the identity provider knows your password.'],
+    ['Je browser brengt een ondertekende verklaring van de identiteitsleverancier naar het programma.', 'Your browser carries a signed statement from the identity provider to the program.'],
+    ['Die ene inlog is de sleutel tot alles, dus hij heeft een sterke tweede stap nodig.', 'That one login is the key to everything, so it needs a strong second step.'],
+  ],
+  'bev-saml-stap-voor-stap': [
+    ['Bij SAML stuurt het programma je browser met een verzoek naar de identiteitsleverancier.', 'With SAML the program sends your browser with a request to the identity provider.'],
+    ['De identiteitsleverancier maakt een ondertekende bewering in XML, die je browser terug post.', 'The identity provider makes a signed assertion in XML, which your browser posts back.'],
+    ['Het programma controleert handtekening, ontvanger en tijd, en maakt dan een eigen sessie.', 'The program checks signature, audience and time, and then creates its own session.'],
+  ],
+  'bev-een-saml-bewering-lezen': [
+    ['Een bewering zegt wie hem maakte, over wie, voor welk programma en hoe lang.', 'An assertion says who made it, about whom, for which program and for how long.'],
+    ['Bij signature wrapping leest het programma een ander deel dan de controle ondertekend vond.', 'With signature wrapping the program reads a different part than the check found signed.'],
+    ['Met de ondertekensleutel van de identiteitsleverancier maak je beweringen voor iedereen.', 'With the identity provider’s signing key you make assertions for anyone.'],
+  ],
+  'bev-oauth-toestemming-zonder-wachtwoord': [
+    ['Met OAuth krijgt een app een toegangstoken in plaats van je wachtwoord.', 'With OAuth an app gets an access token instead of your password.'],
+    ['Scopes bepalen wat de app mag, en jij keurt ze goed.', 'Scopes decide what the app may do, and you approve them.'],
+    ['Een toegangstoken is kort geldig; een verversingstoken haalt een nieuw en kun je intrekken.', 'An access token is valid briefly; a refresh token fetches a new one and can be revoked.'],
+  ],
+  'bev-inloggen-met-google-of-apple': [
+    ['OpenID Connect voegt aan OAuth een ID-token toe dat zegt wie er inlogde.', 'OpenID Connect adds an ID token to OAuth that says who logged in.'],
+    ['OAuth is voor toestemming; SAML en OpenID Connect zijn voor inloggen.', 'OAuth is for permission; SAML and OpenID Connect are for logging in.'],
+    ['Een app moet controleren dat het ID-token voor hem bedoeld is.', 'An app must check that the ID token is meant for it.'],
+  ],
+  'bev-een-webtoken-ontleden': [
+    ['Een webtoken bestaat uit kop, inhoud en handtekening, met punten ertussen.', 'A web token consists of header, payload and signature, with dots between them.'],
+    ['Kop en inhoud zijn alleen omgezet, niet versleuteld: iedereen kan ze lezen.', 'Header and payload are only converted, not encrypted: anyone can read them.'],
+    ['De server bepaalt zelf welk algoritme hij eist, en controleert ook ontvanger en tijd.', 'The server decides itself which algorithm it demands, and also checks audience and time.'],
+  ],
+  'bev-komen-wisselen-en-gaan': [
+    ['Wie begint, van baan wisselt of vertrekt, krijgt andere accounts en rechten.', 'Whoever starts, changes jobs or leaves gets different accounts and rights.'],
+    ['Een koppeling zet wijzigingen uit het adresboek door naar alle programma’s.', 'A link passes changes from the address book on to all programs.'],
+    ['Bij zero trust wordt elk verzoek opnieuw nagekeken, ook binnen het netwerk.', 'With zero trust every request is checked again, also inside the network.'],
+  ],
 };
