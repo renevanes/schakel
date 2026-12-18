@@ -10,6 +10,8 @@ import {
   moeActive, moeOk, moeTotal, perplexity, pickKeep, pickOk, pickRenorm, pplBest, ropeScore, wordLoss, type BpeWords, type Pick,
   BANDIT_EPS, BANDIT_P, BANDIT_TURNS, GAMMAS, PG_REWARDS, REWARDS, TREE, bandit, farValue, gammaOk, nearValue, pathValues, pgAdvantages, pgOk,
   rewardOk, treeChoice, treePositions, treeValue, type Reward,
+  CLICK_MS, GUIDE_FREE, GUIDE_TEXT, GUIDE_W, IMG_SIDE, NOISE_T, PATCH_SIZES, TONE_GAP, WINDOWS_MS, alphaBar, clipMatrix, clipOk, freqStep, guideOk, guided, noiseOk,
+  patchCost, patchOk, patchTokens, patchValues, snr, windowOk,
 } from './ai-diep-core';
 import { icon } from './icons';
 import { lang, t } from './i18n';
@@ -387,6 +389,140 @@ export const AI_DIEP_SPEL_WIDGETS: Record<string, Widget> = {
         if (ok) done();
       };
       root.onclick = (e) => { const v = pick(e, 'r'); if (v) { r = v as Reward; show(); } };
+      show();
+    },
+  },
+};
+
+/* ---------- Deel 9: Beeld en geluid maken ---------- */
+
+/** Een lachend gezicht van 8 bij 8 (1 = licht) en vaste ruis, zodat elke stap hetzelfde plaatje geeft. */
+const SMILE = ['00111100', '01000010', '10100101', '10000001', '10100101', '10011001', '01000010', '00111100'].join('').split('').map((c) => (c === '1' ? 1 : -1));
+const SMILE_NOISE = (() => { let x = 7; const out: number[] = []; for (let i = 0; i < 64; i++) { let sum = 0; for (let k = 0; k < 4; k++) { x = (x * 1664525 + 1013904223) >>> 0; sum += x / 4294967296; } out.push((sum - 2) * Math.sqrt(3)); } return out; })();
+function ruisGrid(t: number): string {
+  const a = alphaBar(t);
+  return '<div class="diep-pixels" aria-hidden="true">' + SMILE.map((v, i) => { const p = Math.sqrt(a) * v + Math.sqrt(1 - a) * SMILE_NOISE[i]; const g = Math.round(Math.max(0, Math.min(1, (p + 2) / 4)) * 255); return '<i style="background:rgb(' + g + ',' + g + ',' + g + ')"></i>'; }).join('') + '</div>';
+}
+
+/** De twee gokken en de gestuurde gok als pijlen vanaf één punt. */
+function sturenSvg(w: number): string {
+  const X = (x: number) => 30 + x * 150, Y = (y: number) => 104 - Math.min(y, 9.4) * 10;
+  const g = guided(w);
+  const arr = (v: [number, number], cls: string) => '<path d="M30 104L' + X(v[0]).toFixed(1) + ' ' + Y(v[1]).toFixed(1) + '" class="' + cls + '"/><circle cx="' + X(v[0]).toFixed(1) + '" cy="' + Y(v[1]).toFixed(1) + '" r="4" class="' + cls + ' dot"/>';
+  return '<svg class="diep-sturen" viewBox="0 0 240 112" aria-hidden="true"><path d="M30 104H230M30 104V6" class="axis"/>' + arr(GUIDE_FREE, 'free') + arr(GUIDE_TEXT, 'text') + arr(g, 'guide') +
+    (g[1] > 9.4 ? '<text x="' + (X(g[0]) - 8) + '" y="14" class="lbl">↑</text>' : '') + '</svg>';
+}
+
+/** Het plaatje van 224 met het raster van tegels. */
+function tegelSvg(p: number): string {
+  const n = IMG_SIDE / p, s = 104 / n;
+  let lines = '';
+  for (let i = 1; i < n; i++) lines += 'M' + (8 + i * s).toFixed(2) + ' 8V112M8 ' + (8 + i * s).toFixed(2) + 'H112';
+  return '<svg class="diep-tegels" viewBox="0 0 240 120" aria-hidden="true"><rect x="8" y="8" width="104" height="104" rx="2" class="img"/><circle cx="60" cy="52" r="26" class="sun"/><path d="M8 112L50 76L80 96L112 70V112Z" class="hill"/>' +
+    '<path d="' + lines + '" class="grid"/><rect x="8" y="8" width="' + s.toFixed(2) + '" height="' + s.toFixed(2) + '" class="one"/>' +
+    '<text x="176" y="40" class="big">' + patchTokens(p) + '</text><text x="176" y="56" class="lbl">' + t('tegels') + '</text><text x="176" y="84" class="big">' + num(patchCost(p), 2) + ' ×</text><text x="176" y="100" class="lbl">' + t('rekenwerk') + '</text></svg>';
+}
+
+/** Een schets van het klankplaatje: twee tonen en een tik, scherp of uitgesmeerd. */
+function vensterSvg(ms: number): string {
+  const df = freqStep(ms), apart = df <= TONE_GAP, sharp = ms <= CLICK_MS;
+  const thick = Math.min(36, df / 6), clickW = Math.max(4, ms * 1.4);
+  const tones = apart ? '<rect x="10" y="' + (44 - thick / 2) + '" width="220" height="' + Math.max(3, thick) + '" class="tone"/><rect x="10" y="' + (76 - thick / 2) + '" width="220" height="' + Math.max(3, thick) + '" class="tone"/>'
+    : '<rect x="10" y="' + (60 - thick) + '" width="220" height="' + thick * 2 + '" class="tone blur"/>';
+  return '<svg class="diep-venster" viewBox="0 0 240 120" aria-hidden="true"><rect x="0" y="0" width="240" height="120" rx="6" class="bg"/>' + tones +
+    '<rect x="' + (120 - clickW / 2) + '" y="8" width="' + clickW + '" height="104" class="click' + (sharp ? '' : ' blur') + '"/></svg>';
+}
+
+const CLIP_IMG_NAMES = (): string[] => [t('Hond'), t('Fiets'), t('Zee')];
+const CLIP_TXT_NAMES = (): string[] => [t('een hond in het gras'), t('een rode fiets'), t('golven op het strand')];
+
+export const AI_DIEP_BEELD_WIDGETS: Record<string, Widget> = {
+  diepRuis: {
+    html: () => '<label class="field pc-range"><span>' + t('Stap: ') + '<b data-show>0</b> ' + t('van') + ' ' + NOISE_T + '</span><input type="range" min="0" max="' + NOISE_T + '" step="100" value="0" data-step></label>' +
+      '<div data-grid></div><p class="pc-big" data-out role="status"></p>',
+    mount: (root, done) => {
+      const inp = root.querySelector<HTMLInputElement>('[data-step]')!;
+      const show = () => {
+        const tt = +inp.value, a = alphaBar(tt), r = snr(tt), ok = noiseOk(tt);
+        root.querySelector('[data-show]')!.textContent = String(tt);
+        root.querySelector('[data-grid]')!.innerHTML = ruisGrid(tt);
+        root.querySelector('[data-out]')!.innerHTML = t('Beeld over: ᾱ = ') + '<b>' + num(a) + '</b><br>' + t('Beeld tegen ruis: ') + '<b>' + (r > 1000 ? '∞' : num(r)) + '</b><br>' +
+          (ok ? t('Gelukt: beeld en ruis zijn even sterk.') : r > 1 ? t('Het beeld is nog sterker dan de ruis.') : t('De ruis is al sterker dan het beeld.'));
+        if (ok) done();
+      };
+      inp.oninput = show;
+      show();
+    },
+  },
+  diepSturen: {
+    html: () => toggle('w', t('Sterkte w'), GUIDE_W.map((w) => [String(w), 'w = ' + num(w, 1)] as [string, string]), '0', 'diep-four') +
+      '<p class="diep-legend"><span class="free"></span>' + t('zonder tekst') + '<span class="text"></span>' + t('met tekst') + '<span class="guide"></span>' + t('gestuurd') + '</p>' +
+      '<div data-svg></div><p class="pc-big" data-out role="status"></p>',
+    mount: (root, done) => {
+      let w = 0;
+      const show = () => {
+        press(root, 'w', String(w));
+        root.querySelector('[data-svg]')!.innerHTML = sturenSvg(w);
+        const g = guided(w), ok = guideOk(w);
+        root.querySelector('[data-out]')!.innerHTML = t('Gok: ') + num(GUIDE_FREE[1]) + ' + ' + num(w, 1) + ' × (' + num(GUIDE_TEXT[1]) + ' − ' + num(GUIDE_FREE[1]) + ') = <b>' + num(g[1]) + '</b><br>' +
+          (ok ? t('Gelukt: het plaatje volgt de tekst, met nog gewone kleuren.') : w === 0 ? t('De tekst telt niet mee: zomaar een plaatje.') : w < 3 ? t('De tekst telt mee, maar het plaatje volgt hem slap.') : t('Doorgeschoten: schreeuwerige kleuren en steeds hetzelfde plaatje.'));
+        if (ok) done();
+      };
+      root.onclick = (e) => { const v = pick(e, 'w'); if (v) { w = +v; show(); } };
+      show();
+    },
+  },
+  diepKoppel: {
+    html: () => '<div class="diep-koppel" data-grid></div><p class="pc-big" data-out role="status"></p>',
+    mount: (root, done) => {
+      const choice: number[] = [-1, -1, -1];
+      const m = clipMatrix();
+      const show = () => {
+        const imgs = CLIP_IMG_NAMES(), txts = CLIP_TXT_NAMES();
+        root.querySelector('[data-grid]')!.innerHTML = '<span></span>' + txts.map((x) => '<span class="hd">' + x + '</span>').join('') +
+          imgs.map((name, i) => '<span class="hd row">' + name + '</span>' + txts.map((_, j) => '<button type="button" data-cell="' + i + '-' + j + '" aria-pressed="' + (choice[i] === j) + '">' + num(m[i][j]) + '</button>').join('')).join('');
+        const filled = choice.every((c) => c >= 0), ok = clipOk(choice);
+        const total = choice.reduce((s, c, i) => s + (c >= 0 ? m[i][c] : 0), 0);
+        root.querySelector('[data-out]')!.innerHTML = t('Samen: ') + '<b>' + num(total) + '</b><br>' +
+          (ok ? t('Gelukt: elk plaatje hoort bij de zin met de hoogste score.') : filled ? t('Er is een zin met een hogere score.') : t('Tik per plaatje een zin aan.'));
+        if (ok) done();
+      };
+      root.onclick = (e) => { const v = pick(e, 'cell'); if (v) { const [i, j] = v.split('-').map(Number); choice[i] = j; show(); } };
+      show();
+    },
+  },
+  diepTegels: {
+    html: () => toggle('p', t('Tegel'), PATCH_SIZES.map((p) => [String(p), p + ' × ' + p] as [string, string]), '32', 'diep-three') +
+      '<div data-svg></div><p class="pc-big" data-out role="status"></p>',
+    mount: (root, done) => {
+      let p = 32;
+      const show = () => {
+        press(root, 'p', String(p));
+        root.querySelector('[data-svg]')!.innerHTML = tegelSvg(p);
+        const ok = patchOk(p);
+        root.querySelector('[data-out]')!.innerHTML = t('Tegels: ') + '<b>' + patchTokens(p) + '</b><br>' + t('Getallen per tegel: ') + patchValues(p) + '<br>' +
+          (ok ? t('Gelukt: fijn genoeg en hooguit 200 tegels.') : p > 16 ? t('Snel, maar te grof: kleine dingen vallen weg.') : t('Fijn, maar 16 keer zo veel rekenwerk.'));
+        if (ok) done();
+      };
+      root.onclick = (e) => { const v = pick(e, 'p'); if (v) { p = +v; show(); } };
+      show();
+    },
+  },
+  diepVenster: {
+    html: () => toggle('ms', t('Lengte stukje'), WINDOWS_MS.map((ms) => [String(ms), ms + ' ms'] as [string, string]), '5', 'diep-three') +
+      '<div data-svg></div><p class="pc-big" data-out role="status"></p>',
+    mount: (root, done) => {
+      let ms = 5;
+      const show = () => {
+        press(root, 'ms', String(ms));
+        root.querySelector('[data-svg]')!.innerHTML = vensterSvg(ms);
+        const ok = windowOk(ms), apart = freqStep(ms) <= TONE_GAP, sharp = ms <= CLICK_MS;
+        root.querySelector('[data-out]')!.innerHTML = t('Tonen apart vanaf: ') + '<b>' + num(freqStep(ms), 0) + t(' hertz') + '</b><br>' +
+          t('Twee tonen: ') + (apart ? t('apart') : t('samen')) + ', ' + t('tik: ') + (sharp ? t('scherp') : t('uitgesmeerd')) + '<br>' +
+          (ok ? t('Gelukt: je ziet de tonen en de tik apart.') : apart ? t('Te lang: de tik smeert uit.') : t('Te kort: de twee tonen vallen samen.'));
+        if (ok) done();
+      };
+      root.onclick = (e) => { const v = pick(e, 'ms'); if (v) { ms = +v; show(); } };
       show();
     },
   },

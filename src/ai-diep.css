@@ -55,3 +55,20 @@
 .diep-boom .leaf { fill: #eef2f6; stroke: var(--line); } .diep-boom .leaf.worst { fill: #f6c9c9; }
 .diep-adv .axis { stroke: #9fb3c8; stroke-width: 1; }
 .diep-adv .up { fill: #2e7d32; } .diep-adv .down { fill: #e57373; } .diep-adv .zero { fill: #9fb3c8; }
+/* Deel 9: ruis, sturen, koppelen, tegels en het klankplaatje. */
+.diep-pixels { display: grid; grid-template-columns: repeat(8, 1fr); gap: 1px; width: min(100%, 200px); aspect-ratio: 1; margin: 8px 0; border: 1px solid var(--line); }
+.diep-sturen, .diep-tegels, .diep-venster { display: block; width: min(100%, 360px); margin: 8px 0; }
+.diep-sturen .axis { stroke: #9fb3c8; stroke-width: 1; fill: none; }
+.diep-sturen path.free, .diep-sturen path.text, .diep-sturen path.guide { stroke-width: 3; fill: none; }
+.diep-sturen .free { stroke: #9fb3c8; fill: #9fb3c8; } .diep-sturen .text { stroke: #e0a100; fill: #e0a100; } .diep-sturen .guide { stroke: #2e7d32; fill: #2e7d32; }
+.diep-sturen .lbl { font: 700 14px/1 var(--body); fill: #2e7d32; }
+.diep-legend .free { background: #9fb3c8; } .diep-legend .text { background: #e0a100; } .diep-legend .guide { background: #2e7d32; }
+.diep-koppel { display: grid; grid-template-columns: minmax(52px, auto) repeat(3, minmax(0, 1fr)); gap: 4px; max-width: 420px; margin: 8px 0; align-items: center; }
+.diep-koppel .hd { font: 600 12px/1.2 var(--body); color: var(--muted); text-align: center; }
+.diep-koppel .hd.row { text-align: left; color: inherit; font-size: 14px; }
+.diep-koppel button { min-height: 44px; padding: 0; border: 1px solid var(--line); border-radius: 6px; background: #fff; color: #1b222b; font: 600 15px/1 var(--body); cursor: pointer; }
+.diep-koppel button[aria-pressed="true"] { background: #9ed49a; border-color: #2e7d32; }
+.diep-tegels .img { fill: #cfe3f5; } .diep-tegels .sun { fill: #f7d46b; } .diep-tegels .hill { fill: #9ed49a; }
+.diep-tegels .grid { stroke: #1b222b; stroke-width: .6; fill: none; opacity: .6; } .diep-tegels .one { fill: none; stroke: #e57373; stroke-width: 2; }
+.diep-tegels .big { font: 700 18px/1 var(--body); fill: currentColor; text-anchor: middle; } .diep-tegels .lbl { font: 600 11px/1 var(--body); fill: currentColor; text-anchor: middle; }
+.diep-venster .bg { fill: #1b222b; } .diep-venster .tone { fill: #f7d46b; } .diep-venster .click { fill: #9ed49a; } .diep-venster .blur { opacity: .55; }

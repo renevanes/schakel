@@ -1961,6 +1961,31 @@ export const KERNPUNTEN: Record<string, Point[]> = {
     ["Beloon de uitkomst die je wilt, niet een spoor ervan.", "Reward the outcome you want, not a trace of it."],
     ["Bekijk het gedrag zelf en houd een aparte meetlat achter de hand.", "Look at the behaviour itself and keep a separate measuring stick in reserve."],
   ],
+  'ai-vak-ruis-toevoegen-uitgerekend': [
+    ["Na t stappen is een pixel √ᾱ keer het beeld plus √(1 − ᾱ) keer ruis.", "After t steps a pixel is √ᾱ times the picture plus √(1 − ᾱ) times noise."],
+    ["Het netwerk oefent door bij elke hoeveelheid ruis de ruis te raden.", "The network practises by guessing the noise at every amount of noise."],
+    ["Bij veel ruis wordt een kleine gokfout groot, dus je haalt de ruis in stapjes weg.", "With lots of noise a small guessing error becomes big, so you remove the noise in steps."],
+  ],
+  'ai-vak-van-ruis-naar-plaatje': [
+    ["Een beeldmaker haalt in stapjes ruis weg, tegenwoordig in 20 tot 50 stappen of minder.", "An image maker removes noise in steps, nowadays in 20 to 50 steps or fewer."],
+    ["Rekenen in een samengevatte versie van het plaatje bespaart tientallen keren rekenwerk.", "Calculating in a summarised version of the picture saves tens of times the computation."],
+    ["Sturen versterkt het verschil tussen een gok met en zonder tekst.", "Steering amplifies the difference between a guess with and without text."],
+  ],
+  'ai-vak-beeld-en-tekst-koppelen': [
+    ["Plaatjes en zinnen worden rijen getallen in één ruimte, vergeleken met een hoek.", "Pictures and sentences become rows of numbers in one space, compared with an angle."],
+    ["Het model leert echte paren hoog en verkeerde paren laag te scoren.", "The model learns to score real pairs high and wrong pairs low."],
+    ["Zo herkent het dingen zonder extra oefening, maar woordvolgorde mist het vaak.", "That way it recognises things without extra practice, but it often misses word order."],
+  ],
+  'ai-vak-een-plaatje-in-stukjes': [
+    ["Een vision transformer leest een plaatje als een rij tegels, zoals woorden.", "A vision transformer reads a picture as a row of tiles, like words."],
+    ["Half zo grote tegels geven vier keer zo veel tegels en zestien keer zo veel rekenwerk.", "Tiles half as big give four times as many tiles and sixteen times as much computation."],
+    ["Beeldtokens kunnen tussen de woorden van een taalmodel staan.", "Image tokens can stand between the words of a language model."],
+  ],
+  'ai-vak-geluid-als-plaatje': [
+    ["Een spraakmodel leest geluid als een plaatje van toonhoogtes in de tijd.", "A speech model reads sound as a picture of pitches over time."],
+    ["Een kort stukje is scherp in de tijd, een lang stukje scherp in toonhoogte.", "A short piece is sharp in time, a long piece sharp in pitch."],
+    ["Een neurale codec maakt van geluid tokens die een taalmodel kan voorspellen.", "A neural codec turns sound into tokens that a language model can predict."],
+  ],
   'verhaal-samenstellen-wat-zit-erin': [
     ["De processor rekent en het werkgeheugen onthoudt even.", "The processor calculates and working memory remembers for a while."],
     ["De SSD bewaart alles, ook zonder stroom.", "The SSD stores everything, even without power."],
