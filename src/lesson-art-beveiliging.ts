@@ -84,12 +84,12 @@ export const BEVEILIGING_ART: Record<string, Art[]> = {
       cells(40, 26, 'ABCDEFGHI', 18) + cells(40, 72, 'QMXRAKVZE', 18, [], 'packet') + [0, 1, 2, 3, 4, 5, 6, 7, 8].map((i) => arrow(48 + i * 18, 46, 48 + i * 18, 68)).join('')],
     [['In een gewone tekst zie je de E het vaakst. In de geheimtekst is de Q ineens de vaakste letter.', 'In normal text you see the E most often. In the secret text the Q is suddenly the most common letter.'],
       [['E', 70], ['N', 44], ['A', 34], ['T', 30], ['I', 28], ['R', 24], ['O', 22]].map(([c, h], i) => box(30 + i * 28, 96 - (h as number), 20, h as number, i ? 'bar' : 'bar hot') + tx(40 + i * 28, 110, c as string, 'mid tiny')).join('')],
-    [['Met het sleutelwoord KAT schuift de eerste letter 10 plekken, de tweede 0 en de derde 19.', 'With the key word KAT the first letter shifts 10 places, the second 0 and the third 19.'],
-      tx(10, 30, L('tekst', 'text'), 'tiny') + cells(70, 16, 'EEEEEE', 22) + tx(10, 62, L('sleutel', 'key'), 'tiny') + cells(70, 48, 'KATKAT', 22, [0, 1, 2, 3, 4, 5], 'packet') + tx(10, 94, L('geheim', 'secret'), 'tiny') + cells(70, 80, 'OEXOEX', 22)],
+    [['Met het sleutelwoord KAT schuift de eerste letter 10 plekken, de tweede 0 en de derde 19.', 'With the key word CAT the first letter shifts 2 places, the second 0 and the third 19.'],
+      tx(10, 30, L('tekst', 'text'), 'tiny') + cells(70, 16, 'EEEEEE', 22) + tx(10, 62, L('sleutel', 'key'), 'tiny') + cells(70, 48, L('KATKAT', 'CATCAT'), 22, [0, 1, 2, 3, 4, 5], 'packet') + tx(10, 94, L('geheim', 'secret'), 'tiny') + cells(70, 80, L('OEXOEX', 'GEXGEX'), 22)],
     [['Ken je de lengte van het sleutelwoord, dan pak je elke derde letter. Elk groepje kraak je met letters tellen.', 'If you know the length of the key word, you take every third letter. You crack each group by counting letters.'],
       cells(12, 30, 'WQEKTXMBRELR', 18, [0, 3, 6, 9]) + tx(120, 80, L('elke derde letter: dezelfde schuif', 'every third letter: same shift'), 'mid tiny')],
-    [['EEEE wordt OEXO: vier dezelfde letters, en toch geen vast patroon.', 'EEEE becomes OEXO: four of the same letter, and yet no fixed pattern.'],
-      cells(48, 20, 'EEEE', 36) + ['+10', '+0', '+19', '+10'].map((s, i) => tx(65 + i * 36, 60, s, 'mid tiny hot')).join('') + cells(48, 72, 'OEXO', 36, [], 'packet')],
+    [['EEEE wordt OEXO: vier dezelfde letters, en toch geen vast patroon.', 'EEEE becomes GEXG: four of the same letter, and yet no fixed pattern.'],
+      cells(48, 20, 'EEEE', 36) + (lang === 'en' ? ['+2', '+0', '+19', '+2'] : ['+10', '+0', '+19', '+10']).map((s, i) => tx(65 + i * 36, 60, s, 'mid tiny hot')).join('') + cells(48, 72, L('OEXO', 'GEXG'), 36, [], 'packet')],
   ],
   'bev-de-enigma': [
     [['Typ je een letter op de Enigma, dan gaat bovenin een lampje aan bij een andere letter.', 'When you type a letter on the Enigma, a light comes on at a different letter at the top.'],
@@ -108,8 +108,8 @@ export const BEVEILIGING_ART: Record<string, Art[]> = {
   'bev-het-onkraakbare-kladblok': [
     [['ANDERS (XOR): verschillende bits geven 1, gelijke bits geven 0.', 'XOR: different bits give 1, equal bits give 0.'],
       tx(70, 30, '0 ⊕ 0 = 0', 'mid') + tx(70, 56, '0 ⊕ 1 = 1', 'mid') + tx(70, 82, '1 ⊕ 0 = 1', 'mid') + tx(70, 108, '1 ⊕ 1 = 0', 'mid') + xor(180, 60, 22)],
-    [['Dezelfde geheimtekst QXF zegt met de ene sleutel AAN, met een andere UIT en met een derde HOI.', 'The same secret text QXF says ON with one key, OFF with another and HI with a third.'],
-      cells(18, 46, 'QXF', 20, [], 'packet') + [L('AAN', 'YES'), L('UIT', 'NAY'), 'HOI'].map((s, i) => arrow(84, 56, 140, 22 + i * 36) + key(100, 18 + i * 36, 'w fine') + cells(148, 12 + i * 36, s, 20)).join('')],
+    [['Dezelfde geheimtekst QXF zegt met de ene sleutel AAN, met een andere UIT en met een derde HOI.', 'The same secret text QXF says YES with one key, NAY with another and HEY with a third.'],
+      cells(18, 46, 'QXF', 20, [], 'packet') + [L('AAN', 'YES'), L('UIT', 'NAY'), L('HOI', 'HEY')].map((s, i) => arrow(84, 56, 140, 22 + i * 36) + key(100, 18 + i * 36, 'w fine') + cells(148, 12 + i * 36, s, 20)).join('')],
     [['Twee berichten met dezelfde sleutel: met ANDERS valt de sleutel weg en blijven de twee berichten over.', 'Two messages with the same key: with XOR the key drops out and the two messages remain.'],
       tx(20, 30, L('geheim 1', 'secret 1'), 'tiny') + bitrow(80, 20, 10, [1, 4, 7]) + tx(20, 54, L('geheim 2', 'secret 2'), 'tiny') + bitrow(80, 44, 10, [2, 4, 8]) + line('M76 66h124') +
       tx(140, 86, L('bericht 1 ANDERS bericht 2', 'message 1 XOR message 2'), 'mid tiny hot') + tx(140, 104, L('geen sleutel meer', 'no key left'), 'mid tiny')],
