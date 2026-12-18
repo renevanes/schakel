@@ -8,12 +8,11 @@
 import { findTerms, fold, moduleText, type Lang, type TermMap } from './begrippen-core';
 import { TERM_LESSON, TERM_WORDS } from './content/term-links';
 import { niveausNl } from './content/niveaus';
-import { niveausEn } from './content/en-niveaus';
+import { pack } from './lang-pack';
 import type { TheoryModule } from './content/theorie';
 import type { Content, Lesson } from './content/types';
 import type { CodeLessonDef } from './content/code-lessen';
 import { PATHS, codeSet, kijkLesson, pathItems } from './paths';
-import { KIJK_TERMS } from './content/kijk-begrippen.gen';
 
 /** Een les waarin een begrip staat. level: het begrip staat er alleen in de tekst Met vakwoorden (bouwer) of Technisch (maker). */
 export interface TermSpot {
@@ -62,9 +61,10 @@ function inTitle(id: string, title: string, content: Content, lang: Lang): boole
   });
 }
 
-export function termSpots(content: Content, modules: TheoryModule[], lang: Lang, map: TermMap): TermSpots {
+/** kijkTerms: KIJK_TERMS uit content/kijk-begrippen.gen.ts. Die is groot en laadt pas met de les (les-laden.ts). */
+export function termSpots(content: Content, modules: TheoryModule[], lang: Lang, map: TermMap, kijkTerms: Readonly<Record<string, string[]>>): TermSpots {
   const all = new Map<string, TermSpot[]>(), done = new Set<string>();
-  const levels = lang === 'en' ? niveausEn : niveausNl;
+  const levels = lang === 'en' && pack.niveausEn ? pack.niveausEn : niveausNl;
   const find = (texts: Texts) => (['main', 'bouwer', 'maker'] as const).map((k) => findTerms(texts[k].join('\n'), content.glossary, lang));
   const add = (spot: Omit<TermSpot, 'level'>, [main, bouwer, maker]: Set<string>[], extra: Set<string> = new Set()): void => {
     for (const id of extra) main.add(id);
@@ -89,7 +89,7 @@ export function termSpots(content: Content, modules: TheoryModule[], lang: Lang,
       }
       const kijk = kijkLesson(it.slug), prog = code.find((l) => l.slug === it.slug);
       /* De begrippen in de kijklessen zijn vooraf uitgerekend (laden per pad): de lessen zelf zijn hier nog niet geladen. */
-      const pre = KIJK_TERMS[it.slug];
+      const pre = kijkTerms[it.slug];
       if (kijk && pre) add(spot, pre.slice(lang === 'en' ? 3 : 0, lang === 'en' ? 6 : 3).map((x) => new Set(x ? x.split(' ').filter((id) => content.glossary[id]) : [])));
       else if (prog) add({ ...spot, code: prog }, find(collect(prog, lang, { main: [], bouwer: [], maker: [] })));
     }

@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'vitest';
+import { KIJK_TERMS } from '../src/content/kijk-begrippen.gen';
 import { nl } from '../src/content/nl';
 import { en } from '../src/content/en';
 import { theoryModules } from '../src/content/theorie';
@@ -42,8 +43,8 @@ describe('begrippen in de lessen', () => {
 describe('elk begrip staat in een les', () => {
   /* De begrippenlijst rekent Schakel uit de lessen zelf uit. Verandert een les, dan verandert de lijst vanzelf mee;
      verdwijnt een begrip uit alle lessen, dan keurt deze test dat af. */
-  const spotsNl = termSpots(nl, modules, 'nl', map);
-  const spotsEn = termSpots(en, modules, 'en', termMap(en, modules, 'en'));
+  const spotsNl = termSpots(nl, modules, 'nl', map, KIJK_TERMS);
+  const spotsEn = termSpots(en, modules, 'en', termMap(en, modules, 'en'), KIJK_TERMS);
   it('heeft bij elk begrip een les waar je het leert, in het Nederlands en het Engels', () => {
     expect(Object.keys(nl.glossary).filter((id) => !spotsNl.home.has(id))).toEqual([]);
     expect(Object.keys(en.glossary).filter((id) => !spotsEn.home.has(id))).toEqual([]);

@@ -1,5 +1,4 @@
-import { lessonQuestions } from './content/lesson-questions';
-import { extraLessonQuestions } from './content/lesson-questions-extra';
+import { vragenBanken } from './vragen-laden';
 import { lang } from './i18n';
 import { answerButton, icon } from './icons';
 import { canRetry, correctQuestion, localQuestion, questionKey, questionOrder, questionStatus, questionSummary, readAttempt, recordAnswer, reopenIncorrect, type Attempt, type Question, type QuestionRound } from './question-core';
@@ -9,7 +8,7 @@ import './question.css';
 const word = (nl: string, en: string) => lang === 'en' ? en : nl;
 const escape = (text: string) => text.replace(/[&<>"']/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'})[c]!);
 export const extraQuestions = (key: string) => {
-  const sources = [lessonQuestions, extraLessonQuestions].flatMap(bank => Object.hasOwn(bank, key) ? bank[key] : []);
+  const sources = vragenBanken().flatMap(bank => Object.hasOwn(bank, key) ? bank[key] : []);
   return [...new Map(sources.map(q => [q.id, q])).values()].map(q => localQuestion(q, lang));
 };
 export const attemptFor = (lesson: string, q: Question): Attempt | undefined => store.questionAttempts?.[questionKey(lesson, q)];

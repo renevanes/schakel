@@ -5,6 +5,7 @@
 import { nl } from './content/nl';
 import { vulBouw } from './content/bouw';
 import { pack } from './lang-pack';
+import { loadVragen } from './vragen-laden';
 
 let laden: Promise<void> | undefined, klaar = false;
 /** Zijn de bouwlessen er al? */
@@ -12,6 +13,7 @@ export const bouwKlaar = (): boolean => klaar;
 /** Laadt de bouwlessen één keer; daarna is het meteen klaar. */
 export function loadBouw(): Promise<void> {
   return (laden ??= (async () => {
+    const vragen = loadVragen();
     const { bouwNl } = await import('./content/nl-bouw');
     const lessen = bouwNl();
     if (pack.en) {
@@ -19,6 +21,7 @@ export function loadBouw(): Promise<void> {
       vulBouw(pack.en.lessons, bouwEn(lessen));
     }
     vulBouw(nl.lessons, lessen);
+    await vragen;
     klaar = true;
   })());
 }

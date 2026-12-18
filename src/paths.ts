@@ -3,6 +3,7 @@
  * Een pad bestaat uit hoofdstukken (C.chapters). Een pad zonder lessen staat als Komt eraan, met de hoofdstukken die gepland zijn.
  * Hier staat ook de status van een les. Geen DOM; draait ook in de tests.
  */
+import { loadVragen } from './vragen-laden';
 import type { Content, Lesson } from './content/types';
 import { CODE_CHAPTERS, CODE_LESSONS, type CodeChapterDef, type CodeLessonDef } from './content/code-lessen';
 import { ROBOT_CHAPTERS, ROBOT_LESSONS } from './content/robot-lessen';
@@ -169,7 +170,7 @@ export const KIJK: KijkChapter[] = KIJK_DATA.map((k) => ({
 const loaded = new Map<string, Promise<void>>();
 /** Laadt de kaarten, vragen en proefjes van de kijklessen: van de genoemde hoofdstukken (mod), of van alle. */
 export function loadKijk(mods: string[] = Object.keys(KIJK_LOAD)): Promise<void> {
-  return Promise.all([...new Set(mods)].map((mod) => {
+  return Promise.all([loadVragen(), ...[...new Set(mods)].map((mod) => {
     let p = loaded.get(mod);
     if (!p) {
       p = KIJK_LOAD[mod]().then((full) => {
@@ -179,7 +180,7 @@ export function loadKijk(mods: string[] = Object.keys(KIJK_LOAD)): Promise<void>
       loaded.set(mod, p);
     }
     return p;
-  })).then(() => undefined);
+  })]).then(() => undefined);
 }
 /** Zijn alle kijklessen al helemaal geladen? */
 export const kijkLoaded = (): boolean => Object.keys(KIJK_LOAD).every((m) => loaded.has(m)) && KIJK.every((k) => k.lessons.every((l) => l.cards.length > 0 || COUNTS.get(l.slug)?.[0] === 0));

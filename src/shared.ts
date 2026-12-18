@@ -1,4 +1,5 @@
 import { REPLACED_LESSONS, moveProgress, profileStorageKey, withoutProfileData, type ResetSection } from './progress-core';
+import { loadLes } from './les-laden';
 import { VERPLAATST } from './content/verplaatst';
 import { scoped } from './profiles';
 import { emptyLog, mergeLog, type BuilderLog } from './reward-core';
@@ -62,7 +63,7 @@ export function setLessonLevel(key: string, level: Level): void {
  * Alles wat de lessen zelf nodig heeft (stappen, uitleg, schakeling) wacht hierop.
  */
 let bouwLessen: Promise<void> | undefined;
-export const loadBouwLessen = (): Promise<void> => (bouwLessen ??= loadBouw().then(() => applyLevel(C, lang === 'en' && pack.niveausEn ? pack.niveausEn : niveausNl, (slug) => lessonLevel(store, slug))));
+export const loadBouwLessen = (): Promise<void> => (bouwLessen ??= Promise.all([loadBouw(), loadLes()]).then(() => undefined).then(() => applyLevel(C, lang === 'en' && pack.niveausEn ? pack.niveausEn : niveausNl, (slug) => lessonLevel(store, slug))));
 /** Het niveau van een les of programmeerles. */
 export const levelFor = (key: string): Level => lessonLevel(store, key);
 loadProfile();

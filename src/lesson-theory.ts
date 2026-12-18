@@ -28,8 +28,8 @@ const copy = (value: Words): string => escape(word(value));
 /** Het hoofdstuk van de leerlijn dat bij deze les hoort, als dat er is. */
 export const lessonChapter = (L: Lesson): CourseChapter | undefined => course.find(ch => ch.practice.lesson === L.id);
 
-export const pace = (): Pace => store.pace === 'snel' ? 'snel' : 'rustig';
-export function setPace(to: Pace): void { store.pace = to; save(); }
+export { pace, setPace } from './pace';
+import { pace } from './pace';
 
 export function courseCheck(L: Lesson): Question | undefined {
   const ch = lessonChapter(L), guide = ch && beginner[ch.key];

@@ -16,7 +16,11 @@ const LATER = ['pc-lessen', 'ai-programmeren-lessen', 'ai-lessen', 'ai-stap-less
   'data-lessen', 'vertrouwen-lessen', 'keten-lessen',
   /* Bouwlessen later laden (18 dec 2026): de bouwlessen zelf en hun uitleg; vooraf staat alleen bouw-index.gen.ts. */
   'nl-bouw', 'en-bouw', 'nl-lessen-1', 'nl-lessen-2', 'nl-lessen-3', 'nl-uitleg', 'workshop', 'rekenmachine', 'computer', 'computer-uitleg',
-  'en-lessen-1', 'en-lessen-2', 'en-lessen-3', 'en-lessen-4'];
+  'en-lessen-1', 'en-lessen-2', 'en-lessen-3', 'en-lessen-4',
+  /* Lesvragen later laden (18 dec 2026): de extra vragen komen via loadVragen() in vragen-laden.ts. */
+  'lesson-questions', 'lesson-questions-extra',
+  /* Theorie later laden (18 dec 2026): de uitleg per les, de theoriekaarten, de oefeningen en de begrippen per kijkles komen via loadLes() in les-laden.ts. */
+  'theory', 'theorie', 'theorie-verdieping', 'theory-art-verdieping', 'lesson-theory', 'course-beginner', 'exercises', 'kijk-begrippen.gen', 'en-niveaus'];
 /* Kijklessen die per deel in een eigen map staan. */
 const LATER_MAPPEN = ['src/content/apparaten/', 'src/content/ai-stap/', 'src/content/beveiliging/'];
 

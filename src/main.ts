@@ -13,7 +13,9 @@ import { displaySwitch } from './display-menu';
 import { kindTag, lessonCover, lessonTop, phaseBar, workModes, type LessonKind, type PhaseGroup, paceChoice } from './lesson-kind';
 import { parseCourseHash, parseLessonHash } from './course-route';
 import { renderReactions } from './reacties';
-import { courseCheck, recordCourseCheck, chapterDeeper, lessonTheory, pace, setPace, skipped, theoryScreens } from './lesson-theory';
+import { pace, setPace } from './pace';
+import { skipped } from './lesson-kind';
+import { les } from './les-laden';
 import { renderField } from './field';
 import { projects } from './project-routes';
 import { renderPcLesson } from './pc';
@@ -48,10 +50,8 @@ import { lessonScene, samStairAction, sceneKind } from './lesson-scenes';
 import { highlightMotion, motionSnapshot } from './learning-motion';
 import { videos } from './content/videos';
 import { SELF_BUILD, twinOf } from './content/zelf-bouwen';
-import { lessonModules, renderModule } from './theory';
 import { GAMES, gameIcon } from './games';
 import { renderGame } from './games';
-import { renderExercises } from './exercises';
 import { leaveProefbord, onProefbord, renderProefbord, VARIANTS, type BoardSession } from './proefbord';
 import { kijkLesson, pathOfLesson } from './paths';
 import { herkomstVoor, lesPlek, onthoudHerkomst, plekKop } from './les-plek';
@@ -85,6 +85,17 @@ import { startStats } from './statistiek';
 import { ZONDER_DIENSTEN } from './pakket';
 import { rebuilt } from './content/nagebouwd';
 import { VERPLAATST } from './content/verplaatst';
+
+/* De theorie en de uitleg per les laden pas met de bouwlessen (les-laden.ts). */
+type LT = typeof import('./lesson-theory');
+const courseCheck: LT['courseCheck'] = (...a) => les().lessonTheory.courseCheck(...a);
+const recordCourseCheck: LT['recordCourseCheck'] = (...a) => les().lessonTheory.recordCourseCheck(...a);
+const chapterDeeper: LT['chapterDeeper'] = (...a) => les().lessonTheory.chapterDeeper(...a);
+const lessonTheory: LT['lessonTheory'] = (...a) => les().lessonTheory.lessonTheory(...a);
+const theoryScreens: LT['theoryScreens'] = (...a) => les().lessonTheory.theoryScreens(...a);
+const lessonModules: typeof import('./theory')['lessonModules'] = (...a) => les().theory.lessonModules(...a);
+const renderModule: typeof import('./theory')['renderModule'] = (...a) => les().theory.renderModule(...a);
+const renderExercises: typeof import('./exercises')['renderExercises'] = (...a) => les().exercises.renderExercises(...a);
 
 /** Eerlijk over de les: echt nagebouwd, of alleen op het scherm nagerekend. */
 function rebuiltNote(slug: string): string {
