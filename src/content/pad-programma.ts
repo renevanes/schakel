@@ -427,11 +427,13 @@ export const PAD_PROGRAMMA: Record<string, PadProgramma> = {
       { titel: ['Je weet waar de ruimte begint en hoe vaak je zelf een satelliet gebruikt', 'You know where space begins and how often you use a satellite yourself'], hoofdstuk: '37', les: 'verhaal-ruimtevaart-nut' },
       { titel: ['Je rekent uit hoe ver een satelliet is en zet een landing op Mars op volgorde', 'You work out how far away a satellite is and put a landing on Mars in order'], hoofdstuk: '38-1', les: 'ruimte-landen-op-mars' },
       { titel: ['Je leest uit sterlicht hoe heet een ster is en vindt een planeet aan een klein schaduwtje', 'You read from starlight how hot a star is and find a planet from a small shadow'], hoofdstuk: '38-2', les: 'ruimte-planeten-bij-andere-sterren' },
+      { titel: ['Je rekent uit wat een reis naar Mars kost aan snelheid, tijd en stroom', 'You work out what a journey to Mars costs in speed, time and power'], hoofdstuk: '38-3', les: 'ruimte-reken-stroom-ver-van-de-zon' },
     ],
     vragen: {
       '37': ['Waarom is de ruimte zo dichtbij en toch zo moeilijk te bereiken?', 'Why is space so close by and yet so hard to reach?'],
       '38-1': ['Hoe komt iets de ruimte in, blijft het daar, en hoe praten we ermee?', 'How does something get into space, stay there, and how do we talk to it?'],
       '38-2': ['Hoe zie je wat er ver weg in het heelal is, als je er nooit kunt komen?', 'How do you see what is far away in the universe, if you can never get there?'],
+      '38-3': ['Hoeveel snelheid, tijd en stroom kost een reis door de ruimte, en hoe reken je dat uit?', 'How much speed, time and power does a journey through space cost, and how do you work it out?'],
     },
   },
 };

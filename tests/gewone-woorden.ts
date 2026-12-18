@@ -6,6 +6,10 @@
 
 /** Gewone woorden: gewoon Nederlands of Engels, of een samenstelling van woorden die al uitgelegd zijn. Kleine letters. */
 export const GEWOON: string[] = [
+  /* Ruimtevaart uitgerekend 2 */
+  'gravitational', 'zwaartekrachtconstante',
+  /* Ruimtevaart uitgerekend */
+  'assist', 'bevriezen', 'blew', 'blies', 'budgets', 'budgetten', 'climb', 'delta-v', 'delta-v-kaart', 'duiken', 'duikt', 'energiebudget', 'halveringstijd', 'helikopter', 'impuls', 'impulse', 'inflated', 'ionenmotor', 'journeys', 'kernbom', 'klimmen', 'kwadratenwet', 'lanceerplaatsen', 'langsvlucht', 'lifting', 'metaalstrips', 'missies', 'missions', 'opblies', 'opbranden', 'optelbaar', 'overstemt', 'radiatoren', 'radiators', 'seasons', 'seizoenen', 'semi-major', 'stillegde', 'surfaces', 'synodic', 'synodische', 'uitstraalt', 'verloor', 'vis-viva', 'vis-vivavergelijking', 'wagens', 'wegschiet', 'zonsynchrone', 'zwaartekrachtslinger',
   /* Pc instellen en storingen */
   'afstandsbusje', 'bearing', 'bent', 'beschermlaagje', 'bolle', 'bon', 'buitengesloten', 'burnt', 'buzzing', 'curve', 'draadbrugje', 'flashgeheugenchip', 'geblazen', 'geheugenlampje', 'geheugenregelaar', 'geplande', 'herinstallatie', 'herstelomgeving', 'herstelpunt', 'herstelpunten', 'hinderlijk', 'kieren', 'loshaalt', 'merkvideokaart', 'occupying', 'opruimprogramma’s', 'opspringen', 'opstartstukje', 'opstarttijd', 'overclock', 'overklok', 'partitie', 'ratelend', 'scheduled', 'schoonblaast', 'sleutelen', 'smells', 'spoeltjes', 'terugschakelen', 'throttle', 'tinkering', 'uitging', 'verouderen', 'verstandigst', 'voedingstester', 'wisest', 'zittende',
   /* Microcontroller van binnen */
@@ -267,6 +271,8 @@ export const GEWOON: string[] = [
  * Die leggen niets uit en hoeven dus geen begrip te zijn.
  */
 export const NAMEN: string[] = [
+  /* Ruimtevaart uitgerekend */
+  'Dipping', 'Huygens', 'Juno', 'Uranus', 'Venus',
   /* Pc instellen en storingen */
   'Kastventilatoren', 'Manager',
   /* Programmeerbare chips (18-5) */

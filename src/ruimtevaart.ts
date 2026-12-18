@@ -13,11 +13,13 @@ import type { Words } from './content/pc-lessen';
 import { keuzeRondes, matchWidget, orderWidget, twoWayWidget } from './kijk-widgets';
 import { lang, t } from './i18n';
 import { renderKijkLesson, type KijkSet, type Widget } from './pc';
+import { REKEN_WIDGETS } from './ruimtevaart-reken';
 
 const w = (x: Words): string => x[lang === 'en' ? 1 : 0];
 const num = (n: number): string => n.toLocaleString(lang === 'en' ? 'en-GB' : 'nl-NL');
 
 const WIDGETS: Record<string, Widget> = {
+  ...REKEN_WIDGETS,
   'ruimte-aftellen': orderWidget(AFTELLEN, AFTELLEN_START, () => t('Goed: eerst vullen en aftellen, dan omhoog, opzij, en wat leeg is valt af.')),
   'ruimte-trappen': matchWidget(RAKET_RIJEN, () => RAKET_DELEN.map(w)),
   'ruimte-baan': keuzeRondes(BAAN_RONDES.length, (i) => w(BAAN_RONDES[i].vraag), (i) => BAAN_RONDES[i].goed, BAAN_KEUZES.map((_, i) => i), (v) => w(BAAN_KEUZES[v]),
