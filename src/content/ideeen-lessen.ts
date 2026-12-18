@@ -14,6 +14,11 @@ export const IDEEEN_CHAPTER = {
   sub: ['Zonder spullen: algoritmes, zoeken, sorteren, inpakken en de grens van wat uit te rekenen is', 'Without parts: algorithms, searching, sorting, packing and the limit of what can be worked out'] as Words,
   icon: 'story',
 };
+/** Twee delen (sleutel '30-1' en '30-2'). */
+export const IDEEEN_PARTS: { title: Words; sub: Words; first: string }[] = [
+  { title: ['Zoeken en sorteren', 'Searching and sorting'], sub: ['Wat een algoritme is, sorteren, slim zoeken en de kortste route', 'What an algorithm is, sorting, clever searching and the shortest route'], first: 'idee-wat-een-algoritme-is' },
+  { title: ['Inpakken, herstellen en grenzen', 'Packing, repairing and limits'], sub: ['Inpakken zonder verlies, fouten zelf herstellen, hoe snel het werk groeit, een opdracht die zichzelf aanroept en wat een computer nooit kan', 'Packing without loss, fixing errors by itself, how fast the work grows, an instruction that calls itself and what a computer can never do'], first: 'idee-inpakken-zonder-verlies' },
+];
 
 /* ---------- De gegevens van de proefjes ---------- */
 /** Een stappenplan om de grootste kaart te vinden, in de goede volgorde; ALGO_START is de gehusselde volgorde. */
@@ -161,9 +166,9 @@ const RAW: PcLesson[] = [
     ],
     widget: { w: 'herstel', h: ['Proefje: vind het omgevallen bit', 'Try it: find the flipped bit'], p: ['Negen bits kwamen aan met een controlebit per rij en kolom. Eén bit is onderweg omgevallen. Rijen en kolommen die niet kloppen, kleuren rood.', 'Nine bits arrived with a check bit per row and column. One bit flipped on the way. Rows and columns that do not match turn red.'], goal: ['Tik het omgevallen bit terug.', 'Tap the flipped bit back.'] },
     quiz: [
+      multi(['Waar helpen extra controlebits?', 'Where do extra check bits help?'], [['Een QR-code die nog werkt met een vlek erop', 'A QR code that still works with a stain on it'], ['Een foto die heel aankomt van een verre ruimtesonde', 'A photo that arrives whole from a distant space probe'], ['Een geheugen dat een omgevallen bit zelf rechtzet', 'A memory that fixes a flipped bit by itself'], ['Een bestand dat kleiner wordt zonder verlies', 'A file that gets smaller without loss'], ['Een lijst die sneller gesorteerd wordt', 'A list that gets sorted faster']], [0, 1, 2], ['Met extra bits kun je een fout vinden en herstellen: in QR-codes, bij ruimtesondes en in geheugen. Kleiner maken en sorteren zijn andere ideeën.', 'With extra bits you can find and fix an error: in QR codes, with space probes and in memory. Making smaller and sorting are other ideas.']),
       { q: ['Wat vertelt één controlebit je?', 'What does one check bit tell you?'], opts: [['Dat er een bit is omgevallen', 'That a bit has flipped'], ['Welk bit is omgevallen', 'Which bit has flipped'], ['Wie het bericht stuurde', 'Who sent the message'], ['Hoe lang het bericht is', 'How long the message is']], a: 0, why: ['Je ziet dat het aantal enen niet meer klopt, maar niet waar.', 'You see the number of ones no longer matches, but not where.'] },
       { q: ['Eén rij en één kolom kloppen niet. Waar zit de fout?', 'One row and one column do not match. Where is the error?'], opts: [['Waar die rij en kolom elkaar kruisen', 'Where that row and column cross'], ['In het eerste bit van die rij', 'In the first bit of that row'], ['In alle bits van die rij en die kolom', 'In all bits of that row and column'], ['In het controlebit aan het eind', 'In the check bit at the end']], a: 0, why: ['Alleen dat ene bit zit in allebei.', 'Only that one bit is in both.'] },
-      { q: ['Waarom werkt een QR-code nog als er een stukje af is?', 'Why does a QR code still work with a piece missing?'], opts: [['Er zitten extra controlebits in om fouten te herstellen', 'It has extra check bits to fix errors'], ['De camera raadt de rest, want hij kent alle QR-codes al', 'The camera guesses the rest, because it already knows every QR code'], ['QR-codes zijn altijd twee keer naast elkaar gedrukt', 'QR codes are always printed twice, side by side'], ['Het stukje dat eraf is, was toch niet belangrijk', 'The missing piece was not important anyway']], a: 0, why: ['Uit de extra bits kan de lezer het ontbrekende terugrekenen.', 'From the extra bits the reader can work out what is missing.'] },
     ],
   },
   {

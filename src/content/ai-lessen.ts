@@ -645,7 +645,7 @@ export const AI_TECH_LESSONS = get(TECH);
 /** Ook verplaatste lessen komen via hun ongewijzigde adres tevoorschijn. */
 export const AI_LESSONS = [...ALL, ...SOFTWARE_LESSONS];
 
-export const AI_PARTS: { title: Words; sub: Words; first: string }[] = [
+export const AI_PARTS: { title: Words; sub: Words; first: string; nr?: number }[] = [
   { title: ['Wat AI doet', 'What AI does'], sub: ['Waar je AI tegenkomt, waar het op draait en hoe het in zeventig jaar veranderde', 'Where you meet AI, what it runs on and how it changed in seventy years'], first: AI_START },
   { title: ['Wat een model is', 'What a model is'], sub: ['Een model haalt een patroon uit voorbeelden. Je toetst het eerlijk met voorbeelden die het nog niet zag.', 'A model gets a pattern from examples. You test it fairly with examples it has not seen.'], first: AI_FIRST },
   { title: ['Van voorbeelden naar neuronen', 'From examples to neurons'], sub: ['De dichtstbijzijnde buur, een beslisboom, en een neuron dat aanwijzingen weegt', 'The nearest neighbour, a decision tree, and a neuron that weighs clues'], first: 'ai-dichtstbijzijnde-buur' },
@@ -659,7 +659,8 @@ export const AI_PARTS: { title: Words; sub: Words; first: string }[] = [
 export const AI_TECH_PARTS: typeof AI_PARTS = [
   { title: ['Leren van dichtbij', 'Learning up close'], sub: ['Van fout en leersnelheid naar lagen, filters en terugrekenen', 'From errors and learning rates to layers, filters and backpropagation'], first: 'ai-hoe-fout-is-fout' },
   { title: ['Grote modellen, andere toepassingen', 'Large models, other applications'], sub: ['Rekenen met woorden, aandacht, blokken, modelgrootte, beloning en beeld', 'Calculating with words, attention, blocks, model size, reward and images'], first: 'ai-rekenen-met-woorden' },
-  { title: ['De wiskunde onder AI', 'The maths under AI'], sub: ['Op Technisch niveau: rijen en tabellen, hellingen, kansen en verlies, zoals een opleiding het geeft', 'At Technical level: rows and tables, slopes, probabilities and loss, the way a course teaches it'], first: 'ai-vak-rekenen-met-rijen-en-tabellen' },
+  { title: ['De wiskunde onder AI', 'The maths under AI'], sub: ['Op Technisch niveau: rijen en tabellen, hellingen, kansen en verlies, terugrekenen, filters en aandacht', 'At Technical level: rows and tables, slopes, probabilities and loss, backpropagation, filters and attention'], first: 'ai-vak-rekenen-met-rijen-en-tabellen' },
+  { title: ['Modellen meten en bijschaven', 'Measuring and fine-tuning models'], sub: ['Op Technisch niveau: een model eerlijk meten, bijschaven en zuinig rekenen', 'At Technical level: measuring a model fairly, fine-tuning it and computing frugally'], first: 'ai-vak-evalueren', nr: 4 },
 ];
 
 export const findAiLesson = (slug: string): PcLesson | undefined => AI_LESSONS.find((l) => l.slug === slug);

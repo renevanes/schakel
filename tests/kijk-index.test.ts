@@ -6,7 +6,7 @@
 import { describe, expect, it } from 'vitest';
 import { existsSync, readdirSync, readFileSync, unlinkSync, writeFileSync } from 'fs';
 import { KIJK_LOAD } from '../src/content/kijk-index';
-import { PC_CHAPTER, PC_CHAPTER_ID } from '../src/content/pc-lessen';
+import { PC_CHAPTER, PC_CHAPTER_ID, PC_PARTS } from '../src/content/pc-lessen';
 import { AI_CHAPTER, AI_CHAPTER_ID, AI_FIRST, AI_PARTS, AI_TECH_CHAPTER, AI_TECH_CHAPTER_ID, AI_TECH_PARTS, SOFTWARE_CHAPTER, SOFTWARE_CHAPTER_ID } from '../src/content/ai-lessen';
 import { PCB_CHAPTER, PCB_CHAPTER_ID, PCB_PARTS } from '../src/content/pcbouw-lessen';
 import { NET_CHAPTER, NET_CHAPTER_ID, NET_PARTS, NET_SLUGS, VEILIG_CHAPTER, VEILIG_CHAPTER_ID, VEILIG_PARTS, VEILIG_SLUGS } from '../src/content/netwerk-lessen';
@@ -14,10 +14,10 @@ import { APP_CHAPTER, APP_CHAPTER_ID, APP_PARTS } from '../src/content/apparaten
 import { REKEN_CHAPTER, REKEN_CHAPTER_ID } from '../src/content/reken-lessen';
 import { VERHAAL_CHAPTER, VERHAAL_CHAPTER_ID } from '../src/content/verhaal-lessen';
 import { DIEP_CHAPTER, DIEP_CHAPTER_ID } from '../src/content/diep-lessen';
-import { VAK_CHAPTER, VAK_CHAPTER_ID } from '../src/content/vak-lessen';
-import { GESCHIEDENIS_CHAPTER, GESCHIEDENIS_CHAPTER_ID } from '../src/content/geschiedenis-lessen';
+import { VAK_CHAPTER, VAK_CHAPTER_ID, VAK_PARTS } from '../src/content/vak-lessen';
+import { GESCHIEDENIS_CHAPTER, GESCHIEDENIS_CHAPTER_ID, GESCHIEDENIS_PARTS } from '../src/content/geschiedenis-lessen';
 import { TOEKOMST_CHAPTER, TOEKOMST_CHAPTER_ID } from '../src/content/toekomst-lessen';
-import { IDEEEN_CHAPTER, IDEEEN_CHAPTER_ID } from '../src/content/ideeen-lessen';
+import { IDEEEN_CHAPTER, IDEEEN_CHAPTER_ID, IDEEEN_PARTS } from '../src/content/ideeen-lessen';
 import { SOFT_CHAPTER, SOFT_CHAPTER_ID } from '../src/content/software-lessen';
 import { AIP_CHAPTER, AIP_CHAPTER_ID } from '../src/content/ai-programmeren-lessen';
 import { SDATA_CHAPTER, SDATA_CHAPTER_ID } from '../src/content/sensor-data-lessen';
@@ -34,11 +34,11 @@ import { en } from '../src/content/en';
 const FILE = 'src/content/kijk-index.gen.ts', TERMS = 'src/content/kijk-begrippen.gen.ts';
 type Src = [mod: string, id: number, chapter: unknown, parts?: unknown, slugs?: string[]];
 const SOURCES: Src[] = [
-  ['pc', PC_CHAPTER_ID, PC_CHAPTER], ['ai', AI_CHAPTER_ID, AI_CHAPTER, AI_PARTS], ['ai-tech', AI_TECH_CHAPTER_ID, AI_TECH_CHAPTER, AI_TECH_PARTS],
+  ['pc', PC_CHAPTER_ID, PC_CHAPTER, PC_PARTS], ['ai', AI_CHAPTER_ID, AI_CHAPTER, AI_PARTS], ['ai-tech', AI_TECH_CHAPTER_ID, AI_TECH_CHAPTER, AI_TECH_PARTS],
   ['software', SOFTWARE_CHAPTER_ID, SOFTWARE_CHAPTER], ['pcb', PCB_CHAPTER_ID, PCB_CHAPTER, PCB_PARTS], ['net', NET_CHAPTER_ID, NET_CHAPTER, NET_PARTS, NET_SLUGS], ['net', VEILIG_CHAPTER_ID, VEILIG_CHAPTER, VEILIG_PARTS, VEILIG_SLUGS],
   ['app', APP_CHAPTER_ID, APP_CHAPTER, APP_PARTS], ['reken', REKEN_CHAPTER_ID, REKEN_CHAPTER], ['verhaal', VERHAAL_CHAPTER_ID, VERHAAL_CHAPTER],
-  ['diep', DIEP_CHAPTER_ID, DIEP_CHAPTER], ['vak', VAK_CHAPTER_ID, VAK_CHAPTER], ['geschiedenis', GESCHIEDENIS_CHAPTER_ID, GESCHIEDENIS_CHAPTER],
-  ['toekomst', TOEKOMST_CHAPTER_ID, TOEKOMST_CHAPTER], ['ideeen', IDEEEN_CHAPTER_ID, IDEEEN_CHAPTER], ['soft', SOFT_CHAPTER_ID, SOFT_CHAPTER], ['aip', AIP_CHAPTER_ID, AIP_CHAPTER], ['sdata', SDATA_CHAPTER_ID, SDATA_CHAPTER], ['bev', BEV_CHAPTER_ID, BEV_CHAPTER, BEV_PARTS], ['ruimte', RUIMTE_CHAPTER_ID, RUIMTE_CHAPTER],
+  ['diep', DIEP_CHAPTER_ID, DIEP_CHAPTER], ['vak', VAK_CHAPTER_ID, VAK_CHAPTER, VAK_PARTS], ['geschiedenis', GESCHIEDENIS_CHAPTER_ID, GESCHIEDENIS_CHAPTER, GESCHIEDENIS_PARTS],
+  ['toekomst', TOEKOMST_CHAPTER_ID, TOEKOMST_CHAPTER], ['ideeen', IDEEEN_CHAPTER_ID, IDEEEN_CHAPTER, IDEEEN_PARTS], ['soft', SOFT_CHAPTER_ID, SOFT_CHAPTER], ['aip', AIP_CHAPTER_ID, AIP_CHAPTER], ['sdata', SDATA_CHAPTER_ID, SDATA_CHAPTER], ['bev', BEV_CHAPTER_ID, BEV_CHAPTER, BEV_PARTS], ['ruimte', RUIMTE_CHAPTER_ID, RUIMTE_CHAPTER],
   ...PAD_VERHALEN.map((v): Src => ['verhalen', v.id, padVerhaalChapter(v), undefined, v.lessons.map((l) => l.slug)]),
 ];
 const HEAVY = new Set(['cards', 'quiz', 'make', 'widget', 'learn']);

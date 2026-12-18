@@ -10,7 +10,7 @@ import { REKEN_LESSONS } from '../src/content/reken-lessen';
 import { VERHAAL_LESSONS } from '../src/content/verhaal-lessen';
 import { nl } from '../src/content/nl';
 import { en } from '../src/content/en';
-import { PATHS, currentPath, lessonStatus, pathItems, pathLessons, pathOfLesson, pathProgress } from '../src/paths';
+import { PATHS, currentPath, lessonStatus, pathItems, pathLessons, pathOfLesson, pathProgress, pathTabs } from '../src/paths';
 import { PAD_VERHALEN } from '../src/content/pad-verhaal';
 const verhaal = (k: string): string[] => PAD_VERHALEN.find((v) => v.pad === k)!.lessons.map((l) => l.slug);
 
@@ -95,10 +95,11 @@ describe('de blauwdruk van een padpagina', () => {
     const p = PATHS.find((x) => x.key === 'computer')!, g = PAD_PROGRAMMA.computer;
     for (const x of [g.doel!, g.kort!]) for (const s of x) { expect(s.length).toBeGreaterThan(40); expect(s.trim()).toMatch(/[.?!]$/); }
     /* Elk hoofdstuk van de hoofdroute eindigt met één mijlpaal (keuze Rene, 14 dec 2026). De les van de mijlpaal hoort bij dat hoofdstuk. */
-    const mains = p.chapters.filter((c) => !p.extra?.includes(c)).map(String), its = pathItems(nl, p);
+    /* Een hoofdstuk met delen heeft een mijlpaal en een vraag per deel (sleutel '9-1'). */
+    const tabs = pathTabs(nl, p), mains = tabs.filter((x) => x.group !== 'extra').map((x) => x.id);
     expect(g.reis!.map((r) => r.hoofdstuk)).toEqual(mains);
-    for (const r of g.reis!) expect(its.find((x) => x.slug === r.les)?.chapter.key, r.les).toBe(r.hoofdstuk);
-    for (const ch of p.chapters) { const v = g.vragen?.[String(ch)]; expect(v, 'hoofdstuk ' + ch).toBeTruthy(); expect(v![0]).toMatch(/\?$/); expect(v![1]).toMatch(/\?$/); }
+    for (const r of g.reis!) expect(tabs.find((x) => x.list.some((l) => l.slug === r.les))?.id, r.les).toBe(r.hoofdstuk);
+    for (const tab of tabs) { const v = g.vragen?.[tab.id]; expect(v, 'hoofdstuk ' + tab.id).toBeTruthy(); expect(v![0]).toMatch(/\?$/); expect(v![1]).toMatch(/\?$/); }
   });
 });
 
