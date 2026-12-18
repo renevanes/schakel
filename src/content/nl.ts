@@ -1,25 +1,18 @@
-import { lessonEstimate } from './lesson-guide';
 /**
  * Alle Nederlandse inhoud: onderdelen, begrippen, hoofdstukken en lessen.
- * De bouwlessen staan in nl-lessen-1.ts tot en met nl-lessen-3.ts, de uitleg per stap in nl-uitleg.ts.
+ * De bouwlessen staan in nl-lessen-1.ts tot en met nl-lessen-3.ts, de uitleg per stap in nl-uitleg.ts. Ze laden pas als je ze opent (nl-bouw.ts).
  * Een vertaling is een tweede bestand met dezelfde vorm (zie types.ts).
  *
  * Opmaak in teksten: <b>a5</b> markeert een gaatje, [[stroomrem|weerstand]] maakt
  * van het gewone woord een knop die de echte naam en uitleg laat zien.
  */
-import { uitleg } from './nl-uitleg';
-import { workshop } from "./workshop";
-import { calculator } from './rekenmachine';
-import { COMPUTER_CHAPTER, computer } from './computer';
+import { bouwHulzen, COMPUTER_CHAPTER } from './bouw';
 import { AI_CHAPTER_ID, AI_TECH_CHAPTER_ID, APP_CHAPTER_ID, DIEP_CHAPTER_ID, GESCHIEDENIS_CHAPTER_ID, IDEEEN_CHAPTER_ID, KIJK_DATA, NET_CHAPTER_ID, PCB_CHAPTER_ID, PC_CHAPTER_ID, REKEN_CHAPTER_ID, SOFTWARE_CHAPTER_ID, TOEKOMST_CHAPTER_ID, VAK_CHAPTER_ID, VERHAAL_CHAPTER_ID } from './kijk-index.gen';
 /* Laden per pad: de hoofdstuknamen komen uit de lijst, niet uit de lessen zelf. */
 const kijkChapter = (id: number) => KIJK_DATA.find((k) => k.id === id)!.chapter;
 const GESCHIEDENIS_CHAPTER = kijkChapter(GESCHIEDENIS_CHAPTER_ID), TOEKOMST_CHAPTER = kijkChapter(TOEKOMST_CHAPTER_ID), IDEEEN_CHAPTER = kijkChapter(IDEEEN_CHAPTER_ID), APP_CHAPTER = kijkChapter(APP_CHAPTER_ID);
 const PAD_VERHALEN = KIJK_DATA.filter((k) => k.mod === 'verhalen').map((k) => ({ id: k.id, titel: k.chapter.title, sub: k.chapter.sub }));
-import type { Content, Lesson, PartInfo, Term } from './types';
-import { lessen1 } from './nl-lessen-1';
-import { lessen2 } from './nl-lessen-2';
-import { lessen3 } from './nl-lessen-3';
+import type { Content, PartInfo, Term } from './types';
 import { withShops, checkedSince } from './catalogus';
 import { chipGlossary } from './chips';
 import { nlVaktermen } from './vaktermen';
@@ -132,27 +125,8 @@ const glossary: Record<string, Term> = {
   ...nlVaktermen(),
 };
 
-const raw = [...lessen1, ...lessen2, ...lessen3];
-
-/**
- * De lessen zijn genummerd in de volgorde van raw. Lessen die later zijn toegevoegd krijgen een eigen
- * nummer, zodat de adressen (#les-N) van bestaande lessen gelijk blijven.
- */
-const NEW_IDS: Record<string, number> = { 'cijfers-op-een-schermpje': 21, 'de-teller': 22, 'de-computer-op-je-scherm': 23, 'de-omkeerder': 24, 'het-rustlampje': 25, 'het-slot-zonder-chip': 26, 'rekenen-tot-255': 27, 'het-lekkende-emmertje': 40, 'het-neuron': 44, 'het-neuron-met-stroomremmen': 63, 'de-bel-voor-en-achter': 45, 'de-traplamp-zonder-chip': 46, 'de-traplamp-uit-vier-nen-poorten': 47, 'optellen-zonder-chip': 48, 'onthouden-zonder-chip': 49, 'het-geheugenvakje-zonder-chip': 50, 'een-geheugen-met-twee-plekken': 51, 'de-teller-zonder-chip': 52, 'op-en-af-tellen-zonder-chip': 53, 'de-stappenteller-zonder-chip': 54, 'de-kiezer-zonder-chip': 55, 'de-vertaler-zonder-chip': 56, 'de-toetsenchip-zonder-chip': 57, 'het-cijferblokje-zonder-chip': 58, 'het-poortje-zonder-chip': 59, 'de-volle-opteller-zonder-chip': 61, 'de-tikker-zonder-555': 62, 'het-berichtje-over-de-draad': 60, 'meten-en-fouten-zoeken': 65, 'de-toonzoemer': 66 };
-let counted = 0;
-const lessons: Lesson[] = raw.map((l) => {
-  const u = uitleg[l.title];
-  if (!u || u.steps.length !== l.steps.length) throw new Error('Uitleg ontbreekt of klopt niet voor: ' + l.title);
-  const slug = l.title.toLowerCase().normalize('NFD').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
-  const id = NEW_IDS[slug] ?? ++counted;
-  return { ...l, id, slug, estimate: lessonEstimate(slug), intro: u.intro, steps: l.steps.map((st, k) => ({ ...st, why: u.steps[k][0], without: u.steps[k][1] })) };
-});
-
-// Keep published lesson addresses stable while inserting the two intermediate builds.
-lessons.splice(lessons.findIndex((l) => l.slug === 'de-rekenmachine'), 0, workshop(18, 0), workshop(19, 0));
-lessons.splice(lessons.findIndex((l) => l.slug === 'de-computer-op-je-scherm') + 1, 0, workshop(20, 0));
-lessons.splice(lessons.findIndex((l) => l.slug === 'rekenen-tot-255') + 1, 0, ...calculator(lessons.find((l) => l.slug === 'rekenen-tot-255')!).nl);
-lessons.splice(lessons.findIndex((l) => l.slug === 'de-rekenmachine-van-255') + 1, 0, ...computer().nl);
+/* De bouwlessen zelf laden pas als je er een opent: zie bouw.ts en nl-bouw.ts. */
+const lessons = bouwHulzen('nl');
 
 export const nl: Content = {
   checked: checkedSince('nl'),

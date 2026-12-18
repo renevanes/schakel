@@ -3,21 +3,15 @@
  * prijzen komen uit nl.ts. Hier staat alleen de Engelse tekst, die eroverheen wordt gelegd.
  * Ontbreekt er iets of klopt een aantal niet, dan geeft het bouwen van `en` een fout.
  */
-import { workshop } from './workshop';
 import { APP_CHAPTER_ID, GESCHIEDENIS_CHAPTER_ID, IDEEEN_CHAPTER_ID, KIJK_DATA, TOEKOMST_CHAPTER_ID } from './kijk-index.gen';
 const kijkChapter = (id: number) => KIJK_DATA.find((k) => k.id === id)!.chapter;
 const GESCHIEDENIS_CHAPTER = kijkChapter(GESCHIEDENIS_CHAPTER_ID), TOEKOMST_CHAPTER = kijkChapter(TOEKOMST_CHAPTER_ID), IDEEEN_CHAPTER = kijkChapter(IDEEEN_CHAPTER_ID), APP_CHAPTER = kijkChapter(APP_CHAPTER_ID);
 const PAD_VERHALEN = KIJK_DATA.filter((k) => k.mod === 'verhalen').map((k) => ({ id: k.id, titel: k.chapter.title, sub: k.chapter.sub }));
-import { calculator } from './rekenmachine';
-import { computer } from './computer';
 import type { Leds, State } from '../core';
-import { lessons1 } from './en-lessen-1';
-import { lessons2 } from './en-lessen-2';
-import { lessons3 } from './en-lessen-3';
-import { lessons4 } from './en-lessen-4';
 import { nl } from './nl';
 import type { Content, Intro } from './types';
 import { checkedSince } from './catalogus';
+import { bouwHulzen } from './bouw';
 import { chipGlossary } from './chips';
 import { vaktermGlossary } from './vaktermen';
 import { vaktermenEn } from './en-vaktermen';
@@ -38,7 +32,6 @@ export interface LessonText {
   deeper: [h: string, p: string][];
 }
 
-const lessons: Record<string, LessonText> = { ...lessons1, ...lessons2, ...lessons3, ...lessons4 };
 
 /** name, what, spec, note */
 const parts: Record<string, [string, string, string, string?]> = {
@@ -201,31 +194,7 @@ export const en: Content = {
     const [title, sub, soon] = need(chapters[c.id], 'hoofdstuk ' + c.id);
     return { ...c, title, sub, ...(c.soon ? { soon: need(soon, 'wat volgt in hoofdstuk ' + c.id) } : {}) };
   }),
-  lessons: nl.lessons.map((l) => {
-    if (l.id >= 18 && l.id <= 20) {
-      const e = workshop(l.id,1);
-      return { ...e, steps: e.steps.map((s,i) => ({...s, add:l.steps[i].add})) };
-    }
-    const big = calculator(nl.lessons.find((x) => x.slug === 'rekenen-tot-255')!).en.find((x) => x.slug === l.slug);
-    if (big) return big;
-    const pc = computer().en.find((x) => x.slug === l.slug);
-    if (pc) return pc;
-    const e = need(lessons[l.slug], 'les ' + l.slug);
-    same(e.steps.length, l.steps.length, 'de stappen van ' + l.slug);
-    same(e.help.length, l.help.length, 'de hulp van ' + l.slug);
-    same(e.deeper.length, l.deeper.length, 'de verdieping van ' + l.slug);
-    same(e.predict.opts.length, l.predict.opts.length, 'de antwoorden van ' + l.slug);
-    return {
-      ...l,
-      title: e.title, tech: e.tech, goal: e.goal, tryText: e.tryText, snap: e.snap, challenge: e.challenge, coach: e.coach, intro: e.intro,
-      ...(l.expect ? { expect: need(e.expect, 'de verwachting van ' + l.slug) } : {}),
-      predict: { ...l.predict, ...e.predict },
-      steps: l.steps.map((s, i) => ({ ...s, text: e.steps[i][0], why: e.steps[i][1], without: e.steps[i][2] })),
-      inputs: l.inputs.map((i) => { const x = e.inputs?.[i.id]; return x ? { ...i, label: x[0], ...(x[1] ? { on: x[1] } : {}), ...(x[2] ? { off: x[2] } : {}) } : i; }),
-      say: e.say,
-      help: e.help.map(([q, fix]) => ({ q, fix })),
-      deeper: l.deeper.map((d, i) => ({ ...d, h: e.deeper[i][0], p: e.deeper[i][1] })),
-    };
-  }),
+  /* De Engelse bouwlessen zelf laden pas als je er een opent: zie bouw.ts en en-bouw.ts. */
+  lessons: bouwHulzen('en'),
 };
 

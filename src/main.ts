@@ -71,7 +71,8 @@ import { digitSvg, metaBadges, ioFigure, loopFigure, partStrip, predictFigure, r
 import { proefCard } from './proberen';
 import { diagramDelen, diagramDoos, diagramFor, diagramLegend, diagramSvg, groupLegend } from './poorten';
 import { lampOrder, proefDone, proefHints, proevenFor, stepState } from './proberen-core';
-import { levelFor, lessonGuide, $, C, LED_CSS, VERSION, install, uiIcon, lessonById, linkTerms, partRow, rich, save, store, view } from './shared';
+import { bouwKlaar } from './bouw-laden';
+import { loadBouwLessen, levelFor, lessonGuide, $, C, LED_CSS, VERSION, install, uiIcon, lessonById, linkTerms, partRow, rich, save, store, view } from './shared';
 import { REPLACED_LESSONS } from './progress-core';
 import { lessonTermsSheet, newChipNote, noteBox, notesBar, priorKnowledge, routeTermsNote, renderGlossary, renderSearch, renderTerm, showTermHits, termSheet } from './begrippen';
 import { lang, setLang, t } from './i18n';
@@ -736,6 +737,8 @@ function syncNotes(): void {
   saveNotes(notes);
 }
 function showTerm(id: string): void {
+  /* Waar een begrip staat, rekent Schakel uit de lessen zelf uit: die moeten er dan zijn (laden per pad). */
+  if (!bouwKlaar()) { void loadBouwLessen().then(() => showTerm(id)); return; }
   current = id;
   sheetBox.innerHTML = (notes.ids.length ? notesBar(notes.ids, id) : '') + termSheet(id) + (isPinned(notes, id) ? noteBox(id, notes.text[id] ?? '') : '');
   sheet.classList.add('open');
@@ -754,6 +757,7 @@ document.addEventListener('click', (e) => {
     showTerm(current);
     return;
   }
+  if (target.closest('[data-lesson-terms]') && !bouwKlaar()) { void loadBouwLessen().then(() => target.click()); return; }
   if (target.closest('[data-lesson-terms]')) {
     current = undefined;
     sheetBox.innerHTML = lessonTermsSheet();
@@ -777,7 +781,7 @@ sheet.addEventListener('input', (e) => {
   if (box) { notes = { ...notes, text: { ...notes.text, [box.dataset.noteText!]: box.value } }; saveNotes(notes); }
 });
 if (notes.open && notes.cur) showTerm(notes.cur); else syncNotes();
-sheet.addEventListener('input', (e) => { const f = (e.target as HTMLElement).closest<HTMLInputElement>('[data-term-find]'); if (f) showTermHits($('[data-term-hits]', sheet), f.value); });
+sheet.addEventListener('input', (e) => { const f = (e.target as HTMLElement).closest<HTMLInputElement>('[data-term-find]'); if (f) void loadBouwLessen().then(() => showTermHits($('[data-term-hits]', sheet), f.value)); });
 sheet.addEventListener('click', (e) => {
   const fix = (e.target as HTMLElement).closest<HTMLElement>('[data-term-q]'), f = sheet.querySelector<HTMLInputElement>('[data-term-find]');
   if (fix && f) { f.value = fix.dataset.termQ!; showTermHits($('[data-term-hits]', sheet), f.value); }
@@ -877,7 +881,26 @@ const renderToekomstLesson = (h: string): void => later(kijk(() => import('./ges
 const renderAppLesson = (h: string): void => later(kijk(() => import('./apparaten')), (x) => x.renderAppLesson(h));
 const renderSensorDataLesson = (h: string): void => later(kijk(() => import('./sensor-data')), (x) => x.renderSensorDataLesson(h));
 
+/**
+ * Laden per pad (keuze Rene, 18 dec 2026): deze schermen hebben genoeg aan de lijst van de bouwlessen.
+ * Alle andere schermen wachten eerst tot de bouwlessen zelf binnen zijn (loadBouwLessen).
+ */
+const LICHT = /^#?(start|leren|vragen|kaart|keuze|stad|meer|over|over-.*|nieuw|bestellen|bestellen-.*|spullen-.*|pad-.*|route-.*|(pc|ai|pcb|net|reken|diep|vak|verhaal|geschiedenis|toekomst|idee|prog|app|data)-.*)?$/;
+let routeNr = 0;
 function route(): void {
+  const nr = ++routeNr;
+  const later = (): void => { void loadBouwLessen().then(() => { if (nr === routeNr) routeNow(); }); };
+  /* Volg je een route (?via=), dan toont het voorblad de nieuwe woorden in je route: die rekent Schakel uit de lessen zelf uit. */
+  const licht = LICHT.test(location.hash.split('?')[0]) && !/[?&]via=/.test(location.hash);
+  if (!bouwKlaar() && !licht) { later(); return; }
+  try { routeNow(); } catch (e) {
+    /* Vroeg een licht scherm toch iets uit een bouwles: laad de lessen en teken het opnieuw. */
+    if (bouwKlaar() || !String(e).includes('Bouwles nog niet geladen')) throw e;
+    console.warn('Schakel: bouwlessen nodig voor %s', location.hash, (e as Error).stack);
+    later();
+  }
+}
+function routeNow(): void {
   leaveLessonLinks();
   const renamed = RENAMED[location.hash.slice(1).split('?')[0]];
   if (renamed) { location.replace('#' + renamed); return; }
@@ -975,6 +998,10 @@ document.addEventListener('click', (e) => {
   if (a) onthoudHerkomst(a.getAttribute('href')!, location.hash);
 }, true);
 window.addEventListener('hashchange', () => { if (!openInsideLesson()) route(); });
+/* Vangnet: vraagt een scherm later (na een await) toch iets uit een bouwles die nog niet geladen is, laad dan de lessen en teken het scherm opnieuw. */
+const nogNietGeladen = (e: unknown): boolean => !bouwKlaar() && String((e as Error)?.message ?? e).includes('Bouwles nog niet geladen');
+window.addEventListener('error', (e) => { if (nogNietGeladen(e.error)) { e.preventDefault(); void loadBouwLessen().then(route); } });
+window.addEventListener('unhandledrejection', (e) => { if (nogNietGeladen(e.reason)) { e.preventDefault(); void loadBouwLessen().then(route); } });
 /* De hoogte van de lesbalk bovenin, voor alles wat er vast onder blijft staan (de opdracht bij Proberen). */
 {
   let seen: Element | null = null;

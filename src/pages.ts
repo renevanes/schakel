@@ -29,7 +29,8 @@ import { chapterKits, kits, mergedKit } from './kits';
 import { dateText, shops } from './content/catalogus';
 import { PAD_PROGRAMMA } from './content/pad-programma';
 import { applyExtra, priceChanges, readShareCode, seenKey, shareCode, shippingCost, cartLink, choicesOf, filterPlan, groupPlan, orderList, partKind, planOrder, quickOrder, type Kind, type OrderFilter, type PlanLine, type ShopMode } from './order';
-import { setLevel, lessonGuide, $, C, LOG, VERSION, doneCount, euro, exportCode, icon, importCode, uiIcon, install, nextLesson, save, store, view, type Store } from './shared';
+import { bouwKlaar } from './bouw-laden';
+import { loadBouwLessen, setLevel, lessonGuide, $, C, LOG, VERSION, doneCount, euro, exportCode, icon, importCode, uiIcon, install, nextLesson, save, store, view, type Store } from './shared';
 import { lang, setLang, t } from './i18n';
 import { startQuestions, wireQuestions } from './start-questions';
 import { recentQuestion } from './lesson-links';
@@ -98,13 +99,15 @@ export function renderHome(): void {
   const planEl = $('#lamp-plan'), preview = $('#lamp-preview'), toggle = $('#lamp-switch'), switchView = $('#lamp-view');
   let plan: BoardPlan | undefined;
   function show(pressed: boolean) {
-    const st = { S: pressed }, leds = lamp.logic(st, {}, {});
+    /* De seinlamp is één knop en één lampje: zolang de bouwles zelf nog niet geladen is (laden per pad), volgt het lampje gewoon de knop. */
+    const st = { S: pressed }, leds = bouwKlaar() ? lamp.logic(st, {}, {}) : { D1: pressed ? 1 : 0 };
     plan?.apply(st, leds);
     toggle.setAttribute('aria-pressed', String(pressed));
     preview.classList.toggle('is-lit', !!leds.D1);
     $('#lamp-result').textContent = leds.D1 ? t('1 · Lampje aan') : t('0 · Lampje uit');
   }
   switchView.onclick = () => {
+    if (!bouwKlaar()) { void loadBouwLessen().then(() => switchView.click()); return; }
     planEl.hidden = !planEl.hidden;
     $('.signal-label', preview).hidden = !planEl.hidden;
     if (!planEl.hidden) {
