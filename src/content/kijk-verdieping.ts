@@ -90,7 +90,7 @@ export const KIJK_VERDIEPING: Record<string, PcCard[]> = {
       } },
   ],
   'pc-samenstellen': [
-    { h: ['Reken mee: genoeg watt', 'Work it out: enough watts'], p: ['Processor 125 watt, videokaart 220 watt, plus 75 voor de rest: 420 watt. Een derde meer is 560 watt. Een voeding van 600 watt is dan een goede keus.', 'Processor 125 watts, graphics card 220 watts, plus 75 for the rest: 420 watts. A third more is 560 watts. A 600 watt power supply is then a good choice.'],
+    { h: ['Reken mee: genoeg watt', 'Work it out: enough watts'], p: ['Processor 125 watt, videokaart 220 watt, plus 75 voor de rest: 420 watt. Een derde meer is 560 watt. Een voeding van 600 watt is dan een goede keus. Met die ruimte blijft de voeding koel en stil, en kun je later nog een sterkere videokaart plaatsen.', 'Processor 125 watts, graphics card 220 watts, plus 75 for the rest: 420 watts. A third more is 560 watts. A 600 watt power supply is then a good choice. With that headroom the power supply stays cool and quiet, and you can still fit a stronger graphics card later.'],
       levels: {
         bouwer: ['Let ook op pieken: een videokaart trekt soms heel even veel meer dan zijn opgegeven vermogen. Een goede voeding vangt dat op zonder uit te vallen.', 'Also watch out for peaks: a graphics card sometimes briefly draws much more than its rated power. A good power supply handles that without shutting down.'],
         maker: ['Nieuwe voedingen volgen een norm die korte pieken tot twee keer het opgegeven vermogen toestaat, en hebben een eigen dikke aansluiting voor de videokaart.', 'New power supplies follow a standard that allows short peaks of up to twice the rated power, and have their own thick connector for the graphics card.'],
