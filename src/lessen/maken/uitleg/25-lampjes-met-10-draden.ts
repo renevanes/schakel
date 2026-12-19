@@ -1,0 +1,86 @@
+import { les } from '../../les';
+
+export default les({
+  slug: "maak-25-lampjes-met-10-draden",
+  titel: ["25 lampjes met 10 draden", "25 lights with 10 wires"],
+  doel: ["Ontdek hoe een bordje 25 lampjes aanstuurt met maar 10 draden, en waarom je dat knipperen niet ziet.", "Discover how a board drives 25 lights with only 10 wires, and why you do not see the blinking."],
+  leer: ["De lampjes zitten in rijen en kolommen. Het bordje zet steeds één rij tegelijk aan, heel snel na elkaar. Je oog is te traag om dat te zien en ziet een stilstaand plaatje. Zo heb je maar 10 draden nodig in plaats van 25.", "The lights sit in rows and columns. The board switches on one row at a time, very quickly one after another. Your eye is too slow to see that and sees a still picture. That way you need only 10 wires instead of 25."],
+  kaarten: [
+    {
+      kop: ["Te weinig pinnen", "Too few pins"],
+      tekst: ["Elk lampje apart aansluiten kost 25 draden naar 25 pinnen. Zoveel pinnen heeft een klein chipje niet over. Daarom zitten de lampjes in een raster: elk lampje hangt tussen een rijdraad en een kolomdraad. Vijf rijen en vijf kolommen zijn samen tien draden.", "Connecting each light separately takes 25 wires to 25 pins. A small chip does not have that many pins to spare. That is why the lights sit in a grid: each light hangs between a row wire and a column wire. Five rows and five columns are ten wires together."],
+      bouwer: ["Een lampje gaat alleen aan als zijn rijdraad stroom geeft en zijn kolomdraad stroom afvoert. Zet je rij 2 en kolom 3 aan, dan brandt precies het lampje op die kruising.", "A light only switches on when its row wire gives current and its column wire takes it away. Switch on row 2 and column 3, and exactly the light at that crossing lights up."],
+      maker: ["Een raster van r rijen en k kolommen kost r + k pinnen voor r × k lampjes. Bij 8 × 8 is dat 16 pinnen voor 64 lampjes. Een lampje laat stroom maar één kant op door, zodat er geen stroom via andere lampjes terug kan lopen.", "A grid of r rows and k columns costs r + k pins for r × k lights. For 8 × 8 that is 16 pins for 64 lights. A light only lets current through one way, so no current can flow back through other lights."]
+    },
+    {
+      kop: ["Eén rij tegelijk", "One row at a time"],
+      tekst: ["Wil je een plaatje laten zien, dan gaat dat niet in één keer. Zet je twee rijen tegelijk aan, dan gaan ook lampjes aan die uit moeten. Daarom laat het bordje eerst rij 1 zien, dan rij 2, dan rij 3, en zo door, steeds weer opnieuw.", "If you want to show a picture, it cannot be done in one go. If you switch on two rows at once, lights that should be off also come on. That is why the board shows row 1 first, then row 2, then row 3, and so on, again and again."],
+      bouwer: ["Dat om de beurt aanzetten heet multiplexen. Een stukje van het programma op de achtergrond doet het voor je: jij zegt welk plaatje je wilt, en het bordje loopt de rijen zelf af.", "Switching on in turns like that is called multiplexing. A part of the program in the background does it for you: you say which picture you want, and the board goes through the rows by itself."],
+      maker: ["Op de micro:bit loopt een timer die zo’n paar honderd keer per seconde een onderbreking geeft om de volgende rij te tonen. Elk lampje brandt dus maar een vijfde van de tijd; daarom stuurt het bordje er per keer wat meer stroom door.", "On the micro:bit a timer runs that gives an interruption a few hundred times per second to show the next row. So each light only burns a fifth of the time; that is why the board sends a bit more current through it each time."]
+    },
+    {
+      kop: ["Je oog is te traag", "Your eye is too slow"],
+      tekst: ["Een lampje dat heel snel aan en uit gaat, zie je als een lampje dat gewoon brandt. Je oog en hersenen middelen het licht uit over een fractie van een seconde. Een film werkt net zo: losse plaatjes die snel na elkaar komen.", "A light that switches on and off very fast looks like a light that is simply on. Your eye and brain average the light over a fraction of a second. A film works the same way: separate pictures that come quickly one after another."],
+      bouwer: ["Boven ongeveer 60 keer per seconde zie je bijna geen flikkering meer. Beweeg je het bordje snel of film je het met een telefoon, dan zie je soms wel strepen: dan valt het knipperen op.", "Above about 60 times per second you hardly see any flicker. If you move the board fast or film it with a phone, you sometimes do see stripes: then the blinking shows."],
+      maker: ["De grens waarboven flikkeren verdwijnt, heet de flikkerfusiefrequentie; voor het midden van je blikveld ligt die rond 50 tot 90 Hz. Ook de helderheid kan zo: door een lampje een deel van de tijd uit te laten, lijkt het zwakker. De micro:bit kent zo negen standen van helderheid.", "The limit above which flickering disappears is called the flicker fusion frequency; for the centre of your view it is around 50 to 90 Hz. Brightness works the same way: by leaving a light off part of the time, it looks dimmer. The micro:bit has nine brightness levels this way."]
+    },
+    {
+      kop: ["Overal om je heen", "All around you"],
+      tekst: ["Hetzelfde trucje zit in klokjes, scorebord en wekker met cijfers van lampjes, en in grote lichtkranten. Ook een toetsenbord gebruikt een raster: het kijkt rij voor rij welke toets is ingedrukt, zodat honderd toetsen niet honderd draden nodig hebben.", "The same trick is in clocks, scoreboards and alarm clocks with digits made of lights, and in large scrolling signs. A keyboard also uses a grid: it checks row by row which key is pressed, so a hundred keys do not need a hundred wires."],
+      bouwer: ["Bij een toetsenbord zet de chip één rij onder spanning en leest dan alle kolommen. Twee toetsen tegelijk is geen probleem, maar bij drie kan er een spooktoets verschijnen. Dure toetsenborden hebben daarom een diode per toets.", "With a keyboard the chip puts one row under voltage and then reads all the columns. Two keys at once is no problem, but with three a ghost key can appear. Expensive keyboards therefore have a diode per key."],
+      maker: ["Een spooktoets (ghosting) ontstaat doordat stroom via drie ingedrukte toetsen een omweg vindt naar een vierde kruising. Een diode per toets laat stroom maar één kant op en voorkomt dat. Grote ledschermen combineren multiplexen met schuifregisters die rijen bits doorschuiven.", "A ghost key (ghosting) happens because current finds a detour through three pressed keys to a fourth crossing. A diode per key lets current only one way and prevents that. Large LED screens combine multiplexing with shift registers that shift rows of bits along."]
+    },
+    {
+      kop: ["Plaatjes en letters in het geheugen", "Pictures and letters in memory"],
+      tekst: ["Een plaatje op de lampjes is voor het bordje een rij van 25 getallen: voor elk lampje hoe fel het moet zijn. Een letter haalt het uit een tabel waarin voor elke letter een plaatje van 5 bij 5 staat. Laat je tekst lopen, dan schuift het bordje steeds één kolom op.", "A picture on the lights is, for the board, a row of 25 numbers: for each light how bright it should be. A letter comes from a table holding a 5-by-5 picture for every letter. If you make text scroll, the board shifts one column at a time."],
+      bouwer: ["Zo’n tabel met plaatjes van letters heet een lettertype (font). Omdat het raster maar 5 lampjes breed is, past er maar één letter tegelijk op; daarom loopt tekst van rechts naar links voorbij.", "Such a table of letter pictures is called a font. Because the grid is only 5 lights wide, only one letter fits at a time; that is why text runs past from right to left."],
+      maker: ["Elke letter kost 5 bytes: per kolom 5 bits voor aan of uit. Een heel alfabet met cijfers en tekens past in een paar honderd bytes. Bij lopende tekst schuift het bordje ongeveer elke 150 ms een kolom op; dat getal kun je zelf kiezen.", "Each letter costs 5 bytes: per column 5 bits for on or off. A whole alphabet with digits and symbols fits in a few hundred bytes. With scrolling text the board shifts a column about every 150 ms; you can choose that number yourself."]
+    }
+  ],
+  proef: {
+    w: "maak-draden",
+    kop: ["Hoeveel draden?", "How many wires?"],
+    tekst: ["Een raster heeft evenveel rijen als kolommen. Kies hoeveel draden je nodig hebt.", "A grid has as many rows as columns. Choose how many wires you need."],
+    opdracht: ["Kies alle vier goed.", "Choose all four correctly."]
+  },
+  vragen: [
+    {
+      q: ["Waarom zitten de lampjes in een raster van rijen en kolommen?", "Why are the lights in a grid of rows and columns?"],
+      opts: [
+        ["Zo heb je veel minder draden en pinnen nodig", "That way you need far fewer wires and pins"],
+        ["Zo branden ze allemaal tegelijk feller", "That way they all burn brighter at once"],
+        ["Zo kunnen ze ook geluid maken", "That way they can also make sound"],
+        ["Zo gaan de batterijen nooit leeg", "That way the batteries never run out"]
+      ],
+      a: 0,
+      why: ["Tien draden voor 25 lampjes in plaats van 25.", "Ten wires for 25 lights instead of 25."]
+    },
+    {
+      q: ["Waarom zie je de rijen niet om de beurt aangaan?", "Why do you not see the rows switching on in turns?"],
+      opts: [
+        ["Het gaat sneller dan je oog kan volgen", "It goes faster than your eye can follow"],
+        ["De rijen gaan echt allemaal tegelijk aan", "The rows really do all switch on at once"],
+        ["Het bordje doet het alleen als je niet kijkt", "The board only does it when you are not looking"],
+        ["De lampjes onthouden zelf hun licht", "The lights remember their own light"]
+      ],
+      a: 0,
+      why: ["Honderden keren per seconde is te snel voor je oog.", "Hundreds of times per second is too fast for your eye."]
+    },
+    {
+      q: ["Hoeveel draden heeft een raster van 8 bij 8 lampjes nodig?", "How many wires does a grid of 8 by 8 lights need?"],
+      opts: [
+        ["16", "16"],
+        ["64", "64"],
+        ["8", "8"],
+        ["32", "32"]
+      ],
+      a: 0,
+      why: ["8 rijen plus 8 kolommen.", "8 rows plus 8 columns."]
+    }
+  ],
+  kern: [
+    ["In een raster hangt elk lampje tussen een rijdraad en een kolomdraad: 25 lampjes met 10 draden.", "In a grid each light hangs between a row wire and a column wire: 25 lights with 10 wires."],
+    ["Het bordje zet steeds één rij tegelijk aan, honderden keren per seconde.", "The board switches on one row at a time, hundreds of times per second."],
+    ["Je oog is te traag om dat knipperen te zien en ziet een stilstaand plaatje.", "Your eye is too slow to see that blinking and sees a still picture."]
+  ]
+});

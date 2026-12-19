@@ -1,0 +1,86 @@
+import { les } from '../../les';
+
+export default les({
+  slug: "maak-afstand-meten-met-geluid",
+  titel: ["Afstand meten met geluid", "Measuring distance with sound"],
+  doel: ["Ontdek hoe een robot met een piepje dat je niet hoort meet hoe ver de muur is.", "Discover how a robot measures how far away the wall is with a beep you cannot hear."],
+  leer: ["De afstandsmeter stuurt een kort piepje dat te hoog is om te horen. Het geluid kaatst terug tegen de muur. De meter meet hoe lang het duurde. Geluid gaat 343 meter per seconde; omdat het heen en terug ging, deel je door twee.", "The distance meter sends a short beep that is too high to hear. The sound bounces back off the wall. The meter measures how long it took. Sound travels 343 metres per second; because it went there and back, you divide by two."],
+  kaarten: [
+    {
+      kop: ["Twee ogen die horen", "Two eyes that hear"],
+      tekst: ["Op de voorkant van de robotauto zitten twee ronde dingen die op ogen lijken. Het ene is een luidsprekertje, het andere een microfoontje. Het ene stuurt een piepje, het andere luistert naar de echo. Zo werkt een vleermuis ook.", "On the front of the robot car there are two round things that look like eyes. One is a small speaker, the other a small microphone. One sends a beep, the other listens for the echo. A bat works this way too."],
+      bouwer: ["Het piepje is ultrageluid van 40.000 trillingen per seconde, veel te hoog voor mensen. De sensor stuurt er acht van achter elkaar en meet dan hoe lang het duurt tot de echo terug is.", "The beep is ultrasound of 40,000 vibrations per second, far too high for people. The sensor sends eight of them in a row and then measures how long it takes until the echo is back."],
+      maker: ["Het bordje geeft een startpuls van 10 µs op de TRIG-pin. De sensor zet daarna de ECHO-pin hoog tot de echo binnen is; de lengte van die puls is de looptijd. Het bordje meet die pulsbreedte in microseconden.", "The board gives a 10 µs start pulse on the TRIG pin. The sensor then sets the ECHO pin high until the echo is in; the length of that pulse is the travel time. The board measures that pulse width in microseconds."]
+    },
+    {
+      kop: ["Tijd wordt afstand", "Time becomes distance"],
+      tekst: ["Geluid gaat in lucht ongeveer 343 meter per seconde, dat is 34 centimeter per milliseconde. Het piepje gaat heen en terug. Was het 2 milliseconden onderweg, dan is het 68 centimeter gereisd, en staat de muur 34 centimeter weg.", "Sound travels about 343 metres per second in air, which is 34 centimetres per millisecond. The beep goes there and back. If it was 2 milliseconds on its way, it travelled 68 centimetres, and the wall is 34 centimetres away."],
+      bouwer: ["Afstand = tijd × geluidssnelheid ÷ 2. In centimeters: tijd in microseconden gedeeld door 58. De meeste blokken voor de robotauto rekenen dat al voor je uit.", "Distance = time × speed of sound ÷ 2. In centimetres: time in microseconds divided by 58. Most blocks for the robot car already work that out for you."],
+      maker: ["De geluidssnelheid hangt af van de temperatuur: ongeveer 331 + 0,6 × T m/s. Bij 0 °C is dat 331, bij 30 °C 349 m/s: een verschil van 5 procent. Voor precieze metingen meet je dus ook de temperatuur.", "The speed of sound depends on the temperature: about 331 + 0.6 × T m/s. At 0 °C that is 331, at 30 °C 349 m/s: a difference of 5 percent. For precise measurements you therefore also measure the temperature."]
+    },
+    {
+      kop: ["Wat hij niet ziet", "What it does not see"],
+      tekst: ["Een afstandsmeter met geluid kan zich vergissen. Een zachte knuffel slikt het geluid op. Een muur die schuin staat kaatst het piepje weg. En iets heel dichtbij, onder de 2 centimeter, is te snel terug om te meten.", "A distance meter with sound can be wrong. A soft cuddly toy swallows the sound. A wall at a slant bounces the beep away. And something very close, under 2 centimetres, is back too fast to measure."],
+      bouwer: ["Het piepje gaat als een kegel van zo’n 30 graden breed naar voren. Een smalle stoelpoot kan hij missen of te ver zien. Daarom laat je de robot een paar keer meten en neemt het midden van die metingen.", "The beep goes forward as a cone about 30 degrees wide. A narrow chair leg it can miss or see as too far away. That is why you let the robot measure a few times and take the middle of those measurements."],
+      maker: ["Het bereik is ongeveer 2 cm tot 4 m. Komt er geen echo, dan geeft de sensor na zo’n 38 ms op. Het midden van een paar metingen (de mediaan) haalt uitschieters beter weg dan het gemiddelde.", "The range is about 2 cm to 4 m. If no echo comes, the sensor gives up after about 38 ms. The middle of a few measurements (the median) removes outliers better than the average."]
+    },
+    {
+      kop: ["Waar het nog meer zit", "Where else it is"],
+      tekst: ["Parkeersensoren in een auto piepen sneller als je dichter bij een paal komt. Ze werken net zo, met ultrageluid. Een echo bij de dokter en een schip dat de diepte van het water meet ook.", "Parking sensors in a car beep faster as you get closer to a post. They work the same way, with ultrasound. An ultrasound scan at the doctor and a ship measuring the depth of the water do too."],
+      bouwer: ["Andere robots meten afstand met licht in plaats van geluid: een laser stuurt een flitsje en meet hoe lang het licht onderweg is. Dat heet lidar. Licht is zo snel dat de chip in picoseconden moet kunnen meten.", "Other robots measure distance with light instead of sound: a laser sends a flash and measures how long the light is on its way. That is called lidar. Light is so fast that the chip has to be able to measure in picoseconds."],
+      maker: ["Licht legt 30 cm af in 1 ns, dus 1 cm nauwkeurig vraagt zo’n 67 ps tijdmeting. Kleine lasersensoren (time of flight) doen dat door duizenden flitsen te middelen. Robotstofzuigers draaien een lidar rond voor een kaart van de kamer.", "Light travels 30 cm in 1 ns, so 1 cm accuracy requires about 67 ps of timing. Small laser sensors (time of flight) do that by averaging thousands of flashes. Robot vacuum cleaners spin a lidar round for a map of the room."]
+    },
+    {
+      kop: ["Meten terwijl je rijdt", "Measuring while driving"],
+      tekst: ["Een robot die rijdt, moet op tijd remmen. Rijdt hij 30 centimeter per seconde en meet hij maar twee keer per seconde, dan kan hij 15 centimeter verder zijn voordat hij de muur ziet. Daarom meet een robot vaak, en stopt hij al ruim voor de muur.", "A robot that drives has to brake in time. If it drives 30 centimetres per second and measures only twice per second, it can be 15 centimetres further before it sees the wall. That is why a robot measures often, and stops well before the wall."],
+      bouwer: ["Tussen twee metingen moet je even wachten, zodat de echo van de vorige meting weg is. Staan er twee robots met een afstandsmeter bij elkaar, dan kunnen ze elkaars piepjes horen en verkeerd meten.", "Between two measurements you have to wait a moment, so that the echo of the previous measurement is gone. If two robots with a distance meter are near each other, they can hear each other’s beeps and measure wrongly."],
+      maker: ["Wacht minstens 60 ms tussen metingen: dan zijn echo’s van verder dan 4 m uitgestorven. Dat geeft hooguit zo’n 16 metingen per seconde. Remafstand = snelheid × (tijd tussen metingen + reactietijd) + uitrolafstand van de wielen.", "Wait at least 60 ms between measurements: then echoes from further than 4 m have died out. That gives at most about 16 measurements per second. Braking distance = speed × (time between measurements + reaction time) + the rolling distance of the wheels."]
+    }
+  ],
+  proef: {
+    w: "maak-echo",
+    kop: ["Hoe ver is de muur?", "How far is the wall?"],
+    tekst: ["De echo was zoveel milliseconden onderweg, heen en terug. Kies hoe ver de muur is.", "The echo was this many milliseconds on its way, there and back. Choose how far the wall is."],
+    opdracht: ["Kies alle vier goed.", "Choose all four correctly."]
+  },
+  vragen: [
+    {
+      q: ["Waarom deel je de afstand van het geluid door twee?", "Why do you divide the distance of the sound by two?"],
+      opts: [
+        ["Het geluid ging heen naar de muur en weer terug", "The sound went to the wall and back again"],
+        ["Er zitten twee ogen op de sensor", "There are two eyes on the sensor"],
+        ["Geluid gaat half zo snel als je denkt", "Sound travels half as fast as you think"],
+        ["De robot rijdt intussen half zo ver", "The robot drives half as far meanwhile"]
+      ],
+      a: 0,
+      why: ["De tijd is voor heen én terug.", "The time is for there and back."]
+    },
+    {
+      q: ["Waarom hoor je het piepje van de afstandsmeter niet?", "Why do you not hear the beep of the distance meter?"],
+      opts: [
+        ["Het is veel te hoog voor menselijke oren", "It is far too high for human ears"],
+        ["Het is te zacht om iets mee te doen", "It is too soft to do anything with"],
+        ["Het gaat sneller dan het licht", "It travels faster than light"],
+        ["De sensor maakt alleen licht", "The sensor only makes light"]
+      ],
+      a: 0,
+      why: ["40.000 trillingen per seconde is ultrageluid.", "40,000 vibrations per second is ultrasound."]
+    },
+    {
+      q: ["Welk ding ziet de afstandsmeter het slechtst?", "Which thing does the distance meter see worst?"],
+      opts: [
+        ["Een zachte knuffel", "A soft cuddly toy"],
+        ["Een harde muur recht voor hem", "A hard wall straight in front of it"],
+        ["Een kartonnen doos", "A cardboard box"],
+        ["Een houten deur", "A wooden door"]
+      ],
+      a: 0,
+      why: ["Zachte dingen slikken het geluid op.", "Soft things swallow the sound."]
+    }
+  ],
+  kern: [
+    ["De afstandsmeter stuurt een piepje dat te hoog is om te horen en luistert naar de echo.", "The distance meter sends a beep too high to hear and listens for the echo."],
+    ["Afstand is tijd maal 34 centimeter per milliseconde, gedeeld door twee.", "Distance is time times 34 centimetres per millisecond, divided by two."],
+    ["Zachte en schuine dingen kaatsen het geluid slecht terug.", "Soft and slanted things reflect the sound badly."]
+  ]
+});

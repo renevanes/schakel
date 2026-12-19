@@ -1,0 +1,87 @@
+import { les } from '../../les';
+
+export default les({
+  slug: "maak-binnen-flash-en-werkgeheugen",
+  titel: ["Flash en werkgeheugen", "Flash and working memory"],
+  doel: ["Ontdek wat er in het flashgeheugen staat, wat in het werkgeheugen, en waarom het werkgeheugen zo snel vol is.", "Discover what is in flash memory, what is in working memory, and why the working memory fills up so quickly."],
+  leer: ["Een bordje heeft twee soorten geheugen. In het flashgeheugen staat je programma; dat blijft bewaard zonder stroom. In het werkgeheugen staan de getallen die tijdens het draaien veranderen; dat is leeg na een herstart. Werkgeheugen is veel kleiner, dus daar zit meestal de grens.", "A board has two kinds of memory. Flash memory holds your program; that stays without power. Working memory holds the numbers that change while running; that is empty after a restart. Working memory is much smaller, so that is usually where the limit is."],
+  kaarten: [
+    {
+      kop: ["Twee soorten geheugen", "Two kinds of memory"],
+      tekst: ["Het programma dat je op een bordje zet, gaat naar het flashgeheugen. Dat onthoudt alles, ook als je de stroom eraf haalt. Wat je programma tijdens het draaien bijhoudt, zoals een teller of een meting, staat in het werkgeheugen. Dat is weg als de stroom eraf gaat.", "The program you put on a board goes to flash memory. That remembers everything, even when you take the power away. What your program keeps track of while running, like a counter or a measurement, is in working memory. That is gone when the power goes."],
+      bouwer: ["De micro:bit heeft 512 kilobyte flashgeheugen en 128 kilobyte werkgeheugen. Een laptop heeft miljoenen keren meer. Een programma voor een bordje moet dus zuinig zijn, vooral met werkgeheugen.", "The micro:bit has 512 kilobytes of flash memory and 128 kilobytes of working memory. A laptop has millions of times more. So a program for a board has to be economical, especially with working memory."],
+      maker: ["Werkgeheugen in een chip bestaat uit zes transistors per bit; dat neemt veel ruimte in. Flashgeheugen heeft één transistor per bit, of zelfs meerdere bits per transistor. Daarom is flash op dezelfde chip vier tot acht keer zo groot.", "Working memory in a chip consists of six transistors per bit; that takes a lot of space. Flash memory has one transistor per bit, or even several bits per transistor. That is why flash on the same chip is four to eight times as big."]
+    },
+    {
+      kop: ["Wat waar staat", "What goes where"],
+      tekst: ["Alles wat niet verandert, kan in het flashgeheugen blijven: de opdrachten van je programma, een vast plaatje, een vaste tekst. Alles wat verandert, moet in het werkgeheugen: de stand van een teller, de laatste meting, een lijst die groeit.", "Everything that does not change can stay in flash memory: the instructions of your program, a fixed picture, a fixed text. Everything that changes must be in working memory: the state of a counter, the latest measurement, a list that grows."],
+      bouwer: ["De processor leest de opdrachten rechtstreeks uit het flashgeheugen. Vaste tabellen kunnen daar ook blijven. Pas als je iets wilt veranderen, moet het naar het werkgeheugen.", "The processor reads the instructions straight from flash memory. Fixed tables can stay there too. Only when you want to change something does it have to go to working memory."],
+      maker: ["In C zet const een tabel in flash; zonder const wordt hij bij het opstarten naar werkgeheugen gekopieerd en kost hij dubbel ruimte. Flash lezen is trager dan werkgeheugen, daarom heeft de chip een kleine buffer die de laatste stukjes flash bewaart.", "In C const puts a table in flash; without const it is copied to working memory at start-up and costs twice the space. Reading flash is slower than working memory, which is why the chip has a small buffer that keeps the latest bits of flash."]
+    },
+    {
+      kop: ["De stapel en de rest", "The stack and the rest"],
+      tekst: ["Het werkgeheugen is in stukken verdeeld. Onderaan staan de vaste getallen van je programma. Bovenaan staat de stapel: daar onthoudt de processor waar hij terug moet na een functie, en wat de getallen in die functie zijn. In het midden is ruimte voor alles wat je programma onderweg aanvraagt.", "Working memory is divided into pieces. At the bottom are the fixed numbers of your program. At the top is the stack: there the processor remembers where to go back to after a function, and what the numbers in that function are. In the middle there is room for everything your program requests along the way."],
+      bouwer: ["De stapel groeit naar beneden bij elke functie die een andere functie aanroept, en krimpt weer als die klaar is. Het middenstuk groeit naar boven als je programma nieuwe lijsten of teksten maakt. Raken ze elkaar, dan is het geheugen op.", "The stack grows downward with every function that calls another function, and shrinks again when it is done. The middle piece grows upward when your program makes new lists or texts. If they meet, memory has run out."],
+      maker: ["Een functie die zichzelf telkens aanroept, legt elke keer een nieuw bord op de stapel. Duizend keer diep met 64 bytes per keer is al 64 kilobyte. Veel chips zetten een bewaakte grens onder de stapel, zodat je een duidelijke fout krijgt in plaats van stilletjes overschreven getallen.", "A function that keeps calling itself puts a new plate on the stack each time. A thousand levels deep at 64 bytes each is already 64 kilobytes. Many chips put a guarded limit below the stack, so you get a clear error instead of silently overwritten numbers."]
+    },
+    {
+      kop: ["Waarom MicroPython meer nodig heeft", "Why MicroPython needs more"],
+      tekst: ["Op een bordje met MicroPython staat eerst een heel programma in het flashgeheugen: de taal zelf. Jouw programma staat er als tekst naast. Bij het starten leest MicroPython je tekst en zet hij hem om in opdrachten in het werkgeheugen.", "On a board with MicroPython there is first a whole program in flash memory: the language itself. Your program sits next to it as text. At the start MicroPython reads your text and turns it into instructions in working memory."],
+      bouwer: ["Elk getal en elke tekst in MicroPython kost meer ruimte dan in C, omdat de taal bijhoudt wat voor soort waarde het is. Werkgeheugen dat je niet meer gebruikt, ruimt MicroPython af en toe op; dat heet de vuilnisophaler.", "Every number and every text in MicroPython takes more space than in C, because the language keeps track of what kind of value it is. Working memory you no longer use is cleared by MicroPython now and then; that is called the garbage collector."],
+      maker: ["Na lang draaien raakt het werkgeheugen versnipperd: genoeg ruimte in totaal, maar geen groot genoeg stuk aan één geheel. Maak grote lijsten daarom aan het begin en hergebruik ze. Met gc.mem_free() zie je hoeveel er vrij is.", "After running for a long time working memory gets fragmented: enough space in total, but no piece big enough in one go. So make big lists at the start and reuse them. With gc.mem_free() you see how much is free."]
+    },
+    {
+      kop: ["Bewaren na een herstart", "Keeping after a restart"],
+      tekst: ["Wil je iets onthouden na een herstart, zoals het wachtwoord van je wifi of de hoogste meting ooit, dan moet het in het flashgeheugen. Je programma kan daar zelf ook in schrijven, maar niet te vaak.", "If you want to remember something after a restart, like the password of your wifi or the highest measurement ever, it has to go in flash memory. Your program can write there itself too, but not too often."],
+      bouwer: ["Een stukje flashgeheugen kun je maar zo’n 10.000 tot 100.000 keer wissen. Schrijf je elke seconde een meting, dan is het na een paar dagen versleten. Bewaar daarom alleen wat echt moet, en niet vaker dan nodig.", "A piece of flash memory can only be erased around 10,000 to 100,000 times. If you write a measurement every second, it is worn out after a few days. So only keep what really has to be kept, and not more often than needed."],
+      maker: ["Flash wis je per blok van meestal 4 kilobyte, en een gewist blok bestaat uit enen. Een bestandssysteem op het bordje spreidt het schrijven over alle blokken, zodat ze gelijk slijten. Het ESP32-bordje bewaart kleine instellingen in een apart deel dat daar speciaal voor gemaakt is.", "Flash is erased per block of usually 4 kilobytes, and an erased block consists of ones. A file system on the board spreads the writing over all blocks, so they wear evenly. The ESP32 board keeps small settings in a separate part made especially for that."]
+    }
+  ],
+  proef: {
+    w: "maak-binnen-geheugen",
+    kop: ["Flash of werkgeheugen?", "Flash or working memory?"],
+    tekst: ["Tik bij elk ding aan waar het hoort: in het flashgeheugen of in het werkgeheugen.", "For each thing, tap where it belongs: in flash memory or in working memory."],
+    opdracht: ["Zet alle zes goed.", "Put all six right."]
+  },
+  vragen: [
+    {
+      q: ["Wat staat er in het werkgeheugen van een bordje?", "What is in the working memory of a board?"],
+      opts: [
+        ["De getallen die veranderen terwijl je programma draait", "The numbers that change while your program runs"],
+        ["De opdrachten van je programma, ook na een herstart", "The instructions of your program, even after a restart"],
+        ["Het wachtwoord van je wifi zodat het bewaard blijft", "The password of your wifi so that it is kept"],
+        ["Alleen de vaste plaatjes die het bordje kan laten zien", "Only the fixed pictures the board can show"]
+      ],
+      a: 0,
+      why: ["Werkgeheugen is snel, maar vergeet alles zonder stroom.", "Working memory is fast, but forgets everything without power."]
+    },
+    {
+      q: ["Waarom schrijf je niet elke seconde een meting in het flashgeheugen?", "Why do you not write a measurement into flash memory every second?"],
+      opts: [
+        ["Flash slijt: een blok kun je maar een beperkt aantal keer wissen", "Flash wears out: a block can only be erased a limited number of times"],
+        ["Flash vergeet alles wat erin staat als de stroom eraf gaat", "Flash forgets everything in it when the power goes off"],
+        ["Het programma loopt dan vast omdat de klok stopt", "The program then gets stuck because the clock stops"],
+        ["De meting wordt dan elke keer een stukje minder precies", "The measurement then gets a bit less precise each time"]
+      ],
+      a: 0,
+      why: ["Na een paar dagen elke seconde schrijven is het versleten.", "After a few days of writing every second it is worn out."]
+    },
+    {
+      q: ["Wat staat er op de stapel? Kies er twee.", "What is on the stack? Choose two."],
+      opts: [
+        ["Waar de processor terug moet na een functie", "Where the processor has to go back to after a function"],
+        ["De getallen van een functie die nu draait", "The numbers of a function that is running now"],
+        ["Het hele programma zoals je het geschreven hebt", "The whole program as you wrote it"],
+        ["De instellingen die na een herstart moeten blijven", "The settings that must remain after a restart"]
+      ],
+      a: [0, 1],
+      why: ["De stapel groeit met elke functie en krimpt als die klaar is.", "The stack grows with every function and shrinks when it is done."],
+      kind: "multiple"
+    }
+  ],
+  kern: [
+    ["Flashgeheugen bewaart je programma zonder stroom; werkgeheugen houdt wat verandert.", "Flash memory keeps your program without power; working memory holds what changes."],
+    ["Werkgeheugen is veel kleiner, en de stapel en je lijsten groeien naar elkaar toe.", "Working memory is much smaller, and the stack and your lists grow towards each other."],
+    ["Flash slijt bij vaak wissen, dus bewaar alleen wat na een herstart moet blijven.", "Flash wears with frequent erasing, so only keep what must remain after a restart."]
+  ]
+});

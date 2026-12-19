@@ -14,8 +14,7 @@ import { APP_LESSEN } from '../lessen/apparaten';
 import { AI_LESSEN, AI_TECH_LESSEN } from '../lessen/ai';
 import { DIEP_LESSEN, GESCHIEDENIS_LESSEN, IDEEEN_LESSEN, PC_LESSEN, REKEN_LESSEN, SOFTWARE_LESSEN, TOEKOMST_LESSEN, VAK_LESSEN, VERHAAL_LESSEN } from '../lessen/computer';
 import { kernVan } from '../lessen/les';
-import { MAAK_KERNPUNTEN } from './maken-uitleg-kernpunten';
-import { MAAK_BINNEN_KERNPUNTEN } from './maken-binnen-kernpunten';
+import { AI_PROGRAMMEREN, BINNEN, DATA, SOFTWARE, UITLEG } from '../lessen/maken';
 
 export type Point = [nl: string, en: string];
 
@@ -40,8 +39,11 @@ export const KERNPUNTEN: Record<string, Point[]> = {
   ...kernVan(GESCHIEDENIS_LESSEN),
   ...kernVan(TOEKOMST_LESSEN),
   ...kernVan(IDEEEN_LESSEN),
-  ...MAAK_KERNPUNTEN,
-  ...MAAK_BINNEN_KERNPUNTEN,
+  ...kernVan(DATA),
+  ...kernVan(UITLEG),
+  ...kernVan(BINNEN),
+  ...kernVan(SOFTWARE),
+  ...kernVan(AI_PROGRAMMEREN),
   'verhaal-apparaten-wat-een-signaal-is': [
     ["Een signaal is iets dat verandert en zo een boodschap draagt: luchtdruk, spanning of licht.", "A signal is something that changes and so carries a message: air pressure, voltage or light."],
     ["Een microfoon, luidspreker, camera en scherm zetten het ene signaal om in het andere.", "A microphone, loudspeaker, camera and screen convert one signal into another."],
@@ -56,71 +58,6 @@ export const KERNPUNTEN: Record<string, Point[]> = {
     ["Analoog verandert vloeiend, digitaal is een rij metingen als getallen.", "Analogue changes smoothly, digital is a row of measurements as numbers."],
     ["Getallen kun je zonder verlies kopiëren, versturen en bewerken.", "Numbers can be copied, sent and edited without loss."],
     ["Meet je meer dan twee keer zo vaak als de hoogste toon, dan komt de golf precies terug.", "If you measure more than twice as often as the highest tone, the wave comes back exactly."],
-  ],
-  'prog-een-naam-voor-een-geheugenvakje': [
-    ["Een variabele is een geheugenvakje met een naam.", "A variable is a memory box with a name."],
-    ["punten = punten + 10 is een opdracht: pak wat erin zit, tel 10 erbij en zet het terug.", "points = points + 10 is an instruction: take what is in it, add 10 and put it back."],
-    ["Een duidelijke naam helpt mensen en AI het programma later te begrijpen.", "A clear name helps people and AI understand the program later."],
-  ],
-  'prog-een-stukje-dat-je-vaker-gebruikt': [
-    ["Een functie is een rijtje opdrachten met een naam, dat je steeds opnieuw aanroept.", "A function is a row of instructions with a name, which you call again and again."],
-    ["Een functie kan een waarde meekrijgen, zodat hetzelfde stukje voor elk geval werkt.", "A function can take a value, so the same piece works for every case."],
-    ["Een fout in een functie herstel je op één plek.", "You fix a mistake in a function in one place."],
-  ],
-  'prog-een-app-en-een-server': [
-    ["Een app vraagt gegevens op bij een server, de server zoekt ze op en stuurt ze terug.", "An app asks a server for data, the server looks it up and sends it back."],
-    ["App en server spreken precies af hoe vraag en antwoord eruitzien: de koppeling.", "App and server agree exactly what question and answer look like: the interface."],
-    ["De app maakt het scherm, de server bewaart de gegevens en doet het zware werk.", "The app makes the screen, the server keeps the data and does the heavy work."],
-  ],
-  'prog-zeg-precies-wat-je-wilt': [
-    ["Wat je een AI niet vertelt, vult hij zelf in.", "What you do not tell an AI, it fills in itself."],
-    ["Een goede opdracht zegt wat, voor wie, wat niet en wanneer het klaar is.", "A good instruction says what, for whom, what not and when it is finished."],
-    ["Beschrijf een fout met wat je deed, wat je verwachtte en wat er gebeurde.", "Describe a bug with what you did, what you expected and what happened."],
-  ],
-  'prog-fouten-vinden': [
-    ["Een programma doet precies wat er staat, niet wat je bedoelde.", "A program does exactly what it says, not what you meant."],
-    ["De eerste regel waar de vakjes anders zijn dan je verwacht, is de plek van de fout.", "The first line where the boxes differ from what you expect is where the mistake is."],
-    ["Ook code van een AI moet je proberen en op hoofdlijnen snappen.", "You must also try code from an AI and understand it roughly."],
-  ],
-  'prog-testen-of-het-klopt': [
-    ["Een test is een voorbeeld waarvan je het goede antwoord al weet.", "A test is an example whose right answer you already know."],
-    ["Fouten verstoppen zich op de grens, zoals bij precies 50 euro.", "Mistakes hide on the boundary, like at exactly 50 euros."],
-    ["De computer voert de tests bij elke wijziging opnieuw uit.", "The computer runs the tests again with every change."],
-  ],
-  'prog-versies-bewaren': [
-    ["Versiebeheer bewaart elke wijziging met een kort briefje.", "Version control saves every change with a short note."],
-    ["Gaat iets stuk, ga dan terug naar de laatste versie die werkte en kijk wat er daarna veranderde.", "If something breaks, go back to the last version that worked and look at what changed after it."],
-    ["Met versiebeheer werken veel mensen tegelijk aan één programma.", "With version control many people work on one program at once."],
-  ],
-  'prog-ai-hoe-een-ai-code-schrijft': [
-    ["Een AI schrijft code door steeds het stukje te kiezen dat het waarschijnlijkst volgt.", "An AI writes code by always picking the piece most likely to come next."],
-    ["Wat vaak voorkomt, is niet altijd wat jij bedoelt, zoals vanaf 50 tegenover boven 50.", "What is common is not always what you mean, such as from 50 versus above 50."],
-    ["Goede en foute code klinken even zeker, dus je leest en test hem altijd.", "Good and wrong code sound equally sure, so you always read and test it."],
-  ],
-  'prog-ai-de-ai-kent-je-project-niet': [
-    ["Een AI ziet alleen wat je hem geeft en vult de rest in met wat gebruikelijk is.", "An AI only sees what you give it and fills in the rest with what is usual."],
-    ["Laat de stukken zien die er al zijn, zodat hij geen tweede maakt.", "Show the pieces that already exist, so it does not make a second one."],
-    ["Afspraken in één bestand en voorbeelden met een uitkomst zeggen precies wat je wilt.", "Agreements in one file and examples with an outcome say exactly what you want."],
-  ],
-  'prog-ai-lezen-wat-de-ai-schreef': [
-    ["Code lezen is makkelijker dan code schrijven.", "Reading code is easier than writing it."],
-    ["Laat de AI elke regel uitleggen en vraag door bij woorden die je niet kent.", "Let the AI explain each line and keep asking about words you do not know."],
-    ["Waar de uitleg en de code verschillen, zit vaak een fout.", "Where the explanation and the code differ, there is often a bug."],
-  ],
-  'prog-ai-als-de-ai-iets-verzint': [
-    ["Een AI kan functies en pakketten verzinnen die logisch klinken.", "An AI can make up functions and packages that sound logical."],
-    ["Een AI leerde tot een bepaalde datum, dus zijn kennis kan verouderd zijn.", "An AI learned up to a certain date, so its knowledge can be out of date."],
-    ["In de handleiding kijk je of iets echt bestaat.", "In the documentation you check whether something really exists."],
-  ],
-  'prog-ai-een-ai-die-zelf-test': [
-    ["Schrijf eerst de voorbeelden op, dan weet de AI wanneer hij klaar is.", "Write down the examples first, then the AI knows when it is done."],
-    ["Een AI-assistent schrijft, test en herstelt in een rondje tot alles slaagt.", "An AI assistant writes, tests and fixes in a loop until everything passes."],
-    ["Kijk wat hij aan de tests verandert, en lees wat hij wil doen voordat je ja zegt.", "Look at what it changes in the tests, and read what it wants to do before you say yes."],
-  ],
-  'prog-ai-veilig-met-code-van-ai': [
-    ["Code die werkt, is nog niet altijd veilig.", "Code that works is not always safe."],
-    ["Wachtwoorden horen niet in de code, en invoer controleer je altijd eerst.", "Passwords do not belong in the code, and you always check input first."],
-    ["Een AI kan meezoeken naar onveilige plekken, maar jij blijft verantwoordelijk.", "An AI can help look for unsafe spots, but you remain responsible."],
   ],
   'je-spullen': [
     ["Elk onderdeel heeft één taak: het prikbord verbindt, de stroomrem remt, het lampje licht op.", "Every part has one job: the board connects, the brake slows current, the light lights up."],
@@ -577,11 +514,6 @@ export const KERNPUNTEN: Record<string, Point[]> = {
     ["Elke nieuwe meting vergelijk je met dat getal.", "You compare each new measurement with that number."],
     ["Is de meting hoger, dan wordt zij het nieuwe hoogste getal.", "If the measurement is higher, it becomes the new highest number."],
   ],
-  'data-grafiek-lezen': [
-    ["Een grafiek zet metingen door de tijd naast elkaar, zodat je ziet hoe iets verliep.", "A graph puts measurements side by side over time, so that you see how something went."],
-    ["Het gemiddelde is de som gedeeld door het aantal; een uitschieter trekt het mee.", "The average is the sum divided by the count; an outlier pulls it along."],
-    ["Kijk altijd waar de staande as begint: ingezoomd lijken kleine verschillen groot.", "Always look at where the vertical axis starts: zoomed in, small differences look big."],
-  ],
   'temperatuurlogger': [
     ["Loggen is metingen bewaren door de tijd heen, zodat je achteraf ziet hoe het ging.", "Logging is keeping measurements over time, so that afterwards you see how it went."],
     ["Met de som en het aantal reken je het gemiddelde uit, zonder elke meting te bewaren.", "With the sum and the count you work out the average, without keeping every measurement."],
@@ -994,25 +926,5 @@ export const KERNPUNTEN: Record<string, Point[]> = {
     ["Werkgeheugen (RAM) en registers vergeten alles zonder stroom.", "Working memory (RAM) and registers forget everything without power."],
     ["Een EEPROM houdt lading achter een isolerend laagje jarenlang vast.", "An EEPROM holds charge behind an insulating layer for years."],
     ["Schrijven is traag en elke plek slijt na zo’n honderdduizend keer.", "Writing is slow and each place wears out after about a hundred thousand writes."],
-  ],
-  'data-hoe-een-database-zoekt': [
-    ["Een database bewaart gegevens in tabellen met rijen, kolommen en een uniek nummer per rij.", "A database keeps data in tables with rows, columns and a unique number per row."],
-    ["Met een geordend register (index) vindt een database één rij tussen een miljoen in ongeveer twintig stappen.", "With a sorted index a database finds one row among a million in about twenty steps."],
-    ["Een transactie zorgt dat een wijziging óf helemaal lukt, óf helemaal wordt teruggedraaid.", "A transaction ensures a change either succeeds completely or is rolled back completely."],
-  ],
-  'data-tabellen-en-valkuilen': [
-    ["In een rekenblad rekenen formules alle uitkomsten en grafieken meteen opnieuw uit zodra één getal verandert.", "In a spreadsheet formulas recalculate every result and chart straight away when one number changes."],
-    ["Eén heel hoge of lage uitschieter verschuift het gemiddelde sterk, terwijl de mediaan rustig in het midden blijft.", "One very high or low outlier shifts the average strongly, while the median stays calmly in the middle."],
-    ["Twee cijfers die samen oplopen hebben samenhang, maar dat bewijst nog niet dat het ene het andere veroorzaakt.", "Two figures rising together have correlation, yet that does not prove one causes the other."],
-  ],
-  'data-tekens-en-emojis': [
-    ["Unicode geeft elk teken en elke emoji ter wereld één vast nummer in één gedeelde lijst.", "Unicode gives every character and emoji in the world one fixed number in one shared list."],
-    ["UTF-8 slaat gewone letters op in één byte en gebruikt twee tot vier bytes voor accenten, andere schriften en emoji’s.", "UTF-8 stores ordinary letters in one byte and uses two to four bytes for accents, other scripts and emojis."],
-    ["Alleen het Unicode-nummer reist mee; elk apparaat tekent uit zijn eigen lettertype hoe de emoji eruitziet.", "Only the Unicode number travels; each device draws how the emoji looks from its own font."],
-  ],
-  'prog-code-van-anderen': [
-    ["Bijna elke moderne app en website bouwt voort op bestaande open-source bibliotheken van anderen.", "Almost every modern app and website builds on existing open-source libraries made by others."],
-    ["Eén beveiligingslek in een veelgebruikte bouwsteen kan tegelijk heel veel websites kwetsbaar maken.", "One security hole in a widely used building block can make many websites vulnerable at once."],
-    ["Overzicht houden op gebruikte versies en snel beveiligingsupdates testen houdt de softwareketen veilig.", "Keeping track of used versions and testing security updates promptly keeps the software chain safe."],
   ],
 };
