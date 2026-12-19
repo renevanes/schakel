@@ -25,6 +25,7 @@ import { matchWidget, orderWidget, twoWayWidget } from './kijk-widgets';
 import { TOEZICHT_TAKEN } from './content/ai-mens-toezicht';
 import { DELEN_KEUZES, DELEN_TEKSTEN } from './content/ai-chatbot-gegevens';
 import { CHATBOT_KETEN_STAPPEN, CHATBOT_KETEN_START } from './content/keten-lessen';
+import { NEPSTEM_TEKENS } from './content/ai-nepstem';
 import { renderKijkLesson, type KijkSet, type Widget } from './pc';
 import './ai.css';
 
@@ -242,6 +243,7 @@ const WIDGETS: Record<string, Widget> = {
   wereld: matchWidget(WORLD_CASES, () => WORLD_ISSUES.map(w)),
   toezicht: twoWayWidget(TOEZICHT_TAKEN, ['star', () => t('AI mag het')], ['user', () => t('Mens beslist')], () => t('Alles goed. Hoe groter de gevolgen, hoe meer een mens beslist.')),
   chatbotdelen: matchWidget(DELEN_TEKSTEN, () => DELEN_KEUZES.map(w)),
+  nepstem: twoWayWidget(NEPSTEM_TEKENS, ['check', () => t('Helpt nagaan')], ['x', () => t('Bewijst niets')], () => t('Alles goed. Ga het na via een weg die jij kiest, niet via de stem of het nummer.')),
   sort: {
     html: () => '<ul class="ai-sort" data-sort></ul><div class="row"><button type="button" class="btn primary" data-check>' + icon('check') + t('Kijk na') + '</button></div><p data-sort-say role="status"></p>',
     mount: (root, done) => {

@@ -22,6 +22,7 @@ import { AI_DIEP_LESSONS, AI_DIEP_PARTS } from './ai-diep/index';
 import { AI_VERDIEPING } from './ai-verdieping';
 import { MEER_AI } from './meer-uitleg/ai';
 import { AI_MENS_TOEZICHT } from './ai-mens-toezicht';
+import { AI_NEPSTEM_LESSONS } from './ai-nepstem';
 import { SOFTWARE_ROUTE_LESSONS } from './software-route-lessen';
 import { OS_LESSEN } from './os-lessen';
 import { multi, order } from './kijk-vragen';
@@ -653,11 +654,11 @@ const MAIN = [
   'ai-tekst-in-stukjes', 'ai-een-taalmodel', 'ai-woorden-als-plekken', 'ai-van-scores-naar-kansen', 'ai-kiezen-met-temperatuur', 'ai-een-antwoord-woord-voor-woord',
   'ai-geheugen-en-verzinnen', 'ai-een-antwoord-controleren', 'ai-zo-wordt-een-chatbot-gemaakt',
   'ai-wat-je-hierna-ziet', 'ai-hoe-je-telefoon-je-verstaat', 'ai-eerlijk-voor-iedereen', 'ai-een-chatbot-die-eerst-nadenkt', 'ai-assistenten-die-zelf-doen', 'ai-wat-er-om-een-assistent-heen-zit', 'ai-een-vraag-aan-een-chatbot', 'ai-waar-rekent-ai',
-  'ai-ai-en-de-wereld', 'ai-slim-en-veilig', 'ai-wat-je-in-een-chatbot-zet', 'ai-een-mens-beslist', 'ai-eindproject',
+  'ai-ai-en-de-wereld', 'ai-slim-en-veilig', 'ai-wat-je-in-een-chatbot-zet', 'ai-een-mens-beslist', 'ai-een-nepstem-bij-fraude', 'ai-eindproject',
 ];
 /* Teksten per niveau uit ai-niveaus.ts; wat hier al staat, wint. */
 for (const l of AI_CONTENT) for (const [i, lv] of Object.entries(AI_NIVEAUS[l.slug] ?? {})) { const c = l.cards[+i]; if (c) c.levels = { ...lv, ...c.levels }; }
-const ALL = [...AI_VERHAAL_LESSONS, ...AI_CONTENT, ...AI_STAP_LESSONS, ...AI_OMJEHEEN_LESSONS, CHATBOT_GEGEVENS_LES, KETEN_CHATBOT_LES, ...AI_VAK_LESSONS, ...AI_SCHAAL_LESSONS, ...AI_DIEP_LESSONS, ...AI_PRAKTIJK_LESSEN, ...AI_DENKEN_LESSEN, ...AI_HARNAS_LESSEN, ...AI_DENKEN_KERN, ...AI_ZIEN_LESSEN, ...AI_KLEIN_LESSEN, AI_MENS_TOEZICHT];
+const ALL = [...AI_VERHAAL_LESSONS, ...AI_CONTENT, ...AI_STAP_LESSONS, ...AI_OMJEHEEN_LESSONS, CHATBOT_GEGEVENS_LES, KETEN_CHATBOT_LES, ...AI_VAK_LESSONS, ...AI_SCHAAL_LESSONS, ...AI_DIEP_LESSONS, ...AI_PRAKTIJK_LESSEN, ...AI_DENKEN_LESSEN, ...AI_HARNAS_LESSEN, ...AI_DENKEN_KERN, ...AI_ZIEN_LESSEN, ...AI_KLEIN_LESSEN, AI_MENS_TOEZICHT, ...AI_NEPSTEM_LESSONS];
 /* Extra uitlegkaarten (keuze Rene, 14 dec 2026): achter de kaarten die er al waren. */
 for (const l of ALL) l.cards.push(...(AI_VERDIEPING[l.slug] ?? []));
 /* Meer uitleg vóór de vragen (18 dec 2026): minstens vijf uitlegschermen per les. */

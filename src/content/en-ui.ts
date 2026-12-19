@@ -4581,6 +4581,8 @@ export const ui: Record<string, string> = {
   "Alles goed. Bij twijfel: eerst nakijken, dan pas delen.": "All correct. When in doubt: check first, share later.",
   "Helpt bij nakijken": "Helps to check",
   "Bewijst niets": "Proves nothing",
+  "Helpt nagaan": "Helps to check",
+  "Alles goed. Ga het na via een weg die jij kiest, niet via de stem of het nummer.": "All correct. Check it along a route you choose, not through the voice or the number.",
   "Alles goed. Waar en wanneer een foto eerder stond, zegt meer dan hoe echt hij eruitziet.": "All correct. Where and when a photo appeared before says more than how real it looks.",
   "Niet nodig": "Not needed",
   "Alles goed. Wat een app niet nodig heeft, hoeft hij ook niet te krijgen.": "All correct. What an app does not need, it does not have to get.",

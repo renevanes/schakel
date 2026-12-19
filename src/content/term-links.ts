@@ -218,4 +218,5 @@ export const TERM_LESSON: Record<string, string> = {
   zoekindex: 'net-hoe-een-zoekmachine-kiest', nepnieuws: 'net-een-bron-nakijken', deepfake: 'net-een-foto-nakijken', metadata: 'net-een-foto-nakijken',
   tracker: 'net-wat-apps-over-je-weten', advertentieprofiel: 'net-wat-apps-over-je-weten', cookie: 'net-wat-apps-over-je-weten', eindtoteind: 'net-van-begin-tot-eind-versleuteld',
   menselijktoezicht: 'ai-een-mens-beslist', automatiseringsbias: 'ai-een-mens-beslist',
+  stemkloon: 'ai-een-nepstem-bij-fraude', ceofraude: 'ai-een-nepstem-bij-fraude', spoofing: 'ai-een-nepstem-bij-fraude',
 };

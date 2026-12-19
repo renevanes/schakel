@@ -134,7 +134,7 @@ export const LEER_ROUTES: LeerRoute[] = [
         id: 'veilig', title: ['Veilig en verantwoord gebruiken', 'Using it safely and responsibly'], sub: ['Wat je deelt en wat je gelooft', 'What you share and what you believe'],
         vraag: ['Waar gaat je tekst heen als je hem aan een AI geeft?', 'Where does your text go when you give it to an AI?'],
         eind: ['Je weet wat je beter niet deelt met een AI, herkent nepbeelden en vooroordelen, en beslist zelf wat je met een antwoord doet.', 'You know what you had better not share with an AI, recognise fakes and bias, and decide yourself what to do with an answer.'],
-        lessen: [['ai-slim-en-veilig', 'kort'], ['ai-wat-je-in-een-chatbot-zet', 'volledig'], ['net-wat-apps-over-je-weten', 'volledig'], ['ai-ai-en-de-wereld', 'volledig'], ['ai-een-mens-beslist', 'volledig']],
+        lessen: [['ai-slim-en-veilig', 'kort'], ['ai-wat-je-in-een-chatbot-zet', 'volledig'], ['net-wat-apps-over-je-weten', 'volledig'], ['ai-ai-en-de-wereld', 'volledig'], ['ai-een-mens-beslist', 'volledig'], ['ai-een-nepstem-bij-fraude', 'volledig']],
       },
       {
         id: 'zelf', title: ['AI die zelf iets doet', 'AI that acts by itself'], sub: ['Assistenten die mailen, zoeken en klikken', 'Assistants that email, search and click'],
