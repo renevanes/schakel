@@ -15,6 +15,9 @@ import { AI_SCHAAL_LESSONS } from './ai-schaal-lessen';
 import { AI_PRAKTIJK_LESSEN } from './ai-praktijk-lessen';
 import { AI_DENKEN_LESSEN } from './ai-denken-lessen';
 import { AI_HARNAS_LESSEN } from './ai-harnas-lessen';
+import { AI_DENKEN_KERN } from './ai-denken-kern';
+import { AI_ZIEN_LESSEN } from './ai-zien-lessen';
+import { AI_KLEIN_LESSEN } from './ai-klein-lessen';
 import { AI_DIEP_LESSONS, AI_DIEP_PARTS } from './ai-diep/index';
 import { AI_VERDIEPING } from './ai-verdieping';
 import { MEER_AI } from './meer-uitleg/ai';
@@ -639,6 +642,8 @@ const TECH = [
   /* Nadenken voor je antwoordt en Een agent en zijn harnas (Rene, 19 dec 2026): delen 12 en 13. */
   ...AI_DENKEN_LESSEN.map((l) => l.slug),
   ...AI_HARNAS_LESSEN.map((l) => l.slug),
+  ...AI_ZIEN_LESSEN.map((l) => l.slug),
+  ...AI_KLEIN_LESSEN.map((l) => l.slug),
 ];
 const MAIN = [
   AI_START, 'ai-verhaal-van-schakelaar-tot-neuron', 'ai-verhaal-van-schaakcomputer-tot-chatbot',
@@ -647,12 +652,12 @@ const MAIN = [
   'ai-lagen-van-neuronen', 'ai-een-netwerk-narekenen', 'ai-een-plaatje-is-getallen', 'ai-plaatjes-herkennen', 'ai-een-cijferherkenner',
   'ai-tekst-in-stukjes', 'ai-een-taalmodel', 'ai-woorden-als-plekken', 'ai-van-scores-naar-kansen', 'ai-kiezen-met-temperatuur', 'ai-een-antwoord-woord-voor-woord',
   'ai-geheugen-en-verzinnen', 'ai-een-antwoord-controleren', 'ai-zo-wordt-een-chatbot-gemaakt',
-  'ai-wat-je-hierna-ziet', 'ai-hoe-je-telefoon-je-verstaat', 'ai-eerlijk-voor-iedereen', 'ai-assistenten-die-zelf-doen', 'ai-een-vraag-aan-een-chatbot', 'ai-waar-rekent-ai',
+  'ai-wat-je-hierna-ziet', 'ai-hoe-je-telefoon-je-verstaat', 'ai-eerlijk-voor-iedereen', 'ai-een-chatbot-die-eerst-nadenkt', 'ai-assistenten-die-zelf-doen', 'ai-wat-er-om-een-assistent-heen-zit', 'ai-een-vraag-aan-een-chatbot', 'ai-waar-rekent-ai',
   'ai-ai-en-de-wereld', 'ai-slim-en-veilig', 'ai-wat-je-in-een-chatbot-zet', 'ai-een-mens-beslist', 'ai-eindproject',
 ];
 /* Teksten per niveau uit ai-niveaus.ts; wat hier al staat, wint. */
 for (const l of AI_CONTENT) for (const [i, lv] of Object.entries(AI_NIVEAUS[l.slug] ?? {})) { const c = l.cards[+i]; if (c) c.levels = { ...lv, ...c.levels }; }
-const ALL = [...AI_VERHAAL_LESSONS, ...AI_CONTENT, ...AI_STAP_LESSONS, ...AI_OMJEHEEN_LESSONS, CHATBOT_GEGEVENS_LES, KETEN_CHATBOT_LES, ...AI_VAK_LESSONS, ...AI_SCHAAL_LESSONS, ...AI_DIEP_LESSONS, ...AI_PRAKTIJK_LESSEN, ...AI_DENKEN_LESSEN, ...AI_HARNAS_LESSEN, AI_MENS_TOEZICHT];
+const ALL = [...AI_VERHAAL_LESSONS, ...AI_CONTENT, ...AI_STAP_LESSONS, ...AI_OMJEHEEN_LESSONS, CHATBOT_GEGEVENS_LES, KETEN_CHATBOT_LES, ...AI_VAK_LESSONS, ...AI_SCHAAL_LESSONS, ...AI_DIEP_LESSONS, ...AI_PRAKTIJK_LESSEN, ...AI_DENKEN_LESSEN, ...AI_HARNAS_LESSEN, ...AI_DENKEN_KERN, ...AI_ZIEN_LESSEN, ...AI_KLEIN_LESSEN, AI_MENS_TOEZICHT];
 /* Extra uitlegkaarten (keuze Rene, 14 dec 2026): achter de kaarten die er al waren. */
 for (const l of ALL) l.cards.push(...(AI_VERDIEPING[l.slug] ?? []));
 /* Meer uitleg vóór de vragen (18 dec 2026): minstens vijf uitlegschermen per les. */
@@ -671,7 +676,7 @@ export const AI_PARTS: { title: Words; sub: Words; first: string; nr?: number }[
   { title: ['Plaatjes herkennen', 'Recognising pictures'], sub: ['Van puntjes en getallen naar lijnen, vormen en cijfers', 'From dots and numbers to lines, shapes and digits'], first: 'ai-een-plaatje-is-getallen' },
   { title: ['Hoe een taalmodel schrijft', 'How a language model writes'], sub: ['Tekst in stukjes, woorden als getallen, kansen en temperatuur', 'Text in pieces, words as numbers, probabilities and temperature'], first: 'ai-tekst-in-stukjes' },
   { title: ['Chatbots en hun fouten', 'Chatbots and their mistakes'], sub: ['Waarom een chatbot soms verzint, hoe je een antwoord controleert en hoe hij gemaakt wordt', 'Why a chatbot sometimes makes things up, how to check an answer and how it is made'], first: 'ai-geheugen-en-verzinnen' },
-  { title: ['AI om je heen', 'AI around you'], sub: ['Je tijdlijn, je spraakassistent, eerlijke voorbeelden, assistenten die zelf iets doen en waar AI rekent', 'Your feed, your voice assistant, fair examples, assistants that act and where AI calculates'], first: 'ai-wat-je-hierna-ziet' },
+  { title: ['AI om je heen', 'AI around you'], sub: ['Je tijdlijn, je spraakassistent, eerlijke voorbeelden, chatbots die eerst nadenken, assistenten die zelf iets doen en waar AI rekent', 'Your feed, your voice assistant, fair examples, chatbots that think first, assistants that act and where AI calculates'], first: 'ai-wat-je-hierna-ziet' },
   { title: ['Verantwoord gebruiken en zelf maken', 'Use responsibly and make your own'], sub: ['Gevolgen voor werk en wereld, privacy, en een eigen netwerk trainen en eerlijk meten', 'Consequences for work and the world, privacy, and training and fairly measuring your own network'], first: 'ai-ai-en-de-wereld' },
 ];
 /** Twee delen in Van computer tot software (sleutel '16-1' en '16-2'). */
@@ -690,6 +695,8 @@ export const AI_TECH_PARTS: typeof AI_PARTS = [
   { title: ['AI in de praktijk bouwen', 'Building AI in practice'], sub: ['Op Technisch niveau: een model aanroepen, opzoeken voor je antwoordt, gereedschap, een agent in een lus, meten of het werkt, en kosten en zelf draaien', 'At Technical level: calling a model, looking up before you answer, tools, an agent in a loop, measuring whether it works, and costs and running it yourself'], first: 'ai-vak-praktijk-een-model-aanroepen', nr: 11 },
   { title: ['Nadenken voor je antwoordt', 'Thinking before you answer'], sub: ['Op Technisch niveau: hardop rekenen, een denkmodel trainen, langer nadenken, meelezen in de gedachten en waar nadenken tekortschiet', 'At Technical level: thinking out loud, training a reasoning model, thinking longer, reading along in the thoughts and where thinking falls short'], first: 'ai-vak-denken-hardop-rekenen', nr: 12 },
   { title: ['Een agent en zijn harnas', 'An agent and its harness'], sub: ['Op Technisch niveau: model en harnas, een vol contextvenster, instructies en geheugen, één stekker voor gereedschap, veilig laten werken en agents die samenwerken', 'At Technical level: model and harness, a full context window, instructions and memory, one plug for tools, letting it work safely and agents that work together'], first: 'ai-vak-harnas-model-en-harnas', nr: 13 },
+  { title: ['Modellen die zien en horen', 'Models that see and hear'], sub: ['Op Technisch niveau: een taalmodel dat kijkt, lezen wat er staat, praten met je stem, filmpjes begrijpen en waar kijken misgaat', 'At Technical level: a language model that looks, reading what is written, talking with your voice, understanding videos and where looking goes wrong'], first: 'ai-vak-zien-een-taalmodel-dat-kijkt', nr: 14 },
+  { title: ['Kleine modellen op je telefoon', 'Small models on your phone'], sub: ['Op Technisch niveau: waarom op je telefoon, past het erin, een rekenblok voor AI, accu en warmte, en telefoon en rekencentrum samen', 'At Technical level: why on your phone, does it fit, a block for AI, battery and heat, and phone and data centre together'], first: 'ai-vak-klein-waarom-op-je-telefoon', nr: 15 },
 ];
 
 export const findAiLesson = (slug: string): PcLesson | undefined => AI_LESSONS.find((l) => l.slug === slug);
