@@ -1,6 +1,6 @@
 /**
  * Start als ingang tot alle inhoud (keuze Rene, 18 dec 2026): elk pad, elke route en elke startvraag hoort bij precies één
- * van de zeven onderwerpen, zodat Start de hele site laat zien. Een nieuw pad of een nieuwe route krijgt hier dus een plek.
+ * van de acht onderwerpen, zodat Start de hele site laat zien. Een nieuw pad of een nieuwe route krijgt hier dus een plek.
  */
 import { describe, expect, it } from 'vitest';
 import { nl } from '../src/content/nl';

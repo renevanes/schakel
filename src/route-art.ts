@@ -119,6 +119,13 @@ export const ROUTE_ART: Record<string, string> = {
     '<rect x="160" y="62" width="26" height="46" rx="4" fill="#2b3640"/><rect x="167" y="57" width="12" height="6" rx="1.5" fill="#2b3640"/>' +
     '<rect x="164" y="90" width="18" height="14" rx="1.5" fill="#2fb457"/><rect x="164" y="78" width="18" height="10" rx="1.5" fill="#2fb457"/><rect x="164" y="68" width="18" height="8" rx="1.5" fill="#3d4b59"/>' +
     '<path d="M142 98h18" stroke="#e8a10c" stroke-width="2.4" stroke-linecap="round"/>' + glow(150, 90, '#ffc23a', 1),
+  /* Natuurkunde achter techniek: een hoefijzermagneet met veldlijnen, een golf die naar een lampje loopt, en een spoel met stroom. */
+  'natuurkunde':
+    '<path d="M22 30v34a22 22 0 0 0 44 0V30" fill="none" stroke="#c8402e" stroke-width="12"/><path d="M22 30v10M66 30v10" stroke="#e6e9ee" stroke-width="12"/>' +
+    '<path d="M16 22c0-14 56-14 56 0M8 18c0-24 72-24 72 0" fill="none" stroke="#9aa3ad" stroke-width="1.6" stroke-dasharray="3 3"/>' +
+    '<path d="M84 60q8-16 16 0t16 0 16 0 16 0" fill="none" stroke="#2f62c4" stroke-width="3" stroke-linecap="round"/><path d="M146 56l6 4-6 4" fill="#2f62c4"/>' +
+    '<circle cx="172" cy="48" r="14" fill="#fff4cc" stroke="#2b3640" stroke-width="2.4"/><path d="M166 62h12v8h-12z" fill="#5b6470"/><path d="M167 50l3-4 2 4 3-4" fill="none" stroke="#e8a10c" stroke-width="2"/>' +
+    '<path d="M78 98h8M86 92v12M96 92v12M106 92v12M116 92v12M126 92v12M126 98h8" stroke="#b07a1e" stroke-width="3" stroke-linecap="round"/><path d="M84 92h46" stroke="#5b6470" stroke-width="2"/>' + glow(172, 48, '#ffc23a', 1),
 };
 
 /** Het plaatje van een route; valt terug op niets als een route (nog) geen eigen tafereel heeft. */

@@ -1,5 +1,5 @@
 /**
- * Start als ingang tot alle inhoud (plan startscherm, keuze Rene 18 dec 2026): de zeven onderwerpen van de bibliotheek
+ * Start als ingang tot alle inhoud (plan startscherm, keuze Rene 18 dec 2026): de acht onderwerpen van de bibliotheek
  * (onderwerpen.ts), elk met één startvraag op de tegel, de paden en routes die erbij horen en de andere vragen.
  * Elk pad, elke route en elke startvraag hoort bij precies één onderwerp; tests/start-onderwerpen.test.ts kijkt dat na.
  * hoofdstukken: losse hoofdstukken uit een pad dat bij een ander onderwerp hoort ('pad/hoofdstuk', zoals op de padpagina).
@@ -28,11 +28,12 @@ export const START_ONDERWERPEN: StartOnderwerp[] = [
   { key: 'netwerk', kleur: 'netwerk', vraag: 'slot', vragen: ['bericht'], paden: ['netwerk', 'beveiliging'], begin: 'netwerk',
     routes: ['beveiliging', 'digitaal-veilig', 'inloggen-op-het-werk', 'geheimschrift-en-certificaten', 'datacenters'], hoofdstukken: [] },
   { key: 'software', kleur: 'programmeren', vraag: 'volgorde', vragen: [], paden: [], routes: ['hoe-software-werkt'], hoofdstukken: ['maken/19', 'maken/bordje', 'maken/32', 'maken/33'] },
-  { key: 'apparaten', kleur: 'apparaten', vraag: 'geluid', vragen: ['robot', 'plant', 'pc'],
+  { key: 'apparaten', kleur: 'apparaten', vraag: 'robot', vragen: ['plant', 'pc'],
     paden: ['apparaten', 'maken', 'samenstellen', 'ruimtevaart'], begin: 'apparaten', routes: ['energie-en-slim-wonen'], hoofdstukken: [] },
   { key: 'geschiedenis', kleur: 'samenstellen', vraag: 'telraam', vragen: [], paden: [], routes: [],
     hoofdstukken: ['computer/26-1', 'computer/26-2', 'computer/26-3', 'computer/27'] },
   { key: 'data', kleur: 'sensoren', vraag: 'video', vragen: [], paden: [], routes: ['data-begrijpen'], hoofdstukken: ['maken/data'] },
+  { key: 'natuurkunde', kleur: 'ruimtevaart', vraag: 'geluid', vragen: [], paden: [], routes: ['natuurkunde'], hoofdstukken: ['apparaten/29-1', 'apparaten/29-7', 'apparaten/29-14'] },
 ];
 
 /** Routes die vooral voor zelf leren op het werk zijn: in de rij Leer je voor je werk? op Start. */
