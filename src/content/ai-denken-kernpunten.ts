@@ -57,4 +57,67 @@ export const AI_DENKEN_KERNPUNTEN: Record<string, Point[]> = {
     ['Agents tegelijk laten werken is sneller, maar kost veel meer woordstukjes.', 'Letting agents work at the same time is faster, but costs many more tokens.'],
     ['Lange klussen lukken met een takenlijst, tests per stap en aantekeningen.', 'Long jobs succeed with a task list, tests per step and notes.'],
   ],
+  /* Kern: AI om je heen */
+  'ai-een-chatbot-die-eerst-nadenkt': [
+    ['Een denkmodel schrijft eerst tussenstappen op voordat het antwoordt.', 'A reasoning model first writes down intermediate steps before it answers.'],
+    ['Het leert dat door te oefenen op opgaven die een computer kan nakijken.', 'It learns this by practising on problems a computer can check.'],
+    ['Nadenken helpt bij sommen en puzzels, niet bij feiten die het nooit las.', 'Thinking helps with sums and puzzles, not with facts it never read.'],
+  ],
+  'ai-wat-er-om-een-assistent-heen-zit': [
+    ['Een assistent is een taalmodel in een harnas van gewone software.', 'An assistant is a language model in a harness of ordinary software.'],
+    ['Afspraken in een tekstbestand en een tafel die vol raakt, regelt het harnas.', 'Agreements in a text file and a table that fills up are handled by the harness.'],
+    ['Met MCP sluit je diensten aan, en versturen of wissen vraagt jouw ja.', 'With MCP you connect services, and sending or deleting asks for your yes.'],
+  ],
+  /* Modellen die zien en horen */
+  'ai-vak-zien-een-taalmodel-dat-kijkt': [
+    ['Een beeldnetwerk maakt van tegeltjes woordstukjes voor het taalmodel.', 'An image network turns tiles into tokens for the language model.'],
+    ['Een klein vertaalstuk koppelt een los getraind beeldnetwerk aan taal.', 'A small translator connects a separately trained image network to language.'],
+    ['Een foto kost honderden tot duizenden woordstukjes.', 'A photo costs hundreds to thousands of tokens.'],
+  ],
+  'ai-vak-zien-lezen-wat-er-staat': [
+    ['Een model dat kijkt, leest tekst, tabellen en schermen in één keer.', 'A model that looks reads text, tables and screens in one go.'],
+    ['Handschrift en oude teksten lukken steeds beter, maar niet foutloos.', 'Handwriting and old texts work better and better, but not flawlessly.'],
+    ['Dek persoonlijke gegevens af voordat je een foto deelt.', 'Cover personal data before you share a photo.'],
+  ],
+  'ai-vak-zien-praten-met-je-stem': [
+    ['Een spraakassistent zet vaak drie modellen achter elkaar.', 'A voice assistant often puts three models in a row.'],
+    ['Eén model dat hoort en spreekt, is sneller en hoort ook hoe je iets zegt.', 'One model that hears and speaks is faster and also hears how you say something.'],
+    ['Een nagedane stem is overtuigend, dus spreek een controlewoord af.', 'An imitated voice is convincing, so agree on a check word.'],
+  ],
+  'ai-vak-zien-filmpjes-begrijpen': [
+    ['Een model bekijkt maar een paar beelden per seconde uit een film.', 'A model only looks at a few frames per second from a film.'],
+    ['Wat snel gebeurt tussen twee beelden, mist het.', 'What happens fast between two frames, it misses.'],
+    ['Met geluid erbij kan het een lange film samenvatten.', 'With sound added it can summarise a long film.'],
+  ],
+  'ai-vak-zien-waar-kijken-misgaat': [
+    ['Tellen, links en rechts en kleine details gaan vaak mis.', 'Counting, left and right and small details often go wrong.'],
+    ['Een model vult soms aan wat er meestal staat.', 'A model sometimes fills in what is usually there.'],
+    ['Laat het aanwijzen waar het iets ziet en kijk zelf na.', 'Let it point out where it sees something and check it yourself.'],
+  ],
+  /* Kleine modellen op je telefoon */
+  'ai-vak-klein-waarom-op-je-telefoon': [
+    ['Een model op je telefoon houdt je gegevens op je toestel.', 'A model on your phone keeps your data on your device.'],
+    ['Het werkt zonder internet, meteen en zonder kosten per vraag.', 'It works without internet, at once and without cost per question.'],
+    ['Het is wel veel kleiner, dus het kan minder.', 'It is much smaller though, so it can do less.'],
+  ],
+  'ai-vak-klein-past-het-in-je-telefoon': [
+    ['Een model deelt het geheugen met het systeem en je apps.', 'A model shares the memory with the system and your apps.'],
+    ['De snelheid van het geheugen bepaalt hoe snel de tekst komt.', 'The speed of the memory decides how fast the text comes.'],
+    ['Minder bits en een grote leraar maken een klein model goed.', 'Fewer bits and a large teacher make a small model good.'],
+  ],
+  'ai-vak-klein-een-rekenblok-voor-ai': [
+    ['Een AI-rekenblok heeft een raster van kleine rekenaars.', 'An AI block has a grid of small calculators.'],
+    ['Het opgegeven aantal bewerkingen is een plafond.', 'The stated number of operations is a ceiling.'],
+    ['Wat het rekenblok niet kent, valt terug op de processor.', 'What the block does not know falls back to the processor.'],
+  ],
+  'ai-vak-klein-accu-en-warmte': [
+    ['Elk woordstukje kost stroom uit je accu.', 'Every token costs power from your battery.'],
+    ['Een warme chip gaat vanzelf langzamer rekenen.', 'A warm chip automatically computes more slowly.'],
+    ['Zware taken wachten op de lader, een piepklein model luistert altijd.', 'Heavy tasks wait for the charger, a tiny model always listens.'],
+  ],
+  'ai-vak-klein-telefoon-en-rekencentrum-samen': [
+    ['Een vraag gaat eerst naar het kleine model, en pas als het moet naar buiten.', 'A question first goes to the small model, and only out if it must.'],
+    ['Een goed ontwerp stuurt alleen mee wat nodig is.', 'A good design only sends along what is needed.'],
+    ['Eén basismodel krijgt per taak een klein aanpasstukje.', 'One base model gets a small adapter per task.'],
+  ],
 };
