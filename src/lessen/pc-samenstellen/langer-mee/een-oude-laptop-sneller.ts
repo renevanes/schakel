@@ -1,0 +1,86 @@
+import { les } from '../../les';
+
+export default les({
+  slug: "pcb-een-oude-laptop-sneller",
+  titel: ["Een oude laptop sneller", "A faster old laptop"],
+  doel: ["Ontdek waarom een oude laptop traag wordt en welke upgrade echt helpt: een SSD of meer werkgeheugen.", "Discover why an old laptop gets slow and which upgrade really helps: an SSD or more working memory."],
+  leer: ["Een oude laptop is vaak traag omdat hij wacht op een harde schijf, of omdat het werkgeheugen vol zit. Een SSD of een extra latje lost dat op, als het past.", "An old laptop is often slow because it waits for a hard disk, or because the working memory is full. An SSD or an extra stick solves that, if it fits."],
+  kaarten: [
+    {
+      kop: ["Waar wacht hij op?", "What is it waiting for?"],
+      tekst: ["Een computer wordt zelden trager van ouderdom. Hij krijgt meer te doen: nieuwe programma’s en updates vragen meer. Dan wacht de processor vaak op iets anders: op de opslag of op het werkgeheugen. In Taakbeheer zie je wat er vol zit of hard werkt.", "A computer rarely gets slower with age. It gets more to do: new programs and updates ask for more. Then the processor is often waiting for something else: for the storage or for the working memory. In Task Manager you see what is full or working hard."],
+      bouwer: ["De processor kan miljarden opdrachten per seconde doen, maar alleen als de gegevens er al zijn. Staat de schijf in Taakbeheer steeds op 100 procent, dan wacht hij op de schijf. Zit het werkgeheugen vol, dan zet het besturingssysteem stukken op de schijf, en die zijn veel trager terug te halen.", "The processor can do billions of instructions per second, but only if the data is already there. If the disk in Task Manager keeps showing 100 percent, it is waiting for the disk. If the working memory is full, the operating system puts pieces on the disk, and those are much slower to fetch back."],
+      maker: ["Werkgeheugen antwoordt in zo’n honderd nanoseconden, een SSD in een tiende milliseconde en een harde schijf in tien milliseconden. Elke keer dat iets van de schijf terug moet naar het werkgeheugen, staat de processor duizenden tot miljoenen tikken stil.", "Working memory answers in about a hundred nanoseconds, an SSD in a tenth of a millisecond and a hard disk in ten milliseconds. Every time something has to come back from the disk to the working memory, the processor stands still for thousands to millions of ticks."]
+    },
+    {
+      kop: ["Een SSD in plaats van de harde schijf", "An SSD instead of the hard disk"],
+      tekst: ["Veel oude laptops hebben nog een harde schijf met draaiende schijven erin. Zet je er een SSD voor in de plaats, dan start hij vaak in een halve minuut in plaats van twee minuten. Je zet eerst alles over naar de SSD, of je installeert het besturingssysteem opnieuw. Dit is de upgrade die het meest helpt.", "Many old laptops still have a hard disk with spinning platters inside. Put an SSD in its place, and it often starts in half a minute instead of two minutes. You first copy everything over to the SSD, or you reinstall the operating system. This is the upgrade that helps most."],
+      bouwer: ["Een oude laptop heeft meestal een platte schijf van 2,5 inch. Daar past een SSD van dezelfde maat op dezelfde stekker. Nieuwere laptops hebben een sleuf voor een M.2-SSD, het platte latje dat je al kent van het samenstellen.", "An old laptop usually has a flat 2.5-inch disk. An SSD of the same size fits on the same plug. Newer laptops have a slot for an M.2 SSD, the flat stick you already know from building a PC."],
+      maker: ["Een harde schijf leest zo’n honderd losse kleine stukjes per seconde, omdat het kopje steeds moet verplaatsen. Een SSD leest er tienduizenden. Opstarten is precies dat: duizenden kleine bestanden. Daarom voelt een SSD als een nieuwe computer, ook met dezelfde processor.", "A hard disk reads about a hundred separate small pieces per second, because the head keeps having to move. An SSD reads tens of thousands. Starting up is exactly that: thousands of small files. That is why an SSD feels like a new computer, even with the same processor."]
+    },
+    {
+      kop: ["Meer werkgeheugen", "More working memory"],
+      tekst: ["Zit het werkgeheugen steeds vol, dan helpt een extra latje. Kijk eerst of er een lege sleuf is en welke soort geheugen erin hoort, zoals DDR4. Een laptoplatje is korter dan dat van een pc. In veel dunne laptops zit het geheugen vastgesoldeerd op het moederbord: dan kun je er niets bij zetten.", "If the working memory keeps filling up, an extra stick helps. First check whether there is an empty slot and which type of memory belongs in it, such as DDR4. A laptop stick is shorter than a PC stick. In many thin laptops the memory is soldered onto the motherboard: then you cannot add any."],
+      bouwer: ["Een laptoplatje is ongeveer half zo lang als een latje voor een pc. Het gaat schuin in de sleuf en klikt plat, net als een M.2-SSD. Twee gelijke latjes in twee kanalen zijn sneller dan één groot latje.", "A laptop stick is about half as long as a stick for a PC. It goes into the slot at an angle and clicks flat, just like an M.2 SSD. Two equal sticks in two channels are faster than one big stick."],
+      maker: ["Voor gewoon werk is 8 gigabyte nu krap en 16 gigabyte ruim. Meer dan je gebruikt maakt niets sneller: geheugen dat leeg staat, doet niets. Vastgesoldeerd geheugen zit dicht bij de processor en kan daardoor zuiniger en sneller zijn, maar je kunt het nooit uitbreiden.", "For ordinary work 8 gigabytes is now tight and 16 gigabytes is plenty. More than you use makes nothing faster: memory that stays empty does nothing. Soldered memory sits close to the processor and can be more thrifty and faster because of that, but you can never expand it."]
+    },
+    {
+      kop: ["Eerst kijken, dan kopen", "Check first, then buy"],
+      tekst: ["Zoek het typenummer van je laptop op, onderop of in de instellingen. In de handleiding of op de site van de maker staat welke schijf en welk geheugen passen. Maak eerst een reservekopie van je bestanden en haal de stekker eruit voordat je de laptop openmaakt.", "Look up the type number of your laptop, underneath or in the settings. The manual or the maker’s site says which disk and which memory fit. First make a backup of your files and unplug the charger before you open the laptop."],
+      bouwer: ["Veel laptops hebben onderop een klepje of een bodemplaat met schroefjes. Soms zitten er schroefjes onder de rubberen voetjes. Wip klemmetjes los met een plastic plectrum, niet met een schroevendraaier: die maakt krassen en kan iets kortsluiten.", "Many laptops have a small hatch or a base plate with screws underneath. Sometimes there are screws under the rubber feet. Prise clips loose with a plastic pick, not with a screwdriver: that scratches and can short something out."],
+      maker: ["Bij veel laptops zit de accu met een stekkertje op het moederbord. Haal dat eerst los: dan staat er geen spanning meer op het moederbord terwijl je werkt. Een besturingssysteem dat minder vraagt, zoals een lichte versie van Linux, kan een oude laptop ook weer bruikbaar maken.", "In many laptops the battery is connected to the motherboard with a small plug. Unplug that first: then there is no voltage on the motherboard while you work. An operating system that asks for less, such as a light version of Linux, can also make an old laptop usable again."]
+    },
+    {
+      kop: ["Reken het na: wat levert het op?", "Work it out: what does it give you?"],
+      tekst: ["Een laptop van zes jaar oud met een harde schijf doet er vaak twee minuten over om op te starten. Met een SSD is dat een halve minuut: vier keer zo snel. Programma’s openen bijna meteen, en met een extra latje werkgeheugen kun je weer veel tabbladen tegelijk openhouden.", "A six-year-old laptop with a hard disk often takes two minutes to start up. With an SSD that is half a minute: four times as fast. Programs open almost at once, and with an extra stick of working memory you can keep many tabs open at the same time again."],
+      bouwer: ["Let bij de SSD op de aansluiting: een oude laptop heeft vaak een plek voor een platte schijf van 2,5 inch, een nieuwere een smalle sleuf op het moederbord. Al een eenvoudige SSD vindt kleine stukjes honderden keren sneller dan een harde schijf.", "With the SSD, check the connection: an old laptop often has a space for a flat 2.5 inch drive, a newer one a narrow slot on the motherboard. Even a simple SSD finds small pieces hundreds of times faster than a hard disk."],
+      maker: ["Een harde schijf haalt zo’n 100 kleine leesacties per seconde, een SSD tienduizenden. Daar zit het verschil bij opstarten en programma’s openen. Bij grote bestanden scheelt het minder: ongeveer 100 tegen 550 megabyte per seconde.", "A hard disk manages about 100 small reads per second, an SSD tens of thousands. That is where the difference in starting up and opening programs comes from. With large files the difference is smaller: about 100 against 550 megabytes per second."]
+    }
+  ],
+  proef: {
+    w: "upgrade",
+    kop: ["Proefje: wat helpt hier?", "Try it: what helps here?"],
+    tekst: ["Lees wat er aan de hand is en kies de upgrade die helpt.", "Read what is going on and choose the upgrade that helps."],
+    opdracht: ["Kies vier keer goed.", "Choose right four times."]
+  },
+  vragen: [
+    {
+      q: ["Waarom wordt een oude laptop met een SSD zoveel sneller?", "Why does an old laptop get so much faster with an SSD?"],
+      opts: [
+        ["Er hoeft geen kopje meer naar elk stukje te bewegen", "No head has to move to every piece any more"],
+        ["De processor gaat met een SSD veel sneller tikken", "The processor ticks much faster with an SSD"],
+        ["Een SSD geeft het scherm meer beeldjes per seconde", "An SSD gives the screen more frames per second"],
+        ["Een SSD heeft een koeler die ook de processor koelt", "An SSD has a cooler that also cools the processor"]
+      ],
+      a: 0,
+      why: ["Opstarten is duizenden kleine stukjes lezen. Een harde schijf verplaatst daarvoor steeds zijn kopje, een SSD niet.", "Starting up is reading thousands of small pieces. A hard disk keeps moving its head for that, an SSD does not."]
+    },
+    {
+      q: ["Het werkgeheugen zit steeds vol. Wat gebeurt er dan?", "The working memory keeps filling up. What happens then?"],
+      opts: [
+        ["Het besturingssysteem zet stukken op de trage schijf", "The operating system puts pieces on the slow disk"],
+        ["De processor gooit de oudste programma’s weg", "The processor throws away the oldest programs"],
+        ["Het scherm wordt donkerder om stroom te sparen", "The screen gets darker to save power"],
+        ["De laptop maakt zelf een extra stukje geheugen", "The laptop makes an extra piece of memory itself"]
+      ],
+      a: 0,
+      why: ["Wat niet meer in het werkgeheugen past, gaat naar de schijf. Elke keer dat het terug moet, wacht de processor.", "What no longer fits in the working memory goes to the disk. Every time it has to come back, the processor waits."]
+    },
+    {
+      q: ["Waarom kun je bij veel dunne laptops geen geheugen bijzetten?", "Why can you not add memory to many thin laptops?"],
+      opts: [
+        ["Het geheugen zit vastgesoldeerd op het moederbord", "The memory is soldered onto the motherboard"],
+        ["Dunne laptops gebruiken helemaal geen werkgeheugen", "Thin laptops use no working memory at all"],
+        ["Het geheugen zit achter het glas van het scherm", "The memory sits behind the glass of the screen"],
+        ["De maker zet een slot op alle lege sleuven", "The maker puts a lock on all empty slots"]
+      ],
+      a: 0,
+      why: ["Vastgesoldeerd geheugen zit dicht bij de processor en is zuinig, maar je kunt het niet vervangen of uitbreiden.", "Soldered memory sits close to the processor and is thrifty, but you cannot replace or expand it."]
+    }
+  ],
+  kern: [
+    ["Een oude laptop is vaak traag omdat hij op de harde schijf of het volle werkgeheugen wacht.", "An old laptop is often slow because it waits for the hard disk or the full working memory."],
+    ["Een SSD in plaats van een harde schijf is de upgrade die het meest helpt.", "An SSD instead of a hard disk is the upgrade that helps most."],
+    ["Vastgesoldeerd werkgeheugen kun je niet uitbreiden: kijk eerst wat er past.", "Soldered working memory cannot be expanded: check first what fits."]
+  ]
+});

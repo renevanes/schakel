@@ -1,0 +1,86 @@
+import { les } from '../../les';
+
+export default les({
+  slug: "pcb-alles-in-de-kast",
+  titel: ["Alles in de kast", "Everything into the case"],
+  doel: ["Zet het moederbord en de voeding in de kast en sluit elke kabel op de goede plek aan.", "Put the motherboard and power supply into the case and connect each cable in the right place."],
+  leer: ["Afstandhouders eerst, dan elke stekker op zijn eigen plek.", "Standoffs first, then every plug in its own place."],
+  kaarten: [
+    {
+      kop: ["Afstandhouders", "Standoffs"],
+      tekst: ["Het moederbord ligt nooit direct op het metaal van de kast. Kleine afstandhouders houden het een paar millimeter omhoog; anders maakt de achterkant kortsluiting. Zet eerst het plaatje voor de aansluitingen (I/O-plaatje) in de achterkant van de kast, als je moederbord dat los heeft.", "The motherboard never lies directly on the metal of the case. Small standoffs keep it a few millimetres up; otherwise the back shorts out. First fit the plate for the connectors (I/O shield) into the back of the case, if your motherboard has a loose one."],
+      bouwer: ["Afstandhouders zijn koperkleurige buisjes met schroefdraad. Vaak zitten er al een paar in de kast. Zet er alleen een waar je moederbord een gaatje heeft: een afstandhouder op een verkeerde plek kan net zo goed kortsluiting maken.", "Standoffs are copper-coloured tubes with a screw thread. Often a few are already in the case. Only put one where your motherboard has a hole: a standoff in the wrong place can cause a short circuit just as well."],
+      maker: ["De achterkant van een moederbord zit vol soldeerpuntjes met spanning erop. Raakt het metaal van de kast er twee tegelijk, dan loopt de stroom buitenom. De voeding merkt dat en schakelt uit: de pc gaat dan niet aan, of meteen weer uit.", "The back of a motherboard is full of solder points with voltage on them. If the metal of the case touches two at once, the current takes a shortcut. The power supply notices and switches off: the PC then does not start, or switches off again at once."]
+    },
+    {
+      kop: ["De stekkers", "The plugs"],
+      tekst: ["De voeding heeft verschillende stekkers: de lange 24-pins voor het moederbord, een 8-pins voor de processor, en een stekker voor de videokaart. Ze passen maar op één plek en maar één kant op. Druk tot het klikt.", "The power supply has different plugs: the long 24-pin for the motherboard, an 8-pin for the processor, and a plug for the graphics card. They fit in one place only and one way round. Press until it clicks."],
+      bouwer: ["De 24-pins stekker brengt 12, 5 en 3,3 volt naar het moederbord. De 8-pins stekker brengt 12 volt naar de processor en zit linksboven, bij de voet. Een videokaart krijgt eigen 8-pins stekkers of één nieuwe 16-pins stekker.", "The 24-pin plug brings 12, 5 and 3.3 volts to the motherboard. The 8-pin plug brings 12 volts to the processor and sits top left, near the socket. A graphics card gets its own 8-pin plugs or one new 16-pin plug."],
+      maker: ["Een processor kan meer dan 200 watt vragen, bij maar ongeveer 1 volt. Spanningsregelaars rond de voet maken van 12 volt die lage spanning, met meer dan honderd ampère. Door de kabel loopt bij 12 volt maar zo’n 17 ampère. Daarom komt de processorstroom als 12 volt binnen.", "A processor can ask for more than 200 watts, at only about 1 volt. Voltage regulators around the socket turn 12 volts into that low voltage, with more than a hundred amperes. Through the cable, at 12 volts, only about 17 amperes flow. That is why the processor power comes in as 12 volts."]
+    },
+    {
+      kop: ["De kleine draadjes", "The small wires"],
+      tekst: ["Van de aan-knop en de lampjes van de kast komen kleine draadjes. Ze gaan op een rijtje pinnetjes rechtsonder op het moederbord. Welk draadje waar gaat, staat in de handleiding: dit is het lastigste stukje.", "Small wires come from the case’s power button and lights. They go on a row of pins at the bottom right of the motherboard. Which wire goes where is in the manual: this is the fiddliest bit."],
+      bouwer: ["Op de draadjes staat wat ze zijn, in het Engels: de aan-knop (power switch), de herstartknop (reset) en de lampjes voor aan en voor de schijf. Bij een lampje (LED) telt de kant, plus of min. Bij een knop maakt de kant niet uit.", "The wires are labelled in English: the power switch, the reset button and the lights for power and for the disk. With a light (LED) the side matters, plus or minus. With a button the side does not matter."],
+      maker: ["De aan-knop is alleen een knopje dat twee pinnetjes even met elkaar verbindt. Het moederbord merkt die korte verbinding en vraagt de voeding om aan te gaan. Zonder kast kun je de pc dus ook aanzetten door die twee pinnetjes heel even met een schroevendraaier te raken.", "The power button is just a button that briefly connects two pins. The motherboard notices that short connection and asks the power supply to switch on. Without a case you can therefore also start the PC by touching those two pins very briefly with a screwdriver."]
+    },
+    {
+      kop: ["Een voorbeeld: de volgorde in de kast", "An example: the order in the case"],
+      tekst: ["Eerst het I/O-plaatje en de afstandhouders. Dan het moederbord, met processor, koeler en geheugen er al op, en de schroefjes erin. Daarna de voeding, en dan de stekkers en de kleine draadjes. De videokaart komt als laatste, want anders zit die in de weg.", "First the I/O shield and the standoffs. Then the motherboard, with processor, cooler and memory already on it, and the screws in. After that the power supply, and then the plugs and the small wires. The graphics card goes in last, because otherwise it is in the way."],
+      bouwer: ["Leg de kabels achter het plaatje waar het moederbord op zit, door de gaten met rubbertjes. Dan blijft er ruimte voor lucht en zie je beter wat waar zit.", "Run the cables behind the plate the motherboard sits on, through the holes with rubber edges. Then there is room for air and you can see better what goes where."],
+      maker: ["Een videokaart zit in de bovenste lange sleuf, die het dichtst bij de processor ligt en zestien draadparen heeft. Klik hem vast met het lipje aan het eind van de sleuf en schroef hem vast aan de kast, want een zware kaart trekt anders aan de sleuf.", "A graphics card goes in the top long slot, which is closest to the processor and has sixteen wire pairs. Click it in with the latch at the end of the slot and screw it to the case, because otherwise a heavy card pulls on the slot."]
+    },
+    {
+      kop: ["Een valkuil: de kleine draadjes", "A pitfall: the small wires"],
+      tekst: ["Zit een draadje een pinnetje te ver, dan gaat er meestal niets stuk, maar doet de aan-knop niets. Werkt de knop niet, kijk dan eerst naar die twee pinnetjes. Het plaatje in de handleiding laat zien welk pinnetje plus is.", "If a wire is one pin off, usually nothing breaks, but the power button does nothing. If the button does not work, first look at those two pins. The picture in the manual shows which pin is plus."],
+      bouwer: ["Bij sommige moederborden zit een klein blokje. Je steekt de draadjes eerst in het blokje, met het plaatje erbij, en zet dan het hele blokje in één keer op de pinnetjes.", "Some motherboards come with a small block. You first push the wires into the block, with the picture next to you, and then put the whole block onto the pins in one go."],
+      maker: ["Een lampje dat verkeerd om zit, gaat niet stuk: het blijft gewoon uit. Draai het om en kijk opnieuw. Een knop werkt allebei de kanten op, want hij maakt alleen een verbinding.", "A light that is the wrong way round does not break: it simply stays off. Turn it round and look again. A button works both ways round, because it only makes a connection."]
+    }
+  ],
+  proef: {
+    w: "kabels",
+    kop: ["Proefje: welke stekker waar?", "Try it: which plug where?"],
+    tekst: ["Kies bij elke kabel de plek waar hij in gaat.", "For each cable, choose where it goes."],
+    opdracht: ["Sluit alle vier de kabels goed aan.", "Connect all four cables correctly."]
+  },
+  vragen: [
+    {
+      q: ["Waarom ligt het moederbord op afstandhouders?", "Why does the motherboard sit on standoffs?"],
+      opts: [
+        ["Anders maakt de achterkant kortsluiting met de kast", "Otherwise the back shorts out against the case"],
+        ["Voor de mooie lampjes", "For the nice lights"],
+        ["Zodat hij sneller wordt", "So it gets faster"],
+        ["Zodat de voedingsstekkers beter contact maken", "So the power connectors make better contact"]
+      ],
+      a: 0,
+      why: ["Aan de achterkant zitten soldeerpunten die niet aan metaal mogen komen.", "The back has solder points that must not touch metal."]
+    },
+    {
+      q: ["De pc gaat niet aan, alle lampjes blijven uit. Wat controleer je eerst?", "The PC does not turn on, all lights stay off. What do you check first?"],
+      opts: [
+        ["Stekker en schakelaar van de voeding, en de draadjes van de aan-knop", "Plug and switch of the power supply, and the power button wires"],
+        ["Of de koelpasta goed verdeeld is tussen processor en koeler", "Whether the thermal paste is spread well between processor and cooler"],
+        ["Of het besturingssysteem al goed op de SSD is gezet", "Whether the operating system has been put on the SSD properly"],
+        ["Of de kabel van het scherm goed in de videokaart is gestoken", "Whether the screen cable is plugged into the graphics card properly"]
+      ],
+      a: 0,
+      why: ["Zonder stroom of zonder aan-knop gebeurt er niets.", "Without power or without the power button nothing happens."]
+    },
+    {
+      q: ["Welke stekker gaat naast de processor?", "Which plug goes next to the processor?"],
+      opts: [
+        ["De 8-pins processorstekker", "The 8-pin processor plug"],
+        ["De 24-pins stekker", "The 24-pin plug"],
+        ["Geen enkele", "None at all"],
+        ["De stekker voor de stroom van de videokaart", "The graphics card power plug"]
+      ],
+      a: 0,
+      why: ["De processor krijgt zijn eigen stroom via de 8-pins stekker linksboven.", "The processor gets its own power through the 8-pin plug at the top left."]
+    }
+  ],
+  kern: [
+    ["Afstandhouders houden het moederbord los van het metaal van de kast.", "Standoffs keep the motherboard away from the metal of the case."],
+    ["Elke stekker van de voeding past maar op één plek en maar één kant op.", "Each power supply plug fits only one place and one way round."],
+    ["De kleine draadjes van de knoppen en lampjes gaan op een rijtje pinnetjes op het moederbord.", "The small wires of the buttons and lights go on a row of pins on the motherboard."]
+  ]
+});

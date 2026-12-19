@@ -1,0 +1,86 @@
+import { les } from '../../les';
+
+export default les({
+  slug: "pcb-processors-vergelijken",
+  titel: ["Processors vergelijken", "Comparing processors"],
+  doel: ["Leer twee processors vergelijken aan de hand van kernen, kloksnelheid en generatie, en waarom een test meer zegt dan de getallen.", "Learn to compare two processors by cores, clock speed and generation, and why a test says more than the numbers."],
+  leer: ["Een processor heeft kernen die elk een eigen klus doen, en een kloksnelheid die zegt hoeveel stapjes per seconde. Meer kernen helpt alleen als een programma zijn werk kan verdelen. Een nieuwere generatie doet meer per stapje, dus twee getallen naast elkaar zeggen weinig. Een test met echte programma’s (een benchmark) zegt het meest.", "A processor has cores that each do their own job, and a clock speed that says how many steps per second. More cores only help if a program can split its work. A newer generation does more per step, so two numbers side by side say little. A test with real programs (a benchmark) says the most."],
+  kaarten: [
+    {
+      kop: ["Kernen: meer handen", "Cores: more hands"],
+      tekst: ["Een processor met 8 kernen is als 8 koks in één keuken. Een video omzetten kun je in stukken verdelen, en dan zijn 8 koks bijna 8 keer zo snel als één. Maar een recept dat stap voor stap moet, gaat met 8 koks niet sneller.", "A processor with 8 cores is like 8 cooks in one kitchen. Converting a video can be split into pieces, and then 8 cooks are almost 8 times as fast as one. But a recipe that must go step by step is not faster with 8 cooks."],
+      bouwer: ["Video, 3D-tekeningen en code bouwen zijn goed te verdelen. Veel spellen, een webpagina en oudere programma’s gebruiken vooral één of een paar kernen. Voor gewoon werk zijn 6 tot 8 kernen ruim genoeg.", "Video, 3D drawings and building code split well. Many games, a web page and older programs mostly use one or a few cores. For ordinary work 6 to 8 cores are plenty."],
+      maker: ["De wet van Amdahl: is een deel p van het werk te verdelen over n kernen, dan is de winst 1 / ((1 − p) + p / n). Bij p = 0,9 en 8 kernen is dat 4,7 keer, niet 8. Veel processors hebben ook snelle en zuinige kernen door elkaar (P- en E-cores).", "Amdahl’s law: if a share p of the work can be split over n cores, the gain is 1 / ((1 − p) + p / n). At p = 0.9 and 8 cores that is 4.7 times, not 8. Many processors also mix fast and frugal cores (P- and E-cores)."]
+    },
+    {
+      kop: ["Kloksnelheid: hoe vaak per seconde", "Clock speed: how often per second"],
+      tekst: ["De kloksnelheid in gigahertz zegt hoeveel miljard stapjes een kern per seconde zet. 4,5 GHz is 4,5 miljard stapjes. Bij twee processors van dezelfde soort en generatie is een hogere kloksnelheid ook echt sneller.", "The clock speed in gigahertz says how many billion steps a core takes per second. 4.5 GHz is 4.5 billion steps. With two processors of the same kind and generation, a higher clock speed really is faster."],
+      bouwer: ["Op de doos staat vaak tot 5,0 GHz. Dat haalt de processor alleen even, met één kern, als hij koel genoeg is. Onder volle belasting zakt hij naar een lagere snelheid.", "The box often says up to 5.0 GHz. The processor reaches that only briefly, with one core, when it is cool enough. Under full load it drops to a lower speed."],
+      maker: ["Die hoogste stand heet de boost of turbo. Hoe lang hij die houdt, hangt af van de koeler en van de stroomgrenzen (PL1 en PL2 bij Intel, PPT bij AMD). Een slecht gekoelde laptop met een snelle processor kan daardoor trager zijn dan een goed gekoelde met een tragere.", "That highest setting is called boost or turbo. How long it keeps it depends on the cooler and on the power limits (PL1 and PL2 at Intel, PPT at AMD). A poorly cooled laptop with a fast processor can therefore be slower than a well-cooled one with a slower processor."]
+    },
+    {
+      kop: ["Een nieuwere generatie doet meer per tik", "A newer generation does more per tick"],
+      tekst: ["Elke paar jaar komt er een nieuwe generatie processors. Die doet per stapje meer werk, door slimmere schakelingen en meer transistors. Een nieuwe processor op 4 GHz kan daardoor sneller zijn dan een oude op 4,5 GHz.", "Every few years a new generation of processors arrives. It does more work per step, through smarter circuits and more transistors. A new processor at 4 GHz can therefore be faster than an old one at 4.5 GHz."],
+      bouwer: ["De generatie zie je aan het typenummer: bij de meeste merken zegt het eerste cijfer of de eerste cijfers welke generatie het is. Zoek bij twijfel het jaar van uitkomen op.", "You see the generation in the model number: with most brands the first digit or digits say which generation it is. When in doubt, look up the year it came out."],
+      maker: ["Werk per tik heet IPC (instructions per clock). Winst komt uit betere sprongvoorspelling, bredere uitvoering en grotere caches. Snelheid is ruwweg IPC × kloksnelheid × kernen die meedoen; een nieuwe generatie wint vaak 10 tot 20 procent IPC.", "Work per tick is called IPC (instructions per clock). Gains come from better branch prediction, wider execution and bigger caches. Speed is roughly IPC × clock speed × cores taking part; a new generation often gains 10 to 20 percent IPC."]
+    },
+    {
+      kop: ["Een test zegt het meest", "A test says the most"],
+      tekst: ["Omdat kernen, kloksnelheid en generatie samen tellen, kun je processors het best vergelijken met een test: een benchmark. Die laat beide processors dezelfde klus doen en meet hoe lang het duurt.", "Because cores, clock speed and generation count together, you compare processors best with a test: a benchmark. It makes both processors do the same job and measures how long it takes."],
+      bouwer: ["Kijk naar een test die lijkt op wat jij doet: een test met video omzetten zegt niets over spellen. Kijk ook of de test met dezelfde koeling en hetzelfde geheugen is gedaan.", "Look at a test that resembles what you do: a test with video conversion says nothing about games. Also check whether the test was done with the same cooling and the same memory."],
+      maker: ["Er zijn tests met één kern (single-thread) en met alle kernen (multi-thread). Een synthetische test meet een kunstmatige klus; een test met echte programma’s (application benchmark) zegt meer over jouw werk. Let ook op het stroomverbruik tijdens de test.", "There are tests with one core (single-thread) and with all cores (multi-thread). A synthetic test measures an artificial job; a test with real programs (application benchmark) says more about your work. Also watch the power use during the test."]
+    },
+    {
+      kop: ["Een voorbeeld: 8 of 12 kernen?", "An example: 8 or 12 cores?"],
+      tekst: ["Twee processors: een met 8 kernen, een met 12. Voor spellen zijn ze bijna even snel, want een spel gebruikt er maar een paar. Voor het omzetten van een video is de processor met 12 kernen ongeveer een derde sneller.", "Two processors: one with 8 cores, one with 12. For games they are almost equally fast, because a game uses only a few. For converting a video the one with 12 cores is about a third faster."],
+      bouwer: ["De processor met 12 kernen gebruikt ook meer stroom en heeft een grotere koeler nodig. Zet je hem in een kleine kast, dan wordt hij warm en zakt hij terug.", "The 12-core processor also uses more power and needs a bigger cooler. Put it in a small case and it gets hot and drops back."],
+      maker: ["12 tegen 8 kernen is anderhalf keer zoveel, maar video omzetten is niet helemaal te verdelen en de kloksnelheid ligt bij alle kernen samen lager. Daarom wordt het ongeveer 1,35 keer sneller, niet 1,5.", "12 against 8 cores is one and a half times as many, but converting video cannot be split completely and the clock speed is lower with all cores together. That is why it becomes about 1.35 times faster, not 1.5."]
+    }
+  ],
+  proef: {
+    w: "kernen",
+    kop: ["Proefje: hoe lang duurt het?", "Try it: how long does it take?"],
+    tekst: ["Reken uit hoe lang een klus duurt, verdeeld over de kernen.", "Work out how long a job takes, split over the cores."],
+    opdracht: ["Reken alle vier de klussen goed uit.", "Work out all four jobs correctly."]
+  },
+  vragen: [
+    {
+      q: ["Wanneer helpen meer kernen niet?", "When do more cores not help?"],
+      opts: [
+        ["Als het programma zijn werk niet kan verdelen", "When the program cannot split its work"],
+        ["Als de processor nieuw is en snel kan rekenen", "When the processor is new and can calculate fast"],
+        ["Als je veel foto’s op de schijf bewaart", "When you keep many photos on the disk"],
+        ["Als de computer een grote voeding heeft", "When the computer has a big power supply"]
+      ],
+      a: 0,
+      why: ["Een klus die stap voor stap moet, gaat met meer kernen niet sneller.", "A job that must go step by step is not faster with more cores."]
+    },
+    {
+      q: ["Waarom kan een nieuwe processor op 4 GHz sneller zijn dan een oude op 4,5 GHz?", "Why can a new processor at 4 GHz be faster than an old one at 4.5 GHz?"],
+      opts: [
+        ["Hij doet meer werk per stapje", "It does more work per step"],
+        ["Hij gebruikt altijd minder stroom", "It always uses less power"],
+        ["Hij heeft een grotere doos", "It comes in a bigger box"],
+        ["Hij telt de gigahertz anders", "It counts the gigahertz differently"]
+      ],
+      a: 0,
+      why: ["Een nieuwe generatie haalt meer uit elke tik van de klok.", "A new generation gets more out of every tick of the clock."]
+    },
+    {
+      q: ["Zet de stappen om twee processors eerlijk te vergelijken in volgorde.", "Put the steps for comparing two processors fairly in order."],
+      opts: [
+        ["Opschrijven welke klussen je doet", "Write down which jobs you do"],
+        ["Een test zoeken die op die klussen lijkt", "Find a test that resembles those jobs"],
+        ["Kijken of de test met dezelfde koeling is gedaan", "Check whether the test used the same cooling"],
+        ["De uitslagen naast elkaar leggen", "Put the results side by side"]
+      ],
+      why: ["Eerst weten wat je doet, dan pas een test die daarop lijkt.", "First know what you do, only then a test that resembles it."],
+      kind: "order"
+    }
+  ],
+  kern: [
+    ["Meer kernen helpen alleen als een programma zijn werk kan verdelen.", "More cores only help if a program can split its work."],
+    ["Een nieuwere generatie doet meer per tik, dus kloksnelheden van verschillende generaties zeggen weinig.", "A newer generation does more per tick, so clock speeds from different generations say little."],
+    ["Een benchmark die lijkt op jouw klussen zegt het meest.", "A benchmark that resembles your jobs says the most."]
+  ]
+});
