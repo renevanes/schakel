@@ -30,6 +30,7 @@ import { RUIMTE_REKEN_VAKTERMEN } from './vaktermen/ruimte-reken';
 import { FPGA_VAKTERMEN } from './vaktermen/fpga';
 import { OS_VAKTERMEN } from './vaktermen/os';
 import { AI_PRAKTIJK_VAKTERMEN } from './vaktermen/ai-praktijk';
+import { AI_DENKEN_VAKTERMEN } from './vaktermen/ai-denken';
 import { MICRO_VAKTERMEN } from './vaktermen/microcontroller';
 
 export type VaktermText = [t: string, kid: string | null, s: string, x: string];
@@ -378,6 +379,7 @@ export const VAKTERMEN: Record<string, Vakterm> = {
   ...FPGA_VAKTERMEN,
   ...OS_VAKTERMEN,
   ...AI_PRAKTIJK_VAKTERMEN,
+  ...AI_DENKEN_VAKTERMEN,
   ...MICRO_VAKTERMEN,
   /* Pc samenstellen, deel Langer mee (17 dec 2026). */
   ewaste: { nl: ['E-waste', 'elektronisch afval', 'Apparaten met stroom of een stekker die weggegooid worden: van telefoon en laptop tot koelkast.', 'Er zitten waardevolle metalen in, zoals koper en goud, en stoffen die niet in het milieu mogen komen. Daarom lever je ze in bij een inleverpunt of de milieustraat, waar ze uit elkaar gehaald en gerecycled worden.'], w: { nl: ['e-waste', 'E-waste'], en: ['e-waste', 'E-waste'] } },

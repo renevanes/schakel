@@ -13,6 +13,8 @@ import { AI_STAP_LESSONS } from './ai-stap-lessen';
 import { AI_VAK_LESSONS } from './ai-vak-lessen';
 import { AI_SCHAAL_LESSONS } from './ai-schaal-lessen';
 import { AI_PRAKTIJK_LESSEN } from './ai-praktijk-lessen';
+import { AI_DENKEN_LESSEN } from './ai-denken-lessen';
+import { AI_HARNAS_LESSEN } from './ai-harnas-lessen';
 import { AI_DIEP_LESSONS, AI_DIEP_PARTS } from './ai-diep/index';
 import { AI_VERDIEPING } from './ai-verdieping';
 import { MEER_AI } from './meer-uitleg/ai';
@@ -634,6 +636,9 @@ const TECH = [
   ...AI_DIEP_LESSONS.map((l) => l.slug),
   /* AI in de praktijk bouwen (plan verdieping, 18 dec 2026): deel 11. */
   ...AI_PRAKTIJK_LESSEN.map((l) => l.slug),
+  /* Nadenken voor je antwoordt en Een agent en zijn harnas (Rene, 19 dec 2026): delen 12 en 13. */
+  ...AI_DENKEN_LESSEN.map((l) => l.slug),
+  ...AI_HARNAS_LESSEN.map((l) => l.slug),
 ];
 const MAIN = [
   AI_START, 'ai-verhaal-van-schakelaar-tot-neuron', 'ai-verhaal-van-schaakcomputer-tot-chatbot',
@@ -647,7 +652,7 @@ const MAIN = [
 ];
 /* Teksten per niveau uit ai-niveaus.ts; wat hier al staat, wint. */
 for (const l of AI_CONTENT) for (const [i, lv] of Object.entries(AI_NIVEAUS[l.slug] ?? {})) { const c = l.cards[+i]; if (c) c.levels = { ...lv, ...c.levels }; }
-const ALL = [...AI_VERHAAL_LESSONS, ...AI_CONTENT, ...AI_STAP_LESSONS, ...AI_OMJEHEEN_LESSONS, CHATBOT_GEGEVENS_LES, KETEN_CHATBOT_LES, ...AI_VAK_LESSONS, ...AI_SCHAAL_LESSONS, ...AI_DIEP_LESSONS, ...AI_PRAKTIJK_LESSEN, AI_MENS_TOEZICHT];
+const ALL = [...AI_VERHAAL_LESSONS, ...AI_CONTENT, ...AI_STAP_LESSONS, ...AI_OMJEHEEN_LESSONS, CHATBOT_GEGEVENS_LES, KETEN_CHATBOT_LES, ...AI_VAK_LESSONS, ...AI_SCHAAL_LESSONS, ...AI_DIEP_LESSONS, ...AI_PRAKTIJK_LESSEN, ...AI_DENKEN_LESSEN, ...AI_HARNAS_LESSEN, AI_MENS_TOEZICHT];
 /* Extra uitlegkaarten (keuze Rene, 14 dec 2026): achter de kaarten die er al waren. */
 for (const l of ALL) l.cards.push(...(AI_VERDIEPING[l.slug] ?? []));
 /* Meer uitleg vóór de vragen (18 dec 2026): minstens vijf uitlegschermen per les. */
@@ -683,6 +688,8 @@ export const AI_TECH_PARTS: typeof AI_PARTS = [
   /* Deep dive (keuze Rene, 18 dec 2026): delen 6 tot en met 10, in ai-diep/index.ts. */
   ...AI_DIEP_PARTS,
   { title: ['AI in de praktijk bouwen', 'Building AI in practice'], sub: ['Op Technisch niveau: een model aanroepen, opzoeken voor je antwoordt, gereedschap, een agent in een lus, meten of het werkt, en kosten en zelf draaien', 'At Technical level: calling a model, looking up before you answer, tools, an agent in a loop, measuring whether it works, and costs and running it yourself'], first: 'ai-vak-praktijk-een-model-aanroepen', nr: 11 },
+  { title: ['Nadenken voor je antwoordt', 'Thinking before you answer'], sub: ['Op Technisch niveau: hardop rekenen, een denkmodel trainen, langer nadenken, meelezen in de gedachten en waar nadenken tekortschiet', 'At Technical level: thinking out loud, training a reasoning model, thinking longer, reading along in the thoughts and where thinking falls short'], first: 'ai-vak-denken-hardop-rekenen', nr: 12 },
+  { title: ['Een agent en zijn harnas', 'An agent and its harness'], sub: ['Op Technisch niveau: model en harnas, een vol contextvenster, instructies en geheugen, één stekker voor gereedschap, veilig laten werken en agents die samenwerken', 'At Technical level: model and harness, a full context window, instructions and memory, one plug for tools, letting it work safely and agents that work together'], first: 'ai-vak-harnas-model-en-harnas', nr: 13 },
 ];
 
 export const findAiLesson = (slug: string): PcLesson | undefined => AI_LESSONS.find((l) => l.slug === slug);
