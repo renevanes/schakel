@@ -4,10 +4,10 @@
  * of uitleg in beide talen wat er gebeurt en wat je kunt doen.
  * solution is een voorbeeldprogramma; de tests halen het door check.
  */
-import { IMAGES, isGlyph, isImage, litCount, screen, type ImageName, type Program, type Runner, type Stmt, type World, type Kit } from '../code-core';
+import { IMAGES, isGlyph, isImage, litCount, screen, type ImageName, type Program, type Runner, type Stmt, type World, type Kit, type Omgeving } from '../code-core';
 
 type W = [nl: string, en: string];
-export type CodeInput = 'A' | 'B' | 'schud' | 'temperatuur' | 'licht' | 'kompas' | 'kantel';
+export type CodeInput = 'A' | 'B' | 'schud' | 'temperatuur' | 'licht' | 'kompas' | 'kantel' | 'geluid' | 'magneet';
 export interface CodeStepDef { text: W; why: W }
 export interface CodeLessonDef {
   slug: string;
@@ -29,6 +29,8 @@ export interface CodeLessonDef {
   world?: World;
   /** Onderdelen aan de aansluitingen (pad Sensoren). */
   kit?: Kit;
+  /** De wereld om het bordje: beginwaarden van de sensoren, een temperatuur die verloopt en hoe snel de tijd loopt. */
+  omgeving?: Omgeving;
   /** Het pad waar de les bij hoort. Standaard Programmeren. */
   path?: 'robots';
 }

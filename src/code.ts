@@ -7,7 +7,7 @@ import { artTeaser, mountArtTeaser } from './lesson-teaser';
  * Programmeren op het scherm: een blokkeneditor die je met tikken bedient, een nagebootst bordje en de Python-code ernaast.
  * Werkt zonder slepen, dus ook op een telefoon. De rekenkant staat in code-core.ts; de lessen in content/code-lessen.ts.
  */
-import { CAR, IMAGES, INPUT_PARTS, averageMa, pair, fillWifi, isEsp32, isMpy, isPico, PIN_SENSORS, PLOT_POINTS, ROBOT_SENSORS, type Kit, type PartKind, type Pin, type PinSensor, Runner, CodeError, SLOTS, type World, decodeProgram, emptyProgram, encodeProgram, toPython, type Expr, type ImageName, type Inputs, type Program, type Sensor, type Slot, type Stmt } from './code-core';
+import { CAR, IMAGES, AARDVELD, defaultInputs, magneetVeld, type Omgeving, INPUT_PARTS, averageMa, pair, fillWifi, isEsp32, isMpy, isPico, PIN_SENSORS, PLOT_POINTS, ROBOT_SENSORS, type Kit, type PartKind, type Pin, type PinSensor, Runner, CodeError, SLOTS, type World, decodeProgram, emptyProgram, encodeProgram, toPython, type Expr, type ImageName, type Inputs, type Program, type Sensor, type Slot, type Stmt } from './code-core';
 import { type CodeInput, type CodeLessonDef } from './content/code-lessen';
 import { previewArt } from './code-preview';
 import { codeSet, findCodeLesson } from './paths';
@@ -31,6 +31,7 @@ import { extraQuestions, mountReview, reviewSlot } from './question-view';
 import { lessonCover, lessonTop, phaseBar, type PhaseGroup, paceChoice } from './lesson-kind';
 import { pace, setPace } from './pace';
 import { coverEstimate, readAloud } from './visuals';
+import { tipAttrs } from './tips';
 import { $, C, levelFor, linkTerms, save, store, view } from './shared';
 import './code.css';
 
@@ -43,7 +44,7 @@ const IMAGE_NAME: Record<ImageName, () => string> = {
   hart: () => t('Hart'), kleinhart: () => t('Klein hart'), blij: () => t('Blij'), verdrietig: () => t('Verdrietig'), boos: () => t('Boos'), ja: () => t('Ja'), nee: () => t('Nee'),
   vierkant: () => t('Vierkant'), ruit: () => t('Ruit'), pijl: () => t('Pijl'), alles: () => t('Alles aan'),
 };
-const SENSOR_NAME: Record<Sensor, () => string> = { temperatuur: () => t('temperatuur'), licht: () => t('licht'), kompas: () => t('kompas'), kantel: () => t('kantelen'), afstand: () => t('afstand (cm)'), lijnL: () => t('lijn links'), lijnR: () => t('lijn rechts'), pin0: () => pinName(0), pin1: () => pinName(1), pin2: () => pinName(2) };
+const SENSOR_NAME: Record<Sensor, () => string> = { temperatuur: () => t('temperatuur'), licht: () => t('licht'), kompas: () => t('kompas'), kantel: () => t('kantelen'), geluid: () => t('geluid'), magneet: () => t('magneetveld'), afstand: () => t('afstand (cm)'), lijnL: () => t('lijn links'), lijnR: () => t('lijn rechts'), pin0: () => pinName(0), pin1: () => pinName(1), pin2: () => pinName(2) };
 const PART_NAME: Record<PartKind, () => string> = { vocht: () => t('vochtsensor'), schakelaar: () => t('deurcontact'), draaiknop: () => t('draaiknop'), lamp: () => t('lamp'), ventilator: () => t('ventilator'), pomp: () => t('pomp'), zoemer: () => t('zoemer'), servo: () => t('servo'), lampje: () => t('lampje'), knop: () => t('knop'), ldr: () => t('lichtsensor') };
 const COLOR_NAME = { rood: () => t('rood'), geel: () => t('geel'), groen: () => t('groen') };
 /** Naam van een onderdeel, met de kleur van een lampje en de knopletter erbij. */
@@ -184,10 +185,14 @@ function phoneHtml(kit: Kit): string {
     '<div class="row">' + (['a', 'b'] as const).filter((k) => kit.web?.[k]).map((k) => '<button type="button" class="btn small" data-noicon data-web="' + k.toUpperCase() + '">' + esc(label(kit.web![k], k)) + '</button>').join('') + '</div></div></div>';
 }
 
-const INPUT_RANGE: Record<keyof Inputs, [number, number, string]> = { temperatuur: [-10, 40, '°C'], licht: [0, 255, ''], kompas: [0, 359, '°'], kantel: [-1024, 1024, ''], pin0: [0, 1023, ''], pin1: [0, 1023, ''], pin2: [0, 1023, ''] };
+const INPUT_RANGE: Record<keyof Inputs, [number, number, string]> = { temperatuur: [-10, 40, '°C'], licht: [0, 255, ''], kompas: [0, 359, '°'], kantel: [-1024, 1024, ''], geluid: [0, 255, ''], magneet: [1, 30, ' cm'], pin0: [0, 1023, ''], pin1: [0, 1023, ''], pin2: [0, 1023, ''] };
+
+/** De afstand in centimeters waarop een magneet dit veld geeft, voor het schuifje. */
+const magnetCm = (nT: number): number => (nT <= AARDVELD ? 30 : Math.max(1, Math.min(30, Math.round(Math.cbrt(2e7 / (nT - AARDVELD))))));
 
 /** focus: in een les alleen deze plekken laten zien (plus de plekken waar al blokken staan); de rest komt achter de knop Meer plekken. */
-interface Bench { program: Program; inputs: CodeInput[]; onChange: () => void; world?: World; kit?: Kit; focus?: Slot[] }
+/** omgeving: beginwaarden van de sensoren, een temperatuur die verloopt en hoe snel de tijd loopt. */
+interface Bench { program: Program; inputs: CodeInput[]; onChange: () => void; world?: World; kit?: Kit; focus?: Slot[]; omgeving?: Omgeving }
 
 /** Het speelveld van boven: muren, de zwarte lijn, de vlag en de auto. */
 function arenaSvg(w: World): string {
@@ -208,14 +213,22 @@ export function mountBench(host: HTMLElement, bench: Bench): { stop: () => void;
   const fits = SLOTS.filter((s) => !picoMode || s === 'start' || s === 'steeds' || (!!kit?.web?.[s === 'knopA' ? 'a' : 'b'] && (s === 'knopA' || s === 'knopB')) || (s !== 'schud' && kitParts.some((x) => x.kind === 'knop' && (x.key ?? 'A') === (s === 'knopA' ? 'A' : 'B')) ) || p[s].length);
   let wide = !bench.focus;
   const shown = (): Slot[] => fits.filter((s) => wide || bench.focus!.includes(s) || p[s].length > 0);
-  const sensors = (['temperatuur', 'licht', 'kompas', 'kantel'] as const).filter((s) => bench.inputs.includes(s) || usedSensor(p, s));
+  const env = bench.omgeving, course = env?.temperatuur;
+  const sensors = (['temperatuur', 'licht', 'kompas', 'kantel', 'geluid', 'magneet'] as const).filter((s) => bench.inputs.includes(s) || usedSensor(p, s));
+  let speed = env?.sneller ?? 1;
   const level = levelOf(store.level);
+  /* Met een temperatuurverloop geen schuifje: de temperatuur loopt vanzelf, en je kiest hoe snel de tijd gaat. */
+  const courseHtml = (): string => '<div class="sensor sensor-course"><span>' + SENSOR_NAME.temperatuur() + ' <output data-course></output></span><p class="note">' + t('De temperatuur verandert vanzelf, zoals thee die afkoelt.') + '</p>' +
+    '<div class="row speed-pick" role="radiogroup" aria-label="' + t('Hoe snel de tijd loopt') + '">' + [1, 10, 60].map((n) => '<button type="button" class="chip" role="radio" data-speed="' + n + '" aria-checked="' + (n === speed) + '"' + tipAttrs(n + '× ' + t('sneller'), n === 1 ? t('De tijd loopt even snel als echt.') : t('Een seconde op je scherm is ') + n + t(' seconden op het bordje.'), true) + '>' + n + '×</button>').join('') + '</div></div>';
+  const magnetHtml = (): string => '<label class="sensor sensor-magnet">' + SENSOR_NAME.magneet() + ' <output data-out="magneet"></output>' +
+    '<svg class="mag-track" viewBox="0 0 240 36" aria-hidden="true"><rect class="mag-board" x="4" y="6" width="26" height="24" rx="4"/><path class="mag-line" d="M30 18H236"/><g class="mag-bar"><rect class="mag-n" x="0" y="11" width="13" height="14" rx="2"/><rect class="mag-s" x="13" y="11" width="13" height="14" rx="2"/><text x="6.5" y="22">N</text><text x="19.5" y="22">Z</text></g></svg>' +
+    '<input type="range" min="1" max="30" data-magnet aria-label="' + t('Afstand van de magneet tot het bordje') + '"></label>';
   host.innerHTML = '<div class="bench-grid' + (world ? ' with-arena' : '') + '"><div class="bench-board card stack">' + (world ? arenaSvg(world) + '<p class="say ar-say" aria-live="polite"></p>' : '') + (espMode ? esp32Svg() : picoMode ? picoSvg() : boardSvg()) + (kit?.web ? phoneHtml(kit) : '') +
     '<div class="row run-row"><button type="button" class="btn primary" data-run>' + icon('play') + t('Starten') + '</button><button type="button" class="btn" data-stop>' + icon('stop') + t('Stop') + '</button></div>' +
     (world || kit ? '' : '<div class="row"><button type="button" class="btn" data-shake>' + icon('rotate') + t('Schud') + '</button></div>') +
     (kit ? kitPanel(kit) + (kit.radio ? kitPanel(kit, true) : '') : '') +
     (kit?.power ? '<p class="say power-say" aria-live="polite"></p>' : '') +
-    sensors.map((s) => '<label class="sensor">' + SENSOR_NAME[s]() + ' <output data-out="' + s + '"></output><input type="range" min="' + INPUT_RANGE[s][0] + '" max="' + INPUT_RANGE[s][1] + '" data-sensor="' + s + '"></label>').join('') +
+    sensors.map((s) => (s === 'temperatuur' && course ? courseHtml() : s === 'magneet' ? magnetHtml() : '<label class="sensor">' + SENSOR_NAME[s]() + ' <output data-out="' + s + '"></output><input type="range" min="' + INPUT_RANGE[s][0] + '" max="' + INPUT_RANGE[s][1] + '" data-sensor="' + s + '"></label>')).join('') +
     (picoMode ? '<div class="shell-box"><p class="note">' + (espMode ? t('Shell: wat de ESP32 naar je computer schrijft') : t('Shell: wat de Pico naar je computer schrijft')) + '</p><pre class="shell" aria-live="polite"></pre></div>' : '') +
     '<figure class="plot-box" hidden><figcaption class="note">' + t('Grafiek: de getallen van Zet in grafiek') + '</figcaption><svg class="plot" viewBox="0 0 240 100" role="img" aria-label="' + t('Grafiek van je metingen') + '"></svg></figure>' +
     '<p class="say code-say" aria-live="polite"></p></div>' +
@@ -226,7 +239,13 @@ export function mountBench(host: HTMLElement, bench: Bench): { stop: () => void;
     '<button type="button" class="btn" data-close>' + icon('x') + t('Sluiten') + '</button></div></div>';
   const slots = $('.slots', host), py = $('.pycode', host), say = $('.code-say', host), sheet = $<HTMLElement>('.sheet-blocks', host);
   let runner: Runner | null = null, peer: Runner | null = null, frame = 0, last = 0, target = '';
-  const values: Inputs = { temperatuur: 21, licht: 128, kompas: 0, kantel: 0, pin0: 0, pin1: 0, pin2: 0 };
+  const values: Inputs = { ...defaultInputs(), ...env?.begin };
+  function magnet(cm: number): void {
+    const x = 40 + ((cm - 1) / 29) * 170;
+    host.querySelector('.mag-bar')?.setAttribute('transform', 'translate(' + x.toFixed(1) + ' 0)');
+    const out = host.querySelector('[data-out="magneet"]');
+    if (out) out.textContent = cm + ' cm · ' + values.magneet.toLocaleString(lang === 'en' ? 'en-GB' : 'nl-NL') + ' nT';
+  }
   /* Een deurcontact staat bij het begin dicht: 0. Een vochtsensor begint in droge grond. */
   for (const part of kit?.parts ?? []) if (part.kind === 'vocht') values[('pin' + part.pin) as PinSensor] = 200; else if (part.kind === 'ldr') values[('pin' + part.pin) as PinSensor] = 600;
 
@@ -288,20 +307,28 @@ export function mountBench(host: HTMLElement, bench: Bench): { stop: () => void;
     box.querySelector('svg')!.innerHTML = '<path class="plot-axis" d="M28 8V90H236"/>' + (hi > lo ? '<text class="plot-label" x="24" y="16">' + hi + '</text>' : '') + '<text class="plot-label" x="24" y="90">' + lo + '</text>' +
       '<polyline class="plot-line" points="' + v.map((n, i) => x(i).toFixed(1) + ',' + y(n).toFixed(1)).join(' ') + '"/><circle class="plot-dot" r="3" cx="' + x(v.length - 1).toFixed(1) + '" cy="' + y(v[v.length - 1]).toFixed(1) + '"/>';
   }
+  /** De temperatuur die vanzelf verloopt, en hoeveel tijd er op het bordje voorbij is. */
+  function clock(): void {
+    const out = host.querySelector('[data-course]');
+    if (!out || !course) return;
+    const ms = runner?.board.t ?? 0, sec = Math.floor(ms / 1000), temp = Math.round(runner?.board.temperatuur ?? course.van);
+    const text = temp + ' °C · ' + t('na ') + Math.floor(sec / 60) + ':' + String(sec % 60).padStart(2, '0') + t(' minuten');
+    if (out.textContent !== text) out.textContent = text;
+  }
   function leds(): void {
-    car(); parts();
+    car(); parts(); clock();
     const l = runner?.board.leds ?? Array(25).fill(0);
     host.querySelectorAll<SVGElement>('.led').forEach((el, i) => { el.style.opacity = String(0.12 + (l[i] / 9) * 0.88); el.classList.toggle('on', l[i] > 0); });
   }
   function loop(now: number): void {
     if (!runner) return;
     const dt = Math.min(200, now - (last || now)); last = now;
-    try { runner.advance(dt); peer?.advance(dt); } catch (e) { if (e instanceof CodeError) { say.textContent = t('Het bordje loopt vast: een lus zonder Wacht doet te veel tegelijk. Zet een Wacht in je herhaling.'); stop(); return; } throw e; }
+    try { runner.advance(dt * speed); peer?.advance(dt * speed); } catch (e) { if (e instanceof CodeError) { say.textContent = t('Het bordje loopt vast: een lus zonder Wacht doet te veel tegelijk. Zet een Wacht in je herhaling.'); stop(); return; } throw e; }
     leds(); frame = requestAnimationFrame(loop);
   }
   function start(): void {
-    stop(); runner = new Runner(JSON.parse(JSON.stringify(p)) as Program, Date.now(), world, kit);
-    if (kit?.radio) { peer = new Runner(JSON.parse(JSON.stringify(p)) as Program, Date.now() + 1, undefined, kit); pair(runner, peer); }
+    stop(); runner = new Runner(JSON.parse(JSON.stringify(p)) as Program, Date.now(), world, kit, env);
+    if (kit?.radio) { peer = new Runner(JSON.parse(JSON.stringify(p)) as Program, Date.now() + 1, undefined, kit, env); pair(runner, peer); }
     for (const k of Object.keys(values) as (keyof Inputs)[]) { runner.set(k, values[k]); peer?.set(k, values[k]); }
     last = 0; say.textContent = t('Het programma draait.'); frame = requestAnimationFrame(loop);
     host.classList.add('running');
@@ -320,6 +347,7 @@ export function mountBench(host: HTMLElement, bench: Bench): { stop: () => void;
       values[k] = open ? 1023 : 0; runner?.set(k, values[k]);
       b.setAttribute('aria-pressed', String(open)); b.querySelector('output')!.textContent = open ? t('open') : t('dicht');
     }
+    else if (b.dataset.speed) { speed = +b.dataset.speed; host.querySelectorAll('[data-speed]').forEach((x) => x.setAttribute('aria-checked', String(x === b))); }
     else if (b.dataset.shake !== undefined) { runner?.shake(); if (!runner) say.textContent = t('Druk eerst op Starten.'); }
     else if (b.dataset.copy !== undefined) { void navigator.clipboard?.writeText(withWifi(toPython(p, kit))).then(() => { say.textContent = t('De Python-code staat op je klembord.'); }); }
     else if (b.dataset.flash) void runFlash(b as HTMLButtonElement, withWifi(toPython(p, kit)));
@@ -349,6 +377,7 @@ export function mountBench(host: HTMLElement, bench: Bench): { stop: () => void;
     if (el.dataset.num) { const v = Math.round(+el.value); if (Number.isFinite(v)) { setAt(p, el.dataset.num, Math.max(-100000, Math.min(100000, v))); changed(false); } }
     else if (el.dataset.bool) { setAt(p, el.dataset.bool, el.value === '1'); changed(false); }
     else if (el.dataset.str !== undefined && el.tagName === 'INPUT') { setAt(p, el.dataset.str, el.dataset.str.endsWith('.t') ? el.value.toUpperCase() : el.value); changed(false); }
+    else if (el.dataset.magnet !== undefined) { values.magneet = magneetVeld(+el.value); runner?.set('magneet', values.magneet); magnet(+el.value); }
     else if (el.dataset.sensor) { const k = el.dataset.sensor as keyof Inputs; values[k] = +el.value; runner?.set(k, values[k]); host.querySelector<HTMLOutputElement>('[data-out="' + k + '"]')!.textContent = el.value + INPUT_RANGE[k][2]; }
     else if (el.dataset.kpin !== undefined) { const k = ('pin' + el.dataset.kpin) as PinSensor; values[k] = +el.value; runner?.set(k, values[k]); el.closest('.kp')!.querySelector('output')!.textContent = el.value; }
   };
@@ -366,7 +395,9 @@ export function mountBench(host: HTMLElement, bench: Bench): { stop: () => void;
     g.addEventListener('keyup', up);
   });
   for (const part of kit?.parts ?? []) if (part.kind === 'vocht' || part.kind === 'draaiknop' || part.kind === 'ldr') { const v = values[('pin' + part.pin) as PinSensor]; const el = host.querySelector<HTMLElement>('[data-part="' + part.pin + '"]')!; el.querySelector<HTMLInputElement>('input')!.value = String(v); el.querySelector('output')!.textContent = String(v); }
-  for (const s of sensors) { const input = host.querySelector<HTMLInputElement>('[data-sensor="' + s + '"]')!; input.value = String(values[s]); host.querySelector<HTMLOutputElement>('[data-out="' + s + '"]')!.textContent = values[s] + INPUT_RANGE[s][2]; }
+  /* Het schuifje van de magneet staat op de afstand die bij het beginveld hoort. */
+  if (sensors.includes('magneet')) { const cm = magnetCm(values.magneet); host.querySelector<HTMLInputElement>('[data-magnet]')!.value = String(cm); magnet(cm); }
+  for (const s of sensors) { if (s === 'magneet' || (s === 'temperatuur' && course)) continue; const input = host.querySelector<HTMLInputElement>('[data-sensor="' + s + '"]')!; input.value = String(values[s]); host.querySelector<HTMLOutputElement>('[data-out="' + s + '"]')!.textContent = values[s] + INPUT_RANGE[s][2]; }
   draw(); leds();
   return { stop, restart: () => { draw(); start(); } };
 }
@@ -473,7 +504,7 @@ export function renderCodeLesson(slug: string): void {
     '<div class="stack code-phase" data-phase="test" hidden><h2>' + t('Doet je programma wat de opdracht vraagt?') + '</h2><div id="code-result" aria-live="polite"></div></div>' +
     '<div class="stack code-phase" data-phase="extra" hidden><div id="code-more"></div></div>' +
     '<div class="row code-nav"></div></section>';
-  const bench = mountBench($('#bench'), { program, inputs: L.inputs, onChange: () => save(), world: L.world, kit: L.kit, focus: SLOTS.filter((s) => s === 'start' || L.solution[s].length > 0) });
+  const bench = mountBench($('#bench'), { program, inputs: L.inputs, onChange: () => save(), world: L.world, kit: L.kit, omgeving: L.omgeving, focus: SLOTS.filter((s) => s === 'start' || L.solution[s].length > 0) });
   current = bench;
   const result = $('#code-result'), more = $('#code-more'), navRow = $('.code-nav');
   const count = () => { $('.step-count').textContent = '(' + done.size + t(' van ') + L.steps.length + ')'; };
@@ -574,7 +605,7 @@ export function renderCodeLesson(slug: string): void {
 
 /** Of het programma doet wat de les vraagt: null als het klopt, anders wat er nog mist. */
 function checkWhy(L: CodeLessonDef, program: Program): [string, string] | null {
-  try { return L.check(() => new Runner(JSON.parse(JSON.stringify(program)) as Program, 1, L.world, L.kit)); } catch (e) { if (!(e instanceof CodeError)) throw e; return ['Het bordje loopt vast: een lus zonder Wacht doet te veel tegelijk. Zet een Wacht in je herhaling.', 'The board gets stuck: a loop without Wait does too much at once. Put a Wait in your repeat.']; }
+  try { return L.check(() => new Runner(JSON.parse(JSON.stringify(program)) as Program, 1, L.world, L.kit, L.omgeving)); } catch (e) { if (!(e instanceof CodeError)) throw e; return ['Het bordje loopt vast: een lus zonder Wacht doet te veel tegelijk. Zet een Wacht in je herhaling.', 'The board gets stuck: a loop without Wait does too much at once. Put a Wait in your repeat.']; }
 }
 
 /** Het scherm Verder: zo zit het, probeer ook, en hoe je het op je echte bordje zet. */
@@ -639,7 +670,7 @@ export function renderCodeLab(o: LabOptions = {}): void {
   let bench: { stop: () => void; restart: () => void };
   const mount = () => {
     current?.stop();
-    bench = mountBench($('#bench'), { program, inputs: ch ? ch.inputs : robot ? ['A', 'B'] : ['A', 'B', 'schud', 'temperatuur', 'licht', 'kompas', 'kantel'], onChange: keep, world: robot ? robotWorld(worldKey).world : undefined });
+    bench = mountBench($('#bench'), { program, inputs: ch ? ch.inputs : robot ? ['A', 'B'] : ['A', 'B', 'schud', 'temperatuur', 'licht', 'kompas', 'kantel', 'geluid', 'magneet'], onChange: keep, world: robot ? robotWorld(worldKey).world : undefined });
     current = bench;
   };
   mount();

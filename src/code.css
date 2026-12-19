@@ -15,6 +15,16 @@
 .run-row .btn, .bench-board .btn { min-height: 44px; }
 .sensor { display: grid; grid-template-columns: 1fr auto; gap: 2px 8px; font-weight: 700; font-size: 15px; }
 .sensor input { grid-column: 1 / -1; width: 100%; accent-color: var(--brand); }
+.sensor-course { grid-template-columns: 1fr; }
+.sensor-course .note { font-weight: 400; margin: 0; }
+.speed-pick { gap: 8px; }
+.speed-pick .chip[aria-checked="true"] { border-color: var(--brand); background: var(--brand); color: var(--brand-ink); }
+.mag-track { grid-column: 1 / -1; width: 100%; height: auto; max-height: 44px; }
+.mag-board { fill: #123f4f; }
+.mag-line { stroke: var(--line); stroke-width: 1.5; stroke-dasharray: 3 4; }
+.mag-n { fill: #d8432f; }
+.mag-s { fill: #3a6fd5; }
+.mag-bar text { fill: #fff; font: 700 9px var(--body); text-anchor: middle; }
 .slots { display: flex; flex-direction: column; gap: 10px; }
 .slot { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 10px; }
 .slot h3 { margin: 0 0 6px; display: flex; gap: 6px; align-items: center; font-size: 16px; }

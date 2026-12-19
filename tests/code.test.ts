@@ -43,11 +43,11 @@ describe('het nagebootste bordje', () => {
 
 describe('de lessen Programmeren', () => {
   it('halen met het voorbeeldprogramma allemaal hun doel', () => {
-    for (const l of CODE_LESSONS) expect(l.check(() => new Runner(l.solution)), l.slug).toBeNull();
+    for (const l of CODE_LESSONS) expect(l.check(() => new Runner(l.solution, 1, l.world, l.kit, l.omgeving)), l.slug).toBeNull();
   });
   it('keuren een leeg programma af, met uitleg in beide talen', () => {
     for (const l of CODE_LESSONS) {
-      const why = l.check(() => new Runner(emptyProgram()));
+      const why = l.check(() => new Runner(emptyProgram(), 1, l.world, l.kit, l.omgeving));
       expect(why, l.slug).not.toBeNull();
       expect(why![0].length).toBeGreaterThan(20); expect(why![1].length).toBeGreaterThan(20); expect(why![0]).not.toBe(why![1]);
     }

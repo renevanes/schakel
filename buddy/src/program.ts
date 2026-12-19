@@ -65,7 +65,7 @@ ROBOT
 Waarden:
 - {"k":"getal","v":5}, {"k":"var","n":"naam"}, {"k":"willekeurig","min":1,"max":6}
 - {"k":"knop","b":"A"} is 1 zolang knop A is ingedrukt
-- {"k":"sensor","s":S} met S: temperatuur (°C), licht (0-255), kompas (0-359 graden), kantel (-1024 tot 1024, links/rechts), pin0, pin1, pin2 (0-1023)SENSORS
+- {"k":"sensor","s":S} met S: temperatuur (°C), licht (0-255), kompas (0-359 graden), kantel (-1024 tot 1024, links/rechts), geluid (0-255, hoe hard het is), magneet (magneetveld in nanotesla, ongeveer 50000 zonder magneet in de buurt), pin0, pin1, pin2 (0-1023)SENSORS
 - {"k":"vergelijk","op":"<"|">"|"=","a":WAARDE,"b":WAARDE} en {"k":"reken","op":"+"|"-","a":WAARDE,"b":WAARDE}`;
 const ROBOT_BLOCKS = `
 - {"k":"motoren","l":-100..100,"r":-100..100} laat het linker- en rechterwiel draaien (negatief is achteruit; ongelijk is een bocht)

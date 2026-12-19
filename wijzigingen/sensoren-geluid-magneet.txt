@@ -1,0 +1,1 @@
+In het Programmeerlab meet het bordje nu ook geluid en een magneet: schuif de magneet dichter naar het bordje en kijk hoe sterk het magneetveld wordt.

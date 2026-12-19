@@ -23,8 +23,8 @@ export const IMAGES: Record<ImageName, string> = {
   alles: '99999:99999:99999:99999:99999',
 };
 
-export type Sensor = 'temperatuur' | 'licht' | 'kompas' | 'kantel' | RobotSensor | PinSensor;
-/** Wat er op de grote aansluitingen 0, 1 en 2 binnenkomt, van 0 tot 1023 (read_analog). */
+/** geluid: het geluidsniveau van de microfoon, van 0 tot 255. magneet: de sterkte van het magneetveld in nanotesla. Beide alleen op de micro:bit V2. */
+export type Sensor = 'temperatuur' | 'licht' | 'kompas' | 'kantel' | 'geluid' | 'magneet' | RobotSensor | PinSensor;/** Wat er op de grote aansluitingen 0, 1 en 2 binnenkomt, van 0 tot 1023 (read_analog). */
 export type PinSensor = 'pin0' | 'pin1' | 'pin2';
 export const PIN_SENSORS: PinSensor[] = ['pin0', 'pin1', 'pin2'];
 export type Pin = 0 | 1 | 2;
@@ -87,12 +87,31 @@ export const glyph = (ch: string): string => FONT[ch.toUpperCase()] ?? FONT['?']
 const rows = (pattern: string): number[] => pattern.split(':').join('').split('').map(Number);
 
 /* ---------- Het bordje ---------- */
-export interface Inputs { temperatuur: number; licht: number; kompas: number; kantel: number; pin0: number; pin1: number; pin2: number }
+export interface Inputs { temperatuur: number; licht: number; kompas: number; kantel: number; geluid: number; magneet: number; pin0: number; pin1: number; pin2: number }
+/** Het magneetveld van de aarde in Nederland, ongeveer, in nanotesla. Zoveel meet het bordje zonder magneet in de buurt. */
+export const AARDVELD = 50000;
+/** De kompaschip van de micro:bit meet hooguit zoveel nanotesla; dichter bij een magneet blijft het getal hier staan. */
+export const MAGNEET_MAX = 5000000;
+/** Het veld bij een kleine staafmagneet op zoveel centimeter van het bordje, in nanotesla. Het zwakt af met de afstand tot de derde macht. */
+export const magneetVeld = (cm: number): number => Math.min(MAGNEET_MAX, Math.round(AARDVELD + 2e7 / Math.max(0.5, cm) ** 3));
+export const defaultInputs = (): Inputs => ({ temperatuur: 21, licht: 128, kompas: 0, kantel: 0, geluid: 20, magneet: AARDVELD, pin0: 0, pin1: 0, pin2: 0 });
+/**
+ * Een temperatuur die vanzelf verloopt, zoals thee die afkoelt (van 80 naar 20) of een blikje dat opwarmt (van 5 naar 20).
+ * Het verschil met naar halveert elke halftijd seconden: de afkoelkromme van Newton.
+ */
+export interface Verloop { van: number; naar: number; halftijd: number }
+/**
+ * De wereld om het bordje in een les. begin: waar de sensoren starten. temperatuur: een verloop in de tijd; dat wint van het schuifje.
+ * sneller: zoveel keer sneller loopt de tijd op het scherm, zodat een half uur afkoelen in een halve minuut past.
+ */
+export interface Omgeving { begin?: Partial<Inputs>; temperatuur?: Verloop; sneller?: number }
+/** De temperatuur van een verloop na ms milliseconden. */
+export const verloopOp = (v: Verloop, ms: number): number => v.naar + (v.van - v.naar) * 0.5 ** (ms / 1000 / Math.max(0.001, v.halftijd));
 /** out: wat het programma op een aansluiting zet (0 of 1); servo: de hoek van een servo op die aansluiting, of null. */
 /** shell: wat een Pico met print() naar de computer schrijft, de laatste regels. plot: de getallen van Zet in grafiek, de laatste. */
 /** asleep: het bordje slaapt diep. awakeMs en sleepMs: hoe lang het wakker was en sliep, voor de gemiddelde stroom. */
 export interface Board extends Inputs { leds: number[]; t: number; held: { A: boolean; B: boolean }; pressed: { A: boolean; B: boolean }; shaken: boolean; vars: Record<string, number>; out: number[]; servo: (number | null)[]; shell: string[]; plot: number[]; asleep: boolean; awakeMs: number; sleepMs: number }
-export const newBoard = (): Board => ({ leds: Array(25).fill(0), t: 0, held: { A: false, B: false }, pressed: { A: false, B: false }, shaken: false, vars: {}, temperatuur: 21, licht: 128, kompas: 0, kantel: 0, pin0: 0, pin1: 0, pin2: 0, out: [0, 0, 0], servo: [null, null, null], shell: [], plot: [], asleep: false, awakeMs: 0, sleepMs: 0 });
+export const newBoard = (): Board => ({ leds: Array(25).fill(0), t: 0, held: { A: false, B: false }, pressed: { A: false, B: false }, shaken: false, vars: {}, ...defaultInputs(), out: [0, 0, 0], servo: [null, null, null], shell: [], plot: [], asleep: false, awakeMs: 0, sleepMs: 0 });
 /** Stroom van een ESP32-C3 in milliampère: wakker zonder wifi, en in diepe slaap (de chip zelf, zonder de rest van het bordje). */
 export const ESP32_MA = { awake: 25, asleep: 0.01 };
 /** De gemiddelde stroom tot nu toe, in milliampère. */
@@ -154,7 +173,13 @@ export class Runner {
   robot: Robot | null;
   /** Het andere bordje, dat ontvangt wat dit bordje stuurt. */
   peer: Runner | null = null;
-  constructor(readonly prog: Program, seed = 1, world?: World, readonly kit?: Kit) { this.random = rng(seed); this.noise = rng(seed + 7919); this.gen = this.main(); this.robot = world ? new Robot(world, rng(seed + 7)) : null; }
+  constructor(readonly prog: Program, seed = 1, world?: World, readonly kit?: Kit, readonly omgeving?: Omgeving) {
+    this.random = rng(seed); this.noise = rng(seed + 7919); this.gen = this.main(); this.robot = world ? new Robot(world, rng(seed + 7)) : null;
+    Object.assign(this.board, omgeving?.begin ?? {});
+    this.course();
+  }
+  /** Een temperatuurverloop volgt de klok van het bordje. */
+  private course(): void { const v = this.omgeving?.temperatuur; if (v) this.board.temperatuur = verloopOp(v, this.board.t); }
 
   private value(e: Expr): number {
     const b = this.board;
@@ -253,6 +278,7 @@ export class Runner {
       /* Met een robot rekenen we in stapjes van hooguit 10 ms, zodat hij niet door een muur heen springt. */
       const step = Math.min(this.wait, end - this.board.t, this.robot ? PHYS_MS : Infinity);
       this.wait -= step; this.board.t += step;
+      this.course();
       if (this.board.asleep) this.board.sleepMs += step; else this.board.awakeMs += step;
       this.robot?.step(step);
       if (this.kit) this.plant(step);
@@ -269,7 +295,8 @@ export class Runner {
   press(b: 'A' | 'B'): void { this.board.pressed[b] = true; }
   hold(b: 'A' | 'B', on: boolean): void { this.board.held[b] = on; if (on) this.board.pressed[b] = true; }
   shake(): void { this.board.shaken = true; }
-  set(input: keyof Inputs, v: number): void { this.board[input] = v; }
+  /** Een sensor op een waarde zetten. Met een temperatuurverloop telt alleen het verloop. */
+  set(input: keyof Inputs, v: number): void { if (input !== 'temperatuur' || !this.omgeving?.temperatuur) this.board[input] = v; }
   /** Een bericht van het andere bordje komt binnen. Een slapend bordje hoort niets. */
   receive(v: number): void { if (!this.board.asleep) this.board.vars.bericht = v; }
 }
@@ -286,7 +313,7 @@ export const litCount = (leds: number[]): number => leds.filter((v) => v > 0).le
 export const divide = (a: number, b: number): number => (b ? Math.floor(a / b) : 0);
 
 /* ---------- Naar Python, voor het echte bordje ---------- */
-const PY_SENSOR: Record<Sensor, string> = { temperatuur: 'temperature()', licht: 'display.read_light_level()', kompas: 'compass.heading()', kantel: 'accelerometer.get_x()', afstand: 'afstand()', lijnL: 'lijn_links()', lijnR: 'lijn_rechts()', pin0: 'pin0.read_analog()', pin1: 'pin1.read_analog()', pin2: 'pin2.read_analog()' };
+const PY_SENSOR: Record<Sensor, string> = { temperatuur: 'temperature()', licht: 'display.read_light_level()', kompas: 'compass.heading()', kantel: 'accelerometer.get_x()', geluid: 'microphone.sound_level()', magneet: 'compass.get_field_strength()', afstand: 'afstand()', lijnL: 'lijn_links()', lijnR: 'lijn_rechts()', pin0: 'pin0.read_analog()', pin1: 'pin1.read_analog()', pin2: 'pin2.read_analog()' };
 const pyName = (n: string): string => { const c = n.normalize('NFD').replace(/[^A-Za-z0-9_]/g, '_').replace(/^(\d)/, '_$1'); return c || 'x'; };
 function pyExpr(e: Expr): string {
   switch (e.k) {
@@ -630,7 +657,7 @@ function toPico(p: Program, kit: Kit): string {
 }
 
 /* ---------- Een programma van buiten nakijken (van Sam, of uit een bestand) ---------- */
-const SENSORS: Sensor[] = ['temperatuur', 'licht', 'kompas', 'kantel', ...ROBOT_SENSORS, ...PIN_SENSORS];
+const SENSORS: Sensor[] = ['temperatuur', 'licht', 'kompas', 'kantel', 'geluid', 'magneet', ...ROBOT_SENSORS, ...PIN_SENSORS];
 const clampN = (v: unknown, lo: number, hi: number, fallback = 0): number => (typeof v === 'number' && Number.isFinite(v) ? Math.max(lo, Math.min(hi, Math.round(v))) : fallback);
 const varName = (v: unknown): string | null => (typeof v === 'string' && /^[a-z][a-z0-9_]{0,15}$/i.test(v) ? v.toLowerCase() : null);
 const pinOf = (v: unknown): Pin | null => (v === 0 || v === 1 || v === 2 ? v : null);
