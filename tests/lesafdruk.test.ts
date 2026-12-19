@@ -1,6 +1,6 @@
 /**
  * Lesafdruk: het vangnet voor het omzetten naar één lesformaat (plan Schakel 1.0, fase 1).
- * Per kijkles een vingerafdruk van alles wat je in de les ziet: titel, doel, uitlegkaarten met de drie niveaus,
+ * Per kijkles en theoriemodule een vingerafdruk van alles wat je in de les ziet: titel, doel, uitlegkaarten met de drie niveaus,
  * proefje, vragen, Maak het zelf, kernpunten en tekeningen. Verandert de vorm van de code maar niet de les,
  * dan blijft de vingerafdruk gelijk.
  *
@@ -17,6 +17,8 @@ import { KIJK_LOAD } from '../src/content/kijk-index';
 import { KERNPUNTEN } from '../src/content/kernpunten';
 import { lessonArt, makeArt } from '../src/lesson-art';
 import type { PcLesson } from '../src/content/pc-lessen';
+import { theory, THEORY_BASE } from '../src/content/theorie';
+import { partTitles, theoryEn } from '../src/content/en-theorie';
 
 /** JSON met gesorteerde sleutels: de volgorde van velden in de code zie je in de les niet, en mag dus veranderen. */
 const vast = (x: unknown): unknown => (Array.isArray(x) ? x.map(vast) : x && typeof x === 'object' ? Object.fromEntries(Object.keys(x).filter((k) => (x as Record<string, unknown>)[k] !== undefined).sort().map((k) => [k, vast((x as Record<string, unknown>)[k])])) : x);
@@ -40,6 +42,10 @@ describe('lesafdruk', () => {
         uit[l.slug] = a;
       }
     }
+    /* De theoriemodules: Nederlands, Engels, deeltitel, waar de extra kaarten beginnen en de kernpunten. */
+    theory.forEach((deel, i) => {
+      for (const m of deel.modules) uit['theorie:' + m.slug] = hash({ m, en: theoryEn[m.slug], deel: [deel.title, partTitles[i]], basis: THEORY_BASE[m.slug], kern: KERNPUNTEN[m.slug] ?? null });
+    });
     expect(Object.keys(uit).length).toBeGreaterThan(400);
     if (process.env.AFDRUK) writeFileSync(process.env.AFDRUK, JSON.stringify(Object.fromEntries(Object.entries(uit).sort()), null, 1) + '\n');
   }, 120_000);

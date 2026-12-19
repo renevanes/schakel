@@ -1,0 +1,77 @@
+import { theorie } from '../../../theorie';
+
+export default theorie({
+  slug: "of",
+  titel: ["OF", "OR"],
+  sub: ["Eén is genoeg", "One is enough"],
+  icoon: "or",
+  les: "het-rustlampje",
+  spel: "poortpuzzel",
+  kaarten: [
+    {
+      kop: ["Twee knoppen naast elkaar", "Two buttons side by side"],
+      tekst: ["De stroom heeft nu twee wegen. Eén dichte knop is genoeg.", "The current now has two paths. One closed button is enough."],
+      proef: { t: "parallel" },
+      opdracht: ["Laat het lampje branden met maar één knop.", "Make the light glow with only one button."]
+    },
+    {
+      kop: ["De OF-poort", "The OR gate"],
+      tekst: ["De OF-poort (OR) geeft 1 als A of B 1 is, of allebei. Alleen 0 en 0 geeft 0.", "The OR gate gives 1 when A or B is 1, or both. Only 0 and 0 gives 0."],
+      proef: { t: "gate", g: "OR" }
+    },
+    {
+      kop: ["In het echt", "In real life"],
+      tekst: ["Een deurbel met een knop voor en een knop achter. Welke je ook indrukt, de bel gaat.", "A doorbell with a button at the front and one at the back. Whichever you press, the bell rings."]
+    }
+  ],
+  voorbeelden: [
+    {
+      kop: ["Stap voor stap: de tabel", "Step by step: the table"],
+      tekst: ["A 0 en B 0 geeft 0. A 1 en B 0 geeft 1. A 0 en B 1 geeft 1. A 1 en B 1 geeft ook 1. Alleen als geen van beide iets zegt, blijft het 0.", "A 0 and B 0 gives 0. A 1 and B 0 gives 1. A 0 and B 1 gives 1. A 1 and B 1 also gives 1. Only if neither says anything does it stay 0."]
+    },
+    {
+      kop: ["Of in gewone taal", "Or in everyday words"],
+      tekst: ["Wil je thee of limonade? Dan bedoel je meestal één van de twee. De OF-poort is ruimer: allebei mag ook. Voor precies één van de twee bestaat een andere poort: ANDERS.", "Would you like tea or lemonade? Usually you mean one of the two. The OR gate is more generous: both is fine too. For exactly one of the two there is another gate: XOR."]
+    }
+  ],
+  vragen: [
+    {
+      q: ["A blijft 0. Bij een OF-poort staat B eerst op 1 en dan op 0. Wat lees je?", "A stays 0. With an OR gate, B is 1 first and then 0. What do you read?"],
+      opts: [
+        ["1 → 0", "1 → 0"],
+        ["0 → 0", "0 → 0"],
+        ["0 → 1", "0 → 1"],
+        ["1 → 1", "1 → 1"]
+      ],
+      a: 0,
+      why: ["Eén 1 is genoeg voor OF. Zonder die ene 1 geeft de poort 0.", "One 1 is enough for OR. Without that one 1, the gate outputs 0."]
+    },
+    {
+      q: ["Wanneer geeft OF een 0?", "When does OR give 0?"],
+      opts: [
+        ["Als A en B allebei 0 zijn", "When A and B are both 0"],
+        ["Als A en B allebei 1 zijn", "When A and B are both 1"],
+        ["Nooit", "Never"],
+        ["Als precies één van de twee 0 is", "When exactly one of the inputs is 0"]
+      ],
+      a: 0,
+      why: ["Alleen zonder enige 1 blijft OF op 0.", "Only without any 1 does OR stay at 0."]
+    },
+    {
+      q: ["Welke schakeling is een OF?", "Which circuit is an OR?"],
+      opts: [
+        ["Twee knoppen naast elkaar, op twee aparte routes", "Two switches side by side, on two separate paths"],
+        ["Twee knoppen achter elkaar, op dezelfde route", "Two switches in a row, on the same path"],
+        ["Eén knop laat je los en de andere is nergens op aangesloten", "One switch is released and the other is unconnected"],
+        ["Beide knoppen liggen op een omweg, naast een draad die altijd stroom doorlaat", "Both switches are on a detour beside a wire that always conducts current"]
+      ],
+      a: 0,
+      why: ["Naast elkaar geeft de stroom twee wegen.", "Side by side gives the current two paths."]
+    }
+  ],
+  kern: [
+    ["De OF-poort (OR) geeft 1 als A of B 1 is, of allebei.", "The OR gate gives 1 when A or B is 1, or both."],
+    ["Twee knoppen naast elkaar werken zo: één dichte knop is genoeg.", "Two buttons side by side work like this: one closed button is enough."],
+    ["Alleen 0 en 0 geeft 0.", "Only 0 and 0 gives 0."]
+  ]
+});
