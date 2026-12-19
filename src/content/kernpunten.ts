@@ -11,6 +11,11 @@ import { APP_LESSEN } from '../lessen/apparaten';
 import { AI_LESSEN, AI_TECH_LESSEN } from '../lessen/ai';
 import { DIEP_LESSEN, GESCHIEDENIS_LESSEN, IDEEEN_LESSEN, PC_LESSEN, REKEN_LESSEN, SOFTWARE_LESSEN, TOEKOMST_LESSEN, VAK_LESSEN, VERHAAL_LESSEN } from '../lessen/computer';
 import { kernVan } from '../lessen/les';
+import { LESSEN as CODE_MICROBIT } from '../lessen/maken/code-microbit';
+import { LESSEN as CODE_ROBOTS } from '../lessen/maken/code-robots';
+import { LESSEN as CODE_SENSOREN } from '../lessen/maken/code-sensoren';
+import { LESSEN as CODE_PICO } from '../lessen/maken/code-pico';
+import { LESSEN as CODE_ESP32 } from '../lessen/maken/code-esp32';
 import { THEORIE_DELEN } from '../lessen/computer/theorie';
 import { LESSEN as VERHAAL_PROGRAMMEREN } from '../lessen/maken/verhaal-programmeren';
 import { LESSEN as VERHAAL_ROBOTS } from '../lessen/maken/verhaal-robots';
@@ -60,6 +65,7 @@ export const KERNPUNTEN: Record<string, Point[]> = {
   ...kernVan(VERHAAL_BEVEILIGING),
   ...kernVan(VERHAAL_RUIMTEVAART),
   ...kernVan(THEORIE_DELEN.flatMap((d) => d.modules)),
+  ...kernVan([...CODE_MICROBIT, ...CODE_ROBOTS, ...CODE_SENSOREN, ...CODE_PICO, ...CODE_ESP32]),
   'je-spullen': [
     ["Elk onderdeel heeft één taak: het prikbord verbindt, de stroomrem remt, het lampje licht op.", "Every part has one job: the board connects, the brake slows current, the light lights up."],
     ["Een blokje (chip) heeft pootjes met elk een eigen taak.", "A block (chip) has legs that each have their own job."],
@@ -369,206 +375,6 @@ export const KERNPUNTEN: Record<string, Point[]> = {
     ["Een klok is iets dat zichzelf steeds omzet.", "A clock is something that keeps switching itself over."],
     ["Een emmertje (condensator) en een stroomrem bepalen het tempo.", "A bucket (capacitor) and a brake set the pace."],
     ["Een omkeerder met drempel klapt pas om bij een duidelijke spanning, zodat hij niet twijfelt.", "An inverter with a threshold only flips at a clear voltage, so it does not hesitate."],
-  ],
-  'hallo-bordje': [
-    ["Een programma is een rijtje opdrachten.", "A program is a list of instructions."],
-    ["Bij start voert het bordje die opdrachten één keer uit.", "On start the board carries out those instructions once."],
-    ["Op het scherm van lichtjes teken je een plaatje, zoals een hart.", "On the screen of lights you draw a picture, such as a heart."],
-  ],
-  'kloppend-hart': [
-    ["Steeds herhaalt een rijtje opdrachten zonder te stoppen.", "Forever repeats a list of instructions without stopping."],
-    ["Met Wacht bepaal je het tempo.", "With Wait you set the pace."],
-    ["Zonder wachten gaat alles zo snel dat je het niet ziet.", "Without waiting everything goes so fast that you cannot see it."],
-  ],
-  'je-naam': [
-    ["Tekst is voor een computer een rij letters na elkaar.", "To a computer text is a row of letters one after another."],
-    ["Het bordje tekent elke letter met lichtjes.", "The board draws each letter with lights."],
-    ["Past de tekst niet op het scherm, dan schuift hij voorbij.", "If the text does not fit on the screen, it scrolls past."],
-  ],
-  'blij-of-boos': [
-    ["Een gebeurtenis is iets dat buiten het programma gebeurt, zoals een druk op een knop.", "An event is something that happens outside the program, such as a button press."],
-    ["Je kiest zelf wat het programma dan doet.", "You choose what the program does then."],
-    ["Elke knop kan zijn eigen gebeurtenis hebben.", "Each button can have its own event."],
-  ],
-  'dobbelsteen': [
-    ["Een computer kan een willekeurig getal kiezen.", "A computer can pick a random number."],
-    ["Je geeft aan tussen welke getallen hij mag kiezen, zoals 1 tot en met 6.", "You set between which numbers it may choose, such as 1 to 6."],
-    ["Schudden is ook een gebeurtenis, net als een knop.", "Shaking is also an event, just like a button."],
-  ],
-  'teller': [
-    ["Een variabele is een vakje in het geheugen met een naam.", "A variable is a box in memory with a name."],
-    ["Je kunt er een getal in zetten en het verhogen.", "You can put a number in it and increase it."],
-    ["Het programma onthoudt de waarde, zodat je kunt tellen.", "The program remembers the value, so you can count."],
-  ],
-  'aftellen': [
-    ["Herhaal voert een rijtje een vast aantal keer uit.", "Repeat runs a list of instructions a fixed number of times."],
-    ["Met een variabele weet je bij welke ronde je bent.", "With a variable you know which round you are on."],
-    ["Na de lus gaat het programma verder met de volgende opdracht.", "After the loop the program carries on with the next instruction."],
-  ],
-  'thermometer': [
-    ["Een sensor meet iets uit de echte wereld.", "A sensor measures something from the real world."],
-    ["Hij geeft dat als een getal aan je programma.", "It gives that to your program as a number."],
-    ["Je programma kan dat getal laten zien of er iets mee beslissen.", "Your program can show that number or make a decision with it."],
-  ],
-  'nachtlicht-code': [
-    ["Met Als kiest het programma zelf wat het doet, afhankelijk van een meting.", "With If the program chooses for itself what to do, depending on a measurement."],
-    ["De lichtsensor geeft een getal: hoe lager, hoe donkerder.", "The light sensor gives a number: the lower, the darker."],
-    ["Een grens bepaalt waar het programma omslaat van aan naar uit.", "A limit decides where the program switches from on to off."],
-  ],
-  'steen-papier-schaar': [
-    ["Een willekeurig getal kan een keuze worden: 1 is steen, 2 is papier, 3 is schaar.", "A random number can become a choice: 1 is rock, 2 is paper, 3 is scissors."],
-    ["Met Als vergelijk je het getal en toon je het juiste plaatje.", "With If you compare the number and show the right picture."],
-    ["Omdat de computer niet voorspelbaar kiest, is het spel eerlijk.", "Because the computer does not choose predictably, the game is fair."],
-  ],
-  'rij-naar-de-vlag': [
-    ["Afstand is snelheid keer tijd.", "Distance is speed times time."],
-    ["Hoe sneller of hoe langer de motoren draaien, hoe verder de auto rijdt.", "The faster or longer the motors turn, the further the car drives."],
-    ["Na het rijden moet je de motoren zelf weer stoppen.", "After driving you have to stop the motors yourself."],
-  ],
-  'rij-een-vierkant': [
-    ["Linkerwiel vooruit en rechterwiel achteruit laat de auto op zijn plek draaien.", "Left wheel forward and right wheel backward make the car turn on the spot."],
-    ["Hoe lang je draait, bepaalt hoe groot de hoek wordt.", "How long you turn decides how big the angle is."],
-    ["Een vierkant is vier keer hetzelfde stuk: rechtdoor en een kwartslag draaien.", "A square is the same piece four times: straight ahead and a quarter turn."],
-  ],
-  'stop-voor-de-muur': [
-    ["Een robot die meet, kan zich aanpassen.", "A robot that measures can adapt."],
-    ["De afstandssensor ziet hoe ver de muur is, dus de robot hoeft dat niet vooraf te weten.", "The distance sensor sees how far the wall is, so the robot does not need to know it in advance."],
-    ["Het programma meet steeds opnieuw en stopt zodra de muur dichtbij genoeg is.", "The program keeps measuring and stops as soon as the wall is close enough."],
-  ],
-  'vaker-meten': [
-    ["Een sensor zit er soms naast: een echo die niet terugkomt, lijkt een lege gang.", "A sensor is sometimes wrong: an echo that does not come back looks like an empty corridor."],
-    ["Geloof een gevaarlijke meting meteen, en een veilige pas als hij een paar keer terugkomt.", "Believe a dangerous reading straight away, and a safe one only when it comes back a few times."],
-    ["Een teller onthoudt hoe vaak de weg al vrij leek; dat kost een fractie van een seconde.", "A counter remembers how often the way already looked clear; that costs a fraction of a second."],
-  ],
-  'soepel-bijsturen': [
-    ["Hoe verder de auto naast de lijn zit, hoe harder hij moet sturen.", "The further the car is off the line, the harder it must steer."],
-    ["Een beetje ernaast: één wiel iets langzamer. Helemaal kwijt: draaien op de plaats.", "A little off: one wheel a bit slower. Completely lost: turn on the spot."],
-    ["Een variabele onthoudt aan welke kant de lijn het laatst was, zodat de auto weet waar hij moet zoeken.", "A variable remembers on which side the line was last, so the car knows where to look."],
-  ],
-  'volg-de-lijn': [
-    ["Twee lijnsensoren zien of de auto links of rechts van de lijn afdwaalt.", "Two line sensors see whether the car drifts left or right of the line."],
-    ["Dwaalt hij af, dan stuurt hij de andere kant op bij.", "If it drifts, it steers back the other way."],
-    ["Door steeds te meten en bij te sturen volgt hij ook bochten.", "By measuring and steering all the time it follows bends too."],
-  ],
-  'uit-het-doolhof': [
-    ["Met een paar eenvoudige regels vindt een robot zelf een weg.", "With a few simple rules a robot finds a way by itself."],
-    ["Een bekende regel: houd steeds een muur aan dezelfde kant.", "A well-known rule: always keep a wall on the same side."],
-    ["Niemand hoeft de weg vooraf uit te stippelen.", "Nobody has to plan the route in advance."],
-  ],
-  'bezorgrobot': [
-    ["Een robot doet vaak meerdere dingen tegelijk: lijn volgen, afstand meten, iets laten zien.", "A robot often does several things at once: follow a line, measure distance, show something."],
-    ["De belangrijkste regel, niet botsen, komt eerst.", "The most important rule, do not crash, comes first."],
-    ["De volgorde van je regels bepaalt wat er gebeurt als ze tegen elkaar in gaan.", "The order of your rules decides what happens when they conflict."],
-  ],
-  'vochtmeter': [
-    ["Een sensor op een aansluiting geeft een getal.", "A sensor on a pin gives a number."],
-    ["Het bordje kan dat getal lezen en ermee rekenen.", "The board can read that number and calculate with it."],
-    ["Natte grond geleidt beter dan droge, en dat zie je aan het getal.", "Wet soil conducts better than dry soil, and you see that in the number."],
-  ],
-  'hoogste-temperatuur': [
-    ["Een variabele kan het hoogste getal tot nu toe onthouden.", "A variable can remember the highest number so far."],
-    ["Elke nieuwe meting vergelijk je met dat getal.", "You compare each new measurement with that number."],
-    ["Is de meting hoger, dan wordt zij het nieuwe hoogste getal.", "If the measurement is higher, it becomes the new highest number."],
-  ],
-  'temperatuurlogger': [
-    ["Loggen is metingen bewaren door de tijd heen, zodat je achteraf ziet hoe het ging.", "Logging is keeping measurements over time, so that afterwards you see how it went."],
-    ["Met de som en het aantal reken je het gemiddelde uit, zonder elke meting te bewaren.", "With the sum and the count you work out the average, without keeping every measurement."],
-    ["Het gemiddelde ligt altijd tussen de laagste en de hoogste meting.", "The average always lies between the lowest and the highest measurement."],
-  ],
-  'vochtgrafiek': [
-    ["Ruis is toevallig gewiebel: een sensor geeft nooit twee keer precies hetzelfde getal.", "Noise is random wobbling: a sensor never gives exactly the same number twice."],
-    ["Het gemiddelde van een paar metingen vlak na elkaar wiebelt minder dan één meting.", "The average of a few readings right after each other wobbles less than one reading."],
-    ["Hoe meer metingen je middelt, hoe rustiger de lijn, maar hoe later je een echte verandering ziet.", "The more readings you average, the calmer the line, but the later you see a real change."],
-  ],
-  'ventilator': [
-    ["Een aansluiting kan ook iets aanzetten: aan is ongeveer 3 volt, uit is 0 volt.", "A pin can also switch something on: on is about 3 volts, off is 0 volts."],
-    ["Met een grens laat je het programma beslissen wanneer de ventilator draait.", "With a limit you let the program decide when the fan runs."],
-    ["Meten en schakelen samen maken een apparaat dat zichzelf regelt.", "Measuring and switching together make a device that controls itself."],
-  ],
-  'slagboom': [
-    ["Een servo is een motortje dat naar een precieze hoek draait.", "A servo is a small motor that turns to an exact angle."],
-    ["Met één opdracht zet je hem op bijvoorbeeld 0 of 90 graden.", "With one instruction you set it to, for example, 0 or 90 degrees."],
-    ["Knoppen kunnen zo een slagboom openen en sluiten.", "Buttons can open and close a barrier this way."],
-  ],
-  'plantenwachter': [
-    ["Meten en schakelen samen geven een regelkring.", "Measuring and switching together make a control loop."],
-    ["Is de grond droog, dan pompt het bordje water tot de grond weer nat is.", "If the soil is dry, the board pumps water until the soil is wet again."],
-    ["Zo houdt een apparaat zelf iets op peil, zonder dat jij oplet.", "That way a device keeps something at the right level by itself, without you watching."],
-  ],
-  'deuralarm': [
-    ["Een schakelaar op een meetaansluiting geeft maar twee getallen: 0 of 1023.", "A switch on a measuring pin gives only two numbers: 0 or 1023."],
-    ["Gaat de deur open, dan verandert het getal en kan het programma alarm slaan.", "When the door opens, the number changes and the program can raise the alarm."],
-    ["Een zoemer en een plaatje laten zien dat er iets gebeurt.", "A buzzer and a picture show that something is happening."],
-  ],
-  'codeslot': [
-    ["Een variabele telt wat je intikt.", "A variable counts what you type in."],
-    ["Bij de laatste knop vergelijk je dat met de geheime code.", "At the last button you compare that with the secret code."],
-    ["Klopt het niet, dan begin je weer bij nul.", "If it does not match, you start again from zero."],
-  ],
-  'hallo-pico': [
-    ["Een programma is een rijtje opdrachten.", "A program is a list of instructions."],
-    ["Steeds herhaalt het rijtje, zo lang de Pico stroom heeft.", "Forever repeats the list for as long as the Pico has power."],
-    ["Aan, wachten, uit, wachten laat een lampje knipperen.", "On, wait, off, wait makes a light blink."],
-  ],
-  'lampje-op-het-prikbord': [
-    ["Elk pootje van de Pico heeft een nummer, zoals GP15.", "Every pin of the Pico has a number, such as GP15."],
-    ["In je programma zeg je welk pootje aan of uit moet.", "In your program you say which pin must be on or off."],
-    ["Een lampje op een pootje heeft ook een stroomrem nodig.", "A light on a pin also needs a brake."],
-  ],
-  'stoplicht-pico': [
-    ["Een stoplicht is een vaste volgorde van stappen.", "A traffic light is a fixed order of steps."],
-    ["Elke stap heeft zijn eigen tijd.", "Each step has its own time."],
-    ["Na de laatste stap begint de volgorde weer opnieuw.", "After the last step the order starts again."],
-  ],
-  'knop-en-lampje': [
-    ["Een ingang leest of er spanning op een pootje staat: 1 of 0.", "An input reads whether there is voltage on a pin: 1 or 0."],
-    ["Met Als … anders kies je wat er gebeurt.", "With If … else you choose what happens."],
-    ["Het programma kijkt steeds opnieuw, zodat het lampje meteen volgt.", "The program keeps checking, so the light follows straight away."],
-  ],
-  'teller-in-de-shell': [
-    ["Een variabele onthoudt een getal.", "A variable remembers a number."],
-    ["Een druk telt één keer, niet zolang je drukt.", "A press counts once, not for as long as you press."],
-    ["In de shell zie je de teller veranderen.", "In the shell you see the counter change."],
-  ],
-  'lichtmeter-pico': [
-    ["Sommige pootjes meten een spanning in plaats van alleen 0 of 1.", "Some pins measure a voltage instead of only 0 or 1."],
-    ["Meer licht geeft hier een hoger getal.", "Here more light gives a higher number."],
-    ["Door het getal steeds te schrijven, zie je de meting veranderen.", "By writing the number again and again, you see the measurement change."],
-  ],
-  'nachtlampje-pico': [
-    ["Een programma kan meten en beslissen.", "A program can measure and decide."],
-    ["Het getal waar het omslaat kies je zelf.", "You choose the number where it switches yourself."],
-    ["Zet je die grens in een variabele, dan pas je hem makkelijk aan.", "If you put that limit in a variable, you can easily change it."],
-  ],
-  'schakelaar-esp32': [
-    ["Een variabele onthoudt of het lampje aan of uit is.", "A variable remembers whether the light is on or off."],
-    ["1 min de oude waarde maakt van 0 een 1 en van 1 een 0.", "1 minus the old value turns 0 into 1 and 1 into 0."],
-    ["Zo werkt één knop als aan-uitschakelaar.", "That way one button works as an on-off switch."],
-  ],
-  'bericht-esp32': [
-    ["Twee ESP32’s kunnen rechtstreeks berichten sturen via radio, zonder router (ESP-NOW).", "Two ESP32s can send messages to each other directly by radio, without a router (ESP-NOW)."],
-    ["Beide bordjes draaien hetzelfde programma: elk kan zenden en ontvangen.", "Both boards run the same program: each can send and receive."],
-    ["Wat binnenkomt staat in een variabele, en die zet je daarna weer op 0.", "What arrives is in a variable, and you then set it back to 0."],
-  ],
-  'zuinig-meten-esp32': [
-    ["Wakker gebruikt de ESP32 veel meer stroom dan in diepe slaap.", "Awake, the ESP32 uses much more current than in deep sleep."],
-    ["Kort meten en lang slapen maakt het gemiddelde klein, zodat een batterij veel langer meegaat.", "Measuring briefly and sleeping long makes the average small, so a battery lasts much longer."],
-    ["Na diepe slaap begint het programma opnieuw: variabelen zijn dan vergeten.", "After deep sleep the program starts again: variables are forgotten by then."],
-  ],
-  'lamp-via-telefoon': [
-    ["Een webpagina is tekst die een computer op verzoek terugstuurt.", "A web page is text that a computer sends back on request."],
-    ["Een knop op de pagina is een verzoek naar een ander adres, zoals /a.", "A button on the page is a request to another address, such as /a."],
-    ["Het bordje kijkt welk adres wordt gevraagd en zet het lampje aan of uit.", "The board looks at which address is requested and switches the light on or off."],
-  ],
-  'meting-op-telefoon': [
-    ["Meten en laten zien zijn twee aparte dingen.", "Measuring and showing are two separate things."],
-    ["Het programma meet steeds en bewaart de laatste meting.", "The program keeps measuring and stores the latest measurement."],
-    ["De webpagina laat de bewaarde meting zien, zodat je hem overal in huis ziet.", "The web page shows the stored measurement, so you can see it anywhere in the house."],
-  ],
-  'slim-nachtlampje': [
-    ["Een slim apparaat heeft een stand, zoals Automatisch of Altijd uit.", "A smart device has a mode, such as Automatic or Always off."],
-    ["Per stand gelden andere regels.", "Each mode has different rules."],
-    ["Je telefoon kiest de stand, het bordje voert de regels uit.", "Your phone chooses the mode, the board carries out the rules."],
   ],
   'het-neuron': [
     ["Een neuron telt zijn ingangen en zegt ja vanaf een drempel.", "A neuron counts its inputs and says yes from a threshold."],

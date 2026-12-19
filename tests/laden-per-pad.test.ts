@@ -23,6 +23,8 @@ const LATER = ['pc-lessen', 'ai-programmeren-lessen', 'ai-lessen', 'ai-stap-less
   'theory', 'theorie', 'theorie-verdieping', 'theory-art-verdieping', 'lesson-theory', 'course-beginner', 'exercises', 'kijk-begrippen.gen', 'en-niveaus'];
 /* Kijklessen die per deel in een eigen map staan. */
 const LATER_MAPPEN = ['src/content/apparaten/', 'src/content/ai-stap/', 'src/content/beveiliging/', 'src/content/ai-diep/', 'src/lessen/'];
+/* De codelessen laadden altijd al bij het openen (paths.ts kent hun hoofdstukken en lessen); in het lesformaat blijft dat zo. */
+const NU_AL = ['src/lessen/codeles.ts', 'src/lessen/maken/code-'];
 
 function staticGraph(start: string): Map<string, string | null> {
   const parent = new Map<string, string | null>([[resolve(start), null]]), queue = [resolve(start)];
@@ -50,6 +52,7 @@ describe('laden per pad', () => {
     for (const [file] of graph) {
       const name = basename(file, '.ts');
       if (!LATER.includes(name) && !LATER_MAPPEN.some((m) => file.includes('/' + m))) continue;
+      if (NU_AL.some((m) => file.includes('/' + m))) continue;
       const chain: string[] = [];
       for (let f: string | null | undefined = file; f; f = graph.get(f)) chain.unshift(basename(f));
       wrong.push(chain.join(' → '));
