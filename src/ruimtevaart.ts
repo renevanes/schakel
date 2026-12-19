@@ -1,6 +1,6 @@
 /**
  * Het pad Ruimtevaart, hoofdstuk Naar de ruimte en terug: de proefjes bij de kijklessen. Het lesscherm zelf is
- * renderKijkLesson uit pc.ts; de teksten en gegevens staan in content/ruimtevaart-lessen.ts.
+ * renderKijkLesson uit pc.ts; de lessen staan in src/lessen/ruimtevaart/, de gegevens van de proefjes in content/ruimtevaart-*.ts.
  */
 import {
   AFTELLEN, AFTELLEN_START, BAAN_KEUZES, BAAN_RONDES, GPS_KEUZES, GPS_RONDES, ISS_RIJEN, LANDEN, LANDEN_START,

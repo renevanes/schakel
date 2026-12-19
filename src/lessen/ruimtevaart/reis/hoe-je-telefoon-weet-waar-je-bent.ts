@@ -1,0 +1,86 @@
+import { les } from '../../les';
+
+export default les({
+  slug: "ruimte-hoe-je-telefoon-weet-waar-je-bent",
+  titel: ["Hoe je telefoon weet waar je bent", "How your phone knows where you are"],
+  doel: ["Ontdek hoe je telefoon uit tijdsignalen van satellieten je plek uitrekent.", "Discover how your phone works out your place from time signals of satellites."],
+  leer: ["Elke navigatiesatelliet roept steeds hoe laat het is. Radiogolven gaan met de snelheid van het licht. Uit hoe laat het signaal aankomt, rekent je telefoon de afstand uit. Met vier satellieten weet hij je plek én de precieze tijd.", "Every navigation satellite keeps calling out what time it is. Radio waves travel at the speed of light. From when the signal arrives, your phone works out the distance. With four satellites it knows your place and the exact time."],
+  kaarten: [
+    {
+      kop: ["Afstand uit tijd", "Distance from time"],
+      tekst: ["Je ziet een bliksemflits en telt tot je de donder hoort: hoe langer, hoe verder weg. Je telefoon doet iets dergelijks met satellieten. Het signaal gaat met 300.000 kilometer per seconde. Was het 0,07 seconde onderweg, dan is de satelliet 21.000 kilometer ver.", "You see a lightning flash and count until you hear the thunder: the longer, the further away. Your phone does something like that with satellites. The signal travels at 300,000 kilometres per second. If it took 0.07 seconds, the satellite is 21,000 kilometres away."],
+      bouwer: ["Afstand is snelheid maal tijd. De snelheid is die van het licht, want radiogolven zijn hetzelfde soort golven als licht. Elke satelliet zendt de tijd van verzenden en zijn eigen plek mee. Je telefoon trekt de tijd van verzenden af van de tijd van ontvangen.", "Distance is speed times time. The speed is that of light, because radio waves are the same kind of waves as light. Every satellite sends the time of sending and its own place along. Your phone subtracts the time of sending from the time of receiving."],
+      maker: ["Een fout van een miljoenste seconde is al 300 meter. Daarom moet de tijd tot op enkele nanoseconden kloppen. Het signaal zit verborgen in een lange, bekende reeks van nullen en enen (een pseudowillekeurige code); je telefoon schuift zijn eigen kopie ertegenaan tot ze passen, en leest zo de vertraging af.", "An error of a millionth of a second is already 300 metres. That is why the time must be right to a few nanoseconds. The signal is hidden in a long, known series of zeros and ones (a pseudo-random code); your phone slides its own copy against it until they fit, and so reads off the delay."]
+    },
+    {
+      kop: ["Waarom vier?", "Why four?"],
+      tekst: ["Ken je de afstand tot één satelliet, dan sta je ergens op een grote bol om die satelliet. Twee bollen snijden in een cirkel, drie in twee punten, en één daarvan ligt ver in de ruimte. Maar je telefoon heeft geen precieze klok, en daarom is een vierde satelliet nodig.", "If you know the distance to one satellite, you are somewhere on a big sphere around that satellite. Two spheres cut in a circle, three in two points, and one of those lies far out in space. But your phone has no precise clock, and that is why a fourth satellite is needed."],
+      bouwer: ["Dat rekenen met bollen heet trilateratie. De vierde satelliet lost de klokfout van je telefoon op: met vier metingen reken je vier onbekenden uit, namelijk drie richtingen voor je plek en de juiste tijd. Zo is je telefoon meteen ook een heel precieze klok.", "That calculating with spheres is called trilateration. The fourth satellite solves your phone’s clock error: with four measurements you calculate four unknowns, namely three directions for your place and the correct time. That way your phone is immediately a very precise clock too."],
+      maker: ["Elke gemeten afstand heet een pseudo-afstand, want de klokfout zit er nog in. Het stelsel van vier vergelijkingen met x, y, z en de klokfout los je stap voor stap op (met de methode van Newton). Satellieten die dicht bij elkaar aan de hemel staan, geven een slechtere plek dan satellieten die verspreid staan.", "Each measured distance is called a pseudo-range, because the clock error is still in it. The system of four equations with x, y, z and the clock error is solved step by step (with Newton’s method). Satellites that stand close together in the sky give a worse position than satellites that are spread out."]
+    },
+    {
+      kop: ["Klokken die anders lopen", "Clocks that run differently"],
+      tekst: ["Aan boord zitten atoomklokken. Toch lopen ze net iets anders dan klokken op aarde: hoog boven de aarde gaat de tijd iets sneller, en door hun snelheid iets langzamer. Samen is dat een paar miljoenste seconde per dag. Als niemand dat verbeterde, zat je navigatie na een dag kilometers naast.", "There are atomic clocks on board. Still they run slightly differently from clocks on Earth: high above the Earth time goes a bit faster, and because of their speed a bit slower. Together that is a few millionths of a second per day. If nobody corrected that, your navigation would be kilometres off after a day."],
+      bouwer: ["Dat voorspelde Albert Einstein met zijn relativiteitstheorie: zwaartekracht en snelheid veranderen hoe snel de tijd loopt. De klokken in GPS-satellieten worden daarom vóór de lancering iets langzamer gezet.", "Albert Einstein predicted that with his theory of relativity: gravity and speed change how fast time runs. The clocks in GPS satellites are therefore set slightly slower before launch."],
+      maker: ["Door de zwakkere zwaartekracht lopen ze 45 microseconden per dag voor, door de snelheid 7 achter: samen 38 microseconden per dag. Maal de lichtsnelheid is dat ruim 11 kilometer fout per dag. De klokfrequentie is daarom 10,22999999543 MHz in plaats van 10,23 MHz.", "Because of the weaker gravity they gain 45 microseconds per day, because of the speed they lose 7: together 38 microseconds per day. Times the speed of light that is over 11 kilometres of error per day. The clock frequency is therefore 10.22999999543 MHz instead of 10.23 MHz."]
+    },
+    {
+      kop: ["Waarom het soms misgaat", "Why it sometimes goes wrong"],
+      tekst: ["Tussen hoge gebouwen of onder een tunnel ziet je telefoon weinig satellieten, en signalen kaatsen tegen muren. Dan springt je plek. Daarom helpt je telefoon zichzelf met wifi, telefoonmasten en de bewegingsmeter in het toestel.", "Between tall buildings or in a tunnel your phone sees few satellites, and signals bounce off walls. Then your place jumps. That is why your phone helps itself with wifi, phone masts and the motion meter in the device."],
+      bouwer: ["Een signaal dat via een muur binnenkomt, heeft een langere weg afgelegd en geeft een te grote afstand. Ook de bovenste laag van de lucht vertraagt het signaal een beetje. Nieuwe satellieten zenden op twee frequenties, zodat je telefoon die vertraging kan wegrekenen.", "A signal that comes in via a wall has travelled a longer path and gives a distance that is too large. The top layer of the air also slows the signal a little. New satellites transmit on two frequencies, so your phone can calculate that delay away."],
+      maker: ["De ionosfeer vertraagt lage frequenties meer dan hoge. Uit het verschil tussen L1 (1575 MHz) en L5 (1176 MHz) volgt de vertraging. Een navigatiesignaal komt op aarde binnen met minder dan een honderd-miljardste watt; een stoorzender van een paar euro kan het al overstemmen.", "The ionosphere slows low frequencies more than high ones. From the difference between L1 (1575 MHz) and L5 (1176 MHz) the delay follows. A navigation signal arrives on Earth with less than a hundred-billionth of a watt; a jammer of a few euros can already drown it out."]
+    },
+    {
+      kop: ["Reken het na: een duizendste seconde", "Work it out: a thousandth of a second"],
+      tekst: ["Het signaal gaat 300 000 kilometer per seconde. Loopt de klok een duizendste seconde verkeerd, dan zit je 300 kilometer naast. Een miljoenste seconde is nog 300 meter. Om op een paar meter nauwkeurig te zijn, moet de tijd tot op een paar honderdmiljoenste seconde kloppen.", "The signal travels 300,000 kilometres per second. If the clock is off by a thousandth of a second, you are 300 kilometres out. A millionth of a second is still 300 metres. To be accurate to a few metres, the time must be right to a few hundred-millionths of a second."],
+      bouwer: ["Je telefoon heeft geen atoomklok. Daarom rekent hij de fout van zijn eigen klok gewoon mee uit, met de vierde satelliet.", "Your phone has no atomic clock. That is why it simply works out the error of its own clock as well, using the fourth satellite."],
+      maker: ["Er zijn vier onbekenden: x, y, z en de klokfout. Met vier afstanden heb je vier vergelijkingen. Met meer satellieten, vaak tien of meer uit GPS, Galileo en andere stelsels, wordt de uitkomst nauwkeuriger.", "There are four unknowns: x, y, z and the clock error. With four distances you have four equations. With more satellites, often ten or more from GPS, Galileo and other systems, the result gets more accurate."]
+    }
+  ],
+  proef: {
+    w: "ruimte-gps",
+    kop: ["Hoe ver is de satelliet?", "How far is the satellite?"],
+    tekst: ["Het signaal gaat met 300.000 kilometer per seconde. Kies hoe ver de satelliet is.", "The signal travels at 300,000 kilometres per second. Choose how far away the satellite is."],
+    opdracht: ["Reken alle vier uit.", "Work out all four."]
+  },
+  vragen: [
+    {
+      q: ["Hoe rekent je telefoon de afstand tot een satelliet uit?", "How does your phone work out the distance to a satellite?"],
+      opts: [
+        ["Uit hoe lang het signaal onderweg was", "From how long the signal was on the way"],
+        ["Uit hoe sterk het signaal is", "From how strong the signal is"],
+        ["Uit de kleur van het signaal", "From the colour of the signal"],
+        ["De satelliet stuurt de afstand al mee", "The satellite already sends the distance along"]
+      ],
+      a: 0,
+      why: ["Afstand is snelheid maal tijd, en de snelheid is die van het licht.", "Distance is speed times time, and the speed is that of light."]
+    },
+    {
+      q: ["Waarom zijn er vier satellieten nodig in plaats van drie?", "Why are four satellites needed instead of three?"],
+      opts: [
+        ["De vierde lost op dat je telefoon geen precieze klok heeft", "The fourth solves that your phone has no precise clock"],
+        ["Eén satelliet valt altijd uit", "One satellite always fails"],
+        ["De vierde meet de hoogte van je huis", "The fourth measures the height of your house"],
+        ["Zonder vier weet je telefoon niet welke dag het is", "Without four your phone does not know what day it is"]
+      ],
+      a: 0,
+      why: ["Vier metingen voor vier onbekenden: drie voor je plek en één voor de tijd.", "Four measurements for four unknowns: three for your place and one for the time."]
+    },
+    {
+      q: ["Waarom zou je navigatie zonder verbetering na een dag kilometers naast zitten?", "Why would your navigation be kilometres off after a day without correction?"],
+      opts: [
+        ["De klokken in de satellieten lopen iets anders dan op aarde", "The clocks in the satellites run slightly differently than on Earth"],
+        ["De satellieten zakken elke dag een kilometer naar beneden", "The satellites sink a kilometre lower every single day"],
+        ["De aarde draait elke dag een stukje verder om de zon", "The Earth moves a bit further around the Sun every day"],
+        ["Het signaal van de satellieten wordt elke dag zwakker", "The signal from the satellites gets weaker every day"]
+      ],
+      a: 0,
+      why: ["Zwaartekracht en snelheid veranderen hoe snel de tijd loopt.", "Gravity and speed change how fast time runs."]
+    }
+  ],
+  kern: [
+    ["Uit de tijd dat een signaal onderweg is volgt de afstand: 300 kilometer per milliseconde.", "The time a signal is on its way gives the distance: 300 kilometres per millisecond."],
+    ["Met drie afstanden vind je je plek; een vierde satelliet maakt de klok van je telefoon goed.", "With three distances you find your place; a fourth satellite corrects your phone’s clock."],
+    ["De klokken boven lopen iets anders en dat wordt verbeterd; tussen hoge gebouwen kaatst het signaal.", "The clocks up there run slightly differently and that is corrected; between tall buildings the signal bounces."]
+  ]
+});

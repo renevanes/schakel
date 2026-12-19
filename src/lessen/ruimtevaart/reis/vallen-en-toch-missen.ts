@@ -1,0 +1,86 @@
+import { les } from '../../les';
+
+export default les({
+  slug: "ruimte-vallen-en-toch-missen",
+  titel: ["Vallen en toch missen", "Falling and still missing"],
+  doel: ["Ontdek wat een baan om de aarde is, en waarom hogere satellieten langzamer gaan.", "Discover what an orbit around the Earth is, and why higher satellites go slower."],
+  leer: ["Wie hard genoeg opzij gaat, valt steeds naar de aarde maar mist haar steeds. Dat is een baan. Laag moet je bijna 8 kilometer per seconde, hoger kan het langzamer. Op 36.000 kilometer duurt één rondje precies een dag.", "Whoever goes sideways fast enough keeps falling towards the Earth but keeps missing it. That is an orbit. Low down you need almost 8 kilometres per second, higher up it can be slower. At 36,000 kilometres one lap takes exactly a day."],
+  kaarten: [
+    {
+      kop: ["Het kanon op de berg", "The cannon on the mountain"],
+      tekst: ["Stel je een kanon voor op een hele hoge berg. Schiet je zacht, dan valt de kogel vlakbij neer. Schiet je harder, dan komt hij verder. Schiet je zo hard dat de aarde onder hem even snel wegkromt als hij valt, dan komt hij nooit neer: hij gaat rond.", "Imagine a cannon on a very high mountain. If you fire softly, the ball lands close by. If you fire harder, it goes further. If you fire so hard that the Earth curves away beneath it just as fast as it falls, it never comes down: it goes around."],
+      bouwer: ["Isaac Newton tekende dit kanon rond 1687. Hij liet zien dat dezelfde zwaartekracht een appel laat vallen en de Maan om de aarde houdt. De Maan valt ook steeds naar ons toe, en mist ons steeds.", "Isaac Newton drew this cannon around 1687. He showed that the same gravity makes an apple fall and keeps the Moon around the Earth. The Moon also keeps falling towards us, and keeps missing us."],
+      maker: ["In een cirkelbaan is de zwaartekracht precies de kracht die nodig is om de bocht te maken: v² / r = G · M / r². Daaruit volgt v = √(GM / r). Aan het aardoppervlak (zonder lucht) zou dat 7,9 km/s zijn; op 400 km hoogte 7,7 km/s.", "In a circular orbit gravity is exactly the force needed to make the curve: v² / r = G · M / r². From that follows v = √(GM / r). At the Earth’s surface (without air) that would be 7.9 km/s; at 400 km high 7.7 km/s."]
+    },
+    {
+      kop: ["Te langzaam, precies goed, te snel", "Too slow, just right, too fast"],
+      tekst: ["Ga je te langzaam, dan val je terug naar de aarde. Ga je precies hard genoeg, dan blijf je rond. Ga je nog harder, dan wordt je baan een uitgerekte cirkel. En boven ongeveer 11 kilometer per seconde ontsnap je helemaal.", "If you go too slowly, you fall back to Earth. If you go just fast enough, you stay around. If you go even faster, your orbit becomes a stretched circle. And above about 11 kilometres per second you escape completely."],
+      bouwer: ["Een uitgerekte cirkel heet een ellips. Het laagste punt van de baan heet het perigeum, het hoogste het apogeum. Wie harder gaat dan de ontsnappingssnelheid van 11,2 km/s, komt niet meer terug: zo vertrekken sondes naar Mars of verder.", "A stretched circle is called an ellipse. The lowest point of the orbit is called the perigee, the highest the apogee. Whoever goes faster than the escape speed of 11.2 km/s does not come back: that is how probes leave for Mars or further."],
+      maker: ["De ontsnappingssnelheid is √2 keer de cirkelsnelheid op dezelfde hoogte: √(2GM / r). Een motorstoot op het laagste punt tilt het hoogste punt op, en andersom. Zo gaan satellieten van een lage naar een hoge baan met twee stoten (een hohmannbaan).", "The escape speed is √2 times the circular speed at the same height: √(2GM / r). A burn at the lowest point lifts the highest point, and the other way round. That is how satellites go from a low to a high orbit with two burns (a Hohmann transfer)."]
+    },
+    {
+      kop: ["Hoger is langzamer", "Higher is slower"],
+      tekst: ["Hoe verder van de aarde, hoe zwakker de zwaartekracht. Daar hoef je minder hard te gaan om rond te blijven, en de cirkel is ook nog langer. Het ruimtestation gaat in anderhalf uur rond. Een satelliet op 20.000 kilometer doet er een halve dag over, de Maan bijna een maand.", "The further from the Earth, the weaker gravity. There you need to go less fast to stay around, and the circle is longer too. The space station goes around in an hour and a half. A satellite at 20,000 kilometres takes half a day, the Moon almost a month."],
+      bouwer: ["De tijd voor één rondje heet de omlooptijd. Op 36.000 kilometer boven de evenaar is die precies een dag. Zo’n satelliet draait mee met de aarde en lijkt stil te hangen: een geostationaire baan. Daarom hoeft een schotel op het dak nooit te draaien.", "The time for one lap is called the orbital period. At 36,000 kilometres above the equator it is exactly one day. Such a satellite turns with the Earth and seems to hang still: a geostationary orbit. That is why a dish on the roof never has to turn."],
+      maker: ["Johannes Kepler vond dat het kwadraat van de omlooptijd evenredig is met de derde macht van de afstand tot het middelpunt. Van 6.800 naar 42.164 km (vanaf het middelpunt) is 6,2 keer zo ver: de omlooptijd wordt √(6,2³) ≈ 15,4 keer zo lang, van 92 minuten naar een sterrendag van 23 uur en 56 minuten.", "Johannes Kepler found that the square of the orbital period is proportional to the cube of the distance from the centre. From 6,800 to 42,164 km (from the centre) is 6.2 times as far: the period becomes √(6.2³) ≈ 15.4 times as long, from 92 minutes to a sidereal day of 23 hours and 56 minutes."]
+    },
+    {
+      kop: ["Een baan blijft niet vanzelf", "An orbit does not last by itself"],
+      tekst: ["Op 400 kilometer is er nog heel wat lucht, heel dun. Die remt het ruimtestation een klein beetje af, zodat het elke maand wat zakt. Daarom geeft een raketmotor het af en toe een duwtje omhoog. Kleine satellieten zonder motor vallen na een paar jaar terug en verbranden.", "At 400 kilometres there is still a little air, very thin. It slows the space station down a tiny bit, so it sinks a little every month. That is why a rocket engine gives it a push upwards now and then. Small satellites without an engine fall back after a few years and burn up."],
+      bouwer: ["Dat afremmen heet luchtweerstand. Als de zon onrustig is, zet de bovenste lucht uit en remt hij harder. Satellieten in hoge banen hebben er geen last van; die blijven duizenden jaren rond.", "That slowing down is called air resistance. When the Sun is restless, the top of the air expands and brakes harder. Satellites in high orbits are not bothered by it; they stay around for thousands of years."],
+      maker: ["Het ruimtestation zakt zonder duwtjes zo’n 2 kilometer per maand. Een zonnestorm kan dat tijdelijk veel meer maken: in 2022 vielen zo veertig nieuwe kleine satellieten kort na de lancering terug. Grondstations volgen daarom elke baan en rekenen de voorspelling steeds opnieuw uit.", "Without pushes the space station sinks about 2 kilometres per month. A solar storm can temporarily make that much more: in 2022 forty new small satellites fell back that way shortly after launch. Ground stations therefore track every orbit and keep recalculating the forecast."]
+    },
+    {
+      kop: ["Reken het na: hoe snel gaat het ruimtestation?", "Work it out: how fast does the space station go?"],
+      tekst: ["Het ruimtestation draait op 400 kilometer hoogte een rondje van ongeveer 42 700 kilometer. Dat doet hij in 92 minuten. 42 700 ÷ 92 is ongeveer 464 kilometer per minuut: bijna 8 kilometer per seconde. Van Amsterdam naar Parijs in ruim een minuut.", "The space station orbits at 400 kilometres up, making a loop of about 42,700 kilometres. It does that in 92 minutes. 42,700 ÷ 92 is about 464 kilometres per minute: almost 8 kilometres per second. Amsterdam to Paris in just over a minute."],
+      bouwer: ["Dat is ruim twintig keer zo snel als een kogel uit een geweer. Toch voelen de astronauten er niets van, want er is geen lucht om tegen aan te botsen.", "That is more than twenty times as fast as a bullet from a gun. Yet the astronauts feel nothing of it, because there is no air to bump into."],
+      maker: ["De snelheid voor een cirkelbaan is √(GM ÷ r), met r gemeten vanaf het midden van de aarde: 6371 + 400 = 6771 kilometer. Dat geeft 7,67 kilometer per seconde.", "The speed for a circular orbit is √(GM ÷ r), with r measured from the centre of the Earth: 6371 + 400 = 6771 kilometres. That gives 7.67 kilometres per second."]
+    }
+  ],
+  proef: {
+    w: "ruimte-baan",
+    kop: ["Te langzaam of te snel?", "Too slow or too fast?"],
+    tekst: ["Kies bij elke snelheid wat er met het ding gebeurt.", "For each speed, choose what happens to the object."],
+    opdracht: ["Beantwoord alle vier.", "Answer all four."]
+  },
+  vragen: [
+    {
+      q: ["Wat is een baan om de aarde?", "What is an orbit around the Earth?"],
+      opts: [
+        ["Steeds vallen, maar zo hard opzij gaan dat je de aarde mist", "Falling all the time, but so fast sideways you miss the Earth"],
+        ["Stil blijven hangen omdat er daar geen zwaartekracht meer is", "Hanging still up there because there is no gravity any more"],
+        ["Een weg in de lucht die raketten met hun motoren volgen", "A road in the sky that rockets follow with their engines"],
+        ["Drijven op de dunne lucht hoog boven de grond, zoals een ballon", "Floating on the thin air high above the ground, like a balloon"]
+      ],
+      a: 0,
+      why: ["Ook de Maan valt steeds naar ons toe, en mist ons steeds.", "The Moon also keeps falling towards us, and keeps missing us."]
+    },
+    {
+      q: ["Waarom hoeft een schotel op het dak nooit te draaien?", "Why does a dish on the roof never have to turn?"],
+      opts: [
+        ["De tv-satelliet draait precies even snel rond als de aarde", "The TV satellite goes around exactly as fast as the Earth turns"],
+        ["De satelliet staat helemaal stil in de ruimte", "The satellite stands completely still in space"],
+        ["De schotel vangt signalen uit alle richtingen tegelijk", "The dish catches signals from every direction at once"],
+        ["De satelliet volgt de schotel met een klein motortje", "The satellite follows the dish with a small engine"]
+      ],
+      a: 0,
+      why: ["Op 36.000 km duurt een rondje precies een dag.", "At 36,000 km a lap takes exactly a day."]
+    },
+    {
+      q: ["Waarom heeft het ruimtestation af en toe een duwtje nodig?", "Why does the space station need a push now and then?"],
+      opts: [
+        ["Heel dunne lucht remt het af, zodat het langzaam zakt", "Very thin air slows it down, so it slowly sinks"],
+        ["De zwaartekracht wordt elke maand sterker", "Gravity gets stronger every month"],
+        ["Anders draait het de verkeerde kant op", "Otherwise it turns the wrong way"],
+        ["Om de zonnepanelen naar de zon te draaien", "To turn the solar panels towards the Sun"]
+      ],
+      a: 0,
+      why: ["Op 400 km is nog een klein beetje lucht.", "At 400 km there is still a little bit of air."]
+    }
+  ],
+  kern: [
+    ["Een satelliet valt de hele tijd, maar gaat zo hard opzij dat hij de aarde steeds mist.", "A satellite falls all the time, but goes sideways so fast that it keeps missing the Earth."],
+    ["Te langzaam valt terug, precies goed blijft rond en boven ongeveer 11 kilometer per seconde ontsnap je.", "Too slow falls back, just right stays round and above about 11 kilometres per second you escape."],
+    ["Hoe hoger de baan, hoe langer een rondje duurt; een lage baan zakt langzaam door de dunne lucht.", "The higher the orbit, the longer a lap takes; a low orbit slowly sinks through the thin air."]
+  ]
+});
