@@ -5,8 +5,6 @@
  */
 import { BEV_KERNPUNTEN } from './beveiliging/kernpunten';
 import { WEB_KERNPUNTEN } from './web-kernpunten';
-import { KIEZEN_KERNPUNTEN } from './kiezen-kernpunten';
-import { STORING_KERNPUNTEN } from './storing-kernpunten';
 import { ANALOOG_KERNPUNTEN } from './analoog-kernpunten';
 import { FPGA_KERNPUNTEN } from './fpga-kernpunten';
 import { OS_KERNPUNTEN } from './os-kernpunten';
@@ -15,6 +13,7 @@ import { AI_DENKEN_KERNPUNTEN } from './ai-denken-kernpunten';
 import { LICHAAM_KERNPUNTEN } from './apparaten/lichaam-kernpunten';
 import { RUIMTE_KERNPUNTEN } from './ruimtevaart-kernpunten';
 import { RUIMTE_LESSEN } from '../lessen/ruimtevaart';
+import { PCB_LESSEN } from '../lessen/pc-samenstellen';
 import { kernVan } from '../lessen/les';
 import { MAAK_KERNPUNTEN } from './maken-uitleg-kernpunten';
 import { MAAK_BINNEN_KERNPUNTEN } from './maken-binnen-kernpunten';
@@ -24,11 +23,10 @@ export type Point = [nl: string, en: string];
 export const KERNPUNTEN: Record<string, Point[]> = {
   ...BEV_KERNPUNTEN,
   ...WEB_KERNPUNTEN,
-  ...KIEZEN_KERNPUNTEN,
-  ...STORING_KERNPUNTEN,
   ...LICHAAM_KERNPUNTEN,
   ...RUIMTE_KERNPUNTEN,
   ...kernVan(RUIMTE_LESSEN),
+  ...kernVan(PCB_LESSEN),
   ...MAAK_KERNPUNTEN,
   ...MAAK_BINNEN_KERNPUNTEN,
   ...ANALOOG_KERNPUNTEN,
@@ -500,11 +498,6 @@ export const KERNPUNTEN: Record<string, Point[]> = {
     ["De cloud is computers in datacenters van bedrijven.", "The cloud is computers in companies’ data centres."],
     ["Eén server doet zich voor als veel losse computers.", "One server pretends to be many separate computers."],
     ["Wat ver weg staat, kan een bedrijf lezen; houd ook een eigen kopie.", "What is far away, a company can read; keep your own copy too."],
-  ],
-  'pcb-schijf-stick-en-schijfje': [
-    ["Opslag bewaart bits als lading, magneetjes of putjes.", "Storage keeps bits as charge, little magnets or pits."],
-    ["Een SSD is snel, een harde schijf groot en goedkoop.", "An SSD is fast, a hard disk big and cheap."],
-    ["Bewaar wat belangrijk is drie keer, één kopie ergens anders.", "Keep what matters three times, one copy somewhere else."],
   ],
   'app-vak-decibel-en-gehoor': [
     ["Elke 10 decibel erbij is tien keer zoveel vermogen, 3 decibel twee keer.", "Every 10 decibels more is ten times the power, 3 decibels twice."],
@@ -2047,56 +2040,6 @@ export const KERNPUNTEN: Record<string, Point[]> = {
     ["De aanknop geeft het moederbord een seintje, en dat start de voeding.", "The power button signals the motherboard, which starts the power supply."],
     ["De UEFI test processor, geheugen en beeld en zoekt een schijf om van te starten.", "The UEFI tests processor, memory and display and looks for a disk to start from."],
     ["Daarna laadt het besturingssysteem; waar het stopt, zegt welk onderdeel niet werkt.", "Then the operating system loads; where it stops tells you which part is not working."],
-  ],
-  'pcb-veilig-beginnen': [
-    ["Haal altijd eerst de stroom eraf.", "Always disconnect the power first."],
-    ["Raak eerst een kaal metalen deel aan: een onzichtbaar vonkje kan een chip kapotmaken.", "First touch a bare metal part: an invisible spark can destroy a chip."],
-    ["Pak onderdelen aan de randen vast, niet aan de contacten.", "Hold parts by the edges, not by the contacts."],
-  ],
-  'pcb-processor-en-koeler': [
-    ["Zet de processor erin terwijl het moederbord nog op de doos ligt.", "Fit the processor while the motherboard is still lying on its box."],
-    ["Leg het driehoekje van de processor op dat van de voet en laat hem zakken, zonder duwen.", "Line up the processor’s triangle with the socket’s and lower it, without pushing."],
-    ["Een erwtje koelpasta in het midden zorgt dat de warmte goed naar de koeler gaat.", "A pea of thermal paste in the middle makes sure heat flows well to the cooler."],
-  ],
-  'pcb-geheugen-en-ssd': [
-    ["Twee latjes in verschillende kanalen (vaak A2 en B2) werken samen sneller.", "Two sticks in different channels (often A2 and B2) work faster together."],
-    ["Een latje past maar één kant op en klikt vast als het goed zit.", "A stick fits only one way and clicks in when it is seated."],
-    ["Een M.2-SSD schuif je schuin in zijn sleuf en zet je vast met een schroefje of klemmetje.", "You slide an M.2 SSD into its slot at an angle and fix it with a screw or clip."],
-  ],
-  'pcb-alles-in-de-kast': [
-    ["Afstandhouders houden het moederbord los van het metaal van de kast.", "Standoffs keep the motherboard away from the metal of the case."],
-    ["Elke stekker van de voeding past maar op één plek en maar één kant op.", "Each power supply plug fits only one place and one way round."],
-    ["De kleine draadjes van de knoppen en lampjes gaan op een rijtje pinnetjes op het moederbord.", "The small wires of the buttons and lights go on a row of pins on the motherboard."],
-  ],
-  'pcb-de-eerste-keer-aan': [
-    ["Test de pc eerst met alleen een scherm, een toetsenbord en de stroom aangesloten.", "Test the PC first with only a screen, a keyboard and power connected."],
-    ["Lampjes zoals CPU, DRAM, VGA en BOOT wijzen aan waar het probleem zit.", "Lights such as CPU, DRAM, VGA and BOOT point to where the problem is."],
-    ["In de BIOS zet je het geheugenprofiel (XMP of EXPO) aan, anders draait het geheugen langzamer.", "In the BIOS you switch on the memory profile (XMP or EXPO), otherwise memory runs slower."],
-  ],
-  'pcb-besturingssysteem-erop': [
-    ["Een nieuwe SSD is leeg, dus de pc vindt niets om te starten.", "A new SSD is empty, so the PC finds nothing to start."],
-    ["Op een andere computer maak je een opstart-stick, en daarvan installeer je het besturingssysteem.", "On another computer you make a boot stick, and from it you install the operating system."],
-    ["Daarna haal je updates en drivers op, zodat videokaart, wifi en geluid werken.", "Then you fetch updates and drivers, so graphics, Wi-Fi and sound work."],
-  ],
-  'pcb-een-oude-laptop-sneller': [
-    ["Een oude laptop is vaak traag omdat hij op de harde schijf of het volle werkgeheugen wacht.", "An old laptop is often slow because it waits for the hard disk or the full working memory."],
-    ["Een SSD in plaats van een harde schijf is de upgrade die het meest helpt.", "An SSD instead of a hard disk is the upgrade that helps most."],
-    ["Vastgesoldeerd werkgeheugen kun je niet uitbreiden: kijk eerst wat er past.", "Soldered working memory cannot be expanded: check first what fits."],
-  ],
-  'pcb-stof-en-koelpasta': [
-    ["Te heet geworden remt de processor zichzelf af, en dan hapert alles.", "Once it gets too hot the processor slows itself down, and then everything stutters."],
-    ["Stof tussen de vinnen houdt de lucht tegen; blaas het weg en houd de ventilator vast.", "Dust between the fins blocks the air; blow it out and hold the fan still."],
-    ["Uitgedroogde koelpasta vervang je door een dun laagje dat alleen de kuiltjes vult.", "Dried-out thermal paste is replaced by a thin layer that only fills the dents."],
-  ],
-  'pcb-een-nieuwe-accu': [
-    ["Na zo’n 500 tot 1000 keer laden houdt een accu nog maar 80 procent vast.", "After about 500 to 1000 charges a battery holds only 80 percent."],
-    ["Een nieuwe accu met hetzelfde typenummer laat een laptop weer jaren meegaan.", "A new battery with the same type number makes a laptop last for years again."],
-    ["Een opgezwollen accu prik je nooit door; je brengt hem met afgeplakte contacten naar het inleverpunt.", "You never pierce a swollen battery; you take it to the collection point with taped contacts."],
-  ],
-  'pcb-een-tweede-leven': [
-    ["In een apparaat zitten metalen uit mijnen, zoals koper, goud, lithium en kobalt.", "A device contains metals from mines, such as copper, gold, lithium and cobalt."],
-    ["Het meeste werk zit in het maken, dus langer gebruiken, repareren en doorgeven helpen het meest.", "Most of the work goes into making it, so using it longer, repairing and passing it on help most."],
-    ["Bij het recyclen wordt alles gemalen en gescheiden, en haalt een smelterij de metalen terug.", "In recycling everything is ground and separated, and a smelter gets the metals back."],
   ],
   'verhaal-netwerk-reis-van-een-bericht': [
     ["Een bericht wordt een rij bits.", "A message becomes a row of bits."],

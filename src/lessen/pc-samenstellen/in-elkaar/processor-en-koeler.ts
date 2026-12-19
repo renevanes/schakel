@@ -1,0 +1,86 @@
+import { les } from '../../les';
+
+export default les({
+  slug: "pcb-processor-en-koeler",
+  titel: ["Processor en koeler", "Processor and cooler"],
+  doel: ["Zet de processor de goede kant op in de voet, met precies genoeg koelpasta.", "Put the processor the right way round in the socket, with just enough thermal paste."],
+  leer: ["Je legt het driehoekje van de processor op dat van de voet, en je gebruikt een erwtje koelpasta.", "You line up the triangle on the processor with the one on the socket, and you use a pea of thermal paste."],
+  kaarten: [
+    {
+      kop: ["Eerst op het moederbord", "Motherboard first"],
+      tekst: ["Zet de processor erin terwijl het moederbord nog op de doos ligt, niet in de kast. Dan zie je alles en kun je goed drukken. In de kast zit je met je handen tussen de randen en zie je de pootjes slecht. Op de doos kan het moederbord ook niet doorbuigen.", "Fit the processor while the motherboard is still lying on its box, not in the case. Then you can see everything and press properly. Inside the case your hands are squeezed between the edges and you can hardly see the pins. On the box the motherboard cannot bend either."],
+      bouwer: ["Bij de meeste nieuwe processors zitten de pootjes in de voet, niet aan de processor. Ze zijn kwetsbaar. Laat het plastic kapje op de voet tot de processor erin gaat.", "With most new processors the pins are in the socket, not on the processor. They are fragile. Leave the plastic cap on the socket until the processor goes in."],
+      maker: ["Een processor van nu heeft aan de onderkant ruim 1700 contactpunten. Elk contact moet precies op een veertje in de voet landen. Daarom duw je niet: de hendel drukt alles in één keer even hard aan.", "A processor today has more than 1700 contact points on its underside. Every contact has to land exactly on a spring in the socket. That is why you do not push: the lever presses everything down evenly in one go."]
+    },
+    {
+      kop: ["Het driehoekje", "The triangle"],
+      tekst: ["Op één hoek van de processor staat een klein goudkleurig driehoekje, en op de voet (socket) ook. Leg ze op elkaar en laat de processor zakken, zonder duwen. Daarna sluit je de hendel. Dat gaat stroef: dat hoort.", "One corner of the processor has a small gold triangle, and so does the socket. Line them up and lower the processor, without pushing. Then close the lever. It is stiff: that is normal."],
+      bouwer: ["Het driehoekje wijst pin 1 aan, net als het inkepinkje op een chip. Ook twee inkepingen aan de zijkant van de processor passen maar op één manier op de nokjes in de voet.", "The triangle marks pin 1, just like the notch on a chip. Two notches on the side of the processor also fit only one way onto the bumps in the socket."],
+      maker: ["De hendel drukt met een metalen raampje de processor op de veertjes, met een kracht van tientallen kilo’s. Daarom gaat het stroef en kraakt het soms. Het plastic kapje springt er vaak vanzelf af als je de hendel sluit. Bewaar het: het beschermt de pootjes als het bord ooit terug moet.", "With a metal frame the lever presses the processor onto the springs, with a force of tens of kilos. That is why it feels stiff and sometimes creaks. The plastic cap often pops off by itself when you close the lever. Keep it: it protects the pins if the board ever has to go back."]
+    },
+    {
+      kop: ["Koelpasta", "Thermal paste"],
+      tekst: ["Tussen processor en koeler komt een klein beetje koelpasta, zo groot als een erwt, in het midden. De koeler drukt het plat. Te veel loopt over de rand, te weinig laat lucht over en de processor wordt te heet. Haal het folie van de koeler!", "Between processor and cooler goes a little thermal paste, the size of a pea, in the middle. The cooler presses it flat. Too much runs over the edge, too little leaves air and the processor gets too hot. Remove the film from the cooler!"],
+      bouwer: ["Koelpasta (thermal paste) vult de piepkleine putjes tussen de metalen deksels van processor en koeler. Lucht geleidt warmte heel slecht, pasta veel beter. Het dunste laagje dat alles vult, werkt het best.", "Thermal paste fills the tiny pits between the metal lids of processor and cooler. Air conducts heat very badly, paste much better. The thinnest layer that fills everything works best."],
+      maker: ["Metaal op metaal lijkt glad, maar raakt elkaar maar op een paar plekjes. Koelpasta geleidt warmte een paar honderd keer beter dan lucht, maar nog altijd zo’n vijftig keer slechter dan koper. Daarom wil je een laagje van een paar honderdste millimeter: net genoeg om de putjes te vullen.", "Metal on metal looks smooth, but only touches in a few spots. Thermal paste conducts heat a few hundred times better than air, but still about fifty times worse than copper. That is why you want a layer a few hundredths of a millimetre thick: just enough to fill the pits."]
+    },
+    {
+      kop: ["Reken mee: waar blijft de warmte?", "Work it out: where does the heat go?"],
+      tekst: ["Een processor die 100 watt gebruikt, maakt daar 100 watt warmte van, zoveel als een kleine kachel. De koeler moet die warmte kwijt aan de lucht. Met een goede koeler en een dun laagje pasta blijft de processor rond de 70 graden. Zonder koeler is hij binnen een paar seconden te heet en remt hij zichzelf af.", "A processor that uses 100 watts turns it into 100 watts of heat, as much as a small heater. The cooler has to get rid of that heat into the air. With a good cooler and a thin layer of paste the processor stays around 70 degrees. Without a cooler it is too hot within a few seconds and slows itself down."],
+      bouwer: ["Bijna alle stroom die een processor gebruikt, wordt warmte. Een koeler heeft koperen buisjes die de warmte naar dunne vinnen brengen, en een ventilator die er lucht langs blaast. Hoe meer vinnen, hoe meer lucht de warmte kan meenemen.", "Almost all the power a processor uses becomes heat. A cooler has copper tubes that carry the heat to thin fins, and a fan that blows air past them. The more fins, the more air can carry the heat away."],
+      maker: ["Elk stukje op de weg naar de lucht remt de warmte een beetje, zoals weerstanden achter elkaar. Bij 100 watt geeft elke halve graad per watt 50 graden extra. Daarom telt elk laagje: een dikke laag pasta of een vergeten folie maakt de processor tientallen graden heter.", "Every part on the way to the air holds the heat back a little, like resistors in a row. At 100 watts, every half degree per watt adds 50 degrees. That is why every layer counts: a thick layer of paste or a forgotten film makes the processor tens of degrees hotter."]
+    },
+    {
+      kop: ["Een valkuil: het folie op de koeler", "A pitfall: the film on the cooler"],
+      tekst: ["Onder een nieuwe koeler zit vaak een doorzichtig plakfolie. Je ziet het makkelijk over het hoofd. Blijft het zitten, dan zit er plastic tussen processor en koeler en wordt de processor veel te heet. Kijk dus altijd even onder de koeler voordat je hem vastzet.", "Under a new cooler there is often a clear sticky film. It is easy to miss. If it stays on, there is plastic between processor and cooler and the processor gets far too hot. So always take a quick look under the cooler before you fasten it."],
+      bouwer: ["Draai de schroeven van de koeler kruislings vast, een paar slagen per keer, zoals bij een autowiel. Dan drukt de koeler overal even hard en wordt de pasta gelijk platgedrukt.", "Tighten the cooler’s screws crosswise, a few turns at a time, like on a car wheel. Then the cooler presses equally hard everywhere and the paste is squeezed flat evenly."],
+      maker: ["Je ziet het meteen in de opstartchip, want daar staat de temperatuur van de processor. Zonder werk hoort die onder de 50 graden te blijven. Stijgt hij binnen een minuut naar 90 of hoger, zet de pc dan uit en kijk naar de koeler en het folie.", "You see it at once in the startup chip, because it shows the processor temperature. With no work to do it should stay below 50 degrees. If it climbs to 90 or higher within a minute, switch the PC off and check the cooler and the film."]
+    }
+  ],
+  proef: {
+    w: "socket",
+    kop: ["Proefje: processor in de voet", "Try it: processor in the socket"],
+    tekst: ["Draai de processor tot het driehoekje bij het driehoekje van de voet staat. Kies daarna hoeveel koelpasta je gebruikt.", "Rotate the processor until its triangle is at the socket’s triangle. Then choose how much thermal paste to use."],
+    opdracht: ["Processor goed om, en de goede hoeveelheid koelpasta.", "Processor the right way, and the right amount of paste."]
+  },
+  vragen: [
+    {
+      q: ["Hoe weet je hoe de processor erin moet?", "How do you know which way the processor goes in?"],
+      opts: [
+        ["Driehoekje op driehoekje", "Triangle on triangle"],
+        ["De tekst moet leesbaar zijn", "The text must be readable"],
+        ["Hij past op elke manier", "It fits any way"],
+        ["Richt de pijl naar de geheugenlatjes", "Point the arrow toward the memory sticks"]
+      ],
+      a: 0,
+      why: ["De driehoekjes wijzen pootje 1 aan, net als de inkeping op je blokjes.", "The triangles mark pin 1, just like the notch on your blocks."]
+    },
+    {
+      q: ["Hoeveel koelpasta gebruik je?", "How much thermal paste do you use?"],
+      opts: [
+        ["Zo groot als een erwt", "The size of a pea"],
+        ["Een dikke laag over alles", "A thick layer over everything"],
+        ["Geen, de koeler is genoeg", "None, the cooler is enough"],
+        ["Breng alleen langs de buitenrand een ring aan", "Only apply a ring along the outer edge"]
+      ],
+      a: 0,
+      why: ["De koeler drukt het erwtje plat tot een dun laagje.", "The cooler presses the pea into a thin layer."]
+    },
+    {
+      q: ["De hendel van de voet gaat stroef dicht. Wat doe je?", "The socket lever closes stiffly. What do you do?"],
+      opts: [
+        ["Gewoon dichtdoen, dat hoort zo, als de driehoekjes kloppen", "Just close it, that is normal, if the triangles match"],
+        ["De processor eruit halen en buigen", "Take out the processor and bend it"],
+        ["Een andere processor kopen", "Buy another processor"],
+        ["De hendel open laten en de computer alvast aanzetten", "Leave the lever open and turn on the computer"]
+      ],
+      a: 0,
+      why: ["De hendel drukt de processor stevig op de contacten.", "The lever presses the processor firmly onto the contacts."]
+    }
+  ],
+  kern: [
+    ["Zet de processor erin terwijl het moederbord nog op de doos ligt.", "Fit the processor while the motherboard is still lying on its box."],
+    ["Leg het driehoekje van de processor op dat van de voet en laat hem zakken, zonder duwen.", "Line up the processor’s triangle with the socket’s and lower it, without pushing."],
+    ["Een erwtje koelpasta in het midden zorgt dat de warmte goed naar de koeler gaat.", "A pea of thermal paste in the middle makes sure heat flows well to the cooler."]
+  ]
+});

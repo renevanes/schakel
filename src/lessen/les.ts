@@ -4,7 +4,7 @@
  * naarKijkles maakt er de vorm van die de lesspeler (renderKijkLesson in pc.ts) nu kent.
  * Geen DOM.
  */
-import type { PcLesson, PcQuestion, Words } from '../content/pc-lessen';
+import type { BoardSpot, PcLesson, PcQuestion, Words } from '../content/pc-lessen';
 import type { Point } from '../content/kernpunten';
 
 /** Eén uitlegscherm: kop, gewone tekst, en de tekst voor Met vakwoorden (bouwer) en Technisch (maker). */
@@ -22,6 +22,14 @@ export interface Les {
   vragen: PcQuestion[];
   /** Drie kernpunten voor het Klaar-scherm. */
   kern: Point[];
+  /** Waar dit onderdeel op het moederbord zit (alleen pc-lessen). */
+  plek?: BoardSpot;
+  /** Bouwlessen bij deze les (slugs). */
+  bouw?: string | string[];
+  /** De bouwles waarin je dit zelf maakte, en wat je toen bouwde. */
+  gebouwd?: { slug: string; wat: Words };
+  /** Iets wat je thuis zelf maakt: wat je nodig hebt, de stappen en waar je op let. */
+  maak?: { nodig: Words[]; stappen: Words[]; veilig: Words };
 }
 
 /** Schrijf een les. Alleen voor de typecontrole: de les komt er ongewijzigd uit. */
@@ -35,6 +43,10 @@ export const naarKijkles = (l: Les): PcLesson => ({
   cards: l.kaarten.map((k) => ({ h: k.kop, p: k.tekst, ...(k.bouwer || k.maker ? { levels: { ...(k.bouwer ? { bouwer: k.bouwer } : {}), ...(k.maker ? { maker: k.maker } : {}) } } : {}) })),
   widget: { w: l.proef.w, h: l.proef.kop, p: l.proef.tekst, goal: l.proef.opdracht },
   quiz: l.vragen,
+  ...(l.plek ? { spot: l.plek } : {}),
+  ...(l.bouw ? { bouw: l.bouw } : {}),
+  ...(l.gebouwd ? { built: { slug: l.gebouwd.slug, what: l.gebouwd.wat } } : {}),
+  ...(l.maak ? { make: { need: l.maak.nodig, steps: l.maak.stappen, safe: l.maak.veilig } } : {}),
 });
 
 /** De kernpunten per les, voor het Klaar-scherm. */
