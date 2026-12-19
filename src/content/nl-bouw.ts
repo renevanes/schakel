@@ -5,20 +5,20 @@
  * Maak die opnieuw na een wijziging in een bouwles: SCHRIJF=1 npx vitest run tests/bouw-index.test.ts
  */
 import { lessonEstimate } from './lesson-guide';
-import { uitleg } from './nl-uitleg';
 import { workshop } from './workshop';
 import { calculator } from './rekenmachine';
 import { computer } from './computer';
 import type { Lesson } from './types';
-import { lessen1 } from './nl-lessen-1';
-import { lessen2 } from './nl-lessen-2';
-import { lessen3 } from './nl-lessen-3';
+import { LESSEN } from '../lessen/computer/bouw';
+import { bouwSlug } from '../lessen/bouwles';
 
 let cache: Lesson[] | undefined;
 /** Alle bouwlessen, in de volgorde van de site. */
 export function bouwNl(): Lesson[] {
   if (cache) return cache;
-  const raw = [...lessen1, ...lessen2, ...lessen3];
+  /* De geschreven lessen staan elk in een eigen bestand in src/lessen/computer/bouw (lesformaat). */
+  const raw = LESSEN.map((l) => l.nl);
+  const uitleg = Object.fromEntries(LESSEN.map((l) => [l.nl.title, l.uitleg]));
 
   /**
    * De lessen zijn genummerd in de volgorde van raw. Lessen die later zijn toegevoegd krijgen een eigen
@@ -29,7 +29,7 @@ export function bouwNl(): Lesson[] {
   const lessons: Lesson[] = raw.map((l) => {
     const u = uitleg[l.title];
     if (!u || u.steps.length !== l.steps.length) throw new Error('Uitleg ontbreekt of klopt niet voor: ' + l.title);
-    const slug = l.title.toLowerCase().normalize('NFD').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+    const slug = bouwSlug(l.title);
     const id = NEW_IDS[slug] ?? ++counted;
     return { ...l, id, slug, estimate: lessonEstimate(slug), intro: u.intro, steps: l.steps.map((st, k) => ({ ...st, why: u.steps[k][0], without: u.steps[k][1] })) };
   });

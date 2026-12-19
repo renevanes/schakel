@@ -60,7 +60,7 @@ Daarnaast per omgezet pad: Playwright langs elke les op 390 en 1366 breed (nl-NL
 2. De andere kijkpaden, één pull request per pad: Pc samenstellen, Netwerk en internet, Beveiliging, Hoe apparaten werken, Hoe AI werkt, de kijklessen van Computer bouwen en Zelf apparaten maken (allemaal omgezet).
 3. Verhalen en theoriemodules in hetzelfde formaat (kaarten + vragen). Omgezet: verhalen in de map `verhaal` van elk pad, theorie in `src/lessen/computer/theorie/<deel>/<module>.ts` met `theorie()`.
 4. Codelessen: de les wordt het formaat, het programma en `check()` blijven code.  Omgezet: `src/lessen/maken/code-<bordje>/<les>.ts` met `codeles()`; hulpjes die meer lessen delen staan in `hulp.ts` in dezelfde map.
-5. Bouwlessen als laatste: de schakeling blijft in de rekenkern (`core.ts`, `checkCircuit`), de tekst, stappen-uitleg, theorie en kernpunten gaan naar het formaat.
+5. Bouwlessen als laatste: de schakeling blijft in de rekenkern (`core.ts`, `checkCircuit`), de tekst, stappen-uitleg, theorie en kernpunten gaan naar het formaat. Omgezet: de 47 geschreven bouwlessen in `src/lessen/computer/bouw/<les>.ts` met `bouwles()` (nl, uitleg, en, kern); de uitgerekende lessen (werkplaats, rekenmachine, computer) blijven code.
 6. Oude bestanden, `*.gen.ts` en `NEW_IDS` weg; AGENTS.md beschrijft alleen nog het nieuwe formaat.
 
 Tot en met stap 6 komen er geen nieuwe paden of hoofdstukken bij (keuze Rene, 19 dec 2026); fouten herstellen gaat door, in het formaat waarin de les op dat moment staat.

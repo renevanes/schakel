@@ -1,0 +1,103 @@
+import { bouwles } from '../../bouwles';
+import { BTN, CHIP, LED, PWR, R, W } from '../../../core';
+import { HELP_POWER, POWER, VOEDING, bit, voedingHulp } from './hulp';
+
+export default bouwles({
+  nl: {
+    chapter: 6, title: 'De toetsenchip zonder chip', tech: 'Een toetsenvertaler met voorrang (priority encoder), uit NEN- en OF-poorten',
+    goal: 'Bouw de 74HC148 na in het klein: drie toetsen worden één getal van twee bits, en de hoogste toets wint.',
+    tryText: 'Druk op toets 1, 2 of 3: de twee lampjes laten het nummer zien. Druk er twee tegelijk: het hoogste nummer wint.',
+    predict: { q: 'Je drukt toets 1 en toets 2 tegelijk in. Welk getal zie je?', opts: ['2: de hoogste toets wint', '3: ze worden opgeteld', '1: de eerste toets wint', "0: tegelijk drukken telt niet als een invoer"], a: 0, why: 'De poorten geven voorrang aan de hoogste toets. Toets 1 telt alleen als toets 2 niet is ingedrukt.', set: [{ A: true }, { A: true, B: true }] },
+    steps: [
+      { text: 'Twee [[blokjes|chip|chips]]: de <b>74HC00</b> met pootje 1 in <b>e2</b> en de <b>74HC32</b> met pootje 1 in <b>e11</b>. Inkepingen naar rij 1.', add: [CHIP('74HC00', 2, 'U1'), CHIP('74HC32', 11, 'U2')] },
+      { text: 'Stroom: verbind onderaan de twee <b>plus-rijen</b> en de twee <b>min-rijen</b>. Draadjes van rechts plus naar <b>j2</b> en <b>j11</b>, en van <b>a8</b> en <b>a17</b> naar de <b>min-rij</b>. De poorten die je niet gebruikt: draadjes van <b>j3</b>, <b>j4</b>, <b>j12</b>, <b>j13</b>, <b>j15</b> en <b>j16</b> naar de <b>min-rij</b> rechts.', add: [W('L+:30', 'R+:30'), W('L-:30', 'R-:30'), W('R+', 'j2'), W('R+', 'j11'), W('a8', 'L-'), W('a17', 'L-'), W('j3', 'R-', 'black'), W('j4', 'R-', 'black'), W('j12', 'R-', 'black'), W('j13', 'R-', 'black'), W('j15', 'R-', 'black'), W('j16', 'R-', 'black')] },
+      { text: 'Drie toetsen, elk met een [[stroomrem van 10k|r10k]] naar min. Toets 1 in <b>e19, f19, e21, f21</b>: draadje van rechts plus naar <b>j19</b>, stroomrem van <b>a21</b> naar de <b>min-rij</b>. Toets 2 in <b>e23, f23, e25, f25</b>: plus naar <b>j23</b>, stroomrem van <b>a25</b>. Toets 3 in <b>e27, f27, e29, f29</b>: plus naar <b>j27</b>, stroomrem van <b>a29</b>.', add: [BTN(19, 'A'), W('R+', 'j19'), R('a21', 'L-', 10000), BTN(23, 'B'), W('R+', 'j23'), R('a25', 'L-', 10000), BTN(27, 'C'), W('R+', 'j27'), R('a29', 'L-', 10000)] },
+      { text: 'Voorrang: toets 1 telt alleen als toets 2 niet is ingedrukt. Draadjes van <b>b25</b> naar <b>b2</b>, van <b>c2</b> naar <b>c3</b>, van <b>d4</b> naar <b>d6</b>, van <b>b21</b> naar <b>b5</b>, van <b>d7</b> naar <b>g7</b> en van <b>h7</b> naar <b>h6</b>.', add: [W('b25', 'b2', 'yellow'), W('c2', 'c3'), W('d4', 'd6'), W('b21', 'b5', 'yellow'), W('d7', 'g7'), W('h7', 'h6')] },
+      { text: 'Twee OF-poorten maken het getal. De 2 is toets 2 OF toets 3, de 1 is toets 3 OF (toets 1 met voorrang). Draadjes van <b>d3</b> naar <b>d12</b>, van <b>b29</b> naar <b>b11</b>, van <b>c11</b> naar <b>c14</b> en van <b>g8</b> naar <b>d15</b>.', add: [W('d3', 'd12', 'blue'), W('b29', 'b11', 'yellow'), W('c11', 'c14'), W('g8', 'd15', 'blue')] },
+      { text: 'Twee lampjes, elk met een [[stroomrem van 1k|r1k]]. De 1: stroomrem van <b>d16</b> naar <b>d20</b>, lampje van <b>c20</b> naar de <b>min-rij</b>. De 2: stroomrem van <b>d13</b> naar <b>d18</b>, lampje van <b>c18</b> naar de <b>min-rij</b>.', add: [R('d16', 'd20', 1000), LED('c20', 'L-', 'red', 'D1'), R('d13', 'd18', 1000), LED('c18', 'L-', 'red', 'D2')] },
+      { text: 'Sluit de voeding aan: rood op plus, zwart op min.', add: [PWR('L')] },
+    ],
+    inputs: [{ id: 'A', label: 'Toets 1', kind: 'press' }, { id: 'B', label: 'Toets 2', kind: 'press' }, { id: 'C', label: 'Toets 3', kind: 'press' }],
+    logic: (s) => ({ D1: bit(s.C || (s.A && !s.B)), D2: bit(s.B || s.C) }),
+    say: (s) => { const k = s.C ? 3 : s.B ? 2 : s.A ? 1 : 0; return k ? 'De hoogste ingedrukte toets is ' + k + '.' : 'Je drukt geen toets in.'; },
+    help: [
+      { q: 'Hebben beide blokjes stroom: plus naar j2 en j11, min naar a8 en a17?', fix: 'Sluit de ontbrekende draadjes aan.' },
+      { q: 'Zitten de toetsen over de middengleuf, elk met een stroomrem van 10k naar min?', fix: 'Zonder stroomrem blijft een toets 1, ook als je loslaat.' },
+      { q: 'Zie je 3 als je toets 1 en 2 samen indrukt? Kijk de draadjes van b25 naar b2, van c2 naar c3 en van d4 naar d6 na.', fix: 'Die maken het omgekeerde van toets 2, zodat toets 1 dan niet meer telt.' },
+      { q: 'Klopt de 2 niet? Kijk de draadjes van d3 naar d12, van b29 naar b11 en van c11 naar c14 na.', fix: 'Die brengen toets 2 en toets 3 naar de OF-poorten.' },
+      voedingHulp,
+    ],
+    snap: 'Eerst voorrang: een toets telt alleen als er geen hogere is ingedrukt. Daarna maken OF-poorten het nummer: de 2 brandt bij toets 2 of 3, de 1 bij toets 1 of 3. De 74HC148 doet dit met acht toetsen en drie bits, en geeft ook een seintje als er een toets is ingedrukt.',
+    names: ['or', 'nand'],
+    deeper: [
+      { level: 1, h: 'Waarom voorrang?', p: 'Zonder voorrang geven toets 1 en 2 samen het getal 3, en dat is een toets die je niet indrukte. Met voorrang krijg je altijd een toets die echt is ingedrukt.' },
+      { level: 2, h: 'Geen toets of toets 0?', p: 'Zonder toets zie je ook 0. Daarom heeft de 74HC148 een extra pootje ~GS dat 0 wordt als er wel een toets is ingedrukt. Zo weet de computer het verschil.' },
+      { level: 2, h: 'Van acht naar zestien', p: 'Het pootje ~EO van de eerste 74HC148 zet de tweede aan of uit. Zo lees je met twee blokjes zestien toetsen, zoals in Het toetsenbord.' },
+    ],
+    challenge: 'Voeg in gedachten toets 4 toe. Welke poort heb je nodig om de 3 te laten zien bij toets 3 maar niet bij toets 4?',
+    coach: 'Druk de toetsen één voor één in en noteer de lampjes. Probeer daarna alle paren. Wint steeds de hoogste?',
+    parts: [['bb', 1], ['c00', 1], ['c32', 1], ['btn', 3], ['led', 2], ['res', 1], ['wire', 1], ['pwr', 1]],
+    checks: [{ same: [['L+', 'R+'], ['L-', 'R-'], ['b25', 'e2'], ['b21', 'e5'], ['b29', 'e11']], links: [['a21', 'L-', 'res', 10000], ['a25', 'L-', 'res', 10000], ['a29', 'L-', 'res', 10000]] }],
+    simulate: true,
+  },
+  uitleg: {
+    intro: {
+      what: 'Je bouwt een toetsenvertaler met voorrang: drie toetsen worden één getal, en de hoogste toets wint. Zo werkt de 74HC148 van binnen, met drie toetsen in plaats van acht.',
+      happens: 'Je drukt op een toets en de lampjes laten het nummer zien. Druk je er twee tegelijk, dan zie je het hoogste nummer.',
+      plan: ['Twee blokjes met stroom, ongebruikte poorten vast.', 'Drie toetsen met elk een stroomrem.', 'De voorrang voor toets 1.', 'Twee OF-poorten maken het getal.', 'Twee lampjes en de voeding.'],
+      learn: 'Een toetsenvertaler geeft eerst voorrang aan de hoogste toets en maakt dan met OF-poorten het nummer.',
+    },
+    steps: [
+      ['De NEN-poorten (NAND) regelen de voorrang, de OF-poorten (OR) maken het getal.', 'Zonder blokjes is er niets om te vertalen.'],
+      ['Elk blokje heeft eigen stroom nodig. Ongebruikte ingangen mogen niet loshangen.', 'Een losse ingang vangt storing op.'],
+      ['Elke toets (schakelaar) maakt zijn draadje 1 als je drukt. De stroomrem (weerstand) houdt het in rust op 0.', 'Zonder stroomrem hangt het draadje los als je de toets loslaat.'],
+      ['Een NEN maakt NIET toets 2. Twee NEN-poorten maken samen toets 1 EN NIET toets 2.', 'Zonder voorrang geven toets 1 en 2 samen het verkeerde getal 3.'],
+      ['De 2 is toets 2 OF toets 3. De 1 is toets 3 OF toets 1 met voorrang.', 'Zonder OF-poorten komt er geen getal uit.'],
+      ['De lampjes (LED) laten het nummer zien: de 1 en de 2.', 'Zonder lampjes zie je niet welke toets er wint.'],
+      VOEDING,
+    ],
+  },
+  en: {
+    title: 'The key chip without a chip', tech: 'A key translator with priority (priority encoder), from NAND and OR gates',
+    goal: 'Rebuild the 74HC148 in small: three keys become one two-bit number, and the highest key wins.',
+    tryText: 'Press key 1, 2 or 3: the two lights show the number. Press two at once: the highest number wins.',
+    snap: 'Priority first: a key only counts if no higher key is pressed. Then OR gates make the number: the 2 lights for key 2 or 3, the 1 for key 1 or 3. The 74HC148 does this with eight keys and three bits, and also signals when a key is pressed.',
+    challenge: 'Add key 4 in your head. Which gate do you need to show the 3 for key 3 but not for key 4?',
+    coach: 'Press the keys one by one and note the lights. Then try every pair. Does the highest always win?',
+    intro: {
+      what: 'You build a key translator with priority: three keys become one number, and the highest key wins. That is how the 74HC148 works inside, with three keys instead of eight.',
+      happens: 'You press a key and the lights show its number. Press two at once and you see the highest number.',
+      plan: ['Two blocks with power, unused gates tied.', 'Three keys, each with a brake.', 'The priority for key 1.', 'Two OR gates make the number.', 'Two lights and the power supply.'],
+      learn: 'A key translator first gives priority to the highest key and then makes the number with OR gates.',
+    },
+    predict: { q: 'You press key 1 and key 2 at once. Which number do you see?', opts: ['2: the highest key wins', '3: they are added', '1: the first key wins', "0: pressing together does not count as input"], why: 'The gates give priority to the highest key. Key 1 only counts if key 2 is not pressed.' },
+    steps: [
+      ['Two [[blocks|chip|chips]]: the <b>74HC00</b> with leg 1 in <b>e2</b> and the <b>74HC32</b> with leg 1 in <b>e11</b>. Notches toward row 1.', 'The NAND gates take care of priority, the OR gates make the number.', 'Without blocks there is nothing to translate.'],
+      ['Power: at the bottom, connect the two <b>plus rows</b> and the two <b>minus rows</b>. Wires from plus on the right to <b>j2</b> and <b>j11</b>, and from <b>a8</b> and <b>a17</b> to the <b>minus row</b>. The gates you do not use: wires from <b>j3</b>, <b>j4</b>, <b>j12</b>, <b>j13</b>, <b>j15</b> and <b>j16</b> to the <b>minus row</b> on the right.', 'Each block needs its own power. Unused inputs must not dangle.', 'A loose input picks up noise.'],
+      ['Three keys, each with a [[10k brake|r10k]] to minus. Key 1 in <b>e19, f19, e21, f21</b>: a wire from plus on the right to <b>j19</b>, brake from <b>a21</b> to the <b>minus row</b>. Key 2 in <b>e23, f23, e25, f25</b>: plus to <b>j23</b>, brake from <b>a25</b>. Key 3 in <b>e27, f27, e29, f29</b>: plus to <b>j27</b>, brake from <b>a29</b>.', 'Each key (switch) makes its wire 1 when you press. The brake (resistor) keeps it at 0 at rest.', 'Without a brake the wire dangles when you let go of the key.'],
+      ['Priority: key 1 only counts if key 2 is not pressed. Wires from <b>b25</b> to <b>b2</b>, from <b>c2</b> to <b>c3</b>, from <b>d4</b> to <b>d6</b>, from <b>b21</b> to <b>b5</b>, from <b>d7</b> to <b>g7</b> and from <b>h7</b> to <b>h6</b>.', 'One NAND makes NOT key 2. Two NAND gates together make key 1 AND NOT key 2.', 'Without priority, keys 1 and 2 together give the wrong number 3.'],
+      ['Two OR gates make the number. The 2 is key 2 OR key 3, the 1 is key 3 OR (key 1 with priority). Wires from <b>d3</b> to <b>d12</b>, from <b>b29</b> to <b>b11</b>, from <b>c11</b> to <b>c14</b> and from <b>g8</b> to <b>d15</b>.', 'The 2 is key 2 OR key 3. The 1 is key 3 OR key 1 with priority.', 'Without OR gates no number comes out.'],
+      ['Two lights, each with a [[1k brake|r1k]]. The 1: brake from <b>d16</b> to <b>d20</b>, light from <b>c20</b> to the <b>minus row</b>. The 2: brake from <b>d13</b> to <b>d18</b>, light from <b>c18</b> to the <b>minus row</b>.', 'The lights (LED) show the number: the 1 and the 2.', 'Without lights you cannot see which key wins.'],
+      POWER,
+    ],
+    inputs: { A: ['Key 1'], B: ['Key 2'], C: ['Key 3'] },
+    say: (s) => { const k = s.C ? 3 : s.B ? 2 : s.A ? 1 : 0; return k ? 'The highest key pressed is ' + k + '.' : 'You are not pressing a key.'; },
+    help: [
+      ['Do both blocks have power: plus to j2 and j11, minus to a8 and a17?', 'Connect the missing wires.'],
+      ['Do the keys sit across the centre gap, each with a 10k brake to minus?', 'Without a brake a key stays 1, even when you let go.'],
+      ['Do you see 3 when you press keys 1 and 2 together? Check the wires from b25 to b2, from c2 to c3 and from d4 to d6.', 'They make the inverse of key 2, so that key 1 no longer counts then.'],
+      ['Is the 2 wrong? Check the wires from d3 to d12, from b29 to b11 and from c11 to c14.', 'They take key 2 and key 3 to the OR gates.'],
+      HELP_POWER,
+    ],
+    deeper: [
+      ['Why priority?', 'Without priority, keys 1 and 2 together give the number 3, and that is a key you did not press. With priority you always get a key that really is pressed.'],
+      ['No key or key 0?', 'With no key you also see 0. That is why the 74HC148 has an extra leg ~GS that becomes 0 when a key is pressed. That way the computer knows the difference.'],
+      ['From eight to sixteen', 'The ~EO leg of the first 74HC148 switches the second on or off. So you read sixteen keys with two blocks, as in The keyboard.'],
+    ],
+  },
+  kern: [
+    ["Een toetsenvertaler geeft voorrang aan de hoogste ingedrukte toets.","A key encoder gives priority to the highest key pressed."],
+    ["OF-poorten (OR) maken daarna het nummer van die toets.","OR gates then make the number of that key."],
+    ["Zo worden drie toetsen één getal van twee bits, zoals in de 74HC148.","That way three keys become one two-bit number, as in the 74HC148."],
+  ],
+});

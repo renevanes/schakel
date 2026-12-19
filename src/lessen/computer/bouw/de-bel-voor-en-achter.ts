@@ -1,0 +1,103 @@
+import { bouwles } from '../../bouwles';
+import { BTN, LED, NPN, PWR, R, W } from '../../../core';
+import { HELP_POWER, voedingHulp } from './hulp';
+
+export default bouwles({
+  nl: {
+    chapter: 6, title: 'De bel voor en achter', tech: 'Een OF-poort (OR) uit losse stroomdeurtjes',
+    goal: 'Maak een lampje dat aangaat als iemand aanbelt bij de voordeur, bij de achterdeur of bij allebei. Zonder blokje, alleen met stroomdeurtjes.',
+    tryText: 'Druk op Voordeur, dan op Achterdeur, dan op allebei. Het lampje gaat aan zodra er minstens één knop is ingedrukt.',
+    predict: { q: 'Niemand drukt. Wat doet het lampje?', opts: ['Het is uit', 'Het brandt', 'Het knippert', "Het brandt pas als je allebei de knoppen loslaat nadat je ze ingedrukt hebt"], a: 0, why: 'Rechts staat een NOF (NOR): die zegt ja als niemand drukt. Links keert een omkeerder dat om. Dus niemand drukt betekent lampje uit.' },
+    steps: [
+      { text: 'Twee [[stroomdeurtjes|transistor|transistors]] in kolom g: het eerste in <b>g4, g5, g6</b>, het tweede in <b>g8, g9, g10</b>. Platte kant naar links. Draadje van <b>h4</b> naar <b>h8</b>, en draadjes van <b>j6</b> en <b>j10</b> naar de <b>min-rij</b>.', add: [NPN('g', 4), NPN('g', 8), W('h4', 'h8', 'yellow'), W('j6', 'R-'), W('j10', 'R-')] },
+      { text: '[[Stroomrem van 1k|r1k]] van de <b>plus-rij</b> rechts naar <b>j4</b>.', add: [R('R+', 'j4', 1000)] },
+      { text: 'Knop Voordeur in <b>e12, f12, e14, f14</b> en knop Achterdeur in <b>e16, f16, e18, f18</b>. Draadjes van de <b>plus-rij</b> rechts naar <b>j12</b> en <b>j16</b>. Twee [[stroomremmen van 10k|r10k|weerstanden]]: van <b>i14</b> naar <b>i5</b> en van <b>h18</b> naar <b>h9</b>.', add: [BTN(12, 'A'), BTN(16, 'B'), W('R+', 'j12'), W('R+', 'j16'), R('i14', 'i5', 10000), R('h18', 'h9', 10000)] },
+      { text: 'Nu de omkeerder links. Verbind onderaan de twee <b>plus-rijen</b> en de twee <b>min-rijen</b>. Het derde stroomdeurtje in <b>c5, c6, c7</b>, platte kant naar links. Draadje van <b>a7</b> naar de <b>min-rij</b>.', add: [W('L+:30', 'R+:30'), W('L-:29', 'R-:29'), NPN('c', 5), W('a7', 'L-')] },
+      { text: 'Verbind de twee helften: een [[stroomrem van 10k|r10k]] over de gleuf, van <b>f4</b> naar <b>b6</b>.', add: [R('f4', 'b6', 10000)] },
+      { text: '[[Stroomrem van 1k|r1k]] van de <b>plus-rij</b> links naar <b>a5</b>. Lampje met de lange poot in <b>b5</b> en de korte in <b>b3</b>. Draadje van <b>a3</b> naar de <b>min-rij</b>.', add: [R('L+', 'a5', 1000), LED('b5', 'b3', 'yellow', 'D1'), W('a3', 'L-')] },
+      { text: 'Sluit de voeding aan op de rijen rechts: rood op plus, zwart op min.', add: [PWR('R')] },
+    ],
+    inputs: [{ id: 'A', label: 'Voordeur', kind: 'press' }, { id: 'B', label: 'Achterdeur', kind: 'press' }],
+    logic: (s) => ({ D1: s.A || s.B ? 1 : 0 }),
+    say: (s) => (s.A && s.B ? 'Er wordt aan beide deuren gebeld: het lampje brandt.' : s.A ? 'Er wordt gebeld aan de voordeur: het lampje brandt.' : s.B ? 'Er wordt gebeld aan de achterdeur: het lampje brandt.' : 'Niemand belt aan: het lampje is uit.'),
+    help: [
+      { q: 'Wijst de platte kant van alle drie de stroomdeurtjes naar links?', fix: 'Draai het deurtje dat verkeerd zit om.' },
+      { q: 'Loopt er een draadje van h4 naar h8?', fix: 'Dit draadje zet de twee rechter deurtjes naast elkaar. Zonder doet de knop Achterdeur niets.' },
+      { q: 'Loopt de stroomrem van 10k over de gleuf van f4 naar b6?', fix: 'Zonder deze stroomrem hoort de omkeerder niet wat de rechterkant zegt. Het lampje blijft dan altijd aan.' },
+      { q: 'Zijn onderaan de plus-rijen en de min-rijen met elkaar verbonden?', fix: 'De linkerkant krijgt zijn stroom via die draadjes. Zonder blijft het lampje uit.' },
+      voedingHulp,
+    ],
+    snap: 'Rechts staan twee stroomdeurtjes naast elkaar: een NOF (NOR), net als het rustlampje. Die zegt alleen ja als niemand drukt. Links keert een omkeerder dat om. Samen is dat OF (OR): ja als minstens één knop is ingedrukt. Precies wat er in de 74HC32 zit.',
+    names: ['or', 'nor', 'not'],
+    deeper: [
+      { level: 1, h: 'Achter elkaar of naast elkaar', p: 'Vergelijk met het slot zonder chip. Daar stonden de twee rechter deurtjes achter elkaar en kreeg je EN (AND). Hier staan ze naast elkaar en krijg je OF (OR). De omkeerder links is precies dezelfde.' },
+      { level: 1, h: 'Waarom niet gewoon twee knoppen naast elkaar?', p: 'Voor een bel kan dat ook. Maar in een chip zijn de ingangen geen knoppen, maar antwoorden van andere poorten. Die mag je niet zomaar aan elkaar knopen: dan gaan ze tegen elkaar in duwen. Met stroomdeurtjes blijft elke ingang netjes apart.' },
+      { level: 2, h: 'De chip met deze poort', p: 'In een 74HC32 zitten vier OF-poorten (OR). Binnenin is elke poort ook een NOF (NOR) met een omkeerder erachter, alleen met piepkleine stroomdeurtjes.' },
+    ],
+    challenge: 'Kun je een derde knop toevoegen, voor de garagedeur? Waar zet je het vierde stroomdeurtje?',
+    coach: 'Laat twee mensen elk een deur zijn en om de beurt aanbellen. Schrijf samen de vier mogelijkheden op en vergelijk met het geheime slot.',
+    parts: [['bb', 1], ['npn', 3], ['btn', 2], ['led', 1], ['res', 1], ['wire', 1], ['pwr', 1]],
+    checks: [{ same: [['L+', 'R+'], ['L-', 'R-'], ['g4', 'g8'], ['g6', 'R-'], ['g10', 'R-']], links: [['f4', 'b6', 'res', 10000], ['i14', 'g5', 'res', 10000], ['h18', 'g9', 'res', 10000]] }],
+    simulate: true,
+  },
+  uitleg: {
+    intro: {
+      what: 'Je bouwt een OF-poort (OR) zonder blokje: een lampje dat aangaat als iemand aanbelt bij de voordeur, bij de achterdeur of bij allebei. Het is het rustlampje met een omkeerder erachter.',
+      happens: 'Het lampje is uit. Druk je op een van de twee knoppen, of op allebei, dan gaat het aan.',
+      plan: ['Rechts twee stroomdeurtjes naast elkaar, zoals bij het rustlampje.', 'Een stroomrem die hun antwoord op ja houdt.', 'Twee knoppen, elk met een stroomrem naar een deurtje.', 'Links een omkeerder.', 'De twee helften verbinden, het lampje, en de voeding.'],
+      learn: 'Een OF-poort (OR) is een NOF (NOR) met een omkeerder erachter.',
+    },
+    steps: [
+      ['Twee stroomdeurtjes (transistors) naast elkaar: het draadje van h4 naar h8 verbindt hun bovenste poten. Eén open deurtje is genoeg om het antwoord nee te maken.', 'Zonder het draadje tussen de bovenste poten doet het tweede deurtje niets.'],
+      ['Deze stroomrem (weerstand) houdt het antwoord van de twee deurtjes op ja zolang ze allebei dicht zijn.', 'Zonder deze stroomrem heeft het antwoord geen stroom en blijft het lampje altijd aan.'],
+      ['Elke knop (schakelaar) stuurt via een grote stroomrem één deurtje.', 'Zonder deze stroomremmen krijgen de deurtjes te veel stuurstroom.'],
+      ['Het derde deurtje wordt een omkeerder, zoals in de eerste les van deze route. De draadjes onderaan brengen plus en min naar links.', 'Zonder de draadjes onderaan heeft de linkerkant geen stroom.'],
+      ['Deze stroomrem brengt het antwoord van de rechterkant naar de stuurpoot van de omkeerder.', 'Zonder deze verbinding weet de omkeerder niets van de knoppen en blijft het lampje aan.'],
+      ['Het lampje (LED) zit naast de omkeerder. Het brandt als het derde deurtje dicht is.', 'Zonder stroomrem krijgt het lampje te veel stroom.'],
+      ['De voeding gaat er als laatste op, aan de rechterkant.', 'Zonder voeding gebeurt er niets.'],
+    ],
+  },
+  en: {
+    title: 'The front and back doorbell', tech: 'An OR gate from separate valves',
+    goal: 'Make a light that comes on when someone rings at the front door, the back door or both. No block, only valves.',
+    tryText: 'Press Front door, then Back door, then both. The light comes on as soon as at least one button is pressed.',
+    snap: 'On the right, two valves side by side make a NOR, just like the quiet light. It only says yes when nobody presses. On the left, an inverter flips that. Together that is OR: yes when at least one button is pressed. Exactly what is inside the 74HC32.',
+    challenge: 'Can you add a third button, for the garage door? Where does the fourth valve go?',
+    coach: 'Have two people each be a door and take turns ringing. Write down the four possibilities together and compare them with the secret lock.',
+    intro: {
+      what: 'You build an OR gate without a block: a light that comes on when someone rings at the front door, the back door or both. It is the quiet light with an inverter after it.',
+      happens: 'The light is off. Press one of the two buttons, or both, and it comes on.',
+      plan: ['On the right, two valves side by side, like in the quiet light.', 'A brake that holds their answer at yes.', 'Two buttons, each with a brake to a valve.', 'On the left, an inverter.', 'Connect the two halves, the light, and the power supply.'],
+      learn: 'An OR gate is a NOR with an inverter after it.',
+    },
+    predict: { q: 'Nobody presses. What does the light do?', opts: ['It is off', 'It glows', 'It blinks', "It turns on only after you press and release both buttons"], why: 'On the right there is a NOR: it says yes when nobody presses. On the left an inverter flips that. So nobody pressing means light off.' },
+    steps: [
+      ['Two [[valves|transistor|transistors]] in column g: the first in <b>g4, g5, g6</b>, the second in <b>g8, g9, g10</b>. Flat side to the left. A wire from <b>h4</b> to <b>h8</b>, and wires from <b>j6</b> and <b>j10</b> to the <b>minus row</b>.', 'Two valves (transistors) side by side: the wire from h4 to h8 connects their top legs. One open valve is enough to make the answer no.', 'Without the wire between the top legs the second valve does nothing.'],
+      ['[[1k brake|r1k]] from the <b>plus row</b> on the right to <b>j4</b>.', 'This brake (resistor) holds the answer of the two valves at yes as long as both are closed.', 'Without this brake the answer has no current and the light always stays on.'],
+      ['Button Front door in <b>e12, f12, e14, f14</b> and button Back door in <b>e16, f16, e18, f18</b>. Wires from the <b>plus row</b> on the right to <b>j12</b> and <b>j16</b>. Two [[10k brakes|r10k|resistors]]: from <b>i14</b> to <b>i5</b> and from <b>h18</b> to <b>h9</b>.', 'Each button (switch) works one valve through a big brake.', 'Without these brakes the valves get too much control current.'],
+      ['Now the inverter on the left. At the bottom, connect the two <b>plus rows</b> and the two <b>minus rows</b>. The third valve in <b>c5, c6, c7</b>, flat side to the left. A wire from <b>a7</b> to the <b>minus row</b>.', 'The third valve becomes an inverter, like in the first lesson of this route. The wires at the bottom bring plus and minus to the left.', 'Without the wires at the bottom the left side has no power.'],
+      ['Connect the two halves: a [[10k brake|r10k]] across the gap, from <b>f4</b> to <b>b6</b>.', 'This brake brings the answer of the right side to the control leg of the inverter.', 'Without this connection the inverter knows nothing about the buttons and the light stays on.'],
+      ['[[1k brake|r1k]] from the <b>plus row</b> on the left to <b>a5</b>. The light goes with the long leg in <b>b5</b> and the short one in <b>b3</b>. A wire from <b>a3</b> to the <b>minus row</b>.', 'The light (LED) sits beside the inverter. It glows when the third valve is closed.', 'Without a brake the light gets too much current.'],
+      ['Connect the power supply to the rows on the right: red to plus, black to minus.', 'The power supply goes on last, on the right side.', 'Without the power supply nothing happens.'],
+    ],
+    inputs: { A: ['Front door'], B: ['Back door'] },
+    say: (s) => (s.A && s.B ? 'Someone rings at both doors: the light glows.' : s.A ? 'Someone rings at the front door: the light glows.' : s.B ? 'Someone rings at the back door: the light glows.' : 'Nobody rings: the light is off.'),
+    help: [
+      ['Does the flat side of all three valves point to the left?', 'Turn around the valve that is the wrong way.'],
+      ['Is there a wire from h4 to h8?', 'This wire puts the two right valves side by side. Without it the Back door button does nothing.'],
+      ['Does the 10k brake run across the gap from f4 to b6?', 'Without this brake the inverter does not hear what the right side says. The light then always stays on.'],
+      ['Are the plus rows and the minus rows connected to each other at the bottom?', 'The left side gets its power through those wires. Without them the light stays off.'],
+      HELP_POWER,
+    ],
+    deeper: [
+      ['In a row or side by side', 'Compare with the lock without a chip. There the two right valves were in a row and you got AND. Here they are side by side and you get OR. The inverter on the left is exactly the same.'],
+      ['Why not just two buttons side by side?', 'For a doorbell that works too. But in a chip the inputs are not buttons, they are answers from other gates. You cannot just tie those together: they would push against each other. With valves every input stays neatly separate.'],
+      ['The chip with this gate', 'A 74HC32 holds four OR gates. Inside, every gate is also a NOR with an inverter after it, only with tiny valves.'],
+    ],
+  },
+  kern: [
+    ["Twee stroomdeurtjes naast elkaar maken een NOF-poort (NOR).","Two valves side by side make a NOR gate."],
+    ["Een omkeerder erachter maakt er een OF-poort (OR) van: ja als één of allebei drukken.","An inverter after it makes an OR gate: yes when one or both press."],
+    ["Zo zit een OF-poort in de 74HC32 van binnen in elkaar.","That is how an OR gate inside the 74HC32 is put together."],
+  ],
+});

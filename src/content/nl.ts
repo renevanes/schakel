@@ -1,6 +1,6 @@
 /**
  * Alle Nederlandse inhoud: onderdelen, begrippen, hoofdstukken en lessen.
- * De bouwlessen staan in nl-lessen-1.ts tot en met nl-lessen-3.ts, de uitleg per stap in nl-uitleg.ts. Ze laden pas als je ze opent (nl-bouw.ts).
+ * De geschreven bouwlessen staan elk in een eigen bestand in src/lessen/computer/bouw. Ze laden pas als je ze opent (nl-bouw.ts).
  * Een vertaling is een tweede bestand met dezelfde vorm (zie types.ts).
  *
  * Opmaak in teksten: <b>a5</b> markeert een gaatje, [[stroomrem|weerstand]] maakt
