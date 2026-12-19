@@ -14,6 +14,8 @@ import { LICHAAM_KERNPUNTEN } from './apparaten/lichaam-kernpunten';
 import { RUIMTE_KERNPUNTEN } from './ruimtevaart-kernpunten';
 import { RUIMTE_LESSEN } from '../lessen/ruimtevaart';
 import { PCB_LESSEN } from '../lessen/pc-samenstellen';
+import { NET_LESSEN } from '../lessen/netwerk';
+import { VEILIG_LESSEN } from '../lessen/beveiliging';
 import { kernVan } from '../lessen/les';
 import { MAAK_KERNPUNTEN } from './maken-uitleg-kernpunten';
 import { MAAK_BINNEN_KERNPUNTEN } from './maken-binnen-kernpunten';
@@ -27,6 +29,8 @@ export const KERNPUNTEN: Record<string, Point[]> = {
   ...RUIMTE_KERNPUNTEN,
   ...kernVan(RUIMTE_LESSEN),
   ...kernVan(PCB_LESSEN),
+  ...kernVan(NET_LESSEN),
+  ...kernVan(VEILIG_LESSEN),
   ...MAAK_KERNPUNTEN,
   ...MAAK_BINNEN_KERNPUNTEN,
   ...ANALOOG_KERNPUNTEN,
@@ -373,131 +377,6 @@ export const KERNPUNTEN: Record<string, Point[]> = {
     ["Een pas heeft geen batterij: het magneetveld van de lezer geeft de chip stroom via een spoel.", "A card has no battery: the reader’s magnetic field gives the chip current through a coil."],
     ["Het veld wordt snel zwakker, daarom werkt het alleen op een paar centimeter.", "The field gets weaker quickly, which is why it only works within a few centimetres."],
     ["De chip rekent met een geheime sleutel elke keer een nieuwe code uit, dus een kopie werkt niet.", "The chip works out a new code every time with a secret key, so a copy does not work."],
-  ],
-  'net-hoe-een-website-werkt': [
-    ["Een website staat op een server die op vragen wacht.", "A website lives on a server that waits for questions."],
-    ["Je browser zoekt eerst het nummer bij de naam op.", "Your browser first looks up the number for the name."],
-    ["De server stuurt tekst, plaatjes en opmaak; je browser tekent de pagina.", "The server sends text, pictures and layout; your browser draws the page."],
-  ],
-  'net-koper-en-glasvezel': [
-    ["Door koper gaan elektrische signalen die verzwakken met de afstand.", "Electrical signals that weaken with distance go through copper."],
-    ["Door glasvezel gaan flitsjes licht die ver komen.", "Flashes of light that travel far go through fibre."],
-    ["Veel kleuren licht tegelijk maken één vezel nog sneller.", "Many colours of light at once make one fibre even faster."],
-  ],
-  'net-kabels-onder-de-zee': [
-    ["Bijna al het internet tussen werelddelen gaat door zeekabels.", "Almost all the internet between continents goes through sea cables."],
-    ["Om de 70 kilometer maakt een versterker het licht weer fel.", "Every 70 kilometres an amplifier makes the light bright again."],
-    ["Licht in glas gaat 200 kilometer per milliseconde.", "Light in glass travels 200 kilometres per millisecond."],
-  ],
-  'net-zendmasten-en-cellen': [
-    ["Het land is verdeeld in cellen, elk met een mast.", "The country is divided into cells, each with a mast."],
-    ["Iedereen in een cel deelt de snelheid van de mast.", "Everyone in a cell shares the speed of the mast."],
-    ["Achter de mast gaat je bericht gewoon door glasvezel.", "Behind the mast your message simply goes through fibre."],
-  ],
-  'net-wat-er-gebeurt-als-je-belt': [
-    ["Je stem wordt gemeten en klein gemaakt in getallen.", "Your voice is measured and made small in numbers."],
-    ["Het netwerk weet bij welke masten de ander is.", "The network knows which masts the other person is near."],
-    ["Alles moet binnen een vijfde seconde, anders praat je door elkaar.", "Everything has to happen within a fifth of a second, or you talk over each other."],
-  ],
-  'net-internet-via-satellieten': [
-    ["Satellieten brengen internet waar geen kabel of mast is.", "Satellites bring internet where there is no cable or mast."],
-    ["Heen en terug is vier keer de hoogte van de satelliet.", "There and back is four times the height of the satellite."],
-    ["Lage satellieten zijn snel, maar je hebt er duizenden nodig.", "Low satellites are fast, but you need thousands of them."],
-  ],
-  'net-wat-er-in-een-datacenter-staat': [
-    ["Een datacenter is een hal vol rekken met servers.", "A data centre is a hall full of racks of servers."],
-    ["Switches verbinden de servers met elkaar en met de buitenwereld.", "Switches connect the servers to each other and to the outside world."],
-    ["Alles is dubbel uitgevoerd, met accu’s en noodstroom.", "Everything is doubled up, with batteries and emergency power."],
-  ],
-  'net-koelen-en-stroom': [
-    ["Bijna alle stroom van een datacenter wordt warmte.", "Almost all the power of a data centre becomes heat."],
-    ["Koelen met buitenlucht maakt een datacenter zuiniger.", "Cooling with outside air makes a data centre more efficient."],
-    ["De warmte kan huizen en kassen in de buurt verwarmen.", "The heat can warm homes and greenhouses nearby."],
-  ],
-  'net-vak-wat-een-chip-verraadt': [
-    ["Hoe lang een chip rekent, kan iets over een geheim verraden.", "How long a chip calculates can give away something about a secret."],
-    ["Ook de stroom van een chip hangt af van de bits van de sleutel.", "A chip’s current also depends on the bits of the key."],
-    ["Goede chips rekenen altijd even lang en verstoppen hun sleutel in wisselende stukjes.", "Good chips always take the same time and hide their key in changing pieces."],
-  ],
-  'net-vak-sleutel-afspreken': [
-    ["Met rekenen met rest komen twee kanten op dezelfde sleutel uit zonder die te versturen.", "With remainder arithmetic two sides arrive at the same key without sending it."],
-    ["Vooruit rekenen is snel, terugrekenen kost bij grote getallen te veel werk.", "Calculating forwards is fast, working back costs too much work with big numbers."],
-    ["Een handtekening bewijst met wie je de sleutel afspreekt.", "A signature proves who you are agreeing the key with."],
-  ],
-  'net-vak-aanval-in-het-logboek': [
-    ["Een server schrijft alles wat er gebeurt op in een logboek.", "A server writes down everything that happens in a log."],
-    ["Raden en aftasten laten een patroon achter dat je kunt herkennen.", "Guessing and probing leave a pattern you can recognise."],
-    ["Wie weet wat normaal is, ziet wat afwijkt, maar moet oppassen voor vals alarm.", "Whoever knows what is normal sees what stands out, but must watch out for false alarms."],
-  ],
-  'net-vak-pakket-in-lagen': [
-    ["Elke laag zet een eigen kopje voor het bericht: poortnummer, IP-adres en het adres van het volgende apparaat.", "Every layer puts its own header in front of the message: port number, IP address and the address of the next device."],
-    ["Het IP-adres blijft de hele reis gelijk, het buitenste kopje verandert bij elke router.", "The IP address stays the same for the whole journey, the outer header changes at every router."],
-    ["Door de lagen kan elk stuk apart veranderen, zoals van wifi naar een kabel.", "Thanks to the layers every part can change separately, such as from wifi to a cable."],
-  ],
-  'net-vak-blokken-adressen': [
-    ["Het getal achter de schuine streep zegt hoeveel bits er voor het netwerk zijn.", "The number after the slash says how many bits are for the network."],
-    ["Met de bits die overblijven reken je uit hoeveel adressen er in het blok passen; twee daarvan hebben een eigen taak.", "With the bits that are left you work out how many addresses fit in the block; two of them have their own job."],
-    ["Zit een apparaat niet in je blok, dan gaat het pakketje naar de router.", "If a device is not in your block, the packet goes to the router."],
-  ],
-  'net-vak-kortste-weg': [
-    ["Een router heeft een tabel met wegwijzers: voor dit blok adressen ga je naar die buurman.", "A router has a table of signposts: for this block of addresses you go to that neighbour."],
-    ["Routers vertellen elkaar hun verbindingen en rekenen daaruit de kortste weg uit.", "Routers tell each other their links and work out the shortest route from that."],
-    ["Breekt er een kabel, dan rekenen ze binnen seconden een andere weg uit.", "If a cable breaks, they work out another route within seconds."],
-  ],
-  'net-vak-tcp-raakt-niets-kwijt': [
-    ["TCP spreekt eerst af met drie berichtjes, en nummert daarna elke byte.", "TCP first agrees with three messages, and then numbers every byte."],
-    ["De ontvanger meldt steeds het nummer van de eerstvolgende byte die hij verwacht.", "The receiver keeps reporting the number of the next byte it expects."],
-    ["Wat kwijtraakt stuurt de zender opnieuw, en bij drukte gaat hij langzamer.", "What gets lost the sender sends again, and when it is busy it slows down."],
-  ],
-  'net-vak-kanalen-en-storing': [
-    ["Op 2,4 GHz overlappen wifi-kanalen; alleen kanalen die minstens 5 nummers uit elkaar liggen, zoals 1, 6 en 11, storen elkaar niet.", "At 2.4 GHz wifi channels overlap; only channels at least 5 numbers apart, such as 1, 6 and 11, do not interfere."],
-    ["Hetzelfde kanaal delen gaat eerlijk, maar een half overlappend kanaal is alleen ruis en geeft botsingen.", "Sharing the same channel goes fairly, but a half-overlapping channel is just noise and causes collisions."],
-    ["Op 5 en 6 GHz is veel meer ruimte, en daar kun je kanalen samenvoegen tot één breed kanaal.", "At 5 and 6 GHz there is much more room, and there you can merge channels into one wide channel."],
-  ],
-  'net-vak-om-de-beurt': [
-    ["Wifi luistert eerst, want een zender kan een botsing zelf niet horen.", "Wifi listens first, because a sender cannot hear a collision itself."],
-    ["Wie eerst klaar is met het aftellen van een willekeurig aantal tijdvakjes, mag zenden.", "Whoever first finishes counting down a random number of time slots may send."],
-    ["Elk pakketje krijgt meteen een bevestiging; blijft die uit, dan probeert de zender het opnieuw.", "Every packet gets a confirmation straight away; if it does not come, the sender tries again."],
-  ],
-  'net-vak-signaalsterkte': [
-    ["In dBm is 0 gelijk aan 1 milliwatt en is elke 10 erbij tien keer zoveel.", "In dBm, 0 equals 1 milliwatt and every 10 more is ten times as much."],
-    ["Elke keer dat de afstand verdubbelt, wordt het signaal 6 dB zwakker; muren kosten er nog meer af.", "Every time the distance doubles, the signal gets 6 dB weaker; walls take off more."],
-    ["Wat telt is hoeveel sterker het signaal is dan de ruis eronder.", "What counts is how much stronger the signal is than the noise underneath."],
-  ],
-  'net-vak-snelheid-kiezen': [
-    ["Elk punt in het rooster draagt een paar bits: 16 punten zijn 4 bits, 1024 punten 10 bits.", "Every point in the grid carries a few bits: 16 points are 4 bits, 1024 points 10 bits."],
-    ["Een fijner rooster vraagt een betere signaal-ruisverhouding, zo’n 6 dB per stap.", "A finer grid needs a better signal-to-noise ratio, about 6 dB per step."],
-    ["Verder weg kiest de verbinding vanzelf een grover rooster, en dus een lagere snelheid.", "Further away the connection automatically picks a coarser grid, and so a lower speed."],
-  ],
-  'net-dubbel-bewaren': [
-    ["Een datacenter bewaart alles minstens twee keer, want schijven gaan kapot.", "A data centre stores everything at least twice, because disks break."],
-    ["Met een controleschijf reken je een kapotte schijf terug.", "With a check disk you work out a broken disk again."],
-    ["Een kopie ergens anders beschermt tegen brand en per ongeluk wissen.", "A copy somewhere else protects against fire and deleting by accident."],
-  ],
-  'net-als-een-server-uitvalt': [
-    ["Een server geeft elke paar seconden een hartslag.", "A server gives a heartbeat every few seconds."],
-    ["Blijft die weg, dan nemen de andere servers het werk over.", "If it stops, the other servers take over the work."],
-    ["Servers stemmen met een oneven aantal, zodat er maar één baas is.", "Servers vote with an odd number, so there is only one boss."],
-  ],
-  'net-hoeveel-procent-altijd-aan': [
-    ["Elke negen erbij maakt de storing tien keer korter.", "Every extra nine makes the outage ten times shorter."],
-    ["Onderdelen die allemaal moeten werken, maken het geheel zwakker.", "Parts that all have to work make the whole weaker."],
-    ["Twee die elkaar overnemen, zijn samen veel betrouwbaarder.", "Two that take over from each other are much more reliable together."],
-  ],
-  'net-verdelen-over-veel-servers': [
-    ["Een verdeler stuurt elke vraag naar een server die tijd heeft.", "A distributor sends every question to a server that has time."],
-    ["Een datacenter groeit met meer gewone servers, niet met één reus.", "A data centre grows with more ordinary servers, not with one giant."],
-    ["Ook gegevens worden in stukken over servers verdeeld.", "Data is also split into pieces across servers."],
-  ],
-  'net-een-kopie-dichtbij': [
-    ["Ver weg is traag, ook met het snelste licht.", "Far away is slow, even with the fastest light."],
-    ["Populaire dingen staan als kopie dicht bij de mensen.", "Popular things sit as copies close to people."],
-    ["Wat persoonlijk is of steeds verandert, komt van de bron.", "What is personal or keeps changing comes from the source."],
-  ],
-  'net-de-cloud': [
-    ["De cloud is computers in datacenters van bedrijven.", "The cloud is computers in companies’ data centres."],
-    ["Eén server doet zich voor als veel losse computers.", "One server pretends to be many separate computers."],
-    ["Wat ver weg staat, kan een bedrijf lezen; houd ook een eigen kopie.", "What is far away, a company can read; keep your own copy too."],
   ],
   'app-vak-decibel-en-gehoor': [
     ["Elke 10 decibel erbij is tien keer zoveel vermogen, 3 decibel twee keer.", "Every 10 decibels more is ten times the power, 3 decibels twice."],
@@ -2056,120 +1935,10 @@ export const KERNPUNTEN: Record<string, Point[]> = {
     ["Elke manier heeft zijn eigen afstand, snelheid en storingen.", "Each way has its own distance, speed and interference."],
     ["Niets gaat sneller dan het licht, dus een verre verbinding heeft altijd wat vertraging.", "Nothing is faster than light, so a long-distance link always has some delay."],
   ],
-  'net-bits-over-een-draad': [
-    ["Over een lange afstand heb je maar één draad, dus gaan de bits na elkaar.", "Over a long distance you have only one wire, so the bits go one after another."],
-    ["Zender en ontvanger spreken een vast ritme af.", "Sender and receiver agree on a fixed rhythm."],
-    ["Thuis-wifi stuurt zo honderden miljoenen bits per seconde.", "Home Wi-Fi sends hundreds of millions of bits per second this way."],
-  ],
   'het-berichtje-over-de-draad': [
     ["Vier geheugenvakjes in een ketting heten een schuifregister.", "Four memory cells in a chain are called a shift register."],
     ["Bij elke tik neemt elk vakje de bit van zijn buurman over.", "At each tick each cell takes the bit from its neighbour."],
     ["Zo worden bits die na elkaar komen weer een getal naast elkaar, zoals in elke netwerkkaart.", "That way bits that arrive one after another become a number side by side again, as in every network card."],
-  ],
-  'net-pakketjes': [
-    ["Een bericht wordt in kleine pakketjes geknipt.", "A message is cut into small packets."],
-    ["Elk pakketje heeft een volgnummer, zodat de ontvanger de volgorde weet.", "Each packet has a sequence number, so the receiver knows the order."],
-    ["Mist er een pakketje, dan vraagt de ontvanger het opnieuw.", "If a packet is missing, the receiver asks for it again."],
-  ],
-  'net-adressen': [
-    ["Elk apparaat in een netwerk heeft een IP-adres.", "Every device on a network has an IP address."],
-    ["De router kent de adressen in huis en stuurt de rest naar internet.", "The router knows the addresses at home and sends the rest to the internet."],
-    ["DNS zoekt bij een naam als schakel.nl het nummer op.", "DNS looks up the number for a name like schakel.nl."],
-  ],
-  'net-wachtwoorden': [
-    ["Een aanvaller laat een computer miljarden wachtwoorden per seconde proberen.", "An attacker has a computer try billions of passwords a second."],
-    ["Elke letter extra vermenigvuldigt het aantal mogelijkheden, dus lang wint van ingewikkeld.", "Each extra letter multiplies the number of possibilities, so long beats complicated."],
-    ["Gebruik overal een ander wachtwoord en zet waar het kan een tweede stap aan.", "Use a different password everywhere and switch on a second step where you can."],
-  ],
-  'net-versleutelen': [
-    ["Versleutelen maakt een bericht onleesbaar voor iedereen zonder de sleutel.", "Encryption makes a message unreadable for anyone without the key."],
-    ["Letters verschuiven is te makkelijk: een computer probeert alle sleutels in een oogwenk.", "Shifting letters is too easy: a computer tries every key in a flash."],
-    ["Een slotje bij het webadres (https) betekent dat het verkeer met de website versleuteld is.", "A padlock by the web address (https) means traffic with the website is encrypted."],
-  ],
-  'net-echt-of-nep': [
-    ["De meeste inbraken gaan via de mens, met een nepbericht (phishing).", "Most break-ins go through people, with a fake message (phishing)."],
-    ["Haast, geld, een inloglink of iets te mooi om waar te zijn zijn kenmerken van nep.", "Urgency, money, a login link or something too good to be true are signs of a fake."],
-    ["Twijfel je, klik dan niet en vraag het na via een weg die je zelf kent.", "If in doubt, do not click, and check through a route you know yourself."],
-  ],
-  'net-hoe-een-zoekmachine-kiest': [
-    ["Een zoekmachine zoekt in een zoekindex die hij vooraf maakte, niet op dat moment het hele internet af.", "A search engine searches a search index it made beforehand, not the whole internet at that moment."],
-    ["Bovenaan staat wat goed past en waar veel sites naar verwijzen; dat is nog niet hetzelfde als waar.", "At the top is what fits well and what many sites link to; that is not the same as true."],
-    ["De eerste resultaten zijn vaak betaalde advertenties, en jouw lijst is afgestemd op jou.", "The first results are often paid adverts, and your list is tuned to you."],
-  ],
-  'net-een-bron-nakijken': [
-    ["Kijk wie iets zegt en waarom, en of een naam en een datum erbij staan.", "Check who says something and why, and whether a name and a date are given."],
-    ["Belangrijk nieuws vind je bij meer bronnen terug; tien kopieën zijn samen nog één bron.", "You find important news at more than one source; ten copies together are still one source."],
-    ["Nepnieuws wil je boos of bang maken, zodat je het snel doorstuurt: wacht dan even.", "Fake news wants to make you angry or scared so you pass it on quickly: so wait a moment."],
-  ],
-  'net-een-foto-nakijken': [
-    ["Een echte foto kan misleiden als hij bij een verhaal over een andere plek of tijd staat.", "A real photo can mislead if it is shown with a story about another place or time."],
-    ["Met omgekeerd zoeken vind je waar een foto eerder stond; geen foutjes zien bewijst niets.", "With a reverse search you find where a photo appeared before; seeing no mistakes proves nothing."],
-    ["In de metadata van een foto staat vaak wanneer, waarmee en waar hij gemaakt is.", "The metadata of a photo often says when, with what and where it was taken."],
-  ],
-  'net-wat-apps-over-je-weten': [
-    ["Een app vraagt toestemming voor je plek, contacten, camera of microfoon; geef alleen wat hij nodig heeft.", "An app asks permission for your location, contacts, camera or microphone; only give what it needs."],
-    ["Volgers (trackers) van andere bedrijven zien op veel sites wat je doet en maken er een advertentieprofiel van.", "Trackers from other companies see what you do on many sites and turn it into an advertising profile."],
-    ["Ook zonder inhoud zeggen metadata veel: met wie je praat, wanneer en waar.", "Even without content, metadata says a lot: who you talk to, when and where."],
-  ],
-  'net-van-begin-tot-eind-versleuteld': [
-    ["Met https is een bericht onderweg versleuteld, maar de server van de dienst kan het lezen.", "With https a message is encrypted on the way, but the server of the service can read it."],
-    ["Bij versleuteling van begin tot eind hebben alleen de twee telefoons de sleutel.", "With end-to-end encryption only the two phones have the key."],
-    ["De dienst ziet nog wel de metadata, en op een ontgrendelde telefoon leest iedereen mee.", "The service still sees the metadata, and on an unlocked phone anyone can read along."],
-  ],
-  'net-vingerafdruk': [
-    ["Een vingerafdruk (hash) is een kort getal dat de computer uit een bestand of bericht uitrekent.", "A fingerprint (hash) is a short number the computer works out from a file or message."],
-    ["Verander je één letter, dan is de hele vingerafdruk anders, dus knoeien valt op.", "Change one letter and the whole fingerprint is different, so tampering shows."],
-    ["Een goede website bewaart alleen de vingerafdruk van je wachtwoord, niet het wachtwoord zelf.", "A good website stores only the fingerprint of your password, not the password itself."],
-  ],
-  'net-sleutelpaar': [
-    ["Met de open sleutel kan iedereen een bericht afsluiten; alleen de geheime sleutel opent het.", "Anyone can lock a message with the open key; only the secret key opens it."],
-    ["Zo hoef je vooraf geen geheime sleutel door te geven aan een website ver weg.", "So you do not have to pass a secret key to a faraway website beforehand."],
-    ["Na het begin met het sleutelpaar gaat de rest snel versleuteld met een gewone sleutel.", "After starting with the key pair, the rest goes quickly, encrypted with an ordinary key."],
-  ],
-  'net-slotje': [
-    ["Een certificaat bewijst dat een open sleutel bij een webadres hoort, getekend door een bekende uitgever.", "A certificate proves an open key belongs to a web address, signed by a known issuer."],
-    ["Je browser controleert uitgever, datum en naam, en toont pas dan het slotje.", "Your browser checks issuer, date and name, and only then shows the padlock."],
-    ["Het slotje zegt niets over wie erachter zit, dus kijk altijd naar het adres zelf.", "The padlock says nothing about who is behind it, so always look at the address itself."],
-  ],
-  'net-tweestaps': [
-    ["Er zijn drie soorten bewijs: iets wat je weet, iets wat je hebt en iets wat je bent.", "There are three kinds of proof: something you know, something you have and something you are."],
-    ["Met tweestapsverificatie heeft een oplichter niets aan alleen je wachtwoord.", "With two-step verification a crook gains nothing from your password alone."],
-    ["Geef de code die je krijgt nooit door: een echte bank vraagt er nooit om.", "Never pass on the code you get: a real bank never asks for it."],
-  ],
-  'net-firewall': [
-    ["Een computer heeft duizenden genummerde deuren (poorten) voor verschillend verkeer.", "A computer has thousands of numbered doors (ports) for different traffic."],
-    ["Een firewall laat antwoorden op jouw vragen binnen en houdt onverwachte bezoekers buiten.", "A firewall lets in answers to your questions and keeps unexpected visitors out."],
-    ["Zet nooit zomaar een deur open in je router, want die staat dan open voor iedereen.", "Never just open a door in your router, because it is then open to everyone."],
-  ],
-  'net-wifi-veilig': [
-    ["Wifi is radio die door muren gaat, dus alles in de lucht moet versleuteld zijn.", "Wifi is radio that goes through walls, so everything in the air must be encrypted."],
-    ["Verander het beheerwachtwoord van je router en kies een lang wifi-wachtwoord.", "Change your router's admin password and choose a long wifi password."],
-    ["Een gastennetwerk houdt bezoek en slimme apparaten weg bij je eigen laptop en telefoon.", "A guest network keeps visitors and smart devices away from your own laptop and phone."],
-  ],
-  'net-updates': [
-    ["Een lek is een fout in software waardoor iemand iets kan laten doen wat niet bedoeld was.", "A hole is a mistake in software that lets someone make it do something not intended."],
-    ["Na een update weten ook aanvallers waar het lek zat, dus installeer hem snel.", "After an update attackers also know where the hole was, so install it quickly."],
-    ["Een apparaat zonder updates houdt nieuwe lekken voor altijd open.", "A device without updates keeps new holes open forever."],
-  ],
-  'net-wat-is-een-aanval': [
-    ["Een aanvaller laat een computer iets doen wat de eigenaar niet wil, meestal voor geld of gegevens.", "An attacker makes a computer do something its owner does not want, mostly for money or data."],
-    ["Bijna elke aanval begint bij een mens: een nepbericht, een telefoontje of een gestolen wachtwoord.", "Almost every attack starts with a person: a fake message, a phone call or a stolen password."],
-    ["Stapel beschermingen: komt een aanvaller door één laag, dan houdt de volgende hem tegen.", "Stack protections: if an attacker gets through one layer, the next one stops them."],
-  ],
-  'net-te-veel-in-een-vakje': [
-    ["Het geheugen is een rij vakjes: wat niet past, loopt over in het vakje ernaast.", "Memory is a row of boxes: what does not fit runs over into the next box."],
-    ["Zo kan een te lange tekst iets belangrijks overschrijven, zoals wie de beheerder is.", "So a text that is too long can overwrite something important, such as who the administrator is."],
-    ["Eerst de lengte meten en weigeren wat niet past, voorkomt dit lek.", "Measuring the length first and refusing what does not fit prevents this hole."],
-  ],
-  'net-gijzelsoftware': [
-    ["Gijzelsoftware versleutelt je bestanden en vraagt losgeld voor de sleutel.", "Ransomware encrypts your files and demands a ransom for the key."],
-    ["Alleen een reservekopie die de gijzelsoftware niet kan bereiken, redt je.", "Only a backup the ransomware cannot reach saves you."],
-    ["Vuistregel: drie kopieën, op twee soorten opslag, waarvan één buiten de deur.", "Rule of thumb: three copies, on two kinds of storage, with one away from home."],
-  ],
-  'net-ai-om-de-tuin': [
-    ["Voor een AI-assistent zijn jouw vraag en een gelezen webpagina allebei tekst.", "For an AI assistant your question and a web page it reads are both text."],
-    ["Een verstopte opdracht in die tekst kan de assistent misleiden.", "A hidden instruction in that text can mislead the assistant."],
-    ["Een veilige assistent heeft weinig rechten en vraagt jou eerst bij stappen die je niet terugdraait.", "A safe assistant has few rights and asks you first for steps you cannot undo."],
   ],
   /* Theorie */
   'stroom-en-spanning': [
@@ -2417,25 +2186,10 @@ export const KERNPUNTEN: Record<string, Point[]> = {
     ["UTF-8 slaat gewone letters op in één byte en gebruikt twee tot vier bytes voor accenten, andere schriften en emoji’s.", "UTF-8 stores ordinary letters in one byte and uses two to four bytes for accents, other scripts and emojis."],
     ["Alleen het Unicode-nummer reist mee; elk apparaat tekent uit zijn eigen lettertype hoe de emoji eruitziet.", "Only the Unicode number travels; each device draws how the emoji looks from its own font."],
   ],
-  'net-inloggen-zonder-wachtwoord': [
-    ["Een passkey bewaart een geheime sleutel op je eigen toestel en geeft alleen je open sleutel aan de website.", "A passkey keeps a secret key on your own device and gives only your open key to the website."],
-    ["Je vingerafdruk of gezicht blijft op je toestel en ontgrendelt alleen die lokale geheime sleutel.", "Your fingerprint or face stays on your device and unlocks only that local secret key."],
-    ["Omdat de browser het echte webadres controleert, werkt een passkey niet op een nepsite.", "Because the browser checks the real web address, a passkey does not work on a fake site."],
-  ],
-  'net-digitaal-bewijzen': [
-    ["Een digitale handtekening versleutelt de vingerafdruk van een bestand met een geheime sleutel.", "A digital signature locks a file’s fingerprint with a secret key."],
-    ["Verandert er één teken in het bestand, dan klopt de vingerafdruk niet meer en valt knoeien meteen op.", "If a single character in the file changes, the fingerprint no longer matches and tampering shows at once."],
-    ["Een paspoortchip en een certificaat koppelen een sleutel aan een echte persoon of organisatie.", "A passport chip and a certificate bind a key to a real person or organisation."],
-  ],
   'prog-code-van-anderen': [
     ["Bijna elke moderne app en website bouwt voort op bestaande open-source bibliotheken van anderen.", "Almost every modern app and website builds on existing open-source libraries made by others."],
     ["Eén beveiligingslek in een veelgebruikte bouwsteen kan tegelijk heel veel websites kwetsbaar maken.", "One security hole in a widely used building block can make many websites vulnerable at once."],
     ["Overzicht houden op gebruikte versies en snel beveiligingsupdates testen houdt de softwareketen veilig.", "Keeping track of used versions and testing security updates promptly keeps the software chain safe."],
-  ],
-  'net-een-tik-op-verstuur': [
-    ["Eén chatbericht verbindt aanraakscherm, Unicode, versleuteling, wifi, routers, glasvezel en het andere scherm.", "One chat message connects touchscreen, Unicode, encryption, wifi, routers, fibre and the other screen."],
-    ["De fysieke drager wisselt onderweg tussen spanning, radiogolf en lichtflits terwijl de bits hetzelfde blijven.", "The physical carrier changes between voltage, radio wave and light flash while the bits stay the same."],
-    ["Door onafhankelijke lagen kan elke schakel vernieuwen zonder de hele keten opnieuw te bouwen.", "Independent layers let each link improve without rebuilding the entire chain."],
   ],
   'ai-een-vraag-aan-een-chatbot': [
     ["Je vraag gaat versleuteld naar een datacenter waar hij in tokens wordt geknipt en door videokaarten wordt doorgerekend.", "Your question travels encrypted to a data centre where it is cut into tokens and processed by graphics cards."],

@@ -1,0 +1,87 @@
+import { les } from '../../les';
+
+export default les({
+  slug: "net-dubbel-bewaren",
+  titel: ["Dubbel bewaren", "Storing it twice"],
+  doel: ["Ontdek hoe een datacenter niets kwijtraakt, ook als er elke dag schijven kapotgaan.", "Discover how a data centre loses nothing, even when disks break every day."],
+  leer: ["Een schijf gaat ooit kapot. Daarom bewaart een datacenter alles minstens twee keer. De simpelste manier is alles op twee schijven zetten. Slimmer is een controleschijf: daarmee reken je een kapotte schijf terug. En een kopie op een andere plek beschermt tegen brand en per ongeluk wissen.", "Sooner or later every disk breaks. That is why a data centre stores everything at least twice. The simplest way is to put everything on two disks. Smarter is a check disk: with it you can rebuild a broken disk. And a copy in another place protects against fire and deleting by accident."],
+  kaarten: [
+    {
+      kop: ["Schijven gaan kapot", "Disks break"],
+      tekst: ["In een groot datacenter draaien honderdduizenden schijven. Ook als een schijf jaren meegaat, is er dan elke dag wel ergens een kapot. Kapot is dus gewoon, en het systeem moet daartegen kunnen.", "In a big data centre hundreds of thousands of disks are running. Even if a disk lasts for years, one breaks somewhere every day. Broken is normal, and the system has to cope with it."],
+      bouwer: ["Een harde schijf heeft een draaiende plaat en een armpje dat erover beweegt; dat slijt. Een SSD slijt doordat dezelfde geheugencellen steeds opnieuw beschreven worden.", "A hard disk has a spinning platter and a little arm that moves over it; that wears out. An SSD wears out because the same memory cells are written again and again."],
+      maker: ["Datacenters houden bij hoeveel procent van hun schijven per jaar uitvalt, vaak 1 tot 2 procent. Bij 100 000 schijven zijn dat er een paar per dag.", "Data centres keep track of what percentage of their disks fails each year, often 1 to 2 percent. With 100,000 disks that is a few per day."]
+    },
+    {
+      kop: ["Twee keer hetzelfde", "The same thing twice"],
+      tekst: ["De simpelste manier: schrijf alles op twee schijven tegelijk. Gaat er één kapot, dan staat alles nog op de andere. Je zet er een nieuwe schijf naast, en die wordt weer gevuld.", "The simplest way: write everything to two disks at once. If one breaks, everything is still on the other. You put a new disk next to it, and that gets filled again."],
+      bouwer: ["Dit heet spiegelen (RAID 1). Het kost wel twee keer zoveel schijven voor dezelfde gegevens.", "This is called mirroring (RAID 1). It does cost twice as many disks for the same data."],
+      maker: ["Lezen gaat er zelfs sneller door: de computer leest de ene helft van de ene schijf en de andere helft van de andere.", "Reading even gets faster: the computer reads one half from one disk and the other half from the other."]
+    },
+    {
+      kop: ["Een controleschijf", "A check disk"],
+      tekst: ["Slimmer is een extra schijf met controlebits. Voor elke plek telt die de enen op de andere schijven. Is dat aantal oneven, dan zet hij een 1, anders een 0. Zo is het aantal enen op elke plek altijd even. Valt één schijf uit, dan reken je zijn bits terug.", "Smarter is an extra disk with check bits. For every position it counts the ones on the other disks. If that number is odd, it writes a 1, otherwise a 0. That way the number of ones at every position is always even. If one disk fails, you work its bits out again."],
+      bouwer: ["Zo’n controlebit heet een pariteitsbit. Je rekent het uit met de ANDERS (XOR)-poort: de ANDERS van alle bits op dezelfde plek.", "Such a check bit is called a parity bit. You work it out with the XOR gatekeeper: the XOR of all the bits at the same position."],
+      maker: ["Met drie gegevensschijven en één controleschijf kost de bescherming maar een derde extra in plaats van het dubbele. Dit heet RAID 5; RAID 6 heeft twee controleschijven en overleeft er twee tegelijk.", "With three data disks and one check disk the protection costs only a third extra instead of double. This is called RAID 5; RAID 6 has two check disks and survives two at once."]
+    },
+    {
+      kop: ["Een kopie ver weg", "A copy far away"],
+      tekst: ["Twee schijven in één server helpen niet bij brand, bij gijzelsoftware of als je zelf per ongeluk iets wist: dan is het op allebei weg. Daarom maak je ook een reservekopie op een andere plek. Een fotoapp die synchroniseert is dat niet: wis je een foto op je telefoon, dan is hij ook op je laptop en in de cloud weg.", "Two disks in one server do not help against fire, against ransomware or if you delete something by accident yourself: then it is gone from both. That is why you also make a backup in another place. A photo app that syncs is not one: if you delete a photo on your phone, it is also gone from your laptop and the cloud."],
+      bouwer: ["Een vuistregel is drie-twee-één: drie kopieën, op twee soorten opslag, en één ergens anders.", "A rule of thumb is three-two-one: three copies, on two kinds of storage, and one somewhere else."],
+      maker: ["Datacenters bewaren reservekopieën soms op tape: banden die los in een kast liggen, zonder stroom en zonder netwerk. Daar kan geen aanval bij.", "Data centres sometimes keep backups on tape: reels that lie loose in a cabinet, without power and without network. No attack can reach them."]
+    },
+    {
+      kop: ["Reken het na: één schijf terugrekenen", "Work it out: rebuilding one disk"],
+      tekst: ["Drie schijven hebben op één plek de bits 1, 0 en 1. Dat zijn twee enen: even, dus de controleschijf krijgt een 0. Nu gaat de tweede schijf kapot. Je ziet nog 1, ?, 1 en controle 0. Er moet een even aantal enen zijn, en er zijn er al twee. Dus was het vraagteken een 0.", "Three disks hold the bits 1, 0 and 1 in one place. That is two ones: even, so the check disk gets a 0. Now the second disk breaks. You still see 1, ?, 1 and check 0. There must be an even number of ones, and there are already two. So the question mark was a 0."],
+      bouwer: ["Met één controleschijf kun je precies één kapotte schijf terugrekenen. Gaan er twee tegelijk stuk, dan lukt het niet meer. Daarom gebruiken grote systemen twee controleschijven.", "With one check disk you can rebuild exactly one broken disk. If two break at the same time, it no longer works. That is why big systems use two check disks."],
+      maker: ["Dit is RAID 5: de controlebits zijn de ANDERS (XOR) van alle andere schijven. RAID 6 heeft twee soorten controle en overleeft twee kapotte schijven. Grote clouds verdelen stukjes en controle over veel servers (erasure coding).", "This is RAID 5: the check bits are the XOR of all other disks. RAID 6 has two kinds of check and survives two broken disks. Big clouds spread pieces and checks over many servers (erasure coding)."]
+    }
+  ],
+  proef: {
+    w: "raid",
+    kop: ["Proefje: herstel de schijf", "Try it: repair the disk"],
+    tekst: ["Eén schijf is kapot. Tik zijn bits aan tot het aantal enen op elke plek weer even is.", "One disk is broken. Tap its bits until the number of ones at every position is even again."],
+    opdracht: ["Herstel alle drie de kapotte schijven.", "Repair all three broken disks."]
+  },
+  vragen: [
+    {
+      q: ["Waarom bewaart een datacenter alles minstens twee keer?", "Why does a data centre store everything at least twice?"],
+      opts: [
+        ["Er gaan elke dag wel ergens schijven kapot", "Disks break somewhere every day"],
+        ["Zo wordt alles sneller", "That makes everything faster"],
+        ["Dat moet van de stroomleverancier", "The power company requires it"],
+        ["Eén schijf is te klein voor een bestand", "One disk is too small for a file"]
+      ],
+      a: 0,
+      why: ["Bij honderdduizenden schijven is kapot gewoon.", "With hundreds of thousands of disks, broken is normal."]
+    },
+    {
+      q: ["Op een plek heeft schijf 1 een 1 en schijf 2 een 0. Wat zet de controleschijf daar?", "At one position disk 1 has a 1 and disk 2 a 0. What does the check disk put there?"],
+      opts: [
+        ["1, zodat het aantal enen even is", "1, so the number of ones is even"],
+        ["0, omdat er al een 0 staat", "0, because there is already a 0"],
+        ["2, het aantal enen", "2, the number of ones"],
+        ["Niets, alleen bij twee enen", "Nothing, only with two ones"]
+      ],
+      a: 0,
+      why: ["Eén en één: twee enen, even.", "One and one: two ones, even."]
+    },
+    {
+      q: ["Waartegen helpt een tweede schijf in dezelfde server niet?", "What does a second disk in the same server not protect against?"],
+      opts: [
+        ["Brand in het datacenter", "A fire in the data centre"],
+        ["Iets per ongeluk wissen", "Deleting something by accident"],
+        ["Een schijf die opeens kapotgaat", "A disk that suddenly breaks"],
+        ["Een schijf die na jaren versleten is", "A disk that is worn out after years"]
+      ],
+      a: [0, 1],
+      why: ["Brand raakt beide schijven tegelijk, en wat je wist, wordt op allebei gewist. Daarom bewaren datacenters ook een kopie op een andere plek. Tegen een kapotte of versleten schijf helpt de tweede wel.", "A fire hits both disks at once, and what you delete is deleted on both. That is why data centres also keep a copy somewhere else. Against a broken or worn-out disk the second one does help."],
+      kind: "multiple"
+    }
+  ],
+  kern: [
+    ["Een datacenter bewaart alles minstens twee keer, want schijven gaan kapot.", "A data centre stores everything at least twice, because disks break."],
+    ["Met een controleschijf reken je een kapotte schijf terug.", "With a check disk you work out a broken disk again."],
+    ["Een kopie ergens anders beschermt tegen brand en per ongeluk wissen.", "A copy somewhere else protects against fire and deleting by accident."]
+  ]
+});

@@ -1,0 +1,98 @@
+import { les } from '../../les';
+
+export default les({
+  slug: "net-gijzelsoftware",
+  titel: ["Gijzelsoftware en reservekopieën", "Ransomware and backups"],
+  doel: ["Ontdek hoe gijzelsoftware je bestanden op slot zet, en welke kopie je dan redt.", "Discover how ransomware locks your files, and which copy saves you then."],
+  leer: ["Gijzelsoftware versleutelt je bestanden en vraagt losgeld; een reservekopie die los van je computer staat, redt je.", "Ransomware encrypts your files and demands a ransom; a backup kept apart from your computer saves you."],
+  kaarten: [
+    {
+      kop: ["Versleutelen als wapen", "Encryption as a weapon"],
+      tekst: ["Versleutelen beschermt je berichten. Maar een aanvaller kan het ook tegen je gebruiken. Gijzelsoftware (ransomware) is een programma dat al je bestanden versleutelt met een sleutel die alleen de aanvaller heeft. Daarna verschijnt er een bericht: betaal, dan krijg je de sleutel.", "Encryption protects your messages. But an attacker can use it against you too. Ransomware is a program that encrypts all your files with a key only the attacker has. Then a message appears: pay, and you get the key."],
+      bouwer: ["Gijzelsoftware gebruikt dezelfde versleuteling als je bank: met de goede sleutel is alles in een seconde terug, zonder is het onmogelijk. Vaak zit er een open sleutel in het programma, en blijft de geheime sleutel bij de aanvaller.", "Ransomware uses the same encryption as your bank: with the right key everything is back in a second, without it it is impossible. Often there is a public key in the program, and the private key stays with the attacker."],
+      maker: ["Bendes persen nu vaak dubbel af: ze kopiëren eerst de gegevens en versleutelen daarna. Wie een reservekopie heeft en niet betaalt, krijgt het dreigement dat de gegevens online komen. Een reservekopie helpt dan tegen het verlies, maar niet tegen het lek.", "Gangs now often extort twice: they first copy the data and then encrypt it. Anyone who has a backup and does not pay gets the threat that the data will go online. A backup then helps against the loss, but not against the leak."]
+    },
+    {
+      kop: ["Hoe het binnenkomt", "How it gets in"],
+      tekst: ["Meestal via een bijlage of link in een nepmail, een programma van een vage website, of een lek dat nog niet is gedicht. Bij bedrijven zoekt de aanvaller eerst rustig rond en slaat hij pas toe als hij bij zoveel mogelijk computers kan.", "Mostly through an attachment or link in a fake email, a program from a dodgy website, or a hole that was not patched. At companies the attacker first quietly looks around and only strikes when they can reach as many computers as possible."],
+      bouwer: ["Een aanvaller komt ook vaak binnen via een verbinding voor beheer op afstand met een zwak wachtwoord, of via een lek in een apparaat aan de rand van het netwerk. Daarna zoekt hij de beheerwachtwoorden en de reservekopieën.", "An attacker also often gets in through a remote admin connection with a weak password, or through a hole in a device at the edge of the network. Then he looks for the admin passwords and the backups."],
+      maker: ["Voordat hij toeslaat, wist de aanvaller zoveel mogelijk reservekopieën en zet hij de beveiliging uit. Tussen binnenkomen en toeslaan zitten vaak dagen tot weken. Een logboek dat iemand ook echt bekijkt, kan hem in die tijd vinden.", "Before striking, the attacker deletes as many backups as possible and switches off the security. Between getting in and striking there are often days to weeks. A log that someone actually reads can find him in that time."]
+    },
+    {
+      kop: ["Betalen helpt niet zeker", "Paying is no guarantee"],
+      tekst: ["Wie betaalt, krijgt niet altijd een werkende sleutel. En je betaalt een bende om door te gaan. Ziekenhuizen, gemeenten en universiteiten zijn zo al dagen of weken platgelegd.", "Whoever pays does not always get a working key. And you pay a gang to carry on. Hospitals, councils and universities have been taken down for days or weeks like this."],
+      bouwer: ["Overheden raden af om te betalen. Soms bestaat er al een gratis sleutel: politie en beveiligers zetten die online als ze een bende hebben opgerold.", "Governments advise against paying. Sometimes a free key already exists: police and security researchers put it online when they have rounded up a gang."],
+      maker: ["In 2019 werd de universiteit van Maastricht getroffen en betaalde zo’n 200 duizend euro aan digitaal geld. Jaren later haalde de politie een deel terug, en dat was toen meer waard dan het hele losgeld, omdat de koers was gestegen.", "In 2019 Maastricht University was hit and paid about 200 thousand euros in digital money. Years later the police got part of it back, and by then that was worth more than the whole ransom, because the price had risen."]
+    },
+    {
+      kop: ["De kopie die je redt", "The copy that saves you"],
+      tekst: ["Een reservekopie (back-up) is een tweede exemplaar van je bestanden. Maar alleen een kopie die de gijzelsoftware niet kan bereiken, telt: een schijf die je na het kopiëren loskoppelt, of een cloud die oude versies bewaart. Een vuistregel is drie kopieën, op twee soorten opslag, waarvan één buiten de deur.", "A backup is a second copy of your files. But only a copy the ransomware cannot reach counts: a drive you unplug after copying, or a cloud that keeps old versions. A rule of thumb is three copies, on two kinds of storage, with one away from home."],
+      bouwer: ["De vuistregel heet 3-2-1: drie kopieën, op twee soorten opslag, waarvan één buiten de deur. Oefen ook het terugzetten: van een reservekopie die je nooit hebt teruggezet, weet je niet of hij werkt.", "The rule of thumb is called 3-2-1: three copies, on two kinds of storage, one of them outside the house. Also practise restoring: a backup you have never restored is one you do not know works."],
+      maker: ["Clouds bieden opslag die je niet kunt veranderen: wat er eenmaal in staat, kan een tijd lang door niemand worden gewist, ook niet door de beheerder. Zo kan zelfs een aanvaller met het beheerwachtwoord de reservekopie niet vernietigen.", "Clouds offer storage that cannot be changed: what is in it cannot be deleted by anyone for a while, not even by the admin. That way even an attacker with the admin password cannot destroy the backup."]
+    },
+    {
+      kop: ["Een voorbeeld: een maandagochtend", "An example: a Monday morning"],
+      tekst: ["Je zet je laptop aan en al je foto’s hebben een rare naam. Er staat een bericht: betaal 500 euro. Je haalt meteen het internet eraf. Je zet de laptop opnieuw op en haalt je foto’s terug van de schijf die in de kast lag. Je bent alleen de foto’s van gisteren kwijt.", "You switch on your laptop and all your photos have a strange name. There is a message: pay 500 euros. You disconnect the internet straight away. You set the laptop up again and get your photos back from the drive that was in the cupboard. You have only lost yesterday’s photos."],
+      bouwer: ["Die schijf werkte, omdat hij niet aangesloten was. Een schijf die altijd vastzit, of een map die vanzelf alles meekopieert, wordt net zo goed versleuteld. Een cloud die oude versies bewaart, helpt wel: je zet de versie van vóór de aanval terug.", "That drive worked because it was not connected. A drive that is always plugged in, or a folder that copies everything automatically, gets encrypted just as well. A cloud that keeps old versions does help: you restore the version from before the attack."],
+      maker: ["Hoe vaak je een kopie maakt, bepaalt hoeveel je kwijt kunt raken: met een kopie per dag hooguit een dag werk. Hoe snel je weer verder kunt, hangt af van hoe groot de kopie is en hoe snel je hem terugzet. Bedrijven spreken voor beide een doel af.", "How often you make a copy decides how much you can lose: with one copy a day at most a day’s work. How quickly you can carry on depends on how big the copy is and how fast you restore it. Companies agree a target for both."]
+    }
+  ],
+  proef: {
+    w: "gijzel",
+    kop: ["Proefje: welke kopie redt je foto’s?", "Try it: which copy saves your photos?"],
+    tekst: ["Gijzelsoftware heeft alles op je laptop versleuteld. Kijk bij elke kopie of je je foto’s terugkrijgt.", "Ransomware has encrypted everything on your laptop. For each copy, see whether you get your photos back."],
+    opdracht: ["Beoordeel alle vijf kopieën goed.", "Judge all five copies correctly."]
+  },
+  vragen: [
+    {
+      q: ["Wat doet gijzelsoftware met je bestanden?", "What does ransomware do with your files?"],
+      opts: [
+        ["Het versleutelt ze met een sleutel die jij niet hebt", "It encrypts them with a key you do not have"],
+        ["Het wist ze voorgoed van je schijf en uit de cloud", "It deletes them for good from your drive and the cloud"],
+        ["Het maakt ze zo groot dat je schijf vol raakt", "It makes them so big that your drive fills up"],
+        ["Het zet ze in de prullenbak en leegt die elke minuut", "It puts them in the bin and empties it every minute"]
+      ],
+      a: 0,
+      why: ["Je bestanden zijn er nog, maar je kunt ze niet meer openen.", "Your files are still there, but you can no longer open them."]
+    },
+    {
+      q: ["Waarom helpt een schijf die altijd aan je laptop vastzit niet?", "Why does a drive that is always plugged into your laptop not help?"],
+      opts: [
+        ["De gijzelsoftware versleutelt die schijf ook", "The ransomware encrypts that drive too"],
+        ["Zo’n schijf is te klein voor al je foto’s", "Such a drive is too small for all your photos"],
+        ["Die schijf is te traag om op tijd te kopiëren", "That drive is too slow to copy in time"],
+        ["De laptop ziet die schijf niet als hij vastzit", "The laptop cannot see that drive while plugged in"]
+      ],
+      a: 0,
+      why: ["Wat de laptop kan bereiken, kan de gijzelsoftware ook bereiken.", "What the laptop can reach, the ransomware can reach too."]
+    },
+    {
+      q: ["Een cloud bewaart oude versies van je bestanden. Waarom helpt dat?", "A cloud keeps old versions of your files. Why does that help?"],
+      opts: [
+        ["Je kunt terug naar een versie van vóór de aanval", "You can go back to a version from before the attack"],
+        ["De cloud kan niet versleutelen, dus blijft alles leesbaar", "The cloud cannot encrypt, so everything stays readable"],
+        ["De cloud betaalt het losgeld voor je terug", "The cloud pays the ransom back to you"],
+        ["Oude versies zijn te klein om te versleutelen", "Old versions are too small to encrypt"]
+      ],
+      a: 0,
+      why: ["De versleutelde versie komt erbij, maar de oude blijft bewaard.", "The encrypted version is added, but the old one is kept."]
+    },
+    {
+      q: ["Welke twee reservekopieën helpen je na gijzelsoftware?", "Which two backups help you after ransomware?"],
+      opts: [
+        ["Een schijf die je na het kopiëren loskoppelt", "A drive you unplug after copying"],
+        ["Een cloud die oude versies bewaart", "A cloud that keeps old versions"],
+        ["Een kopie in een andere map op je laptop", "A copy in another folder on your laptop"],
+        ["Een usb-stick die altijd in je laptop zit", "A USB stick that always stays in your laptop"]
+      ],
+      a: [0, 1],
+      why: ["Een losgekoppelde schijf en oude versies in de cloud kan de gijzelsoftware niet bereiken. Een map of stick op dezelfde laptop wordt meteen mee versleuteld.", "An unplugged drive and old versions in the cloud are out of reach of the ransomware. A folder or stick on the same laptop gets encrypted along with everything else."],
+      kind: "multiple"
+    }
+  ],
+  kern: [
+    ["Gijzelsoftware versleutelt je bestanden en vraagt losgeld voor de sleutel.", "Ransomware encrypts your files and demands a ransom for the key."],
+    ["Alleen een reservekopie die de gijzelsoftware niet kan bereiken, redt je.", "Only a backup the ransomware cannot reach saves you."],
+    ["Vuistregel: drie kopieën, op twee soorten opslag, waarvan één buiten de deur.", "Rule of thumb: three copies, on two kinds of storage, with one away from home."]
+  ]
+});

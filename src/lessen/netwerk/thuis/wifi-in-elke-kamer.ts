@@ -1,0 +1,87 @@
+import { les } from '../../les';
+
+export default les({
+  slug: "net-wifi-in-elke-kamer",
+  titel: ["Wifi in elke kamer", "Wifi in every room"],
+  doel: ["Ontdek waarom wifi op zolder slecht kan zijn terwijl de router naast de voordeur prima werkt, en wat echt helpt.", "Discover why wifi in the attic can be poor while the router next to the front door works fine, and what really helps."],
+  leer: ["Wifi is radio en wordt zwakker met afstand en door muren, vloeren, metaal en water. Een router in de meterkast bij de voordeur bereikt de zolder vaak slecht. Beter is de router midden in huis en hoog zetten, of een tweede wifipunt plaatsen, bij voorkeur met een kabel naar de router. Een mesh-systeem verdeelt meerdere punten over het huis die samen één netwerk vormen.", "Wifi is radio and gets weaker with distance and through walls, floors, metal and water. A router in the meter cupboard by the front door often reaches the attic poorly. Better is to put the router in the middle of the house and high up, or to place a second wifi point, preferably with a cable to the router. A mesh system spreads several points over the house that together form one network."],
+  kaarten: [
+    {
+      kop: ["Radio die zwakker wordt", "Radio that gets weaker"],
+      tekst: ["Wifi is radio, net als een zender voor muziek, maar veel zwakker. Elke meter verder en elke muur ertussen kost signaal. Een betonvloer, een metalen deur of een aquarium houden veel tegen. Daarom werkt wifi naast de router prima en op zolder soms nauwelijks.", "Wifi is radio, like a music station, but much weaker. Every metre further and every wall in between costs signal. A concrete floor, a metal door or an aquarium block a lot. That is why wifi works fine next to the router and sometimes hardly at all in the attic."],
+      bouwer: ["Wifi zendt op 2,4 GHz, 5 GHz en bij nieuwe routers ook 6 GHz. Hoe hoger de frequentie, hoe sneller het kan, maar hoe slechter het door muren gaat. 2,4 GHz komt het verst, maar is druk en trager.", "Wifi transmits at 2.4 GHz, 5 GHz and with new routers also 6 GHz. The higher the frequency, the faster it can go, but the worse it passes through walls. 2.4 GHz reaches furthest, but is busy and slower."],
+      maker: ["Een muur van baksteen kost op 5 GHz zo’n 10 tot 15 dB, gewapend beton 20 dB of meer, en elk verlies van 3 dB halveert het vermogen. Wifi past de snelheid aan het signaal aan: zwakker signaal betekent minder bits per keer zenden.", "A brick wall costs about 10 to 15 dB at 5 GHz, reinforced concrete 20 dB or more, and every loss of 3 dB halves the power. Wifi adapts the speed to the signal: a weaker signal means sending fewer bits per go."]
+    },
+    {
+      kop: ["De router op een goede plek", "The router in a good place"],
+      tekst: ["De router staat vaak in de meterkast, omdat de lijn daar binnenkomt. Juist daar zit hij achter een deurtje, laag bij de grond en aan de rand van het huis. Kan het, zet hem dan midden in huis en hoog, bijvoorbeeld op een kast.", "The router is often in the meter cupboard, because the line comes in there. Exactly there it sits behind a door, low to the ground and at the edge of the house. If you can, put it in the middle of the house and high up, for example on a cupboard."],
+      bouwer: ["Een router zendt ongeveer in alle richtingen, als een bol. Aan de rand van het huis gaat de helft naar buiten, naar de tuin of de buren. Een lange netwerkkabel van de meterkast naar de kamer is vaak de goedkoopste verbetering.", "A router transmits roughly in all directions, like a ball. At the edge of the house half goes outside, to the garden or the neighbours. A long network cable from the meter cupboard to the living room is often the cheapest improvement."],
+      maker: ["Moderne routers sturen het signaal gericht naar elk apparaat (beamforming) met meerdere antennes. Antennes rechtop zetten werkt het best voor een verdieping; één schuin of plat kan beter bereik naar boven of beneden geven.", "Modern routers aim the signal at each device (beamforming) with several antennas. Antennas upright work best for one floor; one tilted or flat can give better reach upstairs or downstairs."]
+    },
+    {
+      kop: ["Een tweede wifipunt", "A second wifi point"],
+      tekst: ["Is het huis te groot, dan zet je een tweede wifipunt neer, bijvoorbeeld boven. Het beste is een kabel van de router naar dat punt. Dan krijgt het punt het volle signaal en zendt het boven opnieuw uit.", "If the house is too big, you put down a second wifi point, for example upstairs. Best is a cable from the router to that point. Then the point gets the full signal and transmits it again upstairs."],
+      bouwer: ["Zonder kabel kan een versterker het signaal draadloos doorgeven (repeater), maar die moet dan alles twee keer zenden: van de router ontvangen en zelf weer uitzenden. Dat halveert ongeveer de snelheid. Een stroomnetwerkadapter (powerline) stuurt het via de stroomdraden.", "Without a cable an extender can pass the signal on wirelessly (repeater), but it then has to send everything twice: receive from the router and transmit again itself. That roughly halves the speed. A powerline adapter sends it over the power wires."],
+      maker: ["Een tweede punt met kabel heet een access point. Geef het dezelfde netwerknaam en hetzelfde wachtwoord, dan wisselt je telefoon zelf van punt. Zet de punten op verschillende kanalen, zodat ze elkaar niet storen.", "A second point with a cable is called an access point. Give it the same network name and password, and your phone switches points by itself. Put the points on different channels, so they do not interfere with each other."]
+    },
+    {
+      kop: ["Mesh: samen één netwerk", "Mesh: one network together"],
+      tekst: ["Een mesh-systeem bestaat uit twee of drie kastjes die je door het huis verdeelt. Ze praten met elkaar en vormen samen één wifinetwerk. Loop je door het huis, dan pakt je telefoon steeds het dichtstbijzijnde kastje.", "A mesh system consists of two or three boxes you spread through the house. They talk to each other and together form one wifi network. As you walk through the house, your phone keeps picking the nearest box."],
+      bouwer: ["Goede mesh-systemen hebben een eigen radio alleen voor het verkeer tussen de kastjes (dedicated backhaul), zodat de snelheid niet halveert. Met een kabel tussen de kastjes is het nog beter.", "Good mesh systems have their own radio just for traffic between the boxes (dedicated backhaul), so the speed does not halve. With a cable between the boxes it is even better."],
+      maker: ["Overstappen zonder hapering gaat met afspraken als 802.11k (welke punten zijn er), 802.11v (de router stelt een beter punt voor) en 802.11r (snel overstappen zonder opnieuw in te loggen). EasyMesh is een open afspraak, zodat kastjes van verschillende merken samen kunnen werken.", "Switching without a hiccup goes with agreements such as 802.11k (which points are there), 802.11v (the router suggests a better point) and 802.11r (fast switching without logging in again). EasyMesh is an open agreement, so boxes of different brands can work together."]
+    },
+    {
+      kop: ["Een voorbeeld: de zolderkamer", "An example: the attic room"],
+      tekst: ["De router staat in de meterkast bij de voordeur. Op de zolderkamer, twee vloeren hoger, haalt de laptop 5 megabit per seconde. Een kabel naar een tweede punt op de overloop van de eerste verdieping geeft op zolder 300 megabit.", "The router is in the meter cupboard by the front door. In the attic room, two floors up, the laptop gets 5 megabits per second. A cable to a second point on the first-floor landing gives 300 megabits in the attic."],
+      bouwer: ["Een draadloze versterker op dezelfde plek had misschien 60 megabit gegeven: beter dan 5, maar hij moet alles twee keer zenden. Tien versterkers achter elkaar maken het alleen maar erger.", "A wireless extender in the same place might have given 60 megabits: better than 5, but it has to send everything twice. Ten extenders in a row only make it worse."],
+      maker: ["Meet het zelf: een app als WiFi Analyzer toont het signaal in dBm op elke plek. Boven de −65 dBm is meestal prima, onder de −75 dBm wordt het traag en haperig. Zo zie je waar een tweede punt het meeste helpt.", "Measure it yourself: an app such as WiFi Analyzer shows the signal in dBm at each spot. Above −65 dBm is usually fine, below −75 dBm it gets slow and jerky. That way you see where a second point helps most."]
+    }
+  ],
+  proef: {
+    w: "dekking",
+    kop: ["Proefje: helpt het of niet?", "Try it: does it help or not?"],
+    tekst: ["De wifi op zolder is slecht. Zeg bij elk idee of het helpt.", "The wifi in the attic is poor. Say for each idea whether it helps."],
+    opdracht: ["Zeg bij elk idee of het helpt.", "Say for each idea whether it helps."]
+  },
+  vragen: [
+    {
+      q: ["Waarom is een router in de meterkast vaak een slechte plek?", "Why is a router in the meter cupboard often a poor place?"],
+      opts: [
+        ["Hij staat laag, aan de rand van het huis, achter een deurtje", "It is low, at the edge of the house, behind a door"],
+        ["In de meterkast is de stroom te zwak voor wifi", "In the meter cupboard the power is too weak for wifi"],
+        ["Routers worden in een dichte kast te koud om te zenden", "Routers get too cold to transmit in a closed cupboard"],
+        ["De lijn van de provider stoort dan het signaal", "The provider’s line then disturbs the signal"]
+      ],
+      a: 0,
+      why: ["Muren, deuren en afstand kosten signaal.", "Walls, doors and distance cost signal."]
+    },
+    {
+      q: ["Waarom is een tweede punt met een kabel beter dan een draadloze versterker?", "Why is a second point with a cable better than a wireless extender?"],
+      opts: [
+        ["Een versterker moet alles twee keer zenden", "An extender has to send everything twice"],
+        ["Een kabel zendt zelf ook wifi uit", "A cable also transmits wifi itself"],
+        ["Versterkers werken alleen overdag", "Extenders only work during the day"],
+        ["Met een kabel heb je geen wachtwoord nodig", "With a cable you need no password"]
+      ],
+      a: 0,
+      why: ["Ontvangen en opnieuw zenden halveert ongeveer de snelheid.", "Receiving and transmitting again roughly halves the speed."]
+    },
+    {
+      q: ["Wat houdt wifi veel tegen?", "What blocks wifi a lot?"],
+      opts: [
+        ["Een betonvloer", "A concrete floor"],
+        ["Een metalen deur", "A metal door"],
+        ["Een open deuropening", "An open doorway"],
+        ["Een gordijn", "A curtain"]
+      ],
+      a: [0, 1],
+      why: ["Beton, metaal en water houden radio tegen; stof en lucht nauwelijks.", "Concrete, metal and water block radio; fabric and air hardly at all."],
+      kind: "multiple"
+    }
+  ],
+  kern: [
+    ["Wifi is radio en wordt zwakker met afstand en door muren, vloeren, metaal en water.", "Wifi is radio and gets weaker with distance and through walls, floors, metal and water."],
+    ["Zet de router midden in huis en hoog, niet in een kast of achter metaal.", "Put the router in the middle of the house and high up, not in a cupboard or behind metal."],
+    ["Een tweede wifipunt werkt het best met een kabel; mesh verdeelt punten die samen één netwerk vormen.", "A second wifi point works best with a cable; mesh spreads points that together form one network."]
+  ]
+});

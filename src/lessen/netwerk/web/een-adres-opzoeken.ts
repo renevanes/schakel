@@ -1,0 +1,86 @@
+import { les } from '../../les';
+
+export default les({
+  slug: "net-een-adres-opzoeken",
+  titel: ["Een adres opzoeken", "Looking up an address"],
+  doel: ["Volg hoe je computer bij een naam als schakel.nl het nummer van de server vindt, en waarom dat meestal in een fractie van een seconde gaat.", "Follow how your computer finds the server’s number for a name like schakel.nl, and why that usually takes a fraction of a second."],
+  leer: ["Computers praten met nummers, mensen met namen. DNS vertaalt de naam van een website naar het IP-adres van de server. Je computer vraagt het aan een opzoekserver, die het stap voor stap uitzoekt: eerst bij een wortelserver, dan bij de server van .nl, dan bij de server van het domein zelf. Het antwoord wordt een tijdje onthouden, zodat de volgende keer meteen goed gaat.", "Computers talk in numbers, people in names. DNS translates a website’s name into the IP address of the server. Your computer asks a lookup server, which works it out step by step: first at a root server, then at the .nl server, then at the domain’s own server. The answer is remembered for a while, so next time it goes straight away."],
+  kaarten: [
+    {
+      kop: ["Namen voor mensen, nummers voor computers", "Names for people, numbers for computers"],
+      tekst: ["Je typt schakel.nl, maar een pakketje heeft een IP-adres nodig, zoals 185.199.108.153. Iets moet die naam dus omzetten in een nummer. Dat doet DNS, een soort telefoonboek van het internet dat over duizenden servers verspreid is.", "You type schakel.nl, but a packet needs an IP address, such as 185.199.108.153. So something has to turn that name into a number. DNS does that, a sort of phone book of the internet spread over thousands of servers."],
+      bouwer: ["DNS staat voor Domain Name System. Een naam bestaat uit stukjes, van rechts naar links steeds specifieker: .nl is het topdomein, schakel.nl het domein, www.schakel.nl een naam binnen dat domein. Elk stuk heeft zijn eigen beheerder.", "DNS stands for Domain Name System. A name consists of pieces, more specific from right to left: .nl is the top-level domain, schakel.nl the domain, www.schakel.nl a name within that domain. Each piece has its own manager."],
+      maker: ["In de DNS staan verschillende soorten regels (records): A voor een IPv4-adres, AAAA voor een IPv6-adres, CNAME voor een andere naam en MX voor de mailserver. Een opzoekvraag gaat meestal over UDP op poort 53, steeds vaker versleuteld (DNS over HTTPS).", "DNS holds different kinds of entries (records): A for an IPv4 address, AAAA for an IPv6 address, CNAME for another name and MX for the mail server. A lookup usually goes over UDP on port 53, increasingly encrypted (DNS over HTTPS)."]
+    },
+    {
+      kop: ["De opzoekserver doet het werk", "The lookup server does the work"],
+      tekst: ["Je computer zoekt het niet zelf uit. Hij vraagt het aan een opzoekserver, meestal van je provider. Die kent het antwoord vaak al, omdat iemand anders het net vroeg. Zo niet, dan gaat hij het uitzoeken.", "Your computer does not work it out itself. It asks a lookup server, usually your provider’s. That server often already knows the answer, because someone else just asked. If not, it goes and finds out."],
+      bouwer: ["De opzoekserver heet een resolver. Je kunt ook een andere kiezen, zoals 1.1.1.1 van Cloudflare of 9.9.9.9 van Quad9. Wie de resolver beheert, ziet wel welke sites je opzoekt; daarom maakt die keuze uit voor je privacy.", "The lookup server is called a resolver. You can also choose another one, such as Cloudflare’s 1.1.1.1 or Quad9’s 9.9.9.9. Whoever runs the resolver does see which sites you look up; that is why the choice matters for your privacy."],
+      maker: ["Een resolver die alles zelf uitzoekt heet recursief. Hij begint bij een van de dertien namen van wortelservers (a tot en met m), die met anycast op honderden plekken tegelijk staan. Zo vraagt hij stap voor stap door tot het antwoord.", "A resolver that works everything out itself is called recursive. It starts at one of the thirteen root server names (a to m), which with anycast stand in hundreds of places at once. That way it asks on step by step until the answer."]
+    },
+    {
+      kop: ["Stap voor stap van rechts naar links", "Step by step from right to left"],
+      tekst: ["De opzoekserver vraagt eerst een wortelserver: wie weet iets over .nl? Die wijst de servers van .nl aan. Die weten wie schakel.nl beheert. En die server van het domein geeft het nummer zelf.", "The lookup server first asks a root server: who knows about .nl? That one points to the .nl servers. Those know who manages schakel.nl. And that domain server gives the number itself."],
+      bouwer: ["Elke server geeft dus alleen een verwijzing, tot de laatste die het echte antwoord heeft. De servers van .nl worden beheerd door SIDN in Arnhem. Het hele zoeken duurt zelden langer dan een tiende seconde.", "So each server only gives a pointer, until the last one that has the real answer. The .nl servers are run by SIDN in Arnhem. The whole search rarely takes longer than a tenth of a second."],
+      maker: ["De server met het echte antwoord heet gezaghebbend (authoritative). Met DNSSEC tekent elk niveau het niveau eronder, zodat de opzoekserver kan nagaan dat niemand onderweg een vals adres heeft ingevoegd.", "The server with the real answer is called authoritative. With DNSSEC each level signs the level below, so the lookup server can check that nobody slipped in a false address on the way."]
+    },
+    {
+      kop: ["Onthouden voor even", "Remembering for a while"],
+      tekst: ["Bij elk antwoord staat hoe lang je het mag onthouden, bijvoorbeeld een uur. Zolang hoeft niemand het opnieuw te vragen. Je browser, je computer en de opzoekserver onthouden het allemaal, en daarom gaat de tweede keer meteen.", "Every answer says how long you may remember it, for example an hour. For that long nobody needs to ask again. Your browser, your computer and the lookup server all remember it, and that is why the second time is instant."],
+      bouwer: ["Die bewaartijd heet de TTL (time to live). Verhuist een website naar een andere server, dan duurt het dus tot de TTL voorbij is voordat iedereen het nieuwe adres gebruikt. Beheerders zetten de TTL daarom vóór een verhuizing even laag.", "That keeping time is called the TTL (time to live). If a website moves to another server, it therefore takes until the TTL has passed before everyone uses the new address. That is why administrators set the TTL low for a while before a move."],
+      maker: ["Onthouden is ook een risico: wie een vals antwoord in een opzoekserver krijgt, stuurt iedereen naar de verkeerde server zolang de TTL loopt. Dat heet cache poisoning. Willekeurige vraagnummers en poorten, en DNSSEC, maken dat veel moeilijker.", "Remembering is also a risk: whoever gets a false answer into a lookup server sends everyone to the wrong server for as long as the TTL lasts. That is called cache poisoning. Random query numbers and ports, and DNSSEC, make that much harder."]
+    },
+    {
+      kop: ["Een voorbeeld: de eerste keer en de tweede keer", "An example: the first time and the second time"],
+      tekst: ["De eerste keer dat iemand in jouw wijk schakel.nl opzoekt, vraagt de opzoekserver vier servers af. Dat kost misschien 80 milliseconden. Daarna kent hij het antwoord, en krijgt de volgende in een paar milliseconden antwoord.", "The first time someone in your area looks up schakel.nl, the lookup server asks four servers. That takes maybe 80 milliseconds. After that it knows the answer, and the next person gets an answer in a few milliseconds."],
+      bouwer: ["Werkt het internet wel, maar opent geen enkele site met een naam, dan is vaak het opzoeken stuk. Een site met zijn nummer intypen werkt dan nog wel. Zo kun je zelf zien of het aan DNS ligt.", "If the internet works, but no site opens by name, the lookup is often broken. Typing a site’s number then still works. That way you can see for yourself whether DNS is to blame."],
+      maker: ["Met het commando nslookup schakel.nl of dig schakel.nl zie je het antwoord en de TTL zelf. Grote storingen gingen vaak over DNS: in 2021 was Facebook uren onbereikbaar doordat de eigen DNS-servers van het internet verdwenen.", "With the command nslookup schakel.nl or dig schakel.nl you see the answer and the TTL yourself. Big outages were often about DNS: in 2021 Facebook was unreachable for hours because its own DNS servers disappeared from the internet."]
+    }
+  ],
+  proef: {
+    w: "dnsweg",
+    kop: ["Proefje: een naam opzoeken", "Try it: looking up a name"],
+    tekst: ["Zet de stappen in de goede volgorde, van je browser tot het antwoord.", "Put the steps in the right order, from your browser to the answer."],
+    opdracht: ["Zet de stappen in de goede volgorde.", "Put the steps in the right order."]
+  },
+  vragen: [
+    {
+      q: ["Waarom is DNS nodig?", "Why is DNS needed?"],
+      opts: [
+        ["Pakketjes hebben een nummer nodig, mensen onthouden namen", "Packets need a number, people remember names"],
+        ["Zonder DNS zou elke website Engels moeten zijn", "Without DNS every website would have to be English"],
+        ["DNS maakt pagina’s kleiner voor het versturen", "DNS makes pages smaller for sending"],
+        ["DNS houdt virussen buiten je computer", "DNS keeps viruses out of your computer"]
+      ],
+      a: 0,
+      why: ["DNS zet een naam om in een IP-adres.", "DNS turns a name into an IP address."]
+    },
+    {
+      q: ["Waarom gaat het opzoeken de tweede keer veel sneller?", "Why is the lookup much faster the second time?"],
+      opts: [
+        ["Het antwoord wordt een tijdje onthouden", "The answer is remembered for a while"],
+        ["De wortelserver staat dan dichterbij", "The root server is then closer by"],
+        ["De website wordt dan kleiner gemaakt", "The website is then made smaller"],
+        ["Je computer raadt het adres dan", "Your computer then guesses the address"]
+      ],
+      a: 0,
+      why: ["Zolang de bewaartijd loopt, hoeft niemand het opnieuw te vragen.", "While the keeping time lasts, nobody needs to ask again."]
+    },
+    {
+      q: ["Zet de servers in de volgorde waarin de opzoekserver ze vraagt.", "Put the servers in the order in which the lookup server asks them."],
+      opts: [
+        ["De opzoekserver van je provider", "Your provider’s lookup server"],
+        ["Een wortelserver", "A root server"],
+        ["De server van .nl", "The .nl server"],
+        ["De server van schakel.nl", "The schakel.nl server"]
+      ],
+      why: ["Je computer vraagt de opzoekserver, en die gaat van rechts naar links in de naam: eerst de wortel, dan .nl, dan het domein.", "Your computer asks the lookup server, which goes from right to left in the name: first the root, then .nl, then the domain."],
+      kind: "order"
+    }
+  ],
+  kern: [
+    ["DNS vertaalt de naam van een website naar het IP-adres van de server.", "DNS translates a website’s name into the IP address of the server."],
+    ["Een opzoekserver zoekt het stap voor stap uit: wortelserver, de server van .nl, dan de server van het domein.", "A lookup server works it out step by step: root server, the .nl server, then the domain’s own server."],
+    ["Het antwoord wordt een tijdje onthouden, zodat de volgende keer meteen goed gaat.", "The answer is remembered for a while, so the next time is instant."]
+  ]
+});
