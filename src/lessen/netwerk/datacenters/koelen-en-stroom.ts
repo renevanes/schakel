@@ -1,0 +1,86 @@
+import { les } from '../../les';
+
+export default les({
+  slug: "net-koelen-en-stroom",
+  titel: ["Koelen en stroom", "Cooling and power"],
+  doel: ["Ontdek waarom een datacenter zoveel stroom gebruikt, en waar al die warmte heen gaat.", "Discover why a data centre uses so much power, and where all that heat goes."],
+  leer: ["Een groot datacenter gebruikt evenveel stroom als een stad. Bijna al die stroom wordt in de chips warmte. Die warmte moet weg, anders gaan de computers kapot. Koelen kost zelf ook stroom. Slimme datacenters koelen met buitenlucht of water, en geven hun warmte aan huizen in de buurt.", "A big data centre uses as much power as a town. Almost all that power turns into heat in the chips. That heat has to go, or the computers break. Cooling itself costs power too. Smart data centres cool with outside air or water, and give their heat to homes nearby."],
+  kaarten: [
+    {
+      kop: ["Stroom wordt warmte", "Power becomes heat"],
+      tekst: ["Een chip rekent door stroompjes aan en uit te zetten. Al dat schakelen maakt warmte, net als een draad die warm wordt. Wat erin gaat als stroom, komt er uiteindelijk uit als warmte. Een rek vol servers is daarom een grote kachel.", "A chip calculates by switching little currents on and off. All that switching makes heat, just as a wire gets warm. What goes in as electricity eventually comes out as heat. A rack full of servers is therefore a big heater."],
+      bouwer: ["Een rek gebruikt 10 tot 40 kilowatt, een rek met AI-kaarten soms meer dan 100. Dat is net zoveel als tientallen huizen samen.", "A rack uses 10 to 40 kilowatts, a rack with AI cards sometimes more than 100. That is as much as dozens of homes together."],
+      maker: ["Een groot datacenter gebruikt 50 tot honderden megawatt. Alle datacenters samen gebruiken ongeveer anderhalf procent van alle stroom in de wereld, en door AI groeit dat snel.", "A big data centre uses 50 to hundreds of megawatts. All data centres together use about one and a half percent of all the electricity in the world, and because of AI that is growing fast."]
+    },
+    {
+      kop: ["Warme en koude gangen", "Hot and cold aisles"],
+      tekst: ["De rekken staan zo dat ze met hun voorkant naar elkaar kijken. Aan de voorkant blaast koude lucht naar binnen, achterin komt warme lucht eruit. Zo mengen warm en koud niet, en werkt de koeling beter.", "The racks are placed so their fronts face each other. At the front cold air blows in, at the back warm air comes out. That way warm and cold do not mix, and the cooling works better."],
+      bouwer: ["De warme lucht gaat naar grote koelers. Als het buiten koud genoeg is, koelen die met buitenlucht. Alleen op warme dagen is een koelmachine nodig, die werkt als een grote koelkast.", "The warm air goes to big coolers. When it is cold enough outside, they cool with outside air. Only on warm days is a cooling machine needed, which works like a big fridge."],
+      maker: ["AI-kaarten worden zo heet dat lucht niet meer genoeg is. Dan loopt er water door buisjes tot vlak op de chip, of hangen de servers helemaal in een bad met een vloeistof die geen stroom geleidt.", "AI cards get so hot that air is no longer enough. Then water runs through pipes right onto the chip, or the servers hang completely in a bath of a liquid that does not conduct electricity."]
+    },
+    {
+      kop: ["Hoe zuinig", "How efficient"],
+      tekst: ["Je meet hoe zuinig een datacenter is door alle stroom te delen door de stroom voor de computers zelf. Gaat er 15 in en gebruiken de computers 10, dan is dat 1,5: de helft extra voor koelen en de rest. Hoe dichter bij 1, hoe beter.", "You measure how efficient a data centre is by dividing all the power by the power for the computers themselves. If 15 goes in and the computers use 10, that is 1.5: half extra for cooling and the rest. The closer to 1, the better."],
+      bouwer: ["Oude datacenters zaten op 2: evenveel stroom voor koeling als voor rekenen. Nieuwe halen 1,1 tot 1,3, vooral door met buitenlucht te koelen.", "Old data centres were at 2: as much power for cooling as for computing. New ones reach 1.1 to 1.3, mainly by cooling with outside air."],
+      maker: ["Dat getal zegt niets over of het rekenwerk zelf nuttig is. Een zuinig datacenter vol oude servers kan meer stroom per som gebruiken dan een minder zuinig met nieuwe chips.", "That number says nothing about whether the computing itself is useful. An efficient data centre full of old servers can use more power per sum than a less efficient one with new chips."]
+    },
+    {
+      kop: ["Warmte die je kunt gebruiken", "Heat you can use"],
+      tekst: ["Al die warmte hoeft niet weg te waaien. Sommige datacenters sturen hun warme water naar een warmtenet, dat huizen, zwembaden of kassen in de buurt verwarmt. Zo krijgt de stroom een tweede leven.", "All that heat does not have to blow away. Some data centres send their warm water to a heat network, which heats homes, swimming pools or greenhouses nearby. That way the electricity gets a second life."],
+      bouwer: ["Het water uit een datacenter is maar zo’n 30 graden. Een warmtepomp maakt het warm genoeg voor huizen, net zoals een warmtepomp warmte uit buitenlucht haalt.", "The water from a data centre is only about 30 degrees. A heat pump makes it warm enough for homes, just as a heat pump takes heat from outside air."],
+      maker: ["Een datacenter heeft ook veel water nodig als het koelt door water te laten verdampen. In droge zomers botst dat met boeren en drinkwater. Daarom kiezen nieuwe datacenters vaak voor gesloten kringen.", "A data centre also needs a lot of water if it cools by letting water evaporate. In dry summers that clashes with farmers and drinking water. That is why new data centres often choose closed loops."]
+    },
+    {
+      kop: ["Koelen met water", "Cooling with water"],
+      tekst: ["Lucht kan maar weinig warmte meenemen. Water neemt ongeveer vierduizend keer zoveel warmte mee als hetzelfde stuk lucht. Daarom koelen nieuwe datacenters de heetste chips met water: een dun buisje loopt over de chip en voert de warmte af naar buiten.", "Air can only carry a little heat. Water carries about four thousand times as much heat as the same volume of air. That is why new datacentres cool the hottest chips with water: a thin pipe runs over the chip and carries the heat outside."],
+      bouwer: ["Met water koelen is ook stiller en zuiniger: er hoeven minder ventilatoren hard te draaien. En het warme water is warm genoeg om huizen mee te verwarmen.", "Water cooling is also quieter and more economical: fewer fans have to spin hard. And the warm water is warm enough to heat homes with."],
+      maker: ["Bij directe vloeistofkoeling (direct-to-chip) zit een koelplaat op de processor of videokaart. Bij onderdompelen (immersion) hangt de hele server in een vloeistof die geen stroom geleidt.", "With direct liquid cooling (direct-to-chip) a cold plate sits on the processor or graphics card. With immersion the whole server hangs in a liquid that does not conduct electricity."]
+    }
+  ],
+  proef: {
+    w: "dcStroom",
+    kop: ["Reken mee", "Work it out"],
+    tekst: ["Kies bij elke vraag het goede aantal megawatt.", "For each question, choose the right number of megawatts."],
+    opdracht: ["Beantwoord alle drie de vragen goed.", "Answer all three questions correctly."]
+  },
+  vragen: [
+    {
+      q: ["Waar blijft bijna alle stroom die een datacenter gebruikt?", "Where does almost all the power a data centre uses end up?"],
+      opts: [
+        ["Die wordt warmte", "It becomes heat"],
+        ["Die zit in de opgeslagen bestanden", "It is in the stored files"],
+        ["Die gaat terug naar het net", "It goes back to the grid"],
+        ["Die gaat het internet op", "It goes onto the internet"]
+      ],
+      a: 0,
+      why: ["Een rek vol servers is een grote kachel.", "A rack full of servers is a big heater."]
+    },
+    {
+      q: ["Waarom staan de rekken met hun voorkant naar elkaar?", "Why do the racks face each other?"],
+      opts: [
+        ["Zo mengen koude en warme lucht niet", "That way cold and warm air do not mix"],
+        ["Zodat beheerders ze makkelijk zien", "So administrators can see them easily"],
+        ["Voor de kabels", "For the cables"],
+        ["Om ruimte te sparen", "To save space"]
+      ],
+      a: 0,
+      why: ["Koud aan de voorkant, warm achterin.", "Cold at the front, warm at the back."]
+    },
+    {
+      q: ["Wat kan een datacenter met zijn warmte doen?", "What can a data centre do with its heat?"],
+      opts: [
+        ["Huizen en kassen in de buurt verwarmen", "Heat homes and greenhouses nearby"],
+        ["Er stroom van maken voor de servers", "Turn it into power for the servers"],
+        ["Het in accu’s bewaren", "Store it in batteries"],
+        ["Het naar de ruimte sturen", "Send it into space"]
+      ],
+      a: 0,
+      why: ["Via een warmtenet, met een warmtepomp erbij.", "Via a heat network, with a heat pump."]
+    }
+  ],
+  kern: [
+    ["Bijna alle stroom van een datacenter wordt warmte.", "Almost all the power of a data centre becomes heat."],
+    ["Koelen met buitenlucht maakt een datacenter zuiniger.", "Cooling with outside air makes a data centre more efficient."],
+    ["De warmte kan huizen en kassen in de buurt verwarmen.", "The heat can warm homes and greenhouses nearby."]
+  ]
+});

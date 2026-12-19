@@ -1,0 +1,86 @@
+import { les } from '../../les';
+
+export default les({
+  slug: "net-inloggen-zonder-wachtwoord",
+  titel: ["Inloggen zonder wachtwoord", "Signing in without a password"],
+  doel: ["Ontdek hoe een passkey en biometrie werken, en waarom een nepsite er niets aan heeft.", "Discover how a passkey and biometrics work, and why a fake site gets nothing from them."],
+  leer: ["Een passkey gebruikt een sleutelpaar op je eigen toestel; je vingerafdruk of gezicht ontgrendelt die sleutel alleen voor het echte webadres.", "A passkey uses a key pair on your own device; your fingerprint or face unlocks that key only for the real web address."],
+  kaarten: [
+    {
+      kop: ["Waarom wachtwoorden zwak blijven", "Why passwords stay weak"],
+      tekst: ["Zelfs een sterk wachtwoord heeft één groot zwak punt: jij moet het intypen op een website. Kom je per ongeluk op een nepsite terecht die er precies zo uitziet als je bank, dan geef je het wachtwoord toch weg. En als een website wordt gehackt, kan de hele lijst wachtwoorden uitlekken.", "Even a strong password has one big weak spot: you have to type it into a website. If you land on a fake site that looks just like your bank, you hand the password over anyway. And if a website is hacked, the whole list of passwords can leak."],
+      bouwer: ["Wachtwoorden zijn gedeelde geheimen: zowel jij als de server kennen het (of de vingerafdruk ervan). Bij phishing stuurt een nepsite jouw ingetypte wachtwoord en zelfs een eenmalige code direct door naar de echte site.", "Passwords are shared secrets: both you and the server know it (or its fingerprint). In phishing, a fake site forwards your typed password and even a one-time code straight to the real site."],
+      maker: ["Daarom zochten beveiligers naar een manier waarop er nooit een geheim over de lijn gaat en waarbij de browser zelf controleert of het webadres echt klopt. Dat werd de passkey (toegangssleutel).", "That is why security engineers looked for a way where no secret ever crosses the wire and the browser itself verifies that the web address is genuine. That became the passkey."]
+    },
+    {
+      kop: ["Een sleutelpaar op je eigen toestel", "A key pair on your own device"],
+      tekst: ["Maak je een passkey aan voor een site, dan maakt je telefoon of computer een sleutelpaar: een open sleutel en een geheime sleutel. De open sleutel gaat naar de website. De geheime sleutel verlaat je toestel nooit. Bij het inloggen stuurt de site een willekeurig getal, jouw toestel tekent het met de geheime sleutel, en de site controleert dat met de open sleutel.", "When you make a passkey for a site, your phone or computer creates a key pair: an open key and a secret key. The open key goes to the website. The secret key never leaves your device. When signing in, the site sends a random number, your device signs it with the secret key, and the site checks it with the open key."],
+      bouwer: ["Omdat de website alleen jouw open sleutel bewaart, heeft een inbreker bij een datalek van die site niets om mee in te loggen. Elke site krijgt bovendien een eigen uniek sleutelpaar.", "Because the website keeps only your open key, an intruder who steals its database gets nothing to sign in with. Every site also gets its own unique key pair."],
+      maker: ["Die open webstandaard voor inlogsleutels werkt op telefoons, laptops en losse beveiligingssleutels. De eenmalige uitdaging van de server is elke keer nieuw, zodat een afgeluisterd antwoord niet opnieuw te gebruiken is.", "That open web standard for sign-in keys works on phones, laptops and standalone security keys. The server’s one-time challenge is fresh every time, so an overheard reply cannot be reused."]
+    },
+    {
+      kop: ["Wat je gezicht of vinger echt doet", "What your face or finger really does"],
+      tekst: ["Vaak tik je bij het inloggen met je vinger op de sensor of kijk je in de camera. Dat heet biometrie: herkennen aan iets van je eigen lichaam. Veel mensen denken dat hun vingerafdruk naar de website gaat, maar dat gebeurt niet. Je vinger of gezicht ontgrendelt alleen de geheime sleutel binnenin je eigen telefoon.", "Often when signing in you touch the sensor with your finger or look at the camera. That is called biometrics: recognising you by part of your own body. Many people think their fingerprint is sent to the website, yet that does not happen. Your finger or face only unlocks the secret key inside your own phone."],
+      bouwer: ["Een apart beveiligd stukje chip in je telefoon bewaart de kenmerken van je vinger of gezicht én de geheime sleutel. De website krijgt alleen een getekend bewijs dat de sleutel op het echte toestel is gebruikt.", "A separate secured piece of chip in your phone keeps the features of your finger or face and the secret key. The website receives only a signed proof that the key on the real device was used."],
+      maker: ["Die aparte beveiligingschip houdt sleutels afgeschermd van de rest van het geheugen. Zelfs als een kwaadaardige app toegang krijgt tot gewone bestanden op het toestel, kan hij de geheime sleutel niet uit die beveiligde chip lezen.", "That separate security chip keeps keys isolated from the rest of memory. Even if a malicious app gains access to ordinary files on the device, it cannot read the secret key out of that secured chip."]
+    },
+    {
+      kop: ["Waarom nepsites vastlopen", "Why fake sites hit a wall"],
+      tekst: ["Elke passkey hoort vast bij één echt webadres, zoals mijnbank.nl. Kom je op een slimme nepsite zoals mijnbank-veilig.nl, dan herkent je browser dat het adres anders is en weigert hij de sleutel te gebruiken. Zelfs als jij de truc niet doorhad, houdt je toestel je tegen.", "Every passkey is tied tightly to one real web address, such as mybank.example. If you land on a clever fake site like mybank-safe.example, your browser sees the address differs and refuses to use the key. Even when you did not spot the trick, your device stops you."],
+      bouwer: ["De browser vergelijkt het echte domein (de herkomst) voordat hij de handtekening maakt. Alleen bij een exacte overeenkomst stuurt hij het bewijs. Raak je je telefoon kwijt, dan heb je een reservekopie in je kluis of een tweede toestel nodig.", "The browser checks the real domain (the origin) before creating the signature. Only on an exact match does it send the proof. If you lose your phone, you need a backup in your vault or a second device."],
+      maker: ["Omdat domeinbinding cryptografisch in het getekende bericht staat, werkt een tussenpersoon (phishing-proxy) niet. Wel blijft goede beveiliging van het herstelproces belangrijk, zodat een aanvaller je account niet via een vergeten-wachtwoordroute kan overnemen.", "Because domain binding is cryptographically baked into the signed message, a middleman phishing proxy fails. Securing the recovery route still matters, so an attacker cannot take over your account via a forgotten-password path."]
+    },
+    {
+      kop: ["Een voorbeeld: inloggen bij je bank", "An example: logging in to your bank"],
+      tekst: ["Je opent de site van je bank en tikt op Inloggen met passkey. De site stuurt een willekeurig getal. Je telefoon vraagt je vinger, maakt daarmee de geheime sleutel vrij en tekent het getal. De bank kijkt de handtekening na met de open sleutel die hij al had. Je hebt niets getypt, en er is niets dat iemand kan afkijken.", "You open your bank’s site and tap Log in with passkey. The site sends a random number. Your phone asks for your finger, uses it to unlock the secret key and signs the number. The bank checks the signature with the public key it already had. You typed nothing, and there is nothing anyone can copy."],
+      bouwer: ["Elke keer stuurt de site een ander getal. Een handtekening die iemand onderschept, is dus de volgende keer niets waard.", "Each time the site sends a different number. So a signature that someone intercepts is worthless the next time."],
+      maker: ["Dat willekeurige getal heet een uitdaging (challenge). Omdat de site alleen open sleutels bewaart, valt er bij een inbraak op de site niets te stelen waarmee je kunt inloggen.", "That random number is called a challenge. Because the site only keeps public keys, a break-in at the site leaves nothing to steal that could be used to log in."]
+    }
+  ],
+  proef: {
+    w: "passkey",
+    kop: ["Proefje: houdt een passkey dit tegen?", "Try it: does a passkey stop this?"],
+    tekst: ["Kies bij elke situatie of een passkey je beschermt of dat je nog steeds zelf moet opletten.", "For each situation choose whether a passkey protects you or you still have to watch out yourself."],
+    opdracht: ["Beoordeel alle vijf situaties goed.", "Judge all five situations correctly."]
+  },
+  vragen: [
+    {
+      q: ["Waar gaat je vingerafdruk heen als je met een passkey inlogt op een website?", "Where does your fingerprint go when you sign in to a website with a passkey?"],
+      opts: [
+        ["Nergens heen: hij ontgrendelt alleen de sleutel op je eigen toestel", "Nowhere: it only unlocks the key on your own device"],
+        ["Versleuteld naar de website, die hem vergelijkt met haar lijst", "Encrypted to the website, which compares it with its list"],
+        ["Naar de maker van de browser om je account te controleren", "To the browser maker in order to check your account"],
+        ["Naar alle websites waar je ooit een account hebt aangemaakt", "To every website where you have ever created an account"]
+      ],
+      a: 0,
+      why: ["Biometrie blijft lokaal op je apparaat en geeft alleen toestemming om de geheime sleutel te gebruiken.", "Biometrics stay locally on your device and only grant permission to use the secret key."]
+    },
+    {
+      q: ["Waarom werkt een passkey niet op een nepsite die sprekend lijkt op je bank?", "Why does a passkey fail on a fake site that looks just like your bank?"],
+      opts: [
+        ["De browser ziet dat het webadres anders is en gebruikt de sleutel niet", "The browser sees the web address differs and will not use the key"],
+        ["Een nepsite kan nooit een slotje in de adresbalk laten zien", "A fake site can never display a padlock in the address bar"],
+        ["Een passkey werkt alleen als je op je eigen thuiswifi zit", "A passkey works only when you are on your own home wifi"],
+        ["De bank blokkeert automatisch elke nieuwe website op internet", "The bank automatically blocks every new website on the internet"]
+      ],
+      a: 0,
+      why: ["Elke passkey is gebonden aan het echte webadres; een ander domein krijgt geen geldige handtekening.", "Every passkey is bound to the real web address; another domain gets no valid signature."]
+    },
+    {
+      q: ["Wat maakt een datalek bij een website minder gevaarlijk als je een passkey gebruikt?", "What makes a data breach at a website less dangerous when you use a passkey?"],
+      opts: [
+        ["Op de server staat alleen je open sleutel, niet je geheime sleutel", "The server holds only your open key, not your secret key"],
+        ["Een passkey verandert je naam op de server elke vijf minuten", "A passkey changes your name on the server every five minutes"],
+        ["De website bewaart helemaal geen gegevens meer over jouw account", "The website stores no data about your account at all any more"],
+        ["Een gestolen passkey wist zichzelf op de computer van de inbreker", "A stolen passkey erases itself on the intruder’s computer"]
+      ],
+      a: 0,
+      why: ["Met alleen de open sleutel kan niemand zich als jou voordoen; daarvoor is de geheime sleutel op jouw toestel nodig.", "With only the open key nobody can pretend to be you; that requires the secret key on your device."]
+    }
+  ],
+  kern: [
+    ["Een passkey bewaart een geheime sleutel op je eigen toestel en geeft alleen je open sleutel aan de website.", "A passkey keeps a secret key on your own device and gives only your open key to the website."],
+    ["Je vingerafdruk of gezicht blijft op je toestel en ontgrendelt alleen die lokale geheime sleutel.", "Your fingerprint or face stays on your device and unlocks only that local secret key."],
+    ["Omdat de browser het echte webadres controleert, werkt een passkey niet op een nepsite.", "Because the browser checks the real web address, a passkey does not work on a fake site."]
+  ]
+});

@@ -1,0 +1,86 @@
+import { les } from '../../les';
+
+export default les({
+  slug: "net-account-terug",
+  titel: ["Je account kwijt en weer terug", "Losing your account and getting it back"],
+  doel: ["Ontdek hoe iemand je account kan overnemen, hoe je het terugkrijgt en hoe je het daarna beter beschermt.", "Discover how someone can take over your account, how you get it back and how you protect it better afterwards."],
+  leer: ["Een account raak je kwijt als iemand je wachtwoord heeft, je telefoonnummer overneemt of een code van je loskrijgt. Je krijgt het terug via de herstelroute van de dienst: een tweede e-mailadres, je telefoonnummer of herstelcodes die je vooraf op papier hebt bewaard. Daarna kies je een nieuw wachtwoord, log je alle andere apparaten uit, kijk je na wat de inbreker veranderde en waarschuw je je contacten.", "You lose an account when someone has your password, takes over your phone number or gets a code out of you. You get it back through the service’s recovery route: a second email address, your phone number or recovery codes you kept on paper beforehand. Then you choose a new password, log out all other devices, check what the intruder changed and warn your contacts."],
+  kaarten: [
+    {
+      kop: ["Hoe een account wordt overgenomen", "How an account is taken over"],
+      tekst: ["Iemand komt in je account met een wachtwoord uit een lek, via een nepsite waar je inlogde, of met een code die je zelf doorstuurde. Vaak merk je het pas als vrienden rare berichten van jou krijgen, of als je ineens niet meer kunt inloggen.", "Someone gets into your account with a password from a leak, through a fake site where you logged in, or with a code you forwarded yourself. Often you only notice when friends get strange messages from you, or when you suddenly cannot log in."],
+      bouwer: ["Na een overname verandert een inbreker meestal snel het wachtwoord en het herstel-e-mailadres, zodat jij er niet meer in kunt. Dan gebruikt hij je account om je contacten op te lichten, bijvoorbeeld met een betaalverzoek, omdat zij jou vertrouwen.", "After a takeover an intruder usually quickly changes the password and the recovery email address, so you can no longer get in. Then they use your account to cheat your contacts, for example with a payment request, because they trust you."],
+      maker: ["Bij WhatsApp gaat het vaak via de registratiecode: de oplichter zet jouw nummer op zijn telefoon en vraagt je de zes cijfers door te sturen die je dan per sms krijgt, met een smoes als “per ongeluk naar jou gestuurd”. Een eigen pincode die WhatsApp bij registratie vraagt, houdt dat tegen.", "With WhatsApp it often goes through the registration code: the crook puts your number on their phone and asks you to forward the six digits you then get by text, with an excuse like “sent to you by mistake”. A personal PIN that WhatsApp asks for at registration stops that."]
+    },
+    {
+      kop: ["Je telefoonnummer als sleutel", "Your phone number as a key"],
+      tekst: ["Veel diensten sturen een code per sms als je je wachtwoord kwijt bent. Wie jouw telefoonnummer in handen krijgt, krijgt dus ook die codes. Dat kan door de klantenservice van je provider wijs te maken dat hij jou is, en een nieuwe simkaart te vragen: een simkaartwissel.", "Many services send a code by text when you have lost your password. Whoever gets hold of your phone number therefore also gets those codes. That can be done by fooling your provider’s customer service into believing they are you, and asking for a new SIM card: a SIM swap."],
+      bouwer: ["Dat heet een simkaartwissel (SIM swap). De aanvaller belt met jouw naam, adres en geboortedatum, vaak uit een lek. Ineens heeft jouw telefoon geen bereik meer, en krijgt hij al je sms’jes. Providers vragen daarom steeds vaker extra controle voordat ze een nieuwe simkaart activeren.", "That is called a SIM swap. The attacker calls with your name, address and date of birth, often from a leak. Suddenly your phone has no signal, and they get all your texts. That is why providers increasingly ask for extra checks before activating a new SIM card."],
+      maker: ["Sms is daarom de zwakste herstelroute: het hangt af van de klantenservice van een provider, niet van iets wat alleen jij hebt. Een app die codes maakt of een sleutel op je eigen apparaat is sterker. Sommige diensten laten je sms als herstelroute helemaal uitzetten.", "Text messages are therefore the weakest recovery route: they depend on a provider’s customer service, not on something only you have. An app that makes codes or a key on your own device is stronger. Some services let you switch off text messages as a recovery route entirely."]
+    },
+    {
+      kop: ["Herstelcodes", "Recovery codes"],
+      tekst: ["Als je een account extra beveiligt, krijg je vaak een lijstje herstelcodes. Elke code werkt één keer, ook als je telefoon weg is. Print ze of schrijf ze op, en bewaar ze thuis op een vaste plek, niet in hetzelfde account.", "When you add extra security to an account, you often get a list of recovery codes. Each code works once, even if your phone is gone. Print them or write them down, and keep them at home in a fixed place, not in the same account."],
+      bouwer: ["Herstelcodes zijn de nooduitgang. Zonder codes en zonder een tweede apparaat dat nog ingelogd is, kan een dienst als Google of Apple je dagen laten wachten, of je helemaal niet meer binnenlaten. Dat is expres: anders kan een inbreker zich net zo makkelijk als jou voordoen.", "Recovery codes are the emergency exit. Without codes and without a second device that is still logged in, a service like Google or Apple can make you wait for days, or not let you in at all. That is deliberate: otherwise an intruder could pretend to be you just as easily."],
+      maker: ["Apple heeft een herstelcontact: iemand die je vertrouwt kan je een code geven zonder zelf in je account te kunnen. Je kunt ook een eigen herstelcode van 28 tekens maken; dan kan zelfs Apple je zonder die code niet meer helpen. Hoe strenger het herstel, hoe beter je zelf je codes moet bewaren.", "Apple has a recovery contact: someone you trust can give you a code without being able to get into your account themselves. You can also make your own recovery code of 28 characters; then even Apple cannot help you without that code. The stricter the recovery, the better you must keep your codes yourself."]
+    },
+    {
+      kop: ["Terug in je account", "Back into your account"],
+      tekst: ["Ben je je account kwijt, gebruik dan Wachtwoord vergeten op de echte site of in de echte app, niet een link uit een bericht. Lukt dat niet, dan heeft elke grote dienst een herstelformulier. Daar vraagt hij dingen die alleen jij kunt weten.", "If you have lost your account, use Forgot password on the real site or in the real app, not a link from a message. If that does not work, every big service has a recovery form. There it asks things only you can know."],
+      bouwer: ["Het herstelformulier vraagt bijvoorbeeld een oud wachtwoord, wanneer je het account maakte, of met wie je vaak mailt. Vul het in vanaf een apparaat en een plek waar je vaak inlogt: dat herkent de dienst, en dan is de kans groter dat hij je gelooft.", "The recovery form asks, for example, for an old password, when you created the account, or who you often email. Fill it in from a device and a place where you often log in: the service recognises that, and then it is more likely to believe you."],
+      maker: ["Achter de schermen weegt de dienst signalen: een bekend apparaat, een bekend netwerk, de tijd sinds de laatste wijziging. Na een herstel wachten sommige diensten een paar dagen voordat ze grote veranderingen toestaan. Zo kan de echte eigenaar nog ingrijpen als een inbreker het herstel deed.", "Behind the scenes the service weighs signals: a known device, a known network, the time since the last change. After a recovery some services wait a few days before allowing big changes. That way the real owner can still step in if an intruder did the recovery."]
+    },
+    {
+      kop: ["Daarna: alles dichtzetten", "Afterwards: closing everything"],
+      tekst: ["Ben je er weer in, kies dan een nieuw wachtwoord en log alle andere apparaten uit. Kijk of het herstel-e-mailadres en het telefoonnummer nog van jou zijn. Zet extra beveiliging aan en waarschuw je contacten dat er misschien nepberichten van jou kwamen.", "Once you are back in, choose a new password and log out all other devices. Check whether the recovery email address and phone number are still yours. Switch on extra security and warn your contacts that fake messages may have come from you."],
+      bouwer: ["Kijk ook naar regels in je mail die berichten stilletjes doorsturen, en naar apps die toegang hebben tot je account. Een inbreker laat die soms achter om later terug te komen. Is er geld verdwenen of zijn mensen opgelicht, doe dan ook aangifte bij de politie.", "Also look at rules in your mail that quietly forward messages, and at apps that have access to your account. An intruder sometimes leaves those behind to come back later. If money has gone or people were cheated, also report it to the police."],
+      maker: ["Uitloggen op alle apparaten maakt open sessies ongeldig, ook die van de inbreker. Doorstuurregels en gekoppelde apps zijn bekende achterdeuren, omdat ze blijven werken als het wachtwoord verandert. Gebruikte je het oude wachtwoord nog ergens anders, verander het daar ook.", "Logging out on all devices makes open sessions invalid, including the intruder’s. Forwarding rules and linked apps are well-known back doors, because they keep working when the password changes. If you used the old password anywhere else, change it there too."]
+    }
+  ],
+  proef: {
+    w: "herstel",
+    kop: ["Proefje: je account terug", "Try it: your account back"],
+    tekst: ["Iemand heeft je account overgenomen. Zet de stappen om het terug te krijgen in de goede volgorde.", "Someone has taken over your account. Put the steps to get it back in the right order."],
+    opdracht: ["Zet de stappen in de goede volgorde.", "Put the steps in the right order."]
+  },
+  vragen: [
+    {
+      q: ["Waarom is een code per sms de zwakste herstelroute?", "Why is a code by text message the weakest recovery route?"],
+      opts: [
+        ["Wie jouw nummer overneemt, krijgt ook de codes", "Whoever takes over your number also gets the codes"],
+        ["Sms’jes komen vaak pas na een uur aan", "Text messages often arrive only after an hour"],
+        ["Een sms kan maar vier cijfers bevatten", "A text message can only hold four digits"],
+        ["Sms werkt niet als je in het buitenland bent", "Text messages do not work when you are abroad"]
+      ],
+      a: 0,
+      why: ["Het nummer hangt af van de klantenservice van de provider.", "The number depends on the provider’s customer service."]
+    },
+    {
+      q: ["Een vriend vraagt per bericht om de zes cijfers die je net per sms kreeg. Wat doe je?", "A friend asks by message for the six digits you just got by text. What do you do?"],
+      opts: [
+        ["Niet doorsturen: daarmee neemt iemand je account over", "Do not forward them: it hands over your account"],
+        ["Doorsturen, want het is een vriend die het vraagt", "Forward them, because it is a friend asking"],
+        ["Doorsturen als hij er zijn naam bij zet", "Forward them if they add their name"],
+        ["Alleen de eerste drie cijfers doorsturen", "Forward only the first three digits"]
+      ],
+      a: 0,
+      why: ["Met die code zet iemand jouw nummer op zijn telefoon.", "With that code someone puts your number on their phone."]
+    },
+    {
+      q: ["Zet de stappen na een overname in de goede volgorde.", "Put the steps after a takeover in the right order."],
+      opts: [
+        ["Ga zelf naar de echte site of app", "Go to the real site or app yourself"],
+        ["Kies een nieuw wachtwoord", "Choose a new password"],
+        ["Log alle andere apparaten uit", "Log out all other devices"],
+        ["Waarschuw je contacten", "Warn your contacts"]
+      ],
+      why: ["Eerst erin, dan de inbreker eruit, dan anderen waarschuwen.", "First get in, then get the intruder out, then warn others."],
+      kind: "order"
+    }
+  ],
+  kern: [
+    ["Een account wordt overgenomen met een gelekt wachtwoord, een nepsite, een doorgestuurde code of je telefoonnummer.", "An account is taken over with a leaked password, a fake site, a forwarded code or your phone number."],
+    ["Herstelcodes op papier zijn de nooduitgang als je telefoon of wachtwoord weg is.", "Recovery codes on paper are the emergency exit when your phone or password is gone."],
+    ["Na het herstel: nieuw wachtwoord, alle apparaten uitloggen, herstelgegevens en doorstuurregels nakijken.", "After recovery: new password, log out all devices, check recovery details and forwarding rules."]
+  ]
+});

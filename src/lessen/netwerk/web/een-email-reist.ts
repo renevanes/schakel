@@ -1,0 +1,86 @@
+import { les } from '../../les';
+
+export default les({
+  slug: "net-een-email-reist",
+  titel: ["Een e-mail van verzender tot inbox", "An email from sender to inbox"],
+  doel: ["Volg een e-mail van jouw mailprogramma tot de telefoon van de ontvanger, en ontdek hoe servers nepafzenders proberen te herkennen.", "Follow an email from your mail program to the recipient’s phone, and discover how servers try to recognise fake senders."],
+  leer: ["Een e-mail gaat niet rechtstreeks naar de ontvanger. Je mailprogramma geeft hem aan de verzendserver van jouw provider. Die zoekt op welke server post krijgt voor het domein achter de @, en geeft hem daar af. Daar wacht hij in een postbus tot de telefoon van de ontvanger hem ophaalt. Onderweg kijkt de ontvangende server of de afzender echt mag sturen namens dat domein, want het afzenderadres zelf is makkelijk na te maken. Servers geven elkaar de mail af met een vaste afspraak: SMTP.", "An email does not go straight to the recipient. Your email program hands it to your provider’s sending server. That server looks up which server receives post for the domain after the @, and delivers it there. There it waits in a mailbox until the recipient’s phone fetches it. On the way, the receiving server checks whether the sender may really send for that domain, because the sender address itself is easy to fake. Servers hand each other the email with a fixed agreement: SMTP."],
+  kaarten: [
+    {
+      kop: ["Post via twee postkantoren", "Post via two post offices"],
+      tekst: ["Een e-mail werkt als een brief via twee postkantoren. Jouw provider neemt hem aan, brengt hem naar het postkantoor van de ontvanger, en daar ligt hij in een postbus. De ontvanger haalt hem op wanneer hij wil, ook als jij al lang offline bent.", "An email works like a letter via two post offices. Your provider accepts it, takes it to the recipient’s post office, and there it lies in a mailbox. The recipient fetches it whenever they like, even if you have long been offline."],
+      bouwer: ["Versturen tussen servers gaat met SMTP. Ophalen gaat met IMAP, dat alles op de server laat staan, zodat je telefoon en laptop hetzelfde zien. Webmail zoals Gmail doet beide achter de schermen.", "Sending between servers goes with SMTP. Fetching goes with IMAP, which leaves everything on the server, so your phone and laptop see the same. Webmail such as Gmail does both behind the scenes."],
+      maker: ["SMTP is uit 1982 en nog steeds gewone tekst met opdrachten als HELO, MAIL FROM, RCPT TO en DATA. Servers spreken met STARTTLS af om versleuteld verder te praten, maar elke server onderweg kan de mail lezen. Alleen versleuteling van begin tot eind (PGP, S/MIME) voorkomt dat.", "SMTP is from 1982 and is still plain text with commands such as HELO, MAIL FROM, RCPT TO and DATA. Servers agree with STARTTLS to continue encrypted, but every server on the way can read the email. Only end-to-end encryption (PGP, S/MIME) prevents that."]
+    },
+    {
+      kop: ["Welke server krijgt de post?", "Which server gets the post?"],
+      tekst: ["Stuur je naar noor@voorbeeld.nl, dan moet jouw server weten waar de post van voorbeeld.nl heen moet. Dat zoekt hij op in DNS. Daar staat bij elk domein welke server de mail aanneemt, net zoals bij een website het adres van de webserver.", "If you send to noor@example.nl, your server must know where post for example.nl should go. It looks that up in DNS. There it says for every domain which server accepts mail, just as for a website the address of the web server."],
+      bouwer: ["Die regel heet een MX-record (mail exchanger). Een domein kan meerdere mailservers hebben, met een voorkeursnummer: lukt de eerste niet, dan probeert de verzender de tweede. Een mail blijft dagen in de wachtrij als niemand antwoordt.", "That entry is called an MX record (mail exchanger). A domain can have several mail servers, with a preference number: if the first fails, the sender tries the second. An email stays in the queue for days if nobody answers."],
+      maker: ["Lukt het na een paar dagen nog niet, dan krijg je een bericht terug (bounce) met een code. Codes met een 5 zijn blijvend, zoals 550 (deze postbus bestaat niet); met een 4 zijn tijdelijk, en dan probeert de server het later opnieuw.", "If it still fails after a few days, you get a message back (bounce) with a code. Codes with a 5 are permanent, such as 550 (this mailbox does not exist); with a 4 they are temporary, and then the server tries again later."]
+    },
+    {
+      kop: ["Iedereen kan elke afzender typen", "Anyone can type any sender"],
+      tekst: ["Het afzenderadres van een mail is gewoon tekst die de verzender zelf invult. Een oplichter kan dus bank@jouwbank.nl als afzender zetten. Daarom kijken ontvangende servers op andere manieren of een mail echt van dat domein komt.", "The sender address of an email is just text the sender fills in themselves. So a crook can put bank@yourbank.nl as the sender. That is why receiving servers check in other ways whether an email really comes from that domain."],
+      bouwer: ["Drie controles: SPF (welke servers mogen namens dit domein sturen?), DKIM (een handtekening van het domein in de mail) en DMARC (wat doe je als die controles falen: niets, spam of weigeren?). Alle drie staan in de DNS van het domein.", "Three checks: SPF (which servers may send for this domain?), DKIM (a signature of the domain in the email) and DMARC (what do you do if those checks fail: nothing, spam or refuse?). All three are in the domain’s DNS."],
+      maker: ["DKIM tekent de kopregels en de inhoud met een geheime sleutel; de openbare sleutel staat in DNS. DMARC eist dat het zichtbare afzenderdomein klopt met wat SPF of DKIM controleerde. Gmail en Yahoo eisen sinds 2024 alle drie van wie veel mail stuurt.", "DKIM signs the headers and content with a secret key; the public key is in DNS. DMARC requires that the visible sender domain matches what SPF or DKIM checked. Since 2024 Gmail and Yahoo require all three from anyone who sends a lot of mail."]
+    },
+    {
+      kop: ["Spam eruit zeven", "Filtering out spam"],
+      tekst: ["Meer dan de helft van alle mail is ongewenst. De ontvangende server weegt daarom elke mail: klopt de afzender, staat de verzendserver bekend als spammer, lijkt de tekst op bekende spam? Valt het oordeel slecht uit, dan gaat de mail naar de map Spam.", "More than half of all email is unwanted. The receiving server therefore weighs every email: does the sender check out, is the sending server known as a spammer, does the text look like known spam? If the verdict is bad, the email goes to the Spam folder."],
+      bouwer: ["Een spamfilter geeft punten voor kenmerken en telt die op. Lijsten van bekende spamservers (blocklists) helpen veel. Grote mailbedrijven gebruiken ook wat miljoenen gebruikers als spam markeren: een vorm van leren van voorbeelden.", "A spam filter gives points for features and adds them up. Lists of known spam servers (blocklists) help a lot. Big mail companies also use what millions of users mark as spam: a form of learning from examples."],
+      maker: ["Rspamd en SpamAssassin zijn bekende open filters. Een bedrijf dat legaal veel mail stuurt, bouwt reputatie op met een vast adres, nette DMARC en een makkelijke uitschrijfknop (de kopregel List-Unsubscribe).", "Rspamd and SpamAssassin are well-known open filters. A company that legally sends a lot of mail builds up reputation with a fixed address, proper DMARC and an easy unsubscribe button (the List-Unsubscribe header)."]
+    },
+    {
+      kop: ["Een voorbeeld: een mail aan je oma", "An example: an email to your grandma"],
+      tekst: ["Je stuurt je oma een foto vanaf je telefoon. Je provider geeft de mail af bij de server van haar provider. Die ziet dat de handtekening klopt en legt hem in haar postbus. Zodra haar tablet wifi heeft, haalt hij de mail op en hoort ze een plingetje.", "You send your grandma a photo from your phone. Your provider delivers the email to her provider’s server. That server sees that the signature checks out and puts it in her mailbox. As soon as her tablet has wifi, it fetches the email and she hears a ping."],
+      bouwer: ["Staat de foto als bijlage in de mail, dan wordt hij omgezet in gewone tekens (base64) en daardoor een derde groter. Veel servers weigeren mails boven de 25 tot 50 megabyte; grote bestanden gaan daarom beter als link.", "If the photo is an attachment, it is converted into plain characters (base64) and so becomes a third bigger. Many servers refuse emails above 25 to 50 megabytes; large files are therefore better sent as a link."],
+      maker: ["In de volledige kopregels van een mail (bij Gmail: Origineel weergeven) zie je elke server onderweg in een Received-regel, met tijd, en de uitslag van SPF, DKIM en DMARC. Zo zoek je uit waar een mail vertraagde of waarom hij in Spam belandde.", "In an email’s full headers (in Gmail: Show original) you see every server on the way in a Received line, with time, and the results of SPF, DKIM and DMARC. That way you find out where an email was delayed or why it ended up in Spam."]
+    }
+  ],
+  proef: {
+    w: "mailweg",
+    kop: ["Proefje: de weg van een e-mail", "Try it: the route of an email"],
+    tekst: ["Zet de stappen van een e-mail in de goede volgorde.", "Put the steps of an email in the right order."],
+    opdracht: ["Zet de stappen in de goede volgorde.", "Put the steps in the right order."]
+  },
+  vragen: [
+    {
+      q: ["Waar wacht een e-mail als de ontvanger offline is?", "Where does an email wait if the recipient is offline?"],
+      opts: [
+        ["In een postbus op de server van de ontvanger", "In a mailbox on the recipient’s server"],
+        ["Op de telefoon van de verzender", "On the sender’s phone"],
+        ["In een zeekabel onderweg", "In a sea cable on the way"],
+        ["Nergens: de mail gaat dan verloren", "Nowhere: the email is then lost"]
+      ],
+      a: 0,
+      why: ["De ontvanger haalt hem op wanneer hij wil.", "The recipient fetches it whenever they like."]
+    },
+    {
+      q: ["Waarom kijkt een ontvangende server of de afzender echt mag sturen?", "Why does a receiving server check whether the sender may really send?"],
+      opts: [
+        ["Het afzenderadres kan iedereen zelf invullen", "Anyone can fill in the sender address themselves"],
+        ["Anders komt dezelfde e-mail twee keer in de postbus aan", "Otherwise the same email lands in the mailbox twice"],
+        ["E-mails zonder controle worden te groot om te bezorgen", "Emails without a check become too big to deliver"],
+        ["De verzender betaalt per controle", "The sender pays per check"]
+      ],
+      a: 0,
+      why: ["Zonder controle kan een oplichter elke afzender gebruiken.", "Without a check a crook can use any sender."]
+    },
+    {
+      q: ["Zet de weg van een e-mail in de goede volgorde.", "Put the route of an email in the right order."],
+      opts: [
+        ["Verzendserver van jouw provider", "Your provider’s sending server"],
+        ["Server van de ontvanger", "The recipient’s server"],
+        ["Postbus van de ontvanger", "The recipient’s mailbox"],
+        ["Telefoon van de ontvanger", "The recipient’s phone"]
+      ],
+      why: ["Eerst jouw postkantoor, dan dat van de ontvanger, dan ophalen.", "First your post office, then the recipient’s, then fetching."],
+      kind: "order"
+    }
+  ],
+  kern: [
+    ["Een e-mail gaat van de verzendserver van je provider naar de server die post krijgt voor het domein achter de @.", "An email goes from your provider’s sending server to the server that receives mail for the domain after the @."],
+    ["Daar wacht hij in een postbus tot de ontvanger hem ophaalt.", "There it waits in a mailbox until the recipient fetches it."],
+    ["Het afzenderadres is makkelijk na te maken; de ontvangende server kijkt of de afzender echt mag sturen.", "The sender address is easy to fake; the receiving server checks whether the sender may really send."]
+  ]
+});

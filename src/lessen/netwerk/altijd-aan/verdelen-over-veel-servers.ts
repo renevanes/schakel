@@ -1,0 +1,86 @@
+import { les } from '../../les';
+
+export default les({
+  slug: "net-verdelen-over-veel-servers",
+  titel: ["Verdelen over veel servers", "Spreading over many servers"],
+  doel: ["Ontdek hoe een website miljoenen mensen tegelijk aankan, door het werk over veel gewone servers te verdelen.", "Discover how a website can handle millions of people at once, by spreading the work over many ordinary servers."],
+  leer: ["Een grote website krijgt miljoenen vragen per minuut, veel te veel voor één server. Een verdeler aan de voorkant stuurt elke vraag naar een server die tijd heeft. Wordt het drukker, dan zet je er servers bij. Zo groeit een dienst met meer gewone computers in plaats van met één reus.", "A big website gets millions of questions per minute, far too many for one server. A distributor at the front sends every question to a server that has time. If it gets busier, you add servers. That way a service grows with more ordinary computers instead of one giant."],
+  kaarten: [
+    {
+      kop: ["De verdeler", "The distributor"],
+      tekst: ["Aan de voorkant staat een verdeler. Elke vraag die binnenkomt, stuurt hij naar een van de servers erachter. Zo krijgt elke server een deel van het werk.", "At the front stands a distributor. Every question that comes in, it sends to one of the servers behind it. That way every server gets part of the work."],
+      bouwer: ["Zo’n verdeler heet een load balancer. Hij kan om de beurt verdelen, of steeds de server kiezen die het minst te doen heeft.", "Such a distributor is called a load balancer. It can share out in turn, or always pick the server with the least to do."],
+      maker: ["Er wordt op meer plekken verdeeld: al bij het opzoeken van het adres kun je mensen in Europa naar een ander datacenter sturen dan mensen in Amerika.", "Sharing happens in more places: already when looking up the address you can send people in Europe to a different data centre than people in America."]
+    },
+    {
+      kop: ["Breed in plaats van groot", "Wide instead of big"],
+      tekst: ["Een snellere server kopen helpt maar tot een grens: er bestaat geen server die duizend keer zo snel is. Tien gewone servers naast elkaar wel, en die kun je bijzetten wanneer het druk wordt.", "Buying a faster server only helps up to a limit: there is no server that is a thousand times as fast. But you can put ten ordinary servers side by side, and add more when it gets busy."],
+      bouwer: ["Groter maken heet opschalen; meer naast elkaar zetten heet uitschalen. Datacenters zijn gebouwd om uit te schalen.", "Making bigger is called scaling up; putting more side by side is called scaling out. Data centres are built to scale out."],
+      maker: ["Uitschalen werkt het best als elke server elke vraag kan beantwoorden, zonder iets te onthouden over de vorige vraag van dezelfde persoon. Die gegevens staan dan in een gedeelde database.", "Scaling out works best if every server can answer every question, without remembering anything about the same person’s previous question. That data then lives in a shared database."]
+    },
+    {
+      kop: ["Groeien en krimpen", "Growing and shrinking"],
+      tekst: ["’s Nachts zijn er minder vragen dan ’s avonds. Een slim systeem zet in drukke uren servers bij en zet ze ’s nachts weer uit. Dat scheelt stroom en geld.", "At night there are fewer questions than in the evening. A smart system adds servers in busy hours and switches them off again at night. That saves power and money."],
+      bouwer: ["In de cloud gaat dat vanzelf: je stelt in dat er een server bij komt als de andere het te druk hebben.", "In the cloud that happens by itself: you set it up so a server is added when the others are too busy."],
+      maker: ["Een nieuwe server opstarten duurt een paar seconden tot minuten. Daarom kijken systemen vooruit, bijvoorbeeld naar de drukte van dezelfde dag vorige week.", "Starting a new server takes a few seconds to minutes. That is why systems look ahead, for example at how busy the same day was last week."]
+    },
+    {
+      kop: ["Ook de gegevens verdelen", "Sharing out the data too"],
+      tekst: ["Ook een database kan te groot worden voor één server. Dan verdeel je de gegevens: namen van A tot M op de ene server, van N tot Z op de andere. Elke vraag gaat naar de server die het antwoord heeft.", "A database can also get too big for one server. Then you share out the data: names from A to M on one server, from N to Z on the other. Every question goes to the server that has the answer."],
+      bouwer: ["Elk stuk wordt daarnaast twee of drie keer bewaard, op verschillende servers, voor als er een uitvalt.", "Each piece is also kept two or three times, on different servers, in case one fails."],
+      maker: ["Dit heet sharding. Lastig wordt het als één vraag gegevens uit meerdere stukken nodig heeft: dan moeten servers samenwerken.", "This is called sharding. It gets tricky when one question needs data from several pieces: then servers have to work together."]
+    },
+    {
+      kop: ["Reken het na: hoeveel servers bij de finale?", "Work it out: how many servers at the final?"],
+      tekst: ["Een server kan 1000 vragen per seconde aan. Normaal komen er 4000 per seconde: 4 servers is genoeg, neem er 5 voor de zekerheid. Bij een grote finale komen er 50 000 per seconde. Dan zet het systeem er automatisch bij, tot 50 of 60 servers. Na de wedstrijd gaan ze weer uit.", "One server can handle 1,000 requests per second. Normally 4,000 per second come in: 4 servers is enough, take 5 to be safe. At a big final 50,000 per second come in. Then the system automatically adds more, up to 50 or 60 servers. After the match they switch off again."],
+      bouwer: ["Bijzetten duurt een paar minuten. Komt de drukte heel plotseling, dan zet je er vooraf alvast een paar extra klaar.", "Adding servers takes a few minutes. If the rush comes very suddenly, you get a few extra ready in advance."],
+      maker: ["De verdeler kiest bijvoorbeeld om de beurt (round robin) of de server met de minste open verbindingen (least connections). Een server die op het hartslagje niet antwoordt, slaat hij over.", "The balancer chooses, for example, in turn (round robin) or the server with the fewest open connections (least connections). A server that does not answer the heartbeat is skipped."]
+    }
+  ],
+  proef: {
+    w: "verdelen",
+    kop: ["Reken mee", "Work it out"],
+    tekst: ["Elke server kan 300 vragen per seconde aan. Kies bij elke vraag hoeveel servers je nodig hebt.", "Each server can handle 300 questions per second. For each question, choose how many servers you need."],
+    opdracht: ["Beantwoord alle drie de vragen goed.", "Answer all three questions correctly."]
+  },
+  vragen: [
+    {
+      q: ["Wat doet de verdeler aan de voorkant?", "What does the distributor at the front do?"],
+      opts: [
+        ["Hij stuurt elke vraag naar een server die tijd heeft", "It sends every question to a server that has time"],
+        ["Hij beantwoordt alle vragen zelf, de servers wachten", "It answers every question itself; the servers wait"],
+        ["Hij koelt de servers als het druk wordt", "It cools the servers when it gets busy"],
+        ["Hij bewaart de reservekopieën van alle servers", "It keeps the backups of all the servers"]
+      ],
+      a: 0,
+      why: ["Zo krijgt elke server een deel van het werk.", "That way every server gets part of the work."]
+    },
+    {
+      q: ["Waarom zet een datacenter liever tien gewone servers neer dan één reuzenserver?", "Why does a data centre prefer ten ordinary servers to one giant server?"],
+      opts: [
+        ["Je kunt er makkelijk bij zetten, en de rest vangt een uitval op", "You can easily add more, and the rest covers a failure"],
+        ["Gewone servers rekenen sneller dan één grote, want ze zijn nieuwer", "Ordinary servers calculate faster, as they are newer"],
+        ["Een reuzenserver mag niet van de stroomleverancier", "The power company does not allow a giant server"],
+        ["Tien gewone servers gebruiken samen geen extra stroom", "Ten ordinary servers use no extra power together"]
+      ],
+      a: 0,
+      why: ["Breed groeit verder dan groot.", "Wide grows further than big."]
+    },
+    {
+      q: ["Waarom zet een slim systeem ’s nachts servers uit?", "Why does a smart system switch servers off at night?"],
+      opts: [
+        ["Er zijn dan minder vragen, en dat scheelt stroom", "There are fewer questions then, and that saves power"],
+        ["Servers moeten ’s nachts slapen om fit te blijven", "Servers need to sleep at night to stay fit"],
+        ["’s Nachts gaat het internet een paar uur dicht", "At night the internet closes for a few hours"],
+        ["Om ze te laten afkoelen voor de volgende dag", "To let them cool down before the next busy day"]
+      ],
+      a: 0,
+      why: ["In drukke uren komen ze weer bij.", "In busy hours they are added again."]
+    }
+  ],
+  kern: [
+    ["Een verdeler stuurt elke vraag naar een server die tijd heeft.", "A distributor sends every question to a server that has time."],
+    ["Een datacenter groeit met meer gewone servers, niet met één reus.", "A data centre grows with more ordinary servers, not with one giant."],
+    ["Ook gegevens worden in stukken over servers verdeeld.", "Data is also split into pieces across servers."]
+  ]
+});

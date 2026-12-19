@@ -1,0 +1,87 @@
+import { les } from '../../les';
+
+export default les({
+  slug: "net-wat-je-router-doet",
+  titel: ["Wat je router doet", "What your router does"],
+  doel: ["Ontdek welke vijf taken er in het ene kastje thuis zitten, en wat er bij de provider gebeurt.", "Discover which five jobs sit in that one box at home, and what happens at the provider."],
+  leer: ["Het kastje dat je van je provider krijgt, doet vijf dingen tegelijk. Het zet het signaal van de lijn om in pakketjes, stuurt pakketjes van je apparaten naar internet en terug, geeft elk apparaat een adres, zendt wifi uit en houdt verbindingen van buiten tegen die jij niet begon. Wat daarachter gebeurt, zoals de kabels naar de wijk en de snelheid van je abonnement, regelt de provider.", "The box you get from your provider does five things at once. It turns the signal from the line into packets, sends packets from your devices to the internet and back, gives every device an address, sends out wifi and stops connections from outside that you did not start. What happens beyond that, such as the cables to the neighbourhood and the speed of your subscription, the provider arranges."],
+  kaarten: [
+    {
+      kop: ["Vijf taken in één kastje", "Five jobs in one box"],
+      tekst: ["Het kastje van je provider heet meestal de router, maar er zitten eigenlijk vijf apparaten in: een modem voor de lijn, een router voor de weg, een switch met stekkerbusjes, een wifi-zender en een portier. Daarom hoef je thuis maar één kastje neer te zetten.", "The box from your provider is usually called the router, but it really contains five devices: a modem for the line, a router for the way, a switch with sockets, a wifi transmitter and a doorkeeper. That is why you only need to put one box down at home."],
+      bouwer: ["Het modem zet het signaal van de glasvezel, de coaxkabel of de telefoonlijn om in pakketjes. De router beslist per pakketje: blijft het in huis of moet het naar buiten. De switch verbindt de apparaten met een kabel, de wifi-zender de rest.", "The modem turns the signal from the fibre, the coax cable or the phone line into packets. The router decides per packet: does it stay in the house or must it go out. The switch connects the devices with a cable, the wifi transmitter the rest."],
+      maker: ["Bij glasvezel zit het modem vaak in een apart kastje aan de muur (de ONT). Je mag in Nederland sinds 2016 je eigen router gebruiken (vrije modemkeuze); de provider moet dan de instellingen geven, zoals het VLAN-nummer.", "With fibre, the modem is often in a separate box on the wall (the ONT). In the Netherlands you may use your own router since 2016 (free modem choice); the provider must then give the settings, such as the VLAN number."]
+    },
+    {
+      kop: ["De weg naar buiten", "The way out"],
+      tekst: ["Elk pakketje dat niet voor een apparaat in huis is, stuurt de router naar de provider. Antwoorden van buiten komen bij de router binnen, en hij weet welk apparaat in huis erom vroeg. Zo delen al je apparaten één verbinding naar het internet.", "Every packet that is not for a device in the house, the router sends to the provider. Answers from outside come in at the router, and it knows which device in the house asked for them. That way all your devices share one connection to the internet."],
+      bouwer: ["De router houdt een lijst bij van elke verbinding die van binnen begon: welk apparaat, welke poort, met welke server. Komt er een antwoord binnen, dan zoekt hij in die lijst op voor wie het is.", "The router keeps a list of every connection that started from inside: which device, which port, with which server. When an answer comes in, it looks up in that list who it is for."],
+      maker: ["Dat bijhouden en omzetten heet NAT; je hele huis heeft daardoor één openbaar IPv4-adres. Met IPv6 krijgt elk apparaat een eigen openbaar adres, en doet de portier het tegenhouden zonder adressen om te zetten.", "That keeping track and converting is called NAT; thanks to it your whole house has one public IPv4 address. With IPv6 every device gets its own public address, and the doorkeeper does the stopping without converting addresses."]
+    },
+    {
+      kop: ["De portier", "The doorkeeper"],
+      tekst: ["Komt er een verbinding van buiten die niemand in huis begon, dan houdt de router die tegen. Zo kan een onbekende op internet niet zomaar bij je laptop of slimme camera. Verbindingen die jij begint, zoals naar een website, mogen wel.", "If a connection comes from outside that nobody in the house started, the router stops it. That way a stranger on the internet cannot simply reach your laptop or smart camera. Connections you start, such as to a website, are allowed."],
+      bouwer: ["Die portier is een firewall. Wil je toch iets van buiten bereikbaar maken, zoals een eigen spelserver, dan zet je in de router een poort open (port forwarding). Elke open poort is wel een deur die een ander ook kan proberen.", "That doorkeeper is a firewall. If you do want to make something reachable from outside, such as your own game server, you open a port in the router (port forwarding). Every open port is a door that someone else can try too."],
+      maker: ["UPnP laat apparaten zelf poorten openzetten, handig voor spelcomputers maar riskant voor slechte slimme apparaten. Zet het uit als je het niet nodig hebt. Veel provider-routers hebben ook een gastnetwerk en een instelling voor de DNS-server.", "UPnP lets devices open ports themselves, handy for game consoles but risky for poor smart devices. Switch it off if you do not need it. Many provider routers also have a guest network and a setting for the DNS server."]
+    },
+    {
+      kop: ["Wat de provider regelt", "What the provider arranges"],
+      tekst: ["Achter je kastje gaat de lijn naar een verdeelpunt in de wijk, en dan naar het netwerk van de provider. Hoe snel je abonnement is, regelt de provider daar. Je router kan dus niet sneller dan je abonnement, hoe nieuw hij ook is.", "Behind your box the line goes to a distribution point in the neighbourhood, and then to the provider’s network. How fast your subscription is, the provider sets there. So your router cannot go faster than your subscription, however new it is."],
+      bouwer: ["De snelheid wordt bij de provider afgeknepen (shaping) tot wat je betaalt. In huis kan wifi wel trager zijn dan je abonnement, door afstand en muren. Een snelheidstest met een kabel aan de router laat zien wat er echt binnenkomt.", "The speed is throttled at the provider (shaping) to what you pay for. Inside the house wifi can be slower than your subscription, because of distance and walls. A speed test with a cable to the router shows what really comes in."],
+      maker: ["Voor de wet moet je provider je minimaal de beloofde snelheid geven, en een normaal beschikbare snelheid. Haalt hij die structureel niet, dan mag je in de EU je contract ontbinden of korting vragen (Europese netneutraliteitsverordening).", "By law your provider must give you at least the promised speed, and a normally available speed. If it structurally fails to, in the EU you may end your contract or ask for a discount (European net neutrality regulation)."]
+    },
+    {
+      kop: ["Een voorbeeld: een avond met het hele gezin", "An example: an evening with the whole family"],
+      tekst: ["Eén kind kijkt een film, een ander speelt online, iemand belt met beeld en de wasmachine meldt dat hij klaar is. Al die pakketjes gaan door hetzelfde kastje. De router houdt ze uit elkaar en stuurt elk antwoord naar het goede apparaat.", "One child watches a film, another plays online, someone makes a video call and the washing machine reports it is done. All those packets go through the same box. The router keeps them apart and sends every answer to the right device."],
+      bouwer: ["Wordt het spel traag als de film loopt, dan zit de lijn vol. Een goede router kan voorrang geven aan bellen en spelen, die juist snelle kleine pakketjes nodig hebben, boven de film die even kan bufferen.", "If the game gets slow while the film runs, the line is full. A good router can give priority to calls and games, which need quick small packets, over the film that can buffer for a moment."],
+      maker: ["Voorrang geven heet QoS (quality of service). Moderne routers gebruiken slimme wachtrijen zoals fq_codel of CAKE, die voorkomen dat één grote download alle andere pakketjes laat wachten (bufferbloat).", "Giving priority is called QoS (quality of service). Modern routers use smart queues such as fq_codel or CAKE, which prevent one big download from making all other packets wait (bufferbloat)."]
+    }
+  ],
+  proef: {
+    w: "kastje",
+    kop: ["Proefje: router of provider?", "Try it: router or provider?"],
+    tekst: ["Zeg bij elke taak of je router thuis die doet of de provider.", "Say for each job whether your router at home does it or the provider."],
+    opdracht: ["Zeg bij elke taak wie hem doet.", "Say for each job who does it."]
+  },
+  vragen: [
+    {
+      q: ["Waarom kan een nieuwe router niet sneller zijn dan je abonnement?", "Why can a new router not be faster than your subscription?"],
+      opts: [
+        ["De provider bepaalt de snelheid van de lijn", "The provider sets the speed of the line"],
+        ["Routers hebben allemaal dezelfde snelheid", "All routers have the same speed"],
+        ["Een nieuwe router moet eerst inlopen", "A new router has to run in first"],
+        ["Wifi werkt alleen op de oude snelheid", "Wifi only works at the old speed"]
+      ],
+      a: 0,
+      why: ["Je router kan niet meer doorgeven dan er binnenkomt.", "Your router cannot pass on more than comes in."]
+    },
+    {
+      q: ["Wat doet de portier in je router met een verbinding van buiten die niemand in huis begon?", "What does the doorkeeper in your router do with a connection from outside that nobody in the house started?"],
+      opts: [
+        ["Hij houdt hem tegen", "It stops it"],
+        ["Hij stuurt hem naar elk apparaat", "It sends it to every device"],
+        ["Hij bewaart hem tot je thuiskomt", "It keeps it until you get home"],
+        ["Hij stuurt hem terug naar de provider", "It sends it back to the provider"]
+      ],
+      a: 0,
+      why: ["Alleen antwoorden op wat jij begon, mogen naar binnen.", "Only answers to what you started may come in."]
+    },
+    {
+      q: ["Welke taken zitten in het kastje thuis?", "Which jobs are in the box at home?"],
+      opts: [
+        ["Wifi uitzenden", "Sending out wifi"],
+        ["Apparaten een adres geven", "Giving devices an address"],
+        ["De zeekabel onderhouden", "Maintaining the sea cable"],
+        ["De prijs van je abonnement bepalen", "Setting the price of your subscription"]
+      ],
+      a: [0, 1],
+      why: ["Kabels buiten en je abonnement regelt de provider.", "Cables outside and your subscription are arranged by the provider."],
+      kind: "multiple"
+    }
+  ],
+  kern: [
+    ["Het kastje thuis stuurt pakketjes door, geeft adressen uit, zendt wifi uit en houdt vreemde verbindingen tegen.", "The box at home forwards packets, hands out addresses, sends out wifi and stops strange connections."],
+    ["Alles buiten je huis, zoals de kabels naar de wijk en je snelheid, regelt de provider.", "Everything outside your house, such as the cables to the neighbourhood and your speed, the provider runs."],
+    ["Als portier laat de router antwoorden binnen op gesprekken die jij begon, en houdt hij de rest buiten.", "As doorkeeper the router lets in answers to conversations you started, and keeps the rest out."]
+  ]
+});
