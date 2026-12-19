@@ -18,7 +18,9 @@ import { KERNPUNTEN } from '../src/content/kernpunten';
 import { lessonArt, makeArt } from '../src/lesson-art';
 import type { PcLesson } from '../src/content/pc-lessen';
 
-const hash = (x: unknown): string => createHash('sha256').update(JSON.stringify(x)).digest('hex').slice(0, 16);
+/** JSON met gesorteerde sleutels: de volgorde van velden in de code zie je in de les niet, en mag dus veranderen. */
+const vast = (x: unknown): unknown => (Array.isArray(x) ? x.map(vast) : x && typeof x === 'object' ? Object.fromEntries(Object.keys(x).filter((k) => (x as Record<string, unknown>)[k] !== undefined).sort().map((k) => [k, vast((x as Record<string, unknown>)[k])])) : x);
+const hash = (x: unknown): string => createHash('sha256').update(JSON.stringify(vast(x))).digest('hex').slice(0, 16);
 
 /** Alles wat de les toont, in een vaste volgorde. */
 const afdruk = (l: PcLesson): string => hash({

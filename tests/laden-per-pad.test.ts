@@ -22,7 +22,7 @@ const LATER = ['pc-lessen', 'ai-programmeren-lessen', 'ai-lessen', 'ai-stap-less
   /* Theorie later laden (18 dec 2026): de uitleg per les, de theoriekaarten, de oefeningen en de begrippen per kijkles komen via loadLes() in les-laden.ts. */
   'theory', 'theorie', 'theorie-verdieping', 'theory-art-verdieping', 'lesson-theory', 'course-beginner', 'exercises', 'kijk-begrippen.gen', 'en-niveaus'];
 /* Kijklessen die per deel in een eigen map staan. */
-const LATER_MAPPEN = ['src/content/apparaten/', 'src/content/ai-stap/', 'src/content/beveiliging/', 'src/content/ai-diep/'];
+const LATER_MAPPEN = ['src/content/apparaten/', 'src/content/ai-stap/', 'src/content/beveiliging/', 'src/content/ai-diep/', 'src/lessen/'];
 
 function staticGraph(start: string): Map<string, string | null> {
   const parent = new Map<string, string | null>([[resolve(start), null]]), queue = [resolve(start)];

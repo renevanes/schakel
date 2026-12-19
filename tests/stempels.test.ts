@@ -37,7 +37,7 @@ describe('geen rangen of diploma', () => {
     expect(bad).toEqual([]);
   });
   it('noemt in de Engelse teksten geen rank, diploma of certificate', () => {
-    const bad = files('src/content').filter((f) => /\/en[^/]*\.ts$/.test(f)).flatMap((f) => readFileSync(f, 'utf8').split('\n').map((l, i) => [f + ':' + (i + 1), l] as const))
+    const bad = [...files('src/content').filter((f) => /\/en[^/]*\.ts$/.test(f)), ...files('src/lessen')].flatMap((f) => readFileSync(f, 'utf8').split('\n').map((l, i) => [f + ':' + (i + 1), l] as const))
       .filter(([, l]) => /\b(rank|ranks|diploma|certificate|bronze|medals?)\b/i.test(l.replace(WEB, ''))).map(([w]) => w);
     expect(bad).toEqual([]);
   });
