@@ -1,0 +1,87 @@
+import { les } from '../../les';
+
+export default les({
+  slug: "maak-binnen-onderbrekingen-van-binnen",
+  titel: ["Onderbrekingen van binnen", "Interrupts from the inside"],
+  doel: ["Ontdek wat de chip precies doet als een knop of timer hem onderbreekt, en waarom het stukje dan kort moet zijn.", "Discover what the chip does exactly when a button or timer interrupts it, and why that piece must then be short."],
+  leer: ["Bij een onderbreking bewaart de chip eerst waar hij was. Dan zoekt hij in een vaste tabel op welk stukje programma bij het seintje hoort, voert dat uit en gaat terug. Dat stukje moet kort zijn, want zolang het draait, staat de rest stil.", "At an interrupt the chip first saves where it was. Then it looks up in a fixed table which piece of program belongs to the signal, runs it and goes back. That piece must be short, because while it runs, the rest stands still."],
+  kaarten: [
+    {
+      kop: ["Een seintje van een onderdeel", "A signal from a part"],
+      tekst: ["Een knop, een timer of de radio kan de processor een seintje geven: er is iets gebeurd. De processor maakt dan de opdracht af waar hij mee bezig was, en springt naar een stukje programma dat bij dat seintje hoort.", "A button, a timer or the radio can give the processor a signal: something has happened. The processor then finishes the instruction it was busy with, and jumps to a piece of program that belongs to that signal."],
+      bouwer: ["Zo’n seintje heet een interrupt. Elk onderdeel van de chip heeft een eigen draadje naar een verkeersregelaar bij de processor. Die regelaar beslist of en wanneer de processor onderbroken wordt.", "Such a signal is called an interrupt. Every part of the chip has its own small wire to a traffic controller next to the processor. That controller decides whether and when the processor is interrupted."],
+      maker: ["Bij de Arm-processor op de micro:bit kent die regelaar per seintje aan of uit, een voorrang en een vlag die zegt dat het seintje wacht. Een seintje dat uit staat, blijft wachten tot je het aanzet; het gaat niet verloren.", "With the Arm processor on the micro:bit that controller knows on or off, a priority and a flag that says the signal is waiting. A signal that is switched off stays waiting until you switch it on; it is not lost."]
+    },
+    {
+      kop: ["Eerst bewaren waar je was", "First save where you were"],
+      tekst: ["Voor de processor wegspringt, bewaart hij waar hij was en wat er in zijn registers stond. Hij legt dat op een stapel in het werkgeheugen. Na het stukje haalt hij alles terug en gaat hij verder alsof er niets gebeurd is.", "Before the processor jumps away, it saves where it was and what was in its registers. It puts that on a stack in working memory. After the piece it takes everything back and carries on as if nothing happened."],
+      bouwer: ["Die stapel werkt als een stapel borden: wat het laatst erop ging, gaat er het eerst af. Daardoor kan een onderbreking zelf ook onderbroken worden; elke laag legt zijn eigen bord erbovenop.", "That stack works like a stack of plates: what went on last comes off first. Because of that an interrupt can itself be interrupted too; each layer puts its own plate on top."],
+      maker: ["Een Arm Cortex-M4 zet acht registers vanzelf op de stapel, in 12 tikken. Op 64 miljoen tikken per seconde is dat minder dan een vijfde microseconde. Komt er tijdens het terugzetten een nieuw seintje, dan slaat hij het terugzetten en opnieuw bewaren over.", "An Arm Cortex-M4 puts eight registers on the stack by itself, in 12 ticks. At 64 million ticks per second that is less than a fifth of a microsecond. If a new signal arrives during the restoring, it skips the restoring and saving again."]
+    },
+    {
+      kop: ["Een tabel met adressen", "A table of addresses"],
+      tekst: ["Hoe weet de chip welk stukje bij de knop hoort en welk bij de timer? Helemaal aan het begin van het flashgeheugen staat een tabel. Op plek 1 staat het adres voor het ene seintje, op plek 2 dat voor het volgende, en zo verder.", "How does the chip know which piece belongs to the button and which to the timer? Right at the start of flash memory there is a table. In place 1 is the address for one signal, in place 2 the one for the next, and so on."],
+      bouwer: ["Die tabel heet de vectortabel. Je zet hem niet zelf in elkaar: de bibliotheek van je bordje vult hem bij het bouwen van je programma. Als je in MicroPython een functie aan een knop koppelt, zet de bibliotheek die functie achter het seintje.", "That table is called the vector table. You do not put it together yourself: the library of your board fills it in when your program is built. When you link a function to a button in MicroPython, the library puts that function behind the signal."],
+      maker: ["Op een Cortex-M staat op adres 0 de beginwaarde van de stapel en op adres 4 het startadres na een herstart. Daarna volgen de foutmeldingen van de processor en dan de seintjes van de onderdelen, elk 4 bytes. Een seintje zonder eigen stukje springt naar een standaardstukje dat blijft hangen.", "On a Cortex-M address 0 holds the starting value of the stack and address 4 the start address after a restart. After that come the fault reports of the processor and then the signals of the parts, each 4 bytes. A signal without its own piece jumps to a default piece that hangs."]
+    },
+    {
+      kop: ["Kort houden", "Keep it short"],
+      tekst: ["Zolang het stukje bij een onderbreking draait, wacht de rest van je programma. Ook andere seintjes kunnen moeten wachten. Daarom doe je in zo’n stukje zo weinig mogelijk: zet een vlag of tel één op, en laat het echte werk aan de hoofdlus.", "While the piece of an interrupt runs, the rest of your program waits. Other signals may have to wait too. That is why you do as little as possible in such a piece: set a flag or add one, and leave the real work to the main loop."],
+      bouwer: ["Iets op het scherm zetten, wachten of een bericht over wifi sturen hoort er niet in. Een seintje met voorrang mag een minder belangrijk stukje wel onderbreken; zo komt een snelle teller voor een motor altijd op tijd.", "Putting something on the screen, waiting or sending a message over wifi does not belong in it. A signal with priority may interrupt a less important piece; that way a fast counter for a motor is always on time."],
+      maker: ["In MicroPython mag een onderbreking geen nieuw geheugen aanvragen: een lijst langer maken of een tekst samenvoegen geeft een fout. Met micropython.schedule() zet je een functie in de wachtrij, en die draait dan zo snel mogelijk buiten de onderbreking.", "In MicroPython an interrupt may not request new memory: making a list longer or joining a text gives an error. With micropython.schedule() you put a function in the queue, and it then runs as soon as possible outside the interrupt."]
+    },
+    {
+      kop: ["Een getal dat twee kanten op gaat", "A number shared by two sides"],
+      tekst: ["Telt de onderbreking hoe vaak je drukte, en leest de hoofdlus dat getal, dan gebruiken twee stukken programma hetzelfde vakje. Dat gaat meestal goed, maar soms net niet: de onderbreking komt precies terwijl de hoofdlus het getal aan het veranderen is.", "If the interrupt counts how often you pressed, and the main loop reads that number, then two pieces of program use the same box. That usually goes well, but sometimes just not: the interrupt comes exactly while the main loop is changing the number."],
+      bouwer: ["Zo’n fout heet een race condition. Hij komt zelden voor en is daardoor lastig te vinden. De oplossing: zet de onderbrekingen heel even uit terwijl de hoofdlus het getal leest en op 0 zet, en daarna weer aan.", "Such an error is called a race condition. It rarely happens and is therefore hard to find. The solution: switch the interrupts off very briefly while the main loop reads the number and sets it to 0, and then on again."],
+      maker: ["In C moet zo’n gedeeld getal volatile heten, anders mag de vertaler het in een register houden en ziet de hoofdlus de nieuwe waarde nooit. Een getal van 64 bits op een 32-bits chip lees je in twee keer, dus ook daar kan een onderbreking net tussen komen.", "In C such a shared number must be called volatile, otherwise the compiler may keep it in a register and the main loop never sees the new value. A 64-bit number on a 32-bit chip is read in two goes, so there too an interrupt can come just in between."]
+    }
+  ],
+  proef: {
+    w: "maak-binnen-onderbreking",
+    kop: ["Klopt het of niet?", "True or not?"],
+    tekst: ["Lees wat er over onderbrekingen gezegd wordt, en tik bij elke zin of hij klopt.", "Read what is said about interrupts, and tap for each sentence whether it is true."],
+    opdracht: ["Beoordeel alle vijf zinnen goed.", "Judge all five sentences correctly."]
+  },
+  vragen: [
+    {
+      q: ["Wat doet de chip als eerste bij een onderbreking?", "What does the chip do first at an interrupt?"],
+      opts: [
+        ["Hij bewaart waar hij was en wat er in zijn registers stond", "It saves where it was and what was in its registers"],
+        ["Hij begint het hele programma opnieuw vanaf de eerste regel", "It starts the whole program again from the first line"],
+        ["Hij wist het werkgeheugen zodat er ruimte is voor het stukje", "It clears the working memory so there is room for the piece"],
+        ["Hij wacht tot de hoofdlus helemaal klaar is met zijn ronde", "It waits until the main loop has completely finished its round"]
+      ],
+      a: 0,
+      why: ["Daarna kan hij precies verder waar hij was.", "After that it can carry on exactly where it was."]
+    },
+    {
+      q: ["Waar staat welk stukje bij welk seintje hoort?", "Where is it stored which piece belongs to which signal?"],
+      opts: [
+        ["In een tabel met adressen aan het begin van het flashgeheugen", "In a table of addresses at the start of flash memory"],
+        ["In het register waarmee je de pinnen aan en uit zet", "In the register with which you switch the pins on and off"],
+        ["In de klok die de maat aangeeft voor de hele chip", "In the clock that sets the pace for the whole chip"],
+        ["Op een server die het bordje via wifi om raad vraagt", "On a server the board asks for advice over wifi"]
+      ],
+      a: 0,
+      why: ["Dat is de vectortabel.", "That is the vector table."]
+    },
+    {
+      q: ["Zet op volgorde wat er gebeurt als je op een knop drukt die een onderbreking geeft.", "Put in order what happens when you press a button that gives an interrupt."],
+      opts: [
+        ["De pin verandert en de regelaar geeft een seintje", "The pin changes and the controller gives a signal"],
+        ["De processor bewaart waar hij was op de stapel", "The processor saves where it was on the stack"],
+        ["De processor zoekt het adres op in de tabel", "The processor looks up the address in the table"],
+        ["Het korte stukje zet een vlag", "The short piece sets a flag"],
+        ["De processor haalt alles terug en gaat verder", "The processor takes everything back and carries on"]
+      ],
+      why: ["Eerst het seintje en het bewaren, dan opzoeken, uitvoeren en terug.", "First the signal and the saving, then looking up, running and going back."],
+      kind: "order"
+    }
+  ],
+  kern: [
+    ["Bij een onderbreking bewaart de chip eerst waar hij was op de stapel.", "At an interrupt the chip first saves where it was on the stack."],
+    ["De vectortabel zegt welk stukje programma bij welk seintje hoort.", "The vector table says which piece of program belongs to which signal."],
+    ["Houd het stukje kort en wees voorzichtig met een getal dat ook de hoofdlus gebruikt.", "Keep the piece short and be careful with a number the main loop uses too."]
+  ]
+});

@@ -1,0 +1,86 @@
+import { les } from '../../les';
+
+export default les({
+  slug: "maak-een-servo-draait-tot-een-hoek",
+  titel: ["Een servo draait tot een hoek", "A servo turns to an angle"],
+  doel: ["Ontdek hoe een servo weet hoe ver hij moet draaien, en hoe het bordje dat met korte pulsjes zegt.", "Discover how a servo knows how far to turn, and how the board says that with short pulses."],
+  leer: ["Een servo is een motortje met tandwielen, een draaiknop die de stand meet en een chipje dat bijstuurt. Het bordje stuurt elke 20 milliseconden een pulsje. Hoe lang het pulsje duurt, zegt de hoek: 1 milliseconde is 0 graden, 2 milliseconden is 180 graden.", "A servo is a small motor with gears, a rotary knob that measures the position and a small chip that corrects. The board sends a pulse every 20 milliseconds. How long the pulse lasts says the angle: 1 millisecond is 0 degrees, 2 milliseconds is 180 degrees."],
+  kaarten: [
+    {
+      kop: ["Draaien en blijven staan", "Turning and staying put"],
+      tekst: ["Een gewone motor draait rond zolang er stroom is. Een servo draait naar een hoek en blijft daar staan, ook als je er tegen duwt. Daarom zit hij in de slagboom en het codeslot: open is 90 graden, dicht is 0.", "An ordinary motor turns round as long as there is power. A servo turns to an angle and stays there, even if you push against it. That is why it is in the barrier and the code lock: open is 90 degrees, closed is 0."],
+      bouwer: ["In het kastje zitten een klein motortje, een rij tandwielen die het traag maar sterk maken, en een draaiknopje (potmeter) op de as. Dat knopje meet steeds hoe ver de as staat.", "In the casing there are a small motor, a row of gears that make it slow but strong, and a small rotary knob (potentiometer) on the shaft. That knob keeps measuring how far the shaft is."],
+      maker: ["De SG90 haalt zo’n 1,8 kg·cm kracht met een overbrenging van rond 1:300 en draait 60 graden in ongeveer 0,1 s. De potmeter is een spanningsdeler: de spanning in het midden zegt de hoek.", "The SG90 reaches about 1.8 kg·cm of force with a gear ratio of around 1:300 and turns 60 degrees in about 0.1 s. The potentiometer is a voltage divider: the voltage in the middle says the angle."]
+    },
+    {
+      kop: ["Bijsturen tot het klopt", "Correcting until it is right"],
+      tekst: ["Het chipje in de servo vergelijkt de hoek die hij moet hebben met de hoek die het knopje meet. Is er verschil, dan draait het motortje die kant op. Hoe kleiner het verschil, hoe zachter. Staat hij goed, dan stopt hij.", "The small chip in the servo compares the angle it should have with the angle the knob measures. If there is a difference, the motor turns that way. The smaller the difference, the softer. When it is right, it stops."],
+      bouwer: ["Zo’n kring van meten, vergelijken en bijsturen heet een regelkring of terugkoppeling. Een thermostaat in huis doet hetzelfde met warmte, een robotauto die een lijn volgt met richting.", "Such a loop of measuring, comparing and correcting is called a control loop or feedback. A thermostat at home does the same with warmth, a robot car following a line with direction."],
+      maker: ["De servo gebruikt een eenvoudige regelaar die evenredig met het verschil stuurt (P-regelaar). Te sterk sturen geeft heen-en-weer trillen rond de hoek; te zwak maakt hem traag. Dat afstemmen heet tunen, en komt bij elke regelkring terug.", "The servo uses a simple controller that steers in proportion to the difference (P controller). Steering too hard gives back-and-forth jittering around the angle; too softly makes it slow. That adjusting is called tuning, and comes back in every control loop."]
+    },
+    {
+      kop: ["Een pulsje zegt de hoek", "A pulse says the angle"],
+      tekst: ["Het bordje vertelt de servo welke hoek met een pulsje: de draad gaat heel even aan. Dat gebeurt 50 keer per seconde. Duurt het pulsje 1 milliseconde, dan wil het bordje 0 graden. 1,5 milliseconde is 90 graden, 2 milliseconden is 180 graden.", "The board tells the servo which angle with a pulse: the wire switches on very briefly. That happens 50 times per second. If the pulse lasts 1 millisecond, the board wants 0 degrees. 1.5 milliseconds is 90 degrees, 2 milliseconds is 180 degrees."],
+      bouwer: ["Een signaal dat steeds aan en uit gaat, waarbij de lengte van het aan-stuk iets betekent, heet PWM (pulsbreedtemodulatie). De micro:bit maakt dat zelf; jij geeft alleen de hoek op.", "A signal that keeps switching on and off, where the length of the on part means something, is called PWM (pulse width modulation). The micro:bit makes it itself; you only give the angle."],
+      maker: ["Periode 20 ms (50 Hz), pulsbreedte 1 tot 2 ms, dus een werkcyclus van 5 tot 10 procent. Veel servo’s accepteren 0,5 tot 2,5 ms voor een groter bereik. De hoek is lineair: hoek = (puls − 1 ms) × 180°.", "Period 20 ms (50 Hz), pulse width 1 to 2 ms, so a duty cycle of 5 to 10 percent. Many servos accept 0.5 to 2.5 ms for a larger range. The angle is linear: angle = (pulse − 1 ms) × 180°."]
+    },
+    {
+      kop: ["Een eigen batterij", "Its own battery"],
+      tekst: ["Als een servo draait, vraagt hij ineens veel stroom. Haalt hij die uit het bordje, dan kan de spanning even zakken en start het bordje opnieuw op. Daarom krijgt de servo stroom uit een eigen batterijhouder, en geeft het bordje alleen het pulsje.", "When a servo turns, it suddenly asks for a lot of current. If it takes that from the board, the voltage can drop briefly and the board restarts. That is why the servo gets power from its own battery holder, and the board only gives the pulse."],
+      bouwer: ["Een servo heeft drie draden: plus (rood), min (bruin of zwart) en het signaal (oranje of geel). De plus gaat naar de batterij van 4,8 tot 6 V, het signaal naar een pin, en beide minnen aan elkaar.", "A servo has three wires: plus (red), minus (brown or black) and the signal (orange or yellow). The plus goes to the 4.8 to 6 V battery, the signal to a pin, and both minuses together."],
+      maker: ["Een SG90 trekt zo’n 100 tot 250 mA tijdens draaien en tot 650 mA als hij geblokkeerd is. Een condensator van een paar honderd microfarad over de servovoeding vangt de pieken op. Het signaal van 3,3 V is hoog genoeg voor de meeste servo’s.", "An SG90 draws about 100 to 250 mA while turning and up to 650 mA when blocked. A capacitor of a few hundred microfarads across the servo supply catches the peaks. The 3.3 V signal is high enough for most servos."]
+    },
+    {
+      kop: ["Een servo die rond blijft draaien", "A servo that keeps turning"],
+      tekst: ["Er bestaan ook servo’s die rond blijven draaien. Daar zegt het pulsje niet de hoek, maar hoe hard en welke kant op. 1,5 milliseconde is stilstaan, korter draait de ene kant op en langer de andere. Zulke servo’s gebruik je als wielen van een kleine robot.", "There are also servos that keep turning. There the pulse does not say the angle, but how fast and which way. 1.5 milliseconds is standing still, shorter turns one way and longer the other. You use such servos as wheels of a small robot."],
+      bouwer: ["In zo’n servo is het draaiknopje vastgezet in het midden, of vervangen door twee vaste stroomremmen. De servo denkt dus altijd dat hij op 90 graden staat. Vraag je 0 graden, dan blijft hij proberen daarheen te draaien.", "In such a servo the small rotary knob is fixed in the middle, or replaced by two fixed brakes. So the servo always thinks it is at 90 degrees. If you ask for 0 degrees, it keeps trying to turn there."],
+      maker: ["Door de vaste terugkoppeling is de snelheid evenredig met het verschil tussen de gevraagde puls en 1,5 ms, tot het maximum. Precies stilstaan lukt vaak niet bij 1,5 ms; een schroefje of een kleine correctie in het programma stelt het nulpunt bij.", "Because of the fixed feedback the speed is proportional to the difference between the requested pulse and 1.5 ms, up to the maximum. Standing exactly still often does not work at 1.5 ms; a small screw or a small correction in the program adjusts the zero point."]
+    }
+  ],
+  proef: {
+    w: "maak-servo",
+    kop: ["Welke hoek?", "Which angle?"],
+    tekst: ["Het bordje stuurt een pulsje. Kies welke hoek de servo dan maakt.", "The board sends a pulse. Choose which angle the servo then makes."],
+    opdracht: ["Kies alle vier goed.", "Choose all four correctly."]
+  },
+  vragen: [
+    {
+      q: ["Hoe weet een servo hoe ver hij gedraaid is?", "How does a servo know how far it has turned?"],
+      opts: [
+        ["Een draaiknopje op de as meet steeds de stand", "A small rotary knob on the shaft keeps measuring the position"],
+        ["Hij telt de seconden dat zijn motortje draait", "It counts the seconds its small motor keeps turning"],
+        ["Het bordje kijkt de hele tijd mee met een camera", "The board watches all the time with a camera"],
+        ["Hij gokt het aan de hand van het zoemende geluid", "It guesses it from the humming sound it makes"]
+      ],
+      a: 0,
+      why: ["Meten, vergelijken en bijsturen.", "Measuring, comparing and correcting."]
+    },
+    {
+      q: ["Het pulsje duurt 1,5 milliseconde. Welke hoek is dat?", "The pulse lasts 1.5 milliseconds. Which angle is that?"],
+      opts: [
+        ["90 graden", "90 degrees"],
+        ["15 graden", "15 degrees"],
+        ["150 graden", "150 degrees"],
+        ["180 graden", "180 degrees"]
+      ],
+      a: 0,
+      why: ["Precies halverwege 1 en 2 milliseconden, dus halverwege 0 en 180 graden.", "Exactly halfway between 1 and 2 milliseconds, so halfway between 0 and 180 degrees."]
+    },
+    {
+      q: ["Waarom krijgt de servo een eigen batterij?", "Why does the servo get its own battery?"],
+      opts: [
+        ["Zijn stroompieken kunnen anders het bordje laten herstarten", "Its current peaks could otherwise make the board restart"],
+        ["Het pulsje werkt alleen als er een batterij bij zit", "The pulse only works if there is a battery with it"],
+        ["Zo draait hij voortaan de andere kant op", "That way it turns the other way from now on"],
+        ["De batterij onthoudt de laatste hoek voor hem", "The battery remembers the last angle for it"]
+      ],
+      a: 0,
+      why: ["De servo vraagt ineens veel stroom.", "The servo suddenly asks for a lot of current."]
+    }
+  ],
+  kern: [
+    ["Een servo meet zijn eigen stand en stuurt bij tot hij op de gevraagde hoek staat.", "A servo measures its own position and corrects until it is at the requested angle."],
+    ["De lengte van een pulsje zegt de hoek: 1 milliseconde is 0 graden, 2 milliseconden 180 graden.", "The length of a pulse says the angle: 1 millisecond is 0 degrees, 2 milliseconds 180 degrees."],
+    ["Een servo krijgt stroom uit een eigen batterij, zodat het bordje niet herstart.", "A servo gets power from its own battery, so the board does not restart."]
+  ]
+});

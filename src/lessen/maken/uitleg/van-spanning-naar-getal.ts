@@ -1,0 +1,86 @@
+import { les } from '../../les';
+
+export default les({
+  slug: "maak-van-spanning-naar-getal",
+  titel: ["Van spanning naar getal", "From voltage to number"],
+  doel: ["Ontdek hoe een bordje een spanning meet en daar een getal van maakt, en wat het meet als het warmte meet.", "Discover how a board measures a voltage and turns it into a number, and what it measures when it measures warmth."],
+  leer: ["Veel sensoren geven een spanning die meegaat met wat ze meten. Een omzetter in de chip maakt van die spanning een getal: bij de micro:bit van 0 tot 1023. De warmtemeter zit in de processor zelf en meet dus vooral hoe warm de chip is.", "Many sensors give a voltage that goes along with what they measure. A converter in the chip turns that voltage into a number: on the micro:bit from 0 to 1023. The warmth meter is in the processor itself and so mainly measures how warm the chip is."],
+  kaarten: [
+    {
+      kop: ["Een spanning die meegaat", "A voltage that goes along"],
+      tekst: ["Een knop is aan of uit. Maar licht, warmte en vocht hebben veel tussenstanden. Een sensor daarvoor geeft een spanning die meegaat: meer licht, meer spanning. Het bordje moet dus kunnen meten hoeveel spanning er is, niet alleen of die er is.", "A button is on or off. But light, warmth and moisture have many in-between values. A sensor for those gives a voltage that goes along: more light, more voltage. So the board has to be able to measure how much voltage there is, not just whether it is there."],
+      bouwer: ["Een spanning die alle tussenstanden kan hebben, heet analoog. Een pin die zo’n spanning kan meten, heet een analoge ingang. Op de micro:bit kunnen de pinnen 0, 1 en 2 dat.", "A voltage that can have all in-between values is called analogue. A pin that can measure such a voltage is called an analogue input. On the micro:bit pins 0, 1 and 2 can do that."],
+      maker: ["Veel sensoren zijn een stroomrem die verandert, zoals een lichtgevoelige stroomrem (LDR). Met een vaste stroomrem ernaast maak je er een spanningsdeler van: de spanning in het midden gaat mee met de sensor. Zo wordt een veranderende weerstand een veranderende spanning.", "Many sensors are a brake that changes, like a light-sensitive brake (LDR). With a fixed brake next to it you make a voltage divider: the voltage in the middle goes along with the sensor. That way a changing resistance becomes a changing voltage."]
+    },
+    {
+      kop: ["De omzetter in de chip", "The converter in the chip"],
+      tekst: ["In de processor zit een omzetter die een spanning vergelijkt met de voeding en er een getal van maakt. Bij 0 volt is het getal 0, bij de volle 3,3 volt is het 1023. Halverwege, 1,65 volt, geeft ongeveer 512.", "In the processor there is a converter that compares a voltage with the supply and turns it into a number. At 0 volts the number is 0, at the full 3.3 volts it is 1023. Halfway, 1.65 volts, gives about 512."],
+      bouwer: ["Die omzetter heet de ADC (analoog-digitaalomzetter). Hij heeft 10 bits, dus 1024 stapjes. Elk stapje is 3,3 V gedeeld door 1024, ruim 3 millivolt. Kleinere verschillen ziet hij niet.", "That converter is called the ADC (analogue-to-digital converter). It has 10 bits, so 1024 steps. Each step is 3.3 V divided by 1024, just over 3 millivolts. It does not see smaller differences."],
+      maker: ["Getal = spanning / 3,3 V × 1023, afgerond. De ADC in de nRF52833 werkt met een vergelijker die stap voor stap de spanning benadert (successieve benadering): eerst de helft, dan een kwart erbij of eraf, en zo door, één bit per stap.", "Number = voltage / 3.3 V × 1023, rounded. The ADC in the nRF52833 works with a comparator that approaches the voltage step by step (successive approximation): first half, then a quarter added or taken off, and so on, one bit per step."]
+    },
+    {
+      kop: ["Wat de warmtemeter meet", "What the warmth meter measures"],
+      tekst: ["De micro:bit heeft geen losse thermometer. De warmtemeter zit in de processor zelf. Die meet dus hoe warm de chip is. Als het bordje hard werkt of in de zon ligt, wordt de chip warmer dan de kamer, en lijkt het warmer dan het is.", "The micro:bit has no separate thermometer. The warmth meter is in the processor itself. So it measures how warm the chip is. When the board works hard or lies in the sun, the chip gets warmer than the room, and it seems warmer than it is."],
+      bouwer: ["De temperatuur van een chip meet je aan een stukje halfgeleider waarvan de spanning met de warmte verandert. Dezelfde omzetter maakt er een getal van, en de software rekent dat om naar graden. Afwijkingen van een paar graden zijn normaal.", "You measure the temperature of a chip from a piece of semiconductor whose voltage changes with warmth. The same converter turns it into a number, and the software converts that to degrees. Deviations of a few degrees are normal."],
+      maker: ["De spanning over een diode-overgang daalt met ongeveer 2 mV per graad. Fabrieken ijken elke chip niet apart, dus voor een echte meting gebruik je een losse sensor, zoals een digitale temperatuursensor die zelf graden doorgeeft via I2C.", "The voltage across a diode junction drops by about 2 mV per degree. Factories do not calibrate each chip separately, so for a real measurement you use a separate sensor, like a digital temperature sensor that passes on degrees itself via I2C."]
+    },
+    {
+      kop: ["Ruis en middelen", "Noise and averaging"],
+      tekst: ["Meet je tien keer achter elkaar, dan krijg je niet tien keer hetzelfde getal. Het springt een paar stapjes op en neer. Dat komt door kleine storingen. Neem je het gemiddelde van een paar metingen, dan wordt het getal rustiger.", "If you measure ten times in a row, you do not get the same number ten times. It jumps a few steps up and down. That is because of small disturbances. If you take the average of a few measurements, the number becomes calmer."],
+      bouwer: ["Die kleine willekeurige afwijkingen heten ruis. Ruis komt van de voeding, van draden die als antenne werken en van de omzetter zelf. Middelen helpt tegen ruis, maar niet tegen een fout die altijd dezelfde kant op zit.", "Those small random deviations are called noise. Noise comes from the power supply, from wires that act as an antenna and from the converter itself. Averaging helps against noise, but not against an error that always goes the same way."],
+      maker: ["Middel je n metingen, dan wordt de ruis ongeveer √n keer kleiner: 16 metingen geven vier keer minder ruis. Een vaste afwijking (offset) haal je alleen weg door te ijken: meten bij een bekende waarde en het verschil eraf halen.", "If you average n measurements, the noise gets about √n times smaller: 16 measurements give four times less noise. A fixed deviation (offset) you only remove by calibrating: measuring at a known value and subtracting the difference."]
+    },
+    {
+      kop: ["Van getal naar iets wat je snapt", "From number to something you understand"],
+      tekst: ["Een getal als 512 zegt nog niet veel. Je wilt weten hoe nat de grond is, in procenten. Daarvoor meet je eerst twee keer: met de sensor in droge grond en in een glas water. Die twee getallen worden 0 en 100 procent, en alles daartussen reken je uit.", "A number like 512 does not say much yet. You want to know how wet the soil is, in percent. For that you first measure twice: with the sensor in dry soil and in a glass of water. Those two numbers become 0 and 100 percent, and everything in between you work out."],
+      bouwer: ["Die twee metingen heten ijkpunten. Was droog 300 en nat 700, dan ligt 500 precies halverwege: 50 procent. Met de blokken kun je dat omrekenen met één blok dat een bereik op een ander bereik legt.", "Those two measurements are called reference points. If dry was 300 and wet 700, then 500 is exactly halfway: 50 percent. With the blocks you can convert that with one block that maps one range onto another."],
+      maker: ["Procent = (x − x_droog) / (x_nat − x_droog) × 100. Begrens de uitkomst op 0 en 100, want een meting kan net buiten de ijkpunten vallen. Dit werkt alleen als de sensor ongeveer rechtlijnig is; anders ijk je op meer punten en verbind je ze.", "Percent = (x − x_dry) / (x_wet − x_dry) × 100. Limit the result to 0 and 100, because a measurement can fall just outside the reference points. This only works if the sensor is roughly linear; otherwise you calibrate at more points and connect them."]
+    }
+  ],
+  proef: {
+    w: "maak-adc",
+    kop: ["Welk getal?", "Which number?"],
+    tekst: ["Op de pin staat een spanning. Kies welk getal de omzetter van 0 tot 1023 ervan maakt.", "There is a voltage on the pin. Choose which number the converter from 0 to 1023 makes of it."],
+    opdracht: ["Kies alle vier goed.", "Choose all four correctly."]
+  },
+  vragen: [
+    {
+      q: ["Wat doet de omzetter in de chip?", "What does the converter in the chip do?"],
+      opts: [
+        ["Hij maakt van een spanning een getal", "It turns a voltage into a number"],
+        ["Hij maakt van een getal een geluid", "It turns a number into a sound"],
+        ["Hij zet de batterij om in stroom", "It turns the battery into power"],
+        ["Hij vertaalt blokken naar Python", "It translates blocks into Python"]
+      ],
+      a: 0,
+      why: ["Bij de micro:bit van 0 tot 1023.", "On the micro:bit from 0 to 1023."]
+    },
+    {
+      q: ["Waarom meet de micro:bit soms een te hoge temperatuur?", "Why does the micro:bit sometimes measure too high a temperature?"],
+      opts: [
+        ["Hij meet hoe warm zijn eigen chip is", "It measures how warm its own chip is"],
+        ["Hij telt de warmte van je hand altijd mee", "It always counts the warmth of your hand"],
+        ["Hij meet in Fahrenheit", "It measures in Fahrenheit"],
+        ["De lampjes geven extra warmte door", "The lights pass on extra warmth"]
+      ],
+      a: 0,
+      why: ["Een werkende chip is warmer dan de kamer.", "A working chip is warmer than the room."]
+    },
+    {
+      q: ["Je metingen springen een paar stapjes op en neer. Wat helpt?", "Your measurements jump a few steps up and down. What helps?"],
+      opts: [
+        ["Het gemiddelde van een paar metingen nemen", "Taking the average of a few measurements"],
+        ["Het bordje vaker opnieuw opstarten", "Restarting the board more often"],
+        ["Feller licht op de lampjes zetten", "Putting brighter light on the lights"],
+        ["Minder vaak meten, eens per uur", "Measuring less often, once an hour"]
+      ],
+      a: 0,
+      why: ["Middelen maakt ruis kleiner.", "Averaging makes noise smaller."]
+    }
+  ],
+  kern: [
+    ["Veel sensoren geven een spanning die meegaat met wat ze meten.", "Many sensors give a voltage that goes along with what they measure."],
+    ["Een omzetter in de chip maakt van die spanning een getal, bij de micro:bit van 0 tot 1023.", "A converter in the chip turns that voltage into a number, on the micro:bit from 0 to 1023."],
+    ["Met twee ijkpunten reken je dat getal om naar iets wat je snapt, zoals procent vocht.", "With two reference points you convert that number into something you understand, like percent moisture."]
+  ]
+});
