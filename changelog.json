@@ -1,5 +1,13 @@
 [
   {
+    "version": "0.374",
+    "date": "2026-12-19",
+    "changes": [
+      "De bibliotheek heeft een achtste onderwerp, Natuurkunde, met de lessen over stroom, magneten, golven, licht, warmte en energie.",
+      "Nieuwe route Natuurkunde achter techniek: stroom, magnetisme, golven en geluid, licht, warmte, energie en beweging, met lessen uit alle paden."
+    ]
+  },
+  {
     "version": "0.373",
     "date": "2026-12-19",
     "changes": [
