@@ -1,0 +1,68 @@
+# Ruimt branches op die klaar zijn (wens Rene, 19 dec 2026).
+# - Zodra een pull request gemerged is, verdwijnt zijn branch. Het werk staat dan in main.
+# - Met de hand (Actions → Branches opruimen → Run workflow) ruimt hij ook oude branches op:
+#   een branch waarvan de pull request gemerged of gesloten is en waar daarna niets bij kwam, gaat weg;
+#   een branch zonder open pull request waar al 36 uur niets bij kwam, wordt eerst bewaard als tag archief/<branch>.
+# main en branches met een open pull request blijven altijd staan.
+name: Branches opruimen
+
+on:
+  pull_request:
+    types: [closed]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pull-requests: read
+
+jobs:
+  na-merge:
+    name: Branch van gemergde pull request weghalen
+    if: github.event_name == 'pull_request' && github.event.pull_request.merged && github.event.pull_request.head.repo.full_name == github.repository && github.event.pull_request.head.ref != 'main'
+    runs-on: ubuntu-latest
+    steps:
+      - name: Branch weghalen
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+          BRANCH: ${{ github.event.pull_request.head.ref }}
+          SHA: ${{ github.event.pull_request.head.sha }}
+        run: |
+          nu=$(gh api "repos/$REPO/git/ref/heads/$BRANCH" --jq .object.sha 2>/dev/null || true)
+          if [ "$nu" != "$SHA" ]; then echo "Branch $BRANCH is weg of kreeg nieuwe commits; blijft staan."; exit 0; fi
+          gh api -X DELETE "repos/$REPO/git/refs/heads/$BRANCH"
+          echo "Branch $BRANCH weggehaald." >> "$GITHUB_STEP_SUMMARY"
+
+  alles:
+    name: Oude branches opruimen
+    if: github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-latest
+    steps:
+      - name: Branches nakijken en weghalen
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+        run: |
+          set -euo pipefail
+          grens=$(date -u -d '36 hours ago' +%s)
+          prs=$(mktemp); lijst=$(mktemp)
+          p=1; while :; do d=$(gh api "repos/$REPO/pulls?state=all&per_page=100&page=$p" --jq '.[] | [.head.ref, .head.sha, .state] | @tsv'); [ -z "$d" ] && break; echo "$d" >> "$prs"; p=$((p+1)); done
+          p=1; while :; do d=$(gh api "repos/$REPO/branches?per_page=100&page=$p" --jq '.[] | [.name, .commit.sha] | @tsv'); [ -z "$d" ] && break; echo "$d" >> "$lijst"; p=$((p+1)); done
+          echo "| Branch | Wat |" >> "$GITHUB_STEP_SUMMARY"; echo "|---|---|" >> "$GITHUB_STEP_SUMMARY"
+          weg=0; bewaard=0
+          while IFS=$'\t' read -r naam sha; do
+            [ "$naam" = "main" ] && continue
+            if awk -F'\t' -v b="$naam" '$1==b && $3=="open"' "$prs" | grep -q .; then bewaard=$((bewaard+1)); continue; fi
+            if awk -F'\t' -v b="$naam" -v s="$sha" '$1==b && $2==s && $3=="closed"' "$prs" | grep -q .; then
+              reden="pull request klaar"
+            else
+              datum=$(gh api "repos/$REPO/commits/$sha" --jq '.commit.committer.date')
+              if [ "$(date -u -d "$datum" +%s)" -gt "$grens" ]; then bewaard=$((bewaard+1)); continue; fi
+              tag="archief/$naam"
+              gh api "repos/$REPO/git/refs/tags/$tag" >/dev/null 2>&1 || gh api -X POST "repos/$REPO/git/refs" -f ref="refs/tags/$tag" -f sha="$sha" >/dev/null
+              reden="bewaard als tag $tag"
+            fi
+            gh api -X DELETE "repos/$REPO/git/refs/heads/$naam" >/dev/null
+            weg=$((weg+1)); echo "| $naam | $reden |" >> "$GITHUB_STEP_SUMMARY"
+          done < "$lijst"
+          echo "" >> "$GITHUB_STEP_SUMMARY"; echo "Weggehaald: $weg. Blijven staan: $bewaard." >> "$GITHUB_STEP_SUMMARY"
