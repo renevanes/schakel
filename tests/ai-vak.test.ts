@@ -1,15 +1,20 @@
 import { describe, expect, it } from 'vitest';
-import { AI_VAK_LESSONS } from '../src/content/ai-vak-lessen';
+import { METEN, TRAINEN, WISKUNDE } from '../src/lessen/ai';
+import { naarKijkles } from '../src/lessen/les';
 import { AI_TECH_LESSONS, AI_TECH_PARTS } from '../src/content/ai-lessen';
-import { AI_SCHAAL_LESSONS, GEHEUGEN_KEUZES, GEHEUGEN_RONDES, INZET_KEUZES, SCHAAL_KEUZES, SCHAAL_RONDES, UITROL_START, UITROL_STAPPEN } from '../src/content/ai-schaal-lessen';
+import { GEHEUGEN_KEUZES, GEHEUGEN_RONDES, INZET_KEUZES, SCHAAL_KEUZES, SCHAAL_RONDES, UITROL_START, UITROL_STAPPEN } from '../src/content/ai-schaal-lessen';
 import { euroPerMiljoen, kaartUren, kaartenNodig, kvGB, schaalTokens, trainGB } from '../src/ai-vak-core';
 import { loraOk, loraParams, loraShare, modelGB, quantOk, quantize, confusion, evalOk, stdErr, ATT_Q, LINE_IMG, TINY_START, attOk, attend, convParams, convSize, convolve, kernelOk, tinyPass, tinyStep, MATRIX_START, MATRIX_W, VALLEY_START, chainSlope, crossEntropy, descend, dot, layerParams, lossOk, matVec, matrixOk, mse, relu, scoreSlopes, softmax, valleyLoss, valleyOk } from '../src/ai-vak-core';
 
+const AI_VAK_LESSONS = [...WISKUNDE, ...METEN].map(naarKijkles);
+const AI_SCHAAL_LESSONS = TRAINEN.map(naarKijkles);
+const slugs = (ls: { slug: string }[]): string[] => ls.map((l) => l.slug);
+
 describe('vakroute Hoe AI werkt', () => {
   it('staat aaneen in Onder de motorkap, met niveauteksten op elke kaart', () => {
-    const at = AI_TECH_LESSONS.indexOf(AI_VAK_LESSONS[0]);
+    const at = AI_TECH_LESSONS.findIndex((l) => l.slug === AI_VAK_LESSONS[0].slug);
     expect(at).toBeGreaterThan(0);
-    expect(AI_TECH_LESSONS.slice(at, at + AI_VAK_LESSONS.length)).toEqual(AI_VAK_LESSONS);
+    expect(slugs(AI_TECH_LESSONS.slice(at, at + AI_VAK_LESSONS.length))).toEqual(slugs(AI_VAK_LESSONS));
     for (const l of AI_VAK_LESSONS) {
       expect(l.cards.length, l.slug).toBeGreaterThanOrEqual(5);
       for (const c of l.cards) expect(c.levels?.bouwer && c.levels?.maker, l.slug + ' ' + c.h[0]).toBeTruthy();
@@ -79,8 +84,8 @@ describe('Grote modellen trainen en bewaken', () => {
   it('staat als deel 5 in Onder de motorkap, met niveauteksten op elke kaart', () => {
     const deel = AI_TECH_PARTS.find((x) => x.nr === 5);
     expect(deel?.first).toBe('ai-vak-schaal-rekenwerk');
-    const at = AI_TECH_LESSONS.indexOf(AI_SCHAAL_LESSONS[0]);
-    expect(AI_TECH_LESSONS.slice(at, at + 4)).toEqual(AI_SCHAAL_LESSONS);
+    const at = AI_TECH_LESSONS.findIndex((l) => l.slug === AI_SCHAAL_LESSONS[0].slug);
+    expect(slugs(AI_TECH_LESSONS.slice(at, at + 4))).toEqual(slugs(AI_SCHAAL_LESSONS));
     for (const l of AI_SCHAAL_LESSONS) {
       expect(l.cards.length, l.slug).toBeGreaterThanOrEqual(5);
       for (const c of l.cards) expect(c.levels?.bouwer && c.levels?.maker, l.slug + ' ' + c.h[0]).toBeTruthy();

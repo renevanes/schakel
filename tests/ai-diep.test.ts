@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
-import { AI_DIEP_DELEN } from '../src/content/ai-diep/index';
+import { BEELD_EN_GELUID, LEREN_BETER, SPELEN, TAALMODEL_VAN_BINNEN, VEILIG } from '../src/lessen/ai';
+import { naarKijkles } from '../src/lessen/les';
 import { AI_TECH_LESSONS, AI_TECH_PARTS } from '../src/content/ai-lessen';
 import {
   BATCH_SIZES, INIT_SCALES, OPTIM_RATES, RIDGE_LAMBDAS, batchNoise, batchOk, batchSteps, initOk, initSpread, optimEnd, optimOk, ridgeBest, ridgeErrors, searchBest, searchOk, SEARCH_POINTS,
@@ -9,14 +10,15 @@ import {
   KL_LEVELS, STEER_ALPHAS, attackAny, attackOk, goldReward, klBest, prefOk, prefProb, safetyCounts, safetyOk, steerNorm, steerOk, steerScore,
 } from '../src/ai-diep-core';
 
-const DELEN = AI_DIEP_DELEN;
+const DELEN = [LEREN_BETER, TAALMODEL_VAN_BINNEN, SPELEN, BEELD_EN_GELUID, VEILIG].map((d) => d.map(naarKijkles));
+const slugs = (ls: { slug: string }[]): string[] => ls.map((l) => l.slug);
 
 describe('deep dive Hoe AI werkt', () => {
   it('staat in Onder de motorkap, elk deel aaneengesloten met een eigen nummer, met niveauteksten op elke kaart', () => {
     for (const deel of DELEN) {
-      const at = AI_TECH_LESSONS.indexOf(deel[0]);
+      const at = AI_TECH_LESSONS.findIndex((l) => l.slug === deel[0].slug);
       expect(at).toBeGreaterThan(0);
-      expect(AI_TECH_LESSONS.slice(at, at + deel.length)).toEqual(deel);
+      expect(slugs(AI_TECH_LESSONS.slice(at, at + deel.length))).toEqual(slugs(deel));
       expect(AI_TECH_PARTS.some((p) => p.first === deel[0].slug && p.nr! >= 6)).toBe(true);
       for (const l of deel) {
         expect(l.slug).toMatch(/^ai-vak-/);

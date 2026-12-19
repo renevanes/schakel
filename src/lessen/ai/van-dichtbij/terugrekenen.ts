@@ -1,0 +1,86 @@
+import { les } from '../../les';
+
+export default les({
+  slug: "ai-terugrekenen",
+  titel: ["Terugrekenen stap voor stap", "Working backwards step by step"],
+  doel: ["Reken zelf één leerstap mee: van de fout aan de uitgang terug naar elk gewicht.", "Calculate one learning step yourself: from the mistake at the output back to every weight."],
+  leer: ["Terugrekenen geeft elk gewicht zijn deel van de schuld, laag voor laag, met vermenigvuldigen.", "Working backwards gives each weight its share of the blame, layer by layer, by multiplying."],
+  kaarten: [
+    {
+      kop: ["Wie had de schuld?", "Who was to blame?"],
+      tekst: ["Een netwerk met twee gewichten achter elkaar zegt 1, maar het moest 3 zijn. Welk gewicht moet omhoog, en hoeveel? Je wilt voor elk gewicht de helling weten: hoeveel verandert de fout als dit gewicht een heel klein beetje verandert?", "A network with two weights in a row says 1, but it should have been 3. Which weight must go up, and by how much? For every weight you want to know the slope: how much does the mistake change if this weight changes a tiny bit?"],
+      bouwer: ["Een netwerk met twee gewichten na elkaar zegt 1, maar het moest 3 zijn. Voor elk gewicht wil je de helling weten: hoeveel verandert de fout als dit gewicht een heel klein beetje verandert?", "A network with two weights in a row says 1, but it should be 3. For every weight you want to know the slope: how much does the error change if this weight changes a tiny bit?"],
+      maker: ["Voor y = w₂ · (w₁ · x) en L = (y − t)² wil je ∂L/∂w₁ en ∂L/∂w₂. Je kunt elk gewicht apart een beetje veranderen en meten, maar met miljarden gewichten is dat veel te traag. Terugrekenen doet het in één keer.", "For y = w₂ · (w₁ · x) and L = (y − t)² you want ∂L/∂w₁ and ∂L/∂w₂. You could nudge each weight separately and measure, but with billions of weights that is far too slow. Backpropagation does it in one pass."]
+    },
+    {
+      kop: ["Achteruit door het netwerk", "Backwards through the network"],
+      tekst: ["Begin bij de uitgang: hoe hard verandert de fout als de uitgang verandert? Geef dat door aan de laag ervoor, vermenigvuldigd met het gewicht ertussen. Zo loop je terug, laag voor laag, en weet elk gewicht hoeveel het meetelde.", "Start at the output: how much does the mistake change when the output changes? Pass that on to the layer before, multiplied by the weight in between. That way you walk back, layer by layer, and every weight knows how much it counted."],
+      bouwer: ["Terugrekenen (backpropagation) begint bij de uitgang: hoe hard verandert de fout als de uitgang verandert? Dat getal gaat terug naar de laag ervoor, vermenigvuldigd met het gewicht ertussen. Zo krijgt elk gewicht zijn helling, laag voor laag.", "Backpropagation starts at the output: how strongly does the error change when the output changes? That number goes back to the layer before, multiplied by the weight in between. That way every weight gets its slope, layer by layer."],
+      maker: ["De kettingregel: ∂L/∂w₁ = ∂L/∂y · ∂y/∂h · ∂h/∂w₁ = 2(y − t) · w₂ · x. Elke laag vermenigvuldigt het binnenkomende signaal met zijn eigen afgeleide. Dat heet backpropagation (Rumelhart, Hinton en Williams, 1986).", "The chain rule: ∂L/∂w₁ = ∂L/∂y · ∂y/∂h · ∂h/∂w₁ = 2(y − t) · w₂ · x. Each layer multiplies the incoming signal by its own derivative. That is called backpropagation (Rumelhart, Hinton and Williams, 1986)."]
+    },
+    {
+      kop: ["Dan een stapje", "Then a step"],
+      tekst: ["Nu weet elk gewicht zijn helling, en zet het een stapje bergaf. Het netwerk rekent opnieuw vooruit, ziet een kleinere fout, en rekent weer terug. Een taalmodel doet dit miljoenen keren, voor miljarden gewichten tegelijk.", "Now every weight knows its slope, and takes a step downhill. The network calculates forward again, sees a smaller mistake, and calculates back again. A language model does this millions of times, for billions of weights at once."],
+      bouwer: ["Met de helling zet elk gewicht een stapje bergaf. Dan rekent het netwerk opnieuw vooruit, ziet een kleinere fout en rekent weer terug. Eén ronde vooruit en terug heet een trainingsstap; een taalmodel doet er miljoenen.", "With its slope every weight takes a step downhill. Then the network calculates forwards again, sees a smaller error and calculates back again. One round forwards and back is called a training step; a language model does millions."],
+      maker: ["Eén trainingsstap is: vooruit (forward pass), fout berekenen, terug (backward pass), en w ← w − η · ∂L/∂w voor alle gewichten. Terugrekenen kost ongeveer twee keer zoveel rekenwerk als vooruit rekenen.", "One training step is: forward pass, compute the loss, backward pass, and w ← w − η · ∂L/∂w for all weights. The backward pass costs roughly twice as much computation as the forward pass."]
+    },
+    {
+      kop: ["Reken het na: twee gewichten", "Work it out: two weights"],
+      tekst: ["Ingang 1, eerste gewicht a = 1, tweede gewicht b = 1. Het netwerk zegt 1 × a × b = 1, maar het moest 3 zijn. De fout is (1 − 3)² = 4. Hoe hard verandert de fout als de uitgang verandert? 2 × (1 − 3) = −4. Voor b vermenigvuldig je dat met wat er bij b binnenkwam: 1, dus −4. Voor a met b en de ingang: ook −4. Beide moeten dus omhoog.", "Input 1, first weight a = 1, second weight b = 1. The network says 1 × a × b = 1, but it should have been 3. The error is (1 − 3)² = 4. How hard does the error change when the output changes? 2 × (1 − 3) = −4. For b you multiply that by what came into b: 1, so −4. For a by b and the input: also −4. So both have to go up."],
+      bouwer: ["Met leersnelheid 0,1 gaat elk gewicht 0,1 × 4 = 0,4 omhoog: a en b worden 1,4. De uitgang wordt 1,4 × 1,4 = 1,96, de fout (1,96 − 3)² ≈ 1,08. Van 4 naar 1,08 in één stap.", "With learning rate 0.1 every weight goes up by 0.1 × 4 = 0.4: a and b become 1.4. The output becomes 1.4 × 1.4 = 1.96, the error (1.96 − 3)² ≈ 1.08. From 4 to 1.08 in one step."],
+      maker: ["Dit is de kettingregel: de helling voor a is de helling van de fout naar de uitgang, keer die van de uitgang naar de tussenwaarde, keer die van de tussenwaarde naar a. Terugrekenen hergebruikt elk tussenresultaat, zodat alle hellingen samen maar ongeveer twee keer zoveel werk kosten als één keer vooruit rekenen.", "This is the chain rule: the slope for a is the slope of the error with respect to the output, times that of the output with respect to the intermediate value, times that of the intermediate value with respect to a. Backpropagation reuses every intermediate result, so all the slopes together cost only about twice as much work as one forward pass."]
+    },
+    {
+      kop: ["Waarom trainen veel geheugen kost", "Why training takes a lot of memory"],
+      tekst: ["Om terug te kunnen rekenen, moet het netwerk onthouden wat er bij het vooruit rekenen in elke laag uitkwam. Bij een groot model zijn dat enorm veel tussengetallen. Daarom kost trainen veel meer geheugen dan alleen een antwoord geven.", "To be able to calculate backwards, the network has to remember what came out of every layer during the forward pass. For a big model those are enormous numbers of intermediate values. That is why training takes far more memory than just giving an answer."],
+      bouwer: ["Bij trainen bewaar je per laag de tussenuitkomsten, de hellingen en extra getallen voor de stapmethode. Dat is al gauw acht keer zoveel geheugen als de gewichten alleen, plus de tussenuitkomsten.", "During training you keep the intermediate results for every layer, the slopes and extra numbers for the step method. That is easily eight times as much memory as the weights alone, plus the intermediate results."],
+      maker: ["Met Adam en gewichten van 2 bytes kost trainen ruwweg 16 bytes per gewicht: het gewicht, de helling, twee lopende gemiddelden en een nauwkeurige kopie. Wie minder geheugen heeft, bewaart maar een deel van de tussenuitkomsten en rekent de rest opnieuw uit: minder geheugen, meer rekenwerk.", "With Adam and 2-byte weights, training costs roughly 16 bytes per weight: the weight, the slope, two running averages and a precise copy. With less memory you keep only part of the intermediate results and recompute the rest: less memory, more calculation."]
+    }
+  ],
+  proef: {
+    w: "terug",
+    kop: ["Proefje: reken mee", "Try it: calculate along"],
+    tekst: ["Ingang 1, gewicht 1 is 0,5, gewicht 2 is 2. Het doel is 3. Loop met Volgende rekenstap door de leerstap heen, en leer daarna verder tot de fout bijna nul is.", "Input 1, weight 1 is 0.5, weight 2 is 2. The target is 3. Walk through the learning step with Next calculation step, then keep learning until the mistake is almost zero."],
+    opdracht: ["Maak de fout kleiner dan 0,01.", "Make the mistake smaller than 0.01."]
+  },
+  vragen: [
+    {
+      q: ["Zet één leerstap van een netwerk met terugrekenen op volgorde.", "Put one learning step of a network with working backwards in order."],
+      opts: [
+        ["Vooruit rekenen: het netwerk geeft een antwoord", "Calculate forwards: the network gives an answer"],
+        ["De fout aan de uitgang bepalen", "Find the mistake at the output"],
+        ["Terug door het netwerk: elk gewicht krijgt zijn helling", "Back through the network: each weight gets its slope"],
+        ["Elk gewicht zet een stapje bergaf", "Each weight takes a small step downhill"]
+      ],
+      why: ["Terugrekenen begint bij de fout aan de uitgang; vandaar loop je laag voor laag terug. Pas als elk gewicht zijn helling weet, zetten ze allemaal een stapje bergaf, en dan rekent het netwerk opnieuw vooruit.", "Working backwards starts at the mistake at the output and goes back layer by layer. Only when every weight knows its slope do they all take a small step downhill, and then the network calculates forwards again."],
+      kind: "order"
+    },
+    {
+      q: ["Het signaal gaat terug langs een gewicht van 2. Wat gebeurt ermee?", "The signal goes back past a weight of 2. What happens to it?"],
+      opts: [
+        ["Het wordt keer 2 gedaan", "It is multiplied by 2"],
+        ["Er gaat 2 vanaf", "2 is subtracted from it"],
+        ["Het blijft hetzelfde", "It stays the same"],
+        ["Het wordt door 2 gedeeld", "It is divided by 2"]
+      ],
+      a: 0,
+      why: ["Terugrekenen is vermenigvuldigen met wat ertussen zit.", "Working backwards is multiplying by what is in between."]
+    },
+    {
+      q: ["Waarom niet elk gewicht apart uitproberen?", "Why not try each weight separately?"],
+      opts: [
+        ["Met miljarden gewichten duurt dat veel te lang", "With billions of weights that takes far too long"],
+        ["Dat geeft een verkeerd antwoord", "That gives a wrong answer"],
+        ["Gewichten mogen niet veranderen", "Weights may not change"],
+        ["Eén gewicht veranderen heeft altijd precies hetzelfde effect als alle gewichten veranderen", "Changing one weight always has exactly the same effect as changing all weights"]
+      ],
+      a: 0,
+      why: ["Terugrekenen vindt alle hellingen in één keer terug.", "Working backwards finds all slopes in one pass back."]
+    }
+  ],
+  kern: [
+    ["Terugrekenen geeft elk gewicht zijn deel van de schuld.", "Backpropagation gives each weight its share of the blame."],
+    ["Je begint bij de uitgang en geeft de fout door naar achteren, vermenigvuldigd met de gewichten.", "You start at the output and pass the error backwards, multiplied by the weights."],
+    ["Daarna zet elk gewicht een stapje bergaf, en het netwerk rekent opnieuw.", "Then every weight takes a step downhill, and the network calculates again."]
+  ]
+});

@@ -1,0 +1,86 @@
+import { les } from '../../les';
+
+export default les({
+  slug: "ai-een-taalmodel",
+  titel: ["Een taalmodel", "A language model"],
+  doel: ["Bouw een mini-chatbot die raadt welk woord er komt, en zie waarom dat soms klopt en soms niet.", "Build a mini chatbot that guesses which word comes next, and see why that is sometimes right and sometimes not."],
+  leer: ["Een taalmodel kiest steeds het volgende woord, op basis van wat het gelezen heeft.", "A language model keeps choosing the next word, based on what it has read."],
+  kaarten: [
+    {
+      kop: ["Raad het volgende woord", "Guess the next word"],
+      tekst: ["Een chatbot schrijft één woord tegelijk. Bij elk woord rekent hij uit welk woord waarschijnlijk volgt. Dan kiest hij er een, en begint opnieuw. Zo schrijft hij een hele zin, woord voor woord. Hij weet vooraf niet hoe de zin afloopt: elk nieuw woord hangt af van alle woorden ervoor.", "A chatbot writes one word at a time. For each word it calculates which word probably follows. Then it picks one, and starts again. That is how it writes a whole sentence, word by word. It does not know in advance how the sentence will end: every new word depends on all the words before it."],
+      bouwer: ["Een taalmodel schrijft één token tegelijk: een woord of een stukje ervan. Bij elk token rekent het voor alle mogelijke volgende tokens een kans uit. Het kiest er een, plakt het erachter en begint opnieuw.", "A language model writes one token at a time: a word or a piece of one. For every token it calculates a probability for all possible next tokens. It picks one, adds it to the end and starts again."],
+      maker: ["Een taalmodel schat P(volgend token | alle tokens ervoor). Tekst maken is herhaald bemonsteren uit die kansverdeling; elk gekozen token wordt deel van de invoer voor de volgende stap (autoregressief).", "A language model estimates P(next token | all tokens before it). Generating text is repeated sampling from that probability distribution; each chosen token becomes part of the input for the next step (autoregressive)."]
+    },
+    {
+      kop: ["Geleerd uit tekst", "Learned from text"],
+      tekst: ["Hoe weet hij wat waarschijnlijk is? Hij heeft heel veel tekst gelezen en geteld wat vaak na elkaar komt. Een echt taalmodel kijkt niet naar één woord terug, maar naar duizenden, met miljarden gewichten. Zo’n groot taalmodel heet ook een LLM (large language model).", "How does it know what is likely? It has read a huge amount of text and counted what often comes after what. A real language model looks back not at one word, but at thousands, with billions of weights. Such a large language model is also called an LLM."],
+      bouwer: ["De kansen komen uit training op heel veel tekst. Het mini-model in het proefje telt welk woord na welk woord komt. Een echt taalmodel kijkt naar duizenden tokens terug, met miljarden gewichten in plaats van een teltabel.", "The probabilities come from training on a huge amount of text. The mini model in the experiment counts which word follows which word. A real language model looks back over thousands of tokens, with billions of weights instead of a counting table."],
+      maker: ["Het proefje is een woordparenmodel (bigram): P(w₂ | w₁) = telling(w₁ w₂) / telling(w₁). Een transformer leert dezelfde soort kansen, maar met een context van duizenden tokens en geleerde embeddings in plaats van tellingen.", "The experiment is a word pair model (bigram): P(w₂ | w₁) = count(w₁ w₂) / count(w₁). A transformer learns the same kind of probabilities, but with a context of thousands of tokens and learned embeddings instead of counts."]
+    },
+    {
+      kop: ["Klinkt goed is nog niet waar", "Sounding right is not yet true"],
+      tekst: ["Een taalmodel kiest wat waarschijnlijk klinkt, niet wat waar is. Daarom kan een chatbot iets zeggen dat heel zeker klinkt en toch fout is. Controleren blijft jouw werk.", "A language model picks what sounds likely, not what is true. That is why a chatbot can say something that sounds very sure and is still wrong. Checking stays your job."],
+      bouwer: ["Een taalmodel kiest wat waarschijnlijk klinkt, niet wat waar is. Daarom kan een chatbot iets met grote zekerheid zeggen dat toch fout is (verzinnen, hallucineren). Controleren bij een tweede bron blijft jouw werk.", "A language model picks what sounds likely, not what is true. That is why a chatbot can say something with great confidence that is still wrong (making things up, hallucinating). Checking with a second source stays your job."],
+      maker: ["Het trainingsdoel beloont tekst die lijkt op de trainingsdata, niet feitelijke juistheid. Hoge kans en waarheid vallen vaak samen, maar niet altijd. Hoe zeker een antwoord klinkt, zegt weinig over hoe zeker het model werkelijk is.", "The training goal rewards text that resembles the training data, not factual correctness. High probability and truth often coincide, but not always. How certain an answer sounds says little about how certain the model really is."]
+    },
+    {
+      kop: ["Een voorbeeld: tellen wat volgt", "An example: counting what follows"],
+      tekst: ["Stel dat het model maar drie zinnen las: ik eet een appel, ik eet een peer en ik eet een appel. Na eet een kwam twee keer appel en één keer peer. Het model zegt dus: na eet een volgt appel met een kans van 2 op 3, en peer met 1 op 3. Zo telt het model, maar dan in miljarden zinnen en met veel meer woorden terug.", "Say the model read only three sentences: I eat an apple, I eat a pear and I eat an apple. After eat a(n) came apple twice and pear once. So the model says: after eat a(n) comes apple with a chance of 2 in 3, and pear with 1 in 3. That is how the model counts, but in billions of sentences and looking back over many more words."],
+      bouwer: ["Een model dat alleen naar het vorige woord kijkt, heet een bigrammodel: het telt welk woord na welk woord komt. Kans = aantal keer dat dit paar voorkwam / aantal keer dat het eerste woord voorkwam. Ons proefje is zo’n bigrammodel.", "A model that only looks at the previous word is called a bigram model: it counts which word comes after which. Chance = number of times this pair occurred / number of times the first word occurred. Our experiment is such a bigram model."],
+      maker: ["Een n-grammodel schat P(wₜ | de vorige n − 1 woorden) met tellingen. Bij grote n wordt bijna elke reeks uniek en is er niets meer te tellen. Een neuraal taalmodel lost dat op door woorden als vectoren te zien: een reeks die op een bekende reeks lijkt, krijgt vergelijkbare kansen.", "An n-gram model estimates P(wₜ | the previous n − 1 words) with counts. With large n almost every sequence is unique and there is nothing left to count. A neural language model solves that by treating words as vectors: a sequence that resembles a known one gets similar chances."]
+    },
+    {
+      kop: ["Waarom terugkijken zo belangrijk is", "Why looking back matters so much"],
+      tekst: ["Neem de zin: De sleutels die ik gisteren op de tafel bij de deur legde, zijn … Kijk je alleen naar het vorige woord, deur, dan weet je niet of er is of zijn moet komen. Pas als je terugkijkt naar sleutels, weet je: zijn. Daarom kijkt een echt taalmodel naar alle woorden die al geschreven zijn, en zoekt het uit welke ertoe doen.", "Take the sentence: The keys that I put on the table by the door yesterday are … If you only look at the previous word, yesterday, you do not know whether is or are should come. Only when you look back at keys do you know: are. That is why a real language model looks at all the words already written, and works out which ones matter."],
+      bouwer: ["Het deel van een taalmodel dat bepaalt welke eerdere woorden ertoe doen, heet aandacht (attention). Elk woord kijkt terug en geeft elk eerder woord een gewicht. Zo kan het model verbanden over lange afstand leggen.", "The part of a language model that decides which earlier words matter is called attention. Every word looks back and gives every earlier word a weight. That way the model can make connections over long distances."],
+      maker: ["Afhankelijkheden over lange afstand waren het grote probleem van oudere netwerken die woord voor woord lazen (RNN’s). De transformer (2017) laat elk token in één stap naar alle eerdere tokens kijken. Het hoofdstuk Onder de motorkap van AI rekent aandacht uit.", "Long-distance dependencies were the big problem of older networks that read word by word (RNNs). The transformer (2017) lets every token look at all earlier tokens in one step. The chapter Under the hood of AI works out attention."]
+    }
+  ],
+  proef: {
+    w: "words",
+    kop: ["Proefje: een mini-taalmodel", "Try it: a mini language model"],
+    tekst: ["Dit model las twaalf zinnen over Schakel en telde welk woord na welk woord komt. Kies een eerste woord en laat het verder schrijven.", "This model read twelve sentences about Schakel and counted which word comes after which. Choose a first word and let it write on."],
+    opdracht: ["Laat het model een zin van minstens zes woorden schrijven.", "Let the model write a sentence of at least six words."]
+  },
+  vragen: [
+    {
+      q: ["Hoe schrijft een taalmodel een antwoord?", "How does a language model write an answer?"],
+      opts: [
+        ["Steeds één woord, het meest passende na wat er al staat", "One word at a time, the best fit after what is already there"],
+        ["Het zoekt het antwoord op in een boek", "It looks the answer up in a book"],
+        ["Het bedenkt de hele zin in één keer", "It thinks up the whole sentence at once"],
+        ["Het schrijft eerst alle woorden door elkaar en sorteert ze daarna", "It writes all the words in a jumble and then sorts them"]
+      ],
+      a: 0,
+      why: ["Woord voor woord, telkens op basis van alles wat ervoor staat.", "Word by word, each time based on everything before it."]
+    },
+    {
+      q: ["Waarom kan een chatbot iets fouts zeker laten klinken?", "Why can a chatbot make something wrong sound sure?"],
+      opts: [
+        ["Hij kiest wat waarschijnlijk klinkt, niet wat waar is", "It picks what sounds likely, not what is true"],
+        ["Hij liegt expres", "It lies on purpose"],
+        ["Hij is kapot", "It is broken"],
+        ["Hij kan woorden alleen kiezen als ze feiten beschrijven", "It can only choose words if they describe facts"]
+      ],
+      a: 0,
+      why: ["Waarschijnlijk en waar zijn twee verschillende dingen.", "Likely and true are two different things."]
+    },
+    {
+      q: ["Wat heeft een taalmodel nodig om te leren?", "What does a language model need to learn?"],
+      opts: [
+        ["Heel veel tekst", "A huge amount of text"],
+        ["Een toetsenbord", "A keyboard"],
+        ["Een EEPROM", "An EEPROM"],
+        ["Alleen een lijst met antwoorden zonder voorbeeldzinnen", "Just a list of answers without example sentences"]
+      ],
+      a: 0,
+      why: ["Uit die tekst telt en leert hij welke woorden bij elkaar passen.", "From that text it counts and learns which words go together."]
+    }
+  ],
+  kern: [
+    ["Een taalmodel kiest steeds het volgende woord.", "A language model keeps choosing the next word."],
+    ["Wat waarschijnlijk is, heeft het geleerd uit heel veel tekst.", "What is likely, it learned from lots of text."],
+    ["Klinkt goed is nog niet waar: een chatbot kan zeker klinken en toch fout zijn.", "Sounding right is not the same as being true: a chatbot can sound sure and still be wrong."]
+  ]
+});

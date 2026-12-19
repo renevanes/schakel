@@ -1,0 +1,103 @@
+import { les } from '../../les';
+
+export default les({
+  slug: "ai-vak-ruis-toevoegen-uitgerekend",
+  titel: ["Ruis toevoegen, uitgerekend", "Adding noise, calculated"],
+  doel: ["Reken uit hoe een plaatje stap voor stap in ruis verandert, en wat een netwerk daarvan leert.", "Calculate how a picture turns into noise step by step, and what a network learns from that."],
+  leer: ["Een diffusiemodel leert bij elke hoeveelheid ruis te raden welke ruis erop zit. Met een vast schema weet je precies hoeveel beeld en hoeveel ruis er in elke stap zit.", "A diffusion model learns to guess at every amount of noise which noise is on it. With a fixed schedule you know exactly how much picture and how much noise there is in every step."],
+  kaarten: [
+    {
+      kop: ["Kapotmaken is makkelijk", "Breaking is easy"],
+      tekst: ["Een plaatje is een tabel met getallen. Tel je bij elk getal een klein beetje toeval op, dan wordt het plaatje iets korreliger. Doe dat duizend keer, dan is er niets meer van over: alleen nog sneeuw. Die kant op is het makkelijk. Een diffusiemodel leert de weg terug.", "A picture is a table of numbers. If you add a little bit of chance to every number, the picture gets a little grainier. Do that a thousand times, and nothing is left of it: only snow. That direction is easy. A diffusion model learns the way back."],
+      bouwer: ["De ruis is normaal verdeeld: meestal klein, soms groot, gemiddeld 0. Elke stap maakt het plaatje ook een heel klein beetje zwakker, zodat het totaal niet steeds groter wordt. Na 1000 stappen is elke pixel gewoon een toevalsgetal.", "The noise is normally distributed: usually small, sometimes large, 0 on average. Every step also makes the picture a tiny bit weaker, so the total does not keep growing. After 1000 steps every pixel is just a random number."],
+      maker: ["Per stap: xₜ = √(1 − βₜ) × xₜ₋₁ + √βₜ × ε, met ε uit N(0, 1) en een kleine βₜ. De variantie blijft dan 1 als het plaatje met variantie 1 begon. Zo beschreven in het DDPM-artikel uit 2020.", "Per step: xₜ = √(1 − βₜ) × xₜ₋₁ + √βₜ × ε, with ε from N(0, 1) and a small βₜ. The variance then stays 1 if the picture started with variance 1. Described this way in the DDPM paper from 2020."]
+    },
+    {
+      kop: ["In één keer naar stap t", "To step t in one go"],
+      tekst: ["Je hoeft die duizend stappen niet echt te doen. Er is een snelle formule: pixel na t stappen = √ᾱ × beeld + √(1 − ᾱ) × ruis. Daarin is ᾱ (alfa-streep) hoeveel van het beeld over is. Een pixel van 0,8 met ruis −0,5 en ᾱ = 0,5 wordt 0,71 × 0,8 + 0,71 × −0,5 = 0,21.", "You do not really have to do those thousand steps. There is a quick formula: pixel after t steps = √ᾱ × picture + √(1 − ᾱ) × noise. In it ᾱ (alpha bar) is how much of the picture is left. A pixel of 0.8 with noise −0.5 and ᾱ = 0.5 becomes 0.71 × 0.8 + 0.71 × −0.5 = 0.21."],
+      bouwer: ["ᾱ is het product van alle (1 − β) tot en met stap t. Omdat het optellen van normale ruis weer normale ruis geeft, kun je alle kleine stapjes samennemen tot één. Zo kun je bij het oefenen elke stap meteen maken.", "ᾱ is the product of all (1 − β) up to step t. Because adding normal noise gives normal noise again, you can combine all the small steps into one. That way you can make any step immediately when practising."],
+      maker: ["q(xₜ | x₀) = N(√ᾱₜ × x₀, (1 − ᾱₜ) × I). De kwadraten van de twee factoren tellen op tot 1, dus de spreiding blijft gelijk. Dat is waarom het √ is en niet gewoon ᾱ.", "q(xₜ | x₀) = N(√ᾱₜ × x₀, (1 − ᾱₜ) × I). The squares of the two factors add up to 1, so the spread stays the same. That is why it is √ and not simply ᾱ."]
+    },
+    {
+      kop: ["Het schema", "The schedule"],
+      tekst: ["Hoe snel het beeld verdwijnt, ligt vast in een schema. Een veelgebruikt schema volgt een cosinus: ᾱ = cos²(90° × t ÷ 1000). In het begin verdwijnt het beeld langzaam, in het midden sneller. Precies halverwege, bij stap 500, is ᾱ = 0,5: beeld en ruis zijn dan even sterk.", "How fast the picture disappears is fixed in a schedule. A common schedule follows a cosine: ᾱ = cos²(90° × t ÷ 1000). At the start the picture disappears slowly, in the middle faster. Exactly halfway, at step 500, ᾱ = 0.5: picture and noise are then equally strong."],
+      bouwer: ["De verhouding ᾱ ÷ (1 − ᾱ) heet de signaal-ruisverhouding. Bij stap 400 is die 1,9, bij 500 precies 1 en bij 600 nog 0,53. Het eerste schema was recht (lineair) en maakte de plaatjes te snel kapot, zodat de laatste honderden stappen bijna niets meer leerden.", "The ratio ᾱ ÷ (1 − ᾱ) is called the signal-to-noise ratio. At step 400 it is 1.9, at 500 exactly 1 and at 600 only 0.53. The first schedule was straight (linear) and destroyed the pictures too fast, so the last hundreds of steps hardly learned anything."],
+      maker: ["Men tekent schema’s vaak als de logaritme van de signaal-ruisverhouding tegen t. Grotere plaatjes hebben meer ruis nodig om echt onherkenbaar te worden, omdat naburige pixels samen het beeld nog verraden. Daarom schuift men het schema op bij hogere resolutie.", "Schedules are often drawn as the logarithm of the signal-to-noise ratio against t. Bigger pictures need more noise to become truly unrecognisable, because neighbouring pixels together still give the picture away. That is why the schedule is shifted at higher resolution."]
+    },
+    {
+      kop: ["Wat het netwerk oefent", "What the network practises"],
+      tekst: ["De oefening gaat zo: neem een echt plaatje, kies een willekeurige stap t, trek ruis en maak het ruizige plaatje met de formule. Geef het netwerk het ruizige plaatje en het getal t. Het moet de ruis raden die je erop deed. De fout is het verschil in het kwadraat.", "The exercise goes like this: take a real picture, pick a random step t, draw noise and make the noisy picture with the formula. Give the network the noisy picture and the number t. It has to guess the noise you put on it. The error is the difference squared."],
+      bouwer: ["Omdat je de ruis zelf maakte, ken je het goede antwoord altijd. Er zijn dus geen labels van mensen nodig, alleen veel plaatjes. Elk plaatje levert duizend verschillende oefeningen op, één per stap.", "Because you made the noise yourself, you always know the right answer. So no labels from people are needed, only many pictures. Every picture yields a thousand different exercises, one per step."],
+      maker: ["L = ‖ε − ε_θ(xₜ, t)‖². Gelijkwaardig kun je het schone beeld of een mengsel (v = √ᾱ × ε − √(1 − ᾱ) × x₀) laten voorspellen; dat laatste is stabieler bij veel ruis. Het gewicht per stap bepaalt waar het netwerk het hardst op let.", "L = ‖ε − ε_θ(xₜ, t)‖². Equivalently you can let it predict the clean picture or a mix (v = √ᾱ × ε − √(1 − ᾱ) × x₀); the latter is more stable with lots of noise. The weight per step determines what the network pays most attention to."]
+    },
+    {
+      kop: ["Terugrekenen", "Calculating back"],
+      tekst: ["Weet je de ruis, dan haal je het beeld terug: beeld = (pixel − √(1 − ᾱ) × ruis) ÷ √ᾱ. Voor onze pixel: (0,21 + 0,71 × 0,5) ÷ 0,71 = 0,8. Maar de gok van het netwerk is nooit perfect. Bij veel ruis wordt een kleine fout in de ruis een grote fout in het beeld, want je deelt door een klein getal.", "If you know the noise, you get the picture back: picture = (pixel − √(1 − ᾱ) × noise) ÷ √ᾱ. For our pixel: (0.21 + 0.71 × 0.5) ÷ 0.71 = 0.8. But the network’s guess is never perfect. With lots of noise a small error in the noise becomes a large error in the picture, because you divide by a small number."],
+      bouwer: ["Bij ᾱ = 0,01 deel je door 0,1: een fout van 0,1 in de ruis wordt bijna 1 in het beeld. Daarom haal je bij het maken niet alles in één keer weg, maar telkens een beetje, en kijk je dan opnieuw.", "At ᾱ = 0.01 you divide by 0.1: an error of 0.1 in the noise becomes almost 1 in the picture. That is why when generating you do not remove everything at once, but a little each time, and then look again."],
+      maker: ["De schatting van x₀ in één keer is wazig: het gemiddelde van alle plaatjes die bij deze ruis passen. Kleine stappen laten het netwerk die keuze geleidelijk maken. De voorspelde ruis is ook een schatting van de score ∇ log p(xₜ).", "The one-shot estimate of x₀ is blurry: the average of all pictures that fit this noise. Small steps let the network make that choice gradually. The predicted noise is also an estimate of the score ∇ log p(xₜ)."]
+    },
+    {
+      kop: ["Welk netwerk raadt de ruis?", "Which network guesses the noise?"],
+      tekst: ["Lang was het een U-vormig netwerk: eerst steeds kleiner en grover, dan weer groter en fijner, met bruggetjes tussen dezelfde maten. Zo ziet het zowel het grote geheel als de kleine korrels. Nieuwere beeldmakers gebruiken een transformer die het plaatje in stukjes leest, net als een taalmodel woorden.", "For a long time it was a U-shaped network: first smaller and coarser, then bigger and finer again, with little bridges between the same sizes. That way it sees both the big picture and the small grains. Newer image makers use a transformer that reads the picture in pieces, just like a language model reads words."],
+      bouwer: ["Het U-vormige netwerk heet U-Net. Het stapgetal t gaat er als rij getallen in, zodat het weet hoeveel ruis het moet verwachten. De transformer-versie heet een diffusietransformer en groeit beter mee met meer rekenkracht.", "The U-shaped network is called a U-Net. The step number t goes in as a row of numbers, so it knows how much noise to expect. The transformer version is called a diffusion transformer and scales better with more computing power."],
+      maker: ["t wordt een sinusvormige embedding die de normalisatie per laag bijstelt (schaal en verschuiving). Bij een diffusietransformer zijn het stukjes van 2 × 2 in een gecomprimeerde ruimte, zodat het aantal stukjes klein blijft.", "t becomes a sinusoidal embedding that adjusts the normalisation per layer (scale and shift). In a diffusion transformer the pieces are 2 × 2 in a compressed space, so the number of pieces stays small."]
+    }
+  ],
+  proef: {
+    w: "diepRuis",
+    kop: ["Proefje: hoeveel ruis is het?", "Try it: how much noise is it?"],
+    tekst: ["Een plaatje van 8 bij 8 met steeds meer ruis volgens het cosinusschema. Schuif de stap en kijk hoe sterk het beeld nog is tegenover de ruis.", "A picture of 8 by 8 with more and more noise according to the cosine schedule. Slide the step and see how strong the picture still is compared to the noise."],
+    opdracht: ["Zoek de stap waarbij beeld en ruis even sterk zijn.", "Find the step at which picture and noise are equally strong."]
+  },
+  vragen: [
+    {
+      q: ["Een pixel van 1 krijgt ruis 0 bij ᾱ = 0,25. Wat wordt de pixel?", "A pixel of 1 gets noise 0 at ᾱ = 0.25. What does the pixel become?"],
+      opts: [
+        ["0,5", "0.5"],
+        ["0,25", "0.25"],
+        ["1", "1"],
+        ["0,75", "0.75"]
+      ],
+      a: 0,
+      why: ["√0,25 × 1 + √0,75 × 0 = 0,5. Het beeld telt met de wortel van ᾱ.", "√0.25 × 1 + √0.75 × 0 = 0.5. The picture counts with the square root of ᾱ."]
+    },
+    {
+      q: ["Wat moet het netwerk bij het oefenen raden?", "What does the network have to guess when practising?"],
+      opts: [
+        ["De ruis die op het plaatje gezet is", "The noise that was put on the picture"],
+        ["Welk woord er onder het plaatje stond", "Which word was under the picture"],
+        ["Hoeveel stappen er nog komen", "How many steps are still to come"],
+        ["Of het plaatje echt of nep is", "Whether the picture is real or fake"]
+      ],
+      a: 0,
+      why: ["Het krijgt het ruizige plaatje en de stap, en raadt de ruis. Die ken je zelf, dus er zijn geen labels nodig.", "It gets the noisy picture and the step, and guesses the noise. You know it yourself, so no labels are needed."]
+    },
+    {
+      q: ["Waarom haal je de ruis niet in één keer weg?", "Why do you not remove the noise in one go?"],
+      opts: [
+        ["Een kleine gokfout wordt bij veel ruis groot", "A small guessing error grows big with lots of noise"],
+        ["Het netwerk mag maar één pixel per stap veranderen", "The network may only change one pixel per step"],
+        ["De formule werkt alleen bij stap 500", "The formula only works at step 500"],
+        ["Dan wordt het plaatje te groot voor het geheugen", "Then the picture becomes too big for the memory"]
+      ],
+      a: 0,
+      why: ["Je deelt door √ᾱ, en dat is klein bij veel ruis. Kleine stappen houden de fout klein.", "You divide by √ᾱ, and that is small with lots of noise. Small steps keep the error small."]
+    },
+    {
+      q: ["Zet één oefenstap van een diffusiemodel in de goede volgorde.", "Put one practice step of a diffusion model in the right order."],
+      opts: [
+        ["Neem een echt plaatje en kies een stap t", "Take a real picture and choose a step t"],
+        ["Trek ruis en maak het ruizige plaatje", "Draw noise and make the noisy picture"],
+        ["Laat het netwerk de ruis raden", "Let the network guess the noise"],
+        ["Stel de gewichten bij met het verschil", "Adjust the weights with the difference"]
+      ],
+      why: ["Eerst het voorbeeld maken, dan raden, dan bijstellen met de fout.", "First make the example, then guess, then adjust with the error."],
+      kind: "order"
+    }
+  ],
+  kern: [
+    ["Na t stappen is een pixel √ᾱ keer het beeld plus √(1 − ᾱ) keer ruis.", "After t steps a pixel is √ᾱ times the picture plus √(1 − ᾱ) times noise."],
+    ["Het netwerk oefent door bij elke hoeveelheid ruis de ruis te raden.", "The network practises by guessing the noise at every amount of noise."],
+    ["Bij veel ruis wordt een kleine gokfout groot, dus je haalt de ruis in stapjes weg.", "With lots of noise a small guessing error becomes big, so you remove the noise in steps."]
+  ]
+});

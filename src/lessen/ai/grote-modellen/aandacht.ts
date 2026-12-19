@@ -1,0 +1,86 @@
+import { les } from '../../les';
+
+export default les({
+  slug: "ai-aandacht",
+  titel: ["Aandacht", "Attention"],
+  doel: ["Ontdek hoe een taalmodel bij elk woord terugkijkt naar de eerdere woorden die ertoe doen.", "Discover how a language model looks back at the earlier words that matter for each word."],
+  leer: ["Aandacht (attention) geeft elk eerder woord een gewicht; samen tellen ze op tot 1.", "Attention gives every earlier word a weight; together they add up to 1."],
+  kaarten: [
+    {
+      kop: ["Waar wijst hij naar?", "What does it point to?"],
+      tekst: ["“De kat zat op de mat, want hij was moe.” Wie was moe: de kat of de mat? Jij weet het meteen. Het mini-taalmodel van eerder keek alleen naar het vorige woord, en kan dat dus niet weten. Een echt taalmodel kijkt bij elk woord terug naar alle woorden ervoor.", "“The cat sat on the mat, because it was tired.” Who was tired: the cat or the mat? You know straight away. The mini language model from before only looked at the previous word, so it cannot know. A real language model looks back at all earlier words for every word."],
+      bouwer: ["“De kat zat op de mat, want hij was moe.” Wie is hij? Een woordparenmodel kijkt alleen naar het vorige woord en weet het niet. Een transformer gebruikt aandacht (attention): elk token kijkt terug naar alle tokens ervoor.", "“The cat sat on the mat, because it was tired.” What is it? A word pair model only looks at the previous word and cannot know. A transformer uses attention: every token looks back at all the tokens before it."],
+      maker: ["Een woordparenmodel (bigram) heeft een context van 1. Aandacht geeft elk token toegang tot alle eerdere tokens in het contextvenster, met gewichten die per zin anders zijn.", "A word-pair model (bigram) has a context of 1. Attention gives every token access to all earlier tokens in the context window, with weights that differ per sentence."]
+    },
+    {
+      kop: ["Een vraag en een etiket", "A question and a label"],
+      tekst: ["Elk woord stelt een vraag, zoals “over welk ding ga ik?”. Elk eerder woord heeft een etiket, zoals “ik ben een dier”. Past de vraag goed bij het etiket, dan krijgt dat woord veel aandacht. Alle aandacht samen is 1: verdeel een taart over de woorden.", "Every word asks a question, like “which thing am I about?”. Every earlier word has a label, like “I am an animal”. If the question fits the label well, that word gets a lot of attention. All attention together is 1, like sharing out one cake among the words."],
+      bouwer: ["Elk token maakt een vraag (query), en elk eerder token een etiket (key). Past de vraag goed bij een etiket, dan krijgt dat token veel aandacht. De aandacht wordt verdeeld zodat alles samen 1 is, en het token haalt vooral informatie op bij wie veel aandacht kreeg.", "Every token makes a question (query), and every earlier token a label (key). If the question fits a label well, that token gets a lot of attention. Attention is divided so that it adds up to 1, and the token mostly collects information from those that got a lot of attention."],
+      maker: ["Elk token maakt drie vectoren: query q, key k en value v. Score = q·k / √d, daarna softmax over alle eerdere tokens. De uitvoer is de gewogen som van de values: Attention(Q, K, V) = softmax(QKᵀ/√d)·V (Vaswani en anderen, 2017).", "Every token makes three vectors: query q, key k and value v. Score = q·k / √d, then softmax over all earlier tokens. The output is the weighted sum of the values: Attention(Q, K, V) = softmax(QKᵀ/√d)·V (Vaswani and others, 2017)."]
+    },
+    {
+      kop: ["Veel soorten aandacht tegelijk", "Many kinds of attention at once"],
+      tekst: ["Een taalmodel heeft niet één maar tientallen aandachtskoppen naast elkaar. De een let op wie “hij” is, een ander op de tijd van het werkwoord, een derde op wat er tussen haakjes staat. Niemand vertelde welke: dat leerden ze zelf.", "A language model has not one but dozens of attention heads side by side. One watches who “it” is, another the tense of the verb, a third what is between brackets. Nobody told them which: they learned that themselves."],
+      bouwer: ["Een transformer heeft tientallen aandachtskoppen (attention heads) naast elkaar. De een let op wie hij is, een ander op de tijd van het werkwoord. Niemand stelde dat in: elke kop leerde zelf waar hij op let.", "A transformer has dozens of attention heads side by side. One tracks who it refers to, another the tense of the verb. Nobody set that up: each head learned by itself what to pay attention to."],
+      maker: ["Multi-head attention: h aandachtskoppen met elk eigen Q-, K- en V-gewichten, waarvan de uitvoer wordt samengevoegd. Onderzoek (interpretability) vindt aandachtskoppen die bijvoorbeeld kopiëren of naar het vorige token kijken.", "Multi-head attention: h heads each with their own Q, K and V weights, whose outputs are concatenated. Research (interpretability) finds heads that, for example, copy or look at the previous token."]
+    },
+    {
+      kop: ["Reken het na: aandacht verdelen", "Work it out: dividing attention"],
+      tekst: ["Het woord hij stelt zijn vraag aan de zeven woorden ervoor. Bij kat past die vraag goed: score 4. Bij mat matig: score 2. Bij de andere vijf woorden slecht: score 0. Die scores worden aandacht die samen 1 is: kat krijgt ongeveer 0,8, mat 0,1 en de andere vijf samen bijna 0,1. Het model haalt dus vooral informatie op bij kat.", "The word he asks its question to the seven words before it. With cat the question fits well: score 4. With mat moderately: score 2. With the other five words badly: score 0. Those scores become attention that adds up to 1: cat gets about 0.8, mat 0.1 and the other five together almost 0.1. So the model mainly fetches information from cat."],
+      bouwer: ["De score is het product van de vraag (query) van het ene woord en het etiket (key) van het andere. Softmax maakt van de scores getallen tussen 0 en 1 die samen 1 zijn. Daarmee meng je de inhoud (value) van de woorden.", "The score is the product of one word’s question (query) and the other’s label (key). Softmax turns the scores into numbers between 0 and 1 that add up to 1. With those you mix the content (value) of the words."],
+      maker: ["Aandacht = softmax(Q × Kᵀ ÷ √d) × V. Delen door de wortel van de lengte d van de vectoren voorkomt dat de scores te groot worden, waardoor softmax bijna alles op één woord zou zetten. Een masker zet de scores voor latere woorden op min oneindig, zodat het model niet vooruit kan kijken.", "Attention = softmax(Q × Kᵀ ÷ √d) × V. Dividing by the square root of the length d of the vectors stops the scores getting too big, which would make softmax put almost everything on one word. A mask sets the scores for later words to minus infinity, so the model cannot look ahead."]
+    },
+    {
+      kop: ["Waarom lange teksten duur zijn", "Why long texts are expensive"],
+      tekst: ["Elk woord kijkt terug naar alle woorden ervoor. Bij 10 woorden zijn dat samen ongeveer 50 vergelijkingen. Bij 1000 woorden ongeveer een half miljoen. Een twee keer zo lange tekst kost dus ongeveer vier keer zoveel werk voor de aandacht. Daarom heeft een chatbot een grens aan hoeveel tekst hij tegelijk kan lezen.", "Every word looks back at all the words before it. With 10 words that is about 50 comparisons together. With 1000 words about half a million. A text twice as long therefore costs about four times as much work for attention. That is why a chatbot has a limit to how much text it can read at once."],
+      bouwer: ["Die grens heet het contextvenster: het aantal stukjes tekst dat het model tegelijk kan bekijken. Valt het begin van je gesprek daarbuiten, dan is dat voor het model verdwenen.", "That limit is called the context window: the number of pieces of text the model can look at at once. If the start of your conversation falls outside it, that part has disappeared for the model."],
+      maker: ["Het werk voor aandacht groeit met het kwadraat van het aantal stukjes tekst. Tijdens het schrijven bewaart het model de keys en values van eerdere woorden, zodat elk nieuw woord alleen zelf nog terug hoeft te kijken. Slim rekenen in blokjes zorgt dat het minder geheugen kost.", "The work for attention grows with the square of the number of pieces of text. While writing, the model keeps the keys and values of earlier words, so every new word only has to look back itself. Clever calculation in small blocks makes it take less memory."]
+    }
+  ],
+  proef: {
+    w: "aandacht",
+    kop: ["Proefje: waar kijkt elk woord naar?", "Try it: what does each word look at?"],
+    tekst: ["Tik op een woord. De balkjes laten zien hoeveel aandacht het geeft aan elk woord ervoor, en aan zichzelf. Samen is het 100%.", "Tap a word. The bars show how much attention it gives to every word before it, and to itself. Together it is 100%."],
+    opdracht: ["Zoek uit naar welk woord hij de meeste aandacht geeft.", "Find out which word “it” gives the most attention to."]
+  },
+  vragen: [
+    {
+      q: ["Waarom heeft een taalmodel aandacht nodig?", "Why does a language model need attention?"],
+      opts: [
+        ["Om te weten welke eerdere woorden belangrijk zijn voor dit woord", "To know which earlier words matter for this word"],
+        ["Om sneller te typen", "To type faster"],
+        ["Om woorden te tellen", "To count words"],
+        ["Om alle eerdere woorden precies even zwaar te laten meetellen", "To make every earlier word count exactly as much"]
+      ],
+      a: 0,
+      why: ["Zo weet het bijvoorbeeld dat hij over de kat gaat.", "That is how it knows, for example, that it refers to the cat."]
+    },
+    {
+      q: ["Een woord geeft 70% aandacht aan kat en 20% aan mat. Hoeveel aan de rest samen?", "A word gives 70% attention to cat and 20% to mat. How much to the rest together?"],
+      opts: [
+        ["10%", "10%"],
+        ["0%", "0%"],
+        ["90%", "90%"],
+        ["30%", "30%"]
+      ],
+      a: 0,
+      why: ["Alle aandacht samen is 100%.", "All attention together is 100%."]
+    },
+    {
+      q: ["Wie bepaalt waar een aandachtskop op let?", "Who decides what an attention head watches?"],
+      opts: [
+        ["Het model leert het zelf", "The model learns it itself"],
+        ["De makers schrijven het voor", "The makers prescribe it"],
+        ["De gebruiker kiest het", "The user chooses it"],
+        ["Elke kop kiest willekeurig een ander woord en verandert dat nooit", "Each head randomly chooses a different word and never changes it"]
+      ],
+      a: 0,
+      why: ["De vraag- en etiketgewichten zijn gewone gewichten die leren.", "The question and label weights are ordinary weights that learn."]
+    }
+  ],
+  kern: [
+    ["Aandacht (attention) laat elk woord kijken naar de woorden ervoor.", "Attention lets each word look at the words before it."],
+    ["Elk eerder woord krijgt een gewicht, en samen tellen die op tot 1.", "Each earlier word gets a weight, and together they add up to 1."],
+    ["Een taalmodel heeft tientallen aandachtskoppen die elk op iets anders letten.", "A language model has dozens of attention heads that each look at something else."]
+  ]
+});

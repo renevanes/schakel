@@ -1,0 +1,86 @@
+import { les } from '../../les';
+
+export default les({
+  slug: "ai-hoe-fout-is-fout",
+  titel: ["Hoe fout is fout?", "How wrong is wrong?"],
+  doel: ["Leer hoe een AI zijn fout meet als één getal, zodat hij weet of hij beter wordt.", "Learn how an AI measures its mistake as one number, so it knows whether it is getting better."],
+  leer: ["De fout is alle verschillen in het kwadraat, opgeteld. Leren is die fout kleiner maken.", "The mistake is all the differences squared, added up. Learning is making that mistake smaller."],
+  kaarten: [
+    {
+      kop: ["Leren is: minder fout", "Learning is: less wrong"],
+      tekst: ["Bij Leren van voorbeelden telde het neuron alleen goed of fout. Een echt netwerk wil weten hóé fout het zit. Zegt het 7 en moest het 8 zijn, dan is dat bijna goed. Zegt het 2, dan zit het er ver naast. Dat verschil is de fout.", "In Learning from examples the neuron only counted right or wrong. A real network wants to know how wrong it is. If it says 7 and it should be 8, that is almost right. If it says 2, it is way off. That difference is the mistake."],
+      bouwer: ["Bij Leren van voorbeelden telde alleen goed of fout. Een echt netwerk meet hoe ver de voorspelling van het goede antwoord af zit. Zegt het 7 en moest het 8 zijn, dan is de fout klein. Zegt het 2, dan is de fout groot.", "In Learning from examples only right or wrong counted. A real network measures how far the prediction is from the right answer. If it says 7 and it should be 8, the error is small. If it says 2, the error is big."],
+      maker: ["Een netwerk geeft een voorspelling ŷ, het goede antwoord is y. Het verschil per voorbeeld is ŷ − y. Een getal dat zegt hoe fout het netwerk in totaal zit, heet de verliesfunctie (loss). Leren is de gewichten zo kiezen dat die zo klein mogelijk wordt.", "A network gives a prediction ŷ, the right answer is y. The difference per example is ŷ − y. A number that says how wrong the network is overall is called the loss function. Learning is choosing the weights so that it becomes as small as possible."]
+    },
+    {
+      kop: ["In het kwadraat", "Squared"],
+      tekst: ["Je telt de verschillen op, maar eerst keer zichzelf (in het kwadraat). Dan is te veel net zo fout als te weinig: −2 en +2 worden allebei 4. En een groot verschil telt extra zwaar: 1 wordt 1, maar 3 wordt 9.", "You add up the differences, but first you multiply each one by itself (squaring). Then too much is just as wrong as too little: −2 and +2 both become 4. And a big difference counts extra heavily: 1 becomes 1, but 3 becomes 9."],
+      bouwer: ["Je neemt elk verschil in het kwadraat (keer zichzelf) en telt alles op. Zo is te veel net zo fout als te weinig: −2 en +2 worden allebei 4. Grote fouten tellen extra zwaar: 3 wordt 9.", "You square each difference (multiply it by itself) and add everything up. That way too much is as wrong as too little: −2 and +2 both become 4. Big errors count extra: 3 becomes 9."],
+      maker: ["De gebruikelijke fout bij getallen is de som (of het gemiddelde) van de kwadraten: L = Σ (ŷᵢ − yᵢ)². Het kwadraat maakt elk verschil positief en straft grote fouten zwaarder (mean squared error). Bij kiezen tussen klassen gebruik je meestal kruisentropie (cross-entropy).", "The usual loss for numbers is the sum (or mean) of the squares: L = Σ (ŷᵢ − yᵢ)². Squaring makes every difference positive and punishes big errors harder (mean squared error). For choosing between classes you usually use cross-entropy."]
+    },
+    {
+      kop: ["Eén getal om te volgen", "One number to follow"],
+      tekst: ["Zo krijgt het hele netwerk één getal: de fout. De rekenregel die dat getal maakt, heet de verliesfunctie. Bij een taalmodel met miljarden gewichten is dat nog steeds zo. Alles wat het leren doet, is dat ene getal steeds een beetje kleiner maken.", "That way the whole network gets one number: the mistake. The rule that makes that number is called the loss function. In a language model with billions of weights that is still the case. Everything learning does is make that one number a little smaller each time."],
+      bouwer: ["Zo krijgt het hele netwerk één getal: de totale fout (het verlies, loss). Ook bij een taalmodel met miljarden gewichten is dat zo. Trainen betekent: dat ene getal steeds een beetje kleiner maken.", "That way the whole network gets one number: the total error (the loss). Even a language model with billions of weights works like that. Training means: making that one number a little smaller again and again."],
+      maker: ["Training is optimalisatie: zoek de parameters θ waarvoor L(θ) minimaal is. Omdat L één getal is, kun je de helling van L naar elke parameter uitrekenen. Daarover gaan de volgende lessen.", "Training is optimisation: find the parameters θ for which L(θ) is minimal. Because L is a single number, you can compute the slope of L with respect to every parameter. That is what the next lessons are about."]
+    },
+    {
+      kop: ["Reken het na: drie voorbeelden", "Work it out: three examples"],
+      tekst: ["Een netwerk voorspelt 7, 5 en 2. De goede antwoorden zijn 8, 5 en 4. De verschillen zijn −1, 0 en −2. In het kwadraat wordt dat 1, 0 en 4. Opgeteld is dat 5, en gedeeld door de drie voorbeelden 1,67. Na een leerstap zegt het netwerk 8, 5 en 3: de fout zakt naar 0,33.", "A network predicts 7, 5 and 2. The right answers are 8, 5 and 4. The differences are −1, 0 and −2. Squared that becomes 1, 0 and 4. Added up that is 5, and divided by the three examples 1.67. After one learning step the network says 8, 5 and 3: the error drops to 0.33."],
+      bouwer: ["Het gemiddelde van de kwadraten heet de gemiddelde kwadratische fout. Je deelt door het aantal voorbeelden, zodat de fout niet groter wordt alleen omdat je meer voorbeelden hebt.", "The average of the squares is called the mean squared error. You divide by the number of examples, so the error does not grow just because you have more examples."],
+      maker: ["MSE = (1/n) × de som van (y − ŷ)². De afgeleide naar ŷ is 2(ŷ − y)/n: hoe verder ernaast, hoe harder de duw terug. Door het kwadraat telt één uitschieter zwaar mee; daarom gebruikt men soms de absolute fout of de Huber-fout.", "MSE = (1/n) × the sum of (y − ŷ)². The derivative with respect to ŷ is 2(ŷ − y)/n: the further off, the harder the push back. Because of the square one outlier counts heavily; that is why people sometimes use the absolute error or the Huber error."]
+    },
+    {
+      kop: ["De fout bij kiezen", "The error when choosing"],
+      tekst: ["Bij een vraag als ‘is dit een kat of een hond?’ zegt een netwerk geen getal, maar kansen: 70 procent kat, 30 procent hond. Was het een kat, dan is 70 procent best goed, maar 99 procent was beter. Bij zulke vragen meet je de fout aan de kans die het netwerk aan het goede antwoord gaf: hoe lager die kans, hoe groter de fout.", "For a question like ‘is this a cat or a dog?’ a network does not give a number, but chances: 70 per cent cat, 30 per cent dog. If it was a cat, 70 per cent is quite good, but 99 per cent would have been better. For such questions you measure the error by the chance the network gave the right answer: the lower that chance, the bigger the error."],
+      bouwer: ["Deze fout heet de kruisentropie. Gaf het netwerk het goede antwoord 100 procent, dan is de fout 0. Bij 50 procent is hij 0,69, bij 1 procent al 4,6. Heel zeker zijn en toch fout zitten, wordt dus zwaar bestraft.", "This error is called cross-entropy. If the network gave the right answer 100 per cent, the error is 0. At 50 per cent it is 0.69, at 1 per cent already 4.6. Being very sure and still wrong is punished heavily."],
+      maker: ["Kruisentropie = −ln(p), met p de kans voor het goede antwoord. Een taalmodel leert precies hiermee: bij elk stukje tekst is de fout −ln van de kans die het aan het echte volgende stukje gaf. e tot de macht het gemiddelde daarvan heet de perplexiteit.", "Cross-entropy = −ln(p), with p the chance for the right answer. A language model learns with exactly this: for every piece of text the error is −ln of the chance it gave the real next piece. e to the power of the average of that is called the perplexity."]
+    }
+  ],
+  proef: {
+    w: "fout",
+    kop: ["Proefje: leg de beste lijn", "Try it: draw the best line"],
+    tekst: ["Vijf punten, en jij legt er een rechte lijn door met een helling en een begin. De rode streepjes zijn de verschillen. De fout is die verschillen in het kwadraat, opgeteld.", "Five points, and you draw a straight line through them with a slope and a start. The red dashes are the differences. The mistake is those differences squared, added up."],
+    opdracht: ["Maak de fout zo klein als het kan: 1,25 of minder.", "Make the mistake as small as possible: 1.25 or less."]
+  },
+  vragen: [
+    {
+      q: ["Het netwerk zegt 6, het goede antwoord is 4. Hoe groot is de fout in het kwadraat?", "The network says 6, the right answer is 4. How big is the squared mistake?"],
+      opts: [
+        ["4", "4"],
+        ["2", "2"],
+        ["−2", "−2"],
+        ["36", "36"]
+      ],
+      a: 0,
+      why: ["Het verschil is 2, en 2 × 2 = 4.", "The difference is 2, and 2 × 2 = 4."]
+    },
+    {
+      q: ["Waarom in het kwadraat?", "Why squared?"],
+      opts: [
+        ["Dan telt te veel net zo als te weinig, en grote fouten tellen zwaarder", "Then too much counts the same as too little, and big mistakes count more"],
+        ["Dan wordt de fout kleiner", "Then the mistake gets smaller"],
+        ["Dan rekent de computer sneller", "Then the computer calculates faster"],
+        ["Dan vallen een even grote plus- en minfout tegen elkaar weg", "Then equally large positive and negative errors cancel out"]
+      ],
+      a: 0,
+      why: ["−2 en +2 worden allebei 4, en 3 telt als 9.", "−2 and +2 both become 4, and 3 counts as 9."]
+    },
+    {
+      q: ["Wat doet leren met de fout?", "What does learning do with the mistake?"],
+      opts: [
+        ["Het maakt hem stapje voor stapje kleiner", "It makes it smaller step by step"],
+        ["Het maakt hem nul in één keer", "It makes it zero in one go"],
+        ["Het negeert hem", "It ignores it"],
+        ["Het verandert het goede antwoord zodat de voorspelling klopt", "It changes the correct answer to match the prediction"]
+      ],
+      a: 0,
+      why: ["Alle leren draait om dat ene getal omlaag krijgen.", "All learning is about getting that one number down."]
+    }
+  ],
+  kern: [
+    ["Een netwerk wil weten hoe fout het zit, niet alleen of het fout is.", "A network wants to know how wrong it is, not just whether it is wrong."],
+    ["De fout is alle verschillen in het kwadraat, opgeteld: te veel en te weinig tellen even zwaar.", "The error is all the differences squared and added: too much and too little count equally."],
+    ["De rekenregel die dat ene getal maakt, heet de verliesfunctie.", "The rule that produces that one number is called the loss function."]
+  ]
+});

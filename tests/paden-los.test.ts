@@ -1,6 +1,6 @@
 import { expect, test } from 'vitest';
 import { RULE_OR_LEARNED } from '../src/ai-core';
-import { AI_NIVEAUS } from '../src/content/ai-niveaus';
+import { AI_LESSEN, AI_TECH_LESSEN } from '../src/lessen/ai';
 import { vaktermenEn } from '../src/content/en-vaktermen';
 import { nl } from '../src/content/nl';
 import { en } from '../src/content/en';
@@ -34,7 +34,7 @@ test('paden buiten Computer bouwen noemen geen eigen computer', () => {
     for (const c of [nl, en]) for (const L of pathLessons(c, p)) bad.push(...fout(p.key + '/' + L.slug, JSON.stringify(L)));
     if (PAD_PROGRAMMA[p.key]) bad.push(...fout(p.key + '/padpagina', JSON.stringify(PAD_PROGRAMMA[p.key])));
   }
-  bad.push(...fout('AI-niveaus', JSON.stringify(AI_NIVEAUS)), ...fout('Regels of geleerd', JSON.stringify(RULE_OR_LEARNED)));
+  bad.push(...fout('AI-lessen', JSON.stringify([...AI_LESSEN, ...AI_TECH_LESSEN])), ...fout('Regels of geleerd', JSON.stringify(RULE_OR_LEARNED)));
   expect(bad).toEqual([]);
 });
 

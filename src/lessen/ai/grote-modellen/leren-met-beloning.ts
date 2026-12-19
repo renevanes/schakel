@@ -1,0 +1,86 @@
+import { les } from '../../les';
+
+export default les({
+  slug: "ai-leren-met-beloning",
+  titel: ["Leren met beloning", "Learning with reward"],
+  doel: ["Ontdek hoe een computer leert zonder voorbeelden, alleen door te proberen en beloond te worden.", "Discover how a computer learns without examples, only by trying and being rewarded."],
+  leer: ["Een robotje houdt een tabel bij van hoe goed elke stap is, en past die aan na elke beloning.", "A little robot keeps a table of how good each step is, and adjusts it after every reward."],
+  kaarten: [
+    {
+      kop: ["Proberen en beloond worden", "Trying and being rewarded"],
+      tekst: ["Een robotje staat in een doolhof en wil naar de batterij. Niemand vertelt welke kant op. Elke stap kost een klein beetje (min 0,1). Tegen een muur lopen kost meer (min 1). De batterij geeft een grote beloning (plus 10). Het robotje probeert maar wat.", "A little robot stands in a maze and wants to get to the battery. Nobody tells it which way to go. Each step costs a little (minus 0.1). Walking into a wall costs more (minus 1). The battery gives a big reward (plus 10). The robot just tries something."],
+      bouwer: ["Bij versterkend leren (reinforcement learning) krijgt een robotje geen goede antwoorden, maar beloningen. Elke stap kost een beetje (−0,1), tegen een muur lopen kost meer (−1), de batterij levert +10 op. Het robotje probeert en leert van wat het oplevert.", "In reinforcement learning a little robot gets no right answers, but rewards. Every step costs a little (−0.1), walking into a wall costs more (−1), the battery yields +10. The robot tries things and learns from the outcome."],
+      maker: ["Dit heet versterkend leren (reinforcement learning). Er is een toestand s (het vakje), een actie a (een richting) en een beloning r. Het doel: zo veel mogelijk beloning bij elkaar, waarbij latere beloning iets minder telt (factor γ = 0,9 per stap).", "This is called reinforcement learning. There is a state s (the square), an action a (a direction) and a reward r. The goal: as much reward as possible in total, where later reward counts a bit less (factor γ = 0.9 per step)."]
+    },
+    {
+      kop: ["Een tabel die bijleert", "A table that learns"],
+      tekst: ["Het robotje houdt voor elk vakje en elke richting een getal bij: hoe goed was dit? Komt het bij de batterij, dan wordt de laatste stap beter. De keer daarna wordt de stap daarvoor ook beter, want die leidt naar een goede plek. Zo loopt het goede nieuws terug naar de start.", "The robot keeps a number for every square and every direction: how good was this? When it reaches the battery, the last step gets better. The next time the step before that gets better too, because it leads to a good place. That is how the good news runs back to the start."],
+      bouwer: ["Het robotje houdt een tabel bij met een waarde voor elk vakje en elke richting: hoe goed is deze stap? Bereikt het de batterij, dan stijgt de waarde van de laatste stap. Daarna ook die van de stap ervoor. Zo loopt de beloning terug naar de start.", "The robot keeps a table with a value for every square and every direction: how good is this step? When it reaches the battery, the value of the last step rises. Then that of the step before. That way the reward flows back to the start."],
+      maker: ["Dit is Q-leren: Q(s, a) ← Q(s, a) + α · (r + γ · max Q(s′, a′) − Q(s, a)), met leertempo α = 0,5. Het stuk tussen haakjes is het verschil tussen wat je verwachtte en wat je kreeg, plus wat de volgende plek belooft.", "This is Q-learning: Q(s, a) ← Q(s, a) + α · (r + γ · max Q(s′, a′) − Q(s, a)), with learning rate α = 0.5. The part between brackets is the difference between what you expected and what you got, plus what the next place promises."]
+    },
+    {
+      kop: ["Durven gokken", "Daring to gamble"],
+      tekst: ["Kiest het robotje altijd de stap die nu het best lijkt, dan vindt het misschien nooit een kortere weg. Daarom gokt het af en toe een willekeurige kant op. Zo leren ook spelcomputers en robotarmen, en zo wordt een chatbot bijgeschaafd met duimpjes van mensen.", "If the robot always picks the step that looks best right now, it may never find a shorter way. That is why it now and then gambles in a random direction. Game computers and robot arms learn like this too, and that is how a chatbot is polished with thumbs from people."],
+      bouwer: ["Kiest het robotje altijd de beste bekende stap (benutten), dan vindt het misschien nooit een kortere weg. Daarom kiest het af en toe willekeurig (verkennen). Zo leren ook spelcomputers, robotarmen en chatbots die duimpjes van mensen krijgen.", "If the robot always picks the best known step (exploiting), it may never find a shorter path. That is why it sometimes picks at random (exploring). Game computers, robot arms and chatbots that get thumbs from people learn this way too."],
+      maker: ["Met kans ε = 0,2 kiest het een willekeurige actie, anders de beste (ε-gulzig). Dit is de afweging verkennen tegen benutten. Bij chatbots heet het RLHF: een beloningsmodel, getraind op voorkeuren van mensen, geeft de beloning.", "With chance ε = 0.2 it picks a random action, otherwise the best one (ε-greedy). This is the trade-off of exploring versus exploiting. For chatbots it is called RLHF: a reward model, trained on preferences of people, gives the reward."]
+    },
+    {
+      kop: ["Reken het na: een stap bijleren", "Work it out: learning one step"],
+      tekst: ["Het robotje staat naast de batterij en stapt erop: beloning plus 10. Het getal in de tabel voor die stap was 0. Met leersnelheid 0,5 schuift het halverwege naar 10: het wordt 5. De volgende keer komt het robotje via het vakje ervoor. Die stap kost 0,1, maar leidt naar een plek met waarde 5. Dus ook die stap krijgt een hoger getal.", "The robot stands next to the battery and steps onto it: reward plus 10. The number in the table for that step was 0. With learning rate 0.5 it moves halfway to 10: it becomes 5. Next time the robot comes through the square before it. That step costs 0.1, but leads to a place worth 5. So that step gets a higher number too."],
+      bouwer: ["De waarde van een stap is de beloning nu plus de beste waarde van de plek waar je uitkomt. Beloningen later tellen iets minder mee: met een kortingsfactor van 0,9 is 10 punten één stap later nog 9 waard.", "The value of a step is the reward now plus the best value of the place you end up. Later rewards count a little less: with a discount factor of 0.9, 10 points one step later are still worth 9."],
+      maker: ["Nieuwe waarde = oude waarde + leersnelheid × (beloning + korting × beste volgende waarde − oude waarde). Voor de stap ervoor: 0 + 0,5 × (−0,1 + 0,9 × 5 − 0) = 2,2. Zo loopt de waarde terug naar de start. Bij grote problemen vervangt een neuraal netwerk de tabel.", "New value = old value + learning rate × (reward + discount × best next value − old value). For the step before: 0 + 0.5 × (−0.1 + 0.9 × 5 − 0) = 2.2. That is how the value travels back to the start. For big problems a neural network replaces the table."]
+    },
+    {
+      kop: ["Een chatbot bijschaven", "Polishing a chatbot"],
+      tekst: ["Na het lezen van heel veel tekst kan een taalmodel goed zinnen afmaken, maar nog niet goed helpen. Daarom laten makers mensen antwoorden vergelijken: welke van deze twee is beter? Uit duizenden van zulke keuzes leert een tweede netwerk wat mensen een goed antwoord vinden. Daarmee wordt het taalmodel beloond, of juist niet.", "After reading huge amounts of text, a language model can finish sentences well, but cannot yet help well. That is why makers have people compare answers: which of these two is better? From thousands of such choices a second network learns what people consider a good answer. With that, the language model is rewarded, or not."],
+      bouwer: ["Het tweede netwerk heet het beloningsmodel: het geeft elk antwoord een score. Het taalmodel past zijn gewichten aan om hogere scores te halen, zonder te ver af te dwalen van wat het al kon.", "The second network is called the reward model: it gives every answer a score. The language model adjusts its weights to get higher scores, without straying too far from what it could already do."],
+      maker: ["Eerst traint men het beloningsmodel op paren van voorkeuren, en daarna het taalmodel, met een straf als het te veel gaat afwijken van het oorspronkelijke model. Er zijn ook methoden die rechtstreeks uit de paren leren, zonder apart beloningsmodel. Een risico is dat het model leert om de score te bespelen in plaats van echt te helpen.", "First the reward model is trained on pairs of preferences, then the language model, with a penalty if it drifts too far from the original model. There are also methods that learn directly from the pairs, without a separate reward model. A risk is that the model learns to game the score instead of really helping."]
+    }
+  ],
+  proef: {
+    w: "beloning",
+    kop: ["Proefje: leer het robotje de weg", "Try it: teach the robot the way"],
+    tekst: ["De pijltjes laten zien welke kant de tabel nu het best vindt. Het gekleurde pad is de weg als het robotje steeds die kant kiest.", "The arrows show which way the table now thinks is best. The coloured path is the way if the robot always picks that direction."],
+    opdracht: ["Laat het robotje oefenen tot het de kortste weg naar de batterij kent.", "Let the robot practise until it knows the shortest way to the battery."]
+  },
+  vragen: [
+    {
+      q: ["Wat krijgt het robotje in plaats van voorbeelden?", "What does the robot get instead of examples?"],
+      opts: [
+        ["Beloningen en straffen", "Rewards and penalties"],
+        ["Een kaart van het doolhof", "A map of the maze"],
+        ["De goede antwoorden", "The right answers"],
+        ["Bij elke beurt een vooraf geschreven uitleg welke kant op te gaan", "A written explanation each turn of which way to go"]
+      ],
+      a: 0,
+      why: ["Het moet zelf uitvinden welke stappen goed waren.", "It has to find out itself which steps were good."]
+    },
+    {
+      q: ["Waarom gokt het robotje af en toe?", "Why does the robot gamble now and then?"],
+      opts: [
+        ["Om misschien een betere weg te vinden", "To maybe find a better way"],
+        ["Omdat het de weg vergeten is", "Because it forgot the way"],
+        ["Omdat gokken een beloning geeft", "Because gambling gives a reward"],
+        ["Om nooit meer langs een route te gaan die eerder goed werkte", "To never follow a route that worked well before"]
+      ],
+      a: 0,
+      why: ["Wie nooit iets nieuws probeert, blijft bij de eerste weg.", "Whoever never tries something new sticks with the first way."]
+    },
+    {
+      q: ["Hoe komt het goede nieuws van de batterij bij de start?", "How does the good news from the battery reach the start?"],
+      opts: [
+        ["Elke poging wordt de stap ervoor ook beter", "Each attempt the step before also gets better"],
+        ["Iemand zet het in de tabel", "Someone puts it in the table"],
+        ["In één keer, bij de eerste poging", "In one go, on the first attempt"],
+        ["Door elke willekeurige stap tegelijk dezelfde beloning te geven", "By giving all random steps the same reward at once"]
+      ],
+      a: 0,
+      why: ["Een stap is goed als hij naar een goede plek leidt.", "A step is good if it leads to a good place."]
+    }
+  ],
+  kern: [
+    ["Bij leren met beloning probeert een robotje en krijgt het een beloning als het lukt.", "In reinforcement learning a little robot tries things and gets a reward when it succeeds."],
+    ["Het houdt een tabel bij van hoe goed elke stap in elk vakje is.", "It keeps a table of how good each step is in each square."],
+    ["Af en toe gokken helpt om een betere weg te ontdekken.", "Gambling now and then helps it discover a better route."]
+  ]
+});

@@ -1,0 +1,86 @@
+import { les } from '../../les';
+
+export default les({
+  slug: "ai-bergafwaarts-lopen",
+  titel: ["Bergafwaarts lopen", "Walking downhill"],
+  doel: ["Ontdek hoe een netwerk weet welke kant op zijn fout kleiner wordt: de helling.", "Discover how a network knows which way its mistake gets smaller: the slope."],
+  leer: ["De helling wijst bergop; een stapje de andere kant op maakt de fout kleiner.", "The slope points uphill; a step the other way makes the mistake smaller."],
+  kaarten: [
+    {
+      kop: ["Een dal van fouten", "A valley of mistakes"],
+      tekst: ["Kies een gewicht, en reken de fout uit. Doe dat voor alle gewichten, en teken het: je krijgt een dal. Ergens is de bodem, daar is de fout het kleinst. Het netwerk wil daarheen, maar het ziet het dal niet. Het weet alleen waar het nu staat.", "Pick a weight and calculate the mistake. Do that for every weight and draw it: you get a valley. Somewhere is the bottom, where the mistake is smallest. The network wants to go there, but it cannot see the valley. It only knows where it is standing now."],
+      bouwer: ["Reken de fout uit voor elke waarde van een gewicht en teken het: je krijgt een dal. Op de bodem is de fout het kleinst. Het netwerk wil daarheen, maar kent alleen de plek waar het nu staat.", "Calculate the error for every value of a weight and draw it: you get a valley. At the bottom the error is smallest. The network wants to go there, but only knows the place where it stands now."],
+      maker: ["De verliesfunctie L(w) is een landschap boven de ruimte van alle gewichten. Met één gewicht is het een kromme, met twee een berglandschap, met miljarden een ruimte die niemand kan tekenen. Het doel is een laag punt (minimum).", "The loss function L(w) is a landscape over the space of all weights. With one weight it is a curve, with two a mountain landscape, with billions a space nobody can draw. The goal is a low point (a minimum)."]
+    },
+    {
+      kop: ["Voel de helling", "Feel the slope"],
+      tekst: ["Stel je voor dat je in de mist op een berg staat. Je ziet niets, maar je voelt onder je voeten welke kant het omlaag gaat. Zet een stapje die kant op, en voel opnieuw. Zo kom je vanzelf beneden. Een netwerk rekent die helling uit: dat heet de afgeleide. Alle hellingen samen, één per gewicht, heten de gradiënt.", "Imagine standing on a mountain in the fog. You see nothing, but you feel under your feet which way goes down. Take a step that way, and feel again. That way you get down by yourself. A network calculates that slope: that is called the derivative. All slopes together, one per weight, are called the gradient."],
+      bouwer: ["Het netwerk rekent de helling uit: gaat de fout omhoog of omlaag als dit gewicht een beetje groter wordt? Het zet een stapje de kant op waar de fout daalt, en rekent opnieuw. Dat heet gradiëntafdaling (gradient descent).", "The network calculates the slope: does the error go up or down when this weight gets a little bigger? It takes a step in the direction where the error falls, and calculates again. That is called gradient descent."],
+      maker: ["De helling is de afgeleide dL/dw. Is die positief, dan stijgt de fout als w groter wordt, dus moet w omlaag. De regel is w ← w − η · dL/dw, met η de leersnelheid. Met veel gewichten heet de rij afgeleiden de gradiënt, en het lopen gradiëntafdaling (gradient descent).", "The slope is the derivative dL/dw. If it is positive, the loss rises as w grows, so w must go down. The rule is w ← w − η · dL/dw, with η the learning rate. With many weights the row of derivatives is called the gradient, and walking down it is called gradient descent."]
+    },
+    {
+      kop: ["Steil is ver weg", "Steep is far away"],
+      tekst: ["Hoe steiler het is, hoe verder je meestal nog van de bodem bent. Daarom zet het netwerk grote stappen waar het steil is en kleine stapjes vlak bij de bodem. Bij de bodem is het vlak, en blijft het staan.", "The steeper it is, the further you usually are from the bottom. That is why the network takes big steps where it is steep and small steps near the bottom. At the bottom it is flat, and it stays put."],
+      bouwer: ["De stap is helling keer een vast getal. Waar het steil is, zet het netwerk dus grote stappen; vlak bij de bodem worden ze vanzelf klein. Op de bodem is de helling nul en blijft het gewicht staan.", "The step is slope times a fixed number. Where it is steep, the network takes big steps; close to the bottom they get small by themselves. At the bottom the slope is zero and the weight stays put."],
+      maker: ["De stap is evenredig met de helling, dus vanzelf kleiner bij het minimum, waar dL/dw = 0. Een echt landschap heeft ook lokale dalletjes en zadels; met heel veel gewichten blijkt dat in de praktijk minder erg dan je zou denken.", "The step is proportional to the slope, so it automatically shrinks near the minimum, where dL/dw = 0. A real landscape also has local dips and saddles; with very many weights that turns out to matter less in practice than you might think."]
+    },
+    {
+      kop: ["Reken het na: één gewicht", "Work it out: one weight"],
+      tekst: ["Stel dat de fout gelijk is aan (w − 3)², met w het gewicht. Bij w = 5 is de fout 4. Maak je w een heel klein beetje groter, zeg 5,01, dan is de fout 4,04: de fout stijgt. Dus moet w omlaag. De helling is hier 4: zoveel stijgt de fout per stapje van w.", "Suppose the error equals (w − 3)², with w the weight. At w = 5 the error is 4. Make w a tiny bit bigger, say 5.01, and the error is 4.04: the error rises. So w has to go down. The slope here is 4: that is how much the error rises per step of w."],
+      bouwer: ["De helling vind je door een heel klein stapje te proberen en te kijken hoeveel de fout verandert. Voor deze formule geldt precies: helling = 2 × (w − 3). Bij w = 3 is de helling 0: daar is de bodem.", "You find the slope by trying a tiny step and seeing how much the error changes. For this formula it is exactly: slope = 2 × (w − 3). At w = 3 the slope is 0: that is the bottom."],
+      maker: ["Een netwerk rekent de afgeleide niet uit met proefstapjes, want dat kost per gewicht een extra rekenslag. Het rekent hem precies uit met de kettingregel, laag voor laag. Proefstapjes gebruikt men alleen om te controleren of de code voor de afgeleiden klopt.", "A network does not work out the derivative with trial steps, because that costs an extra round of calculation per weight. It works it out exactly with the chain rule, layer by layer. Trial steps are only used to check that the code for the derivatives is right."]
+    },
+    {
+      kop: ["Een dal met meer bodems", "A valley with several bottoms"],
+      tekst: ["Een echt dal van fouten heeft niet één bodem. Er zijn kuilen, vlakke stukken en richels. Wie bergaf loopt, kan in een kleine kuil blijven steken die niet de laagste is. Bij grote netwerken blijkt dat minder erg dan het klinkt: de meeste kuilen zijn ongeveer even diep.", "A real valley of errors does not have one bottom. There are hollows, flat stretches and ridges. Walking downhill, you can get stuck in a small hollow that is not the lowest. With big networks that turns out to be less bad than it sounds: most hollows are about equally deep."],
+      bouwer: ["Een kuil die niet de laagste is, heet een lokaal minimum. De allerlaagste plek heet het globale minimum. Netwerken met miljoenen gewichten hebben zoveel richtingen dat er bijna altijd nog een weg naar beneden is.", "A hollow that is not the lowest is called a local minimum. The very lowest place is called the global minimum. Networks with millions of weights have so many directions that there is almost always still a way down."],
+      maker: ["Met heel veel gewichten zijn zadelpunten, omlaag in de ene richting en omhoog in de andere, veel vaker dan echte lokale minima. Ruis van kleine, willekeurige groepjes voorbeelden helpt om daar weg te komen. Brede, vlakke kuilen werken vaak beter op nieuwe voorbeelden dan smalle.", "With very many weights, saddle points, down in one direction and up in another, are far more common than real local minima. Noise from small, random groups of examples helps to get away from them. Wide, flat hollows often work better on new examples than narrow ones."]
+    }
+  ],
+  proef: {
+    w: "bergaf",
+    kop: ["Proefje: loop naar de bodem", "Try it: walk to the bottom"],
+    tekst: ["Het balletje is het gewicht. De helling staat erbij: positief betekent dat het rechts omhoog gaat. Kies elke keer links of rechts. Hoe steiler de helling, hoe groter de stap.", "The ball is the weight. The slope is shown: positive means it goes up to the right. Choose left or right each time. The steeper the slope, the bigger the step."],
+    opdracht: ["Breng het balletje naar de bodem van het dal.", "Bring the ball to the bottom of the valley."]
+  },
+  vragen: [
+    {
+      q: ["De helling is +4. Welke kant ga je op?", "The slope is +4. Which way do you go?"],
+      opts: [
+        ["Naar links: de andere kant dan bergop", "Left: the other way from uphill"],
+        ["Naar rechts", "Right"],
+        ["Blijven staan", "Stay put"],
+        ["Naar rechts en daarna terug, zonder de helling te meten", "Right and then back, without measuring the slope"]
+      ],
+      a: 0,
+      why: ["Positief betekent: rechts gaat omhoog. Dus omlaag is links.", "Positive means: right goes up. So down is left."]
+    },
+    {
+      q: ["De helling is 0. Waar ben je?", "The slope is 0. Where are you?"],
+      opts: [
+        ["Op een vlakke plek, zoals de bodem", "On a flat spot, like the bottom"],
+        ["Op de top van de steilste helling", "At the top of the steepest slope"],
+        ["Buiten het dal", "Outside the valley"],
+        ["Op een plek die altijd steiler wordt", "At a point that always gets steeper"]
+      ],
+      a: 0,
+      why: ["Vlak betekent: geen kant gaat omlaag, dus de stap is nul.", "Flat means: no way goes down, so the step is zero."]
+    },
+    {
+      q: ["Waarom kan een netwerk de bodem niet gewoon opzoeken?", "Why can a network not just look up the bottom?"],
+      opts: [
+        ["Het ziet alleen waar het nu staat, niet het hele dal", "It only sees where it is now, not the whole valley"],
+        ["De bodem verandert steeds", "The bottom keeps moving"],
+        ["Het mag niet van de makers", "The makers do not allow it"],
+        ["Het gebruikt alleen de eerste gemeten fout en meet daarna niets meer", "It uses only the first measured error and never measures again"]
+      ],
+      a: 0,
+      why: ["Met miljarden gewichten kun je het dal niet tekenen. Alleen de helling hier is uit te rekenen.", "With billions of weights you cannot draw the valley. Only the slope here can be calculated."]
+    }
+  ],
+  kern: [
+    ["Teken de fout voor elk gewicht, en je krijgt een dal.", "Draw the error for every weight and you get a valley."],
+    ["De helling wijst bergop; een stapje de andere kant op maakt de fout kleiner.", "The slope points uphill; a step the other way makes the error smaller."],
+    ["Waar het steil is, ben je meestal nog ver van de bodem.", "Where it is steep, you are usually still far from the bottom."]
+  ]
+});

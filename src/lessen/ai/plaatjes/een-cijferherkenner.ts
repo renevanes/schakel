@@ -1,0 +1,86 @@
+import { les } from '../../les';
+
+export default les({
+  slug: "ai-een-cijferherkenner",
+  titel: ["Een cijferherkenner", "A digit recogniser"],
+  doel: ["Gebruik alles wat je weet in één echt netwerk dat getekende cijfers herkent.", "Use everything you know in one real network that recognises drawn digits."],
+  leer: ["Een netwerk met 25 ingangen, 12 verborgen neuronen en 10 uitgangen leert cijfers door te oefenen en terug te rekenen.", "A network with 25 inputs, 12 hidden neurons and 10 outputs learns digits by practising and calculating back."],
+  kaarten: [
+    {
+      kop: ["Van tekening naar getallen", "From drawing to numbers"],
+      tekst: ["Een tekening van 5 bij 5 puntjes zijn 25 getallen: 1 voor aan, 0 voor uit. Die gaan het netwerk in. Er komen 10 getallen uit, één per cijfer van 0 tot en met 9. Het grootste getal wint: dat cijfer denkt het netwerk te zien.", "A drawing of 5 by 5 dots is 25 numbers: 1 for on, 0 for off. They go into the network. Out come 10 numbers, one per digit from 0 to 9. The biggest number wins: that is the digit the network thinks it sees."],
+      bouwer: ["Een tekening van 5 bij 5 pixels is een rij van 25 getallen: 1 voor aan, 0 voor uit. Die gaan de invoerlaag in. De uitvoerlaag heeft 10 neuronen, één per cijfer. Het neuron met het hoogste getal wint.", "A drawing of 5 by 5 pixels is a row of 25 numbers: 1 for on, 0 for off. They go into the input layer. The output layer has 10 neurons, one per digit. The neuron with the highest number wins."],
+      maker: ["Het netwerk is 25 → 12 → 10 met sigmoïde neuronen. Dat zijn 25 × 12 + 12 + 12 × 10 + 10 = 442 parameters. Zo’n uitgang per soort heet one-hot: het doel voor een 3 is (0,0,0,1,0,0,0,0,0,0).", "The network is 25 → 12 → 10 with sigmoid neurons. That is 25 × 12 + 12 + 12 × 10 + 10 = 442 parameters. Such an output per kind is called one-hot: the target for a 3 is (0,0,0,1,0,0,0,0,0,0)."]
+    },
+    {
+      kop: ["Oefenen met rommelige voorbeelden", "Practising with messy examples"],
+      tekst: ["Het netwerk oefent op vijftig voorbeelden: elk cijfer netjes, en vier keer met een puntje verkeerd. Zo leert het dat een 3 met een vlekje nog steeds een 3 is. Elke ronde rekent het terug hoe elk gewicht een beetje beter kan, vierhonderd rondes lang.", "The network practises on fifty examples: each digit neatly, and four times with one dot wrong. That way it learns that a 3 with a smudge is still a 3. Each round it calculates back how each weight can be a bit better, for four hundred rounds."],
+      bouwer: ["De trainingsdata zijn vijftig voorbeelden: elk cijfer netjes en vier keer met een fout puntje. Zo leert het netwerk dat een 3 met een vlekje nog een 3 is. Elke ronde rekent het terug (backpropagation) en past het alle gewichten een beetje aan.", "The training data are fifty examples: each digit neatly and four times with a wrong dot. That way the network learns that a 3 with a smudge is still a 3. Every round it works backwards (backpropagation) and adjusts all weights a little."],
+      maker: ["Elke ronde: vooruit rekenen, kwadratische fout L = ½ Σ (y − t)², gradiënten met terugrekenen, en w ← w − η · ∂L/∂w met leertempo η = 1,5. Dit is precies wat je in Terugrekenen met de hand deed, alleen 442 keer tegelijk.", "Each round: forward pass, squared error L = ½ Σ (y − t)², gradients with backpropagation, and w ← w − η · ∂L/∂w with learning rate η = 1.5. This is exactly what you did by hand in Working backwards, only 442 times at once."]
+    },
+    {
+      kop: ["Bijleren van jouw tekening", "Learning more from your drawing"],
+      tekst: ["Teken jij een 7 heel anders, dan kan het netwerk zich vergissen. Geef het dan je tekening met het goede antwoord en laat het nog even oefenen, samen met de oude voorbeelden. Zo leren echte apps ook bij van nieuwe voorbeelden.", "If you draw a 7 very differently, the network may get it wrong. Then give it your drawing with the right answer and let it practise a little more, together with the old examples. Real apps learn more from new examples this way too."],
+      bouwer: ["Tekent iemand een 7 anders, dan kan het netwerk zich vergissen. Voeg die tekening met het goede label toe en train nog even, samen met de oude voorbeelden. Zo leren echte apps bij; dat heet fijnafstemmen (fine-tuning).", "If someone draws a 7 differently, the network can be wrong. Add that drawing with the right label and train a little more, together with the old examples. That is how real apps learn more; it is called fine-tuning."],
+      maker: ["Alleen op het nieuwe voorbeeld doortrainen laat het netwerk oude dingen vergeten (catastrofaal vergeten). Daarom meng je oude en nieuwe voorbeelden. Bijtrainen van een getraind model heet fijnafstemmen (fine-tuning).", "Training only on the new example makes the network forget old things (catastrophic forgetting). That is why you mix old and new examples. Further training of a trained model is called fine-tuning."]
+    },
+    {
+      kop: ["Van tien getallen naar een antwoord", "From ten numbers to an answer"],
+      tekst: ["Uit het netwerk komen tien getallen, bijvoorbeeld 0,1 voor de 0, 0,8 voor de 3 en 0,3 voor de 8. Het grootste getal is 0,8, dus het netwerk zegt: 3. Maar de 8 kreeg ook 0,3: het netwerk twijfelde een beetje, want een 3 en een 8 lijken op elkaar. Deel je elk getal door het totaal, dan krijg je een kans per cijfer.", "Ten numbers come out of the network, for example 0.1 for the 0, 0.8 for the 3 and 0.3 for the 8. The biggest number is 0.8, so the network says: 3. But the 8 also got 0.3: the network doubted a little, because a 3 and an 8 look alike. Divide each number by the total, and you get a chance per digit."],
+      bouwer: ["Elke uitgang hoort bij één klasse. De klasse met de hoogste uitgang is de voorspelling. Door te normaliseren worden de uitgangen kansen. Een tweede hoge uitgang laat zien met welk cijfer het netwerk het verwart.", "Each output belongs to one class. The class with the highest output is the prediction. By normalising, the outputs become chances. A second high output shows which digit the network confuses it with."],
+      maker: ["Bij classificatie gebruikt men softmax op de laatste laag en de kruisentropie als foutmaat: −log(p van het goede cijfer). Een verwarringsmatrix telt per echt cijfer hoe vaak elk ander cijfer gekozen werd.", "For classification people use softmax on the last layer and cross-entropy as the error measure: −log(p of the right digit). A confusion matrix counts, for each real digit, how often each other digit was chosen."]
+    },
+    {
+      kop: ["Echte cijferherkenning", "Real digit recognition"],
+      tekst: ["Postsorteermachines lezen al sinds de jaren negentig handgeschreven postcodes met een netwerk. Die oefenden op tienduizenden cijfers van 28 bij 28 puntjes, met grijstinten. Ze hadden meer lagen dan het onze, en filters die over het plaatje schuiven. Zo’n netwerk heeft meer dan 99 van de 100 cijfers goed: vaak beter dan een haastige mens.", "Mail sorting machines have read handwritten postcodes with a network since the nineties. They practised on tens of thousands of digits of 28 by 28 dots, with shades of grey. They had more layers than ours, and filters that slide over the picture. Such a network gets more than 99 out of 100 digits right: often better than a hurried person."],
+      bouwer: ["De bekende verzameling MNIST heeft 60.000 oefencijfers en 10.000 toetscijfers van 28 × 28 pixels. Een convolutienetwerk haalt daar meer dan 99 procent. Ons netwerk van 25 ingangen is een klein broertje.", "The well-known collection MNIST has 60,000 practice digits and 10,000 test digits of 28 × 28 pixels. A convolutional network scores more than 99 percent on it. Our network of 25 inputs is a little brother."],
+      maker: ["LeNet-5 (1998) haalde 99,05 procent op MNIST met twee convolutielagen. Moderne netwerken halen 99,8 procent; de laatste fouten zijn cijfers die ook mensen niet zeker kunnen lezen.", "LeNet-5 (1998) reached 99.05 percent on MNIST with two convolution layers. Modern networks reach 99.8 percent; the last mistakes are digits that people cannot read for sure either."]
+    }
+  ],
+  proef: {
+    w: "cijfers",
+    kop: ["Proefje: teken een cijfer", "Try it: draw a digit"],
+    tekst: ["Het netwerk oefent eerst even. Tik puntjes aan of uit en kijk wat het denkt. Raadt het fout? Kies het goede cijfer en druk op Leer bij.", "The network practises for a moment first. Tap dots on or off and see what it thinks. Does it guess wrong? Pick the right digit and press Learn more."],
+    opdracht: ["Leer het netwerk jouw eigen tekening van een cijfer.", "Teach the network your own drawing of a digit."]
+  },
+  vragen: [
+    {
+      q: ["Hoeveel getallen komen er uit het netwerk?", "How many numbers come out of the network?"],
+      opts: [
+        ["10, één per cijfer", "10, one per digit"],
+        ["1, het cijfer zelf", "1, the digit itself"],
+        ["25, één per puntje", "25, one per dot"],
+        ["2, één voor ja en één voor nee", "2, one for yes and one for no"]
+      ],
+      a: 0,
+      why: ["Het grootste van de tien wint.", "The biggest of the ten wins."]
+    },
+    {
+      q: ["Waarom oefent het ook met cijfers met een puntje verkeerd?", "Why does it also practise with digits with a dot wrong?"],
+      opts: [
+        ["Zodat het rommelige tekeningen ook herkent", "So it also recognises messy drawings"],
+        ["Om sneller klaar te zijn", "To be finished faster"],
+        ["Omdat het de nette vergeten is", "Because it forgot the neat ones"],
+        ["Om de positie van het verkeerde puntje in het cijfer te onthouden", "To memorise where the misplaced dot is in the digit"]
+      ],
+      a: 0,
+      why: ["Echte tekeningen zijn nooit precies hetzelfde.", "Real drawings are never exactly the same."]
+    },
+    {
+      q: ["Waarom oefent het bij Leer bij ook met de oude voorbeelden?", "Why does it also practise with the old examples in Learn more?"],
+      opts: [
+        ["Anders vergeet het wat het al kon", "Otherwise it forgets what it could already do"],
+        ["Om de tekening te verbeteren", "To improve the drawing"],
+        ["Dat hoeft eigenlijk niet", "That is not really needed"],
+        ["Omdat nieuwe voorbeelden pas tellen nadat de oude zijn gewist", "Because new examples only count after the old ones are erased"]
+      ],
+      a: 0,
+      why: ["Alleen het nieuwe oefenen duwt de gewichten weg van het oude.", "Practising only the new pushes the weights away from the old."]
+    }
+  ],
+  kern: [
+    ["Een tekening van 5 bij 5 puntjes zijn 25 getallen die het netwerk in gaan.", "A drawing of 5 by 5 dots is 25 numbers that go into the network."],
+    ["Het netwerk geeft tien getallen; het grootste wijst het cijfer aan.", "The network gives ten numbers; the largest points to the digit."],
+    ["Oefenen met rommelige voorbeelden maakt het netwerk sterker tegen vlekjes.", "Training with messy examples makes the network more robust to smudges."]
+  ]
+});

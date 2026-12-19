@@ -1,0 +1,92 @@
+import { les } from '../../les';
+
+export default les({
+  slug: "ai-ai-en-de-wereld",
+  titel: ["AI en de wereld", "AI and the world"],
+  doel: ["Denk na over wat AI met mensen doet: eerlijkheid, nepbeelden, stroom en makers.", "Think about what AI does to people: fairness, fakes, power and makers."],
+  leer: ["AI is gereedschap; mensen kiezen hoe het gebruikt wordt, en daar mag jij iets van vinden.", "AI is a tool; people choose how it is used, and you may have an opinion about that."],
+  kaarten: [
+    {
+      kop: ["Vooroordelen", "Bias"],
+      tekst: ["Een AI leert van voorbeelden van mensen, en dus ook van hun vooroordelen. Kozen mensen vroeger vooral mannen voor een baan, dan leert de AI dat ook. En zaten er weinig mensen met een donkere huid in de foto’s, dan herkent hij hen slechter. Makers moeten daarom controleren of hun AI eerlijk is voor iedereen.", "An AI learns from examples made by people, and so also from their biases. If people used to pick mostly men for a job, the AI learns that too. And if there were few people with dark skin in the photos, it recognises them worse. That is why makers must check whether their AI is fair to everyone."],
+      bouwer: ["Een model leert van trainingsdata die mensen maakten, inclusief hun vooroordelen (bias). Kozen mensen vroeger vooral mannen, dan leert het model dat ook. Ontbreken mensen met een donkere huid in de foto’s, dan herkent het hen slechter. Makers moeten meten of hun model voor iedereen eerlijk is.", "A model learns from training data made by people, including their prejudices (bias). If people used to choose mostly men, the model learns that too. If people with dark skin are missing from the photos, it recognises them worse. Makers must measure whether their model is fair to everyone."],
+      maker: ["Bias meet je door de fout per groep te vergelijken. In 2018 vond onderzoek bij gezichtsherkenning tot 35 procent fouten bij vrouwen met een donkere huid tegen minder dan 1 procent bij mannen met een lichte huid. Betere data en eerlijkheidstests verkleinen zulke verschillen.", "You measure bias by comparing the error per group. In 2018 research on face analysis found up to 35 percent errors for women with dark skin against less than 1 percent for men with light skin. Better data and fairness tests reduce such gaps."]
+    },
+    {
+      kop: ["Nep dat echt lijkt", "Fake that looks real"],
+      tekst: ["AI kan foto’s, stemmen en filmpjes maken die echt lijken (deepfakes). Iemand kan zo een bekend persoon iets laten zeggen wat die nooit zei. Zie je iets geks of schokkends? Kijk waar het vandaan komt, en of betrouwbare nieuwssites het ook melden, voordat je het doorstuurt.", "AI can make photos, voices and videos that look real (deepfakes). Someone can make a famous person say something they never said. See something strange or shocking? Check where it comes from, and whether reliable news sites report it too, before you pass it on."],
+      bouwer: ["Diffusiemodellen en stemmodellen maken foto’s, stemmen en filmpjes die echt lijken (deepfakes). Zo kan iemand een bekend persoon iets laten zeggen wat die nooit zei. Controleer de bron en of betrouwbare nieuwssites het ook melden.", "Diffusion models and voice models make photos, voices and videos that look real (deepfakes). That way someone can make a famous person say something they never said. Check the source and whether reliable news sites report it too."],
+      maker: ["Detectoren voor nepbeelden zijn onbetrouwbaar en lopen achter. Daarom zetten makers steeds vaker een onzichtbaar watermerk of herkomstgegevens in gemaakte beelden. Ontbreekt dat, dan bewijst het niets.", "Detectors for fake images are unreliable and lag behind. That is why makers increasingly add an invisible watermark or origin data to generated images. If that is missing, it proves nothing."]
+    },
+    {
+      kop: ["Stroom en water", "Power and water"],
+      tekst: ["Een groot AI-model trainen en gebruiken kost heel veel stroom, en water om de computers koel te houden. Een vraag aan een chatbot kost veel meer stroom dan een gewone zoekvraag. Daarom is het slim om AI te gebruiken als het echt helpt, en niet voor alles.", "Training and using a big AI model takes a lot of power, and water to keep the computers cool. A question to a chatbot uses much more power than an ordinary search. That is why it is smart to use AI when it really helps, and not for everything."],
+      bouwer: ["Trainen en gebruiken van grote modellen kost veel stroom in rekencentra, en water om de GPU’s te koelen. Een vraag aan een chatbot kost meer stroom dan een gewone zoekvraag. Gebruik AI waar het echt helpt.", "Training and using large models costs a lot of electricity in data centres, and water to cool the GPUs. A question to a chatbot costs more electricity than an ordinary search. Use AI where it really helps."],
+      maker: ["Schattingen voor één chatbotvraag lopen uiteen van ongeveer 0,3 tot enkele wattuur, afhankelijk van model en lengte; een zoekvraag kost rond 0,3 wattuur. Rekencentra gebruikten in 2024 ongeveer 1,5 procent van alle stroom ter wereld, met AI als snelste groeier.", "Estimates for one chatbot question range from about 0.3 to several watt-hours, depending on model and length; a search costs around 0.3 watt-hours. Data centres used about 1.5 percent of all electricity in the world in 2024, with AI growing fastest."]
+    },
+    {
+      kop: ["Wie heeft het gemaakt?", "Who made it?"],
+      tekst: ["AI leerde van teksten, tekeningen en muziek van echte mensen, vaak zonder het hun te vragen. Of dat mag, daar wordt nu veel over gepraat. In Europa gelden sinds 2024 regels voor AI (de AI-verordening). En voor jou: gebruik je AI voor je werkstuk, zeg dat er dan eerlijk bij.", "AI learned from texts, drawings and music by real people, often without asking them. Whether that is allowed is being discussed a lot right now. In Europe there have been rules for AI since 2024 (the AI Act). And for you: if you use AI for a school report, say so honestly."],
+      bouwer: ["Modellen leerden van teksten, tekeningen en muziek van echte mensen, vaak zonder toestemming. Over het auteursrecht daarvan lopen rechtszaken. In Europa gelden sinds 2024 regels voor AI (de AI-verordening). Gebruik je AI voor je werkstuk, zeg dat er eerlijk bij.", "Models learned from texts, drawings and music by real people, often without permission. There are court cases about the copyright of that. In Europe, rules for AI apply since 2024 (the AI Act). If you use AI for your school work, say so honestly."],
+      maker: ["De AI-verordening (EU 2024/1689) deelt AI in naar risico: sommige toepassingen zijn verboden, voor hoog risico gelden strenge eisen, en makers van grote modellen moeten een samenvatting van hun trainingsdata geven. De regels gaan stap voor stap in tot 2027.", "The AI Act (EU 2024/1689) sorts AI by risk: some uses are banned, strict requirements apply to high risk, and makers of large models must publish a summary of their training data. The rules come into force step by step until 2027."]
+    },
+    {
+      kop: ["Werk en AI", "Work and AI"],
+      tekst: ["AI neemt taken over, vaak geen hele banen. Een vertaler laat een eerste versie maken en verbetert die. Een programmeur laat code schrijven en controleert die. Wie snapt hoe AI werkt, kan het goed inzetten en ziet ook wanneer het misgaat. Wie alleen typt wat de AI zegt, mist de fouten; wie het controleert, wordt er sneller en beter van.", "AI takes over tasks, often not whole jobs. A translator has a first version made and improves it. A programmer has code written and checks it. People who understand how AI works can use it well and also see when it goes wrong. Whoever only types what the AI says misses the mistakes; whoever checks it becomes faster and better with it."],
+      bouwer: ["Onderzoek laat zien dat AI vooral taken binnen een beroep verandert. Werk met veel tekst, code of standaardantwoorden verandert het snelst. Vaardigheden als controleren, uitleggen en beslissen worden belangrijker.", "Research shows that AI mainly changes tasks within a job. Work with a lot of text, code or standard answers changes fastest. Skills such as checking, explaining and deciding become more important."],
+      maker: ["Economen meten blootstelling per taak: welk deel van de taken in een beroep AI kan versnellen. Of dat tot minder banen of tot meer werk leidt, hangt af van hoeveel vraag er bij lagere kosten bijkomt. De effecten verschillen sterk per sector.", "Economists measure exposure per task: what share of the tasks in a job AI can speed up. Whether that leads to fewer jobs or more work depends on how much extra demand comes with lower costs. The effects differ strongly per sector."]
+    },
+    {
+      kop: ["Wat de wet zegt", "What the law says"],
+      tekst: ["De Europese AI-verordening deelt AI in naar risico. Sommige toepassingen zijn verboden, zoals mensen een sociale score geven. Voor AI die beslist over werk, onderwijs of uitkeringen gelden strenge regels: goede data, uitleg en een mens die meekijkt. En wie met een chatbot praat of een nepfilmpje ziet, moet kunnen weten dat het AI is.", "The European AI Act sorts AI by risk. Some uses are banned, such as giving people a social score. For AI that decides about work, education or benefits strict rules apply: good data, explanation and a person who keeps an eye on it. And anyone who talks to a chatbot or sees a fake video must be able to know it is AI."],
+      bouwer: ["De AI-verordening kent vier niveaus: verboden, hoog risico, transparantieplicht en minimaal risico. Makers van grote algemene modellen moeten documentatie bijhouden en hun trainingsdata samenvatten. De regels gaan tussen 2025 en 2027 stap voor stap in.", "The AI Act has four levels: banned, high risk, transparency obligation and minimal risk. Makers of large general-purpose models must keep documentation and summarise their training data. The rules take effect step by step between 2025 and 2027."],
+      maker: ["Hoog-risicosystemen moeten een risicobeheersysteem, datakwaliteitseisen, logging, menselijk toezicht en een conformiteitsbeoordeling hebben. Voor algemene modellen met systeemrisico gelden extra eisen, zoals evaluaties en het melden van ernstige incidenten.", "High-risk systems must have a risk management system, data quality requirements, logging, human oversight and a conformity assessment. General-purpose models with systemic risk face extra requirements, such as evaluations and reporting serious incidents."]
+    }
+  ],
+  proef: {
+    w: "wereld",
+    kop: ["Proefje: wat is hier aan de hand?", "Try it: what is going on here?"],
+    tekst: ["Kies bij elk voorbeeld welk probleem het laat zien.", "For each example choose which problem it shows."],
+    opdracht: ["Zet alle zes goed.", "Get all six right."]
+  },
+  vragen: [
+    {
+      q: ["Een AI leerde van oude keuzes waarin vooral mannen werden gekozen. Wat doet hij?", "An AI learned from old choices in which mostly men were picked. What does it do?"],
+      opts: [
+        ["Hij kiest zelf ook vooral mannen", "It also picks mostly men"],
+        ["Hij kiest vanzelf eerlijk", "It picks fairly by itself"],
+        ["Hij weigert te kiezen", "It refuses to pick"],
+        ["Hij heeft geen neiging tot een voorkeur zolang je geslacht niet letterlijk noemt", "It has no tendency towards bias as long as gender is not named explicitly"]
+      ],
+      a: 0,
+      why: ["Een AI neemt over wat in zijn voorbeelden zit, ook wat oneerlijk was.", "An AI copies what is in its examples, including what was unfair."]
+    },
+    {
+      q: ["Je ziet een schokkend filmpje van een bekend persoon. Wat doe je eerst?", "You see a shocking video of a famous person. What do you do first?"],
+      opts: [
+        ["Kijken waar het vandaan komt en wie het nog meldt", "Check where it comes from and who else reports it"],
+        ["Meteen doorsturen, zodat anderen het ook weten", "Pass it on straight away so others know too"],
+        ["Geloven, want een filmpje kun je niet verzinnen", "Believe it, because a video cannot be made up"],
+        ["Alleen controleren of het filmpje scherp genoeg is", "Only check whether the video is sharp enough"]
+      ],
+      a: 0,
+      why: ["Met AI kan een filmpje nep zijn, ook als het echt lijkt.", "With AI a video can be fake, even when it looks real."]
+    },
+    {
+      q: ["Wie beslist hoe AI gebruikt wordt?", "Who decides how AI is used?"],
+      opts: [
+        ["Mensen: makers, gebruikers en de wet", "People: makers, users and the law"],
+        ["De AI zelf", "The AI itself"],
+        ["Niemand", "Nobody"],
+        ["Alleen degene van wie het model een antwoord gebruikt", "Only the person whose answer the model uses"]
+      ],
+      a: 0,
+      why: ["AI is gereedschap. De keuzes maken mensen, ook jij.", "AI is a tool. People make the choices, you too."]
+    }
+  ],
+  kern: [
+    ["AI leert van mensen, en dus ook van hun vooroordelen.", "AI learns from people, and so also from their biases."],
+    ["AI kan nep maken dat echt lijkt, en kost veel stroom en water.", "AI can make fakes that look real, and uses a lot of power and water."],
+    ["AI is gereedschap: mensen en wetten bepalen hoe het gebruikt wordt.", "AI is a tool: people and laws decide how it is used."]
+  ]
+});
