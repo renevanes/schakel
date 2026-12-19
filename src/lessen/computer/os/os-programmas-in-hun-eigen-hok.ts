@@ -1,0 +1,87 @@
+import { les } from '../../les';
+
+export default les({
+  slug: "ai-os-programmas-in-hun-eigen-hok",
+  titel: ["Programma’s in hun eigen hok", "Programs in their own pen"],
+  doel: ["Ontdek hoe het besturingssysteem programma’s van elkaar afschermt, tot hele computers in een computer aan toe.", "Discover how the operating system shields programs from each other, all the way up to whole computers inside a computer."],
+  leer: ["Elk programma draait in zijn eigen hok: eigen geheugen, eigen rechten, alleen toegang tot wat het nodig heeft. Wil je nog strenger scheiden, dan krijgt een programma een container met zijn eigen bestanden, of een virtuele machine: een hele nep-computer.", "Every program runs in its own pen: own memory, own rights, only access to what it needs. If you want to separate even more strictly, a program gets a container with its own files, or a virtual machine: a whole fake computer."],
+  kaarten: [
+    {
+      kop: ["Een proces", "A process"],
+      tekst: ["Een programma dat draait heet een proces. Het besturingssysteem geeft elk proces een eigen paginatabel, een eigen lijst met geopende bestanden en een eigen gebruiker. Twee processen zien elkaars geheugen niet.", "A program that runs is called a process. The operating system gives every process its own page table, its own list of opened files and its own user. Two processes do not see each other’s memory."],
+      bouwer: ["Een proces kan meerdere draden hebben: stukjes die tegelijk lopen en wel hetzelfde geheugen delen. Een browser maakt per tabblad een apart proces, zodat een vastgelopen website niet alle tabbladen meeneemt.", "A process can have several threads: pieces that run at the same time and do share the same memory. A browser makes a separate process per tab, so a frozen website does not take all the tabs with it."],
+      maker: ["In Linux maakt fork een kopie van een proces en vervangt exec het programma erin. Het geheugen wordt bij fork niet echt gekopieerd: beide delen de pagina’s tot een van de twee schrijft. Dan pas wordt alleen die pagina gekopieerd.", "In Linux fork makes a copy of a process and exec replaces the program inside it. Memory is not really copied at fork: both share the pages until one of the two writes. Only then is just that page copied."]
+    },
+    {
+      kop: ["Zo min mogelijk rechten", "As few rights as possible"],
+      tekst: ["Een goed besturingssysteem geeft een programma alleen wat het nodig heeft. Een rekenmachine-app heeft geen camera nodig en krijgt hem dus ook niet. Gaat er iets mis, dan blijft de schade klein.", "A good operating system only gives a program what it needs. A calculator app does not need a camera and so does not get one. If something goes wrong, the damage stays small."],
+      bouwer: ["Op telefoons draait elke app standaard in een zandbak: een eigen map, geen toegang tot andere apps, en voor elk gevoelig onderdeel een toestemming.", "On phones every app runs in a sandbox by default: its own folder, no access to other apps, and a permission for every sensitive part."],
+      maker: ["Op desktops is dat minder streng: een gewoon programma mag vaak alles wat jij mag. Daarom zetten browsers zichzelf extra vast: het deel dat webpagina’s uitvoert, mag bijna niets en moet alles via een ander proces vragen.", "On desktops it is less strict: an ordinary program may often do everything you may. That is why browsers lock themselves down extra: the part that runs web pages may do almost nothing and has to ask everything through another process."]
+    },
+    {
+      kop: ["Een container", "A container"],
+      tekst: ["Een container is een hok dat er van binnen uitziet als een eigen computer: eigen bestanden, eigen netwerk, eigen lijst processen. Toch delen alle containers hetzelfde besturingssysteem. Zo draai je tien webservers met elk hun eigen bibliotheken naast elkaar.", "A container is a pen that looks like its own computer from the inside: its own files, its own network, its own list of processes. Still all containers share the same operating system. That way you run ten web servers with their own libraries side by side."],
+      bouwer: ["Een container start in een fractie van een seconde, omdat er geen nieuw besturingssysteem hoeft op te starten. Daarom draaien de meeste websites en apps op servers in containers.", "A container starts in a fraction of a second, because no new operating system has to start up. That is why most websites and apps run on servers in containers."],
+      maker: ["Containers in Linux zijn gewone processen met namespaces (eigen kijk op bestanden, netwerk en processen) en cgroups (een plafond voor processor en geheugen). Omdat ze hetzelfde besturingssysteem delen, kan één fout daarin alle containers raken.", "Containers in Linux are ordinary processes with namespaces (their own view of files, network and processes) and cgroups (a ceiling for processor and memory). Because they share the same operating system, one flaw in it can affect all containers."]
+    },
+    {
+      kop: ["Een computer in een computer", "A computer in a computer"],
+      tekst: ["Een virtuele machine gaat nog verder: het is een hele nep-computer, met nep-geheugen, een nep-schijf en een nep-netwerkkaart. Daarin draait een eigen besturingssysteem dat denkt dat het de echte computer heeft.", "A virtual machine goes even further: it is a whole fake computer, with fake memory, a fake disk and a fake network card. Inside it runs its own operating system that thinks it has the real computer."],
+      bouwer: ["Een programma dat de nep-computers verdeelt heet een hypervisor. Clouddiensten verhuren zo stukjes van één grote server aan veel klanten tegelijk, die elkaar niet kunnen zien.", "A program that divides up the fake computers is called a hypervisor. Cloud services rent out pieces of one large server to many customers at once this way, who cannot see each other."],
+      maker: ["Moderne processors helpen mee: ze hebben een extra stand onder het besturingssysteem en een tweede laag paginatabellen. Daardoor loopt een virtuele machine bijna even snel als de echte computer; alleen schijf en netwerk kosten wat extra.", "Modern processors help: they have an extra mode below the operating system and a second layer of page tables. As a result a virtual machine runs almost as fast as the real computer; only disk and network cost a little extra."]
+    },
+    {
+      kop: ["Welk hok kies je?", "Which pen do you choose?"],
+      tekst: ["Hoe strenger het hok, hoe zwaarder. Een proces is licht en snel, een container iets zwaarder, een virtuele machine het zwaarst maar ook het strengst gescheiden. Je kiest wat past bij hoeveel je de andere kant vertrouwt.", "The stricter the pen, the heavier. A process is light and fast, a container a bit heavier, a virtual machine the heaviest but also the most strictly separated. You choose what fits how much you trust the other side."],
+      bouwer: ["Een cloudaanbieder zet klanten die elkaar niet kennen altijd in aparte virtuele machines. Binnen één bedrijf zijn containers vaak genoeg.", "A cloud provider always puts customers who do not know each other in separate virtual machines. Within one company containers are often enough."],
+      maker: ["Er bestaan ook tussenvormen: lichte virtuele machines die in honderd milliseconden starten, en die per container een eigen klein besturingssysteem geven. Zo krijg je bijna de snelheid van een container met de scheiding van een virtuele machine.", "There are also in-between forms: light virtual machines that start in a hundred milliseconds, and give each container its own small operating system. That way you get almost the speed of a container with the separation of a virtual machine."]
+    }
+  ],
+  proef: {
+    w: "osHok",
+    kop: ["Welk hok?", "Which pen?"],
+    tekst: ["Kies bij elke situatie hoe het besturingssysteem de programma’s scheidt.", "For each situation, choose how the operating system separates the programs."],
+    opdracht: ["Koppel alle vier goed.", "Match all four correctly."]
+  },
+  vragen: [
+    {
+      q: ["Waarom maakt een browser een apart proces per tabblad?", "Why does a browser make a separate process per tab?"],
+      opts: [
+        ["Een vastgelopen website neemt dan niet alles mee", "A frozen website then does not take everything with it"],
+        ["Zo laden webpagina’s twee keer zo snel als normaal", "That way web pages load twice as fast as normal"],
+        ["Elk tabblad heeft dan zijn eigen internetverbinding", "Each tab then has its own internet connection"],
+        ["Het besturingssysteem staat maar één tabblad per proces toe", "The operating system only allows one tab per process"]
+      ],
+      a: 0,
+      why: ["Processen zijn van elkaar afgeschermd.", "Processes are shielded from each other."]
+    },
+    {
+      q: ["Wat is het verschil tussen een container en een virtuele machine?", "What is the difference between a container and a virtual machine?"],
+      opts: [
+        ["Containers delen het besturingssysteem, een virtuele machine heeft een eigen", "Containers share the operating system, a virtual machine has its own"],
+        ["Een container is een virtuele machine die op een telefoon draait", "A container is a virtual machine running on a phone"],
+        ["Een virtuele machine start altijd sneller dan een container", "A virtual machine always starts faster than a container"],
+        ["Containers zijn alleen voor spelletjes, virtuele machines voor werk", "Containers are only for games, virtual machines for work"]
+      ],
+      a: 0,
+      why: ["Daarom is een container lichter, maar minder streng gescheiden.", "That is why a container is lighter, but less strictly separated."]
+    },
+    {
+      q: ["Wat krijgt elk proces van het besturingssysteem? Kies er twee.", "What does each process get from the operating system? Choose two."],
+      opts: [
+        ["Een eigen paginatabel", "Its own page table"],
+        ["Een eigen lijst geopende bestanden", "Its own list of opened files"],
+        ["Een eigen processorchip", "Its own processor chip"],
+        ["Een eigen stuk van het scherm dat niemand anders mag gebruiken", "Its own piece of the screen that nobody else may use"]
+      ],
+      a: [0, 1],
+      why: ["Zo zien processen elkaars geheugen en bestanden niet.", "That way processes do not see each other’s memory and files."],
+      kind: "multiple"
+    }
+  ],
+  kern: [
+    ["Elk proces heeft eigen geheugen, eigen bestanden en zo min mogelijk rechten.", "Every process has its own memory, its own files and as few rights as possible."],
+    ["Containers delen het besturingssysteem; een virtuele machine heeft een eigen.", "Containers share the operating system; a virtual machine has its own."],
+    ["Hoe strenger het hok, hoe zwaarder, dus je kiest naar hoeveel je vertrouwt.", "The stricter the pen, the heavier, so you choose by how much you trust."]
+  ]
+});

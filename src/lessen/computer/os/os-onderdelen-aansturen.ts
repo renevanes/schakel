@@ -1,0 +1,87 @@
+import { les } from '../../les';
+
+export default les({
+  slug: "ai-os-onderdelen-aansturen",
+  titel: ["Onderdelen aansturen", "Driving the parts"],
+  doel: ["Ontdek hoe het besturingssysteem met toetsenbord, schijf en netwerkkaart praat: met stuurprogramma’s, onderbrekingen en een kopieerhulp.", "Discover how the operating system talks to the keyboard, disk and network card: with device drivers, interrupts and a copy helper."],
+  leer: ["Voor elk soort onderdeel heeft het besturingssysteem een stuurprogramma. Onderdelen melden zich met een onderbreking als er iets is, zodat niemand steeds hoeft te kijken. Grote hoeveelheden gegevens kopieert een kopieerhulp zelf, zonder de processor.", "For every kind of part the operating system has a device driver. Parts report with an interrupt when something happens, so nobody has to keep looking. Large amounts of data are copied by a copy helper itself, without the processor."],
+  kaarten: [
+    {
+      kop: ["Een vertaler per onderdeel", "A translator per part"],
+      tekst: ["Elke printer, netwerkkaart en videokaart praat anders. Het besturingssysteem kan ze niet allemaal kennen. Daarom heeft elk onderdeel een stuurprogramma: een vertaler tussen de algemene vragen van het systeem en de taal van dat ene onderdeel.", "Every printer, network card and graphics card talks differently. The operating system cannot know them all. That is why every part has a device driver: a translator between the general requests of the system and the language of that one part."],
+      bouwer: ["Een app zegt alleen: print dit. Het besturingssysteem geeft dat door aan het stuurprogramma van jouw printer, en dat weet welke getallen de printer nodig heeft.", "An app only says: print this. The operating system passes that to the driver of your printer, and that knows which numbers the printer needs."],
+      maker: ["Veel apparaten volgen een standaard, zoals USB-toetsenborden en -sticks. Dan is één algemeen stuurprogramma genoeg. Videokaarten en wifichips hebben bijna altijd een eigen stuurprogramma van de maker nodig, met duizenden regels code die in de beschermde stand draaien.", "Many devices follow a standard, like USB keyboards and sticks. Then one general driver is enough. Graphics cards and wifi chips almost always need their own driver from the maker, with thousands of lines of code running in protected mode."]
+    },
+    {
+      kop: ["Een seintje als er iets is", "A signal when something happens"],
+      tekst: ["Het besturingssysteem kan niet steeds bij het toetsenbord gaan kijken of je iets typt. Daarom geeft het toetsenbord een seintje als je drukt. De processor onderbreekt dan even wat hij deed, en het stuurprogramma haalt de toets op.", "The operating system cannot keep going to the keyboard to see whether you type something. That is why the keyboard gives a signal when you press. The processor then briefly interrupts what it was doing, and the driver fetches the key."],
+      bouwer: ["Zo’n seintje is een onderbreking (interrupt). Elk onderdeel heeft zijn eigen nummer, zodat de processor weet welk stuurprogramma hij moet starten.", "Such a signal is an interrupt. Every part has its own number, so the processor knows which driver to start."],
+      maker: ["De afhandeling moet heel kort zijn, want zolang hij loopt wachten andere onderbrekingen. Het stuurprogramma doet daarom alleen het hoogstnodige en zet de rest als klusje in de rij voor later. Een snelle netwerkkaart met miljoenen pakketjes per seconde schakelt bij drukte juist over op steeds kijken, omdat onderbrekingen dan meer kosten dan ze opleveren.", "Handling must be very short, because while it runs other interrupts wait. The driver therefore only does what is strictly needed and puts the rest in the queue as a job for later. A fast network card with millions of packets per second actually switches to polling when busy, because interrupts then cost more than they deliver."]
+    },
+    {
+      kop: ["Steeds kijken", "Keep looking"],
+      tekst: ["Soms is steeds kijken toch handig: als iets heel vaak gebeurt, of als je het op een vaste maat wilt weten. Een thermometer die je elke seconde leest, hoeft geen seintje te geven.", "Sometimes polling is handy after all: when something happens very often, or when you want to know it at a fixed rate. A thermometer that you read every second does not need to give a signal."],
+      bouwer: ["Polling is eenvoudig, maar kost rekentijd als er bijna nooit iets is. Een onderbreking kost niets zolang er niets gebeurt, maar elke keer dat hij komt, kost hij meer.", "Polling is simple, but costs computing time when there is almost never anything. An interrupt costs nothing as long as nothing happens, but every time it comes, it costs more."],
+      maker: ["Op een bordje zonder besturingssysteem, zoals in Zelf apparaten maken, kies je dat zelf. In een groot besturingssysteem kiest het stuurprogramma, soms per seconde opnieuw, afhankelijk van hoe druk het is.", "On a board without an operating system, like in Make devices yourself, you choose that yourself. In a large operating system the driver chooses, sometimes again every second, depending on how busy it is."]
+    },
+    {
+      kop: ["Een kopieerhulp", "A copy helper"],
+      tekst: ["Een film van 2 gigabyte van de schijf naar het geheugen kopiëren, byte voor byte, zou de processor lang bezighouden. Daarom heeft de computer een kopieerhulp. De processor zegt: kopieer dit stuk naar daar. De hulp doet het en geeft een seintje als het klaar is.", "Copying a 2-gigabyte film from the disk to memory, byte by byte, would keep the processor busy for a long time. That is why the computer has a copy helper. The processor says: copy this piece to there. The helper does it and gives a signal when it is done."],
+      bouwer: ["Zo kan de processor intussen iets anders doen. Schijven, netwerkkaarten en videokaarten kopiëren allemaal zelf naar en van het werkgeheugen.", "That way the processor can do something else in the meantime. Disks, network cards and graphics cards all copy to and from working memory themselves."],
+      maker: ["Die kopieerhulp heet directe geheugentoegang. Omdat een apparaat dan zelf in het geheugen kan schrijven, kan een kwaadaardig apparaat dat ook. Daarom heeft een moderne pc een eigen vertaaltabel voor apparaten die elk apparaat alleen bij zijn eigen stukje geheugen laat.", "That copy helper is called direct memory access. Because a device can then write into memory itself, a malicious device can too. That is why a modern PC has its own translation table for devices which lets each device only reach its own piece of memory."]
+    },
+    {
+      kop: ["Nieuw onderdeel erbij", "A new part added"],
+      tekst: ["Sluit je een nieuw apparaat aan, dan vraagt het besturingssysteem: wie ben jij? Het apparaat noemt een merknummer en een typenummer. Daarmee zoekt het systeem het passende stuurprogramma op, of haalt het dat op internet.", "If you connect a new device, the operating system asks: who are you? The device gives a brand number and a type number. With those the system looks up the matching driver, or fetches it from the internet."],
+      bouwer: ["Werkt een onderdeel raar na een update, dan is het stuurprogramma vaak de oorzaak. Een ouder stuurprogramma terugzetten lost het dan op.", "If a part behaves strangely after an update, the driver is often the cause. Putting back an older driver then solves it."],
+      maker: ["Elk USB- en PCIe-apparaat heeft een fabrikantnummer en een productnummer van vier tekens, zoals 046d:c52b. Het besturingssysteem heeft een lijst die die nummers koppelt aan stuurprogramma’s. Onbekend? Dan valt het terug op een algemeen stuurprogramma voor die soort apparaten, als dat er is.", "Every USB and PCIe device has a vendor number and a product number of four characters, like 046d:c52b. The operating system has a list linking those numbers to drivers. Unknown? Then it falls back on a general driver for that kind of device, if there is one."]
+    }
+  ],
+  proef: {
+    w: "osHulp",
+    kop: ["Hoe gaat het?", "How does it go?"],
+    tekst: ["Kies bij elke situatie hoe het besturingssysteem het aanpakt.", "For each situation, choose how the operating system handles it."],
+    opdracht: ["Koppel alle vijf goed.", "Match all five correctly."]
+  },
+  vragen: [
+    {
+      q: ["Wat doet een stuurprogramma?", "What does a device driver do?"],
+      opts: [
+        ["Het vertaalt tussen het systeem en één soort onderdeel", "It translates between the system and one kind of part"],
+        ["Het bestuurt de ventilator zodat de computer koel blijft", "It controls the fan so the computer stays cool"],
+        ["Het kiest welk programma als volgende de processor krijgt", "It chooses which program gets the processor next"],
+        ["Het maakt een kopie van al je bestanden op een stick", "It makes a copy of all your files on a stick"]
+      ],
+      a: 0,
+      why: ["Zo hoeft het besturingssysteem niet elk onderdeel te kennen.", "That way the operating system does not have to know every part."]
+    },
+    {
+      q: ["Waarom geeft een toetsenbord een seintje, in plaats van dat het systeem steeds kijkt?", "Why does a keyboard give a signal, instead of the system keeping looking?"],
+      opts: [
+        ["Dan kost het niets zolang je niet typt", "Then it costs nothing as long as you do not type"],
+        ["Een toetsenbord kan niet bekeken worden zonder seintje", "A keyboard cannot be looked at without a signal"],
+        ["Steeds kijken maakt de toetsen sneller kapot", "Constant looking wears the keys out faster"],
+        ["Het seintje zorgt dat de letters goed gespeld worden", "The signal makes sure the letters are spelled correctly"]
+      ],
+      a: 0,
+      why: ["Een onderbreking komt alleen als er iets gebeurt.", "An interrupt only comes when something happens."]
+    },
+    {
+      q: ["Wat doet een kopieerhulp? Kies er twee.", "What does a copy helper do? Choose two."],
+      opts: [
+        ["Gegevens kopiëren zonder de processor", "Copying data without the processor"],
+        ["Een seintje geven als de kopie klaar is", "Giving a signal when the copy is done"],
+        ["Bestanden kleiner maken voordat ze gekopieerd worden", "Making files smaller before they are copied"],
+        ["Kiezen welk programma een bestand mag lezen", "Choosing which program may read a file"]
+      ],
+      a: [0, 1],
+      why: ["De processor geeft de opdracht en doet intussen iets anders.", "The processor gives the order and does something else meanwhile."],
+      kind: "multiple"
+    }
+  ],
+  kern: [
+    ["Een stuurprogramma vertaalt tussen het besturingssysteem en één soort onderdeel.", "A device driver translates between the operating system and one kind of part."],
+    ["Een onderbreking meldt dat er iets is, zodat niemand steeds hoeft te kijken.", "An interrupt reports that something happened, so nobody has to keep looking."],
+    ["Een kopieerhulp verplaatst grote hoeveelheden gegevens zonder de processor.", "A copy helper moves large amounts of data without the processor."]
+  ]
+});

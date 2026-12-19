@@ -1,0 +1,87 @@
+import { les } from '../../les';
+
+export default les({
+  slug: "vak-een-poort-als-tabel",
+  titel: ["Een poort als tabel", "A gate as a table"],
+  doel: ["Ontdek hoe een FPGA elke poort maakt met een kleine tabel in plaats van met transistors.", "Discover how an FPGA makes any gate with a small table instead of with transistors."],
+  leer: ["Een FPGA bouwt geen poorten. Hij bewaart de waarheidstabel in een paar geheugenplekjes: een opzoektabel. De ingangen kiezen de rij, en de uitkomst komt eruit. Met een flipflop ernaast kan elk blokje ook iets onthouden.", "An FPGA does not build gates. It keeps the truth table in a few memory spots: a lookup table. The inputs choose the row, and the answer comes out. With a flip-flop next to it, every block can also remember something."],
+  kaarten: [
+    {
+      kop: ["Elke poort is een tabel", "Every gate is a table"],
+      tekst: ["Je kent de waarheidstabel van een EN-poort: vier rijen, met de uitkomst erbij. Een FPGA bouwt die poort niet na, hij bewaart gewoon die vier uitkomsten in een opzoektabel. De twee ingangen kiezen samen een rij, en de uitkomst van die rij komt eruit.", "You know the truth table of an AND gate: four rows, with the answer next to them. An FPGA does not rebuild that gate, it simply keeps those four answers in a lookup table. The two inputs together choose a row, and the answer of that row comes out."],
+      bouwer: ["Een opzoektabel met 2 ingangen heeft 4 geheugenplekjes. Zet je er 0, 0, 0, 1 in, dan is het een EN-poort. Met 0, 1, 1, 1 is het een OF-poort en met 0, 1, 1, 0 een ANDERS-poort. Dezelfde tabel, andere inhoud.", "A lookup table with 2 inputs has 4 memory spots. Put 0, 0, 0, 1 in it and it is an AND gate. With 0, 1, 1, 1 it is an OR gate and with 0, 1, 1, 0 an XOR gate. The same table, different contents."],
+      maker: ["Een opzoektabel met n ingangen is een geheugen van 2ⁿ bits met een keuzeschakelaar ervoor die de ingangen als adres gebruikt. Moderne FPGA’s gebruiken tabellen met 6 ingangen, dus 64 bits per tabel. Vaak kun je zo’n tabel ook splitsen in twee tabellen met 5 ingangen.", "A lookup table with n inputs is a memory of 2ⁿ bits with a selector in front that uses the inputs as an address. Modern FPGAs use tables with 6 inputs, so 64 bits per table. Often you can also split such a table into two tables with 5 inputs."]
+    },
+    {
+      kop: ["Elke functie past", "Every function fits"],
+      tekst: ["Met vier ingangen heeft de tabel 16 rijen. Elke schakeling met vier ingangen en één uitgang past erin, hoe ingewikkeld ook. Of het nu een EN-poort is of een raar mengsel van tien poorten: het kost precies één tabel en is even snel.", "With four inputs the table has 16 rows. Every circuit with four inputs and one output fits in it, however complicated. Whether it is an AND gate or a strange mix of ten gates: it costs exactly one table and is just as fast."],
+      bouwer: ["Er zijn 2¹⁶ = 65.536 verschillende functies met vier ingangen. Op een gewone chip kost de ene veel meer poorten dan de andere. In een FPGA kosten ze allemaal evenveel.", "There are 2¹⁶ = 65,536 different functions with four inputs. On an ordinary chip one costs many more gates than another. In an FPGA they all cost the same."],
+      maker: ["Heb je meer ingangen dan de tabel heeft, dan zet de software meerdere tabellen achter elkaar. Het aantal lagen bepaalt de vertraging: elke laag met draad kost zo’n 0,5 tot 1 nanoseconde. Ontwerpers proberen het aantal lagen tussen twee flipflops klein te houden.", "If you have more inputs than the table has, the software puts several tables in a row. The number of layers decides the delay: each layer with its wire costs about 0.5 to 1 nanosecond. Designers try to keep the number of layers between two flip-flops small."]
+    },
+    {
+      kop: ["Een flipflop ernaast", "A flip-flop next to it"],
+      tekst: ["Naast elke tabel zit een flipflop die één bit onthoudt. Zo kan een blokje rekenen én iets bewaren tot de volgende tik van de klok. Met die twee samen bouw je tellers, toestandsmachines en zelfs hele processors.", "Next to every table sits a flip-flop that remembers one bit. That way a block can calculate and also keep something until the next tick of the clock. With those two together you build counters, state machines and even whole processors."],
+      bouwer: ["De uitgang van de tabel kan rechtstreeks naar buiten, of eerst door de flipflop. Met de flipflop werkt alles op de maat van de klok, en dat maakt de tijd voorspelbaar.", "The output of the table can go straight out, or first through the flip-flop. With the flip-flop everything works to the beat of the clock, and that makes the timing predictable."],
+      maker: ["Een logisch blok heeft meestal enkele tabellen, flipflops en een snelle doorgeefdraad voor de onthouden 1 bij het optellen. Die doorgeefdraad loopt rechtstreeks naar het blok erboven, zodat een opteller van 32 bits geen 32 trage omwegen nodig heeft.", "A logic block usually has several tables, flip-flops and a fast pass-on wire for the carried 1 when adding. That wire runs straight to the block above, so a 32-bit adder does not need 32 slow detours."]
+    },
+    {
+      kop: ["Draden met schakelaars", "Wires with switches"],
+      tekst: ["Tussen de blokjes lopen heel veel draden. Op elke kruising zit een klein schakelaartje dat kan verbinden of niet. Ook die schakelaars stel je in. Meer dan de helft van de chip bestaat uit draad en schakelaars.", "Between the blocks run very many wires. At every crossing sits a small switch that can connect or not. You set up those switches too. More than half of the chip consists of wire and switches."],
+      bouwer: ["Daardoor is een signaal in een FPGA trager dan in een gewone chip: het gaat door veel schakelaars, die elk een beetje remmen.", "That makes a signal in an FPGA slower than in an ordinary chip: it goes through many switches, which each slow it down a little."],
+      maker: ["De verbindingen bepalen vaak meer dan de tabellen hoe snel een ontwerp kan tikken. Een chip die voor één taak gemaakt is, is daardoor drie tot vier keer sneller en verbruikt zo’n tien keer minder stroom voor hetzelfde werk.", "The connections often decide more than the tables how fast a design can tick. A chip made for one task is therefore three to four times faster and uses about ten times less power for the same work."]
+    },
+    {
+      kop: ["Hoeveel past erin?", "How much fits in?"],
+      tekst: ["Een kleine FPGA voor makers heeft een paar duizend tabellen: genoeg voor een eigen eenvoudige processor. De grootste hebben er miljoenen, genoeg voor een hele netwerkkaart of een rekenversneller.", "A small FPGA for makers has a few thousand tables: enough for your own simple processor. The largest have millions, enough for a whole network card or a calculation accelerator."],
+      bouwer: ["Een eenvoudige 8-bits processor zoals die van de computer die je op het proefbord bouwt, past in een paar honderd tabellen. Je zou hem dus tientallen keren naast elkaar op een kleine FPGA kunnen zetten.", "A simple 8-bit processor like the one in the computer you build on the breadboard fits in a few hundred tables. So you could put it side by side dozens of times on a small FPGA."],
+      maker: ["Een eenvoudige 32-bits processorkern kost zo’n 1.000 tot 2.000 tabellen. Fabrikanten tellen vaak in logische cellen, een omgerekende maat die niet altijd gelijk is aan het aantal tabellen: lees de datasheet goed.", "A simple 32-bit processor core costs about 1,000 to 2,000 tables. Manufacturers often count in logic cells, a converted measure that is not always equal to the number of tables: read the datasheet carefully."]
+    }
+  ],
+  proef: {
+    w: "opzoektabel",
+    kop: ["Hoeveel rijen?", "How many rows?"],
+    tekst: ["Een opzoektabel heeft een rij voor elke stand van de ingangen. Kies hoeveel rijen hij heeft.", "A lookup table has a row for every state of the inputs. Choose how many rows it has."],
+    opdracht: ["Kies alle vier goed.", "Choose all four correctly."]
+  },
+  vragen: [
+    {
+      q: ["Hoe maakt een opzoektabel met twee ingangen een EN-poort?", "How does a lookup table with two inputs make an AND gate?"],
+      opts: [
+        ["Hij bewaart 0, 0, 0, 1 in zijn vier plekjes", "It keeps 0, 0, 0, 1 in its four spots"],
+        ["Hij zet een echte EN-poort aan die al in de chip klaarligt", "It switches on a real AND gate that is already waiting in the chip"],
+        ["Hij telt de twee ingangen op en deelt de uitkomst door twee", "It adds the two inputs and divides the answer by two"],
+        ["Hij vraagt de processor ernaast om de uitkomst te berekenen", "It asks the processor next to it to work out the answer"]
+      ],
+      a: 0,
+      why: ["Alleen de rij met twee enen geeft een 1.", "Only the row with two ones gives a 1."]
+    },
+    {
+      q: ["Welke functie met vier ingangen kost de meeste ruimte in een FPGA?", "Which function with four inputs costs the most space in an FPGA?"],
+      opts: [
+        ["Geen: ze kosten allemaal één tabel", "None: they all cost one table"],
+        ["De ANDERS-poort, omdat die het lastigst is", "The XOR gate, because it is the hardest"],
+        ["Een mengsel van tien poorten, omdat het groter is", "A mix of ten gates, because it is bigger"],
+        ["De EN-poort, omdat die vier enen nodig heeft", "The AND gate, because it needs four ones"]
+      ],
+      a: 0,
+      why: ["Elke functie met vier ingangen is gewoon een andere inhoud van 16 plekjes.", "Every function with four inputs is simply a different content of 16 spots."]
+    },
+    {
+      q: ["Wat zit er in een logisch blok van een FPGA? Kies er twee.", "What is inside a logic block of an FPGA? Choose two."],
+      opts: [
+        ["Een opzoektabel", "A lookup table"],
+        ["Een flipflop", "A flip-flop"],
+        ["Een complete processor met besturingssysteem", "A complete processor with an operating system"],
+        ["Een stukje harde schijf voor bestanden", "A piece of hard disk for files"]
+      ],
+      a: [0, 1],
+      why: ["De tabel rekent, de flipflop onthoudt.", "The table calculates, the flip-flop remembers."],
+      kind: "multiple"
+    }
+  ],
+  kern: [
+    ["Een opzoektabel bewaart de uitkomsten van een waarheidstabel; de ingangen kiezen de rij.", "A lookup table keeps the answers of a truth table; the inputs choose the row."],
+    ["Met n ingangen heeft de tabel 2ⁿ rijen, en elke functie kost evenveel.", "With n inputs the table has 2ⁿ rows, and every function costs the same."],
+    ["Naast elke tabel zit een flipflop, en tussen de blokjes draden met schakelaars.", "Next to every table sits a flip-flop, and between the blocks wires with switches."]
+  ]
+});

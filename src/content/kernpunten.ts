@@ -5,9 +5,6 @@
  */
 import { BEV_KERNPUNTEN } from './beveiliging/kernpunten';
 import { WEB_KERNPUNTEN } from './web-kernpunten';
-import { ANALOOG_KERNPUNTEN } from './analoog-kernpunten';
-import { FPGA_KERNPUNTEN } from './fpga-kernpunten';
-import { OS_KERNPUNTEN } from './os-kernpunten';
 import { RUIMTE_KERNPUNTEN } from './ruimtevaart-kernpunten';
 import { RUIMTE_LESSEN } from '../lessen/ruimtevaart';
 import { PCB_LESSEN } from '../lessen/pc-samenstellen';
@@ -15,6 +12,7 @@ import { NET_LESSEN } from '../lessen/netwerk';
 import { BEV_LESSEN, VEILIG_LESSEN } from '../lessen/beveiliging';
 import { APP_LESSEN } from '../lessen/apparaten';
 import { AI_LESSEN, AI_TECH_LESSEN } from '../lessen/ai';
+import { DIEP_LESSEN, GESCHIEDENIS_LESSEN, IDEEEN_LESSEN, PC_LESSEN, REKEN_LESSEN, SOFTWARE_LESSEN, TOEKOMST_LESSEN, VAK_LESSEN, VERHAAL_LESSEN } from '../lessen/computer';
 import { kernVan } from '../lessen/les';
 import { MAAK_KERNPUNTEN } from './maken-uitleg-kernpunten';
 import { MAAK_BINNEN_KERNPUNTEN } from './maken-binnen-kernpunten';
@@ -33,36 +31,17 @@ export const KERNPUNTEN: Record<string, Point[]> = {
   ...kernVan(APP_LESSEN),
   ...kernVan(AI_LESSEN),
   ...kernVan(AI_TECH_LESSEN),
+  ...kernVan(VERHAAL_LESSEN),
+  ...kernVan(PC_LESSEN),
+  ...kernVan(SOFTWARE_LESSEN),
+  ...kernVan(REKEN_LESSEN),
+  ...kernVan(DIEP_LESSEN),
+  ...kernVan(VAK_LESSEN),
+  ...kernVan(GESCHIEDENIS_LESSEN),
+  ...kernVan(TOEKOMST_LESSEN),
+  ...kernVan(IDEEEN_LESSEN),
   ...MAAK_KERNPUNTEN,
   ...MAAK_BINNEN_KERNPUNTEN,
-  ...ANALOOG_KERNPUNTEN,
-  ...FPGA_KERNPUNTEN,
-  ...OS_KERNPUNTEN,
-  'ai-van-woorden-naar-getallen': [
-    ["Elke opdracht voor de processor is een getal, net als de plek waar het getal staat.", "Every instruction for the processor is a number, just like the place the number is stored."],
-    ["Een compiler is een programma dat woorden van programmeurs vertaalt naar opdrachtgetallen.", "A compiler is a program that translates programmers’ words into instruction numbers."],
-    ["Elke programmeertaal wordt uiteindelijk opdrachtgetallen voor dezelfde processor.", "Every programming language ends up as instruction numbers for the same processor."],
-  ],
-  'ai-het-besturingssysteem': [
-    ["Een processor doet één ding tegelijk, maar wisselt heel snel tussen programma’s.", "A processor does one thing at a time, but switches very quickly between programs."],
-    ["Het besturingssysteem verdeelt de beurten: elk programma krijgt een paar duizendste seconde.", "The operating system shares out the turns: each program gets a few thousandths of a second."],
-    ["Bij elke wissel schrijft de processor op waar het programma was, en dat kost tijd.", "At each switch the processor writes down where the program was, and that takes time."],
-  ],
-  'ai-wat-een-bestand-is': [
-    ["Een bestand is een rij getallen van 0 tot en met 255, met een naam.", "A file is a row of numbers from 0 to 255, with a name."],
-    ["Het bestandsformaat is de afspraak die zegt of die getallen letters, kleuren of geluid zijn.", "The file format is the agreement that says whether those numbers are letters, colours or sound."],
-    ["De vaste getallen aan het begin zeggen wat voor bestand het is, ook als de naam niet klopt.", "The fixed numbers at the start say what kind of file it is, even when the name is wrong."],
-  ],
-  'ai-een-app-krijgt-geheugen': [
-    ["Alle apps delen hetzelfde werkgeheugen, en vragen het besturingssysteem om een eigen stuk.", "All apps share the same working memory, and ask the operating system for a piece of their own."],
-    ["De processor controleert bij elke plek of die bij de app hoort: een muur om elke app.", "The processor checks for every place whether it belongs to the app: a wall around every app."],
-    ["Schrijft een app buiten zijn muur, dan stopt alleen die app en lopen de andere door.", "If an app writes outside its wall, only that app stops and the others carry on."],
-  ],
-  'ai-hoe-een-spel-een-wereld-tekent': [
-    ["Een spel tekent zestig keer per seconde een nieuw stilstaand beeld, want het hangt af van wat jij doet.", "A game draws a new still picture sixty times a second, because it depends on what you do."],
-    ["Alles in een spelwereld is gemaakt van driehoekjes, met drie getallen per hoekpunt.", "Everything in a game world is made of triangles, with three numbers per corner."],
-    ["Een videokaart kleurt met duizenden kleine kernen alle puntjes van het scherm tegelijk.", "A graphics card colours all the dots of the screen at once with thousands of small cores."],
-  ],
   'verhaal-apparaten-wat-een-signaal-is': [
     ["Een signaal is iets dat verandert en zo een boodschap draagt: luchtdruk, spanning of licht.", "A signal is something that changes and so carries a message: air pressure, voltage or light."],
     ["Een microfoon, luidspreker, camera en scherm zetten het ene signaal om in het andere.", "A microphone, loudspeaker, camera and screen convert one signal into another."],
@@ -77,156 +56,6 @@ export const KERNPUNTEN: Record<string, Point[]> = {
     ["Analoog verandert vloeiend, digitaal is een rij metingen als getallen.", "Analogue changes smoothly, digital is a row of measurements as numbers."],
     ["Getallen kun je zonder verlies kopiëren, versturen en bewerken.", "Numbers can be copied, sent and edited without loss."],
     ["Meet je meer dan twee keer zo vaak als de hoogste toon, dan komt de golf precies terug.", "If you measure more than twice as often as the highest tone, the wave comes back exactly."],
-  ],
-  'vak-spanning-aan-het-eind': [
-    ['De weerstand van de heen- en terugdraad telt mee.', 'Resistance in both the outbound and return wires matters.'],
-    ['Bij meer stroom valt er meer spanning over dezelfde kabel.', 'With more current, more voltage drops across the same cable.'],
-    ['Meet spanning bij het apparaat terwijl het werkt.', 'Measure voltage at the device while it operates.'],
-  ],
-  'vak-lading-als-buffer': [
-    ['Een condensator kan bij een kort dipje stroom leveren uit opgeslagen lading.', 'A capacitor can supply current from stored charge during a brief dip.'],
-    ['Een grotere condensator zakt minder snel in spanning bij dezelfde stroom.', 'A larger capacitor drops in voltage more slowly at the same current.'],
-    ['Na een te lange onderbreking is ook een buffer te ver leeg.', 'After too long an interruption even a buffer is too depleted.'],
-  ],
-  'vak-het-lampje-dimmen': [
-    ['Bij pulsen verandert de tijd dat het lampje aan is.', 'With pulses, the time the light stays on changes.'],
-    ['De gemiddelde stroom daalt, maar de stroom tijdens aan blijft gelijk.', 'Average current falls, but the current when on stays the same.'],
-    ['Een camera kan de losse flitsen zichtbaar maken als strepen.', 'A camera can reveal individual flashes as bands.'],
-  ],
-  'verhaal-wat-doet-een-computer': [
-    ["Een computer doet steeds drie dingen: onthouden, rekenen en laten zien.", "A computer always does three things: remember, calculate and show."],
-    ["Alles in een computer is een getal: een letter, een foto en een liedje ook.", "Everything in a computer is a number: a letter, a photo and a song too."],
-    ["Elk getal is een rij aan en uit, 1 en 0: dat zijn bits.", "Every number is a row of on and off, 1 and 0: those are bits."],
-  ],
-  'verhaal-schakelaartjes': [
-    ["Stroom loopt alleen in een gesloten rondje, van plus naar min.", "Current only flows in a closed loop, from plus to minus."],
-    ["Een stroomdeurtje (transistor) is een schakelaar die je met een klein beetje stroom omzet.", "A valve (transistor) is a switch that a little current turns on."],
-    ["Omdat schakelingen elkaar kunnen bedienen, kunnen ze samen beslissen, rekenen en onthouden.", "Because circuits can control each other, together they can decide, calculate and remember."],
-  ],
-  'verhaal-van-rekenkamer-tot-telefoon': [
-    ["De eerste computers gebruikten relais en radiobuizen als schakelaars en vulden een hele zaal.", "The first computers used relays and vacuum tubes as switches and filled a whole room."],
-    ["De transistor (1947) was kleiner, zuiniger en ging bijna nooit kapot.", "The transistor (1947) was smaller, used less power and hardly ever broke."],
-    ["Op één chip passen nu miljarden transistors: kleiner betekent sneller, zuiniger en goedkoper.", "Billions of transistors now fit on one chip: smaller means faster, more efficient and cheaper."],
-  ],
-  'geschiedenis-magnetische-trommel': [
-    ['Een magnetische laag op een trommel kan gegevens vasthouden.', 'A magnetic coating on a drum can retain data.'],
-    ['De kop leest alleen het vak dat voorbij draait.', 'The head only reads the slot passing it.'],
-    ['Wie zijn vak net mist, wacht bijna een hele ronde.', 'Missing the slot means waiting almost a whole turn.'],
-  ],
-  'geschiedenis-computer-speelt-muziek': [
-    ['De Australische computer maakte muziek door tikken naar een luidspreker te sturen.', 'The Australian computer made music by sending pulses to a speaker.'],
-    ['Kortere tijd tussen de tikken geeft een hogere toon.', 'Less time between pulses produces a higher pitch.'],
-    ['Meer tikken met dezelfde tussenruimte maakt dezelfde noot langer.', 'More pulses at the same spacing make the same note longer.'],
-  ],
-  'geschiedenis-rekenen-met-golven': [
-    ['De parametron koos tussen twee tegengestelde golven.', 'The parametron chose between two opposite waves.'],
-    ['Met drie even sterke stemmen wint de meerderheid.', 'With three equally strong votes the majority wins.'],
-    ['Een vaste nul maakt van de andere twee stemmen een EN-poort.', 'A fixed zero makes the other two votes act as an AND gate.'],
-  ],
-  'geschiedenis-flash-opslag': [
-    ['Flash onthoudt lading als de stroom uit is.', 'Flash retains charge when the power is off.'],
-    ['Lezen en schrijven kan per pagina; wissen gaat per blok.', 'Reading and writing work by page; erasing works by block.'],
-    ['Kopieer gegevens die je nog nodig hebt voordat je hun blok wist.', 'Copy data you still need before erasing its block.'],
-  ],
-  'geschiedenis-kralen-en-tandwielen': [
-    ["Een telraam en de machine van Pascal schrijven getallen met plekken: enen, tientallen, honderdtallen.", "An abacus and Pascal’s machine write numbers with places: ones, tens, hundreds."],
-    ["Het lastige van optellen is doorschuiven: van 9 naar 0 duwt het volgende wiel één verder.", "The tricky part of adding is carrying: from 9 to 0 pushes the next wheel on by one."],
-    ["Een computer telt met twee standen, omdat aan of uit altijd duidelijk is.", "A computer counts with two positions, because on or off is always clear."],
-  ],
-  'geschiedenis-gaatjes-die-sturen': [
-    ["Bij het getouw van Jacquard was een gaatje een 1 en geen gaatje een 0.", "On Jacquard’s loom a hole was a 1 and no hole a 0."],
-    ["Met andere kaarten doet dezelfde machine ander werk: dat is een programma.", "With other cards the same machine does other work: that is a program."],
-    ["Babbage ontwierp al een rekendeel en een geheugen, gestuurd door kaarten.", "Babbage already designed a calculating part and a memory, steered by cards."],
-  ],
-  'geschiedenis-waar-en-niet-waar': [
-    ["Boole rekende met waar en niet waar, met EN, OF en NIET.", "Boole calculated with true and false, with AND, OR and NOT."],
-    ["Twee schakelaars achter elkaar zijn EN, naast elkaar zijn ze OF.", "Two switches in a row are AND, side by side they are OR."],
-    ["Daarom kun je elke regel van waar en niet waar bouwen met schakelaars.", "That is why you can build any rule of true and false with switches."],
-  ],
-  'geschiedenis-klikkende-relais': [
-    ["Een Turingmachine leest, schrijft en schuift een vakje, en kan daarmee alles uitrekenen.", "A Turing machine reads, writes and moves one square, and with that it can work out anything."],
-    ["Eén machine kan elk programma uitvoeren, omdat een programma ook gegevens is.", "One machine can run any program, because a program is data too."],
-    ["In een relais, een buis en een stroomdeurtje bedient stroom telkens stroom, elke keer sneller.", "In a relay, a tube and a valve current always controls current, faster each time."],
-  ],
-  'geschiedenis-een-programma-in-het-geheugen': [
-    ["De ENIAC moest je voor elk nieuw programma opnieuw bedraden.", "The ENIAC had to be rewired for every new program."],
-    ["Sinds 1948 staat het programma als getallen in hetzelfde geheugen als de gegevens.", "Since 1948 the program has been stored as numbers in the same memory as the data."],
-    ["Een computer haalt steeds een opdracht op, voert hem uit en zet de teller één verder.", "A computer keeps fetching an instruction, carrying it out and moving the counter on by one."],
-  ],
-  'geschiedenis-hoe-computers-onthouden': [
-    ["Een bit bewaren kan op veel manieren: als geluid, als magneetje of als lading.", "You can keep a bit in many ways: as sound, as a tiny magnet or as charge."],
-    ["Een ringkern lezen wiste de bit, dus de computer schreef hem meteen terug.", "Reading a core erased the bit, so the computer wrote it straight back."],
-    ["Werkgeheugen is snel maar vergeet zonder stroom; opslag zoals flash onthoudt ook zonder stroom.", "Working memory is fast but forgets without current; storage such as flash remembers without current."],
-  ],
-  'geschiedenis-van-transistor-tot-chip': [
-    ["De transistor werd in 1947 uitgevonden, als schakelaar zonder glas en gloeidraad.", "The transistor was invented in 1947, as a switch without glass or glowing wire."],
-    ["Een chip maakt transistors en verbindingen in één keer op een plaatje silicium.", "A chip makes transistors and connections in one go on a slice of silicon."],
-    ["Het aantal transistors op een chip verdubbelde ongeveer elke twee jaar.", "The number of transistors on a chip doubled about every two years."],
-  ],
-  'geschiedenis-een-processor-op-een-chip': [
-    ["Losse poortchips uit de 74-reeks waren lang de bouwstenen van computers.", "Separate gate chips from the 74 series were the building blocks of computers for a long time."],
-    ["In 1971 paste een hele processor op één chip: de Intel 4004.", "In 1971 a whole processor fitted on one chip: the Intel 4004."],
-    ["De eerste thuiscomputers programmeerde je met schakelaars en lampjes, getal voor getal.", "You programmed the first home computers with switches and lights, number by number."],
-  ],
-  'geschiedenis-een-computer-voor-iedereen': [
-    ["Vanaf 1977 kon je een computer kopen die thuis meteen werkte, met toetsenbord en scherm.", "From 1977 you could buy a computer that worked at home straight away, with keyboard and screen."],
-    ["Elke letter op het scherm was een rooster van puntjes, en elke rij was een getal in een geheugenchip.", "Every letter on the screen was a grid of dots, and every row was a number in a memory chip."],
-    ["Een gedeelde opbouw, zoals MSX en de pc, liet hetzelfde programma op veel merken draaien.", "A shared design, like MSX and the PC, let the same program run on many brands."],
-  ],
-  'geschiedenis-computers-gaan-praten': [
-    ["Een bericht over het internet reist in pakketjes met een adres en een volgnummer.", "A message over the internet travels in packets with an address and a sequence number."],
-    ["De ontvanger legt de pakketjes op nummer en vraagt een ontbrekend pakketje opnieuw.", "The receiver puts the packets in order by number and asks again for a missing packet."],
-    ["Het web uit 1989 legde pagina’s met links bovenop het internet.", "The web of 1989 put pages with links on top of the internet."],
-  ],
-  'geschiedenis-de-computer-in-je-zak': [
-    ["Een telefoon is een computer met een accu, dus hij moet zuinig rekenen.", "A phone is a computer with a battery, so it has to calculate thriftily."],
-    ["Bijna alles zit op één chip: processor, beelddeel, radio en meer.", "Almost everything sits on one chip: processor, picture part, radio and more."],
-    ["Een snellere klok doet meer werk, maar maakt de accu sneller leeg.", "A faster clock does more work, but empties the battery faster."],
-  ],
-  'idee-wat-een-algoritme-is': [
-    ["Een algoritme is een stappenplan waarin elke stap vastligt en dat altijd stopt met een antwoord.", "An algorithm is a step-by-step plan in which every step is fixed and that always stops with an answer."],
-    ["Elk algoritme bestaat uit stappen na elkaar, keuzes en herhalen.", "Every algorithm consists of steps one after another, choices and repeating."],
-    ["Om de grootste te vinden, hoef je alleen het grootste tot nu toe te onthouden.", "To find the biggest, you only need to remember the biggest so far."],
-  ],
-  'idee-sorteren': [
-    ["Buren wisselen tot alles op volgorde staat heet bubbelsorteren.", "Swapping neighbours until everything is in order is called bubble sort."],
-    ["Bij buren wisselen is twee keer zo lang vier keer zoveel werk.", "With swapping neighbours twice as long is four times as much work."],
-    ["Splitsen, elke helft sorteren en samenvoegen is bij lange rijen veel sneller.", "Splitting, sorting each half and merging is much faster for long rows."],
-  ],
-  'idee-raad-het-getal': [
-    ["In een gesorteerde lijst kijk je in het midden en gooi je de helft weg.", "In a sorted list you look in the middle and throw half away."],
-    ["Een miljoen is na twintig keer halveren één.", "A million becomes one after halving twenty times."],
-    ["Binair zoeken werkt alleen als de lijst gesorteerd is.", "Binary search only works if the list is sorted."],
-  ],
-  'idee-de-kortste-route': [
-    ["Voor een computer is een kaart een net van plaatsen en wegen: een graaf.", "For a computer a map is a net of places and roads: a graph."],
-    ["Alle routes proberen kost te veel tijd, ook voor een snelle computer.", "Trying every route takes too much time, even for a fast computer."],
-    ["Het plan van Dijkstra gaat steeds verder met de plek die het dichtstbij is.", "Dijkstra’s plan always carries on with the place that is nearest."],
-  ],
-  'idee-inpakken-zonder-verlies': [
-    ["Inpakken zoekt herhaling en schrijft die korter op.", "Packing looks for repetition and writes it down more briefly."],
-    ["Zonder verlies geeft uitpakken precies elk bit terug; programma’s en tekst moeten zo.", "Without loss, unpacking gives back every bit exactly; programs and text need this."],
-    ["Toeval en versleutelde bestanden kun je niet inpakken.", "Chance and encrypted files cannot be packed."],
-  ],
-  'idee-fouten-zelf-herstellen': [
-    ["Een controlebit maakt het aantal enen even, zodat je ziet dat er iets omviel.", "A check bit makes the number of ones even, so you see that something flipped."],
-    ["Met een controlebit per rij en kolom zie je ook wáár de fout zit.", "With a check bit per row and column you also see where the error is."],
-    ["Zo herstelt de ontvanger een fout zonder dat het bericht opnieuw hoeft.", "That way the receiver fixes an error without the message being sent again."],
-  ],
-  'idee-hoe-snel-groeit-het-werk': [
-    ["Hoe het werk groeit bij grotere invoer zegt meer dan de snelheid van de computer.", "How the work grows with bigger input says more than the speed of the computer."],
-    ["Halveren groeit heel langzaam, alle volgordes proberen onvoorstelbaar snel.", "Halving grows very slowly, trying every order unimaginably fast."],
-    ["Versleuteling bouwt op vragen waarvoor niemand een snel algoritme kent.", "Encryption relies on questions for which nobody knows a fast algorithm."],
-  ],
-  'idee-een-opdracht-die-zichzelf-aanroept': [
-    ["Een opdracht die zichzelf aanroept lost een kleinere versie van hetzelfde probleem op.", "An instruction that calls itself solves a smaller version of the same problem."],
-    ["Er moet altijd een bodem zijn waar het antwoord meteen bekend is.", "There must always be a bottom where the answer is known straight away."],
-    ["Een toren verplaats je door eerst de kleinere toren erboven te verplaatsen.", "You move a tower by first moving the smaller tower on top of it."],
-  ],
-  'idee-wat-een-computer-nooit-kan': [
-    ["Geen programma kan voor elk programma voorspellen of het ooit stopt.", "No program can predict for every program whether it ever stops."],
-    ["Turing bewees dat met een dwars programma dat het tegenovergestelde doet.", "Turing proved it with a contrary program that does the opposite."],
-    ["Daarom vindt geen virusscanner of testprogramma altijd alles.", "That is why no virus scanner or test program always finds everything."],
   ],
   'prog-een-naam-voor-een-geheugenvakje': [
     ["Een variabele is een geheugenvakje met een naam.", "A variable is a memory box with a name."],
@@ -292,26 +121,6 @@ export const KERNPUNTEN: Record<string, Point[]> = {
     ["Code die werkt, is nog niet altijd veilig.", "Code that works is not always safe."],
     ["Wachtwoorden horen niet in de code, en invoer controleer je altijd eerst.", "Passwords do not belong in the code, and you always check input first."],
     ["Een AI kan meezoeken naar onveilige plekken, maar jij blijft verantwoordelijk.", "An AI can help look for unsafe spots, but you remain responsible."],
-  ],
-  'toekomst-de-grens-van-kleiner': [
-    ["Een chip wordt laag voor laag met licht getekend.", "A chip is drawn layer by layer with light."],
-    ["Voor de smalste lijnen is extreem ultraviolet licht nodig, uit machines van ASML in Veldhoven.", "The narrowest lines need extreme ultraviolet light, from machines made by ASML in Veldhoven."],
-    ["Transistors zijn nu maar tientallen atomen groot, dus de winst komt ook uit stapelen en slimmere ontwerpen.", "Transistors are now only tens of atoms in size, so the gain also comes from stacking and smarter designs."],
-  ],
-  'toekomst-chips-voor-ai': [
-    ["AI rekent vooral heel veel vermenigvuldigingen die tegelijk kunnen.", "AI mostly calculates very many multiplications that can happen at the same time."],
-    ["Een AI-chip heeft duizenden eenvoudige rekenblokjes in plaats van een paar snelle kernen.", "An AI chip has thousands of simple calculating blocks instead of a few fast cores."],
-    ["Getallen aanvoeren kost meer dan ermee rekenen, daarom zit het geheugen er vlak naast.", "Supplying numbers costs more than calculating with them, which is why the memory sits right next to it."],
-  ],
-  'toekomst-de-quantumcomputer': [
-    ["Een qubit kan voor het meten een mengsel van 0 en 1 zijn.", "Before measuring a qubit can be a mixture of 0 and 1."],
-    ["Delen van een mengsel kunnen elkaar versterken of uitdoven, net als golven.", "Parts of a mixture can strengthen or cancel each other, just like waves."],
-    ["Een quantumcomputer helpt bij sommige sommen, zoals moleculen uitrekenen, en niet bij gewoon werk.", "A quantum computer helps with some sums, such as working out molecules, and not with ordinary work."],
-  ],
-  'toekomst-open-en-zuinig': [
-    ["De opdrachtentaal RISC-V mag iedereen gratis gebruiken, in blokken die je zelf kiest.", "Anyone may use the RISC-V instruction language for free, in blocks you choose yourself."],
-    ["Datacenters gebruiken steeds meer stroom, vooral door AI.", "Data centres use more and more electricity, mostly because of AI."],
-    ["Een apparaat langer gebruiken scheelt veel, omdat het meeste milieuwerk in het maken zit.", "Using a device for longer makes a big difference, because most of the environmental cost is in making it."],
   ],
   'je-spullen': [
     ["Elk onderdeel heeft één taak: het prikbord verbindt, de stroomrem remt, het lampje licht op.", "Every part has one job: the board connects, the brake slows current, the light lights up."],
@@ -518,85 +327,10 @@ export const KERNPUNTEN: Record<string, Point[]> = {
     ["OF-poorten (OR) kijken samen naar alle bits: staat er nergens een 1, dan is het getal 0.", "OR gates look at all bits together: if there is no 1 anywhere, the number is 0."],
     ["Met Spring als nul stopt een lus precies op tijd.", "With Jump if zero a loop stops exactly on time."],
   ],
-  'pc-processor': [
-    ["Een laptopprocessor doet hetzelfde als jouw computer: halen en doen, tik na tik.", "A laptop processor does the same as your computer: fetch and execute, tick after tick."],
-    ["Gigahertz zegt hoe snel hij tikt: miljarden keren per seconde.", "Gigahertz says how fast it ticks: billions of times a second."],
-    ["64-bit betekent dat hij met 64 bits tegelijk rekent, en kernen zijn meerdere processors in één chip.", "64-bit means it calculates with 64 bits at once, and cores are several processors in one chip."],
-  ],
-  'pc-microcode': [
-    ["Microcode is een tabel in een geheugenchip die per opdracht zegt welke stuurdraadjes aan gaan.", "Microcode is a table in a memory chip that says which control wires turn on for each instruction."],
-    ["Het adres is de opdracht en de stap; elk bit van het getal is één draadje.", "The address is the instruction and the step; each bit of the number is one wire."],
-    ["Met microcode kan een opdracht meer stappen duren dan alleen halen en doen.", "With microcode an instruction can take more steps than just fetch and execute."],
-  ],
-  'pc-werkgeheugen': [
-    ["Jouw geheugenchip (SRAM) houdt bits vast met poortwachters die elkaar vasthouden.", "Your memory chip (SRAM) holds bits with gatekeepers that hold each other."],
-    ["Het werkgeheugen van een pc (DRAM) bewaart elk bit in een piepklein emmertje (condensator).", "A PC’s working memory (DRAM) keeps each bit in a tiny bucket (capacitor)."],
-    ["Die emmertjes lekken, dus het geheugen ververst ze steeds.", "Those buckets leak, so the memory keeps refreshing them."],
-  ],
   'het-lekkende-emmertje': [
     ["Een emmertje (condensator) bewaart een 1 als lading.", "A bucket (capacitor) stores a 1 as charge."],
     ["Via een stroomrem lekt die lading langzaam weg, en dan wordt de 1 een 0.", "Through a brake that charge slowly leaks away, and then the 1 becomes a 0."],
     ["Daarom leest werkgeheugen elk bit vaak uit en vult het de volle emmertjes bij: verversen.", "That is why working memory reads each bit often and tops up the full buckets: refreshing."],
-  ],
-  'pc-opslag': [
-    ["Opslag onthoudt zonder stroom; werkgeheugen niet.", "Storage remembers without power; working memory does not."],
-    ["Een SSD sluit elektronen op in flashgeheugen; een harde schijf gebruikt piepkleine magneetjes.", "An SSD traps electrons in flash memory; a hard disk uses tiny magnets."],
-    ["Opslag is veel trager, daarom kopieert een laptop een programma eerst naar het werkgeheugen.", "Storage is much slower, so a laptop first copies a program into working memory."],
-  ],
-  'pc-moederbord': [
-    ["Het moederbord is een grote printplaat waar alle onderdelen van een pc op komen.", "The motherboard is a big circuit board that all parts of a PC go on."],
-    ["De processor zit in een voetje (socket), het werkgeheugen in sleuven en de SSD in een M.2-sleufje.", "The processor sits in a socket, working memory in slots and the SSD in an M.2 slot."],
-    ["Over bussen op het moederbord reizen getallen, net als op jouw prikbord.", "Numbers travel over buses on the motherboard, just like on your board."],
-  ],
-  'pc-voeding-en-warmte': [
-    ["De voeding maakt van 230 volt wisselstroom een paar volt gelijkstroom.", "The power supply turns 230 volts of alternating current into a few volts of direct current."],
-    ["Watt is spanning keer stroom: hoeveel energie per seconde.", "Watts are voltage times current: how much energy per second."],
-    ["Bijna alle stroom in een chip wordt warmte, daarom zijn er koelers en ventilatoren.", "Almost all the current in a chip becomes heat, which is why there are coolers and fans."],
-  ],
-  'pc-scherm-en-videokaart': [
-    ["Een scherm bestaat uit miljoenen puntjes (pixels), elk een paar getallen in het schermgeheugen.", "A screen is made of millions of dots (pixels), each a few numbers in screen memory."],
-    ["Een videokaart (GPU) heeft duizenden kleine rekenblokken die tegelijk werken.", "A graphics card (GPU) has thousands of small arithmetic blocks that work at the same time."],
-    ["AI draait op videokaarten, omdat een model vooral heel veel eenvoudige sommen tegelijk is.", "AI runs on graphics cards because a model is mostly a huge number of simple sums at once."],
-  ],
-  'pc-opstarten': [
-    ["Een processor begint na het aanzetten altijd op één vaste plek.", "After switching on, a processor always starts at one fixed place."],
-    ["Daar staat de opstartchip (BIOS of UEFI), die het geheugen test en de SSD zoekt.", "That is where the boot chip (BIOS or UEFI) is, which tests memory and looks for the SSD."],
-    ["Daarna laadt hij het besturingssysteem: opstarten is een ketting van steeds grotere programma’s.", "Then it loads the operating system: booting is a chain of ever larger programs."],
-  ],
-  'pc-samenstellen': [
-    ["Een pc heeft altijd een processor met koeler, moederbord, werkgeheugen, opslag, voeding en kast.", "A PC always has a processor with cooler, motherboard, working memory, storage, power supply and case."],
-    ["De socket en de soort werkgeheugen (DDR4 of DDR5) moeten bij het moederbord passen.", "The socket and the type of working memory (DDR4 or DDR5) must match the motherboard."],
-    ["Kies een voeding met ongeveer een derde meer watt dan de onderdelen samen gebruiken.", "Choose a power supply with about a third more watts than the parts use together."],
-  ],
-  'reken-schakelaar-en-lampje': [
-    ["Een lampje is aan (1) of uit (0).", "A light is on (1) or off (0)."],
-    ["Twee schakelaars na elkaar moeten allebei dicht: dat is EN (AND).", "Two switches one after the other must both be closed: that is AND."],
-    ["Twee schakelaars naast elkaar: één is genoeg, dat is OF (OR).", "Two switches side by side: one is enough, that is OR."],
-  ],
-  'reken-lampjes-zijn-getallen': [
-    ["Met lampjes naast elkaar kun je verder tellen dan 1.", "With lights side by side you can count beyond 1."],
-    ["Elk lampje is dubbel zoveel waard als zijn rechterbuur: 1, 2, 4, 8.", "Each light is worth double its right-hand neighbour: 1, 2, 4, 8."],
-    ["Tel de waarden van de brandende lampjes op, en je hebt het getal.", "Add the values of the lights that are on and you have the number."],
-  ],
-  'reken-optellen': [
-    ["Met lampjes tel je kolom voor kolom op, van rechts naar links.", "With lights you add column by column, from right to left."],
-    ["1 + 1 past niet in één lampje: je schrijft 0 op en geeft 1 door aan de buurman.", "1 + 1 does not fit in one light: you write 0 and pass 1 to the neighbour."],
-    ["ANDERS (XOR) geeft het cijfer, EN (AND) geeft wat je doorgeeft.", "XOR gives the digit, AND gives what you carry."],
-  ],
-  'reken-aftrekken': [
-    ["Aftrekken gaat ook kolom voor kolom.", "Subtracting also goes column by column."],
-    ["Bij 0 − 1 leen je 1 van de buurman links; die is daar 2 waard.", "With 0 − 1 you borrow 1 from the neighbour on the left; there it is worth 2."],
-    ["Een chip trekt af door B om te keren, er 1 bij te tellen en dan op te tellen.", "A chip subtracts by flipping B, adding 1 and then adding."],
-  ],
-  'reken-keer': [
-    ["Keer is vaak optellen: 3 × 5 is 5 + 5 + 5.", "Multiplying is adding often: 3 × 5 is 5 + 5 + 5."],
-    ["Een teller telt af hoe vaak er nog opgeteld moet worden.", "A counter counts down how many more additions are needed."],
-    ["Keer 2 is alle lampjes één plek naar links schuiven.", "Times 2 is shifting all lights one place to the left."],
-  ],
-  'reken-delen': [
-    ["Delen is vragen hoe vaak een getal past: haal het eraf zolang het kan.", "Dividing asks how often a number fits: take it away as long as you can."],
-    ["De teller telt hoe vaak het lukt, en wat overblijft is de rest.", "The counter counts how often it works, and what is left is the remainder."],
-    ["Delen door 2 is alle lampjes één plek naar rechts schuiven.", "Dividing by 2 is shifting all lights one place to the right."],
   ],
   'de-omkeerder': [
     ["Een omkeerder doet het omgekeerde van zijn ingang: NIET (NOT).", "An inverter does the opposite of its input: NOT."],
@@ -697,96 +431,6 @@ export const KERNPUNTEN: Record<string, Point[]> = {
     ["Een klok is iets dat zichzelf steeds omzet.", "A clock is something that keeps switching itself over."],
     ["Een emmertje (condensator) en een stroomrem bepalen het tempo.", "A bucket (capacitor) and a brake set the pace."],
     ["Een omkeerder met drempel klapt pas om bij een duidelijke spanning, zodat hij niet twijfelt.", "An inverter with a threshold only flips at a clear voltage, so it does not hesitate."],
-  ],
-  'diep-een-stroomrem-van-potlood': [
-    ["Grafiet uit een potlood geleidt stroom, maar minder goed dan koper.", "Graphite from a pencil conducts current, but less well than copper."],
-    ["Hoe langer en dunner de weg, hoe meer de stroom wordt afgeremd.", "The longer and thinner the path, the more the current is braked."],
-    ["Een echte stroomrem is een staafje met een laagje koolstof of metaal en een spiraal erin.", "A real brake is a little rod with a layer of carbon or metal and a spiral cut into it."],
-  ],
-  'diep-een-schakelaar-van-een-paperclip': [
-    ["Een schakelaar is twee stukjes metaal die elkaar wel of niet raken.", "A switch is two bits of metal that touch or do not touch."],
-    ["Schakelaars achter elkaar zijn EN (AND): ze moeten allebei dicht.", "Switches in a row are AND: they must both be closed."],
-    ["Schakelaars naast elkaar zijn OF (OR): één dichte is genoeg.", "Switches side by side are OR: one closed switch is enough."],
-  ],
-  'diep-een-relais-van-een-spijker': [
-    ["Stroom door een draad maakt een magneet; om een spijker gewikkeld wordt die sterk.", "Current through a wire makes a magnet; wound around a nail it becomes strong."],
-    ["De kracht hangt af van het aantal windingen keer de stroom.", "The strength depends on the number of turns times the current."],
-    ["Een relais is een schakelaar die door zo’n elektromagneet wordt omgezet.", "A relay is a switch that such an electromagnet turns over."],
-  ],
-  'diep-een-poort-van-relais': [
-    ["Een relais is een poort met één ingang: de spoel is de ingang, het contact de uitgang.", "A relay is a gate with one input: the coil is the input, the contact the output."],
-    ["Met het rustcontact maak je een NIET-poort (NOT).", "With the resting contact you make a NOT gate."],
-    ["De eerste computers, zoals de Z3 uit 1941, waren van relais gemaakt.", "The first computers, such as the Z3 from 1941, were made of relays."],
-  ],
-  'diep-zo-maak-je-een-transistor': [
-    ["Uit zand maak je heel zuiver silicium.", "From sand you make very pure silicon."],
-    ["Een snufje fosfor maakt het N, een snufje boor maakt het P.", "A pinch of phosphorus makes it N, a pinch of boron makes it P."],
-    ["Drie laagjes N, P en N vormen een stroomdeurtje (transistor); de basis in het midden opent de weg.", "Three layers N, P and N form a valve (transistor); the base in the middle opens the way."],
-  ],
-  'diep-zo-maak-je-een-chip': [
-    ["Een chip begint als een dunne plak zuiver silicium (wafer).", "A chip starts as a thin slice of pure silicon (wafer)."],
-    ["Licht door een masker tekent elke laag, zoals een stempel.", "Light through a mask draws each layer, like a stamp."],
-    ["Laag op laag komen eerst de stroomdeurtjes en dan de koperen draadjes ertussen.", "Layer by layer come first the valves and then the copper wires between them."],
-  ],
-  'diep-zo-werkt-een-lettervenster': [
-    ["Een lichtfilter laat alleen licht door dat in één richting golft.", "A light filter only lets through light that waves in one direction."],
-    ["Vloeibaar kristal tussen twee filters draait het licht mee, zodat het toch doorkomt.", "Liquid crystal between two filters turns the light, so it still gets through."],
-    ["Spanning zet de kristalstaafjes recht: dan blijft het puntje donker.", "Voltage straightens the crystal rods: then the dot stays dark."],
-  ],
-  'diep-zo-onthoudt-een-eeprom': [
-    ["Een EEPROM-vakje is een stroomdeurtje met een extra, zwevende poort.", "An EEPROM cell is a valve with an extra, floating gate."],
-    ["Met hoge spanning duw je elektronen door een heel dun laagje op die poort: tunnelen.", "With a high voltage you push electrons through a very thin layer onto that gate: tunnelling."],
-    ["Elektronen op de zwevende poort houden het deurtje dicht, jarenlang en zonder stroom.", "Electrons on the floating gate keep the valve closed, for years and without power."],
-  ],
-  'vak-de-wetten-van-stroom': [
-    ["De wet van Ohm: spanning is stroom keer weerstand.", "Ohm’s law: voltage is current times resistance."],
-    ["Stroom verdwijnt nergens: bij een splitsing is wat erin gaat samen wat eruit komt.", "Current never disappears: at a junction what goes in equals what comes out."],
-    ["Rondom een rondje tellen alle spanningen op tot de spanning van de batterij.", "Around a loop all voltages add up to the battery voltage."],
-  ],
-  'vak-rekenen-met-poorten': [
-    ["Met de rekenkunde van Boole schrijf je poorten als sommen met alleen 0 en 1.", "With Boolean algebra you write gates as sums with only 0 and 1."],
-    ["De regel van De Morgan: niet allebei is hetzelfde als A uit of B uit.", "De Morgan’s rule: not both is the same as A off or B off."],
-    ["Van een waarheidstabel maak je een formule, en met rekenregels maak je die korter.", "From a truth table you make a formula, and with rules you make it shorter."],
-  ],
-  'vak-hoe-snel-kan-een-schakeling': [
-    ["Een poort reageert nooit meteen: elk stroomdeurtje heeft even tijd nodig.", "A gate never responds instantly: each valve needs a moment."],
-    ["Het langste pad van poorten tussen twee geheugenvakjes bepaalt hoe snel de klok mag.", "The longest path of gates between two memory cells decides how fast the clock may go."],
-    ["Extra geheugenvakjes halverwege hakken het pad in stukken, zodat de klok sneller kan.", "Extra memory cells halfway chop the path into pieces, so the clock can go faster."],
-  ],
-  'vak-poorten-van-binnen': [
-    ["In een chip zitten twee soorten stroomdeurtjes: één soort naar plus, één soort naar min.", "A chip has two kinds of valves: one kind to plus, one kind to minus."],
-    ["Er is altijd maar één kant open, dus de uitgang is 0 of 1.", "Only one side is ever open, so the output is 0 or 1."],
-    ["Een NEN-poort (NAND) is vier deurtjes; een EN-poort (AND) heeft er zes nodig.", "A NAND gate is four valves; an AND gate needs six."],
-  ],
-  'vak-van-woorden-naar-opdrachtgetallen': [
-    ["Een opdrachtgetal heeft vakjes: welke opdracht en welke plek.", "An instruction number has fields: which instruction and which place."],
-    ["De bovenste bits gaan naar de vertaler, die de juiste stuurdraden aanzet.", "The top bits go to the translator, which switches on the right control wires."],
-    ["Een assembler is een programma dat woorden als Laad 14 in die vakjes invult.", "An assembler is a program that fills those fields from words like Load 14."],
-  ],
-  'vak-geheugen-en-bussen': [
-    ["Elke adresdraad verdubbelt het aantal plekken in het geheugen.", "Each address wire doubles the number of places in memory."],
-    ["Op een bus mag er maar één praten; de andere uitgangen staan los.", "Only one may talk on a bus; the other outputs are let go."],
-    ["Breedte keer snelheid bepaalt hoeveel er per seconde door een bus kan.", "Width times speed decides how much can pass through a bus per second."],
-  ],
-  'vak-condensatoren-en-tijd': [
-    ["Een condensator is een emmertje voor lading; de capaciteit meet je in farad.", "A capacitor is a bucket for charge; its capacity is measured in farads."],
-    ["Stroomrem keer emmertje geeft een tijd: de tijdconstante (RC).", "Brake times bucket gives a time: the time constant (RC)."],
-    ["Daarmee reken je vertragingen en klokken uit, en een condensator bij elke chip vangt stroompieken op.", "With it you work out delays and clocks, and a capacitor at each chip catches current spikes."],
-  ],
-  'vak-toestandsmachines': [
-    ["Een toestandsmachine onthoudt in welke toestand hij is, zoals een verkeerslicht.", "A state machine remembers which state it is in, like a traffic light."],
-    ["Uit de toestand en de ingang volgt de volgende toestand, en dat schrijf je in een tabel.", "The state and the input give the next state, and you write that in a table."],
-    ["Met n geheugenvakjes onthoud je 2 tot de macht n toestanden.", "With n memory cells you can remember 2 to the power n states."],
-  ],
-  'vak-printplaten': [
-    ["Een printplaat heeft koperen sporen in plaats van losse draadjes.", "A circuit board has copper tracks instead of loose wires."],
-    ["Een spoor is ook een stroomrem: hoe breder en korter, hoe minder warmte.", "A track is also a brake: the wider and shorter, the less heat."],
-    ["Een hele laag als min houdt de terugweg kort en vangt minder storing op.", "A whole layer as minus keeps the return path short and picks up less interference."],
-  ],
-  'vak-chips-die-met-elkaar-praten': [
-    ["Chips sturen bits vaak na elkaar over één draad, volgens afspraken.", "Chips often send bits one after another over a single wire, following agreements."],
-    ["UART gebruikt een startbit en een stopbit; I2C praat met adressen over twee draden.", "UART uses a start bit and a stop bit; I2C talks with addresses over two wires."],
-    ["SPI is sneller met een klok en een kiesdraad, en een extra bit kan fouten ontdekken.", "SPI is faster with a clock and a select wire, and an extra bit can detect errors."],
   ],
   'verhaal-programmeren-opdrachten': [
     ["Een programma is een lijstje opdrachten die een computer één voor één uitvoert.", "A program is a list of instructions a computer carries out one by one."],

@@ -1,0 +1,104 @@
+import { les } from '../../les';
+
+export default les({
+  slug: "diep-een-schakelaar-van-een-paperclip",
+  titel: ["Een schakelaar van een paperclip", "A switch made of a paperclip"],
+  doel: ["Maak twee schakelaars van paperclips en punaises, en laat ze samen EN (AND) en OF (OR) zijn, zonder stroomdeurtje.", "Make two switches from paperclips and drawing pins, and let them be AND and OR together, without a valve."],
+  leer: ["Schakelaars achter elkaar zijn EN (AND), naast elkaar zijn ze OF (OR). Zo begonnen de eerste rekenmachines.", "Switches in a row are AND, side by side they are OR. That is how the first calculating machines started."],
+  kaarten: [
+    {
+      kop: ["Twee stukjes metaal", "Two bits of metal"],
+      tekst: ["Een schakelaar is niets meer dan twee stukjes metaal die elkaar wel of niet raken. Raken ze elkaar, dan is het rondje dicht en loopt er stroom. Raken ze elkaar niet, dan zit er een gat in het rondje. Een paperclip, twee punaises en een stukje karton zijn dus al genoeg.", "A switch is nothing more than two bits of metal that touch or do not touch. When they touch, the loop is closed and current flows. If they do not touch, there is a gap in the loop. So a paper clip, two drawing pins and a piece of cardboard are already enough."],
+      bouwer: ["Een schakelaar (switch) is twee contacten die elkaar wel of niet raken. Is hij gesloten, dan is de kring dicht en loopt er stroom (1). Is hij open, dan loopt er geen stroom (0).", "A switch is two contacts that touch or do not touch. When it is closed, the circuit is complete and current flows (1). When it is open, no current flows (0)."],
+      maker: ["Een mechanisch contact heeft bijna 0 Ω als het dicht is en bijna oneindig als het open is. Bij het sluiten stuitert het metaal even, waardoor de stroom een paar milliseconden aan en uit springt (dender).", "A mechanical contact has almost 0 Ω when closed and almost infinite resistance when open. When it closes, the metal bounces for a moment, so the current jumps on and off for a few milliseconds (bounce)."]
+    },
+    {
+      kop: ["Achter elkaar: EN (AND)", "In a row: AND"],
+      tekst: ["Zet je twee schakelaars achter elkaar, dan moet de stroom door allebei. Het lampje brandt alleen als A en B allebei dicht zijn. Dat is EN (AND), net als het slot.", "Put two switches in a row and the current must go through both. The light only glows when A and B are both closed. That is AND, just like the lock."],
+      bouwer: ["Twee schakelaars in serie: de stroom moet door allebei. De LED brandt alleen als A én B gesloten zijn. Dat is de EN-poort (AND).", "Two switches in series: the current must go through both. The LED only lights when A and B are both closed. That is the AND gate."],
+      maker: ["Serieschakeling: uitgang = A · B. De waarheidstabel heeft alleen bij 1,1 een 1. In een NEN-poort (NAND) van CMOS zitten precies zo twee transistors in serie.", "Series circuit: output = A · B. The truth table has a 1 only at 1,1. In a CMOS NAND gate exactly two transistors sit in series like this."]
+    },
+    {
+      kop: ["Naast elkaar: OF (OR)", "Side by side: OR"],
+      tekst: ["Naast elkaar heeft de stroom twee wegen. Eén dichte schakelaar is genoeg. Dat is OF (OR). Wat je met stroomdeurtjes deed, kan dus ook met je vingers. Achter elkaar moeten ze juist allebei dicht zijn: dat is EN (AND).", "Side by side the current has two paths. One closed switch is enough. That is OR. So what you did with valves can also be done with your fingers. In a row, on the other hand, both must be closed: that is AND."],
+      bouwer: ["Twee schakelaars parallel: de stroom heeft twee wegen, dus één gesloten schakelaar is genoeg. Dat is de OF-poort (OR). Met transistors in plaats van vingers werkt het precies zo.", "Two switches in parallel: the current has two paths, so one closed switch is enough. That is the OR gate. With transistors instead of fingers it works exactly the same."],
+      maker: ["Parallelschakeling: uitgang = A + B (logisch OF). Serie en parallel samen geven elke logische functie; zo zijn de transistors in een 74HC-chip ook geschakeld.", "Parallel circuit: output = A + B (logic OR). Series and parallel together give every logic function; that is also how the transistors in a 74HC chip are connected."]
+    },
+    {
+      kop: ["Een voorbeeld: een alarm voor je deur", "An example: an alarm for your door"],
+      tekst: ["Leg een paperclip zo dat hij twee punaises raakt als de deur dicht is. Gaat de deur open, dan schuift de clip weg en is het rondje open. Wil je dat er juist dan een zoemer gaat, dan heb je de omgekeerde schakelaar nodig: één die sluit als de deur opengaat.", "Lay a paperclip so it touches two drawing pins when the door is closed. When the door opens, the clip slides away and the loop is open. If you want a buzzer to sound right then, you need the opposite switch: one that closes when the door opens."],
+      bouwer: ["Een schakelaar die in rust dicht is, heet normaal gesloten; een die in rust open is, normaal open. Een alarm gebruikt vaak normaal gesloten contacten: als iemand een draad doorknipt, gaat het alarm dan ook af.", "A switch that is closed at rest is called normally closed; one that is open at rest, normally open. An alarm often uses normally closed contacts: if someone cuts a wire, the alarm goes off then too."],
+      maker: ["Veel contacten voor deuren en ramen zijn twee metalen strips in een glazen buisje, die een magneet in de deur dicht- of opentrekt. Ze zitten achter elkaar in één rondje; elke onderbreking van dat rondje is een melding.", "Many contacts for doors and windows are two metal strips in a small glass tube, pulled closed or open by a magnet in the door. They sit one after another in one loop; every break in that loop is an alarm."]
+    },
+    {
+      kop: ["Drie schakelaars", "Three switches"],
+      tekst: ["Met drie schakelaars kun je ook mengen. Zet A en B achter elkaar, en C ernaast. Het lampje brandt als A en B allebei dicht zijn, of als C dicht is. Zo bouw je met alleen metaal en draad al een keuze met drie ingangen.", "With three switches you can also mix. Put A and B one after another, and C next to them. The light shines when A and B are both closed, or when C is closed. That way you build a choice with three inputs out of nothing but metal and wire."],
+      bouwer: ["In poorten geschreven: (A EN B) OF C. Achter elkaar is EN (AND), naast elkaar is OF (OR). Elke keuze die je met EN en OF kunt opschrijven, kun je zo als een netje schakelaars leggen.", "Written in gates: (A AND B) OR C. One after another is AND, side by side is OR. Every choice you can write with AND and OR, you can lay out like this as a little net of switches."],
+      maker: ["In 1937 liet Claude Shannon zien dat je zulke netjes van schakelaars kunt uitrekenen en vereenvoudigen met de rekenregels van Boole. Daarmee begon het ontwerpen van rekenschakelingen met logica.", "In 1937 Claude Shannon showed that you can calculate and simplify such nets of switches with Boole’s rules of calculation. That was the start of designing calculating circuits with logic."]
+    }
+  ],
+  proef: {
+    w: "clips",
+    kop: ["Proefje: achter of naast elkaar", "Try it: in a row or side by side"],
+    tekst: ["Zet de schakelaars open of dicht en kies hoe ze zitten. Kijk wanneer het lampje brandt.", "Set the switches open or closed and choose how they are connected. See when the light glows."],
+    opdracht: ["Maak OF (OR): laat het lampje branden met maar één dichte schakelaar.", "Make OR: let the light glow with only one closed switch."]
+  },
+  vragen: [
+    {
+      q: ["Wanneer brandt het lampje? Vergelijk A dicht en B open met allebei dicht.", "When does the light come on? Compare A closed and B open with both closed."],
+      opts: [
+        ["Eerst uit, dan aan", "First off, then on"],
+        ["Eerst aan, dan uit", "First on, then off"],
+        ["Beide keren uit", "Off both times"],
+        ["Beide keren aan", "On both times"]
+      ],
+      a: 0,
+      why: ["Achter elkaar moet de stroom door allebei. B is open, dus het rondje is open. Zijn ze allebei dicht, dan kan de stroom wel rond.", "In a row the current must go through both. B is open, so the loop is open. With both closed, the current can flow."]
+    },
+    {
+      q: ["Welke poort maak je met twee schakelaars naast elkaar?", "Which gate do you make with two switches side by side?"],
+      opts: [
+        ["OF (OR)", "OR"],
+        ["EN (AND)", "AND"],
+        ["NIET (NOT)", "NOT"],
+        ["ANDERS (XOR)", "XOR"]
+      ],
+      a: 0,
+      why: ["Eén dichte schakelaar is genoeg: dat is OF.", "One closed switch is enough: that is OR."]
+    },
+    {
+      q: ["Wat kan een schakelaar van een paperclip niet, en een stroomdeurtje wel?", "What can a paperclip switch not do, that a valve can?"],
+      opts: [
+        ["Zichzelf met stroom laten omzetten", "Be switched by current"],
+        ["De stroom doorlaten", "Let the current through"],
+        ["Een lampje aanzetten", "Switch on a light"],
+        ["Dicht blijven als het contact eenmaal dicht is", "Stay closed once the contact has been closed"]
+      ],
+      a: 0,
+      why: ["De paperclip zet je met je vinger om. Een stroomdeurtje gaat open door een stroompje. In de volgende les maak je een schakelaar die dat ook kan.", "You flip the paperclip with your finger. A valve opens with a small current. In the next lesson you make a switch that can do that too."]
+    }
+  ],
+  kern: [
+    ["Een schakelaar is twee stukjes metaal die elkaar wel of niet raken.", "A switch is two bits of metal that touch or do not touch."],
+    ["Schakelaars achter elkaar zijn EN (AND): ze moeten allebei dicht.", "Switches in a row are AND: they must both be closed."],
+    ["Schakelaars naast elkaar zijn OF (OR): één dichte is genoeg.", "Switches side by side are OR: one closed switch is enough."]
+  ],
+  gebouwd: {
+    slug: "de-seinlamp",
+    wat: ["De knop van de seinlamp was ook een schakelaar: twee stukjes metaal die elkaar raken.", "The button of the signal lamp was a switch too: two bits of metal that touch."]
+  },
+  maak: {
+    nodig: [
+      ["Een stuk karton", "A piece of cardboard"],
+      ["Twee metalen paperclips en vier punaises", "Two metal paperclips and four drawing pins"],
+      ["Je prikbord met voeding, een lampje, een stroomrem van 220 Ω en draadjes", "Your board with power supply, a light, a 220 Ω brake and wires"]
+    ],
+    stappen: [
+      ["Prik twee punaises in het karton, 3 cm uit elkaar. Schuif een paperclip onder de ene punaise, zodat hij naar de andere kan draaien. Dat is schakelaar A. Maak B ernaast.", "Push two drawing pins into the cardboard, 3 cm apart. Slide a paperclip under one pin so it can swing to the other. That is switch A. Make B next to it."],
+      ["Wikkel de blote uiteinden van draadjes om de punaises, of klem ze eronder.", "Wrap the bare ends of wires around the pins, or clamp them underneath."],
+      ["Achter elkaar: plus naar A, A naar B, B naar de stroomrem en het lampje. Probeer alle vier de standen.", "In a row: plus to A, A to B, B to the brake and the light. Try all four positions."],
+      ["Naast elkaar: plus naar allebei, en van allebei naar de stroomrem. Probeer weer alle vier.", "Side by side: plus to both, and from both to the brake. Try all four again."]
+    ],
+    veilig: ["Werk met de 5 volt van je prikbord en vergeet de stroomrem niet. Punaises zijn scherp: prik ze eerst in het karton voordat je draadjes vastmaakt.", "Work with the 5 volts of your board and do not forget the brake. Drawing pins are sharp: push them into the cardboard before you attach wires."]
+  }
+});

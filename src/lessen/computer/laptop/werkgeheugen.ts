@@ -1,0 +1,92 @@
+import { les } from '../../les';
+
+export default les({
+  slug: "pc-werkgeheugen",
+  titel: ["Werkgeheugen dat lekt", "Memory that leaks"],
+  doel: ["Ontdek hoe het werkgeheugen (RAM) van een laptop werkt, en waarom het steeds ververst moet worden.", "Discover how a laptop’s working memory (RAM) works, and why it must be refreshed all the time."],
+  leer: ["Het verschil tussen jouw geheugenchip (SRAM) en het werkgeheugen van een pc (DRAM).", "The difference between your memory chip (SRAM) and a PC’s working memory (DRAM)."],
+  kaarten: [
+    {
+      kop: ["Jouw geheugen: vakjes die vasthouden", "Your memory: boxes that hold on"],
+      tekst: ["In jouw geheugenvakje houden poortwachters elkaar vast, zodat een bit blijft staan zolang er stroom is. Jouw geheugenchip werkt ook zo. Dat heet statisch geheugen (SRAM). Snel, maar elk bit kost zes stroomdeurtjes. Daarom zit er maar een beetje van in de processor zelf: de cache, een snelle voorraad met wat hij net nodig had.", "In your memory box, gatekeepers hold each other, so a bit stays as long as there is power. Your memory chip works the same way. That is called static memory (SRAM). Fast, but each bit costs six valves. That is why there is only a little of it inside the processor itself: the cache, a fast supply of what it just needed."],
+      bouwer: ["In jouw geheugenvakje (flipflop) houden twee poorten elkaar vast, zodat een bit blijft staan zolang er stroom is. Jouw geheugenchip werkt ook zo: statisch geheugen (SRAM). Snel, maar elk bit kost zes transistors.", "In your memory box (flip-flop) two gates hold each other, so a bit stays as long as there is power. Your memory chip works the same way: static memory (SRAM). Fast, but every bit costs six transistors."],
+      maker: ["SRAM-cel: twee NIET-poorten (NOT) die elkaar vasthouden (vier transistors) plus twee toegangstransistors, de 6T-cel. Hij houdt zijn waarde zonder verversen en is binnen een paar miljardste seconde te lezen. Daarom zit er SRAM in de CPU zelf, als snel tussengeheugen.", "SRAM cell: two NOT gates holding each other (four transistors) plus two access transistors, the 6T cell. It holds its value without refreshing and can be read within a few billionths of a second. That is why there is SRAM inside the CPU itself, as fast in-between memory."]
+    },
+    {
+      kop: ["Een pc: emmertjes", "A PC: buckets"],
+      tekst: ["Het werkgeheugen van een pc bewaart elk bit in een piepklein emmertje (condensator) met één stroomdeurtje ervoor. Vol is 1, leeg is 0. Zo passen er miljarden bits op één chip. Dat heet dynamisch geheugen (DRAM).", "A PC’s working memory keeps each bit in a tiny bucket (capacitor) with one valve in front. Full is 1, empty is 0. That way billions of bits fit on one chip. It is called dynamic memory (DRAM)."],
+      bouwer: ["Het werkgeheugen van een pc bewaart elk bit in een condensator (emmertje) met één transistor ervoor. Vol lading is 1, leeg is 0. Omdat één bit maar twee onderdelen kost, passen er miljarden op een chip: dynamisch geheugen (DRAM).", "A PC's working memory keeps each bit in a capacitor (bucket) with one transistor in front. Full of charge is 1, empty is 0. Because one bit costs only two parts, billions fit on a chip: dynamic memory (DRAM)."],
+      maker: ["DRAM-cel: één transistor en één heel kleine condensator (1T1C). De woordlijn opent de transistor, de bitlijn leest de lading met een versterker (sense amplifier). Lezen maakt de cel leeg, dus de waarde gaat er meteen weer in.", "DRAM cell: one transistor and one very small capacitor (1T1C). The word line opens the transistor, the bit line reads the charge with an amplifier (sense amplifier). Reading empties the cell, so the value is written back straight away."]
+    },
+    {
+      kop: ["Emmertjes lekken", "Buckets leak"],
+      tekst: ["Zo’n klein emmertje loopt vanzelf leeg. Daarom leest het geheugen elk bit ongeveer vijftien keer per seconde uit en vult de volle emmertjes weer bij. Dat heet verversen (refresh).", "Such a tiny bucket drains by itself. So the memory reads every bit about fifteen times a second and tops up the full buckets. That is called refreshing."],
+      bouwer: ["Een kleine condensator loopt vanzelf leeg. Daarom leest het geheugen elke rij ongeveer om de 64 milliseconden uit en schrijft hem opnieuw: verversen (refresh). Zonder stroom is alles meteen weg.", "A small capacitor drains by itself. So the memory reads every row about every 64 milliseconds and writes it again: refresh. Without power everything is gone at once."],
+      maker: ["Lekstroom laat de condensator binnen enkele tientallen milliseconden leeglopen. Daarom wordt elke rij binnen 64 ms ververst. Tijdens het verversen kan die rij even niet gelezen worden, wat een beetje snelheid kost.", "Leakage drains the capacitor within a few tens of milliseconds. So every row is refreshed within 64 ms. During a refresh that row briefly cannot be read, which costs a little speed."]
+    },
+    {
+      kop: ["Reepjes in je pc", "Sticks in your PC"],
+      tekst: ["In een winkel heet het RAM, DDR4 of DDR5. Een reepje heeft meestal acht of meer chips en houdt 8 tot 64 gigabyte vast. Eén gigabyte is ongeveer acht miljard bits. Jouw computer gebruikt er 128: zestien plekken van acht bits.", "In a shop it is called RAM, DDR4 or DDR5. A stick usually has eight or more chips and holds 8 to 64 gigabytes. One gigabyte is about eight billion bits. Your computer uses 128 of them: sixteen places of eight bits."],
+      bouwer: ["In de winkel heet het RAM, met een soort zoals DDR4 of DDR5. Een reepje heeft acht of meer DRAM-chips en houdt 8 tot 64 gigabyte (GB). Eén gigabyte is ongeveer acht miljard bits; jouw computer heeft er 128.", "In the shop it is called RAM, with a type such as DDR4 or DDR5. A stick has eight or more DRAM chips and holds 8 to 64 gigabytes (GB). One gigabyte is about eight billion bits; your computer has 128."],
+      maker: ["Een reepje DDR5 geeft 64 bits tegelijk door, 4800 tot 8000 miljoen keer per seconde. DDR4 en DDR5 hebben elk een eigen inkeping en spanning, dus ze passen niet in elkaars sleuf.", "A DDR5 stick passes on 64 bits at once, 4800 to 8000 million times per second. DDR4 and DDR5 each have their own notch and voltage, so they do not fit each other's slot."]
+    },
+    {
+      kop: ["Reken mee: hoeveel groter?", "Work it out: how much bigger?"],
+      tekst: ["Een laptop met 16 gigabyte werkgeheugen heeft zo’n 128 miljard bits. Jouw computer heeft er 128. Het werkgeheugen van de laptop is dus ongeveer een miljard keer zo groot als dat van jou.", "A laptop with 16 gigabytes of working memory has about 128 billion bits. Your computer has 128. So the laptop’s working memory is about a billion times as big as yours."],
+      bouwer: ["Werkgeheugen meet je in bytes: 1 kilobyte is 1024 bytes, 1 megabyte ruim een miljoen en 1 gigabyte ruim een miljard. Jouw geheugenchip heeft 16 bytes.", "You measure working memory in bytes: 1 kilobyte is 1024 bytes, 1 megabyte just over a million and 1 gigabyte just over a billion. Your memory chip has 16 bytes."],
+      maker: ["Precies is 1 gibibyte 2³⁰ = 1 073 741 824 bytes. Makers van opslag rekenen vaak met 10⁹ bytes per gigabyte; daarom lijkt een schijf in je computer kleiner dan op de doos.", "Exactly, 1 gibibyte is 2³⁰ = 1,073,741,824 bytes. Storage makers often count 10⁹ bytes per gigabyte; that is why a drive looks smaller in your computer than on the box."]
+    }
+  ],
+  proef: {
+    w: "dram",
+    kop: ["Houd het getal vast", "Hold on to the number"],
+    tekst: ["Acht emmertjes bewaren samen een getal. Ze lekken. Tik op Ververs om de volle emmertjes bij te vullen, voordat ze onder de helft zakken. Een leeg emmertje vul je niet: dat is een 0.", "Eight buckets together keep a number. They leak. Tap Refresh to top up the full buckets before they drop below half. You do not fill an empty bucket: that is a 0."],
+    opdracht: ["Houd het getal twintig seconden goed.", "Keep the number right for twenty seconds."]
+  },
+  vragen: [
+    {
+      q: ["Waarom moet werkgeheugen (DRAM) steeds ververst worden?", "Why must working memory (DRAM) be refreshed all the time?"],
+      opts: [
+        ["De emmertjes lopen vanzelf leeg", "The buckets drain by themselves"],
+        ["Anders wordt het te warm", "Otherwise it gets too hot"],
+        ["Om plaats te maken voor nieuwe bestanden", "To make room for new files"],
+        ["Het geheugen wist zichzelf na elke kloktik", "The memory erases itself after every clock tick"]
+      ],
+      a: 0,
+      why: ["Een condensator lekt. Verversen vult hem bij voordat je niet meer weet of het een 1 was.", "A capacitor leaks. Refreshing tops it up before you can no longer tell it was a 1."]
+    },
+    {
+      q: ["Waarom gebruikt een pc emmertjes en geen vakjes zoals jouw geheugenchip?", "Why does a PC use buckets and not boxes like your memory chip?"],
+      opts: [
+        ["Er passen veel meer bits op één chip", "Many more bits fit on one chip"],
+        ["Emmertjes zijn sneller", "Buckets are faster"],
+        ["Emmertjes onthouden zonder stroom", "Buckets remember without power"],
+        ["Elk emmertje bewaart meteen een hele byte", "Each little bucket stores a whole byte at once"]
+      ],
+      a: 0,
+      why: ["Eén stroomdeurtje en een emmertje is veel kleiner dan zes stroomdeurtjes.", "One valve and a bucket is much smaller than six valves."]
+    },
+    {
+      q: ["Wat gebeurt er met het werkgeheugen als je de laptop uitzet?", "What happens to working memory when you switch the laptop off?"],
+      opts: [
+        ["Alles is weg", "Everything is gone"],
+        ["Alles blijft staan", "Everything stays"],
+        ["Alleen de getallen blijven staan", "Only the numbers stay"],
+        ["De inhoud kan pas weg als je een bestand verwijdert", "The contents can only go away if you delete a file"]
+      ],
+      a: 0,
+      why: ["Zonder stroom geen verversen, dus de emmertjes lopen leeg. Daarvoor heb je opslag nodig: de volgende les.", "No power, no refreshing, so the buckets drain. That is why you need storage: the next lesson."]
+    }
+  ],
+  kern: [
+    ["Jouw geheugenchip (SRAM) houdt bits vast met poortwachters die elkaar vasthouden.", "Your memory chip (SRAM) holds bits with gatekeepers that hold each other."],
+    ["Het werkgeheugen van een pc (DRAM) bewaart elk bit in een piepklein emmertje (condensator).", "A PC’s working memory (DRAM) keeps each bit in a tiny bucket (capacitor)."],
+    ["Die emmertjes lekken, dus het geheugen ververst ze steeds.", "Those buckets leak, so the memory keeps refreshing them."]
+  ],
+  plek: "ram",
+  bouw: "het-lekkende-emmertje",
+  gebouwd: {
+    slug: "de-geheugenchip",
+    wat: ["Een geheugenchip met zestien plekken, waar in elk een getal tot 255 past.", "A memory chip with sixteen places, each holding a number up to 255."]
+  }
+});

@@ -1,0 +1,104 @@
+import { les } from '../../les';
+
+export default les({
+  slug: "diep-een-stroomrem-van-potlood",
+  titel: ["Een stroomrem van potlood", "A brake made of pencil"],
+  doel: ["Maak zelf een stroomrem (weerstand): een dikke potloodstreep op papier, met je lampje erachter.", "Make your own brake (resistor): a thick pencil line on paper, with your light behind it."],
+  leer: ["Hoe langer en dunner de weg, hoe meer de stroom wordt afgeremd.", "The longer and thinner the path, the more the current is slowed down."],
+  kaarten: [
+    {
+      kop: ["Potlood geleidt", "Pencil conducts"],
+      tekst: ["De punt van een potlood is geen lood, maar grafiet: een soort koolstof. Grafiet geleidt stroom, maar niet zo goed als koper. Het remt de stroom dus af.", "The tip of a pencil is not lead but graphite: a kind of carbon. Graphite conducts current, but not as well as copper. So it slows the current down."],
+      bouwer: ["De punt van een potlood is grafiet, een vorm van koolstof. Grafiet geleidt stroom, maar heeft meer weerstand dan koper. Een potloodstreep is dus een stroomrem (weerstand).", "The tip of a pencil is graphite, a form of carbon. Graphite conducts current, but has more resistance than copper. So a pencil line is a brake (resistor)."],
+      maker: ["Grafiet heeft een soortelijke weerstand die duizenden keren hoger is dan die van koper. Een potloodstreep van een paar centimeter heeft daardoor al gauw tientallen kΩ, afhankelijk van hoe dik je kleurt.", "Graphite has a resistivity thousands of times higher than copper. A pencil line a few centimetres long therefore easily has tens of kΩ, depending on how thickly you colour."]
+    },
+    {
+      kop: ["Lang en dun remt meer", "Long and thin slows more"],
+      tekst: ["Een lange streep is een lange weg: meer rem. Een dikke streep, waar je vaak overheen kleurt, is een brede weg: minder rem. Net als water door een lange dunne slang.", "A long line is a long path: more braking. A thick line that you colour over many times is a wide path: less braking. Just like water through a long thin hose."],
+      bouwer: ["De weerstand groeit met de lengte en wordt kleiner als de streep breder of dikker is. Twee keer zo lang is twee keer zoveel ohm; twee keer zo breed is de helft.", "Resistance grows with length and gets smaller when the line is wider or thicker. Twice as long is twice as many ohms; twice as wide is half."],
+      maker: ["R = ρ × L ÷ A: weerstand is soortelijke weerstand (ρ) keer lengte, gedeeld door doorsnede. Verdubbel L en R verdubbelt; verdubbel de doorsnede en R halveert. Zo ontwerp je ook de lijntjes op een printplaat.", "R = ρ × L ÷ A: resistance is resistivity (ρ) times length, divided by cross-section. Double L and R doubles; double the cross-section and R halves. That is also how you design the lines on a circuit board."]
+    },
+    {
+      kop: ["Zo zit een echte stroomrem in elkaar", "This is what a real brake is like inside"],
+      tekst: ["Veel stroomremmen zijn een staafje met een laagje koolstof of metaal, met een spiraal erin gesneden. Hoe langer de spiraal, hoe meer ohm. De kleurringen vertellen hoeveel.", "Many brakes are a little rod with a layer of carbon or metal, with a spiral cut into it. The longer the spiral, the more ohms. The colour rings tell you how many."],
+      bouwer: ["Een stroomrem (weerstand) is vaak een keramisch staafje met een laagje koolstof of metaal. Er is een spiraal in gesneden: hoe langer de spiraal, hoe meer ohm. De kleurringen geven de waarde en de nauwkeurigheid.", "A brake (resistor) is often a ceramic rod with a layer of carbon or metal. A spiral is cut into it: the longer the spiral, the more ohms. The colour rings give the value and the accuracy."],
+      maker: ["Metaalfilmweerstanden hebben een spiraal die met een laser wordt gesneden tot de gemeten waarde klopt, meestal op 1 % nauwkeurig. Vier of vijf ringen geven cijfers, vermenigvuldiger en tolerantie: bruin-zwart-rood = 10 × 100 = 1 kΩ.", "Metal film resistors have a spiral cut by a laser until the measured value is right, usually to 1 %. Four or five rings give digits, multiplier and tolerance: brown-black-red = 10 × 100 = 1 kΩ."]
+    },
+    {
+      kop: ["Reken het na: twee keer zo lang", "Work it out: twice as long"],
+      tekst: ["Een potloodstreep van 5 centimeter remt bijvoorbeeld 20 000 ohm. Maak je hem twee keer zo lang, 10 centimeter, dan wordt het 40 000 ohm: twee keer zoveel rem. Kleur je hem twee keer zo breed, dan wordt het de helft: 10 000 ohm.", "A pencil line of 5 centimetres brakes, for example, 20,000 ohms. Make it twice as long, 10 centimetres, and it becomes 40,000 ohms: twice as much braking. Colour it twice as wide and it becomes half: 10,000 ohms."],
+      bouwer: ["De stroomrem (weerstand) groeit evenredig met de lengte en wordt kleiner met de breedte. Meet het zelf met een multimeter op de stand voor ohm, met de punten op de twee uiteinden van de streep.", "The brake (resistor) grows in proportion to the length and gets smaller with the width. Measure it yourself with a multimeter on the ohms setting, with the probes on the two ends of the line."],
+      maker: ["R = ρ × L ÷ A, met ρ hoe goed het materiaal remt, L de lengte en A de doorsnede. Grafiet remt ongeveer 600 keer zo sterk als koper. Een potloodlaagje is maar een paar duizendste millimeter dik; daardoor komt je streep op duizenden ohm.", "R = ρ × L ÷ A, with ρ how strongly the material brakes, L the length and A the cross-section. Graphite brakes about 600 times as strongly as copper. A pencil layer is only a few thousandths of a millimetre thick; that is why your line ends up at thousands of ohms."]
+    },
+    {
+      kop: ["Zacht of hard potlood", "Soft or hard pencil"],
+      tekst: ["Een zacht potlood, zoals 6B, bevat veel grafiet en tekent donker. Een hard potlood, zoals 2H, bevat meer klei en tekent licht. Een streep van een zacht potlood laat dus meer stroom door. Probeer het: met 6B brandt je lampje feller dan met een gewoon HB-potlood.", "A soft pencil, like 6B, contains a lot of graphite and draws dark. A hard pencil, like 2H, contains more clay and draws light. So a line from a soft pencil lets more current through. Try it: with 6B your light shines brighter than with an ordinary HB pencil."],
+      bouwer: ["De kern van een potlood is een mengsel van grafiet en klei. Klei geleidt geen stroom. Hoe meer klei, hoe meer rem. B staat voor zwart (black), H voor hard.", "The core of a pencil is a mixture of graphite and clay. Clay does not conduct current. The more clay, the more braking. B stands for black, H for hard."],
+      maker: ["Grafiet bestaat uit laagjes koolstofatomen waarin elektronen vrij kunnen bewegen, maar alleen binnen een laagje. Tussen de losse korreltjes in de streep moet de stroom steeds overspringen. Daardoor remt een streep veel meer dan een massief staafje grafiet.", "Graphite consists of layers of carbon atoms in which electrons can move freely, but only within a layer. Between the loose grains in the line, the current has to keep jumping across. That is why a line brakes much more than a solid stick of graphite."]
+    }
+  ],
+  proef: {
+    w: "pencil",
+    kop: ["Proefje: teken je stroomrem", "Try it: draw your brake"],
+    tekst: ["Kies hoe lang de streep is en hoe vaak je eroverheen kleurt. Kijk hoeveel ohm dat geeft en hoe fel het lampje brandt.", "Choose how long the line is and how often you colour over it. See how many ohms that gives and how bright the light glows."],
+    opdracht: ["Laat het lampje goed branden: minstens 1 milliampère.", "Make the light glow well: at least 1 milliampere."]
+  },
+  vragen: [
+    {
+      q: ["Je maakt de streep twee keer zo lang. Wat doet de stroomrem?", "You make the line twice as long. What does the brake do?"],
+      opts: [
+        ["Hij remt twee keer zo veel", "It brakes twice as much"],
+        ["Hij remt half zo veel", "It brakes half as much"],
+        ["Er verandert niets", "Nothing changes"],
+        ["Hij remt vier keer zo veel", "It brakes four times as much"]
+      ],
+      a: 0,
+      why: ["Een twee keer zo lange weg heeft twee keer zoveel ohm.", "A path twice as long has twice as many ohms."]
+    },
+    {
+      q: ["Waarom kleur je vaak over dezelfde streep?", "Why do you colour over the same line many times?"],
+      opts: [
+        ["Dan wordt de weg dikker en remt hij minder", "Then the path gets thicker and brakes less"],
+        ["Dan gaat het lampje uit", "Then the light goes out"],
+        ["Dan wordt het papier sterker", "Then the paper gets stronger"],
+        ["Dan maak je de weg langer zonder hem breder te maken", "It makes the path longer without making it wider"]
+      ],
+      a: 0,
+      why: ["Meer grafiet is een bredere weg voor de stroom.", "More graphite is a wider path for the current."]
+    },
+    {
+      q: ["Waar is de punt van een potlood van gemaakt?", "What is the tip of a pencil made of?"],
+      opts: [
+        ["Grafiet, een soort koolstof", "Graphite, a kind of carbon"],
+        ["Lood, een zacht en grijs metaal", "Lead, a soft and grey metal"],
+        ["Koper, net als in een draad", "Copper, just like in a wire"],
+        ["Een staafje ijzer, net als een spijker", "A rod of iron, just like a nail"]
+      ],
+      a: 0,
+      why: ["Het heet potlood, maar er zit geen lood in.", "It is called a lead pencil, but there is no lead in it."]
+    }
+  ],
+  kern: [
+    ["Grafiet uit een potlood geleidt stroom, maar minder goed dan koper.", "Graphite from a pencil conducts current, but less well than copper."],
+    ["Hoe langer en dunner de weg, hoe meer de stroom wordt afgeremd.", "The longer and thinner the path, the more the current is braked."],
+    ["Een echte stroomrem is een staafje met een laagje koolstof of metaal en een spiraal erin.", "A real brake is a little rod with a layer of carbon or metal and a spiral cut into it."]
+  ],
+  gebouwd: {
+    slug: "je-eerste-lampje",
+    wat: ["Bij je eerste lampje zat er een stroomrem van 220 Ω voor het lampje. Nu maak je er zelf een.", "With your first light there was a 220 Ω brake in front of the light. Now you make one yourself."]
+  },
+  maak: {
+    nodig: [
+      ["Wit papier", "White paper"],
+      ["Een zacht potlood: 6B of 8B", "A soft pencil: 6B or 8B"],
+      ["Je prikbord met voeding, een lampje en twee draadjes", "Your board with power supply, a light and two wires"]
+    ],
+    stappen: [
+      ["Kleur een streep van 1 cm breed en 5 cm lang. Ga er vijf keer stevig overheen, tot hij glanst.", "Colour a line 1 cm wide and 5 cm long. Go over it firmly five times, until it shines."],
+      ["Zet het lampje op het prikbord: de lange poot in een rij met een draadje naar het papier, de korte poot naar min.", "Put the light on the board: the long leg in a row with a wire to the paper, the short leg to minus."],
+      ["Druk het eind van een draadje van plus op het ene eind van de streep, en het draadje van het lampje op het andere eind.", "Press the end of a wire from plus onto one end of the line, and the wire from the light onto the other end."],
+      ["Schuif een draadje over de streep naar het andere toe. Wordt het lampje feller? Doe het in het donker: het licht is zwak.", "Slide one wire along the line towards the other. Does the light get brighter? Do it in the dark: the light is faint."]
+    ],
+    veilig: ["Werk met de 5 volt van je prikbord. Je potloodstreep is meteen de stroomrem, dus het lampje gaat niet stuk. Laat de twee draadjes elkaar niet raken: dan is er geen stroomrem meer.", "Work with the 5 volts of your board. Your pencil line is the brake itself, so the light does not break. Do not let the two wires touch: then there is no brake any more."]
+  }
+});

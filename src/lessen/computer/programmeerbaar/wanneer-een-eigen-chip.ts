@@ -1,0 +1,87 @@
+import { les } from '../../les';
+
+export default les({
+  slug: "vak-wanneer-een-eigen-chip",
+  titel: ["Wanneer een eigen chip?", "When your own chip?"],
+  doel: ["Ontdek wanneer een FPGA genoeg is en wanneer een chip die alleen voor jouw taak gemaakt wordt goedkoper is.", "Discover when an FPGA is enough and when a chip made only for your task is cheaper."],
+  leer: ["Een chip die speciaal voor één taak gemaakt is (ASIC) is sneller en zuiniger dan een FPGA, maar je betaalt vooraf veel voor de maskers. Bij weinig stuks wint de FPGA, bij heel veel stuks de eigen chip. Het omslagpunt reken je zelf uit.", "A chip made specially for one task (ASIC) is faster and more economical than an FPGA, but you pay a lot in advance for the masks. With few units the FPGA wins, with very many units your own chip wins. You work out the break-even point yourself."],
+  kaarten: [
+    {
+      kop: ["Drie soorten chips", "Three kinds of chips"],
+      tekst: ["Een processor kan alles, stap voor stap. Een FPGA kun je zelf instellen en doet veel tegelijk. Een chip die speciaal voor één taak gemaakt is, een ASIC, is het snelst en zuinigst, maar je kunt hem nooit meer veranderen.", "A processor can do anything, step by step. An FPGA you can set up yourself and it does a lot at once. A chip made specially for one task, an ASIC, is the fastest and most economical, but you can never change it again."],
+      bouwer: ["ASIC staat voor application-specific integrated circuit: een chip voor één toepassing. Je telefoon zit er vol mee: voor video, voor de radio en voor AI-rekenwerk.", "ASIC stands for application-specific integrated circuit: a chip for one application. Your phone is full of them: for video, for the radio and for AI calculations."],
+      maker: ["Onderzoek naar dezelfde ontwerpen op beide liet zien dat een ASIC zo’n 3 tot 4 keer sneller is, zo’n 10 keer minder stroom gebruikt en 20 tot 35 keer minder ruimte inneemt dan een FPGA. Daar staat tegenover dat elke fout in een ASIC een nieuwe ronde in de fabriek kost.", "Research on the same designs on both showed that an ASIC is about 3 to 4 times faster, uses about 10 times less power and takes 20 to 35 times less space than an FPGA. On the other hand every mistake in an ASIC costs a new round in the factory."]
+    },
+    {
+      kop: ["Wat een eigen chip kost", "What your own chip costs"],
+      tekst: ["Een fabriek maakt chips met maskers: platen met het patroon van elke laag. Een set maskers kost honderdduizenden tot vele miljoenen euro’s. Daarna kost elke chip nog maar een paar euro.", "A factory makes chips with masks: plates with the pattern of each layer. A set of masks costs hundreds of thousands to many millions of euros. After that each chip only costs a few euros."],
+      bouwer: ["Je hebt dus vaste kosten vooraf en kosten per stuk. Een FPGA heeft geen vaste kosten, maar is per stuk duurder. Bij weinig stuks wint de FPGA, bij heel veel stuks de eigen chip.", "So you have fixed costs in advance and costs per unit. An FPGA has no fixed costs, but is more expensive per unit. With few units the FPGA wins, with very many units your own chip wins."],
+      maker: ["Hoe kleiner de transistors, hoe duurder de maskers: voor de nieuwste fabrieken kost alleen de maskerset al meer dan tien miljoen euro, en het hele ontwerp met controleren al snel honderd miljoen. Voor oudere, grotere techniek is het een paar honderdduizend euro.", "The smaller the transistors, the more expensive the masks: for the newest factories the mask set alone costs more than ten million euros, and the whole design with checking soon a hundred million. For older, larger technology it is a few hundred thousand euros."]
+    },
+    {
+      kop: ["Het omslagpunt", "The break-even point"],
+      tekst: ["Bij hoeveel stuks zijn beide even duur? Deel de vaste kosten door het verschil in prijs per stuk. Kost een eigen chip 960.000 euro vooraf en 2 euro per stuk, en een FPGA 50 euro per stuk, dan scheelt het 48 euro per stuk: het omslagpunt ligt bij 20.000 stuks.", "At how many units are both equally expensive? Divide the fixed costs by the difference in price per unit. If your own chip costs 960,000 euros in advance and 2 euros per unit, and an FPGA 50 euros per unit, the difference is 48 euros per unit: the break-even point is at 20,000 units."],
+      bouwer: ["Tijd telt ook. Een eigen chip laten maken duurt een tot twee jaar extra. Een FPGA kun je morgen gebruiken, en een fout herstel je met een nieuwe bitstroom.", "Time counts too. Having your own chip made takes one to two extra years. An FPGA you can use tomorrow, and you fix a mistake with a new bitstream."],
+      maker: ["Totale kosten = vast + n × prijs per stuk. Omslagpunt n = vast / (prijs FPGA − prijs eigen chip). Reken ook de kans op een tweede fabrieksronde mee: als er een fout in zit, verdubbelen de vaste kosten en schuift het omslagpunt flink op.", "Total cost = fixed + n × price per unit. Break-even n = fixed / (price FPGA − price own chip). Also count the chance of a second factory round: if there is a mistake in it, the fixed costs double and the break-even point moves a lot."]
+    },
+    {
+      kop: ["Eerst FPGA, dan eigen chip", "First FPGA, then your own chip"],
+      tekst: ["Veel bedrijven beginnen met een FPGA. Verkoopt het product goed, dan maken ze er later een eigen chip van. De tekst in de hardwaretaal kunnen ze voor allebei gebruiken.", "Many companies start with an FPGA. If the product sells well, they later turn it into their own chip. The text in the hardware description language can be used for both."],
+      bouwer: ["Bij een eigen chip komt er wel werk bij: de software moet zelf poorten uit een bibliotheek van de fabriek kiezen, de klok over de hele chip verdelen en nakijken of alles volgens de regels van de fabriek gemaakt kan worden.", "With your own chip extra work does come in: the software has to choose gates from a library of the factory itself, spread the clock over the whole chip and check that everything can be made according to the rules of the factory."],
+      maker: ["Een FPGA heeft al vaste blokken voor geheugen, klokken en snelle verbindingen naar buiten; bij een eigen chip moet je die zelf inkopen of ontwerpen. Daardoor kost de stap van FPGA naar eigen chip vaak nog een jaar extra werk.", "An FPGA already has fixed blocks for memory, clocks and fast connections to the outside; with your own chip you have to buy or design those yourself. That is why the step from FPGA to your own chip often costs another year of work."]
+    },
+    {
+      kop: ["Zelf een chip laten maken", "Having your own chip made"],
+      tekst: ["Vroeger kon alleen een groot bedrijf een chip laten maken. Nu bestaan er gedeelde rondes: veel kleine ontwerpen samen op één plak silicium, zodat iedereen maar een stukje van de kosten betaalt. Zo maken studenten en makers hun eigen chip.", "In the past only a large company could have a chip made. Now there are shared rounds: many small designs together on one slice of silicon, so everyone only pays a piece of the costs. That way students and makers make their own chip."],
+      bouwer: ["Daarvoor bestaat gratis ontwerpsoftware, en sommige fabrieken hebben hun bouwregels openbaar gemaakt. Je schrijft je ontwerp in een hardwaretaal, de software maakt er een tekening van alle lagen van, en de fabriek bakt hem.", "For this there is free design software, and some factories have made their building rules public. You write your design in a hardware description language, the software turns it into a drawing of all the layers, and the factory bakes it."],
+      maker: ["Bij zulke gedeelde rondes krijg je voor een paar honderd euro een klein stukje chip met een paar honderd poorten, samen met honderden andere ontwerpen op één chip. De oudere techniek van zo’n 130 nanometer is ruim genoeg voor een teller, een eenvoudige processor of een eigen geluidschip.", "In such shared rounds you get a small piece of chip with a few hundred gates for a few hundred euros, together with hundreds of other designs on one chip. The older technology of about 130 nanometres is plenty for a counter, a simple processor or your own sound chip."]
+    }
+  ],
+  proef: {
+    w: "omslagpunt",
+    kop: ["Bij hoeveel stuks?", "At how many units?"],
+    tekst: ["Kies bij hoeveel stuks een eigen chip even duur is als een FPGA.", "Choose at how many units your own chip costs the same as an FPGA."],
+    opdracht: ["Kies alle vier goed.", "Choose all four correctly."]
+  },
+  vragen: [
+    {
+      q: ["Waarom wint een FPGA bij weinig stuks?", "Why does an FPGA win with few units?"],
+      opts: [
+        ["Je betaalt geen dure maskers vooraf", "You pay no expensive masks in advance"],
+        ["Een FPGA is per stuk altijd goedkoper dan een eigen chip", "An FPGA is always cheaper per unit than your own chip"],
+        ["Een FPGA is sneller en zuiniger dan een eigen chip", "An FPGA is faster and more economical than your own chip"],
+        ["Een eigen chip mag je pas vanaf een miljoen stuks laten maken", "Your own chip may only be made from a million units"]
+      ],
+      a: 0,
+      why: ["De vaste kosten van een eigen chip zijn hoog.", "The fixed costs of your own chip are high."]
+    },
+    {
+      q: ["Eigen chip: 960.000 euro vooraf en 2 euro per stuk. FPGA: 50 euro per stuk. Waar ligt het omslagpunt?", "Own chip: 960,000 euros in advance and 2 euros per unit. FPGA: 50 euros per unit. Where is the break-even point?"],
+      opts: [
+        ["Bij 20.000 stuks", "At 20,000 units"],
+        ["Bij 960.000 stuks", "At 960,000 units"],
+        ["Bij 48 stuks", "At 48 units"],
+        ["Bij 2.000 stuks", "At 2,000 units"]
+      ],
+      a: 0,
+      why: ["960.000 / (50 − 2) = 20.000.", "960,000 / (50 − 2) = 20,000."]
+    },
+    {
+      q: ["Wat zijn voordelen van een eigen chip boven een FPGA? Kies er twee.", "What are advantages of your own chip over an FPGA? Choose two."],
+      opts: [
+        ["Hij is sneller", "It is faster"],
+        ["Hij gebruikt minder stroom", "It uses less power"],
+        ["Je kunt hem later nog veranderen", "You can still change it later"],
+        ["Hij is goedkoop bij weinig stuks", "It is cheap with few units"]
+      ],
+      a: [0, 1],
+      why: ["Een eigen chip is snel en zuinig, maar vast en duur vooraf.", "Your own chip is fast and economical, but fixed and expensive in advance."],
+      kind: "multiple"
+    }
+  ],
+  kern: [
+    ["Een ASIC is sneller en zuiniger dan een FPGA, maar vooraf duur en daarna vast.", "An ASIC is faster and more economical than an FPGA, but expensive in advance and fixed afterwards."],
+    ["Het omslagpunt is de vaste kosten gedeeld door het verschil in prijs per stuk.", "The break-even point is the fixed costs divided by the difference in price per unit."],
+    ["Veel bedrijven beginnen met een FPGA en maken later een eigen chip.", "Many companies start with an FPGA and later make their own chip."]
+  ]
+});
