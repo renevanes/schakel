@@ -1,0 +1,103 @@
+import { bouwles } from '../../bouwles';
+import { CHIP, LED, PWR, R, TG, W } from '../../../core';
+import { HELP_POWER, POWER, VOEDING, bit, voedingHulp } from './hulp';
+
+export default bouwles({
+  nl: {
+    chapter: 6, title: 'De kiezer zonder chip', tech: 'Een kiezer (multiplexer) uit vier NEN-poorten',
+    goal: 'Bouw één kiezer uit de 74HC157 na: met één draadje kies je of A of B naar het lampje gaat.',
+    tryText: 'Zet A en B verschillend. Zet Kies op min: het lampje volgt A. Zet Kies op plus: nu volgt het B.',
+    predict: { q: 'A staat op 1 en B op 0. Kies staat op plus. Wat doet het lampje?', opts: ['Uit: het volgt B', 'Aan: het volgt A', 'Het knippert', "Aan: de kiezer telt A en B bij elkaar op"], a: 0, why: 'Met Kies op plus laat de kiezer B door. A doet dan niet mee, wat het ook is.', set: [{ A: true }, { A: true, S: true }] },
+    steps: [
+      { text: 'Druk het [[blokje|chip]] <b>74HC00</b> over de middengleuf met pootje 1 in <b>e3</b>. Inkeping naar rij 1. Je gebruikt alle vier de NEN-poorten.', add: [CHIP('74HC00', 3, 'U1')] },
+      { text: 'Stroom: verbind onderaan de twee <b>plus-rijen</b> en de twee <b>min-rijen</b>. Draadje van rechts plus naar <b>j3</b> en van <b>a9</b> naar de <b>min-rij</b>.', add: [W('L+:30', 'R+:30'), W('L-:29', 'R-:29'), W('R+', 'j3'), W('a9', 'L-')] },
+      { text: 'Het draadje in <b>a3</b> is Kies: min kiest A, plus kiest B. De eerste poort maakt er het omgekeerde van: draadje van <b>c3</b> naar <b>c4</b>. Kies gaat ook naar de poort voor B: draadje van <b>b3</b> naar <b>g7</b>.', add: [TG('a3', 'S', 'L'), W('c3', 'c4'), W('b3', 'g7', 'blue')] },
+      { text: 'De poort voor A krijgt het omgekeerde van Kies: draadje van <b>d5</b> naar <b>d7</b>. Het draadje in <b>a6</b> is A, het draadje in <b>j8</b> is B.', add: [W('d5', 'd7'), TG('a6', 'A', 'L'), TG('j8', 'B', 'R')] },
+      { text: 'De laatste poort voegt de twee wegen samen: draadjes van <b>d8</b> naar <b>g5</b> en van <b>g9</b> naar <b>g4</b>.', add: [W('d8', 'g5', 'green'), W('g9', 'g4', 'green')] },
+      { text: '[[Stroomrem van 1k|r1k]] van <b>h6</b> naar <b>h11</b>. Lampje met de lange poot in <b>i11</b> en de korte in de <b>min-rij</b> rechts.', add: [R('h6', 'h11', 1000), LED('i11', 'R-', 'green', 'D1')] },
+      { text: 'Sluit de voeding aan: rood op plus, zwart op min.', add: [PWR('L')] },
+    ],
+    inputs: [{ id: 'A', label: 'A', kind: 'bit' }, { id: 'B', label: 'B', kind: 'bit' }, { id: 'S', label: 'Kies', kind: 'bit', on: 'B', off: 'A' }],
+    logic: (s) => ({ D1: bit(s.S ? s.B : s.A) }),
+    say: (s) => 'Kies ' + (s.S ? 'B' : 'A') + ': het lampje volgt ' + (s.S ? 'B, en dat is ' + bit(s.B) : 'A, en dat is ' + bit(s.A)) + '.',
+    help: [
+      { q: 'Heeft het blokje stroom: plus naar j3 en min naar a9?', fix: 'Sluit de ontbrekende draadjes aan.' },
+      { q: 'Volgt het lampje altijd A? Kijk het draadje van b3 naar g7 na.', fix: 'Dat brengt Kies naar de poort voor B.' },
+      { q: 'Volgt het lampje altijd B? Kijk de draadjes van c3 naar c4 en van d5 naar d7 na.', fix: 'Die maken het omgekeerde van Kies voor de poort van A.' },
+      { q: 'Doet het lampje niets? Kijk de draadjes van d8 naar g5 en van g9 naar g4 na.', fix: 'Die brengen beide wegen naar de laatste poort.' },
+      voedingHulp,
+    ],
+    snap: 'Een kiezer heeft twee wegen. De ene weg is open als Kies 0 is en laat A door, de andere is open als Kies 1 is en laat B door. Een laatste poort voegt de wegen samen. In de 74HC157 zitten vier van zulke kiezers, die samen een getal van vier bits kiezen.',
+    names: ['nand'],
+    deeper: [
+      { level: 1, h: 'Twee wegen', p: 'Op papier is een kiezer: (A EN NIET Kies) OF (B EN Kies). Met NEN-poorten kan het korter: twee NEN-poorten voor de wegen en één NEN die ze samenvoegt.' },
+      { level: 2, h: 'Vier keer, één Kies', p: 'De 74HC157 heeft vier kiezers die allemaal naar hetzelfde Kies-pootje luisteren. Zo kiest hij in één keer tussen twee getallen van vier bits.' },
+      { level: 2, h: 'Waar je hem tegenkomt', p: 'In de computer van Schakel kiest de 74HC157 waar het adres vandaan komt. In een processor kiest een kiezer welk getal naar het rekenblok gaat.' },
+    ],
+    challenge: 'Hoe maak je een kiezer die uit vier ingangen kiest? Hoeveel Kies-draadjes heb je dan nodig?',
+    coach: 'Laat iemand anders A en B instellen terwijl jij alleen Kies bedient. Kun je voorspellen wat het lampje doet?',
+    parts: [['bb', 1], ['c00', 1], ['led', 1], ['res', 1], ['wire', 1], ['pwr', 1]],
+    checks: [{ same: [['L+', 'R+'], ['L-', 'R-'], ['b3', 'g7'], ['d8', 'g5'], ['g9', 'g4']] }],
+    simulate: true,
+  },
+  uitleg: {
+    intro: {
+      what: 'Je bouwt een kiezer (multiplexer) uit vier NEN-poorten. Zo zit één kiezer van de 74HC157 van binnen in elkaar.',
+      happens: 'Met het draadje Kies stuur je of A of B naar het lampje.',
+      plan: ['Eén blokje 74HC00 met stroom.', 'Kies en het omgekeerde van Kies.', 'De ingangen A en B.', 'De poort die de twee wegen samenvoegt.', 'Het lampje en de voeding.'],
+      learn: 'Een kiezer heeft twee wegen die om de beurt open zijn. Kies bepaalt welke weg open is.',
+    },
+    steps: [
+      ['Vier NEN-poorten (NAND) zijn genoeg voor één kiezer.', 'Zonder blokje zijn er geen poorten om mee te kiezen.'],
+      ['Het blokje heeft stroom nodig: plus rechtsboven, min linksonder.', 'Zonder stroom geeft het blokje geen antwoord.'],
+      ['De eerste NEN-poort met beide ingangen aan elkaar is een omkeerder: hij maakt NIET Kies.', 'Zonder het omgekeerde van Kies staan beide wegen tegelijk open.'],
+      ['De weg voor A is open als NIET Kies 1 is, de weg voor B als Kies 1 is.', 'Zonder ingangen is er niets om te kiezen.'],
+      ['De laatste NEN-poort voegt de twee wegen samen tot één uitgang.', 'Zonder deze poort komt er niets bij het lampje.'],
+      ['Het lampje (LED) laat zien wat de kiezer doorlaat.', 'Zonder lampje zie je niet wat er gekozen is.'],
+      VOEDING,
+    ],
+  },
+  en: {
+    title: 'The selector without a chip', tech: 'A selector (multiplexer) from four NAND gates',
+    goal: 'Rebuild one selector from the 74HC157: with one wire you choose whether A or B goes to the light.',
+    tryText: 'Set A and B differently. Set Choose to minus: the light follows A. Set Choose to plus: now it follows B.',
+    snap: 'A selector has two paths. One path is open when Choose is 0 and lets A through, the other is open when Choose is 1 and lets B through. A last gate joins the paths. The 74HC157 holds four selectors like this, which together choose a four-bit number.',
+    challenge: 'How do you make a selector that chooses from four inputs? How many Choose wires do you need then?',
+    coach: 'Let someone else set A and B while you only work Choose. Can you predict what the light does?',
+    intro: {
+      what: 'You build a selector (multiplexer) from four NAND gates. That is how one selector of the 74HC157 is put together inside.',
+      happens: 'With the Choose wire you send either A or B to the light.',
+      plan: ['One 74HC00 block with power.', 'Choose and the inverse of Choose.', 'The inputs A and B.', 'The gate that joins the two paths.', 'The light and the power supply.'],
+      learn: 'A selector has two paths that are open in turn. Choose decides which path is open.',
+    },
+    predict: { q: 'A is 1 and B is 0. Choose is on plus. What does the light do?', opts: ['Off: it follows B', 'On: it follows A', 'It blinks', "On: the selector adds A and B together"], why: 'With Choose on plus the selector lets B through. A does not take part then, whatever it is.' },
+    steps: [
+      ['Press the [[block|chip]] <b>74HC00</b> across the centre gap with leg 1 in <b>e3</b>. Notch toward row 1. You use all four NAND gates.', 'Four NAND gates are enough for one selector.', 'Without a block there are no gates to choose with.'],
+      ['Power: at the bottom, connect the two <b>plus rows</b> and the two <b>minus rows</b>. A wire from plus on the right to <b>j3</b> and from <b>a9</b> to the <b>minus row</b>.', 'The block needs power: plus top right, minus bottom left.', 'Without power the block gives no answer.'],
+      ['The wire in <b>a3</b> is Choose: minus chooses A, plus chooses B. The first gate makes its inverse: a wire from <b>c3</b> to <b>c4</b>. Choose also goes to the gate for B: a wire from <b>b3</b> to <b>g7</b>.', 'The first NAND gate with both inputs joined is an inverter: it makes NOT Choose.', 'Without the inverse of Choose both paths are open at once.'],
+      ['The gate for A gets the inverse of Choose: a wire from <b>d5</b> to <b>d7</b>. The wire in <b>a6</b> is A, the wire in <b>j8</b> is B.', 'The path for A is open when NOT Choose is 1, the path for B when Choose is 1.', 'Without inputs there is nothing to choose.'],
+      ['The last gate joins the two paths: wires from <b>d8</b> to <b>g5</b> and from <b>g9</b> to <b>g4</b>.', 'The last NAND gate joins the two paths into one output.', 'Without this gate nothing reaches the light.'],
+      ['[[1k brake|r1k]] from <b>h6</b> to <b>h11</b>. A light with the long leg in <b>i11</b> and the short one in the <b>minus row</b> on the right.', 'The light (LED) shows what the selector lets through.', 'Without a light you cannot see what was chosen.'],
+      POWER,
+    ],
+    inputs: { A: ['A'], B: ['B'], S: ['Choose', 'B', 'A'] },
+    say: (s) => 'Choose ' + (s.S ? 'B' : 'A') + ': the light follows ' + (s.S ? 'B, which is ' + (s.B ? 1 : 0) : 'A, which is ' + (s.A ? 1 : 0)) + '.',
+    help: [
+      ['Does the block have power: plus to j3 and minus to a9?', 'Connect the missing wires.'],
+      ['Does the light always follow A? Check the wire from b3 to g7.', 'That takes Choose to the gate for B.'],
+      ['Does the light always follow B? Check the wires from c3 to c4 and from d5 to d7.', 'They make the inverse of Choose for the gate of A.'],
+      ['Does the light do nothing? Check the wires from d8 to g5 and from g9 to g4.', 'They take both paths to the last gate.'],
+      HELP_POWER,
+    ],
+    deeper: [
+      ['Two paths', 'On paper a selector is: (A AND NOT Choose) OR (B AND Choose). With NAND gates it can be shorter: two NAND gates for the paths and one NAND that joins them.'],
+      ['Four times, one Choose', 'The 74HC157 has four selectors that all listen to the same Choose leg. So it chooses between two four-bit numbers in one go.'],
+      ['Where you meet it', 'In the Schakel computer the 74HC157 chooses where the address comes from. In a processor a selector chooses which number goes to the arithmetic block.'],
+    ],
+  },
+  kern: [
+    ["Een kiezer (multiplexer) heeft twee wegen die om de beurt open zijn.","A selector (multiplexer) has two paths that are open in turn."],
+    ["Het draadje Kies bepaalt of A of B wordt doorgegeven.","The Select wire decides whether A or B is passed on."],
+    ["Vier kiezers naast elkaar kiezen tussen twee getallen van vier bits, zoals de 74HC157.","Four selectors side by side choose between two four-bit numbers, like the 74HC157."],
+  ],
+});

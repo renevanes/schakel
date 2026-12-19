@@ -26,6 +26,9 @@ const walk = (x: unknown, file: string, path: string, lang: Lang): void => {
 };
 /* De schrijfwijzen van begrippen en de uitleg van de pootjes van een chip (die zelf de namen uitlegt) tellen niet mee. */
 for (const [f, m] of Object.entries(mods)) for (const [k, v] of Object.entries(m)) if (k !== 'TERM_WORDS') { const file = f.replace('../src/content/', ''); walk(v, file, k, file.startsWith('en') ? 'en' : 'nl'); }
+/* De bouwlessen staan elk in een eigen bestand (lesformaat): de les en de Engelse tekst, en de uitleg die alleen Nederlands is. */
+const bouw = import.meta.glob(['../src/lessen/computer/bouw/*.ts', '!../src/lessen/computer/bouw/index.ts', '!../src/lessen/computer/bouw/hulp.ts'], { eager: true, import: 'default' }) as Record<string, { nl: unknown; uitleg: unknown; en: unknown }>;
+for (const [f, l] of Object.entries(bouw)) { const file = 'bouw/' + f.split('/').pop(); walk(l.nl, file, 'nl', 'nl'); walk(l.uitleg, 'nl-uitleg.ts', file, 'nl'); walk(l.en, 'en-' + file, 'en', 'en'); }
 const skip = (t: Text): boolean => /\.pins$|\.w\.(nl|en)\[/.test(t.where);
 
 const glossary = { nl: nl.glossary, en: en.glossary };

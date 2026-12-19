@@ -5,14 +5,13 @@
 import { workshop } from './workshop';
 import { calculator } from './rekenmachine';
 import { computer } from './computer';
-import { lessons1 } from './en-lessen-1';
-import { lessons2 } from './en-lessen-2';
-import { lessons3 } from './en-lessen-3';
-import { lessons4 } from './en-lessen-4';
+import { LESSEN } from '../lessen/computer/bouw';
+import { bouwSlug } from '../lessen/bouwles';
 import type { LessonText } from './en';
 import type { Lesson } from './types';
 
-const lessons: Record<string, LessonText> = { ...lessons1, ...lessons2, ...lessons3, ...lessons4 };
+/* De Engelse tekst staat bij de Nederlandse les in src/lessen/computer/bouw. */
+const lessons: Record<string, LessonText> = Object.fromEntries(LESSEN.map((l) => [bouwSlug(l.nl.title), l.en]));
 function need<T>(value: T | undefined, what: string): T {
   if (value === undefined) throw new Error('Geen Engelse tekst voor ' + what);
   return value;

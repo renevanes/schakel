@@ -13,7 +13,7 @@ describe('Start volgens het advies (Rene, 17 dec 2026)', () => {
     expect(home).not.toMatch(/routeSection|how2|grid2|monthCard|pathGroups/);
   });
   it('zet nergens een leeftijd bij de veiligheidsregel', () => {
-    for (const f of ['pages.ts', 'content/en-ui.ts', 'content/nl-uitleg.ts']) expect(src(f)).not.toMatch(/jonger dan 1[0-9]\?/);
+    for (const f of ['pages.ts', 'content/en-ui.ts', ...readdirSync('src/lessen/computer/bouw').map((b) => 'lessen/computer/bouw/' + b)]) expect(src(f)).not.toMatch(/jonger dan 1[0-9]\?/);
     expect(src('pages.ts')).toMatch(/safetyNote\(\) \+ '<div id="osum">/);
   });
 });
