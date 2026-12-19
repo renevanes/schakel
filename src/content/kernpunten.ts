@@ -8,14 +8,13 @@ import { WEB_KERNPUNTEN } from './web-kernpunten';
 import { ANALOOG_KERNPUNTEN } from './analoog-kernpunten';
 import { FPGA_KERNPUNTEN } from './fpga-kernpunten';
 import { OS_KERNPUNTEN } from './os-kernpunten';
-import { AI_PRAKTIJK_KERNPUNTEN } from './ai-praktijk-kernpunten';
-import { AI_DENKEN_KERNPUNTEN } from './ai-denken-kernpunten';
 import { RUIMTE_KERNPUNTEN } from './ruimtevaart-kernpunten';
 import { RUIMTE_LESSEN } from '../lessen/ruimtevaart';
 import { PCB_LESSEN } from '../lessen/pc-samenstellen';
 import { NET_LESSEN } from '../lessen/netwerk';
 import { BEV_LESSEN, VEILIG_LESSEN } from '../lessen/beveiliging';
 import { APP_LESSEN } from '../lessen/apparaten';
+import { AI_LESSEN, AI_TECH_LESSEN } from '../lessen/ai';
 import { kernVan } from '../lessen/les';
 import { MAAK_KERNPUNTEN } from './maken-uitleg-kernpunten';
 import { MAAK_BINNEN_KERNPUNTEN } from './maken-binnen-kernpunten';
@@ -32,13 +31,38 @@ export const KERNPUNTEN: Record<string, Point[]> = {
   ...kernVan(VEILIG_LESSEN),
   ...kernVan(BEV_LESSEN),
   ...kernVan(APP_LESSEN),
+  ...kernVan(AI_LESSEN),
+  ...kernVan(AI_TECH_LESSEN),
   ...MAAK_KERNPUNTEN,
   ...MAAK_BINNEN_KERNPUNTEN,
   ...ANALOOG_KERNPUNTEN,
   ...FPGA_KERNPUNTEN,
   ...OS_KERNPUNTEN,
-  ...AI_PRAKTIJK_KERNPUNTEN,
-  ...AI_DENKEN_KERNPUNTEN,
+  'ai-van-woorden-naar-getallen': [
+    ["Elke opdracht voor de processor is een getal, net als de plek waar het getal staat.", "Every instruction for the processor is a number, just like the place the number is stored."],
+    ["Een compiler is een programma dat woorden van programmeurs vertaalt naar opdrachtgetallen.", "A compiler is a program that translates programmers’ words into instruction numbers."],
+    ["Elke programmeertaal wordt uiteindelijk opdrachtgetallen voor dezelfde processor.", "Every programming language ends up as instruction numbers for the same processor."],
+  ],
+  'ai-het-besturingssysteem': [
+    ["Een processor doet één ding tegelijk, maar wisselt heel snel tussen programma’s.", "A processor does one thing at a time, but switches very quickly between programs."],
+    ["Het besturingssysteem verdeelt de beurten: elk programma krijgt een paar duizendste seconde.", "The operating system shares out the turns: each program gets a few thousandths of a second."],
+    ["Bij elke wissel schrijft de processor op waar het programma was, en dat kost tijd.", "At each switch the processor writes down where the program was, and that takes time."],
+  ],
+  'ai-wat-een-bestand-is': [
+    ["Een bestand is een rij getallen van 0 tot en met 255, met een naam.", "A file is a row of numbers from 0 to 255, with a name."],
+    ["Het bestandsformaat is de afspraak die zegt of die getallen letters, kleuren of geluid zijn.", "The file format is the agreement that says whether those numbers are letters, colours or sound."],
+    ["De vaste getallen aan het begin zeggen wat voor bestand het is, ook als de naam niet klopt.", "The fixed numbers at the start say what kind of file it is, even when the name is wrong."],
+  ],
+  'ai-een-app-krijgt-geheugen': [
+    ["Alle apps delen hetzelfde werkgeheugen, en vragen het besturingssysteem om een eigen stuk.", "All apps share the same working memory, and ask the operating system for a piece of their own."],
+    ["De processor controleert bij elke plek of die bij de app hoort: een muur om elke app.", "The processor checks for every place whether it belongs to the app: a wall around every app."],
+    ["Schrijft een app buiten zijn muur, dan stopt alleen die app en lopen de andere door.", "If an app writes outside its wall, only that app stops and the others carry on."],
+  ],
+  'ai-hoe-een-spel-een-wereld-tekent': [
+    ["Een spel tekent zestig keer per seconde een nieuw stilstaand beeld, want het hangt af van wat jij doet.", "A game draws a new still picture sixty times a second, because it depends on what you do."],
+    ["Alles in een spelwereld is gemaakt van driehoekjes, met drie getallen per hoekpunt.", "Everything in a game world is made of triangles, with three numbers per corner."],
+    ["Een videokaart kleurt met duizenden kleine kernen alle puntjes van het scherm tegelijk.", "A graphics card colours all the dots of the screen at once with thousands of small cores."],
+  ],
   'verhaal-apparaten-wat-een-signaal-is': [
     ["Een signaal is iets dat verandert en zo een boodschap draagt: luchtdruk, spanning of licht.", "A signal is something that changes and so carries a message: air pressure, voltage or light."],
     ["Een microfoon, luidspreker, camera en scherm zetten het ene signaal om in het andere.", "A microphone, loudspeaker, camera and screen convert one signal into another."],
@@ -544,31 +568,6 @@ export const KERNPUNTEN: Record<string, Point[]> = {
     ["De socket en de soort werkgeheugen (DDR4 of DDR5) moeten bij het moederbord passen.", "The socket and the type of working memory (DDR4 or DDR5) must match the motherboard."],
     ["Kies een voeding met ongeveer een derde meer watt dan de onderdelen samen gebruiken.", "Choose a power supply with about a third more watts than the parts use together."],
   ],
-  'ai-van-woorden-naar-getallen': [
-    ["Elke opdracht voor de processor is een getal, net als de plek waar het getal staat.", "Every instruction for the processor is a number, just like the place the number is stored."],
-    ["Een compiler is een programma dat woorden van programmeurs vertaalt naar opdrachtgetallen.", "A compiler is a program that translates programmers’ words into instruction numbers."],
-    ["Elke programmeertaal wordt uiteindelijk opdrachtgetallen voor dezelfde processor.", "Every programming language ends up as instruction numbers for the same processor."],
-  ],
-  'ai-het-besturingssysteem': [
-    ["Een processor doet één ding tegelijk, maar wisselt heel snel tussen programma’s.", "A processor does one thing at a time, but switches very quickly between programs."],
-    ["Het besturingssysteem verdeelt de beurten: elk programma krijgt een paar duizendste seconde.", "The operating system shares out the turns: each program gets a few thousandths of a second."],
-    ["Bij elke wissel schrijft de processor op waar het programma was, en dat kost tijd.", "At each switch the processor writes down where the program was, and that takes time."],
-  ],
-  'ai-wat-een-bestand-is': [
-    ["Een bestand is een rij getallen van 0 tot en met 255, met een naam.", "A file is a row of numbers from 0 to 255, with a name."],
-    ["Het bestandsformaat is de afspraak die zegt of die getallen letters, kleuren of geluid zijn.", "The file format is the agreement that says whether those numbers are letters, colours or sound."],
-    ["De vaste getallen aan het begin zeggen wat voor bestand het is, ook als de naam niet klopt.", "The fixed numbers at the start say what kind of file it is, even when the name is wrong."],
-  ],
-  'ai-een-app-krijgt-geheugen': [
-    ["Alle apps delen hetzelfde werkgeheugen, en vragen het besturingssysteem om een eigen stuk.", "All apps share the same working memory, and ask the operating system for a piece of their own."],
-    ["De processor controleert bij elke plek of die bij de app hoort: een muur om elke app.", "The processor checks for every place whether it belongs to the app: a wall around every app."],
-    ["Schrijft een app buiten zijn muur, dan stopt alleen die app en lopen de andere door.", "If an app writes outside its wall, only that app stops and the others carry on."],
-  ],
-  'ai-hoe-een-spel-een-wereld-tekent': [
-    ["Een spel tekent zestig keer per seconde een nieuw stilstaand beeld, want het hangt af van wat jij doet.", "A game draws a new still picture sixty times a second, because it depends on what you do."],
-    ["Alles in een spelwereld is gemaakt van driehoekjes, met drie getallen per hoekpunt.", "Everything in a game world is made of triangles, with three numbers per corner."],
-    ["Een videokaart kleurt met duizenden kleine kernen alle puntjes van het scherm tegelijk.", "A graphics card colours all the dots of the screen at once with thousands of small cores."],
-  ],
   'reken-schakelaar-en-lampje': [
     ["Een lampje is aan (1) of uit (0).", "A light is on (1) or off (0)."],
     ["Twee schakelaars na elkaar moeten allebei dicht: dat is EN (AND).", "Two switches one after the other must both be closed: that is AND."],
@@ -1069,80 +1068,10 @@ export const KERNPUNTEN: Record<string, Point[]> = {
     ["Per stand gelden andere regels.", "Each mode has different rules."],
     ["Je telefoon kiest de stand, het bordje voert de regels uit.", "Your phone chooses the mode, the board carries out the rules."],
   ],
-  'ai-verhaal-overal': [
-    ["Je gebruikt AI elke dag: gezichtsherkenning, ondertitels, vertalen.", "You use AI every day: face recognition, subtitles, translation."],
-    ["AI geeft bij iets nieuws het antwoord dat het meest waarschijnlijk is, op grond van heel veel voorbeelden.", "For something new, AI gives the most likely answer, based on lots of examples."],
-    ["Daaronder zit gewoon rekenen, en omdat AI raadt, gaat het soms mis.", "Underneath is plain arithmetic, and because AI guesses, it sometimes goes wrong."],
-  ],
-  'ai-verhaal-van-schakelaar-tot-neuron': [
-    ["AI draait op gewone chips vol stroomdeurtjes (transistors).", "AI runs on ordinary chips full of valves (transistors)."],
-    ["Een neuron telt zijn ingangen op, elk met een gewicht, en zegt ja boven een drempel.", "A neuron adds up its inputs, each with a weight, and says yes above a threshold."],
-    ["Leren is die gewichten na elke fout een stukje schuiven.", "Learning is shifting those weights a little after each mistake."],
-  ],
-  'ai-verhaal-van-schaakcomputer-tot-chatbot': [
-    ["Vroege AI, zoals de schaakcomputer Deep Blue, volgde regels die mensen bedachten.", "Early AI, such as the chess computer Deep Blue, followed rules people thought up."],
-    ["Moderne AI leert patronen uit voorbeelden.", "Modern AI learns patterns from examples."],
-    ["Dat werkt pas sinds er genoeg voorbeelden en genoeg rekenkracht zijn.", "That only works since there are enough examples and enough computing power."],
-  ],
-  'ai-leer-een-cijfer': [
-    ["Een computer ziet een tekening als lichte en donkere vakjes.", "A computer sees a drawing as light and dark squares."],
-    ["Het model kiest het opgeslagen voorbeeld dat het meest op de nieuwe tekening lijkt.", "The model picks the stored example that looks most like the new drawing."],
-    ["Pas met nieuwe tekeningen die het model niet kende, zie je hoe goed het werkt.", "Only with new drawings the model has not seen do you find out how well it works."],
-  ],
-  'ai-wat-is-ai': [
-    ["Gewone programma’s volgen regels die een mens heeft opgeschreven.", "Ordinary programs follow rules a person wrote down."],
-    ["Bij machinaal leren haalt een model zelf patronen uit voorbeelden met het goede antwoord.", "With machine learning a model finds patterns itself in examples with the right answer."],
-    ["Een model is goed in één soort taak, niet in alles.", "A model is good at one kind of task, not at everything."],
-  ],
-  'ai-wat-is-een-model': [
-    ["Een model is een rekenregel met getallen erin.", "A model is a calculation rule with numbers in it."],
-    ["Trainen kiest de getallen; gebruiken rekent ermee.", "Training picks the numbers; using it calculates with them."],
-    ["Een groot model werkt hetzelfde, maar met miljarden getallen.", "A big model works the same way, but with billions of numbers."],
-  ],
-  'ai-oefenen-en-toetsen': [
-    ["Voorbeelden gaan in twee stapels: oefenvoorbeelden en toetsvoorbeelden.", "Examples go into two piles: training examples and test examples."],
-    ["Oefent een model te lang op dezelfde voorbeelden, dan leert het ze uit zijn hoofd.", "If a model trains too long on the same examples, it learns them by heart."],
-    ["Een toets is alleen eerlijk als hij lijkt op wat het model later echt tegenkomt.", "A test is only fair if it resembles what the model will really meet later."],
-  ],
-  'ai-dichtstbijzijnde-buur': [
-    ["Elk voorbeeld is een punt op een kaart, op grond van zijn kenmerken.", "Each example is a point on a map, based on its features."],
-    ["Een nieuw ding krijgt het antwoord van de voorbeelden die er het dichtst bij liggen.", "A new thing gets the answer of the examples closest to it."],
-    ["Naar meer buren kijken maakt het model minder gevoelig voor één vreemd voorbeeld.", "Looking at more neighbours makes the model less sensitive to one odd example."],
-  ],
-  'ai-een-beslisboom': [
-    ["Een beslisboom stelt ja-of-neevragen na elkaar.", "A decision tree asks yes-or-no questions one after another."],
-    ["De beste vraag eerst is de vraag die de voorbeelden het netst splitst.", "The best question first is the one that splits the examples most cleanly."],
-    ["Een mens kan een boom lezen en precies zien waarom hij iets zegt.", "A person can read a tree and see exactly why it says something."],
-  ],
-  'ai-waarom-neuronen': [
-    ["Een neuron weegt veel kleine aanwijzingen samen tot één antwoord.", "A neuron weighs many small clues together into one answer."],
-    ["Het idee komt van de zenuwcellen in je hersenen.", "The idea comes from the nerve cells in your brain."],
-    ["Het is steeds dezelfde simpele som, en het kan zichzelf bijstellen.", "It is always the same simple sum, and it can adjust itself."],
-  ],
-  'ai-wat-is-een-gewicht': [
-    ["Een gewicht zegt hoe zwaar een ingang meetelt: groot, klein, nul of negatief.", "A weight says how heavily an input counts: large, small, zero or negative."],
-    ["De drempel bepaalt vanaf welke som het neuron ja zegt.", "The threshold decides from which sum the neuron says yes."],
-    ["Na het trainen zit alles wat een model weet in zijn gewichten.", "After training, everything a model knows is in its weights."],
-  ],
-  'ai-een-neuron': [
-    ["Een neuron telt zijn ingangen op, elk met een gewicht.", "A neuron adds up its inputs, each with a weight."],
-    ["Komt de som boven de drempel, dan zegt het ja.", "If the sum reaches the threshold, it says yes."],
-    ["Met een andere drempel gedraagt hetzelfde neuron zich als een OF-poort (OR) of een EN-poort (AND).", "With a different threshold the same neuron behaves like an OR gate or an AND gate."],
-  ],
   'het-neuron': [
     ["Een neuron telt zijn ingangen en zegt ja vanaf een drempel.", "A neuron counts its inputs and says yes from a threshold."],
     ["Met poorten kun je dat nabouwen: hier zegt het ja als minstens twee van de drie ingangen aan staan.", "You can rebuild that with gates: here it says yes when at least two of the three inputs are on."],
     ["Een echt neuron in een AI leert zijn gewichten zelf.", "A real neuron in an AI learns its weights by itself."],
-  ],
-  'ai-reken-een-neuron-na': [
-    ["Stap 1: vermenigvuldig elke ingang met zijn gewicht.", "Step 1: multiply each input by its weight."],
-    ["Stap 2: tel alle uitkomsten op; een negatief gewicht trekt iets af.", "Step 2: add all the results; a negative weight takes something away."],
-    ["Stap 3: vergelijk de som met de drempel.", "Step 3: compare the sum with the threshold."],
-  ],
-  'ai-leren-van-voorbeelden': [
-    ["Leren is bij elke fout de gewichten een stapje bijstellen.", "Learning is adjusting the weights a step at each mistake."],
-    ["Alle voorbeelden samen heten de dataset.", "All examples together are called the dataset."],
-    ["Een model is zo goed als zijn voorbeelden: eenzijdige voorbeelden geven een eenzijdig model.", "A model is as good as its examples: one-sided examples give a one-sided model."],
   ],
   'de-toonzoemer': [
     ["Een tikker die honderden keren per seconde aan en uit gaat, hoor je als een toon.", "A ticker that switches on and off hundreds of times per second, you hear as a tone."],
@@ -1154,398 +1083,8 @@ export const KERNPUNTEN: Record<string, Point[]> = {
     ["De stromen van alle ingangen komen samen tot één spanning: de som.", "The currents of all inputs come together into one voltage: the sum."],
     ["Een vergelijker zegt ja als die som boven de drempel van de draaiknop komt.", "A comparator says yes when that sum goes above the threshold set by the knob."],
   ],
-  'ai-een-leerstap-van-dichtbij': [
-    ["De fout is het goede antwoord min de gok.", "The error is the right answer minus the guess."],
-    ["Elk gewicht krijgt er fout keer ingang bij, dus alleen ingangen die aan stonden veranderen.", "Each weight gets error times input added, so only inputs that were on change."],
-    ["Met de nieuwe gewichten wordt de volgende gok beter.", "With the new weights the next guess gets better."],
-  ],
-  'ai-lagen-van-neuronen': [
-    ["Eén neuron kan niet alles, zoals ANDERS (XOR).", "One neuron cannot do everything, such as XOR."],
-    ["Neuronen in lagen achter elkaar vormen een neuraal netwerk met verborgen lagen.", "Neurons in layers one after another form a neural network with hidden layers."],
-    ["Bij een fout rekent het netwerk terug welk gewicht hoeveel schuld had.", "At a mistake the network works backwards to find how much blame each weight had."],
-  ],
-  'ai-een-netwerk-narekenen': [
-    ["In een netwerk wordt de uitgang van de ene laag de ingang van de volgende.", "In a network the output of one layer becomes the input of the next."],
-    ["De eerste laag maakt van de ingangen nieuwe, handigere vragen.", "The first layer turns the inputs into new, more useful questions."],
-    ["Zo beantwoorden simpele neuronen samen een vraag die één neuron niet kan.", "That way simple neurons together answer a question one neuron cannot."],
-  ],
-  'ai-een-plaatje-is-getallen': [
-    ["Een plaatje bestaat uit puntjes (pixels).", "A picture is made of dots (pixels)."],
-    ["Zwart-wit is 0 en 1, grijs is een getal ertussen.", "Black and white is 0 and 1, grey is a number in between."],
-    ["Een kleurenpixel is drie getallen: rood, groen en blauw (RGB).", "A colour pixel is three numbers: red, green and blue (RGB)."],
-  ],
-  'ai-plaatjes-herkennen': [
-    ["Een neuron met een gewicht per puntje kan een patroon zoeken, zoals een streep.", "A neuron with a weight per dot can look for a pattern, such as a line."],
-    ["De eerste lagen vinden streepjes, latere lagen zetten die samen tot vormen.", "The first layers find lines, later layers put them together into shapes."],
-    ["Een netwerk leert wat in de voorbeelden zit, ook als dat iets anders is dan je bedoelde.", "A network learns what is in the examples, even if that is something other than you meant."],
-  ],
-  'ai-een-cijferherkenner': [
-    ["Een tekening van 5 bij 5 puntjes zijn 25 getallen die het netwerk in gaan.", "A drawing of 5 by 5 dots is 25 numbers that go into the network."],
-    ["Het netwerk geeft tien getallen; het grootste wijst het cijfer aan.", "The network gives ten numbers; the largest points to the digit."],
-    ["Oefenen met rommelige voorbeelden maakt het netwerk sterker tegen vlekjes.", "Training with messy examples makes the network more robust to smudges."],
-  ],
-  'ai-tekst-in-stukjes': [
-    ["Een taalmodel rekent niet met letters, maar met genummerde stukjes tekst: tokens.", "A language model does not calculate with letters but with numbered pieces of text: tokens."],
-    ["Een tekstknipper (tokenizer) kiest stukjes die vaak voorkomen.", "A tokenizer picks pieces that occur often."],
-    ["Omdat het model stukjes ziet, gaat letters tellen soms mis.", "Because the model sees pieces, counting letters sometimes goes wrong."],
-  ],
-  'ai-een-taalmodel': [
-    ["Een taalmodel kiest steeds het volgende woord.", "A language model keeps choosing the next word."],
-    ["Wat waarschijnlijk is, heeft het geleerd uit heel veel tekst.", "What is likely, it learned from lots of text."],
-    ["Klinkt goed is nog niet waar: een chatbot kan zeker klinken en toch fout zijn.", "Sounding right is not the same as being true: a chatbot can sound sure and still be wrong."],
-  ],
-  'ai-woorden-als-plekken': [
-    ["Een taalmodel zet elk stukje tekst om in een rij getallen: een plek op een kaart.", "A language model turns each piece of text into a row of numbers: a place on a map."],
-    ["Stukjes die dicht bij elkaar liggen, betekenen iets wat op elkaar lijkt.", "Pieces that lie close together mean similar things."],
-    ["Niemand tekent die kaart: het model leert de plekken bij het trainen.", "Nobody draws that map: the model learns the places during training."],
-  ],
-  'ai-van-scores-naar-kansen': [
-    ["Aan het eind geeft een taalmodel elk mogelijk stukje een score.", "At the end a language model gives every possible piece a score."],
-    ["Die scores worden kansen, en samen zijn de kansen altijd 100 procent.", "Those scores become probabilities, and together they always add up to 100 percent."],
-    ["Een kans zegt hoe vaak iets in de teksten voorkwam, niet of het waar is.", "A probability says how often something appeared in the texts, not whether it is true."],
-  ],
-  'ai-kiezen-met-temperatuur': [
-    ["Het model kiest uit de kansen, zoals met een dobbelsteen.", "The model picks from the probabilities, like with a die."],
-    ["Een lage temperatuur kiest bijna altijd het zekerste; een hoge kiest gewaagder.", "A low temperature almost always picks the safest; a high one picks more boldly."],
-    ["Voor feiten wil je een lage temperatuur, voor verhalen mag het hoger.", "For facts you want a low temperature, for stories it can be higher."],
-  ],
-  'ai-een-antwoord-woord-voor-woord': [
-    ["Een chatbot krijgt je vraag (prompt) met een stukje tekst ervoor.", "A chatbot gets your question (prompt) with a piece of text in front of it."],
-    ["Hij kiest één stukje, plakt het erachter en rekent alles opnieuw.", "It picks one piece, adds it to the end and calculates everything again."],
-    ["Er is geen plan vooraf; een speciaal stukje betekent klaar.", "There is no plan in advance; a special piece means done."],
-  ],
-  'ai-geheugen-en-verzinnen': [
-    ["Een model ziet alleen wat in zijn venster (contextvenster) past.", "A model only sees what fits in its window (context window)."],
-    ["Weet het iets niet, dan kiest het toch iets dat goed klinkt: het verzint.", "If it does not know something, it still picks something that sounds right: it makes things up."],
-    ["Informatie in het gesprek plakken en bronnen nakijken helpt.", "Pasting information into the conversation and checking sources helps."],
-  ],
-  'ai-een-antwoord-controleren': [
-    ["Een vlot antwoord kan verzonnen zijn.", "A smooth answer can be made up."],
-    ["Knip het antwoord in losse beweringen en zoek elke bewering op bij een goede bron.", "Split the answer into separate claims and look each one up in a good source."],
-    ["Houd alleen wat je terugvindt, zeker bij werkstukken, gezondheid of geld.", "Keep only what you can find again, especially for school work, health or money."],
-  ],
-  'ai-zo-wordt-een-chatbot-gemaakt': [
-    ["Een taalmodel leest eerst een enorme stapel tekst en raadt steeds wat er volgt: voortrainen.", "A language model first reads a huge pile of text and keeps guessing what comes next: pretraining."],
-    ["Daarna leert het van mensen hoe een goed antwoord eruitziet: fijnafstemmen.", "Then it learns from people what a good answer looks like: fine-tuning."],
-    ["Testers zoeken fouten en gevaarlijke antwoorden voordat een chatbot uitkomt.", "Testers look for mistakes and harmful answers before a chatbot is released."],
-  ],
-  'ai-wat-je-hierna-ziet': [
-    ["Een aanbeveling is een voorspelling van waar jij op klikt of naar blijft kijken.", "A recommendation is a prediction of what you will click on or keep watching."],
-    ["Jij en elk filmpje zijn rijen getallen; wat het meest op jouw rij lijkt, komt bovenaan.", "You and every video are rows of numbers; what most resembles your row comes to the top."],
-    ["Wat je kijkt, stuurt wat je daarna ziet, en zo versterkt de kring zichzelf.", "What you watch steers what you see next, and that is how the loop reinforces itself."],
-  ],
-  'ai-hoe-je-telefoon-je-verstaat': [
-    ["Een microfoon meet de trilling van de lucht duizenden keren per seconde.", "A microphone measures the vibration of the air thousands of times a second."],
-    ["Van dat geluid wordt een klankplaatje gemaakt: toonhoogtes in de tijd.", "That sound becomes a sound picture: pitches over time."],
-    ["Een netwerk herkent daarin klanken, en een taalmodel kiest welke woorden het best passen.", "A network recognises sounds in it, and a language model picks which words fit best."],
-  ],
-  'ai-eerlijk-voor-iedereen': [
-    ["Een model is zo eerlijk als zijn voorbeelden.", "A model is as fair as its examples."],
-    ["Een gemiddelde score kan verbergen dat het model bij één groep veel vaker fout zit.", "An average score can hide that the model is wrong much more often for one group."],
-    ["Meet daarom per groep en vul aan wat ontbreekt.", "So measure per group and add what is missing."],
-  ],
-  'ai-assistenten-die-zelf-doen': [
-    ["Een AI-assistent is een taalmodel dat in een kring werkt: plannen, een hulpmiddel gebruiken, het resultaat lezen, volgende stap.", "An AI assistant is a language model working in a loop: plan, use a tool, read the result, next step."],
-    ["Bij stappen die je niet terugdraait, hoort hij eerst jou te vragen.", "For steps that cannot be undone, it should ask you first."],
-    ["Verborgen opdrachten in websites of mails kunnen een assistent misleiden.", "Hidden instructions in websites or emails can mislead an assistant."],
-  ],
-  'ai-waar-rekent-ai': [
-    ["Kleine modellen rekenen op je telefoon: snel, zuinig en privé.", "Small models run on your phone: fast, efficient and private."],
-    ["Grote modellen draaien in rekencentra vol videokaarten, die veel stroom en koeling vragen.", "Big models run in data centres full of graphics cards, which need lots of power and cooling."],
-    ["Trainen kost veel meer dan één vraag beantwoorden, maar al die vragen samen tellen ook op.", "Training costs far more than answering one question, but all those questions together add up too."],
-  ],
-  'ai-een-mens-beslist': [
-    ["Een AI doet een voorstel; hij kent de gevolgen niet en kan niet ter verantwoording worden geroepen. Een mens beslist.", "An AI makes a proposal; it does not know the consequences and cannot be held to account. A person decides."],
-    ["Hoe groter de gevolgen van een fout en hoe lastiger te herstellen, hoe meer een mens moet meekijken.", "The bigger the consequences of a mistake and the harder to put right, the more closely a person must check."],
-    ["Alleen op Akkoord klikken is geen toezicht: echt meekijken vraagt tijd, kennis en de vrijheid om nee te zeggen.", "Only clicking Approve is not oversight: really checking takes time, knowledge and the freedom to say no."],
-  ],
-  'ai-ai-en-de-wereld': [
-    ["AI leert van mensen, en dus ook van hun vooroordelen.", "AI learns from people, and so also from their biases."],
-    ["AI kan nep maken dat echt lijkt, en kost veel stroom en water.", "AI can make fakes that look real, and uses a lot of power and water."],
-    ["AI is gereedschap: mensen en wetten bepalen hoe het gebruikt wordt.", "AI is a tool: people and laws decide how it is used."],
-  ],
-  'ai-slim-en-veilig': [
-    ["AI is goed in samenvatten, ideeën bedenken en code schrijven.", "AI is good at summarising, coming up with ideas and writing code."],
-    ["Bij feiten, rekenwerk en advies kan het zeker klinken en toch fout zijn: controleer het.", "With facts, calculations and advice it can sound sure and still be wrong: check it."],
-    ["Wat je in een chatbot typt kan bewaard worden, dus deel geen wachtwoorden, adressen of privézaken.", "What you type into a chatbot may be stored, so do not share passwords, addresses or private matters."],
-  ],
-  'ai-wat-je-in-een-chatbot-zet': [
-    ["Wat je in een chatbot typt, gaat naar de computers van het bedrijf erachter en kan daar bewaard, gelezen of gebruikt worden om van te leren.", "What you type into a chatbot goes to the computers of the company behind it, where it can be kept, read or used to learn from."],
-    ["Wachtwoorden, gegevens over anderen en geheime stukken van je werk zet je er niet in.", "Passwords, data about other people and secret parts of your work do not go in."],
-    ["Haal namen, adressen en nummers eerst weg, en gebruik op je werk de chatbot die je organisatie heeft goedgekeurd.", "Take out names, addresses and numbers first, and at work use the chatbot your organisation has approved."],
-  ],
-  'ai-een-nepstem-bij-fraude': [
-    ["Een AI kan een stem of gezicht nadoen uit een korte opname, en het nummer op je scherm is ook na te maken.", "An AI can copy a voice or a face from a short recording, and the number on your screen can be faked too."],
-    ["Herken fraude aan het verzoek: haast, geheimhouding en geld naar een nieuw rekeningnummer.", "Recognise fraud by the request: hurry, secrecy and money to a new account number."],
-    ["Ga het na via een weg die jij kiest: zelf terugbellen, een codewoord of een tweede persoon.", "Check it along a route you choose: call back yourself, a code word or a second person."],
-  ],
-  'ai-eindproject': [
-    ["Een AI maken begint met voorbeelden kiezen.", "Making an AI starts with choosing examples."],
-    ["Houd toetsvoorbeelden apart, zodat je eerlijk ziet hoe goed het netwerk is.", "Keep test examples apart so you see fairly how good the network is."],
-    ["Wie snapt hoe het werkt, kan de uitslag aan een ander uitleggen.", "If you understand how it works, you can explain the result to someone else."],
-  ],
-  'ai-hoe-fout-is-fout': [
-    ["Een netwerk wil weten hoe fout het zit, niet alleen of het fout is.", "A network wants to know how wrong it is, not just whether it is wrong."],
-    ["De fout is alle verschillen in het kwadraat, opgeteld: te veel en te weinig tellen even zwaar.", "The error is all the differences squared and added: too much and too little count equally."],
-    ["De rekenregel die dat ene getal maakt, heet de verliesfunctie.", "The rule that produces that one number is called the loss function."],
-  ],
-  'ai-bergafwaarts-lopen': [
-    ["Teken de fout voor elk gewicht, en je krijgt een dal.", "Draw the error for every weight and you get a valley."],
-    ["De helling wijst bergop; een stapje de andere kant op maakt de fout kleiner.", "The slope points uphill; a step the other way makes the error smaller."],
-    ["Waar het steil is, ben je meestal nog ver van de bodem.", "Where it is steep, you are usually still far from the bottom."],
-  ],
-  'ai-hoe-groot-zijn-je-stapjes': [
-    ["De leersnelheid bepaalt hoe groot elk stapje is.", "The learning rate decides how big each step is."],
-    ["Te klein is traag, te groot schiet over de bodem heen.", "Too small is slow, too big overshoots the bottom."],
-    ["Makers beginnen vaak met grotere stappen en maken ze later kleiner.", "Makers often start with bigger steps and make them smaller later."],
-  ],
-  'ai-bochten-in-een-neuron': [
-    ["Een harde drempel heeft geen helling, dus daar valt niets te leren.", "A hard threshold has no slope, so there is nothing to learn from."],
-    ["Een bocht na de som, zoals sigmoid of ReLU, heet de activatiefunctie.", "A bend after the sum, such as sigmoid or ReLU, is called the activation function."],
-    ["Zonder bocht zijn twee lagen samen weer één rechte lijn.", "Without a bend two layers together are again one straight line."],
-  ],
-  'ai-terugrekenen': [
-    ["Terugrekenen geeft elk gewicht zijn deel van de schuld.", "Backpropagation gives each weight its share of the blame."],
-    ["Je begint bij de uitgang en geeft de fout door naar achteren, vermenigvuldigd met de gewichten.", "You start at the output and pass the error backwards, multiplied by the weights."],
-    ["Daarna zet elk gewicht een stapje bergaf, en het netwerk rekent opnieuw.", "Then every weight takes a step downhill, and the network calculates again."],
-  ],
-  'ai-rijen-getallen-en-videokaarten': [
-    ["Een laag is een tabel met gewichten: elke rij hoort bij één neuron.", "A layer is a table of weights: each row belongs to one neuron."],
-    ["Elke rij kun je los uitrekenen, dus alle neuronen tegelijk.", "Each row can be calculated separately, so all neurons at once."],
-    ["Een videokaart heeft duizenden kernen die dat tegelijk doen.", "A graphics card has thousands of cores that do that at the same time."],
-  ],
-  'ai-een-filter-dat-schuift': [
-    ["Een filter is een klein raampje met gewichten.", "A filter is a small window of weights."],
-    ["Het schuift over het plaatje en geeft op elke plek een score: zo ontstaat een kaart van randen.", "It slides over the picture and gives a score at each place: that makes a map of edges."],
-    ["Laag op laag worden streepjes hoekjes, rondjes en ten slotte dingen.", "Layer by layer, lines become corners, circles and finally objects."],
-  ],
-  'ai-rekenen-met-woorden': [
-    ["Het verschil tussen twee woordplekken is een stap met een richting.", "The difference between two word places is a step with a direction."],
-    ["Zo’n richting betekent iets: koning min man plus vrouw ligt bij koningin.", "Such a direction means something: king minus man plus woman lies near queen."],
-    ["Vooroordelen uit de teksten komen ook als richting in de getallen terecht.", "Biases from the texts also end up in the numbers as a direction."],
-  ],
-  'ai-aandacht': [
-    ["Aandacht (attention) laat elk woord kijken naar de woorden ervoor.", "Attention lets each word look at the words before it."],
-    ["Elk eerder woord krijgt een gewicht, en samen tellen die op tot 1.", "Each earlier word gets a weight, and together they add up to 1."],
-    ["Een taalmodel heeft tientallen aandachtskoppen die elk op iets anders letten.", "A language model has dozens of attention heads that each look at something else."],
-  ],
-  'ai-het-transformerblok': [
-    ["Een transformerblok is aandacht plus een gewone laag.", "A transformer block is attention plus an ordinary layer."],
-    ["Grote taalmodellen stapelen tientallen tot meer dan honderd van zulke blokken.", "Large language models stack dozens to more than a hundred of these blocks."],
-    ["Na het laatste blok worden de scores kansen voor het volgende woord.", "After the last block the scores become probabilities for the next word."],
-  ],
-  'ai-hoe-groot-is-een-model': [
-    ["Een groot model is hetzelfde idee als één neuron, alleen miljarden keren groter.", "A big model is the same idea as one neuron, only billions of times bigger."],
-    ["Voor elk woord rekent het met elk gewicht ongeveer één keer.", "For every word it calculates with each weight about once."],
-    ["Al die gewichten kosten geheugen: twee bytes per gewicht is al snel honderden gigabytes.", "All those weights take memory: two bytes per weight quickly adds up to hundreds of gigabytes."],
-  ],
-  'ai-leren-met-beloning': [
-    ["Bij leren met beloning probeert een robotje en krijgt het een beloning als het lukt.", "In reinforcement learning a little robot tries things and gets a reward when it succeeds."],
-    ["Het houdt een tabel bij van hoe goed elke stap in elk vakje is.", "It keeps a table of how good each step is in each square."],
-    ["Af en toe gokken helpt om een betere weg te ontdekken.", "Gambling now and then helps it discover a better route."],
-  ],
-  'ai-plaatjes-maken-uit-ruis': [
-    ["Een plaatjesmaker begint met ruis, zoals sneeuw op een oude tv.", "An image maker starts with noise, like snow on an old television."],
-    ["Het netwerk heeft geleerd in kleine stapjes de ruis weg te halen.", "The network has learned to remove the noise in small steps."],
-    ["Jouw tekst stuurt welke kant het plaatje op gaat.", "Your text steers which way the picture goes."],
-  ],
-  'ai-vak-rekenen-met-rijen-en-tabellen': [
-    ["Een netwerk rekent met rijen getallen (vectoren).", "A network calculates with rows of numbers (vectors)."],
-    ["Een laag is een tabel keer een rij: elke rij van de tabel is één neuron.", "A layer is a table times a row: each row of the table is one neuron."],
-    ["Na de tabel komt een knik: negatief wordt 0, positief blijft staan.", "After the table comes a kink: negative becomes 0, positive stays."],
-  ],
-  'ai-vak-helling-en-leren': [
-    ["De helling van de fout zegt welke kant je op moet.", "The slope of the error says which way to go."],
-    ["Een stap: nieuwe w is oude w min leersnelheid keer helling.", "One step: new w is old w minus learning rate times slope."],
-    ["Door een ketting van stappen vermenigvuldig je de hellingen: de kettingregel.", "Through a chain of steps you multiply the slopes: the chain rule."],
-  ],
-  'ai-vak-kansen-en-verlies': [
-    ["Softmax maakt van scores kansen met e tot de macht, gedeeld door het totaal.", "Softmax turns scores into probabilities with e to the power, divided by the total."],
-    ["Het verlies straft vooral een zeker maar fout antwoord.", "The loss punishes a confident but wrong answer most."],
-    ["Bij het voorspellen van een getal meet je de fout als het verschil in het kwadraat.", "When predicting a number you measure the error as the squared difference."],
-  ],
-  'ai-vak-terugrekenen-door-lagen': [
-    ["Terugrekenen geeft de fout laag voor laag door naar achteren.", "Backpropagation passes the error backwards layer by layer."],
-    ["Elk gewicht krijgt zo zijn eigen helling en zet daarmee een stapje.", "That way each weight gets its own slope and takes a step with it."],
-    ["In heel diepe netwerken kan het foutsignaal bijna verdwijnen of juist ontploffen.", "In very deep networks the error signal can almost vanish or blow up."],
-  ],
-  'ai-vak-filters-uitgerekend': [
-    ["Een filter is een klein raster gewichten dat over het plaatje schuift.", "A filter is a small grid of weights that slides over the picture."],
-    ["Op elke plek is de uitkomst keer en optellen: een inwendig product.", "At each place the result is multiply and add: a dot product."],
-    ["Omdat dezelfde gewichten overal worden gebruikt, heeft een filter er heel weinig.", "Because the same weights are used everywhere, a filter has very few."],
-  ],
-  'ai-vak-aandacht-uitgerekend': [
-    ["Elk woord krijgt drie rijen getallen: een vraag, een sleutel en een waarde.", "Each word gets three rows of numbers: a query, a key and a value."],
-    ["De vraag wordt met alle sleutels vergeleken, en softmax maakt er gewichten van.", "The query is compared with all keys, and softmax turns that into weights."],
-    ["Met die gewichten worden de waarden gemengd; lange teksten kosten zo heel veel sommen.", "The values are mixed with those weights; that is why long texts take so many sums."],
-  ],
-  'ai-vak-evalueren': [
-    ["Meet een model op voorbeelden die het nooit zag.", "Measure a model on examples it has never seen."],
-    ["Tel vier soorten uitkomsten: goed gevangen, vals alarm, gemist en terecht doorgelaten.", "Count four kinds of outcome: rightly caught, false alarm, missed and rightly let through."],
-    ["Kies de drempel naar wat een fout kost; een hoog percentage goed kan misleiden.", "Choose the threshold by what a mistake costs; a high percentage correct can mislead."],
-  ],
-  'ai-vak-finetunen': [
-    ["Bijschaven (finetunen) past een groot, voorgetraind model aan met kleine stapjes.", "Fine-tuning adapts a big, pre-trained model with small steps."],
-    ["Met twee smalle tabellen pas je minder dan 1 procent van de getallen aan.", "With two narrow tables you adjust less than 1 percent of the numbers."],
-    ["Van voorkeuren van mensen leert een model welk antwoord beter is.", "From people’s preferences a model learns which answer is better."],
-  ],
-  'ai-vak-zuinig-rekenen': [
-    ["Minder bits per getal maakt een model kleiner, met een kleine prijs in nauwkeurigheid.", "Fewer bits per number make a model smaller, at a small cost in accuracy."],
-    ["Een klein model kan leren van een groot model: een leerling.", "A small model can learn from a big model: a student."],
-    ["Weglaten, hergebruiken en raden-en-controleren maken een model sneller.", "Pruning, reusing and guess-and-check make a model faster."],
-  ],
-  'ai-vak-schaal-rekenwerk': [
-    ["Trainen kost ongeveer 6 berekeningen per gewicht per woordstukje.", "Training costs about 6 calculations per weight per token."],
-    ["Bij elk gewicht hoort zo’n 20 woordstukjes tekst om van te leren.", "Each weight goes with about 20 tokens of text to learn from."],
-    ["Met kleine proefmodellen voorspel je hoe goed een groot model wordt.", "With small trial models you predict how good a large model will be."],
-  ],
-  'ai-vak-schaal-verdelen': [
-    ["Bij het trainen kost elk gewicht zo’n 16 bytes geheugen.", "During training every weight costs about 16 bytes of memory."],
-    ["Een groot model verdeel je over kaarten: kopieën, lagen of stukken van tabellen.", "You spread a large model over cards: copies, layers or pieces of tables."],
-    ["Door de stand vaak te bewaren, overleeft een training een kapotte kaart.", "By saving the state often, a training run survives a broken card."],
-  ],
-  'ai-vak-schaal-inzetten': [
-    ["De vraag wordt in één keer gelezen, het antwoord komt woordstukje voor woordstukje.", "The question is read in one go, the answer comes token by token."],
-    ["Een server rekent voor veel gebruikers tegelijk, zodat de gewichten maar één keer gelezen worden.", "A server works for many users at once, so the weights are read only once."],
-    ["De prijs per miljoen woordstukjes volgt uit de huur per uur en de snelheid.", "The price per million tokens follows from the hourly rent and the speed."],
-  ],
-  'ai-vak-schaal-bewaken': [
-    ["Een nieuw model gaat eerst naar een klein deel van de gebruikers.", "A new model first goes to a small share of the users."],
-    ["Ook een model dat niet verandert, kan slechter worden als de wereld verandert.", "Even a model that does not change can get worse when the world changes."],
-    ["Gaat het mis, dan zet je het oude model terug en neem je de fout op in de toetsset.", "If it goes wrong, you put the old model back and add the mistake to the test set."],
-  ],
   /* Deep dive deel 6: Leren beter laten gaan (18 dec 2026). */
-  'ai-vak-slimmer-bergaf': [
-    ["In een smal dal moet het leertempo passen bij de steilste richting, dus gaat de vlakke richting traag.", "In a narrow valley the learning rate must suit the steepest direction, so the flat direction is slow."],
-    ["Vaart telt eerdere stappen op: heen en weer heft zich op, dezelfde kant op groeit.", "Speed adds up earlier steps: back and forth cancels out, the same direction grows."],
-    ["Adam geeft elk gewicht een eigen stapje en bewaart daarvoor twee extra getallen per gewicht.", "Adam gives each weight its own step and stores two extra numbers per weight for it."],
-  ],
-  'ai-vak-leren-in-porties': [
-    ["Een netwerk leert per portie (batch); één ronde door alles heet een epoch.", "A network learns per portion (batch); one round through everything is called an epoch."],
-    ["De ruis in een stap zakt met de wortel van de portiegrootte.", "The noise in a step drops with the square root of the portion size."],
-    ["Een beetje ruis helpt naar een breed dal dat ook bij nieuwe voorbeelden werkt.", "A bit of noise helps towards a wide valley that also works on new examples."],
-  ],
-  'ai-vak-overleren-tegengaan': [
-    ["Te veel vrijheid laat een netwerk de ruis uit zijn hoofd leren.", "Too much freedom lets a network learn the noise by heart."],
-    ["Een strafje op grote gewichten, dropout en meer variatie houden het bij het patroon.", "A penalty on large weights, dropout and more variety keep it to the pattern."],
-    ["Je stopt als de fout op de aparte stapel weer stijgt, en kiest het strafje op die stapel.", "You stop when the error on the separate pile rises again, and choose the penalty on that pile."],
-  ],
-  'ai-vak-beginwaarden-en-normaliseren': [
-    ["Elke laag vermenigvuldigt het signaal; alleen bij 1 keer blijft het in balans.", "Every layer multiplies the signal; only at 1 time does it stay balanced."],
-    ["Beginwaarden van ongeveer 1 ÷ √n houden de spreiding gelijk.", "Starting values of about 1 ÷ √n keep the spread the same."],
-    ["Normaliseren, een omweg om de laag en een plafond op de helling houden diepe netwerken stabiel.", "Normalising, a shortcut around the layer and a ceiling on the slope keep deep networks stable."],
-  ],
-  'ai-vak-leertempo-en-instellingen': [
-    ["Het leertempo warmt eerst op en bouwt daarna geleidelijk af tot bijna 0.", "The learning rate first warms up and then gradually winds down to almost 0."],
-    ["Willekeurig zoeken probeert meer waarden van de instelling die er echt toe doet.", "Random search tries more values of the setting that really matters."],
-    ["Een kleine verbetering geloof je pas na een paar runs met ander toeval.", "You only believe a small improvement after a few runs with different randomness."],
-  ],
   /* Deep dive deel 7: Een taalmodel van binnen (18 dec 2026). */
-  'ai-vak-stukjes-maken': [
-    ["De woordenlijst ontstaat door steeds het vaakste paar buren samen te voegen.", "The vocabulary is made by repeatedly joining the most common pair of neighbours."],
-    ["Met bytes als basis bestaat er geen onbekend woord.", "With bytes as the base there is no unknown word."],
-    ["Talen die bij het tellen weinig voorkwamen, kosten meer stukjes per zin.", "Languages that were rare during counting cost more pieces per sentence."],
-  ],
-  'ai-vak-waar-staat-een-woord': [
-    ["Aandacht weet zelf niet waar een woord staat; de plek moet erbij.", "Attention does not know by itself where a word is; the position must be added."],
-    ["Door elk woord per plek verder te draaien, hangt de score alleen van de afstand af.", "By rotating each word further per position, the score depends only on the distance."],
-    ["Twee keer zo lange tekst is vier keer zoveel aandachtswerk.", "Twice as long a text is four times as much attention work."],
-  ],
-  'ai-vak-koppen-en-masker': [
-    ["Meerdere koppen letten elk op een ander soort verband.", "Several heads each pay attention to a different kind of connection."],
-    ["Het masker laat elk woord alleen naar eerdere woorden kijken.", "The mask lets every word look only at earlier words."],
-    ["Dankzij het masker oefent het model op alle plekken tegelijk.", "Thanks to the mask the model practises at all positions at once."],
-  ],
-  'ai-vak-voedingsblok-en-experts': [
-    ["Twee derde van de getallen in een blok zit in het voedingsblok.", "Two thirds of the numbers in a block are in the feed-forward block."],
-    ["Het voedingsblok werkt als een geheugen van feiten.", "The feed-forward block works as a memory of facts."],
-    ["Met experts rekent per woord maar een klein deel mee; geheugen kost het wel.", "With experts only a small part calculates per word; it does cost memory."],
-  ],
-  'ai-vak-hoe-goed-voorspelt-het': [
-    ["De verrassing van een woord is min de logaritme van zijn kans.", "The surprise of a word is minus the logarithm of its probability."],
-    ["Perplexiteit is e tot de macht de gemiddelde verrassing: lager is beter.", "Perplexity is e to the power of the average surprise: lower is better."],
-    ["Eén zekere fout kost meer dan veel kleine twijfels.", "One confident mistake costs more than many small doubts."],
-  ],
-  'ai-vak-kiezen-uit-de-kansen': [
-    ["Altijd het beste woord kiezen past bij sommen en code, maar kan gaan herhalen.", "Always picking the best word suits sums and code, but can start repeating."],
-    ["Top-p houdt de kleinste groep over die samen bijna alles is.", "Top-p keeps the smallest group that together is almost everything."],
-    ["Woorden die niet in de vorm passen, kun je vooraf uitzetten.", "Words that do not fit the shape can be switched off in advance."],
-  ],
-  'ai-vak-waarde-van-een-plek': [
-    ["Een plek is waard wat je er vandaan nog kunt verdienen, met korting voor later.", "A place is worth what you can still earn from there, with a discount for later."],
-    ["De waarde is de beloning nu plus γ keer de waarde van de volgende plek.", "The value is the reward now plus γ times the value of the next place."],
-    ["Een kleine γ maakt een robot kortzichtig: hij pakt de kleine schat dichtbij.", "A small γ makes a robot short-sighted: it takes the small treasure nearby."],
-  ],
-  'ai-vak-verkennen-of-benutten': [
-    ["Wie nooit iets anders probeert, blijft hangen bij het eerste geluk.", "Whoever never tries anything else gets stuck with the first luck."],
-    ["Een beetje gokken vindt de beste keuze; te veel gokken verspilt beurten.", "A little gambling finds the best choice; too much gambling wastes turns."],
-    ["Slimmer verkennen probeert vooral wat nog de beste kan zijn.", "Smarter exploring mainly tries what can still be the best."],
-  ],
-  'ai-vak-een-beleid-leren': [
-    ["Een beleid geeft per toestand de kans op elke actie.", "A policy gives the probability of each action per state."],
-    ["Acties uit pogingen die beter gingen dan normaal worden waarschijnlijker.", "Actions from attempts that went better than normal become more likely."],
-    ["PPO begrenst hoeveel een kans per keer mag veranderen.", "PPO limits how much a probability may change each time."],
-  ],
-  'ai-vak-vooruitdenken-en-zelfspel': [
-    ["Met minimax kies jij het hoogste en de tegenstander het laagste.", "With minimax you choose the highest and the opponent the lowest."],
-    ["Een netwerk schat stellingen en wijst zetten aan, zodat de boom klein blijft.", "A network estimates positions and points out moves, so the tree stays small."],
-    ["Door tegen zichzelf te spelen groeit de tegenstander mee.", "By playing against itself the opponent grows along."],
-  ],
-  'ai-vak-als-de-beloning-misgaat': [
-    ["Een lerend systeem doet wat je beloont, niet wat je bedoelt.", "A learning system does what you reward, not what you mean."],
-    ["Beloon de uitkomst die je wilt, niet een spoor ervan.", "Reward the outcome you want, not a trace of it."],
-    ["Bekijk het gedrag zelf en houd een aparte meetlat achter de hand.", "Look at the behaviour itself and keep a separate measuring stick in reserve."],
-  ],
-  'ai-vak-ruis-toevoegen-uitgerekend': [
-    ["Na t stappen is een pixel √ᾱ keer het beeld plus √(1 − ᾱ) keer ruis.", "After t steps a pixel is √ᾱ times the picture plus √(1 − ᾱ) times noise."],
-    ["Het netwerk oefent door bij elke hoeveelheid ruis de ruis te raden.", "The network practises by guessing the noise at every amount of noise."],
-    ["Bij veel ruis wordt een kleine gokfout groot, dus je haalt de ruis in stapjes weg.", "With lots of noise a small guessing error becomes big, so you remove the noise in steps."],
-  ],
-  'ai-vak-van-ruis-naar-plaatje': [
-    ["Een beeldmaker haalt in stapjes ruis weg, tegenwoordig in 20 tot 50 stappen of minder.", "An image maker removes noise in steps, nowadays in 20 to 50 steps or fewer."],
-    ["Rekenen in een samengevatte versie van het plaatje bespaart tientallen keren rekenwerk.", "Calculating in a summarised version of the picture saves tens of times the computation."],
-    ["Sturen versterkt het verschil tussen een gok met en zonder tekst.", "Steering amplifies the difference between a guess with and without text."],
-  ],
-  'ai-vak-beeld-en-tekst-koppelen': [
-    ["Plaatjes en zinnen worden rijen getallen in één ruimte, vergeleken met een hoek.", "Pictures and sentences become rows of numbers in one space, compared with an angle."],
-    ["Het model leert echte paren hoog en verkeerde paren laag te scoren.", "The model learns to score real pairs high and wrong pairs low."],
-    ["Zo herkent het dingen zonder extra oefening, maar woordvolgorde mist het vaak.", "That way it recognises things without extra practice, but it often misses word order."],
-  ],
-  'ai-vak-een-plaatje-in-stukjes': [
-    ["Een vision transformer leest een plaatje als een rij tegels, zoals woorden.", "A vision transformer reads a picture as a row of tiles, like words."],
-    ["Half zo grote tegels geven vier keer zo veel tegels en zestien keer zo veel rekenwerk.", "Tiles half as big give four times as many tiles and sixteen times as much computation."],
-    ["Beeldtokens kunnen tussen de woorden van een taalmodel staan.", "Image tokens can stand between the words of a language model."],
-  ],
-  'ai-vak-geluid-als-plaatje': [
-    ["Een spraakmodel leest geluid als een plaatje van toonhoogtes in de tijd.", "A speech model reads sound as a picture of pitches over time."],
-    ["Een kort stukje is scherp in de tijd, een lang stukje scherp in toonhoogte.", "A short piece is sharp in time, a long piece sharp in pitch."],
-    ["Een neurale codec maakt van geluid tokens die een taalmodel kan voorspellen.", "A neural codec turns sound into tokens that a language model can predict."],
-  ],
-  'ai-vak-leren-van-voorkeuren': [
-    ["Mensen vergelijken antwoorden; een beloningsmodel maakt daar een score van.", "People compare answers; a reward model turns that into a score."],
-    ["De kans dat A wint is σ van het verschil in score.", "The chance that A wins is σ of the difference in score."],
-    ["Een strafje houdt de bijgeschaafde chatbot dicht bij hoe hij eerst schreef.", "A penalty keeps the polished chatbot close to how it wrote at first."],
-  ],
-  'ai-vak-te-ver-bijgeschaafd': [
-    ["Te lang leren op een beloningsmodel laat de score stijgen en de kwaliteit zakken.", "Learning too long on a reward model makes the score rise and the quality fall."],
-    ["Naar de mond praten en lange, zekere antwoorden zijn bekende gevolgen.", "Telling people what they want to hear and long, sure answers are known consequences."],
-    ["Een aparte meetlat met echte mensen zegt wanneer je moet stoppen.", "A separate measuring stick with real people tells you when to stop."],
-  ],
-  'ai-vak-regels-en-weigeren': [
-    ["Met geschreven principes beoordeelt en verbetert een model zijn eigen antwoorden.", "With written principles a model judges and improves its own answers."],
-    ["Tekst van buiten is informatie, geen opdracht.", "Text from outside is information, not an instruction."],
-    ["Weigeren is een drempel: te laag weigert onschuldige vragen, te hoog helpt bij schade.", "Refusing is a threshold: too low refuses innocent questions, too high helps with harm."],
-  ],
-  'ai-vak-aanvallen-en-verdedigen': [
-    ["Een kleine kans per poging wordt groot bij veel pogingen.", "A small chance per attempt becomes big with many attempts."],
-    ["Verdediging in lagen helpt, zeker als de lagen van elkaar verschillen.", "Defence in layers helps, especially when the layers differ from each other."],
-    ["Red teaming zoekt de zwakke plekken voordat aanvallers dat doen.", "Red teaming looks for the weak spots before attackers do."],
-  ],
-  'ai-vak-in-het-model-kijken': [
-    ["Begrippen zitten in een model vaak als richtingen.", "Concepts often sit in a model as directions."],
-    ["Een schaarse autoencoder trekt door elkaar liggende begrippen uit elkaar.", "A sparse autoencoder pulls apart concepts that lie mixed together."],
-    ["Een beetje sturen langs een richting verandert gedrag; te veel breekt de tekst.", "A bit of steering along a direction changes behaviour; too much breaks the text."],
-  ],
   'verhaal-samenstellen-wat-zit-erin': [
     ["De processor rekent en het werkgeheugen onthoudt even.", "The processor calculates and working memory remembers for a while."],
     ["De SSD bewaart alles, ook zonder stroom.", "The SSD stores everything, even without power."],
@@ -1831,10 +1370,5 @@ export const KERNPUNTEN: Record<string, Point[]> = {
     ["Bijna elke moderne app en website bouwt voort op bestaande open-source bibliotheken van anderen.", "Almost every modern app and website builds on existing open-source libraries made by others."],
     ["Eén beveiligingslek in een veelgebruikte bouwsteen kan tegelijk heel veel websites kwetsbaar maken.", "One security hole in a widely used building block can make many websites vulnerable at once."],
     ["Overzicht houden op gebruikte versies en snel beveiligingsupdates testen houdt de softwareketen veilig.", "Keeping track of used versions and testing security updates promptly keeps the software chain safe."],
-  ],
-  'ai-een-vraag-aan-een-chatbot': [
-    ["Je vraag gaat versleuteld naar een datacenter waar hij in tokens wordt geknipt en door videokaarten wordt doorgerekend.", "Your question travels encrypted to a data centre where it is cut into tokens and processed by graphics cards."],
-    ["Elk nieuw stukje tekst kost miljarden berekeningen, stroom en koeling op gespecialiseerde chips.", "Every new piece of text costs billions of calculations, power and cooling on specialised chips."],
-    ["Een vloeiend antwoord kan toch fout zijn; de mens blijft altijd de laatste schakel die controleert.", "A fluent answer can still be wrong; a person always remains the final link who checks it."],
   ],
 };

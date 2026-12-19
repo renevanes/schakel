@@ -1,0 +1,86 @@
+import { les } from '../../les';
+
+export default les({
+  slug: "ai-geheugen-en-verzinnen",
+  titel: ["Geheugen en verzinnen", "Memory and making things up"],
+  doel: ["Ontdek wat een taalmodel onthoudt van een gesprek, en waarom het soms vol overtuiging iets verzint.", "Discover what a language model remembers of a conversation, and why it sometimes confidently makes things up."],
+  leer: ["Een model ziet alleen wat in zijn venster past, en vult gaten met wat waarschijnlijk klinkt.", "A model only sees what fits in its window, and fills gaps with what sounds likely."],
+  kaarten: [
+    {
+      kop: ["Het venster", "The window"],
+      tekst: ["Een taalmodel heeft geen geheugen zoals jij. Bij elk woord ziet het alleen de tekst die in zijn venster (het contextvenster) past: het gesprek tot nu toe, tot een bepaalde lengte. Wat eruit valt, is voor het model weg. Grote modellen hebben een venster van honderden bladzijden.", "A language model has no memory like yours. For every word it only sees the text that fits in its window (the context window): the conversation so far, up to a certain length. What falls out is gone for the model. Big models have a window of hundreds of pages."],
+      bouwer: ["Een taalmodel heeft geen geheugen zoals jij. Het ziet alleen wat in zijn contextvenster past: het gesprek tot nu toe, tot een maximaal aantal tokens. Wat eruit valt, is voor het model weg. Een nieuw gesprek begint leeg.", "A language model has no memory like yours. It only sees what fits in its context window: the conversation so far, up to a maximum number of tokens. What falls out is gone for the model. A new conversation starts empty."],
+      maker: ["Het contextvenster is het aantal tokens dat het model tegelijk verwerkt, van een paar duizend tot meer dan een miljoen. Aandacht kost rekenwerk dat met de lengte meegroeit, daarom is het venster begrensd. Een nieuw gesprek begint leeg.", "The context window is the number of tokens the model processes at once, from a few thousand to more than a million. Attention costs computation that grows with the length, which is why the window is limited. A new conversation starts empty."]
+    },
+    {
+      kop: ["Waarom het verzint", "Why it makes things up"],
+      tekst: ["Een taalmodel is gemaakt om altijd een volgend woord te kiezen. Staat het antwoord niet in het venster en heeft het het niet goed geleerd, dan kiest het toch iets dat goed klinkt. Een kattennaam die vaak voorkwam, een jaartal dat past. Dat heet verzinnen (hallucineren).", "A language model is made to always pick a next word. If the answer is not in the window and it did not learn it well, it still picks something that sounds right. A cat name that was common, a year that fits. That is called making things up (hallucinating)."],
+      bouwer: ["Een taalmodel kiest altijd een volgend token. Staat het antwoord niet in het contextvenster en heeft het model het niet goed geleerd, dan kiest het toch iets dat goed klinkt. Dat heet hallucineren: geloofwaardig, maar verzonnen.", "A language model always picks a next token. If the answer is not in the context window and the model did not learn it well, it still picks something that sounds right. That is called hallucinating: believable, but made up."],
+      maker: ["Hallucinatie ontstaat doordat het model de waarschijnlijkheid van tekst leert, niet de waarheid. Makers verminderen het met training die beloont om “weet ik niet” te zeggen, en door het model bronnen te laten opzoeken en citeren (retrieval).", "Hallucination arises because the model learns the probability of text, not the truth. Makers reduce it with training that rewards saying “I don’t know”, and by letting the model look up and cite sources (retrieval)."]
+    },
+    {
+      kop: ["Wat helpt", "What helps"],
+      tekst: ["Geef het model zelf de informatie in het gesprek: plak de tekst erbij. Vraag om bronnen en kijk die na. Begin een nieuw gesprek als het oude te lang wordt. En onthoud: hoe zeker het klinkt, zegt niets over of het klopt.", "Give the model the information yourself in the conversation: paste the text in. Ask for sources and check them. Start a new conversation when the old one gets too long. And remember: how sure it sounds says nothing about whether it is right."],
+      bouwer: ["Zet de informatie zelf in het contextvenster: plak de tekst erbij. Of laat het model bronnen opzoeken en noemen. Begin een nieuw gesprek als het oude te lang wordt. En onthoud: zekerheid in de toon zegt niets over juistheid.", "Put the information in the context window yourself: paste the text in. Or let the model look up and cite sources. Start a new conversation when the old one gets too long. And remember: certainty in the tone says nothing about correctness."],
+      maker: ["Retrieval-augmented generation zet gevonden documenten in het venster, zodat het model daaruit antwoordt. Ook dan kan het een bron verkeerd samenvatten; controleren blijft nodig.", "Retrieval-augmented generation puts found documents in the window, so the model answers from them. Even then it can summarise a source wrongly; checking is still needed."]
+    },
+    {
+      kop: ["Een voorbeeld: een lang gesprek", "An example: a long conversation"],
+      tekst: ["Je vertelt een chatbot aan het begin van een lang gesprek dat je kat Bram heet. Honderd berichten later vraag je: hoe heet mijn kat? Past het begin van het gesprek niet meer in het venster, dan ziet het model de naam Bram niet meer. Het kiest dan een naam die vaak voorkomt bij katten. Het klinkt zeker, maar het is gegokt.", "At the start of a long conversation you tell a chatbot that your cat is called Bram. A hundred messages later you ask: what is my cat called? If the start of the conversation no longer fits in the window, the model no longer sees the name Bram. It then picks a name that often goes with cats. It sounds sure, but it is a guess."],
+      bouwer: ["Het contextvenster bevat een maximum aantal tokens. Valt een gesprek erbuiten, dan knipt de dienst het oudste deel weg of vat het samen. Informatie die weg is, kan het model niet terughalen; het voorspelt dan wat waarschijnlijk is.", "The context window holds a maximum number of tokens. If a conversation goes beyond it, the service cuts off the oldest part or summarises it. Information that is gone cannot be recovered by the model; it then predicts what is likely."],
+      maker: ["Ook binnen het venster gebruiken modellen informatie in het midden van een lange tekst soms slechter dan aan het begin of eind (lost in the middle). Sommige diensten bewaren losse feiten als geheugen buiten het venster en voegen ze bij een nieuw gesprek weer toe.", "Even within the window models sometimes use information in the middle of a long text worse than at the start or end (lost in the middle). Some services keep separate facts as memory outside the window and add them back in a new conversation."]
+    },
+    {
+      kop: ["Zoeken en dan antwoorden", "Search first, then answer"],
+      tekst: ["Veel chatbots kunnen eerst zoeken voordat ze antwoorden. Je vraag gaat dan naar een zoekmachine of naar je eigen documenten. De beste stukjes tekst worden in het venster geplakt, en pas daarna schrijft het model zijn antwoord. Zo hoeft het minder te raden. Het kan zich nog steeds vergissen, dus kijk de bronnen na die het noemt.", "Many chatbots can search first before they answer. Your question then goes to a search engine or to your own documents. The best pieces of text are pasted into the window, and only then does the model write its answer. That way it has to guess less. It can still make mistakes, so check the sources it mentions."],
+      bouwer: ["Deze aanpak heet retrieval: ophalen en dan genereren. De gevonden tekst komt in de prompt. Het model baseert zich daarop, en kan zeggen uit welke bron iets komt.", "This approach is called retrieval: fetch, then generate. The text found goes into the prompt. The model bases its answer on it, and can say which source something comes from."],
+      maker: ["Retrieval-augmented generation (RAG): de vraag wordt een embedding, een vectorindex geeft de dichtstbijzijnde tekststukken, en die gaan mee in de context. Het vermindert hallucinaties, maar het model kan bronnen nog verkeerd samenvatten of combineren.", "Retrieval-augmented generation (RAG): the question becomes an embedding, a vector index returns the nearest text chunks, and they go along in the context. It reduces hallucinations, but the model can still summarise or combine sources wrongly."]
+    }
+  ],
+  proef: {
+    w: "venster",
+    kop: ["Proefje: hoe groot is het venster?", "Try it: how big is the window?"],
+    tekst: ["Het mini-model leest dit verhaal en krijgt dan een vraag. Kies hoeveel woorden het tegelijk kan zien. De woorden buiten het venster zijn grijs.", "The mini model reads this story and then gets a question. Choose how many words it can see at once. The words outside the window are grey."],
+    opdracht: ["Zorg dat het model de goede naam weet.", "Make sure the model knows the right name."]
+  },
+  vragen: [
+    {
+      q: ["Het model weet niet meer wat je aan het begin van een heel lang gesprek zei. Waarom?", "The model no longer knows what you said at the start of a very long conversation. Why?"],
+      opts: [
+        ["Dat valt buiten zijn venster", "That falls outside its window"],
+        ["Het is moe", "It is tired"],
+        ["Het wil het niet zeggen", "It does not want to say"],
+        ["Een lang gesprek wordt altijd in hetzelfde aantal woorden samengevat", "A long conversation is always summarised to the same number of words"]
+      ],
+      a: 0,
+      why: ["Wat niet in het venster past, ziet het model niet meer.", "What does not fit in the window, the model no longer sees."]
+    },
+    {
+      q: ["Een chatbot noemt heel zeker een boek dat niet bestaat. Hoe heet dat?", "A chatbot very confidently names a book that does not exist. What is that called?"],
+      opts: [
+        ["Verzinnen (hallucineren)", "Making things up (hallucinating)"],
+        ["Liegen met opzet", "Lying on purpose"],
+        ["Een computervirus", "A computer virus"],
+        ["Een feit dat pas na de training aan het internet is toegevoegd", "A fact added to the internet after training"]
+      ],
+      a: 0,
+      why: ["Het koos woorden die waarschijnlijk klonken, niet die waar zijn.", "It picked words that sounded likely, not ones that are true."]
+    },
+    {
+      q: ["Wat helpt het meest tegen verzinnen?", "What helps most against making things up?"],
+      opts: [
+        ["De informatie zelf in het gesprek zetten en bronnen nakijken", "Putting the information in the conversation yourself and checking sources"],
+        ["Strenger vragen", "Asking more sternly"],
+        ["Een hogere temperatuur", "A higher temperature"],
+        ["Dezelfde vraag laten beantwoorden tot het laatst gegeven antwoord klopt", "Keep asking the same question until the last answer is correct"]
+      ],
+      a: 0,
+      why: ["Wat in het venster staat, kan het gebruiken; wat je nakijkt, weet je zeker.", "What is in the window it can use; what you check, you know for sure."]
+    }
+  ],
+  kern: [
+    ["Een model ziet alleen wat in zijn venster (contextvenster) past.", "A model only sees what fits in its window (context window)."],
+    ["Weet het iets niet, dan kiest het toch iets dat goed klinkt: het verzint.", "If it does not know something, it still picks something that sounds right: it makes things up."],
+    ["Informatie in het gesprek plakken en bronnen nakijken helpt.", "Pasting information into the conversation and checking sources helps."]
+  ]
+});

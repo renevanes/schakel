@@ -1,0 +1,86 @@
+import { les } from '../../les';
+
+export default les({
+  slug: "ai-plaatjes-maken-uit-ruis",
+  titel: ["Plaatjes maken uit ruis", "Making pictures from noise"],
+  doel: ["Ontdek hoe een AI een plaatje maakt dat nog nooit bestond.", "Discover how an AI makes a picture that never existed before."],
+  leer: ["Een plaatjesmaker begint met ruis en haalt in kleine stapjes de ruis weg, tot er een plaatje staat.", "A picture maker starts with noise and removes the noise in small steps, until a picture appears."],
+  kaarten: [
+    {
+      kop: ["Ruis toevoegen is makkelijk", "Adding noise is easy"],
+      tekst: ["Neem een foto en strooi er een beetje sneeuw overheen, zoals op een oude tv. Nog een beetje, en nog een beetje. Na genoeg stappen zie je alleen nog sneeuw. Dat kan iedereen. Het knappe is de andere kant op: van sneeuw terug naar een plaatje.", "Take a photo and sprinkle a bit of snow over it, like on an old television. A bit more, and a bit more. After enough steps you only see snow. Anyone can do that. The clever part is the other direction: from snow back to a picture."],
+      bouwer: ["Neem een foto en voeg in stappen ruis toe: willekeurige getallen per pixel, als sneeuw op een oude televisie. Na genoeg stappen is er alleen ruis over. Dat is makkelijk. De kunst is de andere kant op: van ruis terug naar een plaatje.", "Take a photo and add noise in steps: random numbers per pixel, like snow on an old television. After enough steps only noise is left. That is easy. The trick is the other way round: from noise back to a picture."],
+      maker: ["Ruis is hier willekeurige getallen per puntje. Bij stap t is het plaatje xₜ = √ᾱₜ · x₀ + √(1 − ᾱₜ) · ε, met ε ruis en ᾱₜ een getal dat van 1 naar 0 zakt. Dat heet het voorwaartse proces.", "Noise here is random numbers per dot. At step t the picture is xₜ = √ᾱₜ · x₀ + √(1 − ᾱₜ) · ε, with ε noise and ᾱₜ a number that drops from 1 to 0. That is called the forward process."]
+    },
+    {
+      kop: ["Leren ruis weg te halen", "Learning to remove noise"],
+      tekst: ["Een netwerk oefent op miljoenen plaatjes met sneeuw erop. Elke keer is de vraag: welke sneeuw zit er bovenop? Na genoeg oefenen kan het in elk sneeuwplaatje een stukje sneeuw aanwijzen en weghalen. Een klein beetje beter, stap na stap. Zo’n netwerk heet een diffusiemodel.", "A network practises on millions of pictures with snow on them. Each time the question is: which snow is on top? After enough practice it can point out and remove a bit of snow in any snowy picture. A little bit better, step after step. A network like that is called a diffusion model."],
+      bouwer: ["Een netwerk traint op miljoenen plaatjes met ruis erop en moet steeds voorspellen welke ruis er bovenop zit. Daarna kan het vanuit pure ruis stap voor stap een stukje ruis weghalen, tot er een plaatje staat. Dat heet een diffusiemodel.", "A network trains on millions of pictures with noise on top and must predict each time which noise was added. After that it can start from pure noise and remove a bit of noise step by step, until a picture appears. That is called a diffusion model."],
+      maker: ["Het netwerk ε_θ(xₜ, t) voorspelt de ruis; de verliesfunctie is ‖ε − ε_θ(xₜ, t)‖². Bij het maken begin je met pure ruis en trek je in vele stappen telkens een deel van de voorspelde ruis af. Dit is een diffusiemodel.", "The network ε_θ(xₜ, t) predicts the noise; the loss function is ‖ε − ε_θ(xₜ, t)‖². When making, you start with pure noise and subtract part of the predicted noise in many steps. This is a diffusion model."]
+    },
+    {
+      kop: ["Een tekst stuurt de richting", "A text steers the direction"],
+      tekst: ["Typ je ‘een kat op de maan’, dan krijgt het netwerk die woorden als getallen mee. Bij elke stap haalt het de sneeuw zo weg dat het meer op een kat op de maan gaat lijken. Andere sneeuw aan het begin geeft een ander plaatje. In dit proefje spiekt de computer: hij weet al welk plaatje het wordt. AI die zo iets nieuws maakt, een plaatje of een tekst, heet generatieve AI.", "If you type ‘a cat on the moon’, the network gets those words as numbers. At each step it removes the snow so that it looks more like a cat on the moon. Different snow at the start gives a different picture. In this experiment the computer cheats: it already knows which picture it will be. AI that makes something new like this, a picture or a text, is called generative AI."],
+      bouwer: ["De tekst die je typt, gaat als embedding het netwerk in. Bij elke stap haalt het de ruis zo weg dat het plaatje beter bij de tekst past. Andere begin-ruis geeft een ander plaatje. In het proefje weet de computer het eindplaatje al.", "The text you type goes into the network as an embedding. At every step it removes the noise so the picture fits the text better. Different starting noise gives a different picture. In the experiment the computer already knows the final picture."],
+      maker: ["De tekst gaat als embedding het netwerk in, vaak via aandacht (cross-attention). Omdat het model alleen het stappen ruis weghalen leerde, maakt het nieuwe combinaties, maar het kan ook stijlen of stukjes van zijn oefenplaatjes nadoen.", "The text goes into the network as an embedding, often via attention (cross-attention). Because the model only learned the steps of removing noise, it makes new combinations, but it can also imitate styles or bits of its training pictures."]
+    },
+    {
+      kop: ["Stap voor stap", "Step by step"],
+      tekst: ["Een diffusiemodel haalt de sneeuw niet in één keer weg, maar in tientallen kleine stappen. Bij elke stap rekent het hele netwerk één keer. Meer stappen geven vaak een mooier plaatje, maar kosten meer tijd. Daarom duurt een plaatje maken langer dan een zin schrijven.", "A diffusion model does not remove the snow in one go, but in dozens of small steps. At every step the whole network calculates once. More steps often give a nicer picture, but take more time. That is why making a picture takes longer than writing a sentence."],
+      bouwer: ["Bij het oefenen gebruikt men vaak 1000 kleine stapjes ruis. Bij het maken van een plaatje slaat een slimme rekenregel er veel over, zodat 20 tot 50 stappen genoeg zijn.", "During practice 1000 small steps of noise are often used. When making a picture, a clever rule skips many of them, so 20 to 50 steps are enough."],
+      maker: ["Grote beeldmodellen werken niet op de pixels zelf, maar op een kleinere samenvatting ervan: een plaatje van 1024 bij 1024 wordt bijvoorbeeld 128 bij 128 bij 4 getallen. Dat scheelt veel rekenwerk. Aan het eind maakt een apart netwerk er weer pixels van.", "Large image models do not work on the pixels themselves, but on a smaller summary of them: a 1024 by 1024 picture becomes, for example, 128 by 128 by 4 numbers. That saves a lot of calculation. At the end a separate network turns it back into pixels."]
+    },
+    {
+      kop: ["Echt of gemaakt?", "Real or made?"],
+      tekst: ["Gemaakte plaatjes zijn soms niet van echte foto’s te onderscheiden. Vroeger verraadden handen met zes vingers of rare letters een AI-plaatje, maar dat wordt steeds beter. Daarom komen er afspraken om plaatjes te merken: met een onzichtbaar watermerk, of met een label over waar het plaatje vandaan komt.", "Made pictures are sometimes impossible to tell from real photos. Hands with six fingers or strange letters used to give away an AI picture, but it keeps getting better. That is why there are agreements to mark pictures: with an invisible watermark, or with a label saying where the picture comes from."],
+      bouwer: ["Er zijn twee soorten merken. Een watermerk zit verstopt in de pixels zelf. Gegevens over de herkomst staan naast het plaatje in het bestand. Die gegevens zijn makkelijk kwijt, bijvoorbeeld door een schermafdruk te maken.", "There are two kinds of marks. A watermark is hidden in the pixels themselves. Details about the origin sit next to the picture in the file. Those details are easily lost, for example by taking a screenshot."],
+      maker: ["Een open afspraak koppelt een ondertekend bewijs van herkomst aan een bestand. Onzichtbare watermerken overleven bijsnijden en inpakken beter. De Europese AI-verordening verplicht makers van AI die beelden maakt, om die beelden herkenbaar te maken als gemaakt.", "An open standard attaches a signed proof of origin to a file. Invisible watermarks survive cropping and packing better. The European AI Act requires makers of AI that creates images to make those images recognisable as made."]
+    }
+  ],
+  proef: {
+    w: "ruis",
+    kop: ["Proefje: haal de ruis weg", "Try it: remove the noise"],
+    tekst: ["Kies wat je wilt maken en schuif van stap 0 (alleen ruis) naar stap 10. Met Nieuwe ruis begin je met andere sneeuw.", "Choose what you want to make and slide from step 0 (only noise) to step 10. With New noise you start with different snow."],
+    opdracht: ["Maak twee verschillende plaatjes helemaal af.", "Finish two different pictures completely."]
+  },
+  vragen: [
+    {
+      q: ["Waar begint een plaatjesmaker mee?", "What does a picture maker start with?"],
+      opts: [
+        ["Met ruis, zoals sneeuw op een tv", "With noise, like snow on a television"],
+        ["Met een foto van internet", "With a photo from the internet"],
+        ["Met een wit vel", "With a white sheet"],
+        ["Met de meest gebruikte letter uit de tekst", "With the most common letter in the text"]
+      ],
+      a: 0,
+      why: ["Daarna haalt het stap voor stap de ruis weg.", "Then it removes the noise step by step."]
+    },
+    {
+      q: ["Wat heeft het netwerk geleerd?", "What has the network learned?"],
+      opts: [
+        ["Welke ruis er op een plaatje zit", "Which noise is on a picture"],
+        ["Alle plaatjes uit zijn hoofd", "All pictures by heart"],
+        ["Hoe je een tv repareert", "How to repair a television"],
+        ["Hoe het één vaste kleur aan elk pixelnummer geeft", "How to give one fixed colour to each pixel number"]
+      ],
+      a: 0,
+      why: ["Wie de ruis kan aanwijzen, kan hem weghalen.", "Whoever can point out the noise can remove it."]
+    },
+    {
+      q: ["Waarom geeft dezelfde tekst steeds een ander plaatje?", "Why does the same text give a different picture each time?"],
+      opts: [
+        ["Het begint elke keer met andere ruis", "It starts with different noise each time"],
+        ["Het netwerk is elke keer anders", "The network is different each time"],
+        ["Het vergeet de tekst", "It forgets the text"],
+        ["Dezelfde ruis maakt altijd verschillende plaatjes, ook met alle instellingen gelijk", "The same noise always makes different pictures even with all settings unchanged"]
+      ],
+      a: 0,
+      why: ["Andere sneeuw aan het begin, ander plaatje aan het eind.", "Different snow at the start, different picture at the end."]
+    }
+  ],
+  kern: [
+    ["Een plaatjesmaker begint met ruis, zoals sneeuw op een oude tv.", "An image maker starts with noise, like snow on an old television."],
+    ["Het netwerk heeft geleerd in kleine stapjes de ruis weg te halen.", "The network has learned to remove the noise in small steps."],
+    ["Jouw tekst stuurt welke kant het plaatje op gaat.", "Your text steers which way the picture goes."]
+  ]
+});

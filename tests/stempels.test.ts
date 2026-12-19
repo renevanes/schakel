@@ -36,9 +36,11 @@ describe('geen rangen of diploma', () => {
       .filter(([, l]) => /\b(rang|rangen|diploma|diploma's|certificaat|oorkonde|brons|medailles?)\b/i.test(l.replace(WEB, ''))).map(([w]) => w);
     expect(bad).toEqual([]);
   });
+  /* Rangschikken als werkwoord (een model zet iets hoger of lager) en low-rank in de wiskunde zijn geen beloning. */
+  const ORDENEN = /low-rank|re-ranks?|\brank(s|ed)? \w+ (lower|higher)/gi;
   it('noemt in de Engelse teksten geen rank, diploma of certificate', () => {
     const bad = [...files('src/content').filter((f) => /\/en[^/]*\.ts$/.test(f)), ...files('src/lessen').filter((f) => !/beveiliging/.test(f))].flatMap((f) => readFileSync(f, 'utf8').split('\n').map((l, i) => [f + ':' + (i + 1), l] as const))
-      .filter(([, l]) => /\b(rank|ranks|diploma|certificate|bronze|medals?)\b/i.test(l.replace(WEB, ''))).map(([w]) => w);
+      .filter(([, l]) => /\b(rank|ranks|diploma|certificate|bronze|medals?)\b/i.test(l.replace(WEB, '').replace(ORDENEN, ''))).map(([w]) => w);
     expect(bad).toEqual([]);
   });
 });

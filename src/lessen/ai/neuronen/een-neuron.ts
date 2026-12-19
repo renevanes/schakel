@@ -1,0 +1,87 @@
+import { les } from '../../les';
+
+export default les({
+  slug: "ai-een-neuron",
+  titel: ["Een neuron", "A neuron"],
+  doel: ["Ontdek het bouwsteentje van AI: een neuron dat telt hoeveel ingangen aan staan, met een gewicht per ingang.", "Discover the building block of AI: a neuron that counts how many inputs are on, with a weight per input."],
+  leer: ["Een neuron telt zijn ingangen op met gewichten en zegt ja boven een drempel.", "A neuron adds up its inputs with weights and says yes above a threshold."],
+  kaarten: [
+    {
+      kop: ["Een poortwachter die telt", "A gatekeeper that counts"],
+      tekst: ["Een EN-poort (AND) zegt ja als alle ingangen aan zijn. Een neuron is losser: hij telt hoeveel ingangen aan staan en zegt ja als het genoeg is. Dat genoeg heet de drempel.", "An AND gatekeeper says yes when all inputs are on. A neuron is looser: it counts how many inputs are on and says yes when it is enough. That enough is called the threshold."],
+      bouwer: ["Een EN-poort (AND) zegt 1 als alle ingangen 1 zijn. Een neuron telt hoeveel ingangen aan staan en vergelijkt de som met een drempel. Is de som groot genoeg, dan geeft hij 1.", "An AND gate gives 1 when all inputs are 1. A neuron counts how many inputs are on and compares the sum with a threshold. If the sum is big enough, it gives 1."],
+      maker: ["Een neuron met drempel: y = 1 als Σ xᵢ ≥ θ, anders 0. Met θ gelijk aan het aantal ingangen is het een EN-poort (AND), met θ = 1 een OF-poort (OR). Een poort is dus een neuron met een vaste drempel.", "A neuron with a threshold: y = 1 if Σ xᵢ ≥ θ, otherwise 0. With θ equal to the number of inputs it is an AND gate, with θ = 1 an OR gate. So a gate is a neuron with a fixed threshold."]
+    },
+    {
+      kop: ["Gewichten", "Weights"],
+      tekst: ["Niet elke ingang telt even zwaar. Elke ingang heeft een gewicht: 2 telt dubbel, 0 telt niet, −1 trekt eraf. Het neuron telt ingang × gewicht bij elkaar op.", "Not every input counts equally. Every input has a weight: 2 counts double, 0 does not count, −1 subtracts. The neuron adds up input × weight."],
+      bouwer: ["Elke ingang heeft een gewicht. Het neuron rekent de gewogen som: ingang keer gewicht, alles opgeteld. Een gewicht 2 telt dubbel, 0 telt niet mee en −1 trekt eraf. Daarna vergelijkt het die som met de drempel.", "Every input has a weight. The neuron calculates the weighted sum: input times weight, all added up. A weight of 2 counts double, 0 does not count and −1 subtracts. Then it compares that sum with the threshold."],
+      maker: ["s = Σ wᵢ · xᵢ + b, met b = −θ (de bias). Uitvoer y = 1 als s ≥ 0. Dit is de perceptron van Rosenblatt (1958). De gewichten en de bias zijn de parameters die het neuron later leert.", "s = Σ wᵢ · xᵢ + b, with b = −θ (the bias). Output y = 1 if s ≥ 0. This is the perceptron of Rosenblatt (1958). The weights and the bias are the parameters the neuron learns later."]
+    },
+    {
+      kop: ["Miljarden neuronen", "Billions of neurons"],
+      tekst: ["Moderne chatbots gebruiken lagen waarin miljarden getallen bij elkaar worden opgeteld en vermenigvuldigd. Elk neuron is simpel; samen herkennen ze een kat, een stem of een zin.", "Modern chatbots use layers that add and multiply billions of numbers. Each neuron is simple; together they recognise a cat, a voice or a sentence."],
+      bouwer: ["Een chatbot is gebouwd uit lagen met heel veel neuronen. Elk neuron doet alleen een gewogen som en een drempel. Samen, met miljarden gewichten, herkennen ze een kat, een stem of een zin.", "A chatbot is built from layers with a great many neurons. Each neuron only does a weighted sum and a threshold. Together, with billions of weights, they recognise a cat, a voice or a sentence."],
+      maker: ["Een laag rekent voor al zijn neuronen tegelijk W·x + b. Grote taalmodellen hebben honderden miljarden parameters, verdeeld over tientallen lagen. De bouwsteen blijft: vermenigvuldigen, optellen en een niet-lineaire functie.", "A layer calculates W·x + b for all its neurons at once. Large language models have hundreds of billions of parameters, spread over dozens of layers. The building block stays the same: multiply, add and a non-linear function."]
+    },
+    {
+      kop: ["Een voorbeeld: de drempel kiezen", "An example: choosing the threshold"],
+      tekst: ["Een neuron met drie ingangen die elk 1 tellen, kan drie dingen zijn, alleen door de drempel te kiezen. Drempel 1: ja als er minstens één aan staat, net als een OF-poort (OR). Drempel 3: ja als ze alle drie aan staan, net als een EN-poort (AND). Drempel 2: ja als de meerderheid aan staat. Dat laatste kan geen gewone poort in één keer.", "A neuron with three inputs that each count 1 can be three things, just by choosing the threshold. Threshold 1: yes if at least one is on, just like an OR gatekeeper. Threshold 3: yes if all three are on, just like an AND gatekeeper. Threshold 2: yes if the majority is on. No ordinary gatekeeper can do that last one in one go."],
+      bouwer: ["Met gewichten (1, 1, 1) bepaalt de drempel de functie: 1 is OF, 2 is meerderheid, 3 is EN. Een drempel van 0 zegt altijd ja, een drempel van 4 nooit. Door gewichten te veranderen krijg je nog veel meer functies.", "With weights (1, 1, 1) the threshold decides the function: 1 is OR, 2 is majority, 3 is AND. A threshold of 0 always says yes, a threshold of 4 never. By changing weights you get many more functions."],
+      maker: ["Een drempelneuron berekent een lineaire drempelfunctie. Van de 256 mogelijke functies van drie bits kan één neuron er 104 maken. De rest, zoals ANDERS (XOR) van drie bits, vraagt meer neuronen.", "A threshold neuron computes a linear threshold function. Of the 256 possible functions of three bits, one neuron can make 104. The rest, like XOR of three bits, need more neurons."]
+    },
+    {
+      kop: ["Het echte neuron in je hoofd", "The real neuron in your head"],
+      tekst: ["De naam komt uit je hersenen. Een zenuwcel krijgt via veel uitlopers signalen van andere cellen. Sommige verbindingen zijn sterk, andere zwak, en sommige remmen juist af. Komt er genoeg binnen, dan stuurt de cel zelf een signaal door. Een neuron in een computer is een heel eenvoudige rekenversie van dat idee. Je hersenen hebben er zo’n 86 miljard.", "The name comes from your brain. A nerve cell receives signals from other cells through many branches. Some connections are strong, others weak, and some actually hold back. If enough comes in, the cell sends a signal on by itself. A neuron in a computer is a very simple calculating version of that idea. Your brain has about 86 billion of them."],
+      bouwer: ["Een biologisch neuron ontvangt signalen via dendrieten en geeft een puls door via het axon als de spanning in de cel boven een drempel komt. De verbindingen (synapsen) kunnen sterker of zwakker worden: dat is leren in de hersenen.", "A biological neuron receives signals through dendrites and passes a pulse on through the axon when the voltage in the cell goes above a threshold. The connections (synapses) can get stronger or weaker: that is learning in the brain."],
+      maker: ["McCulloch en Pitts beschreven het drempelneuron in 1943. Echte neuronen zijn veel ingewikkelder: ze werken met tijd en pulsen, en één cel kan zelf al rekenen als een klein netwerk. Neurale netwerken zijn geïnspireerd door de hersenen, maar geen kopie ervan.", "McCulloch and Pitts described the threshold neuron in 1943. Real neurons are much more complicated: they work with time and pulses, and a single cell can already calculate like a small network. Neural networks are inspired by the brain, but not a copy of it."]
+    }
+  ],
+  proef: {
+    w: "neuron",
+    kop: ["Proefje: stel het neuron af", "Try it: tune the neuron"],
+    tekst: ["Drie ingangen, drie gewichten en een drempel. Het neuron zegt ja als de som minstens de drempel is. De tabel laat alle acht standen zien.", "Three inputs, three weights and a threshold. The neuron says yes when the sum is at least the threshold. The table shows all eight combinations."],
+    opdracht: ["Laat het neuron ja zeggen als minstens twee van de drie ingangen aan staan.", "Make the neuron say yes when at least two of the three inputs are on."]
+  },
+  vragen: [
+    {
+      q: ["Ingangen 1, 1, 0 met gewichten 2, 1, 3 en drempel 3. Zegt het neuron ja?", "Inputs 1, 1, 0 with weights 2, 1, 3 and threshold 3. Does the neuron say yes?"],
+      opts: [
+        ["Ja: 2 + 1 = 3", "Yes: 2 + 1 = 3"],
+        ["Nee: 3 is niet meer dan 3", "No: 3 is not more than 3"],
+        ["Nee: de derde ingang staat uit", "No: the third input is off"],
+        ["Ja: de uitgeschakelde derde ingang telt zijn gewicht ook mee", "Yes: the switched-off third input still contributes its weight"]
+      ],
+      a: 0,
+      why: ["De som is precies de drempel, en minstens de drempel is ja.", "The sum is exactly the threshold, and at least the threshold is yes."]
+    },
+    {
+      q: ["Wat betekent een gewicht van 0?", "What does a weight of 0 mean?"],
+      opts: [
+        ["Die ingang telt niet mee", "That input does not count"],
+        ["Die ingang telt dubbel", "That input counts double"],
+        ["Het neuron staat uit", "The neuron is off"],
+        ["Die ingang haalt altijd 1 van de som af", "That input always subtracts 1 from the total"]
+      ],
+      a: 0,
+      why: ["Ingang × 0 is altijd 0.", "Input × 0 is always 0."]
+    },
+    {
+      q: ["Met welke drempel gedraagt een neuron met gewichten 1, 1, 1 zich als een EN-poort (AND)?", "With which threshold does a neuron with weights 1, 1, 1 behave like an AND gatekeeper?"],
+      opts: [
+        ["3", "3"],
+        ["1", "1"],
+        ["2", "2"],
+        ["4", "4"]
+      ],
+      a: 0,
+      why: ["Alleen als alle drie aan staan is de som 3.", "Only when all three are on is the sum 3."]
+    }
+  ],
+  kern: [
+    ["Een neuron telt zijn ingangen op, elk met een gewicht.", "A neuron adds up its inputs, each with a weight."],
+    ["Komt de som boven de drempel, dan zegt het ja.", "If the sum reaches the threshold, it says yes."],
+    ["Met een andere drempel gedraagt hetzelfde neuron zich als een OF-poort (OR) of een EN-poort (AND).", "With a different threshold the same neuron behaves like an OR gate or an AND gate."]
+  ],
+  bouw: "het-neuron"
+});

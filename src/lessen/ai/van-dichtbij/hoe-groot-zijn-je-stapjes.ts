@@ -1,0 +1,86 @@
+import { les } from '../../les';
+
+export default les({
+  slug: "ai-hoe-groot-zijn-je-stapjes",
+  titel: ["Hoe groot zijn je stapjes?", "How big are your steps?"],
+  doel: ["Ontdek wat er gebeurt als een netwerk te grote of te kleine stapjes zet.", "Discover what happens when a network takes steps that are too big or too small."],
+  leer: ["De leersnelheid bepaalt de stapgrootte: te klein is traag, te groot schiet voorbij.", "The learning rate sets the step size: too small is slow, too big overshoots."],
+  kaarten: [
+    {
+      kop: ["De leersnelheid", "The learning rate"],
+      tekst: ["Het netwerk weet welke kant het op moet, maar hoe ver? Dat kiezen de makers met één getal: de leersnelheid. De stap is leersnelheid keer helling. Het netwerk leert dit getal niet zelf. Zo’n instelling die de makers kiezen, heet een hyperparameter.", "The network knows which way to go, but how far? The makers choose that with one number: the learning rate. The step is learning rate times slope. The network does not learn this number itself. A setting like that, chosen by the makers, is called a hyperparameter."],
+      bouwer: ["Hoe ver het netwerk stapt, bepaalt de leersnelheid (learning rate): stap = leersnelheid keer helling. Dat getal kiezen de makers vooraf. Het netwerk leert het niet zelf; het is een instelling van de training.", "How far the network steps is set by the learning rate: step = learning rate times slope. The makers choose that number in advance. The network does not learn it itself; it is a setting of the training."],
+      maker: ["De leersnelheid η is een hyperparameter: een instelling van de training, geen gewicht van het netwerk. Gebruikelijke waarden liggen tussen 0,1 en 0,00001, afhankelijk van het netwerk en de methode.", "The learning rate η is a hyperparameter: a setting of the training, not a weight of the network. Typical values lie between 0.1 and 0.00001, depending on the network and the method."]
+    },
+    {
+      kop: ["Te klein, te groot", "Too small, too big"],
+      tekst: ["Met piepkleine stapjes kom je er wel, maar het duurt eindeloos. Met te grote stappen spring je over de bodem heen naar de andere kant. Dan weer terug, en weer verder: het netwerk schommelt, of schiet steeds verder weg.", "With tiny steps you get there, but it takes forever. With steps that are too big you jump over the bottom to the other side. Then back again, and further: the network swings back and forth, or shoots further and further away."],
+      bouwer: ["Een te kleine leersnelheid geeft piepkleine stapjes: het werkt, maar duurt eindeloos. Een te grote leersnelheid springt over de bodem heen. Dan schommelt de fout heen en weer, of groeit hij steeds verder.", "A learning rate that is too small gives tiny steps: it works, but takes forever. A learning rate that is too big jumps over the bottom. Then the error swings back and forth, or keeps growing."],
+      maker: ["Bij L = (w − 3)² wordt de afstand tot het minimum elke stap vermenigvuldigd met (1 − 2η). Tussen 0 en 1 krimpt hij; onder 0 wisselt hij van kant (schommelen); groter dan 1 in grootte groeit hij (divergentie). Zo’n analyse geldt rond elk dal ongeveer.", "With L = (w − 3)² the distance to the minimum is multiplied by (1 − 2η) each step. Between 0 and 1 it shrinks; below 0 it switches sides (oscillation); above 1 in size it grows (divergence). Near any valley the same analysis roughly holds."]
+    },
+    {
+      kop: ["Hoe makers het doen", "How makers do it"],
+      tekst: ["Makers proberen een paar leersnelheden kort uit en kiezen de beste. Vaak beginnen ze met grotere stappen en maken ze die later kleiner, als het netwerk dicht bij een goede plek is.", "Makers briefly try a few learning rates and pick the best one. Often they start with bigger steps and make them smaller later, when the network is close to a good spot."],
+      bouwer: ["Makers proberen een paar leersnelheden kort uit en kiezen de beste. Vaak begint de training met grotere stappen en wordt de leersnelheid later kleiner, als het netwerk dicht bij een goede plek is.", "Makers briefly try a few learning rates and pick the best. Training often starts with bigger steps and the learning rate gets smaller later, when the network is close to a good place."],
+      maker: ["In de praktijk gebruikt men een schema (learning rate schedule): eerst opwarmen, dan langzaam afbouwen. Methoden zoals Adam passen de stap per gewicht aan op basis van eerdere hellingen.", "In practice people use a schedule (learning rate schedule): warm up first, then slowly decrease. Methods such as Adam adapt the step per weight based on earlier slopes."]
+    },
+    {
+      kop: ["Reken het na: drie leersnelheden", "Work it out: three learning rates"],
+      tekst: ["Neem weer de fout (w − 3)², start bij w = 5, met helling 4. Met leersnelheid 0,1 is de stap 0,4: w wordt 4,6, netjes dichterbij. Met 0,5 is de stap 2: w wordt 3, in één keer op de bodem. Met 1,2 is de stap 4,8: w wordt 0,2, aan de andere kant en verder weg dan eerst.", "Take the error (w − 3)² again, start at w = 5, with slope 4. With learning rate 0.1 the step is 0.4: w becomes 4.6, nicely closer. With 0.5 the step is 2: w becomes 3, at the bottom in one go. With 1.2 the step is 4.8: w becomes 0.2, on the other side and further away than before."],
+      bouwer: ["De nieuwe w is w min leersnelheid keer helling. Is de leersnelheid groter dan een bepaalde grens, dan wordt de afstand tot de bodem bij elke stap groter in plaats van kleiner: het leren ontspoort.", "The new w is w minus learning rate times slope. If the learning rate is above a certain limit, the distance to the bottom grows with every step instead of shrinking: learning goes off the rails."],
+      maker: ["Voor de fout a × (w − c)² wordt w steeds beter als de leersnelheid tussen 0 en 1/a ligt. Bij precies 1/(2a) land je in één stap op de bodem. In een netwerk bepaalt de steilste kromming die grens, en die weet je vooraf niet. Daarom kiest men de leersnelheid met proeven.", "For the error a × (w − c)², w keeps improving if the learning rate is between 0 and 1/a. At exactly 1/(2a) you land on the bottom in one step. In a network the steepest curvature sets that limit, and you do not know it beforehand. That is why the learning rate is chosen by experiment."]
+    },
+    {
+      kop: ["Vaart meenemen", "Keeping your speed"],
+      tekst: ["Een bal die bergaf rolt, neemt vaart mee. Daardoor rolt hij over kleine hobbels heen en gaat hij sneller door lange, vlakke stukken. Netwerken doen hetzelfde: elke stap neemt een deel van de vorige stap mee. Bovendien krijgt elk gewicht vaak zijn eigen stapgrootte.", "A ball rolling downhill keeps its speed. That lets it roll over small bumps and go faster through long, flat stretches. Networks do the same: every step takes along part of the previous step. On top of that, every weight often gets its own step size."],
+      bouwer: ["Vaart meenemen heet momentum: de stap is een mengsel van de nieuwe helling en de vorige stap, bijvoorbeeld 90 procent oud en 10 procent nieuw. Een eigen stapgrootte per gewicht helpt als sommige gewichten veel en andere weinig bijleren.", "Keeping speed is called momentum: the step is a mix of the new slope and the previous step, for example 90 per cent old and 10 per cent new. A separate step size per weight helps when some weights learn a lot and others little."],
+      maker: ["Adam, de meest gebruikte methode, houdt per gewicht een lopend gemiddelde bij van de helling en van de helling in het kwadraat, en deelt het eerste door de wortel van het tweede. Zo zet een gewicht met steeds grote hellingen voorzichtiger stappen.", "Adam, the most widely used method, keeps a running average per weight of the slope and of the slope squared, and divides the first by the square root of the second. That way a weight with consistently large slopes takes more careful steps."]
+    }
+  ],
+  proef: {
+    w: "stapjes",
+    kop: ["Proefje: kies de leersnelheid", "Try it: choose the learning rate"],
+    tekst: ["Hetzelfde dal, steeds acht stapjes vanaf dezelfde plek. Kies een leersnelheid en kijk waar het balletje heen gaat.", "The same valley, always eight steps from the same spot. Choose a learning rate and watch where the ball goes."],
+    opdracht: ["Vind de leersnelheid die het snelst bij de bodem is.", "Find the learning rate that reaches the bottom fastest."]
+  },
+  vragen: [
+    {
+      q: ["De fout springt steeds van links naar rechts over de bodem. Wat is er aan de hand?", "The mistake keeps jumping from left to right over the bottom. What is going on?"],
+      opts: [
+        ["De stapjes zijn te groot", "The steps are too big"],
+        ["De stapjes zijn te klein", "The steps are too small"],
+        ["Het netwerk is klaar", "The network is done"],
+        ["De fout wordt helemaal niet gemeten", "The error is not being measured at all"]
+      ],
+      a: 0,
+      why: ["Te grote stappen schieten voorbij de bodem.", "Steps that are too big shoot past the bottom."]
+    },
+    {
+      q: ["Na duizend stapjes is de fout nog maar een beetje gezakt. Wat helpt?", "After a thousand steps the mistake has only dropped a little. What helps?"],
+      opts: [
+        ["Een grotere leersnelheid", "A bigger learning rate"],
+        ["Een kleinere leersnelheid", "A smaller learning rate"],
+        ["Minder voorbeelden", "Fewer examples"],
+        ["Stop meteen: de fout kan niet verder dalen", "Stop immediately: the error cannot fall any further"]
+      ],
+      a: 0,
+      why: ["De stapjes zijn te klein: groter maakt het sneller, zolang het niet gaat schommelen.", "The steps are too small: bigger makes it faster, as long as it does not start to swing."]
+    },
+    {
+      q: ["Wie kiest de leersnelheid?", "Who chooses the learning rate?"],
+      opts: [
+        ["De makers, voordat het leren begint", "The makers, before learning starts"],
+        ["Het netwerk leert hem zelf", "The network learns it itself"],
+        ["De gebruiker van de chatbot", "The user of the chatbot"],
+        ["Elke voorspelling kiest de snelheid opnieuw om beter te klinken", "Each prediction chooses the rate again to sound better"]
+      ],
+      a: 0,
+      why: ["Het is een instelling van de training, geen gewicht.", "It is a setting of the training, not a weight."]
+    }
+  ],
+  kern: [
+    ["De leersnelheid bepaalt hoe groot elk stapje is.", "The learning rate decides how big each step is."],
+    ["Te klein is traag, te groot schiet over de bodem heen.", "Too small is slow, too big overshoots the bottom."],
+    ["Makers beginnen vaak met grotere stappen en maken ze later kleiner.", "Makers often start with bigger steps and make them smaller later."]
+  ]
+});

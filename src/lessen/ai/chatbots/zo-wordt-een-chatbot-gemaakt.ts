@@ -1,0 +1,92 @@
+import { les } from '../../les';
+
+export default les({
+  slug: "ai-zo-wordt-een-chatbot-gemaakt",
+  titel: ["Zo wordt een chatbot gemaakt", "How a chatbot is made"],
+  doel: ["Volg de stappen van een stapel tekst tot een chatbot die netjes antwoordt.", "Follow the steps from a pile of text to a chatbot that answers properly."],
+  leer: ["Een chatbot leert eerst taal uit heel veel tekst, en daarna van mensen hoe een goed antwoord eruitziet.", "A chatbot first learns language from a huge amount of text, and then from people what a good answer looks like."],
+  kaarten: [
+    {
+      kop: ["Woorden worden getallen", "Words become numbers"],
+      tekst: ["Een taalmodel knipt tekst in stukjes (tokens): hele woorden of stukken ervan. Elk stukje krijgt een rij getallen. Woorden die op elkaar lijken, zoals kat en poes, krijgen getallen die op elkaar lijken. Zo kan een netwerk met taal rekenen.", "A language model cuts text into pieces (tokens): whole words or parts of them. Each piece gets a row of numbers. Words that are alike, like cat and kitty, get numbers that are alike. That way a network can calculate with language."],
+      bouwer: ["Een taalmodel knipt tekst in tokens: hele woorden of stukken ervan. Elk token krijgt een embedding, een rij getallen. Tokens met een vergelijkbare betekenis krijgen rijen die op elkaar lijken.", "A language model cuts text into tokens: whole words or pieces of them. Each token gets an embedding, a row of numbers. Tokens with a similar meaning get rows that are alike."],
+      maker: ["De tokenizer gebruikt vaak byte-pair encoding: veelvoorkomende letterreeksen worden één token, met een woordenschat van zo’n 50.000 tot 200.000 tokens. Een Nederlands woord kost daardoor vaak meer tokens dan een Engels woord.", "The tokenizer often uses byte-pair encoding: frequent letter sequences become one token, with a vocabulary of about 50,000 to 200,000 tokens. That is why a Dutch word often costs more tokens than an English word."]
+    },
+    {
+      kop: ["Voortrainen", "Pretraining"],
+      tekst: ["Eerst leest het model een enorme stapel tekst: boeken, websites, code. Bij elk stukje raadt het wat er volgt, en bij een fout schuiven de gewichten een stapje. Dat gaat weken door, op duizenden videokaarten tegelijk. Daarna kan het model taal, maar weet het niets van wat er later gebeurde. Dat laatste moment heet de kennisgrens.", "First the model reads an enormous pile of text: books, websites, code. At every piece it guesses what follows, and at a mistake the weights move a step. That goes on for weeks, on thousands of graphics cards at once. After that the model knows language, but knows nothing of what happened later. That last moment is called the knowledge cutoff."],
+      bouwer: ["Bij het voortrainen (pretraining) leest het model een enorme hoeveelheid tekst. Bij elk token voorspelt het het volgende, en terugrekenen past de gewichten aan. Dat duurt weken op duizenden GPU’s. Wat na die tekst gebeurde, weet het model niet.", "In pretraining the model reads an enormous amount of text. At every token it predicts the next one, and backpropagation adjusts the weights. That takes weeks on thousands of GPUs. What happened after that text, the model does not know."],
+      maker: ["Voortrainen minimaliseert de kruisentropie van het volgende token over biljoenen tokens. Het moment waarop de verzamelde tekst eindigt, heet de kennisgrens (knowledge cutoff). Het rekenwerk loopt in de orde van 10²⁴ bewerkingen of meer.", "Pretraining minimises the cross-entropy of the next token over trillions of tokens. The moment where the collected text ends is called the knowledge cutoff. The compute is in the order of 10²⁴ operations or more."]
+    },
+    {
+      kop: ["Bijleren van mensen", "Learning from people"],
+      tekst: ["Na het voortrainen schrijft het model vlot, maar nog niet als een behulpzame chatbot. Daarom traint het nog wat bij: fijnafstemmen. Mensen schrijven voorbeeldgesprekken, en kiezen bij twee antwoorden welke beter is. Het model krijgt een beloning voor de betere antwoorden en leert daarvan. Dat heet leren met beloning (reinforcement learning).", "After pretraining the model writes fluently, but not yet like a helpful chatbot. So it trains a bit more: fine-tuning. People write example conversations, and pick which of two answers is better. The model gets a reward for the better answers and learns from that. That is called reinforcement learning."],
+      bouwer: ["Na het voortrainen schrijft het model vlot, maar nog niet als een behulpzame assistent. Mensen schrijven voorbeeldgesprekken (fijnafstemmen) en kiezen bij twee antwoorden het betere. Met die keuzes krijgt het model een beloning: leren met beloning (reinforcement learning).", "After pretraining the model writes fluently, but not yet like a helpful assistant. People write example conversations (fine-tuning) and pick the better of two answers. With those choices the model gets a reward: reinforcement learning."],
+      maker: ["Eerst gesuperviseerd fijnafstemmen op voorbeeldgesprekken, daarna RLHF: een beloningsmodel leert de voorkeuren van mensen en het taalmodel wordt geoptimaliseerd om hoge beloning te halen. Sommige makers laten het model ook toetsen aan opgeschreven regels.", "First supervised fine-tuning on example conversations, then RLHF: a reward model learns human preferences and the language model is optimised to get a high reward. Some makers also let the model check itself against written principles."]
+    },
+    {
+      kop: ["Testen, en een nieuwe versie", "Testing, and a new version"],
+      tekst: ["Voordat een chatbot uitkomt, proberen testers hem fouten of gevaarlijke antwoorden te laten geven. Wat ze vinden, wordt verbeterd. Een chatbot leert niet ter plekke van jouw gesprek: nieuwe dingen leert hij pas in een volgende versie. Daarom kan hij soms niet weten wat er gisteren gebeurde.", "Before a chatbot is released, testers try to make it give mistakes or dangerous answers. What they find gets fixed. A chatbot does not learn on the spot from your conversation: it only learns new things in a next version. That is why it sometimes cannot know what happened yesterday."],
+      bouwer: ["Voor de uitgave proberen testers de chatbot fouten of gevaarlijke antwoorden te laten geven (red teaming). Wat ze vinden, wordt verbeterd. De gewichten veranderen niet door jouw gesprek: nieuwe kennis komt pas in een volgende versie.", "Before release, testers try to make the chatbot give mistakes or dangerous answers (red teaming). What they find gets fixed. The weights do not change from your conversation: new knowledge only comes in a next version."],
+      maker: ["Na de training liggen de gewichten vast; tijdens gebruik doet het model alleen vooruit rekenen (inferentie). Evaluaties meten kennis, veiligheid en eerlijkheid. Een gesprek kan wel later als trainingsdata worden gebruikt, als de maker dat zo instelt.", "After training the weights are fixed; during use the model only calculates forwards (inference). Evaluations measure knowledge, safety and fairness. A conversation can be used later as training data, if the maker sets it up that way."]
+    },
+    {
+      kop: ["Hoeveel tekst is genoeg?", "How much text is enough?"],
+      tekst: ["Een groot taalmodel leest bij het voortrainen ongeveer tien biljoen stukjes tekst. Als jij elke dag een dik boek uitleest, doe je daar meer dan honderdduizend jaar over. Daarom kent het model zoveel onderwerpen. Maar het las ook veel onzin, fouten en ruzies van internet. De makers filteren de tekst wel, maar nooit helemaal.", "During pretraining a large language model reads about ten trillion pieces of text. If you finished a thick book every day, it would take you more than a hundred thousand years. That is why the model knows so many topics. But it also read a lot of nonsense, mistakes and quarrels from the internet. The makers do filter the text, but never completely."],
+      bouwer: ["Grote modellen worden voorgetraind op 10 tot 30 biljoen tokens. De trainingsdata wordt gefilterd op kwaliteit, dubbele teksten en schadelijke inhoud. De samenstelling van de data bepaalt voor een groot deel wat het model kan.", "Large models are pretrained on 10 to 30 trillion tokens. The training data is filtered for quality, duplicate texts and harmful content. The make-up of the data largely decides what the model can do."],
+      maker: ["Schaalwetten laten zien dat de fout voorspelbaar daalt met meer parameters, meer data en meer rekenwerk. Een vuistregel uit 2022 is ongeveer 20 tokens per parameter voor een rekenefficiënt model; tegenwoordig traint men kleinere modellen vaak veel langer, omdat ze goedkoper te gebruiken zijn.", "Scaling laws show that the error drops predictably with more parameters, more data and more compute. A rule of thumb from 2022 is about 20 tokens per parameter for a compute-efficient model; nowadays smaller models are often trained much longer, because they are cheaper to use."]
+    },
+    {
+      kop: ["Waarom een chatbot soms weigert", "Why a chatbot sometimes refuses"],
+      tekst: ["Bij het bijleren krijgt het model ook voorbeelden van vragen waarop het beter geen antwoord geeft, zoals hoe je iemand kwaad doet. Het leert dan een veilig antwoord te geven. Soms gaat dat te ver, en weigert het een gewone vraag. Makers zoeken steeds de balans tussen behulpzaam en veilig. Ze schrijven daarvoor regels op die het model moet volgen.", "During fine-tuning the model also gets examples of questions it had better not answer, such as how to harm someone. It then learns to give a safe answer. Sometimes that goes too far, and it refuses an ordinary question. Makers keep looking for the balance between helpful and safe. They write down rules the model has to follow for that."],
+      bouwer: ["Veiligheid wordt aangeleerd met voorbeelden en beloningen, net als behulpzaamheid. Testers proberen het model op allerlei manieren om te praten (red teaming). Wat ze vinden, wordt gebruikt om de volgende versie beter te maken.", "Safety is taught with examples and rewards, just like helpfulness. Testers try to talk the model round in all kinds of ways (red teaming). What they find is used to make the next version better."],
+      maker: ["Sommige makers trainen met een geschreven grondwet van principes, waarbij een model zelf antwoorden beoordeelt tegen die principes. Daarnaast draaien er vaak aparte filters op invoer en uitvoer. Te veel weigeren en te weinig weigeren worden allebei gemeten.", "Some makers train with a written constitution of principles, where a model itself rates answers against those principles. In addition, separate filters often run on input and output. Refusing too much and refusing too little are both measured."]
+    }
+  ],
+  proef: {
+    w: "chatbot",
+    kop: ["Proefje: de stappen op een rij", "Try it: the steps in order"],
+    tekst: ["De stappen om een chatbot te maken zijn door elkaar geraakt. Zet ze in de goede volgorde met de pijltjes.", "The steps to make a chatbot got mixed up. Put them in the right order with the arrows."],
+    opdracht: ["Zet alle zes stappen in de goede volgorde.", "Put all six steps in the right order."]
+  },
+  vragen: [
+    {
+      q: ["Wat leert een taalmodel bij het voortrainen?", "What does a language model learn in pretraining?"],
+      opts: [
+        ["Het volgende stukje tekst raden", "Guessing the next piece of text"],
+        ["Netjes antwoorden op vragen", "Answering questions nicely"],
+        ["Wat er vandaag in het nieuws is", "What is in today’s news"],
+        ["Het slaat elk boek op in een lijst van zoekresultaten", "It stores each book in a list of search results"]
+      ],
+      a: 0,
+      why: ["Netjes antwoorden komt pas daarna, van mensen.", "Answering nicely only comes after that, from people."]
+    },
+    {
+      q: ["Waarom weet een chatbot soms niets van het nieuws van gisteren?", "Why does a chatbot sometimes know nothing about yesterday’s news?"],
+      opts: [
+        ["Hij leerde van tekst van vóór die tijd", "It learned from text from before that time"],
+        ["Hij mag geen kranten lezen", "It is not allowed to read newspapers"],
+        ["Hij vergeet elke nacht alles", "It forgets everything every night"],
+        ["Het verwijdert nieuws zodra je een andere vraag stelt", "It deletes news as soon as you ask a different question"]
+      ],
+      a: 0,
+      why: ["Wat na het voortrainen gebeurde, zat niet in zijn tekst. Sommige chatbots kunnen het wel opzoeken.", "What happened after pretraining was not in its text. Some chatbots can look it up."]
+    },
+    {
+      q: ["Hoe leert een chatbot wat een goed antwoord is?", "How does a chatbot learn what a good answer is?"],
+      opts: [
+        ["Mensen kiezen het betere antwoord, en dat wordt beloond", "People choose the better answer, and that gets rewarded"],
+        ["Hij zoekt het op in een woordenboek", "It looks it up in a dictionary"],
+        ["Hij vraagt het elke keer aan jou", "It asks you every time"],
+        ["Elk antwoord telt als goed zodra het lang genoeg is", "Every answer counts as good as soon as it is long enough"]
+      ],
+      a: 0,
+      why: ["Leren met beloning: goede antwoorden worden vaker, slechte minder vaak.", "Reinforcement learning: good answers become more common, bad ones less."]
+    }
+  ],
+  kern: [
+    ["Een taalmodel leest eerst een enorme stapel tekst en raadt steeds wat er volgt: voortrainen.", "A language model first reads a huge pile of text and keeps guessing what comes next: pretraining."],
+    ["Daarna leert het van mensen hoe een goed antwoord eruitziet: fijnafstemmen.", "Then it learns from people what a good answer looks like: fine-tuning."],
+    ["Testers zoeken fouten en gevaarlijke antwoorden voordat een chatbot uitkomt.", "Testers look for mistakes and harmful answers before a chatbot is released."]
+  ]
+});

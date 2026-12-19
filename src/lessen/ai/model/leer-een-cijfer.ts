@@ -1,0 +1,86 @@
+import { les } from '../../les';
+
+export default les({
+  slug: "ai-leer-een-cijfer",
+  titel: ["Leer een model 0 en 1 herkennen", "Teach a model to recognise 0 and 1"],
+  doel: ["Voorspel het cijfer, laat een model oefenen en toets of het ook nieuwe tekeningen herkent.", "Predict the digit, train a model and test whether it recognises new drawings."],
+  leer: ["Een model leert uit voorbeelden, maar pas met nieuwe voorbeelden zie je hoe goed het werkt.", "A model learns from examples, but new examples show how well it works."],
+  kaarten: [
+    {
+      kop: ["Wat zie jij?", "What do you see?"],
+      tekst: ["Ook als iemand een 1 scheef schrijft, zie jij vaak nog een 1. Een computer ziet alleen lichte en donkere vakjes. Geef hem tekeningen met het antwoord erbij: dit is een 0, dat een 1.", "Even when someone writes a crooked 1, you can often still recognise it. A computer sees only light and dark squares. Give it drawings with the answer attached: this is a 0, that is a 1."],
+      bouwer: ["Jij herkent een scheve 1 meteen. Een computer ziet alleen pixels: lichte en donkere vakjes, elk een getal. Daarom geef je hem voorbeelden met het goede antwoord erbij (een label): dit is een 0, dat is een 1.", "You recognise a crooked 1 right away. A computer only sees pixels: light and dark squares, each a number. That is why you give it examples with the right answer attached (a label): this is a 0, that is a 1."],
+      maker: ["Een tekening van 5 bij 5 pixels is een vector van 25 getallen. Samen met een label vormt elk voorbeeld een paar (x, y). Een verzameling van zulke paren heet een dataset; het model zoekt een functie die x op y afbeeldt.", "A drawing of 5 by 5 pixels is a vector of 25 numbers. Together with a label, each example forms a pair (x, y). A collection of such pairs is called a dataset; the model looks for a function that maps x to y."]
+    },
+    {
+      kop: ["Leren en gebruiken zijn twee dingen", "Training and using are different"],
+      tekst: ["Ons model bewaart tekeningen met het juiste cijfer. Bij een nieuwe tekening kiest het het voorbeeld dat er het meest op lijkt. Een vraag aan een chatbot is ook een nieuwe invoer, maar die vraag is op zichzelf geen training.", "Our model keeps drawings with the right digit. Given a new drawing, it picks the most similar example. A question to a chatbot is also new input, but the question itself is not training."],
+      bouwer: ["Wij gebruiken de dichtstbijzijnde buur: het model telt hoeveel vakjes per voorbeeld anders zijn. Het label van de kleinste afstand wordt de voorspelling. Een vraag aan een getraind model gebruikt wat het al heeft geleerd.", "We use the nearest neighbour: the model counts differing squares for each example. The prediction is the label of the example with the smallest distance. A question to a trained model uses what it has already learned."],
+      maker: ["De tekening is een rij van 25 bits. De afstand is het aantal plekken waar de bits verschillen (Hammingafstand). Dit model bewaart voorbeelden; bij een neuraal netwerk verandert training juist gewichten. Met een getraind model kun je daarna voorspellen.", "The drawing is a sequence of 25 bits. The distance is how many bits differ (Hamming distance). This model keeps examples; training a neural network instead changes its weights. You can then use the trained model to make predictions."]
+    },
+    {
+      kop: ["Toets met andere tekeningen", "Test with different drawings"],
+      tekst: ["Houd een paar tekeningen apart. Het model mag ze niet gebruiken om te oefenen. Controleer daarna pas zijn antwoorden. Twee goede antwoorden zijn een begin, geen garantie. In dit proefje worden alleen verzonnen tekeningen gebruikt: deel geen namen, foto’s of andere privégegevens.", "Set some drawings aside. The model cannot practise on them. Only then check its answers. Two correct answers are a start, not a guarantee. This exercise uses only made-up drawings: do not share names, photos or other private information."],
+      bouwer: ["Houd een paar tekeningen apart als toets (testdata). Het model oefent daar niet mee. Pas na het oefenen kijk je hoeveel het er goed heeft. Twee goede antwoorden zijn een begin, geen bewijs. Gebruik alleen verzonnen voorbeelden, nooit privégegevens.", "Keep a few drawings apart as a test (test data). The model does not practise with them. Only after practising do you see how many it gets right. Two right answers are a start, not proof. Use only made-up examples, never private data."],
+      maker: ["De testset moet los staan van de trainingsset, anders meet je geheugen in plaats van generalisatie. Met maar twee testvoorbeelden is de score erg onzeker: één fout meer of minder verandert hem met 50 procentpunt.", "The test set must be separate from the training set, or you measure memory instead of generalisation. With only two test examples the score is very uncertain: one mistake more or less changes it by 50 percentage points."]
+    },
+    {
+      kop: ["Hoe het model vergelijkt", "How the model compares"],
+      tekst: ["Elke tekening is 25 vakjes: aan of uit. Om twee tekeningen te vergelijken, telt het model hoeveel vakjes anders zijn. Verschillen ze op 2 vakjes, dan lijken ze veel op elkaar. Verschillen ze op 12, dan niet. Bij een nieuwe tekening zoekt het model het voorbeeld met de minste verschillen, en neemt het antwoord van dat voorbeeld over.", "Every drawing is 25 squares: on or off. To compare two drawings, the model counts how many squares differ. If they differ in 2 squares, they are very alike. If they differ in 12, they are not. For a new drawing the model looks for the example with the fewest differences, and takes over the answer of that example."],
+      bouwer: ["De afstand tussen twee tekeningen is het aantal pixels dat verschilt. Het model zoekt het trainingsvoorbeeld met de kleinste afstand: de dichtstbijzijnde buur. Het label van die buur wordt de voorspelling.", "The distance between two drawings is the number of pixels that differ. The model looks for the training example with the smallest distance: the nearest neighbour. The label of that neighbour becomes the prediction."],
+      maker: ["Dit is k-naaste-buren met k = 1 en de Hammingafstand. Er wordt niets geleerd behalve het bewaren van de voorbeelden; alle rekenwerk gebeurt bij het voorspellen. Met meer voorbeelden wordt het beter, maar ook trager, omdat het elk voorbeeld moet vergelijken.", "This is k-nearest neighbours with k = 1 and the Hamming distance. Nothing is learned except storing the examples; all calculation happens when predicting. With more examples it gets better, but also slower, because it has to compare every example."]
+    },
+    {
+      kop: ["Waarom het zich vergist", "Why it gets things wrong"],
+      tekst: ["Teken je een 1 schuin, terwijl alle voorbeelden rechtop staan? Dan zijn er misschien meer vakjes anders dan bij een 0, en zegt het model 0. Het model weet niet wat een 1 is; het weet alleen welke voorbeelden het heeft. De oplossing is meer en gevarieerdere voorbeelden: ook schuine enen en dikke nullen.", "Do you draw a 1 at a slant, while all examples stand upright? Then perhaps more squares differ than with a 0, and the model says 0. The model does not know what a 1 is; it only knows which examples it has. The solution is more and more varied examples: slanted ones and fat zeros too."],
+      bouwer: ["Het model is zo goed als de variatie in zijn trainingsdata. Een vorm die het nooit zag, wordt vergeleken op losse pixels, niet op vorm. Meer verschillende voorbeelden geven een betere dekking.", "The model is as good as the variation in its training data. A shape it never saw is compared on separate pixels, not on shape. More different examples give better coverage."],
+      maker: ["Pixelafstand is gevoelig voor verschuiving en draaiing. Netwerken met filters zijn daar beter tegen bestand, en met data-augmentatie maak je extra voorbeelden door bestaande tekeningen een beetje te verschuiven of te draaien.", "Pixel distance is sensitive to shifting and rotation. Networks with filters are more robust to that, and with data augmentation you make extra examples by shifting or rotating existing drawings a little."]
+    }
+  ],
+  proef: {
+    w: "cijferstart",
+    kop: ["Proefje: leer twee cijfers", "Try it: learn two digits"],
+    tekst: ["Jij en het model krijgen dezelfde opdracht: is dit een 0 of een 1?", "You and the model get the same task: is this a 0 or a 1?"],
+    opdracht: ["Voorspel, train en vergelijk de score op dezelfde twee aparte toetskaarten.", "Predict, train and compare scores on the same two held-out test cards."]
+  },
+  vragen: [
+    {
+      q: ["Welke tekeningen gebruik je om eerlijk te toetsen?", "Which drawings make for a fair test?"],
+      opts: [
+        ["Nieuwe tekeningen die het model nog niet zag", "New drawings the model has not seen"],
+        ["Dezelfde tekeningen als bij het trainen", "The same drawings used for training"],
+        ["Alleen tekeningen die het model al goed had", "Only drawings it already got right"],
+        ["Nieuwe tekeningen, maar zonder de twijfelgevallen", "New drawings, but with uncertain cases removed"]
+      ],
+      a: 0,
+      why: ["Je wilt weten of het ook andere tekeningen herkent.", "You want to know whether it recognises different drawings too."]
+    },
+    {
+      q: ["Verandert een vraag aan een al getrainde chatbot meteen het model?", "Does a question immediately change a trained chatbot?"],
+      opts: [
+        ["Nee, het model maakt er alleen een antwoord op", "No, the model only produces an answer to it"],
+        ["Ja, elke vraag traint het model meteen een beetje bij", "Yes, every question trains the model a little straight away"],
+        ["Ja, maar alleen als je dezelfde vraag twee keer stelt", "Yes, but only if you ask the same question twice"],
+        ["Ja, zodra de chatbot om feedback vraagt", "Yes, as soon as the chatbot asks for feedback"]
+      ],
+      a: 0,
+      why: ["Een model gebruiken is wat anders dan trainen. Een dienst kan invoer later wel bewaren of gebruiken. Deel daarom geen privégegevens.", "Using a model is not training. A service may store or use the input later. Do not share private information."]
+    },
+    {
+      q: ["Een model heeft twee toetskaarten goed. Wat weet je nu?", "A model got two test cards right. What do you know now?"],
+      opts: [
+        ["Deze twee zijn goed. Met meer verschillende voorbeelden weet je meer.", "These two are right. More varied examples tell you more."],
+        ["Het kent voortaan alle cijfers", "It now knows all digits"],
+        ["Je hoeft de voorspelling nooit meer te controleren", "You never need to check its predictions again"],
+        ["Je weet nu dat het model ook werkt bij andere handschriften", "You now know it also works with other handwriting styles"]
+      ],
+      a: 0,
+      why: ["Een kleine toets zegt alleen iets over de voorbeelden die je toetste.", "A small test tells you only about the examples you tested."]
+    }
+  ],
+  kern: [
+    ["Een computer ziet een tekening als lichte en donkere vakjes.", "A computer sees a drawing as light and dark squares."],
+    ["Het model kiest het opgeslagen voorbeeld dat het meest op de nieuwe tekening lijkt.", "The model picks the stored example that looks most like the new drawing."],
+    ["Pas met nieuwe tekeningen die het model niet kende, zie je hoe goed het werkt.", "Only with new drawings the model has not seen do you find out how well it works."]
+  ]
+});

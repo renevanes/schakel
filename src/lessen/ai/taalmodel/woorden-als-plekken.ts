@@ -1,0 +1,97 @@
+import { les } from '../../les';
+
+export default les({
+  slug: "ai-woorden-als-plekken",
+  titel: ["Woorden als plekken", "Words as places"],
+  doel: ["Ontdek hoe een taalmodel elk woord een plek geeft, zodat woorden die op elkaar lijken dicht bij elkaar liggen.", "Discover how a language model gives every word a place, so that words that are alike lie close together."],
+  leer: ["Een taalmodel zet elk stukje tekst om in een rij getallen: een plek op een kaart. Dichtbij betekent: lijkt op elkaar.", "A language model turns each piece of text into a row of numbers: a place on a map. Close by means: alike."],
+  kaarten: [
+    {
+      kop: ["Een nummer zegt niets", "A number says nothing"],
+      tekst: ["Bij Tekst in stukjes kreeg elk stukje een nummer, zoals kat is 4120 en hond is 9810. Maar dat nummer is alleen een huisnummer. Het zegt niet dat kat en hond allebei dieren zijn. Om met betekenis te kunnen rekenen, geeft het model elk stukje daarom ook een plek op een kaart. Die plek is een rij getallen en heet de embedding van het stukje.", "In Text in pieces each piece got a number, like cat is 3797 and dog is 9703. But that number is only a house number. It does not say that cat and dog are both animals. To calculate with meaning, the model therefore also gives every piece a place on a map. That place is a row of numbers and is called the embedding of the piece."],
+      bouwer: ["Een token-id is een label zonder betekenis. Het model zoekt bij elke id een rij getallen op in een tabel. Die rij heet de embedding van het token: zijn plek in een ruimte met veel richtingen.", "A token id is a label without meaning. The model looks up a row of numbers in a table for each id. That row is called the embedding of the token: its place in a space with many directions."],
+      maker: ["De embeddingtabel E heeft één rij per token: |V| rijen van d getallen. Token-id i geeft rij Eᵢ. Wiskundig is dat hetzelfde als een vector met één 1 (one-hot) vermenigvuldigen met E. De tabel wordt meegeleerd met de rest van het netwerk.", "The embedding table E has one row per token: |V| rows of d numbers. Token id i gives row Eᵢ. Mathematically that is the same as multiplying a vector with a single 1 (one-hot) by E. The table is learned along with the rest of the network."]
+    },
+    {
+      kop: ["Een kaart met twee getallen", "A map with two numbers"],
+      tekst: ["Stel dat elk woord twee getallen krijgt: hoe levend iets is, van 0 tot 9, en hoe groot het is, van 0 tot 9. Een muis is dan 9 en 1. Een olifant is 9 en 9. Een fiets is 1 en 4, een bus is 1 en 8. Zet je die getallen op een kaart, dan liggen de dieren aan de ene kant en de voertuigen aan de andere.", "Say every word gets two numbers: how alive something is, from 0 to 9, and how big it is, from 0 to 9. A mouse is then 9 and 1. An elephant is 9 and 9. A bike is 1 and 4, a bus is 1 and 8. Put those numbers on a map, and the animals lie on one side and the vehicles on the other."],
+      bouwer: ["Elk getal in de rij is een richting op de kaart, ook wel een dimensie. Onze kaart heeft twee dimensies: levend en groot. Een woord is een punt met twee coördinaten, zoals muis (9, 1).", "Every number in the row is a direction on the map, also called a dimension. Our map has two dimensions: alive and big. A word is a point with two coordinates, like mouse (9, 1)."],
+      maker: ["Hier zijn de dimensies met de hand gekozen en hebben ze een naam. In een echt model leert het netwerk ze zelf, en is één dimensie zelden één duidelijke eigenschap. Betekenis zit verspreid over veel dimensies tegelijk.", "Here the dimensions are chosen by hand and have a name. In a real model the network learns them itself, and one dimension is rarely one clear property. Meaning is spread over many dimensions at once."]
+    },
+    {
+      kop: ["Afstand meten", "Measuring distance"],
+      tekst: ["Hoe dicht liggen kat (9, 3) en hond (9, 4) bij elkaar? Tel het verschil per getal op. Levend: 9 en 9 scheelt 0. Groot: 3 en 4 scheelt 1. Samen is de afstand 0 + 1 = 1. Kat en bus (1, 8) schelen 8 en 5, samen 13. Kat lijkt dus veel meer op hond dan op bus.", "How close are cat (9, 3) and dog (9, 4)? Add up the difference per number. Alive: 9 and 9 differ by 0. Big: 3 and 4 differ by 1. Together the distance is 0 + 1 = 1. Cat and bus (1, 8) differ by 8 and 5, together 13. So cat is much more like dog than like bus."],
+      bouwer: ["Wij tellen de verschillen per dimensie op: dat heet de stratenafstand, zoals lopen door rechte straten. Je kunt ook de rechte lijn meten, met de stelling van Pythagoras. Kleine afstand betekent: de woorden worden op dezelfde manier gebruikt.", "We add up the differences per dimension: that is called the city-block distance, like walking through straight streets. You can also measure the straight line, with the theorem of Pythagoras. A small distance means: the words are used in the same way."],
+      maker: ["L1-afstand: Σ|aᵢ − bᵢ|. Taalmodellen gebruiken meestal de cosinusgelijkenis: de hoek tussen twee vectoren, los van hun lengte. In honderden dimensies liggen bijna alle willekeurige vectoren ongeveer haaks op elkaar, dus een kleine hoek is een sterk signaal.", "L1 distance: Σ|aᵢ − bᵢ|. Language models usually use cosine similarity: the angle between two vectors, regardless of their length. In hundreds of dimensions almost all random vectors are roughly perpendicular, so a small angle is a strong signal."]
+    },
+    {
+      kop: ["Niemand tekent de kaart", "Nobody draws the map"],
+      tekst: ["Onze kaart hebben we zelf getekend. Een echt taalmodel leert de plekken bij het trainen. Woorden die in dezelfde soort zinnen voorkomen, zoals ik aai de kat en ik aai de hond, schuiven langzaam naar elkaar toe. Zo komen woorden met een vergelijkbare betekenis vanzelf bij elkaar te liggen.", "We drew our map ourselves. A real language model learns the places during training. Words that appear in the same kind of sentences, like I stroke the cat and I stroke the dog, slowly move towards each other. That way words with a similar meaning end up next to each other by themselves."],
+      bouwer: ["De embeddings zijn gewone gewichten. Bij elke leerstap schuiven ze een klein beetje, net als de gewichten van het fietsneuron. Het idee erachter: je kent een woord aan het gezelschap waarin het staat.", "The embeddings are ordinary weights. At every learning step they shift a little, just like the weights of the cycling neuron. The idea behind it: you know a word by the company it keeps."],
+      maker: ["Dit is de distributionele hypothese (Firth, 1957). Word2vec (2013) leerde embeddings los, door woorden uit hun buren te voorspellen. In een transformer krijgt elk token na de aandachtslagen bovendien een eigen rij per zin: bank in de bank van het park krijgt dan een andere vector dan bank in geld op de bank.", "This is the distributional hypothesis (Firth, 1957). Word2vec (2013) learned embeddings on their own, by predicting words from their neighbours. In a transformer every token also gets its own row per sentence after the attention layers: bank in river bank then gets a different vector than bank in money in the bank."]
+    },
+    {
+      kop: ["Echte kaarten hebben duizenden richtingen", "Real maps have thousands of directions"],
+      tekst: ["Met twee getallen kun je maar weinig zeggen. Een echt taalmodel geeft elk stukje honderden tot duizenden getallen. Elk getal is één richting op de kaart: een dimensie. Zo kan een woord tegelijk dicht bij dieren, bij huisdieren en bij zacht liggen. Die kaart kun je niet tekenen, maar rekenen kan de computer er wel mee. Dit is het begin van elk taalmodel.", "With two numbers you can say only a little. A real language model gives each piece hundreds to thousands of numbers. Each number is one direction on the map: a dimension. That way a word can be close to animals, to pets and to soft at the same time. You cannot draw that map, but the computer can calculate with it. This is the start of every language model."],
+      bouwer: ["Grote modellen gebruiken embeddings van 1000 tot meer dan 10.000 dimensies. Met zoveel richtingen kunnen woorden op veel manieren tegelijk op elkaar lijken. Het hoofdstuk Onder de motorkap van AI laat zien hoe je met die rijen kunt rekenen.", "Large models use embeddings of 1,000 to more than 10,000 dimensions. With that many directions words can be alike in many ways at once. The chapter Under the hood of AI shows how you can calculate with those rows."],
+      maker: ["De embeddingtabel van een groot model met 100.000 tokens en 4096 dimensies heeft ruim 400 miljoen parameters. Vaak deelt de laatste laag dezelfde tabel om van een vector terug naar een token te gaan (weight tying).", "The embedding table of a large model with 100,000 tokens and 4096 dimensions has over 400 million parameters. The last layer often shares the same table to go from a vector back to a token (weight tying)."]
+    }
+  ],
+  proef: {
+    w: "woordbuurt",
+    kop: ["Proefje: zoek de buur", "Try it: find the neighbour"],
+    tekst: ["Elk woord heeft twee getallen: hoe levend en hoe groot. Kies een woord en zie de afstand tot kat, stap voor stap uitgerekend.", "Every word has two numbers: how alive and how big. Pick a word and see the distance to cat, worked out step by step."],
+    opdracht: ["Vind het woord dat het dichtst bij kat ligt.", "Find the word closest to cat."]
+  },
+  vragen: [
+    {
+      q: ["Kat is (9, 3) en muis is (9, 1). Wat is de afstand als je de verschillen optelt?", "Cat is (9, 3) and mouse is (9, 1). What is the distance if you add up the differences?"],
+      opts: [
+        ["2", "2"],
+        ["0", "0"],
+        ["12", "12"],
+        ["18", "18"]
+      ],
+      a: 0,
+      why: ["Levend scheelt 0, groot scheelt 2. Samen 2.", "Alive differs by 0, big by 2. Together 2."]
+    },
+    {
+      q: ["Wat betekent het als twee woorden dicht bij elkaar liggen?", "What does it mean when two words lie close together?"],
+      opts: [
+        ["Ze worden op een vergelijkbare manier gebruikt", "They are used in a similar way"],
+        ["Ze hebben bijna hetzelfde nummer", "They have almost the same number"],
+        ["Ze beginnen met dezelfde letter", "They start with the same letter"],
+        ["Ze staan naast elkaar in het woordenboek", "They sit next to each other in the dictionary"]
+      ],
+      a: 0,
+      why: ["De plek komt uit hoe woorden in zinnen voorkomen, niet uit de spelling.", "The place comes from how words appear in sentences, not from the spelling."]
+    },
+    {
+      q: ["Wie bepaalt de plekken in een echt taalmodel?", "Who decides the places in a real language model?"],
+      opts: [
+        ["Het model leert ze zelf bij het trainen", "The model learns them itself during training"],
+        ["Een mens zet elk woord met de hand neer", "A person places every word by hand"],
+        ["Het woordenboek", "The dictionary"],
+        ["De plekken zijn willekeurig en blijven zo", "The places are random and stay that way"]
+      ],
+      a: 0,
+      why: ["Het zijn gewichten. Ze schuiven bij elke leerstap een beetje.", "They are weights. They shift a little at every learning step."]
+    },
+    {
+      q: ["Waarom gebruikt een echt model meer dan twee getallen per woord?", "Why does a real model use more than two numbers per word?"],
+      opts: [
+        ["Zo kan een woord op veel manieren tegelijk op andere lijken", "That way a word can be like others in many ways at once"],
+        ["Omdat twee getallen niet in het geheugen van de computer passen", "Because two numbers do not fit in the computer’s memory"],
+        ["Zodat de kaart met woorden mooier te tekenen is", "So that the map of words is nicer to draw"],
+        ["Omdat elk woord in elke taal een eigen getal nodig heeft", "Because every word needs its own number in every language"]
+      ],
+      a: 0,
+      why: ["Elk extra getal is een extra richting waarin woorden kunnen lijken of verschillen.", "Every extra number is an extra direction in which words can be alike or differ."]
+    }
+  ],
+  kern: [
+    ["Een taalmodel zet elk stukje tekst om in een rij getallen: een plek op een kaart.", "A language model turns each piece of text into a row of numbers: a place on a map."],
+    ["Stukjes die dicht bij elkaar liggen, betekenen iets wat op elkaar lijkt.", "Pieces that lie close together mean similar things."],
+    ["Niemand tekent die kaart: het model leert de plekken bij het trainen.", "Nobody draws that map: the model learns the places during training."]
+  ]
+});

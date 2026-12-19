@@ -1,0 +1,86 @@
+import { les } from '../../les';
+
+export default les({
+  slug: "ai-vak-praktijk-een-agent-in-een-lus",
+  titel: ["Een agent in een lus", "An agent in a loop"],
+  doel: ["Ontdek hoe een AI-agent stap voor stap werkt, en welke grenzen je hem geeft.", "Discover how an AI agent works step by step, and which limits you give it."],
+  leer: ["Een agent is een lus: het model kiest een hulpmiddel, de app voert het uit, de uitkomst gaat terug, en zo verder tot het klaar is. Hoe meer stappen het zelf zet, hoe belangrijker de grenzen: hoeveel stappen, wat mag zonder te vragen, en wat nooit.", "An agent is a loop: the model chooses a tool, the app carries it out, the result goes back, and so on until it is done. The more steps it takes itself, the more important the limits: how many steps, what is allowed without asking, and what never."],
+  kaarten: [
+    {
+      kop: ["Van één stap naar een lus", "From one step to a loop"],
+      tekst: ["Bij een gewoon hulpmiddel doet het model één verzoek en schrijft dan een antwoord. Een AI-agent gaat door: hij zoekt iets op, leest het, besluit wat de volgende stap is, voert die uit, en herhaalt dat tot de klus af is.", "With an ordinary tool the model makes one request and then writes an answer. An AI agent keeps going: it looks something up, reads it, decides what the next step is, carries it out, and repeats that until the job is done."],
+      bouwer: ["De lus zelf is gewone code: zolang het model nog een verzoek doet, voer je het uit en stuur je de uitkomst terug. Stopt het model met verzoeken, dan is het klaar.", "The loop itself is ordinary code: as long as the model still makes a request, you carry it out and send the result back. When the model stops making requests, it is done."],
+      maker: ["Bij elke ronde groeit het gesprek met verzoeken en uitkomsten. Na tientallen stappen raakt het contextvenster vol; agents vatten daarom oude stappen samen of schrijven aantekeningen naar een bestand dat ze later teruglezen.", "With every round the conversation grows with requests and results. After dozens of steps the context window fills up; agents therefore summarise old steps or write notes to a file that they read back later."]
+    },
+    {
+      kop: ["Grenzen aan de lus", "Limits on the loop"],
+      tekst: ["Een lus kan ook nooit stoppen, of steeds hetzelfde proberen. Daarom geef je hem grenzen: hooguit twintig stappen, hooguit vijf minuten, hooguit een paar euro aan aanroepen. Bereikt hij een grens, dan stopt hij en meldt hij wat hij al deed.", "A loop can also never stop, or keep trying the same thing. That is why you give it limits: at most twenty steps, at most five minutes, at most a few euros of calls. If it reaches a limit, it stops and reports what it already did."],
+      bouwer: ["Houd ook bij of de agent vastzit: drie keer hetzelfde verzoek met dezelfde fout betekent dat hij er niet uitkomt. Dan is het beter om een mens te vragen.", "Also keep track of whether the agent is stuck: three times the same request with the same error means it will not work it out. Then it is better to ask a person."],
+      maker: ["Leg elke stap vast in een logboek: welk verzoek, welke gegevens, welke uitkomst, hoeveel woordstukjes. Zonder zo’n spoor kun je achteraf niet nagaan waarom een agent iets deed, en niet meten waar hij tijd en geld verliest.", "Record every step in a log: which request, which data, which result, how many tokens. Without such a trail you cannot find out afterwards why an agent did something, nor measure where it loses time and money."]
+    },
+    {
+      kop: ["Wat mag zonder te vragen?", "What is allowed without asking?"],
+      tekst: ["Lezen is meestal veilig: een webpagina bekijken, een bestand openen, iets opzoeken. Alles wat gevolgen heeft buiten de agent, zoals een mail versturen, iets betalen of bestanden wissen, laat je eerst door een mens goedkeuren.", "Reading is usually safe: viewing a web page, opening a file, looking something up. Everything with consequences outside the agent, like sending an email, paying for something or erasing files, you let a person approve first."],
+      bouwer: ["Geef een agent zo min mogelijk rechten: een eigen werkmap in plaats van je hele schijf, alleen-lezen waar het kan, en een apart account zonder toegang tot je geld.", "Give an agent as few rights as possible: its own working folder instead of your whole disk, read-only where possible, and a separate account without access to your money."],
+      maker: ["Let op de gevaarlijke combinatie: een agent die tekst van buiten leest, bij geheime gegevens kan en iets naar buiten kan sturen. Met die drie samen kan een verstopte opdracht op een webpagina je gegevens laten weglekken. Haal er minstens één weg.", "Watch out for the dangerous combination: an agent that reads outside text, can get to secret data and can send something out. With those three together a hidden instruction on a web page can make your data leak away. Remove at least one of them."]
+    },
+    {
+      kop: ["Plannen en nakijken", "Planning and checking"],
+      tekst: ["Een agent werkt beter als hij eerst een plan maakt en na elke stap nakijkt of het gelukt is. Een agent die code schrijft, draait daarna zelf de tests. Gaan ze mis, dan leest hij de fout en probeert hij het opnieuw.", "An agent works better if it first makes a plan and after every step checks whether it worked. An agent that writes code then runs the tests itself. If they fail, it reads the error and tries again."],
+      bouwer: ["Hoe beter de agent zelf kan zien of iets goed is, hoe verder hij alleen kan komen. Bij code kan dat met tests; bij een opstel of een ontwerp is het lastiger.", "The better the agent can see for itself whether something is right, the further it can get alone. With code that is possible with tests; with an essay or a design it is harder."],
+      maker: ["Grote klussen worden soms verdeeld: één agent maakt het plan en geeft deeltaken aan andere agents met elk een eigen, schoon gesprek. Dat houdt elk contextvenster klein, maar kost meer aanroepen; meestal is één agent met goede hulpmiddelen al genoeg.", "Large jobs are sometimes divided: one agent makes the plan and hands subtasks to other agents with their own clean conversation. That keeps each context window small, but costs more calls; usually one agent with good tools is enough."]
+    },
+    {
+      kop: ["Waar je ze tegenkomt", "Where you meet them"],
+      tekst: ["Je komt agents tegen als programmeerhulp die zelf code schrijft en test, als assistent die een reis uitzoekt, en in bedrijven die formulieren laten verwerken. Hoe meer er op het spel staat, hoe vaker een mens tussendoor meekijkt.", "You meet agents as programming help that writes and tests code itself, as an assistant that works out a trip, and in companies that have forms processed. The more is at stake, the more often a person watches in between."],
+      bouwer: ["Een goede agent laat zien wat hij van plan is en wat hij deed, zodat je kunt ingrijpen. Een agent die alles stil op de achtergrond doet, is moeilijk te vertrouwen.", "A good agent shows what it plans to do and what it did, so you can step in. An agent that does everything silently in the background is hard to trust."],
+      maker: ["De lengte van klussen die agents zelfstandig afmaken, verdubbelde de laatste jaren ongeveer elk half jaar. Toch blijft het slagingspercentage bij lange klussen lager dan bij korte: elke stap heeft een kleine kans op een fout, en die kansen stapelen zich op.", "The length of jobs agents finish on their own roughly doubled every six months in recent years. Still the success rate on long jobs stays lower than on short ones: every step has a small chance of a mistake, and those chances pile up."]
+    }
+  ],
+  proef: {
+    w: "praktijkAgent",
+    kop: ["Mag dat zomaar?", "Is that allowed just like that?"],
+    tekst: ["Mag een agent dit zonder het eerst aan jou te vragen?", "May an agent do this without asking you first?"],
+    opdracht: ["Beoordeel ze alle vijf.", "Judge all five."]
+  },
+  vragen: [
+    {
+      q: ["Wat maakt een AI-agent anders dan één aanroep met een hulpmiddel?", "What makes an AI agent different from one call with a tool?"],
+      opts: [
+        ["Hij herhaalt kiezen en uitvoeren tot de klus af is", "It repeats choosing and carrying out until the job is done"],
+        ["Hij gebruikt een ander soort model zonder woordstukjes", "It uses a different kind of model without tokens"],
+        ["Hij draait altijd op je eigen laptop in plaats van online", "It always runs on your own laptop instead of online"],
+        ["Hij mag nooit een hulpmiddel gebruiken", "It may never use a tool"]
+      ],
+      a: 0,
+      why: ["Een agent is een lus van verzoeken en uitkomsten.", "An agent is a loop of requests and results."]
+    },
+    {
+      q: ["Waarom geef je een agent een maximum aantal stappen?", "Why do you give an agent a maximum number of steps?"],
+      opts: [
+        ["Anders kan hij eindeloos doorgaan of blijven proberen", "Otherwise it can go on forever or keep trying"],
+        ["Zodat hij sneller leert van zijn fouten", "So it learns faster from its mistakes"],
+        ["Omdat een model na twintig stappen vergeet wie het is", "Because a model forgets who it is after twenty steps"],
+        ["Zodat de gebruiker minder hoeft te lezen", "So the user has less to read"]
+      ],
+      a: 0,
+      why: ["Grenzen houden tijd, geld en vastlopen in de hand.", "Limits keep time, money and getting stuck in check."]
+    },
+    {
+      q: ["Zet de lus van een agent op volgorde, voor één ronde.", "Put the loop of an agent in order, for one round."],
+      opts: [
+        ["Het model leest het gesprek tot nu toe", "The model reads the conversation so far"],
+        ["Het model kiest een hulpmiddel", "The model chooses a tool"],
+        ["De app kijkt het verzoek na en voert het uit", "The app checks the request and carries it out"],
+        ["De uitkomst gaat terug in het gesprek", "The result goes back into the conversation"]
+      ],
+      why: ["Daarna begint de volgende ronde, tot het model klaar is.", "Then the next round starts, until the model is done."],
+      kind: "order"
+    }
+  ],
+  kern: [
+    ["Een AI-agent herhaalt kiezen en uitvoeren tot de klus af is.", "An AI agent repeats choosing and carrying out until the job is done."],
+    ["Geef de lus grenzen: stappen, tijd en geld.", "Give the loop limits: steps, time and money."],
+    ["Lezen mag; alles met gevolgen buiten de agent keurt een mens eerst goed.", "Reading is allowed; a person first approves everything with consequences outside the agent."]
+  ]
+});
