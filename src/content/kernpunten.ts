@@ -3,9 +3,6 @@
  * Ze staan op het Klaar-scherm onder Dit weet je nu (src/klaar.ts). Schrijf over de inhoud, niet over de les zelf.
  * tests/klaar.test.ts keurt een les zonder drie kernpunten af.
  */
-import { BEV_KERNPUNTEN } from './beveiliging/kernpunten';
-import { WEB_KERNPUNTEN } from './web-kernpunten';
-import { RUIMTE_KERNPUNTEN } from './ruimtevaart-kernpunten';
 import { RUIMTE_LESSEN } from '../lessen/ruimtevaart';
 import { PCB_LESSEN } from '../lessen/pc-samenstellen';
 import { NET_LESSEN } from '../lessen/netwerk';
@@ -14,14 +11,21 @@ import { APP_LESSEN } from '../lessen/apparaten';
 import { AI_LESSEN, AI_TECH_LESSEN } from '../lessen/ai';
 import { DIEP_LESSEN, GESCHIEDENIS_LESSEN, IDEEEN_LESSEN, PC_LESSEN, REKEN_LESSEN, SOFTWARE_LESSEN, TOEKOMST_LESSEN, VAK_LESSEN, VERHAAL_LESSEN } from '../lessen/computer';
 import { kernVan } from '../lessen/les';
+import { LESSEN as VERHAAL_PROGRAMMEREN } from '../lessen/maken/verhaal-programmeren';
+import { LESSEN as VERHAAL_ROBOTS } from '../lessen/maken/verhaal-robots';
+import { LESSEN as VERHAAL_SENSOREN } from '../lessen/maken/verhaal-sensoren';
+import { LESSEN as VERHAAL_PICO } from '../lessen/maken/verhaal-pico';
+import { LESSEN as VERHAAL_ESP32 } from '../lessen/maken/verhaal-esp32';
+import { LESSEN as VERHAAL_SAMENSTELLEN } from '../lessen/pc-samenstellen/verhaal';
+import { LESSEN as VERHAAL_NETWERK } from '../lessen/netwerk/verhaal';
+import { LESSEN as VERHAAL_APPARATEN } from '../lessen/apparaten/verhaal';
+import { LESSEN as VERHAAL_BEVEILIGING } from '../lessen/beveiliging/verhaal';
+import { LESSEN as VERHAAL_RUIMTEVAART } from '../lessen/ruimtevaart/verhaal';
 import { AI_PROGRAMMEREN, BINNEN, DATA, SOFTWARE, UITLEG } from '../lessen/maken';
 
 export type Point = [nl: string, en: string];
 
 export const KERNPUNTEN: Record<string, Point[]> = {
-  ...BEV_KERNPUNTEN,
-  ...WEB_KERNPUNTEN,
-  ...RUIMTE_KERNPUNTEN,
   ...kernVan(RUIMTE_LESSEN),
   ...kernVan(PCB_LESSEN),
   ...kernVan(NET_LESSEN),
@@ -44,21 +48,16 @@ export const KERNPUNTEN: Record<string, Point[]> = {
   ...kernVan(BINNEN),
   ...kernVan(SOFTWARE),
   ...kernVan(AI_PROGRAMMEREN),
-  'verhaal-apparaten-wat-een-signaal-is': [
-    ["Een signaal is iets dat verandert en zo een boodschap draagt: luchtdruk, spanning of licht.", "A signal is something that changes and so carries a message: air pressure, voltage or light."],
-    ["Een microfoon, luidspreker, camera en scherm zetten het ene signaal om in het andere.", "A microphone, loudspeaker, camera and screen convert one signal into another."],
-    ["Een apparaat is een keten van omzetten, versturen en terug omzetten.", "A device is a chain of converting, sending and converting back."],
-  ],
-  'verhaal-apparaten-golven-om-je-heen': [
-    ["Een golf vervoert een beweging, geen stof: de lucht schuift alleen een beetje heen en weer.", "A wave carries a movement, not matter: the air only shifts back and forth a little."],
-    ["Geluid heeft lucht nodig; radio en licht zijn elektromagnetische golven die door de lege ruimte gaan.", "Sound needs air; radio and light are electromagnetic waves that travel through empty space."],
-    ["De frequentie is hoe vaak een golf per seconde trilt; de golflengte is de afstand tussen twee toppen.", "The frequency is how often a wave vibrates per second; the wavelength is the distance between two peaks."],
-  ],
-  'verhaal-apparaten-van-golf-naar-getallen': [
-    ["Analoog verandert vloeiend, digitaal is een rij metingen als getallen.", "Analogue changes smoothly, digital is a row of measurements as numbers."],
-    ["Getallen kun je zonder verlies kopiëren, versturen en bewerken.", "Numbers can be copied, sent and edited without loss."],
-    ["Meet je meer dan twee keer zo vaak als de hoogste toon, dan komt de golf precies terug.", "If you measure more than twice as often as the highest tone, the wave comes back exactly."],
-  ],
+  ...kernVan(VERHAAL_PROGRAMMEREN),
+  ...kernVan(VERHAAL_ROBOTS),
+  ...kernVan(VERHAAL_SENSOREN),
+  ...kernVan(VERHAAL_PICO),
+  ...kernVan(VERHAAL_ESP32),
+  ...kernVan(VERHAAL_SAMENSTELLEN),
+  ...kernVan(VERHAAL_NETWERK),
+  ...kernVan(VERHAAL_APPARATEN),
+  ...kernVan(VERHAAL_BEVEILIGING),
+  ...kernVan(VERHAAL_RUIMTEVAART),
   'je-spullen': [
     ["Elk onderdeel heeft één taak: het prikbord verbindt, de stroomrem remt, het lampje licht op.", "Every part has one job: the board connects, the brake slows current, the light lights up."],
     ["Een blokje (chip) heeft pootjes met elk een eigen taak.", "A block (chip) has legs that each have their own job."],
@@ -369,21 +368,6 @@ export const KERNPUNTEN: Record<string, Point[]> = {
     ["Een emmertje (condensator) en een stroomrem bepalen het tempo.", "A bucket (capacitor) and a brake set the pace."],
     ["Een omkeerder met drempel klapt pas om bij een duidelijke spanning, zodat hij niet twijfelt.", "An inverter with a threshold only flips at a clear voltage, so it does not hesitate."],
   ],
-  'verhaal-programmeren-opdrachten': [
-    ["Een programma is een lijstje opdrachten die een computer één voor één uitvoert.", "A program is a list of instructions a computer carries out one by one."],
-    ["De volgorde telt: dezelfde opdrachten in een andere volgorde doen iets anders.", "The order matters: the same instructions in a different order do something else."],
-    ["Blokken en Python zijn twee manieren om dezelfde opdrachten op te schrijven.", "Blocks and Python are two ways to write down the same instructions."],
-  ],
-  'verhaal-programmeren-invoer-uitvoer': [
-    ["Een programma krijgt invoer, verwerkt die en geeft uitvoer.", "A program gets input, processes it and gives output."],
-    ["Invoer is bijvoorbeeld een knop, schudden of licht; uitvoer is een lampje of een geluid.", "Input is for example a button, shaking or light; output is a light or a sound."],
-    ["Verwerken doe je met als-dan, herhalen en onthouden.", "Processing is done with if-then, repeating and remembering."],
-  ],
-  'verhaal-programmeren-van-ponskaart-tot-blokken': [
-    ["Een processor begrijpt alleen opdrachtgetallen.", "A processor only understands instruction numbers."],
-    ["Programmeertalen en blokken bestaan zodat mensen makkelijker kunnen schrijven.", "Programming languages and blocks exist so people can write more easily."],
-    ["Een vertaalprogramma maakt er weer opdrachtgetallen van.", "A translating program turns them back into instruction numbers."],
-  ],
   'hallo-bordje': [
     ["Een programma is een rijtje opdrachten.", "A program is a list of instructions."],
     ["Bij start voert het bordje die opdrachten één keer uit.", "On start the board carries out those instructions once."],
@@ -434,21 +418,6 @@ export const KERNPUNTEN: Record<string, Point[]> = {
     ["Met Als vergelijk je het getal en toon je het juiste plaatje.", "With If you compare the number and show the right picture."],
     ["Omdat de computer niet voorspelbaar kiest, is het spel eerlijk.", "Because the computer does not choose predictably, the game is fair."],
   ],
-  'verhaal-robots-wat-is-een-robot': [
-    ["Een robot is een computer met sensoren en motoren.", "A robot is a computer with sensors and motors."],
-    ["Hij meet, beslist en beweegt zelf; een bestuurbaar speelgoedautootje is dus geen robot.", "It measures, decides and moves by itself; so a remote-controlled toy car is not a robot."],
-    ["Dat rondje doet hij steeds opnieuw, vaak honderd keer per seconde.", "It repeats that loop over and over, often a hundred times a second."],
-  ],
-  'verhaal-robots-twee-wielen': [
-    ["Een robotauto heeft twee wielen met elk een eigen motor.", "A robot car has two wheels, each with its own motor."],
-    ["Gelijk draaien is rechtdoor, verschillend is een bocht, tegengesteld is draaien op de plek.", "Turning equally is straight ahead, differently is a curve, opposite is turning on the spot."],
-    ["Twee motoren zijn nooit precies gelijk, dus hij rijdt altijd een beetje scheef.", "Two motors are never exactly equal, so it always drives a little crooked."],
-  ],
-  'verhaal-robots-waar-ben-ik': [
-    ["Een robot kan zijn plek uitrekenen door wielomwentelingen te tellen.", "A robot can work out where it is by counting wheel turns."],
-    ["Kleine fouten tellen op en worden na een lange rit groot.", "Small errors add up and grow large after a long drive."],
-    ["Herkenningspunten en buiten satellieten zetten de telling weer goed.", "Landmarks and, outdoors, satellites put the count right again."],
-  ],
   'rij-naar-de-vlag': [
     ["Afstand is snelheid keer tijd.", "Distance is speed times time."],
     ["Hoe sneller of hoe langer de motoren draaien, hoe verder de auto rijdt.", "The faster or longer the motors turn, the further the car drives."],
@@ -488,21 +457,6 @@ export const KERNPUNTEN: Record<string, Point[]> = {
     ["Een robot doet vaak meerdere dingen tegelijk: lijn volgen, afstand meten, iets laten zien.", "A robot often does several things at once: follow a line, measure distance, show something."],
     ["De belangrijkste regel, niet botsen, komt eerst.", "The most important rule, do not crash, comes first."],
     ["De volgorde van je regels bepaalt wat er gebeurt als ze tegen elkaar in gaan.", "The order of your rules decides what happens when they conflict."],
-  ],
-  'verhaal-sensoren-meten': [
-    ["Een sensor maakt van iets in de wereld een spanning; het bordje maakt daar een getal van.", "A sensor turns something in the world into a voltage; the board turns that into a number."],
-    ["Een actuator doet het omgekeerde: van een opdracht maakt hij beweging, lucht of geluid.", "An actuator does the opposite: it turns an instruction into movement, air or sound."],
-    ["Een slim apparaat heeft allebei: het meet en het doet.", "A smart device has both: it measures and it acts."],
-  ],
-  'verhaal-sensoren-regelen': [
-    ["Een slim apparaat vergelijkt elke meting met een grens.", "A smart device compares each measurement with a limit."],
-    ["Omdat het daarna weer meet, ziet het of het helpt: dat heet terugkoppeling.", "Because it then measures again, it sees whether it helps: that is called feedback."],
-    ["Twee grenzen voorkomen dat iets steeds aan en uit klikt.", "Two limits stop something from clicking on and off all the time."],
-  ],
-  'verhaal-sensoren-van-meting-tot-getal': [
-    ["Een sensor verandert warmte, licht of vocht in een spanning.", "A sensor turns heat, light or moisture into a voltage."],
-    ["Een omzetter verdeelt die spanning in stapjes en maakt er een getal van.", "A converter divides that voltage into steps and makes a number of it."],
-    ["Middelen haalt de ruis weg, en ijken maakt van het getal graden of procenten.", "Averaging removes the noise, and calibrating turns the number into degrees or percent."],
   ],
   'vochtmeter': [
     ["Een sensor op een aansluiting geeft een getal.", "A sensor on a pin gives a number."],
@@ -549,21 +503,6 @@ export const KERNPUNTEN: Record<string, Point[]> = {
     ["Bij de laatste knop vergelijk je dat met de geheime code.", "At the last button you compare that with the secret code."],
     ["Klopt het niet, dan begin je weer bij nul.", "If it does not match, you start again from zero."],
   ],
-  'verhaal-pico-computer-op-een-chip': [
-    ["Een Pico is een computertje op één chip: processor, geheugen en aansluitingen samen.", "A Pico is a little computer on one chip: processor, memory and connections together."],
-    ["Een pin als uitgang zet 3,3 volt of 0 volt neer.", "A pin as output puts out 3.3 volts or 0 volts."],
-    ["Een pin als ingang leest of er spanning op staat.", "A pin as input reads whether there is voltage on it."],
-  ],
-  'verhaal-pico-python': [
-    ["MicroPython is Python voor kleine bordjes.", "MicroPython is Python for small boards."],
-    ["Je schrijft regels tekst, en de Pico voert ze van boven naar beneden uit.", "You write lines of text, and the Pico runs them from top to bottom."],
-    ["In de shell zie je wat er gebeurt en kun je zelf een opdracht typen.", "In the shell you see what happens and can type an instruction yourself."],
-  ],
-  'verhaal-pico-half-aan': [
-    ["Een pin staat aan of uit, er zit niets tussen.", "A pin is on or off; there is nothing in between."],
-    ["Zet je hem heel snel aan en uit, dan telt alleen het gemiddelde: dat heet PWM.", "If you switch it on and off very fast, only the average counts: that is called PWM."],
-    ["Het deel van de tijd dat hij aan is bepaalt hoe fel een lampje is, of welke toon je hoort.", "The share of time it is on decides how bright a light is, or which tone you hear."],
-  ],
   'hallo-pico': [
     ["Een programma is een rijtje opdrachten.", "A program is a list of instructions."],
     ["Steeds herhaalt het rijtje, zo lang de Pico stroom heeft.", "Forever repeats the list for as long as the Pico has power."],
@@ -598,21 +537,6 @@ export const KERNPUNTEN: Record<string, Point[]> = {
     ["Een programma kan meten en beslissen.", "A program can measure and decide."],
     ["Het getal waar het omslaat kies je zelf.", "You choose the number where it switches yourself."],
     ["Zet je die grens in een variabele, dan pas je hem makkelijk aan.", "If you put that limit in a variable, you can easily change it."],
-  ],
-  'verhaal-esp32-wifi': [
-    ["Wifi is radio: apparaten praten via de router.", "Wi-Fi is radio: devices talk via the router."],
-    ["De router geeft elk apparaat een adres, zoals 192.168.1.42.", "The router gives each device an address, such as 192.168.1.42."],
-    ["Een ESP32 kan zelf een webpagina maken en die naar je telefoon sturen: een webserver.", "An ESP32 can make a web page itself and send it to your phone: a web server."],
-  ],
-  'verhaal-esp32-zonder-cloud': [
-    ["De cloud is gewoon computers van een bedrijf, ergens anders.", "The cloud is simply a company’s computers, somewhere else."],
-    ["Gaat alles via zo’n bedrijf, dan weet het veel over je huis, en zonder internet werkt het niet.", "If everything goes through such a company, it knows a lot about your home, and without internet it does not work."],
-    ["Een apparaat dat alleen in je eigen wifi werkt, houdt je gegevens thuis.", "A device that only works on your own Wi-Fi keeps your data at home."],
-  ],
-  'verhaal-esp32-zuinig-met-stroom': [
-    ["Wifi zenden kost honderden keren meer stroom dan slapen.", "Sending over Wi-Fi uses hundreds of times more current than sleeping."],
-    ["In diepe slaap staat bijna alles uit; een klokje wekt het bordje op tijd.", "In deep sleep almost everything is off; a little clock wakes the board on time."],
-    ["Even wakker, meten, zenden en weer slapen laat een batterij maanden meegaan.", "Briefly waking, measuring, sending and sleeping again makes a battery last for months."],
   ],
   'schakelaar-esp32': [
     ["Een variabele onthoudt of het lampje aan of uit is.", "A variable remembers whether the light is on or off."],
@@ -661,36 +585,6 @@ export const KERNPUNTEN: Record<string, Point[]> = {
   ],
   /* Deep dive deel 6: Leren beter laten gaan (18 dec 2026). */
   /* Deep dive deel 7: Een taalmodel van binnen (18 dec 2026). */
-  'verhaal-samenstellen-wat-zit-erin': [
-    ["De processor rekent en het werkgeheugen onthoudt even.", "The processor calculates and working memory remembers for a while."],
-    ["De SSD bewaart alles, ook zonder stroom.", "The SSD stores everything, even without power."],
-    ["Het moederbord verbindt alles en de voeding geeft stroom.", "The motherboard connects everything and the power supply gives power."],
-  ],
-  'verhaal-samenstellen-passen': [
-    ["Een processor past alleen in het voetje (socket) waarvoor hij gemaakt is.", "A processor only fits the socket it was made for."],
-    ["Werkgeheugen moet de goede soort zijn, zoals DDR4 of DDR5.", "Working memory must be the right kind, such as DDR4 or DDR5."],
-    ["De voeding moet wat meer kunnen geven dan nodig, en de kast moet groot genoeg zijn.", "The power supply must deliver a bit more than needed, and the case must be big enough."],
-  ],
-  'verhaal-samenstellen-opstarten': [
-    ["De aanknop geeft het moederbord een seintje, en dat start de voeding.", "The power button signals the motherboard, which starts the power supply."],
-    ["De UEFI test processor, geheugen en beeld en zoekt een schijf om van te starten.", "The UEFI tests processor, memory and display and looks for a disk to start from."],
-    ["Daarna laadt het besturingssysteem; waar het stopt, zegt welk onderdeel niet werkt.", "Then the operating system loads; where it stops tells you which part is not working."],
-  ],
-  'verhaal-netwerk-reis-van-een-bericht': [
-    ["Een bericht wordt een rij bits.", "A message becomes a row of bits."],
-    ["De bits gaan in kleine pakketjes met een adres.", "The bits go into small packets with an address."],
-    ["Routers sturen elk pakketje een stukje verder tot het aankomt.", "Routers send each packet a bit further until it arrives."],
-  ],
-  'verhaal-netwerk-wie-kijkt-mee': [
-    ["Onderweg gaat je bericht langs veel computers.", "On the way your message passes many computers."],
-    ["Versleuteling maakt het onleesbaar voor iedereen zonder de sleutel.", "Encryption makes it unreadable for anyone without the key."],
-    ["De zwakste plek is vaak een mens die een wachtwoord of code weggeeft.", "The weakest point is often a person who gives away a password or code."],
-  ],
-  'verhaal-netwerk-koper-glas-radio': [
-    ["Een bit reist als spanning in koper, als licht in glasvezel of als radiogolf door de lucht.", "A bit travels as voltage in copper, as light in optical fibre or as a radio wave through the air."],
-    ["Elke manier heeft zijn eigen afstand, snelheid en storingen.", "Each way has its own distance, speed and interference."],
-    ["Niets gaat sneller dan het licht, dus een verre verbinding heeft altijd wat vertraging.", "Nothing is faster than light, so a long-distance link always has some delay."],
-  ],
   'het-berichtje-over-de-draad': [
     ["Vier geheugenvakjes in een ketting heten een schuifregister.", "Four memory cells in a chain are called a shift register."],
     ["Bij elke tik neemt elk vakje de bit van zijn buurman over.", "At each tick each cell takes the bit from its neighbour."],
