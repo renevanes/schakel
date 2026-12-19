@@ -1,0 +1,105 @@
+import { les } from '../../les';
+
+export default les({
+  slug: "diep-een-relais-van-een-spijker",
+  titel: ["Een relais van een spijker", "A relay made of a nail"],
+  doel: ["Wikkel draad om een spijker en maak een magneet die je met stroom aan en uit zet. Hij trekt een paperclip aan: een schakelaar die je met stroom bedient.", "Wind wire around a nail and make a magnet you switch on and off with current. It pulls a paperclip: a switch you work with current."],
+  leer: ["Een relais is een schakelaar die door een elektromagneet wordt omgezet. Zo werkten de eerste computers.", "A relay is a switch that is flipped by an electromagnet. That is how the first computers worked."],
+  kaarten: [
+    {
+      kop: ["Stroom maakt een magneet", "Current makes a magnet"],
+      tekst: ["Loopt er stroom door een draad, dan wordt die draad een zwakke magneet. Wikkel je de draad vaak om een ijzeren spijker, dan worden al die windingen samen een sterke magneet.", "When current flows through a wire, the wire becomes a weak magnet. Wind the wire many times around an iron nail and all those turns together become a strong magnet."],
+      bouwer: ["Stroom door een draad maakt een magnetisch veld. Wikkel je de draad in veel windingen om een ijzeren kern (de spijker), dan wordt het een elektromagneet: een spoel met een sterke magneet.", "Current through a wire makes a magnetic field. Wind the wire in many turns around an iron core (the nail) and it becomes an electromagnet: a coil with a strong magnet."],
+      maker: ["Een spoel met N windingen en stroom I geeft een veld dat evenredig is met N × I. De ijzeren kern maakt het veld honderden keren sterker. Een relais gebruikt precies zo'n spoel.", "A coil with N turns and current I gives a field proportional to N × I. The iron core makes the field hundreds of times stronger. A relay uses exactly such a coil."]
+    },
+    {
+      kop: ["Meer windingen, minder stroom", "More turns, less current"],
+      tekst: ["De kracht hangt af van windingen keer stroom. Met weinig windingen heb je veel stroom nodig, en dan wordt de draad heet. Met veel windingen is minder stroom genoeg.", "The strength depends on turns times current. With few turns you need a lot of current, and then the wire gets hot. With many turns, less current is enough."],
+      bouwer: ["De kracht van de magneet hangt af van windingen keer stroom. Met 100 windingen en 0,5 ampère (A) krijg je hetzelfde als met 500 windingen en 0,1 A. Minder stroom betekent minder warmte in de draad.", "The strength of the magnet depends on turns times current. With 100 turns and 0.5 amps (A) you get the same as with 500 turns and 0.1 A. Less current means less heat in the wire."],
+      maker: ["Veldsterkte ∝ N × I (ampèrewindingen). Een langere draad heeft wel meer weerstand, en het vermogen in de draad is I × I × R. Daarom gebruikt een relaisspoel veel windingen dun draad bij een kleine stroom.", "Field strength ∝ N × I (ampere-turns). A longer wire does have more resistance, and the power in the wire is I × I × R. That is why a relay coil uses many turns of thin wire at a small current."]
+    },
+    {
+      kop: ["Een schakelaar met een magneet", "A switch with a magnet"],
+      tekst: ["Zet de magneet onder een paperclip die tussen twee punaises kan bewegen. Stroom aan: de magneet trekt de clip naar beneden en het rondje van een lampje gaat dicht. Dat heet een relais.", "Put the magnet under a paperclip that can move between two pins. Current on: the magnet pulls the clip down and a light’s loop closes. That is called a relay."],
+      bouwer: ["Een relais is een schakelaar die door een elektromagneet wordt bediend. Stroom door de spoel trekt een contact aan, en dat sluit een tweede kring. Zo bestuurt een kleine stroom een andere kring.", "A relay is a switch operated by an electromagnet. Current through the coil pulls a contact, and that closes a second circuit. That way a small current controls another circuit."],
+      maker: ["Een relais scheidt de stuurkring (spoel) en de lastkring (contacten) helemaal van elkaar. Het schakelt in circa 5 tot 10 ms. Over de spoel hoort een diode, want bij uitschakelen geeft de spoel een spanningspiek.", "A relay completely separates the control circuit (coil) from the load circuit (contacts). It switches in about 5 to 10 ms. A diode belongs across the coil, because the coil gives a voltage spike when switched off."]
+    },
+    {
+      kop: ["Reken het na: meer windingen", "Work it out: more turns"],
+      tekst: ["Met 50 windingen en 0,4 ampère heb je 50 × 0,4 = 20 ampèrewindingen. Wil je hetzelfde met maar 0,2 ampère, dan heb je 100 windingen nodig. Zo spaar je je batterij, en wordt de draad niet heet.", "With 50 turns and 0.4 amps you have 50 × 0.4 = 20 ampere-turns. If you want the same with only 0.2 amps, you need 100 turns. That saves your battery, and the wire does not get hot."],
+      bouwer: ["De kracht van de magneet hangt af van windingen keer stroom. De stroom zelf hangt af van de spanning en de stroomrem (weerstand) van de draad: meer windingen is meer draad, en dus ook meer rem.", "The strength of the magnet depends on turns times current. The current itself depends on the voltage and the brake (resistance) of the wire: more turns is more wire, and so also more braking."],
+      maker: ["Twee keer zoveel windingen geeft bij dezelfde spanning twee keer zoveel weerstand, dus de halve stroom: de ampèrewindingen blijven gelijk, maar de warmte in de draad halveert. Daarom hebben spoelen van relais veel windingen van dun draad.", "Twice as many turns gives twice the resistance at the same voltage, so half the current: the ampere-turns stay the same, but the heat in the wire halves. That is why relay coils have many turns of thin wire."]
+    },
+    {
+      kop: ["Waar relais nu nog zitten", "Where relays still are today"],
+      tekst: ["Relais zijn niet verdwenen. In een auto schakelt een klein stroompje van een knopje via een relais de grote stroom voor de koplampen of de startmotor. In een wasmachine en in de verwarming zitten ze ook. Je hoort ze soms klikken.", "Relays have not disappeared. In a car a small current from a button switches the big current for the headlights or the starter motor through a relay. They are in washing machines and heating systems too. You sometimes hear them click."],
+      bouwer: ["Een relais scheidt twee stroomkringen: een kleine stroom die stuurt, en een grote stroom die geschakeld wordt. Daardoor kan een zwakke chip toch veilig een zwaar apparaat aanzetten.", "A relay separates two circuits: a small current that controls, and a big current that is switched. That way a weak chip can still safely switch on a heavy device."],
+      maker: ["Relaiscontacten slijten door vonkjes bij het schakelen; een gewoon relais haalt ongeveer honderdduizend keer schakelen met volle stroom. Wie vaak of geruisloos wil schakelen, gebruikt een relais zonder bewegende delen, met een stroomdeurtje erin.", "Relay contacts wear out from small sparks when switching; an ordinary relay manages about a hundred thousand switchings at full current. If you want to switch often or silently, you use a relay without moving parts, with a valve inside."]
+    }
+  ],
+  proef: {
+    w: "relay",
+    kop: ["Proefje: wikkel je spoel", "Try it: wind your coil"],
+    tekst: ["Kies het aantal windingen en batterijen. Kijk hoeveel stroom er loopt, hoe sterk de magneet is en of de draad te warm wordt.", "Choose the number of turns and batteries. See how much current flows, how strong the magnet is and whether the wire gets too hot."],
+    opdracht: ["Trek de paperclip aan zonder dat de draad te warm wordt.", "Pull the paperclip without the wire getting too hot."]
+  },
+  vragen: [
+    {
+      q: ["Wat gebeurt er met de magneet als je de stroom uitzet?", "What happens to the magnet when you switch the current off?"],
+      opts: [
+        ["Hij is weg en laat de paperclip los", "It is gone and lets go of the paperclip"],
+        ["Hij wordt sterker", "It gets stronger"],
+        ["Hij blijft voor altijd", "It stays forever"],
+        ["Hij trekt de paperclip juist helemaal tegen de spijker aan", "It pulls the paperclip even tighter against the nail"]
+      ],
+      a: 0,
+      why: ["Een elektromagneet werkt alleen zolang er stroom loopt. Daarom kun je hem als schakelaar gebruiken.", "An electromagnet only works while current flows. That is why you can use it as a switch."]
+    },
+    {
+      q: ["Je spoel wordt heet. Wat helpt?", "Your coil gets hot. What helps?"],
+      opts: [
+        ["Meer windingen nemen", "Use more turns"],
+        ["Meer batterijen nemen", "Use more batteries"],
+        ["De knop langer indrukken", "Press the button longer"],
+        ["Minder windingen nemen", "Use fewer turns"]
+      ],
+      a: 0,
+      why: ["Meer windingen is meer draad: meer ohm en dus minder stroom, terwijl de magneet even sterk blijft.", "More turns is more wire: more ohms and so less current, while the magnet stays just as strong."]
+    },
+    {
+      q: ["Wat is het verschil tussen een relais en een stroomdeurtje?", "What is the difference between a relay and a valve?"],
+      opts: [
+        ["Een relais beweegt echt; een stroomdeurtje heeft geen bewegende delen", "A relay really moves; a valve has no moving parts"],
+        ["Een relais kan geen lampje aanzetten", "A relay cannot switch on a light"],
+        ["Er is geen verschil", "There is no difference"],
+        ["Een relais heeft geen stuurstroom nodig en een stroomdeurtje wel", "A relay needs no control current, but a tiny electronic switch does"]
+      ],
+      a: 0,
+      why: ["Allebei zijn schakelaars die je met stroom bedient. Een relais klikt, en dat is langzaam. Een stroomdeurtje is miljoenen keren sneller.", "Both are switches you work with current. A relay clicks, and that is slow. A valve is millions of times faster."]
+    }
+  ],
+  kern: [
+    ["Stroom door een draad maakt een magneet; om een spijker gewikkeld wordt die sterk.", "Current through a wire makes a magnet; wound around a nail it becomes strong."],
+    ["De kracht hangt af van het aantal windingen keer de stroom.", "The strength depends on the number of turns times the current."],
+    ["Een relais is een schakelaar die door zo’n elektromagneet wordt omgezet.", "A relay is a switch that such an electromagnet turns over."]
+  ],
+  gebouwd: {
+    slug: "de-onzichtbare-vinger",
+    wat: ["De onzichtbare vinger was een stroomdeurtje: een schakelaar die je met een stroompje bedient. Een relais doet hetzelfde, met een magneet.", "The invisible finger was a valve: a switch you work with a small current. A relay does the same, with a magnet."]
+  },
+  maak: {
+    nodig: [
+      ["Een ijzeren spijker van 6 tot 8 cm", "An iron nail of 6 to 8 cm"],
+      ["Ongeveer 6 meter gelakt koperdraad van 0,2 tot 0,3 mm", "About 6 metres of enamelled copper wire of 0.2 to 0.3 mm"],
+      ["Een batterijhouder met 3 AA-batterijen, een drukknop en een paperclip", "A battery holder with 3 AA batteries, a push button and a paperclip"],
+      ["Schuurpapiertje", "A bit of sandpaper"]
+    ],
+    stappen: [
+      ["Laat 15 cm draad vrij en wikkel de rest strak om de spijker, laag over laag, steeds dezelfde kant op. Laat weer 15 cm vrij.", "Leave 15 cm of wire free and wind the rest tightly around the nail, layer over layer, always in the same direction. Leave 15 cm free again."],
+      ["Schuur van beide uiteinden 1 cm de lak af, tot het koper glanst.", "Sand 1 cm of the lacquer off both ends, until the copper shines."],
+      ["Maak een rondje: batterijen, drukknop en spoel. Druk even op de knop en houd de spijker bij een paperclip.", "Make a loop: batteries, push button and coil. Press the button briefly and hold the nail near a paperclip."],
+      ["Zet de spijker onder je paperclipschakelaar uit Een schakelaar van een paperclip. Druk op de knop: de clip klapt naar de punaise en het lampje gaat aan.", "Put the nail under your paperclip switch from A switch made of a paperclip. Press the button: the clip snaps to the pin and the light comes on."]
+    ],
+    veilig: ["Gebruik batterijen, niet de USB van een laptop of telefoon. De spoel trekt veel stroom: druk alleen kort en laat los als de draad warm wordt. Laat nooit een batterij aangesloten zonder knop.", "Use batteries, not the USB of a laptop or phone. The coil draws a lot of current: press only briefly and let go if the wire gets warm. Never leave a battery connected without a button."]
+  }
+});

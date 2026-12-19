@@ -1,0 +1,86 @@
+import { les } from '../../les';
+
+export default les({
+  slug: "diep-een-poort-van-relais",
+  titel: ["Een poort van relais", "A gate made of relays"],
+  doel: ["Ontdek hoe je met relais EN (AND), OF (OR) en NIET (NOT) maakt, zoals in de eerste computers.", "Discover how to make AND, OR and NOT with relays, like in the first computers."],
+  leer: ["Relais achter elkaar, naast elkaar of met een rustcontact geven dezelfde poorten als stroomdeurtjes.", "Relays in a row, side by side or with a resting contact give the same gates as valves."],
+  kaarten: [
+    {
+      kop: ["Een relais is een poort met één ingang", "A relay is a gate with one input"],
+      tekst: ["De spoel is de ingang. Het contact is de uitgang. Stroom op de spoel zet het contact dicht. Net als bij een stroomdeurtje. Alleen beweegt er in een relais echt iets: je hoort het klikken.", "The coil is the input. The contact is the output. Current on the coil closes the contact. Just like with a valve. Only in a relay something really moves: you hear it click."],
+      bouwer: ["Bij een relais is de spoel de ingang en het contact de uitgang. Stroom op de spoel (1) sluit het contact: de uitgang wordt 1. Het werkt dus als een transistor als schakelaar.", "With a relay the coil is the input and the contact is the output. Current on the coil (1) closes the contact: the output becomes 1. So it works like a transistor used as a switch."],
+      maker: ["Met het maakcontact (NO, normally open) is het relais een buffer: uitgang = ingang. Twee relaiscontacten in serie geven EN (AND), parallel OF (OR). Elke poort is zo met relais te bouwen.", "With the make contact (NO, normally open) the relay is a buffer: output = input. Two relay contacts in series give AND, in parallel OR. Every gate can be built with relays this way."]
+    },
+    {
+      kop: ["Het rustcontact: NIET (NOT)", "The resting contact: NOT"],
+      tekst: ["Veel relais hebben ook een contact dat dicht is als er géén stroom op de spoel staat. Gebruik je dat contact, dan heb je een NIET-poort (NOT): stroom op de ingang zet het lampje uit.", "Many relays also have a contact that is closed when there is no current on the coil. Use that contact and you have a NOT gate: current on the input switches the light off."],
+      bouwer: ["Veel relais hebben ook een rustcontact: dicht als er geen stroom op de spoel staat. Gebruik je dat, dan wordt stroom op de ingang een uit-uitgang. Dat is de NIET-poort (NOT).", "Many relays also have a resting contact: closed when there is no current on the coil. If you use that, current on the input becomes an off output. That is the NOT gate."],
+      maker: ["Het rustcontact (NC, normally closed) geeft uitgang = NIET ingang. Een omschakelcontact heeft beide: NO en NC. Met NIET en EN maak je NEN (NAND), en daarmee elke andere poort.", "The resting contact (NC, normally closed) gives output = NOT input. A changeover contact has both: NO and NC. With NOT and AND you make NAND, and with that every other gate."]
+    },
+    {
+      kop: ["Computers van relais", "Computers made of relays"],
+      tekst: ["In 1941 bouwde Konrad Zuse in Berlijn de Z3, een rekenmachine van ongeveer 2.600 relais. Hij klikte en ratelde, en deed ongeveer één optelling per seconde. Jouw stroomdeurtjes kunnen hetzelfde, alleen stil en veel sneller.", "In 1941 Konrad Zuse built the Z3 in Berlin, a calculating machine of about 2,600 relays. It clicked and rattled, and did about one addition per second. Your valves can do the same, only silently and much faster."],
+      bouwer: ["In 1941 bouwde Konrad Zuse de Z3 met ongeveer 2.600 relais. Hij rekende binair, met getallen van 22 bits, en deed ongeveer één optelling per seconde. Transistors schakelen miljoenen keren sneller en zonder te slijten.", "In 1941 Konrad Zuse built the Z3 with about 2,600 relays. It calculated in binary, with numbers of 22 bits, and did about one addition per second. Transistors switch millions of times faster and without wearing out."],
+      maker: ["De Z3 gebruikte binaire getallen met een drijvende komma en werd met ponsband geprogrammeerd. Een relais schakelt in circa 10 ms en slijt na miljoenen keren; een transistor schakelt in minder dan een miljardste seconde.", "The Z3 used binary floating-point numbers and was programmed with punched tape. A relay switches in about 10 ms and wears out after millions of operations; a transistor switches in under a billionth of a second."]
+    },
+    {
+      kop: ["Een voorbeeld: NIET met een relais", "An example: NOT with a relay"],
+      tekst: ["Zet je lampje op het rustcontact. Zonder stroom op de spoel valt het metalen plaatje terug en is het rustcontact dicht: het lampje brandt. Druk je op de knop voor de spoel, dan trekt de magneet het plaatje weg en gaat het lampje uit. Knop aan, lampje uit: dat is NIET (NOT).", "Put your light on the rest contact. With no current on the coil, the metal plate falls back and the rest contact is closed: the light shines. Press the button for the coil and the magnet pulls the plate away and the light goes off. Button on, light off: that is NOT."],
+      bouwer: ["Een relais met een gewoon contact en een rustcontact heet een wisselrelais. Het gewone contact geeft wat erin gaat (ingang is uitgang), het rustcontact geeft NIET (NOT).", "A relay with a normal contact and a rest contact is called a changeover relay. The normal contact gives what goes in (input is output), the rest contact gives NOT."],
+      maker: ["In schema’s heten de contacten normaal open en normaal gesloten, met een gezamenlijk punt in het midden. Met het rustcontact van het ene relais achter het gewone contact van een tweede bouw je bijvoorbeeld A EN NIET B.", "In diagrams the contacts are called normally open and normally closed, with a common point in the middle. With the rest contact of one relay after the normal contact of a second you build, for example, A AND NOT B."]
+    },
+    {
+      kop: ["Waarom relais langzaam zijn", "Why relays are slow"],
+      tekst: ["Een relais moet echt bewegen: de magneet trekt het plaatje aan, en dat duurt een paar duizendste seconde. Daarna stuitert het contact nog even. Daarom kon een computer van relais maar een paar stappen per seconde doen, terwijl een stroomdeurtje miljarden keren per seconde schakelt.", "A relay really has to move: the magnet pulls the plate in, and that takes a few thousandths of a second. After that the contact bounces for a moment. That is why a relay computer could only do a few steps a second, while a valve switches billions of times a second."],
+      bouwer: ["Het stuiteren heet denderen: het contact gaat een paar keer open en dicht voordat het stil ligt. Een relaiscomputer moet daarop wachten voordat hij verder rekent.", "The bouncing is called contact bounce: the contact opens and closes a few times before it settles. A relay computer has to wait for that before it calculates any further."],
+      maker: ["Een klein relais schakelt in 5 tot 10 milliseconden, een stroomdeurtje op een chip in een paar biljoenste seconde. Dat verschil van ongeveer een miljard keer verklaart waarom de Z3 ongeveer één optelling per seconde deed.", "A small relay switches in 5 to 10 milliseconds, a valve on a chip in a few trillionths of a second. That difference of about a billion times explains why the Z3 did about one addition per second."]
+    }
+  ],
+  proef: {
+    w: "relaygate",
+    kop: ["Proefje: bedraad de relais", "Try it: wire the relays"],
+    tekst: ["Twee relais, A en B. Kies hoe hun contacten zitten en kijk naar de waarheidstabel.", "Two relays, A and B. Choose how their contacts are connected and look at the truth table."],
+    opdracht: ["Vind alle drie: EN (AND), OF (OR) en NIET (NOT).", "Find all three: AND, OR and NOT."]
+  },
+  vragen: [
+    {
+      q: ["Twee relaiscontacten achter elkaar. Welke poort is dat?", "Two relay contacts in a row. Which gate is that?"],
+      opts: [
+        ["EN (AND)", "AND"],
+        ["OF (OR)", "OR"],
+        ["NIET (NOT)", "NOT"],
+        ["NEN (NAND)", "NAND"]
+      ],
+      a: 0,
+      why: ["De stroom moet door allebei: beide spoelen moeten stroom krijgen.", "The current must go through both: both coils must get current."]
+    },
+    {
+      q: ["Welk contact gebruik je voor NIET (NOT)?", "Which contact do you use for NOT?"],
+      opts: [
+        ["Het rustcontact, dat dicht is zonder stroom", "The resting contact, closed without current"],
+        ["Het contact dat dicht gaat met stroom", "The contact that closes with current"],
+        ["Geen contact", "No contact"],
+        ["Het beweegbare contact losmaken van zijn aansluiting", "Disconnect the moving contact from its terminal"]
+      ],
+      a: 0,
+      why: ["Zonder stroom op de spoel is het rustcontact dicht: lampje aan. Met stroom gaat het open: lampje uit.", "Without current on the coil the resting contact is closed: light on. With current it opens: light off."]
+    },
+    {
+      q: ["Waarom zijn computers niet van relais gebleven?", "Why did computers not stay made of relays?"],
+      opts: [
+        ["Relais zijn traag, groot en slijten", "Relays are slow, big and wear out"],
+        ["Relais kunnen niet rekenen", "Relays cannot calculate"],
+        ["Relais werken alleen met batterijen", "Relays only work with batteries"],
+        ["Met relais kun je geen schakelaars koppelen", "Relays cannot be combined as switches"]
+      ],
+      a: 0,
+      why: ["Een relais moet echt bewegen. Een stroomdeurtje niet, en daardoor is het kleiner, sneller en gaat het veel langer mee.", "A relay really has to move. A valve does not, so it is smaller, faster and lasts much longer."]
+    }
+  ],
+  kern: [
+    ["Een relais is een poort met één ingang: de spoel is de ingang, het contact de uitgang.", "A relay is a gate with one input: the coil is the input, the contact the output."],
+    ["Met het rustcontact maak je een NIET-poort (NOT).", "With the resting contact you make a NOT gate."],
+    ["De eerste computers, zoals de Z3 uit 1941, waren van relais gemaakt.", "The first computers, such as the Z3 from 1941, were made of relays."]
+  ]
+});

@@ -1,0 +1,90 @@
+import { les } from '../../les';
+
+export default les({
+  slug: "diep-zo-maak-je-een-transistor",
+  titel: ["Zo maak je een stroomdeurtje", "How a valve is made"],
+  doel: ["Zie hoe van zand een stroomdeurtje (transistor) wordt, en waarom je dat niet thuis kunt maken.", "See how sand becomes a valve (transistor), and why you cannot make one at home."],
+  leer: ["Een transistor is drie laagjes silicium met een klein beetje van een andere stof: N, P en N.", "A transistor is three thin layers of silicon with a tiny bit of another substance: N, P and N."],
+  kaarten: [
+    {
+      kop: ["Van zand naar silicium", "From sand to silicon"],
+      tekst: ["Zand is vooral siliciumoxide. In een oven van meer dan 1.400 graden wordt er zuiver silicium van gemaakt: zo zuiver dat op een miljard deeltjes maar één ander deeltje zit.", "Sand is mostly silicon oxide. In a furnace of more than 1,400 degrees it is turned into pure silicon: so pure that among a billion particles there is only one other particle."],
+      bouwer: ["Zand is vooral siliciumoxide. In een oven van meer dan 1.400 °C maakt een fabriek er zuiver silicium van, en daaruit trekt hij één groot kristal. Het moet zo zuiver zijn dat er op een miljard deeltjes maar één ander deeltje zit.", "Sand is mostly silicon oxide. In a furnace above 1,400 °C a factory turns it into pure silicon, and from that it pulls one big crystal. It must be so pure that among a billion particles there is only one other particle."],
+      maker: ["Siliciumoxide wordt eerst tot ruw silicium gereduceerd en dan gezuiverd tot 99,9999999 %. Uit de smelt trekt men langzaam één kristal (Czochralski-methode): een staaf van 30 cm doorsnede waarin alle atomen in hetzelfde rooster liggen.", "Silicon oxide is first reduced to crude silicon and then purified to 99.9999999 %. From the melt a single crystal is slowly pulled (Czochralski method): a rod 30 cm across in which all atoms lie in the same lattice."]
+    },
+    {
+      kop: ["Een snufje van iets anders", "A pinch of something else"],
+      tekst: ["Zuiver silicium geleidt bijna niet. Doe je er een heel klein beetje fosfor in, dan wordt het N: er zijn elektronen over. Met boor wordt het P: er zijn plekjes over. Dat heet doteren.", "Pure silicon hardly conducts. Add a tiny bit of phosphorus and it becomes N: there are electrons to spare. With boron it becomes P: there are spots to spare. That is called doping."],
+      bouwer: ["Zuiver silicium geleidt bijna niet. Met een beetje fosfor wordt het N-type: er zijn vrije elektronen. Met boor wordt het P-type: er zijn gaten, plekjes waar een elektron ontbreekt. Dat toevoegen heet doteren.", "Pure silicon hardly conducts. With a little phosphorus it becomes N-type: there are free electrons. With boron it becomes P-type: there are holes, spots where an electron is missing. Adding that is called doping."],
+      maker: ["Fosfor heeft vijf buitenste elektronen, silicium vier: één blijft vrij (N-type). Boor heeft er drie: er ontstaat een gat (P-type). Al één vreemd atoom op een miljoen maakt silicium duizenden keren beter geleidend.", "Phosphorus has five outer electrons, silicon four: one stays free (N-type). Boron has three: a hole appears (P-type). Just one foreign atom per million makes silicon conduct thousands of times better."]
+    },
+    {
+      kop: ["N, P, N: een stroomdeurtje", "N, P, N: a valve"],
+      tekst: ["Leg je N, P en N tegen elkaar, dan houdt de P-laag in het midden de stroom tegen. Een klein stroompje in de P-laag (de basis) opent de weg. Dat is jouw NPN-transistor.", "Put N, P and N against each other and the P layer in the middle stops the current. A small current into the P layer (the base) opens the way. That is your NPN transistor."],
+      bouwer: ["In een NPN-transistor liggen N, P en N tegen elkaar: emitter, basis en collector. De dunne P-laag (basis) houdt de stroom tegen. Een kleine basisstroom opent de weg voor een grotere stroom van collector naar emitter.", "In an NPN transistor N, P and N lie against each other: emitter, base and collector. The thin P layer (base) blocks the current. A small base current opens the way for a larger current from collector to emitter."],
+      maker: ["Op de grens tussen N en P ontstaat een laag zonder vrije ladingen. Een basisstroom vult de dunne basis met elektronen, die doorlopen naar de collector. De versterking (circa 100 tot 300) zegt hoeveel keer groter de collectorstroom is.", "At the boundary between N and P a layer without free charges forms. A base current fills the thin base with electrons, which carry on to the collector. The gain (about 100 to 300) says how many times larger the collector current is."]
+    },
+    {
+      kop: ["Waarom niet thuis?", "Why not at home?"],
+      tekst: ["De eerste transistor (1947) was een stukje germanium met twee gouden puntjes erop. Zo één nabouwen lukt thuis bijna nooit: je hebt heel zuiver kristal nodig, en stoffen die giftig zijn. Een fabriek werkt in lucht die schoner is dan in een operatiekamer.", "The first transistor (1947) was a piece of germanium with two gold points on it. Rebuilding one at home almost never works: you need very pure crystal, and substances that are poisonous. A factory works in air cleaner than an operating theatre."],
+      bouwer: ["De eerste transistor (1947) was germanium met twee gouden contactpuntjes. Thuis lukt het bijna nooit: je hebt heel zuiver kristal nodig en giftige stoffen voor het doteren. Een chipfabriek werkt in een stofvrije ruimte (cleanroom).", "The first transistor (1947) was germanium with two gold contact points. At home it almost never works: you need very pure crystal and poisonous substances for doping. A chip factory works in a dust-free room (cleanroom)."],
+      maker: ["De puntcontacttransistor van Bell Labs (1947) gebruikte germanium. Doteren gebeurt met gassen als fosfine en diboraan, die zeer giftig zijn. Eén stofje van een duizendste millimeter kan al een transistor van een paar miljardste meter kapot maken.", "The point-contact transistor from Bell Labs (1947) used germanium. Doping is done with gases such as phosphine and diborane, which are highly poisonous. A single speck a thousandth of a millimetre across can ruin a transistor a few billionths of a metre in size."]
+    },
+    {
+      kop: ["Waarom silicium?", "Why silicon?"],
+      tekst: ["Silicium is na zuurstof het meest voorkomende element in de aardkorst: het zit in zand en steen. Het is goedkoop, je kunt er heel zuivere kristallen van maken, en het vormt vanzelf een dun laagje glas als het met zuurstof reageert. Dat laagje houdt stroom tegen tussen de onderdelen van een chip.", "After oxygen, silicon is the most common element in the earth’s crust: it is in sand and stone. It is cheap, you can make very pure crystals of it, and it forms a thin layer of glass by itself when it reacts with oxygen. That layer blocks current between the parts of a chip."],
+      bouwer: ["Het laagje siliciumoxide, een soort glas, scheidt delen van de chip van elkaar en ligt als isolator onder de poort van een stroomdeurtje (transistor). Germanium, het materiaal van de eerste transistor, heeft zo’n handig laagje niet.", "The layer of silicon oxide, a kind of glass, separates parts of the chip from each other and lies as an insulator under the gate of a valve (transistor). Germanium, the material of the first transistor, does not have such a handy layer."],
+      maker: ["Siliciumdioxide groeit gecontroleerd bij hoge temperatuur en is stabiel en elektrisch dicht. Silicium werkt ook bij hogere temperaturen dan germanium, omdat elektronen er meer energie nodig hebben om los te komen: 1,12 tegen 0,67 elektronvolt.", "Silicon dioxide grows in a controlled way at high temperature and is stable and electrically tight. Silicon also works at higher temperatures than germanium, because electrons need more energy to break free there: 1.12 against 0.67 electronvolts."]
+    }
+  ],
+  proef: {
+    w: "doping",
+    kop: ["Proefje: leg de laagjes", "Try it: stack the layers"],
+    tekst: ["Tik op een laagje om het N of P te maken. Kijk of er een stroomdeurtje ontstaat dat je met de basis open kunt zetten.", "Tap a layer to make it N or P. See whether you get a valve that you can open with the base."],
+    opdracht: ["Maak een NPN-stroomdeurtje.", "Make an NPN valve."]
+  },
+  vragen: [
+    {
+      q: ["Waar wordt silicium van gemaakt?", "What is silicon made from?"],
+      opts: [
+        ["Zand", "Sand"],
+        ["Koper", "Copper"],
+        ["Plastic", "Plastic"],
+        ["Grafiet", "Graphite"]
+      ],
+      a: 0,
+      why: ["Zand is vooral siliciumoxide.", "Sand is mostly silicon oxide."]
+    },
+    {
+      q: ["Wat is doteren?", "What is doping?"],
+      opts: [
+        ["Een heel klein beetje van een andere stof toevoegen", "Adding a tiny bit of another substance"],
+        ["Het silicium smelten", "Melting the silicon"],
+        ["Er draadjes aan solderen", "Soldering wires to it"],
+        ["Het oppervlak bedekken met een ander materiaal zonder het silicium te veranderen", "Covering the surface with another material without changing the silicon"]
+      ],
+      a: 0,
+      why: ["Fosfor maakt N, boor maakt P.", "Phosphorus makes N, boron makes P."]
+    },
+    {
+      q: ["Welke laag is de basis in een NPN-stroomdeurtje?", "Which layer is the base in an NPN valve?"],
+      opts: [
+        ["De P-laag in het midden", "The P layer in the middle"],
+        ["De bovenste N-laag", "The top N layer"],
+        ["De onderste N-laag", "The bottom N layer"],
+        ["De isolerende laag om het stroomdeurtje heen", "The insulating layer around the tiny switch"]
+      ],
+      a: 0,
+      why: ["Een stroompje in de middelste laag opent de weg tussen de twee N-lagen.", "A small current in the middle layer opens the way between the two N layers."]
+    }
+  ],
+  kern: [
+    ["Uit zand maak je heel zuiver silicium.", "From sand you make very pure silicon."],
+    ["Een snufje fosfor maakt het N, een snufje boor maakt het P.", "A pinch of phosphorus makes it N, a pinch of boron makes it P."],
+    ["Drie laagjes N, P en N vormen een stroomdeurtje (transistor); de basis in het midden opent de weg.", "Three layers N, P and N form a valve (transistor); the base in the middle opens the way."]
+  ],
+  gebouwd: {
+    slug: "de-onzichtbare-vinger",
+    wat: ["Je BC547 is zo’n stroomdeurtje met drie pootjes: collector, basis en emitter, voor de drie laagjes.", "Your BC547 is a valve like this with three legs: collector, base and emitter, for the three layers."]
+  }
+});

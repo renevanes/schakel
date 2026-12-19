@@ -1,0 +1,87 @@
+import { les } from '../../les';
+
+export default les({
+  slug: "reken-keer",
+  titel: ["Keer met lampjes", "Times with lights"],
+  doel: ["Reken keer door vaak op te tellen, en zie waarom keer 2 schuiven is.", "Multiply by adding often, and see why times 2 is shifting."],
+  leer: ["3 × 5 is 5 + 5 + 5. Een teller houdt bij hoe vaak. Keer 2 is nog makkelijker: alle lampjes schuiven één plek naar links.", "3 × 5 is 5 + 5 + 5. A counter keeps track of how often. Times 2 is even easier: all the lights shift one place to the left."],
+  kaarten: [
+    {
+      kop: ["Keer is vaak optellen", "Times is adding often"],
+      tekst: ["3 × 5 betekent: tel drie keer 5 op. 5 + 5 + 5 = 15. Een rekenmachine met alleen een opteller kan dus ook keer, als hij maar weet hoe vaak. Bij grote getallen wordt dat wel veel optellen. Verderop zie je een snellere manier.", "3 × 5 means: add 5 three times. 5 + 5 + 5 = 15. A calculator with only an adder can therefore also multiply, as long as it knows how often. With big numbers that does mean a lot of adding. Further on you will see a faster way."],
+      bouwer: ["Vermenigvuldigen is herhaald optellen: 3 × 5 = 5 + 5 + 5. Een machine met alleen een opteller en een geheugen (register) kan dus ook vermenigvuldigen.", "Multiplying is repeated addition: 3 × 5 = 5 + 5 + 5. A machine with only an adder and a memory (register) can therefore also multiply."],
+      maker: ["Herhaald optellen kost A optelslagen: voor 15 × 15 dus 15 klokpulsen. Het product van twee n-bit getallen past in 2n bits: 15 × 15 = 225 past in 8 bits.", "Repeated addition takes A additions: so 15 clock pulses for 15 × 15. The product of two n-bit numbers fits in 2n bits: 15 × 15 = 225 fits in 8 bits."]
+    },
+    {
+      kop: ["Een teller telt mee", "A counter counts along"],
+      tekst: ["Een teller begint op 3 en telt bij elke optelling 1 af. Staat hij op 0, dan stopt de machine. Wat er dan staat, is het antwoord. Zo weet de machine precies wanneer hij genoeg keer heeft opgeteld, zonder dat jij hoeft mee te tellen.", "A counter starts at 3 and counts down 1 at every addition. When it reaches 0, the machine stops. What is there then is the answer. That way the machine knows exactly when it has added enough times, without you having to count along."],
+      bouwer: ["Een teller (counter) wordt geladen met hoe vaak, en telt bij elke optelling 1 af. Bij 0 stopt de machine. In de bouwles doet een 74HC193 dat, met de tikker (klok) als ritme.", "A counter is loaded with how often, and counts down 1 at every addition. At 0 the machine stops. In the building lesson a 74HC193 does this, with the ticker (clock) as rhythm."],
+      maker: ["Een down-counter (74HC193) wordt geladen met A; elke klokpuls telt hij af en tel je B op in de accumulator. De besturing stopt de klok op de borrow-uitgang (teller = 0). Dit is een eenvoudige toestandsmachine.", "A down-counter (74HC193) is loaded with A; every clock pulse it counts down and B is added into the accumulator. The control stops the clock on the borrow output (counter = 0). This is a simple state machine."]
+    },
+    {
+      kop: ["Keer 2 is schuiven", "Times 2 is shifting"],
+      tekst: ["Schuif alle lampjes één plek naar links. Elk lampje is daar twee keer zoveel waard, dus het getal is verdubbeld. Net als bij gewone cijfers: een 0 erachter is keer 10.", "Shift all the lights one place to the left. Each light is worth twice as much there, so the number has doubled. Just like ordinary digits: a 0 at the end is times 10."],
+      bouwer: ["Alle bits één plek naar links schuiven (shift left) is keer 2, omdat elke positie twee keer zoveel waard is. Rechts komt een 0 bij. Twee keer schuiven is keer 4.", "Moving all bits one place to the left (shift left) is times 2, because each position is worth twice as much. A 0 comes in on the right. Shifting twice is times 4."],
+      maker: ["Shift left met k plaatsen = × 2ᵏ. Snelle vermenigvuldigers gebruiken shift-and-add: voor elke 1-bit in A tel je B, k plaatsen opgeschoven, op. Zo kost 15 × 15 maar 4 optellingen in plaats van 15.", "Shifting left by k places = × 2ᵏ. Fast multipliers use shift-and-add: for every 1 bit in A you add B shifted by k places. That way 15 × 15 takes only 4 additions instead of 15."]
+    },
+    {
+      kop: ["Reken het na: 6 × 5 met schuiven", "Work it out: 6 × 5 with shifting"],
+      tekst: ["5 is 4 + 1. Dus 6 × 5 = 6 × 4 + 6 × 1. 6 × 4 is twee keer schuiven: 0110 wordt 11000, en dat is 24. Tel er 6 bij op: 24 + 6 = 30. Zo doet een rekenchip keer: schuiven en optellen, alleen bij de lampjes die branden.", "5 is 4 + 1. So 6 × 5 = 6 × 4 + 6 × 1. 6 × 4 is shifting twice: 0110 becomes 11000, and that is 24. Add 6: 24 + 6 = 30. That is how a calculating chip multiplies: shifting and adding, only for the lights that shine."],
+      bouwer: ["Voor elk lampje van het tweede getal dat brandt, tel je het eerste getal op, zo vaak geschoven als dat lampje naar links staat. Dat is hetzelfde als een vermenigvuldiging onder elkaar op papier.", "For every light of the second number that shines, you add the first number, shifted as many times as that light is to the left. That is the same as long multiplication on paper."],
+      maker: ["Met vier bits per getal zijn er hooguit vier optellingen nodig, in plaats van tot vijftien keer optellen. Een snelle chip doet die vier optellingen bovendien tegelijk, met een boom van optellers.", "With four bits per number at most four additions are needed, instead of up to fifteen. A fast chip also does those four additions at the same time, with a tree of adders."]
+    },
+    {
+      kop: ["Waarom schuiven sneller is", "Why shifting is faster"],
+      tekst: ["13 × 11 door steeds op te tellen: 11 keer optellen. Met schuiven: 11 is 8 + 2 + 1, dus maar drie optellingen. Bij grote getallen scheelt dat enorm: 1000 × 999 kost met optellen 999 stappen, met schuiven hooguit tien.", "13 × 11 by adding again and again: 11 additions. With shifting: 11 is 8 + 2 + 1, so only three additions. With big numbers that makes a huge difference: 1000 × 999 takes 999 steps with adding, at most ten with shifting."],
+      bouwer: ["Het aantal optellingen is gelijk aan het aantal lampjes dat brandt in het tweede getal. Bij een getal van 10 bits zijn dat er hooguit 10, hoe groot het getal ook is.", "The number of additions equals the number of lights that shine in the second number. For a 10-bit number that is at most 10, however big the number is."],
+      maker: ["Steeds optellen kost tijd die meegroeit met de waarde van het getal; schuiven en optellen kost tijd die meegroeit met het aantal bits. Dat verschil, groeien met het getal of met het aantal cijfers, kom je bij veel rekenregels tegen.", "Repeated adding takes time that grows with the value of the number; shifting and adding takes time that grows with the number of bits. That difference, growing with the number or with the number of digits, comes up in many rules for calculating."]
+    }
+  ],
+  proef: {
+    w: "keer",
+    kop: ["Reken keer, stap voor stap", "Multiply, step by step"],
+    tekst: ["Kies twee getallen en druk op Tel op tot de teller op 0 staat. Probeer daarna Schuif naar links.", "Choose two numbers and press Add until the counter is at 0. Then try Shift left."],
+    opdracht: ["Reken 3 × 5 uit, stap voor stap.", "Work out 3 × 5, step by step."]
+  },
+  vragen: [
+    {
+      q: ["Hoe reken je 4 × 3 met alleen een opteller?", "How do you work out 4 × 3 with only an adder?"],
+      opts: [
+        ["Tel vier keer 3 op", "Add 3 four times"],
+        ["Tel 4 en 3 op", "Add 4 and 3"],
+        ["Dat kan niet", "That is not possible"],
+        ["Tel 3 en 3 op, en tel daarna één keer 4 erbij", "Add 3 and 3, then add 4 once"]
+      ],
+      a: 0,
+      why: ["3 + 3 + 3 + 3 = 12. De teller zorgt dat het precies vier keer gebeurt.", "3 + 3 + 3 + 3 = 12. The counter makes sure it happens exactly four times."]
+    },
+    {
+      q: ["Je schuift de lampjes van 5 één plek naar links. Welk getal krijg je?", "You shift the lights of 5 one place to the left. What number do you get?"],
+      opts: [
+        ["10", "10"],
+        ["6", "6"],
+        ["50", "50"],
+        ["2 met rest 1", "2 remainder 1"]
+      ],
+      a: 0,
+      why: ["Elk lampje is links twee keer zoveel waard: 5 × 2 = 10.", "Each light is worth twice as much on the left: 5 × 2 = 10."]
+    },
+    {
+      q: ["Wanneer stopt de machine met optellen?", "When does the machine stop adding?"],
+      opts: [
+        ["Als de teller op 0 staat", "When the counter is at 0"],
+        ["Als alle lampjes branden", "When all the lights are on"],
+        ["Na tien keer", "After ten times"],
+        ["Zodra het tussentotaal groter is dan 4", "As soon as the running total is bigger than 4"]
+      ],
+      a: 0,
+      why: ["De teller telt af hoe vaak er nog opgeteld moet worden.", "The counter counts down how many more additions are needed."]
+    }
+  ],
+  kern: [
+    ["Keer is vaak optellen: 3 × 5 is 5 + 5 + 5.", "Multiplying is adding often: 3 × 5 is 5 + 5 + 5."],
+    ["Een teller telt af hoe vaak er nog opgeteld moet worden.", "A counter counts down how many more additions are needed."],
+    ["Keer 2 is alle lampjes één plek naar links schuiven.", "Times 2 is shifting all lights one place to the left."]
+  ],
+  bouw: "keer-met-de-tikker"
+});

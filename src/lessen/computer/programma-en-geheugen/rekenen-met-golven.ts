@@ -1,0 +1,90 @@
+import { les } from '../../les';
+
+export default les({
+  slug: "geschiedenis-rekenen-met-golven",
+  titel: ["Rekenen met golven in Japan", "Calculating with waves in Japan"],
+  doel: ["Laat drie golfjes stemmen: welke stand wint twee tegen één?", "Let three waves vote: which state wins two to one?"],
+  leer: ["Een nul of één kan ook zitten in de timing van een golf, niet alleen in aan of uit.", "A zero or one can lie in the timing of a wave, not just in on or off."],
+  kaarten: [
+    {
+      kop: ["Een ander soort schakelaar", "A different kind of switch"],
+      tekst: ["Eiichi Goto ontwikkelde in Japan in 1954 de parametron. In 1958 draaide er in Tokio een computer met veel van deze onderdelen: de PC-1. Transistors waren toen nog duur en onbetrouwbaar. Een parametron was gemaakt van eenvoudige ringetjes en draad, en daarom goedkoop.", "In 1954 Eiichi Goto developed the parametron in Japan. In 1958, a computer with many of these parts worked in Tokyo: the PC-1. Transistors were still expensive and unreliable back then. A parametron was made of simple rings and wire, and was therefore cheap."],
+      bouwer: ["Parametron is de naam van dit onderdeel. Het reageert op de stand van een golf, niet op het verschil tussen wel of geen golf.", "Parametron is the name of this part. It reacts to the phase of a wave, not to whether a wave is present."],
+      maker: ["Het onderdeel gebruikte een spoel en een emmertje (condensator). Samen kunnen ze een elektrisch signaal laten bewegen alsof het een golfje is.", "The part used a coil and a bucket (capacitor). Together they can make an electrical signal move like a wave."]
+    },
+    {
+      kop: ["Een halve ronde verschil", "Half a cycle apart"],
+      tekst: ["Kijk naar twee golven die even snel gaan. Als de ene boven staat terwijl de andere beneden staat, zijn ze precies een halve ronde verschoven. De parametron gebruikte die twee standen als 0 en 1: dezelfde golf, maar een halve ronde verschoven.", "Look at two waves going at the same speed. If one is up when the other is down, they are shifted by exactly half a cycle. The parametron used those two positions as 0 and 1: the same wave, but shifted by half a cycle."],
+      bouwer: ["Dat verschil in timing heet fase. In het model krijgt de ene fase nul en de andere één.", "That timing difference is called phase. In the model one phase is zero and the other is one."],
+      maker: ["Beide golven kunnen even sterk zijn: het bit zit niet in de hoogte van de golf, maar in de fase ten opzichte van een vaste klok.", "Both waves can be equally strong: the bit is not in the height of the wave but in its phase relative to a fixed clock."]
+    },
+    {
+      kop: ["Twee winnen van één", "Two beat one"],
+      tekst: ["Tel drie even sterke golven op. Twee gelijke golven tellen bij elkaar op. Een tegengestelde golf haalt er weer eentje af. Wat overblijft, is een golf zoals de meerderheid. Zo werkt een stemming tussen drie ingangen.", "Add three equally strong waves. Two matching waves add together. One opposite wave cancels one of them out. What is left is a wave like the majority. That is how a vote between three inputs works."],
+      bouwer: ["De fase die overblijft heeft de meeste stemmen. Dat heet een meerderheidsfunctie.", "The phase that remains has the most votes. That is called a majority function."],
+      maker: ["Denk aan drie bijdragen van +1 of −1. Bij +1, +1 en −1 is de som +1. Er kan met drie gelijke stemmen nooit een gelijke stand zijn.", "Think of three contributions of +1 or −1. With +1, +1 and −1 the sum is +1. With three votes of equal weight there can never be a tie."]
+    },
+    {
+      kop: ["Maak een EN-poort", "Make an AND gate"],
+      tekst: ["Zet één stem vast op nul. Dan kunnen de andere twee alleen winnen als ze allebei voor één stemmen. Zet je die vaste stem op één, dan is één andere stem al genoeg om te winnen: dan heb je een OF-poort.", "Fix one vote at zero. Then the other two can win only if they both vote for one. If you set that fixed vote to one, then one other vote is enough to win: then you have an OR gate."],
+      bouwer: ["Met de derde ingang op nul doet de meerderheid hetzelfde als de EN-poort (AND).", "With the third input fixed at zero, the majority works like an AND gate."],
+      maker: ["Met de derde ingang vast op één krijg je juist OF (OR): één extra stem op één is genoeg.", "With the third input fixed at one you get OR instead: one more vote for one is enough."]
+    },
+    {
+      kop: ["De echte klok", "The real clock"],
+      tekst: ["Het proefje laat alleen zien welke golf wint. In het echte onderdeel houdt een klok de golven op tijd. Die klok gaf de parametrons ritme, zodat ze om de beurt luisterden en doorgaven, net zoals de klok in jouw computer.", "The experiment only shows which wave wins. In the real part, a clock keeps the waves in time. That clock gave the parametrons rhythm, so they took turns listening and passing on, just like the clock in your computer."],
+      bouwer: ["Het echte onderdeel krijgt energie van buiten. Een klein begin in de juiste richting bepaalt welke van de twee standen groot wordt.", "The real part receives energy from outside. A small start in the right direction determines which state grows."],
+      maker: ["De klok helpt een nieuw golfje groot te maken zodat het weer volgende onderdelen kan sturen. Optellen in de tekening is alleen een model van de keuze tussen de twee fasen.", "The clock helps grow a new wave so it can drive later parts. The drawing of addition only models the choice between the two phases."]
+    }
+  ],
+  proef: {
+    w: "parametronWereld",
+    kop: ["Laat één twee keer winnen", "Make one win two ways"],
+    tekst: ["Tik op de drie ingangen om de golven te verschuiven. Maak precies twee enen en verplaats daarna de nul naar een andere plek.", "Tap the three inputs to shift their waves. Make exactly two ones, then move the zero to a different position."],
+    opdracht: ["Vind twee winnaars met precies twee enen.", "Find two winning inputs with exactly two ones."]
+  },
+  vragen: [
+    {
+      q: ["Welke uitgang geven nul, één en één?", "What output do zero, one and one give?"],
+      opts: [
+        ["Eén", "One"],
+        ["Nul", "Zero"],
+        ["Twee", "Two"],
+        ["Geen uitgang", "No output"]
+      ],
+      a: 0,
+      why: ["Twee stemmen voor één winnen van één stem voor nul.", "Two votes for one beat a vote for zero."]
+    },
+    {
+      q: ["Wat verandert tussen twee even sterke tegengestelde golven?", "What changes between two equally strong opposite waves?"],
+      opts: [
+        ["De timing van een top", "The timing of a peak"],
+        ["Het aantal golven per seconde", "The number of waves per second"],
+        ["De hoogte van de top", "The height of the peak"],
+        ["Het aantal draden", "The number of wires"]
+      ],
+      a: 0,
+      why: ["Een top van de ene valt tegelijk met een dal van de andere.", "A peak of one coincides with a trough of the other."]
+    },
+    {
+      q: ["Wat krijgt de derde ingang om een EN-poort te maken?", "What must the third input get to make an AND gate?"],
+      opts: [
+        ["Een vaste nul", "A fixed zero"],
+        ["Een vaste één", "A fixed one"],
+        ["Altijd de eerste ingang", "Always the first input"],
+        ["Steeds een nieuwe stand", "A different state every time"]
+      ],
+      a: 0,
+      why: ["De twee vrije stemmen moeten dan allebei één zijn om te winnen.", "The two free votes must then both be one to win."]
+    }
+  ],
+  kern: [
+    ["De parametron koos tussen twee tegengestelde golven.", "The parametron chose between two opposite waves."],
+    ["Met drie even sterke stemmen wint de meerderheid.", "With three equally strong votes the majority wins."],
+    ["Een vaste nul maakt van de andere twee stemmen een EN-poort.", "A fixed zero makes the other two votes act as an AND gate."]
+  ],
+  gebouwd: {
+    slug: "het-geheime-slot",
+    wat: ["In Het geheime slot geeft een EN-poort pas een één als beide ingangen één zijn. Hier zie je hoe drie stemmen dezelfde regel kunnen maken.", "In The secret lock an AND gate gives one only when both inputs are one. Here you see how three votes can produce the same rule."]
+  }
+});

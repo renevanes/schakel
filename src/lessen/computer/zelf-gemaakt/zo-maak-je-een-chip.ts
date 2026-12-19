@@ -1,0 +1,90 @@
+import { les } from '../../les';
+
+export default les({
+  slug: "diep-zo-maak-je-een-chip",
+  titel: ["Zo maak je een chip", "How a chip is made"],
+  doel: ["Zie hoe er miljarden stroomdeurtjes op één chip passen, met licht als stempel.", "See how billions of valves fit on one chip, using light as a stamp."],
+  leer: ["Een chip wordt laag voor laag gemaakt door licht door een masker te schijnen, zoals een stempel.", "A chip is made layer by layer by shining light through a mask, like a stamp."],
+  kaarten: [
+    {
+      kop: ["Een plak silicium", "A slice of silicon"],
+      tekst: ["Een fabriek zaagt een staaf zuiver silicium in dunne ronde plakken (wafers), zo groot als een bord. Op één plak komen honderden chips naast elkaar. Een plak is dunner dan een millimeter en moet volkomen glad zijn: elk stofje kan een chip kapotmaken.", "A factory saws a rod of pure silicon into thin round slices (wafers), as big as a plate. Hundreds of chips go side by side on one slice. A slice is thinner than a millimetre and must be perfectly smooth: every speck of dust can ruin a chip."],
+      bouwer: ["De siliciumstaaf wordt in dunne ronde plakken gezaagd: wafers, tot 30 cm doorsnede. Op één wafer maakt de fabriek honderden chips naast elkaar, die later los worden gezaagd en in een behuizing gaan.", "The silicon rod is sawn into thin round slices: wafers, up to 30 cm across. On one wafer the factory makes hundreds of chips side by side, which are later sawn apart and put into a package."],
+      maker: ["Een wafer van 300 mm is minder dan een millimeter dik en wordt spiegelglad gepolijst. Elk stukje (die) wordt getest; de goede gaan in een behuizing met pootjes, zoals de DIP-behuizing van jouw 74HC-chips.", "A 300 mm wafer is less than a millimetre thick and is polished mirror-smooth. Each piece (die) is tested; the good ones go into a package with legs, such as the DIP package of your 74HC chips."]
+    },
+    {
+      kop: ["Licht als stempel", "Light as a stamp"],
+      tekst: ["De plak krijgt een laagje dat verandert door licht. Licht schijnt door een masker met de tekening van één laag, net als een stempel. Wat belicht is, wordt weggespoeld of gedoteerd. Dat heet lithografie.", "The slice gets a coating that changes in light. Light shines through a mask with the drawing of one layer, just like a stamp. What is lit gets washed away or doped. That is called lithography."],
+      bouwer: ["De wafer krijgt een laagje fotolak. Licht schijnt door een masker met de tekening van één laag, net als een stempel. Wat belicht is, wordt weggespoeld; daar wordt het silicium bewerkt of gedoteerd. Dat heet lithografie.", "The wafer gets a coating of photoresist. Light shines through a mask with the drawing of one layer, just like a stamp. What is lit is washed away; there the silicon is worked on or doped. That is called lithography."],
+      maker: ["Fotolithografie: fotolak, belichting door een masker met verkleinende lenzen, ontwikkelen, dan etsen of doteren. Hoe korter de golflengte van het licht, hoe kleiner de tekening kan; de nieuwste machines gebruiken licht van 13,5 nanometer (EUV).", "Photolithography: photoresist, exposure through a mask with reducing lenses, developing, then etching or doping. The shorter the wavelength of the light, the smaller the drawing can be; the newest machines use light of 13.5 nanometres (EUV)."]
+    },
+    {
+      kop: ["Tientallen lagen", "Dozens of layers"],
+      tekst: ["Eerst de stroomdeurtjes, daarna laag op laag de draadjes ertussen, van koper. Een moderne chip gaat door honderden van die stappen. Een van de machines die het licht maakt, komt uit Nederland.", "First the valves, then layer upon layer the wires between them, made of copper. A modern chip goes through hundreds of those steps. One of the machines that makes the light comes from the Netherlands."],
+      bouwer: ["Eerst maakt de fabriek de transistors, daarna laag op laag de koperen verbindingen ertussen, met isolatie ertussen. Een moderne chip gaat door honderden stappen. De machines voor het belichten (lithografie) komen uit Nederland.", "First the factory makes the transistors, then layer upon layer the copper connections between them, with insulation in between. A modern chip goes through hundreds of steps. The machines for exposure (lithography) come from the Netherlands."],
+      maker: ["Onderin liggen de transistors, daarboven tot vijftien lagen koperbedrading, onderaan dun en bovenaan dik. In totaal zijn het honderden stappen van belichten, etsen, doteren en polijsten, en duurt één wafer enkele maanden.", "At the bottom lie the transistors, above them up to fifteen layers of copper wiring, thin at the bottom and thick at the top. In total there are hundreds of steps of exposure, etching, doping and polishing, and one wafer takes several months."]
+    },
+    {
+      kop: ["Hoe klein is klein?", "How small is small?"],
+      tekst: ["Een haar is ongeveer 80 000 nanometer dik. De stroomdeurtjes op een nieuwe chip zijn een paar tientallen nanometer, en de dunste laagjes maar een paar atomen. Op de punt van een speld passen honderden miljoenen stroomdeurtjes.", "A hair is about 80,000 nanometres thick. The valves on a new chip are a few tens of nanometres, and the thinnest layers only a few atoms. Hundreds of millions of valves fit on the head of a pin."],
+      bouwer: ["Een nanometer is een miljardste meter. Chipfabrieken noemen hun techniek naar een getal zoals 3 nanometer, maar dat is een naam: de echte delen zijn meestal groter.", "A nanometre is a billionth of a metre. Chip factories name their process after a number such as 3 nanometres, but that is a name: the real parts are usually bigger."],
+      maker: ["Met de nieuwste technieken haalt men meer dan 100 miljoen stroomdeurtjes per vierkante millimeter. De poort omsluit het kanaal aan drie of vier kanten, zodat zo’n klein stroomdeurtje toch goed dichtgaat.", "With the newest processes more than 100 million valves fit on a square millimetre. The gate wraps around the channel on three or four sides, so that such a small valve still closes properly."]
+    },
+    {
+      kop: ["Testen en inpakken", "Testing and packing"],
+      tekst: ["Na alle lagen gaan er naaldjes over elke chip op de plak om te testen of hij werkt. Daarna zaagt de fabriek de plak in losse chips. De goede gaan in een zwart huisje met pootjes of balletjes eronder: dat is het blokje dat jij op je bord prikt.", "After all the layers, tiny needles go over every chip on the wafer to test whether it works. Then the factory saws the wafer into separate chips. The good ones go into a black housing with legs or balls underneath: that is the block you push into your board."],
+      bouwer: ["Het deel van de chips op een plak dat goed werkt, heet de opbrengst. Het zwarte huisje beschermt het stukje silicium en verbindt het met dunne gouddraadjes of bolletjes soldeer met de pootjes.", "The share of chips on a wafer that work is called the yield. The black housing protects the piece of silicon and connects it to the legs with thin gold wires or little balls of solder."],
+      maker: ["Bij een nieuwe techniek is de opbrengst vaak laag, en hoe groter de chip, hoe groter de kans dat er een stofje of fout in zit. Daarom splitsen fabrikanten grote processors steeds vaker op in kleinere stukjes, die samen in één huisje gaan.", "With a new process the yield is often low, and the bigger the chip, the bigger the chance of a speck or fault in it. That is why manufacturers increasingly split big processors into smaller pieces, which go together into one housing."]
+    }
+  ],
+  proef: {
+    w: "shrink",
+    kop: ["Proefje: steeds kleiner", "Try it: ever smaller"],
+    tekst: ["Schuif door de jaren. Kijk hoeveel stroomdeurtjes er in één processor zitten.", "Slide through the years. See how many valves there are in one processor."],
+    opdracht: ["Ga naar een processor met meer dan een miljard stroomdeurtjes.", "Go to a processor with more than a billion valves."]
+  },
+  vragen: [
+    {
+      q: ["Zet de stappen om een chip te maken op volgorde.", "Put the steps for making a chip in order."],
+      opts: [
+        ["Een staaf zuiver silicium in dunne plakken zagen", "Saw a rod of pure silicon into thin slices"],
+        ["De plak bedekken met een laagje dat verandert door licht", "Coat the slice with a layer that changes with light"],
+        ["Licht door een masker met de tekening schijnen", "Shine light through a mask with the drawing"],
+        ["Laag op laag de koperen draadjes erop maken", "Build the copper wires on top, layer by layer"]
+      ],
+      why: ["Het masker werkt als een stempel voor één laag. Eerst komen de stroomdeurtjes, daarna laag op laag de draadjes ertussen.", "The mask works like a stamp for one layer. First come the valves, then layer by layer the wires between them."],
+      kind: "order"
+    },
+    {
+      q: ["Hoeveel stroomdeurtjes had de eerste processor op één chip, in 1971?", "How many valves did the first processor on one chip have, in 1971?"],
+      opts: [
+        ["Ongeveer 2.300", "About 2,300"],
+        ["Ongeveer een miljard", "About a billion"],
+        ["Acht", "Eight"],
+        ["Ongeveer 230.000", "About 230,000"]
+      ],
+      a: 0,
+      why: ["Vandaag zijn het er tientallen miljarden.", "Today there are tens of billions."]
+    },
+    {
+      q: ["Waarom passen er steeds meer stroomdeurtjes op een chip?", "Why do more and more valves fit on a chip?"],
+      opts: [
+        ["Ze worden steeds kleiner gemaakt", "They are made smaller and smaller"],
+        ["Chips worden zo groot als een boek", "Chips become as big as a book"],
+        ["Ze worden op elkaar gestapeld als blokken", "They are stacked like blocks"],
+        ["Ze gebruiken geen aansluitingen meer, zodat er ruimte vrijkomt", "They no longer use connections, freeing up space"]
+      ],
+      a: 0,
+      why: ["Met fijner licht teken je kleinere stroomdeurtjes.", "With finer light you draw smaller valves."]
+    }
+  ],
+  kern: [
+    ["Een chip begint als een dunne plak zuiver silicium (wafer).", "A chip starts as a thin slice of pure silicon (wafer)."],
+    ["Licht door een masker tekent elke laag, zoals een stempel.", "Light through a mask draws each layer, like a stamp."],
+    ["Laag op laag komen eerst de stroomdeurtjes en dan de koperen draadjes ertussen.", "Layer by layer come first the valves and then the copper wires between them."]
+  ],
+  gebouwd: {
+    slug: "het-geheime-slot",
+    wat: ["In de 74HC08 van het geheime slot zitten vier EN-poorten (AND). Die zijn zo gemaakt.", "The 74HC08 of the secret lock holds four AND gates. They were made like this."]
+  }
+});

@@ -1,0 +1,31 @@
+/* Pad Computer bouwen: de kijklessen per hoofdstuk, elk hoofdstuk met zijn delen in volgorde. */
+import { LESSEN as VERHAAL } from './verhaal';
+import { LESSEN as LAPTOP } from './laptop';
+import { LESSEN as MOEDERBORD } from './moederbord';
+import { LESSEN as SOFTWARE } from './software';
+import { LESSEN as OS } from './os';
+import { LESSEN as REKENMACHINE } from './rekenmachine';
+import { LESSEN as ZELF_GEMAAKT } from './zelf-gemaakt';
+import { LESSEN as STROOM_EN_POORTEN } from './stroom-en-poorten';
+import { LESSEN as GEHEUGEN_EN_TIJD } from './geheugen-en-tijd';
+import { LESSEN as PRINTPLAAT } from './printplaat';
+import { LESSEN as ANALOOG } from './analoog';
+import { LESSEN as PROGRAMMEERBAAR } from './programmeerbaar';
+import { LESSEN as KRALEN_TOT_RELAIS } from './kralen-tot-relais';
+import { LESSEN as PROGRAMMA_EN_GEHEUGEN } from './programma-en-geheugen';
+import { LESSEN as VOOR_IEDEREEN } from './voor-iedereen';
+import { LESSEN as TOEKOMST } from './toekomst';
+import { LESSEN as ZOEKEN_EN_SORTEREN } from './zoeken-en-sorteren';
+import { LESSEN as INPAKKEN_EN_GRENZEN } from './inpakken-en-grenzen';
+import type { Les } from '../les';
+
+export { VERHAAL, LAPTOP, MOEDERBORD, SOFTWARE, OS, REKENMACHINE, ZELF_GEMAAKT, STROOM_EN_POORTEN, GEHEUGEN_EN_TIJD, PRINTPLAAT, ANALOOG, PROGRAMMEERBAAR, KRALEN_TOT_RELAIS, PROGRAMMA_EN_GEHEUGEN, VOOR_IEDEREEN, TOEKOMST, ZOEKEN_EN_SORTEREN, INPAKKEN_EN_GRENZEN };
+export const VERHAAL_LESSEN: Les[] = [...VERHAAL];
+export const PC_LESSEN: Les[] = [...LAPTOP, ...MOEDERBORD];
+export const SOFTWARE_LESSEN: Les[] = [...SOFTWARE, ...OS];
+export const REKEN_LESSEN: Les[] = [...REKENMACHINE];
+export const DIEP_LESSEN: Les[] = [...ZELF_GEMAAKT];
+export const VAK_LESSEN: Les[] = [...STROOM_EN_POORTEN, ...GEHEUGEN_EN_TIJD, ...PRINTPLAAT, ...ANALOOG, ...PROGRAMMEERBAAR];
+export const GESCHIEDENIS_LESSEN: Les[] = [...KRALEN_TOT_RELAIS, ...PROGRAMMA_EN_GEHEUGEN, ...VOOR_IEDEREEN];
+export const TOEKOMST_LESSEN: Les[] = [...TOEKOMST];
+export const IDEEEN_LESSEN: Les[] = [...ZOEKEN_EN_SORTEREN, ...INPAKKEN_EN_GRENZEN];

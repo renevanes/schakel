@@ -1,16 +1,19 @@
 import { describe, expect, it } from 'vitest';
 import { APP_LESSONS } from '../src/content/apparaten-lessen';
 import { VAK_LESSONS } from '../src/content/vak-lessen';
-import { VOEDING_LESSEN, VOEDING_PROEVEN, uitkomstVoeding, type ProefNaam } from '../src/content/voeding-lessen';
+import { VOEDING_PROEVEN, uitkomstVoeding, type ProefNaam } from '../src/content/voeding-lessen';
 import { VAK_ART } from '../src/lesson-art-vak';
+
+const VOEDING = ['vak-spanning-aan-het-eind', 'vak-lading-als-buffer', 'vak-het-lampje-dimmen'];
+const VOEDING_LESSEN = VAK_LESSONS.filter((l) => VOEDING.includes(l.slug));
 
 describe('Voeding van een schakeling', () => {
   it('staat in de vakroute van Computer bouwen, met kaarten, vragen en proefjes', () => {
     const slugs = VAK_LESSONS.map((l) => l.slug);
     expect(slugs.indexOf('vak-spanning-aan-het-eind')).toBe(slugs.indexOf('vak-de-wetten-van-stroom') + 1);
     expect(slugs.slice(slugs.indexOf('vak-condensatoren-en-tijd') + 1).slice(0, 2)).toEqual(['vak-lading-als-buffer', 'vak-het-lampje-dimmen']);
+    expect(VOEDING_LESSEN).toHaveLength(3);
     for (const lesson of VOEDING_LESSEN) {
-      expect(VAK_LESSONS).toContain(lesson);
       expect(APP_LESSONS.some((l) => l.slug === lesson.slug)).toBe(false);
       expect(VAK_ART[lesson.slug]).toHaveLength(lesson.cards.length);
       expect(lesson.quiz[0].opts).toHaveLength(4);

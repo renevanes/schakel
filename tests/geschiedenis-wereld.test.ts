@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { draaiTrommel, flashBegin, flashGelukt, flashStap, golfSom, pulsenPerSeconde, trommelVak } from '../src/geschiedenis-wereld';
-import { WERELD_BRONNEN, WERELD_LESSEN } from '../src/content/geschiedenis-wereld';
+import { WERELD_BRONNEN } from '../src/content/geschiedenis-wereld';
 
 describe('internationale geschiedenisproefjes', () => {
   it('leest vakken cyclisch langs de vaste kop', () => {
@@ -30,6 +30,6 @@ describe('internationale geschiedenisproefjes', () => {
     expect(flashGelukt(flashStap(flashStap(flashStap(flashBegin(),'a'),'b'),'wis'))).toBe(true);
   });
   it('verwijst vanuit elke les naar minstens één instelling', () => {
-    for(const les of WERELD_LESSEN) expect(WERELD_BRONNEN[les.slug].every(a=>a.href.startsWith('https://')) && WERELD_BRONNEN[les.slug].length>0).toBe(true);
+    for(const slug of ['geschiedenis-magnetische-trommel', 'geschiedenis-computer-speelt-muziek', 'geschiedenis-rekenen-met-golven', 'geschiedenis-flash-opslag']) expect(WERELD_BRONNEN[slug].every(a=>a.href.startsWith('https://')) && WERELD_BRONNEN[slug].length>0).toBe(true);
   });
 });
