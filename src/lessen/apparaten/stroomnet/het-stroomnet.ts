@@ -1,0 +1,86 @@
+import { les } from '../../les';
+
+export default les({
+  slug: "app-het-stroomnet",
+  titel: ["Het stroomnet", "The power grid"],
+  doel: ["Volg de stroom van de centrale tot je stopcontact, en ontdek waarom hij onderweg op heel hoge spanning gaat.", "Follow the current from the power station to your socket, and discover why it travels at very high voltage on the way."],
+  leer: ["Een centrale of windpark maakt stroom. Een transformator zet die op honderdduizenden volt, zodat er weinig verloren gaat in de lange draden. Dichter bij huis zetten andere transformatoren de spanning stap voor stap terug tot 230 volt.", "A power station or wind farm makes electricity. A power transformer puts it at hundreds of thousands of volts, so little is lost in the long wires. Closer to home other power transformers step the voltage back down to 230 volts."],
+  kaarten: [
+    {
+      kop: ["Het grote net", "The big grid"],
+      tekst: ["Alle centrales, windparken en zonneparken van een land hangen aan één groot net van draden. Ook alle huizen, fabrieken en treinen. Het net van Nederland is verbonden met de buurlanden, zodat ze elkaar kunnen helpen.", "All the power stations, wind farms and solar parks of a country hang on one big network of wires. So do all the houses, factories and trains. The Dutch grid is connected to the neighbouring countries, so they can help each other."],
+      bouwer: ["Het hoogspanningsnet is de snelweg, het middenspanningsnet de provinciale weg en het laagspanningsnet de straat. Voor elk deel zorgt een netbeheerder voor het onderhoud.", "The high-voltage grid is the motorway, the medium-voltage grid the regional road and the low-voltage grid the street. A grid operator takes care of the maintenance of each part."],
+      maker: ["Heel continentaal Europa draait in de pas op dezelfde 50 hertz, van Portugal tot Turkije. Elke generator op het net draait precies even snel mee.", "All of continental Europe runs in step on the same 50 hertz, from Portugal to Turkey. Every generator on the grid turns along at exactly the same speed."]
+    },
+    {
+      kop: ["Waarom zo hoog", "Why so high"],
+      tekst: ["Elke draad remt de stroom een beetje af, en dat wordt warmte die verloren gaat. Hoe meer stroom, hoe meer verlies. Daarom stuurt het net de energie met heel hoge spanning en weinig stroom: dan blijft er meer over.", "Every wire brakes the current a little, and that becomes heat that is lost. The more current, the more loss. That is why the grid sends the energy with very high voltage and little current: then more is left over."],
+      bouwer: ["Vermogen is spanning maal stroom. Tien keer hogere spanning betekent tien keer minder stroom voor hetzelfde vermogen. Het verlies in de draad gaat met de stroom in het kwadraat: honderd keer minder.", "Power is voltage times current. Ten times higher voltage means ten times less current for the same power. The loss in the wire goes with the current squared: a hundred times less."],
+      maker: ["De grote lijnen in Nederland werken op 380 000 en 220 000 volt. Toch gaat van alle stroom nog een paar procent onderweg verloren, vooral in de laatste kilometers naar huis.", "The big lines in the Netherlands work at 380,000 and 220,000 volts. Still, a few percent of all electricity is lost on the way, mostly in the last kilometres to the home."]
+    },
+    {
+      kop: ["Stap voor stap omlaag", "Step by step down"],
+      tekst: ["In een hoogspanningsstation zet een grote transformator de spanning omlaag voor de regio. In een groen huisje in je wijk zet een kleinere transformator hem nog verder omlaag. Uit dat huisje lopen kabels onder de stoep naar de huizen.", "In a high-voltage substation a big power transformer steps the voltage down for the region. In a small green building in your neighbourhood a smaller power transformer steps it down further. From that building cables run under the pavement to the houses."],
+      bouwer: ["Zo’n wijkstation zet ongeveer 10 000 volt om naar 400 volt tussen de fasen en 230 volt per fase. Eén station voedt een paar honderd huizen.", "Such a neighbourhood station converts about 10,000 volts to 400 volts between the phases and 230 volts per phase. One station feeds a few hundred houses."],
+      maker: ["Het net heeft drie fasen, elk een derde golf verschoven. Een huis krijgt er meestal één; een fornuis of laadpaal kan er drie gebruiken voor meer vermogen.", "The grid has three phases, each shifted by a third of a wave. A house usually gets one; a cooker or charging point can use three for more power."]
+    },
+    {
+      kop: ["Waar de stroom vandaan komt", "Where the electricity comes from"],
+      tekst: ["Vroeger kwam bijna alle stroom uit centrales die kolen of gas verbrandden. Nu komt steeds meer uit wind en zon. In Nederland komt inmiddels ongeveer de helft van alle stroom uit wind en zon.", "In the past almost all electricity came from power stations that burned coal or gas. Now more and more comes from wind and sun. In the Netherlands about half of all electricity now comes from wind and sun."],
+      bouwer: ["Een gascentrale verbrandt gas om water te koken; de stoom laat een turbine draaien, en die een generator. Een windmolen laat de wind de generator direct draaien. Een zonnepaneel heeft geen draaiend deel.", "A gas power station burns gas to boil water; the steam turns a turbine, and that turns a generator. A wind turbine lets the wind turn the generator directly. A solar panel has no turning part."],
+      maker: ["Een kerncentrale doet hetzelfde als een gascentrale, maar maakt de warmte door atomen te splijten. Bij een gas- of kolencentrale gaat meer dan de helft van de warmte verloren in koelwater en lucht.", "A nuclear power station does the same as a gas power station, but makes the heat by splitting atoms. In a gas or coal power station more than half of the heat is lost in cooling water and air."]
+    },
+    {
+      kop: ["Een vol net", "A full grid"],
+      tekst: ["Op sommige plekken in Nederland is het net vol: de draden en stations kunnen niet meer stroom aan. Dan moet een nieuw bedrijf of zonnepark wachten tot er dikkere kabels liggen. Dat duurt jaren.", "In some places in the Netherlands the grid is full: the wires and stations cannot handle more current. Then a new company or solar park has to wait until thicker cables are laid. That takes years."],
+      bouwer: ["Dat komt doordat iedereen tegelijk meer stroom wil gebruiken en leveren: laadpalen, warmtepompen, zonnepanelen. Het net is gebouwd voor minder.", "That is because everyone wants to use and deliver more electricity at the same time: charging points, heat pumps, solar panels. The grid was built for less."],
+      maker: ["Het probleem is vooral de piek: op een zonnige middag of een koude avond. Wie zijn gebruik naar een rustiger moment schuift, helpt het net zonder dat er nieuwe kabels nodig zijn.", "The problem is mainly the peak: on a sunny afternoon or a cold evening. Whoever shifts their use to a quieter moment helps the grid without new cables being needed."]
+    }
+  ],
+  proef: {
+    w: "netKeten",
+    kop: ["Volg de stroom", "Follow the electricity"],
+    tekst: ["Zet de stappen in de volgorde waarin de stroom van de centrale naar je stopcontact gaat.", "Put the steps in the order in which the electricity goes from the power station to your socket."],
+    opdracht: ["Zet alle zes de stappen in de goede volgorde.", "Put all six steps in the right order."]
+  },
+  vragen: [
+    {
+      q: ["Waarom gaat stroom over lange afstand op heel hoge spanning?", "Why does electricity travel long distances at very high voltage?"],
+      opts: [
+        ["Dan is er minder stroom nodig en gaat er minder verloren", "Then less current is needed and less is lost"],
+        ["Dan gaat de stroom sneller en is hij eerder bij je huis", "Then the current goes faster and reaches your house sooner"],
+        ["Dan is hij veiliger voor wie onder de draden loopt", "Then it is safer for people walking under the wires"],
+        ["Dan kunnen vogels niet meer op de draden zitten", "Then birds can no longer sit on the wires"]
+      ],
+      a: 0,
+      why: ["Het verlies in de draad groeit met de stroom.", "The loss in the wire grows with the current."]
+    },
+    {
+      q: ["Wat doet het groene huisje in je wijk?", "What does the small green building in your neighbourhood do?"],
+      opts: [
+        ["Het zet de spanning omlaag voor de huizen", "It steps the voltage down for the houses"],
+        ["Het maakt stroom", "It makes electricity"],
+        ["Het bewaart stroom voor de nacht", "It stores electricity for the night"],
+        ["Het telt wat elk huis gebruikt", "It counts what each house uses"]
+      ],
+      a: 0,
+      why: ["Er staat een transformator in.", "There is a power transformer in it."]
+    },
+    {
+      q: ["Waarom moeten sommige nieuwe bedrijven wachten op een aansluiting?", "Why do some new companies have to wait for a connection?"],
+      opts: [
+        ["Het net kan daar niet meer stroom aan", "The grid there cannot handle more current"],
+        ["Er is te weinig stroom in het land", "There is too little electricity in the country"],
+        ["Stroom is te duur", "Electricity is too expensive"],
+        ["Ze hebben geen stopcontact", "They have no socket"]
+      ],
+      a: 0,
+      why: ["Dikkere kabels en nieuwe stations leggen duurt jaren.", "Laying thicker cables and new stations takes years."]
+    }
+  ],
+  kern: [
+    ["Over lange afstand gaat stroom op heel hoge spanning, zodat er weinig verloren gaat.", "Over long distances electricity travels at very high voltage, so little is lost."],
+    ["Transformatoren zetten de spanning stap voor stap omlaag tot 230 volt.", "Power transformers step the voltage down step by step to 230 volts."],
+    ["Een vol net kan niet meer stroom aan tot er dikkere kabels liggen.", "A full grid cannot handle more current until thicker cables are laid."]
+  ]
+});

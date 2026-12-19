@@ -1,0 +1,86 @@
+import { les } from '../../les';
+
+export default les({
+  slug: "app-beeld-over-een-draad",
+  titel: ["Beeld over een draad", "Pictures over a wire"],
+  doel: ["Ontdek hoeveel bits er per seconde door een beeldkabel gaan, en waarom 4K veel meer vraagt dan Full HD.", "Discover how many bits per second go through a video cable, and why 4K needs much more than Full HD."],
+  leer: ["Tussen een computer en een scherm gaan de pixels niet ingepakt, maar allemaal: elk pixel, elk beeld. Dat zijn miljarden bits per seconde, verdeeld over een paar draadparen. Een kabel heeft een grens, en die bepaalt welk beeld er door kan.", "Between a computer and a screen the pixels do not go packed, but all of them: every pixel, every picture. That is billions of bits per second, spread over a few pairs of wires. A cable has a limit, and that decides which picture can get through."],
+  kaarten: [
+    {
+      kop: ["Alle pixels, elk beeld", "All pixels, every picture"],
+      tekst: ["Een video op internet is ingepakt. Maar tussen je laptop en het scherm gaat het beeld uitgepakt: elk pixel, zestig keer per seconde. Zo hoeft het scherm niets uit te rekenen en is er geen vertraging. Dat vraagt wel een snelle kabel.", "A video on the internet is packed. But between your laptop and the screen the picture goes unpacked: every pixel, sixty times per second. That way the screen does not have to work anything out and there is no delay. It does take a fast cable."],
+      bouwer: ["Full HD met 60 beelden per seconde en 24 bits per pixel is 1920 keer 1080 keer 24 keer 60: bijna 3 miljard bits per seconde, 3 gigabit per seconde.", "Full HD at 60 pictures per second and 24 bits per pixel is 1920 times 1080 times 24 times 60: almost 3 billion bits per second, 3 gigabits per second."],
+      maker: ["Een kabel stuurt ook de lege tijd tussen de lijnen en de beelden mee, en extra bits om fouten te herkennen. Daardoor ligt wat er echt door de kabel gaat zo’n de helft hoger dan wat de pixels alleen vragen.", "A cable also sends the empty time between the lines and the pictures, and extra bits to recognise errors. That makes what really goes through the cable about half as much again than what the pixels alone need."]
+    },
+    {
+      kop: ["Een paar draadparen", "A few pairs of wires"],
+      tekst: ["In een beeldkabel zitten een paar paren dunne draadjes. Elk paar draagt een eigen stroom bits, ruim een miljard per seconde. Rood, groen en blauw gaan elk over een eigen paar, en een vierde paar geeft de maat aan.", "A video cable contains a few pairs of thin wires. Each pair carries its own stream of bits, over a billion per second. Red, green and blue each go over their own pair, and a fourth pair gives the beat."],
+      bouwer: ["De bekendste beeldkabel heet HDMI. Elk draadpaar stuurt het signaal als verschil tussen twee draden: de ene omhoog als de andere omlaag gaat. Storing raakt beide draden gelijk en valt zo weg.", "The best-known video cable is called HDMI. Each wire pair sends the signal as the difference between two wires: one goes up when the other goes down. Interference hits both wires equally and so cancels out."],
+      maker: ["Om de draden niet te laten opladen, worden de bits eerst omgezet: elke 8 bits worden 10 bits, gekozen zo dat er ongeveer evenveel enen als nullen gaan. Ook zitten er geen lange rijen gelijke bits in, zodat de ontvanger de maat niet kwijtraakt.", "To keep the wires from charging up, the bits are first converted: every 8 bits become 10 bits, chosen so that roughly as many ones as zeros go. There are also no long runs of equal bits, so the receiver does not lose the beat."]
+    },
+    {
+      kop: ["4K vraagt vier keer zoveel", "4K needs four times as much"],
+      tekst: ["Een 4K-beeld heeft vier keer zoveel pixels als Full HD. Met zestig beelden per seconde is dat bijna twaalf miljard bits per seconde. Wil je ook nog 120 beelden per seconde, dan verdubbelt het weer. Een oudere kabel kan dat niet bijhouden.", "A 4K picture has four times as many pixels as Full HD. At sixty pictures per second that is almost twelve billion bits per second. If you also want 120 pictures per second, it doubles again. An older cable cannot keep up."],
+      bouwer: ["Een beeldkabel heeft een maximum aantal bits per seconde. Past het beeld er niet door, dan kiest de computer een lagere resolutie of minder beelden per seconde.", "A video cable has a maximum number of bits per second. If the picture does not fit, the computer chooses a lower resolution or fewer pictures per second."],
+      maker: ["Nieuwere kabels halen meer door de bits sneller te sturen en slimmer te coderen: 16 van de 18 bits zijn dan echte gegevens in plaats van 8 van de 10. Soms wordt het beeld ook licht ingepakt, met een codec die je niet ziet.", "Newer cables achieve more by sending the bits faster and coding them more cleverly: 16 out of 18 bits are then real data instead of 8 out of 10. Sometimes the picture is also lightly packed, with a codec you cannot see."]
+    },
+    {
+      kop: ["Geluid en afspraken mee", "Sound and agreements too"],
+      tekst: ["Door dezelfde kabel gaat ook het geluid, verstopt in de lege tijd tussen de lijnen. En de apparaten praten met elkaar: het scherm vertelt welke beelden het aankan, en de tv kan met één afstandsbediening ook de versterker aanzetten.", "The sound also goes through the same cable, hidden in the empty time between the lines. And the devices talk to each other: the screen tells which pictures it can handle, and the TV can switch the amplifier on with one remote control too."],
+      bouwer: ["Bij het aansluiten leest de computer een klein lijstje uit het scherm: merk, resolutie, beelden per seconde. Daarom staat een nieuw scherm meteen goed ingesteld.", "When connecting, the computer reads a small list from the screen: make, resolution, pictures per second. That is why a new screen is immediately set up correctly."],
+      maker: ["Films worden vaak versleuteld door de kabel gestuurd, zodat niemand ze onderweg kan opnemen. Werkt die afspraak niet, dan blijft het scherm zwart, ook al is de kabel in orde.", "Films are often sent encrypted through the cable, so nobody can record them on the way. If that agreement fails, the screen stays black, even though the cable is fine."]
+    },
+    {
+      kop: ["Lang of draadloos", "Long or wireless"],
+      tekst: ["Een dunne koperen beeldkabel werkt tot zo’n vijf meter. Daarna vervormen de snelle bits te veel. Voor langere afstanden gebruik je glasvezel in de kabel, of een kastje dat het beeld inpakt en via een netwerkkabel of wifi verstuurt.", "A thin copper video cable works up to about five metres. After that the fast bits get too distorted. For longer distances you use fibre in the cable, or a box that packs the picture and sends it via a network cable or wifi."],
+      bouwer: ["Hoe sneller de bits, hoe meer de koperen draad ze uitsmeert. Actieve kabels hebben een chipje in de stekker dat het signaal oppept, zodat ze verder komen.", "The faster the bits, the more the copper wire smears them. Active cables have a chip in the plug that boosts the signal, so they reach further."],
+      maker: ["Draadloos beeld delen naar een tv pakt het beeld in met een videocodec. Dat geeft een kleine vertraging: prima voor een film, maar bij een snel spel merk je het.", "Sharing a picture wirelessly to a TV packs the picture with a video codec. That gives a small delay: fine for a film, but with a fast game you notice it."]
+    }
+  ],
+  proef: {
+    w: "kabel",
+    kop: ["Past het door de kabel?", "Does it fit through the cable?"],
+    tekst: ["De kabel haalt 18 gigabit per seconde. Kies de resolutie en het aantal beelden per seconde, en kijk of het past.", "The cable manages 18 gigabits per second. Choose the resolution and the number of pictures per second, and see whether it fits."],
+    opdracht: ["Kies het mooiste beeld dat nog door de kabel past.", "Choose the best picture that still fits through the cable."]
+  },
+  vragen: [
+    {
+      q: ["Waarom gaat het beeld tussen laptop en scherm uitgepakt?", "Why does the picture go unpacked between laptop and screen?"],
+      opts: [
+        ["Dan hoeft het scherm niets uit te pakken: geen vertraging", "Then the screen need not unpack it, so there is no delay"],
+        ["Ingepakt beeld gaat niet door koper, alleen door wifi", "Packed pictures cannot travel through copper, only over wifi"],
+        ["Uitgepakt beeld is kleiner en past beter door de kabel", "Unpacked pictures are smaller and fit through the cable better"],
+        ["Een scherm heeft geen chip en kan dus niets rekenen", "A screen has no chip, so it cannot work anything out"]
+      ],
+      a: 0,
+      why: ["Een snelle kabel is goedkoper dan vertraging bij elk beeld.", "A fast cable is cheaper than a delay with every picture."]
+    },
+    {
+      q: ["Hoeveel meer bits per seconde vraagt 4K dan Full HD, bij hetzelfde aantal beelden?", "How many more bits per second does 4K need than Full HD, at the same number of pictures?"],
+      opts: [
+        ["Vier keer zoveel", "Four times as many"],
+        ["Twee keer zoveel", "Twice as many"],
+        ["Evenveel", "The same"],
+        ["Zestien keer zoveel", "Sixteen times as many"]
+      ],
+      a: 0,
+      why: ["Twee keer zo breed en twee keer zo hoog is vier keer zoveel pixels.", "Twice as wide and twice as high is four times as many pixels."]
+    },
+    {
+      q: ["Waarom stuurt een draadpaar het signaal als verschil tussen twee draden?", "Why does a wire pair send the signal as the difference between two wires?"],
+      opts: [
+        ["Storing raakt beide draden gelijk en valt zo weg", "Interference hits both wires equally and so cancels out"],
+        ["Zo is er maar half zoveel koper nodig in de kabel", "That way only half as much copper is needed in the cable"],
+        ["De tweede draad stuurt het geluid naast het beeld mee", "The second wire carries the sound alongside the picture"],
+        ["Zo kan de stroom heen en terug zonder dat de kabel warm wordt", "That way current can go there and back without the cable warming up"]
+      ],
+      a: 0,
+      why: ["Wat beide draden even hard raakt, zit niet in het verschil.", "What hits both wires equally is not in the difference."]
+    }
+  ],
+  kern: [
+    ["Naar een scherm gaat elk pixel van elk beeld, niet ingepakt.", "Every pixel of every picture goes to a screen, unpacked."],
+    ["Dat zijn miljarden bits per seconde over een paar draadparen.", "That is billions of bits per second over a few pairs of wires."],
+    ["Wat de kabel haalt, bepaalt welke resolutie en hoeveel beelden per seconde passen.", "What the cable manages decides which resolution and how many pictures per second fit."]
+  ]
+});

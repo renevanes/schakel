@@ -1,0 +1,86 @@
+import { les } from '../../les';
+
+export default les({
+  slug: "app-een-echo",
+  titel: ["Een echo", "An ultrasound scan"],
+  doel: ["Ontdek hoe geluid dat je niet hoort een bewegend beeld van binnen maakt, zonder straling.", "Discover how sound you cannot hear makes a moving picture of the inside, without radiation."],
+  leer: ["Een echo gebruikt geluid dat zo hoog is dat je het niet hoort: ultrageluid. Een kop op je huid zendt korte piepjes je lichaam in. Waar weefsel verandert, kaatst een deel terug. Uit de tijd tot de echo terugkomt, rekent het apparaat uit hoe diep die grens ligt. Zo bouwt het lijn voor lijn een beeld op, tientallen keren per seconde, en zie je een hart kloppen of een baby bewegen.", "An ultrasound scan uses sound so high you cannot hear it: ultrasound. A probe on your skin sends short beeps into your body. Where tissue changes, part of it bounces back. From the time until the echo returns, the device works out how deep that boundary is. That way it builds a picture line by line, dozens of times per second, and you see a heart beat or a baby move."],
+  kaarten: [
+    {
+      kop: ["Geluid dat je niet hoort", "Sound you cannot hear"],
+      tekst: ["Jij hoort tonen tot ongeveer 20 000 trillingen per seconde. Een echo-apparaat gebruikt geluid van een paar miljoen trillingen per seconde: ultrageluid. Dat hoor je niet, en het is onschadelijk.", "You hear tones up to about 20,000 vibrations per second. An ultrasound device uses sound of a few million vibrations per second: ultrasound. You do not hear it, and it is harmless."],
+      bouwer: ["Het is dezelfde truc als bij een vleermuis of het sonar van een schip: geluid sturen en luisteren naar de echo. Alleen gaat het hier om millimeters in plaats van meters.", "It is the same trick as a bat or a ship’s sonar: sending sound and listening for the echo. Only here it is about millimetres instead of metres."],
+      maker: ["Gangbaar is 2 tot 15 megahertz. Een hogere frequentie geeft een scherper beeld, maar komt minder diep: voor een pees in je pols 12 MHz, voor organen in je buik 3 MHz. Het geluid is zo kort (een paar trillingen per piepje) zodat echo’s van dicht bij elkaar liggende grenzen niet door elkaar lopen.", "Common is 2 to 15 megahertz. A higher frequency gives a sharper picture, but reaches less deep: for a tendon in your wrist 12 MHz, for organs in your belly 3 MHz. The sound is so short (a few vibrations per beep) so that echoes from boundaries close together do not run into each other."]
+    },
+    {
+      kop: ["Een kop die zendt en luistert", "A probe that sends and listens"],
+      tekst: ["De kop die over je huid gaat, bevat een rij piepkleine kristalletjes. Krijgen ze een stroomstootje, dan trillen ze en maken ze geluid. Komt er een echo terug, dan trillen ze weer en maken ze zelf een klein stroompje.", "The probe that moves over your skin contains a row of tiny crystals. When they get a pulse of current, they vibrate and make sound. When an echo comes back, they vibrate again and make a small current themselves."],
+      bouwer: ["Tussen kop en huid komt een laagje gel. Zonder gel zit er lucht tussen, en lucht kaatst bijna al het geluid terug: dan komt er niets je lichaam in.", "Between the probe and the skin goes a layer of gel. Without gel there is air in between, and air bounces almost all the sound back: then nothing gets into your body."],
+      maker: ["Die kristallen zijn piëzo-elektrisch, net als de zoemer op een printplaat. Een moderne kop heeft 128 tot 256 elementjes; door ze met kleine tijdsverschillen aan te sturen, richt het apparaat de geluidsbundel en stelt het scherp op een diepte (beamforming).", "Those crystals are piezoelectric, just like the buzzer on a circuit board. A modern probe has 128 to 256 little elements; by driving them with small time differences, the device steers the sound beam and focuses at a depth (beamforming)."]
+    },
+    {
+      kop: ["Tijd is diepte", "Time is depth"],
+      tekst: ["Geluid gaat door je lichaam met ongeveer 1540 meter per seconde. Het apparaat meet hoe lang een echo erover doet. Heen en terug duurt twee keer zo lang als de weg naar de grens, dus de diepte is de helft van tijd maal snelheid.", "Sound travels through your body at about 1540 metres per second. The device measures how long an echo takes. There and back takes twice as long as the way to the boundary, so the depth is half of time times speed."],
+      bouwer: ["1540 meter per seconde is 1,54 millimeter per microseconde, een miljoenste seconde. Komt een echo na 26 microseconden terug, dan ligt de grens op 26 × 1,54 ÷ 2 = 20 millimeter diep.", "1540 metres per second is 1.54 millimetres per microsecond, a millionth of a second. If an echo comes back after 26 microseconds, the boundary lies 26 × 1.54 ÷ 2 = 20 millimetres deep."],
+      maker: ["Het apparaat gaat uit van 1540 m/s, maar in vet is het rond 1450 en in bot rond 4000. Daardoor kan een grens iets verschoven lijken. Hoe sterk een echo is, hangt af van het verschil in akoestische impedantie tussen twee weefsels.", "The device assumes 1540 m/s, but in fat it is around 1450 and in bone around 4000. That can make a boundary seem slightly shifted. How strong an echo is depends on the difference in acoustic impedance between two tissues."]
+    },
+    {
+      kop: ["Lijn voor lijn een bewegend beeld", "Line by line a moving picture"],
+      tekst: ["Elke echo geeft één lijn: hoe diep de grenzen liggen en hoe sterk ze terugkaatsen. Het apparaat zet honderden lijnen naast elkaar tot een beeld, en doet dat tientallen keren per seconde. Zo zie je beweging.", "Every echo gives one line: how deep the boundaries lie and how strongly they bounce back. The device puts hundreds of lines side by side into a picture, and does that dozens of times per second. That way you see movement."],
+      bouwer: ["Een sterke echo wordt wit, geen echo zwart. Vocht, zoals in een blaas of rond een baby, kaatst weinig terug en is donker. Bot kaatst bijna alles terug en laat daarachter een schaduw.", "A strong echo becomes white, no echo black. Fluid, such as in a bladder or around a baby, bounces little back and is dark. Bone bounces almost everything back and leaves a shadow behind it."],
+      maker: ["Met het dopplereffect meet een echo ook hoe snel bloed stroomt: geluid dat terugkaatst van bloed dat naar de kop toe stroomt, komt iets hoger terug. Het apparaat kleurt dat rood of blauw. Zo vind je een vernauwing in een bloedvat.", "With the Doppler effect an ultrasound scan also measures how fast blood flows: sound bouncing off blood flowing towards the probe comes back slightly higher. The device colours that red or blue. That way you find a narrowing in a blood vessel."]
+    },
+    {
+      kop: ["Een voorbeeld: de twintigwekenecho", "An example: the twenty-week scan"],
+      tekst: ["Bij een zwangerschap kijkt de echoscopist rond twintig weken naar de baby. Op het scherm zie je het hartje kloppen en de armen bewegen. Omdat er geen straling bij komt, kan dat veilig.", "During a pregnancy the sonographer looks at the baby at around twenty weeks. On the screen you see the little heart beat and the arms move. Because no radiation is involved, that is safe."],
+      bouwer: ["De echoscopist meet het hoofd, de buik en een bovenbeen op het scherm. Uit die maten volgt hoe groot de baby is voor zijn leeftijd.", "The sonographer measures the head, the belly and a thigh bone on the screen. From those measurements follows how big the baby is for its age."],
+      maker: ["Een 3D-echo maakt veel plakjes en rekent daar een oppervlak uit. De kop kantelt de bundel daarvoor in twee richtingen. Een 4D-echo is een 3D-echo die beweegt.", "A 3D scan makes many slices and works out a surface from them. The probe tilts the beam in two directions for that. A 4D scan is a 3D scan that moves."]
+    }
+  ],
+  proef: {
+    w: "echoDiepte",
+    kop: ["Proefje: hoe diep?", "Try it: how deep?"],
+    tekst: ["Geluid gaat 1,54 millimeter per microseconde door je lichaam, heen en terug. Reken uit hoe diep de grens ligt.", "Sound travels 1.54 millimetres per microsecond through your body, there and back. Work out how deep the boundary lies."],
+    opdracht: ["Reken alle vier de diepten goed uit.", "Work out all four depths correctly."]
+  },
+  vragen: [
+    {
+      q: ["Waarom komt er gel tussen de kop en je huid?", "Why does gel go between the probe and your skin?"],
+      opts: [
+        ["Lucht zou bijna al het geluid terugkaatsen", "Air would bounce almost all the sound back"],
+        ["De gel maakt het geluid hoger en scherper", "The gel makes the sound higher and sharper"],
+        ["Zodat de kop niet te warm wordt op de huid", "So the probe does not get too hot on the skin"],
+        ["De gel geeft het beeld zijn kleuren", "The gel gives the picture its colours"]
+      ],
+      a: 0,
+      why: ["Zonder gel komt het geluid je lichaam niet in.", "Without gel the sound does not get into your body."]
+    },
+    {
+      q: ["Hoe weet een echo-apparaat hoe diep iets ligt?", "How does an ultrasound device know how deep something is?"],
+      opts: [
+        ["Uit de tijd tot de echo terugkomt", "From the time until the echo returns"],
+        ["Uit de kleur van het weefsel", "From the colour of the tissue"],
+        ["Uit hoe hard je op de kop drukt", "From how hard you press on the probe"],
+        ["Uit de warmte die terugkomt", "From the heat that comes back"]
+      ],
+      a: 0,
+      why: ["Tijd maal snelheid, gedeeld door twee voor heen en terug.", "Time times speed, divided by two for there and back."]
+    },
+    {
+      q: ["Zet de stappen van één lijn op het echobeeld in volgorde.", "Put the steps of one line on the ultrasound picture in order."],
+      opts: [
+        ["De kristallen krijgen een stroomstootje", "The crystals get a pulse of current"],
+        ["Een piepje gaat je lichaam in", "A beep goes into your body"],
+        ["Bij een grens kaatst een deel terug", "At a boundary part of it bounces back"],
+        ["De kristallen vangen de echo op", "The crystals pick up the echo"]
+      ],
+      why: ["Eerst zenden, dan terugkaatsen en opvangen, en dan volgt uit de tijd de diepte.", "Send, bounce back, pick up: and then the depth from the time."],
+      kind: "order"
+    }
+  ],
+  kern: [
+    ["Een echo gebruikt ultrageluid dat je niet hoort, zonder straling.", "An ultrasound scan uses sound you cannot hear, without radiation."],
+    ["Uit de tijd tot de echo terugkomt volgt de diepte: tijd maal snelheid, gedeeld door twee.", "The depth follows from the time until the echo returns: time times speed, divided by two."],
+    ["Gel houdt de lucht weg, want lucht kaatst bijna al het geluid terug.", "Gel keeps the air away, because air bounces almost all the sound back."]
+  ]
+});

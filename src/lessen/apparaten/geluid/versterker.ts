@@ -1,0 +1,86 @@
+import { les } from '../../les';
+
+export default les({
+  slug: "app-versterker",
+  titel: ["Zachtjes harder maken", "Making quiet things louder"],
+  doel: ["Ontdek hoe een versterker een piepklein signaal groot maakt zonder de vorm te veranderen, en wat er gebeurt als je te ver gaat.", "Discover how an amplifier makes a tiny signal big without changing its shape, and what happens when you go too far."],
+  leer: ["Een versterker gebruikt het kleine signaal om de grote stroom uit de voeding in hetzelfde patroon door te laten. Hij kan nooit verder dan zijn voeding: dan worden de toppen afgeplat en klinkt het vervormd.", "An amplifier uses the small signal to let the large current from the supply through in the same pattern. It can never go beyond its supply: then the peaks are flattened and it sounds distorted."],
+  kaarten: [
+    {
+      kop: ["Te zwak om te horen", "Too weak to hear"],
+      tekst: ["Het signaal uit een microfoon of een gitaarsnaar is piepklein, een paar duizendste volt. Daar beweegt geen luidspreker van. Een versterker maakt van dat kleine signaal een groot signaal met precies dezelfde vorm.", "The signal from a microphone or a guitar string is tiny, a few thousandths of a volt. That does not move a loudspeaker. An amplifier turns that small signal into a big signal with exactly the same shape."],
+      bouwer: ["Een versterker neemt energie uit de voeding en gebruikt het kleine ingangssignaal om die energie in het goede patroon door te laten. De versterkingsfactor zegt hoeveel keer groter de uitgang is dan de ingang.", "An amplifier takes energy from the supply and uses the small input signal to let that energy through in the right pattern. The gain says how many times bigger the output is than the input."],
+      maker: ["Spanningsversterking is uitgangsspanning gedeeld door ingangsspanning. Een microfoonversterker haalt zo’n 1000 keer (60 dB); een eindversterker levert daarna de stroom om een luidspreker van 4 of 8 ohm te laten bewegen.", "Voltage gain is output voltage divided by input voltage. A microphone amplifier reaches about 1000 times (60 dB); a power amplifier then delivers the current to move a loudspeaker of 4 or 8 ohms."]
+    },
+    {
+      kop: ["Een kraan voor stroom", "A tap for current"],
+      tekst: ["Het hart van een versterker is een stroomdeurtje (transistor). Een klein stroompje op het stuurpootje bepaalt hoeveel grote stroom erdoor mag, zoals een kleine hand die een grote kraan opendraait. Volgt het kleine stroompje de golf, dan doet de grote stroom dat ook.", "The heart of an amplifier is a valve (transistor). A small current on the control leg decides how much large current may pass, like a small hand opening a big tap. If the small current follows the wave, the large current does too."],
+      bouwer: ["In een transistor is de stroom door de collector ongeveer 100 tot 300 keer de stroom in de basis. Een stroomrem in die grote stroom zet hem om in een grote spanning: het versterkte signaal.", "In a transistor the current through the collector is about 100 to 300 times the current into the base. A brake in that large current turns it into a large voltage: the amplified signal."],
+      maker: ["Een versterker zet de transistor eerst halverwege open, het werkpunt, zodat de golf zowel omhoog als omlaag ruimte heeft. Staat hij helemaal open (verzadiging) of helemaal dicht, dan volgt de uitgang de golf niet meer.", "An amplifier first sets the transistor half open, the operating point, so the wave has room both up and down. If it is fully open (saturation) or fully closed, the output no longer follows the wave."]
+    },
+    {
+      kop: ["Niet verder dan de voeding", "Not beyond the supply"],
+      tekst: ["Een versterker kan nooit meer spanning maken dan zijn voeding geeft. Draai je hem te ver open, dan worden de toppen van de golf afgeplat. Dat klinkt kraakerig en vervormd. Dat heet afkappen. Gitaristen doen het soms expres: dan heet het overstuurd.", "An amplifier can never make more voltage than its supply gives. Turn it up too far, and the peaks of the wave are flattened. That sounds crackly and distorted. That is called clipping. Guitarists sometimes do it on purpose: then it is called overdriven."],
+      bouwer: ["Afplatten heet afkappen (clipping). Een afgeplatte golf lijkt op een blokgolf en krijgt er veel boventonen bij, daarom klinkt het rauw. Een goede versterker houdt ruimte over: de grootste piek blijft onder de voedingsspanning.", "Flattening is called clipping. A flattened wave looks like a square wave and gains many overtones, which is why it sounds raw. A good amplifier keeps room to spare: the biggest peak stays below the supply voltage."],
+      maker: ["Muziek heeft korte pieken die tien keer zo hoog zijn als het gemiddelde. Een versterker van 10 watt die gemiddeld 1 watt geeft, kapt die pieken al af. Daarom zijn versterkers sterker dan je zou denken.", "Music has short peaks ten times as high as the average. An amplifier of 10 watts that gives 1 watt on average already clips those peaks. That is why amplifiers are more powerful than you might think."]
+    },
+    {
+      kop: ["Zichzelf verbeteren", "Correcting itself"],
+      tekst: ["Geen stroomdeurtje versterkt helemaal recht. Daarom sturen versterkers een klein stukje van de uitgang terug naar de ingang. Zo merken ze hun eigen fouten en verbeteren ze die meteen. Dat heet tegenkoppeling.", "No valve amplifies perfectly straight. That is why amplifiers send a small part of the output back to the input. That way they notice their own errors and correct them straight away. That is called negative feedback."],
+      bouwer: ["Het teruggestuurde stukje wordt van de ingang afgetrokken. De versterking wordt kleiner, maar veel zuiverer en vaster, en hangt bijna alleen nog af van twee stroomremmen.", "The part sent back is subtracted from the input. The gain gets smaller, but much cleaner and more stable, and depends almost only on two brakes."],
+      maker: ["Met een versterkerchip (opamp) is de versterking dan 1 plus de verhouding van twee weerstanden. Tegenkoppeling is het omgekeerde van rondzingen: daar wordt het teruggestuurde stukje opgeteld in plaats van afgetrokken.", "With an amplifier chip (op-amp) the gain is then 1 plus the ratio of two resistors. Negative feedback is the opposite of feedback howl: there the part sent back is added instead of subtracted."]
+    },
+    {
+      kop: ["Zuinig versterken", "Amplifying efficiently"],
+      tekst: ["Een draadloze speaker versterkt anders. Hij schakelt de stroom heel snel aan en uit, honderdduizenden keren per seconde. Hoe lang hij telkens aan is, volgt de golf. Een spoeltje en een emmertje strijken het weer glad. Dat is veel zuiniger.", "A wireless speaker amplifies differently. It switches the current on and off very fast, hundreds of thousands of times per second. How long it is on each time follows the wave. A coil and a bucket smooth it again. That is much more efficient."],
+      bouwer: ["Dit heet een schakelende versterker. Hij gebruikt dezelfde truc als een lampje half aan (PWM): niet de spanning verandert, maar hoe lang de uitgang aan staat. Omdat een open of dichte schakelaar bijna niet warm wordt, gaat weinig energie verloren.", "This is called a switching amplifier. It uses the same trick as a light half on (PWM): not the voltage changes, but how long the output stays on. Because an open or closed switch hardly gets warm, little energy is lost."],
+      maker: ["Een gewone versterker zet vaak de helft van zijn energie om in warmte; een schakelende haalt meer dan 90 procent. Daarom kan een kleine speaker op een accu urenlang hard spelen zonder koelvinnen.", "An ordinary amplifier often turns half its energy into heat; a switching one reaches more than 90 percent. That is why a small speaker on a battery can play loudly for hours without cooling fins."]
+    }
+  ],
+  proef: {
+    w: "versterker",
+    kop: ["Zo hard mogelijk, zonder kraken", "As loud as possible, without crackle"],
+    tekst: ["Uit de microfoon komt een golf van 0,3 volt, de voeding is 5 volt. Schuif aan de versterking en kijk naar de golf die eruit komt.", "From the microphone comes a wave of 0.3 volts, the supply is 5 volts. Slide the gain and watch the wave that comes out."],
+    opdracht: ["Maak de golf zo groot mogelijk zonder dat de toppen afgeplat worden.", "Make the wave as big as possible without the peaks getting flattened."]
+  },
+  vragen: [
+    {
+      q: ["Wat doet een versterker met een zwak signaal?", "What does an amplifier do with a weak signal?"],
+      opts: [
+        ["Hij laat stroom uit de voeding door in hetzelfde patroon, maar veel groter", "It lets current from the supply through in the same pattern, but much bigger"],
+        ["Hij maakt de golf sneller, zodat de toon hoger en beter hoorbaar wordt", "It makes the wave faster, so the tone gets higher and easier to hear"],
+        ["Hij maakt zelf extra energie, en heeft daar geen voeding voor nodig", "It makes extra energy by itself, so it does not need a supply for that"],
+        ["Hij haalt de boventonen eruit, zodat alleen een harde grondtoon overblijft", "It removes the overtones, so only a loud fundamental is left"]
+      ],
+      a: 0,
+      why: ["De energie komt uit de voeding. Het kleine signaal bepaalt alleen het patroon.", "The energy comes from the supply. The small signal only decides the pattern."]
+    },
+    {
+      q: ["Je draait een versterker te ver open. Waarom gaat het kraken?", "You turn an amplifier up too far. Why does it start to crackle?"],
+      opts: [
+        ["De golf kan niet hoger dan de voeding en wordt afgeplat", "The wave cannot go higher than the supply and gets flattened"],
+        ["De luidspreker gaat sneller trillen dan hij aankan en scheurt", "The loudspeaker vibrates faster than it can handle and tears"],
+        ["De golf wordt zo groot dat hij ook van toon verandert", "The wave gets so big that its pitch changes as well"],
+        ["De batterij wordt warm en geeft dan haperende stroom", "The battery gets warm and then gives stuttering current"]
+      ],
+      a: 0,
+      why: ["Afgeplatte toppen lijken op een blokgolf vol scherpe boventonen.", "Flattened peaks look like a square wave full of sharp overtones."]
+    },
+    {
+      q: ["Waarom kan een kleine draadloze speaker zo lang spelen op een accu?", "Why can a small wireless speaker play so long on a battery?"],
+      opts: [
+        ["Hij schakelt snel aan en uit, en dat kost bijna geen warmte", "It switches on and off fast, and that wastes almost no heat"],
+        ["Hij speelt alleen zachte muziek, en zacht kost bijna geen stroom", "It only plays soft music, and soft costs almost no current"],
+        ["Hij heeft geen versterker nodig, want het signaal is al groot genoeg", "It needs no amplifier, because the signal is already big enough"],
+        ["De accu laadt zichzelf weer op door het trillen van het geluid", "The battery charges itself again from the vibrating of the sound"]
+      ],
+      a: 0,
+      why: ["Een schakelende versterker haalt meer dan 90 procent; een gewone verliest vaak de helft als warmte.", "A switching amplifier reaches more than 90 percent; an ordinary one often loses half as heat."]
+    }
+  ],
+  kern: [
+    ["Een versterker laat stroom uit de voeding door in het patroon van het kleine signaal.", "An amplifier lets current from the supply through in the pattern of the small signal."],
+    ["Verder dan de voeding kan niet: dan worden de toppen afgeplat en kraakt het.", "Beyond the supply is impossible: then the peaks get flattened and it crackles."],
+    ["Een schakelende versterker gaat snel aan en uit en verliest bijna geen warmte.", "A switching amplifier goes on and off fast and loses almost no heat."]
+  ]
+});

@@ -1,0 +1,86 @@
+import { les } from '../../les';
+
+export default les({
+  slug: "app-de-wasmachine",
+  titel: ["De wasmachine", "The washing machine"],
+  doel: ["Ontdek hoe een wasmachine stap voor stap een programma doorloopt, en bij elke gebeurtenis weet wat hij daarna moet doen.", "Discover how a washing machine goes through a programme step by step, and knows at every event what to do next."],
+  leer: ["Een wasmachine is steeds in één stand: vullen, wassen, pompen, centrifugeren. In elke stand wacht hij op iets: water hoog genoeg, tijd om, trommel leeg. Gebeurt dat, dan gaat hij naar de volgende stand. Zo’n schema heet een toestandsmachine.", "A washing machine is always in one state: filling, washing, pumping, spinning. In each state it waits for something: water high enough, time up, drum empty. When that happens, it goes to the next state. Such a scheme is called a state machine."],
+  kaarten: [
+    {
+      kop: ["Eén stand tegelijk", "One state at a time"],
+      tekst: ["Een wasmachine doet nooit alles tegelijk. Hij vult eerst, dan wast hij, dan pompt hij het water weg, dan centrifugeert hij. Elke stap is een stand. Een chip onthoudt in welke stand hij nu is.", "A washing machine never does everything at once. It fills first, then washes, then pumps the water away, then spins. Each step is a state. A chip remembers which state it is in now."],
+      bouwer: ["In elke stand staat vast wat de machine doet: welke klep open is, hoe de trommel draait, of de pomp loopt. En er staat vast waar hij op wacht om verder te gaan.", "In each state it is fixed what the machine does: which water valve is open, how the drum turns, whether the pump runs. And it is fixed what it waits for to move on."],
+      maker: ["Een toestandsmachine bestaat uit standen en overgangen. Een overgang zegt: in deze stand, bij deze gebeurtenis, ga naar die stand. Verkeerslichten, liften en automaten werken ook zo.", "A state machine consists of states and transitions. A transition says: in this state, on this event, go to that state. Traffic lights, lifts and vending machines work like this too."]
+    },
+    {
+      kop: ["Sensoren vertellen wat er gebeurt", "Sensors tell what happens"],
+      tekst: ["Hoe weet de machine dat er genoeg water in zit? Een slangetje loopt van de trommel naar een drukmeter. Hoe meer water, hoe hoger de druk. Bij genoeg druk gaat de machine van vullen naar wassen.", "How does the machine know there is enough water in it? A little hose runs from the drum to a pressure meter. The more water, the higher the pressure. At enough pressure the machine goes from filling to washing."],
+      bouwer: ["Een temperatuurmeter in het water zegt wanneer het warm genoeg is. Een slot op de deur meldt of hij dicht is. Een teller van de motor meet hoe snel de trommel draait.", "A temperature meter in the water says when it is warm enough. A lock on the door reports whether it is closed. A counter on the motor measures how fast the drum turns."],
+      maker: ["De temperatuurmeter is meestal een stroomrem die van waarde verandert met de warmte. De chip meet de spanning erover en rekent er graden van.", "The temperature meter is usually a brake whose value changes with heat. The chip measures the voltage across it and turns it into degrees."]
+    },
+    {
+      kop: ["Tijd als gebeurtenis", "Time as an event"],
+      tekst: ["Niet elke stap wacht op een sensor. Wassen duurt bijvoorbeeld twintig minuten. De chip telt de tijd, en als die om is, is dat ook een gebeurtenis: tijd om, door naar spoelen.", "Not every step waits for a sensor. Washing lasts twenty minutes, for example. The chip counts the time, and when it is up, that is also an event: time up, on to rinsing."],
+      bouwer: ["Een programmakeuze verandert alleen de getallen: hoe warm, hoe lang, hoe snel centrifugeren. De standen en overgangen blijven hetzelfde.", "A choice of programme only changes the numbers: how warm, how long, how fast to spin. The states and transitions stay the same."],
+      maker: ["Vroeger deed een draaiende schijf met nokjes dit: een klein motortje draaide hem langzaam rond, en elk nokje zette een schakelaar om. Je hoorde hem tikken. Nu doet een chip hetzelfde met een tabel.", "In the past a rotating disc with cams did this: a little motor turned it slowly, and each cam flipped a switch. You heard it tick. Now a chip does the same with a table."]
+    },
+    {
+      kop: ["Wat als de deur opengaat", "What if the door opens"],
+      tekst: ["Een goede toestandsmachine weet ook wat hij moet doen bij iets onverwachts. Gaat de deur open, dan stopt alles. Raakt de afvoer verstopt, dan blijft het pompen te lang duren en geeft de machine een foutcode.", "A good state machine also knows what to do with something unexpected. If the door opens, everything stops. If the drain gets blocked, pumping takes too long and the machine gives an error code."],
+      bouwer: ["Daarvoor heeft bijna elke stand een tijdslimiet. Duurt vullen langer dan een paar minuten, dan staat de kraan dicht of is de slang geknikt. De machine gaat dan naar een foutstand.", "For that almost every state has a time limit. If filling takes longer than a few minutes, the tap is closed or the hose is kinked. The machine then goes to an error state."],
+      maker: ["Zo’n tijdslimiet voorkomt dat een machine eeuwig blijft wachten. In computers heet dat een time-out, en het zit in bijna alles wat op iets anders wacht.", "Such a time limit prevents a machine from waiting forever. In computers that is called a time-out, and it is in almost everything that waits for something else."]
+    },
+    {
+      kop: ["Centrifugeren", "Spinning"],
+      tekst: ["Bij het centrifugeren draait de trommel zo snel dat het water naar buiten wordt geslingerd, door de gaatjes heen. Als de was scheef ligt, gaat de machine schudden. Dan draait hij even langzaam om de was beter te verdelen.", "When spinning, the drum turns so fast that the water is flung outwards, through the holes. If the laundry lies unevenly, the machine starts shaking. Then it turns slowly for a while to spread the laundry better."],
+      bouwer: ["De chip merkt scheve was aan de motor: die moet bij elk rondje harder en dan weer zachter duwen. Pas als dat rustig is, gaat hij naar volle snelheid.", "The chip notices uneven laundry from the motor: it has to push harder and then gentler again on each turn. Only when that is calm does it go to full speed."],
+      maker: ["Bij 1400 toeren per minuut wordt de was aan de rand van de trommel zo’n 500 keer zo zwaar getrokken als door de zwaartekracht. Dat perst het meeste water eruit.", "At 1400 revolutions per minute the laundry at the edge of the drum is pulled about 500 times as hard as by gravity. That squeezes most of the water out."]
+    }
+  ],
+  proef: {
+    w: "wasStanden",
+    kop: ["Wat komt hierna?", "What comes next?"],
+    tekst: ["Je ziet de stand van de machine en wat er gebeurt. Kies naar welke stand hij gaat.", "You see the state of the machine and what happens. Choose which state it goes to."],
+    opdracht: ["Doorloop het hele programma.", "Go through the whole programme."]
+  },
+  vragen: [
+    {
+      q: ["Wat is een toestandsmachine?", "What is a state machine?"],
+      opts: [
+        ["Standen waarbij een gebeurtenis bepaalt welke stand de volgende is", "States where an event decides which state comes next"],
+        ["Een machine die alles tegelijk doet om tijd te sparen", "A machine that does everything at once to save time"],
+        ["Een machine die steeds dezelfde stap herhaalt tot je hem uitzet", "A machine that keeps repeating the same step until you switch it off"],
+        ["Een machine die de staat bestuurt, zoals een regering", "A machine that runs the country, like a government"]
+      ],
+      a: 0,
+      why: ["Een wasmachine, een lift en verkeerslichten werken zo.", "A washing machine, a lift and traffic lights work like this."]
+    },
+    {
+      q: ["Zet de standen van een wasbeurt op volgorde.", "Put the states of a wash in order."],
+      opts: [
+        ["Vullen, tot de drukmeter genoeg water meldt", "Filling, until the pressure meter reports enough water"],
+        ["Wassen, tot de tijd om is", "Washing, until the time is up"],
+        ["Het water wegpompen", "Pumping the water away"],
+        ["Centrifugeren", "Spinning"]
+      ],
+      why: ["Elke stand eindigt met een gebeurtenis, zoals genoeg druk of de tijd is om. Dan gaat de machine naar de volgende stand.", "Each state ends with an event, such as enough pressure or time up. Then the machine goes to the next state."],
+      kind: "order"
+    },
+    {
+      q: ["Waarom heeft bijna elke stand een tijdslimiet?", "Why does almost every state have a time limit?"],
+      opts: [
+        ["Zodat de machine niet eeuwig wacht als er iets mis is", "So the machine does not wait forever if something is wrong"],
+        ["Om stroom te sparen, want elke stand kost stroom", "To save electricity, because every state uses power"],
+        ["Omdat de was anders kreukt als hij te lang nat blijft", "Because otherwise the laundry creases if it stays wet too long"],
+        ["Om op het schermpje te tonen hoe lang het nog duurt", "To show on the display how long it still takes"]
+      ],
+      a: 0,
+      why: ["Na te lang wachten gaat hij naar een foutstand.", "After waiting too long it goes to an error state."]
+    }
+  ],
+  kern: [
+    ["Een wasmachine is steeds in één stand.", "A washing machine is always in one state."],
+    ["Een gebeurtenis, van een sensor of de klok, brengt hem naar de volgende stand.", "An event, from a sensor or the clock, takes it to the next state."],
+    ["Standen met overgangen heten een toestandsmachine.", "States with transitions are called a state machine."]
+  ]
+});

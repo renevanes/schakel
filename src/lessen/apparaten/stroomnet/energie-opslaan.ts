@@ -1,0 +1,86 @@
+import { les } from '../../les';
+
+export default les({
+  slug: "app-energie-opslaan",
+  titel: ["Energie opslaan", "Storing energy"],
+  doel: ["Ontdek hoe je stroom van een zonnige middag bewaart voor de avond, of zelfs voor de winter.", "Discover how to keep electricity from a sunny afternoon for the evening, or even for the winter."],
+  leer: ["Stroom zelf kun je niet bewaren: je moet hem omzetten in iets anders. Een accu bewaart hem als scheikunde, een stuwmeer als water dat hoog staat, waterstof als gas. Accu’s zijn goed voor uren, waterstof en stuwmeren voor weken.", "You cannot store electricity itself: you have to turn it into something else. A battery keeps it as chemistry, a reservoir as water standing high, hydrogen as gas. Batteries are good for hours, hydrogen and reservoirs for weeks."],
+  kaarten: [
+    {
+      kop: ["Stroom bewaar je niet", "You cannot store electricity"],
+      tekst: ["Stroom gaat meteen van de centrale naar je lamp. Wil je hem bewaren, dan moet je hem omzetten: in een accu, in water dat je omhoog pompt, in warmte of in een gas. Later zet je het weer terug.", "Electricity goes straight from the power station to your lamp. If you want to keep it, you have to convert it: into a battery, into water you pump up, into heat or into a gas. Later you convert it back."],
+      bouwer: ["Bij elke omzetting gaat een stukje verloren. Uit een accu haal je ongeveer 90 procent terug, uit een stuwmeer 75 procent en uit waterstof maar 30 tot 40 procent.", "With every conversion a bit is lost. From a battery you get about 90 percent back, from a reservoir 75 percent and from hydrogen only 30 to 40 percent."],
+      maker: ["Dat terugkrijgen heet het rendement van de hele kringloop. Bij waterstof gaat het meeste verloren bij het maken en bij het terug omzetten in een brandstofcel.", "What you get back is called the round-trip efficiency. With hydrogen most is lost when making it and when converting it back in a fuel cell."]
+    },
+    {
+      kop: ["Accu’s voor uren", "Batteries for hours"],
+      tekst: ["Een thuisaccu of een groot accupark vangt de stroom van de middag op en geeft hem ’s avonds terug. Ook de accu van een elektrische auto kan dat, als hij stilstaat aan de laadpaal.", "A home battery or a big battery park catches the afternoon’s electricity and gives it back in the evening. The battery of an electric car can do that too, when it is parked at the charging point."],
+      bouwer: ["Accu’s reageren in een fractie van een seconde. Daarom helpen grote accuparken ook om de netfrequentie op 50 hertz te houden.", "Batteries respond in a fraction of a second. That is why big battery parks also help keep the grid frequency at 50 hertz."],
+      maker: ["Een accu die van de middag tot de avond overbrugt, is vol na een paar uur. Voor weken zonder wind zou je absurd veel accu’s nodig hebben; daarvoor zijn andere manieren.", "A battery that bridges from afternoon to evening is full after a few hours. For weeks without wind you would need an absurd number of batteries; other ways are needed for that."]
+    },
+    {
+      kop: ["Water omhoog pompen", "Pumping water up"],
+      tekst: ["Heb je stroom over, pomp dan water van een laag meer naar een hoog meer. Heb je stroom nodig, laat het water dan terugstromen door een turbine. Zo werkt een pompcentrale. In de bergen van Noorwegen en Oostenrijk staan er veel.", "If you have electricity to spare, pump water from a low lake to a high lake. If you need electricity, let the water flow back through a turbine. That is how a pumped storage station works. Many of them stand in the mountains of Norway and Austria."],
+      bouwer: ["Hoeveel energie er in staat, hangt af van hoeveel water en hoe hoog. Nederland is te vlak; via kabels naar Noorwegen kan Nederland wel gebruikmaken van hun stuwmeren.", "How much energy it holds depends on how much water and how high. The Netherlands is too flat; through cables to Norway, the Netherlands can use their reservoirs."],
+      maker: ["Een kubieke meter water 100 meter hoog bevat ongeveer 0,27 kilowattuur. Een groot stuwmeer houdt daarmee duizenden gigawatturen vast, genoeg voor weken.", "A cubic metre of water 100 metres up holds about 0.27 kilowatt-hours. A big reservoir thus holds thousands of gigawatt-hours, enough for weeks."]
+    },
+    {
+      kop: ["Waterstof voor de winter", "Hydrogen for the winter"],
+      tekst: ["Met stroom kun je water splitsen in waterstof en zuurstof. Waterstof is een gas dat je kunt opslaan in tanks of in lege gasvelden onder de grond, maandenlang. Later verbrand je het of maak je er weer stroom van.", "With electricity you can split water into hydrogen and oxygen. Hydrogen is a gas you can store in tanks or in empty gas fields underground, for months. Later you burn it or make electricity from it again."],
+      bouwer: ["Het splitsen gebeurt in een elektrolyser. Terug naar stroom kan in een brandstofcel, die waterstof en zuurstof weer samenvoegt tot water en daarbij stroom geeft.", "The splitting happens in an electrolyser. Back to electricity can be done in a fuel cell, which joins hydrogen and oxygen back into water and gives electricity while doing so."],
+      maker: ["Omdat er zoveel verloren gaat, is waterstof vooral nuttig waar stroom moeilijk direct te gebruiken is: in fabrieken die heel hoge temperaturen nodig hebben, of als seizoensopslag.", "Because so much is lost, hydrogen is mainly useful where electricity is hard to use directly: in factories that need very high temperatures, or as seasonal storage."]
+    },
+    {
+      kop: ["Warmte bewaren", "Storing heat"],
+      tekst: ["Warmte bewaren is makkelijker dan stroom. Een boiler met heet water is eigenlijk een warmteaccu. Sommige wijken pompen zomerse warmte de grond in en halen die er in de winter weer uit.", "Storing heat is easier than storing electricity. A tank of hot water is really a heat battery. Some neighbourhoods pump summer heat into the ground and take it out again in winter."],
+      bouwer: ["Een warmtepomp met een groot vat water kan overdag verwarmen als er veel zonnestroom is, en het huis ’s avonds warm houden uit het vat.", "A heat pump with a big tank of water can heat during the day when there is lots of solar power, and keep the house warm in the evening from the tank."],
+      maker: ["Er zijn ook proeven met hete stenen of zand: met stroom verhit tot honderden graden in een goed geïsoleerd vat, houden ze de warmte weken vast.", "There are also trials with hot stones or sand: heated with electricity to hundreds of degrees in a well-insulated tank, they hold the heat for weeks."]
+    }
+  ],
+  proef: {
+    w: "opslagDuur",
+    kop: ["Uren of weken?", "Hours or weeks?"],
+    tekst: ["Kies bij elke manier van opslaan of hij goed is voor uren of voor weken en langer.", "For each way of storing, choose whether it is good for hours or for weeks and longer."],
+    opdracht: ["Sorteer alle zes goed.", "Sort all six correctly."]
+  },
+  vragen: [
+    {
+      q: ["Waarom kun je stroom niet zomaar bewaren?", "Why can you not simply store electricity?"],
+      opts: [
+        ["Je moet hem omzetten in iets anders, zoals hoog water", "You have to turn it into something else, like high water"],
+        ["Stroom lekt uit elke tank weg, hoe dicht je hem ook maakt", "Electricity leaks out of any tank, however tightly you seal it"],
+        ["Stroom wordt na een paar uur slecht, net als melk", "Electricity goes bad after a few hours, just like milk"],
+        ["Het is verboden om stroom thuis te bewaren", "It is forbidden to keep electricity at home"]
+      ],
+      a: 0,
+      why: ["Een accu, een stuwmeer en waterstof zetten stroom om en later terug.", "A battery, a reservoir and hydrogen convert electricity and later back."]
+    },
+    {
+      q: ["Hoe bewaart een pompcentrale energie?", "How does a pumped storage station keep energy?"],
+      opts: [
+        ["Als water dat naar een hoger meer is gepompt", "As water pumped to a higher lake"],
+        ["In grote batterijen die naast de pompen staan", "In big batteries that stand next to the pumps"],
+        ["Als heet water in een goed afgesloten vat", "As hot water in a well-sealed tank"],
+        ["Als waterstof die uit het water is gemaakt", "As hydrogen made from the water"]
+      ],
+      a: 0,
+      why: ["Het water stroomt later terug door een turbine.", "The water later flows back through a turbine."]
+    },
+    {
+      q: ["Waarom is waterstof geen handige opslag voor elke dag?", "Why is hydrogen not handy storage for every day?"],
+      opts: [
+        ["Er gaat veel energie verloren bij het maken en terugzetten", "A lot of energy is lost making it and converting it back"],
+        ["Waterstof kun je nergens opslaan, het ontsnapt meteen", "Hydrogen cannot be stored anywhere, it escapes at once"],
+        ["Het werkt alleen in de zomer, als er zon genoeg is", "It only works in summer, when there is enough sun"],
+        ["Waterstof kun je niet terug omzetten in stroom", "Hydrogen cannot be turned back into electricity"]
+      ],
+      a: 0,
+      why: ["Je krijgt maar 30 tot 40 procent terug, maar je kunt het wel maanden bewaren.", "You only get 30 to 40 percent back, but you can keep it for months."]
+    }
+  ],
+  kern: [
+    ["Stroom bewaar je door hem om te zetten in iets anders.", "You keep electricity by converting it into something else."],
+    ["Accu’s zijn goed voor uren, stuwmeren en waterstof voor weken.", "Batteries are good for hours, reservoirs and hydrogen for weeks."],
+    ["Bij elke omzetting gaat een stukje verloren.", "With every conversion a bit is lost."]
+  ]
+});

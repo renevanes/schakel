@@ -1,0 +1,86 @@
+import { les } from '../../les';
+
+export default les({
+  slug: "app-oled-en-led",
+  titel: ["OLED en ledschermen", "OLED and LED screens"],
+  doel: ["Ontdek schermen waarin elk pixel zelf licht geeft, en waarom zwart daar echt zwart is.", "Discover screens in which each pixel gives off light itself, and why black is really black there."],
+  leer: ["In een OLED-scherm is elk subpixel een piepkleine lichtgevende laag. Er is geen lamp achter: een zwart pixel is gewoon uit. Grote ledschermen en reclameborden doen hetzelfde met losse ledjes.", "In an OLED screen each subpixel is a tiny light-giving layer. There is no lamp behind it: a black pixel is simply off. Big LED screens and billboards do the same with separate LEDs."],
+  kaarten: [
+    {
+      kop: ["Elk pixel een lampje", "Each pixel a light"],
+      tekst: ["In een OLED-scherm is elk rood, groen en blauw puntje zelf een lampje. Stroom erdoor laat het oplichten; geen stroom en het is uit. Er hoeft geen lamp achter, en geen luikjes ervoor. Daardoor kan het scherm heel dun zijn.", "In an OLED screen each red, green and blue dot is itself a light. Current through it makes it light up; no current and it is off. No lamp is needed behind it, and no shutters in front. That is why the screen can be very thin."],
+      bouwer: ["OLED betekent organische led: een led van koolstofverbindingen in plaats van een kristal. De lichtgevende laag is minder dan een duizendste millimeter dik en wordt op glas of plastic gedampt of gedrukt.", "OLED stands for organic LED: an LED made of carbon compounds instead of a crystal. The light-giving layer is less than a thousandth of a millimetre thick and is vapour-deposited or printed on glass or plastic."],
+      maker: ["Elk subpixel heeft zijn eigen stroomdeurtjes die de stroom vasthouden tot de rij weer aan de beurt is. Omdat de helderheid van de stroom afhangt, moet die stroom heel precies zijn; kleine verschillen tussen stroomdeurtjes worden met een meting gecorrigeerd.", "Each subpixel has its own valves that hold the current until the row gets its turn again. Because the brightness depends on the current, that current must be very precise; small differences between valves are corrected with a measurement."]
+    },
+    {
+      kop: ["Echt zwart", "Real black"],
+      tekst: ["Bij een OLED is een zwart pixel helemaal uit. Een sterrenhemel in een film ziet er daardoor echt donker uit, met felle puntjes. Op een LCD schijnt de lamp overal een beetje door, en wordt de nacht grijzig.", "With an OLED a black pixel is completely off. A starry sky in a film therefore looks really dark, with bright dots. On an LCD the lamp shines through a little everywhere, and the night turns greyish."],
+      bouwer: ["Het verschil tussen het felste wit en het donkerste zwart heet het contrast. Bij een OLED is dat bijna oneindig, omdat zwart nul licht is.", "The difference between the brightest white and the darkest black is called the contrast. With an OLED it is almost infinite, because black is zero light."],
+      maker: ["Een OLED kan heel snel schakelen, in een miljoenste seconde in plaats van de paar duizendste van een LCD. Daarom ziet snelle beweging er scherper uit, zonder nasleep.", "An OLED can switch very fast, in a millionth of a second instead of the few thousandths of an LCD. That is why fast movement looks sharper, without a trail."]
+    },
+    {
+      kop: ["Zuinig met donker", "Dark saves power"],
+      tekst: ["Omdat een zwart pixel uit is, kost een donker beeld op een OLED weinig stroom. Een donkere stand op je telefoon spaart daardoor echt de accu. Een wit beeld kost juist veel: dan branden alle lampjes.", "Because a black pixel is off, a dark picture on an OLED uses little power. A dark mode on your phone therefore really saves the battery. A white picture costs a lot: then all lights are on."],
+      bouwer: ["Bij een LCD maakt de kleur van het beeld weinig uit voor het verbruik: de lamp brandt toch. Daar spaart alleen een lagere helderheid stroom.", "With an LCD the colour of the picture makes little difference to the consumption: the lamp is on anyway. There only a lower brightness saves power."],
+      maker: ["Blauwe OLED-lampjes slijten het snelst. Staat lang hetzelfde beeld stil, zoals een logo, dan slijten die pixels meer, en zie je soms een schim van het logo. Telefoons schuiven vaste dingen daarom een paar pixels heen en weer.", "Blue OLED lights wear out fastest. If the same picture stands still for a long time, such as a logo, those pixels wear more, and you sometimes see a ghost of the logo. Phones therefore shift fixed things a few pixels back and forth."]
+    },
+    {
+      kop: ["Buigen en oprollen", "Bending and rolling up"],
+      tekst: ["Omdat er geen lamp en geen dikke glasplaat nodig is, kan een OLED op dun plastic. Zo bestaan er telefoons die dubbelvouwen en tv’s die oprollen in een kast. Een horloge kan een rond scherm hebben dat om je pols buigt.", "Because no lamp and no thick glass plate is needed, an OLED can go on thin plastic. That is how there are phones that fold in two and TVs that roll up into a cabinet. A watch can have a round screen that bends around your wrist."],
+      bouwer: ["De lichtgevende laag gaat stuk door zuurstof en vocht. Een buigbaar scherm moet daarom worden afgesloten met heel dunne laagjes die buigen zonder te scheuren.", "The light-giving layer is damaged by oxygen and moisture. A bendable screen must therefore be sealed with very thin layers that bend without tearing."],
+      maker: ["Bij een vouwtelefoon zit de vouw in een bocht van een paar millimeter. Het scherm moet honderdduizenden keren vouwen zonder dat de draadjes tussen de pixels breken.", "With a folding phone the fold sits in a bend of a few millimetres. The screen must fold hundreds of thousands of times without the wires between the pixels breaking."]
+    },
+    {
+      kop: ["Grote schermen met losse ledjes", "Big screens with separate LEDs"],
+      tekst: ["Een reclamebord langs de weg of een scherm in een stadion bestaat uit losse ledjes: rood, groen en blauw, centimeters groot. Ze geven zelf licht, net als een OLED, maar zijn veel feller, zodat je ze ook in de zon ziet.", "A billboard along the road or a screen in a stadium consists of separate LEDs: red, green and blue, centimetres big. They give off light themselves, just like an OLED, but are much brighter, so you see them even in the sun."],
+      bouwer: ["Van ver weg smelten de ledjes samen tot een beeld. Hoe verder de kijkers, hoe groter de afstand tussen de ledjes mag zijn. Fabrikanten maken steeds kleinere ledjes, tot je ze ook in een tv kunt stoppen.", "From far away the LEDs merge into a picture. The further away the viewers, the bigger the distance between the LEDs may be. Manufacturers make ever smaller LEDs, until you can put them in a TV too."],
+      maker: ["Een scherm met piepkleine losse ledjes per subpixel heet microled. Het combineert het echte zwart van OLED met de felheid en levensduur van gewone leds, maar is nog lastig en duur om te maken.", "A screen with tiny separate LEDs per subpixel is called microLED. It combines the real black of OLED with the brightness and lifespan of ordinary LEDs, but is still hard and expensive to make."]
+    }
+  ],
+  proef: {
+    w: "oledLcd",
+    kop: ["OLED of LCD?", "OLED or LCD?"],
+    tekst: ["Kies bij elke zin of hij over een OLED-scherm of over een LCD-scherm gaat.", "For each sentence, choose whether it is about an OLED screen or an LCD screen."],
+    opdracht: ["Sorteer alle zes de zinnen goed.", "Sort all six sentences correctly."]
+  },
+  vragen: [
+    {
+      q: ["Waarom is zwart op een OLED echt zwart?", "Why is black on an OLED really black?"],
+      opts: [
+        ["Een zwart pixel is helemaal uit", "A black pixel is completely off"],
+        ["De lamp achter het scherm is extra donker", "The lamp behind the screen is extra dark"],
+        ["OLED gebruikt zwarte inkt", "OLED uses black ink"],
+        ["De kristallen staan dwars", "The crystals stand crosswise"]
+      ],
+      a: 0,
+      why: ["Er is geen lamp: elk pixel geeft zelf licht of niets.", "There is no lamp: each pixel gives off light itself or nothing."]
+    },
+    {
+      q: ["Waarom spaart een donkere stand de accu van een telefoon met OLED?", "Why does a dark mode save the battery of a phone with OLED?"],
+      opts: [
+        ["Donkere pixels branden minder of niet", "Dark pixels burn less or not at all"],
+        ["De telefoon rekent dan minder", "The phone calculates less then"],
+        ["De lamp achter het scherm gaat uit", "The lamp behind the screen goes off"],
+        ["Donker licht is lichter", "Dark light is lighter"]
+      ],
+      a: 0,
+      why: ["Bij een LCD zou het weinig uitmaken: daar brandt de lamp altijd.", "With an LCD it would make little difference: there the lamp is always on."]
+    },
+    {
+      q: ["Waarom kan een OLED buigen en een LCD bijna niet?", "Why can an OLED bend while an LCD hardly can?"],
+      opts: [
+        ["Een OLED heeft geen lamp en geen dikke glasplaat nodig", "An OLED needs no lamp and no thick glass plate"],
+        ["De lichtlaag van een OLED is gemaakt van zacht rubber", "The light layer of an OLED is made of soft rubber"],
+        ["LCD-kristallen zijn hard en breken als je ze buigt", "LCD crystals are hard and snap when you bend them"],
+        ["Een OLED heeft geen pixels die kunnen scheuren", "An OLED has no pixels that could tear"]
+      ],
+      a: 0,
+      why: ["De lichtlaag kan op dun plastic, zolang hij goed is afgesloten.", "The light layer can go on thin plastic, as long as it is well sealed."]
+    }
+  ],
+  kern: [
+    ["In een OLED-scherm geeft elk subpixel zelf licht.", "In an OLED screen each subpixel gives off light itself."],
+    ["Een zwart pixel is uit, dus zwart is echt zwart en kost geen stroom.", "A black pixel is off, so black is really black and uses no power."],
+    ["Grote ledschermen doen hetzelfde met losse ledjes in tegels.", "Big LED screens do the same with separate LEDs in tiles."]
+  ]
+});

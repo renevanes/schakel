@@ -1,0 +1,89 @@
+import { les } from '../../les';
+
+export default les({
+  slug: "app-stroom-maakt-een-magneet",
+  titel: ["Stroom maakt een magneet", "Current makes a magnet"],
+  doel: ["Ontdek hoe een draad met stroom een magneet wordt, en hoe je die sterker maakt.", "Discover how a wire with current becomes a magnet, and how you make it stronger."],
+  leer: ["Rond elke draad waar stroom door loopt ontstaat een magneetveld. Wikkel je de draad tot een spoel, dan tellen de velden van alle wikkelingen op. Met een ijzeren kern erin heb je een magneet die je aan en uit kunt zetten.", "Around every wire that carries current a magnetic field forms. Wind the wire into a coil, and the fields of all the turns add up. With an iron core inside you have a magnet you can switch on and off."],
+  kaarten: [
+    {
+      kop: ["Een kompas naast een draad", "A compass next to a wire"],
+      tekst: ["Leg een kompas naast een draad en zet er stroom op. De naald draait opzij. Zet de stroom uit, en hij draait terug. De stroom in de draad maakt dus een magneetveld, net als een magneet.", "Put a compass next to a wire and switch on the current. The needle turns aside. Switch the current off, and it turns back. So the current in the wire makes a magnetic field, just like a magnet."],
+      bouwer: ["Het veld loopt in cirkels rond de draad. Keer je de stroom om, dan draait het veld ook om, en wijst de naald de andere kant op.", "The field runs in circles around the wire. Reverse the current, and the field reverses too, and the needle points the other way."],
+      maker: ["Hans Christian Ørsted zag dit in 1820 tijdens een college, bij toeval. Het was de eerste keer dat iemand zag dat elektriciteit en magnetisme bij elkaar horen.", "Hans Christian Ørsted saw this in 1820 during a lecture, by accident. It was the first time anyone saw that electricity and magnetism belong together."]
+    },
+    {
+      kop: ["Een spoel", "A coil"],
+      tekst: ["Eén draad geeft een zwak veld. Wikkel de draad in rondjes, en de velden van alle rondjes wijzen dezelfde kant op en tellen op. Zo’n opgerolde draad heet een spoel. Hij gedraagt zich als een staafmagneet, met een noord- en een zuidkant.", "One wire gives a weak field. Wind the wire in loops, and the fields of all the loops point the same way and add up. Such a wound wire is called a coil. It behaves like a bar magnet, with a north and a south end."],
+      bouwer: ["Hoe meer wikkelingen en hoe meer stroom, hoe sterker de spoel. Twee keer zoveel wikkelingen of twee keer zoveel stroom geeft ongeveer twee keer zo’n sterk veld.", "The more turns and the more current, the stronger the coil. Twice as many turns or twice as much current gives a field about twice as strong."],
+      maker: ["Het veld in een lange spoel is wikkelingen maal stroom gedeeld door de lengte, maal een vast getal. Wikkelingen maal stroom heet daarom ook wel ampèrewindingen.", "The field in a long coil is turns times current divided by the length, times a fixed number. Turns times current is therefore also called ampere-turns."]
+    },
+    {
+      kop: ["Een ijzeren kern", "An iron core"],
+      tekst: ["Stop je een ijzeren spijker in de spoel, dan wordt het veld honderden keren sterker. Het ijzer wordt zelf even een magneet. Zet je de stroom uit, dan verliest het ijzer zijn kracht weer.", "Put an iron nail in the coil, and the field gets hundreds of times stronger. The iron itself briefly becomes a magnet. Switch the current off, and the iron loses its strength again."],
+      bouwer: ["Zo’n spoel met ijzer heet een elektromagneet. In ijzer zitten piepkleine gebiedjes die elk al een magneetje zijn, maar alle kanten op wijzen. Het veld van de spoel zet ze allemaal dezelfde kant op.", "Such a coil with iron is called an electromagnet. Iron contains tiny areas that are each already a little magnet, but point every which way. The field of the coil lines them all up the same way."],
+      maker: ["Zacht ijzer laat die gebiedjes makkelijk terugvallen, en is dus geschikt voor een magneet die uit moet kunnen. Staal houdt ze vast: zo maak je een gewone magneet.", "Soft iron lets those areas fall back easily, and is therefore suitable for a magnet that must be able to switch off. Steel holds on to them: that is how you make an ordinary magnet."]
+    },
+    {
+      kop: ["Overal in huis", "Everywhere in the home"],
+      tekst: ["Elektromagneten zitten op veel plekken: in een deurbel die tegen een belletje slaat, in een slot dat opengaat met een knop, in een luidspreker, en in een schakelaar die met een klein stroompje een grote stroom aan en uit zet.", "Electromagnets are in many places: in a doorbell that strikes a little bell, in a lock that opens with a button, in a loudspeaker, and in a switch that turns a large current on and off with a small current."],
+      bouwer: ["Die schakelaar heet een relais. Een klein stroompje door de spoel trekt een metalen lipje aan, en dat lipje maakt een tweede kring dicht. Zo kan een zwak signaal een zware machine bedienen.", "That switch is called a relay. A small current through the coil pulls a metal tab, and that tab closes a second circuit. That way a weak signal can operate a heavy machine."],
+      maker: ["Een sloopkraan tilt auto’s met een elektromagneet, en een MRI-scanner in het ziekenhuis gebruikt spoelen met zo’n sterk veld dat ze extra koud gehouden moeten worden.", "A scrapyard crane lifts cars with an electromagnet, and an MRI scanner in the hospital uses coils with such a strong field that they have to be kept extra cold."]
+    },
+    {
+      kop: ["Magneten die blijven", "Magnets that stay"],
+      tekst: ["Een koelkastmagneet heeft geen stroom nodig: zijn kleine gebiedjes blijven altijd dezelfde kant op wijzen. De sterkste magneten van nu zijn klein en heel krachtig, en zitten in oortjes, motoren en windmolens.", "A fridge magnet needs no current: its little areas always keep pointing the same way. The strongest magnets today are small and very powerful, and sit in earbuds, motors and wind turbines."],
+      bouwer: ["Die sterke magneten bevatten neodymium, een metaal uit de groep van de zeldzame aardmetalen. Ze trekken zo hard dat twee ervan je vingers kunnen beknellen.", "Those strong magnets contain neodymium, a metal from the group of rare earth metals. They pull so hard that two of them can pinch your fingers."],
+      maker: ["Een magneet verliest zijn kracht als hij te heet wordt: de gebiedjes raken dan door elkaar. Voor neodymium ligt die grens rond de 80 tot 200 °C, afhankelijk van de soort.", "A magnet loses its strength if it gets too hot: the areas then get jumbled. For neodymium that limit lies around 80 to 200 °C, depending on the type."]
+    }
+  ],
+  proef: {
+    w: "elektromagneet",
+    kop: ["Til de paperclips", "Lift the paper clips"],
+    tekst: ["Kies hoeveel wikkelingen de spoel heeft en hoeveel stroom erdoor loopt. Hoe sterker de magneet, hoe meer paperclips hij tilt.", "Choose how many turns the coil has and how much current flows through it. The stronger the magnet, the more paper clips it lifts."],
+    opdracht: ["Til precies 1, dan 3 en dan 5 paperclips.", "Lift exactly 1, then 3 and then 5 paper clips."]
+  },
+  vragen: [
+    {
+      q: ["Wat ontstaat er rond een draad met stroom?", "What forms around a wire carrying current?"],
+      opts: [
+        ["Een magneetveld", "A magnetic field"],
+        ["Een zacht zoemend geluid", "A soft humming sound"],
+        ["Een klein beetje licht", "A tiny bit of light"],
+        ["Niets, zolang de draad koud is", "Nothing, as long as the wire is cold"]
+      ],
+      a: 0,
+      why: ["Een kompas ernaast draait opzij.", "A compass next to it turns aside."]
+    },
+    {
+      q: ["Hoe maak je een elektromagneet sterker?", "How do you make an electromagnet stronger?"],
+      opts: [
+        ["Meer wikkelingen", "More turns"],
+        ["Meer stroom", "More current"],
+        ["Een ijzeren kern erin", "An iron core inside"],
+        ["Een koperen kern erin", "A copper core inside"],
+        ["Een dikkere laag isolatie", "A thicker layer of insulation"]
+      ],
+      a: [0, 1, 2],
+      why: ["Elke wikkeling en elk beetje extra stroom maakt het veld sterker, en ijzer bundelt het. Koper en isolatie doen niets voor de magneet.", "Every turn and every bit of extra current makes the field stronger, and iron bundles it. Copper and insulation do nothing for the magnet."],
+      kind: "multiple"
+    },
+    {
+      q: ["Wat doet een relais?", "What does a relay do?"],
+      opts: [
+        ["Met een klein stroompje een grote stroom schakelen", "Switching a large current with a small current"],
+        ["Stroom bewaren voor als de batterij leeg is", "Storing current for when the battery is empty"],
+        ["Wisselstroom omzetten in stroom die één kant op gaat", "Turning alternating current into current that flows one way"],
+        ["Een magneet laten afkoelen als hij te heet wordt", "Cooling a magnet down when it gets too hot"]
+      ],
+      a: 0,
+      why: ["De spoel trekt een lipje aan dat een tweede kring sluit.", "The coil pulls a tab that closes a second circuit."]
+    }
+  ],
+  kern: [
+    ["Rond een draad met stroom ontstaat een magneetveld.", "A magnetic field forms around a wire carrying current."],
+    ["Meer wikkelingen, meer stroom en een ijzeren kern maken de magneet sterker.", "More turns, more current and an iron core make the magnet stronger."],
+    ["Een relais schakelt met een klein stroompje een grote stroom.", "A relay switches a large current with a small current."]
+  ],
+  bouw: "diep-een-relais-van-een-spijker"
+});
