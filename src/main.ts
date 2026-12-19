@@ -473,7 +473,7 @@ function renderLesson(id: number, work?: 'real' | 'digital'): void {
           (lvl(2) ? '<details class="card fold"' + (level === 'maker' ? ' open' : '') + '><summary>' + t('Voor de echte bouwer') + '</summary>' + lvl(2) + '</details>' : '') +
           (L.parts.length ? '<details class="card fold"><summary>' + t('Dit heb je nodig') + '</summary><ul class="need">' + L.parts.map(([p, n]) => partRow(p, n)).join('') + '</ul><p class="note">' + t('Richtprijzen. De oudste prijs is nagekeken op ') + C.checked + '.</p><div class="row" style="margin-top:10px"><button class="btn" type="button" data-order>' + t('Zet op mijn bestellijst') + '</button></div></details>' : '') +
           (projects.some(p => p.lessons.at(-1) === L.slug) ? '<a class="btn" href="#werktafel-' + projects.find(p => p.lessons.at(-1) === L.slug)!.key + '-1">' + t('Test je bouwwerk met vier proeven') + '</a>' : '') +
-          '<details class="card fold"><summary>' + t('Voor de begeleider') + '</summary><p>' + L.coach + '</p></details>' +
+          '<details class="card fold"><summary>' + t('Voor wie meekijkt') + '</summary><p>' + L.coach + '</p></details>' +
           /* Meteen door naar de volgende les, met Terug ernaast, in de vaste balk onderin (wens Rene, 14 dec 2026). */
           nextRow;
       }

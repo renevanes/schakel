@@ -208,7 +208,7 @@ export const lessons4: Record<string, LessonText> = {
     tryText: 'Set A and B with the boxes. Each number now has eight boxes, so you can go up to 255. With the Subtract wire you choose between plus and minus. Try 100 + 55 and then 100 − 55.',
     snap: 'Two adders in a row count up to 255 together. What does not fit in the first one travels over one wire to the second. There that one is worth 16. That way you can make a calculator as big as you like: just add another block.',
     challenge: 'Find a subtraction where all eight green lights are on. Can you explain why?',
-    coach: 'First work out 15 + 1 together in light language, on paper in columns. Then let your child point out the wire on the board that carries the one to the second adder.',
+    coach: 'First work out 15 + 1 together in light language, on paper in columns. Then point out the wire on the board that carries the one to the second adder.',
     intro: {
       what: 'You build the calculating heart of a big calculator. It is Plus and minus twice, one below the other, with one wire in between. Together they calculate with numbers up to 255 instead of up to 15.',
       happens: 'You set A and B with eight wires each and choose adding or subtracting. For 100 + 55 the lights show 155, for 100 − 55 they show 45. For 15 + 1 you see the one travel to the second block.',
