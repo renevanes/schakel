@@ -11,9 +11,9 @@ Schakel moet makkelijk en leuk zijn zonder diepgang te verliezen. Deze acht rege
 7. **Eén doos, één knop.** Bestellen per hoofdstuk; de losse lijst is voor wie zelf wil samenstellen.
 8. **Een bouwdoos, geen laboratorium.** Licht en rustig. Chipnummers en symbolen pas in de tweede laag.
 
-## De zeven fasen van een les
+## De vijf fasen van een les
 
-Doel, Probeer, Voorspel, Bouw, Test, Snap, Verder. Wie tot en met Snap komt, heeft iets werkends gebouwd en snapt het idee. Verder bevat de verdieping, de uitdaging, de onderdelen en de tips voor de begeleider.
+Uitleg, Proberen, Bouwen (of Programmeren of Maken), Testen en Klaar. Elke les, in elk pad, heeft deze vijf fasen. Uitleg vertelt eerst het verhaal en de theorie, stap voor stap met een voorbeeld en een tekening. Bij Proberen doe je het zelf op het scherm, één proef tegelijk. Daarna bouw of maak je het, je test of het werkt, en Klaar zet de drie kernpunten en de nieuwe begrippen op een rij. Vragen gaan altijd over de inhoud. Het vakwoord staat er tussen haakjes bij, en per les kies je Gewone woorden, Met vakwoorden of Technisch.
 
 ## Waar dit op rust
 
