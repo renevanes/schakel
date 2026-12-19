@@ -1,5 +1,12 @@
 [
   {
+    "version": "0.371",
+    "date": "2026-12-19",
+    "changes": [
+      "Hoe AI werkt heeft bij Onder de motorkap twee nieuwe delen: Nadenken voor je antwoordt (hoe een taalmodel redeneert, met vijf lessen) en Een agent en zijn harnas (de software om een AI-agent heen, met zes lessen)."
+    ]
+  },
+  {
     "version": "0.370",
     "date": "2026-12-18",
     "changes": [
