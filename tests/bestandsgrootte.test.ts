@@ -8,7 +8,7 @@ import { describe, expect, it } from 'vitest';
  * bij, en haal een bestand eruit zodra het kleiner is dan de grens.
  */
 const GRENS = 150_000;
-const TE_GROOT = ['src/content/en-ui.ts', 'src/content/pad-verhaal.ts', 'src/lesson-art.ts'];
+const TE_GROOT = ['src/content/en-ui.ts', 'src/lesson-art.ts'];
 
 const bestanden = readdirSync('src', { recursive: true, encoding: 'utf8' }).map((f) => 'src/' + f.replace(/\\/g, '/')).filter((f) => f.endsWith('.ts'));
 const groot = bestanden.filter((f) => statSync(f).size > GRENS);
