@@ -1,0 +1,86 @@
+import { les } from '../../les';
+
+export default les({
+  slug: "app-afstemmen",
+  titel: ["Afstemmen", "Tuning"],
+  doel: ["Ontdek hoe je radio uit duizenden golven precies één zender kiest.", "Discover how your radio picks exactly one station out of thousands of waves."],
+  leer: ["Een spoel en een condensator samen trillen het liefst op één frequentie, zoals een schommel. Golven op die frequentie bouwen zich op, de rest niet. Met een draaiknop verander je de condensator en dus de zender.", "A coil and a capacitor together prefer to vibrate at one frequency, like a swing. Waves at that frequency build up, the rest do not. With a dial you change the capacitor and so the station."],
+  kaarten: [
+    {
+      kop: ["Alles tegelijk in je antenne", "Everything at once in your antenna"],
+      tekst: ["Je antenne vangt alles op: alle radiozenders, wifi, telefoons, de magnetron van de buren. Al die golven lopen door elkaar als stroompjes door de draad. De radio moet er precies één uitvissen en de rest negeren.", "Your antenna picks up everything: all radio stations, wifi, phones, the neighbours’ microwave. All those waves run through the wire mixed together as small currents. The radio has to fish out exactly one and ignore the rest."],
+      bouwer: ["Dat uitvissen heet afstemmen. Het werkt met een filter dat maar één smal stukje frequenties doorlaat. Hoe smaller het filter, hoe beter de radio twee zenders vlak naast elkaar kan scheiden.", "That fishing out is called tuning. It works with a filter that lets through only one narrow piece of frequencies. The narrower the filter, the better the radio can separate two stations right next to each other."],
+      maker: ["Hoe scherp een filter is, heet de kwaliteitsfactor. Een goede afstemkring voor FM laat zo’n 200 kHz door van een band van 20 MHz: een honderdste deel.", "How sharp a filter is, is called the quality factor. A good tuning circuit for FM lets through about 200 kHz of a band of 20 MHz: one hundredth."]
+    },
+    {
+      kop: ["Een schommel voor stroom", "A swing for current"],
+      tekst: ["Een schommel heeft één tempo waarop hij het liefst gaat. Duw je steeds op dat tempo, dan gaat hij steeds hoger. Duw je op een ander tempo, dan gebeurt er weinig. Een spoel en een condensator samen zijn zo’n schommel voor stroom.", "A swing has one pace at which it likes to go. If you keep pushing at that pace, it goes higher and higher. If you push at a different pace, little happens. A coil and a capacitor together are such a swing for current."],
+      bouwer: ["De condensator (emmertje) loopt leeg door de spoel; de spoel bouwt daarbij een magneetveld op, en als dat inzakt duwt het de stroom door en vult het emmertje andersom. Zo klotst de stroom heen en weer. Dat heet een afstemkring.", "The capacitor (bucket) empties through the coil; the coil builds up a magnetic field, and when that collapses it pushes the current on and fills the bucket the other way round. That way the current sloshes back and forth. That is called a tuning circuit."],
+      maker: ["De frequentie waarop de kring het liefst trilt, is 1 gedeeld door 2π keer de wortel van spoel keer condensator. Hoe groter de condensator, hoe langzamer het klotsen en hoe lager de frequentie.", "The frequency at which the circuit prefers to vibrate is 1 divided by 2π times the square root of coil times capacitor. The bigger the capacitor, the slower the sloshing and the lower the frequency."]
+    },
+    {
+      kop: ["Alleen de goede golf groeit", "Only the right wave grows"],
+      tekst: ["Alle golven uit de antenne duwen tegen de schommel. Alleen de zender die precies op het tempo van de schommel trilt, duwt hem steeds hoger. De andere duwen steeds op het verkeerde moment en doen bijna niets. Zo blijft er één zender over.", "All waves from the antenna push against the swing. Only the station that vibrates exactly at the pace of the swing pushes it higher and higher. The others keep pushing at the wrong moment and do almost nothing. That way one station remains."],
+      bouwer: ["Op de juiste frequentie komt de kring in resonantie: de spanning erover wordt vele malen groter dan wat de antenne aanlevert. Naast de juiste frequentie zakt die winst snel weg.", "At the right frequency the circuit comes into resonance: the voltage across it becomes many times bigger than what the antenna delivers. Next to the right frequency that gain drops off quickly."],
+      maker: ["Hoe minder de kring verliest in de draad van de spoel, hoe hoger en smaller de resonantiepiek. Een kwartskristal is een extreem scherpe afstemkring, met een piek tienduizend keer smaller dan die van een spoel en condensator.", "The less the circuit loses in the wire of the coil, the higher and narrower the resonance peak. A quartz crystal is an extremely sharp tuning circuit, with a peak ten thousand times narrower than that of a coil and capacitor."]
+    },
+    {
+      kop: ["De draaiknop", "The dial"],
+      tekst: ["Bij een oude radio draai je aan een knop. Achter die knop zit een condensator met platen die in elkaar schuiven. Hoe verder ze in elkaar zitten, hoe groter het emmertje, en hoe lager de zender die je hoort. Zo schuif je over de band.", "On an old radio you turn a knob. Behind that knob sits a capacitor with plates that slide into each other. The further they overlap, the bigger the bucket, and the lower the station you hear. That way you slide across the band."],
+      bouwer: ["Zo’n draaicondensator heeft platen die tussen vaste platen in draaien. Meer overlap is meer ladingsruimte. Een radio met elektronische afstemming doet hetzelfde met een diode waarvan de ladingsruimte verandert met de spanning.", "Such a variable capacitor has plates that turn in between fixed plates. More overlap is more room for charge. A radio with electronic tuning does the same with a diode whose room for charge changes with the voltage."],
+      maker: ["Een moderne radio rekent de gekozen zender om naar een vaste tussenfrequentie en filtert daar heel scherp. Dan hoeft er maar één filter heel goed te zijn, wat de zender ook is.", "A modern radio converts the chosen station to a fixed intermediate frequency and filters very sharply there. Then only one filter has to be very good, whatever the station is."]
+    },
+    {
+      kop: ["Overal afstemmen", "Tuning everywhere"],
+      tekst: ["Elke draadloze verbinding stemt af. Je telefoon kiest het kanaal van de zendmast, wifi kiest een kanaal waar weinig buren op zitten, en een autosleutel zendt op de frequentie waar de auto naar luistert.", "Every wireless connection tunes. Your phone picks the channel of the mast, wifi picks a channel with few neighbours on it, and a car key transmits on the frequency the car listens to."],
+      bouwer: ["Wifi op 2,4 GHz heeft dertien kanalen die elkaar overlappen. In een flat waar iedereen hetzelfde kanaal kiest, wordt het traag. Een slimme router luistert eerst en kiest het rustigste kanaal.", "Wifi at 2.4 GHz has thirteen channels that overlap. In a block of flats where everyone chooses the same channel, it gets slow. A smart router listens first and picks the quietest channel."],
+      maker: ["Een autosleutel stemt niet alleen af, maar stuurt ook een code die elke keer anders is. Daardoor helpt het niet als iemand het signaal opneemt en later terugspeelt.", "A car key does not only tune, but also sends a code that is different every time. That is why it does not help if someone records the signal and plays it back later."]
+    }
+  ],
+  proef: {
+    w: "afstemmen",
+    kop: ["Zoek de zenders", "Find the stations"],
+    tekst: ["Draai aan de condensator. De radio rekent uit op welke frequentie de afstemkring trilt. Zoek de drie zenders: het balkje laat zien hoe sterk je ze ontvangt.", "Turn the capacitor. The radio works out at which frequency the tuning circuit vibrates. Find the three stations: the bar shows how strongly you receive them."],
+    opdracht: ["Vind alle drie de zenders.", "Find all three stations."]
+  },
+  vragen: [
+    {
+      q: ["Hoe kiest een radio één zender uit al die golven in de antenne?", "How does a radio pick one station out of all the waves in the antenna?"],
+      opts: [
+        ["Een afstemkring trilt mee op één frequentie en negeert de rest bijna", "A tuning circuit vibrates along at one frequency and almost ignores the rest"],
+        ["De antenne vangt maar één zender op, de rest kaatst ervan af", "The antenna picks up only one station, the rest bounces off it"],
+        ["De radio speelt alle zenders tegelijk, maar de verkeerde heel zacht", "The radio plays all stations at once, but the wrong ones very softly"],
+        ["De zender stuurt zijn golf alleen naar radio’s die op hem staan", "The station sends its wave only to the radios that are set to it"]
+      ],
+      a: 0,
+      why: ["Net als een schommel bouwt de kring alleen op bij het goede tempo.", "Just like a swing the circuit only builds up at the right pace."]
+    },
+    {
+      q: ["Je maakt de condensator in de afstemkring groter. Wat gebeurt er?", "You make the capacitor in the tuning circuit bigger. What happens?"],
+      opts: [
+        ["Je hoort een zender op een lagere frequentie", "You hear a station at a lower frequency"],
+        ["Je hoort een zender op een hogere frequentie", "You hear a station at a higher frequency"],
+        ["Het geluid wordt harder", "The sound gets louder"],
+        ["Je hoort alle zenders tegelijk", "You hear all stations at once"]
+      ],
+      a: 0,
+      why: ["Een groter emmertje klotst langzamer heen en weer, dus de frequentie wordt lager.", "A bigger bucket sloshes back and forth more slowly, so the frequency goes down."]
+    },
+    {
+      q: ["Waarom kan wifi traag worden in een flat waar iedereen hetzelfde kanaal kiest?", "Why can wifi get slow in a block of flats where everyone picks the same channel?"],
+      opts: [
+        ["De signalen zitten op dezelfde frequentie en storen elkaar", "The signals are on the same frequency and disturb each other"],
+        ["De golven worden langer als er veel mensen in een gebouw wonen", "The waves get longer when many people live in one building"],
+        ["De router raakt oververhit als zoveel mensen tegelijk kijken", "The router overheats when so many people are watching at once"],
+        ["Wifi werkt alleen goed op de begane grond, dicht bij de kabel", "Wifi only works well on the ground floor, close to the cable"]
+      ],
+      a: 0,
+      why: ["Een afstemkring kan geen twee signalen op precies dezelfde plek scheiden.", "A tuning circuit cannot separate two signals at exactly the same place."]
+    }
+  ],
+  kern: [
+    ["Een spoel en een condensator samen trillen het liefst op één frequentie.", "A coil and a capacitor together prefer to vibrate at one frequency."],
+    ["Alleen de zender op die frequentie bouwt zich op; de rest doet bijna niets.", "Only the station at that frequency builds up; the rest does almost nothing."],
+    ["Een grotere condensator geeft een lagere frequentie.", "A bigger capacitor gives a lower frequency."]
+  ]
+});

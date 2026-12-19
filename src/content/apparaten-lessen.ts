@@ -7,21 +7,8 @@
  * De lessen staan per deel in apparaten/; hier staan de getallen voor de proefjes en komen de delen samen.
  */
 import type { PcLesson, Words } from './pc-lessen';
-import { GELUID_LESSEN } from './apparaten/geluid';
-import { GELUID_ALS_GETALLEN_LESSEN } from './apparaten/geluid-als-getallen';
-import { RADIO_LESSEN } from './apparaten/radio';
-import { BEELD_LESSEN } from './apparaten/beeld';
-import { TELEVISIE_LESSEN } from './apparaten/televisie-en-schermen';
-import { ENERGIE_LESSEN } from './apparaten/energie';
-import { MAGNETEN_LESSEN } from './apparaten/magneten-en-motoren';
-import { IN_HUIS_LESSEN } from './apparaten/apparaten-in-huis';
-import { WAAR_BEN_JE_LESSEN } from './apparaten/waar-ben-je';
-import { TELEFOON_LESSEN } from './apparaten/je-telefoon-van-binnen';
-import { SIGNALEN_LESSEN } from './apparaten/vakroute-signalen';
-import { ENERGIE_VAK_LESSEN } from './apparaten/vakroute-energie';
-import { LICHAAM_LESSEN } from './apparaten/kijken-in-je-lichaam';
-import { KETEN_VIDEO_LES, SLIMME_METER_LES } from './keten-lessen';
-import { MEER_OVERIG } from './meer-uitleg/overig';
+import { APP_LESSEN } from '../lessen/apparaten';
+import { naarKijkles } from '../lessen/les';
 
 export const APP_CHAPTER_ID = 29;
 export const APP_CHAPTER = {
@@ -410,23 +397,5 @@ export const DCT_KEUZES = [2, 4, 8, 16];
 
 export const STREAM_AANVOER = [2, 1, 0, 0, 0, 0, 0, 1, 2, 2, 2, 1];
 
-export const APP_LESSONS: PcLesson[] = [
-  ...GELUID_LESSEN,
-  ...GELUID_ALS_GETALLEN_LESSEN,
-  ...RADIO_LESSEN,
-  ...BEELD_LESSEN,
-  ...TELEVISIE_LESSEN,
-  ...ENERGIE_LESSEN,
-  SLIMME_METER_LES,
-  ...MAGNETEN_LESSEN,
-  ...IN_HUIS_LESSEN,
-  ...WAAR_BEN_JE_LESSEN,
-  ...TELEFOON_LESSEN,
-  KETEN_VIDEO_LES,
-  ...LICHAAM_LESSEN,
-  ...SIGNALEN_LESSEN,
-  ...ENERGIE_VAK_LESSEN,
-];
-
-/** Extra uitlegkaarten (wens Rene, 18 dec 2026: minstens vijf uitlegschermen vóór de vragen). */
-for (const l of APP_LESSONS) l.cards.push(...(MEER_OVERIG[l.slug] ?? []));
+/** De lessen zelf staan in src/lessen/apparaten/, elk in één bestand. */
+export const APP_LESSONS: PcLesson[] = APP_LESSEN.map(naarKijkles);

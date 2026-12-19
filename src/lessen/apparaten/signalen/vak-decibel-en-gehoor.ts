@@ -1,0 +1,86 @@
+import { les } from '../../les';
+
+export default les({
+  slug: "app-vak-decibel-en-gehoor",
+  titel: ["Decibel en je gehoor", "Decibels and your hearing"],
+  doel: ["Reken met decibel, en ontdek waarom je oor een schaal nodig heeft die met vermenigvuldigen werkt.", "Calculate with decibels, and discover why your ear needs a scale that works by multiplying."],
+  leer: ["Je oor hoort van een fluistering tot een straaljager: een verschil van een miljoen miljoen keer zoveel vermogen. Daarom meet je geluid in decibel. Elke 10 decibel erbij is tien keer zoveel vermogen, elke 3 decibel is twee keer zoveel. Zo worden enorme verschillen gewone getallen.", "Your ear hears from a whisper to a jet engine: a difference of a million million times as much power. That is why you measure sound in decibels. Every 10 decibels more is ten times as much power, every 3 decibels is twice as much. That way huge differences become ordinary numbers."],
+  kaarten: [
+    {
+      kop: ["Een schaal van keer", "A scale of times"],
+      tekst: ["Bij decibel tel je niet op, maar vermenigvuldig je. 10 decibel erbij is tien keer zoveel vermogen, 20 decibel honderd keer, 30 decibel duizend keer. Zo past alles van fluisteren tot een concert op een schaal van 0 tot 120.", "With decibels you do not add, you multiply. 10 decibels more is ten times as much power, 20 decibels a hundred times, 30 decibels a thousand times. That way everything from whispering to a concert fits on a scale from 0 to 120."],
+      bouwer: ["De formule is: decibel is 10 maal de logaritme van de verhouding van de vermogens. De logaritme zegt hoeveel keer je 10 met zichzelf moet vermenigvuldigen om bij de verhouding te komen.", "The formula is: decibels are 10 times the logarithm of the ratio of the powers. The logarithm says how many times you have to multiply 10 by itself to reach the ratio."],
+      maker: ["Voor spanning of luchtdruk gebruik je 20 maal de logaritme, omdat vermogen met het kwadraat van de spanning meegaat. Twee keer zoveel spanning is daarom 6 decibel, twee keer zoveel vermogen 3.", "For voltage or air pressure you use 20 times the logarithm, because power goes with the square of the voltage. Twice the voltage is therefore 6 decibels, twice the power 3."]
+    },
+    {
+      kop: ["Waarom je oor zo werkt", "Why your ear works this way"],
+      tekst: ["Je oor merkt verschillen in verhouding, niet in hoeveelheid. Eén extra stem in een stille kamer hoor je meteen, op een vol plein niet. Daarom past de decibel zo goed bij je gehoor: gelijke stappen in decibel klinken als gelijke stappen.", "Your ear notices differences in proportion, not in amount. One extra voice in a quiet room you hear at once, on a crowded square you do not. That is why the decibel suits your hearing so well: equal steps in decibels sound like equal steps."],
+      bouwer: ["Tien decibel erbij klinkt ongeveer twee keer zo hard, ook al is het tien keer zoveel vermogen. Twee luidsprekers in plaats van één klinken dus maar een beetje harder: 3 decibel.", "Ten decibels more sounds about twice as loud, even though it is ten times as much power. Two loudspeakers instead of one therefore sound only a little louder: 3 decibels."],
+      maker: ["Hetzelfde geldt voor toonhoogte: een octaaf hoger is twee keer de frequentie, en elk octaaf klinkt als een even grote stap. Veel van je zintuigen werken met verhoudingen.", "The same goes for pitch: an octave higher is twice the frequency, and every octave sounds like an equally big step. Many of your senses work with ratios."]
+    },
+    {
+      kop: ["Nul is niet stil", "Zero is not silent"],
+      tekst: ["0 decibel betekent niet geen geluid, maar het zachtste geluid dat een jong oor nog hoort. Een fluistering is 30 decibel, praten 60, druk verkeer 80, een concert 105. Boven 85 decibel kan je gehoor op den duur beschadigen.", "0 decibels does not mean no sound, but the quietest sound a young ear can still hear. A whisper is 30 decibels, talking 60, busy traffic 80, a concert 105. Above 85 decibels your hearing can be damaged over time."],
+      bouwer: ["Decibel zegt altijd: zoveel keer meer dan iets. Bij geluid is dat de gehoordrempel, bij een versterker het signaal dat erin ging. Een versterker die 20 decibel versterkt, maakt het vermogen honderd keer zo groot.", "A decibel always says: so many times more than something. With sound that is the threshold of hearing, with an amplifier the signal that went in. An amplifier that amplifies by 20 decibels makes the power a hundred times as big."],
+      maker: ["De haarcellen in je slakkenhuis beschadigen bij te veel geluid en groeien niet terug. Elke 3 decibel harder halveert de tijd die veilig is: 85 decibel mag 8 uur, 100 decibel nog maar een kwartier.", "The hair cells in your cochlea are damaged by too much sound and do not grow back. Every 3 decibels louder halves the safe time: 85 decibels is fine for 8 hours, 100 decibels only for a quarter of an hour."]
+    },
+    {
+      kop: ["Rekenen met decibel", "Calculating with decibels"],
+      tekst: ["Omdat decibel vermenigvuldigen in optellen verandert, is rekenen makkelijk. Een versterker van 20 decibel en daarna een kabel die 6 decibel kwijtraakt, geeft samen 14 decibel. Je hoeft niets te vermenigvuldigen.", "Because decibels turn multiplying into adding, calculating is easy. An amplifier of 20 decibels followed by a cable that loses 6 decibels gives 14 decibels together. You do not need to multiply anything."],
+      bouwer: ["Zo rekenen radiomakers een hele verbinding door: zender plus antenne, min de verliezen onderweg, plus de ontvangstantenne. Wat overblijft moet boven de ruis van de ontvanger uitkomen.", "That is how radio engineers work out a whole link: transmitter plus antenna, minus the losses on the way, plus the receiving antenna. What is left has to rise above the noise of the receiver."],
+      maker: ["Zo’n optelsom heet een linkbudget. Een GPS-signaal komt op aarde aan met zo’n 180 decibel minder dan wat de satelliet uitzond.", "Such a sum is called a link budget. A GPS signal reaches the earth about 180 decibels weaker than what the satellite sent."]
+    },
+    {
+      kop: ["Reken het na: hoe lang mag het?", "Work it out: how long is it safe?"],
+      tekst: ["Bij 80 decibel kan je oor zo’n 40 uur per week aan. Elke 3 decibel erbij is twee keer zoveel vermogen, dus mag het maar half zo lang. Bij 83 is het 20 uur, bij 86 nog 10 uur, en bij een concert van 104 decibel nog geen tien minuten per week.", "At 80 decibels your ear can take about 40 hours a week. Every 3 decibels more is twice the power, so it is only safe for half as long. At 83 it is 20 hours, at 86 just 10 hours, and at a concert of 104 decibels less than ten minutes a week."],
+      bouwer: ["Oordopjes bij een concert halen er vaak 15 tot 20 decibel af. Dat lijkt weinig, maar het is dertig tot honderd keer minder vermogen in je oor.", "Earplugs at a concert often take off 15 to 20 decibels. That seems little, but it is thirty to a hundred times less power in your ear."],
+      maker: ["3 decibel is een factor 2 omdat 10 × log₁₀(2) ≈ 3,01. Dit heet de regel van gelijke energie: een verdubbeling van de duur geeft dezelfde schade als 3 decibel harder.", "3 decibels is a factor of 2 because 10 × log₁₀(2) ≈ 3.01. This is called the equal-energy rule: doubling the time does the same damage as 3 decibels louder."]
+    }
+  ],
+  proef: {
+    w: "decibelRekenen",
+    kop: ["Hoeveel decibel erbij?", "How many decibels more?"],
+    tekst: ["Het vermogen wordt zoveel keer zo groot. Kies hoeveel decibel erbij komt.", "The power becomes so many times as big. Choose how many decibels are added."],
+    opdracht: ["Reken alle drie de keren goed uit.", "Work out all three correctly."]
+  },
+  vragen: [
+    {
+      q: ["Wat betekent 10 decibel erbij?", "What does 10 decibels more mean?"],
+      opts: [
+        ["Tien keer zoveel vermogen", "Ten times as much power"],
+        ["Tien watt meer", "Ten watts more"],
+        ["Twee keer zoveel vermogen", "Twice as much power"],
+        ["Tien procent meer", "Ten percent more"]
+      ],
+      a: 0,
+      why: ["Decibel werkt met vermenigvuldigen.", "Decibels work by multiplying."]
+    },
+    {
+      q: ["Waarom past de decibel goed bij je gehoor?", "Why does the decibel suit your hearing well?"],
+      opts: [
+        ["Je oor merkt verschillen in verhouding", "Your ear notices differences in proportion"],
+        ["Je oor telt de trillingen per seconde", "Your ear counts the vibrations per second"],
+        ["Je oor hoort alleen harde geluiden goed", "Your ear only hears loud sounds well"],
+        ["Decibel is een kort woord en makkelijk te onthouden", "Decibels are short and easy to remember"]
+      ],
+      a: 0,
+      why: ["Gelijke stappen in decibel klinken als gelijke stappen.", "Equal steps in decibels sound like equal steps."]
+    },
+    {
+      q: ["Een versterker van 20 decibel en een kabel die 6 decibel kwijtraakt. Hoeveel samen?", "An amplifier of 20 decibels and a cable that loses 6 decibels. How much together?"],
+      opts: [
+        ["14 decibel", "14 decibels"],
+        ["120 decibel", "120 decibels"],
+        ["26 decibel", "26 decibels"],
+        ["3,3 decibel", "3.3 decibels"]
+      ],
+      a: 0,
+      why: ["Bij decibel tel je op en trek je af.", "With decibels you add and subtract."]
+    }
+  ],
+  kern: [
+    ["Elke 10 decibel erbij is tien keer zoveel vermogen, 3 decibel twee keer.", "Every 10 decibels more is ten times the power, 3 decibels twice."],
+    ["Je oor hoort verhoudingen, daarom past de decibel erbij.", "Your ear hears ratios, which is why the decibel suits it."],
+    ["Met decibel wordt vermenigvuldigen optellen.", "With decibels multiplying becomes adding."]
+  ]
+});

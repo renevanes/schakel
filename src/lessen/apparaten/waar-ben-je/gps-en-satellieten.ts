@@ -1,0 +1,86 @@
+import { les } from '../../les';
+
+export default les({
+  slug: "app-gps-en-satellieten",
+  titel: ["Hoe GPS weet waar je bent", "How GPS knows where you are"],
+  doel: ["Ontdek hoe je telefoon uit de reistijd van radiosignalen uitrekent waar je bent.", "Discover how your phone works out where you are from the travel time of radio signals."],
+  leer: ["Rond de aarde draaien tientallen satellieten met een heel precieze klok. Elke satelliet zendt steeds uit hoe laat het is en waar hij is. Je telefoon meet hoe lang elk signaal onderweg was, en weet daarmee hoe ver elke satelliet weg is. Met vier satellieten tegelijk volgt daaruit precies één plek.", "Dozens of satellites circle the earth with a very precise clock. Each satellite keeps broadcasting what time it is and where it is. Your phone measures how long each signal was on its way, and so knows how far away each satellite is. With four satellites at once, exactly one place follows."],
+  kaarten: [
+    {
+      kop: ["Satellieten met een klok", "Satellites with a clock"],
+      tekst: ["Op zo’n 20 000 kilometer hoogte draaien ongeveer dertig GPS-satellieten om de aarde. Waar je ook staat, er zijn er altijd minstens vier boven de horizon. Elke satelliet zendt steeds hetzelfde bericht: hier ben ik, en zo laat is het nu.", "About thirty GPS satellites circle the earth at about 20,000 kilometres up. Wherever you stand, there are always at least four above the horizon. Each satellite keeps sending the same message: here I am, and this is the time now."],
+      bouwer: ["Een GPS-satelliet heeft een atoomklok aan boord. Zo’n klok telt de trillingen van atomen, en loopt in een miljoen jaar hooguit een seconde uit de pas. Dat moet ook, want een miljoenste seconde fout is al 300 meter.", "A GPS satellite has an atomic clock on board. Such a clock counts the vibrations of atoms, and drifts at most a second in a million years. It has to, because a millionth of a second wrong is already 300 metres."],
+      maker: ["Naast het Amerikaanse GPS zijn er ook het Europese Galileo, het Russische GLONASS en het Chinese BeiDou. Een telefoon luistert vaak naar allemaal tegelijk, en ziet zo wel twintig satellieten.", "Besides the American GPS there is also the European Galileo, the Russian GLONASS and the Chinese BeiDou. A phone often listens to all of them at once, and so sees as many as twenty satellites."]
+    },
+    {
+      kop: ["Reistijd is afstand", "Travel time is distance"],
+      tekst: ["Een radiosignaal gaat met de snelheid van licht: 300 000 kilometer per seconde. Weet je hoe lang het signaal onderweg was, dan weet je hoe ver de satelliet weg is. Was het een vijftiende seconde onderweg, dan is dat 20 000 kilometer.", "A radio signal travels at the speed of light: 300,000 kilometres per second. If you know how long the signal was on its way, you know how far away the satellite is. If it was on its way for a fifteenth of a second, that is 20,000 kilometres."],
+      bouwer: ["Je telefoon vergelijkt de tijd in het bericht met zijn eigen klok. Het verschil is de reistijd. Maal de snelheid van licht geeft de afstand. Dat is dezelfde som als bij onweer tellen, alleen met licht in plaats van geluid.", "Your phone compares the time in the message with its own clock. The difference is the travel time. Times the speed of light gives the distance. That is the same calculation as counting during a thunderstorm, only with light instead of sound."],
+      maker: ["Het signaal is heel zwak: zwakker dan het ruisen van de ontvanger zelf. De telefoon vindt het toch, omdat hij weet welk patroon van bits elke satelliet uitzendt, en dat patroon net zo lang verschuift tot het past.", "The signal is very weak: weaker than the hiss of the receiver itself. The phone finds it anyway, because it knows which pattern of bits each satellite sends, and shifts that pattern until it fits."]
+    },
+    {
+      kop: ["Cirkels die elkaar snijden", "Circles that cross"],
+      tekst: ["Weet je dat je 20 000 kilometer van één satelliet zit, dan kun je nog overal op een grote bol staan. Een tweede satelliet maakt er een cirkel van, een derde houdt nog twee punten over. Eén ervan ligt ver in de ruimte, dus je staat op het andere.", "If you know you are 20,000 kilometres from one satellite, you could still be anywhere on a big sphere. A second satellite turns it into a circle, a third leaves just two points. One of them is far out in space, so you are at the other."],
+      bouwer: ["Op een kaart werkt het net zo met cirkels: weet je hoe ver je van drie dorpen bent, en trek je om elk dorp een cirkel, dan snijden ze elkaar op één punt. Daar ben je.", "On a map it works the same with circles: if you know how far you are from three villages, and draw a circle round each village, they cross at one point. That is where you are."],
+      maker: ["Een plek bepalen uit afstanden tot bekende punten heet trilateratie. Het lijkt op driehoeksmeting, maar dan met afstanden in plaats van hoeken.", "Finding a place from distances to known points is called trilateration. It is like triangulation, but with distances instead of angles."]
+    },
+    {
+      kop: ["Waarom vier", "Why four"],
+      tekst: ["De klok in je telefoon is lang niet zo precies als een atoomklok. Daarom gebruikt hij een vierde satelliet: daarmee rekent hij niet alleen je plek uit, maar ook hoeveel zijn eigen klok ernaast zit. Zo wordt je telefoon zelf ook een precieze klok.", "The clock in your phone is not nearly as precise as an atomic clock. That is why it uses a fourth satellite: with it, it works out not only your place, but also how far off its own clock is. That way your phone itself becomes a precise clock too."],
+      bouwer: ["Er zijn vier dingen onbekend: oost-west, noord-zuid, hoogte en de klokfout. Vier afstanden geven vier sommen, en daarmee vind je vier onbekenden.", "There are four unknowns: east-west, north-south, height and the clock error. Four distances give four equations, and with them you find four unknowns."],
+      maker: ["Zelfs de relativiteitstheorie telt mee: hoog boven de aarde lopen klokken sneller, en door hun snelheid weer iets langzamer. Samen zo’n 38 miljoenste seconde per dag. Zonder correctie liep GPS elke dag 11 kilometer uit.", "Even the theory of relativity counts: high above the earth clocks run faster, and because of their speed a little slower. Together about 38 millionths of a second a day. Without correction GPS would drift 11 kilometres every day."]
+    },
+    {
+      kop: ["Binnen en tussen hoge gebouwen", "Indoors and between tall buildings"],
+      tekst: ["Binnen werkt GPS slecht: de zwakke signalen komen moeilijk door een dak. Tussen hoge gebouwen kaatsen ze tegen muren en doen ze er langer over, zodat je blauwe stip verspringt. Je telefoon helpt dan met wifi en zendmasten in de buurt.", "Indoors GPS works badly: the weak signals struggle to get through a roof. Between tall buildings they bounce off walls and take longer, so your blue dot jumps around. Your phone then gets help from wifi and phone masts nearby."],
+      bouwer: ["Bedrijven houden lijsten bij van waar welke wifi-netwerken staan. Ziet je telefoon drie bekende netwerken, dan weet hij ongeveer waar je bent, ook zonder satellieten.", "Companies keep lists of where which wifi networks are. If your phone sees three known networks, it knows roughly where you are, even without satellites."],
+      maker: ["Een gewone telefoon zit er een paar meter naast. Landmeters en zelfrijdende trekkers halen centimeters, met een vast meetstation in de buurt dat doorgeeft hoeveel de signalen er op dat moment naast zitten.", "An ordinary phone is a few metres off. Surveyors and self-driving tractors get to centimetres, with a fixed station nearby that passes on how far off the signals are at that moment."]
+    }
+  ],
+  proef: {
+    w: "gpsAfstand",
+    kop: ["Reken de afstand uit", "Work out the distance"],
+    tekst: ["Een radiosignaal gaat 300 000 kilometer per seconde. Kies hoe ver het signaal kwam.", "A radio signal travels 300,000 kilometres per second. Choose how far the signal came."],
+    opdracht: ["Reken alle drie de keren goed uit.", "Work out all three correctly."]
+  },
+  vragen: [
+    {
+      q: ["Hoe weet je telefoon hoe ver een satelliet weg is?", "How does your phone know how far away a satellite is?"],
+      opts: [
+        ["Uit hoe lang het signaal onderweg was", "From how long the signal was on its way"],
+        ["Uit hoe hard het signaal is", "From how loud the signal is"],
+        ["De satelliet stuurt de afstand mee", "The satellite sends the distance along"],
+        ["Uit de kleur van het signaal", "From the colour of the signal"]
+      ],
+      a: 0,
+      why: ["Reistijd maal de snelheid van licht is de afstand.", "Travel time times the speed of light is the distance."]
+    },
+    {
+      q: ["Zet op volgorde hoe je telefoon met GPS zijn plek vindt.", "Put in order how your phone finds its place with GPS."],
+      opts: [
+        ["Satellieten zenden waar ze zijn en hoe laat het is", "Satellites send where they are and what time it is"],
+        ["Je telefoon meet hoe lang elk signaal onderweg was", "Your phone measures how long each signal was on its way"],
+        ["Reistijd keer de snelheid van licht geeft de afstand", "Travel time times the speed of light gives the distance"],
+        ["Met vier afstanden rekent hij zijn plek en zijn klokfout uit", "With four distances it works out its place and its clock error"]
+      ],
+      why: ["De afstand komt uit de reistijd van het signaal. De vierde satelliet is nodig omdat de klok in je telefoon niet precies genoeg is.", "The distance comes from the signal’s travel time. The fourth satellite is needed because the clock in your phone is not precise enough."],
+      kind: "order"
+    },
+    {
+      q: ["Waarom verspringt je stip tussen hoge gebouwen?", "Why does your dot jump around between tall buildings?"],
+      opts: [
+        ["De signalen kaatsen tegen muren en doen er langer over", "The signals bounce off walls and take longer"],
+        ["De satellieten zien je niet tussen al het beton", "The satellites cannot see you between all the concrete"],
+        ["Hoge gebouwen maken de klok in je telefoon trager", "Tall buildings slow down the clock in your phone"],
+        ["De kaart is daar niet goed getekend, dus klopt de plek niet", "The map is not drawn right there, so the place is wrong"]
+      ],
+      a: 0,
+      why: ["Een langere reistijd lijkt een grotere afstand.", "A longer travel time looks like a greater distance."]
+    }
+  ],
+  kern: [
+    ["Satellieten zenden steeds uit waar ze zijn en hoe laat het is.", "Satellites keep broadcasting where they are and what time it is."],
+    ["Reistijd maal de snelheid van licht is de afstand tot een satelliet.", "Travel time times the speed of light is the distance to a satellite."],
+    ["Vier satellieten geven je plek en de fout van je eigen klok.", "Four satellites give your place and the error of your own clock."]
+  ]
+});

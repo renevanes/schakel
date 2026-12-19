@@ -1,0 +1,86 @@
+import { les } from '../../les';
+
+export default les({
+  slug: "app-kompas-en-bewegingsmeter",
+  titel: ["Kompas en bewegingsmeter", "Compass and motion sensor"],
+  doel: ["Ontdek hoe je telefoon weet waar het noorden is, hoe hij ligt en hoe hij draait.", "Discover how your phone knows where north is, which way up it is and how it turns."],
+  leer: ["In je telefoon zitten drie piepkleine meters. Een kompas voelt het magneetveld van de aarde. Een versnellingsmeter voelt duwen en trekken, ook de zwaartekracht, en weet zo wat onder is. Een gyroscoop voelt draaien. Samen houden ze bij hoe je telefoon in de ruimte staat.", "Your phone holds three tiny meters. A compass feels the magnetic field of the earth. An accelerometer feels pushing and pulling, including gravity, and so knows which way is down. A gyroscope feels turning. Together they keep track of how your phone sits in space."],
+  kaarten: [
+    {
+      kop: ["Een kompas zonder naald", "A compass without a needle"],
+      tekst: ["De aarde is een zwakke magneet. Een kompasnaald draait mee met dat veld en wijst zo naar het noorden. Je telefoon heeft geen naald, maar een chipje dat de sterkte van het magneetveld meet, in drie richtingen. Daaruit rekent hij uit waar het noorden is.", "The earth is a weak magnet. A compass needle turns with that field and so points north. Your phone has no needle, but a little chip that measures the strength of the magnetic field, in three directions. From that it works out where north is."],
+      bouwer: ["Een magneet of een stalen tafel in de buurt verstoort het veld. Daarom vraagt je telefoon soms om een achtje te draaien: zo leert hij welk deel van het veld van de telefoon zelf komt.", "A magnet or a steel table nearby disturbs the field. That is why your phone sometimes asks you to wave it in a figure eight: that way it learns which part of the field comes from the phone itself."],
+      maker: ["Het chipje gebruikt vaak het halleffect: stroom door een plaatje wordt door een magneetveld een beetje opzij geduwd, en dat geeft een kleine spanning dwars op de stroom. Dezelfde kracht laat ook een motor draaien.", "The chip often uses the Hall effect: current through a plate is pushed a little sideways by a magnetic field, and that gives a small voltage across the current. The same force also makes a motor turn."]
+    },
+    {
+      kop: ["Een gewichtje aan veertjes", "A weight on springs"],
+      tekst: ["Een versnellingsmeter is een piepklein gewichtje aan veertjes, gemaakt in een chip. Versnelt de telefoon, dan blijft het gewichtje even achter, net zoals jij naar achteren wordt gedrukt als een bus optrekt. De chip meet hoe ver het gewichtje verschuift.", "An accelerometer is a tiny weight on springs, made in a chip. When the phone speeds up, the weight lags behind for a moment, just as you are pressed backwards when a bus pulls away. The chip measures how far the weight shifts."],
+      bouwer: ["Het gewichtje en de wand vormen samen een emmertje (condensator). Schuift het gewichtje, dan verandert de afstand, en daarmee hoeveel lading erin past. Dat verschil meet de chip.", "The weight and the wall together form a bucket (capacitor). When the weight shifts, the distance changes, and with it how much charge fits in. The chip measures that difference."],
+      maker: ["Zulke bewegende onderdelen van silicium, kleiner dan een haar, worden op dezelfde manier gemaakt als chips: met licht en etsen, miljoenen tegelijk op één plak.", "Such moving parts of silicon, smaller than a hair, are made the same way as chips: with light and etching, millions at once on one wafer."]
+    },
+    {
+      kop: ["Waar is onder?", "Which way is down?"],
+      tekst: ["Ook als je telefoon stil ligt, trekt de zwaartekracht aan het gewichtje. Daarom weet je telefoon altijd wat onder is. Kantel je hem, dan draait het scherm mee. En telt hij de schokjes van je stappen, dan is hij een stappenteller. Een slim horloge (smartwatch) heeft dezelfde meter en telt zo je stappen om je pols.", "Even when your phone lies still, gravity pulls on the weight. That is why your phone always knows which way is down. Tilt it, and the screen turns along. And if it counts the jolts of your steps, it is a step counter. A smartwatch has the same meter and so counts your steps on your wrist."],
+      bouwer: ["Er zitten drie van die meters in, één voor elke richting: links-rechts, voor-achter en boven-onder. Uit de verdeling van de zwaartekracht over de drie volgt hoe schuin de telefoon ligt.", "There are three such meters inside, one for each direction: left-right, front-back and up-down. From how gravity is shared over the three follows how tilted the phone lies."],
+      maker: ["Valt een telefoon, dan meet de versnellingsmeter even bijna niets: in vrije val voel je geen zwaartekracht. Sommige laptops parkeren dan snel de leeskop van hun schijf.", "When a phone falls, the accelerometer briefly measures almost nothing: in free fall you feel no gravity. Some laptops then quickly park the read head of their disk."]
+    },
+    {
+      kop: ["Draaien voelen", "Feeling turning"],
+      tekst: ["Een gyroscoop voelt hoe snel je telefoon draait. Daardoor kan een spel je laten sturen door de telefoon te kantelen, en kun je in een foto van 360 graden rondkijken door je telefoon rond te draaien.", "A gyroscope feels how fast your phone turns. That is why a game can let you steer by tilting the phone, and why you can look around in a 360-degree photo by turning your phone around."],
+      bouwer: ["In de chip trilt een gewichtje heen en weer. Draai je de telefoon, dan wordt het trillende gewichtje een beetje opzij geduwd, net als een bal die je over een draaiende draaimolen rolt. Die zijwaartse duw meet de chip.", "In the chip a weight vibrates back and forth. When you turn the phone, the vibrating weight is pushed a little sideways, like a ball you roll across a turning roundabout. The chip measures that sideways push."],
+      maker: ["Die zijwaartse duw heet de corioliskracht. Dezelfde kracht laat stormen op het noordelijk halfrond linksom draaien.", "That sideways push is called the Coriolis force. The same force makes storms in the northern hemisphere turn anticlockwise."]
+    },
+    {
+      kop: ["Samen beter", "Better together"],
+      tekst: ["Elke meter heeft een zwakke kant. De gyroscoop is snel maar loopt langzaam weg. Het kompas is traag en schrikt van magneten. De versnellingsmeter trilt mee met elke stap. Door ze samen te gebruiken, weet je telefoon toch rustig en precies hoe hij staat.", "Each meter has a weak side. The gyroscope is fast but slowly drifts. The compass is slow and is startled by magnets. The accelerometer shakes with every step. By using them together, your phone still knows calmly and precisely how it sits."],
+      bouwer: ["De chip vertrouwt voor snelle bewegingen op de gyroscoop, en stuurt langzaam bij met het kompas en de zwaartekracht. Zo blijft een kaart op je scherm de goede kant op wijzen.", "The chip relies on the gyroscope for fast movements, and slowly corrects with the compass and gravity. That way a map on your screen keeps pointing the right way."],
+      maker: ["Zonder GPS kan een telefoon even doortellen: zoveel stappen, die kant op. Dat heet gissen. Het loopt na een paar minuten uit de pas, maar helpt in een tunnel of een groot gebouw.", "Without GPS a phone can keep counting for a while: so many steps, that way. That is called dead reckoning. It drifts after a few minutes, but helps in a tunnel or a big building."]
+    }
+  ],
+  proef: {
+    w: "welkeSensor",
+    kop: ["Welke meter merkt het?", "Which meter notices it?"],
+    tekst: ["Kies bij elke situatie welke meter in je telefoon het merkt.", "For each situation, choose which meter in your phone notices it."],
+    opdracht: ["Kies bij alle vijf de goede meter.", "Choose the right meter for all five."]
+  },
+  vragen: [
+    {
+      q: ["Hoe weet je telefoon waar het noorden is?", "How does your phone know where north is?"],
+      opts: [
+        ["Een chipje meet het magneetveld van de aarde", "A little chip measures the magnetic field of the earth"],
+        ["Hij vraagt aan de zendmast welke kant het noorden is", "It asks the nearest phone mast which way is north"],
+        ["Hij kijkt met de camera waar de zon staat", "It uses the camera to see where the sun is"],
+        ["Hij heeft een kleine kompasnaald onder het scherm", "It has a tiny compass needle under the screen"]
+      ],
+      a: 0,
+      why: ["In drie richtingen, en daaruit rekent hij het noorden uit.", "In three directions, and from that it works out north."]
+    },
+    {
+      q: ["Waarom weet je telefoon ook stilliggend wat onder is?", "Why does your phone know which way is down even lying still?"],
+      opts: [
+        ["De zwaartekracht trekt aan het gewichtje in de versnellingsmeter", "Gravity pulls on the weight in the accelerometer"],
+        ["De onderkant van het scherm is zwaarder en zakt altijd omlaag", "The bottom of the screen is heavier and always sinks down"],
+        ["De gyroscoop draait altijd met zijn zware kant naar onder", "The gyroscope always turns its heavy side downwards"],
+        ["Hij onthoudt hoe je hem de laatste keer neerlegde", "It remembers how you put it down the last time"]
+      ],
+      a: 0,
+      why: ["Zwaartekracht voelt als een versnelling naar boven.", "Gravity feels like an acceleration upwards."]
+    },
+    {
+      q: ["Waarom gebruikt een telefoon de drie meters samen?", "Why does a phone use the three meters together?"],
+      opts: [
+        ["Elke meter heeft een zwakke kant die de andere opvangen", "Each meter has a weak side that the others make up for"],
+        ["Eén meter alleen gaat kapot als hij te lang werkt", "One meter on its own wears out if it works too long"],
+        ["Om stroom te sparen: ze gaan om de beurt aan en uit", "To save power: they take turns switching on and off"],
+        ["Omdat ze in één chip zitten en niet los kunnen werken", "Because they sit in one chip and cannot work separately"]
+      ],
+      a: 0,
+      why: ["Snel van de gyroscoop, rustig bijgestuurd met kompas en zwaartekracht.", "Fast from the gyroscope, calmly corrected with compass and gravity."]
+    }
+  ],
+  kern: [
+    ["Een kompaschip meet het magneetveld van de aarde.", "A compass chip measures the magnetic field of the earth."],
+    ["Een gewichtje aan veertjes voelt versnelling en zwaartekracht.", "A weight on springs feels acceleration and gravity."],
+    ["Een gyroscoop voelt draaien; samen weten ze hoe de telefoon staat.", "A gyroscope feels turning; together they know how the phone sits."]
+  ]
+});

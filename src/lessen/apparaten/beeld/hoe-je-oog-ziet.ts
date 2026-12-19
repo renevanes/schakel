@@ -1,0 +1,86 @@
+import { les } from '../../les';
+
+export default les({
+  slug: "app-hoe-je-oog-ziet",
+  titel: ["Hoe je oog ziet", "How your eye sees"],
+  doel: ["Ontdek hoe je oog licht opvangt en waarom drie soorten lichtcellen genoeg zijn voor alle kleuren.", "Discover how your eye catches light and why three kinds of light cells are enough for all colours."],
+  leer: ["Een lens in je oog maakt een plaatje op het netvlies. Daar zitten miljoenen lichtcellen: staafjes voor donker en kegeltjes voor kleur. Er zijn maar drie soorten kegeltjes, en daarom maakt een scherm elke kleur uit rood, groen en blauw.", "A lens in your eye makes a picture on the retina. Millions of light cells sit there: rods for the dark and cones for colour. There are only three kinds of cones, and that is why a screen makes every colour from red, green and blue."],
+  kaarten: [
+    {
+      kop: ["Een camera in je hoofd", "A camera in your head"],
+      tekst: ["Licht valt door je pupil, het zwarte rondje in je oog. Een lens erachter buigt het licht zo dat er achter in je oog een scherp plaatje ontstaat, op zijn kop. Daar ligt een dun laagje vol lichtcellen: het netvlies. Je hersenen draaien het plaatje weer om.", "Light falls through your pupil, the black circle in your eye. A lens behind it bends the light so that a sharp picture appears at the back of your eye, upside down. There lies a thin layer full of light cells: the retina. Your brain turns the picture the right way up again."],
+      bouwer: ["De pupil wordt groter in het donker en kleiner in fel licht, zoals het diafragma van een camera. De lens wordt dikker als je dichtbij kijkt en dunner als je ver weg kijkt; zo stel je scherp.", "The pupil gets bigger in the dark and smaller in bright light, like the aperture of a camera. The lens gets thicker when you look close up and thinner when you look far away; that is how you focus."],
+      maker: ["Het hoornvlies aan de voorkant buigt het licht eigenlijk het meest, de lens doet de fijne afstelling. Met de jaren wordt de lens stijver, en daarom hebben veel mensen boven de 45 een leesbril nodig.", "The cornea at the front actually bends the light the most, the lens does the fine adjustment. Over the years the lens gets stiffer, which is why many people over 45 need reading glasses."]
+    },
+    {
+      kop: ["Staafjes en kegeltjes", "Rods and cones"],
+      tekst: ["Op je netvlies zitten twee soorten lichtcellen. Staafjes zijn heel gevoelig en werken ook in het donker, maar zien geen kleur. Kegeltjes zien kleur en scherpe details, maar hebben veel licht nodig. Daarom zie je ’s nachts bijna alles in grijs.", "Your retina has two kinds of light cells. Rods are very sensitive and also work in the dark, but see no colour. Cones see colour and sharp detail, but need a lot of light. That is why at night you see almost everything in grey."],
+      bouwer: ["Je hebt zo’n 120 miljoen staafjes en 6 miljoen kegeltjes. De kegeltjes zitten het dichtst op elkaar in een klein plekje recht achter de pupil, de gele vlek. Alleen daar zie je echt scherp; daarom beweeg je je ogen steeds.", "You have about 120 million rods and 6 million cones. The cones are packed most tightly in a small spot straight behind the pupil, the fovea. Only there do you see really sharply; that is why you keep moving your eyes."],
+      maker: ["Waar de oogzenuw het oog verlaat, zitten geen lichtcellen: de blinde vlek. Je merkt hem niet, omdat je hersenen het gat invullen met wat eromheen is, en omdat je andere oog dat stukje wel ziet.", "Where the optic nerve leaves the eye, there are no light cells: the blind spot. You do not notice it, because your brain fills in the gap with what is around it, and because your other eye does see that part."]
+    },
+    {
+      kop: ["Drie soorten kegeltjes", "Three kinds of cones"],
+      tekst: ["Er zijn drie soorten kegeltjes: één die vooral rood licht opvangt, één voor groen en één voor blauw. Elke kleur die je ziet, is een mengsel van hoe sterk die drie reageren. Geel licht prikkelt de rode en de groene kegeltjes allebei.", "There are three kinds of cones: one that mainly catches red light, one for green and one for blue. Every colour you see is a mix of how strongly those three respond. Yellow light stimulates both the red and the green cones."],
+      bouwer: ["Omdat je oog maar drie getallen doorgeeft, kun je het voor de gek houden. Een scherm met rode en groene puntjes vlak naast elkaar prikkelt dezelfde kegeltjes als echt geel licht. Je ziet geel, terwijl er geen geel licht is.", "Because your eye only passes on three numbers, you can fool it. A screen with red and green dots right next to each other stimulates the same cones as real yellow light. You see yellow, while there is no yellow light."],
+      maker: ["De drie soorten kegeltjes hebben pieken rond 565, 535 en 420 nanometer. Hun gevoeligheid overlapt flink, vooral rood en groen. Bij kleurenblindheid mist één soort of is hij verschoven; zo’n 8 procent van de mannen heeft dat.", "The three kinds of cones peak around 565, 535 and 420 nanometres. Their sensitivity overlaps a lot, especially red and green. With colour blindness one kind is missing or shifted; about 8 percent of men have that."]
+    },
+    {
+      kop: ["Hoe fijn zie je?", "How much detail can you see?"],
+      tekst: ["Twee puntjes die heel dicht bij elkaar liggen, zie je als één puntje. Op een meter afstand kun je nog twee puntjes uit elkaar houden die zo’n 0,3 millimeter van elkaar liggen. Liggen ze dichter bij elkaar, dan smelten ze samen.", "Two dots very close together you see as one dot. At a distance of one metre you can still tell apart two dots about 0.3 millimetres apart. If they are closer, they merge."],
+      bouwer: ["Je oog onderscheidt ongeveer één boogminuut: een zestigste van een graad. Hoe verder weg, hoe groter de puntjes mogen zijn voor ze samensmelten. Daarom ziet een reclamebord van ver weg er scherp uit, al zijn de lampjes centimeters groot.", "Your eye distinguishes about one arc minute: a sixtieth of a degree. The further away, the bigger the dots may be before they merge. That is why a billboard looks sharp from far away, even though its lights are centimetres big."],
+      maker: ["Op 30 centimeter, telefoonafstand, is één boogminuut 0,09 millimeter. Een telefoonscherm met meer dan zo’n 300 puntjes per inch laat dus geen losse puntjes meer zien. Meer puntjes geven daar nauwelijks een scherper beeld.", "At 30 centimetres, phone distance, one arc minute is 0.09 millimetres. A phone screen with more than about 300 dots per inch therefore shows no separate dots any more. More dots hardly give a sharper picture there."]
+    },
+    {
+      kop: ["Je hersenen kijken mee", "Your brain joins in"],
+      tekst: ["Wat je ziet, is niet alleen wat je oog opvangt. Je hersenen vullen gaten in, maken kleuren gelijk onder ander licht en zien beweging waar alleen stilstaande plaatjes zijn. Daar maken schermen en film handig gebruik van.", "What you see is not only what your eye catches. Your brain fills in gaps, evens out colours under different light and sees movement where there are only still pictures. Screens and film make clever use of that."],
+      bouwer: ["Een wit blad papier ziet er onder een gele lamp en in het blauwe daglicht allebei wit uit, al komt er heel ander licht van af. Je hersenen corrigeren voor de kleur van het licht. Een camera moet dat met een witbalans nadoen.", "A white sheet of paper looks white both under a yellow lamp and in blue daylight, even though very different light comes off it. Your brain corrects for the colour of the light. A camera must imitate that with a white balance."],
+      maker: ["Van de oogzenuw gaan zo’n miljoen draadjes naar de hersenen, veel minder dan er lichtcellen zijn. Het netvlies pakt het beeld dus al in: het stuurt vooral randen en veranderingen door, net als een slim filter.", "About a million fibres run from the optic nerve to the brain, far fewer than there are light cells. So the retina already packs the picture: it mainly passes on edges and changes, just like a clever filter."]
+    }
+  ],
+  proef: {
+    w: "staafKegel",
+    kop: ["Staafjes of kegeltjes?", "Rods or cones?"],
+    tekst: ["Kies bij elke situatie welke lichtcellen het meeste werk doen.", "For each situation, choose which light cells do most of the work."],
+    opdracht: ["Kies bij alle zes de goede cellen.", "Choose the right cells for all six."]
+  },
+  vragen: [
+    {
+      q: ["Waarom zie je ’s nachts bijna geen kleuren?", "Why do you see almost no colours at night?"],
+      opts: [
+        ["Dan werken vooral de staafjes, en die zien geen kleur", "Then mostly the rods work, and they see no colour"],
+        ["De kleuren verdwijnen ’s nachts echt uit de dingen", "The colours really disappear from things at night"],
+        ["Je pupil gaat dan dicht, dus er komt geen kleur meer binnen", "Your pupil closes then, so no colour gets in any more"],
+        ["De kegeltjes rusten ’s nachts uit van de hele dag", "The cones rest at night after the whole day"]
+      ],
+      a: 0,
+      why: ["Kegeltjes hebben veel licht nodig; staafjes zijn gevoelig maar kleurenblind.", "Cones need a lot of light; rods are sensitive but colour-blind."]
+    },
+    {
+      q: ["Hoe kan een scherm geel maken met alleen rode en groene puntjes?", "How can a screen make yellow with only red and green dots?"],
+      opts: [
+        ["Ze prikkelen dezelfde kegeltjes als echt geel licht", "They stimulate the same cones as real yellow light"],
+        ["Rood en groen worden samen echt geel licht", "Red and green together become real yellow light"],
+        ["Er zitten ook gele puntjes in het scherm", "There are also yellow dots in the screen"],
+        ["Je hersenen raden de kleur", "Your brain guesses the colour"]
+      ],
+      a: 0,
+      why: ["Je oog geeft maar drie getallen door, en die zijn voor beide gelijk.", "Your eye passes on only three numbers, and they are the same for both."]
+    },
+    {
+      q: ["Waarom ziet een reclamebord met grote lampjes er van ver weg scherp uit?", "Why does a billboard with big lights look sharp from far away?"],
+      opts: [
+        ["Van ver weg smelten de lampjes samen voor je oog", "From far away the lights merge for your eye"],
+        ["De lampjes worden kleiner als je wegloopt", "The lights get smaller as you walk away"],
+        ["Het bord past zich aan je afstand aan", "The board adjusts to your distance"],
+        ["Je ogen zien van ver weg scherper", "Your eyes see more sharply from far away"]
+      ],
+      a: 0,
+      why: ["Je oog kan maar een zestigste graad onderscheiden; van ver weg past een heel lampje daarin.", "Your eye can only distinguish a sixtieth of a degree; from far away a whole light fits into that."]
+    }
+  ],
+  kern: [
+    ["Een lens maakt een beeld op je netvlies, vol staafjes en kegeltjes.", "A lens makes a picture on your retina, full of rods and cones."],
+    ["Staafjes werken in het donker maar zien geen kleur; kegeltjes zien kleur en scherpe details.", "Rods work in the dark but see no colour; cones see colour and sharp detail."],
+    ["Er zijn drie soorten kegeltjes, daarom maakt een scherm elke kleur uit rood, groen en blauw.", "There are three kinds of cones, which is why a screen makes every colour from red, green and blue."]
+  ]
+});
